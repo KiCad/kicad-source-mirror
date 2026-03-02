@@ -1780,11 +1780,6 @@ public:
         bool operator()( const BOARD_ITEM* aFirst, const BOARD_ITEM* aSecond ) const;
     };
 
-    struct cmp_zones
-    {
-        bool operator()( const ZONE* aFirst, const ZONE* aSecond ) const;
-    };
-
     BOARD_TEXT_VAR_ADAPTER* GetTextVarAdapter() const { return m_textVarAdapter.get(); }
 
 public:

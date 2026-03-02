@@ -1163,8 +1163,8 @@ bool FOOTPRINT::FootprintNeedsUpdate( const FOOTPRINT* aLibFP, int aCompareFlags
 
     CHECKPOINT;
 
-    std::set<ZONE*, FOOTPRINT::cmp_zones> aZones( Zones().begin(), Zones().end() );
-    std::set<ZONE*, FOOTPRINT::cmp_zones> bZones( aLibFP->Zones().begin(), aLibFP->Zones().end() );
+    std::set<ZONE*, ZONE::cmp_zones> aZones( Zones().begin(), Zones().end() );
+    std::set<ZONE*, ZONE::cmp_zones> bZones( aLibFP->Zones().begin(), aLibFP->Zones().end() );
 
     if( aZones.size() != bZones.size() )
     {

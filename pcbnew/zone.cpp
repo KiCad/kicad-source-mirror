@@ -279,6 +279,141 @@ BOARD_ITEM* ZONE::Duplicate( bool addToParentGroup, BOARD_COMMIT* aCommit ) cons
 }
 
 
+/**
+ * Order two zone outlines, treating a zone with no allocated outline as empty.
+ */
+static int compareZoneOutlines( const ZONE* aFirst, const ZONE* aSecond )
+{
+    const SHAPE_POLY_SET* first = aFirst->Outline();
+    const SHAPE_POLY_SET* second = aSecond->Outline();
+
+    const int firstVertices = first ? first->TotalVertices() : 0;
+    const int secondVertices = second ? second->TotalVertices() : 0;
+
+    if( firstVertices != secondVertices )
+        return firstVertices < secondVertices ? -1 : 1;
+
+    for( int ii = 0; ii < firstVertices; ++ii )
+    {
+        if( int cmp = LexicographicalCompare( first->CVertex( ii ), second->CVertex( ii ) ) )
+            return cmp;
+    }
+
+    return 0;
+}
+
+
+bool ZONE::cmp_zones::operator()( const ZONE* a, const ZONE* b ) const
+{
+    // Sort zones layer by layer first
+    if( a->GetLayerSet() != b->GetLayerSet() )
+        return a->GetLayerSet().Seq() < b->GetLayerSet().Seq();
+
+    // Separate teardrop areas from non-teardrop areas
+    if( a->IsTeardropArea() != b->IsTeardropArea() )
+        return b->IsTeardropArea();
+
+    if( a->IsTeardropArea() )
+    {
+        if( a->GetTeardropAreaType() != b->GetTeardropAreaType() )
+            return a->GetTeardropAreaType() < b->GetTeardropAreaType();
+    }
+
+    if( a->GetAssignedPriority() != b->GetAssignedPriority() )
+        return a->GetAssignedPriority() < b->GetAssignedPriority();
+
+    // Files name nets and a load numbers them in order of appearance, so codes don't survive a save
+    if( a->GetNet() != b->GetNet() )
+    {
+        if( int cmp = a->GetNetname().Cmp( b->GetNetname() ) )
+            return cmp < 0;
+    }
+
+    if( a->GetZoneName() != b->GetZoneName() )
+        return StrNumCmp( a->GetZoneName(), b->GetZoneName() ) < 0;
+
+    if( a->GetIsRuleArea() != b->GetIsRuleArea() )
+        return a->GetIsRuleArea() < b->GetIsRuleArea();
+
+    if( a->GetIsRuleArea() )
+    {
+        if( a->GetPlacementAreaEnabled() != b->GetPlacementAreaEnabled() )
+            return a->GetPlacementAreaEnabled() < b->GetPlacementAreaEnabled();
+
+        if( a->GetPlacementAreaEnabled() )
+        {
+            if( a->GetPlacementAreaSource() != b->GetPlacementAreaSource() )
+                return StrNumCmp( a->GetPlacementAreaSource(), b->GetPlacementAreaSource() ) < 0;
+        }
+        else
+        {
+            if( a->GetDoNotAllowZoneFills() != b->GetDoNotAllowZoneFills() )
+                return a->GetDoNotAllowZoneFills() < b->GetDoNotAllowZoneFills();
+
+            if( a->GetDoNotAllowFootprints() != b->GetDoNotAllowFootprints() )
+                return a->GetDoNotAllowFootprints() < b->GetDoNotAllowFootprints();
+
+            if( a->GetDoNotAllowPads() != b->GetDoNotAllowPads() )
+                return a->GetDoNotAllowPads() < b->GetDoNotAllowPads();
+
+            if( a->GetDoNotAllowTracks() != b->GetDoNotAllowTracks() )
+                return a->GetDoNotAllowTracks() < b->GetDoNotAllowTracks();
+
+            if( a->GetDoNotAllowVias() != b->GetDoNotAllowVias() )
+                return a->GetDoNotAllowVias() < b->GetDoNotAllowVias();
+        }
+    }
+    else
+    {
+        if( a->GetPadConnection() != b->GetPadConnection() )
+            return a->GetPadConnection() < b->GetPadConnection();
+
+        if( a->GetCornerSmoothingType() != b->GetCornerSmoothingType() )
+            return a->GetCornerSmoothingType() < b->GetCornerSmoothingType();
+
+        if( a->GetCornerRadius() != b->GetCornerRadius() )
+            return a->GetCornerRadius() < b->GetCornerRadius();
+
+        if( a->GetIslandRemovalMode() != b->GetIslandRemovalMode() )
+            return a->GetIslandRemovalMode() < b->GetIslandRemovalMode();
+
+        if( a->GetMinIslandArea() != b->GetMinIslandArea() )
+            return a->GetMinIslandArea() < b->GetMinIslandArea();
+
+        if( a->GetThermalReliefGap() != b->GetThermalReliefGap() )
+            return a->GetThermalReliefGap() < b->GetThermalReliefGap();
+
+        if( a->GetThermalReliefSpokeWidth() != b->GetThermalReliefSpokeWidth() )
+            return a->GetThermalReliefSpokeWidth() < b->GetThermalReliefSpokeWidth();
+
+        if( a->GetFillMode() != b->GetFillMode() )
+            return a->GetFillMode() < b->GetFillMode();
+
+        if( a->GetLocalClearance() != b->GetLocalClearance() )
+            return a->GetLocalClearance() < b->GetLocalClearance();
+    }
+
+    if( a->GetHatchStyle() != b->GetHatchStyle() )
+        return a->GetHatchStyle() < b->GetHatchStyle();
+
+    if( a->GetHatchGap() != b->GetHatchGap() )
+        return a->GetHatchGap() < b->GetHatchGap();
+
+    // Outline is the last check because this is the most likely thing for a user to change
+    // and we ideally want that never to move the zone around in the file.
+    // Same-net teardrops likely do end up here.
+    if( int cmp = compareZoneOutlines( a, b ) )
+        return cmp < 0;
+
+    // UUID can be null for teardrops, so we can theoretically pass here
+    if( a->m_Uuid != b->m_Uuid )
+        return a->m_Uuid < b->m_Uuid;
+
+    // Finally fall back on pointer value
+    return a < b;
+}
+
+
 void ZONE::Serialize( google::protobuf::Any& aContainer ) const
 {
     using namespace kiapi::board;
