@@ -25,6 +25,7 @@
 
 #include <atomic>
 #include <memory>
+#include <optional>
 #include <sch_io/sch_io.h>
 #include <sch_io/sch_io_mgr.h>
 #include <sch_file_versions.h>
@@ -160,7 +161,8 @@ private:
     void loadFile( const wxString& aFileName, SCH_SHEET* aSheet );
 
     void saveSymbol( SCH_SYMBOL* aSymbol, const SCHEMATIC& aSchematic,
-                     const SCH_SHEET_LIST& aSheetList, bool aForClipboard,
+                     const SCH_SHEET_LIST& aSheetList,
+                     const std::optional<SCH_SHEET_PATH>& aOrdinalPath, bool aForClipboard,
                      const SCH_SHEET_PATH* aRelativePath = nullptr );
     void saveField( SCH_FIELD* aField );
     void saveBitmap( const SCH_BITMAP& aBitmap );

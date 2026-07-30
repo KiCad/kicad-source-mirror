@@ -788,6 +788,8 @@ void SCH_WRITER_V10::Format( SCH_SHEET* aSheet )
 
     wxCHECK( screen, /* void */ );
 
+    std::optional<SCH_SHEET_PATH> ordinalPath = sheets.GetOrdinalPath( screen );
+
     // If we've requested to embed the fonts in the schematic, do so.
     // Otherwise, clear the embedded fonts from the schematic. Embedded
     // fonts will be used if available
@@ -834,7 +836,9 @@ void SCH_WRITER_V10::Format( SCH_SHEET* aSheet )
     {
         switch( item->Type() )
         {
-        case SCH_SYMBOL_T: saveSymbol( static_cast<SCH_SYMBOL*>( item ), *m_schematic, sheets, false ); break;
+        case SCH_SYMBOL_T:
+            saveSymbol( static_cast<SCH_SYMBOL*>( item ), *m_schematic, sheets, ordinalPath, false );
+            break;
 
         case SCH_BITMAP_T: saveBitmap( static_cast<SCH_BITMAP&>( *item ) ); break;
 
@@ -891,7 +895,8 @@ void SCH_WRITER_V10::Format( SCH_SHEET* aSheet )
 
 
 void SCH_WRITER_V10::saveSymbol( SCH_SYMBOL* aSymbol, const SCHEMATIC& aSchematic, const SCH_SHEET_LIST& aSheetList,
-                                 bool aForClipboard, const SCH_SHEET_PATH* aRelativePath )
+                                 const std::optional<SCH_SHEET_PATH>& aOrdinalPath, bool aForClipboard,
+                                 const SCH_SHEET_PATH* aRelativePath )
 {
     wxCHECK_RET( aSymbol != nullptr && m_out != nullptr, "" );
 
@@ -947,23 +952,12 @@ void SCH_WRITER_V10::saveSymbol( SCH_SYMBOL* aSymbol, const SCHEMATIC& aSchemati
 
     ordinalInstance.m_Reference = aSymbol->GetPrefix();
 
-    const SCH_SCREEN* parentScreen = static_cast<const SCH_SCREEN*>( aSymbol->GetParent() );
-
-    wxASSERT( parentScreen );
-
-    if( parentScreen && m_schematic )
-    {
-        std::optional<SCH_SHEET_PATH> ordinalPath = m_schematic->Hierarchy().GetOrdinalPath( parentScreen );
-
-        // Design blocks are saved from a temporary sheet & screen which will not be found in
-        // the schematic, and will therefore have no ordinal path.
-        // wxASSERT( ordinalPath );
-
-        if( ordinalPath )
-            aSymbol->GetInstance( ordinalInstance, ordinalPath->Path() );
-        else if( aSymbol->GetInstances().size() )
-            ordinalInstance = aSymbol->GetInstances()[0];
-    }
+    // Design blocks are saved from a temporary sheet & screen which will not be found in
+    // the schematic, and will therefore have no ordinal path.
+    if( aOrdinalPath )
+        aSymbol->GetInstance( ordinalInstance, aOrdinalPath->Path() );
+    else if( aSymbol->GetInstances().size() )
+        ordinalInstance = aSymbol->GetInstances()[0];
 
     int unit = ordinalInstance.m_Unit;
 

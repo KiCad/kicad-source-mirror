@@ -2176,11 +2176,36 @@ std::optional<SCH_SHEET_PATH> SCH_SHEET_LIST::GetOrdinalPath( const SCH_SCREEN* 
     if( !aScreen )
         return std::nullopt;
 
+    const SCH_SHEET_PATH* ordinal = nullptr;
+    wxString              ordinalPageNumber;
+
     for( const SCH_SHEET_PATH& path: *this )
     {
-        if( path.LastScreen() == aScreen )
-            return std::optional<SCH_SHEET_PATH>( path );
+        if( path.LastScreen() != aScreen )
+            continue;
+
+        wxString pageNumber = path.GetPageNumber();
+
+        if( !ordinal )
+        {
+            ordinal = &path;
+            ordinalPageNumber = pageNumber;
+            continue;
+        }
+
+        int cmp = SCH_SHEET::ComparePageNum( pageNumber, ordinalPageNumber );
+
+        // This list tie-breaks equal page numbers on the canvas position of the sheet symbols,
+        // so deferring to its order would let a move rewrite the reference designators
+        if( cmp < 0 || ( cmp == 0 && path.Path() < ordinal->Path() ) )
+        {
+            ordinal = &path;
+            ordinalPageNumber = pageNumber;
+        }
     }
+
+    if( ordinal )
+        return std::optional<SCH_SHEET_PATH>( *ordinal );
 
     return std::nullopt;
 }

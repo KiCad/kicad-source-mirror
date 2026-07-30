@@ -30,7 +30,10 @@
 #include <sch_sheet_path.h>
 
 #include <wildcards_and_files_ext.h>
+#include <base_units.h>
 #include <eeschema_helpers.h>
+#include <richio.h>
+#include <sch_io/kicad_sexpr/sch_io_kicad_sexpr.h>
 #include <sch_screen.h>
 #include <sch_sheet.h>
 #include <schematic.h>
@@ -287,6 +290,144 @@ BOOST_AUTO_TEST_CASE( PathIsSafeOnSharedPaths )
         thread.join();
 
     BOOST_CHECK_EQUAL( mismatches.load(), 0u );
+}
+
+
+BOOST_AUTO_TEST_SUITE_END()
+
+
+/// Find the first sheet path backed by \a aFileName
+static const SCH_SHEET_PATH* findPathByFileName( const SCH_SHEET_LIST& aHierarchy,
+                                                 const wxString& aFileName )
+{
+    for( const SCH_SHEET_PATH& path : aHierarchy )
+    {
+        if( path.LastScreen() && path.LastScreen()->GetFileName().EndsWith( aFileName ) )
+            return &path;
+    }
+
+    return nullptr;
+}
+
+
+/// Serialize the screen of \a aSheet through the production save path
+static std::string formatSheet( SCH_SHEET* aSheet, SCHEMATIC* aSchematic )
+{
+    SCH_IO_KICAD_SEXPR io;
+    STRING_FORMATTER   formatter;
+
+    io.FormatSchematicToFormatter( &formatter, aSheet, aSchematic );
+
+    return formatter.GetString();
+}
+
+
+/// Drag the last sheet symbol on \a aScreen above the first one
+static void moveLastSheetSymbolToTop( SCH_SCREEN* aScreen )
+{
+    std::vector<SCH_ITEM*> sheets;
+    aScreen->GetSheets( &sheets );
+
+    BOOST_REQUIRE( sheets.size() > 1 );
+
+    SCH_SHEET* first = static_cast<SCH_SHEET*>( sheets.front() );
+    SCH_SHEET* last = static_cast<SCH_SHEET*>( sheets.back() );
+
+    last->SetPosition( first->GetPosition() - VECTOR2I( 0, schIUScale.mmToIU( 10 ) ) );
+}
+
+
+class TEST_SCH_ORDINAL_PATH_FIXTURE : public KI_TEST::SCHEMATIC_TEST_FIXTURE
+{
+public:
+    /// Load verbatim, so the page numbers stay as the file holds them
+    void Load( const wxString& aRelativePath, const wxString& aBaseName )
+    {
+        wxFileName fn( wxString::Format( wxS( "%s%s" ), KI_TEST::GetEeschemaTestDataDir(),
+                                         aRelativePath ),
+                       aBaseName, FILEEXT::KiCadSchematicFileExtension );
+
+        LoadSchematic( fn );
+        BOOST_REQUIRE( m_schematic );
+    }
+};
+
+
+BOOST_FIXTURE_TEST_SUITE( SchSheetPathOrdinal, TEST_SCH_ORDINAL_PATH_FIXTURE )
+
+
+// sub2 has two unnumbered instances annotated R1/R2 and R3/R4, so the ordinal decides what its file holds
+BOOST_AUTO_TEST_CASE( OrdinalPathIgnoresSheetSymbolPosition )
+{
+    Load( wxS( "netlists/hierarchy_aliases" ), wxS( "hierarchy_aliases" ) );
+
+    SCH_SHEET_LIST        hierarchy = m_schematic->Hierarchy();
+    const SCH_SHEET_PATH* sub2 = findPathByFileName( hierarchy, wxS( "sub2.kicad_sch" ) );
+
+    BOOST_REQUIRE( sub2 );
+
+    SCH_SHEET*  sub2Sheet = sub2->Last();
+    SCH_SCREEN* sub2Screen = sub2->LastScreen();
+
+    BOOST_REQUIRE( hierarchy.GetOrdinalPath( sub2Screen ) );
+
+    wxString    ordinalBefore = hierarchy.GetOrdinalPath( sub2Screen )->Path().AsString();
+    std::string savedBefore = formatSheet( sub2Sheet, m_schematic.get() );
+
+    // R1 is the first instance's reference and is what the shared file holds today
+    BOOST_CHECK( savedBefore.find( "\"Reference\" \"R1\"" ) != std::string::npos );
+
+    // The unrelated edit, one level up and nowhere near sub2
+    moveLastSheetSymbolToTop( m_schematic->RootScreen() );
+    m_schematic->RefreshHierarchy();
+
+    hierarchy = m_schematic->Hierarchy();
+
+    BOOST_REQUIRE( hierarchy.GetOrdinalPath( sub2Screen ) );
+
+    BOOST_CHECK_EQUAL( hierarchy.GetOrdinalPath( sub2Screen )->Path().AsString(), ordinalBefore );
+    BOOST_CHECK( formatSheet( sub2Sheet, m_schematic.get() ) == savedBefore );
+}
+
+
+// Four copies of one sheet each hold four copies of another and no instance carries a page number
+BOOST_AUTO_TEST_CASE( OrdinalPathStableInReplicatedHierarchy )
+{
+    Load( wxS( "issue14787" ), wxS( "issue14787" ) );
+
+    SCH_SHEET_LIST        hierarchy = m_schematic->Hierarchy();
+    const SCH_SHEET_PATH* motor = findPathByFileName( hierarchy, wxS( "Motor_Driver.kicad_sch" ) );
+    const SCH_SHEET_PATH* driver = findPathByFileName( hierarchy, wxS( "DRV8311P.kicad_sch" ) );
+    const SCH_SHEET_PATH* sense = findPathByFileName( hierarchy, wxS( "VSENSE.kicad_sch" ) );
+
+    BOOST_REQUIRE( motor );
+    BOOST_REQUIRE( driver );
+    BOOST_REQUIRE( sense );
+
+    SCH_SCREEN* motorScreen = motor->LastScreen();
+    SCH_SCREEN* driverScreen = driver->LastScreen();
+    SCH_SCREEN* senseScreen = sense->LastScreen();
+    SCH_SHEET*  senseSheet = sense->Last();
+
+    BOOST_REQUIRE( hierarchy.GetOrdinalPath( driverScreen ) );
+    BOOST_REQUIRE( hierarchy.GetOrdinalPath( senseScreen ) );
+
+    wxString    driverBefore = hierarchy.GetOrdinalPath( driverScreen )->Path().AsString();
+    wxString    senseBefore = hierarchy.GetOrdinalPath( senseScreen )->Path().AsString();
+    std::string savedBefore = formatSheet( senseSheet, m_schematic.get() );
+
+    // The unrelated edit from the report, rearranging sheet symbols one level up
+    moveLastSheetSymbolToTop( motorScreen );
+    m_schematic->RefreshHierarchy();
+
+    hierarchy = m_schematic->Hierarchy();
+
+    BOOST_REQUIRE( hierarchy.GetOrdinalPath( driverScreen ) );
+    BOOST_REQUIRE( hierarchy.GetOrdinalPath( senseScreen ) );
+
+    BOOST_CHECK_EQUAL( hierarchy.GetOrdinalPath( driverScreen )->Path().AsString(), driverBefore );
+    BOOST_CHECK_EQUAL( hierarchy.GetOrdinalPath( senseScreen )->Path().AsString(), senseBefore );
+    BOOST_CHECK( formatSheet( senseSheet, m_schematic.get() ) == savedBefore );
 }
 
 

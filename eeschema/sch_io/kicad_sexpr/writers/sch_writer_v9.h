@@ -20,6 +20,7 @@
 #pragma once
 
 #include <memory>
+#include <optional>
 #include <vector>
 #include <wx/string.h>
 
@@ -66,7 +67,8 @@ private:
     void Format( SCH_SHEET* aSheet );
 
     void saveSymbol( SCH_SYMBOL* aSymbol, const SCHEMATIC& aSchematic, const SCH_SHEET_LIST& aSheetList,
-                     bool aForClipboard, const SCH_SHEET_PATH* aRelativePath = nullptr );
+                     const std::optional<SCH_SHEET_PATH>& aOrdinalPath, bool aForClipboard,
+                     const SCH_SHEET_PATH* aRelativePath = nullptr );
 
     void saveField( SCH_FIELD* aField );
 

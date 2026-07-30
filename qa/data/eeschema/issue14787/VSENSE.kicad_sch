@@ -1,0 +1,684 @@
+(kicad_sch (version 20230121) (generator eeschema)
+
+  (uuid 2eb167fe-8d78-4077-a611-e8a070d0e04e)
+
+  (paper "A4")
+
+  (lib_symbols
+    (symbol "Device:C" (pin_numbers hide) (pin_names (offset 0.254)) (in_bom yes) (on_board yes)
+      (property "Reference" "C" (at 0.635 2.54 0)
+        (effects (font (size 1.27 1.27)) (justify left))
+      )
+      (property "Value" "C" (at 0.635 -2.54 0)
+        (effects (font (size 1.27 1.27)) (justify left))
+      )
+      (property "Footprint" "" (at 0.9652 -3.81 0)
+        (effects (font (size 1.27 1.27)) hide)
+      )
+      (property "Datasheet" "~" (at 0 0 0)
+        (effects (font (size 1.27 1.27)) hide)
+      )
+      (property "ki_keywords" "cap capacitor" (at 0 0 0)
+        (effects (font (size 1.27 1.27)) hide)
+      )
+      (property "ki_description" "Unpolarized capacitor" (at 0 0 0)
+        (effects (font (size 1.27 1.27)) hide)
+      )
+      (property "ki_fp_filters" "C_*" (at 0 0 0)
+        (effects (font (size 1.27 1.27)) hide)
+      )
+      (symbol "C_0_1"
+        (polyline
+          (pts
+            (xy -2.032 -0.762)
+            (xy 2.032 -0.762)
+          )
+          (stroke (width 0.508) (type default))
+          (fill (type none))
+        )
+        (polyline
+          (pts
+            (xy -2.032 0.762)
+            (xy 2.032 0.762)
+          )
+          (stroke (width 0.508) (type default))
+          (fill (type none))
+        )
+      )
+      (symbol "C_1_1"
+        (pin passive line (at 0 3.81 270) (length 2.794)
+          (name "~" (effects (font (size 1.27 1.27))))
+          (number "1" (effects (font (size 1.27 1.27))))
+        )
+        (pin passive line (at 0 -3.81 90) (length 2.794)
+          (name "~" (effects (font (size 1.27 1.27))))
+          (number "2" (effects (font (size 1.27 1.27))))
+        )
+      )
+    )
+    (symbol "Device:R" (pin_numbers hide) (pin_names (offset 0)) (in_bom yes) (on_board yes)
+      (property "Reference" "R" (at 2.032 0 90)
+        (effects (font (size 1.27 1.27)))
+      )
+      (property "Value" "R" (at 0 0 90)
+        (effects (font (size 1.27 1.27)))
+      )
+      (property "Footprint" "" (at -1.778 0 90)
+        (effects (font (size 1.27 1.27)) hide)
+      )
+      (property "Datasheet" "~" (at 0 0 0)
+        (effects (font (size 1.27 1.27)) hide)
+      )
+      (property "ki_keywords" "R res resistor" (at 0 0 0)
+        (effects (font (size 1.27 1.27)) hide)
+      )
+      (property "ki_description" "Resistor" (at 0 0 0)
+        (effects (font (size 1.27 1.27)) hide)
+      )
+      (property "ki_fp_filters" "R_*" (at 0 0 0)
+        (effects (font (size 1.27 1.27)) hide)
+      )
+      (symbol "R_0_1"
+        (rectangle (start -1.016 -2.54) (end 1.016 2.54)
+          (stroke (width 0.254) (type default))
+          (fill (type none))
+        )
+      )
+      (symbol "R_1_1"
+        (pin passive line (at 0 3.81 270) (length 1.27)
+          (name "~" (effects (font (size 1.27 1.27))))
+          (number "1" (effects (font (size 1.27 1.27))))
+        )
+        (pin passive line (at 0 -3.81 90) (length 1.27)
+          (name "~" (effects (font (size 1.27 1.27))))
+          (number "2" (effects (font (size 1.27 1.27))))
+        )
+      )
+    )
+    (symbol "power:GND" (power) (pin_names (offset 0)) (in_bom yes) (on_board yes)
+      (property "Reference" "#PWR" (at 0 -6.35 0)
+        (effects (font (size 1.27 1.27)) hide)
+      )
+      (property "Value" "GND" (at 0 -3.81 0)
+        (effects (font (size 1.27 1.27)))
+      )
+      (property "Footprint" "" (at 0 0 0)
+        (effects (font (size 1.27 1.27)) hide)
+      )
+      (property "Datasheet" "" (at 0 0 0)
+        (effects (font (size 1.27 1.27)) hide)
+      )
+      (property "ki_keywords" "global power" (at 0 0 0)
+        (effects (font (size 1.27 1.27)) hide)
+      )
+      (property "ki_description" "Power symbol creates a global label with name \"GND\" , ground" (at 0 0 0)
+        (effects (font (size 1.27 1.27)) hide)
+      )
+      (symbol "GND_0_1"
+        (polyline
+          (pts
+            (xy 0 0)
+            (xy 0 -1.27)
+            (xy 1.27 -1.27)
+            (xy 0 -2.54)
+            (xy -1.27 -1.27)
+            (xy 0 -1.27)
+          )
+          (stroke (width 0) (type default))
+          (fill (type none))
+        )
+      )
+      (symbol "GND_1_1"
+        (pin power_in line (at 0 0 270) (length 0) hide
+          (name "GND" (effects (font (size 1.27 1.27))))
+          (number "1" (effects (font (size 1.27 1.27))))
+        )
+      )
+    )
+  )
+
+  (junction (at 146.05 93.98) (diameter 0) (color 0 0 0 0)
+    (uuid e5d4fb95-55f4-4dcb-94ab-b155c2738af6)
+  )
+  (junction (at 146.05 105.41) (diameter 0) (color 0 0 0 0)
+    (uuid fb6961ed-f553-484a-bdfd-51f006cf3eed)
+  )
+  (junction (at 161.29 93.98) (diameter 0) (color 0 0 0 0)
+    (uuid ff77e802-a3c6-4434-965b-956c02f7fb25)
+  )
+
+  (wire (pts (xy 146.05 91.44) (xy 146.05 93.98))
+    (stroke (width 0) (type default))
+    (uuid 360f7f17-2d15-4f52-a79a-ebcfba208d27)
+  )
+  (wire (pts (xy 161.29 93.98) (xy 146.05 93.98))
+    (stroke (width 0) (type default))
+    (uuid 369584eb-7ed5-4236-807c-2f9a61f2e856)
+  )
+  (wire (pts (xy 146.05 78.74) (xy 146.05 83.82))
+    (stroke (width 0) (type default))
+    (uuid 3d579119-36a7-441d-ae76-6064393f8063)
+  )
+  (wire (pts (xy 138.43 78.74) (xy 146.05 78.74))
+    (stroke (width 0) (type default))
+    (uuid 69ae5e51-973e-4cb8-8487-ede99967a7cb)
+  )
+  (wire (pts (xy 146.05 105.41) (xy 146.05 107.95))
+    (stroke (width 0) (type default))
+    (uuid 6e5fb774-4032-4123-9571-3b7edd7496cd)
+  )
+  (wire (pts (xy 161.29 93.98) (xy 168.91 93.98))
+    (stroke (width 0) (type default))
+    (uuid 8ddc4a7c-76fb-4f43-876a-a46de9438bf3)
+  )
+  (wire (pts (xy 146.05 104.14) (xy 146.05 105.41))
+    (stroke (width 0) (type default))
+    (uuid 93bcfd40-2cfd-48e5-8527-34527641a4ec)
+  )
+  (wire (pts (xy 161.29 105.41) (xy 146.05 105.41))
+    (stroke (width 0) (type default))
+    (uuid e1df35db-3c94-4b58-9d09-c81ab63980ec)
+  )
+  (wire (pts (xy 161.29 104.14) (xy 161.29 105.41))
+    (stroke (width 0) (type default))
+    (uuid e294c3f8-b3e0-4a8e-b69e-7ee28ad7aff3)
+  )
+  (wire (pts (xy 161.29 96.52) (xy 161.29 93.98))
+    (stroke (width 0) (type default))
+    (uuid e4fb164c-f0cf-4244-845b-9f8baf0eeea9)
+  )
+  (wire (pts (xy 146.05 93.98) (xy 146.05 96.52))
+    (stroke (width 0) (type default))
+    (uuid fe68bae2-3fb1-4f82-8298-bc759841dab6)
+  )
+
+  (hierarchical_label "VSENSE" (shape output) (at 168.91 93.98 0) (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify left))
+    (uuid 32e41bac-d05b-418b-8eed-a72733ce55a2)
+  )
+  (hierarchical_label "OUT" (shape input) (at 138.43 78.74 180) (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify right))
+    (uuid 38c10ecc-83b5-4ab8-919c-b0e0dfcb7f0e)
+  )
+
+  (symbol (lib_id "Device:R") (at 146.05 100.33 0) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced)
+    (uuid 2e6745df-6d5d-4020-bacb-3514d4c5ce41)
+    (property "Reference" "R35" (at 148.59 99.06 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Value" "10.5K 1%" (at 148.59 101.6 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Footprint" "" (at 144.272 100.33 90)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+    (property "Datasheet" "~" (at 146.05 100.33 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+    (pin "1" (uuid 3f33ed2f-9838-4aec-af18-26f35b9f2edf))
+    (pin "2" (uuid e3102cf8-b3cf-42b8-bb39-f2acd2502f0a))
+    (instances
+      (project "issue14787"
+        (path "/560a1e7a-b8c0-4038-8d5c-2c5da056c64d/08a46ce5-b694-4df5-8a7c-74370d2ba654/b06059ad-c883-4da6-993d-b6db422670c0/596700e7-e310-4bf1-865d-57c62a18d224"
+          (reference "R35") (unit 1)
+        )
+        (path "/560a1e7a-b8c0-4038-8d5c-2c5da056c64d/08a46ce5-b694-4df5-8a7c-74370d2ba654/b06059ad-c883-4da6-993d-b6db422670c0/f77a393a-af9a-44bd-92e5-3754c548683c"
+          (reference "R35") (unit 1)
+        )
+        (path "/560a1e7a-b8c0-4038-8d5c-2c5da056c64d/08a46ce5-b694-4df5-8a7c-74370d2ba654/b06059ad-c883-4da6-993d-b6db422670c0/88d07e08-cb86-4231-b042-0ac22259b3cd"
+          (reference "R35") (unit 1)
+        )
+        (path "/560a1e7a-b8c0-4038-8d5c-2c5da056c64d/08a46ce5-b694-4df5-8a7c-74370d2ba654/b06059ad-c883-4da6-993d-b6db422670c0/fb48db27-0c69-439a-b608-7a85a964ae51"
+          (reference "R35") (unit 1)
+        )
+        (path "/560a1e7a-b8c0-4038-8d5c-2c5da056c64d/08a46ce5-b694-4df5-8a7c-74370d2ba654/ca27aa22-9325-4126-ae81-4bee5fc6d2ed/f77a393a-af9a-44bd-92e5-3754c548683c"
+          (reference "R35") (unit 1)
+        )
+        (path "/560a1e7a-b8c0-4038-8d5c-2c5da056c64d/08a46ce5-b694-4df5-8a7c-74370d2ba654/ca27aa22-9325-4126-ae81-4bee5fc6d2ed/88d07e08-cb86-4231-b042-0ac22259b3cd"
+          (reference "R35") (unit 1)
+        )
+        (path "/560a1e7a-b8c0-4038-8d5c-2c5da056c64d/08a46ce5-b694-4df5-8a7c-74370d2ba654/ca27aa22-9325-4126-ae81-4bee5fc6d2ed/fb48db27-0c69-439a-b608-7a85a964ae51"
+          (reference "R35") (unit 1)
+        )
+        (path "/560a1e7a-b8c0-4038-8d5c-2c5da056c64d/08a46ce5-b694-4df5-8a7c-74370d2ba654/ca27aa22-9325-4126-ae81-4bee5fc6d2ed/596700e7-e310-4bf1-865d-57c62a18d224"
+          (reference "R35") (unit 1)
+        )
+        (path "/560a1e7a-b8c0-4038-8d5c-2c5da056c64d/08a46ce5-b694-4df5-8a7c-74370d2ba654/8c043e24-3186-42d4-bb6e-53d84e52d806/f77a393a-af9a-44bd-92e5-3754c548683c"
+          (reference "R35") (unit 1)
+        )
+        (path "/560a1e7a-b8c0-4038-8d5c-2c5da056c64d/08a46ce5-b694-4df5-8a7c-74370d2ba654/8c043e24-3186-42d4-bb6e-53d84e52d806/88d07e08-cb86-4231-b042-0ac22259b3cd"
+          (reference "R35") (unit 1)
+        )
+        (path "/560a1e7a-b8c0-4038-8d5c-2c5da056c64d/08a46ce5-b694-4df5-8a7c-74370d2ba654/8c043e24-3186-42d4-bb6e-53d84e52d806/fb48db27-0c69-439a-b608-7a85a964ae51"
+          (reference "R35") (unit 1)
+        )
+        (path "/560a1e7a-b8c0-4038-8d5c-2c5da056c64d/08a46ce5-b694-4df5-8a7c-74370d2ba654/8c043e24-3186-42d4-bb6e-53d84e52d806/596700e7-e310-4bf1-865d-57c62a18d224"
+          (reference "R35") (unit 1)
+        )
+        (path "/560a1e7a-b8c0-4038-8d5c-2c5da056c64d/08a46ce5-b694-4df5-8a7c-74370d2ba654/f64ddaea-661c-46ee-940e-b33c3e9601ad/f77a393a-af9a-44bd-92e5-3754c548683c"
+          (reference "R35") (unit 1)
+        )
+        (path "/560a1e7a-b8c0-4038-8d5c-2c5da056c64d/08a46ce5-b694-4df5-8a7c-74370d2ba654/f64ddaea-661c-46ee-940e-b33c3e9601ad/88d07e08-cb86-4231-b042-0ac22259b3cd"
+          (reference "R35") (unit 1)
+        )
+        (path "/560a1e7a-b8c0-4038-8d5c-2c5da056c64d/08a46ce5-b694-4df5-8a7c-74370d2ba654/f64ddaea-661c-46ee-940e-b33c3e9601ad/fb48db27-0c69-439a-b608-7a85a964ae51"
+          (reference "R35") (unit 1)
+        )
+        (path "/560a1e7a-b8c0-4038-8d5c-2c5da056c64d/08a46ce5-b694-4df5-8a7c-74370d2ba654/f64ddaea-661c-46ee-940e-b33c3e9601ad/596700e7-e310-4bf1-865d-57c62a18d224"
+          (reference "R35") (unit 1)
+        )
+      )
+      (project "tms570-foc-controller"
+        (path "/80827296-ad95-434c-9c1a-86bbc928a26c/08a46ce5-b694-4df5-8a7c-74370d2ba654/8c043e24-3186-42d4-bb6e-53d84e52d806/596700e7-e310-4bf1-865d-57c62a18d224"
+          (reference "R53") (unit 1)
+        )
+        (path "/80827296-ad95-434c-9c1a-86bbc928a26c/08a46ce5-b694-4df5-8a7c-74370d2ba654/f64ddaea-661c-46ee-940e-b33c3e9601ad/88d07e08-cb86-4231-b042-0ac22259b3cd"
+          (reference "R35") (unit 1)
+        )
+        (path "/80827296-ad95-434c-9c1a-86bbc928a26c/08a46ce5-b694-4df5-8a7c-74370d2ba654/f64ddaea-661c-46ee-940e-b33c3e9601ad/596700e7-e310-4bf1-865d-57c62a18d224"
+          (reference "R51") (unit 1)
+        )
+        (path "/80827296-ad95-434c-9c1a-86bbc928a26c/08a46ce5-b694-4df5-8a7c-74370d2ba654/ca27aa22-9325-4126-ae81-4bee5fc6d2ed/596700e7-e310-4bf1-865d-57c62a18d224"
+          (reference "R49") (unit 1)
+        )
+        (path "/80827296-ad95-434c-9c1a-86bbc928a26c/08a46ce5-b694-4df5-8a7c-74370d2ba654/b06059ad-c883-4da6-993d-b6db422670c0/596700e7-e310-4bf1-865d-57c62a18d224"
+          (reference "R47") (unit 1)
+        )
+        (path "/80827296-ad95-434c-9c1a-86bbc928a26c/08a46ce5-b694-4df5-8a7c-74370d2ba654/8c043e24-3186-42d4-bb6e-53d84e52d806/fb48db27-0c69-439a-b608-7a85a964ae51"
+          (reference "R45") (unit 1)
+        )
+        (path "/80827296-ad95-434c-9c1a-86bbc928a26c/08a46ce5-b694-4df5-8a7c-74370d2ba654/f64ddaea-661c-46ee-940e-b33c3e9601ad/fb48db27-0c69-439a-b608-7a85a964ae51"
+          (reference "R43") (unit 1)
+        )
+        (path "/80827296-ad95-434c-9c1a-86bbc928a26c/08a46ce5-b694-4df5-8a7c-74370d2ba654/ca27aa22-9325-4126-ae81-4bee5fc6d2ed/fb48db27-0c69-439a-b608-7a85a964ae51"
+          (reference "R41") (unit 1)
+        )
+        (path "/80827296-ad95-434c-9c1a-86bbc928a26c/08a46ce5-b694-4df5-8a7c-74370d2ba654/b06059ad-c883-4da6-993d-b6db422670c0/fb48db27-0c69-439a-b608-7a85a964ae51"
+          (reference "R39") (unit 1)
+        )
+        (path "/80827296-ad95-434c-9c1a-86bbc928a26c/08a46ce5-b694-4df5-8a7c-74370d2ba654/8c043e24-3186-42d4-bb6e-53d84e52d806/88d07e08-cb86-4231-b042-0ac22259b3cd"
+          (reference "R37") (unit 1)
+        )
+        (path "/80827296-ad95-434c-9c1a-86bbc928a26c/08a46ce5-b694-4df5-8a7c-74370d2ba654/b06059ad-c883-4da6-993d-b6db422670c0"
+          (reference "R26") (unit 1)
+        )
+        (path "/80827296-ad95-434c-9c1a-86bbc928a26c/08a46ce5-b694-4df5-8a7c-74370d2ba654/ca27aa22-9325-4126-ae81-4bee5fc6d2ed/88d07e08-cb86-4231-b042-0ac22259b3cd"
+          (reference "R33") (unit 1)
+        )
+        (path "/80827296-ad95-434c-9c1a-86bbc928a26c/08a46ce5-b694-4df5-8a7c-74370d2ba654/b06059ad-c883-4da6-993d-b6db422670c0/88d07e08-cb86-4231-b042-0ac22259b3cd"
+          (reference "R31") (unit 1)
+        )
+        (path "/80827296-ad95-434c-9c1a-86bbc928a26c/08a46ce5-b694-4df5-8a7c-74370d2ba654/f64ddaea-661c-46ee-940e-b33c3e9601ad/f77a393a-af9a-44bd-92e5-3754c548683c"
+          (reference "R29") (unit 1)
+        )
+        (path "/80827296-ad95-434c-9c1a-86bbc928a26c/08a46ce5-b694-4df5-8a7c-74370d2ba654/8c043e24-3186-42d4-bb6e-53d84e52d806/f77a393a-af9a-44bd-92e5-3754c548683c"
+          (reference "R27") (unit 1)
+        )
+        (path "/80827296-ad95-434c-9c1a-86bbc928a26c/08a46ce5-b694-4df5-8a7c-74370d2ba654/ca27aa22-9325-4126-ae81-4bee5fc6d2ed/f77a393a-af9a-44bd-92e5-3754c548683c"
+          (reference "R25") (unit 1)
+        )
+        (path "/80827296-ad95-434c-9c1a-86bbc928a26c/08a46ce5-b694-4df5-8a7c-74370d2ba654/b06059ad-c883-4da6-993d-b6db422670c0/f77a393a-af9a-44bd-92e5-3754c548683c"
+          (reference "R23") (unit 1)
+        )
+        (path "/80827296-ad95-434c-9c1a-86bbc928a26c/08a46ce5-b694-4df5-8a7c-74370d2ba654/8c043e24-3186-42d4-bb6e-53d84e52d806"
+          (reference "R29") (unit 1)
+        )
+        (path "/80827296-ad95-434c-9c1a-86bbc928a26c/08a46ce5-b694-4df5-8a7c-74370d2ba654/f64ddaea-661c-46ee-940e-b33c3e9601ad"
+          (reference "R28") (unit 1)
+        )
+        (path "/80827296-ad95-434c-9c1a-86bbc928a26c/08a46ce5-b694-4df5-8a7c-74370d2ba654/ca27aa22-9325-4126-ae81-4bee5fc6d2ed"
+          (reference "R27") (unit 1)
+        )
+      )
+    )
+  )
+
+  (symbol (lib_id "Device:C") (at 161.29 100.33 0) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced)
+    (uuid 6c76b229-827c-41cf-8e86-f04d652acfbd)
+    (property "Reference" "C84" (at 165.1 99.06 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Value" "100nF 50V" (at 165.1 101.6 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Footprint" "" (at 162.2552 104.14 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+    (property "Datasheet" "~" (at 161.29 100.33 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+    (pin "1" (uuid 433627bc-7956-4c80-a1ec-22a321d7c504))
+    (pin "2" (uuid 22ad7286-4fbe-422c-8f00-0275646caabb))
+    (instances
+      (project "issue14787"
+        (path "/560a1e7a-b8c0-4038-8d5c-2c5da056c64d/08a46ce5-b694-4df5-8a7c-74370d2ba654/b06059ad-c883-4da6-993d-b6db422670c0/596700e7-e310-4bf1-865d-57c62a18d224"
+          (reference "C84") (unit 1)
+        )
+        (path "/560a1e7a-b8c0-4038-8d5c-2c5da056c64d/08a46ce5-b694-4df5-8a7c-74370d2ba654/b06059ad-c883-4da6-993d-b6db422670c0/f77a393a-af9a-44bd-92e5-3754c548683c"
+          (reference "C84") (unit 1)
+        )
+        (path "/560a1e7a-b8c0-4038-8d5c-2c5da056c64d/08a46ce5-b694-4df5-8a7c-74370d2ba654/b06059ad-c883-4da6-993d-b6db422670c0/88d07e08-cb86-4231-b042-0ac22259b3cd"
+          (reference "C84") (unit 1)
+        )
+        (path "/560a1e7a-b8c0-4038-8d5c-2c5da056c64d/08a46ce5-b694-4df5-8a7c-74370d2ba654/b06059ad-c883-4da6-993d-b6db422670c0/fb48db27-0c69-439a-b608-7a85a964ae51"
+          (reference "C84") (unit 1)
+        )
+        (path "/560a1e7a-b8c0-4038-8d5c-2c5da056c64d/08a46ce5-b694-4df5-8a7c-74370d2ba654/ca27aa22-9325-4126-ae81-4bee5fc6d2ed/f77a393a-af9a-44bd-92e5-3754c548683c"
+          (reference "C84") (unit 1)
+        )
+        (path "/560a1e7a-b8c0-4038-8d5c-2c5da056c64d/08a46ce5-b694-4df5-8a7c-74370d2ba654/ca27aa22-9325-4126-ae81-4bee5fc6d2ed/88d07e08-cb86-4231-b042-0ac22259b3cd"
+          (reference "C84") (unit 1)
+        )
+        (path "/560a1e7a-b8c0-4038-8d5c-2c5da056c64d/08a46ce5-b694-4df5-8a7c-74370d2ba654/ca27aa22-9325-4126-ae81-4bee5fc6d2ed/fb48db27-0c69-439a-b608-7a85a964ae51"
+          (reference "C84") (unit 1)
+        )
+        (path "/560a1e7a-b8c0-4038-8d5c-2c5da056c64d/08a46ce5-b694-4df5-8a7c-74370d2ba654/ca27aa22-9325-4126-ae81-4bee5fc6d2ed/596700e7-e310-4bf1-865d-57c62a18d224"
+          (reference "C84") (unit 1)
+        )
+        (path "/560a1e7a-b8c0-4038-8d5c-2c5da056c64d/08a46ce5-b694-4df5-8a7c-74370d2ba654/8c043e24-3186-42d4-bb6e-53d84e52d806/f77a393a-af9a-44bd-92e5-3754c548683c"
+          (reference "C84") (unit 1)
+        )
+        (path "/560a1e7a-b8c0-4038-8d5c-2c5da056c64d/08a46ce5-b694-4df5-8a7c-74370d2ba654/8c043e24-3186-42d4-bb6e-53d84e52d806/88d07e08-cb86-4231-b042-0ac22259b3cd"
+          (reference "C84") (unit 1)
+        )
+        (path "/560a1e7a-b8c0-4038-8d5c-2c5da056c64d/08a46ce5-b694-4df5-8a7c-74370d2ba654/8c043e24-3186-42d4-bb6e-53d84e52d806/fb48db27-0c69-439a-b608-7a85a964ae51"
+          (reference "C84") (unit 1)
+        )
+        (path "/560a1e7a-b8c0-4038-8d5c-2c5da056c64d/08a46ce5-b694-4df5-8a7c-74370d2ba654/8c043e24-3186-42d4-bb6e-53d84e52d806/596700e7-e310-4bf1-865d-57c62a18d224"
+          (reference "C84") (unit 1)
+        )
+        (path "/560a1e7a-b8c0-4038-8d5c-2c5da056c64d/08a46ce5-b694-4df5-8a7c-74370d2ba654/f64ddaea-661c-46ee-940e-b33c3e9601ad/f77a393a-af9a-44bd-92e5-3754c548683c"
+          (reference "C84") (unit 1)
+        )
+        (path "/560a1e7a-b8c0-4038-8d5c-2c5da056c64d/08a46ce5-b694-4df5-8a7c-74370d2ba654/f64ddaea-661c-46ee-940e-b33c3e9601ad/88d07e08-cb86-4231-b042-0ac22259b3cd"
+          (reference "C84") (unit 1)
+        )
+        (path "/560a1e7a-b8c0-4038-8d5c-2c5da056c64d/08a46ce5-b694-4df5-8a7c-74370d2ba654/f64ddaea-661c-46ee-940e-b33c3e9601ad/fb48db27-0c69-439a-b608-7a85a964ae51"
+          (reference "C84") (unit 1)
+        )
+        (path "/560a1e7a-b8c0-4038-8d5c-2c5da056c64d/08a46ce5-b694-4df5-8a7c-74370d2ba654/f64ddaea-661c-46ee-940e-b33c3e9601ad/596700e7-e310-4bf1-865d-57c62a18d224"
+          (reference "C84") (unit 1)
+        )
+      )
+      (project "tms570-foc-controller"
+        (path "/80827296-ad95-434c-9c1a-86bbc928a26c/08a46ce5-b694-4df5-8a7c-74370d2ba654/8c043e24-3186-42d4-bb6e-53d84e52d806/596700e7-e310-4bf1-865d-57c62a18d224"
+          (reference "C93") (unit 1)
+        )
+        (path "/80827296-ad95-434c-9c1a-86bbc928a26c/08a46ce5-b694-4df5-8a7c-74370d2ba654/f64ddaea-661c-46ee-940e-b33c3e9601ad/88d07e08-cb86-4231-b042-0ac22259b3cd"
+          (reference "C84") (unit 1)
+        )
+        (path "/80827296-ad95-434c-9c1a-86bbc928a26c/08a46ce5-b694-4df5-8a7c-74370d2ba654/f64ddaea-661c-46ee-940e-b33c3e9601ad/596700e7-e310-4bf1-865d-57c62a18d224"
+          (reference "C92") (unit 1)
+        )
+        (path "/80827296-ad95-434c-9c1a-86bbc928a26c/08a46ce5-b694-4df5-8a7c-74370d2ba654/ca27aa22-9325-4126-ae81-4bee5fc6d2ed/596700e7-e310-4bf1-865d-57c62a18d224"
+          (reference "C91") (unit 1)
+        )
+        (path "/80827296-ad95-434c-9c1a-86bbc928a26c/08a46ce5-b694-4df5-8a7c-74370d2ba654/b06059ad-c883-4da6-993d-b6db422670c0/596700e7-e310-4bf1-865d-57c62a18d224"
+          (reference "C90") (unit 1)
+        )
+        (path "/80827296-ad95-434c-9c1a-86bbc928a26c/08a46ce5-b694-4df5-8a7c-74370d2ba654/8c043e24-3186-42d4-bb6e-53d84e52d806/fb48db27-0c69-439a-b608-7a85a964ae51"
+          (reference "C89") (unit 1)
+        )
+        (path "/80827296-ad95-434c-9c1a-86bbc928a26c/08a46ce5-b694-4df5-8a7c-74370d2ba654/f64ddaea-661c-46ee-940e-b33c3e9601ad/fb48db27-0c69-439a-b608-7a85a964ae51"
+          (reference "C88") (unit 1)
+        )
+        (path "/80827296-ad95-434c-9c1a-86bbc928a26c/08a46ce5-b694-4df5-8a7c-74370d2ba654/ca27aa22-9325-4126-ae81-4bee5fc6d2ed/fb48db27-0c69-439a-b608-7a85a964ae51"
+          (reference "C87") (unit 1)
+        )
+        (path "/80827296-ad95-434c-9c1a-86bbc928a26c/08a46ce5-b694-4df5-8a7c-74370d2ba654/b06059ad-c883-4da6-993d-b6db422670c0/fb48db27-0c69-439a-b608-7a85a964ae51"
+          (reference "C86") (unit 1)
+        )
+        (path "/80827296-ad95-434c-9c1a-86bbc928a26c/08a46ce5-b694-4df5-8a7c-74370d2ba654/8c043e24-3186-42d4-bb6e-53d84e52d806/88d07e08-cb86-4231-b042-0ac22259b3cd"
+          (reference "C85") (unit 1)
+        )
+        (path "/80827296-ad95-434c-9c1a-86bbc928a26c/08a46ce5-b694-4df5-8a7c-74370d2ba654/b06059ad-c883-4da6-993d-b6db422670c0"
+          (reference "C78") (unit 1)
+        )
+        (path "/80827296-ad95-434c-9c1a-86bbc928a26c/08a46ce5-b694-4df5-8a7c-74370d2ba654/ca27aa22-9325-4126-ae81-4bee5fc6d2ed/88d07e08-cb86-4231-b042-0ac22259b3cd"
+          (reference "C83") (unit 1)
+        )
+        (path "/80827296-ad95-434c-9c1a-86bbc928a26c/08a46ce5-b694-4df5-8a7c-74370d2ba654/b06059ad-c883-4da6-993d-b6db422670c0/88d07e08-cb86-4231-b042-0ac22259b3cd"
+          (reference "C82") (unit 1)
+        )
+        (path "/80827296-ad95-434c-9c1a-86bbc928a26c/08a46ce5-b694-4df5-8a7c-74370d2ba654/f64ddaea-661c-46ee-940e-b33c3e9601ad/f77a393a-af9a-44bd-92e5-3754c548683c"
+          (reference "C81") (unit 1)
+        )
+        (path "/80827296-ad95-434c-9c1a-86bbc928a26c/08a46ce5-b694-4df5-8a7c-74370d2ba654/8c043e24-3186-42d4-bb6e-53d84e52d806/f77a393a-af9a-44bd-92e5-3754c548683c"
+          (reference "C80") (unit 1)
+        )
+        (path "/80827296-ad95-434c-9c1a-86bbc928a26c/08a46ce5-b694-4df5-8a7c-74370d2ba654/ca27aa22-9325-4126-ae81-4bee5fc6d2ed/f77a393a-af9a-44bd-92e5-3754c548683c"
+          (reference "C79") (unit 1)
+        )
+        (path "/80827296-ad95-434c-9c1a-86bbc928a26c/08a46ce5-b694-4df5-8a7c-74370d2ba654/b06059ad-c883-4da6-993d-b6db422670c0/f77a393a-af9a-44bd-92e5-3754c548683c"
+          (reference "C78") (unit 1)
+        )
+        (path "/80827296-ad95-434c-9c1a-86bbc928a26c/08a46ce5-b694-4df5-8a7c-74370d2ba654/8c043e24-3186-42d4-bb6e-53d84e52d806"
+          (reference "C81") (unit 1)
+        )
+        (path "/80827296-ad95-434c-9c1a-86bbc928a26c/08a46ce5-b694-4df5-8a7c-74370d2ba654/f64ddaea-661c-46ee-940e-b33c3e9601ad"
+          (reference "C80") (unit 1)
+        )
+        (path "/80827296-ad95-434c-9c1a-86bbc928a26c/08a46ce5-b694-4df5-8a7c-74370d2ba654/ca27aa22-9325-4126-ae81-4bee5fc6d2ed"
+          (reference "C79") (unit 1)
+        )
+      )
+    )
+  )
+
+  (symbol (lib_id "power:GND") (at 146.05 107.95 0) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced)
+    (uuid 6db573de-2cb3-47dd-b7d5-fc3d4a3b6f64)
+    (property "Reference" "#PWR096" (at 146.05 114.3 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+    (property "Value" "GND" (at 146.05 113.03 0)
+      (effects (font (size 1.27 1.27)))
+    )
+    (property "Footprint" "" (at 146.05 107.95 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+    (property "Datasheet" "" (at 146.05 107.95 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+    (pin "1" (uuid fe233b7e-6024-4a4e-bd5d-ff5b78e732bf))
+    (instances
+      (project "tms570-foc-controller"
+        (path "/80827296-ad95-434c-9c1a-86bbc928a26c/08a46ce5-b694-4df5-8a7c-74370d2ba654/f64ddaea-661c-46ee-940e-b33c3e9601ad"
+          (reference "#PWR084") (unit 1)
+        )
+        (path "/80827296-ad95-434c-9c1a-86bbc928a26c/08a46ce5-b694-4df5-8a7c-74370d2ba654/ca27aa22-9325-4126-ae81-4bee5fc6d2ed"
+          (reference "#PWR083") (unit 1)
+        )
+        (path "/80827296-ad95-434c-9c1a-86bbc928a26c/08a46ce5-b694-4df5-8a7c-74370d2ba654/8c043e24-3186-42d4-bb6e-53d84e52d806/88d07e08-cb86-4231-b042-0ac22259b3cd"
+          (reference "#PWR089") (unit 1)
+        )
+        (path "/80827296-ad95-434c-9c1a-86bbc928a26c/08a46ce5-b694-4df5-8a7c-74370d2ba654/8c043e24-3186-42d4-bb6e-53d84e52d806/596700e7-e310-4bf1-865d-57c62a18d224"
+          (reference "#PWR097") (unit 1)
+        )
+        (path "/80827296-ad95-434c-9c1a-86bbc928a26c/08a46ce5-b694-4df5-8a7c-74370d2ba654/f64ddaea-661c-46ee-940e-b33c3e9601ad/596700e7-e310-4bf1-865d-57c62a18d224"
+          (reference "#PWR096") (unit 1)
+        )
+        (path "/80827296-ad95-434c-9c1a-86bbc928a26c/08a46ce5-b694-4df5-8a7c-74370d2ba654/ca27aa22-9325-4126-ae81-4bee5fc6d2ed/596700e7-e310-4bf1-865d-57c62a18d224"
+          (reference "#PWR095") (unit 1)
+        )
+        (path "/80827296-ad95-434c-9c1a-86bbc928a26c/08a46ce5-b694-4df5-8a7c-74370d2ba654/b06059ad-c883-4da6-993d-b6db422670c0/596700e7-e310-4bf1-865d-57c62a18d224"
+          (reference "#PWR094") (unit 1)
+        )
+        (path "/80827296-ad95-434c-9c1a-86bbc928a26c/08a46ce5-b694-4df5-8a7c-74370d2ba654/8c043e24-3186-42d4-bb6e-53d84e52d806/fb48db27-0c69-439a-b608-7a85a964ae51"
+          (reference "#PWR093") (unit 1)
+        )
+        (path "/80827296-ad95-434c-9c1a-86bbc928a26c/08a46ce5-b694-4df5-8a7c-74370d2ba654/f64ddaea-661c-46ee-940e-b33c3e9601ad/fb48db27-0c69-439a-b608-7a85a964ae51"
+          (reference "#PWR092") (unit 1)
+        )
+        (path "/80827296-ad95-434c-9c1a-86bbc928a26c/08a46ce5-b694-4df5-8a7c-74370d2ba654/ca27aa22-9325-4126-ae81-4bee5fc6d2ed/fb48db27-0c69-439a-b608-7a85a964ae51"
+          (reference "#PWR091") (unit 1)
+        )
+        (path "/80827296-ad95-434c-9c1a-86bbc928a26c/08a46ce5-b694-4df5-8a7c-74370d2ba654/b06059ad-c883-4da6-993d-b6db422670c0/fb48db27-0c69-439a-b608-7a85a964ae51"
+          (reference "#PWR090") (unit 1)
+        )
+        (path "/80827296-ad95-434c-9c1a-86bbc928a26c/08a46ce5-b694-4df5-8a7c-74370d2ba654/f64ddaea-661c-46ee-940e-b33c3e9601ad/88d07e08-cb86-4231-b042-0ac22259b3cd"
+          (reference "#PWR088") (unit 1)
+        )
+        (path "/80827296-ad95-434c-9c1a-86bbc928a26c/08a46ce5-b694-4df5-8a7c-74370d2ba654/b06059ad-c883-4da6-993d-b6db422670c0"
+          (reference "#PWR061") (unit 1)
+        )
+        (path "/80827296-ad95-434c-9c1a-86bbc928a26c/08a46ce5-b694-4df5-8a7c-74370d2ba654/ca27aa22-9325-4126-ae81-4bee5fc6d2ed/88d07e08-cb86-4231-b042-0ac22259b3cd"
+          (reference "#PWR087") (unit 1)
+        )
+        (path "/80827296-ad95-434c-9c1a-86bbc928a26c/08a46ce5-b694-4df5-8a7c-74370d2ba654/b06059ad-c883-4da6-993d-b6db422670c0/88d07e08-cb86-4231-b042-0ac22259b3cd"
+          (reference "#PWR086") (unit 1)
+        )
+        (path "/80827296-ad95-434c-9c1a-86bbc928a26c/08a46ce5-b694-4df5-8a7c-74370d2ba654/f64ddaea-661c-46ee-940e-b33c3e9601ad/f77a393a-af9a-44bd-92e5-3754c548683c"
+          (reference "#PWR085") (unit 1)
+        )
+        (path "/80827296-ad95-434c-9c1a-86bbc928a26c/08a46ce5-b694-4df5-8a7c-74370d2ba654/8c043e24-3186-42d4-bb6e-53d84e52d806/f77a393a-af9a-44bd-92e5-3754c548683c"
+          (reference "#PWR084") (unit 1)
+        )
+        (path "/80827296-ad95-434c-9c1a-86bbc928a26c/08a46ce5-b694-4df5-8a7c-74370d2ba654/ca27aa22-9325-4126-ae81-4bee5fc6d2ed/f77a393a-af9a-44bd-92e5-3754c548683c"
+          (reference "#PWR083") (unit 1)
+        )
+        (path "/80827296-ad95-434c-9c1a-86bbc928a26c/08a46ce5-b694-4df5-8a7c-74370d2ba654/b06059ad-c883-4da6-993d-b6db422670c0/f77a393a-af9a-44bd-92e5-3754c548683c"
+          (reference "#PWR061") (unit 1)
+        )
+        (path "/80827296-ad95-434c-9c1a-86bbc928a26c/08a46ce5-b694-4df5-8a7c-74370d2ba654/8c043e24-3186-42d4-bb6e-53d84e52d806"
+          (reference "#PWR085") (unit 1)
+        )
+      )
+    )
+  )
+
+  (symbol (lib_id "Device:R") (at 146.05 87.63 0) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced)
+    (uuid e6d1c1d0-f3c5-4976-b815-df44ba2b5fd9)
+    (property "Reference" "R34" (at 148.59 86.36 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Value" "75.0K 1%" (at 148.59 88.9 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Footprint" "" (at 144.272 87.63 90)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+    (property "Datasheet" "~" (at 146.05 87.63 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+    (pin "1" (uuid a301691f-48fa-4f84-b022-0b91ad4d9c23))
+    (pin "2" (uuid 6ddcfb5d-95f4-432b-b395-b20822fe9822))
+    (instances
+      (project "issue14787"
+        (path "/560a1e7a-b8c0-4038-8d5c-2c5da056c64d/08a46ce5-b694-4df5-8a7c-74370d2ba654/b06059ad-c883-4da6-993d-b6db422670c0/596700e7-e310-4bf1-865d-57c62a18d224"
+          (reference "R34") (unit 1)
+        )
+        (path "/560a1e7a-b8c0-4038-8d5c-2c5da056c64d/08a46ce5-b694-4df5-8a7c-74370d2ba654/b06059ad-c883-4da6-993d-b6db422670c0/f77a393a-af9a-44bd-92e5-3754c548683c"
+          (reference "R34") (unit 1)
+        )
+        (path "/560a1e7a-b8c0-4038-8d5c-2c5da056c64d/08a46ce5-b694-4df5-8a7c-74370d2ba654/b06059ad-c883-4da6-993d-b6db422670c0/88d07e08-cb86-4231-b042-0ac22259b3cd"
+          (reference "R34") (unit 1)
+        )
+        (path "/560a1e7a-b8c0-4038-8d5c-2c5da056c64d/08a46ce5-b694-4df5-8a7c-74370d2ba654/b06059ad-c883-4da6-993d-b6db422670c0/fb48db27-0c69-439a-b608-7a85a964ae51"
+          (reference "R34") (unit 1)
+        )
+        (path "/560a1e7a-b8c0-4038-8d5c-2c5da056c64d/08a46ce5-b694-4df5-8a7c-74370d2ba654/ca27aa22-9325-4126-ae81-4bee5fc6d2ed/f77a393a-af9a-44bd-92e5-3754c548683c"
+          (reference "R34") (unit 1)
+        )
+        (path "/560a1e7a-b8c0-4038-8d5c-2c5da056c64d/08a46ce5-b694-4df5-8a7c-74370d2ba654/ca27aa22-9325-4126-ae81-4bee5fc6d2ed/88d07e08-cb86-4231-b042-0ac22259b3cd"
+          (reference "R34") (unit 1)
+        )
+        (path "/560a1e7a-b8c0-4038-8d5c-2c5da056c64d/08a46ce5-b694-4df5-8a7c-74370d2ba654/ca27aa22-9325-4126-ae81-4bee5fc6d2ed/fb48db27-0c69-439a-b608-7a85a964ae51"
+          (reference "R34") (unit 1)
+        )
+        (path "/560a1e7a-b8c0-4038-8d5c-2c5da056c64d/08a46ce5-b694-4df5-8a7c-74370d2ba654/ca27aa22-9325-4126-ae81-4bee5fc6d2ed/596700e7-e310-4bf1-865d-57c62a18d224"
+          (reference "R34") (unit 1)
+        )
+        (path "/560a1e7a-b8c0-4038-8d5c-2c5da056c64d/08a46ce5-b694-4df5-8a7c-74370d2ba654/8c043e24-3186-42d4-bb6e-53d84e52d806/f77a393a-af9a-44bd-92e5-3754c548683c"
+          (reference "R34") (unit 1)
+        )
+        (path "/560a1e7a-b8c0-4038-8d5c-2c5da056c64d/08a46ce5-b694-4df5-8a7c-74370d2ba654/8c043e24-3186-42d4-bb6e-53d84e52d806/88d07e08-cb86-4231-b042-0ac22259b3cd"
+          (reference "R34") (unit 1)
+        )
+        (path "/560a1e7a-b8c0-4038-8d5c-2c5da056c64d/08a46ce5-b694-4df5-8a7c-74370d2ba654/8c043e24-3186-42d4-bb6e-53d84e52d806/fb48db27-0c69-439a-b608-7a85a964ae51"
+          (reference "R34") (unit 1)
+        )
+        (path "/560a1e7a-b8c0-4038-8d5c-2c5da056c64d/08a46ce5-b694-4df5-8a7c-74370d2ba654/8c043e24-3186-42d4-bb6e-53d84e52d806/596700e7-e310-4bf1-865d-57c62a18d224"
+          (reference "R34") (unit 1)
+        )
+        (path "/560a1e7a-b8c0-4038-8d5c-2c5da056c64d/08a46ce5-b694-4df5-8a7c-74370d2ba654/f64ddaea-661c-46ee-940e-b33c3e9601ad/f77a393a-af9a-44bd-92e5-3754c548683c"
+          (reference "R34") (unit 1)
+        )
+        (path "/560a1e7a-b8c0-4038-8d5c-2c5da056c64d/08a46ce5-b694-4df5-8a7c-74370d2ba654/f64ddaea-661c-46ee-940e-b33c3e9601ad/88d07e08-cb86-4231-b042-0ac22259b3cd"
+          (reference "R34") (unit 1)
+        )
+        (path "/560a1e7a-b8c0-4038-8d5c-2c5da056c64d/08a46ce5-b694-4df5-8a7c-74370d2ba654/f64ddaea-661c-46ee-940e-b33c3e9601ad/fb48db27-0c69-439a-b608-7a85a964ae51"
+          (reference "R34") (unit 1)
+        )
+        (path "/560a1e7a-b8c0-4038-8d5c-2c5da056c64d/08a46ce5-b694-4df5-8a7c-74370d2ba654/f64ddaea-661c-46ee-940e-b33c3e9601ad/596700e7-e310-4bf1-865d-57c62a18d224"
+          (reference "R34") (unit 1)
+        )
+      )
+      (project "tms570-foc-controller"
+        (path "/80827296-ad95-434c-9c1a-86bbc928a26c/08a46ce5-b694-4df5-8a7c-74370d2ba654/8c043e24-3186-42d4-bb6e-53d84e52d806/596700e7-e310-4bf1-865d-57c62a18d224"
+          (reference "R52") (unit 1)
+        )
+        (path "/80827296-ad95-434c-9c1a-86bbc928a26c/08a46ce5-b694-4df5-8a7c-74370d2ba654/f64ddaea-661c-46ee-940e-b33c3e9601ad/88d07e08-cb86-4231-b042-0ac22259b3cd"
+          (reference "R34") (unit 1)
+        )
+        (path "/80827296-ad95-434c-9c1a-86bbc928a26c/08a46ce5-b694-4df5-8a7c-74370d2ba654/f64ddaea-661c-46ee-940e-b33c3e9601ad/596700e7-e310-4bf1-865d-57c62a18d224"
+          (reference "R50") (unit 1)
+        )
+        (path "/80827296-ad95-434c-9c1a-86bbc928a26c/08a46ce5-b694-4df5-8a7c-74370d2ba654/ca27aa22-9325-4126-ae81-4bee5fc6d2ed/596700e7-e310-4bf1-865d-57c62a18d224"
+          (reference "R48") (unit 1)
+        )
+        (path "/80827296-ad95-434c-9c1a-86bbc928a26c/08a46ce5-b694-4df5-8a7c-74370d2ba654/b06059ad-c883-4da6-993d-b6db422670c0/596700e7-e310-4bf1-865d-57c62a18d224"
+          (reference "R46") (unit 1)
+        )
+        (path "/80827296-ad95-434c-9c1a-86bbc928a26c/08a46ce5-b694-4df5-8a7c-74370d2ba654/8c043e24-3186-42d4-bb6e-53d84e52d806/fb48db27-0c69-439a-b608-7a85a964ae51"
+          (reference "R44") (unit 1)
+        )
+        (path "/80827296-ad95-434c-9c1a-86bbc928a26c/08a46ce5-b694-4df5-8a7c-74370d2ba654/f64ddaea-661c-46ee-940e-b33c3e9601ad/fb48db27-0c69-439a-b608-7a85a964ae51"
+          (reference "R42") (unit 1)
+        )
+        (path "/80827296-ad95-434c-9c1a-86bbc928a26c/08a46ce5-b694-4df5-8a7c-74370d2ba654/ca27aa22-9325-4126-ae81-4bee5fc6d2ed/fb48db27-0c69-439a-b608-7a85a964ae51"
+          (reference "R40") (unit 1)
+        )
+        (path "/80827296-ad95-434c-9c1a-86bbc928a26c/08a46ce5-b694-4df5-8a7c-74370d2ba654/b06059ad-c883-4da6-993d-b6db422670c0/fb48db27-0c69-439a-b608-7a85a964ae51"
+          (reference "R38") (unit 1)
+        )
+        (path "/80827296-ad95-434c-9c1a-86bbc928a26c/08a46ce5-b694-4df5-8a7c-74370d2ba654/8c043e24-3186-42d4-bb6e-53d84e52d806/88d07e08-cb86-4231-b042-0ac22259b3cd"
+          (reference "R36") (unit 1)
+        )
+        (path "/80827296-ad95-434c-9c1a-86bbc928a26c/08a46ce5-b694-4df5-8a7c-74370d2ba654/b06059ad-c883-4da6-993d-b6db422670c0"
+          (reference "R22") (unit 1)
+        )
+        (path "/80827296-ad95-434c-9c1a-86bbc928a26c/08a46ce5-b694-4df5-8a7c-74370d2ba654/ca27aa22-9325-4126-ae81-4bee5fc6d2ed/88d07e08-cb86-4231-b042-0ac22259b3cd"
+          (reference "R32") (unit 1)
+        )
+        (path "/80827296-ad95-434c-9c1a-86bbc928a26c/08a46ce5-b694-4df5-8a7c-74370d2ba654/b06059ad-c883-4da6-993d-b6db422670c0/88d07e08-cb86-4231-b042-0ac22259b3cd"
+          (reference "R30") (unit 1)
+        )
+        (path "/80827296-ad95-434c-9c1a-86bbc928a26c/08a46ce5-b694-4df5-8a7c-74370d2ba654/f64ddaea-661c-46ee-940e-b33c3e9601ad/f77a393a-af9a-44bd-92e5-3754c548683c"
+          (reference "R28") (unit 1)
+        )
+        (path "/80827296-ad95-434c-9c1a-86bbc928a26c/08a46ce5-b694-4df5-8a7c-74370d2ba654/8c043e24-3186-42d4-bb6e-53d84e52d806/f77a393a-af9a-44bd-92e5-3754c548683c"
+          (reference "R26") (unit 1)
+        )
+        (path "/80827296-ad95-434c-9c1a-86bbc928a26c/08a46ce5-b694-4df5-8a7c-74370d2ba654/ca27aa22-9325-4126-ae81-4bee5fc6d2ed/f77a393a-af9a-44bd-92e5-3754c548683c"
+          (reference "R24") (unit 1)
+        )
+        (path "/80827296-ad95-434c-9c1a-86bbc928a26c/08a46ce5-b694-4df5-8a7c-74370d2ba654/b06059ad-c883-4da6-993d-b6db422670c0/f77a393a-af9a-44bd-92e5-3754c548683c"
+          (reference "R22") (unit 1)
+        )
+        (path "/80827296-ad95-434c-9c1a-86bbc928a26c/08a46ce5-b694-4df5-8a7c-74370d2ba654/8c043e24-3186-42d4-bb6e-53d84e52d806"
+          (reference "R25") (unit 1)
+        )
+        (path "/80827296-ad95-434c-9c1a-86bbc928a26c/08a46ce5-b694-4df5-8a7c-74370d2ba654/f64ddaea-661c-46ee-940e-b33c3e9601ad"
+          (reference "R24") (unit 1)
+        )
+        (path "/80827296-ad95-434c-9c1a-86bbc928a26c/08a46ce5-b694-4df5-8a7c-74370d2ba654/ca27aa22-9325-4126-ae81-4bee5fc6d2ed"
+          (reference "R23") (unit 1)
+        )
+      )
+    )
+  )
+)

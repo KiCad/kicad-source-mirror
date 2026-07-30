@@ -243,4 +243,18 @@ BOOST_AUTO_TEST_CASE( EndconnectionPoints )
 }
 
 
+// The ordinal path picks the lower page, so equal values spelled differently must not tie both ways
+BOOST_AUTO_TEST_CASE( ComparePageNumIsAntisymmetric )
+{
+    for( const auto& [a, b] : { std::pair<wxString, wxString>( wxS( "1" ), wxS( "01" ) ),
+                                std::pair<wxString, wxString>( wxS( "A1" ), wxS( "A01" ) ) } )
+    {
+        int ab = SCH_SHEET::ComparePageNum( a, b );
+
+        BOOST_CHECK_NE( ab, 0 );
+        BOOST_CHECK_EQUAL( ab, -SCH_SHEET::ComparePageNum( b, a ) );
+    }
+}
+
+
 BOOST_AUTO_TEST_SUITE_END()

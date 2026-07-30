@@ -923,8 +923,9 @@ public:
     /**
      * Return the ordinal sheet path of \a aScreen.
      *
-     * @warning In order for this method to work correctly, the sheet list must be sorted by page
-     *          number.
+     * The ordinal path anchors the reference designator and unit written into the symbol
+     * definitions of \a aScreen, so it is selected independently of this list's ordering.  The
+     * lowest page number wins, and equal page numbers are broken by the lowest #KIID_PATH.
      *
      * @return an optional #SCH_SHEET_PATH for the ordinal path of \a aScreen or an empty value
      *         if \a aScreen has no ordinal sheet path in the list.
