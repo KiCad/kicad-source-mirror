@@ -110,6 +110,7 @@
 
 #include "KI_XCAFDoc_AssemblyGraph.hxx"
 
+#include <BRep_Builder.hxx>
 #include <BRep_Tool.hxx>
 #include <BRepMesh_IncrementalMesh.hxx>
 #include <BRepBuilderAPI_GTransform.hxx>
@@ -126,6 +127,7 @@
 #include <BRepAlgoAPI_Check.hxx>
 #include <BRepAlgoAPI_Cut.hxx>
 #include <BRepAlgoAPI_Fuse.hxx>
+#include <ShapeFix_Edge.hxx>
 #include <ShapeUpgrade_UnifySameDomain.hxx>
 
 #include <BRepBndLib.hxx>
@@ -140,8 +142,14 @@
 #include <GProp_GProps.hxx>
 #include <BRepGProp.hxx>
 
+#include <Geom_BSplineCurve.hxx>
 #include <Geom_Curve.hxx>
+#include <Geom_Plane.hxx>
 #include <Geom_TrimmedCurve.hxx>
+#include <Geom2d_BSplineCurve.hxx>
+#include <NCollection_Array1.hxx>
+#include <TColStd_Array1OfInteger.hxx>
+#include <TColStd_Array1OfReal.hxx>
 
 #include <gp_Ax2.hxx>
 #include <gp_Dir.hxx>
@@ -3622,6 +3630,121 @@ bool STEP_PCB_MODEL::WriteXAO( const wxString& aFileName )
 }
 
 
+// Mesh writers triangulate the shapes and never translate their B-rep geometry
+static bool isMeshOutput( OUTPUT_FORMAT aFormat )
+{
+    return aFormat == OUTPUT_FORMAT::FMT_OUT_GLTF || aFormat == OUTPUT_FORMAT::FMT_OUT_STL
+           || aFormat == OUTPUT_FORMAT::FMT_OUT_PLY || aFormat == OUTPUT_FORMAT::FMT_OUT_U3D
+           || aFormat == OUTPUT_FORMAT::FMT_OUT_PDF;
+}
+
+
+/**
+ * OCC wraps a periodic B-spline's knots by a single period, so one with fewer than degree+1 poles
+ * gets a short, unsorted flat knot vector.  Repeat it over enough periods to trace the same curve.
+ */
+template <typename BSPLINE, typename CURVE>
+static Handle( CURVE ) unwrapPeriodic( const Handle( CURVE ) & aCurve )
+{
+    Handle( BSPLINE ) spline = Handle( BSPLINE )::DownCast( aCurve );
+
+    if( spline.IsNull() || !spline->IsPeriodic() || spline->NbPoles() > spline->Degree() )
+        return aCurve;
+
+    using POLES = NCollection_Array1<std::remove_cvref_t<decltype( spline->Pole( 1 ) )>>;
+
+    const int    nbPoles = spline->NbPoles();
+    const int    nbSpans = spline->NbKnots() - 1;
+    const int    periods = ( spline->Degree() + nbPoles ) / nbPoles;
+    const double period = spline->Knot( nbSpans + 1 ) - spline->Knot( 1 );
+
+    POLES                   poles( 1, nbPoles * periods );
+    TColStd_Array1OfReal    weights( 1, nbPoles * periods );
+    TColStd_Array1OfReal    knots( 1, nbSpans * periods + 1 );
+    TColStd_Array1OfInteger mults( 1, nbSpans * periods + 1 );
+
+    for( int i = 0; i < nbPoles * periods; ++i )
+    {
+        poles.SetValue( i + 1, spline->Pole( i % nbPoles + 1 ) );
+        weights.SetValue( i + 1, spline->Weight( i % nbPoles + 1 ) );
+    }
+
+    for( int i = 0; i <= nbSpans * periods; ++i )
+    {
+        knots.SetValue( i + 1, spline->Knot( i % nbSpans + 1 ) + ( i / nbSpans ) * period );
+        mults.SetValue( i + 1, spline->Multiplicity( i % nbSpans + 1 ) );
+    }
+
+    return new BSPLINE( poles, weights, knots, mults, spline->Degree(), Standard_True );
+}
+
+
+/**
+ * Repair geometry that OCC's readers accept but its writers fault on, in place so the XDE labels
+ * keep their topology.  Returns false if any remains.  See issue 20479.
+ */
+static bool repairImportedShape( const TopoDS_Shape& aShape )
+{
+    BRep_Builder builder;
+    Handle( ShapeFix_Edge ) edgeFixer = new ShapeFix_Edge;
+    TopLoc_Location loc;
+    Standard_Real   first, last;
+
+    for( TopExp_Explorer edges( aShape, TopAbs_EDGE ); edges.More(); edges.Next() )
+    {
+        const TopoDS_Edge& edge = TopoDS::Edge( edges.Current() );
+        Handle( Geom_Curve ) curve = BRep_Tool::Curve( edge, loc, first, last );
+        Handle( Geom_Curve ) fixed = unwrapPeriodic<Geom_BSplineCurve>( curve );
+
+        if( fixed != curve )
+            builder.UpdateEdge( edge, fixed, loc, BRep_Tool::Tolerance( edge ) );
+    }
+
+    for( TopExp_Explorer faces( aShape, TopAbs_FACE ); faces.More(); faces.Next() )
+    {
+        const TopoDS_Face& face = TopoDS::Face( faces.Current() );
+
+        // A plane projects a fresh pcurve on every query and never stores one
+        if( BRep_Tool::Surface( face )->IsKind( STANDARD_TYPE( Geom_Plane ) ) )
+            continue;
+
+        for( TopExp_Explorer edges( face, TopAbs_EDGE ); edges.More(); edges.Next() )
+        {
+            const TopoDS_Edge& edge = TopoDS::Edge( edges.Current() );
+            const double       tol = BRep_Tool::Tolerance( edge );
+            Handle( Geom2d_Curve ) c1 =
+                    BRep_Tool::CurveOnSurface( TopoDS::Edge( edge.Oriented( TopAbs_FORWARD ) ), face, first, last );
+            Handle( Geom2d_Curve ) c2 =
+                    BRep_Tool::CurveOnSurface( TopoDS::Edge( edge.Oriented( TopAbs_REVERSED ) ), face, first, last );
+
+            // The writer dereferences a missing pcurve, and the healing pass that builds them aborts on these curves
+            if( c1.IsNull() && !BRep_Tool::Degenerated( edge ) )
+            {
+                edgeFixer->FixAddPCurve( edge, face, BRep_Tool::IsClosed( edge, face ), tol );
+
+                // FixAddPCurve reports success even when it swallowed an exception
+                if( BRep_Tool::CurveOnSurface( edge, face, first, last ).IsNull() )
+                    return false;
+            }
+
+            Handle( Geom2d_Curve ) f1 = unwrapPeriodic<Geom2d_BSplineCurve>( c1 );
+            Handle( Geom2d_Curve ) f2 = unwrapPeriodic<Geom2d_BSplineCurve>( c2 );
+
+            if( f1 == c1 && f2 == c2 )
+                continue;
+
+            // A seam carries one pcurve per side and both have to be replaced at once
+            if( c1 != c2 )
+                builder.UpdateEdge( edge, f1, f2, face, tol );
+            else
+                builder.UpdateEdge( edge, f1, face, tol );
+        }
+    }
+
+    return true;
+}
+
+
 bool STEP_PCB_MODEL::getModelLabel( const wxString& aBaseName, const wxString& aFileName,
                                     const std::vector<std::pair<wxString, wxString>>& aAltFilenames, VECTOR3D aScale,
                                     TDF_Label& aLabel, bool aSubstituteModels, wxString* aErrorMessage,
@@ -3873,9 +3996,7 @@ bool STEP_PCB_MODEL::getModelLabel( const wxString& aBaseName, const wxString& a
 
         // VRML models only work when exporting to mesh formats
         // Also OCCT < 7.9.0 fails to load most VRML 2.0 models because of Switch nodes
-        if( m_outFmt == OUTPUT_FORMAT::FMT_OUT_GLTF || m_outFmt == OUTPUT_FORMAT::FMT_OUT_STL
-            || m_outFmt == OUTPUT_FORMAT::FMT_OUT_PLY  || m_outFmt == OUTPUT_FORMAT::FMT_OUT_U3D
-            || m_outFmt == OUTPUT_FORMAT::FMT_OUT_PDF )
+        if( isMeshOutput( m_outFmt ) )
         {
             if( readVRML( doc, fileNameUTF8.c_str() ) )
             {
@@ -3908,6 +4029,15 @@ bool STEP_PCB_MODEL::getModelLabel( const wxString& aBaseName, const wxString& a
 
     default:
         m_reporter->Report( wxString::Format( _( "Cannot identify actual file type for '%s'." ), aFileName ),
+                            RPT_SEVERITY_ERROR );
+        return false;
+    }
+
+    // Repair before transferModel, which reparameterizes B-splines when scaling
+    if( !repairImportedShape( getOneShape( XCAFDoc_DocumentTool::ShapeTool( doc->Main() ) ) )
+        && !isMeshOutput( m_outFmt ) )
+    {
+        m_reporter->Report( wxString::Format( _( "Cannot repair unwritable geometry in '%s'." ), aFileName ),
                             RPT_SEVERITY_ERROR );
         return false;
     }
