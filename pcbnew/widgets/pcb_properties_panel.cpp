@@ -1324,9 +1324,9 @@ void PCB_PROPERTIES_PANEL::valueChanged( wxPropertyGridEvent& aEvent )
     // undo with a no op if nothing was touched
     if( CONSTRAINT_EDIT_TOOL* constraintTool = m_frame->GetToolManager()->GetTool<CONSTRAINT_EDIT_TOOL>() )
     {
-        std::vector<PCB_SHAPE*> shapes;
-        EDIT_TOOL::collectConstraintShapes( selection, shapes );
-        constraintTool->SolveAfterEdit( shapes );
+        std::vector<BOARD_ITEM*> items;
+        EDIT_TOOL::collectConstraintItems( selection, items );
+        constraintTool->SolveAfterEdit( items );
     }
 
     // Driving length now on board so solve bound geometry to it and APPEND_UNDO folds follow

@@ -5659,9 +5659,10 @@ void PCB_POINT_EDITOR::updateItem( BOARD_COMMIT& aCommit )
         groupBehavior && BoardHasConstraints( board() ) )
     {
         // A group edit writes its own shapes, so the neighbours still need re-solving
-        std::vector<PCB_SHAPE*> modified;
+        const std::vector<PCB_SHAPE*>& shapes = groupBehavior->GetShapes();
+        std::vector<PCB_SHAPE*>        modified;
 
-        ReSolveShapeClustersHoldingEdited( board(), groupBehavior->GetShapes(), &modified,
+        ReSolveShapeClustersHoldingEdited( board(), { shapes.begin(), shapes.end() }, &modified,
                                            [&]( BOARD_ITEM* aNeighbor )
                                            {
                                                aCommit.Modify( aNeighbor );

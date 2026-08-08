@@ -853,18 +853,18 @@ int EDIT_TOOL::Move( const TOOL_EVENT& aEvent )
 
         // doMoveSelection captures these from live selection before it is cleared
         // so they stay valid even for a hover move whose selection does not survive the drag
-        std::vector<PCB_SHAPE*> constraintShapes;
+        std::vector<BOARD_ITEM*> constraintItems;
 
-        if( doMoveSelection( aEvent, &localCommit, false, &constraintShapes ) )
+        if( doMoveSelection( aEvent, &localCommit, false, &constraintItems ) )
         {
             // The last painted motion frame already contains the validated constrained cluster.
             // Mouse-up must commit that exact state, including when a newer motion event is pending.
             localCommit.Push( _( "Move" ) );
 
-            if( !constraintShapes.empty() && BoardHasConstraints( board() ) )
+            if( !constraintItems.empty() && BoardHasConstraints( board() ) )
             {
                 if( CONSTRAINT_EDIT_TOOL* constraintTool = m_toolMgr->GetTool<CONSTRAINT_EDIT_TOOL>() )
-                    constraintTool->DiagnoseAfterMove( constraintShapes );
+                    constraintTool->DiagnoseAfterMove( constraintItems );
             }
         }
         else
@@ -919,7 +919,7 @@ VECTOR2I EDIT_TOOL::getSafeMovement( const VECTOR2I& aMovement, const BOX2I& aSo
 
 
 bool EDIT_TOOL::doMoveSelection( const TOOL_EVENT& aEvent, BOARD_COMMIT* aCommit, bool aAutoStart,
-                                 std::vector<PCB_SHAPE*>* aConstraintShapes )
+                                 std::vector<BOARD_ITEM*>* aConstraintItems )
 {
     const bool moveWithReference = aEvent.IsAction( &PCB_ACTIONS::moveWithReference );
     const bool moveIndividually = aEvent.IsAction( &PCB_ACTIONS::moveIndividually );
@@ -1051,10 +1051,39 @@ bool EDIT_TOOL::doMoveSelection( const TOOL_EVENT& aEvent, BOARD_COMMIT* aCommit
         }
     }
 
-    // Selection stays stable for whole drag so gather constrainable shapes once here and reuse them
+    // Selection stays stable for whole drag so gather constrainable items once here and reuse them
     // each tick and for final settle solve hover moves clear selection before returning so capture now
-    if( aConstraintShapes )
-        collectConstraintShapes( selection, *aConstraintShapes );
+    if( aConstraintItems )
+    {
+        collectConstraintItems( selection, *aConstraintItems );
+
+        // Skip cannot undo the neighbours a moved dimension drives, so seed shapes only here
+        if( moveIndividually )
+        {
+            std::erase_if( *aConstraintItems,
+                           []( const BOARD_ITEM* aItem ) { return aItem->Type() != PCB_SHAPE_T; } );
+        }
+    }
+
+    bool movesPinnedItem = false;
+
+    const auto updatePinnedMove =
+            [&]()
+            {
+                std::set<KIID>                     ids;
+                std::function<void( BOARD_ITEM* )> collectIds =
+                        [&]( BOARD_ITEM* aItem )
+                        {
+                            if( ids.insert( aItem->m_Uuid ).second )
+                                aItem->RunOnChildren( collectIds, RECURSE_MODE::NO_RECURSE );
+                        };
+
+                for( BOARD_ITEM* item : sel_items )
+                    collectIds( item );
+
+                // The held fallback would ground a pin at its moved position so it refuses to carry one
+                movesPinnedItem = aConstraintItems && !ConstraintPinnedPositions( board, ids ).empty();
+            };
 
     VECTOR2I pickedReferencePoint;
 
@@ -1093,6 +1122,8 @@ bool EDIT_TOOL::doMoveSelection( const TOOL_EVENT& aEvent, BOARD_COMMIT* aCommit
         moved_items.clear();
         moved_items.insert( orig_items[itemIdx] );
     }
+
+    updatePinnedMove();
 
     bool            restore_state = false;
     VECTOR2I        originalPos = originalCursorPos;  // Initialize to current cursor position
@@ -1210,7 +1241,7 @@ bool EDIT_TOOL::doMoveSelection( const TOOL_EVENT& aEvent, BOARD_COMMIT* aCommit
                 grid.SetFeasibilityCallback( {} );
                 constraintMoveSession.reset();
 
-                if( moveIndividually || !aConstraintShapes || aConstraintShapes->empty()
+                if( moveIndividually || !aConstraintItems || aConstraintItems->empty()
                     || !boardHasConstraints )
                 {
                     return;
@@ -1218,7 +1249,7 @@ bool EDIT_TOOL::doMoveSelection( const TOOL_EVENT& aEvent, BOARD_COMMIT* aCommit
 
                 auto session = std::make_shared<BOARD_CONSTRAINT_MOVE_SESSION>();
 
-                if( session->Build( board, *aConstraintShapes, aReference ) )
+                if( session->Build( board, *aConstraintItems, aReference ) )
                 {
                     constraintMoveSession = session;
                     grid.SetFeasibilityCallback(
@@ -1437,7 +1468,7 @@ bool EDIT_TOOL::doMoveSelection( const TOOL_EVENT& aEvent, BOARD_COMMIT* aCommit
 
                 // Constrained neighbors sit unselected with no IS_MOVING flag outside the move overlay
                 // only local commit drag previews them stage touched neighbors so cancel Revert restores them
-                if( aConstraintShapes && !aConstraintShapes->empty() && movement != VECTOR2I()
+                if( aConstraintItems && !aConstraintItems->empty() && movement != VECTOR2I()
                     && boardHasConstraints )
                 {
                     std::vector<PCB_SHAPE*>  solved;
@@ -1457,8 +1488,10 @@ bool EDIT_TOOL::doMoveSelection( const TOOL_EVENT& aEvent, BOARD_COMMIT* aCommit
                     bool solvedConstraints =
                             constraintMoveSession
                                     ? constraintMoveSession->Solve( m_cursor, &solved, beforeConstraintModify )
-                                    : ReSolveShapeClustersHoldingEdited( board, *aConstraintShapes, &solved,
-                                                                         beforeConstraintModify );
+                                    : !movesPinnedItem
+                                              && ReSolveShapeClustersHoldingEdited( board, *aConstraintItems,
+                                                                                    &solved, beforeConstraintModify,
+                                                                                    !moveIndividually );
 
                     if( solvedConstraints )
                     {
@@ -1731,6 +1764,7 @@ bool EDIT_TOOL::doMoveSelection( const TOOL_EVENT& aEvent, BOARD_COMMIT* aCommit
                     moved_items.clear();
                     moved_items.insert( nextItem );
                     updateStatusPopup( nextItem, itemIdx + 1, orig_items.size() );
+                    updatePinnedMove();
 
                     // Re-capture the frame angle at the new item's pick-up position.
                     frameFp = findSingleFp();

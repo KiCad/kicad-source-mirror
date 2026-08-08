@@ -44,7 +44,9 @@
 #include <constraints/board_constraint_adapter.h>
 #include <constraints/constraint_builder.h>
 
+#include <tools/edit_tool.h>
 #include <tools/item_modification_routine.h>
+#include <tools/pcb_selection.h>
 
 #include "constraint_test_utils.h"
 
@@ -1729,6 +1731,39 @@ BOOST_AUTO_TEST_CASE( DogboneRebindsCornerCoincidentToInsertedShape )
         BOOST_CHECK( atA && *atA == lineA->GetEnd() );
         BOOST_CHECK( atB && *atB == lineB->GetEnd() );
     }
+}
+
+
+// Issue #25050 the reporter's steps, a dimension bound point-on-line to a segment is moved and the
+// segment must follow it
+BOOST_AUTO_TEST_CASE( MovedDimensionDrivesPointOnLineSegment )
+{
+    BOARD      board;
+    PCB_SHAPE* seg = addSegment( board, { 0, 20 * MM }, { 30 * MM, 20 * MM } );
+
+    PCB_DIM_ORTHOGONAL* dim = addOrthogonalDim( board, { 10 * MM, 20 * MM }, { 10 * MM, 40 * MM },
+                                                PCB_DIM_ORTHOGONAL::DIR::VERTICAL );
+
+    addConstraint( board, PCB_CONSTRAINT_TYPE::POINT_ON_LINE,
+                   { { dim->m_Uuid, CONSTRAINT_ANCHOR::START }, { seg->m_Uuid, CONSTRAINT_ANCHOR::WHOLE } } );
+
+    PCB_SELECTION selection;
+    selection.Add( dim );
+
+    std::vector<BOARD_ITEM*> edited;
+    EDIT_TOOL::collectConstraintItems( selection, edited );
+
+    // The rigid move session cannot carry a bound dimension so the move falls back to the held solve
+    BOOST_CHECK( !BOARD_CONSTRAINT_MOVE_SESSION().Build( &board, edited, { 0, 0 } ) );
+
+    dim->Move( { 0, -6 * MM } );
+
+    std::vector<PCB_SHAPE*> modified;
+    BOOST_REQUIRE( ReSolveShapeClustersHoldingEdited( &board, edited, &modified ) );
+
+    BOOST_CHECK_LE( ( dim->GetStart() - VECTOR2I( 10 * MM, 14 * MM ) ).EuclideanNorm(), 5000.0 );
+    BOOST_CHECK_LE( SEG( seg->GetStart(), seg->GetEnd() ).LineDistance( dim->GetStart() ), 5000 );
+    BOOST_CHECK( std::find( modified.begin(), modified.end(), seg ) != modified.end() );
 }
 
 

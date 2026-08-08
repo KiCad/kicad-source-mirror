@@ -129,7 +129,8 @@ public:
      *
      * @param aShapes the shapes referenced by the constraints (resolved by the caller).
      * @param aConstraints the constraints relating those shapes.
-     * @param aFixedShapes shapes to treat as immovable references (their whole span is frozen).
+     * @param aFixedShapes shapes and dimensions to treat as immovable references (their whole span
+     *                  is frozen).
      * @param aDimensions dimensions referenced by the constraints; each contributes its two feature
      *                  points, so a coincident constraint can drag a dimension along with a shape.
      * @param aPads pads referenced by the constraints; each contributes its centre point.
@@ -564,7 +565,8 @@ private:
 class BOARD_CONSTRAINT_MOVE_SESSION : public BOARD_CONSTRAINT_SESSION
 {
 public:
-    bool Build( BOARD* aBoard, const std::vector<PCB_SHAPE*>& aEditedShapes,
+    /// False when nothing edited is constrained or a bound non-shape such as a dimension is edited
+    bool Build( BOARD* aBoard, const std::vector<BOARD_ITEM*>& aEditedItems,
                 const VECTOR2I& aReference );
     SNAP_RESULT ResolveCandidates( const SNAP_SOURCE_CONTEXT& aContext,
                                    const std::vector<SNAP_CANDIDATE>& aCandidates );
@@ -718,11 +720,13 @@ void SwapReversedArcAnchors( BOARD* aBoard, const std::vector<PCB_SHAPE*>& aShap
                              const std::function<void( BOARD_ITEM* )>& aBeforeModify = {} );
 
 
-/// Re-solve clusters whose new geometry is authoritative holding every edited shape fully fixed
+/// Re-solve clusters whose new geometry is authoritative holding every edited item fully fixed
 /// so only constrained neighbors move a failed solve leaves that cluster untouched
-bool ReSolveShapeClustersHoldingEdited( BOARD* aBoard, const std::vector<PCB_SHAPE*>& aEditedShapes,
+/// @p aTranslated means every edited item moved by one offset so a cluster moved whole is left as is
+bool ReSolveShapeClustersHoldingEdited( BOARD* aBoard, const std::vector<BOARD_ITEM*>& aEditedItems,
                                         std::vector<PCB_SHAPE*>*                  aModified = nullptr,
-                                        const std::function<void( BOARD_ITEM* )>& aBeforeModify = {} );
+                                        const std::function<void( BOARD_ITEM* )>& aBeforeModify = {},
+                                        bool                                      aTranslated = false );
 
 
 /// Re-solve after a resize, e.g. a circle radius edit. Holds aShape fixed so its neighbors adjust.

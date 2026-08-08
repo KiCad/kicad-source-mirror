@@ -1500,7 +1500,10 @@ bool BOARD_CONSTRAINT_ADAPTER::Build( const std::vector<PCB_SHAPE*>&          aS
         if( vars.kind != SHAPE_KIND::POINT_PAIR || m_rigidMembers.contains( kiid ) )
             continue;
 
-        bool locked = ConstraintItemIsLocked( vars.dimension );
+        // A caller-pinned dimension is frozen whole like a locked one, so a moved dimension drives
+        // the shapes bound to it instead of being pulled back onto them
+        bool locked = ConstraintItemIsLocked( vars.dimension )
+                      || ( aFixedShapes && aFixedShapes->contains( kiid ) );
 
         for( int pointX : { vars.startX, vars.endX } )
         {
@@ -3419,14 +3422,14 @@ void BOARD_CONSTRAINT_SESSION::accept( SNAP_RESULT& aResult, const SNAP_CANDIDAT
 
 
 bool BOARD_CONSTRAINT_MOVE_SESSION::Build( BOARD* aBoard,
-                                           const std::vector<PCB_SHAPE*>& aEditedShapes,
+                                           const std::vector<BOARD_ITEM*>& aEditedItems,
                                            const VECTOR2I& aReference )
 {
     m_reference = aReference;
     m_edited.clear();
     reset();
 
-    if( !aBoard || aEditedShapes.empty() )
+    if( !aBoard || aEditedItems.empty() )
         return false;
 
     auto shapeToConstraints = buildShapeConstraintMap( aBoard, CollectResolvedConstraints( aBoard ) );
@@ -3436,7 +3439,7 @@ bool BOARD_CONSTRAINT_MOVE_SESSION::Build( BOARD* aBoard,
 
     // Every seed's cluster joins one adapter: a move is rigid, so shapes that constrain each
     // other must be solved together even when the user grabbed them separately.
-    for( PCB_SHAPE* seed : aEditedShapes )
+    for( BOARD_ITEM* seed : aEditedItems )
     {
         if( !seed || visited.contains( seed->m_Uuid )
             || !shapeToConstraints.contains( seed->m_Uuid ) )
@@ -3449,10 +3452,16 @@ bool BOARD_CONSTRAINT_MOVE_SESSION::Build( BOARD* aBoard,
         collectConstraintCluster( shapeToConstraints, seed->m_Uuid, clusterShapes,
                                   clusterConstraints, &visited );
 
-        for( PCB_SHAPE* edited : aEditedShapes )
+        for( BOARD_ITEM* edited : aEditedItems )
         {
-            if( edited && clusterShapes.contains( edited->m_Uuid ) )
-                m_edited.insert( edited->m_Uuid );
+            if( !edited || !clusterShapes.contains( edited->m_Uuid ) )
+                continue;
+
+            // Build grounds a bound dimension's free end, so a rigid translation could never carry it
+            if( edited->Type() != PCB_SHAPE_T )
+                return false;
+
+            m_edited.insert( edited->m_Uuid );
         }
 
         sessionShapes.insert( clusterShapes.begin(), clusterShapes.end() );
@@ -4115,9 +4124,10 @@ void SwapReversedArcAnchors( BOARD* aBoard, const std::vector<PCB_SHAPE*>& aShap
 }
 
 
-bool ReSolveShapeClustersHoldingEdited( BOARD* aBoard, const std::vector<PCB_SHAPE*>& aEditedShapes,
+bool ReSolveShapeClustersHoldingEdited( BOARD* aBoard, const std::vector<BOARD_ITEM*>& aEditedItems,
                                         std::vector<PCB_SHAPE*>*                  aModified,
-                                        const std::function<void( BOARD_ITEM* )>& aBeforeModify )
+                                        const std::function<void( BOARD_ITEM* )>& aBeforeModify,
+                                        bool                                      aTranslated )
 {
     if( !aBoard )
         return false;
@@ -4126,7 +4136,17 @@ bool ReSolveShapeClustersHoldingEdited( BOARD* aBoard, const std::vector<PCB_SHA
     std::set<KIID> visited;
     std::vector<std::unique_ptr<BOARD_CONSTRAINT_ADAPTER>> solvedClusters;
 
-    for( PCB_SHAPE* seed : aEditedShapes )
+    // A properties edit is authoritative since the user typed exact values so every edited shape
+    // is held fixed across all its DOF and only constrained neighbours move to satisfy relations
+    std::set<KIID> fixed;
+
+    for( BOARD_ITEM* item : aEditedItems )
+    {
+        if( item )
+            fixed.insert( item->m_Uuid );
+    }
+
+    for( BOARD_ITEM* seed : aEditedItems )
     {
         if( !seed || visited.contains( seed->m_Uuid ) || !shapeToConstraints.contains( seed->m_Uuid ) )
             continue;
@@ -4139,26 +4159,20 @@ bool ReSolveShapeClustersHoldingEdited( BOARD* aBoard, const std::vector<PCB_SHA
         std::vector<PCB_DIMENSION_BASE*> dimensions = resolveClusterDimensions( aBoard, clusterShapes );
         std::vector<PAD*>                pads = resolveClusterPads( aBoard, clusterShapes );
 
-        if( shapes.empty() || clusterConstraints.empty() )
+        if( ( shapes.empty() && dimensions.empty() && pads.empty() ) || clusterConstraints.empty() )
             continue;
-
-        // A properties edit is authoritative since the user typed exact values so every edited shape
-        // is held fixed across all its DOF and only constrained neighbours move to satisfy relations
-        std::set<KIID> fixed;
-
-        for( PCB_SHAPE* edited : aEditedShapes )
-        {
-            if( edited && clusterShapes.contains( edited->m_Uuid ) )
-                fixed.insert( edited->m_Uuid );
-        }
 
         auto adapter = std::make_unique<BOARD_CONSTRAINT_ADAPTER>();
 
-        if( !adapter->Build( shapes, clusterConstraints, &fixed, dimensions, pads )
-            || !adapter->Solve( true ) || !adapter->CurrentRelationsSatisfied() )
-        {
+        if( !adapter->Build( shapes, clusterConstraints, &fixed, dimensions, pads ) )
             return false;
-        }
+
+        // A cluster translated whole carries any base conflict along unchanged, as in the rigid session
+        if( aTranslated && adapter->TravelsWhole( fixed ) )
+            continue;
+
+        if( !adapter->Solve( true ) || !adapter->CurrentRelationsSatisfied() )
+            return false;
 
         solvedClusters.push_back( std::move( adapter ) );
     }

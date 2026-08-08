@@ -605,6 +605,9 @@ BOOST_FIXTURE_TEST_CASE( WholeClusterMoveSurvivesPreExistingConflict, DRAG_FIXTU
 
     BOOST_CHECK_EQUAL( bottom->GetStart(), VECTOR2I( 5 * MM, 5 * MM ) );
     BOOST_CHECK_EQUAL( right->GetEnd(), VECTOR2I( 15 * MM, 15 * MM ) );
+
+    // The held fallback a move takes when the session is refused carries the conflict the same way
+    BOOST_CHECK( ReSolveShapeClustersHoldingEdited( &board, { bottom, right }, nullptr, {}, true ) );
 }
 
 

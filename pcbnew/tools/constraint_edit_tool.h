@@ -86,13 +86,13 @@ public:
     /// Re-solve the clusters of @p aShapes after a whole-shape edit, folded into that edit's undo.
     void SolveAfterMove( const std::vector<PCB_SHAPE*>& aShapes );
 
-    /// Re-solve after a panel or dialog edit holding @p aShapes fixed so typed values survive
+    /// Re-solve after a panel or dialog edit holding @p aItems fixed so typed values survive
     /// Only their constrained neighbors move folded into the same undo
-    void SolveAfterEdit( const std::vector<PCB_SHAPE*>& aShapes );
+    void SolveAfterEdit( const std::vector<BOARD_ITEM*>& aItems );
 
-    /// Re-diagnose and refresh the overlay and info bar after the caller re-solves @p aShapes
+    /// Re-diagnose and refresh the overlay and info bar after the caller re-solves @p aItems
     /// into its own commit for example a live move drag solving each tick
-    void DiagnoseAfterMove( const std::vector<PCB_SHAPE*>& aShapes );
+    void DiagnoseAfterMove( const std::vector<BOARD_ITEM*>& aItems );
 
     /// Intent entry points for the constraints panel, so it never mutates the board or the selection
     /// itself -- the tool stays the single owner of constraint edit/remove/highlight + refresh.

@@ -2415,9 +2415,9 @@ int EDIT_TOOL::Properties( const TOOL_EVENT& aEvent )
     {
         if( CONSTRAINT_EDIT_TOOL* constraintTool = m_toolMgr->GetTool<CONSTRAINT_EDIT_TOOL>() )
         {
-            std::vector<PCB_SHAPE*> shapes;
-            collectConstraintShapes( selection, shapes );
-            constraintTool->SolveAfterEdit( shapes );
+            std::vector<BOARD_ITEM*> items;
+            collectConstraintItems( selection, items );
+            constraintTool->SolveAfterEdit( items );
         }
     }
 
@@ -2483,7 +2483,7 @@ int EDIT_TOOL::EditVertices( const TOOL_EVENT& aEvent )
 }
 
 
-void EDIT_TOOL::collectConstraintShapes( const SELECTION& aSelection, std::vector<PCB_SHAPE*>& aShapes )
+void EDIT_TOOL::collectConstraintItems( const SELECTION& aSelection, std::vector<BOARD_ITEM*>& aItems )
 {
     // Recurse so constrained shapes carried inside a transformed footprint or group seed their
     // clusters too; a top-level-only walk would leave those constraints silently violated.
@@ -2497,8 +2497,8 @@ void EDIT_TOOL::collectConstraintShapes( const SELECTION& aSelection, std::vecto
                 if( !aItem || !visited.insert( aItem ).second )
                     return;
 
-                if( aItem->Type() == PCB_SHAPE_T )
-                    aShapes.push_back( static_cast<PCB_SHAPE*>( aItem ) );
+                if( aItem->Type() == PCB_SHAPE_T || BaseType( aItem->Type() ) == PCB_DIMENSION_T )
+                    aItems.push_back( aItem );
 
                 aItem->RunOnChildren( collect, RECURSE_MODE::NO_RECURSE );
             };
@@ -2518,8 +2518,17 @@ void EDIT_TOOL::reSolveConstraintsAfterEdit( const PCB_SELECTION& aSelection )
     if( !constraintTool )
         return;
 
+    std::vector<BOARD_ITEM*> items;
+    collectConstraintItems( aSelection, items );
+
+    // Transforms re-anchor shapes only
     std::vector<PCB_SHAPE*> shapes;
-    collectConstraintShapes( aSelection, shapes );
+
+    for( BOARD_ITEM* item : items )
+    {
+        if( item->Type() == PCB_SHAPE_T )
+            shapes.push_back( static_cast<PCB_SHAPE*>( item ) );
+    }
 
     constraintTool->SolveAfterMove( shapes );
 }
