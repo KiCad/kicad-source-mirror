@@ -632,8 +632,6 @@ BOOST_AUTO_TEST_CASE( PCBViaBackdrillCloneRetainsData )
     BOARD board;
     PCB_VIA via( &board );
 
-    via.SetPrimaryDrillStartLayer( F_Cu );
-    via.SetPrimaryDrillEndLayer( B_Cu );
     via.SetFrontPostMachining( std::optional<PAD_DRILL_POST_MACHINING_MODE>( PAD_DRILL_POST_MACHINING_MODE::COUNTERSINK ) );
     via.SetSecondaryDrillSize( std::optional<int>( 15000 ) );
     via.SetSecondaryDrillStartLayer( F_Cu );
@@ -649,8 +647,8 @@ BOOST_AUTO_TEST_CASE( PCBViaBackdrillCloneRetainsData )
 
     auto checkVia = [&]( const PCB_VIA& candidate )
     {
-        BOOST_CHECK_EQUAL( candidate.GetPrimaryDrillStartLayer(), via.GetPrimaryDrillStartLayer() );
-        BOOST_CHECK_EQUAL( candidate.GetPrimaryDrillEndLayer(), via.GetPrimaryDrillEndLayer() );
+        BOOST_CHECK_EQUAL( candidate.TopLayer(), via.TopLayer() );
+        BOOST_CHECK_EQUAL( candidate.BottomLayer(), via.BottomLayer() );
         BOOST_CHECK( candidate.GetFrontPostMachining().has_value() );
         BOOST_CHECK_EQUAL( static_cast<int>( candidate.GetFrontPostMachining().value() ),
                            static_cast<int>( via.GetFrontPostMachining().value() ) );

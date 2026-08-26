@@ -584,7 +584,7 @@ public:
     virtual void SetLayerSet( const LSET& aLayers ) override;
 
     /**
-     * For a via m_layer contains the top layer, the other layer is in m_bottomLayer/
+     * The primary drill start and end layers hold the copper span of the via.
      *
      * @param aTopLayer is the first layer connected by the via.
      * @param aBottomLayer is last layer connected by the via.
@@ -730,12 +730,6 @@ public:
 
     void SetPrimaryDrillShape( PAD_DRILL_SHAPE aShape );
     PAD_DRILL_SHAPE GetPrimaryDrillShape() const { return m_padStack.Drill().shape; }
-
-    void SetPrimaryDrillStartLayer( PCB_LAYER_ID aLayer );
-    PCB_LAYER_ID GetPrimaryDrillStartLayer() const { return m_padStack.Drill().start; }
-
-    void SetPrimaryDrillEndLayer( PCB_LAYER_ID aLayer );
-    PCB_LAYER_ID GetPrimaryDrillEndLayer() const { return m_padStack.Drill().end; }
 
     void SetFrontPostMachining( const std::optional<PAD_DRILL_POST_MACHINING_MODE>& aMode );
     std::optional<PAD_DRILL_POST_MACHINING_MODE> GetFrontPostMachining() const

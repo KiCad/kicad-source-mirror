@@ -835,18 +835,6 @@ void PCB_VIA::SetPrimaryDrillShape( PAD_DRILL_SHAPE aShape )
 }
 
 
-void PCB_VIA::SetPrimaryDrillStartLayer( PCB_LAYER_ID aLayer )
-{
-    m_padStack.Drill().start = aLayer;
-}
-
-
-void PCB_VIA::SetPrimaryDrillEndLayer( PCB_LAYER_ID aLayer )
-{
-    m_padStack.Drill().end = aLayer;
-}
-
-
 void PCB_VIA::SetFrontPostMachining( const std::optional<PAD_DRILL_POST_MACHINING_MODE>& aMode )
 {
     m_padStack.FrontPostMachining().mode = aMode;

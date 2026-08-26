@@ -1927,9 +1927,6 @@ std::unique_ptr<PNS::ARC> PNS_KICAD_IFACE_BASE::syncArc( PCB_ARC* aArc )
 
 std::unique_ptr<PNS::VIA> PNS_KICAD_IFACE_BASE::syncVia( PCB_VIA* aVia )
 {
-    PCB_LAYER_ID top, bottom;
-    aVia->LayerPair( &top, &bottom );
-
     /*
      * NOTE about PNS via padstacks:
      *
@@ -1996,18 +1993,6 @@ std::unique_ptr<PNS::VIA> PNS_KICAD_IFACE_BASE::syncVia( PCB_VIA* aVia )
     }
 
     via->SetIsFree( aVia->GetIsFree() );
-    via->SetHole( PNS::HOLE::MakeCircularHole( aVia->GetPosition(),
-                                               aVia->GetDrillValue() / 2,
-                                               SetLayersFromPCBNew( aVia->TopLayer(), aVia->BottomLayer() ) ) );
-
-    PCB_LAYER_ID primaryStart = aVia->GetPrimaryDrillStartLayer();
-    PCB_LAYER_ID primaryEnd = aVia->GetPrimaryDrillEndLayer();
-
-    if( primaryStart != UNDEFINED_LAYER && primaryEnd != UNDEFINED_LAYER )
-        via->SetHoleLayers( SetLayersFromPCBNew( primaryStart, primaryEnd ) );
-    else
-        via->SetHoleLayers( SetLayersFromPCBNew( aVia->TopLayer(), aVia->BottomLayer() ) );
-
     via->SetHolePostMachining( aVia->GetFrontPostMachining() );
     via->SetSecondaryDrill( aVia->GetSecondaryDrillSize() );
 

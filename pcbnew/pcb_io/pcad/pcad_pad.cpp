@@ -362,8 +362,6 @@ void PCAD_PAD::AddToBoard( FOOTPRINT* aFootprint )
             via->SetViaType( VIATYPE::THROUGH );
             via->SetLayerPair( F_Cu, B_Cu );
             via->SetDrill( m_Hole );
-
-            via->SetLayer( m_KiCadLayer );
             via->SetNetCode( m_NetCode );
         }
     }
