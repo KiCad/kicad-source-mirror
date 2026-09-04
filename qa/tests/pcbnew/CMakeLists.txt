@@ -55,6 +55,7 @@ set( QA_PCBNEW_SRCS
     test_clip_line_to_pad.cpp
     test_clip_line_to_via.cpp
     test_component_classes.cpp
+    test_connectivity_arc_endpoint_in_pad.cpp
     test_connectivity_clusters.cpp
     test_via_validation.cpp
     test_convert_tool.cpp
