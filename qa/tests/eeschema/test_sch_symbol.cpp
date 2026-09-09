@@ -31,6 +31,7 @@
 
 // Code under test
 #include <sch_symbol.h>
+#include <set>
 #include <sch_edit_frame.h>
 #include <wildcards_and_files_ext.h>
 #include <lib_symbol.h>
@@ -1292,6 +1293,44 @@ BOOST_AUTO_TEST_CASE( MatchesExcludesFieldText )
     BOOST_CHECK( !symbol.Matches( data, &sheetPath ) );
 
     delete libSym;
+}
+
+
+// Duplicating a symbol gives its pins and fields new identities, a clone keeps them (issue 26051)
+BOOST_AUTO_TEST_CASE( DuplicateRenewsChildIdentities )
+{
+    wxFileName fn;
+    fn.SetPath( KI_TEST::GetEeschemaTestDataDir() );
+    fn.AppendDir( wxS( "variant_test" ) );
+    fn.SetName( wxS( "variant_test" ) );
+    fn.SetExt( FILEEXT::KiCadSchematicFileExtension );
+
+    LoadSchematic( fn.GetFullPath() );
+
+    SCH_SYMBOL* symbol = GetFirstSymbol();
+    BOOST_REQUIRE( symbol );
+
+    auto childIds =
+            []( SCH_ITEM* aItem )
+            {
+                std::set<KIID> ids;
+
+                aItem->RunOnChildren( [&]( SCH_ITEM* aChild ) { ids.insert( aChild->m_Uuid ); },
+                                      RECURSE_MODE::NO_RECURSE );
+
+                return ids;
+            };
+
+    const std::set<KIID> original = childIds( symbol );
+    BOOST_REQUIRE( !original.empty() );
+
+    std::unique_ptr<SCH_ITEM> copy( symbol->Duplicate( false, nullptr, false ) );
+    std::unique_ptr<SCH_ITEM> clone( symbol->Duplicate( false, nullptr, true ) );
+
+    for( const KIID& id : childIds( copy.get() ) )
+        BOOST_CHECK( !original.contains( id ) );
+
+    BOOST_CHECK( childIds( clone.get() ) == original );
 }
 
 
