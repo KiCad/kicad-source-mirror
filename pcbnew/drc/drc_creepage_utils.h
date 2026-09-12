@@ -20,6 +20,7 @@
 #pragma once
 
 #include <memory>
+#include <unordered_map>
 #include <unordered_set>
 
 #include <common.h>
@@ -72,6 +73,49 @@ extern bool SegmentIntersectsBoard( const VECTOR2I& aP1, const VECTOR2I& aP2,
 void BuildCreepageBoardEdges( BOARD& aBoard, std::vector<BOARD_ITEM*>& aVector,
                               std::vector<std::unique_ptr<PCB_SHAPE>>&  aOwned,
                               const std::set<const BOARD_ITEM*>*        aExclude = nullptr );
+
+
+/**
+ * Memoized per-net bounding boxes for the creepage net-pair sweep.
+ *
+ * The sweep rejects distant net pairs on a bounding box distance before building a graph, but
+ * NETINFO_ITEM::GetBoundingBox() answers by walking the board's entire connectivity list.  Called
+ * once per net pair per layer, that "cheap" rejection costs O(nets^2 * layers * items) and
+ * dominates creepage DRC on large boards.  Board geometry is frozen for the duration of a DRC run,
+ * so one box per net is enough.
+ */
+class CREEPAGE_NET_BBOX_CACHE
+{
+public:
+    /** Bind to a board, discarding a previous board's boxes.  Call once per sweep. */
+    void Reset( BOARD& aBoard )
+    {
+        m_board = &aBoard;
+        m_boxes.clear();
+        m_requestCount = 0;
+        m_computeCount = 0;
+    }
+
+    /**
+     * Bounding box of every connected item on the net, computed on first request.
+     *
+     * Nets unknown to the board get an uninitialized box, matching what
+     * NETINFO_ITEM::GetBoundingBox() returns for a net with no items.
+     */
+    const BOX2I& Get( int aNetCode );
+
+    /** Boxes asked for, whether or not they had to be computed. */
+    size_t GetRequestCount() const { return m_requestCount; }
+
+    /** Boxes actually computed from connectivity; the sweep's work counter. */
+    size_t GetComputeCount() const { return m_computeCount; }
+
+private:
+    BOARD*                         m_board = nullptr;
+    std::unordered_map<int, BOX2I> m_boxes;
+    size_t                         m_requestCount = 0;
+    size_t                         m_computeCount = 0;
+};
 
 
 struct PATH_CONNECTION

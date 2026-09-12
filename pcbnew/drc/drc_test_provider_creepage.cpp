@@ -77,6 +77,7 @@ private:
     void CollectNetCodes( std::vector<int>& aVector );
 
     std::set<std::pair<const BOARD_ITEM*, const BOARD_ITEM*>> m_reportedPairs;
+    CREEPAGE_NET_BBOX_CACHE                                   m_netBBoxes;
 };
 
 
@@ -142,13 +143,10 @@ int DRC_TEST_PROVIDER_CREEPAGE::testCreepage( CREEPAGE_GRAPH& aGraph, int aNetCo
         return 0;
 
     // Let's make a quick "clearance test"
-    NETINFO_ITEM* netA = m_board->FindNet( aNetCodeA );
-    NETINFO_ITEM* netB = m_board->FindNet( aNetCodeB );
-
-    if ( !netA || !netB )
+    if( !m_board->FindNet( aNetCodeA ) || !m_board->FindNet( aNetCodeB ) )
         return 0;
 
-    if ( netA->GetBoundingBox().Distance( netB->GetBoundingBox() ) > target )
+    if( m_netBBoxes.Get( aNetCodeA ).Distance( m_netBBoxes.Get( aNetCodeB ) ) > target )
         return 0;
 
     std::shared_ptr<GRAPH_NODE> NetA = aGraph.AddNetElements( aNetCodeA, aLayer, target );
@@ -279,6 +277,8 @@ int DRC_TEST_PROVIDER_CREEPAGE::testCreepage()
     if( !m_board )
         return -1;
 
+    m_netBBoxes.Reset( *m_board );
+
     std::vector<int> netcodes;
 
     this->CollectNetCodes( netcodes );
@@ -345,6 +345,11 @@ int DRC_TEST_PROVIDER_CREEPAGE::testCreepage()
                                                                      maxConstraint, hasConditional );
                             }
                         } );
+
+    REPORT_AUX( wxString::Format( wxT( "Tested %d creepage net/layer pairs; %d net bounding box "
+                                       "requests, %d computed." ),
+                                  (int) current, (int) m_netBBoxes.GetRequestCount(),
+                                  (int) m_netBBoxes.GetComputeCount() ) );
 
     return 1;
 }

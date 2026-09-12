@@ -1,0 +1,70 @@
+(version 1)
+
+# Synthetic 8 mm creepage pairs. Each rule is deliberately pair-specific so
+# unrelated cells cannot create accidental cross-cell creepage findings.
+
+(rule "D1 direct violation"
+  (layer outer)
+  (constraint creepage (min 8mm))
+  (condition "(A.NetName == 'D1_A' && B.NetName == 'D1_B') || (A.NetName == 'D1_B' && B.NetName == 'D1_A')"))
+
+(rule "D2 direct safe"
+  (layer outer)
+  (constraint creepage (min 8mm))
+  (condition "(A.NetName == 'D2_A' && B.NetName == 'D2_B') || (A.NetName == 'D2_B' && B.NetName == 'D2_A')"))
+
+# Positive rule first, explicit zero override later. This exercises the
+# zero-target early-reject path without any net-0 special casing.
+(rule "Z0 broad positive"
+  (layer outer)
+  (constraint creepage (min 8mm))
+  (condition "(A.NetName == 'Z0_A' && B.NetName == 'Z0_B') || (A.NetName == 'Z0_B' && B.NetName == 'Z0_A')"))
+
+(rule "N1 NPTH relevant violation"
+  (layer outer)
+  (constraint creepage (min 8mm))
+  (condition "(A.NetName == 'N1_A' && B.NetName == 'N1_B') || (A.NetName == 'N1_B' && B.NetName == 'N1_A')"))
+
+(rule "N2 NPTH relevant safe"
+  (layer outer)
+  (constraint creepage (min 8mm))
+  (condition "(A.NetName == 'N2_A' && B.NetName == 'N2_B') || (A.NetName == 'N2_B' && B.NetName == 'N2_A')"))
+
+(rule "E1 EdgeCuts relevant violation"
+  (layer outer)
+  (constraint creepage (min 8mm))
+  (condition "(A.NetName == 'E1_A' && B.NetName == 'E1_B') || (A.NetName == 'E1_B' && B.NetName == 'E1_A')"))
+
+(rule "E2 EdgeCuts relevant safe"
+  (layer outer)
+  (constraint creepage (min 8mm))
+  (condition "(A.NetName == 'E2_A' && B.NetName == 'E2_B') || (A.NetName == 'E2_B' && B.NetName == 'E2_A')"))
+
+(rule "ZN localized zone plus NPTH violation"
+  (layer outer)
+  (constraint creepage (min 8mm))
+  (condition "(A.NetName == 'ZN_A' && B.NetName == 'ZN_B') || (A.NetName == 'ZN_B' && B.NetName == 'ZN_A')"))
+
+(rule "STRESS large-zone localization violation"
+  (layer outer)
+  (constraint creepage (min 8mm))
+  (condition "(A.NetName == 'STRESS_A' && B.NetName == 'STRESS_B') || (A.NetName == 'STRESS_B' && B.NetName == 'STRESS_A')"))
+
+# Lower rules have higher priority in KiCad custom DRC rules.
+(rule "Z0 explicit zero override"
+  (layer outer)
+  (constraint creepage (min 0mm))
+  (condition "(A.NetName == 'Z0_A' && B.NetName == 'Z0_B') || (A.NetName == 'Z0_B' && B.NetName == 'Z0_A')"))
+
+
+# Candidate-index stress. IDX_NOISE is deliberately excluded from creepage rules.
+# A broad all-net copper index must still visit the dense IDX_NOISE geometry while
+# resolving IDX_A -> IDX_B candidates; the per-net index introduced in patch 0003 queries IDX_B only.
+(rule "IDX per-net candidate-index stress"
+  (layer outer)
+  (constraint creepage (min 8mm))
+  (condition "(A.NetName == 'IDX_A' && B.NetName == 'IDX_B') || (A.NetName == 'IDX_B' && B.NetName == 'IDX_A')"))
+
+(rule "Ignore net 0"
+  (constraint creepage (min 0mm))
+  (condition "A.Net == 0 || B.Net == 0"))
