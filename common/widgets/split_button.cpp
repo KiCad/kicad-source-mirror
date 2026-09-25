@@ -70,6 +70,8 @@ SPLIT_BUTTON::~SPLIT_BUTTON()
 void SPLIT_BUTTON::onThemeChanged( wxSysColourChangedEvent &aEvent )
 {
     Refresh();
+
+    aEvent.Skip();
 }
 
 

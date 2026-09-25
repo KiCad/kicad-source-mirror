@@ -1255,6 +1255,9 @@ void APPEARANCE_CONTROLS::OnDarkModeToggle()
     m_layerPanelColour = KIUI::GetBackgroundColour( m_panelLayers ).ChangeLightness( 110 );
 
     m_windowLayers->SetBackgroundColour( m_layerPanelColour );
+    m_panelObjects->SetBackgroundColour( wxSystemSettings::GetColour( wxSYS_COLOUR_WINDOW ) );
+    m_paneLayerDisplayOptions->SetBackgroundColour( m_notebook->GetThemeBackgroundColour() );
+    m_paneNetDisplayOptions->SetBackgroundColour( m_notebook->GetThemeBackgroundColour() );
 
     for( wxSizerItem* child : m_layersOuterSizer->GetChildren() )
     {

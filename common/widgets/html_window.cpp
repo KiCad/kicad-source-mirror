@@ -93,6 +93,8 @@ bool HTML_WINDOW::ScrollToAnchor( const wxString& aAnchor )
 void HTML_WINDOW::onThemeChanged( wxSysColourChangedEvent &aEvent )
 {
     ThemeChanged();
+
+    aEvent.Skip();
 }
 
 
