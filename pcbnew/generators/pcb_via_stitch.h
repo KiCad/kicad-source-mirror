@@ -36,6 +36,7 @@
 class ACTION_MENU;
 class TOOL_INTERACTIVE;
 class PCB_VIA;
+class NETINFO_ITEM;
 
 
 enum class PCB_VIA_STITCH_LAYOUT
@@ -86,6 +87,10 @@ public:
     int GetNetCode() const;
 
     void        SetNetCode( int aNetCode );
+
+    /// Setting a name binds lazily, so the net need not be on the board yet.
+    wxString GetNetName() const { return boundNetName( m_net ); }
+    void     SetNetName( const wxString& aNetName );
 
     const BOX2I GetBoundingBox() const override
     {
@@ -160,6 +165,9 @@ public:
     int  GetGuardedNetCode() const;
     void SetGuardedNetCode( int aNetCode );
 
+    wxString GetGuardedNetName() const { return boundNetName( m_guardedNet ); }
+    void     SetGuardedNetName( const wxString& aNetName );
+
     uint32_t  GetSeed() const { return m_seed; }
     void SetSeed( uint32_t aVal ) { m_seed = aVal; MarkDirty(); }
 
@@ -217,6 +225,43 @@ private:
     int defaultPitch( const BOARD* aBoard ) const;    // grid pitch
     int defaultViaSize( const BOARD* aBoard ) const;  // via diameter
     int defaultViaDrill( const BOARD* aBoard ) const; // drill diameter
+
+    /**
+     * A reference to a board net.  Only the name is persisted.  The code and the net's KIID are
+     * session-local, and the KIID tells a net renamed in place apart from a different net that
+     * was later handed the same code.
+     */
+    struct NET_BINDING
+    {
+        wxString name;
+        int      code = 0;
+        KIID     netId = niluuid;
+    };
+
+    /**
+     * Find the net @p aBinding refers to on @p aBoard, by code when the net behind that code is
+     * still the one it was bound to so that renaming a net keeps the binding, else by name.
+     *
+     * A netlist update can retire the net outright, in which case this returns nullptr.
+     */
+    static NETINFO_ITEM* resolveNet( const BOARD* aBoard, const NET_BINDING& aBinding );
+
+    /**
+     * Point @p aBinding at @p aNet.  A null @p aNet clears the code and KIID but keeps the name
+     * so that undoing the edit which retired the net can re-bind.
+     */
+    static void bindNet( NET_BINDING& aBinding, const NETINFO_ITEM* aNet );
+
+    /// The name to persist for @p aBinding, following any rename since it was bound.
+    wxString boundNetName( const NET_BINDING& aBinding ) const;
+
+    /**
+     * Rebind the stitch and guarded nets to nets that still exist on @p aBoard.
+     *
+     * A dead binding is cleared to 0 rather than handed to BOARD_CONNECTED_ITEM::SetNetCode(),
+     * which asserts on a code the board does not have.
+     */
+    void syncNetBindings( const BOARD* aBoard );
 
     /**
      * @return true when the current layout/mode places vias on a regular grid, and so keys
@@ -290,12 +335,10 @@ private:
 
     std::unique_ptr<PCB_VIA> m_viaTemplate;
 
-    wxString    m_lastNetName;
-    mutable int m_netCode = 0;
+    NET_BINDING m_net;
 
-    // GUARD-mode target net name
-    wxString    m_lastGuardedNetName;
-    mutable int m_guardedNetCode = 0;
+    // GUARD-mode target net
+    NET_BINDING m_guardedNet;
 
     // Grid cells (col, row) the user has explicitly excluded, used by the grid layouts
     std::set<VECTOR2I> m_excludedCells;

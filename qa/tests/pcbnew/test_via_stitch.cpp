@@ -37,9 +37,13 @@
 #include <footprint.h>
 #include <generators/pcb_via_stitch.h>
 #include <geometry/shape_circle.h>
+#include <lib_id.h>
 #include <netinfo.h>
+#include <netlist_reader/board_netlist_updater.h>
+#include <netlist_reader/pcb_netlist.h>
 #include <pad.h>
 #include <pcb_track.h>
+#include <reporter.h>
 #include <settings/settings_manager.h>
 #include <tool/tool_manager.h>
 #include <zone.h>
@@ -1044,5 +1048,138 @@ BOOST_DATA_TEST_CASE_F( STITCH_UPDATE_FIXTURE, SharedCellKeepsLowestUuid,
     BOOST_CHECK_EQUAL( ids.count( high ), 0 );
 }
 
+
+// A netlist update that retires the stitched net leaves the generator's session-local code naming
+// a net the board no longer has, or one it handed to an unrelated new net in the same update
+BOOST_FIXTURE_TEST_CASE( RetiredNetClearsStaleNetCode, STITCH_UPDATE_FIXTURE )
+{
+    regenerate();
+    BOOST_REQUIRE_GT( childViaPositions().size(), 10 );
+
+    NETINFO_ITEM* gnd = m_board->FindNet( wxT( "GND" ) );
+    BOOST_REQUIRE( gnd );
+    const int gndCode = gnd->GetNetCode();
+
+    // What BOARD_NETLIST_UPDATER does once the schematic drops the net and adds another
+    BOARD_COMMIT commit( m_dummyTool );
+    gnd->SetIsCurrent( false );
+    m_board->RemoveUnusedNets( &commit );
+    commit.Add( new NETINFO_ITEM( m_board.get(), wxT( "SIG" ) ) );
+    commit.Push( wxT( "update from schematic" ), SKIP_UNDO | SKIP_SET_DIRTY | SKIP_CONNECTIVITY );
+    BOOST_REQUIRE( !m_board->FindNet( wxT( "GND" ) ) );
+
+    NETINFO_ITEM* sig = m_board->FindNet( wxT( "SIG" ) );
+    BOOST_REQUIRE( sig );
+    BOOST_REQUIRE_EQUAL( sig->GetNetCode(), gndCode );
+
+    BOOST_CHECK_EQUAL( m_stitch->GetNetCode(), 0 );
+
+    // A netless stitch area has nothing to stitch, so regenerating must retire its vias
+    // rather than re-net them onto a net that is gone
+    regenerate();
+
+    BOOST_CHECK( childViaPositions().empty() );
+}
+
+
+// Renaming a net in place keeps its code and object, so the stitch must stay bound to it and
+// save the new name
+BOOST_FIXTURE_TEST_CASE( InPlaceRenameKeepsNetBinding, STITCH_UPDATE_FIXTURE )
+{
+    BOOST_REQUIRE( m_board->RenameNets( { { wxT( "GND" ), wxT( "PGND" ) } }, NULL_REPORTER::GetInstance() ) );
+
+    NETINFO_ITEM* pgnd = m_board->FindNet( wxT( "PGND" ) );
+    BOOST_REQUIRE( pgnd );
+    BOOST_CHECK_EQUAL( m_stitch->GetNetCode(), pgnd->GetNetCode() );
+
+    wxString savedName;
+    BOOST_CHECK( m_stitch->GetProperties().get_to( "net_name", savedName ) );
+    BOOST_CHECK_EQUAL( savedName, wxT( "PGND" ) );
+}
+
+
+// STITCH_UPDATE_FIXTURE plus the project that BOARD_NETLIST_UPDATER dereferences
+struct STITCH_NETLIST_FIXTURE : public STITCH_UPDATE_FIXTURE
+{
+    STITCH_NETLIST_FIXTURE()
+    {
+        m_settingsManager.LoadProject( "" );
+        m_board->SetProject( &m_settingsManager.Prj() );
+    }
+
+    ~STITCH_NETLIST_FIXTURE()
+    {
+        // The board borrows the project owned by m_settingsManager, which is destroyed first
+        m_board->SetProject( nullptr );
+    }
+
+    SETTINGS_MANAGER m_settingsManager;
+};
+
+
+// Update PCB from Schematic moves a renamed net's loose stitching vias and zones onto the new
+// net, so the stitch area must follow rather than drop its vias
+BOOST_FIXTURE_TEST_CASE( SchematicRenameRebindsStitch, STITCH_NETLIST_FIXTURE )
+{
+    // VCC takes the next free code, so the renamed net cannot inherit GND's
+    m_board->Add( new NETINFO_ITEM( m_board.get(), wxT( "VCC" ) ) );
+
+    LIB_ID fpid;
+    BOOST_REQUIRE_EQUAL( fpid.Parse( wxT( "TestLib:R_0603" ) ), -1 );
+
+    FOOTPRINT* fp = new FOOTPRINT( m_board.get() );
+    fp->SetReference( wxT( "R1" ) );
+    fp->SetFPID( fpid );
+    fp->SetPosition( VECTOR2I( pcbIUScale.mmToIU( 50 ), pcbIUScale.mmToIU( 50 ) ) );
+    m_board->Add( fp );
+
+    for( const auto& [number, netName] :
+         { std::pair( wxT( "1" ), wxT( "GND" ) ), std::pair( wxT( "2" ), wxT( "VCC" ) ) } )
+    {
+        PAD* pad = new PAD( fp );
+        pad->SetNumber( number );
+        fp->Add( pad );
+        pad->SetNetCode( m_board->FindNet( netName )->GetNetCode() );
+    }
+
+    NETLIST    netlist;
+    COMPONENT* component =
+            new COMPONENT( fpid, wxT( "R1" ), wxT( "10k" ), KIID_PATH(), std::vector<KIID>{ KIID() } );
+    component->AddNet( wxT( "1" ), wxT( "SIG" ), wxEmptyString, wxEmptyString );
+    component->AddNet( wxT( "2" ), wxT( "VCC" ), wxEmptyString, wxEmptyString );
+    netlist.AddComponent( component );
+
+    BOARD_NETLIST_UPDATER updater( &m_toolMgr, m_board.get() );
+    updater.SetIsDryRun( false );
+    updater.SetWillDrag( false );
+    updater.SetLookupByTimestamp( false );
+    updater.SetReplaceFootprints( false );
+    updater.SetDeleteUnusedFootprints( false );
+    BOOST_REQUIRE( updater.UpdateNetlist( netlist ) );
+
+    BOOST_REQUIRE( !m_board->FindNet( wxT( "GND" ) ) );
+
+    NETINFO_ITEM* sig = m_board->FindNet( wxT( "SIG" ) );
+    BOOST_REQUIRE( sig );
+
+    BOOST_CHECK_EQUAL( m_stitch->GetNetName(), wxT( "SIG" ) );
+    BOOST_CHECK_EQUAL( m_stitch->GetNetCode(), sig->GetNetCode() );
+
+    KI_TEST::FillZones( m_board.get() );
+    regenerate();
+
+    int viaCount = 0;
+
+    for( BOARD_ITEM* item : m_stitch->GetBoardItems() )
+    {
+        if( item->Type() != PCB_VIA_T )
+            continue;
+
+        ++viaCount;
+        BOOST_CHECK_EQUAL( static_cast<PCB_VIA*>( item )->GetNetCode(), sig->GetNetCode() );
+    }
+
+    BOOST_CHECK_GT( viaCount, 10 );
+}
 
 BOOST_AUTO_TEST_SUITE_END()

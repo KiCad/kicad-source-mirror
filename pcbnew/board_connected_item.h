@@ -119,8 +119,8 @@ public:
      *
      * @param aNetCode is a net code for the new net. It has to exist in #NETINFO_LIST held
      *                 by #BOARD.
-     * @param aNoAssert if true, do not assert that the net exists.  Otherwise, item is assigned
-     *                  to the unconnected net.
+     * @param aNoAssert if true, do not assert that the net exists.  Either way, a net that does
+     *                  not exist leaves the item on the unconnected net.
      * @return true on success, false if the net did not exist
      */
     virtual bool SetNetCode( int aNetCode, bool aNoAssert );

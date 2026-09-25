@@ -349,4 +349,17 @@ BOOST_AUTO_TEST_CASE( SolidCopperZone_AcceptsNetCodeViaBasePointer )
 }
 
 
+// A code the board does not have must leave the item unconnected, never with a null net that
+// GetNet() callers dereference
+BOOST_AUTO_TEST_CASE( MissingNetCodeFallsBackToUnconnected )
+{
+    PCB_TRACK* track = new PCB_TRACK( m_board.get() );
+    track->SetLayer( F_Cu );
+    m_board->Add( track );
+
+    BOOST_CHECK( !track->SetNetCode( 42, /* aNoAssert */ true ) );
+    BOOST_CHECK( track->GetNet() == m_board->FindNet( NETINFO_LIST::UNCONNECTED ) );
+}
+
+
 BOOST_AUTO_TEST_SUITE_END()
