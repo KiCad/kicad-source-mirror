@@ -3214,34 +3214,6 @@ std::vector<std::unique_ptr<BOARD_ITEM>> BOARD_BUILDER::buildPadItems( const BLK
             layerCuProps = std::make_unique<PADSTACK::COPPER_LAYER_PROPS>();
         }
 
-        if( antiPadComp.m_Type != PADSTACK_COMPONENT::TYPE_NULL)
-        {
-            if( antiPadComp.m_Type != padComp.m_Type )
-            {
-                wxLogTrace( traceAllegroBuilder,
-                            wxT( "Padstack %s: copper layer %zu antipad shape %d differs from pad shape %d" ),
-                            padStackName, i, antiPadComp.m_Type, padComp.m_Type );
-            }
-
-            int clearanceX = scale( ( antiPadComp.m_W - padComp.m_W ) / 2 );
-            int clearanceY = scale( ( antiPadComp.m_H - padComp.m_H ) / 2 );
-
-            if( clearanceX && clearanceX != clearanceY )
-            {
-                wxLogTrace( traceAllegroBuilder,
-                            wxT( "Padstack %s: copper layer %zu unequal antipad clearance X=%d Y=%d" ),
-                            padStackName, i, clearanceX, clearanceY );
-            }
-
-            if( antiPadComp.m_OffsetX != 0 || antiPadComp.m_OffsetY != 0 )
-            {
-                wxLogTrace( traceAllegroBuilder, wxT( "Padstack %s: copper layer %zu antipad offset %d, %d" ),
-                            padStackName, i, antiPadComp.m_OffsetX, antiPadComp.m_OffsetY );
-            }
-
-            layerCuProps->clearance = clearanceX;
-        }
-
         if( thermalComp.m_Type != PADSTACK_COMPONENT::TYPE_NULL && !thermalGap.has_value() )
         {
             // The thermal gap is the clearance between the pad copper and the surrounding zone.
@@ -3261,8 +3233,8 @@ std::vector<std::unique_ptr<BOARD_ITEM>> BOARD_BUILDER::buildPadItems( const BLK
                                                : wxString( wxT( "N/A" ) ) );
         }
 
-        // Padstack-level keepouts (antipad relief geometry) are handled via the
-        // antipad slot in copperLayers above. Board-level keepouts use BLK_0x34.
+        // Antipads size plane voids and are not a routing clearance, so they must not become a pad
+        // clearance override. Board-level keepouts use BLK_0x34.
     }
 
     // We have now constructed a list of copper props. We can determine the PADSTACK mode now and assign the shapes

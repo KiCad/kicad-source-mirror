@@ -4203,4 +4203,32 @@ BOOST_AUTO_TEST_CASE( LayerMappingHonoursHighUserLayer )
 }
 
 
+/**
+ * Antipads size plane voids, so they must not become pad clearance overrides
+ * The i.MX 8M Mini SOM routes 0.08 mm from U1's lands while their antipads are 0.254 mm larger
+ */
+BOOST_AUTO_TEST_CASE( AntipadIsNotPadClearance )
+{
+    BOARD* board = GetCachedBoard( KI_TEST::AllegroBoardFile( "EVK_SOM/EVK_SOM.brd" ) );
+    BOOST_REQUIRE( board );
+
+    int overrides = 0;
+
+    for( FOOTPRINT* fp : board->Footprints() )
+    {
+        for( PAD* pad : fp->Pads() )
+        {
+            pad->Padstack().ForEachUniqueLayer(
+                    [&]( PCB_LAYER_ID aLayer )
+                    {
+                        if( pad->Padstack().Clearance( aLayer ).has_value() )
+                            overrides++;
+                    } );
+        }
+    }
+
+    BOOST_CHECK_EQUAL( overrides, 0 );
+}
+
+
 BOOST_AUTO_TEST_SUITE_END()
