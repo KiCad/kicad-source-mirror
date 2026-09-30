@@ -27,6 +27,7 @@
 
 #include <qa_utils/wx_utils/unit_test_utils.h>
 
+#include <layer_ids.h>
 #include <project.h>
 #include <project/project_local_settings.h>
 #include <settings/layer_settings_utils.h>
@@ -231,6 +232,97 @@ BOOST_AUTO_TEST_CASE( FirstPrlWriterKeepsUserOpacityDefaults )
     BOOST_REQUIRE( settingsManager.LoadProject( wxString( proPath.string() ) ) );
 
     BOOST_CHECK_EQUAL( settingsManager.Prj().GetLocalSettings().m_TrackOpacity, 0.25 );
+}
+
+
+/**
+ * https://gitlab.com/kicad/code/kicad/-/issues/25737
+ */
+BOOST_AUTO_TEST_CASE( HighestCopperActiveLayerRoundTripsThroughPrl )
+{
+    constexpr PCB_LAYER_ID expectedLayer = In30_Cu;
+
+    const std::string projectName = "active_layer_roundtrip";
+    fs::path          projectDir = m_tempDir / projectName;
+    fs::path          proPath = projectDir / ( projectName + ".kicad_pro" );
+    fs::path          prlPath = projectDir / ( projectName + "." + FILEEXT::ProjectLocalSettingsFileExtension );
+
+    fs::create_directories( projectDir );
+
+    {
+        std::ofstream proFile( proPath );
+        proFile << R"({"meta":{"filename":"active_layer_roundtrip.kicad_pro","version":3}})";
+    }
+
+    BOOST_REQUIRE( !fs::exists( prlPath ) );
+
+    {
+        SETTINGS_MANAGER writer;
+
+        BOOST_REQUIRE( writer.LoadProject( wxString( proPath.string() ) ) );
+
+        writer.Prj().GetLocalSettings().m_ActiveLayer = expectedLayer;
+
+        BOOST_REQUIRE( writer.SaveProject() );
+    }
+
+    BOOST_REQUIRE( fs::exists( prlPath ) );
+
+    {
+        SETTINGS_MANAGER reader;
+
+        BOOST_REQUIRE( reader.LoadProject( wxString( proPath.string() ) ) );
+        BOOST_CHECK_EQUAL( static_cast<int>( reader.Prj().GetLocalSettings().m_ActiveLayer ),
+                           static_cast<int>( expectedLayer ) );
+    }
+}
+
+
+BOOST_AUTO_TEST_CASE( V8ActiveLayerUsesLegacyLayerIds )
+{
+    {
+        std::string prlContent = R"({
+            "board": { "active_layer": 39 },
+            "meta": { "filename": "v8_front_mask_active.kicad_prl", "version": 3 },
+            "project": { "files": [] }
+        })";
+
+        SETTINGS_MANAGER settingsManager;
+        writeAndLoadProject( "v8_front_mask_active", prlContent, settingsManager );
+
+        BOOST_CHECK_EQUAL( static_cast<int>( settingsManager.Prj().GetLocalSettings().m_ActiveLayer ),
+                           static_cast<int>( F_Mask ) );
+    }
+
+    {
+        std::string prlContent = R"({
+            "board": { "active_layer": 17 },
+            "meta": { "filename": "v8_inner_17_active.kicad_prl", "version": 3 },
+            "project": { "files": [] }
+        })";
+
+        SETTINGS_MANAGER settingsManager;
+        writeAndLoadProject( "v8_inner_17_active", prlContent, settingsManager );
+
+        BOOST_CHECK_EQUAL( static_cast<int>( settingsManager.Prj().GetLocalSettings().m_ActiveLayer ),
+                           static_cast<int>( In17_Cu ) );
+    }
+}
+
+
+BOOST_AUTO_TEST_CASE( CurrentUserActiveLayerUsesCurrentLayerIds )
+{
+    std::string prlContent = R"({
+        "board": { "active_layer": 127 },
+        "meta": { "filename": "current_active_layer.kicad_prl", "version": 7 },
+        "project": { "files": [] }
+    })";
+
+    SETTINGS_MANAGER settingsManager;
+    writeAndLoadProject( "current_active_layer", prlContent, settingsManager );
+
+    BOOST_CHECK_EQUAL( static_cast<int>( settingsManager.Prj().GetLocalSettings().m_ActiveLayer ),
+                       static_cast<int>( User_45 ) );
 }
 
 

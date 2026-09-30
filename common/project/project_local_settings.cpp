@@ -179,8 +179,9 @@ PROJECT_LOCAL_SETTINGS::PROJECT_LOCAL_SETTINGS( PROJECT* aProject, const wxStrin
                 { "otherItems", true }
             } ) );
 
-    m_params.emplace_back( new PARAM_ENUM<PCB_LAYER_ID>( "board.active_layer",
-                           &m_ActiveLayer, F_Cu, PCBNEW_LAYER_ID_START, F_Fab ) );
+    m_params.emplace_back( new PARAM_ENUM<PCB_LAYER_ID>( "board.active_layer", &m_ActiveLayer, F_Cu,
+                                                         PCBNEW_LAYER_ID_START,
+                                                         static_cast<PCB_LAYER_ID>( PCB_LAYER_ID_COUNT - 1 ) ) );
 
     m_params.emplace_back( new PARAM<wxString>( "board.active_layer_preset",
                            &m_ActiveLayerPreset, "" ) );
@@ -525,6 +526,15 @@ PROJECT_LOCAL_SETTINGS::PROJECT_LOCAL_SETTINGS( PROJECT* aProject, const wxStrin
                     else
                         At( "board" ).erase( "visible_items" );
 
+                    m_wasMigrated = true;
+                }
+
+                std::string activeLayerPtr( "board.active_layer" );
+
+                if( Contains( activeLayerPtr ) && At( activeLayerPtr ).is_number_integer() )
+                {
+                    int legacyLayer = At( activeLayerPtr ).get<int>();
+                    At( activeLayerPtr ) = static_cast<int>( BoardLayerFromLegacyId( legacyLayer ) );
                     m_wasMigrated = true;
                 }
 
