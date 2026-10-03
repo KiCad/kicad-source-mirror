@@ -21,6 +21,7 @@
 
 #include <common.h>
 #include <eeschema_settings.h>
+#include <env_paths.h>
 #include <io/io_mgr.h>
 #include <lib_symbol.h>
 #include <libraries/library_manager.h>
@@ -154,7 +155,9 @@ bool EnsureRemoteLibraryEntry( LIBRARY_TABLE_TYPE aTableType, const wxFileName& 
     }
 
     LIBRARY_TABLE* table = *tableOpt;
-    const wxString fullPath = aLibraryPath.GetFullPath();
+
+    // No user variables, which could pin a project row to this checkout
+    const wxString fullPath = NormalizePath( aLibraryPath, nullptr, aGlobalTable ? nullptr : &manager.Project() );
 
     if( table->HasRow( aNickname ) )
     {

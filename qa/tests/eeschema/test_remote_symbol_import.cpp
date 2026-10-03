@@ -35,6 +35,8 @@
 #include <sch_io/sch_io_mgr.h>
 #include <settings/settings_manager.h>
 
+#include <qa_utils/env_var_utils.h>
+#include <qa_utils/file_utils.h>
 #include <qa_utils/wx_utils/unit_test_utils.h>
 
 #include <wx/ffile.h>
@@ -355,6 +357,31 @@ BOOST_AUTO_TEST_CASE( SaveCreatesMissingSymbolLibrary )
 
     BOOST_CHECK_MESSAGE( SaveRemoteSymbolToLibrary( *adapter, libFile, nickname, false, std::move( symbol ), error ),
                          error );
+}
+
+
+// Project-local libraries must be recorded relative to the project so the tables stay portable
+BOOST_AUTO_TEST_CASE( LibraryEntriesUseProjectRelativeUri )
+{
+    KI_TEST::SCOPED_TEMP_PROJECT project( Pgm().GetSettingsManager(), wxS( "remote-import" ), wxS( "remote" ) );
+
+    // A user variable covering the project must not displace the project variable
+    KI_TEST::SCOPED_PGM_ENV_VAR coveringVar( wxS( "QA_REMOTE_ROOT" ), project.DirStr() );
+
+    auto check = [&]( LIBRARY_TABLE_TYPE aType, const wxString& aTableFile, const wxString& aRelative )
+    {
+        wxFileName path( project.DirStr() + wxS( "/" ) + aRelative );
+        wxString   error;
+
+        BOOST_REQUIRE_MESSAGE( EnsureRemoteLibraryEntry( aType, path, wxS( "remote" ), false, true, error ), error );
+
+        LIBRARY_TABLE saved( wxFileName( project.DirStr(), aTableFile ), LIBRARY_TABLE_SCOPE::PROJECT, aType );
+        BOOST_REQUIRE_MESSAGE( saved.IsOk(), saved.ErrorDescription() );
+        BOOST_CHECK_EQUAL( saved.Row( wxS( "remote" ) ).value()->URI(), wxS( "${KIPRJMOD}/" ) + aRelative );
+    };
+
+    check( LIBRARY_TABLE_TYPE::SYMBOL, wxS( "sym-lib-table" ), wxS( "RemoteLibrary/symbols/remote.kicad_sym" ) );
+    check( LIBRARY_TABLE_TYPE::FOOTPRINT, wxS( "fp-lib-table" ), wxS( "RemoteLibrary/footprints/remote.pretty/" ) );
 }
 
 
