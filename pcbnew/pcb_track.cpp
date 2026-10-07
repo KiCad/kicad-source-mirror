@@ -2155,9 +2155,15 @@ const BOX2I PCB_TRACK::ViewBBox() const
     BOX2I bbox = GetBoundingBox();
 
     if( const BOARD* board = GetBoard() )
+    {
         bbox.Inflate( 2 * board->GetDesignSettings().GetBiggestClearanceValue() );
+    }
     else
-        bbox.Inflate( GetWidth() );     // Add a bit extra for safety
+    {
+        // Add a bit extra for safety.
+        const PCB_VIA* via = dynamic_cast<const PCB_VIA*>( this );
+        bbox.Inflate( via ? via->GetWidth( PADSTACK::ALL_LAYERS ) : GetWidth() );
+    }
 
     return bbox;
 }
