@@ -23,6 +23,7 @@
 #define __PNS_LOGGER_H
 
 #include <cstdio>
+#include <optional>
 #include <vector>
 #include <string>
 #include <sstream>
@@ -74,7 +75,9 @@ public:
         std::vector<KIID> uuids;
         SIZES_SETTINGS sizes;
         int layer;
-        bool useConnectedTrackWidth;
+
+        // Unset in logs recorded before it existed, so replay keeps the project setting
+        std::optional<bool> useConnectedTrackWidth;
 
         EVENT_ENTRY() :
                 type( EVT_START_ROUTE ),

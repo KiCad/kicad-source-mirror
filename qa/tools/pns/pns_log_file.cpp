@@ -375,10 +375,19 @@ bool comparePnsItems( const PNS::ITEM* a , const PNS::ITEM* b )
         const PNS::SEGMENT* sa = static_cast<const PNS::SEGMENT*>(a);
         const PNS::SEGMENT* sb = static_cast<const PNS::SEGMENT*>(b);
 
-        if( sa->Seg() != sb->Seg() )
+        // The router may emit a segment either way round from one run to the next
+        if( sa->Seg() != sb->Seg() && sa->Seg() != SEG( sb->Seg().B, sb->Seg().A ) )
             return false;
 
         if( sa->Width() != sb->Width() )
+            return false;
+    }
+    else if( a->Kind() == PNS::ITEM::ARC_T )
+    {
+        const SHAPE_ARC& aa = static_cast<const PNS::ARC*>( a )->CArc();
+        const SHAPE_ARC& ab = static_cast<const PNS::ARC*>( b )->CArc();
+
+        if( !( aa == ab ) && !( aa == ab.Reversed() ) )
             return false;
     }
     else if( a->Kind() == PNS::ITEM::HOLE_T )
@@ -470,12 +479,13 @@ bool PNS_LOG_FILE::COMMIT_STATE::Compare( const PNS_LOG_FILE::COMMIT_STATE& aOth
         if( m_heads.size() != check.m_heads.size() )
             return false;
         
-        for( int headIdx = 0; headIdx < m_heads.size(); headIdx ++)
+        for( size_t headIdx = 0; headIdx < m_heads.size(); headIdx++ )
         {
-            const SHAPE_LINE_CHAIN& headRef = static_cast<const PNS::LINE*> ( m_heads[ headIdx ] )->CLine();
-            const SHAPE_LINE_CHAIN& headChk = static_cast<const PNS::LINE*> ( aOther.m_heads[ headIdx ] )->CLine();
-            if ( ! headRef.CompareGeometry( headChk ) )
-                return false;        
+            const PNS::LINE* headRef = static_cast<const PNS::LINE*>( m_heads[headIdx] );
+            const PNS::LINE* headChk = static_cast<const PNS::LINE*>( aOther.m_heads[headIdx] );
+
+            if( headRef->Width() != headChk->Width() || !headRef->CLine().CompareGeometry( headChk->CLine() ) )
+                return false;
         }
     }
 
@@ -606,14 +616,32 @@ bool PNS_LOG_FILE::Load( const wxFileName& logFileName, REPORTER* aRpt, const wx
     }
 
 
-    ok = loadJsonLog( logFileName.GetFullPath(), aRpt, false );
-    if( !ok && logFileName.FileExists() )
+    // A JSON log that fails to parse must fail the load. The legacy parser accepts almost anything and would
+    // replay nothing.
+    if( isJsonLog( logFileName.GetFullPath() ) )
+        return loadJsonLog( logFileName.GetFullPath(), aRpt, false );
+
+    aRpt->Report( wxT( "Not a JSON log, trying the legacy log format" ), RPT_SEVERITY_WARNING );
+    return loadLegacyLog( logFileName.GetFullPath(), aRpt );
+}
+
+
+bool PNS_LOG_FILE::isJsonLog( const wxString& aFilename )
+{
+    wxFFile fp( aFilename, wxT( "rb" ) );
+    char    c;
+
+    if( !fp.IsOpened() )
+        return false;
+
+    // Legacy logs start with a lowercase keyword. Anything else, including a BOM or a comment, is JSON.
+    while( fp.Read( &c, 1 ) == 1 )
     {
-        aRpt->Report("Falling back to legacy log format...\n", RPT_SEVERITY_WARNING);
-        ok = loadLegacyLog( logFileName.GetFullPath(), aRpt );
+        if( !isspace( static_cast<unsigned char>( c ) ) )
+            return c < 'a' || c > 'z';
     }
 
-    return ok;
+    return false;
 }
 
 
@@ -664,10 +692,13 @@ bool PNS_LOG_FILE::loadJsonLog( const wxString& aFilename, REPORTER* aRpt, bool 
 
         for( const nlohmann::json& addedItem : logJson.at( "addedItems" ) )
         {
-            m_parsed_items.push_back( std::move( parseItem( addedItem ) ) );
+            std::unique_ptr<PNS::ITEM> item = parseItem( addedItem );
 
-            if( m_parsed_items.back() )
-                m_commitState.m_addedItems.push_back( m_parsed_items.back().get() );
+            if( !item )
+                throw std::runtime_error( "unsupported added item: " + addedItem.dump() );
+
+            m_commitState.m_addedItems.push_back( item.get() );
+            m_parsed_items.push_back( std::move( item ) );
         }
 
         for( const nlohmann::json& addedItem : logJson.at( "removedItems" ) )
@@ -678,7 +709,16 @@ bool PNS_LOG_FILE::loadJsonLog( const wxString& aFilename, REPORTER* aRpt, bool 
 
         for( const nlohmann::json& headItem : logJson.at( "headItems" ) )
         {
-            m_commitState.m_heads.push_back( parseItem( headItem ).release() );
+            // Older loggers wrote heads without geometry, which leaves nothing to compare against
+            if( !headItem.contains( "shape" ) )
+                continue;
+
+            std::unique_ptr<PNS::ITEM> head = parseItem( headItem );
+
+            if( !head || head->Kind() != PNS::ITEM::LINE_T )
+                throw std::runtime_error( "unsupported head item: " + headItem.dump() );
+
+            m_commitState.m_heads.push_back( head.release() );
         }
 
         if( aRpt )

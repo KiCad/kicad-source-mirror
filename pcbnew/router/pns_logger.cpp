@@ -24,6 +24,8 @@
 
 #include <json_common.h>
 
+#include <algorithm>
+
 #include <wx/log.h>
 #include <wx/tokenzr.h>
 #include <locale_io.h>
@@ -132,8 +134,38 @@ wxString LOGGER::FormatLogFileAsJSON( const LOG_DATA& aLogData )
     json["removedItems"] = removed;
 
     nlohmann::json added = nlohmann::json::array();
+
     for( ITEM* item : aLogData.m_AddedItems )
-        added.push_back( formatRouterItemAsJSON( item ) );
+    {
+        nlohmann::json itemJson = formatRouterItemAsJSON( item );
+
+        // A segment's direction carries no meaning and varies between runs of the same replay
+        if( item->Kind() == ITEM::SEGMENT_T )
+        {
+            nlohmann::json& shape = itemJson["shape"];
+
+            if( shape["end"] < shape["start"] )
+                std::swap( shape["start"], shape["end"] );
+        }
+
+        added.push_back( itemJson );
+    }
+
+    // The router reports added items in no stable order. Sorting keeps rewritten logs diffable.
+    std::sort( added.begin(), added.end(),
+               []( const nlohmann::json& aLhs, const nlohmann::json& aRhs )
+               {
+                   for( const char* key : { "kind", "layers", "shape" } )
+                   {
+                       nlohmann::json lhs = aLhs.value( key, nlohmann::json() );
+                       nlohmann::json rhs = aRhs.value( key, nlohmann::json() );
+
+                       if( lhs != rhs )
+                           return lhs < rhs;
+                   }
+
+                   return aLhs < aRhs;
+               } );
     json["addedItems"] = added;
 
     nlohmann::json headItems = nlohmann::json::array();
@@ -157,10 +189,12 @@ nlohmann::json LOGGER::FormatEventAsJSON( const LOGGER::EVENT_ENTRY& aEvent )
     ret["position"] = aEvent.p;
     ret["type"] = aEvent.type;
     ret["layer"] = aEvent.layer;
+
     // this is the only relevant setting for the runtime behaviour of the router
     // we store it straight in the event instead of saving the entire kicad settings
-    ret["useConnectedTrackWidth"] = aEvent.useConnectedTrackWidth;
-    
+    if( aEvent.useConnectedTrackWidth )
+        ret["useConnectedTrackWidth"] = *aEvent.useConnectedTrackWidth;
+
     nlohmann::json uuids = nlohmann::json::array();
 
     for( int i = 0; i < (int) aEvent.uuids.size(); i++ )
@@ -324,10 +358,8 @@ LOGGER::EVENT_ENTRY LOGGER::ParseEventFromJSON( const nlohmann::json& aJSON )
 {
     EVENT_ENTRY evt;
 
-    auto useConnProp = aJSON.at("useConnectedTrackWidth");
-
-    if( !useConnProp.empty() )
-        evt.useConnectedTrackWidth = useConnProp.get<bool>();
+    if( aJSON.contains( "useConnectedTrackWidth" ) )
+        evt.useConnectedTrackWidth = aJSON.at( "useConnectedTrackWidth" ).get<bool>();
 
     evt.sizes = parseSizesFromJSON( aJSON.at("sizes") );
     evt.p = aJSON.at("position").get<VECTOR2I>();

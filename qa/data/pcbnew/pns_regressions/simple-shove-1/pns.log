@@ -6,15 +6,15 @@
         0,
         0
       ],
-      "net": "Net-(J4-Pin_4)",
+      "net": "Net-(R12-Pad1)",
       "shape": {
         "end": {
-          "x": 170490000,
-          "y": 106550000
+          "x": 159650000,
+          "y": 105100000
         },
         "start": {
-          "x": 169582792,
-          "y": 106550000
+          "x": 159625000,
+          "y": 105100000
         },
         "type": "segment",
         "width": 250000
@@ -26,15 +26,115 @@
         0,
         0
       ],
-      "net": "Net-(J4-Pin_1)",
+      "net": "Net-(R12-Pad1)",
       "shape": {
         "end": {
-          "x": 170490000,
-          "y": 98930000
+          "x": 160275000,
+          "y": 105725000
         },
         "start": {
-          "x": 169186396,
-          "y": 98930000
+          "x": 159650000,
+          "y": 105100000
+        },
+        "type": "segment",
+        "width": 250000
+      }
+    },
+    {
+      "kind": "segment",
+      "layers": [
+        0,
+        0
+      ],
+      "net": "Net-(R12-Pad1)",
+      "shape": {
+        "end": {
+          "x": 160275000,
+          "y": 108450000
+        },
+        "start": {
+          "x": 160275000,
+          "y": 105725000
+        },
+        "type": "segment",
+        "width": 250000
+      }
+    },
+    {
+      "kind": "segment",
+      "layers": [
+        0,
+        0
+      ],
+      "net": "Net-(R12-Pad1)",
+      "shape": {
+        "end": {
+          "x": 160915000,
+          "y": 109090000
+        },
+        "start": {
+          "x": 160275000,
+          "y": 108450000
+        },
+        "type": "segment",
+        "width": 250000
+      }
+    },
+    {
+      "kind": "segment",
+      "layers": [
+        0,
+        0
+      ],
+      "net": "Net-(R12-Pad1)",
+      "shape": {
+        "end": {
+          "x": 162880812,
+          "y": 109090000
+        },
+        "start": {
+          "x": 160915000,
+          "y": 109090000
+        },
+        "type": "segment",
+        "width": 250000
+      }
+    },
+    {
+      "kind": "segment",
+      "layers": [
+        0,
+        0
+      ],
+      "net": "Net-(R12-Pad1)",
+      "shape": {
+        "end": {
+          "x": 164270000,
+          "y": 110479188
+        },
+        "start": {
+          "x": 162880812,
+          "y": 109090000
+        },
+        "type": "segment",
+        "width": 250000
+      }
+    },
+    {
+      "kind": "segment",
+      "layers": [
+        0,
+        0
+      ],
+      "net": "Net-(R12-Pad1)",
+      "shape": {
+        "end": {
+          "x": 164270000,
+          "y": 110549188
+        },
+        "start": {
+          "x": 164270000,
+          "y": 110479188
         },
         "type": "segment",
         "width": 250000
@@ -66,35 +166,15 @@
         0,
         0
       ],
-      "net": "Net-(R12-Pad1)",
+      "net": "Net-(J4-Pin_4)",
       "shape": {
         "end": {
-          "x": 159625000,
-          "y": 105100000
+          "x": 164720000,
+          "y": 110362792
         },
         "start": {
-          "x": 159650000,
-          "y": 105100000
-        },
-        "type": "segment",
-        "width": 250000
-      }
-    },
-    {
-      "kind": "segment",
-      "layers": [
-        0,
-        0
-      ],
-      "net": "Net-(J4-Pin_1)",
-      "shape": {
-        "end": {
-          "x": 165170000,
-          "y": 98495000
-        },
-        "start": {
-          "x": 164875000,
-          "y": 98200000
+          "x": 164720000,
+          "y": 102630000
         },
         "type": "segment",
         "width": 250000
@@ -126,15 +206,35 @@
         0,
         0
       ],
+      "net": "Net-(R12-Pad1)",
+      "shape": {
+        "end": {
+          "x": 165060812,
+          "y": 111340000
+        },
+        "start": {
+          "x": 164270000,
+          "y": 110549188
+        },
+        "type": "segment",
+        "width": 250000
+      }
+    },
+    {
+      "kind": "segment",
+      "layers": [
+        0,
+        0
+      ],
       "net": "Net-(J4-Pin_1)",
       "shape": {
         "end": {
-          "x": 165433604,
-          "y": 110440000
+          "x": 165170000,
+          "y": 98495000
         },
         "start": {
-          "x": 165170000,
-          "y": 110176396
+          "x": 164875000,
+          "y": 98200000
         },
         "type": "segment",
         "width": 250000
@@ -166,6 +266,46 @@
         0,
         0
       ],
+      "net": "Net-(J4-Pin_4)",
+      "shape": {
+        "end": {
+          "x": 165247208,
+          "y": 110890000
+        },
+        "start": {
+          "x": 164720000,
+          "y": 110362792
+        },
+        "type": "segment",
+        "width": 250000
+      }
+    },
+    {
+      "kind": "segment",
+      "layers": [
+        0,
+        0
+      ],
+      "net": "Net-(J4-Pin_1)",
+      "shape": {
+        "end": {
+          "x": 165433604,
+          "y": 110440000
+        },
+        "start": {
+          "x": 165170000,
+          "y": 110176396
+        },
+        "type": "segment",
+        "width": 250000
+      }
+    },
+    {
+      "kind": "segment",
+      "layers": [
+        0,
+        0
+      ],
       "net": "Net-(J4-Pin_1)",
       "shape": {
         "end": {
@@ -175,86 +315,6 @@
         "start": {
           "x": 165433604,
           "y": 110440000
-        },
-        "type": "segment",
-        "width": 250000
-      }
-    },
-    {
-      "kind": "segment",
-      "layers": [
-        0,
-        0
-      ],
-      "net": "Net-(R12-Pad1)",
-      "shape": {
-        "end": {
-          "x": 165060812,
-          "y": 111340000
-        },
-        "start": {
-          "x": 166179188,
-          "y": 111340000
-        },
-        "type": "segment",
-        "width": 250000
-      }
-    },
-    {
-      "kind": "segment",
-      "layers": [
-        0,
-        0
-      ],
-      "net": "Net-(J4-Pin_1)",
-      "shape": {
-        "end": {
-          "x": 168270000,
-          "y": 107976396
-        },
-        "start": {
-          "x": 165806396,
-          "y": 110440000
-        },
-        "type": "segment",
-        "width": 250000
-      }
-    },
-    {
-      "kind": "segment",
-      "layers": [
-        0,
-        0
-      ],
-      "net": "Net-(J4-Pin_4)",
-      "shape": {
-        "end": {
-          "x": 168720000,
-          "y": 108162792
-        },
-        "start": {
-          "x": 165992792,
-          "y": 110890000
-        },
-        "type": "segment",
-        "width": 250000
-      }
-    },
-    {
-      "kind": "segment",
-      "layers": [
-        0,
-        0
-      ],
-      "net": "Net-(R12-Pad1)",
-      "shape": {
-        "end": {
-          "x": 168429188,
-          "y": 109090000
-        },
-        "start": {
-          "x": 170490000,
-          "y": 109090000
         },
         "type": "segment",
         "width": 250000
@@ -293,8 +353,108 @@
           "y": 111340000
         },
         "start": {
+          "x": 165060812,
+          "y": 111340000
+        },
+        "type": "segment",
+        "width": 250000
+      }
+    },
+    {
+      "kind": "segment",
+      "layers": [
+        0,
+        0
+      ],
+      "net": "Net-(J4-Pin_1)",
+      "shape": {
+        "end": {
+          "x": 168270000,
+          "y": 107976396
+        },
+        "start": {
+          "x": 165806396,
+          "y": 110440000
+        },
+        "type": "segment",
+        "width": 250000
+      }
+    },
+    {
+      "kind": "segment",
+      "layers": [
+        0,
+        0
+      ],
+      "net": "Net-(J4-Pin_1)",
+      "shape": {
+        "end": {
+          "x": 168270000,
+          "y": 107976396
+        },
+        "start": {
+          "x": 168270000,
+          "y": 99846396
+        },
+        "type": "segment",
+        "width": 250000
+      }
+    },
+    {
+      "kind": "segment",
+      "layers": [
+        0,
+        0
+      ],
+      "net": "Net-(R12-Pad1)",
+      "shape": {
+        "end": {
           "x": 168429188,
           "y": 109090000
+        },
+        "start": {
+          "x": 166179188,
+          "y": 111340000
+        },
+        "type": "segment",
+        "width": 250000
+      }
+    },
+    {
+      "kind": "segment",
+      "layers": [
+        0,
+        0
+      ],
+      "net": "Net-(J4-Pin_4)",
+      "shape": {
+        "end": {
+          "x": 168720000,
+          "y": 108162792
+        },
+        "start": {
+          "x": 165992792,
+          "y": 110890000
+        },
+        "type": "segment",
+        "width": 250000
+      }
+    },
+    {
+      "kind": "segment",
+      "layers": [
+        0,
+        0
+      ],
+      "net": "Net-(J4-Pin_4)",
+      "shape": {
+        "end": {
+          "x": 168720000,
+          "y": 108162792
+        },
+        "start": {
+          "x": 168720000,
+          "y": 107412792
         },
         "type": "segment",
         "width": 250000
@@ -326,86 +486,6 @@
         0,
         0
       ],
-      "net": "Net-(R12-Pad1)",
-      "shape": {
-        "end": {
-          "x": 160275000,
-          "y": 108450000
-        },
-        "start": {
-          "x": 160915000,
-          "y": 109090000
-        },
-        "type": "segment",
-        "width": 250000
-      }
-    },
-    {
-      "kind": "segment",
-      "layers": [
-        0,
-        0
-      ],
-      "net": "Net-(R12-Pad1)",
-      "shape": {
-        "end": {
-          "x": 164270000,
-          "y": 110479188
-        },
-        "start": {
-          "x": 164270000,
-          "y": 110549188
-        },
-        "type": "segment",
-        "width": 250000
-      }
-    },
-    {
-      "kind": "segment",
-      "layers": [
-        0,
-        0
-      ],
-      "net": "Net-(R12-Pad1)",
-      "shape": {
-        "end": {
-          "x": 160915000,
-          "y": 109090000
-        },
-        "start": {
-          "x": 162880812,
-          "y": 109090000
-        },
-        "type": "segment",
-        "width": 250000
-      }
-    },
-    {
-      "kind": "segment",
-      "layers": [
-        0,
-        0
-      ],
-      "net": "Net-(R12-Pad1)",
-      "shape": {
-        "end": {
-          "x": 159650000,
-          "y": 105100000
-        },
-        "start": {
-          "x": 160275000,
-          "y": 105725000
-        },
-        "type": "segment",
-        "width": 250000
-      }
-    },
-    {
-      "kind": "segment",
-      "layers": [
-        0,
-        0
-      ],
       "net": "Net-(J4-Pin_4)",
       "shape": {
         "end": {
@@ -426,115 +506,15 @@
         0,
         0
       ],
-      "net": "Net-(J4-Pin_4)",
-      "shape": {
-        "end": {
-          "x": 168720000,
-          "y": 107412792
-        },
-        "start": {
-          "x": 168720000,
-          "y": 108162792
-        },
-        "type": "segment",
-        "width": 250000
-      }
-    },
-    {
-      "kind": "segment",
-      "layers": [
-        0,
-        0
-      ],
-      "net": "Net-(J4-Pin_4)",
-      "shape": {
-        "end": {
-          "x": 165247208,
-          "y": 110890000
-        },
-        "start": {
-          "x": 164720000,
-          "y": 110362792
-        },
-        "type": "segment",
-        "width": 250000
-      }
-    },
-    {
-      "kind": "segment",
-      "layers": [
-        0,
-        0
-      ],
-      "net": "Net-(R12-Pad1)",
-      "shape": {
-        "end": {
-          "x": 164270000,
-          "y": 110549188
-        },
-        "start": {
-          "x": 165060812,
-          "y": 111340000
-        },
-        "type": "segment",
-        "width": 250000
-      }
-    },
-    {
-      "kind": "segment",
-      "layers": [
-        0,
-        0
-      ],
       "net": "Net-(J4-Pin_1)",
       "shape": {
         "end": {
-          "x": 168270000,
-          "y": 99846396
+          "x": 170490000,
+          "y": 98930000
         },
         "start": {
-          "x": 168270000,
-          "y": 107976396
-        },
-        "type": "segment",
-        "width": 250000
-      }
-    },
-    {
-      "kind": "segment",
-      "layers": [
-        0,
-        0
-      ],
-      "net": "Net-(R12-Pad1)",
-      "shape": {
-        "end": {
-          "x": 160275000,
-          "y": 105725000
-        },
-        "start": {
-          "x": 160275000,
-          "y": 108450000
-        },
-        "type": "segment",
-        "width": 250000
-      }
-    },
-    {
-      "kind": "segment",
-      "layers": [
-        0,
-        0
-      ],
-      "net": "Net-(R12-Pad1)",
-      "shape": {
-        "end": {
-          "x": 162880812,
-          "y": 109090000
-        },
-        "start": {
-          "x": 164270000,
-          "y": 110479188
+          "x": 169186396,
+          "y": 98930000
         },
         "type": "segment",
         "width": 250000
@@ -549,18 +529,39 @@
       "net": "Net-(J4-Pin_4)",
       "shape": {
         "end": {
-          "x": 164720000,
-          "y": 110362792
+          "x": 170490000,
+          "y": 106550000
         },
         "start": {
-          "x": 164720000,
-          "y": 102630000
+          "x": 169582792,
+          "y": 106550000
+        },
+        "type": "segment",
+        "width": 250000
+      }
+    },
+    {
+      "kind": "segment",
+      "layers": [
+        0,
+        0
+      ],
+      "net": "Net-(R12-Pad1)",
+      "shape": {
+        "end": {
+          "x": 170490000,
+          "y": 109090000
+        },
+        "start": {
+          "x": 168429188,
+          "y": 109090000
         },
         "type": "segment",
         "width": 250000
       }
     }
   ],
+  "board_hash": "A82056FFA17161A0204B2D62019C5C60",
   "events": [
     {
       "layer": 0,
@@ -569,6 +570,9 @@
         "y": 92710000
       },
       "sizes": {
+        "diffPairGap": 180000,
+        "diffPairViaGap": 180000,
+        "diffPairWidth": 125000,
         "layerBottom": 2,
         "layerTop": 0,
         "trackWidth": 155000,
@@ -578,6 +582,7 @@
         "viaType": 4
       },
       "type": 0,
+      "useConnectedTrackWidth": false,
       "uuids": []
     },
     {
@@ -587,6 +592,9 @@
         "y": 92820000
       },
       "sizes": {
+        "diffPairGap": 180000,
+        "diffPairViaGap": 180000,
+        "diffPairWidth": 125000,
         "layerBottom": 2,
         "layerTop": 0,
         "trackWidth": 155000,
@@ -596,6 +604,7 @@
         "viaType": 4
       },
       "type": 3,
+      "useConnectedTrackWidth": false,
       "uuids": []
     },
     {
@@ -605,6 +614,9 @@
         "y": 94240000
       },
       "sizes": {
+        "diffPairGap": 180000,
+        "diffPairViaGap": 180000,
+        "diffPairWidth": 125000,
         "layerBottom": 2,
         "layerTop": 0,
         "trackWidth": 155000,
@@ -614,6 +626,7 @@
         "viaType": 4
       },
       "type": 3,
+      "useConnectedTrackWidth": false,
       "uuids": []
     },
     {
@@ -623,6 +636,9 @@
         "y": 96030000
       },
       "sizes": {
+        "diffPairGap": 180000,
+        "diffPairViaGap": 180000,
+        "diffPairWidth": 125000,
         "layerBottom": 2,
         "layerTop": 0,
         "trackWidth": 155000,
@@ -632,6 +648,7 @@
         "viaType": 4
       },
       "type": 3,
+      "useConnectedTrackWidth": false,
       "uuids": []
     },
     {
@@ -641,6 +658,9 @@
         "y": 97150000
       },
       "sizes": {
+        "diffPairGap": 180000,
+        "diffPairViaGap": 180000,
+        "diffPairWidth": 125000,
         "layerBottom": 2,
         "layerTop": 0,
         "trackWidth": 155000,
@@ -650,6 +670,7 @@
         "viaType": 4
       },
       "type": 3,
+      "useConnectedTrackWidth": false,
       "uuids": []
     },
     {
@@ -659,6 +680,9 @@
         "y": 99660000
       },
       "sizes": {
+        "diffPairGap": 180000,
+        "diffPairViaGap": 180000,
+        "diffPairWidth": 125000,
         "layerBottom": 2,
         "layerTop": 0,
         "trackWidth": 155000,
@@ -668,6 +692,7 @@
         "viaType": 4
       },
       "type": 3,
+      "useConnectedTrackWidth": false,
       "uuids": []
     },
     {
@@ -677,6 +702,9 @@
         "y": 101520000
       },
       "sizes": {
+        "diffPairGap": 180000,
+        "diffPairViaGap": 180000,
+        "diffPairWidth": 125000,
         "layerBottom": 2,
         "layerTop": 0,
         "trackWidth": 155000,
@@ -686,6 +714,7 @@
         "viaType": 4
       },
       "type": 3,
+      "useConnectedTrackWidth": false,
       "uuids": []
     },
     {
@@ -695,6 +724,9 @@
         "y": 103820000
       },
       "sizes": {
+        "diffPairGap": 180000,
+        "diffPairViaGap": 180000,
+        "diffPairWidth": 125000,
         "layerBottom": 2,
         "layerTop": 0,
         "trackWidth": 155000,
@@ -704,6 +736,7 @@
         "viaType": 4
       },
       "type": 3,
+      "useConnectedTrackWidth": false,
       "uuids": []
     },
     {
@@ -713,6 +746,9 @@
         "y": 105520000
       },
       "sizes": {
+        "diffPairGap": 180000,
+        "diffPairViaGap": 180000,
+        "diffPairWidth": 125000,
         "layerBottom": 2,
         "layerTop": 0,
         "trackWidth": 155000,
@@ -722,6 +758,7 @@
         "viaType": 4
       },
       "type": 3,
+      "useConnectedTrackWidth": false,
       "uuids": []
     },
     {
@@ -731,6 +768,9 @@
         "y": 105969501
       },
       "sizes": {
+        "diffPairGap": 180000,
+        "diffPairViaGap": 180000,
+        "diffPairWidth": 125000,
         "layerBottom": 2,
         "layerTop": 0,
         "trackWidth": 155000,
@@ -740,6 +780,7 @@
         "viaType": 4
       },
       "type": 3,
+      "useConnectedTrackWidth": false,
       "uuids": []
     },
     {
@@ -749,6 +790,9 @@
         "y": 106600000
       },
       "sizes": {
+        "diffPairGap": 180000,
+        "diffPairViaGap": 180000,
+        "diffPairWidth": 125000,
         "layerBottom": 2,
         "layerTop": 0,
         "trackWidth": 155000,
@@ -758,6 +802,7 @@
         "viaType": 4
       },
       "type": 3,
+      "useConnectedTrackWidth": false,
       "uuids": []
     },
     {
@@ -767,6 +812,9 @@
         "y": 107310000
       },
       "sizes": {
+        "diffPairGap": 180000,
+        "diffPairViaGap": 180000,
+        "diffPairWidth": 125000,
         "layerBottom": 2,
         "layerTop": 0,
         "trackWidth": 155000,
@@ -776,6 +824,7 @@
         "viaType": 4
       },
       "type": 3,
+      "useConnectedTrackWidth": false,
       "uuids": []
     },
     {
@@ -785,6 +834,9 @@
         "y": 107759501
       },
       "sizes": {
+        "diffPairGap": 180000,
+        "diffPairViaGap": 180000,
+        "diffPairWidth": 125000,
         "layerBottom": 2,
         "layerTop": 0,
         "trackWidth": 155000,
@@ -794,6 +846,7 @@
         "viaType": 4
       },
       "type": 3,
+      "useConnectedTrackWidth": false,
       "uuids": []
     },
     {
@@ -803,6 +856,9 @@
         "y": 108530000
       },
       "sizes": {
+        "diffPairGap": 180000,
+        "diffPairViaGap": 180000,
+        "diffPairWidth": 125000,
         "layerBottom": 2,
         "layerTop": 0,
         "trackWidth": 155000,
@@ -812,6 +868,7 @@
         "viaType": 4
       },
       "type": 3,
+      "useConnectedTrackWidth": false,
       "uuids": []
     },
     {
@@ -821,6 +878,9 @@
         "y": 109110000
       },
       "sizes": {
+        "diffPairGap": 180000,
+        "diffPairViaGap": 180000,
+        "diffPairWidth": 125000,
         "layerBottom": 2,
         "layerTop": 0,
         "trackWidth": 155000,
@@ -830,6 +890,7 @@
         "viaType": 4
       },
       "type": 3,
+      "useConnectedTrackWidth": false,
       "uuids": []
     },
     {
@@ -839,6 +900,9 @@
         "y": 109380000
       },
       "sizes": {
+        "diffPairGap": 180000,
+        "diffPairViaGap": 180000,
+        "diffPairWidth": 125000,
         "layerBottom": 2,
         "layerTop": 0,
         "trackWidth": 155000,
@@ -848,6 +912,7 @@
         "viaType": 4
       },
       "type": 3,
+      "useConnectedTrackWidth": false,
       "uuids": []
     },
     {
@@ -857,6 +922,9 @@
         "y": 109450000
       },
       "sizes": {
+        "diffPairGap": 180000,
+        "diffPairViaGap": 180000,
+        "diffPairWidth": 125000,
         "layerBottom": 2,
         "layerTop": 0,
         "trackWidth": 155000,
@@ -866,6 +934,7 @@
         "viaType": 4
       },
       "type": 3,
+      "useConnectedTrackWidth": false,
       "uuids": []
     },
     {
@@ -875,6 +944,9 @@
         "y": 109580000
       },
       "sizes": {
+        "diffPairGap": 180000,
+        "diffPairViaGap": 180000,
+        "diffPairWidth": 125000,
         "layerBottom": 2,
         "layerTop": 0,
         "trackWidth": 155000,
@@ -884,6 +956,7 @@
         "viaType": 4
       },
       "type": 3,
+      "useConnectedTrackWidth": false,
       "uuids": []
     },
     {
@@ -893,6 +966,9 @@
         "y": 109750000
       },
       "sizes": {
+        "diffPairGap": 180000,
+        "diffPairViaGap": 180000,
+        "diffPairWidth": 125000,
         "layerBottom": 2,
         "layerTop": 0,
         "trackWidth": 155000,
@@ -902,6 +978,7 @@
         "viaType": 4
       },
       "type": 3,
+      "useConnectedTrackWidth": false,
       "uuids": []
     },
     {
@@ -911,6 +988,9 @@
         "y": 109790000
       },
       "sizes": {
+        "diffPairGap": 180000,
+        "diffPairViaGap": 180000,
+        "diffPairWidth": 125000,
         "layerBottom": 2,
         "layerTop": 0,
         "trackWidth": 155000,
@@ -920,6 +1000,7 @@
         "viaType": 4
       },
       "type": 3,
+      "useConnectedTrackWidth": false,
       "uuids": []
     },
     {
@@ -929,6 +1010,9 @@
         "y": 109820000
       },
       "sizes": {
+        "diffPairGap": 180000,
+        "diffPairViaGap": 180000,
+        "diffPairWidth": 125000,
         "layerBottom": 2,
         "layerTop": 0,
         "trackWidth": 155000,
@@ -938,6 +1022,7 @@
         "viaType": 4
       },
       "type": 3,
+      "useConnectedTrackWidth": false,
       "uuids": []
     },
     {
@@ -947,6 +1032,9 @@
         "y": 109850000
       },
       "sizes": {
+        "diffPairGap": 180000,
+        "diffPairViaGap": 180000,
+        "diffPairWidth": 125000,
         "layerBottom": 2,
         "layerTop": 0,
         "trackWidth": 155000,
@@ -956,6 +1044,7 @@
         "viaType": 4
       },
       "type": 3,
+      "useConnectedTrackWidth": false,
       "uuids": []
     },
     {
@@ -965,6 +1054,9 @@
         "y": 109920000
       },
       "sizes": {
+        "diffPairGap": 180000,
+        "diffPairViaGap": 180000,
+        "diffPairWidth": 125000,
         "layerBottom": 2,
         "layerTop": 0,
         "trackWidth": 155000,
@@ -974,6 +1066,7 @@
         "viaType": 4
       },
       "type": 3,
+      "useConnectedTrackWidth": false,
       "uuids": []
     },
     {
@@ -983,6 +1076,9 @@
         "y": 109950000
       },
       "sizes": {
+        "diffPairGap": 180000,
+        "diffPairViaGap": 180000,
+        "diffPairWidth": 125000,
         "layerBottom": 2,
         "layerTop": 0,
         "trackWidth": 155000,
@@ -992,6 +1088,7 @@
         "viaType": 4
       },
       "type": 3,
+      "useConnectedTrackWidth": false,
       "uuids": []
     },
     {
@@ -1001,6 +1098,9 @@
         "y": 109990000
       },
       "sizes": {
+        "diffPairGap": 180000,
+        "diffPairViaGap": 180000,
+        "diffPairWidth": 125000,
         "layerBottom": 2,
         "layerTop": 0,
         "trackWidth": 155000,
@@ -1010,6 +1110,7 @@
         "viaType": 4
       },
       "type": 3,
+      "useConnectedTrackWidth": false,
       "uuids": []
     },
     {
@@ -1019,6 +1120,9 @@
         "y": 109990000
       },
       "sizes": {
+        "diffPairGap": 180000,
+        "diffPairViaGap": 180000,
+        "diffPairWidth": 125000,
         "layerBottom": 2,
         "layerTop": 0,
         "trackWidth": 155000,
@@ -1028,6 +1132,7 @@
         "viaType": 4
       },
       "type": 3,
+      "useConnectedTrackWidth": false,
       "uuids": []
     },
     {
@@ -1037,6 +1142,9 @@
         "y": 109990000
       },
       "sizes": {
+        "diffPairGap": 180000,
+        "diffPairViaGap": 180000,
+        "diffPairWidth": 125000,
         "layerBottom": 2,
         "layerTop": 0,
         "trackWidth": 155000,
@@ -1046,6 +1154,7 @@
         "viaType": 4
       },
       "type": 3,
+      "useConnectedTrackWidth": false,
       "uuids": []
     }
   ],
@@ -1056,7 +1165,25 @@
         0,
         0
       ],
-      "net": ""
+      "net": "",
+      "shape": {
+        "points": [
+          {
+            "x": 167820000,
+            "y": 92710000
+          },
+          {
+            "x": 167820000,
+            "y": 107790000
+          },
+          {
+            "x": 165620000,
+            "y": 109990000
+          }
+        ],
+        "type": "line_chain"
+      },
+      "width": 250000
     }
   ],
   "mode": 1,
@@ -1075,6 +1202,5 @@
     "e788b0cf-ee85-4638-9a11-f0a246cc61bc",
     "efc3cd85-b4b7-4962-a044-cf3fd1068bc4"
   ],
-  "test_case_type": 0,
-  "board_hash" : "68683B3B1F5D35A5ABC9056B2B656B86"
+  "test_case_type": 0
 }

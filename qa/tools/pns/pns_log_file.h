@@ -107,6 +107,7 @@ private:
     std::shared_ptr<SHAPE> parseShape( const nlohmann::json& aJSON );
     bool parseCommonPnsProps( const nlohmann::json& aJSON, PNS::ITEM* aItem );
     std::unique_ptr<PNS::ITEM> parseItem( const nlohmann::json& aJSON );
+    bool isJsonLog( const wxString& aFilename );
     bool loadJsonLog( const wxString& aFilename, REPORTER* aRpt, bool aHashOnly = false );
     bool loadLegacyLog( const wxString& aFilename, REPORTER* aRpt );
     

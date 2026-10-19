@@ -146,7 +146,10 @@ void PNS_LOG_PLAYER::ReplayLog( PNS_LOG_FILE* aLog, int aStartEventIndex, int aF
             wxString msg;
             PNS::ITEM_SET auxItems;
             PNS::SIZES_SETTINGS sizes( evt.sizes );
-            m_board->GetDesignSettings().m_UseConnectedTrackWidth = evt.useConnectedTrackWidth;
+
+            if( evt.useConnectedTrackWidth )
+                m_board->GetDesignSettings().m_UseConnectedTrackWidth = *evt.useConnectedTrackWidth;
+
             m_iface->SetStartLayerFromPNS( routingLayer );
             m_iface->ImportSizes( sizes, ritem, nullptr, evt.p );
             m_router->UpdateSizes( sizes );
