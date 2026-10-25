@@ -28,6 +28,7 @@
  */
 
 #include <algorithm>        // for std::clamp
+#include <cmath>            // for std::fma
 #include <limits>           // for numeric_limits
 #include <cstdlib>         // for abs
 #include <type_traits>      // for swap
@@ -549,4 +550,43 @@ const VECTOR2I CalcArcCenter( const VECTOR2I& aStart, const VECTOR2I& aMid, cons
                                     double( std::numeric_limits<int>::max() - 100 ) ) );
 
     return iCenter;
+}
+
+
+namespace
+{
+// Kahan's a*d - b*c, accurate to about one ulp despite the cancellation
+double det2( double a, double b, double c, double d )
+{
+    double w = b * c;
+    double e = std::fma( -b, c, w );
+    double f = std::fma( a, d, -w );
+
+    return f + e;
+}
+} // namespace
+
+
+bool IsStraightArc( const VECTOR2I& aStart, const VECTOR2I& aMid, const VECTOR2I& aEnd )
+{
+    if( aStart == aEnd )
+        return false;
+
+    // Integer deltas fit in 33 bits, where det2 is exactly zero only for collinear points
+    double bx = double( aMid.x ) - aStart.x;
+    double by = double( aMid.y ) - aStart.y;
+    double cx = double( aEnd.x ) - aStart.x;
+    double cy = double( aEnd.y ) - aStart.y;
+
+    if( det2( bx, by, cx, cy ) == 0.0 )
+        return true;
+
+    VECTOR2D center = CalcArcCenter( VECTOR2D( aStart ), VECTOR2D( aMid ), VECTOR2D( aEnd ) );
+
+    constexpr double kMinArcCenter = std::numeric_limits<int>::min() + 100.0;
+    constexpr double kMaxArcCenter = std::numeric_limits<int>::max() - 100.0;
+
+    // Near-collinear points put the center outside the clamp
+    return !( center.x >= kMinArcCenter && center.x <= kMaxArcCenter && center.y >= kMinArcCenter
+              && center.y <= kMaxArcCenter );
 }
