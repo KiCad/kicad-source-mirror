@@ -41,7 +41,7 @@ msgstr ""
 "Project-Id-Version: KiCad i18n Deutsch\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-10-28 22:37+0000\n"
+"PO-Revision-Date: 2026-10-29 17:39+0000\n"
 "Last-Translator: Frank Sonnenberg "
 "<audiofrank@users.noreply.hosted.weblate.org>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/kicad/master-"
@@ -5832,8 +5832,8 @@ msgstr ""
 #, fuzzy
 msgid "Replace the current commit message with the selected commit's message?"
 msgstr ""
-"Ersetzt die Eigenschaften der ausgewählten Pads durch die (ggf. zuvor "
-"kopierten) Standard-Pad-Eigenschaften"
+"Die aktuellen Commit-Einträge durch die ausgewählten Commit-Einträge "
+"ersetzen?"
 
 #: common/dialogs/git/git_commit_pane.cpp:1639
 #, fuzzy
@@ -6043,9 +6043,8 @@ msgid ""
 msgstr ""
 
 #: common/dialogs/git/git_commit_pane.cpp:2487
-#, fuzzy
 msgid "Another git operation is in progress. Try again?"
-msgstr "Eine andere Git-Operation wird gerade ausgeführt."
+msgstr "Eine andere Git-Operation wird gerade ausgeführt. Nochmal versuchen?"
 
 #: common/dialogs/git/git_commit_pane.cpp:2510
 #, fuzzy
@@ -6063,14 +6062,12 @@ msgid "Changes merged. The versions you replaced are in '%s'."
 msgstr ""
 
 #: common/dialogs/git/git_commit_pane.cpp:2575
-#, fuzzy
 msgid "Getting changes..."
-msgstr "Überprüfe Pakete ..."
+msgstr "Änderungen annehmen ..."
 
 #: common/dialogs/git/git_commit_pane.cpp:2646
-#, fuzzy
 msgid "Could not start getting changes."
-msgstr "Konnte die Abholung von Änderungen nicht starten."
+msgstr "Konnte die Annahme von Änderungen nicht starten."
 
 #: common/dialogs/git/git_commit_pane.cpp:2671
 msgid "Already up to date."
@@ -6277,7 +6274,7 @@ msgid "Footprint Editor"
 msgstr "Footprinteditor"
 
 #: common/dialogs/git/git_status_entries.cpp:710
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "The following editors have unsaved changes:%s\n"
 "\n"
@@ -6285,10 +6282,10 @@ msgid ""
 msgstr ""
 "Die folgenden Editoren enthalten ungespeicherte Änderungen: %s\n"
 "\n"
-"Diese Änderungen vor dem Abändern speichern?"
+"Speichern oder verwerfen Sie diese vor dem Zwischenspeichern."
 
 #: common/dialogs/git/git_status_entries.cpp:712
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "The following editors have unsaved changes:%s\n"
 "\n"
@@ -6297,7 +6294,9 @@ msgid ""
 msgstr ""
 "Folgende Editoren enthalten ungespeicherte Änderungen: %s\n"
 "\n"
-"Sollen diese vor dem Commit gespeichert werden?"
+"Speichern oder verwerfen Sie zuerst diese Änderungen. Falls das Speichern "
+"nicht committete Dateien übrig lässt, führen Sie einen Commit oder eine "
+"Zwischenspeicherung durch, bevor Sie es noch einmal versuchen."
 
 #: common/dialogs/git/git_status_entries.cpp:720
 msgid ""
@@ -6319,16 +6318,18 @@ msgid ""
 msgstr ""
 
 #: common/dialogs/git/git_status_entries.cpp:776
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "The following editors have unsaved library changes:%s\n"
 "\n"
 "This rewrites files on disk. Save or discard those changes first, then try "
 "again."
 msgstr ""
-"Die folgenden Editoren enthalten ungespeicherte Änderungen: %s\n"
+"Die folgenden Editoren enthalten ungespeicherte Bibliotheksänderungen: %s\n"
 "\n"
-"Diese Änderungen vor dem Abändern speichern?"
+"Dies wiederholt die Speicherung der Dateien auf der Festplatte. Speichern "
+"oder verwerfen Sie zuerst diese Änderungen, dann versuchen Sie es noch "
+"einmal."
 
 #: common/dialogs/git/git_status_entries.cpp:798
 #, c-format
@@ -6389,7 +6390,7 @@ msgstr "Deckkraft von %s setzen"
 #: common/dialogs/git/panel_git_history.cpp:699
 #, c-format
 msgid "WORKING (%s)"
-msgstr ""
+msgstr "IN ARBEIT (%s)"
 
 #: common/dialogs/git/git_status_entries.cpp:1027
 #, fuzzy
@@ -6436,9 +6437,8 @@ msgid "Could not read the Git repository."
 msgstr "Konnte Repository-Head nicht abrufen."
 
 #: common/dialogs/git/git_ui_utils.cpp:107
-#, fuzzy
 msgid "just now"
-msgstr "Nullabgleich durchführen"
+msgstr "gerade eben"
 
 #: common/dialogs/git/git_ui_utils.cpp:110 kicad/local_history_pane.cpp:115
 #, c-format
@@ -6494,9 +6494,8 @@ msgid ""
 msgstr ""
 
 #: common/dialogs/git/panel_git_branches.cpp:170
-#, fuzzy
 msgid "current"
-msgstr "Strom"
+msgstr "aktuell"
 
 #: common/dialogs/git/panel_git_branches.cpp:172
 #: common/dialogs/git/panel_git_branches.cpp:332
@@ -6540,7 +6539,7 @@ msgstr "Konnte Datei \"%s\" nicht lesen."
 #: common/dialogs/git/panel_git_branches.cpp:257
 #, fuzzy, c-format
 msgid "Up to date with %s."
-msgstr "Bereits aktuell mit %s."
+msgstr "Auf gleichen Stand wie %s."
 
 #: common/dialogs/git/panel_git_branches.cpp:259
 #, fuzzy, c-format
@@ -6550,18 +6549,18 @@ msgstr[0] "%zu Commit vor %s."
 msgstr[1] "%zu Commits vor %s."
 
 #: common/dialogs/git/panel_git_branches.cpp:262
-#, c-format
+#, c-format, fuzzy
 msgid "%zu commit behind %s."
 msgid_plural "%zu commits behind %s."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%zu Commit hinter %s."
+msgstr[1] "%zu Commits hinter %s."
 
 #: common/dialogs/git/panel_git_branches.cpp:265
-#, c-format
+#, c-format, fuzzy
 msgid "%zu commit ahead and %zu behind %s."
 msgid_plural "%zu commits ahead and %zu behind %s."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%zu Commit vor und %zu hinter %s."
+msgstr[1] "%zu Commits vor und %zu hinter %s."
 
 #: common/dialogs/git/panel_git_branches.cpp:294
 #, fuzzy
@@ -6644,14 +6643,12 @@ msgstr ""
 
 #: common/dialogs/git/panel_git_branches.cpp:469
 #: common/dialogs/git/panel_git_branches_base.cpp:100
-#, fuzzy
 msgid "Force Push"
-msgstr "Push erzwingen?"
+msgstr "Push erzwingen"
 
 #: common/dialogs/git/panel_git_branches.cpp:470
-#, fuzzy
 msgid "Force &Push"
-msgstr "Push erzwingen?"
+msgstr "&Push erzwingen"
 
 #: common/dialogs/git/panel_git_branches.cpp:578
 msgid "Could not start the force push."
@@ -6880,9 +6877,9 @@ msgid "Could not update remote '%s'."
 msgstr "Konnte Remote-Adresse \"%s\" nicht auflösen"
 
 #: common/dialogs/git/panel_git_remotes.cpp:271
-#, fuzzy, c-format
+#, c-format
 msgid "Remove remote '%s'?"
-msgstr "Variante \"%s\" entfernt."
+msgstr "Remote \"%s\" entfernen?"
 
 #: common/dialogs/git/panel_git_remotes.cpp:279
 #, fuzzy, c-format
@@ -7062,9 +7059,8 @@ msgid "Optional description for this stash:"
 msgstr "Geben Sie eine Beschreibung für die Bibliothek ein:"
 
 #: common/dialogs/git/panel_git_stashes.cpp:441
-#, fuzzy
 msgid "Stash Changes"
-msgstr "Änderungen speichern?"
+msgstr "Änderungen zwischenspeichern"
 
 #: common/dialogs/git/panel_git_stashes.cpp:458
 #, fuzzy
@@ -7095,9 +7091,8 @@ msgid "Drop Stash"
 msgstr ""
 
 #: common/dialogs/git/panel_git_stashes_base.cpp:102
-#, fuzzy
 msgid "Stash Changes..."
-msgstr "Änderungen speichern?"
+msgstr "Änderungen zwischenspeichern ..."
 
 #: common/dialogs/git/panel_git_tags.cpp:38
 #, fuzzy
@@ -7155,9 +7150,8 @@ msgid "Check Out"
 msgstr "Syntax überprüfen"
 
 #: common/dialogs/git/panel_git_tags_base.cpp:77
-#, fuzzy
 msgid "Delete Tag"
-msgstr "Netz entfernen?"
+msgstr "Tag löschen"
 
 #: common/dialogs/git/panel_git_tags_base.cpp:93
 #, fuzzy
@@ -18978,8 +18972,8 @@ msgstr[1] "%zu Zeilen"
 #, fuzzy, c-format
 msgid "first %zu row"
 msgid_plural "first %zu rows"
-msgstr[0] "%zu Netze"
-msgstr[1] "%zu Netze"
+msgstr[0] "die erste Zeile"
+msgstr[1] "die ersten %zu Zeilen"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2156
 #, c-format
@@ -19049,11 +19043,11 @@ msgid "Key column '%s' is not in table '%s'."
 msgstr "Ordner \"%s\" ist nicht beschreibbar."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2488
-#, fuzzy, c-format
+#, c-format
 msgid "%zu symbol."
 msgid_plural "%zu symbols."
-msgstr[0] "Bauteil"
-msgstr[1] "Bauteil"
+msgstr[0] "%zu Symbol."
+msgstr[1] "%zu Symbole."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2490
 #, c-format
