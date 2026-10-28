@@ -41,8 +41,9 @@ msgstr ""
 "Project-Id-Version: KiCad i18n Deutsch\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-10-28 18:58+0000\n"
-"Last-Translator: \"Pferd O.\" <pferdob@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-10-28 22:37+0000\n"
+"Last-Translator: Frank Sonnenberg "
+"<audiofrank@users.noreply.hosted.weblate.org>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/kicad/master-"
 "source/de/>\n"
 "Language: de\n"
@@ -2249,7 +2250,7 @@ msgstr ""
 #: common/database/ace_backend.cpp:1677 common/database/sqlite_backend.cpp:991
 #, fuzzy, c-format
 msgid "database file %s was not found"
-msgstr "Datei \"%s\" wurde nicht gefunden.\n"
+msgstr "Datenbank %s wurde nicht gefunden"
 
 #: common/database/ace_backend.cpp:1681
 #, c-format
@@ -4262,11 +4263,11 @@ msgstr "Keine Unterschiede festgestellt."
 
 #: common/dialogs/dialog_kicad_diff.cpp:237
 #: common/dialogs/dialog_kicad_diff.cpp:572
-#, fuzzy, c-format
+#, c-format
 msgid "%zu change detected."
 msgid_plural "%zu changes detected."
-msgstr[0] "%zu Änderung(en) festgestellt."
-msgstr[1] "%zu Änderung(en) festgestellt."
+msgstr[0] "%zu Änderung festgestellt."
+msgstr[1] "%zu Änderungen festgestellt."
 
 #: common/dialogs/dialog_kicad_diff.cpp:359
 msgid "Show Change"
@@ -4327,7 +4328,7 @@ msgid "No conflicts to resolve."
 msgstr "Keine Konflikte zu lösen."
 
 #: common/dialogs/dialog_kicad_merge_3way.cpp:222
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "%zu conflict still needs a resolution. Pick Ours, Theirs, or Ancestor for "
 "each one."
@@ -4335,11 +4336,11 @@ msgid_plural ""
 "%zu conflicts still need a resolution. Pick Ours, Theirs, or Ancestor for "
 "each one."
 msgstr[0] ""
-"%zu Konflikt/-e muss/müssen zuvor gelöst werden. Für jeden Unseres, Deren "
-"oder Vorfahre wählen."
+"%zu Konflikt muss zuvor gelöst werden. Für jeden Unseres, Deren oder "
+"Vorfahre wählen."
 msgstr[1] ""
-"%zu Konflikt/-e muss/müssen zuvor gelöst werden. Für jeden Unseres, Deren "
-"oder Vorfahre wählen."
+"%zu Konflikte müssen zuvor gelöst werden. Für jeden Unseres, Deren oder "
+"Vorfahre wählen."
 
 #: common/dialogs/dialog_kicad_merge_3way.cpp:228
 #: common/dialogs/dialog_kicad_merge_3way_base.h:66
@@ -5350,9 +5351,8 @@ msgid "Stashes"
 msgstr "Datenblatt"
 
 #: common/dialogs/git/git_advanced_dialog.cpp:119
-#, fuzzy
 msgid "Tags"
-msgstr "Tags: "
+msgstr "Tags"
 
 #: common/dialogs/git/git_advanced_dialog.cpp:122
 #: kicad/pcm/dialogs/dialog_pcm_base.cpp:88
@@ -5641,7 +5641,7 @@ msgstr ""
 #: common/dialogs/git/git_commit_pane.cpp:1037
 #, fuzzy
 msgid "Not on a branch"
-msgstr "Wechsel zu Zweig "
+msgstr "Gehört nicht zum Zweig"
 
 #: common/dialogs/git/git_commit_pane.cpp:1037
 msgid "No commits yet"
@@ -5658,22 +5658,18 @@ msgid "Changes to Commit (%d of %d)"
 msgstr ""
 
 #: common/dialogs/git/git_commit_pane.cpp:1126
-#, fuzzy, c-format
+#, c-format
 msgid "%d file will be committed"
 msgid_plural "%d files will be committed"
-msgstr[0] ""
-"\n"
-"%s Footprints werden neu annotiert."
-msgstr[1] ""
-"\n"
-"%s Footprints werden neu annotiert."
+msgstr[0] "%d Datei wird committet"
+msgstr[1] "%d Dateien werden committet"
 
 #: common/dialogs/git/git_commit_pane.cpp:1127
 #, c-format
 msgid "%d left out"
 msgid_plural "%d left out"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d ausgelassen"
+msgstr[1] "%d ausgelassen"
 
 #: common/dialogs/git/git_commit_pane.cpp:1149
 #: common/dialogs/git/panel_git_history.cpp:454
@@ -5798,9 +5794,8 @@ msgid ""
 "The open editors have unsaved changes. Save or revert them first, so it is "
 "clear what is being abandoned."
 msgstr ""
-"Folgende Editoren enthalten ungespeicherte Änderungen: %s\n"
-"\n"
-"Sollen diese vor dem Commit gespeichert werden?"
+"Die offenen Editoren enthalten ungespeicherte Änderungen. Speichern oder "
+"setzen Sie sie zuerst zurück, damit klar ist, was verworfen werden soll."
 
 #: common/dialogs/git/git_commit_pane.cpp:1494
 #, c-format
@@ -5914,10 +5909,8 @@ msgid "Preparing the merge..."
 msgstr "Bereite Abruf von Repositorys vor (fetch)"
 
 #: common/dialogs/git/git_commit_pane.cpp:2225
-#, fuzzy
 msgid "Could not create a temporary directory for the merge."
-msgstr ""
-"Konnte kein temporäres Verzeichnis für die Zusammenführung erstellen.\n"
+msgstr "Konnte kein temporäres Verzeichnis für die Zusammenführung erstellen."
 
 #: common/dialogs/git/git_commit_pane.cpp:2231
 #, fuzzy
@@ -5930,9 +5923,8 @@ msgid ""
 "The open editors have unsaved changes. Save or revert them before resolving "
 "the merge."
 msgstr ""
-"Die folgenden Editoren enthalten ungespeicherte Änderungen: %s\n"
-"\n"
-"Diese Änderungen vor dem Abändern speichern?"
+"Die offenen Editoren enthalten ungespeicherte Änderungen. Speichern oder "
+"setzen Sie diese vor der Auflösung der Zusammenführung zurück."
 
 #: common/dialogs/git/git_commit_pane.cpp:2262
 msgid ""
@@ -6078,8 +6070,7 @@ msgstr "Überprüfe Pakete ..."
 #: common/dialogs/git/git_commit_pane.cpp:2646
 #, fuzzy
 msgid "Could not start getting changes."
-msgstr ""
-"Konnte Zusammenführungs-Eingangsdaten nicht zum Commit vormerken (stage).\n"
+msgstr "Konnte die Abholung von Änderungen nicht starten."
 
 #: common/dialogs/git/git_commit_pane.cpp:2671
 msgid "Already up to date."
@@ -6220,10 +6211,8 @@ msgstr "Archivdatei kann nicht geöffnet werden."
 
 #: common/dialogs/git/git_file_diff_area.cpp:176
 #: common/dialogs/git/git_status_entries.cpp:959
-#, fuzzy
 msgid "Could not create a temporary directory for the diff."
-msgstr ""
-"Konnte kein temporäres Verzeichnis für die Zusammenführung erstellen.\n"
+msgstr "Konnte kein temporäres Verzeichnis für den Vergleich erstellen."
 
 #: common/dialogs/git/git_file_diff_area.cpp:190
 msgid "This is not a plain text file, so there is no comparison to show."
@@ -6452,24 +6441,24 @@ msgid "just now"
 msgstr "Nullabgleich durchführen"
 
 #: common/dialogs/git/git_ui_utils.cpp:110 kicad/local_history_pane.cpp:115
-#, fuzzy, c-format
+#, c-format
 msgid "%d minute ago"
 msgid_plural "%d minutes ago"
-msgstr[0] "Vor %d Minuten"
+msgstr[0] "Vor %d Minute"
 msgstr[1] "Vor %d Minuten"
 
 #: common/dialogs/git/git_ui_utils.cpp:113 kicad/local_history_pane.cpp:120
-#, fuzzy, c-format
+#, c-format
 msgid "%d hour ago"
 msgid_plural "%d hours ago"
-msgstr[0] "Vor %d Stunden"
+msgstr[0] "Vor %d Stunde"
 msgstr[1] "Vor %d Stunden"
 
 #: common/dialogs/git/git_ui_utils.cpp:116
-#, fuzzy, c-format
+#, c-format
 msgid "%d day ago"
 msgid_plural "%d days ago"
-msgstr[0] "Vor %d Stunden"
+msgstr[0] "Vor %d Stunde"
 msgstr[1] "Vor %d Stunden"
 
 #: common/dialogs/git/git_ui_utils.cpp:175
@@ -6515,11 +6504,11 @@ msgid "remote"
 msgstr ""
 
 #: common/dialogs/git/panel_git_branches.cpp:184
-#, fuzzy, c-format
+#, c-format
 msgid "%d branch"
 msgid_plural "%d branches"
-msgstr[0] "Zweig"
-msgstr[1] "Zweig"
+msgstr[0] "%d Zweig"
+msgstr[1] "%d Zweige"
 
 #: common/dialogs/git/panel_git_branches.cpp:240
 #: common/dialogs/git/panel_git_stashes.cpp:231
@@ -6557,8 +6546,8 @@ msgstr "Bereits aktuell mit %s."
 #, fuzzy, c-format
 msgid "%zu commit ahead of %s."
 msgid_plural "%zu commits ahead of %s."
-msgstr[0] "Konnte Datei \"%s\" nicht lesen."
-msgstr[1] "Konnte Datei \"%s\" nicht lesen."
+msgstr[0] "%zu Commit vor %s."
+msgstr[1] "%zu Commits vor %s."
 
 #: common/dialogs/git/panel_git_branches.cpp:262
 #, c-format
@@ -6665,10 +6654,8 @@ msgid "Force &Push"
 msgstr "Push erzwingen?"
 
 #: common/dialogs/git/panel_git_branches.cpp:578
-#, fuzzy
 msgid "Could not start the force push."
-msgstr ""
-"Konnte Zusammenführungs-Eingangsdaten nicht zum Commit vormerken (stage).\n"
+msgstr "Konnte den erzwungenen Push nicht starten."
 
 #: common/dialogs/git/panel_git_branches_base.cpp:81
 #, fuzzy
@@ -6861,11 +6848,11 @@ msgid "URL"
 msgstr "URL"
 
 #: common/dialogs/git/panel_git_remotes.cpp:127
-#, fuzzy, c-format
+#, c-format
 msgid "%d remote"
 msgid_plural "%d remotes"
-msgstr[0] "Auf Remote übertragen (push)."
-msgstr[1] "Auf Remote übertragen (push)."
+msgstr[0] "%d Remote"
+msgstr[1] "%d Remotes"
 
 #: common/dialogs/git/panel_git_remotes.cpp:168
 #, fuzzy, c-format
@@ -7148,9 +7135,9 @@ msgid ""
 msgstr ""
 
 #: common/dialogs/git/panel_git_tags.cpp:243
-#, fuzzy, c-format
+#, c-format
 msgid "Could not check out tag '%s'."
-msgstr "Konnte nicht mit \"%s\" verbinden "
+msgstr "Konnte Tag \"%s\" nicht auschecken."
 
 #: common/dialogs/git/panel_git_tags.cpp:259
 #, fuzzy, c-format
@@ -9522,8 +9509,8 @@ msgstr "Beibehalten (Standard)"
 #, fuzzy, c-format
 msgid "%zu property edit in this resolution.\n"
 msgid_plural "%zu property edits in this resolution.\n"
-msgstr[0] "%zu Eigenschaftenänderungen in dieser Auflösung.\n"
-msgstr[1] "%zu Eigenschaftenänderungen in dieser Auflösung.\n"
+msgstr[0] "%zu editierte Eigenschaft in dieser Auflösung.\n"
+msgstr[1] "%zu editierte Eigenschaften in dieser Auflösung.\n"
 
 #: common/diff_merge/diff_job_output.cpp:88
 msgid "Failed to render diff image\n"
@@ -11728,9 +11715,9 @@ msgid "(never committed)"
 msgstr "Comittet"
 
 #: common/git/libgit_backend.cpp:1400
-#, fuzzy, c-format
+#, c-format
 msgid "and %zu more\n"
-msgstr "und %d mehr"
+msgstr "und %zu mehr\n"
 
 #: common/git/libgit_backend.cpp:1402
 msgid ""
@@ -12002,7 +11989,7 @@ msgstr "Konnte nicht zu Remote übertragen: %s (push)"
 #: common/git/libgit_backend.cpp:3123
 #, fuzzy
 msgid "Could not build the restored content."
-msgstr "Konnte zusammengeführtes Ergebnis nicht schreiben.\n"
+msgstr "Konnte den wiederhergestellten Inhalt nicht aufbauen."
 
 #: common/git/libgit_backend.cpp:3143 common/git/libgit_backend.cpp:3623
 #, fuzzy
@@ -18946,11 +18933,11 @@ msgid "Stop"
 msgstr "Stop"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:1363
-#, fuzzy, c-format
+#, c-format
 msgid "Connected; %zu table or view found."
 msgid_plural "Connected; %zu tables and views found."
-msgstr[0] "Verschachtelte Tabelle \"%s\" nicht gefunden."
-msgstr[1] "Verschachtelte Tabelle \"%s\" nicht gefunden."
+msgstr[0] "Verbunden; %zu Tabelle oder Ansicht gefunden."
+msgstr[1] "Verbunden; %zu Tabellen oder Ansichten gefunden."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2088
 msgid "<key>"
@@ -18981,11 +18968,11 @@ msgid "field '%s'"
 msgstr "Feld \"%s\""
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2152
-#, fuzzy, c-format
+#, c-format
 msgid "%zu row"
 msgid_plural "%zu rows"
-msgstr[0] "%zu Netze"
-msgstr[1] "%zu Netze"
+msgstr[0] "%zu Zeile"
+msgstr[1] "%zu Zeilen"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2154
 #, fuzzy, c-format
@@ -26059,9 +26046,9 @@ msgid "Could not save the schematic project settings."
 msgstr "Konnte Projekteinstellungen des Schaltplans nicht speichern."
 
 #: eeschema/eeschema_jobs_handler.cpp:2333 pcbnew/pcbnew_jobs_handler.cpp:3608
-#, fuzzy, c-format
+#, c-format
 msgid "Could not replace '%s'.\n"
-msgstr "Konnte Datei \"%s\" nicht lesen."
+msgstr "Konnte \"%s\" nicht ersetzen.\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:2343
 #, fuzzy
@@ -27743,7 +27730,7 @@ msgstr ""
 #: eeschema/printing/dialog_print.cpp:481
 #, fuzzy
 msgid "Failed to prepare the schematic for printing."
-msgstr "Konnte Schaltplan nicht für Paritätstests laden.\n"
+msgstr "Vorbereitung des Schaltplans zum Drucken ist gescheitert."
 
 #: eeschema/printing/dialog_print_base.cpp:35
 msgid "Print (or not) the Frame references."
@@ -28899,12 +28886,9 @@ msgstr ""
 "Datenbank %s herstellen (%s)"
 
 #: eeschema/sch_io/database/sch_io_database.cpp:1216
-#, fuzzy, c-format
+#, c-format
 msgid "'%s' is not a symbol; expected Library:Symbol."
-msgstr ""
-"\"%s\" ist keine gültige Symbolbibliotheks-Tabelle.\n"
-"\n"
-"%s"
+msgstr "\"%s\" ist kein Symbol; Bibliothek:Symbol erwartet."
 
 #: eeschema/sch_io/database/sch_io_database.cpp:1474
 #, fuzzy, c-format
@@ -38751,9 +38735,7 @@ msgstr "X2 Attribut"
 #: gerbview/gerbview_jobs_handler.cpp:318
 #, fuzzy, c-format
 msgid "Failed to open output file: %s"
-msgstr ""
-"Konnte Datei nicht öffnen:\n"
-"%s"
+msgstr "Konnte Ausgabedatei nicht öffnen: %s"
 
 #: gerbview/gerbview_jobs_handler.cpp:329
 #, fuzzy, c-format
@@ -41059,16 +41041,16 @@ msgstr ""
 #: kicad/cli/command_project_downgrade.cpp:189
 #, fuzzy, c-format
 msgid "Could not write the JSON report to '%s'\n"
-msgstr "Konnte die Plotdateien nicht im Ordner \"%s\" anlegen."
+msgstr "Konnte den JSON-Bericht nicht nach \"%s\" schreiben\n"
 
 #: kicad/cli/command_project_downgrade.cpp:199
 msgid "Cannot export: the project uses features the target cannot represent.\n"
 msgstr ""
 
 #: kicad/cli/command_project_downgrade.cpp:219
-#, fuzzy, c-format
+#, c-format
 msgid "Exported to '%s'\n"
-msgstr "\"%s\" exportiert."
+msgstr "Nach \"%s\" exportiert\n"
 
 #: kicad/cli/command_sch.h:31
 msgid "Schematics"
@@ -48503,13 +48485,13 @@ msgid "Eeschema netlist"
 msgstr "Eeschema Netzliste"
 
 #: pcbnew/cross-probing.cpp:805
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "The schematic netlist could not be read, so the board nets keep their names: "
 "%s\n"
 msgstr ""
-"Die beim automatischen Speichern erzeugte Datei konnte nicht in die "
-"Platinendatei umbenannt werden."
+"Die Schaltplannetzliste konnte nicht gelesen werden, deshalb behalten die "
+"Platinennetze ihre Namen: %s\n"
 
 #: pcbnew/cross-probing.cpp:932
 msgid ""
@@ -53581,10 +53563,8 @@ msgid ""
 "The board references VRML 3D models (*.wrl files) that are no longer present "
 "on your system."
 msgstr ""
-"Diese Platine verweist auf 3D-Modelle, die auf dem System nicht mehr "
-"existieren.\n"
-"Sie können unten einen Ersatz auswählen oder die bestehenden Verweise "
-"unverändert beibehalten."
+"Diese Platine verweist auf VRML 3D-Modelle (*.wrl Dateien), die auf dem "
+"System nicht mehr existieren."
 
 #: pcbnew/dialogs/dialog_migrate_3d_models_base.cpp:29
 msgid ""
@@ -60706,7 +60686,7 @@ msgstr "Der Zielbereich enthält keine übereinstimmenden Footprints."
 #: pcbnew/downgrade/board_downgrade.cpp:2834
 #, fuzzy
 msgid "Unreviewed board format"
-msgstr "Ungültiges Berichtsformat\n"
+msgstr "Nicht überprüftes Platinenformat"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2835
 msgid ""
@@ -65028,9 +65008,11 @@ msgid "Imported design rules were not saved, the board has no name.\n"
 msgstr ""
 
 #: pcbnew/import_design_rules.cpp:56
-#, fuzzy, c-format
+#, c-format
 msgid "Imported design rules were not saved, '%s' already exists.\n"
-msgstr "Eine Netzkette namens \"%s\" existiert bereits."
+msgstr ""
+"Importierte Designregeln wurden nicht gespeichert, \"%s\" existiert "
+"bereits.\n"
 
 #: pcbnew/import_design_rules.cpp:57 pcbnew/import_design_rules.cpp:73
 #: pcbnew/pcbnew_jobs_handler.cpp:4120
@@ -65107,11 +65089,9 @@ msgid "Error copying footprint library '%s'."
 msgstr "Fehler beim Kopieren der Footprintbibliothek \"%s\"."
 
 #: pcbnew/import_net_reconciler.cpp:199
-#, fuzzy, c-format
+#, c-format
 msgid "Board net '%s' does not match a single schematic net.\n"
-msgstr ""
-"Das Pad-Netz (%s) stimmt nicht mit dem im Schaltplan (%s) angegebenen Netz "
-"überein."
+msgstr "Platinennetz \"%s\" stimmt mit keinem Schaltplannetz überein.\n"
 
 #: pcbnew/import_net_reconciler.cpp:257
 #, c-format
@@ -68314,10 +68294,7 @@ msgstr ""
 #: pcbnew/pcb_io/easypc/pcb_io_easypc.cpp:83
 #, fuzzy, c-format
 msgid "'%s' is not an Easy-PC PCB symbol library"
-msgstr ""
-"\"%s\" ist keine gültige Symbolbibliotheks-Tabelle.\n"
-"\n"
-"%s"
+msgstr "\"%s\" ist keine Easy-PC PCB-Symbolbibliothek"
 
 #: pcbnew/pcb_io/easypc/pcb_io_easypc.h:49
 #, fuzzy
@@ -70893,16 +70870,18 @@ msgstr "Platinendatei wurde nicht aktualisiert\n"
 #: pcbnew/pcbnew_jobs_handler.cpp:3405
 #, fuzzy, c-format
 msgid "Cannot export: footprint '%s' uses a feature %s cannot open.\n"
-msgstr "Kann %s nicht aktualisieren (Footprint \"%s\" nicht gefunden)."
+msgstr ""
+"Export gescheitert: Footprint \"%s\" verwendet ein Feature, das %s nicht "
+"öffnen kann.\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:3496
 msgid "The board has no variant data. The base board is exported.\n"
 msgstr ""
 
 #: pcbnew/pcbnew_jobs_handler.cpp:3502
-#, fuzzy, c-format
+#, c-format
 msgid "The board has no variant named '%s'.\n"
-msgstr "Unbekannte Platinenvariante \"%s\"."
+msgstr "Die Platine hat keine \"%s\" genannte Variante.\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:3528
 msgid "Cannot export: the board uses features the target cannot represent.\n"
@@ -70916,7 +70895,7 @@ msgstr "Konnte Ausgabeverzeichnis nicht erstellen: %s\n"
 #: pcbnew/pcbnew_jobs_handler.cpp:3571 pcbnew/pcbnew_jobs_handler.cpp:3587
 #, fuzzy
 msgid "Could not export the downgraded board.\n"
-msgstr "Konnte Repository-Head nicht abrufen."
+msgstr "Konnte die herabgestufte Platine nicht exportieren.\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:3618
 #, fuzzy, c-format
@@ -70930,7 +70909,7 @@ msgstr ""
 #: pcbnew/pcbnew_jobs_handler.cpp:3672
 #, fuzzy
 msgid "Downgraded footprint libraries\n"
-msgstr "Footprintbibliotheken verwalten"
+msgstr "Herabgestufte Footprintbibliotheken\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:3677
 #, fuzzy
@@ -70938,11 +70917,13 @@ msgid "the footprint libraries"
 msgstr "Footprintbibliotheken verwalten"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:3679
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "Error exporting '%s'.\n"
 "%s"
-msgstr "Beim Schreiben der Datei \"%s\" ist ein Fehler aufgetreten."
+msgstr ""
+"Fehler beim Exportieren von \"%s\".\n"
+"%s"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:3832
 #, fuzzy, c-format
