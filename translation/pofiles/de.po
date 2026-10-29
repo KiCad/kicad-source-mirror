@@ -35,7 +35,7 @@ msgstr ""
 "Project-Id-Version: KiCad i18n Deutsch\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:00-0700\n"
-"PO-Revision-Date: 2026-10-28 16:51+0000\n"
+"PO-Revision-Date: 2026-10-29 20:58+0000\n"
 "Last-Translator: \"Pferd O.\" <pferdob@users.noreply.hosted.weblate.org>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/kicad/v10/de/>\n"
 "Language: de\n"
@@ -15969,13 +15969,12 @@ msgid "Plot Current Page"
 msgstr "Aktuelle Seite plotten"
 
 #: eeschema/dialogs/dialog_plot_schematic.cpp:90
-#, fuzzy
 msgid ""
 "Target file for the plot. Can be absolute or relative to the schematic main "
 "file location."
 msgstr ""
-"Zielverzeichnis für Plotdateien. Dieses kann sich absolut oder relativ zur "
-"Platinen-Hauptdatei befinden."
+"Zieldatei für den Plot. Sie kann sich absolut oder relativ zum Ort der "
+"Schaltplandatei befinden."
 
 #: eeschema/dialogs/dialog_plot_schematic.cpp:211
 #: pcbnew/dialogs/dialog_gen_footprint_position.cpp:224
@@ -16706,9 +16705,8 @@ msgid "%s Properties"
 msgstr "%s-Eigenschaften"
 
 #: eeschema/dialogs/dialog_sheet_pin_properties.cpp:133
-#, fuzzy
 msgid "Sheet pin name can not be empty."
-msgstr "Der Pin-Name darf nicht leer sein."
+msgstr "Der Schaltplanpinname darf nicht leer sein."
 
 #: eeschema/dialogs/dialog_sheet_pin_properties.cpp:166
 msgid "Edit Sheet Pin Properties"
@@ -20210,9 +20208,8 @@ msgstr "Keine Datei gewählt!"
 
 #: eeschema/import_gfx/dialog_import_gfx_sch.cpp:181
 #: pcbnew/import_gfx/dialog_import_graphics.cpp:186
-#, fuzzy
 msgid "Import scale must be a positive number."
-msgstr "Die Skala muss eine positive Zahl sein."
+msgstr "Die Importskala muss eine positive Zahl sein."
 
 #: eeschema/import_gfx/dialog_import_gfx_sch.cpp:217
 #: pcbnew/import_gfx/dialog_import_graphics.cpp:234
@@ -22388,9 +22385,9 @@ msgid "Invalid library ID"
 msgstr "Ungültige Bibliotheks-ID"
 
 #: eeschema/sch_io/ltspice/ltspice_schematic.cpp:132
-#, fuzzy, c-format
+#, c-format
 msgid "Missing '%s' schematic file"
-msgstr "LTspice Schaltplandateien"
+msgstr "Schaltplandatei \"%s\" fehlt"
 
 #: eeschema/sch_io/ltspice/ltspice_schematic.cpp:369
 #, c-format
@@ -22451,14 +22448,15 @@ msgid "Expecting CELL or BLOCK"
 msgstr "CELL oder BLOCK erwartet"
 
 #: eeschema/sch_io/ltspice/ltspice_schematic.cpp:999
-#, fuzzy, c-format
+#, c-format
 msgid "Missing symbol file '%s.asy', referenced from '%s' at line %d"
-msgstr "Fehlendes Symbolfeld \"%s\" in Footprint"
+msgstr ""
+"Symboldatei \"%s.asy\" fehlt, sie wird in \"%s\" in Zeile %d referenziert"
 
 #: eeschema/sch_io/ltspice/ltspice_schematic.cpp:1004
-#, fuzzy, c-format
+#, c-format
 msgid "Unable to read '%s'"
-msgstr "Kann Datei \"%s\" nicht lesen"
+msgstr "Kann \"%s\" nicht lesen"
 
 #: eeschema/sch_io/ltspice/sch_io_ltspice.cpp:129
 #, c-format
@@ -28141,9 +28139,8 @@ msgid "Modify schematic item"
 msgstr "Schaltplanelement ändern"
 
 #: eeschema/tools/sch_drawing_tools.cpp:3860
-#, fuzzy
 msgid "Auto-place Sheet Pins"
-msgstr "Alle Schaltplanpins automatisch einfügen"
+msgstr "Schaltplanpins automatisch einfügen"
 
 #: eeschema/tools/sch_drawing_tools.cpp:3907
 msgid "No sub schematic found in the current project"
@@ -31398,11 +31395,9 @@ msgstr ""
 "Voreinstellungsname"
 
 #: kicad/cli/command_pcb_render.cpp:266
-#, fuzzy
 msgid "Use colors defined in the board stackup instead of those in the preset"
 msgstr ""
-"Die im Lagenaufbau der Platine definierten Farben überschreiben die aus der "
-"Voreinstellung"
+"Im Lagenaufbau der Platine definierten Farben statt Voreinstellung verwenden"
 
 #: kicad/cli/command_pcb_render.cpp:271
 msgid ""
@@ -31858,7 +31853,6 @@ msgid "Select Templates Directory"
 msgstr "Vorlagen-Verzeichnis auswählen"
 
 #: kicad/dialogs/dialog_template_selector.cpp:1393
-#, fuzzy
 msgid "(no other directory)"
 msgstr "(kein anderes Verzeichnis)"
 
@@ -31879,7 +31873,6 @@ msgid "System Templates"
 msgstr "Systemspezifische Vorlagen"
 
 #: kicad/dialogs/dialog_template_selector_base.cpp:64
-#, fuzzy
 msgid "Other Templates"
 msgstr "Andere Vorlagen"
 
@@ -33044,12 +33037,12 @@ msgid "Installing package '%s'."
 msgstr "Installiere Paket \"%s\"."
 
 #: kicad/pcm/pcm_task_manager.cpp:266 kicad/pcm/pcm_task_manager.cpp:292
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "Package archive entry '%s' would be extracted outside of the package "
 "directory."
 msgstr ""
-"Paket-Archiveintrag \"%s\" würde außerhalb des Paketverzeichnisses entpackt "
+"Paketarchiv-Eintrag \"%s\" würde außerhalb des Paketverzeichnisses entpackt "
 "werden."
 
 #: kicad/pcm/pcm_task_manager.cpp:343
@@ -43268,13 +43261,12 @@ msgid "Generate Drill Files..."
 msgstr "Bohrdateien erzeugen ..."
 
 #: pcbnew/dialogs/dialog_plot.cpp:478
-#, fuzzy
 msgid ""
 "Target file for the plot. Can be absolute or relative to the board file "
 "location."
 msgstr ""
-"Zielverzeichnis für Plotdateien. Diese kann sich absolut oder relativ zur "
-"Platinendatei befinden."
+"Zieldatei für Plot. Sie kann absolut oder relativ zum Ort der Platinendatei "
+"definiert sein."
 
 #: pcbnew/dialogs/dialog_plot.cpp:704
 #: pcbnew/dialogs/dialog_print_pcbnew.cpp:278
@@ -47565,7 +47557,6 @@ msgid "Tuning profile must have a name"
 msgstr "Abstimmungsprofil muss einen Namen haben"
 
 #: pcbnew/dialogs/panel_setup_tuning_profile_info.cpp:845
-#, fuzzy
 msgid "Tuning profile name already in use"
 msgstr "Name des Abstimmungsprofils wird bereits verwendet"
 
@@ -47770,7 +47761,6 @@ msgstr "Zonenname:"
 
 #: pcbnew/dialogs/panel_zone_properties_base.cpp:39
 #: pcbnew/dialogs/panel_zone_properties_base.cpp:44
-#, fuzzy
 msgid "A unique name for this zone, used to identify it in DRC rules"
 msgstr ""
 "Ein eindeutiger Name für diese Zone, der in den DRC-Regeln für die "
@@ -49494,9 +49484,7 @@ msgstr "Pad fehlt Netz gemäß Schaltplan (%s)"
 #: pcbnew/drc/drc_test_provider_schematic_parity.cpp:312
 #, c-format
 msgid "Pad net (%s) doesn't match net given by schematic (%s)"
-msgstr ""
-"Das Pad-Netz (%s) stimmt nicht mit dem im Schaltplan (%s) angegebenen Netz "
-"überein."
+msgstr "Das Padnetz (%s) stimmt nicht mit dem Schaltplannetz (%s) überein"
 
 #: pcbnew/drc/drc_test_provider_schematic_parity.cpp:345
 #, c-format
@@ -49710,7 +49698,6 @@ msgid "Tolerance must be greater than or equal to 0"
 msgstr "Die Toleranz muss größer oder gleich 0 sein"
 
 #: pcbnew/drc/rule_editor/drc_re_abs_length_two_constraint_data.h:96
-#, fuzzy
 msgid "Tolerance is too large: resulting minimum length is negative"
 msgstr "Toleranz ist zu groß: Die resultierende Mindestlänge ist negativ"
 
@@ -50346,13 +50333,13 @@ msgid "OCC exception creating countersink: %s"
 msgstr "OCC-Ausnahme während der Erstellung einer konischen Senkung: %s"
 
 #: pcbnew/exporters/step/step_pcb_model.cpp:1749
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "Board stackup does not define a board thickness; exporting a %.3f mm board "
 "body."
 msgstr ""
-"Lagenaufbau gibt keine Platinendicke an; exportiere eine Platine mit %.3fmm "
-"Dicke."
+"Der Lagenaufbau definiert keine Platinendicke; exportiere einen Körper mit "
+"%.3f mm Stärke."
 
 #: pcbnew/exporters/step/step_pcb_model.cpp:1788
 #, c-format
@@ -50549,7 +50536,6 @@ msgid "Could not transfer model data from file '%s'."
 msgstr "Konnte Modelldaten von Datei \"%s\" nicht übertragen."
 
 #: pcbnew/exporters/step/step_pcb_model.cpp:4006
-#, fuzzy
 msgid ""
 "Could not post-process GLB line primitives; the exported model may not "
 "import in strict glTF viewers."
@@ -50912,19 +50898,18 @@ msgid "Footprint library not enabled."
 msgstr "Footprintbibliothek nicht aktiviert."
 
 #: pcbnew/footprint_import_reconciler.cpp:201
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "Imported footprint '%s' has conflicting placed definitions; keeping the "
 "first."
 msgstr ""
-"Importiertes Footprint \"%s\" enthält widersprüchliche "
+"Importierter Footprint \"%s\" enthält widersprüchliche "
 "Platzierungsdefinitionen; behalte die Erste."
 
 #: pcbnew/footprint_import_reconciler.cpp:270
-#, fuzzy
 msgid "Cannot reconcile imported footprints: no KiCad footprint writer."
 msgstr ""
-"Unbenutzter Footprint %s kann nicht entfernt werden (Footprint ist gesperrt)."
+"Kann importierte Footprints nicht abgleichen: Kein KiCad-Footprint-Writer."
 
 #: pcbnew/footprint_import_reconciler.cpp:312
 #, c-format
@@ -52809,19 +52794,16 @@ msgid "Arrow Direction"
 msgstr "Pfeilrichtung"
 
 #: pcbnew/pcb_dimension.cpp:1974
-#, fuzzy
 msgid "Arrow Length"
-msgstr "Pfeillänge:"
+msgstr "Pfeillänge"
 
 #: pcbnew/pcb_dimension.cpp:1980
-#, fuzzy
 msgid "Extension Line Offset"
-msgstr "Verlängerungslinienversatz:"
+msgstr "Verlängerungslinienversatz"
 
 #: pcbnew/pcb_dimension.cpp:1988
-#, fuzzy
 msgid "Text Position"
-msgstr "Textposition:"
+msgstr "Textposition"
 
 #: pcbnew/pcb_dimension.cpp:1999
 msgid "Keep Aligned with Dimension"
