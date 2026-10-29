@@ -512,7 +512,7 @@ void SwitchProjectToBranch( EDA_BASE_FRAME* aFrame, wxWindow* aParent, const wxS
                 KIGIT_ERROR_MESSAGE resultError;
 
                 {
-                    KIGIT::ACTION_LOCK lock = KIGIT::TryLockAction( *common, parent );
+                    KIGIT::ACTION_LOCK lock = KIGIT::WaitForActionLock( *common, parent );
 
                     if( !lock.owns_lock() )
                         return;
