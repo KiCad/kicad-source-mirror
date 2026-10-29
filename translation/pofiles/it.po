@@ -119,7 +119,7 @@ msgstr ""
 "Project-Id-Version: KiCad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-10-28 18:58+0000\n"
+"PO-Revision-Date: 2026-10-29 17:39+0000\n"
 "Last-Translator: Marco Ciampa <ciampix@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Italian <https://hosted.weblate.org/projects/kicad/master-"
 "source/it/>\n"
@@ -2311,9 +2311,9 @@ msgid ""
 msgstr ""
 
 #: common/database/ace_backend.cpp:1677 common/database/sqlite_backend.cpp:991
-#, fuzzy, c-format
+#, c-format
 msgid "database file %s was not found"
-msgstr "File '%s' non trovato.\n"
+msgstr "file di database %s non trovato"
 
 #: common/database/ace_backend.cpp:1681
 #, c-format
@@ -2326,19 +2326,18 @@ msgid "the password for database file %s is missing or wrong"
 msgstr ""
 
 #: common/database/ace_backend.cpp:1689
-#, fuzzy, c-format
+#, c-format
 msgid "database file %s could not be reached"
-msgstr "Il file '%s' non può essere creato."
+msgstr "impossibile raggiungere il file di database %s"
 
 #: common/database/ace_backend.cpp:1692
-#, fuzzy, c-format
+#, c-format
 msgid "database file %s could not be read"
-msgstr "Il file '%s' non può essere creato."
+msgstr "impossibile leggere il file di database %s"
 
 #: common/database/ace_backend.cpp:1720 common/database/sqlite_backend.cpp:1062
-#, fuzzy
 msgid "not connected to a database"
-msgstr "Non connesso a un database."
+msgstr "non connesso a un database"
 
 #: common/database/ace_backend.cpp:1829 common/database/sqlite_backend.cpp:1096
 msgid "no database file is set"
@@ -2355,14 +2354,14 @@ msgid "table %s in database file %s is being modified by another user"
 msgstr ""
 
 #: common/database/database_backend.cpp:59
-#, fuzzy, c-format
+#, c-format
 msgid "source type '%s' is only available on Windows"
-msgstr "Tipo pagina '%s' non valido."
+msgstr "tipo sorgente '%s' disponibile solo su Windows"
 
 #: common/database/database_backend.cpp:67
-#, fuzzy, c-format
+#, c-format
 msgid "unknown source type '%s'"
-msgstr "tipo via sconosciuto %d"
+msgstr "tipo sorgente '%s' sconosciuto"
 
 #: common/database/db_backend_support.cpp:38
 #, c-format
@@ -2375,14 +2374,14 @@ msgid "%s is busy with an earlier request"
 msgstr ""
 
 #: common/database/db_backend_support.cpp:46
-#, fuzzy, c-format
+#, c-format
 msgid "could not start a thread to read %s"
-msgstr "Impossibile reimpostare alla diramazione remota: %s"
+msgstr "Impossibile avvio thread di lettura %s"
 
 #: common/database/db_backend_support.cpp:50
-#, fuzzy, c-format
+#, c-format
 msgid "timed out waiting for %s"
-msgstr "Fallito ottenimento scrittore per %s"
+msgstr "timeout in attesa di %s"
 
 #: common/database/db_backend_support.cpp:91
 msgid "the rows read from the database were not accepted"
@@ -2401,14 +2400,14 @@ msgid ""
 msgstr ""
 
 #: common/database/sqlite_backend.cpp:1003
-#, fuzzy, c-format
+#, c-format
 msgid "database file %s could not be reached (%s)"
-msgstr "Il file '%s' non può essere creato."
+msgstr "impossibile raggiungere il file di database %s (%s)"
 
 #: common/database/sqlite_backend.cpp:1007
-#, fuzzy, c-format
+#, c-format
 msgid "database file %s could not be read (%s)"
-msgstr "Il file '%s' non può essere creato."
+msgstr "impossibile leggere il file di database %s (%s)"
 
 #: common/design_block_io.cpp:64
 #: resources/linux/launchers/org.kicad.kicad.desktop.in:11
@@ -4314,10 +4313,10 @@ msgstr "Nessuna differenza rilevata."
 
 #: common/dialogs/dialog_kicad_diff.cpp:237
 #: common/dialogs/dialog_kicad_diff.cpp:572
-#, fuzzy, c-format
+#, c-format
 msgid "%zu change detected."
 msgid_plural "%zu changes detected."
-msgstr[0] "%zu modifiche rilevate."
+msgstr[0] "%zu modifica rilevata."
 msgstr[1] "%zu modifiche rilevate."
 
 #: common/dialogs/dialog_kicad_diff.cpp:359
@@ -4379,7 +4378,7 @@ msgid "No conflicts to resolve."
 msgstr "Nessun conflitto da risolvere."
 
 #: common/dialogs/dialog_kicad_merge_3way.cpp:222
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "%zu conflict still needs a resolution. Pick Ours, Theirs, or Ancestor for "
 "each one."
@@ -4387,11 +4386,11 @@ msgid_plural ""
 "%zu conflicts still need a resolution. Pick Ours, Theirs, or Ancestor for "
 "each one."
 msgstr[0] ""
-"%zu conflitti sono ancora da risolvere. Scegliere Nostri, Loro o Antenato "
-"per ciascuno."
+"%zu conflitto ancora da risolvere. Scegliere Nostri, Loro o Antenato per "
+"ciascuno."
 msgstr[1] ""
-"%zu conflitti sono ancora da risolvere. Scegliere Nostri, Loro o Antenato "
-"per ciascuno."
+"%zu conflitti ancora da risolvere. Scegliere Nostri, Loro o Antenato per "
+"ciascuno."
 
 #: common/dialogs/dialog_kicad_merge_3way.cpp:228
 #: common/dialogs/dialog_kicad_merge_3way_base.h:66
@@ -4404,34 +4403,29 @@ msgid "Select a conflict on the left to see details."
 msgstr "Seleziona un conflitto a sinistra per visualizzarne i dettagli."
 
 #: common/dialogs/dialog_kicad_merge_3way.cpp:412
-#, fuzzy
 msgid "Merge both changes"
-msgstr "Fondi zone"
+msgstr "Fondi entrambi i cambiamenti"
 
 #: common/dialogs/dialog_kicad_merge_3way.cpp:412
-#, fuzzy
 msgid "Not decided yet"
-msgstr "<Non definito>"
+msgstr "Non ancora deciso"
 
 #: common/dialogs/dialog_kicad_merge_3way.cpp:429
-#, fuzzy
 msgid "showing your version"
-msgstr "Mostra tutte le versioni"
+msgstr "mostra la tua versione"
 
 #: common/dialogs/dialog_kicad_merge_3way.cpp:430
-#, fuzzy
 msgid "showing their version"
-msgstr "Mostra tutte le versioni"
+msgstr "mostra la loro versione"
 
 #: common/dialogs/dialog_kicad_merge_3way.cpp:431
-#, fuzzy
 msgid "showing the common version"
-msgstr "Reimposta all'angolo corrente dalla posizione di riferimento."
+msgstr "mostra la versione comune"
 
 #: common/dialogs/dialog_kicad_merge_3way.cpp:435
-#, fuzzy, c-format
+#, c-format
 msgid "Conflict on %s, %s"
-msgstr "Conflitto con %s"
+msgstr "Conflitto su %s, %s"
 
 #: common/dialogs/dialog_kicad_merge_3way.cpp:441
 msgid ""
@@ -4462,9 +4456,8 @@ msgid "Pick a side"
 msgstr "Scegli un lato"
 
 #: common/dialogs/dialog_kicad_merge_3way_base.cpp:60
-#, fuzzy
 msgid "Unresolved"
-msgstr "Sconosciuto"
+msgstr "Irrisolto"
 
 #: common/dialogs/dialog_kicad_merge_3way_base.cpp:64
 msgid "Ours"
@@ -5090,22 +5083,19 @@ msgid "Label"
 msgstr "Etichetta"
 
 #: common/dialogs/git/dialog_git_advanced_base.cpp:22
-#, fuzzy
 msgid "Repository:"
-msgstr "Repository"
+msgstr "Repository:"
 
 #: common/dialogs/git/dialog_git_advanced_base.cpp:33
-#, fuzzy
 msgid "Branch:"
-msgstr "Branch"
+msgstr "Branch:"
 
 #: common/dialogs/git/dialog_git_advanced_base.cpp:45
 #: common/dialogs/git/git_advanced_dialog.cpp:561
 #: common/dialogs/git/git_advanced_dialog.cpp:632
 #: common/dialogs/git/git_advanced_dialog.cpp:668
-#, fuzzy
 msgid "Fetch"
-msgstr "Schizzo"
+msgstr "Fetch"
 
 #: common/dialogs/git/dialog_git_advanced_base.cpp:48
 msgid "Pull"
@@ -5121,14 +5111,13 @@ msgid "Advanced Git"
 msgstr ""
 
 #: common/dialogs/git/dialog_git_credentials.cpp:38
-#, fuzzy
 msgid "Authentication is required to access the remote repository."
-msgstr "Fallita autenticazione sul repository remoto."
+msgstr "Richiesta autenticazione per accedere al repository remoto."
 
 #: common/dialogs/git/dialog_git_credentials.cpp:48
-#, fuzzy, c-format
+#, c-format
 msgid "Authentication is required to access %s."
-msgstr "Per accedere è necessaria l'autenticazione:"
+msgstr "Richiesta autenticazione per accesso %s."
 
 #: common/dialogs/git/dialog_git_credentials.cpp:114
 msgid "Key passphrase:"
@@ -5196,47 +5185,40 @@ msgid "Introduce Yourself"
 msgstr ""
 
 #: common/dialogs/git/dialog_git_new_tag.cpp:47
-#, fuzzy
 msgid "Enter a name for the tag."
-msgstr "Inserire il nome per il nuovo modello:"
+msgstr "Inserire un nome per l'etichetta."
 
 #: common/dialogs/git/dialog_git_new_tag_base.cpp:23
-#, fuzzy
 msgid "Tag name:"
-msgstr "Nome mappa:"
+msgstr "Nome etichetta:"
 
 #: common/dialogs/git/dialog_git_new_tag_base.cpp:34
 #: common/dialogs/git/panel_git_branches_base.cpp:62
 #: common/dialogs/git/panel_git_stashes_base.cpp:60
 #: common/dialogs/git/panel_git_tags_base.cpp:59
-#, fuzzy
 msgid "Message:"
-msgstr "Messaggio"
+msgstr "Messaggio:"
 
 #: common/dialogs/git/dialog_git_new_tag_base.cpp:43
 msgid "A message makes an annotated tag. Leave it empty for a plain tag."
 msgstr ""
 
 #: common/dialogs/git/dialog_git_new_tag_base.h:44
-#, fuzzy
 msgid "Create Tag"
-msgstr "Crea"
+msgstr "Crea etichetta"
 
 #: common/dialogs/git/dialog_git_remote.cpp:26
 #: common/dialogs/git/dialog_git_remote_base.h:43
-#, fuzzy
 msgid "Add Remote"
-msgstr "Aggiungi rettangolo"
+msgstr "Aggiungi remoto"
 
 #: common/dialogs/git/dialog_git_remote.cpp:26
-#, fuzzy
 msgid "Edit Remote"
-msgstr "Modifica modello"
+msgstr "Modifica remoto"
 
 #: common/dialogs/git/dialog_git_remote.cpp:53
-#, fuzzy
 msgid "Enter a name for the remote."
-msgstr "Inserire il nome per il nuovo modello:"
+msgstr "Inserire un nome per il remoto."
 
 #: common/dialogs/git/dialog_git_remote.cpp:60
 msgid "Enter the remote's URL."
@@ -5377,34 +5359,28 @@ msgstr "Aggiungi"
 
 #: common/dialogs/git/git_advanced_dialog.cpp:105
 #: common/dialogs/git/git_status_entries.cpp:162
-#, fuzzy
 msgid "Changes"
-msgstr "Cambia"
+msgstr "Cambiamenti"
 
 #: common/dialogs/git/git_advanced_dialog.cpp:107
-#, fuzzy
 msgid "History"
-msgstr "Cronologia locale"
+msgstr "Cronologia"
 
 #: common/dialogs/git/git_advanced_dialog.cpp:110
-#, fuzzy
 msgid "Branches"
 msgstr "Branch"
 
 #: common/dialogs/git/git_advanced_dialog.cpp:113
-#, fuzzy
 msgid "Remotes"
-msgstr "Rimuovi"
+msgstr "Remoti"
 
 #: common/dialogs/git/git_advanced_dialog.cpp:116
-#, fuzzy
 msgid "Stashes"
-msgstr "Specifiche"
+msgstr "Stash"
 
 #: common/dialogs/git/git_advanced_dialog.cpp:119
-#, fuzzy
 msgid "Tags"
-msgstr "Etichette: "
+msgstr "Etichette"
 
 #: common/dialogs/git/git_advanced_dialog.cpp:122
 #: kicad/pcm/dialogs/dialog_pcm_base.cpp:88
@@ -5418,33 +5394,29 @@ msgstr ""
 
 #: common/dialogs/git/git_advanced_dialog.cpp:460
 #: common/dialogs/git/panel_git_history.cpp:698
-#, fuzzy, c-format
+#, c-format
 msgid "BASE (%s)"
-msgstr "%s (%s)"
+msgstr "BASE (%s)"
 
 #: common/dialogs/git/git_advanced_dialog.cpp:468
 #: common/dialogs/git/git_status_entries.cpp:1017
-#, fuzzy
 msgid "WORKING (changes)"
-msgstr ": (nessun cambiamento)"
+msgstr "WORKING (cambiamenti)"
 
 #: common/dialogs/git/git_advanced_dialog.cpp:543
 #: common/dialogs/git/git_advanced_dialog.cpp:545
 #: common/dialogs/git/git_advanced_dialog.cpp:575
-#, fuzzy
 msgid "Fetching..."
-msgstr "Ricerca..."
+msgstr "Fetch..."
 
 #: common/dialogs/git/git_advanced_dialog.cpp:564
 #: common/dialogs/git/git_commit_pane.cpp:1406
-#, fuzzy
 msgid "No remote is configured to get changes from."
-msgstr "Nessun fornitore remoto configurato."
+msgstr "Nessun remoto configurato da cui ricevere modifiche."
 
 #: common/dialogs/git/git_advanced_dialog.cpp:672
-#, fuzzy
 msgid "Could not start the fetch."
-msgstr "Impossibile leggere il ramo remoto."
+msgstr "Impossibile iniziare il fetch."
 
 #: common/dialogs/git/git_commit_pane.cpp:118
 msgid ""
@@ -5464,41 +5436,38 @@ msgid "Only an unpushed commit can be amended."
 msgstr ""
 
 #: common/dialogs/git/git_commit_pane.cpp:144
-#, fuzzy, c-format
+#, c-format
 msgid "Could not start branch '%s'."
-msgstr "Impossibile aggiungere la libreria '%s'."
+msgstr "Impossibile iniziare il branch '%s'."
 
 #: common/dialogs/git/git_commit_pane.cpp:154
 #: common/dialogs/git/panel_git_branches.cpp:316
-#, fuzzy, c-format
+#, c-format
 msgid "Could not create branch '%s'."
-msgstr "Impossibile creare la cartella '%s'."
+msgstr "Impossibile creare il branch '%s'."
 
 #: common/dialogs/git/git_commit_pane.cpp:164
-#, fuzzy, c-format
+#, c-format
 msgid "Could not switch to the new branch '%s'."
-msgstr "Impossibile reimpostare alla diramazione remota: %s"
+msgstr "Impossibile passare al nuovo branch: '%s'."
 
 #: common/dialogs/git/git_commit_pane.cpp:207
 msgid "Summarize your changes..."
 msgstr ""
 
 #: common/dialogs/git/git_commit_pane.cpp:208
-#, fuzzy
 msgid "Branch name"
-msgstr "Branch"
+msgstr "Nome branch"
 
 #: common/dialogs/git/git_commit_pane.cpp:219
 #: common/dialogs/git/git_commit_pane.cpp:221
-#, fuzzy
 msgid "Extended Description (optional)"
-msgstr "Descrizione (opzionale):"
+msgstr "Descrizione estesa (opzionale)"
 
 #: common/dialogs/git/git_commit_pane.cpp:262
 #: common/dialogs/git/git_commit_pane.cpp:868
-#, fuzzy
 msgid "Commit and Push"
-msgstr "Applica cambiamenti"
+msgstr "Commit e Push"
 
 #: common/dialogs/git/git_commit_pane.cpp:281
 msgid "Show what changed in the selected file. Pick a file in the list first."
@@ -25369,10 +25338,10 @@ msgid "Position file exclusions"
 msgstr "Esclusioni file posizioni"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2124
-#, fuzzy
 msgid "The target cannot exclude schematic symbols from position files."
 msgstr ""
-"Salva le associazioni impronte nei campi impronte dei simboli nello schema"
+"L'obiettivo non può escludere i simboli schematici dai file di "
+"posizionamento."
 
 #: eeschema/downgrade/sch_downgrade.cpp:2126
 #: pcbnew/downgrade/board_downgrade.cpp:2795
