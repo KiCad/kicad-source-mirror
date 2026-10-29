@@ -25,8 +25,8 @@ msgstr ""
 "Project-Id-Version: KiCad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:00-0700\n"
-"PO-Revision-Date: 2026-10-06 20:04+0000\n"
-"Last-Translator: dsa-t <dudesuchamazing@gmail.com>\n"
+"PO-Revision-Date: 2026-10-29 20:58+0000\n"
+"Last-Translator: Nikita Zimin <nzeemin@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Russian <https://hosted.weblate.org/projects/kicad/v10/ru/>\n"
 "Language: ru\n"
 "MIME-Version: 1.0\n"
@@ -34,7 +34,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
-"X-Generator: Weblate 2026.10.1.dev0\n"
+"X-Generator: Weblate 2026.11.dev0\n"
 "X-Poedit-KeywordsList: _;_HKI\n"
 "X-Poedit-Basepath: ../../kicad\n"
 "X-Poedit-SourceCharset: UTF-8\n"
@@ -118,7 +118,7 @@ msgstr "Оптимизация %d слоёв меди"
 
 #: 3d-viewer/3d_canvas/create_layer_items.cpp:1805
 msgid "Simplify holes contours"
-msgstr "Оптимизация контуров отверстий"
+msgstr "Упростить контура отверстий"
 
 #: 3d-viewer/3d_canvas/create_layer_items.cpp:1825
 msgid "Build BVH for holes and vias"
@@ -141,7 +141,7 @@ msgstr "Время последней визуализации %.0f мс"
 #: 3d-viewer/3d_canvas/eda_3d_canvas.cpp:845
 #, c-format
 msgid "OpenGL error during off-screen rendering: 0x%04X\n"
-msgstr "%04X\n"
+msgstr "Ошибка OpenGL при внеэкранной визуализации: 0z%04X\n"
 
 #: 3d-viewer/3d_canvas/eda_3d_canvas.cpp:1010
 #, c-format
@@ -178,13 +178,13 @@ msgstr "Загрузка OpenGL: слои"
 #: 3d-viewer/3d_rendering/opengl/create_scene.cpp:822
 #, c-format
 msgid "Load OpenGL layer %s"
-msgstr "Загрузка слоя OpenGL %s"
+msgstr "Загрузка OpenGL слой %s"
 
 #: 3d-viewer/3d_rendering/opengl/create_scene.cpp:934
 #: 3d-viewer/3d_rendering/raytracing/create_scene.cpp:890
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:2749
 msgid "Loading 3D models..."
-msgstr "Загрузка 3D моделей..."
+msgstr "Загрузка 3D-моделей..."
 
 #: 3d-viewer/3d_rendering/opengl/create_scene.cpp:943
 #: 3d-viewer/3d_rendering/raytracing/create_scene.cpp:1071
@@ -216,11 +216,11 @@ msgstr "Загрузка..."
 
 #: 3d-viewer/3d_rendering/raytracing/create_scene.cpp:429
 msgid "Load Raytracing: board"
-msgstr "Трассировка лучей: загрузка платы"
+msgstr "Загрузка трассировки лучей: плата"
 
 #: 3d-viewer/3d_rendering/raytracing/create_scene.cpp:660
 msgid "Load Raytracing: layers"
-msgstr "OpenGL: загрузка слоёв"
+msgstr "Загрузка трассировки лучей: слои"
 
 #: 3d-viewer/3d_rendering/raytracing/render_3d_raytrace_base.cpp:245
 #, c-format
@@ -3910,7 +3910,7 @@ msgstr "Доступно:"
 
 #: common/dialogs/eda_reorderable_list_dialog_base.cpp:39
 msgid "Enabled:"
-msgstr "Включить:"
+msgstr "Включено:"
 
 #: common/dialogs/eda_reorderable_list_dialog_base.cpp:51
 #: pcbnew/dialogs/dialog_imported_layers_base.cpp:59
@@ -4215,7 +4215,7 @@ msgstr "Добавить"
 
 #: common/dialogs/git/panel_git_repos_base.cpp:20
 msgid "Enable Git tracking"
-msgstr "Включить слежение Git"
+msgstr "Включить отслеживание в Git"
 
 #: common/dialogs/git/panel_git_repos_base.cpp:28
 msgid "Remote Tracking"
@@ -4259,7 +4259,7 @@ msgstr "Показать темы в Finder"
 
 #: common/dialogs/panel_color_settings.cpp:140
 msgid "New theme name:"
-msgstr "Новое имя темы:"
+msgstr "Имя новой темы:"
 
 #: common/dialogs/panel_color_settings.cpp:141
 msgid "Add Color Theme"
@@ -4272,7 +4272,7 @@ msgstr "Тема уже существует!"
 #: common/dialogs/panel_color_settings.cpp:219
 #: common/dialogs/panel_color_settings.cpp:238
 msgid "New Theme..."
-msgstr "Создать тему..."
+msgstr "Новая тема..."
 
 #: common/dialogs/panel_color_settings.cpp:303
 msgid "Copy color"
@@ -4507,7 +4507,7 @@ msgstr "Тема иконок:"
 #: common/dialogs/panel_common_settings_base.cpp:209
 #: common/dialogs/panel_common_settings_base.cpp:302
 msgid "Light"
-msgstr "Светлый"
+msgstr "Светлая"
 
 #: common/dialogs/panel_common_settings_base.cpp:210
 #: common/dialogs/panel_common_settings_base.cpp:303
@@ -4518,7 +4518,7 @@ msgstr "Использовать иконки для окон со светлы�
 #: common/dialogs/panel_common_settings_base.cpp:307
 #: gerbview/gerber_draw_item.cpp:718
 msgid "Dark"
-msgstr "Тёмный"
+msgstr "Тёмная"
 
 #: common/dialogs/panel_common_settings_base.cpp:215
 #: common/dialogs/panel_common_settings_base.cpp:308
@@ -4569,7 +4569,7 @@ msgstr "Компактные иконки в панели инструменто
 #: pcbnew/widgets/appearance_controls.cpp:651
 #: pcbnew/widgets/appearance_controls.cpp:1953
 msgid "Normal"
-msgstr "Нормально"
+msgstr "Обычный"
 
 #: common/dialogs/panel_common_settings_base.cpp:241
 msgid "Use the default KiCad icon size in the toolbars"
@@ -4671,7 +4671,7 @@ msgstr "Инкрементальный"
 
 #: common/dialogs/panel_common_settings_base.cpp:437
 msgid "Zip archive"
-msgstr "Zip-архивы"
+msgstr "Zip-архив"
 
 #: common/dialogs/panel_common_settings_base.cpp:441
 msgid ""
@@ -4679,9 +4679,9 @@ msgid ""
 "changes.\n"
 "Zip: create timestamped zip archives on save; autosave uses recovery files."
 msgstr ""
-"Инкрементальный: ведение скрытого репозитория Git с расширением .history, в "
-"который непрерывно вносятся изменения.\n"
-"Zip: создание архивов ZIP с временными метками при сохранении; "
+"Инкрементальный: ведение в .history скрытого репозитория Git, в который "
+"непрерывно вносятся изменения.\n"
+"Zip: создание zip-архивов с временными метками при сохранении; "
 "автосохранение использует файлы восстановления."
 
 #: common/dialogs/panel_common_settings_base.cpp:449
@@ -6032,7 +6032,7 @@ msgstr "Профили подстройки"
 
 #: common/dialogs/panel_setup_netclasses_base.cpp:61
 msgid "PCB Color"
-msgstr "Цвет на плате"
+msgstr "Цвет платы"
 
 #: common/dialogs/panel_setup_netclasses_base.cpp:62
 msgid "Wire Thickness"
@@ -7218,7 +7218,7 @@ msgstr "Шаблон мостика терморазгр."
 
 #: common/eda_shape.cpp:1263 common/eda_shape.cpp:1280
 msgid "Unrecognized"
-msgstr "Неизвестно"
+msgstr "Нераспознано"
 
 #: common/eda_shape.cpp:1268
 msgid "Connected Lines"
@@ -7932,7 +7932,7 @@ msgstr "Upstream-ветка не задана."
 
 #: common/git/kicad_git_errors.cpp:67
 msgid "Failed to establish connection with remote repository."
-msgstr "Не удалось установить соединение с удаленным репозиторием."
+msgstr "Не удалось установить соединение с внешним репозиторием."
 
 #: common/git/kicad_git_errors.cpp:70
 msgid "Tag not found."
@@ -9216,7 +9216,7 @@ msgstr "Предупреждения ERC"
 
 #: common/layer_id.cpp:104
 msgid "ERC errors"
-msgstr "Ошибки ERС"
+msgstr "Ошибки ERC"
 
 #: common/layer_id.cpp:105
 msgid "ERC exclusions"
@@ -11464,7 +11464,7 @@ msgstr "Открыть справочное руководство в веб-б�
 
 #: common/tool/actions.cpp:1404
 msgid "About KiCad"
-msgstr "О программе KiСad"
+msgstr "О программе KiCad"
 
 #: common/tool/actions.cpp:1413
 msgid "List Hotkeys..."
@@ -12640,8 +12640,8 @@ msgstr ""
 #, c-format
 msgid "Component '%s' footprint '%s' was found in <b>multiple</b> libraries.\n"
 msgstr ""
-"Компонент '%s' с посад. местом '%s' был найден в <b>нескольких</"
-"b>библиотеках.\n"
+"Компонент '%s' с посад. местом '%s' был найден в <b>нескольких</b> "
+"библиотеках.\n"
 
 #: cvpcb/readwrite_dlgs.cpp:167
 msgid "First check your footprint library table entries."
@@ -16853,7 +16853,7 @@ msgstr "Шаг времени:"
 #: eeschema/dialogs/dialog_sim_command_base.cpp:282
 #: eeschema/dialogs/dialog_sim_command_base.cpp:297
 msgid "seconds"
-msgstr "с"
+msgstr "секунды"
 
 #: eeschema/dialogs/dialog_sim_command_base.cpp:264
 msgid "Final time:"
@@ -18288,7 +18288,7 @@ msgstr "Показать директивные метки"
 
 #: eeschema/dialogs/panel_eeschema_display_options_base.cpp:120
 msgid "Show ERC errors"
-msgstr "Отображать ошибки ERС"
+msgstr "Отображать ошибки ERC"
 
 #: eeschema/dialogs/panel_eeschema_display_options_base.cpp:124
 msgid "Show ERC warnings"
@@ -27290,7 +27290,7 @@ msgstr "Править описание существующего вариан�
 
 #: eeschema/tools/sch_align_tool.cpp:64
 msgid "Align"
-msgstr "Выровнить"
+msgstr "Выровнять"
 
 #: eeschema/tools/sch_align_tool.cpp:361
 #: pcbnew/tools/align_distribute_tool.cpp:436
@@ -29476,7 +29476,7 @@ msgstr "Отменить подсветку"
 
 #: gerbview/tools/gerbview_actions.cpp:139
 msgid "Highlight Component"
-msgstr "Посветить компонент"
+msgstr "Подсветить компонент"
 
 #: gerbview/tools/gerbview_actions.cpp:145
 msgid "Highlight Attribute"
@@ -31860,11 +31860,11 @@ msgstr "Править продвинутые настройки"
 
 #: kicad/menubar.cpp:234
 msgid "Edit Local File..."
-msgstr "Править файл..."
+msgstr "Править локальный файл..."
 
 #: kicad/menubar.cpp:235
 msgid "Edit local file in text editor"
-msgstr "Править файл в текстовом редакторе"
+msgstr "Править локальный файл в текстовом редакторе"
 
 #: kicad/pcm/dialogs/dialog_manage_repositories.cpp:53
 msgid "Add Default Repository"
@@ -32753,7 +32753,7 @@ msgstr "Изменения перебазированы на удалённый 
 
 #: kicad/project_tree_pane.cpp:2153
 msgid "Could not rebase"
-msgstr "Не удалось перебазировать"
+msgstr "Невозможно перебазировать"
 
 #: kicad/project_tree_pane.cpp:2157
 msgid "Pull cancelled."
@@ -32769,7 +32769,7 @@ msgstr "Не удалось вытащить проект"
 
 #: kicad/project_tree_pane.cpp:2201
 msgid "Pushed to remote."
-msgstr "Отправлено в удалённый репозиторий."
+msgstr "Отправлено во внешний репозиторий."
 
 #: kicad/project_tree_pane.cpp:2202
 #, c-format
@@ -32828,7 +32828,7 @@ msgstr ""
 
 #: kicad/project_tree_pane.cpp:2637 kicad/project_tree_pane.cpp:2923
 msgid "Unsaved Changes"
-msgstr "Несохраненные изменения"
+msgstr "Несохранённые изменения"
 
 #: kicad/project_tree_pane.cpp:2640
 msgid "&Save and Commit"
@@ -39336,7 +39336,7 @@ msgid ""
 "Board outline is missing or not closed using %.3f mm tolerance.\n"
 "Run DRC for a full analysis."
 msgstr ""
-"Контур платы отсутсвует или имеет отклонение в %.3f мм.\n"
+"Контур платы отсутствует или имеет отклонение в %.3f мм.\n"
 "Выполните проверку правил DRC для получения полной информации."
 
 #: pcbnew/dialogs/dialog_export_step.cpp:582
@@ -44236,7 +44236,7 @@ msgstr "Притягивание к графике"
 
 #: pcbnew/dialogs/panel_edit_options_base.cpp:336
 msgid "Snap to pads:"
-msgstr "Конт. пл.:"
+msgstr "Привязка к конт. пл.:"
 
 #: pcbnew/dialogs/panel_edit_options_base.cpp:338
 #: pcbnew/dialogs/panel_edit_options_base.cpp:346
@@ -44250,7 +44250,7 @@ msgstr "При трассировке"
 
 #: pcbnew/dialogs/panel_edit_options_base.cpp:350
 msgid "Snap to tracks and vias:"
-msgstr "Дорожки и перех. отв.:"
+msgstr "Привязка к дорожкам и перех. отв.:"
 
 #: pcbnew/dialogs/panel_edit_options_base.cpp:352
 #: pcbnew/dialogs/panel_edit_options_base.cpp:360
@@ -51616,7 +51616,7 @@ msgstr "Неметал. сквозной, механический"
 
 #: pcbnew/pad.cpp:3372
 msgid "Castellated pad"
-msgstr "Зубчатая конактная площадка"
+msgstr "Зубчатая контактная площадка"
 
 #: pcbnew/pad.cpp:3373
 msgid "Mechanical pad"
@@ -52747,7 +52747,7 @@ msgid ""
 "internal dimension style instead."
 msgstr ""
 "Размерная линия %s имеет 'внешний' стиль в CADSTAR. Размерные линии со "
-"стилями пока не поддреживаются в KiCad. Была импортирована размерная линия с "
+"стилями пока не поддерживаются в KiCad. Была импортирована размерная линия с "
 "использованием внутреннего стиля."
 
 #: pcbnew/pcb_io/cadstar/cadstar_pcb_archive_loader.cpp:1522
@@ -58404,7 +58404,7 @@ msgstr "Снять фаску угла"
 
 #: pcbnew/tools/pcb_actions.cpp:2353
 msgid "Chamfer corner"
-msgstr "Cнять фаску угла"
+msgstr "Снять фаску угла"
 
 #: pcbnew/tools/pcb_actions.cpp:2363
 msgid "Position Relative To..."
