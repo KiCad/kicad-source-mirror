@@ -16,7 +16,7 @@ msgstr ""
 "Project-Id-Version: kicad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:00-0700\n"
-"PO-Revision-Date: 2026-10-24 09:51+0000\n"
+"PO-Revision-Date: 2026-10-29 20:58+0000\n"
 "Last-Translator: 2tama3 <2tama3@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/kicad/v10/ja/>\n"
 "Language: ja\n"
@@ -22113,9 +22113,9 @@ msgid "Invalid library ID"
 msgstr "不正なライブラリ識別子"
 
 #: eeschema/sch_io/ltspice/ltspice_schematic.cpp:132
-#, fuzzy, c-format
+#, c-format
 msgid "Missing '%s' schematic file"
-msgstr "LTspice 回路図ファイル"
+msgstr "回路図ファイル '%s' が欠落しています"
 
 #: eeschema/sch_io/ltspice/ltspice_schematic.cpp:369
 #, c-format
@@ -22176,14 +22176,16 @@ msgid "Expecting CELL or BLOCK"
 msgstr "CELL または BLOCK を期待しています"
 
 #: eeschema/sch_io/ltspice/ltspice_schematic.cpp:999
-#, fuzzy, c-format
+#, c-format
 msgid "Missing symbol file '%s.asy', referenced from '%s' at line %d"
-msgstr "フットプリントにシンボル フィールド '%s' が有りません"
+msgstr ""
+"シンボル ファイル '%s.asy' が見つかりません。'%s' の %d 行目で参照されていま"
+"す"
 
 #: eeschema/sch_io/ltspice/ltspice_schematic.cpp:1004
-#, fuzzy, c-format
+#, c-format
 msgid "Unable to read '%s'"
-msgstr "ファイル '%s' を読み込めません"
+msgstr "'%s' を読み込めません"
 
 #: eeschema/sch_io/ltspice/sch_io_ltspice.cpp:129
 #, c-format
@@ -23890,15 +23892,15 @@ msgstr "行列に 数値でない(NaN:Not a Number) の要素があります。"
 
 #: eeschema/sim/kibis/ibis_parser.cpp:137
 msgid "Missing or invalid R_pkg value."
-msgstr "不正なピンの抵抗パッケージパラメータ(R_pkg)値。"
+msgstr "欠落または不正なピンの抵抗パッケージパラメータ(R_pkg)値。"
 
 #: eeschema/sim/kibis/ibis_parser.cpp:143
 msgid "Missing or invalid L_pkg value."
-msgstr "不正なピンのインダクタンスパッケージパラメータ(L_pkg)値。"
+msgstr "欠落または不正なピンのインダクタンスパッケージパラメータ(L_pkg)値。"
 
 #: eeschema/sim/kibis/ibis_parser.cpp:149
 msgid "Missing or invalid C_pkg value."
-msgstr "不正なピンのキャパシタンスパッケージパラメータ(C_pkg)値。"
+msgstr "欠落または不正なピンのキャパシタンスパッケージパラメータ(C_pkg)値。"
 
 #: eeschema/sim/kibis/ibis_parser.cpp:164
 msgid "Checking pin "
@@ -24010,27 +24012,31 @@ msgstr "不正な V_meas 値。"
 
 #: eeschema/sim/kibis/ibis_parser.cpp:537
 msgid "Missing or invalid C_comp value."
-msgstr "バッファの入力または出力容量(C_comp)値が不正です。"
+msgstr "欠落または不正なバッファの入力または出力容量(C_comp)値。"
 
 #: eeschema/sim/kibis/ibis_parser.cpp:546
 msgid "Missing or invalid C_comp_gnd_clamp value."
 msgstr ""
-"GNDを基準とするバッファの入力または出力容量(C_comp_gnd_clamp )値が不正です。"
+"欠落または不正なGNDを基準とするバッファの入力または出力容量"
+"(C_comp_gnd_clamp )値。"
 
 #: eeschema/sim/kibis/ibis_parser.cpp:555
 msgid "Missing or invalid C_comp_power_clamp value."
 msgstr ""
-"Vccを基準とするバッファの入力または出力容量(C_comp_power_clamp)値が不正です。"
+"欠落または不正なVccを基準とするバッファの入力または出力容量"
+"(C_comp_power_clamp)値。"
 
 #: eeschema/sim/kibis/ibis_parser.cpp:564
 msgid "Missing or invalid C_comp_pullup value."
 msgstr ""
-"Vccを基準とするプルアップバッファの出力容量(C_comp_pullup )値が不正です。"
+"欠落または不正なVccを基準とするプルアップバッファの出力容量(C_comp_pullup )値"
+"。"
 
 #: eeschema/sim/kibis/ibis_parser.cpp:573
 msgid "Missing or invalid C_comp_pulldown value."
 msgstr ""
-"Vccを基準とするプルダウンバッファの出力容量(C_comp_pulldown )値が不正です。"
+"欠落または不正なVccを基準とするプルダウンバッファの出力容量(C_comp_pulldown )"
+"値。"
 
 #: eeschema/sim/kibis/ibis_parser.cpp:583
 msgid "No C_comp values are available."
@@ -24039,33 +24045,34 @@ msgstr "バッファの入力または出力容量(C_comp)値が可用ではあ�
 #: eeschema/sim/kibis/ibis_parser.cpp:592
 msgid "Missing or invalid Temperature Range value."
 msgstr ""
-"I-Vとスイッチングデータが採取されたときの温度範囲(Temperature Range)値が不正"
-"です。"
+"欠落または不正なI-Vとスイッチングデータが採取されたときの温度範囲"
+"(Temperature Range)値。"
 
 #: eeschema/sim/kibis/ibis_parser.cpp:601
 msgid "Missing or invalid Voltage Range value."
-msgstr "電圧範囲の値が見つからないか不正です。"
+msgstr "欠落または不正な電圧範囲の値。"
 
 #: eeschema/sim/kibis/ibis_parser.cpp:610
 msgid "Missing or invalid Pullup Reference value."
-msgstr "プルアップの基準電圧のユーザ指定(Pullup Reference)値が不正です。"
+msgstr "欠落または不正なプルアップの基準電圧のユーザ指定(Pullup Reference)値。"
 
 #: eeschema/sim/kibis/ibis_parser.cpp:619
 msgid "Missing or invalid Pulldown Reference value."
-msgstr "プルダウン基準電圧のユーザ指定(Pulldown Reference)値が不正です。"
+msgstr "欠落または不正なプルダウン基準電圧のユーザ指定(Pulldown Reference)値。"
 
 #: eeschema/sim/kibis/ibis_parser.cpp:628
 msgid "Missing or invalid GND Clamp Reference value."
-msgstr "GND クランプの基準電圧のユーザ指定(GND Clamp Reference)値が不正です。"
+msgstr "欠落または不正なGND クランプの基準電圧のユーザ指定(GND Clamp Reference)値。"
 
 #: eeschema/sim/kibis/ibis_parser.cpp:637
 msgid "Missing or invalid POWER Clamp Reference value."
 msgstr ""
-"POWER クランプの基準電圧のユーザ指定(POWER Clamp Reference)値が不正です。"
+"欠落または不正なPOWER クランプの基準電圧のユーザ指定(POWER Clamp Reference)値"
+"。"
 
 #: eeschema/sim/kibis/ibis_parser.cpp:647
 msgid "Voltage Range or Reference is missing."
-msgstr "電圧の範囲や参照が不正です。"
+msgstr "電圧の範囲や参照が欠落しています。"
 
 #: eeschema/sim/kibis/ibis_parser.cpp:653
 #: eeschema/sim/kibis/ibis_parser.cpp:758
@@ -24121,15 +24128,17 @@ msgstr "このサブモデルにはタイプがありません。"
 
 #: eeschema/sim/kibis/ibis_parser.cpp:732
 msgid "Missing or invalid V_trigger_r value."
-msgstr "不正な立ち上がりエッジトリガ電圧(V_trigger_r)値。"
+msgstr "欠落または不正な立ち上がりエッジトリガ電圧(V_trigger_r)値。"
 
 #: eeschema/sim/kibis/ibis_parser.cpp:740
 msgid "Missing or invalid V_trigger_f value."
-msgstr "不正な立ち下がりエッジトリガ電圧(V_trigger_f )値。"
+msgstr "欠落または不正な立ち下がりエッジトリガ電圧(V_trigger_f )値。"
 
 #: eeschema/sim/kibis/ibis_parser.cpp:748
 msgid "Missing or invalid Off_delay value."
-msgstr "不正なV_trigger_rまたはV_trigger_fからのターンオフ遅延(Off_delay)値。"
+msgstr ""
+"欠落または不正なV_trigger_rまたはV_trigger_fからのターンオフ遅延(Off_delay)値"
+"。"
 
 #: eeschema/sim/kibis/ibis_parser.cpp:773
 msgid "Invalid GND Pulse table."
@@ -24297,11 +24306,11 @@ msgstr "不正な ramp データ"
 
 #: eeschema/sim/kibis/ibis_parser.cpp:1733
 msgid "The submodel name is missing."
-msgstr "サブモデル名が不正です。"
+msgstr "サブモデル名が欠落しています。"
 
 #: eeschema/sim/kibis/ibis_parser.cpp:1740
 msgid "The submodel mode is missing."
-msgstr "サブモデル モードが不正です。"
+msgstr "サブモデル モードが欠落しています。"
 
 #: eeschema/sim/kibis/ibis_parser.cpp:1760
 msgid " is not a recognised submodel mode."
@@ -24321,7 +24330,7 @@ msgstr "マトリックス行のピン名/番号が無効です。"
 
 #: eeschema/sim/kibis/ibis_parser.cpp:1942
 msgid "The matrix type is missing."
-msgstr "マトリックス タイプが不正です。"
+msgstr "マトリックス タイプが欠落しています。"
 
 #: eeschema/sim/kibis/ibis_parser.cpp:1960
 msgid " is not a recognised matrix type."
@@ -24392,7 +24401,7 @@ msgstr " 認められたサブモデル タイプではありません。"
 
 #: eeschema/sim/kibis/ibis_parser.cpp:2449
 msgid "The Submodel_type value is missing."
-msgstr "サブモデルタイプ(Submodel_type )が不正です。"
+msgstr "サブモデルタイプ(Submodel_type )が欠落しています。"
 
 #: eeschema/sim/kibis/ibis_parser.cpp:2456
 msgid " is not a recognised Submodel subparameter."
@@ -28562,7 +28571,7 @@ msgstr "コンポーネント エントリはオブジェクトである必要�
 
 #: eeschema/widgets/panel_remote_symbol.cpp:1134
 msgid "Component entry was missing a type."
-msgstr "コンポーネント エントリーのタイプが不正です。"
+msgstr "コンポーネント エントリーにタイプが欠落しています。"
 
 #: eeschema/widgets/panel_remote_symbol.cpp:1195
 #, c-format
@@ -30115,9 +30124,8 @@ msgid "Add new library to project library table"
 msgstr "プロジェクト ライブラリ テーブルに新しいテーブルを追加します"
 
 #: include/widgets/filedlg_hook_relative_path.h:65
-#, fuzzy
 msgid "Use relative path"
-msgstr "相対パスを使用しますか？"
+msgstr "相対パスを使用"
 
 #: include/widgets/filedlg_import_non_kicad.h:38
 msgid "Show import issues"
@@ -37879,14 +37887,12 @@ msgstr ""
 "プロジェクトが存在しないか読み取り専用です。一部の設定は編集できません。"
 
 #: pcbnew/dialogs/dialog_board_setup.cpp:302
-#, fuzzy
 msgid "Discard changes to custom rules?"
-msgstr "変更を破棄"
+msgstr "カスタム ルールの変更を破棄しますか?"
 
 #: pcbnew/dialogs/dialog_board_setup.cpp:303
-#, fuzzy
 msgid "Discard Changes"
-msgstr "変更を破棄(&D)"
+msgstr "変更を破棄"
 
 #: pcbnew/dialogs/dialog_board_setup.cpp:443
 #, c-format
@@ -52155,19 +52161,16 @@ msgid "Arrow Direction"
 msgstr "矢印の向き"
 
 #: pcbnew/pcb_dimension.cpp:1974
-#, fuzzy
 msgid "Arrow Length"
-msgstr "矢印の長さ:"
+msgstr "矢印の長さ"
 
 #: pcbnew/pcb_dimension.cpp:1980
-#, fuzzy
 msgid "Extension Line Offset"
-msgstr "寸法補助線へのオフセット:"
+msgstr "寸法補助線へのオフセット"
 
 #: pcbnew/pcb_dimension.cpp:1988
-#, fuzzy
 msgid "Text Position"
-msgstr "テキスト位置:"
+msgstr "テキスト位置"
 
 #: pcbnew/pcb_dimension.cpp:1999
 msgid "Keep Aligned with Dimension"
@@ -53690,7 +53693,7 @@ msgstr "CADデータを生成中"
 
 #: pcbnew/pcb_io/ipc2581/pcb_io_ipc2581.cpp:2888
 msgid "Board outline is invalid or missing.  Please run DRC."
-msgstr "基板外形が存在しないか、不正な形です。DRCを実行してください。"
+msgstr "基板外形が存在しないか、欠落しています。DRCを実行してください。"
 
 #: pcbnew/pcb_io/ipc2581/pcb_io_ipc2581.cpp:3345
 msgid ""
