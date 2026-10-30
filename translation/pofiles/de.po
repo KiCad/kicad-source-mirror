@@ -41,7 +41,7 @@ msgstr ""
 "Project-Id-Version: KiCad i18n Deutsch\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-10-29 17:39+0000\n"
+"PO-Revision-Date: 2026-10-31 00:51+0000\n"
 "Last-Translator: \"Pferd O.\" <pferdob@users.noreply.hosted.weblate.org>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/kicad/master-"
 "source/de/>\n"
@@ -64384,12 +64384,12 @@ msgid "Error writing imported footprint cache '%s': %s"
 msgstr "Fehler beim Schreiben des importierten Footprintcache \"%s\": %s"
 
 #: pcbnew/footprint_import_reconciler.cpp:602
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "A library already exists at '%s'; leaving imported footprints unresolved."
 msgstr ""
-"Eine Bibliothek existiert bereits bei \"%s\"; importierte Footprints bleiben "
-"ungeklärt."
+"\"%s\" enthält bereits eine Bibliothek; importierte Referenzen werden nicht "
+"aufgelöst."
 
 #: pcbnew/footprint_import_reconciler.cpp:613
 #, c-format
