@@ -14,7 +14,7 @@ msgstr ""
 "Project-Id-Version: kicad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:00-0700\n"
-"PO-Revision-Date: 2026-10-15 09:51+0000\n"
+"PO-Revision-Date: 2026-10-30 23:51+0000\n"
 "Last-Translator: EdizonTN <edizontn@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Slovak <https://hosted.weblate.org/projects/kicad/v10/sk/>\n"
 "Language: sk\n"
@@ -158,7 +158,7 @@ msgstr "Načítavanie OpenGL: vrstvy"
 #: 3d-viewer/3d_rendering/opengl/create_scene.cpp:822
 #, c-format
 msgid "Load OpenGL layer %s"
-msgstr "Načítavanie OpenGL vrstva %s"
+msgstr "Načítať OpenGL vrstvu %s"
 
 #: 3d-viewer/3d_rendering/opengl/create_scene.cpp:934
 #: 3d-viewer/3d_rendering/raytracing/create_scene.cpp:890
@@ -2386,9 +2386,9 @@ msgid "Board file '%s' could not be saved as design block at '%s'."
 msgstr "Súbor dosky '%s' sa nepodarilo uložiť ako návrhový blok na '%s'."
 
 #: common/design_block_io.cpp:493
-#, fuzzy, c-format
+#, c-format
 msgid "Cannot save design block metadata '%s': %s"
-msgstr "Nepodarilo sa uložiť súbor knižnice návrhového bloku '%s'."
+msgstr "Nie je možné uložiť metadáta návrhového bloku '%s': %s"
 
 #: common/design_block_io.cpp:505
 #, c-format
@@ -9627,6 +9627,8 @@ msgid ""
 "Your current files are backed up first so you can undo the restore. Files "
 "that are not part of this version are left untouched."
 msgstr ""
+"Vaše aktuálne súbory sa najprv zálohujú, aby ste mohli zmeny vrátiť späť. "
+"Súbory, ktoré nie sú súčasťou tejto verzie, zostanú nedotknuté."
 
 #: common/netclass.cpp:331 pcbnew/component_classes/component_class.cpp:67
 #: pcbnew/dialogs/dialog_pad_properties.cpp:1229 pcbnew/zone.cpp:1040
@@ -9857,7 +9859,7 @@ msgstr "Premenná prostredia HOME je prázdna. Nie je možné pokračovať."
 
 #: common/pgm_base.cpp:627
 msgid "This language is not supported by the operating system."
-msgstr "Operačný systém tento jazyk nepodporuje."
+msgstr "Tento jazyk nie je podporovaný operačným systémom."
 
 #: common/pgm_base.cpp:678 common/pgm_base.cpp:719
 msgid "The KiCad language file for this language is not installed."
@@ -10168,9 +10170,9 @@ msgid "Line length exceeded"
 msgstr "Prekročená dĺžka riadka"
 
 #: common/richio.cpp:649
-#, fuzzy, c-format
+#, c-format
 msgid "Cannot flush '%s' to disk: %s"
-msgstr "Nie je možné presunúť '%s' do koša."
+msgstr "Nie je možné presunúť '%s' na disk: %s"
 
 #: common/richio.cpp:656
 #, c-format
@@ -10178,9 +10180,9 @@ msgid "Cannot close '%s': %s"
 msgstr "Nie je možné zavrieť '%s': %s"
 
 #: common/richio.cpp:728
-#, fuzzy, c-format
+#, c-format
 msgid "Write failed to '%s': %s"
-msgstr "Nepodarilo sa vykonať rebase: %s"
+msgstr "Nepodarilo sa zapísať do '%s': %s"
 
 #: common/settings/bom_settings.cpp:126
 msgid "Default Editing"
@@ -11979,18 +11981,17 @@ msgid "Restore Defaults"
 msgstr "Obnoviť predvolené"
 
 #: common/widgets/widget_hotkey_list.cpp:510
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "'%s' is already assigned to '%s' in section '%s'. Both bindings are kept, "
 "but only one runs per key press. Continue?"
 msgstr ""
-"Premenná '%s' je už priradená k '%s' v sekcii '%s'. Naozaj chcete zmeniť jej "
-"priradenie?"
+"'%s' je už priradené k '%s' v sekcii '%s'. Obe priradenia zostanú zachované, "
+"ale pri stlačení klávesu sa vykoná len jedno z nich. Pokračovať?"
 
 #: common/widgets/widget_hotkey_list.cpp:516
-#, fuzzy
 msgid "Hotkey conflict"
-msgstr "Zoznam klávesových skratiek"
+msgstr "Konflikt klávesových skratiek"
 
 #: common/widgets/widget_hotkey_list.cpp:529
 msgid "Command"
@@ -15791,13 +15792,12 @@ msgid "Plot Current Page"
 msgstr "Vykresliť aktuálnu stranu"
 
 #: eeschema/dialogs/dialog_plot_schematic.cpp:90
-#, fuzzy
 msgid ""
 "Target file for the plot. Can be absolute or relative to the schematic main "
 "file location."
 msgstr ""
-"Cieľový adresár pre súbory vykreslenia. Môže byť absolútna alebo relatívna "
-"vzhľadom k umiestneniu hlavného súboru schémy."
+"Cieľový súbor pre vykreslenie (plot). Môže byť zadaný absolútnou cestou "
+"alebo relatívne vzhľadom na umiestnenie hlavného súboru schémy."
 
 #: eeschema/dialogs/dialog_plot_schematic.cpp:211
 #: pcbnew/dialogs/dialog_gen_footprint_position.cpp:224
@@ -19051,9 +19051,9 @@ msgstr ""
 "východzieho listu."
 
 #: eeschema/eeschema_config.cpp:207
-#, fuzzy, c-format
+#, c-format
 msgid "Failed to save drawing sheet '%s': %s"
-msgstr "Nepodarilo sa načítať stránku '%s': %s"
+msgstr "Nepodarilo sa uložiť list výkresu '%s': %s"
 
 #: eeschema/eeschema_helpers.cpp:194 eeschema/files-io.cpp:361
 #: eeschema/picksymbol.cpp:127
@@ -19572,9 +19572,8 @@ msgid "Local and global labels have same name"
 msgstr "Lokálne a globálne označenia majú rovnaký názov"
 
 #: eeschema/erc/erc_item.cpp:135
-#, fuzzy
 msgid "Local and global power symbols have same name"
-msgstr "Lokálne a globálne označenia majú rovnaký názov"
+msgstr "Lokálne a globálne symboly napájania, majú rovnaký názov"
 
 #: eeschema/erc/erc_item.cpp:139
 msgid "Different footprint assigned in another unit of the symbol"
@@ -19911,7 +19910,7 @@ msgid ""
 "\n"
 "Make sure you have write permissions and try again."
 msgstr ""
-"Priečinok '%s' sa nepodarilo vytvoriť.\n"
+"Priečinok '%s' nebolo možné vytvoriť.\n"
 "\n"
 "Uistite sa, že máte oprávnenia na zápis, a skúste znova."
 
@@ -20932,7 +20931,7 @@ msgstr "Prosím, vyberte knižnicu, do ktorej sa má uložiť blok návrhu."
 #: eeschema/sch_design_block_utils.cpp:277
 #: eeschema/sch_design_block_utils.cpp:488
 msgid "Design blocks with nested sheets are not supported."
-msgstr "Návrhové bloky s vnoreným listom nie sú podporované."
+msgstr "Návrhové bloky s vnorenými listami nie sú podporované."
 
 #: eeschema/sch_design_block_utils.cpp:126
 #: eeschema/sch_design_block_utils.cpp:217
@@ -22125,9 +22124,9 @@ msgid "Invalid library ID"
 msgstr "Neplatné knižničné ID"
 
 #: eeschema/sch_io/ltspice/ltspice_schematic.cpp:132
-#, fuzzy, c-format
+#, c-format
 msgid "Missing '%s' schematic file"
-msgstr "LTspice súbory schém"
+msgstr "Chýbajúci '%s' súbor schémy"
 
 #: eeschema/sch_io/ltspice/ltspice_schematic.cpp:369
 #, c-format
@@ -22188,14 +22187,14 @@ msgid "Expecting CELL or BLOCK"
 msgstr "Očekávám CELL alebo BLOCK"
 
 #: eeschema/sch_io/ltspice/ltspice_schematic.cpp:999
-#, fuzzy, c-format
+#, c-format
 msgid "Missing symbol file '%s.asy', referenced from '%s' at line %d"
-msgstr "Chýba pole symbolu '%s' v puzdre"
+msgstr "Chýbajúci súbor symbolu '%s.asy', na ktorý odkazuje '%s' na riadku %d"
 
 #: eeschema/sch_io/ltspice/ltspice_schematic.cpp:1004
-#, fuzzy, c-format
+#, c-format
 msgid "Unable to read '%s'"
-msgstr "Nepodarilo sa prečítať súbor '%s'"
+msgstr "Nepodarilo sa prečítať '%s'"
 
 #: eeschema/sch_io/ltspice/sch_io_ltspice.cpp:129
 #, c-format
@@ -29841,7 +29840,7 @@ msgstr "Obrys mnohouholníkov"
 
 #: gerbview/tools/gerbview_actions.cpp:208
 msgid "Show polygons in outline mode"
-msgstr "Zobraziť polygóny v režime obrysov"
+msgstr "Zobraziť mnohouholníky v režime obrysov"
 
 #: gerbview/tools/gerbview_actions.cpp:216
 msgid "Ghost Negative Objects"
@@ -30111,9 +30110,8 @@ msgid "Add new library to project library table"
 msgstr "Pridať novú knižnicu do tabuľky projektových knižníc"
 
 #: include/widgets/filedlg_hook_relative_path.h:65
-#, fuzzy
 msgid "Use relative path"
-msgstr "Použiť relatívnu cestu?"
+msgstr "Použiť relatívnu cestu"
 
 #: include/widgets/filedlg_import_non_kicad.h:38
 msgid "Show import issues"
@@ -31484,7 +31482,7 @@ msgstr "Prehľadávať šablóny v inom priečinku"
 
 #: kicad/dialogs/dialog_template_selector_base.cpp:79
 msgid "Stop showing templates from the browsed directory"
-msgstr ""
+msgstr "Zastaviť zobrazovanie šablón z prehliadaného adresára"
 
 #: kicad/dialogs/dialog_template_selector_base.cpp:125
 msgid "Go Back"
@@ -37906,14 +37904,12 @@ msgstr ""
 "editovateľné."
 
 #: pcbnew/dialogs/dialog_board_setup.cpp:302
-#, fuzzy
 msgid "Discard changes to custom rules?"
-msgstr "Zahodiť zmeny?"
+msgstr "Zahodiť zmeny vo vlastných pravidlách?"
 
 #: pcbnew/dialogs/dialog_board_setup.cpp:303
-#, fuzzy
 msgid "Discard Changes"
-msgstr "&Zahodiť zmeny"
+msgstr "Zahodiť zmeny"
 
 #: pcbnew/dialogs/dialog_board_setup.cpp:443
 #, c-format
@@ -42750,13 +42746,12 @@ msgid "Generate Drill Files..."
 msgstr "Generovať vŕtacie súbory..."
 
 #: pcbnew/dialogs/dialog_plot.cpp:478
-#, fuzzy
 msgid ""
 "Target file for the plot. Can be absolute or relative to the board file "
 "location."
 msgstr ""
-"Cieľový adresár pre súbory vykreslenia. Môže byť absolútna alebo relatívna "
-"vzhľadom k umiestneniu súboru dosky."
+"Cieľový súbor pre vykreslenie (plot). Môže byť zadaný absolútne alebo "
+"relatívne vzhľadom na umiestnenie súboru dosky."
 
 #: pcbnew/dialogs/dialog_plot.cpp:704
 #: pcbnew/dialogs/dialog_print_pcbnew.cpp:278
@@ -45490,12 +45485,9 @@ msgid "Design rules cannot be added without a project"
 msgstr "Pravidlá návrhu sa nedajú pridať bez projektu"
 
 #: pcbnew/dialogs/panel_setup_rules.cpp:1136
-#, fuzzy, c-format
+#, c-format
 msgid "Cannot save design rules to '%s': %s"
-msgstr ""
-"Nie je možné uložiť z dôvodu chyby overenia v pravidle '%s':\n"
-"\n"
-"%s"
+msgstr "Nie je možné uložiť pravidlá návrhu do '%s': %s"
 
 #: pcbnew/dialogs/panel_setup_rules_base.cpp:23
 msgid "DRC Rules"
@@ -47255,7 +47247,7 @@ msgstr ""
 #: pcbnew/dialogs/panel_zone_properties_base.cpp:106 pcbnew/footprint.cpp:4889
 #: pcbnew/pad.cpp:3426 pcbnew/zone.cpp:1992
 msgid "Thermal reliefs"
-msgstr "Tepelný reliéf"
+msgstr "Tepelné reliéfy"
 
 #: pcbnew/dialogs/panel_zone_properties_base.cpp:106
 msgid "Reliefs for PTH"
@@ -47263,7 +47255,7 @@ msgstr "Úľavy pre PTH"
 
 #: pcbnew/dialogs/panel_zone_properties_base.cpp:112
 msgid "Thermal relief gap:"
-msgstr "Medzera pre tepelnú úľavu:"
+msgstr "Medzera tepelného reliéfu:"
 
 #: pcbnew/dialogs/panel_zone_properties_base.cpp:114
 msgid ""
@@ -47271,7 +47263,7 @@ msgid ""
 "a pad connected by thermal relief spokes."
 msgstr ""
 "Vzdialenosť, ktorá bude zachovaná medzi vyplnenou oblasťou zóny a plôškou "
-"pripojenou ramenami tepelného prepojenia."
+"pripojenou ramenami tepelného reliéfu."
 
 #: pcbnew/dialogs/panel_zone_properties_base.cpp:119
 msgid "Clearance between pads in the same net and filled areas."
@@ -47283,7 +47275,7 @@ msgstr "Šírka tepelného lúča:"
 
 #: pcbnew/dialogs/panel_zone_properties_base.cpp:132
 msgid "Width of copper in thermal reliefs."
-msgstr "S meďou v tepelnej podpore."
+msgstr "Šírka medi v tepelnom reliéfe."
 
 #: pcbnew/dialogs/panel_zone_properties_base.cpp:149
 msgid "Clearances && Pad Connections"
@@ -47646,6 +47638,8 @@ msgstr "%s neobsahuje meď.  Podmienka sa ignoruje."
 #: pcbnew/drc/drc_engine.cpp:1664
 msgid "Keepout belongs to the footprint under test; constraint ignored."
 msgstr ""
+"Zakázaná oblasť (keepout) patrí k testovanému puzdru; obmedzenie je "
+"ignorované."
 
 #: pcbnew/drc/drc_engine.cpp:1719
 msgid "Keepout constraint not met."
@@ -48629,7 +48623,7 @@ msgstr "%s medzera tepelného reliéfu sa nezhoduje."
 #: pcbnew/drc/drc_test_provider_library_parity.cpp:651
 #, c-format
 msgid "%s thermal relief spoke width differs."
-msgstr "%s šírka ramena tep. prepojenia sa nezhoduje."
+msgstr "%s šírka ramena tep. reliéfu sa nezhoduje."
 
 #: pcbnew/drc/drc_test_provider_library_parity.cpp:654
 #, c-format
@@ -48824,7 +48818,7 @@ msgstr "(%s max. počet %d; aktuálne %d)"
 
 #: pcbnew/drc/drc_test_provider_matched_length.cpp:294
 msgid "Too many vias on a connection"
-msgstr "Príliš veľa prekovov na spojení"
+msgstr "Príliš veľa prekovov na pripojení"
 
 #: pcbnew/drc/drc_test_provider_matched_length.cpp:299
 #, c-format
@@ -48833,7 +48827,7 @@ msgstr "(%s min. počet %d; aktuálne %d)"
 
 #: pcbnew/drc/drc_test_provider_matched_length.cpp:304
 msgid "Too few vias on a connection"
-msgstr "Príliš málo prekovov na spoji"
+msgstr "Príliš málo prekovov na pripojení"
 
 #: pcbnew/drc/drc_test_provider_matched_length.cpp:333
 msgid "Gathering length-constrained connections..."
@@ -48841,7 +48835,7 @@ msgstr "Zhromažďujú sa spojenia obmedzené na dĺžku..."
 
 #: pcbnew/drc/drc_test_provider_matched_length.cpp:438
 msgid "<unconstrained>"
-msgstr "<neobmedzený>"
+msgstr "<bez obmedzení>"
 
 #: pcbnew/drc/drc_test_provider_matched_length.cpp:448
 msgid "Checking length constraints..."
@@ -49101,7 +49095,7 @@ msgstr "(vrstva %s; %s min. počet ramien %d; aktuálne %d)"
 
 #: pcbnew/drc/drc_test_provider_zone_connections.cpp:325
 msgid "Checking thermal reliefs..."
-msgstr "Kontrolujú sa tepelné prepojenia..."
+msgstr "Kontrolujú sa tepelné reliéfy..."
 
 #: pcbnew/drc/rule_editor/dialog_drc_rule_editor.cpp:77
 msgid "Design Rule Editor"
@@ -49885,7 +49879,7 @@ msgstr ""
 
 #: pcbnew/exporters/step/step_pcb_model.cpp:2388
 msgid "Using non-simplified polygon."
-msgstr "Použiť nezjednodušený polygón."
+msgstr "Použiť nezjednodušený mnohouholník."
 
 #: pcbnew/exporters/step/step_pcb_model.cpp:2436
 #, c-format
@@ -50141,7 +50135,7 @@ msgstr "nie schematicky"
 
 #: pcbnew/footprint.cpp:2231
 msgid "exclude from pos files"
-msgstr "vylúčiť zo súborov pos"
+msgstr "vylúčiť z polohových súborov"
 
 #: pcbnew/footprint.cpp:2234
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:1542
@@ -50341,6 +50335,8 @@ msgid ""
 "Imported footprint '%s' has conflicting placed definitions; keeping the "
 "first."
 msgstr ""
+"Importované puzdro '%s' obsahuje konfliktné definície umiestnenia; ponecháva "
+"sa prvá z nich."
 
 #: pcbnew/footprint_import_reconciler.cpp:270
 msgid "Cannot reconcile imported footprints: no KiCad footprint writer."
@@ -50357,6 +50353,8 @@ msgstr "Chyba pri zápise vyrovnávacej pamäte importovaných puzdier '%s': %s"
 msgid ""
 "A library already exists at '%s'; leaving imported footprints unresolved."
 msgstr ""
+"Knižnica už existuje v '%s'; importované puzdrá (footprints) zostávajú "
+"nevyriešené."
 
 #: pcbnew/footprint_import_reconciler.cpp:346
 #, c-format
@@ -50367,11 +50365,12 @@ msgstr ""
 #: pcbnew/footprint_import_reconciler.cpp:369
 msgid "Cannot register imported footprint cache: no project library table."
 msgstr ""
+"Nie je možné zaregistrovať obsah importovanej vyrovnávacej pamäte puzdra: "
+"chýba tabuľka knižnice projektu."
 
 #: pcbnew/footprint_import_reconciler.cpp:393
-#, fuzzy
 msgid "Error saving project footprint library table."
-msgstr "Chyba načítania tabuľky z knižnice puzdier projektu"
+msgstr "Chyba ukladania projektovej tabuľky knižnice puzdier."
 
 #: pcbnew/footprint_info_impl.cpp:196
 msgid "Loading footprints..."
@@ -50462,9 +50461,9 @@ msgstr ""
 "Aktualizovať puzdra dosky pre vytvorenie prepojenia s exportovanými puzdrami"
 
 #: pcbnew/footprint_libraries_utils.cpp:842
-#, fuzzy, c-format
+#, c-format
 msgid "Footprint '%s' could not be saved to library '%s'."
-msgstr "Puzdro '%s' sa nenašlo v knižnici '%s'"
+msgstr "Puzdro '%s' nebolo možné uložiť do knižnice '%s'"
 
 #: pcbnew/footprint_libraries_utils.cpp:873
 #: pcbnew/footprint_viewer_frame.cpp:752
@@ -52055,7 +52054,7 @@ msgstr "Výrobný vlastnosť"
 
 #: pcbnew/pad.cpp:3834 pcbnew/zone.cpp:2242
 msgid "Thermal Relief Spoke Width"
-msgstr "Šírka lúča tepelného reliéfu"
+msgstr "Šírka ramena tepelného reliéfu"
 
 #: pcbnew/pad.cpp:3840
 msgid "Thermal Relief Spoke Angle"
@@ -52205,19 +52204,16 @@ msgid "Arrow Direction"
 msgstr "Smer šípky"
 
 #: pcbnew/pcb_dimension.cpp:1974
-#, fuzzy
 msgid "Arrow Length"
-msgstr "Dĺžka šípky:"
+msgstr "Dĺžka šípky"
 
 #: pcbnew/pcb_dimension.cpp:1980
-#, fuzzy
 msgid "Extension Line Offset"
-msgstr "Posunutie pomocnej kótovacej čiary:"
+msgstr "Posun pomocnej kótovacej čiary"
 
 #: pcbnew/pcb_dimension.cpp:1988
-#, fuzzy
 msgid "Text Position"
-msgstr "Pozícia textu:"
+msgstr "Pozícia textu"
 
 #: pcbnew/pcb_dimension.cpp:1999
 msgid "Keep Aligned with Dimension"
@@ -52492,7 +52488,7 @@ msgstr "Načítavanie údajov dosky..."
 msgid ""
 "Board outline has %d vertices outside the coordinate range; they were "
 "dropped."
-msgstr ""
+msgstr "Obrys dosky má %d vrcholov mimo rozsahu súradníc; tieto boli vynechané."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:1839
 #, c-format
@@ -52575,7 +52571,7 @@ msgstr "Načítavanie spojov..."
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:2957
 #, c-format
 msgid "Altium net %zu has no name; imported as '%s'."
-msgstr ""
+msgstr "Spoj Altium %zu nemá názov; importovaný ako '%s'."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:2978
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:3284
@@ -52588,6 +52584,8 @@ msgid ""
 "Polygon on layer '%s' has %d vertices outside the coordinate range; they "
 "were dropped."
 msgstr ""
+"Mnohouholník na vrstve '%s' má %d vrcholov mimo rozsahu súradníc; tieto boli "
+"odstránené."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:3028
 #, c-format
@@ -52604,6 +52602,8 @@ msgid ""
 "Altium rule '%s' applies to netclass '%s', which this board does not define. "
 "Its constraint is not imported."
 msgstr ""
+"Pravidlo Altium '%s' sa vzťahuje na triedu spojov (netclass) '%s', ktorú "
+"táto doska nedefinuje. Jeho obmedzenie sa preto nenačíta."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:3264
 msgid "Loading board regions..."
@@ -52621,7 +52621,7 @@ msgstr ""
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:3484
 #, c-format
 msgid "Ignored polygon shape of kind %d (not yet supported)."
-msgstr "Ignorovaný polygónový tvar druhu %d (zatiaľ nepodporovaný)."
+msgstr "Ignorovaný mnohouholníkový tvar druhu %d (zatiaľ nepodporovaný)."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:3558
 #, c-format
@@ -52834,7 +52834,7 @@ msgstr "Načítavanie štvoruholníkov..."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:6542
 msgid "Ignored a keep-out area with no restrictions."
-msgstr ""
+msgstr "Ignorovaná zakázaná oblasť, ktorá však nemala nijaké obmedzenia."
 
 #: pcbnew/pcb_io/altium/pcb_io_altium_circuit_maker.h:38
 msgid "Altium Circuit Maker PCB files"
@@ -53946,6 +53946,8 @@ msgid ""
 "One or more items were found on undefined layers (%s). Open the board in the "
 "PCB Editor to resolve."
 msgstr ""
+"Na nedefinovaných vrstvách (%s) sa našli jeden alebo viaceré položky. Na "
+"vyriešenie otvorte dosku v editore plošných spojov."
 
 #: pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr_parser.cpp:1594
 #, c-format
@@ -55534,14 +55536,14 @@ msgid "Error loading drawing sheet '%s': %s"
 msgstr "Pri načítavaní listu výkresu nastala chyba '%s': %s"
 
 #: pcbnew/python/scripting/pcbnew_scripting_helpers.cpp:338
-#, fuzzy, c-format
+#, c-format
 msgid "Cannot save board '%s': %s"
-msgstr "Nie je možné importovať symbol '%s': %s"
+msgstr "Nie je možné uložiť dosku '%s': %s"
 
 #: pcbnew/python/scripting/pcbnew_scripting_helpers.cpp:344
-#, fuzzy, c-format
+#, c-format
 msgid "Unexpected error saving board '%s': %s"
-msgstr "Pri načítavaní dosky '%s': %s nastala chyba"
+msgstr "Neočakávaná chyba pri ukladaní dosky '%s': %s"
 
 #: pcbnew/router/pns_diff_pair_placer.cpp:533
 msgid ""
@@ -56041,6 +56043,8 @@ msgid ""
 "%d session item(s) were skipped due to unresolved reference, layer, or "
 "padstack."
 msgstr ""
+"%d položka(-y) relácie bola(-i) vynechaná(-é) z dôvodu nevyriešeného odkazu, "
+"vrstvy alebo padstacku."
 
 #: pcbnew/toolbars_footprint_editor.cpp:125 pcbnew/toolbars_pcb_editor.cpp:284
 msgid "Dimension objects"
@@ -56139,9 +56143,9 @@ msgid "KiCad board netlist files"
 msgstr "Súbory netlistu dosky KiCad"
 
 #: pcbnew/tools/board_editor_control.cpp:729
-#, fuzzy, c-format
+#, c-format
 msgid "Failed to export netlist to '%s': %s"
-msgstr "Nepodarilo sa vykresliť do '%s'.\n"
+msgstr "Nepodarilo sa exportovať netlist do '%s': %s"
 
 #: pcbnew/tools/board_editor_control.cpp:763
 #: pcbnew/tools/footprint_editor_control.cpp:963
@@ -56522,7 +56526,7 @@ msgstr "Zistené obmedzenia medzery tepelného reliéfu: %s."
 
 #: pcbnew/tools/board_inspection_tool.cpp:1095
 msgid "Thermal-relief spoke width resolution for:"
-msgstr "Vyhodnotenie šírky ramena tepelného prepojenia pre:"
+msgstr "Vyhodnotenie šírky ramena tepelného ramena pre:"
 
 #: pcbnew/tools/board_inspection_tool.cpp:1104
 #, c-format
@@ -56967,6 +56971,8 @@ msgid ""
 "Groups containing footprints or other items that cannot be mirrored were "
 "skipped."
 msgstr ""
+"Skupiny obsahujúce puzdrá alebo iné položky, ktoré nie je možné zrkadliť, "
+"boli vynechané."
 
 #: pcbnew/tools/edit_tool.cpp:2723 pcbnew/tools/pcb_actions.cpp:686
 msgid "Change Side / Flip"
@@ -57196,7 +57202,7 @@ msgstr "Niektoré mnohouholníky nebolo možné zlúčiť."
 #: pcbnew/tools/item_modification_routine.cpp:575
 #: pcbnew/tools/pcb_actions.cpp:825
 msgid "Subtract Polygons"
-msgstr "Odpočítať polygóny"
+msgstr "Odpočítať mnohouholníky"
 
 #: pcbnew/tools/item_modification_routine.cpp:582
 msgid "Unable to subtract the selected polygons."
@@ -57289,6 +57295,10 @@ msgid ""
 "Repeat layout cannot copy a Rule Area onto itself. Give each placement Rule "
 "Area a distinct sheet, component class or group."
 msgstr ""
+"Táto cieľová oblasť pravidiel vyberá rovnaké komponenty ako referenčná "
+"oblasť. Opakované rozloženie nemôže kopírovať oblasť pravidiel na seba. "
+"Každej oblasti pravidiel umiestnenia priraďte samostatný list, triedu "
+"súčiastok alebo skupinu."
 
 #: pcbnew/tools/multichannel_tool.cpp:2140
 #, c-format
@@ -57381,11 +57391,11 @@ msgstr "Režim úpravy plôšky.  Stlačením %s opustíte tento režim."
 
 #: pcbnew/tools/pcb_actions.cpp:56
 msgid "Create Polygon from Selection..."
-msgstr "Vytvoriť Polygón z výberu..."
+msgstr "Vytvoriť mnohouholník z výberu..."
 
 #: pcbnew/tools/pcb_actions.cpp:57
 msgid "Creates a graphic polygon from the selection"
-msgstr "Vytvorí z výberu grafický polygón"
+msgstr "Vytvorí z výberu grafický mnohouholník"
 
 #: pcbnew/tools/pcb_actions.cpp:63
 msgid "Create Zone from Selection..."
@@ -59449,13 +59459,12 @@ msgid "could not load the design block's layout"
 msgstr "nebolo možné načítať rozloženie z návrhových blokov"
 
 #: pcbnew/tools/pcb_control.cpp:1641
-#, fuzzy
 msgid "design block contains no items to apply"
-msgstr "Návrhový blok nemá žiadnu schému na umiestnenie."
+msgstr "návrhový blok neobsahuje žiadne položky na použitie"
 
 #: pcbnew/tools/pcb_control.cpp:1691
 msgid "group is empty"
-msgstr ""
+msgstr "skupina je prázdna"
 
 #: pcbnew/tools/pcb_control.cpp:1743
 msgid "layout copy failed"
@@ -59514,6 +59523,8 @@ msgstr "Pri načítavaní dosky nastala chyba."
 #, c-format
 msgid "Board changed from %d to %d copper layers, stackup updated."
 msgstr ""
+"Doske bol zmenený počet medených vrstiev z %d na %d, skladba vrstiev bola "
+"aktualizovaná."
 
 #: pcbnew/tools/pcb_control.cpp:2309
 msgid "Append Board"
@@ -61110,7 +61121,7 @@ msgstr "Editor schém KiCad (samostatný)"
 
 #: resources/linux/launchers/org.kicad.eeschema.desktop.in:11
 msgid "Schematic Capture Tool"
-msgstr "Nástroj na zachytávanie schém"
+msgstr "Nástroj na tvorbu schémy"
 
 #: resources/linux/launchers/org.kicad.eeschema.desktop.in:12
 msgid "Standalone schematic editor for KiCad schematics"
@@ -61142,7 +61153,7 @@ msgstr "EDA Suite"
 
 #: resources/linux/launchers/org.kicad.kicad.desktop.in:13
 msgid "Suite of tools for schematic design and circuit board layout"
-msgstr "Sada nástrojov pre návrh schém a rozmiestnenie plošných spojov"
+msgstr "Sada nástrojov pre návrh schém a plošných spojov"
 
 #: resources/linux/launchers/org.kicad.pcbcalculator.desktop.in:9
 msgid "KiCad PCB Calculator"
@@ -61243,7 +61254,7 @@ msgstr "KiCad schematický symbol"
 
 #: resources/linux/mime/kicad-kicad.xml.in:69
 msgid "KiCad Drawing Sheet"
-msgstr "KiCad list výkresu"
+msgstr "List výkresu KiCad"
 
 #: scripting/python_manager.cpp:136
 msgid "Process could not be created"
