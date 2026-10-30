@@ -27,7 +27,7 @@ msgstr ""
 "Project-Id-Version: KiCad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-10-29 17:39+0000\n"
+"PO-Revision-Date: 2026-10-30 00:28+0000\n"
 "Last-Translator: Nikita Zimin <nzeemin@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Russian <https://hosted.weblate.org/projects/kicad/master-"
 "source/ru/>\n"
@@ -187,7 +187,7 @@ msgstr "Загрузка OpenGL слой %s"
 #: 3d-viewer/3d_rendering/raytracing/create_scene.cpp:929
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:3312
 msgid "Loading 3D models..."
-msgstr "Загрузка 3D моделей..."
+msgstr "Загрузка 3D-моделей..."
 
 #: 3d-viewer/3d_rendering/opengl/create_scene.cpp:1156
 #, c-format
@@ -229,32 +229,29 @@ msgid "Loading..."
 msgstr "Загрузка..."
 
 #: 3d-viewer/3d_rendering/raytracing/create_scene.cpp:443
-#, fuzzy
 msgid "Building hit-test scene..."
-msgstr "Построение заливки зон..."
+msgstr "Построение сцены проверки коллизий..."
 
 #: 3d-viewer/3d_rendering/raytracing/create_scene.cpp:445
 msgid "Load Raytracing: board"
 msgstr "Загрузка трассировки лучей: плата"
 
 #: 3d-viewer/3d_rendering/raytracing/create_scene.cpp:679
-#, fuzzy
 msgid "Building hit-test scene: layers..."
-msgstr "Построение заливки зон..."
+msgstr "Построение сцены проверки коллизий: слои..."
 
 #: 3d-viewer/3d_rendering/raytracing/create_scene.cpp:681
 msgid "Load Raytracing: layers"
 msgstr "Загрузка трассировки лучей: слои"
 
 #: 3d-viewer/3d_rendering/raytracing/create_scene.cpp:927
-#, fuzzy
 msgid "Building hit-test scene: 3D models..."
-msgstr "Загрузка 3D моделей..."
+msgstr "Построение сцены проверки коллизий: 3D-модели..."
 
 #: 3d-viewer/3d_rendering/raytracing/create_scene.cpp:1124
 #, c-format
 msgid "Hit-test scene ready in %.3f s"
-msgstr ""
+msgstr "Сцена проверки коллизий будет готова через %.3f s"
 
 #: 3d-viewer/3d_rendering/raytracing/create_scene.cpp:1128
 #, c-format
@@ -752,14 +749,12 @@ msgid "Show user ECO2 layer"
 msgstr "Показать пользовательский слой ECO2"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:79
-#, fuzzy
 msgid "Show front fabrication layer"
-msgstr "Конт. пл. в контурном режиме на Fab слоях"
+msgstr "Показать передний Fab слой"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:80
-#, fuzzy
 msgid "Show back fabrication layer"
-msgstr "Конт. пл. в контурном режиме на Fab слоях"
+msgstr "Показать задний Fab слой"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:81
 #, fuzzy
@@ -1798,7 +1793,7 @@ msgstr "Свет 8:"
 #: eeschema/tools/sch_align_tool.cpp:61
 #: pcbnew/dialogs/dialog_generated_table_properties.cpp:97
 msgid "Align"
-msgstr "Выровнить"
+msgstr "Выровнять"
 
 #: 3d-viewer/dialogs/panel_preview_3d_model.cpp:592
 #, fuzzy
@@ -1816,7 +1811,7 @@ msgstr ""
 #: 3d-viewer/dialogs/panel_preview_3d_model.cpp:730
 #, c-format
 msgid "Solution %d of %d, press Align to cycle."
-msgstr ""
+msgstr "Решение %d из %d; нажмите Выровнять для циклического переключения."
 
 #: 3d-viewer/dialogs/panel_preview_3d_model.cpp:1170
 msgid "3D Preview Options"
@@ -1971,9 +1966,9 @@ msgid "Plugin '%s': %s"
 msgstr "Плагин '%s': %s"
 
 #: common/api/api_plugin_manager.cpp:126
-#, fuzzy, c-format
+#, c-format
 msgid "Error loading plugin '%s'"
-msgstr "Ошибка при загрузке библиотеки '%s'"
+msgstr "Ошибка загрузки плагина '%s'"
 
 #: common/api/api_plugin_manager.cpp:149
 #, c-format
@@ -1981,9 +1976,8 @@ msgid "exited with code %d"
 msgstr "завершился с кодом %d"
 
 #: common/api/api_plugin_manager.cpp:454
-#, fuzzy
 msgid "action is not registered"
-msgstr "Требуется выбор слоя."
+msgstr "действие не зарегистрировано"
 
 #: common/api/api_plugin_manager.cpp:488
 msgid "missing plugin environment"
@@ -2046,17 +2040,17 @@ msgid "Error allocating parameters: %s"
 msgstr "Ошибка загрузки посад. места: %s"
 
 #: common/bitmap_tracing.cpp:200
-#, fuzzy, c-format
+#, c-format
 msgid "Error tracing bitmap: %s"
-msgstr "Ошибка чтения изображения %s."
+msgstr "Ошибка трассировки изображения: %s"
 
 #: common/bitmap_tracing.cpp:281
-#, fuzzy, c-format
+#, c-format
 msgid "%d region of the image could not be traced."
 msgid_plural "%d regions of the image could not be traced."
-msgstr[0] "Некоторые полигоны не удалось вычесть."
-msgstr[1] "Некоторые полигоны не удалось вычесть."
-msgstr[2] "Некоторые полигоны не удалось вычесть."
+msgstr[0] "%d область изображения не удалось оттрассировать."
+msgstr[1] "%d области изображения не удалось оттрассировать."
+msgstr[2] "%d областей изображения не удалось оттрассировать."
 
 #: common/column_formatter.cpp:27
 msgid "True"
@@ -2300,9 +2294,9 @@ msgid "%s is busy with an earlier request"
 msgstr "%s занят другим запросом"
 
 #: common/database/db_backend_support.cpp:46
-#, fuzzy, c-format
+#, c-format
 msgid "could not start a thread to read %s"
-msgstr "Не удалось сбросить до удаленной ветки: %s"
+msgstr "Не удалось запустить поток для чтения %s"
 
 #: common/database/db_backend_support.cpp:50
 #, c-format
@@ -2324,6 +2318,9 @@ msgid ""
 "database file %s uses write-ahead logging on a network drive, which SQLite "
 "cannot read safely; set journal_mode=DELETE on the database"
 msgstr ""
+"файл базы данных %s использует журналирование с упреждающей записью на "
+"сетевом диске, SQLite не может это безопасно прочитать; установите "
+"journal_mode=DELETE на этой базе данных"
 
 #: common/database/sqlite_backend.cpp:1003
 #, c-format
@@ -2488,9 +2485,8 @@ msgid "No design block libraries are configured."
 msgstr "Не загружены библиотеки символов."
 
 #: common/design_block_library_adapter.cpp:233
-#, fuzzy
 msgid "Configured design block libraries:"
-msgstr "Загрузка библиотек дизайн-блоков"
+msgstr "Настроенные библиотеки дизайн-блоков:"
 
 #: common/design_block_library_adapter.cpp:241
 #, c-format
@@ -3092,9 +3088,8 @@ msgstr "Порог чёрного / белого:"
 #: common/dialogs/dialog_import_gfx_base.cpp:239
 #: common/dialogs/panel_image_editor_base.cpp:51
 #: pcbnew/import_gfx/dialog_import_graphics_base.cpp:133
-#, fuzzy
 msgid "Invert Colors"
-msgstr "Цвета окружения"
+msgstr "Инвертировать цвета"
 
 #: common/dialogs/dialog_convert_image_to_outlines.cpp:56
 #: pcbnew/dialogs/dialog_barcode_properties_base.cpp:80
@@ -3225,12 +3220,10 @@ msgid "Revert Row"
 msgstr "Отбросить изменения"
 
 #: common/dialogs/dialog_fields_table.cpp:128
-#, fuzzy
 msgid "Revert the fields in this row"
-msgstr "Удалить файлы и их содержимое"
+msgstr "Вернуть поля в этой строке"
 
 #: common/dialogs/dialog_fields_table.cpp:129
-#, fuzzy
 msgid "Clear Cell"
 msgstr "Очистить ячейку"
 
@@ -3316,9 +3309,9 @@ msgid "The first %d fields are mandatory."
 msgstr "Первые %d полей - обязательны."
 
 #: common/dialogs/dialog_fields_table.cpp:1126
-#, fuzzy, c-format
+#, c-format
 msgid "The '%s' field cannot be removed."
-msgstr "Не удалось создать файл '%s'."
+msgstr "Поле '%s' не может быть удалено."
 
 #: common/dialogs/dialog_fields_table.cpp:1132
 #, c-format
@@ -3331,9 +3324,9 @@ msgid "The first %d fields are mandatory and names cannot be changed."
 msgstr "Первые %d полей являются обязательными, их имена нельзя изменить."
 
 #: common/dialogs/dialog_fields_table.cpp:1182
-#, fuzzy, c-format
+#, c-format
 msgid "The '%s' field cannot be renamed."
-msgstr "Не удалось создать файл '%s'."
+msgstr "Поле '%s' не может быть переименовано."
 
 #: common/dialogs/dialog_fields_table.cpp:1187
 msgid "Rename Field"
@@ -3638,6 +3631,9 @@ msgid ""
 "Can increase compatibility with older software that does not import UTF-8 "
 "correctly, such as Excel. Can worsen compatibility in some cases."
 msgstr ""
+"Может повысить совместимость со старым программным обеспечением, которое "
+"некорректно импортирует данные в кодировке UTF-8 (например, Excel). В "
+"некоторых случаях наоборот, может ухудшить совместимость."
 
 #: common/dialogs/dialog_fields_table_base.cpp:338
 msgid "Format presets:"
@@ -3759,9 +3755,8 @@ msgstr "Репозиторий недоступен."
 #: common/dialogs/dialog_git_mr_review.cpp:131
 #: common/dialogs/dialog_git_mr_review_base.h:59
 #: kicad/kicad_manager_frame.cpp:1210
-#, fuzzy
 msgid "Compare Branches"
-msgstr "Зазоры"
+msgstr "Сравнить ветки"
 
 #: common/dialogs/dialog_git_mr_review.cpp:108
 msgid "Select base and head refs to compare."
@@ -3817,14 +3812,12 @@ msgid "Head ref:"
 msgstr "Контур заголовка"
 
 #: common/dialogs/dialog_git_mr_review_base.cpp:42
-#, fuzzy
 msgid "Compare"
-msgstr "Орг."
+msgstr "Сравнение"
 
 #: common/dialogs/dialog_git_mr_review_base.cpp:48
-#, fuzzy
 msgid "Changed files (double-click to open):"
-msgstr "Команда (двойной щелчок - правка)"
+msgstr "Изменённые файлы (двойной щелчок для открытия):"
 
 #: common/dialogs/dialog_grid_settings.cpp:79
 msgid "Grid size X out of range."
@@ -4972,7 +4965,7 @@ msgstr "Доступно:"
 
 #: common/dialogs/eda_reorderable_list_dialog_base.cpp:39
 msgid "Enabled:"
-msgstr "Включить:"
+msgstr "Включено:"
 
 #: common/dialogs/eda_reorderable_list_dialog_base.cpp:51
 #: pcbnew/dialogs/dialog_imported_layers_base.cpp:59
@@ -5035,9 +5028,8 @@ msgid "Repository:"
 msgstr "Репозиторий"
 
 #: common/dialogs/git/dialog_git_advanced_base.cpp:33
-#, fuzzy
 msgid "Branch:"
-msgstr "Ветка"
+msgstr "Ветка:"
 
 #: common/dialogs/git/dialog_git_advanced_base.cpp:45
 #: common/dialogs/git/git_advanced_dialog.cpp:561
@@ -5058,7 +5050,7 @@ msgstr "Отправить (Push)"
 
 #: common/dialogs/git/dialog_git_advanced_base.h:51
 msgid "Advanced Git"
-msgstr ""
+msgstr "Расширенный Git"
 
 #: common/dialogs/git/dialog_git_credentials.cpp:38
 #, fuzzy
@@ -5125,20 +5117,21 @@ msgstr "Требуется аутентификация Git"
 #: common/dialogs/git/dialog_git_identity_base.cpp:19
 msgid "Commits record who made them. Enter the name and email to use."
 msgstr ""
+"В коммитах сохраняется информация об авторе. Укажите имя и адрес электронной "
+"почты."
 
 #: common/dialogs/git/dialog_git_identity_base.cpp:40
 #: common/dialogs/git/panel_git_repository_base.cpp:35
 msgid "Email:"
-msgstr ""
+msgstr "Email:"
 
 #: common/dialogs/git/dialog_git_identity_base.h:44
 msgid "Introduce Yourself"
 msgstr ""
 
 #: common/dialogs/git/dialog_git_new_tag.cpp:47
-#, fuzzy
 msgid "Enter a name for the tag."
-msgstr "Введите имя для нового шаблона:"
+msgstr "Введите имя для тэга."
 
 #: common/dialogs/git/dialog_git_new_tag_base.cpp:23
 #, fuzzy
@@ -5149,38 +5142,33 @@ msgstr "Имя области:"
 #: common/dialogs/git/panel_git_branches_base.cpp:62
 #: common/dialogs/git/panel_git_stashes_base.cpp:60
 #: common/dialogs/git/panel_git_tags_base.cpp:59
-#, fuzzy
 msgid "Message:"
-msgstr "Сообщения:"
+msgstr "Сообщение:"
 
 #: common/dialogs/git/dialog_git_new_tag_base.cpp:43
 msgid "A message makes an annotated tag. Leave it empty for a plain tag."
 msgstr ""
 
 #: common/dialogs/git/dialog_git_new_tag_base.h:44
-#, fuzzy
 msgid "Create Tag"
-msgstr "Создать плату"
+msgstr "Создать тэг"
 
 #: common/dialogs/git/dialog_git_remote.cpp:26
 #: common/dialogs/git/dialog_git_remote_base.h:43
-#, fuzzy
 msgid "Add Remote"
-msgstr "Добавить прямоугольник"
+msgstr "Добавить внешний репозиторий"
 
 #: common/dialogs/git/dialog_git_remote.cpp:26
-#, fuzzy
 msgid "Edit Remote"
-msgstr "Править шаблон"
+msgstr "Изменить внешний репозиторий"
 
 #: common/dialogs/git/dialog_git_remote.cpp:53
-#, fuzzy
 msgid "Enter a name for the remote."
-msgstr "Введите имя для нового шаблона:"
+msgstr "Введите имя для внешнего репозитория."
 
 #: common/dialogs/git/dialog_git_remote.cpp:60
 msgid "Enter the remote's URL."
-msgstr ""
+msgstr "Введите URL внешнего репозитория."
 
 #: common/dialogs/git/dialog_git_remote_base.cpp:34
 #: common/dialogs/git/panel_git_remotes_base.cpp:47
@@ -5325,23 +5313,20 @@ msgid "History"
 msgstr "История"
 
 #: common/dialogs/git/git_advanced_dialog.cpp:110
-#, fuzzy
 msgid "Branches"
-msgstr "Ветка"
+msgstr "Ветки"
 
 #: common/dialogs/git/git_advanced_dialog.cpp:113
-#, fuzzy
 msgid "Remotes"
-msgstr "Удалить"
+msgstr "Внешние репозитории"
 
 #: common/dialogs/git/git_advanced_dialog.cpp:116
-#, fuzzy
 msgid "Stashes"
-msgstr "Документация"
+msgstr "Сохранённые изменения"
 
 #: common/dialogs/git/git_advanced_dialog.cpp:119
 msgid "Tags"
-msgstr "Метки"
+msgstr "Тэги"
 
 #: common/dialogs/git/git_advanced_dialog.cpp:122
 #: kicad/pcm/dialogs/dialog_pcm_base.cpp:88
@@ -5351,13 +5336,13 @@ msgstr "Репозиторий"
 #: common/dialogs/git/git_advanced_dialog.cpp:460
 #: common/dialogs/git/git_status_entries.cpp:1015
 msgid "BASE (HEAD)"
-msgstr ""
+msgstr "BASE (HEAD)"
 
 #: common/dialogs/git/git_advanced_dialog.cpp:460
 #: common/dialogs/git/panel_git_history.cpp:698
-#, fuzzy, c-format
+#, c-format
 msgid "BASE (%s)"
-msgstr "%s (%s)"
+msgstr "BASE (%s)"
 
 #: common/dialogs/git/git_advanced_dialog.cpp:468
 #: common/dialogs/git/git_status_entries.cpp:1017
@@ -5373,23 +5358,24 @@ msgstr "Получение..."
 
 #: common/dialogs/git/git_advanced_dialog.cpp:564
 #: common/dialogs/git/git_commit_pane.cpp:1406
-#, fuzzy
 msgid "No remote is configured to get changes from."
-msgstr "Нет настроенных удаленных провайдеров."
+msgstr "Нет настроенного внешнего репозитория, чтобы получить изменения."
 
 #: common/dialogs/git/git_advanced_dialog.cpp:672
-#, fuzzy
 msgid "Could not start the fetch."
-msgstr "Не удалось прочитать удаленную ветвь."
+msgstr "Не удалось начать получение изменений."
 
 #: common/dialogs/git/git_commit_pane.cpp:118
 msgid ""
 "The branch or its last commit changed. Select the commit to amend again."
 msgstr ""
+"Изменилась ветка или её последний коммит. Выберите коммит, который нужно "
+"изменить ещё раз."
 
 #: common/dialogs/git/git_commit_pane.cpp:121
 msgid "Switch to a branch before amending its last commit."
 msgstr ""
+"Переключитесь на ветку, прежде чем вносить изменения в её последний коммит."
 
 #: common/dialogs/git/git_commit_pane.cpp:124
 msgid "Finish or abandon the current Git operation before amending a commit."
@@ -5400,15 +5386,15 @@ msgid "Only an unpushed commit can be amended."
 msgstr ""
 
 #: common/dialogs/git/git_commit_pane.cpp:144
-#, fuzzy, c-format
+#, c-format
 msgid "Could not start branch '%s'."
-msgstr "Не удалось добавить библиотеку '%s'."
+msgstr "Не удалось начать ветку '%s'."
 
 #: common/dialogs/git/git_commit_pane.cpp:154
 #: common/dialogs/git/panel_git_branches.cpp:316
-#, fuzzy, c-format
+#, c-format
 msgid "Could not create branch '%s'."
-msgstr "Не удалось создать каталог '%s'."
+msgstr "Не удалось создать ветку '%s'."
 
 #: common/dialogs/git/git_commit_pane.cpp:164
 #, c-format
@@ -5430,9 +5416,8 @@ msgstr "Расширенное описание (необязательно)"
 
 #: common/dialogs/git/git_commit_pane.cpp:262
 #: common/dialogs/git/git_commit_pane.cpp:868
-#, fuzzy
 msgid "Commit and Push"
-msgstr "Закоммитить изменения"
+msgstr "Закоммитить и отправить изменения"
 
 #: common/dialogs/git/git_commit_pane.cpp:281
 msgid "Show what changed in the selected file. Pick a file in the list first."
@@ -5490,7 +5475,7 @@ msgstr ""
 
 #: common/dialogs/git/git_commit_pane.cpp:609
 msgid "Committed changes are waiting to be pushed."
-msgstr ""
+msgstr "Закоммиченные изменения ожидают отправки."
 
 #: common/dialogs/git/git_commit_pane.cpp:611
 #: common/dialogs/git/git_commit_pane_base.cpp:93
@@ -5510,14 +5495,12 @@ msgid "Reading author..."
 msgstr "Получение автора..."
 
 #: common/dialogs/git/git_commit_pane.cpp:804 common/git/libgit_backend.cpp:472
-#, fuzzy
 msgid "merge"
-msgstr "Объединить"
+msgstr "слияние"
 
 #: common/dialogs/git/git_commit_pane.cpp:805 common/git/libgit_backend.cpp:478
-#, fuzzy
 msgid "rebase"
-msgstr "Перебазировать"
+msgstr "перебазировать"
 
 #: common/dialogs/git/git_commit_pane.cpp:806 common/git/libgit_backend.cpp:476
 msgid "cherry-pick"
@@ -5533,23 +5516,20 @@ msgid "git operation"
 msgstr "операция git"
 
 #: common/dialogs/git/git_commit_pane.cpp:817
-#, fuzzy
 msgid "Abandon Merge"
-msgstr "Отменить"
+msgstr "Отменить слияние"
 
 #: common/dialogs/git/git_commit_pane.cpp:818
-#, fuzzy
 msgid "Abandon Rebase"
-msgstr "Отменить"
+msgstr "Отменить перебазирование"
 
 #: common/dialogs/git/git_commit_pane.cpp:819
 msgid "Abandon Cherry-pick"
 msgstr ""
 
 #: common/dialogs/git/git_commit_pane.cpp:820
-#, fuzzy
 msgid "Abandon Revert"
-msgstr "Отменить"
+msgstr "Отменить возврат"
 
 #: common/dialogs/git/git_commit_pane.cpp:821
 msgid "Abandon Operation"
@@ -5563,7 +5543,7 @@ msgstr "Получить изменения"
 
 #: common/dialogs/git/git_commit_pane.cpp:853
 msgid "The tracked branch has commits this project does not have."
-msgstr ""
+msgstr "В отслеживаемой ветке есть коммиты, которых нет в этом проекте."
 
 #: common/dialogs/git/git_commit_pane.cpp:867
 #: common/dialogs/git/git_commit_pane_base.cpp:118
@@ -5636,18 +5616,12 @@ msgid "Changes to Commit (%d of %d)"
 msgstr "Изменения, которые нужно закоммитить (%d of %d)"
 
 #: common/dialogs/git/git_commit_pane.cpp:1126
-#, fuzzy, c-format
+#, c-format
 msgid "%d file will be committed"
 msgid_plural "%d files will be committed"
-msgstr[0] ""
-"\n"
-"будет обозначено %s посад. мест."
-msgstr[1] ""
-"\n"
-"будет обозначено %s посад. мест."
-msgstr[2] ""
-"\n"
-"будет обозначено %s посад. мест."
+msgstr[0] "%d файл будет в коммите"
+msgstr[1] "%d файла будет в коммите"
+msgstr[2] "%d файлов будет в коммите"
 
 #: common/dialogs/git/git_commit_pane.cpp:1127
 #, c-format
@@ -5729,9 +5703,9 @@ msgid "Move to Trash"
 msgstr "Поместить в корзину"
 
 #: common/dialogs/git/git_commit_pane.cpp:1272
-#, fuzzy, c-format
+#, c-format
 msgid "Could not discard the changes to '%s'."
-msgstr "Не удалось создать каталог '%s'."
+msgstr "Не удалось отменить изменения в '%s'."
 
 #: common/dialogs/git/git_commit_pane.cpp:1293
 #, c-format
@@ -5759,9 +5733,8 @@ msgstr ""
 
 #: common/dialogs/git/git_commit_pane.cpp:1425
 #: common/dialogs/git/panel_git_branches.cpp:460
-#, fuzzy
 msgid "No remote is configured to push to."
-msgstr "Нет настроенных удаленных провайдеров."
+msgstr "Нет настроенного внешнего репозитория, чтобы отправить изменения."
 
 #: common/dialogs/git/git_commit_pane.cpp:1431
 #, fuzzy
@@ -5770,9 +5743,8 @@ msgstr "Выбранная группа не содержит посад. мес
 
 #: common/dialogs/git/git_commit_pane.cpp:1464
 #: common/dialogs/git/git_commit_pane.cpp:2165
-#, fuzzy
 msgid "Checking working files..."
-msgstr "Проверка заливки зон..."
+msgstr "Проверяем рабочие файлы..."
 
 #: common/dialogs/git/git_commit_pane.cpp:1483
 #, fuzzy
@@ -5827,6 +5799,8 @@ msgid ""
 "The branch changed while preparing the commit. Review the changes and commit "
 "again."
 msgstr ""
+"Ветка изменилась пока готовился коммит. Просмотрите изменения и сделайте "
+"коммит снова."
 
 #: common/dialogs/git/git_commit_pane.cpp:1790
 msgid "Nothing was saved, so there is nothing to commit."
@@ -5848,13 +5822,14 @@ msgid "Committed."
 msgstr "Закоммичено."
 
 #: common/dialogs/git/git_commit_pane.cpp:2012
-#, fuzzy
 msgid "Committed. No remote is configured to push to."
-msgstr "Нет настроенных удаленных провайдеров."
+msgstr ""
+"Сделан коммит. Нет настроенного внешнего репозитория, чтобы отправить "
+"изменения."
 
 #: common/dialogs/git/git_commit_pane.cpp:2019
 msgid "Checking remote..."
-msgstr "Проверка удалённого репозитория..."
+msgstr "Проверка внешнего репозитория..."
 
 #: common/dialogs/git/git_commit_pane.cpp:2026
 #: common/dialogs/git/panel_git_branches.cpp:495
@@ -5868,7 +5843,7 @@ msgstr "Не удалось сохранить %s."
 
 #: common/dialogs/git/git_commit_pane.cpp:2099
 msgid "Pushed to remote."
-msgstr "Отправлено в удалённый репозиторий."
+msgstr "Отправлено во внешний репозиторий."
 
 #: common/dialogs/git/git_commit_pane.cpp:2157
 msgid ""
@@ -5935,18 +5910,16 @@ msgid "Leave it out"
 msgstr "Покинуть группу"
 
 #: common/dialogs/git/git_commit_pane.cpp:2328
-#, fuzzy
 msgid "Use the remote version"
-msgstr "Сбросить до версии из удалённого репозитория."
+msgstr "Использовать версию из внешнего репозитория"
 
 #: common/dialogs/git/git_commit_pane.cpp:2329
 msgid "Delete it, as on the remote"
-msgstr "Удалить это, также и в удалённом репозитории"
+msgstr "Удалить это, также и во внешнем репозитории"
 
 #: common/dialogs/git/git_commit_pane.cpp:2330
-#, fuzzy
 msgid "Leave it out, as on the remote"
-msgstr "Изменения перебазированы на удалённый репозиторий."
+msgstr "Оставить так же как во внешнем репозитории."
 
 #: common/dialogs/git/git_commit_pane.cpp:2336
 #, c-format
@@ -6030,7 +6003,7 @@ msgstr "Изменения объединены."
 #: common/dialogs/git/git_commit_pane.cpp:2520
 #, c-format
 msgid "Changes merged. The versions you replaced are in '%s'."
-msgstr ""
+msgstr "Изменения объединены. Заменённые вами версии находятся в '%s'."
 
 #: common/dialogs/git/git_commit_pane.cpp:2575
 msgid "Getting changes..."
@@ -6060,9 +6033,8 @@ msgid ""
 msgstr ""
 
 #: common/dialogs/git/git_commit_pane.cpp:2737
-#, fuzzy
 msgid "Could not get changes."
-msgstr "Не удалось сохранить %s."
+msgstr "Не удалось получить изменения."
 
 #: common/dialogs/git/git_commit_pane_base.cpp:22
 msgid "Commit to:"
@@ -6086,9 +6058,8 @@ msgid "Sign off (add Signed-off-by)"
 msgstr ""
 
 #: common/dialogs/git/git_commit_pane_base.cpp:66
-#, fuzzy
 msgid "Create a new branch"
-msgstr "Создать новый пустой проект"
+msgstr "Создать новую ветку"
 
 #: common/dialogs/git/git_commit_pane_base.cpp:80
 #, fuzzy
@@ -6096,9 +6067,8 @@ msgid "Changes to Commit"
 msgstr "Последний коммит"
 
 #: common/dialogs/git/git_commit_pane_base.cpp:87
-#, fuzzy
 msgid "Show Diff"
-msgstr "Показать подробности"
+msgstr "Показать различия"
 
 #: common/dialogs/git/git_commit_pane_base.cpp:104 common/grid_tricks.cpp:393
 #: common/tool/actions.cpp:320 common/widgets/html_window.cpp:102
@@ -6114,12 +6084,16 @@ msgstr "Копировать"
 #: common/dialogs/git/git_credentials_prompt.cpp:117
 msgid "The remote changed while this window was open. Try the operation again."
 msgstr ""
+"Внешний репозиторий изменился, пока это окно было открыто. Попробуйте "
+"выполнить операцию ещё раз."
 
 #: common/dialogs/git/git_credentials_prompt.cpp:125
 msgid ""
 "The credentials could not be saved to the system keychain, so they are kept "
 "for this session only."
 msgstr ""
+"Не удалось сохранить учётные данные в системной связке ключей, поэтому они "
+"хранятся только на время текущего сеанса."
 
 #: common/dialogs/git/git_credentials_prompt.cpp:163
 #, c-format
@@ -6140,9 +6114,8 @@ msgid "Verify Server"
 msgstr "Проверить сервер"
 
 #: common/dialogs/git/git_credentials_prompt.cpp:175
-#, fuzzy
 msgid "&Connect"
-msgstr "Разъём"
+msgstr "&Подключить"
 
 #: common/dialogs/git/git_credentials_prompt.cpp:183
 #, c-format
@@ -6152,9 +6125,8 @@ msgid ""
 msgstr ""
 
 #: common/dialogs/git/git_credentials_prompt.cpp:285
-#, fuzzy
 msgid "Set Author"
-msgstr "Автор"
+msgstr "Указать автора"
 
 #: common/dialogs/git/git_credentials_prompt.cpp:313
 #, fuzzy
@@ -6162,16 +6134,14 @@ msgid "Could not save the name and email to the repository."
 msgstr "Не удалось получить последний коммит репозитория."
 
 #: common/dialogs/git/git_file_diff_area.cpp:163
-#, fuzzy
 msgid "Loading comparison..."
-msgstr "Загрузка компонентов..."
+msgstr "Загрузка сравнения..."
 
 #: common/dialogs/git/git_file_diff_area.cpp:166
 #: common/dialogs/git/git_file_diff_area.cpp:274
 #: common/dialogs/git/git_status_entries.cpp:949
-#, fuzzy
 msgid "Could not compare this file."
-msgstr "Не удалось открыть файл архива."
+msgstr "Невозможно сравнить этот файл."
 
 #: common/dialogs/git/git_file_diff_area.cpp:176
 #: common/dialogs/git/git_status_entries.cpp:959
@@ -6181,7 +6151,7 @@ msgstr "Невозможно создать временный каталог в
 
 #: common/dialogs/git/git_file_diff_area.cpp:190
 msgid "This is not a plain text file, so there is no comparison to show."
-msgstr ""
+msgstr "Это не текстовый файл, поэтому невозможно показать различия."
 
 #: common/dialogs/git/git_file_diff_area.cpp:239
 msgid "Double click the file to open its comparison."
@@ -6244,7 +6214,7 @@ msgid "Footprint Editor"
 msgstr "Редактор посад. мест"
 
 #: common/dialogs/git/git_status_entries.cpp:710
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "The following editors have unsaved changes:%s\n"
 "\n"
@@ -6252,7 +6222,7 @@ msgid ""
 msgstr ""
 "Следующие редакторы имеют несохраненные изменения: %s\n"
 "\n"
-"Сохранить их перед исправлением?"
+"Сохраните или отмените эти изменения перед тем как отложить их."
 
 #: common/dialogs/git/git_status_entries.cpp:712
 #, fuzzy, c-format
@@ -6319,12 +6289,11 @@ msgstr ""
 
 #: common/dialogs/git/git_status_entries.cpp:813
 msgid "Unsaved Changes"
-msgstr "Несохраненные изменения"
+msgstr "Несохранённые изменения"
 
 #: common/dialogs/git/git_status_entries.cpp:816
-#, fuzzy
 msgid "&Save and Continue"
-msgstr "Сохранить и закоммитить"
+msgstr "Сохранить и продолжить"
 
 #: common/dialogs/git/git_status_entries.cpp:818
 #, fuzzy
@@ -6359,9 +6328,8 @@ msgid "WORKING (%s)"
 msgstr ""
 
 #: common/dialogs/git/git_status_entries.cpp:1027
-#, fuzzy
 msgid "Could not open the diff."
-msgstr "Не удалось открыть файл библиотеки."
+msgstr "Не удалось открыть различия."
 
 #: common/dialogs/git/git_status_entries.cpp:1062
 #, fuzzy, c-format
@@ -6376,6 +6344,7 @@ msgstr "В этом проекте нечего восстанавливать."
 #: common/dialogs/git/git_status_entries.cpp:1135
 msgid "This commit changed more than one file. Select one to compare:"
 msgstr ""
+"В этом коммите изменено более одного файла. Выберите файл для сравнения:"
 
 #: common/dialogs/git/git_status_entries.cpp:1137
 #, fuzzy
@@ -6384,7 +6353,7 @@ msgstr "Выберите файл для внедрения"
 
 #: common/dialogs/git/git_status_entries.cpp:1200
 msgid "Could not read this commit's file contents."
-msgstr "Не удалось прочитать содежимое файла в этом коммите."
+msgstr "Не удалось прочитать содержимое файла в этом коммите."
 
 #: common/dialogs/git/git_status_entries.cpp:1218
 #, c-format
@@ -6431,12 +6400,14 @@ msgstr[2] "%d дней назад"
 
 #: common/dialogs/git/git_ui_utils.cpp:175
 msgid "Enter your name. It is recorded as the author of your commits."
-msgstr ""
+msgstr "Введите своё имя. Оно будет записано в качестве автора ваших коммитов."
 
 #: common/dialogs/git/git_ui_utils.cpp:181
 msgid ""
 "Enter a valid email address. It is recorded as the author of your commits."
 msgstr ""
+"Введите корректный адрес электронной почты. Он будет записан как автор ваших "
+"коммитов."
 
 #: common/dialogs/git/panel_git_branches.cpp:44
 msgid "Search branches"
@@ -6467,7 +6438,7 @@ msgstr "текущий"
 #: common/dialogs/git/panel_git_branches.cpp:172
 #: common/dialogs/git/panel_git_branches.cpp:332
 msgid "remote"
-msgstr "удалённый"
+msgstr "внешний репозиторий"
 
 #: common/dialogs/git/panel_git_branches.cpp:184
 #, c-format
@@ -6585,9 +6556,8 @@ msgid "Delete Branch"
 msgstr "Удалить ветку"
 
 #: common/dialogs/git/panel_git_branches.cpp:393
-#, fuzzy
 msgid "&Delete"
-msgstr "Удалить"
+msgstr "&Удалить"
 
 #: common/dialogs/git/panel_git_branches.cpp:403
 #, c-format
@@ -6806,14 +6776,14 @@ msgstr "URL"
 #, c-format
 msgid "%d remote"
 msgid_plural "%d remotes"
-msgstr[0] "%d удалённый репозиторий"
-msgstr[1] "%d удалённых репозитория"
-msgstr[2] "%d удалённых репозиториев"
+msgstr[0] "%d внешний репозиторий"
+msgstr[1] "%d внешних репозитория"
+msgstr[2] "%d внешних репозиториев"
 
 #: common/dialogs/git/panel_git_remotes.cpp:168
 #, c-format
 msgid "Remote: %s"
-msgstr "Удалённый репозиторий: %s"
+msgstr "Внешний репозиторий: %s"
 
 #: common/dialogs/git/panel_git_remotes.cpp:174
 #, fuzzy, c-format
@@ -6826,14 +6796,14 @@ msgid "Not fetched yet."
 msgstr "Не покрыто маской"
 
 #: common/dialogs/git/panel_git_remotes.cpp:225
-#, fuzzy, c-format
+#, c-format
 msgid "Could not add remote '%s'."
-msgstr "Не удалось найти внешний репозиторий '%s'"
+msgstr "Не удалось добавить внешний репозиторий '%s'."
 
 #: common/dialogs/git/panel_git_remotes.cpp:257
-#, fuzzy, c-format
+#, c-format
 msgid "Could not update remote '%s'."
-msgstr "Не удалось найти внешний репозиторий '%s'"
+msgstr "Не удалось изменить внешний репозиторий '%s'."
 
 #: common/dialogs/git/panel_git_remotes.cpp:271
 #, fuzzy, c-format
@@ -6851,9 +6821,8 @@ msgid "Edit URL..."
 msgstr "Править..."
 
 #: common/dialogs/git/panel_git_remotes_base.cpp:67
-#, fuzzy
 msgid "Remove Remote"
-msgstr "Удалить элементы"
+msgstr "Удалить внешний репозиторий"
 
 #: common/dialogs/git/panel_git_remotes_base.cpp:83
 #, fuzzy
@@ -7050,27 +7019,25 @@ msgid "Drop Stash"
 msgstr ""
 
 #: common/dialogs/git/panel_git_stashes_base.cpp:102
-#, fuzzy
 msgid "Stash Changes..."
-msgstr "Сохранить изменения?"
+msgstr "Отложить изменения..."
 
 #: common/dialogs/git/panel_git_tags.cpp:38
-#, fuzzy
 msgid "Tag"
-msgstr "Tab"
+msgstr "Тэг"
 
 #: common/dialogs/git/panel_git_tags.cpp:121
 #, c-format
 msgid "%d tag"
 msgid_plural "%d tags"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "%d тэг"
+msgstr[1] "%d тэга"
+msgstr[2] "%d тэгов"
 
 #: common/dialogs/git/panel_git_tags.cpp:171
-#, fuzzy, c-format
+#, c-format
 msgid "Tag: %s"
-msgstr "Ориентир"
+msgstr "Тэг: %s"
 
 #: common/dialogs/git/panel_git_tags.cpp:174
 #, c-format
@@ -7078,9 +7045,9 @@ msgid "Date: %s"
 msgstr "Дата: %s"
 
 #: common/dialogs/git/panel_git_tags.cpp:209
-#, fuzzy, c-format
+#, c-format
 msgid "Could not create tag '%s'."
-msgstr "Не удалось прочитать файл %s"
+msgstr "Не удалось создать тэг '%s'."
 
 #: common/dialogs/git/panel_git_tags.cpp:226
 #, c-format
@@ -7091,34 +7058,31 @@ msgid ""
 msgstr ""
 
 #: common/dialogs/git/panel_git_tags.cpp:243
-#, fuzzy, c-format
+#, c-format
 msgid "Could not check out tag '%s'."
-msgstr "Не удалось подключиться к '%s' "
+msgstr "Не удалось переключиться на тэг '%s'."
 
 #: common/dialogs/git/panel_git_tags.cpp:259
-#, fuzzy, c-format
+#, c-format
 msgid "Delete tag '%s'?"
-msgstr "Удалить все цепи в группе '%s'?"
+msgstr "Удалить тэг '%s'?"
 
 #: common/dialogs/git/panel_git_tags.cpp:267
-#, fuzzy, c-format
+#, c-format
 msgid "Could not delete tag '%s'."
-msgstr "Не удалось прочитать файл %s"
+msgstr "Не удалось удалить тэг '%s'."
 
 #: common/dialogs/git/panel_git_tags_base.cpp:74
-#, fuzzy
 msgid "Check Out"
-msgstr "Проверить синтаксис"
+msgstr "Переключиться на тэг"
 
 #: common/dialogs/git/panel_git_tags_base.cpp:77
-#, fuzzy
 msgid "Delete Tag"
-msgstr "Удалить"
+msgstr "Удалить тэг"
 
 #: common/dialogs/git/panel_git_tags_base.cpp:93
-#, fuzzy
 msgid "Create Tag..."
-msgstr "Создать массив..."
+msgstr "Создать тэг..."
 
 #: common/dialogs/panel_color_settings.cpp:52
 msgid "Reveal Themes in Finder"
@@ -7126,7 +7090,7 @@ msgstr "Показать темы в Finder"
 
 #: common/dialogs/panel_color_settings.cpp:140
 msgid "New theme name:"
-msgstr "Новое имя темы:"
+msgstr "Имя новой темы:"
 
 #: common/dialogs/panel_color_settings.cpp:141
 msgid "Add Color Theme"
@@ -7139,7 +7103,7 @@ msgstr "Тема уже существует!"
 #: common/dialogs/panel_color_settings.cpp:219
 #: common/dialogs/panel_color_settings.cpp:238
 msgid "New Theme..."
-msgstr "Создать тему..."
+msgstr "Новая тема..."
 
 #: common/dialogs/panel_color_settings.cpp:303
 msgid "Copy color"
@@ -7191,18 +7155,16 @@ msgid "Accelerated Graphics"
 msgstr "Ускоренная графика"
 
 #: common/dialogs/panel_common_settings.cpp:58
-#, fuzzy
 msgid "RHI Metal (Experimental)"
-msgstr "Gerber (экспериментально)"
+msgstr "RHI Metal (экспериментально)"
 
 #: common/dialogs/panel_common_settings.cpp:60
 msgid "Fallback Graphics"
 msgstr "Резервная графика"
 
 #: common/dialogs/panel_common_settings.cpp:61
-#, fuzzy
 msgid "RHI Vulkan (Experimental)"
-msgstr "Gerber (экспериментально)"
+msgstr "RHI Vulkan (экспериментально)"
 
 #: common/dialogs/panel_common_settings.cpp:114
 msgid ""
@@ -7545,7 +7507,7 @@ msgstr "Инкрементальный"
 
 #: common/dialogs/panel_common_settings_base.cpp:435
 msgid "Zip archive"
-msgstr "Zip-архивы"
+msgstr "Zip-архив"
 
 #: common/dialogs/panel_common_settings_base.cpp:439
 msgid ""
@@ -7553,9 +7515,9 @@ msgid ""
 "changes.\n"
 "Zip: create timestamped zip archives on save; autosave uses recovery files."
 msgstr ""
-"Инкрементальный: ведение скрытого репозитория Git с расширением .history, в "
-"который непрерывно вносятся изменения.\n"
-"Zip: создание архивов ZIP с временными метками при сохранении; "
+"Инкрементальный: ведение в .history скрытого репозитория Git, в который "
+"непрерывно вносятся изменения.\n"
+"Zip: создание zip-архивов с временными метками при сохранении; "
 "автосохранение использует файлы восстановления."
 
 #: common/dialogs/panel_common_settings_base.cpp:447
@@ -8512,20 +8474,20 @@ msgid "Touchpad navigation:"
 msgstr "Навигация тачпадом:"
 
 #: common/dialogs/panel_mouse_settings_base.cpp:197
-#, fuzzy
 msgid "Native gestures (recommended)"
-msgstr "Отключить макросы апертуры (не рекомендуется)"
+msgstr "Нативные жесты (рекомендуется)"
 
 #: common/dialogs/panel_mouse_settings_base.cpp:197
-#, fuzzy
 msgid "Configurable scroll gestures"
-msgstr "Настроить классы цепей"
+msgstr "Настраиваемые жесты прокрутки"
 
 #: common/dialogs/panel_mouse_settings_base.cpp:201
 msgid ""
 "Native gestures use two-finger movement to pan and pinch to zoom. Mouse "
 "wheel mappings remain active in both modes."
 msgstr ""
+"Нативные жесты используют движение двух пальцев для панорамирования и "
+"масштабирования. Назначения колесика мыши остаются активными в обоих режимах."
 
 #: common/dialogs/panel_mouse_settings_base.cpp:217
 msgid "Vertical touchpad or scroll wheel movement:"
@@ -8574,9 +8536,8 @@ msgid "Reset to Mouse Defaults"
 msgstr "По умолчанию для мыши"
 
 #: common/dialogs/panel_mouse_settings_base.cpp:349
-#, fuzzy
 msgid "Reset to Configurable Touchpad Defaults"
-msgstr "По умолчанию для сенс.панели"
+msgstr "Сброс к настройкам по умолчанию для настраиваемого тачпада"
 
 #: common/dialogs/panel_packages_and_updates_base.cpp:17
 #: common/eda_base_frame.cpp:1694
@@ -8918,7 +8879,7 @@ msgstr "Профили подстройки"
 
 #: common/dialogs/panel_setup_netclasses_base.cpp:61
 msgid "PCB Color"
-msgstr "Цвет на плате"
+msgstr "Цвет платы"
 
 #: common/dialogs/panel_setup_netclasses_base.cpp:62
 msgid "Wire Thickness"
@@ -8994,9 +8955,8 @@ msgid "Always"
 msgstr "Всегда"
 
 #: common/dialogs/panel_snapping_base.cpp:17
-#, fuzzy
 msgid "Grid Snapping"
-msgstr "Параметры сетки"
+msgstr "Привязка к сетке"
 
 #: common/dialogs/panel_snapping_base.cpp:29
 msgid "Snap to grid:"
@@ -9007,9 +8967,8 @@ msgid "When grid shown"
 msgstr "При отображении сетки"
 
 #: common/dialogs/panel_snapping_base.cpp:37
-#, fuzzy
 msgid "Snap the cursor to the active grid"
-msgstr "Привязка к объектам только на активном слое"
+msgstr "Привязка курсора к активной сетке"
 
 #: common/dialogs/panel_snapping_base.cpp:47 pcbnew/tools/pcb_control.cpp:2449
 msgid "Object Snapping"
@@ -9017,7 +8976,7 @@ msgstr "Привязка объектов"
 
 #: common/dialogs/panel_snapping_base.cpp:61
 msgid "Snap to pads:"
-msgstr "Конт. пл.:"
+msgstr "Привязка к конт. пл.:"
 
 #: common/dialogs/panel_snapping_base.cpp:68
 msgid "Capture cursor when the mouse enters a pad area"
@@ -9025,7 +8984,7 @@ msgstr "Захватывать курсор при его размещении �
 
 #: common/dialogs/panel_snapping_base.cpp:72
 msgid "Snap to tracks and vias:"
-msgstr "Дорожки и перех. отв.:"
+msgstr "Привязка к дорожкам и перех. отв.:"
 
 #: common/dialogs/panel_snapping_base.cpp:79
 msgid "Capture cursor when the mouse approaches a track"
@@ -9062,15 +9021,15 @@ msgstr "Геометрия объекта"
 #: common/dialogs/panel_snapping_base.cpp:118
 msgid "Snap to endpoints, midpoints, centres and edges of existing objects"
 msgstr ""
+"Привязка к конечным и средним точкам, центрам и рёбрам существующих объектов"
 
 #: common/dialogs/panel_snapping_base.cpp:122
-#, fuzzy
 msgid "Construction extensions"
-msgstr "Построение кэшей"
+msgstr "Построение расширений"
 
 #: common/dialogs/panel_snapping_base.cpp:123
 msgid "Snap to virtual extensions of lines and arcs"
-msgstr ""
+msgstr "Привязка к виртуальным продолжениям линий и дуг"
 
 #: common/dialogs/panel_snapping_base.cpp:127
 msgid "Tangent and normal contacts"
@@ -9241,9 +9200,8 @@ msgid "Enable anonymous data collection"
 msgstr "Включить анонимный сбор данных"
 
 #: common/dialogs/panel_startwizard_privacy_base.cpp:49
-#, fuzzy
 msgid "API"
-msgstr "П-образный"
+msgstr "API"
 
 #: common/dialogs/panel_startwizard_privacy_base.cpp:51
 msgid ""
@@ -9436,9 +9394,8 @@ msgid "Delete"
 msgstr "Удалить"
 
 #: common/diff_merge/auto_resolution.cpp:264
-#, fuzzy
 msgid "Keep (default)"
-msgstr "Сбросить по умолчанию"
+msgstr "Оставить (по умолчанию)"
 
 #: common/diff_merge/auto_resolution.cpp:268
 #, c-format
@@ -9449,9 +9406,8 @@ msgstr[1] ""
 msgstr[2] ""
 
 #: common/diff_merge/diff_job_output.cpp:88
-#, fuzzy
 msgid "Failed to render diff image\n"
-msgstr "Не удалось прочитать данные изображения."
+msgstr "Не удалось создать изображение различий\n"
 
 #: common/diff_merge/diff_tree_grouping.cpp:40
 msgid "Collision"
@@ -9547,7 +9503,7 @@ msgstr "Не удалось открыть файл."
 
 #: common/drawing_sheet/drawing_sheet_parser.cpp:1036
 msgid "Drawing sheet was not fully read."
-msgstr "Форматная рамка '%s' была прочитана не полностью."
+msgstr "Форматная рамка была прочитана не полностью."
 
 #: common/drawing_sheet/drawing_sheet_parser.cpp:1063
 msgid "Ran out of memory."
@@ -11236,7 +11192,7 @@ msgstr "Upstream-ветка не задана."
 
 #: common/git/kicad_git_errors.cpp:81
 msgid "Failed to establish connection with remote repository."
-msgstr "Не удалось установить соединение с удаленным репозиторием."
+msgstr "Не удалось установить соединение с внешним репозиторием."
 
 #: common/git/kicad_git_errors.cpp:84
 msgid "Tag not found."
@@ -11324,6 +11280,7 @@ msgstr ""
 msgid ""
 "%s did not answer. Check your network or VPN connection, then try again."
 msgstr ""
+"%s не ответил. Проверьте подключение к сети или VPN, затем повторите попытку."
 
 #: common/git/kigit_failure.cpp:308
 #, c-format
@@ -11405,9 +11362,8 @@ msgid "Could not connect to %s. The details below may help your administrator."
 msgstr ""
 
 #: common/git/kigit_failure.cpp:407
-#, fuzzy
 msgid "SSH agent"
-msgstr "SSH-ключ"
+msgstr "SSH-агент"
 
 #: common/git/kigit_failure.cpp:413
 #, fuzzy, c-format
@@ -11470,9 +11426,8 @@ msgstr ""
 
 #: common/git/libgit_backend.cpp:121 common/git/libgit_backend.cpp:689
 #: common/git/libgit_backend.cpp:821
-#, fuzzy
 msgid "Could not record the commit author."
-msgstr "Не удалось найти коммиты для слияния."
+msgstr "Не удалось записать автора коммита."
 
 #: common/git/libgit_backend.cpp:129
 #, c-format
@@ -11482,9 +11437,9 @@ msgid ""
 msgstr ""
 
 #: common/git/libgit_backend.cpp:136
-#, fuzzy, c-format
+#, c-format
 msgid "Could not read the remote '%s'."
-msgstr "Не удалось прочитать удаленную ветвь."
+msgstr "Не удалось прочитать внешний репозиторий '%s'."
 
 #: common/git/libgit_backend.cpp:179
 #, c-format
@@ -11521,9 +11476,8 @@ msgstr "Невозможно создать изображение схемы"
 #: common/git/libgit_backend.cpp:561 common/git/libgit_backend.cpp:569
 #: common/git/libgit_backend.cpp:642 common/git/libgit_backend.cpp:648
 #: common/git/libgit_backend.cpp:803
-#, fuzzy
 msgid "Could not prepare the commit."
-msgstr "Не удалось создать коммит слияния: %s"
+msgstr "Не удалось подготовить коммит."
 
 #: common/git/libgit_backend.cpp:578
 msgid ""
@@ -11611,9 +11565,9 @@ msgid ""
 msgstr ""
 
 #: common/git/libgit_backend.cpp:1233
-#, fuzzy, c-format
+#, c-format
 msgid "Could not set up version control in %s."
-msgstr "Не удалось записать результат слияния."
+msgstr "Не удалось настроить контроль версий в %s."
 
 #: common/git/libgit_backend.cpp:1254
 msgid "No repository available to set up remote"
@@ -11671,9 +11625,9 @@ msgid ""
 msgstr ""
 
 #: common/git/libgit_backend.cpp:1413 common/git/libgit_backend.cpp:1420
-#, fuzzy, c-format
+#, c-format
 msgid "Could not switch to the branch '%s'."
-msgstr "Не удалось сбросить до удаленной ветки: %s"
+msgstr "Не удалось переключиться на ветку: %s."
 
 #: common/git/libgit_backend.cpp:1639
 #, c-format
@@ -11752,11 +11706,12 @@ msgid "Could not read the remote branch '%s'."
 msgstr "Не удалось прочитать удаленную ветку '%s'."
 
 #: common/git/libgit_backend.cpp:1982
-#, fuzzy
 msgid ""
 "Could not read the status of the project files, so getting changes was "
 "stopped."
-msgstr "Не удалось создать коммит слияния: %s"
+msgstr ""
+"Не удалось прочитать состояние файлов проекта, поэтому получение изменений "
+"было остановлено."
 
 #: common/git/libgit_backend.cpp:1988
 msgid ""
@@ -11836,9 +11791,8 @@ msgstr ""
 "командной строки Git."
 
 #: common/git/libgit_backend.cpp:2350 common/git/libgit_backend.cpp:2359
-#, fuzzy
 msgid "Could not rebase your commits onto the fetched changes."
-msgstr "Не удалось сбросить до удаленной ветки: %s"
+msgstr "Не удалось перебазировать ваши коммиты до полученных изменений."
 
 #: common/git/libgit_backend.cpp:2367
 #, fuzzy
@@ -12457,6 +12411,8 @@ msgstr ""
 msgid ""
 "Unexpected end of file at offset 0x%06zX: need %zu bytes, have %zu remaining."
 msgstr ""
+"Неожиданный конец файла по смещению 0x%06zX: требуется %zu байт, осталось "
+"%zu."
 
 #: common/io/eagle/eagle_bin_parser.cpp:929
 msgid "Short read in Eagle binary file (field out of bounds)."
@@ -12488,7 +12444,7 @@ msgstr ""
 
 #: common/io/eagle/eagle_bin_parser.cpp:2567
 msgid "Eagle binary schematic has no drawing section."
-msgstr ""
+msgstr "В бинарном файле схемы Eagle отсутствует раздел чертежа."
 
 #: common/io/eagle/eagle_bin_parser.cpp:2572
 #, fuzzy
@@ -13089,9 +13045,8 @@ msgid "Footprint Library: Diff"
 msgstr "Библиотеки посад. мест"
 
 #: common/jobs/job_gerber_diff.cpp:46
-#, fuzzy
 msgid "Gerber Diff"
-msgstr "Файл Gerber"
+msgstr "Сравнение Gerber"
 
 #: common/jobs/job_gerber_diff.cpp:52
 #, fuzzy
@@ -13099,14 +13054,12 @@ msgid "Gerber Diff Job Settings"
 msgstr "Параметры задания экспорта Gerber-файлов"
 
 #: common/jobs/job_gerber_diff.cpp:56
-#, fuzzy
 msgid "Gerber: Diff"
-msgstr "Файл Gerber"
+msgstr "Gerber: сравнение"
 
 #: common/jobs/job_gerber_export_png.cpp:52
-#, fuzzy
 msgid "Gerber Export PNG"
-msgstr "Экспорт печатной платы в Gerber"
+msgstr "Экспорт Gerber в PNG"
 
 #: common/jobs/job_gerber_export_png.cpp:58
 #, fuzzy
@@ -13114,14 +13067,12 @@ msgid "Gerber Export PNG Job Settings"
 msgstr "Параметры задания экспорта HPGL"
 
 #: common/jobs/job_gerber_export_png.cpp:62
-#, fuzzy
 msgid "Gerber: Export PNG"
-msgstr "Экспорт печатной платы в Gerber"
+msgstr "Gerber: экспорт PNG"
 
 #: common/jobs/job_gerber_info.cpp:39
-#, fuzzy
 msgid "Gerber Info"
-msgstr "Файл Gerber"
+msgstr "Инфо Gerber"
 
 #: common/jobs/job_gerber_info.cpp:45
 #, fuzzy
@@ -13129,9 +13080,8 @@ msgid "Gerber Info Job Settings"
 msgstr "Параметры задания экспорта Gerber-файлов"
 
 #: common/jobs/job_gerber_info.cpp:49
-#, fuzzy
 msgid "Gerber: Info"
-msgstr "Файл Gerber"
+msgstr "Gerber: инфо"
 
 #: common/jobs/job_import_utils.cpp:59
 #, fuzzy, c-format
@@ -13161,14 +13111,13 @@ msgid "Layer map entry for '%s' must be a KiCad layer name string"
 msgstr ""
 
 #: common/jobs/job_import_utils.cpp:255
-#, fuzzy, c-format
+#, c-format
 msgid "Failed to write import report to '%s'\n"
-msgstr "Не удалось записать файлы чертежа в каталог '%s'."
+msgstr "Не удалось записать отчёт по импорту в '%s'\n"
 
 #: common/jobs/job_pcb_diff.cpp:37
-#, fuzzy
 msgid "Diff two PCB files"
-msgstr "Файлы Solidworks PCB"
+msgstr "Сравнить два файла PCB"
 
 #: common/jobs/job_pcb_diff.cpp:41
 #, fuzzy
@@ -13209,9 +13158,8 @@ msgid "PCB: Render"
 msgstr "PCB: Рендер"
 
 #: common/jobs/job_sch_diff.cpp:37
-#, fuzzy
 msgid "Diff two schematic files"
-msgstr "Файлы схем PADS Logic"
+msgstr "Сравнить два файла схем"
 
 #: common/jobs/job_sch_diff.cpp:41
 #, fuzzy
@@ -13484,7 +13432,7 @@ msgstr "Предупреждения ERC"
 
 #: common/layer_id.cpp:104
 msgid "ERC errors"
-msgstr "Ошибки ERС"
+msgstr "Ошибки ERC"
 
 #: common/layer_id.cpp:105 common/project/project_file_downgrade.cpp:692
 #: common/project/project_file_downgrade.cpp:712
@@ -15997,7 +15945,7 @@ msgstr "Открыть справочное руководство в веб-б�
 
 #: common/tool/actions.cpp:1428
 msgid "About KiCad"
-msgstr "О программе KiСad"
+msgstr "О программе KiCad"
 
 #: common/tool/actions.cpp:1437
 msgid "List Hotkeys..."
@@ -18234,9 +18182,8 @@ msgid "Filter chains by name or net..."
 msgstr "Фильтровать поля по имени:"
 
 #: eeschema/dialogs/dialog_create_net_chain.cpp:77
-#, fuzzy
 msgid "Create"
-msgstr "Создать плату"
+msgstr "Создать"
 
 #: eeschema/dialogs/dialog_create_net_chain.cpp:128
 #, c-format
@@ -18480,6 +18427,7 @@ msgstr[2] "Сервер не ответил за %d секунд."
 msgid ""
 "The connection string names a data source or driver that is not configured."
 msgstr ""
+"Строка соединения упоминает источник данных или драйвер, который не настроен."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:187
 #, c-format
@@ -18516,6 +18464,8 @@ msgid ""
 "A database in write-ahead log mode cannot be read safely from a network "
 "drive."
 msgstr ""
+"Базу данных, работающую в режиме журналирования с упреждающей записью, "
+"нельзя безопасно читать с сетевого диска."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:210
 msgid "Could not connect to the database."
@@ -18597,7 +18547,7 @@ msgstr "ключевым словам"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:314
 msgid "tags"
-msgstr ""
+msgstr "тэги"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:316
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:317
@@ -18823,6 +18773,8 @@ msgstr ""
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:1175
 msgid "Data source changed; click Test Connection to apply it."
 msgstr ""
+"Источник данных изменился; нажмите Проверить подключение, чтобы применить "
+"изменения."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:1203
 msgid "Connection attempt stopped."
@@ -21472,9 +21424,8 @@ msgid "Electrical Type "
 msgstr "Электрический тип"
 
 #: eeschema/dialogs/dialog_pin_properties.cpp:200
-#, fuzzy
 msgid "Graphic Style "
-msgstr "Графический стиль"
+msgstr "Графический стиль "
 
 #: eeschema/dialogs/dialog_pin_properties.cpp:383
 msgid "Exit sync pins mode"
@@ -24011,7 +23962,7 @@ msgstr "Показать директивные метки"
 
 #: eeschema/dialogs/panel_eeschema_display_options_base.cpp:124
 msgid "Show ERC errors"
-msgstr "Отображать ошибки ERС"
+msgstr "Отображать ошибки ERC"
 
 #: eeschema/dialogs/panel_eeschema_display_options_base.cpp:128
 msgid "Show ERC warnings"
@@ -25694,7 +25645,7 @@ msgstr "Не удалось создать выходной каталог '%s'.
 #: pcbnew/pcbnew_jobs_handler.cpp:2788
 #, c-format
 msgid "Exporting %s"
-msgstr "Экспорт %s"
+msgstr "Экспортируем %s"
 
 #: eeschema/eeschema_jobs_handler.cpp:1282 pcbnew/pcbnew_jobs_handler.cpp:2666
 msgid "Output path must not conflict with existing path\n"
@@ -25766,9 +25717,8 @@ msgid "An output folder is required. Use --output."
 msgstr ""
 
 #: eeschema/eeschema_jobs_handler.cpp:1665
-#, fuzzy
 msgid "Could not create the schematic output folder.\n"
-msgstr "Невозможно создать изображение схемы"
+msgstr "Не удалось создать выходную папку для схем.\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:1696
 #, c-format
@@ -26009,7 +25959,7 @@ msgstr "Не удалось загрузить страницу '%s': %s"
 
 #: eeschema/eeschema_jobs_handler.cpp:3166 pcbnew/pcbnew_jobs_handler.cpp:5009
 msgid "Unsupported document kind for this dispatcher.\n"
-msgstr ""
+msgstr "Для этого диспетчера данный тип документа не поддерживается.\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:3218
 #, fuzzy
@@ -26717,9 +26667,9 @@ msgstr ""
 "Используйте Файл -> Импорт -> Схема из другой САПР..."
 
 #: eeschema/files-io.cpp:315
-#, fuzzy, c-format
+#, c-format
 msgid "'%s' is not a recognised schematic format."
-msgstr " не является распознаваемым типом матрицы."
+msgstr "'%s' не является распознаваемым форматом схемы."
 
 #: eeschema/files-io.cpp:426
 msgid ""
@@ -26970,19 +26920,16 @@ msgid "Unit %s"
 msgstr "Часть %s"
 
 #: eeschema/lib_symbol.cpp:2627
-#, fuzzy
 msgid "Name differs."
-msgstr "Имя %s отличается."
+msgstr "Имя отличается."
 
 #: eeschema/lib_symbol.cpp:2636
-#, fuzzy
 msgid "Library ID differs."
-msgstr "ID в библиотеке"
+msgstr "ID библиотеки отличается."
 
 #: eeschema/lib_symbol.cpp:2649
-#, fuzzy
 msgid "Symbol parent differs."
-msgstr "Смещения имён выводов символа отличаются."
+msgstr "Родительский символ отличается."
 
 #: eeschema/lib_symbol.cpp:2659
 msgid "Power flag differs."
@@ -27028,24 +26975,24 @@ msgid "Field '%s' differs: %s; %s."
 msgstr "Поле '%s' отличается: %s; %s."
 
 #: eeschema/lib_symbol.cpp:2810
-#, fuzzy, c-format
+#, c-format
 msgid "Field '%s' fonts differ."
-msgstr "Поле '%s' отличается: %s; %s."
+msgstr "Шрифт поля '%s' отличается."
 
 #: eeschema/lib_symbol.cpp:2823
-#, fuzzy, c-format
+#, c-format
 msgid "Field '%s' text sizes differ."
-msgstr "Размер текста %s отличается."
+msgstr "Размеры текста поля %s отличаются."
 
 #: eeschema/lib_symbol.cpp:2832
-#, fuzzy, c-format
+#, c-format
 msgid "Field '%s' text styles differ."
-msgstr "Размер текста %s отличается."
+msgstr "Стили текста поля '%s' отличаются."
 
 #: eeschema/lib_symbol.cpp:2844
-#, fuzzy, c-format
+#, c-format
 msgid "Field '%s' visibility flags differ."
-msgstr "Значения '%s' отличаются."
+msgstr "Флаг видимости поля '%s' отличается."
 
 #: eeschema/lib_symbol.cpp:2853
 #, fuzzy, c-format
@@ -27058,9 +27005,9 @@ msgid "Field '%s' privacy flags differ."
 msgstr "Поле '%s' отличается: %s; %s."
 
 #: eeschema/lib_symbol.cpp:2878
-#, fuzzy, c-format
+#, c-format
 msgid "Field '%s' positions differ."
-msgstr "Позиция %s отличается."
+msgstr "Позиция поля %s отличается."
 
 #: eeschema/lib_symbol.cpp:2901
 #, c-format
@@ -28669,9 +28616,9 @@ msgstr "Ошибка чтения таблицы базы данных %s: %s"
 #: eeschema/sch_io/database/sch_io_database.cpp:905
 #: eeschema/sch_io/database/sch_io_database.cpp:948
 #: eeschema/sch_io/database/sch_io_database.cpp:961
-#, fuzzy, c-format
+#, c-format
 msgid "Database library settings file %s could not be reached"
-msgstr "Файл метаданных дизайн-блока '%s' не может быть прочитан."
+msgstr "Не удалось получить доступ к файлу настроек библиотеки '%s'"
 
 #: eeschema/sch_io/database/sch_io_database.cpp:972
 #, c-format
@@ -28681,19 +28628,17 @@ msgstr ""
 "или недействителен"
 
 #: eeschema/sch_io/database/sch_io_database.cpp:997
-#, fuzzy, c-format
+#, c-format
 msgid "Could not load database library: %s"
-msgstr "Не удалось добавить библиотеку '%s'."
+msgstr "Не удалось загрузить данные библиотеки: %s"
 
 #: eeschema/sch_io/database/sch_io_database.cpp:1005
-#, fuzzy
 msgid "connection string"
-msgstr "Строка подключения"
+msgstr "строка подключения"
 
 #: eeschema/sch_io/database/sch_io_database.cpp:1006
-#, fuzzy
 msgid "(not configured)"
-msgstr "Не настроено"
+msgstr "(не настроено)"
 
 #: eeschema/sch_io/database/sch_io_database.cpp:1008
 #, c-format
@@ -28723,7 +28668,7 @@ msgstr "Неподдерживаемая версия RPC %d."
 #: eeschema/sch_io/diptrace/diptrace_sch_parser.cpp:280
 #, c-format
 msgid "DipTrace import: unexpected error at offset 0x%06zX: %s"
-msgstr ""
+msgstr "Импорт DipTrace: непредвиденная ошибка по смещению 0x%06zX: %s"
 
 #: eeschema/sch_io/diptrace/diptrace_sch_parser.cpp:293
 #, c-format
@@ -28750,9 +28695,9 @@ msgid "Invalid text style count: %d."
 msgstr "Неверная строка текста"
 
 #: eeschema/sch_io/diptrace/diptrace_sch_parser.cpp:443
-#, fuzzy, c-format
+#, c-format
 msgid "DipTrace import: invalid component count %d."
-msgstr "Всего компонентов: %d."
+msgstr "Импорт DipTrace: неверное количество компонентов %d."
 
 #: eeschema/sch_io/diptrace/diptrace_sch_parser.cpp:468
 #: eeschema/sch_io/diptrace/diptrace_sch_parser.cpp:2182
@@ -28761,9 +28706,10 @@ msgid "DipTrace import: invalid bus count %d."
 msgstr ""
 
 #: eeschema/sch_io/diptrace/diptrace_sch_parser.cpp:682
-#, fuzzy, c-format
+#, c-format
 msgid "DipTrace import: failed to parse component %zu at offset 0x%06zX: %s"
-msgstr "Не удалось разобрать список компонентов: %s"
+msgstr ""
+"Импорт DipTrace: не удалось разобрать компонент %zu по смещению 0x%06zX: %s"
 
 #: eeschema/sch_io/diptrace/diptrace_sch_parser.cpp:689
 #, c-format
@@ -28839,7 +28785,7 @@ msgstr ""
 #: eeschema/sch_io/diptrace/diptrace_sch_parser.cpp:4210
 #, c-format
 msgid "DipTrace import: failed to create symbol for %s (%s): %s"
-msgstr ""
+msgstr "Импорт DipTrace: не удалось создать символ для %s (%s): %s"
 
 #: eeschema/sch_io/diptrace/diptrace_sch_parser.cpp:4230
 #, c-format
@@ -28849,9 +28795,8 @@ msgid ""
 msgstr ""
 
 #: eeschema/sch_io/diptrace/sch_io_diptrace.h:54
-#, fuzzy
 msgid "DipTrace schematic files"
-msgstr "Файлы схем LTspice"
+msgstr "Файлы схем DipTrace"
 
 #: eeschema/sch_io/eagle/sch_io_eagle.cpp:635
 #, c-format
@@ -28895,14 +28840,13 @@ msgid "Could not find '%s' in the imported library."
 msgstr "Не удалось найти '%s' в импортируемой библиотеке."
 
 #: eeschema/sch_io/eagle/sch_io_eagle.cpp:2444
-#, fuzzy, c-format
+#, c-format
 msgid "Could not reload saved symbol '%s'"
-msgstr "Не удалось загрузить изображение из '%s'."
+msgstr "Не удалось перезагрузить сохранённый символ '%s'"
 
 #: eeschema/sch_io/eagle/sch_io_eagle.h:89
-#, fuzzy
 msgid "Eagle schematic files"
-msgstr "Файлы схемы Eagle XML"
+msgstr "Файлы схемы Eagle"
 
 #: eeschema/sch_io/eagle/sch_io_eagle.h:94
 msgid "Eagle XML library files"
@@ -28911,7 +28855,7 @@ msgstr "Файлы библиотек Eagle XML"
 #: eeschema/sch_io/easyeda/sch_easyeda_parser.cpp:85
 #, c-format
 msgid "Skipped a text with %d of %d fields."
-msgstr ""
+msgstr "Пропущен текст с %d из %d полей."
 
 #: eeschema/sch_io/easyeda/sch_io_easyeda.cpp:162
 #: eeschema/sch_io/easyeda/sch_io_easyeda.cpp:338
@@ -28961,14 +28905,14 @@ msgid "EasyEDA Pro v3 symbol '%s' in '%s' was skipped due to parse error: %s"
 msgstr ""
 
 #: eeschema/sch_io/easyedapro/sch_io_easyedapro_v3.cpp:237
-#, fuzzy, c-format
+#, c-format
 msgid "Cannot load symbol '%s' from '%s': %s"
-msgstr "Не удалось загрузить символ '%s' из библиотеки '%s'."
+msgstr "Не удалось загрузить символ '%s' из '%s': %s"
 
 #: eeschema/sch_io/easyedapro/sch_io_easyedapro_v3.cpp:311
-#, fuzzy, c-format
+#, c-format
 msgid "Schematic document '%s' not found in '%s'"
-msgstr "Файл схемы '%s' не найден."
+msgstr "Документ схемы '%s' не найден в '%s'"
 
 #: eeschema/sch_io/easyedapro/sch_io_easyedapro_v3.cpp:344
 #, fuzzy, c-format
@@ -28983,31 +28927,33 @@ msgstr ""
 #: eeschema/sch_io/easyedapro/sch_io_easyedapro_v3.cpp:405
 #, c-format
 msgid "EasyEDA Pro v3 schematic page '%s' was not found and was skipped."
-msgstr ""
+msgstr "Страница схемы '%s' в EasyEDA Pro v3 не найдена и была пропущена."
 
 #: eeschema/sch_io/easyedapro/sch_io_easyedapro_v3.cpp:428
 #: eeschema/sch_io/easyedapro/sch_io_easyedapro_v3.cpp:476
 #, c-format
 msgid "EasyEDA Pro v3 schematic page '%s' was skipped due to parse error: %s"
 msgstr ""
+"Страница схемы EasyEDA Pro v3 '%s' была пропущена из-за ошибки разбора: %s"
 
 #: eeschema/sch_io/easyedapro/sch_io_easyedapro_v3.cpp:511
 #, c-format
 msgid "EasyEDA Pro v3 device '%s' was skipped due to parse error: %s"
-msgstr ""
+msgstr "Устройство EasyEDA Pro v3 '%s' было пропущено из-за ошибки разбора: %s"
 
 #: eeschema/sch_io/easyedapro/sch_io_easyedapro_v3.cpp:572
 #: pcbnew/pcb_io/easyedapro/pcb_io_easyedapro_v3.cpp:359
-#, fuzzy, c-format
+#, c-format
 msgid "EasyEDA (JLCEDA) Pro v3 import skipped %d unsupported object(s)."
-msgstr "Проект EasyEDA (JLCEDA) Pro"
+msgstr ""
+"При импорте EasyEDA (JLCEDA) Pro v3 было пропущено %d неподдерживаемых "
+"объектов."
 
 #: eeschema/sch_io/easyedapro/sch_io_easyedapro_v3.h:50
 #: eeschema/sch_io/easyedapro/sch_io_easyedapro_v3.h:55
 #: pcbnew/pcb_io/easyedapro/pcb_io_easyedapro_v3.h:52
-#, fuzzy
 msgid "EasyEDA (JLCEDA) Pro v3 files"
-msgstr "Файлы EasyEDA (JLCEDA) Pro"
+msgstr "Файлы EasyEDA (JLCEDA) Pro v3"
 
 #: eeschema/sch_io/easypc/easypc_sch_builder.cpp:133
 #, c-format
@@ -37930,16 +37876,14 @@ msgid "X2 attr"
 msgstr "X2 атрибуты"
 
 #: gerbview/gerbview_jobs_handler.cpp:318
-#, fuzzy, c-format
+#, c-format
 msgid "Failed to open output file: %s"
-msgstr ""
-"Не удалось открыть файл:\n"
-"%s"
+msgstr "Не удалось открыть выходной файл: %s"
 
 #: gerbview/gerbview_jobs_handler.cpp:329
-#, fuzzy, c-format
+#, c-format
 msgid "Error writing output file: %s"
-msgstr "Ошибка записи в файл '%s'."
+msgstr "Ошибка записи в выходной файл: %s"
 
 #: gerbview/gerbview_jobs_handler.cpp:338
 #, fuzzy, c-format
@@ -38165,7 +38109,7 @@ msgstr "Отменить подсветку"
 
 #: gerbview/tools/gerbview_actions.cpp:139
 msgid "Highlight Component"
-msgstr "Посветить компонент"
+msgstr "Подсветить компонент"
 
 #: gerbview/tools/gerbview_actions.cpp:145
 msgid "Highlight Attribute"
@@ -38428,9 +38372,8 @@ msgid "Left double click or middle click for color change"
 msgstr "Дважды левой или средней кнопкой для изменения цвета"
 
 #: include/compatibility_report.h:105
-#, fuzzy
 msgid "KiCad Compatibility Report"
-msgstr "Режим совместимости:"
+msgstr "Отчёт совместимости KiCad"
 
 #: include/compatibility_report.h:106
 #, fuzzy, c-format
@@ -38467,7 +38410,7 @@ msgstr "Точность:"
 #: include/compatibility_report.h:137
 #: kicad/dialogs/dialog_downgrade_report.cpp:63
 msgid "Drop"
-msgstr ""
+msgstr "Выбросить"
 
 #: include/compatibility_report.h:138
 #: kicad/dialogs/dialog_downgrade_report.cpp:64
@@ -38477,7 +38420,7 @@ msgstr "Не экспортировать"
 
 #: include/compatibility_report.h:151
 msgid "keep"
-msgstr ""
+msgstr "оставить"
 
 #: include/compatibility_report.h:152
 #, fuzzy
@@ -38822,11 +38765,11 @@ msgstr ""
 
 #: kicad/cli/command_gerber_convert.h:33
 msgid "Convert Gerber/Excellon to other formats"
-msgstr ""
+msgstr "Конвертировать Gerber/Excellon в другие форматы"
 
 #: kicad/cli/command_gerber_convert_png.cpp:50
 msgid "Convert a Gerber or Excellon file to PNG image"
-msgstr ""
+msgstr "Конвертировать Gerber или Excellon в изображение PNG"
 
 #: kicad/cli/command_gerber_convert_png.cpp:55
 #, fuzzy
@@ -38835,11 +38778,11 @@ msgstr "(не обязательно; по умолчанию 0)"
 
 #: kicad/cli/command_gerber_convert_png.cpp:61
 msgid "Output width in pixels (overrides DPI)"
-msgstr ""
+msgstr "Ширина выходного изображения в пикселях (игнорирует DPI)"
 
 #: kicad/cli/command_gerber_convert_png.cpp:67
 msgid "Output height in pixels (overrides DPI)"
-msgstr ""
+msgstr "Высота выходного изображения в пикселях (игнорирует DPI)"
 
 #: kicad/cli/command_gerber_convert_png.cpp:74
 msgid "Use transparent background (default)"
@@ -38875,11 +38818,11 @@ msgstr ""
 
 #: kicad/cli/command_gerber_convert_png.cpp:110
 msgid "Foreground color as hex (e.g., '#FFFFFF')"
-msgstr ""
+msgstr "Цвет переднего плана в 16-ричн. формате (напр., '#FFFFFF')"
 
 #: kicad/cli/command_gerber_convert_png.cpp:115
 msgid "Background color as hex (e.g., '#000000')"
-msgstr ""
+msgstr "Цвет фона в 16-ричн. формате (напр., '#000000')"
 
 #: kicad/cli/command_gerber_convert_png.cpp:148
 #: kicad/cli/command_gerber_info.cpp:100
@@ -38891,10 +38834,12 @@ msgstr "Указаны недопустимые единицы измерени�
 msgid ""
 "Error: both --window-width and --window-height must be specified together\n"
 msgstr ""
+"Ошибка: параметры --window-width и --window-height должны быть указаны "
+"вместе\n"
 
 #: kicad/cli/command_gerber_diff.cpp:47
 msgid "Compare two Gerber or Excellon files and show differences"
-msgstr ""
+msgstr "Сравнить два файла Gerber или Excellon и показать различия"
 
 #: kicad/cli/command_gerber_diff.cpp:50
 msgid "Reference file (first Gerber/Excellon file)"
@@ -38911,7 +38856,7 @@ msgstr "Формат отчета об импорте: none, json, text (по у
 
 #: kicad/cli/command_gerber_diff.cpp:65
 msgid "Resolution in DPI for PNG output (default: 300)"
-msgstr ""
+msgstr "Разрешение в DPI для выходного файла PNG (по умолчанию: 300)"
 
 #: kicad/cli/command_gerber_diff.cpp:69
 #, fuzzy
@@ -38928,7 +38873,7 @@ msgstr ""
 
 #: kicad/cli/command_gerber_diff.cpp:84
 msgid "Tolerance in nm for floating point comparisons (default: 0)"
-msgstr ""
+msgstr "Допуск в нм для сравнения чисел с плавающей запятой (по умолчанию: 0)"
 
 #: kicad/cli/command_gerber_diff.cpp:90
 msgid ""
@@ -38942,7 +38887,7 @@ msgstr "Недопустимый формат отчета: %s\n"
 
 #: kicad/cli/command_gerber_info.cpp:40
 msgid "Display information about a Gerber or Excellon file"
-msgstr ""
+msgstr "Показать информацию о файле Gerber или Excellon"
 
 #: kicad/cli/command_gerber_info.cpp:44
 #, fuzzy
@@ -41514,14 +41459,12 @@ msgid "Import PADS Logic schematic and PADS ASCII PCB (*.asc, *.txt)"
 msgstr "Импорт схемы PADS Logic и платы PADS ASCII (*.asc, *.txt)"
 
 #: kicad/menubar.cpp:150
-#, fuzzy
 msgid "P-CAD Project..."
-msgstr "Проект PADS..."
+msgstr "Проект P-CAD..."
 
 #: kicad/menubar.cpp:151
-#, fuzzy
 msgid "Import P-CAD ASCII schematic and board"
-msgstr "Импорт EAGLE CAD XML схемы и платы"
+msgstr "Импортсхемы и платы P-CAD ASCII"
 
 #: kicad/menubar.cpp:154
 msgid "gEDA / Lepton EDA Project..."
@@ -41532,44 +41475,40 @@ msgid "Import gEDA or Lepton EDA schematic and PCB layout"
 msgstr "Импорт схемы и платы gEDA или Lepton EDA"
 
 #: kicad/menubar.cpp:159
-#, fuzzy
 msgid "DipTrace Project..."
-msgstr "Открыть проект..."
+msgstr "Проект DipTrace..."
 
 #: kicad/menubar.cpp:160
-#, fuzzy
 msgid "Import DipTrace schematic and PCB (*.dch, *.dip)"
-msgstr "Импорт архива схемы и платы CADSTAR (*.csa, *.cpa)"
+msgstr "Импорт схемы и платы DipTrace (*.dch, *.dip)"
 
 #: kicad/menubar.cpp:164
 msgid "Easy-PC / DesignSpark PCB Project..."
 msgstr "Проект Easy-PC / DesignSpark PCB..."
 
 #: kicad/menubar.cpp:165
-#, fuzzy
 msgid ""
 "Import Easy-PC or DesignSpark PCB project, schematic and PCB (*.prj, *.sch, "
 "*.pcb)"
-msgstr "Импорт архива схемы и платы CADSTAR (*.csa, *.cpa)"
+msgstr ""
+"Импорт проекта, схемы и платы Easy-PC или DesignSpark PCB (*.prj, *.sch, "
+"*.pcb)"
 
 #: kicad/menubar.cpp:169
-#, fuzzy
 msgid "TARGET 3001! Project..."
-msgstr "Проект EAGLE..."
+msgstr "Проект TARGET 3001!..."
 
 #: kicad/menubar.cpp:170
-#, fuzzy
 msgid "Import TARGET 3001! project schematic and PCB (*.T3001)"
-msgstr "Импорт архива схемы и платы CADSTAR (*.csa, *.cpa)"
+msgstr "Импорт проекта схемы и платы TARGET 3001! (*.T3001)"
 
 #: kicad/menubar.cpp:174
-#, fuzzy
 msgid "OrCAD Project..."
-msgstr "Проект PADS..."
+msgstr "Проект OrCAD..."
 
 #: kicad/menubar.cpp:175
 msgid "Import OrCAD schematic (*.dsn) and optional Allegro board (*.brd)"
-msgstr ""
+msgstr "Импорт схемы OrCAD (*.dsn) и, при необходимости, платы Allegro (*.brd)"
 
 #: kicad/menubar.cpp:204
 msgid "Edit Advanced Config..."
@@ -41580,9 +41519,8 @@ msgid "Edit advanced settings"
 msgstr "Править продвинутые настройки"
 
 #: kicad/menubar.cpp:255
-#, fuzzy
 msgid "Compare Project Branches..."
-msgstr "Закоммитить проект..."
+msgstr "Сравнить ветки проекта..."
 
 #: kicad/menubar.cpp:256
 msgid "Review the file changes between two git refs in the current project"
@@ -41590,16 +41528,15 @@ msgstr ""
 
 #: kicad/menubar.cpp:261
 msgid "Edit Local File..."
-msgstr "Править файл..."
+msgstr "Править локальный файл..."
 
 #: kicad/menubar.cpp:262
 msgid "Edit local file in text editor"
-msgstr "Править файл в текстовом редакторе"
+msgstr "Править локальный файл в текстовом редакторе"
 
 #: kicad/mergetool_frame.cpp:61 kicad/mergetool_frame.cpp:90
-#, fuzzy
 msgid "KiCad Merge Tool"
-msgstr "Измерительный инструмент"
+msgstr "Инструмент слияния KiCad"
 
 #: kicad/mergetool_frame.cpp:86
 #, c-format
@@ -42503,9 +42440,8 @@ msgid "Configure Default Remote"
 msgstr "Настроить удаленный репозиторий по умолчанию"
 
 #: kicad/project_tree_pane.cpp:2142
-#, fuzzy
 msgid "Could not create the branch."
-msgstr "Не удалось прочитать удаленную ветвь."
+msgstr "Не удалось создать ветку."
 
 #: kicad/project_tree_traverser.cpp:213
 #, c-format
@@ -44441,14 +44377,12 @@ msgstr ""
 
 #: pcb_calculator/calculator_panels/panel_pth_size.cpp:266
 #: pcb_calculator/calculator_panels/panel_pth_size_base.cpp:110
-#, fuzzy
 msgid "Standard:"
-msgstr "Обычно"
+msgstr "Стандарт:"
 
 #: pcb_calculator/calculator_panels/panel_pth_size.cpp:267
-#, fuzzy
 msgid "Production level:"
-msgstr "Файл производства ODB++"
+msgstr "Уровень производства:"
 
 #: pcb_calculator/calculator_panels/panel_pth_size.cpp:268
 #: pcb_calculator/calculator_panels/panel_pth_size_base.cpp:34
@@ -44513,9 +44447,9 @@ msgid "Copy the report to the clipboard"
 msgstr "Копировать текущее 3D-изображение в буфер обмена"
 
 #: pcb_calculator/calculator_panels/panel_pth_size.cpp:415
-#, fuzzy, c-format
+#, c-format
 msgid "%s Summary"
-msgstr "Сводка"
+msgstr "%s Сводка"
 
 #: pcb_calculator/calculator_panels/panel_pth_size.cpp:459
 #, fuzzy, c-format
@@ -44539,14 +44473,12 @@ msgid "Size X:"
 msgstr "Размер X:"
 
 #: pcb_calculator/calculator_panels/panel_pth_size_base.cpp:53
-#, fuzzy
 msgid "Min"
-msgstr "Мин:"
+msgstr "Мин"
 
 #: pcb_calculator/calculator_panels/panel_pth_size_base.cpp:57
-#, fuzzy
 msgid "Max"
-msgstr "Макс:"
+msgstr "Макс"
 
 #: pcb_calculator/calculator_panels/panel_pth_size_base.cpp:78
 #: pcbnew/dialogs/dialog_barcode_properties_base.cpp:122
@@ -44582,9 +44514,8 @@ msgid "Annular ring"
 msgstr "Пояски:"
 
 #: pcb_calculator/calculator_panels/panel_pth_size_base.cpp:194
-#, fuzzy
 msgid "Result"
-msgstr "Результаты"
+msgstr "Результат"
 
 #: pcb_calculator/calculator_panels/panel_pth_size_base.cpp:211
 #, fuzzy
@@ -44611,9 +44542,8 @@ msgid "IPC-2222B Summary"
 msgstr "Сводка IPC-2222B"
 
 #: pcb_calculator/calculator_panels/panel_pth_size_base.cpp:314
-#, fuzzy
 msgid "Min. hole diameter"
-msgstr "Мин. сверло: "
+msgstr "Мин. диаметр отверстия"
 
 #: pcb_calculator/calculator_panels/panel_pth_size_base.cpp:315
 #, fuzzy
@@ -49967,7 +49897,7 @@ msgid ""
 "Board outline is missing or not closed using %.3f mm tolerance.\n"
 "Run DRC for a full analysis."
 msgstr ""
-"Контур платы отсутсвует или имеет отклонение в %.3f мм.\n"
+"Контур платы отсутствует или имеет отклонение в %.3f мм.\n"
 "Выполните проверку правил DRC для получения полной информации."
 
 #: pcbnew/dialogs/dialog_export_step.cpp:580
@@ -50377,9 +50307,8 @@ msgstr "Штриховка"
 
 #: pcbnew/dialogs/dialog_find_by_properties.cpp:505
 #: pcbnew/dialogs/dialog_find_by_properties_base.cpp:24
-#, fuzzy
 msgid "No items selected"
-msgstr "Не выбрано ни одной цепи."
+msgstr "Элементы не выбраны"
 
 #: pcbnew/dialogs/dialog_find_by_properties.cpp:681
 #: pcbnew/dialogs/dialog_find_by_properties.cpp:791
@@ -50444,9 +50373,8 @@ msgid "Syntax OK"
 msgstr "Синтаксис OK"
 
 #: pcbnew/dialogs/dialog_find_by_properties.cpp:1171
-#, fuzzy
 msgid "Syntax error: "
-msgstr "Внутренняя ошибка"
+msgstr "Синтаксическая ошибка: "
 
 #: pcbnew/dialogs/dialog_find_by_properties_base.cpp:58
 #, fuzzy
@@ -52148,7 +52076,7 @@ msgstr "Начало"
 #: pcbnew/dialogs/dialog_shape_properties.cpp:1212
 #: pcbnew/dialogs/dialog_shape_properties.cpp:1244
 msgid "End Point"
-msgstr "Конец"
+msgstr "Конечная точка"
 
 #: pcbnew/dialogs/dialog_grid_item_properties.cpp:169
 msgid "Angular extent"
@@ -52626,13 +52554,12 @@ msgid "Migrate 3D Model References"
 msgstr "Миграция ссылок на 3D-модели"
 
 #: pcbnew/dialogs/dialog_migrate_3d_models_base.cpp:25
-#, fuzzy
 msgid ""
 "The board references VRML 3D models (*.wrl files) that are no longer present "
 "on your system."
 msgstr ""
-"Эта плата ссылается на 3D-модели, которых больше нет в вашей системе.\n"
-"Выберите замену ниже или оставьте существующие ссылки без изменений."
+"Эта плата ссылается на VRML 3D-модели (*.wrl files), которых больше нет в "
+"вашей системе."
 
 #: pcbnew/dialogs/dialog_migrate_3d_models_base.cpp:29
 msgid ""
@@ -52656,18 +52583,16 @@ msgid "References with no match (auto or override) are shown in bold."
 msgstr ""
 
 #: pcbnew/dialogs/dialog_migrate_3d_models_base.cpp:81
-#, fuzzy
 msgid "Replacement:"
-msgstr "Размещение"
+msgstr "Замена:"
 
 #: pcbnew/dialogs/dialog_migrate_3d_models_base.cpp:92
 msgid "Select a STEP model file from disk as a replacement"
 msgstr ""
 
 #: pcbnew/dialogs/dialog_migrate_3d_models_base.cpp:112
-#, fuzzy
 msgid "Extra 3D model search directories:"
-msgstr "Добавить каталог поиска 3D-моделей"
+msgstr "Дополнительные каталоги поиска 3D-моделей:"
 
 #: pcbnew/dialogs/dialog_migrate_3d_models_base.cpp:168
 msgid ""
@@ -56068,7 +55993,7 @@ msgstr "z: %g; габариты: %s\n"
 #: pcbnew/dialogs/panel_fp_properties_3d_model.cpp:312
 #: pcbnew/dialogs/panel_fp_properties_3d_model_base.cpp:92
 msgid "Extruded 3D Body"
-msgstr ""
+msgstr "Выдавленное 3D-тело"
 
 #: pcbnew/dialogs/panel_fp_properties_3d_model.cpp:285
 #: pcbnew/dialogs/panel_fp_properties_3d_model.cpp:1129
@@ -56133,14 +56058,12 @@ msgid "Export Extruded 3D Body"
 msgstr "Экспорт тела платы"
 
 #: pcbnew/dialogs/panel_fp_properties_3d_model.cpp:1150
-#, fuzzy
 msgid "GLB files"
-msgstr "SVG файлы"
+msgstr "файлы GLB"
 
 #: pcbnew/dialogs/panel_fp_properties_3d_model.cpp:1151
-#, fuzzy
 msgid "BREP files"
-msgstr "STEP файлы"
+msgstr "файлы BREP"
 
 #: pcbnew/dialogs/panel_fp_properties_3d_model.cpp:1193
 #, fuzzy
@@ -56186,9 +56109,8 @@ msgid "Extrusion source:"
 msgstr "Ошибка экспорта"
 
 #: pcbnew/dialogs/panel_fp_properties_3d_model_base.cpp:181
-#, fuzzy
 msgid "Material:"
-msgstr "Материал"
+msgstr "Материал:"
 
 #: pcbnew/dialogs/panel_fp_properties_3d_model_base.cpp:185
 #, fuzzy
@@ -59691,7 +59613,7 @@ msgstr "Проверяется макс. длина %s без взаимной �
 #: pcbnew/drc/drc_engine.cpp:1448
 #, c-format
 msgid "Checking %s max skew: %s."
-msgstr "Проверка макc. сдвига фаз %s: %s."
+msgstr "Проверка макc. наклона %s: %s."
 
 #: pcbnew/drc/drc_engine.cpp:1454
 #, c-format
@@ -64844,7 +64766,7 @@ msgstr "Неметал. сквозной, механический"
 
 #: pcbnew/pad.cpp:3640
 msgid "Castellated pad"
-msgstr "Зубчатая конактная площадка"
+msgstr "Зубчатая контактная площадка"
 
 #: pcbnew/pad.cpp:3641
 msgid "Mechanical pad"
@@ -66385,7 +66307,7 @@ msgid ""
 "internal dimension style instead."
 msgstr ""
 "Размерная линия %s имеет 'внешний' стиль в CADSTAR. Размерные линии со "
-"стилями пока не поддреживаются в KiCad. Была импортирована размерная линия с "
+"стилями пока не поддерживаются в KiCad. Была импортирована размерная линия с "
 "использованием внутреннего стиля."
 
 #: pcbnew/pcb_io/cadstar/cadstar_pcb_archive_loader.cpp:1535
@@ -68190,9 +68112,8 @@ msgid "Unexpected end of Sprint Layout file"
 msgstr "Неожиданный конец файла"
 
 #: pcbnew/pcb_io/sprint_layout/sprint_layout_parser.cpp:198
-#, fuzzy
 msgid "Invalid string length in Sprint Layout file"
-msgstr "Неверное значение длинны волны"
+msgstr "Недопустимая длина строки в файле Sprint Layout"
 
 #: pcbnew/pcb_io/sprint_layout/sprint_layout_parser.cpp:223
 #, fuzzy
@@ -71231,7 +71152,7 @@ msgstr ""
 
 #: pcbnew/tools/footprint_editor_control.cpp:703
 msgid "Choose .pretty Folder to Compare With"
-msgstr ""
+msgstr "Выберите папку .pretty для сравнения"
 
 #: pcbnew/tools/footprint_editor_control.cpp:716
 #, fuzzy
@@ -71833,9 +71754,8 @@ msgid "Constrain the selected segment to be vertical"
 msgstr "Преобразовать выделенные сегменты линии в дугу"
 
 #: pcbnew/tools/pcb_actions.cpp:148
-#, fuzzy
 msgid "Fixed Length"
-msgstr "Длина до чипа"
+msgstr "Фиксированная длина"
 
 #: pcbnew/tools/pcb_actions.cpp:149
 #, fuzzy
@@ -71847,9 +71767,8 @@ msgid "Constrain the two selected circles, arcs or ellipses to share a center"
 msgstr ""
 
 #: pcbnew/tools/pcb_actions.cpp:168
-#, fuzzy
 msgid "Equal Radius"
-msgstr "Радиус скругления"
+msgstr "Равные радиусы"
 
 #: pcbnew/tools/pcb_actions.cpp:169
 msgid "Constrain the two selected circles or arcs to be of equal radius"
@@ -71956,7 +71875,7 @@ msgstr "Авто ограничения"
 
 #: pcbnew/tools/pcb_actions.cpp:286
 msgid "Automatically add geometric constraints while drawing"
-msgstr "Автоматически добавлять геометрические огранчиения при черчении"
+msgstr "Автоматически добавлять геометрические ограничения при черчении"
 
 #: pcbnew/tools/pcb_actions.cpp:293
 msgid "Create Rule Area from Selection..."
@@ -72297,7 +72216,7 @@ msgstr "Параметры сетки..."
 
 #: pcbnew/tools/pcb_actions.cpp:949
 msgid "Find board items matching property criteria or expressions"
-msgstr ""
+msgstr "Найти элементы платы, соответствующие критериям свойств или выражениям"
 
 #: pcbnew/tools/pcb_actions.cpp:958
 msgid ""
@@ -73718,7 +73637,7 @@ msgstr "Снять фаску угла"
 
 #: pcbnew/tools/pcb_actions.cpp:2847
 msgid "Chamfer corner"
-msgstr "Cнять фаску угла"
+msgstr "Снять фаску угла"
 
 #: pcbnew/tools/pcb_actions.cpp:2857
 msgid "Position Relative To..."
