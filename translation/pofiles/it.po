@@ -119,7 +119,7 @@ msgstr ""
 "Project-Id-Version: KiCad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-10-29 17:39+0000\n"
+"PO-Revision-Date: 2026-10-31 00:51+0000\n"
 "Last-Translator: Marco Ciampa <ciampix@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Italian <https://hosted.weblate.org/projects/kicad/master-"
 "source/it/>\n"
@@ -5474,16 +5474,14 @@ msgid "Show what changed in the selected file. Pick a file in the list first."
 msgstr ""
 
 #: common/dialogs/git/git_commit_pane.cpp:291
-#, fuzzy
 msgid "Double click a file to see what changed in it. Right click for more."
 msgstr ""
-"Doppio clic (o centrale) per cambiare colore; clic destro per ulteriori "
-"azioni"
+"Doppio clic su un file per vedere cosa è cambiato al suo interno. Clic "
+"destro per ulteriori opzioni."
 
 #: common/dialogs/git/git_commit_pane.cpp:331
-#, fuzzy
 msgid "Commit Message"
-msgstr "Messaggio commit:"
+msgstr "Messaggio commit"
 
 #: common/dialogs/git/git_commit_pane.cpp:336
 #: eeschema/tools/sch_inspection_tool.cpp:361
@@ -5530,23 +5528,20 @@ msgstr ""
 
 #: common/dialogs/git/git_commit_pane.cpp:611
 #: common/dialogs/git/git_commit_pane_base.cpp:93
-#, fuzzy
 msgid "No changes"
-msgstr ": (nessun cambiamento)"
+msgstr "Nessun cambiamento"
 
 #: common/dialogs/git/git_commit_pane.cpp:740
 msgid "Open Advanced Git Window..."
 msgstr ""
 
 #: common/dialogs/git/git_commit_pane.cpp:751
-#, fuzzy
 msgid "Set Author..."
-msgstr "Imposta colore..."
+msgstr "Imposta autore..."
 
 #: common/dialogs/git/git_commit_pane.cpp:778
-#, fuzzy
 msgid "Reading author..."
-msgstr "Caricamento archi..."
+msgstr "Lettura autore..."
 
 #: common/dialogs/git/git_commit_pane.cpp:804 common/git/libgit_backend.cpp:472
 msgid "merge"
@@ -5561,14 +5556,12 @@ msgid "cherry-pick"
 msgstr ""
 
 #: common/dialogs/git/git_commit_pane.cpp:807 common/git/libgit_backend.cpp:474
-#, fuzzy
 msgid "revert"
-msgstr "Ripristina"
+msgstr "ripristina"
 
 #: common/dialogs/git/git_commit_pane.cpp:808
-#, fuzzy
 msgid "git operation"
-msgstr "Origine forature"
+msgstr "operazione git"
 
 #: common/dialogs/git/git_commit_pane.cpp:817
 msgid "Abandon Merge"
@@ -5583,21 +5576,18 @@ msgid "Abandon Cherry-pick"
 msgstr ""
 
 #: common/dialogs/git/git_commit_pane.cpp:820
-#, fuzzy
 msgid "Abandon Revert"
-msgstr "Ripristina"
+msgstr "Abbandona il ripristino"
 
 #: common/dialogs/git/git_commit_pane.cpp:821
-#, fuzzy
 msgid "Abandon Operation"
-msgstr "Opzione"
+msgstr "Abbandona operazione"
 
 #: common/dialogs/git/git_commit_pane.cpp:848
 #: common/dialogs/git/git_commit_pane.cpp:1983
 #: common/dialogs/git/git_commit_pane_base.cpp:121
-#, fuzzy
 msgid "Get Changes"
-msgstr "Catene di net"
+msgstr "Ottieni i cambiamenti"
 
 #: common/dialogs/git/git_commit_pane.cpp:853
 msgid "The tracked branch has commits this project does not have."
@@ -5608,9 +5598,8 @@ msgstr ""
 #: common/dialogs/git/panel_git_branches.cpp:48
 #: common/dialogs/git/panel_git_history.cpp:303
 #: common/dialogs/git/panel_git_tags.cpp:39
-#, fuzzy
 msgid "Commit"
-msgstr "C&ommit"
+msgstr "Commit"
 
 #: common/dialogs/git/git_commit_pane.cpp:880
 msgid "Amend"
@@ -5638,17 +5627,15 @@ msgid "Name the new branch, or untick Create a new branch."
 msgstr ""
 
 #: common/dialogs/git/git_commit_pane.cpp:909
-#, fuzzy
 msgid "Tick a file to commit it."
-msgstr "Fallito il commit dei cambiamenti."
+msgstr "Seleziona un file per farne il commit."
 
 #: common/dialogs/git/git_commit_pane.cpp:922
-#, fuzzy
 msgid ""
 "The open editors have unsaved changes. Committing offers to save them first."
 msgstr ""
-"Impossibile fare il rebase: sono presenti modifiche non ancora salvate. Si "
-"prega prima di eseguirne il commit o di archiviarle."
+"Gli editor aperti contengono modifiche non salvate. L'operazione di commit "
+"propone di salvarle innanzitutto."
 
 #: common/dialogs/git/git_commit_pane.cpp:931
 msgid ""
@@ -5657,18 +5644,16 @@ msgid ""
 msgstr ""
 
 #: common/dialogs/git/git_commit_pane.cpp:1037
-#, fuzzy
 msgid "Not on a branch"
-msgstr "Passa a diramazione "
+msgstr "Non su un branch"
 
 #: common/dialogs/git/git_commit_pane.cpp:1037
 msgid "No commits yet"
 msgstr ""
 
 #: common/dialogs/git/git_commit_pane.cpp:1050
-#, fuzzy
 msgid "Recent messages"
-msgstr "Visualizza messaggi"
+msgstr "Messaggi recenti"
 
 #: common/dialogs/git/git_commit_pane.cpp:1119
 #, c-format
@@ -5676,15 +5661,11 @@ msgid "Changes to Commit (%d of %d)"
 msgstr ""
 
 #: common/dialogs/git/git_commit_pane.cpp:1126
-#, fuzzy, c-format
+#, c-format
 msgid "%d file will be committed"
 msgid_plural "%d files will be committed"
-msgstr[0] ""
-"\n"
-"%s impronte verranno riannotate."
-msgstr[1] ""
-"\n"
-"%s impronte verranno riannotate."
+msgstr[0] "%d file verrà sottoposto a commit"
+msgstr[1] "%d file verranno sottoposti a commit"
 
 #: common/dialogs/git/git_commit_pane.cpp:1127
 #, c-format
@@ -5695,9 +5676,8 @@ msgstr[1] ""
 
 #: common/dialogs/git/git_commit_pane.cpp:1149
 #: common/dialogs/git/panel_git_history.cpp:454
-#, fuzzy
 msgid "Show History for This File"
-msgstr "Mostra o nascondi questo strato"
+msgstr "Mostra cronologia per questo file"
 
 #: common/dialogs/git/git_commit_pane.cpp:1151
 #: common/dialogs/git/git_commit_pane.cpp:1238
@@ -5712,9 +5692,8 @@ msgstr "Annulla modifiche"
 #: common/dialogs/git/git_commit_pane.cpp:1197
 #: common/dialogs/git/git_commit_pane.cpp:1732
 #: common/dialogs/git/git_commit_pane.cpp:2569
-#, fuzzy
 msgid "Checking changes..."
-msgstr "Controllo angoli piste..."
+msgstr "Controllo modifiche..."
 
 #: common/dialogs/git/git_commit_pane.cpp:1207
 msgid ""
@@ -5748,9 +5727,8 @@ msgid ""
 msgstr ""
 
 #: common/dialogs/git/git_commit_pane.cpp:1239
-#, fuzzy
 msgid "Resolve"
-msgstr "Risorse"
+msgstr "Risolvi"
 
 #: common/dialogs/git/git_commit_pane.cpp:1240
 #: common/dialogs/rule_editor_dialog_base.cpp:474
@@ -5764,9 +5742,9 @@ msgid "Move to Trash"
 msgstr "Sposta nel cestino"
 
 #: common/dialogs/git/git_commit_pane.cpp:1272
-#, fuzzy, c-format
+#, c-format
 msgid "Could not discard the changes to '%s'."
-msgstr "Impossibile creare la cartella '%s'."
+msgstr "Impossibile abbandonare i cambiamenti a '%s'."
 
 #: common/dialogs/git/git_commit_pane.cpp:1293
 #, c-format
@@ -5780,9 +5758,8 @@ msgstr ""
 #: common/dialogs/git/git_commit_pane.cpp:2132
 #: common/dialogs/git/git_commit_pane.cpp:2680
 #: common/dialogs/git/git_commit_pane.cpp:2699 common/git/kigit_failure.cpp:345
-#, fuzzy
 msgid "Cancelled."
-msgstr "Annullato"
+msgstr "Annullato."
 
 #: common/dialogs/git/git_commit_pane.cpp:1352
 msgid "Cancelling. A stalled connection stops only when it times out."
@@ -5795,29 +5772,25 @@ msgstr ""
 
 #: common/dialogs/git/git_commit_pane.cpp:1425
 #: common/dialogs/git/panel_git_branches.cpp:460
-#, fuzzy
 msgid "No remote is configured to push to."
-msgstr "Nessun fornitore remoto configurato."
+msgstr "Non configurato alcun repository remoto verso cui effettuare il push."
 
 #: common/dialogs/git/git_commit_pane.cpp:1431
-#, fuzzy
 msgid "There are no commits to push."
-msgstr "Il gruppo selezionato non contiene impronte da posizionare."
+msgstr "Non ci sono commit da inviare."
 
 #: common/dialogs/git/git_commit_pane.cpp:1464
 #: common/dialogs/git/git_commit_pane.cpp:2165
-#, fuzzy
 msgid "Checking working files..."
-msgstr "Controllo riempimenti zone..."
+msgstr "Controllo file di lavoro..."
 
 #: common/dialogs/git/git_commit_pane.cpp:1483
-#, fuzzy
 msgid ""
 "The open editors have unsaved changes. Save or revert them first, so it is "
 "clear what is being abandoned."
 msgstr ""
-"Le seguenti regole presentano modifiche non salvate:\n"
-"\n"
+"Gli editor aperti contengono modifiche non salvate. Salvarle o annullarle, "
+"in modo che sia chiaro cosa verrà abbandonato."
 
 #: common/dialogs/git/git_commit_pane.cpp:1494
 #, c-format
@@ -5836,9 +5809,9 @@ msgid ""
 msgstr ""
 
 #: common/dialogs/git/git_commit_pane.cpp:1528
-#, fuzzy, c-format
+#, c-format
 msgid "Could not abandon the %s."
-msgstr "Impossibile leggere il file: %s"
+msgstr "Impossibile abbandonare %s."
 
 #: common/dialogs/git/git_commit_pane.cpp:1534
 msgid "Back at the last commit."
