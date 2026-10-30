@@ -25,7 +25,7 @@ msgstr ""
 "Project-Id-Version: KiCad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:00-0700\n"
-"PO-Revision-Date: 2026-10-29 20:58+0000\n"
+"PO-Revision-Date: 2026-10-30 23:51+0000\n"
 "Last-Translator: Nikita Zimin <nzeemin@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Russian <https://hosted.weblate.org/projects/kicad/v10/ru/>\n"
 "Language: ru\n"
@@ -6482,7 +6482,7 @@ msgstr "Не удалось открыть файл."
 
 #: common/drawing_sheet/drawing_sheet_parser.cpp:1010
 msgid "Drawing sheet was not fully read."
-msgstr "Форматная рамка '%s' была прочитана не полностью."
+msgstr "Форматная рамка была прочитана не полностью."
 
 #: common/drawing_sheet/drawing_sheet_parser.cpp:1037
 msgid "Ran out of memory."
@@ -19223,7 +19223,7 @@ msgstr "Не удалось создать выходной каталог '%s'.
 #: pcbnew/pcbnew_jobs_handler.cpp:2191
 #, c-format
 msgid "Exporting %s"
-msgstr "Экспорт %s"
+msgstr "Экспортируем %s"
 
 #: eeschema/eeschema_jobs_handler.cpp:1220 pcbnew/pcbnew_jobs_handler.cpp:2068
 msgid "Output path must not conflict with existing path\n"
@@ -22192,9 +22192,9 @@ msgid "Invalid library ID"
 msgstr "Неверный идентификатор библиотеки"
 
 #: eeschema/sch_io/ltspice/ltspice_schematic.cpp:132
-#, fuzzy, c-format
+#, c-format
 msgid "Missing '%s' schematic file"
-msgstr "Файлы схем LTspice"
+msgstr "Отсутствует файл схемы '%s'"
 
 #: eeschema/sch_io/ltspice/ltspice_schematic.cpp:369
 #, c-format
@@ -22255,14 +22255,15 @@ msgid "Expecting CELL or BLOCK"
 msgstr "Ожидалось CELL или BLOCK"
 
 #: eeschema/sch_io/ltspice/ltspice_schematic.cpp:999
-#, fuzzy, c-format
+#, c-format
 msgid "Missing symbol file '%s.asy', referenced from '%s' at line %d"
-msgstr "Отсутствует поле символа '%s' в посад. месте"
+msgstr ""
+"Отсутствует файл символа '%s.asy', на который ссылается '%s' в строке %d"
 
 #: eeschema/sch_io/ltspice/ltspice_schematic.cpp:1004
-#, fuzzy, c-format
+#, c-format
 msgid "Unable to read '%s'"
-msgstr "Не удалось прочитать файл '%s'"
+msgstr "Не удалось прочитать '%s'"
 
 #: eeschema/sch_io/ltspice/sch_io_ltspice.cpp:129
 #, c-format
@@ -30873,7 +30874,7 @@ msgid ""
 "Netlist output format, valid options: kicadsexpr, kicadxml, cadstar, "
 "orcadpcb2, spice, spicemodel, pads, allegro"
 msgstr ""
-"Формат вывода класса цепей, доступные варианты: kicadsexpr, kicadxml, "
+"Формат вывода списка цепей, доступные варианты: kicadsexpr, kicadxml, "
 "cadstar, orcadpcb2, spice, spicemodel, pads, allegro"
 
 #: kicad/cli/command_sch_export_plot.cpp:62
@@ -37620,14 +37621,12 @@ msgstr ""
 "нельзя будет изменить."
 
 #: pcbnew/dialogs/dialog_board_setup.cpp:302
-#, fuzzy
 msgid "Discard changes to custom rules?"
-msgstr "Отменить изменения"
+msgstr "Отбросить изменения в особых правилах?"
 
 #: pcbnew/dialogs/dialog_board_setup.cpp:303
-#, fuzzy
 msgid "Discard Changes"
-msgstr "&Забыть Изменения"
+msgstr "Отбросить изменения"
 
 #: pcbnew/dialogs/dialog_board_setup.cpp:443
 #, c-format
@@ -43398,7 +43397,7 @@ msgstr "Начало"
 #: pcbnew/dialogs/dialog_shape_properties.cpp:930
 #: pcbnew/dialogs/dialog_shape_properties.cpp:953
 msgid "End Point"
-msgstr "Конец"
+msgstr "Конечная точка"
 
 #: pcbnew/dialogs/dialog_shape_properties.cpp:914
 #: pcbnew/dialogs/dialog_shape_properties.cpp:929
@@ -47197,7 +47196,7 @@ msgstr "Проверяется макс. длина %s без взаимной �
 #: pcbnew/drc/drc_engine.cpp:1419
 #, c-format
 msgid "Checking %s max skew: %s."
-msgstr "Проверка макc. сдвига фаз %s: %s."
+msgstr "Проверка макc. наклона %s: %s."
 
 #: pcbnew/drc/drc_engine.cpp:1425
 #, c-format
@@ -52176,7 +52175,7 @@ msgstr "Каталог посад. места не найден: '%s'."
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:1136
 #, c-format
 msgid "Record of unknown type: '%d'."
-msgstr "Record неизвестного типа: '%d'."
+msgstr "Запись неизвестного типа: '%d'."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:1457
 msgid "Loading extended primitive information data..."
@@ -52267,7 +52266,7 @@ msgstr "Проигнорирована размерная линия типа %d
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:2780
 #, c-format
 msgid "File not found: '%s'. 3D-model not imported."
-msgstr "Файл не найден: '%s'. 3D-модели не импортированы."
+msgstr "Файл не найден: '%s'. 3D-модель не импортирована."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:2936
 msgid "Loading nets..."
@@ -52364,7 +52363,7 @@ msgstr "Посад. место %s содержит полигон типа %d (�
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:3817
 msgid "Loading zone fills..."
-msgstr "Построение заливок зон..."
+msgstr "Загрузка заливок зон..."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:3892
 msgid "Loading arcs..."
@@ -52389,7 +52388,7 @@ msgstr ""
 msgid "Footprint %s pad %s is not marked as multilayer, but is a TH pad."
 msgstr ""
 "У посад. места %s конт. пл. %s не обозначена как многослойная, но является "
-"кон. пл. сквозного монтажа."
+"конт. пл. сквозного монтажа."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:4398
 #, c-format
@@ -52538,7 +52537,7 @@ msgstr "Загрузка надписей..."
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:6106
 #, c-format
 msgid "Unknown textbox justification %d, aText %s"
-msgstr "Неизвестное обоснование текстового поля %d, aText %s"
+msgstr "Неизвестное выравнивание текстового поля %d, aText %s"
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:6277
 msgid "Loading rectangles..."
@@ -52554,7 +52553,7 @@ msgstr "Файлы платы Altium Circuit Maker"
 
 #: pcbnew/pcb_io/altium/pcb_io_altium_circuit_studio.h:37
 msgid "Altium Circuit Studio PCB files"
-msgstr "Файлы схемы Altium Circuit Studio"
+msgstr "Файлы печатной платы Altium Circuit Studio"
 
 #: pcbnew/pcb_io/altium/pcb_io_altium_designer.cpp:450
 #, c-format
@@ -53846,7 +53845,7 @@ msgstr "Начало импорта PADS PCB"
 #: pcbnew/pcb_io/pads/pcb_io_pads.cpp:521
 #, c-format
 msgid "Footprint '%s' not found in decal list, part skipped"
-msgstr "Посад. место '%s' не найдено в списке декалей, часть пропущена"
+msgstr "Посад. место '%s' не найдено в списке декалей, компонент пропущен"
 
 #: pcbnew/pcb_io/pads/pcb_io_pads.cpp:1094
 #, c-format
