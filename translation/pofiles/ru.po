@@ -25,7 +25,7 @@ msgstr ""
 "Project-Id-Version: KiCad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:00-0700\n"
-"PO-Revision-Date: 2026-10-30 23:51+0000\n"
+"PO-Revision-Date: 2026-11-01 01:51+0000\n"
 "Last-Translator: Nikita Zimin <nzeemin@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Russian <https://hosted.weblate.org/projects/kicad/v10/ru/>\n"
 "Language: ru\n"
@@ -1037,31 +1037,31 @@ msgstr "Показать или скрыть %s"
 #: pcbnew/widgets/appearance_controls.cpp:2727
 #, c-format
 msgid "Presets (%s+Tab):"
-msgstr "Наборы слоёв (%s+Tab):"
+msgstr "Пресеты (%s+Tab):"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:734
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:1787
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:2219
 #: pcbnew/widgets/appearance_controls.cpp:2770
 msgid "Save preset..."
-msgstr "Сохранить набор слоёв..."
+msgstr "Сохранить пресет..."
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:735
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:1788
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:2220
 #: pcbnew/widgets/appearance_controls.cpp:2771
 msgid "Delete preset..."
-msgstr "Удалить набор слоёв..."
+msgstr "Удалить пресет..."
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:827
 #: pcbnew/widgets/appearance_controls.cpp:2872
 msgid "Layer preset name:"
-msgstr "Имя нового набора слоёв:"
+msgstr "Имя пресета слоёв:"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:828
 #: pcbnew/widgets/appearance_controls.cpp:2873
 msgid "Save Layer Preset"
-msgstr "Сохранить набор слоёв"
+msgstr "Сохранить пресет слоёв"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:843
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:1955
@@ -1075,21 +1075,21 @@ msgstr "Перезаписать пресет?"
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:2385
 #: pcbnew/widgets/appearance_controls.cpp:2935
 msgid "Presets"
-msgstr "Наборы слоёв"
+msgstr "Пресеты"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:879
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:1994
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:2397
 #: pcbnew/widgets/appearance_controls.cpp:2947
 msgid "Delete Preset"
-msgstr "Удалить набор"
+msgstr "Удалить пресет"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:880
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:1995
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:2398
 #: pcbnew/widgets/appearance_controls.cpp:2948
 msgid "Select preset:"
-msgstr "Выбор набора:"
+msgstr "Выберите пресет:"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:956
 #: pcbnew/widgets/appearance_controls.cpp:3057
@@ -1135,7 +1135,7 @@ msgstr "Выбор вида:"
 #: 3d-viewer/dialogs/appearance_controls_3D_base.cpp:39
 #: pcbnew/widgets/appearance_controls_base.cpp:161
 msgid "Presets (Ctrl+Tab):"
-msgstr "Наборы слоев (Ctrl+Tab):"
+msgstr "Пресеты (Ctrl+Tab):"
 
 #: 3d-viewer/dialogs/appearance_controls_3D_base.cpp:58
 #: pcbnew/widgets/appearance_controls_base.cpp:180
@@ -3955,7 +3955,7 @@ msgstr "Сдвинуть вниз"
 #: common/dialogs/eda_view_switcher_base.cpp:19
 #: common/dialogs/eda_view_switcher_base.h:40
 msgid "View Preset Switcher"
-msgstr "Переключение набора слоёв"
+msgstr "Переключение пресета вида"
 
 #: common/dialogs/git/dialog_git_commit.cpp:41
 msgid "Commit Changes"
@@ -4607,7 +4607,7 @@ msgstr "Тема приложения:"
 
 #: common/dialogs/panel_common_settings_base.cpp:330
 msgid "Scaling"
-msgstr "Масштаб"
+msgstr "Масштабирование"
 
 #: common/dialogs/panel_common_settings_base.cpp:345
 #: eeschema/dialogs/panel_eeschema_editing_options_base.cpp:20
@@ -9637,7 +9637,7 @@ msgstr "Тип таблицы библиотеки некорректен"
 #: common/libraries/library_table.cpp:309
 #, c-format
 msgid "Library table '%s' is read-only"
-msgstr "Таблица библиотек '%s' доступна только для чтения."
+msgstr "Таблица библиотек '%s' доступна только для чтения"
 
 #: common/libraries/library_table_parser.cpp:171
 #, c-format
@@ -9652,7 +9652,7 @@ msgstr "Синтаксическая ошибка в строке %zu, стол�
 
 #: common/libraries/library_table_parser.cpp:219
 msgid "An unexpected error occurred while reading library table"
-msgstr "При чтении таблицы библиотек произошла неожиданная ошибка."
+msgstr "При чтении таблицы библиотек произошла неожиданная ошибка"
 
 #: common/local_history.cpp:1701
 msgid "Compacting local history..."
@@ -9723,7 +9723,7 @@ msgstr ""
 "Неверный ID посад. места в\n"
 "файл: '%s'\n"
 "строка: %d\n"
-"позиция: %d."
+"позиция: %d"
 
 #: common/netlist_reader/kicad_netlist_reader.cpp:765
 #: pcbnew/netlist_reader/kicad_netlist_reader.cpp:959
@@ -13803,7 +13803,7 @@ msgstr "Править карту конфликтов выводов..."
 #: eeschema/dialogs/dialog_erc.cpp:814 eeschema/dialogs/dialog_erc.cpp:820
 #: eeschema/dialogs/dialog_erc.cpp:827
 msgid "Open the Schematic Setup dialog"
-msgstr "Открыть диалог Параметры схемы..."
+msgstr "Открыть диалог «Параметры схемы»"
 
 #: eeschema/dialogs/dialog_erc.cpp:819 pcbnew/dialogs/dialog_drc.cpp:822
 msgid "Edit violation severities..."
@@ -15860,12 +15860,11 @@ msgid "Plot Current Page"
 msgstr "Чертить текущий лист"
 
 #: eeschema/dialogs/dialog_plot_schematic.cpp:90
-#, fuzzy
 msgid ""
 "Target file for the plot. Can be absolute or relative to the schematic main "
 "file location."
 msgstr ""
-"Целевой путь для файлов чертежа. Может быть абсолютным или относительным к "
+"Целевой файл для чертежа. Может быть абсолютным или относительным к "
 "расположению основного файла схемы."
 
 #: eeschema/dialogs/dialog_plot_schematic.cpp:211
@@ -16399,11 +16398,11 @@ msgstr "Шаблоны имён полей"
 
 #: eeschema/dialogs/dialog_sch_import_settings_base.cpp:57
 msgid "BOM presets"
-msgstr "Предустановки BOM"
+msgstr "Пресеты BOM"
 
 #: eeschema/dialogs/dialog_sch_import_settings_base.cpp:60
 msgid "BOM format presets"
-msgstr "Предварительные настройки формата BOM"
+msgstr "Пресеты формата BOM"
 
 #: eeschema/dialogs/dialog_sch_import_settings_base.cpp:63
 #: pcbnew/dialogs/dialog_import_settings_base.cpp:90
@@ -19447,7 +19446,7 @@ msgstr "Символ '%s' не совпадает с копией в библи�
 #: eeschema/erc/erc.cpp:1921
 #, c-format
 msgid "'%s' is not a valid footprint identifier"
-msgstr "'%s' не является допустимым идентификатором посадочного места."
+msgstr "'%s' не является допустимым идентификатором посадочного места"
 
 #: eeschema/erc/erc.cpp:1935
 #: pcbnew/drc/drc_test_provider_library_parity.cpp:1115
@@ -19459,13 +19458,13 @@ msgstr "Текущая конфигурация не включает библи
 #: pcbnew/drc/drc_test_provider_library_parity.cpp:1129
 #, c-format
 msgid "The footprint library '%s' is not enabled in the current configuration"
-msgstr "Библиотека посадочных мест '%s' не включена в текущей конфигурации."
+msgstr "Библиотека посадочных мест '%s' не включена в текущей конфигурации"
 
 #: eeschema/erc/erc.cpp:1953
 #: pcbnew/drc/drc_test_provider_library_parity.cpp:1180
 #, c-format
 msgid "Footprint '%s' not found in library '%s'"
-msgstr "Посадочное место '%s' не найдено в библиотеке '%s'."
+msgstr "Посадочное место '%s' не найдено в библиотеке '%s'"
 
 #: eeschema/erc/erc.cpp:2023
 #, c-format
@@ -22152,7 +22151,7 @@ msgstr "Неверное имя вывода листа"
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.cpp:2940
 msgid "Schematic polyline has too few points"
-msgstr "Полилиния схемы содержит слишком мало точек."
+msgstr "Полилиния схемы содержит слишком мало точек"
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.cpp:3029
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.cpp:3049
@@ -22170,15 +22169,15 @@ msgstr "Неверный идентификатор библиотеки сим�
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.cpp:4004
 msgid "Missing sheet name property"
-msgstr "Отсутствует свойство имени листа."
+msgstr "Отсутствует свойство имени листа"
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.cpp:4010
 msgid "Missing sheet file property"
-msgstr "Отсутствует свойство файла листа."
+msgstr "Отсутствует свойство файла листа"
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.cpp:5104
 msgid "Invalid table: no cells defined"
-msgstr "Недопустимая таблица: не определено ни одной ячейки."
+msgstr "Недопустимая таблица: не определено ни одной ячейки"
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.cpp:5229
 #: pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr_parser.cpp:7149
@@ -23718,11 +23717,11 @@ msgstr "Отсутствует или недопустимо значение Pu
 
 #: eeschema/sim/kibis/ibis_parser.cpp:628
 msgid "Missing or invalid GND Clamp Reference value."
-msgstr "Отсутствует или недопустимо значение GND Clamp Reference"
+msgstr "Отсутствует или недопустимо значение GND Clamp Reference."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:637
 msgid "Missing or invalid POWER Clamp Reference value."
-msgstr "Отсутствует или недопустимо значение POWER Clamp Reference"
+msgstr "Отсутствует или недопустимо значение POWER Clamp Reference."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:647
 msgid "Voltage Range or Reference is missing."
@@ -28449,10 +28448,10 @@ msgid ""
 "\n"
 "Only passive R, L, C models and voltage and current sources may be tuned."
 msgstr ""
-"'%s имеет модель симуляции типа '%s %s'.\n"
+"%s имеет модель симуляции типа '%s %s'.\n"
 "\n"
-"Могут настраиваться только пассивные модели R, L, C и источники напряжения и "
-"тока.'"
+"Настраивать можно только пассивные модели R, L, C и источники напряжения и "
+"тока."
 
 #: eeschema/widgets/tuner_slider.cpp:140
 #: eeschema/widgets/tuner_slider_base.cpp:39
@@ -29795,9 +29794,8 @@ msgid "Add new library to project library table"
 msgstr "Добавить новую библиотеку в таблицу библиотек проекта"
 
 #: include/widgets/filedlg_hook_relative_path.h:65
-#, fuzzy
 msgid "Use relative path"
-msgstr "Использовать относительный путь?"
+msgstr "Использовать относительный путь"
 
 #: include/widgets/filedlg_import_non_kicad.h:38
 msgid "Show import issues"
@@ -30573,11 +30571,11 @@ msgstr ""
 
 #: kicad/cli/command_pcb_export_ps.cpp:121
 msgid "X scale adjust for exact scale."
-msgstr "Установка точного масштаба по оси X"
+msgstr "Установка точного масштаба по оси X."
 
 #: kicad/cli/command_pcb_export_ps.cpp:127
 msgid "Y scale adjust for exact scale."
-msgstr "Установка точного масштаба по оси Y"
+msgstr "Установка точного масштаба по оси Y."
 
 #: kicad/cli/command_pcb_export_ps.cpp:133
 msgid "Force A4 paper size."
@@ -42492,12 +42490,11 @@ msgid "Generate Drill Files..."
 msgstr "Сформировать файлы сверловки..."
 
 #: pcbnew/dialogs/dialog_plot.cpp:478
-#, fuzzy
 msgid ""
 "Target file for the plot. Can be absolute or relative to the board file "
 "location."
 msgstr ""
-"Целевой путь для файлов чертежа. Может быть абсолютным или относительным к "
+"Целевой файл для чертежа. Может быть абсолютным или относительным к "
 "расположению файла платы."
 
 #: pcbnew/dialogs/dialog_plot.cpp:704
@@ -49182,7 +49179,7 @@ msgid ""
 "'%s'."
 msgstr ""
 "Создан файл списка цепей IPC-D-356:\n"
-"'%s'"
+"'%s'."
 
 #: pcbnew/exporters/export_footprint_associations.cpp:76
 msgid "Save Footprint Association File"
@@ -50143,9 +50140,9 @@ msgstr ""
 "местами"
 
 #: pcbnew/footprint_libraries_utils.cpp:842
-#, fuzzy, c-format
+#, c-format
 msgid "Footprint '%s' could not be saved to library '%s'."
-msgstr "Посадочное место '%s' не найдено в библиотеке '%s'."
+msgstr "Не удалось сохранить посад. место '%s' в библиотеку '%s'."
 
 #: pcbnew/footprint_libraries_utils.cpp:873
 #: pcbnew/footprint_viewer_frame.cpp:752
@@ -51903,19 +51900,16 @@ msgid "Arrow Direction"
 msgstr "Направление стрелки"
 
 #: pcbnew/pcb_dimension.cpp:1974
-#, fuzzy
 msgid "Arrow Length"
-msgstr "Длина стрелки:"
+msgstr "Длина стрелки"
 
 #: pcbnew/pcb_dimension.cpp:1980
-#, fuzzy
 msgid "Extension Line Offset"
-msgstr "Отступ от точки измерения:"
+msgstr "Смещение выносной линии"
 
 #: pcbnew/pcb_dimension.cpp:1988
-#, fuzzy
 msgid "Text Position"
-msgstr "Позиция текста:"
+msgstr "Положение текста"
 
 #: pcbnew/pcb_dimension.cpp:1999
 msgid "Keep Aligned with Dimension"
@@ -54397,7 +54391,7 @@ msgstr "удалённый поясок"
 
 #: pcbnew/pcb_track.cpp:1859
 msgid "Via diameter is too small."
-msgstr "Диаметр перех. отв. слишком мал"
+msgstr "Диаметр перех. отв. слишком мал."
 
 #: pcbnew/pcb_track.cpp:1866
 msgid "Via drill is too small."
@@ -54973,9 +54967,9 @@ msgid "Error loading drawing sheet '%s': %s"
 msgstr "Ошибка при загрузке листа чертежа '%s': %s"
 
 #: pcbnew/python/scripting/pcbnew_scripting_helpers.cpp:338
-#, fuzzy, c-format
+#, c-format
 msgid "Cannot save board '%s': %s"
-msgstr "Не удалось импортировать символ '%s': %s"
+msgstr "Не удалось сохранить плату '%s': %s"
 
 #: pcbnew/python/scripting/pcbnew_scripting_helpers.cpp:344
 #, c-format
@@ -58948,7 +58942,7 @@ msgstr ""
 #: pcbnew/tools/pcb_control.cpp:1805
 #, c-format
 msgid "Applied design block layout to %d of %d group(s)."
-msgstr "Применена компоновка дизайн-блока к %d из %d группам"
+msgstr "Компоновка дизайн-блока применена к %d из %d групп."
 
 #: pcbnew/tools/pcb_control.cpp:1812
 #, c-format
@@ -59483,10 +59477,10 @@ msgid ""
 "Successive Tabs while holding %s down will cycle through presets in the "
 "popup."
 msgstr ""
-"Сохранение и восстановление комбинаций видимости слоев.\n"
+"Сохранение и восстановление комбинаций видимости слоёв.\n"
 "Используйте %s+Tab для активации селектора.\n"
-"Последующие нажатия Tab при удержании %s приводят к циклическому переходу по "
-"наборам во всплывающем окне."
+"Последовательные нажатия Tab при удержании %s переключают пресеты во "
+"всплывающем окне."
 
 #: pcbnew/widgets/appearance_controls.cpp:462
 #, c-format
