@@ -27,7 +27,7 @@ msgstr ""
 "Project-Id-Version: KiCad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-10-31 00:51+0000\n"
+"PO-Revision-Date: 2026-11-01 01:51+0000\n"
 "Last-Translator: Nikita Zimin <nzeemin@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Russian <https://hosted.weblate.org/projects/kicad/master-"
 "source/ru/>\n"
@@ -757,14 +757,12 @@ msgid "Show back fabrication layer"
 msgstr "Показать задний Fab слой"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:81
-#, fuzzy
 msgid "Show front courtyard layer"
-msgstr "Перекрытие областей установки посад. мест"
+msgstr "Показать верхний слой области установки"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:82
-#, fuzzy
 msgid "Show back courtyard layer"
-msgstr "Перекрытие областей установки посад. мест"
+msgstr "Показать нижний слой области установки"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:83
 msgid "Show user defined layer 1"
@@ -1087,14 +1085,12 @@ msgid "Hide All Copper Layers"
 msgstr "Скрыть все слои меди"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:281
-#, fuzzy
 msgid "Show All Inner Layers"
-msgstr "Показать только внутренние слои"
+msgstr "Показать все внутренние слои"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:282
-#, fuzzy
 msgid "Hide All Inner Layers"
-msgstr "Скрыть все слои меди"
+msgstr "Скрыть все внутренние слои"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:668
 msgid "Left double click or middle click to change color"
@@ -1115,39 +1111,39 @@ msgid "Show or hide %s"
 msgstr "Показать или скрыть %s"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:760
-#, fuzzy, c-format
+#, c-format
 msgid "Show %s"
-msgstr "Показать страницу %s"
+msgstr "Показать %s"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:837
 #: pcbnew/widgets/appearance_controls.cpp:2758
 #, c-format
 msgid "Presets (%s+Tab):"
-msgstr "Наборы слоёв (%s+Tab):"
+msgstr "Пресеты (%s+Tab):"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:854
 #: common/dialogs/dialog_fields_table.cpp:1753
 #: common/dialogs/dialog_fields_table.cpp:2149
 #: pcbnew/widgets/appearance_controls.cpp:2801
 msgid "Save preset..."
-msgstr "Сохранить набор слоёв..."
+msgstr "Сохранить пресет..."
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:855
 #: common/dialogs/dialog_fields_table.cpp:1754
 #: common/dialogs/dialog_fields_table.cpp:2150
 #: pcbnew/widgets/appearance_controls.cpp:2802
 msgid "Delete preset..."
-msgstr "Удалить набор слоёв..."
+msgstr "Удалить пресет..."
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:947
 #: pcbnew/widgets/appearance_controls.cpp:2908
 msgid "Layer preset name:"
-msgstr "Имя нового набора слоёв:"
+msgstr "Имя пресета слоёв:"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:948
 #: pcbnew/widgets/appearance_controls.cpp:2909
 msgid "Save Layer Preset"
-msgstr "Сохранить набор слоёв"
+msgstr "Сохранить пресет слоёв"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:963
 #: common/dialogs/dialog_fields_table.cpp:1923
@@ -1161,21 +1157,21 @@ msgstr "Перезаписать пресет?"
 #: common/dialogs/dialog_fields_table.cpp:2298
 #: pcbnew/widgets/appearance_controls.cpp:2971
 msgid "Presets"
-msgstr "Наборы слоёв"
+msgstr "Пресеты"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:999
 #: common/dialogs/dialog_fields_table.cpp:1962
 #: common/dialogs/dialog_fields_table.cpp:2310
 #: pcbnew/widgets/appearance_controls.cpp:2983
 msgid "Delete Preset"
-msgstr "Удалить набор"
+msgstr "Удалить пресет"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:1000
 #: common/dialogs/dialog_fields_table.cpp:1963
 #: common/dialogs/dialog_fields_table.cpp:2311
 #: pcbnew/widgets/appearance_controls.cpp:2984
 msgid "Select preset:"
-msgstr "Выбор набора:"
+msgstr "Выберите пресет:"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:1076
 #: pcbnew/widgets/appearance_controls.cpp:3096
@@ -1221,7 +1217,7 @@ msgstr "Выбор вида:"
 #: 3d-viewer/dialogs/appearance_controls_3D_base.cpp:39
 #: pcbnew/widgets/appearance_controls_base.cpp:161
 msgid "Presets (Ctrl+Tab):"
-msgstr "Наборы слоев (Ctrl+Tab):"
+msgstr "Пресеты (Ctrl+Tab):"
 
 #: 3d-viewer/dialogs/appearance_controls_3D_base.cpp:58
 #: pcbnew/widgets/appearance_controls_base.cpp:180
@@ -1795,17 +1791,17 @@ msgid "Align"
 msgstr "Выровнять"
 
 #: 3d-viewer/dialogs/panel_preview_3d_model.cpp:592
-#, fuzzy
 msgid "Cancel alignment"
-msgstr "Вертикальное выравнивание"
+msgstr "Отменить выравнивание"
 
 #: 3d-viewer/dialogs/panel_preview_3d_model.cpp:596
 msgid "Click the model face that sits on the board. Press Esc to cancel."
-msgstr ""
+msgstr "Щёлкните грань модели, которая лежит на плате. Нажмите Esc для отмены."
 
 #: 3d-viewer/dialogs/panel_preview_3d_model.cpp:629
 msgid "Click the footprint pad for that contact. Press Esc to cancel."
 msgstr ""
+"Щёлкните конт. пл. посад. места для этого контакта. Нажмите Esc для отмены."
 
 #: 3d-viewer/dialogs/panel_preview_3d_model.cpp:730
 #, c-format
@@ -1901,7 +1897,7 @@ msgstr "Просмотр"
 
 #: 3d-viewer/dialogs/panel_preview_3d_model_base.cpp:186
 msgid "Align a STEP model face to a footprint pad"
-msgstr ""
+msgstr "Выровнять грань STEP-модели по конт. пл. посад. места"
 
 #: 3d-viewer/dialogs/panel_preview_3d_model_base.cpp:213
 msgid ""
@@ -2034,9 +2030,9 @@ msgid "Error allocating memory for potrace bitmap"
 msgstr "Возникла ошибка при выделении памяти для растрового изображения"
 
 #: common/bitmap_tracing.cpp:180
-#, fuzzy, c-format
+#, c-format
 msgid "Error allocating parameters: %s"
-msgstr "Ошибка загрузки посад. места: %s"
+msgstr "Ошибка выделения памяти для параметров: %s"
 
 #: common/bitmap_tracing.cpp:200
 #, c-format
@@ -2273,9 +2269,9 @@ msgid "table %s in database file %s is being modified by another user"
 msgstr "таблица %s в файле базы данных %s изменена другим пользователем"
 
 #: common/database/database_backend.cpp:59
-#, fuzzy, c-format
+#, c-format
 msgid "source type '%s' is only available on Windows"
-msgstr "Исходный файл \"%s\" не доступен"
+msgstr "тип источника '%s' доступен только под Windows"
 
 #: common/database/database_backend.cpp:67
 #, c-format
@@ -2380,14 +2376,14 @@ msgid "Design block library '%s' cannot be deleted."
 msgstr "Библиотека дизайн-блоков '%s' не может быть удалена."
 
 #: common/design_block_io.cpp:281
-#, fuzzy, c-format
+#, c-format
 msgid "Design block library folder '%s' could not be opened."
-msgstr "Не удалось создать папку дизайн-блока '%s'."
+msgstr "Не удалось открыть каталог библиотеки дизайн-блоков '%s'."
 
 #: common/design_block_io.cpp:307
-#, fuzzy, c-format
+#, c-format
 msgid "Design block '%s' does not exist in library '%s'."
-msgstr "Дизайн-блок '%s' уже существует в библиотеке '%s'."
+msgstr "Дизайн-блок '%s' не существует в библиотеке '%s'."
 
 #: common/design_block_io.cpp:352
 #, c-format
@@ -3073,9 +3069,8 @@ msgid "Configure Paths"
 msgstr "Настройка путей"
 
 #: common/dialogs/dialog_convert_image_to_outlines.cpp:33
-#, fuzzy
 msgid "Convert to Outlines"
-msgstr "Преобразовать в зону"
+msgstr "Преобразовать в контуры"
 
 #: common/dialogs/dialog_convert_image_to_outlines.cpp:41
 #: common/dialogs/dialog_import_gfx_base.cpp:232
@@ -4307,8 +4302,14 @@ msgid_plural ""
 "%zu conflicts still need a resolution. Pick Ours, Theirs, or Ancestor for "
 "each one."
 msgstr[0] ""
+"Остался %zu неразрешённый конфликт. Для каждого выберите «Наш», «Их» или «"
+"Предок»."
 msgstr[1] ""
+"Осталось %zu неразрешённых конфликта. Для каждого выберите «Наш», «Их» или «"
+"Предок»."
 msgstr[2] ""
+"Осталось %zu неразрешённых конфликтов. Для каждого выберите «Наш», «Их» или «"
+"Предок»."
 
 #: common/dialogs/dialog_kicad_merge_3way.cpp:228
 #: common/dialogs/dialog_kicad_merge_3way_base.h:66
@@ -4353,14 +4354,22 @@ msgid ""
 "Where both changed the same thing, your version is kept.\n"
 "Pick a side to take that version whole instead."
 msgstr ""
+"\n"
+"\n"
+"Обе стороны изменили этот элемент, и их правки объединены.\n"
+"Где обе стороны изменили одно и то же, сохраняется ваша версия.\n"
+"Выберите сторону, чтобы вместо этого взять эту версию целиком."
 
 #: common/dialogs/dialog_kicad_merge_3way.cpp:447
 msgid "Pick Ours, Theirs, or Ancestor to preview and keep that version."
 msgstr ""
+"Выберите «Наш», «Их» или «Предок», чтобы просмотреть и сохранить эту версию."
 
 #: common/dialogs/dialog_kicad_merge_3way_base.cpp:19
 msgid "Resolve each conflict by picking which side to keep, then click Apply."
 msgstr ""
+"Разрешите каждый конфликт, выбрав сторону, которую нужно оставить, затем "
+"нажмите «Применить»."
 
 #: common/dialogs/dialog_kicad_merge_3way_base.cpp:31
 #: eeschema/erc/erc_item.cpp:38
@@ -4368,14 +4377,12 @@ msgid "Conflicts"
 msgstr "Конфликты"
 
 #: common/dialogs/dialog_kicad_merge_3way_base.cpp:58
-#, fuzzy
 msgid "Pick a side"
-msgstr "Имя вывода внутри"
+msgstr "Выберите сторону"
 
 #: common/dialogs/dialog_kicad_merge_3way_base.cpp:60
-#, fuzzy
 msgid "Unresolved"
-msgstr "Неизвестно"
+msgstr "Не разрешено"
 
 #: common/dialogs/dialog_kicad_merge_3way_base.cpp:64
 msgid "Ours"
@@ -4451,7 +4458,7 @@ msgstr ""
 #: common/dialogs/dialog_page_settings.cpp:818
 #, c-format
 msgid "Remove the previously embedded drawing sheet file '%s'?"
-msgstr ""
+msgstr "Удалить ранее встроенный файл форматной рамки '%s'?"
 
 #: common/dialogs/dialog_page_settings_base.cpp:37
 #: eeschema/dialogs/dialog_tablecell_properties_base.cpp:197
@@ -5000,7 +5007,7 @@ msgstr "Сдвинуть вниз"
 #: common/dialogs/eda_view_switcher_base.cpp:19
 #: common/dialogs/eda_view_switcher_base.h:39
 msgid "View Preset Switcher"
-msgstr "Переключение набора слоёв"
+msgstr "Переключение пресета вида"
 
 #: common/dialogs/fields_view_controls_grid_data_model.cpp:29
 #: eeschema/sch_label.cpp:1431 eeschema/sch_label.h:401
@@ -5009,9 +5016,8 @@ msgid "Label"
 msgstr "Метка"
 
 #: common/dialogs/git/dialog_git_advanced_base.cpp:22
-#, fuzzy
 msgid "Repository:"
-msgstr "Репозиторий"
+msgstr "Репозиторий:"
 
 #: common/dialogs/git/dialog_git_advanced_base.cpp:33
 msgid "Branch:"
@@ -5021,9 +5027,8 @@ msgstr "Ветка:"
 #: common/dialogs/git/git_advanced_dialog.cpp:561
 #: common/dialogs/git/git_advanced_dialog.cpp:632
 #: common/dialogs/git/git_advanced_dialog.cpp:668
-#, fuzzy
 msgid "Fetch"
-msgstr "Контур"
+msgstr "Получить"
 
 #: common/dialogs/git/dialog_git_advanced_base.cpp:48
 msgid "Pull"
@@ -5039,9 +5044,8 @@ msgid "Advanced Git"
 msgstr "Расширенный Git"
 
 #: common/dialogs/git/dialog_git_credentials.cpp:38
-#, fuzzy
 msgid "Authentication is required to access the remote repository."
-msgstr "Аутентификация во внешнем репозитории не удалась."
+msgstr "Для доступа к внешнему репозиторию требуется аутентификация."
 
 #: common/dialogs/git/dialog_git_credentials.cpp:48
 #, c-format
@@ -5054,7 +5058,7 @@ msgstr "Пароль от ключа:"
 
 #: common/dialogs/git/dialog_git_credentials.cpp:115
 msgid "Leave empty if the key has no passphrase."
-msgstr ""
+msgstr "Оставьте пустым, если у ключа нет парольной фразы."
 
 #: common/dialogs/git/dialog_git_credentials.cpp:119
 #: common/dialogs/git/dialog_git_credentials_base.cpp:51
@@ -5113,16 +5117,15 @@ msgstr "Email:"
 
 #: common/dialogs/git/dialog_git_identity_base.h:44
 msgid "Introduce Yourself"
-msgstr ""
+msgstr "Представьтесь"
 
 #: common/dialogs/git/dialog_git_new_tag.cpp:47
 msgid "Enter a name for the tag."
 msgstr "Введите имя для тэга."
 
 #: common/dialogs/git/dialog_git_new_tag_base.cpp:23
-#, fuzzy
 msgid "Tag name:"
-msgstr "Имя области:"
+msgstr "Имя тега:"
 
 #: common/dialogs/git/dialog_git_new_tag_base.cpp:34
 #: common/dialogs/git/panel_git_branches_base.cpp:62
@@ -5134,6 +5137,7 @@ msgstr "Сообщение:"
 #: common/dialogs/git/dialog_git_new_tag_base.cpp:43
 msgid "A message makes an annotated tag. Leave it empty for a plain tag."
 msgstr ""
+"Сообщение создаёт аннотированный тег. Оставьте пустым для простого тега."
 
 #: common/dialogs/git/dialog_git_new_tag_base.h:44
 msgid "Create Tag"
@@ -6136,6 +6140,8 @@ msgid ""
 "%s is already known by a different key type. The key it presented has "
 "fingerprint SHA256:%s. Connect and remember this key too?"
 msgstr ""
+"%s уже известен с ключом другого типа. Предъявленный им ключ имеет отпечаток "
+"SHA256:%s. Подключиться и запомнить также этот ключ?"
 
 #: common/dialogs/git/git_credentials_prompt.cpp:168
 #, c-format
@@ -6143,6 +6149,8 @@ msgid ""
 "This is the first time connecting to %s. Its key fingerprint is SHA256:%s. "
 "Connect and remember this server?"
 msgstr ""
+"Первое подключение к %s. Отпечаток его ключа: SHA256:%s. Подключиться и "
+"запомнить этот сервер?"
 
 #: common/dialogs/git/git_credentials_prompt.cpp:174
 msgid "Verify Server"
@@ -6158,15 +6166,16 @@ msgid ""
 "The key for %s could not be saved, so the connection was not made. Check "
 "that your .ssh folder can be written to."
 msgstr ""
+"Не удалось сохранить ключ для %s, поэтому подключение не выполнено. "
+"Проверьте, что в вашу директорию .ssh можно писать."
 
 #: common/dialogs/git/git_credentials_prompt.cpp:285
 msgid "Set Author"
 msgstr "Указать автора"
 
 #: common/dialogs/git/git_credentials_prompt.cpp:313
-#, fuzzy
 msgid "Could not save the name and email to the repository."
-msgstr "Не удалось получить последний коммит репозитория."
+msgstr "Не удалось сохранить имя и email в репозитории."
 
 #: common/dialogs/git/git_file_diff_area.cpp:163
 msgid "Loading comparison..."
@@ -6408,14 +6417,13 @@ msgid "This commit did not change '%s'."
 msgstr "Этот коммит не менял '%s'."
 
 #: common/dialogs/git/git_transfer.cpp:237
-#, fuzzy, c-format
+#, c-format
 msgid "Could not read the Git repository: %s"
-msgstr "Не удалось создать каталог '%s'"
+msgstr "Не удалось прочитать репозиторий Git: %s"
 
 #: common/dialogs/git/git_transfer.cpp:241
-#, fuzzy
 msgid "Could not read the Git repository."
-msgstr "Не удалось получить последний коммит репозитория."
+msgstr "Не удалось прочитать репозиторий Git."
 
 #: common/dialogs/git/git_ui_utils.cpp:107
 msgid "just now"
@@ -7123,6 +7131,9 @@ msgid ""
 "commits you make here, create a new branch before committing. Switching away "
 "without one leaves those commits outside every branch."
 msgstr ""
+"Переключиться на тег '%s'? Будет показан старый снимок проекта. Чтобы "
+"сохранить коммиты, сделанные здесь, создайте новую ветку перед коммитом. "
+"Если уйти без неё, эти коммиты окажутся вне всех веток."
 
 #: common/dialogs/git/panel_git_tags.cpp:243
 #, c-format
@@ -7305,6 +7316,10 @@ msgid ""
 "for computers that do not support hardware acceleration. RHI is a new "
 "experimental GPU rendering engine (Vulkan, or Metal on macOS)."
 msgstr ""
+"«Ускоренный» использует ваш GPU (рекомендуется). «Резервный» использует "
+"программную отрисовку для компьютеров без поддержки аппаратного ускорения. "
+"RHI — новый экспериментальный движок отрисовки на GPU (Vulkan или Metal в "
+"macOS)."
 
 #: common/dialogs/panel_common_settings_base.cpp:56
 msgid "Antialiasing:"
@@ -7510,7 +7525,7 @@ msgstr "Тема приложения:"
 
 #: common/dialogs/panel_common_settings_base.cpp:328
 msgid "Scaling"
-msgstr "Масштаб"
+msgstr "Масштабирование"
 
 #: common/dialogs/panel_common_settings_base.cpp:343
 #: eeschema/dialogs/panel_eeschema_editing_options_base.cpp:20
@@ -8073,9 +8088,8 @@ msgid "Minimum grid spacing:"
 msgstr "Минимальный шаг сетки:"
 
 #: common/dialogs/panel_gal_options_base.cpp:72
-#, fuzzy
 msgid "Show major grid"
-msgstr "Показать сетку"
+msgstr "Показать основную сетку"
 
 #: common/dialogs/panel_gal_options_base.cpp:84 common/layer_id.cpp:111
 #: common/layer_id.cpp:152 eeschema/sim/simulator_frame_ui.cpp:776
@@ -8216,6 +8230,8 @@ msgid ""
 "The imported file assigned reserved hotkeys (%s). These assignments were "
 "ignored."
 msgstr ""
+"Импортированный файл назначил зарезервированные горячие клавиши (%s). Эти "
+"назначения проигнорированы."
 
 #: common/dialogs/panel_hotkeys_editor.cpp:283
 msgid "| Action | Default Hotkey | Description"
@@ -8310,9 +8326,8 @@ msgid "Convert to Greyscale"
 msgstr "Преобразовать в оттенки серого"
 
 #: common/dialogs/panel_image_editor_base.cpp:54
-#, fuzzy
 msgid "Remove Background"
-msgstr "Фон"
+msgstr "Удалить фон"
 
 #: common/dialogs/panel_maintenance.cpp:86
 msgid "File history cleared."
@@ -8838,9 +8853,8 @@ msgstr "Минимальный зазор"
 
 #: common/dialogs/panel_setup_netclasses.cpp:730
 #: pcbnew/drc/rule_editor/drc_re_routing_width_constraint_data.h:54
-#, fuzzy
 msgid "Optimum track width"
-msgstr "Минимальная ширина дорожки"
+msgstr "Оптимальная ширина дорожки"
 
 #: common/dialogs/panel_setup_netclasses.cpp:731
 msgid "Via pad diameter"
@@ -9471,9 +9485,9 @@ msgstr "Оставить (по умолчанию)"
 #, c-format
 msgid "%zu property edit in this resolution.\n"
 msgid_plural "%zu property edits in this resolution.\n"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "%zu правка свойства в этом разрешении.\n"
+msgstr[1] "%zu правки свойств в этом разрешении.\n"
+msgstr[2] "%zu правок свойств в этом разрешении.\n"
 
 #: common/diff_merge/diff_job_output.cpp:88
 msgid "Failed to render diff image\n"
@@ -9494,6 +9508,10 @@ msgid ""
 "The merged file is written in the current file format, whichever side is "
 "kept. KiCad cannot write the older format back."
 msgstr ""
+"Один из объединяемых файлов был создан более старой версией KiCad.\n"
+"\n"
+"Объединённый файл записывается в текущем формате файла, какая бы сторона ни "
+"была выбрана. KiCad не может записать старый формат обратно."
 
 #: common/draw_panel_gal.cpp:378
 msgid "Could not use Metal, switching to OpenGL"
@@ -10072,9 +10090,8 @@ msgstr "Инспектор цепей"
 #: pcbnew/widgets/pcb_properties_panel.cpp:568
 #: pcbnew/widgets/pcb_properties_panel.cpp:641
 #: pcbnew/widgets/pcb_properties_panel.cpp:658
-#, fuzzy
 msgid "Custom Properties"
-msgstr "Свойства элемента"
+msgstr "Пользовательские свойства"
 
 #: common/eda_item.cpp:578
 msgid "Screen"
@@ -10200,9 +10217,8 @@ msgid "Grid"
 msgstr "Сетка"
 
 #: common/eda_item.cpp:610 pcbnew/pcb_3d_body.h:110 pcbnew/pcb_3d_body.h:146
-#, fuzzy
 msgid "3D Body"
-msgstr "Контур"
+msgstr "3D-тело"
 
 #: common/eda_item.cpp:613 eeschema/sch_junction.cpp:348
 #: eeschema/sch_junction.h:101
@@ -11147,6 +11163,8 @@ msgid ""
 "KiCad could not read the key %s presented, so the connection was not made. "
 "Ask your administrator which host key the server uses."
 msgstr ""
+"KiCad не смог прочитать ключ, предъявленный %s, поэтому подключение не "
+"выполнено. Узнайте у администратора, какой ключ хоста использует сервер."
 
 #: common/git/kicad_git_common.cpp:2888
 #, c-format
@@ -11154,6 +11172,8 @@ msgid ""
 "The address of %s could not be matched to the remote, so its key was not "
 "checked. Check the remote URL."
 msgstr ""
+"Адрес %s не удалось сопоставить с внешним репозиторием, поэтому его ключ не "
+"проверялся. Проверьте URL внешнего репозитория."
 
 #: common/git/kicad_git_common.cpp:3086
 msgid "Enter a name for the branch."
@@ -12143,6 +12163,8 @@ msgid ""
 "Could not work out which folder this project occupies in the repository, so "
 "the operation was cancelled."
 msgstr ""
+"Не удалось определить, какой каталог проект занимает в репозитории, поэтому "
+"операция отменена."
 
 #: common/git/project_git_utils.cpp:384
 #, c-format
@@ -12150,6 +12172,8 @@ msgid ""
 "This project keeps '%s' in Git LFS, which KiCad cannot read or write. Use "
 "git on the command line for this repository."
 msgstr ""
+"Этот проект хранит '%s' в Git LFS, который KiCad не умеет читать и "
+"записывать. Для этого репозитория используйте git в командной строке."
 
 #: common/grid_tricks.cpp:391 common/tool/actions.cpp:309
 #: common/widgets/listbox_tricks.cpp:205 eeschema/tools/sch_actions.cpp:277
@@ -12217,9 +12241,8 @@ msgid "History repository is locked by %s@%s"
 msgstr "Репозиторий истории заблокирован пользователем %s@%s"
 
 #: common/history_lock.cpp:169
-#, fuzzy
 msgid "History repository is locked by an older KiCad instance."
-msgstr "Каталог истории заблокирован"
+msgstr "Репозиторий истории заблокирован более старым экземпляром KiCad."
 
 #: common/history_lock.cpp:182
 #, c-format
@@ -13177,23 +13200,20 @@ msgid "Schematic PythonBOM export"
 msgstr "Экспорт PythonBOM схемы"
 
 #: common/jobs/job_fp_diff.cpp:37
-#, fuzzy
 msgid "Diff two .pretty footprint libraries"
-msgstr "Просмотреть библиотеки посад. мест"
+msgstr "Сравнить две библиотеки посад. мест .pretty"
 
 #: common/jobs/job_fp_diff.cpp:41
-#, fuzzy
 msgid "Footprint Library: Diff"
-msgstr "Библиотеки посад. мест"
+msgstr "Библиотека посад. мест: сравнение"
 
 #: common/jobs/job_gerber_diff.cpp:46
 msgid "Gerber Diff"
 msgstr "Сравнение Gerber"
 
 #: common/jobs/job_gerber_diff.cpp:52
-#, fuzzy
 msgid "Gerber Diff Job Settings"
-msgstr "Параметры задания экспорта Gerber-файлов"
+msgstr "Настройки задания «Сравнение Gerber»"
 
 #: common/jobs/job_gerber_diff.cpp:56
 msgid "Gerber: Diff"
@@ -13264,9 +13284,8 @@ msgid "Diff two PCB files"
 msgstr "Сравнить два файла PCB"
 
 #: common/jobs/job_pcb_diff.cpp:41
-#, fuzzy
 msgid "PCB: Diff"
-msgstr "Дифф"
+msgstr "Плата: сравнение"
 
 #: common/jobs/job_pcb_drc.cpp:42
 msgid "Perform DRC"
@@ -13306,9 +13325,8 @@ msgid "Diff two schematic files"
 msgstr "Сравнить два файла схем"
 
 #: common/jobs/job_sch_diff.cpp:41
-#, fuzzy
 msgid "Schematic: Diff"
-msgstr "Формат схемы"
+msgstr "Схема: сравнение"
 
 #: common/jobs/job_sch_erc.cpp:33
 msgid "Perform ERC"
@@ -13331,9 +13349,8 @@ msgid "Schematic Import Job Settings"
 msgstr "Параметры задания импорта схемы"
 
 #: common/jobs/job_sch_link_footprints.cpp:33
-#, fuzzy
 msgid "Link symbols to imported footprints"
-msgstr "Не удалось найти символ для посад. места '%s'."
+msgstr "Связать символы с импортированными посад. местами"
 
 #: common/jobs/job_sch_link_footprints.cpp:39
 #, fuzzy
@@ -13341,9 +13358,8 @@ msgid "Link Footprints Job Settings"
 msgstr "Параметры задания копирования файлов"
 
 #: common/jobs/job_special_archive.cpp:38
-#, fuzzy
 msgid "Special: Archive Project"
-msgstr "Архивировать проект..."
+msgstr "Особое: Архив проекта"
 
 #: common/jobs/job_special_copyfiles.cpp:46
 msgid "Special: Copy Files"
@@ -13354,14 +13370,12 @@ msgid "Special: Execute Command"
 msgstr "Особое: Выполнить команду"
 
 #: common/jobs/job_sym_diff.cpp:37
-#, fuzzy
 msgid "Diff two .kicad_sym libraries"
-msgstr "папка с файлами .kicad_sym"
+msgstr "Сравнить две библиотеки .kicad_sym"
 
 #: common/jobs/job_sym_diff.cpp:41
-#, fuzzy
 msgid "Symbol Library: Diff"
-msgstr "Библиотеки символов"
+msgstr "Библиотека символов: сравнение"
 
 #: common/jobs/jobs_output_archive.cpp:121 common/jobs/jobset.cpp:48
 msgid "Archive"
@@ -13950,9 +13964,8 @@ msgid "Type mismatch between %lf and '%s'"
 msgstr "Несоответствие типов между %lf и '%s'"
 
 #: common/libraries/lib_table_grid_data_model.cpp:124
-#, fuzzy
 msgid "Edit library settings"
-msgstr "Править настройки"
+msgstr "Править настройки библиотеки"
 
 #: common/libraries/lib_table_grid_data_model.cpp:126
 msgid "Open library table"
@@ -14024,7 +14037,7 @@ msgstr "Тип таблицы библиотеки некорректен"
 #: common/libraries/library_table.cpp:307
 #, c-format
 msgid "Library table '%s' is read-only"
-msgstr "Таблица библиотек '%s' доступна только для чтения."
+msgstr "Таблица библиотек '%s' доступна только для чтения"
 
 #: common/libraries/library_table_parser.cpp:194
 #, c-format
@@ -14039,7 +14052,7 @@ msgstr "Синтаксическая ошибка в строке %zu, стол�
 
 #: common/libraries/library_table_parser.cpp:242
 msgid "An unexpected error occurred while reading library table"
-msgstr "При чтении таблицы библиотек произошла неожиданная ошибка."
+msgstr "При чтении таблицы библиотек произошла неожиданная ошибка"
 
 #: common/local_history.cpp:1872
 msgid "Compacting local history..."
@@ -14059,6 +14072,8 @@ msgid ""
 "Could not restore local history '%s'. The previous history is preserved at "
 "'%s'."
 msgstr ""
+"Не удалось восстановить локальную историю '%s'. Предыдущая история сохранена "
+"в '%s'."
 
 #: common/local_history.cpp:2749
 msgid "Cannot restore - the following files are open by another user:"
@@ -14085,27 +14100,23 @@ msgstr ""
 
 #: common/model_preview_manager.cpp:107
 msgid "3D model previews require setup for this KiCad version."
-msgstr ""
+msgstr "Для предпросмотра 3D-моделей в этой версии KiCad требуется настройка."
 
 #: common/model_preview_manager.cpp:108
-#, fuzzy
 msgid "3D Model Previews"
-msgstr "3D-модели"
+msgstr "Предпросмотр 3D-моделей"
 
 #: common/model_preview_manager.cpp:109
-#, fuzzy
 msgid "Set Up Previews"
-msgstr "Предварительный просмотр печати"
+msgstr "Настроить предпросмотр"
 
 #: common/model_preview_manager.cpp:109
-#, fuzzy
 msgid "Skip This Version"
-msgstr "&Пропустить эту версию"
+msgstr "Пропустить эту версию"
 
 #: common/model_preview_manager.cpp:123
-#, fuzzy
 msgid "Could not set up 3D model previews."
-msgstr "Не удалось записать результат слияния."
+msgstr "Не удалось настроить предпросмотр 3D-моделей."
 
 #: common/netclass.cpp:357 pcbnew/component_classes/component_class.cpp:67
 #: pcbnew/dialogs/dialog_pad_properties.cpp:1262 pcbnew/zone.cpp:1225
@@ -14137,7 +14148,7 @@ msgstr ""
 "Неверный ID посад. места в\n"
 "файл: '%s'\n"
 "строка: %d\n"
-"позиция: %d."
+"позиция: %d"
 
 #: common/netlist_reader/kicad_netlist_reader.cpp:761
 #: pcbnew/netlist_reader/kicad_netlist_reader.cpp:969
@@ -14384,6 +14395,9 @@ msgid ""
 "cannot use it. Clone the repository normally and open the project from the "
 "clone."
 msgstr ""
+"У git-репозитория, в котором хранится этот проект, нет рабочего каталога, "
+"поэтому KiCad не может его использовать. Клонируйте репозиторий обычным "
+"способом и откройте проект из клона."
 
 #: common/project/net_settings.cpp:68 pcbnew/board.cpp:161
 msgid "This is the default net class."
@@ -14631,18 +14645,16 @@ msgid "Open file"
 msgstr "Открыть файл"
 
 #: common/pth_hole_size.cpp:94
-#, fuzzy
 msgid "A (General)"
-msgstr "Общие"
+msgstr "A (общий)"
 
 #: common/pth_hole_size.cpp:95
 msgid "B (Moderate)"
-msgstr ""
+msgstr "B (умеренный)"
 
 #: common/pth_hole_size.cpp:96
-#, fuzzy
 msgid "C (High density)"
-msgstr "Яркость освещения"
+msgstr "C (высокая плотность)"
 
 #: common/rc_item.cpp:505 eeschema/erc/erc_item.cpp:451
 msgid "Excluded warning: "
@@ -14875,6 +14887,8 @@ msgid ""
 "One backup of this project is larger than the total backup size limit.  "
 "KiCad kept the new backup; increase the limit in Preferences."
 msgstr ""
+"Одна резервная копия этого проекта превышает общий лимит размера резервных "
+"копий.  KiCad сохранил новую копию; увеличьте лимит в настройках."
 
 #: common/startwizard/startwizard.cpp:97
 #, c-format
@@ -14948,9 +14962,8 @@ msgid "Configuration"
 msgstr "Конфигурация"
 
 #: common/table_io.cpp:40
-#, fuzzy
 msgid "Select data file"
-msgstr "Выбрать файл"
+msgstr "Выберите файл данных"
 
 #: common/tool/action_menu.cpp:220 common/tool/action_menu.cpp:225
 #, c-format
@@ -16432,23 +16445,20 @@ msgid "Overwrite existing design block?"
 msgstr "Перезаписать существующий дизайн-блок?"
 
 #: common/widgets/editor_tabs_panel.cpp:640
-#, fuzzy
 msgid "Close Tab"
-msgstr "Закрыть"
+msgstr "Закрыть вкладку"
 
 #: common/widgets/editor_tabs_panel.cpp:641
-#, fuzzy
 msgid "Close Other Tabs"
-msgstr "Отменить остальные привязки"
+msgstr "Закрыть остальные вкладки"
 
 #: common/widgets/editor_tabs_panel.cpp:642
 msgid "Close Tabs to the Right"
-msgstr ""
+msgstr "Закрыть вкладки справа"
 
 #: common/widgets/editor_tabs_panel.cpp:643
-#, fuzzy
 msgid "Close All Tabs"
-msgstr "Очистить все слои"
+msgstr "Закрыть все вкладки"
 
 #: common/widgets/field_warning_icon.cpp:91
 #, c-format
@@ -16512,14 +16522,12 @@ msgid "Select Path"
 msgstr "Выбор каталога"
 
 #: common/widgets/kistatusbar.cpp:105
-#, fuzzy
 msgid "Additional information"
-msgstr "Отсутствует информация"
+msgstr "Дополнительная информация"
 
 #: common/widgets/kistatusbar.cpp:192
-#, fuzzy
 msgid "Clear Warnings"
-msgstr "Предупреждения"
+msgstr "Очистить предупреждения"
 
 #: common/widgets/kistatusbar.cpp:359
 msgid "View load messages"
@@ -16553,7 +16561,7 @@ msgstr "Выбор столбцов"
 #: common/widgets/margin_offset_binder.cpp:231
 #, c-format
 msgid "%s could not be parsed as a distance and/or percentage offset."
-msgstr ""
+msgstr "Не удалось распознать %s как расстояние и/или процентный отступ."
 
 #: common/widgets/mathplot.cpp:1486
 msgid "Zoom in plot view."
@@ -16715,13 +16723,13 @@ msgid "Restore Defaults"
 msgstr "Вернуть по умолчанию"
 
 #: common/widgets/widget_hotkey_list.cpp:520
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "'%s' is already assigned to '%s' in section '%s'.  Both bindings will be "
 "kept, but only one will run per key press.  Continue?"
 msgstr ""
-"'%s' уже назначено для '%s' в секции '%s'. Оба назначения сохранены, но "
-"будет срабатывать только одно. Продолжить?"
+"'%s' уже назначено для '%s' в разделе '%s'.  Оба назначения будут сохранены, "
+"но при нажатии клавиши сработает только одно.  Продолжить?"
 
 #: common/widgets/widget_hotkey_list.cpp:526
 msgid "Hotkey conflict"
@@ -16857,9 +16865,8 @@ msgid "Eagle XML files"
 msgstr "Файлы Eagle XML"
 
 #: common/wildcards_and_files_ext.cpp:306
-#, fuzzy
 msgid "P-CAD ASCII files"
-msgstr "Файлы PADS ASCII"
+msgstr "Файлы P-CAD ASCII"
 
 #: common/wildcards_and_files_ext.cpp:312
 msgid "PADS ASCII files"
@@ -17019,9 +17026,8 @@ msgid "SPICE netlist file"
 msgstr "Файл цепей SPICE"
 
 #: common/wildcards_and_files_ext.cpp:545
-#, fuzzy
 msgid "SPICE subcircuit model file"
-msgstr "Проблема со SPICE моделью"
+msgstr "Файл модели подсхемы SPICE"
 
 #: common/wildcards_and_files_ext.cpp:551
 msgid "CadStar netlist file"
@@ -17543,9 +17549,8 @@ msgid "Unable to rebuild schematic connectivity."
 msgstr "Не удалось перестроить связность схемы."
 
 #: eeschema/api/api_handler_sch.cpp:2837 eeschema/toolbars_sch_editor.cpp:435
-#, fuzzy
 msgid "Add Variant"
-msgstr "Добавить цепь"
+msgstr "Добавить вариант"
 
 #: eeschema/api/api_handler_sch.cpp:2897
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:1157
@@ -17568,9 +17573,8 @@ msgid "Edit Variant Description"
 msgstr "Править описание варианта"
 
 #: eeschema/api/api_handler_sch.cpp:3283
-#, fuzzy
 msgid "Placed symbol via API"
-msgstr "Символ места"
+msgstr "Символ размещён через API"
 
 #: eeschema/bom_plugins.cpp:45
 #, c-format
@@ -18279,9 +18283,8 @@ msgid "Update/reset symbol attributes"
 msgstr "Обновить/сбросить свойства символа"
 
 #: eeschema/dialogs/dialog_change_symbols_base.cpp:187
-#, fuzzy
 msgid "Update/reset pin map overrides"
-msgstr "Обновить/сбросить переопределения зазоров"
+msgstr "Обновить/сбросить переопределения сопоставления выводов"
 
 #: eeschema/dialogs/dialog_change_symbols_base.cpp:193
 #: pcbnew/dialogs/dialog_exchange_footprints_base.cpp:158
@@ -18679,9 +18682,8 @@ msgid "exclude from simulation"
 msgstr "исключить из симуляции"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:320
-#, fuzzy
 msgid "exclude from sim"
-msgstr "Исключить из симуляции"
+msgstr "исключить из симуляции"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:322
 #: pcbnew/footprint.cpp:2713
@@ -18690,9 +18692,8 @@ msgid "exclude from BOM"
 msgstr "исключить из перечня элементов"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:324
-#, fuzzy
 msgid "exclude from board"
-msgstr "Исключить из платы"
+msgstr "исключить из платы"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:401
 #, c-format
@@ -19418,6 +19419,7 @@ msgstr ""
 #, c-format
 msgid "Cannot remap symbol %s to '%s': the new symbol has too few units."
 msgstr ""
+"Нельзя переназначить символ %s на '%s': у нового символа слишком мало секций."
 
 #: eeschema/dialogs/dialog_edit_symbols_libid_base.cpp:37
 msgid "Current Library Reference"
@@ -19595,7 +19597,7 @@ msgstr "Править карту конфликтов выводов..."
 #: eeschema/dialogs/dialog_erc.cpp:831 eeschema/dialogs/dialog_erc.cpp:837
 #: eeschema/dialogs/dialog_erc.cpp:844
 msgid "Open the Schematic Setup dialog"
-msgstr "Открыть диалог Параметры схемы..."
+msgstr "Открыть диалог «Параметры схемы»"
 
 #: eeschema/dialogs/dialog_erc.cpp:836 pcbnew/dialogs/dialog_drc.cpp:912
 msgid "Edit violation severities..."
@@ -20989,6 +20991,7 @@ msgstr "Наследовать существующий символ:"
 #: eeschema/dialogs/dialog_lib_new_symbol_base.cpp:57
 msgid "(Preface filter with ‘::’ to include only base symbols in list.)"
 msgstr ""
+"(Начните фильтр с ‘::’, чтобы в списке остались только базовые символы.)"
 
 #: eeschema/dialogs/dialog_lib_new_symbol_base.cpp:61
 msgid "Default reference designator:"
@@ -21653,12 +21656,11 @@ msgid "Plot Current Page"
 msgstr "Чертить текущий лист"
 
 #: eeschema/dialogs/dialog_plot_schematic.cpp:86
-#, fuzzy
 msgid ""
 "Target file for the plot. Can be absolute or relative to the schematic main "
 "file location."
 msgstr ""
-"Целевой путь для файлов чертежа. Может быть абсолютным или относительным к "
+"Целевой файл для чертежа. Может быть абсолютным или относительным к "
 "расположению основного файла схемы."
 
 #: eeschema/dialogs/dialog_plot_schematic.cpp:214
@@ -21840,9 +21842,8 @@ msgstr "Ед.изм. экспорта:"
 
 #: eeschema/dialogs/dialog_plot_schematic_base.cpp:177
 #: pcbnew/dialogs/dialog_plot_base.cpp:451
-#, fuzzy
 msgid "PNG Options"
-msgstr "Свойства HPGL"
+msgstr "Параметры PNG"
 
 #: eeschema/dialogs/dialog_plot_schematic_base.cpp:184
 #: pcbnew/dialogs/dialog_plot_base.cpp:458
@@ -21851,7 +21852,6 @@ msgstr "DPI:"
 
 #: eeschema/dialogs/dialog_plot_schematic_base.cpp:191
 #: pcbnew/dialogs/dialog_plot_base.cpp:465
-#, fuzzy
 msgid "Anti-alias"
 msgstr "Сглаживание"
 
@@ -22279,11 +22279,11 @@ msgstr "Шаблоны имён полей"
 
 #: eeschema/dialogs/dialog_sch_import_settings_base.cpp:57
 msgid "BOM presets"
-msgstr "Предустановки BOM"
+msgstr "Пресеты BOM"
 
 #: eeschema/dialogs/dialog_sch_import_settings_base.cpp:60
 msgid "BOM format presets"
-msgstr "Предварительные настройки формата BOM"
+msgstr "Пресеты формата BOM"
 
 #: eeschema/dialogs/dialog_sch_import_settings_base.cpp:63
 msgid "Compare symbol with library settings"
@@ -23211,26 +23211,20 @@ msgid "Model"
 msgstr "Модель"
 
 #: eeschema/dialogs/dialog_sim_model_base.cpp:247
-#, fuzzy
 msgid "Decomposition:"
-msgstr "Позиция по X:"
+msgstr "Разбиение:"
 
 #: eeschema/dialogs/dialog_sim_model_base.cpp:251
-#, fuzzy
 msgid "Whole device"
-msgstr "Директивы Spice:"
+msgstr "Всё устройство целиком"
 
 #: eeschema/dialogs/dialog_sim_model_base.cpp:251
-#, fuzzy
 msgid "Repeat per unit"
-msgstr "Кол. повторений"
+msgstr "Повтор по секциям"
 
 #: eeschema/dialogs/dialog_sim_model_base.cpp:257
-#, fuzzy
 msgid "Shared model pins:"
-msgstr ""
-"Компоненты целевой области:\n"
-"%s"
+msgstr "Общие выводы модели:"
 
 #: eeschema/dialogs/dialog_sim_model_base.cpp:281
 #: eeschema/dialogs/panel_symbol_pin_map.cpp:146
@@ -24045,9 +24039,8 @@ msgid "S&how hidden pins"
 msgstr "Показать скрытые выводы"
 
 #: eeschema/dialogs/panel_eeschema_display_options_base.cpp:114
-#, fuzzy
 msgid "Show original pin numbers when remapped"
-msgstr "Показать (или нет) номера выводов"
+msgstr "Показывать исходные номера выводов при переназначении"
 
 #: eeschema/dialogs/panel_eeschema_display_options_base.cpp:117
 #: eeschema/dialogs/panel_sym_display_options_base.cpp:38
@@ -24382,19 +24375,18 @@ msgid "Never show Rescue Symbols tool"
 msgstr "Не показывать диалог \"Восстановление символов\""
 
 #: eeschema/dialogs/panel_footprint_filters.cpp:367
-#, fuzzy
 msgid "Failed to query matching footprints."
-msgstr "Подсветить соответствующие посадочные места"
+msgstr "Не удалось запросить подходящие посад. места."
 
 #: eeschema/dialogs/panel_footprint_filters.cpp:372
-#, fuzzy, c-format
+#, c-format
 msgid "Matching footprints (%zu+):"
-msgstr "Отсутствует посад. место %s (%s)"
+msgstr "Подходящие посад. места (%zu+):"
 
 #: eeschema/dialogs/panel_footprint_filters.cpp:372
-#, fuzzy, c-format
+#, c-format
 msgid "Matching footprints (%zu):"
-msgstr "Отсутствует посад. место %s (%s)"
+msgstr "Подходящие посад. места (%zu):"
 
 #: eeschema/dialogs/panel_footprint_filters.cpp:413
 #, c-format
@@ -24407,14 +24399,12 @@ msgid "Open in Footprint Editor"
 msgstr "Открыть в редакторе посад. мест"
 
 #: eeschema/dialogs/panel_footprint_filters.cpp:510
-#, fuzzy
 msgid "Assign to Footprint Field"
-msgstr "Назначить посад. место"
+msgstr "Назначить полю «Посад. место»"
 
 #: eeschema/dialogs/panel_footprint_filters.cpp:512
-#, fuzzy
 msgid "Copy Footprint Name"
-msgstr "Имя посад. места"
+msgstr "Копировать имя посад. места"
 
 #: eeschema/dialogs/panel_footprint_filters.cpp:554
 msgid "Add Footprint Filter"
@@ -24507,14 +24497,12 @@ msgid "Pin symbol size:"
 msgstr "Размер вывода:"
 
 #: eeschema/dialogs/panel_setup_formatting_base.cpp:133
-#, fuzzy
 msgid "Show 'Do not populate' markers"
-msgstr "Игнорировать не размещаемые компоненты"
+msgstr "Показывать маркеры «Не устанавливать (DNP)»"
 
 #: eeschema/dialogs/panel_setup_formatting_base.cpp:135
-#, fuzzy
 msgid "Draw a cross over symbols marked 'Do not populate'"
-msgstr "Не добавлять компоненты, обозначенные \"Не устанавливать (DNP)\""
+msgstr "Рисовать крестик поверх символов, помеченных «Не устанавливать (DNP)»"
 
 #: eeschema/dialogs/panel_setup_formatting_base.cpp:142
 #: eeschema/erc/erc_item.cpp:37
@@ -25057,9 +25045,8 @@ msgid "folder with .kicad_sym files"
 msgstr "папка с файлами .kicad_sym"
 
 #: eeschema/dialogs/panel_sym_lib_table.cpp:444
-#, fuzzy
 msgid "New Database Library..."
-msgstr "Создать библиотеку..."
+msgstr "Новая библиотека из базы данных..."
 
 #: eeschema/dialogs/panel_sym_lib_table.cpp:495
 #: pcbnew/dialogs/panel_fp_lib_table.cpp:466
@@ -25067,11 +25054,13 @@ msgid "Table (nested library table)"
 msgstr "Таблица (вложенная таблица библиотек)"
 
 #: eeschema/dialogs/panel_sym_lib_table.cpp:708
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "An item nicknamed '%s' already exists; the new library was added with a "
 "blank nickname."
-msgstr "Элемент с псевдонимом '%s' уже существует."
+msgstr ""
+"Элемент с псевдонимом '%s' уже существует; новая библиотека добавлена с "
+"пустым псевдонимом."
 
 #: eeschema/dialogs/panel_sym_lib_table.cpp:753
 #: pcbnew/dialogs/panel_fp_lib_table.cpp:804
@@ -25221,14 +25210,14 @@ msgid "Keep White Space"
 msgstr "Сохранить белое пространство"
 
 #: eeschema/dialogs/panel_template_fieldnames.cpp:245
-#, fuzzy, c-format
+#, c-format
 msgid "Field name template '%s' already exists as a mandatory field."
-msgstr "Имя поля '%s' уже существует."
+msgstr "Шаблон имени поля '%s' уже существует как обязательное поле."
 
 #: eeschema/dialogs/panel_template_fieldnames.cpp:257
-#, fuzzy, c-format
+#, c-format
 msgid "Field name template '%s' already exists."
-msgstr "Имя поля '%s' уже существует."
+msgstr "Шаблон имени поля '%s' уже существует."
 
 #: eeschema/downgrade/sch_downgrade.cpp:1386
 #: pcbnew/downgrade/board_downgrade.cpp:2857
@@ -25589,14 +25578,14 @@ msgid "Failed to save drawing sheet '%s': %s"
 msgstr "Не удалось сохранить форматную рамку '%s': %s"
 
 #: eeschema/eeschema_helpers.cpp:163
-#, fuzzy, c-format
+#, c-format
 msgid "Schematic '%s' has a malformed root sheet instance path."
-msgstr "Схема '%s' уже открыта '%s' на '%s'."
+msgstr "У схемы '%s' некорректный путь экземпляра корневого листа."
 
 #: eeschema/eeschema_helpers.cpp:189
 #, c-format
 msgid "Schematic '%s' is a hierarchical subsheet; load its root schematic."
-msgstr ""
+msgstr "Схема '%s' — иерархический подлист; загрузите её корневую схему."
 
 #: eeschema/eeschema_helpers.cpp:263 eeschema/files-io.cpp:406
 #: eeschema/picksymbol.cpp:132
@@ -26314,7 +26303,7 @@ msgstr "Символ '%s' не совпадает с копией в библи�
 #: eeschema/erc/erc.cpp:3032
 #, c-format
 msgid "'%s' is not a valid footprint identifier"
-msgstr "'%s' не является допустимым идентификатором посадочного места."
+msgstr "'%s' не является допустимым идентификатором посадочного места"
 
 #: eeschema/erc/erc.cpp:3042
 #: pcbnew/drc/drc_test_provider_library_parity.cpp:1208
@@ -26326,13 +26315,13 @@ msgstr "Текущая конфигурация не включает библи
 #: pcbnew/drc/drc_test_provider_library_parity.cpp:1222
 #, c-format
 msgid "The footprint library '%s' is not enabled in the current configuration"
-msgstr "Библиотека посадочных мест '%s' не включена в текущей конфигурации."
+msgstr "Библиотека посадочных мест '%s' не включена в текущей конфигурации"
 
 #: eeschema/erc/erc.cpp:3052
 #: pcbnew/drc/drc_test_provider_library_parity.cpp:1273
 #, c-format
 msgid "Footprint '%s' not found in library '%s'"
-msgstr "Посадочное место '%s' не найдено в библиотеке '%s'."
+msgstr "Посадочное место '%s' не найдено в библиотеке '%s'"
 
 #: eeschema/erc/erc.cpp:3098
 #, c-format
@@ -27071,14 +27060,14 @@ msgid "Field '%s' visibility flags differ."
 msgstr "Флаг видимости поля '%s' отличается."
 
 #: eeschema/lib_symbol.cpp:2853
-#, fuzzy, c-format
+#, c-format
 msgid "Field '%s' name shown flags differ."
-msgstr "Значения '%s' отличаются."
+msgstr "Флаги показа имени поля '%s' различаются."
 
 #: eeschema/lib_symbol.cpp:2863
-#, fuzzy, c-format
+#, c-format
 msgid "Field '%s' privacy flags differ."
-msgstr "Поле '%s' отличается: %s; %s."
+msgstr "Флаги конфиденциальности поля '%s' различаются."
 
 #: eeschema/lib_symbol.cpp:2878
 #, c-format
@@ -27099,24 +27088,20 @@ msgid "Footprint filters differ."
 msgstr "Фильтры посад. мест отличаются."
 
 #: eeschema/lib_symbol.cpp:2935
-#, fuzzy
 msgid "Pin map count differs."
-msgstr "Количество выводов отличается."
+msgstr "Количество сопоставлений выводов различается."
 
 #: eeschema/lib_symbol.cpp:2943
-#, fuzzy
 msgid "Pin maps differ."
-msgstr "Кол. конт.пл."
+msgstr "Сопоставления выводов различаются."
 
 #: eeschema/lib_symbol.cpp:2952
-#, fuzzy
 msgid "Associated footprint count differs."
-msgstr "Сопоставлять посад.места по обозначению"
+msgstr "Количество связанных посад. мест различается."
 
 #: eeschema/lib_symbol.cpp:2960
-#, fuzzy
 msgid "Associated footprints differ."
-msgstr "Назначить посад.место"
+msgstr "Связанные посад. места различаются."
 
 #: eeschema/lib_symbol.cpp:2969
 msgid "Symbol keywords differ."
@@ -27147,9 +27132,8 @@ msgid "Exclude from board settings differ."
 msgstr "Настройки исключения из платы отличаются."
 
 #: eeschema/lib_symbol.cpp:3046
-#, fuzzy
 msgid "Do not populate settings differ."
-msgstr "Настройки показа имен выводов отличаются."
+msgstr "Настройки «Не устанавливать» различаются."
 
 #: eeschema/lib_symbol.cpp:3058
 msgid "Exclude from position files settings differ."
@@ -27224,9 +27208,9 @@ msgid "Library '%s': %s"
 msgstr "Библиотека '%s': %s"
 
 #: eeschema/libraries/legacy_cache_reconcile.cpp:49
-#, fuzzy, c-format
+#, c-format
 msgid "Library '%s' could not be loaded."
-msgstr "Не удалось создать файл '%s'."
+msgstr "Не удалось загрузить библиотеку '%s'."
 
 #: eeschema/libraries/legacy_symbol_library.cpp:559
 #, c-format
@@ -27411,19 +27395,18 @@ msgid "Failed to create file '%s'.\n"
 msgstr "Не удалось создать файл '%s'.\n"
 
 #: eeschema/netlist_exporters/netlist_exporter_base.cpp:71
-#, fuzzy, c-format
+#, c-format
 msgid "Failed to export schematic: %s"
-msgstr "Не удалось сохранить схему '%s'"
+msgstr "Не удалось экспортировать схему: %s"
 
 #: eeschema/netlist_exporters/netlist_exporter_base.cpp:98
 msgid "Connectivity changed while preparing the netlist."
-msgstr ""
+msgstr "Связность изменилась при подготовке списка цепей."
 
 #: eeschema/netlist_exporters/netlist_exporter_base.cpp:103
 #: eeschema/netlist_exporters/netlist_exporter_base.cpp:120
-#, fuzzy
 msgid "Connectivity contains an unknown sheet instance."
-msgstr "Значение начинается с пробела."
+msgstr "Связность содержит неизвестный экземпляр листа."
 
 #: eeschema/netlist_exporters/netlist_exporter_cadstar.cpp:125
 #: eeschema/netlist_exporters/netlist_exporter_orcadpcb2.cpp:145
@@ -27445,6 +27428,8 @@ msgid ""
 "Symbol '%s' uses repeat-per-unit decomposition, which requires a named "
 "subcircuit model."
 msgstr ""
+"Символ '%s' использует повтор по секциям, для которого нужна именованная "
+"модель подсхемы."
 
 #: eeschema/netlist_exporters/netlist_exporter_spice.cpp:770
 #, c-format
@@ -28664,27 +28649,27 @@ msgstr ""
 "предпросмотре."
 
 #: eeschema/sch_io/database/sch_io_database.cpp:332
-#, fuzzy, c-format
+#, c-format
 msgid "Symbol '%s' was not found."
-msgstr "Символ '%s.asy' не найден"
+msgstr "Символ '%s' не найден."
 
 #: eeschema/sch_io/database/sch_io_database.cpp:418
-#, fuzzy, c-format
+#, c-format
 msgid "Key '%s' appears in more than one row; only the last row is kept."
 msgstr ""
-"(конт. пл. %s присутствует более чем в одной группе связки цепей конт. пл.)"
+"Ключ '%s' встречается более чем в одной строке; сохраняется только последняя "
+"строка."
 
 #: eeschema/sch_io/database/sch_io_database.cpp:426
 #, c-format
 msgid "Keys '%s' and '%s' are both listed as '%s'; only the last is kept."
-msgstr ""
+msgstr "Ключи '%s' и '%s' оба указаны как '%s'; сохраняется только последний."
 
 #: eeschema/sch_io/database/sch_io_database.cpp:530
 #: eeschema/sch_io/database/sch_io_database.cpp:539
 #: eeschema/sch_io/database/sch_io_database.cpp:552
-#, fuzzy
 msgid "Database library load cancelled"
-msgstr "Загрузка библиотеки символов отменена пользователем."
+msgstr "Загрузка библиотеки из базы данных отменена"
 
 #: eeschema/sch_io/database/sch_io_database.cpp:542
 #: eeschema/sch_io/database/sch_io_database.cpp:1126
@@ -28727,12 +28712,9 @@ msgstr ""
 "базе данных %s (%s)"
 
 #: eeschema/sch_io/database/sch_io_database.cpp:1216
-#, fuzzy, c-format
+#, c-format
 msgid "'%s' is not a symbol; expected Library:Symbol."
-msgstr ""
-"'%s' - неверный файл таблицы библиотек символов.\n"
-"\n"
-"%s"
+msgstr "'%s' не является символом; ожидается Библиотека:Символ."
 
 #: eeschema/sch_io/database/sch_io_database.cpp:1474
 #, c-format
@@ -29616,7 +29598,7 @@ msgstr "Неверное имя вывода листа"
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.cpp:3386
 msgid "Schematic polyline has too few points"
-msgstr "Полилиния схемы содержит слишком мало точек."
+msgstr "Полилиния схемы содержит слишком мало точек"
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.cpp:3486
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.cpp:3505
@@ -29634,15 +29616,15 @@ msgstr "Неверный идентификатор библиотеки сим�
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.cpp:4553
 msgid "Missing sheet name property"
-msgstr "Отсутствует свойство имени листа."
+msgstr "Отсутствует свойство имени листа"
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.cpp:4559
 msgid "Missing sheet file property"
-msgstr "Отсутствует свойство файла листа."
+msgstr "Отсутствует свойство файла листа"
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.cpp:5977
 msgid "Invalid table: no cells defined"
-msgstr "Недопустимая таблица: не определено ни одной ячейки."
+msgstr "Недопустимая таблица: не определено ни одной ячейки"
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.cpp:5983
 msgid "Invalid table: column count must be positive"
@@ -30612,9 +30594,8 @@ msgid "Hierarchical Sheet Pin '%s'"
 msgstr "Иерархический вывод листа '%s'"
 
 #: eeschema/sch_symbol.cpp:153
-#, fuzzy
 msgid "Effective Pin Map"
-msgstr "Действующий %s:"
+msgstr "Действующее сопоставление выводов"
 
 #: eeschema/sch_symbol.cpp:346
 #, fuzzy
@@ -31617,11 +31598,11 @@ msgstr "Отсутствует или недопустимо значение Pu
 
 #: eeschema/sim/kibis/ibis_parser.cpp:636
 msgid "Missing or invalid GND Clamp Reference value."
-msgstr "Отсутствует или недопустимо значение GND Clamp Reference"
+msgstr "Отсутствует или недопустимо значение GND Clamp Reference."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:645
 msgid "Missing or invalid POWER Clamp Reference value."
-msgstr "Отсутствует или недопустимо значение POWER Clamp Reference"
+msgstr "Отсутствует или недопустимо значение POWER Clamp Reference."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:655
 msgid "Voltage Range or Reference is missing."
@@ -32301,9 +32282,9 @@ msgid "Unknown simulation model pin '%s'"
 msgstr "Неизвестный вывод '%s' модели симуляции"
 
 #: eeschema/sim/sim_model.cpp:825 eeschema/sim/sim_model_ngspice.cpp:181
-#, fuzzy, c-format
+#, c-format
 msgid "Unknown simulation model parameter '%s'"
-msgstr "Неизвестный вывод '%s' модели симуляции"
+msgstr "Неизвестный параметр '%s' модели симуляции"
 
 #: eeschema/sim/sim_model_ibis.cpp:85
 #, c-format
@@ -32390,14 +32371,14 @@ msgid "Number of bits"
 msgstr "Количество бит"
 
 #: eeschema/sim/sim_model_multiunit.cpp:109
-#, fuzzy, c-format
+#, c-format
 msgid "Symbol '%s' has a malformed Sim.Pins entry '%s'."
-msgstr "Символ '%s' был изменен в библиотеке '%s'"
+msgstr "У символа '%s' некорректная запись Sim.Pins '%s'."
 
 #: eeschema/sim/sim_model_multiunit.cpp:120
-#, fuzzy, c-format
+#, c-format
 msgid "Symbol '%s' maps pin '%s' to both '%s' and '%s'."
-msgstr "Символ %s переназначен к библиотеке '%s'."
+msgstr "Символ '%s' сопоставляет вывод '%s' сразу с '%s' и '%s'."
 
 #: eeschema/sim/sim_model_multiunit.cpp:193
 #, c-format
@@ -32405,48 +32386,52 @@ msgid ""
 "Repeat-per-unit decomposition does not support model '%s' because it has "
 "subcircuit parameters."
 msgstr ""
+"Повтор по секциям не поддерживает модель '%s', так как у неё есть параметры "
+"подсхемы."
 
 #: eeschema/sim/sim_model_multiunit.cpp:213
 #, c-format
 msgid "Shared pin '%s' is not a pin of model '%s'."
-msgstr ""
+msgstr "Общий вывод '%s' не является выводом модели '%s'."
 
 #: eeschema/sim/sim_model_multiunit.cpp:238
 #, c-format
 msgid "Unit %d maps to unknown pin '%s' of model '%s'."
-msgstr ""
+msgstr "Секция %d сопоставлена с неизвестным выводом '%s' модели '%s'."
 
 #: eeschema/sim/sim_model_multiunit.cpp:248
 #, c-format
 msgid "Unit %d maps model pin '%s' to both symbol pins '%s' and '%s'."
 msgstr ""
+"Секция %d сопоставляет вывод модели '%s' сразу с выводами символа '%s' и "
+"'%s'."
 
 #: eeschema/sim/sim_model_multiunit.cpp:285
-#, fuzzy, c-format
+#, c-format
 msgid "Shared pin '%s' is not connected on any unit."
-msgstr "Вывод %s не подключен к цепи земли"
+msgstr "Общий вывод '%s' не подключён ни в одной секции."
 
 #: eeschema/sim/sim_model_multiunit.cpp:288
-#, fuzzy, c-format
+#, c-format
 msgid "Shared pin '%s' resolves to more than one net."
-msgstr "Проверка наличия меток более чем на одном проводе..."
+msgstr "Общий вывод '%s' относится более чем к одной цепи."
 
 #: eeschema/sim/sim_model_multiunit.cpp:310
 #, c-format
 msgid "Model '%s' pin '%s' is neither shared nor assigned to any unit."
-msgstr ""
+msgstr "Вывод '%s' модели '%s' не является общим и не назначен ни одной секции."
 
 #: eeschema/sim/sim_model_multiunit.cpp:349
 msgid "Repeat-per-unit decomposition produced no instances."
-msgstr ""
+msgstr "Повтор по секциям не создал ни одного экземпляра."
 
 #: eeschema/sim/sim_plot_tab.cpp:552
 msgid "Normalized Z/Z0 (ports differ)"
-msgstr ""
+msgstr "Нормированное Z/Z0 (порты различаются)"
 
 #: eeschema/sim/sim_plot_tab.cpp:554
 msgid "Normalized Z/Z0"
-msgstr ""
+msgstr "Нормированное Z/Z0"
 
 #: eeschema/sim/sim_plot_tab.cpp:1171
 #, c-format
@@ -32500,14 +32485,12 @@ msgid "Voltage (measured)"
 msgstr "Напряжение (измеренное)"
 
 #: eeschema/sim/sim_plot_tab.cpp:2197
-#, fuzzy
 msgid "Add a new signal view"
-msgstr "Добавить новое поле"
+msgstr "Добавить новое представление сигнала"
 
 #: eeschema/sim/sim_plot_tab.cpp:2201
-#, fuzzy
 msgid "Remove the last signal view"
-msgstr "Удалить файл сопоставления"
+msgstr "Удалить последнее представление сигнала"
 
 #: eeschema/sim/sim_plot_tab.h:161 eeschema/sim/simulator_frame_ui.cpp:268
 #: eeschema/sim/simulator_frame_ui.cpp:954
@@ -32699,9 +32682,8 @@ msgstr "Чертить"
 
 #: eeschema/sim/simulator_frame_ui.cpp:771
 #: eeschema/sim/simulator_frame_ui_base.cpp:114
-#, fuzzy
 msgid "Y Scale"
-msgstr "Масштаб"
+msgstr "Масштаб по Y"
 
 #: eeschema/sim/simulator_frame_ui.cpp:773
 #: eeschema/sim/simulator_frame_ui_base.cpp:116
@@ -32722,9 +32704,9 @@ msgstr ""
 
 #: eeschema/sim/simulator_frame_ui.cpp:1124
 #: eeschema/sim/simulator_frame_ui.cpp:1138
-#, fuzzy, c-format
+#, c-format
 msgid "View %d"
-msgstr "Вид"
+msgstr "Вид %d"
 
 #: eeschema/sim/simulator_frame_ui.cpp:1652
 #: eeschema/sim/simulator_frame_ui.cpp:4096
@@ -32764,13 +32746,12 @@ msgid "Error: simulation type doesn't support plotting.\n"
 msgstr "Ошибка: тип симуляции не поддерживает графики.\n"
 
 #: eeschema/sim/simulator_frame_ui.cpp:3876
-#, fuzzy
 msgid "Return loss"
-msgstr "Потери мощности:"
+msgstr "Возвратные потери"
 
 #: eeschema/sim/simulator_frame_ui.cpp:4005
 msgid "Refl. Coeff."
-msgstr ""
+msgstr "Коэфф. отражения"
 
 #: eeschema/sim/simulator_frame_ui.cpp:4284
 #: eeschema/sim/simulator_frame_ui.cpp:4401
@@ -32993,9 +32974,8 @@ msgid "<b>A Power Symbol should have only one unit</b><br><br>"
 msgstr "<b>Символ питания должен иметь только одну часть</b><br><br>"
 
 #: eeschema/symbol_checker.cpp:262
-#, fuzzy
 msgid "<b>A Power Symbol should have exactly one pin</b><br><br>"
-msgstr "<b>Символ питания должен иметь только один вывод</b><br><br>"
+msgstr "<b>Символ питания должен иметь ровно один вывод</b><br><br>"
 
 #: eeschema/symbol_checker.cpp:269
 msgid "<b>A Power Symbol should have only one pin</b><br><br>"
@@ -33095,19 +33075,21 @@ msgstr ""
 "<b>Графический прямоугольник с размером 0</b> в координатах <b>(%s, %s)</b>."
 
 #: eeschema/symbol_checker.cpp:474
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "<b>Graphic ellipse has null or negative radii</b> at location <b>(%s, %s)</"
 "b>."
 msgstr ""
-"<b>Графический прямоугольник с размером 0</b> в координатах <b>(%s, %s)</b>."
+"<b>У графического эллипса нулевые или отрицательные радиусы</b> в точке <b>"
+"(%s, %s)</b>."
 
 #: eeschema/symbol_checker.cpp:485
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "<b>Graphic elliptical arc has zero sweep</b> at location <b>(%s, %s)</b>."
 msgstr ""
-"<b>Графический прямоугольник с размером 0</b> в координатах <b>(%s, %s)</b>."
+"<b>У графической эллиптической дуги нулевой угол раскрытия</b> в точке <b>"
+"(%s, %s)</b>."
 
 #: eeschema/symbol_chooser_frame.cpp:68
 msgid "Symbol Chooser"
@@ -33469,14 +33451,14 @@ msgid "Save Library '%s' As..."
 msgstr "Сохранить библиотеку '%s' как..."
 
 #: eeschema/symbol_editor/symbol_editor.cpp:1590
-#, fuzzy, c-format
+#, c-format
 msgid "Save Library '%s' As Packed Library..."
-msgstr "Сохранить библиотеку '%s' как..."
+msgstr "Сохранить библиотеку '%s' как упакованную библиотеку..."
 
 #: eeschema/symbol_editor/symbol_editor.cpp:1627
-#, fuzzy, c-format
+#, c-format
 msgid "Save Library '%s' As Unpacked Library..."
-msgstr "Сохранить библиотеку '%s' как..."
+msgstr "Сохранить библиотеку '%s' как неупакованную библиотеку..."
 
 #: eeschema/symbol_editor/symbol_editor.cpp:1680
 #, c-format
@@ -33864,9 +33846,9 @@ msgid "Change %s 'Exclude from bill of materials' from '%s' to '%s'."
 msgstr "Изменить %s 'Исключить из перечня элементов' с '%s' на '%s'."
 
 #: eeschema/tools/backannotate.cpp:952
-#, fuzzy, c-format
+#, c-format
 msgid "Change %s 'Exclude from simulation' from '%s' to '%s'."
-msgstr "Изменить %s 'Исключить из файлов размещения' с '%s' на '%s'."
+msgstr "Изменить %s 'исключить из симуляции' с '%s' на '%s'."
 
 #: eeschema/tools/backannotate.cpp:966
 #, c-format
@@ -33967,9 +33949,8 @@ msgid "Draw Arc"
 msgstr "Чертить дугу"
 
 #: eeschema/tools/ee_graphic_tool.cpp:581 pcbnew/tools/drawing_tool.cpp:763
-#, fuzzy
 msgid "Draw Elliptical Arc"
-msgstr "Чертить дугу"
+msgstr "Чертить эллиптическую дугу"
 
 #: eeschema/tools/ee_graphic_tool.cpp:662 pcbnew/tools/drawing_tool.cpp:837
 msgid "Draw Bezier"
@@ -35827,9 +35808,8 @@ msgid "Add Wire to Bus Entry"
 msgstr "Добавить ввод проводника в шину"
 
 #: eeschema/tools/sch_drawing_tools.cpp:1524
-#, fuzzy
 msgid "Remove No Connect Flag"
-msgstr "Добавить флаг \"Не подключено\""
+msgstr "Убрать флаг «Не подключено»"
 
 #: eeschema/tools/sch_drawing_tools.cpp:1533
 msgid "Junction location contains no joinable wires and/or pins."
@@ -35879,12 +35859,10 @@ msgid "Press <ESC> to cancel sheet creation."
 msgstr "Нажмите <ESC> для отмены создания листа."
 
 #: eeschema/tools/sch_drawing_tools.cpp:3187
-#, fuzzy
 msgid "Modify Sheet Pin"
 msgstr "Изменить вывод листа"
 
 #: eeschema/tools/sch_drawing_tools.cpp:3193
-#, fuzzy
 msgid "Modify Schematic Item"
 msgstr "Изменить элемент схемы"
 
@@ -36124,9 +36102,9 @@ msgstr "Преобразовать изображение в контуры"
 #, c-format
 msgid "Added %d shape."
 msgid_plural "Added %d shapes."
-msgstr[0] "Добавлено фигур: %d"
-msgstr[1] "Добавлено фигур: %d"
-msgstr[2] "Добавлено фигур: %d"
+msgstr[0] "Добавлено фигур: %d."
+msgstr[1] "Добавлено фигур: %d."
+msgstr[2] "Добавлено фигур: %d."
 
 #: eeschema/tools/sch_edit_tool.cpp:4126 pcbnew/tools/edit_tool.cpp:1279
 msgid "Toggle Attribute"
@@ -36589,23 +36567,20 @@ msgid "Failed to update library with flattened symbol"
 msgstr "Не удалось обновить библиотеку уплощенным символом"
 
 #: eeschema/tools/symbol_editor_control.cpp:1092
-#, fuzzy
 msgid "Switch to Tab"
-msgstr "Переключиться на ветку"
+msgstr "Перейти на вкладку"
 
 #: eeschema/tools/symbol_editor_control.cpp:1145
-#, fuzzy
 msgid "Select a library to compare against a file."
-msgstr "Выберите каталог для экспорта файлов"
+msgstr "Выберите библиотеку для сравнения с файлом."
 
 #: eeschema/tools/symbol_editor_control.cpp:1149
 msgid "Choose Library to Compare With"
 msgstr "Выберите библиотеку с которой сравнить"
 
 #: eeschema/tools/symbol_editor_control.cpp:1162
-#, fuzzy
 msgid "Select a KiCad symbol library file (.kicad_sym)."
-msgstr "Файлы всех библиотек символов KiCad"
+msgstr "Выберите файл библиотеки символов KiCad (.kicad_sym)."
 
 #: eeschema/tools/symbol_editor_control.cpp:1193
 #: eeschema/tools/symbol_editor_control.cpp:1199
@@ -36715,14 +36690,12 @@ msgid "Unit %d, body style %d: candidate has extra pin '%s'"
 msgstr "Секция %d, стиль корпуса %d: у кандидата лишний вывод '%s'"
 
 #: eeschema/widgets/db_lib_preview_panel.cpp:118
-#, fuzzy
 msgid "Footprints offered by the selected row"
-msgstr "Показать ограничения для выбранных объектов"
+msgstr "Посад. места, предлагаемые выбранной строкой"
 
 #: eeschema/widgets/db_lib_preview_panel.cpp:257
-#, fuzzy
 msgid "Symbol not found; check the symbols column"
-msgstr "Символ '%s' не найден в библиотеке символов '%s'"
+msgstr "Символ не найден; проверьте столбец символов"
 
 #: eeschema/widgets/db_lib_preview_panel.cpp:308
 #: eeschema/widgets/panel_symbol_chooser.cpp:647
@@ -36730,9 +36703,8 @@ msgid "No footprint specified"
 msgstr "Не указано посад. место"
 
 #: eeschema/widgets/db_lib_preview_panel.cpp:312
-#, fuzzy
 msgid "Loading footprint libraries..."
-msgstr "Загрузка таблицы библиотек посад. мест..."
+msgstr "Загрузка библиотек посад. мест..."
 
 #: eeschema/widgets/db_lib_preview_panel.cpp:322
 #: eeschema/widgets/panel_symbol_chooser.cpp:660
@@ -36816,9 +36788,8 @@ msgid "Change Page Number"
 msgstr "Изменить номер листа"
 
 #: eeschema/widgets/hierarchy_pane.cpp:790
-#, fuzzy
 msgid "Rename Sheet"
-msgstr "Переименовать цепь"
+msgstr "Переименовать лист"
 
 #: eeschema/widgets/hierarchy_pane.cpp:868
 #, c-format
@@ -37080,14 +37051,12 @@ msgstr ""
 #: pcbnew/widgets/pcb_properties_panel.cpp:642
 #: pcbnew/widgets/pcb_properties_panel.cpp:661
 #: pcbnew/widgets/pcb_properties_panel.cpp:784
-#, fuzzy
 msgid "Add Custom Property"
-msgstr "Добавить особую группу..."
+msgstr "Добавить пользовательское свойство"
 
 #: eeschema/widgets/sch_properties_panel.cpp:82
-#, fuzzy
 msgid "Edit Pin Map..."
-msgstr "Править выводы"
+msgstr "Править сопоставление выводов..."
 
 #: eeschema/widgets/sch_properties_panel.cpp:528
 #: pcbnew/widgets/pcb_properties_panel.cpp:1303
@@ -37096,25 +37065,22 @@ msgstr "Править свойства"
 
 #: eeschema/widgets/sch_properties_panel.cpp:668
 #: pcbnew/widgets/pcb_properties_panel.cpp:629
-#, fuzzy
 msgid "Rename Property"
-msgstr "Переименовать цепь"
+msgstr "Переименовать свойство"
 
 #: eeschema/widgets/sch_properties_panel.cpp:693
 #: eeschema/widgets/sch_properties_panel.cpp:884
 #: pcbnew/widgets/pcb_properties_panel.cpp:654
 #: pcbnew/widgets/pcb_properties_panel.cpp:818
-#, fuzzy
 msgid "Remove Field"
-msgstr "Удалить файл"
+msgstr "Удалить поле"
 
 #: eeschema/widgets/sch_properties_panel.cpp:699
 #: eeschema/widgets/sch_properties_panel.cpp:909
 #: pcbnew/widgets/pcb_properties_panel.cpp:660
 #: pcbnew/widgets/pcb_properties_panel.cpp:840
-#, fuzzy
 msgid "Remove Custom Property"
-msgstr "Удалить все пользовательские группы"
+msgstr "Удалить пользовательское свойство"
 
 #: eeschema/widgets/search_handlers.cpp:176
 msgid "Excl. Sim"
@@ -37168,10 +37134,10 @@ msgid ""
 "\n"
 "Only passive R, L, C models and voltage and current sources may be tuned."
 msgstr ""
-"'%s имеет модель симуляции типа '%s %s'.\n"
+"%s имеет модель симуляции типа '%s %s'.\n"
 "\n"
-"Могут настраиваться только пассивные модели R, L, C и источники напряжения и "
-"тока.'"
+"Настраивать можно только пассивные модели R, L, C и источники напряжения и "
+"тока."
 
 #: eeschema/widgets/tuner_slider.cpp:137
 #: eeschema/widgets/tuner_slider_base.cpp:39
@@ -38049,9 +38015,8 @@ msgid "&Units"
 msgstr "Единицы измерения"
 
 #: gerbview/menubar.cpp:200
-#, fuzzy
 msgid "&Inactive Layer View Mode"
-msgstr "Режим отображения неактивных слоёв"
+msgstr "Режим отображения &неактивных слоёв"
 
 #: gerbview/readgerb.cpp:60
 #, c-format
@@ -38690,9 +38655,8 @@ msgid "Add new library to project library table"
 msgstr "Добавить новую библиотеку в таблицу библиотек проекта"
 
 #: include/widgets/filedlg_hook_relative_path.h:66
-#, fuzzy
 msgid "Use relative path"
-msgstr "Использовать относительный путь?"
+msgstr "Использовать относительный путь"
 
 #: include/widgets/filedlg_import_non_kicad.h:38
 msgid "Show import issues"
@@ -38780,42 +38744,45 @@ msgstr "Показать справку и выйти"
 
 #: kicad/cli/command_api_server.cpp:56
 msgid "Run the KiCad IPC API server in headless mode"
-msgstr ""
+msgstr "Запустить IPC API-сервер KiCad в режиме без графического интерфейса"
 
 #: kicad/cli/command_api_server.cpp:61
 msgid ""
 "Optional path to a .kicad_pro, .kicad_pcb, or .kicad_sch file to pre-load"
 msgstr ""
+"Необязательный путь к файлу .kicad_pro, .kicad_pcb или .kicad_sch для "
+"предварительной загрузки"
 
 #: kicad/cli/command_api_server.cpp:66
-#, fuzzy
 msgid "Override API socket path"
-msgstr "Перезаписывать заблокированные"
+msgstr "Переопределить путь к сокету API"
 
 #: kicad/cli/command_api_server.cpp:650
-#, fuzzy
 msgid "Failed to start API server\n"
-msgstr "Не удалось сохранить плату.\n"
+msgstr "Не удалось запустить API-сервер\n"
 
 #: kicad/cli/command_diff_base.h:71
-#, fuzzy
 msgid "Output format: json, text, png, or svg (default: json)"
-msgstr "Формат отчета об импорте: none, json, text (по умолчанию: none)"
+msgstr "Формат вывода: json, text, png или svg (по умолчанию: json)"
 
 #: kicad/cli/command_diff_base.h:76
 msgid ""
 "Output file path; required for png/svg, otherwise prints to stdout if omitted"
 msgstr ""
+"Путь к выходному файлу; обязателен для png/svg, иначе при отсутствии вывод "
+"идёт в stdout"
 
 #: kicad/cli/command_diff_base.h:81
 msgid ""
 "Only set exit code (0=identical, 5=differences found, non-zero on error), no "
 "output"
 msgstr ""
+"Только задать код завершения (0 — идентичны, 5 — найдены различия, не ноль "
+"при ошибке), без вывода"
 
 #: kicad/cli/command_diff_base.h:108
 msgid "--output is required for png/svg formats\n"
-msgstr ""
+msgstr "--output обязателен для форматов png/svg\n"
 
 #: kicad/cli/command_export_bom.cpp:38
 msgid "Generate a Bill of Materials (BOM)"
@@ -38830,19 +38797,16 @@ msgid "Footprint and Footprint Libraries"
 msgstr "Посадочные места и их библиотеки"
 
 #: kicad/cli/command_fp_diff.cpp:28
-#, fuzzy
 msgid "Diff two .pretty footprint library directories"
-msgstr "Каталог библиотеки посад. мест gEDA / Lepton EDA"
+msgstr "Сравнить два каталога библиотек посад. мест .pretty"
 
 #: kicad/cli/command_fp_diff.cpp:29
-#, fuzzy
 msgid "Reference .pretty directory"
-msgstr "Открыть каталог с настройками"
+msgstr "Эталонный каталог .pretty"
 
 #: kicad/cli/command_fp_diff.cpp:30
-#, fuzzy
 msgid "Comparison .pretty directory"
-msgstr "Каталог проекта"
+msgstr "Каталог .pretty для сравнения"
 
 #: kicad/cli/command_fp_export.h:32 kicad/cli/command_sym_export.h:33
 msgid "Export utilities (svg)"
@@ -39964,11 +39928,11 @@ msgstr ""
 
 #: kicad/cli/command_pcb_export_ps.cpp:125
 msgid "X scale adjust for exact scale."
-msgstr "Установка точного масштаба по оси X"
+msgstr "Установка точного масштаба по оси X."
 
 #: kicad/cli/command_pcb_export_ps.cpp:131
 msgid "Y scale adjust for exact scale."
-msgstr "Установка точного масштаба по оси Y"
+msgstr "Установка точного масштаба по оси Y."
 
 #: kicad/cli/command_pcb_export_ps.cpp:137
 msgid "Force A4 paper size."
@@ -40457,19 +40421,16 @@ msgid "Symbol and Symbol Libraries"
 msgstr "Символы и библиотеки символов"
 
 #: kicad/cli/command_sym_diff.cpp:28
-#, fuzzy
 msgid "Diff two .kicad_sym symbol libraries"
-msgstr "Файлы библиотек символов KiCad"
+msgstr "Сравнить две библиотеки символов .kicad_sym"
 
 #: kicad/cli/command_sym_diff.cpp:29
-#, fuzzy
 msgid "Reference .kicad_sym file"
-msgstr "папка с файлами .kicad_sym"
+msgstr "Эталонный файл .kicad_sym"
 
 #: kicad/cli/command_sym_diff.cpp:30
-#, fuzzy
 msgid "Comparison .kicad_sym file"
-msgstr "Символ (файл .kicad_sym)"
+msgstr "Файл .kicad_sym для сравнения"
 
 #: kicad/cli/command_sym_export_svg.cpp:44
 msgid "Exports the symbol or entire symbol library to SVG"
@@ -40521,24 +40482,24 @@ msgid "Invalid output format '%s' (expected 'json', 'text', 'png', or 'svg')\n"
 msgstr ""
 
 #: kicad/dialogs/dialog_archive_job_settings_base.cpp:24
-#, fuzzy
 msgid "Archive file:"
-msgstr "Файл '%s' архивирован."
+msgstr "Файл архива:"
 
 #: kicad/dialogs/dialog_archive_job_settings_base.cpp:29
 msgid ""
 "Text variables such as ${PROJECTNAME} are expanded. A relative path is "
 "resolved against the working directory."
 msgstr ""
+"Текстовые переменные вида ${PROJECTNAME} раскрываются. Относительный путь "
+"отсчитывается от рабочего каталога."
 
 #: kicad/dialogs/dialog_archive_job_settings_base.cpp:40
 msgid "Include extra files (legacy and output files)"
-msgstr ""
+msgstr "Включить дополнительные файлы (устаревшие и выходные файлы)"
 
 #: kicad/dialogs/dialog_archive_job_settings_base.h:45
-#, fuzzy
 msgid "Archive Project Job Settings"
-msgstr "Архивировать файлы проекта"
+msgstr "Настройки задания «Архив проекта»"
 
 #: kicad/dialogs/dialog_copyfiles_job_settings_base.cpp:33
 msgid "Destination:"
@@ -40661,9 +40622,8 @@ msgid "<value set at runtime>"
 msgstr "<значение задается во время выполнения>"
 
 #: kicad/dialogs/dialog_executecommand_job_settings_base.cpp:64
-#, fuzzy
 msgid "Expanded command:"
-msgstr "Выполнить команду:"
+msgstr "Развёрнутая команда:"
 
 #: kicad/dialogs/dialog_executecommand_job_settings_base.cpp:88
 msgid "Record output messages"
@@ -41472,7 +41432,7 @@ msgstr ""
 
 #: kicad/kicad_manager_frame.cpp:1208
 msgid "Compare Project Branches requires a project that is tracked by git."
-msgstr ""
+msgstr "Для сравнения веток проекта нужен проект под управлением git."
 
 #: kicad/kicad_manager_frame.cpp:1237
 msgid "Edit File in Text Editor"
@@ -41626,7 +41586,7 @@ msgstr "Сравнить ветки проекта..."
 
 #: kicad/menubar.cpp:256
 msgid "Review the file changes between two git refs in the current project"
-msgstr ""
+msgstr "Просмотреть изменения файлов между двумя ссылками git в текущем проекте"
 
 #: kicad/menubar.cpp:261
 msgid "Edit Local File..."
@@ -41745,9 +41705,8 @@ msgid ""
 msgstr "Закрыть менеджер пакетов и отменить отложенные изменения?"
 
 #: kicad/pcm/dialogs/dialog_pcm.cpp:290
-#, fuzzy
 msgid "-- All repositories --"
-msgstr "Git-репозитории"
+msgstr "-- Все репозитории --"
 
 #: kicad/pcm/dialogs/dialog_pcm.cpp:353
 msgid "Install Package"
@@ -42717,6 +42676,8 @@ msgid ""
 "The repository has no KiCad project to open. Its files were cloned to '%s', "
 "which can be deleted if they are not needed."
 msgstr ""
+"В репозитории нет проекта KiCad для открытия. Его файлы клонированы в '%s'; "
+"если они не нужны, их можно удалить."
 
 #: kicad/tools/kicad_manager_control.cpp:555
 msgid "Create New Jobset"
@@ -42735,12 +42696,8 @@ msgid "Archive Project Files"
 msgstr "Архивировать файлы проекта"
 
 #: kicad/tools/kicad_manager_control.cpp:716
-#, fuzzy
 msgid "You have unsaved changes. Save them before exporting?"
-msgstr ""
-"Следующие редакторы имеют несохраненные изменения: %s\n"
-"\n"
-"Сохранить их перед коммитом?"
+msgstr "Есть несохранённые изменения. Сохранить их перед экспортом?"
 
 #: kicad/tools/kicad_manager_control.cpp:733
 msgid "The schematic was not saved. Nothing was exported."
@@ -42748,24 +42705,26 @@ msgstr "Схема не сохранена. Ничего не экспортир
 
 #: kicad/tools/kicad_manager_control.cpp:746
 msgid "The board was not saved. Nothing was exported."
-msgstr ""
+msgstr "Плата не была сохранена. Ничего не экспортировано."
 
 #: kicad/tools/kicad_manager_control.cpp:761
 msgid ""
 "A library editor has unsaved changes. The export uses the last saved library "
 "files. Continue?"
 msgstr ""
+"В редакторе библиотек есть несохранённые изменения. При экспорте "
+"используются последние сохранённые файлы библиотек. Продолжить?"
 
 #: kicad/tools/kicad_manager_control.cpp:813
 #, c-format
 msgid ""
 "The folder '%s' is not empty. Choose a location where it does not exist yet."
-msgstr ""
+msgstr "Каталог '%s' не пуст. Выберите место, где его ещё нет."
 
 #: kicad/tools/kicad_manager_control.cpp:851
-#, fuzzy, c-format
+#, c-format
 msgid "Exported to '%s'."
-msgstr "Экспорт '%s' завершён."
+msgstr "Экспортировано в '%s'."
 
 #: kicad/tools/kicad_manager_control.cpp:917
 msgid "Save Project To"
@@ -44114,9 +44073,8 @@ msgid "B4"
 msgstr "B4"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_ipc2221_base.cpp:81
-#, fuzzy
 msgid "B5"
-msgstr "5"
+msgstr "B5"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_ipc2221_base.cpp:82
 msgid "A6"
@@ -44127,9 +44085,8 @@ msgid "A7"
 msgstr "A7"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_ipc2221_base.cpp:84
-#, fuzzy
 msgid "A8"
-msgstr "A"
+msgstr "A8"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_ipc2221_base.cpp:100
 msgid "0 .. 15 V"
@@ -44172,7 +44129,6 @@ msgid " > 500 V"
 msgstr " > 500 В"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_ipc2221_base.cpp:119
-#, fuzzy
 msgid ""
 "*  B1 - Internal Conductors\n"
 "*  B2 - External Conductors, uncoated, sea level to 3050 m \n"
@@ -44186,14 +44142,17 @@ msgid ""
 "vacuum"
 msgstr ""
 "*  B1 - Внутренние проводники\n"
-"*  B2 - Внешние проводники без изоляции, высота до 3050м над уровнем моря\n"
-"*  B3 - Внешние проводники без изоляции, высота выше 3050м над уровнем моря\n"
+"*  B2 - Внешние проводники без покрытия, от уровня моря до 3050 м \n"
+"*  B3 - Внешние проводники без покрытия, выше 3050 м или в вакууме\n"
 "*  B4 - Внешние проводники с постоянным полимерным покрытием (любая высота)\n"
-"*  A5 - Внешние проводники с конформным покрытием поверх монтажа (любая "
-"высота)\n"
-"*  A6 - Внешние компоненты пайка/выводы, без покрытия\n"
-"*  A7 - Внешние компоненты пайка/выводы, с конформным покрытием (любая "
-"высота)"
+"*  B5 - Внешние проводники с конформным покрытием (любая высота или в "
+"вакууме)\n"
+"*  A6 - Внешние выводы компонентов, места пайки, с конформным покрытием "
+"(любая высота или в вакууме)\n"
+"*  A7 - Внешние выводы компонентов, места пайки, без покрытия, от уровня "
+"моря до 3050 м \n"
+"*  A8 - Внешние выводы компонентов, места пайки, без покрытия, выше 3050 м "
+"или в вакууме"
 
 #: pcb_calculator/calculator_panels/panel_eseries_display_base.cpp:21
 msgid "E24,E48,E96"
@@ -44997,34 +44956,46 @@ msgid ""
 "'Constant': εr and tan δ applied at all frequencies.\n"
 "'Djordjevic-Sarkar': causal wideband Debye anchored at the spec frequency."
 msgstr ""
+"'Постоянная': εr и tg δ применяются на всех частотах.\n"
+"'Джорджевич-Саркар': причинная широкополосная модель Дебая, привязанная к "
+"заданной частоте."
 
 #: pcb_calculator/calculator_panels/panel_transline.cpp:63
 msgid ""
 "Enable solder resist / LPI overlay correction.  Affects εeff, Z0, and "
 "dielectric loss for microstrip, coupled microstrip, CPW, and CBCPW."
 msgstr ""
+"Включить поправку на паяльную маску / LPI-покрытие.  Влияет на εeff, Z0 и "
+"потери в диэлектрике для микрополосковой линии, связанных микрополосковых "
+"линий, CPW и CBCPW."
 
 #: pcb_calculator/calculator_panels/panel_transline.cpp:67
 msgid ""
 "Cured mask thickness.  Typical LPI is 15-30 um; set to 0 or uncheck to "
 "disable."
 msgstr ""
+"Толщина отверждённой маски.  Типичное значение LPI: 15–30 мкм; задайте 0 или "
+"снимите флажок, чтобы отключить."
 
 #: pcb_calculator/calculator_panels/panel_transline.cpp:72
 msgid ""
 "Mask relative permittivity.  Default 3.5 for standard green LPI.  Range "
 "3.3-3.8 for typical resins."
 msgstr ""
+"Относительная диэлектрическая проницаемость маски.  По умолчанию 3,5 для "
+"стандартной зелёной LPI.  Диапазон 3,3–3,8 для типичных смол."
 
 #: pcb_calculator/calculator_panels/panel_transline.cpp:77
 msgid "Mask loss tangent.  Default 0.025 for LPI."
-msgstr ""
+msgstr "Тангенс угла потерь маски.  По умолчанию 0,025 для LPI."
 
 #: pcb_calculator/calculator_panels/panel_transline.cpp:81
 msgid ""
 "Enable when the mask fills the CPW slots (standard LPI process).\n"
 "Disable for selective mask that covers only the traces."
 msgstr ""
+"Включите, если маска заполняет зазоры CPW (стандартный процесс LPI).\n"
+"Отключите для выборочной маски, закрывающей только дорожки."
 
 #: pcb_calculator/calculator_panels/panel_transline_base.cpp:22
 msgid "Microstrip Line"
@@ -45549,6 +45520,54 @@ msgid ""
 "- IIIa: Standard FR4, CEM-1, Brominated Epoxy (175V <= CTI < 400V)\n"
 "- IIIb: PEEK, PI, PF (100V <= CTI < 175V)\n"
 msgstr ""
+"Целью IEC60664-1 является руководство по проектированию изоляции для "
+"изделий, подключённых к сети питания.\n"
+"\n"
+"Однако некоторые случаи этим калькулятором не охвачены:\n"
+"\n"
+"- На частотах выше 30 кГц диэлектрические свойства ухудшаются. Эти случаи "
+"охватывает IEC60664-4\n"
+"- При использовании конформного покрытия или заливки компаундом для защиты "
+"от загрязнения, если выполнены все условия, указанные в IEC60664-3, зазоры и "
+"пути утечки можно уменьшить. Паяльная маска обычно не считается конформным "
+"покрытием.\n"
+"- Изоляция через жидкости, сжатый воздух или газы, отличные от воздуха, не "
+"входит в область применения IEC60664\n"
+"- Размеры пути утечки нельзя задать при наличии постоянного проводящего "
+"загрязнения (степень загрязнения 4)\n"
+"\n"
+"Категорию перенапряжения (OVC) можно определить так:\n"
+"\n"
+"- OVC I: оборудование, подключённое к цепям, в которых приняты меры по "
+"ограничению переходных перенапряжений до достаточно низкого уровня\n"
+"- OVC II: оборудование, подключаемое к сети через розетки или вилки, "
+"например бытовые приборы и переносные инструменты\n"
+"- OVC III: оборудование, входящее в состав стационарной установки, например "
+"выключатели, автоматические выключатели, распределительные щиты, "
+"кондиционеры и постоянно установленное промышленное оборудование\n"
+"- OVC IV: оборудование, устанавливаемое в начале электроустановки, например "
+"счётчики электроэнергии, первичные устройства защиты от сверхтока или "
+"оборудование, подключённое непосредственно к сети\n"
+"\n"
+"Степень загрязнения (PD) можно определить так:\n"
+"\n"
+"- PD1: герметизированное или в чистой лаборатории (непроводящее загрязнение)"
+".\n"
+"- PD2: обычные коммерческие помещения (непроводящее загрязнение, но возможна "
+"временная проводимость из-за конденсации)\n"
+"- PD3: промышленная среда или влажные зоны (проводящее загрязнение, либо "
+"непроводящее загрязнение становится проводящим из-за ожидаемой конденсации)\n"
+"- PD4: на открытом воздухе или оборудование, подверженное воздействию среды "
+"(постоянное проводящее загрязнение)\n"
+"\n"
+"Группы изоляционных материалов (только для справки, проверяйте итоговые "
+"расчёты у поставщика):\n"
+"\n"
+"- I: PTFE, PE, PA, PP, PVC, ABS (CTI >= 600 В)\n"
+"- II: PBT, PS, не бромированная эпоксидная смола (400 В <= CTI < 600 В)\n"
+"- IIIa: стандартный FR4, CEM-1, бромированная эпоксидная смола (175 В <= CTI "
+"< 400 В)\n"
+"- IIIb: PEEK, PI, PF (100 В <= CTI < 175 В)\n"
 
 #: pcb_calculator/pcb_calculator_frame.cpp:72
 msgid "KiCad Calculator Tools"
@@ -46171,19 +46190,16 @@ msgid "Fill Zone(s)"
 msgstr "Заполнить зоны"
 
 #: pcbnew/api/api_handler_pcb.cpp:1957
-#, fuzzy
 msgid "Imported Specctra session via API"
-msgstr "Импорт сеанса Specctra..."
+msgstr "Сеанс Specctra импортирован через API"
 
 #: pcbnew/api/api_handler_pcb.cpp:2160
-#, fuzzy
 msgid "API injected DRC marker"
-msgstr "Искать маркеры DRC"
+msgstr "Маркер DRC, добавленный через API"
 
 #: pcbnew/api/api_handler_pcb.cpp:3447
-#, fuzzy
 msgid "Placed footprint via API"
-msgstr "Место следа"
+msgstr "Посад. место размещено через API"
 
 #: pcbnew/api/headless_pcb_context.cpp:204 pcbnew/netlist_reader/netlist.cpp:60
 #, c-format
@@ -46312,19 +46328,18 @@ msgid "Max Width Ratio"
 msgstr "Макс. соотношение ширины"
 
 #: pcbnew/board_design_settings.cpp:1631
-#, fuzzy, c-format
+#, c-format
 msgid "Value must be between %s and %s."
-msgstr "Ширина текста должна быть между %s и %s."
+msgstr "Значение должно быть от %s до %s."
 
 #: pcbnew/board_design_settings.cpp:1641
-#, fuzzy, c-format
+#, c-format
 msgid "Value must be between %.3f and %.3f."
-msgstr "Ширина текста должна быть между %s и %s."
+msgstr "Значение должно быть от %.3f до %.3f."
 
 #: pcbnew/board_design_settings.cpp:1679
-#, fuzzy
 msgid "Value must be between 0 and 99."
-msgstr "Ширина текста должна быть между %s и %s."
+msgstr "Значение должно быть от 0 до 99."
 
 #: pcbnew/board_design_settings.cpp:1719
 msgid "No differential pair gap defined."
@@ -46337,6 +46352,9 @@ msgid ""
 "twice the minimum annular width (%s), so it has no effect. The effective "
 "minimum via diameter is %s."
 msgstr ""
+"Минимальный диаметр перех. отв. (%s) меньше минимального размера сверла (%s) "
+"плюс удвоенная минимальная ширина кольцевого пояска (%s), поэтому он не "
+"действует. Эффективный минимальный диаметр перех. отв.: %s."
 
 #: pcbnew/board_item.cpp:292
 msgid "all copper layers"
@@ -46356,9 +46374,9 @@ msgid "Could not load component class assignment rules"
 msgstr "Не удалось загрузить правила назначения классов компонентов"
 
 #: pcbnew/board_loader.cpp:193
-#, fuzzy, c-format
+#, c-format
 msgid "Cannot save board '%s': %s"
-msgstr "Не удалось импортировать символ '%s': %s"
+msgstr "Не удалось сохранить плату '%s': %s"
 
 #: pcbnew/board_loader.cpp:199
 #, c-format
@@ -46458,13 +46476,12 @@ msgid "Options for edge card connectors."
 msgstr "Параметры краевых соединителей."
 
 #: pcbnew/board_stackup_manager/panel_board_stackup.cpp:76
-#, fuzzy
 msgid "Constant"
-msgstr "Ограничения"
+msgstr "Постоянная"
 
 #: pcbnew/board_stackup_manager/panel_board_stackup.cpp:76
 msgid "Djordjevic-Sarkar"
-msgstr ""
+msgstr "Джорджевич-Саркар"
 
 #: pcbnew/board_stackup_manager/panel_board_stackup.cpp:134
 msgid "Core"
@@ -46540,13 +46557,12 @@ msgstr ""
 "положительным, либо равным нулю, чтобы исключить из расчётов)"
 
 #: pcbnew/board_stackup_manager/panel_board_stackup.cpp:1306
-#, fuzzy
 msgid ""
 "Incorrect value for specified frequency (must be positive or null if not "
 "used)"
 msgstr ""
-"Недопустимое значение тангенса угла диэлектрических потерь (должно быть "
-"положительным, либо равным нулю, чтобы исключить из расчётов)"
+"Недопустимое значение заданной частоты (должно быть положительным или равным "
+"нулю, если не используется)"
 
 #: pcbnew/board_stackup_manager/panel_board_stackup.cpp:1351
 msgid "A layer thickness is < 0. Fix it"
@@ -46654,14 +46670,12 @@ msgid "Id"
 msgstr "Идентиф."
 
 #: pcbnew/board_stackup_manager/panel_board_stackup_base.cpp:111
-#, fuzzy
 msgid "Spec Freq"
-msgstr "Конечная частота:"
+msgstr "Заданная частота"
 
 #: pcbnew/board_stackup_manager/panel_board_stackup_base.cpp:121
-#, fuzzy
 msgid "Dielectric Model"
-msgstr "Потери в диэлектрике:"
+msgstr "Модель диэлектрика"
 
 #: pcbnew/board_stackup_manager/panel_board_stackup_base.cpp:148
 msgid "Board thickness from stackup:"
@@ -47384,7 +47398,7 @@ msgstr "вершина"
 
 #: pcbnew/constraints/pcb_constraint.cpp:208
 msgid "Coincident"
-msgstr ""
+msgstr "Совпадение"
 
 #: pcbnew/constraints/pcb_constraint.cpp:211 pcbnew/tools/pcb_actions.cpp:68
 msgid "Parallel"
@@ -47399,9 +47413,8 @@ msgid "Collinear"
 msgstr "Коллинеарность"
 
 #: pcbnew/constraints/pcb_constraint.cpp:214
-#, fuzzy
 msgid "Symmetric"
-msgstr "Симметрично"
+msgstr "Симметричность"
 
 #: pcbnew/constraints/pcb_constraint.cpp:215
 msgid "Equal length"
@@ -47416,14 +47429,12 @@ msgid "Point on line"
 msgstr "Точка на линии"
 
 #: pcbnew/constraints/pcb_constraint.cpp:218
-#, fuzzy
 msgid "Midpoint"
-msgstr "Средняя точка"
+msgstr "Середина"
 
 #: pcbnew/constraints/pcb_constraint.cpp:219
-#, fuzzy
 msgid "Fixed position"
-msgstr "Положение сетки"
+msgstr "Фиксированное положение"
 
 #: pcbnew/constraints/pcb_constraint.cpp:220
 msgid "Fixed length"
@@ -47446,9 +47457,8 @@ msgid "Tangent"
 msgstr "Касательная"
 
 #: pcbnew/constraints/pcb_constraint.cpp:225
-#, fuzzy
 msgid "Arc angle"
-msgstr "Угол наклона"
+msgstr "Угол дуги"
 
 #: pcbnew/constraints/pcb_constraint.cpp:226
 #: pcbnew/constraints/pcb_constraint.cpp:229 pcbnew/pad.cpp:3645
@@ -47456,9 +47466,9 @@ msgid "Undefined"
 msgstr "Не определено"
 
 #: pcbnew/constraints/pcb_constraint.cpp:390
-#, fuzzy, c-format
+#, c-format
 msgid "Constraint: %s (%zu members)"
-msgstr "Группа '%s', %zu элементов"
+msgstr "Ограничение: %s (элементов: %zu)"
 
 #: pcbnew/constraints/pcb_constraint.cpp:431
 #, c-format
@@ -47517,9 +47527,9 @@ msgid "(arc has null or very small size: %d nm)"
 msgstr "(дуга имеет нулевой или очень маленький размер: %d нм)"
 
 #: pcbnew/convert_shape_list_to_polygon.cpp:1274
-#, fuzzy, c-format
+#, c-format
 msgid "(ellipse has null or very small radii: major=%d nm, minor=%d nm)"
-msgstr "(окружность имеет нулевой или очень маленький радиус: %d нм)"
+msgstr "(у эллипса нулевые или очень малые радиусы: большой=%d нм, малый=%d нм)"
 
 #: pcbnew/cross-probing.cpp:126 pcbnew/dialogs/dialog_board_setup.cpp:255
 #: pcbnew/dialogs/dialog_drc.cpp:436 pcbnew/pcb_edit_frame.cpp:2830
@@ -48059,23 +48069,19 @@ msgid "Units:"
 msgstr "Ед.изм.:"
 
 #: pcbnew/dialogs/dialog_board_stackup_job_base.cpp:56
-#, fuzzy
 msgid "Include Fields"
-msgstr "Включить скрытые поля"
+msgstr "Включить поля"
 
 #: pcbnew/dialogs/dialog_board_stackup_job_base.cpp:70
-#, fuzzy
 msgid "Loss tangent"
-msgstr "Танг.угла диэл.потерь"
+msgstr "Тангенс угла потерь"
 
 #: pcbnew/dialogs/dialog_board_stackup_job_base.cpp:73
-#, fuzzy
 msgid "Board finish"
-msgstr "Обработка платы"
+msgstr "Финишное покрытие платы"
 
 #: pcbnew/dialogs/dialog_board_stackup_job_base.cpp:76
 #: pcbnew/dialogs/dialog_export_idf_base.cpp:35
-#, fuzzy
 msgid "Board options"
 msgstr "Параметры платы"
 
@@ -48315,15 +48321,12 @@ msgid "Geometric Constraints"
 msgstr "Геометрические ограничения"
 
 #: pcbnew/dialogs/dialog_constraint_value.cpp:105
-#, fuzzy
 msgid "Enter an arc angle between 0 and 360 degrees."
-msgstr ""
-"Использовать маленькое перекрестие, выровненное по осям 0 и 90 градусов"
+msgstr "Введите угол дуги от 0 до 360 градусов."
 
 #: pcbnew/dialogs/dialog_constraint_value.cpp:120
-#, fuzzy
 msgid "Enter a value greater than zero."
-msgstr "Ширина линии должна быть больше нуля."
+msgstr "Введите значение больше нуля."
 
 #: pcbnew/dialogs/dialog_constraint_value.cpp:148
 msgid "Edit Geometric Constraint"
@@ -48331,12 +48334,11 @@ msgstr "Редактировать геометрические ограниче
 
 #: pcbnew/dialogs/dialog_constraint_value_base.cpp:36
 msgid "Driving (locks the geometry)"
-msgstr ""
+msgstr "Ведущий (фиксирует геометрию)"
 
 #: pcbnew/dialogs/dialog_constraint_value_base.h:46
-#, fuzzy
 msgid "Constraint Value"
-msgstr "Ограничение применено."
+msgstr "Значение ограничения"
 
 #: pcbnew/dialogs/dialog_copper_zones.cpp:116
 msgid "Legacy Teardrop Properties"
@@ -48425,11 +48427,14 @@ msgid ""
 "\n"
 "Proceed anyway?"
 msgstr ""
+"Такая конфигурация массива разместит %d элементов в одной позиции с одним "
+"поворотом, наложив их друг на друга.\n"
+"\n"
+"Всё равно продолжить?"
 
 #: pcbnew/dialogs/dialog_create_array.cpp:573
-#, fuzzy
 msgid "Confirm Array"
-msgstr "Подтвердить изменения"
+msgstr "Подтвердить массив"
 
 #: pcbnew/dialogs/dialog_create_array.cpp:596
 msgid "Bad parameters"
@@ -49391,7 +49396,7 @@ msgstr "*** посад. место не найдено в библиотеке *
 
 #: pcbnew/dialogs/dialog_exchange_footprints.cpp:406
 msgid ": (shifted/rotated to match pad positions)"
-msgstr ""
+msgstr ": (сдвинуто/повёрнуто для совпадения с положениями конт. пл.)"
 
 #: pcbnew/dialogs/dialog_exchange_footprints.cpp:408
 msgid ": (no changes)"
@@ -50480,14 +50485,12 @@ msgid "Footprint Checker"
 msgstr "Проверить посад. место"
 
 #: pcbnew/dialogs/dialog_footprint_fields_table.cpp:214
-#, fuzzy
 msgid "Footprint Fields Table"
-msgstr "Поле посад. места:"
+msgstr "Таблица полей посад. мест"
 
 #: pcbnew/dialogs/dialog_footprint_fields_table.cpp:216
-#, fuzzy
 msgid "Apply, Save Board && Continue"
-msgstr "Применить, сохранить схему и продолжить"
+msgstr "Применить, сохранить плату и продолжить"
 
 #: pcbnew/dialogs/dialog_footprint_fields_table.cpp:558
 #: pcbnew/dialogs/dialog_lib_footprint_fields_table.cpp:454
@@ -50946,7 +50949,6 @@ msgid "Solder paste relative clearance:"
 msgstr "Относительный зазор паяльной пасты:"
 
 #: pcbnew/dialogs/dialog_footprint_properties_fp_editor_base.cpp:409
-#, fuzzy
 msgid ""
 "This is the local clearance ratio applied as a percentage of the pad width "
 "and height for this footprint.\n"
@@ -50959,16 +50961,14 @@ msgid ""
 "This value can be overridden on a pad-by-pad basis in the Local Clearance "
 "and Settings tab of Pad Properties."
 msgstr ""
-"Это локальное соотношение зазора в % от ширины и высоты конт. пл. для "
-"данного посад. места.\n"
-"Значение 10 означает, что горизонтальный зазор равен 10% от ширины конт. "
-"пл., а вертикальный — 10% от высоты конт. пл.\n"
-"Окончательное значение зазора — это сумма данного значения и обычного "
-"зазора.\n"
-"Задание отрицательного значения сделает размер апертуры трафарета меньше "
-"конт. пл.\n"
-"Это значение можно переопределить для отдельных конт. пл. на вкладке "
-"«Настройка зазоров» в окне «Свойства контактной площадки»."
+"Это локальное отношение зазора в процентах от ширины и высоты конт. пл. для "
+"этого посад. места.\n"
+"Значение 10 означает, что горизонтальный зазор составляет 10 процентов от "
+"ширины конт. пл., а вертикальный — 10 процентов от высоты конт. пл.\n"
+"Итоговое значение зазора — сумма этого значения и абсолютного зазора.\n"
+"Отрицательное значение означает апертуру трафарета меньше конт. пл.\n"
+"Это значение можно переопределить для отдельных конт. пл. на вкладке «"
+"Локальные зазоры и настройки» в окне «Свойства конт. пл.»."
 
 #: pcbnew/dialogs/dialog_footprint_properties_fp_editor_base.cpp:447
 #: pcbnew/dialogs/dialog_global_edit_text_and_graphics.cpp:228
@@ -52429,24 +52429,21 @@ msgstr ""
 "оставшихся слоев"
 
 #: pcbnew/dialogs/dialog_microvia_stack.cpp:86
-#, fuzzy
 msgid "The start and end layers must be different."
-msgstr "Источник 1 и источник 2 должны отличаться."
+msgstr "Начальный и конечный слои должны различаться."
 
 #: pcbnew/dialogs/dialog_microvia_stack.cpp:92
-#, fuzzy
 msgid "Select a start and an end layer present on this board."
-msgstr "Начальный и конечный слой перех. отв. не может быть одним и тем же"
+msgstr "Выберите начальный и конечный слои, имеющиеся на этой плате."
 
 #: pcbnew/dialogs/dialog_microvia_stack.cpp:98
-#, fuzzy
 msgid "Staggered stacks need a pitch greater than zero."
-msgstr "Ширина линии должна быть больше нуля."
+msgstr "Для стеков со смещением шаг должен быть больше нуля."
 
 #: pcbnew/dialogs/dialog_microvia_stack.cpp:107
-#, fuzzy, c-format
+#, c-format
 msgid "The pitch must be %s or less."
-msgstr "Ширина текста должна быть не менее %s."
+msgstr "Шаг не должен превышать %s."
 
 #: pcbnew/dialogs/dialog_microvia_stack_base.cpp:27
 #: pcbnew/dialogs/dialog_track_via_properties_base.cpp:363
@@ -52512,9 +52509,8 @@ msgid "Replace Models"
 msgstr "Заменить модели"
 
 #: pcbnew/dialogs/dialog_migrate_3d_models.cpp:371
-#, fuzzy
 msgid "Auto-migrate 3D Model References"
-msgstr "Авто-миграция ссылок на 3D-модели"
+msgstr "Автоматическая миграция ссылок на 3D-модели"
 
 #: pcbnew/dialogs/dialog_migrate_3d_models.cpp:583
 msgid "(keep existing reference)"
@@ -52533,7 +52529,6 @@ msgid "user-selected"
 msgstr "выбрано пользователем"
 
 #: pcbnew/dialogs/dialog_migrate_3d_models.cpp:1021
-#, fuzzy
 msgid "Migrate 3D Model References"
 msgstr "Миграция ссылок на 3D-модели"
 
@@ -52689,12 +52684,12 @@ msgstr "Генерировать области многоканальных п�
 
 #: pcbnew/dialogs/dialog_multichannel_repeat_layout.cpp:164
 msgid "OK (linked)"
-msgstr ""
+msgstr "ОК (связанные)"
 
 #: pcbnew/dialogs/dialog_multichannel_repeat_layout.cpp:215
-#, fuzzy, c-format
+#, c-format
 msgid "%d selected footprints"
-msgstr "Обновить выбранные посад. места"
+msgstr "Выбрано посад. мест: %d"
 
 #: pcbnew/dialogs/dialog_multichannel_repeat_layout.cpp:262
 #, c-format
@@ -52775,17 +52770,20 @@ msgid ""
 "Update Linked Layouts copies a selected area to the others. Unlink Layout "
 "detaches it"
 msgstr ""
+"«Обновить связанные компоновки» копирует выбранную область в остальные. «"
+"Разорвать связь компоновки» отсоединяет её"
 
 #: pcbnew/dialogs/dialog_multichannel_repeat_layout_base.cpp:133
-#, fuzzy
 msgid "Allow loose matching"
-msgstr "Показать цепи:"
+msgstr "Разрешить нестрогое сопоставление"
 
 #: pcbnew/dialogs/dialog_multichannel_repeat_layout_base.cpp:134
 msgid ""
 "Also offer channels that lack some of the selected parts on the edge of the "
 "circuit; those parts are left out of every channel"
 msgstr ""
+"Также предлагать каналы, в которых нет некоторых выбранных частей на краю "
+"схемы; такие части исключаются из каждого канала"
 
 #: pcbnew/dialogs/dialog_multichannel_repeat_layout_base.h:63
 msgid "Repeat Multichannel Layout"
@@ -53600,12 +53598,11 @@ msgid "Generate Drill Files..."
 msgstr "Сформировать файлы сверловки..."
 
 #: pcbnew/dialogs/dialog_plot.cpp:480
-#, fuzzy
 msgid ""
 "Target file for the plot. Can be absolute or relative to the board file "
 "location."
 msgstr ""
-"Целевой путь для файлов чертежа. Может быть абсолютным или относительным к "
+"Целевой файл для чертежа. Может быть абсолютным или относительным к "
 "расположению файла платы."
 
 #: pcbnew/dialogs/dialog_plot.cpp:714
@@ -54125,9 +54122,8 @@ msgid "Suggest track finish"
 msgstr "Спрашивать о завершении дорожки"
 
 #: pcbnew/dialogs/dialog_pns_settings_base.cpp:117
-#, fuzzy
 msgid "Dragging"
-msgstr "Перетащить"
+msgstr "Перетаскивание"
 
 #: pcbnew/dialogs/dialog_pns_settings_base.cpp:122
 msgid "Smooth dragged segments"
@@ -54157,26 +54153,28 @@ msgstr ""
 "перетаскиваемому сегменту часть."
 
 #: pcbnew/dialogs/dialog_pns_settings_base.cpp:132
-#, fuzzy
 msgid "Avoid sharp angles"
-msgstr "Добавить прямоугольник"
+msgstr "Избегать острых углов"
 
 #: pcbnew/dialogs/dialog_pns_settings_base.cpp:133
 msgid ""
 "When enabled, dragged traces will be optimized to avoid creating 90-degree "
 "or acute corners in most situations."
 msgstr ""
+"Если включено, перетаскиваемые дорожки оптимизируются так, чтобы в "
+"большинстве случаев не образовывать углов в 90° и острых углов."
 
 #: pcbnew/dialogs/dialog_pns_settings_base.cpp:137
-#, fuzzy
 msgid "Keep coupling between differential pairs"
-msgstr "Трассировать диф.пару"
+msgstr "Сохранять связь между дорожками дифференциальных пар"
 
 #: pcbnew/dialogs/dialog_pns_settings_base.cpp:139
 msgid ""
 "When enabled, dragging one track belonging to a differential pair drags the "
 "other, maintaining their coupling,"
 msgstr ""
+"Если включено, перетаскивание одной дорожки дифференциальной пары "
+"перетаскивает и вторую, сохраняя их связь,"
 
 #: pcbnew/dialogs/dialog_pns_settings_base.h:64
 msgid "Interactive Router Settings"
@@ -56953,7 +56951,6 @@ msgstr ""
 "pcbnew.html#custom_design_rules)."
 
 #: pcbnew/dialogs/panel_setup_rules_help_1clauses.h:2
-#, fuzzy
 msgid ""
 "### Top-level Clauses\n"
 "\n"
@@ -56979,7 +56976,7 @@ msgid ""
 msgstr ""
 "### Определения верхнего уровня\n"
 "\n"
-"    (version 1)\n"
+"    (version 2)\n"
 "\n"
 "    (rule <имя_правила> <условие_правила> ...)\n"
 "\n"
@@ -56993,7 +56990,7 @@ msgstr ""
 "\n"
 "    (layer \"<имя_слоя>\")\n"
 "\n"
-"    (severity <уровень_серьезности>)\n"
+"    (severity <уровень_серьёзности>)\n"
 "\n"
 "\n"
 "<br>\n"
@@ -57568,7 +57565,6 @@ msgstr ""
 "\n"
 
 #: pcbnew/dialogs/panel_setup_rules_help_3items.h:2
-#, fuzzy
 msgid ""
 "### Items\n"
 "\n"
@@ -57587,7 +57583,11 @@ msgstr ""
 "\n"
 " * `A` &nbsp;&nbsp; _первый (или единственный) тестируемый элемент_\n"
 " * `B` &nbsp;&nbsp; _второй тестируемый элемент (для бинарных тестов)_\n"
-" * `L` &nbsp;&nbsp; _текущий тестируемый слой_.\n"
+" * `L` &nbsp;&nbsp; _текущий тестируемый слой_\n"
+"\n"
+"Условия для ограничений по одному элементу, например `hole_size`, не имеют "
+"второго элемента.\n"
+"Использование `B` в таких условиях является ошибкой.\n"
 "\n"
 "<br>\n"
 "\n"
@@ -58664,21 +58664,18 @@ msgid "Via Layer To"
 msgstr "Слой перех. отв. до"
 
 #: pcbnew/dialogs/panel_setup_via_stacks.cpp:42
-#, fuzzy
 msgid "Diameter / Hole"
-msgstr "Диаметр"
+msgstr "Диаметр / отверстие"
 
 #: pcbnew/dialogs/panel_setup_via_stacks.cpp:44
 #: pcbnew/generators/pcb_via_stack.cpp:1674
 #: pcbnew/generators/pcb_via_stitch.cpp:1716
-#, fuzzy
 msgid "Pitch"
-msgstr "Переключить"
+msgstr "Шаг"
 
 #: pcbnew/dialogs/panel_setup_via_stacks.cpp:77
-#, fuzzy
 msgid "netclass"
-msgstr "Класс цепи"
+msgstr "класс цепей"
 
 #: pcbnew/dialogs/panel_setup_via_stacks.cpp:80
 msgid "yes"
@@ -58689,19 +58686,18 @@ msgid "no"
 msgstr "нет"
 
 #: pcbnew/dialogs/panel_setup_via_stacks.cpp:117
-#, fuzzy
 msgid "Preset name:"
-msgstr "Имя пресета BOM:"
+msgstr "Имя пресета:"
 
 #: pcbnew/dialogs/panel_setup_via_stacks.cpp:117
 msgid "New Microvia Stack Preset"
-msgstr ""
+msgstr "Новый пресет стека перех. микроотв."
 
 #: pcbnew/dialogs/panel_setup_via_stacks.cpp:131
 #: pcbnew/dialogs/panel_setup_via_stacks.cpp:172
-#, fuzzy, c-format
+#, c-format
 msgid "A preset named \"%s\" already exists."
-msgstr "Лист с именем \"%s\" уже существует."
+msgstr "Пресет с именем \"%s\" уже существует."
 
 #: pcbnew/dialogs/panel_setup_via_stacks_base.cpp:49
 msgid "Add..."
@@ -58713,7 +58709,7 @@ msgstr "Смещения штриховки зоны"
 
 #: pcbnew/dialogs/panel_setup_zone_hatch_offsets_base.cpp:61
 msgid "Use solid fills for hatched zones"
-msgstr ""
+msgstr "Использовать сплошную заливку для зон со штриховкой"
 
 #: pcbnew/dialogs/panel_setup_zone_hatch_offsets_base.cpp:62
 msgid ""
@@ -58721,6 +58717,9 @@ msgid ""
 "on large boards. This local setting takes effect the next time zones are "
 "filled."
 msgstr ""
+"Режим заливки зон для прототипа заливает зоны со штриховкой сплошным цветом, "
+"чтобы повысить производительность на больших платах. Эта локальная настройка "
+"вступит в силу при следующей заливке зон."
 
 #: pcbnew/dialogs/panel_setup_zones_base.cpp:16
 msgid "Default Properties for New Zones"
@@ -59365,14 +59364,14 @@ msgid "netclass '%s'"
 msgstr "класс цепей '%s'"
 
 #: pcbnew/drc/drc_engine.cpp:321 pcbnew/drc/drc_engine.cpp:357
-#, fuzzy, c-format
+#, c-format
 msgid "netclass '%s' diff pair"
-msgstr "класс цепей '%s' (диф.пара)"
+msgstr "класс цепей '%s', дифф. пара"
 
 #: pcbnew/drc/drc_engine.cpp:413 pcbnew/drc/drc_engine.cpp:431
-#, fuzzy, c-format
+#, c-format
 msgid "netclass '%s' uvia"
-msgstr "класс цепей '%s' (перех.микроотв.)"
+msgstr "класс цепей '%s', перех. микроотв."
 
 #: pcbnew/drc/drc_engine.cpp:483 pcbnew/drc/drc_engine.cpp:509
 #: pcbnew/drc/drc_engine.cpp:527 pcbnew/drc/drc_engine.cpp:548
@@ -59541,14 +59540,14 @@ msgid "Checking %s min spoke count: %s."
 msgstr "Проверка мин. количества мостиков терморазгрузки %s: %s."
 
 #: pcbnew/drc/drc_engine.cpp:1490
-#, fuzzy, c-format
+#, c-format
 msgid "Checking %s max microvia stack depth: %s."
-msgstr "Проверка макc. сдвига фаз %s: %s."
+msgstr "Проверка %s: максимальная глубина стека перех. микроотв.: %s."
 
 #: pcbnew/drc/drc_engine.cpp:1496
-#, fuzzy, c-format
+#, c-format
 msgid "Checking %s max hole aspect ratio: %.3f."
-msgstr "Проверяется макс. длина %s без взаимной связи: %s."
+msgstr "Проверка %s: максимальное соотношение сторон отверстия: %.3f."
 
 #: pcbnew/drc/drc_engine.cpp:1502
 #, c-format
@@ -59663,9 +59662,9 @@ msgid "Constraint layer not matched."
 msgstr "Слой ограничения не совпадает."
 
 #: pcbnew/drc/drc_engine.cpp:1839
-#, fuzzy, c-format
+#, c-format
 msgid "%s does not have a hole; rule ignored."
-msgstr "%s – не сверленное отверстие; правило игнорируется."
+msgstr "%s не имеет отверстия; правило игнорируется."
 
 #: pcbnew/drc/drc_engine.cpp:1848
 msgid "Unconditional constraint applied."
@@ -59705,9 +59704,9 @@ msgid "Condition not satisfied; rule ignored."
 msgstr "Условие не соблюдено; правило проигнорировано."
 
 #: pcbnew/drc/drc_engine.cpp:2006
-#, fuzzy, c-format
+#, c-format
 msgid "Resolved minimum clearance: %s."
-msgstr "Разрешенный мин. зазор: %s."
+msgstr "Итоговый минимальный зазор: %s."
 
 #: pcbnew/drc/drc_engine.cpp:2034
 #, c-format
@@ -60182,6 +60181,7 @@ msgstr "Ключевое слово «layer» уже присутствует."
 #, c-format
 msgid "Item 'B' is not available for a single-item constraint in rule '%s'."
 msgstr ""
+"Элемент 'B' недоступен для ограничения по одному элементу в правиле '%s'."
 
 #: pcbnew/drc/drc_rule_parser.cpp:419
 msgid "Missing component class name."
@@ -60214,9 +60214,8 @@ msgid "Missing assertion expression."
 msgstr "Отсутствует выражение в утверждении."
 
 #: pcbnew/drc/drc_rule_parser.cpp:775
-#, fuzzy
 msgid "Item 'B' is not available in assertion expressions."
-msgstr "Отсутствует выражение в утверждении."
+msgstr "Элемент 'B' недоступен в выражениях утверждений."
 
 #: pcbnew/drc/drc_rule_parser.cpp:802
 msgid "within_diff_pairs option invalid for constraint type."
@@ -60890,21 +60889,24 @@ msgstr "Проверка ограничений по длине..."
 #, c-format
 msgid "Stub length (%s) out of range for net chain '%s'."
 msgstr ""
+"Длина ответвления (%s) вне допустимого диапазона для цепочки цепей '%s'."
 
 #: pcbnew/drc/drc_test_provider_matched_length.cpp:820
 #, c-format
 msgid "Stub length (%s) out of range for net chain '%s' on net '%s'."
 msgstr ""
+"Длина ответвления (%s) вне допустимого диапазона для цепочки цепей '%s' в "
+"цепи '%s'."
 
 #: pcbnew/drc/drc_test_provider_matched_length.cpp:1010
 #, c-format
 msgid "Net chain '%s' has no copper return path on reference layer '%s'."
-msgstr ""
+msgstr "У цепочки цепей '%s' нет медного обратного пути на опорном слое '%s'."
 
 #: pcbnew/drc/drc_test_provider_matched_length.cpp:1015
-#, fuzzy, c-format
+#, c-format
 msgid " (net '%s')"
-msgstr "Текст '%s'"
+msgstr " (цепь '%s')"
 
 #: pcbnew/drc/drc_test_provider_misc.cpp:219
 #, c-format
@@ -60930,11 +60932,12 @@ msgid ""
 "Net class '%s' cannot be used in rules; its clearance and width are not "
 "checked"
 msgstr ""
+"Класс цепей '%s' нельзя использовать в правилах; его зазор и ширина не "
+"проверяются"
 
 #: pcbnew/drc/drc_test_provider_misc.cpp:662
-#, fuzzy
 msgid "Checking net class names..."
-msgstr "Проверка имён листов..."
+msgstr "Проверка имён классов цепей..."
 
 #: pcbnew/drc/drc_test_provider_misc.cpp:670
 msgid "Checking board outline..."
@@ -60957,14 +60960,13 @@ msgid "Checking for missing tuning profiles..."
 msgstr "Проверка отсутствующих профилей подстройки..."
 
 #: pcbnew/drc/drc_test_provider_net_chain_tuning_profiles.cpp:57
-#, fuzzy
 msgid "Checking net chain tuning profiles..."
-msgstr "Проверка отсутствующих профилей подстройки..."
+msgstr "Проверка профилей подстройки цепочек цепей..."
 
 #: pcbnew/drc/drc_test_provider_net_chain_tuning_profiles.cpp:86
 #, c-format
 msgid "Net chain %s nets have multiple tuning profiles assigned"
-msgstr ""
+msgstr "У цепей цепочки %s назначено несколько профилей подстройки"
 
 #: pcbnew/drc/drc_test_provider_physical_clearance.cpp:91
 msgid "Gathering physical items..."
@@ -61167,13 +61169,13 @@ msgstr ""
 #: pcbnew/drc/drc_test_provider_via_stack.cpp:304
 #, c-format
 msgid "The stackup gives the dielectric between %s and %s as core"
-msgstr ""
+msgstr "Структура платы определяет диэлектрик между %s и %s как сердцевину"
 
 #: pcbnew/drc/drc_test_provider_via_stack.cpp:355
 #: pcbnew/drc/drc_test_provider_via_stack.cpp:407
 #, c-format
 msgid "Aspect ratio %.2f exceeds the %.2f limit"
-msgstr ""
+msgstr "Соотношение сторон %.2f превышает предел %.2f"
 
 #: pcbnew/drc/drc_test_provider_via_stack.cpp:428
 #, fuzzy
@@ -61181,9 +61183,8 @@ msgid "Checking hole aspect ratios and microvia stacks..."
 msgstr "Проверка отверстий перех.микроотв..."
 
 #: pcbnew/drc/drc_test_provider_via_stitch.cpp:56
-#, fuzzy
 msgid "Checking via-stitch zone overlaps..."
-msgstr "Проверка отверстий перех. отв..."
+msgstr "Проверка перекрытий зон сшивки перех. отв..."
 
 #: pcbnew/drc/drc_test_provider_zone_connections.cpp:195
 #: pcbnew/drc/drc_test_provider_zone_connections.cpp:290
@@ -61301,52 +61302,47 @@ msgstr "Временная область (пс)"
 
 #: pcbnew/drc/rule_editor/drc_re_abs_length_two_overlay_panel.cpp:92
 msgid "The values are picoseconds instead of a length"
-msgstr ""
+msgstr "Значения заданы в пикосекундах, а не в единицах длины"
 
 #: pcbnew/drc/rule_editor/drc_re_allowed_orientation_constraint_data.h:60
 msgid "Allow 0°"
 msgstr "Разрешить 0°"
 
 #: pcbnew/drc/rule_editor/drc_re_allowed_orientation_constraint_data.h:61
-#, fuzzy
 msgid "Allow footprints placed at 0 degrees"
-msgstr "Показать обозначения посад. мест"
+msgstr "Разрешить посад. места с поворотом 0°"
 
 #: pcbnew/drc/rule_editor/drc_re_allowed_orientation_constraint_data.h:62
 msgid "Allow 90°"
 msgstr "Разрешить 90°"
 
 #: pcbnew/drc/rule_editor/drc_re_allowed_orientation_constraint_data.h:63
-#, fuzzy
 msgid "Allow footprints placed at 90 degrees"
-msgstr "Показать обозначения посад. мест"
+msgstr "Разрешить посад. места с поворотом 90°"
 
 #: pcbnew/drc/rule_editor/drc_re_allowed_orientation_constraint_data.h:64
 msgid "Allow 180°"
 msgstr "Разрешить 180°"
 
 #: pcbnew/drc/rule_editor/drc_re_allowed_orientation_constraint_data.h:65
-#, fuzzy
 msgid "Allow footprints placed at 180 degrees"
-msgstr "Показать обозначения посад. мест"
+msgstr "Разрешить посад. места с поворотом 180°"
 
 #: pcbnew/drc/rule_editor/drc_re_allowed_orientation_constraint_data.h:66
 msgid "Allow 270°"
 msgstr "Разрешить 270°"
 
 #: pcbnew/drc/rule_editor/drc_re_allowed_orientation_constraint_data.h:67
-#, fuzzy
 msgid "Allow footprints placed at 270 degrees"
-msgstr "Показать обозначения посад. мест"
+msgstr "Разрешить посад. места с поворотом 270°"
 
 #: pcbnew/drc/rule_editor/drc_re_allowed_orientation_constraint_data.h:68
 msgid "Allow All"
 msgstr "Разрешить все"
 
 #: pcbnew/drc/rule_editor/drc_re_allowed_orientation_constraint_data.h:69
-#, fuzzy
 msgid "Allow footprints at any orientation"
-msgstr "Показать посад. места расположенные сверху платы"
+msgstr "Разрешить посад. места с любой ориентацией"
 
 #: pcbnew/drc/rule_editor/drc_re_allowed_orientation_constraint_data.h:112
 msgid "At least one orientation must be selected"
@@ -61358,7 +61354,7 @@ msgstr "Запретить"
 
 #: pcbnew/drc/rule_editor/drc_re_bool_input_constraint_data.h:53
 msgid "Forbid the matched items entirely"
-msgstr ""
+msgstr "Полностью запретить подходящие элементы"
 
 #: pcbnew/drc/rule_editor/drc_re_condition_group_panel.cpp:45
 msgid "Where conditions match:"
@@ -61454,7 +61450,7 @@ msgstr "Текст правила не может быть пустым"
 
 #: pcbnew/drc/rule_editor/drc_re_custom_rule_panel.cpp:45
 msgid "Complete rule text in the DRC rule language"
-msgstr ""
+msgstr "Полный текст правила на языке правил DRC"
 
 #: pcbnew/drc/rule_editor/drc_re_custom_rule_panel.cpp:334
 #: pcbnew/drc/rule_editor/drc_re_custom_rule_panel.cpp:336
@@ -61475,14 +61471,12 @@ msgid "Syntax check passed with warnings:\n"
 msgstr "Проверка синтаксиса пройдена с предупреждениями:\n"
 
 #: pcbnew/drc/rule_editor/drc_re_min_txt_ht_th_constraint_data.h:56
-#, fuzzy
 msgid "Minimum text height"
-msgstr "Минимальная высота текста:"
+msgstr "Минимальная высота текста"
 
 #: pcbnew/drc/rule_editor/drc_re_min_txt_ht_th_constraint_data.h:58
-#, fuzzy
 msgid "Minimum text stroke thickness"
-msgstr "Минимальная толщина текста:"
+msgstr "Минимальная толщина штриха текста"
 
 #: pcbnew/drc/rule_editor/drc_re_min_txt_ht_th_constraint_data.h:75
 msgid "Minimum Text Height must be greater than 0"
@@ -61587,42 +61581,36 @@ msgid "Numeric input value must be greater than 0"
 msgstr "Числовое входное значение должно быть больше 0"
 
 #: pcbnew/drc/rule_editor/drc_re_numeric_input_overlay_panel.cpp:151
-#, fuzzy
 msgid "Value is required."
-msgstr "Требуется выбор слоя."
+msgstr "Требуется значение."
 
 #: pcbnew/drc/rule_editor/drc_re_numeric_input_overlay_panel.cpp:153
-#, fuzzy
 msgid "Value must be a number."
-msgstr "Масштаб должен быть положительным числом."
+msgstr "Значение должно быть числом."
 
 #: pcbnew/drc/rule_editor/drc_re_numeric_input_overlay_panel.cpp:156
-#, fuzzy
 msgid "Value must be a whole number."
-msgstr "Масштаб должен быть положительным числом."
+msgstr "Значение должно быть целым числом."
 
 #: pcbnew/drc/rule_editor/drc_re_numeric_input_overlay_panel.cpp:159
-#, fuzzy
 msgid "Value must be greater than 0."
-msgstr "Радиус должен быть больше 0"
+msgstr "Значение должно быть больше 0."
 
 #: pcbnew/drc/rule_editor/drc_re_permitted_layers_constraint_data.h:53
 msgid "Allow top Layer"
 msgstr "Разрешить верхний слой"
 
 #: pcbnew/drc/rule_editor/drc_re_permitted_layers_constraint_data.h:54
-#, fuzzy
 msgid "Allow matched items on the front copper layer"
-msgstr "Если нужен верхний слой меди"
+msgstr "Разрешить подходящие элементы на верхнем слое меди"
 
 #: pcbnew/drc/rule_editor/drc_re_permitted_layers_constraint_data.h:55
 msgid "Allow bottom Layer"
 msgstr "Разрешить нижний слой"
 
 #: pcbnew/drc/rule_editor/drc_re_permitted_layers_constraint_data.h:56
-#, fuzzy
 msgid "Allow matched items on the back copper layer"
-msgstr "Сколько элементов в массиве."
+msgstr "Разрешить подходящие элементы на нижнем слое меди"
 
 #: pcbnew/drc/rule_editor/drc_re_permitted_layers_constraint_data.h:89
 msgid "At least one layer must be selected"
@@ -61631,7 +61619,7 @@ msgstr "Должен быть выбран хотя бы один слой"
 #: pcbnew/drc/rule_editor/drc_re_routing_width_constraint_data.h:56
 #: pcbnew/drc/rule_editor/drc_re_rtg_diff_pair_constraint_data.h:62
 msgid "Allowed deviation above or below the optimum width"
-msgstr ""
+msgstr "Допустимое отклонение выше или ниже оптимальной ширины"
 
 #: pcbnew/drc/rule_editor/drc_re_routing_width_constraint_data.h:66
 msgid "Optimum Width must be greater than 0"
@@ -61649,19 +61637,19 @@ msgstr "Допуск по ширине должен быть меньше опт
 
 #: pcbnew/drc/rule_editor/drc_re_rtg_diff_pair_constraint_data.h:60
 msgid "Optimum width of each track in the pair"
-msgstr ""
+msgstr "Оптимальная ширина каждой дорожки пары"
 
 #: pcbnew/drc/rule_editor/drc_re_rtg_diff_pair_constraint_data.h:64
 msgid "Optimum gap between the two tracks of the pair"
-msgstr ""
+msgstr "Оптимальный зазор между двумя дорожками пары"
 
 #: pcbnew/drc/rule_editor/drc_re_rtg_diff_pair_constraint_data.h:66
 msgid "Allowed deviation above or below the optimum gap"
-msgstr ""
+msgstr "Допустимое отклонение выше или ниже оптимального зазора"
 
 #: pcbnew/drc/rule_editor/drc_re_rtg_diff_pair_constraint_data.h:68
 msgid "Maximum length over which the pair may run uncoupled"
-msgstr ""
+msgstr "Максимальная длина, на которой пара может идти несвязанной"
 
 #: pcbnew/drc/rule_editor/drc_re_rtg_diff_pair_constraint_data.h:77
 msgid "Optimum Width must be greater than or equal to 0"
@@ -61709,9 +61697,8 @@ msgid "Largest allowed via hole diameter"
 msgstr "Сверло перех. отв."
 
 #: pcbnew/drc/rule_editor/drc_re_via_style_constraint_data.h:78
-#, fuzzy
 msgid "Restrict this rule to a single via type"
-msgstr "Сбросить это значение до исходного."
+msgstr "Ограничить это правило одним типом перех. отв."
 
 #: pcbnew/drc/rule_editor/drc_re_via_style_constraint_data.h:92
 msgid "Minimum Via Diameter must be greater than 0"
@@ -61740,19 +61727,19 @@ msgstr ""
 
 #: pcbnew/drc/rule_editor/drc_re_vias_under_smd_constraint_data.h:57
 msgid "Forbid through vias under surface mount pads"
-msgstr ""
+msgstr "Запретить сквозные перех. отв. под конт. пл. поверхностного монтажа"
 
 #: pcbnew/drc/rule_editor/drc_re_vias_under_smd_constraint_data.h:59
 msgid "Forbid micro vias under surface mount pads"
-msgstr ""
+msgstr "Запретить перех. микроотв. под конт. пл. поверхностного монтажа"
 
 #: pcbnew/drc/rule_editor/drc_re_vias_under_smd_constraint_data.h:61
 msgid "Forbid blind vias under surface mount pads"
-msgstr ""
+msgstr "Запретить глухие перех. отв. под конт. пл. поверхностного монтажа"
 
 #: pcbnew/drc/rule_editor/drc_re_vias_under_smd_constraint_data.h:63
 msgid "Forbid buried vias under surface mount pads"
-msgstr ""
+msgstr "Запретить скрытые перех. отв. под конт. пл. поверхностного монтажа"
 
 #: pcbnew/drc/rule_editor/drc_re_vias_under_smd_constraint_data.h:73
 msgid "At least one via type must be selected"
@@ -61813,12 +61800,10 @@ msgid "Please select at least one option from %s list."
 msgstr "Пожалуйста, выберите хотя бы один вариант из списка %s."
 
 #: pcbnew/drc/rule_editor/panel_drc_group_header_base.cpp:30
-#, fuzzy
 msgid "Rule Type"
 msgstr "Тип правила"
 
 #: pcbnew/drc/rule_editor/panel_drc_group_header_base.cpp:31
-#, fuzzy
 msgid "Rule Name"
 msgstr "Имя правила"
 
@@ -61828,7 +61813,7 @@ msgstr "Имя этого правила, должно быть уникальн
 
 #: pcbnew/drc/rule_editor/panel_drc_rule_editor.cpp:119
 msgid "Optional comment stored with the rule"
-msgstr ""
+msgstr "Необязательный комментарий, сохраняемый вместе с правилом"
 
 #: pcbnew/drc/rule_editor/panel_drc_rule_editor.cpp:122
 msgid "Layers this rule applies to"
@@ -62011,7 +61996,7 @@ msgid ""
 "'%s'."
 msgstr ""
 "Создан файл списка цепей IPC-D-356:\n"
-"'%s'"
+"'%s'."
 
 #: pcbnew/exporters/export_footprint_associations.cpp:72
 msgid "Save Footprint Association File"
@@ -62146,21 +62131,21 @@ msgstr ""
 "Ошибка OpenCASCADE: %s\n"
 
 #: pcbnew/exporters/step/exporter_step.cpp:691
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "Could not add extruded body for %s.\n"
 "OpenCASCADE error: %s\n"
 msgstr ""
-"Не удалось добавить 3D-модель для %s.\n"
+"Не удалось добавить выдавленное тело для %s.\n"
 "Ошибка OpenCASCADE: %s\n"
 
 #: pcbnew/exporters/step/exporter_step.cpp:706
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "Could not add extruded pins for %s.\n"
 "OpenCASCADE error: %s\n"
 msgstr ""
-"Не удалось добавить 3D-модель для %s.\n"
+"Не удалось добавить выдавленные выводы для %s.\n"
 "Ошибка OpenCASCADE: %s\n"
 
 #: pcbnew/exporters/step/exporter_step.cpp:1398
@@ -62610,13 +62595,12 @@ msgid "File format is not supported"
 msgstr "Формат файла не поддерживается"
 
 #: pcbnew/files.cpp:753
-#, fuzzy
 msgid "Invalid imported net-name map."
-msgstr "Неверное имя свойства"
+msgstr "Недопустимая импортированная карта имён цепей."
 
 #: pcbnew/files.cpp:756
 msgid "Cannot apply imported net-name map to the board."
-msgstr ""
+msgstr "Не удалось применить импортированную карту имён цепей к плате."
 
 #: pcbnew/files.cpp:768 pcbnew/files.cpp:781
 #, c-format
@@ -62713,20 +62697,17 @@ msgstr "Терморазгрузка для выводных конт. пл."
 
 #: pcbnew/footprint.cpp:5255 pcbnew/widgets/pcb_properties_panel.cpp:991
 #: pcbnew/widgets/pcb_properties_panel.cpp:1101
-#, fuzzy
 msgid "Scale X"
-msgstr "Масштаб"
+msgstr "Масштаб по X"
 
 #: pcbnew/footprint.cpp:5259 pcbnew/widgets/pcb_properties_panel.cpp:991
 #: pcbnew/widgets/pcb_properties_panel.cpp:1102
-#, fuzzy
 msgid "Scale Y"
-msgstr "Масштаб"
+msgstr "Масштаб по Y"
 
 #: pcbnew/footprint.cpp:5293
-#, fuzzy
 msgid "Footprint Type"
-msgstr "Тип посад. места:"
+msgstr "Тип посад. места"
 
 #: pcbnew/footprint.cpp:5296
 msgid "Not in Schematic"
@@ -62810,9 +62791,9 @@ msgstr ""
 "Редактируется посад. место %s из платы. Сохранение коснётся только платы."
 
 #: pcbnew/footprint_edit_frame.cpp:824
-#, fuzzy, c-format
+#, c-format
 msgid "Open footprint from library %s"
-msgstr "Открыть символ из библиотеки %s"
+msgstr "Открыть посад. место из библиотеки %s"
 
 #: pcbnew/footprint_edit_frame.cpp:837
 msgid "Save as editable copy"
@@ -62823,9 +62804,8 @@ msgid "No footprint selected."
 msgstr "Посад. место не выбрано."
 
 #: pcbnew/footprint_editor_tab_context.cpp:76
-#, fuzzy
 msgid "[from board]"
-msgstr "Из буфера обмена"
+msgstr "[с платы]"
 
 #: pcbnew/footprint_editor_utils.cpp:91 pcbnew/footprint_editor_utils.cpp:156
 msgid "The current footprint has been modified.  Save changes?"
@@ -63023,9 +63003,9 @@ msgstr ""
 "местами"
 
 #: pcbnew/footprint_libraries_utils.cpp:898
-#, fuzzy, c-format
+#, c-format
 msgid "Footprint '%s' could not be saved to library '%s'."
-msgstr "Посадочное место '%s' не найдено в библиотеке '%s'."
+msgstr "Не удалось сохранить посад. место '%s' в библиотеку '%s'."
 
 #: pcbnew/footprint_libraries_utils.cpp:929
 #: pcbnew/footprint_viewer_frame.cpp:748
@@ -63393,32 +63373,30 @@ msgid ""
 "The selected microvias have different diameters or hole sizes. A microvia "
 "stack uses one size for every hop."
 msgstr ""
+"У выбранных перех. микроотв. разные диаметры или размеры отверстий. Стек "
+"перех. микроотв. использует один размер для каждого шага."
 
 #: pcbnew/generators/pcb_via_stack.cpp:1192
 msgid "The microvia stack layers are not present on this board."
-msgstr ""
+msgstr "Слоёв стека перех. микроотв. нет на этой плате."
 
 #: pcbnew/generators/pcb_via_stack.cpp:1351
-#, fuzzy
 msgid "Microvia stack location violates DRC."
-msgstr "Расположение перех. отв. нарушает DRC."
+msgstr "Расположение стека перех. микроотв. нарушает DRC."
 
 #: pcbnew/generators/pcb_via_stack.cpp:1375 pcbnew/tools/pcb_actions.cpp:700
 msgid "Place Microvia Stack"
 msgstr "Разместить стек перех. микроотв."
 
 #: pcbnew/generators/pcb_via_stack.cpp:1633
-#, fuzzy
 msgid "Microvia Stack Properties"
-msgstr "Свойства перех. отв."
+msgstr "Свойства стека перех. микроотв."
 
 #: pcbnew/generators/pcb_via_stack.cpp:1641
-#, fuzzy
 msgid "End Layer"
-msgstr "Конечный слой:"
+msgstr "Конечный слой"
 
 #: pcbnew/generators/pcb_via_stack.cpp:1653
-#, fuzzy
 msgid "Use Netclass Values"
 msgstr "Использовать значения класса цепей"
 
@@ -63430,55 +63408,47 @@ msgstr "Диаметр перех. отв."
 
 #: pcbnew/generators/pcb_via_stack.h:68
 msgid "Edit Microvia Stack"
-msgstr ""
+msgstr "Изменить стек перех. микроотв."
 
 #: pcbnew/generators/pcb_via_stitch.cpp:68
 #: pcbnew/generators/pcb_via_stitch.h:73 pcbnew/generators/pcb_via_stitch.h:76
 #: pcbnew/generators/pcb_via_stitch.h:78
 #: pcbnew/widgets/appearance_controls.cpp:367
-#, fuzzy
 msgid "Via Stitching"
-msgstr "Кэширование"
+msgstr "Сшивка перех. отв."
 
 #: pcbnew/generators/pcb_via_stitch.cpp:1508
-#, fuzzy
 msgid "Edit Via Stitching"
-msgstr "Быстрое переключение сетки"
+msgstr "Изменить сшивку перех. отв."
 
 #: pcbnew/generators/pcb_via_stitch.cpp:1713
-#, fuzzy
 msgid "Drill"
-msgstr "Сверла"
+msgstr "Сверло"
 
 #: pcbnew/generators/pcb_via_stitch.cpp:1721
-#, fuzzy
 msgid "Plain grid"
-msgstr "Обычный текст"
+msgstr "Обычная сетка"
 
 #: pcbnew/generators/pcb_via_stitch.cpp:1722
-#, fuzzy
 msgid "Staggered grid"
-msgstr "Шахматность:"
+msgstr "Шахматная сетка"
 
 #: pcbnew/generators/pcb_via_stitch.cpp:1723
-#, fuzzy
 msgid "Poisson disk"
-msgstr "Пуассона"
+msgstr "Диск Пуассона"
 
 #: pcbnew/generators/pcb_via_stitch.cpp:1743
 msgid "Seed"
-msgstr ""
+msgstr "Нач. значение"
 
 #: pcbnew/generators/pcb_via_stitch.cpp:1758
 #: pcbnew/widgets/pcb_properties_panel.cpp:1399
-#, fuzzy
 msgid "Guarded Net"
-msgstr "Спрятать цепь"
+msgstr "Охранная цепь"
 
 #: pcbnew/generators/pcb_via_stitch.h:124
-#, fuzzy
 msgid "Stitching Update"
-msgstr "Существующий путь:"
+msgstr "Обновление сшивки"
 
 #: pcbnew/generators/via_stitch_tool.cpp:106
 #, fuzzy
@@ -63624,9 +63594,8 @@ msgid "Footprint..."
 msgstr "Посад. место..."
 
 #: pcbnew/menubar_footprint_editor.cpp:77
-#, fuzzy
 msgid "Footprint as &SVG..."
-msgstr "Посад. места..."
+msgstr "Посад. место как &SVG..."
 
 #: pcbnew/menubar_footprint_editor.cpp:78
 msgid "View as &PNG..."
@@ -63825,11 +63794,14 @@ msgid ""
 "Cannot rename net '%s' to '%s': net zero and empty names are reserved for "
 "unconnected items."
 msgstr ""
+"Нельзя переименовать цепь '%s' в '%s': нулевая цепь и пустые имена "
+"зарезервированы для неподключённых элементов."
 
 #: pcbnew/netinfo_list.cpp:367
 #, c-format
 msgid "Cannot rename net '%s' to '%s': another net would have the same name."
 msgstr ""
+"Нельзя переименовать цепь '%s' в '%s': у другой цепи будет такое же имя."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:93
 #, c-format
@@ -64524,9 +64496,8 @@ msgid "Press-fit"
 msgstr "Прессовая посадка"
 
 #: pcbnew/pad.cpp:2362
-#, fuzzy
 msgid "(mixed shapes)"
-msgstr "Заполненная фигура"
+msgstr "(смешанные формы)"
 
 #: pcbnew/pad.cpp:2367 pcbnew/pad.cpp:2372 pcbnew/pad.cpp:2374
 #: pcbnew/pcb_track.cpp:2872
@@ -64676,9 +64647,8 @@ msgid "Pad Number"
 msgstr "Номер конт. пл."
 
 #: pcbnew/pad.cpp:3782
-#, fuzzy
 msgid "Simulation Electrical Type"
-msgstr "Показать электр.тип вывода"
+msgstr "Электрический тип для симуляции"
 
 #: pcbnew/pad.cpp:3823
 msgid "Corner Radius Ratio"
@@ -65037,16 +65007,15 @@ msgstr "1234 (мм)"
 
 #: pcbnew/pcb_dimension.cpp:2198
 msgid "Driving requires both dimension endpoints bound to objects"
-msgstr ""
+msgstr "Ведущему размеру нужны оба конца, привязанные к объектам"
 
 #: pcbnew/pcb_dimension.cpp:2224
 msgid "Enter a positive length for a driving dimension"
-msgstr ""
+msgstr "Введите положительную длину для ведущего размера"
 
 #: pcbnew/pcb_dimension.cpp:2235 pcbnew/widgets/pcb_properties_panel.cpp:1230
-#, fuzzy
 msgid "Value Mode"
-msgstr "Виртуальные модели"
+msgstr "Режим значения"
 
 #: pcbnew/pcb_dimension.cpp:2263
 msgid "Units Format"
@@ -65061,19 +65030,16 @@ msgid "Arrow Direction"
 msgstr "Направление стрелки"
 
 #: pcbnew/pcb_dimension.cpp:2287
-#, fuzzy
 msgid "Arrow Length"
-msgstr "Длина стрелки:"
+msgstr "Длина стрелки"
 
 #: pcbnew/pcb_dimension.cpp:2293
-#, fuzzy
 msgid "Extension Line Offset"
-msgstr "Отступ от точки измерения:"
+msgstr "Смещение выносной линии"
 
 #: pcbnew/pcb_dimension.cpp:2301
-#, fuzzy
 msgid "Text Position"
-msgstr "Позиция текста:"
+msgstr "Положение текста"
 
 #: pcbnew/pcb_dimension.cpp:2312
 msgid "Keep Aligned with Dimension"
@@ -65158,14 +65124,14 @@ msgid "New PCB file is unsaved"
 msgstr "Файл печатной платы не сохранён"
 
 #: pcbnew/pcb_edit_frame.cpp:2239
-#, fuzzy
 msgid "WRL 3D model could not be matched to equivalent STEP model."
-msgstr "%d WRL 3D-модель не удалось сопоставить с аналогичной моделью STEP."
+msgstr "Не удалось сопоставить WRL 3D-модель с эквивалентной STEP-моделью."
 
 #: pcbnew/pcb_edit_frame.cpp:2243
-#, fuzzy, c-format
+#, c-format
 msgid "%d WRL 3D models could not be matched to equivalent STEP models."
-msgstr "%d WRL 3D-модель не удалось сопоставить с аналогичной моделью STEP."
+msgstr ""
+"Не удалось сопоставить %d WRL 3D-моделей с эквивалентными STEP-моделями."
 
 #: pcbnew/pcb_edit_frame.cpp:2248
 msgid "Show options"
@@ -65260,13 +65226,12 @@ msgid "%s field of %s (%s)"
 msgstr "%s поле из %s (%s)"
 
 #: pcbnew/pcb_generated_table.cpp:445
-#, fuzzy
 msgid "Table Generator"
-msgstr "Генератор"
+msgstr "Генератор таблиц"
 
 #: pcbnew/pcb_generated_table.cpp:451
 msgid "Decimal Places"
-msgstr ""
+msgstr "Знаков после запятой"
 
 #: pcbnew/pcb_generator.cpp:171 pcbnew/pcb_generator.cpp:208
 msgid "Update Order"
@@ -68427,7 +68392,7 @@ msgstr "удалённый поясок"
 
 #: pcbnew/pcb_track.cpp:2103
 msgid "Via diameter is too small."
-msgstr "Диаметр перех. отв. слишком мал"
+msgstr "Диаметр перех. отв. слишком мал."
 
 #: pcbnew/pcb_track.cpp:2110
 msgid "Via drill is too small."
@@ -68580,32 +68545,26 @@ msgid "Via Type"
 msgstr "Тип перех. отв."
 
 #: pcbnew/pcb_track.cpp:3663
-#, fuzzy
 msgid "Front Tenting"
 msgstr "Тентиров. верхнего слоя"
 
 #: pcbnew/pcb_track.cpp:3666
-#, fuzzy
 msgid "Back Tenting"
 msgstr "Тентиров. нижнего слоя"
 
 #: pcbnew/pcb_track.cpp:3669
-#, fuzzy
 msgid "Front Covering"
 msgstr "Покрытие сверху"
 
 #: pcbnew/pcb_track.cpp:3672
-#, fuzzy
 msgid "Back Covering"
 msgstr "Покрытие снизу"
 
 #: pcbnew/pcb_track.cpp:3675
-#, fuzzy
 msgid "Front Plugging"
 msgstr "Закупорка сверху"
 
 #: pcbnew/pcb_track.cpp:3678
-#, fuzzy
 msgid "Back Plugging"
 msgstr "Закупорка снизу"
 
@@ -69155,9 +69114,8 @@ msgstr ""
 "диф.пары заканчиваются на N/P или +/-."
 
 #: pcbnew/router/pns_diff_pair_placer.cpp:729
-#, fuzzy
 msgid "Can't find a suitable starting point for the diff pair"
-msgstr "Не удалось найти подходящую точку для начала спаренной цепи \"%s\"."
+msgstr "Не удалось найти подходящую начальную точку для дифференциальной пары"
 
 #: pcbnew/router/pns_dp_meander_placer.cpp:93
 #: pcbnew/router/pns_meander_placer.cpp:73
@@ -69288,8 +69246,8 @@ msgid ""
 "Drops the active microvia stack preset at the end of the currently routed "
 "track and continues on the target layer."
 msgstr ""
-"Размещает активную предустановку стека перех. микроотв. в конце "
-"прокладываемой дорожки и продолжает на целевом слое."
+"Размещает активный пресет стека перех. микроотв. в конце прокладываемой "
+"дорожки и продолжает на целевом слое."
 
 #: pcbnew/router/router_tool.cpp:250
 msgid "Select Layer and Place Through Via..."
@@ -69489,12 +69447,12 @@ msgstr "Сохранение событий трассировки"
 msgid ""
 "No microvia stack presets defined. Add one in Board Setup, Microvia Stacks."
 msgstr ""
-"Предустановки стеков перех. микроотв. не заданы. Добавьте их в разделе «"
-"Настройка платы», «Стеки перех. микроотв.»."
+"Пресеты стеков перех. микроотв. не заданы. Добавьте их в разделе «Настройка "
+"платы», «Стеки перех. микроотв.»."
 
 #: pcbnew/router/router_tool.cpp:1230
 msgid "The microvia stack preset layers are not present on this board."
-msgstr "Слоёв предустановки стека перех. микроотв. нет на этой плате."
+msgstr "Слоёв пресета стека перех. микроотв. нет на этой плате."
 
 #: pcbnew/router/router_tool.cpp:1239
 #, c-format
@@ -69736,7 +69694,7 @@ msgstr "Выбор стека перех. микроотв."
 
 #: pcbnew/toolbars_pcb_editor.cpp:129
 msgid "Control to select the microvia stack preset"
-msgstr "Элемент для выбора предустановки стека перех. микроотв."
+msgstr "Элемент для выбора пресета стека перех. микроотв."
 
 #: pcbnew/toolbars_pcb_editor.cpp:133
 msgid "Control to select the current variant"
@@ -69772,8 +69730,8 @@ msgstr ""
 #: pcbnew/toolbars_pcb_editor.cpp:479
 msgid "Select the microvia stack preset placed by the microvia stack tool."
 msgstr ""
-"Выберите предустановку стека перех. микроотв., размещаемого инструментом "
-"стеков перех. микроотв."
+"Выберите пресет стека перех. микроотв., размещаемого инструментом стеков "
+"перех. микроотв."
 
 #: pcbnew/toolbars_pcb_editor.cpp:688
 msgid "Track: use netclass width"
@@ -69896,7 +69854,7 @@ msgstr "Уменьшить ширину дорожки"
 #: pcbnew/tools/board_editor_control.cpp:1321
 #, c-format
 msgid "%s not supported on complex padstacks."
-msgstr ""
+msgstr "%s не поддерживается для сложных стеков конт. пл."
 
 #: pcbnew/tools/board_editor_control.cpp:1551
 msgid "Place Footprint"
@@ -70415,18 +70373,16 @@ msgid "Choose Board to Compare With"
 msgstr "Выберите плату для сравнения"
 
 #: pcbnew/tools/board_inspection_tool.cpp:1989
-#, fuzzy
 msgid "Select a board file from another project to compare."
-msgstr "Укажите хотя бы один параметр для обратной аннотации."
+msgstr "Выберите файл платы из другого проекта для сравнения."
 
 #: pcbnew/tools/board_inspection_tool.cpp:2187
-#, fuzzy
 msgid "Save the board before comparing against local history."
-msgstr "Проверка посад. мест платы по библиотеке..."
+msgstr "Сохраните плату перед сравнением с локальной историей."
 
 #: pcbnew/tools/board_inspection_tool.cpp:2230
 msgid "No local history snapshots change this board."
-msgstr ""
+msgstr "Ни один снимок локальной истории не изменяет эту плату."
 
 #: pcbnew/tools/board_inspection_tool.cpp:2452
 msgid "Select a footprint for a footprint associations report."
@@ -70489,6 +70445,7 @@ msgstr ""
 msgid ""
 "The new geometric constraint could not be applied to the referenced items."
 msgstr ""
+"Не удалось применить новое геометрическое ограничение к указанным элементам."
 
 #: pcbnew/tools/constraint_edit_tool.cpp:750
 #: pcbnew/tools/constraint_edit_tool.cpp:769
@@ -70691,9 +70648,8 @@ msgid "Edit Text Properties..."
 msgstr "Править свойства текста..."
 
 #: pcbnew/tools/edit_tool.cpp:205
-#, fuzzy
 msgid "Mirror / Rotate"
-msgstr "Отразить текст"
+msgstr "Отразить / повернуть"
 
 #: pcbnew/tools/edit_tool.cpp:283
 msgid "Shape Modification"
@@ -70709,9 +70665,8 @@ msgid "Swap with %s"
 msgstr "Поменять с %s"
 
 #: pcbnew/tools/edit_tool.cpp:1054
-#, fuzzy
 msgid "This selection cannot be dragged in this mode."
-msgstr "Это действие нельзя отменить."
+msgstr "Это выделение нельзя перетаскивать в этом режиме."
 
 #: pcbnew/tools/edit_tool.cpp:1343
 msgid "Edit Track Width/Via Size"
@@ -70874,12 +70829,16 @@ msgstr "Поменять все подключенные конт. пл."
 #: pcbnew/tools/edit_tool_move_fct.cpp:117
 msgid "Cannot swap nets: connected items would receive conflicting nets."
 msgstr ""
+"Нельзя поменять цепи местами: подключённые элементы получили бы "
+"конфликтующие цепи."
 
 #: pcbnew/tools/edit_tool_move_fct.cpp:144
 msgid ""
 "Cannot swap nets of locked pads or connected copper unless Override Locks is "
 "enabled."
 msgstr ""
+"Нельзя менять цепи заблокированных конт. пл. или связанной меди, пока не "
+"включено «Игнорировать блокировки»."
 
 #: pcbnew/tools/edit_tool_move_fct.cpp:387
 #: pcbnew/tools/edit_tool_move_fct.cpp:429 pcbnew/tools/pcb_actions.cpp:1086
@@ -71041,11 +71000,11 @@ msgstr "Более одного имени присвоено шине или п
 #: pcbnew/tools/graphic_edit_tool.cpp:130
 msgid "That shape is too small or too near a full circle to work with."
 msgstr ""
+"Эта фигура слишком мала или слишком близка к полной окружности для обработки."
 
 #: pcbnew/tools/graphic_edit_tool.cpp:132
-#, fuzzy
 msgid "That shape is locked."
-msgstr "Выбранный элемент заблокирован."
+msgstr "Эта фигура заблокирована."
 
 #: pcbnew/tools/graphic_edit_tool.cpp:158
 #, fuzzy
@@ -71313,7 +71272,7 @@ msgstr ""
 #: pcbnew/tools/multichannel_tool.cpp:1879
 #, c-format
 msgid "%s channel"
-msgstr ""
+msgstr "Канал %s"
 
 #: pcbnew/tools/multichannel_tool.cpp:1953
 #: pcbnew/tools/multichannel_tool.cpp:2551
@@ -74009,7 +73968,7 @@ msgstr ""
 #: pcbnew/tools/pcb_control.cpp:1821
 #, c-format
 msgid "Applied design block layout to %d of %d group(s)."
-msgstr "Применена компоновка дизайн-блока к %d из %d группам"
+msgstr "Компоновка дизайн-блока применена к %d из %d групп."
 
 #: pcbnew/tools/pcb_control.cpp:1828
 #, c-format
@@ -74204,14 +74163,12 @@ msgid "Select"
 msgstr "Выбрать"
 
 #: pcbnew/tools/pcb_selection_tool.cpp:122
-#, fuzzy
 msgid "Set terminal pad"
-msgstr "3-х выводной тип"
+msgstr "Задать конечную конт. пл."
 
 #: pcbnew/tools/pcb_selection_tool.cpp:202
-#, fuzzy
 msgid "Net Chains..."
-msgstr "Настройки..."
+msgstr "Цепочки цепей..."
 
 #: pcbnew/tools/pcb_selection_tool.cpp:2345
 msgid "Select/Expand Connection..."
@@ -74242,9 +74199,8 @@ msgid "Draw Zone"
 msgstr "Чертить зону"
 
 #: pcbnew/tools/zone_create_helper.cpp:290
-#, fuzzy
 msgid "Create Via Stitch"
-msgstr "Создание схемы"
+msgstr "Создать сшивку перех. отв."
 
 #: pcbnew/tools/zone_create_helper.cpp:312
 msgid "Draw Polygon"
@@ -74405,9 +74361,8 @@ msgid "Type IV-a (plugged and tented bottom)"
 msgstr "Тип IV-a (закупорка и тентирование снизу)"
 
 #: pcbnew/via_protection_ui_mixin.h:127
-#, fuzzy
 msgid "Type V (filled)"
-msgstr "Тип V (заполнение)"
+msgstr "Тип V (заполненное)"
 
 #: pcbnew/via_protection_ui_mixin.h:128
 msgid "Type VI-a (filled and tented top)"
@@ -74506,14 +74461,12 @@ msgid "Show explicit snap points as crosses"
 msgstr "Показывать явные точки привязки крестиками"
 
 #: pcbnew/widgets/appearance_controls.cpp:366
-#, fuzzy
 msgid "Show custom routing/placement grids"
-msgstr "Разрешить авто-размещение"
+msgstr "Показать пользовательские сетки трассировки/размещения"
 
 #: pcbnew/widgets/appearance_controls.cpp:367
-#, fuzzy
 msgid "Show via stitching generator outlines"
-msgstr "Показать перех. отв. в контурном режиме"
+msgstr "Показать контуры генераторов сшивки перех. отв."
 
 #: pcbnew/widgets/appearance_controls.cpp:368
 msgid "Locked Item Shadow"
@@ -74589,10 +74542,10 @@ msgid ""
 "Successive Tabs while holding %s down will cycle through presets in the "
 "popup."
 msgstr ""
-"Сохранение и восстановление комбинаций видимости слоев.\n"
+"Сохранение и восстановление комбинаций видимости слоёв.\n"
 "Используйте %s+Tab для активации селектора.\n"
-"Последующие нажатия Tab при удержании %s приводят к циклическому переходу по "
-"наборам во всплывающем окне."
+"Последовательные нажатия Tab при удержании %s переключают пресеты во "
+"всплывающем окне."
 
 #: pcbnew/widgets/appearance_controls.cpp:475
 #, c-format
@@ -75126,14 +75079,12 @@ msgid "Configure net classes"
 msgstr "Настроить классы цепей"
 
 #: pcbnew/widgets/constraint_list_view.cpp:37
-#, fuzzy
 msgid "Item 1"
-msgstr "Элемент"
+msgstr "Элемент 1"
 
 #: pcbnew/widgets/constraint_list_view.cpp:38
-#, fuzzy
 msgid "Item 2"
-msgstr "Элемент"
+msgstr "Элемент 2"
 
 #: pcbnew/widgets/constraint_list_view.cpp:82
 #, c-format
@@ -75386,21 +75337,20 @@ msgid ""
 "%d footprint(s) in the selection have pads. Scaling changes the drawn pad "
 "positions but not the physical part. Continue?"
 msgstr ""
+"В выделении посад. мест с конт. пл.: %d. Масштабирование меняет нарисованные "
+"положения конт. пл., но не физическую деталь. Продолжить?"
 
 #: pcbnew/widgets/pcb_properties_panel.cpp:1036
-#, fuzzy
 msgid "Scale footprint with pads?"
-msgstr "Исключить посадочные места без конт. пл."
+msgstr "Масштабировать посад. место с конт. пл.?"
 
 #: pcbnew/widgets/pcb_properties_panel.cpp:1407
-#, fuzzy
 msgid "All spans"
-msgstr "На всех листах"
+msgstr "Все диапазоны"
 
 #: pcbnew/widgets/pcb_properties_panel.cpp:1416
-#, fuzzy
 msgid " (backdrill)"
-msgstr "Без обратного сверления"
+msgstr " (обратное сверление)"
 
 #: pcbnew/widgets/search_handlers.cpp:363
 msgid "Textbox"
@@ -75461,9 +75411,8 @@ msgid "Placement source"
 msgstr "Источник размещения"
 
 #: pcbnew/zone.cpp:1194
-#, fuzzy
 msgid "Layout link"
-msgstr "Формат"
+msgstr "Связь компоновки"
 
 #: pcbnew/zone.cpp:1221
 #, c-format
@@ -75549,9 +75498,8 @@ msgid "Squares"
 msgstr "Квадраты"
 
 #: pcbnew/zone.cpp:2361
-#, fuzzy
 msgid "Design Block"
-msgstr "Дизайн-блоки"
+msgstr "Дизайн-блок"
 
 #: pcbnew/zone.cpp:2477
 msgid "Keep Out Tracks"
@@ -75701,9 +75649,9 @@ msgid "Refill"
 msgstr "Обновить"
 
 #: pcbnew/zone_manager/dialog_zone_manager.cpp:483
-#, fuzzy, c-format
+#, c-format
 msgid "Delete zone '%s'?"
-msgstr "Удалить все цепи в группе '%s'?"
+msgstr "Удалить зону '%s'?"
 
 #: pcbnew/zone_manager/dialog_zone_manager_base.cpp:74
 #: pcbnew/zone_manager/dialog_zone_manager_base.cpp:79
@@ -75725,9 +75673,8 @@ msgstr ""
 "пересекающихся регионов."
 
 #: pcbnew/zone_manager/dialog_zone_manager_base.cpp:105
-#, fuzzy
 msgid "Delete selected zone"
-msgstr "Удалить выбранные задания"
+msgstr "Удалить выбранную зону"
 
 #: pcbnew/zone_manager/dialog_zone_manager_base.cpp:154
 msgid "Refill zones"
@@ -75738,14 +75685,12 @@ msgid "Refill zones after changes made on board"
 msgstr "Пополнение зон после внесения изменений на борту"
 
 #: pcbnew/zone_manager/dialog_zone_manager_base.cpp:159
-#, fuzzy
 msgid "Select on canvas"
-msgstr "Выделить на печатной плате"
+msgstr "Выделить на холсте"
 
 #: pcbnew/zone_manager/dialog_zone_manager_base.cpp:161
-#, fuzzy
 msgid "Select and focus the highlighted zone on the board canvas"
-msgstr "Щёлкните по элементу чтобы подсветить его на плате."
+msgstr "Выделить подсвеченную зону и перейти к ней на холсте платы"
 
 #: pcbnew/zone_manager/dialog_zone_manager_base.cpp:168
 msgid "Update Displayed Zones"
