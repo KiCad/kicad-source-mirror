@@ -119,7 +119,7 @@ msgstr ""
 "Project-Id-Version: KiCad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-10-31 00:51+0000\n"
+"PO-Revision-Date: 2026-11-02 13:51+0000\n"
 "Last-Translator: Marco Ciampa <ciampix@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Italian <https://hosted.weblate.org/projects/kicad/master-"
 "source/it/>\n"
@@ -5818,21 +5818,17 @@ msgid "Back at the last commit."
 msgstr ""
 
 #: common/dialogs/git/git_commit_pane.cpp:1573
-#, fuzzy
 msgid "The selected commit is no longer the last commit on this branch."
-msgstr "Il gruppo selezionato non contiene impronte da posizionare."
+msgstr "Il commit selezionato non è più l'ultimo commit su questo branch."
 
 #: common/dialogs/git/git_commit_pane.cpp:1600
-#, fuzzy
 msgid "Replace the current commit message with the selected commit's message?"
 msgstr ""
-"Rimpiazza le impostazioni della piazzola corrente con quelle copiate in "
-"precedenza"
+"Sostituire il messaggio di commit attuale con quello del commit selezionato?"
 
 #: common/dialogs/git/git_commit_pane.cpp:1639
-#, fuzzy
 msgid "Reading last commit..."
-msgstr "Ultimo commit"
+msgstr "Lettura ultimo commit..."
 
 #: common/dialogs/git/git_commit_pane.cpp:1748
 msgid ""
@@ -5852,40 +5848,33 @@ msgstr ""
 
 #: common/dialogs/git/git_commit_pane.cpp:1881
 #: common/git/libgit_backend.cpp:710
-#, fuzzy
 msgid "Could not create the commit."
-msgstr "Impossibile fare il merge del commit: %s"
+msgstr "Impossibile creare il commit."
 
 #: common/dialogs/git/git_commit_pane.cpp:1901
-#, fuzzy
 msgid "Committed."
-msgstr "Commit-tato"
+msgstr "Commit-tato."
 
 #: common/dialogs/git/git_commit_pane.cpp:2012
-#, fuzzy
 msgid "Committed. No remote is configured to push to."
-msgstr "Nessun fornitore remoto configurato."
+msgstr "Commit-tato. Nessun remoto configurato su cui fare il push."
 
 #: common/dialogs/git/git_commit_pane.cpp:2019
-#, fuzzy
 msgid "Checking remote..."
-msgstr "Controllo zone..."
+msgstr "Controllo remoto..."
 
 #: common/dialogs/git/git_commit_pane.cpp:2026
 #: common/dialogs/git/panel_git_branches.cpp:495
-#, fuzzy
 msgid "Pushing..."
-msgstr "Ricerca..."
+msgstr "Push..."
 
 #: common/dialogs/git/git_commit_pane.cpp:2085
-#, fuzzy
 msgid "Could not start the push."
-msgstr "Impossibile leggere il file: %s"
+msgstr "Impossibile iniziare il push."
 
 #: common/dialogs/git/git_commit_pane.cpp:2099
-#, fuzzy
 msgid "Pushed to remote."
-msgstr "Impossibile trovare il remote"
+msgstr "Eseguito il push sul remoto."
 
 #: common/dialogs/git/git_commit_pane.cpp:2157
 msgid ""
@@ -5895,33 +5884,28 @@ msgid ""
 msgstr ""
 
 #: common/dialogs/git/git_commit_pane.cpp:2170
-#, fuzzy
 msgid "Push failed."
-msgstr "Lavoro fallito"
+msgstr "Push fallito."
 
 #: common/dialogs/git/git_commit_pane.cpp:2216
-#, fuzzy
 msgid "Preparing the merge..."
-msgstr "Preparazione recupero repository"
+msgstr "Preparazione del merge..."
 
 #: common/dialogs/git/git_commit_pane.cpp:2225
-#, fuzzy
 msgid "Could not create a temporary directory for the merge."
-msgstr "Impossibile creare cartella temporanea risultati."
+msgstr "Impossibile creare una cartella temporanea per il merge."
 
 #: common/dialogs/git/git_commit_pane.cpp:2231
-#, fuzzy
 msgid "Could not prepare the merge."
-msgstr "Impossibile scrivere il risultato del merge."
+msgstr "Impossibile preparare il merge."
 
 #: common/dialogs/git/git_commit_pane.cpp:2247
-#, fuzzy
 msgid ""
 "The open editors have unsaved changes. Save or revert them before resolving "
 "the merge."
 msgstr ""
-"Le seguenti regole presentano modifiche non salvate:\n"
-"\n"
+"Gli editor aperti contengono modifiche non salvate. Salvarle o annullarle "
+"prima di completare il merge."
 
 #: common/dialogs/git/git_commit_pane.cpp:2262
 msgid ""
@@ -5939,39 +5923,32 @@ msgid "Getting changes was cancelled. Your files are unchanged."
 msgstr ""
 
 #: common/dialogs/git/git_commit_pane.cpp:2322
-#, fuzzy
 msgid "Open the merge tool"
-msgstr "Apri cartella tema"
+msgstr "Apri strumento merge"
 
 #: common/dialogs/git/git_commit_pane.cpp:2325
-#, fuzzy
 msgid "Keep my version"
-msgstr "Versione salvata"
+msgstr "Mantieni la mia versione"
 
 #: common/dialogs/git/git_commit_pane.cpp:2326
-#, fuzzy
 msgid "Keep it deleted"
-msgstr "Mantieni testo allineato"
+msgstr "Mantieni cancellata"
 
 #: common/dialogs/git/git_commit_pane.cpp:2327
-#, fuzzy
 msgid "Leave it out"
-msgstr "Lascia il gruppo"
+msgstr "Lasciala fuori"
 
 #: common/dialogs/git/git_commit_pane.cpp:2328
-#, fuzzy
 msgid "Use the remote version"
-msgstr "Reimposta all'angolo corrente dalla posizione di riferimento."
+msgstr "Usa la versione remota"
 
 #: common/dialogs/git/git_commit_pane.cpp:2329
-#, fuzzy
 msgid "Delete it, as on the remote"
-msgstr "Elimina i file ed i loro contenuti"
+msgstr "Eliminala, anche in remoto"
 
 #: common/dialogs/git/git_commit_pane.cpp:2330
-#, fuzzy
 msgid "Leave it out, as on the remote"
-msgstr "Fallito il push dei cambiamenti sul repository remoto."
+msgstr "Lasciala fuori, come sul remoto"
 
 #: common/dialogs/git/git_commit_pane.cpp:2336
 #, c-format
@@ -6014,9 +5991,8 @@ msgid ""
 msgstr ""
 
 #: common/dialogs/git/git_commit_pane.cpp:2361
-#, fuzzy
 msgid "Resolve Conflict"
-msgstr "Risolvi i conflitti di merge"
+msgstr "Risolvi il conflitto"
 
 #: common/dialogs/git/git_commit_pane.cpp:2366
 msgid "Stop resolving? The file you merged by hand is discarded with the rest."
@@ -6040,19 +6016,16 @@ msgid ""
 msgstr ""
 
 #: common/dialogs/git/git_commit_pane.cpp:2487
-#, fuzzy
 msgid "Another git operation is in progress. Try again?"
-msgstr "È in corso un'altra operazione git."
+msgstr "È in corso un'altra operazione git. Riprovare?"
 
 #: common/dialogs/git/git_commit_pane.cpp:2510
-#, fuzzy
 msgid "Could not finish the merge."
-msgstr "Impossibile scrivere il risultato del merge."
+msgstr "Impossibile finire il merge."
 
 #: common/dialogs/git/git_commit_pane.cpp:2518
-#, fuzzy
 msgid "Changes merged."
-msgstr "Cambia foglio"
+msgstr "Merge effettuato sui cambiamenti."
 
 #: common/dialogs/git/git_commit_pane.cpp:2520
 #, c-format
@@ -6060,29 +6033,24 @@ msgid "Changes merged. The versions you replaced are in '%s'."
 msgstr ""
 
 #: common/dialogs/git/git_commit_pane.cpp:2575
-#, fuzzy
 msgid "Getting changes..."
-msgstr "Controllo pacchetti..."
+msgstr "Recupero cambiamenti..."
 
 #: common/dialogs/git/git_commit_pane.cpp:2646
-#, fuzzy
 msgid "Could not start getting changes."
-msgstr "Impossibile scrivere i file di tracciatura nella cartella '%s'."
+msgstr "Impossibile iniziare a recuperare i cambiamenti."
 
 #: common/dialogs/git/git_commit_pane.cpp:2671
-#, fuzzy
 msgid "Already up to date."
-msgstr "Già piazzato"
+msgstr "Già aggiornato."
 
 #: common/dialogs/git/git_commit_pane.cpp:2671
-#, fuzzy
 msgid "Changes received."
-msgstr "Cambiamenti da applicare"
+msgstr "Cambiamenti ricevuti."
 
 #: common/dialogs/git/git_commit_pane.cpp:2716
-#, fuzzy
 msgid "Commit your changes first."
-msgstr "Applica cambiamenti"
+msgstr "Applicare prima i cambiamenti."
 
 #: common/dialogs/git/git_commit_pane.cpp:2726
 msgid ""
@@ -6092,47 +6060,40 @@ msgid ""
 msgstr ""
 
 #: common/dialogs/git/git_commit_pane.cpp:2737
-#, fuzzy
 msgid "Could not get changes."
-msgstr "Impossibile leggere il file: %s"
+msgstr "Impossibile ottenere i cambiamenti."
 
 #: common/dialogs/git/git_commit_pane_base.cpp:22
-#, fuzzy
 msgid "Commit to:"
-msgstr "Commit-tato"
+msgstr "Commit-tato su:"
 
 #: common/dialogs/git/git_commit_pane_base.cpp:36
 msgid "Commit settings and the advanced window"
 msgstr ""
 
 #: common/dialogs/git/git_commit_pane_base.cpp:55
-#, fuzzy
 msgid "Commit Options"
-msgstr "Opzioni fotocamera"
+msgstr "Opzioni commit"
 
 #: common/dialogs/git/git_commit_pane_base.cpp:57
-#, fuzzy
 msgid "Amend last commit"
-msgstr "Ultimo commit"
+msgstr "Modifica ultimo commit"
 
 #: common/dialogs/git/git_commit_pane_base.cpp:60
 msgid "Sign off (add Signed-off-by)"
 msgstr ""
 
 #: common/dialogs/git/git_commit_pane_base.cpp:66
-#, fuzzy
 msgid "Create a new branch"
-msgstr "Crea un nuovo progetto vuoto"
+msgstr "Crea un nuovo branch"
 
 #: common/dialogs/git/git_commit_pane_base.cpp:80
-#, fuzzy
 msgid "Changes to Commit"
-msgstr "Ultimo commit"
+msgstr "Cambiamenti da commit-are"
 
 #: common/dialogs/git/git_commit_pane_base.cpp:87
-#, fuzzy
 msgid "Show Diff"
-msgstr "Mostra dettagli"
+msgstr "Mostra diff"
 
 #: common/dialogs/git/git_commit_pane_base.cpp:104 common/grid_tricks.cpp:393
 #: common/tool/actions.cpp:320 common/widgets/html_window.cpp:102
@@ -6174,9 +6135,8 @@ msgid "Verify Server"
 msgstr ""
 
 #: common/dialogs/git/git_credentials_prompt.cpp:175
-#, fuzzy
 msgid "&Connect"
-msgstr "Connettore"
+msgstr "&Connetti"
 
 #: common/dialogs/git/git_credentials_prompt.cpp:183
 #, c-format
@@ -6186,32 +6146,28 @@ msgid ""
 msgstr ""
 
 #: common/dialogs/git/git_credentials_prompt.cpp:285
-#, fuzzy
 msgid "Set Author"
-msgstr "Autore"
+msgstr "Imposta autore"
 
 #: common/dialogs/git/git_credentials_prompt.cpp:313
-#, fuzzy
 msgid "Could not save the name and email to the repository."
-msgstr "Impossibile ottenere la head del repository."
+msgstr ""
+"Non è stato possibile salvare il nome e l'indirizzo e-mail nel repository."
 
 #: common/dialogs/git/git_file_diff_area.cpp:163
-#, fuzzy
 msgid "Loading comparison..."
-msgstr "Caricamento componenti..."
+msgstr "Caricamento comparazione..."
 
 #: common/dialogs/git/git_file_diff_area.cpp:166
 #: common/dialogs/git/git_file_diff_area.cpp:274
 #: common/dialogs/git/git_status_entries.cpp:949
-#, fuzzy
 msgid "Could not compare this file."
-msgstr "Impossibile aprire il file archivio."
+msgstr "Impossibile comparare questo file."
 
 #: common/dialogs/git/git_file_diff_area.cpp:176
 #: common/dialogs/git/git_status_entries.cpp:959
-#, fuzzy
 msgid "Could not create a temporary directory for the diff."
-msgstr "Impossibile creare cartella temporanea risultati."
+msgstr "Impossibile creare cartella temporanea per il diff."
 
 #: common/dialogs/git/git_file_diff_area.cpp:190
 msgid "This is not a plain text file, so there is no comparison to show."
@@ -6237,9 +6193,9 @@ msgid ""
 msgstr ""
 
 #: common/dialogs/git/git_status_entries.cpp:547
-#, fuzzy, c-format
+#, c-format
 msgid "Could not switch to branch '%s'."
-msgstr "Fallito passaggio a diramazione '%s': %s"
+msgstr "Fallito passaggio a branch '%s'."
 
 #: common/dialogs/git/git_status_entries.cpp:585 common/eda_base_frame.cpp:1640
 #: common/hotkey_store.cpp:72 common/tool/common_tools.cpp:590
@@ -6276,25 +6232,29 @@ msgid "Footprint Editor"
 msgstr "Editor impronte"
 
 #: common/dialogs/git/git_status_entries.cpp:710
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "The following editors have unsaved changes:%s\n"
 "\n"
 "Save or discard those changes before stashing."
 msgstr ""
-"Le seguenti regole presentano modifiche non salvate:\n"
+"I seguenti editor presentano modifiche non salvate:%s\n"
 "\n"
+"Salvar o scartar tali modifiche prima di eseguire lo stash."
 
 #: common/dialogs/git/git_status_entries.cpp:712
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "The following editors have unsaved changes:%s\n"
 "\n"
 "Save or discard those changes first. If saving leaves uncommitted files, "
 "commit or stash them before trying again."
 msgstr ""
-"Le seguenti regole presentano modifiche non salvate:\n"
+"I seguenti editor presentano modifiche non salvate:%s\n"
 "\n"
+"Prima salvare o scartare tali modifiche. Se il salvataggio lascia dei file "
+"non sottoposti a commit, eseguire il commit o lo stash di tali file prima di "
+"riprovare."
 
 #: common/dialogs/git/git_status_entries.cpp:720
 msgid ""
@@ -6316,15 +6276,17 @@ msgid ""
 msgstr ""
 
 #: common/dialogs/git/git_status_entries.cpp:776
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "The following editors have unsaved library changes:%s\n"
 "\n"
 "This rewrites files on disk. Save or discard those changes first, then try "
 "again."
 msgstr ""
-"Le seguenti regole presentano modifiche non salvate:\n"
+"I seguenti editor presentano modifiche alla libreria non salvate:%s\n"
 "\n"
+"Questa operazione sovrascrive i file sul disco. Salvare o scartare tali "
+"modifiche e poi riprovare."
 
 #: common/dialogs/git/git_status_entries.cpp:798
 #, c-format
