@@ -116,7 +116,7 @@ msgstr ""
 "Project-Id-Version: KiCad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:00-0700\n"
-"PO-Revision-Date: 2026-10-27 13:51+0000\n"
+"PO-Revision-Date: 2026-11-02 15:51+0000\n"
 "Last-Translator: Marco Ciampa <ciampix@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Italian <https://hosted.weblate.org/projects/kicad/v10/it/>\n"
 "Language: it\n"
@@ -32943,9 +32943,8 @@ msgid "Failed to configure remote."
 msgstr "Fallita creazione remoto: %s"
 
 #: kicad/project_tree_pane.cpp:2104
-#, fuzzy
 msgid "Already up to date."
-msgstr "Già piazzato"
+msgstr "Già aggiornato."
 
 #: kicad/project_tree_pane.cpp:2105
 #, fuzzy, c-format
@@ -33028,9 +33027,8 @@ msgid "Failed to pull project"
 msgstr "Fallito pull del progetto"
 
 #: kicad/project_tree_pane.cpp:2201
-#, fuzzy
 msgid "Pushed to remote."
-msgstr "Impossibile trovare il remote"
+msgstr "Eseguito il push sul remoto."
 
 #: kicad/project_tree_pane.cpp:2202
 #, fuzzy, c-format
@@ -33057,9 +33055,8 @@ msgid "&Force Push"
 msgstr ""
 
 #: kicad/project_tree_pane.cpp:2232
-#, fuzzy
 msgid "Push failed."
-msgstr "Lavoro fallito"
+msgstr "Push fallito."
 
 #: kicad/project_tree_pane.cpp:2233
 msgid "Failed to push project"
