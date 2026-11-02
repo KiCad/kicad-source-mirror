@@ -41,8 +41,9 @@ msgstr ""
 "Project-Id-Version: KiCad i18n Deutsch\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-10-31 00:51+0000\n"
-"Last-Translator: \"Pferd O.\" <pferdob@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-11-02 13:51+0000\n"
+"Last-Translator: Frank Sonnenberg "
+"<audiofrank@users.noreply.hosted.weblate.org>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/kicad/master-"
 "source/de/>\n"
 "Language: de\n"
@@ -2262,14 +2263,14 @@ msgid "the password for database file %s is missing or wrong"
 msgstr ""
 
 #: common/database/ace_backend.cpp:1689
-#, fuzzy, c-format
+#, c-format
 msgid "database file %s could not be reached"
-msgstr "Konnte die Datei \"%s\" nicht erstellen."
+msgstr "Datenbank \"%s\" konnte nicht erreicht werden"
 
 #: common/database/ace_backend.cpp:1692
-#, fuzzy, c-format
+#, c-format
 msgid "database file %s could not be read"
-msgstr "Konnte die Datei \"%s\" nicht erstellen."
+msgstr "Datenbank \"%s\" konnte nicht gelesen werden"
 
 #: common/database/ace_backend.cpp:1720 common/database/sqlite_backend.cpp:1062
 #, fuzzy
@@ -2296,9 +2297,9 @@ msgid "source type '%s' is only available on Windows"
 msgstr "Quelldatei \"%s\" ist nicht vorhanden"
 
 #: common/database/database_backend.cpp:67
-#, fuzzy, c-format
+#, c-format
 msgid "unknown source type '%s'"
-msgstr "unbekannter Grafiktyp: %d"
+msgstr "unbekannter Quelltyp \"%s\""
 
 #: common/database/db_backend_support.cpp:38
 #, c-format
@@ -2339,12 +2340,12 @@ msgstr ""
 #: common/database/sqlite_backend.cpp:1003
 #, fuzzy, c-format
 msgid "database file %s could not be reached (%s)"
-msgstr "Konnte die Datei \"%s\" nicht erstellen."
+msgstr "Datenbank %s konnte nicht erreicht werden (%s)"
 
 #: common/database/sqlite_backend.cpp:1007
 #, fuzzy, c-format
 msgid "database file %s could not be read (%s)"
-msgstr "Konnte die Datei \"%s\" nicht erstellen."
+msgstr "Datenbank %s konnte nicht gelesen werden (%s)"
 
 #: common/design_block_io.cpp:64
 #: resources/linux/launchers/org.kicad.kicad.desktop.in:11
@@ -4351,34 +4352,30 @@ msgid "Select a conflict on the left to see details."
 msgstr "Links einen Konflikt auswählen, um Details anzuzeigen."
 
 #: common/dialogs/dialog_kicad_merge_3way.cpp:412
-#, fuzzy
 msgid "Merge both changes"
-msgstr "Zonen verbinden"
+msgstr "Beide Änderungen zusammenführen"
 
 #: common/dialogs/dialog_kicad_merge_3way.cpp:412
-#, fuzzy
 msgid "Not decided yet"
-msgstr "<Nicht definiert>"
+msgstr "Noch nicht entschieden"
 
 #: common/dialogs/dialog_kicad_merge_3way.cpp:429
-#, fuzzy
 msgid "showing your version"
-msgstr "Alle Versionen zeigen"
+msgstr "Ihre Version anzeigen"
 
 #: common/dialogs/dialog_kicad_merge_3way.cpp:430
-#, fuzzy
 msgid "showing their version"
-msgstr "Alle Versionen zeigen"
+msgstr "Deren Version anzeigen"
 
 #: common/dialogs/dialog_kicad_merge_3way.cpp:431
 #, fuzzy
 msgid "showing the common version"
-msgstr "Auf die Remote-Version zurücksetzen."
+msgstr "Die gemeinsame Version anzeigen"
 
 #: common/dialogs/dialog_kicad_merge_3way.cpp:435
-#, fuzzy, c-format
+#, c-format
 msgid "Conflict on %s, %s"
-msgstr "Konflikt bzgl. %s"
+msgstr "Konflikt in %s, %s"
 
 #: common/dialogs/dialog_kicad_merge_3way.cpp:441
 msgid ""
@@ -4388,10 +4385,17 @@ msgid ""
 "Where both changed the same thing, your version is kept.\n"
 "Pick a side to take that version whole instead."
 msgstr ""
+"\n"
+"\n"
+"Beide Seiten veränderten dieses Element und deren Bearbeitung wird vereint.\n"
+"Dort, wo Beide dasselbe verändert haben, bleibt ihre Version erhalten.\n"
+"Wählen Sie eine Seite, um stattdessen diese Version komplett zu übernehmen."
 
 #: common/dialogs/dialog_kicad_merge_3way.cpp:447
 msgid "Pick Ours, Theirs, or Ancestor to preview and keep that version."
 msgstr ""
+"Wählen Sie Unseres, Deren oder Vorfahren aus, um eine Vorschau anzuzeigen "
+"und diese Version zu behalten."
 
 #: common/dialogs/dialog_kicad_merge_3way_base.cpp:19
 msgid "Resolve each conflict by picking which side to keep, then click Apply."
@@ -5037,22 +5041,19 @@ msgid "Label"
 msgstr "Bezeichner"
 
 #: common/dialogs/git/dialog_git_advanced_base.cpp:22
-#, fuzzy
 msgid "Repository:"
-msgstr "Repository"
+msgstr "Repository:"
 
 #: common/dialogs/git/dialog_git_advanced_base.cpp:33
-#, fuzzy
 msgid "Branch:"
-msgstr "Zweig"
+msgstr "Zweig:"
 
 #: common/dialogs/git/dialog_git_advanced_base.cpp:45
 #: common/dialogs/git/git_advanced_dialog.cpp:561
 #: common/dialogs/git/git_advanced_dialog.cpp:632
 #: common/dialogs/git/git_advanced_dialog.cpp:668
-#, fuzzy
 msgid "Fetch"
-msgstr "Skizzieren"
+msgstr "Anfordern"
 
 #: common/dialogs/git/dialog_git_advanced_base.cpp:48
 msgid "Pull"
@@ -5065,7 +5066,7 @@ msgstr "Pushen"
 
 #: common/dialogs/git/dialog_git_advanced_base.h:51
 msgid "Advanced Git"
-msgstr ""
+msgstr "Erweiterte Git-Funktionen"
 
 #: common/dialogs/git/dialog_git_credentials.cpp:38
 #, fuzzy
@@ -5075,7 +5076,7 @@ msgstr "Authentifizierung für Remote-Repository fehlgeschlagen."
 #: common/dialogs/git/dialog_git_credentials.cpp:48
 #, fuzzy, c-format
 msgid "Authentication is required to access %s."
-msgstr "Authentifizierung für Zugriff erforderlich:"
+msgstr "Authentifizierung ist für Zugriff auf %s erforderlich."
 
 #: common/dialogs/git/dialog_git_credentials.cpp:114
 msgid "Key passphrase:"
@@ -5324,29 +5325,24 @@ msgstr "Hinzufügen"
 
 #: common/dialogs/git/git_advanced_dialog.cpp:105
 #: common/dialogs/git/git_status_entries.cpp:162
-#, fuzzy
 msgid "Changes"
-msgstr "Ändern"
+msgstr "Änderungen"
 
 #: common/dialogs/git/git_advanced_dialog.cpp:107
-#, fuzzy
 msgid "History"
-msgstr "Lokaler Verlauf"
+msgstr "Verlauf"
 
 #: common/dialogs/git/git_advanced_dialog.cpp:110
-#, fuzzy
 msgid "Branches"
-msgstr "Zweig"
+msgstr "Zweige"
 
 #: common/dialogs/git/git_advanced_dialog.cpp:113
-#, fuzzy
 msgid "Remotes"
-msgstr "Entfernen"
+msgstr "Remotes"
 
 #: common/dialogs/git/git_advanced_dialog.cpp:116
-#, fuzzy
 msgid "Stashes"
-msgstr "Datenblatt"
+msgstr "Zwischenspeicherungen"
 
 #: common/dialogs/git/git_advanced_dialog.cpp:119
 msgid "Tags"
@@ -5360,95 +5356,100 @@ msgstr "Repository"
 #: common/dialogs/git/git_advanced_dialog.cpp:460
 #: common/dialogs/git/git_status_entries.cpp:1015
 msgid "BASE (HEAD)"
-msgstr ""
+msgstr "BASIS (KOPF)"
 
 #: common/dialogs/git/git_advanced_dialog.cpp:460
 #: common/dialogs/git/panel_git_history.cpp:698
-#, fuzzy, c-format
+#, c-format
 msgid "BASE (%s)"
-msgstr "%s (%s)"
+msgstr "BASIS (%s)"
 
 #: common/dialogs/git/git_advanced_dialog.cpp:468
 #: common/dialogs/git/git_status_entries.cpp:1017
-#, fuzzy
 msgid "WORKING (changes)"
-msgstr ": (keine Änderungen)"
+msgstr "IN ARBEIT (Änderungen)"
 
 #: common/dialogs/git/git_advanced_dialog.cpp:543
 #: common/dialogs/git/git_advanced_dialog.cpp:545
 #: common/dialogs/git/git_advanced_dialog.cpp:575
 #, fuzzy
 msgid "Fetching..."
-msgstr "Suche ..."
+msgstr "Anforderung ..."
 
 #: common/dialogs/git/git_advanced_dialog.cpp:564
 #: common/dialogs/git/git_commit_pane.cpp:1406
 #, fuzzy
 msgid "No remote is configured to get changes from."
-msgstr "Keine Remote-Anbieter konfiguriert."
+msgstr "Es ist kein Remote konfiguriert, um von dort Änderungen abzuholen."
 
 #: common/dialogs/git/git_advanced_dialog.cpp:672
 #, fuzzy
 msgid "Could not start the fetch."
-msgstr "Konnte den Remote-Zweig nicht lesen."
+msgstr "Konnte die Anforderung nicht starten."
 
 #: common/dialogs/git/git_commit_pane.cpp:118
+#, fuzzy
 msgid ""
 "The branch or its last commit changed. Select the commit to amend again."
 msgstr ""
+"Der Zweig oder sein letzter Commit haben sich verändert. Wählen Sie noch "
+"einmal den nachzubessernden Commit."
 
 #: common/dialogs/git/git_commit_pane.cpp:121
 msgid "Switch to a branch before amending its last commit."
 msgstr ""
+"Wechseln Sie zu einem Zweig, bevor Sie dessen letzten Commit nachbessern."
 
 #: common/dialogs/git/git_commit_pane.cpp:124
 msgid "Finish or abandon the current Git operation before amending a commit."
 msgstr ""
+"Beenden oder verwerfen Sie die aktuelle Git-Operation, bevor Sie einen "
+"Commit nachbessern."
 
 #: common/dialogs/git/git_commit_pane.cpp:127
 msgid "Only an unpushed commit can be amended."
-msgstr ""
+msgstr "Nur ein nicht abgelegter Commit kann nachgebessert werden."
 
 #: common/dialogs/git/git_commit_pane.cpp:144
-#, fuzzy, c-format
+#, c-format
 msgid "Could not start branch '%s'."
-msgstr "Bibliothek \"%s\" konnte nicht hinzugefügt werden."
+msgstr "Konnte Zweig \"%s\" nicht beginnen."
 
 #: common/dialogs/git/git_commit_pane.cpp:154
 #: common/dialogs/git/panel_git_branches.cpp:316
-#, fuzzy, c-format
+#, c-format
 msgid "Could not create branch '%s'."
-msgstr "Konnte Verzeichnis \"%s\" nicht erstellen."
+msgstr "Konnte Zweig \"%s\" nicht erstellen."
 
 #: common/dialogs/git/git_commit_pane.cpp:164
-#, fuzzy, c-format
+#, c-format
 msgid "Could not switch to the new branch '%s'."
-msgstr "Konnte nicht zu Remote-Branch zurücksetzen: %s"
+msgstr "Konnte nicht zum neuen Zweig \"%s\" wechseln."
 
 #: common/dialogs/git/git_commit_pane.cpp:207
 msgid "Summarize your changes..."
-msgstr ""
+msgstr "Zusammenfassung Ihrer Änderungen ..."
 
 #: common/dialogs/git/git_commit_pane.cpp:208
-#, fuzzy
 msgid "Branch name"
-msgstr "Zweig"
+msgstr "Zweigname"
 
 #: common/dialogs/git/git_commit_pane.cpp:219
 #: common/dialogs/git/git_commit_pane.cpp:221
-#, fuzzy
 msgid "Extended Description (optional)"
-msgstr "Beschreibung (optional):"
+msgstr "Ergänzende Beschreibung (optional)"
 
 #: common/dialogs/git/git_commit_pane.cpp:262
 #: common/dialogs/git/git_commit_pane.cpp:868
-#, fuzzy
 msgid "Commit and Push"
-msgstr "Änderungen committen"
+msgstr "Committen und ablegen"
 
 #: common/dialogs/git/git_commit_pane.cpp:281
+#, fuzzy
 msgid "Show what changed in the selected file. Pick a file in the list first."
 msgstr ""
+"Zeigt, was sich in der ausgewählten Datei verändert hat. Wählen Sie zuerst "
+"eine Datei aus der Liste."
 
 #: common/dialogs/git/git_commit_pane.cpp:291
 #, fuzzy
@@ -5458,9 +5459,8 @@ msgstr ""
 "Aktionen"
 
 #: common/dialogs/git/git_commit_pane.cpp:331
-#, fuzzy
 msgid "Commit Message"
-msgstr "Commit-Nachricht:"
+msgstr "Commit-Eintrag"
 
 #: common/dialogs/git/git_commit_pane.cpp:336
 #: eeschema/tools/sch_inspection_tool.cpp:361
@@ -5469,12 +5469,16 @@ msgid "Summary"
 msgstr "Zusammenfassung"
 
 #: common/dialogs/git/git_commit_pane.cpp:577
-#, c-format
+#, c-format, fuzzy
 msgid ""
 "This project is in the middle of a %s that was started outside KiCad or "
 "interrupted. Abandon it to go back to the last commit, or finish it with the "
 "program that started it."
 msgstr ""
+"Dieses Projekt befindet sich mitten in einem %s, das außerhalb von KiCad "
+"gestartet oder unterbrochen wurde. Verlassen Sie es, um zum letzten Commit "
+"zurückzukehren oder beenden es mit dem Programm, von dem aus es gestartet "
+"wurde."
 
 #: common/dialogs/git/git_commit_pane.cpp:585
 #: common/dialogs/git/git_commit_pane.cpp:1385
@@ -5513,12 +5517,11 @@ msgstr ": (keine Änderungen)"
 
 #: common/dialogs/git/git_commit_pane.cpp:740
 msgid "Open Advanced Git Window..."
-msgstr ""
+msgstr "Erweiterte Git-Funktionen öffnen ..."
 
 #: common/dialogs/git/git_commit_pane.cpp:751
-#, fuzzy
 msgid "Set Author..."
-msgstr "Farbe einstellen ..."
+msgstr "Autor eintragen ..."
 
 #: common/dialogs/git/git_commit_pane.cpp:778
 #, fuzzy
@@ -5527,7 +5530,7 @@ msgstr "Lade Bögen ..."
 
 #: common/dialogs/git/git_commit_pane.cpp:804 common/git/libgit_backend.cpp:472
 msgid "merge"
-msgstr ""
+msgstr "zusammenführen"
 
 #: common/dialogs/git/git_commit_pane.cpp:805 common/git/libgit_backend.cpp:478
 #, fuzzy
@@ -5549,14 +5552,12 @@ msgid "git operation"
 msgstr "Bohrvorgang"
 
 #: common/dialogs/git/git_commit_pane.cpp:817
-#, fuzzy
 msgid "Abandon Merge"
-msgstr "Abbrechen"
+msgstr "Zusammenführung verlassen"
 
 #: common/dialogs/git/git_commit_pane.cpp:818
-#, fuzzy
 msgid "Abandon Rebase"
-msgstr "Abbrechen"
+msgstr "Rebase verlassen"
 
 #: common/dialogs/git/git_commit_pane.cpp:819
 msgid "Abandon Cherry-pick"
@@ -5588,9 +5589,8 @@ msgstr ""
 #: common/dialogs/git/panel_git_branches.cpp:48
 #: common/dialogs/git/panel_git_history.cpp:303
 #: common/dialogs/git/panel_git_tags.cpp:39
-#, fuzzy
 msgid "Commit"
-msgstr "C&ommit"
+msgstr "Commit"
 
 #: common/dialogs/git/git_commit_pane.cpp:880
 msgid "Amend"
@@ -5601,9 +5601,12 @@ msgid "Amend and Push"
 msgstr ""
 
 #: common/dialogs/git/git_commit_pane.cpp:886
+#, fuzzy
 msgid ""
 "This commit can no longer be amended. Untick Amend to start a new commit."
 msgstr ""
+"Dieser Commit kann nicht mehr nachgebessert werden. \"Nachbessern\" "
+"abwählen, um einen neuen Commit zu starten."
 
 #: common/dialogs/git/git_commit_pane.cpp:888
 msgid "Write a summary to amend the last commit."
@@ -6103,23 +6106,20 @@ msgid "Commit settings and the advanced window"
 msgstr ""
 
 #: common/dialogs/git/git_commit_pane_base.cpp:55
-#, fuzzy
 msgid "Commit Options"
-msgstr "Kameraoptionen"
+msgstr "Commit-Optionen"
 
 #: common/dialogs/git/git_commit_pane_base.cpp:57
-#, fuzzy
 msgid "Amend last commit"
 msgstr "Letzten Commit nachbessern"
 
 #: common/dialogs/git/git_commit_pane_base.cpp:60
 msgid "Sign off (add Signed-off-by)"
-msgstr ""
+msgstr "Abzeichnen ( \"Signed-off-by\" hinzufügen)"
 
 #: common/dialogs/git/git_commit_pane_base.cpp:66
-#, fuzzy
 msgid "Create a new branch"
-msgstr "Neues leeres Projekt erstellen"
+msgstr "Einen neuen Zweig erstellen"
 
 #: common/dialogs/git/git_commit_pane_base.cpp:80
 #, fuzzy
@@ -6127,9 +6127,8 @@ msgid "Changes to Commit"
 msgstr "Letzter Commit"
 
 #: common/dialogs/git/git_commit_pane_base.cpp:87
-#, fuzzy
 msgid "Show Diff"
-msgstr "Details anzeigen"
+msgstr "Vergleich anzeigen"
 
 #: common/dialogs/git/git_commit_pane_base.cpp:104 common/grid_tricks.cpp:393
 #: common/tool/actions.cpp:320 common/widgets/html_window.cpp:102
@@ -6183,14 +6182,12 @@ msgid ""
 msgstr ""
 
 #: common/dialogs/git/git_credentials_prompt.cpp:285
-#, fuzzy
 msgid "Set Author"
-msgstr "Autor"
+msgstr "Autor eintragen"
 
 #: common/dialogs/git/git_credentials_prompt.cpp:313
-#, fuzzy
 msgid "Could not save the name and email to the repository."
-msgstr "Konnte Repository-Head nicht abrufen."
+msgstr "Konnte den Namen und die E-Mail nicht im Repository speichern."
 
 #: common/dialogs/git/git_file_diff_area.cpp:163
 #, fuzzy
@@ -6233,9 +6230,9 @@ msgid ""
 msgstr ""
 
 #: common/dialogs/git/git_status_entries.cpp:547
-#, fuzzy, c-format
+#, c-format
 msgid "Could not switch to branch '%s'."
-msgstr "Fehler beim Wechsel zu Zweig \"%s\": %s"
+msgstr "Konnte nicht zum Zweig wechseln \"%s\"."
 
 #: common/dialogs/git/git_status_entries.cpp:585 common/eda_base_frame.cpp:1640
 #: common/hotkey_store.cpp:72 common/tool/common_tools.cpp:590
@@ -6509,20 +6506,20 @@ msgstr[1] "%d Zweige"
 
 #: common/dialogs/git/panel_git_branches.cpp:240
 #: common/dialogs/git/panel_git_stashes.cpp:231
-#, fuzzy, c-format
+#, c-format
 msgid "Branch: %s"
-msgstr "Zweig"
+msgstr "Zweig: %s"
 
 #: common/dialogs/git/panel_git_branches.cpp:242
-#, fuzzy, c-format
+#, c-format
 msgid "Commit: %s, %s"
-msgstr "Commit-Nachricht:"
+msgstr "Commit: %s, %s"
 
 #: common/dialogs/git/panel_git_branches.cpp:243
 #: common/dialogs/git/panel_git_tags.cpp:173
-#, fuzzy, c-format
+#, c-format
 msgid "Author: %s <%s>"
-msgstr "Autor:"
+msgstr "Autor: %s <%s>"
 
 #: common/dialogs/git/panel_git_branches.cpp:249
 #, fuzzy
@@ -6713,9 +6710,8 @@ msgid "Amend Last Commit..."
 msgstr "Letzten Commit nachbessern ..."
 
 #: common/dialogs/git/panel_git_history.cpp:416
-#, fuzzy
 msgid "Restore This Version"
-msgstr "Version wiederherstellen"
+msgstr "Diese Version wiederherstellen"
 
 #: common/dialogs/git/panel_git_history.cpp:461
 msgid "Double click a file to see what the commit changed in it."
@@ -6737,27 +6733,26 @@ msgid "Parent: %s"
 msgstr "Ziele"
 
 #: common/dialogs/git/panel_git_history.cpp:613
-#, fuzzy
 msgid "1 changed file"
-msgstr "Dateinamen ändern"
+msgstr "Eine veränderte Datei"
 
 #: common/dialogs/git/panel_git_history.cpp:613
-#, fuzzy, c-format
+#, c-format
 msgid "%d changed files"
-msgstr "Bilddateien"
+msgstr "%d veränderte Dateien"
 
 #: common/dialogs/git/panel_git_history.cpp:629
-#, fuzzy, c-format
+#, c-format
 msgid "%s from %s"
-msgstr "aus %s"
+msgstr "%s von %s"
 
 #: common/dialogs/git/panel_git_history.cpp:635
 msgid "binary"
-msgstr ""
+msgstr "binär"
 
 #: common/dialogs/git/panel_git_history.cpp:698
 msgid "BASE (nothing)"
-msgstr ""
+msgstr "BASIS (nichts)"
 
 #: common/dialogs/git/panel_git_history.cpp:990
 msgid ""
@@ -6797,10 +6792,8 @@ msgid "&Restore"
 msgstr "Wiederherstellen"
 
 #: common/dialogs/git/panel_git_history.cpp:1074
-#, fuzzy
 msgid "The project already matches that version."
-msgstr ""
-"Es gibt nichts zu kopieren.  Das Ziel stimmt bereits mit der Quelle überein."
+msgstr "Das Projekt entspricht bereits dieser Version."
 
 #: common/dialogs/git/panel_git_history.cpp:1103
 #, c-format
@@ -7004,9 +6997,9 @@ msgstr "Verstrichen: %s"
 
 #: common/dialogs/git/panel_git_stashes.cpp:232
 #: common/dialogs/git/panel_git_tags.cpp:172
-#, fuzzy, c-format
+#, c-format
 msgid "Commit: %s"
-msgstr "C&ommit"
+msgstr "Commit: %s"
 
 #: common/dialogs/git/panel_git_stashes.cpp:279
 msgid "Apply this stash and remove it from the list?"
@@ -7105,9 +7098,9 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: common/dialogs/git/panel_git_tags.cpp:171
-#, fuzzy, c-format
+#, c-format
 msgid "Tag: %s"
-msgstr "Ziele"
+msgstr "Tag: %s"
 
 #: common/dialogs/git/panel_git_tags.cpp:174
 #, fuzzy, c-format
@@ -11215,9 +11208,9 @@ msgid "A branch name cannot end with a slash."
 msgstr ""
 
 #: common/git/kicad_git_common.cpp:3105
-#, fuzzy, c-format
+#, c-format
 msgid "'%s' is not a valid branch name."
-msgstr "\"%s\" ist kein gültiger SPICE-Wert."
+msgstr "\"%s\" ist kein gültiger Zweigname."
 
 #: common/git/kicad_git_common.cpp:3127
 #, fuzzy
@@ -11541,7 +11534,7 @@ msgstr ""
 #: common/git/libgit_backend.cpp:136
 #, fuzzy, c-format
 msgid "Could not read the remote '%s'."
-msgstr "Konnte den Remote-Zweig nicht lesen."
+msgstr "Konnte den Remote \"%s\" nicht lesen."
 
 #: common/git/libgit_backend.cpp:179
 #, c-format
@@ -11672,9 +11665,9 @@ msgid ""
 msgstr ""
 
 #: common/git/libgit_backend.cpp:1233
-#, fuzzy, c-format
+#, c-format
 msgid "Could not set up version control in %s."
-msgstr "3D-Modellvorschau konnte nicht erstellt werden."
+msgstr "Konnte die Versionskontrolle nicht in \"%s\" einrichten."
 
 #: common/git/libgit_backend.cpp:1254
 msgid "No repository available to set up remote"
@@ -11685,9 +11678,9 @@ msgid "No repository available"
 msgstr "Kein Repository verfügbar"
 
 #: common/git/libgit_backend.cpp:1326
-#, fuzzy, c-format
+#, c-format
 msgid "The branch '%s' no longer exists."
-msgstr "Die Quelle für den Eigenschaftenabgleich besteht nicht mehr."
+msgstr "Der Zweig \"%s\" ist nicht mehr vorhanden."
 
 #: common/git/libgit_backend.cpp:1331 common/git/libgit_backend.cpp:1355
 #, fuzzy, c-format
@@ -11803,14 +11796,14 @@ msgid "Could not read the repository settings."
 msgstr "Konnte Repository-Head nicht abrufen."
 
 #: common/git/libgit_backend.cpp:1950
-#, fuzzy, c-format
+#, c-format
 msgid "Could not find the remote branch '%s'."
-msgstr "Konnte den Remote-Zweig nicht lesen."
+msgstr "Konnte den Remote-Zweig \"%s\" nicht finden."
 
 #: common/git/libgit_backend.cpp:1951
-#, fuzzy, c-format
+#, c-format
 msgid "Could not read the remote branch '%s'."
-msgstr "Konnte den Remote-Zweig nicht lesen."
+msgstr "Konnte den Remote-Zweig \"%s\" nicht lesen."
 
 #: common/git/libgit_backend.cpp:1982
 #, fuzzy
@@ -11989,9 +11982,9 @@ msgid "Could not read the repository status."
 msgstr "Konnte Repository-Head nicht abrufen."
 
 #: common/git/libgit_backend.cpp:3199
-#, fuzzy, c-format
+#, c-format
 msgid "Restore version %s"
-msgstr "Version wiederherstellen"
+msgstr "Version %s wiederherstellen"
 
 #: common/git/libgit_backend.cpp:3207
 #, fuzzy, c-format
@@ -12671,9 +12664,9 @@ msgid "Easy-PC archive nests deeper than %d objects at offset %zu."
 msgstr ""
 
 #: common/io/easypc/easypc_archive.cpp:452
-#, fuzzy, c-format
+#, c-format
 msgid "Easy-PC class '%s' is not registered."
-msgstr "Aktion ist nicht registriert"
+msgstr "Easy-PC-Klasse \"%s\" ist nicht registriert."
 
 #: common/io/easypc/easypc_archive.cpp:511
 #, c-format
@@ -12720,34 +12713,33 @@ msgid "Easy-PC project holds %u OLE items."
 msgstr ""
 
 #: common/io/easypc/easypc_document.cpp:103
-#, fuzzy, c-format
+#, c-format
 msgid "Easy-PC project format %d is not supported."
-msgstr "Dateiformat wird nicht unterstützt"
+msgstr "Easy-PC Projektformat %d wird nicht unterstützt."
 
 #: common/io/easypc/easypc_document.cpp:139
-#, fuzzy, c-format
+#, c-format
 msgid "'%s' is a %s, not a design."
-msgstr "\"%s\" ist kein Verzeichnis"
+msgstr "\"%s\" ist ein %s und kein Design."
 
 #: common/io/easypc/easypc_document.cpp:146
 #, fuzzy, c-format
 msgid "'%s' has no Contents stream."
-msgstr "Bibliothek \"%s\" hat keinen Footprint \"%s\"."
+msgstr "\"%s\" verfügt über keinen Stream mit Inhalt."
 
 #: common/io/easypc/easypc_document.cpp:161
-#, fuzzy
 msgid "design"
-msgstr "Designblock"
+msgstr "Design"
 
 #: common/io/easypc/easypc_document.cpp:181
-#, fuzzy, c-format
+#, c-format
 msgid "'%s' is a %s, not a library."
-msgstr "Die Datei \"%s\" ist keine Bibliothek im veralteten Format."
+msgstr "\"%s\" ist ein %s und keine Bibliothek."
 
 #: common/io/easypc/easypc_document.cpp:197
-#, fuzzy, c-format
+#, c-format
 msgid "Library '%s' holds '%s', which is not an item."
-msgstr "Bibliothek \"%s\" konnte nicht geladen werden."
+msgstr "Bibliothek \"%s\" enthält \"%s\", was kein Element ist."
 
 #: common/io/easypc/easypc_document.cpp:220
 #, c-format
@@ -12824,9 +12816,9 @@ msgid "Unbalanced parentheses in '%s'."
 msgstr "Unvollständige Klammern in \"%s\"."
 
 #: common/io/target3001/target3001_parser.cpp:226
-#, fuzzy, c-format
+#, c-format
 msgid "Unexpected end of TARGET 3001! file at offset %zu."
-msgstr "Unerwartetes Dateiende bei Offset 0x%06zX: es wird 1 Byte benötigt."
+msgstr "Unerwartetes Ende der TARGET 3001!-Datei bei Offset %zu."
 
 #: common/io/target3001/target3001_parser.cpp:302
 #, c-format
@@ -18770,7 +18762,7 @@ msgstr "Datenbank-Bibliothek-Einstellungen"
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:474
 #, fuzzy, c-format
 msgid "Database Library Settings (%s)"
-msgstr "Datenbank-Bibliothek-Einstellungen"
+msgstr "Datenbank-Bibliothek-Einstellungen (%s)"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:649
 msgid ""
@@ -18872,9 +18864,9 @@ msgid "SQLite"
 msgstr ""
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:995
-#, fuzzy, c-format
+#, c-format
 msgid "Unknown (%s)"
-msgstr "Unbekannt"
+msgstr "Unbekannt (%s)"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:1119
 msgid "The file is tried when typing pauses."
@@ -18916,9 +18908,9 @@ msgid "Connecting..."
 msgstr "Verbindung"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:1309
-#, fuzzy, c-format
+#, c-format
 msgid "Connecting to %s..."
-msgstr "%s Pin %s nach %s verbinden."
+msgstr "Verbinde nach %s ..."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:1311
 msgid "Stop"
@@ -18936,9 +18928,9 @@ msgid "<key>"
 msgstr "<Schlüssel>"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2096
-#, fuzzy, c-format
+#, c-format
 msgid "Symbols appear as %s"
-msgstr "Symbol %s [%s]"
+msgstr "Symbole erscheinen als %s"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2115
 msgid "Choose a library on the Libraries page to see its table."
@@ -18989,9 +18981,9 @@ msgid "Map as Field"
 msgstr "Feld %s bearbeiten"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2187
-#, fuzzy, c-format
+#, c-format
 msgid "Use for %s"
-msgstr "%s, %s, oder %s"
+msgstr "Verwendung für %s"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2337
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2464
@@ -19006,9 +18998,9 @@ msgid "Choose a key column."
 msgstr "Paketdatei auswählen"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2381
-#, fuzzy, c-format
+#, c-format
 msgid "Column '%s' is not in table '%s'."
-msgstr "Ordner \"%s\" ist nicht beschreibbar."
+msgstr "Spalte \"%s\" befindet sich nicht in der Tabelle \"%s\"."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2388
 #, c-format
@@ -19036,9 +19028,9 @@ msgid "Could not read table '%s'."
 msgstr "Konnte Datei \"%s\" nicht lesen."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2485
-#, fuzzy, c-format
+#, c-format
 msgid "Key column '%s' is not in table '%s'."
-msgstr "Ordner \"%s\" ist nicht beschreibbar."
+msgstr "Schlüsselspalte \"%s\" befindet sich nicht in der Tabelle \"%s\"."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2488
 #, c-format
@@ -25630,13 +25622,13 @@ msgid ""
 msgstr ""
 
 #: eeschema/downgrade/sch_downgrade.cpp:2579
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "Alternate symbol '%s' cannot be resolved and validated against the base "
 "symbol."
 msgstr ""
-"Abgeleitete Symbole müssen in der selben Bibliothek gespeichert werden, in "
-"der auch der überordnete Symbol abgelegt ist."
+"Alternatives Symbol \"%s\" kann nicht aufgelöst und anhand des Basissymbols "
+"validiert werden."
 
 #: eeschema/downgrade/sch_downgrade.cpp:2595
 #, c-format
@@ -27711,14 +27703,10 @@ msgid "An error occurred attempting to print the schematic."
 msgstr "Beim Versuch den Schaltplan zu drucken ist ein Fehler aufgetreten."
 
 #: eeschema/printing/dialog_print.cpp:457
-#, fuzzy
 msgid "Failed to create a temporary folder for printing."
-msgstr ""
-"Reservierung eines vorläufigen Dateinamens für den STEP-Export ist "
-"gescheitert."
+msgstr "Erstellung eines temporären Ordners zum Drucken ist gescheitert."
 
 #: eeschema/printing/dialog_print.cpp:481
-#, fuzzy
 msgid "Failed to prepare the schematic for printing."
 msgstr "Vorbereitung des Schaltplans zum Drucken ist gescheitert."
 
@@ -28236,7 +28224,7 @@ msgstr "Keine Designvarianten zum Bearbeiten vorhanden."
 
 #: eeschema/sch_edit_frame.cpp:3484
 msgid "Select variant to rename:"
-msgstr "Um zu benennende Variante wählen:"
+msgstr "Umzubenennende Variante wählen:"
 
 #: eeschema/sch_edit_frame.cpp:3553
 #, fuzzy
@@ -31398,9 +31386,9 @@ msgstr ""
 "        <td> &nbsp;<br><samp>~{Überstrich}</samp><br> &nbsp;<br><samp>~{CLK}"
 "</samp></td>\n"
 "        <td></td>\n"
-"        <td> <samp><u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u></"
-"samp><br> <samp>Überstrich</samp><br> <samp><u>&nbsp;&nbsp;&nbsp;</u></"
-"samp><br> <samp>CLK</samp></td>\n"
+"        <td> <samp><u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u></samp>"
+"<br> <samp>Überstrich</samp><br> <samp><u>&nbsp;&nbsp;&nbsp;</u></samp><br> "
+"<samp>CLK</samp></td>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td></td>\n"
@@ -31408,7 +31396,7 @@ msgstr ""
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>${variable}</samp></td>\n"
 "        <td></td>\n"
-"        <td>&nbsp;<br><samp><i>variablenwert</i></samp></td>\n"
+"        <td>&nbsp;<br><samp><i>Variablenwert</i></samp></td>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>${REVISION}</samp></td>\n"
@@ -31421,8 +31409,8 @@ msgstr ""
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>${refdes:field}</samp></td>\n"
 "        <td></td>\n"
-"        <td>&nbsp;<br><samp><i>feldwert</i> des Symbols <i>refdes</i></"
-"samp></td>\n"
+"        <td>&nbsp;<br><samp><i>Feldwert</i> des Symbols <i>refdes</i></samp>"
+"</td>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>${R3:VALUE}</samp></td>\n"
@@ -31435,17 +31423,17 @@ msgstr ""
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>${ROW}</samp> (in Tabellen)</td>\n"
 "        <td></td>\n"
-"        <td>&nbsp;<br><samp>0, 1, 2...</samp> (0-basiert)</td>\n"
+"        <td>&nbsp;<br><samp>0, 1, 2 ...</samp> (0-basiert)</td>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>${COL}</samp> (in Tabellen)</td>\n"
 "        <td></td>\n"
-"        <td>&nbsp;<br><samp>0, 1, 2...</samp> (0-basiert)</td>\n"
+"        <td>&nbsp;<br><samp>0, 1, 2 ...</samp> (0-basiert)</td>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>${ADDR}</samp> (in Tabellen)</td>\n"
 "        <td></td>\n"
-"        <td>&nbsp;<br><samp>A0, B1, C2...</samp> (0-basiert)</td>\n"
+"        <td>&nbsp;<br><samp>A0, B1, C2 ...</samp> (0-basiert)</td>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td><br></td>\n"
@@ -31453,7 +31441,7 @@ msgstr ""
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>@{Ausdruck}</samp></td>\n"
 "        <td></td>\n"
-"        <td>&nbsp;<br><samp><i>berechnetes Ergebnis</i></samp></td>\n"
+"        <td>&nbsp;<br><samp><i>Berechnetes Ergebnis</i></samp></td>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>@{2 + 3}</samp></td>\n"
@@ -31493,12 +31481,12 @@ msgstr ""
 "        <td>&nbsp;<br><samp>@{if(\"${LAYER}\" == \"F.Cu\", \"TOP\", "
 "\"BOTTOM\")}</samp></td>\n"
 "        <td></td>\n"
-"        <td>&nbsp;<br><samp>TOP</samp> (Vorderseite) oder <samp>BOTTOM</"
-"samp></td>\n"
+"        <td>&nbsp;<br><samp>TOP</samp> (Vorderseite) oder <samp>BOTTOM</samp>"
+"</td>\n"
 "    </tr>\n"
 "    <tr>\n"
-"        <td>&nbsp;<br><samp>@{if(${ROW} > 5, \"High\", \"Low\")}</samp></"
-"td>\n"
+"        <td>&nbsp;<br><samp>@{if(${ROW} > 5, \"High\", \"Low\")}</samp></td>"
+"\n"
 "        <td></td>\n"
 "        <td>&nbsp;<br><samp>Numerische Vergleiche sind ebenfalls möglich</"
 "samp></td>\n"
@@ -31526,7 +31514,8 @@ msgstr ""
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>${refdes:SHORT_REFERENCE(pin)}</samp></td>\n"
 "        <td></td>\n"
-"        <td>&nbsp;<br><samp>Pinbeichner ohne Einheitenbuchstabe</samp></td>\n"
+"        <td>&nbsp;<br><samp>Pinbezeichner ohne Einheitenbuchstabe</samp></td>"
+"\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>${J1:SHORT_REFERENCE(3)}</samp></td>\n"
@@ -31556,8 +31545,8 @@ msgstr ""
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>${refdes:PIN_NAME(pin)}</samp></td>\n"
 "        <td></td>\n"
-"        <td>&nbsp;<br><samp>Pinname oder ausgewählte Alternative</samp></"
-"td>\n"
+"        <td>&nbsp;<br><samp>Pinname oder ausgewählte Alternative</samp></td>"
+"\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>${U1:PIN_NAME(5)}</samp></td>\n"
@@ -31579,8 +31568,8 @@ msgstr ""
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>${refdes:PIN_ALT_LIST(pin)}</samp></td>\n"
 "        <td></td>\n"
-"        <td>&nbsp;<br><samp>Alle alternativen Pinfunktionen (ohne "
-"Basisname)</samp></td>\n"
+"        <td>&nbsp;<br><samp>Alle alternativen Pinfunktionen (ohne Basisname)"
+"</samp></td>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>${U1:PIN_ALT_LIST(5)}</samp></td>\n"
@@ -31642,8 +31631,8 @@ msgstr ""
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>${J1:REFERENCE(@{${ROW}+2})}</samp></td>\n"
 "        <td></td>\n"
-"        <td>&nbsp;<br><samp>J1B</samp> (wenn ROW=0, Pin 2 in Einheit B)</"
-"td>\n"
+"        <td>&nbsp;<br><samp>J1B</samp> (wenn ROW=0, Pin 2 in Einheit B)</td>"
+"\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>${J1:NET_NAME(${COL})}</samp></td>\n"
@@ -31676,8 +31665,8 @@ msgstr ""
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>${CELL(${ROW}-1, ${COL})}</samp></td>\n"
 "        <td></td>\n"
-"        <td>&nbsp;<br><samp>Wert aus der Zelle darüber (wenn ROW > 0)</"
-"samp></td>\n"
+"        <td>&nbsp;<br><samp>Wert aus der Zelle darüber (wenn ROW > 0)</samp>"
+"</td>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td><br></td>\n"
@@ -31687,14 +31676,15 @@ msgstr ""
 "    </tr>\n"
 "    <tr>\n"
 "        <th>Busdefinition</th>\n"
-"        <th>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"
-"</th>\n"
+"        <th>"
+"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</"
+"th>\n"
 "        <th>Resultierende Netze</th>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>prefix[m..n]</samp></td>\n"
 "        <td></td>\n"
-"        <td>&nbsp;<br><samp>prefixm bis prefixn</samp></td>\n"
+"        <td>&nbsp;<br><samp>prefix m bis prefix n</samp></td>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>D[0..7]</samp></td>\n"
@@ -31754,7 +31744,7 @@ msgstr ""
 "<p><b>Pin-Funktionen:</b> Automatisch die richtige Platzierung der Einheit "
 "finden. Bei Symbolen mit mehreren Einheiten funktionieren Funktionen wie "
 "<samp>NET_NAME(pin)</samp> auch dann, wenn sich der Pin in einer anderen "
-"Einheit als der auf dem aktuellen Blatt befindet.\n"
+"Einheit als der auf dem aktuellen Schaltplanblatt befindet.\n"
 "<p><b>Tabellenzellreferenzen:</b> Die Funktion <samp>CELL()</samp> "
 "funktioniert nur in Tabellenzellen. Verwenden Sie <samp>${CELL(\"A0\")}</"
 "samp> oder <samp>${CELL(row, col)}</samp>, um auf andere Zellen in derselben "
@@ -31769,7 +31759,7 @@ msgstr ""
 "<li><samp>&lt;NICHT AUFGELÖST: Symbol&gt;</samp> – Variable oder Funktion "
 "kann nicht aufgelöst werden.</li>\n"
 "<li><samp>&lt;Einheit X nicht platziert&gt;</samp> – Pin befindet sich in "
-"einer Einheit, die auf keinem Blatt platziert ist</li>\n"
+"einer Einheit, die auf keinem Schaltplanblatt platziert ist</li>\n"
 "<li><samp>&lt;Nicht aufgelöst: Zelle X nicht gefunden&gt;</samp> – "
 "Zellenadresse liegt außerhalb der Tabellengrenzen</li>\n"
 "</ul>\n"
@@ -38728,9 +38718,9 @@ msgid "Failed to open output file: %s"
 msgstr "Konnte Ausgabedatei nicht öffnen: %s"
 
 #: gerbview/gerbview_jobs_handler.cpp:329
-#, fuzzy, c-format
+#, c-format
 msgid "Error writing output file: %s"
-msgstr "Fehler beim Schreiben der IDF-Datei: %s"
+msgstr "Fehler beim Schreiben der Ausgabedatei: %s"
 
 #: gerbview/gerbview_jobs_handler.cpp:338
 #, fuzzy, c-format
@@ -70017,9 +70007,9 @@ msgstr ""
 "        <td> &nbsp;<br><samp>~{Überstrich}</samp><br> &nbsp;<br><samp>~{CLK}"
 "</samp></td>\n"
 "        <td></td>\n"
-"        <td> <samp><u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u></"
-"samp><br> <samp>Überstrich</samp><br> <samp><u>&nbsp;&nbsp;&nbsp;</u></"
-"samp><br> <samp>CLK</samp></td>\n"
+"        <td> <samp><u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u></samp>"
+"<br> <samp>Überstrich</samp><br> <samp><u>&nbsp;&nbsp;&nbsp;</u></samp><br> "
+"<samp>CLK</samp></td>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td></td>\n"
@@ -70027,7 +70017,7 @@ msgstr ""
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>${variable}</samp></td>\n"
 "        <td></td>\n"
-"        <td>&nbsp;<br><samp><i>variablenwert</i></samp></td>\n"
+"        <td>&nbsp;<br><samp><i>Variablenwert</i></samp></td>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>${PROJECTNAME}</samp></td>\n"
@@ -70068,7 +70058,7 @@ msgstr ""
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>${refdes:field}</samp></td>\n"
 "        <td></td>\n"
-"        <td>&nbsp;<br><samp><i>feldwert</i> des Footprints <i>refdes</i></"
+"        <td>&nbsp;<br><samp><i>Feldwert</i> des Footprints <i>refdes</i></"
 "samp></td>\n"
 "    </tr>\n"
 "    <tr>\n"
@@ -70143,24 +70133,24 @@ msgstr ""
 "        <td><br></td>\n"
 "    </tr>\n"
 "    <tr>\n"
-"        <th>Table Variables</th>\n"
+"        <th>Tabellenvariablen</th>\n"
 "        <th></th>\n"
 "        <th></th>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>${ROW}</samp> (in Tabellen)</td>\n"
 "        <td></td>\n"
-"        <td>&nbsp;<br><samp>1, 2, 3...</samp></td>\n"
+"        <td>&nbsp;<br><samp>1, 2, 3 ...</samp></td>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>${COL}</samp> (in Tabellen)</td>\n"
 "        <td></td>\n"
-"        <td>&nbsp;<br><samp>1, 2, 3...</samp></td>\n"
+"        <td>&nbsp;<br><samp>1, 2, 3 ...</samp></td>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>${ADDR}</samp> (in Tabellen)</td>\n"
 "        <td></td>\n"
-"        <td>&nbsp;<br><samp>A1, B2, C3...</samp></td>\n"
+"        <td>&nbsp;<br><samp>A1, B2, C3 ...</samp></td>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td><br></td>\n"
@@ -70173,7 +70163,7 @@ msgstr ""
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>@{Ausdruck}</samp></td>\n"
 "        <td></td>\n"
-"        <td>&nbsp;<br><samp><i>berechnetes Ergebnis</i></samp></td>\n"
+"        <td>&nbsp;<br><samp><i>Berechnetes Ergebnis</i></samp></td>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>@{2 + 3}</samp></td>\n"
@@ -70213,12 +70203,12 @@ msgstr ""
 "        <td>&nbsp;<br><samp>@{if(\"${LAYER}\" == \"F.Cu\", \"TOP\", "
 "\"BOTTOM\")}</samp></td>\n"
 "        <td></td>\n"
-"        <td>&nbsp;<br><samp>TOP</samp> (Vorderseite) oder <samp>BOTTOM</"
-"samp></td>\n"
+"        <td>&nbsp;<br><samp>TOP</samp> (Vorderseite) oder <samp>BOTTOM</samp>"
+"</td>\n"
 "    </tr>\n"
 "    <tr>\n"
-"        <td>&nbsp;<br><samp>@{if(${ROW} > 5, \"High\", \"Low\")}</samp></"
-"td>\n"
+"        <td>&nbsp;<br><samp>@{if(${ROW} > 5, \"High\", \"Low\")}</samp></td>"
+"\n"
 "        <td></td>\n"
 "        <td>&nbsp;<br><samp>Numerische Vergleiche sind ebenfalls möglich</"
 "samp></td>\n"
@@ -70271,8 +70261,8 @@ msgstr ""
 "</table>\n"
 "<p></p>\n"
 "<p></p>\n"
-"<i>Beachten Sie, dass Markups Vorrang vor der Auswertung von Variablen haben."
-"</i>\n"
+"<i>Beachten Sie, dass Markups Vorrang vor der Auswertung von Variablen "
+"haben.</i>\n"
 "<p></p>\n"
 "<p><b>Kreuzverweise zu Footprints:</b> Auf Felder und Pads anderer "
 "Footprints mit der Syntax <samp>${refdes:feldname}</samp> oder <samp>$"
