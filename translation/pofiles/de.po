@@ -36,8 +36,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:00-0700\n"
 "PO-Revision-Date: 2026-11-02 15:51+0000\n"
-"Last-Translator: Frank Sonnenberg "
-"<audiofrank@users.noreply.hosted.weblate.org>\n"
+"Last-Translator: \"Pferd O.\" <pferdob@users.noreply.hosted.weblate.org>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/kicad/v10/de/>\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
@@ -50934,14 +50933,12 @@ msgstr ""
 "Importierter Footprintcache konnte nicht nach \"%s\" veröffentlicht werden."
 
 #: pcbnew/footprint_import_reconciler.cpp:369
-#, fuzzy
 msgid "Cannot register imported footprint cache: no project library table."
 msgstr ""
-"Kann den importierten Footprint-Cache nicht erfassen: keine Projekt-"
+"Kann importierten Footprint-Cache nicht registrieren: keine Projekt-"
 "Bibliothekstabelle."
 
 #: pcbnew/footprint_import_reconciler.cpp:393
-#, fuzzy
 msgid "Error saving project footprint library table."
 msgstr "Fehler beim Speichern der Footprint-Bibliothekstabelle des Projekts."
 
@@ -52111,12 +52108,12 @@ msgid "Changed group library link from '%s' to '%s'."
 msgstr "Gruppenbibliothek-Verknüpfung von \"%s\" in \"%s\" geändert."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:1977
-#, fuzzy, c-format
+#, c-format
 msgid "Add group '%s' to group '%s'."
 msgstr "\"%s\" zur Gruppe \"%s\" hinzufügen."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:1982
-#, fuzzy, c-format
+#, c-format
 msgid "Added group '%s' to group '%s'."
 msgstr "\"%s\" zur Gruppe \"%s\" hinzugefügt."
 
@@ -53168,7 +53165,7 @@ msgid "Loading nets..."
 msgstr "Lade Netze ..."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:2957
-#, fuzzy, c-format
+#, c-format
 msgid "Altium net %zu has no name; imported as '%s'."
 msgstr "Altium-Netz %zu hat keinen Namen; als \"%s\" importiert."
 
@@ -53178,7 +53175,7 @@ msgid "Loading polygons..."
 msgstr "Lade Polygone ..."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:2989
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "Polygon on layer '%s' has %d vertices outside the coordinate range; they "
 "were dropped."
@@ -53196,7 +53193,7 @@ msgid "Loading rules..."
 msgstr "Lade Regeln ..."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:3246
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "Altium rule '%s' applies to netclass '%s', which this board does not define. "
 "Its constraint is not imported."
@@ -53442,7 +53439,6 @@ msgid "Loading rectangles..."
 msgstr "Lade Rechtecke ..."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:6542
-#, fuzzy
 msgid "Ignored a keep-out area with no restrictions."
 msgstr "Eine Sperrfläche ohne Einschränkungen ignoriert."
 
@@ -54586,13 +54582,13 @@ msgid "Undefined Layers Warning"
 msgstr "Warnung zu undefinierten Lagen"
 
 #: pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr_parser.cpp:1503
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "One or more items were found on undefined layers (%s). Open the board in the "
 "PCB Editor to resolve."
 msgstr ""
-"Ein oder mehrere Elemente wurden auf undefinierten Lagen gefunden (%s). Zur "
-"Problembehebung die Platine im PCB-Editor öffnen."
+"Eines oder mehrere Elemente wurden auf undefinierten Lagen gefunden (%s). "
+"Zur Problembehebung die Platine im PCB-Editor öffnen."
 
 #: pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr_parser.cpp:1594
 #, c-format
@@ -56198,12 +56194,12 @@ msgid "Error loading drawing sheet '%s': %s"
 msgstr "Fehler beim Laden des Zeichnungsblatts \"%s\": %s"
 
 #: pcbnew/python/scripting/pcbnew_scripting_helpers.cpp:338
-#, fuzzy, c-format
+#, c-format
 msgid "Cannot save board '%s': %s"
 msgstr "Kann Platine \"%s\" nicht speichern: %s"
 
 #: pcbnew/python/scripting/pcbnew_scripting_helpers.cpp:344
-#, fuzzy, c-format
+#, c-format
 msgid "Unexpected error saving board '%s': %s"
 msgstr "Unerwarteter Fehler beim Speichern der Platine \"%s\": %s"
 
@@ -56709,7 +56705,7 @@ msgid "A wire_via refers to missing padstack '%s'."
 msgstr "Ein wire_via verweist auf den fehlenden Padstack \"%s\"."
 
 #: pcbnew/specctra_import_export/specctra_import.cpp:593
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "%d session item(s) were skipped due to unresolved reference, layer, or "
 "padstack."
@@ -57656,7 +57652,6 @@ msgstr ""
 "auf die andere Seite der Platine zu verschieben."
 
 #: pcbnew/tools/edit_tool.cpp:2550
-#, fuzzy
 msgid ""
 "Groups containing footprints or other items that cannot be mirrored were "
 "skipped."
