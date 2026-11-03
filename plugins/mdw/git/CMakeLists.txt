@@ -35,6 +35,7 @@ add_executable( kicad-mdw-git
     git_shared_libraries.cpp
     kicad_mdw_git.cpp
     mdw_git_checkouts.cpp
+    mdw_git_copy_writes.cpp
     mdw_git_push_outcomes.cpp
     mdw_git_releases.cpp
     mdw_git_remote.cpp

@@ -236,6 +236,17 @@ std::optional<std::string> MDW_ReadFile( const fs::path& aPath )
 }
 
 
+bool MDW_FileHolds( const fs::path& aPath, const std::optional<std::string>& aBytes )
+{
+    std::error_code ec;
+
+    if( !aBytes )
+        return fs::symlink_status( aPath, ec ).type() == fs::file_type::not_found;
+
+    return MDW_ReadFile( aPath ) == aBytes;
+}
+
+
 std::error_code MDW_ReplaceFile( const fs::path& aPath, const std::string& aData, unsigned aPosixMode )
 {
     return replaceFile( aPath, aData, nullptr, aPosixMode );

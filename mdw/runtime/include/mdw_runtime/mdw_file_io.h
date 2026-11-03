@@ -38,6 +38,9 @@
 /// The whole of aPath, or nothing when it cannot be read
 std::optional<std::string> MDW_ReadFile( const std::filesystem::path& aPath );
 
+/// True when aPath holds exactly aBytes, or is absent when aBytes is nullopt
+bool MDW_FileHolds( const std::filesystem::path& aPath, const std::optional<std::string>& aBytes );
+
 /**
  * Replace aPath with aData through a new sibling renamed over it, so a reader never sees half a file. A file being
  * replaced keeps its permissions and a new one is created with aPosixMode.

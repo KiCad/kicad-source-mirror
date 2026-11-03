@@ -19,6 +19,7 @@
 
 #include "git_shared_libraries.h"
 #include "mdw_git_checkouts.h"
+#include "mdw_git_copy_writes.h"
 #include "mdw_git_remote.h"
 #include "mdw_git_repo.h"
 
@@ -42,15 +43,8 @@
 #include <git2.h>
 #include <wx/datetime.h>
 
-#ifdef _WIN32
-#include <direct.h>
-#else
-#include <unistd.h>
-#endif
-
 #include <algorithm>
 #include <cctype>
-#include <cerrno>
 #include <ctime>
 #include <functional>
 #include <initializer_list>
@@ -1138,10 +1132,14 @@ bool holdsChanges( const std::string& aBase, const std::string& aOurs, const std
 }
 
 
-/// The library file at aPath below aRoot, as aRepo would store it
-std::optional<std::string> diskFile( git_repository* aRepo, const fs::path& aRoot, const std::string& aPath )
+/// The library file at aPath below aRoot, as aRepo would store it. aBytes, when given, receives its bytes as read
+std::optional<std::string> diskFile( git_repository* aRepo, const fs::path& aRoot, const std::string& aPath,
+                                     MDW_GIT_FILE_BYTES* aBytes = nullptr )
 {
     std::optional<std::string> text = MDW_ReadFile( aRoot / MdwFsPath( aPath ) );
+
+    if( text && aBytes )
+        ( *aBytes )[aPath] = text;
 
     return text ? GetGitBackend()->FilterText( aRepo, aPath, *text, true ) : std::nullopt;
 }
@@ -1149,7 +1147,7 @@ std::optional<std::string> diskFile( git_repository* aRepo, const fs::path& aRoo
 
 /// False when the file at aPath below aRoot exists but cannot be read; aText is left empty when it is absent
 bool presentFile( git_repository* aRepo, const fs::path& aRoot, const std::string& aPath,
-                  std::optional<std::string>& aText )
+                  std::optional<std::string>& aText, MDW_GIT_FILE_BYTES* aBytes = nullptr )
 {
     std::error_code ec;
 
@@ -1159,7 +1157,7 @@ bool presentFile( git_repository* aRepo, const fs::path& aRoot, const std::strin
     if( fs::symlink_status( aRoot / MdwFsPath( aPath ), ec ).type() == fs::file_type::not_found )
         return true;
 
-    aText = diskFile( aRepo, aRoot, aPath );
+    aText = diskFile( aRepo, aRoot, aPath, aBytes );
     return aText.has_value();
 }
 
@@ -1180,7 +1178,7 @@ std::optional<std::string> attributeRules( std::optional<std::string> aText )
 /// What the copy at aRoot holds as libraries, with each file's text as aRepo would store it. With aNamesOnly only
 /// the library list, which reads no file, and with aFolder only what lies below that folder of the copy
 CONTENT contentOnDisk( git_repository* aRepo, const fs::path& aRoot, bool aNamesOnly = false,
-                       const std::string& aFolder = std::string() )
+                       const std::string& aFolder = std::string(), MDW_GIT_FILE_BYTES* aBytes = nullptr )
 {
     CONTENT         content;
     std::error_code ec;
@@ -1224,7 +1222,7 @@ CONTENT contentOnDisk( git_repository* aRepo, const fs::path& aRoot, bool aNames
         }
 
         // A checkout may have changed line endings, which would otherwise read as a local edit to every member
-        std::optional<std::string> text = diskFile( aRepo, aRoot, generic );
+        std::optional<std::string> text = diskFile( aRepo, aRoot, generic, aBytes );
 
         if( !text )
         {
@@ -1598,31 +1596,6 @@ bool emptyOrAbsent( const fs::path& aRoot )
         return true;
 
     return fs::is_directory( aRoot, ec ) && fs::directory_iterator( aRoot, ec ) == fs::directory_iterator();
-}
-
-
-/// Remove aPath only when it is an empty folder; true when nothing is left there
-bool removeEmptyFolder( const fs::path& aPath )
-{
-#ifdef _WIN32
-    return _wrmdir( aPath.c_str() ) == 0 || errno == ENOENT;
-#else
-    return ::rmdir( aPath.c_str() ) == 0 || errno == ENOENT;
-#endif
-}
-
-
-/// Empty on success, else why aPath could not be written
-std::string writeFile( const fs::path& aPath, const std::string& aText )
-{
-    std::error_code ec;
-    fs::create_directories( aPath.parent_path(), ec );
-
-    if( ec )
-        return ec.message();
-
-    ec = MDW_ReplaceFile( aPath, aText );
-    return ec ? ec.message() : std::string();
 }
 
 
@@ -3438,9 +3411,10 @@ void MDW_GIT_SHARED_LIBRARIES::Register()
                 if( !baseId )
                     return gitFailure( "the copy shares no history with the library repository" );
 
-                const CONTENT base = contentAt( copy.Handle(), *baseId );
-                const CONTENT theirs = contentAt( copy.Handle(), theirsId );
-                CONTENT       ours = contentOnDisk( copy.Handle(), copy.root );
+                const CONTENT      base = contentAt( copy.Handle(), *baseId );
+                const CONTENT      theirs = contentAt( copy.Handle(), theirsId );
+                MDW_GIT_FILE_BYTES oursBytes;
+                CONTENT            ours = contentOnDisk( copy.Handle(), copy.root, false, std::string(), &oursBytes );
 
                 ours.Drop( base.links );
 
@@ -3859,7 +3833,7 @@ void MDW_GIT_SHARED_LIBRARIES::Register()
                         std::optional<std::string>       diskText;
 
                         // A file that cannot be read cannot be shown unchanged, so it is never replaced
-                        if( !presentFile( copy.Handle(), copy.root, file, diskText ) )
+                        if( !presentFile( copy.Handle(), copy.root, file, diskText, &oursBytes ) )
                             return MdwFail( ws::WE_INTERNAL, "Cannot read " + file );
 
                         // Something else's file edited here stays as this copy has it
@@ -3983,22 +3957,6 @@ void MDW_GIT_SHARED_LIBRARIES::Register()
                     writes[file] = std::move( text );
                 }
 
-                // Each file's bytes before the update, so a failure part way can put every earlier write back
-                std::map<std::string, std::optional<std::string>> originals;
-
-                for( const auto& [file, text] : writes )
-                {
-                    const fs::path  path = copy.root / MdwFsPath( file );
-                    std::error_code ec;
-
-                    if( fs::symlink_status( path, ec ).type() == fs::file_type::not_found )
-                        originals[file] = std::nullopt;
-                    else if( std::optional<std::string> bytes = MDW_ReadFile( path ) )
-                        originals[file] = std::move( bytes );
-                    else
-                        return MdwFail( ws::WE_INTERNAL, "Cannot read " + file );
-                }
-
                 // Local commits leave the branch with the fast-forward, so a ref keeps them reachable
                 std::string backup;
 
@@ -4010,47 +3968,15 @@ void MDW_GIT_SHARED_LIBRARIES::Register()
                         return gitFailure( "cannot keep the copy's own commits" );
                 }
 
-                std::vector<std::string> written;
-                std::set<fs::path>       madeFolders;
+                MDW_GIT_COPY_WRITES copyWrites( copy.root, std::move( writes ), std::move( oursBytes ) );
 
                 auto putBack = [&]( ws::WorkspaceError aError, bool aIndexTouched ) -> ws::WorkspaceError
                 {
-                    std::string lost;
-
-                    auto note = [&lost]( const std::string& aWhat )
-                    {
-                        lost += ( lost.empty() ? "" : ", " ) + aWhat;
-                    };
-
-                    for( auto it = written.rbegin(); it != written.rend(); ++it )
-                    {
-                        const fs::path                    path = copy.root / MdwFsPath( *it );
-                        const std::optional<std::string>& original = originals.at( *it );
-                        const std::optional<std::string>& installed = writes.at( *it );
-                        std::error_code                   ec;
-
-                        const bool untouched =
-                                installed ? MDW_ReadFile( path ) == installed
-                                          : fs::symlink_status( path, ec ).type() == fs::file_type::not_found;
-
-                        // A file saved since this update wrote it is someone's newer work, so it stays
-                        if( !untouched || MdwLinkFreePath( copy.root, *it, true ).empty() )
-                        {
-                            note( *it );
-                            continue;
-                        }
-
-                        if( original ? !writeFile( path, *original ).empty() : !fs::remove( path, ec ) && ec )
-                            note( *it );
-                    }
-
-                    // Deepest first, as a set orders a folder before those inside it
-                    for( auto it = madeFolders.rbegin(); it != madeFolders.rend(); ++it )
-                        removeEmptyFolder( *it );
+                    std::string lost = copyWrites.Undo();
 
                     // The index matched HEAD before the update, so HEAD's tree is what it held
                     if( aIndexTouched && GetGitBackend()->ResetIndex( copy.Handle(), *head ) != 0 )
-                        note( "the index" );
+                        lost += lost.empty() ? "the index" : ", the index";
 
                     if( !backup.empty() )
                         GetGitBackend()->DeleteReference( copy.Handle(), backup, std::nullopt );
@@ -4061,39 +3987,8 @@ void MDW_GIT_SHARED_LIBRARIES::Register()
                     return aError;
                 };
 
-                for( const auto& [file, text] : writes )
-                {
-                    const fs::path  path = copy.root / MdwFsPath( file );
-                    std::error_code ec;
-
-                    // Checked again just before the write, since a link made after planning would still be followed
-                    if( MdwLinkFreePath( copy.root, file, true ).empty() )
-                    {
-                        return putBack( MdwFail( ws::WE_VERSION_CONFLICT, file + " lies behind a link in the copy" ),
-                                        false );
-                    }
-
-                    for( fs::path folder = path.parent_path();
-                         folder != copy.root && folder.has_relative_path() && !fs::exists( folder, ec );
-                         folder = folder.parent_path() )
-                    {
-                        madeFolders.insert( folder );
-                    }
-
-                    if( text )
-                    {
-                        if( std::string failure = writeFile( path, *text ); !failure.empty() )
-                            return putBack( MdwFail( ws::WE_INTERNAL, "Cannot write " + file + ": " + failure ),
-                                            false );
-                    }
-                    else if( !fs::remove( path, ec ) && ec )
-                    {
-                        return putBack( MdwFail( ws::WE_INTERNAL, "Cannot remove " + file + ": " + ec.message() ),
-                                        false );
-                    }
-
-                    written.push_back( file );
-                }
+                if( ws::WorkspaceError wrote = copyWrites.Apply(); wrote.code() != ws::WE_OK )
+                    return putBack( wrote, false );
 
                 const std::string branchRef = "refs/heads/" + copy.branch;
 
