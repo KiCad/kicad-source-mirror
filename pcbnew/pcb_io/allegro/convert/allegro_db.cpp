@@ -646,6 +646,8 @@ FIELD::FIELD( const BLK_0x03_FIELD& aBlk ):
         break;
     }
     case 0x66:
+    case 0x67:
+    case 0x6A:
     {
         m_FieldValue = std::get<uint32_t>( aBlk.m_Substruct );
         break;

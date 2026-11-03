@@ -1386,6 +1386,44 @@ wxString BOARD_BUILDER::resolveConstraintSetNameFromField( uint32_t aFieldKey ) 
 }
 
 
+// 0x2C tables have no FIELD_LIST wrapper, so read their raw 0x03 chain
+static std::optional<std::variant<wxString, uint32_t>> firstRawField( const BRD_DB& aDb, uint32_t aFieldsPtr,
+                                                                      uint32_t aEndKey, uint16_t aFieldCode )
+{
+    LL_WALKER fieldWalker{ aFieldsPtr, aEndKey, aDb };
+
+    for( const BLOCK_BASE* block : fieldWalker )
+    {
+        if( block->GetBlockType() != 0x03 )
+            continue;
+
+        const auto& field = static_cast<const BLOCK<BLK_0x03_FIELD>&>( *block ).GetData();
+
+        if( field.m_Hdr1 != aFieldCode )
+            continue;
+
+        switch( field.m_SubType )
+        {
+        case 0x68:
+            if( const std::string* str = std::get_if<std::string>( &field.m_Substruct ) )
+                return wxString( *str );
+
+            break;
+
+        case 0x66:
+        case 0x67:
+        case 0x6A:
+            if( const uint32_t* val = std::get_if<uint32_t>( &field.m_Substruct ) )
+                return *val;
+
+            break;
+        }
+    }
+
+    return std::nullopt;
+}
+
+
 void BOARD_BUILDER::applyConstraintSets()
 {
     wxLogTrace( traceAllegroBuilder, "Importing physical constraint sets from 0x1D blocks" );
@@ -1430,6 +1468,32 @@ void BOARD_BUILDER::applyConstraintSets()
         {
             // Some boards store the name in a 0x03 FIELD block as a schematic cross-reference
             setName = resolveConstraintSetNameFromField( csBlock.m_FieldPtr );
+        }
+
+        // Pre-V172 boards store the name as an index into the 0x36 name table
+        if( setName.IsEmpty() && !isV172Plus && ( csBlock.m_NameStrKey >> 24 ) == 0x03 )
+        {
+            const uint32_t index = csBlock.m_NameStrKey & 0x00FFFFFF;
+
+            LL_WALKER nameTables( m_brdDb.m_Header->m_LL_0x36.m_Head, m_brdDb.m_Header->m_LL_0x36.m_Tail, m_brdDb );
+
+            for( const BLOCK_BASE* tableBlock : nameTables )
+            {
+                if( tableBlock->GetBlockType() != 0x36 )
+                    continue;
+
+                const auto& table = static_cast<const BLOCK<BLK_0x36_DEF_TABLE>&>( *tableBlock ).GetData();
+
+                if( table.m_Code != 0x03 || index >= table.m_Items.size() )
+                    continue;
+
+                const auto& item = std::get<BLK_0x36_DEF_TABLE::X03>( table.m_Items[index] );
+
+                if( item.m_Str16x.has_value() )
+                    setName = wxString( item.m_Str16x.value() );
+
+                break;
+            }
         }
 
         if( setName.IsEmpty() )
@@ -1535,23 +1599,39 @@ void BOARD_BUILDER::applyConstraintSets()
 
         // Field 0x1a0 references the constraint set. It can be an integer (string table key
         // that matches 0x1D.m_NameStrKey) or a direct string (the constraint set name).
-        auto csField = net.m_Fields.GetOptField( FIELD_KEYS::PHYS_CONSTRAINT_SET );
-
-        wxString assignedSetName;
-
-        if( csField.has_value() )
+        auto resolveSetName = [&]( const std::optional<std::variant<wxString, uint32_t>>& aField ) -> wxString
         {
-            if( auto* intVal = std::get_if<uint32_t>( &csField.value() ) )
+            if( !aField.has_value() )
+                return wxEmptyString;
+
+            if( auto* intVal = std::get_if<uint32_t>( &aField.value() ) )
             {
                 auto it = keyToSetName.find( *intVal );
-
-                if( it != keyToSetName.end() )
-                    assignedSetName = it->second;
+                return it != keyToSetName.end() ? it->second : wxString();
             }
-            else if( auto* strVal = std::get_if<wxString>( &csField.value() ) )
+
+            if( auto* strVal = std::get_if<wxString>( &aField.value() ) )
+                return constraintSets.count( *strVal ) ? *strVal : wxString();
+
+            return wxEmptyString;
+        };
+
+        wxString assignedSetName = resolveSetName( net.m_Fields.GetOptField( FIELD_KEYS::PHYS_CONSTRAINT_SET ) );
+
+        // Differential pairs carry the set on their match group table instead of on the net
+        if( assignedSetName.IsEmpty() )
+        {
+            const BLOCK_BASE* netBlock = m_brdDb.GetObjectByKey( net.GetKey() );
+
+            if( netBlock && netBlock->GetBlockType() == BLOCK_TYPE::x1B_NET )
             {
-                if( constraintSets.count( *strVal ) )
-                    assignedSetName = *strVal;
+                const auto& netBlk = static_cast<const BLOCK<BLK_0x1B_NET>&>( *netBlock ).GetData();
+
+                if( const BLK_0x2C_TABLE* table = resolveMatchGroupTable( netBlk ) )
+                {
+                    assignedSetName = resolveSetName( firstRawField( m_brdDb, table->m_Ptr2, table->m_Key,
+                                                                     FIELD_KEYS::PHYS_CONSTRAINT_SET ) );
+                }
             }
         }
 
@@ -1648,15 +1728,15 @@ void BOARD_BUILDER::applyNetConstraints()
 }
 
 
-wxString BOARD_BUILDER::resolveMatchGroupName( const BLK_0x1B_NET& aNet ) const
+const BLK_0x2C_TABLE* BOARD_BUILDER::resolveMatchGroupTable( const BLK_0x1B_NET& aNet ) const
 {
     if( aNet.m_MatchGroupPtr == 0 )
-        return wxEmptyString;
+        return nullptr;
 
     const BLOCK_BASE* block = m_brdDb.GetObjectByKey( aNet.m_MatchGroupPtr );
 
     if( !block )
-        return wxEmptyString;
+        return nullptr;
 
     uint32_t tableKey = 0;
 
@@ -1685,20 +1765,26 @@ wxString BOARD_BUILDER::resolveMatchGroupName( const BLK_0x1B_NET& aNet ) const
     }
     else
     {
-        return wxEmptyString;
+        return nullptr;
     }
 
     if( tableKey == 0 )
-        return wxEmptyString;
+        return nullptr;
 
     // Verify the target is actually a 0x2C TABLE before calling expectBlockByKey to
     // avoid noisy warnings on boards with unexpected pointer chain configurations.
     const BLOCK_BASE* tableBlock = m_brdDb.GetObjectByKey( tableKey );
 
     if( !tableBlock || tableBlock->GetBlockType() != 0x2C )
-        return wxEmptyString;
+        return nullptr;
 
-    const BLK_0x2C_TABLE* tbl = expectBlockByKey<BLK_0x2C_TABLE>( tableKey, 0x2C );
+    return expectBlockByKey<BLK_0x2C_TABLE>( tableKey, 0x2C );
+}
+
+
+wxString BOARD_BUILDER::resolveMatchGroupName( const BLK_0x1B_NET& aNet ) const
+{
+    const BLK_0x2C_TABLE* tbl = resolveMatchGroupTable( aNet );
 
     if( !tbl || tbl->m_StringPtr == 0 )
         return wxEmptyString;
@@ -1706,7 +1792,7 @@ wxString BOARD_BUILDER::resolveMatchGroupName( const BLK_0x1B_NET& aNet ) const
     const wxString& name = m_brdDb.GetString( tbl->m_StringPtr );
 
     wxLogTrace( traceAllegroBuilder, "Resolving match group name for NET '%s': found table at key %#010x, subtype %#x, name '%s'",
-                m_brdDb.GetString( aNet.m_NetName ), tableKey, tbl->m_SubType, name );
+                m_brdDb.GetString( aNet.m_NetName ), tbl->m_Key, tbl->m_SubType, name );
 
     return name;
 }
