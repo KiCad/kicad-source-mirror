@@ -119,7 +119,7 @@ msgstr ""
 "Project-Id-Version: KiCad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-11-02 13:51+0000\n"
+"PO-Revision-Date: 2026-11-04 10:51+0000\n"
 "Last-Translator: Marco Ciampa <ciampix@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Italian <https://hosted.weblate.org/projects/kicad/master-"
 "source/it/>\n"
@@ -128,7 +128,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.11.dev0\n"
+"X-Generator: Weblate 2026.11.1.dev0\n"
 "X-Poedit-Basepath: /home/marco/git/github/kicad/kicad-source-mirror\n"
 "X-Poedit-KeywordsList: _;_HKI\n"
 "X-Poedit-SearchPath-0: kicad\n"
@@ -6298,39 +6298,37 @@ msgid ""
 msgstr ""
 
 #: common/dialogs/git/git_status_entries.cpp:807
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "The following editors have unsaved changes:%s\n"
 "\n"
 "Save them and review the updated file list before committing?"
 msgstr ""
-"Le seguenti regole presentano modifiche non salvate:\n"
+"I seguenti editor presentano modifiche non salvate:%s\n"
 "\n"
+"Salvarle e controllare l'elenco dei file aggiornati prima di eseguire il "
+"commit?"
 
 #: common/dialogs/git/git_status_entries.cpp:813
-#, fuzzy
 msgid "Unsaved Changes"
-msgstr "Annulla cambiamenti"
+msgstr "Cambiamenti non salvati"
 
 #: common/dialogs/git/git_status_entries.cpp:816
-#, fuzzy
 msgid "&Save and Continue"
-msgstr "Salva una copia..."
+msgstr "&Salva e continua"
 
 #: common/dialogs/git/git_status_entries.cpp:818
-#, fuzzy
 msgid "&Save and Review"
-msgstr "Salva una copia..."
+msgstr "&Salva e revisiona"
 
 #: common/dialogs/git/git_status_entries.cpp:818
-#, fuzzy
 msgid "Commit &Anyway"
-msgstr "(%s da fare commit comunque.)"
+msgstr "F&ai commit comunque"
 
 #: common/dialogs/git/git_status_entries.cpp:839
-#, fuzzy, c-format
+#, c-format
 msgid "Could not save %s."
-msgstr "Impossibile leggere il file: %s"
+msgstr "Impossibile salvare %s."
 
 #: common/dialogs/git/git_status_entries.cpp:980
 #, c-format
@@ -6340,9 +6338,9 @@ msgid ""
 msgstr ""
 
 #: common/dialogs/git/git_status_entries.cpp:1016
-#, fuzzy, c-format
+#, c-format
 msgid "BASE (parent of %s)"
-msgstr "Imposta opacità a %s"
+msgstr "BASE (genitore di %s)"
 
 #: common/dialogs/git/git_status_entries.cpp:1018
 #: common/dialogs/git/panel_git_history.cpp:699
@@ -6351,33 +6349,29 @@ msgid "WORKING (%s)"
 msgstr ""
 
 #: common/dialogs/git/git_status_entries.cpp:1027
-#, fuzzy
 msgid "Could not open the diff."
-msgstr "Impossibile aprire il file di libreria."
+msgstr "Impossibile aprire il diff."
 
 #: common/dialogs/git/git_status_entries.cpp:1062
-#, fuzzy, c-format
+#, c-format
 msgid "Could not read the committed version of '%s'."
-msgstr "Impossibile creare la cartella '%s'."
+msgstr "Impossibile leggere la versione commit-tata di '%s'."
 
 #: common/dialogs/git/git_status_entries.cpp:1122
-#, fuzzy
 msgid "This commit has no file changes to show."
-msgstr "Questo progetto non ha nulla da recuperare."
+msgstr "Questo commit non ha cambiamenti di file da mostrare."
 
 #: common/dialogs/git/git_status_entries.cpp:1135
 msgid "This commit changed more than one file. Select one to compare:"
 msgstr ""
 
 #: common/dialogs/git/git_status_entries.cpp:1137
-#, fuzzy
 msgid "Select File to Compare"
-msgstr "Seleziona file da incorporare"
+msgstr "Seleziona file da confrontare"
 
 #: common/dialogs/git/git_status_entries.cpp:1200
-#, fuzzy
 msgid "Could not read this commit's file contents."
-msgstr "Impossibile leggere il file: %s"
+msgstr "Impossibile leggere i contenuti dei file di questo commit."
 
 #: common/dialogs/git/git_status_entries.cpp:1218
 #, c-format
@@ -6385,39 +6379,38 @@ msgid "This commit did not change '%s'."
 msgstr ""
 
 #: common/dialogs/git/git_transfer.cpp:237
-#, fuzzy, c-format
+#, c-format
 msgid "Could not read the Git repository: %s"
-msgstr "Impossibile creare la cartella '%s'"
+msgstr "Impossibile leggere il repository git: %s"
 
 #: common/dialogs/git/git_transfer.cpp:241
-#, fuzzy
 msgid "Could not read the Git repository."
-msgstr "Impossibile ottenere la head del repository."
+msgstr "Impossibile leggere il repository git."
 
 #: common/dialogs/git/git_ui_utils.cpp:107
 msgid "just now"
 msgstr ""
 
 #: common/dialogs/git/git_ui_utils.cpp:110 kicad/local_history_pane.cpp:115
-#, fuzzy, c-format
+#, c-format
 msgid "%d minute ago"
 msgid_plural "%d minutes ago"
-msgstr[0] "%d minuti fa"
+msgstr[0] "%d minuto fa"
 msgstr[1] "%d minuti fa"
 
 #: common/dialogs/git/git_ui_utils.cpp:113 kicad/local_history_pane.cpp:120
-#, fuzzy, c-format
+#, c-format
 msgid "%d hour ago"
 msgid_plural "%d hours ago"
-msgstr[0] "%d ore fa"
+msgstr[0] "%d ora fa"
 msgstr[1] "%d ore fa"
 
 #: common/dialogs/git/git_ui_utils.cpp:116
-#, fuzzy, c-format
+#, c-format
 msgid "%d day ago"
 msgid_plural "%d days ago"
-msgstr[0] "%d ore fa"
-msgstr[1] "%d ore fa"
+msgstr[0] "%d giorno fa"
+msgstr[1] "%d giorni fa"
 
 #: common/dialogs/git/git_ui_utils.cpp:175
 msgid "Enter your name. It is recorded as the author of your commits."
@@ -6429,9 +6422,8 @@ msgid ""
 msgstr ""
 
 #: common/dialogs/git/panel_git_branches.cpp:44
-#, fuzzy
 msgid "Search branches"
-msgstr "Percorsi di ricerca:"
+msgstr "Cerca branch"
 
 #: common/dialogs/git/panel_git_branches.cpp:49
 #: common/dialogs/git/panel_git_history.cpp:302
@@ -6452,9 +6444,8 @@ msgid ""
 msgstr ""
 
 #: common/dialogs/git/panel_git_branches.cpp:170
-#, fuzzy
 msgid "current"
-msgstr "Corrente"
+msgstr "corrente"
 
 #: common/dialogs/git/panel_git_branches.cpp:172
 #: common/dialogs/git/panel_git_branches.cpp:332
@@ -6462,50 +6453,49 @@ msgid "remote"
 msgstr ""
 
 #: common/dialogs/git/panel_git_branches.cpp:184
-#, fuzzy, c-format
+#, c-format
 msgid "%d branch"
 msgid_plural "%d branches"
-msgstr[0] "Branch"
-msgstr[1] "Branch"
+msgstr[0] "%d branch"
+msgstr[1] "%d branch"
 
 #: common/dialogs/git/panel_git_branches.cpp:240
 #: common/dialogs/git/panel_git_stashes.cpp:231
-#, fuzzy, c-format
+#, c-format
 msgid "Branch: %s"
-msgstr "Branch"
+msgstr "Branch: %s"
 
 #: common/dialogs/git/panel_git_branches.cpp:242
-#, fuzzy, c-format
+#, c-format
 msgid "Commit: %s, %s"
-msgstr "Messaggio commit:"
+msgstr "Commit: %s, %s"
 
 #: common/dialogs/git/panel_git_branches.cpp:243
 #: common/dialogs/git/panel_git_tags.cpp:173
-#, fuzzy, c-format
+#, c-format
 msgid "Author: %s <%s>"
-msgstr "Autore:"
+msgstr "Autore: %s <%s>"
 
 #: common/dialogs/git/panel_git_branches.cpp:249
-#, fuzzy
 msgid "Not tracking another branch."
-msgstr "Impossibile trovare la diramazione remota corrispondente."
+msgstr "Non sta monitorando un altro branch."
 
 #: common/dialogs/git/panel_git_branches.cpp:251
-#, fuzzy, c-format
+#, c-format
 msgid "Could not compare with %s."
-msgstr "Impossibile leggere il file: %s"
+msgstr "Impossibile confrontare con %s."
 
 #: common/dialogs/git/panel_git_branches.cpp:257
-#, fuzzy, c-format
+#, c-format
 msgid "Up to date with %s."
-msgstr "Larghezza raccordo risolta: %s."
+msgstr "Aggiornato a %s."
 
 #: common/dialogs/git/panel_git_branches.cpp:259
-#, fuzzy, c-format
+#, c-format
 msgid "%zu commit ahead of %s."
 msgid_plural "%zu commits ahead of %s."
-msgstr[0] "Impossibile leggere il file: %s"
-msgstr[1] "Impossibile leggere il file: %s"
+msgstr[0] "%zu commit avanti a %s."
+msgstr[1] "%zu commit avanti a %s."
 
 #: common/dialogs/git/panel_git_branches.cpp:262
 #, c-format
@@ -6522,9 +6512,8 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: common/dialogs/git/panel_git_branches.cpp:294
-#, fuzzy
 msgid "New branch name:"
-msgstr "Nuovo nome:"
+msgstr "Nuovo nome branch:"
 
 #: common/dialogs/git/panel_git_branches.cpp:294
 #, c-format
@@ -6532,23 +6521,20 @@ msgid "New branch from '%s', name:"
 msgstr ""
 
 #: common/dialogs/git/panel_git_branches.cpp:303
-#, fuzzy
 msgid "New Branch"
-msgstr "Branch"
+msgstr "Nuovo branch"
 
 #: common/dialogs/git/panel_git_branches.cpp:334
 msgid "This branch lives on the remote, so it cannot be deleted from here."
 msgstr ""
 
 #: common/dialogs/git/panel_git_branches.cpp:362
-#, fuzzy
 msgid "You cannot delete the branch you are on."
-msgstr "Impossibile eliminare la variante predefinita."
+msgstr "Impossibile eliminare il branch su cui si sta."
 
 #: common/dialogs/git/panel_git_branches.cpp:368
-#, fuzzy
 msgid "Could not compare this branch with the current version."
-msgstr "Impossibile eseguire il confronto rispetto all'istantanea selezionata."
+msgstr "Impossibile confrontare questo branch con la versione corrente."
 
 #: common/dialogs/git/panel_git_branches.cpp:376
 #, c-format
@@ -6567,25 +6553,23 @@ msgid ""
 msgstr ""
 
 #: common/dialogs/git/panel_git_branches.cpp:388
-#, fuzzy, c-format
+#, c-format
 msgid "Delete branch '%s'?"
-msgstr "Cancellare la catena di net '%s'?"
+msgstr "Eliminare il branch '%s'?"
 
 #: common/dialogs/git/panel_git_branches.cpp:391
 #: common/dialogs/git/panel_git_branches_base.cpp:84
-#, fuzzy
 msgid "Delete Branch"
-msgstr "Elimina variante"
+msgstr "Elimina branch"
 
 #: common/dialogs/git/panel_git_branches.cpp:393
-#, fuzzy
 msgid "&Delete"
-msgstr "Cancella"
+msgstr "&Elimina"
 
 #: common/dialogs/git/panel_git_branches.cpp:403
-#, fuzzy, c-format
+#, c-format
 msgid "Could not delete branch '%s'."
-msgstr "Impossibile leggere il file: %s"
+msgstr "Impossibile eliminare il branch '%s'."
 
 #: common/dialogs/git/panel_git_branches.cpp:453
 msgid ""
@@ -6603,59 +6587,48 @@ msgstr ""
 
 #: common/dialogs/git/panel_git_branches.cpp:469
 #: common/dialogs/git/panel_git_branches_base.cpp:100
-#, fuzzy
 msgid "Force Push"
-msgstr "Forza"
+msgstr "Forza push"
 
 #: common/dialogs/git/panel_git_branches.cpp:470
-#, fuzzy
 msgid "Force &Push"
-msgstr "Forza"
+msgstr "Forza &push"
 
 #: common/dialogs/git/panel_git_branches.cpp:578
-#, fuzzy
 msgid "Could not start the force push."
-msgstr "Impossibile scrivere i file di tracciatura nella cartella '%s'."
+msgstr "Impossibile iniziare la forzatura del push."
 
 #: common/dialogs/git/panel_git_branches_base.cpp:81
-#, fuzzy
 msgid "New Branch..."
-msgstr "Nuova libreria..."
+msgstr "Nuovo branch..."
 
 #: common/dialogs/git/panel_git_history.cpp:261
-#, fuzzy
 msgid "added"
-msgstr "Aggiunto"
+msgstr "aggiunto"
 
 #: common/dialogs/git/panel_git_history.cpp:262
-#, fuzzy
 msgid "removed"
-msgstr "Rimosso"
+msgstr "rimosso"
 
 #: common/dialogs/git/panel_git_history.cpp:263
-#, fuzzy
 msgid "renamed"
-msgstr "Rinomina"
+msgstr "rinominato"
 
 #: common/dialogs/git/panel_git_history.cpp:264
-#, fuzzy
 msgid "copied"
-msgstr "Copiate..."
+msgstr "copiato"
 
 #: common/dialogs/git/panel_git_history.cpp:265
-#, fuzzy
 msgid "type changed"
-msgstr "Salva i cambiamenti"
+msgstr "tipo cambiato"
 
 #: common/dialogs/git/panel_git_history.cpp:266
-#, fuzzy
 msgid "modified"
-msgstr "Modificato"
+msgstr "modificato"
 
 #: common/dialogs/git/panel_git_history.cpp:286
-#, fuzzy
 msgid "Search history"
-msgstr "Cerca:"
+msgstr "Cerca nella cronologia"
 
 #: common/dialogs/git/panel_git_history.cpp:301
 #: kicad/pcm/dialogs/panel_packages_view.cpp:291
@@ -6667,55 +6640,49 @@ msgid "Refs"
 msgstr ""
 
 #: common/dialogs/git/panel_git_history.cpp:379
-#, fuzzy
 msgid "Double click a commit to see what it changed. Right click for more."
 msgstr ""
-"Doppio clic (o centrale) per cambiare colore; clic destro per ulteriori "
-"azioni"
+"Doppio clic su un commit per osservare i cambiamenti. Clic destro per "
+"ulteriori opzioni."
 
 #: common/dialogs/git/panel_git_history.cpp:414
-#, fuzzy
 msgid "Amend Last Commit..."
-msgstr "Ultimo commit"
+msgstr "Amend dell'ultimo commit..."
 
 #: common/dialogs/git/panel_git_history.cpp:416
-#, fuzzy
 msgid "Restore This Version"
-msgstr "Recupero Versione"
+msgstr "Recupero di questa versione"
 
 #: common/dialogs/git/panel_git_history.cpp:461
 msgid "Double click a file to see what the commit changed in it."
 msgstr ""
 
 #: common/dialogs/git/panel_git_history.cpp:516
-#, fuzzy
 msgid "All Branches"
-msgstr "Branch"
+msgstr "Tutti i branch"
 
 #: common/dialogs/git/panel_git_history.cpp:606
-#, fuzzy
 msgid "No parent"
-msgstr "No piazzamento"
+msgstr "Nessun genitore"
 
 #: common/dialogs/git/panel_git_history.cpp:607
-#, fuzzy, c-format
+#, c-format
 msgid "Parent: %s"
-msgstr "Obiettivo"
+msgstr "Genitore: %s"
 
 #: common/dialogs/git/panel_git_history.cpp:613
-#, fuzzy
 msgid "1 changed file"
-msgstr "Cambia il nome al file"
+msgstr "1 file cambiato"
 
 #: common/dialogs/git/panel_git_history.cpp:613
-#, fuzzy, c-format
+#, c-format
 msgid "%d changed files"
-msgstr "File immagine"
+msgstr "%d file cambiati"
 
 #: common/dialogs/git/panel_git_history.cpp:629
-#, fuzzy, c-format
+#, c-format
 msgid "%s from %s"
-msgstr "da %s"
+msgstr "%s da %s"
 
 #: common/dialogs/git/panel_git_history.cpp:635
 msgid "binary"
@@ -6758,14 +6725,12 @@ msgid "Restore Version"
 msgstr "Recupero Versione"
 
 #: common/dialogs/git/panel_git_history.cpp:1036
-#, fuzzy
 msgid "&Restore"
-msgstr "Recupera"
+msgstr "&Recupero"
 
 #: common/dialogs/git/panel_git_history.cpp:1074
-#, fuzzy
 msgid "The project already matches that version."
-msgstr "L'analizzatore non gestisce questa versione di IBIS"
+msgstr "Il progetto corrisponde già a quella versione."
 
 #: common/dialogs/git/panel_git_history.cpp:1103
 #, c-format
@@ -6783,23 +6748,20 @@ msgid ""
 msgstr ""
 
 #: common/dialogs/git/panel_git_history.cpp:1119
-#, fuzzy
 msgid "Could not restore that version."
-msgstr "Impossibile creare la cartella '%s'."
+msgstr "Impossibile ripristinare quella versione."
 
 #: common/dialogs/git/panel_git_history_base.cpp:32
-#, fuzzy
 msgid "Show refs"
-msgstr "Mostra %s"
+msgstr "Mostra ref"
 
 #: common/dialogs/git/panel_git_history_base.cpp:42
 msgid "Showing commits that changed"
 msgstr ""
 
 #: common/dialogs/git/panel_git_history_base.cpp:52
-#, fuzzy
 msgid "Show All Commits"
-msgstr "Mostra tutti i collegamenti"
+msgstr "Mostra tutti i commit"
 
 #: common/dialogs/git/panel_git_remotes.cpp:41
 #: eeschema/dialogs/panel_template_fieldnames_base.cpp:44
@@ -6808,61 +6770,57 @@ msgid "URL"
 msgstr "URL"
 
 #: common/dialogs/git/panel_git_remotes.cpp:127
-#, fuzzy, c-format
+#, c-format
 msgid "%d remote"
 msgid_plural "%d remotes"
-msgstr[0] "Impossibile trovare il remote"
-msgstr[1] "Impossibile trovare il remote"
+msgstr[0] "%s remoto"
+msgstr[1] "%s remoti"
 
 #: common/dialogs/git/panel_git_remotes.cpp:168
-#, fuzzy, c-format
+#, c-format
 msgid "Remote: %s"
-msgstr "Collegamento:"
+msgstr "Remoto: %s"
 
 #: common/dialogs/git/panel_git_remotes.cpp:174
-#, fuzzy, c-format
+#, c-format
 msgid "Last fetch: %s"
-msgstr "Lunghezza obiettivo: %s"
+msgstr "Ultimo fetch: %s"
 
 #: common/dialogs/git/panel_git_remotes.cpp:175
-#, fuzzy
 msgid "Not fetched yet."
-msgstr "Non coperto"
+msgstr "Non ancora fetch-ato."
 
 #: common/dialogs/git/panel_git_remotes.cpp:225
-#, fuzzy, c-format
+#, c-format
 msgid "Could not add remote '%s'."
-msgstr "Impossibile trovare il remote '%s'"
+msgstr "Impossibile aggiungere il remoto '%s'."
 
 #: common/dialogs/git/panel_git_remotes.cpp:257
-#, fuzzy, c-format
+#, c-format
 msgid "Could not update remote '%s'."
-msgstr "Impossibile trovare il remote '%s'"
+msgstr "Impossibile aggiornare il remoto '%s'."
 
 #: common/dialogs/git/panel_git_remotes.cpp:271
-#, fuzzy, c-format
+#, c-format
 msgid "Remove remote '%s'?"
-msgstr "Rimossa variante '%s'."
+msgstr "Rimuovere il remoto '%s'?"
 
 #: common/dialogs/git/panel_git_remotes.cpp:279
-#, fuzzy, c-format
+#, c-format
 msgid "Could not remove remote '%s'."
-msgstr "Impossibile trovare il remote '%s'"
+msgstr "Impossibile rimuovere il remoto '%s'."
 
 #: common/dialogs/git/panel_git_remotes_base.cpp:64
-#, fuzzy
 msgid "Edit URL..."
-msgstr "Modifica..."
+msgstr "Modifica URL..."
 
 #: common/dialogs/git/panel_git_remotes_base.cpp:67
-#, fuzzy
 msgid "Remove Remote"
-msgstr "Rimuovi elementi"
+msgstr "Rimuovi remoto"
 
 #: common/dialogs/git/panel_git_remotes_base.cpp:83
-#, fuzzy
 msgid "Add Remote..."
-msgstr "Aggiungi collegamento..."
+msgstr "Aggiungi remoto..."
 
 #: common/dialogs/git/panel_git_repos_base.cpp:20
 msgid "Enable Git tracking"
@@ -6911,9 +6869,8 @@ msgid ""
 msgstr ""
 
 #: common/dialogs/git/panel_git_repos_base.cpp:119
-#, fuzzy
 msgid "Contributor Photos"
-msgstr "Opzioni conduttore"
+msgstr "Foto collaboratori"
 
 #: common/dialogs/git/panel_git_repos_base.cpp:126
 msgid "Show contributor photos from the web (Gravatar)"
@@ -6928,9 +6885,8 @@ msgid "Edits apply to this repository only."
 msgstr ""
 
 #: common/dialogs/git/panel_git_repository.cpp:42
-#, fuzzy
 msgid "Edit Author..."
-msgstr "Modifica alternativa..."
+msgstr "Modifica autore..."
 
 #: common/dialogs/git/panel_git_repository_base.cpp:45
 msgid ""
@@ -6963,15 +6919,15 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: common/dialogs/git/panel_git_stashes.cpp:230
-#, fuzzy, c-format
+#, c-format
 msgid "Stashed: %s"
-msgstr "Regola: %s"
+msgstr "In stash: %s"
 
 #: common/dialogs/git/panel_git_stashes.cpp:232
 #: common/dialogs/git/panel_git_tags.cpp:172
-#, fuzzy, c-format
+#, c-format
 msgid "Commit: %s"
-msgstr "C&ommit"
+msgstr "Commit: %s"
 
 #: common/dialogs/git/panel_git_stashes.cpp:279
 msgid "Apply this stash and remove it from the list?"
@@ -6994,9 +6950,8 @@ msgid ""
 msgstr ""
 
 #: common/dialogs/git/panel_git_stashes.cpp:331
-#, fuzzy
 msgid "Drop this stash? This cannot be undone."
-msgstr "Quest'azione non può essere annullata."
+msgstr "Abbandonare questo stash? Quest'azione non può essere annullata."
 
 #: common/dialogs/git/panel_git_stashes.cpp:344
 msgid ""
@@ -7012,34 +6967,28 @@ msgid ""
 msgstr ""
 
 #: common/dialogs/git/panel_git_stashes.cpp:435
-#, fuzzy
 msgid "There are no changes to stash."
-msgstr "Il gruppo selezionato non contiene impronte da posizionare."
+msgstr "Nessun cambiamento da mettere in stash."
 
 #: common/dialogs/git/panel_git_stashes.cpp:441
-#, fuzzy
 msgid "Optional description for this stash:"
-msgstr "Inserire una descrizione per la libreria:"
+msgstr "Descrizione opzionale per lo stash:"
 
 #: common/dialogs/git/panel_git_stashes.cpp:441
-#, fuzzy
 msgid "Stash Changes"
-msgstr "Salvare i cambiamenti?"
+msgstr "Stash cambiamenti"
 
 #: common/dialogs/git/panel_git_stashes.cpp:458
-#, fuzzy
 msgid "Could not stash the changes."
-msgstr "Impossibile creare l'immagine schema"
+msgstr "Impossibile fare lo stash dei cambiamenti."
 
 #: common/dialogs/git/panel_git_stashes_base.cpp:41
-#, fuzzy
 msgid "Stash Details"
-msgstr "Mostra dettagli"
+msgstr "Dettagli stash"
 
 #: common/dialogs/git/panel_git_stashes_base.cpp:70
-#, fuzzy
 msgid "Changes:"
-msgstr "Cambia"
+msgstr "Cambiamenti:"
 
 #: common/dialogs/git/panel_git_stashes_base.cpp:80
 #, fuzzy
