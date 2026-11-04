@@ -96,7 +96,8 @@ public:
     void Follow();
 
 private:
-    std::vector<MDW_PENDING_ENTRY> read() const;
+    /// aWhole, when given, is false when the file exists but was not read whole
+    std::vector<MDW_PENDING_ENTRY> read( bool* aWhole = nullptr ) const;
     void                           write( const std::vector<MDW_PENDING_ENTRY>& aEntries ) const;
 
     /// Apply aChange to the stored entries as one step against every other KiCad process

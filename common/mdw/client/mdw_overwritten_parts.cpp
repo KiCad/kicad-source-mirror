@@ -29,7 +29,6 @@
 
 #include <nlohmann/json.hpp>
 
-#include <wx/ffile.h>
 #include <wx/filename.h>
 
 
@@ -48,31 +47,26 @@ MDW_OVERWRITTEN_PARTS::MDW_OVERWRITTEN_PARTS( const wxString& aFile ) :
 }
 
 
-MDW_OVERWRITTEN_PARTS::PARTS MDW_OVERWRITTEN_PARTS::read() const
+MDW_OVERWRITTEN_PARTS::PARTS MDW_OVERWRITTEN_PARTS::read( bool* aWhole ) const
 {
-    PARTS    parts;
-    wxFFile  file;
-    wxString content;
+    PARTS                       parts;
+    std::vector<nlohmann::json> rows;
+    bool                        whole = MdwReadJsonRows( m_file, "parts", rows );
 
-    if( !wxFileName::FileExists( m_file ) || !file.Open( m_file, wxS( "rb" ) ) || !file.ReadAll( &content ) )
-        return parts;
-
-    nlohmann::json root = nlohmann::json::parse( content.utf8_string(), nullptr, false );
-
-    if( !root.is_object() || !root.contains( "parts" ) || !root["parts"].is_array() )
-        return parts;
-
-    for( const nlohmann::json& row : root["parts"] )
+    for( const nlohmann::json& row : rows )
     {
-        if( !row.is_object() )
-            continue;
-
         wxString marker = RemoteProviderJsonString( row, "copy" );
         wxString item = RemoteProviderJsonString( row, "item" );
 
-        if( !marker.IsEmpty() && !item.IsEmpty() )
+        // A guard this cannot read must still hold, so a rewrite of the others must not drop it
+        if( marker.IsEmpty() || item.IsEmpty() )
+            whole = false;
+        else
             parts.emplace( marker, item );
     }
+
+    if( aWhole )
+        *aWhole = whole;
 
     return parts;
 }
@@ -87,9 +81,10 @@ bool MDW_OVERWRITTEN_PARTS::update( const std::function<bool( PARTS& )>& aChange
             m_file,
             [&]()
             {
-                PARTS parts = read();
+                PARTS parts = read( &written );
 
-                if( !aChange( parts ) )
+                // Read as empty, an unreadable file would be replaced and every mark lost
+                if( !written || !aChange( parts ) )
                     return;
 
                 nlohmann::json rows = nlohmann::json::array();
@@ -133,6 +128,9 @@ bool MDW_OVERWRITTEN_PARTS::Clear( const wxString& aMarker, const wxString& aIte
 bool MDW_OVERWRITTEN_PARTS::Has( const wxString& aMarker, const wxString& aItemId ) const
 {
     std::lock_guard<std::mutex> lock( m_mutex );
+    bool                        whole = true;
+    PARTS                       parts = read( &whole );
 
-    return read().count( { aMarker, aItemId } ) > 0;
+    // An unreadable record holds every part, so none is published over a newer version unseen
+    return !whole || parts.count( { aMarker, aItemId } ) > 0;
 }

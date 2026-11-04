@@ -198,6 +198,7 @@ set( QA_COMMON_SRCS
     test_mdw_release_readiness.cpp
     test_mdw_revision_labels.cpp
     test_mdw_serial_worker.cpp
+    test_mdw_state_stores.cpp
     test_mdw_run_until_stopped.cpp
     test_workspace_item_files.cpp
     test_workspace_detail.cpp

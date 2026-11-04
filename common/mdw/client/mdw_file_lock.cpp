@@ -25,6 +25,11 @@
 
 #include <kiplatform/io.h>
 
+#include <nlohmann/json.hpp>
+
+#include <wx/ffile.h>
+#include <wx/filename.h>
+
 #include <chrono>
 #include <thread>
 
@@ -54,4 +59,42 @@ bool MdwWithFileLock( const wxString& aFile, const std::function<void()>& aLocke
 
     aLocked();
     return true;
+}
+
+
+bool MdwReadJsonRows( const wxString& aFile, const char* aKey, std::vector<nlohmann::json>& aRows )
+{
+    wxFFile  file;
+    wxString content;
+
+    aRows.clear();
+
+    if( !wxFileName::FileExists( aFile ) )
+        return true;
+
+    if( !file.Open( aFile, wxS( "rb" ) ) || !file.ReadAll( &content, wxConvUTF8 ) )
+        return false;
+
+    nlohmann::json root = nlohmann::json::parse( content.utf8_string(), nullptr, false );
+
+    if( root.is_object() && root.empty() )
+        return true;
+
+    auto rows = root.find( aKey );
+
+    if( rows == root.end() || !rows->is_array() )
+        return false;
+
+    bool whole = true;
+
+    // A row this cannot read is still an entry a rewrite would drop
+    for( nlohmann::json& row : *rows )
+    {
+        if( row.is_object() )
+            aRows.push_back( std::move( row ) );
+        else
+            whole = false;
+    }
+
+    return whole;
 }

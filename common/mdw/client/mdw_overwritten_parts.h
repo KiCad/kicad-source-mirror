@@ -64,7 +64,8 @@ public:
 private:
     using PARTS = std::set<std::pair<wxString, wxString>>;
 
-    PARTS read() const;
+    /// aWhole, when given, is false when the file exists but was not read whole
+    PARTS read( bool* aWhole = nullptr ) const;
     bool  update( const std::function<bool( PARTS& )>& aChange );
 
     wxString           m_file;

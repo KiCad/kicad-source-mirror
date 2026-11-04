@@ -32,8 +32,9 @@
 
 #include <nlohmann/json.hpp>
 
-#include <wx/ffile.h>
 #include <wx/filename.h>
+#include <wx/intl.h>
+#include <wx/log.h>
 
 #include <algorithm>
 
@@ -79,24 +80,15 @@ MDW_PENDING_CHANGES::MDW_PENDING_CHANGES( const wxString& aFile ) :
 MDW_PENDING_CHANGES::~MDW_PENDING_CHANGES() = default;
 
 
-std::vector<MDW_PENDING_ENTRY> MDW_PENDING_CHANGES::read() const
+std::vector<MDW_PENDING_ENTRY> MDW_PENDING_CHANGES::read( bool* aWhole ) const
 {
     std::vector<MDW_PENDING_ENTRY> entries;
-    wxFFile                        file;
-    wxString                       content;
+    std::vector<nlohmann::json>    rows;
+    bool                           whole = MdwReadJsonRows( m_file, "changes", rows );
 
-    if( !wxFileName::FileExists( m_file ) || !file.Open( m_file, wxS( "rb" ) ) || !file.ReadAll( &content ) )
-        return entries;
-
-    nlohmann::json root = nlohmann::json::parse( content.utf8_string(), nullptr, false );
-
-    if( !root.is_object() || !root.contains( "changes" ) || !root["changes"].is_array() )
-        return entries;
-
-    for( const nlohmann::json& row : root["changes"] )
+    for( const nlohmann::json& row : rows )
     {
-        if( !row.is_object() || !row.contains( "item" ) || !row["item"].is_object() )
-            continue;
+        const nlohmann::json item = row.value( "item", nlohmann::json() );
 
         MDW_PENDING_ENTRY entry;
         entry.locator = RemoteProviderJsonString( row, "locator" );
@@ -105,9 +97,9 @@ std::vector<MDW_PENDING_ENTRY> MDW_PENDING_CHANGES::read() const
         entry.change.display_id = RemoteProviderJsonString( row, "display_id" );
         entry.change.reason = RemoteProviderJsonString( row, "reason" );
         entry.change.url = RemoteProviderJsonString( row, "url" );
-        entry.item.item_id = RemoteProviderJsonString( row["item"], "item_id" );
-        entry.item.path_hint = RemoteProviderJsonString( row["item"], "path_hint" );
-        entry.item.source = RemoteProviderJsonString( row["item"], "source" );
+        entry.item.item_id = RemoteProviderJsonString( item, "item_id" );
+        entry.item.path_hint = RemoteProviderJsonString( item, "path_hint" );
+        entry.item.source = RemoteProviderJsonString( item, "source" );
 
         if( row.contains( "status" ) && row["status"].is_number_integer() )
             entry.status = static_cast<MDW_PENDING_STATUS>( row["status"].get<int>() );
@@ -116,10 +108,15 @@ std::vector<MDW_PENDING_ENTRY> MDW_PENDING_CHANGES::read() const
                              ? MDW_PENDING_KIND::DESIGN_BASELINE
                              : MDW_PENDING_KIND::PART_REVISION;
 
-        // Without these nothing can ask about the change again
-        if( !entry.locator.IsEmpty() && !entry.change.change_id.IsEmpty() )
+        // Without these nothing can ask about the change again, and a rewrite of the others must not drop it
+        if( entry.locator.IsEmpty() || entry.change.change_id.IsEmpty() )
+            whole = false;
+        else
             entries.push_back( entry );
     }
+
+    if( aWhole )
+        *aWhole = whole;
 
     return entries;
 }
@@ -158,9 +155,13 @@ void MDW_PENDING_CHANGES::update( const std::function<bool( std::vector<MDW_PEND
     MdwWithFileLock( m_file,
                      [&]()
                      {
-                         std::vector<MDW_PENDING_ENTRY> entries = read();
+                         bool                           whole = false;
+                         std::vector<MDW_PENDING_ENTRY> entries = read( &whole );
 
-                         if( aChange( entries ) )
+                         // Read as empty, an unreadable file would be replaced and every pending change lost
+                         if( !whole )
+                             wxLogWarning( _( "'%s' cannot be read. Fix or remove it first." ), m_file );
+                         else if( aChange( entries ) )
                              write( entries );
                      } );
 }
@@ -173,6 +174,10 @@ void MDW_PENDING_CHANGES::Remember( const MDW_PENDING_ENTRY& aEntry )
     // Stamped with its source, so For() matches it by source and id
     if( entry.item.source.IsEmpty() )
         entry.item.source = entry.locator;
+
+    // The reader refuses a row without these, which would lock every later write out
+    if( entry.locator.IsEmpty() || entry.change.change_id.IsEmpty() )
+        return;
 
     update(
             [&]( std::vector<MDW_PENDING_ENTRY>& aEntries )
@@ -212,6 +217,10 @@ void MDW_PENDING_CHANGES::Forget( const wxString& aLocator, const wxString& aCha
 
 void MDW_PENDING_CHANGES::Rehome( const wxString& aOld, const wxString& aNew )
 {
+    // The reader refuses a row without a locator, so filing changes under none would lock the whole store
+    if( aNew.IsEmpty() )
+        return;
+
     update(
             [&]( std::vector<MDW_PENDING_ENTRY>& aEntries )
             {
