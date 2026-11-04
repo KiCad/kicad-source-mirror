@@ -203,11 +203,15 @@ public:
         if( m_saved.empty() )
             return true;
 
-        // A save landing between this check and the rename is still lost; editors take no lock
-        std::optional<std::string> current = MDW_ReadFile( m_file );
         std::optional<std::string> saved = MDW_ReadFile( m_saved );
 
-        if( !current || *current != m_installed || !saved || MDW_ReplaceFile( m_file, *saved ) )
+        // Compared right before the rename, as a save can land while the saved copy is staged
+        auto unchanged = [&]()
+        {
+            return MDW_FileHolds( m_file, m_installed );
+        };
+
+        if( !saved || MDW_ReplaceFileIf( m_file, *saved, unchanged ) )
             return false;
 
         Keep();
