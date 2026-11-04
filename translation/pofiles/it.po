@@ -116,7 +116,7 @@ msgstr ""
 "Project-Id-Version: KiCad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:00-0700\n"
-"PO-Revision-Date: 2026-11-02 15:51+0000\n"
+"PO-Revision-Date: 2026-11-04 10:51+0000\n"
 "Last-Translator: Marco Ciampa <ciampix@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Italian <https://hosted.weblate.org/projects/kicad/v10/it/>\n"
 "Language: it\n"
@@ -124,7 +124,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.11.dev0\n"
+"X-Generator: Weblate 2026.11.1.dev0\n"
 "X-Poedit-Basepath: /home/marco/git/github/kicad/kicad-source-mirror\n"
 "X-Poedit-KeywordsList: _;_HKI\n"
 "X-Poedit-SearchPath-0: kicad\n"
@@ -32803,9 +32803,8 @@ msgid "Commit changes to the local repository"
 msgstr "Commit dei cambiamenti al repository locale"
 
 #: kicad/project_tree_pane.cpp:1048
-#, fuzzy
 msgid "Amend Last Commit..."
-msgstr "Ultimo commit"
+msgstr "Amend dell'ultimo commit..."
 
 #: kicad/project_tree_pane.cpp:1049
 msgid "Rewrite the most recent commit on the current branch"
@@ -33077,9 +33076,8 @@ msgstr ""
 "\n"
 
 #: kicad/project_tree_pane.cpp:2637 kicad/project_tree_pane.cpp:2923
-#, fuzzy
 msgid "Unsaved Changes"
-msgstr "Annulla cambiamenti"
+msgstr "Cambiamenti non salvati"
 
 #: kicad/project_tree_pane.cpp:2640
 #, fuzzy
@@ -33087,14 +33085,13 @@ msgid "&Save and Commit"
 msgstr "Salva una copia..."
 
 #: kicad/project_tree_pane.cpp:2640
-#, fuzzy
 msgid "Commit &Anyway"
-msgstr "(%s da fare commit comunque.)"
+msgstr "F&ai commit comunque"
 
 #: kicad/project_tree_pane.cpp:2657 kicad/project_tree_pane.cpp:2943
-#, fuzzy, c-format
+#, c-format
 msgid "Could not save %s."
-msgstr "Impossibile leggere il file: %s"
+msgstr "Impossibile salvare %s."
 
 #: kicad/project_tree_pane.cpp:2774
 msgid "Discarding commit due to empty commit message."
