@@ -119,7 +119,7 @@ msgstr ""
 "Project-Id-Version: KiCad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-11-04 10:51+0000\n"
+"PO-Revision-Date: 2026-11-06 07:51+0000\n"
 "Last-Translator: Marco Ciampa <ciampix@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Italian <https://hosted.weblate.org/projects/kicad/master-"
 "source/it/>\n"
@@ -128,7 +128,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.11.1.dev0\n"
+"X-Generator: Weblate 2026.11.2.dev0\n"
 "X-Poedit-Basepath: /home/marco/git/github/kicad/kicad-source-mirror\n"
 "X-Poedit-KeywordsList: _;_HKI\n"
 "X-Poedit-SearchPath-0: kicad\n"
@@ -6991,9 +6991,8 @@ msgid "Changes:"
 msgstr "Cambiamenti:"
 
 #: common/dialogs/git/panel_git_stashes_base.cpp:80
-#, fuzzy
 msgid "Apply Stash"
-msgstr "&Applica a tutto"
+msgstr "Applica stash"
 
 #: common/dialogs/git/panel_git_stashes_base.cpp:83
 msgid "Pop Stash"
@@ -7004,14 +7003,12 @@ msgid "Drop Stash"
 msgstr ""
 
 #: common/dialogs/git/panel_git_stashes_base.cpp:102
-#, fuzzy
 msgid "Stash Changes..."
-msgstr "Salvare i cambiamenti?"
+msgstr "Stash dei cambiamenti..."
 
 #: common/dialogs/git/panel_git_tags.cpp:38
-#, fuzzy
 msgid "Tag"
-msgstr "Obiettivo"
+msgstr "Tag"
 
 #: common/dialogs/git/panel_git_tags.cpp:121
 #, c-format
@@ -7021,19 +7018,19 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: common/dialogs/git/panel_git_tags.cpp:171
-#, fuzzy, c-format
+#, c-format
 msgid "Tag: %s"
-msgstr "Obiettivo"
+msgstr "Tag: %s"
 
 #: common/dialogs/git/panel_git_tags.cpp:174
-#, fuzzy, c-format
+#, c-format
 msgid "Date: %s"
-msgstr "Forma 3D: %s"
+msgstr "Data: %s"
 
 #: common/dialogs/git/panel_git_tags.cpp:209
-#, fuzzy, c-format
+#, c-format
 msgid "Could not create tag '%s'."
-msgstr "Impossibile leggere la tabella '%s'."
+msgstr "Impossibile creare la tag '%s'."
 
 #: common/dialogs/git/panel_git_tags.cpp:226
 #, c-format
@@ -7044,34 +7041,31 @@ msgid ""
 msgstr ""
 
 #: common/dialogs/git/panel_git_tags.cpp:243
-#, fuzzy, c-format
+#, c-format
 msgid "Could not check out tag '%s'."
-msgstr "Impossibile connettersi a '%s' "
+msgstr "Impossibile fare il check out della tag '%s'."
 
 #: common/dialogs/git/panel_git_tags.cpp:259
-#, fuzzy, c-format
+#, c-format
 msgid "Delete tag '%s'?"
-msgstr "Cancellare la catena di net '%s'?"
+msgstr "Cancellare la tag '%s'?"
 
 #: common/dialogs/git/panel_git_tags.cpp:267
-#, fuzzy, c-format
+#, c-format
 msgid "Could not delete tag '%s'."
-msgstr "Impossibile leggere la tabella '%s'."
+msgstr "Impossibile cancellare la tag '%s'."
 
 #: common/dialogs/git/panel_git_tags_base.cpp:74
-#, fuzzy
 msgid "Check Out"
-msgstr "Controlla la sintassi"
+msgstr "Check-out"
 
 #: common/dialogs/git/panel_git_tags_base.cpp:77
-#, fuzzy
 msgid "Delete Tag"
-msgstr "Cancella"
+msgstr "Cancella tag"
 
 #: common/dialogs/git/panel_git_tags_base.cpp:93
-#, fuzzy
 msgid "Create Tag..."
-msgstr "Crea schiera..."
+msgstr "Crea tag..."
 
 #: common/dialogs/panel_color_settings.cpp:52
 msgid "Reveal Themes in Finder"
@@ -9412,10 +9406,10 @@ msgid "Keep (default)"
 msgstr "Mantieni (predefinito)"
 
 #: common/diff_merge/auto_resolution.cpp:268
-#, fuzzy, c-format
+#, c-format
 msgid "%zu property edit in this resolution.\n"
 msgid_plural "%zu property edits in this resolution.\n"
-msgstr[0] "%zu modifiche della proprietà in questa risoluzione.\n"
+msgstr[0] "%zu modifica della proprietà in questa risoluzione.\n"
 msgstr[1] "%zu modifiche della proprietà in questa risoluzione.\n"
 
 #: common/diff_merge/diff_job_output.cpp:88
@@ -11092,37 +11086,33 @@ msgid ""
 msgstr ""
 
 #: common/git/kicad_git_common.cpp:3086
-#, fuzzy
 msgid "Enter a name for the branch."
-msgstr "Inserire un nome per la catena di net."
+msgstr "Inserire un nome per il branch."
 
 #: common/git/kicad_git_common.cpp:3091
-#, fuzzy
 msgid "A branch name cannot contain spaces."
-msgstr "I nomi dei segnali non possono contenere spazi"
+msgstr "Un nome branch non può contenere spazi."
 
 #: common/git/kicad_git_common.cpp:3094
 msgid "A branch name cannot start with a dash."
 msgstr ""
 
 #: common/git/kicad_git_common.cpp:3097
-#, fuzzy
 msgid "A branch name cannot contain two dots in a row."
-msgstr "Il nome catena non può contenere spazi, virgolette o parentesi."
+msgstr "Un nome branch non può contenere due punti di seguito."
 
 #: common/git/kicad_git_common.cpp:3100
 msgid "A branch name cannot end with a slash."
 msgstr ""
 
 #: common/git/kicad_git_common.cpp:3105
-#, fuzzy, c-format
+#, c-format
 msgid "'%s' is not a valid branch name."
-msgstr "'%s' non è un valore SPICE valido."
+msgstr "'%s' non è un nome branch valido."
 
 #: common/git/kicad_git_common.cpp:3127
-#, fuzzy
 msgid "Another git operation is in progress. Try again in a moment."
-msgstr "È in corso un'altra operazione git."
+msgstr "È in corso un'altra operazione git. Riprovare tra un po' di tempo."
 
 #: common/git/kicad_git_errors.cpp:54
 msgid "Invalid repository."
@@ -11359,19 +11349,18 @@ msgid "Could not connect to %s. The details below may help your administrator."
 msgstr ""
 
 #: common/git/kigit_failure.cpp:407
-#, fuzzy
 msgid "SSH agent"
-msgstr "chiave SSH"
+msgstr "Agente SSH"
 
 #: common/git/kigit_failure.cpp:413
-#, fuzzy, c-format
+#, c-format
 msgid "Keys offered: %s"
-msgstr "Parole chiave: %s"
+msgstr "Chiavi offerte: %s"
 
 #: common/git/kigit_failure.cpp:416
-#, fuzzy, c-format
+#, c-format
 msgid "Address: %s"
-msgstr "Includi:"
+msgstr "Indirizzo: %s"
 
 #: common/git/kigit_failure.cpp:654
 #, c-format
@@ -11424,9 +11413,8 @@ msgstr ""
 
 #: common/git/libgit_backend.cpp:121 common/git/libgit_backend.cpp:689
 #: common/git/libgit_backend.cpp:821
-#, fuzzy
 msgid "Could not record the commit author."
-msgstr "Impossibile trovare i commit su cui fare merge."
+msgstr "Impossibile registrare l'autore del commit."
 
 #: common/git/libgit_backend.cpp:129
 #, c-format
@@ -11436,9 +11424,9 @@ msgid ""
 msgstr ""
 
 #: common/git/libgit_backend.cpp:136
-#, fuzzy, c-format
+#, c-format
 msgid "Could not read the remote '%s'."
-msgstr "Impossibile leggere il ramo remoto."
+msgstr "Impossibile leggere il remoto '%s'."
 
 #: common/git/libgit_backend.cpp:179
 #, c-format
@@ -11463,21 +11451,18 @@ msgid ""
 msgstr ""
 
 #: common/git/libgit_backend.cpp:509
-#, fuzzy
 msgid "Could not read the list of staged files."
-msgstr "Impossibile aprire il file di libreria."
+msgstr "Impossibile leggere l'elenco dei file staged."
 
 #: common/git/libgit_backend.cpp:545
-#, fuzzy
 msgid "Could not stage the selected files."
-msgstr "Impossibile creare l'immagine schema"
+msgstr "Impossibile lo stage dei file selezionati."
 
 #: common/git/libgit_backend.cpp:561 common/git/libgit_backend.cpp:569
 #: common/git/libgit_backend.cpp:642 common/git/libgit_backend.cpp:648
 #: common/git/libgit_backend.cpp:803
-#, fuzzy
 msgid "Could not prepare the commit."
-msgstr "Impossibile fare il merge del commit: %s"
+msgstr "Impossibile preparare il commit."
 
 #: common/git/libgit_backend.cpp:578
 msgid ""
@@ -11495,9 +11480,8 @@ msgstr ""
 #: common/git/libgit_backend.cpp:670 common/git/libgit_backend.cpp:678
 #: common/git/libgit_backend.cpp:765 common/git/libgit_backend.cpp:774
 #: common/git/libgit_backend.cpp:795 common/git/libgit_backend.cpp:2047
-#, fuzzy
 msgid "Could not read the current commit."
-msgstr "Impossibile leggere il ramo remoto."
+msgstr "Impossibile leggere il commit corrente."
 
 #: common/git/libgit_backend.cpp:719
 msgid ""
