@@ -16,7 +16,7 @@ msgstr ""
 "Project-Id-Version: kicad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:00-0700\n"
-"PO-Revision-Date: 2026-10-29 20:58+0000\n"
+"PO-Revision-Date: 2026-11-06 08:51+0000\n"
 "Last-Translator: 2tama3 <2tama3@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/kicad/v10/ja/>\n"
 "Language: ja\n"
@@ -24,7 +24,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.11.dev0\n"
+"X-Generator: Weblate 2026.11.2.dev0\n"
 "X-Poedit-KeywordsList: _;_HKI\n"
 "X-Poedit-Basepath: Source/kicad-master\n"
 "X-Poedit-SourceCharset: UTF-8\n"
@@ -15784,13 +15784,12 @@ msgid "Plot Current Page"
 msgstr "現在のページをプロット"
 
 #: eeschema/dialogs/dialog_plot_schematic.cpp:90
-#, fuzzy
 msgid ""
 "Target file for the plot. Can be absolute or relative to the schematic main "
 "file location."
 msgstr ""
-"プロット ファイルの保存先 ディレクトリ。絶対パスでも、メインの回路図ファイル"
-"の位置に対する相対パスどちらでも構いません。"
+"プロット ファイルの保存先。絶対パスでも、メインの回路図ファイルの位置に対する"
+"相対パスどちらでも構いません。"
 
 #: eeschema/dialogs/dialog_plot_schematic.cpp:211
 #: pcbnew/dialogs/dialog_gen_footprint_position.cpp:224
@@ -33455,7 +33454,7 @@ msgstr "成功"
 
 #: libs/kiplatform/include/printing.h:49
 msgid "Cancelled"
-msgstr "キャンセル"
+msgstr "キャンセルした"
 
 #: libs/kiplatform/include/printing.h:50
 #: pcbnew/dialogs/panel_fp_properties_3d_model.cpp:558
@@ -42701,13 +42700,12 @@ msgid "Generate Drill Files..."
 msgstr "ドリル ファイルを生成..."
 
 #: pcbnew/dialogs/dialog_plot.cpp:478
-#, fuzzy
 msgid ""
 "Target file for the plot. Can be absolute or relative to the board file "
 "location."
 msgstr ""
-"プロット ファイルの保存先 ディレクトリ。絶対パスでも、基板ファイルの位置に対"
-"する相対パスどちらでも構いません。"
+"プロット ファイルの保存先。絶対パスでも、基板ファイルの位置に対する相対パスど"
+"ちらでも構いません。"
 
 #: pcbnew/dialogs/dialog_plot.cpp:704
 #: pcbnew/dialogs/dialog_print_pcbnew.cpp:278
