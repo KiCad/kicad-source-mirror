@@ -14,7 +14,7 @@ msgstr ""
 "Project-Id-Version: kicad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:00-0700\n"
-"PO-Revision-Date: 2026-10-30 23:51+0000\n"
+"PO-Revision-Date: 2026-11-06 08:51+0000\n"
 "Last-Translator: EdizonTN <edizontn@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Slovak <https://hosted.weblate.org/projects/kicad/v10/sk/>\n"
 "Language: sk\n"
@@ -22,7 +22,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=((n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2);\n"
-"X-Generator: Weblate 2026.11.dev0\n"
+"X-Generator: Weblate 2026.11.2.dev0\n"
 "X-Poedit-Basepath: /home/slavko/projekty/svn/kicad-20100408\n"
 "X-Poedit-KeywordsList: _\n"
 "X-Poedit-SearchPath-0: pcbnew\n"
@@ -7961,7 +7961,7 @@ msgstr "Nepodarilo sa vytvoriť commit: %s"
 
 #: common/git/libgit_backend.cpp:326 kicad/project_tree_pane.cpp:2832
 msgid "Cannot amend: the branch has no commits yet."
-msgstr "Nie je možné zmeniť: vetva ešte nemá žiadne commit-y."
+msgstr "Nie je možné upraviť posledný commit: vetva ešte nemá žiadne commit-y."
 
 #: common/git/libgit_backend.cpp:345
 #, c-format
