@@ -91,7 +91,8 @@ std::optional<MDW_PART_IDENTITY> MdwParsePartField( const wxString& aText )
     std::vector<wxString> fields;
     wxStringTokenizer     tokens( aText, wxS( "|" ), wxTOKEN_RET_EMPTY_ALL );
 
-    while( tokens.HasMoreTokens() )
+    // Schematics outlive releases, so parts a later release appends are not read, even to unescape them
+    while( fields.size() < 3 && tokens.HasMoreTokens() )
     {
         std::optional<wxString> field = unescape( tokens.GetNextToken() );
 
@@ -101,7 +102,7 @@ std::optional<MDW_PART_IDENTITY> MdwParsePartField( const wxString& aText )
         fields.push_back( *field );
     }
 
-    if( fields.size() != 3 || fields[0].IsEmpty() || fields[1].IsEmpty() )
+    if( fields.size() < 3 || fields[0].IsEmpty() || fields[1].IsEmpty() )
         return std::nullopt;
 
     MDW_PART_IDENTITY part;

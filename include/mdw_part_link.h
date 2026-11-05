@@ -43,7 +43,8 @@
 
 constexpr const char MDW_PART_FIELD[] = "MDW_Part";
 
-/// The field text, which separates the source locator, part id and revision id with '|' and escapes '%' and '|'
+/// The field text, which separates the source locator, part id and revision id with '|' and escapes '%' and '|'.
+/// Parts after the revision id are left for later releases, so a reader ignores them
 KICOMMON_API wxString MdwFormatPartField( const MDW_PART_IDENTITY& aPart );
 
 /// The part aText names, or nothing when it is not a field this wrote, as after a user edited it by hand
