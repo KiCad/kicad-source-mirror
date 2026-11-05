@@ -36,6 +36,8 @@
 #include <mdw/client/mdw_revision.h>
 #include <mdw/client/mdw_types.h>
 
+#include <json_common.h>
+
 #include <wx/datetime.h>
 #include <wx/string.h>
 
@@ -203,12 +205,13 @@ struct MDW_PAGED
  */
 struct MDW_LIBRARY_REQUIREMENT
 {
-    wxString     id;
-    wxString     backend_id;
-    wxString     locator;
-    wxString     name;   ///< The folder name offered when the user sets the source up
-    wxString     prefix; ///< The project's symbols name libraries with this prefix
-    MDW_SNAPSHOT pin;    ///< An empty token follows the latest snapshot
+    wxString       id;
+    wxString       backend_id;
+    wxString       locator;
+    wxString       name;   ///< The folder name offered when the user sets the source up
+    wxString       prefix; ///< The project's symbols name libraries with this prefix
+    MDW_SNAPSHOT   pin;    ///< An empty token follows the latest snapshot
+    nlohmann::json extra;  ///< Keys this build does not read, written back unchanged
 };
 
 struct MDW_ITEM_LOCK

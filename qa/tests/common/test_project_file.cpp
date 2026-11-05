@@ -602,6 +602,44 @@ fs::path ctrlBoardProject()
 } // namespace
 
 
+// The record is shared, so entries a teammate's newer build wrote must survive this build's save
+BOOST_AUTO_TEST_CASE( WorkspaceLibrarySourcesKeepUnknownKeys )
+{
+    const fs::path proPath = m_tempDir / "ctrl-board.kicad_pro";
+
+    {
+        std::ifstream  in( ctrlBoardProject() );
+        nlohmann::json seeded = nlohmann::json::parse( in );
+
+        seeded["workspace"]["library_sources"] = nlohmann::json::parse( R"([
+                { "id": "a", "backend_id": "org.kicad.mdw.git",
+                  "locator": "https://git.example.com/acme-library.git", "future": true,
+                  "pin": { "token": "t1", "label": "v1", "future": 2 } },
+                { "id": "b", "backend_id": "org.kicad.mdw.git", "name": "lost" },
+                "https://alice:tok@git.example.com/acme-bare.git" ])" );
+
+        std::ofstream out( proPath );
+        out << seeded.dump( 2 );
+    }
+
+    SETTINGS_MANAGER mgr;
+    BOOST_REQUIRE( mgr.LoadProject( wxString( proPath.string() ), true ) );
+
+    PROJECT_FILE& project = mgr.Prj().GetProjectFile();
+    BOOST_REQUIRE_EQUAL( project.m_WorkspaceLibrarySources.size(), 1u );
+    BOOST_REQUIRE( project.SaveToFile( wxString( m_tempDir.string() ), true ) );
+
+    std::ifstream  in( proPath );
+    nlohmann::json list = nlohmann::json::parse( in )["workspace"]["library_sources"];
+
+    BOOST_REQUIRE_EQUAL( list.size(), 3u );
+    BOOST_CHECK_EQUAL( list[0]["future"], true );
+    BOOST_CHECK_EQUAL( list[0]["pin"], nlohmann::json::parse( R"({ "token": "t1", "label": "v1", "future": 2 })" ) );
+    BOOST_CHECK_EQUAL( list[1]["name"], "lost" );
+    BOOST_CHECK_EQUAL( list[2], "https://git.example.com/acme-bare.git" );
+}
+
+
 // A checkout into display-path folders, then the same item checked out to the project root
 BOOST_AUTO_TEST_CASE( WorkspaceItemHasOneLocalFile )
 {

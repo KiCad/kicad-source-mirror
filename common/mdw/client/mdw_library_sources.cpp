@@ -57,11 +57,22 @@ const char* const USER_FILE = "team_library_sources.json";
 const char* const SITE_FILE = "team-library-sources.json";
 
 
-/// The well-formed entries of one file. A missing file has none; false when the file exists but cannot be read
-/// or parsed, so an edit never replaces sources it could not see
-bool readSources( const wxString& aFile, bool aSite, std::vector<MDW_LIBRARY_SOURCE_CONFIG>& aSources )
+/// aKey, or aLegacyKey that earlier builds wrote it as
+wxString currentOrLegacy( const nlohmann::json& aJson, const char* aKey, const char* aLegacyKey )
+{
+    // An empty current value is the current one, as a stale legacy value would read as the user's own revision
+    return RemoteProviderJsonString( aJson, aJson.contains( aKey ) ? aKey : aLegacyKey );
+}
+
+
+/// The well-formed entries of one file, every other entry in aKept and its unread top-level keys in aKeys. A missing
+/// file has none; false when it exists but cannot be read or parsed, so an edit never replaces sources it could not see
+bool readSources( const wxString& aFile, bool aSite, std::vector<MDW_LIBRARY_SOURCE_CONFIG>& aSources,
+                  std::vector<nlohmann::json>& aKept, nlohmann::json& aKeys )
 {
     aSources.clear();
+    aKept.clear();
+    aKeys = nlohmann::json();
 
     if( !wxFileName::FileExists( aFile ) )
         return true;
@@ -76,23 +87,25 @@ bool readSources( const wxString& aFile, bool aSite, std::vector<MDW_LIBRARY_SOU
     if( !json.is_object() || !json.contains( "sources" ) || !json["sources"].is_array() )
         return false;
 
+    aKeys = MdwUnknownKeys( json, { "version", "sources" } );
+
     for( const nlohmann::json& entry : json["sources"] )
     {
-        if( !entry.is_object() )
-            continue;
-
         MDW_LIBRARY_SOURCE_CONFIG source;
         source.id = RemoteProviderJsonString( entry, "id" );
-        source.backend_id = RemoteProviderJsonString( entry, "backend" );
+        source.backend_id = currentOrLegacy( entry, "backend_id", "backend" );
         source.locator = MDW_LIBRARY_SOURCES::StripCredentials( RemoteProviderJsonString( entry, "locator" ) );
         source.name = RemoteProviderJsonString( entry, "name" );
         source.prefix = RemoteProviderJsonString( entry, "prefix" );
         source.account = RemoteProviderJsonString( entry, "account" );
         source.site = aSite;
+        source.extra =
+                MdwUnknownKeys( entry, { "id", "backend_id", "backend", "locator", "name", "prefix", "account" } );
 
         if( !MDW_LIBRARY_SOURCES::IsSafeId( source.id ) || source.backend_id.IsEmpty() || source.locator.IsEmpty()
             || !MDW_LIBRARY_SOURCES::IsSafeName( source.name ) )
         {
+            aKept.push_back( MDW_LIBRARY_SOURCES::WithoutCredentials( entry ) );
             continue;
         }
 
@@ -147,21 +160,32 @@ MDW_RESULT writeFile( const wxString& aFile, const std::string& aText )
 }
 
 
-MDW_RESULT writeSources( const wxString& aFile, const std::vector<MDW_LIBRARY_SOURCE_CONFIG>& aSources )
+MDW_RESULT writeSources( const wxString& aFile, const std::vector<MDW_LIBRARY_SOURCE_CONFIG>& aSources,
+                         const std::vector<nlohmann::json>& aKept, const nlohmann::json& aKeys )
 {
     nlohmann::json list = nlohmann::json::array();
 
     for( const MDW_LIBRARY_SOURCE_CONFIG& source : aSources )
     {
-        list.push_back( { { "id", source.id.utf8_string() },
-                          { "backend", source.backend_id.utf8_string() },
-                          { "locator", source.locator.utf8_string() },
-                          { "name", source.name.utf8_string() },
-                          { "prefix", source.prefix.utf8_string() },
-                          { "account", source.account.utf8_string() } } );
+        nlohmann::json& entry = list.emplace_back( source.extra );
+
+        // The legacy backend key too, or a build from before backend_id would skip the source and drop it on edit
+        entry.update( { { "id", source.id.utf8_string() },
+                        { "backend_id", source.backend_id.utf8_string() },
+                        { "backend", source.backend_id.utf8_string() },
+                        { "locator", source.locator.utf8_string() },
+                        { "name", source.name.utf8_string() },
+                        { "prefix", source.prefix.utf8_string() },
+                        { "account", source.account.utf8_string() } } );
     }
 
-    return writeFile( aFile, nlohmann::json( { { "sources", list } } ).dump( 2 ) + "\n" );
+    for( const nlohmann::json& entry : aKept )
+        list.push_back( entry );
+
+    nlohmann::json root = aKeys;
+    root.update( { { "version", MDW_FILE_VERSION }, { "sources", list } } );
+
+    return writeFile( aFile, root.dump( 2 ) + "\n" );
 }
 
 
@@ -227,6 +251,21 @@ wxString MDW_LIBRARY_SOURCES::DefaultRoot()
 wxString MDW_LIBRARY_SOURCES::root() const
 {
     return m_root.IsEmpty() ? DefaultRoot() : m_root;
+}
+
+
+nlohmann::json MDW_LIBRARY_SOURCES::WithoutCredentials( const nlohmann::json& aEntry )
+{
+    if( aEntry.is_string() )
+        return StripCredentials( wxString::FromUTF8( aEntry.get_ref<const std::string&>() ) ).utf8_string();
+
+    nlohmann::json entry = aEntry;
+    auto           locator = entry.find( "locator" );
+
+    if( locator != entry.end() && locator->is_string() )
+        *locator = StripCredentials( wxString::FromUTF8( locator->get<std::string>() ) ).utf8_string();
+
+    return entry;
 }
 
 
@@ -353,9 +392,11 @@ void MDW_LIBRARY_SOURCES::refresh() const
 
     std::vector<MDW_LIBRARY_SOURCE_CONFIG> candidates;
     std::vector<MDW_LIBRARY_SOURCE_CONFIG> userSources;
+    std::vector<nlohmann::json>            unread;
+    nlohmann::json                         unreadKeys;
 
-    readSources( m_siteFile, true, candidates );
-    readSources( m_userFile, false, userSources );
+    readSources( m_siteFile, true, candidates, unread, unreadKeys );
+    readSources( m_userFile, false, userSources, unread, unreadKeys );
     candidates.insert( candidates.end(), userSources.begin(), userSources.end() );
 
     // Site entries come first, so a site source wins every clash with a user source
@@ -431,8 +472,10 @@ MDW_RESULT MDW_LIBRARY_SOURCES::editUserFile(
 
                 // The raw list, so a user source a site entry shadows survives an unrelated edit
                 std::vector<MDW_LIBRARY_SOURCE_CONFIG> user;
+                std::vector<nlohmann::json>            kept;
+                nlohmann::json                         keys;
 
-                if( !readSources( userFile, false, user ) )
+                if( !readSources( userFile, false, user, kept, keys ) )
                 {
                     result = MDW_RESULT::Fail( MDW_ERROR_CODE::INTERNAL,
                                                wxString::Format( _( "'%s' cannot be read. Fix or remove it first." ),
@@ -443,7 +486,7 @@ MDW_RESULT MDW_LIBRARY_SOURCES::editUserFile(
                 result = aEdit( user );
 
                 if( result.IsOk() )
-                    result = writeSources( userFile, user );
+                    result = writeSources( userFile, user, kept, keys );
             } );
 
     if( !locked )
@@ -1018,8 +1061,9 @@ MDW_RESULT MDW_LIBRARY_SOURCES::WriteCopy( const MDW_LIBRARY_COPY& aCopy, wxStri
                                  { "name", member.name.utf8_string() },
                                  { "path", member.path_hint.utf8_string() } };
 
+        // The legacy key too, so a build from before checked_in keeps its revisions
         if( !member.checked_in.IsEmpty() )
-            entry["checkedIn"] = member.checked_in.utf8_string();
+            entry["checked_in"] = entry["checkedIn"] = member.checked_in.utf8_string();
 
         members.push_back( entry );
     }
@@ -1027,7 +1071,9 @@ MDW_RESULT MDW_LIBRARY_SOURCES::WriteCopy( const MDW_LIBRARY_COPY& aCopy, wxStri
     // A snapshot token repeats whenever upstream has not moved, so it cannot tell two writes apart
     const wxString generation = KIID().AsString();
 
-    nlohmann::json json = { { "source", aCopy.source_id.utf8_string() },
+    nlohmann::json json = { { "version", MDW_FILE_VERSION },
+                            { "source", aCopy.source_id.utf8_string() },
+                            { "backend_id", owner->backend_id.utf8_string() },
                             { "backend", owner->backend_id.utf8_string() },
                             { "locator", owner->locator.utf8_string() },
                             { "prefix", owner->prefix.utf8_string() },
@@ -1145,7 +1191,7 @@ MDW_LIBRARY_SOURCES::cachedCopy( const wxString& aMarker ) const
     nlohmann::json json = nlohmann::json::parse( in, nullptr, false );
 
     // An index written for another source, or for this one before it moved, names members it no longer has
-    if( !json.is_object() || RemoteProviderJsonString( json, "backend" ) != source.backend_id
+    if( !json.is_object() || currentOrLegacy( json, "backend_id", "backend" ) != source.backend_id
         || RemoteProviderJsonString( json, "locator" ) != source.locator )
     {
         return nullptr;
@@ -1206,7 +1252,7 @@ MDW_LIBRARY_SOURCES::cachedCopy( const wxString& aMarker ) const
             copy->members.push_back(
                     { RemoteProviderJsonString( entry, "id" ), RemoteProviderJsonString( entry, "library" ),
                       RemoteProviderJsonString( entry, "name" ), RemoteProviderJsonString( entry, "path" ),
-                      RemoteProviderJsonString( entry, "checkedIn" ) } );
+                      currentOrLegacy( entry, "checked_in", "checkedIn" ) } );
         }
     }
 

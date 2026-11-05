@@ -143,7 +143,7 @@ void MDW_PENDING_CHANGES::write( const std::vector<MDW_PENDING_ENTRY>& aEntries 
     }
 
     // A failed write leaves the previous file whole, so no change already remembered is lost
-    std::string data = nlohmann::json( { { "changes", changes } } ).dump( 2 );
+    std::string data = nlohmann::json( { { "version", MDW_FILE_VERSION }, { "changes", changes } } ).dump( 2 );
     KIPLATFORM::IO::AtomicWriteFile( m_file, data.data(), data.size() );
 }
 

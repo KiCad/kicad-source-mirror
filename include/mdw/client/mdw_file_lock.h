@@ -32,6 +32,7 @@
 #include <kicommon.h>
 
 #include <functional>
+#include <initializer_list>
 #include <vector>
 
 #include <nlohmann/json_fwd.hpp>
@@ -46,6 +47,12 @@
  * @return false when another process held the lock throughout, in which case aLocked did not run
  */
 KICOMMON_API bool MdwWithFileLock( const wxString& aFile, const std::function<void()>& aLocked );
+
+/// The "version" every MDW settings and state file is written with; a file without one is version 1
+constexpr int MDW_FILE_VERSION = 1;
+
+/// The members of aObject not named in aKnown, or null when there are none, for a rewrite to keep
+KICOMMON_API nlohmann::json MdwUnknownKeys( const nlohmann::json& aObject, std::initializer_list<const char*> aKnown );
 
 /**
  * Read the objects in the array aKey of aFile's top-level JSON object into aRows. A missing file holds no rows. A

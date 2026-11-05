@@ -25,7 +25,10 @@
 #include <qa_utils/file_utils.h>
 #include <qa_utils/wx_utils/unit_test_utils.h>
 
+#include <json_common.h>
+
 #include <filesystem>
+#include <fstream>
 #include <set>
 
 namespace fs = std::filesystem;
@@ -54,6 +57,20 @@ std::vector<wxString> acmeLibraryNames()
     }
 
     return names;
+}
+
+
+void writeText( const fs::path& aFile, const std::string& aText )
+{
+    std::ofstream out( aFile, std::ios::binary );
+    out << aText;
+}
+
+
+nlohmann::json readJson( const fs::path& aFile )
+{
+    std::ifstream in( aFile, std::ios::binary );
+    return nlohmann::json::parse( in, nullptr, false );
 }
 
 
@@ -232,6 +249,64 @@ BOOST_AUTO_TEST_CASE( BackupRootIsBesideCopy )
     BOOST_CHECK( backups.lexically_relative( root ).begin()->string() != ".." );
     BOOST_CHECK_EQUAL( backups.parent_path().parent_path().filename().string(), ".kicad" );
     BOOST_CHECK_EQUAL( backups.filename().string(), "acme-library" );
+}
+
+
+// A later build's keys and the entries this one skips belong to someone, so an edit writes them back
+BOOST_AUTO_TEST_CASE( EditKeepsUnknownKeysAndEntries )
+{
+    KI_TEST::SCOPED_TEMP_DIR temp( wxS( "mdw-library-rows" ) );
+    const fs::path           userFile = temp.Path() / "sources.json";
+
+    writeText( userFile, R"({ "version": 7, "site_hint": "x", "sources": [
+                 { "id": "good", "backend": "org.kicad.mdw.git", "locator": "https://git.example.com/acme-library.git",
+                   "name": "acme-library", "future": 1 },
+                 { "id": "../bad", "backend_id": "org.kicad.mdw.git", "locator": "https://git.example.com/bad.git",
+                   "name": "../bad" } ] })" );
+
+    MDW_LIBRARY_SOURCES sources( temp.ChildPathStr( wxS( "sources.json" ) ), temp.ChildPathStr( wxS( "site.json" ) ),
+                                 temp.CreateChildDirStr( wxS( "copies" ) ) );
+
+    BOOST_REQUIRE( sources.SetAccount( wxS( "good" ), wxS( "alice" ) ).IsOk() );
+
+    nlohmann::json after = readJson( userFile );
+    BOOST_CHECK_EQUAL( after["site_hint"], "x" );
+    BOOST_REQUIRE_EQUAL( after["sources"].size(), 2u );
+    BOOST_CHECK_EQUAL( after["sources"][0]["future"], 1 );
+    BOOST_CHECK_EQUAL( after["sources"][0]["backend_id"], "org.kicad.mdw.git" );
+    BOOST_CHECK_EQUAL( after["sources"][0]["backend"], "org.kicad.mdw.git" );
+    BOOST_CHECK_EQUAL( after["sources"][1]["id"], "../bad" );
+}
+
+
+// A copy synced by an earlier build keeps the revisions its check-ins made
+BOOST_AUTO_TEST_CASE( LegacyCheckedInKeyStillReads )
+{
+    ACME_COPY acme;
+
+    acme.copy.members.push_back( { wxS( "m1" ), acme.copy.libraries.front().library_id, wxS( "R" ),
+                                   wxS( "passives.kicad_sym#R" ), wxS( "rev-1" ) } );
+    BOOST_REQUIRE( acme.sources.WriteCopy( acme.copy ).IsOk() );
+
+    const fs::path index = acme.temp.Path() / "copies" / ".kicad" / "acme-library.json";
+    nlohmann::json json = readJson( index );
+
+    // An older build reads only the legacy keys
+    BOOST_REQUIRE_EQUAL( json["members"][0]["checkedIn"], "rev-1" );
+
+    json.erase( "backend_id" );
+    json["members"][0].erase( "checked_in" );
+    writeText( index, json.dump() );
+
+    MDW_LIBRARY_SOURCES reread( acme.temp.ChildPathStr( wxS( "sources.json" ) ),
+                                acme.temp.ChildPathStr( wxS( "site.json" ) ),
+                                acme.temp.ChildPathStr( wxS( "copies" ) ) );
+
+    std::optional<MDW_LIBRARY_COPY> copy = reread.Copy( acme.config.id );
+
+    BOOST_REQUIRE( copy );
+    BOOST_REQUIRE_EQUAL( copy->members.size(), 1u );
+    BOOST_CHECK_EQUAL( copy->members[0].checked_in, wxS( "rev-1" ) );
 }
 
 

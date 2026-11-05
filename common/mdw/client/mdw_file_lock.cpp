@@ -62,6 +62,20 @@ bool MdwWithFileLock( const wxString& aFile, const std::function<void()>& aLocke
 }
 
 
+nlohmann::json MdwUnknownKeys( const nlohmann::json& aObject, std::initializer_list<const char*> aKnown )
+{
+    if( !aObject.is_object() )
+        return nlohmann::json();
+
+    nlohmann::json unknown = aObject;
+
+    for( const char* key : aKnown )
+        unknown.erase( key );
+
+    return unknown.empty() ? nlohmann::json() : unknown;
+}
+
+
 bool MdwReadJsonRows( const wxString& aFile, const char* aKey, std::vector<nlohmann::json>& aRows )
 {
     wxFFile  file;

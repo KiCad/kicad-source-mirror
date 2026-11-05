@@ -92,7 +92,7 @@ bool MDW_OVERWRITTEN_PARTS::update( const std::function<bool( PARTS& )>& aChange
                 for( const auto& [marker, item] : parts )
                     rows.push_back( { { "copy", marker.utf8_string() }, { "item", item.utf8_string() } } );
 
-                std::string data = nlohmann::json( { { "parts", rows } } ).dump( 2 );
+                std::string data = nlohmann::json( { { "version", MDW_FILE_VERSION }, { "parts", rows } } ).dump( 2 );
                 written = KIPLATFORM::IO::AtomicWriteFile( m_file, data.data(), data.size() );
             } );
 

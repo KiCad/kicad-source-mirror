@@ -255,9 +255,12 @@ public:
         m_WorkspaceBinding = aBinding.binding;
     }
 
-    /// The library sources the project's libraries come from. Locators never carry credentials, and an
-    /// entry without a backend or locator, or naming one already listed, is dropped on load.
+    /// The library sources the project's libraries come from. Locators never carry credentials. An entry
+    /// naming a source already listed is dropped on load, and one without a backend or locator is kept aside.
     std::vector<MDW_LIBRARY_REQUIREMENT> m_WorkspaceLibrarySources;
+
+    /// The library_sources entries this build cannot read, written back after the others
+    nlohmann::json m_WorkspaceLibrarySourcesKept = nlohmann::json::array();
 
     /// Recent queries for Find by Properties dialog
     std::vector<wxString> m_FindByPropertiesQueries;
