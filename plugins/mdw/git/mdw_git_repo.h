@@ -98,6 +98,19 @@ std::string MdwGitRecordMessage( const std::string& aSubject, const std::string&
 /// The JSON MdwGitRecordMessage wrote into aMessage, or null when aMessage holds no record that parses
 nlohmann::json MdwGitRecordJson( const std::string& aMessage );
 
+/// The schema MdwGitRecordMessage stamps on every record. Raise it only for a change older readers would misread
+constexpr int MDW_GIT_RECORD_SCHEMA = 1;
+
+/// The schema aRecord names, one for a record from before the key existed and zero for a value of the wrong type.
+/// One too large for an int reads as the largest int, which is still newer than any this build writes
+int MdwGitRecordSchema( const nlohmann::json& aRecord );
+
+/// Whether aRecord holds aValue under aKey, compared in place since a field anyone can push may nest deeply
+bool MdwGitRecordIs( const nlohmann::json& aRecord, const char* aKey, const nlohmann::json& aValue );
+
+/// aRecord's text under aKey, empty when absent or of another type, since anyone who can push writes records
+std::string MdwGitRecordText( const nlohmann::json& aRecord, const char* aKey );
+
 /// The last component of the '/'-separated aPath
 std::string MdwGitBaseName( const std::string& aPath );
 

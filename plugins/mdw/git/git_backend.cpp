@@ -1442,14 +1442,14 @@ void MDW_GIT_BACKEND::registerItemHandlers()
         if( m_claims )
             readClaims();
 
-        std::optional<MDW_GIT_VERSION> scope = repo.ScopeRevision( m_prefix, MdwCurrentRequestCancelled );
-        ws::ItemInfo                   item = describe( aPath, scope ? &*scope : nullptr );
-        std::map<std::string, int>     baselines = m_lifecycle.Baselines( aPath );
+        std::optional<MDW_GIT_VERSION>      scope = repo.ScopeRevision( m_prefix, MdwCurrentRequestCancelled );
+        ws::ItemInfo                        item = describe( aPath, scope ? &*scope : nullptr );
+        std::map<std::string, ws::Revision> baselines = m_lifecycle.Baselines( aPath );
 
         if( auto it = scope ? baselines.find( scope->oid ) : baselines.end(); it != baselines.end() )
         {
-            *item.mutable_state() = MdwGitReleasedState();
-            item.set_revision_label( MdwGitBaselineLabel( it->second ) );
+            *item.mutable_state() = it->second.state();
+            item.set_revision_label( it->second.label() );
             item.set_revision_kind( ws::RK_BASELINE );
         }
 
@@ -2040,8 +2040,8 @@ void MDW_GIT_BACKEND::registerRevisionHandlers()
                 if( !repo.IsTracked( aRequest.item_id() ) )
                     return MdwFail( ws::WE_ITEM_NOT_FOUND, "No such tracked file" );
 
-                const bool                 project = isProjectItem( m_prefix, aRequest.item_id() );
-                std::map<std::string, int> baselines;
+                const bool                          project = isProjectItem( m_prefix, aRequest.item_id() );
+                std::map<std::string, ws::Revision> baselines;
 
                 if( project )
                     baselines = m_lifecycle.Baselines( aRequest.item_id() );
@@ -2054,8 +2054,8 @@ void MDW_GIT_BACKEND::registerRevisionHandlers()
                     if( auto it = baselines.find( version.oid ); it != baselines.end() )
                     {
                         revision.set_kind( ws::RK_BASELINE );
-                        revision.set_label( MdwGitBaselineLabel( it->second ) );
-                        *revision.mutable_state() = MdwGitReleasedState();
+                        revision.set_label( it->second.label() );
+                        *revision.mutable_state() = it->second.state();
                     }
 
                     *aReply.add_revisions() = std::move( revision );

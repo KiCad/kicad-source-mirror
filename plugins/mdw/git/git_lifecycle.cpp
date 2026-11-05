@@ -19,6 +19,7 @@
 
 #include "git_lifecycle.h"
 #include "git_backend.h"
+#include "mdw_git_repo.h"
 
 #include <git/git_backend.h>
 #include <git/kicad_git_common.h>
@@ -45,9 +46,10 @@ bool designRelease( const nlohmann::json& aManifest, int aNumber )
     auto comment = aManifest.find( "comment" );
 
     // Typed here, since anyone who can push a tag writes these and a wrong type would throw on every read
-    return aManifest.value( "design_revision", nlohmann::json() ) == aNumber
-           && aManifest.value( "operation", nlohmann::json() ).is_string()
-           && ( comment == aManifest.end() || comment->is_string() );
+    auto operation = aManifest.find( "operation" );
+
+    return MdwGitRecordIs( aManifest, "design_revision", aNumber ) && operation != aManifest.end()
+           && operation->is_string() && ( comment == aManifest.end() || comment->is_string() );
 }
 
 
@@ -112,8 +114,8 @@ ws::Revision baselineRevision( const MDW_GIT_RELEASE& aRelease )
     revision.add_parent_revision_ids( aRelease.commit );
     revision.set_author( MdwValidUtf8( aRelease.releasedBy ) );
     revision.set_timestamp_unix( aRelease.date );
-    revision.set_comment( MdwValidUtf8( aRelease.manifest.value( "comment", std::string() ) ) );
-    *revision.mutable_state() = MdwGitReleasedState();
+    revision.set_comment( MdwValidUtf8( MdwGitRecordText( aRelease.manifest, "comment" ) ) );
+    *revision.mutable_state() = aRelease.newer ? MdwGitUnknownState() : MdwGitReleasedState();
     return revision;
 }
 
@@ -128,7 +130,15 @@ MDW_GIT_LIFECYCLE::MDW_GIT_LIFECYCLE( MDW_GIT_BACKEND& aBackend ) :
 
 std::vector<ws::CustomState> MDW_GIT_LIFECYCLE::States()
 {
-    return MdwGitStates();
+    std::vector<ws::CustomState> states = MdwGitStates();
+
+    // Named for display only; MdwGitStates() lists the states a release can move to
+    ws::CustomState& unknown = states.emplace_back();
+    unknown.set_state_id( MdwGitUnknownState().state_id() );
+    unknown.set_display_name( "Unknown" );
+    unknown.set_description( "Set by a newer version of KiCad, or recorded differently here than by the team" );
+    unknown.set_category( ws::LC_RESTRICTED );
+    return states;
 }
 
 
@@ -255,8 +265,14 @@ ws::WorkspaceError MDW_GIT_LIFECYCLE::Baseline( const mdw::CreateBaselineRequest
 
     for( const MDW_GIT_RELEASE& known : releases.List( std::string(), designRelease ) )
     {
-        if( !known.tampered && known.manifest.value( "operation", std::string() ) == operation )
-            release = known;
+        if( known.tampered || MdwGitRecordText( known.manifest, "operation" ) != operation )
+            continue;
+
+        // Its plan was never checked here, so publishing it would release what this build cannot vouch for
+        if( known.newer && !known.published )
+            return MdwFail( ws::WE_NOT_SUPPORTED, "This release was begun by a newer KiCad, which must finish it" );
+
+        release = known;
     }
 
     MDW_BASELINE_PLAN plan;
@@ -513,17 +529,17 @@ ws::WorkspaceError MDW_GIT_LIFECYCLE::BaselineSource( const std::string& aItemId
 }
 
 
-std::map<std::string, int> MDW_GIT_LIFECYCLE::Baselines( const std::string& aItemId ) const
+std::map<std::string, ws::Revision> MDW_GIT_LIFECYCLE::Baselines( const std::string& aItemId ) const
 {
-    MDW_GIT_REPO&              repo = m_backend.m_repo;
-    MDW_GIT_RELEASES           releases( repo.Handle(), m_backend.m_remote, repo.RemoteName(), DESIGN_KIND );
-    std::map<std::string, int> baselines;
+    MDW_GIT_REPO&                       repo = m_backend.m_repo;
+    MDW_GIT_RELEASES                    releases( repo.Handle(), m_backend.m_remote, repo.RemoteName(), DESIGN_KIND );
+    std::map<std::string, ws::Revision> baselines;
 
     // Oldest first, so a commit released twice keeps its newest number
     for( const MDW_GIT_RELEASE& release : releases.List( std::string(), designRelease ) )
     {
-        if( release.published && release.manifest.value( "item_id", nlohmann::json() ) == aItemId )
-            baselines[release.commit] = release.number;
+        if( release.published && MdwGitRecordIs( release.manifest, "item_id", aItemId ) )
+            baselines[release.commit] = baselineRevision( release );
     }
 
     return baselines;

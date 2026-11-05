@@ -30,6 +30,7 @@
 #include <git/kigit_symbol_split.h>
 #include <mdw/client/mdw_op.h>
 #include <widgets/mdw_part_controller.h>
+#include <mdw_git_repo.h>
 
 #include <json_common.h>
 
@@ -120,21 +121,26 @@ std::optional<mdw::ChangeType> listedChange( const MDW_GIT_LIBRARIAN& aLibrarian
 }
 
 
+std::vector<std::string> refsMatching( git_repository* aRepo, const std::string& aGlob )
+{
+    std::vector<std::string> names;
+    git_reference_iterator*  it = nullptr;
+    const char*              name = nullptr;
+
+    BOOST_REQUIRE_EQUAL( git_reference_iterator_glob_new( &it, aRepo, aGlob.c_str() ), GIT_OK );
+
+    while( git_reference_next_name( &name, it ) == GIT_OK )
+        names.emplace_back( name );
+
+    git_reference_iterator_free( it );
+    return names;
+}
+
+
 /// How many references of aRepo match aGlob
 size_t refCount( git_repository* aRepo, const char* aGlob = "refs/kicad/kept/*" )
 {
-    size_t count = 0;
-
-    git_reference_foreach_glob(
-            aRepo, aGlob,
-            []( const char*, void* aCount )
-            {
-                ++*static_cast<size_t*>( aCount );
-                return 0;
-            },
-            &count );
-
-    return count;
+    return refsMatching( aRepo, aGlob ).size();
 }
 
 
@@ -991,6 +997,184 @@ BOOST_FIXTURE_TEST_CASE( NotForNewDesignsPartIsFlaggedInDesignCheck, TWO_LIBRARI
     const auto& statuses = facts.facts( 0 ).statuses();
     BOOST_CHECK( std::vector<int>( statuses.begin(), statuses.end() )
                  == std::vector<int>{ mdw::PPS_NOT_FOR_NEW_DESIGNS } );
+}
+
+
+/// The record annotated tag aRef carries, and in aTarget the commit it tags
+nlohmann::json tagRecord( git_repository* aRepo, const std::string& aRef, std::string& aTarget )
+{
+    git_object* object = nullptr;
+    BOOST_REQUIRE_EQUAL( git_revparse_single( &object, aRepo, aRef.c_str() ), GIT_OK );
+    KIGIT::GitObjectPtr objectPtr( object );
+    BOOST_REQUIRE( git_object_type( object ) == GIT_OBJECT_TAG );
+
+    const git_tag* tag = reinterpret_cast<const git_tag*>( object );
+    aTarget = git_oid_tostr_s( git_tag_target_id( tag ) );
+    return MdwGitRecordJson( git_tag_message( tag ) );
+}
+
+
+/// Tag aTarget as aRef with aRecord exactly as given, as a hand push or a newer KiCad would
+void plantTag( git_repository* aRepo, const std::string& aRef, const std::string& aTarget,
+               const nlohmann::json& aRecord )
+{
+    git_oid oid;
+    BOOST_REQUIRE_EQUAL( git_oid_fromstr( &oid, aTarget.c_str() ), GIT_OK );
+
+    git_object* target = nullptr;
+    BOOST_REQUIRE_EQUAL( git_object_lookup( &target, aRepo, &oid, GIT_OBJECT_ANY ), GIT_OK );
+    KIGIT::GitObjectPtr targetPtr( target );
+
+    git_signature* tagger = nullptr;
+    BOOST_REQUIRE_EQUAL( git_signature_now( &tagger, "Mallory", "mallory@example.com" ), GIT_OK );
+
+    const std::string message = "Planted\n\nKiCad-MDW-Record: " + aRecord.dump() + "\n";
+    const std::string name = aRef.substr( std::string( "refs/tags/" ).size() );
+    git_oid           created;
+    const int         rc = git_tag_create( &created, aRepo, name.c_str(), target, tagger, message.c_str(), 0 );
+
+    git_signature_free( tagger );
+    BOOST_REQUIRE_EQUAL( rc, GIT_OK );
+}
+
+
+/// Alice's release 1 of C moved to Not for New Designs, so a test can plant the move after it
+class STATE_TAGGED : public ONE_LIBRARIAN
+{
+public:
+    STATE_TAGGED()
+    {
+        mdw::ReleaseRevisionReply released;
+
+        edit( m_alice.Copy() / LIBRARY, C_FILTERS, "C? Capacitor*" );
+        MDW_RESULT result =
+                release( *m_alice.backend, m_alice.Copy() / LIBRARY, C, "", "v1:capacitor-filters", released );
+        BOOST_REQUIRE_MESSAGE( result.IsOk(), result.message );
+
+        result = transitionC( m_alice, "not_for_new_designs", "alice-nrnd-c" );
+        BOOST_REQUIRE_MESSAGE( result.IsOk(), result.message );
+    }
+
+    /// Plant state tag 2 on the remote, its record the first one's after aEdit, and sync Alice to it
+    void PlantNextState( const std::function<void( nlohmann::json& )>& aEdit )
+    {
+        const std::vector<std::string> tags = refsMatching( m_upstreamRepo.get(), "refs/tags/kicad/state/*" );
+        BOOST_REQUIRE_EQUAL( tags.size(), 1u );
+
+        std::string    target;
+        nlohmann::json record = tagRecord( m_upstreamRepo.get(), tags[0], target );
+
+        record["sequence"] = 2;
+        aEdit( record );
+
+        plantTag( m_upstreamRepo.get(), tags[0].substr( 0, tags[0].rfind( '/' ) + 1 ) + "2", target, record );
+        m_alice.SyncOk();
+    }
+};
+
+
+// A state a later KiCad adds must not read as released here
+BOOST_FIXTURE_TEST_CASE( UnknownStateReadsAsRestricted, STATE_TAGGED )
+{
+    PlantNextState(
+            []( nlohmann::json& aRecord )
+            {
+                aRecord["state"] = "withdrawn";
+            } );
+
+    const mdw::LibraryMember member = listMembers( *m_alice.backend ).at( C );
+
+    BOOST_CHECK( member.state().category() == kiapi::workspace::LC_RESTRICTED );
+    BOOST_CHECK_EQUAL( member.state().state_id(), "unknown" );
+}
+
+
+BOOST_FIXTURE_TEST_CASE( NewerSchemaStateReadsAsRestricted, STATE_TAGGED )
+{
+    PlantNextState(
+            []( nlohmann::json& aRecord )
+            {
+                aRecord["state"] = "released";
+                aRecord["schema"] = MDW_GIT_RECORD_SCHEMA + 1;
+            } );
+
+    BOOST_CHECK_EQUAL( listMembers( *m_alice.backend ).at( C ).state().state_id(), "unknown" );
+    BOOST_CHECK( !transitionC( m_alice, "obsolete", "alice-obsoletes-c" ).IsOk() );
+}
+
+
+// Records made before the schema key existed still count, and an operation of the wrong type must not throw
+BOOST_FIXTURE_TEST_CASE( RecordWithoutSchemaReadsAsSchemaOne, STATE_TAGGED )
+{
+    PlantNextState(
+            []( nlohmann::json& aRecord )
+            {
+                aRecord.erase( "schema" );
+                aRecord["state"] = "obsolete";
+                aRecord["operation"] = 7;
+            } );
+
+    BOOST_CHECK_EQUAL( listMembers( *m_alice.backend ).at( C ).state().state_id(), "obsolete" );
+
+    MDW_RESULT moved = transitionC( m_alice, "released", "alice-rereleases-c" );
+    BOOST_CHECK_MESSAGE( moved.IsOk(), moved.message );
+}
+
+
+// A schema too large for an int is still newer, so its record must not be skipped as malformed
+BOOST_AUTO_TEST_CASE( HugeSchemaReadsAsNewer )
+{
+    BOOST_CHECK_GT( MdwGitRecordSchema( { { "schema", 18446744073709551615ULL } } ), MDW_GIT_RECORD_SCHEMA );
+}
+
+
+// A retry finishes its own unpublished move, which must not be one this build cannot read
+BOOST_FIXTURE_TEST_CASE( RetryRefusesAnUnreadableLocalMove, STATE_TAGGED )
+{
+    const std::vector<std::string> tags = refsMatching( m_upstreamRepo.get(), "refs/tags/kicad/state/*" );
+    BOOST_REQUIRE_EQUAL( tags.size(), 1u );
+
+    std::string    target;
+    nlohmann::json record = tagRecord( m_upstreamRepo.get(), tags[0], target );
+
+    record["sequence"] = 2;
+    record["state"] = "obsolete";
+    record["operation"] = "alice-retry";
+    record["schema"] = MDW_GIT_RECORD_SCHEMA + 1;
+
+    git_repository* copy = nullptr;
+    BOOST_REQUIRE_EQUAL( git_repository_open( &copy, m_alice.Copy().string().c_str() ), GIT_OK );
+    KIGIT::GitRepositoryPtr copyPtr( copy );
+
+    plantTag( copy, tags[0].substr( 0, tags[0].rfind( '/' ) + 1 ) + "2", target, record );
+
+    BOOST_CHECK( !transitionC( m_alice, "obsolete", "alice-retry" ).IsOk() );
+    BOOST_CHECK_EQUAL( refCount( m_upstreamRepo.get(), "refs/tags/kicad/state/*" ), 1u );
+}
+
+
+// The team's newest release is the one that moves, so one this copy holds differently stops every move
+BOOST_FIXTURE_TEST_CASE( DivergedNewestReleaseStopsTransitions, STATE_TAGGED )
+{
+    const std::vector<std::string> tags = refsMatching( m_upstreamRepo.get(), "refs/tags/kicad/rel/*" );
+    BOOST_REQUIRE_EQUAL( tags.size(), 1u );
+
+    std::string       target;
+    nlohmann::json    record = tagRecord( m_upstreamRepo.get(), tags[0], target );
+    const std::string next = tags[0].substr( 0, tags[0].rfind( '/' ) + 1 ) + "2";
+
+    git_repository* copy = nullptr;
+    BOOST_REQUIRE_EQUAL( git_repository_open( &copy, m_alice.Copy().string().c_str() ), GIT_OK );
+    KIGIT::GitRepositoryPtr copyPtr( copy );
+
+    record["revision"] = 2;
+    plantTag( copy, next, target, record );
+    record["schema"] = MDW_GIT_RECORD_SCHEMA + 1;
+    plantTag( m_upstreamRepo.get(), next, target, record );
+    m_alice.SyncOk();
+
+    BOOST_CHECK_EQUAL( listMembers( *m_alice.backend ).at( C ).state().state_id(), "unknown" );
+    BOOST_CHECK( !transitionC( m_alice, "obsolete", "alice-obsoletes-c" ).IsOk() );
 }
 
 

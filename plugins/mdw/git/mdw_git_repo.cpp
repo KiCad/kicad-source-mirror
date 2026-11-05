@@ -40,7 +40,9 @@
 #include <git2.h>
 
 #include <algorithm>
+#include <cstdint>
 #include <cstring>
+#include <limits>
 
 namespace fs = std::filesystem;
 
@@ -61,8 +63,11 @@ std::string MdwGitRecordMessage( const std::string& aSubject, const std::string&
     if( !aBody.empty() )
         message += aBody + "\n\n";
 
+    nlohmann::json record = aJson;
+    record["schema"] = MDW_GIT_RECORD_SCHEMA;
+
     // JSON escapes a newline inside a string, so the record stays one line whatever it holds
-    return message + RECORD_TRAILER + aJson.dump( -1, ' ', false, nlohmann::json::error_handler_t::replace ) + "\n";
+    return message + RECORD_TRAILER + record.dump( -1, ' ', false, nlohmann::json::error_handler_t::replace ) + "\n";
 }
 
 
@@ -79,7 +84,39 @@ nlohmann::json MdwGitRecordJson( const std::string& aMessage )
     nlohmann::json record =
             nlohmann::json::parse( aMessage.substr( start, aMessage.find( '\n', start ) - start ), nullptr, false );
 
-    return record.is_discarded() ? nlohmann::json() : record;
+    return record.is_discarded() ? nlohmann::json() : std::move( record );
+}
+
+
+int MdwGitRecordSchema( const nlohmann::json& aRecord )
+{
+    if( !aRecord.is_object() )
+        return 0;
+
+    auto schema = aRecord.find( "schema" );
+
+    if( schema == aRecord.end() )
+        return 1;
+
+    // The parser reads every non-negative integer as unsigned
+    if( !schema->is_number_unsigned() )
+        return 0;
+
+    return static_cast<int>( std::min<std::uint64_t>( schema->get<std::uint64_t>(), std::numeric_limits<int>::max() ) );
+}
+
+
+bool MdwGitRecordIs( const nlohmann::json& aRecord, const char* aKey, const nlohmann::json& aValue )
+{
+    auto it = aRecord.find( aKey );
+    return it != aRecord.end() && *it == aValue;
+}
+
+
+std::string MdwGitRecordText( const nlohmann::json& aRecord, const char* aKey )
+{
+    auto it = aRecord.find( aKey );
+    return it != aRecord.end() && it->is_string() ? it->get<std::string>() : std::string();
 }
 
 

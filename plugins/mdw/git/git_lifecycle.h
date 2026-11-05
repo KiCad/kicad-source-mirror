@@ -92,9 +92,9 @@ public:
     kiapi::workspace::WorkspaceError BaselineSource( const std::string& aItemId, const std::string& aRevisionId,
                                                      bool aCreating, MDW_BASELINE_SOURCE& aOut ) override;
 
-    /// The number of the newest published design release of project item aItemId tagging each commit, read from
-    /// the local tags and their mirrors; call with the repository open
-    std::map<std::string, int> Baselines( const std::string& aItemId ) const;
+    /// The newest published design release of project item aItemId tagging each commit, read from the local tags and
+    /// their mirrors; call with the repository open
+    std::map<std::string, kiapi::workspace::Revision> Baselines( const std::string& aItemId ) const;
 
     /// The fetch refspec that mirrors the remote's design releases, which tells a published one from a local one
     std::string MirrorRefspec() const;

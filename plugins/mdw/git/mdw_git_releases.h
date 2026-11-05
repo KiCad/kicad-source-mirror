@@ -60,6 +60,7 @@ struct MDW_GIT_RELEASE
     bool           published = false; ///< The remote held this tag object when last seen
     bool           tampered = false;  ///< The remote holds another object under this tag's name
     std::string    stateId; ///< A part release's state as its state tags moved it; empty until they are read
+    bool           newer = false; ///< Written under a record schema this build does not know
 };
 
 
@@ -72,11 +73,17 @@ std::vector<kiapi::workspace::CustomState> MdwGitStates();
 /// The state git names aStateId, or nothing for one it does not know
 std::optional<kiapi::workspace::LifecycleState> MdwGitState( const std::string& aStateId );
 
+/// The restricted state a release reads as when a newer KiCad wrote it or its state, never a transition target
+kiapi::workspace::LifecycleState MdwGitUnknownState();
+
 /// How every reply names design release aNumber
 std::string MdwGitBaselineLabel( int aNumber );
 
 /// Part release aRelease as a revision, which is the commit holding the released member
 kiapi::workspace::Revision MdwGitPartRevision( const MDW_GIT_RELEASE& aRelease );
+
+/// The state of part release aRelease, unknown for one written by a newer KiCad or in a state this build does not know
+kiapi::workspace::LifecycleState MdwGitPartState( const MDW_GIT_RELEASE& aRelease );
 
 
 class MDW_GIT_RELEASES
@@ -88,7 +95,8 @@ public:
     MDW_GIT_RELEASES( git_repository* aRepo, MDW_GIT_REMOTE& aRemote, const std::string& aRemoteName,
                       const std::string& aKind );
 
-    /// The releases under aScope whose manifest aValid accepts, oldest first
+    /// The releases under aScope whose manifest aValid accepts, oldest first. A release of a newer record schema
+    /// is listed whenever it names the tagged commit, marked newer and unchecked by aValid
     std::vector<MDW_GIT_RELEASE> List( const std::string& aScope, const VALID& aValid ) const;
 
     /// Mirror the remote's releases of this kind, then Adopt

@@ -120,6 +120,15 @@ std::optional<ws::LifecycleState> MdwGitState( const std::string& aStateId )
 }
 
 
+ws::LifecycleState MdwGitUnknownState()
+{
+    ws::LifecycleState state;
+    state.set_state_id( "unknown" );
+    state.set_category( ws::LC_RESTRICTED );
+    return state;
+}
+
+
 std::string MdwGitBaselineLabel( int aNumber )
 {
     return "Baseline " + std::to_string( aNumber );
@@ -144,8 +153,20 @@ ws::Revision MdwGitPartRevision( const MDW_GIT_RELEASE& aRelease )
     revision.set_comment( MdwValidUtf8( text( "comment" ) ) );
     revision.set_content_digest( text( "content_digest" ) );
     revision.set_member_digest( text( "member_digest" ) );
-    *revision.mutable_state() = MdwGitState( aRelease.stateId ).value_or( MdwGitReleasedState() );
+    *revision.mutable_state() = MdwGitPartState( aRelease );
     return revision;
+}
+
+
+ws::LifecycleState MdwGitPartState( const MDW_GIT_RELEASE& aRelease )
+{
+    if( aRelease.newer )
+        return MdwGitUnknownState();
+
+    if( aRelease.stateId.empty() )
+        return MdwGitReleasedState();
+
+    return MdwGitState( aRelease.stateId ).value_or( MdwGitUnknownState() );
 }
 
 
@@ -177,10 +198,13 @@ std::vector<MDW_GIT_RELEASE> MDW_GIT_RELEASES::List( const std::string& aScope, 
             continue;
 
         nlohmann::json manifest = MdwGitRecordJson( tag->message );
+        const int      schema = MdwGitRecordSchema( manifest );
+        const bool     newer = schema > MDW_GIT_RECORD_SCHEMA;
 
-        // Anyone who can push a tag writes these, so a manifest naming another commit is no release at all
-        if( !manifest.is_object() || !manifest.contains( "revision_id" ) || manifest["revision_id"] != tag->target
-            || !aValid( manifest, number ) )
+        // Anyone who can push a tag writes these, so a manifest naming another commit is no release at all. A newer
+        // schema may lay out the rest differently, so only that is checked
+        if( schema == 0 || !MdwGitRecordIs( manifest, "revision_id", tag->target )
+            || ( !newer && !aValid( manifest, number ) ) )
         {
             std::fprintf( stderr, "kicad-mdw-git: %s is not a release, skipped\n", ref.name.c_str() );
             continue;
@@ -194,6 +218,7 @@ std::vector<MDW_GIT_RELEASE> MDW_GIT_RELEASES::List( const std::string& aScope, 
         release.manifest = std::move( manifest );
         release.releasedBy = tag->taggerName;
         release.date = tag->time;
+        release.newer = newer;
 
         std::optional<std::string> mirrored =
                 GetGitBackend()->ReadReference( m_repo, trackingRoot() + ref.name.substr( tagRoot().size() ) );
