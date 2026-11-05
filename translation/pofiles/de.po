@@ -41,8 +41,9 @@ msgstr ""
 "Project-Id-Version: KiCad i18n Deutsch\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-11-02 13:51+0000\n"
-"Last-Translator: \"Pferd O.\" <pferdob@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-11-06 07:51+0000\n"
+"Last-Translator: Frank Sonnenberg "
+"<audiofrank@users.noreply.hosted.weblate.org>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/kicad/master-"
 "source/de/>\n"
 "Language: de\n"
@@ -50,7 +51,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.11.dev0\n"
+"X-Generator: Weblate 2026.11.2.dev0\n"
 "X-Poedit-Basepath: ../../../../../../mnt/kicad\n"
 "X-Poedit-KeywordsList: _;_HKI\n"
 "X-Poedit-SourceCharset: UTF-8\n"
@@ -2311,9 +2312,9 @@ msgid "%s is busy with an earlier request"
 msgstr ""
 
 #: common/database/db_backend_support.cpp:46
-#, fuzzy, c-format
+#, c-format, fuzzy
 msgid "could not start a thread to read %s"
-msgstr "Konnte nicht zu Remote-Branch zurücksetzen: %s"
+msgstr "konnte keinen Thread zum Lesen starten %s"
 
 #: common/database/db_backend_support.cpp:50
 #, fuzzy, c-format
@@ -11724,9 +11725,9 @@ msgid ""
 msgstr ""
 
 #: common/git/libgit_backend.cpp:1413 common/git/libgit_backend.cpp:1420
-#, fuzzy, c-format
+#, c-format
 msgid "Could not switch to the branch '%s'."
-msgstr "Konnte nicht zu Remote-Branch zurücksetzen: %s"
+msgstr "Konnte nicht zu Remote-Zweig wechseln: %s"
 
 #: common/git/libgit_backend.cpp:1639
 #, c-format
@@ -11756,9 +11757,9 @@ msgid "Could not create the branch '%s'."
 msgstr "Kaonte Verzeichnis \"%s\" nicht erstellen."
 
 #: common/git/libgit_backend.cpp:1727
-#, fuzzy
 msgid "Could not check out the remote branch, so nothing was changed."
-msgstr "Konnte nicht zu Remote-Branch zurücksetzen: %s"
+msgstr ""
+"Konnte den Remote-Zweig nicht auschecken, weshalb nichts geändert wurde."
 
 #: common/git/libgit_backend.cpp:1728
 msgid ""
@@ -11775,7 +11776,7 @@ msgid ""
 "Nothing to pull: the remote has no branch matching the current local branch."
 msgstr ""
 "Es gibt nichts abzurufen: der Remote hat keinen Zweig, der zum aktuellen, "
-"lokalen Branch passt."
+"lokalen Zweig passt."
 
 #: common/git/libgit_backend.cpp:1838
 #, c-format
@@ -11894,7 +11895,9 @@ msgstr ""
 #: common/git/libgit_backend.cpp:2350 common/git/libgit_backend.cpp:2359
 #, fuzzy
 msgid "Could not rebase your commits onto the fetched changes."
-msgstr "Konnte nicht zu Remote-Branch zurücksetzen: %s"
+msgstr ""
+"Konnte ihre Commits nicht als neue Basis auf den abgerufenen Änderungen "
+"erstellen."
 
 #: common/git/libgit_backend.cpp:2367
 #, fuzzy
@@ -37306,7 +37309,7 @@ msgstr "Aktualisierung der Bibliothek mit verflachtem Symbol fehlgeschlagen"
 #: eeschema/tools/symbol_editor_control.cpp:1092
 #, fuzzy
 msgid "Switch to Tab"
-msgstr "Zum Branch wechseln"
+msgstr "Zum Reiter wechseln"
 
 #: eeschema/tools/symbol_editor_control.cpp:1145
 msgid "Select a library to compare against a file."
