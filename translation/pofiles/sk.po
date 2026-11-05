@@ -16,7 +16,7 @@ msgstr ""
 "Project-Id-Version: kicad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-10-31 00:51+0000\n"
+"PO-Revision-Date: 2026-11-06 07:51+0000\n"
 "Last-Translator: EdizonTN <edizontn@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Slovak <https://hosted.weblate.org/projects/kicad/master-"
 "source/sk/>\n"
@@ -25,7 +25,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=((n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2);\n"
-"X-Generator: Weblate 2026.11.dev0\n"
+"X-Generator: Weblate 2026.11.2.dev0\n"
 "X-Poedit-Basepath: /home/slavko/projekty/svn/kicad-20100408\n"
 "X-Poedit-KeywordsList: _\n"
 "X-Poedit-SearchPath-0: pcbnew\n"
@@ -2181,19 +2181,24 @@ msgstr "&Nie"
 
 #: common/database/access_engine_mutex.cpp:42
 msgid "The Access database engine is busy with another library"
-msgstr ""
+msgstr "Databázový nástroj Access je zaneprázdnený inou knižnicou"
 
 #: common/database/ace_backend.cpp:1633
 msgid ""
 "still checking for the Microsoft Access Database Engine; try again in a "
 "moment"
 msgstr ""
+"stále prebieha kontrola súčasti Microsoft Access Database Engine; skúste to "
+"znova o chvíľu"
 
 #: common/database/ace_backend.cpp:1639
 msgid ""
 "the Microsoft Access Database Engine (64-bit) is not installed; download it "
 "from https://www.microsoft.com/en-us/download/details.aspx?id=54920"
 msgstr ""
+"Microsoft Access Database Engine (64-bit) nie je nainštalovaný; je možné ho "
+"stiahnuť z adresy https://www.microsoft.com/en-us/download/"
+"details.aspx?id=54920"
 
 #: common/database/ace_backend.cpp:1677 common/database/sqlite_backend.cpp:991
 #, fuzzy, c-format
@@ -2203,12 +2208,12 @@ msgstr "Súbor '%s' nebol nájdený.\n"
 #: common/database/ace_backend.cpp:1681
 #, c-format
 msgid "database file %s is locked by another user"
-msgstr ""
+msgstr "databázový súbor %s je uzamknutý iným používateľom"
 
 #: common/database/ace_backend.cpp:1685
 #, c-format
 msgid "the password for database file %s is missing or wrong"
-msgstr ""
+msgstr "heslo pre databázový súbor %s chýba alebo je nesprávne"
 
 #: common/database/ace_backend.cpp:1689
 #, fuzzy, c-format
@@ -2227,17 +2232,17 @@ msgstr "Bez pripojenia k databáze"
 
 #: common/database/ace_backend.cpp:1829 common/database/sqlite_backend.cpp:1096
 msgid "no database file is set"
-msgstr ""
+msgstr "nie je nastavený databázový súbor"
 
 #: common/database/ace_backend.cpp:2084
 #, c-format
 msgid "the read of table %s was stopped"
-msgstr ""
+msgstr "čítanie tabuľky %s bolo zastavené"
 
 #: common/database/ace_backend.cpp:2265
 #, c-format
 msgid "table %s in database file %s is being modified by another user"
-msgstr ""
+msgstr "tabuľka %s v databázový súbor %s je upravovaná iným používateľom"
 
 #: common/database/database_backend.cpp:59
 #, fuzzy, c-format
@@ -2252,12 +2257,12 @@ msgstr "neznámy prekovu typu %d"
 #: common/database/db_backend_support.cpp:38
 #, c-format
 msgid "still waiting on an earlier request for %s"
-msgstr ""
+msgstr "stále čakám na skoršiu požiadavku týkajúcu sa %s"
 
 #: common/database/db_backend_support.cpp:42
 #, c-format
 msgid "%s is busy with an earlier request"
-msgstr ""
+msgstr "%s je zaneprázdnený skoršou požiadavkou"
 
 #: common/database/db_backend_support.cpp:46
 #, fuzzy, c-format
@@ -2271,12 +2276,12 @@ msgstr "Nepodarilo sa vymazať '%s'"
 
 #: common/database/db_backend_support.cpp:91
 msgid "the rows read from the database were not accepted"
-msgstr ""
+msgstr "riadky načítané z databázy neboli prijaté"
 
 #: common/database/sqlite_backend.cpp:994
 #, c-format
 msgid "database file %s is locked by another program (%s)"
-msgstr ""
+msgstr "databázový súbor %s je uzamknutý iným programom (%s)"
 
 #: common/database/sqlite_backend.cpp:998
 #, c-format
@@ -2284,6 +2289,9 @@ msgid ""
 "database file %s uses write-ahead logging on a network drive, which SQLite "
 "cannot read safely; set journal_mode=DELETE on the database"
 msgstr ""
+"databázový súbor %s používa režim WAL (Write-Ahead Logging) na sieťovom "
+"disku, ktorý SQLite nedokáže bezpečne spracovať; nastavte pre databázu "
+"journal_mode=DELETE"
 
 #: common/database/sqlite_backend.cpp:1003
 #, fuzzy, c-format
@@ -4329,10 +4337,17 @@ msgid ""
 "Where both changed the same thing, your version is kept.\n"
 "Pick a side to take that version whole instead."
 msgstr ""
+"\n"
+"\n"
+"Obe strany túto položku zmenili a ich úpravy sú zlúčené.\n"
+"V prípadoch, keď obe strany zmenili tú istú vec, sa zachováva vaša verzia.\n"
+"Môžete si vybrať jednu zo strán a prevziať celú jej verziu."
 
 #: common/dialogs/dialog_kicad_merge_3way.cpp:447
 msgid "Pick Ours, Theirs, or Ancestor to preview and keep that version."
 msgstr ""
+"Vybrať možnosť našu verziu, ich verziu alebo pôvodnú verziu, pre zobrazenie "
+"ukážky a ponechanie vybranej verzie."
 
 #: common/dialogs/dialog_kicad_merge_3way_base.cpp:19
 msgid "Resolve each conflict by picking which side to keep, then click Apply."
@@ -5023,7 +5038,7 @@ msgstr "Kľúčová prístupová fráza:"
 
 #: common/dialogs/git/dialog_git_credentials.cpp:115
 msgid "Leave empty if the key has no passphrase."
-msgstr ""
+msgstr "Ak kľúč nemá prístupovú frázu, nechajte pole prázdne."
 
 #: common/dialogs/git/dialog_git_credentials.cpp:119
 #: common/dialogs/git/dialog_git_credentials_base.cpp:51
@@ -5072,15 +5087,17 @@ msgstr "Vyžaduje sa overenie v Gite"
 #: common/dialogs/git/dialog_git_identity_base.cpp:19
 msgid "Commits record who made them. Enter the name and email to use."
 msgstr ""
+"V Commitoch jej zaznamenané, kto ich vytvoril. Zadajte meno a e-mail, ktoré "
+"sa majú použiť."
 
 #: common/dialogs/git/dialog_git_identity_base.cpp:40
 #: common/dialogs/git/panel_git_repository_base.cpp:35
 msgid "Email:"
-msgstr ""
+msgstr "Email:"
 
 #: common/dialogs/git/dialog_git_identity_base.h:44
 msgid "Introduce Yourself"
-msgstr ""
+msgstr "Napíšte niečo o sebe"
 
 #: common/dialogs/git/dialog_git_new_tag.cpp:47
 #, fuzzy
@@ -5103,6 +5120,7 @@ msgstr "Správy:"
 #: common/dialogs/git/dialog_git_new_tag_base.cpp:43
 msgid "A message makes an annotated tag. Leave it empty for a plain tag."
 msgstr ""
+"Správa vytvára anotovanú značku. Ak ostane prázdna, vznikne obyčajná značka."
 
 #: common/dialogs/git/dialog_git_new_tag_base.h:44
 #, fuzzy
@@ -5127,12 +5145,12 @@ msgstr "Zadať názov novej šablóny:"
 
 #: common/dialogs/git/dialog_git_remote.cpp:60
 msgid "Enter the remote's URL."
-msgstr ""
+msgstr "Zadať URL adresu vzdialeného úložiska."
 
 #: common/dialogs/git/dialog_git_remote_base.cpp:34
 #: common/dialogs/git/panel_git_remotes_base.cpp:47
 msgid "URL:"
-msgstr ""
+msgstr "URL:"
 
 #: common/dialogs/git/dialog_git_repository.cpp:65
 #: common/dialogs/git/dialog_git_repository.cpp:325
@@ -5301,7 +5319,7 @@ msgstr "Repozitár"
 #: common/dialogs/git/git_advanced_dialog.cpp:460
 #: common/dialogs/git/git_status_entries.cpp:1015
 msgid "BASE (HEAD)"
-msgstr ""
+msgstr "BASE (HEAD)"
 
 #: common/dialogs/git/git_advanced_dialog.cpp:460
 #: common/dialogs/git/panel_git_history.cpp:698
@@ -5337,18 +5355,22 @@ msgstr "Nebolo možné načítať vzdialenú vetvu."
 msgid ""
 "The branch or its last commit changed. Select the commit to amend again."
 msgstr ""
+"Vetva alebo jej posledný commit sa zmenili. Vyberte commit, ktorý chcete "
+"znova upraviť."
 
 #: common/dialogs/git/git_commit_pane.cpp:121
 msgid "Switch to a branch before amending its last commit."
-msgstr ""
+msgstr "Pred úpravou posledného commitu vetvy na túto vetvu prejdite."
 
 #: common/dialogs/git/git_commit_pane.cpp:124
 msgid "Finish or abandon the current Git operation before amending a commit."
 msgstr ""
+"Pred úpravou posledného commitu dokončite alebo zrušte aktuálnu operáciu v "
+"Gite."
 
 #: common/dialogs/git/git_commit_pane.cpp:127
 msgid "Only an unpushed commit can be amended."
-msgstr ""
+msgstr "Upraviť možno len commit, ktorý ešte nebol odoslaný (pushnutý)."
 
 #: common/dialogs/git/git_commit_pane.cpp:144
 #, fuzzy, c-format
@@ -5368,7 +5390,7 @@ msgstr "Nebolo možné obnoviť vzdialenú vetvu: %s"
 
 #: common/dialogs/git/git_commit_pane.cpp:207
 msgid "Summarize your changes..."
-msgstr ""
+msgstr "Stručný prehľad zmien..."
 
 #: common/dialogs/git/git_commit_pane.cpp:208
 #, fuzzy
@@ -5389,7 +5411,7 @@ msgstr "Commit-núť zmeny"
 
 #: common/dialogs/git/git_commit_pane.cpp:281
 msgid "Show what changed in the selected file. Pick a file in the list first."
-msgstr ""
+msgstr "Zobraziť zmeny vo vybranom súbore. Najprv vybrať súbor zo zoznamu."
 
 #: common/dialogs/git/git_commit_pane.cpp:291
 #, fuzzy
@@ -5416,6 +5438,9 @@ msgid ""
 "interrupted. Abandon it to go back to the last commit, or finish it with the "
 "program that started it."
 msgstr ""
+"Tento projekt má rozpracovanú operáciu %s, ktorá bola spustená mimo KiCadu "
+"alebo bola prerušená. Zrušte ju a vráťte sa k poslednému potvrdenému stavu "
+"(commitu), alebo ju dokončite pomocou programu, ktorý ju spustil."
 
 #: common/dialogs/git/git_commit_pane.cpp:585
 #: common/dialogs/git/git_commit_pane.cpp:1385
@@ -5424,27 +5449,35 @@ msgid ""
 "be committed or pushed from here. In the Advanced Git window, choose "
 "Branches and double click a branch to go back to it."
 msgstr ""
+"Tento projekt zobrazuje starý snímok (snapshot), nie vetvu, preto z neho nie "
+"je možné vykonať commit ani push. V okne \"Advanced Git“ vyberte položku "
+"Vetvy a dvojitým kliknutím na konkrétnu vetvu sa k nej vráťte."
 
 #: common/dialogs/git/git_commit_pane.cpp:597
 #: common/dialogs/git/git_commit_pane.cpp:661
 msgid "Version control is turned off in Preferences."
-msgstr ""
+msgstr "Správa verzií je v nastaveniach vypnutá."
 
 #: common/dialogs/git/git_commit_pane.cpp:604
 msgid ""
 "This project is not under version control. To set it up, right click the "
 "project in the project manager and choose Version Control."
 msgstr ""
+"Tento projekt nie je pod správou verzií. Ak ju chcete nastaviť, kliknite "
+"pravým tlačidlom myši na projekt v správcovi projektov a vyberte možnosť "
+"Správa verzií."
 
 #: common/dialogs/git/git_commit_pane.cpp:607
 msgid ""
 "The tracked branch has changes this project does not. Get Changes brings "
 "them in."
 msgstr ""
+"Sledovaná vetva obsahuje zmeny, ktoré v tomto projekte chýbajú. Funkcia „"
+"Získať zmeny“ (Get Changes) ich do projektu zahrnie."
 
 #: common/dialogs/git/git_commit_pane.cpp:609
 msgid "Committed changes are waiting to be pushed."
-msgstr ""
+msgstr "Potvrdené zmeny čakajú na odoslanie."
 
 #: common/dialogs/git/git_commit_pane.cpp:611
 #: common/dialogs/git/git_commit_pane_base.cpp:93
@@ -5454,7 +5487,7 @@ msgstr ": (žiadne zmeny)"
 
 #: common/dialogs/git/git_commit_pane.cpp:740
 msgid "Open Advanced Git Window..."
-msgstr ""
+msgstr "Otvoriť rozšírené okno Git-u..."
 
 #: common/dialogs/git/git_commit_pane.cpp:751
 #, fuzzy
@@ -5478,7 +5511,7 @@ msgstr "&Rebase"
 
 #: common/dialogs/git/git_commit_pane.cpp:806 common/git/libgit_backend.cpp:476
 msgid "cherry-pick"
-msgstr ""
+msgstr "cherry-pick"
 
 #: common/dialogs/git/git_commit_pane.cpp:807 common/git/libgit_backend.cpp:474
 #, fuzzy
@@ -5502,7 +5535,7 @@ msgstr "Ukončiť"
 
 #: common/dialogs/git/git_commit_pane.cpp:819
 msgid "Abandon Cherry-pick"
-msgstr ""
+msgstr "Ukončiť Cherry-pick"
 
 #: common/dialogs/git/git_commit_pane.cpp:820
 #, fuzzy
@@ -5523,7 +5556,7 @@ msgstr "Zreťazenie spojov"
 
 #: common/dialogs/git/git_commit_pane.cpp:853
 msgid "The tracked branch has commits this project does not have."
-msgstr ""
+msgstr "Sledovaná vetva obsahuje commity, ktoré tento projekt nemá."
 
 #: common/dialogs/git/git_commit_pane.cpp:867
 #: common/dialogs/git/git_commit_pane_base.cpp:118
@@ -5536,28 +5569,31 @@ msgstr "&Odovzdať"
 
 #: common/dialogs/git/git_commit_pane.cpp:880
 msgid "Amend"
-msgstr ""
+msgstr "Upraviť posledný commit"
 
 #: common/dialogs/git/git_commit_pane.cpp:881
 msgid "Amend and Push"
-msgstr ""
+msgstr "Upraviť posledný commit a push-núť"
 
 #: common/dialogs/git/git_commit_pane.cpp:886
 msgid ""
 "This commit can no longer be amended. Untick Amend to start a new commit."
 msgstr ""
+"Tento commit už nie je možné upraviť. Zrušte zaškrtnutie možnosti „Upraviť "
+"posledný commit“, ak chcete vytvoriť nový commit."
 
 #: common/dialogs/git/git_commit_pane.cpp:888
 msgid "Write a summary to amend the last commit."
-msgstr ""
+msgstr "Napíšte súhrn na úpravu posledného commitu."
 
 #: common/dialogs/git/git_commit_pane.cpp:897
 msgid "Write a summary to commit."
-msgstr ""
+msgstr "Napísať súhrn posledného commitu."
 
 #: common/dialogs/git/git_commit_pane.cpp:899
 msgid "Name the new branch, or untick Create a new branch."
 msgstr ""
+"Pomenovať novú vetvu alebo zrušiť zaškrtnutie možnosti Vytvoriť novú vetvu."
 
 #: common/dialogs/git/git_commit_pane.cpp:909
 #, fuzzy
@@ -6062,7 +6098,6 @@ msgid "Commit Options"
 msgstr "Možnosti kamery"
 
 #: common/dialogs/git/git_commit_pane_base.cpp:57
-#, fuzzy
 msgid "Amend last commit"
 msgstr "Upraviť posledný commit"
 
@@ -11543,12 +11578,11 @@ msgstr "Súčiastky v týchto dvoch oblastiach sa nepodarilo spárovať."
 
 #: common/git/libgit_backend.cpp:757
 msgid "Cannot amend: the branch has no commits yet."
-msgstr "Nie je možné zmeniť: vetva ešte nemá žiadne commit-y."
+msgstr "Nie je možné upraviť posledný commit: vetva ešte nemá žiadne commit-y."
 
 #: common/git/libgit_backend.cpp:831
-#, fuzzy
 msgid "Could not amend the commit."
-msgstr "Nebolo možné vytvoriť commit zo zlúčenia: %s"
+msgstr "Nebolo možné upraviť posledný commit."
 
 #: common/git/libgit_backend.cpp:840
 msgid ""
