@@ -146,6 +146,10 @@ void TEARDROP_MANAGER::ensureCopperIndex() const
                 if( aItem->Type() == PCB_GROUP_T )
                     return;
 
+                // A reference image never plots, whatever layer it sits on
+                if( aItem->Type() == PCB_REFERENCE_IMAGE_T )
+                    return;
+
                 if( aItem->Type() == PCB_ZONE_T && !static_cast<ZONE*>( aItem )->IsTeardropArea() )
                     return;
 

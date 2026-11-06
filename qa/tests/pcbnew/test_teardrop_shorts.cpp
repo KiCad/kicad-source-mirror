@@ -303,3 +303,37 @@ BOOST_AUTO_TEST_CASE( CommitReportsTeardropSideEffects )
         BOOST_CHECK( !commit.PushStagedSideEffects() );
     }
 }
+
+
+BOOST_AUTO_TEST_CASE( TeardropsIgnoreReferenceImageOnCopperLayer )
+{
+    SETTINGS_MANAGER       settingsManager;
+    std::unique_ptr<BOARD> board;
+
+    KI_TEST::LoadBoard( settingsManager, wxT( "issue25955/issue25955" ), board );
+    board->BuildConnectivity();
+
+    TOOL_MANAGER toolMgr;
+    toolMgr.SetEnvironment( board.get(), nullptr, nullptr, nullptr, nullptr );
+
+    KI_TEST::DUMMY_TOOL* dummyTool = new KI_TEST::DUMMY_TOOL();
+    toolMgr.RegisterTool( dummyTool );
+
+    BOARD_COMMIT     commit( dummyTool );
+    TEARDROP_MANAGER teardropMgr( board.get(), &toolMgr );
+
+    teardropMgr.UpdateTeardrops( commit, nullptr, nullptr, true );
+
+    if( !commit.Empty() )
+        commit.Push( wxT( "Add teardrops" ), SKIP_UNDO | SKIP_SET_DIRTY );
+
+    int teardrops = 0;
+
+    for( ZONE* zone : board->Zones() )
+    {
+        if( zone->IsTeardropArea() )
+            teardrops++;
+    }
+
+    BOOST_CHECK_GT( teardrops, 0 );
+}
