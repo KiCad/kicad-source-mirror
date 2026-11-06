@@ -58,6 +58,7 @@
 #include <geometry/shape_line_chain.h>
 #include <project.h>
 #include <pcb_text.h>
+#include <pcb_textbox.h>
 #include <project/net_settings.h>
 #include <settings/settings_manager.h>
 #include <zone.h>
@@ -2147,6 +2148,33 @@ BOOST_AUTO_TEST_CASE( SharedComponentBodyModelEmbeddedOnce )
 
     for( const FP_3DMODEL& model : footprint->Models() )
         BOOST_CHECK_EQUAL( model.m_Filename, file->GetLink() );
+}
+
+
+// https://gitlab.com/kicad/code/kicad/-/issues/25993
+// Frame of a footprint rotated 180 degrees swung 23 mm away from its anchor
+BOOST_AUTO_TEST_CASE( FramedDesignatorStaysBesideRotatedFootprint )
+{
+    std::string dataPath = KI_TEST::GetPcbnewTestDataDir() + "plugins/altium/issue25993/400151_reduced.PcbDoc";
+
+    std::unique_ptr<BOARD> board = m_altiumPlugin.LoadBoard( dataPath, nullptr );
+
+    BOOST_REQUIRE_EQUAL( board->Footprints().size(), 1 );
+
+    FOOTPRINT*   footprint = board->Footprints().front();
+    PCB_TEXTBOX* frame = nullptr;
+
+    for( BOARD_ITEM* item : footprint->GraphicalItems() )
+    {
+        if( item->Type() == PCB_TEXTBOX_T )
+            frame = static_cast<PCB_TEXTBOX*>( item );
+    }
+
+    BOOST_REQUIRE( frame );
+    BOOST_REQUIRE( frame->GetDrawRotation().IsZero() );
+
+    // Unrotated text starts at the frame's left edge, anchored at the footprint X
+    BOOST_CHECK_SMALL( frame->GetBoundingBox().GetLeft() - footprint->GetPosition().x, pcbIUScale.mmToIU( 1.0 ) );
 }
 
 
