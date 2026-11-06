@@ -6,13 +6,14 @@
 # dsa-t <dudesuchamazing@gmail.com>, 2026.
 # Damjan Prerad <damjan@kipro-pcb.com>, 2026.
 # Damjan <damjanovmail@gmail.com>, 2026.
+# Damjan <damjan_prerad@users.noreply.hosted.weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: KiCad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-07-16 07:13+0000\n"
-"Last-Translator: Damjan <damjanovmail@gmail.com>\n"
+"PO-Revision-Date: 2026-11-06 07:51+0000\n"
+"Last-Translator: Damjan <damjan_prerad@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Serbian <https://hosted.weblate.org/projects/kicad/master-"
 "source/sr/>\n"
 "Language: sr\n"
@@ -21,7 +22,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
-"X-Generator: Weblate 2026.8.dev0\n"
+"X-Generator: Weblate 2026.11.2.dev0\n"
 "X-Poedit-Bookmarks: -1,-1,5234,-1,-1,-1,-1,-1,-1,-1\n"
 
 #: 3d-viewer/3d_cache/3d_plugin_manager.cpp:54
@@ -158,14 +159,13 @@ msgid "Loading 3D models..."
 msgstr "3D модели се учитавају..."
 
 #: 3d-viewer/3d_rendering/opengl/create_scene.cpp:1156
-#, fuzzy, c-format
+#, c-format
 msgid "Load completed in %.3f s"
-msgstr "Ниједан облик није изабран"
+msgstr "Учитавање завршено за %.3f сек"
 
 #: 3d-viewer/3d_rendering/opengl/create_scene.cpp:1229
-#, fuzzy
 msgid "Stopping background load..."
-msgstr "Штампај боју позадине"
+msgstr "Заустављање учитавања у позадини..."
 
 #: 3d-viewer/3d_rendering/opengl/create_scene.cpp:1931
 #: eeschema/libraries/legacy_symbol_library.cpp:515
@@ -198,32 +198,29 @@ msgid "Loading..."
 msgstr "Учитавање..."
 
 #: 3d-viewer/3d_rendering/raytracing/create_scene.cpp:443
-#, fuzzy
 msgid "Building hit-test scene..."
-msgstr "Попуњавање зона"
+msgstr "Изградња сцене за проверу судара..."
 
 #: 3d-viewer/3d_rendering/raytracing/create_scene.cpp:445
 msgid "Load Raytracing: board"
 msgstr "Учитавање Raytracing: плоча"
 
 #: 3d-viewer/3d_rendering/raytracing/create_scene.cpp:679
-#, fuzzy
 msgid "Building hit-test scene: layers..."
-msgstr "Попуњавање зона"
+msgstr "Изградња сцене за проверу судара: слојеви..."
 
 #: 3d-viewer/3d_rendering/raytracing/create_scene.cpp:681
 msgid "Load Raytracing: layers"
 msgstr "Учитавање Raytracing: слојеви"
 
 #: 3d-viewer/3d_rendering/raytracing/create_scene.cpp:927
-#, fuzzy
 msgid "Building hit-test scene: 3D models..."
-msgstr "3D модели се учитавају"
+msgstr "Изградња сцене за проверу судара: 3Д модели..."
 
 #: 3d-viewer/3d_rendering/raytracing/create_scene.cpp:1124
 #, c-format
 msgid "Hit-test scene ready in %.3f s"
-msgstr ""
+msgstr "Сцена провера судара је завшена за %.3f сек"
 
 #: 3d-viewer/3d_rendering/raytracing/create_scene.cpp:1128
 #, c-format
@@ -718,24 +715,20 @@ msgid "Show user ECO2 layer"
 msgstr "Прикажи ECO2 слој"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:79
-#, fuzzy
 msgid "Show front fabrication layer"
-msgstr "Технички слојеви:"
+msgstr "Прикажи предњи слој за израду"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:80
-#, fuzzy
 msgid "Show back fabrication layer"
-msgstr "Технички слојеви:"
+msgstr "Прикажи задњи слој за израду"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:81
-#, fuzzy
 msgid "Show front courtyard layer"
-msgstr "Тренутни слој:"
+msgstr "Прикажи предњи дворишни слој"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:82
-#, fuzzy
 msgid "Show back courtyard layer"
-msgstr "Тренутни слој:"
+msgstr "Прикажи задњи дворишни слој"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:83
 msgid "Show user defined layer 1"
@@ -1049,9 +1042,8 @@ msgstr ""
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:278
 #: pcbnew/widgets/appearance_controls.cpp:2000
-#, fuzzy
 msgid "Show All Copper Layers"
-msgstr "Прикажи све небакарне слојеве"
+msgstr "Прикажи све бакарне слојеве"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:279
 #: pcbnew/widgets/appearance_controls.cpp:2002
@@ -1059,14 +1051,12 @@ msgid "Hide All Copper Layers"
 msgstr "Сакриј све слојеве бакра"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:281
-#, fuzzy
 msgid "Show All Inner Layers"
-msgstr "Прикажи све небакарне слојеве"
+msgstr "Прикажи све унутрашње слојеве"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:282
-#, fuzzy
 msgid "Hide All Inner Layers"
-msgstr "Сакриј све слојеве бакра"
+msgstr "Сакриј све унутрашње слојеве"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:668
 msgid "Left double click or middle click to change color"
@@ -1084,9 +1074,9 @@ msgid "Show or hide %s"
 msgstr "Прикажи или сакриј %s"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:760
-#, fuzzy, c-format
+#, c-format
 msgid "Show %s"
-msgstr "Прикажи страницу %s"
+msgstr "Прикажи %s"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:837
 #: pcbnew/widgets/appearance_controls.cpp:2758
@@ -1237,9 +1227,8 @@ msgid "Width:"
 msgstr "Ширина:"
 
 #: 3d-viewer/dialogs/dialog_export_3d_image.cpp:91
-#, fuzzy
 msgid "Lock/unlock aspect ratio"
-msgstr "Избриши"
+msgstr "Закључај/откључај однос размера"
 
 #: 3d-viewer/dialogs/dialog_export_3d_image.cpp:97
 #: common/dialogs/panel_gal_options_base.cpp:57
@@ -1473,9 +1462,8 @@ msgstr "%d × %d пиксела"
 #: 3d-viewer/dialogs/native_model_file_picker_windows.cpp:196
 #: 3d-viewer/dialogs/panel_model_file_preview.cpp:57
 #: include/widgets/filedlg_hook_embed_file.h:59
-#, fuzzy
 msgid "Embed file"
-msgstr "Уреди фајл"
+msgstr "Угради датотеку"
 
 #: 3d-viewer/dialogs/panel_3D_display_options_base.cpp:23
 msgid "Render Options"
@@ -1759,27 +1747,28 @@ msgstr "Светло 8:"
 #: 3d-viewer/dialogs/panel_preview_3d_model_base.cpp:185
 #: eeschema/tools/sch_align_tool.cpp:61
 #: pcbnew/dialogs/dialog_generated_table_properties.cpp:97
-#, fuzzy
 msgid "Align"
-msgstr "Поравнати хоризонтално:"
+msgstr "Поравнање"
 
 #: 3d-viewer/dialogs/panel_preview_3d_model.cpp:592
-#, fuzzy
 msgid "Cancel alignment"
-msgstr "Вертикално поравнање"
+msgstr "Поништи поравнанње"
 
 #: 3d-viewer/dialogs/panel_preview_3d_model.cpp:596
 msgid "Click the model face that sits on the board. Press Esc to cancel."
 msgstr ""
+"Кликните на лице модела које се налази на табли. Притисните Esc да бисте "
+"одустали."
 
 #: 3d-viewer/dialogs/panel_preview_3d_model.cpp:629
 msgid "Click the footprint pad for that contact. Press Esc to cancel."
 msgstr ""
+"Кликните на поље отиска за тај контакт. Притисните Esc да бисте одустали."
 
 #: 3d-viewer/dialogs/panel_preview_3d_model.cpp:730
 #, c-format
 msgid "Solution %d of %d, press Align to cycle."
-msgstr ""
+msgstr "Решење %d од %d, притисните „Поравнај” за прелазак на следеће."
 
 #: 3d-viewer/dialogs/panel_preview_3d_model.cpp:1170
 msgid "3D Preview Options"
@@ -1870,7 +1859,7 @@ msgstr "Преглед"
 
 #: 3d-viewer/dialogs/panel_preview_3d_model_base.cpp:186
 msgid "Align a STEP model face to a footprint pad"
-msgstr ""
+msgstr "Поравнај лице STEP модела према пољу отиска"
 
 #: 3d-viewer/dialogs/panel_preview_3d_model_base.cpp:213
 msgid ""
@@ -1924,9 +1913,9 @@ msgstr "Неважећа секција акција: %s"
 
 #: common/api/api_plugin_manager.cpp:102 common/api/api_plugin_manager.cpp:148
 #: pcbnew/footprint_wizard.cpp:118
-#, fuzzy, c-format
+#, c-format
 msgid "Plugin action '%s'"
-msgstr "Опције додатака '%s': %s"
+msgstr "Акција додатка '%s'"
 
 #: common/api/api_plugin_manager.cpp:114
 #, c-format
@@ -1934,9 +1923,9 @@ msgid "Plugin '%s': %s"
 msgstr "Додатак '%s': %s"
 
 #: common/api/api_plugin_manager.cpp:126
-#, fuzzy, c-format
+#, c-format
 msgid "Error loading plugin '%s'"
-msgstr "Грешка при учитавању библиотеке '%s'"
+msgstr "Грешка учитавања додатка'%s'"
 
 #: common/api/api_plugin_manager.cpp:149
 #, c-format
@@ -1977,14 +1966,12 @@ msgstr "Кодна грешка: %d"
 
 #: common/api/api_plugin_manager.cpp:937 common/api/api_plugin_manager.cpp:1035
 #: common/api/api_plugin_manager.cpp:1148
-#, fuzzy
 msgid "Could not create plugin environment"
-msgstr "Није могуће направити окружење додатка: %s"
+msgstr "Није било могуће креирати окружење за додатак"
 
 #: common/api/api_plugin_manager.cpp:968 common/api/api_plugin_manager.cpp:1069
-#, fuzzy
 msgid "Missing plugin environment"
-msgstr "Недостаје окружење додатка"
+msgstr "Недостаје окружење за додатак"
 
 #: common/api/api_plugin_manager.cpp:1081
 msgid "requirements.txt could not be read"
@@ -2003,22 +1990,22 @@ msgid "Error allocating memory for potrace bitmap"
 msgstr "Грешка при алоцирању меморије за potrace битмапу"
 
 #: common/bitmap_tracing.cpp:180
-#, fuzzy, c-format
+#, c-format
 msgid "Error allocating parameters: %s"
-msgstr "Грешка при учитавању отиска: %s"
+msgstr "Грешка при алоцирању параметара: %s"
 
 #: common/bitmap_tracing.cpp:200
-#, fuzzy, c-format
+#, c-format
 msgid "Error tracing bitmap: %s"
-msgstr "Грешка у учитавању слике %s."
+msgstr "Грешка при трасирању битмапе: %s"
 
 #: common/bitmap_tracing.cpp:281
-#, fuzzy, c-format
+#, c-format
 msgid "%d region of the image could not be traced."
 msgid_plural "%d regions of the image could not be traced."
-msgstr[0] "Попуњавање зона"
-msgstr[1] "Попуњавање зона"
-msgstr[2] "Попуњавање зона"
+msgstr[0] "%d област слике није могла бити трасирана."
+msgstr[1] "%d области слике нису могле бити трасиране."
+msgstr[2] "%d области слика нису могле бити трасиране."
 
 #: common/column_formatter.cpp:27
 msgid "True"
@@ -2181,102 +2168,106 @@ msgstr "&Не"
 
 #: common/database/access_engine_mutex.cpp:42
 msgid "The Access database engine is busy with another library"
-msgstr ""
+msgstr "Приступни механизам бази података је заузет са другом библиотеком"
 
 #: common/database/ace_backend.cpp:1633
 msgid ""
 "still checking for the Microsoft Access Database Engine; try again in a "
 "moment"
 msgstr ""
+"још увек се проверава присуство компоненте Microsoft Access Database Engine; "
+"покушајте поново за тренутак"
 
 #: common/database/ace_backend.cpp:1639
 msgid ""
 "the Microsoft Access Database Engine (64-bit) is not installed; download it "
 "from https://www.microsoft.com/en-us/download/details.aspx?id=54920"
 msgstr ""
+"Microsoft Access Database Engine (64-bit) није инсталиран; преузмите га са "
+"https://www.microsoft.com/en-us/download/details.aspx?id=54920"
 
 #: common/database/ace_backend.cpp:1677 common/database/sqlite_backend.cpp:991
-#, fuzzy, c-format
+#, c-format
 msgid "database file %s was not found"
-msgstr "Датотека \"%s\" није пронађена.\n"
+msgstr "датотека базе података %s није пронађена"
 
 #: common/database/ace_backend.cpp:1681
 #, c-format
 msgid "database file %s is locked by another user"
-msgstr ""
+msgstr "датотека базе података %s је закључана од стране другог корисника"
 
 #: common/database/ace_backend.cpp:1685
 #, c-format
 msgid "the password for database file %s is missing or wrong"
-msgstr ""
+msgstr "лозинка за датотеку базе података %s недостаје или је погрешна"
 
 #: common/database/ace_backend.cpp:1689
-#, fuzzy, c-format
+#, c-format
 msgid "database file %s could not be reached"
-msgstr "Фајл '%s' није могао бити направљен."
+msgstr "није било могуће приступити датотеци базе података %s"
 
 #: common/database/ace_backend.cpp:1692
-#, fuzzy, c-format
+#, c-format
 msgid "database file %s could not be read"
-msgstr "Фајл '%s' није могао бити направљен."
+msgstr "датотека базе података %s није могла бити прочитана"
 
 #: common/database/ace_backend.cpp:1720 common/database/sqlite_backend.cpp:1062
-#, fuzzy
 msgid "not connected to a database"
-msgstr "Нема везе са базом података"
+msgstr "није повезано са базом података"
 
 #: common/database/ace_backend.cpp:1829 common/database/sqlite_backend.cpp:1096
 msgid "no database file is set"
-msgstr ""
+msgstr "није подешена датотека базе података"
 
 #: common/database/ace_backend.cpp:2084
 #, c-format
 msgid "the read of table %s was stopped"
-msgstr ""
+msgstr "читање табеле %s је заустављено"
 
 #: common/database/ace_backend.cpp:2265
 #, c-format
 msgid "table %s in database file %s is being modified by another user"
 msgstr ""
+"табела %s у датотеци базе података %s се мења од стране другог корисника"
 
 #: common/database/database_backend.cpp:59
-#, fuzzy, c-format
+#, c-format
 msgid "source type '%s' is only available on Windows"
-msgstr "Име фајла није исправно!"
+msgstr "тип извора „%s” доступан је само на Windows оперативном систему"
 
 #: common/database/database_backend.cpp:67
-#, fuzzy, c-format
+#, c-format
 msgid "unknown source type '%s'"
-msgstr "Додај поље"
+msgstr "непознат тип извора „%s”"
 
 #: common/database/db_backend_support.cpp:38
 #, c-format
 msgid "still waiting on an earlier request for %s"
-msgstr ""
+msgstr "још увек се чека на ранији захтев за %s"
 
 #: common/database/db_backend_support.cpp:42
 #, c-format
 msgid "%s is busy with an earlier request"
-msgstr ""
+msgstr "%s је заузет ранијим захтевом"
 
 #: common/database/db_backend_support.cpp:46
-#, fuzzy, c-format
+#, c-format
 msgid "could not start a thread to read %s"
-msgstr "Немогуће ресетовање на удаљену грану: %s"
+msgstr "није било могуће покренути нит за читање %s"
 
 #: common/database/db_backend_support.cpp:50
-#, fuzzy, c-format
+#, c-format
 msgid "timed out waiting for %s"
-msgstr "Грешка у креирању датотеке '%s'."
+msgstr "време истекло при чекању на %s"
 
 #: common/database/db_backend_support.cpp:91
 msgid "the rows read from the database were not accepted"
-msgstr ""
+msgstr "редови прочитани из базе података нису прихваћени"
 
 #: common/database/sqlite_backend.cpp:994
 #, c-format
 msgid "database file %s is locked by another program (%s)"
-msgstr ""
+msgstr "датотека базе података %s је закључана од стране другог програма (%s)"
 
 #: common/database/sqlite_backend.cpp:998
 #, c-format
@@ -2284,16 +2275,19 @@ msgid ""
 "database file %s uses write-ahead logging on a network drive, which SQLite "
 "cannot read safely; set journal_mode=DELETE on the database"
 msgstr ""
+"датотека базе података %s користи евидентирање унапред (write-ahead logging) "
+"на мрежном диску, што SQLite не може безбедно да прочита; подесите "
+"journal_mode=DELETE за ту базу података"
 
 #: common/database/sqlite_backend.cpp:1003
-#, fuzzy, c-format
+#, c-format
 msgid "database file %s could not be reached (%s)"
-msgstr "Фајл '%s' није могао бити направљен."
+msgstr "није било могуће приступити датотеци базе података %s (%s)"
 
 #: common/database/sqlite_backend.cpp:1007
-#, fuzzy, c-format
+#, c-format
 msgid "database file %s could not be read (%s)"
-msgstr "Фајл '%s' није могао бити направљен."
+msgstr "датотека базе података %s није могла бити прочитана (%s)"
 
 #: common/design_block_io.cpp:64
 #: resources/linux/launchers/org.kicad.kicad.desktop.in:11
@@ -2344,14 +2338,14 @@ msgid "Design block library '%s' cannot be deleted."
 msgstr "Design block библиотека '%s' не може да се избрише."
 
 #: common/design_block_io.cpp:281
-#, fuzzy, c-format
+#, c-format
 msgid "Design block library folder '%s' could not be opened."
-msgstr "Design block директоријум '%s' не може бити направљен."
+msgstr "Није било могуће отворити директоријум библиотеке блокова дизајна „%s”."
 
 #: common/design_block_io.cpp:307
-#, fuzzy, c-format
+#, c-format
 msgid "Design block '%s' does not exist in library '%s'."
-msgstr "Дизајн блок '%s' већ постоји у библиотеци '%s'"
+msgstr "Дизајн блок „%s” не постоји у библиотеци „%s”."
 
 #: common/design_block_io.cpp:352
 #, c-format
@@ -2432,62 +2426,60 @@ msgid "Internal error"
 msgstr "Унутрашња грешка"
 
 #: common/design_block_library_adapter.cpp:209
-#, fuzzy, c-format
+#, c-format
 msgid "Design block library '%s' is not in the design block library table."
-msgstr "Попуњавање зона"
+msgstr ""
+"Библиотека дизајн блокова „%s” се не налази у табели библиотека дизајн "
+"блокова."
 
 #: common/design_block_library_adapter.cpp:225
 #: eeschema/sch_io/geda/sch_io_geda.cpp:3647
-#, fuzzy, c-format
+#, c-format
 msgid " Did you mean '%s'?"
 msgstr " Да ли сте мислили '%s'?"
 
 #: common/design_block_library_adapter.cpp:231
-#, fuzzy
 msgid "No design block libraries are configured."
-msgstr "Ниједна библиотека симбола није учитана."
+msgstr "Нису конфигурисане библиотеке блокова дизајна."
 
 #: common/design_block_library_adapter.cpp:233
-#, fuzzy
 msgid "Configured design block libraries:"
-msgstr "Учитавање библиотека блокова дизајна"
+msgstr "Конфигурисане библиотеке дизајн блокова:"
 
 #: common/design_block_library_adapter.cpp:241
-#, fuzzy, c-format
+#, c-format
 msgid "and %d more"
-msgstr "%s, %s и још %d"
+msgstr "и још %d"
 
 #: common/design_block_library_adapter.cpp:247
 #: common/io/easypc/easypc_document.cpp:287
 #: common/project/project_file_downgrade.cpp:983
-#, fuzzy
 msgid "project"
-msgstr "Пројект"
+msgstr "пројект"
 
 #: common/design_block_library_adapter.cpp:247
-#, fuzzy
 msgid "global"
-msgstr "Глобално"
+msgstr "глобално"
 
 #: common/design_block_library_adapter.cpp:262
-#, fuzzy, c-format
+#, c-format
 msgid "Design block library '%s' is disabled in the library table."
-msgstr "Дизајн блок библиотека '%s' се не може учитати."
+msgstr "Библиотека дизајн блокова „%s” је онемогућена у табели библиотека."
 
 #: common/design_block_library_adapter.cpp:268
-#, fuzzy, c-format
+#, c-format
 msgid "Design block library '%s' could not be opened."
-msgstr "Design block библиотека '%s' не може да се избрише."
+msgstr "Библиотека дизајн блокова '%s' не може да се отвори."
 
 #: common/design_block_library_adapter.cpp:272
-#, fuzzy, c-format
+#, c-format
 msgid "Design block library '%s' is still loading."
-msgstr "Дизајн блок библиотека '%s' се не може учитати."
+msgstr "Библиотека дизајн блокова '%s' се и даље учитава."
 
 #: common/design_block_library_adapter.cpp:410
-#, fuzzy, c-format
+#, c-format
 msgid "Design block '%s' not found in any library."
-msgstr "Смибол није пронађен у %s!"
+msgstr "Дизајн блок '%s' није пронађен ни у једној библиотеци."
 
 #: common/design_block_tree_model_adapter.cpp:136 cvpcb/cvpcb_mainframe.cpp:791
 #: eeschema/dialogs/dialog_lib_fields_table.cpp:661
@@ -3036,9 +3028,8 @@ msgid "Configure Paths"
 msgstr "Конфигуриши путање"
 
 #: common/dialogs/dialog_convert_image_to_outlines.cpp:33
-#, fuzzy
 msgid "Convert to Outlines"
-msgstr "Креирање зона"
+msgstr "Претвори у контуре"
 
 #: common/dialogs/dialog_convert_image_to_outlines.cpp:41
 #: common/dialogs/dialog_import_gfx_base.cpp:232
@@ -3050,9 +3041,8 @@ msgstr "Црни / бели праг:"
 #: common/dialogs/dialog_import_gfx_base.cpp:239
 #: common/dialogs/panel_image_editor_base.cpp:51
 #: pcbnew/import_gfx/dialog_import_graphics_base.cpp:133
-#, fuzzy
 msgid "Invert Colors"
-msgstr "Дефинисане боје"
+msgstr "Обрни боје"
 
 #: common/dialogs/dialog_convert_image_to_outlines.cpp:56
 #: pcbnew/dialogs/dialog_barcode_properties_base.cpp:80
@@ -3174,22 +3164,18 @@ msgid "Design Block Properties"
 msgstr "Особине Design Block-а"
 
 #: common/dialogs/dialog_edit_library_tables.cpp:117
-#, fuzzy
 msgid "Save changes to library tables?"
-msgstr "Сачувати измене у угнежђеној табели библиотеке?"
+msgstr "Сачувај измене у библиотечким табелама?"
 
 #: common/dialogs/dialog_fields_table.cpp:127
-#, fuzzy
 msgid "Revert Row"
-msgstr "Врати"
+msgstr "Врати ред"
 
 #: common/dialogs/dialog_fields_table.cpp:128
-#, fuzzy
 msgid "Revert the fields in this row"
-msgstr "Избриши"
+msgstr "Врати поља у овом реду"
 
 #: common/dialogs/dialog_fields_table.cpp:129
-#, fuzzy
 msgid "Clear Cell"
 msgstr "Обриши ћелију"
 
@@ -3198,9 +3184,8 @@ msgid "Clear the cell value"
 msgstr "Обриши вредност ћелије"
 
 #: common/dialogs/dialog_fields_table.cpp:196
-#, fuzzy
 msgid "Copy from Variant"
-msgstr "Копирај пројектну варијанту"
+msgstr "Копирај из варијанте"
 
 #: common/dialogs/dialog_fields_table.cpp:328
 #: common/dialogs/eda_list_dialog.cpp:45 common/dialogs/eda_list_dialog.cpp:71
@@ -3275,9 +3260,9 @@ msgid "The first %d fields are mandatory."
 msgstr "Првих %d поља су обавезна."
 
 #: common/dialogs/dialog_fields_table.cpp:1126
-#, fuzzy, c-format
+#, c-format
 msgid "The '%s' field cannot be removed."
-msgstr "Фајл '%s' није могао бити направљен."
+msgstr "Поље „%s” се не може уклонити."
 
 #: common/dialogs/dialog_fields_table.cpp:1132
 #, c-format
@@ -3290,9 +3275,9 @@ msgid "The first %d fields are mandatory and names cannot be changed."
 msgstr "Првих %d поља су обавезна и њихова имена се не могу мењати."
 
 #: common/dialogs/dialog_fields_table.cpp:1182
-#, fuzzy, c-format
+#, c-format
 msgid "The '%s' field cannot be renamed."
-msgstr "Фајл '%s' није могао бити направљен."
+msgstr "Поље „%s” се не може преименовати."
 
 #: common/dialogs/dialog_fields_table.cpp:1187
 msgid "Rename Field"
@@ -3322,14 +3307,16 @@ msgstr ""
 #: common/dialogs/dialog_fields_table.cpp:1426
 msgid "Cannot make path relative (target volume different from file volume)!"
 msgstr ""
+"Није могуће учинити путању релативном (циљни волумен се разликује од "
+"волумена датотеке)!"
 
 #: common/dialogs/dialog_fields_table.cpp:1439
 msgid "Unsaved data"
-msgstr ""
+msgstr "Несачувани подаци"
 
 #: common/dialogs/dialog_fields_table.cpp:1440
 msgid "Changes have not yet been saved. Export unsaved data?"
-msgstr ""
+msgstr "Измене још нису сачуване. Извести несачуване податке?"
 
 #: common/dialogs/dialog_fields_table.cpp:1440
 #: gerbview/dialogs/dialog_select_one_pcb_layer.cpp:143
@@ -3411,6 +3398,8 @@ msgid ""
 "Default presets cannot be modified.\n"
 "Please use a different name."
 msgstr ""
+"Подразумевана подешавања се не могу изменити.\n"
+"Молимо вас да изаберете други назив."
 
 #: common/dialogs/dialog_fields_table_base.cpp:55
 #: common/dialogs/fields_view_controls_grid_data_model.cpp:28
@@ -3482,9 +3471,8 @@ msgid "Default"
 msgstr "Врати на подразумевана подешавања"
 
 #: common/dialogs/dialog_fields_table_base.cpp:137
-#, fuzzy
 msgid "Schematic variants:"
-msgstr "Варијанте шеме:"
+msgstr "Шематске варијанте:"
 
 #: common/dialogs/dialog_fields_table_base.cpp:207 common/eda_text.cpp:1435
 #: eeschema/dialogs/dialog_field_properties_base.cpp:107
@@ -3511,17 +3499,14 @@ msgid "All"
 msgstr "Све"
 
 #: common/dialogs/dialog_fields_table_base.cpp:216
-#, fuzzy
 msgid "Entire Project"
 msgstr "Цео пројекат"
 
 #: common/dialogs/dialog_fields_table_base.cpp:216
-#, fuzzy
 msgid "Current Sheet Only"
 msgstr "Само тренутни лист"
 
 #: common/dialogs/dialog_fields_table_base.cpp:216
-#, fuzzy
 msgid "Current Sheet and Down"
 msgstr "Тренутни лист и ниже"
 
@@ -3541,75 +3526,67 @@ msgid "Group symbols together based on common properties"
 msgstr "Групиши симболе на основу заједничких својстава"
 
 #: common/dialogs/dialog_fields_table_base.cpp:275
-#, fuzzy
 msgid "Edit"
 msgstr "Уреди"
 
 #: common/dialogs/dialog_fields_table_base.cpp:287
-#, fuzzy
 msgid "Field delimiter:"
 msgstr "Сепаратор поља:"
 
 #: common/dialogs/dialog_fields_table_base.cpp:291
 #: common/dialogs/dialog_fields_table_base.cpp:309
 msgid ","
-msgstr ""
+msgstr ","
 
 #: common/dialogs/dialog_fields_table_base.cpp:296
-#, fuzzy
 msgid "String delimiter:"
 msgstr "Сепаратор текста:"
 
 #: common/dialogs/dialog_fields_table_base.cpp:300
 msgid "\""
-msgstr ""
+msgstr "\""
 
 #: common/dialogs/dialog_fields_table_base.cpp:305
-#, fuzzy
 msgid "Reference delimiter:"
 msgstr "Сепаратор референци:"
 
 #: common/dialogs/dialog_fields_table_base.cpp:314
-#, fuzzy
 msgid "Range delimiter:"
 msgstr "Сепаратор опсега:"
 
 #: common/dialogs/dialog_fields_table_base.cpp:318
 #: pagelayout_editor/dialogs/dialog_design_inspector_base.cpp:35
 #: pcbnew/dialogs/dialog_drill_groups_base.cpp:26
-#, fuzzy
 msgid "-"
 msgstr "-"
 
 #: common/dialogs/dialog_fields_table_base.cpp:319
 msgid "Leave blank to disable ranges."
-msgstr ""
+msgstr "Оставите празно да бисте онемогућили опсеге."
 
 #: common/dialogs/dialog_fields_table_base.cpp:324
-#, fuzzy
 msgid "Keep tabs"
 msgstr "Задржи табулаторе"
 
 #: common/dialogs/dialog_fields_table_base.cpp:327
-#, fuzzy
 msgid "Keep line breaks"
 msgstr "Задржи преломе редова"
 
 #: common/dialogs/dialog_fields_table_base.cpp:330
-#, fuzzy
 msgid "Include byte order mark"
-msgstr "Тијело"
+msgstr "Укључи ознаку редоследа бајтова"
 
 #: common/dialogs/dialog_fields_table_base.cpp:331
 msgid ""
 "Can increase compatibility with older software that does not import UTF-8 "
 "correctly, such as Excel. Can worsen compatibility in some cases."
 msgstr ""
+"Може побољшати компатибилност са старијим софтвером који не увози исправно "
+"UTF-8, као што је Excel. У неким случајевима може погоршати компатибилност."
 
 #: common/dialogs/dialog_fields_table_base.cpp:338
-#, fuzzy
 msgid "Format presets:"
-msgstr "Предефинисана подешавања формата:"
+msgstr "Унапред подешене вредности формата:"
 
 #: common/dialogs/dialog_fields_table_base.cpp:354
 #: common/dialogs/dialog_rc_job_base.cpp:25
@@ -3649,9 +3626,8 @@ msgid "Apply, Save Schematic && Continue"
 msgstr "Примени, сачувај шему и настави"
 
 #: common/dialogs/dialog_fields_table_base.h:151
-#, fuzzy
 msgid "Fields Table"
-msgstr "Табела поља симбола"
+msgstr "Табела поља"
 
 #: common/dialogs/dialog_git_mr_review.cpp:53
 #: common/dialogs/git/panel_git_branches.cpp:47
@@ -4004,14 +3980,12 @@ msgstr "Изабери пројекат за увоз"
 #: eeschema/symbol_editor/symbol_editor_import_export.cpp:72
 #: pcbnew/files.cpp:169 pcbnew/footprint_libraries_utils.cpp:127
 #: pcbnew/import_gfx/dialog_import_graphics.cpp:419
-#, fuzzy
 msgid "All supported formats"
 msgstr "Сви подржани формати"
 
 #: common/dialogs/dialog_import_gfx.cpp:375
 #: pcbnew/import_gfx/dialog_import_graphics.cpp:421
 #: pcbnew/tools/drawing_tool.cpp:2514 pcbnew/tools/drawing_tool.cpp:2600
-#, fuzzy
 msgid "Import Graphics"
 msgstr "Увези графику"
 
@@ -4021,7 +3995,6 @@ msgstr "Ниједан фајл није изабран!"
 
 #: common/dialogs/dialog_import_gfx.cpp:401
 #: pcbnew/import_gfx/dialog_import_graphics.cpp:457
-#, fuzzy
 msgid "Import scale must be a positive number."
 msgstr "Размера мора бити позитиван број."
 
@@ -4047,12 +4020,12 @@ msgstr "Упозорење"
 #: common/dialogs/dialog_import_gfx.cpp:444
 #: pcbnew/import_gfx/dialog_import_graphics.cpp:541
 msgid "Items in the imported file could not be handled properly."
-msgstr ""
+msgstr "Ставке у увезеној датотеци нису могле бити правилно обрађене."
 
 #: common/dialogs/dialog_import_gfx.cpp:454
 #: pcbnew/import_gfx/dialog_import_graphics.cpp:551
 msgid "There is no plugin to handle this file type."
-msgstr ""
+msgstr "Не постоји додатак за руковање овом врстом датотеке."
 
 #: common/dialogs/dialog_import_gfx_base.cpp:24
 #: common/dialogs/dialog_page_settings_base.cpp:164
@@ -4067,12 +4040,10 @@ msgstr "Фајл:"
 #: common/dialogs/dialog_import_gfx_base.cpp:40
 #: pcbnew/dialogs/dialog_grid_item_properties_base.cpp:182
 #: pcbnew/dialogs/dialog_rule_area_properties.cpp:130 pcbnew/zone.cpp:2503
-#, fuzzy
 msgid "Placement"
 msgstr "Постављање"
 
 #: common/dialogs/dialog_import_gfx_base.cpp:45
-#, fuzzy
 msgid "Interactive placement"
 msgstr "Интерактивно постављање"
 
@@ -4083,15 +4054,14 @@ msgstr "Код"
 #: common/dialogs/dialog_import_gfx_base.cpp:71
 #: pcbnew/import_gfx/dialog_import_graphics_base.cpp:177
 msgid "DXF origin on PCB Grid, X Coordinate"
-msgstr ""
+msgstr "DXF исходиште на мрежи штампане плоче, X координата"
 
 #: common/dialogs/dialog_import_gfx_base.cpp:92
 #: pcbnew/import_gfx/dialog_import_graphics_base.cpp:194
 msgid "DXF origin on PCB Grid, Y Coordinate"
-msgstr ""
+msgstr "DXF исходиште на мрежи штампане плоче, Y координата"
 
 #: common/dialogs/dialog_import_gfx_base.cpp:113
-#, fuzzy
 msgid "Import Parameters"
 msgstr "Параметри увоза"
 
@@ -4102,21 +4072,18 @@ msgstr "Унеси скалирање:"
 
 #: common/dialogs/dialog_import_gfx_base.cpp:128
 #: pcbnew/import_gfx/dialog_import_graphics_base.cpp:50
-#, fuzzy
 msgid "1.0"
-msgstr "10"
+msgstr "1.0"
 
 #: common/dialogs/dialog_import_gfx_base.cpp:134
 #: pcbnew/import_gfx/dialog_import_graphics_base.cpp:56
-#, fuzzy
 msgid "Imported width:"
-msgstr "Дужина:"
+msgstr "Увезена ширина:"
 
 #: common/dialogs/dialog_import_gfx_base.cpp:145
 #: pcbnew/import_gfx/dialog_import_graphics_base.cpp:69
-#, fuzzy
 msgid "Imported height:"
-msgstr "Увежени облик"
+msgstr "Увезена висина:"
 
 #: common/dialogs/dialog_import_gfx_base.cpp:159
 #: pcbnew/import_gfx/dialog_import_graphics_base.cpp:85
@@ -4125,41 +4092,35 @@ msgstr "Закључај однос висина-ширина"
 
 #: common/dialogs/dialog_import_gfx_base.cpp:172
 #: pcbnew/import_gfx/dialog_import_graphics_base.cpp:237
-#, fuzzy
 msgid "Group imported items"
-msgstr "Групиши по"
+msgstr "Групиши увезене ставке"
 
 #: common/dialogs/dialog_import_gfx_base.cpp:174
 #: pcbnew/import_gfx/dialog_import_graphics_base.cpp:239
 msgid "Add all imported items to a new group"
-msgstr ""
+msgstr "Додај све увезене ставке у нову групу"
 
 #: common/dialogs/dialog_import_gfx_base.cpp:182
-#, fuzzy
 msgid "DXF Parameters"
 msgstr "DXF параметри"
 
 #: common/dialogs/dialog_import_gfx_base.cpp:193
 #: eeschema/dialogs/panel_setup_formatting_base.cpp:108
-#, fuzzy
 msgid "Default line width:"
 msgstr "Подразумевана ширина линије:"
 
 #: common/dialogs/dialog_import_gfx_base.cpp:204
-#, fuzzy
 msgid "Default units:"
 msgstr "Подразумеване јединице:"
 
 #: common/dialogs/dialog_import_gfx_base.cpp:227
-#, fuzzy
 msgid "Image Parameters"
-msgstr "Параметри:"
+msgstr "Параметри слике"
 
 #: common/dialogs/dialog_import_gfx_base.h:100
 #: pcbnew/import_gfx/dialog_import_graphics_base.h:110
-#, fuzzy
 msgid "Import Graphics File"
-msgstr "Увези графику"
+msgstr "Увези графичку датотеку"
 
 #: common/dialogs/dialog_kicad_diff.cpp:66
 #: pcbnew/dialogs/dialog_find_by_properties.cpp:57
@@ -4224,10 +4185,10 @@ msgstr "Нису откривене разлике."
 
 #: common/dialogs/dialog_kicad_diff.cpp:237
 #: common/dialogs/dialog_kicad_diff.cpp:572
-#, fuzzy, c-format
+#, c-format
 msgid "%zu change detected."
 msgid_plural "%zu changes detected."
-msgstr[0] "Откривено је %zu промена."
+msgstr[0] "Откривена је %zu промена."
 msgstr[1] "Откривено је %zu промена."
 msgstr[2] "Откривено је %zu промена."
 
@@ -4258,7 +4219,7 @@ msgstr "Новије"
 
 #: common/dialogs/dialog_kicad_diff.cpp:497 eeschema/tools/sch_actions.cpp:1654
 msgid "Navigate up one sheet in the hierarchy"
-msgstr ""
+msgstr "Пређите један ниво нагоре у хијерархији листова"
 
 #: common/dialogs/dialog_kicad_diff.cpp:606
 #: common/dialogs/dialog_kicad_diff_base.cpp:68
@@ -4290,7 +4251,7 @@ msgid "No conflicts to resolve."
 msgstr "Нема сукоба које треба решити."
 
 #: common/dialogs/dialog_kicad_merge_3way.cpp:222
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "%zu conflict still needs a resolution. Pick Ours, Theirs, or Ancestor for "
 "each one."
@@ -4298,7 +4259,7 @@ msgid_plural ""
 "%zu conflicts still need a resolution. Pick Ours, Theirs, or Ancestor for "
 "each one."
 msgstr[0] ""
-"%zu сукоба још увек треба решити. Изаберите Наш, Њихов или Предачки за сваки "
+"%zu сукоб још увек треба решити. Изаберите Наш, Њихов или Предачки за сваки "
 "од њих."
 msgstr[1] ""
 "%zu сукоба још увек треба решити. Изаберите Наш, Њихов или Предачки за сваки "
@@ -4318,33 +4279,29 @@ msgid "Select a conflict on the left to see details."
 msgstr "Изаберите сукоб са леве стране да бисте видели детаље."
 
 #: common/dialogs/dialog_kicad_merge_3way.cpp:412
-#, fuzzy
 msgid "Merge both changes"
-msgstr "Креирање зона"
+msgstr "Споји обе измене"
 
 #: common/dialogs/dialog_kicad_merge_3way.cpp:412
-#, fuzzy
 msgid "Not decided yet"
-msgstr "<Недефинисано>"
+msgstr "Још није одлучено"
 
 #: common/dialogs/dialog_kicad_merge_3way.cpp:429
-#, fuzzy
 msgid "showing your version"
-msgstr "Прикажи"
+msgstr "приказивање ваше верзије"
 
 #: common/dialogs/dialog_kicad_merge_3way.cpp:430
-#, fuzzy
 msgid "showing their version"
-msgstr "Прикажи"
+msgstr "приказивање њихове верзије"
 
 #: common/dialogs/dialog_kicad_merge_3way.cpp:431
 msgid "showing the common version"
-msgstr ""
+msgstr "приказивање заједничке верзије"
 
 #: common/dialogs/dialog_kicad_merge_3way.cpp:435
-#, fuzzy, c-format
+#, c-format
 msgid "Conflict on %s, %s"
-msgstr "Конфликт на %s"
+msgstr "Конфликт на %s, %s"
 
 #: common/dialogs/dialog_kicad_merge_3way.cpp:441
 msgid ""
@@ -4354,10 +4311,18 @@ msgid ""
 "Where both changed the same thing, your version is kept.\n"
 "Pick a side to take that version whole instead."
 msgstr ""
+"\n"
+"\n"
+"Обе стране су измениле ову ставку, а њихове измене су спојене.\n"
+"У случајевима када су обе стране измениле исту ствар, задржана је ваша "
+"верзија.\n"
+"Одаберите страну чију ћете верзију у потпуности прихватити."
 
 #: common/dialogs/dialog_kicad_merge_3way.cpp:447
 msgid "Pick Ours, Theirs, or Ancestor to preview and keep that version."
 msgstr ""
+"Изаберите „нашу”, „њихову” или „преткову” верзију да бисте је прегледали и "
+"задржали."
 
 #: common/dialogs/dialog_kicad_merge_3way_base.cpp:19
 msgid "Resolve each conflict by picking which side to keep, then click Apply."
@@ -4375,9 +4340,8 @@ msgid "Pick a side"
 msgstr "Изаберите страну"
 
 #: common/dialogs/dialog_kicad_merge_3way_base.cpp:60
-#, fuzzy
 msgid "Unresolved"
-msgstr "Непрепознато"
+msgstr "Неразјашњено"
 
 #: common/dialogs/dialog_kicad_merge_3way_base.cpp:64
 msgid "Ours"
@@ -4453,7 +4417,7 @@ msgstr ""
 #: common/dialogs/dialog_page_settings.cpp:818
 #, c-format
 msgid "Remove the previously embedded drawing sheet file '%s'?"
-msgstr ""
+msgstr "Уклонити претходно уграђену датотеку листа цртежа „%s”?"
 
 #: common/dialogs/dialog_page_settings_base.cpp:37
 #: eeschema/dialogs/dialog_tablecell_properties_base.cpp:197
@@ -4996,50 +4960,45 @@ msgstr "Мењач профила погледа"
 #: common/dialogs/fields_view_controls_grid_data_model.cpp:29
 #: eeschema/sch_label.cpp:1431 eeschema/sch_label.h:401
 #: pcbnew/dialogs/dialog_layer_selection_base.cpp:231
-#, fuzzy
 msgid "Label"
 msgstr "Ознака"
 
 #: common/dialogs/git/dialog_git_advanced_base.cpp:22
-#, fuzzy
 msgid "Repository:"
-msgstr "ERC извјештај"
+msgstr "Репозиторијум:"
 
 #: common/dialogs/git/dialog_git_advanced_base.cpp:33
-#, fuzzy
 msgid "Branch:"
-msgstr "Грана"
+msgstr "Грана:"
 
 #: common/dialogs/git/dialog_git_advanced_base.cpp:45
 #: common/dialogs/git/git_advanced_dialog.cpp:561
 #: common/dialogs/git/git_advanced_dialog.cpp:632
 #: common/dialogs/git/git_advanced_dialog.cpp:668
-#, fuzzy
 msgid "Fetch"
-msgstr "Линије"
+msgstr "Добави"
 
 #: common/dialogs/git/dialog_git_advanced_base.cpp:48
 msgid "Pull"
-msgstr ""
+msgstr "Повуци"
 
 #: common/dialogs/git/dialog_git_advanced_base.cpp:51
 #: common/dialogs/git/git_commit_pane.cpp:903
 msgid "Push"
-msgstr ""
+msgstr "Гурај"
 
 #: common/dialogs/git/dialog_git_advanced_base.h:51
 msgid "Advanced Git"
-msgstr ""
+msgstr "Напредни Гит"
 
 #: common/dialogs/git/dialog_git_credentials.cpp:38
-#, fuzzy
 msgid "Authentication is required to access the remote repository."
-msgstr "Грешка у аутентикацији удаљеног репозиторијума."
+msgstr "За приступ удаљеном репозиторијуму потребна је аутентификација."
 
 #: common/dialogs/git/dialog_git_credentials.cpp:48
-#, fuzzy, c-format
+#, c-format
 msgid "Authentication is required to access %s."
-msgstr "Аутентикација је потребна за приступ:"
+msgstr "За приступ %s потребна је аутентификација."
 
 #: common/dialogs/git/dialog_git_credentials.cpp:114
 msgid "Key passphrase:"
@@ -5047,7 +5006,7 @@ msgstr "Кључ:"
 
 #: common/dialogs/git/dialog_git_credentials.cpp:115
 msgid "Leave empty if the key has no passphrase."
-msgstr ""
+msgstr "Оставите празно ако кључ нема лозинку."
 
 #: common/dialogs/git/dialog_git_credentials.cpp:119
 #: common/dialogs/git/dialog_git_credentials_base.cpp:51
@@ -5096,67 +5055,63 @@ msgstr "Потребна је гит аутентикација"
 #: common/dialogs/git/dialog_git_identity_base.cpp:19
 msgid "Commits record who made them. Enter the name and email to use."
 msgstr ""
+"Уноси (commits) бележе ко их је направио. Унесите име и имејл адресу које "
+"желите да користите."
 
 #: common/dialogs/git/dialog_git_identity_base.cpp:40
 #: common/dialogs/git/panel_git_repository_base.cpp:35
 msgid "Email:"
-msgstr ""
+msgstr "Е-пошта:"
 
 #: common/dialogs/git/dialog_git_identity_base.h:44
 msgid "Introduce Yourself"
-msgstr ""
+msgstr "Представи се"
 
 #: common/dialogs/git/dialog_git_new_tag.cpp:47
-#, fuzzy
 msgid "Enter a name for the tag."
-msgstr "потребан је број за '%s'"
+msgstr "Унесите назив за ознаку."
 
 #: common/dialogs/git/dialog_git_new_tag_base.cpp:23
-#, fuzzy
 msgid "Tag name:"
-msgstr "Име мапе:"
+msgstr "Назив ознаке:"
 
 #: common/dialogs/git/dialog_git_new_tag_base.cpp:34
 #: common/dialogs/git/panel_git_branches_base.cpp:62
 #: common/dialogs/git/panel_git_stashes_base.cpp:60
 #: common/dialogs/git/panel_git_tags_base.cpp:59
-#, fuzzy
 msgid "Message:"
-msgstr "Порука"
+msgstr "Порука:"
 
 #: common/dialogs/git/dialog_git_new_tag_base.cpp:43
 msgid "A message makes an annotated tag. Leave it empty for a plain tag."
 msgstr ""
+"Порука ствара ознаку са напоменом. Оставите је празном за обичну ознаку."
 
 #: common/dialogs/git/dialog_git_new_tag_base.h:44
-#, fuzzy
 msgid "Create Tag"
-msgstr "Креирај"
+msgstr "Креирај ознаку"
 
 #: common/dialogs/git/dialog_git_remote.cpp:26
 #: common/dialogs/git/dialog_git_remote_base.h:43
-#, fuzzy
 msgid "Add Remote"
-msgstr "Додај квадрат"
+msgstr "Додај удаљену локацију"
 
 #: common/dialogs/git/dialog_git_remote.cpp:26
-#, fuzzy
 msgid "Edit Remote"
-msgstr "Поље"
+msgstr "Измени удаљени"
 
 #: common/dialogs/git/dialog_git_remote.cpp:53
-#, fuzzy
 msgid "Enter a name for the remote."
-msgstr "потребан је број за '%s'"
+msgstr "Унесите назив за удаљену локацију."
 
 #: common/dialogs/git/dialog_git_remote.cpp:60
 msgid "Enter the remote's URL."
-msgstr ""
+msgstr "Унесите URL адресу удаљеног репозиторијума."
 
 #: common/dialogs/git/dialog_git_remote_base.cpp:34
 #: common/dialogs/git/panel_git_remotes_base.cpp:47
 msgid "URL:"
-msgstr ""
+msgstr "URL:"
 
 #: common/dialogs/git/dialog_git_repository.cpp:65
 #: common/dialogs/git/dialog_git_repository.cpp:325
@@ -5288,69 +5243,60 @@ msgstr "Додај"
 
 #: common/dialogs/git/git_advanced_dialog.cpp:105
 #: common/dialogs/git/git_status_entries.cpp:162
-#, fuzzy
 msgid "Changes"
-msgstr "Промјени"
+msgstr "Измене"
 
 #: common/dialogs/git/git_advanced_dialog.cpp:107
-#, fuzzy
 msgid "History"
-msgstr "Уреди локални фајл"
+msgstr "Историја"
 
 #: common/dialogs/git/git_advanced_dialog.cpp:110
-#, fuzzy
 msgid "Branches"
-msgstr "Грана"
+msgstr "Гране"
 
 #: common/dialogs/git/git_advanced_dialog.cpp:113
-#, fuzzy
 msgid "Remotes"
-msgstr "Избриши"
+msgstr "Удаљени репозиторијуми"
 
 #: common/dialogs/git/git_advanced_dialog.cpp:116
-#, fuzzy
 msgid "Stashes"
-msgstr "Технички лист"
+msgstr "Склоништа"
 
 #: common/dialogs/git/git_advanced_dialog.cpp:119
 msgid "Tags"
-msgstr ""
+msgstr "Ознаке"
 
 #: common/dialogs/git/git_advanced_dialog.cpp:122
 #: kicad/pcm/dialogs/dialog_pcm_base.cpp:88
-#, fuzzy
 msgid "Repository"
-msgstr "ERC извјештај"
+msgstr "Репозиторијум"
 
 #: common/dialogs/git/git_advanced_dialog.cpp:460
 #: common/dialogs/git/git_status_entries.cpp:1015
 msgid "BASE (HEAD)"
-msgstr ""
+msgstr "ОСНОВА (ГЛАВА)"
 
 #: common/dialogs/git/git_advanced_dialog.cpp:460
 #: common/dialogs/git/panel_git_history.cpp:698
-#, fuzzy, c-format
+#, c-format
 msgid "BASE (%s)"
-msgstr "Иди на страницу %s (%s)"
+msgstr "ОСНОВА (%s)"
 
 #: common/dialogs/git/git_advanced_dialog.cpp:468
 #: common/dialogs/git/git_status_entries.cpp:1017
-#, fuzzy
 msgid "WORKING (changes)"
-msgstr "Сачувај промјене"
+msgstr "РАДНА (измене)"
 
 #: common/dialogs/git/git_advanced_dialog.cpp:543
 #: common/dialogs/git/git_advanced_dialog.cpp:545
 #: common/dialogs/git/git_advanced_dialog.cpp:575
-#, fuzzy
 msgid "Fetching..."
-msgstr "Претражује се..."
+msgstr "Преузимање..."
 
 #: common/dialogs/git/git_advanced_dialog.cpp:564
 #: common/dialogs/git/git_commit_pane.cpp:1406
-#, fuzzy
 msgid "No remote is configured to get changes from."
-msgstr "upstream грана није конфигурисана."
+msgstr "Није конфигурисан ниједан удаљени извор за преузимање измена."
 
 #: common/dialogs/git/git_advanced_dialog.cpp:672
 #, fuzzy
