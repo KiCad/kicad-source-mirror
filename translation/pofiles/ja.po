@@ -18,7 +18,7 @@ msgstr ""
 "Project-Id-Version: kicad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-10-29 17:39+0000\n"
+"PO-Revision-Date: 2026-11-06 07:51+0000\n"
 "Last-Translator: 2tama3 <2tama3@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/kicad/master-"
 "source/ja/>\n"
@@ -27,7 +27,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.11.dev0\n"
+"X-Generator: Weblate 2026.11.2.dev0\n"
 "X-Poedit-KeywordsList: _;_HKI\n"
 "X-Poedit-Basepath: Source/kicad-master\n"
 "X-Poedit-SourceCharset: UTF-8\n"
@@ -2180,9 +2180,9 @@ msgid ""
 msgstr ""
 
 #: common/database/ace_backend.cpp:1677 common/database/sqlite_backend.cpp:991
-#, fuzzy, c-format
+#, c-format
 msgid "database file %s was not found"
-msgstr "ファイル '%s' が見つかりません。\n"
+msgstr "データベース ファイル %s が見つかりません"
 
 #: common/database/ace_backend.cpp:1681
 #, c-format
@@ -2195,14 +2195,14 @@ msgid "the password for database file %s is missing or wrong"
 msgstr ""
 
 #: common/database/ace_backend.cpp:1689
-#, fuzzy, c-format
+#, c-format
 msgid "database file %s could not be reached"
-msgstr "ファイル '%s' を作成できませんでした。"
+msgstr "データベース ファイル %s にアクセスできませんでした"
 
 #: common/database/ace_backend.cpp:1692
-#, fuzzy, c-format
+#, c-format
 msgid "database file %s could not be read"
-msgstr "ファイル '%s' を作成できませんでした。"
+msgstr "データベース ファイル %s を読み取ることができませんでした"
 
 #: common/database/ace_backend.cpp:1720 common/database/sqlite_backend.cpp:1062
 #, fuzzy
@@ -2229,9 +2229,9 @@ msgid "source type '%s' is only available on Windows"
 msgstr "ソース ファイル \"%s\" は利用できません"
 
 #: common/database/database_backend.cpp:67
-#, fuzzy, c-format
+#, c-format
 msgid "unknown source type '%s'"
-msgstr "未知のグラフィック タイプ: %d"
+msgstr "未知のソース タイプ '%s'"
 
 #: common/database/db_backend_support.cpp:38
 #, c-format
@@ -2270,14 +2270,14 @@ msgid ""
 msgstr ""
 
 #: common/database/sqlite_backend.cpp:1003
-#, fuzzy, c-format
+#, c-format
 msgid "database file %s could not be reached (%s)"
-msgstr "ファイル '%s' を作成できませんでした。"
+msgstr "データベース ファイル %s にアクセスできませんでした (%s)"
 
 #: common/database/sqlite_backend.cpp:1007
-#, fuzzy, c-format
+#, c-format
 msgid "database file %s could not be read (%s)"
-msgstr "ファイル '%s' を作成できませんでした。"
+msgstr "データベース ファイル %s を読み取ることができませんでした (%s)"
 
 #: common/design_block_io.cpp:64
 #: resources/linux/launchers/org.kicad.kicad.desktop.in:11
@@ -4279,24 +4279,21 @@ msgid "Not decided yet"
 msgstr "<未定義>"
 
 #: common/dialogs/dialog_kicad_merge_3way.cpp:429
-#, fuzzy
 msgid "showing your version"
-msgstr "すべてのバージョンを表示"
+msgstr "あなたのバージョンを表示"
 
 #: common/dialogs/dialog_kicad_merge_3way.cpp:430
-#, fuzzy
 msgid "showing their version"
-msgstr "すべてのバージョンを表示"
+msgstr "相手のバージョンを表示"
 
 #: common/dialogs/dialog_kicad_merge_3way.cpp:431
-#, fuzzy
 msgid "showing the common version"
-msgstr "リモート バージョンにリセットします。"
+msgstr "共通 バージョンの表示"
 
 #: common/dialogs/dialog_kicad_merge_3way.cpp:435
-#, fuzzy, c-format
+#, c-format
 msgid "Conflict on %s, %s"
-msgstr "%s での衝突"
+msgstr "%s での衝突、%s"
 
 #: common/dialogs/dialog_kicad_merge_3way.cpp:441
 msgid ""
@@ -4952,14 +4949,12 @@ msgid "Label"
 msgstr "ラベル"
 
 #: common/dialogs/git/dialog_git_advanced_base.cpp:22
-#, fuzzy
 msgid "Repository:"
-msgstr "リポジトリ"
+msgstr "リポジトリ:"
 
 #: common/dialogs/git/dialog_git_advanced_base.cpp:33
-#, fuzzy
 msgid "Branch:"
-msgstr "ブランチ"
+msgstr "ブランチ:"
 
 #: common/dialogs/git/dialog_git_advanced_base.cpp:45
 #: common/dialogs/git/git_advanced_dialog.cpp:561
@@ -4988,9 +4983,9 @@ msgid "Authentication is required to access the remote repository."
 msgstr "リモートリポジトリの認証に失敗しました。"
 
 #: common/dialogs/git/dialog_git_credentials.cpp:48
-#, fuzzy, c-format
+#, c-format
 msgid "Authentication is required to access %s."
-msgstr "アクセスするには認証が必要:"
+msgstr "%s にアクセスするには認証が必要。"
 
 #: common/dialogs/git/dialog_git_credentials.cpp:114
 msgid "Key passphrase:"
@@ -5058,9 +5053,8 @@ msgid "Introduce Yourself"
 msgstr ""
 
 #: common/dialogs/git/dialog_git_new_tag.cpp:47
-#, fuzzy
 msgid "Enter a name for the tag."
-msgstr "新しいテンプレートの名前を入力します:"
+msgstr "タグの名前を入力します。"
 
 #: common/dialogs/git/dialog_git_new_tag_base.cpp:23
 #, fuzzy
@@ -5096,9 +5090,8 @@ msgid "Edit Remote"
 msgstr "テンプレート編集"
 
 #: common/dialogs/git/dialog_git_remote.cpp:53
-#, fuzzy
 msgid "Enter a name for the remote."
-msgstr "新しいテンプレートの名前を入力します:"
+msgstr "リモートの名前を入力します。"
 
 #: common/dialogs/git/dialog_git_remote.cpp:60
 msgid "Enter the remote's URL."
@@ -5264,9 +5257,8 @@ msgid "Stashes"
 msgstr "データシート"
 
 #: common/dialogs/git/git_advanced_dialog.cpp:119
-#, fuzzy
 msgid "Tags"
-msgstr "タグ: "
+msgstr "タグ"
 
 #: common/dialogs/git/git_advanced_dialog.cpp:122
 #: kicad/pcm/dialogs/dialog_pcm_base.cpp:88
@@ -5280,9 +5272,9 @@ msgstr ""
 
 #: common/dialogs/git/git_advanced_dialog.cpp:460
 #: common/dialogs/git/panel_git_history.cpp:698
-#, fuzzy, c-format
+#, c-format
 msgid "BASE (%s)"
-msgstr "%s (%s)"
+msgstr "ベース (%s)"
 
 #: common/dialogs/git/git_advanced_dialog.cpp:468
 #: common/dialogs/git/git_status_entries.cpp:1017
@@ -5337,9 +5329,9 @@ msgid "Could not create branch '%s'."
 msgstr "ディレクトリ '%s' を作成できませんでした。"
 
 #: common/dialogs/git/git_commit_pane.cpp:164
-#, fuzzy, c-format
+#, c-format
 msgid "Could not switch to the new branch '%s'."
-msgstr "リモートブランチ をリセット出来ませんでした: %s"
+msgstr "新しいブランチ '%s' に切り替えることができませんでした。"
 
 #: common/dialogs/git/git_commit_pane.cpp:207
 msgid "Summarize your changes..."
@@ -5367,9 +5359,10 @@ msgid "Show what changed in the selected file. Pick a file in the list first."
 msgstr ""
 
 #: common/dialogs/git/git_commit_pane.cpp:291
-#, fuzzy
 msgid "Double click a file to see what changed in it. Right click for more."
-msgstr "ダブルクリックまたは中クリックで色の変更、右クリックで他の操作"
+msgstr ""
+"ファイルをダブルクリックするとどの部分が変更されたかを確認できます。詳細は右"
+"クリックしてください。"
 
 #: common/dialogs/git/git_commit_pane.cpp:331
 #, fuzzy
@@ -5570,12 +5563,10 @@ msgid "Changes to Commit (%d of %d)"
 msgstr "フットプリント %d / %d の配置"
 
 #: common/dialogs/git/git_commit_pane.cpp:1126
-#, fuzzy, c-format
+#, c-format
 msgid "%d file will be committed"
 msgid_plural "%d files will be committed"
-msgstr[0] ""
-"\n"
-"%s フットプリントは再アノテーションされます。"
+msgstr[0] "%d 個のファイルがコミットされました"
 
 #: common/dialogs/git/git_commit_pane.cpp:1127
 #, c-format
@@ -5670,9 +5661,8 @@ msgstr ""
 #: common/dialogs/git/git_commit_pane.cpp:2132
 #: common/dialogs/git/git_commit_pane.cpp:2680
 #: common/dialogs/git/git_commit_pane.cpp:2699 common/git/kigit_failure.cpp:345
-#, fuzzy
 msgid "Cancelled."
-msgstr "キャンセル"
+msgstr "キャンセルした。"
 
 #: common/dialogs/git/git_commit_pane.cpp:1352
 msgid "Cancelling. A stalled connection stops only when it times out."
@@ -5701,14 +5691,12 @@ msgid "Checking working files..."
 msgstr "ゾーンの塗りつぶしを確認中..."
 
 #: common/dialogs/git/git_commit_pane.cpp:1483
-#, fuzzy
 msgid ""
 "The open editors have unsaved changes. Save or revert them first, so it is "
 "clear what is being abandoned."
 msgstr ""
-"次のエディターには保存されていない変更があります:%s\n"
-"\n"
-"コミットする前に保存しますか？"
+"開いているエディターには保存されていない変更があります。何を破棄するのか明確"
+"にするために、まずそれらを保存するか元に戻してください。"
 
 #: common/dialogs/git/git_commit_pane.cpp:1494
 #, c-format
@@ -5741,9 +5729,8 @@ msgid "The selected commit is no longer the last commit on this branch."
 msgstr "選択したソースには一致するプロパティがありません。"
 
 #: common/dialogs/git/git_commit_pane.cpp:1600
-#, fuzzy
 msgid "Replace the current commit message with the selected commit's message?"
-msgstr "現在のパッドのプロパティを以前にコピーしたもので置換"
+msgstr "現在のコミット メッセージを選択したコミット メッセージに置換しますか？"
 
 #: common/dialogs/git/git_commit_pane.cpp:1639
 #, fuzzy
@@ -5768,14 +5755,12 @@ msgstr ""
 
 #: common/dialogs/git/git_commit_pane.cpp:1881
 #: common/git/libgit_backend.cpp:710
-#, fuzzy
 msgid "Could not create the commit."
-msgstr "マージコミットを作成できませんでした: %s"
+msgstr "コミットを作成できませんでした。"
 
 #: common/dialogs/git/git_commit_pane.cpp:1901
-#, fuzzy
 msgid "Committed."
-msgstr "コミットメント"
+msgstr "コミットしました。"
 
 #: common/dialogs/git/git_commit_pane.cpp:2012
 #, fuzzy
@@ -5814,14 +5799,12 @@ msgid "Push failed."
 msgstr "Pushが失敗しました。"
 
 #: common/dialogs/git/git_commit_pane.cpp:2216
-#, fuzzy
 msgid "Preparing the merge..."
-msgstr "リポジトリのフェッチの準備"
+msgstr "マージの準備中…"
 
 #: common/dialogs/git/git_commit_pane.cpp:2225
-#, fuzzy
 msgid "Could not create a temporary directory for the merge."
-msgstr "マージ用の一時的なディレクトリを作成できませんでした。\n"
+msgstr "マージ用の一時的なディレクトリを作成できませんでした。"
 
 #: common/dialogs/git/git_commit_pane.cpp:2231
 #, fuzzy
@@ -5829,14 +5812,12 @@ msgid "Could not prepare the merge."
 msgstr "マージ結果を書き込めませんでした。"
 
 #: common/dialogs/git/git_commit_pane.cpp:2247
-#, fuzzy
 msgid ""
 "The open editors have unsaved changes. Save or revert them before resolving "
 "the merge."
 msgstr ""
-"次のエディターには保存されていない変更があります:%s\n"
-"\n"
-"修正する前に保存しますか？"
+"開いているエディターには保存されていない変更があります。マージを解決する前に"
+"、それらを保存するか変更を破棄してください。"
 
 #: common/dialogs/git/git_commit_pane.cpp:2262
 msgid ""
@@ -5851,7 +5832,7 @@ msgstr ""
 #: common/dialogs/git/git_commit_pane.cpp:2459
 #: common/dialogs/git/git_commit_pane.cpp:2490
 msgid "Getting changes was cancelled. Your files are unchanged."
-msgstr ""
+msgstr "変更の取得はキャンセルされました。ファイルに変更はありません。"
 
 #: common/dialogs/git/git_commit_pane.cpp:2322
 #, fuzzy
@@ -5874,9 +5855,8 @@ msgid "Leave it out"
 msgstr "グループを出る"
 
 #: common/dialogs/git/git_commit_pane.cpp:2328
-#, fuzzy
 msgid "Use the remote version"
-msgstr "リモート バージョンにリセットします。"
+msgstr "リモート バージョンを使用"
 
 #: common/dialogs/git/git_commit_pane.cpp:2329
 #, fuzzy
@@ -5955,9 +5935,8 @@ msgid ""
 msgstr ""
 
 #: common/dialogs/git/git_commit_pane.cpp:2487
-#, fuzzy
 msgid "Another git operation is in progress. Try again?"
-msgstr "別のGit操作が進行中です。"
+msgstr "別のGit操作が進行中です。もう一度試しますか?"
 
 #: common/dialogs/git/git_commit_pane.cpp:2510
 #, fuzzy
@@ -5965,9 +5944,8 @@ msgid "Could not finish the merge."
 msgstr "マージ結果を書き込めませんでした。"
 
 #: common/dialogs/git/git_commit_pane.cpp:2518
-#, fuzzy
 msgid "Changes merged."
-msgstr "シートを変更"
+msgstr "変更がマージーされました。"
 
 #: common/dialogs/git/git_commit_pane.cpp:2520
 #, c-format
@@ -5980,23 +5958,20 @@ msgid "Getting changes..."
 msgstr "パッケージをレビュー…"
 
 #: common/dialogs/git/git_commit_pane.cpp:2646
-#, fuzzy
 msgid "Could not start getting changes."
-msgstr "マージをするためのテンポラリファイルを書き込めませんでした\n"
+msgstr "変更の取得を開始できませんでした。"
 
 #: common/dialogs/git/git_commit_pane.cpp:2671
 msgid "Already up to date."
 msgstr "既に最新の状態です。"
 
 #: common/dialogs/git/git_commit_pane.cpp:2671
-#, fuzzy
 msgid "Changes received."
-msgstr "適用された変更"
+msgstr "変更を受けとった。"
 
 #: common/dialogs/git/git_commit_pane.cpp:2716
-#, fuzzy
 msgid "Commit your changes first."
-msgstr "変更をコミット"
+msgstr "まずは変更をコミットしてください。"
 
 #: common/dialogs/git/git_commit_pane.cpp:2726
 msgid ""
@@ -6020,9 +5995,8 @@ msgid "Commit settings and the advanced window"
 msgstr ""
 
 #: common/dialogs/git/git_commit_pane_base.cpp:55
-#, fuzzy
 msgid "Commit Options"
-msgstr "カメラ オプション"
+msgstr "コミット オプション"
 
 #: common/dialogs/git/git_commit_pane_base.cpp:57
 #, fuzzy
@@ -6105,9 +6079,8 @@ msgid "Set Author"
 msgstr "作者"
 
 #: common/dialogs/git/git_credentials_prompt.cpp:313
-#, fuzzy
 msgid "Could not save the name and email to the repository."
-msgstr "リポジトリのHEADを取得できません。"
+msgstr "名前とメールアドレスをリポジトリに保存できませんでした。"
 
 #: common/dialogs/git/git_file_diff_area.cpp:163
 #, fuzzy
@@ -6123,9 +6096,8 @@ msgstr "アーカイブ ファイルを開くことができません。"
 
 #: common/dialogs/git/git_file_diff_area.cpp:176
 #: common/dialogs/git/git_status_entries.cpp:959
-#, fuzzy
 msgid "Could not create a temporary directory for the diff."
-msgstr "マージ用の一時的なディレクトリを作成できませんでした。\n"
+msgstr "差分用の一時的なディレクトリを作成できませんでした。"
 
 #: common/dialogs/git/git_file_diff_area.cpp:190
 msgid "This is not a plain text file, so there is no comparison to show."
@@ -6151,9 +6123,9 @@ msgid ""
 msgstr ""
 
 #: common/dialogs/git/git_status_entries.cpp:547
-#, fuzzy, c-format
+#, c-format
 msgid "Could not switch to branch '%s'."
-msgstr "'%s' ブランチへの切り替えに失敗しました: %s"
+msgstr "'%s' ブランチへ切り替えできませんでした。"
 
 #: common/dialogs/git/git_status_entries.cpp:585 common/eda_base_frame.cpp:1640
 #: common/hotkey_store.cpp:72 common/tool/common_tools.cpp:590
@@ -6190,18 +6162,18 @@ msgid "Footprint Editor"
 msgstr "フットプリント エディター"
 
 #: common/dialogs/git/git_status_entries.cpp:710
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "The following editors have unsaved changes:%s\n"
 "\n"
 "Save or discard those changes before stashing."
 msgstr ""
-"次のエディターには保存されていない変更があります:%s\n"
+"次のエディタには保存されていない変更があります:%s\n"
 "\n"
-"修正する前に保存しますか？"
+"変更をスタッシュする前に保存するか破棄してください。"
 
 #: common/dialogs/git/git_status_entries.cpp:712
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "The following editors have unsaved changes:%s\n"
 "\n"
@@ -6210,7 +6182,8 @@ msgid ""
 msgstr ""
 "次のエディターには保存されていない変更があります:%s\n"
 "\n"
-"コミットする前に保存しますか？"
+"まずそれらの変更を保存するか破棄してください。保存時に未コミットのファイルが"
+"残る場合は、再試行する前にそれらをコミットするかスタッシュしてください。"
 
 #: common/dialogs/git/git_status_entries.cpp:720
 msgid ""
@@ -6232,16 +6205,17 @@ msgid ""
 msgstr ""
 
 #: common/dialogs/git/git_status_entries.cpp:776
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "The following editors have unsaved library changes:%s\n"
 "\n"
 "This rewrites files on disk. Save or discard those changes first, then try "
 "again."
 msgstr ""
-"次のエディターには保存されていない変更があります:%s\n"
+"次のエディタには保存されていないライブラリの変更があります：%s\n"
 "\n"
-"修正する前に保存しますか？"
+"これはディスク上のファイルを書き換えます。まずそれらの変更を保存するか破棄し"
+"てから、もう一度試してください。"
 
 #: common/dialogs/git/git_status_entries.cpp:798
 #, c-format
@@ -6344,9 +6318,8 @@ msgid "Could not read the Git repository: %s"
 msgstr "ディレクトリ '%s' を作成できませんでした"
 
 #: common/dialogs/git/git_transfer.cpp:241
-#, fuzzy
 msgid "Could not read the Git repository."
-msgstr "リポジトリのHEADを取得できません。"
+msgstr "Git リポジトリを読み取ることができませんでした。"
 
 #: common/dialogs/git/git_ui_utils.cpp:107
 #, fuzzy
@@ -6414,27 +6387,27 @@ msgid "remote"
 msgstr ""
 
 #: common/dialogs/git/panel_git_branches.cpp:184
-#, fuzzy, c-format
+#, c-format
 msgid "%d branch"
 msgid_plural "%d branches"
-msgstr[0] "ブランチ"
+msgstr[0] "%d 個のブランチ"
 
 #: common/dialogs/git/panel_git_branches.cpp:240
 #: common/dialogs/git/panel_git_stashes.cpp:231
-#, fuzzy, c-format
+#, c-format
 msgid "Branch: %s"
-msgstr "ブランチ"
+msgstr "ブランチ: %s"
 
 #: common/dialogs/git/panel_git_branches.cpp:242
-#, fuzzy, c-format
+#, c-format
 msgid "Commit: %s, %s"
-msgstr "コミット メッセージ:"
+msgstr "コミット: %s, %s"
 
 #: common/dialogs/git/panel_git_branches.cpp:243
 #: common/dialogs/git/panel_git_tags.cpp:173
-#, fuzzy, c-format
+#, c-format
 msgid "Author: %s <%s>"
-msgstr "作者:"
+msgstr "作者: %s <%s>"
 
 #: common/dialogs/git/panel_git_branches.cpp:249
 #, fuzzy
@@ -6452,10 +6425,10 @@ msgid "Up to date with %s."
 msgstr "%s はすでに最新の状態です。"
 
 #: common/dialogs/git/panel_git_branches.cpp:259
-#, fuzzy, c-format
+#, c-format
 msgid "%zu commit ahead of %s."
 msgid_plural "%zu commits ahead of %s."
-msgstr[0] "ファイル '%s' を読み込めませんでした。"
+msgstr[0] "%zu 個 %s よりコミットが進んでいます。"
 
 #: common/dialogs/git/panel_git_branches.cpp:262
 #, c-format
@@ -6550,19 +6523,16 @@ msgstr ""
 
 #: common/dialogs/git/panel_git_branches.cpp:469
 #: common/dialogs/git/panel_git_branches_base.cpp:100
-#, fuzzy
 msgid "Force Push"
-msgstr "強制的にPush?"
+msgstr "強制的にプッシュ"
 
 #: common/dialogs/git/panel_git_branches.cpp:470
-#, fuzzy
 msgid "Force &Push"
-msgstr "強制的にPush?"
+msgstr "強制的にプッシュ"
 
 #: common/dialogs/git/panel_git_branches.cpp:578
-#, fuzzy
 msgid "Could not start the force push."
-msgstr "マージをするためのテンポラリファイルを書き込めませんでした\n"
+msgstr "強制的にプッシュを開始できませんでした。"
 
 #: common/dialogs/git/panel_git_branches_base.cpp:81
 #, fuzzy
@@ -6585,9 +6555,8 @@ msgid "renamed"
 msgstr "名前を変更"
 
 #: common/dialogs/git/panel_git_history.cpp:264
-#, fuzzy
 msgid "copied"
-msgstr "コピーしました..."
+msgstr "コピーしました"
 
 #: common/dialogs/git/panel_git_history.cpp:265
 #, fuzzy
@@ -6614,9 +6583,10 @@ msgid "Refs"
 msgstr ""
 
 #: common/dialogs/git/panel_git_history.cpp:379
-#, fuzzy
 msgid "Double click a commit to see what it changed. Right click for more."
-msgstr "ダブルクリックまたは中クリックで色の変更、右クリックで他の操作"
+msgstr ""
+"コミットをダブルクリックするとどのように変更されたかを確認できます。詳細につ"
+"いては右クリックしてください。"
 
 #: common/dialogs/git/panel_git_history.cpp:414
 msgid "Amend Last Commit..."
@@ -11958,6 +11928,8 @@ msgid ""
 "Could not work out which folder this project occupies in the repository, so "
 "the operation was cancelled."
 msgstr ""
+"このプロジェクトがリポジトリ内のどのフォルダにあるのか特定できなかったため、"
+"操作はキャンセルされました。"
 
 #: common/git/project_git_utils.cpp:384
 #, c-format
@@ -21430,13 +21402,12 @@ msgid "Plot Current Page"
 msgstr "現在のページをプロット"
 
 #: eeschema/dialogs/dialog_plot_schematic.cpp:86
-#, fuzzy
 msgid ""
 "Target file for the plot. Can be absolute or relative to the schematic main "
 "file location."
 msgstr ""
-"プロット ファイルの保存先 ディレクトリ。絶対パスでも、メインの回路図ファイル"
-"の位置に対する相対パスどちらでも構いません。"
+"プロット ファイルの保存先。絶対パスでも、メインの回路図ファイルの位置に対する"
+"相対パスどちらでも構いません。"
 
 #: eeschema/dialogs/dialog_plot_schematic.cpp:214
 #: pcbnew/dialogs/dialog_gen_footprint_position.cpp:220
@@ -28437,9 +28408,8 @@ msgstr ""
 #: eeschema/sch_io/database/sch_io_database.cpp:530
 #: eeschema/sch_io/database/sch_io_database.cpp:539
 #: eeschema/sch_io/database/sch_io_database.cpp:552
-#, fuzzy
 msgid "Database library load cancelled"
-msgstr "シンボル ライブラリの読み込みはユーザーによってキャンセルされました。"
+msgstr "データベース ライブラリの読み込みはキャンセルされました"
 
 #: eeschema/sch_io/database/sch_io_database.cpp:542
 #: eeschema/sch_io/database/sch_io_database.cpp:1126
@@ -42960,7 +42930,7 @@ msgstr "成功"
 #: libs/kiplatform/include/printing.h:49
 #: pcbnew/tools/multichannel_tool.cpp:2458
 msgid "Cancelled"
-msgstr "キャンセル"
+msgstr "キャンセルした"
 
 #: libs/kiplatform/include/printing.h:50
 #: pcbnew/dialogs/panel_fp_properties_3d_model.cpp:835
@@ -53710,13 +53680,12 @@ msgid "Generate Drill Files..."
 msgstr "ドリル ファイルを生成..."
 
 #: pcbnew/dialogs/dialog_plot.cpp:480
-#, fuzzy
 msgid ""
 "Target file for the plot. Can be absolute or relative to the board file "
 "location."
 msgstr ""
-"プロット ファイルの保存先 ディレクトリ。絶対パスでも、基板ファイルの位置に対"
-"する相対パスどちらでも構いません。"
+"プロット ファイルの保存先。絶対パスでも、基板ファイルの位置に対する相対パスど"
+"ちらでも構いません。"
 
 #: pcbnew/dialogs/dialog_plot.cpp:714
 #: pcbnew/dialogs/dialog_print_pcbnew.cpp:274
