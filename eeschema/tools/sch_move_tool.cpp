@@ -2423,9 +2423,10 @@ void SCH_MOVE_TOOL::trimDanglingLines( SCH_COMMIT* aCommit )
     for( SCH_ITEM* line : danglers )
     {
         line->SetFlags( STRUCT_DELETED );
-        aCommit->Removed( line, m_frame->GetScreen() );
         updateItem( line, false ); // Update any cached visuals before commit processes
         m_frame->RemoveFromScreen( line, m_frame->GetScreen() );
+        // Keeps the pre-drag geometry so undo restores the line
+        aCommit->RemovedForCleanup( line, m_frame->GetScreen() );
     }
 }
 
