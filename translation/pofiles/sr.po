@@ -10,8 +10,8 @@ msgstr ""
 "Project-Id-Version: KiCad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:00-0700\n"
-"PO-Revision-Date: 2026-07-16 11:01+0000\n"
-"Last-Translator: Damjan <damjanovmail@gmail.com>\n"
+"PO-Revision-Date: 2026-11-06 08:51+0000\n"
+"Last-Translator: Damjan <damjan_prerad@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Serbian <https://hosted.weblate.org/projects/kicad/v10/sr/>\n"
 "Language: sr\n"
 "MIME-Version: 1.0\n"
@@ -19,7 +19,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
-"X-Generator: Weblate 2026.8.dev0\n"
+"X-Generator: Weblate 2026.11.2.dev0\n"
 "X-Poedit-Bookmarks: -1,-1,5234,-1,-1,-1,-1,-1,-1,-1\n"
 
 #: 3d-viewer/3d_cache/3d_plugin_manager.cpp:58
@@ -17349,11 +17349,11 @@ msgstr ""
 
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:1503
 msgid "Unsaved data"
-msgstr ""
+msgstr "Несачувани подаци"
 
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:1504
 msgid "Changes have not yet been saved. Export unsaved data?"
-msgstr ""
+msgstr "Измене још нису сачуване. Извести несачуване податке?"
 
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:1528
 msgid "No output file specified in Export tab."
@@ -17396,6 +17396,8 @@ msgid ""
 "Default presets cannot be modified.\n"
 "Please use a different name."
 msgstr ""
+"Подразумевана подешавања се не могу изменити.\n"
+"Молимо вас да изаберете други назив."
 
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:2824
 msgid "Cannot delete the default variant."
@@ -17471,83 +17473,70 @@ msgid "View presets:"
 msgstr "Предефини погледи:"
 
 #: eeschema/dialogs/dialog_symbol_fields_table_base.cpp:137
-#, fuzzy
 msgid "Schematic variants:"
-msgstr "Варијанте шеме:"
+msgstr "Шематске варијанте:"
 
 #: eeschema/dialogs/dialog_symbol_fields_table_base.cpp:210
-#, fuzzy
 msgid "Entire Project"
 msgstr "Цео пројекат"
 
 #: eeschema/dialogs/dialog_symbol_fields_table_base.cpp:210
-#, fuzzy
 msgid "Current Sheet Only"
 msgstr "Само тренутни лист"
 
 #: eeschema/dialogs/dialog_symbol_fields_table_base.cpp:210
-#, fuzzy
 msgid "Current Sheet and Down"
 msgstr "Тренутни лист и ниже"
 
 #: eeschema/dialogs/dialog_symbol_fields_table_base.cpp:269
-#, fuzzy
 msgid "Edit"
 msgstr "Уреди"
 
 #: eeschema/dialogs/dialog_symbol_fields_table_base.cpp:281
-#, fuzzy
 msgid "Field delimiter:"
 msgstr "Сепаратор поља:"
 
 #: eeschema/dialogs/dialog_symbol_fields_table_base.cpp:285
 #: eeschema/dialogs/dialog_symbol_fields_table_base.cpp:303
 msgid ","
-msgstr ""
+msgstr ","
 
 #: eeschema/dialogs/dialog_symbol_fields_table_base.cpp:290
-#, fuzzy
 msgid "String delimiter:"
 msgstr "Сепаратор текста:"
 
 #: eeschema/dialogs/dialog_symbol_fields_table_base.cpp:294
 msgid "\""
-msgstr ""
+msgstr "\""
 
 #: eeschema/dialogs/dialog_symbol_fields_table_base.cpp:299
-#, fuzzy
 msgid "Reference delimiter:"
 msgstr "Сепаратор референци:"
 
 #: eeschema/dialogs/dialog_symbol_fields_table_base.cpp:308
-#, fuzzy
 msgid "Range delimiter:"
 msgstr "Сепаратор опсега:"
 
 #: eeschema/dialogs/dialog_symbol_fields_table_base.cpp:312
 #: pagelayout_editor/dialogs/dialog_design_inspector_base.cpp:35
-#, fuzzy
 msgid "-"
 msgstr "-"
 
 #: eeschema/dialogs/dialog_symbol_fields_table_base.cpp:313
 msgid "Leave blank to disable ranges."
-msgstr ""
+msgstr "Оставите празно да бисте онемогућили опсеге."
 
 #: eeschema/dialogs/dialog_symbol_fields_table_base.cpp:318
-#, fuzzy
 msgid "Keep tabs"
 msgstr "Задржи табулаторе"
 
 #: eeschema/dialogs/dialog_symbol_fields_table_base.cpp:321
-#, fuzzy
 msgid "Keep line breaks"
 msgstr "Задржи преломе редова"
 
 #: eeschema/dialogs/dialog_symbol_fields_table_base.cpp:327
-#, fuzzy
 msgid "Format presets:"
-msgstr "Предефинисана подешавања формата:"
+msgstr "Унапред подешене вредности формата:"
 
 #: eeschema/dialogs/dialog_symbol_fields_table_base.h:146
 #, fuzzy
@@ -18688,7 +18677,6 @@ msgstr ""
 
 #: eeschema/dialogs/panel_setup_formatting_base.cpp:100
 #: eeschema/import_gfx/dialog_import_gfx_sch_base.cpp:159
-#, fuzzy
 msgid "Default line width:"
 msgstr "Подразумевана ширина линије:"
 
@@ -19882,7 +19870,6 @@ msgstr "Потребан је улаз у магистралу"
 
 #: eeschema/fields_data_model.cpp:103 eeschema/sch_label.cpp:1398
 #: eeschema/sch_label.h:413 pcbnew/dialogs/dialog_layer_selection_base.cpp:231
-#, fuzzy
 msgid "Label"
 msgstr "Ознака"
 
@@ -20063,7 +20050,6 @@ msgstr ""
 #: eeschema/symbol_editor/symbol_editor_import_export.cpp:76
 #: pcbnew/files.cpp:169 pcbnew/footprint_libraries_utils.cpp:128
 #: pcbnew/import_gfx/dialog_import_graphics.cpp:151
-#, fuzzy
 msgid "All supported formats"
 msgstr "Сви подржани формати"
 
@@ -20167,7 +20153,6 @@ msgstr "Грешка у учитавању симбола %s из библиот
 #: eeschema/import_gfx/dialog_import_gfx_sch.cpp:155
 #: pcbnew/import_gfx/dialog_import_graphics.cpp:153
 #: pcbnew/tools/drawing_tool.cpp:2150 pcbnew/tools/drawing_tool.cpp:2235
-#, fuzzy
 msgid "Import Graphics"
 msgstr "Увези графику"
 
@@ -20177,19 +20162,18 @@ msgstr "Ниједан фајл није изабран!"
 
 #: eeschema/import_gfx/dialog_import_gfx_sch.cpp:181
 #: pcbnew/import_gfx/dialog_import_graphics.cpp:186
-#, fuzzy
 msgid "Import scale must be a positive number."
 msgstr "Размера мора бити позитиван број."
 
 #: eeschema/import_gfx/dialog_import_gfx_sch.cpp:217
 #: pcbnew/import_gfx/dialog_import_graphics.cpp:234
 msgid "Items in the imported file could not be handled properly."
-msgstr ""
+msgstr "Ставке у увезеној датотеци нису могле бити правилно обрађене."
 
 #: eeschema/import_gfx/dialog_import_gfx_sch.cpp:227
 #: pcbnew/import_gfx/dialog_import_graphics.cpp:244
 msgid "There is no plugin to handle this file type."
-msgstr ""
+msgstr "Не постоји додатак за руковање овом врстом датотеке."
 
 #: eeschema/import_gfx/dialog_import_gfx_sch_base.cpp:26
 #: eeschema/import_gfx/dialog_import_gfx_sch_base.cpp:31
@@ -20200,12 +20184,10 @@ msgstr ""
 
 #: eeschema/import_gfx/dialog_import_gfx_sch_base.cpp:43
 #: pcbnew/dialogs/dialog_rule_area_properties.cpp:134 pcbnew/zone.cpp:2129
-#, fuzzy
 msgid "Placement"
 msgstr "Постављање"
 
 #: eeschema/import_gfx/dialog_import_gfx_sch_base.cpp:48
-#, fuzzy
 msgid "Interactive placement"
 msgstr "Интерактивно постављање"
 
@@ -20216,15 +20198,14 @@ msgstr "Код"
 #: eeschema/import_gfx/dialog_import_gfx_sch_base.cpp:74
 #: pcbnew/import_gfx/dialog_import_graphics_base.cpp:115
 msgid "DXF origin on PCB Grid, X Coordinate"
-msgstr ""
+msgstr "DXF исходиште на мрежи штампане плоче, X координата"
 
 #: eeschema/import_gfx/dialog_import_gfx_sch_base.cpp:95
 #: pcbnew/import_gfx/dialog_import_graphics_base.cpp:132
 msgid "DXF origin on PCB Grid, Y Coordinate"
-msgstr ""
+msgstr "DXF исходиште на мрежи штампане плоче, Y координата"
 
 #: eeschema/import_gfx/dialog_import_gfx_sch_base.cpp:116
-#, fuzzy
 msgid "Import Parameters"
 msgstr "Параметри увоза"
 
@@ -20235,17 +20216,14 @@ msgstr "Унеси скалирање:"
 
 #: eeschema/import_gfx/dialog_import_gfx_sch_base.cpp:132
 #: pcbnew/import_gfx/dialog_import_graphics_base.cpp:53
-#, fuzzy
 msgid "1.0"
-msgstr "10"
+msgstr "1.0"
 
 #: eeschema/import_gfx/dialog_import_gfx_sch_base.cpp:148
-#, fuzzy
 msgid "DXF Parameters"
 msgstr "DXF параметри"
 
 #: eeschema/import_gfx/dialog_import_gfx_sch_base.cpp:170
-#, fuzzy
 msgid "Default units:"
 msgstr "Подразумеване јединице:"
 
@@ -21927,7 +21905,7 @@ msgid "Symbol '%s' not found in gEDA libraries."
 msgstr "Симбол '%s' није пронађен у gEDA библиотекама."
 
 #: eeschema/sch_io/geda/sch_io_geda.cpp:3650
-#, fuzzy, c-format
+#, c-format
 msgid " Did you mean '%s'?"
 msgstr " Да ли сте мислили '%s'?"
 
@@ -27501,7 +27479,7 @@ msgstr "Поставке странице"
 
 #: eeschema/tools/sch_actions.cpp:1432
 msgid "Navigate up one sheet in the hierarchy"
-msgstr ""
+msgstr "Пређите један ниво нагоре у хијерархији листова"
 
 #: eeschema/tools/sch_actions.cpp:1439
 #, fuzzy
@@ -27857,9 +27835,8 @@ msgid "Edit the description of an existing design variant."
 msgstr "Текстуални едитор"
 
 #: eeschema/tools/sch_align_tool.cpp:64
-#, fuzzy
 msgid "Align"
-msgstr "Поравнати хоризонтално:"
+msgstr "Поравнање"
 
 #: eeschema/tools/sch_align_tool.cpp:361
 #: pcbnew/tools/align_distribute_tool.cpp:436
@@ -30613,9 +30590,8 @@ msgid "Selected cells must form a contiguous block"
 msgstr ""
 
 #: include/widgets/filedlg_hook_embed_file.h:59
-#, fuzzy
 msgid "Embed file"
-msgstr "Уреди фајл"
+msgstr "Угради датотеку"
 
 #: include/widgets/filedlg_hook_new_library.h:42
 #, fuzzy
@@ -32921,9 +32897,8 @@ msgid "Package"
 msgstr "Пакет"
 
 #: kicad/pcm/dialogs/dialog_pcm_base.cpp:88
-#, fuzzy
 msgid "Repository"
-msgstr "ERC извјештај"
+msgstr "Репозиторијум"
 
 #: kicad/pcm/dialogs/dialog_pcm_base.cpp:107
 #, fuzzy
@@ -33524,11 +33499,11 @@ msgstr ""
 
 #: kicad/project_tree_pane.cpp:1052
 msgid "Push"
-msgstr ""
+msgstr "Гурај"
 
 #: kicad/project_tree_pane.cpp:1053
 msgid "Pull"
-msgstr ""
+msgstr "Повуци"
 
 #: kicad/project_tree_pane.cpp:1057
 #, fuzzy, c-format
@@ -51835,13 +51810,12 @@ msgid ""
 msgstr ""
 
 #: pcbnew/import_gfx/dialog_import_graphics_base.cpp:158
-#, fuzzy
 msgid "Group imported items"
-msgstr "Групиши по"
+msgstr "Групиши увезене ставке"
 
 #: pcbnew/import_gfx/dialog_import_graphics_base.cpp:160
 msgid "Add all imported items to a new group"
-msgstr ""
+msgstr "Додај све увезене ставке у нову групу"
 
 #: pcbnew/import_gfx/dialog_import_graphics_base.cpp:173
 msgid "Fix discontinuities"
@@ -61821,9 +61795,8 @@ msgid "Inner copper layer"
 msgstr "Унутрашњи бакарни слој"
 
 #: pcbnew/widgets/appearance_controls.cpp:1971
-#, fuzzy
 msgid "Show All Copper Layers"
-msgstr "Прикажи све небакарне слојеве"
+msgstr "Прикажи све бакарне слојеве"
 
 #: pcbnew/widgets/appearance_controls.cpp:1973
 msgid "Hide All Copper Layers"
