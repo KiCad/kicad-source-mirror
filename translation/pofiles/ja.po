@@ -16,7 +16,7 @@ msgstr ""
 "Project-Id-Version: kicad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:00-0700\n"
-"PO-Revision-Date: 2026-11-06 08:51+0000\n"
+"PO-Revision-Date: 2026-11-09 01:51+0000\n"
 "Last-Translator: 2tama3 <2tama3@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/kicad/v10/ja/>\n"
 "Language: ja\n"
@@ -3926,7 +3926,7 @@ msgstr "ファイル名"
 #: pcbnew/pcb_tablecell.cpp:258 pcbnew/pcb_text.cpp:344
 #: pcbnew/pcb_textbox.cpp:497 pcbnew/pcb_track.cpp:2554 pcbnew/zone.cpp:1028
 msgid "Status"
-msgstr "ステータス"
+msgstr "ステータス／状態"
 
 #: common/dialogs/git/dialog_git_commit.cpp:98
 msgid "New"
@@ -11555,7 +11555,7 @@ msgstr "信号名は CR または LF を含むことができません"
 
 #: common/validators.cpp:219
 msgid "Signal names cannot contain spaces"
-msgstr "信号名は空白文字を含むことができません"
+msgstr "信号名には空白文字を含めることはできません"
 
 #: common/validators.cpp:301
 msgid "A sheet must have a name."
@@ -12271,7 +12271,7 @@ msgstr "SPICE ネットリスト ファイル"
 
 #: common/wildcards_and_files_ext.cpp:511
 msgid "CadStar netlist file"
-msgstr "CadStar ネットリスト ファイル"
+msgstr "CADSTAR ネットリスト ファイル"
 
 #: common/wildcards_and_files_ext.cpp:517
 msgid "Symbol footprint association files"
@@ -13878,7 +13878,7 @@ msgstr "Allegro形式でネットリストをエクスポート"
 
 #: eeschema/dialogs/dialog_export_netlist.cpp:287
 msgid "Export netlist in CadStar format"
-msgstr "CadStar形式でネットリストをエクスポート"
+msgstr "CADSTAR形式でネットリストをエクスポート"
 
 #: eeschema/dialogs/dialog_export_netlist.cpp:292
 msgid "Export netlist in PADS format"
