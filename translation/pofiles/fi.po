@@ -21,15 +21,15 @@ msgstr ""
 "Project-Id-Version: KiCad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:00-0700\n"
-"PO-Revision-Date: 2026-10-06 01:51+0000\n"
-"Last-Translator: Toni Laiho <apelegeos@gmail.com>\n"
+"PO-Revision-Date: 2026-11-09 01:51+0000\n"
+"Last-Translator: MHeis <mheis22@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Finnish <https://hosted.weblate.org/projects/kicad/v10/fi/>\n"
 "Language: fi\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.10.1.dev0\n"
+"X-Generator: Weblate 2026.11.2.dev0\n"
 "X-Poedit-Language: Finnish\n"
 "X-Poedit-Country: FINLAND\n"
 "X-Poedit-SourceCharset: utf-8\n"
@@ -8506,7 +8506,7 @@ msgstr "Senttimetriä"
 #: pcbnew/dialogs/panel_setup_dimensions_base.cpp:36
 #: pcbnew/pcb_dimension.cpp:1879
 msgid "Mils"
-msgstr "Tuhannesosa Tuumasta (Mils)"
+msgstr "Tuhannesosa tuumasta (mils)"
 
 #: common/import_gfx/dxf_import_plugin.cpp:1583
 msgid "Invalid spline definition encountered"
@@ -10670,7 +10670,7 @@ msgstr "Poista valitut kohteet"
 
 #: common/tool/actions.cpp:416
 msgid "Interactive Delete Tool"
-msgstr "Interaktiivinen Poistotyökalu"
+msgstr "Interaktiivinen poistotyökalu"
 
 #: common/tool/actions.cpp:417
 msgid "Delete clicked items"
@@ -10922,7 +10922,7 @@ msgstr "Etsi edellinen"
 
 #: common/tool/actions.cpp:663
 msgid "Find Next Marker"
-msgstr "Etsi Seuraava Merkintä"
+msgstr "Etsi seuraava merkintä"
 
 #: common/tool/actions.cpp:669
 msgid "Replace and Find Next"
@@ -10934,11 +10934,11 @@ msgstr "Korvaa Kaikki"
 
 #: common/tool/actions.cpp:688
 msgid "Previous Marker"
-msgstr "Edellinen Merkintä"
+msgstr "Edellinen merkintä"
 
 #: common/tool/actions.cpp:694
 msgid "Next Marker"
-msgstr "Seuraava Merkintä"
+msgstr "Seuraava merkintä"
 
 #: common/tool/actions.cpp:700
 msgid "Exclude Marker"
@@ -10954,7 +10954,7 @@ msgstr "Päivitä"
 
 #: common/tool/actions.cpp:726 pcbnew/zone_manager/zone_preview_canvas.cpp:144
 msgid "Zoom to Fit"
-msgstr "Zoomaa Sopivaksi"
+msgstr "Zoomaa sopivaksi"
 
 #: common/tool/actions.cpp:727
 msgid "Zoom to worksheet area if exists or edited object"
@@ -10990,13 +10990,13 @@ msgstr "Loitonna Kohdistimesta"
 #: pcbnew/dialogs/panel_setup_rules.cpp:154
 #: pcbnew/drc/rule_editor/panel_drc_rule_editor.cpp:1008
 msgid "Zoom In"
-msgstr "Lähennä Näkymää"
+msgstr "Lähennä näkymää"
 
 #: common/tool/actions.cpp:778 common/widgets/mathplot.cpp:1486
 #: pcbnew/dialogs/panel_setup_rules.cpp:155
 #: pcbnew/drc/rule_editor/panel_drc_rule_editor.cpp:1009
 msgid "Zoom Out"
-msgstr "Loitonna Näkymää"
+msgstr "Loitonna näkymää"
 
 #: common/tool/actions.cpp:784
 msgid "Zoom In Horizontally"
@@ -11176,7 +11176,7 @@ msgstr "Vaihda Edelliseen Ruudukkoon"
 
 #: common/tool/actions.cpp:1061 common/tool/common_tools.cpp:640
 msgid "Grid Origin"
-msgstr "Ruudukon Alkupiste"
+msgstr "Ruudukon alkupiste"
 
 #: common/tool/actions.cpp:1062
 msgid "Place the grid origin point"
@@ -11798,7 +11798,7 @@ msgstr "Jalanjälkeä ei löydy."
 
 #: common/widgets/footprint_select_widget.cpp:113
 msgid "No default footprint"
-msgstr "Ei oletus jalanjälkeä"
+msgstr "Ei oletusjalanjälkeä"
 
 #: common/widgets/grid_text_button_helpers.cpp:392
 msgid "Select a File"
@@ -11806,7 +11806,7 @@ msgstr "Valitse tiedosto"
 
 #: common/widgets/grid_text_button_helpers.cpp:439
 msgid "Select Path"
-msgstr "Valitse Polku"
+msgstr "Valitse polku"
 
 #: common/widgets/kistatusbar.cpp:51 gerbview/files.cpp:726
 #: gerbview/job_file_reader.cpp:241
@@ -11840,7 +11840,7 @@ msgstr "Lajittele parhaan vastaavuuden mukaan"
 
 #: common/widgets/lib_tree.cpp:100
 msgid "Sort Alphabetically"
-msgstr "Lajittele Aakkosjärjestyksessä"
+msgstr "Lajittele aakkosjärjestykseen"
 
 #: common/widgets/lib_tree.cpp:473
 msgid "recent searches"
@@ -11848,7 +11848,7 @@ msgstr "edelliset haut"
 
 #: common/widgets/lib_tree.cpp:1105
 msgid "Select Columns"
-msgstr "Valitse Sarakkeet"
+msgstr "Valitse sarakkeet"
 
 #: common/widgets/mathplot.cpp:1485
 msgid "Zoom in plot view."
@@ -11895,20 +11895,20 @@ msgstr "<luo verkko>"
 #: pcb_calculator/calculator_panels/panel_transline_base.cpp:480
 #: pcb_calculator/calculator_panels/panel_via_size_base.cpp:365
 msgid "Reset to Defaults"
-msgstr "Palauta Oletukset"
+msgstr "Palauta oletukset"
 
 #: common/widgets/paged_dialog.cpp:93
 msgid "Reveal Preferences in Finder"
-msgstr "Paljasta Asetukset Finderissä"
+msgstr "Paljasta asetukset finderissä"
 
 #: common/widgets/paged_dialog.cpp:95
 msgid "Open Preferences Directory"
-msgstr "Avaa Asetukset Hakemisto"
+msgstr "Avaa asetukset hakemisto"
 
 #: common/widgets/paged_dialog.cpp:341
 #, c-format
 msgid "Reset %s to Defaults"
-msgstr "Palauta %s Oletusasetuksille"
+msgstr "Palauta %s oletusasetuksille"
 
 #: common/widgets/panel_design_block_chooser.cpp:406
 #: cvpcb/cvpcb_mainframe.cpp:985
@@ -11935,7 +11935,7 @@ msgstr "Perusominaisuudet"
 
 #: common/widgets/search_pane.cpp:48
 msgid "Zoom to Selection"
-msgstr "Zoomaa Valintaan"
+msgstr "Zoomaa valintaan"
 
 #: common/widgets/search_pane.cpp:48
 msgid "Toggle zooming to selections in the search pane"
@@ -11955,7 +11955,7 @@ msgstr "Etsi piilotettuja kenttiä"
 
 #: common/widgets/search_pane.cpp:56
 msgid "Search Metadata"
-msgstr "Etsi Metadataa"
+msgstr "Etsi metadataa"
 
 #: common/widgets/search_pane.cpp:56
 msgid "Search library links, descriptions and keywords"
@@ -12007,7 +12007,7 @@ msgstr "Muokkaa vaihtoehtoa..."
 
 #: common/widgets/widget_hotkey_list.cpp:449
 msgid "Undo Changes"
-msgstr "Peru Muutokset"
+msgstr "Peru muutokset"
 
 #: common/widgets/widget_hotkey_list.cpp:450
 msgid "Clear Assigned Hotkey"
@@ -12019,7 +12019,7 @@ msgstr "Tyhjennä Määritetty Vaihtoehto"
 
 #: common/widgets/widget_hotkey_list.cpp:452
 msgid "Restore Defaults"
-msgstr "Palauta Oletukset"
+msgstr "Palauta oletukset"
 
 #: common/widgets/widget_hotkey_list.cpp:510
 #, c-format
@@ -12083,7 +12083,7 @@ msgstr "Tiedoston tallennusvirhe"
 
 #: common/widgets/wx_html_report_panel_base.cpp:16
 msgid "Output Messages"
-msgstr "Lähtevät Viestit"
+msgstr "Lähtevät viestit"
 
 #: common/widgets/wx_html_report_panel_base.cpp:30
 #: eeschema/dialogs/dialog_erc_base.cpp:142
@@ -12168,7 +12168,7 @@ msgstr "Altium projektitiedostot"
 
 #: common/wildcards_and_files_ext.cpp:296
 msgid "CADSTAR Archive files"
-msgstr "CADSTAR Arkistotiedostot"
+msgstr "CADSTAR arkistotiedostot"
 
 #: common/wildcards_and_files_ext.cpp:302
 msgid "Eagle XML files"
@@ -12437,11 +12437,11 @@ msgstr "Nastamäärä"
 
 #: cvpcb/cvpcb_mainframe.cpp:840
 msgid "Search Text"
-msgstr "Hae Tekstiä"
+msgstr "Hae tekstiä"
 
 #: cvpcb/cvpcb_mainframe.cpp:844
 msgid "No Filtering"
-msgstr "Ei Suodatusta"
+msgstr "Ei suodatusta"
 
 #: cvpcb/cvpcb_mainframe.cpp:846
 #, c-format
@@ -14679,7 +14679,7 @@ msgstr "Näytä Nimi"
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:60
 #: eeschema/fields_grid_table.cpp:529
 msgid "H Align"
-msgstr "H Kohdista"
+msgstr "H Tasaus"
 
 #: eeschema/dialogs/dialog_label_properties_base.cpp:114
 #: eeschema/dialogs/dialog_lib_symbol_properties_base.cpp:64
@@ -17897,11 +17897,11 @@ msgstr "Muokkaa taulukon solun ominaisuuksia"
 
 #: eeschema/dialogs/dialog_tablecell_properties_base.cpp:108
 msgid "Horizontal alignment:"
-msgstr "Vaakasuora kohdistaminen:"
+msgstr "Vaakasuora tasaus:"
 
 #: eeschema/dialogs/dialog_tablecell_properties_base.cpp:110
 msgid "Horizontal alignment"
-msgstr "Vaakasuora kohdistaminen"
+msgstr "Vaakasuora tasaus"
 
 #: eeschema/dialogs/dialog_tablecell_properties_base.cpp:138
 msgid "Vertical alignment:"
@@ -18538,10 +18538,9 @@ msgid "A&llow field autoplace to change justification"
 msgstr "S&alli kentän automaattisijoittelun muuttaa tasausta"
 
 #: eeschema/dialogs/panel_eeschema_editing_options_base.cpp:297
+#, fuzzy
 msgid "Al&ways align autoplaced fields to the 50 mil grid"
-msgstr ""
-"Al & tapoja kohdistaa automaattisesti sijoitetut kentät 50 miljoonan "
-"ruudukkoon"
+msgstr "Kohdista aina automaattisesti sijoitetut kentät 50 mil ruudukkoon"
 
 #: eeschema/dialogs/panel_eeschema_editing_options_base.cpp:306
 #: eeschema/dialogs/panel_sym_editing_options_base.cpp:101
@@ -20324,7 +20323,7 @@ msgstr "Grafiikat..."
 
 #: eeschema/menubar.cpp:115
 msgid "Drawing to Clipboard"
-msgstr "Piirros Leikepöydälle"
+msgstr "Piirros leikepöydälle"
 
 #: eeschema/menubar.cpp:116 pcbnew/menubar_pcb_editor.cpp:111
 #: pcbnew/pcb_edit_frame.cpp:242
@@ -26245,7 +26244,7 @@ msgstr "Valitse yhteyskohde kohdistimen alta"
 
 #: eeschema/tools/sch_actions.cpp:111 pcbnew/tools/pcb_actions.cpp:2392
 msgid "Select/Expand Connection"
-msgstr "Valitse/Laajenna Yhteys"
+msgstr "Valitse/laajenna yhteys"
 
 #: eeschema/tools/sch_actions.cpp:112
 msgid ""
@@ -26743,11 +26742,11 @@ msgstr "Kopioi viimeisen piirretyn kohteen"
 
 #: eeschema/tools/sch_actions.cpp:769 pcbnew/tools/pcb_actions.cpp:666
 msgid "Rotate Clockwise"
-msgstr "Käännä Myötäpäivään"
+msgstr "Käännä myötäpäivään"
 
 #: eeschema/tools/sch_actions.cpp:777 pcbnew/tools/pcb_actions.cpp:676
 msgid "Rotate Counterclockwise"
-msgstr "Käännä Vastapäivään"
+msgstr "Käännä vastapäivään"
 
 #: eeschema/tools/sch_actions.cpp:785 pcbnew/tools/pcb_actions.cpp:700
 msgid "Mirror Vertically"
@@ -27478,12 +27477,12 @@ msgstr "Siirrä kohteita säilyttäen samalla niiden yhteydet"
 #: eeschema/tools/sch_actions.cpp:1567 eeschema/tools/sch_move_tool.cpp:2991
 #: eeschema/tools/symbol_editor_move_tool.cpp:498
 msgid "Align Items to Grid"
-msgstr "Kohdista kohteet ruudukkoon"
+msgstr "Tasaa kohteet ruudukkoon"
 
 #: eeschema/tools/sch_actions.cpp:1574 eeschema/tools/sch_align_tool.cpp:221
 #: pcbnew/tools/align_distribute_tool.cpp:258 pcbnew/tools/pcb_actions.cpp:2257
 msgid "Align to Top"
-msgstr "Kohdista yläreunaan"
+msgstr "Tasaa yläreunaan"
 
 #: eeschema/tools/sch_actions.cpp:1575 pcbnew/tools/pcb_actions.cpp:2258
 msgid "Aligns selected items to the top edge of the item under the cursor"
@@ -27492,7 +27491,7 @@ msgstr "Tasaa valitut kohteet kohdistimen alla olevan kohteen yläreunaan"
 #: eeschema/tools/sch_actions.cpp:1582 eeschema/tools/sch_align_tool.cpp:256
 #: pcbnew/tools/align_distribute_tool.cpp:297 pcbnew/tools/pcb_actions.cpp:2264
 msgid "Align to Bottom"
-msgstr "Kohdista alareunaan"
+msgstr "Tasaa alareunaan"
 
 #: eeschema/tools/sch_actions.cpp:1583 pcbnew/tools/pcb_actions.cpp:2265
 msgid "Aligns selected items to the bottom edge of the item under the cursor"
@@ -27501,7 +27500,7 @@ msgstr "Tasaa valitut kohteet kohteen alareunaan kohdistimen alle"
 #: eeschema/tools/sch_actions.cpp:1590 eeschema/tools/sch_align_tool.cpp:291
 #: pcbnew/tools/align_distribute_tool.cpp:347 pcbnew/tools/pcb_actions.cpp:2271
 msgid "Align to Left"
-msgstr "Kohdista Vasemmalle"
+msgstr "Tasaa vasemmalle"
 
 #: eeschema/tools/sch_actions.cpp:1591 pcbnew/tools/pcb_actions.cpp:2272
 msgid "Aligns selected items to the left edge of the item under the cursor"
@@ -27510,7 +27509,7 @@ msgstr "Tasaa valitut kohteet kohteen vasempaan reunaan kohdistimen alla"
 #: eeschema/tools/sch_actions.cpp:1598 eeschema/tools/sch_align_tool.cpp:326
 #: pcbnew/tools/align_distribute_tool.cpp:397 pcbnew/tools/pcb_actions.cpp:2278
 msgid "Align to Right"
-msgstr "Kohdista Oikealle"
+msgstr "Tasaa oikealle"
 
 #: eeschema/tools/sch_actions.cpp:1599 pcbnew/tools/pcb_actions.cpp:2279
 msgid "Aligns selected items to the right edge of the item under the cursor"
@@ -27518,7 +27517,7 @@ msgstr "Tasaa valitut kohteet kohteen oikeaan reunaan kohdistimen alla"
 
 #: eeschema/tools/sch_actions.cpp:1606 pcbnew/tools/pcb_actions.cpp:2292
 msgid "Align to Horizontal Center"
-msgstr "Kohdista Vaakasuoraan Keskelle"
+msgstr "Tasaa vaakasuunnassa keskelle"
 
 #: eeschema/tools/sch_actions.cpp:1607 pcbnew/tools/pcb_actions.cpp:2293
 msgid ""
@@ -27528,7 +27527,7 @@ msgstr ""
 
 #: eeschema/tools/sch_actions.cpp:1614 pcbnew/tools/pcb_actions.cpp:2285
 msgid "Align to Vertical Center"
-msgstr "Kohdista Pystysuoraan Keskelle"
+msgstr "Tasaa pystysuunnassa keskelle"
 
 #: eeschema/tools/sch_actions.cpp:1615 pcbnew/tools/pcb_actions.cpp:2286
 msgid ""
@@ -27695,12 +27694,12 @@ msgstr "Kohdista"
 #: eeschema/tools/sch_align_tool.cpp:361
 #: pcbnew/tools/align_distribute_tool.cpp:436
 msgid "Align to Middle"
-msgstr "Kohdista Keskelle"
+msgstr "Tasaa keskelle"
 
 #: eeschema/tools/sch_align_tool.cpp:396
 #: pcbnew/tools/align_distribute_tool.cpp:475
 msgid "Align to Center"
-msgstr "Kohdista Keskikohtaan"
+msgstr "Keskitä"
 
 #: eeschema/tools/sch_drawing_tools.cpp:326
 msgid "Press <ESC> to cancel symbol creation."
@@ -28409,7 +28408,7 @@ msgstr "Muunna %zu päällekkäistä nastaa muotoon '%s'"
 
 #: eeschema/tools/symbol_editor_edit_tool.cpp:1423
 msgid "Select a single pin with stacked notation to explode"
-msgstr "Valitse yksi pinottu merkintätapa räjäyttääksesi sen"
+msgstr "Valitse yksi pinottu merkintätapa laajentaaksesi sen"
 
 #: eeschema/tools/symbol_editor_edit_tool.cpp:1435
 msgid "Selected pin does not have valid stacked notation"
@@ -38151,7 +38150,7 @@ msgstr "Päivitä piirilevy"
 #: pcbnew/dialogs/dialog_cleanup_graphics.cpp:135
 #: pcbnew/dialogs/dialog_cleanup_graphics_base.h:61
 msgid "Cleanup Graphics"
-msgstr "Siivoa Grafiikat"
+msgstr "Siivoa grafiikat"
 
 #: pcbnew/dialogs/dialog_cleanup_graphics_base.cpp:22
 msgid "Merge lines into rectangles"
@@ -39194,7 +39193,7 @@ msgstr "Anturan luettelointiasetukset"
 
 #: pcbnew/dialogs/dialog_exchange_footprints.cpp:67
 msgid "Change Footprints"
-msgstr "Vaihda Jalanjäljet"
+msgstr "Vaihda jalanjäljet"
 
 #: pcbnew/dialogs/dialog_exchange_footprints.cpp:68
 msgid "Change all footprints on board"
@@ -39258,7 +39257,7 @@ msgstr ""
 
 #: pcbnew/dialogs/dialog_exchange_footprints.cpp:309
 msgid "Change Footprint"
-msgstr "Vaihda Jalanjäljet"
+msgstr "Vaihda jalanjälki"
 
 #: pcbnew/dialogs/dialog_exchange_footprints.cpp:359
 #, c-format
@@ -40087,7 +40086,7 @@ msgstr "Sisällytä &vyöhykkeet"
 
 #: pcbnew/dialogs/dialog_filter_selection_base.h:56
 msgid "Filter Selected Items"
-msgstr "Suodata Valitut Kohteet"
+msgstr "Suodata valitut kohteet"
 
 #: pcbnew/dialogs/dialog_find.cpp:242
 msgid "Searching..."
@@ -57160,7 +57159,7 @@ msgstr "Lisää viivakoodi"
 
 #: pcbnew/tools/pcb_actions.cpp:177
 msgid "Add Board Characteristics"
-msgstr "Lisää Piirilevyn Ominaisuudet"
+msgstr "Lisää piirilevyn ominaisuudet"
 
 #: pcbnew/tools/pcb_actions.cpp:178
 msgid "Add a board characteristics table on a graphic layer"
@@ -57681,7 +57680,7 @@ msgstr "Päivitä jalanjälki sisällyttämään kaikki muutokset kirjastosta"
 
 #: pcbnew/tools/pcb_actions.cpp:1001
 msgid "Update Footprints from Library..."
-msgstr "Päivitä kirjaston jalanjäljet ..."
+msgstr "Päivitä jalanjäljet kirjastosta..."
 
 #: pcbnew/tools/pcb_actions.cpp:1002
 msgid "Update footprints to include any changes from the library"
@@ -57712,7 +57711,7 @@ msgstr "Määritä eri jalanjälki kirjastosta"
 
 #: pcbnew/tools/pcb_actions.cpp:1029
 msgid "Change Footprints..."
-msgstr "Vaihda jalanjäljet ..."
+msgstr "Vaihda jalanjäljet..."
 
 #: pcbnew/tools/pcb_actions.cpp:1030
 msgid "Assign different footprints from the library"
@@ -57720,7 +57719,7 @@ msgstr "Määritä eri jalanjälkiä kirjastosta"
 
 #: pcbnew/tools/pcb_actions.cpp:1036
 msgid "Swap Layers..."
-msgstr "Vaihda tasot ..."
+msgstr "Vaihda tasot..."
 
 #: pcbnew/tools/pcb_actions.cpp:1037
 msgid "Move tracks or drawings from one layer to another"
@@ -57728,7 +57727,7 @@ msgstr "Siirrä kappaleita tai piirroksia kerroksesta toiseen"
 
 #: pcbnew/tools/pcb_actions.cpp:1043
 msgid "Edit Track & Via Properties..."
-msgstr "Muokkaa Johdinraitoja & Läpivientien Ominaisuuksia ..."
+msgstr "Muokkaa johdinraitojen & läpivientien ominaisuuksia..."
 
 #: pcbnew/tools/pcb_actions.cpp:1044
 msgid "Edit track and via properties globally across board"
@@ -57749,7 +57748,7 @@ msgstr "Lisää, poista tai muokkaa kupariviisteitä yleisesti piirilevyllä"
 
 #: pcbnew/tools/pcb_actions.cpp:1064
 msgid "Global Deletions..."
-msgstr "Yleiset poistot ..."
+msgstr "Yleiset poistot..."
 
 #: pcbnew/tools/pcb_actions.cpp:1065
 msgid "Delete tracks, footprints and graphic items from board"
@@ -57757,7 +57756,7 @@ msgstr "Poista johdinraidat, jalanjäljet ja graafiset kohteet piirilevyltä"
 
 #: pcbnew/tools/pcb_actions.cpp:1071
 msgid "Cleanup Tracks & Vias..."
-msgstr "Siisti Johdinraidat & Läpiviennit..."
+msgstr "Siisti johdinraidat & läpiviennit..."
 
 #: pcbnew/tools/pcb_actions.cpp:1072
 msgid "Cleanup redundant items, shorting items, etc."
@@ -57765,7 +57764,7 @@ msgstr "Siivoa tarpeettomat kohteet, oikosulkevat osat jne."
 
 #: pcbnew/tools/pcb_actions.cpp:1078
 msgid "Cleanup Graphics..."
-msgstr "Siivoa Grafiikat..."
+msgstr "Siivoa grafiikat..."
 
 #: pcbnew/tools/pcb_actions.cpp:1079
 msgid "Cleanup redundant items, etc."
@@ -57957,7 +57956,7 @@ msgstr "Vie Specctra DSN -reititystiedot"
 
 #: pcbnew/tools/pcb_actions.cpp:1270
 msgid "Gerbers (.gbr)..."
-msgstr "Gerberit (.gbr) ..."
+msgstr "Gerberit (.gbr)..."
 
 #: pcbnew/tools/pcb_actions.cpp:1271
 msgid "Generate Gerbers for fabrication"
@@ -57982,7 +57981,7 @@ msgstr ""
 
 #: pcbnew/tools/pcb_actions.cpp:1291
 msgid "Footprint Report (.rpt)..."
-msgstr "Jalanjälkiraportti (.rpt) ..."
+msgstr "Jalanjälkiraportti (.rpt)..."
 
 #: pcbnew/tools/pcb_actions.cpp:1292
 msgid "Create report of all footprints from current board"
@@ -58006,7 +58005,7 @@ msgstr "Luo ODB++ tulostustiedostoja"
 
 #: pcbnew/tools/pcb_actions.cpp:1312
 msgid "IPC-D-356 Netlist File..."
-msgstr "IPC-D-356 Netlist-tiedosto ..."
+msgstr "IPC-D-356 Netlist-tiedosto..."
 
 #: pcbnew/tools/pcb_actions.cpp:1319
 msgid "Bill of Materials..."
@@ -58202,7 +58201,7 @@ msgstr ""
 
 #: pcbnew/tools/pcb_actions.cpp:1618
 msgid "Switch to Schematic Editor"
-msgstr "Vaihda Kytkentäkaavioeditoriin"
+msgstr "Vaihda kytkentäkaavioeditoriin"
 
 #: pcbnew/tools/pcb_actions.cpp:1619
 msgid "Open schematic in schematic editor"
@@ -58737,7 +58736,7 @@ msgstr ""
 
 #: pcbnew/tools/pcb_actions.cpp:2444
 msgid "Grab Nearest Unconnected Footprints"
-msgstr "Nappaa Lähimmät Yhdistämättömät Jalanjäljet"
+msgstr "Nappaa lähimmät yhdistämättömät jalanjäljet"
 
 #: pcbnew/tools/pcb_actions.cpp:2445
 msgid ""
@@ -58769,7 +58768,7 @@ msgstr "Valitse vastaavat kohteet kytkentäkaavioeditorissa"
 
 #: pcbnew/tools/pcb_actions.cpp:2471
 msgid "Filter Selected Items..."
-msgstr "Suodata Valitut Kohteet..."
+msgstr "Suodata valitut kohteet..."
 
 #: pcbnew/tools/pcb_actions.cpp:2472
 msgid "Remove items from the selection by type"
