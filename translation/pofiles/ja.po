@@ -18,7 +18,7 @@ msgstr ""
 "Project-Id-Version: kicad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-11-06 07:51+0000\n"
+"PO-Revision-Date: 2026-11-09 00:51+0000\n"
 "Last-Translator: 2tama3 <2tama3@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/kicad/master-"
 "source/ja/>\n"
@@ -3640,7 +3640,7 @@ msgstr "フィールド テーブル"
 #: pcbnew/pcb_tablecell.cpp:273 pcbnew/pcb_text.cpp:345
 #: pcbnew/pcb_textbox.cpp:553 pcbnew/pcb_track.cpp:2915 pcbnew/zone.cpp:1213
 msgid "Status"
-msgstr "ステータス"
+msgstr "ステータス／状態"
 
 #: common/dialogs/dialog_git_mr_review.cpp:54
 msgid "Old Path"
@@ -5986,9 +5986,8 @@ msgid "Could not get changes."
 msgstr "%s を保存出来ません。"
 
 #: common/dialogs/git/git_commit_pane_base.cpp:22
-#, fuzzy
 msgid "Commit to:"
-msgstr "コミットメント"
+msgstr "コミット:"
 
 #: common/dialogs/git/git_commit_pane_base.cpp:36
 msgid "Commit settings and the advanced window"
@@ -6622,9 +6621,9 @@ msgid "1 changed file"
 msgstr "ファイル名変更"
 
 #: common/dialogs/git/panel_git_history.cpp:613
-#, fuzzy, c-format
+#, c-format
 msgid "%d changed files"
-msgstr "画像ファイル"
+msgstr "変更したファイル %d 個"
 
 #: common/dialogs/git/panel_git_history.cpp:629
 #, fuzzy, c-format
@@ -6677,10 +6676,8 @@ msgid "&Restore"
 msgstr "復元"
 
 #: common/dialogs/git/panel_git_history.cpp:1074
-#, fuzzy
 msgid "The project already matches that version."
-msgstr ""
-"コピーするものがありません:  すでにターゲットとソースは一致しています。"
+msgstr "プロジェクトはすでにその版数と一致しています。"
 
 #: common/dialogs/git/panel_git_history.cpp:1103
 #, c-format
@@ -6739,29 +6736,28 @@ msgid "Last fetch: %s"
 msgstr "目標の長さ: %s"
 
 #: common/dialogs/git/panel_git_remotes.cpp:175
-#, fuzzy
 msgid "Not fetched yet."
-msgstr "テンティングしない"
+msgstr "まだ取得されていません。"
 
 #: common/dialogs/git/panel_git_remotes.cpp:225
-#, fuzzy, c-format
+#, c-format
 msgid "Could not add remote '%s'."
-msgstr "リモート '%s' を探せません"
+msgstr "リモート '%s' を追加できませんでした。"
 
 #: common/dialogs/git/panel_git_remotes.cpp:257
-#, fuzzy, c-format
+#, c-format
 msgid "Could not update remote '%s'."
-msgstr "リモート '%s' を探せません"
+msgstr "リモート '%s' を更新できませんでした。"
 
 #: common/dialogs/git/panel_git_remotes.cpp:271
-#, fuzzy, c-format
+#, c-format
 msgid "Remove remote '%s'?"
-msgstr "バリアント '%s'を削除しました。"
+msgstr "リモート '%s'を削除しますか?"
 
 #: common/dialogs/git/panel_git_remotes.cpp:279
-#, fuzzy, c-format
+#, c-format
 msgid "Could not remove remote '%s'."
-msgstr "リモート '%s' を探せません"
+msgstr "リモート '%s' を削除できませんでした。"
 
 #: common/dialogs/git/panel_git_remotes_base.cpp:64
 #, fuzzy
@@ -6880,9 +6876,9 @@ msgstr "経過時間: %s"
 
 #: common/dialogs/git/panel_git_stashes.cpp:232
 #: common/dialogs/git/panel_git_tags.cpp:172
-#, fuzzy, c-format
+#, c-format
 msgid "Commit: %s"
-msgstr "コミット(&o)"
+msgstr "コミット: %s"
 
 #: common/dialogs/git/panel_git_stashes.cpp:279
 msgid "Apply this stash and remove it from the list?"
@@ -6933,14 +6929,12 @@ msgid "Optional description for this stash:"
 msgstr "ライブラリの説明を入力してください:"
 
 #: common/dialogs/git/panel_git_stashes.cpp:441
-#, fuzzy
 msgid "Stash Changes"
-msgstr "変更を保存しますか?"
+msgstr "変更をスタッシュ"
 
 #: common/dialogs/git/panel_git_stashes.cpp:458
-#, fuzzy
 msgid "Could not stash the changes."
-msgstr "回路図イメージを作成できません"
+msgstr "変更をスタッシュできませんでした。"
 
 #: common/dialogs/git/panel_git_stashes_base.cpp:41
 #, fuzzy
@@ -6948,9 +6942,8 @@ msgid "Stash Details"
 msgstr "詳細を表示"
 
 #: common/dialogs/git/panel_git_stashes_base.cpp:70
-#, fuzzy
 msgid "Changes:"
-msgstr "変更"
+msgstr "変更:"
 
 #: common/dialogs/git/panel_git_stashes_base.cpp:80
 #, fuzzy
@@ -6966,9 +6959,8 @@ msgid "Drop Stash"
 msgstr ""
 
 #: common/dialogs/git/panel_git_stashes_base.cpp:102
-#, fuzzy
 msgid "Stash Changes..."
-msgstr "変更を保存しますか?"
+msgstr "変更をスタッシュ..."
 
 #: common/dialogs/git/panel_git_tags.cpp:38
 #, fuzzy
@@ -6982,14 +6974,14 @@ msgid_plural "%d tags"
 msgstr[0] ""
 
 #: common/dialogs/git/panel_git_tags.cpp:171
-#, fuzzy, c-format
+#, c-format
 msgid "Tag: %s"
-msgstr "対象"
+msgstr "タグ: %s"
 
 #: common/dialogs/git/panel_git_tags.cpp:174
-#, fuzzy, c-format
+#, c-format
 msgid "Date: %s"
-msgstr "- 日付: "
+msgstr "日付: %s"
 
 #: common/dialogs/git/panel_git_tags.cpp:209
 #, fuzzy, c-format
@@ -7005,9 +6997,9 @@ msgid ""
 msgstr ""
 
 #: common/dialogs/git/panel_git_tags.cpp:243
-#, fuzzy, c-format
+#, c-format
 msgid "Could not check out tag '%s'."
-msgstr "’%s’ に接続できません "
+msgstr "タグ '%s' をチェックアウトできませんでした。"
 
 #: common/dialogs/git/panel_git_tags.cpp:259
 #, fuzzy, c-format
@@ -11029,9 +11021,8 @@ msgid "Enter a name for the branch."
 msgstr "ネットチェーン名を入力してください。"
 
 #: common/git/kicad_git_common.cpp:3091
-#, fuzzy
 msgid "A branch name cannot contain spaces."
-msgstr "信号名は空白文字を含むことができません"
+msgstr "ブランチ名には空白文字を含めることはできません。"
 
 #: common/git/kicad_git_common.cpp:3094
 #, fuzzy
@@ -11048,9 +11039,9 @@ msgid "A branch name cannot end with a slash."
 msgstr ""
 
 #: common/git/kicad_git_common.cpp:3105
-#, fuzzy, c-format
+#, c-format
 msgid "'%s' is not a valid branch name."
-msgstr "'%s' は有効な SPICE の値ではありません。"
+msgstr "'%s' は有効なブランチ名ではありません。"
 
 #: common/git/kicad_git_common.cpp:3127
 #, fuzzy
@@ -11297,9 +11288,9 @@ msgid "SSH agent"
 msgstr "SSH キー"
 
 #: common/git/kigit_failure.cpp:413
-#, fuzzy, c-format
+#, c-format
 msgid "Keys offered: %s"
-msgstr "キーワード:  %s"
+msgstr "提供されたキー: %s"
 
 #: common/git/kigit_failure.cpp:416
 #, fuzzy, c-format
@@ -11369,9 +11360,9 @@ msgid ""
 msgstr ""
 
 #: common/git/libgit_backend.cpp:136
-#, fuzzy, c-format
+#, c-format
 msgid "Could not read the remote '%s'."
-msgstr "リモートブランチを読み取ることができませんでした。"
+msgstr "リモート '%s' を読み取ることができませんでした。"
 
 #: common/git/libgit_backend.cpp:179
 #, c-format
@@ -11401,16 +11392,14 @@ msgid "Could not read the list of staged files."
 msgstr "ライブラリ ファイルを開くことができません。"
 
 #: common/git/libgit_backend.cpp:545
-#, fuzzy
 msgid "Could not stage the selected files."
-msgstr "回路図イメージを作成できません"
+msgstr "選択したファイルをステージできませんでした。"
 
 #: common/git/libgit_backend.cpp:561 common/git/libgit_backend.cpp:569
 #: common/git/libgit_backend.cpp:642 common/git/libgit_backend.cpp:648
 #: common/git/libgit_backend.cpp:803
-#, fuzzy
 msgid "Could not prepare the commit."
-msgstr "マージコミットを作成できませんでした: %s"
+msgstr "コミットの準備ができませんでした。"
 
 #: common/git/libgit_backend.cpp:578
 msgid ""
@@ -11455,9 +11444,8 @@ msgid "Cannot amend: the branch has no commits yet."
 msgstr "修正できません: このブランチにはまだコミットがありません。"
 
 #: common/git/libgit_backend.cpp:831
-#, fuzzy
 msgid "Could not amend the commit."
-msgstr "マージコミットを作成できませんでした: %s"
+msgstr "コミットを修正できませんでした。"
 
 #: common/git/libgit_backend.cpp:840
 msgid ""
@@ -11498,9 +11486,9 @@ msgid ""
 msgstr ""
 
 #: common/git/libgit_backend.cpp:1233
-#, fuzzy, c-format
+#, c-format
 msgid "Could not set up version control in %s."
-msgstr "3Dモデルの設定ができませんでした。"
+msgstr "%s で版数管理を設定できませんでした。"
 
 #: common/git/libgit_backend.cpp:1254
 msgid "No repository available to set up remote"
@@ -11511,9 +11499,9 @@ msgid "No repository available"
 msgstr "可用なリポジトリがありません"
 
 #: common/git/libgit_backend.cpp:1326
-#, fuzzy, c-format
+#, c-format
 msgid "The branch '%s' no longer exists."
-msgstr "一致するプロパティソースは存在しなくなった。"
+msgstr "ブランチ '%s' はもう存在しません。"
 
 #: common/git/libgit_backend.cpp:1331 common/git/libgit_backend.cpp:1355
 #, fuzzy, c-format
@@ -11533,9 +11521,9 @@ msgid "(never committed)"
 msgstr "コミットメント"
 
 #: common/git/libgit_backend.cpp:1400
-#, fuzzy, c-format
+#, c-format
 msgid "and %zu more\n"
-msgstr "と %d ほか"
+msgstr "そしてあと%zu 個\n"
 
 #: common/git/libgit_backend.cpp:1402
 msgid ""
@@ -11558,9 +11546,9 @@ msgid ""
 msgstr ""
 
 #: common/git/libgit_backend.cpp:1413 common/git/libgit_backend.cpp:1420
-#, fuzzy, c-format
+#, c-format
 msgid "Could not switch to the branch '%s'."
-msgstr "リモートブランチ をリセット出来ませんでした: %s"
+msgstr "ブランチ '%s' に切り替えることができませんでした。"
 
 #: common/git/libgit_backend.cpp:1639
 #, c-format
@@ -11590,9 +11578,8 @@ msgid "Could not create the branch '%s'."
 msgstr "フォルダ '%s' を作成できません。"
 
 #: common/git/libgit_backend.cpp:1727
-#, fuzzy
 msgid "Could not check out the remote branch, so nothing was changed."
-msgstr "リモートブランチ をリセット出来ませんでした: %s"
+msgstr "リモートブランチをチェックアウトできなかったので、なにも変更しませんでした。"
 
 #: common/git/libgit_backend.cpp:1728
 msgid ""
@@ -11624,26 +11611,26 @@ msgid "Could not compare the fetched changes with this branch."
 msgstr "リモートブランチを読み取ることができませんでした。"
 
 #: common/git/libgit_backend.cpp:1889
-#, fuzzy
 msgid "Could not read the repository settings."
-msgstr "リポジトリのHEADを取得できません。"
+msgstr "リポジトリ設定を読み取ることができませんでした。"
 
 #: common/git/libgit_backend.cpp:1950
-#, fuzzy, c-format
+#, c-format
 msgid "Could not find the remote branch '%s'."
-msgstr "リモートブランチを読み取ることができませんでした。"
+msgstr "リモートブランチ '%s' が見つかりませんでした。"
 
 #: common/git/libgit_backend.cpp:1951
-#, fuzzy, c-format
+#, c-format
 msgid "Could not read the remote branch '%s'."
-msgstr "リモートブランチを読み取ることができませんでした。"
+msgstr "リモートブランチ '%s' を読み取ることができませんでした。"
 
 #: common/git/libgit_backend.cpp:1982
-#, fuzzy
 msgid ""
 "Could not read the status of the project files, so getting changes was "
 "stopped."
-msgstr "プロジェクトを作成できませんでした: %s\n"
+msgstr ""
+"プロジェクトファイルの状態を読み取ることができなかったため、変更の取得は中止"
+"されました。"
 
 #: common/git/libgit_backend.cpp:1988
 msgid ""
@@ -11707,14 +11694,12 @@ msgid "Merge remote-tracking branch into %s"
 msgstr "リモート追跡ブランチを %s にマージします"
 
 #: common/git/libgit_backend.cpp:2293
-#, fuzzy
 msgid "Could not create the merge commit."
-msgstr "マージコミットを作成できませんでした: %s"
+msgstr "マージコミットを作成できませんでした。"
 
 #: common/git/libgit_backend.cpp:2321
-#, fuzzy
 msgid "Could not start the rebase."
-msgstr "リベース出来ません"
+msgstr "リベースを開始できませんでした。"
 
 #: common/git/libgit_backend.cpp:2345
 msgid ""
@@ -11725,14 +11710,12 @@ msgstr ""
 "す。"
 
 #: common/git/libgit_backend.cpp:2350 common/git/libgit_backend.cpp:2359
-#, fuzzy
 msgid "Could not rebase your commits onto the fetched changes."
-msgstr "リモートブランチ をリセット出来ませんでした: %s"
+msgstr "取得した変更にコミットをリベースできませんでした。"
 
 #: common/git/libgit_backend.cpp:2367
-#, fuzzy
 msgid "Could not finish the rebase."
-msgstr "リベース出来ません"
+msgstr "リベースを完了できませんでした。"
 
 #: common/git/libgit_backend.cpp:2381
 msgid ""
@@ -11805,19 +11788,17 @@ msgid "Could not build the restored content: %s"
 msgstr "リモート %s にプッシュできません"
 
 #: common/git/libgit_backend.cpp:3123
-#, fuzzy
 msgid "Could not build the restored content."
-msgstr "マージ結果を書き込めませんでした。\n"
+msgstr "復元された内容を構築できませんでした。"
 
 #: common/git/libgit_backend.cpp:3143 common/git/libgit_backend.cpp:3623
-#, fuzzy
 msgid "Could not read the repository status."
-msgstr "リポジトリのHEADを取得できません。"
+msgstr "リポジトリの状態を読み取ることができませんでした。"
 
 #: common/git/libgit_backend.cpp:3199
-#, fuzzy, c-format
+#, c-format
 msgid "Restore version %s"
-msgstr "版数復元"
+msgstr "復元版数 %s"
 
 #: common/git/libgit_backend.cpp:3207
 #, fuzzy, c-format
@@ -11871,9 +11852,8 @@ msgid "Could not list the merge conflicts."
 msgstr "マージ結果を書き込めませんでした。"
 
 #: common/git/libgit_backend.cpp:3589
-#, fuzzy
 msgid "Could not extract the conflicting file versions."
-msgstr "コンフリクト イテレーターを取得できません"
+msgstr "矛盾するファイルの版数を抽出できませんでした。"
 
 #: common/git/libgit_backend.cpp:3631
 msgid ""
@@ -12653,9 +12633,9 @@ msgid "Unbalanced parentheses in '%s'."
 msgstr "括弧文字が'%s' 中で不均衡。"
 
 #: common/io/target3001/target3001_parser.cpp:226
-#, fuzzy, c-format
+#, c-format
 msgid "Unexpected end of TARGET 3001! file at offset %zu."
-msgstr "オフセット 0x%06zX で想定外のファイル終点: 1バイト必要。"
+msgstr "オフセット %zu でTARGET 3001! ファイルが想定外の終点。"
 
 #: common/io/target3001/target3001_parser.cpp:302
 #, c-format
@@ -16010,7 +15990,7 @@ msgstr "信号名は CR または LF を含むことができません"
 
 #: common/validators.cpp:212
 msgid "Signal names cannot contain spaces"
-msgstr "信号名は空白文字を含むことができません"
+msgstr "信号名には空白文字を含めることはできません"
 
 #: common/validators.cpp:294
 msgid "A sheet must have a name."
@@ -16774,7 +16754,7 @@ msgstr "SPICE subcircuit モデル ファイル"
 
 #: common/wildcards_and_files_ext.cpp:551
 msgid "CadStar netlist file"
-msgstr "CadStar ネットリスト ファイル"
+msgstr "CADSTAR ネットリスト ファイル"
 
 #: common/wildcards_and_files_ext.cpp:557
 msgid "Symbol footprint association files"
@@ -18268,10 +18248,10 @@ msgstr ""
 "データベース サーバーに到達できませんでした。動作しているか確認してください。"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:169
-#, fuzzy, c-format
+#, c-format
 msgid "The database file '%s' did not respond within %d second."
 msgid_plural "The database file '%s' did not respond within %d seconds."
-msgstr[0] "サーバーは%d秒以内に応答しませんでした。"
+msgstr[0] "データベース ファイル '%s' は %d 秒以内に応答しませんでした。"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:176
 #, fuzzy
@@ -18309,9 +18289,8 @@ msgid "The database file is locked by another program."
 msgstr ""
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:196
-#, fuzzy
 msgid "The Microsoft Access Database Engine is not installed."
-msgstr "このデータ ソースのODBCドライバーがインストールされていません。"
+msgstr "マイクロソフト Access データベース エンジンがインストールされていません。"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:198
 msgid "Microsoft Access databases can only be read on Windows."
@@ -18618,9 +18597,9 @@ msgid "SQLite"
 msgstr ""
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:995
-#, fuzzy, c-format
+#, c-format
 msgid "Unknown (%s)"
-msgstr "不明"
+msgstr "不明 (%s)"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:1119
 msgid "The file is tried when typing pauses."
@@ -18682,9 +18661,9 @@ msgid "<key>"
 msgstr ""
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2096
-#, fuzzy, c-format
+#, c-format
 msgid "Symbols appear as %s"
-msgstr "シンボル %s [%s]"
+msgstr "シンボル は %s として表示"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2115
 msgid "Choose a library on the Libraries page to see its table."
@@ -18696,9 +18675,8 @@ msgid "No rows loaded."
 msgstr "フットプリントが読み込まれていません。"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2121
-#, fuzzy
 msgid "Not connected."
-msgstr "未接続"
+msgstr "未接続。"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2143
 #, fuzzy, c-format
@@ -18733,26 +18711,24 @@ msgid "Map as Field"
 msgstr "マップ ファイル"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2187
-#, fuzzy, c-format
+#, c-format
 msgid "Use for %s"
-msgstr "%s, %s, または %s"
+msgstr "%s で使用"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2337
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2464
-#, fuzzy
 msgid "Choose a table."
-msgstr "画像の選択"
+msgstr "テーブルの選択。"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2377
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2483
-#, fuzzy
 msgid "Choose a key column."
-msgstr "パッケージ ファイルを選択"
+msgstr "キー列を選択。"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2381
-#, fuzzy, c-format
+#, c-format
 msgid "Column '%s' is not in table '%s'."
-msgstr "フォルダ '%s' は書き込み禁止です。"
+msgstr "列 '%s' はテーブル '%s' に存在しません。"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2388
 #, c-format
@@ -18769,9 +18745,8 @@ msgid "Add a library on the Libraries page to preview it."
 msgstr ""
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2461
-#, fuzzy
 msgid "Not connected to a database."
-msgstr "データベースへの接続がない"
+msgstr "データベースに接続されていません。"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2468
 #, fuzzy, c-format
@@ -18779,15 +18754,15 @@ msgid "Could not read table '%s'."
 msgstr "ファイル '%s' を読み込めませんでした。"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2485
-#, fuzzy, c-format
+#, c-format
 msgid "Key column '%s' is not in table '%s'."
-msgstr "フォルダ '%s' は書き込み禁止です。"
+msgstr "キー列 '%s' はテーブル '%s' にありません。"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2488
-#, fuzzy, c-format
+#, c-format
 msgid "%zu symbol."
 msgid_plural "%zu symbols."
-msgstr[0] "シンボル"
+msgstr[0] "%zu 個のシンボル。"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2490
 #, c-format
@@ -18824,9 +18799,8 @@ msgid "The kind of database this library reads. Every kind is read only."
 msgstr ""
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:103
-#, fuzzy
 msgid "Database file:"
-msgstr "リベースに失敗しました: %s"
+msgstr "データベース ファイル:"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:111
 msgid ""
@@ -18840,9 +18814,10 @@ msgid "Browse"
 msgstr "閲覧"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:128
-#, fuzzy
 msgid "The database password. It is saved in plain text in the library file."
-msgstr "入れ子になったライブラリ テーブルの変更を保存しますか?"
+msgstr ""
+"データベースのパスワード。これはライブラリ ファイルに平文のテキストで保存され"
+"ます。"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:135
 #, fuzzy
@@ -18850,9 +18825,8 @@ msgid "ODBC data source name (DSN)"
 msgstr "データ ソース名"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:145
-#, fuzzy
 msgid "Data source:"
-msgstr "データ ソース"
+msgstr "データ ソース:"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:149
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:406
@@ -18883,9 +18857,8 @@ msgid "Manage Data Sources..."
 msgstr "データ ソースを管理..."
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:187
-#, fuzzy
 msgid "Save password in the library file"
-msgstr "入れ子になったライブラリ テーブルの変更を保存しますか?"
+msgstr "ライブラリ ファイルにパスワードを保存する"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:188
 msgid ""
@@ -18899,9 +18872,8 @@ msgid "Connection string"
 msgstr "接続文字列"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:204
-#, fuzzy
 msgid "Insert driver:"
-msgstr "スペーサーを挿入"
+msgstr "ドライバーを挿入:"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:216
 msgid "${CWD}"
@@ -18991,9 +18963,8 @@ msgid "Remove library"
 msgstr "ライブラリーを削除"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:387
-#, fuzzy
 msgid "Nickname:"
-msgstr "ニックネーム"
+msgstr "ニックネーム:"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:402
 #, fuzzy
@@ -19010,9 +18981,8 @@ msgid "Symbols column:"
 msgstr "更新するシンボル:"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:426
-#, fuzzy
 msgid "Footprints column:"
-msgstr "表面のフットプリント"
+msgstr "フットプリント列:"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:434
 #, fuzzy
@@ -19041,19 +19011,16 @@ msgid "Footprint filters:"
 msgstr "フットプリント フィルター:"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:486
-#, fuzzy
 msgid "Exclude from simulation:"
-msgstr "シミュレーションから除外"
+msgstr "シミュレーションから除外:"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:494
-#, fuzzy
 msgid "Exclude from BOM:"
-msgstr "部品表(BOM)から除外"
+msgstr "部品表(BOM)から除外:"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:502
-#, fuzzy
 msgid "Exclude from board:"
-msgstr "基板から除外"
+msgstr "基板から除外:"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:522
 #: eeschema/dialogs/dialog_label_properties_base.cpp:81
@@ -19490,7 +19457,7 @@ msgstr "Allegro形式でネットリストをエクスポート"
 
 #: eeschema/dialogs/dialog_export_netlist.cpp:284
 msgid "Export netlist in CadStar format"
-msgstr "CadStar形式でネットリストをエクスポート"
+msgstr "CADSTAR形式でネットリストをエクスポート"
 
 #: eeschema/dialogs/dialog_export_netlist.cpp:289
 msgid "Export netlist in PADS format"
@@ -25086,9 +25053,8 @@ msgstr "ロックされていない図形"
 #: eeschema/downgrade/sch_downgrade.cpp:2127
 #: pcbnew/downgrade/board_downgrade.cpp:2677
 #: pcbnew/downgrade/board_downgrade.cpp:2796
-#, fuzzy
 msgid "Approximated by a polygon."
-msgstr "概算スケール"
+msgstr "ポリゴンによって近似される。"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2099
 #: pcbnew/downgrade/board_downgrade.cpp:2679
@@ -25140,9 +25106,8 @@ msgid "Jumper pin groups"
 msgstr "ジャンパーピングループ"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2118
-#, fuzzy
 msgid "Jumper pin groupings are removed."
-msgstr "ジャンパーピングループ"
+msgstr "ジャンパー ピン グループから削除しました。"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2120
 #, fuzzy
@@ -25161,10 +25126,8 @@ msgid "Position file exclusions"
 msgstr "除外したマーカーを削除"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2124
-#, fuzzy
 msgid "The target cannot exclude schematic symbols from position files."
-msgstr ""
-"回路図シンボルのフットプリント フィールドへフットプリントの関連付けを保存"
+msgstr "部品位置情報ファイルから回路図シンボルを除外することはできません。"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2126
 #: pcbnew/downgrade/board_downgrade.cpp:2795
@@ -25196,9 +25159,8 @@ msgid "DNP and exclusion flags on rule areas are removed."
 msgstr ""
 
 #: eeschema/downgrade/sch_downgrade.cpp:2137
-#, fuzzy
 msgid "Escaped stacked pin numbers"
-msgstr "ピン番号が空です。"
+msgstr "スタック化されたピン番号をエスケープ"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2138
 msgid "The target misreads the escaping and would rename the pins."
@@ -25277,12 +25239,11 @@ msgid ""
 msgstr ""
 
 #: eeschema/downgrade/sch_downgrade.cpp:2579
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "Alternate symbol '%s' cannot be resolved and validated against the base "
 "symbol."
-msgstr ""
-"派生したシンボルは親シンボルが存在するライブラリに保存しなければなりません。"
+msgstr "代替シンボル '%s' は解決できず、基底シンボルに対して検証できません。"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2595
 #, c-format
@@ -25498,23 +25459,22 @@ msgstr "最新のフォーマット形式で回路図ファイルを正常に保
 #: eeschema/eeschema_jobs_handler.cpp:1603
 #: kicad/cli/command_project_downgrade.cpp:115
 #: pcbnew/pcbnew_jobs_handler.cpp:3422
-#, fuzzy, c-format
+#, c-format
 msgid "Unknown target version '%s'. Valid targets: %s\n"
-msgstr "未知のパラメーター '%s' ( '%s' 中)"
+msgstr "不明な対象版数 '%s' です。有効なのは次です: %s\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:1611 pcbnew/pcbnew_jobs_handler.cpp:3430
-#, fuzzy, c-format
+#, c-format
 msgid "The library folder '%s' does not exist.\n"
-msgstr "ライブラリ テーブル パス '%s' が存在しません"
+msgstr "ライブラリ フォルダ '%s' は存在しません。\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:1629
 msgid "An output folder is required. Use --output."
 msgstr ""
 
 #: eeschema/eeschema_jobs_handler.cpp:1665
-#, fuzzy
 msgid "Could not create the schematic output folder.\n"
-msgstr "回路図イメージを作成できません"
+msgstr "回路図出力フォルダーを作成できませんでした。\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:1696
 #, c-format
@@ -25522,14 +25482,13 @@ msgid "Cannot export: symbol library '%s' uses a feature %s cannot open.\n"
 msgstr ""
 
 #: eeschema/eeschema_jobs_handler.cpp:1710
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "Error downgrading symbol libraries.\n"
 "%s"
 msgstr ""
-"シンボル ライブラリ %s の読み込み中にエラー。\n"
-"\n"
-"%s\n"
+"シンボル ライブラリーのダウングレード中にエラー。\n"
+"%s"
 
 #: eeschema/eeschema_jobs_handler.cpp:1723 pcbnew/pcbnew_jobs_handler.cpp:3632
 msgid "Variants do not apply to a library downgrade.\n"
@@ -25553,36 +25512,38 @@ msgid "Could not establish a project for the schematic\n"
 msgstr "インポートからプロジェクトを生成できませんでした\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:1816
-#, fuzzy, c-format
+#, c-format
 msgid "Cannot export: top-level schematic '%s' is missing.\n"
-msgstr "回路図イメージを作成できません"
+msgstr "エクスポートできません: トップレベルの回路図 '%s' がありません。\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:1872
 #: eeschema/eeschema_jobs_handler.cpp:1908
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "Cannot export: the schematic did not load completely.\n"
 "%s"
-msgstr "回路図イメージを作成できません"
+msgstr ""
+"エクスポートできません: 回路図を完全に読み込むことができません。\n"
+"%s"
 
 #: eeschema/eeschema_jobs_handler.cpp:1931
-#, fuzzy, c-format
+#, c-format
 msgid "Error loading schematic: %s\n"
-msgstr "スキーマの読み込み中にエラー: %s"
+msgstr "回路図の読み込み中にエラー: %s\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:1962 pcbnew/pcbnew_jobs_handler.cpp:3437
 msgid "The target supports variants, so there is nothing to flatten.\n"
 msgstr ""
 
 #: eeschema/eeschema_jobs_handler.cpp:1969
-#, fuzzy, c-format
+#, c-format
 msgid "The schematic has no variant named '%s'.\n"
-msgstr "この基板の回路図が見つけられません。"
+msgstr "この回路図にはバリアント名 '%s' がありません。\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:1979
-#, fuzzy, c-format
+#, c-format
 msgid "Cannot export selected variant '%s': %s"
-msgstr "JSONの解釈に失敗: %d行目 '%s': %s"
+msgstr "選択したバリアント '%s' をエクスポートできません: %s"
 
 #: eeschema/eeschema_jobs_handler.cpp:1993
 #, fuzzy
@@ -25590,9 +25551,8 @@ msgid "Schematic variants"
 msgstr "回路図のバリアント:"
 
 #: eeschema/eeschema_jobs_handler.cpp:1993
-#, fuzzy
 msgid "The variant registry is removed."
-msgstr "削除するバリアント名を選択:"
+msgstr "バリアント レジストリは削除しました。"
 
 #: eeschema/eeschema_jobs_handler.cpp:2008
 #: pcbnew/downgrade/board_downgrade.cpp:2673
@@ -25632,14 +25592,13 @@ msgid ""
 msgstr ""
 
 #: eeschema/eeschema_jobs_handler.cpp:2180
-#, fuzzy, c-format
+#, c-format
 msgid "Could not create the output folder '%s'.\n"
-msgstr "部品表(BOM)出力 '%s' を作成できませんでした。"
+msgstr "出力フォルダ '%s' を作成できません。\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:2194
-#, fuzzy
 msgid "Could not stage the schematic export."
-msgstr "回路図イメージを作成できません"
+msgstr "回路図エクスポートをステージできませんでした。"
 
 #: eeschema/eeschema_jobs_handler.cpp:2211 pcbnew/pcbnew_jobs_handler.cpp:3582
 #, c-format
@@ -25649,15 +25608,14 @@ msgid ""
 msgstr ""
 
 #: eeschema/eeschema_jobs_handler.cpp:2218
-#, fuzzy, c-format
+#, c-format
 msgid "Cannot export: could not verify '%s'.\n"
-msgstr "フォルダ '%s' を作成できません。"
+msgstr "エクスポートできません: '%s' を確認できませんでした。\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:2237
 #: eeschema/eeschema_jobs_handler.cpp:2245
-#, fuzzy
 msgid "Could not read the schematic project settings."
-msgstr "プロジェクトを作成できませんでした: %s\n"
+msgstr "回路図プロジェクトの設定を読み取ることができませんでした。"
 
 #: eeschema/eeschema_jobs_handler.cpp:2250
 #, fuzzy
@@ -25665,19 +25623,17 @@ msgid "The schematic project settings are invalid."
 msgstr "この基板の回路図が見つけられません。"
 
 #: eeschema/eeschema_jobs_handler.cpp:2303
-#, fuzzy
 msgid "Could not stage the schematic project settings."
-msgstr "プロジェクトを作成できませんでした: %s\n"
+msgstr "回路図プロジェクトの設定をステージすることができませんでした。"
 
 #: eeschema/eeschema_jobs_handler.cpp:2311
-#, fuzzy
 msgid "Could not save the schematic project settings."
-msgstr "プロジェクトを作成できませんでした: %s\n"
+msgstr "回路図プロジェクトの設定を保存できませんでした。"
 
 #: eeschema/eeschema_jobs_handler.cpp:2333 pcbnew/pcbnew_jobs_handler.cpp:3608
-#, fuzzy, c-format
+#, c-format
 msgid "Could not replace '%s'.\n"
-msgstr "ファイル '%s' を読み込めませんでした。"
+msgstr "'%s'を置換できませんでした。\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:2343
 #, fuzzy
@@ -26960,9 +26916,9 @@ msgid "Error loading symbol library '%s'."
 msgstr "シンボル ライブラリ %s の読み込み中にエラー。"
 
 #: eeschema/link_imported_footprints.cpp:93
-#, fuzzy, c-format
+#, c-format
 msgid "Linked %d symbol(s) to the footprint with the same reference.\n"
-msgstr "%s フットプリントとリファレンス:"
+msgstr "同じリファレンスを持つフットプリントに %d 個のシンボルをリンクしました。\n"
 
 #: eeschema/menubar.cpp:71 kicad/menubar.cpp:76
 #: pagelayout_editor/menubar.cpp:59 pcbnew/menubar_pcb_editor.cpp:70
@@ -27316,14 +27272,12 @@ msgid "An error occurred attempting to print the schematic."
 msgstr "回路図の印刷中にエラーが発生しました。"
 
 #: eeschema/printing/dialog_print.cpp:457
-#, fuzzy
 msgid "Failed to create a temporary folder for printing."
-msgstr "STEPエクスポート時の一時ファイル名の予約に失敗しました。"
+msgstr "印刷時の一時的フォルダーの作成に失敗しました。"
 
 #: eeschema/printing/dialog_print.cpp:481
-#, fuzzy
 msgid "Failed to prepare the schematic for printing."
-msgstr "等価性テストのための回路図の検索に失敗しました。\n"
+msgstr "回路図印刷時の準備に失敗しました。"
 
 #: eeschema/printing/dialog_print_base.cpp:35
 msgid "Print (or not) the Frame references."
@@ -27466,9 +27420,8 @@ msgid "Unable to load schematic settings."
 msgstr "回路図の設定の読み込みに失敗しました。"
 
 #: eeschema/remote_symbol_import_job.cpp:261
-#, fuzzy
 msgid "No symbol asset specified."
-msgstr "保存するシンボルが選択されていません"
+msgstr "指定するシンボルが倉庫にありません。"
 
 #: eeschema/remote_symbol_import_job.cpp:294
 #: eeschema/widgets/panel_remote_symbol.cpp:1062
@@ -28391,14 +28344,14 @@ msgid "Symbol '%s' is in a database library and is not previewed."
 msgstr ""
 
 #: eeschema/sch_io/database/sch_io_database.cpp:332
-#, fuzzy, c-format
+#, c-format
 msgid "Symbol '%s' was not found."
-msgstr "シンボル '%s.asy' が見つかりません"
+msgstr "シンボル '%s' が見つかりません。"
 
 #: eeschema/sch_io/database/sch_io_database.cpp:418
-#, fuzzy, c-format
+#, c-format
 msgid "Key '%s' appears in more than one row; only the last row is kept."
-msgstr "(パッド %s は一つ以上のネットタイのグループにあります)"
+msgstr "キー '%s' は複数の行に存在します;最後の行のみを保持します。"
 
 #: eeschema/sch_io/database/sch_io_database.cpp:426
 #, c-format
@@ -28420,10 +28373,9 @@ msgstr "データベース テーブル %s の読み取り中にエラーが発�
 #: eeschema/sch_io/database/sch_io_database.cpp:905
 #: eeschema/sch_io/database/sch_io_database.cpp:948
 #: eeschema/sch_io/database/sch_io_database.cpp:961
-#, fuzzy, c-format
+#, c-format
 msgid "Database library settings file %s could not be reached"
-msgstr ""
-"デザイン ブロック付帯情報ファイル ' %s ' を読み取ることができませんでした。"
+msgstr "データベース ライブラリ設定ファイル %s にアクセスできませんでした。"
 
 #: eeschema/sch_io/database/sch_io_database.cpp:972
 #, c-format
@@ -28433,9 +28385,9 @@ msgstr ""
 "か、無効です"
 
 #: eeschema/sch_io/database/sch_io_database.cpp:997
-#, fuzzy, c-format
+#, c-format
 msgid "Could not load database library: %s"
-msgstr "ライブラリ '%s' を追加できませんでした。"
+msgstr "データベース ライブラリを読み込むことができませんでした: %s"
 
 #: eeschema/sch_io/database/sch_io_database.cpp:1005
 #, fuzzy
@@ -28455,12 +28407,9 @@ msgstr ""
 "んでした (%s)"
 
 #: eeschema/sch_io/database/sch_io_database.cpp:1216
-#, fuzzy, c-format
+#, c-format
 msgid "'%s' is not a symbol; expected Library:Symbol."
-msgstr ""
-"ファイル \"%s\" は有効なシンボル ライブラリー テーブルではありません。\n"
-"\n"
-"%s"
+msgstr "'%s' はシンボルではありません; ライブラリはシンボルを想定している。"
 
 #: eeschema/sch_io/database/sch_io_database.cpp:1474
 #, c-format
@@ -28793,9 +28742,9 @@ msgid "Easy-PC symbol %s has a point outside the design"
 msgstr ""
 
 #: eeschema/sch_io/easypc/easypc_sch_builder.cpp:550
-#, fuzzy, c-format
+#, c-format
 msgid "Component instance %s has no schematic component"
-msgstr "ビットマップ画像を回路図または PCB のコンポーネントへ変換します"
+msgstr "コンポーネント インスタンス %s には回路図コンポーネントがありません"
 
 #: eeschema/sch_io/easypc/easypc_sch_builder.cpp:648
 #, c-format
@@ -28834,15 +28783,16 @@ msgid "Easy-PC component has no schematic part"
 msgstr ""
 
 #: eeschema/sch_io/easypc/easypc_sch_items.cpp:643
-#, fuzzy, c-format
+#, c-format
 msgid "Easy-PC component '%s' gate %zu is empty"
-msgstr "コンポーネント リストが空です。"
+msgstr "Easy-PC コンポーネント '%s' のゲート %zu は空欄です"
 
 #: eeschema/sch_io/easypc/easypc_sch_items.cpp:651
-#, fuzzy, c-format
+#, c-format
 msgid "Easy-PC component '%s' has %zu gates but %zu gate symbols"
 msgstr ""
-"コンポーネント %s には %d 個のパッドがありますが、候補の %s は %d 個です。"
+"Easy-PC コンポーネント '%s' には ゲート %zu がありますが、 ゲート %zu "
+"シンボルです"
 
 #: eeschema/sch_io/easypc/sch_io_easypc.cpp:160
 #, c-format
@@ -28862,19 +28812,25 @@ msgid "Easy-PC component '%s' in '%s' has an empty gate slot"
 msgstr ""
 
 #: eeschema/sch_io/easypc/sch_io_easypc.cpp:226
-#, fuzzy, c-format
+#, c-format
 msgid "Component '%s': gate %d symbol library '%s' not found beside '%s'."
-msgstr "シンボル ライブラリ '%s' が '%s' 内に見つかりません"
+msgstr ""
+"コンポーネント '%s': ゲート %d シンボル ライブラリ'%s' が '%s' の隣に見つかり"
+"ません。"
 
 #: eeschema/sch_io/easypc/sch_io_easypc.cpp:240
-#, fuzzy, c-format
+#, c-format
 msgid "Component '%s': gate %d item '%s' in '%s' is not a symbol."
-msgstr "フットプリント '%s' と '%s' が同じシンボルにリンクされています。"
+msgstr ""
+"コンポーネント '%s': ゲート %d アイテム '%s' は '%s' ではシンボルではありませ"
+"ん。"
 
 #: eeschema/sch_io/easypc/sch_io_easypc.cpp:246
-#, fuzzy, c-format
+#, c-format
 msgid "Component '%s': gate %d symbol '%s' could not be loaded from '%s' (%s)."
-msgstr "ライブラリから関連するシンボルが読み込まれていません。"
+msgstr ""
+"コンポーネント '%s': ゲート %d シンボル '%s' を '%s' から読み込むことができま"
+"せんでした (%s)。"
 
 #: eeschema/sch_io/easypc/sch_io_easypc.cpp:297
 #: pcbnew/pcb_io/easypc/pcb_io_easypc.cpp:142
@@ -28883,9 +28839,9 @@ msgid "Easy-PC library item '%s' in '%s' is not a symbol"
 msgstr ""
 
 #: eeschema/sch_io/easypc/sch_io_easypc.cpp:305
-#, fuzzy, c-format
+#, c-format
 msgid "'%s' is not an Easy-PC symbol or component library"
-msgstr "'%s' は有効なフットプリント ライブラリ テーブルではありません。"
+msgstr "'%s' はEasy-PCシンボルでもコンポーネント ライブラリでもありません"
 
 #: eeschema/sch_io/easypc/sch_io_easypc.cpp:322
 #, fuzzy, c-format
@@ -28898,14 +28854,14 @@ msgstr ""
 "ください。"
 
 #: eeschema/sch_io/easypc/sch_io_easypc.cpp:345
-#, fuzzy, c-format
+#, c-format
 msgid "Project '%s' contains no schematics"
-msgstr "このデザインには回路図フォルダ含まれていません。"
+msgstr "プロジェクト '%s' には回路図が含まれていません"
 
 #: eeschema/sch_io/easypc/sch_io_easypc.cpp:362
-#, fuzzy, c-format
+#, c-format
 msgid "'%s' is not a schematic design"
-msgstr "'%s' は認められた回路図フォーマットではありません。"
+msgstr "'%s' は回路図デザインではありません"
 
 #: eeschema/sch_io/easypc/sch_io_easypc.cpp:373
 #, c-format
@@ -34782,9 +34738,8 @@ msgid "Place Images"
 msgstr "画像を配置"
 
 #: eeschema/tools/sch_actions.cpp:874 pcbnew/tools/pcb_actions.cpp:552
-#, fuzzy
 msgid "Convert to Outlines..."
-msgstr "ゾーンに変換"
+msgstr "アウトラインに変換..."
 
 #: eeschema/tools/sch_actions.cpp:875
 #, fuzzy
@@ -36249,10 +36204,10 @@ msgid "Convert Image to Outlines"
 msgstr "ポリゴンを線に変換"
 
 #: eeschema/tools/sch_edit_tool.cpp:4010 pcbnew/tools/drawing_tool.cpp:2400
-#, fuzzy, c-format
+#, c-format
 msgid "Added %d shape."
 msgid_plural "Added %d shapes."
-msgstr[0] "3Dシェイプを追加"
+msgstr[0] "%d 個の形状を追加しました。"
 
 #: eeschema/tools/sch_edit_tool.cpp:4126 pcbnew/tools/edit_tool.cpp:1279
 msgid "Toggle Attribute"
@@ -38119,16 +38074,14 @@ msgid "X2 attr"
 msgstr "X2 属性"
 
 #: gerbview/gerbview_jobs_handler.cpp:318
-#, fuzzy, c-format
+#, c-format
 msgid "Failed to open output file: %s"
-msgstr ""
-"ファイルを開けませんでした:\n"
-" %s"
+msgstr "出力ファイルを開けませんでした: %s"
 
 #: gerbview/gerbview_jobs_handler.cpp:329
-#, fuzzy, c-format
+#, c-format
 msgid "Error writing output file: %s"
-msgstr "IDFファイルへの書き込みがエラー: %s"
+msgstr "出力ファイルへの書き込みがエラー: %s"
 
 #: gerbview/gerbview_jobs_handler.cpp:338
 #, fuzzy, c-format
@@ -38618,9 +38571,9 @@ msgid "KiCad Compatibility Report"
 msgstr "互換モード:"
 
 #: include/compatibility_report.h:106
-#, fuzzy, c-format
+#, c-format
 msgid "Target: %s"
-msgstr "対象"
+msgstr "ターゲット: %s"
 
 #: include/compatibility_report.h:107
 msgid "Compatibility preview. This report describes planned changes."
@@ -38639,9 +38592,8 @@ msgid "No compatibility changes were reported."
 msgstr ""
 
 #: include/compatibility_report.h:116
-#, fuzzy
 msgid "Counts cover reported items only."
-msgstr "選択項目のみ"
+msgstr "レポートされたアイテムのみを集計対象とします。"
 
 #: include/compatibility_report.h:136
 #: kicad/dialogs/dialog_downgrade_report.cpp:62
@@ -38688,9 +38640,8 @@ msgid "An output path is required. Use --output."
 msgstr ""
 
 #: include/downgrade_copy.h:47 include/downgrade_copy.h:132
-#, fuzzy
 msgid "The output path is not accessible."
-msgstr "出力パスはディレクトリではありません"
+msgstr "出力パスにアクセス出来ません。"
 
 #: include/downgrade_copy.h:57
 msgid ""
@@ -38698,9 +38649,8 @@ msgid ""
 msgstr ""
 
 #: include/downgrade_copy.h:79
-#, fuzzy
 msgid "The library folder is not accessible."
-msgstr "シンボル ライブラリは存在しないかアクセス不可です\n"
+msgstr "ライブラリ フォルダにアクセス出来ません。"
 
 #: include/downgrade_copy.h:97
 msgid "Library folders containing directory links cannot be copied safely."
@@ -38738,18 +38688,17 @@ msgstr ""
 "す。"
 
 #: include/downgrade_scan.h:488
-#, fuzzy, c-format
+#, c-format
 msgid "Could not remove incomplete output '%s'."
-msgstr "部品表(BOM)出力 '%s' に書き込めませんでした。"
+msgstr "不完全な出力 '%s' を削除できませんでした。"
 
 #: include/drc_rules_downgrade.h:146
 msgid "Design rule comments must start on a separate line."
 msgstr ""
 
 #: include/drc_rules_downgrade.h:157
-#, fuzzy
 msgid "Design rules contain text outside a rule."
-msgstr "デザインルールの制約"
+msgstr "デザイン ルールにルール以外のテキストが含まれています。"
 
 #: include/drc_rules_downgrade.h:207
 #, fuzzy
@@ -38757,9 +38706,9 @@ msgid "Unbalanced parentheses in design rules."
 msgstr "括弧文字が'%s' 中で不均衡。"
 
 #: include/drc_rules_downgrade.h:484
-#, fuzzy, c-format
+#, c-format
 msgid "No design rule vocabulary is recorded for %s."
-msgstr "デザインブロックライブラリは設定されていません。"
+msgstr "%s に対するデザインルールの用語は記録されていません。"
 
 #: include/libeval_compiler/libeval_compiler.h:419
 #: include/libeval_compiler/libeval_compiler.h:431
@@ -40349,18 +40298,18 @@ msgid "The report file must differ from the source project files.\n"
 msgstr ""
 
 #: kicad/cli/command_project_downgrade.cpp:189
-#, fuzzy, c-format
+#, c-format
 msgid "Could not write the JSON report to '%s'\n"
-msgstr "BOMを '%s' に書き込めませんでした。"
+msgstr "'%s' にJSONレポートを書き込みできませんでした。\n"
 
 #: kicad/cli/command_project_downgrade.cpp:199
 msgid "Cannot export: the project uses features the target cannot represent.\n"
 msgstr ""
 
 #: kicad/cli/command_project_downgrade.cpp:219
-#, fuzzy, c-format
+#, c-format
 msgid "Exported to '%s'\n"
-msgstr "'%s' をエクスポートしました。"
+msgstr "'%s' にエクスポートしました\n"
 
 #: kicad/cli/command_sch.h:31
 msgid "Schematics"
@@ -40514,13 +40463,13 @@ msgid "Import a non-KiCad schematic file to KiCad format"
 msgstr "KiCad以外の回路図ファイルをKiCad形式にインポートする"
 
 #: kicad/cli/command_sch_import.cpp:44
-#, fuzzy
 msgid ""
 "Input format hint: auto, altium, eagle, cadstar, easyeda, easyedapro, "
 "ltspice, pads, diptrace, pcad, orcad, easypc, target3001 (default: auto)"
 msgstr ""
-"入力フォーマットのヒント: auto, Altium, EAGLE, Cadstar, EasyEda, EasyEdaPro, "
-"LTSpice, Pads, DipTrace, pcad,OrCAD(デフォルト: auto)"
+"入力フォーマットのヒント: 自動, Altium, Eagle, CADSTAR, EasyEda, EasyEda "
+"Pro, LTSpice, Pads, DipTrace, pcad,OrCAD,Easy-PC,TARGET 3001! (デフォルト: 自"
+"動)"
 
 #: kicad/cli/command_sch_upgrade.cpp:31
 msgid "Upgrade the schematic file's format to the latest one"
@@ -40679,9 +40628,9 @@ msgid "Detail"
 msgstr "詳細"
 
 #: kicad/dialogs/dialog_downgrade_report.cpp:68
-#, fuzzy, c-format
+#, c-format
 msgid "This project uses features %s cannot represent."
-msgstr "このプロジェクトにレスキューは必要ありません。"
+msgstr "このプロジェクトでは %s が表現できない機能をつかっています。"
 
 #: kicad/dialogs/dialog_downgrade_report.cpp:75
 #, c-format
@@ -40700,9 +40649,8 @@ msgid "The file '%s' already exists. Overwrite it?"
 msgstr "シンボル \"%s\" は既に存在します。上書きしますか？"
 
 #: kicad/dialogs/dialog_downgrade_report_base.cpp:19
-#, fuzzy
 msgid "Exporting will change some features:"
-msgstr "レイヤー %s, ネット %s をエクスポート"
+msgstr "エクスポートするといくつかの機能が変更されます:"
 
 #: kicad/dialogs/dialog_downgrade_report_base.cpp:28
 msgid "Your current project is not modified."
@@ -40714,9 +40662,8 @@ msgid "Save Report..."
 msgstr "ビューポートを保存..."
 
 #: kicad/dialogs/dialog_downgrade_report_base.cpp:36
-#, fuzzy
 msgid "Save the compatibility report as a text file."
-msgstr "ファイルに原点座標を保存"
+msgstr "互換性レポートをテキストファイルで保存。"
 
 #: kicad/dialogs/dialog_downgrade_report_base.h:52
 #, fuzzy
@@ -40777,9 +40724,8 @@ msgid "The target supports variants. All variants are exported."
 msgstr ""
 
 #: kicad/dialogs/dialog_export_older_version.cpp:77
-#, fuzzy
 msgid "Choose the variant to flatten into the exported design."
-msgstr "エクスポートするバリアントを選択"
+msgstr "エクスポートされるデザインに統合するバリアントを選択してください。"
 
 #: kicad/dialogs/dialog_export_older_version.cpp:97
 #, fuzzy
@@ -40787,9 +40733,8 @@ msgid "Choose a destination folder."
 msgstr "宛先ディレクトリを選択して下さい。"
 
 #: kicad/dialogs/dialog_export_older_version_base.cpp:25
-#, fuzzy
 msgid "Target version:"
-msgstr "保存したもの"
+msgstr "ターゲット版数:"
 
 #: kicad/dialogs/dialog_export_older_version_base.cpp:34
 #: pcbnew/dialogs/dialog_export_step_base.cpp:33
@@ -41348,9 +41293,8 @@ msgid "Locate Allegro Board"
 msgstr "Allegro 基板の場所"
 
 #: kicad/import_proj.cpp:804
-#, fuzzy
 msgid "Cannot read the Easy-PC project."
-msgstr "プロジェクトを作成"
+msgstr "Easy-PC プロジェクトを読み取れません。"
 
 #: kicad/import_proj.cpp:829
 #, c-format
@@ -42278,9 +42222,9 @@ msgid "Could not read library table '%s'."
 msgstr "ライブラリ '%s' を追加できませんでした。"
 
 #: kicad/project_downgrade.cpp:154
-#, fuzzy, c-format
+#, c-format
 msgid "Library table '%s' is invalid: %s"
-msgstr "ライブラリ テーブル '%s' は読み込み専用です"
+msgstr "ライブラリ テーブル '%s' が無効です: %s"
 
 #: kicad/project_downgrade.cpp:165
 #, c-format
@@ -42324,9 +42268,9 @@ msgid "unnamed"
 msgstr "<名前なし>"
 
 #: kicad/project_downgrade.cpp:415
-#, fuzzy, c-format
+#, c-format
 msgid "Custom DRC rule '%s'"
-msgstr "カスタム DRC ルール"
+msgstr "カスタム DRC ルール '%s'"
 
 #: kicad/project_downgrade.cpp:416
 msgid ""
@@ -42340,9 +42284,8 @@ msgid "Unknown target version '%s'. Valid targets: %s"
 msgstr "未知のパラメーター '%s' ( '%s' 中)"
 
 #: kicad/project_downgrade.cpp:458
-#, fuzzy
 msgid "Choose a destination outside the current project."
-msgstr "現在のプロジェクトにはサブ回路図が見つかりません"
+msgstr "現在のプロジェクトの外側にある宛先を選択してください。"
 
 #: kicad/project_downgrade.cpp:467
 #, fuzzy, c-format
@@ -42355,14 +42298,13 @@ msgid "The folder '%s' is not empty. Choose a new or empty folder."
 msgstr ""
 
 #: kicad/project_downgrade.cpp:504
-#, fuzzy, c-format
+#, c-format
 msgid "Some files could not be removed from '%s'."
-msgstr "いくつかの線は延長しても交差しません。"
+msgstr "'%s' からいくつかのファイルを削除できませんでした。"
 
 #: kicad/project_downgrade.cpp:526 kicad/project_downgrade.cpp:529
-#, fuzzy
 msgid "Could not copy the project."
-msgstr "プロジェクトを作成できませんでした: %s\n"
+msgstr "プロジェクトをコピーできませんでした。"
 
 #: kicad/project_downgrade.cpp:553
 msgid "Export failed: the board could not be converted. Nothing was written."
@@ -42374,9 +42316,8 @@ msgid ""
 msgstr ""
 
 #: kicad/project_downgrade.cpp:585
-#, fuzzy
 msgid "Export failed: could not migrate the project file."
-msgstr "VRML エクスポート エラー: 外形へ穴を追加できませんでした。"
+msgstr "エクスポートに失敗しました: プロジェクト ファイルを移行できませんでした。"
 
 #: kicad/project_downgrade.cpp:599
 #, fuzzy
@@ -42842,12 +42783,8 @@ msgid "Archive Project Files"
 msgstr "プロジェクト ファイルをアーカイブ"
 
 #: kicad/tools/kicad_manager_control.cpp:716
-#, fuzzy
 msgid "You have unsaved changes. Save them before exporting?"
-msgstr ""
-"次のエディターには保存されていない変更があります:%s\n"
-"\n"
-"コミットする前に保存しますか？"
+msgstr "保存されていない変更があります。エクスポートする前に保存しますか?"
 
 #: kicad/tools/kicad_manager_control.cpp:733
 msgid "The schematic was not saved. Nothing was exported."
@@ -43126,9 +43063,8 @@ msgid "Left Top page corner"
 msgstr "ページの左上角"
 
 #: pagelayout_editor/pl_properties.cpp:95
-#, fuzzy
 msgid "Enter an integer value."
-msgstr "新しいバリアント名を入力"
+msgstr "整数値を入力。"
 
 #: pagelayout_editor/pl_properties.cpp:119
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:240
@@ -43192,14 +43128,12 @@ msgstr "アンカー"
 #: pagelayout_editor/pl_properties.cpp:217
 #: pagelayout_editor/pl_properties.cpp:268
 #: pagelayout_editor/pl_properties.cpp:276
-#, fuzzy
 msgid "Set to 0 to use the drawing sheet default."
-msgstr "0を設定すると、デフォルト値が使用されます"
+msgstr "0をセットすると図面用紙のデフォルトを使用します。"
 
 #: pagelayout_editor/pl_properties.cpp:228
-#, fuzzy
 msgid "Enter a finite angle."
-msgstr "新しいバリアント名を入力"
+msgstr "有限角度を入力。"
 
 #: pagelayout_editor/pl_properties.cpp:233
 #, fuzzy
