@@ -21,6 +21,7 @@
 
 #include <libraries/library_table.h>
 #include <mdw/client/mdw_library_sources.h>
+#include <mdw_runtime/mdw_strings.h>
 
 #include <qa_utils/file_utils.h>
 #include <qa_utils/wx_utils/unit_test_utils.h>
@@ -142,6 +143,22 @@ BOOST_AUTO_TEST_CASE( LocatorDropsEmbeddedCredentials )
                        wxS( "ssh://git@git.example.com/acme.git" ) );
     BOOST_CHECK_EQUAL( MDW_LIBRARY_SOURCES::StripCredentials( wxS( "C:\\libs\\acme.git" ) ),
                        wxS( "C:\\libs\\acme.git" ) );
+}
+
+
+// kicad-mdw-git stores the address a copy was cloned from, which a caller bypassing the client may hand it raw
+BOOST_AUTO_TEST_CASE( StoredUrlDropsUserAndSecretQuery )
+{
+    BOOST_CHECK_EQUAL( MdwUrlWithoutSecrets( "https://user:tok@h/a.git" ), "https://h/a.git" );
+    BOOST_CHECK_EQUAL( MdwUrlWithoutSecrets( " https://tok@h/a.git" ), " https://h/a.git" );
+    BOOST_CHECK_EQUAL( MdwUrlWithoutSecrets( "https://h/acme.git?private_token=abc&ref=main" ),
+                       "https://h/acme.git?ref=main" );
+    BOOST_CHECK_EQUAL( MdwUrlWithoutSecrets( "https://h/acme.git?access%5Ftoken=abc&ref=a%2Fb" ),
+                       "https://h/acme.git?ref=a%2Fb" );
+
+    // A locator names a copy by its exact text
+    BOOST_CHECK_EQUAL( MdwUrlWithoutSecrets( "https://h/acme.git?ref=main&" ), "https://h/acme.git?ref=main&" );
+    BOOST_CHECK_EQUAL( MdwUrlWithoutSecrets( "file:///srv/git/parts?key=lab" ), "file:///srv/git/parts?key=lab" );
 }
 
 

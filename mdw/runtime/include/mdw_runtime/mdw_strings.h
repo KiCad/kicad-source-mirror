@@ -19,7 +19,7 @@
 
 /**
  * @file mdw_strings.h
- * @brief Hashing for the runtime and backends, which cannot reach the kicommon string helpers.
+ * @brief Hashing and address handling for the runtime and backends, which cannot reach the kicommon string helpers.
  */
 
 #ifndef MDW_STRINGS_H
@@ -52,5 +52,12 @@ inline std::string MdwHashHex( const std::string& aText, std::uint64_t aBasis = 
 
     return text;
 }
+
+/**
+ * aUrl without the parts that can hold a secret, the form any copy of it is stored or shared in. An HTTP(S) URL
+ * loses its user and password, any other its password, and every query parameter named like a token goes. Other
+ * parameters and the fragment stay as written, and a path that is not a URL is returned unchanged.
+ */
+std::string MdwUrlWithoutSecrets( const std::string& aUrl );
 
 #endif // MDW_STRINGS_H

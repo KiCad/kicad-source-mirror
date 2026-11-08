@@ -27,6 +27,7 @@ set( MDW_RUNTIME_SRCS
     src/mdw_poller.cpp
     src/mdw_run_backend.cpp
     src/mdw_staged_folder.cpp
+    src/mdw_strings.cpp
     )
 
 add_library( mdw_runtime STATIC

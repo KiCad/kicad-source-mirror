@@ -322,6 +322,44 @@ BOOST_FIXTURE_TEST_CASE( OlderCopyTakesTheCommittedBytes, MDW_GIT_LIBRARY_FIXTUR
 }
 
 
+// A caller bypassing the client may hand the backend a token, which the copy's config must not keep
+BOOST_FIXTURE_TEST_CASE( CopyConfigKeepsNoToken, MDW_GIT_LIBRARY_FIXTURE )
+{
+    const fs::path    home = m_temp.Path() / "home";
+    const std::string upstream = ( m_temp.Path() / "acme-library.git" ).generic_string();
+    const std::string tokenUrl = "https://alice:tok@127.0.0.1:9/acme-library.git?private_token=abc&ref=main";
+    const std::string storedUrl = "https://127.0.0.1:9/acme-library.git?ref=main";
+
+    // Only the stored address leads to the fixture's remote, and dialing the raw one is refused at once
+    fs::create_directories( home );
+    std::ofstream( home / ".gitconfig" ) << "[url \"" << upstream << "\"]\n\tinsteadOf = " << storedUrl << "\n";
+
+    KI_TEST::SCOPED_PROCESS_ENV_VAR homeEnv( wxS( "HOME" ), wxString::FromUTF8( home.string() ) );
+    KI_TEST::SCOPED_PROCESS_ENV_VAR xdgEnv( wxS( "XDG_CONFIG_HOME" ), wxString::FromUTF8( home.string() ) );
+
+    fs::copy_file( Seed() / LIBRARY, Source() / LIBRARY );
+    Publish( wxS( "Import acme-library" ) );
+
+    // The client stores and syncs only the stripped locator, so the backend is driven directly
+    MDW_GIT_LIBRARIAN librarian = Connect();
+    librarian.config.locator = wxString::FromUTF8( tokenUrl );
+    Reconnect( librarian );
+
+    mdw::MaterializeSharedLibrariesRequest request;
+    mdw::MaterializeSharedLibrariesReply   reply;
+    request.set_local_root( librarian.Copy().string() );
+    request.set_idempotency_id( "materialize-with-token" );
+
+    MDW_RESULT result = librarian.backend->CallSync( request, reply, 30000 );
+    BOOST_REQUIRE_MESSAGE( result.IsOk(), result.message );
+
+    const std::string config = ReadFile( librarian.Copy() / ".git" / "config" );
+
+    BOOST_CHECK( config.find( "alice:tok" ) == std::string::npos );
+    BOOST_CHECK( config.find( "private_token" ) == std::string::npos );
+}
+
+
 // A source under prefix 'acme-' names 'acme-connectors:CONN_1', since no table row answers to 'connectors'
 BOOST_FIXTURE_TEST_CASE( LocalLibIdAppliesSourcePrefix, MDW_GIT_LIBRARY_FIXTURE )
 {

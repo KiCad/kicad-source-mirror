@@ -31,6 +31,7 @@
 #include <libraries/library_manager.h>
 #include <libraries/library_table.h>
 #include <mdw/client/mdw_file_lock.h>
+#include <mdw_runtime/mdw_strings.h>
 #include <paths.h>
 #include <pgm_base.h>
 #include <project/project_file.h>
@@ -271,32 +272,7 @@ nlohmann::json MDW_LIBRARY_SOURCES::WithoutCredentials( const nlohmann::json& aE
 
 wxString MDW_LIBRARY_SOURCES::StripCredentials( const wxString& aLocator )
 {
-    int schemeEnd = aLocator.Find( wxS( "://" ) );
-
-    if( schemeEnd == wxNOT_FOUND )
-        return aLocator;
-
-    size_t   authorityStart = schemeEnd + 3;
-    size_t   authorityEnd = aLocator.find_first_of( wxS( "/?#" ), authorityStart );
-    wxString authority = aLocator.Mid( authorityStart, authorityEnd == wxString::npos ? wxString::npos
-                                                                                      : authorityEnd - authorityStart );
-    int      at = authority.Find( '@', true );
-
-    if( at == wxNOT_FOUND )
-        return aLocator;
-
-    wxString scheme = aLocator.Left( schemeEnd ).Lower();
-    wxString user = authority.Left( at ).BeforeFirst( ':' );
-    wxString host = authority.Mid( at + 1 );
-
-    // An HTTP user name is often a token, while ssh needs its user name to log in at all
-    if( scheme == wxS( "http" ) || scheme == wxS( "https" ) || user.IsEmpty() )
-        authority = host;
-    else
-        authority = user + wxS( "@" ) + host;
-
-    return aLocator.Left( authorityStart ) + authority
-           + ( authorityEnd == wxString::npos ? wxString() : aLocator.Mid( authorityEnd ) );
+    return wxString::FromUTF8( MdwUrlWithoutSecrets( aLocator.utf8_string() ) );
 }
 
 

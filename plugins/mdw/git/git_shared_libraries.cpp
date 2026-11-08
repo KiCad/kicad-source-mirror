@@ -36,6 +36,7 @@
 #include <mdw_runtime/mdw_paging.h>
 #include <mdw_runtime/mdw_paths.h>
 #include <mdw_runtime/mdw_staged_folder.h>
+#include <mdw_runtime/mdw_strings.h>
 
 #include <api/mdw/backend_revisions.pb.h>
 #include <api/mdw/backend_shared_libs.pb.h>
@@ -2050,7 +2051,7 @@ GIT_IDENTITY MDW_GIT_SHARED_LIBRARIES::identity( git_repository* aRepo ) const
 
 std::string MDW_GIT_SHARED_LIBRARIES::NormalisedLocator( const std::string& aLocator )
 {
-    const wxString          locator = wxString::FromUTF8( aLocator );
+    const wxString          locator = wxString::FromUTF8( MdwUrlWithoutSecrets( aLocator ) );
     const KIGIT::REMOTE_URL parsed = KIGIT::ParseRemoteURL( locator );
     std::string             url = parsed.url.utf8_string();
 
@@ -2419,11 +2420,14 @@ static ws::WorkspaceError cloneStaged( MDW_GIT_REMOTE& aRemote, const std::strin
 {
     git_repository* repo = nullptr;
 
+    // libgit2 writes the address it clones from into the config and reflog, so a token in it would stay there
+    const std::string stored = MdwUrlWithoutSecrets( aUrl );
+
     ws::WorkspaceError result = aRemote.Transfer(
             nullptr, std::string(),
             [&]( KIGIT::REMOTE_TRANSPORT& aTransport )
             {
-                return aTransport.Clone( wxString::FromUTF8( aUrl ), wxString::FromUTF8( MdwUtf8Path( aStaging ) ),
+                return aTransport.Clone( wxString::FromUTF8( stored ), wxString::FromUTF8( MdwUtf8Path( aStaging ) ),
                                          &repo, aBare, MdwGitCommittedBytes );
             } );
 

@@ -165,7 +165,8 @@ MDW_LIBRARY_SOURCE_CONFIG DIALOG_LIBRARY_SOURCE_SETUP::collectSource() const
     if( sel >= 0 && sel < static_cast<int>( m_backendIds.size() ) )
         source.backend_id = m_backendIds[sel];
 
-    source.locator = m_locatorCtrl->GetValue().Strip( wxString::both );
+    // Tested as it will be stored, so a connection test never passes on a token that setup drops
+    source.locator = MDW_LIBRARY_SOURCES::StripCredentials( m_locatorCtrl->GetValue().Strip( wxString::both ) );
     source.name = m_nameCtrl->GetValue().Strip( wxString::both );
     source.prefix = m_prefixCtrl->GetValue();
     source.account = m_usernameCtrl->GetValue().Strip( wxString::both );
