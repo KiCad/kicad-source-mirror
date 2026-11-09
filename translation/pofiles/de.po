@@ -41,7 +41,7 @@ msgstr ""
 "Project-Id-Version: KiCad i18n Deutsch\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-11-06 07:51+0000\n"
+"PO-Revision-Date: 2026-11-10 02:51+0000\n"
 "Last-Translator: Frank Sonnenberg "
 "<audiofrank@users.noreply.hosted.weblate.org>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/kicad/master-"
@@ -1061,7 +1061,7 @@ msgstr "Farben des Platinen-Lagenaufbaus verwenden"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:215
 msgid "Use PCB editor copper colors"
-msgstr "Kupferfarben des Platineneditors verwenden"
+msgstr "Kupferfarben des Leiterplatteneditors verwenden"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:217
 msgid ""
