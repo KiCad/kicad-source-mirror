@@ -16,7 +16,7 @@ msgstr ""
 "Project-Id-Version: kicad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:00-0700\n"
-"PO-Revision-Date: 2026-11-09 01:51+0000\n"
+"PO-Revision-Date: 2026-11-10 07:51+0000\n"
 "Last-Translator: 2tama3 <2tama3@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/kicad/v10/ja/>\n"
 "Language: ja\n"
@@ -3087,7 +3087,7 @@ msgstr "グリッドサイズXが許容範囲外."
 
 #: common/dialogs/dialog_grid_settings_base.cpp:32
 msgid "(optional)"
-msgstr "(オプション)"
+msgstr "(任意)"
 
 #: common/dialogs/dialog_grid_settings_base.cpp:43
 #: common/dialogs/dialog_grid_settings_base.cpp:66
@@ -7589,9 +7589,7 @@ msgstr ""
 msgid ""
 "Optional. Can be defined if you want to create your own project templates "
 "folder."
-msgstr ""
-"オプションです。独自のプロジェクト テンプレート フォルダを作りたい場合に定義"
-"します。"
+msgstr "任意。独自のプロジェクト テンプレート フォルダを作りたい場合に定義します。"
 
 #: common/env_vars.cpp:141
 msgid ""
@@ -15494,7 +15492,7 @@ msgstr ""
 
 #: eeschema/dialogs/dialog_lib_symbol_properties_base.cpp:315
 msgid "Unit display names (optional):"
-msgstr "ユニット表示名(オプション):"
+msgstr "ユニット表示名(任意):"
 
 #: eeschema/dialogs/dialog_lib_symbol_properties_base.cpp:351
 #: eeschema/lib_symbol.cpp:2830
@@ -16210,7 +16208,7 @@ msgstr "検索 (&S):"
 #: eeschema/dialogs/dialog_sch_find_base.cpp:36
 #: pcbnew/dialogs/dialog_find_base.cpp:33
 msgid "Text with optional wildcards"
-msgstr "オプション ワイルドカードを含むテキスト"
+msgstr "任意のワイルドカードを含むテキスト"
 
 #: eeschema/dialogs/dialog_sch_find_base.cpp:41
 msgid "Replace &with:"
@@ -16784,7 +16782,7 @@ msgstr "初期時間:"
 
 #: eeschema/dialogs/dialog_sim_command_base.cpp:286
 msgid "(optional; default 0)"
-msgstr "(オプション; デフォルト 0)"
+msgstr "(任意; デフォルト 0)"
 
 #: eeschema/dialogs/dialog_sim_command_base.cpp:290
 msgid "Max time step:"
@@ -16792,7 +16790,7 @@ msgstr "最大時間ステップ:"
 
 #: eeschema/dialogs/dialog_sim_command_base.cpp:301
 msgid "(optional; default min{tstep, (tstop-tstart)/50})"
-msgstr "(オプション; デフォルトは最小{tstep, (tstop-tstart)/50))"
+msgstr "(任意; デフォルトは最小{tstep, (tstop-tstart)/50))"
 
 #: eeschema/dialogs/dialog_sim_command_base.cpp:305
 msgid "Use initial conditions"
@@ -16816,7 +16814,7 @@ msgstr "基準ノード:"
 
 #: eeschema/dialogs/dialog_sim_command_base.cpp:380
 msgid "(optional; default GND)"
-msgstr "(オプション; デフォルト GND)"
+msgstr "(任意; デフォルト GND)"
 
 #: eeschema/dialogs/dialog_sim_command_base.cpp:384
 msgid "Noise source:"
@@ -25935,7 +25933,7 @@ msgstr "バリアント名:"
 
 #: eeschema/toolbars_sch_editor.cpp:403
 msgid "Description (optional):"
-msgstr "説明(オプション):"
+msgstr "説明(任意):"
 
 #: eeschema/toolbars_symbol_viewer.cpp:139
 msgid "Symbol Viewer"
@@ -33077,7 +33075,7 @@ msgstr "プロジェクトのプルに失敗しました"
 
 #: kicad/project_tree_pane.cpp:2201
 msgid "Pushed to remote."
-msgstr "リモートにプッシュした。"
+msgstr "リモートにプッシュしました。"
 
 #: kicad/project_tree_pane.cpp:2202
 #, c-format
@@ -33111,7 +33109,7 @@ msgstr "(&F)強制的にPush"
 
 #: kicad/project_tree_pane.cpp:2232
 msgid "Push failed."
-msgstr "Pushが失敗しました。"
+msgstr "プッシュが失敗しました。"
 
 #: kicad/project_tree_pane.cpp:2233
 msgid "Failed to push project"
@@ -37773,7 +37771,7 @@ msgstr "表面のリファレンス接頭辞:"
 #: pcbnew/dialogs/dialog_board_reannotate_base.cpp:252
 #: pcbnew/dialogs/dialog_board_reannotate_base.cpp:257
 msgid "Optional prefix for component side reference designations (e.g. F_)"
-msgstr "部品面側のリファレンス指定子につけるオプションの接頭辞 (例: F_)"
+msgstr "部品面側のリファレンス指定子につける任意の接頭辞 (例: F_)"
 
 #: pcbnew/dialogs/dialog_board_reannotate_base.cpp:261
 msgid "Back prefix:"
@@ -37782,7 +37780,7 @@ msgstr "裏面のリファレンス接頭辞:"
 #: pcbnew/dialogs/dialog_board_reannotate_base.cpp:263
 #: pcbnew/dialogs/dialog_board_reannotate_base.cpp:268
 msgid "Optional prefix for solder side reference designations (e.g. B_)"
-msgstr "ハンダ面側のリファレンス指定子につけるオプションの接頭辞 (例: B_)"
+msgstr "ハンダ面側のリファレンス指定子につける任意の接頭辞 (例: B_)"
 
 #: pcbnew/dialogs/dialog_board_reannotate_base.cpp:272
 msgid "Remove front prefix"
@@ -41842,7 +41840,7 @@ msgid ""
 "Select reference rule area footprint, place corresponding\n"
 "target rule area footprint(s)."
 msgstr ""
-"オプション。正確な配置や回転配置が必要な場合に使用します。\n"
+"任意。正確な配置や回転配置が必要な場合に使用します。\n"
 "リファレンス ルール 領域のフットプリントを選択し、対応する場所に配置し\n"
 "対象 ルール 領域 にフットプリントを配置します。"
 
