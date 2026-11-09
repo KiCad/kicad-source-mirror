@@ -119,7 +119,7 @@ msgstr ""
 "Project-Id-Version: KiCad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-11-06 07:51+0000\n"
+"PO-Revision-Date: 2026-11-10 02:51+0000\n"
 "Last-Translator: Marco Ciampa <ciampix@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Italian <https://hosted.weblate.org/projects/kicad/master-"
 "source/it/>\n"
@@ -11496,19 +11496,19 @@ msgid ""
 msgstr ""
 
 #: common/git/libgit_backend.cpp:736
-#, fuzzy
 msgid ""
 "The commit was created, but the list of staged files could not be updated."
-msgstr "Alcuni file del progetto potrebbero non essere stati salvati."
+msgstr ""
+"Il commit è stato creato, ma non è stato possibile aggiornare l'elenco dei "
+"file in staging."
 
 #: common/git/libgit_backend.cpp:757
 msgid "Cannot amend: the branch has no commits yet."
 msgstr "Impossibile modificare: il ramo non ha ancora commit."
 
 #: common/git/libgit_backend.cpp:831
-#, fuzzy
 msgid "Could not amend the commit."
-msgstr "Impossibile fare il merge del commit: %s"
+msgstr "Impossibile modificare (fare l'amend) del commit."
 
 #: common/git/libgit_backend.cpp:840
 msgid ""
@@ -11523,10 +11523,11 @@ msgid ""
 msgstr ""
 
 #: common/git/libgit_backend.cpp:857
-#, fuzzy
 msgid ""
 "The commit was amended, but the list of staged files could not be updated."
-msgstr "Alcuni file del progetto potrebbero non essere stati salvati."
+msgstr ""
+"Il commit è stato modificato, ma non è stato possibile aggiornare l'elenco "
+"dei file in staging."
 
 #: common/git/libgit_backend.cpp:885
 msgid ""
@@ -11549,9 +11550,9 @@ msgid ""
 msgstr ""
 
 #: common/git/libgit_backend.cpp:1233
-#, fuzzy, c-format
+#, c-format
 msgid "Could not set up version control in %s."
-msgstr "Impossibile impostare le anteprime dei modelli 3D."
+msgstr "Impossibile configurare il controllo versionamento in %s."
 
 #: common/git/libgit_backend.cpp:1254
 msgid "No repository available to set up remote"
@@ -11562,14 +11563,14 @@ msgid "No repository available"
 msgstr "Nessun repository disponibile"
 
 #: common/git/libgit_backend.cpp:1326
-#, fuzzy, c-format
+#, c-format
 msgid "The branch '%s' no longer exists."
-msgstr "Il percorso della tabella della libreria '%s' non esiste"
+msgstr "Il branch '%s' non esiste più."
 
 #: common/git/libgit_backend.cpp:1331 common/git/libgit_backend.cpp:1355
-#, fuzzy, c-format
+#, c-format
 msgid "Could not open the branch '%s'."
-msgstr "Impossibile aprire/creare il percorso '%s'."
+msgstr "Impossibile aprire il branch '%s'."
 
 #: common/git/libgit_backend.cpp:1343
 #, c-format
@@ -11579,14 +11580,13 @@ msgid ""
 msgstr ""
 
 #: common/git/libgit_backend.cpp:1394
-#, fuzzy
 msgid "(never committed)"
-msgstr "Commit-tato"
+msgstr "(mai commit-tato)"
 
 #: common/git/libgit_backend.cpp:1400
-#, fuzzy, c-format
+#, c-format
 msgid "and %zu more\n"
-msgstr "e %d di più"
+msgstr "e %zu in più\n"
 
 #: common/git/libgit_backend.cpp:1402
 msgid ""
@@ -11609,9 +11609,9 @@ msgid ""
 msgstr ""
 
 #: common/git/libgit_backend.cpp:1413 common/git/libgit_backend.cpp:1420
-#, fuzzy, c-format
+#, c-format
 msgid "Could not switch to the branch '%s'."
-msgstr "Impossibile reimpostare alla diramazione remota: %s"
+msgstr "Impossibile passare al branch: '%s'."
 
 #: common/git/libgit_backend.cpp:1639
 #, c-format
@@ -11624,9 +11624,8 @@ msgstr ""
 #: common/git/libgit_backend.cpp:1670 common/git/libgit_backend.cpp:1679
 #: common/git/libgit_backend.cpp:1849 common/git/libgit_backend.cpp:1961
 #: common/git/libgit_backend.cpp:1971
-#, fuzzy
 msgid "Could not read the fetched commit."
-msgstr "Impossibile leggere il ramo remoto."
+msgstr "Impossibile leggere il commit fetch-ato."
 
 #: common/git/libgit_backend.cpp:1688 common/git/libgit_backend.cpp:1997
 #: common/git/libgit_backend.cpp:2176
@@ -11636,14 +11635,14 @@ msgid ""
 msgstr ""
 
 #: common/git/libgit_backend.cpp:1709
-#, fuzzy, c-format
+#, c-format
 msgid "Could not create the branch '%s'."
-msgstr "Impossibile creare la cartella '%s'."
+msgstr "Impossibile creare il branch '%s'."
 
 #: common/git/libgit_backend.cpp:1727
-#, fuzzy
 msgid "Could not check out the remote branch, so nothing was changed."
-msgstr "Impossibile reimpostare alla diramazione remota: %s"
+msgstr ""
+"Impossibile fare il check out del branch remoto, perciò non è cambiato nulla."
 
 #: common/git/libgit_backend.cpp:1728
 msgid ""
