@@ -49,7 +49,7 @@ msgstr ""
 "Project-Id-Version: KiCad_zh_CN_Master_v0.0.32\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-11-05 06:17+0000\n"
+"PO-Revision-Date: 2026-11-11 11:51+0000\n"
 "Last-Translator: CloverGit <w991593239@163.com>\n"
 "Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/"
 "projects/kicad/master-source/zh_Hans/>\n"
@@ -58,7 +58,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.11.1.dev0\n"
+"X-Generator: Weblate 2026.11.2.dev0\n"
 "X-Poedit-KeywordsList: _HKI;_\n"
 "X-Poedit-Basepath: ../../kicad-source-mirror\n"
 "X-Poedit-SourceCharset: UTF-8\n"
@@ -758,24 +758,20 @@ msgid "Show user ECO2 layer"
 msgstr "显示用户 ECO2 层"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:79
-#, fuzzy
 msgid "Show front fabrication layer"
-msgstr "制造层上的草图焊盘"
+msgstr "显示顶层制造层"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:80
-#, fuzzy
 msgid "Show back fabrication layer"
-msgstr "制造层上的草图焊盘"
+msgstr "显示底层制造层"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:81
-#, fuzzy
 msgid "Show front courtyard layer"
-msgstr "元件外框层"
+msgstr "显示顶层外框层"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:82
-#, fuzzy
 msgid "Show back courtyard layer"
-msgstr "元件外框层"
+msgstr "显示底层外框层"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:83
 msgid "Show user defined layer 1"
@@ -1094,14 +1090,12 @@ msgid "Hide All Copper Layers"
 msgstr "隐藏所有铜层"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:281
-#, fuzzy
 msgid "Show All Inner Layers"
-msgstr "仅显示内层"
+msgstr "显示所有内层"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:282
-#, fuzzy
 msgid "Hide All Inner Layers"
-msgstr "隐藏所有铜层"
+msgstr "隐藏所有内层"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:668
 msgid "Left double click or middle click to change color"
@@ -1118,9 +1112,9 @@ msgid "Show or hide %s"
 msgstr "显示或隐藏 %s"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:760
-#, fuzzy, c-format
+#, c-format
 msgid "Show %s"
-msgstr "显示页面 %s"
+msgstr "显示 %s"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:837
 #: pcbnew/widgets/appearance_controls.cpp:2758
@@ -1271,9 +1265,8 @@ msgid "Width:"
 msgstr "宽度:"
 
 #: 3d-viewer/dialogs/dialog_export_3d_image.cpp:91
-#, fuzzy
 msgid "Lock/unlock aspect ratio"
-msgstr "锁定或解锁选中项目"
+msgstr "锁定/解锁宽高比"
 
 #: 3d-viewer/dialogs/dialog_export_3d_image.cpp:97
 #: common/dialogs/panel_gal_options_base.cpp:57
@@ -1789,9 +1782,8 @@ msgid "Align"
 msgstr "对齐"
 
 #: 3d-viewer/dialogs/panel_preview_3d_model.cpp:592
-#, fuzzy
 msgid "Cancel alignment"
-msgstr "垂直对齐"
+msgstr "取消对齐"
 
 #: 3d-viewer/dialogs/panel_preview_3d_model.cpp:596
 msgid "Click the model face that sits on the board. Press Esc to cancel."
@@ -1949,9 +1941,9 @@ msgstr "操作节无效: %s"
 
 #: common/api/api_plugin_manager.cpp:102 common/api/api_plugin_manager.cpp:148
 #: pcbnew/footprint_wizard.cpp:118
-#, fuzzy, c-format
+#, c-format
 msgid "Plugin action '%s'"
-msgstr "插件操作 '%s': %s"
+msgstr "插件操作 '%s'"
 
 #: common/api/api_plugin_manager.cpp:114
 #, c-format
@@ -2465,9 +2457,9 @@ msgid "Configured design block libraries:"
 msgstr "已配置的设计图块库:"
 
 #: common/design_block_library_adapter.cpp:241
-#, fuzzy, c-format
+#, c-format
 msgid "and %d more"
-msgstr "%s, %s 和 %d 更多"
+msgstr "以及另外 %d 个"
 
 #: common/design_block_library_adapter.cpp:247
 #: common/io/easypc/easypc_document.cpp:287
@@ -3036,9 +3028,8 @@ msgid "Configure Paths"
 msgstr "配置路径"
 
 #: common/dialogs/dialog_convert_image_to_outlines.cpp:33
-#, fuzzy
 msgid "Convert to Outlines"
-msgstr "转换为填充区"
+msgstr "转换为轮廓"
 
 #: common/dialogs/dialog_convert_image_to_outlines.cpp:41
 #: common/dialogs/dialog_import_gfx_base.cpp:232
@@ -3050,9 +3041,8 @@ msgstr "黑 / 白阈值:"
 #: common/dialogs/dialog_import_gfx_base.cpp:239
 #: common/dialogs/panel_image_editor_base.cpp:51
 #: pcbnew/import_gfx/dialog_import_graphics_base.cpp:133
-#, fuzzy
 msgid "Invert Colors"
-msgstr "环境色彩"
+msgstr "反转颜色"
 
 #: common/dialogs/dialog_convert_image_to_outlines.cpp:56
 #: pcbnew/dialogs/dialog_barcode_properties_base.cpp:80
@@ -3174,9 +3164,8 @@ msgid "Design Block Properties"
 msgstr "设计图块属性"
 
 #: common/dialogs/dialog_edit_library_tables.cpp:117
-#, fuzzy
 msgid "Save changes to library tables?"
-msgstr "是否保存对嵌套库表的更改?"
+msgstr "是否保存对库表的更改?"
 
 #: common/dialogs/dialog_fields_table.cpp:127
 msgid "Revert Row"
@@ -3195,9 +3184,8 @@ msgid "Clear the cell value"
 msgstr "清除单元格值"
 
 #: common/dialogs/dialog_fields_table.cpp:196
-#, fuzzy
 msgid "Copy from Variant"
-msgstr "复制设计变体"
+msgstr "从变体复制"
 
 #: common/dialogs/dialog_fields_table.cpp:328
 #: common/dialogs/eda_list_dialog.cpp:45 common/dialogs/eda_list_dialog.cpp:71
@@ -3272,9 +3260,9 @@ msgid "The first %d fields are mandatory."
 msgstr "首字段 %d 是必填字段。"
 
 #: common/dialogs/dialog_fields_table.cpp:1126
-#, fuzzy, c-format
+#, c-format
 msgid "The '%s' field cannot be removed."
-msgstr "无法创建文件 '%s'。"
+msgstr "无法移除字段 '%s'。"
 
 #: common/dialogs/dialog_fields_table.cpp:1132
 #, c-format
@@ -3287,9 +3275,9 @@ msgid "The first %d fields are mandatory and names cannot be changed."
 msgstr "前 %d 个字段是必填项且名称不可更改。"
 
 #: common/dialogs/dialog_fields_table.cpp:1182
-#, fuzzy, c-format
+#, c-format
 msgid "The '%s' field cannot be renamed."
-msgstr "无法重命名“用户”主题"
+msgstr "无法重命名字段 '%s'。"
 
 #: common/dialogs/dialog_fields_table.cpp:1187
 msgid "Rename Field"
@@ -8197,9 +8185,8 @@ msgid "Convert to Greyscale"
 msgstr "转换为灰度"
 
 #: common/dialogs/panel_image_editor_base.cpp:54
-#, fuzzy
 msgid "Remove Background"
-msgstr "背景"
+msgstr "移除背景"
 
 #: common/dialogs/panel_maintenance.cpp:86
 msgid "File history cleared."
@@ -8420,14 +8407,12 @@ msgid "Scroll Gestures"
 msgstr "滚动手势"
 
 #: common/dialogs/panel_mouse_settings_base.cpp:193
-#, fuzzy
 msgid "Touchpad navigation:"
-msgstr "重新加载配置"
+msgstr "触控板导航:"
 
 #: common/dialogs/panel_mouse_settings_base.cpp:197
-#, fuzzy
 msgid "Native gestures (recommended)"
-msgstr "禁用自定义光圈 (宏光圈) (不推荐)"
+msgstr "原生手势 (推荐)"
 
 #: common/dialogs/panel_mouse_settings_base.cpp:197
 #, fuzzy
@@ -9127,9 +9112,8 @@ msgid "Enable anonymous data collection"
 msgstr "启用匿名数据收集"
 
 #: common/dialogs/panel_startwizard_privacy_base.cpp:49
-#, fuzzy
 msgid "API"
-msgstr "PI（π）"
+msgstr "API"
 
 #: common/dialogs/panel_startwizard_privacy_base.cpp:51
 #, fuzzy
@@ -9323,9 +9307,8 @@ msgid "Delete"
 msgstr "删除"
 
 #: common/diff_merge/auto_resolution.cpp:264
-#, fuzzy
 msgid "Keep (default)"
-msgstr "重置为默认值"
+msgstr "保留 (默认)"
 
 #: common/diff_merge/auto_resolution.cpp:268
 #, c-format
@@ -9927,9 +9910,8 @@ msgstr "网络检查"
 #: pcbnew/widgets/pcb_properties_panel.cpp:568
 #: pcbnew/widgets/pcb_properties_panel.cpp:641
 #: pcbnew/widgets/pcb_properties_panel.cpp:658
-#, fuzzy
 msgid "Custom Properties"
-msgstr "项目属性"
+msgstr "自定义属性"
 
 #: common/eda_item.cpp:578
 msgid "Screen"
@@ -9982,14 +9964,12 @@ msgstr "表格"
 
 #: common/eda_item.cpp:590 pcbnew/dialogs/dialog_board_setup.cpp:142
 #: pcbnew/pcb_drill_chart.cpp:150
-#, fuzzy
 msgid "Drill Chart"
-msgstr "钻孔标记:"
+msgstr "钻孔表"
 
 #: common/eda_item.cpp:591 pcbnew/pcb_drill_map.cpp:217
-#, fuzzy
 msgid "Drill Map"
-msgstr "钻孔 X"
+msgstr "钻孔图"
 
 #: common/eda_item.cpp:592 common/eda_item.cpp:624
 #: eeschema/sch_tablecell.cpp:406 pcbnew/pcb_tablecell.cpp:267
@@ -10057,9 +10037,8 @@ msgid "Grid"
 msgstr "栅格"
 
 #: common/eda_item.cpp:610 pcbnew/pcb_3d_body.h:110 pcbnew/pcb_3d_body.h:146
-#, fuzzy
 msgid "3D Body"
-msgstr "主体"
+msgstr "3D 实体"
 
 #: common/eda_item.cpp:613 eeschema/sch_junction.cpp:348
 #: eeschema/sch_junction.h:101
@@ -10784,9 +10763,8 @@ msgid "Deprecated version of %s."
 msgstr "%s 的弃用版本。"
 
 #: common/exceptions.cpp:82
-#, fuzzy
 msgid "Canceled by user."
-msgstr "用户取消了打开操作。"
+msgstr "已被用户取消。"
 
 #: common/exceptions.cpp:95
 #, c-format
@@ -10929,31 +10907,28 @@ msgid "Could not read file: %s"
 msgstr "无法读取文件: %s"
 
 #: common/gestfich.cpp:855
-#, fuzzy
 msgid "Cannot create temporary archive file"
-msgstr "无法删除临时输入文件"
+msgstr "无法创建临时归档文件"
 
 #: common/gestfich.cpp:893
-#, fuzzy
 msgid "Write error"
-msgstr "生成错误"
+msgstr "写入错误"
 
 #: common/gestfich.cpp:897
-#, fuzzy
 msgid "Cannot flush or close temporary file"
-msgstr "无法删除临时输入文件"
+msgstr "无法刷新或关闭临时文件"
 
 #: common/gestfich.cpp:906
-#, fuzzy
 msgid "Cannot replace archive"
-msgstr "无法读取 ZIP 文件 '%s'"
+msgstr "无法替换归档文件"
 
 #: common/gestfich.cpp:912
-#, fuzzy
 msgid ""
 "\n"
 "Cannot remove temporary archive file"
-msgstr "无法删除临时输入文件"
+msgstr ""
+"\n"
+"无法移除临时归档文件"
 
 #: common/git/kicad_git_common.cpp:2650
 #, c-format
@@ -12582,14 +12557,14 @@ msgid "Invalid output path: %s"
 msgstr "无效的输出格式: %s\n"
 
 #: common/io/idf/idf_parser.cpp:3270 common/io/idf/idf_parser.cpp:3284
-#, fuzzy, c-format
+#, c-format
 msgid "Cannot overwrite file: %s"
-msgstr "无法打开文件 '%s'"
+msgstr "无法覆盖文件: %s"
 
 #: common/io/idf/idf_parser.cpp:3299
-#, fuzzy, c-format
+#, c-format
 msgid "Error writing IDF file: %s"
-msgstr "写入文件 '%s' 时出错。"
+msgstr "写入 IDF 文件时出错: %s"
 
 #: common/io/pcad/s_expr_loader.cpp:205
 #, c-format
@@ -13824,9 +13799,8 @@ msgid "Set Up Previews"
 msgstr "打印预览"
 
 #: common/model_preview_manager.cpp:109
-#, fuzzy
 msgid "Skip This Version"
-msgstr "跳过此版本 (&S)"
+msgstr "跳过此版本"
 
 #: common/model_preview_manager.cpp:123
 #, fuzzy
@@ -13923,7 +13897,7 @@ msgid ""
 "file: '%s'\n"
 "line: %d"
 msgstr ""
-"无效的封装标识位于\n"
+"无效的封装标识, 位于\n"
 "文件: '%s'\n"
 "行: %d"
 
@@ -13953,7 +13927,7 @@ msgstr "请求中缺少回调 URL。"
 
 #: common/oauth/oauth_loopback_server.cpp:145
 msgid "Unexpected callback path."
-msgstr "未知的回调路径。"
+msgstr "意外的回调路径。"
 
 #: common/oauth/oauth_loopback_server.cpp:153
 msgid "OAuth callback state did not match."
@@ -14285,9 +14259,8 @@ msgid "The %s schema is newer than the exporter has reviewed."
 msgstr ""
 
 #: common/project/project_file_downgrade.cpp:986
-#, fuzzy
 msgid "net settings"
-msgstr "编辑设置"
+msgstr "网络设置"
 
 #: common/project/project_file_downgrade.cpp:989
 #, fuzzy
@@ -14295,19 +14268,16 @@ msgid "tuning profiles"
 msgstr "长度调整配置 '%s'"
 
 #: common/project/project_file_downgrade.cpp:992
-#, fuzzy
 msgid "component class settings"
-msgstr "元件类"
+msgstr "元件类设置"
 
 #: common/project/project_file_downgrade.cpp:995
-#, fuzzy
 msgid "ERC settings"
-msgstr "编辑设置"
+msgstr "ERC 设置"
 
 #: common/project/project_file_downgrade.cpp:998
-#, fuzzy
 msgid "board design settings"
-msgstr "转换设置："
+msgstr "电路板设计设置"
 
 #: common/project/project_file_downgrade.cpp:1018
 #, fuzzy
@@ -14634,7 +14604,7 @@ msgstr "KiCad 配置"
 msgid ""
 "Are you sure?  If you cancel KiCad setup, default settings will be chosen "
 "for you."
-msgstr "确定吗? 如果你取消 KiCad 设置, 将为你选择默认设置。"
+msgstr "确定吗? 如果你取消 KiCad 配置, 将为你选择默认设置。"
 
 #: common/startwizard/startwizard_provider_libraries.cpp:162
 msgid "Symbol library table"
@@ -15201,11 +15171,11 @@ msgstr "切换弧线编辑模式, 保持半径不变, 调整弧的端点位置"
 
 #: common/tool/actions.cpp:608
 msgid "Switch Arc Posture"
-msgstr "切换弧线模式"
+msgstr "切换弧线形态"
 
 #: common/tool/actions.cpp:609
 msgid "Switch arc posture between clockwise and counter-clockwise"
-msgstr ""
+msgstr "在顺时针与逆时针之间切换弧线形态"
 
 #: common/tool/actions.cpp:615
 #, fuzzy
@@ -16372,7 +16342,7 @@ msgstr "当前快捷键:"
 
 #: common/widgets/widget_hotkey_list.cpp:128
 msgid "Clear assigned hotkey"
-msgstr "清除分配的快捷键"
+msgstr "清除已分配的快捷键"
 
 #: common/widgets/widget_hotkey_list.cpp:151
 msgid "Set Hotkey"
@@ -16427,7 +16397,7 @@ msgstr "命令"
 
 #: common/widgets/widget_hotkey_list.cpp:541
 msgid "Command (double-click to edit)"
-msgstr "命令（双击编辑）"
+msgstr "命令 (双击编辑)"
 
 #: common/widgets/widget_hotkey_list.cpp:544
 msgid "Hotkey"
@@ -17226,28 +17196,24 @@ msgid "Unable to rebuild schematic connectivity."
 msgstr "无法加载原理图设置。"
 
 #: eeschema/api/api_handler_sch.cpp:2837 eeschema/toolbars_sch_editor.cpp:435
-#, fuzzy
 msgid "Add Variant"
-msgstr "添加变体..."
+msgstr "添加变体"
 
 #: eeschema/api/api_handler_sch.cpp:2897
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:1157
 #: eeschema/sch_edit_frame.cpp:3427
-#, fuzzy
 msgid "Delete Variant"
-msgstr "删除图形"
+msgstr "删除变体"
 
 #: eeschema/api/api_handler_sch.cpp:2980
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:1237
 #: eeschema/sch_edit_frame.cpp:3528
-#, fuzzy
 msgid "Rename Variant"
-msgstr "重命名设计变体"
+msgstr "重命名变体"
 
 #: eeschema/api/api_handler_sch.cpp:3068 eeschema/sch_edit_frame.cpp:3594
-#, fuzzy
 msgid "Copy Variant"
-msgstr "复制设计变体"
+msgstr "复制变体"
 
 #: eeschema/api/api_handler_sch.cpp:3109 eeschema/sch_edit_frame.cpp:3341
 msgid "Edit Variant Description"
@@ -18224,9 +18190,8 @@ msgid ""
 msgstr ""
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:210
-#, fuzzy
 msgid "Could not connect to the database."
-msgstr "无法连接到远程: %s"
+msgstr "无法连接到数据库。"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:227
 #: eeschema/lib_symbol.cpp:3291 eeschema/symbol_editor/symbol_editor.cpp:1859
@@ -18235,20 +18200,17 @@ msgid "Datasheet"
 msgstr "数据手册"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:227
-#, fuzzy
 msgid "data sheet"
 msgstr "数据手册"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:303
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:304
-#, fuzzy
 msgid "key"
-msgstr "键"
+msgstr "key"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:304
-#, fuzzy
 msgid "id"
-msgstr "混合"
+msgstr "id"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:306
 msgid "symbols"
@@ -18259,12 +18221,10 @@ msgid "symbol"
 msgstr "符号"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:306
-#, fuzzy
 msgid "sym"
 msgstr "符号"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:308
-#, fuzzy
 msgid "footprints"
 msgstr "封装"
 
@@ -18274,49 +18234,42 @@ msgid "footprint"
 msgstr "封装"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:308
-#, fuzzy
 msgid "fp"
-msgstr "f"
+msgstr "封装"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:309
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:310
-#, fuzzy
 msgid "pin map"
-msgstr "添加引脚映射"
+msgstr "引脚映射"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:310
-#, fuzzy
 msgid "pins"
-msgstr "没有引脚！"
+msgstr "引脚"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:312
-#, fuzzy
 msgid "description"
 msgstr "描述"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:312
 msgid "desc"
-msgstr ""
+msgstr "描述"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:314
-#, fuzzy
 msgid "keywords"
-msgstr "关键词"
+msgstr "关键字"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:314
 msgid "tags"
-msgstr ""
+msgstr "标签"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:316
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:317
-#, fuzzy
 msgid "footprint filters"
 msgstr "封装筛选器"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:317
-#, fuzzy
 msgid "fp filters"
-msgstr "Zip 文件"
+msgstr "封装筛选器"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:319
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:320
@@ -18530,17 +18483,15 @@ msgstr ""
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:1175
 msgid "Data source changed; click Test Connection to apply it."
-msgstr ""
+msgstr "数据源已更改; 请点击测试连接以应用更改。"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:1203
-#, fuzzy
 msgid "Connection attempt stopped."
-msgstr "连接名称"
+msgstr "连接尝试已停止。"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:1285
-#, fuzzy
 msgid "No data source configured."
-msgstr "未配置上游分支。"
+msgstr "未配置数据源。"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:1286
 #, fuzzy
@@ -18549,18 +18500,17 @@ msgstr "未设置数据手册链接。"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:1308
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2458
-#, fuzzy
 msgid "Connecting..."
-msgstr "连接"
+msgstr "正在连接..."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:1309
-#, fuzzy, c-format
+#, c-format
 msgid "Connecting to %s..."
-msgstr "连接 %s 的引脚 %s 到 %s。"
+msgstr "正在连接到 %s..."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:1311
 msgid "Stop"
-msgstr ""
+msgstr "停止"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:1363
 #, fuzzy, c-format
@@ -18796,12 +18746,11 @@ msgstr "插入间隔符"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:216
 msgid "${CWD}"
-msgstr ""
+msgstr "${CWD}"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:224
-#, fuzzy
 msgid "Connection timeout:"
-msgstr "连接类型:"
+msgstr "连接超时:"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:226
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:231
@@ -18821,7 +18770,7 @@ msgstr "秒"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:260
 msgid "Advanced"
-msgstr ""
+msgstr "高级"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:268
 msgid "Cache size:"
@@ -18882,14 +18831,12 @@ msgid "Remove library"
 msgstr "从表中移除库"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:387
-#, fuzzy
 msgid "Nickname:"
-msgstr "名称"
+msgstr "名称:"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:402
-#, fuzzy
 msgid "Table: *"
-msgstr "表格"
+msgstr "表: *"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:410
 msgid "Key column: *"
@@ -18968,7 +18915,6 @@ msgstr "字段"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:539
 #: pcbnew/dialogs/dialog_generated_table_properties.cpp:95
-#, fuzzy
 msgid "Column"
 msgstr "列"
 
@@ -18981,12 +18927,10 @@ msgid "In chooser"
 msgstr ""
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:543
-#, fuzzy
 msgid "Show name"
 msgstr "显示名称"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:544
-#, fuzzy
 msgid "Inherit"
 msgstr "继承"
 
@@ -19001,19 +18945,16 @@ msgid "Add field"
 msgstr "添加字段"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:580
-#, fuzzy
 msgid "Remove field"
-msgstr "删除字段…"
+msgstr "移除字段"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:587
-#, fuzzy
 msgid "Add Unmapped Columns"
-msgstr "%d 列"
+msgstr "添加未映射列"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:644
-#, fuzzy
 msgid "Data"
-msgstr "数据手册"
+msgstr "数据"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.h:156
 msgid "Database Library Settings"
@@ -20423,13 +20364,12 @@ msgid "Pin Table"
 msgstr "引脚属性表"
 
 #: eeschema/dialogs/dialog_lib_fields_table.cpp:141
-#, fuzzy
 msgid "Use Parent Value"
-msgstr "使用网络类值"
+msgstr "使用父符号的值"
 
 #: eeschema/dialogs/dialog_lib_fields_table.cpp:142
 msgid "Remove the local override and inherit the parent's value"
-msgstr ""
+msgstr "移除本地覆写并继承父符号的值"
 
 #: eeschema/dialogs/dialog_lib_fields_table.cpp:146
 msgid "Create Derived Symbol"
@@ -20522,14 +20462,12 @@ msgid "Symbol Name"
 msgstr "符号名称"
 
 #: eeschema/dialogs/dialog_lib_fields_table.cpp:650
-#, fuzzy
 msgid "Parent Symbol"
-msgstr "父符号:"
+msgstr "父符号"
 
 #: eeschema/dialogs/dialog_lib_fields_table.cpp:651
-#, fuzzy
 msgid "Root Symbol"
-msgstr "远程符号"
+msgstr "根符号"
 
 #: eeschema/dialogs/dialog_lib_fields_table.cpp:662
 #: pcbnew/dialogs/dialog_lib_footprint_fields_table.cpp:402
@@ -20761,9 +20699,9 @@ msgid "Pin '%s' in jumper pin group %d does not exist in this symbol."
 msgstr "跳线引脚组 %2$d 中的引脚 '%1$s' 在此符号中不存在。"
 
 #: eeschema/dialogs/dialog_lib_symbol_properties.cpp:893
-#, fuzzy, c-format
+#, c-format
 msgid "(Pins %s.)"
-msgstr "插件 (%d)"
+msgstr "(引脚 %s。)"
 
 #: eeschema/dialogs/dialog_lib_symbol_properties.cpp:919
 #: eeschema/dialogs/dialog_lib_symbol_properties.cpp:1356
@@ -21025,9 +20963,8 @@ msgstr "删除筛选规则"
 
 #: eeschema/dialogs/dialog_lib_symbol_properties_base.cpp:676
 #: eeschema/dialogs/panel_footprint_filters.cpp:410
-#, fuzzy
 msgid "Matching footprints:"
-msgstr ": %i 个匹配的封装"
+msgstr "匹配的封装:"
 
 #: eeschema/dialogs/dialog_lib_symbol_properties_base.cpp:678
 msgid ""
@@ -21150,14 +21087,12 @@ msgid "Alternate Pin Function Definitions"
 msgstr "引脚复用功能定义"
 
 #: eeschema/dialogs/dialog_pin_properties.cpp:199
-#, fuzzy
 msgid "Electrical Type "
-msgstr "电气类型"
+msgstr "电气类型 "
 
 #: eeschema/dialogs/dialog_pin_properties.cpp:200
-#, fuzzy
 msgid "Graphic Style "
-msgstr "图形样式"
+msgstr "图形样式 "
 
 #: eeschema/dialogs/dialog_pin_properties.cpp:383
 msgid "Exit sync pins mode"
@@ -22354,7 +22289,7 @@ msgstr "增量步长:"
 
 #: eeschema/dialogs/dialog_sim_command_base.cpp:222
 msgid "Swap sources"
-msgstr "交换源"
+msgstr "交换信号源"
 
 #: eeschema/dialogs/dialog_sim_command_base.cpp:251
 msgid "Time step:"
@@ -22926,7 +22861,7 @@ msgstr "无法重命名默认变体。"
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:1198
 #: eeschema/sch_edit_frame.cpp:3496
 msgid "Enter new variant name:"
-msgstr "输入新变体名称："
+msgstr "输入新变体名称:"
 
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:1198
 #: eeschema/sch_edit_frame.cpp:3485 eeschema/sch_edit_frame.cpp:3496
@@ -23054,9 +22989,8 @@ msgid "Show pin names"
 msgstr "显示引脚名称"
 
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:198
-#, fuzzy
 msgid "Local power"
-msgstr "局部重写"
+msgstr "局部电源"
 
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:235
 msgid ""
@@ -23773,9 +23707,8 @@ msgid "Automatically annotate symbols"
 msgstr "自动批注符号"
 
 #: eeschema/dialogs/panel_eeschema_editing_options_base.cpp:77
-#, fuzzy
 msgid "Automatically place sheet pins"
-msgstr "自动放置符号字段 (&U)"
+msgstr "自动放置图纸引脚"
 
 #: eeschema/dialogs/panel_eeschema_editing_options_base.cpp:78
 #, fuzzy
@@ -23949,24 +23882,23 @@ msgid "Never show Rescue Symbols tool"
 msgstr "不再显示符号恢复工具"
 
 #: eeschema/dialogs/panel_footprint_filters.cpp:367
-#, fuzzy
 msgid "Failed to query matching footprints."
-msgstr "高亮匹配的封装"
+msgstr "查询匹配封装失败。"
 
 #: eeschema/dialogs/panel_footprint_filters.cpp:372
-#, fuzzy, c-format
+#, c-format
 msgid "Matching footprints (%zu+):"
-msgstr "缺失的封装 %s (%s)"
+msgstr "匹配的封装 (%zu+):"
 
 #: eeschema/dialogs/panel_footprint_filters.cpp:372
-#, fuzzy, c-format
+#, c-format
 msgid "Matching footprints (%zu):"
-msgstr "缺失的封装 %s (%s)"
+msgstr "匹配的封装 (%zu):"
 
 #: eeschema/dialogs/panel_footprint_filters.cpp:413
-#, fuzzy, c-format
+#, c-format
 msgid "Loading footprint libraries (%d%%)..."
-msgstr "正在加载封装库表..."
+msgstr "正在加载封装库 (%d%%)..."
 
 #: eeschema/dialogs/panel_footprint_filters.cpp:505
 #: pcbnew/tools/pcb_actions.cpp:917
@@ -23974,14 +23906,12 @@ msgid "Open in Footprint Editor"
 msgstr "在封装编辑器中打开"
 
 #: eeschema/dialogs/panel_footprint_filters.cpp:510
-#, fuzzy
 msgid "Assign to Footprint Field"
-msgstr "分配封装"
+msgstr "分配到封装字段"
 
 #: eeschema/dialogs/panel_footprint_filters.cpp:512
-#, fuzzy
 msgid "Copy Footprint Name"
-msgstr "封装名称"
+msgstr "复制封装名称"
 
 #: eeschema/dialogs/panel_footprint_filters.cpp:554
 msgid "Add Footprint Filter"
@@ -24621,9 +24551,8 @@ msgid "folder with .kicad_sym files"
 msgstr "包含 .kicad_sym 文件的文件夹"
 
 #: eeschema/dialogs/panel_sym_lib_table.cpp:444
-#, fuzzy
 msgid "New Database Library..."
-msgstr "新建库..."
+msgstr "新建数据库库..."
 
 #: eeschema/dialogs/panel_sym_lib_table.cpp:495
 #: pcbnew/dialogs/panel_fp_lib_table.cpp:466
@@ -24827,9 +24756,8 @@ msgid ""
 msgstr ""
 
 #: eeschema/downgrade/sch_downgrade.cpp:2061
-#, fuzzy
 msgid "Custom user properties"
-msgstr "项目属性"
+msgstr "自定义用户属性"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2062
 #, fuzzy
@@ -25003,7 +24931,6 @@ msgid "Rounded rectangles are omitted instead of approximated."
 msgstr "圆角矩形有不存在的所有者索引 %d。"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2131
-#, fuzzy
 msgid "Local power symbols"
 msgstr "局部电源符号"
 
@@ -25232,7 +25159,7 @@ msgstr "无法打开目标 '%s'"
 #: eeschema/eeschema_jobs_handler.cpp:1067 pcbnew/pcbnew_jobs_handler.cpp:1060
 #, c-format
 msgid "Wrote bill of materials to '%s'."
-msgstr "写入物料清单到 '%s'。"
+msgstr "已将物料清单写入 '%s'。"
 
 #: eeschema/eeschema_jobs_handler.cpp:1123
 #, c-format
@@ -25291,7 +25218,7 @@ msgstr "无法将 ERC 报告保存到 %s\n"
 #: eeschema/eeschema_jobs_handler.cpp:1448
 #, c-format
 msgid "Saved ERC Report to %s\n"
-msgstr "已将 ERC 报告保存到文件 %s\n"
+msgstr "已将 ERC 报告保存到 %s\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:1479
 msgid "Schematic file was not updated\n"
@@ -25320,9 +25247,9 @@ msgid "Unknown target version '%s'. Valid targets: %s\n"
 msgstr "在 '%2$s' 出现未知参数 '%1$s'"
 
 #: eeschema/eeschema_jobs_handler.cpp:1611 pcbnew/pcbnew_jobs_handler.cpp:3430
-#, fuzzy, c-format
+#, c-format
 msgid "The library folder '%s' does not exist.\n"
-msgstr "库路径 '%s' 不存在"
+msgstr "库文件夹 '%s' 不存在。\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:1629
 msgid "An output folder is required. Use --output."
@@ -25339,14 +25266,13 @@ msgid "Cannot export: symbol library '%s' uses a feature %s cannot open.\n"
 msgstr ""
 
 #: eeschema/eeschema_jobs_handler.cpp:1710
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "Error downgrading symbol libraries.\n"
 "%s"
 msgstr ""
-"加载符号库 %s 时出现错误。\n"
-"\n"
-"%s\n"
+"降级符号库时出错。\n"
+"%s"
 
 #: eeschema/eeschema_jobs_handler.cpp:1723 pcbnew/pcbnew_jobs_handler.cpp:3632
 msgid "Variants do not apply to a library downgrade.\n"
@@ -25362,17 +25288,16 @@ msgstr ""
 #: kicad/cli/command_project_downgrade.cpp:205
 #: pcbnew/pcbnew_jobs_handler.cpp:3535 pcbnew/pcbnew_jobs_handler.cpp:3653
 msgid "Export would lose data. Re-run with --force to export anyway.\n"
-msgstr ""
+msgstr "导出将丢失数据。如仍要导出, 请使用 --force 重新运行。\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:1787
-#, fuzzy
 msgid "Could not establish a project for the schematic\n"
-msgstr "无法为导入建立工程\n"
+msgstr "无法为原理图建立工程\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:1816
-#, fuzzy, c-format
+#, c-format
 msgid "Cannot export: top-level schematic '%s' is missing.\n"
-msgstr "无法创建原理图图像"
+msgstr "无法导出: 顶层原理图 '%s' 缺失。\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:1872
 #: eeschema/eeschema_jobs_handler.cpp:1908
@@ -25383,28 +25308,27 @@ msgid ""
 msgstr "无法创建原理图图像"
 
 #: eeschema/eeschema_jobs_handler.cpp:1931
-#, fuzzy, c-format
+#, c-format
 msgid "Error loading schematic: %s\n"
-msgstr "加载原理图时出错: %s"
+msgstr "加载原理图时出错: %s\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:1962 pcbnew/pcbnew_jobs_handler.cpp:3437
 msgid "The target supports variants, so there is nothing to flatten.\n"
 msgstr ""
 
 #: eeschema/eeschema_jobs_handler.cpp:1969
-#, fuzzy, c-format
+#, c-format
 msgid "The schematic has no variant named '%s'.\n"
-msgstr "找不到该电路板的原理图。"
+msgstr "原理图中没有名为 '%s' 的变体。\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:1979
-#, fuzzy, c-format
+#, c-format
 msgid "Cannot export selected variant '%s': %s"
-msgstr "无法解析 JSON 文件 '%2$s' 中的第 %1$d 行: %3$s"
+msgstr "无法导出所选变体 '%s': %s"
 
 #: eeschema/eeschema_jobs_handler.cpp:1993
-#, fuzzy
 msgid "Schematic variants"
-msgstr "原理图变体:"
+msgstr "原理图变体"
 
 #: eeschema/eeschema_jobs_handler.cpp:1993
 #, fuzzy
@@ -25424,23 +25348,21 @@ msgstr ""
 #: eeschema/eeschema_jobs_handler.cpp:2026
 msgid ""
 "Cannot export: the schematic uses features the target cannot represent.\n"
-msgstr ""
+msgstr "无法导出: 原理图使用了目标版本无法表示的特性。\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:2060
 #: eeschema/eeschema_jobs_handler.cpp:2160
 #, c-format
 msgid "Cannot export: sheet '%s' lies outside the project folder.\n"
-msgstr ""
+msgstr "无法导出: 图纸 '%s' 位于工程文件夹之外。\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:2079
-#, fuzzy
 msgid "The library output path is not accessible.\n"
-msgstr "符号库不存在或无法访问\n"
+msgstr "库输出路径不可访问。\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:2090
-#, fuzzy
 msgid "The schematic output path is not accessible.\n"
-msgstr "原理图文件不存在或无法访问\n"
+msgstr "原理图输出路径不可访问。\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:2107
 msgid ""
@@ -25449,14 +25371,13 @@ msgid ""
 msgstr ""
 
 #: eeschema/eeschema_jobs_handler.cpp:2180
-#, fuzzy, c-format
+#, c-format
 msgid "Could not create the output folder '%s'.\n"
-msgstr "无法创建 BOM 输出 '%s'。"
+msgstr "无法创建输出文件夹 '%s'。\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:2194
-#, fuzzy
 msgid "Could not stage the schematic export."
-msgstr "无法创建原理图图像"
+msgstr "无法暂存原理图导出。"
 
 #: eeschema/eeschema_jobs_handler.cpp:2211 pcbnew/pcbnew_jobs_handler.cpp:3582
 #, c-format
@@ -25466,40 +25387,35 @@ msgid ""
 msgstr ""
 
 #: eeschema/eeschema_jobs_handler.cpp:2218
-#, fuzzy, c-format
+#, c-format
 msgid "Cannot export: could not verify '%s'.\n"
-msgstr "无法创建文件夹 '%s'。"
+msgstr "无法导出: 无法验证 '%s'。\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:2237
 #: eeschema/eeschema_jobs_handler.cpp:2245
-#, fuzzy
 msgid "Could not read the schematic project settings."
-msgstr "无法创建工程: %s\n"
+msgstr "无法读取原理图工程设置。"
 
 #: eeschema/eeschema_jobs_handler.cpp:2250
-#, fuzzy
 msgid "The schematic project settings are invalid."
-msgstr "找不到该电路板的原理图。"
+msgstr "原理图工程设置无效。"
 
 #: eeschema/eeschema_jobs_handler.cpp:2303
-#, fuzzy
 msgid "Could not stage the schematic project settings."
-msgstr "无法创建工程: %s\n"
+msgstr "无法暂存原理图工程设置。"
 
 #: eeschema/eeschema_jobs_handler.cpp:2311
-#, fuzzy
 msgid "Could not save the schematic project settings."
-msgstr "无法创建工程: %s\n"
+msgstr "无法保存原理图工程设置。"
 
 #: eeschema/eeschema_jobs_handler.cpp:2333 pcbnew/pcbnew_jobs_handler.cpp:3608
-#, fuzzy, c-format
+#, c-format
 msgid "Could not replace '%s'.\n"
-msgstr "无法读取文件 '%s'。"
+msgstr "无法替换 '%s'。\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:2343
-#, fuzzy
 msgid "Saved downgraded schematic\n"
-msgstr "加载原理图失败\n"
+msgstr "已保存降级后的原理图\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:2360 pcbnew/pcbnew_jobs_handler.cpp:3788
 #, c-format
@@ -25622,9 +25538,8 @@ msgstr ""
 
 #: eeschema/eeschema_jobs_handler.cpp:3564 kicad/cli/command_mergetool.cpp:118
 #: pcbnew/pcbnew_jobs_handler.cpp:5036
-#, fuzzy
 msgid "--output is required\n"
-msgstr "最小过孔尺寸："
+msgstr "需要指定 --output 参数\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:3651
 #, fuzzy, c-format
@@ -25874,9 +25789,9 @@ msgid "Assigned footprint (%s) doesn't match footprint filters (%s)"
 msgstr "已分配封装 (%s) 与封装筛选规则 (%s) 不匹配"
 
 #: eeschema/erc/erc.cpp:3362
-#, fuzzy, c-format
+#, c-format
 msgid "Variant '%s': symbol '%s' not found in libraries"
-msgstr "在 gEDA 库中找不到符号 '%s'。"
+msgstr "变体 '%s': 在库中找不到符号 '%s'"
 
 #: eeschema/erc/erc.cpp:3381
 #, fuzzy, c-format
@@ -26040,16 +25955,15 @@ msgstr "标签仅连接到一个引脚"
 
 #: eeschema/erc/erc_item.cpp:115
 msgid "Labels are similar"
-msgstr ""
+msgstr "标签名称相似"
 
 #: eeschema/erc/erc_item.cpp:119
 msgid "Power pins are similar"
-msgstr ""
+msgstr "电源引脚名称相似"
 
 #: eeschema/erc/erc_item.cpp:123
-#, fuzzy
 msgid "Power pin and label are similar"
-msgstr "电源引脚名与标签名相似 (仅大小写区别)"
+msgstr "电源引脚与标签名称相似"
 
 #: eeschema/erc/erc_item.cpp:127
 msgid "Global label only appears once in the schematic"
@@ -26108,9 +26022,8 @@ msgid "Label has an empty name"
 msgstr "标签名称为空"
 
 #: eeschema/erc/erc_item.cpp:181
-#, fuzzy
 msgid "Power symbol has an empty value"
-msgstr "标签名称为空"
+msgstr "电源符号的值为空"
 
 #: eeschema/erc/erc_item.cpp:185
 #, fuzzy
@@ -26203,9 +26116,8 @@ msgid "Variant symbol not found in libraries"
 msgstr "在库中找不到变体符号"
 
 #: eeschema/erc/erc_item.cpp:277
-#, fuzzy
 msgid "Variant symbol is not pin-compatible"
-msgstr "符号没有批注"
+msgstr "变体符号引脚不兼容"
 
 #: eeschema/erc/erc_item.cpp:415 eeschema/erc/erc_item.cpp:524
 #: eeschema/sch_sheet_path.cpp:56 include/board_item.h:629
@@ -26272,9 +26184,9 @@ msgstr ""
 "请使用 \"文件 -> 导入\" 功能导入非KiCad原理图文件。"
 
 #: eeschema/files-io.cpp:315
-#, fuzzy, c-format
+#, c-format
 msgid "'%s' is not a recognised schematic format."
-msgstr " 不是一个可识别的矩阵类型。"
+msgstr "'%s' 不是可识别的原理图格式。"
 
 #: eeschema/files-io.cpp:426
 msgid ""
@@ -26922,9 +26834,9 @@ msgid "Failed to create file '%s'.\n"
 msgstr "创建文件 '%s' 失败。\n"
 
 #: eeschema/netlist_exporters/netlist_exporter_base.cpp:71
-#, fuzzy, c-format
+#, c-format
 msgid "Failed to export schematic: %s"
-msgstr "无法保存原理图 '%s'"
+msgstr "导出原理图失败: %s"
 
 #: eeschema/netlist_exporters/netlist_exporter_base.cpp:98
 msgid "Connectivity changed while preparing the netlist."
@@ -27318,7 +27230,7 @@ msgstr "保存库表失败。"
 
 #: eeschema/remote_symbol_import_utils.cpp:225
 msgid "Unable to save the downloaded symbol."
-msgstr "无法保存下载的符号。"
+msgstr "无法保存已下载的符号。"
 
 #: eeschema/remote_symbol_import_utils.cpp:242
 msgid "No schematic editor is available for placement."
@@ -27687,7 +27599,7 @@ msgstr "将 %s 的封装分配从「%s」替换为「%s」。"
 #: eeschema/sch_group.cpp:422 pcbnew/pcb_group.cpp:495
 #, c-format
 msgid "Unnamed Group, %zu members"
-msgstr "未命名分组 %zu 成员"
+msgstr "未命名分组, %zu 个成员"
 
 #: eeschema/sch_group.cpp:424 pcbnew/pcb_group.cpp:497
 #, c-format
@@ -28128,9 +28040,9 @@ msgid "Symbol '%s' is in a database library and is not previewed."
 msgstr ""
 
 #: eeschema/sch_io/database/sch_io_database.cpp:332
-#, fuzzy, c-format
+#, c-format
 msgid "Symbol '%s' was not found."
-msgstr "找不到符号 '%s.asy'"
+msgstr "找不到符号 '%s'。"
 
 #: eeschema/sch_io/database/sch_io_database.cpp:418
 #, fuzzy, c-format
@@ -28376,14 +28288,13 @@ msgid "Could not find '%s' in the imported library."
 msgstr "在导入的库中找不到 '%s'。"
 
 #: eeschema/sch_io/eagle/sch_io_eagle.cpp:2444
-#, fuzzy, c-format
+#, c-format
 msgid "Could not reload saved symbol '%s'"
-msgstr "无法从 '%s' 加载图片。"
+msgstr "无法重新加载已保存的符号 '%s'"
 
 #: eeschema/sch_io/eagle/sch_io_eagle.h:89
-#, fuzzy
 msgid "Eagle schematic files"
-msgstr "Eagle XML 原理图文件"
+msgstr "Eagle 原理图文件"
 
 #: eeschema/sch_io/eagle/sch_io_eagle.h:94
 msgid "Eagle XML library files"
@@ -28589,9 +28500,9 @@ msgid "Easy-PC library item '%s' in '%s' is not a symbol"
 msgstr ""
 
 #: eeschema/sch_io/easypc/sch_io_easypc.cpp:305
-#, fuzzy, c-format
+#, c-format
 msgid "'%s' is not an Easy-PC symbol or component library"
-msgstr "文件 \"%s\" 不是一个有效的封装库表文件。"
+msgstr "'%s' 不是 Easy-PC 符号库或元件库"
 
 #: eeschema/sch_io/easypc/sch_io_easypc.cpp:322
 #, fuzzy, c-format
@@ -28603,14 +28514,14 @@ msgstr ""
 "请使用 \"文件 -> 导入\" 功能导入非KiCad原理图文件。"
 
 #: eeschema/sch_io/easypc/sch_io_easypc.cpp:345
-#, fuzzy, c-format
+#, c-format
 msgid "Project '%s' contains no schematics"
-msgstr "设计中没有原理图文件夹。"
+msgstr "工程 '%s' 不包含任何原理图"
 
 #: eeschema/sch_io/easypc/sch_io_easypc.cpp:362
-#, fuzzy, c-format
+#, c-format
 msgid "'%s' is not a schematic design"
-msgstr " 不是一个可识别的矩阵类型。"
+msgstr "'%s' 不是原理图设计"
 
 #: eeschema/sch_io/easypc/sch_io_easypc.cpp:373
 #, c-format
@@ -28618,13 +28529,12 @@ msgid "'%s' holds %zu schematics; only one can be appended to a sheet"
 msgstr ""
 
 #: eeschema/sch_io/easypc/sch_io_easypc.h:52
-#, fuzzy
 msgid "Easy-PC / DesignSpark schematic and project files"
-msgstr "P-CAD 原理图和库文件"
+msgstr "Easy-PC / DesignSpark 原理图和工程文件"
 
 #: eeschema/sch_io/easypc/sch_io_easypc.h:57
 msgid "Easy-PC / DesignSpark symbol and component libraries"
-msgstr ""
+msgstr "Easy-PC / DesignSpark 符号库和元件库"
 
 #: eeschema/sch_io/geda/sch_io_geda.cpp:3643
 #, c-format
@@ -28680,9 +28590,9 @@ msgid "Error retrieving data from HTTP library %s: %s"
 msgstr "从 HTTP 库 %s 获取数据时出错: %s"
 
 #: eeschema/sch_io/http_lib/sch_io_http_lib.cpp:473
-#, fuzzy, c-format
+#, c-format
 msgid "Error retrieving part %s from HTTP library: %s"
-msgstr "从 HTTP 库 %s 获取数据时出错: %s"
+msgstr "从 HTTP 库获取元件 %s 时出错: %s"
 
 #: eeschema/sch_io/http_lib/sch_io_http_lib.cpp:545
 #, c-format
@@ -29059,14 +28969,12 @@ msgid "Invalid table: no cells defined"
 msgstr "无效的表: 未定义任何单元格"
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.cpp:5983
-#, fuzzy
 msgid "Invalid table: column count must be positive"
-msgstr "无效的表: 未定义任何单元格"
+msgstr "无效的表: 列数必须为正"
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.cpp:5989
-#, fuzzy
 msgid "Invalid table: incomplete row"
-msgstr "无效的表: 未定义任何单元格"
+msgstr "无效的表: 行不完整"
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.cpp:6212
 #: pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr_parser.cpp:8366
@@ -29080,9 +28988,9 @@ msgid "Invalid library ID"
 msgstr "无效的库标识"
 
 #: eeschema/sch_io/ltspice/ltspice_schematic.cpp:132
-#, fuzzy, c-format
+#, c-format
 msgid "Missing '%s' schematic file"
-msgstr "KiCad s-expression 原理图文件"
+msgstr "缺少原理图文件 '%s'"
 
 #: eeschema/sch_io/ltspice/ltspice_schematic.cpp:372
 #, c-format
@@ -29145,9 +29053,9 @@ msgid "Missing symbol file '%s.asy', referenced from '%s' at line %d"
 msgstr "封装中缺少符号字段 '%s'"
 
 #: eeschema/sch_io/ltspice/ltspice_schematic.cpp:992
-#, fuzzy, c-format
+#, c-format
 msgid "Unable to read '%s'"
-msgstr "无法读取文件 '%s'"
+msgstr "无法读取 '%s'"
 
 #: eeschema/sch_io/ltspice/sch_io_ltspice.cpp:129
 #, c-format
@@ -29292,22 +29200,22 @@ msgstr ""
 
 #: eeschema/sch_io/orcad/sch_io_orcad.cpp:82
 msgid "OrCAD stream size exceeds the compound file"
-msgstr ""
+msgstr "OrCAD 流大小超出复合文件"
 
 #: eeschema/sch_io/orcad/sch_io_orcad.cpp:315
 #, c-format
 msgid "The OrCAD CIS variant '%s' has no definition stream."
-msgstr ""
+msgstr "OrCAD CIS 变体 '%s' 没有定义流。"
 
 #: eeschema/sch_io/orcad/sch_io_orcad.cpp:328
 #, c-format
 msgid "The OrCAD CIS variant '%s' references an unknown property group."
-msgstr ""
+msgstr "OrCAD CIS 变体 '%s' 引用了未知的属性组。"
 
 #: eeschema/sch_io/orcad/sch_io_orcad.cpp:372
-#, fuzzy, c-format
+#, c-format
 msgid "Using OrCAD CIS variant '%s'."
-msgstr "已添加变体 '%s'。"
+msgstr "正在使用 OrCAD CIS 变体 '%s'。"
 
 #: eeschema/sch_io/orcad/sch_io_orcad.cpp:451
 #, c-format
@@ -29315,33 +29223,34 @@ msgid ""
 "'%s' contains a complete OrCAD Capture design and cannot be loaded as a "
 "hierarchical sheet. Use File > Import > Non-KiCad Schematic... instead."
 msgstr ""
+"'%s' 包含完整的 OrCAD Capture 设计, 无法作为层次图纸加载。请改用「文件 > 导"
+"入 > 非 KiCad 原理图...」。"
 
 #: eeschema/sch_io/orcad/sch_io_orcad.cpp:460
-#, fuzzy
 msgid "The OrCAD file could not be read."
-msgstr "无法打开文件。"
+msgstr "无法读取 OrCAD 文件。"
 
 #: eeschema/sch_io/orcad/sch_io_orcad.cpp:518
 msgid ""
 "The file does not contain the 'Library' stream of an OrCAD Capture design."
-msgstr ""
+msgstr "该文件不包含 OrCAD Capture 设计的 'Library' stream。"
 
 #: eeschema/sch_io/orcad/sch_io_orcad.cpp:537
 msgid ""
 "The design has no 'Cache' stream; placeholder symbols will be synthesized "
 "for all parts."
-msgstr ""
+msgstr "该设计没有 'Cache' stream; 将为所有元件生成占位符符号。"
 
 #: eeschema/sch_io/orcad/sch_io_orcad.cpp:564
-#, fuzzy, c-format
+#, c-format
 msgid "Package stream '%s' could not be parsed: %s"
-msgstr "无法打开图纸 '%s'。"
+msgstr "无法解析封装流 '%s': %s"
 
 #: eeschema/sch_io/orcad/sch_io_orcad.cpp:582
 msgid ""
 "The file does not contain a 'Views' storage; it is not a supported OrCAD "
 "Capture design."
-msgstr ""
+msgstr "该文件不包含 'Views' storage, 因此不是受支持的 OrCAD Capture 设计。"
 
 #: eeschema/sch_io/orcad/sch_io_orcad.cpp:617
 #, c-format
@@ -29388,9 +29297,9 @@ msgid "The file is not an OrCAD Capture library (no 'Library' stream)."
 msgstr "该文件不是 OrCAD Capture 库 (没有 'Library' stream)。"
 
 #: eeschema/sch_io/orcad/sch_io_orcad.cpp:929
-#, fuzzy, c-format
+#, c-format
 msgid "The library stream '%s' could not be read and was skipped (%s)."
-msgstr "无法解析页面 '%s', 已跳过: %s"
+msgstr "无法读取库流 '%s', 已跳过 (%s)。"
 
 #: eeschema/sch_io/orcad/sch_io_orcad.cpp:979
 #, c-format
@@ -29414,6 +29323,8 @@ msgid ""
 "'%s' contains a complete PADS Logic schematic and cannot be loaded as a "
 "hierarchical sheet. Use File > Import > Non-KiCad Schematic... instead."
 msgstr ""
+"'%s' 包含完整的 PADS Logic 原理图, 无法作为层次图纸加载。请改用 \"文件 > 导"
+"入 > 非 KiCad 原理图...\"。"
 
 #: eeschema/sch_io/pads/sch_io_pads.cpp:426
 #, c-format
@@ -29421,14 +29332,14 @@ msgid "Failed to parse PADS file: %s"
 msgstr "解析 PADS 文件失败: %s"
 
 #: eeschema/sch_io/pads/sch_io_pads.cpp:1306
-#, fuzzy, c-format
+#, c-format
 msgid "'%s' is not a valid PADS Logic binary schematic."
-msgstr "文件 '%s' 不是有效的 gEDA 原理图。"
+msgstr "'%s' 不是有效的 PADS Logic 二进制原理图。"
 
 #: eeschema/sch_io/pads/sch_io_pads.cpp:1337
 #, c-format
 msgid " (%zu occurrences)"
-msgstr ""
+msgstr " (出现 %zu 次)"
 
 #: eeschema/sch_io/pads/sch_io_pads.cpp:1428
 #, c-format
@@ -31307,11 +31218,11 @@ msgstr "无效的 Vinl 值。"
 
 #: eeschema/sim/kibis/ibis_parser.cpp:509
 msgid "Invalid R_ref value."
-msgstr "R_ref 值无效。"
+msgstr "无效的 R_ref 值。"
 
 #: eeschema/sim/kibis/ibis_parser.cpp:518
 msgid "Invalid C_ref value."
-msgstr "C_ref 值无效。"
+msgstr "无效的 C_ref 值。"
 
 #: eeschema/sim/kibis/ibis_parser.cpp:527
 msgid "Invalid V_ref value."
@@ -31319,7 +31230,7 @@ msgstr "无效的 V_ref 值。"
 
 #: eeschema/sim/kibis/ibis_parser.cpp:536
 msgid "Invalid V_meas value."
-msgstr "V_meas 值无效。"
+msgstr "无效的 V_meas 值。"
 
 #: eeschema/sim/kibis/ibis_parser.cpp:545
 msgid "Missing or invalid C_comp value."
@@ -32230,14 +32141,12 @@ msgid "Voltage (measured)"
 msgstr "电压 (测量)"
 
 #: eeschema/sim/sim_plot_tab.cpp:2197
-#, fuzzy
 msgid "Add a new signal view"
-msgstr "添加新的字段"
+msgstr "添加新的信号视图"
 
 #: eeschema/sim/sim_plot_tab.cpp:2201
-#, fuzzy
 msgid "Remove the last signal view"
-msgstr "移除封装分配文件"
+msgstr "移除最后一个信号视图"
 
 #: eeschema/sim/sim_plot_tab.h:161 eeschema/sim/simulator_frame_ui.cpp:268
 #: eeschema/sim/simulator_frame_ui.cpp:954
@@ -32423,9 +32332,8 @@ msgstr "绘制"
 
 #: eeschema/sim/simulator_frame_ui.cpp:771
 #: eeschema/sim/simulator_frame_ui_base.cpp:114
-#, fuzzy
 msgid "Y Scale"
-msgstr "比例"
+msgstr "Y 比例"
 
 #: eeschema/sim/simulator_frame_ui.cpp:773
 #: eeschema/sim/simulator_frame_ui_base.cpp:116
@@ -32445,9 +32353,9 @@ msgstr "未找到工作簿文件 '%s'。从原理图中加载仿真设置。"
 
 #: eeschema/sim/simulator_frame_ui.cpp:1124
 #: eeschema/sim/simulator_frame_ui.cpp:1138
-#, fuzzy, c-format
+#, c-format
 msgid "View %d"
-msgstr "视图"
+msgstr "视图 %d"
 
 #: eeschema/sim/simulator_frame_ui.cpp:1652
 #: eeschema/sim/simulator_frame_ui.cpp:4096
@@ -32569,7 +32477,7 @@ msgstr "S 参数分析"
 
 #: eeschema/sim/spice_simulator.cpp:63
 msgid "Frequency Content Analysis"
-msgstr "频率内容分析"
+msgstr "频率成分分析"
 
 #: eeschema/sim/spice_value.cpp:395
 msgid "Please, fill required fields"
@@ -33405,7 +33313,7 @@ msgstr "选区模式"
 
 #: eeschema/toolbars_sch_editor.cpp:251 pcbnew/toolbars_pcb_editor.cpp:498
 msgid "Select the current variant to display and edit."
-msgstr "选中当前变体以显示并编辑。"
+msgstr "选择当前变体以显示并编辑。"
 
 #: eeschema/toolbars_sch_editor.cpp:300
 msgid "Add New Design Variant..."
@@ -33437,11 +33345,11 @@ msgstr "保持现有的封装字段可见性"
 
 #: eeschema/tools/assign_footprints.cpp:218
 msgid "Show all footprint fields"
-msgstr "显示封装所有字段"
+msgstr "显示所有封装字段"
 
 #: eeschema/tools/assign_footprints.cpp:219
 msgid "Hide all footprint fields"
-msgstr "隐藏封装所有字段"
+msgstr "隐藏所有封装字段"
 
 #: eeschema/tools/assign_footprints.cpp:221
 msgid "Select the footprint field visibility setting."
@@ -33843,7 +33751,7 @@ msgstr "在编辑器画布上显示选定的符号"
 
 #: eeschema/tools/sch_actions.cpp:244
 msgid "Duplicate Symbol"
-msgstr "创建副本"
+msgstr "创建符号副本"
 
 #: eeschema/tools/sch_actions.cpp:250
 msgid "Rename Symbol..."
@@ -34284,9 +34192,8 @@ msgid "Place Images"
 msgstr "放置图片"
 
 #: eeschema/tools/sch_actions.cpp:874 pcbnew/tools/pcb_actions.cpp:552
-#, fuzzy
 msgid "Convert to Outlines..."
-msgstr "转换为填充区"
+msgstr "转换为轮廓..."
 
 #: eeschema/tools/sch_actions.cpp:875
 msgid "Trace the image into schematic graphics"
@@ -35142,20 +35049,20 @@ msgstr "将所选项目与光标下项目的底边缘对齐"
 #: eeschema/tools/sch_actions.cpp:1812 eeschema/tools/sch_align_tool.cpp:288
 #: pcbnew/tools/align_distribute_tool.cpp:343 pcbnew/tools/pcb_actions.cpp:2765
 msgid "Align to Left"
-msgstr "向左对齐"
+msgstr "左端对齐"
 
 #: eeschema/tools/sch_actions.cpp:1813 pcbnew/tools/pcb_actions.cpp:2766
 msgid "Aligns selected items to the left edge of the item under the cursor"
-msgstr "将所选项目与光标下项目的左边缘对齐"
+msgstr "将所选项目与光标所指项目的左边缘对齐"
 
 #: eeschema/tools/sch_actions.cpp:1820 eeschema/tools/sch_align_tool.cpp:323
 #: pcbnew/tools/align_distribute_tool.cpp:393 pcbnew/tools/pcb_actions.cpp:2772
 msgid "Align to Right"
-msgstr "向右对齐"
+msgstr "右端对齐"
 
 #: eeschema/tools/sch_actions.cpp:1821 pcbnew/tools/pcb_actions.cpp:2773
 msgid "Aligns selected items to the right edge of the item under the cursor"
-msgstr "将所选项目与光标下项目的右边缘对齐"
+msgstr "将所选项目与光标所指项目的右边缘对齐"
 
 #: eeschema/tools/sch_actions.cpp:1828 pcbnew/tools/pcb_actions.cpp:2786
 msgid "Align to Horizontal Center"
@@ -35164,7 +35071,7 @@ msgstr "左右对齐"
 #: eeschema/tools/sch_actions.cpp:1829 pcbnew/tools/pcb_actions.cpp:2787
 msgid ""
 "Aligns selected items to the horizontal center of the item under the cursor"
-msgstr "将所选项目对齐到光标所指的项目的水平中心"
+msgstr "将所选项目对齐到光标所指项目的水平中心"
 
 #: eeschema/tools/sch_actions.cpp:1836 pcbnew/tools/pcb_actions.cpp:2779
 msgid "Align to Vertical Center"
@@ -35173,7 +35080,7 @@ msgstr "上下对齐"
 #: eeschema/tools/sch_actions.cpp:1837 pcbnew/tools/pcb_actions.cpp:2780
 msgid ""
 "Aligns selected items to the vertical center of the item under the cursor"
-msgstr "将所选项目对齐到光标所指的项目的垂直中心"
+msgstr "将所选项目对齐到光标所指项目的垂直中心"
 
 #: eeschema/tools/sch_actions.cpp:1845
 msgid "Save Current Sheet Copy As..."
@@ -35498,12 +35405,10 @@ msgid "Press <ESC> to cancel sheet creation."
 msgstr "按下 <ESC> 取消图纸创建。"
 
 #: eeschema/tools/sch_drawing_tools.cpp:3187
-#, fuzzy
 msgid "Modify Sheet Pin"
 msgstr "修改图纸引脚"
 
 #: eeschema/tools/sch_drawing_tools.cpp:3193
-#, fuzzy
 msgid "Modify Schematic Item"
 msgstr "修改原理图项目"
 
@@ -35653,9 +35558,9 @@ msgid ""
 msgstr ""
 
 #: eeschema/tools/sch_edit_tool.cpp:2824
-#, fuzzy, c-format
+#, c-format
 msgid "Could not load symbol '%s' from library."
-msgstr "无法从库 '%s' 加载符号 '%s'。"
+msgstr "无法从库中加载符号 '%s'。"
 
 #: eeschema/tools/sch_edit_tool.cpp:2841
 #, c-format
@@ -36404,9 +36309,8 @@ msgid "Change Page Number"
 msgstr "编辑页码"
 
 #: eeschema/widgets/hierarchy_pane.cpp:790
-#, fuzzy
 msgid "Rename Sheet"
-msgstr "重命名网络"
+msgstr "重命名图纸"
 
 #: eeschema/widgets/hierarchy_pane.cpp:868
 #, c-format
@@ -36660,9 +36564,8 @@ msgstr "保留源图纸中的位号。 否则将先清除原有位号, 然后根
 #: pcbnew/widgets/pcb_properties_panel.cpp:642
 #: pcbnew/widgets/pcb_properties_panel.cpp:661
 #: pcbnew/widgets/pcb_properties_panel.cpp:784
-#, fuzzy
 msgid "Add Custom Property"
-msgstr "添加自定义分组..."
+msgstr "添加自定义属性"
 
 #: eeschema/widgets/sch_properties_panel.cpp:82
 msgid "Edit Pin Map..."
@@ -36675,17 +36578,15 @@ msgstr "编辑属性"
 
 #: eeschema/widgets/sch_properties_panel.cpp:668
 #: pcbnew/widgets/pcb_properties_panel.cpp:629
-#, fuzzy
 msgid "Rename Property"
-msgstr "重命名网络"
+msgstr "重命名属性"
 
 #: eeschema/widgets/sch_properties_panel.cpp:693
 #: eeschema/widgets/sch_properties_panel.cpp:884
 #: pcbnew/widgets/pcb_properties_panel.cpp:654
 #: pcbnew/widgets/pcb_properties_panel.cpp:818
-#, fuzzy
 msgid "Remove Field"
-msgstr "删除字段…"
+msgstr "移除字段"
 
 #: eeschema/widgets/sch_properties_panel.cpp:699
 #: eeschema/widgets/sch_properties_panel.cpp:909
@@ -37391,9 +37292,9 @@ msgid "Zip file '%s' cannot be opened."
 msgstr "无法打开 Zip 文件 '%s'。"
 
 #: gerbview/files.cpp:506
-#, fuzzy, c-format
+#, c-format
 msgid "Unable to create a temporary file to unzip '%s'."
-msgstr "<b>无法创建临时文件 '%s'</b>"
+msgstr "无法创建临时文件以解压 '%s'。"
 
 #: gerbview/files.cpp:539
 #, c-format
@@ -37406,9 +37307,9 @@ msgid "<b>Unable to create temporary file '%s'.</b>"
 msgstr "<b>无法创建临时文件 '%s'</b>"
 
 #: gerbview/files.cpp:605
-#, fuzzy, c-format
+#, c-format
 msgid "<b>Unable to write temporary file '%s'.</b>"
-msgstr "<b>无法创建临时文件 '%s'</b>"
+msgstr "<b>无法写入临时文件 '%s'。</b>"
 
 #: gerbview/files.cpp:630
 #, c-format
@@ -37627,9 +37528,8 @@ msgid "&Units"
 msgstr "单位 (&U)"
 
 #: gerbview/menubar.cpp:200
-#, fuzzy
 msgid "&Inactive Layer View Mode"
-msgstr "非活动层视图模式"
+msgstr "非活动层视图模式 (&I)"
 
 #: gerbview/readgerb.cpp:60
 #, c-format
@@ -37904,19 +37804,16 @@ msgid "Show as mirror image"
 msgstr "显示为镜像"
 
 #: gerbview/tools/gerbview_actions.cpp:258
-#, fuzzy
 msgid "Show Inactive Layers Normally"
-msgstr "非活动层显示"
+msgstr "正常显示非活动层"
 
 #: gerbview/tools/gerbview_actions.cpp:264
-#, fuzzy
 msgid "Dim Inactive Layers"
-msgstr "非活动层:"
+msgstr "暗显非活动层"
 
 #: gerbview/tools/gerbview_actions.cpp:270
-#, fuzzy
 msgid "Hide Inactive Layers"
-msgstr "非活动层:"
+msgstr "隐藏非活动层"
 
 #: gerbview/tools/gerbview_control.cpp:121
 msgid "None of the Gerber layers contain any data"
@@ -38074,9 +37971,8 @@ msgid "Left double click or middle click for color change"
 msgstr "双击鼠标左键或单击中键修改颜色"
 
 #: include/compatibility_report.h:105
-#, fuzzy
 msgid "KiCad Compatibility Report"
-msgstr "兼容模式:"
+msgstr "KiCad 兼容性报告"
 
 #: include/compatibility_report.h:106
 #, fuzzy, c-format
@@ -38085,24 +37981,23 @@ msgstr "目标"
 
 #: include/compatibility_report.h:107
 msgid "Compatibility preview. This report describes planned changes."
-msgstr ""
+msgstr "兼容性预览。本报告描述计划进行的更改。"
 
 #: include/compatibility_report.h:110
 msgid "Export is blocked by unsupported features."
-msgstr ""
+msgstr "导出因存在不支持的特性而被阻止。"
 
 #: include/compatibility_report.h:112
 msgid "Export requires approval for the changes below."
-msgstr ""
+msgstr "导出前需要批准以下更改。"
 
 #: include/compatibility_report.h:114
 msgid "No compatibility changes were reported."
-msgstr ""
+msgstr "未报告任何兼容性更改。"
 
 #: include/compatibility_report.h:116
-#, fuzzy
 msgid "Counts cover reported items only."
-msgstr "仅选中项目"
+msgstr "计数仅涵盖已报告的项目。"
 
 #: include/compatibility_report.h:136
 #: kicad/dialogs/dialog_downgrade_report.cpp:62
@@ -38117,9 +38012,8 @@ msgstr ""
 
 #: include/compatibility_report.h:138
 #: kicad/dialogs/dialog_downgrade_report.cpp:64
-#, fuzzy
 msgid "Cannot export"
-msgstr "不导出"
+msgstr "无法导出"
 
 #: include/compatibility_report.h:151
 msgid "keep"
@@ -38146,22 +38040,20 @@ msgstr "将此主题中的所有配色重置为 KiCad 默认值"
 
 #: include/downgrade_copy.h:38
 msgid "An output path is required. Use --output."
-msgstr ""
+msgstr "需要指定输出路径。请使用 --output。"
 
 #: include/downgrade_copy.h:47 include/downgrade_copy.h:132
-#, fuzzy
 msgid "The output path is not accessible."
-msgstr "输出文件或目录"
+msgstr "输出路径不可访问。"
 
 #: include/downgrade_copy.h:57
 msgid ""
 "The output path already exists or is inaccessible. Choose a new destination."
-msgstr ""
+msgstr "输出路径已存在或无法访问。请选择新的目标位置。"
 
 #: include/downgrade_copy.h:79
-#, fuzzy
 msgid "The library folder is not accessible."
-msgstr "符号库不存在或无法访问\n"
+msgstr "库文件夹不可访问。"
 
 #: include/downgrade_copy.h:97
 msgid "Library folders containing directory links cannot be copied safely."
@@ -38395,7 +38287,7 @@ msgstr "仅设置退出代码 (0=相同, 1=不同), 不输出内容"
 
 #: kicad/cli/command_diff_base.h:108
 msgid "--output is required for png/svg formats\n"
-msgstr ""
+msgstr "png/svg 格式必须指定 --output 参数\n"
 
 #: kicad/cli/command_export_bom.cpp:38
 msgid "Generate a Bill of Materials (BOM)"
@@ -38768,7 +38660,7 @@ msgstr "Fabmaster PCB 文件"
 
 #: kicad/cli/command_pcb_downgrade.cpp:39
 msgid "Export a copy of the board readable by an older KiCad version"
-msgstr ""
+msgstr "导出一份可供旧版本 KiCad 读取的电路板副本"
 
 #: kicad/cli/command_pcb_downgrade.cpp:44
 #: kicad/cli/command_project_downgrade.cpp:53
@@ -38788,7 +38680,7 @@ msgstr ""
 #: kicad/cli/command_project_downgrade.cpp:60
 #: kicad/cli/command_sch_downgrade.cpp:51
 msgid "Print the compatibility report without writing anything"
-msgstr ""
+msgstr "仅打印兼容性报告, 不写入任何内容"
 
 #: kicad/cli/command_pcb_downgrade.cpp:56
 #: kicad/cli/command_project_downgrade.cpp:65
@@ -38830,9 +38722,8 @@ msgid "Board file does not exist or is not accessible\n"
 msgstr "电路板文件不存在或无法访问\n"
 
 #: kicad/cli/command_pcb_downgrade.cpp:92
-#, fuzzy
 msgid "An output file is required. Use --output.\n"
-msgstr "至少需要一个输入文件\n"
+msgstr "需要指定输出文件。请使用 --output。\n"
 
 #: kicad/cli/command_pcb_drc.cpp:49
 msgid "Runs the Design Rules Check (DRC) on the PCB and creates a report"
@@ -39303,14 +39194,12 @@ msgid "No longer supported as of KiCad 10.0."
 msgstr "自 KiCad 10.0 起不再支持。"
 
 #: kicad/cli/command_pcb_export_idf.cpp:45
-#, fuzzy
 msgid "Export the PCB in IDFv3 format"
-msgstr "将 PCB 导出为 Gencad 格式"
+msgstr "以 IDFv3 格式导出 PCB"
 
 #: kicad/cli/command_pcb_export_idf.cpp:49
-#, fuzzy
 msgid "Output units"
-msgstr "输出单位:"
+msgstr "输出单位"
 
 #: kicad/cli/command_pcb_export_idf.cpp:54
 #, fuzzy
@@ -39396,7 +39285,7 @@ msgstr "分辨率, 单位 DPI (默认 %d)"
 #: kicad/cli/command_pcb_export_png.cpp:109
 msgid ""
 "Use the color theme background color instead of a transparent background"
-msgstr ""
+msgstr "使用配色主题的背景色, 而非透明背景"
 
 #: kicad/cli/command_pcb_export_png.cpp:147
 #: kicad/cli/command_sch_export_plot.cpp:222
@@ -39487,9 +39376,8 @@ msgid "Force A4 paper size."
 msgstr "强制使用 A4 纸尺寸。"
 
 #: kicad/cli/command_pcb_export_specctra.cpp:31
-#, fuzzy
 msgid "Export the PCB as a Specctra DSN file (.dsn)"
-msgstr "将当前电路板导出为 \"Specctra DSN\" 文件"
+msgstr "将 PCB 导出为 Specctra DSN 文件 (.dsn)"
 
 #: kicad/cli/command_pcb_export_stackup.cpp:41
 msgid "Export a board stackup report"
@@ -39599,7 +39487,7 @@ msgstr "导入报告的文件路径 (默认: stdout)"
 msgid ""
 "JSON file mapping source layer names to KiCad layer names; unmapped layers "
 "use the automatic best-guess"
-msgstr ""
+msgstr "JSON 文件, 用于将源层名映射到 KiCad 层名; 未映射的层将使用自动推测的结果"
 
 #: kicad/cli/command_pcb_import.cpp:119 kicad/cli/command_sch_import.cpp:98
 #, c-format
@@ -39748,40 +39636,38 @@ msgstr "强制重新保存电路板文件, 忽略版本控制"
 
 #: kicad/cli/command_project_downgrade.cpp:47
 msgid "Export a copy of the whole project readable by an older KiCad version"
-msgstr ""
+msgstr "导出整个工程的副本, 供较旧版本的 KiCad 读取"
 
 #: kicad/cli/command_project_downgrade.cpp:70
-#, fuzzy
 msgid "Also write the compatibility report as JSON to this file"
-msgstr "将报告写入该文件"
+msgstr "同时将兼容性报告以 JSON 格式写入此文件"
 
 #: kicad/cli/command_project_downgrade.cpp:96
-#, fuzzy
 msgid "Project file does not exist or is not accessible\n"
-msgstr "输入文件不存在或无法访问\n"
+msgstr "工程文件不存在或无法访问\n"
 
 #: kicad/cli/command_project_downgrade.cpp:123
 #: kicad/cli/command_sch_downgrade.cpp:90
 msgid "An output folder is required. Use --output.\n"
-msgstr ""
+msgstr "需要指定输出文件夹。请使用 --output。\n"
 
 #: kicad/cli/command_project_downgrade.cpp:147
 msgid "The report file must differ from the source project files.\n"
-msgstr ""
+msgstr "报告文件不能与源工程文件相同。\n"
 
 #: kicad/cli/command_project_downgrade.cpp:189
-#, fuzzy, c-format
+#, c-format
 msgid "Could not write the JSON report to '%s'\n"
-msgstr "无法将设计规则写入 '%s'。"
+msgstr "无法将 JSON 报告写入 '%s'\n"
 
 #: kicad/cli/command_project_downgrade.cpp:199
 msgid "Cannot export: the project uses features the target cannot represent.\n"
-msgstr ""
+msgstr "无法导出: 工程使用了目标版本无法表示的特性。\n"
 
 #: kicad/cli/command_project_downgrade.cpp:219
-#, fuzzy, c-format
+#, c-format
 msgid "Exported to '%s'\n"
-msgstr "已导出 '%s'。"
+msgstr "已导出 '%s'。\n"
 
 #: kicad/cli/command_sch.h:31
 msgid "Schematics"
@@ -39806,6 +39692,8 @@ msgid ""
 "Export a copy of the schematic readable by an older KiCad version. A new --"
 "output folder is required except for --dry-run."
 msgstr ""
+"导出可由旧版 KiCad 读取的原理图副本。除 --dry-run 外, 都指定一个新的 --"
+"output 文件夹。"
 
 #: kicad/cli/command_sch_downgrade.cpp:62
 msgid ""
@@ -39984,7 +39872,7 @@ msgstr "符号文件不存在或无法访问\n"
 
 #: kicad/cli/command_sym_upgrade.cpp:39
 msgid "Upgrades the symbol library to the current kicad version format"
-msgstr "将符号库升级为当前版本的 KiCad 符号库格式"
+msgstr "将符号库升级为当前的 KiCad 版本格式"
 
 #: kicad/cli/command_sym_upgrade.cpp:44
 msgid "Forces the symbol library to be resaved regardless of versioning"
@@ -40078,59 +39966,52 @@ msgid "Deselect All"
 msgstr "取消所有"
 
 #: kicad/dialogs/dialog_downgrade_report.cpp:39
-#, fuzzy
 msgid "Feature"
-msgstr "快捷操作"
+msgstr "特性"
 
 #: kicad/dialogs/dialog_downgrade_report.cpp:40
-#, fuzzy
 msgid "Detail"
 msgstr "详情"
 
 #: kicad/dialogs/dialog_downgrade_report.cpp:68
-#, fuzzy, c-format
+#, c-format
 msgid "This project uses features %s cannot represent."
-msgstr "此工程无需恢复。"
+msgstr "此工程使用了 %s 无法表示的特性。"
 
 #: kicad/dialogs/dialog_downgrade_report.cpp:75
 #, c-format
 msgid "Exporting to %s will change some features:"
-msgstr ""
+msgstr "导出到 %s 将更改部分功能:"
 
 #: kicad/dialogs/dialog_downgrade_report.cpp:86
 #: kicad/dialogs/dialog_downgrade_report.cpp:103
-#, fuzzy
 msgid "Save Compatibility Report"
-msgstr "兼容模式:"
+msgstr "保存兼容性报告"
 
 #: kicad/dialogs/dialog_downgrade_report.cpp:102
-#, fuzzy, c-format
+#, c-format
 msgid "The file '%s' already exists. Overwrite it?"
-msgstr "输出文件 '%s' 已存在, 是否覆盖?"
+msgstr "文件 '%s' 已存在, 是否覆盖?"
 
 #: kicad/dialogs/dialog_downgrade_report_base.cpp:19
-#, fuzzy
 msgid "Exporting will change some features:"
-msgstr "导出层 %s, 网络 %s"
+msgstr "导出将改变部分特性:"
 
 #: kicad/dialogs/dialog_downgrade_report_base.cpp:28
 msgid "Your current project is not modified."
-msgstr ""
+msgstr "当前工程不会被修改。"
 
 #: kicad/dialogs/dialog_downgrade_report_base.cpp:35
-#, fuzzy
 msgid "Save Report..."
-msgstr "保存视角..."
+msgstr "保存报告..."
 
 #: kicad/dialogs/dialog_downgrade_report_base.cpp:36
-#, fuzzy
 msgid "Save the compatibility report as a text file."
-msgstr "在文件中保存原点坐标"
+msgstr "将兼容性报告保存为文本文件。"
 
 #: kicad/dialogs/dialog_downgrade_report_base.h:52
-#, fuzzy
 msgid "Compatibility Report"
-msgstr "兼容模式:"
+msgstr "兼容性报告"
 
 #: kicad/dialogs/dialog_edit_cfg.cpp:160
 msgid "Edit Advanced Configuration"
@@ -40208,14 +40089,12 @@ msgid "Variant:"
 msgstr "变体:"
 
 #: kicad/dialogs/dialog_export_older_version_base.cpp:43
-#, fuzzy
 msgid "Destination folder:"
-msgstr "目标目录:"
+msgstr "目标文件夹:"
 
 #: kicad/dialogs/dialog_export_older_version_base.cpp:47
-#, fuzzy
 msgid "Select a folder"
-msgstr "选择一个文件"
+msgstr "选择文件夹"
 
 #: kicad/dialogs/dialog_export_older_version_base.cpp:55
 msgid "Drop features instead of approximating them"
@@ -40237,9 +40116,8 @@ msgstr ""
 #: kicad/tools/kicad_manager_control.cpp:832
 #: kicad/tools/kicad_manager_control.cpp:847
 #: kicad/tools/kicad_manager_control.cpp:851
-#, fuzzy
 msgid "Export for Older KiCad Version"
-msgstr "导出阻焊"
+msgstr "导出为较旧的 KiCad 版本"
 
 #: kicad/dialogs/dialog_template_selector.cpp:317
 msgid "Edit Template"
@@ -40287,7 +40165,7 @@ msgstr "模板名称不能为空。"
 
 #: kicad/dialogs/dialog_template_selector.cpp:411
 msgid "Could not find user templates directory."
-msgstr "无法找到用户模板目录。"
+msgstr "无法找到自定义模板目录。"
 
 #: kicad/dialogs/dialog_template_selector.cpp:421
 #, c-format
@@ -40733,14 +40611,13 @@ msgid "Locate Allegro Board"
 msgstr "定位 Allegro 电路板"
 
 #: kicad/import_proj.cpp:804
-#, fuzzy
 msgid "Cannot read the Easy-PC project."
-msgstr "创建工程"
+msgstr "无法读取 Easy-PC 工程。"
 
 #: kicad/import_proj.cpp:829
 #, c-format
 msgid "The board '%s' named by the Easy-PC project was not found."
-msgstr ""
+msgstr "未找到 Easy-PC 工程所指定的电路板 '%s'。"
 
 #: kicad/import_project.cpp:69
 msgid "The selected file does not appear to be a PADS ASCII schematic or PCB."
@@ -40804,9 +40681,8 @@ msgid "Import DipTrace Project Files"
 msgstr "导入 DipTrace 工程文件"
 
 #: kicad/import_project.cpp:248
-#, fuzzy
 msgid "Import Easy-PC / DesignSpark PCB Project Files"
-msgstr "导入 PADS 工程文件"
+msgstr "导入 Easy-PC / DesignSpark PCB 工程文件"
 
 #: kicad/import_project.cpp:257
 #, fuzzy
@@ -40968,7 +40844,7 @@ msgstr "正在恢复会话"
 #: kicad/kicad_manager_frame.cpp:1456
 #, c-format
 msgid "Restoring '%s'"
-msgstr "正在恢复 \"%s\""
+msgstr "正在恢复 '%s'"
 
 #: kicad/local_history_pane.cpp:110
 msgid "Moments ago"
@@ -41060,7 +40936,7 @@ msgstr "导入 DipTrace 原理图和 PCB (*.dch, *.dip)"
 
 #: kicad/menubar.cpp:164
 msgid "Easy-PC / DesignSpark PCB Project..."
-msgstr ""
+msgstr "Easy-PC / DesignSpark PCB 工程..."
 
 #: kicad/menubar.cpp:165
 #, fuzzy
@@ -41621,19 +41497,19 @@ msgid "%d out of %d operations were initialized but not successful."
 msgstr "已初始化 %d 个操作中的 %d 个, 但未成功。"
 
 #: kicad/project_downgrade.cpp:142
-#, fuzzy, c-format
+#, c-format
 msgid "Could not read library table '%s'."
-msgstr "无法添加库 '%s'。"
+msgstr "无法读取库表 '%s'。"
 
 #: kicad/project_downgrade.cpp:154
-#, fuzzy, c-format
+#, c-format
 msgid "Library table '%s' is invalid: %s"
-msgstr "库表 '%s' 为只读"
+msgstr "库表 '%s' 无效: %s"
 
 #: kicad/project_downgrade.cpp:165
 #, c-format
 msgid "Library table '%s' uses a nested table that %s cannot open."
-msgstr ""
+msgstr "库表 '%s' 使用了 %s 无法打开的嵌套库表。"
 
 #: kicad/project_downgrade.cpp:187
 #, c-format
@@ -41647,34 +41523,29 @@ msgid "This project has no board or schematic to export."
 msgstr "此工程无需恢复。"
 
 #: kicad/project_downgrade.cpp:359
-#, fuzzy
 msgid "Could not read the board to check compatibility."
-msgstr "无法创建临时目录。"
+msgstr "无法读取电路板以检查兼容性。"
 
 #: kicad/project_downgrade.cpp:378
-#, fuzzy
 msgid "Could not read the schematic to check compatibility."
-msgstr "无法打开库文件。"
+msgstr "无法读取原理图以检查兼容性。"
 
 #: kicad/project_downgrade.cpp:396
-#, fuzzy
 msgid "Project library tables"
 msgstr "工程库表"
 
 #: kicad/project_downgrade.cpp:409
-#, fuzzy
 msgid "Invalid custom DRC rules"
-msgstr "自定义 DRC 规则"
+msgstr "无效的自定义 DRC 规则"
 
 #: kicad/project_downgrade.cpp:413
-#, fuzzy
 msgid "unnamed"
-msgstr "<未命名的>"
+msgstr "未命名"
 
 #: kicad/project_downgrade.cpp:415
-#, fuzzy, c-format
+#, c-format
 msgid "Custom DRC rule '%s'"
-msgstr "自定义 DRC 规则"
+msgstr "自定义 DRC 规则 '%s'"
 
 #: kicad/project_downgrade.cpp:416
 msgid ""
@@ -41688,63 +41559,57 @@ msgid "Unknown target version '%s'. Valid targets: %s"
 msgstr "在 '%2$s' 出现未知参数 '%1$s'"
 
 #: kicad/project_downgrade.cpp:458
-#, fuzzy
 msgid "Choose a destination outside the current project."
-msgstr "在当前工程中找不到子原理图"
+msgstr "请选择当前工程以外的目标目录。"
 
 #: kicad/project_downgrade.cpp:467
-#, fuzzy, c-format
+#, c-format
 msgid "Could not create the folder '%s'."
 msgstr "无法创建文件夹 '%s'。"
 
 #: kicad/project_downgrade.cpp:473
 #, c-format
 msgid "The folder '%s' is not empty. Choose a new or empty folder."
-msgstr ""
+msgstr "文件夹 '%s' 非空。请选择一个或创建一个空的文件夹。"
 
 #: kicad/project_downgrade.cpp:504
-#, fuzzy, c-format
+#, c-format
 msgid "Some files could not be removed from '%s'."
-msgstr "部分线段无法延长使其相交。"
+msgstr "无法从 '%s' 中删除部分文件。"
 
 #: kicad/project_downgrade.cpp:526 kicad/project_downgrade.cpp:529
-#, fuzzy
 msgid "Could not copy the project."
-msgstr "无法创建工程: %s\n"
+msgstr "无法复制工程。"
 
 #: kicad/project_downgrade.cpp:553
 msgid "Export failed: the board could not be converted. Nothing was written."
-msgstr ""
+msgstr "导出失败: 电路板无法转换。未写入任何内容。"
 
 #: kicad/project_downgrade.cpp:573
 msgid ""
 "Export failed: the schematic could not be converted. Nothing was written."
-msgstr ""
+msgstr "导出失败: 原理图无法转换。未写入任何内容。"
 
 #: kicad/project_downgrade.cpp:585
-#, fuzzy
 msgid "Export failed: could not migrate the project file."
-msgstr "VRML 导出失败: 轮廓上不能添加孔。"
+msgstr "导出失败: 无法迁移工程文件。"
 
 #: kicad/project_downgrade.cpp:599
-#, fuzzy
 msgid "Export failed: could not read the design rules file."
-msgstr "报告不完整: 无法编译自定义设计规则。"
+msgstr "导出失败: 无法读取设计规则文件。"
 
 #: kicad/project_downgrade.cpp:605
-#, fuzzy, c-format
+#, c-format
 msgid "Export failed: %s"
-msgstr "合并失败: %s"
+msgstr "导出失败: %s"
 
 #: kicad/project_downgrade.cpp:610
-#, fuzzy
 msgid "Export failed: could not write the design rules file."
-msgstr "报告不完整: 无法编译自定义设计规则。"
+msgstr "导出失败: 无法写入设计规则文件。"
 
 #: kicad/project_downgrade.cpp:622
-#, fuzzy
 msgid "Export failed: could not write the library table."
-msgstr "更新库表失败。"
+msgstr "导出失败: 无法写入库表。"
 
 #: kicad/project_downgrade.cpp:635
 #, c-format
@@ -41942,7 +41807,7 @@ msgstr "为此工程禁用 Git 集成"
 #: kicad/project_tree_pane.cpp:1114
 #, c-format
 msgid "Change filename: '%s'"
-msgstr "修改文件名称: \"%s\""
+msgstr "修改文件名称: '%s'"
 
 #: kicad/project_tree_pane.cpp:1116
 msgid "Change filename"
@@ -42068,11 +41933,11 @@ msgstr "启动首选文本编辑器"
 
 #: kicad/tools/kicad_manager_actions.cpp:199
 msgid "Export for Older KiCad Version..."
-msgstr ""
+msgstr "导出为旧版 KiCad 格式..."
 
 #: kicad/tools/kicad_manager_actions.cpp:200
 msgid "Export a copy of the project that an older KiCad can open"
-msgstr ""
+msgstr "导出一份旧版 KiCad 可打开的工程副本"
 
 #: kicad/tools/kicad_manager_actions.cpp:205
 msgid "Archive Project..."
@@ -42187,23 +42052,16 @@ msgid "Archive Project Files"
 msgstr "打包工程文件"
 
 #: kicad/tools/kicad_manager_control.cpp:716
-#, fuzzy
 msgid "You have unsaved changes. Save them before exporting?"
-msgstr ""
-"以下编辑器中有未保存的更改: %s\n"
-"\n"
-"是否在提交前保存?"
+msgstr "有未保存的更改。是否在导出前保存?"
 
 #: kicad/tools/kicad_manager_control.cpp:733
-#, fuzzy
 msgid "The schematic was not saved. Nothing was exported."
-msgstr ""
-"\n"
-"原理图将不被更新。"
+msgstr "原理图未保存。未导出任何内容。"
 
 #: kicad/tools/kicad_manager_control.cpp:746
 msgid "The board was not saved. Nothing was exported."
-msgstr ""
+msgstr "电路板未保存。未导出任何内容。"
 
 #: kicad/tools/kicad_manager_control.cpp:761
 msgid ""
@@ -42218,9 +42076,9 @@ msgid ""
 msgstr ""
 
 #: kicad/tools/kicad_manager_control.cpp:851
-#, fuzzy, c-format
+#, c-format
 msgid "Exported to '%s'."
-msgstr "已导出 '%s'。"
+msgstr "已导出到 '%s'。"
 
 #: kicad/tools/kicad_manager_control.cpp:917
 msgid "Save Project To"
@@ -42474,9 +42332,8 @@ msgid "Left Top page corner"
 msgstr "左上页角"
 
 #: pagelayout_editor/pl_properties.cpp:95
-#, fuzzy
 msgid "Enter an integer value."
-msgstr "输入新的变体名称"
+msgstr "请输入整数值。"
 
 #: pagelayout_editor/pl_properties.cpp:119
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:240
@@ -42550,14 +42407,13 @@ msgid "Enter a finite angle."
 msgstr "输入新的变体名称"
 
 #: pagelayout_editor/pl_properties.cpp:233
-#, fuzzy
 msgid "Image PPI"
-msgstr "图像 PPI:"
+msgstr "图像 PPI"
 
 #: pagelayout_editor/pl_properties.cpp:243
 msgid ""
 "Text supports ${keyword} variables. Click the button to edit multiple lines."
-msgstr ""
+msgstr "文本支持 ${keyword} 变量。点击按钮可编辑多行。"
 
 #: pagelayout_editor/pl_properties.cpp:263
 #: pcbnew/dialogs/dialog_global_edit_text_and_graphics.cpp:240
@@ -42580,57 +42436,47 @@ msgid "Text Height"
 msgstr "文本高度"
 
 #: pagelayout_editor/pl_properties.cpp:288
-#, fuzzy
 msgid "Horizontal Alignment"
 msgstr "水平对齐"
 
 #: pagelayout_editor/pl_properties.cpp:294
-#, fuzzy
 msgid "Vertical Alignment"
 msgstr "垂直对齐"
 
 #: pagelayout_editor/pl_properties.cpp:300
-#, fuzzy
 msgid "Text Color"
-msgstr "文本颜色:"
+msgstr "文本颜色"
 
 #: pagelayout_editor/pl_properties.cpp:306
-#, fuzzy
 msgid "Maximum Text Width"
-msgstr "最大布线宽度"
+msgstr "最大文本宽度"
 
 #: pagelayout_editor/pl_properties.cpp:313
-#, fuzzy
 msgid "Maximum Text Height"
-msgstr "最小文本高度"
+msgstr "最大文本高度"
 
 #: pagelayout_editor/pl_properties.cpp:323
 #: pagelayout_editor/pl_properties.cpp:328
 #: pagelayout_editor/pl_properties.cpp:332
 #: pagelayout_editor/pl_properties.cpp:337
-#, fuzzy
 msgid "Repeat"
-msgstr "复刻引脚"
+msgstr "复刻"
 
 #: pagelayout_editor/pl_properties.cpp:326
-#, fuzzy
 msgid "Step X"
-msgstr "步骤 X:"
+msgstr "步距 X"
 
 #: pagelayout_editor/pl_properties.cpp:330
-#, fuzzy
 msgid "Step Y"
-msgstr "步距 Y:"
+msgstr "步距 Y"
 
 #: pagelayout_editor/pl_properties.cpp:334
-#, fuzzy
 msgid "Label Increment"
-msgstr "标签增量:"
+msgstr "标签增量"
 
 #: pagelayout_editor/pl_properties.cpp:340
-#, fuzzy
 msgid "Default Text Width"
-msgstr "默认线宽:"
+msgstr "默认文本宽度"
 
 #: pagelayout_editor/pl_properties.cpp:343
 #: pagelayout_editor/pl_properties.cpp:350
@@ -42642,44 +42488,36 @@ msgid "Defaults"
 msgstr "默认"
 
 #: pagelayout_editor/pl_properties.cpp:347
-#, fuzzy
 msgid "Default Text Height"
-msgstr "文本高度"
+msgstr "默认文本高度"
 
 #: pagelayout_editor/pl_properties.cpp:354
-#, fuzzy
 msgid "Default Line Width"
-msgstr "默认线宽:"
+msgstr "默认线宽"
 
 #: pagelayout_editor/pl_properties.cpp:360
-#, fuzzy
 msgid "Default Text Thickness"
-msgstr "文本线宽"
+msgstr "默认文本线宽"
 
 #: pagelayout_editor/pl_properties.cpp:366
-#, fuzzy
 msgid "Left Margin"
-msgstr "页边距"
+msgstr "左边距"
 
 #: pagelayout_editor/pl_properties.cpp:371
-#, fuzzy
 msgid "Right Margin"
-msgstr "页边距"
+msgstr "右边距"
 
 #: pagelayout_editor/pl_properties.cpp:376
-#, fuzzy
 msgid "Top Margin"
-msgstr "顶部主工具栏"
+msgstr "顶边距"
 
 #: pagelayout_editor/pl_properties.cpp:380
-#, fuzzy
 msgid "Bottom Margin"
-msgstr "底层"
+msgstr "底边距"
 
 #: pagelayout_editor/pl_properties.h:140
-#, fuzzy
 msgid "Drawing Sheet Defaults"
-msgstr "图框文件"
+msgstr "图框默认设置"
 
 #: pagelayout_editor/toolbars_pl_editor.cpp:129
 msgid "Origin of coordinates displayed to the status bar"
@@ -42762,18 +42600,16 @@ msgid "Error writing objects to clipboard"
 msgstr "将对象写入剪贴板时出错"
 
 #: pagelayout_editor/widgets/pl_properties_panel.cpp:60
-#, fuzzy
 msgid "Edit Text"
-msgstr "编辑表格"
+msgstr "编辑文本"
 
 #: pagelayout_editor/widgets/pl_properties_panel.cpp:103
 msgid "Predefined Keywords"
 msgstr "预设关键字"
 
 #: pagelayout_editor/widgets/pl_properties_panel.cpp:104
-#, fuzzy
 msgid "Text can include variables using ${keyword} notation."
-msgstr "文本占位符显示为 ${keyword} 标记"
+msgstr "文本可以使用 ${keyword} 记法包含变量。"
 
 #: pcb_calculator/attenuators/bridget_tee_formula.h:2
 msgid ""
@@ -43894,7 +43730,7 @@ msgstr "圆形"
 #: pcb_calculator/calculator_panels/panel_pth_size.cpp:271
 #, c-format
 msgid "%s – %s mm"
-msgstr ""
+msgstr "%s – %s mm"
 
 #: pcb_calculator/calculator_panels/panel_pth_size.cpp:260
 #: pcb_calculator/calculator_panels/panel_pth_size_base.cpp:38
@@ -43905,39 +43741,33 @@ msgstr "矩形"
 #: pcb_calculator/calculator_panels/panel_pth_size.cpp:261
 #, c-format
 msgid "%s – %s mm x %s – %s mm"
-msgstr ""
+msgstr "%s – %s mm x %s – %s mm"
 
 #: pcb_calculator/calculator_panels/panel_pth_size.cpp:266
 #: pcb_calculator/calculator_panels/panel_pth_size_base.cpp:110
-#, fuzzy
 msgid "Standard:"
-msgstr "标准"
+msgstr "标准:"
 
 #: pcb_calculator/calculator_panels/panel_pth_size.cpp:267
-#, fuzzy
 msgid "Production level:"
-msgstr "ODB++ 生产文件"
+msgstr "生产等级:"
 
 #: pcb_calculator/calculator_panels/panel_pth_size.cpp:268
 #: pcb_calculator/calculator_panels/panel_pth_size_base.cpp:34
-#, fuzzy
 msgid "Lead shape:"
-msgstr "焊盘形状:"
+msgstr "引线形状:"
 
 #: pcb_calculator/calculator_panels/panel_pth_size.cpp:269
-#, fuzzy
 msgid "Lead size:"
-msgstr "焊盘尺寸 X:"
+msgstr "引线尺寸:"
 
 #: pcb_calculator/calculator_panels/panel_pth_size.cpp:271
-#, fuzzy
 msgid "Effective lead size:"
-msgstr "有效 %s:"
+msgstr "有效引线尺寸:"
 
 #: pcb_calculator/calculator_panels/panel_pth_size.cpp:276
-#, fuzzy
 msgid "Minimum hole size:"
-msgstr "最小钻孔孔径:"
+msgstr "最小孔径:"
 
 #: pcb_calculator/calculator_panels/panel_pth_size.cpp:276
 #: pcb_calculator/calculator_panels/panel_pth_size.cpp:277
@@ -43947,17 +43777,16 @@ msgstr "最小钻孔孔径:"
 #: pcb_calculator/calculator_panels/panel_pth_size.cpp:282
 #, c-format
 msgid "%s mm"
-msgstr ""
+msgstr "%s mm"
 
 #: pcb_calculator/calculator_panels/panel_pth_size.cpp:277
-#, fuzzy
 msgid "Maximum hole size:"
-msgstr "最大总备份大小:"
+msgstr "最大孔径:"
 
 #: pcb_calculator/calculator_panels/panel_pth_size.cpp:278
 #: pcb_calculator/calculator_panels/panel_pth_size_base.cpp:237
 msgid "Recommended hole size:"
-msgstr ""
+msgstr "推荐孔径:"
 
 #: pcb_calculator/calculator_panels/panel_pth_size.cpp:279
 #, fuzzy
@@ -43966,39 +43795,35 @@ msgstr "孔间距违规"
 
 #: pcb_calculator/calculator_panels/panel_pth_size.cpp:281
 #: pcb_calculator/calculator_panels/panel_pth_size_base.cpp:173
-#, fuzzy
 msgid "Annular ring:"
 msgstr "孔环:"
 
 #: pcb_calculator/calculator_panels/panel_pth_size.cpp:282
-#, fuzzy
 msgid "Pad diameter:"
-msgstr "过孔直径:"
+msgstr "焊盘直径:"
 
 #: pcb_calculator/calculator_panels/panel_pth_size.cpp:333
-#, fuzzy
 msgid "Copy the report to the clipboard"
-msgstr "复制当前 3D 图像到剪贴板"
+msgstr "复制报告到剪贴板"
 
 #: pcb_calculator/calculator_panels/panel_pth_size.cpp:415
-#, fuzzy, c-format
+#, c-format
 msgid "%s Summary"
-msgstr "总结"
+msgstr "%s 摘要"
 
 #: pcb_calculator/calculator_panels/panel_pth_size.cpp:459
-#, fuzzy, c-format
+#, c-format
 msgid "Maximum lead diameter + %smm"
-msgstr "最小孔径: "
+msgstr "最大引线直径 + %smm"
 
 #: pcb_calculator/calculator_panels/panel_pth_size.cpp:463
-#, fuzzy, c-format
+#, c-format
 msgid "Minimum lead diameter + %smm"
-msgstr "最小孔径: "
+msgstr "最小引线直径 + %smm"
 
 #: pcb_calculator/calculator_panels/panel_pth_size.cpp:485
-#, fuzzy
 msgid "Side length:"
-msgstr "引脚引线长度:"
+msgstr "边长:"
 
 #: pcb_calculator/calculator_panels/panel_pth_size.cpp:490
 #: pcb_calculator/calculator_panels/panel_pth_size_base.cpp:64
@@ -44007,14 +43832,12 @@ msgid "Size X:"
 msgstr "X 尺寸："
 
 #: pcb_calculator/calculator_panels/panel_pth_size_base.cpp:53
-#, fuzzy
 msgid "Min"
-msgstr "最小:"
+msgstr "最小"
 
 #: pcb_calculator/calculator_panels/panel_pth_size_base.cpp:57
-#, fuzzy
 msgid "Max"
-msgstr "最大:"
+msgstr "最大"
 
 #: pcb_calculator/calculator_panels/panel_pth_size_base.cpp:78
 #: pcbnew/dialogs/dialog_barcode_properties_base.cpp:122
@@ -44022,23 +43845,20 @@ msgid "Size Y:"
 msgstr "Y 尺寸："
 
 #: pcb_calculator/calculator_panels/panel_pth_size_base.cpp:102
-#, fuzzy
 msgid "Hole size standard"
-msgstr "钻孔尺寸 X:"
+msgstr "孔径标准"
 
 #: pcb_calculator/calculator_panels/panel_pth_size_base.cpp:122
 msgid "Level:"
-msgstr ""
+msgstr "等级:"
 
 #: pcb_calculator/calculator_panels/panel_pth_size_base.cpp:134
-#, fuzzy
 msgid "Round to:"
-msgstr "圆形"
+msgstr "取整到:"
 
 #: pcb_calculator/calculator_panels/panel_pth_size_base.cpp:145
-#, fuzzy
 msgid "Rounding:"
-msgstr "圆形"
+msgstr "取整方式:"
 
 #: pcb_calculator/calculator_panels/panel_pth_size_base.cpp:149
 msgid "Nearest"
@@ -44055,38 +43875,32 @@ msgid "Result"
 msgstr "结果"
 
 #: pcb_calculator/calculator_panels/panel_pth_size_base.cpp:211
-#, fuzzy
 msgid "Show minimum lead size"
-msgstr "最小钻孔孔径:"
+msgstr "显示最小引线尺寸"
 
 #: pcb_calculator/calculator_panels/panel_pth_size_base.cpp:214
-#, fuzzy
 msgid "Show minimum hole size"
-msgstr "电路板最小孔"
+msgstr "显示最小孔径"
 
 #: pcb_calculator/calculator_panels/panel_pth_size_base.cpp:217
-#, fuzzy
 msgid "Show maximum hole size"
-msgstr "显示点胶层"
+msgstr "显示最大孔径"
 
 #: pcb_calculator/calculator_panels/panel_pth_size_base.cpp:248
-#, fuzzy
 msgid "Recommended pad size:"
-msgstr "重新合并焊盘"
+msgstr "推荐焊盘尺寸:"
 
 #: pcb_calculator/calculator_panels/panel_pth_size_base.cpp:288
 msgid "IPC-2222B Summary"
-msgstr ""
+msgstr "IPC-2222B 摘要"
 
 #: pcb_calculator/calculator_panels/panel_pth_size_base.cpp:314
-#, fuzzy
 msgid "Min. hole diameter"
-msgstr "最小孔径: "
+msgstr "最小孔径"
 
 #: pcb_calculator/calculator_panels/panel_pth_size_base.cpp:315
-#, fuzzy
 msgid "Max. hole diameter"
-msgstr "最小孔径: "
+msgstr "最大孔径"
 
 #: pcb_calculator/calculator_panels/panel_r_calculator.cpp:63
 #: pcb_calculator/calculator_panels/panel_r_calculator.cpp:147
@@ -45040,14 +44854,12 @@ msgid "Resistor Calculator"
 msgstr "电阻计算器"
 
 #: pcb_calculator/pcb_calculator_frame.cpp:171
-#, fuzzy
 msgid "Footprint design"
-msgstr "封装标注"
+msgstr "封装设计"
 
 #: pcb_calculator/pcb_calculator_frame.cpp:173
-#, fuzzy
 msgid "Through-hole Size"
-msgstr "通孔"
+msgstr "通孔尺寸"
 
 #: pcb_calculator/pcb_calculator_frame.cpp:175
 msgid "Power, current and isolation"
@@ -46996,7 +46808,6 @@ msgid "Barcode Error"
 msgstr "条码错误"
 
 #: pcbnew/dialogs/dialog_barcode_properties.cpp:251
-#, fuzzy
 msgid "Modify Barcode"
 msgstr "修改条码"
 
@@ -47121,11 +46932,11 @@ msgstr "变更日志"
 
 #: pcbnew/dialogs/dialog_board_reannotate.cpp:364
 msgid "Front Footprints"
-msgstr "顶部封装"
+msgstr "顶层封装"
 
 #: pcbnew/dialogs/dialog_board_reannotate.cpp:364
 msgid "Back Footprints"
-msgstr "底部封装"
+msgstr "底层封装"
 
 #: pcbnew/dialogs/dialog_board_reannotate.cpp:368
 msgid "(sorted by footprint location)"
@@ -47429,9 +47240,8 @@ msgid "Project is missing or read-only. Some settings will not be editable."
 msgstr "工程缺失或为只读。一些设置将不可编辑。"
 
 #: pcbnew/dialogs/dialog_board_setup.cpp:322
-#, fuzzy
 msgid "Discard changes to custom rules?"
-msgstr "放弃更改"
+msgstr "放弃对自定义规则的更改?"
 
 #: pcbnew/dialogs/dialog_board_setup.cpp:466
 #, c-format
@@ -48613,9 +48423,9 @@ msgid "Design Rules Checker"
 msgstr "设计规则检查"
 
 #: pcbnew/dialogs/dialog_drill_groups.cpp:62
-#, fuzzy, c-format
+#, c-format
 msgid "Shape %d"
-msgstr "形状"
+msgstr "形状 %d"
 
 #: pcbnew/dialogs/dialog_drill_groups.cpp:78
 msgid "From / To"
@@ -48651,9 +48461,8 @@ msgid "Mark:"
 msgstr "标记"
 
 #: pcbnew/dialogs/dialog_drill_groups_base.cpp:77
-#, fuzzy
 msgid "Letter"
-msgstr "匹配规则 (支持正则表达式)"
+msgstr "字母"
 
 #: pcbnew/dialogs/dialog_drill_groups_base.cpp:77
 #: pcbnew/dialogs/panel_setup_drill_chart_base.cpp:47
@@ -48850,9 +48659,8 @@ msgid "Update/reset 3D models"
 msgstr "更新/重置 3D 模型"
 
 #: pcbnew/dialogs/dialog_exchange_footprints_base.cpp:145
-#, fuzzy
 msgid "Reset scale"
-msgstr "重置视图"
+msgstr "重置缩放比例"
 
 #: pcbnew/dialogs/dialog_exchange_footprints_base.cpp:146
 msgid ""
@@ -49021,14 +48829,13 @@ msgid "File %s already exists."
 msgstr "文件 \"%s\" 已存在。"
 
 #: pcbnew/dialogs/dialog_export_idf.cpp:305
-#, fuzzy, c-format
+#, c-format
 msgid "Files %s and %s already exist."
-msgstr "文件 \"%s\" 已存在。"
+msgstr "文件 \"%s\" 与 \"%s\" 已存在。"
 
 #: pcbnew/dialogs/dialog_export_idf.cpp:321
-#, fuzzy
 msgid "IDF Export"
-msgstr "3D 导出"
+msgstr "IDF 导出"
 
 #: pcbnew/dialogs/dialog_export_idf_base.cpp:21
 #: pcbnew/dialogs/dialog_export_vrml_base.cpp:22
@@ -49120,9 +48927,8 @@ msgid ""
 msgstr ""
 
 #: pcbnew/dialogs/dialog_export_idf_base.cpp:149
-#, fuzzy
 msgid "Part number field:"
-msgstr "焊盘编号:"
+msgstr "元件编号字段:"
 
 #: pcbnew/dialogs/dialog_export_idf_base.cpp:151
 #: pcbnew/dialogs/dialog_export_idf_base.cpp:158
@@ -49132,9 +48938,8 @@ msgid ""
 msgstr "指定要从库中导出的封装"
 
 #: pcbnew/dialogs/dialog_export_idf_base.cpp:172
-#, fuzzy
 msgid "Log"
-msgstr "锁定"
+msgstr "日志"
 
 #: pcbnew/dialogs/dialog_export_odbpp.cpp:347
 msgid "zip files"
@@ -49165,9 +48970,9 @@ msgid "Generate ODB++ Files"
 msgstr "生成 ODB++ 文件"
 
 #: pcbnew/dialogs/dialog_export_odbpp.cpp:481
-#, fuzzy, c-format
+#, c-format
 msgid "Generated %s"
-msgstr "生成"
+msgstr "已生成 %s"
 
 #: pcbnew/dialogs/dialog_export_odbpp_base.cpp:31
 #, fuzzy
@@ -49175,9 +48980,8 @@ msgid "Output archive or directory"
 msgstr "输出文件或目录"
 
 #: pcbnew/dialogs/dialog_export_odbpp_base.cpp:85
-#, fuzzy
 msgid "8.1"
-msgstr ".1"
+msgstr "8.1"
 
 #: pcbnew/dialogs/dialog_export_odbpp_base.cpp:91
 #, fuzzy
@@ -49206,13 +49010,12 @@ msgid "TGZ"
 msgstr "TGZ"
 
 #: pcbnew/dialogs/dialog_export_odbpp_base.cpp:109
-#, fuzzy
 msgid "Product name:"
-msgstr "分组名称:"
+msgstr "产品名称:"
 
 #: pcbnew/dialogs/dialog_export_odbpp_base.cpp:114
 msgid "Product model name in ODB++"
-msgstr ""
+msgstr "ODB++ 中的产品模型名称"
 
 #: pcbnew/dialogs/dialog_export_odbpp_base.cpp:118
 #: pcbnew/dialogs/dialog_gendrill_base.cpp:144
@@ -49220,9 +49023,8 @@ msgid "Origin:"
 msgstr "原点:"
 
 #: pcbnew/dialogs/dialog_export_odbpp_base.cpp:122
-#, fuzzy
 msgid "Absolute coordinates"
-msgstr "极坐标"
+msgstr "绝对坐标"
 
 #: pcbnew/dialogs/dialog_export_odbpp_base.cpp:171
 #: pcbnew/dialogs/dialog_map_layers.cpp:275
@@ -49230,9 +49032,8 @@ msgid "KiCad Layer"
 msgstr "KiCad 层"
 
 #: pcbnew/dialogs/dialog_export_odbpp_base.cpp:172
-#, fuzzy
 msgid "ODB++ Name"
-msgstr "BOM 名称"
+msgstr "ODB++ 名称"
 
 #: pcbnew/dialogs/dialog_export_odbpp_base.cpp:174
 #, fuzzy
@@ -50393,75 +50194,64 @@ msgid "Explicit jumper pad groups:"
 msgstr "显式跳线焊盘组:"
 
 #: pcbnew/dialogs/dialog_footprint_users.cpp:124
-#, fuzzy
 msgid "Footprint filter"
 msgstr "封装筛选器"
 
 #: pcbnew/dialogs/dialog_footprint_users.cpp:125
-#, fuzzy
 msgid "Footprint field match"
-msgstr "封装字段:"
+msgstr "封装字段匹配"
 
 #: pcbnew/dialogs/dialog_footprint_users.cpp:126
-#, fuzzy
 msgid "Pin map match"
-msgstr "查找下一个匹配项"
+msgstr "引脚映射匹配"
 
 #: pcbnew/dialogs/dialog_footprint_users.cpp:286
-#, fuzzy
 msgid "Failed to query matching symbols."
-msgstr "高亮匹配的封装"
+msgstr "查询匹配符号失败。"
 
 #: pcbnew/dialogs/dialog_footprint_users.cpp:291
-#, fuzzy, c-format
+#, c-format
 msgid "This footprint is referenced by more than %zu symbols"
-msgstr "没有为符号 %s 定义封装。"
+msgstr "此封装被超过 %zu 个符号引用"
 
 #: pcbnew/dialogs/dialog_footprint_users.cpp:296
 #: pcbnew/dialogs/dialog_footprint_users_base.cpp:34
-#, fuzzy, c-format
+#, c-format
 msgid "This footprint is referenced by %zu symbols"
-msgstr "显示封装位号"
+msgstr "此封装被 %zu 个符号引用"
 
 #: pcbnew/dialogs/dialog_footprint_users.cpp:310
-#, fuzzy, c-format
+#, c-format
 msgid "Loading symbol libraries (%d%%)..."
-msgstr "正在加载封装库表..."
+msgstr "正在加载符号库 (%d%%)..."
 
 #: pcbnew/dialogs/dialog_footprint_users.cpp:410
-#, fuzzy
 msgid "Open in Symbol Editor"
-msgstr "符号编辑器"
+msgstr "在符号编辑器中打开"
 
 #: pcbnew/dialogs/dialog_footprint_users.cpp:411
-#, fuzzy
 msgid "Copy Symbol Name"
-msgstr "符号名称"
+msgstr "复制符号名称"
 
 #: pcbnew/dialogs/dialog_footprint_users_base.cpp:20
-#, fuzzy
 msgid "Match type"
-msgstr "匹配任意"
+msgstr "匹配类型"
 
 #: pcbnew/dialogs/dialog_footprint_users_base.cpp:22
-#, fuzzy
 msgid "Show footprint filter matches"
-msgstr "显示封装位号"
+msgstr "显示封装筛选规则匹配项"
 
 #: pcbnew/dialogs/dialog_footprint_users_base.cpp:25
-#, fuzzy
 msgid "Show footprint field matches"
-msgstr "显示封装所有字段"
+msgstr "显示封装字段匹配项"
 
 #: pcbnew/dialogs/dialog_footprint_users_base.cpp:28
-#, fuzzy
 msgid "Show pin map matches"
-msgstr "显示引脚名称"
+msgstr "显示引脚映射匹配项"
 
 #: pcbnew/dialogs/dialog_footprint_users_base.h:48
-#, fuzzy
 msgid "Footprint users"
-msgstr "封装 %s"
+msgstr "封装使用情况"
 
 #: pcbnew/dialogs/dialog_footprint_wizard_list_base.h:47
 msgid "Footprint Wizards"
@@ -50528,9 +50318,8 @@ msgid "Edit Pads"
 msgstr "编辑焊盘"
 
 #: pcbnew/dialogs/dialog_fp_edit_pad_table.cpp:1315
-#, fuzzy
 msgid "Select pad data file"
-msgstr "选择引脚数据文件"
+msgstr "选择焊盘数据文件"
 
 #: pcbnew/dialogs/dialog_fp_edit_pad_table.cpp:1342
 msgid ""
@@ -50544,9 +50333,8 @@ msgid "Export Pad Table"
 msgstr "导出焊盘表"
 
 #: pcbnew/dialogs/dialog_fp_edit_pad_table.cpp:1444
-#, fuzzy
 msgid "Imported pad data must include pad numbers."
-msgstr "包含焊盘编号"
+msgstr "导入的焊盘数据必须包含焊盘编号。"
 
 #: pcbnew/dialogs/dialog_fp_edit_pad_table.cpp:1445
 msgid "Import error"
@@ -50591,14 +50379,12 @@ msgid "Pad->Die Delay"
 msgstr "Pad->Die 延迟"
 
 #: pcbnew/dialogs/dialog_fp_edit_pad_table_base.cpp:145
-#, fuzzy
 msgid "Replace all existing pads"
-msgstr "替换所有现有引脚"
+msgstr "替换所有现有焊盘"
 
 #: pcbnew/dialogs/dialog_fp_edit_pad_table_base.cpp:148
-#, fuzzy
 msgid "Append to existing pads"
-msgstr "追加到现有引脚"
+msgstr "追加到现有焊盘"
 
 #: pcbnew/dialogs/dialog_fp_edit_pad_table_base.h:77
 msgid "Pad Table"
@@ -50808,43 +50594,36 @@ msgid "Precision"
 msgstr "精度"
 
 #: pcbnew/dialogs/dialog_generated_table_properties.cpp:96
-#, fuzzy
 msgid "Heading"
-msgstr "待定"
+msgstr "表头"
 
 #: pcbnew/dialogs/dialog_generated_table_properties.cpp:98
-#, fuzzy
 msgid "Min Width"
-msgstr "线宽"
+msgstr "最小宽度"
 
 #: pcbnew/dialogs/dialog_generated_table_properties.cpp:299
-#, fuzzy
 msgid "A table needs at least one column."
-msgstr "你需要启用至少一个源"
+msgstr "表格至少需要一列。"
 
 #: pcbnew/dialogs/dialog_generated_table_properties.cpp:305
 msgid "The columns are too wide in total."
-msgstr ""
+msgstr "各列的总宽度过大。"
 
 #: pcbnew/dialogs/dialog_generated_table_properties_base.cpp:57
-#, fuzzy
 msgid "Decimal places:"
-msgstr "可能的替代项:"
+msgstr "小数位数:"
 
 #: pcbnew/dialogs/dialog_generated_table_properties_base.cpp:147
-#, fuzzy
 msgid "Header separator"
-msgstr "插入分隔符"
+msgstr "表头分隔符"
 
 #: pcbnew/dialogs/dialog_generated_table_properties_base.cpp:151
-#, fuzzy
 msgid "Row separators"
 msgstr "行分隔符"
 
 #: pcbnew/dialogs/dialog_generated_table_properties_base.cpp:155
-#, fuzzy
 msgid "Column separators"
-msgstr "合并分隔符:"
+msgstr "列分隔符"
 
 #: pcbnew/dialogs/dialog_generated_table_properties_base.cpp:165
 #: pcbnew/dialogs/dialog_textbox_properties_base.cpp:217
@@ -50852,9 +50631,8 @@ msgid "Border width:"
 msgstr "边框宽度:"
 
 #: pcbnew/dialogs/dialog_generated_table_properties_base.cpp:176
-#, fuzzy
 msgid "Separator width:"
-msgstr "分隔符宽度"
+msgstr "分隔符宽度:"
 
 #: pcbnew/dialogs/dialog_generators_base.cpp:31
 msgid "Click on items to highlight them on the board."
@@ -51454,13 +51232,12 @@ msgstr "结束点"
 
 #: pcbnew/dialogs/dialog_grid_item_properties.cpp:169
 msgid "Angular extent"
-msgstr ""
+msgstr "角度范围"
 
 #: pcbnew/dialogs/dialog_grid_item_properties.cpp:310
 #: pcbnew/dialogs/dialog_grid_item_properties_base.cpp:83
-#, fuzzy
 msgid "Center and Radius"
-msgstr "圆角半径"
+msgstr "中心和半径"
 
 #: pcbnew/dialogs/dialog_grid_item_properties.cpp:314
 #: pcbnew/dialogs/dialog_grid_item_properties_base.cpp:35
@@ -51481,26 +51258,22 @@ msgid "By Center and Size"
 msgstr "根据中点和尺寸"
 
 #: pcbnew/dialogs/dialog_grid_item_properties.cpp:352
-#, fuzzy
 msgid "Radius spacing:"
-msgstr "半径:"
+msgstr "半径间距:"
 
 #: pcbnew/dialogs/dialog_grid_item_properties.cpp:353
-#, fuzzy
 msgid "Angular spacing:"
-msgstr "孔环:"
+msgstr "角度间距:"
 
 #: pcbnew/dialogs/dialog_grid_item_properties.cpp:361
 #: pcbnew/dialogs/dialog_grid_item_properties_base.cpp:121
-#, fuzzy
 msgid "Spacing X:"
-msgstr "间距 (s):"
+msgstr "间距 X:"
 
 #: pcbnew/dialogs/dialog_grid_item_properties.cpp:362
 #: pcbnew/dialogs/dialog_grid_item_properties_base.cpp:134
-#, fuzzy
 msgid "Spacing Y:"
-msgstr "间距 (s):"
+msgstr "间距 Y:"
 
 #: pcbnew/dialogs/dialog_grid_item_properties.cpp:432
 msgid "Edit Grid Item Properties"
@@ -51522,12 +51295,11 @@ msgstr "极坐标"
 
 #: pcbnew/dialogs/dialog_grid_item_properties_base.cpp:147
 msgid "Major tick every:"
-msgstr ""
+msgstr "主刻度间隔:"
 
 #: pcbnew/dialogs/dialog_grid_item_properties_base.cpp:156
-#, fuzzy
 msgid "lines"
-msgstr "线"
+msgstr "行"
 
 #: pcbnew/dialogs/dialog_grid_item_properties_base.cpp:160
 msgid "Priority:"
@@ -51758,9 +51530,9 @@ msgid "Footprint Fields Table ('%s' Library)"
 msgstr "封装字段表 ('%s' 库)"
 
 #: pcbnew/dialogs/dialog_lib_footprint_fields_table.cpp:241
-#, fuzzy, c-format
+#, c-format
 msgid "Error loading footprints from library '%s': %s"
-msgstr "从库 '%2$s' 加载封装 %1$s 时出错: %3$s"
+msgstr "从库 '%s' 加载封装时出错: %s"
 
 #: pcbnew/dialogs/dialog_lib_footprint_fields_table.cpp:248
 #, c-format
@@ -51794,14 +51566,12 @@ msgstr ""
 "所有必需板层 (标有 '*') 都必须匹配。请点击「自动匹配板层」自动匹配剩余板层"
 
 #: pcbnew/dialogs/dialog_microvia_stack.cpp:86
-#, fuzzy
 msgid "The start and end layers must be different."
-msgstr "源 1 和源 2 不能相同。"
+msgstr "起始层与结束层必须不同。"
 
 #: pcbnew/dialogs/dialog_microvia_stack.cpp:92
-#, fuzzy
 msgid "Select a start and an end layer present on this board."
-msgstr "过孔起始层和结束层不能相同"
+msgstr "请选择此电路板上存在的起始层和结束层。"
 
 #: pcbnew/dialogs/dialog_microvia_stack.cpp:98
 #, fuzzy
@@ -54670,26 +54440,22 @@ msgstr ""
 
 #: pcbnew/dialogs/panel_drill_chart_options.cpp:113
 msgid "Import Drill Chart Template"
-msgstr ""
+msgstr "导入钻孔表模板"
 
 #: pcbnew/dialogs/panel_drill_chart_options.cpp:114
 #: pcbnew/dialogs/panel_drill_chart_options.cpp:146
-#, fuzzy
 msgid "Drill chart templates"
-msgstr "字段名模板"
+msgstr "钻孔表模板"
 
 #: pcbnew/dialogs/panel_drill_chart_options.cpp:145
-#, fuzzy
 msgid "Export Drill Chart Template"
-msgstr "导出钻孔数据"
+msgstr "导出钻孔表模板"
 
 #: pcbnew/dialogs/panel_drill_chart_options_base.cpp:40
-#, fuzzy
 msgid "Slots"
 msgstr "槽"
 
 #: pcbnew/dialogs/panel_drill_chart_options_base.cpp:44
-#, fuzzy
 msgid "Backdrills"
 msgstr "背钻"
 
@@ -54698,9 +54464,8 @@ msgid "Castellated"
 msgstr "半孔"
 
 #: pcbnew/dialogs/panel_drill_chart_options_base.cpp:55
-#, fuzzy
 msgid "Show totals row"
-msgstr "显示所有错误"
+msgstr "显示总计行"
 
 #: pcbnew/dialogs/panel_drill_chart_options_base.cpp:63
 #, fuzzy
@@ -54761,14 +54526,12 @@ msgid "Grouping is shared by every drill chart and drill map on the board"
 msgstr ""
 
 #: pcbnew/dialogs/panel_drill_chart_options_base.cpp:82
-#, fuzzy
 msgid "Import Template..."
-msgstr "导入网表..."
+msgstr "导入模板..."
 
 #: pcbnew/dialogs/panel_drill_chart_options_base.cpp:85
-#, fuzzy
 msgid "Export Template..."
-msgstr "导出图片..."
+msgstr "导出模板..."
 
 #: pcbnew/dialogs/panel_edit_options_base.cpp:33
 msgid "Constrain actions to H, V, 45 degrees"
@@ -54881,14 +54644,12 @@ msgid "If checked, zones will be re-filled after each edit operation"
 msgstr "如果勾选, 则每次编辑操作后都会对填充区进行重新填充"
 
 #: pcbnew/dialogs/panel_fab_export_content.cpp:48
-#, fuzzy
 msgid "packages"
-msgstr "打包"
+msgstr "封装"
 
 #: pcbnew/dialogs/panel_fab_export_content.cpp:49
-#, fuzzy
 msgid "components"
-msgstr "元件 %s"
+msgstr "元件"
 
 #: pcbnew/dialogs/panel_fab_export_content.cpp:50
 #, fuzzy
@@ -54955,12 +54716,11 @@ msgstr "选择"
 
 #: pcbnew/dialogs/panel_fab_export_content.cpp:80
 msgid "ODB++"
-msgstr ""
+msgstr "ODB++"
 
 #: pcbnew/dialogs/panel_fab_export_content.cpp:80
-#, fuzzy
 msgid "IPC-2581"
-msgstr "导出 IPC-2581"
+msgstr "IPC-2581"
 
 #: pcbnew/dialogs/panel_fab_export_content.cpp:98
 msgid ""
@@ -54970,9 +54730,8 @@ msgstr ""
 
 #: pcbnew/dialogs/panel_fab_export_content.cpp:101
 #: pcbnew/dialogs/panel_fab_export_content.cpp:397
-#, fuzzy
 msgid "board metadata"
-msgstr "搜索元数据"
+msgstr "电路板元数据"
 
 #: pcbnew/dialogs/panel_fab_export_content.cpp:109
 msgid "intentional shorts"
@@ -55014,35 +54773,30 @@ msgid "Stencil"
 msgstr "钢网"
 
 #: pcbnew/dialogs/panel_fab_export_content.cpp:216
-#, fuzzy, c-format
+#, c-format
 msgid "Current (%s)"
-msgstr "电流 (I):"
+msgstr "当前 (%s)"
 
 #: pcbnew/dialogs/panel_fab_export_content.cpp:226
-#, fuzzy
 msgid "Selected variants…"
-msgstr "删除图形"
+msgstr "选定的变体…"
 
 #: pcbnew/dialogs/panel_fab_export_content.cpp:227
-#, fuzzy
 msgid "All variants"
-msgstr "变体"
+msgstr "所有变体"
 
 #: pcbnew/dialogs/panel_fab_export_content.cpp:385
 #: pcbnew/dialogs/panel_fab_export_content.cpp:402
-#, fuzzy
 msgid "Includes: "
-msgstr "包含:"
+msgstr "包含: "
 
 #: pcbnew/dialogs/panel_fab_export_content.cpp:472
-#, fuzzy
 msgid "Choose the variants to export"
-msgstr "没有可导出的封装!"
+msgstr "选择要导出的变体"
 
 #: pcbnew/dialogs/panel_fab_export_content.cpp:472
-#, fuzzy
 msgid "Selected variants"
-msgstr "删除图形"
+msgstr "选定的变体"
 
 #: pcbnew/dialogs/panel_fab_export_content_base.cpp:17
 msgid "Content"
@@ -55069,14 +54823,12 @@ msgid ""
 msgstr "匿名化名称可保留连接关系以供网表比较, 同时不携带设计意图"
 
 #: pcbnew/dialogs/panel_fab_export_content_base.cpp:62
-#, fuzzy
 msgid "Select a board variant for this export"
-msgstr "选择保存导出文件的目录"
+msgstr "选择此次导出使用的电路板变体"
 
 #: pcbnew/dialogs/panel_fab_export_content_base.cpp:66
-#, fuzzy
 msgid "Reference designators:"
-msgstr "位号"
+msgstr "位号:"
 
 #: pcbnew/dialogs/panel_fab_export_content_base.cpp:74
 msgid ""
@@ -55095,9 +54847,8 @@ msgid "One package, all variants inside"
 msgstr ""
 
 #: pcbnew/dialogs/panel_fab_export_content_base.cpp:83
-#, fuzzy
 msgid "Variant output"
-msgstr "制造输出"
+msgstr "变体输出"
 
 #: pcbnew/dialogs/panel_fab_export_content_base.cpp:87
 msgid "${VARIANT} is replaced per package"
@@ -55773,21 +55524,19 @@ msgstr "已导入形状"
 
 #: pcbnew/dialogs/panel_setup_drill_chart_base.cpp:47
 msgid "Letters"
-msgstr ""
+msgstr "字母"
 
 #: pcbnew/dialogs/panel_setup_drill_chart_base.cpp:47
 msgid "Curated shapes, then letters"
 msgstr ""
 
 #: pcbnew/dialogs/panel_setup_drill_chart_base.cpp:57
-#, fuzzy
 msgid "Symbol size:"
-msgstr "引脚符号大小:"
+msgstr "符号大小:"
 
 #: pcbnew/dialogs/panel_setup_drill_chart_base.cpp:68
-#, fuzzy
 msgid "Symbol line width:"
-msgstr "最小线宽:"
+msgstr "符号线宽:"
 
 #: pcbnew/dialogs/panel_setup_drill_chart_base.cpp:82
 msgid "Keep existing symbol assignments when holes change"
@@ -57963,7 +57712,6 @@ msgid "Pitch"
 msgstr "间距"
 
 #: pcbnew/dialogs/panel_setup_via_stacks.cpp:77
-#, fuzzy
 msgid "netclass"
 msgstr "网络类"
 
@@ -57976,9 +57724,8 @@ msgid "no"
 msgstr "否"
 
 #: pcbnew/dialogs/panel_setup_via_stacks.cpp:117
-#, fuzzy
 msgid "Preset name:"
-msgstr "BOM 预设名称:"
+msgstr "预设名称:"
 
 #: pcbnew/dialogs/panel_setup_via_stacks.cpp:117
 msgid "New Microvia Stack Preset"
@@ -57986,13 +57733,13 @@ msgstr ""
 
 #: pcbnew/dialogs/panel_setup_via_stacks.cpp:131
 #: pcbnew/dialogs/panel_setup_via_stacks.cpp:172
-#, fuzzy, c-format
+#, c-format
 msgid "A preset named \"%s\" already exists."
-msgstr "图框名称 \"%s\" 已经存在."
+msgstr "名为 \"%s\" 的预设已存在。"
 
 #: pcbnew/dialogs/panel_setup_via_stacks_base.cpp:49
 msgid "Add..."
-msgstr ""
+msgstr "添加..."
 
 #: pcbnew/dialogs/panel_setup_zone_hatch_offsets_base.cpp:19
 msgid "Zone Hatched Fill Offsets"
@@ -58178,9 +57925,8 @@ msgid ""
 msgstr ""
 
 #: pcbnew/downgrade/board_downgrade.cpp:2599
-#, fuzzy
 msgid "Unreviewed board graphics"
-msgstr "未锁定的图形"
+msgstr "未复核的电路板图形"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2600
 msgid ""
@@ -58249,9 +57995,8 @@ msgid ""
 msgstr ""
 
 #: pcbnew/downgrade/board_downgrade.cpp:2654
-#, fuzzy
 msgid "Custom properties"
-msgstr "项目属性"
+msgstr "自定义属性"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2655
 msgid ""
@@ -58260,9 +58005,8 @@ msgid ""
 msgstr ""
 
 #: pcbnew/downgrade/board_downgrade.cpp:2657
-#, fuzzy
 msgid "Drill charts and maps"
-msgstr "字段名模板"
+msgstr "钻孔表与钻孔图"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2658
 msgid ""
@@ -58297,7 +58041,6 @@ msgid "No equivalent in the target. Connectivity will change."
 msgstr ""
 
 #: pcbnew/downgrade/board_downgrade.cpp:2680
-#, fuzzy
 msgid "Extruded 3D bodies"
 msgstr "拉伸 3D 实体"
 
@@ -58344,7 +58087,6 @@ msgstr ""
 
 #: pcbnew/downgrade/board_downgrade.cpp:2695
 #: pcbnew/tools/match_properties.cpp:72
-#, fuzzy
 msgid "Barcodes"
 msgstr "条码"
 
@@ -58357,9 +58099,8 @@ msgid "Barcodes are omitted instead of converted to polygons."
 msgstr ""
 
 #: pcbnew/downgrade/board_downgrade.cpp:2699
-#, fuzzy
 msgid "PCB variants"
-msgstr "变体"
+msgstr "PCB 变体"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2700
 msgid "Variant registry and per-footprint overrides are removed."
@@ -58428,13 +58169,12 @@ msgstr "默认远程设置失败。"
 
 # Die 裸芯片
 #: pcbnew/downgrade/board_downgrade.cpp:2734
-#, fuzzy
 msgid "Pad-to-die delays"
-msgstr "Pad->Die 延迟"
+msgstr "焊盘到 Die 延迟"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2735
 msgid "Pad-to-die delay is removed."
-msgstr ""
+msgstr "焊盘到 Die 延迟将被移除。"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2759
 msgid "The hatch fill is omitted. The supported outline is kept."
@@ -58662,14 +58402,14 @@ msgid "netclass '%s'"
 msgstr "网络类 '%s'"
 
 #: pcbnew/drc/drc_engine.cpp:321 pcbnew/drc/drc_engine.cpp:357
-#, fuzzy, c-format
+#, c-format
 msgid "netclass '%s' diff pair"
-msgstr "网络类 '%s' (差分对)"
+msgstr "网络类 '%s' 差分对"
 
 #: pcbnew/drc/drc_engine.cpp:413 pcbnew/drc/drc_engine.cpp:431
-#, fuzzy, c-format
+#, c-format
 msgid "netclass '%s' uvia"
-msgstr "网络类 '%s' (微孔)"
+msgstr "网络类 '%s' 微孔"
 
 #: pcbnew/drc/drc_engine.cpp:483 pcbnew/drc/drc_engine.cpp:509
 #: pcbnew/drc/drc_engine.cpp:527 pcbnew/drc/drc_engine.cpp:548
@@ -60560,7 +60300,7 @@ msgstr "最优布线长度"
 #: pcbnew/drc/rule_editor/drc_re_abs_length_two_constraint_data.h:57
 #: pcbnew/drc/rule_editor/drc_re_abs_length_two_constraint_data.h:153
 msgid "Allowed deviation above or below the optimum length"
-msgstr ""
+msgstr "最优长度的允许偏差"
 
 #: pcbnew/drc/rule_editor/drc_re_abs_length_two_constraint_data.h:85
 msgid "Optimum Length must be greater than 0"
@@ -60571,22 +60311,20 @@ msgid "Tolerance must be greater than or equal to 0"
 msgstr "容差必须大于或等于 0"
 
 #: pcbnew/drc/rule_editor/drc_re_abs_length_two_constraint_data.h:93
-#, fuzzy
 msgid "Tolerance is too large: resulting minimum length is negative"
-msgstr "容差过大: 计算出的最小长度不是正值"
+msgstr "容差过大: 计算出的最小长度为负"
 
 #: pcbnew/drc/rule_editor/drc_re_abs_length_two_constraint_data.h:155
 msgid "Maximum length difference between matched tracks"
-msgstr ""
+msgstr "匹配走线之间的最大长度差"
 
 #: pcbnew/drc/rule_editor/drc_re_abs_length_two_constraint_data.h:156
 msgid "Within diff pairs"
 msgstr "差分对内"
 
 #: pcbnew/drc/rule_editor/drc_re_abs_length_two_constraint_data.h:157
-#, fuzzy
 msgid "Limit skew between the two tracks of each differential pair"
-msgstr "调整差分对布线歪斜/相位"
+msgstr "限制每个差分对两条走线之间的 skew"
 
 #: pcbnew/drc/rule_editor/drc_re_abs_length_two_constraint_data.h:215
 msgid "At least one constraint must be defined"
@@ -60597,9 +60335,8 @@ msgid "Maximum Skew must be greater than or equal to 0"
 msgstr "最大 skew 必须大于或等于 0"
 
 #: pcbnew/drc/rule_editor/drc_re_abs_length_two_overlay_panel.cpp:91
-#, fuzzy
 msgid "Time domain (ps)"
-msgstr "时域参数"
+msgstr "时域 (ps)"
 
 #: pcbnew/drc/rule_editor/drc_re_abs_length_two_overlay_panel.cpp:92
 msgid "The values are picoseconds instead of a length"
@@ -60642,9 +60379,8 @@ msgid "Allow All"
 msgstr "全部允许"
 
 #: pcbnew/drc/rule_editor/drc_re_allowed_orientation_constraint_data.h:69
-#, fuzzy
 msgid "Allow footprints at any orientation"
-msgstr "在电路板的顶层显示封装"
+msgstr "允许以任意角度放置封装"
 
 #: pcbnew/drc/rule_editor/drc_re_allowed_orientation_constraint_data.h:112
 msgid "At least one orientation must be selected"
@@ -60893,24 +60629,20 @@ msgid "Numeric input value must be greater than 0"
 msgstr "输入数值必须大于 0"
 
 #: pcbnew/drc/rule_editor/drc_re_numeric_input_overlay_panel.cpp:151
-#, fuzzy
 msgid "Value is required."
-msgstr "必须选择层。"
+msgstr "必须输入数值。"
 
 #: pcbnew/drc/rule_editor/drc_re_numeric_input_overlay_panel.cpp:153
-#, fuzzy
 msgid "Value must be a number."
-msgstr "缩放比例值必须为正数。"
+msgstr "数值必须是数字。"
 
 #: pcbnew/drc/rule_editor/drc_re_numeric_input_overlay_panel.cpp:156
-#, fuzzy
 msgid "Value must be a whole number."
-msgstr "缩放比例值必须为正数。"
+msgstr "数值必须是整数。"
 
 #: pcbnew/drc/rule_editor/drc_re_numeric_input_overlay_panel.cpp:159
-#, fuzzy
 msgid "Value must be greater than 0."
-msgstr "半径必须大于 0"
+msgstr "数值必须大于 0。"
 
 #: pcbnew/drc/rule_editor/drc_re_permitted_layers_constraint_data.h:53
 msgid "Allow top Layer"
@@ -61282,24 +61014,23 @@ msgid "DESCRIPTION"
 msgstr ""
 
 #: pcbnew/drill/drill_chart_template.cpp:122
-#, fuzzy, c-format
+#, c-format
 msgid "Cannot write '%s'."
-msgstr "无法读取文件 '%s'。"
+msgstr "无法写入 '%s'。"
 
 #: pcbnew/drill/drill_chart_template.cpp:134
-#, fuzzy, c-format
+#, c-format
 msgid "Error writing '%s'."
-msgstr "写入文件 '%s' 时出错。"
+msgstr "写入 '%s' 时出错。"
 
 #: pcbnew/drill/drill_chart_template.cpp:164
-#, fuzzy, c-format
+#, c-format
 msgid "Cannot read '%s'."
-msgstr "无法读取文件 '%s'。"
+msgstr "无法读取 '%s'。"
 
 #: pcbnew/drill/drill_chart_template.cpp:175
-#, fuzzy
 msgid "Template is not a JSON object."
-msgstr "模板名称不能为空。"
+msgstr "模板不是 JSON 对象。"
 
 #: pcbnew/drill/drill_chart_template.cpp:243
 #, fuzzy
@@ -61387,19 +61118,18 @@ msgid "Exported extruded body for footprint %s"
 msgstr "为此封装启用拉伸 3D 模型"
 
 #: pcbnew/exporters/export_idf.cpp:1105
-#, fuzzy
 msgid "Exporting board shape"
-msgstr "导出电路板叠层表"
+msgstr "正在导出电路板外框"
 
 #: pcbnew/exporters/export_idf.cpp:1145
-#, fuzzy, c-format
+#, c-format
 msgid "Wrote IDF board file to %s"
-msgstr "写板文件：\"%s\""
+msgstr "已将 IDF 电路板文件写入 %s"
 
 #: pcbnew/exporters/export_idf.cpp:1147
-#, fuzzy, c-format
+#, c-format
 msgid "Wrote IDF library file to %s"
-msgstr "写板文件：\"%s\""
+msgstr "已将 IDF 库文件写入 %s"
 
 #: pcbnew/exporters/exporter_vrml.cpp:805
 msgid "VRML Export Failed: Could not add holes to contours."
@@ -61960,7 +61690,7 @@ msgstr "PCB 板面"
 
 #: pcbnew/footprint.cpp:2683
 msgid "Back (Flipped)"
-msgstr "背面(翻转)"
+msgstr "背面 (翻转)"
 
 #: pcbnew/footprint.cpp:2704
 msgid "autoplaced"
@@ -62010,15 +61740,13 @@ msgstr "在电镀孔 (PTH) 上使用缓释热焊盘 (花焊盘)"
 
 #: pcbnew/footprint.cpp:5255 pcbnew/widgets/pcb_properties_panel.cpp:991
 #: pcbnew/widgets/pcb_properties_panel.cpp:1101
-#, fuzzy
 msgid "Scale X"
-msgstr "比例"
+msgstr "X 比例"
 
 #: pcbnew/footprint.cpp:5259 pcbnew/widgets/pcb_properties_panel.cpp:991
 #: pcbnew/widgets/pcb_properties_panel.cpp:1102
-#, fuzzy
 msgid "Scale Y"
-msgstr "比例"
+msgstr "Y 比例"
 
 #: pcbnew/footprint.cpp:5293
 msgid "Footprint Type"
@@ -62177,9 +61905,9 @@ msgid "Cannot reconcile imported footprints: no KiCad footprint writer."
 msgstr "无法移除未使用的封装 %s (封装已锁定)。"
 
 #: pcbnew/footprint_import_reconciler.cpp:580
-#, fuzzy, c-format
+#, c-format
 msgid "Error writing imported footprint cache '%s': %s"
-msgstr "写入钻孔报告文件 '%s' 时出错"
+msgstr "写入导入封装缓存 '%s' 时出错: %s"
 
 #: pcbnew/footprint_import_reconciler.cpp:602
 #, c-format
@@ -62300,9 +62028,9 @@ msgid "Update board footprints to link to exported footprints"
 msgstr "更新电路板中的封装以链接到已导出的封装"
 
 #: pcbnew/footprint_libraries_utils.cpp:898
-#, fuzzy, c-format
+#, c-format
 msgid "Footprint '%s' could not be saved to library '%s'."
-msgstr "在库 '%2$s' 中找不到封装 '%1$s'"
+msgstr "无法将封装 '%s' 保存到库 '%s'。"
 
 #: pcbnew/footprint_libraries_utils.cpp:929
 #: pcbnew/footprint_viewer_frame.cpp:748
@@ -62381,9 +62109,8 @@ msgstr ""
 "数字的术语也将与焊盘数量匹配。"
 
 #: pcbnew/footprint_wizard.cpp:119
-#, fuzzy
 msgid "could not parse wizard info"
-msgstr "无法读取文件 "
+msgstr "无法解析向导信息"
 
 #: pcbnew/footprint_wizard.cpp:133 pcbnew/footprint_wizard.cpp:153
 msgid "Unexpected error with footprint wizard"
@@ -62461,9 +62188,9 @@ msgid "current length"
 msgstr "当前长度"
 
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2555
-#, fuzzy, c-format
+#, c-format
 msgid "Skew: %s"
-msgstr "目标 skew: %s"
+msgstr "Skew: %s"
 
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2555
 #, c-format
@@ -62886,9 +62613,8 @@ msgid "Footprint..."
 msgstr "封装..."
 
 #: pcbnew/menubar_footprint_editor.cpp:77
-#, fuzzy
 msgid "Footprint as &SVG..."
-msgstr "封装..."
+msgstr "导出封装为 &SVG..."
 
 #: pcbnew/menubar_footprint_editor.cpp:78
 msgid "View as &PNG..."
@@ -64295,9 +64021,8 @@ msgid "Enter a positive length for a driving dimension"
 msgstr ""
 
 #: pcbnew/pcb_dimension.cpp:2235 pcbnew/widgets/pcb_properties_panel.cpp:1230
-#, fuzzy
 msgid "Value Mode"
-msgstr "虚拟模型"
+msgstr "数值模式"
 
 #: pcbnew/pcb_dimension.cpp:2263
 msgid "Units Format"
@@ -64312,9 +64037,8 @@ msgid "Arrow Direction"
 msgstr "箭头方向"
 
 #: pcbnew/pcb_dimension.cpp:2287
-#, fuzzy
 msgid "Arrow Length"
-msgstr "箭头长度:"
+msgstr "箭头长度"
 
 #: pcbnew/pcb_dimension.cpp:2293
 #, fuzzy
@@ -64322,9 +64046,8 @@ msgid "Extension Line Offset"
 msgstr "尺寸界线偏移:"
 
 #: pcbnew/pcb_dimension.cpp:2301
-#, fuzzy
 msgid "Text Position"
-msgstr "文字位置 :"
+msgstr "文字位置"
 
 #: pcbnew/pcb_dimension.cpp:2312
 msgid "Keep Aligned with Dimension"
@@ -64349,22 +64072,20 @@ msgstr "文本框"
 #: pcbnew/pcb_drill_chart.cpp:144
 #, c-format
 msgid "Drill Chart (%d rows)"
-msgstr ""
+msgstr "钻孔表 (%d 行)"
 
 #: pcbnew/pcb_drill_chart.cpp:494
-#, fuzzy
 msgid "Drill Chart Properties"
-msgstr "过孔属性"
+msgstr "钻孔表属性"
 
 #: pcbnew/pcb_drill_chart.cpp:496
-#, fuzzy
 msgid "Show Totals"
-msgstr "显示详情"
+msgstr "显示总计"
 
 #: pcbnew/pcb_drill_map.cpp:211
-#, fuzzy, c-format
+#, c-format
 msgid "Drill Map on %s"
-msgstr "钻孔"
+msgstr "%s 上的钻孔图"
 
 #: pcbnew/pcb_drill_map.cpp:219
 #, fuzzy
@@ -64372,9 +64093,8 @@ msgid "Spans"
 msgstr "西班牙语"
 
 #: pcbnew/pcb_drill_map.cpp:383
-#, fuzzy
 msgid "Drill Map Properties"
-msgstr "过孔属性"
+msgstr "钻孔图属性"
 
 #: pcbnew/pcb_drill_map.cpp:387 pcbnew/zone_layer_properties_grid.h:49
 msgid "Offset X"
@@ -64385,9 +64105,8 @@ msgid "Offset Y"
 msgstr "Y 偏移"
 
 #: pcbnew/pcb_drill_map.cpp:397
-#, fuzzy
 msgid "Symbol Size"
-msgstr "符号字段"
+msgstr "符号大小"
 
 #: pcbnew/pcb_drill_map.cpp:406 pcbnew/widgets/pcb_properties_panel.cpp:1421
 #, fuzzy
@@ -64636,7 +64355,7 @@ msgstr "未知的电路板单位 %d"
 
 #: pcbnew/pcb_io/allegro/convert/allegro_parser.cpp:2728
 msgid "Parsing Allegro objects"
-msgstr "解析 Allegro 对象"
+msgstr "正在解析 Allegro 对象"
 
 #: pcbnew/pcb_io/allegro/convert/allegro_parser.cpp:2937
 #, c-format
@@ -64659,9 +64378,9 @@ msgid "File is empty: %s"
 msgstr "文件为空: %s"
 
 #: pcbnew/pcb_io/allegro/pcb_io_allegro.cpp:157
-#, fuzzy, c-format
+#, c-format
 msgid "Failed to load Allegro board from file: %s"
-msgstr "无法根据 Allegro 数据构建电路板"
+msgstr "从文件加载 Allegro 电路板失败: %s"
 
 #: pcbnew/pcb_io/allegro/pcb_io_allegro.cpp:196
 msgid "Failed to build board from Allegro data"
@@ -64737,7 +64456,7 @@ msgstr ""
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:2536
 msgid "Loading netclasses..."
-msgstr "正加载网络类..."
+msgstr "正在加载网络类..."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:2562
 #, c-format
@@ -64748,12 +64467,12 @@ msgstr "发现多个名称为 '%s' 的 Altium 网络类。将只导入第一个�
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:2606
 msgid "Loading components..."
-msgstr "正加载元件..."
+msgstr "正在加载元件..."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:2693
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:2764
 msgid "Loading component 3D models..."
-msgstr "正加载元件 3D 模型..."
+msgstr "正在加载元件 3D 模型..."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:2889
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:2996
@@ -64770,7 +64489,7 @@ msgstr ""
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:3232
 msgid "Loading dimension drawings..."
-msgstr "正加载测量标注图形..."
+msgstr "正在加载测量标注图形..."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:3249
 msgid "Ignored Angular dimension (not yet supported)."
@@ -64814,7 +64533,7 @@ msgstr "Altium 网络 %zu 未被命名; 已导入为 '%s'。"
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:3541
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:3847
 msgid "Loading polygons..."
-msgstr "正加载多边形..."
+msgstr "正在加载多边形..."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:3552
 #, c-format
@@ -64830,7 +64549,7 @@ msgstr "多边形外框数量为 %d, 应当为 1。"
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:3718
 msgid "Loading rules..."
-msgstr "加载规则中..."
+msgstr "正在加载规则..."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:3809
 #, c-format
@@ -64901,7 +64620,7 @@ msgstr "加载弧中..."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:4732
 msgid "Loading pads..."
-msgstr "加载焊盘中..."
+msgstr "正在加载焊盘..."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:4925
 #, c-format
@@ -65028,7 +64747,7 @@ msgstr "非铜焊盘 %s 使用了未知的焊盘形状。"
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:5504
 msgid "Loading vias..."
-msgstr "加载过孔中..."
+msgstr "正在加载过孔..."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:5576
 #, c-format
@@ -65038,7 +64757,7 @@ msgstr "来自层 %d <-> %d 的过孔使用非铜层, KiCad 不支持这种情�
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:5646
 msgid "Loading tracks..."
-msgstr "加载走线中..."
+msgstr "正在加载走线..."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:5881
 msgid "Loading unicode strings..."
@@ -65051,7 +64770,7 @@ msgstr "导入了 %d 条长度调整规则。"
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:6392
 msgid "Loading text..."
-msgstr "加载文本中..."
+msgstr "正在加载文本..."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:6689
 #, c-format
@@ -65060,7 +64779,7 @@ msgstr "未知的文本框对齐方式 %d, aText %s"
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:6871
 msgid "Loading rectangles..."
-msgstr "加载矩形中..."
+msgstr "正在加载矩形..."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:7147
 msgid "Ignored a keep-out area with no restrictions."
@@ -65075,9 +64794,9 @@ msgid "Altium Circuit Studio PCB files"
 msgstr "Altium Circuit Studio PCB 文件"
 
 #: pcbnew/pcb_io/altium/pcb_io_altium_designer.cpp:374
-#, fuzzy, c-format
+#, c-format
 msgid "Component name not found: '%s'"
-msgstr "元件 %s 没有找到"
+msgstr "找不到元件名称: '%s'"
 
 #: pcbnew/pcb_io/altium/pcb_io_altium_designer.cpp:400
 #, c-format
@@ -65806,14 +65525,12 @@ msgstr "从库 '%2$s' 加载封装 %1$s 时出错: %3$s"
 
 #: pcbnew/pcb_io/easyedapro/pcb_io_easyedapro.cpp:196
 #: pcbnew/pcb_io/easyedapro/pcb_io_easyedapro_v3.cpp:304
-#, fuzzy
 msgid "No PCB was found in the project to import."
-msgstr "在封装中找不到数据手册。"
+msgstr "在工程中未找到可导入的 PCB。"
 
 #: pcbnew/pcb_io/easyedapro/pcb_io_easyedapro.cpp:201
-#, fuzzy
 msgid "Failed to load the project data."
-msgstr "加载 %s 的工程失败"
+msgstr "加载工程数据失败。"
 
 #: pcbnew/pcb_io/easyedapro/pcb_io_easyedapro.cpp:452
 #: pcbnew/pcb_io/easyedapro/pcb_io_easyedapro.cpp:502
@@ -65868,17 +65585,17 @@ msgstr ""
 #: pcbnew/pcb_io/easypc/easypc_pcb_items.cpp:70
 #, c-format
 msgid "Easy-PC length %lld is outside KiCad's range"
-msgstr ""
+msgstr "Easy-PC 长度 %lld 超出 KiCad 的范围"
 
 #: pcbnew/pcb_io/easypc/easypc_pcb_items.cpp:279
-#, fuzzy, c-format
+#, c-format
 msgid "Unsupported Easy-PC pad shape %d."
-msgstr "不支持的过孔形状: %s。"
+msgstr "不支持的 Easy-PC 焊盘形状 %d。"
 
 #: pcbnew/pcb_io/easypc/easypc_pcb_items.cpp:468
 #, c-format
 msgid "Easy-PC coordinate (%.0f, %.0f) is outside KiCad's range"
-msgstr ""
+msgstr "Easy-PC 坐标 (%.0f, %.0f) 超出 KiCad 的范围"
 
 #: pcbnew/pcb_io/easypc/easypc_pcb_items.cpp:577
 #, fuzzy, c-format
@@ -65888,25 +65605,20 @@ msgstr "不支持的元件类型 '%s'。"
 #: pcbnew/pcb_io/easypc/easypc_pcb_items.cpp:1040
 #, c-format
 msgid "Easy-PC symbol '%s' pad %d has no pad style"
-msgstr ""
+msgstr "Easy-PC 符号 '%s' 的焊盘 %d 没有焊盘样式"
 
 #: pcbnew/pcb_io/easypc/pcb_io_easypc.cpp:83
-#, fuzzy, c-format
+#, c-format
 msgid "'%s' is not an Easy-PC PCB symbol library"
-msgstr ""
-"'%s' 不是一个有效的符号库表\n"
-"\n"
-"%s"
+msgstr "'%s' 不是 Easy-PC PCB 符号库"
 
 #: pcbnew/pcb_io/easypc/pcb_io_easypc.h:49
-#, fuzzy
 msgid "Easy-PC and DesignSpark PCB files"
-msgstr "Altium Designer PCB 文件"
+msgstr "Easy-PC 和 DesignSpark PCB 文件"
 
 #: pcbnew/pcb_io/easypc/pcb_io_easypc.h:54
-#, fuzzy
 msgid "Easy-PC and DesignSpark PCB symbol libraries"
-msgstr "KiCad 旧版符号库文件"
+msgstr "Easy-PC 和 DesignSpark PCB 符号库"
 
 #: pcbnew/pcb_io/fabmaster/import_fabmaster.cpp:260
 #, c-format
@@ -66131,7 +65843,7 @@ msgstr "过孔标记包含 %d 个参数, 预期至少 10 个。"
 
 #: pcbnew/pcb_io/geda/pcb_io_geda.h:64
 msgid "gEDA / Lepton EDA PCB board file"
-msgstr "gEDA / Lepton EDA PCB 板文件"
+msgstr "gEDA / Lepton EDA PCB 电路板文件"
 
 #: pcbnew/pcb_io/geda/pcb_io_geda.h:74
 msgid "gEDA / Lepton EDA PCB footprint file"
@@ -66250,9 +65962,9 @@ msgid "Generating physical netlist"
 msgstr "正在生成物理网表"
 
 #: pcbnew/pcb_io/ipc2581/pcb_io_ipc2581.cpp:3968
-#, fuzzy, c-format
+#, c-format
 msgid "Exporting layer %s, net %s"
-msgstr "导出层 %s, 网络 %s"
+msgstr "正在导出层 %s, 网络 %s"
 
 #: pcbnew/pcb_io/ipc2581/pcb_io_ipc2581.cpp:4010
 msgid "Via uses unsupported padstack; omitted from drill data."
@@ -66269,9 +65981,8 @@ msgid ""
 msgstr "IPC-2581 revision B 不支持泪滴; 已作为填充区导出。"
 
 #: pcbnew/pcb_io/ipc2581/pcb_io_ipc2581.cpp:4524
-#, fuzzy
 msgid "Generating vendor list"
-msgstr "生成 content section"
+msgstr "正在生成供应商列表"
 
 #: pcbnew/pcb_io/ipc2581/pcb_io_ipc2581.cpp:4744
 #, fuzzy, c-format
@@ -66416,9 +66127,9 @@ msgid "unknown pad attribute: %d"
 msgstr "未知焊盘属性：%d"
 
 #: pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.cpp:1998
-#, fuzzy, c-format
+#, c-format
 msgid "unknown pad property: %d"
-msgstr "未知焊盘类型: %d"
+msgstr "未知焊盘属性: %d"
 
 #: pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.cpp:3244
 #: pcbnew/pcb_io/kicad_sexpr/writers/pcb_writer_v10.cpp:2275
@@ -66665,17 +66376,16 @@ msgid ""
 msgstr "元件 '%s' 转换后的位号存在歧义; 已重命名为 '%s' 以供 ODB++ 导出。"
 
 #: pcbnew/pcb_io/odbpp/odb_entity.cpp:409
-#, fuzzy
 msgid "Failed to generate ODB++ metadata."
-msgstr "图像数据读取失败。"
+msgstr "生成 ODB++ 元数据失败。"
 
 #: pcbnew/pcb_io/odbpp/odb_entity.cpp:623
 msgid "ODB++ layer name override is empty or collides; using automatic name."
-msgstr ""
+msgstr "ODB++ 层名覆写为空或冲突; 将使用自动名称。"
 
 #: pcbnew/pcb_io/odbpp/odb_entity.cpp:647
 msgid "Invalid ODB++ layer type override; using automatic type."
-msgstr ""
+msgstr "ODB++ 层类型覆写无效; 将使用自动类型。"
 
 #: pcbnew/pcb_io/odbpp/odb_entity.cpp:704
 msgid "ODB++ partial drill layer omitted because a span layer is excluded."
@@ -66691,9 +66401,8 @@ msgid "Board outline is not closed; ODB++ rout layer has no board contour."
 msgstr ""
 
 #: pcbnew/pcb_io/odbpp/odb_export_job.cpp:148
-#, fuzzy
 msgid "Output path is not a directory"
-msgstr "输出文件或目录"
+msgstr "输出路径不是目录"
 
 #: pcbnew/pcb_io/odbpp/odb_export_job.cpp:165
 #, fuzzy
@@ -66701,24 +66410,22 @@ msgid "Output directory is not an ODB++ product"
 msgstr "所选目录不是 Git 工程。"
 
 #: pcbnew/pcb_io/odbpp/odb_export_job.cpp:187
-#, fuzzy, c-format
+#, c-format
 msgid "Output directory contains unrelated entry '%s'"
-msgstr "已创建输出目录 '%s'。"
+msgstr "输出目录包含无关条目 '%s'"
 
 #: pcbnew/pcb_io/odbpp/odb_export_job.cpp:202
-#, fuzzy
 msgid "Output directory contains the source board"
-msgstr "已创建输出目录 '%s'。"
+msgstr "输出目录包含源电路板文件"
 
 #: pcbnew/pcb_io/odbpp/odb_export_job.cpp:226
-#, fuzzy, c-format
+#, c-format
 msgid "Output directory contains project file '%s'"
-msgstr "已创建输出目录 '%s'。"
+msgstr "输出目录包含工程文件 '%s'"
 
 #: pcbnew/pcb_io/odbpp/odb_export_job.cpp:274
-#, fuzzy
 msgid "Cannot create temporary backup path"
-msgstr "无法创建临时输出目录。"
+msgstr "无法创建临时备份路径"
 
 #: pcbnew/pcb_io/odbpp/odb_export_job.cpp:305
 #, fuzzy, c-format
@@ -66731,7 +66438,7 @@ msgid "No board for ODB++ export."
 msgstr "ODB++ 导出"
 
 #: pcbnew/pcb_io/odbpp/odb_export_job.cpp:420
-#, fuzzy, c-format
+#, c-format
 msgid "Output file '%s' already exists. Do you want to overwrite it?"
 msgstr "输出文件 '%s' 已存在, 是否覆盖?"
 
@@ -67984,9 +67691,8 @@ msgid "Via Properties"
 msgstr "过孔属性"
 
 #: pcbnew/pcb_track.cpp:3640
-#, fuzzy
 msgid "Automatically Update Net"
-msgstr "通过网自动更新"
+msgstr "自动更新网络"
 
 #: pcbnew/pcb_track.cpp:3652 pcbnew/widgets/pcb_properties_panel.cpp:1367
 msgid "Layer Top"
@@ -68001,34 +67707,28 @@ msgid "Via Type"
 msgstr "过孔类型"
 
 #: pcbnew/pcb_track.cpp:3663
-#, fuzzy
 msgid "Front Tenting"
 msgstr "顶层盖油"
 
 #: pcbnew/pcb_track.cpp:3666
-#, fuzzy
 msgid "Back Tenting"
 msgstr "底层盖油"
 
 #: pcbnew/pcb_track.cpp:3669
-#, fuzzy
 msgid "Front Covering"
-msgstr "顶部覆孔"
+msgstr "顶层覆孔"
 
 #: pcbnew/pcb_track.cpp:3672
-#, fuzzy
 msgid "Back Covering"
-msgstr "底部覆孔"
+msgstr "底层覆孔"
 
 #: pcbnew/pcb_track.cpp:3675
-#, fuzzy
 msgid "Front Plugging"
-msgstr "顶部塞孔"
+msgstr "顶层塞孔"
 
 #: pcbnew/pcb_track.cpp:3678
-#, fuzzy
 msgid "Back Plugging"
-msgstr "底部塞孔"
+msgstr "底层塞孔"
 
 #: pcbnew/pcb_track.cpp:3681
 msgid "Capping"
@@ -68141,14 +67841,14 @@ msgid "Missing diff-pair name argument to %s."
 msgstr "缺少 %s 的差分对名参数。"
 
 #: pcbnew/pcbexpr_functions.cpp:1509
-#, fuzzy, c-format
+#, c-format
 msgid "Missing net-chain name argument to %s"
-msgstr "缺少 %s 的层名参数。"
+msgstr "缺少 %s 的网络链名参数"
 
 #: pcbnew/pcbexpr_functions.cpp:1581
-#, fuzzy, c-format
+#, c-format
 msgid "Missing netclass name argument to %s"
-msgstr "缺少 %s 的层名参数。"
+msgstr "缺少 %s 的网络类名参数"
 
 #: pcbnew/pcbexpr_functions.cpp:1643
 #, c-format
@@ -68156,19 +67856,19 @@ msgid "Missing field name argument to %s."
 msgstr "缺少 %s 的字段名参数。"
 
 #: pcbnew/pcbexpr_functions.cpp:1706 pcbnew/pcbexpr_functions.cpp:1748
-#, fuzzy, c-format
+#, c-format
 msgid "Missing netclass name argument to %s."
-msgstr "缺少 %s 的层名参数。"
+msgstr "缺少 %s 的网络类名参数。"
 
 #: pcbnew/pcbexpr_functions.cpp:1787
-#, fuzzy, c-format
+#, c-format
 msgid "Missing component class name argument to %s."
-msgstr "hasComponentClass() 缺少组件类名参数"
+msgstr "缺少 %s 的元件类名参数。"
 
 #: pcbnew/pcbexpr_functions.cpp:1837 pcbnew/pcbexpr_functions.cpp:1881
-#, fuzzy, c-format
+#, c-format
 msgid "Missing property name argument to %s."
-msgstr "缺少 %s 的组名参数。"
+msgstr "缺少 %s 的属性名参数。"
 
 #: pcbnew/pcbnew.cpp:1363 pcbnew/pcbnew.cpp:1373
 msgid "Loading Footprint Libraries"
@@ -68230,14 +67930,13 @@ msgid "Successfully created genCAD file\n"
 msgstr "成功创建 genCAD 文件\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:2007
-#, fuzzy, c-format
+#, c-format
 msgid "Export failed: %s\n"
-msgstr "IDF 导出失败:\n"
+msgstr "导出失败: %s\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:2013
-#, fuzzy
 msgid "Successfully created Specctra DSN file\n"
-msgstr "成功创建 genCAD 文件\n"
+msgstr "成功创建 Specctra DSN 文件\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:2083 pcbnew/pcbnew_jobs_handler.cpp:2193
 #, c-format
@@ -68347,14 +68046,12 @@ msgid "Failed to create IPC-D-356 file\n"
 msgstr "创建 IPC-D-356 文件失败\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:3228
-#, fuzzy
 msgid "Internal error\n"
-msgstr "内部错误"
+msgstr "内部错误\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:3237
-#, fuzzy
 msgid "Successfully created IDFv3 files\n"
-msgstr "成功创建 svg 文件"
+msgstr "成功创建 IDFv3 文件\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:3328
 msgid "Successfully saved board file using the latest format\n"
@@ -68374,37 +68071,34 @@ msgid "The board has no variant data. The base board is exported.\n"
 msgstr ""
 
 #: pcbnew/pcbnew_jobs_handler.cpp:3502
-#, fuzzy, c-format
+#, c-format
 msgid "The board has no variant named '%s'.\n"
-msgstr "未知的电路板单位 %d"
+msgstr "电路板没有名为 '%s' 的变体。\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:3528
 msgid "Cannot export: the board uses features the target cannot represent.\n"
-msgstr ""
+msgstr "无法导出: 电路板使用了目标版本无法表示的特性。\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:3550
-#, fuzzy
 msgid "Could not create the output folder.\n"
-msgstr "无法创建输出目录: %s\n"
+msgstr "无法创建输出文件夹。\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:3571 pcbnew/pcbnew_jobs_handler.cpp:3587
-#, fuzzy
 msgid "Could not export the downgraded board.\n"
-msgstr "无法获取仓库 HEAD。"
+msgstr "无法导出降级后的电路板。\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:3618
-#, fuzzy, c-format
+#, c-format
 msgid "Saved downgraded board to '%s'\n"
-msgstr "成功将导出的电路板保存到 '%s'\n"
+msgstr "已将降级后的电路板保存到 '%s'\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:3626
 msgid "A board input is required for a library copy export.\n"
 msgstr ""
 
 #: pcbnew/pcbnew_jobs_handler.cpp:3672
-#, fuzzy
 msgid "Downgraded footprint libraries\n"
-msgstr "管理封装库..."
+msgstr "已降级封装库\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:3677
 #, fuzzy
@@ -68412,11 +68106,13 @@ msgid "the footprint libraries"
 msgstr "管理封装库..."
 
 #: pcbnew/pcbnew_jobs_handler.cpp:3679
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "Error exporting '%s'.\n"
 "%s"
-msgstr "写入文件 '%s' 时出错。"
+msgstr ""
+"导出 '%s' 时出错。\n"
+"%s"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:3832
 #, c-format
@@ -68456,14 +68152,14 @@ msgid ""
 msgstr ""
 
 #: pcbnew/pcbnew_jobs_handler.cpp:4059
-#, fuzzy, c-format
+#, c-format
 msgid "Unexpected cancellation: %s\n"
-msgstr "文件扩展名“%s”无效。"
+msgstr "意外取消: %s\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:4065
-#, fuzzy, c-format
+#, c-format
 msgid "Failed to load board: %s\n"
-msgstr "电路板加载失败\n"
+msgstr "电路板加载失败: %s\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:4094
 #, c-format
@@ -68926,14 +68622,12 @@ msgid "Track violates DRC."
 msgstr "走线违反 DRC。"
 
 #: pcbnew/router/router_tool.cpp:2926
-#, fuzzy
 msgid "The selection contains items that cannot be dragged."
-msgstr "所选部分不包含带标签网络的项目。"
+msgstr "所选内容中包含无法拖动的项目。"
 
 #: pcbnew/router/router_tool.cpp:3163
-#, fuzzy
 msgid "Nothing in the selection can be dragged."
-msgstr "缩放至鼠标框选区域"
+msgstr "所选内容中没有任何可拖动的项目。"
 
 #: pcbnew/router/router_tool.cpp:3192
 #, c-format
@@ -69829,9 +69523,8 @@ msgstr "无约束的"
 
 #: pcbnew/tools/constraint_edit_tool.cpp:218
 #: pcbnew/widgets/constraint_list_view.cpp:96
-#, fuzzy
 msgid "Redundant"
-msgstr "移除多余的通孔"
+msgstr "冗余"
 
 #: pcbnew/tools/constraint_edit_tool.cpp:220
 #: pcbnew/widgets/constraint_list_view.cpp:40
@@ -70015,7 +69708,7 @@ msgstr "放置点"
 
 #: pcbnew/tools/drawing_tool.cpp:1796
 msgid "Draw Barcode"
-msgstr "绘制条形码"
+msgstr "绘制条码"
 
 #: pcbnew/tools/drawing_tool.cpp:2082
 msgid "Draw Dimension"
@@ -70395,9 +70088,8 @@ msgid "That shape is too small or too near a full circle to work with."
 msgstr ""
 
 #: pcbnew/tools/graphic_edit_tool.cpp:132
-#, fuzzy
 msgid "That shape is locked."
-msgstr "选择的项目被锁定。"
+msgstr "该形状已被锁定。"
 
 #: pcbnew/tools/graphic_edit_tool.cpp:158
 #, fuzzy
@@ -70405,18 +70097,16 @@ msgid "There is nothing to reach in that direction."
 msgstr "没有处理此文件类型的插件。"
 
 #: pcbnew/tools/graphic_edit_tool.cpp:159 pcbnew/tools/pcb_actions.cpp:1189
-#, fuzzy
 msgid "Extend Line or Arc"
-msgstr "延长线段至相交"
+msgstr "延长线或圆弧"
 
 #: pcbnew/tools/graphic_edit_tool.cpp:170
 msgid "Nothing crosses the shape here."
-msgstr ""
+msgstr "此处没有图形与该形状相交。"
 
 #: pcbnew/tools/graphic_edit_tool.cpp:171 pcbnew/tools/pcb_actions.cpp:1196
-#, fuzzy
 msgid "Trim Shape"
-msgstr "起点形状"
+msgstr "修剪形状"
 
 #: pcbnew/tools/item_modification_routine.cpp:154
 msgid "Unable to fillet the selected lines."
@@ -70521,12 +70211,10 @@ msgid "Some of the items could not be outset."
 msgstr "部分项目无法进行外扩。"
 
 #: pcbnew/tools/match_properties.cpp:58
-#, fuzzy
 msgid "Tracks and Arcs"
-msgstr "走线 (弧形)"
+msgstr "走线和弧线"
 
 #: pcbnew/tools/match_properties.cpp:63
-#, fuzzy
 msgid "Text Boxes"
 msgstr "文本框"
 
@@ -70535,9 +70223,8 @@ msgid "Tables"
 msgstr "表"
 
 #: pcbnew/tools/match_properties.cpp:69
-#, fuzzy
 msgid "Table Cells"
-msgstr "单元格"
+msgstr "表格单元格"
 
 #: pcbnew/tools/match_properties.cpp:70
 #, fuzzy
@@ -70559,32 +70246,29 @@ msgid "The source and target have no properties in common."
 msgstr ""
 
 #: pcbnew/tools/match_properties.cpp:479
-#, fuzzy, c-format
+#, c-format
 msgid "Could not apply property '%s' to the target item."
-msgstr "无法查找要合并的提交。"
+msgstr "无法将属性 '%s' 应用到目标项目。"
 
 #: pcbnew/tools/match_properties.cpp:511
-#, fuzzy, c-format
+#, c-format
 msgid "The value for property '%s' is not valid for the target item."
-msgstr "当前配置中未启用封装库 '%s'。"
+msgstr "属性 '%s' 的值对目标项目无效。"
 
 #: pcbnew/tools/match_properties_tool.cpp:58
-#, fuzzy
 msgid "Match Properties Settings"
-msgstr "焊盘属性警告"
+msgstr "匹配属性设置"
 
 #: pcbnew/tools/match_properties_tool.cpp:65
-#, fuzzy, c-format
+#, c-format
 msgid "Properties copied from %s:"
-msgstr "已从 %s 获取。"
+msgstr "从 %s 复制的属性:"
 
 #: pcbnew/tools/match_properties_tool.cpp:140
-#, fuzzy
 msgid "Check All"
-msgstr "检查填充区"
+msgstr "全选"
 
 #: pcbnew/tools/match_properties_tool.cpp:141
-#, fuzzy
 msgid "Uncheck All"
 msgstr "取消全选"
 
@@ -70593,9 +70277,8 @@ msgid "Nothing to copy.  The target already matches the source."
 msgstr ""
 
 #: pcbnew/tools/match_properties_tool.cpp:235 pcbnew/tools/pcb_actions.cpp:1243
-#, fuzzy
 msgid "Match Properties"
-msgstr "基础属性"
+msgstr "匹配属性"
 
 #: pcbnew/tools/match_properties_tool.cpp:248
 msgid "Select one item to copy properties from."
@@ -70812,7 +70495,6 @@ msgstr ""
 "无法自动生成任何布置区, 因为原理图中的层次图纸, 分组和元件类均不超过一个。"
 
 #: pcbnew/tools/multichannel_tool.cpp:4357
-#, fuzzy
 msgid "Auto-generate Placement Rule Areas"
 msgstr "自动生成布置规则域"
 
@@ -70930,25 +70612,23 @@ msgstr "将选中线段锁定为当前长度"
 
 #: pcbnew/tools/pcb_actions.cpp:159
 msgid "Constrain the two selected circles, arcs or ellipses to share a center"
-msgstr ""
+msgstr "将所选两个圆, 圆弧或椭圆约束为同心"
 
 #: pcbnew/tools/pcb_actions.cpp:168
-#, fuzzy
 msgid "Equal Radius"
-msgstr "长轴半径"
+msgstr "等半径"
 
 #: pcbnew/tools/pcb_actions.cpp:169
 msgid "Constrain the two selected circles or arcs to be of equal radius"
-msgstr ""
+msgstr "将所选两个圆或圆弧约束为等半径"
 
 #: pcbnew/tools/pcb_actions.cpp:178
-#, fuzzy
 msgid "Fixed Radius"
-msgstr "圆角半径:"
+msgstr "固定半径"
 
 #: pcbnew/tools/pcb_actions.cpp:179
 msgid "Lock the selected circle or arc to its current radius"
-msgstr ""
+msgstr "将所选圆或圆弧锁定为当前半径"
 
 #: pcbnew/tools/pcb_actions.cpp:188
 #, fuzzy
@@ -71127,18 +70807,16 @@ msgid "Add a board stackup table on a graphic layer"
 msgstr "在图形层上添加电路板叠层表"
 
 #: pcbnew/tools/pcb_actions.cpp:511
-#, fuzzy
 msgid "Add Drill Chart"
-msgstr "添加圆弧"
+msgstr "添加钻孔表"
 
 #: pcbnew/tools/pcb_actions.cpp:512
 msgid "Add a drill chart that tracks the board's holes"
 msgstr ""
 
 #: pcbnew/tools/pcb_actions.cpp:519
-#, fuzzy
 msgid "Add Drill Map"
-msgstr "添加引脚映射"
+msgstr "添加钻孔图"
 
 #: pcbnew/tools/pcb_actions.cpp:520
 msgid "Draw drill symbols at the holes on a documentation layer"
@@ -71652,14 +71330,12 @@ msgid "Export edited footprint to file"
 msgstr "导出编辑的封装到文件"
 
 #: pcbnew/tools/pcb_actions.cpp:1344
-#, fuzzy
 msgid "Export Current Footprint as SVG..."
-msgstr "导出当前封装..."
+msgstr "将当前封装导出为 SVG..."
 
 #: pcbnew/tools/pcb_actions.cpp:1345
-#, fuzzy
 msgid "Export the current footprint to an SVG file"
-msgstr "导出当前封装到文件"
+msgstr "将当前封装导出为 SVG 文件"
 
 #: pcbnew/tools/pcb_actions.cpp:1352
 #, fuzzy
@@ -71691,14 +71367,12 @@ msgid "Show the footprint checker window"
 msgstr "显示封装检查器窗口"
 
 #: pcbnew/tools/pcb_actions.cpp:1385
-#, fuzzy
 msgid "Footprint Users"
-msgstr "封装 %s"
+msgstr "封装使用者"
 
 #: pcbnew/tools/pcb_actions.cpp:1386
-#, fuzzy
 msgid "Show the symbols that use this footprint"
-msgstr "显示封装类型为 '未指定' 的元件的 3D 模型"
+msgstr "显示使用此封装的符号"
 
 #: pcbnew/tools/pcb_actions.cpp:1392
 msgid "Load footprint from current PCB"
@@ -71903,29 +71577,24 @@ msgid ""
 msgstr ""
 
 #: pcbnew/tools/pcb_actions.cpp:1600
-#, fuzzy
 msgid "Add a THT Pad"
-msgstr "添加焊盘"
+msgstr "添加 THT 焊盘"
 
 #: pcbnew/tools/pcb_actions.cpp:1601
-#, fuzzy
 msgid "Add a through-hole pad"
-msgstr "通孔焊盘"
+msgstr "添加通孔焊盘"
 
 #: pcbnew/tools/pcb_actions.cpp:1609
-#, fuzzy
 msgid "Add an SMD Pad"
-msgstr "添加焊盘"
+msgstr "添加 SMD 焊盘"
 
 #: pcbnew/tools/pcb_actions.cpp:1610
-#, fuzzy
 msgid "Add a surface-mount pad"
-msgstr "禁止在贴片焊盘下使用盲孔"
+msgstr "添加贴片焊盘"
 
 #: pcbnew/tools/pcb_actions.cpp:1618
-#, fuzzy
 msgid "Add an NPTH Pad"
-msgstr "添加焊盘"
+msgstr "添加 NPTH 焊盘"
 
 #: pcbnew/tools/pcb_actions.cpp:1619
 #, fuzzy
@@ -72956,7 +72625,7 @@ msgstr "从库中移除所选符号"
 
 #: pcbnew/tools/pcb_actions.cpp:3082
 msgid "Route Single Track"
-msgstr "布线(单端)"
+msgstr "布线 (单端)"
 
 #: pcbnew/tools/pcb_actions.cpp:3083
 msgid "Route tracks"
@@ -72964,7 +72633,7 @@ msgstr "布线"
 
 #: pcbnew/tools/pcb_actions.cpp:3095
 msgid "Route Differential Pair"
-msgstr "布线(差分)"
+msgstr "布线 (差分)"
 
 #: pcbnew/tools/pcb_actions.cpp:3096
 msgid "Route differential pairs"
@@ -73012,7 +72681,7 @@ msgstr "将布线切换到绕走模式"
 
 #: pcbnew/tools/pcb_actions.cpp:3145
 msgid "Cycle Router Mode"
-msgstr "切换布线器模式"
+msgstr "切换布线模式"
 
 #: pcbnew/tools/pcb_actions.cpp:3146
 msgid "Cycle router to the next mode"
@@ -73297,9 +72966,8 @@ msgid "the design block's board layout is empty"
 msgstr "设计图块的电路板布局为空"
 
 #: pcbnew/tools/pcb_control.cpp:1712
-#, fuzzy
 msgid "the group has no items"
-msgstr "分组中没有封装"
+msgstr "分组中没有任何项目"
 
 #: pcbnew/tools/pcb_control.cpp:1717 pcbnew/tools/pcb_control.cpp:1840
 msgid "(unnamed group)"
@@ -73307,7 +72975,7 @@ msgstr "(未命名分组)"
 
 #: pcbnew/tools/pcb_control.cpp:1759
 msgid "the layout could not be copied onto the group"
-msgstr ""
+msgstr "无法将布局复制到分组"
 
 #: pcbnew/tools/pcb_control.cpp:1777
 #, c-format
@@ -73431,9 +73099,8 @@ msgid "No documentation layer is enabled to hold a drill chart."
 msgstr ""
 
 #: pcbnew/tools/pcb_control.cpp:3033
-#, fuzzy
 msgid "Place Drill Chart"
-msgstr "放置所有单元"
+msgstr "放置钻孔表"
 
 #: pcbnew/tools/pcb_control.cpp:3063
 #, c-format
@@ -74841,7 +74508,6 @@ msgid "Squares"
 msgstr "方形"
 
 #: pcbnew/zone.cpp:2361
-#, fuzzy
 msgid "Design Block"
 msgstr "设计图块"
 
@@ -74919,7 +74585,7 @@ msgstr "盗铜线宽"
 
 #: pcbnew/zone.cpp:2610
 msgid "Thieving Stagger"
-msgstr "盗铜错位"
+msgstr "盗铜交错"
 
 #: pcbnew/zone.cpp:2615
 msgid "Thieving Orientation"
