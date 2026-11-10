@@ -46,7 +46,7 @@ msgstr ""
 "Project-Id-Version: KiCad_zh_CN_Master_v0.0.32\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:00-0700\n"
-"PO-Revision-Date: 2026-11-05 06:17+0000\n"
+"PO-Revision-Date: 2026-11-11 11:51+0000\n"
 "Last-Translator: CloverGit <w991593239@163.com>\n"
 "Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/"
 "projects/kicad/v10/zh_Hans/>\n"
@@ -55,7 +55,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.11.1.dev0\n"
+"X-Generator: Weblate 2026.11.2.dev0\n"
 "X-Poedit-KeywordsList: _HKI;_\n"
 "X-Poedit-Basepath: ../../kicad-source-mirror\n"
 "X-Poedit-SourceCharset: UTF-8\n"
@@ -9619,7 +9619,7 @@ msgid ""
 "file: '%s'\n"
 "line: %d"
 msgstr ""
-"无效的封装标识位于\n"
+"无效的封装标识, 位于\n"
 "文件: '%s'\n"
 "行: %d"
 
@@ -9649,7 +9649,7 @@ msgstr "请求中缺少回调 URL。"
 
 #: common/oauth/oauth_loopback_server.cpp:145
 msgid "Unexpected callback path."
-msgstr "未知的回调路径。"
+msgstr "意外的回调路径。"
 
 #: common/oauth/oauth_loopback_server.cpp:153
 msgid "OAuth callback state did not match."
@@ -10164,7 +10164,7 @@ msgstr "KiCad 配置"
 msgid ""
 "Are you sure?  If you cancel KiCad setup, default settings will be chosen "
 "for you."
-msgstr "确定吗? 如果你取消 KiCad 设置, 将为你选择默认设置。"
+msgstr "确定吗? 如果你取消 KiCad 配置, 将为你选择默认设置。"
 
 #: common/startwizard/startwizard_provider_libraries.cpp:162
 msgid "Symbol library table"
@@ -11812,7 +11812,7 @@ msgstr "当前快捷键:"
 
 #: common/widgets/widget_hotkey_list.cpp:133
 msgid "Clear assigned hotkey"
-msgstr "清除分配的快捷键"
+msgstr "清除已分配的快捷键"
 
 #: common/widgets/widget_hotkey_list.cpp:157
 msgid "Set Hotkey"
@@ -11866,7 +11866,7 @@ msgstr "命令"
 
 #: common/widgets/widget_hotkey_list.cpp:531
 msgid "Command (double-click to edit)"
-msgstr "命令（双击编辑）"
+msgstr "命令 (双击编辑)"
 
 #: common/widgets/widget_hotkey_list.cpp:534
 msgid "Hotkey"
@@ -16549,7 +16549,7 @@ msgstr "增量步长:"
 
 #: eeschema/dialogs/dialog_sim_command_base.cpp:222
 msgid "Swap sources"
-msgstr "交换源"
+msgstr "交换信号源"
 
 #: eeschema/dialogs/dialog_sim_command_base.cpp:251
 msgid "Time step:"
@@ -17197,7 +17197,7 @@ msgstr "无法重命名默认变体。"
 
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:2878
 msgid "Enter new variant name:"
-msgstr "输入新变体名称："
+msgstr "输入新变体名称:"
 
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:2878
 msgid "Rename Design Variant"
@@ -18855,7 +18855,7 @@ msgstr "无法打开目标 '%s'"
 #: eeschema/eeschema_jobs_handler.cpp:960
 #, c-format
 msgid "Wrote bill of materials to '%s'."
-msgstr "写入物料清单到 '%s'。"
+msgstr "已将物料清单写入 '%s'。"
 
 #: eeschema/eeschema_jobs_handler.cpp:1017
 #, c-format
@@ -18914,7 +18914,7 @@ msgstr "无法将 ERC 报告保存到 %s\n"
 #: eeschema/eeschema_jobs_handler.cpp:1373
 #, c-format
 msgid "Saved ERC Report to %s\n"
-msgstr "已将 ERC 报告保存到文件 %s\n"
+msgstr "已将 ERC 报告保存到 %s\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:1405
 msgid "Schematic file was not updated\n"
@@ -20476,7 +20476,7 @@ msgstr "保存库表失败。"
 
 #: eeschema/remote_symbol_import_utils.cpp:228
 msgid "Unable to save the downloaded symbol."
-msgstr "无法保存下载的符号。"
+msgstr "无法保存已下载的符号。"
 
 #: eeschema/remote_symbol_import_utils.cpp:249
 msgid "No schematic editor is available for placement."
@@ -20851,7 +20851,7 @@ msgstr "将 %s 的封装分配从「%s」替换为「%s」。"
 #: eeschema/sch_group.cpp:349 pcbnew/pcb_group.cpp:429
 #, c-format
 msgid "Unnamed Group, %zu members"
-msgstr "未命名分组 %zu 成员"
+msgstr "未命名分组, %zu 个成员"
 
 #: eeschema/sch_group.cpp:351 pcbnew/pcb_group.cpp:431
 #, c-format
@@ -21388,9 +21388,9 @@ msgid "Error retrieving data from HTTP library %s: %s"
 msgstr "从 HTTP 库 %s 获取数据时出错: %s"
 
 #: eeschema/sch_io/http_lib/sch_io_http_lib.cpp:518
-#, fuzzy, c-format
+#, c-format
 msgid "Error retrieving part %s from HTTP library: %s"
-msgstr "从 HTTP 库 %s 获取数据时出错: %s"
+msgstr "从 HTTP 库获取元件 %s 时出错: %s"
 
 #: eeschema/sch_io/http_lib/sch_io_http_lib.cpp:593
 #, c-format
@@ -21777,9 +21777,9 @@ msgid "Invalid library ID"
 msgstr "无效的库标识"
 
 #: eeschema/sch_io/ltspice/ltspice_schematic.cpp:132
-#, fuzzy, c-format
+#, c-format
 msgid "Missing '%s' schematic file"
-msgstr "LTspice 原理图文件"
+msgstr "缺少原理图文件 '%s'"
 
 #: eeschema/sch_io/ltspice/ltspice_schematic.cpp:369
 #, c-format
@@ -21842,9 +21842,9 @@ msgid "Missing symbol file '%s.asy', referenced from '%s' at line %d"
 msgstr "封装中缺少符号字段 '%s'"
 
 #: eeschema/sch_io/ltspice/ltspice_schematic.cpp:1004
-#, fuzzy, c-format
+#, c-format
 msgid "Unable to read '%s'"
-msgstr "无法读取文件 '%s'"
+msgstr "无法读取 '%s'"
 
 #: eeschema/sch_io/ltspice/sch_io_ltspice.cpp:129
 #, c-format
@@ -23626,11 +23626,11 @@ msgstr "无效的 Vinl 值。"
 
 #: eeschema/sim/kibis/ibis_parser.cpp:501
 msgid "Invalid R_ref value."
-msgstr "R_ref 值无效。"
+msgstr "无效的 R_ref 值。"
 
 #: eeschema/sim/kibis/ibis_parser.cpp:510
 msgid "Invalid C_ref value."
-msgstr "C_ref 值无效。"
+msgstr "无效的 C_ref 值。"
 
 #: eeschema/sim/kibis/ibis_parser.cpp:519
 msgid "Invalid V_ref value."
@@ -23638,7 +23638,7 @@ msgstr "无效的 V_ref 值。"
 
 #: eeschema/sim/kibis/ibis_parser.cpp:528
 msgid "Invalid V_meas value."
-msgstr "V_meas 值无效。"
+msgstr "无效的 V_meas 值。"
 
 #: eeschema/sim/kibis/ibis_parser.cpp:537
 msgid "Missing or invalid C_comp value."
@@ -24724,7 +24724,7 @@ msgstr "S 参数分析"
 
 #: eeschema/sim/spice_simulator.cpp:67
 msgid "Frequency Content Analysis"
-msgstr "频率内容分析"
+msgstr "频率成分分析"
 
 #: eeschema/sim/spice_value.cpp:399
 msgid "Please, fill required fields"
@@ -25478,7 +25478,7 @@ msgstr "选区模式"
 
 #: eeschema/toolbars_sch_editor.cpp:243 pcbnew/toolbars_pcb_editor.cpp:446
 msgid "Select the current variant to display and edit."
-msgstr "选中当前变体以显示并编辑。"
+msgstr "选择当前变体以显示并编辑。"
 
 #: eeschema/toolbars_sch_editor.cpp:305
 msgid "Add New Design Variant..."
@@ -25510,11 +25510,11 @@ msgstr "保持现有的封装字段可见性"
 
 #: eeschema/tools/assign_footprints.cpp:222
 msgid "Show all footprint fields"
-msgstr "显示封装所有字段"
+msgstr "显示所有封装字段"
 
 #: eeschema/tools/assign_footprints.cpp:223
 msgid "Hide all footprint fields"
-msgstr "隐藏封装所有字段"
+msgstr "隐藏所有封装字段"
 
 #: eeschema/tools/assign_footprints.cpp:225
 msgid "Select the footprint field visibility setting."
@@ -25839,7 +25839,7 @@ msgstr "在编辑器画布上显示选定的符号"
 
 #: eeschema/tools/sch_actions.cpp:211
 msgid "Duplicate Symbol"
-msgstr "创建副本"
+msgstr "创建符号副本"
 
 #: eeschema/tools/sch_actions.cpp:217
 msgid "Rename Symbol..."
@@ -26968,20 +26968,20 @@ msgstr "将所选项目与光标下项目的底边缘对齐"
 #: eeschema/tools/sch_actions.cpp:1590 eeschema/tools/sch_align_tool.cpp:291
 #: pcbnew/tools/align_distribute_tool.cpp:347 pcbnew/tools/pcb_actions.cpp:2271
 msgid "Align to Left"
-msgstr "向左对齐"
+msgstr "左端对齐"
 
 #: eeschema/tools/sch_actions.cpp:1591 pcbnew/tools/pcb_actions.cpp:2272
 msgid "Aligns selected items to the left edge of the item under the cursor"
-msgstr "将所选项目与光标下项目的左边缘对齐"
+msgstr "将所选项目与光标所指项目的左边缘对齐"
 
 #: eeschema/tools/sch_actions.cpp:1598 eeschema/tools/sch_align_tool.cpp:326
 #: pcbnew/tools/align_distribute_tool.cpp:397 pcbnew/tools/pcb_actions.cpp:2278
 msgid "Align to Right"
-msgstr "向右对齐"
+msgstr "右端对齐"
 
 #: eeschema/tools/sch_actions.cpp:1599 pcbnew/tools/pcb_actions.cpp:2279
 msgid "Aligns selected items to the right edge of the item under the cursor"
-msgstr "将所选项目与光标下项目的右边缘对齐"
+msgstr "将所选项目与光标所指项目的右边缘对齐"
 
 #: eeschema/tools/sch_actions.cpp:1606 pcbnew/tools/pcb_actions.cpp:2292
 msgid "Align to Horizontal Center"
@@ -26990,7 +26990,7 @@ msgstr "左右对齐"
 #: eeschema/tools/sch_actions.cpp:1607 pcbnew/tools/pcb_actions.cpp:2293
 msgid ""
 "Aligns selected items to the horizontal center of the item under the cursor"
-msgstr "将所选项目对齐到光标所指的项目的水平中心"
+msgstr "将所选项目对齐到光标所指项目的水平中心"
 
 #: eeschema/tools/sch_actions.cpp:1614 pcbnew/tools/pcb_actions.cpp:2285
 msgid "Align to Vertical Center"
@@ -26999,7 +26999,7 @@ msgstr "上下对齐"
 #: eeschema/tools/sch_actions.cpp:1615 pcbnew/tools/pcb_actions.cpp:2286
 msgid ""
 "Aligns selected items to the vertical center of the item under the cursor"
-msgstr "将所选项目对齐到光标所指的项目的垂直中心"
+msgstr "将所选项目对齐到光标所指项目的垂直中心"
 
 #: eeschema/tools/sch_actions.cpp:1623
 msgid "Save Current Sheet Copy As..."
@@ -28921,9 +28921,9 @@ msgid "Zip file '%s' cannot be opened."
 msgstr "无法打开 Zip 文件 '%s'。"
 
 #: gerbview/files.cpp:481
-#, fuzzy, c-format
+#, c-format
 msgid "Unable to create a temporary file to unzip '%s'."
-msgstr "<b>无法创建临时文件 '%s'</b>"
+msgstr "无法创建临时文件以解压 '%s'。"
 
 #: gerbview/files.cpp:510
 #, c-format
@@ -28936,9 +28936,9 @@ msgid "<b>Unable to create temporary file '%s'.</b>"
 msgstr "<b>无法创建临时文件 '%s'</b>"
 
 #: gerbview/files.cpp:576
-#, fuzzy, c-format
+#, c-format
 msgid "<b>Unable to write temporary file '%s'.</b>"
-msgstr "<b>无法创建临时文件 '%s'</b>"
+msgstr "<b>无法写入临时文件 '%s'。</b>"
 
 #: gerbview/files.cpp:603
 #, c-format
@@ -30716,7 +30716,7 @@ msgstr "符号文件不存在或无法访问\n"
 
 #: kicad/cli/command_sym_upgrade.cpp:39
 msgid "Upgrades the symbol library to the current kicad version format"
-msgstr "将符号库升级为当前版本的 KiCad 符号库格式"
+msgstr "将符号库升级为当前的 KiCad 版本格式"
 
 #: kicad/cli/command_sym_upgrade.cpp:44
 msgid "Forces the symbol library to be resaved regardless of versioning"
@@ -30862,7 +30862,7 @@ msgstr "模板名称不能为空。"
 
 #: kicad/dialogs/dialog_template_selector.cpp:391
 msgid "Could not find user templates directory."
-msgstr "无法找到用户模板目录。"
+msgstr "无法找到自定义模板目录。"
 
 #: kicad/dialogs/dialog_template_selector.cpp:401
 #, c-format
@@ -31497,7 +31497,7 @@ msgstr "正在恢复会话"
 #: kicad/kicad_manager_frame.cpp:1394
 #, c-format
 msgid "Restoring '%s'"
-msgstr "正在恢复 \"%s\""
+msgstr "正在恢复 '%s'"
 
 #: kicad/local_history_pane.cpp:114
 msgid "Moments ago"
@@ -32335,7 +32335,7 @@ msgstr "为此工程禁用 Git 集成"
 #: kicad/project_tree_pane.cpp:1164
 #, c-format
 msgid "Change filename: '%s'"
-msgstr "修改文件名称: \"%s\""
+msgstr "修改文件名称: '%s'"
 
 #: kicad/project_tree_pane.cpp:1166
 msgid "Change filename"
@@ -36946,11 +36946,11 @@ msgstr "变更日志"
 
 #: pcbnew/dialogs/dialog_board_reannotate.cpp:368
 msgid "Front Footprints"
-msgstr "顶部封装"
+msgstr "顶层封装"
 
 #: pcbnew/dialogs/dialog_board_reannotate.cpp:368
 msgid "Back Footprints"
-msgstr "底部封装"
+msgstr "底层封装"
 
 #: pcbnew/dialogs/dialog_board_reannotate.cpp:372
 msgid "(sorted by footprint location)"
@@ -37243,9 +37243,8 @@ msgid "Project is missing or read-only. Some settings will not be editable."
 msgstr "工程缺失或为只读。一些设置将不可编辑。"
 
 #: pcbnew/dialogs/dialog_board_setup.cpp:302
-#, fuzzy
 msgid "Discard changes to custom rules?"
-msgstr "放弃更改"
+msgstr "放弃对自定义规则的更改?"
 
 #: pcbnew/dialogs/dialog_board_setup.cpp:303
 #, fuzzy
@@ -48179,9 +48178,8 @@ msgid "Tolerance must be greater than or equal to 0"
 msgstr "容差必须大于或等于 0"
 
 #: pcbnew/drc/rule_editor/drc_re_abs_length_two_constraint_data.h:96
-#, fuzzy
 msgid "Tolerance is too large: resulting minimum length is negative"
-msgstr "容差过大: 计算出的最小长度不是正值"
+msgstr "容差过大: 计算出的最小长度为负"
 
 #: pcbnew/drc/rule_editor/drc_re_abs_length_two_constraint_data.h:157
 msgid "Within diff pairs"
@@ -48196,9 +48194,8 @@ msgid "Maximum Skew must be greater than or equal to 0"
 msgstr "最大 skew 必须大于或等于 0"
 
 #: pcbnew/drc/rule_editor/drc_re_abs_length_two_overlay_panel.cpp:95
-#, fuzzy
 msgid "Time domain (ps)"
-msgstr "时域参数"
+msgstr "时域 (ps)"
 
 #: pcbnew/drc/rule_editor/drc_re_allowed_orientation_constraint_data.h:64
 msgid "Allow 0°"
@@ -49133,7 +49130,7 @@ msgstr "PCB 板面"
 
 #: pcbnew/footprint.cpp:2204
 msgid "Back (Flipped)"
-msgstr "背面(翻转)"
+msgstr "背面 (翻转)"
 
 #: pcbnew/footprint.cpp:2225
 msgid "autoplaced"
@@ -49352,9 +49349,9 @@ msgid "Cannot reconcile imported footprints: no KiCad footprint writer."
 msgstr "无法移除未使用的封装 %s (封装已锁定)。"
 
 #: pcbnew/footprint_import_reconciler.cpp:312
-#, fuzzy, c-format
+#, c-format
 msgid "Error writing imported footprint cache '%s': %s"
-msgstr "写入钻孔报告文件 '%s' 时出错"
+msgstr "写入导入封装缓存 '%s' 时出错: %s"
 
 #: pcbnew/footprint_import_reconciler.cpp:335
 #, c-format
@@ -49466,9 +49463,9 @@ msgid "Update board footprints to link to exported footprints"
 msgstr "更新电路板中的封装以链接到已导出的封装"
 
 #: pcbnew/footprint_libraries_utils.cpp:842
-#, fuzzy, c-format
+#, c-format
 msgid "Footprint '%s' could not be saved to library '%s'."
-msgstr "在库 '%2$s' 中找不到封装 '%1$s'"
+msgstr "无法将封装 '%s' 保存到库 '%s'。"
 
 #: pcbnew/footprint_libraries_utils.cpp:873
 #: pcbnew/footprint_viewer_frame.cpp:752
@@ -51189,9 +51186,8 @@ msgid "Arrow Direction"
 msgstr "箭头方向"
 
 #: pcbnew/pcb_dimension.cpp:1974
-#, fuzzy
 msgid "Arrow Length"
-msgstr "箭头长度:"
+msgstr "箭头长度"
 
 #: pcbnew/pcb_dimension.cpp:1980
 #, fuzzy
@@ -51199,9 +51195,8 @@ msgid "Extension Line Offset"
 msgstr "尺寸界线偏移:"
 
 #: pcbnew/pcb_dimension.cpp:1988
-#, fuzzy
 msgid "Text Position"
-msgstr "文字位置 :"
+msgstr "文字位置"
 
 #: pcbnew/pcb_dimension.cpp:1999
 msgid "Keep Aligned with Dimension"
@@ -51362,7 +51357,7 @@ msgstr "正在转换封装"
 
 #: pcbnew/pcb_io/allegro/convert/allegro_parser.cpp:2597
 msgid "Parsing Allegro objects"
-msgstr "解析 Allegro 对象"
+msgstr "正在解析 Allegro 对象"
 
 #: pcbnew/pcb_io/allegro/convert/allegro_parser.cpp:2809
 #, c-format
@@ -51480,7 +51475,7 @@ msgstr "无法映射板层 '%s', 将跳过该板层。"
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:1974
 msgid "Loading netclasses..."
-msgstr "正加载网络类..."
+msgstr "正在加载网络类..."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:2000
 #, c-format
@@ -51491,12 +51486,12 @@ msgstr "发现多个名称为 '%s' 的 Altium 网络类。将只导入第一个�
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:2044
 msgid "Loading components..."
-msgstr "正加载元件..."
+msgstr "正在加载元件..."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:2130
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:2201
 msgid "Loading component 3D models..."
-msgstr "正加载元件 3D 模型..."
+msgstr "正在加载元件 3D 模型..."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:2326
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:2433
@@ -51513,7 +51508,7 @@ msgstr ""
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:2669
 msgid "Loading dimension drawings..."
-msgstr "正加载测量标注图形..."
+msgstr "正在加载测量标注图形..."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:2686
 msgid "Ignored Angular dimension (not yet supported)."
@@ -51557,7 +51552,7 @@ msgstr ""
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:2978
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:3284
 msgid "Loading polygons..."
-msgstr "正加载多边形..."
+msgstr "正在加载多边形..."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:2989
 #, c-format
@@ -51573,7 +51568,7 @@ msgstr "多边形外框数量为 %d, 应当为 1。"
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:3155
 msgid "Loading rules..."
-msgstr "加载规则中..."
+msgstr "正在加载规则..."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:3246
 #, c-format
@@ -51644,7 +51639,7 @@ msgstr "加载弧中..."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:4162
 msgid "Loading pads..."
-msgstr "加载焊盘中..."
+msgstr "正在加载焊盘..."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:4356
 #, c-format
@@ -51771,7 +51766,7 @@ msgstr "非铜焊盘 %s 使用了未知的焊盘形状。"
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:4936
 msgid "Loading vias..."
-msgstr "加载过孔中..."
+msgstr "正在加载过孔..."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:5008
 #, c-format
@@ -51781,7 +51776,7 @@ msgstr "来自层 %d <-> %d 的过孔使用非铜层, KiCad 不支持这种情�
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:5078
 msgid "Loading tracks..."
-msgstr "加载走线中..."
+msgstr "正在加载走线..."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:5309
 msgid "Loading unicode strings..."
@@ -51794,7 +51789,7 @@ msgstr "导入了 %d 条长度调整规则。"
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:5815
 msgid "Loading text..."
-msgstr "加载文本中..."
+msgstr "正在加载文本..."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:6106
 #, c-format
@@ -51803,7 +51798,7 @@ msgstr "未知的文本框对齐方式 %d, aText %s"
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:6277
 msgid "Loading rectangles..."
-msgstr "加载矩形中..."
+msgstr "正在加载矩形..."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:6542
 msgid "Ignored a keep-out area with no restrictions."
@@ -52589,7 +52584,7 @@ msgstr "过孔标记包含 %d 个参数, 预期至少 10 个。"
 
 #: pcbnew/pcb_io/geda/pcb_io_geda.h:68
 msgid "gEDA / Lepton EDA PCB board file"
-msgstr "gEDA / Lepton EDA PCB 板文件"
+msgstr "gEDA / Lepton EDA PCB 电路板文件"
 
 #: pcbnew/pcb_io/geda/pcb_io_geda.h:82
 msgid "gEDA / Lepton EDA PCB footprint file"
@@ -54009,9 +54004,8 @@ msgid "Post-machining"
 msgstr "后加工"
 
 #: pcbnew/pcb_track.cpp:3280
-#, fuzzy
 msgid "Automatically Update Net"
-msgstr "通过网自动更新"
+msgstr "自动更新网络"
 
 #: pcbnew/pcb_track.cpp:3290 pcbnew/widgets/pcb_properties_panel.cpp:669
 msgid "Layer Top"
@@ -55698,7 +55692,7 @@ msgstr "放置点"
 
 #: pcbnew/tools/drawing_tool.cpp:1556
 msgid "Draw Barcode"
-msgstr "绘制条形码"
+msgstr "绘制条码"
 
 #: pcbnew/tools/drawing_tool.cpp:1841
 msgid "Draw Dimension"
@@ -56443,7 +56437,7 @@ msgstr "减小线宽"
 
 #: pcbnew/tools/pcb_actions.cpp:415
 msgid "Switch Arc Posture"
-msgstr "切换弧线模式"
+msgstr "切换弧线形态"
 
 #: pcbnew/tools/pcb_actions.cpp:427
 msgid "Snap to Objects on the Active Layer Only"
@@ -57940,7 +57934,7 @@ msgstr "克隆多个相同通道的布局和走线"
 
 #: pcbnew/tools/pcb_actions.cpp:2553
 msgid "Route Single Track"
-msgstr "布线(单端)"
+msgstr "布线 (单端)"
 
 #: pcbnew/tools/pcb_actions.cpp:2554
 msgid "Route tracks"
@@ -57948,7 +57942,7 @@ msgstr "布线"
 
 #: pcbnew/tools/pcb_actions.cpp:2566
 msgid "Route Differential Pair"
-msgstr "布线(差分)"
+msgstr "布线 (差分)"
 
 #: pcbnew/tools/pcb_actions.cpp:2567
 msgid "Route differential pairs"
@@ -57996,7 +57990,7 @@ msgstr "将布线切换到绕走模式"
 
 #: pcbnew/tools/pcb_actions.cpp:2616
 msgid "Cycle Router Mode"
-msgstr "切换布线器模式"
+msgstr "切换布线模式"
 
 #: pcbnew/tools/pcb_actions.cpp:2617
 msgid "Cycle router to the next mode"
