@@ -25,15 +25,16 @@ msgstr ""
 "Project-Id-Version: KiCad Spanish Translation\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:00-0700\n"
-"PO-Revision-Date: 2026-06-20 21:01+0000\n"
-"Last-Translator: Jose Perez <mirror.k2@gmail.com>\n"
+"PO-Revision-Date: 2026-11-11 11:51+0000\n"
+"Last-Translator: Cristobal Cuevas "
+"<kriistobal@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Spanish <https://hosted.weblate.org/projects/kicad/v10/es/>\n"
 "Language: es\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.7.dev0\n"
+"X-Generator: Weblate 2026.11.2.dev0\n"
 "X-Poedit-Basepath: ../Git/kicad\n"
 "X-Poedit-KeywordsList: _;_HKI\n"
 "X-Poedit-SourceCharset: UTF-8\n"
@@ -63,13 +64,13 @@ msgid ""
 "Footprint outline is missing or malformed. Run Footprint Checker for a full "
 "analysis."
 msgstr ""
-"No existe contorno de huella 0 está malformado. Ejecute Footprint Checker "
+"No existe contorno de huella o está malformado. Ejecute Footprint Checker "
 "para un análisis completo."
 
 #: 3d-viewer/3d_canvas/board_adapter.cpp:1075
 msgid "Board outline is missing or malformed. Run DRC for a full analysis."
 msgstr ""
-"No existe contorno de placa está malformado. Ejecute DRC para un análisis "
+"No existe contorno de placa o está malformado. Ejecute DRC para un análisis "
 "completo."
 
 #: 3d-viewer/3d_canvas/create_layer_items.cpp:337
@@ -82,12 +83,12 @@ msgstr "Crear zonas"
 
 #: 3d-viewer/3d_canvas/create_layer_items.cpp:1347
 msgid "Build Tech layers"
-msgstr "Construir capas técnicas"
+msgstr "Construir capas Técnicas"
 
 #: 3d-viewer/3d_canvas/create_layer_items.cpp:1424
 #, c-format
 msgid "Build Tech layer %d"
-msgstr "Construir capa técnica %d"
+msgstr "Construir capa Técnica %d"
 
 #: 3d-viewer/3d_canvas/create_layer_items.cpp:1709
 msgid "Simplifying copper layer polygons"
@@ -238,12 +239,12 @@ msgstr "Cuadrícula 3D"
 #: 3d-viewer/3d_viewer/3d_menubar.cpp:97
 #: 3d-viewer/3d_viewer/tools/eda_3d_controller.cpp:45
 msgid "Rotate Board"
-msgstr "Girar placa"
+msgstr "Girar Placa"
 
 #: 3d-viewer/3d_viewer/3d_menubar.cpp:110
 #: 3d-viewer/3d_viewer/tools/eda_3d_controller.cpp:59
 msgid "Move Board"
-msgstr "Mover placa"
+msgstr "Mover Placa"
 
 #: 3d-viewer/3d_viewer/3d_menubar.cpp:135
 msgid "Reset to Default Settings"
@@ -331,7 +332,7 @@ msgstr "Nombre del archivo de imagen 3D"
 #: pcbnew/dialogs/dialog_export_odbpp.cpp:308
 #, c-format
 msgid "Insufficient permissions to save file '%s'."
-msgstr "Permisos insuficientes para guardar el archivo «%s»."
+msgstr "Permisos insuficientes para guardar el archivo '%s'."
 
 #: 3d-viewer/3d_viewer/eda_3d_viewer_frame.cpp:818 common/confirm.cpp:212
 #: common/confirm.cpp:237 common/dialogs/dialog_design_block_properties.cpp:106
@@ -383,11 +384,11 @@ msgstr "Recargar la placa"
 
 #: 3d-viewer/3d_viewer/tools/eda_3d_actions.cpp:49
 msgid "Reload board and refresh 3D view"
-msgstr "Recargar placa y actualizar vista 3D"
+msgstr "Recargar la placa y actualizar la vista 3D"
 
 #: 3d-viewer/3d_viewer/tools/eda_3d_actions.cpp:55
 msgid "Use raytracing"
-msgstr "Usa Trazado de Rayos"
+msgstr "Usar raytracing"
 
 #: 3d-viewer/3d_viewer/tools/eda_3d_actions.cpp:56
 msgid "Render current view using Raytracing"
