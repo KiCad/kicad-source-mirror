@@ -23,13 +23,14 @@
 # dsa-t <dudesuchamazing@gmail.com>, 2026.
 # EdizonTN <edizontn@gmail.com>, 2026.
 # Roman Ondráček <mail@romanondracek.cz>, 2026.
+# Tomas0015 <tomas0015@users.noreply.hosted.weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: kicad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-09-22 00:37+0000\n"
-"Last-Translator: Tomas0015 <tom.bezanyi@gmail.com>\n"
+"PO-Revision-Date: 2026-11-11 11:51+0000\n"
+"Last-Translator: Tomas0015 <tomas0015@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Czech <https://hosted.weblate.org/projects/kicad/master-"
 "source/cs/>\n"
 "Language: cs\n"
@@ -37,7 +38,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=((n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2);\n"
-"X-Generator: Weblate 2026.10.dev0\n"
+"X-Generator: Weblate 2026.11.2.dev0\n"
 "X-Poedit-SourceCharset: UTF-8\n"
 "X-Poedit-Basepath: .\n"
 
@@ -3798,9 +3799,8 @@ msgid "Compare"
 msgstr "Porovnat"
 
 #: common/dialogs/dialog_git_mr_review_base.cpp:48
-#, fuzzy
 msgid "Changed files (double-click to open):"
-msgstr "Příkaz (dvojklikem upravit)"
+msgstr "Změněné soubory (otevřít dvojklikem):"
 
 #: common/dialogs/dialog_grid_settings.cpp:79
 msgid "Grid size X out of range."
@@ -4123,9 +4123,8 @@ msgstr "Šířka paprsku:"
 
 #: common/dialogs/dialog_import_gfx_base.cpp:145
 #: pcbnew/import_gfx/dialog_import_graphics_base.cpp:69
-#, fuzzy
 msgid "Imported height:"
-msgstr "Importovaný tvar"
+msgstr "Importovaná výška:"
 
 #: common/dialogs/dialog_import_gfx_base.cpp:159
 #: pcbnew/import_gfx/dialog_import_graphics_base.cpp:85
@@ -4231,11 +4230,11 @@ msgstr "Nebyly zjištěny žádné relevantní rozdíly."
 
 #: common/dialogs/dialog_kicad_diff.cpp:237
 #: common/dialogs/dialog_kicad_diff.cpp:572
-#, fuzzy, c-format
+#, c-format
 msgid "%zu change detected."
 msgid_plural "%zu changes detected."
-msgstr[0] "%zu změn detekováno."
-msgstr[1] "%zu změn detekováno."
+msgstr[0] "%zu změna detekována."
+msgstr[1] "%zu změny detekovány."
 msgstr[2] "%zu změn detekováno."
 
 #: common/dialogs/dialog_kicad_diff.cpp:359
@@ -6436,28 +6435,28 @@ msgid "just now"
 msgstr "Nastavit nulu"
 
 #: common/dialogs/git/git_ui_utils.cpp:110 kicad/local_history_pane.cpp:115
-#, fuzzy, c-format
+#, c-format
 msgid "%d minute ago"
 msgid_plural "%d minutes ago"
-msgstr[0] "Před %d minutami"
+msgstr[0] "Před %d minutou"
 msgstr[1] "Před %d minutami"
 msgstr[2] "Před %d minutami"
 
 #: common/dialogs/git/git_ui_utils.cpp:113 kicad/local_history_pane.cpp:120
-#, fuzzy, c-format
+#, c-format
 msgid "%d hour ago"
 msgid_plural "%d hours ago"
-msgstr[0] "Před %d hodinami"
+msgstr[0] "Před %d hodinou"
 msgstr[1] "Před %d hodinami"
 msgstr[2] "Před %d hodinami"
 
 #: common/dialogs/git/git_ui_utils.cpp:116
-#, fuzzy, c-format
+#, c-format
 msgid "%d day ago"
 msgid_plural "%d days ago"
-msgstr[0] "Před %d hodinami"
-msgstr[1] "Před %d hodinami"
-msgstr[2] "Před %d hodinami"
+msgstr[0] "Před %d dnem"
+msgstr[1] "Před %d dny"
+msgstr[2] "Před %d dny"
 
 #: common/dialogs/git/git_ui_utils.cpp:175
 msgid "Enter your name. It is recorded as the author of your commits."
@@ -6502,12 +6501,12 @@ msgid "remote"
 msgstr ""
 
 #: common/dialogs/git/panel_git_branches.cpp:184
-#, fuzzy, c-format
+#, c-format
 msgid "%d branch"
 msgid_plural "%d branches"
-msgstr[0] "Větev"
-msgstr[1] "Větev"
-msgstr[2] "Větev"
+msgstr[0] "%d větev"
+msgstr[1] "%d větve"
+msgstr[2] "%d větví"
 
 #: common/dialogs/git/panel_git_branches.cpp:240
 #: common/dialogs/git/panel_git_stashes.cpp:231
@@ -6522,9 +6521,9 @@ msgstr "Součástka %s, %s"
 
 #: common/dialogs/git/panel_git_branches.cpp:243
 #: common/dialogs/git/panel_git_tags.cpp:173
-#, fuzzy, c-format
+#, c-format
 msgid "Author: %s <%s>"
-msgstr "Autor:"
+msgstr "Autor: %s <%s>"
 
 #: common/dialogs/git/panel_git_branches.cpp:249
 #, fuzzy
@@ -7081,9 +7080,8 @@ msgid "Stash Details"
 msgstr "Zobrazit podrobnosti"
 
 #: common/dialogs/git/panel_git_stashes_base.cpp:70
-#, fuzzy
 msgid "Changes:"
-msgstr "Změnit"
+msgstr "Změny:"
 
 #: common/dialogs/git/panel_git_stashes_base.cpp:80
 #, fuzzy
@@ -9279,13 +9277,12 @@ msgid "API"
 msgstr "PI"
 
 #: common/dialogs/panel_startwizard_privacy_base.cpp:51
-#, fuzzy
 msgid ""
 "The KiCad API allows plugins and third-party software on your computer to "
 "access KiCad."
 msgstr ""
-"Povolit rozhraní KiCad API.  Tím umožníte softwaru třetích stran spuštěnému "
-"na vašem počítači přístup ke KiCadu."
+"KiCad API umožňuje pluginům a softwaru třetích stran na Vašem počítači "
+"přistupovat ke KiCadu."
 
 #: common/dialogs/panel_startwizard_settings_base.cpp:21
 msgid "How would you like to configure KiCad?"
@@ -10437,9 +10434,8 @@ msgstr "Poloměr rohu"
 
 #: common/eda_shape.cpp:1585 pcbnew/dialogs/dialog_shape_properties.cpp:1217
 #: pcbnew/dialogs/dialog_shape_properties.cpp:1280
-#, fuzzy
 msgid "Start Angle"
-msgstr "Počáteční vrstva:"
+msgstr "Počáteční úhel"
 
 #: common/eda_shape.cpp:1586 pcbnew/dialogs/dialog_shape_properties.cpp:1219
 #: pcbnew/dialogs/dialog_shape_properties.cpp:1282
@@ -10571,14 +10567,12 @@ msgid "Ellipse Rotation"
 msgstr "Otočení"
 
 #: common/eda_shape.cpp:4758
-#, fuzzy
 msgid "Arc Start Angle"
-msgstr "Počáteční vrstva:"
+msgstr "Počáteční úhel oblouku"
 
 #: common/eda_shape.cpp:4764
-#, fuzzy
 msgid "Arc End Angle"
-msgstr "Úhel oblouku:"
+msgstr "Konečný úhel oblouku"
 
 #: common/eda_shape.cpp:4769 common/stroke_params.cpp:457
 #: eeschema/sch_bus_entry.cpp:701 eeschema/sch_line.cpp:1445
@@ -11470,9 +11464,9 @@ msgid "Keys offered: %s"
 msgstr "Klíčová slova: %s"
 
 #: common/git/kigit_failure.cpp:416
-#, fuzzy, c-format
+#, c-format
 msgid "Address: %s"
-msgstr "Zahrnout:"
+msgstr "Adresa: %s"
 
 #: common/git/kigit_failure.cpp:654
 #, c-format
@@ -18919,12 +18913,12 @@ msgid "Key column '%s' is not in table '%s'."
 msgstr "Složka '%s' není zapisovatelná."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2488
-#, fuzzy, c-format
+#, c-format
 msgid "%zu symbol."
 msgid_plural "%zu symbols."
-msgstr[0] "symboly"
-msgstr[1] "symboly"
-msgstr[2] "symboly"
+msgstr[0] "%zu symbol."
+msgstr[1] "%zu symboly."
+msgstr[2] "%zu symbolů."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2490
 #, c-format
@@ -19180,19 +19174,16 @@ msgid "Footprint filters:"
 msgstr "Filtry pouzder:"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:486
-#, fuzzy
 msgid "Exclude from simulation:"
-msgstr "Vyloučit ze simulace"
+msgstr "Vyloučit ze simulace:"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:494
-#, fuzzy
 msgid "Exclude from BOM:"
-msgstr "Vyloučit z BOM"
+msgstr "Vyloučit z BOM:"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:502
-#, fuzzy
 msgid "Exclude from board:"
-msgstr "Vyloučit z desky"
+msgstr "Vyloučit z desky:"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:522
 #: eeschema/dialogs/dialog_label_properties_base.cpp:81
@@ -21424,14 +21415,12 @@ msgid "Alternate Pin Function Definitions"
 msgstr "Definice alternativních funkcí vývodů"
 
 #: eeschema/dialogs/dialog_pin_properties.cpp:199
-#, fuzzy
 msgid "Electrical Type "
-msgstr "Elektrický typ"
+msgstr "Elektrický typ "
 
 #: eeschema/dialogs/dialog_pin_properties.cpp:200
-#, fuzzy
 msgid "Graphic Style "
-msgstr "Grafický styl"
+msgstr "Grafický styl "
 
 #: eeschema/dialogs/dialog_pin_properties.cpp:383
 msgid "Exit sync pins mode"
@@ -24150,9 +24139,8 @@ msgid "Sheet background:"
 msgstr "Pozadí listu:"
 
 #: eeschema/dialogs/panel_eeschema_editing_options_base.cpp:124
-#, fuzzy
 msgid "Power symbols:"
-msgstr "Symboly napájení"
+msgstr "Symboly napájení:"
 
 #: eeschema/dialogs/panel_eeschema_editing_options_base.cpp:128
 #: eeschema/widgets/search_handlers.cpp:491
@@ -25380,19 +25368,16 @@ msgstr "Uložit přiřazení pouzdra v polích pouzdra symbolu schématu"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2126
 #: pcbnew/downgrade/board_downgrade.cpp:2795
-#, fuzzy
 msgid "Rounded rectangles"
-msgstr "Zaoblený obdélník"
+msgstr "Zaoblené obdélníky"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2130
-#, fuzzy
 msgid "Rounded rectangles are omitted instead of approximated."
-msgstr "Zaoblený obdélník má neexistující index vlastníka %d."
+msgstr "Zaoblené obdélníky jsou vynechány místo toho, aby byly aproximovány."
 
 #: eeschema/downgrade/sch_downgrade.cpp:2131
-#, fuzzy
 msgid "Local power symbols"
-msgstr "Lokální napájecí symbol"
+msgstr "Lokální napájecí symboly"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2132
 msgid "The target would treat it as global power and merge nets across sheets."
@@ -25711,9 +25696,9 @@ msgstr "Soubor schématu byl úspěšně uložen v nejnovějším formátu\n"
 #: eeschema/eeschema_jobs_handler.cpp:1603
 #: kicad/cli/command_project_downgrade.cpp:115
 #: pcbnew/pcbnew_jobs_handler.cpp:3422
-#, fuzzy, c-format
+#, c-format
 msgid "Unknown target version '%s'. Valid targets: %s\n"
-msgstr "Neznámý parametr „%s“ v „%s“"
+msgstr "Neznámá cílová verze '%s'. Platné cíle: %s\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:1611 pcbnew/pcbnew_jobs_handler.cpp:3430
 #, fuzzy, c-format
@@ -25798,9 +25783,8 @@ msgid "Cannot export selected variant '%s': %s"
 msgstr "Nelze zpracovat řádek JSON %d v '%s': %s"
 
 #: eeschema/eeschema_jobs_handler.cpp:1993
-#, fuzzy
 msgid "Schematic variants"
-msgstr "Varianty schématu:"
+msgstr "Varianty schématu"
 
 #: eeschema/eeschema_jobs_handler.cpp:1993
 #, fuzzy
@@ -34160,9 +34144,8 @@ msgid "Save the current packed library to a new unpacked library folder"
 msgstr "Uložit aktuální knihovnu do nového souboru"
 
 #: eeschema/tools/sch_actions.cpp:215 pcbnew/tools/pcb_actions.cpp:1351
-#, fuzzy
 msgid "Compare Library with File..."
-msgstr "Editor knihoven součástek:"
+msgstr "Porovnat knihovnu se souborem..."
 
 #: eeschema/tools/sch_actions.cpp:216
 #, fuzzy
@@ -36128,12 +36111,12 @@ msgid "Convert Image to Outlines"
 msgstr "Zkosený obdélník"
 
 #: eeschema/tools/sch_edit_tool.cpp:4010 pcbnew/tools/drawing_tool.cpp:2400
-#, fuzzy, c-format
+#, c-format
 msgid "Added %d shape."
 msgid_plural "Added %d shapes."
-msgstr[0] "Přidat 3D tvar"
-msgstr[1] "Přidat 3D tvar"
-msgstr[2] "Přidat 3D tvar"
+msgstr[0] "Přidán %d tvar."
+msgstr[1] "Přidány %d tvary."
+msgstr[2] "Přidáno %d tvarů."
 
 #: eeschema/tools/sch_edit_tool.cpp:4126 pcbnew/tools/edit_tool.cpp:1279
 msgid "Toggle Attribute"
@@ -39792,9 +39775,8 @@ msgid "Export the PCB in IDFv3 format"
 msgstr "Exportovat DPS ve formátu Gencad"
 
 #: kicad/cli/command_pcb_export_idf.cpp:49
-#, fuzzy
 msgid "Output units"
-msgstr "Výstupní jednotky:"
+msgstr "Výstupní jednotky"
 
 #: kicad/cli/command_pcb_export_idf.cpp:54
 #, fuzzy
@@ -39981,9 +39963,8 @@ msgid "Force A4 paper size."
 msgstr "Vynutit velikost papíru A4."
 
 #: kicad/cli/command_pcb_export_specctra.cpp:31
-#, fuzzy
 msgid "Export the PCB as a Specctra DSN file (.dsn)"
-msgstr "Soubor Specctra DSN  (*.dsn)|*."
+msgstr "Exportovat DPS jako soubor Specctra DSN (.dsn)"
 
 #: kicad/cli/command_pcb_export_stackup.cpp:41
 #, fuzzy
@@ -40723,9 +40704,8 @@ msgid "Choose a destination folder."
 msgstr "Vyberte prosím cílový adresář."
 
 #: kicad/dialogs/dialog_export_older_version_base.cpp:25
-#, fuzzy
 msgid "Target version:"
-msgstr "Uložená verze"
+msgstr "Cílová verze:"
 
 #: kicad/dialogs/dialog_export_older_version_base.cpp:34
 #: pcbnew/dialogs/dialog_export_step_base.cpp:33
@@ -43053,9 +43033,8 @@ msgid "Left Top page corner"
 msgstr "Levý horní roh stránky"
 
 #: pagelayout_editor/pl_properties.cpp:95
-#, fuzzy
 msgid "Enter an integer value."
-msgstr "Zadejte jméno pouzdra:"
+msgstr "Zadejte celočíselnou hodnotu."
 
 #: pagelayout_editor/pl_properties.cpp:119
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:240
@@ -43129,9 +43108,8 @@ msgid "Enter a finite angle."
 msgstr "Zadejte jméno pouzdra:"
 
 #: pagelayout_editor/pl_properties.cpp:233
-#, fuzzy
 msgid "Image PPI"
-msgstr "PPI obrázku:"
+msgstr "PPI obrázku"
 
 #: pagelayout_editor/pl_properties.cpp:243
 msgid ""
@@ -43169,9 +43147,8 @@ msgid "Vertical Alignment"
 msgstr "Zarovnat vertikálně"
 
 #: pagelayout_editor/pl_properties.cpp:300
-#, fuzzy
 msgid "Text Color"
-msgstr "Barva textu:"
+msgstr "Barva textu"
 
 #: pagelayout_editor/pl_properties.cpp:306
 #, fuzzy
@@ -44551,7 +44528,7 @@ msgstr "Maximální celková velikost zálohy:"
 #: pcb_calculator/calculator_panels/panel_pth_size.cpp:278
 #: pcb_calculator/calculator_panels/panel_pth_size_base.cpp:237
 msgid "Recommended hole size:"
-msgstr ""
+msgstr "Doporučená velikost díry:"
 
 #: pcb_calculator/calculator_panels/panel_pth_size.cpp:279
 #, fuzzy
@@ -44580,14 +44557,14 @@ msgid "%s Summary"
 msgstr "Shrnutí"
 
 #: pcb_calculator/calculator_panels/panel_pth_size.cpp:459
-#, fuzzy, c-format
+#, c-format
 msgid "Maximum lead diameter + %smm"
-msgstr "Minimální průměr díry: "
+msgstr "Maximální průměr vývodu + %smm"
 
 #: pcb_calculator/calculator_panels/panel_pth_size.cpp:463
-#, fuzzy, c-format
+#, c-format
 msgid "Minimum lead diameter + %smm"
-msgstr "Minimální průměr díry: "
+msgstr "Minimální průměr vývodu + %smm"
 
 #: pcb_calculator/calculator_panels/panel_pth_size.cpp:485
 #, fuzzy
@@ -44625,18 +44602,16 @@ msgid "Level:"
 msgstr ""
 
 #: pcb_calculator/calculator_panels/panel_pth_size_base.cpp:134
-#, fuzzy
 msgid "Round to:"
-msgstr "Zaokrouhlování"
+msgstr "Zaokrouhlit na:"
 
 #: pcb_calculator/calculator_panels/panel_pth_size_base.cpp:145
-#, fuzzy
 msgid "Rounding:"
-msgstr "Zaokrouhlování"
+msgstr "Zaokrouhlování:"
 
 #: pcb_calculator/calculator_panels/panel_pth_size_base.cpp:149
 msgid "Nearest"
-msgstr ""
+msgstr "Nejbližší"
 
 #: pcb_calculator/calculator_panels/panel_pth_size_base.cpp:165
 #, fuzzy
@@ -44644,43 +44619,36 @@ msgid "Annular ring"
 msgstr "Kroužky prstence:"
 
 #: pcb_calculator/calculator_panels/panel_pth_size_base.cpp:194
-#, fuzzy
 msgid "Result"
 msgstr "Výsledek"
 
 #: pcb_calculator/calculator_panels/panel_pth_size_base.cpp:211
-#, fuzzy
 msgid "Show minimum lead size"
-msgstr "Minimální velikost vrtání:"
+msgstr "Zobrazit minimální velikost vývodu"
 
 #: pcb_calculator/calculator_panels/panel_pth_size_base.cpp:214
-#, fuzzy
 msgid "Show minimum hole size"
-msgstr "minimální díra desky"
+msgstr "Zobrazit minimální velikost díry"
 
 #: pcb_calculator/calculator_panels/panel_pth_size_base.cpp:217
-#, fuzzy
 msgid "Show maximum hole size"
-msgstr "Zobrazit lepidlo"
+msgstr "Zobrazit maximální velikost díry"
 
 #: pcb_calculator/calculator_panels/panel_pth_size_base.cpp:248
-#, fuzzy
 msgid "Recommended pad size:"
-msgstr "Přečíslovat plošky"
+msgstr "Doporučená velikost plošky:"
 
 #: pcb_calculator/calculator_panels/panel_pth_size_base.cpp:288
 msgid "IPC-2222B Summary"
 msgstr ""
 
 #: pcb_calculator/calculator_panels/panel_pth_size_base.cpp:314
-#, fuzzy
 msgid "Min. hole diameter"
-msgstr "Minimální průměr díry: "
+msgstr "Min. průměr díry"
 
 #: pcb_calculator/calculator_panels/panel_pth_size_base.cpp:315
-#, fuzzy
 msgid "Max. hole diameter"
-msgstr "Minimální průměr díry: "
+msgstr "Max. průměr díry"
 
 #: pcb_calculator/calculator_panels/panel_r_calculator.cpp:63
 #: pcb_calculator/calculator_panels/panel_r_calculator.cpp:147
@@ -61754,9 +61722,8 @@ msgid "Minimum creepage distance between conductors along the board surface"
 msgstr "Minimální vzdálenost mezi body, aby byly považovány za oddělené"
 
 #: pcbnew/drc/rule_editor/drc_re_numeric_constraint_types.h:98
-#, fuzzy
 msgid "Minimum hole diameter"
-msgstr "Minimální průměr díry: "
+msgstr "Minimální průměr díry"
 
 #: pcbnew/drc/rule_editor/drc_re_numeric_constraint_types.h:110
 #, fuzzy
