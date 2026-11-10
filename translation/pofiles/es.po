@@ -20,13 +20,15 @@
 # Gaston Schelotto <gschelotto@puredsp.com>, 2025, 2026.
 # dsa-t <dudesuchamazing@gmail.com>, 2025, 2026.
 # Deleted User <noreply+48943@weblate.org>, 2026.
+# Cristobal Cuevas <kriistobal@users.noreply.hosted.weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: KiCad Spanish Translation\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-06-20 20:01+0000\n"
-"Last-Translator: Jose Perez <mirror.k2@gmail.com>\n"
+"PO-Revision-Date: 2026-11-11 11:51+0000\n"
+"Last-Translator: Cristobal Cuevas "
+"<kriistobal@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Spanish <https://hosted.weblate.org/projects/kicad/master-"
 "source/es/>\n"
 "Language: es\n"
@@ -34,7 +36,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.7.dev0\n"
+"X-Generator: Weblate 2026.11.2.dev0\n"
 "X-Poedit-Basepath: ../Git/kicad\n"
 "X-Poedit-KeywordsList: _;_HKI\n"
 "X-Poedit-SourceCharset: UTF-8\n"
@@ -64,13 +66,13 @@ msgid ""
 "Footprint outline is missing or malformed. Run Footprint Checker for a full "
 "analysis."
 msgstr ""
-"No existe contorno de huella 0 está malformado. Ejecute Footprint Checker "
+"No existe contorno de huella o está malformado. Ejecute Footprint Checker "
 "para un análisis completo."
 
 #: 3d-viewer/3d_canvas/board_adapter.cpp:1150
 msgid "Board outline is missing or malformed. Run DRC for a full analysis."
 msgstr ""
-"No existe contorno de placa está malformado. Ejecute DRC para un análisis "
+"No existe contorno de placa o está malformado. Ejecute DRC para un análisis "
 "completo."
 
 #: 3d-viewer/3d_canvas/create_layer_items.cpp:382
@@ -83,12 +85,12 @@ msgstr "Crear zonas"
 
 #: 3d-viewer/3d_canvas/create_layer_items.cpp:1439
 msgid "Build Tech layers"
-msgstr "Construir capas técnicas"
+msgstr "Construir capas Técnicas"
 
 #: 3d-viewer/3d_canvas/create_layer_items.cpp:1523
 #, c-format
 msgid "Build Tech layer %d"
-msgstr "Construir capa técnica %d"
+msgstr "Construir capa Técnica %d"
 
 #: 3d-viewer/3d_canvas/create_layer_items.cpp:1832
 msgid "Simplifying copper layer polygons"
@@ -175,14 +177,13 @@ msgid "Loading 3D models..."
 msgstr "Cargando modelos 3D..."
 
 #: 3d-viewer/3d_rendering/opengl/create_scene.cpp:1156
-#, fuzzy, c-format
+#, c-format
 msgid "Load completed in %.3f s"
-msgstr "Componente %s guardado en %s"
+msgstr "Carga completada en %.3f s"
 
 #: 3d-viewer/3d_rendering/opengl/create_scene.cpp:1229
-#, fuzzy
 msgid "Stopping background load..."
-msgstr "Imprimir color de fondo"
+msgstr "Deteniendo carga en segundo plano..."
 
 #: 3d-viewer/3d_rendering/opengl/create_scene.cpp:1931
 #: eeschema/libraries/legacy_symbol_library.cpp:515
@@ -276,12 +277,12 @@ msgstr "Cuadrícula 3D"
 #: 3d-viewer/3d_viewer/3d_menubar.cpp:93
 #: 3d-viewer/3d_viewer/tools/eda_3d_controller.cpp:42
 msgid "Rotate Board"
-msgstr "Girar placa"
+msgstr "Girar Placa"
 
 #: 3d-viewer/3d_viewer/3d_menubar.cpp:106
 #: 3d-viewer/3d_viewer/tools/eda_3d_controller.cpp:56
 msgid "Move Board"
-msgstr "Mover placa"
+msgstr "Mover Placa"
 
 #: 3d-viewer/3d_viewer/3d_menubar.cpp:133
 msgid "Reset to Default Settings"
@@ -368,7 +369,7 @@ msgstr "Nombre del archivo de imagen 3D"
 #: pcbnew/pcb_io/odbpp/odb_export_job.cpp:410
 #, c-format
 msgid "Insufficient permissions to save file '%s'."
-msgstr "Permisos insuficientes para guardar el archivo «%s»."
+msgstr "Permisos insuficientes para guardar el archivo '%s'."
 
 #: 3d-viewer/3d_viewer/eda_3d_viewer_frame.cpp:837 common/confirm.cpp:208
 #: common/confirm.cpp:233 common/dialogs/dialog_design_block_properties.cpp:102
@@ -419,11 +420,11 @@ msgstr "Recargar la placa"
 
 #: 3d-viewer/3d_viewer/tools/eda_3d_actions.cpp:49
 msgid "Reload board and refresh 3D view"
-msgstr "Recargar placa y actualizar vista 3D"
+msgstr "Recargar la placa y actualizar la vista 3D"
 
 #: 3d-viewer/3d_viewer/tools/eda_3d_actions.cpp:55
 msgid "Use raytracing"
-msgstr "Usa Trazado de Rayos"
+msgstr "Usar raytracing"
 
 #: 3d-viewer/3d_viewer/tools/eda_3d_actions.cpp:56
 msgid "Render current view using Raytracing"
