@@ -18,7 +18,7 @@ msgstr ""
 "Project-Id-Version: kicad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-11-10 02:51+0000\n"
+"PO-Revision-Date: 2026-11-11 11:51+0000\n"
 "Last-Translator: 2tama3 <2tama3@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/kicad/master-"
 "source/ja/>\n"
@@ -11732,24 +11732,23 @@ msgid "The repository changed while resolving. Get changes again."
 msgstr ""
 
 #: common/git/libgit_backend.cpp:3669 common/git/libgit_backend.cpp:3703
-#, fuzzy, c-format
+#, c-format
 msgid "Could not mark '%s' as resolved."
-msgstr "%s を保存出来ません。"
+msgstr "'%s' を解決済みにできませんでした。"
 
 #: common/git/libgit_backend.cpp:3680
-#, fuzzy, c-format
+#, c-format
 msgid "Could not read the resolved file for '%s'."
-msgstr "フォルダ '%s' を作成できません。"
+msgstr "'%s' の解決済みファイルを読み取ることができませんでした。"
 
 #: common/git/libgit_backend.cpp:3690
-#, fuzzy, c-format
+#, c-format
 msgid "Could not store the resolved file for '%s'."
-msgstr "フォルダ '%s' を作成できません。"
+msgstr "'%s' の解決済みファイルを保存することができませんでした。"
 
 #: common/git/libgit_backend.cpp:3710
-#, fuzzy
 msgid "Not every conflict was resolved."
-msgstr "解決すべき衝突は無い。"
+msgstr "すべての衝突が解決済みではない。"
 
 #: common/git/libgit_backend.cpp:3762
 #, c-format
@@ -11757,9 +11756,9 @@ msgid "Could not create merge commit: %s"
 msgstr "マージコミットを作成できませんでした: %s"
 
 #: common/git/libgit_backend.cpp:3786
-#, fuzzy, c-format
+#, c-format
 msgid "Could not record the merge commit, so nothing was changed: %s"
-msgstr "マージコミットを作成できませんでした: %s"
+msgstr "マージ コミットを記録できなかったので、なにも変更しませんでした: %s"
 
 #: common/git/libgit_backend.cpp:3790
 #, c-format
@@ -12956,14 +12955,12 @@ msgid "Schematic Import Job Settings"
 msgstr "回路図インポートJob設定"
 
 #: common/jobs/job_sch_link_footprints.cpp:33
-#, fuzzy
 msgid "Link symbols to imported footprints"
-msgstr "シンボルのピンとパッドのマッピングとフットプリントの関連付けを編集"
+msgstr "シンボルをインポートされたフットプリントに関連付ける"
 
 #: common/jobs/job_sch_link_footprints.cpp:39
-#, fuzzy
 msgid "Link Footprints Job Settings"
-msgstr "ジョブの設定ファイルをコピー"
+msgstr "フットプリントのジョブの設定を関連付ける"
 
 #: common/jobs/job_special_archive.cpp:38
 msgid "Special: Archive Project"
@@ -15572,9 +15569,8 @@ msgid "Show/hide the properties manager"
 msgstr "プロパティ マネージャーの表示/非表示"
 
 #: common/tool/actions.cpp:1345
-#, fuzzy
 msgid "Show/hide the version control panel"
-msgstr "幾何学的拘束パネルの表示/非表示"
+msgstr "バージョンコントロールパネルの表示/非表示"
 
 #: common/tool/actions.cpp:1354
 #: eeschema/dialogs/dialog_lib_fields_table.cpp:162
@@ -16501,9 +16497,8 @@ msgstr "Easy-PC / DesignSpark 基板ファイル"
 #: common/wildcards_and_files_ext.cpp:374
 #: eeschema/sch_io/target3001/sch_io_target3001.h:41
 #: pcbnew/pcb_io/target3001/pcb_io_target3001.h:41
-#, fuzzy
 msgid "TARGET 3001! project files"
-msgstr "すべての KiCad プロジェクト ファイル"
+msgstr "TARGET 3001!プロジェクトファイル"
 
 #: common/wildcards_and_files_ext.cpp:380
 #: eeschema/sch_io/orcad/sch_io_orcad.h:73
@@ -17276,21 +17271,24 @@ msgid ""
 "Discard Changes on the file in the Version Control panel, which drops your "
 "edits to it."
 msgstr ""
+"編集中にディスク上の回路図が変更されました。\n"
+"\n"
+"再読み込みすると編集内容は保存していないので失われます。編集内容を保持し次の"
+"保存時に到着した変更が上書きされます。後で元に戻したい場合は、バージョン "
+"コントロール パネルでファイルの「変更を破棄」を使用してください。これにより、"
+"そのファイルへの編集内容が破棄されます。"
 
 #: eeschema/cross-probing.cpp:685
-#, fuzzy
 msgid "Schematic Changed on Disk"
-msgstr "回路図を保存しました"
+msgstr "ディスク上の回路図が変更された"
 
 #: eeschema/cross-probing.cpp:687 pcbnew/cross-probing.cpp:938
-#, fuzzy
 msgid "&Reload"
-msgstr "基板を再読み込み"
+msgstr "(&R)再読み込み"
 
 #: eeschema/cross-probing.cpp:687 pcbnew/cross-probing.cpp:938
-#, fuzzy
 msgid "&Keep My Edits"
-msgstr "タブを保持:"
+msgstr "(&K)編集内容を保持"
 
 #: eeschema/dialogs/dialog_annotate.cpp:108
 msgid "Annotation Messages:"
@@ -18100,12 +18098,12 @@ msgid "The server rejected the user name or password."
 msgstr "サーバーはユーザー名かパスワードで拒絶しました。"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:160
-#, fuzzy
 msgid ""
 "Could not reach the database file; check that its drive or share is "
 "available."
 msgstr ""
-"データベース サーバーに到達できませんでした。動作しているか確認してください。"
+"データベース ファイルに到達できませんでした。ドライブや共有が可用か確認してく"
+"ださい。"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:162
 msgid "Could not reach the database server; check that it is running."
@@ -18119,15 +18117,14 @@ msgid_plural "The database file '%s' did not respond within %d seconds."
 msgstr[0] "データベース ファイル '%s' は %d 秒以内に応答しませんでした。"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:176
-#, fuzzy
 msgid "The server did not answer in time."
-msgstr "サーバーは%d秒以内に応答しませんでした。"
+msgstr "サーバーは時間内に応答しませんでした。"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:178
-#, fuzzy, c-format
+#, c-format
 msgid "The server did not answer within %d second."
 msgid_plural "The server did not answer within %d seconds."
-msgstr[0] "サーバーは%d秒以内に応答しませんでした。"
+msgstr[0] "サーバーは %d 秒以内に応答しませんでした。"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:185
 msgid ""
@@ -18145,9 +18142,8 @@ msgid "The ODBC driver for this data source is not installed."
 msgstr "このデータ ソースのODBCドライバーがインストールされていません。"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:192
-#, fuzzy
 msgid "The database file was not found."
-msgstr "回路図ファイル '%s' が見つかりません。"
+msgstr "データベース ファイルが見つかりません。"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:194
 msgid "The database file is locked by another program."
@@ -18162,9 +18158,9 @@ msgid "Microsoft Access databases can only be read on Windows."
 msgstr ""
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:201
-#, fuzzy, c-format
+#, c-format
 msgid "This KiCad does not know the database type '%s'."
-msgstr "この KiCad 版数ではジョブの種類 '%s' をサポートをしていません。"
+msgstr "この KiCad 版数ではデータベースの種類 '%s' を理解していません。"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:205
 msgid ""
@@ -18189,7 +18185,7 @@ msgstr "データ シート"
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:303
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:304
 msgid "key"
-msgstr "key"
+msgstr "キー"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:304
 msgid "id"
@@ -18205,10 +18201,9 @@ msgstr "シンボル"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:306
 msgid "sym"
-msgstr "SYM"
+msgstr "シンボル"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:308
-#, fuzzy
 msgid "footprints"
 msgstr "フットプリント"
 
@@ -18218,48 +18213,42 @@ msgid "footprint"
 msgstr "フットプリント"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:308
-#, fuzzy
 msgid "fp"
-msgstr "f"
+msgstr "フットプリント"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:309
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:310
-#, fuzzy
 msgid "pin map"
-msgstr "ピン マップを追加"
+msgstr "ピン マップ"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:310
 msgid "pins"
 msgstr "ピン"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:312
-#, fuzzy
 msgid "description"
 msgstr "説明"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:312
 msgid "desc"
-msgstr "desc"
+msgstr "説明"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:314
-#, fuzzy
 msgid "keywords"
 msgstr "キーワード"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:314
 msgid "tags"
-msgstr "tags"
+msgstr "タグ"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:316
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:317
-#, fuzzy
 msgid "footprint filters"
 msgstr "フットプリント フィルター"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:317
-#, fuzzy
 msgid "fp filters"
-msgstr "Zip ファイル"
+msgstr "フットプリント フィルター"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:319
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:320
@@ -18269,7 +18258,6 @@ msgid "exclude from simulation"
 msgstr "シミュレーションから除外"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:320
-#, fuzzy
 msgid "exclude from sim"
 msgstr "シミュレーションから除外"
 
@@ -18280,7 +18268,6 @@ msgid "exclude from BOM"
 msgstr "部品表(BOM)から除外"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:324
-#, fuzzy
 msgid "exclude from board"
 msgstr "基板から除外"
 
@@ -18301,12 +18288,11 @@ msgstr ""
 "このファイルは読み取ることができず、 そして読み取り専用と表示されています。"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:415
-#, fuzzy
 msgid ""
 "This file was written by a newer version of KiCad and is shown read-only."
 msgstr ""
-"このファイルは古いバージョンのKiCadで作成されています。保存する際に、新しい"
-"フォーマットに変換されます。"
+"このファイルはより新しい版数のKiCadで書かれているので読み込み専用で表示してい"
+"ます。"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:420
 msgid ""
@@ -18321,33 +18307,28 @@ msgid "Database column the field reads its value from"
 msgstr "フィールドがその値を読み取るデータベースの列"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:453
-#, fuzzy
 msgid "Name of the symbol field"
-msgstr "シンボルのその他のフィールド"
+msgstr "シンボル フィールドの名前"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:454
-#, fuzzy
 msgid "Show the field on the schematic when the symbol is placed"
-msgstr "フィールド名とその値を表示する"
+msgstr "シンボルを回路図に配置したときフィールド名とその値を表示する"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:455
-#, fuzzy
 msgid "Show the field as a column in the symbol chooser"
-msgstr "シンボル選択中にフットプリントのプレビューを表示"
+msgstr "シンボル選択中にフィールドを列で表示"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:456
-#, fuzzy
 msgid "Show the field name before its value"
-msgstr "フィールド名とその値を表示する"
+msgstr "値の前にフィールド名を表示する"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:457
 msgid "Take position and style from the symbol's own field of the same name"
 msgstr "同名のシンボルのフィールドから位置とスタイルを取得する"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:473
-#, fuzzy
 msgid "New Database Library"
-msgstr "データベースライブラリの設定"
+msgstr "新しいデータベースライブラリ"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:474
 #, c-format
@@ -18368,24 +18349,24 @@ msgstr ""
 "とを確認してください。"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:676
-#, fuzzy, c-format
+#, c-format
 msgid "Could not save '%s'."
 msgstr "%s を保存出来ません。"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:713
-#, fuzzy, c-format
+#, c-format
 msgid "Library '%s' needs a table and a key column."
-msgstr "ライブラリ '%s' は読み込み専用です。"
+msgstr "ライブラリ '%s' にはテーブルとキー列が必要です。"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:718
-#, fuzzy, c-format
+#, c-format
 msgid "Library '%s' needs a table."
-msgstr "ライブラリ '%s' は読み込み専用です。"
+msgstr "ライブラリ '%s' はテーブルが必要です。"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:723
-#, fuzzy, c-format
+#, c-format
 msgid "Library '%s' needs a key column."
-msgstr "ライブラリ '%s' が見つかりません。"
+msgstr "ライブラリ '%s' はキー列が必要です。"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:728
 #, c-format
@@ -18398,9 +18379,8 @@ msgid "KiCad database library files"
 msgstr "KiCad データベース ライブラリ ファイル"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:775
-#, fuzzy
 msgid "Save Database Library"
-msgstr "ライブラリーに保存"
+msgstr "データベース ライブラリーを保存"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:788
 #, c-format
@@ -18416,9 +18396,8 @@ msgstr ""
 "た。結果を確認した後、[OK] をクリックして保存してください。"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:840
-#, fuzzy
 msgid "Save the new database library before closing?"
-msgstr "閉じる前に変更を保存しますか？"
+msgstr "閉じる前に新しいデータベース ライブラリを保存しますか?"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:841
 #: eeschema/sch_edit_frame.cpp:1261
@@ -18434,24 +18413,21 @@ msgid "Save changes to '%s' before closing?"
 msgstr "閉じる前に '%s' へ変更を保存しますか?"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:938
-#, fuzzy
 msgid "Not configured on this computer"
-msgstr "設定されていません"
+msgstr "このコンピュータ上では設定されていません"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:943
-#, fuzzy, c-format
+#, c-format
 msgid "Driver: %s"
-msgstr "エラー: %s"
+msgstr "ドライバー: %s"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:967
-#, fuzzy
 msgid "Access (unavailable)"
-msgstr "利用可能なモード:"
+msgstr "マイクロソフト Access (利用不可)"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:967
-#, fuzzy
 msgid "Access"
-msgstr "成功"
+msgstr "マイクロソフト Access"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:977
 msgid "ODBC"
@@ -18471,9 +18447,8 @@ msgid "The file is tried when typing pauses."
 msgstr ""
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:1130
-#, fuzzy
 msgid "Select the database file"
-msgstr "データ ファイルを選択"
+msgstr "データベース ファイルを選択"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:1131
 msgid ""
@@ -18492,14 +18467,12 @@ msgid "Connection attempt stopped."
 msgstr "接続の試みが止められた。"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:1285
-#, fuzzy
 msgid "No data source configured."
-msgstr "アップストリーム ブランチが設定されていません。"
+msgstr "データ ソースが設定されていません。"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:1286
-#, fuzzy
 msgid "No database file chosen."
-msgstr "データシートが定義されていません。"
+msgstr "データベース ファイルを選択していません。"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:1308
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2458
@@ -18516,10 +18489,10 @@ msgid "Stop"
 msgstr ""
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:1363
-#, fuzzy, c-format
+#, c-format
 msgid "Connected; %zu table or view found."
 msgid_plural "Connected; %zu tables and views found."
-msgstr[0] "接続しました; %zu のテーブルとビューが見つかりました。"
+msgstr[0] "接続しました; %zu のテーブル、ビューが見つかりました。"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2088
 msgid "<key>"
@@ -18535,30 +18508,29 @@ msgid "Choose a library on the Libraries page to see its table."
 msgstr ""
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2121
-#, fuzzy
 msgid "No rows loaded."
-msgstr "フットプリントが読み込まれていません。"
+msgstr "行が読み込まれていません。"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2121
 msgid "Not connected."
 msgstr "未接続。"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2143
-#, fuzzy, c-format
+#, c-format
 msgid "field '%s'"
-msgstr "フィールド %s"
+msgstr "'%s' フィールド"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2152
-#, fuzzy, c-format
+#, c-format
 msgid "%zu row"
 msgid_plural "%zu rows"
-msgstr[0] "%zu ネット"
+msgstr[0] "%zu 行"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2154
-#, fuzzy, c-format
+#, c-format
 msgid "first %zu row"
 msgid_plural "first %zu rows"
-msgstr[0] "%zu ネット"
+msgstr[0] "最初の %zu 行"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2156
 #, c-format
@@ -18566,14 +18538,12 @@ msgid "Library '%s', table '%s', %s. Click a column header to map it."
 msgstr ""
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2178
-#, fuzzy
 msgid "Remove Field Mapping"
-msgstr "フィールドを削除"
+msgstr "フィールド マッピングを削除"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2178
-#, fuzzy
 msgid "Map as Field"
-msgstr "マップ ファイル"
+msgstr "フィールドとしてマップ"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2187
 #, c-format
@@ -18614,9 +18584,9 @@ msgid "Not connected to a database."
 msgstr "データベースに接続されていません。"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2468
-#, fuzzy, c-format
+#, c-format
 msgid "Could not read table '%s'."
-msgstr "ファイル '%s' を読み込めませんでした。"
+msgstr "テーブル '%s' を読み取ることができませんでした。"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2485
 #, c-format
@@ -18650,14 +18620,12 @@ msgid ""
 msgstr ""
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:83
-#, fuzzy
 msgid "Data Source"
 msgstr "データ ソース"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:92
-#, fuzzy
 msgid "Database type:"
-msgstr "データセット:"
+msgstr "データベース タイプ:"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:99
 msgid "The kind of database this library reads. Every kind is read only."
@@ -18685,9 +18653,8 @@ msgstr ""
 "ます。"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:135
-#, fuzzy
 msgid "ODBC data source name (DSN)"
-msgstr "データ ソース名"
+msgstr "ODBC データ ソース名 (DSN)"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:145
 msgid "Data source:"
@@ -18732,7 +18699,6 @@ msgid ""
 msgstr ""
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:192
-#, fuzzy
 msgid "Connection string"
 msgstr "接続文字列"
 
@@ -18745,9 +18711,8 @@ msgid "${CWD}"
 msgstr ""
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:224
-#, fuzzy
 msgid "Connection timeout:"
-msgstr "接続タイプ:"
+msgstr "接続時間切れ:"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:226
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:231
@@ -18779,14 +18744,12 @@ msgid "Number of tables kept in memory; each holds the rows read from it."
 msgstr ""
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:280
-#, fuzzy
 msgid "tables"
 msgstr "テーブル"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:285
-#, fuzzy
 msgid "Cache lifetime:"
-msgstr "キャッシュタイムアウト:"
+msgstr "キャッシュの生存時間:"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:287
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:292
@@ -18813,17 +18776,14 @@ msgid "Add Library"
 msgstr "ライブラリを追加"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:344
-#, fuzzy
 msgid "Add library"
 msgstr "ライブラリを追加"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:349
-#, fuzzy
 msgid "Duplicate library"
-msgstr "パッドを複製"
+msgstr "ライブラリを複製"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:367
-#, fuzzy
 msgid "Remove library"
 msgstr "ライブラリーを削除"
 
@@ -18832,27 +18792,24 @@ msgid "Nickname:"
 msgstr "ニックネーム:"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:402
-#, fuzzy
 msgid "Table: *"
-msgstr "テーブル"
+msgstr "テーブル: *"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:410
 msgid "Key column: *"
 msgstr ""
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:418
-#, fuzzy
 msgid "Symbols column:"
-msgstr "更新するシンボル:"
+msgstr "シンボル列:"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:426
 msgid "Footprints column:"
 msgstr "フットプリント列:"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:434
-#, fuzzy
 msgid "Pin map column:"
-msgstr "ピン数:"
+msgstr "ピン マップ列:"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:436
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:441
@@ -18866,9 +18823,8 @@ msgid "* required"
 msgstr ""
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:453
-#, fuzzy
 msgid "Symbol Properties (optional)"
-msgstr "シンボルのプロパティ"
+msgstr "シンボルのプロパティ(任意)"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:478
 #: eeschema/dialogs/dialog_lib_symbol_properties_base.cpp:637
@@ -18921,7 +18877,6 @@ msgid "In chooser"
 msgstr ""
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:543
-#, fuzzy
 msgid "Show name"
 msgstr "名前を表示"
 
@@ -18941,19 +18896,16 @@ msgid "Add field"
 msgstr "フィールドを追加"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:580
-#, fuzzy
 msgid "Remove field"
 msgstr "フィールドを削除"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:587
-#, fuzzy
 msgid "Add Unmapped Columns"
-msgstr "%d 列"
+msgstr "マッピングされていない列を追加"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:644
-#, fuzzy
 msgid "Data"
-msgstr "データシート"
+msgstr "データ"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.h:156
 msgid "Database Library Settings"
@@ -21704,9 +21656,8 @@ msgid "Join values"
 msgstr "文字列の連結"
 
 #: eeschema/dialogs/dialog_resolve_field_case_conflicts.cpp:227
-#, fuzzy
 msgid "Resolve Duplicate Field Names"
-msgstr "複製フィールド名を解決"
+msgstr "重複フィールド名を解決"
 
 #: eeschema/dialogs/dialog_resolve_field_case_conflicts_base.cpp:19
 msgid ""
@@ -23027,9 +22978,8 @@ msgid "Show pin names"
 msgstr "ピン名を表示"
 
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:198
-#, fuzzy
 msgid "Local power"
-msgstr "ローカル 上書き"
+msgstr "ローカル 電源"
 
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:235
 msgid ""
@@ -24616,9 +24566,8 @@ msgid "folder with .kicad_sym files"
 msgstr ".kicad_sym ファイルを含むフォルダー"
 
 #: eeschema/dialogs/panel_sym_lib_table.cpp:444
-#, fuzzy
 msgid "New Database Library..."
-msgstr "新規ライブラリ..."
+msgstr "新規データベース ライブラリ..."
 
 #: eeschema/dialogs/panel_sym_lib_table.cpp:495
 #: pcbnew/dialogs/panel_fp_lib_table.cpp:466
