@@ -119,7 +119,7 @@ msgstr ""
 "Project-Id-Version: KiCad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-11-10 02:51+0000\n"
+"PO-Revision-Date: 2026-11-11 11:51+0000\n"
 "Last-Translator: Marco Ciampa <ciampix@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Italian <https://hosted.weblate.org/projects/kicad/master-"
 "source/it/>\n"
@@ -11650,9 +11650,8 @@ msgid ""
 msgstr ""
 
 #: common/git/libgit_backend.cpp:1766
-#, fuzzy
 msgid "Could not read the fetched changes."
-msgstr "Impossibile leggere il ramo remoto."
+msgstr "Impossibile leggere i cambiamenti fetch-ati."
 
 #: common/git/libgit_backend.cpp:1824
 msgid ""
@@ -11669,31 +11668,30 @@ msgid ""
 msgstr ""
 
 #: common/git/libgit_backend.cpp:1860
-#, fuzzy
 msgid "Could not compare the fetched changes with this branch."
-msgstr "Impossibile leggere il ramo remoto."
+msgstr "Impossibile confrontare i cambiamenti fetch-ati con questo branch."
 
 #: common/git/libgit_backend.cpp:1889
-#, fuzzy
 msgid "Could not read the repository settings."
-msgstr "Impossibile ottenere la head del repository."
+msgstr "Impossibile leggere le impostazioni del repository."
 
 #: common/git/libgit_backend.cpp:1950
-#, fuzzy, c-format
+#, c-format
 msgid "Could not find the remote branch '%s'."
-msgstr "Impossibile leggere il ramo remoto."
+msgstr "Impossibile trovare il branch remoto '%s'."
 
 #: common/git/libgit_backend.cpp:1951
-#, fuzzy, c-format
+#, c-format
 msgid "Could not read the remote branch '%s'."
-msgstr "Impossibile leggere il ramo remoto."
+msgstr "Impossibile leggere il branch remoto '%s'."
 
 #: common/git/libgit_backend.cpp:1982
-#, fuzzy
 msgid ""
 "Could not read the status of the project files, so getting changes was "
 "stopped."
-msgstr "Impossibile fare il merge dei commit"
+msgstr ""
+"Impossibile leggere lo stato dei file progetto; recupero dei cambiamenti "
+"interrotto."
 
 #: common/git/libgit_backend.cpp:1988
 msgid ""
@@ -11702,19 +11700,16 @@ msgid ""
 msgstr ""
 
 #: common/git/libgit_backend.cpp:2061
-#, fuzzy
 msgid "Could not update the project files, so nothing was changed."
-msgstr "Alcuni file del progetto potrebbero non essere stati salvati."
+msgstr "Impossibile aggiornare i file progetto, perciò nulla è stato cambiato."
 
 #: common/git/libgit_backend.cpp:2062
 msgid "Could not update the project files, and they may be partly changed."
 msgstr ""
 
 #: common/git/libgit_backend.cpp:2077
-#, fuzzy
 msgid "Could not move the branch, so nothing was changed."
-msgstr ""
-"È stato impossibile rimuovere l'impronta non usata %s (impronta bloccata)."
+msgstr "Impossibile spostare il branch, perciò nulla è stato cambiato."
 
 #: common/git/libgit_backend.cpp:2078
 msgid ""
@@ -11731,9 +11726,8 @@ msgstr ""
 "prega di eseguirne il commit o di archiviarle prima di estrarle."
 
 #: common/git/libgit_backend.cpp:2193
-#, fuzzy
 msgid "Could not merge the fetched changes."
-msgstr "Impossibile leggere il ramo remoto."
+msgstr "Impossibile fare il merge dei cambiamenti fetch-ati."
 
 #: common/git/libgit_backend.cpp:2201
 msgid "Could not read repository index after merge."
@@ -11755,14 +11749,12 @@ msgid "Merge remote-tracking branch into %s"
 msgstr "Fai il merge del ramo di tracciamento remoto in %s"
 
 #: common/git/libgit_backend.cpp:2293
-#, fuzzy
 msgid "Could not create the merge commit."
-msgstr "Impossibile fare il merge del commit: %s"
+msgstr "Impossibile creare il commit di merge."
 
 #: common/git/libgit_backend.cpp:2321
-#, fuzzy
 msgid "Could not start the rebase."
-msgstr "Impossibile leggere il file "
+msgstr "Impossibile cominciare il rebase."
 
 #: common/git/libgit_backend.cpp:2345
 msgid ""
@@ -11773,14 +11765,12 @@ msgstr ""
 "da riga di comando git."
 
 #: common/git/libgit_backend.cpp:2350 common/git/libgit_backend.cpp:2359
-#, fuzzy
 msgid "Could not rebase your commits onto the fetched changes."
-msgstr "Impossibile reimpostare alla diramazione remota: %s"
+msgstr "Impossibile fare il rebase dei commit sui cambiamenti fetch-ati."
 
 #: common/git/libgit_backend.cpp:2367
-#, fuzzy
 msgid "Could not finish the rebase."
-msgstr "Impossibile leggere il file "
+msgstr "Impossibile finire il rebase."
 
 #: common/git/libgit_backend.cpp:2381
 msgid ""
@@ -11805,14 +11795,12 @@ msgid ""
 msgstr ""
 
 #: common/git/libgit_backend.cpp:2746 common/git/libgit_backend.cpp:2756
-#, fuzzy
 msgid "Could not find the fetched remote commit."
-msgstr "Impossibile trovare la diramazione remota corrispondente."
+msgstr "Impossibile trovare commit remoto fetch-ato."
 
 #: common/git/libgit_backend.cpp:2788 common/git/libgit_backend.cpp:2797
-#, fuzzy
 msgid "Could not read the commit trees."
-msgstr "Impossibile leggere il ramo remoto."
+msgstr "Impossibile leggere l'alberatura dei commit."
 
 #: common/git/libgit_backend.cpp:2828
 #, c-format
@@ -11822,9 +11810,8 @@ msgstr "Merge fallito: %s"
 #: common/git/libgit_backend.cpp:3010 common/git/libgit_backend.cpp:3248
 #: common/git/libgit_backend.cpp:3352 common/git/libgit_backend.cpp:3517
 #: common/git/libgit_backend.cpp:3607
-#, fuzzy
 msgid "The project has no git repository."
-msgstr "Questo progetto non ha nulla da recuperare."
+msgstr "Questo progetto non ha repository git."
 
 #: common/git/libgit_backend.cpp:3018
 msgid ""
@@ -11833,44 +11820,39 @@ msgid ""
 msgstr ""
 
 #: common/git/libgit_backend.cpp:3027 common/git/libgit_backend.cpp:3037
-#, fuzzy
 msgid "Could not find that version."
-msgstr "Impossibile trovare la diramazione remota corrispondente."
+msgstr "Impossibile trovare la versione."
 
 #: common/git/libgit_backend.cpp:3046
-#, fuzzy
 msgid "Could not read that version's contents."
-msgstr "Impossibile leggere il ramo remoto."
+msgstr "Impossibile leggere i contenuti di quella versione."
 
 #: common/git/libgit_backend.cpp:3092 common/git/libgit_backend.cpp:3100
-#, fuzzy
 msgid "That version does not contain this project's folder."
-msgstr "La cartella selezionata non contiene alcun modello di progetto."
+msgstr "Quella versione non contiene la cartella di questo progetto."
 
 #: common/git/libgit_backend.cpp:3114
-#, fuzzy, c-format
+#, c-format
 msgid "Could not build the restored content: %s"
-msgstr "Impossibile fare push su remoto: %s"
+msgstr "Impossibile fare il build dei contenuti recuperati: %s"
 
 #: common/git/libgit_backend.cpp:3123
-#, fuzzy
 msgid "Could not build the restored content."
-msgstr "Impossibile scrivere i file di tracciatura nella cartella '%s'."
+msgstr "Impossibile fare il build dei contenuti recuperati."
 
 #: common/git/libgit_backend.cpp:3143 common/git/libgit_backend.cpp:3623
-#, fuzzy
 msgid "Could not read the repository status."
-msgstr "Impossibile ottenere la head del repository."
+msgstr "Impossibile ottenere lo stato del repository."
 
 #: common/git/libgit_backend.cpp:3199
-#, fuzzy, c-format
+#, c-format
 msgid "Restore version %s"
-msgstr "Recupero Versione"
+msgstr "Recupera versione %s"
 
 #: common/git/libgit_backend.cpp:3207
-#, fuzzy, c-format
+#, c-format
 msgid "Could not create the restore commit: %s"
-msgstr "Impossibile fare il merge del commit: %s"
+msgstr "Impossibile creare il commit di recupero: %s"
 
 #: common/git/libgit_backend.cpp:3219 common/git/libgit_backend.cpp:3775
 #, c-format
@@ -11884,9 +11866,11 @@ msgid ""
 msgstr ""
 
 #: common/git/libgit_backend.cpp:3230
-#, fuzzy, c-format
+#, c-format
 msgid "Could not record the restore commit, so nothing was changed: %s"
-msgstr "Impossibile fare il merge del commit: %s"
+msgstr ""
+"Impossibile registrare il commit di recupero, perciò niente è stato "
+"cambiato: %s"
 
 #: common/git/libgit_backend.cpp:3234
 #, c-format
@@ -11909,19 +11893,16 @@ msgid ""
 msgstr ""
 
 #: common/git/libgit_backend.cpp:3536
-#, fuzzy
 msgid "The merge has no conflicts."
-msgstr "La forma non ha punti."
+msgstr "Il merge non ha conflitti."
 
 #: common/git/libgit_backend.cpp:3554
-#, fuzzy
 msgid "Could not list the merge conflicts."
-msgstr "Impossibile scrivere il risultato del merge."
+msgstr "Impossibile elencare i conflitti del merge."
 
 #: common/git/libgit_backend.cpp:3589
-#, fuzzy
 msgid "Could not extract the conflicting file versions."
-msgstr "Impossibile ottenere un iteratore del conflitto"
+msgstr "Impossibile estrarre le versioni dei file in conflitto."
 
 #: common/git/libgit_backend.cpp:3631
 msgid ""
@@ -11935,24 +11916,23 @@ msgid "The repository changed while resolving. Get changes again."
 msgstr ""
 
 #: common/git/libgit_backend.cpp:3669 common/git/libgit_backend.cpp:3703
-#, fuzzy, c-format
+#, c-format
 msgid "Could not mark '%s' as resolved."
-msgstr "Impossibile salvare '%s'."
+msgstr "Impossibile segnare '%s' come risolto."
 
 #: common/git/libgit_backend.cpp:3680
-#, fuzzy, c-format
+#, c-format
 msgid "Could not read the resolved file for '%s'."
-msgstr "Impossibile creare la cartella '%s'."
+msgstr "Impossibile leggere il file risolto per '%s'."
 
 #: common/git/libgit_backend.cpp:3690
-#, fuzzy, c-format
+#, c-format
 msgid "Could not store the resolved file for '%s'."
-msgstr "Impossibile creare la cartella '%s'."
+msgstr "Impossibile memorizzare il file risolto per '%s'."
 
 #: common/git/libgit_backend.cpp:3710
-#, fuzzy
 msgid "Not every conflict was resolved."
-msgstr "Nessun conflitto da risolvere."
+msgstr "Non tutti i conflitti sono stati risolti."
 
 #: common/git/libgit_backend.cpp:3762
 #, c-format
@@ -11960,9 +11940,11 @@ msgid "Could not create merge commit: %s"
 msgstr "Impossibile fare il merge del commit: %s"
 
 #: common/git/libgit_backend.cpp:3786
-#, fuzzy, c-format
+#, c-format
 msgid "Could not record the merge commit, so nothing was changed: %s"
-msgstr "Impossibile fare il merge del commit: %s"
+msgstr ""
+"Impossibile registrare il merge del commit, perciò niente è stato cambiato: "
+"%s"
 
 #: common/git/libgit_backend.cpp:3790
 #, c-format
@@ -12696,9 +12678,9 @@ msgid "Unbalanced parentheses in '%s'."
 msgstr "Parentesi non bilanciate in '%s'."
 
 #: common/io/target3001/target3001_parser.cpp:226
-#, fuzzy, c-format
+#, c-format
 msgid "Unexpected end of TARGET 3001! file at offset %zu."
-msgstr "Fine file non prevista all'offset 0x%06zX: servono 1 byte."
+msgstr "Fine non prevista del file TARGET 3001! all'offset %zu."
 
 #: common/io/target3001/target3001_parser.cpp:302
 #, c-format
@@ -13154,14 +13136,12 @@ msgid "Schematic Import Job Settings"
 msgstr "Impostazioni lavori di importazione schema"
 
 #: common/jobs/job_sch_link_footprints.cpp:33
-#, fuzzy
 msgid "Link symbols to imported footprints"
-msgstr "Modifica la mappatura pin-piazzola e le impronte associate del simbolo"
+msgstr "Collega simboli alle impronte importate"
 
 #: common/jobs/job_sch_link_footprints.cpp:39
-#, fuzzy
 msgid "Link Footprints Job Settings"
-msgstr "Impostazioni lavoro Copia file"
+msgstr "Impostazioni lavoro relative alle impronte di collegamento"
 
 #: common/jobs/job_special_archive.cpp:38
 msgid "Special: Archive Project"
@@ -15785,9 +15765,8 @@ msgid "Show/hide the properties manager"
 msgstr "Mostra/nascondi la finestra della gestione delle proprietà"
 
 #: common/tool/actions.cpp:1345
-#, fuzzy
 msgid "Show/hide the version control panel"
-msgstr "Mostra/nascondi il pannello ricerca"
+msgstr "Mostra/nascondi il pannello di controllo versionamenti"
 
 #: common/tool/actions.cpp:1354
 #: eeschema/dialogs/dialog_lib_fields_table.cpp:162
@@ -16712,9 +16691,8 @@ msgstr "File Easy-PC / DesignSpark PCB"
 #: common/wildcards_and_files_ext.cpp:374
 #: eeschema/sch_io/target3001/sch_io_target3001.h:41
 #: pcbnew/pcb_io/target3001/pcb_io_target3001.h:41
-#, fuzzy
 msgid "TARGET 3001! project files"
-msgstr "Tutti i file progetto KiCad"
+msgstr "File progetto TARGET 3001!"
 
 #: common/wildcards_and_files_ext.cpp:380
 #: eeschema/sch_io/orcad/sch_io_orcad.h:73
@@ -17487,19 +17465,16 @@ msgid ""
 msgstr ""
 
 #: eeschema/cross-probing.cpp:685
-#, fuzzy
 msgid "Schematic Changed on Disk"
-msgstr "Schema salvato"
+msgstr "Schema cambiato su disco"
 
 #: eeschema/cross-probing.cpp:687 pcbnew/cross-probing.cpp:938
-#, fuzzy
 msgid "&Reload"
-msgstr "Ricarica scheda"
+msgstr "&Ricarica"
 
 #: eeschema/cross-probing.cpp:687 pcbnew/cross-probing.cpp:938
-#, fuzzy
 msgid "&Keep My Edits"
-msgstr "Mantieni tabulazioni"
+msgstr "&Mantieni le mie modifiche"
 
 #: eeschema/dialogs/dialog_annotate.cpp:108
 msgid "Annotation Messages:"
@@ -18360,27 +18335,25 @@ msgid "The ODBC driver for this data source is not installed."
 msgstr "Il driver ODBC per questa origine dati non è installato."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:192
-#, fuzzy
 msgid "The database file was not found."
-msgstr "File schema elettrico '%s' non trovato."
+msgstr "File database non trovato."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:194
 msgid "The database file is locked by another program."
 msgstr ""
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:196
-#, fuzzy
 msgid "The Microsoft Access Database Engine is not installed."
-msgstr "Il driver ODBC per questa origine dati non è installato."
+msgstr "Motore di database Microsoft Access non installato."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:198
 msgid "Microsoft Access databases can only be read on Windows."
 msgstr ""
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:201
-#, fuzzy, c-format
+#, c-format
 msgid "This KiCad does not know the database type '%s'."
-msgstr "Questa installazione di KiCad non ha il supporto alle API abilitato."
+msgstr "Questo KiCad non conosce il tipo database '%s'."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:205
 msgid ""
@@ -18632,14 +18605,12 @@ msgid "Driver: %s"
 msgstr "Driver: %s"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:967
-#, fuzzy
 msgid "Access (unavailable)"
-msgstr "Disponibili:"
+msgstr "Access (non disponibile)"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:967
-#, fuzzy
 msgid "Access"
-msgstr "Successo"
+msgstr "Access"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:977
 msgid "ODBC"
@@ -18650,18 +18621,17 @@ msgid "SQLite"
 msgstr ""
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:995
-#, fuzzy, c-format
+#, c-format
 msgid "Unknown (%s)"
-msgstr "Sconosciuto"
+msgstr "Sconosciuto (%s)"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:1119
 msgid "The file is tried when typing pauses."
 msgstr ""
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:1130
-#, fuzzy
 msgid "Select the database file"
-msgstr "Seleziona file dati"
+msgstr "Seleziona il file di database"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:1131
 msgid ""
@@ -18682,9 +18652,8 @@ msgid "No data source configured."
 msgstr "Nessuna fonte dati configurata."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:1286
-#, fuzzy
 msgid "No database file chosen."
-msgstr "Nessun datasheet definito."
+msgstr "Nessun file di database scelto."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:1308
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2458
