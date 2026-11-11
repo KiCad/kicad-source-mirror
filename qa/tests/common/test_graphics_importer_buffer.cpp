@@ -24,6 +24,7 @@
 #include <qa_utils/wx_utils/unit_test_utils.h>
 
 #include <eda_item.h>
+#include <import_gfx/dxf_import_plugin.h>
 #include <import_gfx/graphics_importer_buffer.h>
 #include <base_units.h>
 #include <limits>
@@ -139,6 +140,29 @@ BOOST_AUTO_TEST_CASE( NormalCoordinatesNoOffset )
     VECTOR2D offset = importer.GetImportOffsetMM();
     BOOST_CHECK_MESSAGE( offset == VECTOR2D( 0, 0 ),
                          "Normal coordinates should not trigger auto-offset" );
+}
+
+
+BOOST_AUTO_TEST_CASE( DxfForgedPointCountsIssue26011 )
+{
+    auto importDxf = []( const wxString& aName )
+    {
+        DXF_IMPORT_PLUGIN      plugin;
+        TEST_GRAPHICS_IMPORTER importer;
+        plugin.SetUnit( DXF_IMPORT_UNITS::MM );
+        plugin.SetImporter( &importer );
+
+        const wxString path =
+                wxString::FromUTF8( KI_TEST::GetTestDataRootDir() ) + wxS( "/common/import_gfx/" ) + aName;
+
+        BOOST_REQUIRE( plugin.Load( path ) );
+        BOOST_REQUIRE( plugin.Import() );
+        return importer.m_lines.size();
+    };
+
+    // Both files declare over a billion points but supply at most two
+    BOOST_CHECK_EQUAL( importDxf( wxS( "issue26011_lwpolyline.dxf" ) ), 1 );
+    BOOST_CHECK_EQUAL( importDxf( wxS( "issue26011_spline.dxf" ) ), 0 );
 }
 
 
