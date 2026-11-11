@@ -2639,10 +2639,13 @@ int EESCHEMA_JOBS_HANDLER::JobImport( JOB* aJob )
 
         schematic->SetSheetNumberAndCount();
 
-        // Imported schematics preserve their source page frame as schematic graphics.
-        // Match the editor import path and suppress KiCad's default frame/title block.
-        schematic->Settings().m_SchDrawingSheetFileName = wxS( "empty.kicad_wks" );
-        DS_DATA_MODEL::GetTheInstance().SetEmptyLayout();
+        // An import carries its page frame as graphics or an embedded worksheet, so drop the default
+        // frame as the editor import path does
+        if( !schematic->GetEmbeddedDrawingSheet() )
+        {
+            schematic->Settings().m_SchDrawingSheetFileName = wxS( "empty.kicad_wks" );
+            DS_DATA_MODEL::GetTheInstance().SetEmptyLayout();
+        }
 
         if( SCH_SHEET* topSheet = schematic->GetTopLevelSheet() )
             topSheet->SetFileName( outputFn.GetFullName() );

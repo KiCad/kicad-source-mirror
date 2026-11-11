@@ -1750,18 +1750,7 @@ bool SCH_EDIT_FRAME::importFile( const wxString& aFileName, int aFileType,
                     // doesn't destroy the frame.
                 }
 
-                const wxString drawingSheetName = Schematic().Settings().m_SchDrawingSheetFileName;
-                const wxString embeddedPrefix = wxS( "kicad-embed://" );
-                const EMBEDDED_FILES::EMBEDDED_FILE* embeddedWorksheet = nullptr;
-
-                if( drawingSheetName.StartsWith( embeddedPrefix ) )
-                {
-                    wxString sheetFile = drawingSheetName.Mid( embeddedPrefix.length() );
-                    embeddedWorksheet = Schematic().GetEmbeddedFiles()->GetEmbeddedFile( sheetFile );
-                }
-
-                if( !embeddedWorksheet
-                    || embeddedWorksheet->type != EMBEDDED_FILES::EMBEDDED_FILE::FILE_TYPE::WORKSHEET )
+                if( !Schematic().GetEmbeddedDrawingSheet() )
                 {
                     DS_DATA_MODEL::GetTheInstance().SetEmptyLayout();
                     BASE_SCREEN::m_DrawingSheetFileName = DS_DATA_MODEL::EmptyLayoutName();

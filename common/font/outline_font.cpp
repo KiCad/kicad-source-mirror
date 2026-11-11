@@ -172,6 +172,26 @@ void OUTLINE_FONT::SelectCharmap( FT_Face aFace )
 }
 
 
+double OUTLINE_FONT::GetTextSizeForCellHeight( double aCellHeight ) const
+{
+    double emPerCell = 1.0;
+
+    if( m_face && m_face->units_per_EM > 0 )
+    {
+        const TT_OS2* os2 = static_cast<const TT_OS2*>( FT_Get_Sfnt_Table( m_face, FT_SFNT_OS2 ) );
+        double        cellUnits = m_face->ascender - m_face->descender;
+
+        if( os2 && os2->usWinAscent + os2->usWinDescent > 0 )
+            cellUnits = os2->usWinAscent + os2->usWinDescent;
+
+        if( cellUnits > 0 )
+            emPerCell = m_face->units_per_EM / cellUnits;
+    }
+
+    return aCellHeight * emPerCell / m_outlineFontSizeCompensation;
+}
+
+
 double OUTLINE_FONT::GetInterline( double aGlyphHeight, const METRICS& aFontMetrics ) const
 {
     // The em-relative interline pitch already sets the line spacing; scaling it again by the face

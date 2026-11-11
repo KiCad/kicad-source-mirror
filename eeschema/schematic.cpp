@@ -2594,6 +2594,23 @@ const EMBEDDED_FILES* SCHEMATIC::GetEmbeddedFiles() const
 }
 
 
+const EMBEDDED_FILES::EMBEDDED_FILE* SCHEMATIC::GetEmbeddedDrawingSheet() const
+{
+    const wxString prefix = wxString( FILEEXT::KiCadUriPrefix ) + wxS( "://" );
+    wxString       name;
+
+    if( !Settings().m_SchDrawingSheetFileName.StartsWith( prefix, &name ) )
+        return nullptr;
+
+    const EMBEDDED_FILES::EMBEDDED_FILE* file = GetEmbeddedFiles()->GetEmbeddedFile( name );
+
+    if( !file || file->type != EMBEDDED_FILES::EMBEDDED_FILE::FILE_TYPE::WORKSHEET )
+        return nullptr;
+
+    return file;
+}
+
+
 void SCHEMATIC::RunOnNestedEmbeddedFiles( const std::function<void( EMBEDDED_FILES* )>& aFunction )
 {
     SCH_SCREENS screens( Root() );

@@ -11,6 +11,7 @@
 
 #pragma once
 
+#include <math/vector2d.h>
 #include <sch_io/pads/pads_sch_binary_model.h>
 
 #include <cstddef>
@@ -58,6 +59,14 @@ public:
 
     BUILD_RESULT Build( const PADS_SCH_MODEL& aModel, SCHEMATIC* aSchematic, SCH_SHEET* aAppendToMe,
                         const wxString& aSourcePath );
+
+    /**
+     * KiCad text size that draws PADS text at the size PADS renders it.
+     *
+     * PADS system font heights are Windows cell heights of that face. Stroke text takes the PADS
+     * ASCII importer's scale.
+     */
+    static VECTOR2I TextSize( const MODEL_TEXT_PRESENTATION& aPresentation );
 
 private:
     std::function<void()> m_beforeCommit;

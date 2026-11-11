@@ -438,6 +438,12 @@ public:
     const EMBEDDED_FILES* GetEmbeddedFiles() const;
 
     /**
+     * @return the embedded worksheet the drawing sheet setting links to, or nullptr when the
+     *         setting names no embedded file or the file is not a worksheet.
+     */
+    const EMBEDDED_FILES::EMBEDDED_FILE* GetEmbeddedDrawingSheet() const;
+
+    /**
      * Return a pointer to a bus alias object for the given label, or null if one
      * doesn't exist.
      */

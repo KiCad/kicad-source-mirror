@@ -666,8 +666,10 @@ struct MODEL_LABEL
     SOURCE_STRING                text;
     SOURCE_POINT                 position;
     SOURCE_POINT                 textOffset;
-    int                          angle = 0;
+    int                          angle = 0;     ///< Connector orientation after its mirror
+    int                          textAngle = 0; ///< Net-name text angle
     uint8_t                      symbolVariant = 0xFF;
+    DEFINITION_REFERENCE         definition;    ///< Decal drawn by an off-page record, if any
     MODEL_TEXT_PRESENTATION      presentation;
     std::vector<SHEET_REFERENCE> linkedSheets;
     std::vector<SOURCE_PROPERTY> properties;

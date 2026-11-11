@@ -16,7 +16,9 @@
 #include <lib_symbol.h>
 #include <connection_graph.h>
 #include <embedded_files.h>
+#include <advanced_config.h>
 #include <font/font.h>
+#include <font/outline_font.h>
 #include <page_info.h>
 #include <pin_type.h>
 #include <sch_bus_entry.h>
@@ -284,11 +286,17 @@ namespace
     }
 
 
+    bool hasSystemFace( const MODEL_TEXT_PRESENTATION& aPresentation )
+    {
+        return !aPresentation.font.text.IsEmpty() && aPresentation.font.text != wxS( "Default Font" );
+    }
+
+
     void applyTextPresentation( EDA_TEXT* aText, const MODEL_TEXT_PRESENTATION& aPresentation, bool aVisible,
                                 std::vector<PARSER_DIAGNOSTIC>& aDiagnostics )
     {
         if( aPresentation.height > 0 )
-            aText->SetTextSize( { toIU( aPresentation.height ), toIU( aPresentation.height ) } );
+            aText->SetTextSize( PADS_SCH_BINARY_BUILDER::TextSize( aPresentation ) );
 
         aText->SetHorizJustify( horizontalJustification( aPresentation.horizontalJustification ) );
         aText->SetVertJustify( verticalJustification( aPresentation.verticalJustification ) );
@@ -299,7 +307,7 @@ namespace
         if( aPresentation.width > 0 )
             aText->SetTextThickness( toIU( aPresentation.width ) );
 
-        if( !aPresentation.font.text.IsEmpty() && aPresentation.font.text != wxS( "Default Font" ) )
+        if( hasSystemFace( aPresentation ) )
             aText->SetFont(
                     KIFONT::FONT::GetFont( aPresentation.font.text, aPresentation.bold, aPresentation.italic ) );
 
@@ -312,6 +320,51 @@ namespace
             aDiagnostics.push_back( MakePropertyDiagnostic( RPT_SEVERITY_WARNING, aPresentation.source,
                                                             wxS( "underline" ), PROPERTY_DISPOSITION::UNSUPPORTED,
                                                             wxS( "PADS underline presentation is unsupported" ) ) );
+        }
+    }
+
+
+    // Each library orders its off-page decals freely, so the side comes from the decal outline around its origin
+    void applyOffpageDirection( SCH_GLOBALLABEL* aLabel, const MODEL_LABEL& aSource,
+                                const MODEL_SYMBOL_DEFINITION& aDecal )
+    {
+        int64_t minX = std::numeric_limits<int64_t>::max();
+        int64_t maxX = std::numeric_limits<int64_t>::min();
+
+        for( const MODEL_GRAPHIC& graphic : aDecal.graphics )
+        {
+            if( graphic.kind == MODEL_GRAPHIC_KIND::TEXT )
+                continue;
+
+            for( const SOURCE_POINT& point : graphic.points )
+            {
+                minX = std::min( minX, point.x );
+                maxX = std::max( maxX, point.x );
+            }
+        }
+
+        const bool bodyOnLeft = minX < 0 && maxX <= 0;
+
+        if( !bodyOnLeft && !( minX >= 0 && maxX > 0 ) )
+            return;
+
+        const int quarterTurns = ( NormalizeAngle( aSource.angle + ( bodyOnLeft ? 1800 : 0 ) ) + 450 ) / 900 % 4;
+
+        static constexpr std::array<SPIN_STYLE::SPIN, 4> spins = { SPIN_STYLE::RIGHT, SPIN_STYLE::UP,
+                                                                    SPIN_STYLE::LEFT, SPIN_STYLE::BOTTOM };
+
+        aLabel->SetSpinStyle( spins[quarterTurns] );
+
+        if( aDecal.pins.size() != 1 )
+            return;
+
+        // A decal pin that drives the net marks where the signal enters this sheet
+        switch( pinType( aDecal.pins.front().electricalType ) )
+        {
+        case ELECTRICAL_PINTYPE::PT_OUTPUT: aLabel->SetShape( LABEL_FLAG_SHAPE::L_INPUT ); break;
+        case ELECTRICAL_PINTYPE::PT_INPUT: aLabel->SetShape( LABEL_FLAG_SHAPE::L_OUTPUT ); break;
+        case ELECTRICAL_PINTYPE::PT_BIDI: aLabel->SetShape( LABEL_FLAG_SHAPE::L_BIDI ); break;
+        default: break;
         }
     }
 
@@ -608,7 +661,7 @@ namespace
             textPosition.x += aLabel.textOffset.x;
             textPosition.y += aLabel.textOffset.y;
             value->SetPosition( pagePoint( textPosition, aPageHeight ) );
-            value->SetTextAngle( EDA_ANGLE( aLabel.angle, TENTHS_OF_A_DEGREE_T ) );
+            value->SetTextAngle( EDA_ANGLE( aLabel.textAngle, TENTHS_OF_A_DEGREE_T ) );
             applyTextPresentation( value, aLabel.presentation, aLabel.presentation.visible, aDiagnostics );
         }
 
@@ -628,10 +681,9 @@ namespace
         pin->SetShape( pinShape( aPin.graphicStyle ) );
         pin->SetVisible( aPin.presentation.visible );
 
-        // toIU already halves, the same as applyTextPresentation; a second /2 here made pin text
-        // half the size of every other imported string
-        pin->SetNameTextSize( toIU( aPin.namePresentation.height ) );
-        pin->SetNumberTextSize( toIU( aPin.numberPresentation.height ) );
+        // Stroke pin text matches the cap height of same-size outline text, so the PADS face sets its size
+        pin->SetNameTextSize( PADS_SCH_BINARY_BUILDER::TextSize( aPin.namePresentation ).y );
+        pin->SetNumberTextSize( PADS_SCH_BINARY_BUILDER::TextSize( aPin.numberPresentation ).y );
 
         return pin;
     }
@@ -918,24 +970,39 @@ namespace
     }
 
 
-    void applyField( SCH_SYMBOL* aSymbol, const MODEL_FIELD& aSource, std::vector<PARSER_DIAGNOSTIC>& aDiagnostics )
+    bool isPartTypeField( const MODEL_FIELD& aField )
+    {
+        return aField.name.text.CmpNoCase( wxS( "PART-TYPE" ) ) == 0;
+    }
+
+
+    bool isValueField( const MODEL_FIELD& aField )
+    {
+        return aField.name.text.CmpNoCase( wxS( "VALUE" ) ) == 0;
+    }
+
+
+    void applyField( SCH_SYMBOL* aSymbol, const MODEL_FIELD& aSource, bool aHasValueAttribute,
+                     std::vector<PARSER_DIAGNOSTIC>& aDiagnostics )
     {
         SCH_FIELD* field = nullptr;
 
         if( aSource.name.text.CmpNoCase( wxS( "REF-DES" ) ) == 0 )
             field = aSymbol->GetField( FIELD_T::REFERENCE );
-        else if( aSource.name.text.CmpNoCase( wxS( "PART-TYPE" ) ) == 0
-                 || aSource.name.text.CmpNoCase( wxS( "VALUE" ) ) == 0 )
+        else if( isValueField( aSource ) || ( isPartTypeField( aSource ) && !aHasValueAttribute ) )
             field = aSymbol->GetField( FIELD_T::VALUE );
         else
         {
-            field = aSymbol->GetField( aSource.name.text );
+            // A PADS Value attribute owns the KiCad value, so a shown part type gets its own field
+            const wxString name = isPartTypeField( aSource ) ? wxString( wxS( "Part Type" ) ) : aSource.name.text;
+
+            field = aSymbol->GetField( name );
 
             if( !field )
             {
-                SCH_FIELD newField( aSymbol, FIELD_T::USER, aSource.name.text );
+                SCH_FIELD newField( aSymbol, FIELD_T::USER, name );
                 aSymbol->AddField( newField );
-                field = aSymbol->GetField( aSource.name.text );
+                field = aSymbol->GetField( name );
             }
         }
 
@@ -943,7 +1010,9 @@ namespace
             THROW_IO_ERROR( FormatParserError( aSource.source, wxS( "could not stage symbol field" ) ) );
 
         field->SetText( aSource.value.text );
-        field->SetPosition( aSymbol->GetPosition() + localPoint( aSource.position ) );
+
+        // PADS field offsets are decal-local and follow the placement's rotation and mirror
+        field->SetTextPos( aSymbol->GetPosition() + localPoint( aSource.position ) );
         field->SetTextAngle( EDA_ANGLE( aSource.angle, TENTHS_OF_A_DEGREE_T ) );
         applyTextPresentation( field, aSource.presentation, aSource.visible && aSource.presentation.visible,
                                aDiagnostics );
@@ -1018,8 +1087,19 @@ namespace
         symbol->SetRef( &aPath, reference );
         symbol->AddHierarchicalReference( aPath.Path(), reference, unit );
 
+        const bool hasValueAttribute = std::ranges::any_of( aPlacement.fields, isValueField );
+
         for( const MODEL_FIELD& field : aPlacement.fields )
-            applyField( symbol.get(), field, aDiagnostics );
+        {
+            // "*" is an unassigned PADS label slot and draws nothing
+            if( field.name.text == wxS( "*" ) )
+                continue;
+
+            if( isPartTypeField( field ) && hasValueAttribute && !field.visible )
+                continue;
+
+            applyField( symbol.get(), field, hasValueAttribute, aDiagnostics );
+        }
 
         return symbol;
     }
@@ -1034,54 +1114,104 @@ namespace
     }
 
 
-    void applyTitleBlock( SCH_SCREEN* aScreen, const MODEL_SHEET& aSheet )
+    // Keyed by lower-case PADS name; fields with no KiCad counterpart take the unclaimed comment slots
+    std::map<wxString, wxString> titleBlockVariables( const MODEL_SHEET& aSheet )
     {
-        TITLE_BLOCK title;
-        title.SetTitle( aSheet.title.text );
-
-        static const std::map<wxString, int> commentFields = {
-            { wxS( "designed" ), 0 },   { wxS( "des date" ), 1 },       { wxS( "drawn by" ), 2 },
-            { wxS( "checked by" ), 3 }, { wxS( "checked date" ), 4 },   { wxS( "approved" ), 5 },
-            { wxS( "app date" ), 6 },   { wxS( "drawing number" ), 7 }, { wxS( "scale" ), 8 }
+        static const std::map<wxString, wxString> namedFields = {
+            { wxS( "title" ), wxS( "TITLE" ) },           { wxS( "revision" ), wxS( "REVISION" ) },
+            { wxS( "date" ), wxS( "ISSUE_DATE" ) },       { wxS( "drawn date" ), wxS( "ISSUE_DATE" ) },
+            { wxS( "company name" ), wxS( "COMPANY" ) },  { wxS( "designed" ), wxS( "COMMENT1" ) },
+            { wxS( "des date" ), wxS( "COMMENT2" ) },     { wxS( "drawn by" ), wxS( "COMMENT3" ) },
+            { wxS( "checked by" ), wxS( "COMMENT4" ) },   { wxS( "checked date" ), wxS( "COMMENT5" ) },
+            { wxS( "approved" ), wxS( "COMMENT6" ) },     { wxS( "app date" ), wxS( "COMMENT7" ) },
+            { wxS( "drawing number" ), wxS( "COMMENT8" ) }, { wxS( "scale" ), wxS( "COMMENT9" ) }
         };
-        std::array<bool, 9>             reservedComments{};
-        std::vector<const MODEL_FIELD*> fallbackComments;
-        wxString                        companyName;
-        wxString                        code;
+
+        std::map<wxString, wxString> variables;
+        std::set<wxString>           claimed;
+        std::vector<wxString>        unnamed;
+        bool                         hasCompanyName = false;
 
         for( const MODEL_FIELD& field : aSheet.titleBlockFields )
         {
             const wxString name = field.name.text.Lower();
 
-            if( name == wxS( "title" ) )
-                title.SetTitle( field.value.text );
-            else if( name == wxS( "revision" ) )
-                title.SetRevision( field.value.text );
-            else if( name == wxS( "date" ) || name == wxS( "drawn date" ) )
-                title.SetDate( field.value.text );
-            else if( name == wxS( "company name" ) )
-                companyName = field.value.text;
-            else if( name == wxS( "code" ) )
-                code = field.value.text;
-            else if( auto comment = commentFields.find( name ); comment != commentFields.end() )
+            if( auto named = namedFields.find( name ); named != namedFields.end() )
             {
-                reservedComments[comment->second] = true;
-                title.SetComment( comment->second, field.value.text );
+                variables[name] = named->second;
+                claimed.insert( named->second );
+                hasCompanyName |= named->second == wxS( "COMPANY" ) && !field.value.text.IsEmpty();
             }
-            else
+            else if( name != wxS( "code" ) )
             {
-                fallbackComments.push_back( &field );
+                unnamed.push_back( name );
             }
         }
 
-        title.SetCompany( companyName.IsEmpty() ? code : companyName );
+        // Templates such as DRW5982 carry the company in the code field
+        if( !hasCompanyName )
+            variables[wxS( "code" )] = wxS( "COMPANY" );
 
-        auto fallback = fallbackComments.begin();
+        int comment = 0;
 
-        for( size_t comment = 0; comment < reservedComments.size() && fallback != fallbackComments.end(); ++comment )
+        for( const wxString& name : unnamed )
         {
-            if( !reservedComments[comment] )
-                title.SetComment( comment, ( *fallback++ )->value.text );
+            if( variables.contains( name ) )
+                continue;
+
+            while( comment < 9 && claimed.contains( wxString::Format( wxS( "COMMENT%d" ), comment + 1 ) ) )
+                ++comment;
+
+            if( comment == 9 )
+                break;
+
+            variables[name] = wxString::Format( wxS( "COMMENT%d" ), ++comment );
+        }
+
+        return variables;
+    }
+
+
+    void applyTitleBlock( SCH_SCREEN* aScreen, const MODEL_SHEET& aSheet )
+    {
+        TITLE_BLOCK                        title;
+        const std::map<wxString, wxString> variables = titleBlockVariables( aSheet );
+        title.SetTitle( aSheet.title.text );
+
+        for( const MODEL_FIELD& field : aSheet.titleBlockFields )
+        {
+            auto variable = variables.find( field.name.text.Lower() );
+
+            if( variable == variables.end() )
+                continue;
+
+            const wxString& value = field.value.text;
+            wxString        commentNumber;
+            long            comment = 0;
+
+            if( variable->second == wxS( "TITLE" ) )
+            {
+                title.SetTitle( value );
+            }
+            else if( variable->second == wxS( "REVISION" ) )
+            {
+                title.SetRevision( value );
+            }
+            else if( variable->second == wxS( "ISSUE_DATE" ) )
+            {
+                title.SetDate( value );
+            }
+            else if( variable->second == wxS( "COMPANY" ) )
+            {
+                // An empty company name must not clear a code that fills the same slot
+                if( !value.IsEmpty() )
+                    title.SetCompany( value );
+            }
+            else if( variable->second.StartsWith( wxS( "COMMENT" ), &commentNumber )
+                     && commentNumber.ToLong( &comment ) )
+            {
+                title.SetComment( comment - 1, value );
+            }
         }
 
         aScreen->SetTitleBlock( title );
@@ -1107,21 +1237,33 @@ namespace
     }
 
 
-    std::string worksheetVariable( const wxString& aText )
+    // PADS worksheet text naming a title field draws its value, so emit the field's variable or value
+    std::string worksheetText( const wxString& aText, const MODEL_SHEET& aSheet,
+                               const std::map<wxString, wxString>& aTitleVariables )
     {
-        static const std::map<wxString, std::string> variables = {
-            { wxS( "Title" ), "${TITLE}" },           { wxS( "Revision" ), "${REVISION}" },
-            { wxS( "Drawn Date" ), "${ISSUE_DATE}" }, { wxS( "Code" ), "${COMPANY}" },
-            { wxS( "Designed" ), "${COMMENT1}" },     { wxS( "Des Date" ), "${COMMENT2}" },
-            { wxS( "Drawn By" ), "${COMMENT3}" },     { wxS( "Checked By" ), "${COMMENT4}" },
-            { wxS( "Checked Date" ), "${COMMENT5}" }, { wxS( "Approved" ), "${COMMENT6}" },
-            { wxS( "App Date" ), "${COMMENT7}" },     { wxS( "Drawing Number" ), "${COMMENT8}" },
-            { wxS( "Scale" ), "${COMMENT9}" },        { wxS( "Sheet Number" ), "${#}" },
-            { wxS( "Number of Sheets" ), "${##}" },   { wxS( "Sheet Name" ), "${SHEETNAME}" },
+        static const std::map<wxString, std::string> sheetVariables = {
+            { wxS( "Sheet Number" ), "${#}" },
+            { wxS( "Number of Sheets" ), "${##}" },
+            { wxS( "Sheet Name" ), "${SHEETNAME}" },
             { wxS( "Sheet Size" ), "${PAPER}" }
         };
-        auto found = variables.find( aText );
-        return found == variables.end() ? quoteWorksheetText( aText ) : found->second;
+
+        if( auto found = sheetVariables.find( aText ); found != sheetVariables.end() )
+            return found->second;
+
+        auto field = std::ranges::find_if( aSheet.titleBlockFields,
+                                           [&]( const MODEL_FIELD& aField )
+                                           {
+                                               return aField.name.text == aText;
+                                           } );
+
+        if( field == aSheet.titleBlockFields.end() )
+            return quoteWorksheetText( aText );
+
+        if( auto found = aTitleVariables.find( aText.Lower() ); found != aTitleVariables.end() )
+            return "${" + found->second.ToStdString() + "}";
+
+        return quoteWorksheetText( field->value.text );
     }
 
 
@@ -1159,6 +1301,8 @@ namespace
                   "  (setup (textsize 1.27 1.27) (linewidth 0) (textlinewidth 0)"
                   " (left_margin 0) (right_margin 0) (top_margin 0) (bottom_margin 0))\n";
 
+        const std::map<wxString, wxString> titleVariables = titleBlockVariables( aSheet );
+
         for( const MODEL_GRAPHIC& graphic : aWorksheet.graphics )
         {
             if( graphic.kind == MODEL_GRAPHIC_KIND::TEXT )
@@ -1166,15 +1310,20 @@ namespace
                 if( graphic.points.empty() || !graphic.presentation.visible )
                     continue;
 
-                output << "  (tbtext \"" << worksheetVariable( graphic.text.text ) << "\" (name \"\") (pos "
-                       << worksheetX( graphic.points.front(), aSheet.pageSize ) << ' '
+                output << "  (tbtext \"" << worksheetText( graphic.text.text, aSheet, titleVariables )
+                       << "\" (name \"\") (pos " << worksheetX( graphic.points.front(), aSheet.pageSize ) << ' '
                        << worksheetY( graphic.points.front() );
 
                 if( graphic.angle != 0 )
                     output << ") (rotate " << static_cast<double>( graphic.angle ) / 10.0;
 
-                output << ") (font (size " << static_cast<double>( graphic.presentation.height ) * 0.0127 << ' '
-                       << static_cast<double>( graphic.presentation.height ) * 0.0127 << ')';
+                const VECTOR2I size = PADS_SCH_BINARY_BUILDER::TextSize( graphic.presentation );
+                output << ") (font";
+
+                if( hasSystemFace( graphic.presentation ) )
+                    output << " (face \"" << quoteWorksheetText( graphic.presentation.font.text ) << "\")";
+
+                output << " (size " << schIUScale.IUTomm( size.x ) << ' ' << schIUScale.IUTomm( size.y ) << ')';
 
                 if( graphic.presentation.width > 0 )
                     output << " (linewidth " << static_cast<double>( graphic.presentation.width ) * 0.0127 << ')';
@@ -1928,9 +2077,15 @@ namespace
 
             if( auto* text = dynamic_cast<EDA_TEXT*>( item.get() ) )
             {
-                text->SetTextAngle( EDA_ANGLE( label.angle, TENTHS_OF_A_DEGREE_T ) );
+                text->SetTextAngle( EDA_ANGLE( label.textAngle, TENTHS_OF_A_DEGREE_T ) );
                 applyTextPresentation( text, label.presentation, label.presentation.visible,
                                        aStaged.result.diagnostics );
+            }
+
+            if( label.kind == MODEL_LABEL_KIND::GLOBAL && label.definition.id.IsValid() )
+            {
+                applyOffpageDirection( static_cast<SCH_GLOBALLABEL*>( item.get() ), label,
+                                       definitionById( aIndex, label.definition.id ) );
             }
 
             aScreen->Append( item.get() );
@@ -2219,6 +2374,26 @@ BUILD_RESULT PADS_SCH_BINARY_BUILDER::Build( const PADS_SCH_MODEL& aModel, SCHEM
     BUILD_RESULT result = staged.result;
     staged.Commit( aSchematic, aAppendToMe, m_beforeCommit );
     return result;
+}
+
+
+VECTOR2I PADS_SCH_BINARY_BUILDER::TextSize( const MODEL_TEXT_PRESENTATION& aPresentation )
+{
+    const double height = toIU( aPresentation.height );
+
+    if( hasSystemFace( aPresentation ) )
+    {
+        KIFONT::FONT* font = KIFONT::FONT::GetFont( aPresentation.font.text, aPresentation.bold, aPresentation.italic );
+
+        if( font && font->IsOutline() )
+        {
+            const int size = KiROUND( static_cast<KIFONT::OUTLINE_FONT*>( font )->GetTextSizeForCellHeight( height ) );
+            return { size, size };
+        }
+    }
+
+    const ADVANCED_CFG& cfg = ADVANCED_CFG::GetCfg();
+    return { KiROUND( height * cfg.m_PadsSchTextWidthScale ), KiROUND( height * cfg.m_PadsSchTextHeightScale ) };
 }
 
 } // namespace PADS_SCH_BINARY

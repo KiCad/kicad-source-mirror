@@ -115,6 +115,12 @@ public:
     /// Edge of the em square for glyphs drawn at text size @a aSize
     double GetEmSize( double aSize ) const { return aSize * m_outlineFontSizeCompensation; }
 
+    /**
+     * Text size that draws this face at a Windows cell height (usWinAscent + usWinDescent), the
+     * height a positive GDI LOGFONT lfHeight requests.
+     */
+    double GetTextSizeForCellHeight( double aCellHeight ) const;
+
     double GetSuperSubBaselineOffset( TEXT_STYLE_FLAGS aTextStyle ) const override
     {
         double offset = 0.0;

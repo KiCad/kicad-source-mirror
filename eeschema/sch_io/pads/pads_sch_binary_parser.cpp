@@ -3873,6 +3873,7 @@ namespace
                 offpageAngle = NormalizeAngle( -offpageAngle );
 
             label.angle = offpageAngle;
+            label.textAngle = offpageAngle;
             label.symbolVariant = rawKind;
             SOURCE_PROVENANCE mirrorSource = source;
             mirrorSource.absoluteOffset += 28;
@@ -3921,6 +3922,7 @@ namespace
 
                     const DEFINITION_ID definitionId(
                             static_cast<uint32_t>( aDecode.sheetIndex * 0x100000 + 1 + definitionRecord ) );
+                    label.definition = { definitionId, decalSource };
                     auto specialPartOwnsDefinition = [&]( const wxString& aPartName )
                     {
                         return std::ranges::any_of(
@@ -4186,7 +4188,7 @@ namespace
 
                 label->presentation = std::move( presentation );
                 label->textOffset = textOffset;
-                label->angle = NormalizeAngle( aDecode.cursor.U16At( offset + 24 ) );
+                label->textAngle = NormalizeAngle( aDecode.cursor.U16At( offset + 24 ) );
                 label->properties.push_back(
                         sourceProperty( wxS( "net_name_text_offset" ),
                                         wxString::Format( wxS( "%lld,%lld" ), textOffset.x, textOffset.y ), source ) );
