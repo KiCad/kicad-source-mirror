@@ -12,7 +12,7 @@ msgstr ""
 "Project-Id-Version: KiCad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-11-06 07:51+0000\n"
+"PO-Revision-Date: 2026-11-12 23:51+0000\n"
 "Last-Translator: Damjan <damjan_prerad@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Serbian <https://hosted.weblate.org/projects/kicad/master-"
 "source/sr/>\n"
@@ -22,7 +22,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
-"X-Generator: Weblate 2026.11.2.dev0\n"
+"X-Generator: Weblate 2026.12.dev0\n"
 "X-Poedit-Bookmarks: -1,-1,5234,-1,-1,-1,-1,-1,-1,-1\n"
 
 #: 3d-viewer/3d_cache/3d_plugin_manager.cpp:54
@@ -5299,82 +5299,84 @@ msgid "No remote is configured to get changes from."
 msgstr "Није конфигурисан ниједан удаљени извор за преузимање измена."
 
 #: common/dialogs/git/git_advanced_dialog.cpp:672
-#, fuzzy
 msgid "Could not start the fetch."
-msgstr "Немогуће читање удаљене гране."
+msgstr "Није било могуће покренути преузимање."
 
 #: common/dialogs/git/git_commit_pane.cpp:118
 msgid ""
 "The branch or its last commit changed. Select the commit to amend again."
 msgstr ""
+"Грана или њен последњи комит су се променили. Изаберите комит који желите "
+"поново да измените."
 
 #: common/dialogs/git/git_commit_pane.cpp:121
 msgid "Switch to a branch before amending its last commit."
-msgstr ""
+msgstr "Пребаците се на грану пре него што измените њен последњи комит."
 
 #: common/dialogs/git/git_commit_pane.cpp:124
 msgid "Finish or abandon the current Git operation before amending a commit."
 msgstr ""
+"Завршите или прекините тренутну Git операцију пре него што измените комит."
 
 #: common/dialogs/git/git_commit_pane.cpp:127
 msgid "Only an unpushed commit can be amended."
-msgstr ""
+msgstr "Само комит који још није послат (пушован) може се изменити."
 
 #: common/dialogs/git/git_commit_pane.cpp:144
-#, fuzzy, c-format
+#, c-format
 msgid "Could not start branch '%s'."
-msgstr "Није могуће додати библиотеку '%s'."
+msgstr "Није било могуће покренути грану „%s”."
 
 #: common/dialogs/git/git_commit_pane.cpp:154
 #: common/dialogs/git/panel_git_branches.cpp:316
-#, fuzzy, c-format
+#, c-format
 msgid "Could not create branch '%s'."
-msgstr "Немогуће сачувати фајл %s."
+msgstr "Није могуће креирати грану „%s”."
 
 #: common/dialogs/git/git_commit_pane.cpp:164
-#, fuzzy, c-format
+#, c-format
 msgid "Could not switch to the new branch '%s'."
-msgstr "Немогуће ресетовање на удаљену грану: %s"
+msgstr "Није могуће прећи на нову грану „%s”."
 
 #: common/dialogs/git/git_commit_pane.cpp:207
 msgid "Summarize your changes..."
-msgstr ""
+msgstr "Укратко опишите своје измене..."
 
 #: common/dialogs/git/git_commit_pane.cpp:208
-#, fuzzy
 msgid "Branch name"
-msgstr "Грана"
+msgstr "Назив гране"
 
 #: common/dialogs/git/git_commit_pane.cpp:219
 #: common/dialogs/git/git_commit_pane.cpp:221
-#, fuzzy
 msgid "Extended Description (optional)"
-msgstr "Опис (опционо):"
+msgstr "Проширени опис (опционо)"
 
 #: common/dialogs/git/git_commit_pane.cpp:262
 #: common/dialogs/git/git_commit_pane.cpp:868
-#, fuzzy
 msgid "Commit and Push"
-msgstr "Комитуј промене"
+msgstr "Унеси и пошаљи"
 
 #: common/dialogs/git/git_commit_pane.cpp:281
 msgid "Show what changed in the selected file. Pick a file in the list first."
 msgstr ""
+"Прикажи шта је промењено у изабраној датотеци. Прво изаберите датотеку са "
+"списка."
 
 #: common/dialogs/git/git_commit_pane.cpp:291
 msgid "Double click a file to see what changed in it. Right click for more."
 msgstr ""
+"Двоструко кликните на датотеку да бисте видели шта је у њој промењено. "
+"Кликните десним тастером миша за више опција."
 
 #: common/dialogs/git/git_commit_pane.cpp:331
-#, fuzzy
 msgid "Commit Message"
-msgstr "Комит порука:"
+msgstr "Порука уз измену"
 
 #: common/dialogs/git/git_commit_pane.cpp:336
 #: eeschema/tools/sch_inspection_tool.cpp:361
 #: pcbnew/tools/board_inspection_tool.cpp:2478
 msgid "Summary"
-msgstr ""
+msgstr "Сажетак"
 
 #: common/dialogs/git/git_commit_pane.cpp:577
 #, c-format
@@ -5383,6 +5385,9 @@ msgid ""
 "interrupted. Abandon it to go back to the last commit, or finish it with the "
 "program that started it."
 msgstr ""
+"Овај пројекат је усред процеса „%s” који је покренут изван програма KiCad "
+"или је прекинут. Одустаните од њега да бисте се вратили на последњи „commit"
+"”, или га довршите помоћу програма који га је покренуо."
 
 #: common/dialogs/git/git_commit_pane.cpp:585
 #: common/dialogs/git/git_commit_pane.cpp:1385
@@ -5391,196 +5396,196 @@ msgid ""
 "be committed or pushed from here. In the Advanced Git window, choose "
 "Branches and double click a branch to go back to it."
 msgstr ""
+"Овај пројекат приказује стари снимак стања (snapshot), а не грану, па се "
+"одавде не може извршити „commit” нити „push”. У прозору за напредни гит "
+"изаберите „Гране” и двапут кликните на неку грану како бисте се вратили на "
+"њу."
 
 #: common/dialogs/git/git_commit_pane.cpp:597
 #: common/dialogs/git/git_commit_pane.cpp:661
 msgid "Version control is turned off in Preferences."
-msgstr ""
+msgstr "Контрола верзија је искључена у подешавањима."
 
 #: common/dialogs/git/git_commit_pane.cpp:604
 msgid ""
 "This project is not under version control. To set it up, right click the "
 "project in the project manager and choose Version Control."
 msgstr ""
+"Овај пројекат није под контролом верзија. Да бисте то подесили, кликните "
+"десним тастером миша на пројекат у управљачу пројектима и изаберите „"
+"Контрола верзија”."
 
 #: common/dialogs/git/git_commit_pane.cpp:607
 msgid ""
 "The tracked branch has changes this project does not. Get Changes brings "
 "them in."
 msgstr ""
+"Праћена грана садржи промене које овај пројекат нема. Опција „Преузми промене"
+"” их уноси."
 
 #: common/dialogs/git/git_commit_pane.cpp:609
 msgid "Committed changes are waiting to be pushed."
-msgstr ""
+msgstr "Потврђене измене чекају да буду послате (пушоване)."
 
 #: common/dialogs/git/git_commit_pane.cpp:611
 #: common/dialogs/git/git_commit_pane_base.cpp:93
-#, fuzzy
 msgid "No changes"
-msgstr "Сачувај промјене"
+msgstr "Без измена"
 
 #: common/dialogs/git/git_commit_pane.cpp:740
 msgid "Open Advanced Git Window..."
-msgstr ""
+msgstr "Отвори напредни Гит прозор..."
 
 #: common/dialogs/git/git_commit_pane.cpp:751
-#, fuzzy
 msgid "Set Author..."
-msgstr "Постави боју..."
+msgstr "Постави аутора..."
 
 #: common/dialogs/git/git_commit_pane.cpp:778
-#, fuzzy
 msgid "Reading author..."
-msgstr "Учитава се..."
+msgstr "Учитавање аутора..."
 
 #: common/dialogs/git/git_commit_pane.cpp:804 common/git/libgit_backend.cpp:472
 msgid "merge"
-msgstr ""
+msgstr "спајање"
 
 #: common/dialogs/git/git_commit_pane.cpp:805 common/git/libgit_backend.cpp:478
 msgid "rebase"
-msgstr ""
+msgstr "ребазирање"
 
 #: common/dialogs/git/git_commit_pane.cpp:806 common/git/libgit_backend.cpp:476
 msgid "cherry-pick"
-msgstr ""
+msgstr "пажљиво одабрати (cherry-pick)"
 
 #: common/dialogs/git/git_commit_pane.cpp:807 common/git/libgit_backend.cpp:474
-#, fuzzy
 msgid "revert"
-msgstr "Врати"
+msgstr "врати"
 
 #: common/dialogs/git/git_commit_pane.cpp:808
-#, fuzzy
 msgid "git operation"
-msgstr "Опције приказивања"
+msgstr "гит операција"
 
 #: common/dialogs/git/git_commit_pane.cpp:817
 msgid "Abandon Merge"
-msgstr ""
+msgstr "Одустани од спајања"
 
 #: common/dialogs/git/git_commit_pane.cpp:818
 msgid "Abandon Rebase"
-msgstr ""
+msgstr "Одустани од ребазирања"
 
 #: common/dialogs/git/git_commit_pane.cpp:819
 msgid "Abandon Cherry-pick"
-msgstr ""
+msgstr "Одустани од пажљивог одабира (cherry-pick)"
 
 #: common/dialogs/git/git_commit_pane.cpp:820
-#, fuzzy
 msgid "Abandon Revert"
-msgstr "Врати"
+msgstr "Одустани од враћања"
 
 #: common/dialogs/git/git_commit_pane.cpp:821
-#, fuzzy
 msgid "Abandon Operation"
-msgstr "Опције"
+msgstr "Одустани од операције"
 
 #: common/dialogs/git/git_commit_pane.cpp:848
 #: common/dialogs/git/git_commit_pane.cpp:1983
 #: common/dialogs/git/git_commit_pane_base.cpp:121
-#, fuzzy
 msgid "Get Changes"
-msgstr "Низови мрежа"
+msgstr "Преузми измене"
 
 #: common/dialogs/git/git_commit_pane.cpp:853
 msgid "The tracked branch has commits this project does not have."
-msgstr ""
+msgstr "Праћена грана садржи комите које овај пројекат нема."
 
 #: common/dialogs/git/git_commit_pane.cpp:867
 #: common/dialogs/git/git_commit_pane_base.cpp:118
 #: common/dialogs/git/panel_git_branches.cpp:48
 #: common/dialogs/git/panel_git_history.cpp:303
 #: common/dialogs/git/panel_git_tags.cpp:39
-#, fuzzy
 msgid "Commit"
-msgstr "Комит"
+msgstr "Унеси (commit)"
 
 #: common/dialogs/git/git_commit_pane.cpp:880
 msgid "Amend"
-msgstr ""
+msgstr "Измени"
 
 #: common/dialogs/git/git_commit_pane.cpp:881
 msgid "Amend and Push"
-msgstr ""
+msgstr "Измени и пошаљи"
 
 #: common/dialogs/git/git_commit_pane.cpp:886
 msgid ""
 "This commit can no longer be amended. Untick Amend to start a new commit."
 msgstr ""
+"Овај комит се више не може изменити. Поништи избор опције „Измени” (Amend) "
+"да би започео нови комит."
 
 #: common/dialogs/git/git_commit_pane.cpp:888
 msgid "Write a summary to amend the last commit."
-msgstr ""
+msgstr "Напишите сажетак ради измене последњег комита."
 
 #: common/dialogs/git/git_commit_pane.cpp:897
 msgid "Write a summary to commit."
-msgstr ""
+msgstr "Напишите сажетак за унос."
 
 #: common/dialogs/git/git_commit_pane.cpp:899
 msgid "Name the new branch, or untick Create a new branch."
-msgstr ""
+msgstr "Именујте нову грану или поништите избор опције „Креирај нову грану”."
 
 #: common/dialogs/git/git_commit_pane.cpp:909
-#, fuzzy
 msgid "Tick a file to commit it."
-msgstr "Грешка у изменама комита."
+msgstr "Означите датотеку да бисте је унели (commit)."
 
 #: common/dialogs/git/git_commit_pane.cpp:922
-#, fuzzy
 msgid ""
 "The open editors have unsaved changes. Committing offers to save them first."
 msgstr ""
-"Немогуће обједињење: Имате измене које нису на сцени. Молим комитујте или "
-"складиштите (стејџ) их прије новог повлачења."
+"Отворени уређивачи садрже несачуване измене. Приликом потврђивања (commit), "
+"биће понуђено да се оне прво сачувају."
 
 #: common/dialogs/git/git_commit_pane.cpp:931
 msgid ""
 "This project has no remote, so there is nothing to get changes from or push "
 "to. Add one from the Remotes page of the Advanced Git window."
 msgstr ""
+"Овај пројекат нема удаљени репозиторијум, тако да не постоји место са којег "
+"би се преузеле измене или на које би се оне послале. Додајте га путем "
+"странице „Удаљени репозиторијумуи” у прозору „Напредни Гит”."
 
 #: common/dialogs/git/git_commit_pane.cpp:1037
-#, fuzzy
 msgid "Not on a branch"
-msgstr "Није на страници 1"
+msgstr "Није на грани"
 
 #: common/dialogs/git/git_commit_pane.cpp:1037
 msgid "No commits yet"
-msgstr ""
+msgstr "Још увек нема измена"
 
 #: common/dialogs/git/git_commit_pane.cpp:1050
-#, fuzzy
 msgid "Recent messages"
-msgstr "Прегледај поруке"
+msgstr "Недавне поруке"
 
 #: common/dialogs/git/git_commit_pane.cpp:1119
 #, c-format
 msgid "Changes to Commit (%d of %d)"
-msgstr ""
+msgstr "Измене за комитовање (%d од %d)"
 
 #: common/dialogs/git/git_commit_pane.cpp:1126
-#, fuzzy, c-format
+#, c-format
 msgid "%d file will be committed"
 msgid_plural "%d files will be committed"
-msgstr[0] "Попуњавање зона"
-msgstr[1] "Попуњавање зона"
-msgstr[2] "Попуњавање зона"
+msgstr[0] "%d датотека ће бити уписана"
+msgstr[1] "%d датотеке ће бити уписане"
+msgstr[2] "%d датотека ће бити уписано"
 
 #: common/dialogs/git/git_commit_pane.cpp:1127
 #, c-format
 msgid "%d left out"
 msgid_plural "%d left out"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "%d изостављена"
+msgstr[1] "%d изостављене"
+msgstr[2] "%d изостављено"
 
 #: common/dialogs/git/git_commit_pane.cpp:1149
 #: common/dialogs/git/panel_git_history.cpp:454
-#, fuzzy
 msgid "Show History for This File"
-msgstr "Прикажи"
+msgstr "Прикажи историју ове датотеке"
 
 #: common/dialogs/git/git_commit_pane.cpp:1151
 #: common/dialogs/git/git_commit_pane.cpp:1238
@@ -5589,22 +5594,23 @@ msgstr "Прикажи"
 #: eeschema/symbol_editor/symbol_edit_frame_tabs.cpp:579
 #: pcbnew/dialogs/dialog_board_setup.cpp:323
 #: pcbnew/footprint_edit_frame.cpp:1387
-#, fuzzy
 msgid "Discard Changes"
 msgstr "Одбаци промене"
 
 #: common/dialogs/git/git_commit_pane.cpp:1197
 #: common/dialogs/git/git_commit_pane.cpp:1732
 #: common/dialogs/git/git_commit_pane.cpp:2569
-#, fuzzy
 msgid "Checking changes..."
-msgstr "Промјена облика курсора"
+msgstr "Провера промена..."
 
 #: common/dialogs/git/git_commit_pane.cpp:1207
 msgid ""
 "An editor has unsaved changes. Save or revert them before discarding files, "
 "so the discard is not undone by the next save."
 msgstr ""
+"У едитору постоје несачуване измене. Сачувајте их или поништите пре него што "
+"одбаците датотеке, како се то одбацивање не би поништило приликом следећег "
+"чувања."
 
 #: common/dialogs/git/git_commit_pane.cpp:1219
 #, c-format
@@ -5614,6 +5620,11 @@ msgid ""
 "\n"
 "The version that arrived is dropped, and the file no longer needs resolving."
 msgstr ""
+"Да ли желите да решите сукоб у „%s” тако што ћете се вратити на верзију на "
+"којој је овај пројекат био?\n"
+"\n"
+"Пристигла верзија је одбачена, па више није потребно решавати сукоб у тој "
+"датотеци."
 
 #: common/dialogs/git/git_commit_pane.cpp:1227
 #, c-format
@@ -5622,6 +5633,9 @@ msgid ""
 "\n"
 "The file goes back to the last committed version."
 msgstr ""
+"Да ли желите одбацити измене у '%s'?\n"
+"\n"
+"Датотека се враћа на последњу потврђену верзију."
 
 #: common/dialogs/git/git_commit_pane.cpp:1233
 #, c-format
@@ -5630,11 +5644,14 @@ msgid ""
 "\n"
 "It has never been committed, so there is no version to bring back."
 msgstr ""
+"Преместити „%s” у смеће?\n"
+"\n"
+"Никада није било унето (commit-овано), тако да не постоји верзија која би се "
+"могла вратити."
 
 #: common/dialogs/git/git_commit_pane.cpp:1239
-#, fuzzy
 msgid "Resolve"
-msgstr "Извор"
+msgstr "Решено"
 
 #: common/dialogs/git/git_commit_pane.cpp:1240
 #: common/dialogs/rule_editor_dialog_base.cpp:474
@@ -5644,14 +5661,13 @@ msgid "Discard"
 msgstr "Одбаци"
 
 #: common/dialogs/git/git_commit_pane.cpp:1241 kicad/project_tree_pane.cpp:982
-#, fuzzy
 msgid "Move to Trash"
-msgstr "Сачувај као слику"
+msgstr "Премести у смеће"
 
 #: common/dialogs/git/git_commit_pane.cpp:1272
-#, fuzzy, c-format
+#, c-format
 msgid "Could not discard the changes to '%s'."
-msgstr "Немогуће сачувати фајл %s."
+msgstr "Није било могуће одбацити измене за „%s”."
 
 #: common/dialogs/git/git_commit_pane.cpp:1293
 #, c-format
@@ -5659,47 +5675,49 @@ msgid ""
 "Could not move '%s' to the trash. The file is still on disk, so discard it "
 "again to retry."
 msgstr ""
+"Није било могуће преместити „%s” у смеће. Датотека се и даље налази на "
+"диску, па покушајте поново да је уклоните."
 
 #: common/dialogs/git/git_commit_pane.cpp:1340
 #: common/dialogs/git/git_commit_pane.cpp:2113
 #: common/dialogs/git/git_commit_pane.cpp:2132
 #: common/dialogs/git/git_commit_pane.cpp:2680
 #: common/dialogs/git/git_commit_pane.cpp:2699 common/git/kigit_failure.cpp:345
-#, fuzzy
 msgid "Cancelled."
-msgstr "Прекид"
+msgstr "Отказано."
 
 #: common/dialogs/git/git_commit_pane.cpp:1352
 msgid "Cancelling. A stalled connection stops only when it times out."
 msgstr ""
+"Отказивање. Веза која је застала прекида се тек када јој истекне временско "
+"ограничење."
 
 #: common/dialogs/git/git_commit_pane.cpp:1377
 #, c-format
 msgid "Finish or abandon the %s in progress first."
-msgstr ""
+msgstr "Прво завршите или напустите %s који је у току."
 
 #: common/dialogs/git/git_commit_pane.cpp:1425
 #: common/dialogs/git/panel_git_branches.cpp:460
-#, fuzzy
 msgid "No remote is configured to push to."
-msgstr "upstream грана није конфигурисана."
+msgstr "Није конфигурисан ниједан удаљени циљ за слање података."
 
 #: common/dialogs/git/git_commit_pane.cpp:1431
-#, fuzzy
 msgid "There are no commits to push."
-msgstr "Претражи"
+msgstr "Нема измена за слање."
 
 #: common/dialogs/git/git_commit_pane.cpp:1464
 #: common/dialogs/git/git_commit_pane.cpp:2165
-#, fuzzy
 msgid "Checking working files..."
-msgstr "Попуњавање зона"
+msgstr "Провера радних датотека..."
 
 #: common/dialogs/git/git_commit_pane.cpp:1483
 msgid ""
 "The open editors have unsaved changes. Save or revert them first, so it is "
 "clear what is being abandoned."
 msgstr ""
+"Отворени уређивачи садрже несачуване измене. Прво их сачувајте или "
+"поништите, како би било јасно шта се одбацује."
 
 #: common/dialogs/git/git_commit_pane.cpp:1494
 #, c-format
@@ -5708,6 +5726,9 @@ msgid ""
 "\n"
 "Changes made to the files since that commit are discarded."
 msgstr ""
+"Напустити %s и вратити се на последњу измену?\n"
+"\n"
+"Промене направљене на датотекама од претходне измене се одбацују."
 
 #: common/dialogs/git/git_commit_pane.cpp:1505
 #, c-format
@@ -5716,82 +5737,83 @@ msgid ""
 "\n"
 "This also discards uncommitted changes elsewhere in this repository:%s"
 msgstr ""
+"\n"
+"\n"
+"Ово такође одбацује непотврђене измене на другим местима у овом "
+"репозиторију:%s"
 
 #: common/dialogs/git/git_commit_pane.cpp:1528
-#, fuzzy, c-format
+#, c-format
 msgid "Could not abandon the %s."
-msgstr "Немогуће учитати датотеку:  %s"
+msgstr "Није било могуће напустити %s."
 
 #: common/dialogs/git/git_commit_pane.cpp:1534
 msgid "Back at the last commit."
-msgstr ""
+msgstr "Назад на последњи комит."
 
 #: common/dialogs/git/git_commit_pane.cpp:1573
-#, fuzzy
 msgid "The selected commit is no longer the last commit on this branch."
-msgstr "Претражи"
+msgstr "Изабрани комит више није последњи комит на овој грани."
 
 #: common/dialogs/git/git_commit_pane.cpp:1600
 msgid "Replace the current commit message with the selected commit's message?"
-msgstr ""
+msgstr "Заменити тренутну поруку измене поруком изабране измене?"
 
 #: common/dialogs/git/git_commit_pane.cpp:1639
-#, fuzzy
 msgid "Reading last commit..."
-msgstr "Последњи комит"
+msgstr "Учитавање последње измене..."
 
 #: common/dialogs/git/git_commit_pane.cpp:1748
 msgid ""
 "The branch changed while preparing the commit. Review the changes and commit "
 "again."
 msgstr ""
+"Грана се променила током припреме за унос измене. Прегледајте измене и "
+"поново извршите унос."
 
 #: common/dialogs/git/git_commit_pane.cpp:1790
 msgid "Nothing was saved, so there is nothing to commit."
-msgstr ""
+msgstr "Ништа није сачувано, тако да нема измене да се унесе."
 
 #: common/dialogs/git/git_commit_pane.cpp:1817
 msgid ""
 "The branch or its last commit changed while preparing the commit. Review the "
 "changes and commit again."
 msgstr ""
+"Грана или њена последња измена је промењена током припреме комита. "
+"Прегледајте измене и поново извршите комит."
 
 #: common/dialogs/git/git_commit_pane.cpp:1881
 #: common/git/libgit_backend.cpp:710
-#, fuzzy
 msgid "Could not create the commit."
-msgstr "Немогуће направити комит након спајања: %s"
+msgstr "Није било могуће унети измене."
 
 #: common/dialogs/git/git_commit_pane.cpp:1901
-#, fuzzy
 msgid "Committed."
-msgstr "Потврђени"
+msgstr "Измена унешена."
 
 #: common/dialogs/git/git_commit_pane.cpp:2012
-#, fuzzy
 msgid "Committed. No remote is configured to push to."
-msgstr "upstream грана није конфигурисана."
+msgstr ""
+"Измена унешена. Није конфигурисан ниједан удаљени репозиторијум за слање "
+"података."
 
 #: common/dialogs/git/git_commit_pane.cpp:2019
-#, fuzzy
 msgid "Checking remote..."
-msgstr "Попуњавање зона"
+msgstr "Провера удаљеног репозиторијума..."
 
 #: common/dialogs/git/git_commit_pane.cpp:2026
 #: common/dialogs/git/panel_git_branches.cpp:495
-#, fuzzy
 msgid "Pushing..."
-msgstr "Претражује се..."
+msgstr "Слање података (пушовање)..."
 
 #: common/dialogs/git/git_commit_pane.cpp:2085
-#, fuzzy
 msgid "Could not start the push."
-msgstr "Немогуће учитати датотеку:  %s"
+msgstr "Није било могуће покренути слање."
 
 #: common/dialogs/git/git_commit_pane.cpp:2099
-#, fuzzy
 msgid "Pushed to remote."
-msgstr "Отвори"
+msgstr "Постављено на удаљени репозиторијум."
 
 #: common/dialogs/git/git_commit_pane.cpp:2157
 msgid ""
@@ -5799,35 +5821,33 @@ msgid ""
 "\n"
 "Get their changes and push again?"
 msgstr ""
+"Неко други је први послао измене.\n"
+"\n"
+"Да ли преузети њихове измене и поново послати своје?"
 
 #: common/dialogs/git/git_commit_pane.cpp:2170
-#, fuzzy
 msgid "Push failed."
-msgstr "Job фајлови"
+msgstr "Слање није успело."
 
 #: common/dialogs/git/git_commit_pane.cpp:2216
-#, fuzzy
 msgid "Preparing the merge..."
-msgstr "ERC извјештај"
+msgstr "Припрема спајања..."
 
 #: common/dialogs/git/git_commit_pane.cpp:2225
-#, fuzzy
 msgid "Could not create a temporary directory for the merge."
-msgstr "Немогуће сачувати фајл %s."
+msgstr "Није било могуће креирати привремени директоријум за спајање."
 
 #: common/dialogs/git/git_commit_pane.cpp:2231
-#, fuzzy
 msgid "Could not prepare the merge."
-msgstr "Није могуће записати резултат спајања."
+msgstr "Није било могуће припремити спајање."
 
 #: common/dialogs/git/git_commit_pane.cpp:2247
-#, fuzzy
 msgid ""
 "The open editors have unsaved changes. Save or revert them before resolving "
 "the merge."
 msgstr ""
-"Немогуће обједињење: Имате измјене које нису у стејџу. Молим комитујте или "
-"стеширајте их прије новог повлачења."
+"Отворени уређивачи садрже несачуване измене. Сачувајте их или поништите пре "
+"него што довршите спајање."
 
 #: common/dialogs/git/git_commit_pane.cpp:2262
 msgid ""
@@ -5835,6 +5855,10 @@ msgid ""
 "be settled here by merging. Carry on and make a merge commit, or cancel and "
 "rebase from a git command line?"
 msgstr ""
+"Овај пројекат је подешен да приликом преузимања измена користи операцију „"
+"ребазирања”, али се овде сукоб може решити једино спајањем. Да ли желите да "
+"наставите и креирате спојену измену, или да одустанете и извршите ребазирање "
+"путем командне линије за Гит?"
 
 #: common/dialogs/git/git_commit_pane.cpp:2266
 #: common/dialogs/git/git_commit_pane.cpp:2277
@@ -5842,42 +5866,35 @@ msgstr ""
 #: common/dialogs/git/git_commit_pane.cpp:2459
 #: common/dialogs/git/git_commit_pane.cpp:2490
 msgid "Getting changes was cancelled. Your files are unchanged."
-msgstr ""
+msgstr "Преузимање измена је отказано. Ваше датотеке су непромењене."
 
 #: common/dialogs/git/git_commit_pane.cpp:2322
-#, fuzzy
 msgid "Open the merge tool"
-msgstr "Отвори директоријум са темама"
+msgstr "Отворите алатку за спајање"
 
 #: common/dialogs/git/git_commit_pane.cpp:2325
-#, fuzzy
 msgid "Keep my version"
-msgstr "Сачувана верзија"
+msgstr "Задржи моју верзију"
 
 #: common/dialogs/git/git_commit_pane.cpp:2326
-#, fuzzy
 msgid "Keep it deleted"
-msgstr "Додај поље"
+msgstr "Нека остане обрисано"
 
 #: common/dialogs/git/git_commit_pane.cpp:2327
-#, fuzzy
 msgid "Leave it out"
-msgstr "Напусти групу"
+msgstr "Изостави то"
 
 #: common/dialogs/git/git_commit_pane.cpp:2328
-#, fuzzy
 msgid "Use the remote version"
-msgstr "Врати пројекат на верзију од %s?"
+msgstr "Користите удаљену верзију"
 
 #: common/dialogs/git/git_commit_pane.cpp:2329
-#, fuzzy
 msgid "Delete it, as on the remote"
-msgstr "Избриши"
+msgstr "Обриши то, као на удаљеном репозиторијуму"
 
 #: common/dialogs/git/git_commit_pane.cpp:2330
-#, fuzzy
 msgid "Leave it out, as on the remote"
-msgstr "Грешка у слању иѕмена на удаљени репозиторијум."
+msgstr "Изостави то, као на удаљеном репозиторијуму"
 
 #: common/dialogs/git/git_commit_pane.cpp:2336
 #, c-format
@@ -5886,6 +5903,9 @@ msgid ""
 "\n"
 "How should it be resolved?"
 msgstr ""
+"„%s“ постоји само на удаљеном репозиторијуму (%zu од %zu).\n"
+"\n"
+"Како би требало да се реши?"
 
 #: common/dialogs/git/git_commit_pane.cpp:2341
 #, c-format
@@ -5894,6 +5914,10 @@ msgid ""
 "\n"
 "How should it be resolved?"
 msgstr ""
+"„%s“ је овде обрисано, али је промењено на удаљеном репозиторијуму (%zu од "
+"%zu).\n"
+"\n"
+"Како би то требало решити?"
 
 #: common/dialogs/git/git_commit_pane.cpp:2346
 #, c-format
@@ -5902,6 +5926,9 @@ msgid ""
 "\n"
 "How should it be resolved?"
 msgstr ""
+"'%s' постоји само овде (%zu од %zu).\n"
+"\n"
+"Како би требало да се реши?"
 
 #: common/dialogs/git/git_commit_pane.cpp:2351
 #, c-format
@@ -5910,6 +5937,10 @@ msgid ""
 "\n"
 "How should it be resolved?"
 msgstr ""
+"„%s“ је овде промењено, али је обрисано на удаљеном репозиторијуму (%zu од "
+"%zu).\n"
+"\n"
+"Како би то требало решити?"
 
 #: common/dialogs/git/git_commit_pane.cpp:2356
 #, c-format
@@ -5918,25 +5949,31 @@ msgid ""
 "\n"
 "How should it be resolved?"
 msgstr ""
+"„%s“ је промењено и овде и на удаљеном репозиторијуму (%zu од %zu).\n"
+"\n"
+"Како би то требало решити?"
 
 #: common/dialogs/git/git_commit_pane.cpp:2361
-#, fuzzy
 msgid "Resolve Conflict"
-msgstr "Решавање сукоба спајања"
+msgstr "Решавање сукоба"
 
 #: common/dialogs/git/git_commit_pane.cpp:2366
 msgid "Stop resolving? The file you merged by hand is discarded with the rest."
 msgstr ""
+"Прекидате решавање? Датотека коју сте ручно спојили биће одбачена заједно са "
+"осталима."
 
 #: common/dialogs/git/git_commit_pane.cpp:2368
 #, c-format
 msgid ""
 "Stop resolving? The %d files you merged by hand are discarded with the rest."
 msgstr ""
+"Прекидање решавања? %d датотека које сте ручно спојили биће одбачене заједно "
+"са осталима."
 
 #: common/dialogs/git/git_commit_pane.cpp:2396
 msgid "The merge tool did not produce a result."
-msgstr ""
+msgstr "Алатка за спајање није дала резултат."
 
 #: common/dialogs/git/git_commit_pane.cpp:2460
 #, c-format
@@ -5944,51 +5981,45 @@ msgid ""
 "Could not save the version you are replacing as '%s', so the merge was "
 "stopped."
 msgstr ""
+"Није било могуће сачувати верзију коју замењујете под називом „%s”, па је "
+"спајање заустављено."
 
 #: common/dialogs/git/git_commit_pane.cpp:2487
-#, fuzzy
 msgid "Another git operation is in progress. Try again?"
-msgstr "Већ постоји гит операција која је у току."
+msgstr "У току је још једна Гит операција. Покушати поново?"
 
 #: common/dialogs/git/git_commit_pane.cpp:2510
-#, fuzzy
 msgid "Could not finish the merge."
-msgstr "Није могуће записати резултат спајања."
+msgstr "Није било могуће довршити спајање."
 
 #: common/dialogs/git/git_commit_pane.cpp:2518
-#, fuzzy
 msgid "Changes merged."
-msgstr "Промјена облика курсора"
+msgstr "Измене су спојене."
 
 #: common/dialogs/git/git_commit_pane.cpp:2520
 #, c-format
 msgid "Changes merged. The versions you replaced are in '%s'."
-msgstr ""
+msgstr "Измене су спојене. Верзије које сте заменили налазе се у „%s”."
 
 #: common/dialogs/git/git_commit_pane.cpp:2575
-#, fuzzy
 msgid "Getting changes..."
-msgstr "Креирање зона"
+msgstr "Преузимање измена..."
 
 #: common/dialogs/git/git_commit_pane.cpp:2646
-#, fuzzy
 msgid "Could not start getting changes."
-msgstr "Није могуће записати резултат спајања."
+msgstr "Није било могуће започети преузимање измена."
 
 #: common/dialogs/git/git_commit_pane.cpp:2671
-#, fuzzy
 msgid "Already up to date."
-msgstr "Помјери и стави"
+msgstr "Већ је ажурирано."
 
 #: common/dialogs/git/git_commit_pane.cpp:2671
-#, fuzzy
 msgid "Changes received."
-msgstr "Промене које ће бити примењене"
+msgstr "Измене су примљене."
 
 #: common/dialogs/git/git_commit_pane.cpp:2716
-#, fuzzy
 msgid "Commit your changes first."
-msgstr "Комитуј промене"
+msgstr "Прво сачувајте своје измене."
 
 #: common/dialogs/git/git_commit_pane.cpp:2726
 msgid ""
@@ -5996,49 +6027,46 @@ msgid ""
 "over them. Commit them first, then get changes again. To set them aside "
 "instead, use Stash Changes in the Advanced Git window."
 msgstr ""
+"Постоје измене које још нису сачуване (commit-оване), а преузимање нових "
+"измена би их пребрисало. Прво их сачувајте, а затим поново преузмите измене. "
+"Алтернативно, да бисте их привремено склонили у страну, користите опцију „"
+"Складишти измене” у прозору „Напредни гит”."
 
 #: common/dialogs/git/git_commit_pane.cpp:2737
-#, fuzzy
 msgid "Could not get changes."
-msgstr "Немогуће учитати датотеку:  %s"
+msgstr "Није било могуће преузети измене."
 
 #: common/dialogs/git/git_commit_pane_base.cpp:22
-#, fuzzy
 msgid "Commit to:"
-msgstr "Потврђени"
+msgstr "Унеси измене на:"
 
 #: common/dialogs/git/git_commit_pane_base.cpp:36
 msgid "Commit settings and the advanced window"
-msgstr ""
+msgstr "Подешавања за унос измена (комит) и напредни прозор"
 
 #: common/dialogs/git/git_commit_pane_base.cpp:55
-#, fuzzy
 msgid "Commit Options"
-msgstr "Опције камере"
+msgstr "Опције за унос измена (комит)"
 
 #: common/dialogs/git/git_commit_pane_base.cpp:57
-#, fuzzy
 msgid "Amend last commit"
-msgstr "Последњи комит"
+msgstr "Измените последњу измену"
 
 #: common/dialogs/git/git_commit_pane_base.cpp:60
 msgid "Sign off (add Signed-off-by)"
-msgstr ""
+msgstr "Потврди (додај Signed-off-by)"
 
 #: common/dialogs/git/git_commit_pane_base.cpp:66
-#, fuzzy
 msgid "Create a new branch"
-msgstr "Нови"
+msgstr "Направи нову грану"
 
 #: common/dialogs/git/git_commit_pane_base.cpp:80
-#, fuzzy
 msgid "Changes to Commit"
-msgstr "Последњи комит"
+msgstr "Измене за унос"
 
 #: common/dialogs/git/git_commit_pane_base.cpp:87
-#, fuzzy
 msgid "Show Diff"
-msgstr "Класа 1"
+msgstr "Прикажи разлику"
 
 #: common/dialogs/git/git_commit_pane_base.cpp:104 common/grid_tricks.cpp:393
 #: common/tool/actions.cpp:320 common/widgets/html_window.cpp:102
@@ -6054,12 +6082,16 @@ msgstr "Копирај"
 #: common/dialogs/git/git_credentials_prompt.cpp:117
 msgid "The remote changed while this window was open. Try the operation again."
 msgstr ""
+"Удаљени репозиторијум се променио док је овај прозор био отворен. Покушајте "
+"поново да извршите операцију."
 
 #: common/dialogs/git/git_credentials_prompt.cpp:125
 msgid ""
 "The credentials could not be saved to the system keychain, so they are kept "
 "for this session only."
 msgstr ""
+"Подаци за пријаву нису могли бити сачувани у системском привеску кључева, па "
+"се чувају само за ову сесију."
 
 #: common/dialogs/git/git_credentials_prompt.cpp:163
 #, c-format
@@ -6067,6 +6099,8 @@ msgid ""
 "%s is already known by a different key type. The key it presented has "
 "fingerprint SHA256:%s. Connect and remember this key too?"
 msgstr ""
+"%s је већ познат под другачијим типом кључа. Кључ који је представио има "
+"отисак SHA256:%s. Да ли желите да се повежете и запамтите и овај кључ?"
 
 #: common/dialogs/git/git_credentials_prompt.cpp:168
 #, c-format
@@ -6074,15 +6108,16 @@ msgid ""
 "This is the first time connecting to %s. Its key fingerprint is SHA256:%s. "
 "Connect and remember this server?"
 msgstr ""
+"Ово је прво повезивање са %s. Отисак његовог кључа је SHA256:%s. Да ли "
+"желите да се повежете и запамтите овај сервер?"
 
 #: common/dialogs/git/git_credentials_prompt.cpp:174
 msgid "Verify Server"
-msgstr ""
+msgstr "Верификуј сервер"
 
 #: common/dialogs/git/git_credentials_prompt.cpp:175
-#, fuzzy
 msgid "&Connect"
-msgstr "Нема конекције"
+msgstr "&Повежи се"
 
 #: common/dialogs/git/git_credentials_prompt.cpp:183
 #, c-format
@@ -6090,42 +6125,41 @@ msgid ""
 "The key for %s could not be saved, so the connection was not made. Check "
 "that your .ssh folder can be written to."
 msgstr ""
+"Кључ за %s није могао бити сачуван, па веза није успостављена. Проверите да "
+"ли је могуће писати у ваш .ssh фолдер."
 
 #: common/dialogs/git/git_credentials_prompt.cpp:285
-#, fuzzy
 msgid "Set Author"
-msgstr "Аутор:"
+msgstr "Постави аутора"
 
 #: common/dialogs/git/git_credentials_prompt.cpp:313
-#, fuzzy
 msgid "Could not save the name and email to the repository."
-msgstr "Немогуће добавити главу репозиторијума."
+msgstr "Није било могуће сачувати име и имејл у складиште."
 
 #: common/dialogs/git/git_file_diff_area.cpp:163
-#, fuzzy
 msgid "Loading comparison..."
-msgstr "Учитава се..."
+msgstr "Учитавање поређења..."
 
 #: common/dialogs/git/git_file_diff_area.cpp:166
 #: common/dialogs/git/git_file_diff_area.cpp:274
 #: common/dialogs/git/git_status_entries.cpp:949
-#, fuzzy
 msgid "Could not compare this file."
-msgstr "Није могуће отворити архивску датотеку."
+msgstr "Није било могуће упоредити ову датотеку."
 
 #: common/dialogs/git/git_file_diff_area.cpp:176
 #: common/dialogs/git/git_status_entries.cpp:959
-#, fuzzy
 msgid "Could not create a temporary directory for the diff."
-msgstr "Немогуће сачувати фајл %s."
+msgstr "Није било могуће креирати привремени директоријум за разлике."
 
 #: common/dialogs/git/git_file_diff_area.cpp:190
 msgid "This is not a plain text file, so there is no comparison to show."
 msgstr ""
+"Ово није датотека са обичним текстом, тако да нема поређења које би се могло "
+"приказати."
 
 #: common/dialogs/git/git_file_diff_area.cpp:239
 msgid "Double click the file to open its comparison."
-msgstr ""
+msgstr "Двокликните на датотеку да бисте отворили њено поређење."
 
 #: common/dialogs/git/git_status_entries.cpp:80
 msgid "New"
@@ -6141,11 +6175,13 @@ msgid ""
 "Switch to branch '%s'? This replaces the project files on disk with that "
 "branch's version."
 msgstr ""
+"Пребацити се на грану „%s”? Ово замењује датотеке пројекта на диску верзијом "
+"из те гране."
 
 #: common/dialogs/git/git_status_entries.cpp:547
-#, fuzzy, c-format
+#, c-format
 msgid "Could not switch to branch '%s'."
-msgstr "Грешка у промени гране '%s': %s"
+msgstr "Није било могуће пребацити се на грану „%s”."
 
 #: common/dialogs/git/git_status_entries.cpp:585 common/eda_base_frame.cpp:1640
 #: common/hotkey_store.cpp:72 common/tool/common_tools.cpp:590
@@ -6188,6 +6224,9 @@ msgid ""
 "\n"
 "Save or discard those changes before stashing."
 msgstr ""
+"Следећи уређивачи имају несачуване измене:%s\n"
+"\n"
+"Сачувајте или одбаците те измене пре привременог складиштења."
 
 #: common/dialogs/git/git_status_entries.cpp:712
 #, c-format
@@ -6197,11 +6236,18 @@ msgid ""
 "Save or discard those changes first. If saving leaves uncommitted files, "
 "commit or stash them before trying again."
 msgstr ""
+"Следећи уређивачи имају несачуване измене:%s\n"
+"\n"
+"Прво сачувајте или одбаците те измене. Ако након чувања преостану "
+"непотврђене датотеке, потврдите их или привремено складиштите пре него што "
+"покушате поново."
 
 #: common/dialogs/git/git_status_entries.cpp:720
 msgid ""
 "Could not check the working files. Try again before rewriting project files."
 msgstr ""
+"Није било могуће проверити радне датотеке. Покушајте поново пре поновног "
+"уписивања датотека пројекта."
 
 #: common/dialogs/git/git_status_entries.cpp:735
 #, c-format
@@ -6210,12 +6256,17 @@ msgid ""
 "\n"
 "Commit or discard them from that project first, then try again."
 msgstr ""
+"На другим местима у овом репозиторијуму постоје непотврђене измене:%s\n"
+"\n"
+"Прво их потврдите или одбаците у том пројекту, а затим покушајте поново."
 
 #: common/dialogs/git/git_status_entries.cpp:740
 msgid ""
 "There are changes that are not committed yet, and this would run over them. "
 "Commit them first, or set them aside with Stash Changes."
 msgstr ""
+"Постоје измене које још нису потврђене, а ова операција би их прегазила. "
+"Прво их потврди или их склони на страну помоћу опције за складиштење измена."
 
 #: common/dialogs/git/git_status_entries.cpp:776
 #, c-format
@@ -6225,6 +6276,10 @@ msgid ""
 "This rewrites files on disk. Save or discard those changes first, then try "
 "again."
 msgstr ""
+"Следећи уређивачи имају несачуване измене у библиотеци:%s\n"
+"\n"
+"Ово преписује датотеке на диску. Прво сачувајте или одбаците те измене, а "
+"затим покушајте поново."
 
 #: common/dialogs/git/git_status_entries.cpp:798
 #, c-format
@@ -6234,6 +6289,10 @@ msgid ""
 "This rewrites those files on disk. They must be saved first, otherwise the "
 "next save would overwrite what arrives."
 msgstr ""
+"Следећи уређивачи имају несачуване измене:%s\n"
+"\n"
+"Ово преписује те датотеке на диску. Оне се прво морају сачувати; у "
+"супротном, следеће чување би преписало оно што стигне."
 
 #: common/dialogs/git/git_status_entries.cpp:807
 #, c-format
@@ -6242,30 +6301,31 @@ msgid ""
 "\n"
 "Save them and review the updated file list before committing?"
 msgstr ""
+"Следећи уређивачи имају несачуване измене:%s\n"
+"\n"
+"Да ли желите да их сачувате и прегледате ажурирани списак датотека пре "
+"потврђивања?"
 
 #: common/dialogs/git/git_status_entries.cpp:813
-#, fuzzy
 msgid "Unsaved Changes"
-msgstr "Врати све промјене"
+msgstr "Несачуване измене"
 
 #: common/dialogs/git/git_status_entries.cpp:816
-#, fuzzy
 msgid "&Save and Continue"
-msgstr "Сачувај копију као..."
+msgstr "&Сачувај и настави"
 
 #: common/dialogs/git/git_status_entries.cpp:818
-#, fuzzy
 msgid "&Save and Review"
-msgstr "Сачувај као слику"
+msgstr "&Сачувај и прегледај"
 
 #: common/dialogs/git/git_status_entries.cpp:818
 msgid "Commit &Anyway"
-msgstr ""
+msgstr "&Изврши у сваком случају"
 
 #: common/dialogs/git/git_status_entries.cpp:839
-#, fuzzy, c-format
+#, c-format
 msgid "Could not save %s."
-msgstr "Немогуће учитати датотеку:  %s"
+msgstr "Није било могуће сачувати %s."
 
 #: common/dialogs/git/git_status_entries.cpp:980
 #, c-format
@@ -6273,103 +6333,100 @@ msgid ""
 "'%s' is not a plain text file. KiCad compares design files and text files "
 "only, so there is no comparison to show."
 msgstr ""
+"„%s“ није датотека са обичним текстом. KiCad пореди само пројектне датотеке "
+"и текстуалне датотеке, тако да нема поређења које би се могло приказати."
 
 #: common/dialogs/git/git_status_entries.cpp:1016
 #, c-format
 msgid "BASE (parent of %s)"
-msgstr ""
+msgstr "БАЗА (родитељ од %s)"
 
 #: common/dialogs/git/git_status_entries.cpp:1018
 #: common/dialogs/git/panel_git_history.cpp:699
 #, c-format
 msgid "WORKING (%s)"
-msgstr ""
+msgstr "РАДНА (%s)"
 
 #: common/dialogs/git/git_status_entries.cpp:1027
-#, fuzzy
 msgid "Could not open the diff."
-msgstr "Није могуће отворити датотеку библиотеке."
+msgstr "Није могуће отворити приказ разлика."
 
 #: common/dialogs/git/git_status_entries.cpp:1062
-#, fuzzy, c-format
+#, c-format
 msgid "Could not read the committed version of '%s'."
-msgstr "Немогуће сачувати фајл %s."
+msgstr "Није могуће прочитати потврђену верзију „%s”."
 
 #: common/dialogs/git/git_status_entries.cpp:1122
-#, fuzzy
 msgid "This commit has no file changes to show."
-msgstr "Овај пројекат нема ништа за спасавање."
+msgstr "Ова измена нема датотека на које делује."
 
 #: common/dialogs/git/git_status_entries.cpp:1135
 msgid "This commit changed more than one file. Select one to compare:"
 msgstr ""
+"Овај комит је изменио више од једне датотеке. Изаберите једну за поређење:"
 
 #: common/dialogs/git/git_status_entries.cpp:1137
-#, fuzzy
 msgid "Select File to Compare"
-msgstr "Изабери фајл за уградњу"
+msgstr "Изаберите датотеку за поређење"
 
 #: common/dialogs/git/git_status_entries.cpp:1200
-#, fuzzy
 msgid "Could not read this commit's file contents."
-msgstr "Немогуће учитати датотеку:  %s"
+msgstr "Није могуће прочитати садржај датотека у овом комиту."
 
 #: common/dialogs/git/git_status_entries.cpp:1218
 #, c-format
 msgid "This commit did not change '%s'."
-msgstr ""
+msgstr "Ова измена не додирује „%s”."
 
 #: common/dialogs/git/git_transfer.cpp:237
-#, fuzzy, c-format
+#, c-format
 msgid "Could not read the Git repository: %s"
-msgstr "Немогуће направити директоријум %s."
+msgstr "Није било могуће прочитати Гит репозиторијум: %s"
 
 #: common/dialogs/git/git_transfer.cpp:241
-#, fuzzy
 msgid "Could not read the Git repository."
-msgstr "Немогуће добавити главу репозиторијума."
+msgstr "Није било могуће прочитати Гит репозиторијум."
 
 #: common/dialogs/git/git_ui_utils.cpp:107
 msgid "just now"
-msgstr ""
+msgstr "управо сада"
 
 #: common/dialogs/git/git_ui_utils.cpp:110 kicad/local_history_pane.cpp:115
-#, fuzzy, c-format
+#, c-format
 msgid "%d minute ago"
 msgid_plural "%d minutes ago"
-msgstr[0] "минуте"
-msgstr[1] "минуте"
-msgstr[2] "минуте"
+msgstr[0] "пре %d минуту"
+msgstr[1] "пре %d минуте"
+msgstr[2] "пре %d минута"
 
 #: common/dialogs/git/git_ui_utils.cpp:113 kicad/local_history_pane.cpp:120
-#, fuzzy, c-format
+#, c-format
 msgid "%d hour ago"
 msgid_plural "%d hours ago"
-msgstr[0] "минуте"
-msgstr[1] "минуте"
-msgstr[2] "минуте"
+msgstr[0] "пре %d сат"
+msgstr[1] "пре %d сата"
+msgstr[2] "пре %d сати"
 
 #: common/dialogs/git/git_ui_utils.cpp:116
 #, c-format
 msgid "%d day ago"
 msgid_plural "%d days ago"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "пре %d дан"
+msgstr[1] "пре %d дана"
+msgstr[2] "пре %d дана"
 
 #: common/dialogs/git/git_ui_utils.cpp:175
 msgid "Enter your name. It is recorded as the author of your commits."
-msgstr ""
+msgstr "Унесите своје име. Оно се бележи као аутор ваших измена."
 
 #: common/dialogs/git/git_ui_utils.cpp:181
 msgid ""
 "Enter a valid email address. It is recorded as the author of your commits."
-msgstr ""
+msgstr "Унесите исправну имејл адресу. Она се бележи као аутор ваших измена."
 
 #: common/dialogs/git/panel_git_branches.cpp:44
-#, fuzzy
 msgid "Search branches"
-msgstr "Претражи путање:"
+msgstr "Претражи гране"
 
 #: common/dialogs/git/panel_git_branches.cpp:49
 #: common/dialogs/git/panel_git_history.cpp:302
@@ -6377,120 +6434,117 @@ msgstr "Претражи путање:"
 #: common/dialogs/git/panel_git_tags.cpp:40
 #: pcbnew/board_statistics_report.cpp:562
 msgid "Date"
-msgstr ""
+msgstr "Датум"
 
 #: common/dialogs/git/panel_git_branches.cpp:82
 msgid "Double click a local branch to switch the project to it."
-msgstr ""
+msgstr "Двокликните на локалну грану да бисте пројекат пребацили на њу."
 
 #: common/dialogs/git/panel_git_branches.cpp:92
 msgid ""
 "This branch is on the remote. Select it and press New Branch to start your "
 "own branch from it."
 msgstr ""
+"Ова грана се налази на удаљеном репозиторијуму. Изаберите је и притисните "
+"опцијуе ”Нова грана” како бисте од ње креирали сопствену грану."
 
 #: common/dialogs/git/panel_git_branches.cpp:170
-#, fuzzy
 msgid "current"
-msgstr "Струја"
+msgstr "тренутно"
 
 #: common/dialogs/git/panel_git_branches.cpp:172
 #: common/dialogs/git/panel_git_branches.cpp:332
 msgid "remote"
-msgstr ""
+msgstr "удаљено"
 
 #: common/dialogs/git/panel_git_branches.cpp:184
-#, fuzzy, c-format
+#, c-format
 msgid "%d branch"
 msgid_plural "%d branches"
-msgstr[0] "Грана"
-msgstr[1] "Грана"
-msgstr[2] "Грана"
+msgstr[0] "%d грана"
+msgstr[1] "%d гране"
+msgstr[2] "%d грана"
 
 #: common/dialogs/git/panel_git_branches.cpp:240
 #: common/dialogs/git/panel_git_stashes.cpp:231
-#, fuzzy, c-format
+#, c-format
 msgid "Branch: %s"
-msgstr "Грана"
+msgstr "Грана: %s"
 
 #: common/dialogs/git/panel_git_branches.cpp:242
-#, fuzzy, c-format
+#, c-format
 msgid "Commit: %s, %s"
-msgstr "Комит порука:"
+msgstr "Потвђена измена: %s, %s"
 
 #: common/dialogs/git/panel_git_branches.cpp:243
 #: common/dialogs/git/panel_git_tags.cpp:173
-#, fuzzy, c-format
+#, c-format
 msgid "Author: %s <%s>"
-msgstr "Аутор:"
+msgstr "Аутор: %s <%s>"
 
 #: common/dialogs/git/panel_git_branches.cpp:249
-#, fuzzy
 msgid "Not tracking another branch."
-msgstr "Немогуће пронаћи одговарајућу удаљену грану."
+msgstr "Не прати другу грану."
 
 #: common/dialogs/git/panel_git_branches.cpp:251
-#, fuzzy, c-format
+#, c-format
 msgid "Could not compare with %s."
-msgstr "Немогуће учитати датотеку:  %s"
+msgstr "Није било могуће упоредити са %s."
 
 #: common/dialogs/git/panel_git_branches.cpp:257
-#, fuzzy, c-format
+#, c-format
 msgid "Up to date with %s."
-msgstr "Дужина:"
+msgstr "Ажурирано са %s."
 
 #: common/dialogs/git/panel_git_branches.cpp:259
-#, fuzzy, c-format
+#, c-format
 msgid "%zu commit ahead of %s."
 msgid_plural "%zu commits ahead of %s."
-msgstr[0] "Немогуће учитати датотеку:  %s"
-msgstr[1] "Немогуће учитати датотеку:  %s"
-msgstr[2] "Немогуће учитати датотеку:  %s"
+msgstr[0] "%zu измена испред %s."
+msgstr[1] "%zu измене испред %s."
+msgstr[2] "%zu измена испред %s."
 
 #: common/dialogs/git/panel_git_branches.cpp:262
 #, c-format
 msgid "%zu commit behind %s."
 msgid_plural "%zu commits behind %s."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "%zu измена иза %s."
+msgstr[1] "%zu измене иза %s."
+msgstr[2] "%zu измена иза %s."
 
 #: common/dialogs/git/panel_git_branches.cpp:265
 #, c-format
 msgid "%zu commit ahead and %zu behind %s."
 msgid_plural "%zu commits ahead and %zu behind %s."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "%zu измена испред и %zu иза %s."
+msgstr[1] "%zu измене испред и %zu иза %s."
+msgstr[2] "%zu измена испред и %zu иза %s."
 
 #: common/dialogs/git/panel_git_branches.cpp:294
-#, fuzzy
 msgid "New branch name:"
-msgstr "Ново име:"
+msgstr "Назив нове гране:"
 
 #: common/dialogs/git/panel_git_branches.cpp:294
 #, c-format
 msgid "New branch from '%s', name:"
-msgstr ""
+msgstr "Нова грана из '%s', име:"
 
 #: common/dialogs/git/panel_git_branches.cpp:303
-#, fuzzy
 msgid "New Branch"
-msgstr "Грана"
+msgstr "Нова грана"
 
 #: common/dialogs/git/panel_git_branches.cpp:334
 msgid "This branch lives on the remote, so it cannot be deleted from here."
 msgstr ""
+"Ова грана постоји на удаљеном репозиторијуму, па се одавде не може обрисати."
 
 #: common/dialogs/git/panel_git_branches.cpp:362
-#, fuzzy
 msgid "You cannot delete the branch you are on."
-msgstr "Није могуће избрисати подразумевану варијанту."
+msgstr "Не можете обрисати грану на којој се налазите."
 
 #: common/dialogs/git/panel_git_branches.cpp:368
-#, fuzzy
 msgid "Could not compare this branch with the current version."
-msgstr "Немогуће читање удаљене гране."
+msgstr "Није било могуће упоредити ову грану са тренутном верзијом."
 
 #: common/dialogs/git/panel_git_branches.cpp:376
 #, c-format
@@ -6499,6 +6553,9 @@ msgid ""
 "\n"
 "Delete it anyway?"
 msgstr ""
+"Грана „%s” садржи једну измену која није у тренутној верзији.\n"
+"\n"
+"Ипак је обрисати?"
 
 #: common/dialogs/git/panel_git_branches.cpp:382
 #, c-format
@@ -6507,33 +6564,37 @@ msgid ""
 "\n"
 "Delete it anyway?"
 msgstr ""
+"Грана „%s” има %zu измена који нису у тренутној верзији.\n"
+"\n"
+"Ипак је обрисати?"
 
 #: common/dialogs/git/panel_git_branches.cpp:388
-#, fuzzy, c-format
+#, c-format
 msgid "Delete branch '%s'?"
-msgstr "Избрисати ланац мрежа '%s'?"
+msgstr "Обрисати грану '%s'?"
 
 #: common/dialogs/git/panel_git_branches.cpp:391
 #: common/dialogs/git/panel_git_branches_base.cpp:84
-#, fuzzy
 msgid "Delete Branch"
-msgstr "Опције цртања"
+msgstr "Обриши грану"
 
 #: common/dialogs/git/panel_git_branches.cpp:393
-#, fuzzy
 msgid "&Delete"
-msgstr "Избриши"
+msgstr "&Избриши"
 
 #: common/dialogs/git/panel_git_branches.cpp:403
-#, fuzzy, c-format
+#, c-format
 msgid "Could not delete branch '%s'."
-msgstr "Немогуће учитати датотеку:  %s"
+msgstr "Није било могуће обрисати грану „%s”."
 
 #: common/dialogs/git/panel_git_branches.cpp:453
 msgid ""
 "This project is showing an old snapshot rather than a branch, so there is no "
 "branch to push. Double click a branch to go back to it first."
 msgstr ""
+"Овај пројекат приказује стари снимак стања, а не грану, тако да нема гране "
+"коју бисте могли да пошаљете (push). Прво двапут кликните на неку грану да "
+"бисте се вратили на њу."
 
 #: common/dialogs/git/panel_git_branches.cpp:466
 #, c-format
@@ -6542,143 +6603,144 @@ msgid ""
 "\n"
 "Commits that exist only on the remote will be lost."
 msgstr ""
+"Присилно слање замењује '%s' са вашим локалним '%s'.\n"
+"\n"
+"Измене које постоје само на удаљеном репозиторијуму биће изгубљене."
 
 #: common/dialogs/git/panel_git_branches.cpp:469
 #: common/dialogs/git/panel_git_branches_base.cpp:100
 msgid "Force Push"
-msgstr ""
+msgstr "Постави измене силом"
 
 #: common/dialogs/git/panel_git_branches.cpp:470
 msgid "Force &Push"
-msgstr ""
+msgstr "&Постави измене силом"
 
 #: common/dialogs/git/panel_git_branches.cpp:578
-#, fuzzy
 msgid "Could not start the force push."
-msgstr "Није могуће записати резултат спајања."
+msgstr "Није могуће поставити измене силом."
 
 #: common/dialogs/git/panel_git_branches_base.cpp:81
-#, fuzzy
 msgid "New Branch..."
-msgstr "Нова библиотека..."
+msgstr "Нова грана..."
 
 #: common/dialogs/git/panel_git_history.cpp:261
-#, fuzzy
 msgid "added"
-msgstr "Додато"
+msgstr "додато"
 
 #: common/dialogs/git/panel_git_history.cpp:262
-#, fuzzy
 msgid "removed"
-msgstr "Уклоњено"
+msgstr "уклоњено"
 
 #: common/dialogs/git/panel_git_history.cpp:263
-#, fuzzy
 msgid "renamed"
-msgstr "Преименуј"
+msgstr "преименовано"
 
 #: common/dialogs/git/panel_git_history.cpp:264
-#, fuzzy
 msgid "copied"
-msgstr "Копирано..."
+msgstr "копирано"
 
 #: common/dialogs/git/panel_git_history.cpp:265
-#, fuzzy
 msgid "type changed"
-msgstr "Сачувај промјене"
+msgstr "врста је промењена"
 
 #: common/dialogs/git/panel_git_history.cpp:266
-#, fuzzy
 msgid "modified"
-msgstr "Измењено"
+msgstr "измењено"
 
 #: common/dialogs/git/panel_git_history.cpp:286
-#, fuzzy
 msgid "Search history"
-msgstr "претражи текст"
+msgstr "Претрага историје"
 
 #: common/dialogs/git/panel_git_history.cpp:301
 #: kicad/pcm/dialogs/panel_packages_view.cpp:291
 msgid "Author"
-msgstr ""
+msgstr "Аутор"
 
 #: common/dialogs/git/panel_git_history.cpp:305
 msgid "Refs"
-msgstr ""
+msgstr "Референце"
 
 #: common/dialogs/git/panel_git_history.cpp:379
 msgid "Double click a commit to see what it changed. Right click for more."
 msgstr ""
+"Двокликните на измену да бисте видели шта је промењено. Кликните десним "
+"тастером за више опција."
 
 #: common/dialogs/git/panel_git_history.cpp:414
-#, fuzzy
 msgid "Amend Last Commit..."
-msgstr "Последњи комит"
+msgstr "Измени последњу потврђену измену..."
 
 #: common/dialogs/git/panel_git_history.cpp:416
-#, fuzzy
 msgid "Restore This Version"
-msgstr "Врати верзију"
+msgstr "Врати ову верзију"
 
 #: common/dialogs/git/panel_git_history.cpp:461
 msgid "Double click a file to see what the commit changed in it."
 msgstr ""
+"Двокликните на датотеку да бисте видели шта је у њој промењено у оквиру те "
+"измене."
 
 #: common/dialogs/git/panel_git_history.cpp:516
-#, fuzzy
 msgid "All Branches"
-msgstr "Грана"
+msgstr "Све гране"
 
 #: common/dialogs/git/panel_git_history.cpp:606
-#, fuzzy
 msgid "No parent"
-msgstr "Стави текст"
+msgstr "Нема родитеља"
 
 #: common/dialogs/git/panel_git_history.cpp:607
-#, fuzzy, c-format
+#, c-format
 msgid "Parent: %s"
-msgstr "Мета"
+msgstr "Родитељ: %s"
 
 #: common/dialogs/git/panel_git_history.cpp:613
-#, fuzzy
 msgid "1 changed file"
-msgstr "Промјена облика курсора"
+msgstr "1 измењена датотека"
 
 #: common/dialogs/git/panel_git_history.cpp:613
-#, fuzzy, c-format
+#, c-format
 msgid "%d changed files"
-msgstr "Фајлови слика"
+msgstr "%d измењених датотека"
 
 #: common/dialogs/git/panel_git_history.cpp:629
-#, fuzzy, c-format
+#, c-format
 msgid "%s from %s"
-msgstr "(од %s)"
+msgstr "%s од %s"
 
 #: common/dialogs/git/panel_git_history.cpp:635
 msgid "binary"
-msgstr ""
+msgstr "бинарно"
 
 #: common/dialogs/git/panel_git_history.cpp:698
 msgid "BASE (nothing)"
-msgstr ""
+msgstr "ОСНОВА (ништа)"
 
 #: common/dialogs/git/panel_git_history.cpp:990
 msgid ""
 "This project is showing an old snapshot rather than a branch. Double click a "
 "branch on the Branches page first, then restore."
 msgstr ""
+"Овај пројекат приказује стару верзију (снимак стања), а не грану. Прво "
+"двапут кликните на неку грану на страници „Гране”, а затим је вратите "
+"(рестаурирајте)."
 
 #: common/dialogs/git/panel_git_history.cpp:1009
 msgid ""
 "There are unsaved changes in the open editors. Commit them first, so the "
 "restore stays a separate step that can be undone."
 msgstr ""
+"У отвореним уређивачима постоје несачуване измене. Прво их сачувајте, како "
+"би враћање стања остало засебан корак који се може поништити."
 
 #: common/dialogs/git/panel_git_history.cpp:1017
 msgid ""
 "A library editor has unsaved changes. Save or discard them first, so the "
 "restore does not overwrite what it is editing."
 msgstr ""
+"У уређивачу библиотека постоје несачуване измене. Прво их сачувајте или "
+"одбаците, како операција враћања у претходно стање не би преписала оно што "
+"се тренутно уређује."
 
 #: common/dialogs/git/panel_git_history.cpp:1029
 #, c-format
@@ -6689,19 +6751,24 @@ msgid ""
 "the history is lost. Files outside the project folder, including any shared "
 "with other projects, keep their current state."
 msgstr ""
+"Да ли желите да вратите датотеке овог пројекта у стање у којем су биле у "
+"верзији %s?\n"
+"\n"
+"Оне се замењују том верзијом, што се бележи као нова измена, тако да се "
+"ништа из историје не губи. Датотеке изван фасцикле пројекта, укључујући и "
+"оне које се деле са другим пројектима, задржавају своје тренутно стање."
 
 #: common/dialogs/git/panel_git_history.cpp:1035 common/local_history.cpp:2798
 msgid "Restore Version"
 msgstr "Врати верзију"
 
 #: common/dialogs/git/panel_git_history.cpp:1036
-#, fuzzy
 msgid "&Restore"
-msgstr "Опорави"
+msgstr "&Опорави"
 
 #: common/dialogs/git/panel_git_history.cpp:1074
 msgid "The project already matches that version."
-msgstr ""
+msgstr "Пројекат се већ поклапа са том верзијом."
 
 #: common/dialogs/git/panel_git_history.cpp:1103
 #, c-format
@@ -6711,31 +6778,34 @@ msgid ""
 "Commit or discard them from that project first, or set them aside with Stash "
 "Changes."
 msgstr ""
+"На другим местима у овом репозиторијуму постоје неизвршене измене:%s\n"
+"\n"
+"Прво их унесите или одбаците у том пројекту, односно склоните их на страну "
+"помоћу опције „Складишти измене”."
 
 #: common/dialogs/git/panel_git_history.cpp:1110
 msgid ""
 "There are uncommitted changes. Commit them first, so the restore stays a "
 "separate step that can be undone."
 msgstr ""
+"Постоје неизвршене измене. Прво их потврдите како би враћање стања остало "
+"засебан корак који се може поништити."
 
 #: common/dialogs/git/panel_git_history.cpp:1119
-#, fuzzy
 msgid "Could not restore that version."
-msgstr "Немогуће сачувати фајл %s."
+msgstr "Није било могуће вратити ту верзију."
 
 #: common/dialogs/git/panel_git_history_base.cpp:32
-#, fuzzy
 msgid "Show refs"
-msgstr "Прикажи страницу %s"
+msgstr "Прикажи референце"
 
 #: common/dialogs/git/panel_git_history_base.cpp:42
 msgid "Showing commits that changed"
-msgstr ""
+msgstr "Приказивање потврђених измена које су другачиује"
 
 #: common/dialogs/git/panel_git_history_base.cpp:52
-#, fuzzy
 msgid "Show All Commits"
-msgstr "Прикажи"
+msgstr "Прикажи све измене"
 
 #: common/dialogs/git/panel_git_remotes.cpp:41
 #: eeschema/dialogs/panel_template_fieldnames_base.cpp:44
@@ -6744,62 +6814,58 @@ msgid "URL"
 msgstr "URL"
 
 #: common/dialogs/git/panel_git_remotes.cpp:127
-#, fuzzy, c-format
+#, c-format
 msgid "%d remote"
 msgid_plural "%d remotes"
-msgstr[0] "Отвори"
-msgstr[1] "Отвори"
-msgstr[2] "Отвори"
+msgstr[0] "%d удаљени репозиторијум"
+msgstr[1] "%d удаљена репозиторијума"
+msgstr[2] "%d удаљених репозиторијума"
 
 #: common/dialogs/git/panel_git_remotes.cpp:168
-#, fuzzy, c-format
+#, c-format
 msgid "Remote: %s"
-msgstr "Пројект: %s"
+msgstr "Удаљени репозиторијум: %s"
 
 #: common/dialogs/git/panel_git_remotes.cpp:174
-#, fuzzy, c-format
+#, c-format
 msgid "Last fetch: %s"
-msgstr "Дужина"
+msgstr "Последње преузимање: %s"
 
 #: common/dialogs/git/panel_git_remotes.cpp:175
-#, fuzzy
 msgid "Not fetched yet."
-msgstr "Нема конекције"
+msgstr "Још није преузето."
 
 #: common/dialogs/git/panel_git_remotes.cpp:225
-#, fuzzy, c-format
+#, c-format
 msgid "Could not add remote '%s'."
-msgstr "Немогуће потражити удаљени репозиторијум '%s'"
+msgstr "Није могуће додати удаљени ресурс „%s”."
 
 #: common/dialogs/git/panel_git_remotes.cpp:257
-#, fuzzy, c-format
+#, c-format
 msgid "Could not update remote '%s'."
-msgstr "Немогуће потражити удаљени репозиторијум '%s'"
+msgstr "Није могуће ажурирати удаљени ресурс „%s”."
 
 #: common/dialogs/git/panel_git_remotes.cpp:271
-#, fuzzy, c-format
+#, c-format
 msgid "Remove remote '%s'?"
-msgstr "Уклони Plugin..."
+msgstr "Уклонити удаљени ресурс „%s”?"
 
 #: common/dialogs/git/panel_git_remotes.cpp:279
-#, fuzzy, c-format
+#, c-format
 msgid "Could not remove remote '%s'."
-msgstr "Немогуће потражити удаљени репозиторијум '%s'"
+msgstr "Није било могуће уклонити удаљени ресурс „%s”."
 
 #: common/dialogs/git/panel_git_remotes_base.cpp:64
-#, fuzzy
 msgid "Edit URL..."
-msgstr "Уреди..."
+msgstr "Измени URL..."
 
 #: common/dialogs/git/panel_git_remotes_base.cpp:67
-#, fuzzy
 msgid "Remove Remote"
-msgstr "Уклони ставке"
+msgstr "Уклони удаљени репозиторијум"
 
 #: common/dialogs/git/panel_git_remotes_base.cpp:83
-#, fuzzy
 msgid "Add Remote..."
-msgstr "Додај текст..."
+msgstr "Додај удаљени репозиторијум..."
 
 #: common/dialogs/git/panel_git_repos_base.cpp:20
 msgid "Enable Git tracking"
@@ -6846,34 +6912,37 @@ msgid ""
 "Fills in the Set Author dialog when Git has no name and email for a "
 "repository."
 msgstr ""
+"Попуњава дијалог „Подеси аутора” када Гит нема име и имејл за одређени "
+"репозиторијум."
 
 #: common/dialogs/git/panel_git_repos_base.cpp:119
-#, fuzzy
 msgid "Contributor Photos"
-msgstr "Опције показивача"
+msgstr "Фотографије сарадника"
 
 #: common/dialogs/git/panel_git_repos_base.cpp:126
 msgid "Show contributor photos from the web (Gravatar)"
-msgstr ""
+msgstr "Прикажи фотографије сарадника са веба (Gravatar)"
 
 #: common/dialogs/git/panel_git_repos_base.cpp:129
 msgid "Each contributor's email is sent to Gravatar to look up a photo."
 msgstr ""
+"Имејл сваког сарадника шаље се сервису Gravatar ради проналажења фотографије."
 
 #: common/dialogs/git/panel_git_repository.cpp:41
 msgid "Edits apply to this repository only."
-msgstr ""
+msgstr "Измене се односе само на овај репозитоијум."
 
 #: common/dialogs/git/panel_git_repository.cpp:42
-#, fuzzy
 msgid "Edit Author..."
-msgstr "Измени алтернативу..."
+msgstr "Измени аутора..."
 
 #: common/dialogs/git/panel_git_repository_base.cpp:45
 msgid ""
 "Name and email apply to this project only. Preferences holds the default "
 "used when these are empty."
 msgstr ""
+"Име и имејл се односе само на овај пројекат. У подешавањима се налазе "
+"подразумеване вредности које се користе када су ова поља празна."
 
 #: common/dialogs/git/panel_git_repository_base.cpp:55
 #: common/dialogs/rule_editor_dialog_base.cpp:185 common/tool/actions.cpp:89
@@ -6891,56 +6960,63 @@ msgstr "Сачувај"
 #: common/dialogs/git/panel_git_stashes.cpp:71
 msgid "Double click a file to see what the stash changes in it."
 msgstr ""
+"Двокликните на датотеку да бисте видели које промене у њој доноси „складиште"
+"”."
 
 #: common/dialogs/git/panel_git_stashes.cpp:176
 #, c-format
 msgid "%d stash"
 msgid_plural "%d stashes"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "%d складиште"
+msgstr[1] "%d складишта"
+msgstr[2] "%d складишта"
 
 #: common/dialogs/git/panel_git_stashes.cpp:230
-#, fuzzy, c-format
+#, c-format
 msgid "Stashed: %s"
-msgstr "тренутно: %s)"
+msgstr "Складиштено: %s"
 
 #: common/dialogs/git/panel_git_stashes.cpp:232
 #: common/dialogs/git/panel_git_tags.cpp:172
-#, fuzzy, c-format
+#, c-format
 msgid "Commit: %s"
-msgstr "Комит"
+msgstr "Потврђена измена: %s"
 
 #: common/dialogs/git/panel_git_stashes.cpp:279
 msgid "Apply this stash and remove it from the list?"
-msgstr ""
+msgstr "Примени ову складиштену измену и уклони је са списка?"
 
 #: common/dialogs/git/panel_git_stashes.cpp:280
 msgid "Apply this stash to the working tree?"
-msgstr ""
+msgstr "Применити ову складиштену измену на радни директоријум?"
 
 #: common/dialogs/git/panel_git_stashes.cpp:298
 msgid ""
 "Could not pop the stash. Another program may have changed the stash list, so "
 "nothing was applied."
 msgstr ""
+"Није било могуће применити садржај из складишта. Могуће је да је неки други "
+"програм изменио листу складиштених измена, па ништа није примењено."
 
 #: common/dialogs/git/panel_git_stashes.cpp:300
 msgid ""
 "Could not apply the stash. Another program may have changed the stash list, "
 "so nothing was applied."
 msgstr ""
+"Није било могуће применити складиштене промене. Могуће је да је неки други "
+"програм изменио листу сачуваних промена, па стога ништа није примењено."
 
 #: common/dialogs/git/panel_git_stashes.cpp:331
-#, fuzzy
 msgid "Drop this stash? This cannot be undone."
-msgstr "Ова радња се не може опозвати."
+msgstr "Одбацити ову складиштену измену? Ова радња се не може опозвати."
 
 #: common/dialogs/git/panel_git_stashes.cpp:344
 msgid ""
 "Could not drop the stash. Another program may have changed the stash list, "
 "so nothing was dropped."
 msgstr ""
+"Није било могуће уклонити складиштену измену. Могуће је да је неки други "
+"програм изменио листу складиштених измена, па стога ништа није уклоњено."
 
 #: common/dialogs/git/panel_git_stashes.cpp:429
 msgid ""
@@ -6948,82 +7024,76 @@ msgid ""
 "that have been. Commit them from the Version Control panel first, or discard "
 "them there."
 msgstr ""
+"Измењене датотеке никада нису биле унете као потвржене измене, а складиштене "
+"измене садрже само оне које јесу. Прво их потврдите (комит-ујте) преко "
+"панела за контролу верзија или их тамо одбаците."
 
 #: common/dialogs/git/panel_git_stashes.cpp:435
-#, fuzzy
 msgid "There are no changes to stash."
-msgstr "Претражи"
+msgstr "Нема измена за складиштење."
 
 #: common/dialogs/git/panel_git_stashes.cpp:441
-#, fuzzy
 msgid "Optional description for this stash:"
-msgstr "Унесите опис библиотеке:"
+msgstr "Опциони опис складиштених измена:"
 
 #: common/dialogs/git/panel_git_stashes.cpp:441
-#, fuzzy
 msgid "Stash Changes"
-msgstr "Сачувај промене?"
+msgstr "Складишти измене"
 
 #: common/dialogs/git/panel_git_stashes.cpp:458
-#, fuzzy
 msgid "Could not stash the changes."
-msgstr "Није могуће направити слику шеме"
+msgstr "Није могуће складиштити измене."
 
 #: common/dialogs/git/panel_git_stashes_base.cpp:41
-#, fuzzy
 msgid "Stash Details"
-msgstr "Класа 1"
+msgstr "Детаљи складиштених измена"
 
 #: common/dialogs/git/panel_git_stashes_base.cpp:70
-#, fuzzy
 msgid "Changes:"
-msgstr "Промјени"
+msgstr "Измене:"
 
 #: common/dialogs/git/panel_git_stashes_base.cpp:80
-#, fuzzy
 msgid "Apply Stash"
-msgstr "Примени на све"
+msgstr "Примени складиштену измену"
 
 #: common/dialogs/git/panel_git_stashes_base.cpp:83
 msgid "Pop Stash"
-msgstr ""
+msgstr "Уклони складиптену измену са хрпе (поп-уј)"
 
 #: common/dialogs/git/panel_git_stashes_base.cpp:89
 msgid "Drop Stash"
-msgstr ""
+msgstr "Одбаци складиштену измену"
 
 #: common/dialogs/git/panel_git_stashes_base.cpp:102
-#, fuzzy
 msgid "Stash Changes..."
-msgstr "Сачувај промене?"
+msgstr "Складишти измене..."
 
 #: common/dialogs/git/panel_git_tags.cpp:38
-#, fuzzy
 msgid "Tag"
-msgstr "Мета"
+msgstr "Таг"
 
 #: common/dialogs/git/panel_git_tags.cpp:121
 #, c-format
 msgid "%d tag"
 msgid_plural "%d tags"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "%d таг"
+msgstr[1] "%d тага"
+msgstr[2] "%d тагова"
 
 #: common/dialogs/git/panel_git_tags.cpp:171
-#, fuzzy, c-format
+#, c-format
 msgid "Tag: %s"
-msgstr "Мета"
+msgstr "Таг: %s"
 
 #: common/dialogs/git/panel_git_tags.cpp:174
-#, fuzzy, c-format
+#, c-format
 msgid "Date: %s"
-msgstr "3D-облик: %s"
+msgstr "Датум: %s"
 
 #: common/dialogs/git/panel_git_tags.cpp:209
-#, fuzzy, c-format
+#, c-format
 msgid "Could not create tag '%s'."
-msgstr "Немогуће учитати датотеку:  %s"
+msgstr "Није било могуће креирати таг „%s”."
 
 #: common/dialogs/git/panel_git_tags.cpp:226
 #, c-format
@@ -7032,36 +7102,37 @@ msgid ""
 "commits you make here, create a new branch before committing. Switching away "
 "without one leaves those commits outside every branch."
 msgstr ""
+"Желите ли да пређете на таг „%s”? Ово приказује стари снимак пројекта. Да "
+"бисте сачували све измене које овде направите, креирајте нову грану пре него "
+"што их потврдите (комитујете). Ако пређете на друго место без креирања "
+"гране, те измене ће остати изван било које гране."
 
 #: common/dialogs/git/panel_git_tags.cpp:243
-#, fuzzy, c-format
+#, c-format
 msgid "Could not check out tag '%s'."
-msgstr "Немогуће повезивање са '%s' "
+msgstr "Није било могуће преузети таг „%s”."
 
 #: common/dialogs/git/panel_git_tags.cpp:259
-#, fuzzy, c-format
+#, c-format
 msgid "Delete tag '%s'?"
-msgstr "Избрисати ланац мрежа '%s'?"
+msgstr "Избрисати таг „%s”?"
 
 #: common/dialogs/git/panel_git_tags.cpp:267
-#, fuzzy, c-format
+#, c-format
 msgid "Could not delete tag '%s'."
-msgstr "Немогуће учитати датотеку:  %s"
+msgstr "Није било могуће обрисати таг „%s”."
 
 #: common/dialogs/git/panel_git_tags_base.cpp:74
-#, fuzzy
 msgid "Check Out"
-msgstr "Провјеравање зона"
+msgstr "Пребаци се на грану"
 
 #: common/dialogs/git/panel_git_tags_base.cpp:77
-#, fuzzy
 msgid "Delete Tag"
-msgstr "Избриши"
+msgstr "Обриши таг"
 
 #: common/dialogs/git/panel_git_tags_base.cpp:93
-#, fuzzy
 msgid "Create Tag..."
-msgstr "Направи низ..."
+msgstr "Направи таг..."
 
 #: common/dialogs/panel_color_settings.cpp:52
 msgid "Reveal Themes in Finder"
@@ -7135,7 +7206,7 @@ msgstr "Убрзана графика"
 
 #: common/dialogs/panel_common_settings.cpp:58
 msgid "RHI Metal (Experimental)"
-msgstr ""
+msgstr "RHI метал (експериментално)"
 
 #: common/dialogs/panel_common_settings.cpp:60
 msgid "Fallback Graphics"
@@ -7143,7 +7214,7 @@ msgstr "Резервна графика"
 
 #: common/dialogs/panel_common_settings.cpp:61
 msgid "RHI Vulkan (Experimental)"
-msgstr ""
+msgstr "RHI Vulkan (експериментално)"
 
 #: common/dialogs/panel_common_settings.cpp:114
 msgid ""
@@ -7215,6 +7286,10 @@ msgid ""
 "for computers that do not support hardware acceleration. RHI is a new "
 "experimental GPU rendering engine (Vulkan, or Metal on macOS)."
 msgstr ""
+"Убрзани режим користи ваш графички процесор (препоручено). Режим „резервне "
+"опције” (fallback) користи софтверско исцртавање за рачунаре који не "
+"подржавају хардверско убрзање. RHI је нови, експериментални механизам за "
+"исцртавање помоћу графичког процесора (Vulkan, или Metal на систему macOS)."
 
 #: common/dialogs/panel_common_settings_base.cpp:56
 msgid "Antialiasing:"
@@ -7586,9 +7661,8 @@ msgstr " (%s)|%s"
 #: common/dialogs/panel_design_block_lib_table.cpp:255
 #: eeschema/dialogs/panel_sym_lib_table.cpp:207
 #: pcbnew/dialogs/panel_fp_lib_table.cpp:192
-#, fuzzy
 msgid "Unable to load library table."
-msgstr "Није могуће учитати табелу библиотека."
+msgstr "Није могуће учитати табелу библиотеке."
 
 #: common/dialogs/panel_design_block_lib_table.cpp:407
 #: eeschema/dialogs/panel_sym_lib_table.cpp:371
@@ -7984,9 +8058,8 @@ msgid "Minimum grid spacing:"
 msgstr "Најмањи размак у мрежи:"
 
 #: common/dialogs/panel_gal_options_base.cpp:72
-#, fuzzy
 msgid "Show major grid"
-msgstr "Прикажи мрежу"
+msgstr "Прикажи главну мрежу"
 
 #: common/dialogs/panel_gal_options_base.cpp:84 common/layer_id.cpp:111
 #: common/layer_id.cpp:152 eeschema/sim/simulator_frame_ui.cpp:776
@@ -8127,6 +8200,8 @@ msgid ""
 "The imported file assigned reserved hotkeys (%s). These assignments were "
 "ignored."
 msgstr ""
+"Увезена датотека је доделила резервисане пречице (%s). Ова додељивања су "
+"занемарена."
 
 #: common/dialogs/panel_hotkeys_editor.cpp:283
 msgid "| Action | Default Hotkey | Description"
@@ -8219,9 +8294,8 @@ msgid "Convert to Greyscale"
 msgstr "Претвори у монохроматску слику"
 
 #: common/dialogs/panel_image_editor_base.cpp:54
-#, fuzzy
 msgid "Remove Background"
-msgstr "Позадина"
+msgstr "Уклони позадину"
 
 #: common/dialogs/panel_maintenance.cpp:86
 msgid "File history cleared."
@@ -8445,25 +8519,25 @@ msgid "Scroll Gestures"
 msgstr "Гестикулације скрола"
 
 #: common/dialogs/panel_mouse_settings_base.cpp:193
-#, fuzzy
 msgid "Touchpad navigation:"
-msgstr "Поново учитај конфигурацију"
+msgstr "Навигација помоћу тачпеда:"
 
 #: common/dialogs/panel_mouse_settings_base.cpp:197
-#, fuzzy
 msgid "Native gestures (recommended)"
-msgstr "Сви фајлови (*.*)|*.*"
+msgstr "Нативни покрети (препоручено)"
 
 #: common/dialogs/panel_mouse_settings_base.cpp:197
-#, fuzzy
 msgid "Configurable scroll gestures"
-msgstr "Конфигурација путева"
+msgstr "Подесиви покрети за померање"
 
 #: common/dialogs/panel_mouse_settings_base.cpp:201
 msgid ""
 "Native gestures use two-finger movement to pan and pinch to zoom. Mouse "
 "wheel mappings remain active in both modes."
 msgstr ""
+"Изворни покрети користе померање два прста за померање приказа, а примицање "
+"и размицање прстију за зумирање. Функције додељене точкићу миша остају "
+"активне у оба режима."
 
 #: common/dialogs/panel_mouse_settings_base.cpp:217
 msgid "Vertical touchpad or scroll wheel movement:"
@@ -8510,9 +8584,8 @@ msgid "Reset to Mouse Defaults"
 msgstr "Врати на подразумевана подешавања миша"
 
 #: common/dialogs/panel_mouse_settings_base.cpp:349
-#, fuzzy
 msgid "Reset to Configurable Touchpad Defaults"
-msgstr "Врати на подразумевана подешавања Trackpad-а"
+msgstr "Враћање подесивих опција додирне табле на подразумеване вредности"
 
 #: common/dialogs/panel_packages_and_updates_base.cpp:17
 #: common/eda_base_frame.cpp:1694
@@ -8917,9 +8990,8 @@ msgid "Never"
 msgstr "Никад"
 
 #: common/dialogs/panel_snapping.cpp:63
-#, fuzzy
 msgid "When routing tracks"
-msgstr "Промјена облика курсора"
+msgstr "Приликом рутирања водова"
 
 #: common/dialogs/panel_snapping.cpp:64
 #: common/dialogs/panel_snapping_base.cpp:33
@@ -8928,9 +9000,8 @@ msgid "Always"
 msgstr "Увијек"
 
 #: common/dialogs/panel_snapping_base.cpp:17
-#, fuzzy
 msgid "Grid Snapping"
-msgstr "Поставке координатне мреже"
+msgstr "Поравнавање са мрежом"
 
 #: common/dialogs/panel_snapping_base.cpp:29
 msgid "Snap to grid:"
@@ -8941,88 +9012,87 @@ msgid "When grid shown"
 msgstr "Када је мрежа приказана"
 
 #: common/dialogs/panel_snapping_base.cpp:37
-#, fuzzy
 msgid "Snap the cursor to the active grid"
-msgstr "Изабери све ћелије"
+msgstr "Привуци курсор за активну мрежу"
 
 #: common/dialogs/panel_snapping_base.cpp:47 pcbnew/tools/pcb_control.cpp:2449
 msgid "Object Snapping"
-msgstr ""
+msgstr "Привлачење за објекте"
 
 #: common/dialogs/panel_snapping_base.cpp:61
-#, fuzzy
 msgid "Snap to pads:"
-msgstr "Прикажи"
+msgstr "Привлачење за падове:"
 
 #: common/dialogs/panel_snapping_base.cpp:68
 msgid "Capture cursor when the mouse enters a pad area"
-msgstr ""
+msgstr "Привуци курсор када миш уђе у област пада"
 
 #: common/dialogs/panel_snapping_base.cpp:72
-#, fuzzy
 msgid "Snap to tracks and vias:"
-msgstr "Креирање зона"
+msgstr "Привлачење за водове и вије:"
 
 #: common/dialogs/panel_snapping_base.cpp:79
 msgid "Capture cursor when the mouse approaches a track"
-msgstr ""
+msgstr "Привлачи курсор када се миш приближи воду"
 
 #: common/dialogs/panel_snapping_base.cpp:83
-#, fuzzy
 msgid "Snap to graphics:"
-msgstr "Прикажи"
+msgstr "Привлачење за графичке елементе:"
 
 #: common/dialogs/panel_snapping_base.cpp:90
 msgid "Capture cursor when the mouse approaches graphical control points"
 msgstr ""
+"Привлачи курсор када се миш приближи контролним тачкама графичких елемената"
 
 #: common/dialogs/panel_snapping_base.cpp:97
-#, fuzzy
 msgid "Snap to objects on all layers"
-msgstr "Изабери све ћелије"
+msgstr "Привлачи за објекте на свим слојевима"
 
 #: common/dialogs/panel_snapping_base.cpp:98
 msgid "When unchecked, only objects on the active layer are snapped to"
-msgstr ""
+msgstr "Када није означено, привлачење важи само за објекте на активном слоју"
 
 #: common/dialogs/panel_snapping_base.cpp:108
-#, fuzzy
 msgid "Snap Inference"
-msgstr "Референца"
+msgstr "Извођење тачака привлачења"
 
 #: common/dialogs/panel_snapping_base.cpp:117
-#, fuzzy
 msgid "Object geometry"
-msgstr "Нема објеката"
+msgstr "Геометрија објекта"
 
 #: common/dialogs/panel_snapping_base.cpp:118
 msgid "Snap to endpoints, midpoints, centres and edges of existing objects"
 msgstr ""
+"Привлачење за крајње тачке, средишње тачке, центре и ивице постојећих "
+"објеката"
 
 #: common/dialogs/panel_snapping_base.cpp:122
-#, fuzzy
 msgid "Construction extensions"
-msgstr "Закључано: Да"
+msgstr "Конструкциони продужеци"
 
 #: common/dialogs/panel_snapping_base.cpp:123
 msgid "Snap to virtual extensions of lines and arcs"
-msgstr ""
+msgstr "Привлачење за замишљене продужетке линија и лукова"
 
 #: common/dialogs/panel_snapping_base.cpp:127
 msgid "Tangent and normal contacts"
-msgstr ""
+msgstr "Тангентни и нормални додири"
 
 #: common/dialogs/panel_snapping_base.cpp:128
 msgid "Snap where the dragged geometry meets an arc tangentially or normally"
 msgstr ""
+"Привлачење на мјесту гдје се геометрија која се превлачи спаја са луком "
+"тангентно или нормално"
 
 #: common/dialogs/panel_snapping_base.cpp:132
 msgid "Alignment and equal spacing"
-msgstr ""
+msgstr "Поравнавање и једнак размак"
 
 #: common/dialogs/panel_snapping_base.cpp:133
 msgid "Snap to alignment with, and equal spacing between, nearby objects"
 msgstr ""
+"Привлачење за поравнавање са околним објектима и постизање једнаког размака "
+"између њих"
 
 #: common/dialogs/panel_spacemouse_base.cpp:20
 msgid "Pan and Rotate"
@@ -9170,18 +9240,16 @@ msgid "Enable anonymous data collection"
 msgstr "Омогући анонимно прикупљање података"
 
 #: common/dialogs/panel_startwizard_privacy_base.cpp:49
-#, fuzzy
 msgid "API"
-msgstr "DPI"
+msgstr "API"
 
 #: common/dialogs/panel_startwizard_privacy_base.cpp:51
-#, fuzzy
 msgid ""
 "The KiCad API allows plugins and third-party software on your computer to "
 "access KiCad."
 msgstr ""
-"Омогући KiCad API. Овом радњом осталом софтверу на твом рачунару биће "
-"омогућен приступ KiCad-у."
+"KiCad API омогућава додацима и софтверу трећих страна на вашем рачунару да "
+"приступе KiCad-у."
 
 #: common/dialogs/panel_startwizard_settings_base.cpp:21
 msgid "How would you like to configure KiCad?"
@@ -9370,11 +9438,11 @@ msgid "Keep (default)"
 msgstr "Задржи (подразумевано)"
 
 #: common/diff_merge/auto_resolution.cpp:268
-#, fuzzy, c-format
+#, c-format
 msgid "%zu property edit in this resolution.\n"
 msgid_plural "%zu property edits in this resolution.\n"
 msgstr[0] "%zu измена својства у овој резолуцији.\n"
-msgstr[1] "%zu измена својства у овој резолуцији.\n"
+msgstr[1] "%zu измене својства у овој резолуцији.\n"
 msgstr[2] "%zu измена својства у овој резолуцији.\n"
 
 #: common/diff_merge/diff_job_output.cpp:88
@@ -9396,24 +9464,26 @@ msgid ""
 "The merged file is written in the current file format, whichever side is "
 "kept. KiCad cannot write the older format back."
 msgstr ""
+"Једна од датотека које се спајају направљена је у старијој верзији KiCad-а.\n"
+"\n"
+"Спојена датотека биће сачувана у тренутном формату, без обзира на то коју "
+"страну задржите. KiCad не може поново да сачува датотеку у старијем формату."
 
 #: common/draw_panel_gal.cpp:378
-#, fuzzy
 msgid "Could not use Metal, switching to OpenGL"
-msgstr "Неуспешно коришћење OpenGL"
+msgstr "Није могуће користити Metal, пребацивање на OpenGL"
 
 #: common/draw_panel_gal.cpp:380
-#, fuzzy
 msgid "Could not use Vulkan, falling back to software rendering"
-msgstr "OpenGL не може да се користи, враћам се на софтверско исцртавање"
+msgstr "Није могуће користити Vulkan, прелазак на софтверско рендеровање"
 
 #: common/draw_panel_gal.cpp:474
 msgid "The graphics driver was reset and OpenGL could not be restored"
-msgstr ""
+msgstr "Графички драјвер је ресетован и OpenGL није могао да се обнови"
 
 #: common/draw_panel_gal.cpp:475
 msgid "Restart KiCad to use accelerated graphics again."
-msgstr ""
+msgstr "Поново покрените KiCad да бисте поново користили убрзану графику."
 
 #: common/draw_panel_gal.cpp:479 common/draw_panel_gal.cpp:1426
 #: common/draw_panel_gal.cpp:1537
@@ -9433,13 +9503,12 @@ msgid "Unknown exception during backend switch"
 msgstr "Непознат изузетак доком промене позадинског стања"
 
 #: common/draw_panel_gal.cpp:552
-#, fuzzy
 msgid "The graphics driver keeps resetting, falling back to software rendering"
-msgstr "OpenGL не може да се користи, враћам се на софтверско исцртавање"
+msgstr "Графички драјвер се стално ресетује, прелазак на софтверско рендеровање"
 
 #: common/draw_panel_gal.cpp:643
 msgid "The graphics device was lost and could not be restored."
-msgstr ""
+msgstr "Веза са графичким уређајем је изгубљена и није могла да се обнови."
 
 #: common/draw_panel_gal.cpp:1001
 msgid "Unknown exception"
@@ -9745,7 +9814,7 @@ msgstr "Опције приказивања"
 #: common/eda_base_frame.cpp:1668 common/eda_base_frame.cpp:1683
 #: common/eda_base_frame.cpp:1718 common/eda_base_frame.cpp:1738
 msgid "Snapping"
-msgstr ""
+msgstr "Привлачење"
 
 #: common/eda_base_frame.cpp:1633 common/eda_base_frame.cpp:1644
 #: common/eda_base_frame.cpp:1670 common/eda_base_frame.cpp:1685
@@ -9967,9 +10036,8 @@ msgstr "Инспектор веза"
 #: pcbnew/widgets/pcb_properties_panel.cpp:568
 #: pcbnew/widgets/pcb_properties_panel.cpp:641
 #: pcbnew/widgets/pcb_properties_panel.cpp:658
-#, fuzzy
 msgid "Custom Properties"
-msgstr "претражи текст"
+msgstr "Прилагођена својства"
 
 #: common/eda_item.cpp:578
 msgid "Screen"
@@ -10022,14 +10090,12 @@ msgstr "Табела"
 
 #: common/eda_item.cpp:590 pcbnew/dialogs/dialog_board_setup.cpp:142
 #: pcbnew/pcb_drill_chart.cpp:150
-#, fuzzy
 msgid "Drill Chart"
-msgstr "Drill фајлови"
+msgstr "Табела бушења"
 
 #: common/eda_item.cpp:591 pcbnew/pcb_drill_map.cpp:217
-#, fuzzy
 msgid "Drill Map"
-msgstr "Drill фајлови"
+msgstr "Мапа бушења"
 
 #: common/eda_item.cpp:592 common/eda_item.cpp:624
 #: eeschema/sch_tablecell.cpp:406 pcbnew/pcb_tablecell.cpp:267
@@ -10097,9 +10163,8 @@ msgid "Grid"
 msgstr "Координатна мрежа"
 
 #: common/eda_item.cpp:610 pcbnew/pcb_3d_body.h:110 pcbnew/pcb_3d_body.h:146
-#, fuzzy
 msgid "3D Body"
-msgstr "Тијело"
+msgstr "3D облик"
 
 #: common/eda_item.cpp:613 eeschema/sch_junction.cpp:348
 #: eeschema/sch_junction.h:101
@@ -10249,9 +10314,8 @@ msgid "Unrecognized"
 msgstr "Непрепознато"
 
 #: common/eda_shape.cpp:1527
-#, fuzzy
 msgid "Connected Lines"
-msgstr "Повезане ставке:"
+msgstr "Повезане линије"
 
 #: common/eda_shape.cpp:1535
 msgid "Curve"
@@ -10469,9 +10533,8 @@ msgid "Line Color"
 msgstr "Боја линије"
 
 #: common/eda_shape.cpp:4801
-#, fuzzy
 msgid "Arc angle must not be zero."
-msgstr "%s мора бити најмање %s."
+msgstr "Угао лука не сме бити нула."
 
 #: common/eda_shape.cpp:4836
 #: eeschema/dialogs/dialog_sheet_properties_base.cpp:217
@@ -10490,7 +10553,7 @@ msgstr "Боја испуне"
 #: eeschema/dialogs/dialog_shape_properties.cpp:108 eeschema/sch_line.cpp:1367
 #: pcbnew/dialogs/dialog_shape_properties.cpp:1101
 msgid "Arrow"
-msgstr ""
+msgstr "Стрелица"
 
 #: common/eda_shape.cpp:4863 eeschema/dialogs/dialog_line_properties.cpp:109
 #: eeschema/dialogs/dialog_shape_properties.cpp:111 eeschema/sch_line.cpp:1369
@@ -10498,54 +10561,45 @@ msgstr ""
 #: pcb_calculator/calculator_panels/panel_pth_size_base.cpp:38
 #: pcbnew/dialogs/dialog_shape_properties.cpp:1104
 msgid "Square"
-msgstr ""
+msgstr "Квадрат"
 
 #: common/eda_shape.cpp:4864 eeschema/dialogs/dialog_line_properties.cpp:107
 #: eeschema/dialogs/dialog_shape_properties.cpp:109 eeschema/sch_line.cpp:1370
 #: pcbnew/dialogs/dialog_shape_properties.cpp:1102
-#, fuzzy
 msgid "Open Arrow"
-msgstr "&Отвори свеједно"
+msgstr "Отворена стрелица"
 
 #: common/eda_shape.cpp:4867 eeschema/sch_line.cpp:1451
-#, fuzzy
 msgid "Start Shape"
-msgstr "Изабери слој"
+msgstr "Почетни облик"
 
 #: common/eda_shape.cpp:4872 eeschema/sch_line.cpp:1455
-#, fuzzy
 msgid "Start Length"
-msgstr "Дужина"
+msgstr "Почетна дужина"
 
 #: common/eda_shape.cpp:4877 eeschema/sch_line.cpp:1459
-#, fuzzy
 msgid "Start Width"
-msgstr "Ширина сепаратора"
+msgstr "Почетна ширина"
 
 #: common/eda_shape.cpp:4882 eeschema/sch_line.cpp:1463
-#, fuzzy
 msgid "Start Stroke Width"
-msgstr "Промјена облика курсора"
+msgstr "Почетна дебљина линије"
 
 #: common/eda_shape.cpp:4888 eeschema/sch_line.cpp:1468
-#, fuzzy
 msgid "End Shape"
-msgstr "Тип:"
+msgstr "Крајњи облик"
 
 #: common/eda_shape.cpp:4893 eeschema/sch_line.cpp:1472
-#, fuzzy
 msgid "End Length"
-msgstr "Дужина"
+msgstr "Крајња дужина"
 
 #: common/eda_shape.cpp:4898 eeschema/sch_line.cpp:1476
-#, fuzzy
 msgid "End Width"
-msgstr "Ширина линије"
+msgstr "Крајња ширина"
 
 #: common/eda_shape.cpp:4903 eeschema/sch_line.cpp:1480
-#, fuzzy
 msgid "End Stroke Width"
-msgstr "Минимална ширина вода"
+msgstr "Крајња дебљина линије"
 
 #: common/eda_text.cpp:1027 common/eda_text.cpp:1416
 #: eeschema/dialogs/dialog_field_properties_base.cpp:162
@@ -10844,9 +10898,8 @@ msgid "Deprecated version of %s."
 msgstr "Застарјела верзија %s."
 
 #: common/exceptions.cpp:82
-#, fuzzy
 msgid "Canceled by user."
-msgstr "Корисник је отказао отварање."
+msgstr "Отказао корисник."
 
 #: common/exceptions.cpp:95
 #, c-format
@@ -10993,31 +11046,28 @@ msgid "Could not read file: %s"
 msgstr "Немогуће учитати датотеку:  %s"
 
 #: common/gestfich.cpp:855
-#, fuzzy
 msgid "Cannot create temporary archive file"
-msgstr "Попуњавање зона"
+msgstr "Није могуће направити привремену датотеку архиве"
 
 #: common/gestfich.cpp:893
-#, fuzzy
 msgid "Write error"
-msgstr "Генериши грешку"
+msgstr "Грешка при упису"
 
 #: common/gestfich.cpp:897
-#, fuzzy
 msgid "Cannot flush or close temporary file"
-msgstr "Попуњавање зона"
+msgstr "Није могуће пражњење бафера или затварање привремене датотеке"
 
 #: common/gestfich.cpp:906
-#, fuzzy
 msgid "Cannot replace archive"
-msgstr "Немогуће прочитати ZIP архиву '%s'"
+msgstr "Није могуће заменити архиву"
 
 #: common/gestfich.cpp:912
-#, fuzzy
 msgid ""
 "\n"
 "Cannot remove temporary archive file"
-msgstr "Попуњавање зона"
+msgstr ""
+"\n"
+"Није могуће уклонити привремену датотеку архиве"
 
 #: common/git/kicad_git_common.cpp:2650
 #, c-format
@@ -11060,6 +11110,8 @@ msgid ""
 "KiCad could not read the key %s presented, so the connection was not made. "
 "Ask your administrator which host key the server uses."
 msgstr ""
+"KiCad није могао да прочита кључ који је %s представио, па веза није "
+"успостављена. Питајте свог администратора који кључ домаћина сервер користи."
 
 #: common/git/kicad_git_common.cpp:2888
 #, c-format
@@ -11067,39 +11119,37 @@ msgid ""
 "The address of %s could not be matched to the remote, so its key was not "
 "checked. Check the remote URL."
 msgstr ""
+"Адреса за %s није могла да се упари са удаљеним сервером, па његов кључ није "
+"проверен. Проверите удаљену URL адресу."
 
 #: common/git/kicad_git_common.cpp:3086
-#, fuzzy
 msgid "Enter a name for the branch."
-msgstr "Молимо вас да унесете име за мрежни ланац."
+msgstr "Унесите назив гране."
 
 #: common/git/kicad_git_common.cpp:3091
-#, fuzzy
 msgid "A branch name cannot contain spaces."
-msgstr "Имена сигнала не смеју да садрже размаке"
+msgstr "Назив гране не може да садржи размаке."
 
 #: common/git/kicad_git_common.cpp:3094
 msgid "A branch name cannot start with a dash."
-msgstr ""
+msgstr "Назив гране не може да почиње цртицом."
 
 #: common/git/kicad_git_common.cpp:3097
-#, fuzzy
 msgid "A branch name cannot contain two dots in a row."
-msgstr "Име ланца не сме да садржи размаке, наводнике ни заграде."
+msgstr "Назив гране не може да садржи две тачке заредом."
 
 #: common/git/kicad_git_common.cpp:3100
 msgid "A branch name cannot end with a slash."
-msgstr ""
+msgstr "Назив гране не сме да се завршава косом цртом."
 
 #: common/git/kicad_git_common.cpp:3105
-#, fuzzy, c-format
+#, c-format
 msgid "'%s' is not a valid branch name."
-msgstr "'%s' није важећа SPICE вредност."
+msgstr "„%s” није исправан назив гране."
 
 #: common/git/kicad_git_common.cpp:3127
-#, fuzzy
 msgid "Another git operation is in progress. Try again in a moment."
-msgstr "Већ постоји гит операција која је у току."
+msgstr "Друга Git операција је у току. Покушајте поново за тренутак."
 
 #: common/git/kicad_git_errors.cpp:54
 msgid "Invalid repository."
@@ -11199,6 +11249,8 @@ msgid ""
 "%s did not accept the SSH key %s. Check the key's passphrase, and that "
 "%s.pub is added to your account on %s."
 msgstr ""
+"%s није прихватио SSH кључ %s. Проверите лозинку кључа и да ли је %s.pub "
+"додат на ваш налог на %s."
 
 #: common/git/kigit_failure.cpp:265
 #, c-format
@@ -11206,6 +11258,8 @@ msgid ""
 "%s did not accept the SSH key %s. Check that %s.pub is added to your account "
 "on %s, or choose another key."
 msgstr ""
+"%s није прихватио SSH кључ %s. Проверите да ли је %s.pub додат на ваш налог "
+"на %s или изаберите други кључ."
 
 #: common/git/kigit_failure.cpp:270
 #, c-format
@@ -11214,6 +11268,9 @@ msgid ""
 "offered none that %s accepts. Create or choose a key, and add its .pub to "
 "your account on %s."
 msgstr ""
+"%s није прихватио ниједан SSH кључ. KiCad није пронашао датотеке кључева, а "
+"ваш SSH агент није понудио ниједан који %s прихвата. Направите или изаберите "
+"кључ и додајте његову .pub датотеку на свој налог на %s."
 
 #: common/git/kigit_failure.cpp:276
 #, c-format
@@ -11221,6 +11278,8 @@ msgid ""
 "%s did not accept the username and password. Many servers require a personal "
 "access token in place of a password."
 msgstr ""
+"%s није прихватио корисничко име и лозинку. Многи сервери захтевају лични "
+"приступни токен уместо лозинке."
 
 #: common/git/kigit_failure.cpp:281
 #, c-format
@@ -11228,6 +11287,8 @@ msgid ""
 "The SSH key %s could not be opened. Check the passphrase, and that you chose "
 "the private key file rather than the .pub file."
 msgstr ""
+"SSH кључ %s није могао да се отвори. Проверите лозинку кључа и да ли сте "
+"изабрали датотеку приватног кључа уместо .pub датотеке."
 
 #: common/git/kigit_failure.cpp:286
 #, c-format
@@ -11235,6 +11296,8 @@ msgid ""
 "%s is not a known server yet. Use Get Changes to check its key and remember "
 "it."
 msgstr ""
+"%s још увек није познат сервер. Користите опцију „Преузми измене” да "
+"проверите његов кључ и запамтите га."
 
 #: common/git/kigit_failure.cpp:294
 #, c-format
@@ -11242,6 +11305,8 @@ msgid ""
 "The known hosts file %s has a line that could not be read. Fix or remove "
 "that line, then try again."
 msgstr ""
+"Датотека познатих домаћина %s садржи ред који није могао да се прочита. "
+"Исправите или уклоните тај ред, па покушајте поново."
 
 #: common/git/kigit_failure.cpp:299
 #, c-format
@@ -11249,12 +11314,15 @@ msgid ""
 "Could not find the server %s. Check the address, and that you are connected "
 "to the network or VPN that reaches it."
 msgstr ""
+"Није могуће пронаћи сервер %s. Проверите адресу и да ли сте повезани на "
+"мрежу или VPN који има приступ том серверу."
 
 #: common/git/kigit_failure.cpp:304
 #, c-format
 msgid ""
 "%s did not answer. Check your network or VPN connection, then try again."
 msgstr ""
+"%s не одговара. Проверите везу са мрежом или VPN-ом, па покушајте поново."
 
 #: common/git/kigit_failure.cpp:308
 #, c-format
@@ -11262,6 +11330,8 @@ msgid ""
 "This computer does not trust the security certificate of %s. Ask your "
 "administrator to install your organization's certificate."
 msgstr ""
+"Овај рачунар не верује безбедносном сертификату сервера %s. Питајте свог "
+"администратора да инсталира сертификат ваше организације."
 
 #: common/git/kigit_failure.cpp:313
 #, c-format
@@ -11269,6 +11339,8 @@ msgid ""
 "The proxy refused the connection to %s. Check the proxy configured for Git "
 "(http.proxy) or in your system settings."
 msgstr ""
+"Прокси је одбио везу са сервером %s. Проверите прокси подешен за Git "
+"(http.proxy) или у подешавањима система."
 
 #: common/git/kigit_failure.cpp:321
 #, c-format
@@ -11276,6 +11348,8 @@ msgid ""
 "%s has no repository at this address, or your account cannot see it. Check "
 "the repository address."
 msgstr ""
+"%s нема репозиторијум на овој адреси или ваш налог не може да га види. "
+"Проверите адресу репозиторијума."
 
 #: common/git/kigit_failure.cpp:326
 #, c-format
@@ -11283,6 +11357,9 @@ msgid ""
 "%s has no repository at this address, or your account cannot see it. Check "
 "the remote's address in the Advanced Git window, Remotes page."
 msgstr ""
+"%s нема репозиторијум на овој адреси или ваш налог не може да га види. "
+"Проверите адресу удаљеног репозиторијума у прозору „Напредни Git”, на "
+"страници „Удаљени репозиторијуми”."
 
 #: common/git/kigit_failure.cpp:331
 #, c-format
@@ -11290,38 +11367,49 @@ msgid ""
 "%s refused the push. Your account may not have write access, or the branch "
 "is protected."
 msgstr ""
+"%s је одбио слање измена. Ваш налог можда нема дозволу за упис или је грана "
+"заштићена."
 
 #: common/git/kigit_failure.cpp:337
 #, c-format
 msgid "%s refused the push. The server's reason is shown in the details."
 msgstr ""
+"%s је одбио слање измена. Разлог који је навео сервер приказан је у детаљима."
 
 #: common/git/kigit_failure.cpp:339
 #, c-format
 msgid "%s refused the request. The server's reason is shown in the details."
-msgstr ""
+msgstr "%s је одбио захтев. Разлог који је навео сервер приказан је у детаљима."
 
 #: common/git/kigit_failure.cpp:342
 msgid ""
 "The remote has changes you do not have yet. Get changes first, then push "
 "again."
 msgstr ""
+"Удаљени репозиторијум има измене које ви још увек немате. Прво преузмите "
+"измене, а затим поново пошаљите своје."
 
 #: common/git/kigit_failure.cpp:360
 #, c-format
 msgid "Could not clone from %s. The details below may help your administrator."
 msgstr ""
+"Није могуће клонирати са %s. Детаљи у наставку могу помоћи вашем "
+"администратору."
 
 #: common/git/kigit_failure.cpp:364
 #, c-format
 msgid ""
 "Could not get changes from %s. The details below may help your administrator."
 msgstr ""
+"Није могуће преузети измене са %s. Детаљи у наставку могу помоћи вашем "
+"администратору."
 
 #: common/git/kigit_failure.cpp:368
 #, c-format
 msgid "Could not push to %s. The details below may help your administrator."
 msgstr ""
+"Није могуће послати измене на %s. Детаљи у наставку могу помоћи вашем "
+"администратору."
 
 #: common/git/kigit_failure.cpp:371
 #, c-format
@@ -11329,26 +11417,29 @@ msgid ""
 "Could not set up the remote %s. The details below may help your "
 "administrator."
 msgstr ""
+"Није могуће подесити удаљени репозиторијум %s. Детаљи у наставку могу помоћи "
+"вашем администратору."
 
 #: common/git/kigit_failure.cpp:375
 #, c-format
 msgid "Could not connect to %s. The details below may help your administrator."
 msgstr ""
+"Није могуће повезати се са %s. Детаљи у наставку могу помоћи вашем "
+"администратору."
 
 #: common/git/kigit_failure.cpp:407
-#, fuzzy
 msgid "SSH agent"
-msgstr "SSH кључ"
+msgstr "SSH агент"
 
 #: common/git/kigit_failure.cpp:413
-#, fuzzy, c-format
+#, c-format
 msgid "Keys offered: %s"
-msgstr "Кључне ријечи: %s"
+msgstr "Понуђени кључеви: %s"
 
 #: common/git/kigit_failure.cpp:416
-#, fuzzy, c-format
+#, c-format
 msgid "Address: %s"
-msgstr "Укључи:"
+msgstr "Адреса: %s"
 
 #: common/git/kigit_failure.cpp:654
 #, c-format
@@ -11357,6 +11448,9 @@ msgid ""
 "reads a folder named '*' as a wildcard, so rename the folder before trusting "
 "it."
 msgstr ""
+"Репозиторијум на путањи „%s” припада другом кориснику, па га Git неће "
+"отворити. Git тумачи фасциклу под називом „*” као џокер-знак, зато "
+"преименујте фасциклу пре него што јој доделите поверење."
 
 #: common/git/kigit_failure.cpp:665
 #, c-format
@@ -11365,6 +11459,9 @@ msgid ""
 "trust it, add its folder to git's safe.directory setting and reopen the "
 "project."
 msgstr ""
+"Репозиторијум на путањи „%s” припада другом кориснику, па га Git неће "
+"отворити. Да бисте му доделили поверење, додајте његову фасциклу у Git "
+"подешавање safe.directory и поново отворите пројекат."
 
 #: common/git/kigit_failure.cpp:672
 #, c-format
@@ -11372,6 +11469,9 @@ msgid ""
 "The repository at '%s' belongs to another user, so git will not open it. To "
 "trust it, run the command below and reopen the project."
 msgstr ""
+"Репозиторијум на путањи „%s” припада другом кориснику, па га Git неће "
+"отворити. Да бисте му доделили поверење, покрените наредбу испод и поново "
+"отворите пројекат."
 
 #: common/git/kigit_known_hosts.cpp:464
 #, c-format
@@ -11379,6 +11479,8 @@ msgid ""
 "The key for %s has been revoked. Ask your administrator before connecting "
 "again."
 msgstr ""
+"Кључ за %s је опозван. Обратите се свом администратору пре поновног "
+"повезивања."
 
 #: common/git/kigit_known_hosts.cpp:471
 #, c-format
@@ -11387,6 +11489,9 @@ msgid ""
 "server was replaced or that someone is intercepting the connection. Ask your "
 "administrator before connecting again."
 msgstr ""
+"Кључ за %s се променио од последњег повезивања. То може да значи да је "
+"сервер замењен или да неко пресреће везу. Обратите се свом администратору "
+"пре поновног повезивања."
 
 #: common/git/kigit_known_hosts.cpp:477
 #, c-format
@@ -11394,16 +11499,19 @@ msgid ""
 "%s still could not be verified after its key was saved. Ask your "
 "administrator before connecting again."
 msgstr ""
+"%s и даље не може да се провери након што је његов кључ сачуван. Обратите се "
+"свом администратору пре поновног повезивања."
 
 #: common/git/libgit_backend.cpp:119
 msgid "Set your name and email before committing (gear menu > Set Author...)."
 msgstr ""
+"Подесите своје име и адресу е-поште пре потврђивања измена (мени зупчаника > "
+"Подеси аутора...)."
 
 #: common/git/libgit_backend.cpp:121 common/git/libgit_backend.cpp:689
 #: common/git/libgit_backend.cpp:821
-#, fuzzy
 msgid "Could not record the commit author."
-msgstr "Немогуће пронаћи комит за спајање"
+msgstr "Није могуће забележити аутора потврде измена."
 
 #: common/git/libgit_backend.cpp:129
 #, c-format
@@ -11411,11 +11519,13 @@ msgid ""
 "There is no remote named '%s'. Add it on the Remotes page of the Advanced "
 "Git window."
 msgstr ""
+"Не постоји удаљени репозиторијум под називом „%s”. Додајте га на страници „"
+"Удаљени репозиторијуми” у прозору „Напредни Git”."
 
 #: common/git/libgit_backend.cpp:136
-#, fuzzy, c-format
+#, c-format
 msgid "Could not read the remote '%s'."
-msgstr "Немогуће читање удаљене гране."
+msgstr "Није могуће очитати удаљени репозиторијум „%s”."
 
 #: common/git/libgit_backend.cpp:179
 #, c-format
@@ -11427,10 +11537,12 @@ msgid ""
 "This project has conflicts that are not resolved yet. Finish or abort the "
 "merge with git, then commit here."
 msgstr ""
+"Овај пројекат има конфликте који још нису решени. Завршите или прекините "
+"спајање помоћу Git-а, а затим потврдите измене овде."
 
 #: common/git/libgit_backend.cpp:477
 msgid "bisect"
-msgstr ""
+msgstr "бинарна претрага (bisect)"
 
 #: common/git/libgit_backend.cpp:481
 #, c-format
@@ -11438,94 +11550,109 @@ msgid ""
 "This project is in the middle of a %s. Finish or abort it with git, then "
 "commit here."
 msgstr ""
+"Овај пројекат је усред операције %s. Завршите је или прекините помоћу Git-а, "
+"а затим потврдите измене овде."
 
 #: common/git/libgit_backend.cpp:509
-#, fuzzy
 msgid "Could not read the list of staged files."
-msgstr "Није могуће отворити датотеку библиотеке."
+msgstr "Није могуће очитати списак датотека припремљених за потврду."
 
 #: common/git/libgit_backend.cpp:545
-#, fuzzy
 msgid "Could not stage the selected files."
-msgstr "Није могуће направити слику шеме"
+msgstr "Није могуће припремити изабране датотеке за потврду."
 
 #: common/git/libgit_backend.cpp:561 common/git/libgit_backend.cpp:569
 #: common/git/libgit_backend.cpp:642 common/git/libgit_backend.cpp:648
 #: common/git/libgit_backend.cpp:803
-#, fuzzy
 msgid "Could not prepare the commit."
-msgstr "Немогуће направити комит након спајања: %s"
+msgstr "Није могуће припремити потврду измена."
 
 #: common/git/libgit_backend.cpp:578
 msgid ""
 "The branch moved while this was running, so nothing was committed. Review "
 "the changes and try again."
 msgstr ""
+"Грана се померила док се ово извршавало, па ништа није потврђено. "
+"Прегледајте измене и покушајте поново."
 
 #: common/git/libgit_backend.cpp:587
 msgid ""
 "The staged files changed outside KiCad while this ran. Nothing was "
 "committed. Review the changes and try again."
 msgstr ""
+"Датотеке припремљене за потврду промењене су изван KiCad-а док се ово "
+"извршавало. Ништа није потврђено. Прегледајте измене и покушајте поново."
 
 #: common/git/libgit_backend.cpp:625 common/git/libgit_backend.cpp:634
 #: common/git/libgit_backend.cpp:670 common/git/libgit_backend.cpp:678
 #: common/git/libgit_backend.cpp:765 common/git/libgit_backend.cpp:774
 #: common/git/libgit_backend.cpp:795 common/git/libgit_backend.cpp:2047
-#, fuzzy
 msgid "Could not read the current commit."
-msgstr "Немогуће читање удаљене гране."
+msgstr "Није могуће очитати тренутну потврду измена."
 
 #: common/git/libgit_backend.cpp:719
 msgid ""
 "The commit was created, but the list of staged files was left alone, because "
 "the staged files changed outside KiCad while this ran."
 msgstr ""
+"Потврда измена је направљена, али је списак датотека припремљених за потврду "
+"остављен непромењен, јер су се те датотеке промениле изван KiCad-а док се "
+"ово извршавало."
 
 #: common/git/libgit_backend.cpp:729
 msgid ""
 "The commit was created, but the list of staged files was left alone, because "
 "another program kept changing it."
 msgstr ""
+"Потврда измена је направљена, али је списак датотека припремљених за потврду "
+"остављен непромењен, јер га је други програм стално мењао."
 
 #: common/git/libgit_backend.cpp:736
-#, fuzzy
 msgid ""
 "The commit was created, but the list of staged files could not be updated."
-msgstr "За неке датотеке пројекта није било могуће направити резервну копију."
+msgstr ""
+"Потврда измена је направљена, али списак датотека припремљених за потврду "
+"није могао да се ажурира."
 
 #: common/git/libgit_backend.cpp:757
 msgid "Cannot amend: the branch has no commits yet."
 msgstr "Немогуће допунити: грана не садржи ни један комит."
 
 #: common/git/libgit_backend.cpp:831
-#, fuzzy
 msgid "Could not amend the commit."
-msgstr "Немогуће направити комит након спајања: %s"
+msgstr "Није могуће изменити претходну потврду измена."
 
 #: common/git/libgit_backend.cpp:840
 msgid ""
 "The commit was amended, but the list of staged files was left alone, because "
 "the staged files changed outside KiCad while this ran."
 msgstr ""
+"Потврда измена је допуњена, али је списак датотека припремљених за потврду "
+"остављен непромењен, јер су се те датотеке промениле изван KiCad-а док се "
+"ово извршавало."
 
 #: common/git/libgit_backend.cpp:850
 msgid ""
 "The commit was amended, but the list of staged files was left alone, because "
 "another program kept changing it."
 msgstr ""
+"Потврда измена је допуњена, али је списак датотека припремљених за потврду "
+"остављен непромењен, јер га је други програм стално мењао."
 
 #: common/git/libgit_backend.cpp:857
-#, fuzzy
 msgid ""
 "The commit was amended, but the list of staged files could not be updated."
-msgstr "За неке датотеке пројекта није било могуће направити резервну копију."
+msgstr ""
+"Потврда измена је допуњена, али списак датотека припремљених за потврду није "
+"могао да се ажурира."
 
 #: common/git/libgit_backend.cpp:885
 msgid ""
 "The branch or its last commit changed while the push was waiting. Review the "
 "changes and try again."
 msgstr ""
+"Грана или њена последња потврда измена се променила док је слање чекало. "
+"Прегледајте измене и покушајте поново."
 
 #: common/git/libgit_backend.cpp:974 common/git/libgit_backend.cpp:1662
 #: common/git/libgit_backend.cpp:1919 common/git/libgit_backend.cpp:2256
@@ -11540,11 +11667,13 @@ msgid ""
 "This project is showing an old snapshot rather than a branch, so there is "
 "nothing to push. Go back to a branch first."
 msgstr ""
+"Овај пројекат приказује стари снимак стања уместо гране, па нема шта да се "
+"пошаље. Прво се вратите на грану."
 
 #: common/git/libgit_backend.cpp:1233
-#, fuzzy, c-format
+#, c-format
 msgid "Could not set up version control in %s."
-msgstr "Није могуће записати резултат спајања."
+msgstr "Није могуће подесити контролу верзија у %s."
 
 #: common/git/libgit_backend.cpp:1254
 msgid "No repository available to set up remote"
@@ -11556,14 +11685,14 @@ msgid "No repository available"
 msgstr "Нема доступног репозиторијума"
 
 #: common/git/libgit_backend.cpp:1326
-#, fuzzy, c-format
+#, c-format
 msgid "The branch '%s' no longer exists."
-msgstr "Путања табеле библиотеке '%s' не постоји"
+msgstr "Грана „%s” више не постоји."
 
 #: common/git/libgit_backend.cpp:1331 common/git/libgit_backend.cpp:1355
-#, fuzzy, c-format
+#, c-format
 msgid "Could not open the branch '%s'."
-msgstr "Није могуће отворити/направити путању '%s'."
+msgstr "Није могуће отворити грану „%s”."
 
 #: common/git/libgit_backend.cpp:1343
 #, c-format
@@ -11571,16 +11700,17 @@ msgid ""
 "'%s' is a branch on the remote, so the project cannot be switched to it. "
 "Make a local branch from it instead."
 msgstr ""
+"„%s” је грана на удаљеном репозиторијуму, па пројекат не може да се пребаци "
+"на њу. Уместо тога, направите локалну грану од ње."
 
 #: common/git/libgit_backend.cpp:1394
-#, fuzzy
 msgid "(never committed)"
-msgstr "Потврђени"
+msgstr "(никад није потврђено)"
 
 #: common/git/libgit_backend.cpp:1400
-#, fuzzy, c-format
+#, c-format
 msgid "and %zu more\n"
-msgstr "%s, %s и још %d"
+msgstr "и још %zu\n"
 
 #: common/git/libgit_backend.cpp:1402
 msgid ""
@@ -11588,10 +11718,13 @@ msgid ""
 "included in a stash, so commit or discard those from the Version Control "
 "panel."
 msgstr ""
+"Прво потврдите или привремено одложите своје измене. Датотеке које никада "
+"нису биле потврђене нису укључене у привремено одлагање, па их потврдите или "
+"одбаците на панелу „Контрола верзија”."
 
 #: common/git/libgit_backend.cpp:1405
 msgid "Commit or stash your changes first."
-msgstr ""
+msgstr "Прво потврдите или привремено одложите своје измене."
 
 #: common/git/libgit_backend.cpp:1407
 #, c-format
@@ -11601,11 +11734,15 @@ msgid ""
 "%s\n"
 "%s"
 msgstr ""
+"Пребацивање на грану „%s” би преписало:\n"
+"\n"
+"%s\n"
+"%s"
 
 #: common/git/libgit_backend.cpp:1413 common/git/libgit_backend.cpp:1420
-#, fuzzy, c-format
+#, c-format
 msgid "Could not switch to the branch '%s'."
-msgstr "Немогуће ресетовање на удаљену грану: %s"
+msgstr "Није могуће пребацити се на грану „%s”."
 
 #: common/git/libgit_backend.cpp:1639
 #, c-format
@@ -11614,13 +11751,15 @@ msgid ""
 "\n"
 "Commit or discard them first."
 msgstr ""
+"Преузимање измена би преписало датотеке које никада нису биле потврђене:%s\n"
+"\n"
+"Прво их потврдите или одбаците."
 
 #: common/git/libgit_backend.cpp:1670 common/git/libgit_backend.cpp:1679
 #: common/git/libgit_backend.cpp:1849 common/git/libgit_backend.cpp:1961
 #: common/git/libgit_backend.cpp:1971
-#, fuzzy
 msgid "Could not read the fetched commit."
-msgstr "Немогуће читање удаљене гране."
+msgstr "Није могуће очитати преузету потврду измена."
 
 #: common/git/libgit_backend.cpp:1688 common/git/libgit_backend.cpp:1997
 #: common/git/libgit_backend.cpp:2176
@@ -11628,26 +11767,28 @@ msgid ""
 "Could not read the status of the project files, so getting changes was "
 "stopped. Files that were never committed could have been overwritten."
 msgstr ""
+"Није могуће очитати стање датотека пројекта, па је преузимање измена "
+"заустављено. Датотеке које никада нису биле потврђене могле су бити "
+"преписане."
 
 #: common/git/libgit_backend.cpp:1709
-#, fuzzy, c-format
+#, c-format
 msgid "Could not create the branch '%s'."
-msgstr "Немогуће сачувати фајл %s."
+msgstr "Није могуће направити грану „%s”."
 
 #: common/git/libgit_backend.cpp:1727
-#, fuzzy
 msgid "Could not check out the remote branch, so nothing was changed."
-msgstr "Немогуће ресетовање на удаљену грану: %s"
+msgstr "Није могуће преузети удаљену грану, па ништа није промењено."
 
 #: common/git/libgit_backend.cpp:1728
 msgid ""
 "Could not check out the remote branch, and the project may be partly changed."
 msgstr ""
+"Није могуће преузети удаљену грану, а пројекат је можда делимично промењен."
 
 #: common/git/libgit_backend.cpp:1766
-#, fuzzy
 msgid "Could not read the fetched changes."
-msgstr "Немогуће читање удаљене гране."
+msgstr "Није могуће очитати преузете измене."
 
 #: common/git/libgit_backend.cpp:1824
 msgid ""
@@ -11662,59 +11803,64 @@ msgid ""
 "The changes being fetched keep '%s' in Git LFS, which KiCad cannot read or "
 "write. Use git on the command line for this repository."
 msgstr ""
+"Измене које се преузимају чувају „%s” у систему Git LFS, који KiCad не може "
+"да чита нити да уписује. Користите Git у командној линији за овај "
+"репозиторијум."
 
 #: common/git/libgit_backend.cpp:1860
-#, fuzzy
 msgid "Could not compare the fetched changes with this branch."
-msgstr "Немогуће читање удаљене гране."
+msgstr "Није могуће упоредити преузете измене са овом граном."
 
 #: common/git/libgit_backend.cpp:1889
-#, fuzzy
 msgid "Could not read the repository settings."
-msgstr "Немогуће добавити главу репозиторијума."
+msgstr "Није могуће очитати подешавања репозиторијума."
 
 #: common/git/libgit_backend.cpp:1950
-#, fuzzy, c-format
+#, c-format
 msgid "Could not find the remote branch '%s'."
-msgstr "Немогуће читање удаљене гране."
+msgstr "Није могуће пронаћи удаљену грану „%s”."
 
 #: common/git/libgit_backend.cpp:1951
-#, fuzzy, c-format
+#, c-format
 msgid "Could not read the remote branch '%s'."
-msgstr "Немогуће читање удаљене гране."
+msgstr "Није могуће прочитати удаљену грану „%s”."
 
 #: common/git/libgit_backend.cpp:1982
-#, fuzzy
 msgid ""
 "Could not read the status of the project files, so getting changes was "
 "stopped."
-msgstr "Немогуће направити комит након спајања: %s"
+msgstr ""
+"Није могуће проверити статус пројектних датотека, због чега је преузимање "
+"измена прекинуто."
 
 #: common/git/libgit_backend.cpp:1988
 msgid ""
 "There are changes that are not committed yet, and getting changes would run "
 "over them. Commit them first."
 msgstr ""
+"Имате непотврђене измене које би биле прегажене преузимањем нових измена. "
+"Прво их потврдите."
 
 #: common/git/libgit_backend.cpp:2061
-#, fuzzy
 msgid "Could not update the project files, so nothing was changed."
-msgstr "За неке датотеке пројекта није било могуће направити резервну копију."
+msgstr "Ажурирање пројектних датотека није успело, тако да ништа није измењено."
 
 #: common/git/libgit_backend.cpp:2062
 msgid "Could not update the project files, and they may be partly changed."
 msgstr ""
+"Ажурирање пројектних датотека није успело и оне су можда делимично измењене."
 
 #: common/git/libgit_backend.cpp:2077
-#, fuzzy
 msgid "Could not move the branch, so nothing was changed."
-msgstr "Избриши"
+msgstr "Померање гране није успело, тако да ништа није измењено."
 
 #: common/git/libgit_backend.cpp:2078
 msgid ""
 "Could not move the branch, and the project files may be left at the incoming "
 "version while the branch is not."
 msgstr ""
+"Померање гране није успело, па су пројектне датотеке можда остале на "
+"преузетој верзији док сама грана није ажурирана."
 
 #: common/git/libgit_backend.cpp:2140
 msgid ""
@@ -11725,9 +11871,8 @@ msgstr ""
 "стеширајте их прије новог повлачења."
 
 #: common/git/libgit_backend.cpp:2193
-#, fuzzy
 msgid "Could not merge the fetched changes."
-msgstr "Немогуће читање удаљене гране."
+msgstr "Спајање преузетих измена није успело."
 
 #: common/git/libgit_backend.cpp:2201
 msgid "Could not read repository index after merge."
@@ -11749,14 +11894,12 @@ msgid "Merge remote-tracking branch into %s"
 msgstr "Споји удаљену-праћену грану у %s"
 
 #: common/git/libgit_backend.cpp:2293
-#, fuzzy
 msgid "Could not create the merge commit."
-msgstr "Немогуће направити комит након спајања: %s"
+msgstr "Није могуће направити потврду измена након спајања."
 
 #: common/git/libgit_backend.cpp:2321
-#, fuzzy
 msgid "Could not start the rebase."
-msgstr "Немогуће учитати датотеку "
+msgstr "Није могуће покренути операцију rebase."
 
 #: common/git/libgit_backend.cpp:2345
 msgid ""
