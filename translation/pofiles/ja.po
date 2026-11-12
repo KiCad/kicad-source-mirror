@@ -18,7 +18,7 @@ msgstr ""
 "Project-Id-Version: kicad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-11-11 11:51+0000\n"
+"PO-Revision-Date: 2026-11-12 23:51+0000\n"
 "Last-Translator: 2tama3 <2tama3@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/kicad/master-"
 "source/ja/>\n"
@@ -27,7 +27,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.11.2.dev0\n"
+"X-Generator: Weblate 2026.12.dev0\n"
 "X-Poedit-KeywordsList: _;_HKI\n"
 "X-Poedit-Basepath: Source/kicad-master\n"
 "X-Poedit-SourceCharset: UTF-8\n"
@@ -9226,10 +9226,10 @@ msgid "Keep (default)"
 msgstr "保持(デフォルト)"
 
 #: common/diff_merge/auto_resolution.cpp:268
-#, fuzzy, c-format
+#, c-format
 msgid "%zu property edit in this resolution.\n"
 msgid_plural "%zu property edits in this resolution.\n"
-msgstr[0] "%zu 個がプロパティによる解決。\n"
+msgstr[0] "%zu 個がプロパティ編集による解決。\n"
 
 #: common/diff_merge/diff_job_output.cpp:88
 msgid "Failed to render diff image\n"
@@ -18881,7 +18881,6 @@ msgid "Show name"
 msgstr "名前を表示"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:544
-#, fuzzy
 msgid "Inherit"
 msgstr "継承"
 
@@ -24575,11 +24574,13 @@ msgid "Table (nested library table)"
 msgstr "テーブル(入れ子になったライブラリ テーブル)"
 
 #: eeschema/dialogs/panel_sym_lib_table.cpp:708
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "An item nicknamed '%s' already exists; the new library was added with a "
 "blank nickname."
-msgstr "ニックネーム '%s' のライブラリはすでに存在します。"
+msgstr ""
+"ニックネーム '%s' はすでに存在します。新しいライブラリは空のニックネームで追"
+"加しました。"
 
 #: eeschema/dialogs/panel_sym_lib_table.cpp:753
 #: pcbnew/dialogs/panel_fp_lib_table.cpp:804
