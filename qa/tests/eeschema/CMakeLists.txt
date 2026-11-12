@@ -63,6 +63,7 @@ set( QA_EESCHEMA_SRCS
     sch_io/pads/test_pads_sch_import.cpp
     sch_io/geda/test_geda_sch_import.cpp
     sch_io/cadstar/test_issue14447_arc_connection.cpp
+    sch_io/cadstar/test_issue26025_pin_renumber.cpp
     sch_io/cadstar/test_issue26030_net_label_split.cpp
     sch_io/cadstar/test_issue26031_wire_over_pin.cpp
 
