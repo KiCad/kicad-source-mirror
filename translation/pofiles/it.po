@@ -119,7 +119,7 @@ msgstr ""
 "Project-Id-Version: KiCad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-11-11 11:51+0000\n"
+"PO-Revision-Date: 2026-11-12 23:51+0000\n"
 "Last-Translator: Marco Ciampa <ciampix@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Italian <https://hosted.weblate.org/projects/kicad/master-"
 "source/it/>\n"
@@ -128,7 +128,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.11.2.dev0\n"
+"X-Generator: Weblate 2026.12.dev0\n"
 "X-Poedit-Basepath: /home/marco/git/github/kicad/kicad-source-mirror\n"
 "X-Poedit-KeywordsList: _;_HKI\n"
 "X-Poedit-SearchPath-0: kicad\n"
@@ -18670,10 +18670,10 @@ msgid "Stop"
 msgstr ""
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:1363
-#, fuzzy, c-format
+#, c-format
 msgid "Connected; %zu table or view found."
 msgid_plural "Connected; %zu tables and views found."
-msgstr[0] "Connesso; trovate %zu tabelle e viste."
+msgstr[0] "Connesso; trovata %zu tabella o vista."
 msgstr[1] "Connesso; trovate %zu tabelle e viste."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2088
@@ -18703,18 +18703,18 @@ msgid "field '%s'"
 msgstr "campo '%s'"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2152
-#, fuzzy, c-format
+#, c-format
 msgid "%zu row"
 msgid_plural "%zu rows"
-msgstr[0] "%zu righe"
+msgstr[0] "%zu riga"
 msgstr[1] "%zu righe"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2154
-#, fuzzy, c-format
+#, c-format
 msgid "first %zu row"
 msgid_plural "first %zu rows"
-msgstr[0] "%zu righe"
-msgstr[1] "%zu righe"
+msgstr[0] "prima %zu riga"
+msgstr[1] "prime %zu righe"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2156
 #, c-format
@@ -18779,10 +18779,10 @@ msgid "Key column '%s' is not in table '%s'."
 msgstr "La colonna chiave '%s' non è presente nella tabella '%s'."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2488
-#, fuzzy, c-format
+#, c-format
 msgid "%zu symbol."
 msgid_plural "%zu symbols."
-msgstr[0] "%zu simboli."
+msgstr[0] "%zu simbolo."
 msgstr[1] "%zu simboli."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2490
@@ -18811,18 +18811,16 @@ msgid "Data Source"
 msgstr "Sorgente dati"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:92
-#, fuzzy
 msgid "Database type:"
-msgstr "Specifiche"
+msgstr "Tipo database:"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:99
 msgid "The kind of database this library reads. Every kind is read only."
 msgstr ""
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:103
-#, fuzzy
 msgid "Database file:"
-msgstr "Rebase fallito: %s"
+msgstr "File database:"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:111
 msgid ""
@@ -18836,9 +18834,8 @@ msgid "Browse"
 msgstr "Esplora"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:128
-#, fuzzy
 msgid "The database password. It is saved in plain text in the library file."
-msgstr "Salva password nel file della libreria"
+msgstr "La password del database. Viene salvata in chiaro nel file di libreria."
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:135
 msgid "ODBC data source name (DSN)"
@@ -21867,7 +21864,6 @@ msgid "Join values"
 msgstr "Valori giunzione"
 
 #: eeschema/dialogs/dialog_resolve_field_case_conflicts.cpp:227
-#, fuzzy
 msgid "Resolve Duplicate Field Names"
 msgstr "Risolvi nomi campo duplicati"
 
@@ -25181,45 +25177,40 @@ msgstr ""
 
 #: eeschema/downgrade/sch_downgrade.cpp:2126
 #: pcbnew/downgrade/board_downgrade.cpp:2795
-#, fuzzy
 msgid "Rounded rectangles"
-msgstr "Rettangolo stondato"
+msgstr "Rettangoli stondati"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2130
 msgid "Rounded rectangles are omitted instead of approximated."
 msgstr ""
 
 #: eeschema/downgrade/sch_downgrade.cpp:2131
-#, fuzzy
 msgid "Local power symbols"
-msgstr "Simbolo di potenza locale"
+msgstr "Simboli di potenza locali"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2132
 msgid "The target would treat it as global power and merge nets across sheets."
 msgstr ""
 
 #: eeschema/downgrade/sch_downgrade.cpp:2134
-#, fuzzy
 msgid "Rule area flags"
-msgstr "Aree regole"
+msgstr "Flag di aree regole"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2135
 msgid "DNP and exclusion flags on rule areas are removed."
 msgstr ""
 
 #: eeschema/downgrade/sch_downgrade.cpp:2137
-#, fuzzy
 msgid "Escaped stacked pin numbers"
-msgstr "Numero pin vuoto."
+msgstr "Numeri pin sovrapposti con escape"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2138
 msgid "The target misreads the escaping and would rename the pins."
 msgstr ""
 
 #: eeschema/downgrade/sch_downgrade.cpp:2140
-#, fuzzy
 msgid "Stacked pin numbers"
-msgstr "Mostra numeri pin"
+msgstr "Numeri pin sovrapposti"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2141
 msgid ""
@@ -25229,21 +25220,18 @@ msgstr ""
 
 #: eeschema/downgrade/sch_downgrade.cpp:2143
 #: pcbnew/downgrade/board_downgrade.cpp:2667
-#, fuzzy
 msgid "Rotated reference images"
-msgstr "Immagine di riferimento"
+msgstr "Immagini di riferimento ruotate"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2144
 #: pcbnew/downgrade/board_downgrade.cpp:2668
-#, fuzzy
 msgid "The target cannot store an image rotation."
-msgstr "Il gruppo selezionato non contiene impronte da posizionare."
+msgstr "La destinazione non può memorizzare una rotazione dell'immagine."
 
 #: eeschema/downgrade/sch_downgrade.cpp:2146
 #: pcbnew/downgrade/board_downgrade.cpp:2670
-#, fuzzy
 msgid "Reference image opacity"
-msgstr "Immagine di riferimento"
+msgstr "Opacità immagine di riferimento"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2147
 #: pcbnew/downgrade/board_downgrade.cpp:2671
@@ -25263,9 +25251,8 @@ msgid ""
 msgstr ""
 
 #: eeschema/downgrade/sch_downgrade.cpp:2232
-#, fuzzy
 msgid "Multiple top-level sheets"
-msgstr "Elimina foglio in cima"
+msgstr "Più fogli di primo livello"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2233
 msgid "The target can only open a single root sheet."
@@ -25288,13 +25275,13 @@ msgid ""
 msgstr ""
 
 #: eeschema/downgrade/sch_downgrade.cpp:2579
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "Alternate symbol '%s' cannot be resolved and validated against the base "
 "symbol."
 msgstr ""
-"I simboli derivati devono essere salvati nella stessa libreria del simbolo "
-"genitore."
+"Il simbolo alternativo '%s' non può essere risolto né convalidato rispetto "
+"al simbolo di base."
 
 #: eeschema/downgrade/sch_downgrade.cpp:2595
 #, c-format
@@ -25515,23 +25502,22 @@ msgstr "File schema salvato correttamente utilizzando il formato più recente\n"
 #: eeschema/eeschema_jobs_handler.cpp:1603
 #: kicad/cli/command_project_downgrade.cpp:115
 #: pcbnew/pcbnew_jobs_handler.cpp:3422
-#, fuzzy, c-format
+#, c-format
 msgid "Unknown target version '%s'. Valid targets: %s\n"
-msgstr "Parametro \"%s\" sconosciuto in \"%s\""
+msgstr "Versione obiettivo sconosciuta '%s. Obiettivi validi: '%s'\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:1611 pcbnew/pcbnew_jobs_handler.cpp:3430
-#, fuzzy, c-format
+#, c-format
 msgid "The library folder '%s' does not exist.\n"
-msgstr "Il percorso della tabella della libreria '%s' non esiste"
+msgstr "La cartella libreria '%s' non esiste.\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:1629
 msgid "An output folder is required. Use --output."
 msgstr ""
 
 #: eeschema/eeschema_jobs_handler.cpp:1665
-#, fuzzy
 msgid "Could not create the schematic output folder.\n"
-msgstr "Impossibile creare l'immagine schema"
+msgstr "Impossibile creare la cartella di uscita dello schema.\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:1696
 #, c-format
@@ -25539,14 +25525,13 @@ msgid "Cannot export: symbol library '%s' uses a feature %s cannot open.\n"
 msgstr ""
 
 #: eeschema/eeschema_jobs_handler.cpp:1710
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "Error downgrading symbol libraries.\n"
 "%s"
 msgstr ""
-"Errore nel caricamento della libreria di simboli %s.\n"
-"\n"
-"%s\n"
+"Errore nello scaricamento librerie di simboli.\n"
+"%s"
 
 #: eeschema/eeschema_jobs_handler.cpp:1723 pcbnew/pcbnew_jobs_handler.cpp:3632
 msgid "Variants do not apply to a library downgrade.\n"
@@ -25565,55 +25550,53 @@ msgid "Export would lose data. Re-run with --force to export anyway.\n"
 msgstr ""
 
 #: eeschema/eeschema_jobs_handler.cpp:1787
-#, fuzzy
 msgid "Could not establish a project for the schematic\n"
-msgstr "Impossibile impostare un progetto per l'importazione\n"
+msgstr "Non è stato possibile creare un progetto per lo schema\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:1816
-#, fuzzy, c-format
+#, c-format
 msgid "Cannot export: top-level schematic '%s' is missing.\n"
-msgstr "Impossibile creare l'immagine schema"
+msgstr "Impossibile esportare: lo schema principale '%s' manca.\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:1872
 #: eeschema/eeschema_jobs_handler.cpp:1908
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "Cannot export: the schematic did not load completely.\n"
 "%s"
-msgstr "Impossibile creare l'immagine schema"
+msgstr ""
+"Impossibile esportare: schema non caricato completamente.\n"
+"%s"
 
 #: eeschema/eeschema_jobs_handler.cpp:1931
-#, fuzzy, c-format
+#, c-format
 msgid "Error loading schematic: %s\n"
-msgstr "Errore caricando lo schema: %s"
+msgstr "Errore caricando dello schema: %s\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:1962 pcbnew/pcbnew_jobs_handler.cpp:3437
 msgid "The target supports variants, so there is nothing to flatten.\n"
 msgstr ""
 
 #: eeschema/eeschema_jobs_handler.cpp:1969
-#, fuzzy, c-format
+#, c-format
 msgid "The schematic has no variant named '%s'.\n"
-msgstr "Schema elettrico per questa scheda non trovato."
+msgstr "Lo schema non ha variante di nome '%s'.\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:1979
-#, fuzzy, c-format
+#, c-format
 msgid "Cannot export selected variant '%s': %s"
-msgstr "Impossibile analizzare la riga JSON %d in '%s': %s"
+msgstr "Impossibile esportare la variante selezionata '%s': %s"
 
 #: eeschema/eeschema_jobs_handler.cpp:1993
-#, fuzzy
 msgid "Schematic variants"
-msgstr "Varianti schema:"
+msgstr "Varianti schema"
 
 #: eeschema/eeschema_jobs_handler.cpp:1993
-#, fuzzy
 msgid "The variant registry is removed."
-msgstr "Seleziona nome variante da rimuovere:"
+msgstr "Registro varianti rimosso."
 
 #: eeschema/eeschema_jobs_handler.cpp:2008
 #: pcbnew/downgrade/board_downgrade.cpp:2673
-#, fuzzy
 msgid "Net chains"
 msgstr "Catene di net"
 
@@ -25633,14 +25616,12 @@ msgid "Cannot export: sheet '%s' lies outside the project folder.\n"
 msgstr ""
 
 #: eeschema/eeschema_jobs_handler.cpp:2079
-#, fuzzy
 msgid "The library output path is not accessible.\n"
-msgstr "La libreria di simboli non esiste o non è accessibile\n"
+msgstr "Il percorso di uscita della libreria non è accessibile.\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:2090
-#, fuzzy
 msgid "The schematic output path is not accessible.\n"
-msgstr "Il file schema non esiste o non è accessibile\n"
+msgstr "Il percorso d'uscita dello schema non è accessibile.\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:2107
 msgid ""
@@ -25649,14 +25630,13 @@ msgid ""
 msgstr ""
 
 #: eeschema/eeschema_jobs_handler.cpp:2180
-#, fuzzy, c-format
+#, c-format
 msgid "Could not create the output folder '%s'.\n"
-msgstr "Impossibile creare la DIBA d'uscita '%s'."
+msgstr "Impossibile creare la cartella d'uscita '%s'.\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:2194
-#, fuzzy
 msgid "Could not stage the schematic export."
-msgstr "Impossibile creare l'immagine schema"
+msgstr "Impossibile preparare l'esportazione dello schema."
 
 #: eeschema/eeschema_jobs_handler.cpp:2211 pcbnew/pcbnew_jobs_handler.cpp:3582
 #, c-format
@@ -25666,9 +25646,9 @@ msgid ""
 msgstr ""
 
 #: eeschema/eeschema_jobs_handler.cpp:2218
-#, fuzzy, c-format
+#, c-format
 msgid "Cannot export: could not verify '%s'.\n"
-msgstr "Impossibile creare la cartella '%s'."
+msgstr "Impossibile esportare: impossibile verificare '%s'.\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:2237
 #: eeschema/eeschema_jobs_handler.cpp:2245
