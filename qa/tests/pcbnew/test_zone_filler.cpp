@@ -4808,3 +4808,25 @@ BOOST_FIXTURE_TEST_CASE( StackedPadsKeepOwnClearance, ZONE_FILL_TEST_FIXTURE )
 
     BOOST_CHECK_GT( checked, 0 );
 }
+
+
+// https://gitlab.com/kicad/code/kicad/-/issues/26055
+BOOST_FIXTURE_TEST_CASE( RegressionDuplicateUuidZonesFill, ZONE_FILL_TEST_FIXTURE )
+{
+    KI_TEST::LoadBoard( m_settingsManager, "issue26055/issue26055", m_board );
+
+    BOOST_REQUIRE_EQUAL( m_board->Zones().size(), 2 );
+
+    ZONE* a = m_board->Zones()[0];
+    ZONE* b = m_board->Zones()[1];
+
+    BOOST_REQUIRE( a->m_Uuid == b->m_Uuid );
+
+    // Mutual non-priority makes the fill scheduler wait on a dependency cycle forever
+    BOOST_REQUIRE( a->HigherPriority( b ) != b->HigherPriority( a ) );
+
+    KI_TEST::FillZones( m_board.get() );
+
+    for( ZONE* zone : m_board->Zones() )
+        BOOST_CHECK( zone->GetFilledPolysList( F_Cu )->OutlineCount() > 0 );
+}

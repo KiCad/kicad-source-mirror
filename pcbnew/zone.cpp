@@ -552,7 +552,11 @@ bool ZONE::HigherPriority( const ZONE* aOther ) const
     if( m_priority != aOther->m_priority )
         return m_priority > aOther->m_priority;
 
-    return m_Uuid > aOther->m_Uuid;
+    if( m_Uuid != aOther->m_Uuid )
+        return m_Uuid > aOther->m_Uuid;
+
+    // Duplicate UUIDs must still order strictly or the fill dependency graph gets a cycle and never completes
+    return GetNetCode() > aOther->GetNetCode();
 }
 
 
