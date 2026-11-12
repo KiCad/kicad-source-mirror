@@ -29,7 +29,7 @@ msgstr ""
 "Project-Id-Version: kicad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-11-11 11:51+0000\n"
+"PO-Revision-Date: 2026-11-12 23:51+0000\n"
 "Last-Translator: Tomas0015 <tomas0015@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Czech <https://hosted.weblate.org/projects/kicad/master-"
 "source/cs/>\n"
@@ -38,7 +38,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=((n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2);\n"
-"X-Generator: Weblate 2026.11.2.dev0\n"
+"X-Generator: Weblate 2026.12.dev0\n"
 "X-Poedit-SourceCharset: UTF-8\n"
 "X-Poedit-Basepath: .\n"
 
@@ -2028,17 +2028,17 @@ msgid "Error allocating parameters: %s"
 msgstr "Chyba při načítání pouzdra: %s"
 
 #: common/bitmap_tracing.cpp:200
-#, fuzzy, c-format
+#, c-format
 msgid "Error tracing bitmap: %s"
-msgstr "Chyba při čtení obrázku %s."
+msgstr "Chyba při vektorizaci obrázku: %s"
 
 #: common/bitmap_tracing.cpp:281
-#, fuzzy, c-format
+#, c-format
 msgid "%d region of the image could not be traced."
 msgid_plural "%d regions of the image could not be traced."
-msgstr[0] "Některé polygony nebylo možné odečíst."
-msgstr[1] "Některé polygony nebylo možné odečíst."
-msgstr[2] "Některé polygony nebylo možné odečíst."
+msgstr[0] "%d oblast obrázku nebylo možné vektorizovat."
+msgstr[1] "%d oblasti obrázku nebylo možné vektorizovat."
+msgstr[2] "%d oblastí obrázku nebylo možné vektorizovat."
 
 #: common/column_formatter.cpp:27
 msgid "True"
@@ -2214,48 +2214,47 @@ msgid ""
 msgstr ""
 
 #: common/database/ace_backend.cpp:1677 common/database/sqlite_backend.cpp:991
-#, fuzzy, c-format
+#, c-format
 msgid "database file %s was not found"
-msgstr "Soubor '%s' nenalezen.\n"
+msgstr "soubor databáze %s nebyl nalezen"
 
 #: common/database/ace_backend.cpp:1681
 #, c-format
 msgid "database file %s is locked by another user"
-msgstr ""
+msgstr "soubor databáze %s je uzamčen jiným uživatelem"
 
 #: common/database/ace_backend.cpp:1685
 #, c-format
 msgid "the password for database file %s is missing or wrong"
-msgstr ""
+msgstr "heslo k souboru databáze %s chybí nebo je chybné"
 
 #: common/database/ace_backend.cpp:1689
-#, fuzzy, c-format
+#, c-format
 msgid "database file %s could not be reached"
-msgstr "Soubor '%s' nelze vytvořit."
+msgstr "soubor databáze %s není dosažitelný"
 
 #: common/database/ace_backend.cpp:1692
-#, fuzzy, c-format
+#, c-format
 msgid "database file %s could not be read"
-msgstr "Soubor '%s' nelze vytvořit."
+msgstr "soubor databáze %s nelze přečíst"
 
 #: common/database/ace_backend.cpp:1720 common/database/sqlite_backend.cpp:1062
-#, fuzzy
 msgid "not connected to a database"
-msgstr "Bez připojení k databázi"
+msgstr "databáze nepřipojena"
 
 #: common/database/ace_backend.cpp:1829 common/database/sqlite_backend.cpp:1096
 msgid "no database file is set"
-msgstr ""
+msgstr "soubor databáze není nastaven"
 
 #: common/database/ace_backend.cpp:2084
 #, c-format
 msgid "the read of table %s was stopped"
-msgstr ""
+msgstr "čtení tabulky %s bylo přerušeno"
 
 #: common/database/ace_backend.cpp:2265
 #, c-format
 msgid "table %s in database file %s is being modified by another user"
-msgstr ""
+msgstr "tabulka %s v souboru databáze %s je upravována jiným uživatelem"
 
 #: common/database/database_backend.cpp:59
 #, fuzzy, c-format
@@ -2294,7 +2293,7 @@ msgstr ""
 #: common/database/sqlite_backend.cpp:994
 #, c-format
 msgid "database file %s is locked by another program (%s)"
-msgstr ""
+msgstr "soubor databáze %s je uzamčen jiným programem (%s)"
 
 #: common/database/sqlite_backend.cpp:998
 #, c-format
@@ -2302,16 +2301,18 @@ msgid ""
 "database file %s uses write-ahead logging on a network drive, which SQLite "
 "cannot read safely; set journal_mode=DELETE on the database"
 msgstr ""
+"soubor databáze %s používá write-ahead logging na síťovém disku, který "
+"nemůže SQLite bezpečně číst; nastavte v databázi journal_mode=DELETE"
 
 #: common/database/sqlite_backend.cpp:1003
-#, fuzzy, c-format
+#, c-format
 msgid "database file %s could not be reached (%s)"
-msgstr "Soubor '%s' nelze vytvořit."
+msgstr "soubor databáze %s není dosažitelný (%s)"
 
 #: common/database/sqlite_backend.cpp:1007
-#, fuzzy, c-format
+#, c-format
 msgid "database file %s could not be read (%s)"
-msgstr "Soubor '%s' nelze vytvořit."
+msgstr "soubor databáze %s nelze přečíst (%s)"
 
 #: common/design_block_io.cpp:64
 #: resources/linux/launchers/org.kicad.kicad.desktop.in:11
@@ -18429,7 +18430,7 @@ msgstr "Soubor schématu '%s' nenalezen."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:194
 msgid "The database file is locked by another program."
-msgstr ""
+msgstr "Soubor databáze je uzamčen jiným programem."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:196
 #, fuzzy
@@ -33052,8 +33053,8 @@ msgid ""
 "Info: <b>Hidden power pin %s</b> %s at location <b>(%s, %s)</b> in unit %c "
 "of %s body style."
 msgstr ""
-"Info: <b>Skrytý napájecí vývod %s</b> %s na pozici <b>(%s, %s)</b>v jednotce "
-"%c stylu těla %s."
+"Info: <b>Skrytý napájecí vývod %s</b> %s na pozici <b>(%s, %s)</b> v "
+"jednotce %c stylu těla %s."
 
 #: eeschema/symbol_checker.cpp:335
 #, c-format
@@ -33111,11 +33112,13 @@ msgid "<b>Graphic rectangle has size 0</b> at location <b>(%s, %s)</b>."
 msgstr "<b>Grafický obdélník má velikost 0</b> na pozici <b>(%s, %s)</b>."
 
 #: eeschema/symbol_checker.cpp:474
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "<b>Graphic ellipse has null or negative radii</b> at location <b>(%s, %s)</"
 "b>."
-msgstr "<b>Grafický obdélník má velikost 0</b> na pozici <b>(%s, %s)</b>."
+msgstr ""
+"<b>Grafická elipsa má nulové nebo záporné poloměry</b> na pozici <b>(%s, %s)"
+"</b>."
 
 #: eeschema/symbol_checker.cpp:485
 #, fuzzy, c-format
