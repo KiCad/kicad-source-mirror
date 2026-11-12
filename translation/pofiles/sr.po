@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: KiCad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:00-0700\n"
-"PO-Revision-Date: 2026-11-06 08:51+0000\n"
+"PO-Revision-Date: 2026-11-13 04:51+0000\n"
 "Last-Translator: Damjan <damjan_prerad@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Serbian <https://hosted.weblate.org/projects/kicad/v10/sr/>\n"
 "Language: sr\n"
@@ -19,7 +19,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
-"X-Generator: Weblate 2026.11.2.dev0\n"
+"X-Generator: Weblate 2026.12.dev0\n"
 "X-Poedit-Bookmarks: -1,-1,5234,-1,-1,-1,-1,-1,-1,-1\n"
 
 #: 3d-viewer/3d_cache/3d_plugin_manager.cpp:58
@@ -4713,9 +4713,8 @@ msgstr " (%s)|%s"
 #: common/dialogs/panel_design_block_lib_table.cpp:257
 #: eeschema/dialogs/panel_sym_lib_table.cpp:203
 #: pcbnew/dialogs/panel_fp_lib_table.cpp:193
-#, fuzzy
 msgid "Unable to load library table."
-msgstr "Није могуће учитати табелу библиотека."
+msgstr "Није могуће учитати табелу библиотеке."
 
 #: common/dialogs/panel_design_block_lib_table.cpp:404
 #: eeschema/dialogs/panel_sym_lib_table.cpp:362
@@ -7143,9 +7142,8 @@ msgid "Unrecognized"
 msgstr "Непрепознато"
 
 #: common/eda_shape.cpp:1268
-#, fuzzy
 msgid "Connected Lines"
-msgstr "Повезане ставке:"
+msgstr "Повезане линије"
 
 #: common/eda_shape.cpp:1276
 msgid "Curve"
@@ -7316,9 +7314,8 @@ msgid "Line Color"
 msgstr "Боја линије"
 
 #: common/eda_shape.cpp:3014
-#, fuzzy
 msgid "Arc angle must not be zero."
-msgstr "%s мора бити најмање %s."
+msgstr "Угао лука не сме бити нула."
 
 #: common/eda_shape.cpp:3049
 #: eeschema/dialogs/dialog_sheet_properties_base.cpp:217
@@ -28356,7 +28353,7 @@ msgstr "Симболи"
 #: eeschema/tools/sch_inspection_tool.cpp:352
 #: pcbnew/tools/board_inspection_tool.cpp:1975
 msgid "Summary"
-msgstr ""
+msgstr "Сажетак"
 
 #: eeschema/tools/sch_inspection_tool.cpp:354
 #, fuzzy
@@ -33001,7 +32998,7 @@ msgstr ""
 
 #: kicad/pcm/dialogs/panel_packages_view.cpp:276
 msgid "Author"
-msgstr ""
+msgstr "Аутор"
 
 #: kicad/pcm/dialogs/panel_packages_view.cpp:279
 msgid "Maintainer"
@@ -33457,9 +33454,8 @@ msgid "Delete the files and their contents"
 msgstr "Избриши"
 
 #: kicad/project_tree_pane.cpp:1024
-#, fuzzy
 msgid "Move to Trash"
-msgstr "Сачувај као слику"
+msgstr "Премести у смеће"
 
 #: kicad/project_tree_pane.cpp:1036
 msgid "Add Project to Version Control..."
@@ -33489,9 +33485,8 @@ msgid "Commit changes to the local repository"
 msgstr ""
 
 #: kicad/project_tree_pane.cpp:1048
-#, fuzzy
 msgid "Amend Last Commit..."
-msgstr "Последњи комит"
+msgstr "Измени последњу потврђену измену..."
 
 #: kicad/project_tree_pane.cpp:1049
 msgid "Rewrite the most recent commit on the current branch"
@@ -33642,9 +33637,8 @@ msgid "Failed to configure remote."
 msgstr "Грешка у креирању датотеке '%s'."
 
 #: kicad/project_tree_pane.cpp:2104
-#, fuzzy
 msgid "Already up to date."
-msgstr "Помјери и стави"
+msgstr "Већ је ажурирано."
 
 #: kicad/project_tree_pane.cpp:2105
 #, fuzzy, c-format
@@ -33727,9 +33721,8 @@ msgid "Failed to pull project"
 msgstr "Попуњавање зона"
 
 #: kicad/project_tree_pane.cpp:2201
-#, fuzzy
 msgid "Pushed to remote."
-msgstr "Немогуће потражити удаљени репозиторијум"
+msgstr "Постављено на удаљени репозиторијум."
 
 #: kicad/project_tree_pane.cpp:2202
 #, fuzzy, c-format
@@ -33756,9 +33749,8 @@ msgid "&Force Push"
 msgstr ""
 
 #: kicad/project_tree_pane.cpp:2232
-#, fuzzy
 msgid "Push failed."
-msgstr "Job фајлови"
+msgstr "Слање није успело."
 
 #: kicad/project_tree_pane.cpp:2233
 #, fuzzy
@@ -33779,9 +33771,8 @@ msgid ""
 msgstr ""
 
 #: kicad/project_tree_pane.cpp:2637 kicad/project_tree_pane.cpp:2923
-#, fuzzy
 msgid "Unsaved Changes"
-msgstr "Врати све промјене"
+msgstr "Несачуване измене"
 
 #: kicad/project_tree_pane.cpp:2640
 #, fuzzy
@@ -33790,12 +33781,12 @@ msgstr "Сачувај копију као..."
 
 #: kicad/project_tree_pane.cpp:2640
 msgid "Commit &Anyway"
-msgstr ""
+msgstr "&Изврши у сваком случају"
 
 #: kicad/project_tree_pane.cpp:2657 kicad/project_tree_pane.cpp:2943
-#, fuzzy, c-format
+#, c-format
 msgid "Could not save %s."
-msgstr "Немогуће учитати датотеку:  %s"
+msgstr "Није било могуће сачувати %s."
 
 #: kicad/project_tree_pane.cpp:2774
 msgid "Discarding commit due to empty commit message."
@@ -37829,7 +37820,7 @@ msgstr ""
 
 #: pcbnew/board_statistics_report.cpp:539
 msgid "Date"
-msgstr ""
+msgstr "Датум"
 
 #: pcbnew/board_statistics_report.cpp:541
 #, fuzzy
@@ -38822,9 +38813,8 @@ msgid "Discard changes to custom rules?"
 msgstr "Сакривен текст"
 
 #: pcbnew/dialogs/dialog_board_setup.cpp:303
-#, fuzzy
 msgid "Discard Changes"
-msgstr "О&дбаци промене"
+msgstr "Одбаци промене"
 
 #: pcbnew/dialogs/dialog_board_setup.cpp:443
 #, c-format
@@ -45926,40 +45916,37 @@ msgid "Magnetic graphics"
 msgstr "Текст и графика"
 
 #: pcbnew/dialogs/panel_edit_options_base.cpp:336
-#, fuzzy
 msgid "Snap to pads:"
-msgstr "Прикажи"
+msgstr "Привлачење за падове:"
 
 #: pcbnew/dialogs/panel_edit_options_base.cpp:338
 #: pcbnew/dialogs/panel_edit_options_base.cpp:346
 msgid "Capture cursor when the mouse enters a pad area"
-msgstr ""
+msgstr "Привуци курсор када миш уђе у област пада"
 
 #: pcbnew/dialogs/panel_edit_options_base.cpp:342
 #: pcbnew/dialogs/panel_edit_options_base.cpp:356
-#, fuzzy
 msgid "When routing tracks"
-msgstr "Промјена облика курсора"
+msgstr "Приликом рутирања водова"
 
 #: pcbnew/dialogs/panel_edit_options_base.cpp:350
-#, fuzzy
 msgid "Snap to tracks and vias:"
-msgstr "Креирање зона"
+msgstr "Привлачење за водове и вије:"
 
 #: pcbnew/dialogs/panel_edit_options_base.cpp:352
 #: pcbnew/dialogs/panel_edit_options_base.cpp:360
 msgid "Capture cursor when the mouse approaches a track"
-msgstr ""
+msgstr "Привлачи курсор када се миш приближи воду"
 
 #: pcbnew/dialogs/panel_edit_options_base.cpp:364
-#, fuzzy
 msgid "Snap to graphics:"
-msgstr "Прикажи"
+msgstr "Привлачење за графичке елементе:"
 
 #: pcbnew/dialogs/panel_edit_options_base.cpp:366
 #: pcbnew/dialogs/panel_edit_options_base.cpp:374
 msgid "Capture cursor when the mouse approaches graphical control points"
 msgstr ""
+"Привлачи курсор када се миш приближи контролним тачкама графичких елемената"
 
 #: pcbnew/dialogs/panel_edit_options_base.cpp:394
 #, fuzzy
@@ -60705,7 +60692,7 @@ msgstr "Сви слојеви"
 
 #: pcbnew/tools/pcb_control.cpp:2392
 msgid "Object Snapping"
-msgstr ""
+msgstr "Привлачење за објекте"
 
 #: pcbnew/tools/pcb_control.cpp:2469
 #, fuzzy, c-format
