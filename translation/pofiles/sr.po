@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: KiCad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:00-0700\n"
-"PO-Revision-Date: 2026-11-13 04:51+0000\n"
+"PO-Revision-Date: 2026-11-14 10:51+0000\n"
 "Last-Translator: Damjan <damjan_prerad@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Serbian <https://hosted.weblate.org/projects/kicad/v10/sr/>\n"
 "Language: sr\n"
@@ -8324,9 +8324,9 @@ msgstr ""
 "Грешка у добављању кључа индекса (друга операција је можда у току?): %s"
 
 #: common/history_lock.cpp:333
-#, fuzzy
 msgid "Cannot re-open history repository without the file lock"
-msgstr "Није могуће уклонити привремену излазну датотеку"
+msgstr ""
+"Није могуће поново отворити репозиторијум историје без закључавања датотеке"
 
 #: common/hotkey_store.cpp:44
 msgid "Accept Autocomplete"
@@ -8425,7 +8425,7 @@ msgstr "Меморија је потрошена покушавајући да �
 
 #: common/import_gfx/dxf_import_plugin.cpp:1045
 msgid "Feet"
-msgstr ""
+msgstr "Стопе (или ft)"
 
 #: common/import_gfx/dxf_import_plugin.cpp:1046 common/tool/actions.cpp:1128
 #: eeschema/dialogs/dialog_plot_schematic_base.cpp:165
@@ -8443,7 +8443,6 @@ msgid "Millimeters"
 msgstr "Милиметри"
 
 #: common/import_gfx/dxf_import_plugin.cpp:1047
-#, fuzzy
 msgid "Centimeter"
 msgstr "Центиметар"
 
@@ -9904,6 +9903,8 @@ msgid ""
 "Refusing to extract file '%s': the archive entry points outside of the "
 "destination directory."
 msgstr ""
+"Одбија се издвајање датотеке „%s“: ставка архиве показује ван одредишног "
+"директоријума."
 
 #: common/project/project_archiver.cpp:177 kicad/pcm/pcm_task_manager.cpp:252
 #: kicad/pcm/pcm_task_manager.cpp:313
@@ -9957,9 +9958,9 @@ msgid "Failed to archive file '%s'."
 msgstr "Грешка у архивирању датотеке '%s'."
 
 #: common/project/project_archiver.cpp:356
-#, fuzzy, c-format
+#, c-format
 msgid "Failed to archive file '%s': %s"
-msgstr "Грешка у архивирању датотеке '%s'."
+msgstr "Неуспело архивирање датотеке „%s“: %s"
 
 #: common/project/project_archiver.cpp:384
 #, c-format
@@ -10151,9 +10152,9 @@ msgid "Cannot flush '%s' to disk: %s"
 msgstr "Немогуће сачувати фајл %s."
 
 #: common/richio.cpp:656
-#, fuzzy, c-format
+#, c-format
 msgid "Cannot close '%s': %s"
-msgstr "Није могуће увести симбол '%s': %s"
+msgstr "Није могуће затворити „%s“: %s"
 
 #: common/richio.cpp:728
 #, fuzzy, c-format
@@ -20361,7 +20362,6 @@ msgid "Exclude from position files settings differ."
 msgstr "Подешавања искључења из датотека положаја се разликују."
 
 #: eeschema/lib_symbol.cpp:2759 eeschema/symbol_editor/symbol_editor.cpp:1779
-#, fuzzy
 msgid "Datasheet"
 msgstr "Технички лист"
 
@@ -21147,7 +21147,6 @@ msgstr "Тип улаза магистрале"
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2143 pcbnew/pad.cpp:1937
 #: pcbnew/pcb_track.cpp:2540 pcbnew/tools/pcb_control.cpp:2730
 #: pcbnew/zone.cpp:1017
-#, fuzzy
 msgid "Resolved Netclass"
 msgstr "Разрешена класа мреже"
 
@@ -21163,7 +21162,7 @@ msgstr "Име конекције"
 #: eeschema/sch_connection.cpp:473 eeschema/sch_connection.cpp:482
 #, c-format
 msgid "Bus Alias %s Members"
-msgstr ""
+msgstr "Чланови алијаса магистрале „%s“"
 
 #: eeschema/sch_design_block_utils.cpp:64
 #, fuzzy, c-format
@@ -21250,9 +21249,9 @@ msgstr "Нова датотека шеме није сачувана"
 #: kicad/dialogs/panel_jobset.cpp:867 pagelayout_editor/pl_editor_frame.cpp:431
 #: pcbnew/footprint_edit_frame.cpp:941 pcbnew/footprint_edit_frame.cpp:981
 #: pcbnew/pcb_edit_frame.cpp:1462
-#, fuzzy, c-format
+#, c-format
 msgid "Save changes to '%s' before closing?"
-msgstr "Сачувати измене у '%s' пре затварања?"
+msgstr "Сачувати измене у „%s“ пре затварања?"
 
 #: eeschema/sch_edit_frame.cpp:1361
 msgid ""
@@ -21348,7 +21347,6 @@ msgid "Select variant to edit description:"
 msgstr "Изаберите варијанту за уређивање описа:"
 
 #: eeschema/sch_edit_frame.cpp:3088
-#, fuzzy
 msgid "Edit Variant Description"
 msgstr "Уреди опис варијанте"
 
@@ -21805,9 +21803,8 @@ msgid "Could not load database library: could not connect to database %s (%s)"
 msgstr ""
 
 #: eeschema/sch_io/database/sch_io_database.h:61
-#, fuzzy
 msgid "KiCad database library files"
-msgstr "KiCad датотеке библиотеке базе података"
+msgstr "Датотеке KiCad библиотека база података"
 
 #: eeschema/sch_io/eagle/sch_io_eagle.cpp:610
 #, c-format
@@ -26714,14 +26711,12 @@ msgid "Draw Rule Areas"
 msgstr "Додај поље"
 
 #: eeschema/tools/sch_actions.cpp:739 pcbnew/tools/pcb_actions.cpp:447
-#, fuzzy
 msgid "Delete Last Point"
-msgstr "Избриши"
+msgstr "Обриши последњу тачку"
 
 #: eeschema/tools/sch_actions.cpp:740 pcbnew/tools/pcb_actions.cpp:448
-#, fuzzy
 msgid "Delete the last point added to the current item"
-msgstr "Избриши"
+msgstr "Обришите последњу тачку додату на тренутни елемент"
 
 #: eeschema/tools/sch_actions.cpp:746 pcbnew/tools/pcb_actions.cpp:454
 #, fuzzy
@@ -33390,7 +33385,7 @@ msgstr ""
 
 #: kicad/project_tree_pane.cpp:952 pcbnew/tools/pcb_actions.cpp:1204
 msgid "Opens the directory in the default system file manager"
-msgstr ""
+msgstr "Отвара директоријум у подразумеваном управљачу датотека система"
 
 #: kicad/project_tree_pane.cpp:959
 msgid "Reveals the directories in a Finder window"
@@ -40488,9 +40483,8 @@ msgid "Ignore 'Unspecified' components"
 msgstr "Сортирај компоненте по &X позицији"
 
 #: pcbnew/dialogs/dialog_export_idf_base.h:61
-#, fuzzy
 msgid "Export IDFv3"
-msgstr "фајл не постоји"
+msgstr "Извези као IDFv3"
 
 #: pcbnew/dialogs/dialog_export_odbpp.cpp:126
 #, fuzzy
@@ -46121,9 +46115,8 @@ msgstr "Тип:"
 
 #: pcbnew/dialogs/panel_pcbnew_action_plugins_base.cpp:78
 #: pcbnew/tools/pcb_actions.cpp:1203
-#, fuzzy
 msgid "Open Plugin Directory"
-msgstr "Избриши"
+msgstr "Отвори директоријум са прикључцима"
 
 #: pcbnew/dialogs/panel_pcbnew_action_plugins_base.cpp:83
 #, fuzzy
@@ -48530,9 +48523,8 @@ msgid "%s zone connection: %s."
 msgstr "Попуњавање зона"
 
 #: pcbnew/drc/drc_engine.cpp:2089
-#, fuzzy
 msgid "footprint"
-msgstr "Попуњавање зона"
+msgstr "отисак"
 
 #: pcbnew/drc/drc_engine.cpp:2100
 #, fuzzy, c-format
@@ -51086,9 +51078,8 @@ msgstr "Име симбола:"
 
 #: pcbnew/footprint.cpp:2234
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:1542
-#, fuzzy
 msgid "exclude from BOM"
-msgstr "Чисто"
+msgstr "изузми из спецификације материјала"
 
 #: pcbnew/footprint.cpp:2239
 msgid "Status: "
@@ -53490,9 +53481,8 @@ msgid "Failed to build board from Allegro data"
 msgstr "Попуњавање зона"
 
 #: pcbnew/pcb_io/allegro/pcb_io_allegro.h:39
-#, fuzzy
 msgid "Allegro PCB files"
-msgstr "KiCad netlist фајлови"
+msgstr "Allegro PCB датотеке"
 
 #: pcbnew/pcb_io/altium/altium_parser_pcb.cpp:240
 #, c-format
@@ -56174,9 +56164,9 @@ msgstr ""
 
 #: pcbnew/python/scripting/pcb_scripting_tool.cpp:221
 #: pcbnew/python/scripting/pcb_scripting_tool.cpp:238
-#, fuzzy, c-format
+#, c-format
 msgid "Unable to open plugin directory '%s'."
-msgstr "Немогуће сачувати фајл %s."
+msgstr "Није могуће отворити директоријум са прикључцима „%s“."
 
 #: pcbnew/python/scripting/pcb_scripting_tool.cpp:222
 #: pcbnew/python/scripting/pcb_scripting_tool.cpp:230
@@ -56192,9 +56182,9 @@ msgid "The plugin directory '%s' does not exist.  Create it?"
 msgstr "\"%s\" већ постоји."
 
 #: pcbnew/python/scripting/pcb_scripting_tool.cpp:244
-#, fuzzy, c-format
+#, c-format
 msgid "Unable to create plugin directory '%s'."
-msgstr "Немогуће сачувати фајл %s."
+msgstr "Није могуће креирати директоријум са прикључцима „%s“."
 
 #: pcbnew/python/scripting/pcbnew_action_plugins.cpp:83
 msgid "Exception on python action plugin code"
@@ -58464,9 +58454,8 @@ msgid "Decrease Line Width"
 msgstr "Смањити ширину линије"
 
 #: pcbnew/tools/pcb_actions.cpp:415
-#, fuzzy
 msgid "Switch Arc Posture"
-msgstr "Додај лук"
+msgstr "Промени оријентацију лука"
 
 #: pcbnew/tools/pcb_actions.cpp:427
 #, fuzzy
@@ -59140,11 +59129,11 @@ msgstr ""
 
 #: pcbnew/tools/pcb_actions.cpp:1200
 msgid "Reveal Plugin Folder in Finder"
-msgstr ""
+msgstr "Прикажи директоријум са додацима у Финдеру"
 
 #: pcbnew/tools/pcb_actions.cpp:1201
 msgid "Reveals the plugins folder in a Finder window"
-msgstr ""
+msgstr "Приказује фасциклу са прикључцима у прозору Финдера"
 
 #: pcbnew/tools/pcb_actions.cpp:1213
 #, fuzzy
