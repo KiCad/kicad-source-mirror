@@ -12,7 +12,7 @@ msgstr ""
 "Project-Id-Version: KiCad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-11-12 23:51+0000\n"
+"PO-Revision-Date: 2026-11-14 09:51+0000\n"
 "Last-Translator: Damjan <damjan_prerad@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Serbian <https://hosted.weblate.org/projects/kicad/master-"
 "source/sr/>\n"
@@ -11909,14 +11909,12 @@ msgstr ""
 "Обједињење је довело до конфликта. Ово је најбоље решити из гит терминала."
 
 #: common/git/libgit_backend.cpp:2350 common/git/libgit_backend.cpp:2359
-#, fuzzy
 msgid "Could not rebase your commits onto the fetched changes."
-msgstr "Немогуће ресетовање на удаљену грану: %s"
+msgstr "Није могуће извршити rebase ваших потврда измена на преузете измене."
 
 #: common/git/libgit_backend.cpp:2367
-#, fuzzy
 msgid "Could not finish the rebase."
-msgstr "Немогуће учитати датотеку "
+msgstr "Није могуће довршити пребацивање основе (rebase)."
 
 #: common/git/libgit_backend.cpp:2381
 msgid ""
@@ -11931,6 +11929,8 @@ msgid ""
 "Commit or discard the current changes first, so the stash has a clean "
 "version to apply to."
 msgstr ""
+"Прво потврдите или одбаците тренутне измене, како би привремено одложене "
+"измене имале чисту верзију на коју могу да се примене."
 
 #: common/git/libgit_backend.cpp:2555
 msgid ""
@@ -11938,16 +11938,17 @@ msgid ""
 "nothing was changed. Restore the version it was made on from History, then "
 "apply it there."
 msgstr ""
+"Привремено одложене измене се не уклапају у тренутну верзију датотека, па "
+"ништа није промењено. Вратите верзију на којој су направљене из Историје, па "
+"их примените тамо."
 
 #: common/git/libgit_backend.cpp:2746 common/git/libgit_backend.cpp:2756
-#, fuzzy
 msgid "Could not find the fetched remote commit."
-msgstr "Немогуће пронаћи одговарајућу удаљену грану."
+msgstr "Није могуће пронаћи преузету удаљену потврду измена."
 
 #: common/git/libgit_backend.cpp:2788 common/git/libgit_backend.cpp:2797
-#, fuzzy
 msgid "Could not read the commit trees."
-msgstr "Немогуће читање удаљене гране."
+msgstr "Није могуће очитати стабла потврда измена."
 
 #: common/git/libgit_backend.cpp:2828
 #, c-format
@@ -11957,71 +11958,69 @@ msgstr "Грешка током спајања: %s"
 #: common/git/libgit_backend.cpp:3010 common/git/libgit_backend.cpp:3248
 #: common/git/libgit_backend.cpp:3352 common/git/libgit_backend.cpp:3517
 #: common/git/libgit_backend.cpp:3607
-#, fuzzy
 msgid "The project has no git repository."
-msgstr "Овај пројекат нема ништа за спасавање."
+msgstr "Пројекат нема Git репозиторијум."
 
 #: common/git/libgit_backend.cpp:3018
 msgid ""
 "Could not work out which folder this project occupies in the repository, so "
 "nothing was restored."
 msgstr ""
+"Није могуће утврдити коју фасциклу овај пројекат заузима у репозиторијуму, "
+"па ништа није враћено."
 
 #: common/git/libgit_backend.cpp:3027 common/git/libgit_backend.cpp:3037
-#, fuzzy
 msgid "Could not find that version."
-msgstr "Немогуће пронаћи одговарајућу удаљену грану."
+msgstr "Није могуће пронаћи ту верзију."
 
 #: common/git/libgit_backend.cpp:3046
-#, fuzzy
 msgid "Could not read that version's contents."
-msgstr "Немогуће читање удаљене гране."
+msgstr "Није могуће очитати садржај те верзије."
 
 #: common/git/libgit_backend.cpp:3092 common/git/libgit_backend.cpp:3100
-#, fuzzy
 msgid "That version does not contain this project's folder."
-msgstr "Избриши"
+msgstr "Та верзија не садржи фасциклу овог пројекта."
 
 #: common/git/libgit_backend.cpp:3114
-#, fuzzy, c-format
+#, c-format
 msgid "Could not build the restored content: %s"
-msgstr "Немогуће слање на удаљени репозиторијум: %s"
+msgstr "Није могуће изградити враћени садржај: %s"
 
 #: common/git/libgit_backend.cpp:3123
-#, fuzzy
 msgid "Could not build the restored content."
-msgstr "Није могуће записати резултат спајања."
+msgstr "Није могуће изградити враћени садржај."
 
 #: common/git/libgit_backend.cpp:3143 common/git/libgit_backend.cpp:3623
-#, fuzzy
 msgid "Could not read the repository status."
-msgstr "Немогуће добавити главу репозиторијума."
+msgstr "Није могуће очитати стање репозиторијума."
 
 #: common/git/libgit_backend.cpp:3199
-#, fuzzy, c-format
+#, c-format
 msgid "Restore version %s"
-msgstr "Врати верзију"
+msgstr "Врати верзију %s"
 
 #: common/git/libgit_backend.cpp:3207
-#, fuzzy, c-format
+#, c-format
 msgid "Could not create the restore commit: %s"
-msgstr "Немогуће направити комит након спајања: %s"
+msgstr "Није могуће направити потврду спајања приликом враћања измена: %s"
 
 #: common/git/libgit_backend.cpp:3219 common/git/libgit_backend.cpp:3775
 #, c-format
 msgid "Could not update the working files, so nothing was changed: %s"
-msgstr ""
+msgstr "Није могуће ажурирати радне датотеке, па ништа није промењено: %s"
 
 #: common/git/libgit_backend.cpp:3223 common/git/libgit_backend.cpp:3779
 #, c-format
 msgid ""
 "Could not update the working files, and they may be partially changed: %s"
 msgstr ""
+"Није могуће ажурирати радне датотеке, а оне су можда делимично промењене: %s"
 
 #: common/git/libgit_backend.cpp:3230
-#, fuzzy, c-format
+#, c-format
 msgid "Could not record the restore commit, so nothing was changed: %s"
-msgstr "Немогуће направити комит након спајања: %s"
+msgstr ""
+"Није могуће забележити потврду враћања измена, па ништа није промењено: %s"
 
 #: common/git/libgit_backend.cpp:3234
 #, c-format
@@ -12029,12 +12028,16 @@ msgid ""
 "Could not record the restore commit, and the working files may have been "
 "changed: %s"
 msgstr ""
+"Није могуће забележити потврду враћања измена, а радне датотеке су можда "
+"промењене: %s"
 
 #: common/git/libgit_backend.cpp:3359
 msgid ""
 "This rebase was started by another program, and only that program can finish "
 "or abort it."
 msgstr ""
+"Овај rebase је започео други програм и само тај програм га може завршити или "
+"прекинути."
 
 #: common/git/libgit_backend.cpp:3392
 msgid ""
@@ -12042,21 +12045,20 @@ msgid ""
 "another program. Only that program can end the search and bring the project "
 "back."
 msgstr ""
+"Овај пројекат је усред претраге своје историје коју је започео други "
+"програм. Само тај програм може завршити претрагу и вратити пројекат назад."
 
 #: common/git/libgit_backend.cpp:3536
-#, fuzzy
 msgid "The merge has no conflicts."
-msgstr "Облик"
+msgstr "Спајање нема конфликата."
 
 #: common/git/libgit_backend.cpp:3554
-#, fuzzy
 msgid "Could not list the merge conflicts."
-msgstr "Није могуће записати резултат спајања."
+msgstr "Није могуће приказати списак конфликата при спајању."
 
 #: common/git/libgit_backend.cpp:3589
-#, fuzzy
 msgid "Could not extract the conflicting file versions."
-msgstr "Отвори"
+msgstr "Није могуће издвојити верзије датотеке у конфликту."
 
 #: common/git/libgit_backend.cpp:3631
 msgid ""
@@ -12064,30 +12066,32 @@ msgid ""
 "merge would overwrite those changes. Get changes again to redo the merge "
 "with the current files."
 msgstr ""
+"Датотеке су промењене током решавања конфликата, а завршавање спајања би "
+"преписало те измене. Поново преузмите измене како бисте поновили спајање са "
+"тренутним датотекама."
 
 #: common/git/libgit_backend.cpp:3651
 msgid "The repository changed while resolving. Get changes again."
-msgstr ""
+msgstr "Репозиторијум се променио током решавања. Поново преузмите измене."
 
 #: common/git/libgit_backend.cpp:3669 common/git/libgit_backend.cpp:3703
-#, fuzzy, c-format
+#, c-format
 msgid "Could not mark '%s' as resolved."
-msgstr "Немогуће учитати датотеку:  %s"
+msgstr "Није могуће означити „%s” као решено."
 
 #: common/git/libgit_backend.cpp:3680
-#, fuzzy, c-format
+#, c-format
 msgid "Could not read the resolved file for '%s'."
-msgstr "Немогуће сачувати фајл %s."
+msgstr "Није могуће очитати решену датотеку за „%s”."
 
 #: common/git/libgit_backend.cpp:3690
-#, fuzzy, c-format
+#, c-format
 msgid "Could not store the resolved file for '%s'."
-msgstr "Немогуће сачувати фајл %s."
+msgstr "Није могуће сачувати решену датотеку за „%s”."
 
 #: common/git/libgit_backend.cpp:3710
-#, fuzzy
 msgid "Not every conflict was resolved."
-msgstr "Нема сукоба које треба решити."
+msgstr "Нису сви конфликти решени."
 
 #: common/git/libgit_backend.cpp:3762
 #, c-format
@@ -12095,9 +12099,10 @@ msgid "Could not create merge commit: %s"
 msgstr "Немогуће направити комит након спајања: %s"
 
 #: common/git/libgit_backend.cpp:3786
-#, fuzzy, c-format
+#, c-format
 msgid "Could not record the merge commit, so nothing was changed: %s"
-msgstr "Немогуће направити комит након спајања: %s"
+msgstr ""
+"Није могуће забележити потврду спајања измена, па ништа није промењено: %s"
 
 #: common/git/libgit_backend.cpp:3790
 #, c-format
@@ -12105,12 +12110,16 @@ msgid ""
 "Could not record the merge commit, and the working files may have been "
 "changed: %s"
 msgstr ""
+"Није могуће забележити потврду спајања измена, а радне датотеке су можда "
+"промењене: %s"
 
 #: common/git/project_git_utils.cpp:375
 msgid ""
 "Could not work out which folder this project occupies in the repository, so "
 "the operation was cancelled."
 msgstr ""
+"Није могуће утврдити коју фасциклу овај пројекат заузима у репозиторијуму, "
+"па је операција отказана."
 
 #: common/git/project_git_utils.cpp:384
 #, c-format
@@ -12118,6 +12127,8 @@ msgid ""
 "This project keeps '%s' in Git LFS, which KiCad cannot read or write. Use "
 "git on the command line for this repository."
 msgstr ""
+"Овај пројекат чува „%s” у систему Git LFS, који KiCad не може да чита нити "
+"да уписује. Користите Git у командној линији за овај репозиторијум."
 
 #: common/grid_tricks.cpp:391 common/tool/actions.cpp:309
 #: common/widgets/listbox_tricks.cpp:205 eeschema/tools/sch_actions.cpp:277
@@ -12184,9 +12195,8 @@ msgid "History repository is locked by %s@%s"
 msgstr "Репозиторијум за чување историје је закључао %s@%s"
 
 #: common/history_lock.cpp:169
-#, fuzzy
 msgid "History repository is locked by an older KiCad instance."
-msgstr "Репозиторијум за чување историје је закључао %s@%s"
+msgstr "Репозиторијум историје је закључан од стране старије инстанце KiCad-а."
 
 #: common/history_lock.cpp:182
 #, c-format
@@ -12215,9 +12225,9 @@ msgstr ""
 "Грешка у добављању кључа индекса (друга операција је можда у току?): %s"
 
 #: common/history_lock.cpp:307
-#, fuzzy
 msgid "Cannot re-open history repository without the file lock"
-msgstr "Није могуће уклонити привремену излазну датотеку"
+msgstr ""
+"Није могуће поново отворити репозиторијум историје без закључавања датотеке"
 
 #: common/hotkey_store.cpp:39
 msgid "Accept Autocomplete"
@@ -12316,7 +12326,7 @@ msgstr "Меморија је потрошена покушавајући да �
 
 #: common/import_gfx/dxf_import_plugin.cpp:1071
 msgid "Feet"
-msgstr ""
+msgstr "Стопе (или ft)"
 
 #: common/import_gfx/dxf_import_plugin.cpp:1072 common/tool/actions.cpp:1144
 #: eeschema/dialogs/dialog_plot_schematic_base.cpp:165
@@ -12335,7 +12345,6 @@ msgid "Millimeters"
 msgstr "Милиметри"
 
 #: common/import_gfx/dxf_import_plugin.cpp:1073
-#, fuzzy
 msgid "Centimeter"
 msgstr "Центиметар"
 
@@ -12608,171 +12617,171 @@ msgid "Cannot read ZIP archive '%s'"
 msgstr "Немогуће прочитати ZIP архиву '%s'"
 
 #: common/io/easyedapro/easyedapro_v3_parser.cpp:333
-#, fuzzy, c-format
+#, c-format
 msgid "Invalid DOCHEAD in '%s' at line %d"
-msgstr ""
-"Неважећи ИД отиска у\n"
-"датотеци: '%s'\n"
-"линији: %d"
+msgstr "Неважеће заглавље документа (DOCHEAD) у „%s” у %d. реду"
 
 #: common/io/easyedapro/easyedapro_v3_parser.cpp:341
 #, c-format
 msgid "Expected DOCHEAD in '%s' at line %d"
-msgstr ""
+msgstr "Очекивано заглавље документа (DOCHEAD) у „%s” у %d. реду"
 
 #: common/io/easyedapro/easyedapro_v3_parser.cpp:369
 #: common/io/easyedapro/easyedapro_v3_parser.cpp:444
-#, fuzzy, c-format
+#, c-format
 msgid "JSON error in '%s' at line %d: %s"
-msgstr "JSON грешка током читања '%s': %s"
+msgstr "JSON грешка у „%s” у %d. реду: %s"
 
 #: common/io/easyedapro/easyedapro_v3_parser.cpp:561
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "'%s' does not appear to be a valid EasyEDA (JLCEDA) Pro v3 project. Cannot "
 "find project2.json and .epru documents."
 msgstr ""
-"\"%s\" не делује као валидан EasyEDA (JLCEDA) Pro пројекат нити библиотека. "
-"Не могу да пронађем project.json нити device.json."
+"„%s” изгледа да није важећи EasyEDA (JLCEDA) Pro v3 пројекат. Није могуће "
+"пронаћи документа project2.json и .epru."
 
 #: common/io/easyedapro/easyedapro_v3_parser.cpp:610
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "'%s' does not appear to be a valid EasyEDA (JLCEDA) Pro v3 library. Cannot "
 "find symbol2.json, footprint2.json or device2.json and .elibu documents."
 msgstr ""
-"\"%s\" не делује као валидан EasyEDA (JLCEDA) Pro пројекат нити библиотека. "
-"Не могу да пронађем project.json нити device.json."
+"'%s' does not appear to be a valid EasyEDA (JLCEDA) Pro v3 library. Cannot "
+"find symbol2.json, footprint2.json or device2.json and .elibu documents."
 
 #: common/io/easypc/easypc_archive.cpp:105
 #, c-format
 msgid "Easy-PC archive ends at offset %zu, %zu bytes short of a %zu byte read."
 msgstr ""
+"Easy-PC архива се завршава на померају %zu, што је за %zu бајтова мање од "
+"очекиваног читања од %zu бајтова."
 
 #: common/io/easypc/easypc_archive.cpp:249
 #, c-format
 msgid "Easy-PC class name of %u bytes at offset %zu."
-msgstr ""
+msgstr "Назив Easy-PC класе од %u бајтова на померају %zu."
 
 #: common/io/easypc/easypc_archive.cpp:259
 #, c-format
 msgid "Unsupported Easy-PC object '%s' at offset %zu."
-msgstr ""
+msgstr "Неподржан Easy-PC објекат „%s” на померају %zu."
 
 #: common/io/easypc/easypc_archive.cpp:272
 #, c-format
 msgid "Easy-PC class reference to slot %u at offset %zu is not a class."
-msgstr ""
+msgstr "Easy-PC референца класе на слот %u на померају %zu није класа."
 
 #: common/io/easypc/easypc_archive.cpp:287
 #, c-format
 msgid "Easy-PC object reference to slot %u at offset %zu is not an object."
-msgstr ""
+msgstr "Easy-PC референца објекта на слот %u на померају %zu није објекат."
 
 #: common/io/easypc/easypc_archive.cpp:298
 #: common/io/easypc/easypc_archive.cpp:350
 #, c-format
 msgid "Easy-PC archive nests deeper than %d objects at offset %zu."
-msgstr ""
+msgstr "Easy-PC архива се угнежђује дубље од %d објеката на померају %zu."
 
 #: common/io/easypc/easypc_archive.cpp:452
-#, fuzzy, c-format
+#, c-format
 msgid "Easy-PC class '%s' is not registered."
-msgstr "Акција није регистрована"
+msgstr "Easy-PC класа „%s” није регистрована."
 
 #: common/io/easypc/easypc_archive.cpp:511
 #, c-format
 msgid "Easy-PC object '%s' at offset %zu is not of the class required there."
-msgstr ""
+msgstr "Easy-PC објекат „%s” на померају %zu није класе која се ту захтева."
 
 #: common/io/easypc/easypc_classes_root.cpp:357
 #, c-format
 msgid "Easy-PC design format %d at offset %zu is too new."
-msgstr ""
+msgstr "Easy-PC формат дизајна %d на померају %zu је сувише нов."
 
 #: common/io/easypc/easypc_classes_styles.cpp:64
 #, c-format
 msgid "Easy-PC item format %d at offset %zu is too new."
-msgstr ""
+msgstr "Easy-PC формат ставке %d на померају %zu је сувише нов."
 
 #: common/io/easypc/easypc_classes_styles.cpp:142
 #, c-format
 msgid "Easy-PC %s at offset %zu has a cyclic parent chain."
-msgstr ""
+msgstr "Easy-PC %s на померају %zu има циклични ланац родитеља."
 
 #: common/io/easypc/easypc_classes_styles.cpp:289
-#, fuzzy, c-format
+#, c-format
 msgid "Unsupported Easy-PC turned slot in pad style '%s'."
-msgstr "Додјела шеме"
+msgstr "Неподржани Easy-PC окренути прорез у стилу јастучића „%s”."
 
 #: common/io/easypc/easypc_design_settings.cpp:67
 #, c-format
 msgid "Easy-PC SummaryInformation is cut short at %zu."
-msgstr ""
+msgstr "Easy-PC резиме информација (SummaryInformation) је одсечен на %zu."
 
 #: common/io/easypc/easypc_design_settings.cpp:78
 msgid "Easy-PC SummaryInformation has no byte order mark."
 msgstr ""
+"Easy-PC резиме информација (SummaryInformation) нема ознаку редоследа "
+"бајтова."
 
 #: common/io/easypc/easypc_document.cpp:52
 #, c-format
 msgid "Easy-PC %s ends at offset %zu of %zu."
-msgstr ""
+msgstr "Easy-PC %s се завршава на померају %zu од %zu."
 
 #: common/io/easypc/easypc_document.cpp:98
 #, c-format
 msgid "Easy-PC project holds %u OLE items."
-msgstr ""
+msgstr "Easy-PC пројекат садржи %u OLE ставки."
 
 #: common/io/easypc/easypc_document.cpp:103
-#, fuzzy, c-format
+#, c-format
 msgid "Easy-PC project format %d is not supported."
-msgstr "Отвори"
+msgstr "Easy-PC формат пројекта %d није подржан."
 
 #: common/io/easypc/easypc_document.cpp:139
-#, fuzzy, c-format
+#, c-format
 msgid "'%s' is a %s, not a design."
-msgstr "'%s' није директоријум"
+msgstr "„%s” је %s, а не дизајн."
 
 #: common/io/easypc/easypc_document.cpp:146
-#, fuzzy, c-format
+#, c-format
 msgid "'%s' has no Contents stream."
-msgstr "Библиотека \"%s\" није пронађена."
+msgstr "„%s” нема ток „Contents”."
 
 #: common/io/easypc/easypc_document.cpp:161
-#, fuzzy
 msgid "design"
-msgstr "design block"
+msgstr "дизајн"
 
 #: common/io/easypc/easypc_document.cpp:181
-#, fuzzy, c-format
+#, c-format
 msgid "'%s' is a %s, not a library."
-msgstr "Текстуални едитор"
+msgstr "„%s” је %s, а не библиотека."
 
 #: common/io/easypc/easypc_document.cpp:197
-#, fuzzy, c-format
+#, c-format
 msgid "Library '%s' holds '%s', which is not an item."
-msgstr "Фајл '%s' није могао бити направљен."
+msgstr "Библиотека „%s” садржи „%s”, што није ставка."
 
 #: common/io/easypc/easypc_document.cpp:220
 #, c-format
 msgid "Library '%s' lists duplicate item '%s' as '%s'."
-msgstr ""
+msgstr "Библиотека „%s” наводи дуплирану ставку „%s” као „%s”."
 
 #: common/io/easypc/easypc_document.cpp:235
-#, fuzzy, c-format
+#, c-format
 msgid "Library '%s' has no item '%s'."
-msgstr "Библиотека \"%s\" није пронађена."
+msgstr "Библиотека „%s” нема ставку „%s”."
 
 #: common/io/easypc/easypc_document.cpp:252
-#, fuzzy, c-format
+#, c-format
 msgid "Component '%s' has no [ScmComponent] stream."
-msgstr "компонента"
+msgstr "Компонента „%s” нема ток „[ScmComponent]”."
 
 #: common/io/easypc/easypc_file.cpp:50
 #, c-format
 msgid "Easy-PC compound file is malformed: %s."
-msgstr ""
+msgstr "Сложена Easy-PC датотека је неисправна: %s"
 
 #: common/io/easypc/easypc_file.cpp:98 common/io/easypc/easypc_file.cpp:103
 #: common/io/pcad/s_expr_loader.cpp:194 common/io/pcad/s_expr_loader.cpp:199
@@ -12784,39 +12793,39 @@ msgstr "Није могуће прочитати датотеку „%s”."
 
 #: common/io/easypc/easypc_file.cpp:115
 msgid "Not an Easy-PC / DesignSpark file: no compound file signature."
-msgstr ""
+msgstr "Није Easy-PC / DesignSpark датотека: нема потписа сложене датотеке."
 
 #: common/io/easypc/easypc_file.cpp:242
 msgid "Easy-PC / DesignSpark file has no FileType stream."
-msgstr ""
+msgstr "Easy-PC / DesignSpark датотека нема ток „FileType”."
 
 #: common/io/easypc/easypc_file.cpp:254
 #, c-format
 msgid "Easy-PC / DesignSpark file type '%s' is not supported."
-msgstr ""
+msgstr "Easy-PC / DesignSpark тип датотеке „%s” није подржан."
 
 #: common/io/easypc/easypc_text_metrics.cpp:70
 msgid "Easy-PC text metrics are outside the supported range."
-msgstr ""
+msgstr "Easy-PC метрика текста је изван подржаног опсега."
 
 #: common/io/easypc/easypc_text_metrics.cpp:131
 msgid "Easy-PC TrueType text cannot be measured."
-msgstr ""
+msgstr "Easy-PC TrueType текст се не може измерити."
 
 #: common/io/idf/idf_parser.cpp:3259
-#, fuzzy, c-format
+#, c-format
 msgid "Invalid output path: %s"
-msgstr "Попуњавање зона"
+msgstr "Неважећа излазна путања: %s"
 
 #: common/io/idf/idf_parser.cpp:3270 common/io/idf/idf_parser.cpp:3284
-#, fuzzy, c-format
+#, c-format
 msgid "Cannot overwrite file: %s"
-msgstr "Немогуће отворити датотеку '%s'"
+msgstr "Није могуће преписати датотеку: %s"
 
 #: common/io/idf/idf_parser.cpp:3299
-#, fuzzy, c-format
+#, c-format
 msgid "Error writing IDF file: %s"
-msgstr "Сви фајлови (*.*)|*.*"
+msgstr "Грешка при уписивању IDF датотеке: %s"
 
 #: common/io/pcad/s_expr_loader.cpp:205
 #, c-format
@@ -12829,18 +12838,18 @@ msgid "Unbalanced parentheses in '%s'."
 msgstr "Неуравнотежене заграде у „%s”."
 
 #: common/io/target3001/target3001_parser.cpp:226
-#, fuzzy, c-format
+#, c-format
 msgid "Unexpected end of TARGET 3001! file at offset %zu."
-msgstr "Неочекиван крај датотеке на померају 0x%06zX: потребан је 1 бајт."
+msgstr "Неочекиван крај TARGET 3001! датотеке на померају %zu."
 
 #: common/io/target3001/target3001_parser.cpp:302
 #, c-format
 msgid "Invalid TARGET 3001! file at offset %zu (%s)."
-msgstr ""
+msgstr "Неважећа TARGET 3001! датотека на померају %zu (%s)."
 
 #: common/io/target3001/target3001_parser.cpp:353
 msgid "Password-protected TARGET 3001! projects are not supported."
-msgstr ""
+msgstr "TARGET 3001! пројекти заштићени лозинком нису подржани."
 
 #: common/jobs/job.cpp:82
 msgid "Job Settings"
@@ -12859,9 +12868,8 @@ msgid "Schematic: Generate Bill of Materials"
 msgstr "Шема: Генеришите листу компоненти"
 
 #: common/jobs/job_export_bom.cpp:137
-#, fuzzy
 msgid "PCB: Generate Bill of Materials"
-msgstr "Сачувај &Као..."
+msgstr "Штампана плочица: Генериши спецификацију материјала"
 
 #: common/jobs/job_export_pcb_3d.cpp:185
 msgid "3D model export"
@@ -12945,19 +12953,16 @@ msgstr "PCB: Извоз ХПГЛ-а"
 
 #: common/jobs/job_export_pcb_idf.cpp:63
 #: pcbnew/dialogs/dialog_export_idf_base.h:77
-#, fuzzy
 msgid "Export IDFv3"
-msgstr "фајл не постоји"
+msgstr "Извези као IDFv3"
 
 #: common/jobs/job_export_pcb_idf.cpp:69
-#, fuzzy
 msgid "Export IDFv3 Job Settings"
-msgstr "Подешавања за извоз DXF задатака"
+msgstr "Подешавања извоза у IDFv3"
 
 #: common/jobs/job_export_pcb_idf.cpp:83
-#, fuzzy
 msgid "PCB: Export IDFv3"
-msgstr "PCB: Извоз DXF-а"
+msgstr "Штампана плочица: Извези као IDFv3"
 
 #: common/jobs/job_export_pcb_ipc2581.cpp:82
 #: pcbnew/dialogs/dialog_export_2581_base.h:76
@@ -13051,34 +13056,28 @@ msgid "PCB: Export Postscript"
 msgstr "PCB: Извоз Postscript-и"
 
 #: common/jobs/job_export_pcb_specctra_dsn.cpp:32
-#, fuzzy
 msgid "Export Specctra DSN File"
-msgstr "фајл не постоји"
+msgstr "Извези као Specctra DSN датотеку"
 
 #: common/jobs/job_export_pcb_specctra_dsn.cpp:38
-#, fuzzy
 msgid "Export Specctra DSN Job Settings"
-msgstr "S&pecctra DSN..."
+msgstr "Подешавања извоза у Specctra DSN датотеку"
 
 #: common/jobs/job_export_pcb_specctra_dsn.cpp:42
-#, fuzzy
 msgid "PCB: Export Specctra DSN"
-msgstr "S&pecctra DSN..."
+msgstr "Штампана плочица: Извези као Specctra DSN"
 
 #: common/jobs/job_export_pcb_stackup.cpp:66
-#, fuzzy
 msgid "Export board stackup table"
-msgstr "Извези статистику плоче"
+msgstr "Извези табелу слојева плочице"
 
 #: common/jobs/job_export_pcb_stackup.cpp:72
-#, fuzzy
 msgid "Export Board Stackup Job Settings"
-msgstr "Подешавања за задатке за извоз статистике штампаних плоча"
+msgstr "Подешавања извоза структуре слојева плочице"
 
 #: common/jobs/job_export_pcb_stackup.cpp:91
-#, fuzzy
 msgid "PCB: Export Stackup Table"
-msgstr "X:"
+msgstr "Штампана плочица: Извези табелу слојева"
 
 #: common/jobs/job_export_pcb_stats.cpp:62
 msgid "Export board statistics"
@@ -13295,19 +13294,16 @@ msgid "Schematic Import Job Settings"
 msgstr "Подешавања задатака увоза шема"
 
 #: common/jobs/job_sch_link_footprints.cpp:33
-#, fuzzy
 msgid "Link symbols to imported footprints"
-msgstr "Није могуће пронаћи симбол за отисак '%s'."
+msgstr "Повежи симболе са увезеним отисцима"
 
 #: common/jobs/job_sch_link_footprints.cpp:39
-#, fuzzy
 msgid "Link Footprints Job Settings"
-msgstr "Поставке филтера:"
+msgstr "Подешавања повезивања отисака"
 
 #: common/jobs/job_special_archive.cpp:38
-#, fuzzy
 msgid "Special: Archive Project"
-msgstr "&Архивирати пројект..."
+msgstr "Специјално: Архивирај пројекат"
 
 #: common/jobs/job_special_copyfiles.cpp:46
 msgid "Special: Copy Files"
@@ -13698,9 +13694,8 @@ msgid "DRC highlighted"
 msgstr "ДРЦ истакнути елементи"
 
 #: common/layer_id.cpp:149
-#, fuzzy
 msgid "Via stitching"
-msgstr "Претражује се..."
+msgstr "Прошивање вијама"
 
 #: common/layer_id.cpp:155
 msgid "Grid axes"
@@ -13715,34 +13710,28 @@ msgid "Courtyard collision shadow"
 msgstr "Површина преклопа оквира"
 
 #: common/layer_id.cpp:160
-#, fuzzy
 msgid "Constrained item shadow"
-msgstr "Сенка закључане ставке"
+msgstr "Сенка ограниченог елемента"
 
 #: common/layer_id.cpp:161
-#, fuzzy
 msgid "Under-constrained tint"
-msgstr "X:"
+msgstr "Нијанса недовољно ограниченог елемента"
 
 #: common/layer_id.cpp:162
-#, fuzzy
 msgid "Fully constrained tint"
-msgstr "X:"
+msgstr "Нијанса потпуно ограниченог елемента"
 
 #: common/layer_id.cpp:163
-#, fuzzy
 msgid "Over-constrained tint"
-msgstr "X:"
+msgstr "Нијанса превише ограниченог елемента"
 
 #: common/layer_id.cpp:164
-#, fuzzy
 msgid "Router clearance shadow"
-msgstr "Попуњавање зона"
+msgstr "Сенка растојања рутера"
 
 #: common/layer_id.cpp:165
-#, fuzzy
 msgid "Router collision marker"
-msgstr "Ширина маркера судара мрежа:"
+msgstr "Маркер колизије рутера"
 
 #: common/layer_id.cpp:166
 msgid "Board outline area"
@@ -13915,9 +13904,8 @@ msgid "Type mismatch between %lf and '%s'"
 msgstr "Непоклапање типа између %lf и \"%s\""
 
 #: common/libraries/lib_table_grid_data_model.cpp:124
-#, fuzzy
 msgid "Edit library settings"
-msgstr "Уредите подешавања"
+msgstr "Уреди подешавања библиотеке"
 
 #: common/libraries/lib_table_grid_data_model.cpp:126
 msgid "Open library table"
@@ -14024,6 +14012,8 @@ msgid ""
 "Could not restore local history '%s'. The previous history is preserved at "
 "'%s'."
 msgstr ""
+"Није могуће обновити локални историјат „%s“. Претходни историјат је сачуван "
+"на локацији „%s“."
 
 #: common/local_history.cpp:2749
 msgid "Cannot restore - the following files are open by another user:"
@@ -14049,27 +14039,23 @@ msgstr ""
 
 #: common/model_preview_manager.cpp:107
 msgid "3D model previews require setup for this KiCad version."
-msgstr ""
+msgstr "Прикази 3D модела захтевају подешавање за ову верзију KiCad-а."
 
 #: common/model_preview_manager.cpp:108
-#, fuzzy
 msgid "3D Model Previews"
-msgstr "Избор 3D модела"
+msgstr "Прикази 3D модела"
 
 #: common/model_preview_manager.cpp:109
-#, fuzzy
 msgid "Set Up Previews"
-msgstr "Преглед штампе"
+msgstr "Подеси приказе"
 
 #: common/model_preview_manager.cpp:109
-#, fuzzy
 msgid "Skip This Version"
-msgstr "Очекује се %s"
+msgstr "Прескочи ову верзију"
 
 #: common/model_preview_manager.cpp:123
-#, fuzzy
 msgid "Could not set up 3D model previews."
-msgstr "Није могуће записати резултат спајања."
+msgstr "Није могуће подесити приказе 3D модела."
 
 #: common/netclass.cpp:357 pcbnew/component_classes/component_class.cpp:67
 #: pcbnew/dialogs/dialog_pad_properties.cpp:1262 pcbnew/zone.cpp:1225
@@ -14348,6 +14334,9 @@ msgid ""
 "cannot use it. Clone the repository normally and open the project from the "
 "clone."
 msgstr ""
+"Git ризница која садржи овај пројекат нема радни директоријум, тако да је "
+"KiCad не може користити. Клонирајте ризницу уобичајено и отворите пројекат "
+"из клониране верзије."
 
 #: common/project/net_settings.cpp:68 pcbnew/board.cpp:161
 msgid "This is the default net class."
@@ -14373,6 +14362,8 @@ msgid ""
 "Refusing to extract file '%s': the archive entry points outside of the "
 "destination directory."
 msgstr ""
+"Одбија се издвајање датотеке „%s“: ставка архиве показује ван одредишног "
+"директоријума."
 
 #: common/project/project_archiver.cpp:177 kicad/pcm/pcm_task_manager.cpp:252
 #: kicad/pcm/pcm_task_manager.cpp:313
@@ -14430,9 +14421,9 @@ msgstr "Грешка у архивирању датотеке '%s'."
 
 #: common/project/project_archiver.cpp:356
 #: eeschema/symbol_editor/symbol_edit_frame.cpp:1769
-#, fuzzy, c-format
+#, c-format
 msgid "Failed to archive file '%s': %s"
-msgstr "Грешка у архивирању датотеке '%s'."
+msgstr "Неуспело архивирање датотеке „%s“: %s"
 
 #: common/project/project_archiver.cpp:384
 #, c-format
@@ -14444,161 +14435,142 @@ msgstr "Направљена је zip архива '%s' (%s декомпримо
 #: common/project/project_file_downgrade.cpp:916
 #: common/project/project_file_downgrade.cpp:930
 msgid "The target cannot represent this exclusion. It is removed."
-msgstr ""
+msgstr "Циљ не може да представи ово искључење. Уклоњено је."
 
 #: common/project/project_file_downgrade.cpp:782
-#, fuzzy
 msgid "BOM field filters"
-msgstr "Поља"
+msgstr "Филтери поља BOM-а"
 
 #: common/project/project_file_downgrade.cpp:783
 msgid "The target can only filter references. The field filter is removed."
-msgstr ""
+msgstr "Циљ може филтрирати само референце. Филтер поља је уклоњен."
 
 #: common/project/project_file_downgrade.cpp:796
-#, fuzzy
 msgid "BOM byte order marks"
-msgstr "Тијело"
+msgstr "BOM ознаке редоследа бајтова"
 
 #: common/project/project_file_downgrade.cpp:797
 msgid "The target cannot retain the BOM byte order mark option."
-msgstr ""
+msgstr "Циљ не може да задржи опцију BOM ознаке редоследа бајтова."
 
 #: common/project/project_file_downgrade.cpp:850
 msgid "IPC-2581 output customization"
-msgstr ""
+msgstr "Прилагођавање IPC-2581 излаза"
 
 #: common/project/project_file_downgrade.cpp:851
 msgid "The target cannot retain the selected output sections or naming rules."
-msgstr ""
+msgstr "Циљ не може да задржи изабране одељке излаза или правила именовања."
 
 #: common/project/project_file_downgrade.cpp:866
-#, fuzzy
 msgid "IDF output customization"
-msgstr "фајл не постоји"
+msgstr "Прилагођавање IDF излаза"
 
 #: common/project/project_file_downgrade.cpp:867
 msgid "The target cannot retain the selected IDF export settings."
-msgstr ""
+msgstr "Циљ не може да задржи изабрана подешавања IDF извоза."
 
 #: common/project/project_file_downgrade.cpp:892
 msgid "PCB BOM output customization"
-msgstr ""
+msgstr "Прилагођавање излаза PCB саставнице"
 
 #: common/project/project_file_downgrade.cpp:893
 msgid "The target cannot retain the PCB BOM export settings."
-msgstr ""
+msgstr "Циљ не може да задржи подешавања извоза PCB саставнице."
 
 #: common/project/project_file_downgrade.cpp:940
-#, fuzzy
 msgid "Microvia stack presets"
-msgstr "Пречник ножице микровие"
+msgstr "Предефинисани низови микровија"
 
 #: common/project/project_file_downgrade.cpp:940
 #: common/project/project_file_downgrade.cpp:1019
 #: common/project/project_file_downgrade.cpp:1032
 #: common/project/project_file_downgrade.cpp:1138
-#, fuzzy
 msgid "Removed from the project file."
-msgstr "Избриши угао"
+msgstr "Уклоњено из датотеке пројекта."
 
 #: common/project/project_file_downgrade.cpp:954
-#, fuzzy
 msgid "Teardrop enable defaults"
-msgstr "Поставке координатне мреже"
+msgstr "Подразумевано стање за омогућавање суза"
 
 #: common/project/project_file_downgrade.cpp:955
 msgid "The target cannot retain enabled teardrop defaults."
-msgstr ""
+msgstr "Циљ не може да задржи подразумеване поставке за укључивање суза."
 
 #: common/project/project_file_downgrade.cpp:975
-#, fuzzy
 msgid "Newer project settings schema"
-msgstr "Нови"
+msgstr "Новија шема подешавања пројекта"
 
 #: common/project/project_file_downgrade.cpp:976
 #, c-format
 msgid "The %s schema is newer than the exporter has reviewed."
-msgstr ""
+msgstr "Шема „%s“ је новија од оне коју је програм за извоз прегледао."
 
 #: common/project/project_file_downgrade.cpp:986
-#, fuzzy
 msgid "net settings"
-msgstr "Уредите подешавања"
+msgstr "Подешавања веза"
 
 #: common/project/project_file_downgrade.cpp:989
-#, fuzzy
 msgid "tuning profiles"
-msgstr "фајл не постоји"
+msgstr "Профили за подешавање дужине веза"
 
 #: common/project/project_file_downgrade.cpp:992
-#, fuzzy
 msgid "component class settings"
-msgstr "Компоненте"
+msgstr "Подешавања класа компоненти"
 
 #: common/project/project_file_downgrade.cpp:995
-#, fuzzy
 msgid "ERC settings"
-msgstr "Уредите подешавања"
+msgstr "Подешавања провере електричних правила"
 
 #: common/project/project_file_downgrade.cpp:998
-#, fuzzy
 msgid "board design settings"
-msgstr "Поставке чиоде:"
+msgstr "Подешавања дизајна плоче"
 
 #: common/project/project_file_downgrade.cpp:1018
-#, fuzzy
 msgid "Net chain netclass assignments"
-msgstr "Додела класе везе"
+msgstr "Додељивање класа мрежа ланцима веза"
 
 #: common/project/project_file_downgrade.cpp:1032
-#, fuzzy
 msgid "Net chain classes"
-msgstr "Класе ланаца мрежа"
+msgstr "Класе ланаца веза"
 
 #: common/project/project_file_downgrade.cpp:1086
-#, fuzzy
 msgid "Tuning profile frequencies"
-msgstr "Име'%s' је већ у употреби."
+msgstr "Учесталости профила за подешавање"
 
 #: common/project/project_file_downgrade.cpp:1087
 msgid "The target uses its default calculation frequency."
-msgstr ""
+msgstr "Циљ користи своју подразумевану фреквенцију прорачуна."
 
 #: common/project/project_file_downgrade.cpp:1093
-#, fuzzy
 msgid "Tuning profile solder mask modelling"
-msgstr "Поља морају имати име."
+msgstr "Моделовање заштитне маске за лемљење у профилима подешавања"
 
 #: common/project/project_file_downgrade.cpp:1094
-#, fuzzy
 msgid "The target cannot include solder mask in the calculation."
-msgstr "Попуњавање зона"
+msgstr "Циљ не може да укључи заштитну маску за лемљење у прорачун."
 
 #: common/project/project_file_downgrade.cpp:1104
-#, fuzzy
 msgid "Net chain bridge propagation delay"
-msgstr "Својства круга"
+msgstr "Кашњење пропагације кроз мост ланца веза"
 
 #: common/project/project_file_downgrade.cpp:1105
 msgid "The target cannot model delay across net chain bridges."
-msgstr ""
+msgstr "Циљ не може да моделује кашњење кроз премошћења ланаца веза."
 
 #: common/project/project_file_downgrade.cpp:1119
-#, fuzzy
 msgid "Time-domain tuning profiles"
-msgstr "Недостаје.\n"
+msgstr "Профили за усклађивање у временском домену"
 
 #: common/project/project_file_downgrade.cpp:1120
-#, fuzzy
 msgid ""
 "Removed saved profiles or netclass profile selections from the project file."
-msgstr "Избор филтера"
+msgstr ""
+"Уклоњени су сачувани профили или избори профила класа мрежа из датотеке "
+"пројекта."
 
 #: common/project/project_file_downgrade.cpp:1137
-#, fuzzy
 msgid "Component class assignment rules"
-msgstr "Немогуће пронаћи %s пин '%s'."
+msgstr "Правила за додељивање класа компоненти"
 
 #: common/properties/pg_editors.cpp:643
 #: common/widgets/grid_text_button_helpers.cpp:301
@@ -14606,18 +14578,16 @@ msgid "Open file"
 msgstr "Отворите датотеку"
 
 #: common/pth_hole_size.cpp:94
-#, fuzzy
 msgid "A (General)"
-msgstr "Генерално"
+msgstr "А (Опште)"
 
 #: common/pth_hole_size.cpp:95
 msgid "B (Moderate)"
-msgstr ""
+msgstr "Б (Умерено)"
 
 #: common/pth_hole_size.cpp:96
-#, fuzzy
 msgid "C (High density)"
-msgstr "Тренутно дугме:"
+msgstr "Ц (Велика густина)"
 
 #: common/rc_item.cpp:505 eeschema/erc/erc_item.cpp:451
 msgid "Excluded warning: "
@@ -14782,9 +14752,9 @@ msgid "Cannot flush '%s' to disk: %s"
 msgstr "Не могу да испразним '%s' на диск: %s"
 
 #: common/richio.cpp:652
-#, fuzzy, c-format
+#, c-format
 msgid "Cannot close '%s': %s"
-msgstr "Учитавање  "
+msgstr "Није могуће затворити „%s“: %s"
 
 #: common/richio.cpp:724
 #, c-format
@@ -14848,6 +14818,9 @@ msgid ""
 "One backup of this project is larger than the total backup size limit.  "
 "KiCad kept the new backup; increase the limit in Preferences."
 msgstr ""
+"Једна резервна копија овог пројекта је већа од лимита укупне величине "
+"резервних копија. KiCad је задржао нову резервну копију; повећајте лимит у "
+"подешавањима."
 
 #: common/startwizard/startwizard.cpp:97
 #, c-format
@@ -14921,9 +14894,8 @@ msgid "Configuration"
 msgstr "Конфигурација"
 
 #: common/table_io.cpp:40
-#, fuzzy
 msgid "Select data file"
-msgstr "Изабери фајл"
+msgstr "Изаберите датотеку са подацима"
 
 #: common/tool/action_menu.cpp:220 common/tool/action_menu.cpp:225
 #, c-format
@@ -15456,33 +15428,28 @@ msgstr ""
 "померају"
 
 #: common/tool/actions.cpp:608
-#, fuzzy
 msgid "Switch Arc Posture"
-msgstr "Додај лук"
+msgstr "Промени оријентацију лука"
 
 #: common/tool/actions.cpp:609
 msgid "Switch arc posture between clockwise and counter-clockwise"
-msgstr ""
+msgstr "Промените смер лука између смера казаљке на сату и обрнутог смера"
 
 #: common/tool/actions.cpp:615
-#, fuzzy
 msgid "Cycle Arc Drawing Mode"
-msgstr "Режим уређивања кружног лука"
+msgstr "Промени режим цртања лука"
 
 #: common/tool/actions.cpp:616
-#, fuzzy
 msgid "Switch to the next method of drawing arcs"
-msgstr "Пређите на други метод уређивања лукова"
+msgstr "Пређите на следећи метод цртања лукова"
 
 #: common/tool/actions.cpp:622
-#, fuzzy
 msgid "Delete Last Point"
-msgstr "Избриши"
+msgstr "Обриши последњу тачку"
 
 #: common/tool/actions.cpp:623
-#, fuzzy
 msgid "Delete the last point added to the current item"
-msgstr "Избриши"
+msgstr "Обришите последњу тачку додату на тренутни елемент"
 
 #: common/tool/actions.cpp:630
 msgid "Cycle Arc Editing Mode"
@@ -15942,9 +15909,8 @@ msgid "Show/hide the properties manager"
 msgstr "Прикажи/сакриј ставке менаџера"
 
 #: common/tool/actions.cpp:1345
-#, fuzzy
 msgid "Show/hide the version control panel"
-msgstr "Прикажи/сакриј панел за претрагу"
+msgstr "Прикажи/сакриј панел за контролу верзија"
 
 #: common/tool/actions.cpp:1354
 #: eeschema/dialogs/dialog_lib_fields_table.cpp:162
@@ -16074,21 +16040,20 @@ msgstr "Поново учитај све python plugin-е и освежи мен
 
 #: common/tool/actions.cpp:1478
 msgid "Reveal Plugin Folder in Finder"
-msgstr ""
+msgstr "Прикажи директоријум са додацима у Финдеру"
 
 #: common/tool/actions.cpp:1479
 msgid "Reveals the plugins folder in a Finder window"
-msgstr ""
+msgstr "Приказује фасциклу са прикључцима у прозору Финдера"
 
 #: common/tool/actions.cpp:1481
 #: pcbnew/dialogs/panel_pcbnew_action_plugins_base.cpp:78
-#, fuzzy
 msgid "Open Plugin Directory"
-msgstr "Избриши"
+msgstr "Отвори директоријум са прикључцима"
 
 #: common/tool/actions.cpp:1482 kicad/project_tree_pane.cpp:910
 msgid "Opens the directory in the default system file manager"
-msgstr ""
+msgstr "Отвара директоријум у подразумеваном управљачу датотека система"
 
 #: common/tool/actions.cpp:1491
 #: eeschema/dialogs/dialog_lib_symbol_properties.cpp:84
@@ -16171,14 +16136,14 @@ msgstr ""
 "Да бисте донирали KiCad пројекту, посетите %s"
 
 #: common/tool/common_control.cpp:454
-#, fuzzy, c-format
+#, c-format
 msgid "Unable to create plugin directory '%s'."
-msgstr "Немогуће сачувати фајл %s."
+msgstr "Није могуће креирати директоријум са прикључцима „%s“."
 
 #: common/tool/common_control.cpp:462
-#, fuzzy, c-format
+#, c-format
 msgid "Unable to open plugin directory '%s'."
-msgstr "Немогуће сачувати фајл %s."
+msgstr "Није могуће отворити директоријум са прикључцима „%s“."
 
 #: common/tool/common_tools.cpp:594
 msgid "Footprint Browser"
@@ -16372,9 +16337,9 @@ msgstr ""
 "design block-ове унутар библиотеке."
 
 #: common/widgets/design_block_pane.cpp:314
-#, fuzzy, c-format
+#, c-format
 msgid "Design block library '%s' could not be deleted."
-msgstr "Design block библиотека '%s' не може да се избрише."
+msgstr "Библиотека блок-дизајна „%s“ не може бити обрисана."
 
 #: common/widgets/design_block_pane.cpp:325
 #, c-format
@@ -16421,16 +16386,16 @@ msgstr "Затвори све картице"
 #: common/widgets/field_warning_icon.cpp:91
 #, c-format
 msgid " (%zu times)"
-msgstr ""
+msgstr " („%zu“ пута)"
 
 #: common/widgets/field_warning_icon.cpp:95
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "\n"
 "... and %zu more"
 msgstr ""
 "\n"
-"... и још %zu датотека\n"
+"... и још %zu"
 
 #: common/widgets/filter_combobox.cpp:156
 #: eeschema/dialogs/panel_footprint_filters.cpp:554
@@ -16480,14 +16445,12 @@ msgid "Select Path"
 msgstr "Изабери путању"
 
 #: common/widgets/kistatusbar.cpp:105
-#, fuzzy
 msgid "Additional information"
-msgstr "Информације које недостају"
+msgstr "Додатне информације"
 
 #: common/widgets/kistatusbar.cpp:192
-#, fuzzy
 msgid "Clear Warnings"
-msgstr "Упозорења"
+msgstr "Очисти упозорења"
 
 #: common/widgets/kistatusbar.cpp:359
 msgid "View load messages"
@@ -16521,7 +16484,7 @@ msgstr "Изабери колоне"
 #: common/widgets/margin_offset_binder.cpp:231
 #, c-format
 msgid "%s could not be parsed as a distance and/or percentage offset."
-msgstr ""
+msgstr "„%s“ се не може рашчланити као растојање и/или процентуални помак."
 
 #: common/widgets/mathplot.cpp:1486
 msgid "Zoom in plot view."
@@ -16686,13 +16649,13 @@ msgid "Restore Defaults"
 msgstr "Врати на подразумевано"
 
 #: common/widgets/widget_hotkey_list.cpp:520
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "'%s' is already assigned to '%s' in section '%s'.  Both bindings will be "
 "kept, but only one will run per key press.  Continue?"
 msgstr ""
-"„%s” је већ додељено „%s” у одељку „%s”. Обе везе су задржане, али се само "
-"једна извршава приликом притиска на тастер. Наставити?"
+"„%s“ је већ додељено функцији „%s“ у одељку „%s“. Обе пречице ће бити "
+"задржане, али ће се само једна покретати по притиску на тастер. Наставити?"
 
 #: common/widgets/widget_hotkey_list.cpp:526
 msgid "Hotkey conflict"
@@ -16871,28 +16834,24 @@ msgid "DipTrace files"
 msgstr "DipTrace датотеке"
 
 #: common/wildcards_and_files_ext.cpp:368
-#, fuzzy
 msgid "Easy-PC / DesignSpark PCB files"
-msgstr "Додјела шеме"
+msgstr "Easy-PC / DesignSpark PCB датотеке"
 
 #: common/wildcards_and_files_ext.cpp:374
 #: eeschema/sch_io/target3001/sch_io_target3001.h:41
 #: pcbnew/pcb_io/target3001/pcb_io_target3001.h:41
-#, fuzzy
 msgid "TARGET 3001! project files"
-msgstr "Све датотеке KiCad пројекта"
+msgstr "TARGET 3001! датотеке пројекта"
 
 #: common/wildcards_and_files_ext.cpp:380
 #: eeschema/sch_io/orcad/sch_io_orcad.h:73
-#, fuzzy
 msgid "OrCAD Capture schematic files"
-msgstr "P-CAD датотеке шема"
+msgstr "OrCAD Capture шематске датотеке"
 
 #: common/wildcards_and_files_ext.cpp:386
 #: pcbnew/pcb_io/allegro/pcb_io_allegro.h:35
-#, fuzzy
 msgid "Allegro PCB files"
-msgstr "KiCad netlist фајлови"
+msgstr "Allegro PCB датотеке"
 
 #: common/wildcards_and_files_ext.cpp:392
 #: pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.h:356
@@ -16993,9 +16952,8 @@ msgid "SPICE netlist file"
 msgstr "SPICE netlist фајл"
 
 #: common/wildcards_and_files_ext.cpp:545
-#, fuzzy
 msgid "SPICE subcircuit model file"
-msgstr "Проблем са SPICE моделом"
+msgstr "Датотека SPICE модела поткола"
 
 #: common/wildcards_and_files_ext.cpp:551
 msgid "CadStar netlist file"
@@ -17516,43 +17474,36 @@ msgid "Deleted items via API"
 msgstr "Ставке обрисане путем API-ја"
 
 #: eeschema/api/api_handler_sch.cpp:2147 eeschema/sch_edit_frame.cpp:2003
-#, fuzzy
 msgid "Unable to rebuild schematic connectivity."
-msgstr "Није могуће учитати подешавања шеме."
+msgstr "Није могуће поново изградити повезаност шеме."
 
 #: eeschema/api/api_handler_sch.cpp:2837 eeschema/toolbars_sch_editor.cpp:435
-#, fuzzy
 msgid "Add Variant"
-msgstr "Додај линију..."
+msgstr "Додај варијанту"
 
 #: eeschema/api/api_handler_sch.cpp:2897
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:1157
 #: eeschema/sch_edit_frame.cpp:3427
-#, fuzzy
 msgid "Delete Variant"
-msgstr "Опције цртања"
+msgstr "Обриши варијанту"
 
 #: eeschema/api/api_handler_sch.cpp:2980
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:1237
 #: eeschema/sch_edit_frame.cpp:3528
-#, fuzzy
 msgid "Rename Variant"
-msgstr "Преименуј пројектну варијанту"
+msgstr "Преименуј варијанту"
 
 #: eeschema/api/api_handler_sch.cpp:3068 eeschema/sch_edit_frame.cpp:3594
-#, fuzzy
 msgid "Copy Variant"
-msgstr "Копирај пројектну варијанту"
+msgstr "Копирај варијанту"
 
 #: eeschema/api/api_handler_sch.cpp:3109 eeschema/sch_edit_frame.cpp:3341
-#, fuzzy
 msgid "Edit Variant Description"
 msgstr "Уреди опис варијанте"
 
 #: eeschema/api/api_handler_sch.cpp:3283
-#, fuzzy
 msgid "Placed symbol via API"
-msgstr "Залијепи"
+msgstr "Постављен симбол преко API-ја"
 
 #: eeschema/bom_plugins.cpp:45
 #, c-format
@@ -17616,13 +17567,12 @@ msgstr "Име конекције"
 #: eeschema/sch_connection.cpp:474 eeschema/sch_connection.cpp:483
 #, c-format
 msgid "Bus Alias %s Members"
-msgstr ""
+msgstr "Чланови алијаса магистрале „%s“"
 
 #: eeschema/connectivity/conn_presentation.cpp:114
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2685 pcbnew/pad.cpp:2304
 #: pcbnew/pcb_track.cpp:2901 pcbnew/tools/pcb_control.cpp:2786
 #: pcbnew/zone.cpp:1202
-#, fuzzy
 msgid "Resolved Netclass"
 msgstr "Разрешена класа мреже"
 
@@ -17657,21 +17607,25 @@ msgid ""
 "Discard Changes on the file in the Version Control panel, which drops your "
 "edits to it."
 msgstr ""
+"Шема је измењена на диску док сте је уређивали.\n"
+"\n"
+"Поновним учитавањем губите своје несачуване измене. Ако их задржите, ваше "
+"следеће чување ће преписати измене које су управо стигле. Да бисте их "
+"касније повратили, користите опцију „Одбаци измене“ (Discard Changes) за ту "
+"датотеку у панелу за контролу верзија, чиме ћете одбацити своје измене на "
+"њој."
 
 #: eeschema/cross-probing.cpp:685
-#, fuzzy
 msgid "Schematic Changed on Disk"
-msgstr "Шема је сачувана"
+msgstr "Шема је измењена на диску"
 
 #: eeschema/cross-probing.cpp:687 pcbnew/cross-probing.cpp:938
-#, fuzzy
 msgid "&Reload"
-msgstr "Поново учитај плочу"
+msgstr "Поново &учитај"
 
 #: eeschema/cross-probing.cpp:687 pcbnew/cross-probing.cpp:938
-#, fuzzy
 msgid "&Keep My Edits"
-msgstr "Задржи табулаторе"
+msgstr "Задржи &моје измене"
 
 #: eeschema/dialogs/dialog_annotate.cpp:108
 msgid "Annotation Messages:"
@@ -18476,278 +18430,259 @@ msgid "Re-detect potential net chains from the schematic"
 msgstr "Поново откријте потенцијалне ланце мрежа са шеме"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:142
-#, fuzzy
 msgid "(no nickname)"
-msgstr "Надимак генератора:"
+msgstr "(без надимка)"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:154
 msgid "The database password is missing or wrong."
-msgstr ""
+msgstr "Лозинка базе података недостаје или је нетачна."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:156
 msgid "The server rejected the user name or password."
-msgstr ""
+msgstr "Сервер је одбио корисничко име или лозинку."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:160
 msgid ""
 "Could not reach the database file; check that its drive or share is "
 "available."
 msgstr ""
+"Није могуће приступити датотеци базе података; проверите да ли је њен диск "
+"или дељени директоријум доступан."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:162
 msgid "Could not reach the database server; check that it is running."
 msgstr ""
+"Није могуће приступити серверу базе података; проверите да ли је покренут."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:169
 #, c-format
 msgid "The database file '%s' did not respond within %d second."
 msgid_plural "The database file '%s' did not respond within %d seconds."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Датотека базе података „%s“ није одговорила у року од %d секунде."
+msgstr[1] "Датотека базе података „%s“ није одговорила у року од %d секунде."
+msgstr[2] "Датотека базе података „%s“ није одговорила у року од %d секунди."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:176
 msgid "The server did not answer in time."
-msgstr ""
+msgstr "Сервер није одговорио на време."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:178
 #, c-format
 msgid "The server did not answer within %d second."
 msgid_plural "The server did not answer within %d seconds."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Сервер није одговорио у року од %d секунде."
+msgstr[1] "Сервер није одговорио у року од %d секунде."
+msgstr[2] "Сервер није одговорио у року од %d секунди."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:185
 msgid ""
 "The connection string names a data source or driver that is not configured."
 msgstr ""
+"Ниска за повезивање наводи извор података или драјвер који није конфигурисан."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:187
 #, c-format
 msgid "There is no ODBC data source named '%s'."
-msgstr ""
+msgstr "Не постоји ODBC извор података под називом „%s“."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:190
-#, fuzzy
 msgid "The ODBC driver for this data source is not installed."
-msgstr "KiCad језичка датотека за овај језик није инсталирана."
+msgstr "ODBC драјвер за овај извор података није инсталиран."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:192
-#, fuzzy
 msgid "The database file was not found."
-msgstr "Фајл '%s' није пронађен."
+msgstr "Датотека базе података није пронађена."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:194
 msgid "The database file is locked by another program."
-msgstr ""
+msgstr "Датотека базе података је закључана од стране другог програма."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:196
-#, fuzzy
 msgid "The Microsoft Access Database Engine is not installed."
-msgstr "KiCad језичка датотека за овај језик није инсталирана."
+msgstr "Microsoft Access Database Engine није инсталиран."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:198
 msgid "Microsoft Access databases can only be read on Windows."
-msgstr ""
+msgstr "Microsoft Access базе података се могу читати само на Windows-у."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:201
-#, fuzzy, c-format
+#, c-format
 msgid "This KiCad does not know the database type '%s'."
-msgstr "Ова инсталација KiCad-а нема омогућену подршку за API."
+msgstr "Овај KiCad не препознаје тип базе података „%s“."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:205
 msgid ""
 "A database in write-ahead log mode cannot be read safely from a network "
 "drive."
 msgstr ""
+"База података у режиму евидентирања унапред (write-ahead log) не може се "
+"безбедно читати са мрежног диска."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:210
-#, fuzzy
 msgid "Could not connect to the database."
-msgstr "Немогуће повезивање на удаљени репозиторијум: %s"
+msgstr "Није могуће повезати се са базом података."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:227
 #: eeschema/lib_symbol.cpp:3291 eeschema/symbol_editor/symbol_editor.cpp:1859
 #: pcbnew/dialogs/dialog_find_by_properties.cpp:347
-#, fuzzy
 msgid "Datasheet"
 msgstr "Технички лист"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:227
-#, fuzzy
 msgid "data sheet"
-msgstr "Технички лист"
+msgstr "технички лист"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:303
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:304
-#, fuzzy
 msgid "key"
-msgstr "Пречица на тастатури"
+msgstr "Тастер"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:304
-#, fuzzy
 msgid "id"
-msgstr "Cmd"
+msgstr "ИД"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:306
-#, fuzzy
 msgid "symbols"
-msgstr "симбол"
+msgstr "симболи"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:306
 msgid "symbol"
 msgstr "симбол"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:306
-#, fuzzy
 msgid "sym"
-msgstr "симбол"
+msgstr "сим"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:308
-#, fuzzy
 msgid "footprints"
-msgstr "Попуњавање зона"
+msgstr "отисци"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:308
 #: pcbnew/drc/drc_engine.cpp:2173
-#, fuzzy
 msgid "footprint"
-msgstr "Попуњавање зона"
+msgstr "отисак"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:308
-#, fuzzy
 msgid "fp"
-msgstr "f"
+msgstr "ФП"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:309
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:310
-#, fuzzy
 msgid "pin map"
-msgstr "Додај мапу пинова"
+msgstr "мапа пинова"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:310
 msgid "pins"
-msgstr ""
+msgstr "пинови"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:312
-#, fuzzy
 msgid "description"
-msgstr "Опис"
+msgstr "опис"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:312
 msgid "desc"
-msgstr ""
+msgstr "опис"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:314
-#, fuzzy
 msgid "keywords"
-msgstr "кључне ријечи"
+msgstr "кључне речи"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:314
 msgid "tags"
-msgstr ""
+msgstr "тагови"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:316
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:317
-#, fuzzy
 msgid "footprint filters"
-msgstr "Филтери отиска"
+msgstr "филтери отиска"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:317
-#, fuzzy
 msgid "fp filters"
-msgstr "Zip фајлови"
+msgstr "филтери отиска"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:319
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:320
 #: pcbnew/footprint.cpp:2716
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:1636
-#, fuzzy
 msgid "exclude from simulation"
-msgstr "Изузми из симулације"
+msgstr "изузми из симулације"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:320
-#, fuzzy
 msgid "exclude from sim"
-msgstr "Изузми из симулације"
+msgstr "изузми из симулације"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:322
 #: pcbnew/footprint.cpp:2713
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:1617
-#, fuzzy
 msgid "exclude from BOM"
-msgstr "Чисто"
+msgstr "изузми из спецификације материјала"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:324
-#, fuzzy
 msgid "exclude from board"
-msgstr "Изузми са плоче"
+msgstr "изузми са плоче"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:401
 #, c-format
 msgid "${CWD} is replaced by %s (the folder the file will be saved in)"
-msgstr ""
+msgstr "„${CWD}“ се замењује са %s (фасцикла у којој ће датотека бити сачувана)"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:404
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:798
 #, c-format
 msgid "${CWD} is replaced by %s"
-msgstr ""
+msgstr "„${CWD}“ се замењује са %s"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:411
-#, fuzzy
 msgid "This file could not be read and is shown read-only."
-msgstr "Фајл не може да се отвори."
+msgstr "Ова датотека се не може прочитати и приказана је само за читање."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:415
 msgid ""
 "This file was written by a newer version of KiCad and is shown read-only."
 msgstr ""
+"Ова датотека је уписана новијом верзијом KiCad-а и приказана је само за "
+"читање."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:420
 msgid ""
 "Choose a data source and click Test Connection, then add a library on the "
 "Libraries page."
 msgstr ""
+"Изаберите извор података и кликните на „Тестирај везу“, а затим додајте "
+"библиотеку на страници „Библиотеке“."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:452
 msgid "Database column the field reads its value from"
-msgstr ""
+msgstr "Колона базе података из које поље чита своју вредност"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:453
-#, fuzzy
 msgid "Name of the symbol field"
-msgstr "Остала поља за симболе"
+msgstr "Назив поља симбола"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:454
-#, fuzzy
 msgid "Show the field on the schematic when the symbol is placed"
-msgstr "Прикажи назив поља поред његове вредности"
+msgstr "Прикажи поље на шеми када се симбол постави"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:455
-#, fuzzy
 msgid "Show the field as a column in the symbol chooser"
-msgstr "Избриши поља која нису у библиотеци"
+msgstr "Прикажи поље као колону у бирачу симбола"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:456
-#, fuzzy
 msgid "Show the field name before its value"
-msgstr "Прикажи назив поља поред његове вредности"
+msgstr "Прикажи назив поља пре његове вредности"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:457
 msgid "Take position and style from the symbol's own field of the same name"
-msgstr ""
+msgstr "Преузми позицију и стил из сопственог поља симбола истог назива"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:473
-#, fuzzy
 msgid "New Database Library"
-msgstr "Подешавања библиотеке базе података"
+msgstr "Нова библиотека базе података"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:474
-#, fuzzy, c-format
+#, c-format
 msgid "Database Library Settings (%s)"
-msgstr "Подешавања библиотеке базе података"
+msgstr "Подешавања библиотеке базе података (%s)"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:649
 msgid ""
@@ -18756,58 +18691,62 @@ msgid ""
 "\n"
 "Check 'Save password in the library file' to keep it there instead."
 msgstr ""
+"Лозинка се не може сачувати у системском привеску кључева, за шта је "
+"потребно корисничко име и покренут сервис привеска кључева.\n"
+"\n"
+"Означите „Сачувај лозинку у датотеци библиотеке“ да бисте је уместо тога "
+"тамо задржали."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:676
-#, fuzzy, c-format
+#, c-format
 msgid "Could not save '%s'."
-msgstr "Немогуће учитати датотеку:  %s"
+msgstr "Није могуће сачувати „%s“."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:713
-#, fuzzy, c-format
+#, c-format
 msgid "Library '%s' needs a table and a key column."
-msgstr "Библиотека „%s” је само за читање."
+msgstr "Библиотеци „%s“ су потребни табела и кључна колона."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:718
-#, fuzzy, c-format
+#, c-format
 msgid "Library '%s' needs a table."
-msgstr "Библиотека „%s” је само за читање."
+msgstr "Библиотеци „%s“ је потребна табела."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:723
-#, fuzzy, c-format
+#, c-format
 msgid "Library '%s' needs a key column."
-msgstr "Библиотека '%s' није пронађена."
+msgstr "Библиотеци „%s“ је потребна кључна колона."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:728
-#, fuzzy, c-format
+#, c-format
 msgid "More than one library is named '%s'."
-msgstr "Попуњавање зона"
+msgstr "Више од једне библиотеке носи назив „%s“."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:769
 #: eeschema/sch_io/database/sch_io_database.h:65
-#, fuzzy
 msgid "KiCad database library files"
-msgstr "KiCad датотеке библиотеке базе података"
+msgstr "Датотеке KiCad библиотека база података"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:775
-#, fuzzy
 msgid "Save Database Library"
-msgstr "Подешавања библиотеке базе података"
+msgstr "Сачувај библиотеку базе података"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:788
-#, fuzzy, c-format
+#, c-format
 msgid "Overwrite '%s'?"
-msgstr "Препиши преко"
+msgstr "Преписати „%s“?"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:811
 msgid ""
 "The data source uses ${CWD} and was tested again in the folder you chose. "
 "Check the result, then click OK to save."
 msgstr ""
+"Извор података користи „${CWD}“ и поново је тестиран у фасцикли коју сте "
+"изабрали. Проверите резултат, а затим кликните на „У реду“ да бисте сачували."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:840
-#, fuzzy
 msgid "Save the new database library before closing?"
-msgstr "Сачувати измене у '%s' пре затварања?"
+msgstr "Сачувати нову библиотеку базе података пре затварања?"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:841
 #: eeschema/sch_edit_frame.cpp:1261
@@ -18818,180 +18757,172 @@ msgstr "Сачувати измене у '%s' пре затварања?"
 #: eeschema/symbol_editor/symbol_editor.cpp:1775
 #: kicad/dialogs/panel_jobset.cpp:879 pagelayout_editor/pl_editor_frame.cpp:432
 #: pcbnew/footprint_edit_frame.cpp:1384 pcbnew/pcb_edit_frame.cpp:1725
-#, fuzzy, c-format
+#, c-format
 msgid "Save changes to '%s' before closing?"
-msgstr "Сачувати измене у '%s' пре затварања?"
+msgstr "Сачувати измене у „%s“ пре затварања?"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:938
-#, fuzzy
 msgid "Not configured on this computer"
-msgstr "Није подешено"
+msgstr "Није конфигурисано на овом рачунару"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:943
-#, fuzzy, c-format
+#, c-format
 msgid "Driver: %s"
-msgstr "Грешка: %s"
+msgstr "Драјвер: %s"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:967
-#, fuzzy
 msgid "Access (unavailable)"
-msgstr "Доступно:"
+msgstr "Приступ (недоступан)"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:967
-#, fuzzy
 msgid "Access"
-msgstr "Прихвати"
+msgstr "Приступ"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:977
 msgid "ODBC"
-msgstr ""
+msgstr "ОДБЦ"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:978
 msgid "SQLite"
-msgstr ""
+msgstr "SQLite"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:995
-#, fuzzy, c-format
+#, c-format
 msgid "Unknown (%s)"
-msgstr "Непознато"
+msgstr "Непознато (%s)"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:1119
 msgid "The file is tried when typing pauses."
-msgstr ""
+msgstr "Датотека се тестира када се куцање паузира."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:1130
-#, fuzzy
 msgid "Select the database file"
-msgstr "Изабери фајл"
+msgstr "Изаберите датотеку базе података"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:1131
 msgid ""
 "SQLite databases (*.sqlite;*.sqlite3;*.db)|*.sqlite;*.sqlite3;*.db|Access "
 "databases (*.accdb;*.mdb)|*.accdb;*.mdb|All files|*"
 msgstr ""
+"SQLite базе података (.sqlite;.sqlite3;.db)|.sqlite;.sqlite3;.db|Access базе "
+"података (.accdb;.mdb)|.accdb;.mdb|Све датотеке|*"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:1175
 msgid "Data source changed; click Test Connection to apply it."
 msgstr ""
+"Извор података је измењен; кликните на „Тестирај везу“ да бисте га применили."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:1203
-#, fuzzy
 msgid "Connection attempt stopped."
-msgstr "Име конекције"
+msgstr "Покушај повезивања је заустављен."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:1285
-#, fuzzy
 msgid "No data source configured."
-msgstr "upstream грана није конфигурисана."
+msgstr "Ниједан извор података није конфигурисан."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:1286
-#, fuzzy
 msgid "No database file chosen."
-msgstr "Прикажи"
+msgstr "Није изабрана ниједна датотека базе података."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:1308
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2458
-#, fuzzy
 msgid "Connecting..."
-msgstr "Конекција"
+msgstr "Повезивање..."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:1309
-#, fuzzy, c-format
+#, c-format
 msgid "Connecting to %s..."
-msgstr "Повежи %s пин %s до %s."
+msgstr "Повезивање са %s..."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:1311
 msgid "Stop"
-msgstr ""
+msgstr "Стоп"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:1363
-#, fuzzy, c-format
+#, c-format
 msgid "Connected; %zu table or view found."
 msgid_plural "Connected; %zu tables and views found."
-msgstr[0] "Угнијеждена таблеа '%s' није пронађена."
-msgstr[1] "Угнијеждена таблеа '%s' није пронађена."
-msgstr[2] "Угнијеждена таблеа '%s' није пронађена."
+msgstr[0] "Повезано; пронађена је %zu табела или преглед."
+msgstr[1] "Повезано; пронађене су %zu табеле или прегледа."
+msgstr[2] "Повезано; пронађено је %zu табела или прегледа."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2088
 msgid "<key>"
-msgstr ""
+msgstr "<&тастер>"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2096
-#, fuzzy, c-format
+#, c-format
 msgid "Symbols appear as %s"
-msgstr "Симбол %s [%s]"
+msgstr "Симболи се појављују као %s"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2115
 msgid "Choose a library on the Libraries page to see its table."
 msgstr ""
+"Изаберите библиотеку на страници „Библиотеке“ да бисте видели њену табелу."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2121
-#, fuzzy
 msgid "No rows loaded."
-msgstr "Подножје није учитано."
+msgstr "Нема учитаних редова."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2121
-#, fuzzy
 msgid "Not connected."
-msgstr "Није повезано"
+msgstr "Није повезано."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2143
-#, fuzzy, c-format
+#, c-format
 msgid "field '%s'"
-msgstr "Поље %s '%s'"
+msgstr "поље '%s'"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2152
 #, c-format
 msgid "%zu row"
 msgid_plural "%zu rows"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "%zu ред"
+msgstr[1] "%zu реда"
+msgstr[2] "%zu редова"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2154
 #, c-format
 msgid "first %zu row"
 msgid_plural "first %zu rows"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "првих %zu ред"
+msgstr[1] "прва %zu реда"
+msgstr[2] "првих %zu редова"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2156
 #, c-format
 msgid "Library '%s', table '%s', %s. Click a column header to map it."
 msgstr ""
+"Библиотека „%s“, табела „%s“, %s. Кликните на заглавље колоне да бисте је "
+"мапирали."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2178
-#, fuzzy
 msgid "Remove Field Mapping"
-msgstr "&Преименуј фајл..."
+msgstr "Уклони мапирање поља"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2178
-#, fuzzy
 msgid "Map as Field"
-msgstr "Уреди %s поље"
+msgstr "Мапирај као поље"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2187
-#, fuzzy, c-format
+#, c-format
 msgid "Use for %s"
-msgstr "%s, %s, или %s"
+msgstr "Користи за %s"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2337
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2464
-#, fuzzy
 msgid "Choose a table."
-msgstr "Изабери слику"
+msgstr "Изабери табелу."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2377
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2483
-#, fuzzy
 msgid "Choose a key column."
-msgstr "Изабери слику"
+msgstr "Изабери кључ колону."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2381
-#, fuzzy, c-format
+#, c-format
 msgid "Column '%s' is not in table '%s'."
-msgstr "Директоријум '%s' није доступан за упис."
+msgstr "Колона „%s“ се не налази у табели „%s“."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2388
 #, c-format
@@ -19002,43 +18933,52 @@ msgid_plural ""
 "'%s' repeats in %zu of the first %zu rows, and parts that share a key hide "
 "each other. Choose a column with a unique value per part."
 msgstr[0] ""
+"„%s“ се понавља у %zu од првих %zu ред, а делови који деле исти кључ "
+"међусобно се преклапају. Изаберите колону која има јединствену вредност за "
+"сваки део."
 msgstr[1] ""
+"„%s“ се понавља у %zu од прва %zu реда, а делови који деле исти кључ "
+"међусобно се преклапају. Изаберите колону која има јединствену вредност за "
+"сваки део."
 msgstr[2] ""
+"„%s“ се понавља у %zu од првих %zu редова, а делови који деле исти кључ "
+"међусобно се преклапају. Изаберите колону која има јединствену вредност за "
+"сваки део."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2455
 msgid "Add a library on the Libraries page to preview it."
 msgstr ""
+"Додајте библиотеку на страницу „Библиотеке“ да бисте могли да је прегледате."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2461
-#, fuzzy
 msgid "Not connected to a database."
-msgstr "Нема везе са базом података"
+msgstr "Није повезано са базом података."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2468
-#, fuzzy, c-format
+#, c-format
 msgid "Could not read table '%s'."
-msgstr "Немогуће учитати датотеку:  %s"
+msgstr "Није могуће прочитати табелу „%s“."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2485
-#, fuzzy, c-format
+#, c-format
 msgid "Key column '%s' is not in table '%s'."
-msgstr "Директоријум '%s' није доступан за упис."
+msgstr "Колона са кључем „%s“ не постоји у табели „%s“."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2488
-#, fuzzy, c-format
+#, c-format
 msgid "%zu symbol."
 msgid_plural "%zu symbols."
-msgstr[0] "Групни симболи"
-msgstr[1] "Групни симболи"
-msgstr[2] "Групни симболи"
+msgstr[0] "%zu симбол."
+msgstr[1] "%zu симбола."
+msgstr[2] "%zu симбола."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2490
 #, c-format
 msgid "%zu symbol from the first %zu rows."
 msgid_plural "%zu symbols from the first %zu rows."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "%zu симбол из првих %zu ред."
+msgstr[1] "%zu симбол из прва %zu реда."
+msgstr[2] "%zu симбол из првих %zu редова."
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:55
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:60
@@ -19046,6 +18986,8 @@ msgid ""
 "Names the contents of this file. The nickname shown in the symbol library "
 "table is set in the library table, not here."
 msgstr ""
+"Именује садржај ове датотеке. Надимак приказан у табели библиотека симбола "
+"подешава се у самој табели библиотека, а не овде."
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:67
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:72
@@ -19053,31 +18995,34 @@ msgid ""
 "Describes the contents of this file. The nickname shown in the symbol "
 "library table is set in the library table, not here."
 msgstr ""
+"Описује садржај ове датотеке. Надимак приказан у табели библиотека симбола "
+"подешава се у самој табели библиотека, а не овде."
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:83
-#, fuzzy
 msgid "Data Source"
-msgstr "Извор"
+msgstr "Извор података"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:92
-#, fuzzy
 msgid "Database type:"
-msgstr "Технички лист"
+msgstr "Тип базе података:"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:99
 msgid "The kind of database this library reads. Every kind is read only."
 msgstr ""
+"Врста базе података из које ова библиотека чита податке. Све врсте база "
+"података су доступне само за читање."
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:103
-#, fuzzy
 msgid "Database file:"
-msgstr "Грешка у ребазирању на крају: %s"
+msgstr "Датотека базе података:"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:111
 msgid ""
 "A file in the same folder as the library file, or below it, is stored "
 "relative to it."
 msgstr ""
+"Датотека која се налази у истој фасцикли као и датотека библиотеке или у "
+"некој од њених подфасцикли чува се као релативна путања у односу на њу."
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:116
 #: pcb_calculator/calculator_panels/panel_regulator_base.cpp:98
