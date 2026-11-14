@@ -362,6 +362,12 @@ void FILTER_COMBOPOPUP::onKeyDown( wxKeyEvent& aEvent )
 
     // Everything else goes to the filter textbox
     default:
+        if( aEvent.ControlDown() || aEvent.CmdDown() )
+        {
+            aEvent.Skip();
+            return;
+        }
+
         if( !m_filterCtrl->HasFocus() )
         {
             doSetFocus( m_filterCtrl );
