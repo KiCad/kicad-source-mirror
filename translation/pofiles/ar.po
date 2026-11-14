@@ -9,8 +9,9 @@ msgstr ""
 "Project-Id-Version: KiCad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:00-0700\n"
-"PO-Revision-Date: 2026-04-30 19:09+0000\n"
-"Last-Translator: Troy <radiohotline@disroot.org>\n"
+"PO-Revision-Date: 2026-11-15 01:46+0000\n"
+"Last-Translator: Ahmed Rasnaama "
+"<ahmedrasnaama@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Arabic <https://hosted.weblate.org/projects/kicad/v10/ar/>\n"
 "Language: ar\n"
 "MIME-Version: 1.0\n"
@@ -18,7 +19,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
 "&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
-"X-Generator: Weblate 5.17.1\n"
+"X-Generator: Weblate 2026.12.dev0\n"
 
 #: 3d-viewer/3d_cache/3d_plugin_manager.cpp:58
 #: common/dialogs/panel_embedded_files.cpp:383
@@ -2038,7 +2039,7 @@ msgstr "تعديل من API"
 #: common/api/api_plugin.cpp:60
 #, c-format
 msgid "invalid plugin configuration at '%s': %s"
-msgstr ""
+msgstr "إعدادات المكون الإضافي غير صالحة في '%s':%s"
 
 #: common/api/api_plugin.cpp:80
 #, c-format
@@ -2046,9 +2047,8 @@ msgid "invalid plugin runtime: %s"
 msgstr "اسم طرف غير صالح: %s"
 
 #: common/api/api_plugin.cpp:112
-#, fuzzy
 msgid "could not read plugin configuration file"
-msgstr "تعذّر الوصول إلى تكوين المستودع"
+msgstr "تعذر قراءة ملف تكوين الملحق"
 
 #: common/api/api_plugin.cpp:132
 #, c-format
@@ -2061,14 +2061,14 @@ msgid "missing or invalid required keys: %s"
 msgstr "قيمة نطاق درجة الحرارة مفقودة أو غير صالحة: %s"
 
 #: common/api/api_plugin.cpp:174
-#, fuzzy, c-format
+#, c-format
 msgid "identifier '%s' is invalid"
-msgstr "معرّف مكتبة الرمز %s غير صالح."
+msgstr "المعرّف '%s' غير صالح"
 
 #: common/api/api_plugin.cpp:201
-#, fuzzy, c-format
+#, c-format
 msgid "actions section is invalid: %s"
-msgstr "فشل الاتصال بقاعدة البيانات: %s"
+msgstr "قسم الإجراءات غير صالح: %s"
 
 #: common/api/api_plugin_manager.cpp:101
 #, fuzzy, c-format
@@ -2076,46 +2076,43 @@ msgid "Plugin action '%s': %s"
 msgstr "خيارات الإضافة"
 
 #: common/api/api_plugin_manager.cpp:112
-#, fuzzy, c-format
+#, c-format
 msgid "Plugin '%s': %s"
-msgstr "الإضافات (%d)"
+msgstr "الملحق '%s':%s"
 
 #: common/api/api_plugin_manager.cpp:127
-#, fuzzy, c-format
+#, c-format
 msgid "exited with code %d"
-msgstr "فشلت العملية برمز خروج %d"
+msgstr "تم الخروج بالرمز %d"
 
 #: common/api/api_plugin_manager.cpp:428 common/api/api_plugin_manager.cpp:824
 #: common/api/api_plugin_manager.cpp:922
-#, fuzzy
 msgid "missing plugin environment"
-msgstr "إعادة إنشاء بيئة الإضافة"
+msgstr "بيئة المكونات الإضافية مفقودة"
 
 #: common/api/api_plugin_manager.cpp:437
-#, fuzzy, c-format
+#, c-format
 msgid "entrypoint '%s' could not be read"
-msgstr "تعذّر إنشاء الملف '%s'."
+msgstr "تعذر قراءة نقطة الدخول '%s'"
 
 #: common/api/api_plugin_manager.cpp:484
-#, fuzzy
 msgid "process could not be created"
-msgstr "تعذّر إنشاء العملية"
+msgstr "تعذر إنشاء العملية"
 
 #: common/api/api_plugin_manager.cpp:529
-#, fuzzy, c-format
+#, c-format
 msgid "entrypoint '%s' is not executable"
-msgstr "الدليل '%s' غير قابل للكتابة."
+msgstr "نقطة الدخول '%s' غير قابلة للتنفيذ"
 
 #: common/api/api_plugin_manager.cpp:577
-#, fuzzy
 msgid "could not launch plugin"
-msgstr "تعذّر استخدام OpenGL"
+msgstr "تعذر تشغيل الملحق"
 
 #: common/api/api_plugin_manager.cpp:788 common/api/api_plugin_manager.cpp:884
 #: common/api/api_plugin_manager.cpp:988
-#, fuzzy, c-format
+#, c-format
 msgid "error code %d"
-msgstr "رمز الخطأ: %d"
+msgstr "رمز الخطأ %d"
 
 #: common/api/api_plugin_manager.cpp:790 common/api/api_plugin_manager.cpp:886
 #: common/api/api_plugin_manager.cpp:990
@@ -2124,9 +2121,8 @@ msgid "could not create plugin environment: %s"
 msgstr "إعادة إنشاء بيئة الإضافة: %s"
 
 #: common/api/api_plugin_manager.cpp:931
-#, fuzzy
 msgid "requirements.txt could not be read"
-msgstr "تعذّر إنشاء العملية"
+msgstr "تعذر قراءة ملف requirements.txt"
 
 #: common/background_jobs_monitor.cpp:98
 msgid "Background Jobs"
