@@ -5,13 +5,15 @@
 # Morad Tamer <Morad.TFarouk@gmail.com>, 2025, 2026.
 # Hesham Eina Abdalla <hesham.eina@gmail.com>, 2025, 2026.
 # Troy <radiohotline@disroot.org>, 2026.
+# Ahmed Rasnaama <ahmedrasnaama@users.noreply.hosted.weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: KiCad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-04-30 02:01+0000\n"
-"Last-Translator: Troy <radiohotline@disroot.org>\n"
+"PO-Revision-Date: 2026-11-15 01:46+0000\n"
+"Last-Translator: Ahmed Rasnaama "
+"<ahmedrasnaama@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Arabic <https://hosted.weblate.org/projects/kicad/master-"
 "source/ar/>\n"
 "Language: ar\n"
@@ -20,7 +22,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
 "&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
-"X-Generator: Weblate 5.17.1-dev\n"
+"X-Generator: Weblate 2026.12.dev0\n"
 
 #: 3d-viewer/3d_cache/3d_plugin_manager.cpp:54
 #: common/dialogs/panel_embedded_files.cpp:379
@@ -153,14 +155,13 @@ msgid "Loading 3D models..."
 msgstr "جار تحميل النماذج ثلاثية الأبعاد..."
 
 #: 3d-viewer/3d_rendering/opengl/create_scene.cpp:1156
-#, fuzzy, c-format
+#, c-format
 msgid "Load completed in %.3f s"
-msgstr "تجميع الأطراف المحددة"
+msgstr "اكتمل التحميل في %.3f ثانية"
 
 #: 3d-viewer/3d_rendering/opengl/create_scene.cpp:1229
-#, fuzzy
 msgid "Stopping background load..."
-msgstr "طباعة لون الخلفية"
+msgstr "إيقاف التحميل في الخلفية..."
 
 #: 3d-viewer/3d_rendering/opengl/create_scene.cpp:1931
 #: eeschema/libraries/legacy_symbol_library.cpp:515
@@ -193,32 +194,29 @@ msgid "Loading..."
 msgstr "جار التحميل..."
 
 #: 3d-viewer/3d_rendering/raytracing/create_scene.cpp:443
-#, fuzzy
 msgid "Building hit-test scene..."
-msgstr "بناء تعبئات المناطق..."
+msgstr "بناء مشهد اختبار التصادم..."
 
 #: 3d-viewer/3d_rendering/raytracing/create_scene.cpp:445
 msgid "Load Raytracing: board"
 msgstr "تحميل التتبع الضوئي: اللوحة"
 
 #: 3d-viewer/3d_rendering/raytracing/create_scene.cpp:679
-#, fuzzy
 msgid "Building hit-test scene: layers..."
-msgstr "بناء تعبئات المناطق..."
+msgstr "بناء مشهد اختبار التصادم: طبقات..."
 
 #: 3d-viewer/3d_rendering/raytracing/create_scene.cpp:681
 msgid "Load Raytracing: layers"
 msgstr "تحميل التتبع الضوئي: الطبقات"
 
 #: 3d-viewer/3d_rendering/raytracing/create_scene.cpp:927
-#, fuzzy
 msgid "Building hit-test scene: 3D models..."
-msgstr "جارٍ تحميل نماذج المكوّنات ثلاثية الأبعاد..."
+msgstr "بناء مشهد اختبار الاصطدام: نماذج ثلاثية الأبعاد..."
 
 #: 3d-viewer/3d_rendering/raytracing/create_scene.cpp:1124
 #, c-format
 msgid "Hit-test scene ready in %.3f s"
-msgstr ""
+msgstr "مشهد اختبار التصادم جاهز في %.3f ثانية"
 
 #: 3d-viewer/3d_rendering/raytracing/create_scene.cpp:1128
 #, c-format
@@ -408,13 +406,12 @@ msgid "Render current view using Raytracing"
 msgstr "تصيير العرض الحالي باستخدام التتبع الضوئي"
 
 #: 3d-viewer/3d_viewer/tools/eda_3d_actions.cpp:63
-#, fuzzy
 msgid "Show parts without 3D model"
-msgstr "عرض الوسادات في وضع الإطار"
+msgstr "عرض الأجزاء بدون نموذج ثلاثي الأبعاد"
 
 #: 3d-viewer/3d_viewer/tools/eda_3d_actions.cpp:64
 msgid "Display a placeholder for footprints with missing 3D models"
-msgstr ""
+msgstr "اعرض مكانًا مخصصًا لآثار الأقدام التي تفتقر إلى نماذج ثلاثية الأبعاد"
 
 #: 3d-viewer/3d_viewer/tools/eda_3d_actions.cpp:70
 msgid "Copy 3D image to clipboard"
@@ -714,24 +711,20 @@ msgid "Show user ECO2 layer"
 msgstr "إظهار طبقة ECO2 للمستخدم"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:79
-#, fuzzy
 msgid "Show front fabrication layer"
-msgstr "إطارات الوسادات على طبقات التصنيع"
+msgstr "عرض طبقة التصنيع الأمامية"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:80
-#, fuzzy
 msgid "Show back fabrication layer"
-msgstr "إطارات الوسادات على طبقات التصنيع"
+msgstr "طبقة تصنيع خلفية للعرض"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:81
-#, fuzzy
 msgid "Show front courtyard layer"
-msgstr "تتداخل أحرام المكوّنات"
+msgstr "عرض طبقة الفناء الأمامي"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:82
-#, fuzzy
 msgid "Show back courtyard layer"
-msgstr "تتداخل أحرام المكوّنات"
+msgstr "إظهار طبقة الفناء الخلفي"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:83
 msgid "Show user defined layer 1"
@@ -1052,14 +1045,12 @@ msgid "Hide All Copper Layers"
 msgstr "إخفاء جميع طبقات النحاس"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:281
-#, fuzzy
 msgid "Show All Inner Layers"
-msgstr "إظهار الطبقات الداخلية فقط"
+msgstr "عرض جميع الطبقات الداخلية"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:282
-#, fuzzy
 msgid "Hide All Inner Layers"
-msgstr "إخفاء جميع طبقات النحاس"
+msgstr "إخفاء جميع الطبقات الداخلية"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:668
 msgid "Left double click or middle click to change color"
@@ -1076,9 +1067,9 @@ msgid "Show or hide %s"
 msgstr "عرض أو إخفاء %s"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:760
-#, fuzzy, c-format
+#, c-format
 msgid "Show %s"
-msgstr "إظهار الصفحة %s"
+msgstr "عرض %s"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:837
 #: pcbnew/widgets/appearance_controls.cpp:2758
@@ -1229,9 +1220,8 @@ msgid "Width:"
 msgstr "العرض:"
 
 #: 3d-viewer/dialogs/dialog_export_3d_image.cpp:91
-#, fuzzy
 msgid "Lock/unlock aspect ratio"
-msgstr "قفل أو فتح قفل العناصر المحددة"
+msgstr "نسبة العرض إلى الارتفاع عند القفل/الفتح"
 
 #: 3d-viewer/dialogs/dialog_export_3d_image.cpp:97
 #: common/dialogs/panel_gal_options_base.cpp:57
@@ -1748,22 +1738,21 @@ msgid "Align"
 msgstr "محاذاة"
 
 #: 3d-viewer/dialogs/panel_preview_3d_model.cpp:592
-#, fuzzy
 msgid "Cancel alignment"
-msgstr "المحاذاة الرأسية"
+msgstr "إلغاء المحاذاة"
 
 #: 3d-viewer/dialogs/panel_preview_3d_model.cpp:596
 msgid "Click the model face that sits on the board. Press Esc to cancel."
-msgstr ""
+msgstr "انقر على وجه النموذج الموجود على اللوحة. اضغط على زر Esc للإلغاء."
 
 #: 3d-viewer/dialogs/panel_preview_3d_model.cpp:629
 msgid "Click the footprint pad for that contact. Press Esc to cancel."
-msgstr ""
+msgstr "انقر على لوحة البصمة الخاصة بهذا الاتصال. اضغط على زر Esc للإلغاء."
 
 #: 3d-viewer/dialogs/panel_preview_3d_model.cpp:730
 #, c-format
 msgid "Solution %d of %d, press Align to cycle."
-msgstr ""
+msgstr "الحل %d من %d، اضغط على محاذاة للتكرار."
 
 #: 3d-viewer/dialogs/panel_preview_3d_model.cpp:1170
 msgid "3D Preview Options"
@@ -1854,7 +1843,7 @@ msgstr "معاينة"
 
 #: 3d-viewer/dialogs/panel_preview_3d_model_base.cpp:186
 msgid "Align a STEP model face to a footprint pad"
-msgstr ""
+msgstr "قم بمحاذاة وجه نموذج STEP مع لوحة بصمة القدم"
 
 #: 3d-viewer/dialogs/panel_preview_3d_model_base.cpp:213
 msgid ""
@@ -1875,7 +1864,7 @@ msgstr "تعديل من API"
 #: common/api/api_plugin.cpp:58
 #, c-format
 msgid "invalid plugin configuration at '%s': %s"
-msgstr ""
+msgstr "إعدادات المكون الإضافي غير صالحة في '%s':%s"
 
 #: common/api/api_plugin.cpp:73
 #, c-format
@@ -1883,9 +1872,8 @@ msgid "invalid plugin runtime: %s"
 msgstr "اسم طرف غير صالح: %s"
 
 #: common/api/api_plugin.cpp:105
-#, fuzzy
 msgid "could not read plugin configuration file"
-msgstr "تعذّر الوصول إلى تكوين المستودع"
+msgstr "تعذر قراءة ملف تكوين الملحق"
 
 #: common/api/api_plugin.cpp:123
 #, c-format
@@ -1898,87 +1886,80 @@ msgid "missing or invalid required keys: %s"
 msgstr "قيمة نطاق درجة الحرارة مفقودة أو غير صالحة: %s"
 
 #: common/api/api_plugin.cpp:168
-#, fuzzy, c-format
+#, c-format
 msgid "identifier '%s' is invalid"
-msgstr "معرّف مكتبة الرمز %s غير صالح."
+msgstr "المعرّف '%s' غير صالح"
 
 #: common/api/api_plugin.cpp:195
-#, fuzzy, c-format
+#, c-format
 msgid "actions section is invalid: %s"
-msgstr "فشل الاتصال بقاعدة البيانات: %s"
+msgstr "قسم الإجراءات غير صالح: %s"
 
 #: common/api/api_plugin_manager.cpp:102 common/api/api_plugin_manager.cpp:148
 #: pcbnew/footprint_wizard.cpp:118
-#, fuzzy, c-format
+#, c-format
 msgid "Plugin action '%s'"
-msgstr "خيارات الإضافة"
+msgstr "إجراء الملحق '%s'"
 
 #: common/api/api_plugin_manager.cpp:114
-#, fuzzy, c-format
+#, c-format
 msgid "Plugin '%s': %s"
-msgstr "الإضافات (%d)"
+msgstr "الملحق '%s':%s"
 
 #: common/api/api_plugin_manager.cpp:126
-#, fuzzy, c-format
+#, c-format
 msgid "Error loading plugin '%s'"
-msgstr "خطأ في تحميل المكتبة '%s'"
+msgstr "حدث خطأ أثناء تحميل الملحق '%s'"
 
 #: common/api/api_plugin_manager.cpp:149
-#, fuzzy, c-format
+#, c-format
 msgid "exited with code %d"
-msgstr "فشلت العملية برمز خروج %d"
+msgstr "تم الخروج بالرمز %d"
 
 #: common/api/api_plugin_manager.cpp:454
-#, fuzzy
 msgid "action is not registered"
-msgstr "تحديد الطبقة مطلوب."
+msgstr "لم يتم تسجيل الإجراء"
 
 #: common/api/api_plugin_manager.cpp:488
-#, fuzzy
 msgid "missing plugin environment"
-msgstr "إعادة إنشاء بيئة الإضافة"
+msgstr "بيئة المكونات الإضافية مفقودة"
 
 #: common/api/api_plugin_manager.cpp:497
-#, fuzzy, c-format
+#, c-format
 msgid "entrypoint '%s' could not be read"
-msgstr "تعذّر إنشاء الملف '%s'."
+msgstr "تعذر قراءة نقطة الدخول '%s'"
 
 #: common/api/api_plugin_manager.cpp:566
-#, fuzzy
 msgid "process could not be created"
-msgstr "تعذّر إنشاء العملية"
+msgstr "تعذر إنشاء العملية"
 
 #: common/api/api_plugin_manager.cpp:610
-#, fuzzy, c-format
+#, c-format
 msgid "entrypoint '%s' is not executable"
-msgstr "الدليل '%s' غير قابل للكتابة."
+msgstr "نقطة الدخول '%s' غير قابلة للتنفيذ"
 
 #: common/api/api_plugin_manager.cpp:697
-#, fuzzy
 msgid "could not launch plugin"
-msgstr "تعذّر إعادة تحميل معالج البصمات"
+msgstr "تعذر تشغيل الملحق"
 
 #: common/api/api_plugin_manager.cpp:934 common/api/api_plugin_manager.cpp:1032
 #: common/api/api_plugin_manager.cpp:1145
-#, fuzzy, c-format
+#, c-format
 msgid "error code %d"
-msgstr "رمز الخطأ: %d"
+msgstr "رمز الخطأ %d"
 
 #: common/api/api_plugin_manager.cpp:937 common/api/api_plugin_manager.cpp:1035
 #: common/api/api_plugin_manager.cpp:1148
-#, fuzzy
 msgid "Could not create plugin environment"
-msgstr "إعادة إنشاء بيئة الإضافة: %s"
+msgstr "تعذر إنشاء بيئة المكون الإضافي"
 
 #: common/api/api_plugin_manager.cpp:968 common/api/api_plugin_manager.cpp:1069
-#, fuzzy
 msgid "Missing plugin environment"
-msgstr "إعادة إنشاء بيئة الإضافة"
+msgstr "بيئة المكونات الإضافية مفقودة"
 
 #: common/api/api_plugin_manager.cpp:1081
-#, fuzzy
 msgid "requirements.txt could not be read"
-msgstr "تعذّر إنشاء العملية"
+msgstr "تعذر قراءة ملف requirements.txt"
 
 #: common/api/python_manager.cpp:158
 msgid "Process could not be created"
@@ -1993,25 +1974,25 @@ msgid "Error allocating memory for potrace bitmap"
 msgstr "خطأ في تخصيص الذاكرة للخريطة النقطية لـ potrace"
 
 #: common/bitmap_tracing.cpp:180
-#, fuzzy, c-format
+#, c-format
 msgid "Error allocating parameters: %s"
-msgstr "خطأ في تحميل البصمة: %s"
+msgstr "خطأ في تخصيص المعاملات: %s"
 
 #: common/bitmap_tracing.cpp:200
-#, fuzzy, c-format
+#, c-format
 msgid "Error tracing bitmap: %s"
-msgstr "خطأ في قراءة الصورة %s."
+msgstr "خطأ في تتبع الصورة النقطية: %s"
 
 #: common/bitmap_tracing.cpp:281
-#, fuzzy, c-format
+#, c-format
 msgid "%d region of the image could not be traced."
 msgid_plural "%d regions of the image could not be traced."
-msgstr[0] "تعذّر طرح بعض المضلعات."
-msgstr[1] "تعذّر طرح بعض المضلعات."
-msgstr[2] "تعذّر طرح بعض المضلعات."
-msgstr[3] "تعذّر طرح بعض المضلعات."
-msgstr[4] "تعذّر طرح بعض المضلعات."
-msgstr[5] "تعذّر طرح بعض المضلعات."
+msgstr[0] "تعذر تتبع المنطقة %d من الصورة."
+msgstr[1] "تعذر تتبع المنطقة %d من الصورة."
+msgstr[2] "تعذر تتبع المناطق %d من الصورة."
+msgstr[3] "تعذر تتبع المناطق %d من الصورة."
+msgstr[4] "تعذر تتبع المناطق %d من الصورة."
+msgstr[5] "تعذر تتبع المناطق %d من الصورة."
 
 #: common/column_formatter.cpp:27
 msgid "True"
@@ -2170,58 +2151,61 @@ msgstr "&لا"
 
 #: common/database/access_engine_mutex.cpp:42
 msgid "The Access database engine is busy with another library"
-msgstr ""
+msgstr "محرك قاعدة بيانات Access مشغول بمكتبة أخرى"
 
 #: common/database/ace_backend.cpp:1633
 msgid ""
 "still checking for the Microsoft Access Database Engine; try again in a "
 "moment"
 msgstr ""
+"لا يزال البحث جارياً عن محرك قاعدة بيانات مايكروسوفت أكسس؛ حاول مرة أخرى بعد "
+"قليل"
 
 #: common/database/ace_backend.cpp:1639
 msgid ""
 "the Microsoft Access Database Engine (64-bit) is not installed; download it "
 "from https://www.microsoft.com/en-us/download/details.aspx?id=54920"
 msgstr ""
+"محرك قاعدة بيانات Microsoft Access (64 بت) غير مثبت؛ قم بتنزيله من https://"
+"www.microsoft.com/en-us/download/details.aspx?id=54920"
 
 #: common/database/ace_backend.cpp:1677 common/database/sqlite_backend.cpp:991
-#, fuzzy, c-format
+#, c-format
 msgid "database file %s was not found"
-msgstr "الملف '%s' غير موجود.\n"
+msgstr "لم يتم العثور على ملف قاعدة البيانات %s"
 
 #: common/database/ace_backend.cpp:1681
 #, c-format
 msgid "database file %s is locked by another user"
-msgstr ""
+msgstr "ملف قاعدة البيانات %s مقفل من قبل مستخدم آخر"
 
 #: common/database/ace_backend.cpp:1685
 #, c-format
 msgid "the password for database file %s is missing or wrong"
-msgstr ""
+msgstr "كلمة مرور ملف قاعدة البيانات %s مفقودة أو خاطئة"
 
 #: common/database/ace_backend.cpp:1689
-#, fuzzy, c-format
+#, c-format
 msgid "database file %s could not be reached"
-msgstr "تعذّر إنشاء الملف '%s'."
+msgstr "تعذر الوصول إلى ملف قاعدة البيانات %s"
 
 #: common/database/ace_backend.cpp:1692
-#, fuzzy, c-format
+#, c-format
 msgid "database file %s could not be read"
-msgstr "تعذّر إنشاء الملف '%s'."
+msgstr "تعذر قراءة ملف قاعدة البيانات %s"
 
 #: common/database/ace_backend.cpp:1720 common/database/sqlite_backend.cpp:1062
-#, fuzzy
 msgid "not connected to a database"
-msgstr "لا يوجد اتصال بقاعدة البيانات"
+msgstr "غير متصل بقاعدة بيانات"
 
 #: common/database/ace_backend.cpp:1829 common/database/sqlite_backend.cpp:1096
 msgid "no database file is set"
-msgstr ""
+msgstr "لم يتم تعيين أي ملف قاعدة بيانات"
 
 #: common/database/ace_backend.cpp:2084
 #, c-format
 msgid "the read of table %s was stopped"
-msgstr ""
+msgstr "تم إيقاف قراءة الجدول %s"
 
 #: common/database/ace_backend.cpp:2265
 #, c-format
