@@ -18,7 +18,7 @@ msgstr ""
 "Project-Id-Version: kicad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-11-12 23:51+0000\n"
+"PO-Revision-Date: 2026-11-14 09:51+0000\n"
 "Last-Translator: 2tama3 <2tama3@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/kicad/master-"
 "source/ja/>\n"
@@ -24740,26 +24740,28 @@ msgstr "フィールド名テンプレート '%s' は既に存在します。"
 
 #: eeschema/downgrade/sch_downgrade.cpp:1386
 #: pcbnew/downgrade/board_downgrade.cpp:2857
-#, fuzzy
 msgid "Post-target text variables"
-msgstr "利用可能なテキスト:"
+msgstr "変換後のテキスト変数"
 
 #: eeschema/downgrade/sch_downgrade.cpp:1387
 msgid ""
 "Dynamic evaluation of unsupported references and expressions is removed. "
 "Resolved literal values are kept."
 msgstr ""
+"サポートされていないリファレンスおよび式の動的評価は削除しました。解決された"
+"リテラル値は保持されます。"
 
 #: eeschema/downgrade/sch_downgrade.cpp:1394
-#, fuzzy
 msgid "Unresolved post-target text variables"
-msgstr "未解決のテキスト変数"
+msgstr "変換できなかったテキスト変数"
 
 #: eeschema/downgrade/sch_downgrade.cpp:1395
 msgid ""
 "The target cannot preserve these references, literal escapes or page-border "
 "expressions and a reliable compatible value is unavailable."
 msgstr ""
+"変換先はこれらのリファレンス、リテラルエスケープ、ページ境界表現を保持できず"
+"、信頼できる互換性のある値は利用できません。"
 
 #: eeschema/downgrade/sch_downgrade.cpp:1652
 msgid "Zero-padded bus vectors"
@@ -24782,19 +24784,16 @@ msgid ""
 msgstr ""
 
 #: eeschema/downgrade/sch_downgrade.cpp:2061
-#, fuzzy
 msgid "Custom user properties"
-msgstr "カスタム プロパティ"
+msgstr "カスタム ユーザー プロパティ"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2062
-#, fuzzy
 msgid "Custom user-property metadata is removed."
-msgstr "遠隔提供者付帯情報が読み込まれていません。"
+msgstr "カスタム ユーザー プロパティの付帯情報を削除しました。"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2064
-#, fuzzy
 msgid "Alternate variant symbols"
-msgstr "バリアント シンボル 削除"
+msgstr "代替バリアント シンボル"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2065
 msgid ""
@@ -24803,9 +24802,8 @@ msgid ""
 msgstr ""
 
 #: eeschema/downgrade/sch_downgrade.cpp:2070
-#, fuzzy
 msgid "Selected custom body styles"
-msgstr "カスタム ボディ スタイル:"
+msgstr "選択したカスタム ボディ スタイル"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2071
 msgid ""
@@ -24819,9 +24817,8 @@ msgid ""
 msgstr ""
 
 #: eeschema/downgrade/sch_downgrade.cpp:2079
-#, fuzzy
 msgid "Unresolved custom body styles"
-msgstr "カスタム ボディ スタイル:"
+msgstr "未解決カスタム ボディ スタイル"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2080
 msgid "The selected drawing cannot be preserved without its library symbol."
@@ -24836,18 +24833,16 @@ msgid "Locked items"
 msgstr "ロックしたアイテム"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2083
-#, fuzzy
 msgid "The lock is not kept."
-msgstr "ネットリスト ファイルがありません。"
+msgstr "ロックは保持されていません。"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2090
 msgid "Lock metadata is removed; the supported items are kept."
 msgstr ""
 
 #: eeschema/downgrade/sch_downgrade.cpp:2091
-#, fuzzy
 msgid "Line endings"
-msgstr "線を終端"
+msgstr "線の終端"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2092
 msgid "Solid line bodies and endings are approximated by filled polygons."
@@ -24860,9 +24855,8 @@ msgstr ""
 
 #: eeschema/downgrade/sch_downgrade.cpp:2096
 #: pcbnew/downgrade/board_downgrade.cpp:2676
-#, fuzzy
 msgid "Ellipse graphics"
-msgstr "ロックされていない図形"
+msgstr "楕円図形"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2097
 #: eeschema/downgrade/sch_downgrade.cpp:2127
@@ -24878,9 +24872,8 @@ msgstr ""
 
 #: eeschema/downgrade/sch_downgrade.cpp:2100
 #: pcbnew/downgrade/board_downgrade.cpp:2737
-#, fuzzy
 msgid "Hatched shape fills"
-msgstr "ハッチング"
+msgstr "ハッチング形状の塗りつぶし"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2101
 #: pcbnew/downgrade/board_downgrade.cpp:2738
@@ -24892,9 +24885,8 @@ msgid "The hatch fill is omitted; the supported outline is kept."
 msgstr ""
 
 #: eeschema/downgrade/sch_downgrade.cpp:2105
-#, fuzzy
 msgid "Pin-to-pad maps"
-msgstr "パッド形状を編集"
+msgstr "ピンとパッドのマップ"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2106
 msgid "No equivalent in the target. The map is removed."
@@ -24916,7 +24908,6 @@ msgid "Group metadata is removed; the supported items are kept."
 msgstr ""
 
 #: eeschema/downgrade/sch_downgrade.cpp:2117
-#, fuzzy
 msgid "Jumper pin groups"
 msgstr "ジャンパーピングループ"
 
@@ -24925,9 +24916,8 @@ msgid "Jumper pin groupings are removed."
 msgstr "ジャンパー ピン グループから削除しました。"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2120
-#, fuzzy
 msgid "Named body styles"
-msgstr "すべてのボディスタイル"
+msgstr "名前付きボディスタイル"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2121
 msgid ""
@@ -24936,9 +24926,8 @@ msgid ""
 msgstr ""
 
 #: eeschema/downgrade/sch_downgrade.cpp:2123
-#, fuzzy
 msgid "Position file exclusions"
-msgstr "除外したマーカーを削除"
+msgstr "部品位置情報ファイルの除外"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2124
 msgid "The target cannot exclude schematic symbols from position files."
@@ -24946,17 +24935,14 @@ msgstr "部品位置情報ファイルから回路図シンボルを除外する
 
 #: eeschema/downgrade/sch_downgrade.cpp:2126
 #: pcbnew/downgrade/board_downgrade.cpp:2795
-#, fuzzy
 msgid "Rounded rectangles"
 msgstr "角を丸めた長方形"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2130
-#, fuzzy
 msgid "Rounded rectangles are omitted instead of approximated."
-msgstr "角丸長方形に存在しないオーナーインデックス %d があります。"
+msgstr "角を丸めた長方形は近似されるのではなく省略されました。"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2131
-#, fuzzy
 msgid "Local power symbols"
 msgstr "ローカル電源シンボル"
 
@@ -24965,9 +24951,8 @@ msgid "The target would treat it as global power and merge nets across sheets."
 msgstr ""
 
 #: eeschema/downgrade/sch_downgrade.cpp:2134
-#, fuzzy
 msgid "Rule area flags"
-msgstr "ルール 領域"
+msgstr "ルール 領域 フラグ"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2135
 msgid "DNP and exclusion flags on rule areas are removed."
@@ -24982,9 +24967,8 @@ msgid "The target misreads the escaping and would rename the pins."
 msgstr ""
 
 #: eeschema/downgrade/sch_downgrade.cpp:2140
-#, fuzzy
 msgid "Stacked pin numbers"
-msgstr "ピン番号を表示"
+msgstr "スタック化されたピン番号"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2141
 msgid ""
@@ -24994,21 +24978,18 @@ msgstr ""
 
 #: eeschema/downgrade/sch_downgrade.cpp:2143
 #: pcbnew/downgrade/board_downgrade.cpp:2667
-#, fuzzy
 msgid "Rotated reference images"
-msgstr "参照画像"
+msgstr "回転参照画像"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2144
 #: pcbnew/downgrade/board_downgrade.cpp:2668
-#, fuzzy
 msgid "The target cannot store an image rotation."
-msgstr "ターゲット 領域にフットプリントが見つかりません。"
+msgstr "ターゲットは画像回転を保持できません。"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2146
 #: pcbnew/downgrade/board_downgrade.cpp:2670
-#, fuzzy
 msgid "Reference image opacity"
-msgstr "参照画像"
+msgstr "不透明度画像参照"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2147
 #: pcbnew/downgrade/board_downgrade.cpp:2671
@@ -25017,9 +24998,8 @@ msgstr ""
 
 #: eeschema/downgrade/sch_downgrade.cpp:2184
 #: eeschema/downgrade/sch_downgrade.cpp:2324
-#, fuzzy
 msgid "Styled line endings"
-msgstr "線の終端をドラッグ"
+msgstr "線の終端形状"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2185
 msgid ""
@@ -25029,9 +25009,8 @@ msgid ""
 msgstr ""
 
 #: eeschema/downgrade/sch_downgrade.cpp:2232
-#, fuzzy
 msgid "Multiple top-level sheets"
-msgstr "トップ レベル シートを削除"
+msgstr "複数のトップ レベル シート"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2233
 msgid "The target can only open a single root sheet."
@@ -25322,9 +25301,8 @@ msgid "Export would lose data. Re-run with --force to export anyway.\n"
 msgstr ""
 
 #: eeschema/eeschema_jobs_handler.cpp:1787
-#, fuzzy
 msgid "Could not establish a project for the schematic\n"
-msgstr "インポートからプロジェクトを生成できませんでした\n"
+msgstr "回路図からプロジェクトを作成できませんでした\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:1816
 #, c-format
@@ -25361,9 +25339,8 @@ msgid "Cannot export selected variant '%s': %s"
 msgstr "選択したバリアント '%s' をエクスポートできません: %s"
 
 #: eeschema/eeschema_jobs_handler.cpp:1993
-#, fuzzy
 msgid "Schematic variants"
-msgstr "回路図のバリアント:"
+msgstr "回路図バリアント"
 
 #: eeschema/eeschema_jobs_handler.cpp:1993
 msgid "The variant registry is removed."
@@ -25371,7 +25348,6 @@ msgstr "バリアント レジストリは削除しました。"
 
 #: eeschema/eeschema_jobs_handler.cpp:2008
 #: pcbnew/downgrade/board_downgrade.cpp:2673
-#, fuzzy
 msgid "Net chains"
 msgstr "ネット チェーン"
 
@@ -25391,14 +25367,12 @@ msgid "Cannot export: sheet '%s' lies outside the project folder.\n"
 msgstr ""
 
 #: eeschema/eeschema_jobs_handler.cpp:2079
-#, fuzzy
 msgid "The library output path is not accessible.\n"
-msgstr "シンボル ライブラリは存在しないかアクセス不可です\n"
+msgstr "ライブラリの出力パスはアクセスできません。\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:2090
-#, fuzzy
 msgid "The schematic output path is not accessible.\n"
-msgstr "回路図ファイルは存在しないかアクセス不可です\n"
+msgstr "回路図出力パスはアクセスできませんm。\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:2107
 msgid ""
@@ -25433,9 +25407,8 @@ msgid "Could not read the schematic project settings."
 msgstr "回路図プロジェクトの設定を読み取ることができませんでした。"
 
 #: eeschema/eeschema_jobs_handler.cpp:2250
-#, fuzzy
 msgid "The schematic project settings are invalid."
-msgstr "この基板の回路図が見つけられません。"
+msgstr "回路図プロジェクト設定は無効です。"
 
 #: eeschema/eeschema_jobs_handler.cpp:2303
 msgid "Could not stage the schematic project settings."
@@ -25451,9 +25424,8 @@ msgid "Could not replace '%s'.\n"
 msgstr "'%s'を置換できませんでした。\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:2343
-#, fuzzy
 msgid "Saved downgraded schematic\n"
-msgstr "回路図の読み込みに失敗しました\n"
+msgstr "ダウングレードした回路図を保存した。\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:2360 pcbnew/pcbnew_jobs_handler.cpp:3788
 #, c-format
@@ -25886,9 +25858,8 @@ msgid "Checking field names..."
 msgstr "フィールド名を確認中..."
 
 #: eeschema/erc/erc.cpp:3545
-#, fuzzy
 msgid "Checking for empty power symbol values..."
-msgstr "ラベルが空欄か確認中..."
+msgstr "空欄の電源シンボル値を確認中..."
 
 #: eeschema/erc/erc.cpp:3553
 msgid "Checking for empty label names..."
@@ -26069,9 +26040,8 @@ msgid "Label has an empty name"
 msgstr "ラベル名が空です"
 
 #: eeschema/erc/erc_item.cpp:181
-#, fuzzy
 msgid "Power symbol has an empty value"
-msgstr "ラベル名が空です"
+msgstr "電源シンボルが空欄です"
 
 #: eeschema/erc/erc_item.cpp:185
 msgid "Pin map references a pad that does not exist on the footprint"
@@ -26468,9 +26438,9 @@ msgid "Error loading symbol %s from library '%s'."
 msgstr "シンボル '%s' をライブラリ '%s' から読み込み中にエラー。"
 
 #: eeschema/import_local_symbol_libs.cpp:91
-#, fuzzy, c-format
+#, c-format
 msgid "Error copying symbol library '%s'."
-msgstr "シンボル ライブラリ %s の読み込み中にエラー。"
+msgstr "シンボル ライブラリ '%s' のコピー エラー。"
 
 #: eeschema/import_net_map.cpp:65
 #, c-format
@@ -27898,31 +27868,29 @@ msgstr ""
 "は読み込まれませんでした。"
 
 #: eeschema/sch_io/cadstar/cadstar_sch_archive_loader.cpp:388
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "The CADSTAR design contains variants are not currently supported.  Only the "
 "master variant ('%s') was loaded."
 msgstr ""
-"CADSTARのデザインには、KiCadに相当するものがないバリアントが含まれています。"
+"CADSTARのデザインには現在サポートしてないバリアントが含まれています。  "
 "マスターバリアント( '%s' )のみ読み込みました。"
 
 #: eeschema/sch_io/cadstar/cadstar_sch_archive_loader.cpp:397
-#, fuzzy
 msgid ""
 "The CADSTAR design contains grouped items which are not currently "
 "supported.  Any grouped items have been ungrouped."
 msgstr ""
-"CADSTARのデザインには、KiCadに相当するものがないグループ化されたアイテムが含"
-"まれています。グループ化されたアイテムはグループ化解除されています。"
+"CADSTARのデザインには現在サポートしてないグループ化されたアイテムが含まれてい"
+"ます。グループ化されたアイテムはグループ解除されました。"
 
 #: eeschema/sch_io/cadstar/cadstar_sch_archive_loader.cpp:405
-#, fuzzy
 msgid ""
 "The CADSTAR design contains re-use blocks which are not curretly supported.  "
 "The re-use block information has been discarded during the import."
 msgstr ""
-"CADSTARのデザインには、KiCadに相当するものがない再利用ブロックが含まれていま"
-"す。再利用ブロック情報はインポート中に破棄しました。"
+"CADSTARのデザインには現在サポートされていない再利用ブロックが含まれています。"
+"再利用ブロック情報はインポート中に破棄しました。"
 
 #: eeschema/sch_io/cadstar/cadstar_sch_archive_loader.cpp:524
 msgid ""
@@ -28205,14 +28173,12 @@ msgid "Could not load database library: %s"
 msgstr "データベース ライブラリを読み込むことができませんでした: %s"
 
 #: eeschema/sch_io/database/sch_io_database.cpp:1005
-#, fuzzy
 msgid "connection string"
 msgstr "接続文字列"
 
 #: eeschema/sch_io/database/sch_io_database.cpp:1006
-#, fuzzy
 msgid "(not configured)"
-msgstr "設定されていません"
+msgstr "(設定されていません)"
 
 #: eeschema/sch_io/database/sch_io_database.cpp:1008
 #, c-format
@@ -28659,14 +28625,13 @@ msgid "'%s' is not an Easy-PC symbol or component library"
 msgstr "'%s' はEasy-PCシンボルでもコンポーネント ライブラリでもありません"
 
 #: eeschema/sch_io/easypc/sch_io_easypc.cpp:322
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "'%s' is a complete Easy-PC schematic and cannot be loaded as a hierarchical "
 "sheet. Use File > Import > Non-KiCad Schematic... instead."
 msgstr ""
-"'%s' に PADS Logic回路図が含まれているため階層シートとして読み込むことができ"
-"ません。かわりに [ファイル] -> [インポート] -> [KiCad以外の回路図] を使用して"
-"ください。"
+"'%s' はEasy-PCの回路図のため階層シートとして読み込むことができません。かわり"
+"に [ファイル] -> [インポート] -> [KiCad以外の回路図] を使用してください。"
 
 #: eeschema/sch_io/easypc/sch_io_easypc.cpp:345
 #, c-format
@@ -28684,9 +28649,8 @@ msgid "'%s' holds %zu schematics; only one can be appended to a sheet"
 msgstr ""
 
 #: eeschema/sch_io/easypc/sch_io_easypc.h:52
-#, fuzzy
 msgid "Easy-PC / DesignSpark schematic and project files"
-msgstr "P-CAD 回路図 と ライブラリ ファイル"
+msgstr "Easy-PC / DesignSpark 回路図そしてプロジェクト ファイル"
 
 #: eeschema/sch_io/easypc/sch_io_easypc.h:57
 msgid "Easy-PC / DesignSpark symbol and component libraries"
@@ -30179,9 +30143,8 @@ msgid "Library Description"
 msgstr "ライブラリの説明"
 
 #: eeschema/sch_symbol.cpp:5512
-#, fuzzy
 msgid "Local Power"
-msgstr "ローカル電源シンボル"
+msgstr "ローカル電源"
 
 #: eeschema/sch_table.cpp:447
 #, c-format
@@ -33483,11 +33446,11 @@ msgstr ""
 "用します。"
 
 #: eeschema/symbol_import_reconciler.cpp:335
-#, fuzzy, c-format
+#, c-format
 msgid "Imported symbol '%s' from '%s' was renamed to '%s' in the import cache."
 msgstr ""
-"インポートされたシンボル '%s' は別のライブラリーが同じ名前のシンボルを提供し"
-"ているので '%s' から '%s' に名前を変更した。"
+"インポートされたシンボル '%s' は '%s' から '%s' にインポートキャッシュで名前"
+"を変更しました。"
 
 #: eeschema/symbol_import_reconciler.cpp:434
 #, c-format
@@ -34557,9 +34520,8 @@ msgid "Convert to Outlines..."
 msgstr "アウトラインに変換..."
 
 #: eeschema/tools/sch_actions.cpp:875
-#, fuzzy
 msgid "Trace the image into schematic graphics"
-msgstr "回路図にクリップボードの内容をオプション付きで貼り付け"
+msgstr "画像を回路図図形にトレースする"
 
 #: eeschema/tools/sch_actions.cpp:881 pcbnew/tools/pcb_actions.cpp:718
 msgid "Draw Rule Areas"
@@ -36014,9 +35976,8 @@ msgid "No shapes to trace at this threshold."
 msgstr ""
 
 #: eeschema/tools/sch_edit_tool.cpp:4008 pcbnew/tools/drawing_tool.cpp:2398
-#, fuzzy
 msgid "Convert Image to Outlines"
-msgstr "ポリゴンを線に変換"
+msgstr "画像をアウトラインに変換"
 
 #: eeschema/tools/sch_edit_tool.cpp:4010 pcbnew/tools/drawing_tool.cpp:2400
 #, c-format
@@ -36609,14 +36570,12 @@ msgid "Unit %d, body style %d: candidate has extra pin '%s'"
 msgstr "ユニット %d 、ボディ スタイル %d : 候補は 余分なピン '%s' を持つ"
 
 #: eeschema/widgets/db_lib_preview_panel.cpp:118
-#, fuzzy
 msgid "Footprints offered by the selected row"
-msgstr "フットプリントが未選択です"
+msgstr "選択した行によって提供されるフットプリント"
 
 #: eeschema/widgets/db_lib_preview_panel.cpp:257
-#, fuzzy
 msgid "Symbol not found; check the symbols column"
-msgstr "シンボル '%s' がシンボル ライブラリ '%s' 内に見つかりません"
+msgstr "シンボルが見つかりません:シンボル列を確認してください"
 
 #: eeschema/widgets/db_lib_preview_panel.cpp:308
 #: eeschema/widgets/panel_symbol_chooser.cpp:647
@@ -36624,9 +36583,8 @@ msgid "No footprint specified"
 msgstr "指定したフットプリントがありません"
 
 #: eeschema/widgets/db_lib_preview_panel.cpp:312
-#, fuzzy
 msgid "Loading footprint libraries..."
-msgstr "フットプリント ライブラリ を読み込み中 (%d%%)..."
+msgstr "フットプリント ライブラリ を読み込み中..."
 
 #: eeschema/widgets/db_lib_preview_panel.cpp:322
 #: eeschema/widgets/panel_symbol_chooser.cpp:660
@@ -37899,7 +37857,7 @@ msgid "Error writing output file: %s"
 msgstr "出力ファイルへの書き込みがエラー: %s"
 
 #: gerbview/gerbview_jobs_handler.cpp:338
-#, fuzzy, c-format
+#, c-format
 msgid "Output written to: %s"
 msgstr "出力: %s"
 
@@ -38381,9 +38339,8 @@ msgid "Left double click or middle click for color change"
 msgstr "左ダブルクリックまたは中クリックで色の変更"
 
 #: include/compatibility_report.h:105
-#, fuzzy
 msgid "KiCad Compatibility Report"
-msgstr "互換モード:"
+msgstr "KiCad互換性レポート"
 
 #: include/compatibility_report.h:106
 #, c-format
@@ -38412,9 +38369,8 @@ msgstr "レポートされたアイテムのみを集計対象とします。"
 
 #: include/compatibility_report.h:136
 #: kicad/dialogs/dialog_downgrade_report.cpp:62
-#, fuzzy
 msgid "Approximate"
-msgstr "概算:"
+msgstr "近似する"
 
 #: include/compatibility_report.h:137
 #: kicad/dialogs/dialog_downgrade_report.cpp:63
@@ -38423,7 +38379,6 @@ msgstr ""
 
 #: include/compatibility_report.h:138
 #: kicad/dialogs/dialog_downgrade_report.cpp:64
-#, fuzzy
 msgid "Cannot export"
 msgstr "エクスポートできません"
 
@@ -38432,19 +38387,16 @@ msgid "keep"
 msgstr ""
 
 #: include/compatibility_report.h:152
-#, fuzzy
 msgid "approximate"
-msgstr "適用"
+msgstr "近似する"
 
 #: include/compatibility_report.h:153
-#, fuzzy
 msgid "drop"
-msgstr "ティアドロップ"
+msgstr "ドロップ"
 
 #: include/compatibility_report.h:154
-#, fuzzy
 msgid "block"
-msgstr "截ち切る"
+msgstr "ブロック"
 
 #: include/dialogs/panel_color_settings.h:50
 msgid "Reset all colors in this theme to the KiCad defaults"
@@ -38476,24 +38428,20 @@ msgid "The library folder contains an inaccessible or unsupported file."
 msgstr ""
 
 #: include/downgrade_copy.h:112
-#, fuzzy
 msgid "The library folder could not be read completely."
-msgstr ""
-"デザインブロック ライブラリ フォルダ '%s' を開くことができませんでした。"
+msgstr "ライブラリフォルダを完全に読み取ることができませんでした。"
 
 #: include/downgrade_copy.h:140
 msgid "The library output must be outside the source library folder."
 msgstr ""
 
 #: include/downgrade_copy.h:228
-#, fuzzy
 msgid "Could not create the library output folder."
-msgstr "ライブラリ ファイルを開くことができません。"
+msgstr "ライブラリ 出力 フォルダを作成できません。"
 
 #: include/downgrade_copy.h:261
-#, fuzzy
 msgid "Could not copy the library folder."
-msgstr "ライブラリ ファイルを開くことができません。"
+msgstr "ライブラリ フォルダをコピーできません。"
 
 #: include/downgrade_scan.h:480
 #, fuzzy, c-format
