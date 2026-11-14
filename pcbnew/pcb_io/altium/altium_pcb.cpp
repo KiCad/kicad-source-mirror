@@ -3345,7 +3345,7 @@ void ALTIUM_PCB::ParseModelsData( const ALTIUM_PCB_COMPOUND_FILE&     aAltiumPcb
             continue;
         }
 
-        size_t            stepSize = static_cast<size_t>( stepEntry->size );
+        size_t            stepSize = aAltiumPcbFile.GetValidatedStreamSize( stepEntry );
         std::vector<char> stepContent( stepSize );
 
         // read file into buffer

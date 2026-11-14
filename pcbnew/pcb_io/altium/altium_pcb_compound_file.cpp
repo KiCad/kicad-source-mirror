@@ -187,7 +187,7 @@ bool ALTIUM_PCB_COMPOUND_FILE::CacheLibModels()
                 || static_cast<size_t>( fileNumber ) >= models.size() )
                 return 0;
 
-            size_t            stepSize = static_cast<size_t>( stepEntry->size );
+            size_t            stepSize = GetValidatedStreamSize( stepEntry );
             std::vector<char> stepContent( stepSize );
 
             // read file into buffer

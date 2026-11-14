@@ -99,6 +99,13 @@ public:
 
     const CFB::CompoundFileReader& GetCompoundFileReader() const { return *m_reader; }
 
+    /**
+     * Get the size of a stream, rejecting one that is larger than the file holding it.
+     *
+     * @throws CFB::FileCorrupted if the size is impossible
+     */
+    size_t GetValidatedStreamSize( const CFB::COMPOUND_FILE_ENTRY* aEntry ) const;
+
     bool DecodeIntLibStream( const CFB::COMPOUND_FILE_ENTRY& cfe, ALTIUM_COMPOUND_FILE* aOutput );
 
     const CFB::COMPOUND_FILE_ENTRY* FindStream( const std::vector<std::string>& aStreamPath ) const;

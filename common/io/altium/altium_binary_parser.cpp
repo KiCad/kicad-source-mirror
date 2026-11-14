@@ -111,13 +111,26 @@ void ALTIUM_COMPOUND_FILE::InitFromBuffer( const void* aBuffer, size_t aLen )
 }
 
 
+size_t ALTIUM_COMPOUND_FILE::GetValidatedStreamSize( const CFB::COMPOUND_FILE_ENTRY* aEntry ) const
+{
+    uint64_t size = m_reader->GetStreamSize( aEntry );
+
+    if( size > m_reader->GetBufferLen() )
+        throw CFB::FileCorrupted();
+
+    return static_cast<size_t>( size );
+}
+
+
 bool ALTIUM_COMPOUND_FILE::DecodeIntLibStream( const CFB::COMPOUND_FILE_ENTRY& cfe,
                                                ALTIUM_COMPOUND_FILE* aOutput )
 {
     wxCHECK( aOutput, false );
-    wxCHECK( cfe.size >= 1, false );
 
-    size_t         streamSize = cfe.size;
+    size_t         streamSize = GetValidatedStreamSize( &cfe );
+
+    wxCHECK( streamSize >= 1, false );
+
     wxMemoryBuffer buffer( streamSize );
     buffer.SetDataLen( streamSize );
 
@@ -320,8 +333,9 @@ ALTIUM_BINARY_PARSER::ALTIUM_BINARY_PARSER( const ALTIUM_COMPOUND_FILE&     aFil
                               const CFB::COMPOUND_FILE_ENTRY* aEntry )
 {
     m_subrecord_end = nullptr;
-    m_size          = static_cast<size_t>( aEntry->size );
     m_error         = false;
+
+    m_size = aFile.GetValidatedStreamSize( aEntry );
     m_content.reset( new char[m_size] );
     m_pos = m_content.get();
 
