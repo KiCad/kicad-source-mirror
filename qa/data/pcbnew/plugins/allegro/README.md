@@ -22,6 +22,8 @@ Current test suites:
     - `Header` - tests on the header data parsing and any specific checks related to the header data
     - `Blocks` - tests on the parsing of individual blocks and/or conversion of block data to DB_OBJ form.
       These tests are strictly block-specific, so they don't have the wide board context.
+- `AllegroFootprints` - tests on the import of `.dra` package symbols as footprints, using the
+    files in the `footprints/` directory.
 
 Tests in the `AllegroBlocks` and `AllegroBoards` suites are generated from the data in the `board_data_registry.json` file.
 These tests are organised into sub-suites based on the board name.

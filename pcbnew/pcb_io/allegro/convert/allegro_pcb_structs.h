@@ -294,6 +294,14 @@ struct FILE_HEADER
         uint32_t m_Head;
     };
 
+    /// Value for each kind of Allegro file
+    enum FILE_ROLE
+    {
+        BOARD = 0x01,     // .brd
+        FOOTPRINT = 0x02, // .dra
+        MODULE = 0x07,    // .mdd
+    };
+
     uint32_t                m_Magic;
 
     uint32_t                m_Unknown1a;        // 0x03
@@ -2040,7 +2048,9 @@ struct BLK_0x29_PIN
 
     uint32_t m_Unknown2;
     uint32_t m_Unknown3;
-    uint32_t m_Unknown4;
+
+    /// Pin orientation in millidegrees.
+    uint32_t m_Rotation;
 };
 
 

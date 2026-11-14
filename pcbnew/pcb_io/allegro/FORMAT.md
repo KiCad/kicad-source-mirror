@@ -1056,3 +1056,19 @@ encountering a zero type tag is a mis-read of a previous block's length.
 (`m_V180Trailer`) between the fixed arrays and the component table.
 These are read via `COND_GE<FMT_VER::V_180>` and their purpose is
 not yet determined.
+
+## Package Symbols (.dra files)
+
+A .dra is a package symbol drawing. Its footprint content is entirely at the
+top level. There is no placed 0x2D instance holding it together.
+
+### Pin Objects
+
+A .dra places its pads as 0x29 pins rather than as 0x32 placed pads. Each pin
+carries:
+
+- its padstack (`m_PtrPadstack`)
+- its position in the drawing (`m_Coord1,2`)
+- its orientation in millidegrees (`m_Rotation`)
+- a text chain headed by `m_PtrX30`, whose first member holds the pin number,
+  (or no number text at all).

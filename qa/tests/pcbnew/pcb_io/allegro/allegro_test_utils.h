@@ -28,6 +28,11 @@ std::string AllegroBoardDataDir( const std::string& aBoardName );
 std::string AllegroBoardFile( const std::string& aFileName );
 
 /**
+ * Get the path of a .dra package symbol file in the Allegro test data.
+ */
+std::string AllegroFootprintFile( const std::string& aFileName );
+
+/**
  * Singleton class to load Allegro boards and cache them in memory, to avoid
  * repeatedly loading and parsing the same board files for multiple tests.
  */

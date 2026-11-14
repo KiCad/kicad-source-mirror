@@ -21,6 +21,8 @@
 
 #pragma once
 
+#include <memory>
+
 #include <pcb_io/pcb_io.h>
 #include <pcb_io/pcb_io_mgr.h>
 #include <pcb_io/common/plugin_common_layer_mapping.h>
@@ -35,9 +37,15 @@ public:
         return IO_BASE::IO_FILE_DESC( _HKI( "Allegro PCB files" ), { "brd", "mdd" } );
     }
 
+    const IO_BASE::IO_FILE_DESC GetLibraryFileDesc() const override
+    {
+        return IO_BASE::IO_FILE_DESC( _HKI( "Allegro footprint files" ), { "dra" }, {}, true, true, false );
+    }
+
     const IO_BASE::IO_FILE_DESC GetLibraryDesc() const override { return IO_BASE::IO_FILE_DESC( wxEmptyString, {} ); }
 
     bool CanReadBoard( const wxString& aFileName ) const override;
+    bool CanReadFootprint( const wxString& aFileName ) const override;
     bool CanReadLibrary( const wxString& aFileName ) const override;
 
     long long GetLibraryTimestamp( const wxString& aLibraryPath ) const override { return 0; }
@@ -45,10 +53,8 @@ public:
     // void FootprintEnumerate( wxArrayString& aFootprintNames, const wxString& aLibraryPath,
     //                          bool aBestEfforts, const std::map<std::string, UTF8>* aProperties = nullptr ) override;
 
-    // This parser should work for .dra, but we'll get there later
-    // FOOTPRINT* FootprintLoad( const wxString& aLibraryPath, const wxString& aFootprintName,
-    //                           bool              aKeepUUID = false,
-    //                           const std::map<std::string, UTF8>* aProperties = nullptr ) override;
+    std::unique_ptr<FOOTPRINT> ImportFootprint( const wxString& aFootprintPath, wxString& aFootprintNameOut,
+                                                const std::map<std::string, UTF8>* aProperties ) override;
 
     //bool FootprintExists( const wxString& aLibraryPath, const wxString& aFootprintName, const PROPERTIES* aProperties = nullptr );
 

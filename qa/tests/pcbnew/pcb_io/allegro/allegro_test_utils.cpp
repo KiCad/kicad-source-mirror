@@ -38,6 +38,12 @@ static std::string getBoardsDataDir()
 }
 
 
+static std::string getFootprintsDataDir()
+{
+    return KI_TEST::GetPcbnewTestDataDir() + "plugins/allegro/footprints/";
+}
+
+
 std::string KI_TEST::AllegroBoardDataDir( const std::string& aBoardName )
 {
     if( aBoardName.empty() )
@@ -52,6 +58,12 @@ std::string KI_TEST::AllegroBoardDataDir( const std::string& aBoardName )
 std::string KI_TEST::AllegroBoardFile( const std::string& aFileName )
 {
     return getBoardsDataDir() + aFileName;
+}
+
+
+std::string KI_TEST::AllegroFootprintFile( const std::string& aFileName )
+{
+    return getFootprintsDataDir() + aFileName;
 }
 
 

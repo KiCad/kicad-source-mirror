@@ -20,8 +20,6 @@
 
 #include "allegro_builder.h"
 #include "allegro_db_utils.h"
-#include "convert/allegro_db.h"
-#include "layer_ids.h"
 
 #include <algorithm>
 #include <array>
@@ -49,6 +47,7 @@
 #include <hash.h>
 #include <project/net_settings.h>
 #include <footprint.h>
+#include <layer_ids.h>
 #include <lib_id.h>
 #include <netclass.h>
 #include <pad.h>
@@ -57,6 +56,7 @@
 #include <pcb_shape.h>
 #include <pcb_track.h>
 #include <priority_thread_pool_task.h>
+#include <widgets/report_severity.h>
 #include <zone.h>
 #include <zone_utils.h>
 
@@ -3610,6 +3610,67 @@ static std::optional<FP_3DMODEL> build3DModel( const BRD_DB& aDb, const BLK_0x2B
 }
 
 
+/**
+ * Tracks which Allegro text should own one of KiCad's built-in footprint fields.
+ *
+ * KiCad has a single REFERENCE and a single VALUE field, but Allegro can carry several texts of
+ * either class. Ranking them makes the choice independent of the order the texts appear in, which
+ * matters because that order is not meaningful in the file.
+ */
+struct FIELD_OWNER
+{
+    uint32_t m_Key = 0;
+    int      m_Rank = -1;
+
+    void Consider( uint32_t aKey, int aRank )
+    {
+        if( aRank > m_Rank )
+        {
+            m_Key = aKey;
+            m_Rank = aRank;
+        }
+    }
+};
+
+
+/**
+ * Offer one 0x30 text as the owner of the REFERENCE or VALUE field.
+ *
+ * A text on the side the part is presented on beats one on the other side, and either beats any
+ * other text of the right class. That last case still wins when it is the only candidate, so a
+ * footprint with nothing but an assembly refdes keeps it in the REFERENCE field rather than
+ * demoting it to a graphic.
+ *
+ * @param aBackSide is true when the part is presented on the bottom.
+ */
+static void considerFieldCandidate( const BLK_0x30_STR_WRAPPER& aStrWrapper, bool aBackSide, FIELD_OWNER& aRefDes,
+                                    FIELD_OWNER& aValue )
+{
+    const uint8_t textClass = aStrWrapper.m_Layer.m_Class;
+    const uint8_t subclass = aStrWrapper.m_Layer.m_Subclass;
+
+    if( textClass == LAYER_INFO::CLASS::COMPONENT_VALUE )
+    {
+        const bool isAssembly =
+                ( subclass == LAYER_INFO::SUBCLASS::ASSEMBLY_TOP || subclass == LAYER_INFO::SUBCLASS::ASSEMBLY_BOTTOM );
+
+        const int rank =
+                isAssembly ? ( ( subclass == LAYER_INFO::SUBCLASS::ASSEMBLY_BOTTOM ) == aBackSide ? 2 : 1 ) : 0;
+
+        aValue.Consider( aStrWrapper.m_Key, rank );
+    }
+    else if( textClass == LAYER_INFO::CLASS::REF_DES )
+    {
+        const bool isSilk = ( subclass == LAYER_INFO::SUBCLASS::SILKSCREEN_TOP
+                              || subclass == LAYER_INFO::SUBCLASS::SILKSCREEN_BOTTOM );
+
+        const int rank = isSilk ? ( ( subclass == LAYER_INFO::SUBCLASS::SILKSCREEN_BOTTOM ) == aBackSide ? 2 : 1 ) : 0;
+
+        aRefDes.Consider( aStrWrapper.m_Key, rank );
+    }
+}
+
+
 void BOARD_BUILDER::addFootprintText( FOOTPRINT& aFp, GRAPHIC_DEDUP& aGraphics, const BLK_0x30_STR_WRAPPER& aStrWrapper,
                                       uint32_t aRefDesFieldKey, uint32_t aValueFieldKey )
 {
@@ -3776,29 +3837,11 @@ std::unique_ptr<FOOTPRINT> BOARD_BUILDER::buildFootprint( const BLK_0x2D_FOOTPRI
                 netCode = netIt->second->GetNetCode();
         }
 
-        const wxString padName = m_brdDb.GetString( padInfo->m_NameStrId );
-
-        // 0x0D coordinates and rotation are in the footprint's local (unrotatesinced) space.
-        // Use SetFPRelativePosition/Orientation to let KiCad handle the transform to
-        // board-absolute coordinates (rotating by FP orientation and adding FP position).
-        VECTOR2I  padLocalPos = scale( VECTOR2I{ padInfo->m_CoordsX, padInfo->m_CoordsY } );
-        EDA_ANGLE padLocalRot = fromMillidegrees( padInfo->m_Rotation );
-
-        std::vector<std::unique_ptr<BOARD_ITEM>> padItems = buildPadItems( *padStack, *fp, padName, netCode, backSide );
-
-        for( std::unique_ptr<BOARD_ITEM>& item : padItems )
-        {
-            if( item->Type() == PCB_PAD_T )
-            {
-                PAD* pad = static_cast<PAD*>( item.get() );
-                pad->SetFPRelativeOrientation( padLocalRot );
-            }
-
-            item->SetFPRelativePosition( padLocalPos );
-
-            if( padDedup.IsFirst( item.get() ) )
-                fp->Add( item.release() );
-        }
+        // 0x0D coordinates and rotation are in the footprint's local space, so they are set
+        // as footprint-relative and KiCad applies the instance transform later
+        addPadsFromPadstack( *fp, *padStack, m_brdDb.GetString( padInfo->m_NameStrId ), netCode, backSide,
+                             scale( VECTOR2I{ padInfo->m_CoordsX, padInfo->m_CoordsY } ),
+                             fromMillidegrees( padInfo->m_Rotation ), &padDedup );
     }
 
     {
@@ -3842,10 +3885,8 @@ std::unique_ptr<FOOTPRINT> BOARD_BUILDER::buildFootprint( const BLK_0x2D_FOOTPRI
     // KiCad has one "real" REFERENCE and VALUE field per footprint, but Allegro can have
     // several candidates for each. We choose the "best" once to be the "real" field and
     // any remaining candidates are treated as plain graphics.
-    uint32_t refDesFieldKey = 0;
-    uint32_t valueFieldKey = 0;
-    int      refDesRank = -1;
-    int      valueRank = -1;
+    FIELD_OWNER refDesOwner;
+    FIELD_OWNER valueOwner;
 
     // Walk the text fields to determine the best REFERENCE and VALUE fields for this footprint
     {
@@ -3853,57 +3894,14 @@ std::unique_ptr<FOOTPRINT> BOARD_BUILDER::buildFootprint( const BLK_0x2D_FOOTPRI
                                                            MISMATCH_POLICY::LOG_TRACE };
 
         for( const BLK_0x30_STR_WRAPPER& strWrapper : fieldWalker )
-        {
-            const uint8_t textClass = strWrapper.m_Layer.m_Class;
-            const uint8_t subclass = strWrapper.m_Layer.m_Subclass;
-
-            if( textClass == LAYER_INFO::CLASS::COMPONENT_VALUE )
-            {
-                // Prefer assembly values on the footprint's own side
-                int rank = 0;
-
-                const bool isAssembly = ( subclass == LAYER_INFO::SUBCLASS::ASSEMBLY_TOP
-                                          || subclass == LAYER_INFO::SUBCLASS::ASSEMBLY_BOTTOM );
-                const bool isOnBackSide = ( subclass == LAYER_INFO::SUBCLASS::ASSEMBLY_BOTTOM );
-
-                if( isAssembly )
-                    rank = ( isOnBackSide == backSide ) ? 2 : 1;
-
-                if( rank > valueRank )
-                {
-                    valueFieldKey = strWrapper.m_Key;
-                    valueRank = rank;
-                }
-
-                continue;
-            }
-
-            if( textClass == LAYER_INFO::CLASS::REF_DES )
-            {
-                // Likewise: silk refdes on the footprint's own side is preferred
-                int rank = 0;
-
-                const bool isSilk = ( subclass == LAYER_INFO::SUBCLASS::SILKSCREEN_TOP
-                                      || subclass == LAYER_INFO::SUBCLASS::SILKSCREEN_BOTTOM );
-                const bool isOnBackSide = ( subclass == LAYER_INFO::SUBCLASS::SILKSCREEN_BOTTOM );
-
-                if( isSilk )
-                    rank = ( isOnBackSide == backSide ) ? 2 : 1;
-
-                if( rank > refDesRank )
-                {
-                    refDesFieldKey = strWrapper.m_Key;
-                    refDesRank = rank;
-                }
-            }
-        }
+            considerFieldCandidate( strWrapper, backSide, refDesOwner, valueOwner );
     }
 
     TYPED_LL_WALKER<BLK_0x30_STR_WRAPPER> textWalker{ aFpInstance.m_TextPtr, aFpInstance.m_Key, m_brdDb,
                                                       MISMATCH_POLICY::LOG_TRACE };
 
     for( const BLK_0x30_STR_WRAPPER& strWrapper : textWalker )
-        addFootprintText( *fp, fpGraphics, strWrapper, refDesFieldKey, valueFieldKey );
+        addFootprintText( *fp, fpGraphics, strWrapper, refDesOwner.m_Key, valueOwner.m_Key );
 
     // Assembly drawing
     LL_WALKER assemblyWalker{ aFpInstance.m_AssemblyPtr, aFpInstance.m_Key, m_brdDb };
@@ -3948,6 +3946,10 @@ std::unique_ptr<FOOTPRINT> BOARD_BUILDER::buildFootprint( const BLK_0x2D_FOOTPRI
             }
         }
     }
+
+    // Allegro seems to have no footprint-level mounting style, so derive it from the pads
+    // like the Altium importer does
+    fp->SetAttributes( fp->GetAttributes() | fp->GetLikelyAttribute() );
 
     // A net tie part has exactly two pads. Anything larger that stacks nets is more likely a source error
     if( fp->Pads().size() != 2 )
@@ -5668,4 +5670,247 @@ bool BOARD_BUILDER::BuildBoard()
 
     wxLogTrace( traceAllegroBuilder, "Board construction completed successfully" );
     return true;
+}
+
+
+/**
+ * A package symbol drawing carries a frame and a title block on the board-level classes.
+ * Neither is part of the footprint, so they are left out.
+ */
+static bool isDrawingDecoration( const LAYER_INFO& aLayerInfo )
+{
+    return aLayerInfo.m_Class == LAYER_INFO::CLASS::BOARD_GEOMETRY
+           || aLayerInfo.m_Class == LAYER_INFO::CLASS::DRAWING_FORMAT;
+}
+
+
+wxString BOARD_BUILDER::getPinNumber( uint32_t a0x30Key ) const
+{
+    if( a0x30Key == 0 )
+        return wxEmptyString;
+
+    const BLOCK_BASE* textBlock = m_brdDb.GetObjectByKey( a0x30Key );
+
+    // m_PtrX30 heads the chain of the pin's text objects and properties. A pin with no
+    // number text has only whatever other properties it has.
+    if( !textBlock || textBlock->GetBlockType() != BLK_0x30_STR_WRAPPER::BLOCK_TYPE_CODE )
+        return wxEmptyString;
+
+    const BLK_0x30_STR_WRAPPER& wrapper = BlockDataAs<BLK_0x30_STR_WRAPPER>( *textBlock );
+
+    const BLOCK_BASE* strBlock = m_brdDb.GetObjectByKey( wrapper.m_StrGraphicPtr );
+
+    if( !strBlock || strBlock->GetBlockType() != BLK_0x31_SGRAPHIC::BLOCK_TYPE_CODE )
+        return wxEmptyString;
+
+    return BlockDataAs<BLK_0x31_SGRAPHIC>( *strBlock ).m_Value;
+}
+
+
+int BOARD_BUILDER::addPadsFromPadstack( FOOTPRINT& aFp, const BLK_0x1C_PADSTACK& aPadstack, const wxString& aPadName,
+                                        int aNetCode, bool aBackSide, const VECTOR2I& aLocalPos,
+                                        const EDA_ANGLE& aLocalRot, GRAPHIC_DEDUP* aDedup )
+{
+    std::vector<std::unique_ptr<BOARD_ITEM>> padItems = buildPadItems( aPadstack, aFp, aPadName, aNetCode, aBackSide );
+
+    int added = 0;
+
+    for( std::unique_ptr<BOARD_ITEM>& item : padItems )
+    {
+        if( item->Type() == PCB_PAD_T )
+        {
+            PAD* pad = static_cast<PAD*>( item.get() );
+            pad->SetFPRelativeOrientation( aLocalRot );
+        }
+
+        // Use SetFPRelativePosition/Orientation to let KiCad handle the transform to
+        // board-absolute coordinates (rotating by FP orientation and adding FP position).
+        item->SetFPRelativePosition( aLocalPos );
+
+        if( aDedup && !aDedup->IsFirst( item.get() ) )
+            continue;
+
+        aFp.Add( item.release() );
+        added++;
+    }
+
+    return added;
+}
+
+
+std::unordered_set<uint32_t> BOARD_BUILDER::buildPadsFromPins( FOOTPRINT& aFp )
+{
+    /*
+     * A package symbol places its pads as 0x29 PIN objects, each with its own padstack and
+     * footprint-local position, rather than as 0x32 placed pads.
+    */
+
+    std::unordered_set<uint32_t> pinNumberTextKeys;
+
+    int padCount = 0;
+    int pinCount = 0;
+
+    for( const std::unique_ptr<BLOCK_BASE>& block : m_brdDb.m_Blocks )
+    {
+        if( block->GetBlockType() != BLK_0x29_PIN::BLOCK_TYPE_CODE )
+            continue;
+
+        const BLK_0x29_PIN& pin = BlockDataAs<BLK_0x29_PIN>( *block );
+
+        pinCount++;
+
+        const BLK_0x1C_PADSTACK* padstack = expectBlockByKey<BLK_0x1C_PADSTACK>( pin.m_PtrPadstack );
+
+        if( !padstack )
+        {
+            m_reporter.Report( wxString::Format( "Skipping pin with missing padstack: key=%u", pin.m_PtrPadstack ),
+                               RPT_SEVERITY_WARNING );
+            continue;
+        }
+
+        // This pin has a number text if m_PtrX30 is non-zero
+        // Keep it so we can skip adding actual text items for this pin later when we
+        // encounter the same text via the text list walker.
+        if( pin.m_PtrX30 != 0 )
+            pinNumberTextKeys.insert( pin.m_PtrX30 );
+
+        padCount += addPadsFromPadstack( aFp, *padstack, getPinNumber( pin.m_PtrX30 ), NETINFO_LIST::UNCONNECTED, false,
+                                         scale( VECTOR2I{ pin.m_Coord1, pin.m_Coord2 } ),
+                                         fromMillidegrees( pin.m_Rotation ) );
+    }
+
+    wxLogTrace( traceAllegroBuilder, "Built %d pads from %d pins", padCount, pinCount );
+    return pinNumberTextKeys;
+}
+
+
+std::unique_ptr<FOOTPRINT> BOARD_BUILDER::BuildFootprint()
+{
+    wxLogTrace( traceAllegroBuilder, "Building footprint from package symbol drawing" );
+    wxLogTrace( traceAllegroBuilder, "  Format version: %d", static_cast<int>( m_brdDb.m_FmtVer ) );
+
+    PROF_TIMER buildTimer;
+
+    wxLogTrace( traceAllegroBuilder, "Caching font definitions and setting up layers" );
+    cacheFontDefs();
+    wxLogTrace( traceAllegroPerf, wxT( "  cacheFontDefs: %.3f ms" ), buildTimer.msecs( true ) ); //format:allow
+
+    setupLayers();
+    wxLogTrace( traceAllegroPerf, wxT( "  setupLayers: %.3f ms" ), buildTimer.msecs( true ) ); //format:allow
+
+    std::unique_ptr<FOOTPRINT> fp = std::make_unique<FOOTPRINT>( &m_board );
+
+    // Build the footprint's pads from its pins
+    std::unordered_set<uint32_t> pinNumberTexts = buildPadsFromPins( *fp );
+
+    // Drop duplicate graphics on different layers within the footprint.
+    GRAPHIC_DEDUP fpGraphics;
+
+    TYPED_LL_WALKER<BLK_0x14_GRAPHIC> graphicsWalker{ m_brdDb.m_Header->m_LL_0x14, m_brdDb,
+                                                      MISMATCH_POLICY::LOG_TRACE };
+
+    for( const BLK_0x14_GRAPHIC& graphics : graphicsWalker )
+    {
+        // Skip graphics that we don't have place for
+        // We could put these on a private layer, but drop for now.
+        if( isDrawingDecoration( graphics.m_Layer ) )
+            continue;
+
+        std::vector<std::unique_ptr<PCB_SHAPE>> shapes = buildShapes( graphics, *fp );
+
+        for( std::unique_ptr<PCB_SHAPE>& shape : shapes )
+        {
+            if( fpGraphics.IsFirst( shape.get() ) )
+                fp->Add( shape.release() );
+        }
+    }
+
+    ZONE_FILL_HANDLER zoneFillHandler;
+
+    const auto handleShapeList = [&]( const FILE_HEADER::LINKED_LIST& aList )
+    {
+        LL_WALKER shapeWalker{ aList, m_brdDb };
+
+        for( const BLOCK_BASE* block : shapeWalker )
+        {
+            std::optional<LAYER_INFO> layerInfo = tryLayerFromBlock( *block );
+
+            if( !layerInfo.has_value() || isDrawingDecoration( *layerInfo ) )
+                continue;
+
+            // Keepouts and constraint regions are rule areas in a KiCad footprint
+            if( layerIsZone( *layerInfo ) )
+            {
+                std::unique_ptr<ZONE> zone = buildZone( *block, {}, zoneFillHandler, *fp );
+
+                if( zone )
+                    fp->Add( zone.release() );
+
+                continue;
+            }
+
+            std::vector<std::unique_ptr<BOARD_ITEM>> items = buildGraphicItems( *block, *fp );
+
+            for( std::unique_ptr<BOARD_ITEM>& item : items )
+            {
+                if( fpGraphics.IsFirst( item.get() ) )
+                    fp->Add( item.release() );
+            }
+        }
+    };
+
+    handleShapeList( m_brdDb.m_Header->m_LL_Shapes );
+    handleShapeList( m_brdDb.m_Header->m_LL_0x24_0x28 );
+
+    // Deal with any collected zone fills (assuming footprints can even have filled zones)
+    zoneFillHandler.ProcessPolygons( true );
+
+    // Collect the texts we will import, skipping the ones that are not footprint content.
+    std::vector<const BLK_0x30_STR_WRAPPER*> texts;
+
+    TYPED_LL_WALKER<BLK_0x30_STR_WRAPPER> textWalker{ m_brdDb.m_Header->m_LL_0x03_0x30, m_brdDb,
+                                                      MISMATCH_POLICY::LOG_TRACE };
+
+    for( const BLK_0x30_STR_WRAPPER& strWrapper : textWalker )
+    {
+        // Pin numbers are text in .dra files but included as pad numbers in KiCad
+        if( pinNumberTexts.count( strWrapper.m_Key ) )
+            continue;
+
+        if( isDrawingDecoration( strWrapper.m_Layer ) )
+            continue;
+
+        texts.push_back( &strWrapper );
+    }
+
+    // Pick which text owns the REFERENCE and VALUE fields, as the placed-footprint path does.
+    // A package symbol drawing has no placed instance, so it is never flipped and everything in
+    // it counts as being on the top side.
+    FIELD_OWNER refDesOwner;
+    FIELD_OWNER valueOwner;
+
+    for( const BLK_0x30_STR_WRAPPER* strWrapper : texts )
+        considerFieldCandidate( *strWrapper, false, refDesOwner, valueOwner );
+
+    // Allegro drawings carry refdes patterns like "P*", but KiCad uses REF** (and the
+    // prefix lives in the symbol)
+    fp->SetReference( wxS( "REF**" ) );
+
+    for( const BLK_0x30_STR_WRAPPER* strWrapper : texts )
+        addFootprintText( *fp, fpGraphics, *strWrapper, refDesOwner.m_Key, valueOwner.m_Key );
+
+    // Allegro seems to have no footprint-level mounting style, so derive it from the pads
+    // like the Altium importer does.
+    fp->SetAttributes( fp->GetAttributes() | fp->GetLikelyAttribute() );
+
+    if( fp->Pads().empty() && fp->GraphicalItems().empty() && fp->Zones().empty() )
+    {
+        m_reporter.Report( _( "The drawing file contains no footprint items" ), RPT_SEVERITY_ERROR );
+        return nullptr;
+    }
+
+    wxLogTrace( traceAllegroBuilder, "Footprint built with %zu pads and %zu graphical items", fp->Pads().size(),
+                fp->GraphicalItems().size() );
+
+    return fp;
 }

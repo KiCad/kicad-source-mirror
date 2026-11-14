@@ -1636,7 +1636,7 @@ static std::unique_ptr<BLOCK_BASE> ParseBlock_0x29_PIN( FILE_STREAM& aStream, FM
 
     data.m_Unknown2 = aStream.ReadU32();
     data.m_Unknown3 = aStream.ReadU32();
-    data.m_Unknown4 = aStream.ReadU32();
+    data.m_Rotation = aStream.ReadU32();
 
     return block;
 }

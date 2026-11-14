@@ -1,0 +1,31 @@
+{
+    "footprints": {
+        "0805": {
+            "file": "0805.dra",
+            "formatVersion": "16.2",
+            "magic": "0x00130402",
+            "license": "MIT",
+            "source": "https://github.com/linwenjian/Quadcopter_Will",
+            "sourcePath": "Hardware/tunnel lighting/symbols/0805.dra",
+            "sourceCommit": "fd0b0d3db28ff4d2b93b3c481a0378bd0302ae57"
+        },
+        "con_sdcard_13f_sm_ra_511": {
+            "file": "con_sdcard_13f_sm_ra_511.dra",
+            "formatVersion": "16.5",
+            "magic": "0x00131003",
+            "license": "MIT",
+            "source": "https://github.com/linwenjian/Quadcopter_Will",
+            "sourcePath": "Hardware/tunnel lighting/symbols/con_sdcard_13f_sm_ra_511.dra",
+            "sourceCommit": "fd0b0d3db28ff4d2b93b3c481a0378bd0302ae57"
+        },
+        "pth1100c40u_m4": {
+            "file": "pth1100c40u_m4.dra",
+            "formatVersion": "17.2",
+            "magic": "0x00140400",
+            "license": "MIT",
+            "source": "https://github.com/17doee/Orcad-Allegro-Library",
+            "sourcePath": "Allegro/Package/pth1100c40u_m4.dra",
+            "sourceCommit": "3a4f336b85611aec7fec1acd863be7dd28e98c02"
+        }
+    }
+}
