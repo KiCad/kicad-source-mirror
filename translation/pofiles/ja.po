@@ -18,7 +18,7 @@ msgstr ""
 "Project-Id-Version: kicad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-11-14 09:51+0000\n"
+"PO-Revision-Date: 2026-11-15 01:46+0000\n"
 "Last-Translator: 2tama3 <2tama3@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/kicad/master-"
 "source/ja/>\n"
@@ -8730,7 +8730,7 @@ msgstr "線のスタイル"
 
 #: common/dialogs/panel_setup_netclasses_base.cpp:102
 msgid "Set color to transparent to use KiCad default color."
-msgstr "色を透過に設定すると、KiCadのデフォルトの色を使用します。"
+msgstr "色を透明に設定すると、KiCadのデフォルトの色を使用します。"
 
 #: common/dialogs/panel_setup_netclasses_base.cpp:109
 msgid "Import colors from schematic"
@@ -12406,7 +12406,7 @@ msgstr "'%s' にはコンテンツ ストリームがありません。"
 
 #: common/io/easypc/easypc_document.cpp:161
 msgid "design"
-msgstr "デザイン"
+msgstr "デザイン／設計"
 
 #: common/io/easypc/easypc_document.cpp:181
 #, c-format
@@ -38444,11 +38444,9 @@ msgid "Could not copy the library folder."
 msgstr "ライブラリ フォルダをコピーできません。"
 
 #: include/downgrade_scan.h:480
-#, fuzzy, c-format
+#, c-format
 msgid "Could not restore '%s'. The original is saved at '%s'."
-msgstr ""
-"ローカル履歴 '%s' を復元できませんでした。 以前の履歴は '%s' に保存されていま"
-"す。"
+msgstr "'%s' を復元できませんでした。 オリジナルは '%s' に保存されています。"
 
 #: include/downgrade_scan.h:488
 #, c-format
@@ -38464,9 +38462,8 @@ msgid "Design rules contain text outside a rule."
 msgstr "デザイン ルールにルール以外のテキストが含まれています。"
 
 #: include/drc_rules_downgrade.h:207
-#, fuzzy
 msgid "Unbalanced parentheses in design rules."
-msgstr "括弧文字が'%s' 中で不均衡。"
+msgstr "括弧文字がデザイン ルール中で不均衡。"
 
 #: include/drc_rules_downgrade.h:484
 #, c-format
@@ -38811,9 +38808,8 @@ msgid "Disable anti-aliasing for PNG output"
 msgstr "PNG出力のアンチエイリアスを無効化"
 
 #: kicad/cli/command_gerber_diff.cpp:74
-#, fuzzy
 msgid "Use transparent background for PNG output (default)"
-msgstr "PNG出力を透明な背景とする"
+msgstr "PNG出力を透明な背景とする(デフォルト)"
 
 #: kicad/cli/command_gerber_diff.cpp:78
 msgid "Only set exit code (0=identical, 1=different), no output"
@@ -39099,9 +39095,8 @@ msgid "Board file does not exist or is not accessible\n"
 msgstr "基板ファイルは存在しないかアクセス不可です\n"
 
 #: kicad/cli/command_pcb_downgrade.cpp:92
-#, fuzzy
 msgid "An output file is required. Use --output.\n"
-msgstr "少なくとも一つの入力ファイルが必要です\n"
+msgstr "出力ファイルが必要です。 --output を使用してください。\n"
 
 #: kicad/cli/command_pcb_drc.cpp:49
 msgid "Runs the Design Rules Check (DRC) on the PCB and creates a report"
@@ -39773,9 +39768,8 @@ msgid "Force A4 paper size."
 msgstr "強制的にA4用紙サイズとする。"
 
 #: kicad/cli/command_pcb_export_specctra.cpp:31
-#, fuzzy
 msgid "Export the PCB as a Specctra DSN file (.dsn)"
-msgstr "Specctra DSN ファイル (Freerouter 用) へエクスポート"
+msgstr "プリント基板をSpecctra DSN ファイル (.dsn) としてエクスポート"
 
 #: kicad/cli/command_pcb_export_stackup.cpp:41
 msgid "Export a board stackup report"
@@ -39865,13 +39859,12 @@ msgid "Import a non-KiCad PCB file to KiCad format"
 msgstr "KiCad以外のプリント基板ファイルをKiCad形式にインポートする"
 
 #: kicad/cli/command_pcb_import.cpp:46
-#, fuzzy
 msgid ""
 "Input format hint: auto, pads, altium, eagle, cadstar, fabmaster, pcad, "
 "solidworks, easypc, target3001 (default: auto)"
 msgstr ""
-"入力形式のヒント: auto, pads, altium, eagle, cadstar, fabmaster, pcad, "
-"solidworks (デフォルト: auto)"
+"入力形式のヒント: auto, Pads, Altium, Eagle, CADSTAR, FABmaster, PCAD, "
+"SolidWorks, Easy-PC, TARGET 3001! (デフォルト: auto)"
 
 #: kicad/cli/command_pcb_import.cpp:52 kicad/cli/command_sch_import.cpp:51
 msgid "Import report format: none, json, text (default: none)"
@@ -40041,14 +40034,12 @@ msgid "Export a copy of the whole project readable by an older KiCad version"
 msgstr ""
 
 #: kicad/cli/command_project_downgrade.cpp:70
-#, fuzzy
 msgid "Also write the compatibility report as JSON to this file"
-msgstr "このファイルにレポートを書き込みを許可"
+msgstr "このファイルに互換性レポートをJSONで書き込む"
 
 #: kicad/cli/command_project_downgrade.cpp:96
-#, fuzzy
 msgid "Project file does not exist or is not accessible\n"
-msgstr "入力ファイルは存在しないかアクセス不可です\n"
+msgstr "プロジェクト ファイルは存在しないかアクセスできません\n"
 
 #: kicad/cli/command_project_downgrade.cpp:123
 #: kicad/cli/command_sch_downgrade.cpp:90
@@ -40380,12 +40371,10 @@ msgid "Deselect All"
 msgstr "すべて選択解除"
 
 #: kicad/dialogs/dialog_downgrade_report.cpp:39
-#, fuzzy
 msgid "Feature"
-msgstr "ジェスチャー"
+msgstr "機能"
 
 #: kicad/dialogs/dialog_downgrade_report.cpp:40
-#, fuzzy
 msgid "Detail"
 msgstr "詳細"
 
@@ -40401,14 +40390,13 @@ msgstr ""
 
 #: kicad/dialogs/dialog_downgrade_report.cpp:86
 #: kicad/dialogs/dialog_downgrade_report.cpp:103
-#, fuzzy
 msgid "Save Compatibility Report"
-msgstr "互換モード:"
+msgstr "互換性レポートを保存"
 
 #: kicad/dialogs/dialog_downgrade_report.cpp:102
-#, fuzzy, c-format
+#, c-format
 msgid "The file '%s' already exists. Overwrite it?"
-msgstr "シンボル \"%s\" は既に存在します。上書きしますか？"
+msgstr "ファイル '%s' は既に存在します。上書きしますか？"
 
 #: kicad/dialogs/dialog_downgrade_report_base.cpp:19
 msgid "Exporting will change some features:"
@@ -40419,18 +40407,16 @@ msgid "Your current project is not modified."
 msgstr ""
 
 #: kicad/dialogs/dialog_downgrade_report_base.cpp:35
-#, fuzzy
 msgid "Save Report..."
-msgstr "ビューポートを保存..."
+msgstr "レポートを保存..."
 
 #: kicad/dialogs/dialog_downgrade_report_base.cpp:36
 msgid "Save the compatibility report as a text file."
 msgstr "互換性レポートをテキストファイルで保存。"
 
 #: kicad/dialogs/dialog_downgrade_report_base.h:52
-#, fuzzy
 msgid "Compatibility Report"
-msgstr "互換モード:"
+msgstr "互換性レポート"
 
 #: kicad/dialogs/dialog_edit_cfg.cpp:160
 msgid "Edit Advanced Configuration"
