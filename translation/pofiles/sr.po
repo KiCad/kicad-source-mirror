@@ -12,7 +12,7 @@ msgstr ""
 "Project-Id-Version: KiCad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-11-14 09:51+0000\n"
+"PO-Revision-Date: 2026-11-15 14:35+0000\n"
 "Last-Translator: Damjan <damjan_prerad@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Serbian <https://hosted.weblate.org/projects/kicad/master-"
 "source/sr/>\n"
@@ -19030,19 +19030,17 @@ msgid "Browse"
 msgstr "Претражи"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:128
-#, fuzzy
 msgid "The database password. It is saved in plain text in the library file."
-msgstr "Сачувати измене у угнежђеној табели библиотеке?"
+msgstr ""
+"Лозинка за базу података. Чува се као обичан текст у датотеци библиотеке."
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:135
-#, fuzzy
 msgid "ODBC data source name (DSN)"
-msgstr "Име извора података"
+msgstr "Назив ODBC извора података (DSN)."
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:145
-#, fuzzy
 msgid "Data source:"
-msgstr "Извор"
+msgstr "Извор података:"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:149
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:406
@@ -19069,39 +19067,37 @@ msgstr "Комбо!"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:162
 #: eeschema/dialogs/panel_sch_data_sources.cpp:64
-#, fuzzy
 msgid "Manage Data Sources..."
-msgstr "Управљај изворима података..."
+msgstr "Управљање изворима података..."
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:187
-#, fuzzy
 msgid "Save password in the library file"
-msgstr "Сачувати измене у угнежђеној табели библиотеке?"
+msgstr "Сачувај лозинку у датотеци библиотеке."
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:188
 msgid ""
 "The library file is stored in plain text and is often shared.  When "
 "unchecked, the password is kept in this computer's system keyring."
 msgstr ""
+"Датотека библиотеке чува се као обичан текст и често се дели са другима. Ако "
+"ова опција није означена, лозинка се чува у системском складишту лозинки на "
+"овом рачунару."
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:192
-#, fuzzy
 msgid "Connection string"
-msgstr "Опис везе"
+msgstr "Ниска за повезивање"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:204
-#, fuzzy
 msgid "Insert driver:"
-msgstr "Уметни Одстојник"
+msgstr "Уметни управљачки програм:"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:216
 msgid "${CWD}"
-msgstr ""
+msgstr "${CWD}"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:224
-#, fuzzy
 msgid "Connection timeout:"
-msgstr "Тип конекције:"
+msgstr "Временско ограничење за повезивање:"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:226
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:231
@@ -19109,6 +19105,8 @@ msgid ""
 "How long to wait for the database to answer before a connection attempt is "
 "given up."
 msgstr ""
+"Колико дуго чекати на одговор базе података пре него што се прекине покушај "
+"повезивања."
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:236
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:297
@@ -19121,7 +19119,7 @@ msgstr "секунде"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:260
 msgid "Advanced"
-msgstr ""
+msgstr "Напредно"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:268
 msgid "Cache size:"
@@ -19130,86 +19128,82 @@ msgstr "Величина кеша:"
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:270
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:275
 msgid "Number of tables kept in memory; each holds the rows read from it."
-msgstr ""
+msgstr "Број табела које се чувају у меморији; свака садржи учитане редове."
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:280
-#, fuzzy
 msgid "tables"
-msgstr "Табеле"
+msgstr "табеле"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:285
-#, fuzzy
 msgid "Cache lifetime:"
-msgstr "Истек времена кеша:"
+msgstr "Време важења кеша:"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:287
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:292
 msgid ""
 "How long a cached row is trusted before it is read from the database again."
 msgstr ""
+"Колико дуго се кеширани ред сматра важећим пре него што се поново учита из "
+"базе података."
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:304
 msgid "Name symbols by key only, without the library nickname"
-msgstr ""
+msgstr "Именуј симболе само према кључу, без надимка библиотеке."
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:305
 msgid ""
 "Use only when every key is unique across all libraries in this file. Symbols "
 "are then named by key alone, for example C14996, instead of Diodes/C14996."
 msgstr ""
+"Користи се само ако је сваки кључ јединствен у свим библиотекама у овој "
+"датотеци. Симболи се тада именују само према кључу, на пример C14996, уместо "
+"Diodes/C14996."
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:328
 msgid "No libraries yet. Add one to map a database table to symbols."
 msgstr ""
+"Још увек нема библиотека. Додајте библиотеку да бисте мапирали табелу базе "
+"података на симболе."
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:332
-#, fuzzy
 msgid "Add Library"
-msgstr "Додај библиотеку..."
+msgstr "Додај библиотеку"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:344
-#, fuzzy
 msgid "Add library"
-msgstr "Додај библиотеку..."
+msgstr "Додај библиотеку"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:349
-#, fuzzy
 msgid "Duplicate library"
-msgstr "Изабери библиотеку"
+msgstr "Дуплирај библиотеку"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:367
-#, fuzzy
 msgid "Remove library"
-msgstr "Избриши библиотеку из табеле"
+msgstr "Уклони библиотеку"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:387
-#, fuzzy
 msgid "Nickname:"
-msgstr "Надимак"
+msgstr "Надимак:"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:402
-#, fuzzy
 msgid "Table: *"
-msgstr "Табела"
+msgstr "Табела: *"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:410
 msgid "Key column: *"
-msgstr ""
+msgstr "Колона са кључем: *"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:418
-#, fuzzy
 msgid "Symbols column:"
-msgstr "Симболи за ажурирање:"
+msgstr "Колона са симболима:"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:426
-#, fuzzy
 msgid "Footprints column:"
-msgstr "Предњи део отиска"
+msgstr "Колона са отисцима:"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:434
-#, fuzzy
 msgid "Pin map column:"
-msgstr "Број извода:"
+msgstr "Колона са мапом изводa:"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:436
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:441
@@ -19217,15 +19211,17 @@ msgid ""
 "Optional column holding JSON that maps symbol pin numbers to footprint pads, "
 "for example [{\"sym\":\"1\",\"fp\":\"A\"},{\"sym\":\"2\",\"fp\":\"K\"}]"
 msgstr ""
+"Опциона колона која садржи JSON мапу бројева извода симбола и контактних "
+"површина отиска, на пример [{\"sym\":\"1\",\"fp\":\"A\"},"
+"{\"sym\":\"2\",\"fp\":\"K\"}]"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:448
 msgid "* required"
-msgstr ""
+msgstr "* обавезно"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:453
-#, fuzzy
 msgid "Symbol Properties (optional)"
-msgstr "Својства симбола"
+msgstr "Својства симбола (опционо)"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:478
 #: eeschema/dialogs/dialog_lib_symbol_properties_base.cpp:637
@@ -19233,19 +19229,16 @@ msgid "Footprint filters:"
 msgstr "Филтери отисака:"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:486
-#, fuzzy
 msgid "Exclude from simulation:"
-msgstr "Изузми из симулације"
+msgstr "Изузми из симулације:"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:494
-#, fuzzy
 msgid "Exclude from BOM:"
-msgstr "Искључено из BOM-а"
+msgstr "Искључено из BOM-а:"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:502
-#, fuzzy
 msgid "Exclude from board:"
-msgstr "Изузми са плоче"
+msgstr "Изузми са плоче:"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:522
 #: eeschema/dialogs/dialog_label_properties_base.cpp:81
@@ -19269,26 +19262,24 @@ msgstr "Поља"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:539
 #: pcbnew/dialogs/dialog_generated_table_properties.cpp:95
-#, fuzzy
 msgid "Column"
-msgstr "Колоне"
+msgstr "Колона"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:541
 msgid "On add"
-msgstr ""
+msgstr "При додавању"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:542
 msgid "In chooser"
-msgstr ""
+msgstr "У бирачу"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:543
-#, fuzzy
 msgid "Show name"
 msgstr "Прикажи назив"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:544
 msgid "Inherit"
-msgstr ""
+msgstr "Наследи"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:565
 #: eeschema/dialogs/dialog_label_properties_base.cpp:143
@@ -19301,19 +19292,16 @@ msgid "Add field"
 msgstr "Додај поље"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:580
-#, fuzzy
 msgid "Remove field"
-msgstr "&Преименуј фајл..."
+msgstr "Уклони поље"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:587
-#, fuzzy
 msgid "Add Unmapped Columns"
-msgstr "%d колона"
+msgstr "Додај немапиране колоне"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:644
-#, fuzzy
 msgid "Data"
-msgstr "Технички лист"
+msgstr "Подаци"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.h:156
 msgid "Database Library Settings"
@@ -19363,6 +19351,8 @@ msgstr ""
 #, c-format
 msgid "Cannot remap symbol %s to '%s': the new symbol has too few units."
 msgstr ""
+"Није могуће поново мапирати симбол %s на „%s“: нови симбол има премало "
+"јединица."
 
 #: eeschema/dialogs/dialog_edit_symbols_libid_base.cpp:37
 msgid "Current Library Reference"
@@ -20736,13 +20726,12 @@ msgid "Pin Table"
 msgstr "Табела извода"
 
 #: eeschema/dialogs/dialog_lib_fields_table.cpp:141
-#, fuzzy
 msgid "Use Parent Value"
-msgstr "Класа 1"
+msgstr "Користи вредност надређеног објекта"
 
 #: eeschema/dialogs/dialog_lib_fields_table.cpp:142
 msgid "Remove the local override and inherit the parent's value"
-msgstr ""
+msgstr "Уклони локалну замену и наследи вредност надређеног објекта"
 
 #: eeschema/dialogs/dialog_lib_fields_table.cpp:146
 msgid "Create Derived Symbol"
@@ -20790,9 +20779,8 @@ msgid "Related Symbols Only"
 msgstr "Само повезани симболи"
 
 #: eeschema/dialogs/dialog_lib_fields_table.cpp:354
-#, fuzzy
 msgid "Symbol Names"
-msgstr "Име симбола"
+msgstr "Имена симбола"
 
 #: eeschema/dialogs/dialog_lib_fields_table.cpp:356
 #, c-format
@@ -20804,12 +20792,10 @@ msgstr "Табела поља симбола (библиотека „%s”)"
 #: kicad/kicad_manager_frame.cpp:1353
 #: pcbnew/dialogs/dialog_lib_footprint_fields_table.cpp:194
 #: pcbnew/pcb_edit_frame.cpp:2464
-#, fuzzy
 msgid "[Read Only]"
 msgstr "[Само за читање]"
 
 #: eeschema/dialogs/dialog_lib_fields_table.cpp:362
-#, fuzzy
 msgid "Apply"
 msgstr "Примени"
 
@@ -20828,9 +20814,9 @@ msgid "No symbols could be loaded from the library."
 msgstr "Ниједан симбол није учитан из библиотеке."
 
 #: eeschema/dialogs/dialog_lib_fields_table.cpp:554
-#, fuzzy, c-format
+#, c-format
 msgid "Invalid reference for symbol '%s'."
-msgstr "Изведено из симбола „%s”."
+msgstr "Неисправна референца за симбол „%s“."
 
 #: eeschema/dialogs/dialog_lib_fields_table.cpp:649
 #: eeschema/dialogs/dialog_rescue_each.cpp:113
@@ -20838,14 +20824,12 @@ msgid "Symbol Name"
 msgstr "Име симбола"
 
 #: eeschema/dialogs/dialog_lib_fields_table.cpp:650
-#, fuzzy
 msgid "Parent Symbol"
-msgstr "Родитељски симбол:"
+msgstr "Родитељски симбол"
 
 #: eeschema/dialogs/dialog_lib_fields_table.cpp:651
-#, fuzzy
 msgid "Root Symbol"
-msgstr "Удаљени симболи"
+msgstr "Коренски симбол"
 
 #: eeschema/dialogs/dialog_lib_fields_table.cpp:662
 #: pcbnew/dialogs/dialog_lib_footprint_fields_table.cpp:402
@@ -20877,9 +20861,8 @@ msgstr "Изузми са плоче"
 #: pcbnew/footprint.cpp:5298 pcbnew/widgets/pcb_properties_panel.cpp:1186
 #: pcbnew/widgets/pcb_properties_panel.cpp:1203
 #: pcbnew/widgets/pcb_properties_panel.cpp:1454
-#, fuzzy
 msgid "Exclude From Position Files"
-msgstr "Искључи из датотека позиција"
+msgstr "Изузми из датотека са позицијама"
 
 #: eeschema/dialogs/dialog_lib_fields_table.cpp:666
 #: eeschema/symbol_editor/symbol_editor.cpp:1850
@@ -20901,6 +20884,8 @@ msgid ""
 "Show symbols marked 'DNP' in the table.  This setting also controls whether "
 "or not 'DNP' symbols are included on export."
 msgstr ""
+"Прикажи симболе означене са „DNP“ у табели. Ово подешавање такође одређује "
+"да ли се симболи означени са „DNP“ укључују приликом извоза."
 
 #: eeschema/dialogs/dialog_lib_fields_table.cpp:727
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:691
@@ -20913,6 +20898,8 @@ msgid ""
 "Show symbols marked 'Exclude from BOM' in the table.  Symbols marked "
 "'Exclude from BOM' are never included on export."
 msgstr ""
+"Прикажи симболе означене са „Изузми из списка материјала“ у табели. Симболи "
+"са овом ознаком никада се не укључују приликом извоза."
 
 #: eeschema/dialogs/dialog_lib_new_symbol.cpp:135
 #, c-format
@@ -20922,9 +20909,8 @@ msgstr "Изведено из симбола „%s”."
 #: eeschema/dialogs/dialog_lib_new_symbol.cpp:145
 #: eeschema/widgets/hierarchy_pane.cpp:571
 #: pcbnew/footprint_libraries_utils.cpp:1315
-#, fuzzy
 msgid "Untitled"
-msgstr "Додај"
+msgstr "Без назива"
 
 #: eeschema/dialogs/dialog_lib_new_symbol_base.cpp:41
 #: eeschema/dialogs/dialog_lib_symbol_properties_base.cpp:128
@@ -20938,6 +20924,8 @@ msgstr "Изведи из постојећег симбола:"
 #: eeschema/dialogs/dialog_lib_new_symbol_base.cpp:57
 msgid "(Preface filter with ‘::’ to include only base symbols in list.)"
 msgstr ""
+"(Додајте „::“ на почетак филтера да бисте на списку приказали само основне "
+"симболе.)"
 
 #: eeschema/dialogs/dialog_lib_new_symbol_base.cpp:61
 msgid "Default reference designator:"
@@ -21077,9 +21065,9 @@ msgid "Pin '%s' in jumper pin group %d does not exist in this symbol."
 msgstr "Пин „%s” у групи пинова џампера %d не постоји у овом симболу."
 
 #: eeschema/dialogs/dialog_lib_symbol_properties.cpp:893
-#, fuzzy, c-format
+#, c-format
 msgid "(Pins %s.)"
-msgstr "Тип:"
+msgstr "(Изводи %s.)"
 
 #: eeschema/dialogs/dialog_lib_symbol_properties.cpp:919
 #: eeschema/dialogs/dialog_lib_symbol_properties.cpp:1356
@@ -21346,9 +21334,8 @@ msgstr "Обриши филтер отиска"
 
 #: eeschema/dialogs/dialog_lib_symbol_properties_base.cpp:676
 #: eeschema/dialogs/panel_footprint_filters.cpp:410
-#, fuzzy
 msgid "Matching footprints:"
-msgstr ": %i одговарајући отисак"
+msgstr "Одговарајући отисци:"
 
 #: eeschema/dialogs/dialog_lib_symbol_properties_base.cpp:678
 msgid ""
@@ -21356,6 +21343,8 @@ msgid ""
 "filter.\n"
 "When no filter is selected, matches for all filters are shown."
 msgstr ""
+"Отисци из доступних библиотека отисака који одговарају изабраном филтеру.\n"
+"Ако ниједан филтер није изабран, приказују се резултати за све филтере."
 
 #: eeschema/dialogs/dialog_lib_symbol_properties_base.h:138
 msgid "Library Symbol Properties"
@@ -21364,16 +21353,14 @@ msgstr "Својства библиотечког симбола"
 #: eeschema/dialogs/dialog_line_properties.cpp:45
 #: eeschema/dialogs/dialog_shape_properties.cpp:47
 #: pcbnew/dialogs/dialog_shape_properties.cpp:1038
-#, fuzzy
 msgid "Start Shape:"
-msgstr "Изабери слој"
+msgstr "Почетни облик:"
 
 #: eeschema/dialogs/dialog_line_properties.cpp:54
 #: eeschema/dialogs/dialog_shape_properties.cpp:56
 #: pcbnew/dialogs/dialog_shape_properties.cpp:1047
-#, fuzzy
 msgid "End Shape:"
-msgstr "Облик:"
+msgstr "Завршни облик:"
 
 #: eeschema/dialogs/dialog_line_properties.cpp:80
 #: eeschema/dialogs/dialog_line_properties.cpp:81
@@ -21382,9 +21369,8 @@ msgstr "Облик:"
 #: pcb_calculator/calculator_panels/panel_cable_size_base.cpp:201
 #: pcbnew/dialogs/dialog_shape_properties.cpp:1073
 #: pcbnew/dialogs/dialog_shape_properties.cpp:1074
-#, fuzzy
 msgid "Length:"
-msgstr "Дужина"
+msgstr "Дужина:"
 
 #: eeschema/dialogs/dialog_line_properties.cpp:84
 #: eeschema/dialogs/dialog_line_properties.cpp:86
@@ -21406,6 +21392,8 @@ msgstr "Дебљина:"
 #, c-format
 msgid "Set line ending sizes to 0 for automatic (%g× line width)."
 msgstr ""
+"Поставите величине завршетака линије на 0 за аутоматско подешавање (%g× "
+"ширине линије)."
 
 #: eeschema/dialogs/dialog_line_properties.cpp:419
 msgid "Edit Line"
@@ -21471,19 +21459,16 @@ msgid "Alternate Pin Name"
 msgstr "Алтернативни назив извода"
 
 #: eeschema/dialogs/dialog_pin_properties.cpp:186
-#, fuzzy
 msgid "Alternate Pin Function Definitions"
-msgstr "Дефиниције додатних функција извода"
+msgstr "Дефиниције алтернативних функција извода"
 
 #: eeschema/dialogs/dialog_pin_properties.cpp:199
-#, fuzzy
 msgid "Electrical Type "
-msgstr "Електрични тип"
+msgstr "Електрични тип "
 
 #: eeschema/dialogs/dialog_pin_properties.cpp:200
-#, fuzzy
 msgid "Graphic Style "
-msgstr "Графички стил"
+msgstr "Графички стил "
 
 #: eeschema/dialogs/dialog_pin_properties.cpp:383
 msgid "Exit sync pins mode"
@@ -21605,13 +21590,12 @@ msgid "Plot Current Page"
 msgstr "Исцртај текућу страницу"
 
 #: eeschema/dialogs/dialog_plot_schematic.cpp:86
-#, fuzzy
 msgid ""
 "Target file for the plot. Can be absolute or relative to the schematic main "
 "file location."
 msgstr ""
-"Одредишни директоријум за датотеке исцртавања. Може бити апсолутна или "
-"релативна путања у односу на локацију главне датотеке шеме."
+"Циљна датотека за исцртавање. Путања може бити апсолутна или релативна у "
+"односу на локацију главне датотеке шеме."
 
 #: eeschema/dialogs/dialog_plot_schematic.cpp:214
 #: pcbnew/dialogs/dialog_gen_footprint_position.cpp:220
@@ -22079,9 +22063,8 @@ msgid "Join values"
 msgstr "Споји вредности"
 
 #: eeschema/dialogs/dialog_resolve_field_case_conflicts.cpp:227
-#, fuzzy
 msgid "Resolve Duplicate Field Names"
-msgstr "Реши дупликате назива поља"
+msgstr "Разреши дуплиране називе поља"
 
 #: eeschema/dialogs/dialog_resolve_field_case_conflicts_base.cpp:19
 msgid ""
@@ -22236,9 +22219,8 @@ msgid "BOM format presets"
 msgstr "Унапред подешени формати спецификације материјала"
 
 #: eeschema/dialogs/dialog_sch_import_settings_base.cpp:63
-#, fuzzy
 msgid "Compare symbol with library settings"
-msgstr "Упореди симбол са библиотеком"
+msgstr "Упореди симбол са подешавањима библиотеке"
 
 #: eeschema/dialogs/dialog_sch_import_settings_base.cpp:66
 #: pcbnew/dialogs/dialog_import_settings_base.cpp:93
@@ -22285,9 +22267,8 @@ msgstr "Електрична правила"
 
 #: eeschema/dialogs/dialog_schematic_setup.cpp:113
 #: eeschema/sch_edit_frame.cpp:2596 eeschema/tools/sch_actions.cpp:62
-#, fuzzy
 msgid "Compare Symbol with Library"
-msgstr "Упореди симбол са библиотеком"
+msgstr "Упореди симбол са симболом из библиотеке"
 
 #: eeschema/dialogs/dialog_schematic_setup.cpp:122
 #: kicad/cli/command_project.h:32 pcbnew/board_statistics_report.cpp:563
@@ -22448,9 +22429,8 @@ msgid "%s Properties"
 msgstr "Својства %s"
 
 #: eeschema/dialogs/dialog_sheet_pin_properties.cpp:130
-#, fuzzy
 msgid "Sheet pin name can not be empty."
-msgstr "Име пина не може бити празно."
+msgstr "Назив извода листа не може бити празан."
 
 #: eeschema/dialogs/dialog_sheet_pin_properties.cpp:163
 msgid "Edit Sheet Pin Properties"
@@ -23109,7 +23089,7 @@ msgstr "SPICE модел из датотеке (*.lib, .sub или .ibs)"
 
 #: eeschema/dialogs/dialog_sim_model_base.cpp:88
 msgid "Pin:"
-msgstr ""
+msgstr "Извод:"
 
 #: eeschema/dialogs/dialog_sim_model_base.cpp:95
 #: pcbnew/dialogs/panel_setup_tuning_profile_info_base.cpp:45
