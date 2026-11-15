@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: KiCad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:00-0700\n"
-"PO-Revision-Date: 2026-11-14 10:51+0000\n"
+"PO-Revision-Date: 2026-11-16 01:20+0000\n"
 "Last-Translator: Damjan <damjan_prerad@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Serbian <https://hosted.weblate.org/projects/kicad/v10/sr/>\n"
 "Language: sr\n"
@@ -15775,13 +15775,12 @@ msgid "Plot Current Page"
 msgstr "Исцртај текућу страницу"
 
 #: eeschema/dialogs/dialog_plot_schematic.cpp:90
-#, fuzzy
 msgid ""
 "Target file for the plot. Can be absolute or relative to the schematic main "
 "file location."
 msgstr ""
-"Одредишни директоријум за датотеке исцртавања. Може бити апсолутна или "
-"релативна путања у односу на локацију главне датотеке шеме."
+"Циљна датотека за исцртавање. Путања може бити апсолутна или релативна у "
+"односу на локацију главне датотеке шеме."
 
 #: eeschema/dialogs/dialog_plot_schematic.cpp:211
 #: pcbnew/dialogs/dialog_gen_footprint_position.cpp:224
@@ -16511,9 +16510,8 @@ msgid "%s Properties"
 msgstr "Својства %s"
 
 #: eeschema/dialogs/dialog_sheet_pin_properties.cpp:133
-#, fuzzy
 msgid "Sheet pin name can not be empty."
-msgstr "Име пина не може бити празно."
+msgstr "Назив извода листа не може бити празан."
 
 #: eeschema/dialogs/dialog_sheet_pin_properties.cpp:166
 msgid "Edit Sheet Pin Properties"
@@ -17171,7 +17169,7 @@ msgstr "SPICE модел из датотеке (*.lib, .sub или .ibs)"
 
 #: eeschema/dialogs/dialog_sim_model_base.cpp:88
 msgid "Pin:"
-msgstr ""
+msgstr "Извод:"
 
 #: eeschema/dialogs/dialog_sim_model_base.cpp:95
 #: pcbnew/dialogs/panel_setup_tuning_profile_info_base.cpp:45
@@ -17304,6 +17302,8 @@ msgid ""
 "Show symbols marked 'DNP' in the table.  This setting also controls whether "
 "or not 'DNP' symbols are included on export."
 msgstr ""
+"Прикажи симболе означене са „DNP“ у табели. Ово подешавање такође одређује "
+"да ли се симболи означени са „DNP“ укључују приликом извоза."
 
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:985
 msgid "Include 'Exclude from BOM' Symbols"
@@ -17314,6 +17314,8 @@ msgid ""
 "Show symbols marked 'Exclude from BOM' in the table.  Symbols marked "
 "'Exclude from BOM' are never included on export."
 msgstr ""
+"Прикажи симболе означене са „Изузми из списка материјала“ у табели. Симболи "
+"са овом ознаком никада се не укључују приликом извоза."
 
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:994
 msgid "Highlight corresponding item on canvas when it is selected in the table"
@@ -18592,9 +18594,8 @@ msgid ""
 msgstr ""
 
 #: eeschema/dialogs/panel_sch_data_sources.cpp:64
-#, fuzzy
 msgid "Manage Data Sources..."
-msgstr "Управљај изворима података..."
+msgstr "Управљање изворима података..."
 
 #: eeschema/dialogs/panel_sch_data_sources.cpp:124
 #, fuzzy
@@ -21286,7 +21287,6 @@ msgstr "Није могуће отворити CvPcb"
 #: eeschema/sch_edit_frame.cpp:1853 eeschema/sim/simulator_frame.cpp:351
 #: kicad/kicad_manager_frame.cpp:1293 pcbnew/footprint_edit_frame.cpp:1119
 #: pcbnew/pcb_edit_frame.cpp:2141
-#, fuzzy
 msgid "[Read Only]"
 msgstr "[Само за читање]"
 
@@ -21312,9 +21312,8 @@ msgid "Save Symbol to Schematic"
 msgstr "Сачувај симбол у шему"
 
 #: eeschema/sch_edit_frame.cpp:2418 eeschema/tools/sch_actions.cpp:64
-#, fuzzy
 msgid "Compare Symbol with Library"
-msgstr "Упореди симбол са библиотеком"
+msgstr "Упореди симбол са симболом из библиотеке"
 
 #: eeschema/sch_edit_frame.cpp:2532 pcbnew/widgets/appearance_controls.cpp:477
 #, fuzzy
@@ -22935,9 +22934,8 @@ msgstr "Пин хијерархијског листа '%s'"
 #: pcbnew/footprint.cpp:4965 pcbnew/widgets/pcb_properties_panel.cpp:606
 #: pcbnew/widgets/pcb_properties_panel.cpp:621
 #: pcbnew/widgets/pcb_properties_panel.cpp:722
-#, fuzzy
 msgid "Exclude From Position Files"
-msgstr "Искључи из датотека позиција"
+msgstr "Изузми из датотека са позицијама"
 
 #: eeschema/sch_symbol.cpp:2738
 #, fuzzy
@@ -28712,9 +28710,8 @@ msgstr ""
 
 #: eeschema/widgets/hierarchy_pane.cpp:565
 #: pcbnew/footprint_libraries_utils.cpp:1242
-#, fuzzy
 msgid "Untitled"
-msgstr "Додај"
+msgstr "Без назива"
 
 #: eeschema/widgets/hierarchy_pane.cpp:621
 #, c-format
@@ -35004,9 +35001,8 @@ msgid "Current:"
 msgstr "Струја"
 
 #: pcb_calculator/calculator_panels/panel_cable_size_base.cpp:201
-#, fuzzy
 msgid "Length:"
-msgstr "Дужина"
+msgstr "Дужина:"
 
 #: pcb_calculator/calculator_panels/panel_cable_size_base.cpp:203
 msgid "Length includes the return path"
