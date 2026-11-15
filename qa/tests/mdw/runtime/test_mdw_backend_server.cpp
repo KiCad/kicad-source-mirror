@@ -27,6 +27,8 @@
 
 #include <atomic>
 #include <chrono>
+#include <cstdlib>
+#include <limits>
 #include <random>
 #include <string>
 #include <thread>
@@ -104,6 +106,38 @@ BOOST_AUTO_TEST_CASE( StopDuringReplyIsSafe )
 
     // Workers left idle would make every stop trivially safe
     BOOST_CHECK_GT( replies.load(), 0 );
+}
+
+
+// A pid that is no parent ends a Run that skips the token check, which would otherwise serve until killed
+BOOST_AUTO_TEST_CASE( RunRefusesALaunchWithoutAToken )
+{
+    MDW_BACKEND_LAUNCH launch;
+    launch.control_url = "inproc://mdw-no-token";
+    launch.parent_pid = std::numeric_limits<int>::max();
+    launch.valid = true;
+
+    MDW_BACKEND_SERVER server;
+    BOOST_CHECK_EQUAL( server.Run( launch, MDW_BACKEND_DESCRIPTOR(), nullptr ), 2 );
+}
+
+
+// The backend's own children must not inherit the token
+BOOST_AUTO_TEST_CASE( ParseLaunchTakesTheTokenOutOfTheEnvironment )
+{
+#if defined( _WIN32 )
+    BOOST_REQUIRE_EQUAL( _putenv_s( "KICAD_MDW_TOKEN", "abc" ), 0 );
+#else
+    BOOST_REQUIRE_EQUAL( setenv( "KICAD_MDW_TOKEN", "abc", 1 ), 0 );
+#endif
+
+    char  program[] = "backend";
+    char  control[] = "--control";
+    char  url[] = "inproc://x";
+    char* argv[] = { program, control, url };
+
+    MDW_ParseLaunch( 3, argv );
+    BOOST_CHECK( std::getenv( "KICAD_MDW_TOKEN" ) == nullptr );
 }
 
 

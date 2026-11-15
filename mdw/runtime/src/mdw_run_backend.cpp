@@ -28,6 +28,7 @@
 #include <atomic>
 #include <chrono>
 #include <csignal>
+#include <cstdio>
 #include <cstdlib>
 #include <string>
 
@@ -217,7 +218,16 @@ MDW_BACKEND_LAUNCH MDW_ParseLaunch( int argc, char** argv )
     }
 
     if( const char* token = std::getenv( "KICAD_MDW_TOKEN" ) )
+    {
         launch.channel_token = token;
+
+        // The backend's own children must not inherit the token
+#if defined( _WIN32 )
+        _putenv_s( "KICAD_MDW_TOKEN", "" );
+#else
+        unsetenv( "KICAD_MDW_TOKEN" );
+#endif
+    }
 
     launch.valid = !launch.control_url.empty();
 
@@ -230,6 +240,13 @@ int MDW_BACKEND_SERVER::Run( const MDW_BACKEND_LAUNCH& aLaunch, const MDW_BACKEN
 {
     if( !aLaunch.valid )
         return 2;
+
+    // Without a token any local process could drive the backend
+    if( aLaunch.channel_token.empty() )
+    {
+        std::fprintf( stderr, "KICAD_MDW_TOKEN is not set; refusing to serve\n" );
+        return 2;
+    }
 
     std::signal( SIGTERM, onSignal );
     std::signal( SIGINT, onSignal );

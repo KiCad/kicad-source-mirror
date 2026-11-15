@@ -93,7 +93,7 @@ struct MDW_BACKEND_LAUNCH
     bool        valid = false;
 };
 
-/// Parse the launch parameters from argv and the KICAD_MDW_TOKEN environment
+/// Parse the launch parameters from argv and the KICAD_MDW_TOKEN environment, which is then cleared
 MDW_BACKEND_LAUNCH MDW_ParseLaunch( int argc, char** argv );
 
 /**
@@ -300,6 +300,8 @@ public:
      * Serves this server and aPublisher, if any, until a Bye, a termination signal, or parent death. Requests
      * carrying an idempotency_id are journalled under MDW_BackendDataDir, in a journal the first Hello opens.
      * Until then only Hello, Ping, Bye and CancelRequest are answered, so no mutation runs unjournalled.
+     *
+     * Returns 2 without serving when aLaunch is invalid or carries no channel token.
      */
     int Run( const MDW_BACKEND_LAUNCH& aLaunch, const MDW_BACKEND_DESCRIPTOR& aDescriptor,
              MDW_EVENT_PUBLISHER* aPublisher );
