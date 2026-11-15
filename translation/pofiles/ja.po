@@ -18,7 +18,7 @@ msgstr ""
 "Project-Id-Version: kicad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-11-15 14:35+0000\n"
+"PO-Revision-Date: 2026-11-16 02:10+0000\n"
 "Last-Translator: 2tama3 <2tama3@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/kicad/master-"
 "source/ja/>\n"
@@ -2240,12 +2240,12 @@ msgstr "未知のソース タイプ '%s'"
 #: common/database/db_backend_support.cpp:38
 #, c-format
 msgid "still waiting on an earlier request for %s"
-msgstr ""
+msgstr "以前のリクエスト %s をまだ待ってる"
 
 #: common/database/db_backend_support.cpp:42
 #, c-format
 msgid "%s is busy with an earlier request"
-msgstr ""
+msgstr "%s は以前のリクエストで忙しい"
 
 #: common/database/db_backend_support.cpp:46
 #, c-format
@@ -2259,12 +2259,12 @@ msgstr "%s の待機中に時間切れ"
 
 #: common/database/db_backend_support.cpp:91
 msgid "the rows read from the database were not accepted"
-msgstr ""
+msgstr "データベースから読み込んた行は受け入れられなかった"
 
 #: common/database/sqlite_backend.cpp:994
 #, c-format
 msgid "database file %s is locked by another program (%s)"
-msgstr ""
+msgstr "データベース ファイル %s は別のプログラム (%s) によってロックされています"
 
 #: common/database/sqlite_backend.cpp:998
 #, c-format
@@ -2272,6 +2272,9 @@ msgid ""
 "database file %s uses write-ahead logging on a network drive, which SQLite "
 "cannot read safely; set journal_mode=DELETE on the database"
 msgstr ""
+"データベースファイル %s はネットワークドライブで先行書き込みロギングを使って"
+"いますが、SQLiteでは安全に読み取れません;データベースでjournal_mode=DELETEを"
+"セットしてください"
 
 #: common/database/sqlite_backend.cpp:1003
 #, c-format
@@ -58877,9 +58880,8 @@ msgid ""
 msgstr ""
 
 #: pcbnew/downgrade/board_downgrade.cpp:2663
-#, fuzzy
 msgid "Linked placement rule areas"
-msgstr "既存の配置ルール 領域を置き換える"
+msgstr "リンクされた配置ルール 領域"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2664
 msgid ""
@@ -58892,7 +58894,6 @@ msgid "No equivalent in the target. Connectivity will change."
 msgstr ""
 
 #: pcbnew/downgrade/board_downgrade.cpp:2680
-#, fuzzy
 msgid "Extruded 3D bodies"
 msgstr "押し出し 3D ボディ"
 
@@ -58901,36 +58902,32 @@ msgid "No equivalent in the target. The 3D body is left out."
 msgstr ""
 
 #: pcbnew/downgrade/board_downgrade.cpp:2683
-#, fuzzy
 msgid "Footprint overall height"
-msgstr "全高:"
+msgstr "フットプリント全高"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2684
 msgid "No equivalent in the target. The footprint height is left out."
 msgstr ""
 
 #: pcbnew/downgrade/board_downgrade.cpp:2686
-#, fuzzy
 msgid "Copper-thieving zones"
-msgstr "銅平衡ブロック"
+msgstr "導体平衡ブロック"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2687
 msgid "A refill in the target would turn the pattern into solid copper."
 msgstr ""
 
 #: pcbnew/downgrade/board_downgrade.cpp:2689
-#, fuzzy
 msgid "Pad simulation types"
-msgstr "シミュレーションタブのタイプを予期しています"
+msgstr "パッドSimulationタイプ"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2690
 msgid "The simulation electrical type is left out."
 msgstr "シミュレーション エレクトリカル タイプが省略されています。"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2692
-#, fuzzy
 msgid "Footprint unit metadata"
-msgstr "フットプリントが未選択です"
+msgstr "フットプリントユニット付帯情報"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2693
 msgid "Pin-to-unit assignments used for gate swapping are removed."
@@ -58950,55 +58947,48 @@ msgid "Barcodes are omitted instead of converted to polygons."
 msgstr ""
 
 #: pcbnew/downgrade/board_downgrade.cpp:2699
-#, fuzzy
 msgid "PCB variants"
-msgstr "全バリアント"
+msgstr "プリント基板バリアント"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2700
 msgid "Variant registry and per-footprint overrides are removed."
 msgstr ""
 
 #: pcbnew/downgrade/board_downgrade.cpp:2702
-#, fuzzy
 msgid "Jumper pad groups"
-msgstr "パッドの番号を付け直す"
+msgstr "ジャンパー パッド グループ"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2703
 msgid "Jumper pad groupings are removed."
 msgstr "ジャンパー パッドのグループは削除しました。"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2705
-#, fuzzy
 msgid "Backdrill / tertiary drill"
-msgstr "バックドリルのプロパティ"
+msgstr "バックドリル / 三次ドリル"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2706
 msgid "Backdrilling changes copper connectivity and cannot be represented."
 msgstr ""
 
 #: pcbnew/downgrade/board_downgrade.cpp:2708
-#, fuzzy
 msgid "Counterbore / countersink"
-msgstr "皿穴"
+msgstr "座ぐり/ 皿穴"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2709
 msgid "Drill post-machining is removed."
 msgstr "ドリル後加工は削除しました。"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2710
-#, fuzzy
 msgid "Press-fit pads"
 msgstr "プレスフィットパッド"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2711
-#, fuzzy
 msgid "The press-fit fabrication property is removed."
-msgstr "%s は基板製造用が異なります。"
+msgstr "プレスフィットの基板製造用プロパティは削除しました。"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2713
-#, fuzzy
 msgid "Skip vias"
-msgstr "ブラインド ビア"
+msgstr "ビアをスキップ"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2714
 msgid "Approximated by keeping only the start and end layers."
@@ -59009,17 +58999,14 @@ msgid "Written with the older combined blind type."
 msgstr ""
 
 #: pcbnew/downgrade/board_downgrade.cpp:2731
-#, fuzzy
 msgid "Zone layer defaults"
-msgstr "デフォルト ゾーン"
+msgstr "デフォルト ゾーン レイヤー"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2732
-#, fuzzy
 msgid "Per-layer zone defaults are removed."
-msgstr "デフォルトのリモートの設定に失敗しました。"
+msgstr "レイヤー毎のゾーン デフォルトは削除しました。"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2734
-#, fuzzy
 msgid "Pad-to-die delays"
 msgstr "パッドからダイまでの遅延"
 
@@ -59032,16 +59019,14 @@ msgid "The hatch fill is omitted. The supported outline is kept."
 msgstr ""
 
 #: pcbnew/downgrade/board_downgrade.cpp:2760
-#, fuzzy
 msgid "Hatched copper fills"
-msgstr "分離された導体塗りつぶし"
+msgstr "ハッチング導体塗りつぶし"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2761
 msgid "Converted to a solid fill. Copper geometry may change."
 msgstr ""
 
 #: pcbnew/downgrade/board_downgrade.cpp:2778
-#, fuzzy
 msgid "PCB points"
 msgstr "プリント基板のポイント"
 
@@ -59050,32 +59035,28 @@ msgid "No equivalent in the target. Points are removed."
 msgstr ""
 
 #: pcbnew/downgrade/board_downgrade.cpp:2781
-#, fuzzy
 msgid "Via protection"
-msgstr "保護"
+msgstr "ビア保護"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2782
 msgid "IPC-4761 covering, plugging, capping, and filling are removed."
 msgstr ""
 
 #: pcbnew/downgrade/board_downgrade.cpp:2784
-#, fuzzy
 msgid "Dielectric frequency models"
-msgstr "誘電体モデル:"
+msgstr "誘電体周波数モデル:"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2785
 msgid "The frequency-dependent dielectric model is removed."
 msgstr ""
 
 #: pcbnew/downgrade/board_downgrade.cpp:2787
-#, fuzzy
 msgid "Group design block links"
-msgstr "デザイン ブロック グループ リンクを設定"
+msgstr "デザイン ブロック グループ リンク"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2788
-#, fuzzy
 msgid "The link from a group to its design block is removed."
-msgstr "選択はこのデザインブロックにリンクされた多くのグループを含んでいます。"
+msgstr "グループからそのデザインブロックへのリンクを削除しました。"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2790
 msgid "Knockout text boxes"
@@ -59096,9 +59077,8 @@ msgid ""
 msgstr ""
 
 #: pcbnew/downgrade/board_downgrade.cpp:2799
-#, fuzzy
 msgid "Knockout table cells"
-msgstr "すべてのセルを選択"
+msgstr "テーブルのセルをノックアウト"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2800
 msgid "Drawn as plain cells."
@@ -59110,27 +59090,24 @@ msgid ""
 msgstr ""
 
 #: pcbnew/downgrade/board_downgrade.cpp:2804
-#, fuzzy
 msgid "Per-zone layer properties"
-msgstr "ゾーン プロパティ"
+msgstr "ゾーン毎のプロパティ"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2805
 msgid "The per-layer overrides are removed."
 msgstr ""
 
 #: pcbnew/downgrade/board_downgrade.cpp:2807
-#, fuzzy
 msgid "User layers past User_9"
-msgstr "ユーザー レイヤー:"
+msgstr "ユーザー レイヤーが User_9 を越えた"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2808
 msgid "The target supports only 9 user layers."
 msgstr ""
 
 #: pcbnew/downgrade/board_downgrade.cpp:2810
-#, fuzzy
 msgid "Custom footprint stackups"
-msgstr "フットプリント パッドスタックの底を反転"
+msgstr "カスタム フットプリント 積層構造"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2811
 msgid ""
@@ -59139,14 +59116,12 @@ msgid ""
 msgstr ""
 
 #: pcbnew/downgrade/board_downgrade.cpp:2813
-#, fuzzy
 msgid "Scaled footprints"
-msgstr "ロックされているフットプリント"
+msgstr "スケールされているフットプリント"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2814
-#, fuzzy
 msgid "The target cannot represent a scaled footprint."
-msgstr "ターゲット 領域にフットプリントが見つかりません。"
+msgstr "対象はスケールされたフットプリントを表現できません。"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2834
 msgid "Unreviewed board format"
@@ -59158,18 +59133,16 @@ msgid ""
 msgstr ""
 
 #: pcbnew/downgrade/board_downgrade.cpp:2840
-#, fuzzy
 msgid "PNG plot selection"
-msgstr "<選択なし>"
+msgstr "PNG プロット選択"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2841
 msgid "The unsupported plot format is reset to Gerber."
 msgstr ""
 
 #: pcbnew/downgrade/board_downgrade.cpp:2850
-#, fuzzy
 msgid "Unresolved post-target text"
-msgstr "未解決のテキスト変数"
+msgstr "未解決の対象テキスト"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2851
 msgid ""
@@ -59428,9 +59401,9 @@ msgid "Checking %s max microvia stack depth: %s."
 msgstr "%s の 最大マイクロビア スタック深さを確認中: %s。"
 
 #: pcbnew/drc/drc_engine.cpp:1496
-#, fuzzy, c-format
+#, c-format
 msgid "Checking %s max hole aspect ratio: %.3f."
-msgstr "%s の最大マイクロビア アスペクト比を確認中: %.3f。"
+msgstr "%s の最大穴アスペクト比を確認中: %.3f。"
 
 #: pcbnew/drc/drc_engine.cpp:1502
 #, c-format
@@ -59689,9 +59662,8 @@ msgid "Board edge clearance violation"
 msgstr "基板端クリアランス違反"
 
 #: pcbnew/drc/drc_item.cpp:124
-#, fuzzy
 msgid "Copper outside board outline"
-msgstr "基板外形を作成"
+msgstr "基板外形の外側の導体"
 
 #: pcbnew/drc/drc_item.cpp:128
 msgid "Isolated copper fill"
@@ -59774,9 +59746,8 @@ msgid "Microvia stack too deep"
 msgstr "スタック型マイクロビアが深すぎます"
 
 #: pcbnew/drc/drc_item.cpp:205
-#, fuzzy
 msgid "Hole too deep for its diameter"
-msgstr "スタック型マイクロビアが直径に対して深すぎます"
+msgstr "穴が直径に対して深すぎます"
 
 #: pcbnew/drc/drc_item.cpp:208
 msgid "Microvia crosses core material"
@@ -60823,9 +60794,8 @@ msgid ""
 msgstr ""
 
 #: pcbnew/drc/drc_test_provider_misc.cpp:662
-#, fuzzy
 msgid "Checking net class names..."
-msgstr "シート名を確認中..."
+msgstr "ネット クラス名を確認中..."
 
 #: pcbnew/drc/drc_test_provider_misc.cpp:670
 msgid "Checking board outline..."
@@ -61068,9 +61038,8 @@ msgid "Aspect ratio %.2f exceeds the %.2f limit"
 msgstr "アスペクト比 %.2f が %.2f 制限を超過しています"
 
 #: pcbnew/drc/drc_test_provider_via_stack.cpp:428
-#, fuzzy
 msgid "Checking hole aspect ratios and microvia stacks..."
-msgstr "スタック型マイクロビアを確認中..."
+msgstr "穴のアスペクト比とスタック型マイクロビアを確認中..."
 
 #: pcbnew/drc/drc_test_provider_via_stitch.cpp:56
 msgid "Checking via-stitch zone overlaps..."
@@ -61467,19 +61436,16 @@ msgid "Numeric input value must be greater than 0"
 msgstr "数値入力値は0より大きくなければなりません"
 
 #: pcbnew/drc/rule_editor/drc_re_numeric_input_overlay_panel.cpp:151
-#, fuzzy
 msgid "Value is required."
-msgstr "レイヤーの選択が必須です。"
+msgstr "値が必要です。"
 
 #: pcbnew/drc/rule_editor/drc_re_numeric_input_overlay_panel.cpp:153
-#, fuzzy
 msgid "Value must be a number."
-msgstr "拡大／縮小率は正の数でなければなりません。"
+msgstr "値は数である必要があります。"
 
 #: pcbnew/drc/rule_editor/drc_re_numeric_input_overlay_panel.cpp:156
-#, fuzzy
 msgid "Value must be a whole number."
-msgstr "拡大／縮小率は正の数でなければなりません。"
+msgstr "値は整数である必要があります。"
 
 #: pcbnew/drc/rule_editor/drc_re_numeric_input_overlay_panel.cpp:159
 msgid "Value must be greater than 0."
@@ -61791,9 +61757,8 @@ msgid "SITE COUNT"
 msgstr "SITE COUNT"
 
 #: pcbnew/drill/drill_chart_template.cpp:48
-#, fuzzy
 msgid "Site count"
-msgstr "ピン数"
+msgstr "SITE COUNT"
 
 #: pcbnew/drill/drill_chart_template.cpp:49
 msgid "FROM / TO"
