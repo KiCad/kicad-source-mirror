@@ -18,7 +18,7 @@ msgstr ""
 "Project-Id-Version: kicad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-11-15 01:46+0000\n"
+"PO-Revision-Date: 2026-11-15 14:35+0000\n"
 "Last-Translator: 2tama3 <2tama3@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/kicad/master-"
 "source/ja/>\n"
@@ -23911,7 +23911,7 @@ msgstr "一致するフットプリント (%zu):"
 #: eeschema/dialogs/panel_footprint_filters.cpp:413
 #, c-format
 msgid "Loading footprint libraries (%d%%)..."
-msgstr "フットプリント ライブラリ を読み込み中 (%d%%)..."
+msgstr "フットプリント ライブラリー を読み込み中 (%d%%)..."
 
 #: eeschema/dialogs/panel_footprint_filters.cpp:505
 #: pcbnew/tools/pcb_actions.cpp:917
@@ -40459,9 +40459,8 @@ msgid "Execute Command Job Settings"
 msgstr "実行コマンドジョブ設定"
 
 #: kicad/dialogs/dialog_export_older_version.cpp:34
-#, fuzzy
 msgid "Base design"
-msgstr "システム設計全般"
+msgstr "基底設計"
 
 #: kicad/dialogs/dialog_export_older_version.cpp:47
 msgid "Continue"
@@ -40476,9 +40475,8 @@ msgid "Choose the variant to flatten into the exported design."
 msgstr "エクスポートされるデザインに統合するバリアントを選択してください。"
 
 #: kicad/dialogs/dialog_export_older_version.cpp:97
-#, fuzzy
 msgid "Choose a destination folder."
-msgstr "宛先ディレクトリを選択して下さい。"
+msgstr "宛先フォルダを選択して下さい。"
 
 #: kicad/dialogs/dialog_export_older_version_base.cpp:25
 msgid "Target version:"
@@ -40491,14 +40489,12 @@ msgid "Variant:"
 msgstr "バリアント:"
 
 #: kicad/dialogs/dialog_export_older_version_base.cpp:43
-#, fuzzy
 msgid "Destination folder:"
-msgstr "宛先ディレクトリ:"
+msgstr "宛先フォルダ:"
 
 #: kicad/dialogs/dialog_export_older_version_base.cpp:47
-#, fuzzy
 msgid "Select a folder"
-msgstr "ファイルを選択"
+msgstr "フォルダを選択"
 
 #: kicad/dialogs/dialog_export_older_version_base.cpp:55
 msgid "Drop features instead of approximating them"
@@ -40520,9 +40516,8 @@ msgstr ""
 #: kicad/tools/kicad_manager_control.cpp:832
 #: kicad/tools/kicad_manager_control.cpp:847
 #: kicad/tools/kicad_manager_control.cpp:851
-#, fuzzy
 msgid "Export for Older KiCad Version"
-msgstr "ハンダマスクをエクスポート"
+msgstr "古い版数のKiCadをエクスポート"
 
 #: kicad/dialogs/dialog_template_selector.cpp:317
 msgid "Edit Template"
@@ -41116,14 +41111,12 @@ msgid "Import DipTrace Project Files"
 msgstr "DipTrace プロジェクト ファイルをインポート"
 
 #: kicad/import_project.cpp:248
-#, fuzzy
 msgid "Import Easy-PC / DesignSpark PCB Project Files"
-msgstr "PADS プロジェクトファイルをインポート"
+msgstr "Easy-PC /DesignSpark プロジェクトファイルをインポート"
 
 #: kicad/import_project.cpp:257
-#, fuzzy
 msgid "Import TARGET 3001! Project"
-msgstr "EasyEDA Pro プロジェクトをインポート"
+msgstr "TARGET 3001! プロジェクトをインポート"
 
 #: kicad/import_project.cpp:266
 msgid "Import OrCAD Project Files"
@@ -41381,21 +41374,20 @@ msgid "Easy-PC / DesignSpark PCB Project..."
 msgstr ""
 
 #: kicad/menubar.cpp:165
-#, fuzzy
 msgid ""
 "Import Easy-PC or DesignSpark PCB project, schematic and PCB (*.prj, *.sch, "
 "*.pcb)"
-msgstr "DipTrace 回路図とプリント基板(*.dch, *.dip)をインポートします"
+msgstr ""
+"Easy-PCまたはDesignSparkのプロジェクトをインポートします、回路図とプリント基"
+"板(*.prj, *.sch, *.pcb)"
 
 #: kicad/menubar.cpp:169
-#, fuzzy
 msgid "TARGET 3001! Project..."
-msgstr "Eagle プロジェクト..."
+msgstr "TARGET 3001! プロジェクト..."
 
 #: kicad/menubar.cpp:170
-#, fuzzy
 msgid "Import TARGET 3001! project schematic and PCB (*.T3001)"
-msgstr "DipTrace 回路図とプリント基板(*.dch, *.dip)をインポートします"
+msgstr "TARGET 3001! プロジェクトの 回路図とプリント基板(*.T3001)をインポートします"
 
 #: kicad/menubar.cpp:174
 msgid "OrCAD Project..."
@@ -41965,9 +41957,9 @@ msgid "%d out of %d operations were initialized but not successful."
 msgstr "%d 件(%d 件適用中)の初期化が、成功しませんでした。"
 
 #: kicad/project_downgrade.cpp:142
-#, fuzzy, c-format
+#, c-format
 msgid "Could not read library table '%s'."
-msgstr "ライブラリ '%s' を追加できませんでした。"
+msgstr "ライブラリ テーブル '%s' を読み取ることができませんでした。"
 
 #: kicad/project_downgrade.cpp:154
 #, c-format
@@ -41986,34 +41978,28 @@ msgid ""
 msgstr ""
 
 #: kicad/project_downgrade.cpp:317
-#, fuzzy
 msgid "This project has no board or schematic to export."
-msgstr "このプロジェクトにレスキューは必要ありません。"
+msgstr "このプロジェクトはエクスポートする回路図や基板はありません。"
 
 #: kicad/project_downgrade.cpp:359
-#, fuzzy
 msgid "Could not read the board to check compatibility."
-msgstr "一時的ディレクトリを作成できませんでした。"
+msgstr "互換性をチェックするための基板を読み取ることができませんでした。"
 
 #: kicad/project_downgrade.cpp:378
-#, fuzzy
 msgid "Could not read the schematic to check compatibility."
-msgstr "比較のためこの用紙を開くことができません。"
+msgstr "互換性をチェックするための回路図を読み取ることができませんでした。"
 
 #: kicad/project_downgrade.cpp:396
-#, fuzzy
 msgid "Project library tables"
 msgstr "プロジェクト ライブラリ テーブル"
 
 #: kicad/project_downgrade.cpp:409
-#, fuzzy
 msgid "Invalid custom DRC rules"
-msgstr "カスタム DRC ルール"
+msgstr "不正なカスタム DRC ルール"
 
 #: kicad/project_downgrade.cpp:413
-#, fuzzy
 msgid "unnamed"
-msgstr "<名前なし>"
+msgstr "名前なし"
 
 #: kicad/project_downgrade.cpp:415
 #, c-format
@@ -42027,16 +42013,16 @@ msgid ""
 msgstr ""
 
 #: kicad/project_downgrade.cpp:435
-#, fuzzy, c-format
+#, c-format
 msgid "Unknown target version '%s'. Valid targets: %s"
-msgstr "未知のパラメーター '%s' ( '%s' 中)"
+msgstr "未知の対象版数 '%s' 。有効な対象 : '%s'"
 
 #: kicad/project_downgrade.cpp:458
 msgid "Choose a destination outside the current project."
 msgstr "現在のプロジェクトの外側にある宛先を選択してください。"
 
 #: kicad/project_downgrade.cpp:467
-#, fuzzy, c-format
+#, c-format
 msgid "Could not create the folder '%s'."
 msgstr "フォルダ '%s' を作成できません。"
 
@@ -42065,27 +42051,24 @@ msgstr ""
 
 #: kicad/project_downgrade.cpp:585
 msgid "Export failed: could not migrate the project file."
-msgstr "エクスポートに失敗しました: プロジェクト ファイルを移行できませんでした。"
+msgstr "エクスポート 失敗: プロジェクト ファイルを移行できませんでした。"
 
 #: kicad/project_downgrade.cpp:599
-#, fuzzy
 msgid "Export failed: could not read the design rules file."
-msgstr "不完全なレポート：カスタムデザインルールをコンパイルできませんでした。"
+msgstr "エクスポート 失敗: デザイン ルールを読み取ることができませんでした。"
 
 #: kicad/project_downgrade.cpp:605
-#, fuzzy, c-format
+#, c-format
 msgid "Export failed: %s"
-msgstr "マージが失敗しました: %s"
+msgstr "エクスポート 失敗: %s"
 
 #: kicad/project_downgrade.cpp:610
-#, fuzzy
 msgid "Export failed: could not write the design rules file."
-msgstr "不完全なレポート：カスタムデザインルールをコンパイルできませんでした。"
+msgstr "エクスポート 失敗:デザイン ルール ファイルを書き込みできませんでした。"
 
 #: kicad/project_downgrade.cpp:622
-#, fuzzy
 msgid "Export failed: could not write the library table."
-msgstr "ライブラリ テーブルの更新に失敗しました。"
+msgstr "エクスポート 失敗:ライブラリ テーブルを書き込みできませんでした。"
 
 #: kicad/project_downgrade.cpp:635
 #, c-format
@@ -42334,9 +42317,8 @@ msgid "Configure Default Remote"
 msgstr "デフォルトのリモートを設定"
 
 #: kicad/project_tree_pane.cpp:2142
-#, fuzzy
 msgid "Could not create the branch."
-msgstr "リモートブランチを読み取ることができませんでした。"
+msgstr "ブランチを作成できませんでした。"
 
 #: kicad/project_tree_traverser.cpp:213
 #, c-format
@@ -42555,7 +42537,7 @@ msgid ""
 msgstr ""
 
 #: kicad/tools/kicad_manager_control.cpp:851
-#, fuzzy, c-format
+#, c-format
 msgid "Exported to '%s'."
 msgstr "'%s' をエクスポートしました。"
 
@@ -42839,7 +42821,6 @@ msgid "Bottom right"
 msgstr "右下"
 
 #: pagelayout_editor/pl_properties.cpp:125
-#, fuzzy
 msgid "All pages"
 msgstr "すべてのページ"
 
@@ -42848,17 +42829,14 @@ msgid "First page only"
 msgstr "1ページ目のみ"
 
 #: pagelayout_editor/pl_properties.cpp:127
-#, fuzzy
 msgid "Subsequent pages"
-msgstr "次ページ目以降に"
+msgstr "次ページ"
 
 #: pagelayout_editor/pl_properties.cpp:178
-#, fuzzy
 msgid "Page Option"
 msgstr "ページ オプション"
 
 #: pagelayout_editor/pl_properties.cpp:188
-#, fuzzy
 msgid "Anchor"
 msgstr "アンカー"
 
@@ -42869,9 +42847,8 @@ msgid "End Position"
 msgstr "終了位置"
 
 #: pagelayout_editor/pl_properties.cpp:203
-#, fuzzy
 msgid "End Anchor"
-msgstr "アンカー"
+msgstr "アンカー終点"
 
 #: pagelayout_editor/pl_properties.cpp:217
 #: pagelayout_editor/pl_properties.cpp:268
@@ -42884,9 +42861,8 @@ msgid "Enter a finite angle."
 msgstr "有限角度を入力。"
 
 #: pagelayout_editor/pl_properties.cpp:233
-#, fuzzy
 msgid "Image PPI"
-msgstr "画素密度:"
+msgstr "イメージ PPI"
 
 #: pagelayout_editor/pl_properties.cpp:243
 msgid ""
@@ -42914,57 +42890,47 @@ msgid "Text Height"
 msgstr "テキストの高さ"
 
 #: pagelayout_editor/pl_properties.cpp:288
-#, fuzzy
 msgid "Horizontal Alignment"
 msgstr "水平揃え"
 
 #: pagelayout_editor/pl_properties.cpp:294
-#, fuzzy
 msgid "Vertical Alignment"
 msgstr "垂直揃え"
 
 #: pagelayout_editor/pl_properties.cpp:300
-#, fuzzy
 msgid "Text Color"
-msgstr "文字の色:"
+msgstr "テキストの色"
 
 #: pagelayout_editor/pl_properties.cpp:306
-#, fuzzy
 msgid "Maximum Text Width"
-msgstr "最大配線幅"
+msgstr "最大テキスト幅"
 
 #: pagelayout_editor/pl_properties.cpp:313
-#, fuzzy
 msgid "Maximum Text Height"
-msgstr "最小テキスト高さ"
+msgstr "最大テキスト高さ"
 
 #: pagelayout_editor/pl_properties.cpp:323
 #: pagelayout_editor/pl_properties.cpp:328
 #: pagelayout_editor/pl_properties.cpp:332
 #: pagelayout_editor/pl_properties.cpp:337
-#, fuzzy
 msgid "Repeat"
-msgstr "ピンを繰り返し"
+msgstr "繰り返し"
 
 #: pagelayout_editor/pl_properties.cpp:326
-#, fuzzy
 msgid "Step X"
-msgstr "ステップ X:"
+msgstr "ステップ X"
 
 #: pagelayout_editor/pl_properties.cpp:330
-#, fuzzy
 msgid "Step Y"
-msgstr "ステップ Y:"
+msgstr "ステップ Y"
 
 #: pagelayout_editor/pl_properties.cpp:334
-#, fuzzy
 msgid "Label Increment"
-msgstr "ラベルのインクリメント:"
+msgstr "ラベルのインクリメント"
 
 #: pagelayout_editor/pl_properties.cpp:340
-#, fuzzy
 msgid "Default Text Width"
-msgstr "デフォルトの線幅:"
+msgstr "デフォルトのテキスト幅"
 
 #: pagelayout_editor/pl_properties.cpp:343
 #: pagelayout_editor/pl_properties.cpp:350
@@ -42976,44 +42942,36 @@ msgid "Defaults"
 msgstr "デフォルト"
 
 #: pagelayout_editor/pl_properties.cpp:347
-#, fuzzy
 msgid "Default Text Height"
-msgstr "テキストの高さ"
+msgstr "デフォルトのテキスト高さ"
 
 #: pagelayout_editor/pl_properties.cpp:354
-#, fuzzy
 msgid "Default Line Width"
 msgstr "デフォルトの線幅:"
 
 #: pagelayout_editor/pl_properties.cpp:360
-#, fuzzy
 msgid "Default Text Thickness"
-msgstr "デフォルトの太さ:"
+msgstr "デフォルトのテキスト太さ:"
 
 #: pagelayout_editor/pl_properties.cpp:366
-#, fuzzy
 msgid "Left Margin"
-msgstr "左余白 (mm)"
+msgstr "左マージン"
 
 #: pagelayout_editor/pl_properties.cpp:371
-#, fuzzy
 msgid "Right Margin"
-msgstr "右余白 (mm)"
+msgstr "右マージン"
 
 #: pagelayout_editor/pl_properties.cpp:376
-#, fuzzy
 msgid "Top Margin"
-msgstr "上 メイン"
+msgstr "上マージン"
 
 #: pagelayout_editor/pl_properties.cpp:380
-#, fuzzy
 msgid "Bottom Margin"
-msgstr "下余白 (mm)"
+msgstr "下マージン"
 
 #: pagelayout_editor/pl_properties.h:140
-#, fuzzy
 msgid "Drawing Sheet Defaults"
-msgstr "図面用紙 ファイル"
+msgstr "図面用紙のデフォルト"
 
 #: pagelayout_editor/toolbars_pl_editor.cpp:129
 msgid "Origin of coordinates displayed to the status bar"
@@ -46023,9 +45981,8 @@ msgid "Fill Zone(s)"
 msgstr "ゾーンを塗りつぶし"
 
 #: pcbnew/api/api_handler_pcb.cpp:1957
-#, fuzzy
 msgid "Imported Specctra session via API"
-msgstr "Specctra セッションをインポート"
+msgstr "APIでインポートされたSpecctra セッション"
 
 #: pcbnew/api/api_handler_pcb.cpp:2160
 msgid "API injected DRC marker"
@@ -47388,9 +47345,8 @@ msgid ""
 msgstr ""
 
 #: pcbnew/cross-probing.cpp:937
-#, fuzzy
 msgid "Board Changed on Disk"
-msgstr "変更を破棄"
+msgstr "ディスク上の基板が変更された"
 
 #: pcbnew/dialogs/dialog_barcode_properties.cpp:239
 msgid "Barcode Error"
@@ -50818,24 +50774,20 @@ msgid "Explicit jumper pad groups:"
 msgstr "ジャンパーパッドグループの詳細:"
 
 #: pcbnew/dialogs/dialog_footprint_users.cpp:124
-#, fuzzy
 msgid "Footprint filter"
 msgstr "フットプリント フィルター"
 
 #: pcbnew/dialogs/dialog_footprint_users.cpp:125
-#, fuzzy
 msgid "Footprint field match"
-msgstr "フットプリント フィールド:"
+msgstr "フットプリント フィールド 一致"
 
 #: pcbnew/dialogs/dialog_footprint_users.cpp:126
-#, fuzzy
 msgid "Pin map match"
-msgstr "次に一致するものを検索"
+msgstr "ピン マップ 一致"
 
 #: pcbnew/dialogs/dialog_footprint_users.cpp:286
-#, fuzzy
 msgid "Failed to query matching symbols."
-msgstr "一致するフットプリントの照会が失敗しました。"
+msgstr "一致するシンボルの照会が失敗しました。"
 
 #: pcbnew/dialogs/dialog_footprint_users.cpp:291
 #, c-format
@@ -50849,44 +50801,37 @@ msgid "This footprint is referenced by %zu symbols"
 msgstr "このフットプリントは %zu 個のシンボルから参照されている"
 
 #: pcbnew/dialogs/dialog_footprint_users.cpp:310
-#, fuzzy, c-format
+#, c-format
 msgid "Loading symbol libraries (%d%%)..."
-msgstr "フットプリント ライブラリ を読み込み中 (%d%%)..."
+msgstr "シンボル ライブラリー を読み込み中 (%d%%)..."
 
 #: pcbnew/dialogs/dialog_footprint_users.cpp:410
-#, fuzzy
 msgid "Open in Symbol Editor"
-msgstr "シンボル エディター"
+msgstr "シンボル エディターで開く"
 
 #: pcbnew/dialogs/dialog_footprint_users.cpp:411
-#, fuzzy
 msgid "Copy Symbol Name"
-msgstr "シンボル名"
+msgstr "シンボル名をコピー"
 
 #: pcbnew/dialogs/dialog_footprint_users_base.cpp:20
-#, fuzzy
 msgid "Match type"
-msgstr "いずれかの条件に一致"
+msgstr "一致タイプ"
 
 #: pcbnew/dialogs/dialog_footprint_users_base.cpp:22
-#, fuzzy
 msgid "Show footprint filter matches"
-msgstr "フットプリントのリファレンスを表示"
+msgstr "フットプリント フィルターに一致を表示"
 
 #: pcbnew/dialogs/dialog_footprint_users_base.cpp:25
-#, fuzzy
 msgid "Show footprint field matches"
-msgstr "すべてのフットプリント フィールドを表示する"
+msgstr "フットプリント フィールドに一致を表示"
 
 #: pcbnew/dialogs/dialog_footprint_users_base.cpp:28
-#, fuzzy
 msgid "Show pin map matches"
-msgstr "ピン名を表示"
+msgstr "ピン マップに一致を表示"
 
 #: pcbnew/dialogs/dialog_footprint_users_base.h:48
-#, fuzzy
 msgid "Footprint users"
-msgstr "フットプリント %s"
+msgstr "フットプリントの利用者"
 
 #: pcbnew/dialogs/dialog_footprint_wizard_list_base.h:47
 msgid "Footprint Wizards"
@@ -52293,9 +52238,8 @@ msgid "Replace Models"
 msgstr "モデルを置換"
 
 #: pcbnew/dialogs/dialog_migrate_3d_models.cpp:371
-#, fuzzy
 msgid "Auto-migrate 3D Model References"
-msgstr "自動で3Dモデル 参照の移行"
+msgstr "3Dモデル 参照の自動移行"
 
 #: pcbnew/dialogs/dialog_migrate_3d_models.cpp:583
 msgid "(keep existing reference)"
@@ -52314,7 +52258,6 @@ msgid "user-selected"
 msgstr "ユーザーが選択した"
 
 #: pcbnew/dialogs/dialog_migrate_3d_models.cpp:1021
-#, fuzzy
 msgid "Migrate 3D Model References"
 msgstr "3Dモデル参照の移行"
 
@@ -52546,9 +52489,8 @@ msgid ""
 msgstr ""
 
 #: pcbnew/dialogs/dialog_multichannel_repeat_layout_base.cpp:133
-#, fuzzy
 msgid "Allow loose matching"
-msgstr "ネット マッチングを表示:"
+msgstr "ゆるい一致を許可"
 
 #: pcbnew/dialogs/dialog_multichannel_repeat_layout_base.cpp:134
 msgid ""
@@ -54076,9 +54018,8 @@ msgid "Do not modify pads having a different shape"
 msgstr "異なった形状を持つパッドを変更しない"
 
 #: pcbnew/dialogs/dialog_push_pad_properties_base.cpp:29
-#, fuzzy
 msgid "Do not modify pads having a different size"
-msgstr "異なった形状を持つパッドを変更しない"
+msgstr "異なるサイズのパッドを変更しない"
 
 #: pcbnew/dialogs/dialog_push_pad_properties_base.cpp:33
 msgid "Do not modify pads having different layers"
@@ -58800,9 +58741,8 @@ msgid "Isolated islands smaller than this will be removed"
 msgstr "これより小さい孤立した導体部分は削除されます"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2587
-#, fuzzy
 msgid "Unreviewed generated objects"
-msgstr "'%s' タイプの生成オブジェクトを作成できません"
+msgstr "未レビューの生成オブジェクト"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2588
 msgid ""
@@ -58811,9 +58751,8 @@ msgid ""
 msgstr ""
 
 #: pcbnew/downgrade/board_downgrade.cpp:2590
-#, fuzzy
 msgid "Unreviewed tuning properties"
-msgstr "寸法線のプロパティを変更"
+msgstr "未レビューのチューニング プロパティ"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2591
 msgid ""
@@ -58822,9 +58761,8 @@ msgid ""
 msgstr ""
 
 #: pcbnew/downgrade/board_downgrade.cpp:2593
-#, fuzzy
 msgid "Time-domain tuning patterns"
-msgstr "調整パターン"
+msgstr "時間領域のチューニング パターン"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2594
 #: pcbnew/downgrade/board_downgrade.cpp:2609
@@ -58835,9 +58773,8 @@ msgid ""
 msgstr ""
 
 #: pcbnew/downgrade/board_downgrade.cpp:2596
-#, fuzzy
 msgid "Group placement areas"
-msgstr "配置できない"
+msgstr "グループ配置エリア"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2597
 msgid ""
@@ -58846,9 +58783,8 @@ msgid ""
 msgstr ""
 
 #: pcbnew/downgrade/board_downgrade.cpp:2599
-#, fuzzy
 msgid "Unreviewed board graphics"
-msgstr "ロックされていない図形"
+msgstr "未レビューの基板図形"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2600
 msgid ""
@@ -58857,7 +58793,6 @@ msgid ""
 msgstr ""
 
 #: pcbnew/downgrade/board_downgrade.cpp:2602
-#, fuzzy
 msgid "Geometric constraints"
 msgstr "幾何学的拘束"
 
@@ -58868,9 +58803,8 @@ msgid ""
 msgstr ""
 
 #: pcbnew/downgrade/board_downgrade.cpp:2605
-#, fuzzy
 msgid "Local grids"
-msgstr "ローカル 上書き"
+msgstr "ローカル グリッド"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2606
 msgid ""
@@ -58879,19 +58813,16 @@ msgid ""
 msgstr ""
 
 #: pcbnew/downgrade/board_downgrade.cpp:2608
-#, fuzzy
 msgid "Via stitching and guarding"
-msgstr "ビア ステッチング"
+msgstr "ビア ステッチングと保護"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2618
-#, fuzzy
 msgid "Microvia stack generators"
-msgstr "スタック型マイクロビアの選択"
+msgstr "スタック型マイクロビア ジェネレーター"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2628
-#, fuzzy
 msgid "Graphic line endings"
-msgstr "図形ライン, 長さ %s"
+msgstr "グラフィック線の終端"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2629
 msgid ""
@@ -58906,9 +58837,8 @@ msgid ""
 msgstr ""
 
 #: pcbnew/downgrade/board_downgrade.cpp:2651
-#, fuzzy
 msgid "Footprint simulation exclusions"
-msgstr "フットプリント 寸法"
+msgstr "フットプリント Simulation除外"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2652
 msgid ""
@@ -58917,7 +58847,6 @@ msgid ""
 msgstr ""
 
 #: pcbnew/downgrade/board_downgrade.cpp:2654
-#, fuzzy
 msgid "Custom properties"
 msgstr "カスタム プロパティ"
 
@@ -58928,9 +58857,8 @@ msgid ""
 msgstr ""
 
 #: pcbnew/downgrade/board_downgrade.cpp:2657
-#, fuzzy
 msgid "Drill charts and maps"
-msgstr "ドリル表テンプレート"
+msgstr "ドリルのチャートとマップ"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2658
 msgid ""
@@ -58939,9 +58867,8 @@ msgid ""
 msgstr ""
 
 #: pcbnew/downgrade/board_downgrade.cpp:2660
-#, fuzzy
 msgid "Drill symbol configuration"
-msgstr "ユーザー設定"
+msgstr "ドリルシンボル設定"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2661
 msgid ""
@@ -59256,9 +59183,8 @@ msgid ""
 msgstr ""
 
 #: pcbnew/downgrade/board_downgrade.cpp:2867
-#, fuzzy
 msgid "Styled graphic line endings"
-msgstr "図形ラインを追加"
+msgstr "グラフィック線の終端形状"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2868
 msgid ""
@@ -72519,9 +72445,8 @@ msgid "Show the footprint checker window"
 msgstr "フットプリント チェッカーのウィンドウを表示"
 
 #: pcbnew/tools/pcb_actions.cpp:1385
-#, fuzzy
 msgid "Footprint Users"
-msgstr "フットプリント %s"
+msgstr "フットプリントの利用者"
 
 #: pcbnew/tools/pcb_actions.cpp:1386
 msgid "Show the symbols that use this footprint"
