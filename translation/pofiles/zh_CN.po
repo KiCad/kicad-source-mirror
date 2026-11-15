@@ -46,8 +46,8 @@ msgstr ""
 "Project-Id-Version: KiCad_zh_CN_Master_v0.0.32\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:00-0700\n"
-"PO-Revision-Date: 2026-11-11 11:51+0000\n"
-"Last-Translator: CloverGit <w991593239@163.com>\n"
+"PO-Revision-Date: 2026-11-16 01:20+0000\n"
+"Last-Translator: hui6900 <hui6900@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/"
 "projects/kicad/v10/zh_Hans/>\n"
 "Language: zh_CN\n"
@@ -55,7 +55,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.11.2.dev0\n"
+"X-Generator: Weblate 2026.12.dev0\n"
 "X-Poedit-KeywordsList: _HKI;_\n"
 "X-Poedit-Basepath: ../../kicad-source-mirror\n"
 "X-Poedit-SourceCharset: UTF-8\n"
@@ -15588,11 +15588,10 @@ msgid "Plot Current Page"
 msgstr "绘制当前页"
 
 #: eeschema/dialogs/dialog_plot_schematic.cpp:90
-#, fuzzy
 msgid ""
 "Target file for the plot. Can be absolute or relative to the schematic main "
 "file location."
-msgstr "绘制文件的输出目录。可以是原理图主文件位置的绝对路径或相对路径。"
+msgstr "绘图的目标文件。它可以是绝对路径，也可以是相对于原理图主文件位置的路径。"
 
 #: eeschema/dialogs/dialog_plot_schematic.cpp:211
 #: pcbnew/dialogs/dialog_gen_footprint_position.cpp:224
@@ -20656,15 +20655,13 @@ msgstr "设置分组设计图块链接"
 
 #: eeschema/sch_design_block_utils.cpp:518
 #: pcbnew/pcb_design_block_utils.cpp:544
-#, fuzzy
 msgid "The selection contains more than one group linked to this design block."
-msgstr "已跳过 %d 个并非链接到设计图块的分组的所选项目。"
+msgstr "所选内容包含多个链接到此设计图块的分组。"
 
 #: eeschema/sch_design_block_utils.cpp:659
 #: pcbnew/pcb_design_block_utils.cpp:634
-#, fuzzy
 msgid "Update Design Block Group"
-msgstr "从电路板更新设计图块"
+msgstr "更新设计图块分组"
 
 #: eeschema/sch_edit_frame.cpp:185
 #: resources/linux/metainfo/org.kicad.kicad.metainfo.xml.in:57
@@ -20844,9 +20841,9 @@ msgid "Show Field Name"
 msgstr "显示字段名称"
 
 #: eeschema/sch_footprint_field_reconciler.cpp:85
-#, fuzzy, c-format
+#, c-format
 msgid "Re-linked %d imported footprint assignment(s) to library '%s'."
-msgstr "将 %s 的封装分配从「%s」替换为「%s」。"
+msgstr "已将 %d 个导入的封装分配重新链接到库 '%s'。"
 
 #: eeschema/sch_group.cpp:349 pcbnew/pcb_group.cpp:429
 #, c-format
@@ -21837,9 +21834,9 @@ msgid "Expecting CELL or BLOCK"
 msgstr "应为 CELL 或 BLOCK"
 
 #: eeschema/sch_io/ltspice/ltspice_schematic.cpp:999
-#, fuzzy, c-format
+#, c-format
 msgid "Missing symbol file '%s.asy', referenced from '%s' at line %d"
-msgstr "封装中缺少符号字段 '%s'"
+msgstr "缺少符号文件 '%s.asy'，引用自 '%s' 第 %d 行"
 
 #: eeschema/sch_io/ltspice/ltspice_schematic.cpp:1004
 #, c-format
@@ -28239,9 +28236,8 @@ msgid "Excl. Board"
 msgstr "不在电路板中绘制"
 
 #: eeschema/widgets/search_handlers.cpp:169
-#, fuzzy
 msgid "Excl. Pos Files"
-msgstr "从坐标文件中移除"
+msgstr "从位置文件中排除"
 
 #: eeschema/widgets/search_handlers.cpp:481
 msgid "Hierarchical"
@@ -29625,9 +29621,8 @@ msgid "Add new library to project library table"
 msgstr "将新库添加到工程库表"
 
 #: include/widgets/filedlg_hook_relative_path.h:65
-#, fuzzy
 msgid "Use relative path"
-msgstr "是否使用相对路径?"
+msgstr "使用相对路径"
 
 #: include/widgets/filedlg_import_non_kicad.h:38
 msgid "Show import issues"
@@ -32027,7 +32022,7 @@ msgstr "正在安装扩展内容包 '%s'。"
 msgid ""
 "Package archive entry '%s' would be extracted outside of the package "
 "directory."
-msgstr ""
+msgstr "包归档条目 '%s' 将被解压到包目录之外。"
 
 #: kicad/pcm/pcm_task_manager.cpp:343
 msgid "Aborting package installation."
@@ -35781,9 +35776,8 @@ msgid "Deleted items via API"
 msgstr "通过 API 删除项目"
 
 #: pcbnew/api/api_handler_pcb.cpp:1724
-#, fuzzy
 msgid "Flipped items via API"
-msgstr "通过 API 删除项目"
+msgstr "通过 API 翻转项目"
 
 #: pcbnew/autorouter/ar_autoplacer.cpp:813
 msgid "Autoplacing components..."
@@ -41998,11 +41992,10 @@ msgid "Generate Drill Files..."
 msgstr "生成钻孔文件..."
 
 #: pcbnew/dialogs/dialog_plot.cpp:478
-#, fuzzy
 msgid ""
 "Target file for the plot. Can be absolute or relative to the board file "
 "location."
-msgstr "绘制文件的输出目录。可以是电路板文件位置的绝对路径或相对路径。"
+msgstr "绘图目标文件。可以是绝对路径，也可以是相对于电路板文件位置的相对路径。"
 
 #: pcbnew/dialogs/dialog_plot.cpp:704
 #: pcbnew/dialogs/dialog_print_pcbnew.cpp:278
@@ -46057,9 +46050,8 @@ msgid "Tuning profile must have a name"
 msgstr "调整配置必须具有名称"
 
 #: pcbnew/dialogs/panel_setup_tuning_profile_info.cpp:845
-#, fuzzy
 msgid "Tuning profile name already in use"
-msgstr "调整配置必须具有名称"
+msgstr "调整配置名称已被使用"
 
 #: pcbnew/dialogs/panel_setup_tuning_profile_info.cpp:861
 msgid "Duplicated signal layer configuration in tuning profile"
@@ -46252,7 +46244,6 @@ msgstr "填充区名称:"
 
 #: pcbnew/dialogs/panel_zone_properties_base.cpp:39
 #: pcbnew/dialogs/panel_zone_properties_base.cpp:44
-#, fuzzy
 msgid "A unique name for this zone, used to identify it in DRC rules"
 msgstr "为该填充区设置一个唯一的名称, 以便在 DRC 中对其进行标识"
 
@@ -46660,13 +46651,13 @@ msgid "Netclass clearances apply only between copper items."
 msgstr "网络类间距仅适用于铜对象之间。"
 
 #: pcbnew/drc/drc_engine.cpp:1647 pcbnew/drc/drc_engine.cpp:1653
-#, fuzzy, c-format
+#, c-format
 msgid "%s contains no copper.  Constraint ignored."
-msgstr "%s 不含铜箔。忽略规则。"
+msgstr "%s 不含铜。已忽略约束。"
 
 #: pcbnew/drc/drc_engine.cpp:1664
 msgid "Keepout belongs to the footprint under test; constraint ignored."
-msgstr ""
+msgstr "禁止区域属于被测封装；约束已忽略。"
 
 #: pcbnew/drc/drc_engine.cpp:1719
 msgid "Keepout constraint not met."
@@ -47236,9 +47227,9 @@ msgid "(%s min annular width %s; actual %s)"
 msgstr "(%s 最小孔环宽度 %s; 实际 %s)"
 
 #: pcbnew/drc/drc_test_provider_annular_width.cpp:346
-#, fuzzy, c-format
+#, c-format
 msgid "(%s min annular width %s; actual %s on %s)"
-msgstr "(%s 最小孔环宽度 %s; 实际 %s)"
+msgstr "(%s 最小孔环宽度 %s；实际 %s，位于 %s)"
 
 #: pcbnew/drc/drc_test_provider_annular_width.cpp:356
 #, c-format
@@ -48089,9 +48080,9 @@ msgid "(%s min diameter %s; actual %s)"
 msgstr "(%s 最小直径 %s; 实际 %s)"
 
 #: pcbnew/drc/drc_test_provider_via_diameter.cpp:137
-#, fuzzy, c-format
+#, c-format
 msgid "(%s min diameter %s; actual %s on %s)"
-msgstr "(%s 最小直径 %s; 实际 %s)"
+msgstr "(%s 最小直径 %s；实际 %s，位于 %s)"
 
 #: pcbnew/drc/drc_test_provider_via_diameter.cpp:148
 #, c-format
@@ -48099,9 +48090,9 @@ msgid "(%s max diameter %s; actual %s)"
 msgstr "(%s 最大直径 %s; 实际 %s)"
 
 #: pcbnew/drc/drc_test_provider_via_diameter.cpp:155
-#, fuzzy, c-format
+#, c-format
 msgid "(%s max diameter %s; actual %s on %s)"
-msgstr "(%s 最大直径 %s; 实际 %s)"
+msgstr "(%s 最大直径 %s；实际 %s，位于 %s)"
 
 #: pcbnew/drc/drc_test_provider_zone_connections.cpp:199
 #: pcbnew/drc/drc_test_provider_zone_connections.cpp:294
@@ -48358,14 +48349,12 @@ msgid "Width Tolerance must be less than Optimum Width"
 msgstr "宽度容差必须小于最优宽度"
 
 #: pcbnew/drc/rule_editor/drc_re_rtg_diff_pair_constraint_data.h:76
-#, fuzzy
 msgid "Optimum Width must be greater than or equal to 0"
-msgstr "最优宽度必须大于 0"
+msgstr "最佳宽度必须大于或等于 0"
 
 #: pcbnew/drc/rule_editor/drc_re_rtg_diff_pair_constraint_data.h:79
-#, fuzzy
 msgid "Optimum Gap must be greater than or equal to 0"
-msgstr "最大 skew 必须大于或等于 0"
+msgstr "最佳间隙必须大于或等于 0"
 
 #: pcbnew/drc/rule_editor/drc_re_rtg_diff_pair_constraint_data.h:97
 msgid "Gap Tolerance must be greater than or equal to 0"
@@ -48800,7 +48789,7 @@ msgstr "创建埋头孔时发生 OCC 异常: %s"
 msgid ""
 "Board stackup does not define a board thickness; exporting a %.3f mm board "
 "body."
-msgstr ""
+msgstr "电路板叠层未定义板厚；正在导出 %.3f mm 的电路板主体。"
 
 #: pcbnew/exporters/step/step_pcb_model.cpp:1788
 #, c-format
@@ -48993,7 +48982,7 @@ msgstr "无法从文件 '%s' 中获取模型数据。"
 msgid ""
 "Could not post-process GLB line primitives; the exported model may not "
 "import in strict glTF viewers."
-msgstr ""
+msgstr "无法后处理 GLB 线图元；导出的模型可能无法在严格的 glTF 查看器中导入。"
 
 #: pcbnew/exporters/step/step_pcb_model.cpp:4157
 #: pcbnew/exporters/step/step_pcb_model.cpp:4204
@@ -49098,9 +49087,9 @@ msgstr ""
 "%s"
 
 #: pcbnew/files.cpp:1235
-#, fuzzy, c-format
+#, c-format
 msgid "Could not reconcile imported footprint libraries: %s"
-msgstr "无法创建封装库 '%s'。"
+msgstr "无法协调导入的封装库：%s"
 
 #: pcbnew/files.cpp:1278
 msgid "Generate ODB++ Files"
@@ -49344,9 +49333,8 @@ msgid ""
 msgstr ""
 
 #: pcbnew/footprint_import_reconciler.cpp:270
-#, fuzzy
 msgid "Cannot reconcile imported footprints: no KiCad footprint writer."
-msgstr "无法移除未使用的封装 %s (封装已锁定)。"
+msgstr "无法协调导入的封装：没有 KiCad 封装写入器。"
 
 #: pcbnew/footprint_import_reconciler.cpp:312
 #, c-format
@@ -49357,19 +49345,16 @@ msgstr "写入导入封装缓存 '%s' 时出错: %s"
 #, c-format
 msgid ""
 "A library already exists at '%s'; leaving imported footprints unresolved."
-msgstr ""
+msgstr "“%s”处已存在库；导入的封装将保持未解析状态。"
 
 #: pcbnew/footprint_import_reconciler.cpp:346
-#, fuzzy, c-format
+#, c-format
 msgid "Could not publish imported footprint cache to '%s'."
-msgstr ""
-"不能载入封装 \"%s\" 在库 \"%s\"中。\n"
-"\n"
-"%s"
+msgstr "无法将导入的封装缓存发布到 '%s'。"
 
 #: pcbnew/footprint_import_reconciler.cpp:369
 msgid "Cannot register imported footprint cache: no project library table."
-msgstr ""
+msgstr "无法注册导入的封装缓存：没有工程库表。"
 
 #: pcbnew/footprint_import_reconciler.cpp:393
 #, fuzzy
@@ -50528,14 +50513,14 @@ msgid "Changed group library link from '%s' to '%s'."
 msgstr "已将组的库链接由 '%s' 更改为 '%s'。"
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:1977
-#, fuzzy, c-format
+#, c-format
 msgid "Add group '%s' to group '%s'."
-msgstr "将 %s 添加到分组 '%s'。"
+msgstr "将分组 '%s' 添加到分组 '%s'。"
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:1982
-#, fuzzy, c-format
+#, c-format
 msgid "Added group '%s' to group '%s'."
-msgstr "将 %s 添加到分组 '%s'。"
+msgstr "已将分组 '%s' 添加到分组 '%s'。"
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:2022
 #, c-format
@@ -51190,7 +51175,6 @@ msgid "Arrow Length"
 msgstr "箭头长度"
 
 #: pcbnew/pcb_dimension.cpp:1980
-#, fuzzy
 msgid "Extension Line Offset"
 msgstr "尺寸界线偏移:"
 
@@ -51466,7 +51450,7 @@ msgstr "正加载板数据..."
 msgid ""
 "Board outline has %d vertices outside the coordinate range; they were "
 "dropped."
-msgstr ""
+msgstr "电路板外形有 %d 个顶点超出坐标范围；已将其丢弃。"
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:1839
 #, c-format
@@ -51559,7 +51543,7 @@ msgstr "正在加载多边形..."
 msgid ""
 "Polygon on layer '%s' has %d vertices outside the coordinate range; they "
 "were dropped."
-msgstr ""
+msgstr "图层 '%s' 上的多边形有 %d 个顶点超出坐标范围；已将其丢弃。"
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:3028
 #, c-format
@@ -51575,7 +51559,7 @@ msgstr "正在加载规则..."
 msgid ""
 "Altium rule '%s' applies to netclass '%s', which this board does not define. "
 "Its constraint is not imported."
-msgstr ""
+msgstr "Altium 规则 '%s' 适用于网络类 '%s'，但此电路板未定义该类。其约束未导入。"
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:3264
 msgid "Loading board regions..."
@@ -51802,7 +51786,7 @@ msgstr "正在加载矩形..."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:6542
 msgid "Ignored a keep-out area with no restrictions."
-msgstr ""
+msgstr "已忽略一个无限制的禁止区域。"
 
 #: pcbnew/pcb_io/altium/pcb_io_altium_circuit_maker.h:38
 msgid "Altium Circuit Maker PCB files"
@@ -54468,9 +54452,9 @@ msgstr ""
 "或 +/- 结尾。"
 
 #: pcbnew/router/pns_dragger.cpp:165
-#, fuzzy, c-format
+#, c-format
 msgid "Unable to drag arc tracks of %.1f degrees or greater."
-msgstr "无法调整 %s 或更大的弧形走线的尺寸。"
+msgstr "无法拖动 %.1f 度或更大的弧形走线。"
 
 #: pcbnew/router/pns_kicad_iface.cpp:1111
 #: pcbnew/router/pns_kicad_iface.cpp:1227 pcbnew/router/router_tool.cpp:919
@@ -54922,7 +54906,7 @@ msgstr "一个 wire_via 缺失 padstack '%s'。"
 msgid ""
 "%d session item(s) were skipped due to unresolved reference, layer, or "
 "padstack."
-msgstr ""
+msgstr "%d 个会话项目因引用、层或焊盘栈无法解析而被跳过。"
 
 #: pcbnew/toolbars_footprint_editor.cpp:125 pcbnew/toolbars_pcb_editor.cpp:284
 msgid "Dimension objects"
@@ -55838,7 +55822,7 @@ msgstr "封装不能镜像。请使用翻转功能将其移动到电路板另一
 msgid ""
 "Groups containing footprints or other items that cannot be mirrored were "
 "skipped."
-msgstr ""
+msgstr "包含封装或其他无法镜像的项目的组已被跳过。"
 
 #: pcbnew/tools/edit_tool.cpp:2723 pcbnew/tools/pcb_actions.cpp:686
 msgid "Change Side / Flip"
@@ -56142,9 +56126,8 @@ msgid "Copied to %d Rule Areas."
 msgstr "复制到 %d 个规则域。"
 
 #: pcbnew/tools/multichannel_tool.cpp:2134
-#, fuzzy
 msgid "Target Rule Area shares components with the reference area"
-msgstr "根据布置规则域对元件进行分组"
+msgstr "目标规则区域与参考区域共享元件"
 
 #: pcbnew/tools/multichannel_tool.cpp:2137
 msgid ""
@@ -56152,6 +56135,8 @@ msgid ""
 "Repeat layout cannot copy a Rule Area onto itself. Give each placement Rule "
 "Area a distinct sheet, component class or group."
 msgstr ""
+"此目标规则区域选择的元件与参考区域相同。重复布局无法将规则区域复制到自身。为"
+"每个放置规则区域指定不同的图纸、元件类或组。"
 
 #: pcbnew/tools/multichannel_tool.cpp:2140
 #, c-format
@@ -58283,7 +58268,7 @@ msgstr "将设计图块布局应用到 %d 个分组"
 
 #: pcbnew/tools/pcb_control.cpp:1793
 msgid "Copied copper has no net assigned. Assign nets to connect it."
-msgstr ""
+msgstr "复制的铜未分配网络。请分配网络以连接它。"
 
 #: pcbnew/tools/pcb_control.cpp:1805
 #, c-format
@@ -58316,7 +58301,7 @@ msgstr "电路板加载出错。"
 #: pcbnew/tools/pcb_control.cpp:2232
 #, c-format
 msgid "Board changed from %d to %d copper layers, stackup updated."
-msgstr ""
+msgstr "电路板铜层从 %d 层变为 %d 层，叠层已更新。"
 
 #: pcbnew/tools/pcb_control.cpp:2309
 msgid "Append Board"
