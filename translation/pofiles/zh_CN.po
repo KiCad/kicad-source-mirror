@@ -46,8 +46,8 @@ msgstr ""
 "Project-Id-Version: KiCad_zh_CN_Master_v0.0.32\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:00-0700\n"
-"PO-Revision-Date: 2026-11-16 01:20+0000\n"
-"Last-Translator: hui6900 <hui6900@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-11-17 02:52+0000\n"
+"Last-Translator: CloverGit <w991593239@163.com>\n"
 "Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/"
 "projects/kicad/v10/zh_Hans/>\n"
 "Language: zh_CN\n"
@@ -85,8 +85,7 @@ msgstr "未加载任何封装。"
 msgid ""
 "Footprint outline is missing or malformed. Run Footprint Checker for a full "
 "analysis."
-msgstr ""
-"封装缺少外框或外框形状异常 (如外框线条没有闭合)。可用封装检查器分析原因。"
+msgstr "封装缺少外框或外框形状异常 (如外框线条没有闭合)。可用封装检查器分析原因。"
 
 #: 3d-viewer/3d_canvas/board_adapter.cpp:1075
 msgid "Board outline is missing or malformed. Run DRC for a full analysis."
@@ -1620,8 +1619,7 @@ msgstr "将投射以计算反射点的光线数"
 msgid ""
 "Interactions number that a ray can travel through objects. (higher number of "
 "levels improve results, specially on very transparent boards)"
-msgstr ""
-"一束光线所能穿过的物体数量。(递归深度越大, 效果越好, 特别是在非常透明的板上)"
+msgstr "一束光线所能穿过的物体数量。(递归深度越大, 效果越好, 特别是在非常透明的板上)"
 
 #: 3d-viewer/dialogs/panel_3D_raytracing_options_base.cpp:101
 msgid "Refractions:"
@@ -2888,8 +2886,8 @@ msgid ""
 "field will only accept upper case letters, digits, and the underscore "
 "characters."
 msgstr ""
-"为确保环境变量名称在所有平台上都有效, 名称字段只能使用大写字母, 数字和下划"
-"线。"
+"为确保环境变量名称在所有平台上都有效, 名称字段只能使用大写字母, 数字和下划线"
+"。"
 
 #: common/dialogs/dialog_configure_paths_base.cpp:23
 msgid "Environment Variables"
@@ -3519,8 +3517,7 @@ msgstr "特殊粘贴"
 msgid ""
 "Select an <b>Option Choice</b> in the listbox above, and then click the "
 "<b>Append Selected Option</b> button."
-msgstr ""
-"在上面的列表框中选择一个 <b>选项选择</b>, 然后点击 <b>追加所选选项</b> 按钮。"
+msgstr "在上面的列表框中选择一个 <b>选项选择</b>, 然后点击 <b>追加所选选项</b> 按钮。"
 
 #: common/dialogs/dialog_plugin_options.cpp:53
 #, c-format
@@ -4403,8 +4400,7 @@ msgstr "切换编辑器时焦点跟随鼠标移动"
 msgid ""
 "If the mouse cursor is moved over the canvas of a schematic or PCB editor "
 "window, that window is raised."
-msgstr ""
-"如果将鼠标光标移到原理图或 PCB 编辑器窗口的画布上, 则对应画布会被自动激活。"
+msgstr "如果将鼠标光标移到原理图或 PCB 编辑器窗口的画布上, 则对应画布会被自动激活。"
 
 #: common/dialogs/panel_common_settings_base.cpp:184
 msgid "Show popup indicator when toggling settings with hotkeys"
@@ -4557,8 +4553,7 @@ msgstr "首次按下快捷键仅选择对应工具"
 msgid ""
 "If not checked, hotkeys will immediately perform an action even if the "
 "relevant tool was not previously selected."
-msgstr ""
-"如果未选中, 即使未选择快捷键对应的工具, 按下快捷键也将立即执行对应的操作。"
+msgstr "如果未选中, 即使未选择快捷键对应的工具, 按下快捷键也将立即执行对应的操作。"
 
 #: common/dialogs/panel_common_settings_base.cpp:370
 msgid "Session"
@@ -4634,8 +4629,7 @@ msgstr "最大总备份大小:"
 msgid ""
 "If the total size of backup files grows above this limit, old backups will "
 "be deleted (set to 0 for no limit)"
-msgstr ""
-"如果备份文件的总大小超过此限制, 旧的备份将被删除(设置为 0 表示没有限制)"
+msgstr "如果备份文件的总大小超过此限制, 旧的备份将被删除(设置为 0 表示没有限制)"
 
 #: common/dialogs/panel_common_settings_base.cpp:466
 msgid "MB"
@@ -4661,8 +4655,8 @@ msgstr ""
 "键问题, 并分析功能使用情况以指导改进工作。\n"
 "\n"
 "为了将来自同一 KiCad 安装的自动报告关联起来, 系统会生成一个完全随机的唯一标识"
-"符, 仅用于崩溃报告的目的。不会存储或关联任何个人身份信息 (PII), 包括 IP 地"
-"址。\n"
+"符, 仅用于崩溃报告的目的。不会存储或关联任何个人身份信息 (PII), 包括 IP 地址"
+"。\n"
 "您可以随时在「偏好设置」的「数据收集」页面重置此标识符。\n"
 "\n"
 "如果您自愿参与, KiCad 会在发生崩溃或特殊事件时自动发送相应报告。您的原理图或 "
@@ -5675,8 +5669,7 @@ msgstr "KiCad API"
 msgid ""
 "When the KiCad API is enabled, plugins and other software running on this "
 "computer can connect to KiCad."
-msgstr ""
-"启用 KiCad API 后, 系统中运行的第三方软件和插件就可以通过 API 连接到 KiCad。"
+msgstr "启用 KiCad API 后, 系统中运行的第三方软件和插件就可以通过 API 连接到 KiCad。"
 
 #: common/dialogs/panel_plugin_settings_base.cpp:31 kicad/pcm/pcm.cpp:1267
 msgid "Enable KiCad API"
@@ -6094,8 +6087,7 @@ msgid ""
 "Library tables will be imported from the version you selected on the "
 "previous step.  Any tables that cannot be imported will be created with the "
 "default KiCad libraries."
-msgstr ""
-"库表将从你在上一步选择的版本中导入。无法导入的库表将使用 KiCad 默认库创建。"
+msgstr "库表将从你在上一步选择的版本中导入。无法导入的库表将使用 KiCad 默认库创建。"
 
 #: common/dialogs/panel_startwizard_libraries_base.cpp:53
 msgid "Migrate built-in libraries to the latest version (recommended)"
@@ -13009,8 +13001,8 @@ msgstr ""
 "BOM 生成器脚本会将该中间网表文件转换为所需的输出格式。KiCad 根据 BOM 对话框底"
 "部输入的命令行运行 BOM 生成器脚本。\n"
 "\n"
-"命令行格式支持文件名参数。每个格式化参数都会替换为当前工程对应的路径或文件"
-"名。支持以下格式化参数:\n"
+"命令行格式支持文件名参数。每个格式化参数都会替换为当前工程对应的路径或文件名"
+"。支持以下格式化参数:\n"
 "\n"
 " * `%I`: 作为 BOM 生成器输入的中间网表文件的绝对路径和文件名\n"
 " * `%O`: 输出 BOM 文件的绝对路径和文件名 (不含文件扩展名)\n"
@@ -13030,8 +13022,8 @@ msgstr ""
 "python <脚本文件名> <输入文件名> <输出文件名>\n"
 "```\n"
 "\n"
-"在 Windows 上, 如果用于生成 CSV BOM 的脚本为`C:"
-"\\Users\\username\\kicad\\my_python_script.py`, 则命令行为:\n"
+"在 Windows 上, 如果用于生成 CSV BOM 的脚本为`C:\\Users\\username\\kicad\\m"
+"y_python_script.py`, 则命令行为:\n"
 "\n"
 "```\n"
 "python.exe C:\\Users\\username\\kicad\\my_python_script.py \"%I\" "
@@ -13758,8 +13750,7 @@ msgstr "保存所有数字事件 (digital event) 数据"
 msgid ""
 "If not set, write a directive to prevent the saving of digital event data "
 "(esave none)"
-msgstr ""
-"如果未设置, 则写入指令 (esave none) 以防止保存数字事件 (digital event) 数据"
+msgstr "如果未设置, 则写入指令 (esave none) 以防止保存数字事件 (digital event) 数据"
 
 #: eeschema/dialogs/dialog_export_netlist.cpp:375
 msgid "Run external simulator command:"
@@ -15588,10 +15579,14 @@ msgid "Plot Current Page"
 msgstr "绘制当前页"
 
 #: eeschema/dialogs/dialog_plot_schematic.cpp:90
+#, fuzzy
 msgid ""
 "Target file for the plot. Can be absolute or relative to the schematic main "
 "file location."
-msgstr "绘图的目标文件。它可以是绝对路径，也可以是相对于原理图主文件位置的路径。"
+msgstr ""
+"请勿提交任何未经人工审核的 LLM 内容!!!\n"
+"\n"
+"DO NOT submit any content without human review."
 
 #: eeschema/dialogs/dialog_plot_schematic.cpp:211
 #: pcbnew/dialogs/dialog_gen_footprint_position.cpp:224
@@ -18092,8 +18087,7 @@ msgstr "单击没有连线的引脚时自动进行连线"
 msgid ""
 "When enabled, you can start wiring by clicking on unconnected pins even when "
 "the wire tool is not active"
-msgstr ""
-"启用后, 即使连线工具未处于活动状态, 也可以通过单击没有连线的引脚来开始连线"
+msgstr "启用后, 即使连线工具未处于活动状态, 也可以通过单击没有连线的引脚来开始连线"
 
 #: eeschema/dialogs/panel_eeschema_editing_options_base.cpp:66
 #: pcbnew/dialogs/panel_edit_options_base.cpp:427
@@ -20655,13 +20649,21 @@ msgstr "设置分组设计图块链接"
 
 #: eeschema/sch_design_block_utils.cpp:518
 #: pcbnew/pcb_design_block_utils.cpp:544
+#, fuzzy
 msgid "The selection contains more than one group linked to this design block."
-msgstr "所选内容包含多个链接到此设计图块的分组。"
+msgstr ""
+"请勿提交任何未经人工审核的 LLM 内容!!!\n"
+"\n"
+"DO NOT submit any content without human review."
 
 #: eeschema/sch_design_block_utils.cpp:659
 #: pcbnew/pcb_design_block_utils.cpp:634
+#, fuzzy
 msgid "Update Design Block Group"
-msgstr "更新设计图块分组"
+msgstr ""
+"请勿提交任何未经人工审核的 LLM 内容!!!\n"
+"\n"
+"DO NOT submit any content without human review."
 
 #: eeschema/sch_edit_frame.cpp:185
 #: resources/linux/metainfo/org.kicad.kicad.metainfo.xml.in:57
@@ -20841,9 +20843,12 @@ msgid "Show Field Name"
 msgstr "显示字段名称"
 
 #: eeschema/sch_footprint_field_reconciler.cpp:85
-#, c-format
+#, c-format, fuzzy
 msgid "Re-linked %d imported footprint assignment(s) to library '%s'."
-msgstr "已将 %d 个导入的封装分配重新链接到库 '%s'。"
+msgstr ""
+"请勿提交任何未经人工审核的 LLM 内容!!!\n"
+"\n"
+"DO NOT submit any content without human review."
 
 #: eeschema/sch_group.cpp:349 pcbnew/pcb_group.cpp:429
 #, c-format
@@ -21028,8 +21033,8 @@ msgid ""
 "The CADSTAR design contains re-use blocks which has no KiCad equivalent. The "
 "re-use block information has been discarded during the import."
 msgstr ""
-"CADSTAR 设计包含重用块, 但在 KiCad 中没有对应的等效项。导入时已丢弃重用块信"
-"息。"
+"CADSTAR 设计包含重用块, 但在 KiCad 中没有对应的等效项。导入时已丢弃重用块信息"
+"。"
 
 #: eeschema/sch_io/cadstar/cadstar_sch_archive_loader.cpp:518
 msgid ""
@@ -21069,8 +21074,7 @@ msgstr ""
 msgid ""
 "The selected file is a CADSTAR symbol library. It does not contain a "
 "schematic design so cannot be imported/opened in this way."
-msgstr ""
-"所选文件是 CADSTAR 符号库。它不包含原理图设计, 因此无法以此方式导入/打开。"
+msgstr "所选文件是 CADSTAR 符号库。它不包含原理图设计, 因此无法以此方式导入/打开。"
 
 #: eeschema/sch_io/cadstar/cadstar_sch_archive_loader.cpp:608
 msgid "The CADSTAR schematic might be corrupt: there is no root sheet."
@@ -21107,8 +21111,7 @@ msgstr "符号 '%s' 引用在库中找不到的元件 '%s'。未加载符号"
 msgid ""
 "Symbol ID '%s' references library symbol '%s' which could not be found in "
 "the library. Did you export all items of the design?"
-msgstr ""
-"符号标识 '%s' 引用库符号 '%s', 在库中找不到。您是否导出了设计的所有项目?"
+msgstr "符号标识 '%s' 引用库符号 '%s', 在库中找不到。您是否导出了设计的所有项目?"
 
 #: eeschema/sch_io/cadstar/cadstar_sch_archive_loader.cpp:851
 #, c-format
@@ -21124,8 +21127,7 @@ msgstr ""
 msgid ""
 "Symbol ID '%s' is of an unknown type. It is neither a symbol or a net "
 "power / symbol. The symbol was not loaded."
-msgstr ""
-"符号标识 '%s' 的类型未知。它既不是符号也不是网络电源/符号。该符号未被加载。"
+msgstr "符号标识 '%s' 的类型未知。它既不是符号也不是网络电源/符号。该符号未被加载。"
 
 #: eeschema/sch_io/cadstar/cadstar_sch_archive_loader.cpp:1010
 #, c-format
@@ -21195,8 +21197,8 @@ msgid ""
 "parts library. If none specified it is assumed to be 'symbol.csa' in the "
 "same folder."
 msgstr ""
-"与此 CADSTAR 元件库相关的 CADSTAR 原理图归档 (*.csa)文件的路径。如果没有指定,"
-"则假定它位于相同文件夹中的 'symbol.csa'。"
+"与此 CADSTAR 元件库相关的 CADSTAR 原理图归档 (*.csa)文件的路径。如果没有指"
+"定,则假定它位于相同文件夹中的 'symbol.csa'。"
 
 #: eeschema/sch_io/cadstar/sch_io_cadstar_archive.cpp:232
 msgid ""
@@ -21341,8 +21343,7 @@ msgstr " 你是否在寻找 '%s'?"
 msgid ""
 "Symbol version mismatch for '%s' (%s): schematic has symversion %s, library "
 "symbol has symversion %s."
-msgstr ""
-"'%s' (%s) 的符号版本不匹配: 原理图中符号版本为 %s, 符号库中符号版本为 %s。"
+msgstr "'%s' (%s) 的符号版本不匹配: 原理图中符号版本为 %s, 符号库中符号版本为 %s。"
 
 #: eeschema/sch_io/geda/sch_io_geda.cpp:4088
 #, c-format
@@ -21834,9 +21835,12 @@ msgid "Expecting CELL or BLOCK"
 msgstr "应为 CELL 或 BLOCK"
 
 #: eeschema/sch_io/ltspice/ltspice_schematic.cpp:999
-#, c-format
+#, c-format, fuzzy
 msgid "Missing symbol file '%s.asy', referenced from '%s' at line %d"
-msgstr "缺少符号文件 '%s.asy'，引用自 '%s' 第 %d 行"
+msgstr ""
+"请勿提交任何未经人工审核的 LLM 内容!!!\n"
+"\n"
+"DO NOT submit any content without human review."
 
 #: eeschema/sch_io/ltspice/ltspice_schematic.cpp:1004
 #, c-format
@@ -22894,9 +22898,9 @@ msgstr ""
 "        <td> &nbsp;<br><samp>~{overbar}</samp><br> &nbsp;<br><samp>~{CLK}</"
 "samp></td>\n"
 "        <td></td>\n"
-"        <td> <samp><u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u></"
-"samp><br> <samp>overbar</samp><br> <samp><u>&nbsp;&nbsp;&nbsp;</u></"
-"samp><br> <samp>CLK</samp></td>\n"
+"        <td> <samp><u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u></samp>"
+"<br> <samp>overbar</samp><br> <samp><u>&nbsp;&nbsp;&nbsp;</u></samp><br> "
+"<samp>CLK</samp></td>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td></td>\n"
@@ -22980,8 +22984,8 @@ msgstr ""
 "        <td>&nbsp;<br><samp>1</samp></td>\n"
 "    </tr>\n"
 "    <tr>\n"
-"        <td>&nbsp;<br><samp>@{if(condition, true_val, false_val)}</samp></"
-"td>\n"
+"        <td>&nbsp;<br><samp>@{if(condition, true_val, false_val)}</samp></td>"
+"\n"
 "        <td></td>\n"
 "        <td>&nbsp;<br><samp>按条件显示文本</samp></td>\n"
 "    </tr>\n"
@@ -22992,8 +22996,8 @@ msgstr ""
 "        <td>&nbsp;<br><samp>TOP</samp> (顶层) 或 <samp>BOTTOM</samp></td>\n"
 "    </tr>\n"
 "    <tr>\n"
-"        <td>&nbsp;<br><samp>@{if(${ROW} > 5, \"High\", \"Low\")}</samp></"
-"td>\n"
+"        <td>&nbsp;<br><samp>@{if(${ROW} > 5, \"High\", \"Low\")}</samp></td>"
+"\n"
 "        <td></td>\n"
 "        <td>&nbsp;<br><samp>数值比较同样适用</samp></td>\n"
 "    </tr>\n"
@@ -23130,8 +23134,8 @@ msgstr ""
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>${J1:REFERENCE(@{${ROW}+2})}</samp></td>\n"
 "        <td></td>\n"
-"        <td>&nbsp;<br><samp>J1B</samp> (当 ROW=0 时, 引脚 2 位于单元 B)</"
-"td>\n"
+"        <td>&nbsp;<br><samp>J1B</samp> (当 ROW=0 时, 引脚 2 位于单元 B)</td>"
+"\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>${J1:NET_NAME(${COL})}</samp></td>\n"
@@ -23174,8 +23178,9 @@ msgstr ""
 "    </tr>\n"
 "    <tr>\n"
 "        <th>总线定义</th>\n"
-"        <th>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"
-"</th>\n"
+"        <th>"
+"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</"
+"th>\n"
 "        <th>生成的网络</th>\n"
 "    </tr>\n"
 "    <tr>\n"
@@ -23239,19 +23244,19 @@ msgstr ""
 "<i>请注意, 标记语法的优先级高于总线定义。</i>\n"
 "<p></p>\n"
 "<p><b>引脚函数:</b> 自动查找正确的单元放置位置。对于多单元符号, 即使引脚所在"
-"单元与当前图纸上放置的单元不同, <samp>NET_NAME(pin)</samp> 等函数仍可正常使"
-"用。</p>\n"
+"单元与当前图纸上放置的单元不同, <samp>NET_NAME(pin)</samp> 等函数仍可正常使用"
+"。</p>\n"
 "<p><b>表格单元格引用:</b> <samp>CELL()</samp> 函数仅适用于表格单元格。使用 "
 "<samp>${CELL(\"A0\")}</samp> 或 <samp>${CELL(row, col)}</samp> 引用同一表格中"
 "的其他单元格。行号和列号均从 0 开始 (A0 是第一行第一列)。CELL 返回求值后的显"
 "示值, 而不是单元格的原始文本。</p>\n"
-"<p><b>嵌套变量:</b> 变量可包含其他变量, 内层变量优先展开。最大嵌套深度为 6 "
-"层。</p>\n"
+"<p><b>嵌套变量:</b> 变量可包含其他变量, 内层变量优先展开。最大嵌套深度为 6 层"
+"。</p>\n"
 "<p><b>错误消息:</b></p>\n"
 "<ul>\n"
 "<li><samp>&lt;UNRESOLVED: token&gt;</samp> - 无法解析变量或函数</li>\n"
-"<li><samp>&lt;Unit X not placed&gt;</samp> - 引脚所在的单元未放置在任何图纸中"
-"</li>\n"
+"<li><samp>&lt;Unit X not placed&gt;</samp> - 引脚所在的单元未放置在任何图纸"
+"中</li>\n"
 "<li><samp>&lt;Unresolved: Cell X not found&gt;</samp> - 单元格地址超出表格范"
 "围</li>\n"
 "</ul>\n"
@@ -23457,8 +23462,8 @@ msgid ""
 "\n"
 "Do you wish to continue?"
 msgstr ""
-"所选原理图中的某些符号库名称在所选原理图工程库表中缺失。这可能破坏符号库引"
-"用。\n"
+"所选原理图中的某些符号库名称在所选原理图工程库表中缺失。这可能破坏符号库引用"
+"。\n"
 "\n"
 "是否要继续?"
 
@@ -23497,8 +23502,8 @@ msgid ""
 "Do you wish to continue?"
 msgstr ""
 "文件名 '%s' 可能会与原理图中已定义的现有文件名发生冲突, 如果您的操作系统支持"
-"不区分大小写的文件名, 抑或是您将此工程复制到这类操作系统中, 则可能会出现问"
-"题。\n"
+"不区分大小写的文件名, 抑或是您将此工程复制到这类操作系统中, 则可能会出现问题"
+"。\n"
 "是否继续?"
 
 #: eeschema/sheet.cpp:1021
@@ -24209,8 +24214,7 @@ msgstr "预期测量格式定义"
 msgid ""
 "Simulation crashed (%s). This is usually caused by a bug in ngspice or an "
 "invalid netlist. The simulator will be reset."
-msgstr ""
-"仿真崩溃 (%s)。这通常是由 ngspice 的 bug 或者无效的网表造成的。仿真器将重置。"
+msgstr "仿真崩溃 (%s)。这通常是由 ngspice 的 bug 或者无效的网表造成的。仿真器将重置。"
 
 #: eeschema/sim/ngspice.cpp:558
 msgid "Unable to load ngspice shared library. Please check your install."
@@ -24220,8 +24224,7 @@ msgstr "无法加载 ngspice 共享库。请检查是否正确安装和配置。
 msgid ""
 "Simulation terminated by ngspice. This may be caused by insufficient memory "
 "or an internal error. The simulator will be reset."
-msgstr ""
-"ngspice 终止了仿真。这可能是由内存不足或者内部错误造成的。仿真器将重置。"
+msgstr "ngspice 终止了仿真。这可能是由内存不足或者内部错误造成的。仿真器将重置。"
 
 #: eeschema/sim/sim_lib_mgr.cpp:109 eeschema/sim/sim_lib_mgr.cpp:162
 #, c-format
@@ -24816,8 +24819,8 @@ msgid ""
 "<b>Duplicate pin %s</b> %s at location <b>(%s, %s)</b> conflicts with pin "
 "%s%s at location <b>(%s, %s)</b> in %s body style."
 msgstr ""
-"<b>重复的引脚 %s</b> %s 位于<b>(%s, %s)</b>, 与引脚 %s%s 冲突, 后者位于 "
-"<b>(%s, %s)</b>, (%s 的图形样式中)。"
+"<b>重复的引脚 %s</b> %s 位于<b>(%s, %s)</b>, 与引脚 %s%s 冲突, 后者位于 <b>"
+"(%s, %s)</b>, (%s 的图形样式中)。"
 
 #: eeschema/symbol_checker.cpp:138
 #, c-format
@@ -24825,8 +24828,8 @@ msgid ""
 "<b>Duplicate pin %s</b> %s at location <b>(%s, %s)</b> conflicts with pin "
 "%s%s at location <b>(%s, %s)</b> in units %s and %s of %s body style."
 msgstr ""
-"<b>重复的引脚 %s</b> %s 位于<b>(%s, %s)</b>, 与引脚 %s%s 冲突, 后者位于 "
-"<b>(%s, %s)</b>, (在单元 %s 和 %s (%s) 的图形样式中)。"
+"<b>重复的引脚 %s</b> %s 位于<b>(%s, %s)</b>, 与引脚 %s%s 冲突, 后者位于 <b>"
+"(%s, %s)</b>, (在单元 %s 和 %s (%s) 的图形样式中)。"
 
 #: eeschema/symbol_checker.cpp:158
 #, c-format
@@ -24834,8 +24837,8 @@ msgid ""
 "<b>Duplicate pin %s</b> %s at location <b>(%s, %s)</b> conflicts with pin "
 "%s%s at location <b>(%s, %s)</b>."
 msgstr ""
-"<b>重复引脚 %s</b> %s, 位置 <b>(%s, %s)</b>, 和引脚 %s%s 冲突, 后者位于 "
-"<b>(%s,%s)</b>。"
+"<b>重复引脚 %s</b> %s, 位置 <b>(%s, %s)</b>, 和引脚 %s%s 冲突, 后者位于 <b>"
+"(%s,%s)</b>。"
 
 #: eeschema/symbol_checker.cpp:171
 #, c-format
@@ -24843,8 +24846,8 @@ msgid ""
 "<b>Duplicate pin %s</b> %s at location <b>(%s, %s)</b> conflicts with pin "
 "%s%s at location <b>(%s, %s)</b> in units %s and %s."
 msgstr ""
-"<b>重复引脚 %s</b> %s, 位置 <b>(%s, %s)</b>, 和引脚 %s%s 冲突, 后者位于 "
-"<b>(%s, %s)</b>, 在单元 %s和 %s 中发生冲突。"
+"<b>重复引脚 %s</b> %s, 位置 <b>(%s, %s)</b>, 和引脚 %s%s 冲突, 后者位于 <b>"
+"(%s, %s)</b>, 在单元 %s和 %s 中发生冲突。"
 
 #: eeschema/symbol_checker.cpp:223
 msgid "<b>Warning: reference is empty</b><br><br>"
@@ -24855,8 +24858,7 @@ msgstr "<b>警告: 参考位号为空</b><br><br>"
 msgid ""
 "<b>Warning: reference prefix</b><br>prefix ending by '%s' can create issues "
 "if saved in a symbol library"
-msgstr ""
-"<b>警告: 参考前缀</b><br>'%s' 结尾的前缀如果保存在符号库中, 可能会产生问题"
+msgstr "<b>警告: 参考前缀</b><br>'%s' 结尾的前缀如果保存在符号库中, 可能会产生问题"
 
 #: eeschema/symbol_checker.cpp:261
 msgid "<b>A Power Symbol should have only one unit</b><br><br>"
@@ -24883,16 +24885,14 @@ msgstr "<b>可疑电源符号</b><br>不需要不可见的电源输入引脚<br>
 msgid ""
 "Info: <b>Hidden power pin %s</b> %s at location <b>(%s, %s)</b> in %s body "
 "style."
-msgstr ""
-"信息: <b>隐藏的电源引脚 %s</b>%s, 位于 <b>(%s, %s)</b>, (%s 的图形样式中)。"
+msgstr "信息: <b>隐藏的电源引脚 %s</b>%s, 位于 <b>(%s, %s)</b>, (%s 的图形样式中)。"
 
 #: eeschema/symbol_checker.cpp:318
 #, c-format
 msgid ""
 "Info: <b>Hidden power pin %s</b> %s at location <b>(%s, %s)</b> in unit %c "
 "of %s body style."
-msgstr ""
-"信息: <b>隐藏的电源引脚 %s</b>%s, 位于 <b>(%s, %s)</b>, (单元 %c (属于 %s))。"
+msgstr "信息: <b>隐藏的电源引脚 %s</b>%s, 位于 <b>(%s, %s)</b>, (单元 %c (属于 %s))。"
 
 #: eeschema/symbol_checker.cpp:332
 #, c-format
@@ -24903,8 +24903,7 @@ msgstr "信息: <b>隐藏的电源引脚 %s</b> %s, 位于<b>(%s, %s)</b>。"
 #, c-format
 msgid ""
 "Info: <b>Hidden power pin %s</b> %s at location <b>(%s, %s)</b> in unit %c."
-msgstr ""
-"信息: <b>隐藏的电源引脚 %s</b>%s, 位于 <b>(%s, %s)</b>, 此坐标在单元 %c 中。"
+msgstr "信息: <b>隐藏的电源引脚 %s</b>%s, 位于 <b>(%s, %s)</b>, 此坐标在单元 %c 中。"
 
 #: eeschema/symbol_checker.cpp:352
 msgid ""
@@ -24914,8 +24913,7 @@ msgstr "(隐藏的电源引脚会将其引脚名称驱动到任何连接的网�
 #: eeschema/symbol_checker.cpp:367
 #, c-format
 msgid "<b>Off grid pin %s</b> %s at location <b>(%s, %s)</b> of %s body style."
-msgstr ""
-"<b>未在栅格上的引脚 %s</b>, %s 位于 <b>(%s, %s)</b>, (%s 的图形样式中)。"
+msgstr "<b>未在栅格上的引脚 %s</b>, %s 位于 <b>(%s, %s)</b>, (%s 的图形样式中)。"
 
 #: eeschema/symbol_checker.cpp:377
 #, c-format
@@ -24923,8 +24921,8 @@ msgid ""
 "<b>Off grid pin %s</b> %s at location <b>(%s, %s)</b> in unit %c of %s body "
 "style."
 msgstr ""
-"<b>未在栅格上引脚 %s</b>位于 <b>(%s, %s%s )</b>, (单元 %c (属于%s) 的图形样"
-"式。"
+"<b>未在栅格上引脚 %s</b>位于 <b>(%s, %s%s )</b>, (单元 %c (属于%s) 的图形样式"
+"。"
 
 #: eeschema/symbol_checker.cpp:391
 #, c-format
@@ -25411,8 +25409,7 @@ msgstr "[没有选择库]"
 msgid ""
 "Changes made in this dialog occur immediately, use Undo in each affected "
 "document to undo them"
-msgstr ""
-"在此对话框中进行的更改会立即生效, 在每个受影响的文档中使用撤消功能可撤销更改"
+msgstr "在此对话框中进行的更改会立即生效, 在每个受影响的文档中使用撤消功能可撤销更改"
 
 #: eeschema/sync_sheet_pin/dialog_sync_sheet_pins_base.h:45
 msgid "Synchronize sheet pins and hierarchical labels"
@@ -25645,16 +25642,14 @@ msgstr "本欲交换 %s 的引脚 %s 与 %s 以匹配 PCB, 但该符号被其他
 msgid ""
 "Would swap %s pins %s and %s to match PCB, but the symbol is shared across "
 "other projects (%s)."
-msgstr ""
-"本欲交换 %s 的引脚 %s 与 %s 以匹配 PCB, 但该符号被其他项目所共享 (%s)。"
+msgstr "本欲交换 %s 的引脚 %s 与 %s 以匹配 PCB, 但该符号被其他项目所共享 (%s)。"
 
 #: eeschema/tools/backannotate.cpp:1298
 #, c-format
 msgid ""
 "Would swap %s pins %s and %s to match PCB, but the symbol is used by "
 "multiple sheet instances (%s)."
-msgstr ""
-"本欲交换 %s 的引脚 %s 与 %s 以匹配 PCB, 但该符号被多个图纸实例所共享 (%s)。"
+msgstr "本欲交换 %s 的引脚 %s 与 %s 以匹配 PCB, 但该符号被多个图纸实例所共享 (%s)。"
 
 #: eeschema/tools/backannotate.cpp:1306
 #, c-format
@@ -25667,8 +25662,8 @@ msgid ""
 "Would swap %s pins %s and %s to match PCB, but unconstrained pin swaps are "
 "disabled in the schematic preferences."
 msgstr ""
-"本欲交换 %s 的引脚 %s 与 %s 以匹配 PCB, 但原理图配置中禁用了无约束的引脚交"
-"换。"
+"本欲交换 %s 的引脚 %s 与 %s 以匹配 PCB, 但原理图配置中禁用了无约束的引脚交换"
+"。"
 
 #: eeschema/tools/backannotate.cpp:1349
 #, c-format
@@ -27406,8 +27401,7 @@ msgstr "在其他项目中共享的符号已禁用引脚交换。请创建图纸
 msgid ""
 "Pin swaps are disabled for symbols shared across other projects (%s). "
 "Duplicate the sheet to edit pins independently."
-msgstr ""
-"对于与其他工程 (%s) 共享的符号, 引脚交换已禁用。请复制图纸以独立编辑引脚。"
+msgstr "对于与其他工程 (%s) 共享的符号, 引脚交换已禁用。请复制图纸以独立编辑引脚。"
 
 #: eeschema/tools/sch_edit_tool.cpp:1849
 #, c-format
@@ -27415,8 +27409,8 @@ msgid ""
 "Pin swaps are disabled for symbols used by multiple sheet instances (%s). "
 "Duplicate the sheet to edit pins independently."
 msgstr ""
-"对于被多个图纸实例 (%s) 使用的符号, 引脚交换已禁用。请复制图纸以独立编辑引"
-"脚。"
+"对于被多个图纸实例 (%s) 使用的符号, 引脚交换已禁用。请复制图纸以独立编辑引脚"
+"。"
 
 #: eeschema/tools/sch_edit_tool.cpp:1856
 msgid ""
@@ -28236,8 +28230,12 @@ msgid "Excl. Board"
 msgstr "不在电路板中绘制"
 
 #: eeschema/widgets/search_handlers.cpp:169
+#, fuzzy
 msgid "Excl. Pos Files"
-msgstr "从位置文件中排除"
+msgstr ""
+"请勿提交任何未经人工审核的 LLM 内容!!!\n"
+"\n"
+"DO NOT submit any content without human review."
 
 #: eeschema/widgets/search_handlers.cpp:481
 msgid "Hierarchical"
@@ -28604,8 +28602,7 @@ msgstr "曝光项目草图"
 msgid ""
 "Display flashed items (items drawn using standard or macro apertures) in "
 "outlines mode"
-msgstr ""
-"在外框模式下显示曝光项目 (使用标准光圈或自定义光圈 (宏光圈) 绘制的项目)"
+msgstr "在外框模式下显示曝光项目 (使用标准光圈或自定义光圈 (宏光圈) 绘制的项目)"
 
 #: gerbview/dialogs/panel_gerbview_display_options_base.cpp:65
 msgid "Sketch lines"
@@ -29621,8 +29618,12 @@ msgid "Add new library to project library table"
 msgstr "将新库添加到工程库表"
 
 #: include/widgets/filedlg_hook_relative_path.h:65
+#, fuzzy
 msgid "Use relative path"
-msgstr "使用相对路径"
+msgstr ""
+"请勿提交任何未经人工审核的 LLM 内容!!!\n"
+"\n"
+"DO NOT submit any content without human review."
 
 #: include/widgets/filedlg_import_non_kicad.h:38
 msgid "Show import issues"
@@ -29645,8 +29646,8 @@ msgid ""
 "When specifying multiple variants, the output path must contain ${VARIANT} "
 "to generate separate output files for each variant.\n"
 msgstr ""
-"指定多个变体时, 输出路径必须包含 ${VARIANT}, 才能为每个变体生成单独的输出文"
-"件。\n"
+"指定多个变体时, 输出路径必须包含 ${VARIANT}, 才能为每个变体生成单独的输出文件"
+"。\n"
 
 #: kicad/cli/command.cpp:144
 msgid "Input file"
@@ -29829,8 +29830,7 @@ msgstr "导出组件 (Gerber, 钻孔, 坐标文件等)"
 msgid ""
 "Output file format, options: step, stepz, brep, xao, glb (binary glTF), ply, "
 "stl"
-msgstr ""
-"输出文件格式, 可选: step, stepz, brep, xao, glb (binary glTF), ply, stl"
+msgstr "输出文件格式, 可选: step, stepz, brep, xao, glb (binary glTF), ply, stl"
 
 #: kicad/cli/command_pcb_export_3d.cpp:84
 msgid "Overwrite output file"
@@ -29967,8 +29967,7 @@ msgstr "要包括的英文逗号分隔的原始的层名, 如 F.Cu,B.Cu"
 msgid ""
 "Layers to include on each plot, comma separated list of untranslated layer "
 "names to include such as F.Cu,B.Cu"
-msgstr ""
-"要包含在所有绘制结果中的层, 要包含的原始层名称, 用英文逗号分隔, 如 F.Cu,B.Cu"
+msgstr "要包含在所有绘制结果中的层, 要包含的原始层名称, 用英文逗号分隔, 如 F.Cu,B.Cu"
 
 #: kicad/cli/command_pcb_export_drill.cpp:51
 #: pcbnew/dialogs/dialog_gendrill_base.h:90
@@ -30157,8 +30156,7 @@ msgstr "电路板文件不存在或无法访问\n"
 msgid ""
 "This command has deprecated behavior as of KiCad 9.0, the default behavior "
 "of this command will change in a future release."
-msgstr ""
-"此命令的行为在 KiCad 9.0 中已被弃用, 未来版本中此命令的默认行为将发生更改。"
+msgstr "此命令的行为在 KiCad 9.0 中已被弃用, 未来版本中此命令的默认行为将发生更改。"
 
 #: kicad/cli/command_pcb_export_dxf.cpp:190
 #: kicad/cli/command_pcb_export_svg.cpp:202
@@ -30488,8 +30486,8 @@ msgid ""
 "Set pivot point relative to the board center in centimeters, format 'X,Y,Z' "
 "e.g.: '-10,2,0'"
 msgstr ""
-"以厘米为单位, 设置相对于电路板中心的旋转中心点, 格式为 'X,Y,Z', 例如: "
-"'-10,2,0'"
+"以厘米为单位, 设置相对于电路板中心的旋转中心点, 格式为 'X,Y,Z', 例如: '-"
+"10,2,0'"
 
 #: kicad/cli/command_pcb_render.cpp:299
 msgid "Rotate board, format 'X,Y,Z' e.g.: '-45,0,45' for isometric view"
@@ -30888,9 +30886,8 @@ msgid "Select Templates Directory"
 msgstr "选择模板目录"
 
 #: kicad/dialogs/dialog_template_selector.cpp:1393
-#, fuzzy
 msgid "(no other directory)"
-msgstr "输入目录"
+msgstr "(无其他目录)"
 
 #: kicad/dialogs/dialog_template_selector_base.cpp:28
 msgid "Recent project templates"
@@ -30909,19 +30906,16 @@ msgid "System Templates"
 msgstr "系统模板"
 
 #: kicad/dialogs/dialog_template_selector_base.cpp:64
-#, fuzzy
 msgid "Other Templates"
-msgstr "自定义模板"
+msgstr "其他模板"
 
 #: kicad/dialogs/dialog_template_selector_base.cpp:74
-#, fuzzy
 msgid "Browse for templates in another directory"
-msgstr "并将其放入此模板目录。"
+msgstr "浏览其他目录中的模板"
 
 #: kicad/dialogs/dialog_template_selector_base.cpp:79
-#, fuzzy
 msgid "Stop showing templates from the browsed directory"
-msgstr "从工程目录中删除所有版本控制文件。"
+msgstr "停止显示所浏览目录中的模板"
 
 #: kicad/dialogs/dialog_template_selector_base.cpp:125
 msgid "Go Back"
@@ -31043,9 +31037,9 @@ msgid "Select all jobs"
 msgstr "选择所有作业"
 
 #: kicad/dialogs/panel_jobset.cpp:694
-#, fuzzy, c-format
+#, c-format
 msgid "This version of KiCad does not support the '%s' job type."
-msgstr "当前安装的 KiCad 未启用 API 支持。"
+msgstr "此版本的 KiCad 不支持 '%s' 作业类型。"
 
 #: kicad/dialogs/panel_jobset.cpp:741
 msgid "Job Types"
@@ -31454,8 +31448,7 @@ msgstr "工程 '%s' 已由 '%s' 在 '%s' 中打开。"
 msgid ""
 "KiCad found unsaved changes from your last session that are newer than the "
 "saved project files."
-msgstr ""
-"KiCad 检测到上次会话存在未保存的更改, 这些更改比已保存的工程文件内容更新。"
+msgstr "KiCad 检测到上次会话存在未保存的更改, 这些更改比已保存的工程文件内容更新。"
 
 #: kicad/kicad_manager_frame.cpp:994
 msgid "Recover Unsaved Changes"
@@ -32018,11 +32011,14 @@ msgid "Installing package '%s'."
 msgstr "正在安装扩展内容包 '%s'。"
 
 #: kicad/pcm/pcm_task_manager.cpp:266 kicad/pcm/pcm_task_manager.cpp:292
-#, c-format
+#, c-format, fuzzy
 msgid ""
 "Package archive entry '%s' would be extracted outside of the package "
 "directory."
-msgstr "包归档条目 '%s' 将被解压到包目录之外。"
+msgstr ""
+"请勿提交任何未经人工审核的 LLM 内容!!!\n"
+"\n"
+"DO NOT submit any content without human review."
 
 #: kicad/pcm/pcm_task_manager.cpp:343
 msgid "Aborting package installation."
@@ -35175,11 +35171,11 @@ msgid ""
 "Selected cells shown with the default system's coloring choice after a table "
 "refill.\n"
 msgstr ""
-"该表显示了各种金属和合金之间的电化学电位差异。正数表示行为阳极, 列为阴极。"
-"<br>\n"
+"该表显示了各种金属和合金之间的电化学电位差异。正数表示行为阳极, 列为阴极"
+"。<br>\n"
 "电偶腐蚀会在特定条件下影响接触的不同金属。<br>\n"
-"电化学对的阳极被氧化并被腐蚀掉, 而阴极则被溶解的金属镀在上面, 但仍受到保护。"
-"<br>\n"
+"电化学对的阳极被氧化并被腐蚀掉, 而阴极则被溶解的金属镀在上面, 但仍受到保护"
+"。<br>\n"
 "EN 50310 暗示电压差低于 300mV。已知的做法在主要金属或合金对之间使用第三接触金"
 "属 (即化学金表面光洁度)。<br>\n"
 "重新填充表格后, 所选单元格将显示为系统默认的选区着色。\n"
@@ -35776,8 +35772,12 @@ msgid "Deleted items via API"
 msgstr "通过 API 删除项目"
 
 #: pcbnew/api/api_handler_pcb.cpp:1724
+#, fuzzy
 msgid "Flipped items via API"
-msgstr "通过 API 翻转项目"
+msgstr ""
+"请勿提交任何未经人工审核的 LLM 内容!!!\n"
+"\n"
+"DO NOT submit any content without human review."
 
 #: pcbnew/autorouter/ar_autoplacer.cpp:813
 msgid "Autoplacing components..."
@@ -36051,8 +36051,7 @@ msgstr "选择要移除的层:"
 msgid ""
 "Incorrect value for Epsilon R (Epsilon R must be positive or null if not "
 "used)"
-msgstr ""
-"Epsilon R (相对介电常数) 的值不正确 (如果使用, 其值必须为正; 不使用时应为空)"
+msgstr "Epsilon R (相对介电常数) 的值不正确 (如果使用, 其值必须为正; 不使用时应为空)"
 
 #: pcbnew/board_stackup_manager/panel_board_stackup.cpp:1191
 msgid ""
@@ -36692,8 +36691,7 @@ msgstr ""
 msgid ""
 "Pad %s of %s cannot match candidate pad %s of %s due to differing "
 "connectivity."
-msgstr ""
-"由于连接关系不同, %2$s 的焊盘 %1$s 无法与候选项 %4$s 的焊盘 %3$s 匹配。"
+msgstr "由于连接关系不同, %2$s 的焊盘 %1$s 无法与候选项 %4$s 的焊盘 %3$s 匹配。"
 
 #: pcbnew/connectivity/topo_match.cpp:171
 #, c-format
@@ -36709,8 +36707,7 @@ msgstr "网络 %d"
 #: pcbnew/connectivity/topo_match.cpp:226
 #, c-format
 msgid "Pad %s of %s is on net %s but its match in candidate %s is on net %s."
-msgstr ""
-"%2$s 的焊盘 %1$s 位于网络 %3$s, 但候选项 %4$s 中与其匹配的焊盘位于网络 %5$s。"
+msgstr "%2$s 的焊盘 %1$s 位于网络 %3$s, 但候选项 %4$s 中与其匹配的焊盘位于网络 %5$s。"
 
 #: pcbnew/connectivity/topo_match.cpp:247
 #, c-format
@@ -37241,9 +37238,8 @@ msgid "Discard changes to custom rules?"
 msgstr "放弃对自定义规则的更改?"
 
 #: pcbnew/dialogs/dialog_board_setup.cpp:303
-#, fuzzy
 msgid "Discard Changes"
-msgstr "放弃变更 (&D)"
+msgstr "放弃变更"
 
 #: pcbnew/dialogs/dialog_board_setup.cpp:443
 #, c-format
@@ -38972,8 +38968,7 @@ msgstr "导出为复合形状"
 msgid ""
 "Merges all shapes into a single Compound shape. Useful for external software "
 "that does de-duplication based on shape names."
-msgstr ""
-"将所有形状合并为一个复合形状。可以便于使用其他软件根据形状名称删除重复数据。"
+msgstr "将所有形状合并为一个复合形状。可以便于使用其他软件根据形状名称删除重复数据。"
 
 #: pcbnew/dialogs/dialog_export_step_base.cpp:73
 msgid "Export board body"
@@ -39595,8 +39590,8 @@ msgid ""
 "This value can be superseded by local values for a footprint or a pad."
 msgstr ""
 "相对于焊盘尺寸的锡膏层间隙。\n"
-"请输入绝对值 (例如 -0.1mm), 百分比 (例如 -5%) 或二者兼有 (例如 -0.1mm - "
-"5%)。\n"
+"请输入绝对值 (例如 -0.1mm), 百分比 (例如 -5%) 或二者兼有 (例如 -0.1mm - 5%)"
+"。\n"
 "该值可以被封装或焊盘中的局部设置值覆盖。"
 
 #: pcbnew/dialogs/dialog_footprint_properties_base.cpp:329
@@ -39641,8 +39636,7 @@ msgstr "间距重写与焊盘连接"
 msgid ""
 "The library ID and footprint ID currently assigned.  Use \"Change "
 "Footprint...\" to assign a different footprint."
-msgstr ""
-"当前已经分配了库标识和封装标识。使用 \"替换封装...\" 来分配不同的封装。"
+msgstr "当前已经分配了库标识和封装标识。使用 \"替换封装...\" 来分配不同的封装。"
 
 #: pcbnew/dialogs/dialog_footprint_properties_base.h:120
 #: pcbnew/dialogs/dialog_footprint_properties_fp_editor_base.h:133
@@ -40816,8 +40810,8 @@ msgid ""
 "assigned symbols, or to re-assign footprints to symbols which match their "
 "current references."
 msgstr ""
-"选择是否更新封装位号以匹配其当前关联的符号, 或者重新封装位号分配给匹配的符"
-"号。"
+"选择是否更新封装位号以匹配其当前关联的符号, 或者重新封装位号分配给匹配的符号"
+"。"
 
 #: pcbnew/dialogs/dialog_import_netlist_base.cpp:53
 msgid "Delete footprints with no components in netlist"
@@ -40981,8 +40975,7 @@ msgstr "KiCad 层"
 msgid ""
 "All required layers (marked with '*') must be matched. Please click 'Auto-"
 "Match Layers' to automatically match the remaining layers"
-msgstr ""
-"所有必需板层 (标有 '*') 都必须匹配。请点击「自动匹配板层」自动匹配剩余板层"
+msgstr "所有必需板层 (标有 '*') 都必须匹配。请点击「自动匹配板层」自动匹配剩余板层"
 
 #: pcbnew/dialogs/dialog_migrate_3d_models.cpp:437
 msgid "Auto-migrate 3D model references"
@@ -41992,10 +41985,14 @@ msgid "Generate Drill Files..."
 msgstr "生成钻孔文件..."
 
 #: pcbnew/dialogs/dialog_plot.cpp:478
+#, fuzzy
 msgid ""
 "Target file for the plot. Can be absolute or relative to the board file "
 "location."
-msgstr "绘图目标文件。可以是绝对路径，也可以是相对于电路板文件位置的相对路径。"
+msgstr ""
+"请勿提交任何未经人工审核的 LLM 内容!!!\n"
+"\n"
+"DO NOT submit any content without human review."
 
 #: pcbnew/dialogs/dialog_plot.cpp:704
 #: pcbnew/dialogs/dialog_print_pcbnew.cpp:278
@@ -42154,8 +42151,7 @@ msgstr "全局阻焊最小宽度/边距未设置为 0。 "
 msgid ""
 "Most board manufacturers expect 0 and use their own constraints for solder "
 "mask minimum width."
-msgstr ""
-"大多数电路板制造商期望该值为 0, 并对阻焊层最小宽度使用自己的宽度约束条件。"
+msgstr "大多数电路板制造商期望该值为 0, 并对阻焊层最小宽度使用自己的宽度约束条件。"
 
 #: pcbnew/dialogs/dialog_plot_base.cpp:208
 msgid "Board setup"
@@ -43584,8 +43580,7 @@ msgstr "自动刷新 3D 视图"
 msgid ""
 "When enabled, edits to the board will cause the 3D view to refresh (may be "
 "slow with larger boards)"
-msgstr ""
-"启用后, 对电路板的编辑将造成 3D 视图刷新 (对于较大的电路板, 刷新速度可能较慢)"
+msgstr "启用后, 对电路板的编辑将造成 3D 视图刷新 (对于较大的电路板, 刷新速度可能较慢)"
 
 #: pcbnew/dialogs/panel_edit_options_base.cpp:33
 msgid "Constrain actions to H, V, 45 degrees"
@@ -44097,8 +44092,8 @@ msgid ""
 "The minimum clearance between two drilled holes. If set, this can only be "
 "reduced by custom rules. (Note: does not apply to milled holes.)"
 msgstr ""
-"两个钻孔之间的最小间距。若设置, 此值仅可通过自定义规则减小。(注: 不适用于铣"
-"孔。)"
+"两个钻孔之间的最小间距。若设置, 此值仅可通过自定义规则减小。(注: 不适用于铣孔"
+"。)"
 
 #: pcbnew/dialogs/panel_setup_constraints_base.cpp:243
 msgid "uVias"
@@ -44638,12 +44633,9 @@ msgid "Design rules cannot be added without a project"
 msgstr "如果没有工程, 无法添加设计规则"
 
 #: pcbnew/dialogs/panel_setup_rules.cpp:1136
-#, fuzzy, c-format
+#, c-format
 msgid "Cannot save design rules to '%s': %s"
-msgstr ""
-"由于规则 '%s' 中存在验证错误, 无法保存:\n"
-"\n"
-"%s"
+msgstr "无法将设计规则保存到 '%s': %s"
 
 #: pcbnew/dialogs/panel_setup_rules_base.cpp:23
 msgid "DRC Rules"
@@ -45823,13 +45815,13 @@ msgstr ""
 "\n"
 "    (rule \"Distance between Vias of Different Nets\"\n"
 "        (constraint hole_to_hole (min 0.254mm))\n"
-"        (condition \"A.Type == 'Via' && B.Type == 'Via' && A.Net != "
-"B.Net\"))\n"
+"        (condition \"A.Type == 'Via' && B.Type == 'Via' && A.Net != B.Net\"))"
+"\n"
 "\n"
 "    (rule \"Clearance between Pads of Different Nets\"\n"
 "        (constraint clearance (min 3.0mm))\n"
-"        (condition \"A.Type == 'Pad' && B.Type == 'Pad' && A.Net != "
-"B.Net\"))\n"
+"        (condition \"A.Type == 'Pad' && B.Type == 'Pad' && A.Net != B.Net\"))"
+"\n"
 "\n"
 "\n"
 "    (rule \"Via Hole to Track Clearance\"\n"
@@ -46050,8 +46042,12 @@ msgid "Tuning profile must have a name"
 msgstr "调整配置必须具有名称"
 
 #: pcbnew/dialogs/panel_setup_tuning_profile_info.cpp:845
+#, fuzzy
 msgid "Tuning profile name already in use"
-msgstr "调整配置名称已被使用"
+msgstr ""
+"请勿提交任何未经人工审核的 LLM 内容!!!\n"
+"\n"
+"DO NOT submit any content without human review."
 
 #: pcbnew/dialogs/panel_setup_tuning_profile_info.cpp:861
 msgid "Duplicated signal layer configuration in tuning profile"
@@ -46244,8 +46240,12 @@ msgstr "填充区名称:"
 
 #: pcbnew/dialogs/panel_zone_properties_base.cpp:39
 #: pcbnew/dialogs/panel_zone_properties_base.cpp:44
+#, fuzzy
 msgid "A unique name for this zone, used to identify it in DRC rules"
-msgstr "为该填充区设置一个唯一的名称, 以便在 DRC 中对其进行标识"
+msgstr ""
+"请勿提交任何未经人工审核的 LLM 内容!!!\n"
+"\n"
+"DO NOT submit any content without human review."
 
 #: pcbnew/dialogs/panel_zone_properties_base.cpp:76
 msgid "Copper clearance for this zone (set to 0 to use the netclass clearance)"
@@ -46651,13 +46651,20 @@ msgid "Netclass clearances apply only between copper items."
 msgstr "网络类间距仅适用于铜对象之间。"
 
 #: pcbnew/drc/drc_engine.cpp:1647 pcbnew/drc/drc_engine.cpp:1653
-#, c-format
+#, c-format, fuzzy
 msgid "%s contains no copper.  Constraint ignored."
-msgstr "%s 不含铜。已忽略约束。"
+msgstr ""
+"请勿提交任何未经人工审核的 LLM 内容!!!\n"
+"\n"
+"DO NOT submit any content without human review."
 
 #: pcbnew/drc/drc_engine.cpp:1664
+#, fuzzy
 msgid "Keepout belongs to the footprint under test; constraint ignored."
-msgstr "禁止区域属于被测封装；约束已忽略。"
+msgstr ""
+"请勿提交任何未经人工审核的 LLM 内容!!!\n"
+"\n"
+"DO NOT submit any content without human review."
 
 #: pcbnew/drc/drc_engine.cpp:1719
 msgid "Keepout constraint not met."
@@ -47227,9 +47234,12 @@ msgid "(%s min annular width %s; actual %s)"
 msgstr "(%s 最小孔环宽度 %s; 实际 %s)"
 
 #: pcbnew/drc/drc_test_provider_annular_width.cpp:346
-#, c-format
+#, c-format, fuzzy
 msgid "(%s min annular width %s; actual %s on %s)"
-msgstr "(%s 最小孔环宽度 %s；实际 %s，位于 %s)"
+msgstr ""
+"请勿提交任何未经人工审核的 LLM 内容!!!\n"
+"\n"
+"DO NOT submit any content without human review."
 
 #: pcbnew/drc/drc_test_provider_annular_width.cpp:356
 #, c-format
@@ -48080,9 +48090,12 @@ msgid "(%s min diameter %s; actual %s)"
 msgstr "(%s 最小直径 %s; 实际 %s)"
 
 #: pcbnew/drc/drc_test_provider_via_diameter.cpp:137
-#, c-format
+#, c-format, fuzzy
 msgid "(%s min diameter %s; actual %s on %s)"
-msgstr "(%s 最小直径 %s；实际 %s，位于 %s)"
+msgstr ""
+"请勿提交任何未经人工审核的 LLM 内容!!!\n"
+"\n"
+"DO NOT submit any content without human review."
 
 #: pcbnew/drc/drc_test_provider_via_diameter.cpp:148
 #, c-format
@@ -48090,9 +48103,12 @@ msgid "(%s max diameter %s; actual %s)"
 msgstr "(%s 最大直径 %s; 实际 %s)"
 
 #: pcbnew/drc/drc_test_provider_via_diameter.cpp:155
-#, c-format
+#, c-format, fuzzy
 msgid "(%s max diameter %s; actual %s on %s)"
-msgstr "(%s 最大直径 %s；实际 %s，位于 %s)"
+msgstr ""
+"请勿提交任何未经人工审核的 LLM 内容!!!\n"
+"\n"
+"DO NOT submit any content without human review."
 
 #: pcbnew/drc/drc_test_provider_zone_connections.cpp:199
 #: pcbnew/drc/drc_test_provider_zone_connections.cpp:294
@@ -48349,12 +48365,20 @@ msgid "Width Tolerance must be less than Optimum Width"
 msgstr "宽度容差必须小于最优宽度"
 
 #: pcbnew/drc/rule_editor/drc_re_rtg_diff_pair_constraint_data.h:76
+#, fuzzy
 msgid "Optimum Width must be greater than or equal to 0"
-msgstr "最佳宽度必须大于或等于 0"
+msgstr ""
+"请勿提交任何未经人工审核的 LLM 内容!!!\n"
+"\n"
+"DO NOT submit any content without human review."
 
 #: pcbnew/drc/rule_editor/drc_re_rtg_diff_pair_constraint_data.h:79
+#, fuzzy
 msgid "Optimum Gap must be greater than or equal to 0"
-msgstr "最佳间隙必须大于或等于 0"
+msgstr ""
+"请勿提交任何未经人工审核的 LLM 内容!!!\n"
+"\n"
+"DO NOT submit any content without human review."
 
 #: pcbnew/drc/rule_editor/drc_re_rtg_diff_pair_constraint_data.h:97
 msgid "Gap Tolerance must be greater than or equal to 0"
@@ -48785,11 +48809,14 @@ msgid "OCC exception creating countersink: %s"
 msgstr "创建埋头孔时发生 OCC 异常: %s"
 
 #: pcbnew/exporters/step/step_pcb_model.cpp:1749
-#, c-format
+#, c-format, fuzzy
 msgid ""
 "Board stackup does not define a board thickness; exporting a %.3f mm board "
 "body."
-msgstr "电路板叠层未定义板厚；正在导出 %.3f mm 的电路板主体。"
+msgstr ""
+"请勿提交任何未经人工审核的 LLM 内容!!!\n"
+"\n"
+"DO NOT submit any content without human review."
 
 #: pcbnew/exporters/step/step_pcb_model.cpp:1788
 #, c-format
@@ -48979,10 +49006,14 @@ msgid "Could not transfer model data from file '%s'."
 msgstr "无法从文件 '%s' 中获取模型数据。"
 
 #: pcbnew/exporters/step/step_pcb_model.cpp:4006
+#, fuzzy
 msgid ""
 "Could not post-process GLB line primitives; the exported model may not "
 "import in strict glTF viewers."
-msgstr "无法后处理 GLB 线图元；导出的模型可能无法在严格的 glTF 查看器中导入。"
+msgstr ""
+"请勿提交任何未经人工审核的 LLM 内容!!!\n"
+"\n"
+"DO NOT submit any content without human review."
 
 #: pcbnew/exporters/step/step_pcb_model.cpp:4157
 #: pcbnew/exporters/step/step_pcb_model.cpp:4204
@@ -49087,9 +49118,12 @@ msgstr ""
 "%s"
 
 #: pcbnew/files.cpp:1235
-#, c-format
+#, c-format, fuzzy
 msgid "Could not reconcile imported footprint libraries: %s"
-msgstr "无法协调导入的封装库：%s"
+msgstr ""
+"请勿提交任何未经人工审核的 LLM 内容!!!\n"
+"\n"
+"DO NOT submit any content without human review."
 
 #: pcbnew/files.cpp:1278
 msgid "Generate ODB++ Files"
@@ -49333,8 +49367,12 @@ msgid ""
 msgstr ""
 
 #: pcbnew/footprint_import_reconciler.cpp:270
+#, fuzzy
 msgid "Cannot reconcile imported footprints: no KiCad footprint writer."
-msgstr "无法协调导入的封装：没有 KiCad 封装写入器。"
+msgstr ""
+"请勿提交任何未经人工审核的 LLM 内容!!!\n"
+"\n"
+"DO NOT submit any content without human review."
 
 #: pcbnew/footprint_import_reconciler.cpp:312
 #, c-format
@@ -49342,19 +49380,29 @@ msgid "Error writing imported footprint cache '%s': %s"
 msgstr "写入导入封装缓存 '%s' 时出错: %s"
 
 #: pcbnew/footprint_import_reconciler.cpp:335
-#, c-format
+#, c-format, fuzzy
 msgid ""
 "A library already exists at '%s'; leaving imported footprints unresolved."
-msgstr "“%s”处已存在库；导入的封装将保持未解析状态。"
+msgstr ""
+"请勿提交任何未经人工审核的 LLM 内容!!!\n"
+"\n"
+"DO NOT submit any content without human review."
 
 #: pcbnew/footprint_import_reconciler.cpp:346
-#, c-format
+#, c-format, fuzzy
 msgid "Could not publish imported footprint cache to '%s'."
-msgstr "无法将导入的封装缓存发布到 '%s'。"
+msgstr ""
+"请勿提交任何未经人工审核的 LLM 内容!!!\n"
+"\n"
+"DO NOT submit any content without human review."
 
 #: pcbnew/footprint_import_reconciler.cpp:369
+#, fuzzy
 msgid "Cannot register imported footprint cache: no project library table."
-msgstr "无法注册导入的封装缓存：没有工程库表。"
+msgstr ""
+"请勿提交任何未经人工审核的 LLM 内容!!!\n"
+"\n"
+"DO NOT submit any content without human review."
 
 #: pcbnew/footprint_import_reconciler.cpp:393
 #, fuzzy
@@ -50513,14 +50561,20 @@ msgid "Changed group library link from '%s' to '%s'."
 msgstr "已将组的库链接由 '%s' 更改为 '%s'。"
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:1977
-#, c-format
+#, c-format, fuzzy
 msgid "Add group '%s' to group '%s'."
-msgstr "将分组 '%s' 添加到分组 '%s'。"
+msgstr ""
+"请勿提交任何未经人工审核的 LLM 内容!!!\n"
+"\n"
+"DO NOT submit any content without human review."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:1982
-#, c-format
+#, c-format, fuzzy
 msgid "Added group '%s' to group '%s'."
-msgstr "已将分组 '%s' 添加到分组 '%s'。"
+msgstr ""
+"请勿提交任何未经人工审核的 LLM 内容!!!\n"
+"\n"
+"DO NOT submit any content without human review."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:2022
 #, c-format
@@ -51175,8 +51229,12 @@ msgid "Arrow Length"
 msgstr "箭头长度"
 
 #: pcbnew/pcb_dimension.cpp:1980
+#, fuzzy
 msgid "Extension Line Offset"
-msgstr "尺寸界线偏移:"
+msgstr ""
+"请勿提交任何未经人工审核的 LLM 内容!!!\n"
+"\n"
+"DO NOT submit any content without human review."
 
 #: pcbnew/pcb_dimension.cpp:1988
 msgid "Text Position"
@@ -51254,8 +51312,8 @@ msgid ""
 "Received an error while reading netlist.  Please report this issue to the "
 "KiCad team using the menu Help->Report Bug."
 msgstr ""
-"读取网表时收到一个错误。请使用 \"帮助->报告错误\" 菜单向 KiCad 团队报告此问"
-"题。"
+"读取网表时收到一个错误。请使用 \"帮助->报告错误\" 菜单向 KiCad 团队报告此问题"
+"。"
 
 #: pcbnew/pcb_edit_frame.cpp:3098
 msgid "Edit design rules"
@@ -51352,8 +51410,8 @@ msgid ""
 "To import this design, open it in Cadence Allegro PCB Editor version 16.0 or "
 "later and re-save, then import the resulting file."
 msgstr ""
-"此文件由 %s 创建, 使用早于 Allegro 16.0 的二进制格式, 此导入器不支持该格"
-"式。\n"
+"此文件由 %s 创建, 使用早于 Allegro 16.0 的二进制格式, 此导入器不支持该格式"
+"。\n"
 "\n"
 "要导入此设计, 请使用 Cadence Allegro PCB Editor 16.0 或更高版本打开并重新保"
 "存, 然后导入生成的文件。"
@@ -51446,11 +51504,14 @@ msgid "Loading board data..."
 msgstr "正加载板数据..."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:1611
-#, c-format
+#, c-format, fuzzy
 msgid ""
 "Board outline has %d vertices outside the coordinate range; they were "
 "dropped."
-msgstr "电路板外形有 %d 个顶点超出坐标范围；已将其丢弃。"
+msgstr ""
+"请勿提交任何未经人工审核的 LLM 内容!!!\n"
+"\n"
+"DO NOT submit any content without human review."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:1839
 #, c-format
@@ -51531,7 +51592,7 @@ msgstr "加载网中..."
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:2957
 #, c-format
 msgid "Altium net %zu has no name; imported as '%s'."
-msgstr ""
+msgstr "Altium 网络 %zu 未被命名; 已导入为 '%s'。"
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:2978
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:3284
@@ -51539,11 +51600,14 @@ msgid "Loading polygons..."
 msgstr "正在加载多边形..."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:2989
-#, c-format
+#, c-format, fuzzy
 msgid ""
 "Polygon on layer '%s' has %d vertices outside the coordinate range; they "
 "were dropped."
-msgstr "图层 '%s' 上的多边形有 %d 个顶点超出坐标范围；已将其丢弃。"
+msgstr ""
+"请勿提交任何未经人工审核的 LLM 内容!!!\n"
+"\n"
+"DO NOT submit any content without human review."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:3028
 #, c-format
@@ -51555,11 +51619,14 @@ msgid "Loading rules..."
 msgstr "正在加载规则..."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:3246
-#, c-format
+#, c-format, fuzzy
 msgid ""
 "Altium rule '%s' applies to netclass '%s', which this board does not define. "
 "Its constraint is not imported."
-msgstr "Altium 规则 '%s' 适用于网络类 '%s'，但此电路板未定义该类。其约束未导入。"
+msgstr ""
+"请勿提交任何未经人工审核的 LLM 内容!!!\n"
+"\n"
+"DO NOT submit any content without human review."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:3264
 msgid "Loading board regions..."
@@ -51785,8 +51852,12 @@ msgid "Loading rectangles..."
 msgstr "正在加载矩形..."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:6542
+#, fuzzy
 msgid "Ignored a keep-out area with no restrictions."
-msgstr "已忽略一个无限制的禁止区域。"
+msgstr ""
+"请勿提交任何未经人工审核的 LLM 内容!!!\n"
+"\n"
+"DO NOT submit any content without human review."
 
 #: pcbnew/pcb_io/altium/pcb_io_altium_circuit_maker.h:38
 msgid "Altium Circuit Maker PCB files"
@@ -51876,8 +51947,7 @@ msgstr ""
 msgid ""
 "The CADSTAR layer '%s' has been assumed to be a technical layer. All "
 "elements on this layer have been mapped to KiCad layer '%s'."
-msgstr ""
-"CADSTAR 层 '%s' 被假定为工艺层。此层上的所有元素都映射到 KiCad 层 '%s'。"
+msgstr "CADSTAR 层 '%s' 被假定为工艺层。此层上的所有元素都映射到 KiCad 层 '%s'。"
 
 #: pcbnew/pcb_io/cadstar/cadstar_pcb_archive_loader.cpp:328
 #: pcbnew/pcb_io/cadstar/cadstar_pcb_archive_loader.cpp:352
@@ -51972,8 +52042,8 @@ msgid ""
 "are not yet supported in KiCad. The dimension object was imported with an "
 "internal dimension style instead."
 msgstr ""
-"测量标注 ID %s 在 CADSTAR 中具有 '外部' 样式。KiCad 尚未支持外部测量标注样"
-"式。软件使用内部测量标注样式导入了该标注对象。"
+"测量标注 ID %s 在 CADSTAR 中具有 '外部' 样式。KiCad 尚未支持外部测量标注样式"
+"。软件使用内部测量标注样式导入了该标注对象。"
 
 #: pcbnew/pcb_io/cadstar/cadstar_pcb_archive_loader.cpp:1522
 #, c-format
@@ -51985,8 +52055,7 @@ msgstr "'意外' 的测量标注类型 (ID %s)。未被导入。"
 msgid ""
 "Dimension %s is an angular dimension which has no KiCad equivalent. The "
 "object was not imported."
-msgstr ""
-"测量标注 %s 是一个角度测量标注, 但在 KiCad 中没有对应的等效项。对象未被导入。"
+msgstr "测量标注 %s 是一个角度测量标注, 但在 KiCad 中没有对应的等效项。对象未被导入。"
 
 #: pcbnew/pcb_io/cadstar/cadstar_pcb_archive_loader.cpp:1696
 #, c-format
@@ -52003,8 +52072,7 @@ msgstr ""
 msgid ""
 "The CADSTAR area '%s' does not have a KiCad equivalent. Pure Placement areas "
 "are not supported."
-msgstr ""
-"CADSTAR 设计包含 '%s' 区, 但在 KiCad 中没有对应的等效项。不支持纯布置区。"
+msgstr "CADSTAR 设计包含 '%s' 区, 但在 KiCad 中没有对应的等效项。不支持纯布置区。"
 
 #: pcbnew/pcb_io/cadstar/cadstar_pcb_archive_loader.cpp:1731
 #, c-format
@@ -52061,9 +52129,9 @@ msgid ""
 "between these two settings. The setting for disjoint copper has been applied "
 "as the minimum island area of the KiCad Zone."
 msgstr ""
-"CADSTAR 模板 '%s' 具有不同的设置, 用于\"保留覆铜- 不相交\"和\"保留覆铜 - 隔离"
-"\"。KiCad 不区分这两个设置。不相交覆铜的设置已被应用为 KiCad 覆铜区的最小死铜"
-"面积设置。"
+"CADSTAR 模板 '%s' 具有不同的设置, 用于\"保留覆铜- 不相交\"和\"保留覆铜 - 隔"
+"离\"。KiCad 不区分这两个设置。不相交覆铜的设置已被应用为 KiCad 覆铜区的最小死"
+"铜面积设置。"
 
 #: pcbnew/pcb_io/cadstar/cadstar_pcb_archive_loader.cpp:2009
 #, c-format
@@ -52131,8 +52199,7 @@ msgstr "由于未加载任何项目, 因此无法设置文本变量。"
 msgid ""
 "The CADSTAR design contains teardrops. This importer does not yet support "
 "them, so the teardrops in the design have been ignored."
-msgstr ""
-"CADSTAR 设计包含泪滴。这个导入器还不支持它们, 所以设计中的泪滴被忽略了。"
+msgstr "CADSTAR 设计包含泪滴。这个导入器还不支持它们, 所以设计中的泪滴被忽略了。"
 
 #: pcbnew/pcb_io/cadstar/cadstar_pcb_archive_loader.cpp:2588
 #, c-format
@@ -52201,8 +52268,8 @@ msgid ""
 "Route Code' (which has been imported for all nets)."
 msgstr ""
 "CADSTAR 设计包含关联了\"网络类\"的网络。但在 KiCad 中没有对应的等效项, 因此没"
-"有导入这些元素。注: KiCad 的\"网络类\"版本更接近 CADSTAR 的\"网络路线编码"
-"\"(已为所有网络导入)。"
+"有导入这些元素。注: KiCad 的\"网络类\"版本更接近 CADSTAR 的\"网络路线编码\""
+"(已为所有网络导入)。"
 
 #: pcbnew/pcb_io/cadstar/cadstar_pcb_archive_loader.cpp:3955
 msgid ""
@@ -52866,8 +52933,7 @@ msgstr "%d 不是一个有效的层数"
 #: pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr_parser.cpp:3331
 #, c-format
 msgid "Duplicate NETCLASS name '%s' in file '%s' at line %d, offset %d."
-msgstr ""
-"文件 '%2$s' 中, 第 %3$d 行, 偏移 %4$d 处出现重复的 NETCLASS 名称 '%1$s'。"
+msgstr "文件 '%2$s' 中, 第 %3$d 行, 偏移 %4$d 处出现重复的 NETCLASS 名称 '%1$s'。"
 
 #: pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr_parser.cpp:3906
 #, c-format
@@ -53543,9 +53609,9 @@ msgstr ""
 "        <td> &nbsp;<br><samp>~{overbar}</samp><br> &nbsp;<br><samp>~{CLK}</"
 "samp></td>\n"
 "        <td></td>\n"
-"        <td> <samp><u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u></"
-"samp><br> <samp>overbar</samp><br> <samp><u>&nbsp;&nbsp;&nbsp;</u></"
-"samp><br> <samp>CLK</samp></td>\n"
+"        <td> <samp><u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u></samp>"
+"<br> <samp>overbar</samp><br> <samp><u>&nbsp;&nbsp;&nbsp;</u></samp><br> "
+"<samp>CLK</samp></td>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td></td>\n"
@@ -53730,8 +53796,8 @@ msgstr ""
 "        <td>&nbsp;<br><samp>1</samp></td>\n"
 "    </tr>\n"
 "    <tr>\n"
-"        <td>&nbsp;<br><samp>@{if(condition, true_val, false_val)}</samp></"
-"td>\n"
+"        <td>&nbsp;<br><samp>@{if(condition, true_val, false_val)}</samp></td>"
+"\n"
 "        <td></td>\n"
 "        <td>&nbsp;<br><samp>按条件显示文本</samp></td>\n"
 "    </tr>\n"
@@ -53743,8 +53809,8 @@ msgstr ""
 "td>\n"
 "    </tr>\n"
 "    <tr>\n"
-"        <td>&nbsp;<br><samp>@{if(${ROW} > 5, \"High\", \"Low\")}</samp></"
-"td>\n"
+"        <td>&nbsp;<br><samp>@{if(${ROW} > 5, \"High\", \"Low\")}</samp></td>"
+"\n"
 "        <td></td>\n"
 "        <td>&nbsp;<br><samp>数值比较亦可使用</samp></td>\n"
 "    </tr>\n"
@@ -54411,14 +54477,14 @@ msgid "Error loading drawing sheet '%s': %s"
 msgstr "加载图框 '%s' 时出错: %s"
 
 #: pcbnew/python/scripting/pcbnew_scripting_helpers.cpp:338
-#, fuzzy, c-format
+#, c-format
 msgid "Cannot save board '%s': %s"
-msgstr "无法导入符号 '%s': %s"
+msgstr "无法保存电路板 '%s': %s"
 
 #: pcbnew/python/scripting/pcbnew_scripting_helpers.cpp:344
-#, fuzzy, c-format
+#, c-format
 msgid "Unexpected error saving board '%s': %s"
-msgstr "加载电路板 '%s' 时出错: %s"
+msgstr "保存电路板 '%s' 时发生意外错误: %s"
 
 #: pcbnew/router/pns_diff_pair_placer.cpp:533
 msgid ""
@@ -54452,9 +54518,12 @@ msgstr ""
 "或 +/- 结尾。"
 
 #: pcbnew/router/pns_dragger.cpp:165
-#, c-format
+#, c-format, fuzzy
 msgid "Unable to drag arc tracks of %.1f degrees or greater."
-msgstr "无法拖动 %.1f 度或更大的弧形走线。"
+msgstr ""
+"请勿提交任何未经人工审核的 LLM 内容!!!\n"
+"\n"
+"DO NOT submit any content without human review."
 
 #: pcbnew/router/pns_kicad_iface.cpp:1111
 #: pcbnew/router/pns_kicad_iface.cpp:1227 pcbnew/router/router_tool.cpp:919
@@ -54902,11 +54971,14 @@ msgid "A wire_via refers to missing padstack '%s'."
 msgstr "一个 wire_via 缺失 padstack '%s'。"
 
 #: pcbnew/specctra_import_export/specctra_import.cpp:593
-#, c-format
+#, c-format, fuzzy
 msgid ""
 "%d session item(s) were skipped due to unresolved reference, layer, or "
 "padstack."
-msgstr "%d 个会话项目因引用、层或焊盘栈无法解析而被跳过。"
+msgstr ""
+"请勿提交任何未经人工审核的 LLM 内容!!!\n"
+"\n"
+"DO NOT submit any content without human review."
 
 #: pcbnew/toolbars_footprint_editor.cpp:125 pcbnew/toolbars_pcb_editor.cpp:284
 msgid "Dimension objects"
@@ -55004,9 +55076,9 @@ msgid "KiCad board netlist files"
 msgstr "KiCad 电路板网表文件"
 
 #: pcbnew/tools/board_editor_control.cpp:729
-#, fuzzy, c-format
+#, c-format
 msgid "Failed to export netlist to '%s': %s"
-msgstr "无法绘制到 '%s'。\n"
+msgstr "无法将网络列表导出到 '%s': %s"
 
 #: pcbnew/tools/board_editor_control.cpp:763
 #: pcbnew/tools/footprint_editor_control.cpp:963
@@ -55819,10 +55891,14 @@ msgid ""
 msgstr "封装不能镜像。请使用翻转功能将其移动到电路板另一面。"
 
 #: pcbnew/tools/edit_tool.cpp:2550
+#, fuzzy
 msgid ""
 "Groups containing footprints or other items that cannot be mirrored were "
 "skipped."
-msgstr "包含封装或其他无法镜像的项目的组已被跳过。"
+msgstr ""
+"请勿提交任何未经人工审核的 LLM 内容!!!\n"
+"\n"
+"DO NOT submit any content without human review."
 
 #: pcbnew/tools/edit_tool.cpp:2723 pcbnew/tools/pcb_actions.cpp:686
 msgid "Change Side / Flip"
@@ -55864,8 +55940,7 @@ msgstr "有 %zu 个未选择的焊盘已连接到这些网络。如何继续?"
 msgid ""
 "Connected tracks, vias, and other non-zone copper items will still swap nets "
 "even if you ignore the unselected pads."
-msgstr ""
-"即使忽略未选择的焊盘, 已连接的走线, 过孔和其他非填充区铜箔项目仍会交换网络。"
+msgstr "即使忽略未选择的焊盘, 已连接的走线, 过孔和其他非填充区铜箔项目仍会交换网络。"
 
 #: pcbnew/tools/edit_tool_move_fct.cpp:83
 msgid "Unselected pads:"
@@ -56126,17 +56201,23 @@ msgid "Copied to %d Rule Areas."
 msgstr "复制到 %d 个规则域。"
 
 #: pcbnew/tools/multichannel_tool.cpp:2134
+#, fuzzy
 msgid "Target Rule Area shares components with the reference area"
-msgstr "目标规则区域与参考区域共享元件"
+msgstr ""
+"请勿提交任何未经人工审核的 LLM 内容!!!\n"
+"\n"
+"DO NOT submit any content without human review."
 
 #: pcbnew/tools/multichannel_tool.cpp:2137
+#, fuzzy
 msgid ""
 "This target Rule Area selects the same components as the reference area. "
 "Repeat layout cannot copy a Rule Area onto itself. Give each placement Rule "
 "Area a distinct sheet, component class or group."
 msgstr ""
-"此目标规则区域选择的元件与参考区域相同。重复布局无法将规则区域复制到自身。为"
-"每个放置规则区域指定不同的图纸、元件类或组。"
+"请勿提交任何未经人工审核的 LLM 内容!!!\n"
+"\n"
+"DO NOT submit any content without human review."
 
 #: pcbnew/tools/multichannel_tool.cpp:2140
 #, c-format
@@ -56179,8 +56260,7 @@ msgstr ""
 msgid ""
 "Cannot auto-generate any placement areas because the schematic has only one "
 "or no hierarchical sheets, groups, or component classes."
-msgstr ""
-"无法自动生成任何布置区, 因为原理图中的层次图纸, 分组和元件类均不超过一个。"
+msgstr "无法自动生成任何布置区, 因为原理图中的层次图纸, 分组和元件类均不超过一个。"
 
 #: pcbnew/tools/multichannel_tool.cpp:2567
 msgid "Auto-generate placement rule areas"
@@ -57368,8 +57448,7 @@ msgstr "飞线模式 (三态)"
 #: pcbnew/tools/pcb_actions.cpp:1715
 msgid ""
 "Cycle between showing ratsnests for all layers, just visible layers, and none"
-msgstr ""
-"在显示所有层的飞线, 仅显示可见层的飞线和不显示层飞线三种状态之间循环切换"
+msgstr "在显示所有层的飞线, 仅显示可见层的飞线和不显示层飞线三种状态之间循环切换"
 
 #: pcbnew/tools/pcb_actions.cpp:1720
 msgid "Net Color Mode (3-state)"
@@ -58267,8 +58346,12 @@ msgid "Apply design block layout to %d group(s)"
 msgstr "将设计图块布局应用到 %d 个分组"
 
 #: pcbnew/tools/pcb_control.cpp:1793
+#, fuzzy
 msgid "Copied copper has no net assigned. Assign nets to connect it."
-msgstr "复制的铜未分配网络。请分配网络以连接它。"
+msgstr ""
+"请勿提交任何未经人工审核的 LLM 内容!!!\n"
+"\n"
+"DO NOT submit any content without human review."
 
 #: pcbnew/tools/pcb_control.cpp:1805
 #, c-format
@@ -58299,9 +58382,12 @@ msgid "Error loading board."
 msgstr "电路板加载出错。"
 
 #: pcbnew/tools/pcb_control.cpp:2232
-#, c-format
+#, c-format, fuzzy
 msgid "Board changed from %d to %d copper layers, stackup updated."
-msgstr "电路板铜层从 %d 层变为 %d 层，叠层已更新。"
+msgstr ""
+"请勿提交任何未经人工审核的 LLM 内容!!!\n"
+"\n"
+"DO NOT submit any content without human review."
 
 #: pcbnew/tools/pcb_control.cpp:2309
 msgid "Append Board"
@@ -59772,6 +59858,9 @@ msgid ""
 "This can happen with complex overlapping zones.  Consider simplifying your "
 "zones."
 msgstr ""
+"填充区的填充结构可能不正确: 迭代重填 %d 次后仍未收敛。\n"
+"\n"
+"过于复杂的重叠填充区可能导致此问题。请考虑简化填充区。"
 
 #: pcbnew/zone_filler.cpp:1647
 msgid "Prototype zone fill enabled. Disable setting and refill?"
