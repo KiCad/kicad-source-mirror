@@ -29,6 +29,8 @@
 
 #include <kiid.h>
 
+#include <wx/intl.h>
+
 #include <functional>
 #include <set>
 #include <string>
@@ -37,6 +39,9 @@ namespace
 {
 
 constexpr int OPERATION_TIMEOUT_MS = 60000;
+
+// Far above any real lock list, which must arrive whole
+constexpr size_t LOCK_PAGES = 1000;
 
 
 /// Send aRequest for every page, handing each reply to aEach
@@ -57,7 +62,10 @@ MDW_RESULT allPages( MDW_BACKEND& aBackend, REQUEST& aRequest, const std::functi
 
         // A backend that hands back a token it gave before would keep us here forever
         if( !reply.next_page_token().empty() && !tokens.insert( reply.next_page_token() ).second )
-            return MDW_RESULT::Fail( MDW_ERROR_CODE::PROTOCOL );
+            return MDW_RESULT::Fail( MDW_ERROR_CODE::PROTOCOL, _( "The workspace backend returned an invalid list." ) );
+
+        if( tokens.size() >= LOCK_PAGES )
+            return MDW_RESULT::Fail( MDW_ERROR_CODE::PROTOCOL, _( "The list is too long to load in full." ) );
 
         aRequest.mutable_page()->set_page_token( reply.next_page_token() );
     } while( !aRequest.page().page_token().empty() );

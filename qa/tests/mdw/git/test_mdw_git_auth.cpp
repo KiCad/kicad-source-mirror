@@ -86,9 +86,9 @@ BOOST_AUTO_TEST_SUITE( MdwGitAuth )
 // A backend that locks but cannot list its locks reports them only as events, so free items must not read as unknown
 BOOST_AUTO_TEST_CASE( UnlistedLocksAreKnownFromEvents )
 {
-    SCOPED_DATA_DIR    dataDir;
+    SCOPED_SOCKET_DIR  sockets;
     MDW_BACKEND_SERVER server;
-    const std::string  url = "ipc://" + ( dataDir.Path() / "control" ).string();
+    const std::string  url = sockets.Url( "control" );
 
     server.RegisterHandler<kiapi::mdw::Hello, kiapi::mdw::HelloReply>(
             []( const kiapi::mdw::Hello&, kiapi::mdw::HelloReply& aReply )
@@ -109,6 +109,46 @@ BOOST_AUTO_TEST_CASE( UnlistedLocksAreKnownFromEvents )
 
     BOOST_CHECK( service.ListLocks().error == MDW_ERROR_CODE::NOT_SUPPORTED );
     BOOST_CHECK( locks->Get( wxS( "board.kicad_sch" ) ).known );
+}
+
+
+// A backend that mints a fresh token for every page must not hold the session worker forever
+BOOST_AUTO_TEST_CASE( EndlessLockPagesEndTheRefresh )
+{
+    SCOPED_SOCKET_DIR  sockets;
+    std::atomic<int>   calls{ 0 }; // Outlives the server, whose worker can run a handler until it joins
+    MDW_BACKEND_SERVER server;
+    const std::string  url = sockets.Url( "control" );
+
+    server.RegisterHandler<kiapi::mdw::Hello, kiapi::mdw::HelloReply>(
+            []( const kiapi::mdw::Hello&, kiapi::mdw::HelloReply& aReply )
+            {
+                aReply.mutable_capabilities()->add_groups( kiapi::workspace::CG_LOCKING );
+                return MdwOk();
+            } );
+
+    server.RegisterHandler<kiapi::mdw::ListLocksRequest, kiapi::mdw::ListLocksReply>(
+            [&]( const kiapi::mdw::ListLocksRequest&, kiapi::mdw::ListLocksReply& aReply )
+            {
+                const int page = ++calls;
+
+                // Ends one page past the cap, so a listing without it fails instead of hanging
+                if( page <= 1000 )
+                    aReply.set_next_page_token( std::to_string( page ) );
+
+                return MdwOk();
+            } );
+
+    BOOST_REQUIRE( server.Start( url, 1 ) );
+
+    auto backend = std::make_shared<MDW_BACKEND>( url, wxEmptyString );
+    BOOST_REQUIRE( backend->Start() );
+    BOOST_REQUIRE( backend->Handshake( kiapi::mdw::Hello(), 8000 ) );
+
+    MDW_WORKSPACE_SERVICE service( backend, std::make_shared<MDW_EVENT_BUS>(), std::make_shared<MDW_LOCK_TRACKER>(),
+                                   std::make_shared<MDW_DIRTY_TRACKER>(), wxS( "project" ), wxS( "carol" ) );
+
+    BOOST_CHECK( service.ListLocks().error == MDW_ERROR_CODE::PROTOCOL );
 }
 
 

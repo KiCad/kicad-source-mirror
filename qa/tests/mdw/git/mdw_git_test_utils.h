@@ -31,6 +31,7 @@
 #include <git/kigit_platform.h>
 #include <json_common.h>
 #include <git2.h>
+#include <kiid.h>
 
 #include <qa_utils/env_var_utils.h>
 #include <qa_utils/file_utils.h>
@@ -78,6 +79,32 @@ struct SCOPED_DATA_DIR
 
     const fs::path& Path() const { return temp.Path(); }
     wxString        PathStr() const { return temp.PathStr(); }
+};
+
+
+/**
+ * Addresses for an in-process server's ipc:// sockets. They sit under /tmp since a long TMPDIR pushes a socket path
+ * past the 108 bytes of sun_path. Windows names a pipe instead, since NNG refuses one of 128 bytes or more and
+ * %TEMP% alone can be that long.
+ */
+struct SCOPED_SOCKET_DIR
+{
+#if defined( _WIN32 )
+    const std::string pipePrefix = "ipc://mdw-qa-" + KIID().AsString().utf8_string();
+
+    std::string Url( const std::string& aName ) const { return pipePrefix + "-" + aName; }
+#else
+    KI_TEST::SCOPED_TEMP_DIR temp = shortTempDir();
+
+    std::string Url( const std::string& aName ) const { return "ipc://" + ( temp.Path() / aName ).string(); }
+
+    static KI_TEST::SCOPED_TEMP_DIR shortTempDir()
+    {
+        KI_TEST::SCOPED_PROCESS_ENV_VAR shortRoot( wxS( "TMPDIR" ), wxS( "/tmp" ) );
+
+        return KI_TEST::SCOPED_TEMP_DIR( wxS( "mdw-qa-ipc" ) );
+    }
+#endif
 };
 
 
