@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: KiCad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:00-0700\n"
-"PO-Revision-Date: 2026-11-16 01:20+0000\n"
+"PO-Revision-Date: 2026-11-17 02:51+0000\n"
 "Last-Translator: Damjan <damjan_prerad@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Serbian <https://hosted.weblate.org/projects/kicad/v10/sr/>\n"
 "Language: sr\n"
@@ -17182,7 +17182,7 @@ msgstr "Модел пина:"
 
 #: eeschema/dialogs/dialog_sim_model_base.cpp:105
 msgid "Waveform:"
-msgstr ""
+msgstr "Таласни облик:"
 
 #: eeschema/dialogs/dialog_sim_model_base.cpp:123
 msgid "Built-in SPICE model"
@@ -17190,7 +17190,7 @@ msgstr "Уграђени SPICE модел"
 
 #: eeschema/dialogs/dialog_sim_model_base.cpp:132
 msgid "Device:"
-msgstr ""
+msgstr "Уређај:"
 
 #: eeschema/dialogs/dialog_sim_model_base.cpp:141
 msgid "Device type:"
@@ -17216,12 +17216,12 @@ msgstr "Параметри"
 #: eeschema/dialogs/dialog_sim_model_base.cpp:222
 #: pcbnew/dialogs/dialog_barcode_properties_base.cpp:183
 msgid "Code"
-msgstr ""
+msgstr "Код"
 
 #: eeschema/dialogs/dialog_sim_model_base.cpp:226
 #, c++-format
 msgid "Save {} in Value field as \"{}\""
-msgstr ""
+msgstr "Сачувај {} у пољу „Вредност“ као \"{}\""
 
 #: eeschema/dialogs/dialog_sim_model_base.cpp:239
 msgid "Model"
@@ -17267,7 +17267,7 @@ msgstr "Постави све јединице"
 
 #: eeschema/dialogs/dialog_symbol_chooser.cpp:84
 msgid "Sequentially place all units of the symbol."
-msgstr ""
+msgstr "Постави све јединице симбола једну за другом."
 
 #: eeschema/dialogs/dialog_symbol_chooser.cpp:133
 #: eeschema/symbol_chooser_frame.cpp:117 pcbnew/footprint_chooser_frame.cpp:198
@@ -17277,11 +17277,11 @@ msgstr " (учитано %d ставки)"
 
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:754
 msgid "Qty"
-msgstr ""
+msgstr "Кол."
 
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:755
 msgid "#"
-msgstr ""
+msgstr "#"
 
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:867
 #, c-format
@@ -17328,6 +17328,7 @@ msgstr "Изабери при унакрсном означавању"
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:999
 msgid "Select corresponding item on canvas when it is selected in the table"
 msgstr ""
+"Изабери одговарајући објекат на радној површини када је изабран у табели"
 
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:1185
 msgid "The Quantity column cannot be grouped by."
@@ -17436,7 +17437,7 @@ msgstr "Варијанта '%s' већ постоји."
 
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:2945
 msgid "Cannot copy the default variant."
-msgstr ""
+msgstr "Није могуће копирати подразумевану варијанту."
 
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:2952
 msgid "Enter name for the copied variant:"
@@ -17539,37 +17540,31 @@ msgid "Format presets:"
 msgstr "Унапред подешене вредности формата:"
 
 #: eeschema/dialogs/dialog_symbol_fields_table_base.h:146
-#, fuzzy
 msgid "Symbol Fields Table"
 msgstr "Табела поља симбола"
 
 #: eeschema/dialogs/dialog_symbol_properties.cpp:153
-#, fuzzy
 msgid "Base Name"
-msgstr "Основно име"
+msgstr "Основни назив"
 
 #: eeschema/dialogs/dialog_symbol_properties.cpp:154
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:288
-#, fuzzy
 msgid "Alternate Assignment"
-msgstr "Алтернативна додела"
+msgstr "Алтернативно додељивање"
 
 #: eeschema/dialogs/dialog_symbol_properties.cpp:411
-#, fuzzy
 msgid " Design Variant"
-msgstr " пројектна варијанта"
+msgstr " Варијанта дизајна"
 
 #: eeschema/dialogs/dialog_symbol_properties.cpp:512
 #: eeschema/lib_symbol.cpp:495 eeschema/symbol_editor/symbol_edit_frame.h:47
 #: eeschema/tools/sch_edit_tool.cpp:168
-#, fuzzy
 msgid "Standard"
 msgstr "Стандардни"
 
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:142
-#, fuzzy
 msgid "Body style:"
-msgstr "Стил симбола:"
+msgstr "Стил кућишта:"
 
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:151
 #: pcb_calculator/calculator_panels/panel_transline_base.cpp:361
@@ -17608,87 +17603,76 @@ msgid "180"
 msgstr "180"
 
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:161
-#, fuzzy
 msgid "Mirror:"
-msgstr "Огледало:"
+msgstr "Пресликавање:"
 
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:165
-#, fuzzy
 msgid "Not mirrored"
-msgstr "Није у огледалу"
+msgstr "Без пресликавања"
 
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:165
-#, fuzzy
 msgid "Around X axis"
 msgstr "Око X осе"
 
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:165
-#, fuzzy
 msgid "Around Y axis"
 msgstr "Око Y осе"
 
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:179
-#, fuzzy
 msgid "Show pin numbers"
-msgstr "Прикажи бројеве пинова"
+msgstr "Прикажи бројеве извода"
 
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:185
-#, fuzzy
 msgid "Show pin names"
-msgstr "Прикажи имена пинова"
+msgstr "Прикажи називе извода"
 
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:220
 msgid ""
 "This is useful for adding symbols that should not be included in the \n"
 "exported position files used for pick and place machines"
 msgstr ""
+"Ово је корисно за додавање симбола који не треба да буду укључени у "
+"извезене\n"
+"датотеке са позицијама које користе машине за аутоматско постављање "
+"компонената"
 
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:236
 #: eeschema/sch_edit_frame.cpp:2420
-#, fuzzy
 msgid "Update Symbol from Library..."
 msgstr "Ажурирај симбол из библиотеке..."
 
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:239
 #: eeschema/tools/sch_actions.cpp:886
-#, fuzzy
 msgid "Change Symbol..."
 msgstr "Промени симбол..."
 
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:242
-#, fuzzy
 msgid "Edit Symbol..."
 msgstr "Уреди симбол..."
 
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:248
 #: eeschema/tools/sch_actions.cpp:1110
-#, fuzzy
 msgid "Edit Library Symbol..."
-msgstr "Уреди библиотечки симбол..."
+msgstr "Уреди симбол у библиотеци..."
 
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:286
 #: eeschema/sch_pin.cpp:2032
-#, fuzzy
 msgid "Pin Number"
-msgstr "Број пина"
+msgstr "Број извода"
 
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:287
-#, fuzzy
 msgid "Base Pin Name"
-msgstr "Основно име пина"
+msgstr "Основни назив извода"
 
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:312
-#, fuzzy
 msgid "Pin Functions"
-msgstr "Функције пина"
+msgstr "Функције извода"
 
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:329
-#, fuzzy
 msgid "Simulation Model..."
 msgstr "Симулациони модел..."
 
 #: eeschema/dialogs/dialog_symbol_properties_base.h:110
-#, fuzzy
 msgid "Symbol Properties"
 msgstr "Својства симбола"
 
@@ -17698,6 +17682,8 @@ msgid ""
 "Remapping is not possible because you have insufficient privileges to the "
 "project folder '%s'."
 msgstr ""
+"Поновно мапирање није могуће јер немате довољне дозволе за приступ фасцикли "
+"пројекта „%s“."
 
 #: eeschema/dialogs/dialog_symbol_remap.cpp:75
 msgid ""
@@ -17710,36 +17696,42 @@ msgid ""
 "to skip this step, you will be responsible for manually remapping the "
 "symbols."
 msgstr ""
+"Ова шема тренутно користи метод претраживања списка библиотека симбола "
+"пројекта за учитавање симбола из библиотека. KiCad ће покушати да мапира "
+"постојеће симболе тако да користе нову табелу библиотека симбола. Поновно "
+"мапирање ће изменити неке датотеке пројекта, па шеме можда неће бити "
+"компатибилне са старијим верзијама програма KiCad. Све измењене датотеке "
+"биће сачуване као резервне копије у фасцикли „rescue-backup“ у фасцикли "
+"пројекта, у случају да буде потребно да вратите измене. Ако прескочите овај "
+"корак, бићете одговорни за ручно мапирање симбола."
 
 #: eeschema/dialogs/dialog_symbol_remap.cpp:217
-#, fuzzy, c-format
+#, c-format
 msgid "Adding library '%s', file '%s' to project symbol library table."
 msgstr ""
-"Додавање библиотеке '%s', датотеке '%s' у пројектну табелу библиотека "
-"симбола."
+"Додавање библиотеке „%s“, датотека „%s“, у табелу библиотека симбола "
+"пројекта."
 
 #: eeschema/dialogs/dialog_symbol_remap.cpp:247
-#, fuzzy
 msgid "Created project symbol library table.\n"
-msgstr "Направљена је пројектна табела библиотека симбола.\n"
+msgstr "Направљена је табела библиотека симбола пројекта.\n"
 
 #: eeschema/dialogs/dialog_symbol_remap.cpp:270
-#, fuzzy, c-format
+#, c-format
 msgid "No symbol %s found in symbol library table."
 msgstr "Симбол %s није пронађен у табели библиотека симбола."
 
 #: eeschema/dialogs/dialog_symbol_remap.cpp:277
-#, fuzzy, c-format
+#, c-format
 msgid "Symbol %s mapped to symbol library '%s'."
 msgstr "Симбол %s је мапиран на библиотеку симбола '%s'."
 
 #: eeschema/dialogs/dialog_symbol_remap.cpp:287
-#, fuzzy
 msgid "Symbol library table mapping complete!"
 msgstr "Мапирање табеле библиотека симбола је завршено!"
 
 #: eeschema/dialogs/dialog_symbol_remap.cpp:353
-#, fuzzy, c-format
+#, c-format
 msgid "Cannot create project remap back up folder '%s'."
 msgstr ""
 "Није могуће направити директоријум резервне копије за ремапирање пројекта "
@@ -17752,13 +17744,11 @@ msgstr "Грешка у резервној копији"
 
 #: eeschema/dialogs/dialog_symbol_remap.cpp:358
 #: eeschema/dialogs/dialog_symbol_remap.cpp:533
-#, fuzzy
 msgid "Continue with Rescue"
 msgstr "Настави са спасавањем"
 
 #: eeschema/dialogs/dialog_symbol_remap.cpp:359
 #: eeschema/dialogs/dialog_symbol_remap.cpp:534
-#, fuzzy
 msgid "Abort Rescue"
 msgstr "Прекини спасавање"
 
@@ -17769,7 +17759,7 @@ msgstr "Прекини спасавање"
 #: eeschema/dialogs/dialog_symbol_remap.cpp:481
 #: eeschema/dialogs/dialog_symbol_remap.cpp:497
 #: eeschema/dialogs/dialog_symbol_remap.cpp:513
-#, fuzzy, c-format
+#, c-format
 msgid "Backing up file '%s' to '%s'."
 msgstr "Прављење резервне копије датотеке '%s' у '%s'."
 
@@ -17780,29 +17770,26 @@ msgstr "Прављење резервне копије датотеке '%s' у 
 #: eeschema/dialogs/dialog_symbol_remap.cpp:489
 #: eeschema/dialogs/dialog_symbol_remap.cpp:505
 #: eeschema/dialogs/dialog_symbol_remap.cpp:521
-#, fuzzy, c-format
+#, c-format
 msgid "Failed to back up file '%s'.\n"
 msgstr "Није успело прављење резервне копије датотеке '%s'.\n"
 
 #: eeschema/dialogs/dialog_symbol_remap.cpp:421
-#, fuzzy, c-format
+#, c-format
 msgid "Failed to create backup folder '%s'.\n"
 msgstr "Није успело прављење директоријума за резервне копије '%s'.\n"
 
 #: eeschema/dialogs/dialog_symbol_remap.cpp:528
-#, fuzzy
 msgid "Some of the project files could not be backed up."
 msgstr "За неке датотеке пројекта није било могуће направити резервну копију."
 
 #: eeschema/dialogs/dialog_symbol_remap_base.cpp:30
 #: eeschema/dialogs/dialog_symbol_remap_base.h:54
-#, fuzzy
 msgid "Remap Symbols"
 msgstr "Ремапирај симболе"
 
 #: eeschema/dialogs/dialog_table_properties.cpp:394
 #: pcbnew/dialogs/dialog_table_properties.cpp:431
-#, fuzzy
 msgid "Edit Table"
 msgstr "Уреди табелу"
 
@@ -17810,64 +17797,53 @@ msgstr "Уреди табелу"
 #: eeschema/dialogs/dialog_tablecell_properties_base.cpp:43
 #: pcbnew/dialogs/dialog_table_properties_base.cpp:36
 #: pcbnew/dialogs/dialog_tablecell_properties_base.cpp:39
-#, fuzzy
 msgid "Cell contents:"
 msgstr "Садржај ћелије:"
 
 #: eeschema/dialogs/dialog_table_properties_base.cpp:55
 #: pcbnew/dialogs/dialog_table_properties_base.cpp:64
-#, fuzzy
 msgid "External border"
 msgstr "Спољашњи оквир"
 
 #: eeschema/dialogs/dialog_table_properties_base.cpp:58
 #: pcbnew/dialogs/dialog_table_properties_base.cpp:67
-#, fuzzy
 msgid "Header border"
 msgstr "Оквир заглавља"
 
 #: eeschema/dialogs/dialog_table_properties_base.cpp:110
 #: pcbnew/dialogs/dialog_table_properties_base.cpp:99
-#, fuzzy
 msgid "Row lines"
 msgstr "Линије редова"
 
 #: eeschema/dialogs/dialog_table_properties_base.cpp:113
 #: pcbnew/dialogs/dialog_table_properties_base.cpp:102
-#, fuzzy
 msgid "Column lines"
 msgstr "Линије колона"
 
 #: eeschema/dialogs/dialog_table_properties_base.h:76
 #: eeschema/sch_table.cpp:549 pcbnew/dialogs/dialog_table_properties_base.h:73
 #: pcbnew/pcb_table.cpp:955
-#, fuzzy
 msgid "Table Properties"
 msgstr "Својства табеле"
 
 #: eeschema/dialogs/dialog_tablecell_properties.cpp:429
 #: pcbnew/dialogs/dialog_tablecell_properties.cpp:426
-#, fuzzy
 msgid "Edit Table Cell Properties"
 msgstr "Уреди својства ћелије табеле"
 
 #: eeschema/dialogs/dialog_tablecell_properties_base.cpp:108
-#, fuzzy
 msgid "Horizontal alignment:"
 msgstr "Хоризонтално поравнање:"
 
 #: eeschema/dialogs/dialog_tablecell_properties_base.cpp:110
-#, fuzzy
 msgid "Horizontal alignment"
 msgstr "Хоризонтално поравнање"
 
 #: eeschema/dialogs/dialog_tablecell_properties_base.cpp:138
-#, fuzzy
 msgid "Vertical alignment:"
 msgstr "Вертикално поравнање:"
 
 #: eeschema/dialogs/dialog_tablecell_properties_base.cpp:140
-#, fuzzy
 msgid "Vertical alignment"
 msgstr "Вертикално поравнање"
 
@@ -17875,49 +17851,43 @@ msgstr "Вертикално поравнање"
 #: eeschema/dialogs/dialog_tablecell_properties_base.cpp:297
 #: include/widgets/ui_common.h:46
 msgid "-- mixed values --"
-msgstr ""
+msgstr "-- различите вредности --"
 
 #: eeschema/dialogs/dialog_tablecell_properties_base.cpp:249
 #: eeschema/dialogs/dialog_tablecell_properties_base.cpp:297
-#, fuzzy
 msgid "Set Color..."
 msgstr "Постави боју..."
 
 #: eeschema/dialogs/dialog_tablecell_properties_base.cpp:287
-#, fuzzy
 msgid "Background fill:"
 msgstr "Испуна позадине:"
 
 #: eeschema/dialogs/dialog_tablecell_properties_base.cpp:345
 #: pcbnew/dialogs/dialog_tablecell_properties_base.cpp:239
-#, fuzzy
 msgid "Cell margins:"
 msgstr "Маргине ћелије:"
 
 #: eeschema/dialogs/dialog_tablecell_properties_base.cpp:393
 #: pcbnew/dialogs/dialog_tablecell_properties_base.cpp:281
-#, fuzzy
 msgid "Edit table properties and cell contents"
 msgstr "Уређује својства табеле и садржај ћелија"
 
 #: eeschema/dialogs/dialog_tablecell_properties_base.h:102
 #: pcbnew/dialogs/dialog_tablecell_properties_base.h:95
-#, fuzzy
 msgid "Table Cell Properties"
-msgstr "Својства ћелије табеле"
+msgstr "Својства ћелије у табели"
 
 #: eeschema/dialogs/dialog_text_properties.cpp:61
 #: pcbnew/dialogs/dialog_textbox_properties_base.h:109
-#, fuzzy
 msgid "Text Box Properties"
 msgstr "Својства текстуалног поља"
 
 #: eeschema/dialogs/dialog_text_properties.cpp:181 eeschema/schematic.cpp:902
 msgid "<root sheet>"
-msgstr ""
+msgstr "<коренски лист>"
 
 #: eeschema/dialogs/dialog_text_properties.cpp:185
-#, fuzzy, c-format
+#, c-format
 msgid "Page %s (%s)"
 msgstr "Страница %s (%s)"
 
@@ -17927,46 +17897,42 @@ msgid ""
 "or http(s)://) or \"#<page number>\" to create a hyperlink to a page in this "
 "schematic."
 msgstr ""
+"Неисправно одредиште хипервезе. Унесите исправан URL (нпр. file:// или http"
+"(s)://) или „#“ да бисте направили хипервезу до странице у овој шеми."
 
 #: eeschema/dialogs/dialog_text_properties.cpp:600
 #: pcbnew/dialogs/dialog_text_properties.cpp:596
-#, fuzzy
 msgid "Edit Text Properties"
 msgstr "Уреди својства текста"
 
 #: eeschema/dialogs/dialog_text_properties_base.cpp:266
-#, fuzzy
 msgid "Background fill"
 msgstr "Испуна позадине"
 
 #: eeschema/dialogs/dialog_text_properties_base.cpp:292
 msgid "Link:"
-msgstr ""
+msgstr "Веза:"
 
 #: eeschema/dialogs/dialog_text_properties_base.cpp:294
 msgid "Make this text item a clickable hyperlink"
-msgstr ""
+msgstr "Претвори ову текстуалну ставку у везу на коју се може кликнути"
 
 #: eeschema/dialogs/dialog_text_properties_base.cpp:318
-#, fuzzy
 msgid "Private to symbol editor"
 msgstr "Приватно за уређивач симбола"
 
 #: eeschema/dialogs/dialog_update_from_pcb.cpp:36
 #: pcbnew/dialogs/dialog_import_netlist.cpp:69
 #: pcbnew/dialogs/dialog_update_pcb.cpp:46
-#, fuzzy
 msgid "Changes to Be Applied"
 msgstr "Промене које ће бити примењене"
 
 #: eeschema/dialogs/dialog_update_from_pcb.cpp:51
-#, fuzzy
 msgid "Update Schematic"
 msgstr "Ажурирај шему"
 
 #: eeschema/dialogs/dialog_update_from_pcb_base.cpp:32
 #: pcbnew/dialogs/dialog_update_pcb_base.cpp:27
-#, fuzzy
 msgid ""
 "Re-link footprints to schematic symbols based on their reference designators"
 msgstr ""
@@ -17979,13 +17945,15 @@ msgid ""
 "Select this option only if you want to reset the footprint linkages based on "
 "their reference designators."
 msgstr ""
+"Отисци су обично повезани са симболима помоћу својих јединствених "
+"идентификатора. Изаберите ову опцију само ако желите да поново успоставите "
+"везе између отисака и симбола на основу њихових ознака."
 
 #: eeschema/dialogs/dialog_update_from_pcb_base.cpp:55
 msgid "Update references of symbols that have been changed in the PCB editor."
-msgstr ""
+msgstr "Ажурирај ознаке симбола које су промењене у уређивачу штампане плоче."
 
 #: eeschema/dialogs/dialog_update_from_pcb_base.cpp:59
-#, fuzzy
 msgid "Footprint assignments"
 msgstr "Доделе отисака"
 
@@ -17994,88 +17962,89 @@ msgid ""
 "Update footprint associations of symbols whose footprints have been replaced "
 "with different footprints in PCB."
 msgstr ""
+"Ажурирај повезаност симбола са отисцима ако су њихови отисци замењени другим "
+"отисцима у уређивачу штампане плоче."
 
 #: eeschema/dialogs/dialog_update_from_pcb_base.cpp:67
 msgid "Update symbols values that have been replaced in the PCB editor."
-msgstr ""
+msgstr "Ажурирај вредности симбола који су замењени у уређивачу штампане плоче."
 
 #: eeschema/dialogs/dialog_update_from_pcb_base.cpp:71
-#, fuzzy
 msgid "Net names"
 msgstr "Имена мрежа"
 
 #: eeschema/dialogs/dialog_update_from_pcb_base.cpp:73
 msgid "Update schematic net labels to match net names from the PCB editor."
 msgstr ""
+"Ажурирај ознаке мрежа у шеми тако да одговарају називима мрежа из уређивача "
+"штампане плоче."
 
 #: eeschema/dialogs/dialog_update_from_pcb_base.cpp:79
 msgid ""
 "Update symbol attribute flags like Do Not Populate to match the footprint."
 msgstr ""
+"Ажурирај ознаке атрибута симбола, као што је „Не уграђуј“, тако да "
+"одговарају отиску."
 
 #: eeschema/dialogs/dialog_update_from_pcb_base.cpp:83
 msgid "Prefer symbol unit swaps over label swaps"
-msgstr ""
+msgstr "Дај предност замени јединица симбола у односу на замену ознака"
 
 #: eeschema/dialogs/dialog_update_from_pcb_base.cpp:85
 msgid ""
 "When possible, detect footprint gate swaps and apply corresponding symbol "
 "unit swaps instead of changing net labels."
 msgstr ""
+"Када је то могуће, откриј замене гејтова у отисцима и примени одговарајуће "
+"замене јединица симбола уместо промене ознака мрежа."
 
 #: eeschema/dialogs/dialog_update_from_pcb_base.cpp:89
-#, fuzzy
 msgid "Other fields"
 msgstr "Остала поља"
 
 #: eeschema/dialogs/dialog_update_from_pcb_base.cpp:91
 msgid "Update all other fields in the symbol from the footprint"
-msgstr ""
+msgstr "Ажурирај сва остала поља симбола на основу отиска"
 
 #: eeschema/dialogs/dialog_update_from_pcb_base.cpp:95
 msgid "Prefer symbol pin swaps over label swaps"
-msgstr ""
+msgstr "Дај предност замени извода симбола у односу на замену ознака"
 
 #: eeschema/dialogs/dialog_update_from_pcb_base.cpp:97
 msgid ""
 "When possible, swap symbol pins to match footprint pad net swaps instead of "
 "changing net labels."
 msgstr ""
+"Када је то могуће, замени изводе симбола тако да одговарају заменама мрежа "
+"на контактним површинама отиска, уместо да мењаш ознаке мрежа."
 
 #: eeschema/dialogs/dialog_update_from_pcb_base.h:59
 #: eeschema/tools/backannotate.cpp:1043
-#, fuzzy
 msgid "Update Schematic from PCB"
-msgstr "Ажурирај шему из PCB-а"
+msgstr "Ажурирај шему из штампане плоче"
 
 #: eeschema/dialogs/dialog_update_symbol_fields.cpp:156
 #: eeschema/dialogs/dialog_update_symbol_fields_base.h:67
-#, fuzzy
 msgid "Update Symbol Fields"
 msgstr "Ажурирај поља симбола"
 
 #: eeschema/dialogs/dialog_update_symbol_fields_base.cpp:21
-#, fuzzy
 msgid "Parent symbol:"
 msgstr "Родитељски симбол:"
 
 #: eeschema/dialogs/dialog_update_symbol_fields_base.cpp:36
-#, fuzzy
 msgid "Update/reset Fields"
 msgstr "Ажурирај/ресетуј поља"
 
 #: eeschema/dialogs/dialog_update_symbol_fields_base.cpp:61
-#, fuzzy
 msgid "Remove fields if not in parent symbol"
 msgstr "Уклони поља која нису у родитељском симболу"
 
 #: eeschema/dialogs/dialog_update_symbol_fields_base.cpp:66
-#, fuzzy
 msgid "Reset fields if empty in parent symbol"
 msgstr "Ресетуј поља која су празна у родитељском симболу"
 
 #: eeschema/dialogs/dialog_update_symbol_fields_base.cpp:80
-#, fuzzy
 msgid "Update/reset field sizes and styles"
 msgstr "Ажурирај/ресетуј величине и стилове поља"
 
@@ -18085,47 +18054,39 @@ msgstr "Ажурирај/ресетуј величине и стилове по�
 #: pcbnew/dialogs/panel_setup_rules.cpp:1215
 #: pcbnew/drc/rule_editor/panel_drc_rule_editor.cpp:917 pcbnew/pcb_text.cpp:739
 msgid "Syntax Help"
-msgstr ""
+msgstr "Помоћ за синтаксу"
 
 #: eeschema/dialogs/dialog_user_defined_signals_base.h:63
-#, fuzzy
 msgid "User-defined Signals"
 msgstr "Кориснички дефинисани сигнали"
 
 #: eeschema/dialogs/dialog_wire_bus_properties.cpp:234
-#, fuzzy
 msgid "Wire/Bus"
 msgstr "Жица/магистрала"
 
 #: eeschema/dialogs/dialog_wire_bus_properties.cpp:235
-#, fuzzy
 msgid "Wires/Buses"
 msgstr "Жице/магистрале"
 
 #: eeschema/dialogs/dialog_wire_bus_properties_base.cpp:31
-#, fuzzy
 msgid "Wire/bus width:"
 msgstr "Ширина жице/магистрале:"
 
 #: eeschema/dialogs/dialog_wire_bus_properties_base.cpp:91
-#, fuzzy
 msgid "Set width to 0 to use netclass's wire/bus widths."
 msgstr ""
 "Поставите ширину на 0 да би се користиле ширине жица/магистрала из класе "
 "мреже."
 
 #: eeschema/dialogs/dialog_wire_bus_properties_base.h:69
-#, fuzzy
 msgid "Wire & Bus Properties"
 msgstr "Својства жице & магистрале"
 
 #: eeschema/dialogs/panel_bom_presets_base.cpp:20
-#, fuzzy
 msgid "Bill of Materials Presets"
 msgstr "Предефинисана подешавања списка материјала"
 
 #: eeschema/dialogs/panel_bom_presets_base.cpp:63
-#, fuzzy
 msgid "Bill of Materials Formatting Presets"
 msgstr "Предефинисана подешавања форматирања списка материјала"
 
@@ -18158,7 +18119,6 @@ msgid "_1"
 msgstr "_1"
 
 #: eeschema/dialogs/panel_eeschema_annotation_options_base.cpp:113
-#, fuzzy
 msgid "Allow reference reuse"
 msgstr "Дозволи поновну употребу референци"
 
@@ -18168,67 +18128,63 @@ msgid ""
 "and they will not be seen on the screen.  Are you\n"
 "sure you want to use these colors?"
 msgstr ""
+"Неке ставке имају исту боју као позадина,\n"
+"па неће бити видљиве на екрану. Да ли сте \n"
+"сигурни да желите да користите ове боје?"
 
 #: eeschema/dialogs/panel_eeschema_color_settings.cpp:208
-#, fuzzy
 msgid "(symbol editor only)"
 msgstr "(само у уређивачу симбола)"
 
 #: eeschema/dialogs/panel_eeschema_color_settings.cpp:253
 #: pcbnew/dialogs/panel_pcbnew_color_settings.cpp:803
-#, fuzzy
 msgid "Color Preview"
 msgstr "Преглед боје"
 
 #: eeschema/dialogs/panel_eeschema_color_settings.cpp:444
 msgid "/path/to/sheet"
-msgstr ""
+msgstr "/путања/до/листа"
 
 #: eeschema/dialogs/panel_eeschema_display_options_base.cpp:33
 #: pcbnew/dialogs/panel_display_options_base.cpp:158
-#, fuzzy
 msgid "Cross-probing"
 msgstr "Унакрсно проналажење"
 
 #: eeschema/dialogs/panel_eeschema_display_options_base.cpp:43
-#, fuzzy
 msgid "Select/highlight objects corresponding to PCB selection"
-msgstr "Изабери/истакни објекте који одговарају избору на PCB-у"
+msgstr "Изабери/истакни објекте који одговарају избору на штампаној плочи"
 
 #: eeschema/dialogs/panel_eeschema_display_options_base.cpp:45
-#, fuzzy
 msgid "Highlight symbols corresponding to selected footprints"
 msgstr "Истакни симболе који одговарају изабраним отисцима"
 
 #: eeschema/dialogs/panel_eeschema_display_options_base.cpp:49
 #: pcbnew/dialogs/panel_display_options_base.cpp:174
-#, fuzzy
 msgid "Center view on cross-probed items"
 msgstr "Центрирај приказ на унакрсно пронађене ставке"
 
 #: eeschema/dialogs/panel_eeschema_display_options_base.cpp:51
 msgid "Ensures that cross-probed symbols are visible in the current view"
 msgstr ""
+"Обезбеђује да симболи повезани унакрсним избором буду видљиви у тренутном "
+"приказу"
 
 #: eeschema/dialogs/panel_eeschema_display_options_base.cpp:55
 #: pcbnew/dialogs/panel_display_options_base.cpp:180
-#, fuzzy
 msgid "Zoom to fit cross-probed items"
-msgstr "Уклопи унакрсно пронађене ставке у приказ"
+msgstr "Уклопи приказ тако да обухвати ставке повезане унакрсним избором"
 
 #: eeschema/dialogs/panel_eeschema_display_options_base.cpp:59
 #: pcbnew/dialogs/panel_display_options_base.cpp:184
-#, fuzzy
 msgid "Highlight cross-probed nets"
 msgstr "Истакни унакрсно пронађене мреже"
 
 #: eeschema/dialogs/panel_eeschema_display_options_base.cpp:61
 msgid "Highlight nets when they are highlighted in the PCB editor"
-msgstr ""
+msgstr "Истакни мреже када су истакнуте у уређивачу штампане плоче"
 
 #: eeschema/dialogs/panel_eeschema_display_options_base.cpp:65
 #: pcbnew/dialogs/panel_display_options_base.cpp:190
-#, fuzzy
 msgid "Flash cross-probed selection"
 msgstr "Затрепери унакрсно пронађени избор"
 
@@ -18236,184 +18192,158 @@ msgstr "Затрепери унакрсно пронађени избор"
 #: pcbnew/dialogs/panel_display_options_base.cpp:192
 msgid "Temporarily flash the newly cross-probed selection 3 times"
 msgstr ""
+"Привремено трепни три пута новоизабрани објекат повезан унакрсним избором"
 
 #: eeschema/dialogs/panel_eeschema_display_options_base.cpp:97
-#, fuzzy
 msgid "Default font:"
 msgstr "Подразумевани фонт:"
 
 #: eeschema/dialogs/panel_eeschema_display_options_base.cpp:110
 #: eeschema/dialogs/panel_sym_display_options_base.cpp:35
-#, fuzzy
 msgid "S&how hidden pins"
-msgstr "При&кажи скривене пинове"
+msgstr "&Прикажи скривене пинове"
 
 #: eeschema/dialogs/panel_eeschema_display_options_base.cpp:113
 #: eeschema/dialogs/panel_sym_display_options_base.cpp:38
-#, fuzzy
 msgid "Show hidden fields"
 msgstr "Прикажи скривена поља"
 
 #: eeschema/dialogs/panel_eeschema_display_options_base.cpp:116
-#, fuzzy
 msgid "Show directive labels"
 msgstr "Прикажи ознаке директива"
 
 #: eeschema/dialogs/panel_eeschema_display_options_base.cpp:120
-#, fuzzy
 msgid "Show ERC errors"
 msgstr "Прикажи ERC грешке"
 
 #: eeschema/dialogs/panel_eeschema_display_options_base.cpp:124
-#, fuzzy
 msgid "Show ERC warnings"
 msgstr "Прикажи ERC упозорења"
 
 #: eeschema/dialogs/panel_eeschema_display_options_base.cpp:128
-#, fuzzy
 msgid "Show ERC exclusions"
 msgstr "Прикажи ERC искључења"
 
 #: eeschema/dialogs/panel_eeschema_display_options_base.cpp:131
-#, fuzzy
 msgid "Mark items which are excluded from simulation"
 msgstr "Означи ставке које су искључене из симулације"
 
 #: eeschema/dialogs/panel_eeschema_display_options_base.cpp:135
-#, fuzzy
 msgid "Show OP voltages"
 msgstr "Прикажи напоне радне тачке"
 
 #: eeschema/dialogs/panel_eeschema_display_options_base.cpp:139
-#, fuzzy
 msgid "Show OP currents"
 msgstr "Прикажи струје радне тачке"
 
 #: eeschema/dialogs/panel_eeschema_display_options_base.cpp:143
-#, fuzzy
 msgid "Show pin alternate mode indicator icons"
 msgstr "Прикажи иконе индикатора алтернативног режима пинова"
 
 #: eeschema/dialogs/panel_eeschema_display_options_base.cpp:147
-#, fuzzy
 msgid "Show page limi&ts"
 msgstr "Прикажи границе с&транице"
 
 #: eeschema/dialogs/panel_eeschema_display_options_base.cpp:157
 #: pcbnew/dialogs/panel_display_options_base.cpp:138
-#, fuzzy
 msgid "Selection && Highlighting"
 msgstr "Избор && истицање"
 
 #: eeschema/dialogs/panel_eeschema_display_options_base.cpp:167
-#, fuzzy
 msgid "Draw selected child items"
 msgstr "Исцртај изабране подређене ставке"
 
 #: eeschema/dialogs/panel_eeschema_display_options_base.cpp:171
-#, fuzzy
 msgid "Fill selected shapes"
 msgstr "Испуни изабране облике"
 
 #: eeschema/dialogs/panel_eeschema_display_options_base.cpp:180
-#, fuzzy
 msgid "Selection thickness:"
 msgstr "Дебљина избора:"
 
 #: eeschema/dialogs/panel_eeschema_display_options_base.cpp:188
 msgid "(selection color can be edited in the \"Colors\" page)"
-msgstr ""
+msgstr "(боја избора може да се измени на страници „Боје“)"
 
 #: eeschema/dialogs/panel_eeschema_display_options_base.cpp:192
-#, fuzzy
 msgid "Net collision marker width:"
 msgstr "Ширина маркера судара мрежа:"
 
 #: eeschema/dialogs/panel_eeschema_display_options_base.cpp:200
-#, fuzzy
 msgid "Highlight thickness:"
 msgstr "Дебљина истицања:"
 
 #: eeschema/dialogs/panel_eeschema_display_options_base.cpp:211
-#, fuzzy
 msgid "Highlight netclass colors"
 msgstr "Истакни боје класа мрежа"
 
 #: eeschema/dialogs/panel_eeschema_display_options_base.cpp:219
-#, fuzzy
 msgid "Color highlight thickness:"
 msgstr "Дебљина истицања бојом:"
 
 #: eeschema/dialogs/panel_eeschema_display_options_base.cpp:227
-#, fuzzy
 msgid "Color highlight opacity:"
 msgstr "Прозирност истицања бојом:"
 
 #: eeschema/dialogs/panel_eeschema_editing_options_base.cpp:33
-#, fuzzy
 msgid "Line drawing mode:"
 msgstr "Режим цртања линија:"
 
 #: eeschema/dialogs/panel_eeschema_editing_options_base.cpp:37
-#, fuzzy
 msgid "Free Angle"
 msgstr "Слободан угао"
 
 #: eeschema/dialogs/panel_eeschema_editing_options_base.cpp:37
-#, fuzzy
 msgid "90 deg Angle"
 msgstr "Угао од 90 степени"
 
 #: eeschema/dialogs/panel_eeschema_editing_options_base.cpp:37
-#, fuzzy
 msgid "45 deg Angle"
 msgstr "Угао од 45 степени"
 
 #: eeschema/dialogs/panel_eeschema_editing_options_base.cpp:46
 #: pcbnew/dialogs/panel_edit_options_base.cpp:59
-#, fuzzy
 msgid "Arc editing mode:"
 msgstr "Режим уређивања лука:"
 
 #: eeschema/dialogs/panel_eeschema_editing_options_base.cpp:50
 #: pcbnew/dialogs/panel_edit_options_base.cpp:66
-#, fuzzy
 msgid "Keep center, adjust radius"
 msgstr "Задржи центар, прилагоди полупречник"
 
 #: eeschema/dialogs/panel_eeschema_editing_options_base.cpp:50
 #: pcbnew/dialogs/panel_edit_options_base.cpp:66
 msgid "Keep endpoints or direction of starting point"
-msgstr ""
+msgstr "Задржи крајње тачке или смер почетне тачке"
 
 #: eeschema/dialogs/panel_eeschema_editing_options_base.cpp:50
 #: pcbnew/dialogs/panel_edit_options_base.cpp:66
-#, fuzzy
 msgid "Keep center and radius, adjust endpoints"
 msgstr "Задржи центар и полупречник, прилагоди крајње тачке"
 
 #: eeschema/dialogs/panel_eeschema_editing_options_base.cpp:56
 msgid "Mouse drag performs Drag (G) operation"
-msgstr ""
+msgstr "Превлачење мишем покреће операцију померања (G)"
 
 #: eeschema/dialogs/panel_eeschema_editing_options_base.cpp:57
 msgid "If unchecked, mouse drag will perform move (M) operation"
 msgstr ""
+"Ако опција није означена, превлачење мишем покреће операцију премештања (M)"
 
 #: eeschema/dialogs/panel_eeschema_editing_options_base.cpp:61
-#, fuzzy
 msgid "Automatically start wires on unconnected pins"
-msgstr "Аутоматски започни жице на неповезаним пиновима"
+msgstr "Аутоматски започни цртање жица на неповезаним изводима"
 
 #: eeschema/dialogs/panel_eeschema_editing_options_base.cpp:62
 msgid ""
 "When enabled, you can start wiring by clicking on unconnected pins even when "
 "the wire tool is not active"
 msgstr ""
+"Када је омогућено, можете започети повезивање жицама кликом на неповезане "
+"изводе, чак и када алат за цртање жица није активан"
 
 #: eeschema/dialogs/panel_eeschema_editing_options_base.cpp:66
 #: pcbnew/dialogs/panel_edit_options_base.cpp:427
-#, fuzzy
 msgid "<ESC> clears net highlighting"
 msgstr "<ESC> уклања истицање мреже"
 
@@ -18421,34 +18351,35 @@ msgstr "<ESC> уклања истицање мреже"
 msgid ""
 "First <ESC> in selection tool clears selection, next clears net highlighting"
 msgstr ""
+"Први притисак на ESC<escape> у алату за избор поништава избор, а следећи "
+"уклања истицање мреже"
 
 #: eeschema/dialogs/panel_eeschema_editing_options_base.cpp:71
-#, fuzzy
 msgid "Automatically annotate symbols"
 msgstr "Аутоматски означи симболе"
 
 #: eeschema/dialogs/panel_eeschema_editing_options_base.cpp:74
 msgid "Allow unconstrained pin swaps"
-msgstr ""
+msgstr "Дозволи неограничену замену извода"
 
 #: eeschema/dialogs/panel_eeschema_editing_options_base.cpp:75
 msgid ""
 "Allows swapping symbol pins' positions. May cause invalid design changes; "
 "use with caution."
 msgstr ""
+"Омогућава замену положаја извода симбола. Може довести до неисправних измена "
+"дизајна; користите опрезно."
 
 #: eeschema/dialogs/panel_eeschema_editing_options_base.cpp:85
 #: eeschema/dialogs/panel_sym_editing_options_base.cpp:20
 msgid "Defaults for New Objects"
-msgstr ""
+msgstr "Подразумеване вредности за нове објекте"
 
 #: eeschema/dialogs/panel_eeschema_editing_options_base.cpp:97
-#, fuzzy
 msgid "Sheet border:"
 msgstr "Граница листа:"
 
 #: eeschema/dialogs/panel_eeschema_editing_options_base.cpp:106
-#, fuzzy
 msgid "Sheet background:"
 msgstr "Позадина листа:"
 
@@ -18459,7 +18390,6 @@ msgstr "Симболи напајања:"
 
 #: eeschema/dialogs/panel_eeschema_editing_options_base.cpp:119
 #: eeschema/widgets/search_handlers.cpp:479
-#, fuzzy
 msgid "Global"
 msgstr "Глобално"
 
@@ -18470,12 +18400,16 @@ msgid ""
 "Global will convert new power symbols to global power symbols.\n"
 "Local will convert new power symbols to a local power symbols."
 msgstr ""
+"Изаберите додељени тип новог симбола напајања.\n"
+"Подразумевано ће пратити дефиницију симбола.\n"
+"Глобално ће претворити нове симболе напајања у глобалне симболе напајања.\n"
+"Локално ће претворити нове симболе напајања у локалне симболе напајања."
 
 #: eeschema/dialogs/panel_eeschema_editing_options_base.cpp:152
 #: eeschema/dialogs/panel_eeschema_editing_options_base.cpp:210
 #: pcbnew/dialogs/panel_edit_options_base.cpp:117
 msgid "Left Click Mouse Commands"
-msgstr ""
+msgstr "Команде левог клика мишем"
 
 #: eeschema/dialogs/panel_eeschema_editing_options_base.cpp:162
 #: pcbnew/dialogs/panel_edit_options_base.cpp:126
@@ -18483,11 +18417,13 @@ msgid ""
 "Left click (and drag) actions depend on 2 modifier keys:\n"
 "Shift and Ctrl"
 msgstr ""
+"Радње левог клика (и превлачења) зависе од два модификаторска тастера:\n"
+"Shift и Ctrl"
 
 #: eeschema/dialogs/panel_eeschema_editing_options_base.cpp:171
 #: eeschema/dialogs/panel_eeschema_editing_options_base.cpp:229
 msgid "Long Click"
-msgstr ""
+msgstr "Дуги притисак на дугме миша"
 
 #: eeschema/dialogs/panel_eeschema_editing_options_base.cpp:175
 #: eeschema/dialogs/panel_eeschema_editing_options_base.cpp:233
@@ -18495,7 +18431,6 @@ msgstr ""
 #: pcbnew/dialogs/panel_edit_options_base.cpp:151
 #: pcbnew/dialogs/panel_edit_options_base.cpp:225
 #: pcbnew/dialogs/panel_edit_options_base.cpp:272
-#, fuzzy
 msgid "Clarify selection from menu"
 msgstr "Појасни избор из менија"
 
@@ -18503,12 +18438,10 @@ msgstr "Појасни избор из менија"
 #: eeschema/dialogs/panel_eeschema_editing_options_base.cpp:241
 #: pcbnew/dialogs/panel_edit_options_base.cpp:161
 #: pcbnew/dialogs/panel_edit_options_base.cpp:235
-#, fuzzy
 msgid "Add item(s) to selection"
 msgstr "Додај ставку(е) у избор"
 
 #: eeschema/dialogs/panel_eeschema_editing_options_base.cpp:187
-#, fuzzy
 msgid "Ctrl+Shift"
 msgstr "Ctrl+Shift"
 
@@ -18516,7 +18449,6 @@ msgstr "Ctrl+Shift"
 #: eeschema/dialogs/panel_eeschema_editing_options_base.cpp:249
 #: pcbnew/dialogs/panel_edit_options_base.cpp:171
 #: pcbnew/dialogs/panel_edit_options_base.cpp:245
-#, fuzzy
 msgid "Remove item(s) from selection"
 msgstr "Уклони ставку(е) из избора"
 
@@ -18526,64 +18458,56 @@ msgid ""
 "Left click (and drag) actions depend on 3 modifier keys:\n"
 "Option, Shift and Cmd"
 msgstr ""
+"Радње левог клика (и превлачења) зависе од три модификаторска тастера:\n"
+"Option, Shift и Cmd"
 
 #: eeschema/dialogs/panel_eeschema_editing_options_base.cpp:245
-#, fuzzy
 msgid "Shift+Cmd"
 msgstr "Shift+Cmd"
 
 #: eeschema/dialogs/panel_eeschema_editing_options_base.cpp:281
-#, fuzzy
 msgid "Symbol Field Automatic Placement"
 msgstr "Аутоматско постављање поља симбола"
 
 #: eeschema/dialogs/panel_eeschema_editing_options_base.cpp:291
-#, fuzzy
 msgid "A&utomatically place symbol fields"
 msgstr "А&утоматски постави поља симбола"
 
 #: eeschema/dialogs/panel_eeschema_editing_options_base.cpp:294
 msgid "A&llow field autoplace to change justification"
-msgstr ""
+msgstr "Дозволи аутоматско постављање поља да мења поравнање"
 
 #: eeschema/dialogs/panel_eeschema_editing_options_base.cpp:297
 msgid "Al&ways align autoplaced fields to the 50 mil grid"
-msgstr ""
+msgstr "Увек поравнај аутоматски постављена поља са мрежом од 50 mil"
 
 #: eeschema/dialogs/panel_eeschema_editing_options_base.cpp:306
 #: eeschema/dialogs/panel_sym_editing_options_base.cpp:101
-#, fuzzy
 msgid "Repeated Items"
 msgstr "Поновљене ставке"
 
 #: eeschema/dialogs/panel_eeschema_editing_options_base.cpp:321
-#, fuzzy
 msgid "&Horizontal pitch:"
 msgstr "&Хоризонтални корак:"
 
 #: eeschema/dialogs/panel_eeschema_editing_options_base.cpp:332
-#, fuzzy
 msgid "&Vertical pitch:"
 msgstr "&Вертикални корак:"
 
 #: eeschema/dialogs/panel_eeschema_editing_options_base.cpp:343
 #: eeschema/dialogs/panel_sym_editing_options_base.cpp:127
-#, fuzzy
 msgid "Label increment:"
 msgstr "Увећање ознаке:"
 
 #: eeschema/dialogs/panel_eeschema_editing_options_base.cpp:362
-#, fuzzy
 msgid "Dialog Preferences"
 msgstr "Поставке дијалога"
 
 #: eeschema/dialogs/panel_eeschema_editing_options_base.cpp:372
-#, fuzzy
 msgid "Show footprint previews in Symbol Chooser"
 msgstr "Прикажи прегледе отисака у бирачу симбола"
 
 #: eeschema/dialogs/panel_eeschema_editing_options_base.cpp:375
-#, fuzzy
 msgid "Never show Rescue Symbols tool"
 msgstr "Никада не приказуј алат за опоравак симбола"
 
@@ -18592,68 +18516,62 @@ msgid ""
 "Install schematic data sources from the Plugin and Content Manager. Data "
 "sources extend KiCad by linking schematic items to external data providers."
 msgstr ""
+"Инсталирајте изворе података за шеме помоћу Управљача додацима и садржајем. "
+"Извори података проширују могућности програма KiCad повезивањем ставки у "
+"шеми са спољним добављачима података."
 
 #: eeschema/dialogs/panel_sch_data_sources.cpp:64
 msgid "Manage Data Sources..."
 msgstr "Управљање изворима података..."
 
 #: eeschema/dialogs/panel_sch_data_sources.cpp:124
-#, fuzzy
 msgid "No data sources are currently installed."
 msgstr "Тренутно није инсталиран ниједан извор података."
 
 #: eeschema/dialogs/panel_sch_data_sources.cpp:137
 msgid "Installed data sources are listed above."
-msgstr ""
+msgstr "Инсталирани извори података наведени су изнад."
 
 #: eeschema/dialogs/panel_setup_buses.cpp:283
-#, fuzzy, c-format
+#, c-format
 msgid "Alias name '%s' already in use."
 msgstr "Име алијаса '%s' је већ у употреби."
 
 #: eeschema/dialogs/panel_setup_buses.cpp:307
-#, fuzzy
 msgid "Member net/alias name cannot be empty."
-msgstr "Име мреже/алијаса члана не може бити празно."
+msgstr "Назив мреже/алијаса члана не може бити празан."
 
 #: eeschema/dialogs/panel_setup_buses_base.cpp:24
-#, fuzzy
 msgid "Bus Definitions"
 msgstr "Дефиниције магистрала"
 
 #: eeschema/dialogs/panel_setup_buses_base.cpp:44
-#, fuzzy
 msgid "Alias"
 msgstr "Алијас"
 
 #: eeschema/dialogs/panel_setup_buses_base.cpp:76
-#, fuzzy
 msgid "(source)"
 msgstr "(извор)"
 
 #: eeschema/dialogs/panel_setup_buses_base.cpp:94
-#, fuzzy, c-format
+#, c-format
 msgid "Members of '%s'"
 msgstr "Чланови '%s'"
 
 #: eeschema/dialogs/panel_setup_buses_base.cpp:114
-#, fuzzy
 msgid "Net or Nested Bus Name"
 msgstr "Име мреже или угнежђене магистрале"
 
 #: eeschema/dialogs/panel_setup_formatting_base.cpp:33
 #: eeschema/dialogs/panel_sym_editing_options_base.cpp:51
-#, fuzzy
 msgid "Default text size:"
 msgstr "Подразумевана величина текста:"
 
 #: eeschema/dialogs/panel_setup_formatting_base.cpp:44
-#, fuzzy
 msgid "Overbar offset ratio:"
 msgstr "Однос помака надвлаке:"
 
 #: eeschema/dialogs/panel_setup_formatting_base.cpp:55
-#, fuzzy
 msgid "Label offset ratio:"
 msgstr "Однос помака ознаке:"
 
@@ -18663,16 +18581,17 @@ msgid ""
 "Percentage of the text size to offset labels above (or below) a wire, bus, "
 "or pin"
 msgstr ""
+"Проценат величине текста за померање ознака изнад (или испод) жице, "
+"магистрале или извода"
 
 #: eeschema/dialogs/panel_setup_formatting_base.cpp:70
-#, fuzzy
 msgid "Global label margin ratio:"
 msgstr "Однос маргине глобалне ознаке:"
 
 #: eeschema/dialogs/panel_setup_formatting_base.cpp:72
 #: eeschema/dialogs/panel_setup_formatting_base.cpp:77
 msgid "Percentage of the text size to use as space around a global label"
-msgstr ""
+msgstr "Проценат величине текста који се користи за размак око глобалне ознаке"
 
 #: eeschema/dialogs/panel_setup_formatting_base.cpp:100
 #: eeschema/import_gfx/dialog_import_gfx_sch_base.cpp:159
@@ -18680,238 +18599,200 @@ msgid "Default line width:"
 msgstr "Подразумевана ширина линије:"
 
 #: eeschema/dialogs/panel_setup_formatting_base.cpp:111
-#, fuzzy
 msgid "Pin symbol size:"
-msgstr "Величина симбола пина:"
+msgstr "Величина симбола извода:"
 
 #: eeschema/dialogs/panel_setup_formatting_base.cpp:129
 #: eeschema/erc/erc_item.cpp:41
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:967
-#, fuzzy
 msgid "Connections"
 msgstr "Конекције"
 
 #: eeschema/dialogs/panel_setup_formatting_base.cpp:136
-#, fuzzy
 msgid "Junction dot size:"
 msgstr "Величина тачке чвора:"
 
 #: eeschema/dialogs/panel_setup_formatting_base.cpp:140
 #: eeschema/dialogs/panel_setup_formatting_base.cpp:150
-#, fuzzy
 msgid "Smallest"
 msgstr "Најмања"
 
 #: eeschema/dialogs/panel_setup_formatting_base.cpp:140
 #: eeschema/dialogs/panel_setup_formatting_base.cpp:150
-#, fuzzy
 msgid "Largest"
 msgstr "Највећа"
 
 #: eeschema/dialogs/panel_setup_formatting_base.cpp:146
-#, fuzzy
 msgid "Hop-over size:"
 msgstr "Величина прескока:"
 
 #: eeschema/dialogs/panel_setup_formatting_base.cpp:150
 msgid "Medium"
-msgstr ""
+msgstr "Средња"
 
 #: eeschema/dialogs/panel_setup_formatting_base.cpp:156
-#, fuzzy
 msgid "Connection grid:"
-msgstr "Координатна мрежа повезивања:"
+msgstr "Мрежа за повезивање:"
 
 #: eeschema/dialogs/panel_setup_formatting_base.cpp:182
-#, fuzzy
 msgid "Inter-sheet References"
-msgstr "Референце између листова"
+msgstr "Унакрсне референце између листова"
 
 #: eeschema/dialogs/panel_setup_formatting_base.cpp:184
-#, fuzzy
 msgid "Show inter-sheet references"
-msgstr "Прикажи референце између листова"
+msgstr "Прикажи унакрсне референце између листова"
 
 #: eeschema/dialogs/panel_setup_formatting_base.cpp:190
-#, fuzzy
 msgid "Show own page reference"
-msgstr "Прикажи референцу сопствене странице"
+msgstr "Прикажи референцу на тренутни лист"
 
 #: eeschema/dialogs/panel_setup_formatting_base.cpp:194
-#, fuzzy
 msgid "Standard (1,2,3)"
 msgstr "Стандардно (1,2,3)"
 
 #: eeschema/dialogs/panel_setup_formatting_base.cpp:198
 msgid "Abbreviated (1..3)"
-msgstr ""
+msgstr "Скраћено (1..3)"
 
 #: eeschema/dialogs/panel_setup_formatting_base.cpp:207
 #: pcbnew/dialogs/dialog_dimension_properties_base.cpp:130
-#, fuzzy
 msgid "Prefix:"
 msgstr "Префикс:"
 
 #: eeschema/dialogs/panel_setup_formatting_base.cpp:211
 msgid "["
-msgstr ""
+msgstr "["
 
 #: eeschema/dialogs/panel_setup_formatting_base.cpp:216
 #: pcbnew/dialogs/dialog_dimension_properties_base.cpp:155
 msgid "Suffix:"
-msgstr ""
+msgstr "Суфикс:"
 
 #: eeschema/dialogs/panel_setup_formatting_base.cpp:220
 msgid "]"
-msgstr ""
+msgstr "]"
 
 #: eeschema/dialogs/panel_setup_formatting_base.cpp:235
 #: pcbnew/dialogs/panel_setup_formatting_base.cpp:20
-#, fuzzy
 msgid "Dashed Lines"
 msgstr "Испрекидане линије"
 
 #: eeschema/dialogs/panel_setup_formatting_base.cpp:242
 #: pcbnew/dialogs/panel_setup_formatting_base.cpp:32
-#, fuzzy
 msgid "Dash length:"
 msgstr "Дужина црте:"
 
 #: eeschema/dialogs/panel_setup_formatting_base.cpp:249
 #: pcbnew/dialogs/panel_setup_formatting_base.cpp:39
-#, fuzzy
 msgid "Gap length:"
 msgstr "Дужина размака:"
 
 #: eeschema/dialogs/panel_setup_formatting_base.cpp:259
 #: pcbnew/dialogs/panel_setup_formatting_base.cpp:49
 msgid "Dash and dot lengths are ratios of the line width."
-msgstr ""
+msgstr "Дужине цртица и тачака изражене су као однос ширине линије."
 
 #: eeschema/dialogs/panel_setup_formatting_base.cpp:267
-#, fuzzy
 msgid "Operating-point Overlay"
-msgstr "Приказ радне тачке"
+msgstr "Преклапање радне тачке"
 
 #: eeschema/dialogs/panel_setup_formatting_base.cpp:276
 msgid "Significant digits (voltages):"
-msgstr ""
+msgstr "Значајне цифре (напони):"
 
 #: eeschema/dialogs/panel_setup_formatting_base.cpp:284
-#, fuzzy
 msgid "Range (voltages):"
 msgstr "Опсег (напони):"
 
 #: eeschema/dialogs/panel_setup_formatting_base.cpp:288
-#, fuzzy
 msgid "fV"
 msgstr "fV"
 
 #: eeschema/dialogs/panel_setup_formatting_base.cpp:288
-#, fuzzy
 msgid "pV"
 msgstr "pV"
 
 #: eeschema/dialogs/panel_setup_formatting_base.cpp:288
-#, fuzzy
 msgid "nV"
 msgstr "nV"
 
 #: eeschema/dialogs/panel_setup_formatting_base.cpp:288
-#, fuzzy
 msgid "uV"
 msgstr "uV"
 
 #: eeschema/dialogs/panel_setup_formatting_base.cpp:288
 #: pcb_calculator/calculator_panels/panel_galvanic_corrosion_base.cpp:73
 #: pcb_calculator/widgets/unit_selector.cpp:255
-#, fuzzy
 msgid "mV"
 msgstr "mV"
 
 #: eeschema/dialogs/panel_setup_formatting_base.cpp:288
-#, fuzzy
 msgid "KV"
 msgstr "KV"
 
 #: eeschema/dialogs/panel_setup_formatting_base.cpp:288
-#, fuzzy
 msgid "MV"
 msgstr "MV"
 
 #: eeschema/dialogs/panel_setup_formatting_base.cpp:288
-#, fuzzy
 msgid "GV"
 msgstr "GV"
 
 #: eeschema/dialogs/panel_setup_formatting_base.cpp:288
-#, fuzzy
 msgid "TV"
 msgstr "TV"
 
 #: eeschema/dialogs/panel_setup_formatting_base.cpp:288
-#, fuzzy
 msgid "PV"
 msgstr "PV"
 
 #: eeschema/dialogs/panel_setup_formatting_base.cpp:295
 msgid "Significant digits (currents):"
-msgstr ""
+msgstr "Значајне цифре (струје):"
 
 #: eeschema/dialogs/panel_setup_formatting_base.cpp:303
-#, fuzzy
 msgid "Range (currents):"
 msgstr "Опсег (струје):"
 
 #: eeschema/dialogs/panel_setup_formatting_base.cpp:307
-#, fuzzy
 msgid "fA"
 msgstr "fA"
 
 #: eeschema/dialogs/panel_setup_formatting_base.cpp:307
-#, fuzzy
 msgid "pA"
 msgstr "pA"
 
 #: eeschema/dialogs/panel_setup_formatting_base.cpp:307
-#, fuzzy
 msgid "nA"
 msgstr "nA"
 
 #: eeschema/dialogs/panel_setup_formatting_base.cpp:307
 #: pcb_calculator/calculator_panels/panel_regulator_base.cpp:271
 #: pcb_calculator/dialogs/dialog_regulator_form_base.cpp:92
-#, fuzzy
 msgid "uA"
 msgstr "uA"
 
 #: eeschema/dialogs/panel_setup_formatting_base.cpp:307
-#, fuzzy
 msgid "mA"
 msgstr "mA"
 
 #: eeschema/dialogs/panel_setup_formatting_base.cpp:307
-#, fuzzy
 msgid "KA"
 msgstr "KA"
 
 #: eeschema/dialogs/panel_setup_formatting_base.cpp:307
-#, fuzzy
 msgid "MA"
 msgstr "MA"
 
 #: eeschema/dialogs/panel_setup_formatting_base.cpp:307
-#, fuzzy
 msgid "GA"
 msgstr "GA"
 
 #: eeschema/dialogs/panel_setup_formatting_base.cpp:307
-#, fuzzy
 msgid "TA"
 msgstr "TA"
 
 #: eeschema/dialogs/panel_setup_formatting_base.cpp:307
-#, fuzzy
 msgid "PA"
 msgstr "PA"
 
@@ -18920,7 +18801,6 @@ msgid "No error or warning"
 msgstr "Нема грешке нити упозорења"
 
 #: eeschema/dialogs/panel_setup_pinmap.cpp:233
-#, fuzzy
 msgid "Generate warning"
 msgstr "Генериши упозорење"
 
@@ -18930,97 +18810,84 @@ msgstr "Генериши грешку"
 
 #: eeschema/dialogs/panel_simulator_preferences.cpp:41
 #: eeschema/dialogs/panel_simulator_preferences.cpp:62
-#, fuzzy
 msgid "No action"
 msgstr "Без радње"
 
 #: eeschema/dialogs/panel_simulator_preferences.cpp:42
 #: eeschema/dialogs/panel_simulator_preferences.cpp:63
-#, fuzzy
 msgid "Pan left/right"
-msgstr "Померање лево/десно"
+msgstr "Померај приказ лево/десно"
 
 #: eeschema/dialogs/panel_simulator_preferences.cpp:43
-#, fuzzy
 msgid "Pan right/left"
-msgstr "Померање десно/лево"
+msgstr "Померај приказ десно/лево"
 
 #: eeschema/dialogs/panel_simulator_preferences.cpp:44
-#, fuzzy
 msgid "Pan up/down"
-msgstr "Померање горе/доле"
+msgstr "Померај приказ горе/доле"
 
 #: eeschema/dialogs/panel_simulator_preferences.cpp:46
 #: eeschema/dialogs/panel_simulator_preferences.cpp:64
-#, fuzzy
 msgid "Zoom horizontally"
 msgstr "Хоризонтално зумирање"
 
 #: eeschema/dialogs/panel_simulator_preferences.cpp:47
-#, fuzzy
 msgid "Zoom vertically"
 msgstr "Вертикално зумирање"
 
 #: eeschema/dialogs/panel_simulator_preferences_base.cpp:33
 msgid "Vertical Touchpad or Scroll Wheel Movement"
-msgstr ""
+msgstr "Вертикално померање тачпедом или точкићем миша"
 
 #: eeschema/dialogs/panel_simulator_preferences_base.cpp:46
 #: eeschema/dialogs/panel_simulator_preferences_base.cpp:109
 msgid "Modifier"
-msgstr ""
+msgstr "Модификатор"
 
 #: eeschema/dialogs/panel_simulator_preferences_base.cpp:54
 msgid "None:"
-msgstr ""
+msgstr "Ниједан:"
 
 #: eeschema/dialogs/panel_simulator_preferences_base.cpp:63
 #: pcbnew/dialogs/panel_edit_options_base.cpp:176
-#, fuzzy
 msgid "Ctrl:"
 msgstr "Ctrl:"
 
 #: eeschema/dialogs/panel_simulator_preferences_base.cpp:72
 #: pcbnew/dialogs/panel_edit_options_base.cpp:156
 #: pcbnew/dialogs/panel_edit_options_base.cpp:230
-#, fuzzy
 msgid "Shift:"
 msgstr "Shift:"
 
 #: eeschema/dialogs/panel_simulator_preferences_base.cpp:81
 msgid "Alt:"
-msgstr ""
+msgstr "Alt:"
 
 #: eeschema/dialogs/panel_simulator_preferences_base.cpp:96
-#, fuzzy
 msgid "Horizontal Touchpad Movement"
-msgstr "Хоризонтално померање на Touchpad-у"
+msgstr "Хоризонтално померање тачпедом"
 
 #: eeschema/dialogs/panel_simulator_preferences_base.cpp:117
 msgid "Any:"
-msgstr ""
+msgstr "Било који:"
 
 #: eeschema/dialogs/panel_sym_color_settings_base.cpp:24
-#, fuzzy
 msgid "Use schematic editor color theme"
 msgstr "Користи тему боја уређивача шема"
 
 #: eeschema/dialogs/panel_sym_color_settings_base.cpp:30
-#, fuzzy
 msgid "Use theme:"
 msgstr "Користи тему:"
 
 #: eeschema/dialogs/panel_sym_display_options_base.cpp:41
-#, fuzzy
 msgid "Show pin &electrical type"
-msgstr "Прикажи &електрични тип пина"
+msgstr "Прикажи извод и његов електрични тип"
 
 #: eeschema/dialogs/panel_sym_display_options_base.cpp:45
 msgid "Show pin &alternate mode indicator icons"
-msgstr ""
+msgstr "Прикажи иконе за извод и ознаку алтернативног режима"
 
 #: eeschema/dialogs/panel_sym_editing_options_base.cpp:36
-#, fuzzy
 msgid "&Default line width:"
 msgstr "&Подразумевана ширина линије:"
 
@@ -19029,49 +18896,43 @@ msgid ""
 "Set to 0 to allow symbols to inherit line width properties\n"
 "from schematic"
 msgstr ""
+"Поставите на 0 да бисте омогућили симболима да наследе својства\n"
+"ширине линије из шеме"
 
 #: eeschema/dialogs/panel_sym_editing_options_base.cpp:62
-#, fuzzy
 msgid "D&efault pin length:"
-msgstr "П&одразумевана дужина пина:"
+msgstr "&Подразумевана дужина извода:"
 
 #: eeschema/dialogs/panel_sym_editing_options_base.cpp:73
-#, fuzzy
 msgid "De&fault pin number size:"
-msgstr "По&дразумевана величина броја пина:"
+msgstr "По&дразумевана величина броја извода:"
 
 #: eeschema/dialogs/panel_sym_editing_options_base.cpp:84
-#, fuzzy
 msgid "Def&ault pin name size:"
-msgstr "Под&разумевана величина имена пина:"
+msgstr "Под&разумевана величина назива извода:"
 
 #: eeschema/dialogs/panel_sym_editing_options_base.cpp:116
-#, fuzzy
 msgid "&Pitch of repeated pins:"
-msgstr "&Корак понављаних пинова:"
+msgstr "&Размак између поновљених извода:"
 
 #: eeschema/dialogs/panel_sym_editing_options_base.cpp:146
-#, fuzzy
 msgid "General Editing"
 msgstr "Опште уређивање"
 
 #: eeschema/dialogs/panel_sym_editing_options_base.cpp:156
 msgid "Keep pins attached when dragging edges"
-msgstr ""
+msgstr "Задржи изводе повезане приликом превлачења ивица"
 
 #: eeschema/dialogs/panel_sym_lib_table.cpp:124
-#, fuzzy
 msgid "Symbol Library Tables"
 msgstr "Табеле библиотека симбола"
 
 #: eeschema/dialogs/panel_sym_lib_table.cpp:426
-#, fuzzy
 msgid "folder with .kicad_sym files"
 msgstr "директоријум са .kicad_sym датотекама"
 
 #: eeschema/dialogs/panel_sym_lib_table.cpp:475
 #: pcbnew/dialogs/panel_fp_lib_table.cpp:463
-#, fuzzy
 msgid "Table (nested library table)"
 msgstr "Табела (угнежђена табела библиотека)"
 
@@ -19081,6 +18942,8 @@ msgid ""
 "This action will reset your global library table on disk and cannot be "
 "undone."
 msgstr ""
+"Ова радња ће ресетовати глобалну табелу библиотека на диску и не може се "
+"опозвати."
 
 #: eeschema/dialogs/panel_sym_lib_table.cpp:821
 #, c-format
@@ -19088,6 +18951,8 @@ msgid ""
 "Save '%s' as current KiCad format (*.kicad_sym) and replace legacy entry in "
 "table?"
 msgstr ""
+"Сачувати „%s“ у тренутном KiCad формату (*.kicad_sym) и заменити застарели "
+"унос у табели?"
 
 #: eeschema/dialogs/panel_sym_lib_table.cpp:826
 #, c-format
@@ -19095,17 +18960,19 @@ msgid ""
 "Save %d libraries as current KiCad format (*.kicad_sym) and replace legacy "
 "entries in table?"
 msgstr ""
+"Сачувати %d библиотека у тренутном KiCad формату (*.kicad_sym) и заменити "
+"застареле уносе у табели?"
 
 #: eeschema/dialogs/panel_sym_lib_table.cpp:852
 #: pcbnew/dialogs/dialog_export_step.cpp:580
-#, fuzzy, c-format
+#, c-format
 msgid "File '%s' already exists. Do you want overwrite this file?"
 msgstr "Датотека '%s' већ постоји. Желите ли да је препишете?"
 
 #: eeschema/dialogs/panel_sym_lib_table.cpp:875
-#, fuzzy, c-format
+#, c-format
 msgid "Failed to save symbol library file '%s'."
-msgstr "Није успело чување датотеке библиотеке симбола '%s'."
+msgstr "Неуспешно чување датотеке библиотеке симбола „%s“."
 
 #: eeschema/dialogs/panel_sym_lib_table.cpp:1048
 msgid ""
@@ -19113,6 +18980,9 @@ msgid ""
 "Changes must be saved or discarded before the symbol library table can be "
 "modified."
 msgstr ""
+"Извршене су измене у једној или више библиотека симбола.\n"
+"Измене морају бити сачуване или одбачене пре него што се табела библиотека "
+"симбола може изменити."
 
 #: eeschema/dialogs/panel_sym_lib_table.cpp:1061
 msgid "Symbol Libraries"
@@ -19120,24 +18990,21 @@ msgstr "Библиотеке симбола"
 
 #: eeschema/dialogs/panel_sym_lib_table_base.cpp:59
 #: pcbnew/dialogs/panel_fp_lib_table_base.cpp:58
-#, fuzzy
 msgid "Reset Libraries"
 msgstr "Ресетуј библиотеке"
 
 #: eeschema/dialogs/panel_template_fieldnames.cpp:46
-#, fuzzy
 msgid "Project Field Name Templates"
-msgstr "Шаблони имена поља пројекта"
+msgstr "Предлошци назива поља пројекта"
 
 #: eeschema/dialogs/panel_template_fieldnames.cpp:52
-#, fuzzy
 msgid "Global Field Name Templates"
-msgstr "Глобални шаблони имена поља"
+msgstr "Глобални предлошци назива поља"
 
 #: eeschema/dialogs/panel_template_fieldnames.cpp:214
 #, c-format
 msgid "The field name '%s' contains trailing and/or leading white space."
-msgstr ""
+msgstr "Назив поља „%s“ садржи размаке на почетку и/или на крају."
 
 #: eeschema/dialogs/panel_template_fieldnames.cpp:219
 msgid ""
@@ -19145,14 +19012,15 @@ msgid ""
 "unique names differing only by white space characters.  Removing the white "
 "space characters will have no effect on existing symbol field names."
 msgstr ""
+"То може довести до привидно дуплираних назива поља, иако су они заправо "
+"јединствени и разликују се само по размацима. Уклањање тих размака неће "
+"утицати на постојеће називе поља симбола."
 
 #: eeschema/dialogs/panel_template_fieldnames.cpp:225
-#, fuzzy
 msgid "Remove White Space"
 msgstr "Уклони размаке"
 
 #: eeschema/dialogs/panel_template_fieldnames.cpp:226
-#, fuzzy
 msgid "Keep White Space"
 msgstr "Задржи размаке"
 
@@ -19172,31 +19040,32 @@ msgstr "Учитавање библиотека симбола"
 msgid ""
 "Cannot copy file '%s' as it will be overwritten by the new root sheet file."
 msgstr ""
+"Није могуће копирати датотеку „%s“ јер ће бити преписана новом датотеком "
+"коренског листа."
 
 #: eeschema/eeschema_config.cpp:207
-#, fuzzy, c-format
+#, c-format
 msgid "Failed to save drawing sheet '%s': %s"
-msgstr "Неуспешно учитавање странице '%s': %s"
+msgstr "Неуспешно чување цртежног листа „%s“: %s"
 
 #: eeschema/eeschema_helpers.cpp:194 eeschema/files-io.cpp:361
 #: eeschema/picksymbol.cpp:127
 msgid "Root"
-msgstr ""
+msgstr "Коренски лист"
 
 #: eeschema/eeschema_jobs_handler.cpp:138 pcbnew/pcbnew_jobs_handler.cpp:299
 msgid "Plotting to HPGL is no longer supported as of KiCad 10.0."
-msgstr ""
+msgstr "Цртање у HPGL формат више није подржано од верзије KiCad 10.0."
 
 #: eeschema/eeschema_jobs_handler.cpp:210
-#, fuzzy
 msgid "Failed to load schematic\n"
-msgstr "Није успело учитавање шеме\n"
+msgstr "Неуспешно учитавање електричне шеме\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:275
 #: kicad/cli/command_pcb_export_hpgl.cpp:36
 #: kicad/cli/command_sch_export_plot.cpp:131 pcbnew/pcbnew_jobs_handler.cpp:287
 msgid "Plotting to HPGL is no longer supported as of KiCad 10.0.\n"
-msgstr ""
+msgstr "Цртање у HPGL формат више није подржано од верзије KiCad 10.0.\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:364
 #: eeschema/eeschema_jobs_handler.cpp:523
@@ -19211,9 +19080,8 @@ msgstr ""
 #: pcbnew/pcbnew_jobs_handler.cpp:1722 pcbnew/pcbnew_jobs_handler.cpp:1889
 #: pcbnew/pcbnew_jobs_handler.cpp:2180 pcbnew/pcbnew_jobs_handler.cpp:2325
 #: pcbnew/pcbnew_jobs_handler.cpp:2543 pcbnew/pcbnew_jobs_handler.cpp:2579
-#, fuzzy
 msgid "Failed to create output directory\n"
-msgstr "Није успело креирање излазног директоријума\n"
+msgstr "Неуспешно креирање излазног директоријума\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:445
 #: eeschema/eeschema_jobs_handler.cpp:572
@@ -19222,122 +19090,119 @@ msgid ""
 "Warning: schematic has annotation errors, please use the schematic editor to "
 "fix them\n"
 msgstr ""
+"Упозорење: електрична шема садржи грешке у означавању. Отклоните их помоћу "
+"уређивача електричних шема.\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:455
 #: eeschema/eeschema_jobs_handler.cpp:582
 #: eeschema/eeschema_jobs_handler.cpp:933
-#, fuzzy
 msgid "Warning: duplicate sheet names.\n"
 msgstr "Упозорење: дуплирана имена листова.\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:506
-#, fuzzy
 msgid "Unknown netlist format.\n"
 msgstr "Непознат формат листе мрежа.\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:663
-#, fuzzy, c-format
+#, c-format
 msgid "BOM preset '%s' not found"
-msgstr "Предефинисано BOM подешавање '%s' није пронађено"
+msgstr "Унапред дефинисана конфигурација BOM-а „%s“ није пронађена"
 
 #: eeschema/eeschema_jobs_handler.cpp:801
-#, fuzzy, c-format
+#, c-format
 msgid "BOM format preset '%s' not found"
-msgstr "Предефинисано подешавање BOM формата '%s' није пронађено"
+msgstr "Унапред дефинисана конфигурација формата BOM-а „%s“ није пронађена"
 
 #: eeschema/eeschema_jobs_handler.cpp:877
 #: eeschema/eeschema_jobs_handler.cpp:1045
-#, fuzzy, c-format
+#, c-format
 msgid "Unable to open destination '%s'"
-msgstr "Није могуће отворити одредиште '%s'"
+msgstr "Није могуће отворити одредиште „%s“"
 
 #: eeschema/eeschema_jobs_handler.cpp:888
 #: eeschema/eeschema_jobs_handler.cpp:960
-#, fuzzy, c-format
+#, c-format
 msgid "Wrote bill of materials to '%s'."
-msgstr "Списак материјала је уписан у '%s'."
+msgstr "Листа материјала је уписана у „%s“."
 
 #: eeschema/eeschema_jobs_handler.cpp:1017
-#, fuzzy, c-format
+#, c-format
 msgid "Plotting symbol '%s' unit %d to '%s'\n"
 msgstr "Исцртавање симбола '%s', јединица %d, у '%s'\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:1123
 #: eeschema/eeschema_jobs_handler.cpp:1244 pcbnew/pcbnew_jobs_handler.cpp:2099
 #: pcbnew/pcbnew_jobs_handler.cpp:2172
-#, fuzzy
 msgid "Unable to load library\n"
 msgstr "Није могуће учитати библиотеку\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:1140
 #: eeschema/symbol_editor/symbol_editor.cpp:1072
-#, fuzzy
 msgid "There is no symbol selected to save."
 msgstr "Није изабран симбол за чување."
 
 #: eeschema/eeschema_jobs_handler.cpp:1150
-#, fuzzy, c-format
+#, c-format
 msgid "Unable to create output directory '%s'."
 msgstr "Није могуће креирати излазни директоријум '%s'."
 
 #: eeschema/eeschema_jobs_handler.cpp:1190 pcbnew/pcbnew_jobs_handler.cpp:1419
 #: pcbnew/pcbnew_jobs_handler.cpp:2191
-#, fuzzy, c-format
+#, c-format
 msgid "Exporting %s"
 msgstr "Извоз %s"
 
 #: eeschema/eeschema_jobs_handler.cpp:1220 pcbnew/pcbnew_jobs_handler.cpp:2068
 msgid "Output path must not conflict with existing path\n"
-msgstr ""
+msgstr "Излазна путања не сме бити у сукобу са постојећом путањом.\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:1228 pcbnew/pcbnew_jobs_handler.cpp:2075
 msgid ""
 "Output path must be specified to convert legacy and non-KiCad libraries\n"
 msgstr ""
+"Морате навести излазну путању за конверзију старих библиотека и библиотека "
+"које нису у KiCad формату.\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:1256
-#, fuzzy
 msgid "Saving symbol library in updated format\n"
 msgstr "Чување библиотеке симбола у ажурираном формату\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:1274
-#, fuzzy
 msgid "Symbol library was not updated\n"
 msgstr "Библиотека симбола није ажурирана\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:1354 pcbnew/pcbnew_jobs_handler.cpp:2456
-#, fuzzy, c-format
+#, c-format
 msgid "Found %d violations\n"
 msgstr "Пронађено %d прекршаја\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:1368
-#, fuzzy, c-format
+#, c-format
 msgid "Unable to save ERC report to %s\n"
 msgstr "Није могуће сачувати ERC извештај у %s\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:1373
-#, fuzzy, c-format
+#, c-format
 msgid "Saved ERC Report to %s\n"
 msgstr "ERC извештај је сачуван у %s\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:1405
-#, fuzzy
 msgid "Schematic file was not updated\n"
-msgstr "Датотека шеме није ажурирана\n"
+msgstr "Датотека електричне шеме није ажурирана.\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:1423 eeschema/files-io.cpp:1017
 #: eeschema/files-io.cpp:1066
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "Error saving schematic file '%s'.\n"
 "%s"
 msgstr ""
-"Грешка при чувању датотеке шеме '%s'.\n"
+"Грешка при чувању датотеке електричне шеме „%s“.\n"
 "%s"
 
 #: eeschema/eeschema_jobs_handler.cpp:1428
 msgid "Successfully saved schematic file using the latest format\n"
-msgstr ""
+msgstr "Датотека електричне шеме је успешно сачувана у најновијем формату.\n"
 
 #: eeschema/eeschema_settings.cpp:72 eeschema/tools/sch_actions.cpp:1064
 #, fuzzy
@@ -21445,7 +21310,6 @@ msgid "<unnamed>"
 msgstr "<без имена>"
 
 #: eeschema/sch_group.cpp:364 pcbnew/pcb_group.cpp:444
-#, fuzzy
 msgid "Members"
 msgstr "Чланови"
 
@@ -23552,9 +23416,8 @@ msgid "Signal name contains '[' or ']' but is not a valid bus name."
 msgstr ""
 
 #: eeschema/schematic.cpp:2035
-#, fuzzy
 msgid "Schematic Cleanup"
-msgstr "Чишћење шеме"
+msgstr "Чишћење електричне шеме"
 
 #: eeschema/sheet.cpp:84
 #, c-format
@@ -28922,9 +28785,8 @@ msgstr "Сви фајлови"
 #: eeschema/widgets/panel_sch_selection_filter_base.cpp:26
 #: pcbnew/widgets/panel_selection_filter.cpp:222
 #: pcbnew/widgets/panel_selection_filter_base.cpp:23
-#, fuzzy
 msgid "Locked items"
-msgstr "Закључано: Да"
+msgstr "Закључани објекти"
 
 #: eeschema/widgets/panel_sch_selection_filter.cpp:230
 #: eeschema/widgets/panel_sch_selection_filter_base.cpp:29
@@ -29058,9 +28920,8 @@ msgstr "Нови"
 #: eeschema/widgets/search_handlers.cpp:499
 #: pcbnew/dialogs/dialog_multichannel_generate_rule_areas.cpp:121
 #: pcbnew/widgets/search_handlers.cpp:388
-#, fuzzy
 msgid "Groups"
-msgstr "Групиши по"
+msgstr "Групе"
 
 #: eeschema/widgets/symbol_library_save_as_filedlg_hook.h:43
 #, fuzzy
@@ -56102,19 +55963,19 @@ msgid "Unable to determine file format for '%s'\n"
 msgstr "Попуњавање зона"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:2847
-#, fuzzy, c-format
+#, c-format
 msgid "Input file not found: '%s'\n"
-msgstr "Улазна датотека није пронађена: '%s'\n"
+msgstr "Улазна датотека није пронађена: „%s“.\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:2873
-#, fuzzy, c-format
+#, c-format
 msgid "No plugin found for file type '%s'\n"
-msgstr "Није пронађен додатак за тип датотеке '%s'\n"
+msgstr "Није пронађен додатак за тип датотеке „%s“\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:2879
 #, c-format
 msgid "Importing '%s' using %s format...\n"
-msgstr ""
+msgstr "Увоз датотеке „%s“ у формату %s...\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:2887
 #, fuzzy
@@ -56127,9 +55988,9 @@ msgid "Successfully saved imported board to '%s'\n"
 msgstr ""
 
 #: pcbnew/pcbnew_jobs_handler.cpp:3017
-#, fuzzy, c-format
+#, c-format
 msgid "Error during import: %s\n"
-msgstr "Грешка приликом увоза: %s\n"
+msgstr "Грешка током увоза: %s\n"
 
 #: pcbnew/pcbnew_printout.cpp:110
 #, fuzzy
@@ -58530,7 +58391,6 @@ msgid "Set design block layout to current selection"
 msgstr "Појасни избор"
 
 #: pcbnew/tools/pcb_actions.cpp:559
-#, fuzzy
 msgid "Open in Footprint Editor"
 msgstr "Текстуални едитор"
 
