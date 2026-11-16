@@ -118,6 +118,9 @@ public:
     /// Wait() for at most aTimeout, true when done or the client workers have stopped
     bool WaitFor( std::chrono::milliseconds aTimeout );
 
+    /// True on the thread that delivers this op's completion, which therefore cannot wait for it
+    bool OnDeliveryThread() const;
+
     /**
      * Run aTask, the session bookkeeping for a client op, on the one thread that settles client ops,
      * in the order posted. Never the transport's thread, so a session-bus subscriber may wait on
@@ -134,8 +137,6 @@ private:
     /// Wait until done or, once the workers stop, past being delivered, which then suppresses the callback.
     /// False when aTimeout passed first
     bool waitSettled( std::optional<std::chrono::milliseconds> aTimeout );
-
-    bool onDeliveryThread() const;
 
     mutable std::mutex      m_mutex;
     std::condition_variable m_cv;

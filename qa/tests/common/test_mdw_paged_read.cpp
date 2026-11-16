@@ -22,6 +22,8 @@
 #include <mdw/client/mdw_op_state.h>
 #include <mdw/client/mdw_paged_read.h>
 
+#include <atomic>
+
 
 namespace
 {
@@ -61,6 +63,20 @@ struct BACKEND
                             0, std::move( aDone ), aCap, aMaxPages );
                 } );
     }
+};
+
+
+/// Silences wx assertions, which would otherwise end the process when they fire on the client worker
+struct QUIET_ASSERTIONS
+{
+    QUIET_ASSERTIONS() :
+            m_previous( wxSetAssertHandler( nullptr ) )
+    {
+    }
+
+    ~QUIET_ASSERTIONS() { wxSetAssertHandler( m_previous ); }
+
+    wxAssertHandler_t m_previous;
 };
 
 } // namespace
@@ -153,6 +169,83 @@ BOOST_AUTO_TEST_CASE( CancelAfterTheWorkersStopWithdrawsThePage )
     op.Cancel();
 
     BOOST_CHECK_EQUAL( withdrawn, 1 );
+}
+
+
+// A callback that waits on another op cannot let it finish, so the wait must not report it done
+BOOST_AUTO_TEST_CASE( WaitingFromTheCallbackReportsNotDone )
+{
+    QUIET_ASSERTIONS    quiet;
+    std::optional<bool> answer;
+    MDW_OP              second;
+    MDW_OP              first;
+
+    {
+        MDW_SYNC_SCOPE scope;
+        second = MDW_OP( std::make_shared<MDW_OP_STATE>() );
+
+        auto state = std::make_shared<MDW_OP_STATE>();
+        first = MDW_OP( state );
+
+        state->Complete(
+                [&]()
+                {
+                    answer = second.WaitFor( std::chrono::milliseconds( 1 ) );
+                } );
+    }
+
+    BOOST_REQUIRE( first.WaitFor( std::chrono::seconds( 5 ) ) );
+    BOOST_REQUIRE( answer.has_value() );
+    BOOST_CHECK( !*answer );
+}
+
+
+// The worker delivers what MdwSync would wait for there, so it must refuse instead of spinning
+BOOST_AUTO_TEST_CASE( SyncFromTheCallbackIsRefused )
+{
+    QUIET_ASSERTIONS          quiet;
+    auto                      stop = std::make_shared<std::atomic<bool>>( false );
+    std::optional<MDW_RESULT> answer;
+    bool                      started = false;
+    MDW_OP                    first;
+
+    {
+        MDW_SYNC_SCOPE scope;
+
+        auto state = std::make_shared<MDW_OP_STATE>();
+        first = MDW_OP( state );
+
+        state->Complete(
+                [&]()
+                {
+                    MDW_CANCEL_SCOPE cancel( stop );
+
+                    answer = MdwSync<int>(
+                                     [&]( MDW_DONE<int> aDone )
+                                     {
+                                         started = true;
+
+                                         auto inner = std::make_shared<MDW_OP_STATE>();
+                                         inner->Complete(
+                                                 [done = std::move( aDone )]()
+                                                 {
+                                                     done( MDW_RESULT::Ok(), 1 );
+                                                 } );
+
+                                         return MDW_OP( inner );
+                                     } )
+                                     .first;
+                } );
+    }
+
+    // Cancelled when unanswered, so a regression fails the case instead of hanging the suite
+    if( !first.WaitFor( std::chrono::seconds( 5 ) ) )
+        stop->store( true );
+
+    BOOST_REQUIRE( first.WaitFor( std::chrono::seconds( 10 ) ) );
+    BOOST_REQUIRE( answer.has_value() );
+    BOOST_CHECK( answer->error == MDW_ERROR_CODE::INVALID_PARAMETER );
+    BOOST_CHECK( !started );
 }
 
 

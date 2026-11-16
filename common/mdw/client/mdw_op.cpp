@@ -45,7 +45,6 @@ namespace
 
 std::mutex                         s_workerMutex;
 std::unique_ptr<MDW_SERIAL_WORKER> s_worker;
-std::thread::id                    s_workerThread;
 std::unique_ptr<MDW_SERIAL_WORKER> s_settler;
 std::atomic<bool>                    s_closed = false;
 thread_local int                   s_syncScopes = 0;
@@ -54,6 +53,9 @@ thread_local const MDW_PROGRESS_SCOPE* s_progressScope = nullptr;
 
 /// The lock and signal of each op a thread waits on, so stopping the workers wakes it. Guarded by s_workerMutex
 std::multimap<std::mutex*, std::condition_variable*> s_waiting;
+
+/// Set on the client worker's own thread, since a stopped worker's ID can pass to an unrelated thread
+thread_local bool s_onClientWorker = false;
 
 
 void postToWorker( std::function<void()> aTask )
@@ -69,8 +71,7 @@ void postToWorker( std::function<void()> aTask )
         s_worker->Post(
                 []()
                 {
-                    std::lock_guard<std::mutex> workerLock( s_workerMutex );
-                    s_workerThread = std::this_thread::get_id();
+                    s_onClientWorker = true;
                 } );
     }
 
@@ -87,8 +88,7 @@ bool deliversOnUiThread()
 
 bool onWorkerThread()
 {
-    std::lock_guard<std::mutex> lock( s_workerMutex );
-    return s_worker && s_workerThread == std::this_thread::get_id();
+    return s_onClientWorker;
 }
 
 } // namespace
@@ -231,7 +231,7 @@ MDW_OP_STATE::MDW_OP_STATE() :
 }
 
 
-bool MDW_OP_STATE::onDeliveryThread() const
+bool MDW_OP_STATE::OnDeliveryThread() const
 {
     if( !m_direct && deliversOnUiThread() )
         return wxIsMainThread();
@@ -436,7 +436,7 @@ bool MDW_OP_STATE::waitSettled( std::optional<std::chrono::milliseconds> aTimeou
 
 void MDW_OP_STATE::Wait()
 {
-    wxCHECK_RET( !onDeliveryThread(), wxS( "Waiting on the thread that delivers the completion" ) );
+    wxCHECK_RET( !OnDeliveryThread(), wxS( "Waiting on the thread that delivers the completion" ) );
 
     waitSettled( std::nullopt );
 }
@@ -444,7 +444,7 @@ void MDW_OP_STATE::Wait()
 
 bool MDW_OP_STATE::WaitFor( std::chrono::milliseconds aTimeout )
 {
-    wxCHECK_MSG( !onDeliveryThread(), true, wxS( "Waiting on the thread that delivers the completion" ) );
+    wxCHECK_MSG( !OnDeliveryThread(), false, wxS( "Waiting on the thread that delivers the completion" ) );
 
     return waitSettled( aTimeout );
 }
@@ -515,6 +515,18 @@ void MDW_OP::Wait()
 bool MDW_OP::WaitFor( std::chrono::milliseconds aTimeout )
 {
     return !m_state || m_state->WaitFor( aTimeout );
+}
+
+
+bool MDW_OP::OnDeliveryThread() const
+{
+    return m_state && m_state->OnDeliveryThread();
+}
+
+
+bool MDW_OP::OnClientWorker()
+{
+    return onWorkerThread();
 }
 
 

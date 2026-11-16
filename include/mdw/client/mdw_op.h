@@ -39,6 +39,8 @@
 #include <memory>
 #include <utility>
 
+#include <wx/debug.h>
+
 /// An operation's completion. The payload is default-constructed on failure
 template <typename T>
 using MDW_DONE = std::function<void( const MDW_RESULT&, const T& )>;
@@ -99,10 +101,16 @@ public:
     void Wait();
 
     /**
-     * Wait() for at most aTimeout, true when the operation is done. Also true, after asserting, on the thread
+     * Wait() for at most aTimeout, true when the operation is done. False, after asserting, on the thread
      * that delivers this operation's completion, which cannot wait for it.
      */
     bool WaitFor( std::chrono::milliseconds aTimeout );
+
+    /// True on the thread that delivers this operation's completion, which therefore cannot wait for it
+    bool OnDeliveryThread() const;
+
+    /// True on the client worker, which delivers what MdwSync waits for and so cannot wait itself
+    static bool OnClientWorker();
 
 private:
     std::shared_ptr<MDW_OP_STATE> m_state;
@@ -210,13 +218,17 @@ KICOMMON_API MDW_RESULT MdwRunUntilStopped( std::function<MDW_RESULT()> aTask, s
 /**
  * Start an operation and block until it completes, returning its status and payload.
  *
- * Callable on any thread but the client worker. Its completion runs on the worker, so the UI thread
- * may block on it. Inside a cancelled MDW_CANCEL_SCOPE it answers CANCELLED.
+ * Callable on any thread but the client worker, where it asserts and answers INVALID_PARAMETER, as it does
+ * when the op completes on the calling thread. Its completion runs on the worker, so the UI thread may block
+ * on it. Inside a cancelled MDW_CANCEL_SCOPE it answers CANCELLED.
  */
 template <typename T>
 std::pair<MDW_RESULT, T> MdwSync( const std::function<MDW_OP( MDW_DONE<T> )>& aStart )
 {
     using OUTCOME = std::pair<MDW_RESULT, T>;
+
+    wxCHECK_MSG( !MDW_OP::OnClientWorker(), OUTCOME( MDW_RESULT::Fail( MDW_ERROR_CODE::INVALID_PARAMETER ), T() ),
+                 wxS( "MdwSync on the client worker, which delivers its completion" ) );
 
     if( MDW_CANCEL_SCOPE::Requested() )
         return OUTCOME( MDW_RESULT::Fail( MDW_ERROR_CODE::CANCELLED ), T() );
@@ -235,6 +247,15 @@ std::pair<MDW_RESULT, T> MdwSync( const std::function<MDW_OP( MDW_DONE<T> )>& aS
                     out->second = aValue;
                     delivered->store( true );
                 } );
+    }
+
+    // An op started on another thread may deliver on this one, so a wait here would never see it
+    if( op.OnDeliveryThread() )
+    {
+        wxCHECK_MSG( delivered->load(), OUTCOME( MDW_RESULT::Fail( MDW_ERROR_CODE::INVALID_PARAMETER ), T() ),
+                     wxS( "MdwSync on the thread that delivers its completion" ) );
+
+        return std::move( *out );
     }
 
     // Polled, since the flag is set on another thread
