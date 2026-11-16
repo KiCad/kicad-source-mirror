@@ -41,9 +41,8 @@ msgstr ""
 "Project-Id-Version: KiCad i18n Deutsch\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-11-15 01:46+0000\n"
-"Last-Translator: Frank Sonnenberg "
-"<audiofrank@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-11-17 02:51+0000\n"
+"Last-Translator: Karl SCHUH <karls0@users.noreply.hosted.weblate.org>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/kicad/master-"
 "source/de/>\n"
 "Language: de\n"
@@ -1107,14 +1106,12 @@ msgid "Hide All Copper Layers"
 msgstr "Alle Kupferlagen verbergen"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:281
-#, fuzzy
 msgid "Show All Inner Layers"
-msgstr "Nur innere Lagen anzeigen"
+msgstr "Alle inneren Lagen anzeigen"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:282
-#, fuzzy
 msgid "Hide All Inner Layers"
-msgstr "Alle Kupferlagen verbergen"
+msgstr "Alle inneren Lagen verbergen"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:668
 msgid "Left double click or middle click to change color"
@@ -1288,7 +1285,7 @@ msgstr "Breite:"
 #: 3d-viewer/dialogs/dialog_export_3d_image.cpp:91
 #, fuzzy
 msgid "Lock/unlock aspect ratio"
-msgstr "Ausgewählte Elemente sperren oder entsperren"
+msgstr "Maßstab sperren oder entsperren"
 
 #: 3d-viewer/dialogs/dialog_export_3d_image.cpp:97
 #: common/dialogs/panel_gal_options_base.cpp:57
@@ -2233,34 +2230,39 @@ msgstr "&Nein"
 
 #: common/database/access_engine_mutex.cpp:42
 msgid "The Access database engine is busy with another library"
-msgstr ""
+msgstr "Die Access Datenbank ist mit einer anderen Bibliothek beschäftigt"
 
 #: common/database/ace_backend.cpp:1633
 msgid ""
 "still checking for the Microsoft Access Database Engine; try again in a "
 "moment"
 msgstr ""
+"suche noch immer die Microsoft Access Datenbank; versuchen sie es etwas "
+"später nochmals"
 
 #: common/database/ace_backend.cpp:1639
 msgid ""
 "the Microsoft Access Database Engine (64-bit) is not installed; download it "
 "from https://www.microsoft.com/en-us/download/details.aspx?id=54920"
 msgstr ""
+"Die Microsoft Access Database Engine (64-bit) ist nicht installiert; "
+"downloaden sie sie von https://www.microsoft.com/en-us/download/"
+"details.aspx?id=54920"
 
 #: common/database/ace_backend.cpp:1677 common/database/sqlite_backend.cpp:991
-#, fuzzy, c-format
+#, c-format
 msgid "database file %s was not found"
-msgstr "Datenbank %s wurde nicht gefunden"
+msgstr "Datenbank-Datei %s wurde nicht gefunden"
 
 #: common/database/ace_backend.cpp:1681
 #, c-format
 msgid "database file %s is locked by another user"
-msgstr ""
+msgstr "Datenbank-Datei %s ist von einem anderen Benutzer gesperrt"
 
 #: common/database/ace_backend.cpp:1685
 #, c-format
 msgid "the password for database file %s is missing or wrong"
-msgstr ""
+msgstr "Das Passwort der Datenbank-Datei %s ist falsch oder es fehlt"
 
 #: common/database/ace_backend.cpp:1689
 #, c-format
@@ -2279,12 +2281,12 @@ msgstr "Keine Verbindung zur Datenbank"
 
 #: common/database/ace_backend.cpp:1829 common/database/sqlite_backend.cpp:1096
 msgid "no database file is set"
-msgstr ""
+msgstr "Es ist keine Datenbank-Datei gewählt"
 
 #: common/database/ace_backend.cpp:2084
 #, c-format
 msgid "the read of table %s was stopped"
-msgstr ""
+msgstr "lesen der Tabelle %s wurde gestoppt"
 
 #: common/database/ace_backend.cpp:2265
 #, c-format
@@ -2309,12 +2311,12 @@ msgstr ""
 #: common/database/db_backend_support.cpp:42
 #, c-format
 msgid "%s is busy with an earlier request"
-msgstr ""
+msgstr "%s ist mit einer früheren Anfrage beschäftigt"
 
 #: common/database/db_backend_support.cpp:46
-#, c-format, fuzzy
+#, c-format
 msgid "could not start a thread to read %s"
-msgstr "konnte keinen Thread zum Lesen starten %s"
+msgstr "konnte keinen Thread zum Lesen von %s starten"
 
 #: common/database/db_backend_support.cpp:50
 #, fuzzy, c-format
