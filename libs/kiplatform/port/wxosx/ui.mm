@@ -89,21 +89,6 @@ bool KIPLATFORM::UI::IsWindowActive( wxWindow* aWindow )
 }
 
 
-void KIPLATFORM::UI::EnsureVisible( wxWindow* aWindow )
-{
-    NSView* view = (NSView*)aWindow->GetHandle();
-    if( view )
-    {
-        NSWindow* nsWindow = [view window];
-        if( nsWindow )
-        {
-            [nsWindow setCollectionBehavior:
-                NSWindowCollectionBehaviorCanJoinAllSpaces];
-        }
-    }
-}
-
-
 void KIPLATFORM::UI::ReparentWindow( wxNonOwnedWindow* aWindow, wxTopLevelWindow* aParent )
 {
     NSWindow* parentWindow = aParent->GetWXWindow();
