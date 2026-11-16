@@ -50,8 +50,8 @@ msgstr ""
 "Project-Id-Version: KiCad_zh_CN_Master_v0.0.32\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-11-15 14:44+0000\n"
-"Last-Translator: hui6900 <hui6900@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-11-16 02:28+0000\n"
+"Last-Translator: CloverGit <w991593239@163.com>\n"
 "Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/"
 "projects/kicad/master-source/zh_Hans/>\n"
 "Language: zh_CN\n"
@@ -4941,12 +4941,14 @@ msgid "Label"
 msgstr "标签"
 
 #: common/dialogs/git/dialog_git_advanced_base.cpp:22
+#, fuzzy
 msgid "Repository:"
-msgstr "仓库："
+msgstr "仓库"
 
 #: common/dialogs/git/dialog_git_advanced_base.cpp:33
+#, fuzzy
 msgid "Branch:"
-msgstr "分支："
+msgstr "分支"
 
 #: common/dialogs/git/dialog_git_advanced_base.cpp:45
 #: common/dialogs/git/git_advanced_dialog.cpp:561
@@ -6896,8 +6898,9 @@ msgid "Stash Details"
 msgstr "贮藏详情"
 
 #: common/dialogs/git/panel_git_stashes_base.cpp:70
+#, fuzzy
 msgid "Changes:"
-msgstr "更改："
+msgstr "修改"
 
 #: common/dialogs/git/panel_git_stashes_base.cpp:80
 msgid "Apply Stash"
@@ -18526,8 +18529,9 @@ msgid "ODBC data source name (DSN)"
 msgstr "ODBC 数据源名称 (DSN)"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:145
+#, fuzzy
 msgid "Data source:"
-msgstr "数据源："
+msgstr "数据源"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:149
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:406
@@ -18705,16 +18709,19 @@ msgid "Footprint filters:"
 msgstr "封装筛选规则列表:"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:486
+#, fuzzy
 msgid "Exclude from simulation:"
-msgstr "从仿真中排除："
+msgstr "不参与电路仿真"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:494
+#, fuzzy
 msgid "Exclude from BOM:"
-msgstr "从物料清单中排除："
+msgstr "从物料清单中移除"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:502
+#, fuzzy
 msgid "Exclude from board:"
-msgstr "从电路板中排除："
+msgstr "不在电路板中绘制"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:522
 #: eeschema/dialogs/dialog_label_properties_base.cpp:81
@@ -22821,8 +22828,9 @@ msgid ""
 msgstr "此选项适用于一些不应包含于导出的贴片坐标文件中的符号"
 
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:246
+#, fuzzy
 msgid "Passthrough:"
-msgstr "直通："
+msgstr "直通"
 
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:250
 msgid "Block"
@@ -69537,6 +69545,7 @@ msgid "Error renaming footprint"
 msgstr "重命名封装出错"
 
 #: pcbnew/tools/footprint_editor_control.cpp:641
+#, fuzzy
 msgid "No footprint to export"
 msgstr "没有可导出的封装!"
 
@@ -69753,6 +69762,7 @@ msgid "Targets"
 msgstr "目标"
 
 #: pcbnew/tools/match_properties.cpp:71
+#, fuzzy
 msgid "Reference Images"
 msgstr "参考图像"
 
@@ -69880,6 +69890,7 @@ msgstr "%s 通道"
 #: pcbnew/tools/multichannel_tool.cpp:1953
 #: pcbnew/tools/multichannel_tool.cpp:2551
 #: pcbnew/tools/multichannel_tool.cpp:2627
+#, fuzzy
 msgid "Repeat Layout"
 msgstr "复刻布局"
 
