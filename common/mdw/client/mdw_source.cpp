@@ -497,7 +497,7 @@ MDW_OP MDW_SOURCE::PendingChange( const wxString& aChangeId, MDW_DONE<MDW_PENDIN
                 info.change = MdwToStruct( aReply.change() );
                 info.item = MdwStamped( MdwToStruct( aReply.item() ), locator );
                 info.revision = MdwToStruct( aReply.revision() );
-                info.reason = MdwFromUtf8( aReply.reason() );
+                info.reason = MdwScrubBackendText( MdwFromUtf8( aReply.reason() ) );
                 return info;
             },
             std::move( aDone ) );

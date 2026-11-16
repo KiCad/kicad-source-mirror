@@ -1867,7 +1867,7 @@ void MDW_PART_CONTROLLER::release( const MDW_RELEASE_ITEM& aItem, const wxString
                 }
                 else if( pending )
                 {
-                    outcome = aChange.pending.reason;
+                    outcome = MdwScrubBackendText( aChange.pending.reason );
 
                     if( stillOpen )
                         m_state.pending = aChange.pending;

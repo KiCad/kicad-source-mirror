@@ -103,9 +103,10 @@ public:
     /**
      * Perform the Hello handshake and fetch the schema. aHello carries the workspace binding;
      * the protocol version is filled here. Blocking; run it on a worker thread at spawn time.
-     * Returns false on version mismatch, timeout, or transport failure.
+     * Returns the backend's own error when it refused, else the timeout or transport failure.
+     * aAnswered, when given, tells whether the backend replied on its channel at all.
      */
-    bool Handshake( kiapi::mdw::Hello aHello, int aTimeoutMs );
+    MDW_RESULT Handshake( kiapi::mdw::Hello aHello, int aTimeoutMs, bool* aAnswered = nullptr );
 
     const MDW_BACKEND_INFO& Info() const { return m_info; }
 
@@ -154,11 +155,12 @@ public:
             if( aResult.status == MDW_TRANSPORT_STATUS::TIMED_OUT )
                 cancelServing( requestId );
 
-            Resp           resp;
-            MDW_ERROR_CODE code = decode( aResult, resp, token );
+            Resp             resp;
+            MDW_ERROR_CODE   code = decode( aResult, resp, token );
+            const MDW_RESULT result = toResult( aResult, code, token );
 
-            reportOutcome( outcome, aResult, code, *sent );
-            aOnComplete( toResult( aResult, code ), resp );
+            reportOutcome( outcome, aResult, result, *sent );
+            aOnComplete( result, resp );
         };
 
         std::uint64_t handle = send( envelope, aTimeoutMs, onReply, sent.get() );
@@ -173,10 +175,15 @@ public:
         return { handle, envelope.request_id() };
     }
 
-    /// Blocking typed request, answering the whole error as Call does. aSent receives its send order once sent
+    /// Blocking typed request, answering the whole error as Call does. aSent receives its send order once sent,
+    /// and aAnswered whether the backend replied on this channel
     template <typename Req, typename Resp>
-    MDW_RESULT CallSync( const Req& aRequest, Resp& aResponse, int aTimeoutMs, MDW_SEND_ORDER* aSent = nullptr )
+    MDW_RESULT CallSync( const Req& aRequest, Resp& aResponse, int aTimeoutMs, MDW_SEND_ORDER* aSent = nullptr,
+                         bool* aAnswered = nullptr )
     {
+        if( aAnswered )
+            *aAnswered = false;
+
         kiapi::mdw::MdwRequest envelope;
 
         if( !makeEnvelope( aRequest, envelope ) || tooLarge( envelope ) )
@@ -188,13 +195,18 @@ public:
         if( aSent && sent )
             *aSent = sent;
 
+        if( aAnswered )
+            *aAnswered = fromChannel( result, m_channelToken );
+
         if( result.status == MDW_TRANSPORT_STATUS::TIMED_OUT )
             cancelServing( envelope.request_id() );
 
-        MDW_ERROR_CODE code = decode( result, aResponse, m_channelToken );
-        reportOutcome( m_onOutcome, result, code, sent );
+        MDW_ERROR_CODE   code = decode( result, aResponse, m_channelToken );
+        const MDW_RESULT outcome = toResult( result, code, m_channelToken );
 
-        return toResult( result, code );
+        reportOutcome( m_onOutcome, result, outcome, sent );
+
+        return outcome;
     }
 
     /**
@@ -241,22 +253,31 @@ private:
     /// True when the backend's receive limit would drop the envelope unread
     static bool tooLarge( const kiapi::mdw::MdwRequest& aEnvelope );
 
-    static void reportOutcome( const MDW_OUTCOME_HOOK& aHook, const MDW_TRANSPORT_RESULT& aResult, MDW_ERROR_CODE aCode,
-                               MDW_SEND_ORDER aSent )
+    static void reportOutcome( const MDW_OUTCOME_HOOK& aHook, const MDW_TRANSPORT_RESULT& aResult,
+                               const MDW_RESULT& aOutcome, MDW_SEND_ORDER aSent )
     {
         if( aHook && aResult.status == MDW_TRANSPORT_STATUS::OK )
-            aHook( toResult( aResult, aCode ), aSent );
+            aHook( aOutcome, aSent );
+    }
+
+    /// True when the backend answered on this channel, so its reply may be believed
+    static bool fromChannel( const MDW_TRANSPORT_RESULT& aResult, const wxString& aChannelToken )
+    {
+        return aResult.status == MDW_TRANSPORT_STATUS::OK
+               && wxString::FromUTF8( aResult.response.channel_token() ) == aChannelToken;
     }
 
     /// The backend's whole error when aCode is its own, else the bare code from transport or decoding
-    static MDW_RESULT toResult( const MDW_TRANSPORT_RESULT& aResult, MDW_ERROR_CODE aCode )
+    static MDW_RESULT toResult( const MDW_TRANSPORT_RESULT& aResult, MDW_ERROR_CODE aCode,
+                                const wxString& aChannelToken )
     {
         if( aCode == MDW_ERROR_CODE::SUCCESS )
             return MDW_RESULT::Ok();
 
         const kiapi::workspace::WorkspaceError& error = aResult.response.error();
 
-        if( aResult.status == MDW_TRANSPORT_STATUS::OK && MdwFromProto( error.code() ) == aCode )
+        // The text of a reply without the token is not the backend's
+        if( fromChannel( aResult, aChannelToken ) && MdwFromProto( error.code() ) == aCode )
             return MdwToResult( error );
 
         return MDW_RESULT::Fail( aCode );
@@ -276,7 +297,7 @@ private:
         case MDW_TRANSPORT_STATUS::OK:           break;
         }
 
-        if( wxString::FromUTF8( aResult.response.channel_token() ) != aChannelToken )
+        if( !fromChannel( aResult, aChannelToken ) )
             return MDW_ERROR_CODE::PROTOCOL;
 
         MDW_ERROR_CODE code = MdwFromProto( aResult.response.error().code() );

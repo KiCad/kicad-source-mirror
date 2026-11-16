@@ -413,15 +413,15 @@ MDW_PROJECT_CONNECTION MDW_CLIENT::ProjectConnection( const PROJECT& aProject ) 
             manifest && !manifest->display_name.IsEmpty() ? manifest->display_name : binding.backend_id;
     connection.workspace_id = binding.workspace_id;
 
-    switch( fw->ConnectState( path ) )
+    MDW_RESULT failure;
+
+    switch( fw->ConnectState( path, &failure ) )
     {
     case MDW_FRAMEWORK::CONNECT_STATE::OPENING: connection.status.phase = MDW_CONNECTION::CONNECTING; break;
 
     case MDW_FRAMEWORK::CONNECT_STATE::BACKEND_STOPPED:
         connection.status.phase = MDW_CONNECTION::BACKEND_STOPPED;
-        connection.status.reason =
-                MDW_RESULT::Fail( MDW_ERROR_CODE::BACKEND_LOST,
-                                  wxString::Format( _( "%s could not be started." ), connection.source_name ) );
+        connection.status.reason = failure;
         break;
 
     case MDW_FRAMEWORK::CONNECT_STATE::IDLE:

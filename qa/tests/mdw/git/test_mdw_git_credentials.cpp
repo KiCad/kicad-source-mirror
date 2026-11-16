@@ -137,7 +137,7 @@ std::unique_ptr<MDW_SESSION> realmSession( const MDW_FRAMEWORK& aFramework, cons
     context.locator = aLocator;
 
     auto supervisor = std::make_unique<MDW_BACKEND_SUPERVISOR>( manifest, context );
-    BOOST_REQUIRE( supervisor->Launch( 8000 ) );
+    BOOST_REQUIRE( supervisor->Launch( 8000 ).IsOk() );
 
     auto session = std::make_unique<MDW_SESSION>(
             MDW_PROJECT_BINDING{ manifest.backend_id, context.workspaceId, aLocator }, std::move( supervisor ) );

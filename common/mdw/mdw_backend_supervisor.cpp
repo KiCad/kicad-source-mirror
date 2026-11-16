@@ -336,12 +336,16 @@ std::shared_ptr<MDW_BACKEND> MDW_BACKEND_SUPERVISOR::exchangeBackend( std::share
 }
 
 
-bool MDW_BACKEND_SUPERVISOR::Launch( int aHandshakeTimeoutMs )
+MDW_RESULT MDW_BACKEND_SUPERVISOR::Launch( int aHandshakeTimeoutMs )
 {
     m_shutdownRequested = false;
 
+    const wxString   name = m_manifest.display_name.IsEmpty() ? m_manifest.backend_id : m_manifest.display_name;
+    const MDW_RESULT notStarted =
+            MDW_RESULT::Fail( MDW_ERROR_CODE::NETWORK, wxString::Format( _( "%s could not be started." ), name ) );
+
     if( !spawnProcess() )
-        return false;
+        return notStarted;
 
     auto              backend = std::make_shared<MDW_BACKEND>( m_controlUrl.utf8_string(), m_channelToken );
     kiapi::mdw::Hello hello = makeHello();
@@ -350,22 +354,36 @@ bool MDW_BACKEND_SUPERVISOR::Launch( int aHandshakeTimeoutMs )
     if( !backend->Start() )
     {
         terminateProcess();
-        return false;
+        return notStarted;
     }
 
-    if( !backend->Handshake( hello, aHandshakeTimeoutMs ) )
+    bool       answered = false;
+    MDW_RESULT handshake = backend->Handshake( hello, aHandshakeTimeoutMs, &answered );
+
+    if( !handshake.IsOk() )
     {
         wxLogTrace( traceMdw, wxS( "MDW handshake with %s failed" ), m_manifest.backend_id );
         backend->Stop();
         terminateProcess();
-        return false;
+
+        // A backend that never answered the Hello never started, whatever ended the wait
+        // A cancel made here stays one, for the caller that asked for it
+        if( !answered )
+            return handshake.error == MDW_ERROR_CODE::CANCELLED ? handshake : notStarted;
+
+        // A backend that refused to start has no operation outcome for a caller to act on
+        const wxString& why = handshake.message.IsEmpty() ? notStarted.message : handshake.message;
+        MDW_RESULT      refused = MDW_RESULT::Fail( MDW_ERROR_CODE::NETWORK, why );
+
+        refused.detail = handshake.detail;
+        return refused;
     }
 
     // Published only once usable, so no other thread sees a half-started backend
     exchangeBackend( std::move( backend ) );
     m_online.store( true );
 
-    return true;
+    return handshake;
 }
 
 
@@ -591,5 +609,5 @@ bool MDW_BACKEND_SUPERVISOR::Restart( int aHandshakeTimeoutMs )
 
     terminateProcess();
 
-    return Launch( aHandshakeTimeoutMs );
+    return Launch( aHandshakeTimeoutMs ).IsOk();
 }

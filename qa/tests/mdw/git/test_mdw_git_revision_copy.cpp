@@ -110,7 +110,7 @@ public:
         context.projectPath = wxString::FromUTF8( ( m_tree / "board.kicad_pro" ).string() );
 
         auto supervisor = std::make_unique<MDW_BACKEND_SUPERVISOR>( gitManifest(), context );
-        BOOST_REQUIRE( supervisor->Launch( 8000 ) );
+        BOOST_REQUIRE( supervisor->Launch( 8000 ).IsOk() );
 
         m_session = std::make_shared<MDW_SESSION>(
                 MDW_PROJECT_BINDING{ wxS( "org.kicad.mdw.git" ), context.workspaceId, wxEmptyString },

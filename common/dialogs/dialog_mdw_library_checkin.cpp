@@ -782,7 +782,7 @@ void DIALOG_MDW_LIBRARY_CHECKIN::showResults( const MDW_LIBRARY_CHECKIN&        
     }
 
     m_intro->SetLabel( _( "Check-in results:" ) );
-    m_note->SetLabel( wxEmptyString );
+    SetWrappedStatus( this, m_note, wxString() );
     m_commentLabel->Hide();
     m_comment->Hide();
 

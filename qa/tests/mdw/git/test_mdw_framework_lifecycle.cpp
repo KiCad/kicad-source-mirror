@@ -199,4 +199,44 @@ BOOST_AUTO_TEST_CASE( StandaloneEditorsKeepTeamLibraryGuards )
 }
 
 
+// A backend that refuses its Hello must say why wherever the open is reported, not that it could not start
+BOOST_AUTO_TEST_CASE( OpeningKeepsTheHandshakeRefusal )
+{
+    SCOPED_DATA_DIR dataDir;
+    const fs::path  dir = dataDir.Path();
+    SCOPED_PGM      program;
+
+    // A file where the backend's data directory belongs leaves it no journal, so it refuses every Hello
+    std::ofstream( dir / "org.kicad.mdw.qa.realm" ) << "";
+
+    Pgm().SetMdwEnabled( true );
+    MDW_FRAMEWORK* framework = Pgm().MdwFrameworkOrNull();
+    BOOST_REQUIRE( framework );
+
+    offerRealmBackend( *framework, dataDir );
+
+    const wxString project = wxString::FromUTF8( ( dir / "board.kicad_pro" ).string() );
+    MDW_RESULT     opened;
+
+    BOOST_CHECK( !framework->OpenSession( project, realmBinding(), 8000, wxEmptyString, &opened ) );
+    BOOST_CHECK( opened.error == MDW_ERROR_CODE::NETWORK );
+    BOOST_CHECK( opened.message.Contains( wxS( "journal cannot be opened" ) ) );
+
+    framework->EnsureSessionAsync( project, realmBinding(), 8000 );
+
+    const auto deadline = std::chrono::steady_clock::now() + std::chrono::seconds( 20 );
+
+    while( framework->ConnectState( project ) == MDW_FRAMEWORK::CONNECT_STATE::OPENING
+           && std::chrono::steady_clock::now() < deadline )
+    {
+        std::this_thread::sleep_for( std::chrono::milliseconds( 20 ) );
+    }
+
+    MDW_RESULT failure;
+
+    BOOST_REQUIRE( framework->ConnectState( project, &failure ) == MDW_FRAMEWORK::CONNECT_STATE::BACKEND_STOPPED );
+    BOOST_CHECK( failure.message.Contains( wxS( "journal cannot be opened" ) ) );
+}
+
+
 BOOST_AUTO_TEST_SUITE_END()

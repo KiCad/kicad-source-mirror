@@ -246,7 +246,7 @@ private:
         library.locator = config.locator;
 
         auto supervisor = std::make_unique<MDW_BACKEND_SUPERVISOR>( manifest, library );
-        BOOST_REQUIRE( supervisor->Launch( 8000 ) );
+        BOOST_REQUIRE( supervisor->Launch( 8000 ).IsOk() );
 
         aLibrarian.backend = supervisor->Backend();
         BOOST_REQUIRE( aLibrarian.backend );

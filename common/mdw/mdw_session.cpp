@@ -84,7 +84,8 @@ std::optional<MDW_CONNECTION> phaseOf( const MDW_RESULT& aResult, bool aChecked 
         return aChecked ? std::optional( MDW_CONNECTION::BACKEND_RESTARTING ) : std::nullopt;
     case MDW_ERROR_CODE::CANCELLED: return std::nullopt;
 
-    // A backend too old to check its server never recovers by asking again
+    // A backend too old to check its server, or one that garbles the answer, never recovers by asking again
+    case MDW_ERROR_CODE::BACKEND_TOO_OLD:
     case MDW_ERROR_CODE::PROTOCOL: return aChecked ? std::optional( MDW_CONNECTION::BACKEND_STOPPED ) : std::nullopt;
     case MDW_ERROR_CODE::SUCCESS: return aChecked ? std::optional( MDW_CONNECTION::ONLINE ) : std::nullopt;
 

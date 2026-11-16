@@ -58,7 +58,7 @@ BOOST_FIXTURE_TEST_CASE( ListingWalksNestedFoldersOnce, KI_TEST::GIT_TEST_FIXTUR
     context.projectPath = tree + wxFileName::GetPathSeparator() + wxS( "board.kicad_pro" );
 
     auto supervisor = std::make_unique<MDW_BACKEND_SUPERVISOR>( gitManifest(), context );
-    BOOST_REQUIRE( supervisor->Launch( 8000 ) );
+    BOOST_REQUIRE( supervisor->Launch( 8000 ).IsOk() );
 
     auto session = std::make_shared<MDW_SESSION>(
             MDW_PROJECT_BINDING{ wxS( "org.kicad.mdw.git" ), context.workspaceId, wxEmptyString },
@@ -131,7 +131,7 @@ BOOST_FIXTURE_TEST_CASE( RelativePathIsUnderTheProject, KI_TEST::GIT_TEST_FIXTUR
     context.projectPath = design + wxFileName::GetPathSeparator() + wxS( "board.kicad_pro" );
 
     auto supervisor = std::make_unique<MDW_BACKEND_SUPERVISOR>( gitManifest(), context );
-    BOOST_REQUIRE( supervisor->Launch( 8000 ) );
+    BOOST_REQUIRE( supervisor->Launch( 8000 ).IsOk() );
 
     auto session = std::make_shared<MDW_SESSION>(
             MDW_PROJECT_BINDING{ wxS( "org.kicad.mdw.git" ), context.workspaceId, wxEmptyString },

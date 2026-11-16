@@ -25,6 +25,7 @@
 #include <git/kigit_platform.h>
 #include <i18n_utility.h>
 #include <mdw/client/mdw_library_sources.h>
+#include <mdw/client/mdw_types.h>
 
 #include <wx/button.h>
 #include <wx/intl.h>
@@ -104,6 +105,10 @@ std::optional<MDW_TYPED_CREDENTIALS> askCredentials( wxWindow* aParent, const MD
                                              : wxString::Format( _( "Sign in to %s." ), aStatus.realm );
 
     wxString hint = challenge ? challenge->username_hint : wxString();
+
+    // A hint the display scrub would change could carry a credential, so it is neither shown nor sent
+    if( MdwScrubBackendText( hint ) != hint )
+        hint.clear();
 
     if( hint.IsEmpty() )
         hint = MDW_SETUP::Username( aStatus.realm, aStatus.username );

@@ -315,11 +315,14 @@ inline void MdwSanitize( kiapi::workspace::CustomState& aState )
 }
 
 
-/// A state from a newer protocol offers the action and lets its call decide
+/// A state from a newer protocol offers the action and lets its call decide, and its reason is scrubbed like any
+/// backend text
 inline void MdwSanitize( kiapi::workspace::Permission& aPermission )
 {
     if( !kiapi::workspace::PermissionState_IsValid( aPermission.state() ) )
         aPermission.set_state( kiapi::workspace::PS_UNKNOWN );
+
+    aPermission.set_reason( MdwScrubBackendText( wxString::FromUTF8( aPermission.reason() ) ).utf8_string() );
 }
 
 
@@ -603,8 +606,10 @@ inline MDW_RESULT MdwToResult( const kiapi::workspace::WorkspaceError& aError )
     if( aError.code() == kiapi::workspace::WE_OK )
         return MDW_RESULT::Ok();
 
-    MDW_RESULT result = MDW_RESULT::Fail( MdwFromProto( aError.code() ), MdwFromUtf8( aError.message() ) );
-    result.detail = MdwFromUtf8( aError.detail() );
+    // A user reads this text, and a backend can quote its remote with a password or token
+    MDW_RESULT result =
+            MDW_RESULT::Fail( MdwFromProto( aError.code() ), MdwScrubBackendText( MdwFromUtf8( aError.message() ) ) );
+    result.detail = MdwScrubBackendText( MdwFromUtf8( aError.detail() ) );
     result.retry_after_ms = aError.retry_after_ms();
 
     if( aError.has_auth_challenge() )

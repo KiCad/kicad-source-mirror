@@ -190,7 +190,8 @@ MDW_ROWS_REGISTERED RegisterLibrarySourceRows( wxWindow* aParent, KIWAY& aKiway,
                                                const std::vector<MDW_LIBRARY_SOURCE_CONFIG>& aSources,
                                                bool                                          aFilesChanged = false );
 
-/// Show aText in aStatus wrapped to its width, growing aDialog to fit but never shrinking it. Empty hides aStatus
+/// Show MdwDisplayText( aText ) in aStatus wrapped to its width and capped at six lines, so the buttons stay on
+/// screen, with the whole text in its tooltip. aDialog grows to fit but never shrinks. Empty hides aStatus
 void SetWrappedStatus( wxWindow* aDialog, wxStaticText* aStatus, const wxString& aText );
 
 /**

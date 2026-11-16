@@ -49,6 +49,7 @@
 #include <mutex>
 #include <set>
 #include <thread>
+#include <utility>
 #include <vector>
 
 #include <wx/string.h>
@@ -71,10 +72,11 @@ public:
      * run off the UI thread. Returns the session, or nullptr if the backend id
      * is unknown or the launch or handshake fails. A session already open for the
      * project is replaced, and listeners are told. aUsername is who the session
-     * signs in as, empty for the server's default account.
+     * signs in as, empty for the server's default account. aOutcome, when given,
+     * receives why no session opened, the backend's own refusal included.
      */
     SESSION_PTR OpenSession( const wxString& aProjectPath, const MDW_PROJECT_BINDING& aBinding, int aTimeoutMs,
-                             const wxString& aUsername = wxEmptyString );
+                             const wxString& aUsername = wxEmptyString, MDW_RESULT* aOutcome = nullptr );
 
     /// How far opening a session has got, until there is one to ask
     enum class CONNECT_STATE
@@ -94,7 +96,9 @@ public:
     void EnsureSessionAsync( const wxString& aProjectPath, const MDW_PROJECT_BINDING& aBinding, int aTimeoutMs,
                              const wxString& aUsername = wxEmptyString, const wxString& aKeyFile = wxEmptyString );
 
-    CONNECT_STATE ConnectState( const wxString& aProjectPath ) const;
+    /// aFailure, when given, gets why the project is in BACKEND_STOPPED, the backend's own refusal included, and
+    /// Ok() in any other state. Read under the same lock as the state, so a retry between them cannot clear it
+    CONNECT_STATE ConnectState( const wxString& aProjectPath, MDW_RESULT* aFailure = nullptr ) const;
 
     /**
      * The open session for a project. Holding the result keeps the session usable
@@ -186,15 +190,24 @@ private:
     /// aCall on aSession's backend, skipped once Shutdown() has begun, which stops the backend under one in flight
     void callBackend( const SESSION_PTR& aSession, const std::function<void()>& aCall );
 
+    /// A session, or why none opened
+    using OPENED = std::pair<MDW_RESULT, SESSION_PTR>;
+
     /// OpenSession() that publishes only while aProjectPath is still at aEpoch.
-    SESSION_PTR openSession( const wxString& aProjectPath, const MDW_PROJECT_BINDING& aBinding, int aTimeoutMs,
-                             std::uint64_t aEpoch, const wxString& aUsername,
-                             const wxString& aKeyFile = wxEmptyString );
+    OPENED openSession( const wxString& aProjectPath, const MDW_PROJECT_BINDING& aBinding, int aTimeoutMs,
+                        std::uint64_t aEpoch, const wxString& aUsername, const wxString& aKeyFile = wxEmptyString );
 
     MDW_BACKEND_REGISTRY                                        m_registry;
     MDW_CREDENTIALS                                             m_credentials;
     std::map<wxString, SESSION_PTR>                             m_sessions;
-    std::map<wxString, CONNECT_STATE>                           m_connectStates;
+    /// A project's CONNECT_STATE, with why it is BACKEND_STOPPED
+    struct CONNECT_STATUS
+    {
+        CONNECT_STATE state = CONNECT_STATE::IDLE;
+        MDW_RESULT    failure = MDW_RESULT::Ok();
+    };
+
+    std::map<wxString, CONNECT_STATUS>                          m_connectStates;
     std::map<wxString, MDW_PROJECT_BINDING>                     m_openingBindings;
     std::map<wxString, std::uint64_t>                           m_openEpochs;
     std::vector<std::future<void>>                              m_closing; ///< Closes in progress, guarded by m_mutex

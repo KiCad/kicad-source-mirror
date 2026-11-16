@@ -68,9 +68,10 @@ public:
 
     /**
      * Spawn the backend and complete the handshake. Blocking; must not run on the
-     * UI thread. Returns true and makes Backend() available on success.
+     * UI thread. Makes Backend() available on success. A failure carries the
+     * backend's refusal when it gave one, and NETWORK when it could not start.
      */
-    bool Launch( int aHandshakeTimeoutMs );
+    MDW_RESULT Launch( int aHandshakeTimeoutMs );
 
     /// Send Bye then terminate the process, escalating SIGTERM to SIGKILL.
     void Shutdown() { ShutdownAll( { this } ); }

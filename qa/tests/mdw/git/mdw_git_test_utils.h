@@ -210,7 +210,7 @@ inline MDW_BACKEND_MANIFEST gitManifest()
 inline std::unique_ptr<MDW_SESSION> gitSession( const MDW_BACKEND_CONTEXT& aContext )
 {
     auto supervisor = std::make_unique<MDW_BACKEND_SUPERVISOR>( gitManifest(), aContext );
-    BOOST_REQUIRE( supervisor->Launch( 8000 ) );
+    BOOST_REQUIRE( supervisor->Launch( 8000 ).IsOk() );
 
     MDW_PROJECT_BINDING binding{ wxS( "org.kicad.mdw.git" ), aContext.workspaceId, aContext.locator };
 

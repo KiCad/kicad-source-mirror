@@ -279,7 +279,7 @@ MDW_OP MDW_LIBRARY::CheckIn( const wxString& aLocalRoot, const std::vector<wxStr
                 for( const mdw::WholeFileSkip& skipped : aReply.skipped_files() )
                 {
                     aCheckIn.skipped_files.push_back(
-                            { MdwFromUtf8( skipped.path() ), MdwFromUtf8( skipped.reason() ) } );
+                            { MdwFromUtf8( skipped.path() ), MdwScrubBackendText( MdwFromUtf8( skipped.reason() ) ) } );
                 }
 
                 for( const mdw::MemberResult& proto : aReply.results() )

@@ -149,7 +149,7 @@ public:
         context.projectPath = wxString::FromUTF8( ( m_tree / aProjectFile ).string() );
 
         m_supervisor = std::make_unique<MDW_BACKEND_SUPERVISOR>( manifest, context );
-        BOOST_REQUIRE( m_supervisor->Launch( 8000 ) );
+        BOOST_REQUIRE( m_supervisor->Launch( 8000 ).IsOk() );
 
         m_backend = m_supervisor->Backend();
         BOOST_REQUIRE( m_backend );

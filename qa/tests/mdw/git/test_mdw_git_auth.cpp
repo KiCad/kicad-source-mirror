@@ -25,6 +25,7 @@
 #include <mdw/mdw_dirty_tracker.h>
 #include <mdw/mdw_event_bus.h>
 #include <mdw/mdw_lock_tracker.h>
+#include <mdw/mdw_proto_convert.h>
 #include <mdw/mdw_session.h>
 #include <mdw/mdw_workspace_service.h>
 #include <mdw/client/mdw_op.h>
@@ -55,6 +56,7 @@
 #include <memory>
 #include <string>
 #include <thread>
+#include <utility>
 
 namespace
 {
@@ -83,6 +85,90 @@ BOOST_GLOBAL_FIXTURE( UI_EVENT_ISOLATION );
 BOOST_AUTO_TEST_SUITE( MdwGitAuth )
 
 
+// A refusal reaches the user, so the remotes it quotes go whole with their user, password and token
+BOOST_AUTO_TEST_CASE( BackendErrorHidesQuotedRemotes )
+{
+    // A formatting escape inside the scheme hides the URL from a scrub that keeps the escape
+    const MDW_RESULT result = MdwToResult(
+            MdwFail( kiapi::workspace::WE_PROTOCOL,
+                     "journal cannot be opened for https:\x1b[0m//carol:hunter2@git.example.com/parts.git or "
+                     "https://git.example/parts?private_token=qa-secret&ref=main" ) );
+
+    BOOST_CHECK_EQUAL( result.message, wxString( wxS( "journal cannot be opened for [...] or [...]" ) ) );
+}
+
+
+// A token holding a URL that may carry a credential goes whole, since a cut could leave a host it never named
+BOOST_AUTO_TEST_CASE( ScrubHidesUncertainUrls )
+{
+    const std::pair<wxString, wxString> scrubs[] = {
+        { wxS( "https://carol:pa ss@git.example/parts" ), wxS( "[...] ss@git.example/parts" ) },
+        { wxS( "{\"mirror\":\"https://cad.example\","
+               "\"origin\":\"https://git@origin.example/repo?private_token=qa-value\"}" ),
+          wxS( "[...]" ) },
+        { wxS( "https://\x1b[1 qreader:MARKER@cad.example/parts" ), wxS( "[...]" ) },
+    };
+
+    for( const auto& [text, expected] : scrubs )
+    {
+        const wxString scrubbed = MdwScrubBackendText( text );
+
+        BOOST_CHECK_EQUAL( scrubbed, expected );
+        BOOST_CHECK( !scrubbed.Contains( wxS( "carol" ) ) );
+        BOOST_CHECK( !scrubbed.Contains( wxS( "qa-" ) ) );
+        BOOST_CHECK( !scrubbed.Contains( wxS( "cad.example" ) ) );
+        BOOST_CHECK( !scrubbed.Contains( wxS( "MARKER" ) ) );
+    }
+}
+
+
+// No backend message can stall the UI that shows it
+BOOST_AUTO_TEST_CASE( ScrubBoundsLongText )
+{
+    BOOST_CHECK( MdwScrubBackendText( wxString( 'a', 10000 ) ).length() <= MDW_MAX_BACKEND_TEXT );
+}
+
+
+// A realm can carry the remote's user and password, which a refusal's text must not show
+BOOST_AUTO_TEST_CASE( SignInRefusalHidesRealmCredentials )
+{
+    MDW_RESULT refused = MDW_RESULT::Fail( MDW_ERROR_CODE::NOT_AUTHENTICATED );
+    refused.auth_challenge = MDW_AUTH_CHALLENGE();
+    refused.auth_challenge->realm = wxS( "https://carol:hunter2@git.example.com:8443" );
+
+    const wxString text = MdwErrorText( refused );
+
+    BOOST_CHECK( text.Contains( wxS( "git.example.com:8443" ) ) );
+    BOOST_CHECK( !text.Contains( wxS( "carol" ) ) );
+    BOOST_CHECK( !text.Contains( wxS( "hunter2" ) ) );
+}
+
+
+// Text in a reply without the channel token comes from no backend of ours and must not reach the user
+BOOST_AUTO_TEST_CASE( ReplyWithoutTheTokenShowsNoneOfItsText )
+{
+    SCOPED_SOCKET_DIR  sockets;
+    MDW_BACKEND_SERVER server;
+    const std::string  url = sockets.Url( "control" );
+
+    server.RegisterHandler<kiapi::mdw::Hello, kiapi::mdw::HelloReply>(
+            []( const kiapi::mdw::Hello&, kiapi::mdw::HelloReply& )
+            {
+                return MdwFail( kiapi::workspace::WE_PROTOCOL, "forged refusal" );
+            } );
+
+    BOOST_REQUIRE( server.Start( url, 1 ) );
+
+    MDW_BACKEND backend( url, wxS( "token" ) );
+    BOOST_REQUIRE( backend.Start() );
+
+    MDW_RESULT result = backend.Handshake( kiapi::mdw::Hello(), 8000 );
+
+    BOOST_CHECK( result.error == MDW_ERROR_CODE::PROTOCOL );
+    BOOST_CHECK( !result.message.Contains( wxS( "forged" ) ) );
+}
+
+
 // A backend that locks but cannot list its locks reports them only as events, so free items must not read as unknown
 BOOST_AUTO_TEST_CASE( UnlistedLocksAreKnownFromEvents )
 {
@@ -101,7 +187,7 @@ BOOST_AUTO_TEST_CASE( UnlistedLocksAreKnownFromEvents )
 
     auto backend = std::make_shared<MDW_BACKEND>( url, wxEmptyString );
     BOOST_REQUIRE( backend->Start() );
-    BOOST_REQUIRE( backend->Handshake( kiapi::mdw::Hello(), 8000 ) );
+    BOOST_REQUIRE( backend->Handshake( kiapi::mdw::Hello(), 8000 ).IsOk() );
 
     auto                  locks = std::make_shared<MDW_LOCK_TRACKER>();
     MDW_WORKSPACE_SERVICE service( backend, std::make_shared<MDW_EVENT_BUS>(), locks,
@@ -143,7 +229,7 @@ BOOST_AUTO_TEST_CASE( EndlessLockPagesEndTheRefresh )
 
     auto backend = std::make_shared<MDW_BACKEND>( url, wxEmptyString );
     BOOST_REQUIRE( backend->Start() );
-    BOOST_REQUIRE( backend->Handshake( kiapi::mdw::Hello(), 8000 ) );
+    BOOST_REQUIRE( backend->Handshake( kiapi::mdw::Hello(), 8000 ).IsOk() );
 
     MDW_WORKSPACE_SERVICE service( backend, std::make_shared<MDW_EVENT_BUS>(), std::make_shared<MDW_LOCK_TRACKER>(),
                                    std::make_shared<MDW_DIRTY_TRACKER>(), wxS( "project" ), wxS( "carol" ) );
@@ -163,7 +249,7 @@ BOOST_AUTO_TEST_CASE( SourceCheckinSendsItsBase )
     context.workspaceId = wxS( "realm" );
 
     auto supervisor = std::make_unique<MDW_BACKEND_SUPERVISOR>( manifest, context );
-    BOOST_REQUIRE( supervisor->Launch( 8000 ) );
+    BOOST_REQUIRE( supervisor->Launch( 8000 ).IsOk() );
 
     auto session = std::make_shared<MDW_SESSION>(
             MDW_PROJECT_BINDING{ manifest.backend_id, context.workspaceId, wxEmptyString }, std::move( supervisor ) );
@@ -196,7 +282,7 @@ BOOST_AUTO_TEST_CASE( SourceCheckoutNamesItsPathWhenTheReplyOmitsIt )
     context.workspaceId = wxS( "realm" );
 
     auto supervisor = std::make_unique<MDW_BACKEND_SUPERVISOR>( manifest, context );
-    BOOST_REQUIRE( supervisor->Launch( 8000 ) );
+    BOOST_REQUIRE( supervisor->Launch( 8000 ).IsOk() );
 
     auto session = std::make_shared<MDW_SESSION>(
             MDW_PROJECT_BINDING{ manifest.backend_id, context.workspaceId, wxEmptyString }, std::move( supervisor ) );
@@ -226,7 +312,7 @@ BOOST_AUTO_TEST_CASE( MissingLocalSourceIsNotSignedIn )
     library.locator = wxString::FromUTF8( ( dataDir.Path() / "missing" ).string() );
 
     auto supervisor = std::make_unique<MDW_BACKEND_SUPERVISOR>( gitManifest(), library );
-    BOOST_REQUIRE( supervisor->Launch( 8000 ) );
+    BOOST_REQUIRE( supervisor->Launch( 8000 ).IsOk() );
     BOOST_REQUIRE( !supervisor->Backend()->AuthChallenge() );
 
     MDW_PROJECT_BINDING binding{ wxS( "org.kicad.mdw.git" ), library.workspaceId, library.locator };
@@ -250,23 +336,21 @@ BOOST_AUTO_TEST_CASE( StaleBackendStaysStopped )
     context.workspaceId = wxS( "stale" );
 
     auto supervisor = std::make_unique<MDW_BACKEND_SUPERVISOR>( manifest, context );
-    BOOST_REQUIRE( supervisor->Launch( 8000 ) );
+    BOOST_REQUIRE( supervisor->Launch( 8000 ).IsOk() );
 
     MDW_SESSION session( { manifest.backend_id, context.workspaceId, wxEmptyString }, std::move( supervisor ) );
 
     BOOST_CHECK( !session.Backend()->AuthChallenge() );
-    BOOST_REQUIRE( session.Reconnect( 8000 ).error == MDW_ERROR_CODE::PROTOCOL );
+    BOOST_REQUIRE( session.Reconnect( 8000 ).error == MDW_ERROR_CODE::BACKEND_TOO_OLD );
     BOOST_REQUIRE( session.Status().phase == MDW_CONNECTION::BACKEND_STOPPED );
-
-    const MDW_RESULT tooOld = session.Status().reason;
+    BOOST_CHECK( MdwErrorText( session.Status().reason ).Contains( wxS( "too old" ) ) );
 
     kiapi::mdw::AuthenticateRequest request;
     kiapi::mdw::AuthenticateReply   reply;
     BOOST_REQUIRE( session.Backend()->CallSync( request, reply, 8000 ).error == MDW_ERROR_CODE::NETWORK );
 
     BOOST_CHECK( session.Status().phase == MDW_CONNECTION::BACKEND_STOPPED );
-    BOOST_CHECK( session.Status().reason.error == MDW_ERROR_CODE::PROTOCOL );
-    BOOST_CHECK( session.Status().reason.message == tooOld.message );
+    BOOST_CHECK( session.Status().reason.error == MDW_ERROR_CODE::BACKEND_TOO_OLD );
 }
 
 
@@ -284,7 +368,7 @@ BOOST_AUTO_TEST_CASE( LateFailureOfEarlierCallLeavesCheckOnline )
     context.workspaceId = wxS( "late" );
 
     auto supervisor = std::make_unique<MDW_BACKEND_SUPERVISOR>( manifest, context );
-    BOOST_REQUIRE( supervisor->Launch( 8000 ) );
+    BOOST_REQUIRE( supervisor->Launch( 8000 ).IsOk() );
 
     MDW_SESSION session( { manifest.backend_id, context.workspaceId, wxEmptyString }, std::move( supervisor ) );
 
@@ -337,7 +421,7 @@ BOOST_AUTO_TEST_CASE( LateRefusalOfEarlierCallLeavesCheckOnline )
     context.workspaceId = wxS( "refused" );
 
     auto supervisor = std::make_unique<MDW_BACKEND_SUPERVISOR>( manifest, context );
-    BOOST_REQUIRE( supervisor->Launch( 8000 ) );
+    BOOST_REQUIRE( supervisor->Launch( 8000 ).IsOk() );
 
     MDW_SESSION session( { manifest.backend_id, context.workspaceId, wxEmptyString }, std::move( supervisor ) );
 
@@ -393,7 +477,7 @@ BOOST_AUTO_TEST_CASE( LateSuccessOfEarlierCheckLeavesRefusalShown )
     context.workspaceId = wxS( "held" );
 
     auto supervisor = std::make_unique<MDW_BACKEND_SUPERVISOR>( manifest, context );
-    BOOST_REQUIRE( supervisor->Launch( 8000 ) );
+    BOOST_REQUIRE( supervisor->Launch( 8000 ).IsOk() );
 
     MDW_SESSION session( { manifest.backend_id, context.workspaceId, wxEmptyString }, std::move( supervisor ) );
 
@@ -452,7 +536,7 @@ BOOST_AUTO_TEST_CASE( FailureSentBeforeProbeLoginLeavesLoginOnline )
     context.workspaceId = wxS( "relogin" );
 
     auto supervisor = std::make_unique<MDW_BACKEND_SUPERVISOR>( manifest, context );
-    BOOST_REQUIRE( supervisor->Launch( 8000 ) );
+    BOOST_REQUIRE( supervisor->Launch( 8000 ).IsOk() );
 
     MDW_SESSION       session( { manifest.backend_id, context.workspaceId, wxEmptyString }, std::move( supervisor ) );
     std::atomic<bool> stored = false;

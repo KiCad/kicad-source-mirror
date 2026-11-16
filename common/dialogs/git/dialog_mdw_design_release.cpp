@@ -1182,7 +1182,7 @@ void DIALOG_MDW_DESIGN_RELEASE::createBaseline()
                 if( aChange.outcome == MDW_CHANGE_OUTCOME::PENDING )
                 {
                     const MDW_PENDING_CHANGE& pending = aChange.pending;
-                    wxString                  detail = pending.reason;
+                    wxString                  detail = MdwScrubBackendText( pending.reason );
 
                     if( !pending.url.IsEmpty() )
                         detail << wxS( "\n" ) << pending.url;
