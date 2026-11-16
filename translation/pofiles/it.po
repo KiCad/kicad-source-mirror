@@ -119,7 +119,7 @@ msgstr ""
 "Project-Id-Version: KiCad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-11-12 23:51+0000\n"
+"PO-Revision-Date: 2026-11-17 02:52+0000\n"
 "Last-Translator: Marco Ciampa <ciampix@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Italian <https://hosted.weblate.org/projects/kicad/master-"
 "source/it/>\n"
@@ -2296,19 +2296,23 @@ msgstr "&No"
 
 #: common/database/access_engine_mutex.cpp:42
 msgid "The Access database engine is busy with another library"
-msgstr ""
+msgstr "Il motore di database di Access occupato da un'altra libreria"
 
 #: common/database/ace_backend.cpp:1633
 msgid ""
 "still checking for the Microsoft Access Database Engine; try again in a "
 "moment"
 msgstr ""
+"è in corso la verifica di Microsoft Access Database Engine; riprova tra un "
+"momento"
 
 #: common/database/ace_backend.cpp:1639
 msgid ""
 "the Microsoft Access Database Engine (64-bit) is not installed; download it "
 "from https://www.microsoft.com/en-us/download/details.aspx?id=54920"
 msgstr ""
+"Microsoft Access Database Engine (a 64 bit) non installato; scaricarlo da "
+"https://www.microsoft.com/en-us/download/details.aspx?id=54920"
 
 #: common/database/ace_backend.cpp:1677 common/database/sqlite_backend.cpp:991
 #, c-format
@@ -2318,12 +2322,12 @@ msgstr "file di database %s non trovato"
 #: common/database/ace_backend.cpp:1681
 #, c-format
 msgid "database file %s is locked by another user"
-msgstr ""
+msgstr "file di database %s bloccato da un altro utente"
 
 #: common/database/ace_backend.cpp:1685
 #, c-format
 msgid "the password for database file %s is missing or wrong"
-msgstr ""
+msgstr "password per il file di database %s mancante o errata"
 
 #: common/database/ace_backend.cpp:1689
 #, c-format
@@ -2341,17 +2345,18 @@ msgstr "non connesso a un database"
 
 #: common/database/ace_backend.cpp:1829 common/database/sqlite_backend.cpp:1096
 msgid "no database file is set"
-msgstr ""
+msgstr "nessun file di database impostato"
 
 #: common/database/ace_backend.cpp:2084
 #, c-format
 msgid "the read of table %s was stopped"
-msgstr ""
+msgstr "lettura della tabella %s interrotta"
 
 #: common/database/ace_backend.cpp:2265
 #, c-format
 msgid "table %s in database file %s is being modified by another user"
 msgstr ""
+"tabella %s nel file di database %s in fase di modifica da un altro utente"
 
 #: common/database/database_backend.cpp:59
 #, c-format
@@ -2366,12 +2371,12 @@ msgstr "tipo sorgente '%s' sconosciuto"
 #: common/database/db_backend_support.cpp:38
 #, c-format
 msgid "still waiting on an earlier request for %s"
-msgstr ""
+msgstr "in attesa di una richiesta precedente per %s"
 
 #: common/database/db_backend_support.cpp:42
 #, c-format
 msgid "%s is busy with an earlier request"
-msgstr ""
+msgstr "%s è occupato con una richiesta precedente"
 
 #: common/database/db_backend_support.cpp:46
 #, c-format
@@ -2385,12 +2390,12 @@ msgstr "timeout in attesa di %s"
 
 #: common/database/db_backend_support.cpp:91
 msgid "the rows read from the database were not accepted"
-msgstr ""
+msgstr "le righe lette dal database non sono state accettate"
 
 #: common/database/sqlite_backend.cpp:994
 #, c-format
 msgid "database file %s is locked by another program (%s)"
-msgstr ""
+msgstr "file di database %s bloccato da un altro programma (%s)"
 
 #: common/database/sqlite_backend.cpp:998
 #, c-format
@@ -2398,6 +2403,9 @@ msgid ""
 "database file %s uses write-ahead logging on a network drive, which SQLite "
 "cannot read safely; set journal_mode=DELETE on the database"
 msgstr ""
+"Il file di database %s utilizza il write-ahead logging su un'unità di rete, "
+"modalità che SQLite non è in grado di gestire in modo sicuro; impostare "
+"journal_mode=DELETE sul database"
 
 #: common/database/sqlite_backend.cpp:1003
 #, c-format
@@ -4435,10 +4443,20 @@ msgid ""
 "Where both changed the same thing, your version is kept.\n"
 "Pick a side to take that version whole instead."
 msgstr ""
+"\n"
+"\n"
+"Entrambe le parti hanno modificato questo elemento; le modifiche sono state "
+"unite.\n"
+"Nei casi in cui entrambe hanno apportato modifiche allo stesso punto, è "
+"stata mantenuta la tua versione.\n"
+"In alternativa, puoi scegliere una delle due parti per adottarne "
+"integralmente la versione."
 
 #: common/dialogs/dialog_kicad_merge_3way.cpp:447
 msgid "Pick Ours, Theirs, or Ancestor to preview and keep that version."
 msgstr ""
+"Scegliere Nostra, Loro o Antenato per visualizzare in anteprima e conservare "
+"quella versione."
 
 #: common/dialogs/dialog_kicad_merge_3way_base.cpp:19
 msgid "Resolve each conflict by picking which side to keep, then click Apply."
@@ -5108,7 +5126,7 @@ msgstr "Push"
 
 #: common/dialogs/git/dialog_git_advanced_base.h:51
 msgid "Advanced Git"
-msgstr ""
+msgstr "Git Avanzato"
 
 #: common/dialogs/git/dialog_git_credentials.cpp:38
 msgid "Authentication is required to access the remote repository."
@@ -5125,7 +5143,7 @@ msgstr "Frase di accesso chiave:"
 
 #: common/dialogs/git/dialog_git_credentials.cpp:115
 msgid "Leave empty if the key has no passphrase."
-msgstr ""
+msgstr "Lasciare vuoto se la chiave non ha una passphrase."
 
 #: common/dialogs/git/dialog_git_credentials.cpp:119
 #: common/dialogs/git/dialog_git_credentials_base.cpp:51
@@ -5174,15 +5192,17 @@ msgstr "Richiesta autenticazione git"
 #: common/dialogs/git/dialog_git_identity_base.cpp:19
 msgid "Commits record who made them. Enter the name and email to use."
 msgstr ""
+"I commit registrano chi li ha effettuati. Inserire il nome e l'indirizzo "
+"email da utilizzare."
 
 #: common/dialogs/git/dialog_git_identity_base.cpp:40
 #: common/dialogs/git/panel_git_repository_base.cpp:35
 msgid "Email:"
-msgstr ""
+msgstr "Email:"
 
 #: common/dialogs/git/dialog_git_identity_base.h:44
 msgid "Introduce Yourself"
-msgstr ""
+msgstr "Presentarsi"
 
 #: common/dialogs/git/dialog_git_new_tag.cpp:47
 msgid "Enter a name for the tag."
@@ -5201,7 +5221,7 @@ msgstr "Messaggio:"
 
 #: common/dialogs/git/dialog_git_new_tag_base.cpp:43
 msgid "A message makes an annotated tag. Leave it empty for a plain tag."
-msgstr ""
+msgstr "Un messaggio crea un tag annotato. Lasciarlo vuoto per un tag semplice."
 
 #: common/dialogs/git/dialog_git_new_tag_base.h:44
 msgid "Create Tag"
@@ -5222,12 +5242,12 @@ msgstr "Inserire un nome per il remoto."
 
 #: common/dialogs/git/dialog_git_remote.cpp:60
 msgid "Enter the remote's URL."
-msgstr ""
+msgstr "Inserire l'URL remoto."
 
 #: common/dialogs/git/dialog_git_remote_base.cpp:34
 #: common/dialogs/git/panel_git_remotes_base.cpp:47
 msgid "URL:"
-msgstr ""
+msgstr "URL:"
 
 #: common/dialogs/git/dialog_git_repository.cpp:65
 #: common/dialogs/git/dialog_git_repository.cpp:325
@@ -5390,7 +5410,7 @@ msgstr "Repository"
 #: common/dialogs/git/git_advanced_dialog.cpp:460
 #: common/dialogs/git/git_status_entries.cpp:1015
 msgid "BASE (HEAD)"
-msgstr ""
+msgstr "BASE (HEAD)"
 
 #: common/dialogs/git/git_advanced_dialog.cpp:460
 #: common/dialogs/git/panel_git_history.cpp:698
@@ -5422,18 +5442,21 @@ msgstr "Impossibile iniziare il fetch."
 msgid ""
 "The branch or its last commit changed. Select the commit to amend again."
 msgstr ""
+"Il branch o il suo ultimo commit sono cambiati. Selezionare il commit da "
+"modificare nuovamente."
 
 #: common/dialogs/git/git_commit_pane.cpp:121
 msgid "Switch to a branch before amending its last commit."
-msgstr ""
+msgstr "Passa a un branch prima di modificare il suo ultimo commit."
 
 #: common/dialogs/git/git_commit_pane.cpp:124
 msgid "Finish or abandon the current Git operation before amending a commit."
 msgstr ""
+"Concludi o abbandona l'operazione Git in corso prima di modificare un commit."
 
 #: common/dialogs/git/git_commit_pane.cpp:127
 msgid "Only an unpushed commit can be amended."
-msgstr ""
+msgstr "Solo un commit non ancora inviato può essere modificato."
 
 #: common/dialogs/git/git_commit_pane.cpp:144
 #, c-format
@@ -5453,7 +5476,7 @@ msgstr "Impossibile passare al nuovo branch: '%s'."
 
 #: common/dialogs/git/git_commit_pane.cpp:207
 msgid "Summarize your changes..."
-msgstr ""
+msgstr "Riassumi le tue modifiche..."
 
 #: common/dialogs/git/git_commit_pane.cpp:208
 msgid "Branch name"
@@ -5472,6 +5495,8 @@ msgstr "Commit e Push"
 #: common/dialogs/git/git_commit_pane.cpp:281
 msgid "Show what changed in the selected file. Pick a file in the list first."
 msgstr ""
+"Mostra le modifiche apportate al file selezionato. Per prima cosa, scegli un "
+"file dall'elenco."
 
 #: common/dialogs/git/git_commit_pane.cpp:291
 msgid "Double click a file to see what changed in it. Right click for more."
@@ -5496,6 +5521,9 @@ msgid ""
 "interrupted. Abandon it to go back to the last commit, or finish it with the "
 "program that started it."
 msgstr ""
+"Questo progetto si trova nel mezzo di un'operazione %s, avviata fuori da "
+"KiCad o interrotta. È possibile abbandonarla per tornare all'ultimo commit, "
+"oppure completarla utilizzando il programma che l'ha avviata."
 
 #: common/dialogs/git/git_commit_pane.cpp:585
 #: common/dialogs/git/git_commit_pane.cpp:1385
@@ -11452,11 +11480,11 @@ msgstr ""
 
 #: common/git/libgit_backend.cpp:509
 msgid "Could not read the list of staged files."
-msgstr "Impossibile leggere l'elenco dei file staged."
+msgstr "Impossibile leggere l'elenco dei file nello stage."
 
 #: common/git/libgit_backend.cpp:545
 msgid "Could not stage the selected files."
-msgstr "Impossibile lo stage dei file selezionati."
+msgstr "Impossibile mettere nello stage i file selezionati."
 
 #: common/git/libgit_backend.cpp:561 common/git/libgit_backend.cpp:569
 #: common/git/libgit_backend.cpp:642 common/git/libgit_backend.cpp:648
@@ -11475,6 +11503,8 @@ msgid ""
 "The staged files changed outside KiCad while this ran. Nothing was "
 "committed. Review the changes and try again."
 msgstr ""
+"File nello stage cambiati da fuori mentre KiCad era in esecuzione. Nessun "
+"commit inviato. Rivedere i cambiamenti e riprovare."
 
 #: common/git/libgit_backend.cpp:625 common/git/libgit_backend.cpp:634
 #: common/git/libgit_backend.cpp:670 common/git/libgit_backend.cpp:678
@@ -11488,19 +11518,23 @@ msgid ""
 "The commit was created, but the list of staged files was left alone, because "
 "the staged files changed outside KiCad while this ran."
 msgstr ""
+"Il commit è stato creato ma i file nello stage non sono stati inclusi perché "
+"sono stati cambiati da fuori mentre KiCad era in esecuzione."
 
 #: common/git/libgit_backend.cpp:729
 msgid ""
 "The commit was created, but the list of staged files was left alone, because "
 "another program kept changing it."
 msgstr ""
+"Il commit è stato creato ma i file nello stage sono stati tralasciati perché "
+"un programma esterno ha continuato a cambiarli."
 
 #: common/git/libgit_backend.cpp:736
 msgid ""
 "The commit was created, but the list of staged files could not be updated."
 msgstr ""
 "Il commit è stato creato, ma non è stato possibile aggiornare l'elenco dei "
-"file in staging."
+"file nell'area di stage."
 
 #: common/git/libgit_backend.cpp:757
 msgid "Cannot amend: the branch has no commits yet."
@@ -11515,19 +11549,23 @@ msgid ""
 "The commit was amended, but the list of staged files was left alone, because "
 "the staged files changed outside KiCad while this ran."
 msgstr ""
+"Il commit è stato modificato ma i file nell'area di stage sono stati "
+"tralasciati perché cambiati dall'esterno mentre KiCad era in esecuzione."
 
 #: common/git/libgit_backend.cpp:850
 msgid ""
 "The commit was amended, but the list of staged files was left alone, because "
 "another program kept changing it."
 msgstr ""
+"Il commit è stato modificato ma i file nell'area di stage sono stati "
+"tralasciati perché un programma esterno li ha modificati in continuazione."
 
 #: common/git/libgit_backend.cpp:857
 msgid ""
 "The commit was amended, but the list of staged files could not be updated."
 msgstr ""
-"Il commit è stato modificato, ma non è stato possibile aggiornare l'elenco "
-"dei file in staging."
+"Il commit è stato modificato, ma non è stato possibile aggiornare i file "
+"nell'area di stage."
 
 #: common/git/libgit_backend.cpp:885
 msgid ""
@@ -11722,8 +11760,8 @@ msgid ""
 "Cannot merge: you have unstaged changes. Please commit or stash them before "
 "pulling."
 msgstr ""
-"Impossibile fare il merge: sono presenti modifiche non ancora salvate. Si "
-"prega di eseguirne il commit o di archiviarle prima di estrarle."
+"Impossibile fare il merge: presenti modifiche non inserite nell'area di "
+"stage. Eseguirne il commit o archiviarle prima del pull."
 
 #: common/git/libgit_backend.cpp:2193
 msgid "Could not merge the fetched changes."
@@ -11777,9 +11815,9 @@ msgid ""
 "Cannot pull with rebase: you have unstaged changes. Please commit or stash "
 "them before pulling."
 msgstr ""
-"Impossibile eseguire il pull con rebase: sono presenti modifiche non ancora "
-"in fase di staging. Si prega di committarle o di archiviarle prima di "
-"eseguirne il pull."
+"Impossibile eseguire il pull con rebase: presenti modifiche non ancora "
+"nell'area di stage. Farne il commit o di archiviarle prima di eseguirne il "
+"pull."
 
 #: common/git/libgit_backend.cpp:2523
 msgid ""
@@ -25636,7 +25674,7 @@ msgstr "Impossibile creare la cartella d'uscita '%s'.\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:2194
 msgid "Could not stage the schematic export."
-msgstr "Impossibile preparare l'esportazione dello schema."
+msgstr "Impossibile fare lo stage dell'esportazione dello schema."
 
 #: eeschema/eeschema_jobs_handler.cpp:2211 pcbnew/pcbnew_jobs_handler.cpp:3582
 #, c-format
@@ -25652,19 +25690,16 @@ msgstr "Impossibile esportare: impossibile verificare '%s'.\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:2237
 #: eeschema/eeschema_jobs_handler.cpp:2245
-#, fuzzy
 msgid "Could not read the schematic project settings."
-msgstr "Impossibile fare il merge dei commit"
+msgstr "Impossibile leggere le impostazioni del progetto dello schema."
 
 #: eeschema/eeschema_jobs_handler.cpp:2250
-#, fuzzy
 msgid "The schematic project settings are invalid."
-msgstr "Schema elettrico per questa scheda non trovato."
+msgstr "Impostazioni del progetto dello schema non valide."
 
 #: eeschema/eeschema_jobs_handler.cpp:2303
-#, fuzzy
 msgid "Could not stage the schematic project settings."
-msgstr "Impossibile fare il merge dei commit"
+msgstr "Impossibile fare lo stage delle impostazioni del progetto di schema."
 
 #: eeschema/eeschema_jobs_handler.cpp:2311
 #, fuzzy
@@ -38851,9 +38886,8 @@ msgid "Could not create a temporary directory for the merge.\n"
 msgstr "Impossibile creare cartella temporanea risultati."
 
 #: kicad/cli/command_git_mergedriver.cpp:141
-#, fuzzy
 msgid "Could not stage merge inputs.\n"
-msgstr "Impossibile scrivere i file di tracciatura nella cartella '%s'."
+msgstr "Impossibile fare lo stage degli inserimenti dovuti al merge.\n"
 
 #: kicad/cli/command_git_mergedriver.cpp:160
 #, fuzzy
@@ -49870,9 +49904,8 @@ msgid "Failed to save the current board state for export."
 msgstr "Fallito salvataggio tabella librerie di impronte."
 
 #: pcbnew/dialogs/dialog_export_step.cpp:514
-#, fuzzy
 msgid "Failed to stage the project file for STEP export."
-msgstr "Fallito il push dei cambiamenti sul repository remoto."
+msgstr "Fallito lo stage del file del progetto per l'esportazione STEP."
 
 #: pcbnew/dialogs/dialog_export_step.cpp:551
 msgid "No filename for output file"
