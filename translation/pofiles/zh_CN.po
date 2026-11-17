@@ -46,7 +46,7 @@ msgstr ""
 "Project-Id-Version: KiCad_zh_CN_Master_v0.0.32\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:00-0700\n"
-"PO-Revision-Date: 2026-11-17 02:52+0000\n"
+"PO-Revision-Date: 2026-11-18 05:51+0000\n"
 "Last-Translator: CloverGit <w991593239@163.com>\n"
 "Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/"
 "projects/kicad/v10/zh_Hans/>\n"
@@ -5181,7 +5181,7 @@ msgstr "栅格 2:"
 
 #: common/dialogs/panel_grid_settings_base.cpp:109 common/tool/actions.cpp:1090
 msgid "Grid Overrides"
-msgstr "栅格重写"
+msgstr "栅格覆写"
 
 #: common/dialogs/panel_grid_settings_base.cpp:122
 msgid "Connected items:"
@@ -7053,7 +7053,7 @@ msgstr "矩形"
 #: common/eda_shape.cpp:388 common/eda_shape.cpp:1275 common/eda_shape.cpp:2835
 #: gerbview/gerber_draw_item.cpp:230
 msgid "Arc"
-msgstr "弧线"
+msgstr "圆弧"
 
 #: common/eda_shape.cpp:389 common/eda_shape.cpp:1274 common/eda_shape.cpp:2836
 #: eeschema/dialogs/dialog_label_properties_base.cpp:194
@@ -7257,7 +7257,7 @@ msgstr "线条颜色"
 
 #: common/eda_shape.cpp:3014
 msgid "Arc angle must not be zero."
-msgstr "弧线的度数不能为0。"
+msgstr "圆弧的度数不能为0。"
 
 #: common/eda_shape.cpp:3049
 #: eeschema/dialogs/dialog_sheet_properties_base.cpp:217
@@ -8507,7 +8507,7 @@ msgstr "无效的大小 %lld: 过大"
 #: common/io/eagle/eagle_parser.cpp:532
 #, c-format
 msgid "Invalid Arc with radius %0.2f and angle %0.2f"
-msgstr "半径为 %0.2f 且度数为 %0.2f 的弧线无效"
+msgstr "半径为 %0.2f 且度数为 %0.2f 的圆弧无效"
 
 #: common/io/easyeda/easyeda_parser_base.cpp:38
 #, c-format
@@ -9272,11 +9272,11 @@ msgstr "停用所选"
 
 #: common/lib_table_grid_tricks.cpp:157
 msgid "Set Visible Flag"
-msgstr "设置可见标记"
+msgstr "设置可见标志"
 
 #: common/lib_table_grid_tricks.cpp:160
 msgid "Unset Visible Flag"
-msgstr "取消可见标记"
+msgstr "取消可见标志"
 
 #: common/lib_table_grid_tricks.cpp:166
 msgid "Edit Options..."
@@ -10693,37 +10693,37 @@ msgstr "将表格内容导出为解析了文本变量的 CSV 文件"
 
 #: common/tool/actions.cpp:592
 msgid "Keep Arc Center, Adjust Radius"
-msgstr "保持弧线中心, 调整半径"
+msgstr "保持圆弧中心, 调整半径"
 
 #: common/tool/actions.cpp:593
 msgid "Switch arc editing mode to keep center, adjust radius and endpoints"
-msgstr "切换弧线编辑模式, 保持圆心不变, 调整半径和端点位置"
+msgstr "切换圆弧编辑模式, 保持圆心不变, 调整半径和端点位置"
 
 #: common/tool/actions.cpp:599
 msgid "Keep Arc Endpoints or Direction of Starting Point"
-msgstr "保持弧线端点或起点方向"
+msgstr "保持圆弧端点或起点方向"
 
 #: common/tool/actions.cpp:600
 msgid ""
 "Switch arc editing mode to keep endpoints, or to keep direction of the other "
 "point"
-msgstr "切换弧线编辑模式, 保持端点不变, 或保持另一端点的方向不变"
+msgstr "切换圆弧编辑模式, 保持端点不变, 或保持另一端点的方向不变"
 
 #: common/tool/actions.cpp:606
 msgid "Keep Arc Radius and Center, adjust angle"
-msgstr "保持弧线的半径和中心, 调整角度"
+msgstr "保持圆弧的半径和中心, 调整角度"
 
 #: common/tool/actions.cpp:607
 msgid "Switch arc editing mode to maintaining radius when endpoint are moved"
-msgstr "切换弧线编辑模式, 保持半径不变, 调整弧的端点位置"
+msgstr "切换圆弧编辑模式, 保持半径不变, 调整弧的端点位置"
 
 #: common/tool/actions.cpp:614
 msgid "Cycle Arc Editing Mode"
-msgstr "切换弧线编辑模式"
+msgstr "切换圆弧编辑模式"
 
 #: common/tool/actions.cpp:615
 msgid "Switch to a different method of editing arcs"
-msgstr "切换到另一种编辑弧线的方法"
+msgstr "切换到另一种编辑圆弧的方法"
 
 #: common/tool/actions.cpp:623
 msgid "Show/hide the search panel"
@@ -18054,7 +18054,7 @@ msgstr "45 度角"
 #: eeschema/dialogs/panel_eeschema_editing_options_base.cpp:46
 #: pcbnew/dialogs/panel_edit_options_base.cpp:59
 msgid "Arc editing mode:"
-msgstr "弧线编辑模式:"
+msgstr "圆弧编辑模式:"
 
 #: eeschema/dialogs/panel_eeschema_editing_options_base.cpp:50
 #: pcbnew/dialogs/panel_edit_options_base.cpp:66
@@ -22217,7 +22217,7 @@ msgstr "找不到原理图符号 '%s %s'的库符号。"
 #: eeschema/sch_shape.cpp:388
 #, c-format
 msgid "Arc, radius %s"
-msgstr "弧线, 半径 %s"
+msgstr "圆弧, 半径 %s"
 
 #: eeschema/sch_shape.cpp:392
 #, c-format
@@ -26181,7 +26181,7 @@ msgstr "绘制圆形"
 
 #: eeschema/tools/sch_actions.cpp:703 pcbnew/tools/pcb_actions.cpp:149
 msgid "Draw Arcs"
-msgstr "绘制弧线"
+msgstr "绘制圆弧"
 
 #: eeschema/tools/sch_actions.cpp:712 pcbnew/tools/pcb_actions.cpp:158
 msgid "Draw Bezier Curve"
@@ -28973,7 +28973,7 @@ msgstr "坐标"
 
 #: gerbview/gerber_draw_item.cpp:704
 msgid "Start"
-msgstr "开头"
+msgstr "起点"
 
 #: gerbview/gerber_draw_item.cpp:707 pcbnew/via_protection_ui_mixin.h:137
 msgid "End"
@@ -29143,7 +29143,7 @@ msgstr "无效的代码号"
 
 #: gerbview/rs274d.cpp:618
 msgid "Invalid Gerber file: missing G74 or G75 arc command"
-msgstr "无效的 Gerber 文件: 缺少 G74 或 G75 弧线命令"
+msgstr "无效的 Gerber 文件: 缺少 G74 或 G75 圆弧命令"
 
 #: gerbview/rs274x.cpp:232
 #, c-format
@@ -29618,12 +29618,8 @@ msgid "Add new library to project library table"
 msgstr "将新库添加到工程库表"
 
 #: include/widgets/filedlg_hook_relative_path.h:65
-#, fuzzy
 msgid "Use relative path"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "使用相对路径"
 
 #: include/widgets/filedlg_import_non_kicad.h:38
 msgid "Show import issues"
@@ -30265,6 +30261,7 @@ msgid "Suppress footprint property popups"
 msgstr "禁止显示封装属性弹窗"
 
 #: kicad/cli/command_pcb_export_pdf.cpp:192
+#, fuzzy
 msgid "Cannot use more than one mode flag\n"
 msgstr "不能同时使用多个模式\n"
 
@@ -30307,6 +30304,7 @@ msgstr "排除所有带通孔焊盘的封装 (仅 ascii 或 csv)"
 
 #: kicad/cli/command_pcb_export_pos.cpp:82
 #: pcbnew/dialogs/dialog_gen_footprint_position_file_base.cpp:110
+#, fuzzy
 msgid "Exclude all footprints with the Do Not Populate flag set"
 msgstr "排除所有设置了 '不作装配 (DNP)' 特性的封装"
 
@@ -38432,7 +38430,7 @@ msgstr "更新制造特性"
 
 #: pcbnew/dialogs/dialog_exchange_footprints.cpp:78
 msgid "Update clearance overrides"
-msgstr "更新间距重写"
+msgstr "更新间距覆写"
 
 #: pcbnew/dialogs/dialog_exchange_footprints.cpp:79
 msgid "Update 3D models"
@@ -38524,7 +38522,7 @@ msgstr "更新/重置 制造特性"
 
 #: pcbnew/dialogs/dialog_exchange_footprints_base.cpp:139
 msgid "Update/reset clearance overrides"
-msgstr "更新/重置 间距重写"
+msgstr "更新/重置 间距覆写"
 
 #: pcbnew/dialogs/dialog_exchange_footprints_base.cpp:142
 msgid "Update/reset 3D models"
@@ -39630,7 +39628,7 @@ msgstr "跳线组:"
 
 #: pcbnew/dialogs/dialog_footprint_properties_base.cpp:376
 msgid "Clearance Overrides && Pad Connections"
-msgstr "间距重写与焊盘连接"
+msgstr "间距覆写与焊盘连接"
 
 #: pcbnew/dialogs/dialog_footprint_properties_base.cpp:389
 msgid ""
@@ -39798,7 +39796,7 @@ msgstr "不会产生\"缺失外框\"的 DRC 违规"
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:976
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:1093
 msgid "Clearance Overrides"
-msgstr "间距重写"
+msgstr "间距覆写"
 
 #: pcbnew/dialogs/dialog_footprint_properties_fp_editor_base.cpp:443
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:875
@@ -40045,6 +40043,7 @@ msgid "Exclude all footprints with through hole pads"
 msgstr "排除具有通孔焊盘的所有封装"
 
 #: pcbnew/dialogs/dialog_gen_footprint_position_file_base.cpp:113
+#, fuzzy
 msgid "Exclude all footprints with the Exclude from BOM flag set"
 msgstr "排除所有被标记为「从物料清单中移除」的封装"
 
@@ -42837,7 +42836,7 @@ msgstr "弧线必须由 3 个不同的点构成"
 #: pcbnew/dialogs/dialog_shape_properties.cpp:485
 #, c-format
 msgid "Invalid Arc with radius %f and angle %f."
-msgstr "半径为 %f 且度数为 %f 的无效弧线。"
+msgstr "半径为 %f 且度数为 %f 的无效圆弧。"
 
 #: pcbnew/dialogs/dialog_shape_properties.cpp:597
 msgid "Radius must be greater than 0"
@@ -44167,7 +44166,7 @@ msgid ""
 "to approximate it.  Smaller values produce smoother graphics at the expense "
 "of performance."
 msgstr ""
-"弧线或圆与用来逼近它的线段之间允许的最大偏差。数值越小, 图形越平滑, 但会降低"
+"圆弧或圆与用来逼近它的线段之间允许的最大偏差。数值越小, 图形越平滑, 但会降低"
 "性能。"
 
 #: pcbnew/dialogs/panel_setup_constraints_base.cpp:415
@@ -46196,7 +46195,7 @@ msgstr "ps/cm"
 
 #: pcbnew/dialogs/panel_setup_tuning_profile_info_base.cpp:187
 msgid "Via delay overrides:"
-msgstr "过孔时延重写:"
+msgstr "过孔时延覆写:"
 
 #: pcbnew/dialogs/panel_setup_tuning_profile_info_base.cpp:204
 msgid "Signal Layer From"
@@ -46227,8 +46226,9 @@ msgid "Thermal spoke width cannot be smaller than the minimum width."
 msgstr "散热引线宽度不能小于最小宽度。"
 
 #: pcbnew/dialogs/panel_zone_properties.cpp:480
+#, fuzzy
 msgid "All zone layers already overridden."
-msgstr "所有填充区板层均已重写。"
+msgstr "所有填充区板层均已覆写。"
 
 #: pcbnew/dialogs/panel_zone_properties.cpp:503
 msgid "<no net> will result in an isolated copper island."
@@ -46304,7 +46304,7 @@ msgstr "间距与焊盘连接"
 
 #: pcbnew/dialogs/panel_zone_properties_base.cpp:189
 msgid "Display Overrides"
-msgstr "显示重写"
+msgstr "显示覆写"
 
 #: pcbnew/dialogs/panel_zone_properties_base.cpp:200
 msgid "Hatched fill"
@@ -46312,7 +46312,7 @@ msgstr "栅格填充"
 
 #: pcbnew/dialogs/panel_zone_properties_base.cpp:264
 msgid "Hatch offset overrides:"
-msgstr "阴影偏移重写:"
+msgstr "阴影偏移覆写:"
 
 #: pcbnew/dialogs/panel_zone_properties_base.cpp:325
 msgid "Hatched Fill"
@@ -46455,7 +46455,7 @@ msgstr "net tie"
 #: pcbnew/drc/drc_engine.cpp:1167 pcbnew/drc/drc_engine.cpp:1177
 #, c-format
 msgid "Local override on %s; clearance: %s."
-msgstr "%s 上的局部重写; 间距: %s。"
+msgstr "%s 上的局部覆写; 间距: %s。"
 
 #: pcbnew/drc/drc_engine.cpp:1192 pcbnew/drc/drc_engine.cpp:2053
 #: pcbnew/drc/drc_engine.cpp:2069
@@ -46500,17 +46500,17 @@ msgstr "%s 最小线宽: %s。"
 #: pcbnew/drc/drc_engine.cpp:1303
 #, c-format
 msgid "Local override on %s; solder mask expansion: %s."
-msgstr "%s 上的局部重写; 阻焊扩展: %s。"
+msgstr "%s 上的局部覆写; 阻焊扩展: %s。"
 
 #: pcbnew/drc/drc_engine.cpp:1331
 #, c-format
 msgid "Local override on %s; solder paste absolute clearance: %s."
-msgstr "%s 上的局部重写; 锡膏绝对间距: %s。"
+msgstr "%s 上的局部覆写; 锡膏绝对间距: %s。"
 
 #: pcbnew/drc/drc_engine.cpp:1359
 #, c-format
 msgid "Local override on %s; solder paste relative clearance: %s."
-msgstr "%s 上的局部重写; 锡膏相对间距: %s。"
+msgstr "%s 上的局部覆写; 锡膏相对间距: %s。"
 
 #: pcbnew/drc/drc_engine.cpp:1371
 #, c-format
@@ -47068,7 +47068,7 @@ msgstr "规则: %s"
 
 #: pcbnew/drc/drc_item.cpp:524
 msgid "Local override"
-msgstr "局部重写"
+msgstr "局部覆写"
 
 #: pcbnew/drc/drc_rule.h:203
 #, c-format
@@ -47429,12 +47429,12 @@ msgstr "焊盘 %s"
 #: pcbnew/drc/drc_test_provider_library_parity.cpp:258
 #, c-format
 msgid "%s has clearance override."
-msgstr "%s 存在 '间距'重写。"
+msgstr "%s 存在 '间距'覆写。"
 
 #: pcbnew/drc/drc_test_provider_library_parity.cpp:265
 #, c-format
 msgid "%s has solder mask expansion override."
-msgstr "%s 存在 '阻焊扩展' 重写。"
+msgstr "%s 存在 '阻焊扩展' 覆写。"
 
 #: pcbnew/drc/drc_test_provider_library_parity.cpp:273
 #: pcbnew/drc/drc_test_provider_library_parity.cpp:280
@@ -49982,11 +49982,11 @@ msgstr "间隙大小:"
 
 #: pcbnew/microwave/microwave_footprint.cpp:63
 msgid "Stub Size:"
-msgstr "短截线尺寸:"
+msgstr "Stub 尺寸:"
 
 #: pcbnew/microwave/microwave_footprint.cpp:70
 msgid "Arc Stub Radius Value:"
-msgstr "弧线短截线半径值:"
+msgstr "弧形 Stub 半径值:"
 
 #: pcbnew/microwave/microwave_footprint.cpp:81
 #: pcbnew/microwave/microwave_footprint.cpp:96
@@ -55708,7 +55708,7 @@ msgstr "创建线条"
 
 #: pcbnew/tools/convert_tool.cpp:1358
 msgid "Create Arc"
-msgstr "创建弧线"
+msgstr "创建圆弧"
 
 #: pcbnew/tools/drawing_tool.cpp:104
 msgid "Select Via Size"
@@ -55736,7 +55736,7 @@ msgstr "绘制圆形"
 
 #: pcbnew/tools/drawing_tool.cpp:550
 msgid "Draw Arc"
-msgstr "绘制弧线"
+msgstr "绘制圆弧"
 
 #: pcbnew/tools/drawing_tool.cpp:601
 msgid "Draw Bezier"
@@ -55830,7 +55830,7 @@ msgstr "某些走线段无法进行圆角处理。"
 
 #: pcbnew/tools/edit_tool.cpp:1509
 msgid "Arc radius:"
-msgstr "弧线, 半径:"
+msgstr "圆弧, 半径:"
 
 #: pcbnew/tools/edit_tool.cpp:1514
 msgid "Add slots in acute corners"
@@ -56339,11 +56339,11 @@ msgstr "从选区创建图线"
 
 #: pcbnew/tools/pcb_actions.cpp:84
 msgid "Create Arc from Selection"
-msgstr "从选区创建弧线"
+msgstr "从选区创建圆弧"
 
 #: pcbnew/tools/pcb_actions.cpp:85
 msgid "Creates an arc from the selected line segment"
-msgstr "根据所选线段创建弧线"
+msgstr "根据所选线段创建圆弧"
 
 #: pcbnew/tools/pcb_actions.cpp:91
 msgid "Create Tracks from Selection"
@@ -56502,7 +56502,7 @@ msgstr "减小线宽"
 
 #: pcbnew/tools/pcb_actions.cpp:415
 msgid "Switch Arc Posture"
-msgstr "切换弧线形态"
+msgstr "切换圆弧形态"
 
 #: pcbnew/tools/pcb_actions.cpp:427
 msgid "Snap to Objects on the Active Layer Only"
@@ -56694,7 +56694,7 @@ msgstr "将走线切换到上一个启用的铜层"
 
 #: pcbnew/tools/pcb_actions.cpp:767
 msgid "Adds arcs tangent to the selected straight track segments"
-msgstr "添加与所选直线走线段相切的弧线"
+msgstr "添加与所选直线走线段相切的圆弧"
 
 #: pcbnew/tools/pcb_actions.cpp:772
 msgid "Fillet Lines..."
@@ -56976,19 +56976,19 @@ msgstr "为微波应用创建指定长度的高频设计间隙"
 
 #: pcbnew/tools/pcb_actions.cpp:1096
 msgid "Draw Microwave Stubs"
-msgstr "绘制微波短截线 (Stub)"
+msgstr "绘制微波 Stub"
 
 #: pcbnew/tools/pcb_actions.cpp:1097
 msgid "Create stub of specified length for microwave applications"
-msgstr "为微波应用创建指定长度的高频设计短截线 (Stub)"
+msgstr "为微波应用创建指定长度的 Stub"
 
 #: pcbnew/tools/pcb_actions.cpp:1105
 msgid "Draw Microwave Arc Stubs"
-msgstr "绘制微波弧形短截线 (Stub)"
+msgstr "绘制微波弧形 Stub"
 
 #: pcbnew/tools/pcb_actions.cpp:1106
 msgid "Create stub (arc) of specified size for microwave applications"
-msgstr "为微波应用创建指定尺寸的高频设计短截线 (弧线)"
+msgstr "为微波应用创建指定尺寸的 Stub"
 
 #: pcbnew/tools/pcb_actions.cpp:1114
 msgid "Draw Microwave Polygonal Shapes"
@@ -58512,7 +58512,7 @@ msgstr "分割线段"
 
 #: pcbnew/tools/pcb_point_editor.cpp:3348
 msgid "Split Arc"
-msgstr "切分弧线"
+msgstr "切分圆弧"
 
 #: pcbnew/tools/pcb_point_editor.cpp:3425
 msgid "Remove Zone Corner"
