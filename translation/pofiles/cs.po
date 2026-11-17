@@ -28,7 +28,7 @@ msgstr ""
 "Project-Id-Version: kicad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:00-0700\n"
-"PO-Revision-Date: 2026-11-13 04:51+0000\n"
+"PO-Revision-Date: 2026-11-18 05:51+0000\n"
 "Last-Translator: Tomas0015 <tomas0015@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Czech <https://hosted.weblate.org/projects/kicad/v10/cs/>\n"
 "Language: cs\n"
@@ -2154,9 +2154,8 @@ msgid "could not create plugin environment: %s"
 msgstr "nelze vytvořit prostředí pluginu: %s"
 
 #: common/api/api_plugin_manager.cpp:931
-#, fuzzy
 msgid "requirements.txt could not be read"
-msgstr "Proces nebylo možné vytvořit"
+msgstr "nelze načíst requirements.txt"
 
 #: common/background_jobs_monitor.cpp:98
 msgid "Background Jobs"
@@ -2710,41 +2709,38 @@ msgid "Saved version"
 msgstr "Uložená verze"
 
 #: common/dialogs/dialog_autosave_recovery.cpp:47
-#, fuzzy
 msgid "Auto-saved copy"
-msgstr "&Automatické ukládání:"
+msgstr "Automaticky uložená kopie"
 
 #: common/dialogs/dialog_autosave_recovery_base.cpp:18
-#, fuzzy
 msgid ""
 "KiCad found auto-saved changes from a previous session. This usually means "
 "KiCad closed unexpectedly while you had unsaved work."
 msgstr ""
-"KiCad nalezl neuložené změny z poslední relace, které jsou novější než "
-"uložené soubory projektu."
+"KiCad nalezl automaticky uložené změny z předchozí relace. Toto většinou "
+"znamená, že KiCad byl nečekaně ukončen s neuloženou prací."
 
 #: common/dialogs/dialog_autosave_recovery_base.cpp:28
-#, fuzzy
 msgid "Restore Auto-saved"
-msgstr "Obnovit výchozí"
+msgstr "Obnovit z autozálohy"
 
 #: common/dialogs/dialog_autosave_recovery_base.cpp:29
 msgid ""
 "Replaces your saved file with the auto-saved version. The previous saved "
 "content is discarded."
 msgstr ""
+"Nahradí uložený soubor verzí z autozálohy. Předchozí obsah souboru bude "
+"zahozen."
 
 #: common/dialogs/dialog_autosave_recovery_base.cpp:33
-#, fuzzy
 msgid "Keep Current"
 msgstr "Zachovat současnou"
 
 #: common/dialogs/dialog_autosave_recovery_base.cpp:34
 msgid "Keeps your saved file as-is and discards the auto-saved changes."
-msgstr ""
+msgstr "Zachová uložený soubor beze změn a zahodí změny z autozálohy."
 
 #: common/dialogs/dialog_autosave_recovery_base.cpp:38
-#, fuzzy
 msgid "Keep Both"
 msgstr "Zachovat obě"
 
@@ -2753,21 +2749,24 @@ msgid ""
 "Keeps your saved file and writes the auto-saved version alongside it as a "
 "separate timestamped file you can review later."
 msgstr ""
+"Zachová uložený soubor a zapíše verzi z autozálohy do odděleného souboru s "
+"časovou značkou pro pozdější porovnání."
 
 #: common/dialogs/dialog_autosave_recovery_base.cpp:46
-#, fuzzy
 msgid "Cancel Open"
-msgstr "Zrušit načtení"
+msgstr "Zrušit načítání"
 
 #: common/dialogs/dialog_autosave_recovery_base.cpp:49
 msgid ""
 "Closes this dialog without making any changes. The auto-saved files stay on "
 "disk and will be offered again next time you open the project."
 msgstr ""
+"Zavře tento dialog bez provádění jakýchkoli změn. Automaticky uložené "
+"soubory zůstanou na disku a budou nabídnuty znovu při otevírání projektu."
 
 #: common/dialogs/dialog_autosave_recovery_base.h:54
 msgid "Auto-Save Recovery"
-msgstr ""
+msgstr "Obnova autozálohy"
 
 #: common/dialogs/dialog_color_picker.cpp:102
 msgid "Clear Color"
