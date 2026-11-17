@@ -41,8 +41,9 @@ msgstr ""
 "Project-Id-Version: KiCad i18n Deutsch\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-11-17 02:51+0000\n"
-"Last-Translator: Karl SCHUH <karls0@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-11-18 05:51+0000\n"
+"Last-Translator: Frank Sonnenberg "
+"<audiofrank@users.noreply.hosted.weblate.org>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/kicad/master-"
 "source/de/>\n"
 "Language: de\n"
@@ -2246,7 +2247,7 @@ msgid ""
 "from https://www.microsoft.com/en-us/download/details.aspx?id=54920"
 msgstr ""
 "Die Microsoft Access Database Engine (64-bit) ist nicht installiert; "
-"downloaden sie sie von https://www.microsoft.com/en-us/download/"
+"downloaden Sie sie von https://www.microsoft.com/en-us/download/"
 "details.aspx?id=54920"
 
 #: common/database/ace_backend.cpp:1677 common/database/sqlite_backend.cpp:991
@@ -9091,12 +9092,12 @@ msgstr "Zeiger fangen, wenn er sich einem Grafik-Kontrollpunkt nähert"
 
 #: common/dialogs/panel_snapping_base.cpp:97
 msgid "Snap to objects on all layers"
-msgstr "Auf Objekte auf allen Lagen einrasten"
+msgstr "Auf Objekte aller Lagen einrasten"
 
 #: common/dialogs/panel_snapping_base.cpp:98
 msgid "When unchecked, only objects on the active layer are snapped to"
 msgstr ""
-"Wenn dies Option nicht aktiviert ist, wird nur auf Objekte einer aktiven "
+"Wenn diese Option nicht aktiviert ist, wird nur auf Objekte einer aktiven "
 "Lage eingerastet"
 
 #: common/dialogs/panel_snapping_base.cpp:108
@@ -73904,22 +73905,22 @@ msgstr "Linienbreite verkleinern"
 
 #: pcbnew/tools/pcb_actions.cpp:793
 msgid "Snap to Objects on the Active Layer Only"
-msgstr "Nur auf Objekte auf der aktiven Lage einrasten"
+msgstr "Nur auf Objekte der aktiven Lage einrasten"
 
 #: pcbnew/tools/pcb_actions.cpp:794
 msgid "Enables snapping to objects on the active layer only"
 msgstr ""
-"Ermöglicht das Einrasten nur auf Objekten, die sich auf der aktiven Lage "
+"Ermöglicht das Einrasten nur auf Objekte, die sich auf der aktiven Lage "
 "befinden"
 
 #: pcbnew/tools/pcb_actions.cpp:799
 msgid "Snap to Objects on All Layers"
-msgstr "Auf Objekte auf allen Lagen einrasten"
+msgstr "Auf Objekte aller Lagen einrasten"
 
 #: pcbnew/tools/pcb_actions.cpp:800
 msgid "Enables snapping to objects on all visible layers"
 msgstr ""
-"Ermöglicht das Einrasten auf Objekten, die sich auf einer sichtbaren Lage "
+"Ermöglicht das Einrasten auf Objekte, die sich auf einer sichtbaren Lage "
 "befinden"
 
 #: pcbnew/tools/pcb_actions.cpp:806
