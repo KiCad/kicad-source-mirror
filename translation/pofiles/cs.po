@@ -29,7 +29,7 @@ msgstr ""
 "Project-Id-Version: kicad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-11-12 23:51+0000\n"
+"PO-Revision-Date: 2026-11-18 05:51+0000\n"
 "Last-Translator: Tomas0015 <tomas0015@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Czech <https://hosted.weblate.org/projects/kicad/master-"
 "source/cs/>\n"
@@ -2006,9 +2006,8 @@ msgid "Missing plugin environment"
 msgstr "Znovu vytvořit prostředí pluginu"
 
 #: common/api/api_plugin_manager.cpp:1081
-#, fuzzy
 msgid "requirements.txt could not be read"
-msgstr "Proces nebylo možné vytvořit"
+msgstr "nelze načíst requirements.txt"
 
 #: common/api/python_manager.cpp:158
 msgid "Process could not be created"
@@ -2023,9 +2022,9 @@ msgid "Error allocating memory for potrace bitmap"
 msgstr "Chyba přidělení paměti pro bitmapu potrace"
 
 #: common/bitmap_tracing.cpp:180
-#, fuzzy, c-format
+#, c-format
 msgid "Error allocating parameters: %s"
-msgstr "Chyba při načítání pouzdra: %s"
+msgstr "Chyba při alokaci parametrů: %s"
 
 #: common/bitmap_tracing.cpp:200
 #, c-format
@@ -2363,14 +2362,14 @@ msgid "Design block library '%s' cannot be deleted."
 msgstr "Knihovnu návrhových bloků '%s' nelze odstranit."
 
 #: common/design_block_io.cpp:281
-#, fuzzy, c-format
+#, c-format
 msgid "Design block library folder '%s' could not be opened."
-msgstr "Složka návrhových bloků '%s' nemohla být vytvořena."
+msgstr "Složka návrhových bloků '%s' nemohla být otevřena."
 
 #: common/design_block_io.cpp:307
-#, fuzzy, c-format
+#, c-format
 msgid "Design block '%s' does not exist in library '%s'."
-msgstr "Návrhový blok '%s' již existuje v knihovně '%s'."
+msgstr "Návrhový blok '%s' neexistuje v knihovně '%s'."
 
 #: common/design_block_io.cpp:352
 #, c-format
@@ -2451,9 +2450,10 @@ msgid "Internal error"
 msgstr "Interní chyba"
 
 #: common/design_block_library_adapter.cpp:209
-#, fuzzy, c-format
+#, c-format
 msgid "Design block library '%s' is not in the design block library table."
-msgstr "Knihovna '%s' nebyla nalezena v tabulce knihoven symbolů."
+msgstr ""
+"Knihovna návrhových bloků '%s' není v tabulce knihoven návrhových bloků."
 
 #: common/design_block_library_adapter.cpp:225
 #: eeschema/sch_io/geda/sch_io_geda.cpp:3647
@@ -2462,14 +2462,12 @@ msgid " Did you mean '%s'?"
 msgstr " Měli jste na mysli '%s'?"
 
 #: common/design_block_library_adapter.cpp:231
-#, fuzzy
 msgid "No design block libraries are configured."
-msgstr "Nenačteny žádné knihovny symbolů."
+msgstr "Nejsou konfigurovány žádné knihovny návrhových bloků."
 
 #: common/design_block_library_adapter.cpp:233
-#, fuzzy
 msgid "Configured design block libraries:"
-msgstr "Načítání knihoven návrhových bloků"
+msgstr "Konfigurované knihovny návrhových bloků:"
 
 #: common/design_block_library_adapter.cpp:241
 #, c-format
@@ -2487,24 +2485,24 @@ msgid "global"
 msgstr "globální"
 
 #: common/design_block_library_adapter.cpp:262
-#, fuzzy, c-format
+#, c-format
 msgid "Design block library '%s' is disabled in the library table."
-msgstr "Knihovna symbolů '%s' načtení selhalo."
+msgstr "Knihovna návrhových bloků '%s' je zakázána v tabulce knihoven."
 
 #: common/design_block_library_adapter.cpp:268
-#, fuzzy, c-format
+#, c-format
 msgid "Design block library '%s' could not be opened."
-msgstr "Knihovnu návrhových bloků '%s' nelze odstranit."
+msgstr "Knihovnu návrhových bloků '%s' nelze otevřít."
 
 #: common/design_block_library_adapter.cpp:272
-#, fuzzy, c-format
+#, c-format
 msgid "Design block library '%s' is still loading."
-msgstr "Knihovna symbolů '%s' načtení selhalo."
+msgstr "Knihovna návrhových bloků '%s' se načítá."
 
 #: common/design_block_library_adapter.cpp:410
-#, fuzzy, c-format
+#, c-format
 msgid "Design block '%s' not found in any library."
-msgstr "Symbol %s nebyl nalezen v libovolné knihovně nebo mezipaměti."
+msgstr "Návrhový blok '%s' nebyl nalezen v žádné knihovně."
 
 #: common/design_block_tree_model_adapter.cpp:136 cvpcb/cvpcb_mainframe.cpp:791
 #: eeschema/dialogs/dialog_lib_fields_table.cpp:661
@@ -2801,41 +2799,38 @@ msgid "Saved version"
 msgstr "Uložená verze"
 
 #: common/dialogs/dialog_autosave_recovery.cpp:43
-#, fuzzy
 msgid "Auto-saved copy"
-msgstr "&Automatické ukládání:"
+msgstr "Automaticky uložená kopie"
 
 #: common/dialogs/dialog_autosave_recovery_base.cpp:18
-#, fuzzy
 msgid ""
 "KiCad found auto-saved changes from a previous session. This usually means "
 "KiCad closed unexpectedly while you had unsaved work."
 msgstr ""
-"KiCad nalezl neuložené změny z poslední relace, které jsou novější než "
-"uložené soubory projektu."
+"KiCad nalezl automaticky uložené změny z předchozí relace. Toto většinou "
+"znamená, že KiCad byl nečekaně ukončen s neuloženou prací."
 
 #: common/dialogs/dialog_autosave_recovery_base.cpp:28
-#, fuzzy
 msgid "Restore Auto-saved"
-msgstr "Obnovit výchozí"
+msgstr "Obnovit z autozálohy"
 
 #: common/dialogs/dialog_autosave_recovery_base.cpp:29
 msgid ""
 "Replaces your saved file with the auto-saved version. The previous saved "
 "content is discarded."
 msgstr ""
+"Nahradí uložený soubor verzí z autozálohy. Předchozí obsah souboru bude "
+"zahozen."
 
 #: common/dialogs/dialog_autosave_recovery_base.cpp:33
-#, fuzzy
 msgid "Keep Current"
 msgstr "Zachovat současnou"
 
 #: common/dialogs/dialog_autosave_recovery_base.cpp:34
 msgid "Keeps your saved file as-is and discards the auto-saved changes."
-msgstr ""
+msgstr "Zachová uložený soubor beze změn a zahodí změny z autozálohy."
 
 #: common/dialogs/dialog_autosave_recovery_base.cpp:38
-#, fuzzy
 msgid "Keep Both"
 msgstr "Zachovat obě"
 
@@ -2844,21 +2839,24 @@ msgid ""
 "Keeps your saved file and writes the auto-saved version alongside it as a "
 "separate timestamped file you can review later."
 msgstr ""
+"Zachová uložený soubor a zapíše verzi z autozálohy do odděleného souboru s "
+"časovou značkou pro pozdější porovnání."
 
 #: common/dialogs/dialog_autosave_recovery_base.cpp:46
-#, fuzzy
 msgid "Cancel Open"
-msgstr "Zrušit načtení"
+msgstr "Zrušit načítání"
 
 #: common/dialogs/dialog_autosave_recovery_base.cpp:49
 msgid ""
 "Closes this dialog without making any changes. The auto-saved files stay on "
 "disk and will be offered again next time you open the project."
 msgstr ""
+"Zavře tento dialog bez provádění jakýchkoli změn. Automaticky uložené "
+"soubory zůstanou na disku a budou nabídnuty znovu při otevírání projektu."
 
 #: common/dialogs/dialog_autosave_recovery_base.h:54
 msgid "Auto-Save Recovery"
-msgstr ""
+msgstr "Obnova autozálohy"
 
 #: common/dialogs/dialog_color_picker.cpp:100
 msgid "Clear Color"
@@ -3067,9 +3065,8 @@ msgstr "Černá / bílá prahová hodnota:"
 #: common/dialogs/dialog_import_gfx_base.cpp:239
 #: common/dialogs/panel_image_editor_base.cpp:51
 #: pcbnew/import_gfx/dialog_import_graphics_base.cpp:133
-#, fuzzy
 msgid "Invert Colors"
-msgstr "Barvy prostředí"
+msgstr "Invertovat barvy"
 
 #: common/dialogs/dialog_convert_image_to_outlines.cpp:56
 #: pcbnew/dialogs/dialog_barcode_properties_base.cpp:80
@@ -26662,9 +26659,9 @@ msgstr ""
 "Použijte Soubor -> Import souborů jiných než KiCad."
 
 #: eeschema/files-io.cpp:315
-#, fuzzy, c-format
+#, c-format
 msgid "'%s' is not a recognised schematic format."
-msgstr " není rozpoznaný typ matice."
+msgstr "'%s' není rozpoznaný formát schématu."
 
 #: eeschema/files-io.cpp:426
 msgid ""
@@ -55708,9 +55705,8 @@ msgid "inner copper"
 msgstr "Vnitřní vrstva mědi"
 
 #: pcbnew/dialogs/panel_fab_export_content.cpp:61
-#, fuzzy
 msgid "dielectric"
-msgstr "Dielektrika"
+msgstr "dielektrikum"
 
 #: pcbnew/dialogs/panel_fab_export_content.cpp:62
 #, fuzzy
@@ -55783,9 +55779,8 @@ msgstr "Výrobní vlastnosti"
 
 #: pcbnew/dialogs/panel_fab_export_content.cpp:203
 #: pcbnew/dialogs/panel_fab_export_content_base.cpp:34
-#, fuzzy
 msgid "Assembly"
-msgstr "Pohled na osazení součástek dole"
+msgstr "Sestava"
 
 #: pcbnew/dialogs/panel_fab_export_content.cpp:204
 #: pcbnew/dialogs/panel_fab_export_content_base.cpp:34
@@ -55803,30 +55798,25 @@ msgid "Current (%s)"
 msgstr "Proud (I):"
 
 #: pcbnew/dialogs/panel_fab_export_content.cpp:226
-#, fuzzy
 msgid "Selected variants…"
-msgstr "Smazat záznam aliasu"
+msgstr "Vybrané varianty…"
 
 #: pcbnew/dialogs/panel_fab_export_content.cpp:227
-#, fuzzy
 msgid "All variants"
-msgstr "Varianty"
+msgstr "Všechny varianty"
 
 #: pcbnew/dialogs/panel_fab_export_content.cpp:385
 #: pcbnew/dialogs/panel_fab_export_content.cpp:402
-#, fuzzy
 msgid "Includes: "
-msgstr "Zahrnout:"
+msgstr "Zahrnuje: "
 
 #: pcbnew/dialogs/panel_fab_export_content.cpp:472
-#, fuzzy
 msgid "Choose the variants to export"
-msgstr "Žádná pouzdra k exportu!"
+msgstr "Vyberte varianty pro export"
 
 #: pcbnew/dialogs/panel_fab_export_content.cpp:472
-#, fuzzy
 msgid "Selected variants"
-msgstr "Smazat záznam aliasu"
+msgstr "Vybrané varianty"
 
 #: pcbnew/dialogs/panel_fab_export_content_base.cpp:17
 #, fuzzy
@@ -55845,9 +55835,8 @@ msgid ""
 msgstr ""
 
 #: pcbnew/dialogs/panel_fab_export_content_base.cpp:46
-#, fuzzy
 msgid "Anonymize"
-msgstr "Anonymní"
+msgstr "Anonymizovat"
 
 #: pcbnew/dialogs/panel_fab_export_content_base.cpp:50
 msgid ""
@@ -55856,9 +55845,8 @@ msgid ""
 msgstr ""
 
 #: pcbnew/dialogs/panel_fab_export_content_base.cpp:62
-#, fuzzy
 msgid "Select a board variant for this export"
-msgstr "Zvolte složku pro export souborů"
+msgstr "Vyberte variantu desky pro tento export"
 
 #: pcbnew/dialogs/panel_fab_export_content_base.cpp:66
 #, fuzzy
