@@ -73,7 +73,7 @@ public:
      */
     MDW_RESULT Launch( int aHandshakeTimeoutMs );
 
-    /// Send Bye then terminate the process, escalating SIGTERM to SIGKILL.
+    /// Send Bye then terminate the process, escalating SIGTERM to SIGKILL. Only the first call after Launch() waits
     void Shutdown() { ShutdownAll( { this } ); }
 
     /// Shutdown() for several supervisors at once, so the wait does not grow with their number
@@ -130,11 +130,14 @@ private:
 
     bool spawnProcess();
 
-    /// Stop the child and remove its runtime directory.
+    /// Stop the child and remove its runtime directory, which a child that survived its kill keeps until it has exited
     void terminateProcess() { terminateAll( { this } ); }
 
-    /// Stop each child, escalating SIGTERM to SIGKILL, and remove its runtime directory
+    /// Stop each child (SIGTERM then SIGKILL, or TerminateProcess) and remove its runtime directory once it exits
     static void terminateAll( const std::vector<MDW_BACKEND_SUPERVISOR*>& aSupervisors );
+
+    /// False while a child that survived its kill still runs, else clean up after it with terminateProcess()
+    bool reapSurvivor();
 
     /// Reap every child that exits within aTimeout
     static void awaitExit( const std::vector<MDW_BACKEND_SUPERVISOR*>& aSupervisors,
@@ -154,6 +157,8 @@ private:
     wxString                      m_channelToken;
     wxString                      m_runtimeDir;   ///< Guarded by m_backendMutex
     long                          m_pid = 0;
+    void*                         m_process = nullptr; ///< Win32 handle of m_pid, which keeps the pid from reuse
+    void*                         m_job = nullptr;     ///< Win32 job that ends the backend when this process exits
     std::atomic<bool>             m_online{ false };
     mutable std::mutex            m_backendMutex;
     std::shared_ptr<MDW_BACKEND>  m_backend;      ///< Guarded by m_backendMutex
