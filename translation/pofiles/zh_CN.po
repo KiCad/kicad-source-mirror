@@ -50,7 +50,7 @@ msgstr ""
 "Project-Id-Version: KiCad_zh_CN_Master_v0.0.32\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-11-17 02:52+0000\n"
+"PO-Revision-Date: 2026-11-18 05:51+0000\n"
 "Last-Translator: CloverGit <w991593239@163.com>\n"
 "Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/"
 "projects/kicad/master-source/zh_Hans/>\n"
@@ -3681,12 +3681,8 @@ msgid "Keep line breaks"
 msgstr "保留换行符"
 
 #: common/dialogs/dialog_fields_table_base.cpp:330
-#, fuzzy
 msgid "Include byte order mark"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "包含字节顺序标记"
 
 #: common/dialogs/dialog_fields_table_base.cpp:331
 #, fuzzy
@@ -3759,12 +3755,8 @@ msgid "Status"
 msgstr "状态"
 
 #: common/dialogs/dialog_git_mr_review.cpp:54
-#, fuzzy
 msgid "Old Path"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "原路径"
 
 #: common/dialogs/dialog_git_mr_review.cpp:68
 #: common/dialogs/dialog_print_generic.cpp:99
@@ -3882,20 +3874,12 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: common/dialogs/dialog_git_mr_review_base.cpp:25
-#, fuzzy
 msgid "Base ref:"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "基准引用:"
 
 #: common/dialogs/dialog_git_mr_review_base.cpp:32
-#, fuzzy
 msgid "Head ref:"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "HEAD 引用:"
 
 #: common/dialogs/dialog_git_mr_review_base.cpp:42
 msgid "Compare"
@@ -4219,21 +4203,13 @@ msgstr "1.0"
 
 #: common/dialogs/dialog_import_gfx_base.cpp:134
 #: pcbnew/import_gfx/dialog_import_graphics_base.cpp:56
-#, fuzzy
 msgid "Imported width:"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "导入后宽度:"
 
 #: common/dialogs/dialog_import_gfx_base.cpp:145
 #: pcbnew/import_gfx/dialog_import_graphics_base.cpp:69
-#, fuzzy
 msgid "Imported height:"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "导入后高度:"
 
 #: common/dialogs/dialog_import_gfx_base.cpp:159
 #: pcbnew/import_gfx/dialog_import_graphics_base.cpp:85
@@ -4264,21 +4240,13 @@ msgid "Default units:"
 msgstr "默认单位:"
 
 #: common/dialogs/dialog_import_gfx_base.cpp:227
-#, fuzzy
 msgid "Image Parameters"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "图像参数"
 
 #: common/dialogs/dialog_import_gfx_base.h:100
 #: pcbnew/import_gfx/dialog_import_graphics_base.h:110
-#, fuzzy
 msgid "Import Graphics File"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "导入图形文件"
 
 #: common/dialogs/dialog_kicad_diff.cpp:66
 #: pcbnew/dialogs/dialog_find_by_properties.cpp:57
@@ -5395,7 +5363,7 @@ msgstr ""
 #: common/dialogs/git/dialog_git_remote_base.cpp:34
 #: common/dialogs/git/panel_git_remotes_base.cpp:47
 msgid "URL:"
-msgstr ""
+msgstr "URL:"
 
 #: common/dialogs/git/dialog_git_repository.cpp:65
 #: common/dialogs/git/dialog_git_repository.cpp:325
@@ -9189,12 +9157,8 @@ msgid "Minimum grid spacing:"
 msgstr "最小栅格间距:"
 
 #: common/dialogs/panel_gal_options_base.cpp:72
-#, fuzzy
 msgid "Show major grid"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "显示主栅格"
 
 #: common/dialogs/panel_gal_options_base.cpp:84 common/layer_id.cpp:111
 #: common/layer_id.cpp:152 eeschema/sim/simulator_frame_ui.cpp:776
@@ -9271,7 +9235,7 @@ msgstr "栅格 2:"
 
 #: common/dialogs/panel_grid_settings_base.cpp:109 common/tool/actions.cpp:1106
 msgid "Grid Overrides"
-msgstr "栅格重写"
+msgstr "栅格覆写"
 
 #: common/dialogs/panel_grid_settings_base.cpp:122
 msgid "Connected items:"
@@ -9656,12 +9620,8 @@ msgid "Native gestures (recommended)"
 msgstr "原生手势 (推荐)"
 
 #: common/dialogs/panel_mouse_settings_base.cpp:197
-#, fuzzy
 msgid "Configurable scroll gestures"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "可配置的滚动手势"
 
 #: common/dialogs/panel_mouse_settings_base.cpp:201
 #, fuzzy
@@ -10131,12 +10091,8 @@ msgid "Always"
 msgstr "总是启用"
 
 #: common/dialogs/panel_snapping_base.cpp:17
-#, fuzzy
 msgid "Grid Snapping"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "栅格捕获"
 
 #: common/dialogs/panel_snapping_base.cpp:29
 msgid "Snap to grid:"
@@ -11474,7 +11430,7 @@ msgstr "矩形"
 #: eeschema/toolbars_sch_editor.cpp:140 gerbview/gerber_draw_item.cpp:226
 #: pcbnew/toolbars_footprint_editor.cpp:117 pcbnew/toolbars_pcb_editor.cpp:263
 msgid "Arc"
-msgstr "弧线"
+msgstr "圆弧"
 
 #: common/eda_shape.cpp:495 common/eda_shape.cpp:1533 common/eda_shape.cpp:4573
 #: common/eda_shape.cpp:4862
@@ -11743,7 +11699,7 @@ msgstr "线条颜色"
 
 #: common/eda_shape.cpp:4801
 msgid "Arc angle must not be zero."
-msgstr "弧线的度数不能为0。"
+msgstr "圆弧的度数不能为0。"
 
 #: common/eda_shape.cpp:4836
 #: eeschema/dialogs/dialog_sheet_properties_base.cpp:217
@@ -14084,7 +14040,7 @@ msgstr ""
 #: common/io/eagle/eagle_parser.cpp:525
 #, c-format
 msgid "Invalid Arc with radius %0.2f and angle %0.2f"
-msgstr "半径为 %0.2f 且度数为 %0.2f 的弧线无效"
+msgstr "半径为 %0.2f 且度数为 %0.2f 的圆弧无效"
 
 #: common/io/easyeda/easyeda_parser_base.cpp:34
 #, c-format
@@ -15444,11 +15400,11 @@ msgstr "停用所选"
 
 #: common/lib_table_grid_tricks.cpp:166
 msgid "Set Visible Flag"
-msgstr "设置可见标记"
+msgstr "设置可见标志"
 
 #: common/lib_table_grid_tricks.cpp:169
 msgid "Unset Visible Flag"
-msgstr "取消可见标记"
+msgstr "取消可见标志"
 
 #: common/lib_table_grid_tricks.cpp:175
 msgid "Edit Options..."
@@ -15566,12 +15522,8 @@ msgid "Type mismatch between %lf and '%s'"
 msgstr "%lf 和 '%s'之间类型不匹配"
 
 #: common/libraries/lib_table_grid_data_model.cpp:124
-#, fuzzy
 msgid "Edit library settings"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "编辑库设置"
 
 #: common/libraries/lib_table_grid_data_model.cpp:126
 msgid "Open library table"
@@ -15712,12 +15664,8 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: common/model_preview_manager.cpp:108
-#, fuzzy
 msgid "3D Model Previews"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "3D 模型预览"
 
 #: common/model_preview_manager.cpp:109
 #, fuzzy
@@ -16372,28 +16320,16 @@ msgid "Open file"
 msgstr "打开文件"
 
 #: common/pth_hole_size.cpp:94
-#, fuzzy
 msgid "A (General)"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "A (通用)"
 
 #: common/pth_hole_size.cpp:95
-#, fuzzy
 msgid "B (Moderate)"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "B (中等)"
 
 #: common/pth_hole_size.cpp:96
-#, fuzzy
 msgid "C (High density)"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "C (高密度)"
 
 #: common/rc_item.cpp:505 eeschema/erc/erc_item.cpp:451
 msgid "Excluded warning: "
@@ -17192,45 +17128,41 @@ msgstr "将表格内容导出为解析了文本变量的 CSV 文件"
 
 #: common/tool/actions.cpp:585
 msgid "Keep Arc Center, Adjust Radius"
-msgstr "保持弧线中心, 调整半径"
+msgstr "保持圆弧中心, 调整半径"
 
 #: common/tool/actions.cpp:586
 msgid "Switch arc editing mode to keep center, adjust radius and endpoints"
-msgstr "切换弧线编辑模式, 保持圆心不变, 调整半径和端点位置"
+msgstr "切换圆弧编辑模式, 保持圆心不变, 调整半径和端点位置"
 
 #: common/tool/actions.cpp:592
 msgid "Keep Arc Endpoints or Direction of Starting Point"
-msgstr "保持弧线端点或起点方向"
+msgstr "保持圆弧端点或起点方向"
 
 #: common/tool/actions.cpp:593
 msgid ""
 "Switch arc editing mode to keep endpoints, or to keep direction of the other "
 "point"
-msgstr "切换弧线编辑模式, 保持端点不变, 或保持另一端点的方向不变"
+msgstr "切换圆弧编辑模式, 保持端点不变, 或保持另一端点的方向不变"
 
 #: common/tool/actions.cpp:599
 msgid "Keep Arc Radius and Center, adjust angle"
-msgstr "保持弧线的半径和中心, 调整角度"
+msgstr "保持圆弧的半径和中心, 调整角度"
 
 #: common/tool/actions.cpp:600
 msgid "Switch arc editing mode to maintaining radius when endpoint are moved"
-msgstr "切换弧线编辑模式, 保持半径不变, 调整弧的端点位置"
+msgstr "切换圆弧编辑模式, 保持半径不变, 调整弧的端点位置"
 
 #: common/tool/actions.cpp:608
 msgid "Switch Arc Posture"
-msgstr "切换弧线形态"
+msgstr "切换圆弧形态"
 
 #: common/tool/actions.cpp:609
 msgid "Switch arc posture between clockwise and counter-clockwise"
-msgstr "在顺时针与逆时针之间切换弧线形态"
+msgstr "在顺时针与逆时针之间切换圆弧形态"
 
 #: common/tool/actions.cpp:615
-#, fuzzy
 msgid "Cycle Arc Drawing Mode"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "切换圆弧绘制模式"
 
 #: common/tool/actions.cpp:616
 #, fuzzy
@@ -17250,11 +17182,11 @@ msgstr "删除当前项目中添加的最后一个点"
 
 #: common/tool/actions.cpp:630
 msgid "Cycle Arc Editing Mode"
-msgstr "切换弧线编辑模式"
+msgstr "切换圆弧编辑模式"
 
 #: common/tool/actions.cpp:631
 msgid "Switch to a different method of editing arcs"
-msgstr "切换到另一种编辑弧线的方法"
+msgstr "切换到另一种编辑圆弧的方法"
 
 #: common/tool/actions.cpp:639
 msgid "Show/hide the search panel"
@@ -20206,12 +20138,8 @@ msgid "Re-detect potential net chains from the schematic"
 msgstr "从原理图重新检测潜在网络链"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:142
-#, fuzzy
 msgid "(no nickname)"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "(无名称)"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:154
 #, fuzzy
@@ -20516,12 +20444,8 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:453
-#, fuzzy
 msgid "Name of the symbol field"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "符号字段名称"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:454
 #, fuzzy
@@ -20676,12 +20600,8 @@ msgid "Save changes to '%s' before closing?"
 msgstr "是否在关闭前将变更保存到 '%s'?"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:938
-#, fuzzy
 msgid "Not configured on this computer"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "未在此计算机上配置"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:943
 #, c-format, fuzzy
@@ -20709,11 +20629,11 @@ msgstr ""
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:977
 msgid "ODBC"
-msgstr ""
+msgstr "ODBC"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:978
 msgid "SQLite"
-msgstr ""
+msgstr "SQLite"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:995
 #, c-format, fuzzy
@@ -20813,20 +20733,12 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2121
-#, fuzzy
 msgid "No rows loaded."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "未加载任何行。"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2121
-#, fuzzy
 msgid "Not connected."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "未连接。"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2143
 #, c-format, fuzzy
@@ -20863,20 +20775,12 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2178
-#, fuzzy
 msgid "Remove Field Mapping"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "移除字段映射"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2178
-#, fuzzy
 msgid "Map as Field"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "映射为字段"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2187
 #, c-format, fuzzy
@@ -20934,12 +20838,8 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2461
-#, fuzzy
 msgid "Not connected to a database."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "未连接到数据库。"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2468
 #, c-format, fuzzy
@@ -20998,12 +20898,8 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:83
-#, fuzzy
 msgid "Data Source"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "数据源"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:92
 #, fuzzy
@@ -21061,12 +20957,8 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:145
-#, fuzzy
 msgid "Data source:"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "数据源:"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:149
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:406
@@ -21115,12 +21007,8 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:192
-#, fuzzy
 msgid "Connection string"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "连接字符串"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:204
 #, fuzzy
@@ -21184,12 +21072,8 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:285
-#, fuzzy
 msgid "Cache lifetime:"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "缓存有效期:"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:287
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:292
@@ -21232,12 +21116,8 @@ msgid "Add Library"
 msgstr "添加库"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:344
-#, fuzzy
 msgid "Add library"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "添加库"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:349
 #, fuzzy
@@ -21248,12 +21128,8 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:367
-#, fuzzy
 msgid "Remove library"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "移除库"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:387
 msgid "Nickname:"
@@ -21264,36 +21140,20 @@ msgid "Table: *"
 msgstr "表: *"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:410
-#, fuzzy
 msgid "Key column: *"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "键列: *"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:418
-#, fuzzy
 msgid "Symbols column:"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "符号列:"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:426
-#, fuzzy
 msgid "Footprints column:"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "封装列:"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:434
-#, fuzzy
 msgid "Pin map column:"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "引脚映射列:"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:436
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:441
@@ -21307,20 +21167,12 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:448
-#, fuzzy
 msgid "* required"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "* 为必填项"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:453
-#, fuzzy
 msgid "Symbol Properties (optional)"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "符号属性 (可选)"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:478
 #: eeschema/dialogs/dialog_lib_symbol_properties_base.cpp:637
@@ -26148,7 +26000,7 @@ msgstr "45 度角"
 #: eeschema/dialogs/panel_eeschema_editing_options_base.cpp:46
 #: pcbnew/dialogs/panel_edit_options_base.cpp:59
 msgid "Arc editing mode:"
-msgstr "弧线编辑模式:"
+msgstr "圆弧编辑模式:"
 
 #: eeschema/dialogs/panel_eeschema_editing_options_base.cpp:53
 #: pcbnew/dialogs/panel_edit_options_base.cpp:66
@@ -26495,12 +26347,8 @@ msgid "Pin symbol size:"
 msgstr "引脚符号大小:"
 
 #: eeschema/dialogs/panel_setup_formatting_base.cpp:133
-#, fuzzy
 msgid "Show 'Do not populate' markers"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "显示「不作装配 (DNP)」标记"
 
 #: eeschema/dialogs/panel_setup_formatting_base.cpp:135
 #, fuzzy
@@ -27445,12 +27293,8 @@ msgstr ""
 #: eeschema/downgrade/sch_downgrade.cpp:2127
 #: pcbnew/downgrade/board_downgrade.cpp:2677
 #: pcbnew/downgrade/board_downgrade.cpp:2796
-#, fuzzy
 msgid "Approximated by a polygon."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "使用多边形近似。"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2099
 #: pcbnew/downgrade/board_downgrade.cpp:2679
@@ -27472,12 +27316,8 @@ msgstr ""
 
 #: eeschema/downgrade/sch_downgrade.cpp:2101
 #: pcbnew/downgrade/board_downgrade.cpp:2738
-#, fuzzy
 msgid "Converted to a solid fill."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "转换为实心填充。"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2104
 #, fuzzy
@@ -27527,12 +27367,8 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: eeschema/downgrade/sch_downgrade.cpp:2117
-#, fuzzy
 msgid "Jumper pin groups"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "跳线引脚组"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2118
 #, fuzzy
@@ -27578,12 +27414,8 @@ msgstr ""
 
 #: eeschema/downgrade/sch_downgrade.cpp:2126
 #: pcbnew/downgrade/board_downgrade.cpp:2795
-#, fuzzy
 msgid "Rounded rectangles"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "圆角矩形"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2130
 #, fuzzy
@@ -27606,12 +27438,8 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: eeschema/downgrade/sch_downgrade.cpp:2134
-#, fuzzy
 msgid "Rule area flags"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "规则域标志"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2135
 #, fuzzy
@@ -27712,12 +27540,8 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: eeschema/downgrade/sch_downgrade.cpp:2232
-#, fuzzy
 msgid "Multiple top-level sheets"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "多个顶层图纸"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2233
 #, fuzzy
@@ -32868,7 +32692,7 @@ msgstr "找不到原理图符号 '%s %s'的库符号。"
 #: eeschema/sch_shape.cpp:584
 #, c-format
 msgid "Arc, radius %s"
-msgstr "弧线, 半径 %s"
+msgstr "圆弧, 半径 %s"
 
 #: eeschema/sch_shape.cpp:588
 #, c-format
@@ -32984,12 +32808,8 @@ msgid "Hierarchical Sheet Pin '%s'"
 msgstr "层次图纸引脚 '%s'"
 
 #: eeschema/sch_symbol.cpp:153
-#, fuzzy
 msgid "Effective Pin Map"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "有效引脚映射"
 
 #: eeschema/sch_symbol.cpp:346
 msgid "Library default"
@@ -36734,7 +36554,7 @@ msgstr "绘制 %s"
 
 #: eeschema/tools/ee_graphic_tool.cpp:511 pcbnew/tools/drawing_tool.cpp:701
 msgid "Draw Arc"
-msgstr "绘制弧线"
+msgstr "绘制圆弧"
 
 #: eeschema/tools/ee_graphic_tool.cpp:581 pcbnew/tools/drawing_tool.cpp:763
 msgid "Draw Elliptical Arc"
@@ -37341,7 +37161,7 @@ msgstr "绘制椭圆弧"
 
 #: eeschema/tools/sch_actions.cpp:773 pcbnew/tools/pcb_actions.cpp:401
 msgid "Draw Arcs"
-msgstr "绘制弧线"
+msgstr "绘制圆弧"
 
 #: eeschema/tools/sch_actions.cpp:782 pcbnew/tools/pcb_actions.cpp:409
 #, fuzzy
@@ -37393,12 +37213,8 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: eeschema/tools/sch_actions.cpp:812 pcbnew/tools/pcb_actions.cpp:439
-#, fuzzy
 msgid "Draw Arc: Tangent"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "绘制弧线: 相切"
 
 #: eeschema/tools/sch_actions.cpp:813 pcbnew/tools/pcb_actions.cpp:440
 #, fuzzy
@@ -38916,12 +38732,8 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: eeschema/tools/sch_edit_tool.cpp:4008 pcbnew/tools/drawing_tool.cpp:2398
-#, fuzzy
 msgid "Convert Image to Outlines"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "将图像转换为轮廓"
 
 #: eeschema/tools/sch_edit_tool.cpp:4010 pcbnew/tools/drawing_tool.cpp:2400
 #, c-format, fuzzy
@@ -39570,12 +39382,8 @@ msgid "No footprint specified"
 msgstr "未指定封装"
 
 #: eeschema/widgets/db_lib_preview_panel.cpp:312
-#, fuzzy
 msgid "Loading footprint libraries..."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "正在加载封装库..."
 
 #: eeschema/widgets/db_lib_preview_panel.cpp:322
 #: eeschema/widgets/panel_symbol_chooser.cpp:660
@@ -39654,12 +39462,8 @@ msgid "Enter page number for sheet path %s"
 msgstr "输入图纸路径 %s 的页码"
 
 #: eeschema/widgets/hierarchy_pane.cpp:694
-#, fuzzy
 msgid "Change Page Number"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "更改页码"
 
 #: eeschema/widgets/hierarchy_pane.cpp:790
 msgid "Rename Sheet"
@@ -39945,12 +39749,8 @@ msgstr "移除字段"
 #: eeschema/widgets/sch_properties_panel.cpp:909
 #: pcbnew/widgets/pcb_properties_panel.cpp:660
 #: pcbnew/widgets/pcb_properties_panel.cpp:840
-#, fuzzy
 msgid "Remove Custom Property"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "移除自定义属性"
 
 #: eeschema/widgets/search_handlers.cpp:176
 msgid "Excl. Sim"
@@ -40716,7 +40516,7 @@ msgstr "坐标"
 
 #: gerbview/gerber_draw_item.cpp:705
 msgid "Start"
-msgstr "开头"
+msgstr "起点"
 
 #: gerbview/gerber_draw_item.cpp:708 pcbnew/via_protection_ui_mixin.h:133
 msgid "End"
@@ -40919,7 +40719,7 @@ msgstr ""
 
 #: gerbview/rs274d.cpp:612
 msgid "Invalid Gerber file: missing G74 or G75 arc command"
-msgstr "无效的 Gerber 文件: 缺少 G74 或 G75 弧线命令"
+msgstr "无效的 Gerber 文件: 缺少 G74 或 G75 圆弧命令"
 
 #: gerbview/rs274x.cpp:231
 #, c-format
@@ -41597,12 +41397,8 @@ msgid "Add new library to project library table"
 msgstr "将新库添加到工程库表"
 
 #: include/widgets/filedlg_hook_relative_path.h:66
-#, fuzzy
 msgid "Use relative path"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "使用相对路径"
 
 #: include/widgets/filedlg_import_non_kicad.h:38
 msgid "Show import issues"
@@ -41694,7 +41490,7 @@ msgstr "要预加载的 .kicad_pro, .kicad_pcb 或 .kicad_sch 文件的可选路
 
 #: kicad/cli/command_api_server.cpp:66
 msgid "Override API socket path"
-msgstr "重写 API 套接字路径"
+msgstr "覆写 API 套接字路径"
 
 #: kicad/cli/command_api_server.cpp:650
 msgid "Failed to start API server\n"
@@ -41740,20 +41536,12 @@ msgid "Diff two .pretty footprint library directories"
 msgstr "比较两个 .pretty 封装库目录的差异"
 
 #: kicad/cli/command_fp_diff.cpp:29
-#, fuzzy
 msgid "Reference .pretty directory"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "参考 .pretty 目录"
 
 #: kicad/cli/command_fp_diff.cpp:30
-#, fuzzy
 msgid "Comparison .pretty directory"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "对比 .pretty 目录"
 
 #: kicad/cli/command_fp_export.h:32 kicad/cli/command_sym_export.h:33
 msgid "Export utilities (svg)"
@@ -41805,11 +41593,11 @@ msgstr "DPI 分辨率 (默认: 300)"
 
 #: kicad/cli/command_gerber_convert_png.cpp:61
 msgid "Output width in pixels (overrides DPI)"
-msgstr "输出宽度 (像素, 重写 DPI)"
+msgstr "输出宽度 (像素, 覆写 DPI)"
 
 #: kicad/cli/command_gerber_convert_png.cpp:67
 msgid "Output height in pixels (overrides DPI)"
-msgstr "输出高度 (像素, 重写 DPI)"
+msgstr "输出高度 (像素, 覆写 DPI)"
 
 #: kicad/cli/command_gerber_convert_png.cpp:74
 msgid "Use transparent background (default)"
@@ -42148,20 +41936,12 @@ msgid "Diff two .kicad_pcb files and emit JSON, text, PNG, or SVG"
 msgstr "比较两个 .kicad_pcb 文件的差异并输出 JSON、文本、PNG 或 SVG"
 
 #: kicad/cli/command_pcb_diff.cpp:29
-#, fuzzy
 msgid "Reference PCB file"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "参考 PCB 文件"
 
 #: kicad/cli/command_pcb_diff.cpp:30
-#, fuzzy
 msgid "Comparison PCB file"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "对比 PCB 文件"
 
 #: kicad/cli/command_pcb_downgrade.cpp:39
 msgid "Export a copy of the board readable by an older KiCad version"
@@ -42732,20 +42512,12 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: kicad/cli/command_pcb_export_idf.cpp:60
-#, fuzzy
 msgid "User-specified board origin X"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "用户指定的电路板原点 X"
 
 #: kicad/cli/command_pcb_export_idf.cpp:66
-#, fuzzy
 msgid "User-specified board origin Y"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "用户指定的电路板原点 Y"
 
 #: kicad/cli/command_pcb_export_idf.cpp:70
 #, fuzzy
@@ -42808,6 +42580,7 @@ msgid "Suppress footprint property popups"
 msgstr "禁止显示封装属性弹窗"
 
 #: kicad/cli/command_pcb_export_pdf.cpp:195
+#, fuzzy
 msgid "Cannot use more than one mode flag\n"
 msgstr "不能同时使用多个模式\n"
 
@@ -42876,6 +42649,7 @@ msgstr "排除所有带通孔焊盘的封装 (仅 ascii 或 csv)"
 
 #: kicad/cli/command_pcb_export_pos.cpp:82
 #: pcbnew/dialogs/dialog_gen_footprint_position_file_base.cpp:110
+#, fuzzy
 msgid "Exclude all footprints with the Do Not Populate flag set"
 msgstr "排除所有设置了 '不作装配 (DNP)' 特性的封装"
 
@@ -43223,20 +42997,12 @@ msgid "Diff two .kicad_sch files and emit JSON, text, PNG, or SVG"
 msgstr "比较两个 .kicad_sch 文件的差异并输出 JSON、文本、PNG 或 SVG"
 
 #: kicad/cli/command_sch_diff.cpp:29
-#, fuzzy
 msgid "Reference schematic file"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "参考原理图文件"
 
 #: kicad/cli/command_sch_diff.cpp:30
-#, fuzzy
 msgid "Comparison schematic file"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "对比原理图文件"
 
 #: kicad/cli/command_sch_downgrade.cpp:38
 msgid ""
@@ -43397,20 +43163,12 @@ msgid "Diff two .kicad_sym symbol libraries"
 msgstr "比较两个 .kicad_sym 符号库的差异"
 
 #: kicad/cli/command_sym_diff.cpp:29
-#, fuzzy
 msgid "Reference .kicad_sym file"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "参考 .kicad_sym 文件"
 
 #: kicad/cli/command_sym_diff.cpp:30
-#, fuzzy
 msgid "Comparison .kicad_sym file"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "对比 .kicad_sym 文件"
 
 #: kicad/cli/command_sym_export_svg.cpp:44
 msgid "Exports the symbol or entire symbol library to SVG"
@@ -43608,12 +43366,8 @@ msgid "<value set at runtime>"
 msgstr "<运行时设置值>"
 
 #: kicad/dialogs/dialog_executecommand_job_settings_base.cpp:64
-#, fuzzy
 msgid "Expanded command:"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "展开后的命令:"
 
 #: kicad/dialogs/dialog_executecommand_job_settings_base.cpp:88
 msgid "Record output messages"
@@ -43660,12 +43414,8 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: kicad/dialogs/dialog_export_older_version.cpp:97
-#, fuzzy
 msgid "Choose a destination folder."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "请选择目标文件夹。"
 
 #: kicad/dialogs/dialog_export_older_version_base.cpp:25
 #, fuzzy
@@ -46011,32 +45761,20 @@ msgid "Bottom right"
 msgstr "右下"
 
 #: pagelayout_editor/pl_properties.cpp:125
-#, fuzzy
 msgid "All pages"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "所有页面"
 
 #: pagelayout_editor/pl_properties.cpp:126
 msgid "First page only"
 msgstr "仅第一页"
 
 #: pagelayout_editor/pl_properties.cpp:127
-#, fuzzy
 msgid "Subsequent pages"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "后续页面"
 
 #: pagelayout_editor/pl_properties.cpp:178
-#, fuzzy
 msgid "Page Option"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "页面选项"
 
 #: pagelayout_editor/pl_properties.cpp:188
 #, fuzzy
@@ -50309,23 +50047,15 @@ msgstr "%s 需要一条直线和一条曲线, 或两个圆弧或圆。单击它�
 
 #: pcbnew/constraints/pcb_constraint.cpp:192
 msgid "start"
-msgstr "开始"
+msgstr "起点"
 
 #: pcbnew/constraints/pcb_constraint.cpp:193
-#, fuzzy
 msgid "end"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "终点"
 
 #: pcbnew/constraints/pcb_constraint.cpp:194
-#, fuzzy
 msgid "mid"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "中点"
 
 #: pcbnew/constraints/pcb_constraint.cpp:195
 msgid "center"
@@ -50336,84 +50066,44 @@ msgid "radius"
 msgstr "半径"
 
 #: pcbnew/constraints/pcb_constraint.cpp:197
-#, fuzzy
 msgid "vertex"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "顶点"
 
 #: pcbnew/constraints/pcb_constraint.cpp:208
-#, fuzzy
 msgid "Coincident"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "重合"
 
 #: pcbnew/constraints/pcb_constraint.cpp:211 pcbnew/tools/pcb_actions.cpp:68
-#, fuzzy
 msgid "Parallel"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "平行"
 
 #: pcbnew/constraints/pcb_constraint.cpp:212 pcbnew/tools/pcb_actions.cpp:78
-#, fuzzy
 msgid "Perpendicular"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "垂直"
 
 #: pcbnew/constraints/pcb_constraint.cpp:213 pcbnew/tools/pcb_actions.cpp:98
-#, fuzzy
 msgid "Collinear"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "共线"
 
 #: pcbnew/constraints/pcb_constraint.cpp:214
-#, fuzzy
 msgid "Symmetric"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "对称"
 
 #: pcbnew/constraints/pcb_constraint.cpp:215
-#, fuzzy
 msgid "Equal length"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "等长"
 
 #: pcbnew/constraints/pcb_constraint.cpp:216
-#, fuzzy
 msgid "Equal radius"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "等半径"
 
 #: pcbnew/constraints/pcb_constraint.cpp:217
-#, fuzzy
 msgid "Point on line"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "点在线上"
 
 #: pcbnew/constraints/pcb_constraint.cpp:218
-#, fuzzy
 msgid "Midpoint"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "中点"
 
 #: pcbnew/constraints/pcb_constraint.cpp:219
 msgid "Fixed position"
@@ -50425,44 +50115,24 @@ msgid "Fixed length"
 msgstr "固定长度"
 
 #: pcbnew/constraints/pcb_constraint.cpp:221 pcbnew/tools/pcb_actions.cpp:158
-#, fuzzy
 msgid "Concentric"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "同心"
 
 #: pcbnew/constraints/pcb_constraint.cpp:222
-#, fuzzy
 msgid "Fixed radius"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "固定半径"
 
 #: pcbnew/constraints/pcb_constraint.cpp:223
-#, fuzzy
 msgid "Angular dimension"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "角度标注"
 
 #: pcbnew/constraints/pcb_constraint.cpp:224 pcbnew/tools/pcb_actions.cpp:118
-#, fuzzy
 msgid "Tangent"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "相切"
 
 #: pcbnew/constraints/pcb_constraint.cpp:225
-#, fuzzy
 msgid "Arc angle"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "圆弧角度"
 
 #: pcbnew/constraints/pcb_constraint.cpp:226
 #: pcbnew/constraints/pcb_constraint.cpp:229 pcbnew/pad.cpp:3645
@@ -51335,12 +51005,8 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: pcbnew/dialogs/dialog_constraint_value_base.h:46
-#, fuzzy
 msgid "Constraint Value"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "约束值"
 
 #: pcbnew/dialogs/dialog_copper_zones.cpp:116
 msgid "Legacy Teardrop Properties"
@@ -52290,12 +51956,8 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: pcbnew/dialogs/dialog_drill_groups_base.cpp:73
-#, fuzzy
 msgid "Mark:"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "标记:"
 
 #: pcbnew/dialogs/dialog_drill_groups_base.cpp:77
 msgid "Letter"
@@ -52316,28 +51978,16 @@ msgid "Shape:"
 msgstr "焊盘形状:"
 
 #: pcbnew/dialogs/dialog_drill_groups_base.cpp:90
-#, fuzzy
 msgid "Letter:"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "字母:"
 
 #: pcbnew/dialogs/dialog_drill_groups_base.cpp:110
-#, fuzzy
 msgid "Flash on Canvas"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "在画布上闪烁显示"
 
 #: pcbnew/dialogs/dialog_drill_groups_base.h:67
-#, fuzzy
 msgid "Drill Groups"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "钻孔组"
 
 #: pcbnew/dialogs/dialog_enum_pads_base.cpp:19
 msgid "Pad names are restricted to 4 characters (including number)."
@@ -52405,7 +52055,7 @@ msgstr "更新制造特性"
 
 #: pcbnew/dialogs/dialog_exchange_footprints.cpp:74
 msgid "Update clearance overrides"
-msgstr "更新间距重写"
+msgstr "更新间距覆写"
 
 #: pcbnew/dialogs/dialog_exchange_footprints.cpp:75
 msgid "Update 3D models"
@@ -52505,7 +52155,7 @@ msgstr "更新/重置 制造特性"
 
 #: pcbnew/dialogs/dialog_exchange_footprints_base.cpp:139
 msgid "Update/reset clearance overrides"
-msgstr "更新/重置 间距重写"
+msgstr "更新/重置 间距覆写"
 
 #: pcbnew/dialogs/dialog_exchange_footprints_base.cpp:142
 msgid "Update/reset 3D models"
@@ -52712,12 +52362,8 @@ msgid "Output units:"
 msgstr "输出单位:"
 
 #: pcbnew/dialogs/dialog_export_idf_base.cpp:59
-#, fuzzy
 msgid "Coordinate Origin"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "坐标原点"
 
 #: pcbnew/dialogs/dialog_export_idf_base.cpp:66
 #: pcbnew/dialogs/dialog_export_step_base.cpp:189
@@ -52759,12 +52405,8 @@ msgid "Y position:"
 msgstr "Y 坐标:"
 
 #: pcbnew/dialogs/dialog_export_idf_base.cpp:132
-#, fuzzy
 msgid "Component options"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "元件选项"
 
 #: pcbnew/dialogs/dialog_export_idf_base.cpp:134
 #: pcbnew/dialogs/dialog_export_step_base.cpp:250
@@ -52861,12 +52503,8 @@ msgid "8.1"
 msgstr "8.1"
 
 #: pcbnew/dialogs/dialog_export_odbpp_base.cpp:91
-#, fuzzy
 msgid "Refill zones before export"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "导出前重填填充区"
 
 #: pcbnew/dialogs/dialog_export_odbpp_base.cpp:93
 #, fuzzy
@@ -53893,7 +53531,7 @@ msgstr "跳线组:"
 
 #: pcbnew/dialogs/dialog_footprint_properties_base.cpp:397
 msgid "Clearance Overrides && Pad Connections"
-msgstr "间距重写与焊盘连接"
+msgstr "间距覆写与焊盘连接"
 
 #: pcbnew/dialogs/dialog_footprint_properties_base.cpp:410
 msgid ""
@@ -54060,7 +53698,7 @@ msgstr "不会产生\"缺失外框\"的 DRC 违规"
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:993
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:1107
 msgid "Clearance Overrides"
-msgstr "间距重写"
+msgstr "间距覆写"
 
 #: pcbnew/dialogs/dialog_footprint_properties_fp_editor_base.cpp:467
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:895
@@ -54381,6 +54019,7 @@ msgid "Exclude all footprints with through hole pads"
 msgstr "排除具有通孔焊盘的所有封装"
 
 #: pcbnew/dialogs/dialog_gen_footprint_position_file_base.cpp:113
+#, fuzzy
 msgid "Exclude all footprints with the Exclude from BOM flag set"
 msgstr "排除所有被标记为「从物料清单中移除」的封装"
 
@@ -55538,12 +55177,8 @@ msgid "Via hole:"
 msgstr "过孔孔径:"
 
 #: pcbnew/dialogs/dialog_microvia_stack_base.cpp:82
-#, fuzzy
 msgid "Use netclass values"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "使用网络类值"
 
 #: pcbnew/dialogs/dialog_microvia_stack_base.cpp:91
 #: pcbnew/generators/pcb_via_stack.cpp:1679
@@ -55561,12 +55196,8 @@ msgstr "盖孔"
 
 #: pcbnew/dialogs/dialog_microvia_stack_base.cpp:100
 #: pcbnew/dialogs/dialog_via_stitch_properties_base.cpp:80
-#, fuzzy
 msgid "Pitch:"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "间距:"
 
 #: pcbnew/dialogs/dialog_microvia_stack_base.h:64
 #: pcbnew/generators/pcb_via_stack.cpp:75 pcbnew/generators/pcb_via_stack.h:63
@@ -57678,7 +57309,7 @@ msgstr ""
 #: pcbnew/dialogs/dialog_shape_properties.cpp:498
 #, c-format
 msgid "Invalid Arc with radius %f and angle %f."
-msgstr "半径为 %f 且度数为 %f 的无效弧线。"
+msgstr "半径为 %f 且度数为 %f 的无效圆弧。"
 
 #: pcbnew/dialogs/dialog_shape_properties.cpp:743
 #: pcbnew/dialogs/dialog_shape_properties.cpp:821
@@ -58248,7 +57879,7 @@ msgstr "配置"
 
 #: pcbnew/dialogs/dialog_via_stitch_properties_base.cpp:105
 msgid "Mode:"
-msgstr "模式："
+msgstr "模式:"
 
 #: pcbnew/dialogs/dialog_via_stitch_properties_base.cpp:110
 #: pcbnew/generators/pcb_via_stitch.cpp:1737
@@ -58554,12 +58185,8 @@ msgstr ""
 
 #: pcbnew/dialogs/panel_drill_chart_options_base.cpp:65
 #: pcbnew/dialogs/panel_setup_drill_chart_base.cpp:27
-#, fuzzy
 msgid "Drill operation"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "钻孔操作"
 
 #: pcbnew/dialogs/panel_drill_chart_options_base.cpp:65
 #: pcbnew/dialogs/panel_setup_drill_chart_base.cpp:27
@@ -59552,7 +59179,7 @@ msgid ""
 "to approximate it.  Smaller values produce smoother graphics at the expense "
 "of performance."
 msgstr ""
-"弧线或圆与用来逼近它的线段之间允许的最大偏差。数值越小, 图形越平滑, 但会降低"
+"圆弧或圆与用来逼近它的线段之间允许的最大偏差。数值越小, 图形越平滑, 但会降低"
 "性能。"
 
 #: pcbnew/dialogs/panel_setup_constraints_base.cpp:415
@@ -59633,12 +59260,8 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: pcbnew/dialogs/panel_setup_drill_chart_base.cpp:43
-#, fuzzy
 msgid "Default marks:"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "默认标记:"
 
 #: pcbnew/dialogs/panel_setup_drill_chart_base.cpp:47
 #, fuzzy
@@ -59677,12 +59300,8 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: pcbnew/dialogs/panel_setup_drill_chart_base.cpp:89
-#, fuzzy
 msgid "Close and Edit Drill Groups..."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "关闭并编辑钻孔组..."
 
 #: pcbnew/dialogs/panel_setup_formatting_base.cpp:56
 msgid "When Adding Footprints to Board"
@@ -61465,7 +61084,7 @@ msgstr "过孔传播"
 
 #: pcbnew/dialogs/panel_setup_tuning_profile_info_base.cpp:269
 msgid "Via delay overrides:"
-msgstr "过孔时延重写:"
+msgstr "过孔时延覆写:"
 
 #: pcbnew/dialogs/panel_setup_tuning_profile_info_base.cpp:286
 msgid "Signal Layer From"
@@ -61563,8 +61182,9 @@ msgid "Thermal spoke width cannot be smaller than the minimum width."
 msgstr "散热引线宽度不能小于最小宽度。"
 
 #: pcbnew/dialogs/panel_zone_properties.cpp:482
+#, fuzzy
 msgid "All zone layers already overridden."
-msgstr "所有填充区板层均已重写。"
+msgstr "所有填充区板层均已覆写。"
 
 #: pcbnew/dialogs/panel_zone_properties.cpp:505
 msgid "<no net> will result in an isolated copper island."
@@ -61640,7 +61260,7 @@ msgstr "间距与焊盘连接"
 
 #: pcbnew/dialogs/panel_zone_properties_base.cpp:189
 msgid "Display Overrides"
-msgstr "显示重写"
+msgstr "显示覆写"
 
 #: pcbnew/dialogs/panel_zone_properties_base.cpp:200
 msgid "Hatched fill"
@@ -61648,7 +61268,7 @@ msgstr "栅格填充"
 
 #: pcbnew/dialogs/panel_zone_properties_base.cpp:264
 msgid "Hatch offset overrides:"
-msgstr "阴影偏移重写:"
+msgstr "阴影偏移覆写:"
 
 #: pcbnew/dialogs/panel_zone_properties_base.cpp:325
 msgid "Hatched Fill"
@@ -61768,12 +61388,8 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: pcbnew/downgrade/board_downgrade.cpp:2602
-#, fuzzy
 msgid "Geometric constraints"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "几何约束"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2603
 #, fuzzy
@@ -61950,12 +61566,8 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: pcbnew/downgrade/board_downgrade.cpp:2683
-#, fuzzy
 msgid "Footprint overall height"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "封装总高度"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2684
 #, fuzzy
@@ -62047,12 +61659,8 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: pcbnew/downgrade/board_downgrade.cpp:2702
-#, fuzzy
 msgid "Jumper pad groups"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "跳线焊盘组"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2703
 #, fuzzy
@@ -62168,12 +61776,8 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: pcbnew/downgrade/board_downgrade.cpp:2760
-#, fuzzy
 msgid "Hatched copper fills"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "影线铜箔填充"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2761
 #, fuzzy
@@ -62184,12 +61788,8 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: pcbnew/downgrade/board_downgrade.cpp:2778
-#, fuzzy
 msgid "PCB points"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "PCB 点"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2779
 #, fuzzy
@@ -62200,12 +61800,8 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: pcbnew/downgrade/board_downgrade.cpp:2781
-#, fuzzy
 msgid "Via protection"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "过孔保护"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2782
 #, fuzzy
@@ -62248,20 +61844,12 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: pcbnew/downgrade/board_downgrade.cpp:2790
-#, fuzzy
 msgid "Knockout text boxes"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "反显文本框"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2791
-#, fuzzy
 msgid "Drawn as plain text boxes."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "绘制为普通文本框。"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2794
 #, fuzzy
@@ -62282,20 +61870,12 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: pcbnew/downgrade/board_downgrade.cpp:2799
-#, fuzzy
 msgid "Knockout table cells"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "反显表格单元格"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2800
-#, fuzzy
 msgid "Drawn as plain cells."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "绘制为普通单元格。"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2803
 #, fuzzy
@@ -62358,12 +61938,8 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: pcbnew/downgrade/board_downgrade.cpp:2813
-#, fuzzy
 msgid "Scaled footprints"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "缩放的封装"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2814
 #, fuzzy
@@ -62391,12 +61967,8 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: pcbnew/downgrade/board_downgrade.cpp:2840
-#, fuzzy
 msgid "PNG plot selection"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "PNG 绘制格式"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2841
 #, fuzzy
@@ -62563,7 +62135,7 @@ msgstr "net tie"
 #: pcbnew/drc/drc_engine.cpp:1196 pcbnew/drc/drc_engine.cpp:1206
 #, c-format
 msgid "Local override on %s; clearance: %s."
-msgstr "%s 上的局部重写; 间距: %s。"
+msgstr "%s 上的局部覆写; 间距: %s。"
 
 #: pcbnew/drc/drc_engine.cpp:1221 pcbnew/drc/drc_engine.cpp:2152
 msgid "board minimum"
@@ -62606,17 +62178,17 @@ msgstr "%s 最小线宽: %s。"
 #: pcbnew/drc/drc_engine.cpp:1332
 #, c-format
 msgid "Local override on %s; solder mask expansion: %s."
-msgstr "%s 上的局部重写; 阻焊扩展: %s。"
+msgstr "%s 上的局部覆写; 阻焊扩展: %s。"
 
 #: pcbnew/drc/drc_engine.cpp:1360
 #, c-format
 msgid "Local override on %s; solder paste absolute clearance: %s."
-msgstr "%s 上的局部重写; 锡膏绝对间距: %s。"
+msgstr "%s 上的局部覆写; 锡膏绝对间距: %s。"
 
 #: pcbnew/drc/drc_engine.cpp:1388
 #, c-format
 msgid "Local override on %s; solder paste relative clearance: %s."
-msgstr "%s 上的局部重写; 锡膏相对间距: %s。"
+msgstr "%s 上的局部覆写; 锡膏相对间距: %s。"
 
 #: pcbnew/drc/drc_engine.cpp:1400
 #, c-format
@@ -63274,7 +62846,7 @@ msgstr "规则: %s"
 
 #: pcbnew/drc/drc_item.cpp:621
 msgid "Local override"
-msgstr "局部重写"
+msgstr "局部覆写"
 
 #: pcbnew/drc/drc_rule.h:175
 #, c-format
@@ -63648,12 +63220,12 @@ msgstr "焊盘 %s"
 #: pcbnew/drc/drc_test_provider_library_parity.cpp:269
 #, c-format
 msgid "%s has clearance override."
-msgstr "%s 存在 '间距'重写。"
+msgstr "%s 存在 '间距'覆写。"
 
 #: pcbnew/drc/drc_test_provider_library_parity.cpp:276
 #, c-format
 msgid "%s has solder mask expansion override."
-msgstr "%s 存在 '阻焊扩展' 重写。"
+msgstr "%s 存在 '阻焊扩展' 覆写。"
 
 #: pcbnew/drc/drc_test_provider_library_parity.cpp:284
 #: pcbnew/drc/drc_test_provider_library_parity.cpp:291
@@ -65209,12 +64781,8 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: pcbnew/drc/rule_editor/panel_drc_rule_editor.cpp:122
-#, fuzzy
 msgid "Layers this rule applies to"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "此规则适用的板层"
 
 #: pcbnew/drc/rule_editor/panel_drc_rule_editor.cpp:444
 msgid "Rule name must be unique."
@@ -65284,12 +64852,8 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: pcbnew/drill/drill_chart_template.cpp:40
-#, fuzzy
 msgid "Drill diameter"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "钻孔直径"
 
 #: pcbnew/drill/drill_chart_template.cpp:41
 #, fuzzy
@@ -65447,12 +65011,8 @@ msgid "Template is not a JSON object."
 msgstr "模板不是 JSON 对象。"
 
 #: pcbnew/drill/drill_chart_template.cpp:243
-#, fuzzy
 msgid "Template has no usable columns."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "模板没有可用的列。"
 
 #: pcbnew/edit_zone_helpers.cpp:41
 msgid "Edit copper-thieving parameters in the Properties panel."
@@ -66905,12 +66465,8 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: pcbnew/generators/pcb_via_stack.cpp:1641
-#, fuzzy
 msgid "End Layer"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "终止层"
 
 #: pcbnew/generators/pcb_via_stack.cpp:1653
 msgid "Use Netclass Values"
@@ -67224,11 +66780,11 @@ msgstr "间隙大小:"
 
 #: pcbnew/microwave/microwave_footprint.cpp:59
 msgid "Stub Size:"
-msgstr "短截线尺寸:"
+msgstr "Stub 尺寸:"
 
 #: pcbnew/microwave/microwave_footprint.cpp:66
 msgid "Arc Stub Radius Value:"
-msgstr "弧线短截线半径值:"
+msgstr "弧形 Stub 半径值:"
 
 #: pcbnew/microwave/microwave_footprint.cpp:77
 #: pcbnew/microwave/microwave_footprint.cpp:92
@@ -68907,12 +68463,8 @@ msgid "%s field of %s (%s)"
 msgstr "%2$s 的字段 %1$s (%3$s)"
 
 #: pcbnew/pcb_generated_table.cpp:445
-#, fuzzy
 msgid "Table Generator"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "表格生成器"
 
 #: pcbnew/pcb_generated_table.cpp:451
 #, fuzzy
@@ -70827,12 +70379,8 @@ msgid "Failed to save IPC-2581 data to buffer."
 msgstr "无法将 IPC-2581 数据保存到缓存。"
 
 #: pcbnew/pcb_io/ipc2581/pcb_io_ipc2581.cpp:4912
-#, fuzzy
 msgid "Finishing"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "正在完成"
 
 #: pcbnew/pcb_io/kicad_legacy/pcb_io_kicad_legacy.cpp:632
 #, c-format
@@ -74539,12 +74087,8 @@ msgid "Select a footprint to diff with its library equivalent."
 msgstr "请先选择一个封装, 再将其与其对应的库封装进行比较。"
 
 #: pcbnew/tools/board_inspection_tool.cpp:1963
-#, fuzzy
 msgid "Choose Board to Compare With"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "选择要比较的电路板"
 
 #: pcbnew/tools/board_inspection_tool.cpp:1989
 #, fuzzy
@@ -74717,7 +74261,7 @@ msgstr "创建线条"
 
 #: pcbnew/tools/convert_tool.cpp:1364
 msgid "Create Arc"
-msgstr "创建弧线"
+msgstr "创建圆弧"
 
 #: pcbnew/tools/diff_phase_skew_tool.cpp:845
 msgid "Net A Name"
@@ -74905,7 +74449,7 @@ msgstr "某些走线段无法进行圆角处理。"
 
 #: pcbnew/tools/edit_tool.cpp:1655
 msgid "Arc radius:"
-msgstr "弧线, 半径:"
+msgstr "圆弧, 半径:"
 
 #: pcbnew/tools/edit_tool.cpp:1660
 msgid "Add slots in acute corners"
@@ -75120,12 +74664,8 @@ msgid "Error renaming footprint"
 msgstr "重命名封装出错"
 
 #: pcbnew/tools/footprint_editor_control.cpp:641
-#, fuzzy
 msgid "No footprint to export"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "没有可导出的封装。"
 
 #: pcbnew/tools/footprint_editor_control.cpp:678
 #, fuzzy
@@ -75365,7 +74905,7 @@ msgstr "部分项目无法进行外扩。"
 
 #: pcbnew/tools/match_properties.cpp:58
 msgid "Tracks and Arcs"
-msgstr "走线和弧线"
+msgstr "走线和圆弧"
 
 #: pcbnew/tools/match_properties.cpp:63
 msgid "Text Boxes"
@@ -75388,20 +74928,12 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: pcbnew/tools/match_properties.cpp:71
-#, fuzzy
 msgid "Reference Images"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "参考图像"
 
 #: pcbnew/tools/match_properties.cpp:242
-#, fuzzy
 msgid "Common to Several Kinds"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "多种类型通用"
 
 #: pcbnew/tools/match_properties.cpp:441
 #, fuzzy
@@ -75581,12 +75113,8 @@ msgstr ""
 #: pcbnew/tools/multichannel_tool.cpp:1953
 #: pcbnew/tools/multichannel_tool.cpp:2551
 #: pcbnew/tools/multichannel_tool.cpp:2627
-#, fuzzy
 msgid "Repeat Layout"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "复刻布局"
 
 #: pcbnew/tools/multichannel_tool.cpp:1961
 #, c-format, fuzzy
@@ -75942,12 +75470,8 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: pcbnew/tools/pcb_actions.cpp:198
-#, fuzzy
 msgid "Fix in Place..."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "固定在原位..."
 
 #: pcbnew/tools/pcb_actions.cpp:199
 #, fuzzy
@@ -75959,12 +75483,8 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: pcbnew/tools/pcb_actions.cpp:208
-#, fuzzy
 msgid "Coincident..."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "重合..."
 
 #: pcbnew/tools/pcb_actions.cpp:209
 #, fuzzy
@@ -75975,12 +75495,8 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: pcbnew/tools/pcb_actions.cpp:218
-#, fuzzy
 msgid "Point on Line..."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "点在线上..."
 
 #: pcbnew/tools/pcb_actions.cpp:219
 #, fuzzy
@@ -75991,12 +75507,8 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: pcbnew/tools/pcb_actions.cpp:228
-#, fuzzy
 msgid "Midpoint..."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "中点..."
 
 #: pcbnew/tools/pcb_actions.cpp:229
 #, fuzzy
@@ -76007,12 +75519,8 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: pcbnew/tools/pcb_actions.cpp:238
-#, fuzzy
 msgid "Symmetric..."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "对称..."
 
 #: pcbnew/tools/pcb_actions.cpp:239
 #, fuzzy
@@ -76080,11 +75588,11 @@ msgstr "从选区创建图线"
 
 #: pcbnew/tools/pcb_actions.cpp:307
 msgid "Create Arc from Selection"
-msgstr "从选区创建弧线"
+msgstr "从选区创建圆弧"
 
 #: pcbnew/tools/pcb_actions.cpp:308
 msgid "Creates an arc from the selected line segment"
-msgstr "根据所选线段创建弧线"
+msgstr "根据所选线段创建圆弧"
 
 #: pcbnew/tools/pcb_actions.cpp:314
 msgid "Create Tracks from Selection"
@@ -76167,12 +75675,8 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: pcbnew/tools/pcb_actions.cpp:527
-#, fuzzy
 msgid "Drill Groups..."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "钻孔组..."
 
 #: pcbnew/tools/pcb_actions.cpp:528
 #, fuzzy
@@ -76540,7 +76044,7 @@ msgstr "将走线切换到上一个启用的铜层"
 
 #: pcbnew/tools/pcb_actions.cpp:1138
 msgid "Adds arcs tangent to the selected straight track segments"
-msgstr "添加与所选直线走线段相切的弧线"
+msgstr "添加与所选直线走线段相切的圆弧"
 
 #: pcbnew/tools/pcb_actions.cpp:1143
 msgid "Fillet Lines..."
@@ -76895,19 +76399,19 @@ msgstr "为微波应用创建指定长度的高频设计间隙"
 
 #: pcbnew/tools/pcb_actions.cpp:1524
 msgid "Draw Microwave Stubs"
-msgstr "绘制微波短截线 (Stub)"
+msgstr "绘制微波 Stub"
 
 #: pcbnew/tools/pcb_actions.cpp:1525
 msgid "Create stub of specified length for microwave applications"
-msgstr "为微波应用创建指定长度的高频设计短截线 (Stub)"
+msgstr "为微波应用创建指定长度的 Stub"
 
 #: pcbnew/tools/pcb_actions.cpp:1533
 msgid "Draw Microwave Arc Stubs"
-msgstr "绘制微波弧形短截线 (Stub)"
+msgstr "绘制微波弧形 Stub"
 
 #: pcbnew/tools/pcb_actions.cpp:1534
 msgid "Create stub (arc) of specified size for microwave applications"
-msgstr "为微波应用创建指定尺寸的高频设计短截线 (弧线)"
+msgstr "为微波应用创建指定尺寸的 Stub"
 
 #: pcbnew/tools/pcb_actions.cpp:1542
 msgid "Draw Microwave Polygonal Shapes"
@@ -76999,20 +76503,12 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: pcbnew/tools/pcb_actions.cpp:1627
-#, fuzzy
 msgid "Add a Paste Aperture Pad"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "添加锡膏开窗焊盘"
 
 #: pcbnew/tools/pcb_actions.cpp:1628
-#, fuzzy
 msgid "Add a paste aperture pad"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "添加锡膏开窗焊盘"
 
 #: pcbnew/tools/pcb_actions.cpp:1637
 msgid "Edit Pad as Graphic Shapes"
@@ -78624,7 +78120,7 @@ msgstr "分割线段"
 
 #: pcbnew/tools/pcb_point_editor.cpp:3923
 msgid "Split Arc"
-msgstr "切分弧线"
+msgstr "切分圆弧"
 
 #: pcbnew/tools/pcb_point_editor.cpp:4009
 msgid "Remove Zone Corner"
