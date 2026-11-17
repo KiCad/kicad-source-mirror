@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: KiCad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:00-0700\n"
-"PO-Revision-Date: 2026-11-17 02:51+0000\n"
+"PO-Revision-Date: 2026-11-18 05:51+0000\n"
 "Last-Translator: Damjan <damjan_prerad@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Serbian <https://hosted.weblate.org/projects/kicad/v10/sr/>\n"
 "Language: sr\n"
@@ -19205,14 +19205,12 @@ msgid "Successfully saved schematic file using the latest format\n"
 msgstr "Датотека електричне шеме је успешно сачувана у најновијем формату.\n"
 
 #: eeschema/eeschema_settings.cpp:72 eeschema/tools/sch_actions.cpp:1064
-#, fuzzy
 msgid "Net Navigator"
 msgstr "Навигатор мрежа"
 
 #: eeschema/eeschema_settings.cpp:116 eeschema/sch_edit_frame.cpp:2078
 #: pcbnew/footprint_edit_frame.cpp:251 pcbnew/footprint_edit_frame.cpp:1053
 #: pcbnew/pcb_edit_frame.cpp:363 pcbnew/pcb_edit_frame.cpp:2047
-#, fuzzy
 msgid "Selection Filter"
 msgstr "Филтер избора"
 
@@ -19220,66 +19218,55 @@ msgstr "Филтер избора"
 #: eeschema/sch_edit_frame.cpp:2074 eeschema/sch_edit_frame.cpp:2080
 #: eeschema/tools/sch_actions.cpp:123 pcbnew/menubar_pcb_editor.cpp:225
 #: pcbnew/pcb_edit_frame.cpp:372 pcbnew/tools/pcb_actions.cpp:506
-#, fuzzy
 msgid "Design Blocks"
 msgstr "Дизајн блокови"
 
 #: eeschema/eeschema_settings.cpp:159 eeschema/menubar.cpp:188
 #: eeschema/sch_edit_frame.cpp:2081 eeschema/tools/sch_actions.cpp:130
-#, fuzzy
 msgid "Remote Symbols"
 msgstr "Удаљени симболи"
 
 #: eeschema/erc/erc.cpp:81 eeschema/erc/erc.cpp:98
-#, fuzzy
 msgid "Input Pin"
 msgstr "Улазни пин"
 
 #: eeschema/erc/erc.cpp:82 eeschema/erc/erc.cpp:99
-#, fuzzy
 msgid "Output Pin"
 msgstr "Излазни пин"
 
 #: eeschema/erc/erc.cpp:83 eeschema/erc/erc.cpp:100
 msgid "Bidirectional Pin"
-msgstr ""
+msgstr "Двосмерни пин"
 
 #: eeschema/erc/erc.cpp:84 eeschema/erc/erc.cpp:101
 msgid "Tri-State Pin"
-msgstr ""
+msgstr "Пин са три стања"
 
 #: eeschema/erc/erc.cpp:85 eeschema/erc/erc.cpp:102
-#, fuzzy
 msgid "Passive Pin"
 msgstr "Пасивни пин"
 
 #: eeschema/erc/erc.cpp:86 eeschema/erc/erc.cpp:103
-#, fuzzy
 msgid "Free Pin"
 msgstr "Слободни пин"
 
 #: eeschema/erc/erc.cpp:87 eeschema/erc/erc.cpp:104
-#, fuzzy
 msgid "Unspecified Pin"
 msgstr "Неодређени пин"
 
 #: eeschema/erc/erc.cpp:88 eeschema/erc/erc.cpp:105
-#, fuzzy
 msgid "Power Input Pin"
-msgstr "Улазни пин напајања"
+msgstr "Пин за напајање (улазни)"
 
 #: eeschema/erc/erc.cpp:89 eeschema/erc/erc.cpp:106
-#, fuzzy
 msgid "Power Output Pin"
-msgstr "Излазни пин напајања"
+msgstr "Пин за напајање (излазни)"
 
 #: eeschema/erc/erc.cpp:90 eeschema/erc/erc.cpp:107
-#, fuzzy
 msgid "Open Collector"
 msgstr "Отворени колектор"
 
 #: eeschema/erc/erc.cpp:91 eeschema/erc/erc.cpp:108
-#, fuzzy
 msgid "Open Emitter"
 msgstr "Отворени емитер"
 
@@ -19288,24 +19275,22 @@ msgid "No Connection"
 msgstr "Нема конекције"
 
 #: eeschema/erc/erc.cpp:231 pcbnew/drc/drc_test_provider_misc.cpp:464
-#, fuzzy
 msgid " (in drawing sheet)"
 msgstr " (у листу за цртање)"
 
 #: eeschema/erc/erc.cpp:463
-#, fuzzy
 msgid "Unresolved text variable in drawing sheet"
 msgstr "Неразрешена текстуална променљива у листу за цртање"
 
 #: eeschema/erc/erc.cpp:501 eeschema/erc/erc.cpp:529
 #, c-format
 msgid "Field name has leading or trailing whitespace: '%s'"
-msgstr ""
+msgstr "Назив поља садржи празнине на почетку или крају: „%s“"
 
 #: eeschema/erc/erc.cpp:586
-#, fuzzy, c-format
+#, c-format
 msgid "Different footprints assigned to %s and %s"
-msgstr "Различити отисци су додељени за %s и %s"
+msgstr "Различити отисци додељени су елементима %s и %s"
 
 #: eeschema/erc/erc.cpp:674
 #, c-format
@@ -19313,70 +19298,69 @@ msgid "Symbol %s has unplaced units %s"
 msgstr "Смибол %s садржи јединице које нису стављене %s"
 
 #: eeschema/erc/erc.cpp:718
-#, fuzzy, c-format
+#, c-format
 msgid "Symbol %s has input power pins in units %s that are not placed"
 msgstr ""
-"Симбол %s има улазне пинове напајања у јединицама %s који нису постављени"
+"Симбол %s има улазне пинове за напајање у јединицама %s које нису постављене"
 
 #: eeschema/erc/erc.cpp:724
-#, fuzzy, c-format
+#, c-format
 msgid "Symbol %s has input pins in units %s that are not placed"
-msgstr "Симбол %s има улазне пинове у јединицама %s који нису постављени"
+msgstr "Симбол %s има улазне пинове у јединицама %s које нису постављене"
 
 #: eeschema/erc/erc.cpp:730
-#, fuzzy, c-format
+#, c-format
 msgid "Symbol %s has bidirectional pins in units %s that are not placed"
-msgstr "Симбол %s има двосмерне пинове у јединицама %s који нису постављени"
+msgstr "Симбол %s има двосмерне пинове у јединицама %s који нису постављене"
 
 #: eeschema/erc/erc.cpp:753
-#, fuzzy, c-format
+#, c-format
 msgid "Netclass %s is not defined"
 msgstr "Класа мреже %s није дефинисана"
 
 #: eeschema/erc/erc.cpp:830
 #, c-format
 msgid "Label connects more than one wire at %d, %d"
-msgstr ""
+msgstr "Ознака повезује више од једне жице на координатама %d, %d"
 
 #: eeschema/erc/erc.cpp:910
-#, fuzzy, c-format
+#, c-format
 msgid "Four items connected at %d, %d"
 msgstr "Четири ставке су повезане на %d, %d"
 
 #: eeschema/erc/erc.cpp:1004
-#, fuzzy
 msgid "Pin with 'no connection' type is connected"
 msgstr "Пин типа 'без повезивања' је повезан"
 
 #: eeschema/erc/erc.cpp:1228
-#, fuzzy, c-format
+#, c-format
 msgid "Pins of type %s and %s are connected"
 msgstr "Пинови типа %s и %s су повезани"
 
 #: eeschema/erc/erc.cpp:1320
-#, fuzzy, c-format
+#, c-format
 msgid "Pin %s is connected to both %s and %s"
 msgstr "Пин %s је повезан и на %s и на %s"
 
 #: eeschema/erc/erc.cpp:1397
-#, fuzzy, c-format
+#, c-format
 msgid "Pin %s on symbol '%s' is connected to different nets: %s and %s"
 msgstr "Пин %s на симболу '%s' је повезан на различите мреже: %s и %s"
 
 #: eeschema/erc/erc.cpp:1471
-#, fuzzy, c-format
+#, c-format
 msgid "Pin %s not connected to ground net"
 msgstr "Пин %s није повезан на мрежу уземљења"
 
 #: eeschema/erc/erc.cpp:1797
 #, c-format
 msgid "The current configuration does not include the symbol library '%s'"
-msgstr ""
+msgstr "Тренутна конфигурација не садржи библиотеку симбола „%s“"
 
 #: eeschema/erc/erc.cpp:1815
-#, fuzzy, c-format
+#, c-format
 msgid "The symbol library '%s' was not found at '%s'"
-msgstr "Библиотека симбола '%s' није пронађена на '%s'"
+msgstr "Библиотека симбола „%s“ није пронађена на путањи „%s“"
 
 #: eeschema/erc/erc.cpp:1834
 #, c-format
@@ -19384,126 +19368,108 @@ msgid "Symbol '%s' not found in symbol library '%s'"
 msgstr "Смибол '%s' није пронађен у библиотеци симбола %s"
 
 #: eeschema/erc/erc.cpp:1866
-#, fuzzy, c-format
+#, c-format
 msgid "Symbol '%s' doesn't match copy in library '%s'"
 msgstr "Симбол '%s' се не подудара са копијом у библиотеци '%s'"
 
 #: eeschema/erc/erc.cpp:1921
-#, fuzzy, c-format
+#, c-format
 msgid "'%s' is not a valid footprint identifier"
 msgstr "'%s' није исправан идентификатор отиска"
 
 #: eeschema/erc/erc.cpp:1935
 #: pcbnew/drc/drc_test_provider_library_parity.cpp:1115
-#, fuzzy, c-format
+#, c-format
 msgid "The current configuration does not include the footprint library '%s'"
 msgstr "Тренутна конфигурација не укључује библиотеку отисака '%s'"
 
 #: eeschema/erc/erc.cpp:1944
 #: pcbnew/drc/drc_test_provider_library_parity.cpp:1129
-#, fuzzy, c-format
+#, c-format
 msgid "The footprint library '%s' is not enabled in the current configuration"
 msgstr "Библиотека отисака '%s' није омогућена у тренутној конфигурацији"
 
 #: eeschema/erc/erc.cpp:1953
 #: pcbnew/drc/drc_test_provider_library_parity.cpp:1180
-#, fuzzy, c-format
+#, c-format
 msgid "Footprint '%s' not found in library '%s'"
 msgstr "Отисак '%s' није пронађен у библиотеци '%s'"
 
 #: eeschema/erc/erc.cpp:2023
-#, fuzzy, c-format
+#, c-format
 msgid "Assigned footprint (%s) doesn't match footprint filters (%s)"
 msgstr "Додељени отисак (%s) се не подудара са филтерима отисака (%s)"
 
 #: eeschema/erc/erc.cpp:2189
-#, fuzzy
 msgid "Checking sheet names..."
 msgstr "Провера имена листова..."
 
 #: eeschema/erc/erc.cpp:2196
-#, fuzzy
 msgid "Checking conflicts..."
 msgstr "Провера сукоба..."
 
 #: eeschema/erc/erc.cpp:2210
-#, fuzzy
 msgid "Checking units..."
 msgstr "Провера јединица..."
 
 #: eeschema/erc/erc.cpp:2216
 #: pcbnew/drc/drc_test_provider_footprint_checks.cpp:60
-#, fuzzy
 msgid "Checking footprints..."
 msgstr "Провера отисака..."
 
 #: eeschema/erc/erc.cpp:2230
-#, fuzzy
 msgid "Checking pins..."
 msgstr "Провера пинова..."
 
 #: eeschema/erc/erc.cpp:2259
-#, fuzzy
 msgid "Checking similar labels..."
 msgstr "Провера сличних ознака..."
 
 #: eeschema/erc/erc.cpp:2268
-#, fuzzy
 msgid "Checking local and global labels..."
 msgstr "Провера локалних и глобалних ознака..."
 
 #: eeschema/erc/erc.cpp:2276
-#, fuzzy
 msgid "Checking for unresolved variables..."
 msgstr "Провера неразрешених променљивих..."
 
 #: eeschema/erc/erc.cpp:2284
-#, fuzzy
 msgid "Checking field names..."
 msgstr "Провера имена поља..."
 
 #: eeschema/erc/erc.cpp:2292
-#, fuzzy
 msgid "Checking SPICE models..."
 msgstr "Провера SPICE модела..."
 
 #: eeschema/erc/erc.cpp:2300
-#, fuzzy
 msgid "Checking no connect pins for connections..."
-msgstr "Провера да ли су пинови без повезивања повезани..."
+msgstr "Провера повезаности пинова означених као неповезани..."
 
 #: eeschema/erc/erc.cpp:2309
-#, fuzzy
 msgid "Checking for library symbol issues..."
-msgstr "Провера проблема са симболима библиотеке..."
+msgstr "Провера проблема са симболима у библиотекама..."
 
 #: eeschema/erc/erc.cpp:2317
-#, fuzzy
 msgid "Checking for footprint link issues..."
 msgstr "Провера проблема са везама отисака..."
 
 #: eeschema/erc/erc.cpp:2325
-#, fuzzy
 msgid "Checking footprint assignments against footprint filters..."
 msgstr "Провера додела отисака у односу на филтере отисака..."
 
 #: eeschema/erc/erc.cpp:2333
-#, fuzzy
 msgid "Checking for off grid pins and wires..."
 msgstr "Провера пинова и жица ван координатне мреже..."
 
 #: eeschema/erc/erc.cpp:2341
-#, fuzzy
 msgid "Checking for four way junctions..."
-msgstr "Провера четворосмерних чворова..."
+msgstr "Провера чворова са четири прикључка..."
 
 #: eeschema/erc/erc.cpp:2349
-#, fuzzy
 msgid "Checking for labels on more than one wire..."
 msgstr "Провера ознака на више од једне жице..."
 
 #: eeschema/erc/erc.cpp:2357
-#, fuzzy
 msgid "Checking for undefined netclasses..."
 msgstr "Провера недефинисаних класа мрежа..."
 
@@ -19514,68 +19480,61 @@ msgstr "Сукоби"
 #: eeschema/erc/erc_item.cpp:43 pcbnew/dialogs/panel_edit_options_base.cpp:417
 #: pcbnew/drc/drc_item.cpp:49
 msgid "Miscellaneous"
-msgstr ""
+msgstr "Остало"
 
 #: eeschema/erc/erc_item.cpp:47
 msgid "Duplicate sheet names within a given sheet"
-msgstr ""
+msgstr "Дуплирани називи листова унутар истог листа"
 
 #: eeschema/erc/erc_item.cpp:51
 msgid "Symbol pin or wire end off connection grid"
-msgstr ""
+msgstr "Пин симбола или крај жице ван мреже за повезивање"
 
 #: eeschema/erc/erc_item.cpp:55
-#, fuzzy
 msgid "Pin not connected"
 msgstr "Пин није повезан"
 
 #: eeschema/erc/erc_item.cpp:59
 msgid "Input pin not driven by any Output pins"
-msgstr ""
+msgstr "Улазни пин није повезан ни на један излазни пин"
 
 #: eeschema/erc/erc_item.cpp:63
 msgid "Input Power pin not driven by any Output Power pins"
-msgstr ""
+msgstr "Улазни пин за напајање није повезан ни на један излазни пин за напајање"
 
 #: eeschema/erc/erc_item.cpp:67
-#, fuzzy
 msgid "Duplicate pins with different nets"
 msgstr "Дуплирани пинови са различитим мрежама"
 
 #: eeschema/erc/erc_item.cpp:71 eeschema/erc/erc_item.cpp:75
 msgid "Conflict problem between pins"
-msgstr ""
+msgstr "Сукоб између пинова"
 
 #: eeschema/erc/erc_item.cpp:87
-#, fuzzy
 msgid "Mismatch between hierarchical labels and sheet pins"
 msgstr "Неслагање између хијерархијских ознака и пинова листова"
 
 #: eeschema/erc/erc_item.cpp:91
 msgid "Four connection points are joined together"
-msgstr ""
+msgstr "Спојене су четири тачке повезивања"
 
 #: eeschema/erc/erc_item.cpp:95
 msgid "Label connects more than one wire"
-msgstr ""
+msgstr "Ознака повезује више жица"
 
 #: eeschema/erc/erc_item.cpp:99
-#, fuzzy
 msgid "A pin with a \"no connection\" flag is connected"
-msgstr "Пин са ознаком \"није повезано\" је повезан"
+msgstr "Пин означен ознаком „без повезивања“ ипак је повезан"
 
 #: eeschema/erc/erc_item.cpp:103
-#, fuzzy
 msgid "Unconnected \"no connection\" flag"
-msgstr "Неповезана ознака \"није повезано\""
+msgstr "Неповезана ознака „без повезивања“"
 
 #: eeschema/erc/erc_item.cpp:107
-#, fuzzy
 msgid "Label not connected"
 msgstr "Ознака није повезана"
 
 #: eeschema/erc/erc_item.cpp:111
-#, fuzzy
 msgid "Label connected to only one pin"
 msgstr "Ознака повезана само са једним пином"
 
@@ -19592,143 +19551,123 @@ msgid "Power pin and label are similar (lower/upper case difference only)"
 msgstr ""
 
 #: eeschema/erc/erc_item.cpp:127
-#, fuzzy
 msgid "Global label only appears once in the schematic"
-msgstr "Глобална ознака се појављује само једном у шеми"
+msgstr "Глобална ознака се појављује само једном у електричној шеми"
 
 #: eeschema/erc/erc_item.cpp:131
 msgid "Local and global labels have same name"
-msgstr ""
+msgstr "Локална и глобална ознака имају исти назив"
 
 #: eeschema/erc/erc_item.cpp:135
 msgid "Local and global power symbols have same name"
-msgstr ""
+msgstr "Локални и глобални симболи напајања имају исти назив"
 
 #: eeschema/erc/erc_item.cpp:139
-#, fuzzy
 msgid "Different footprint assigned in another unit of the symbol"
-msgstr "Другачији отисак додељен у другој јединици симбола"
+msgstr "Додељен је другачији отисак у другој јединици симбола"
 
 #: eeschema/erc/erc_item.cpp:143
 msgid "Different net assigned to a shared pin in another unit of the symbol"
-msgstr ""
+msgstr "Друга мрежа је додељена заједничком пину у другој јединици симбола"
 
 #: eeschema/erc/erc_item.cpp:147
 msgid "Conflict between bus alias definitions across schematic sheets"
-msgstr ""
+msgstr "Сукоб дефиниција алијаса магистрале између листова електричне шеме"
 
 #: eeschema/erc/erc_item.cpp:151
 msgid "More than one name given to this bus or net"
-msgstr ""
+msgstr "Овој магистрали или мрежи додељено је више назива"
 
 #: eeschema/erc/erc_item.cpp:155
 msgid "Net is graphically connected to a bus but not a bus member"
-msgstr ""
+msgstr "Мрежа је графички повезана са магистралом, али није њен члан"
 
 #: eeschema/erc/erc_item.cpp:159
 msgid "Buses are graphically connected but share no bus members"
-msgstr ""
+msgstr "Магистрале су графички повезане, али немају заједничке чланове"
 
 #: eeschema/erc/erc_item.cpp:163
 msgid "Invalid connection between bus and net items"
-msgstr ""
+msgstr "Неисправна веза између елемената магистрале и мреже"
 
 #: eeschema/erc/erc_item.cpp:167
-#, fuzzy
 msgid "Ground pin not connected to ground net"
-msgstr "Пин уземљења није повезан на мрежу уземљења"
+msgstr "Пин за уземљење није повезан на мрежу уземљења"
 
 #: eeschema/erc/erc_item.cpp:171
 msgid "Pin name resembles stacked pin"
-msgstr ""
+msgstr "Назив пина подсећа на наслагани пин"
 
 #: eeschema/erc/erc_item.cpp:175
-#, fuzzy
 msgid "Field name has leading or trailing whitespace"
-msgstr "Име поља има размаке на почетку или крају"
+msgstr "Назив поља садржи размаке на почетку или крају"
 
 #: eeschema/erc/erc_item.cpp:179 pcbnew/drc/drc_item.cpp:221
 #: pcbnew/drc/drc_rule_parser.cpp:103
-#, fuzzy
 msgid "Unresolved text variable"
 msgstr "Неразрешена текстуална променљива"
 
 #: eeschema/erc/erc_item.cpp:183
-#, fuzzy
 msgid "Undefined netclass"
 msgstr "Недефинисана класа мреже"
 
 #: eeschema/erc/erc_item.cpp:187
-#, fuzzy
 msgid "SPICE model issue"
 msgstr "Проблем са SPICE моделом"
 
 #: eeschema/erc/erc_item.cpp:191
-#, fuzzy
 msgid "Wires not connected to anything"
 msgstr "Жице које нису ни на шта повезане"
 
 #: eeschema/erc/erc_item.cpp:195
-#, fuzzy
 msgid "Library symbol issue"
 msgstr "Проблем са симболом из библиотеке"
 
 #: eeschema/erc/erc_item.cpp:199
-#, fuzzy
 msgid "Symbol doesn't match copy in library"
 msgstr "Симбол се не поклапа са копијом у библиотеци"
 
 #: eeschema/erc/erc_item.cpp:203
-#, fuzzy
 msgid "Footprint link issue"
 msgstr "Проблем са везом отиска"
 
 #: eeschema/erc/erc_item.cpp:207
-#, fuzzy
 msgid "Assigned footprint doesn't match footprint filters"
 msgstr "Додељени отисак се не поклапа са филтерима отиска"
 
 #: eeschema/erc/erc_item.cpp:211
-#, fuzzy
 msgid "Symbol is not annotated"
 msgstr "Симбол није означен"
 
 #: eeschema/erc/erc_item.cpp:215
-#, fuzzy
 msgid "Symbol has more units than are defined"
 msgstr "Симбол има више јединица него што је дефинисано"
 
 #: eeschema/erc/erc_item.cpp:219
-#, fuzzy
 msgid "Symbol has units that are not placed"
 msgstr "Симбол има јединице које нису постављене"
 
 #: eeschema/erc/erc_item.cpp:223
-#, fuzzy
 msgid "Symbol has input pins that are not placed"
 msgstr "Симбол има улазне пинове који нису постављени"
 
 #: eeschema/erc/erc_item.cpp:227
-#, fuzzy
 msgid "Symbol has bidirectional pins that are not placed"
 msgstr "Симбол има двосмерне пинове који нису постављени"
 
 #: eeschema/erc/erc_item.cpp:231
-#, fuzzy
 msgid "Symbol has power input pins that are not placed"
 msgstr "Симбол има улазне пинове напајања који нису постављени"
 
 #: eeschema/erc/erc_item.cpp:235
 msgid "Units of same symbol have different values"
-msgstr ""
+msgstr "Јединице истог симбола имају различите вредности"
 
 #: eeschema/erc/erc_item.cpp:239
-#, fuzzy
 msgid "Duplicate reference designators"
 msgstr "Дуплиране референтне ознаке"
 
 #: eeschema/erc/erc_item.cpp:243
-#, fuzzy
 msgid "Bus Entry needed"
 msgstr "Потребан је улаз у магистралу"
 
@@ -19755,38 +19694,33 @@ msgid "Vertical"
 msgstr "Вертикално"
 
 #: eeschema/fields_grid_table.cpp:539 eeschema/sch_field.cpp:1756
-#, fuzzy
 msgid "Allow Autoplacement"
 msgstr "Дозволи аутоматско постављање"
 
 #: eeschema/fields_grid_table.cpp:540 eeschema/sch_field.cpp:1792
 #: eeschema/sch_item.cpp:824 eeschema/sch_item.cpp:925
-#, fuzzy
 msgid "Private"
 msgstr "Приватно"
 
 #: eeschema/files-io.cpp:131
-#, fuzzy, c-format
+#, c-format
 msgid "Schematic '%s' is already open by '%s' at '%s'."
 msgstr "Шему '%s' је већ отворио '%s' на '%s'."
 
 #: eeschema/files-io.cpp:157
-#, fuzzy, c-format
+#, c-format
 msgid "Schematic '%s' does not exist.  Do you wish to create it?"
 msgstr "Шема '%s' не постоји.  Желите ли да је креирате?"
 
 #: eeschema/files-io.cpp:181
-#, fuzzy
 msgid "Create Schematic"
 msgstr "Креирај шему"
 
 #: eeschema/files-io.cpp:182
-#, fuzzy
 msgid "Load Schematic"
 msgstr "Учитај шему"
 
 #: eeschema/files-io.cpp:249
-#, fuzzy
 msgid "Schematic file changes are unsaved"
 msgstr "Измене датотеке шеме нису сачуване"
 
@@ -19796,29 +19730,33 @@ msgid ""
 "'%s' is not a KiCad schematic file.\n"
 "Use File -> Import for non-KiCad schematic files."
 msgstr ""
+"„%s“ није KiCad датотека шеме.\n"
+"За датотеке шема које нису из KiCad-а користите „Датотека“ -> „Увези“."
 
 #: eeschema/files-io.cpp:382
 msgid ""
 "The entire schematic could not be loaded.  Errors occurred attempting to "
 "load hierarchical sheets."
 msgstr ""
+"Није било могуће учитати целу шему. Дошло је до грешака приликом покушаја "
+"учитавања хијерархијских листова."
 
 #: eeschema/files-io.cpp:390 eeschema/files-io.cpp:399
 #: eeschema/files-io.cpp:1636 eeschema/sheet.cpp:474
-#, fuzzy, c-format
+#, c-format
 msgid "Error loading schematic '%s'."
-msgstr "Грешка приликом учитавања шеме '%s'."
+msgstr "Грешка при учитавању шеме „%s”."
 
 #: eeschema/files-io.cpp:408
-#, fuzzy, c-format
+#, c-format
 msgid "Memory exhausted loading schematic '%s'."
-msgstr "Меморија је исцрпљена приликом учитавања шеме '%s'."
+msgstr "Потрошена меморија приликом учитавања шеме „%s”."
 
 #: eeschema/files-io.cpp:433 eeschema/files-io.cpp:1639
 #: eeschema/files-io.cpp:1651 eeschema/sheet.cpp:477
-#, fuzzy, c-format
+#, c-format
 msgid "Failed to load '%s'."
-msgstr "Неуспешно учитавање '%s'."
+msgstr "Учитавање „%s” није успело."
 
 #: eeschema/files-io.cpp:458
 msgid ""
@@ -19826,15 +19764,17 @@ msgid ""
 "fixed.  Please save the schematic to repair the broken file or it may not be "
 "usable with other versions of KiCad."
 msgstr ""
+"Приликом учитавања шеме пронађена је грешка која је аутоматски исправљена. "
+"Молимо вас да сачувате шему како бисте поправили оштећену датотеку; у "
+"супротном, она можда неће моћи да се користи у другим верзијама програма "
+"KiCad."
 
 #: eeschema/files-io.cpp:522
-#, fuzzy
 msgid "Illegal entry found in project file symbol library list."
 msgstr ""
-"Пронађен је недозвољен унос у листи библиотека симбола датотеке пројекта."
+"Пронађен је недозвољен унос у листи библиотека симбола у датотеци пројекта."
 
 #: eeschema/files-io.cpp:523
-#, fuzzy
 msgid "Project Load Warning"
 msgstr "Упозорење при учитавању пројекта"
 
@@ -19845,19 +19785,22 @@ msgid ""
 "\n"
 "This may cause broken symbol library links under certain conditions."
 msgstr ""
+"Библиотеке симбола дефинисане у листи библиотека симбола пројектне датотеке "
+"више нису подржане и биће уклоњене.\n"
+"\n"
+"Ово може проузроковати прекинуте везе библиотека симбола под одређеним "
+"условима."
 
 #: eeschema/files-io.cpp:530
-#, fuzzy
 msgid "Do not show this dialog again."
 msgstr "Не приказуј поново овај дијалог."
 
 #: eeschema/files-io.cpp:562
-#, fuzzy
 msgid "Legacy project cache library"
 msgstr "Застарела кеш библиотека пројекта"
 
 #: eeschema/files-io.cpp:640
-#, fuzzy, c-format
+#, c-format
 msgid "The project symbol library cache file '%s' was not found."
 msgstr "Кеш датотека библиотеке симбола пројекта '%s' није пронађена."
 
@@ -19869,9 +19812,13 @@ msgid ""
 "missing symbols, either manual recovery of the schematic or recovery of the "
 "symbol cache library file and reloading the schematic is required."
 msgstr ""
+"Под одређеним условима, ово може довести до оштећења шеме. Ако приликом "
+"отварања шеме нема недостајућих симбола, сачувајте је одмах, пре било каквих "
+"измена, како бисте спречили губитак података. Уколико недостају симболи, "
+"потребно је или ручно поправити шему, или опоравити датотеку библиотеке "
+"кешираних симбола и поново учитати шему."
 
 #: eeschema/files-io.cpp:652
-#, fuzzy
 msgid "Load Without Cache File"
 msgstr "Учитај без кеш датотеке"
 
@@ -19885,9 +19832,10 @@ msgid ""
 "This file was created by an older version of KiCad. It will be converted to "
 "the new format when saved."
 msgstr ""
+"Ова датотека је креирана помоћу старије верзије програма KiCad. Приликом "
+"чувања биће претворена у нови формат."
 
 #: eeschema/files-io.cpp:765 eeschema/files-io.cpp:1614
-#, fuzzy
 msgid "Updating connections..."
 msgstr "Ажурирање веза..."
 
@@ -19896,9 +19844,10 @@ msgid ""
 "This schematic contains symbols that have leading and/or trailing white "
 "space field names."
 msgstr ""
+"Ова шема садржи симболе чија имена поља имају празнине на почетку и/или на "
+"крају."
 
 #: eeschema/files-io.cpp:848
-#, fuzzy
 msgid "Schematic is read only."
 msgstr "Шема је само за читање."
 
@@ -19909,6 +19858,9 @@ msgid ""
 "\n"
 "Do you want to proceed?"
 msgstr ""
+"Ова операција замењује садржај тренутне шеме, који ће бити трајно изгубљен.\n"
+"\n"
+"Да ли желите да наставите?"
 
 #: eeschema/files-io.cpp:917 eeschema/import_gfx/dialog_import_gfx_sch.cpp:153
 #: eeschema/symbol_editor/symbol_editor_import_export.cpp:76
@@ -19922,21 +19874,21 @@ msgid "Import Schematic"
 msgstr "Унеси шему"
 
 #: eeschema/files-io.cpp:957
-#, fuzzy, c-format
+#, c-format
 msgid "Insufficient permissions to read file '%s'."
 msgstr "Недовољне дозволе за читање датотеке '%s'."
 
 #: eeschema/files-io.cpp:979
 #, c-format
 msgid "No loader can read the specified file: '%s'."
-msgstr ""
+msgstr "Ниједан учитавач не може да прочита наведену датотеку: „%s“."
 
 #: eeschema/files-io.cpp:1079 pagelayout_editor/files.cpp:179
 #: pagelayout_editor/files.cpp:194 pagelayout_editor/files.cpp:229
 #: pcbnew/files.cpp:1065
-#, fuzzy, c-format
+#, c-format
 msgid "File '%s' saved."
-msgstr "Датотека '%s' је сачувана."
+msgstr "Датотека „%s“ је сачувана."
 
 #: eeschema/files-io.cpp:1132 eeschema/files-io.cpp:1225
 #: kicad/import_project.cpp:111 kicad/tools/kicad_manager_control.cpp:125
@@ -19947,14 +19899,16 @@ msgid ""
 "\n"
 "Make sure you have write permissions and try again."
 msgstr ""
+"Није могуће креирати фасциклу „%s“.\n"
+"\n"
+"Проверите да ли имате дозволу за уписивање и покушајте поново."
 
 #: eeschema/files-io.cpp:1322
-#, fuzzy, c-format
+#, c-format
 msgid "Failed to save %s."
 msgstr "Неуспешно чување %s."
 
 #: eeschema/files-io.cpp:1324
-#, fuzzy
 msgid "Locked File Warning"
 msgstr "Упозорење о закључаној датотеци"
 
@@ -19963,13 +19917,14 @@ msgid ""
 "You do not have write permissions to:\n"
 "\n"
 msgstr ""
+"Немате дозволу за уписивање у:\n"
+"\n"
 
 #: eeschema/files-io.cpp:1342
 msgid "Saving will overwrite existing files."
-msgstr ""
+msgstr "Чувањем ће постојеће датотеке бити преписане."
 
 #: eeschema/files-io.cpp:1343
-#, fuzzy
 msgid "Save Warning"
 msgstr "Упозорење при чувању"
 
@@ -19978,28 +19933,27 @@ msgid ""
 "The following files will be overwritten:\n"
 "\n"
 msgstr ""
+"Следеће датотеке ће бити преписане:\n"
+"\n"
 
 #: eeschema/files-io.cpp:1347
-#, fuzzy
 msgid "Overwrite Files"
-msgstr "Препиши датотеке"
+msgstr "Преписивање датотека"
 
 #: eeschema/files-io.cpp:1348
-#, fuzzy
 msgid "Abort Project Save"
-msgstr "Прекини чување пројекта"
+msgstr "Откажи чување пројекта"
 
 #: eeschema/files-io.cpp:1647
-#, fuzzy, c-format
+#, c-format
 msgid "Unhandled exception occurred loading schematic '%s'."
 msgstr "Дошло је до необрађеног изузетка приликом учитавања шеме '%s'."
 
 #: eeschema/files-io.cpp:1724
 msgid "The current schematic has been modified.  Save changes?"
-msgstr ""
+msgstr "Тренутна електрична шема је измењена. Желите ли да сачувате измене?"
 
 #: eeschema/generate_alias_info.cpp:38 eeschema/sch_symbol.cpp:2765
-#, fuzzy
 msgid "Derived from"
 msgstr "Изведено из"
 
@@ -20130,223 +20084,191 @@ msgstr "DNP"
 
 #: eeschema/lib_symbol.cpp:2247
 msgid "Power flag differs."
-msgstr ""
+msgstr "Ознака напајања се разликује."
 
 #: eeschema/lib_symbol.cpp:2256
-#, fuzzy
 msgid "Unit count differs."
 msgstr "Број јединица се разликује."
 
 #: eeschema/lib_symbol.cpp:2295
 #: pcbnew/drc/drc_test_provider_library_parity.cpp:961
-#, fuzzy
 msgid "Graphic item count differs."
 msgstr "Број графичких ставки се разликује."
 
 #: eeschema/lib_symbol.cpp:2307
-#, fuzzy, c-format
+#, c-format
 msgid "Graphic item differs: %s; %s."
-msgstr "Графичка ставка се разликује: %s; %s."
+msgstr "Графички елемент се разликује: %s; %s."
 
 #: eeschema/lib_symbol.cpp:2323
-#, fuzzy, c-format
+#, c-format
 msgid "Extra pin in schematic symbol: %s."
-msgstr "Додатни пин у симболу шеме: %s."
+msgstr "Додатни пин у симболу електричне шеме: %s."
 
 #: eeschema/lib_symbol.cpp:2331
-#, fuzzy, c-format
+#, c-format
 msgid "Pin %s differs: %s; %s"
 msgstr "Пин %s се разликује: %s; %s"
 
 #: eeschema/lib_symbol.cpp:2346
-#, fuzzy, c-format
+#, c-format
 msgid "Missing pin in schematic symbol: %s."
 msgstr "Недостаје пин у симболу шеме: %s."
 
 #: eeschema/lib_symbol.cpp:2365
-#, fuzzy, c-format
+#, c-format
 msgid "Extra field in schematic symbol: %s."
 msgstr "Додатно поље у симболу шеме: %s."
 
 #: eeschema/lib_symbol.cpp:2398
-#, fuzzy, c-format
+#, c-format
 msgid "Field '%s' differs: %s; %s."
 msgstr "Поље '%s' се разликује: %s; %s."
 
 #: eeschema/lib_symbol.cpp:2419
-#, fuzzy, c-format
+#, c-format
 msgid "Missing field in schematic symbol: %s."
 msgstr "Недостаје поље у симболу шеме: %s."
 
 #: eeschema/lib_symbol.cpp:2429
-#, fuzzy
 msgid "Footprint filter count differs."
-msgstr "Број филтера отиска се разликује."
+msgstr "Број филтера отисака се разликује."
 
 #: eeschema/lib_symbol.cpp:2441
-#, fuzzy
 msgid "Footprint filters differ."
-msgstr "Филтери отиска се разликују."
+msgstr "Филтери отисака се разликују."
 
 #: eeschema/lib_symbol.cpp:2452
-#, fuzzy
 msgid "Symbol keywords differ."
 msgstr "Кључне речи симбола се разликују."
 
 #: eeschema/lib_symbol.cpp:2461
 msgid "Symbol pin name offsets differ."
-msgstr ""
+msgstr "Помераји назива пинова симбола се разликују."
 
 #: eeschema/lib_symbol.cpp:2472
-#, fuzzy
 msgid "Show pin names settings differ."
-msgstr "Подешавања приказа имена пинова се разликују."
+msgstr "Поставке приказа назива пинова се разликују."
 
 #: eeschema/lib_symbol.cpp:2481
-#, fuzzy
 msgid "Show pin numbers settings differ."
-msgstr "Подешавања приказа бројева пинова се разликују."
+msgstr "Поставке приказа бројева пинова се разликују."
 
 #: eeschema/lib_symbol.cpp:2490
-#, fuzzy
 msgid "Exclude from simulation settings differ."
-msgstr "Подешавања искључења из симулације се разликују."
+msgstr "Поставке изузимања из симулације се разликују."
 
 #: eeschema/lib_symbol.cpp:2499
-#, fuzzy
 msgid "Exclude from bill of materials settings differ."
-msgstr "Подешавања искључења из списка материјала се разликују."
+msgstr "Поставке изузимања из списка материјала (BOM) се разликују."
 
 #: eeschema/lib_symbol.cpp:2508
-#, fuzzy
 msgid "Exclude from board settings differ."
-msgstr "Подешавања искључења са плоче се разликују."
+msgstr "Поставке изузимања са штампане плоче се разликују."
 
 #: eeschema/lib_symbol.cpp:2517
-#, fuzzy
 msgid "Exclude from position files settings differ."
-msgstr "Подешавања искључења из датотека положаја се разликују."
+msgstr "Поставке изузимања из датотека за позиционирање се разликују."
 
 #: eeschema/lib_symbol.cpp:2759 eeschema/symbol_editor/symbol_editor.cpp:1779
 msgid "Datasheet"
 msgstr "Технички лист"
 
 #: eeschema/lib_symbol.cpp:2766
-#, fuzzy
 msgid "Symbol Definition"
 msgstr "Дефиниција симбола"
 
 #: eeschema/lib_symbol.cpp:2768
-#, fuzzy
 msgid "Define as Power Symbol"
 msgstr "Дефиниши као симбол напајања"
 
 #: eeschema/lib_symbol.cpp:2772
-#, fuzzy
 msgid "Define as Local Power Symbol"
 msgstr "Дефиниши као локални симбол напајања"
 
 #: eeschema/lib_symbol.cpp:2777
-#, fuzzy
 msgid "Pin Display"
 msgstr "Приказ пинова"
 
 #: eeschema/lib_symbol.cpp:2779
-#, fuzzy
 msgid "Show Pin Number"
 msgstr "Прикажи број пина"
 
 #: eeschema/lib_symbol.cpp:2782
-#, fuzzy
 msgid "Show Pin Name"
-msgstr "Прикажи име пина"
+msgstr "Прикажи назив пина"
 
 #: eeschema/lib_symbol.cpp:2785
-#, fuzzy
 msgid "Place Pin Names Inside"
-msgstr "Постави имена пинова унутра"
+msgstr "Постави називе пинова унутар симбола"
 
 #: eeschema/lib_symbol.cpp:2789
-#, fuzzy
 msgid "Pin Name Position Offset"
 msgstr "Помак позиције имена пина"
 
 #: eeschema/lib_symbol.cpp:2795 eeschema/tools/sch_actions.cpp:1085
-#, fuzzy
 msgid "Exclude from Simulation"
-msgstr "Искључи из симулације"
+msgstr "Изузми из симулације"
 
 #: eeschema/lib_symbol.cpp:2799 eeschema/tools/sch_actions.cpp:1091
-#, fuzzy
 msgid "Exclude from Board"
 msgstr "Искључи са плоче"
 
 #: eeschema/lib_symbol.cpp:2803 eeschema/tools/sch_actions.cpp:1079
 #: pcbnew/tools/pcb_actions.cpp:572
-#, fuzzy
 msgid "Exclude from Bill of Materials"
 msgstr "Искључи из списка материјала"
 
 #: eeschema/lib_symbol.cpp:2807 eeschema/tools/sch_actions.cpp:1097
 #: pcbnew/tools/pcb_actions.cpp:578
-#, fuzzy
 msgid "Exclude from Position Files"
 msgstr "Искључи из датотека позиција"
 
 #: eeschema/lib_symbol.cpp:2812
-#, fuzzy
 msgid "Units and Body Styles"
-msgstr "Јединице и стилови симбола"
+msgstr "Јединице и облици тела"
 
 #: eeschema/lib_symbol.cpp:2814
-#, fuzzy
 msgid "Number of Symbol Units"
 msgstr "Број јединица симбола"
 
 #: eeschema/lib_symbol.cpp:2817
-#, fuzzy
 msgid "Units are Interchangeable"
-msgstr "Јединице су заменљиве"
+msgstr "Јединице су међусобно заменљиве"
 
 #: eeschema/libraries/legacy_symbol_library.cpp:583
-#, fuzzy, c-format
+#, c-format
 msgid "Symbol library '%s' failed to load."
-msgstr "Учитавање библиотеке симбола '%s' није успело."
+msgstr "Учитавање библиотеке симбола „%s“ није успело."
 
 #: eeschema/libraries/legacy_symbol_library.cpp:605
-#, fuzzy, c-format
+#, c-format
 msgid "Error loading symbol library '%s'."
-msgstr "Грешка при учитавању библиотеке симбола '%s'."
+msgstr "Грешка при учитавању библиотеке симбола „%s“."
 
 #: eeschema/menubar.cpp:104
-#, fuzzy
 msgid "Non-KiCad Schematic..."
-msgstr "Не-KiCad шема..."
+msgstr "Електрична шема која није из KiCad-а..."
 
 #: eeschema/menubar.cpp:105
-#, fuzzy
 msgid "Footprint Assignments..."
-msgstr "Доделе отисака..."
+msgstr "Додела отисака..."
 
 #: eeschema/menubar.cpp:106 eeschema/symbol_editor/menubar_symbol_editor.cpp:71
 #: pcbnew/menubar_footprint_editor.cpp:69 pcbnew/menubar_pcb_editor.cpp:113
-#, fuzzy
 msgid "Graphics..."
 msgstr "Графика..."
 
 #: eeschema/menubar.cpp:115
-#, fuzzy
 msgid "Drawing to Clipboard"
-msgstr "Цртеж у клипборд"
+msgstr "Копирање цртежа у клипборд"
 
 #: eeschema/menubar.cpp:116 pcbnew/menubar_pcb_editor.cpp:111
 #: pcbnew/pcb_edit_frame.cpp:242
-#, fuzzy
 msgid "Netlist..."
 msgstr "Листа мрежа..."
 
 #: eeschema/menubar.cpp:117
-#, fuzzy
 msgid "Symbols..."
 msgstr "Симболи..."
 
@@ -20354,15 +20276,16 @@ msgstr "Симболи..."
 #: eeschema/symbol_editor/menubar_symbol_editor.cpp:124 kicad/menubar.cpp:194
 #: pcbnew/menubar_footprint_editor.cpp:133 pcbnew/menubar_pcb_editor.cpp:218
 msgid "Panels"
-msgstr ""
+msgstr "Панели"
 
 #: eeschema/menubar.cpp:193
 msgid ""
 "Search signed-in remote symbol providers and download verified libraries."
 msgstr ""
+"Претражи удаљене добављаче симбола са пријављеним налогом и преузми "
+"верификоване библиотеке."
 
 #: eeschema/menubar.cpp:327
-#, fuzzy
 msgid "Variants"
 msgstr "Варијанте"
 
@@ -20378,7 +20301,7 @@ msgstr "&Стави"
 #: pagelayout_editor/menubar.cpp:161 pcbnew/menubar_footprint_editor.cpp:251
 #: pcbnew/menubar_pcb_editor.cpp:484
 msgid "&Inspect"
-msgstr ""
+msgstr "&Инспекција"
 
 #: eeschema/menubar.cpp:358 gerbview/menubar.cpp:233 kicad/menubar.cpp:258
 #: pcbnew/menubar_footprint_editor.cpp:252 pcbnew/menubar_pcb_editor.cpp:485
@@ -20389,77 +20312,75 @@ msgstr "&Алатке"
 #: eeschema/symbol_editor/menubar_symbol_editor.cpp:189
 #: pagelayout_editor/menubar.cpp:162 pcbnew/menubar_footprint_editor.cpp:253
 #: pcbnew/menubar_pcb_editor.cpp:486
-#, fuzzy
 msgid "P&references"
 msgstr "По&ставке"
 
 #: eeschema/net_navigator.cpp:65
-#, fuzzy, c-format
+#, c-format
 msgid "Wire from (%s, %s) to (%s, %s)"
 msgstr "Жица од (%s, %s) до (%s, %s)"
 
 #: eeschema/net_navigator.cpp:73
-#, fuzzy, c-format
+#, c-format
 msgid "Bus from (%s, %s) to (%s, %s)"
 msgstr "Магистрала од (%s, %s) до (%s, %s)"
 
 #: eeschema/net_navigator.cpp:81
-#, fuzzy
 msgid "Graphic line not connectable"
 msgstr "Графичка линија се не може повезати"
 
 #: eeschema/net_navigator.cpp:92
-#, fuzzy, c-format
+#, c-format
 msgid "Symbol '%s' pin '%s'"
 msgstr "Симбол '%s' пин '%s'"
 
 #: eeschema/net_navigator.cpp:110
-#, fuzzy, c-format
+#, c-format
 msgid "Sheet '%s' pin '%s'"
 msgstr "Лист '%s' пин '%s'"
 
 #: eeschema/net_navigator.cpp:121
-#, fuzzy, c-format
+#, c-format
 msgid "Label '%s' at (%s, %s)"
 msgstr "Ознака '%s' на (%s, %s)"
 
 #: eeschema/net_navigator.cpp:131
-#, fuzzy, c-format
+#, c-format
 msgid "Global label '%s' at (%s, %s)"
 msgstr "Глобална ознака '%s' на (%s, %s)"
 
 #: eeschema/net_navigator.cpp:141
-#, fuzzy, c-format
+#, c-format
 msgid "Hierarchical label '%s' at (%s, %s)"
 msgstr "Хијерархијска ознака '%s' на (%s, %s)"
 
 #: eeschema/net_navigator.cpp:151
-#, fuzzy, c-format
+#, c-format
 msgid "Junction at (%s, %s)"
 msgstr "Чвор на (%s, %s)"
 
 #: eeschema/net_navigator.cpp:160
-#, fuzzy, c-format
+#, c-format
 msgid "No-Connect at (%s, %s)"
 msgstr "Без споја на (%s, %s)"
 
 #: eeschema/net_navigator.cpp:169
-#, fuzzy, c-format
+#, c-format
 msgid "Bus to wire entry from (%s, %s) to (%s, %s)"
 msgstr "Улаз магистрале у жицу од (%s, %s) до (%s, %s)"
 
 #: eeschema/net_navigator.cpp:180
-#, fuzzy, c-format
+#, c-format
 msgid "Bus to bus entry from (%s, %s) to (%s, %s)"
 msgstr "Улаз магистрале у магистралу од (%s, %s) до (%s, %s)"
 
 #: eeschema/net_navigator.cpp:191
-#, fuzzy, c-format
+#, c-format
 msgid "Netclass label '%s' at (%s, %s)"
 msgstr "Ознака класе мреже '%s' на (%s, %s)"
 
 #: eeschema/net_navigator.cpp:198
-#, fuzzy, c-format
+#, c-format
 msgid "Unhandled item type %d"
 msgstr "Необрађен тип ставке %d"
 
@@ -20475,29 +20396,28 @@ msgid "Nets"
 msgstr "Мреже"
 
 #: eeschema/netlist_exporters/netlist_exporter_allegro.cpp:52
-#, fuzzy
 msgid "Failed to create directory 'devices' ."
 msgstr "Неуспешно креирање директоријума 'devices' ."
 
 #: eeschema/netlist_exporters/netlist_exporter_allegro.cpp:408
 #: pcbnew/pcbnew_jobs_handler.cpp:1514 pcbnew/pcbnew_jobs_handler.cpp:1583
-#, fuzzy, c-format
+#, c-format
 msgid "Failed to create file '%s'.\n"
 msgstr "Неуспешно креирање датотеке '%s'.\n"
 
 #: eeschema/netlist_exporters/netlist_exporter_cadstar.cpp:130
 #: eeschema/netlist_exporters/netlist_exporter_orcadpcb2.cpp:149
 #: eeschema/netlist_exporters/netlist_exporter_pads.cpp:119
-#, fuzzy, c-format
+#, c-format
 msgid "I/O error writing netlist: %s"
-msgstr "I/O грешка при писању листе мрежа: %s"
+msgstr "Улазно-излазна грешка при уписивању листе мрежа: %s"
 
 #: eeschema/netlist_exporters/netlist_exporter_cadstar.cpp:135
 #: eeschema/netlist_exporters/netlist_exporter_orcadpcb2.cpp:155
 #: eeschema/netlist_exporters/netlist_exporter_pads.cpp:124
 #, c-format
 msgid "Formatting error writing netlist: %s"
-msgstr ""
+msgstr "Грешка при форматирању листе мрежа током уписивања: %s"
 
 #: eeschema/netlist_exporters/netlist_exporter_spice.cpp:567
 #, fuzzy, c-format
@@ -20505,9 +20425,9 @@ msgid "Could not open file '%s' to write IBIS model"
 msgstr "Није могуће отворити датотеку '%s' за упис IBIS модела"
 
 #: eeschema/netlist_exporters/netlist_exporter_spice.cpp:643
-#, fuzzy, c-format
+#, c-format
 msgid "Error in parsing model '%s', error: '%s'"
-msgstr "Грешка при рашчлањивању модела '%s', грешка: '%s'"
+msgstr "Грешка при рашчлањивању модела „%s“, грешка: „%s“"
 
 #: eeschema/netlist_exporters/netlist_exporter_spice.cpp:657
 #, c-format
@@ -20515,16 +20435,18 @@ msgid ""
 "Error in parsing model '%s', wrong number of nodes '?' in Sim.NodesFormat "
 "compared to connections"
 msgstr ""
+"Грешка при рашчлањивању модела „%s“: погрешан број чворова „?“ у пољу "
+"Sim.NodesFormat у односу на број веза"
 
 #: eeschema/netlist_exporters/netlist_exporter_spice.cpp:693
-#, fuzzy, c-format
+#, c-format
 msgid "Could not find library file '%s'"
-msgstr "Није могуће пронаћи датотеку библиотеке '%s'"
+msgstr "Није могуће пронаћи датотеку библиотеке „%s“"
 
 #: eeschema/netlist_exporters/netlist_generator.cpp:167
 #, c-format
 msgid "Command error. Return code %d."
-msgstr ""
+msgstr "Грешка при извршавању команде. Повратни код: %d."
 
 #: eeschema/netlist_exporters/netlist_generator.cpp:173
 #: eeschema/sch_plotter.cpp:229 eeschema/sch_plotter.cpp:428
@@ -20535,87 +20457,74 @@ msgstr ""
 #: pcbnew/exporters/gendrill_excellon_writer.cpp:179
 #: pcbnew/exporters/gendrill_gerber_writer.cpp:176 pcbnew/pcb_plotter.cpp:320
 msgid "Done."
-msgstr ""
+msgstr "Завршено."
 
 #: eeschema/netlist_exporters/netlist_generator.cpp:224
-#, fuzzy
 msgid "Error: duplicate sheet names. Continue?"
-msgstr "Грешка: дуплирана имена листова. Наставити?"
+msgstr "Грешка: дуплирани називи листова. Желите ли да наставите?"
 
 #: eeschema/picksymbol.cpp:129
-#, fuzzy, c-format
+#, c-format
 msgid "Symbol unit '%s' is already placed (on sheet '%s')"
-msgstr "Јединица симбола '%s' је већ постављена (на листу '%s')"
+msgstr "Јединица симбола „%s“ је већ постављена (на листу „%s“)"
 
 #: eeschema/picksymbol.cpp:132
-#, fuzzy
 msgid "Unit Already Placed"
 msgstr "Јединица је већ постављена"
 
 #: eeschema/picksymbol.cpp:133
-#, fuzzy, c-format
+#, c-format
 msgid "&Swap '%s' and '%s'"
 msgstr "&Замени '%s' и '%s'"
 
 #: eeschema/picksymbol.cpp:134
-#, fuzzy, c-format
+#, c-format
 msgid "&Duplicate '%s'"
 msgstr "&Дуплирај '%s'"
 
 #: eeschema/picksymbol.cpp:179
-#, fuzzy
 msgid "Swap Units"
 msgstr "Замени јединице"
 
 #: eeschema/picksymbol.cpp:181
-#, fuzzy
 msgid "Change Unit"
 msgstr "Промени јединицу"
 
 #: eeschema/picksymbol.cpp:210 eeschema/tools/sch_edit_tool.cpp:2581
-#, fuzzy
 msgid "Change Body Style"
 msgstr "Промени стил симбола"
 
 #: eeschema/picksymbol.cpp:227
-#, fuzzy
 msgid "Set Pin Function"
 msgstr "Постави функцију пина"
 
 #: eeschema/pin_type.cpp:90 eeschema/sch_pin.cpp:1980
-#, fuzzy
 msgid "Free"
 msgstr "Слободан"
 
 #: eeschema/pin_type.cpp:91 eeschema/sch_pin.cpp:1981
 #: pcbnew/dialogs/dialog_footprint_properties_base.cpp:188
 #: pcbnew/dialogs/dialog_footprint_properties_fp_editor_base.cpp:153
-#, fuzzy
 msgid "Unspecified"
 msgstr "Неодређен"
 
 #: eeschema/pin_type.cpp:92 eeschema/sch_pin.cpp:1982
-#, fuzzy
 msgid "Power input"
 msgstr "Улаз напајања"
 
 #: eeschema/pin_type.cpp:93 eeschema/sch_pin.cpp:1983
-#, fuzzy
 msgid "Power output"
 msgstr "Излаз напајања"
 
 #: eeschema/pin_type.cpp:94 eeschema/sch_pin.cpp:1984
-#, fuzzy
 msgid "Open collector"
 msgstr "Отворени колектор"
 
 #: eeschema/pin_type.cpp:95 eeschema/sch_pin.cpp:1985
-#, fuzzy
 msgid "Open emitter"
 msgstr "Отворени емитер"
 
 #: eeschema/pin_type.cpp:96 eeschema/sch_pin.cpp:1986
-#, fuzzy
 msgid "Unconnected"
 msgstr "Неповезан"
 
@@ -20624,65 +20533,57 @@ msgid "Inverted"
 msgstr "Инвертирано"
 
 #: eeschema/pin_type.cpp:102 eeschema/sch_pin.cpp:1995
-#, fuzzy
 msgid "Clock"
 msgstr "Такт"
 
 #: eeschema/pin_type.cpp:103 eeschema/sch_pin.cpp:1996
-#, fuzzy
 msgid "Inverted clock"
 msgstr "Инвертован такт"
 
 #: eeschema/pin_type.cpp:104 eeschema/sch_pin.cpp:1997
-#, fuzzy
 msgid "Input low"
 msgstr "Низак улаз"
 
 #: eeschema/pin_type.cpp:105 eeschema/sch_pin.cpp:1998
-#, fuzzy
 msgid "Clock low"
 msgstr "Низак такт"
 
 #: eeschema/pin_type.cpp:106 eeschema/sch_pin.cpp:1999
-#, fuzzy
 msgid "Output low"
 msgstr "Низак излаз"
 
 #: eeschema/pin_type.cpp:107 eeschema/sch_pin.cpp:2000
 msgid "Falling edge clock"
-msgstr ""
+msgstr "Опадајућа ивица тактног сигнала"
 
 #: eeschema/pin_type.cpp:108 eeschema/sch_pin.cpp:2001
 msgid "NonLogic"
-msgstr ""
+msgstr "Нелогички сигнал"
 
 #: eeschema/printing/dialog_print.cpp:444
-#, fuzzy
 msgid "Print Schematic"
 msgstr "Штампај шему"
 
 #: eeschema/printing/dialog_print.cpp:451
-#, fuzzy
 msgid "An error occurred attempting to print the schematic."
 msgstr "Дошло је до грешке при покушају штампања шеме."
 
 #: eeschema/printing/dialog_print_base.cpp:35
 msgid "Print (or not) the Frame references."
-msgstr ""
+msgstr "Штампање референци оквира (или без њих)."
 
 #: eeschema/printing/dialog_print_base.cpp:55
 #: pcbnew/dialogs/dialog_print_pcbnew.cpp:217
-#, fuzzy
 msgid "Print background color"
 msgstr "Штампај боју позадине"
 
 #: eeschema/printing/dialog_print_base.cpp:61
 #: pcbnew/dialogs/dialog_print_pcbnew.cpp:220
 msgid "Use a different color theme for printing:"
-msgstr ""
+msgstr "Користи другу тему боја за штампање:"
 
 #: eeschema/printing/sch_printout.cpp:87
-#, fuzzy, c-format
+#, c-format
 msgid "Print page %d"
 msgstr "Штампај страницу %d"
 
@@ -20696,35 +20597,35 @@ msgstr "Преименуј из %s у %s"
 msgid ""
 "Cannot rescue symbol %s which is not available in any library or the cache."
 msgstr ""
+"Није могуће опоравити симбол %s јер није доступан ни у једној библиотеци "
+"нити у кешу."
 
 #: eeschema/project_rescue.cpp:280 eeschema/project_rescue.cpp:453
-#, fuzzy, c-format
+#, c-format
 msgid "Rescue symbol %s found only in cache library to %s."
 msgstr "Спаси симбол %s пронађен само у кеш библиотеци у %s."
 
 #: eeschema/project_rescue.cpp:286 eeschema/project_rescue.cpp:459
-#, fuzzy, c-format
+#, c-format
 msgid "Rescue modified symbol %s to %s"
 msgstr "Спаси измењени симбол %s у %s"
 
 #: eeschema/project_rescue.cpp:552
-#, fuzzy
 msgid "This project has nothing to rescue."
 msgstr "Овај пројекат нема ништа за спасавање."
 
 #: eeschema/project_rescue.cpp:567
-#, fuzzy
 msgid "No symbols were rescued."
 msgstr "Ниједан симбол није спасен."
 
 #: eeschema/project_rescue.cpp:673
 #: eeschema/symbol_editor/symbol_editor.cpp:1194
-#, fuzzy, c-format
+#, c-format
 msgid "Failed to create symbol library file '%s'."
 msgstr "Неуспешно креирање датотеке библиотеке симбола '%s'."
 
 #: eeschema/project_rescue.cpp:821
-#, fuzzy, c-format
+#, c-format
 msgid "Failed to save rescue library %s."
 msgstr "Неуспешно чување библиотеке за спасавање %s."
 
@@ -20733,215 +20634,197 @@ msgid "Not Found"
 msgstr "Није пронађено"
 
 #: eeschema/project_sch.cpp:115
-#, fuzzy
 msgid "The following libraries were not found:"
 msgstr "Следеће библиотеке нису пронађене:"
 
 #: eeschema/remote_symbol_download_manager.cpp:35
 msgid "Remote asset URL"
-msgstr ""
+msgstr "URL удаљеног ресурса"
 
 #: eeschema/remote_symbol_download_manager.cpp:49
 msgid "Remote asset URL origin must match the selected provider."
 msgstr ""
+"Порекло URL адресе удаљеног ресурса мора да одговара изабраном добављачу."
 
 #: eeschema/remote_symbol_download_manager.cpp:66
-#, fuzzy, c-format
+#, c-format
 msgid "Unable to set download URL '%s'."
 msgstr "Није могуће поставити URL за преузимање '%s'."
 
 #: eeschema/remote_symbol_download_manager.cpp:124
 msgid "Remote asset manifest declared an invalid size."
-msgstr ""
+msgstr "Манифест удаљеног ресурса садржи неважећу величину."
 
 #: eeschema/remote_symbol_download_manager.cpp:130
 msgid "Remote asset manifest must declare sha256 for URL-based downloads."
 msgstr ""
+"Манифест удаљеног ресурса мора да садржи SHA-256 хеш за преузимања путем URL "
+"адресе."
 
 #: eeschema/remote_symbol_download_manager.cpp:139
 msgid "Remote asset exceeds the provider download limit."
-msgstr ""
+msgstr "Удаљени ресурс премашује ограничење величине преузимања добављача."
 
 #: eeschema/remote_symbol_download_manager.cpp:150
 #, c-format
 msgid "Remote download failed with HTTP %d."
-msgstr ""
+msgstr "Преузимање удаљеног ресурса није успело. HTTP код: %d."
 
 #: eeschema/remote_symbol_download_manager.cpp:156
 msgid "Remote asset content type did not match the manifest."
-msgstr ""
+msgstr "Тип садржаја удаљеног ресурса не одговара типу наведеном у манифесту."
 
 #: eeschema/remote_symbol_download_manager.cpp:162
 msgid "Remote asset size did not match the manifest."
-msgstr ""
+msgstr "Величина удаљеног ресурса не одговара величини наведеној у манифесту."
 
 #: eeschema/remote_symbol_download_manager.cpp:168
 msgid "Remote asset exceeds the remaining download limit."
-msgstr ""
+msgstr "Удаљени ресурс премашује преостало ограничење величине преузимања."
 
 #: eeschema/remote_symbol_download_manager.cpp:174
 msgid "Remote asset digest did not match the manifest."
-msgstr ""
+msgstr "Контролни хеш удаљеног ресурса не одговара хешу наведеном у манифесту."
 
 #: eeschema/remote_symbol_import_job.cpp:52
-#, fuzzy
 msgid "Downloaded symbol payload was empty."
 msgstr "Преузети садржај симбола је празан."
 
 #: eeschema/remote_symbol_import_job.cpp:60
-#, fuzzy
 msgid "Downloaded symbol payload was not a KiCad symbol library."
 msgstr "Преузети садржај симбола није KiCad библиотека симбола."
 
 #: eeschema/remote_symbol_import_job.cpp:70
 #, c-format
 msgid "Downloaded symbol payload did not include expected symbol '%s'."
-msgstr ""
+msgstr "Преузети подаци симбола не садрже очекивани симбол „%s“."
 
 #: eeschema/remote_symbol_import_job.cpp:104
 #: eeschema/remote_symbol_import_utils.cpp:118
 #: eeschema/widgets/panel_remote_symbol.cpp:1023
 #: eeschema/widgets/panel_remote_symbol.cpp:1289
-#, fuzzy
 msgid "Unable to load schematic settings."
 msgstr "Није могуће учитати подешавања шеме."
 
 #: eeschema/remote_symbol_import_job.cpp:295
 #: eeschema/widgets/panel_remote_symbol.cpp:1056
-#, fuzzy
 msgid "Unable to access the symbol library manager."
-msgstr "Учитавање  "
+msgstr "Није могуће приступити управљачу библиотека симбола."
 
 #: eeschema/remote_symbol_import_job.cpp:323
 #: eeschema/remote_symbol_import_utils.cpp:329
-#, fuzzy
 msgid "Unable to access the KiCad symbol plugin."
-msgstr "Није могуће приступити KiCad додатку за симболе."
+msgstr "Није могуће приступити додатку за симболе у KiCad-у."
 
 #: eeschema/remote_symbol_import_job.cpp:332
-#, fuzzy, c-format
+#, c-format
 msgid "Unable to save the downloaded symbol: %s"
 msgstr "Није могуће сачувати преузети симбол: %s"
 
 #: eeschema/remote_symbol_import_job.cpp:348
-#, fuzzy
 msgid "No symbol asset was available to place."
-msgstr "Није доступан ниједан симбол за постављање."
+msgstr "Није доступан ниједан ресурс симбола за постављање."
 
 #: eeschema/remote_symbol_import_utils.cpp:80
 msgid "Payload was empty."
-msgstr ""
+msgstr "Преузети садржај је празан."
 
 #: eeschema/remote_symbol_import_utils.cpp:89
 #: eeschema/remote_symbol_import_utils.cpp:222
-#, fuzzy, c-format
+#, c-format
 msgid "Unable to create '%s'."
 msgstr "Није могуће креирати '%s'."
 
 #: eeschema/remote_symbol_import_utils.cpp:97
-#, fuzzy, c-format
+#, c-format
 msgid "Unable to open '%s' for writing."
 msgstr "Није могуће отворити '%s' за писање."
 
 #: eeschema/remote_symbol_import_utils.cpp:103
-#, fuzzy, c-format
+#, c-format
 msgid "Failed to write '%s'."
 msgstr "Неуспешно писање '%s'."
 
 #: eeschema/remote_symbol_import_utils.cpp:132
-#, fuzzy
 msgid "Destination directory is not configured."
 msgstr "Одредишни директоријум није подешен."
 
 #: eeschema/remote_symbol_import_utils.cpp:141
-#, fuzzy, c-format
+#, c-format
 msgid "Unable to create directory '%s'."
 msgstr "Није могуће креирати директоријум '%s'."
 
 #: eeschema/remote_symbol_import_utils.cpp:162
-#, fuzzy
 msgid "Unable to access the library table."
 msgstr "Није могуће приступити табели библиотека."
 
 #: eeschema/remote_symbol_import_utils.cpp:182
-#, fuzzy
 msgid "Failed to update the library table."
 msgstr "Неуспешно ажурирање табеле библиотека."
 
 #: eeschema/remote_symbol_import_utils.cpp:196
-#, fuzzy
 msgid "Remote download"
 msgstr "Удаљено преузимање"
 
 #: eeschema/remote_symbol_import_utils.cpp:201
-#, fuzzy
 msgid "Failed to save the library table."
 msgstr "Неуспешно чување табеле библиотека."
 
 #: eeschema/remote_symbol_import_utils.cpp:228
-#, fuzzy
 msgid "Unable to save the downloaded symbol."
 msgstr "Није могуће сачувати преузети симбол."
 
 #: eeschema/remote_symbol_import_utils.cpp:249
-#, fuzzy
 msgid "No schematic editor is available for placement."
 msgstr "Ниједан уређивач шема није доступан за постављање."
 
 #: eeschema/remote_symbol_import_utils.cpp:261
-#, fuzzy
 msgid "Unable to load the downloaded symbol for placement."
 msgstr "Није могуће учитати преузети симбол за постављање."
 
 #: eeschema/remote_symbol_import_utils.cpp:276
-#, fuzzy
 msgid "Unable to access the schematic placement tools."
 msgstr "Није могуће приступити алатима за постављање у шеми."
 
 #: eeschema/remote_symbol_import_utils.cpp:293
-#, fuzzy
 msgid "Symbol payload was empty."
 msgstr "Садржај симбола је празан."
 
 #: eeschema/remote_symbol_import_utils.cpp:301
 #: eeschema/remote_symbol_import_utils.cpp:310
-#, fuzzy
 msgid "Unable to create a temporary file for the symbol payload."
 msgstr "Није могуће креирати привремену датотеку за садржај симбола."
 
 #: eeschema/remote_symbol_import_utils.cpp:317
-#, fuzzy
 msgid "Failed to write the temporary symbol payload."
 msgstr "Неуспешно писање привременог садржаја симбола."
 
 #: eeschema/remote_symbol_import_utils.cpp:343
 msgid "Symbol payload did not include the expected symbol."
-msgstr ""
+msgstr "Подаци симбола не садрже очекивани симбол."
 
 #: eeschema/remote_symbol_import_utils.cpp:347
-#, fuzzy, c-format
+#, c-format
 msgid "Unable to decode the symbol payload: %s"
-msgstr "Није могуће декодирати садржај симбола: %s"
+msgstr "Није могуће декодирати податке симбола: %s"
 
 #: eeschema/sch_base_frame.cpp:772
-#, fuzzy
 msgid "Create New Library"
 msgstr "Креирај нову библиотеку"
 
 #: eeschema/sch_base_frame.cpp:787
 #: eeschema/symbol_editor/symbol_edit_frame.cpp:1215
 #: eeschema/symbol_editor/symbol_edit_frame.cpp:1296
-#, fuzzy, c-format
+#, c-format
 msgid "Library '%s' already exists."
 msgstr "Библиотека '%s' већ постоји."
 
 #: eeschema/sch_base_frame.cpp:792
-#, fuzzy, c-format
+#, c-format
 msgid "Could not add library '%s'."
 msgstr "Није могуће додати библиотеку '%s'."
 
 #: eeschema/sch_base_frame.cpp:978
-#, fuzzy
 msgid ""
 "The library containing the current symbol has changed.\n"
 "Do you want to reload the library?"
@@ -20957,7 +20840,6 @@ msgstr ""
 #: pcbnew/widgets/pcb_properties_panel.cpp:563
 #: pcbnew/widgets/pcb_properties_panel.cpp:574 pcbnew/zone.cpp:2031
 #: pcbnew/zone.cpp:2043
-#, fuzzy
 msgid "Position X"
 msgstr "Позиција X"
 
@@ -20968,27 +20850,22 @@ msgstr "Позиција X"
 #: pcbnew/pcb_tablecell.cpp:335 pcbnew/pcb_track.cpp:3235
 #: pcbnew/widgets/pcb_properties_panel.cpp:564 pcbnew/zone.cpp:2037
 #: pcbnew/zone.cpp:2044
-#, fuzzy
 msgid "Position Y"
 msgstr "Позиција Y"
 
 #: eeschema/sch_bitmap.cpp:323 pcbnew/pcb_reference_image.cpp:470
-#, fuzzy
 msgid "Transform Offset X"
 msgstr "Помак трансформације X"
 
 #: eeschema/sch_bitmap.cpp:329 pcbnew/pcb_reference_image.cpp:476
-#, fuzzy
 msgid "Transform Offset Y"
 msgstr "Помак трансформације Y"
 
 #: eeschema/sch_bus_entry.cpp:422
-#, fuzzy
 msgid "Bus to wire entry"
 msgstr "Улаз магистрале у жицу"
 
 #: eeschema/sch_bus_entry.cpp:428
-#, fuzzy
 msgid "Bus to bus entry"
 msgstr "Улаз магистрале у магистралу"
 
@@ -20999,12 +20876,10 @@ msgstr "Жица"
 
 #: eeschema/sch_bus_entry.cpp:511 eeschema/sch_line.cpp:154
 #: eeschema/sch_line.cpp:955
-#, fuzzy
 msgid "Bus"
 msgstr "Магистрала"
 
 #: eeschema/sch_bus_entry.cpp:514
-#, fuzzy
 msgid "Bus Entry Type"
 msgstr "Тип улаза магистрале"
 
@@ -21017,7 +20892,6 @@ msgid "Resolved Netclass"
 msgstr "Разрешена класа мреже"
 
 #: eeschema/sch_bus_entry.cpp:652 eeschema/sch_line.cpp:1286
-#, fuzzy
 msgid "Wire Style"
 msgstr "Стил жице"
 
@@ -21031,12 +20905,11 @@ msgid "Bus Alias %s Members"
 msgstr "Чланови алијаса магистрале „%s“"
 
 #: eeschema/sch_design_block_utils.cpp:64
-#, fuzzy, c-format
+#, c-format
 msgid "Design block '%s' already has a schematic."
 msgstr "Дизајн блок '%s' већ има шему."
 
 #: eeschema/sch_design_block_utils.cpp:67
-#, fuzzy
 msgid "Overwrite existing schematic?"
 msgstr "Преписати преко постојеће шеме?"
 
@@ -21044,7 +20917,6 @@ msgstr "Преписати преко постојеће шеме?"
 #: eeschema/sch_design_block_utils.cpp:260
 #: pcbnew/pcb_design_block_utils.cpp:129 pcbnew/pcb_design_block_utils.cpp:190
 #: pcbnew/pcb_design_block_utils.cpp:384 pcbnew/pcb_design_block_utils.cpp:507
-#, fuzzy
 msgid "Please select a library to save the design block to."
 msgstr "Изаберите библиотеку у коју ће дизајн блок бити сачуван."
 
@@ -21053,19 +20925,17 @@ msgstr "Изаберите библиотеку у коју ће дизајн б
 #: eeschema/sch_design_block_utils.cpp:277
 #: eeschema/sch_design_block_utils.cpp:488
 msgid "Design blocks with nested sheets are not supported."
-msgstr ""
+msgstr "Блокови дизајна са угнежђеним листовима нису подржани."
 
 #: eeschema/sch_design_block_utils.cpp:126
 #: eeschema/sch_design_block_utils.cpp:217
 #: eeschema/sch_design_block_utils.cpp:369
 #: eeschema/sch_design_block_utils.cpp:607
-#, fuzzy
 msgid "Error saving temporary schematic file to create design block."
 msgstr "Грешка при чувању привремене датотеке шеме за креирање дизајн блока."
 
 #: eeschema/sch_design_block_utils.cpp:160
 #: eeschema/sch_design_block_utils.cpp:471
-#, fuzzy
 msgid "Please select a design block to save the schematic to."
 msgstr "Изаберите дизајн блок у који ће шема бити сачувана."
 
@@ -21073,39 +20943,33 @@ msgstr "Изаберите дизајн блок у који ће шема би�
 #: eeschema/sch_design_block_utils.cpp:464
 #: pcbnew/pcb_design_block_utils.cpp:393 pcbnew/pcb_design_block_utils.cpp:516
 msgid "Please select some items to save as a design block."
-msgstr ""
+msgstr "Изаберите ставке које желите да сачувате као блок дизајна."
 
 #: eeschema/sch_design_block_utils.cpp:442
 #: pcbnew/pcb_design_block_utils.cpp:495
-#, fuzzy
 msgid "Set Group Design Block Link"
 msgstr "Постави везу групе са дизајн блоком"
 
 #: eeschema/sch_design_block_utils.cpp:518
 #: pcbnew/pcb_design_block_utils.cpp:544
-#, fuzzy
 msgid "The selection contains more than one group linked to this design block."
-msgstr "Сачувај &Као..."
+msgstr "Избор садржи више од једне групе повезане са овим блоком дизајна."
 
 #: eeschema/sch_design_block_utils.cpp:659
 #: pcbnew/pcb_design_block_utils.cpp:634
-#, fuzzy
 msgid "Update Design Block Group"
-msgstr "Учитавање  "
+msgstr "Ажурирај групу блока дизајна"
 
 #: eeschema/sch_edit_frame.cpp:185
 #: resources/linux/metainfo/org.kicad.kicad.metainfo.xml.in:57
-#, fuzzy
 msgid "KiCad Schematic Editor"
 msgstr "KiCad уређивач шеме"
 
 #: eeschema/sch_edit_frame.cpp:261 eeschema/sch_edit_frame.cpp:2077
-#, fuzzy
 msgid "Schematic Hierarchy"
 msgstr "Хијерархија шеме"
 
 #: eeschema/sch_edit_frame.cpp:469
-#, fuzzy
 msgid "New schematic file is unsaved"
 msgstr "Нова датотека шеме није сачувана"
 
@@ -21125,14 +20989,17 @@ msgid ""
 "mode. In order to create/update PCBs from schematics, launch the main KiCad "
 "application and create a project."
 msgstr ""
+"Није могуће ажурирати штампану плочу јер је уређивач електричних шема "
+"покренут у самосталном режиму. Да бисте креирали или ажурирали штампане "
+"плоче на основу електричних шема, покрените главну апликацију KiCad и "
+"креирајте пројекат."
 
 #: eeschema/sch_edit_frame.cpp:1446
-#, fuzzy
 msgid "New Schematic"
 msgstr "Нова шема"
 
 #: eeschema/sch_edit_frame.cpp:1459
-#, fuzzy, c-format
+#, c-format
 msgid "Schematic file '%s' already exists."
 msgstr "Датотека шеме '%s' већ постоји."
 
@@ -21143,9 +21010,9 @@ msgstr "Отвори шему"
 #: eeschema/sch_edit_frame.cpp:1584
 msgid "Assigning footprints requires a fully annotated schematic."
 msgstr ""
+"За доделу отисака потребно је да електрична шема буде у потпуности анотирана."
 
 #: eeschema/sch_edit_frame.cpp:1611
-#, fuzzy
 msgid "Could not open CvPcb"
 msgstr "Није могуће отворити CvPcb"
 
@@ -21157,22 +21024,19 @@ msgstr "[Само за читање]"
 
 #: eeschema/sch_edit_frame.cpp:1856 eeschema/sim/simulator_frame.cpp:354
 #: pcbnew/footprint_edit_frame.cpp:1128 pcbnew/pcb_edit_frame.cpp:2144
-#, fuzzy
 msgid "[Unsaved]"
 msgstr "[Није сачувано]"
 
 #: eeschema/sch_edit_frame.cpp:1860
-#, fuzzy
 msgid "[no schematic loaded]"
 msgstr "[шема није учитана]"
 
 #: eeschema/sch_edit_frame.cpp:2104
-#, fuzzy, c-format
+#, c-format
 msgid "Highlighted net: %s"
 msgstr "Истакнута мрежа: %s"
 
 #: eeschema/sch_edit_frame.cpp:2310
-#, fuzzy
 msgid "Save Symbol to Schematic"
 msgstr "Сачувај симбол у шему"
 
@@ -21181,32 +21045,26 @@ msgid "Compare Symbol with Library"
 msgstr "Упореди симбол са симболом из библиотеке"
 
 #: eeschema/sch_edit_frame.cpp:2532 pcbnew/widgets/appearance_controls.cpp:477
-#, fuzzy
 msgid "Filter nets"
 msgstr "Филтрирај мреже"
 
 #: eeschema/sch_edit_frame.cpp:2561
-#, fuzzy
 msgid "Wildcard Search"
 msgstr "Претрага са џокер знаковима"
 
 #: eeschema/sch_edit_frame.cpp:2563
-#, fuzzy
 msgid "Regex Search"
 msgstr "Претрага регуларним изразом"
 
 #: eeschema/sch_edit_frame.cpp:2714
-#, fuzzy
 msgid "Find in Net Inspector"
 msgstr "Пронађи у инспектору мрежа"
 
 #: eeschema/sch_edit_frame.cpp:3083
-#, fuzzy
 msgid "No design variants to edit."
 msgstr "Нема пројектних варијанти за уређивање."
 
 #: eeschema/sch_edit_frame.cpp:3087
-#, fuzzy
 msgid "Select variant to edit description:"
 msgstr "Изаберите варијанту за уређивање описа:"
 
@@ -21215,27 +21073,24 @@ msgid "Edit Variant Description"
 msgstr "Уреди опис варијанте"
 
 #: eeschema/sch_edit_frame.cpp:3148
-#, fuzzy
 msgid "Select variant name to remove:"
 msgstr "Изаберите име варијанте за уклањање:"
 
 #: eeschema/sch_edit_frame.cpp:3149
-#, fuzzy
 msgid "Remove Design Variant"
 msgstr "Уклони пројектну варијанту"
 
 #: eeschema/sch_field.cpp:939
-#, fuzzy, c-format
+#, c-format
 msgid "Field %s (empty)"
 msgstr "Поље %s (празно)"
 
 #: eeschema/sch_field.cpp:943
-#, fuzzy, c-format
+#, c-format
 msgid "Field %s '%s'"
 msgstr "Поље %s '%s'"
 
 #: eeschema/sch_field.cpp:952
-#, fuzzy
 msgid "Symbol Field"
 msgstr "Поље симбола"
 
@@ -21265,12 +21120,10 @@ msgid "No"
 msgstr "Не"
 
 #: eeschema/sch_field.cpp:973 eeschema/sch_text.cpp:654
-#, fuzzy
 msgid "H Justification"
 msgstr "Х поравнање"
 
 #: eeschema/sch_field.cpp:983 eeschema/sch_text.cpp:664
-#, fuzzy
 msgid "V Justification"
 msgstr "В поравнање"
 
@@ -21280,32 +21133,29 @@ msgid "Go to Page %s (%s)"
 msgstr "Иди на страницу %s (%s)"
 
 #: eeschema/sch_field.cpp:1019
-#, fuzzy
 msgid "Back to Previous Selected Sheet"
 msgstr "Назад на претходно изабрани лист"
 
 #: eeschema/sch_field.cpp:1753
-#, fuzzy
 msgid "Show Field Name"
 msgstr "Прикажи име поља"
 
 #: eeschema/sch_footprint_field_reconciler.cpp:85
-#, fuzzy, c-format
+#, c-format
 msgid "Re-linked %d imported footprint assignment(s) to library '%s'."
-msgstr "Промени доделу отиска за %s са '%s' на '%s'."
+msgstr "Поново је повезано %d додељених отисака из увоза са библиотеком „%s“."
 
 #: eeschema/sch_group.cpp:349 pcbnew/pcb_group.cpp:429
 #, c-format
 msgid "Unnamed Group, %zu members"
-msgstr ""
+msgstr "Неименована група, чланова: %zu"
 
 #: eeschema/sch_group.cpp:351 pcbnew/pcb_group.cpp:431
 #, c-format
 msgid "Group '%s', %zu members"
-msgstr ""
+msgstr "Група „%s“, чланова: %zu"
 
 #: eeschema/sch_group.cpp:363 pcbnew/pcb_group.cpp:443
-#, fuzzy
 msgid "<unnamed>"
 msgstr "<без имена>"
 
@@ -21314,12 +21164,12 @@ msgid "Members"
 msgstr "Чланови"
 
 #: eeschema/sch_io/altium/sch_io_altium.cpp:1290
-#, fuzzy, c-format
+#, c-format
 msgid "Importing %s"
 msgstr "Увоз %s"
 
 #: eeschema/sch_io/altium/sch_io_altium.cpp:1314
-#, fuzzy, c-format
+#, c-format
 msgid "Error parsing Altium schematic: %s"
 msgstr "Грешка при парсирању Altium шеме: %s"
 
@@ -21329,88 +21179,83 @@ msgid ""
 "The file name for sheet %s is undefined, this is probably an Altium signal "
 "harness that got converted to a sheet."
 msgstr ""
+"Назив датотеке за лист %s није дефинисан. Ово је вероватно Altium-ов сноп "
+"сигнала који је конвертован у лист."
 
 #: eeschema/sch_io/altium/sch_io_altium.cpp:1435
 #, c-format
 msgid "Storage file not fully parsed (%d bytes remaining)."
 msgstr ""
+"Датотека складишта није у потпуности рашчлањена (преостало је %d бајтова)."
 
 #: eeschema/sch_io/altium/sch_io_altium.cpp:1518
 #: eeschema/sch_io/altium/sch_io_altium.cpp:1619
-#, fuzzy
 msgid "Expected Altium Schematic file version 5.0"
 msgstr "Очекивана верзија Altium датотеке шеме је 5.0"
 
 #: eeschema/sch_io/altium/sch_io_altium.cpp:1733
 msgid "Record 'IEEE_SYMBOL' not handled."
-msgstr ""
+msgstr "Запис „IEEE_SYMBOL“ није обрађен."
 
 #: eeschema/sch_io/altium/sch_io_altium.cpp:1852
-#, fuzzy
 msgid "Parameter Set not currently supported."
 msgstr "Parameter Set тренутно није подржан."
 
 #: eeschema/sch_io/altium/sch_io_altium.cpp:1877
-#, fuzzy
 msgid "Compile mask not currently supported."
 msgstr "Compile mask тренутно није подржан."
 
 #: eeschema/sch_io/altium/sch_io_altium.cpp:1902
-#, fuzzy
 msgid "Blanket not currently supported."
 msgstr "Blanket тренутно није подржан."
 
 #: eeschema/sch_io/altium/sch_io_altium.cpp:1907
 #: eeschema/sch_io/altium/sch_io_altium.cpp:5355
-#, fuzzy, c-format
+#, c-format
 msgid "Unknown or unexpected record id %d found in %s."
 msgstr "Непознат или неочекиван ID записа %d пронађен у %s."
 
 #: eeschema/sch_io/altium/sch_io_altium.cpp:1965
 #, c-format
 msgid "Symbol '%s' in sheet '%s' at index %d replaced with symbol \"%s\"."
-msgstr ""
+msgstr "Симбол „%s“ на листу „%s“, на позицији %d, замењен је симболом „%s“."
 
 #: eeschema/sch_io/altium/sch_io_altium.cpp:2165
 #: eeschema/sch_io/altium/sch_io_altium.cpp:4337
-#, fuzzy
 msgid "Pin has unexpected orientation."
 msgstr "Пин има неочекивану оријентацију."
 
 #: eeschema/sch_io/altium/sch_io_altium.cpp:2223
-#, fuzzy
 msgid "Pin has unexpected electrical type."
 msgstr "Пин има неочекиван електрични тип."
 
 #: eeschema/sch_io/altium/sch_io_altium.cpp:2228
-#, fuzzy
 msgid "Pin has unexpected outer edge type."
-msgstr "Пин има неочекиван тип спољне ивице."
+msgstr "Пин има неочекивани тип спољне ивице."
 
 #: eeschema/sch_io/altium/sch_io_altium.cpp:2231
-#, fuzzy
 msgid "Pin has unexpected inner edge type."
 msgstr "Пин има неочекиван тип унутрашње ивице."
 
 #: eeschema/sch_io/altium/sch_io_altium.cpp:2731
 #, c-format
 msgid "Bezier has %d control points. At least 2 are expected."
-msgstr ""
+msgstr "Безјеова крива има %d контролних тачака. Очекиване су најмање 2."
 
 #: eeschema/sch_io/altium/sch_io_altium.cpp:4222
 #: eeschema/sch_io/easyeda/sch_easyeda_parser.cpp:373
 msgid "Power Port with unknown style imported as 'Bar' type."
-msgstr ""
+msgstr "Порт напајања непознатог стила је увезен као тип „Bar“."
 
 #: eeschema/sch_io/altium/sch_io_altium.cpp:4271
 #: eeschema/sch_io/easyeda/sch_easyeda_parser.cpp:1000
 #: eeschema/sch_io/easyedapro/sch_easyedapro_parser.cpp:702
-#, fuzzy, c-format
+#, c-format
 msgid "Power symbol creates a global label with name '%s'"
 msgstr "Симбол напајања креира глобалну ознаку са именом '%s'"
 
 #: eeschema/sch_io/altium/sch_io_altium.cpp:4431
-#, fuzzy, c-format
+#, c-format
 msgid "Port %s has no connections."
 msgstr "Порт %s нема веза."
 
@@ -21431,26 +21276,24 @@ msgid "File not found %s."
 msgstr "Фајл није пронађен."
 
 #: eeschema/sch_io/altium/sch_io_altium.cpp:5470
-#, fuzzy, c-format
+#, c-format
 msgid "Error parsing Altium library: %s"
 msgstr "Грешка при парсирању Altium библиотеке: %s"
 
 #: eeschema/sch_io/altium/sch_io_altium.cpp:5493
 msgid "Expected Altium Schematic Library file version 5.0"
 msgstr ""
+"Очекивана је верзија 5.0 датотеке библиотеке електричних шема из Altium-а"
 
 #: eeschema/sch_io/altium/sch_io_altium.h:83
-#, fuzzy
 msgid "Altium schematic files"
 msgstr "Altium датотеке шема"
 
 #: eeschema/sch_io/altium/sch_io_altium.h:88
-#, fuzzy
 msgid "Altium Schematic Library or Integrated Library"
 msgstr "Altium библиотека шема или интегрисана библиотека"
 
 #: eeschema/sch_io/cadstar/cadstar_sch_archive_loader.cpp:89
-#, fuzzy
 msgid "File does not appear to be a CADSTAR parts Library file"
 msgstr "Датотека не изгледа као CADSTAR датотека библиотеке делова"
 
@@ -21459,6 +21302,8 @@ msgstr "Датотека не изгледа као CADSTAR датотека б�
 msgid ""
 "Unable to find symbol %s, referenced by part %s. The part was not loaded."
 msgstr ""
+"Није могуће пронаћи симбол %s на који се позива компонента %s. Компонента "
+"није учитана."
 
 #: eeschema/sch_io/cadstar/cadstar_sch_archive_loader.cpp:147
 #, c-format
@@ -21466,6 +21311,8 @@ msgid ""
 "Inconsistent pin numbers in symbol %s compared to the one defined in part "
 "%s. The part was not loaded."
 msgstr ""
+"Бројеви пинова у симболу %s не одговарају онима дефинисаним у компоненти %s. "
+"Компонента није учитана."
 
 #: eeschema/sch_io/cadstar/cadstar_sch_archive_loader.cpp:388
 #, c-format
@@ -21493,6 +21340,9 @@ msgid ""
 "alignment issues. Please review the imported text elements carefully and "
 "correct manually if required."
 msgstr ""
+"CADSTAR фонтови се разликују од оних у KiCad-у. То може довести до проблема "
+"са поравнањем. Пажљиво проверите увезене текстуалне елементе и, ако је "
+"потребно, ручно исправите њихово поравнање."
 
 #: eeschema/sch_io/cadstar/cadstar_sch_archive_loader.cpp:523
 #: pcbnew/pcb_io/cadstar/cadstar_pcb_archive_loader.cpp:172
@@ -21500,6 +21350,8 @@ msgid ""
 "The CADSTAR design has been imported successfully.\n"
 "Please review the import errors and warnings (if any)."
 msgstr ""
+"CADSTAR дизајн је успешно увезен.\n"
+"Прегледајте грешке и упозорења при увозу (ако их има)."
 
 #: eeschema/sch_io/cadstar/cadstar_sch_archive_loader.cpp:542
 #: pcbnew/pcb_io/cadstar/cadstar_pcb_archive_loader.cpp:76
@@ -21511,16 +21363,23 @@ msgid ""
 "Current Design size: %.2f, %.2f millimeters. \n"
 "Maximum permitted design size: %.2f, %.2f millimeters.\n"
 msgstr ""
+"Дизајн је превелик и не може се увести у KiCad.\n"
+"Смањите максималну величину дизајна у CADSTAR-у тако што ћете отворити:\n"
+"Картица Design → Properties → Design Options → Maximum Design Size.\n"
+"Тренутна величина дизајна: %.2f × %.2f милиметара.\n"
+"Највећа дозвољена величина дизајна: %.2f × %.2f милиметара.\n"
 
 #: eeschema/sch_io/cadstar/cadstar_sch_archive_loader.cpp:603
 msgid ""
 "The selected file is a CADSTAR symbol library. It does not contain a "
 "schematic design so cannot be imported/opened in this way."
 msgstr ""
+"Изабрана датотека је CADSTAR библиотека симбола. Она не садржи дизајн "
+"електричне шеме, па се не може увести нити отворити на овај начин."
 
 #: eeschema/sch_io/cadstar/cadstar_sch_archive_loader.cpp:608
 msgid "The CADSTAR schematic might be corrupt: there is no root sheet."
-msgstr ""
+msgstr "CADSTAR електрична шема је можда оштећена: не постоји коренски лист."
 
 #: eeschema/sch_io/cadstar/cadstar_sch_archive_loader.cpp:682
 #, c-format
@@ -21529,6 +21388,9 @@ msgid ""
 "be found in the symbol library. The part has not been loaded into the KiCad "
 "library."
 msgstr ""
+"Дефиниција компоненте „%s“ упућује на симбол „%s“ (алтернативни „%s“) који "
+"није пронађен у библиотеци симбола. Компонента није учитана у KiCad "
+"библиотеку."
 
 #: eeschema/sch_io/cadstar/cadstar_sch_archive_loader.cpp:707
 #, c-format
@@ -21536,6 +21398,8 @@ msgid ""
 "Part definition '%s' has an incomplete definition (no symbol definitions are "
 "associated with it). The part has not been loaded into the KiCad library."
 msgstr ""
+"Дефиниција компоненте „%s“ је непотпуна (ниједна дефиниција симбола није "
+"повезана са њом). Компонента није учитана у KiCad библиотеку."
 
 #: eeschema/sch_io/cadstar/cadstar_sch_archive_loader.cpp:740
 #, c-format
@@ -21550,6 +21414,8 @@ msgid ""
 "Symbol ID '%s' references library symbol '%s' which could not be found in "
 "the library. Did you export all items of the design?"
 msgstr ""
+"ИД симбола „%s“ упућује на библиотечки симбол „%s“ који није пронађен у "
+"библиотеци. Да ли сте извезли све ставке дизајна?"
 
 #: eeschema/sch_io/cadstar/cadstar_sch_archive_loader.cpp:851
 #, c-format
@@ -21557,6 +21423,8 @@ msgid ""
 "Symbol ID '%s' is a signal reference or global signal but it has too many "
 "pins. The expected number of pins is 1 but %d were found."
 msgstr ""
+"ИД симбола „%s“ представља референцу сигнала или глобални сигнал, али има "
+"превише пинова. Очекивани број пинова је 1, а пронађено је %d."
 
 #: eeschema/sch_io/cadstar/cadstar_sch_archive_loader.cpp:994
 #, c-format
@@ -21564,6 +21432,8 @@ msgid ""
 "Symbol ID '%s' is of an unknown type. It is neither a symbol or a net "
 "power / symbol. The symbol was not loaded."
 msgstr ""
+"ИД симбола „%s“ је непознатог типа. Он није ни симбол ни симбол напајања "
+"мреже. Симбол није учитан."
 
 #: eeschema/sch_io/cadstar/cadstar_sch_archive_loader.cpp:1010
 #, c-format
@@ -21572,6 +21442,9 @@ msgid ""
 "supported in KiCad. When the symbol is reloaded from the library, it will "
 "revert to the original 1:1 scale."
 msgstr ""
+"Симбол „%s“ је скалиран у оригиналној CADSTAR електричној шеми, али KiCad не "
+"подржава скалирање симбола. При поновном учитавању симбола из библиотеке, "
+"биће враћен на оригиналну размеру 1:1."
 
 #: eeschema/sch_io/cadstar/cadstar_sch_archive_loader.cpp:1478
 #, c-format
@@ -21579,10 +21452,14 @@ msgid ""
 "Documentation Symbol '%s' refers to symbol definition ID '%s' which does not "
 "exist in the library. The symbol was not loaded."
 msgstr ""
+"Документациони симбол „%s“ упућује на ИД дефиниције симбола „%s“ који не "
+"постоји у библиотеци. Симбол није учитан."
 
 #: eeschema/sch_io/cadstar/cadstar_sch_archive_loader.cpp:1587
 msgid "Text Variables could not be set as there is no project attached."
 msgstr ""
+"Није могуће поставити текстуалне променљиве јер није отворен ниједан "
+"пројекат."
 
 #: eeschema/sch_io/cadstar/cadstar_sch_archive_loader.cpp:2121
 #, c-format
@@ -21591,6 +21468,9 @@ msgid ""
 "design but KiCad only supports rotation angles multiples of 90 degrees. The "
 "connecting wires will need manual fixing."
 msgstr ""
+"Симбол „%s“ је ротиран за %.1f степени у оригиналном CADSTAR дизајну, али "
+"KiCad подржава само углове ротације који су умношци од 90 степени. "
+"Повезујуће жице је потребно ручно исправити."
 
 #: eeschema/sch_io/cadstar/cadstar_sch_archive_loader.cpp:2135
 #, c-format
@@ -21598,6 +21478,8 @@ msgid ""
 "Symbol '%s' references sheet ID '%s' which does not exist in the design. The "
 "symbol was not loaded."
 msgstr ""
+"Симбол „%s“ упућује на ИД листа „%s“ који не постоји у дизајну. Симбол није "
+"учитан."
 
 #: eeschema/sch_io/cadstar/cadstar_sch_archive_loader.cpp:2271
 #, c-format
@@ -21605,6 +21487,8 @@ msgid ""
 "Net %s references unknown net element %s. The net was not properly loaded "
 "and may require manual fixing."
 msgstr ""
+"Мрежа %s упућује на непознати елемент мреже %s. Мрежа није исправно учитана "
+"и можда је потребно ручно исправити њене везе."
 
 #: eeschema/sch_io/cadstar/cadstar_sch_archive_loader.cpp:2534
 #, c-format
@@ -21613,6 +21497,9 @@ msgid ""
 "to another sheet in the design. KiCad requires all sheet symbols to be "
 "associated to a sheet, so the block was not loaded."
 msgstr ""
+"ИД блока %s (назив блока: „%s“) нацртан је на листу „%s“, али није повезан "
+"ни са једним другим листом у дизајну. KiCad захтева да сви симболи листова "
+"буду повезани са одговарајућим листом, па блок није учитан."
 
 #: eeschema/sch_io/cadstar/cadstar_sch_archive_loader.cpp:2559
 #, c-format
@@ -21620,6 +21507,8 @@ msgid ""
 "The CADSTAR schematic might be corrupt: Block %s references a child sheet "
 "but has no Figure defined."
 msgstr ""
+"CADSTAR електрична шема је можда оштећена: блок %s упућује на подређени "
+"лист, али нема дефинисану фигуру."
 
 #: eeschema/sch_io/cadstar/sch_io_cadstar_archive.cpp:227
 msgid ""
@@ -21627,6 +21516,9 @@ msgid ""
 "parts library. If none specified it is assumed to be 'symbol.csa' in the "
 "same folder."
 msgstr ""
+"Путања до архивске датотеке CADSTAR електричне шеме (*.csa) повезане са овом "
+"CADSTAR библиотеком компоненти. Ако није наведена, подразумева се да се "
+"датотека „symbol.csa“ налази у истој фасцикли."
 
 #: eeschema/sch_io/cadstar/sch_io_cadstar_archive.cpp:232
 msgid ""
@@ -21634,24 +21526,26 @@ msgid ""
 "should create a separate entry for the CADSTAR PCB Archive (*.cpa) file in "
 "the footprint library tables. If none specified, 'cadstarpcblib' is assumed."
 msgstr ""
+"Назив библиотеке отисака повезане са симболима у овој библиотеци. Потребно "
+"је да у табелама библиотека отисака креирате посебан унос за CADSTAR PCB "
+"архивску датотеку (*.cpa). Ако није наведен, подразумева се назив „"
+"cadstarpcblib“."
 
 #: eeschema/sch_io/cadstar/sch_io_cadstar_archive.cpp:279
-#, fuzzy, c-format
+#, c-format
 msgid "Cannot find the .csa file corresponding to library '%s'."
 msgstr "Није могуће пронаћи .csa датотеку која одговара библиотеци '%s'."
 
 #: eeschema/sch_io/cadstar/sch_io_cadstar_archive.h:55
-#, fuzzy
 msgid "CADSTAR Schematic Archive files"
 msgstr "CADSTAR датотеке архиве шема"
 
 #: eeschema/sch_io/cadstar/sch_io_cadstar_archive.h:61
-#, fuzzy
 msgid "CADSTAR Parts Library files"
 msgstr "CADSTAR датотеке библиотеке делова"
 
 #: eeschema/sch_io/database/sch_io_database.cpp:372
-#, fuzzy, c-format
+#, c-format
 msgid "Error reading database table %s: %s"
 msgstr "Грешка при читању табеле базе података %s: %s"
 
@@ -21659,11 +21553,15 @@ msgstr "Грешка при читању табеле базе података 
 #, c-format
 msgid "Could not load database library: settings file %s missing or invalid"
 msgstr ""
+"Није могуће учитати библиотеку базе података: датотека са подешавањима %s "
+"недостаје или није исправна"
 
 #: eeschema/sch_io/database/sch_io_database.cpp:639
 #, c-format
 msgid "Could not load database library: could not connect to database %s (%s)"
 msgstr ""
+"Није могуће учитати библиотеку базе података: није могуће успоставити везу "
+"са базом података %s (%s)"
 
 #: eeschema/sch_io/database/sch_io_database.h:61
 msgid "KiCad database library files"
@@ -21675,9 +21573,11 @@ msgid ""
 "'%s' is an Eagle binary-format file; only Eagle XML-format files can be "
 "imported."
 msgstr ""
+"„%s“ је датотека у Eagle бинарном формату; могуће је увести само датотеке у "
+"Eagle XML формату."
 
 #: eeschema/sch_io/eagle/sch_io_eagle.cpp:645
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "Unable to read file '%s'.\n"
 "'%s' at line %d, column %d, offset %d"
@@ -21691,6 +21591,8 @@ msgid ""
 "No module instance '%s' found in schematic file:\n"
 "%s"
 msgstr ""
+"Није пронађена инстанца модула „%s“ у датотеци електричне шеме:\n"
+"%s"
 
 #: eeschema/sch_io/eagle/sch_io_eagle.cpp:1864
 #, c-format
@@ -21698,9 +21600,11 @@ msgid ""
 "Error parsing Eagle file. Could not find '%s' instance but it is referenced "
 "in the schematic."
 msgstr ""
+"Грешка при рашчлањивању Eagle датотеке. Није пронађена инстанца „%s“, иако "
+"се на њу упућује у електричној шеми."
 
 #: eeschema/sch_io/eagle/sch_io_eagle.cpp:1956
-#, fuzzy, c-format
+#, c-format
 msgid "Could not find '%s' in the imported library."
 msgstr "Није могуће пронаћи '%s' у увезеној библиотеци."
 
@@ -21710,7 +21614,6 @@ msgid "Eagle XML schematic files"
 msgstr "Eagle XML датотеке шема"
 
 #: eeschema/sch_io/eagle/sch_io_eagle.h:94
-#, fuzzy
 msgid "Eagle XML library files"
 msgstr "Eagle XML датотеке библиотека"
 
@@ -21719,7 +21622,7 @@ msgstr "Eagle XML датотеке библиотека"
 #: eeschema/sch_io/easyeda/sch_io_easyeda.cpp:444
 #: eeschema/sch_io/easyeda/sch_io_easyeda.cpp:488
 #: eeschema/sch_io/easyeda/sch_io_easyeda.cpp:520
-#, fuzzy, c-format
+#, c-format
 msgid "Unable to find a valid schematic file in '%s'"
 msgstr "Није могуће пронаћи исправну датотеку шеме у '%s'"
 
@@ -21727,7 +21630,7 @@ msgstr "Није могуће пронаћи исправну датотеку �
 #: eeschema/sch_io/easyeda/sch_io_easyeda.cpp:299
 #: eeschema/sch_io/easyeda/sch_io_easyeda.cpp:496
 #: eeschema/sch_io/easyeda/sch_io_easyeda.cpp:501
-#, fuzzy, c-format
+#, c-format
 msgid "Error loading symbol '%s' from library '%s': %s"
 msgstr "Грешка при учитавању симбола '%s' из библиотеке '%s': %s"
 
@@ -21735,31 +21638,31 @@ msgstr "Грешка при учитавању симбола '%s' из библ
 #: eeschema/sch_io/easyeda/sch_io_easyeda.cpp:427
 #: eeschema/sch_io/easyeda/sch_io_easyeda.cpp:464
 #: eeschema/sch_io/easyeda/sch_io_easyeda.cpp:469
-#, fuzzy, c-format
+#, c-format
 msgid "Error enumerating symbol library '%s': %s"
 msgstr "Грешка при набрајању библиотеке симбола '%s': %s"
 
 #: eeschema/sch_io/easyeda/sch_io_easyeda.cpp:601
 #: eeschema/sch_io/easyeda/sch_io_easyeda.cpp:606
-#, fuzzy, c-format
+#, c-format
 msgid "Error loading schematic '%s': %s"
 msgstr "Грешка при учитавању шеме '%s': %s"
 
 #: eeschema/sch_io/easyeda/sch_io_easyeda.h:50
 #: pcbnew/pcb_io/easyeda/pcb_io_easyeda_plugin.h:38
 msgid "EasyEDA (JLCEDA) Std files"
-msgstr ""
+msgstr "EasyEDA (JLCEDA) Std датотеке"
 
 #: eeschema/sch_io/easyedapro/sch_easyedapro_parser.cpp:84
 #: pcbnew/pcb_io/easyedapro/pcb_io_easyedapro_parser.cpp:76
-#, fuzzy, c-format
+#, c-format
 msgid "Failed to parse value: '%s'"
 msgstr "Неуспешно парсирање вредности: '%s'"
 
 #: eeschema/sch_io/geda/sch_io_geda.cpp:3646
-#, fuzzy, c-format
+#, c-format
 msgid "Symbol '%s' not found in gEDA libraries."
-msgstr "Симбол '%s' није пронађен у gEDA библиотекама."
+msgstr "Симбол „%s“ није пронађен у gEDA библиотекама."
 
 #: eeschema/sch_io/geda/sch_io_geda.cpp:3650
 #, c-format
@@ -21772,21 +21675,25 @@ msgid ""
 "Symbol version mismatch for '%s' (%s): schematic has symversion %s, library "
 "symbol has symversion %s."
 msgstr ""
+"Верзија симбола „%s“ (%s) се не подудара: у електричној шеми је наведена "
+"верзија симбола %s, а у библиотечком симболу верзија %s."
 
 #: eeschema/sch_io/geda/sch_io_geda.cpp:4088
 #, c-format
 msgid "Hierarchical source '%s' not found, creating empty sheet."
 msgstr ""
+"Изворна датотека хијерархијског листа „%s“ није пронађена. Креира се празан "
+"лист."
 
 #: eeschema/sch_io/geda/sch_io_geda.cpp:4100
 #, c-format
 msgid "Circular hierarchy detected for '%s', skipping."
-msgstr ""
+msgstr "Откривена је кружна хијерархија за „%s“; прескаче се."
 
 #: eeschema/sch_io/geda/sch_io_geda.cpp:4448
-#, fuzzy, c-format
+#, c-format
 msgid "Failed to load sub-schematic '%s': %s"
-msgstr "Неуспешно учитавање под-шеме '%s': %s"
+msgstr "Није успело учитавање подређене електричне шеме „%s“: %s"
 
 #: eeschema/sch_io/geda/sch_io_geda.cpp:4558
 #: pcbnew/pcb_io/kicad_legacy/pcb_io_kicad_legacy.cpp:3111
@@ -21795,63 +21702,64 @@ msgid "File '%s' is empty."
 msgstr "Датоетка '%s' је празна."
 
 #: eeschema/sch_io/geda/sch_io_geda.cpp:4713
-#, fuzzy, c-format
+#, c-format
 msgid "File '%s' is not a valid gEDA schematic."
-msgstr "Датотека '%s' није исправна gEDA шема."
+msgstr "Датотека „%s“ није исправна gEDA електрична шема."
 
 #: eeschema/sch_io/geda/sch_io_geda.cpp:4868
-#, fuzzy, c-format
+#, c-format
 msgid "Failed to load page '%s': %s"
 msgstr "Неуспешно учитавање странице '%s': %s"
 
 #: eeschema/sch_io/geda/sch_io_geda.h:81 kicad/import_proj.cpp:510
-#, fuzzy
 msgid "gEDA / Lepton EDA schematic files"
 msgstr "gEDA / Lepton EDA датотеке шема"
 
 #: eeschema/sch_io/http_lib/sch_io_http_lib.cpp:368
-#, fuzzy, c-format
+#, c-format
 msgid "Error retrieving data from HTTP library %s: %s"
 msgstr "Грешка при преузимању података из HTTP библиотеке %s: %s"
 
 #: eeschema/sch_io/http_lib/sch_io_http_lib.cpp:518
-#, fuzzy, c-format
+#, c-format
 msgid "Error retrieving part %s from HTTP library: %s"
-msgstr "Грешка при преузимању података из HTTP библиотеке %s: %s"
+msgstr "Грешка при преузимању компоненте %s из HTTP библиотеке: %s"
 
 #: eeschema/sch_io/http_lib/sch_io_http_lib.cpp:593
-#, fuzzy, c-format
+#, c-format
 msgid "HTTP library settings file %s missing or invalid."
-msgstr "Датотека подешавања HTTP библиотеке %s недостаје или је неисправна."
+msgstr ""
+"Датотека са подешавањима HTTP библиотеке %s недостаје или није исправна."
 
 #: eeschema/sch_io/http_lib/sch_io_http_lib.cpp:599
-#, fuzzy, c-format
+#, c-format
 msgid "HTTP library settings file %s is missing the API version number."
-msgstr "Датотеци подешавања HTTP библиотеке %s недостаје број верзије API-ја."
+msgstr ""
+"У датотеци са подешавањима HTTP библиотеке %s недостаје број верзије API-ја."
 
 #: eeschema/sch_io/http_lib/sch_io_http_lib.cpp:606
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "HTTP library settings file %s uses API version %s, but KiCad requires "
 "version %s."
 msgstr ""
-"Датотека подешавања HTTP библиотеке %s користи API верзију %s, али KiCad "
-"захтева верзију %s."
+"Датотека са подешавањима HTTP библиотеке %s користи верзију API-ја %s, али "
+"KiCad захтева верзију %s."
 
 #: eeschema/sch_io/http_lib/sch_io_http_lib.cpp:614
-#, fuzzy, c-format
+#, c-format
 msgid "HTTP library settings file %s is missing the root URL."
 msgstr "Датотеци подешавања HTTP библиотеке %s недостаје корени URL."
 
 #: eeschema/sch_io/http_lib/sch_io_http_lib.cpp:623
-#, fuzzy, c-format
+#, c-format
 msgid "HTTP library settings file %s has invalid library type."
 msgstr "Датотека подешавања HTTP библиотеке %s има неисправан тип библиотеке."
 
 #: eeschema/sch_io/http_lib/sch_io_http_lib.cpp:667
 #, c-format
 msgid "Could not connect to %s. Errors: %s"
-msgstr ""
+msgstr "Није могуће успоставити везу са %s. Грешке: %s"
 
 #: eeschema/sch_io/http_lib/sch_io_http_lib.h:63
 #, fuzzy
@@ -22785,7 +22693,6 @@ msgid "Background Color"
 msgstr "Боја позадине"
 
 #: eeschema/sch_sheet_path.cpp:60 include/board_item.h:533
-#, fuzzy
 msgid "(Deleted Item)"
 msgstr "(Избрисана ставка)"
 
@@ -51804,9 +51711,8 @@ msgid "Multi-Channel"
 msgstr ""
 
 #: pcbnew/menubar_pcb_editor.cpp:447
-#, fuzzy
 msgid "External Plugins"
-msgstr "Претражи"
+msgstr "Спољни додаци"
 
 #: pcbnew/menubar_pcb_editor.cpp:483
 msgid "Ro&ute"
