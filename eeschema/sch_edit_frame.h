@@ -1091,6 +1091,8 @@ protected:
     void onPluginAvailabilityChanged( wxCommandEvent& aEvt );
 
 private:
+    void sendCurrentSheetPath();
+
     /// Register the loaded schematic and its project for autosave history. A no-op when they already are.
     void registerHistorySaver();
 

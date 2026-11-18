@@ -2385,7 +2385,10 @@ void SCH_EDIT_FRAME::SetScreen( BASE_SCREEN* aScreen )
     // SetSheetNumberAndCount() dereferences the current sheet's screen, which is absent on the
     // unload paths that pass a null screen.
     if( aScreen )
+    {
         SetSheetNumberAndCount();
+        sendCurrentSheetPath();
+    }
 
     GetCanvas()->DisplaySheet( static_cast<SCH_SCREEN*>( aScreen ) );
 
@@ -2659,6 +2662,12 @@ void SCH_EDIT_FRAME::DisplayCurrentSheet()
 
     m_schematic->OnSchSheetChanged();
 
+    sendCurrentSheetPath();
+}
+
+
+void SCH_EDIT_FRAME::sendCurrentSheetPath()
+{
     std::string sheetPath = TO_UTF8( GetCurrentSheet().PathAsString() );
     Kiway().ExpressMail( FRAME_PCB_EDITOR, MAIL_SCH_SHEET_CHANGED, sheetPath, this );
 }

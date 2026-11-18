@@ -721,6 +721,12 @@ void SCH_EDIT_FRAME::KiwayMailIn( KIWAY_MAIL_EVENT& mail )
         break;
     }
 
+    case MAIL_SCH_GET_CURRENT_SHEET:
+        if( GetScreen() )
+            payload = TO_UTF8( GetCurrentSheet().PathAsString() );
+
+        break;
+
     case MAIL_SCH_NAVIGATE_TO_SHEET:
     {
         wxString targetFile( payload );
