@@ -50,7 +50,7 @@ msgstr ""
 "Project-Id-Version: KiCad_zh_CN_Master_v0.0.32\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-11-18 05:51+0000\n"
+"PO-Revision-Date: 2026-11-19 07:51+0000\n"
 "Last-Translator: CloverGit <w991593239@163.com>\n"
 "Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/"
 "projects/kicad/master-source/zh_Hans/>\n"
@@ -3866,12 +3866,9 @@ msgstr "无法创建临时目录。"
 #: common/dialogs/dialog_git_mr_review.cpp:265
 #: common/dialogs/dialog_git_mr_review.cpp:281
 #: common/dialogs/dialog_git_mr_review.cpp:293
-#, c-format, fuzzy
+#, c-format
 msgid "Could not extract %s from %s."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "无法从 %2$s 中提取 %1$s。"
 
 #: common/dialogs/dialog_git_mr_review_base.cpp:25
 msgid "Base ref:"
@@ -4396,12 +4393,8 @@ msgstr[0] ""
 
 #: common/dialogs/dialog_kicad_merge_3way.cpp:228
 #: common/dialogs/dialog_kicad_merge_3way_base.h:66
-#, fuzzy
 msgid "Resolve Merge Conflicts"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "解决合并冲突"
 
 #: common/dialogs/dialog_kicad_merge_3way.cpp:400
 #: common/dialogs/dialog_kicad_merge_3way_base.cpp:48
@@ -8329,24 +8322,16 @@ msgid "Accelerated Graphics"
 msgstr "硬件加速图形"
 
 #: common/dialogs/panel_common_settings.cpp:58
-#, fuzzy
 msgid "RHI Metal (Experimental)"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "RHI Metal (实验性)"
 
 #: common/dialogs/panel_common_settings.cpp:60
 msgid "Fallback Graphics"
 msgstr "软件兼容模式"
 
 #: common/dialogs/panel_common_settings.cpp:61
-#, fuzzy
 msgid "RHI Vulkan (Experimental)"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "RHI Vulkan (实验性)"
 
 #: common/dialogs/panel_common_settings.cpp:114
 msgid ""
@@ -10611,36 +10596,20 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: common/draw_panel_gal.cpp:378
-#, fuzzy
 msgid "Could not use Metal, switching to OpenGL"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "无法使用 Metal, 切换到 OpenGL"
 
 #: common/draw_panel_gal.cpp:380
-#, fuzzy
 msgid "Could not use Vulkan, falling back to software rendering"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "无法使用 Vulkan, 回退到软件渲染"
 
 #: common/draw_panel_gal.cpp:474
-#, fuzzy
 msgid "The graphics driver was reset and OpenGL could not be restored"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "图形驱动程序已重置, 无法恢复为 OpenGL"
 
 #: common/draw_panel_gal.cpp:475
-#, fuzzy
 msgid "Restart KiCad to use accelerated graphics again."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "请重启 KiCad 以重新使用图形加速。"
 
 #: common/draw_panel_gal.cpp:479 common/draw_panel_gal.cpp:1426
 #: common/draw_panel_gal.cpp:1537
@@ -10660,20 +10629,12 @@ msgid "Unknown exception during backend switch"
 msgstr "切换后端时发生未知异常"
 
 #: common/draw_panel_gal.cpp:552
-#, fuzzy
 msgid "The graphics driver keeps resetting, falling back to software rendering"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "图形驱动程序不断重置, 回退到软件渲染"
 
 #: common/draw_panel_gal.cpp:643
-#, fuzzy
 msgid "The graphics device was lost and could not be restored."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "图形设备已丢失, 无法恢复。"
 
 #: common/draw_panel_gal.cpp:1001
 msgid "Unknown exception"
@@ -14209,108 +14170,67 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: common/io/easypc/easypc_design_settings.cpp:67
-#, c-format, fuzzy
+#, c-format
 msgid "Easy-PC SummaryInformation is cut short at %zu."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "Easy-PC SummaryInformation 在 %zu 处被截断。"
 
 #: common/io/easypc/easypc_design_settings.cpp:78
-#, fuzzy
 msgid "Easy-PC SummaryInformation has no byte order mark."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "Easy-PC SummaryInformation 没有字节顺序标记。"
 
 #: common/io/easypc/easypc_document.cpp:52
-#, c-format, fuzzy
+#, c-format
 msgid "Easy-PC %s ends at offset %zu of %zu."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "Easy-PC %s 在偏移 %zu 处结束 (大小 %zu)。"
 
 #: common/io/easypc/easypc_document.cpp:98
-#, c-format, fuzzy
+#, c-format
 msgid "Easy-PC project holds %u OLE items."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "Easy-PC 工程包含 %u 个 OLE 项目。"
 
 #: common/io/easypc/easypc_document.cpp:103
-#, c-format, fuzzy
+#, c-format
 msgid "Easy-PC project format %d is not supported."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "Easy-PC 工程格式 %d 不受支持。"
 
 #: common/io/easypc/easypc_document.cpp:139
-#, c-format, fuzzy
+#, c-format
 msgid "'%s' is a %s, not a design."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "'%s' 是 %s, 而不是设计文件。"
 
 #: common/io/easypc/easypc_document.cpp:146
-#, c-format, fuzzy
+#, c-format
 msgid "'%s' has no Contents stream."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "'%s' 没有 Contents 流。"
 
 #: common/io/easypc/easypc_document.cpp:161
-#, fuzzy
 msgid "design"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "设计"
 
 #: common/io/easypc/easypc_document.cpp:181
-#, c-format, fuzzy
+#, c-format
 msgid "'%s' is a %s, not a library."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "'%s' 是 %s, 而不是库文件。"
 
 #: common/io/easypc/easypc_document.cpp:197
-#, c-format, fuzzy
+#, c-format
 msgid "Library '%s' holds '%s', which is not an item."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "库 '%s' 包含的 '%s' 不是有效项目。"
 
 #: common/io/easypc/easypc_document.cpp:220
-#, c-format, fuzzy
+#, c-format
 msgid "Library '%s' lists duplicate item '%s' as '%s'."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "库 '%s' 将重复的项目 '%s' 列为 '%s'。"
 
 #: common/io/easypc/easypc_document.cpp:235
-#, c-format, fuzzy
+#, c-format
 msgid "Library '%s' has no item '%s'."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "库 '%s' 没有项目 '%s'。"
 
 #: common/io/easypc/easypc_document.cpp:252
-#, c-format, fuzzy
+#, c-format
 msgid "Component '%s' has no [ScmComponent] stream."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "元件 '%s' 没有 [ScmComponent] 流。"
 
 #: common/io/easypc/easypc_file.cpp:50
 #, c-format, fuzzy
@@ -14369,12 +14289,9 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: common/io/idf/idf_parser.cpp:3259
-#, c-format, fuzzy
+#, c-format
 msgid "Invalid output path: %s"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "无效的输出路径: %s"
 
 #: common/io/idf/idf_parser.cpp:3270 common/io/idf/idf_parser.cpp:3284
 #, c-format
@@ -14526,20 +14443,12 @@ msgid "Export IDFv3"
 msgstr "导出 IDFv3"
 
 #: common/jobs/job_export_pcb_idf.cpp:69
-#, fuzzy
 msgid "Export IDFv3 Job Settings"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "导出 IDFv3 作业设置"
 
 #: common/jobs/job_export_pcb_idf.cpp:83
-#, fuzzy
 msgid "PCB: Export IDFv3"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "PCB: 导出 IDFv3"
 
 #: common/jobs/job_export_pcb_ipc2581.cpp:82
 #: pcbnew/dialogs/dialog_export_2581_base.h:76
@@ -14633,28 +14542,16 @@ msgid "PCB: Export Postscript"
 msgstr "PCB: 导出 Postscript"
 
 #: common/jobs/job_export_pcb_specctra_dsn.cpp:32
-#, fuzzy
 msgid "Export Specctra DSN File"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "导出 Specctra DSN 文件"
 
 #: common/jobs/job_export_pcb_specctra_dsn.cpp:38
-#, fuzzy
 msgid "Export Specctra DSN Job Settings"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "导出 Specctra DSN 作业设置"
 
 #: common/jobs/job_export_pcb_specctra_dsn.cpp:42
-#, fuzzy
 msgid "PCB: Export Specctra DSN"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "PCB: 导出 Specctra DSN"
 
 #: common/jobs/job_export_pcb_stackup.cpp:66
 msgid "Export board stackup table"
@@ -15680,12 +15577,8 @@ msgid "Skip This Version"
 msgstr "跳过此版本"
 
 #: common/model_preview_manager.cpp:123
-#, fuzzy
 msgid "Could not set up 3D model previews."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "无法设置 3D 模型预览。"
 
 #: common/netclass.cpp:357 pcbnew/component_classes/component_class.cpp:67
 #: pcbnew/dialogs/dialog_pad_properties.cpp:1262 pcbnew/zone.cpp:1225
@@ -16071,12 +15964,8 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: common/project/project_file_downgrade.cpp:782
-#, fuzzy
 msgid "BOM field filters"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "BOM 字段筛选器"
 
 #: common/project/project_file_downgrade.cpp:783
 #, fuzzy
@@ -16162,12 +16051,8 @@ msgstr ""
 #: common/project/project_file_downgrade.cpp:1019
 #: common/project/project_file_downgrade.cpp:1032
 #: common/project/project_file_downgrade.cpp:1138
-#, fuzzy
 msgid "Removed from the project file."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "已从工程文件中移除。"
 
 #: common/project/project_file_downgrade.cpp:954
 #, fuzzy
@@ -18058,12 +17943,9 @@ msgid ""
 msgstr "从磁盘中删除设计图块库 '%s' ? 该操作将删除库中的所有设计图块。"
 
 #: common/widgets/design_block_pane.cpp:314
-#, c-format, fuzzy
+#, c-format
 msgid "Design block library '%s' could not be deleted."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "无法删除设计图块库 '%s'。"
 
 #: common/widgets/design_block_pane.cpp:325
 #, c-format
@@ -20150,12 +20032,8 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:156
-#, fuzzy
 msgid "The server rejected the user name or password."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "服务器拒绝了用户名或密码。"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:160
 #, fuzzy
@@ -20168,12 +20046,8 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:162
-#, fuzzy
 msgid "Could not reach the database server; check that it is running."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "无法访问数据库服务器; 请检查其是否正在运行。"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:169
 #, c-format, fuzzy
@@ -20211,12 +20085,9 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:187
-#, c-format, fuzzy
+#, c-format
 msgid "There is no ODBC data source named '%s'."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "没有名为 '%s' 的 ODBC 数据源。"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:190
 #, fuzzy
@@ -20401,20 +20272,13 @@ msgstr ""
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:404
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:798
-#, c-format, fuzzy
+#, c-format
 msgid "${CWD} is replaced by %s"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "${CWD} 将被替换为 %s"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:411
-#, fuzzy
 msgid "This file could not be read and is shown read-only."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "无法读取此文件, 将以只读方式显示。"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:415
 #, fuzzy
@@ -20508,12 +20372,9 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:676
-#, c-format, fuzzy
+#, c-format
 msgid "Could not save '%s'."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "无法保存 '%s'。"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:713
 #, c-format, fuzzy
@@ -20540,12 +20401,9 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:728
-#, c-format, fuzzy
+#, c-format
 msgid "More than one library is named '%s'."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "多个库使用了相同的名称 '%s'。"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:769
 #: eeschema/sch_io/database/sch_io_database.h:65
@@ -20561,12 +20419,9 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:788
-#, c-format, fuzzy
+#, c-format
 msgid "Overwrite '%s'?"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "是否覆盖 '%s'?"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:811
 #, fuzzy
@@ -20741,12 +20596,9 @@ msgid "Not connected."
 msgstr "未连接。"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2143
-#, c-format, fuzzy
+#, c-format
 msgid "field '%s'"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "字段 '%s'"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2152
 #, c-format, fuzzy
@@ -20949,12 +20801,8 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:135
-#, fuzzy
 msgid "ODBC data source name (DSN)"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "ODBC 数据源名称 (DSN)"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:145
 msgid "Data source:"
@@ -20989,12 +20837,8 @@ msgid "Manage Data Sources..."
 msgstr "管理数据源..."
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:187
-#, fuzzy
 msgid "Save password in the library file"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "在库文件中保存密码"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:188
 #, fuzzy
@@ -27078,12 +26922,9 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: eeschema/dialogs/panel_template_fieldnames.cpp:257
-#, c-format, fuzzy
+#, c-format
 msgid "Field name template '%s' already exists."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "字段名模板 '%s' 已存在。"
 
 #: eeschema/downgrade/sch_downgrade.cpp:1386
 #: pcbnew/downgrade/board_downgrade.cpp:2857
@@ -27822,20 +27663,12 @@ msgid "The library folder '%s' does not exist.\n"
 msgstr "库文件夹 '%s' 不存在。\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:1629
-#, fuzzy
 msgid "An output folder is required. Use --output."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "需要指定输出文件夹。请使用参数 --output。"
 
 #: eeschema/eeschema_jobs_handler.cpp:1665
-#, fuzzy
 msgid "Could not create the schematic output folder.\n"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review.\n"
+msgstr "无法创建原理图输出文件夹。\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:1696
 #, c-format, fuzzy
@@ -30132,12 +29965,8 @@ msgstr ""
 
 #: eeschema/sch_design_block_utils.cpp:638
 #: pcbnew/pcb_design_block_utils.cpp:617
-#, fuzzy
 msgid "Update Design Block Group"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "更新设计图块分组"
 
 #: eeschema/sch_edit_frame.cpp:183
 #: resources/linux/metainfo/org.kicad.kicad.metainfo.xml.in:56
@@ -38232,12 +38061,8 @@ msgid "Draw secondary signal trace (current or phase) with a dotted line"
 msgstr "用虚线绘制辅助信号线(电流或相位)"
 
 #: eeschema/tools/sch_actions.cpp:1948
-#, fuzzy
 msgid "Smith Chart"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "史密斯圆图"
 
 #: eeschema/tools/sch_actions.cpp:1949
 #, fuzzy
@@ -41276,28 +41101,17 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: include/downgrade_copy.h:228
-#, fuzzy
 msgid "Could not create the library output folder."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "无法创建库输出文件夹。"
 
 #: include/downgrade_copy.h:261
-#, fuzzy
 msgid "Could not copy the library folder."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "无法复制库文件夹。"
 
 #: include/downgrade_scan.h:480
-#, c-format, fuzzy
+#, c-format
 msgid "Could not restore '%s'. The original is saved at '%s'."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "无法还原 '%s'。原始文件已保存至 '%s'。"
 
 #: include/downgrade_scan.h:488
 #, c-format, fuzzy
@@ -43398,12 +43212,8 @@ msgid "Continue"
 msgstr "继续"
 
 #: kicad/dialogs/dialog_export_older_version.cpp:76
-#, fuzzy
 msgid "The target supports variants. All variants are exported."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "目标版本支持变体。将导出所有变体。"
 
 #: kicad/dialogs/dialog_export_older_version.cpp:77
 #, fuzzy
@@ -44893,12 +44703,8 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: kicad/project_downgrade.cpp:317
-#, fuzzy
 msgid "This project has no board or schematic to export."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "此工程没有可导出的电路板或原理图。"
 
 #: kicad/project_downgrade.cpp:359
 msgid "Could not read the board to check compatibility."
@@ -48846,12 +48652,8 @@ msgid "mi/h"
 msgstr "mi/h"
 
 #: pcbnew/api/api_handler_board.cpp:1412
-#, fuzzy
 msgid "Flipped items via API"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "通过 API 翻转项目"
 
 #: pcbnew/api/api_handler_pcb.cpp:1840 pcbnew/tools/zone_filler_tool.cpp:158
 #: pcbnew/tools/zone_filler_tool.cpp:239 pcbnew/tools/zone_filler_tool.cpp:431
@@ -48859,28 +48661,16 @@ msgid "Fill Zone(s)"
 msgstr "填充填充区 (s)"
 
 #: pcbnew/api/api_handler_pcb.cpp:1957
-#, fuzzy
 msgid "Imported Specctra session via API"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "通过 API 导入 Specctra 会话"
 
 #: pcbnew/api/api_handler_pcb.cpp:2160
-#, fuzzy
 msgid "API injected DRC marker"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "通过 API 注入的 DRC 标记"
 
 #: pcbnew/api/api_handler_pcb.cpp:3447
-#, fuzzy
 msgid "Placed footprint via API"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "通过 API 放置封装"
 
 #: pcbnew/api/headless_pcb_context.cpp:204 pcbnew/netlist_reader/netlist.cpp:60
 #, c-format
@@ -58441,12 +58231,8 @@ msgid "board metadata"
 msgstr "电路板元数据"
 
 #: pcbnew/dialogs/panel_fab_export_content.cpp:109
-#, fuzzy
 msgid "intentional shorts"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "有意短路"
 
 #: pcbnew/dialogs/panel_fab_export_content.cpp:196
 #: pcbnew/dialogs/panel_fab_export_content_base.cpp:34
@@ -65072,12 +64858,9 @@ msgid "Export Hyperlynx Layout"
 msgstr "导出 Hyperlynx 布局"
 
 #: pcbnew/exporters/export_idf.cpp:559
-#, c-format, fuzzy
+#, c-format
 msgid "Exported IDF model for footprint %s"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "已导出封装 %s 的 IDF 模型"
 
 #: pcbnew/exporters/export_idf.cpp:576 pcbnew/exporters/export_idf.cpp:597
 #: pcbnew/exporters/export_idf.cpp:646 pcbnew/exporters/export_idf.cpp:686
@@ -66059,7 +65842,7 @@ msgstr "更新电路板中的封装以链接到已导出的封装"
 #: pcbnew/footprint_libraries_utils.cpp:898
 #, c-format
 msgid "Footprint '%s' could not be saved to library '%s'."
-msgstr "无法将封装 '%s' 保存到库 '%s'。"
+msgstr "无法将封装 '%1$s' 保存到库 '%2$s'。"
 
 #: pcbnew/footprint_libraries_utils.cpp:929
 #: pcbnew/footprint_viewer_frame.cpp:748
@@ -66565,12 +66348,9 @@ msgstr ""
 
 #: pcbnew/import_design_rules.cpp:57 pcbnew/import_design_rules.cpp:73
 #: pcbnew/pcbnew_jobs_handler.cpp:4120
-#, c-format, fuzzy
+#, c-format
 msgid "Could not write imported design rules to '%s'\n"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review.\n"
+msgstr "无法将导入的设计规则写入 '%s'\n"
 
 #: pcbnew/import_gfx/dialog_import_graphics.cpp:438
 msgid "Please select a file to import."
@@ -70901,12 +70681,8 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: pcbnew/pcb_io/odbpp/odb_export_job.cpp:588
-#, fuzzy
 msgid "Unsupported ODB++ data set."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "不支持的 ODB++ 数据集。"
 
 #: pcbnew/pcb_io/odbpp/odb_export_job.cpp:598
 #, fuzzy
@@ -70933,12 +70709,9 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: pcbnew/pcb_io/odbpp/odb_export_job.cpp:638
-#, c-format, fuzzy
+#, c-format
 msgid "Unknown board variant '%s'."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "未知的电路板变体 '%s'。"
 
 #: pcbnew/pcb_io/odbpp/odb_export_job.cpp:691
 #, fuzzy
@@ -70965,12 +70738,8 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: pcbnew/pcb_io/odbpp/pcb_io_odbpp.cpp:268
-#, fuzzy
 msgid "Ignoring invalid ODB++ layer override."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "忽略无效的 ODB++ 层覆写。"
 
 #: pcbnew/pcb_io/odbpp/pcb_io_odbpp.cpp:287
 #, c-format, fuzzy
@@ -70998,12 +70767,8 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: pcbnew/pcb_io/odbpp/pcb_io_odbpp.cpp:313
-#, fuzzy
 msgid "ODB++ export failed. See the messages above for the cause."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "ODB++ 导出失败。请查看上方的消息以了解原因。"
 
 #: pcbnew/pcb_io/odbpp/pcb_io_odbpp.h:72
 msgid "ODB++ Production File"
@@ -72619,20 +72384,14 @@ msgstr ""
 "%s"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:3832
-#, c-format, fuzzy
+#, c-format
 msgid "No PCB importer recognizes the file format of '%s'\n"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review.\n"
+msgstr "没有 PCB 导入器能识别 '%s' 的文件格式\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:3857
-#, c-format, fuzzy
+#, c-format
 msgid "Failed to inspect board project: %s\n"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review.\n"
+msgstr "检查电路板工程失败: %s\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:3989
 #, c-format, fuzzy
@@ -72700,12 +72459,8 @@ msgid "Successfully saved imported board to '%s'\n"
 msgstr "成功将导出的电路板保存到 '%s'\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:4367
-#, fuzzy
 msgid "Failed to load one or more input boards\n"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review.\n"
+msgstr "无法加载一个或多个输入电路板\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:4471
 #, fuzzy
@@ -74676,12 +74431,8 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: pcbnew/tools/footprint_editor_control.cpp:703
-#, fuzzy
 msgid "Choose .pretty Folder to Compare With"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "选择要比较的 .pretty 文件夹"
 
 #: pcbnew/tools/footprint_editor_control.cpp:716
 #, fuzzy
@@ -75384,12 +75135,8 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: pcbnew/tools/pcb_actions.cpp:108
-#, fuzzy
 msgid "Angular Dimension"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "角度标注"
 
 #: pcbnew/tools/pcb_actions.cpp:109
 #, fuzzy
@@ -75454,12 +75201,8 @@ msgid "Lock the selected circle or arc to its current radius"
 msgstr "将所选圆或圆弧锁定为当前半径"
 
 #: pcbnew/tools/pcb_actions.cpp:188
-#, fuzzy
 msgid "Arc Angle"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "圆弧角度"
 
 #: pcbnew/tools/pcb_actions.cpp:189
 #, fuzzy
@@ -79077,20 +78820,14 @@ msgstr "为此板创建新工程"
 
 #: pcbnew/widgets/footprint_wizard_properties_panel.cpp:285
 #: pcbnew/widgets/footprint_wizard_properties_panel.cpp:316
-#, c-format, fuzzy
+#, c-format
 msgid "%s must be at most %s."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "%s 不得超过 %s。"
 
 #: pcbnew/widgets/footprint_wizard_properties_panel.cpp:294
-#, c-format, fuzzy
+#, c-format
 msgid "%s must be a multiple of %s."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "%s 必须是 %s 的倍数。"
 
 #: pcbnew/widgets/footprint_wizard_properties_panel.cpp:331
 #, c-format, fuzzy
@@ -79345,12 +79082,8 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: pcbnew/widgets/pcb_properties_panel.cpp:1416
-#, fuzzy
 msgid " (backdrill)"
-msgstr ""
-" 请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr " (背钻)"
 
 #: pcbnew/widgets/search_handlers.cpp:363
 msgid "Textbox"
