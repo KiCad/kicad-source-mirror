@@ -20,14 +20,17 @@
 #include <boost/test/unit_test.hpp>
 
 #include <mdw/client/mdw_library_sources.h>
+#include <mdw/mdw_backend_supervisor.h>
 #include <mdw/mdw_framework.h>
 
 #include <qa_utils/env_var_utils.h>
 
 #include "mdw_git_test_utils.h"
 
+#include <gestfich.h>
 #include <json_common.h>
 
+#include <wx/filename.h>
 #include <wx/process.h>
 
 #include <atomic>
@@ -36,6 +39,7 @@
 #include <fstream>
 #include <functional>
 #include <thread>
+#include <vector>
 
 
 BOOST_AUTO_TEST_SUITE( MdwFrameworkLifecycle )
@@ -236,6 +240,47 @@ BOOST_AUTO_TEST_CASE( OpeningKeepsTheHandshakeRefusal )
 
     BOOST_REQUIRE( framework->ConnectState( project, &failure ) == MDW_FRAMEWORK::CONNECT_STATE::BACKEND_STOPPED );
     BOOST_CHECK( failure.message.Contains( wxS( "journal cannot be opened" ) ) );
+}
+
+
+// A temp directory outside ASCII, or one long enough to pass NNG's address limit, must not stop a backend launching
+BOOST_AUTO_TEST_CASE( LaunchIgnoresTheTempDirectory )
+{
+    SCOPED_DATA_DIR      dataDir;
+    MDW_BACKEND_MANIFEST manifest;
+    const size_t         baseBytes = dataDir.PathStr().utf8_string().size();
+
+    manifest.backend_id = realmBinding().backend_id;
+    manifest.executable_path = wxString::FromUTF8( MDW_REALM_EXECUTABLE );
+
+    // The long directory alone reaches NNG's 128 bytes yet stays within MAX_PATH
+    std::vector<wxString> leaves = { wxString( 'x', baseBytes < 127 ? 127 - baseBytes : 1 ) };
+
+#if defined( _WIN32 )
+    // POSIX never puts sockets in the temp directory, and its wxSetEnv keeps non-ASCII only in a UTF-8 locale
+    leaves.push_back( wxString( wxS( "tmp" ) ) + wxUniChar( 0xE9 ) );
+#endif
+
+    for( const wxString& leaf : leaves )
+    {
+        const fs::path tempPath = dataDir.Path() / ToFsPath( leaf );
+        const wxString temp = FromFsPath( tempPath );
+
+        BOOST_TEST_CONTEXT( "temp directory " << temp.utf8_string() )
+        {
+            BOOST_REQUIRE( fs::create_directory( tempPath ) );
+
+            KI_TEST::SCOPED_PROCESS_ENV_VAR tmpdir( wxS( "TMPDIR" ), temp );
+            KI_TEST::SCOPED_PROCESS_ENV_VAR tmp( wxS( "TMP" ), temp );
+            KI_TEST::SCOPED_PROCESS_ENV_VAR tempVar( wxS( "TEMP" ), temp );
+            MDW_BACKEND_SUPERVISOR          supervisor( manifest );
+
+            BOOST_REQUIRE( wxFileName::GetTempDir() == temp );
+
+            const MDW_RESULT launched = supervisor.Launch( 8000 );
+            BOOST_CHECK_MESSAGE( launched.IsOk(), launched.message );
+        }
+    }
 }
 
 

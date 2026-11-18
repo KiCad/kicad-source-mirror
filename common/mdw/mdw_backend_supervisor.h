@@ -121,7 +121,8 @@ public:
 
     const MDW_BACKEND_MANIFEST& Manifest() const { return m_manifest; }
 
-    /// The ipc:// url of aSocketName in the 0700 per-spawn runtime directory, empty while no backend process exists
+    /// The ipc:// url of aSocketName in the 0700 per-spawn runtime directory, or on Windows a pipe named after that
+    /// directory, empty while no backend process exists
     wxString IpcUrl( const wxString& aSocketName ) const;
 
 private:
@@ -156,6 +157,9 @@ private:
     wxString                      m_controlUrl;
     wxString                      m_channelToken;
     wxString                      m_runtimeDir;   ///< Guarded by m_backendMutex
+#if defined( _WIN32 )
+    unsigned long                 m_spawnSerial = 0; ///< Guarded by m_backendMutex, part of each Windows pipe name
+#endif
     long                          m_pid = 0;
     void*                         m_process = nullptr; ///< Win32 handle of m_pid, which keeps the pid from reuse
     void*                         m_job = nullptr;     ///< Win32 job that ends the backend when this process exits

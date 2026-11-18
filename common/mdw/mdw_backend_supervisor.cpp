@@ -33,7 +33,10 @@
 #include <wx/log.h>
 #include <wx/utils.h>
 
+#include <nng/nng.h>
+
 #include <algorithm>
+#include <atomic>
 #include <chrono>
 #include <cstdint>
 #include <string>
@@ -108,19 +111,21 @@ MDW_BACKEND_SUPERVISOR::~MDW_BACKEND_SUPERVISOR()
 }
 
 
-/// True when an ipc:// url fits the platform's socket address, about 104 bytes on macOS and 108 on Linux
+/// True when an ipc:// url fits the platform's socket address, about 104 bytes on macOS and 108 on Linux, and
+/// NNG_MAXADDRLEN for a Windows named pipe
 static bool ipcUrlFits( const wxString& aUrl )
 {
 #if defined( __unix__ ) || defined( __APPLE__ )
+    // sun_path also holds the terminating NUL
+    const size_t limit = sizeof( sockaddr_un::sun_path );
+#else
+    const size_t limit = NNG_MAXADDRLEN;
+#endif
+
     const wxString prefix = wxS( "ipc://" );
     const size_t   pathBytes = aUrl.Mid( prefix.length() ).utf8_string().size();
 
-    // sun_path also holds the terminating NUL
-    return aUrl.StartsWith( prefix ) && pathBytes < sizeof( sockaddr_un::sun_path );
-#else
-    // Windows ipc:// is a named pipe, which has no short length limit
-    return aUrl.StartsWith( wxS( "ipc://" ) );
-#endif
+    return aUrl.StartsWith( prefix ) && pathBytes < limit;
 }
 
 
@@ -319,6 +324,11 @@ bool MDW_BACKEND_SUPERVISOR::makeRuntimeDir()
     {
         std::lock_guard<std::mutex> lock( m_backendMutex );
         m_runtimeDir = dir.GetPath();
+
+#if defined( _WIN32 )
+        static std::atomic<unsigned long> spawns{ 0 };
+        m_spawnSerial = ++spawns;
+#endif
     }
 
     m_channelToken = token;
@@ -390,7 +400,14 @@ wxString MDW_BACKEND_SUPERVISOR::IpcUrl( const wxString& aSocketName ) const
     if( m_runtimeDir.IsEmpty() )
         return wxEmptyString;
 
+#if defined( _WIN32 )
+    // %TEMP% can exceed NNG's limit or the ANSI code page of the backend's argv, so it stays out of the name
+    // The pid and serial make the name unique and the random leaf keeps it from being guessed
+    return wxString::Format( wxS( "ipc://kicad-mdw-%ld-%lu-%s-%s" ), static_cast<long>( wxGetProcessId() ),
+                             m_spawnSerial, m_runtimeDir.AfterLast( wxFileName::GetPathSeparator() ), aSocketName );
+#else
     return wxS( "ipc://" ) + m_runtimeDir + wxFileName::GetPathSeparator() + aSocketName;
+#endif
 }
 
 
