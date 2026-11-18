@@ -3015,9 +3015,8 @@ void SCH_MOVE_TOOL::moveItem( EDA_ITEM* aItem, const VECTOR2I& aDelta )
     {
         SCH_LABEL_BASE* label = static_cast<SCH_LABEL_BASE*>( aItem );
 
-        // Interactive dragging positions attached labels separately along their wire.
-        // Align to Grid has no such pass and must move them with the endpoint.
-        if( !m_inMoveTool || !m_specialCaseLabels.count( label ) )
+        // Drag and Align to Grid position attached labels once the wire geometry is known.
+        if( !m_specialCaseLabels.count( label ) )
             label->Move( aDelta );
 
         break;
@@ -3093,8 +3092,34 @@ int SCH_MOVE_TOOL::AlignToGrid( const TOOL_EVENT& aEvent )
 
     recordRedundantJunctions( selection );
 
+    m_specialCaseLabels.clear();
     std::vector<EDA_ITEM*> items( selection.begin(), selection.end() );
     AlignSchematicItemsToGrid( m_frame->GetScreen(), items, grid, selectionGrid, callbacks );
+
+    for( const auto& [label, info] : m_specialCaseLabels )
+    {
+        const VECTOR2I start = info.attachedLine->GetStartPoint();
+        const VECTOR2I end = info.attachedLine->GetEndPoint();
+        VECTOR2I       pos = info.originalLabelPos;
+
+        if( pos == info.originalLineStart )
+            pos = start;
+        else if( pos == info.originalLineEnd )
+            pos = end;
+        else if( start - info.originalLineStart == end - info.originalLineEnd )
+            pos += start - info.originalLineStart;
+        else
+            pos = SEG( start, end ).NearestPoint( pos );
+
+        if( pos != label->GetPosition() )
+        {
+            commit.Modify( label, m_frame->GetScreen() );
+            label->SetPosition( pos );
+            updateItem( label, true );
+        }
+    }
+
+    m_specialCaseLabels.clear();
 
     SCH_LINE_WIRE_BUS_TOOL* lwbTool = m_toolMgr->GetTool<SCH_LINE_WIRE_BUS_TOOL>();
     lwbTool->TrimOverLappingWires( &commit, &selection );
