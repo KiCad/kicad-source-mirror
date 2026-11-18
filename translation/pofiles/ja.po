@@ -18,7 +18,7 @@ msgstr ""
 "Project-Id-Version: kicad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-11-16 02:10+0000\n"
+"PO-Revision-Date: 2026-11-18 05:51+0000\n"
 "Last-Translator: 2tama3 <2tama3@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/kicad/master-"
 "source/ja/>\n"
@@ -4312,6 +4312,8 @@ msgstr ""
 #: common/dialogs/dialog_kicad_merge_3way.cpp:447
 msgid "Pick Ours, Theirs, or Ancestor to preview and keep that version."
 msgstr ""
+"自分、マージした相手側、共通の先祖をプレビューしていずれかを選択して保持して"
+"ください。"
 
 #: common/dialogs/dialog_kicad_merge_3way_base.cpp:19
 msgid "Resolve each conflict by picking which side to keep, then click Apply."
@@ -4978,7 +4980,7 @@ msgstr "プッシュ"
 
 #: common/dialogs/git/dialog_git_advanced_base.h:51
 msgid "Advanced Git"
-msgstr ""
+msgstr "高度な Git"
 
 #: common/dialogs/git/dialog_git_credentials.cpp:38
 msgid "Authentication is required to access the remote repository."
@@ -4995,7 +4997,7 @@ msgstr "SSH Keyのパスフレーズ:"
 
 #: common/dialogs/git/dialog_git_credentials.cpp:115
 msgid "Leave empty if the key has no passphrase."
-msgstr ""
+msgstr "キーにパスフレーズがない場合は空欄のままにしてください。"
 
 #: common/dialogs/git/dialog_git_credentials.cpp:119
 #: common/dialogs/git/dialog_git_credentials_base.cpp:51
@@ -5044,15 +5046,17 @@ msgstr "Git認証が必要"
 #: common/dialogs/git/dialog_git_identity_base.cpp:19
 msgid "Commits record who made them. Enter the name and email to use."
 msgstr ""
+"コミットは誰が行ったかを記録します。使用する名前とメールアドレスを入力してく"
+"ださい。"
 
 #: common/dialogs/git/dialog_git_identity_base.cpp:40
 #: common/dialogs/git/panel_git_repository_base.cpp:35
 msgid "Email:"
-msgstr ""
+msgstr "メールアドレス:"
 
 #: common/dialogs/git/dialog_git_identity_base.h:44
 msgid "Introduce Yourself"
-msgstr ""
+msgstr "自己紹介"
 
 #: common/dialogs/git/dialog_git_new_tag.cpp:47
 msgid "Enter a name for the tag."
@@ -5072,6 +5076,8 @@ msgstr "メッセージ:"
 #: common/dialogs/git/dialog_git_new_tag_base.cpp:43
 msgid "A message makes an annotated tag. Leave it empty for a plain tag."
 msgstr ""
+"メッセージは注釈タグを作ります。プレーンタグにする場合は空のままにしてくださ"
+"い。"
 
 #: common/dialogs/git/dialog_git_new_tag_base.h:44
 msgid "Create Tag"
@@ -5092,12 +5098,12 @@ msgstr "リモートの名前を入力します。"
 
 #: common/dialogs/git/dialog_git_remote.cpp:60
 msgid "Enter the remote's URL."
-msgstr ""
+msgstr "リモートのURLを入力してください。"
 
 #: common/dialogs/git/dialog_git_remote_base.cpp:34
 #: common/dialogs/git/panel_git_remotes_base.cpp:47
 msgid "URL:"
-msgstr ""
+msgstr "URL:"
 
 #: common/dialogs/git/dialog_git_repository.cpp:65
 #: common/dialogs/git/dialog_git_repository.cpp:325
@@ -5260,7 +5266,7 @@ msgstr "リポジトリ"
 #: common/dialogs/git/git_advanced_dialog.cpp:460
 #: common/dialogs/git/git_status_entries.cpp:1015
 msgid "BASE (HEAD)"
-msgstr ""
+msgstr "ベース (HEAD)"
 
 #: common/dialogs/git/git_advanced_dialog.cpp:460
 #: common/dialogs/git/panel_git_history.cpp:698
@@ -5292,18 +5298,20 @@ msgstr "フェッチを開始できませんでした。"
 msgid ""
 "The branch or its last commit changed. Select the commit to amend again."
 msgstr ""
+"ブランチまたはその最後のコミットが変更されました。修正するコミットを再度選択"
+"してください。"
 
 #: common/dialogs/git/git_commit_pane.cpp:121
 msgid "Switch to a branch before amending its last commit."
-msgstr ""
+msgstr "最後のコミットを修正する前にブランチを切り替えてください。"
 
 #: common/dialogs/git/git_commit_pane.cpp:124
 msgid "Finish or abandon the current Git operation before amending a commit."
-msgstr ""
+msgstr "コミットを修正する前に現在のGit操作を完了するか諦めてください。"
 
 #: common/dialogs/git/git_commit_pane.cpp:127
 msgid "Only an unpushed commit can be amended."
-msgstr ""
+msgstr "プッシュされていないコミットだけ修正することができます。"
 
 #: common/dialogs/git/git_commit_pane.cpp:144
 #, c-format
@@ -5323,7 +5331,7 @@ msgstr "新しいブランチ '%s' に切り替えることができませんで
 
 #: common/dialogs/git/git_commit_pane.cpp:207
 msgid "Summarize your changes..."
-msgstr ""
+msgstr "変更点要約..."
 
 #: common/dialogs/git/git_commit_pane.cpp:208
 msgid "Branch name"
@@ -5342,6 +5350,8 @@ msgstr "コミットとプッシュ"
 #: common/dialogs/git/git_commit_pane.cpp:281
 msgid "Show what changed in the selected file. Pick a file in the list first."
 msgstr ""
+"選択したファイルで何が変更されたかを表示します。まずリストからファイルを選ん"
+"でください。"
 
 #: common/dialogs/git/git_commit_pane.cpp:291
 msgid "Double click a file to see what changed in it. Right click for more."
@@ -5378,23 +5388,28 @@ msgstr ""
 #: common/dialogs/git/git_commit_pane.cpp:597
 #: common/dialogs/git/git_commit_pane.cpp:661
 msgid "Version control is turned off in Preferences."
-msgstr ""
+msgstr "版数管理は設定でオフになっています。"
 
 #: common/dialogs/git/git_commit_pane.cpp:604
 msgid ""
 "This project is not under version control. To set it up, right click the "
 "project in the project manager and choose Version Control."
 msgstr ""
+"このプロジェクトは版数管理されていません。設定するには"
+"プロジェクトマネージャーでプロジェクトを右クリックして、版数管理を選んでくだ"
+"さい。"
 
 #: common/dialogs/git/git_commit_pane.cpp:607
 msgid ""
 "The tracked branch has changes this project does not. Get Changes brings "
 "them in."
 msgstr ""
+"追跡しているブランチには、このプロジェクトにない変更があります。変更を取得を"
+"実行することで取り込めます。"
 
 #: common/dialogs/git/git_commit_pane.cpp:609
 msgid "Committed changes are waiting to be pushed."
-msgstr ""
+msgstr "コミットした変更はプッシュされるのを待っています。"
 
 #: common/dialogs/git/git_commit_pane.cpp:611
 #: common/dialogs/git/git_commit_pane_base.cpp:93
@@ -62688,12 +62703,12 @@ msgstr ""
 "れぞれ別のライブラリ アイテムとして保持されます。"
 
 #: pcbnew/footprint_import_reconciler.cpp:441
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "Imported footprint '%s' from '%s' was renamed to '%s' in the import cache."
 msgstr ""
-"インポートされたライブラリ '%s' は別のライブラリーが同じ名前のライブラリを提"
-"供しているので '%s' から '%s' に名前を変更した。"
+"インポートされたフットプリント '%s' は '%s' から '%s' にインポートキャッシュ"
+"で名前を変更しました。"
 
 #: pcbnew/footprint_import_reconciler.cpp:524
 #, c-format
@@ -64575,164 +64590,136 @@ msgid "Thermal Relief Gap"
 msgstr "サーマルリリーフ ギャップ"
 
 #: pcbnew/pad_utils.cpp:77
-#, fuzzy
 msgid "Pad must have a positive size"
-msgstr "(パッドのサイズは正でなければなりません)"
+msgstr "パッドのサイズは正でなければなりません"
 
 #: pcbnew/pad_utils.cpp:89
-#, fuzzy, c-format
+#, c-format
 msgid "PTH pad hole size must be larger than %s"
-msgstr "(PTHパッドの穴のサイズは %s より大きくなければなりません)"
+msgstr "PTHパッドの穴のサイズは %s より大きくする必要があります"
 
 #: pcbnew/pad_utils.cpp:112
-#, fuzzy
 msgid "PTH pad hole leaves no copper"
-msgstr "(PTHパッドの穴には導体が残りません)"
+msgstr "PTHパッドの穴には導体が残りません"
 
 #: pcbnew/pad_utils.cpp:124
-#, fuzzy
 msgid "PTH pad hole not fully inside copper"
-msgstr "(PTHパッドの穴が導体の中に完全には入っていません)"
+msgstr "PTHパッドの穴が導体の中に完全には入っていません"
 
 #: pcbnew/pad_utils.cpp:134
-#, fuzzy
 msgid "pad hole not inside pad shape"
-msgstr "(パッドの穴がパッド形状の内側に入っていません)"
+msgstr "パッドの穴がパッド形状の内側に入っていません"
 
 #: pcbnew/pad_utils.cpp:142
-#, fuzzy
 msgid "negative local clearance values have no effect"
-msgstr "(負のローカルクリアランスの値は効果がありません)"
+msgstr "負のローカルクリアランスの値は効果がありません"
 
 #: pcbnew/pad_utils.cpp:163
-#, fuzzy
 msgid ""
 "negative solder mask clearance is larger than some shape primitives; results "
 "may be surprising"
 msgstr ""
-"(負のハンダマスクのクリアランスは形状プリミティブよりも大きいです。予期せぬ結"
-"果になるかもしれません)"
+"負のハンダマスクのクリアランスは形状プリミティブよりも大きいです。予期せぬ結"
+"果になるかもしれません"
 
 #: pcbnew/pad_utils.cpp:173
-#, fuzzy
 msgid ""
 "negative solder mask clearance is larger than pad; no solder mask will be "
 "generated"
 msgstr ""
-"(パッドよりも大きい負のハンダマスクのクリアランスです。ハンダマスクは生成され"
-"ません)"
+"パッドよりも大きい負のハンダマスクのクリアランスです。ハンダマスクは生成され"
+"ません"
 
 #: pcbnew/pad_utils.cpp:193
-#, fuzzy
 msgid ""
 "negative solder paste margin is larger than pad; no solder paste mask will "
 "be generated"
 msgstr ""
-"(負のハンダペースト マージンがパッドよりも大きいため、はんだペースト マスクは"
-"生成されません)"
+"負のハンダペースト マージンがパッドよりも大きいため、はんだペースト マスクは"
+"生成されません"
 
 #: pcbnew/pad_utils.cpp:202
-#, fuzzy
 msgid "negative corner radius is not allowed"
-msgstr "(負のコーナー半径は許可されていません)"
+msgstr "負のコーナー半径は許可されていません"
 
 #: pcbnew/pad_utils.cpp:207
-#, fuzzy
 msgid "corner size will make pad circular"
-msgstr "（コーナーサイズによりパッドが円形になります）"
+msgstr "コーナーサイズによりパッドが円形になります"
 
 #: pcbnew/pad_utils.cpp:215
-#, fuzzy
 msgid "negative corner chamfer is not allowed"
-msgstr "（負のコーナーの面取りは許可されていません）"
+msgstr "負のコーナーの面取りは許可されていません"
 
 #: pcbnew/pad_utils.cpp:220
-#, fuzzy
 msgid "corner chamfer is too large"
-msgstr "（コーナーの面取りが大きすぎます）"
+msgstr "コーナーの面取りが大きすぎます"
 
 #: pcbnew/pad_utils.cpp:231
-#, fuzzy
 msgid "trapezoid delta is too large"
-msgstr "（台形デルタが大きすぎます）"
+msgstr "台形デルタが大きすぎます"
 
 #: pcbnew/pad_utils.cpp:243
-#, fuzzy
 msgid "custom pad shape must resolve to a single polygon"
-msgstr "(カスタム パッドの形状は単一のポリゴンにする必要があります)"
+msgstr "カスタム パッドの形状は単一のポリゴンにする必要があります"
 
 #: pcbnew/pad_utils.cpp:268
-#, fuzzy
 msgid ""
 "plated through holes normally have a copper pad on at least one outer layer"
-msgstr "（通常メッキスルーホールは外層に一つ以上の導体パッドがあります）"
+msgstr "通常メッキスルーホールは外層に一つ以上の導体パッドがあります"
 
 #: pcbnew/pad_utils.cpp:275
-#, fuzzy
 msgid "'fiducial' pads are normally plated"
-msgstr "('基準マーク(fiducial)' パッドは通常メッキされています)"
+msgstr "'基準マーク(fiducial)' パッドは通常メッキされています"
 
 #: pcbnew/pad_utils.cpp:280
-#, fuzzy
 msgid "'testpoint' pads are normally plated"
-msgstr "('テスト(testpoint)' パッドは通常メッキされています)"
+msgstr "'テスト(testpoint)' パッドは通常メッキされています"
 
 #: pcbnew/pad_utils.cpp:285
-#, fuzzy
 msgid "'heatsink' pads are normally plated"
-msgstr "('ヒートシンク(heatsink)' パッドは通常メッキされています)"
+msgstr "'ヒートシンク(heatsink)' パッドは通常メッキされています"
 
 #: pcbnew/pad_utils.cpp:290
-#, fuzzy
 msgid "'castellated' pads are normally PTH"
-msgstr "('端面スルーホール(castellated)' パッドは通常PTHです)"
+msgstr "'端面スルーホール(castellated)' パッドは通常PTHです"
 
 #: pcbnew/pad_utils.cpp:295
-#, fuzzy
 msgid "'BGA' property is for SMD pads"
-msgstr "(' BGA' プロパティは SMDパッド用です)"
+msgstr "'BGA' プロパティは SMDパッド用です"
 
 #: pcbnew/pad_utils.cpp:300
-#, fuzzy
 msgid "'mechanical' pads are normally PTH"
-msgstr "('機械(mechanical)' パッドは通常PTHです)"
+msgstr "'機械(mechanical)' パッドは通常PTHです"
 
 #: pcbnew/pad_utils.cpp:307
-#, fuzzy
 msgid "'press-fit' pads are normally PTH with round holes"
-msgstr "('プレスフィット('press-fit)' パッドは通常ラウンド穴付きPTHです)"
+msgstr "'プレスフィット('press-fit)' パッドは通常ラウンド穴付きPTHです"
 
 #: pcbnew/pad_utils.cpp:325
-#, fuzzy
 msgid "connector pads normally have no solder paste; use a SMD pad instead"
 msgstr ""
-"(コネクタ パッドには通常、ハンダペーストがありません。代わりに SMD パッドを使"
-"用してください)"
+"コネクタ パッドには通常、ハンダペーストがありません。代わりに SMD パッドを使"
+"用してください"
 
 #: pcbnew/pad_utils.cpp:333
-#, fuzzy
 msgid "SMD pad has a hole"
-msgstr "（SMDパッドにスルーホールがあります）"
+msgstr "SMDパッドにスルーホールがあります"
 
 #: pcbnew/pad_utils.cpp:341
-#, fuzzy
 msgid "SMD pad has copper on both sides of the board"
-msgstr "（SMDパッドは基板の両面に銅が付いています）"
+msgstr "SMDパッドは基板の両面に導体が付いています"
 
 #: pcbnew/pad_utils.cpp:348 pcbnew/pad_utils.cpp:361
-#, fuzzy
 msgid "SMD pad has copper and mask layers on different sides of the board"
-msgstr "(SMD パッドには基板の異なる面に銅レイヤーとマスクレイヤーがあります)"
+msgstr "SMD パッドには基板の異なる面に導体レイヤーとマスクレイヤーがあります"
 
 #: pcbnew/pad_utils.cpp:353 pcbnew/pad_utils.cpp:366
-#, fuzzy
 msgid "SMD pad has copper and paste layers on different sides of the board"
-msgstr "(SMD パッドは基板の異なる面に銅レイヤーとペーストレイヤーがあります)"
+msgstr "SMD パッドは基板の異なる面に導体レイヤーとペーストレイヤーがあります"
 
 #: pcbnew/pad_utils.cpp:371
-#, fuzzy
 msgid "SMD pad has no outer layers"
-msgstr "（SMDパッドに外側のレイヤーがありません）"
+msgstr "SMDパッドに外側のレイヤーがありません"
 
 #: pcbnew/pcb_barcode.cpp:575
 msgid ""
@@ -66516,9 +66503,9 @@ msgid "Easy-PC coordinate (%.0f, %.0f) is outside KiCad's range"
 msgstr ""
 
 #: pcbnew/pcb_io/easypc/easypc_pcb_items.cpp:577
-#, fuzzy, c-format
+#, c-format
 msgid "Unsupported Easy-PC pad on layer span '%s'."
-msgstr "サポートされていないコンポーネント タイプ '%s'。"
+msgstr "レイヤー スパン '%s' 上のサポートされていないEasy-PCパッドです。"
 
 #: pcbnew/pcb_io/easypc/easypc_pcb_items.cpp:1040
 #, c-format
@@ -66531,14 +66518,12 @@ msgid "'%s' is not an Easy-PC PCB symbol library"
 msgstr "'%s' はEasy-PCのシンボル ライブラリではありません"
 
 #: pcbnew/pcb_io/easypc/pcb_io_easypc.h:49
-#, fuzzy
 msgid "Easy-PC and DesignSpark PCB files"
-msgstr "Altium Designer 基板ファイル"
+msgstr "Easy-PCとDesignSpark基板ファイル"
 
 #: pcbnew/pcb_io/easypc/pcb_io_easypc.h:54
-#, fuzzy
 msgid "Easy-PC and DesignSpark PCB symbol libraries"
-msgstr "KiCad レガシー シンボル ライブラリ ファイル"
+msgstr "Easy-PCとDesignSpark シンボル ライブラリー"
 
 #: pcbnew/pcb_io/fabmaster/import_fabmaster.cpp:260
 #, c-format
@@ -68939,9 +68924,8 @@ msgid "Export failed: %s\n"
 msgstr "エクスポート 失敗: %s\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:2013
-#, fuzzy
 msgid "Successfully created Specctra DSN file\n"
-msgstr "genCADファイルの作成に成功しました\n"
+msgstr "Specctra DSNファイルの作成に成功しました\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:2083 pcbnew/pcbnew_jobs_handler.cpp:2193
 #, c-format
@@ -69087,18 +69071,17 @@ msgid "Cannot export: the board uses features the target cannot represent.\n"
 msgstr ""
 
 #: pcbnew/pcbnew_jobs_handler.cpp:3550
-#, fuzzy
 msgid "Could not create the output folder.\n"
-msgstr "出力ディレクトリを作成できませんでした: %s\n"
+msgstr "出力フォルダを作成できませんでした。\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:3571 pcbnew/pcbnew_jobs_handler.cpp:3587
 msgid "Could not export the downgraded board.\n"
 msgstr "ダウングレードした基板をエクスポートできませんでした。\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:3618
-#, fuzzy, c-format
+#, c-format
 msgid "Saved downgraded board to '%s'\n"
-msgstr "インポートした基板を正常に '%s' に保存しました\n"
+msgstr "ダウングレードした基板を '%s' に保存しました\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:3626
 msgid "A board input is required for a library copy export.\n"
@@ -69109,16 +69092,17 @@ msgid "Downgraded footprint libraries\n"
 msgstr "ダウングレードしたフットプリント ライブラリー\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:3677
-#, fuzzy
 msgid "the footprint libraries"
-msgstr "フットプリント ライブラリを管理"
+msgstr "フットプリント ライブラリ"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:3679
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "Error exporting '%s'.\n"
 "%s"
-msgstr "'%s' への書き込みエラー。"
+msgstr ""
+"'%s' のエクスポート中のエラー。\n"
+"%s"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:3832
 #, c-format
@@ -70811,9 +70795,8 @@ msgid "Swap with %s"
 msgstr "%sと交換"
 
 #: pcbnew/tools/edit_tool.cpp:1054
-#, fuzzy
 msgid "This selection cannot be dragged in this mode."
-msgstr "このアクションは元に戻せません。"
+msgstr "この選択はこのモードではドラックできません。"
 
 #: pcbnew/tools/edit_tool.cpp:1343
 msgid "Edit Track Width/Via Size"
@@ -71129,9 +71112,8 @@ msgid "Regenerate Selected"
 msgstr "選択したアイテムを再生成"
 
 #: pcbnew/tools/generator_tool.cpp:411
-#, fuzzy
 msgid "Remove Empty Tuning Pattern"
-msgstr "調整パターンを編集"
+msgstr "空の調整パターンを削除"
 
 #: pcbnew/tools/global_edit_tool.cpp:291
 #: pcbnew/zone_manager/dialog_zone_manager_base.h:99
@@ -71372,9 +71354,8 @@ msgid "Topology mismatch"
 msgstr "トポロジの不一致"
 
 #: pcbnew/tools/multichannel_tool.cpp:1038
-#, fuzzy
 msgid "Select the footprints of the circuit to repeat."
-msgstr "フットプリント フィールドの表示設定を選択."
+msgstr "回路で繰り返すフットプリントを選択."
 
 #: pcbnew/tools/multichannel_tool.cpp:1047
 msgid "Select a reference Rule Area to copy from..."
@@ -71402,14 +71383,12 @@ msgid "The ticked channels share no selected part"
 msgstr ""
 
 #: pcbnew/tools/multichannel_tool.cpp:1810
-#, fuzzy
 msgid "Search limit reached"
-msgstr "ツリーを検索 (&S)"
+msgstr "検索上限に到達"
 
 #: pcbnew/tools/multichannel_tool.cpp:1817
-#, fuzzy
 msgid "Matching channels..."
-msgstr "ネットを更新…"
+msgstr "一致するチャネル…"
 
 #: pcbnew/tools/multichannel_tool.cpp:1828
 #, c-format
@@ -71477,9 +71456,8 @@ msgid "Select a linked Rule Area, or a part of one, to unlink."
 msgstr ""
 
 #: pcbnew/tools/multichannel_tool.cpp:2767 pcbnew/tools/pcb_actions.cpp:3071
-#, fuzzy
 msgid "Unlink Layout"
-msgstr "レイアウト"
+msgstr "レイアウトのリンク解除"
 
 #: pcbnew/tools/multichannel_tool.cpp:2827
 #: pcbnew/tools/multichannel_tool.cpp:2889
@@ -71488,9 +71466,8 @@ msgid "'%s' overlaps another linked Rule Area."
 msgstr ""
 
 #: pcbnew/tools/multichannel_tool.cpp:2853
-#, fuzzy
 msgid "Updating linked layouts..."
-msgstr "ネットを更新…"
+msgstr "リンクされたレイアウトを更新中…"
 
 #: pcbnew/tools/multichannel_tool.cpp:2902
 #, c-format
@@ -71498,9 +71475,8 @@ msgid "Some linked Rule Areas were not updated. %s"
 msgstr "いくつかの関連するルール 領域が更新されませんでした。%s"
 
 #: pcbnew/tools/multichannel_tool.cpp:2909 pcbnew/tools/pcb_actions.cpp:3050
-#, fuzzy
 msgid "Update Linked Layouts"
-msgstr "フィールドの位置を更新"
+msgstr "リンクされたレイアウトを更新"
 
 #: pcbnew/tools/multichannel_tool.cpp:3977
 msgid "Target Rule Area shares components with the reference area"
@@ -72621,43 +72597,36 @@ msgid ""
 msgstr ""
 
 #: pcbnew/tools/pcb_actions.cpp:1600
-#, fuzzy
 msgid "Add a THT Pad"
-msgstr "パッドを追加"
+msgstr "THTパッドを追加"
 
 #: pcbnew/tools/pcb_actions.cpp:1601
-#, fuzzy
 msgid "Add a through-hole pad"
-msgstr "スルーホール パッド"
+msgstr "スルーホール パッドを追加"
 
 #: pcbnew/tools/pcb_actions.cpp:1609
-#, fuzzy
 msgid "Add an SMD Pad"
-msgstr "パッドを追加"
+msgstr "SMDパッドを追加"
 
 #: pcbnew/tools/pcb_actions.cpp:1610
-#, fuzzy
 msgid "Add a surface-mount pad"
-msgstr "表面実装パッド下のブラインドビアを禁止する"
+msgstr "表面実装パッドを追加"
 
 #: pcbnew/tools/pcb_actions.cpp:1618
-#, fuzzy
 msgid "Add an NPTH Pad"
-msgstr "パッドを追加"
+msgstr "NPTHパッドを追加"
 
 #: pcbnew/tools/pcb_actions.cpp:1619
-#, fuzzy
 msgid "Add a non-plated through-hole pad"
-msgstr "バレル（メッキ スルーホール と ビア）の表示"
+msgstr "メッキされていないスルーホール パッドを追加"
 
 #: pcbnew/tools/pcb_actions.cpp:1627
 msgid "Add a Paste Aperture Pad"
-msgstr ""
+msgstr "ペースト用開口パッドを追加"
 
 #: pcbnew/tools/pcb_actions.cpp:1628
-#, fuzzy
 msgid "Add a paste aperture pad"
-msgstr "キープアウト(禁止)エリアを追加"
+msgstr "ペースト用開口パッドを追加"
 
 #: pcbnew/tools/pcb_actions.cpp:1637
 msgid "Edit Pad as Graphic Shapes"
@@ -73660,14 +73629,12 @@ msgid "Clones placement & routing across multiple identical channels"
 msgstr "複数の同一チャネルにおよぶクローンの配置とルーティング"
 
 #: pcbnew/tools/pcb_actions.cpp:3051
-#, fuzzy
 msgid "Copies the selected Rule Area onto the Rule Areas linked to it"
-msgstr "選択したアイテムをコピーしてクリップボードへ送る"
+msgstr "選択したルール 領域をそれにリンクしているルール 領域にコピー"
 
 #: pcbnew/tools/pcb_actions.cpp:3057
-#, fuzzy
 msgid "Expand Selection by One Step"
-msgstr "選択を拡大 (&E)\tE"
+msgstr "選択をいちステップ拡大"
 
 #: pcbnew/tools/pcb_actions.cpp:3058
 msgid ""
@@ -73684,9 +73651,8 @@ msgid "Adds parts until the selection no longer repeats elsewhere on the board"
 msgstr ""
 
 #: pcbnew/tools/pcb_actions.cpp:3072
-#, fuzzy
 msgid "Removes the selected Rule Areas from the set of linked layouts"
-msgstr "ライブラリから選択したシンボルを削除"
+msgstr "選択したルール 領域をリンクされたレイアウトのセットから削除"
 
 #: pcbnew/tools/pcb_actions.cpp:3082
 msgid "Route Single Track"
@@ -73847,11 +73813,12 @@ msgid "Drag 45 Degree Mode"
 msgstr "45 度ドラッグ モード"
 
 #: pcbnew/tools/pcb_actions.cpp:3274
-#, fuzzy
 msgid ""
 "Drags a track segment, or a mixed selection as one block, keeping connected "
 "tracks at 45 degrees."
-msgstr "接続された配線を45度の角度に保ちながら配線をドラッグします。"
+msgstr ""
+"配線セグメント、または混在選択を1つのブロックとしてドラッグし、接続された配線"
+"を45度のまま保持します。"
 
 #: pcbnew/tools/pcb_actions.cpp:3283
 msgid "Drag Free Angle"
@@ -75504,9 +75471,8 @@ msgid "Placement source"
 msgstr "配置元"
 
 #: pcbnew/zone.cpp:1194
-#, fuzzy
 msgid "Layout link"
-msgstr "レイアウト"
+msgstr "レイアウト リンク"
 
 #: pcbnew/zone.cpp:1221
 #, c-format
