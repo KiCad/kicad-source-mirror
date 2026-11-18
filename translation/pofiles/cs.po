@@ -29,7 +29,7 @@ msgstr ""
 "Project-Id-Version: kicad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-11-18 05:51+0000\n"
+"PO-Revision-Date: 2026-11-19 07:51+0000\n"
 "Last-Translator: Tomas0015 <tomas0015@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Czech <https://hosted.weblate.org/projects/kicad/master-"
 "source/cs/>\n"
@@ -5012,9 +5012,8 @@ msgid "Repository:"
 msgstr "Repositář"
 
 #: common/dialogs/git/dialog_git_advanced_base.cpp:33
-#, fuzzy
 msgid "Branch:"
-msgstr "Větev"
+msgstr "Větev:"
 
 #: common/dialogs/git/dialog_git_advanced_base.cpp:45
 #: common/dialogs/git/git_advanced_dialog.cpp:561
@@ -5273,7 +5272,7 @@ msgstr "Přepnout Git větev"
 
 #: common/dialogs/git/dialog_git_switch.cpp:61
 msgid "Select or enter a branch name:"
-msgstr "Vybrat alebo zadat jméno větvy:"
+msgstr "Vybrat nebo zadat jméno větve:"
 
 #: common/dialogs/git/dialog_git_switch.cpp:67
 #: common/dialogs/git/panel_git_branches.cpp:46
@@ -6892,9 +6891,8 @@ msgid "Could not remove remote '%s'."
 msgstr "Nelze vyhledat vzdálené '%s'"
 
 #: common/dialogs/git/panel_git_remotes_base.cpp:64
-#, fuzzy
 msgid "Edit URL..."
-msgstr "Upravit..."
+msgstr "Upravit URL..."
 
 #: common/dialogs/git/panel_git_remotes_base.cpp:67
 #, fuzzy
@@ -11113,9 +11111,8 @@ msgid "Cannot create temporary archive file"
 msgstr "Nelze přejmenovat dočasný soubor '%s' na '%s'"
 
 #: common/gestfich.cpp:893
-#, fuzzy
 msgid "Write error"
-msgstr "Chyba souboru"
+msgstr "Chyba zápisu"
 
 #: common/gestfich.cpp:897
 #, fuzzy
@@ -11184,33 +11181,29 @@ msgid ""
 msgstr ""
 
 #: common/git/kicad_git_common.cpp:3086
-#, fuzzy
 msgid "Enter a name for the branch."
-msgstr "Prosím, zadejte název repozitáře"
+msgstr "Zadejte název větve."
 
 #: common/git/kicad_git_common.cpp:3091
-#, fuzzy
 msgid "A branch name cannot contain spaces."
-msgstr "Názvy signálů nemohou obsahovat mezery"
+msgstr "Název větve nemůže obsahovat mezery."
 
 #: common/git/kicad_git_common.cpp:3094
-#, fuzzy
 msgid "A branch name cannot start with a dash."
-msgstr "Název proměnné prostředí nemůže začínat číslicí (0-9)."
+msgstr "Název větve nemůže začínat pomlčkou."
 
 #: common/git/kicad_git_common.cpp:3097
-#, fuzzy
 msgid "A branch name cannot contain two dots in a row."
-msgstr "Názvy signálů nemohou obsahovat mezery"
+msgstr "Název větve nemůže obsahovat dvě tečky za sebou."
 
 #: common/git/kicad_git_common.cpp:3100
 msgid "A branch name cannot end with a slash."
-msgstr ""
+msgstr "Název větve nemůže končit lomítkem."
 
 #: common/git/kicad_git_common.cpp:3105
-#, fuzzy, c-format
+#, c-format
 msgid "'%s' is not a valid branch name."
-msgstr "'%s' není platná hodnota SPICE."
+msgstr "'%s' není platný název větve."
 
 #: common/git/kicad_git_common.cpp:3127
 #, fuzzy
@@ -11694,9 +11687,9 @@ msgid "(never committed)"
 msgstr "K&ommit"
 
 #: common/git/libgit_backend.cpp:1400
-#, fuzzy, c-format
+#, c-format
 msgid "and %zu more\n"
-msgstr "a %d dalších"
+msgstr "a %zu dalších\n"
 
 #: common/git/libgit_backend.cpp:1402
 msgid ""
@@ -12519,11 +12512,8 @@ msgid "Eagle binary layout is missing a board/libraries node."
 msgstr ""
 
 #: common/io/eagle/eagle_bin_parser.cpp:2503
-#, fuzzy
 msgid "File is too small to be an Eagle binary board."
-msgstr ""
-"Soubor '%s'\n"
-"se nezdá být souborem projektu KiCad."
+msgstr "Soubor je příliš malý na to, aby byl binární deskou Eagle."
 
 #: common/io/eagle/eagle_bin_parser.cpp:2567
 msgid "Eagle binary schematic has no drawing section."
@@ -16400,13 +16390,13 @@ msgid " (%zu times)"
 msgstr ""
 
 #: common/widgets/field_warning_icon.cpp:95
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "\n"
 "... and %zu more"
 msgstr ""
 "\n"
-"... a %zu dalších souborů\n"
+"... a %zu dalších"
 
 #: common/widgets/filter_combobox.cpp:156
 #: eeschema/dialogs/panel_footprint_filters.cpp:554
@@ -25699,9 +25689,9 @@ msgid "Unknown target version '%s'. Valid targets: %s\n"
 msgstr "Neznámá cílová verze '%s'. Platné cíle: %s\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:1611 pcbnew/pcbnew_jobs_handler.cpp:3430
-#, fuzzy, c-format
+#, c-format
 msgid "The library folder '%s' does not exist.\n"
-msgstr "Cesta k tabulce knihoven '%s' neexistuje"
+msgstr "Složka knihovny '%s' neexistuje.\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:1629
 msgid "An output folder is required. Use --output."
@@ -25762,18 +25752,18 @@ msgid ""
 msgstr "Nelze vytvořit obraz schématu"
 
 #: eeschema/eeschema_jobs_handler.cpp:1931
-#, fuzzy, c-format
+#, c-format
 msgid "Error loading schematic: %s\n"
-msgstr "Chyba načítání schématu: %s"
+msgstr "Chyba načítání schématu: %s\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:1962 pcbnew/pcbnew_jobs_handler.cpp:3437
 msgid "The target supports variants, so there is nothing to flatten.\n"
 msgstr ""
 
 #: eeschema/eeschema_jobs_handler.cpp:1969
-#, fuzzy, c-format
+#, c-format
 msgid "The schematic has no variant named '%s'.\n"
-msgstr "Schéma této desky nelze nalézt."
+msgstr "Schéma nemá variantu pojmenovanou '%s'.\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:1979
 #, fuzzy, c-format
@@ -25827,9 +25817,9 @@ msgid ""
 msgstr ""
 
 #: eeschema/eeschema_jobs_handler.cpp:2180
-#, fuzzy, c-format
+#, c-format
 msgid "Could not create the output folder '%s'.\n"
-msgstr "Nelze vytvořit výstup BOM '%s'."
+msgstr "Nelze vytvořit výstupní složku '%s'.\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:2194
 #, fuzzy
@@ -25911,9 +25901,9 @@ msgstr "Chyba při importování: %s\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:2570
 #: eeschema/eeschema_jobs_handler.cpp:2577
-#, fuzzy, c-format
+#, c-format
 msgid "Error saving imported schematic: %s\n"
-msgstr "Chyba při analýze schématu Altium: %s"
+msgstr "Chyba při ukládání importovaného schématu: %s\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:2587
 #, fuzzy, c-format
@@ -25984,14 +25974,14 @@ msgid "Cannot flatten sub-sheets with duplicate basename '%s'\n"
 msgstr ""
 
 #: eeschema/eeschema_jobs_handler.cpp:3476
-#, fuzzy, c-format
+#, c-format
 msgid "Failed to save merged schematic: %s\n"
-msgstr "Selhalo uložení schématu '%s'"
+msgstr "Selhalo ukládání sloučeného schématu: %s\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:3523 pcbnew/pcbnew_jobs_handler.cpp:4558
-#, fuzzy, c-format
+#, c-format
 msgid "Failed to save merged project file: %s\n"
-msgstr "Nepodařilo se zapsat strom: %s"
+msgstr "Selhalo ukládání sloučeného projektového souboru: %s\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:3541 pcbnew/pcbnew_jobs_handler.cpp:4638
 #, c-format
@@ -26000,14 +25990,13 @@ msgstr ""
 
 #: eeschema/eeschema_jobs_handler.cpp:3564 kicad/cli/command_mergetool.cpp:118
 #: pcbnew/pcbnew_jobs_handler.cpp:5036
-#, fuzzy
 msgid "--output is required\n"
-msgstr "Minimální velikost prokovu:"
+msgstr "--output je vyžadován\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:3651
-#, fuzzy, c-format
+#, c-format
 msgid "Failed to save merged symbol library: %s\n"
-msgstr "Selhalo uložení souboru knihovny symbolů \"%s\""
+msgstr "Selhalo ukládání sloučené knihovny symbolů: %s\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:3666
 #, c-format
@@ -27516,9 +27505,8 @@ msgid "Failed to create a temporary folder for printing."
 msgstr "Nepodařilo se přejmenovat dočasný soubor '%s'."
 
 #: eeschema/printing/dialog_print.cpp:481
-#, fuzzy
 msgid "Failed to prepare the schematic for printing."
-msgstr "Nelze načíst soubor schématu\n"
+msgstr "Příprava schématu k tisku selhala."
 
 #: eeschema/printing/dialog_print_base.cpp:35
 msgid "Print (or not) the Frame references."
@@ -28643,12 +28631,9 @@ msgstr ""
 "Nelze načíst databázovou knihovnu: nelze se připojit k databázi %s (%s)"
 
 #: eeschema/sch_io/database/sch_io_database.cpp:1216
-#, fuzzy, c-format
+#, c-format
 msgid "'%s' is not a symbol; expected Library:Symbol."
-msgstr ""
-"'%s' není platná tabulka knihovny symbolů.\n"
-"\n"
-"%s"
+msgstr "'%s' není symbol; očekáváno Knihovna:Symbol."
 
 #: eeschema/sch_io/database/sch_io_database.cpp:1474
 #, fuzzy, c-format
@@ -37998,11 +37983,9 @@ msgid "X2 attr"
 msgstr "X2 atr"
 
 #: gerbview/gerbview_jobs_handler.cpp:318
-#, fuzzy, c-format
+#, c-format
 msgid "Failed to open output file: %s"
-msgstr ""
-"Nepodařilo se otevřít soubor:\n"
-"%s"
+msgstr "Nepodařilo se otevřít výstupní soubor: %s"
 
 #: gerbview/gerbview_jobs_handler.cpp:329
 #, fuzzy, c-format
@@ -38579,9 +38562,8 @@ msgid ""
 msgstr ""
 
 #: include/downgrade_copy.h:79
-#, fuzzy
 msgid "The library folder is not accessible."
-msgstr "Knihovna symbolů neexistuje nebo není přístupná\n"
+msgstr "Složka knihovny je nepřístupná."
 
 #: include/downgrade_copy.h:97
 msgid "Library folders containing directory links cannot be copied safely."
@@ -39078,9 +39060,8 @@ msgid ""
 msgstr ""
 
 #: kicad/cli/command_import.cpp:79
-#, fuzzy
 msgid "At least one input file is required\n"
-msgstr "Je vyžadována nejméně jedna velikost mřížky."
+msgstr "Je vyžadován alespoň jeden vstupní soubor\n"
 
 #: kicad/cli/command_import.cpp:125
 #, c-format
@@ -39185,9 +39166,9 @@ msgid "Cannot find the main kicad binary alongside kicad-cli.\n"
 msgstr ""
 
 #: kicad/cli/command_mergetool.cpp:167
-#, fuzzy, c-format
+#, c-format
 msgid "Failed to launch '%s'\n"
-msgstr "Nepodařilo se načíst '%s'."
+msgstr "Nepodařilo se spustit '%s'\n"
 
 #: kicad/cli/command_pcb_diff.cpp:28
 msgid "Diff two .kicad_pcb files and emit JSON, text, PNG, or SVG"
@@ -40268,9 +40249,9 @@ msgid "Cannot export: the project uses features the target cannot represent.\n"
 msgstr ""
 
 #: kicad/cli/command_project_downgrade.cpp:219
-#, fuzzy, c-format
+#, c-format
 msgid "Exported to '%s'\n"
-msgstr "Exportováno '%s'."
+msgstr "Exportováno do '%s'\n"
 
 #: kicad/cli/command_sch.h:31
 msgid "Schematics"
@@ -42508,9 +42489,8 @@ msgid "Please wait"
 msgstr "Prosím čekejte"
 
 #: kicad/project_tree_pane.cpp:1690
-#, fuzzy
 msgid "Closing project..."
-msgstr "Odevzdat projekt..."
+msgstr "Zavírání projektu..."
 
 #: kicad/project_tree_pane.cpp:1707
 msgid ""
@@ -42754,11 +42734,8 @@ msgstr ""
 "Uložit před závazkem?"
 
 #: kicad/tools/kicad_manager_control.cpp:733
-#, fuzzy
 msgid "The schematic was not saved. Nothing was exported."
-msgstr ""
-"\n"
-"Schéma nebude aktualizováno."
+msgstr "Schéma nebylo uloženo. Nic nebylo exportováno."
 
 #: kicad/tools/kicad_manager_control.cpp:746
 msgid "The board was not saved. Nothing was exported."
@@ -69215,7 +69192,7 @@ msgstr "Načítání knihoven pouzder"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:620
 msgid "Failed to load board"
-msgstr "Nepodařilo se načíst desku"
+msgstr "Selhalo načítání desky"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:691
 #, c-format
@@ -69389,9 +69366,8 @@ msgid "Failed to create IPC-D-356 file\n"
 msgstr "Nepodařilo se vytvořit IPC-D-356 soubor\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:3228
-#, fuzzy
 msgid "Internal error\n"
-msgstr "Interní chyba"
+msgstr "Interní chyba\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:3237
 #, fuzzy
@@ -69416,9 +69392,9 @@ msgid "The board has no variant data. The base board is exported.\n"
 msgstr ""
 
 #: pcbnew/pcbnew_jobs_handler.cpp:3502
-#, fuzzy, c-format
+#, c-format
 msgid "The board has no variant named '%s'.\n"
-msgstr "Neznámé ID záznamu: %d."
+msgstr "Deska nemá variantu pojmenovanou '%s'.\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:3528
 msgid "Cannot export: the board uses features the target cannot represent.\n"
@@ -69454,11 +69430,13 @@ msgid "the footprint libraries"
 msgstr "Spravovat knihovny pouzder..."
 
 #: pcbnew/pcbnew_jobs_handler.cpp:3679
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "Error exporting '%s'.\n"
 "%s"
-msgstr "Chyba při zápisu do souboru '%s'."
+msgstr ""
+"Chyba exportu '%s'.\n"
+"%s"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:3832
 #, c-format
@@ -69554,9 +69532,9 @@ msgid "symbol library table"
 msgstr "Tabulka knihoven symbolů"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:5157
-#, fuzzy, c-format
+#, c-format
 msgid "Cannot create output directory %s\n"
-msgstr "Nelze vytvořit výstupní adresář '%s'."
+msgstr "Nelze vytvořit výstupní adresář %s\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:5174
 msgid ""
@@ -69565,9 +69543,9 @@ msgid ""
 msgstr ""
 
 #: pcbnew/pcbnew_jobs_handler.cpp:5248
-#, fuzzy, c-format
+#, c-format
 msgid "Failed to save merged footprint library: %s\n"
-msgstr "Nepodařilo se uložit soubor knihovny pouzder '%s'."
+msgstr "Selhalo ukládání sloučené knihovny pouzder: %s\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:5263
 #, c-format
@@ -74511,9 +74489,8 @@ msgid ""
 msgstr "Uložit vybranou skupinu do propojeného návrhového bloku"
 
 #: pcbnew/tools/pcb_control.cpp:1836
-#, fuzzy
 msgid "The following groups could not be processed:"
-msgstr "Nelze otevřít následující adresáře: \n"
+msgstr "Následující skupiny nebylo možné zpracovat:"
 
 #: pcbnew/tools/pcb_control.cpp:1889
 #, c-format
