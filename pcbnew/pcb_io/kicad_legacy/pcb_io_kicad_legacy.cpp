@@ -3019,8 +3019,7 @@ struct LP_CACHE
 
     PCB_IO_KICAD_LEGACY*  m_owner;            // my owner, I need its PCB_IO_KICAD_LEGACY::loadFOOTPRINT()
     wxString        m_lib_path;
-    FOOTPRINT_MAP   m_footprints;       // map or tuple of footprint_name vs. FOOTPRINT*
-    bool            m_writable;
+    FOOTPRINT_MAP         m_footprints; // map or tuple of footprint_name vs. FOOTPRINT*
 
     bool            m_cache_dirty;      // Stored separately because it's expensive to check
                                         // m_cache_timestamp against all the files.
@@ -3030,11 +3029,10 @@ struct LP_CACHE
 
 
 LP_CACHE::LP_CACHE( PCB_IO_KICAD_LEGACY* aOwner, const wxString& aLibraryPath ) :
-    m_owner( aOwner ),
-    m_lib_path( aLibraryPath ),
-    m_writable( true ),
-    m_cache_dirty( true ),
-    m_cache_timestamp( 0 )
+        m_owner( aOwner ),
+        m_lib_path( aLibraryPath ),
+        m_cache_dirty( true ),
+        m_cache_timestamp( 0 )
 {
 }
 
@@ -3310,16 +3308,6 @@ bool PCB_IO_KICAD_LEGACY::DeleteLibrary( const wxString& aLibraryPath,
     }
 
     return true;
-}
-
-
-bool PCB_IO_KICAD_LEGACY::IsLibraryWritable( const wxString& aLibraryPath )
-{
-    init( nullptr );
-
-    cacheLib( aLibraryPath );
-
-    return m_cache->m_writable;
 }
 
 
