@@ -82,9 +82,6 @@ private:
     VECTOR2I getAnchorPos();
 
 private:
-    /**
-     * Persistent dialog options.
-     */
     enum ANCHOR_TYPE
     {
         ANCHOR_GRID_ORIGIN,
@@ -93,7 +90,7 @@ private:
         ANCHOR_POINT
     };
 
-    static ANCHOR_TYPE s_anchorType;
+    ANCHOR_TYPE m_anchorType = ANCHOR_GRID_ORIGIN;
 
 private:
     TOOL_MANAGER* m_toolMgr;
