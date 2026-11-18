@@ -28,7 +28,7 @@ msgstr ""
 "Project-Id-Version: kicad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:00-0700\n"
-"PO-Revision-Date: 2026-11-18 05:51+0000\n"
+"PO-Revision-Date: 2026-11-19 07:51+0000\n"
 "Last-Translator: Tomas0015 <tomas0015@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Czech <https://hosted.weblate.org/projects/kicad/v10/cs/>\n"
 "Language: cs\n"
@@ -4156,7 +4156,7 @@ msgstr "Přepnout Git větev"
 
 #: common/dialogs/git/dialog_git_switch.cpp:62
 msgid "Select or enter a branch name:"
-msgstr "Vybrat alebo zadat jméno větvy:"
+msgstr "Vybrat nebo zadat jméno větve:"
 
 #: common/dialogs/git/dialog_git_switch.cpp:68
 msgid "Branch"
@@ -32583,9 +32583,8 @@ msgid "Please wait"
 msgstr "Prosím čekejte"
 
 #: kicad/project_tree_pane.cpp:1729
-#, fuzzy
 msgid "Closing project..."
-msgstr "Odevzdat projekt..."
+msgstr "Zavírání projektu..."
 
 #: kicad/project_tree_pane.cpp:1746
 msgid ""
@@ -54826,9 +54825,8 @@ msgid "Loading Footprint Libraries"
 msgstr "Načítání knihoven pouzder"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:455
-#, fuzzy
 msgid "Failed to load board"
-msgstr "Nepodařilo se načíst desku\n"
+msgstr "Selhalo načítání desky"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:527
 #, c-format
@@ -59053,9 +59051,8 @@ msgid ""
 msgstr "Uložit vybranou skupinu do propojeného návrhového bloku"
 
 #: pcbnew/tools/pcb_control.cpp:1820
-#, fuzzy
 msgid "The following groups could not be processed:"
-msgstr "Nelze otevřít následující adresáře: \n"
+msgstr "Následující skupiny nebylo možné zpracovat:"
 
 #: pcbnew/tools/pcb_control.cpp:1824
 msgid "(unnamed group)"
