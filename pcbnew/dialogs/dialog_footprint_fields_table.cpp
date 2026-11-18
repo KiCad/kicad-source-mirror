@@ -735,82 +735,70 @@ void DIALOG_FOOTPRINT_FIELDS_TABLE::OnClose( wxCloseEvent& aEvent )
 }
 
 
-void DIALOG_FOOTPRINT_FIELDS_TABLE::OnBoardItemsAdded( BOARD& aPcb, std::vector<BOARD_ITEM*>& aPcbItem )
+void DIALOG_FOOTPRINT_FIELDS_TABLE::OnBoardItemsAdded( BOARD& aPcb, std::vector<BOARD_ITEM*>& aItems )
 {
-    FOOTPRINT_REFERENCE_LIST addedRefs;
+    std::vector<BOARD_ITEM*> empty;
+    OnBoardCompositeUpdate( aPcb, aItems, empty, empty );
+}
 
-    for( BOARD_ITEM* item : aPcbItem )
+
+void DIALOG_FOOTPRINT_FIELDS_TABLE::OnBoardItemsRemoved( BOARD& aPcb, std::vector<BOARD_ITEM*>& aItems )
+{
+    std::vector<BOARD_ITEM*> empty;
+    OnBoardCompositeUpdate( aPcb, empty, aItems, empty );
+}
+
+
+void DIALOG_FOOTPRINT_FIELDS_TABLE::OnBoardItemsChanged( BOARD& aPcb, std::vector<BOARD_ITEM*>& aItems )
+{
+    std::vector<BOARD_ITEM*> empty;
+    OnBoardCompositeUpdate( aPcb, empty, empty, aItems );
+}
+
+
+void DIALOG_FOOTPRINT_FIELDS_TABLE::OnBoardCompositeUpdate( BOARD& aPcb, std::vector<BOARD_ITEM*>& aAdded,
+                                                            std::vector<BOARD_ITEM*>& aRemoved,
+                                                            std::vector<BOARD_ITEM*>& aChanged )
+{
+    auto collectRefs = []( const std::vector<BOARD_ITEM*>& aItems )
     {
-        if( item->Type() == PCB_FOOTPRINT_T )
-            addedRefs.push_back( FOOTPRINT_REF( *static_cast<FOOTPRINT*>( item ) ) );
-    }
+        FOOTPRINT_REFERENCE_LIST refs;
 
-    bool selectionScope = m_dataModel->GetScope() == SCOPE::SCOPE_SELECTION;
+        for( BOARD_ITEM* item : aItems )
+        {
+            if( item->Type() == PCB_FOOTPRINT_T )
+                refs.push_back( FOOTPRINT_REF( *static_cast<FOOTPRINT*>( item ) ) );
+        }
 
-    if( addedRefs.empty() && !selectionScope )
+        return refs;
+    };
+
+    FOOTPRINT_REFERENCE_LIST added = collectRefs( aAdded );
+    FOOTPRINT_REFERENCE_LIST removed = collectRefs( aRemoved );
+    FOOTPRINT_REFERENCE_LIST changed = collectRefs( aChanged );
+
+    if( added.empty() && removed.empty() && changed.empty() && m_dataModel->GetScope() != SCOPE::SCOPE_SELECTION )
         return;
 
     std::set<KIID_PATH> savedSelection = SaveGridSelection();
 
-    for( FOOTPRINT_REF& ref : addedRefs )
+    // An exchanged footprint retains its UUID. Drop the old pointer before adding its replacement.
+    m_dataModel->RemoveReferences( removed );
+
+    for( FOOTPRINT_REFERENCE_LIST* refs : { &added, &changed } )
     {
-        // Add all fields again in case this footprint has a new one
-        for( PCB_FIELD* field : ref.GetFootprint().GetFields() )
+        for( FOOTPRINT_REF& ref : *refs )
         {
-            if( !field->IsMandatory() && !field->IsPrivate() )
-                AddField( field->GetUntranslatedName(), field->GetName(), true, false, false );
+            for( PCB_FIELD* field : ref.GetFootprint().GetFields() )
+            {
+                if( !field->IsMandatory() && !field->IsPrivate() )
+                    AddField( field->GetUntranslatedName(), field->GetName(), true, false, false );
+            }
         }
     }
 
-
-    m_dataModel->AddReferences( addedRefs );
-    rebuildRowsPreservingSelection( savedSelection );
-}
-
-
-void DIALOG_FOOTPRINT_FIELDS_TABLE::OnBoardItemsRemoved( BOARD& aPcb, std::vector<BOARD_ITEM*>& aPcbItem )
-{
-    std::set<KIID_PATH> savedSelection = SaveGridSelection();
-
-    for( BOARD_ITEM* item : aPcbItem )
-    {
-        if( item->Type() == PCB_FOOTPRINT_T )
-            m_dataModel->RemoveFootprint( FOOTPRINT_REF( *static_cast<FOOTPRINT*>( item ) ) );
-    }
-
-    rebuildRowsPreservingSelection( savedSelection );
-}
-
-
-void DIALOG_FOOTPRINT_FIELDS_TABLE::OnBoardItemsChanged( BOARD& aPcb, std::vector<BOARD_ITEM*>& aPcbItem )
-{
-    FOOTPRINT_REFERENCE_LIST changedRefs;
-
-    for( BOARD_ITEM* item : aPcbItem )
-    {
-        if( item->Type() == PCB_FOOTPRINT_T )
-            changedRefs.push_back( FOOTPRINT_REF( *static_cast<FOOTPRINT*>( item ) ) );
-    }
-
-    bool selectionScope = m_dataModel->GetScope() == SCOPE::SCOPE_SELECTION;
-
-    if( changedRefs.empty() && !selectionScope )
-        return;
-
-    std::set<KIID_PATH> savedSelection = SaveGridSelection();
-
-    for( FOOTPRINT_REF& ref : changedRefs )
-    {
-        // Add all fields again in case this footprint has a new one
-        for( PCB_FIELD* field : ref.GetFootprint().GetFields() )
-        {
-            if( !field->IsMandatory() && !field->IsPrivate() )
-                AddField( field->GetUntranslatedName(), field->GetName(), true, false, false );
-        }
-    }
-
-
-    m_dataModel->UpdateReferences( changedRefs );
+    m_dataModel->AddReferences( added );
+    m_dataModel->UpdateReferences( changed );
     rebuildRowsPreservingSelection( savedSelection );
 }
 

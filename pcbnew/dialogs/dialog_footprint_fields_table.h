@@ -90,23 +90,8 @@ private:
         OnBoardItemsChanged( aPcb, items );
     }
 
-    void OnBoardCompositeUpdate( BOARD& aPcb, std::vector<BOARD_ITEM*>& aAdded,
-                                 std::vector<BOARD_ITEM*>& aRemoved,
-                                 std::vector<BOARD_ITEM*>& aChanged ) override
-    {
-        // Be careful here because footprint exchanging will give a footprint
-        // the same UUID but a different pointer. Remove first so we get
-        // rid of the old footprint/pointer from the data model and the fp ref list
-        // before we add the new-same-UUID footprint.
-        if( !aRemoved.empty() )
-            OnBoardItemsRemoved( aPcb, aRemoved );
-
-        if( !aAdded.empty() )
-            OnBoardItemsAdded( aPcb, aAdded );
-
-        if( !aChanged.empty() )
-            OnBoardItemsChanged( aPcb, aChanged );
-    }
+    void OnBoardCompositeUpdate( BOARD& aPcb, std::vector<BOARD_ITEM*>& aAdded, std::vector<BOARD_ITEM*>& aRemoved,
+                                 std::vector<BOARD_ITEM*>& aChanged ) override;
 
     void OnCurrentSchematicSheetChanged( wxCommandEvent& aEvent );
     void OnBoardSelectionChanged( BOARD& aPcb ) override;
