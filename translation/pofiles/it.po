@@ -116,7 +116,7 @@ msgstr ""
 "Project-Id-Version: KiCad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:00-0700\n"
-"PO-Revision-Date: 2026-11-17 02:51+0000\n"
+"PO-Revision-Date: 2026-11-20 11:51+0000\n"
 "Last-Translator: Marco Ciampa <ciampix@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Italian <https://hosted.weblate.org/projects/kicad/v10/it/>\n"
 "Language: it\n"
@@ -6836,7 +6836,7 @@ msgstr "Tasti comando"
 
 #: common/eda_base_frame.cpp:1618 kicad/project_tree_pane.cpp:1113
 msgid "Version Control"
-msgstr "Controllo versionamento"
+msgstr "Controllo di versione"
 
 #: common/eda_base_frame.cpp:1645 common/tool/actions.cpp:1285
 #: common/tool/common_tools.cpp:624 eeschema/symbol_editor/symbol_editor.cpp:86
@@ -32779,7 +32779,7 @@ msgstr "Sposta nel cestino"
 
 #: kicad/project_tree_pane.cpp:1036
 msgid "Add Project to Version Control..."
-msgstr "Aggiungi progetto a versionamento..."
+msgstr "Aggiungi progetto al controllo di versione..."
 
 #: kicad/project_tree_pane.cpp:1037
 msgid "Initialize a new repository"
