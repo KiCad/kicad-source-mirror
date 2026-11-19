@@ -12,7 +12,7 @@ msgstr ""
 "Project-Id-Version: KiCad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-11-18 05:51+0000\n"
+"PO-Revision-Date: 2026-11-19 07:51+0000\n"
 "Last-Translator: Damjan <damjan_prerad@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Serbian <https://hosted.weblate.org/projects/kicad/master-"
 "source/sr/>\n"
@@ -29260,14 +29260,13 @@ msgid "Could not connect to %s. Errors: %s"
 msgstr "Није могуће успоставити везу са %s. Грешке: %s"
 
 #: eeschema/sch_io/http_lib/sch_io_http_lib.h:61
-#, fuzzy
 msgid "KiCad HTTP library files"
 msgstr "KiCad датотеке HTTP библиотека"
 
 #: eeschema/sch_io/kicad_legacy/sch_io_kicad_legacy.cpp:379
 #, c-format
 msgid "'%s' does not appear to be an Eeschema file."
-msgstr ""
+msgstr "„%s“ не изгледа као Eeschema датотека."
 
 #: eeschema/sch_io/kicad_legacy/sch_io_kicad_legacy.cpp:409
 msgid "Missing 'EELAYER END'"
@@ -29277,7 +29276,6 @@ msgstr "'EELAYER END' недостаје"
 #: eeschema/sch_io/kicad_legacy/sch_io_kicad_legacy.cpp:730
 #: eeschema/sch_io/kicad_legacy/sch_io_kicad_legacy.cpp:740
 #: eeschema/sch_io/kicad_legacy/sch_io_kicad_legacy_helpers.cpp:78
-#, fuzzy
 msgid "unexpected end of file"
 msgstr "неочекиван крај датотеке"
 
@@ -29292,7 +29290,6 @@ msgstr "неочекиван крај датотеке"
 #: eeschema/sch_io/kicad_legacy/sch_io_kicad_legacy_helpers.cpp:266
 #: eeschema/sch_io/kicad_legacy/sch_io_kicad_legacy_helpers.cpp:285
 #: eeschema/sch_io/kicad_legacy/sch_io_kicad_legacy_lib_cache.cpp:567
-#, fuzzy
 msgid "unexpected end of line"
 msgstr "неочекиван крај линије"
 
@@ -29301,51 +29298,46 @@ msgid "Unexpected end of file"
 msgstr "Неочекиван крај фајла"
 
 #: eeschema/sch_io/kicad_legacy/sch_io_kicad_legacy.cpp:1087
-#, fuzzy
 msgid "expected 'Italics' or '~'"
 msgstr "очекивано 'Italics' или '~'"
 
 #: eeschema/sch_io/kicad_legacy/sch_io_kicad_legacy.cpp:1354
 msgid "symbol field text attributes must be 3 characters wide"
-msgstr ""
+msgstr "Атрибути текстуалних поља симбола морају имати ширину од 3 знака"
 
 #: eeschema/sch_io/kicad_legacy/sch_io_kicad_legacy.cpp:2200
-#, fuzzy, c-format
+#, c-format
 msgid "Symbol library '%s' already exists."
 msgstr "Библиотека симбола '%s' већ постоји."
 
 #: eeschema/sch_io/kicad_legacy/sch_io_kicad_legacy.cpp:2221
-#, fuzzy, c-format
+#, c-format
 msgid "Symbol library '%s' cannot be deleted."
 msgstr "Библиотека симбола '%s' не може бити избрисана."
 
 #: eeschema/sch_io/kicad_legacy/sch_io_kicad_legacy.h:80
-#, fuzzy
 msgid "KiCad legacy symbol library files"
 msgstr "Датотеке застарелих KiCad библиотека симбола"
 
 #: eeschema/sch_io/kicad_legacy/sch_io_kicad_legacy_helpers.cpp:231
-#, fuzzy
 msgid "expected unquoted string"
 msgstr "очекивана ниска без наводника"
 
 #: eeschema/sch_io/kicad_legacy/sch_io_kicad_legacy_lib_cache.cpp:77
-#, fuzzy, c-format
+#, c-format
 msgid "Library file '%s' not found."
 msgstr "Датотека библиотеке '%s' није пронађена."
 
 #: eeschema/sch_io/kicad_legacy/sch_io_kicad_legacy_lib_cache.cpp:89
-#, fuzzy
 msgid "Unexpected end of file."
 msgstr "Неочекиван крај датотеке."
 
 #: eeschema/sch_io/kicad_legacy/sch_io_kicad_legacy_lib_cache.cpp:185
-#, fuzzy, c-format
+#, c-format
 msgid "Insufficient permissions to read library '%s'."
 msgstr "Недовољне дозволе за читање библиотеке '%s'."
 
 #: eeschema/sch_io/kicad_legacy/sch_io_kicad_legacy_lib_cache.cpp:192
-#, fuzzy
 msgid "symbol document library file is empty"
 msgstr "датотека библиотеке документације симбола је празна"
 
@@ -29353,7 +29345,7 @@ msgstr "датотека библиотеке документације сим�
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_lib_cache.cpp:865
 #, c-format
 msgid "library %s does not contain a symbol named %s"
-msgstr ""
+msgstr "Библиотека %s не садржи симбол под називом %s"
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr.cpp:226
 #, c-format
@@ -29361,11 +29353,13 @@ msgid ""
 "Could not load sheet '%s' because it already appears as a direct ancestor in "
 "the schematic hierarchy."
 msgstr ""
+"Није могуће учитати лист „%s“ јер се већ појављује као непосредни предак у "
+"хијерархији електричне шеме."
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr.cpp:403
 #: pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.cpp:294
 msgid "Internal Group Data Error"
-msgstr ""
+msgstr "Интерна грешка у подацима групе"
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr.cpp:404
 #: pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.cpp:295
@@ -29375,35 +29369,37 @@ msgid ""
 "\n"
 "Save anyway?"
 msgstr ""
+"Пријавите ову грешку. Грешка при провери структуре групе: %s\n"
+"\n"
+"Ипак сачувати?"
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr.cpp:407
 #: pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.cpp:297
-#, fuzzy
 msgid "Save Anyway"
 msgstr "Сачувај свакако"
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr.cpp:2032
-#, fuzzy, c-format
+#, c-format
 msgid "Symbol library file '%s' already exists."
 msgstr "Датотека библиотеке симбола '%s' већ постоји."
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr.cpp:2035
-#, fuzzy, c-format
+#, c-format
 msgid "Symbol library path '%s' already exists."
 msgstr "Путања библиотеке симбола '%s' већ постоји."
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr.cpp:2063
-#, fuzzy, c-format
+#, c-format
 msgid "Symbol library file '%s' cannot be deleted."
 msgstr "Датотека библиотеке симбола '%s' не може бити избрисана."
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr.cpp:2070
-#, fuzzy, c-format
+#, c-format
 msgid "Symbol library folder '%s' cannot be deleted."
 msgstr "Директоријум библиотеке симбола '%s' не може бити избрисан."
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_lib_cache.cpp:97
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "Library '%s' loaded with errors:\n"
 "\n"
@@ -29413,7 +29409,7 @@ msgstr ""
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_lib_cache.cpp:102
 msgid "The library cannot be saved until these errors are fixed manually."
-msgstr ""
+msgstr "Библиотеку није могуће сачувати док се ове грешке ручно не отклоне."
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_lib_cache.cpp:185
 #: pcbnew/pcb_io/eagle/pcb_io_eagle.cpp:364
@@ -29430,6 +29426,9 @@ msgid ""
 "\n"
 "The library cannot be saved until these errors are fixed manually."
 msgstr ""
+"\n"
+"\n"
+"Библиотеку није могуће сачувати док се ове грешке ручно не отклоне."
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_lib_cache.cpp:217
 #, c-format
@@ -29439,14 +29438,19 @@ msgid ""
 "Saving would permanently lose symbols that could not be loaded.\n"
 "Please fix the library file manually before saving."
 msgstr ""
+"Није могуће сачувати библиотеку „%s“ јер је дошло до грешке при рашчлањивању "
+"током учитавања.\n"
+"\n"
+"Чувањем би се трајно изгубили симболи који нису могли бити учитани.\n"
+"Ручно исправите датотеку библиотеке пре него што је сачувате."
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_lib_cache.cpp:270
-#, fuzzy, c-format
+#, c-format
 msgid "Cannot create symbol library path '%s'."
 msgstr "Није могуће креирати путању библиотеке симбола '%s'."
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_lib_cache.cpp:934
-#, fuzzy, c-format
+#, c-format
 msgid "No parent for extended symbol %s found in library '%s'"
 msgstr "Родитељ проширеног симбола %s није пронађен у библиотеци '%s'"
 
@@ -29456,258 +29460,243 @@ msgid ""
 "Error parsing symbol at line %d: %s\n"
 "Skipping symbol and continuing."
 msgstr ""
+"Грешка при рашчлањивању симбола у линији %d: %s\n"
+"Симбол се прескаче, а учитавање се наставља."
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.cpp:332
-#, fuzzy, c-format
+#, c-format
 msgid "Cannot parse %s as a symbol"
-msgstr "Није могуће обрадити %s као симбол"
+msgstr "Није могуће рашчланити %s као симбол"
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.cpp:358
-#, fuzzy
 msgid "Invalid symbol name"
 msgstr "Неважеће име симбола"
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.cpp:374
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.cpp:3642
-#, fuzzy, c-format
+#, c-format
 msgid "Symbol %s contains invalid character '%c'"
 msgstr "Симбол %s садржи неважећи знак '%c'"
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.cpp:382
-#, fuzzy
 msgid "Invalid library identifier"
 msgstr "Неважећи идентификатор библиотеке"
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.cpp:508
-#, fuzzy
 msgid "Invalid parent symbol name"
 msgstr "Неважеће име родитељског симбола"
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.cpp:530
-#, fuzzy
 msgid "Invalid symbol unit name"
 msgstr "Неважеће име јединице симбола"
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.cpp:543
-#, fuzzy, c-format
+#, c-format
 msgid "Invalid symbol unit name prefix %s"
 msgstr "Неважећи префикс имена јединице симбола %s"
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.cpp:553
-#, fuzzy, c-format
+#, c-format
 msgid "Invalid symbol unit name suffix %s"
 msgstr "Неважећи суфикс имена јединице симбола %s"
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.cpp:559
-#, fuzzy, c-format
+#, c-format
 msgid "Invalid symbol unit number %s"
 msgstr "Неважећи број јединице симбола %s"
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.cpp:567
-#, fuzzy, c-format
+#, c-format
 msgid "Invalid symbol body style number %s"
 msgstr "Неважећи број стила симбола %s"
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.cpp:987
-#, fuzzy, c-format
+#, c-format
 msgid "Invalid hyperlink url '%s'"
 msgstr "Неважећи URL хиперлинка '%s'"
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.cpp:1020
-#, fuzzy, c-format
+#, c-format
 msgid "Cannot parse '%s' as a header."
 msgstr "Није могуће обрадити '%s' као заглавље."
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.cpp:1056
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.cpp:1448
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.cpp:2770
-#, fuzzy
 msgid "Invalid property value"
 msgstr "Неважећа вредност својства"
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.cpp:1388
-#, fuzzy, c-format
+#, c-format
 msgid "Variant symbol override contains invalid character '%c'"
-msgstr "Симбол %s садржи неважећи знак '%c'"
+msgstr "Замена симбола варијанте садржи недозвољени знак „%c“"
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.cpp:1394
-#, fuzzy
 msgid "Invalid variant symbol override LIB_ID"
-msgstr "Неважеће име родитељског симбола"
+msgstr "Неисправан LIB_ID замене симбола варијанте"
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.cpp:1424
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.cpp:2753
-#, fuzzy
 msgid "Invalid property name"
 msgstr "Неважеће име својства"
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.cpp:1429
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.cpp:2758
-#, fuzzy
 msgid "Empty property name"
 msgstr "Празно име својства"
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.cpp:2133
-#, fuzzy
 msgid "Invalid pin name"
 msgstr "Неважеће име пина"
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.cpp:2170
-#, fuzzy
 msgid "Invalid pin number"
 msgstr "Неважећи број пина"
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.cpp:2211
-#, fuzzy
 msgid "Invalid alternate pin name"
 msgstr "Неважеће алтернативно име пина"
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.cpp:2420
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.cpp:2493
-#, fuzzy
 msgid "Invalid text string"
 msgstr "Неважећа текстуална ниска"
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.cpp:2597
-#, fuzzy
 msgid "Invalid page type"
 msgstr "Неважећи тип странице"
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.cpp:2721
-#, fuzzy
 msgid "Invalid title block comment number"
 msgstr "Неважећи број коментара насловног блока"
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.cpp:2900
-#, fuzzy
 msgid "Invalid sheet pin name"
 msgstr "Неважеће име пина листа"
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.cpp:3386
-#, fuzzy
 msgid "Schematic polyline has too few points"
 msgstr "Полилинија шеме има премало тачака"
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.cpp:3486
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.cpp:3505
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.cpp:3563
-#, fuzzy
 msgid "No schematic object"
 msgstr "Нема објекта шеме"
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.cpp:3608
-#, fuzzy
 msgid "Invalid symbol library name"
 msgstr "Неважеће име библиотеке симбола"
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.cpp:3649
-#, fuzzy
 msgid "Invalid symbol library ID"
 msgstr "Неважећи ID библиотеке симбола"
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.cpp:4553
-#, fuzzy
 msgid "Missing sheet name property"
 msgstr "Недостаје својство имена листа"
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.cpp:4559
-#, fuzzy
 msgid "Missing sheet file property"
 msgstr "Недостаје својство датотеке листа"
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.cpp:5977
-#, fuzzy
 msgid "Invalid table: no cells defined"
 msgstr "Неважећа табела: нема дефинисаних ћелија"
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.cpp:5983
-#, fuzzy
 msgid "Invalid table: column count must be positive"
-msgstr "Неважећа табела: нема дефинисаних ћелија"
+msgstr "Неисправна табела: број колона мора бити већи од нуле"
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.cpp:5989
-#, fuzzy
 msgid "Invalid table: incomplete row"
-msgstr "Неважећа табела: нема дефинисаних ћелија"
+msgstr "Неисправна табела: непотпун ред"
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.cpp:6212
 #: pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr_parser.cpp:8366
-#, fuzzy, c-format
+#, c-format
 msgid "Group library link %s contains invalid character '%c'"
-msgstr "Веза библиотеке групе %s садржи неважећи знак '%c'"
+msgstr "Веза групе са библиотеком %s садржи недозвољени знак „%c“"
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.cpp:6218
 #: pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr_parser.cpp:8373
-#, fuzzy
 msgid "Invalid library ID"
 msgstr "Неважећи ID библиотеке"
 
 #: eeschema/sch_io/ltspice/ltspice_schematic.cpp:132
-#, fuzzy, c-format
+#, c-format
 msgid "Missing '%s' schematic file"
-msgstr "Додјела шеме"
+msgstr "Недостаје датотека електричне шеме „%s“"
 
 #: eeschema/sch_io/ltspice/ltspice_schematic.cpp:372
 #, c-format
 msgid "File at '%s' was ignored. Using previously found file at '%s' instead."
 msgstr ""
+"Датотека на локацији „%s“ је занемарена. Уместо ње користи се претходно "
+"пронађена датотека на локацији „%s“."
 
 #: eeschema/sch_io/ltspice/ltspice_schematic.cpp:491
 #, c-format
 msgid "Expecting integer at line %d in file %s"
-msgstr ""
+msgstr "Очекивана је целобројна вредност у линији %d датотеке %s"
 
 #: eeschema/sch_io/ltspice/ltspice_schematic.cpp:509
 #, c-format
 msgid "Expected data missing on line %d in file %s"
-msgstr ""
+msgstr "Недостају очекивани подаци у линији %d датотеке %s"
 
 #: eeschema/sch_io/ltspice/ltspice_schematic.cpp:511
 #, c-format
 msgid "Extra data found on line %d in file %s"
-msgstr ""
+msgstr "Пронађени су сувишни подаци у линији %d датотеке %s"
 
 #: eeschema/sch_io/ltspice/ltspice_schematic.cpp:534
 msgid "Expecting 0, 1, 2, 3 or 4"
-msgstr ""
+msgstr "Очекивана је вредност 0, 1, 2, 3 или 4"
 
 #: eeschema/sch_io/ltspice/ltspice_schematic.cpp:548
 msgid "Expecting NORMAL or WIDE"
-msgstr ""
+msgstr "Очекивана је вредност NORMAL или WIDE"
 
 #: eeschema/sch_io/ltspice/ltspice_schematic.cpp:566
 msgid "Expecting I, O, B, IN, OUT or BIDIR"
-msgstr ""
+msgstr "Очекивана је вредност I, O, B, IN, OUT или BIDIR"
 
 #: eeschema/sch_io/ltspice/ltspice_schematic.cpp:587
 msgid "Expecting R0, R90, R18, R270, M0, M90, M180 or M270"
-msgstr ""
+msgstr "Очекивана је вредност R0, R90, R180, R270, M0, M90, M180 или M270"
 
 #: eeschema/sch_io/ltspice/ltspice_schematic.cpp:610
 msgid ""
 "Expecting LEFT, CENTER, RIGHT, TOP, BOTTOM, VLEFT, VRIGHT, VCENTER, VTOP, "
 "VBOTTOM or INVISIBLE"
 msgstr ""
+"Очекивана је вредност LEFT, CENTER, RIGHT, TOP, BOTTOM, VLEFT, VRIGHT, "
+"VCENTER, VTOP, VBOTTOM или INVISIBLE"
 
 #: eeschema/sch_io/ltspice/ltspice_schematic.cpp:633
 msgid ""
 "Expecting NONE, BOTTOM, TOP, LEFT, RIGHT, VBOTTOM, VTOP, VCENTER, VLEFT or "
 "VRIGHT"
 msgstr ""
+"Очекивана је вредност NONE, BOTTOM, TOP, LEFT, RIGHT, VBOTTOM, VTOP, "
+"VCENTER, VLEFT или VRIGHT"
 
 #: eeschema/sch_io/ltspice/ltspice_schematic.cpp:647
 msgid "Expecting CELL or BLOCK"
-msgstr ""
+msgstr "Очекивана је вредност CELL или BLOCK"
 
 #: eeschema/sch_io/ltspice/ltspice_schematic.cpp:987
-#, fuzzy, c-format
+#, c-format
 msgid "Missing symbol file '%s.asy', referenced from '%s' at line %d"
-msgstr "Недостаје.\n"
+msgstr ""
+"Недостаје датотека симбола „%s.asy“, на коју се упућује из датотеке „%s“ у "
+"линији %d"
 
 #: eeschema/sch_io/ltspice/ltspice_schematic.cpp:992
-#, fuzzy, c-format
+#, c-format
 msgid "Unable to read '%s'"
-msgstr "Није могуће прочитати датотеку '%s'"
+msgstr "Није могуће прочитати „%s“"
 
 #: eeschema/sch_io/ltspice/sch_io_ltspice.cpp:129
 #, c-format
@@ -29715,9 +29704,10 @@ msgid ""
 "Unable to find LTspice symbols.\n"
 "Install LTspice or put its library files into %s"
 msgstr ""
+"Није могуће пронаћи LTspice симболе.\n"
+"Инсталирајте LTspice или поставите његове библиотечке датотеке у %s"
 
 #: eeschema/sch_io/ltspice/sch_io_ltspice.h:49
-#, fuzzy
 msgid "LTspice schematic files"
 msgstr "LTspice датотеке шема"
 
@@ -29727,24 +29717,26 @@ msgid ""
 "The legacy design cache could not be read past 0x%zx (%s); the remaining "
 "symbols fall back to placeholders."
 msgstr ""
+"Није могуће прочитати остатак кеша старог дизајна након позиције 0x%zx (%s); "
+"преостали симболи биће замењени резервним симболима."
 
 #: eeschema/sch_io/orcad/orcad_converter_sheet.cpp:291
-#, fuzzy, c-format
+#, c-format
 msgid "Converting page '%s'..."
-msgstr "фајл не постоји"
+msgstr "Конвертовање странице „%s“..."
 
 #: eeschema/sch_io/orcad/orcad_converter_sheet.cpp:2826
 msgid "OrCAD interface has no surviving source wire for label placement."
-msgstr ""
+msgstr "OrCAD интерфејс нема сачувану изворну жицу за постављање ознаке."
 
 #: eeschema/sch_io/orcad/orcad_converter_sheet.cpp:3009
 msgid "OrCAD native connectivity joins distinct source nets."
-msgstr ""
+msgstr "OrCAD изворна повезаност спаја различите изворне мреже."
 
 #: eeschema/sch_io/orcad/orcad_converter_sheet.cpp:3199
 #, c-format
 msgid "Cannot place OrCAD net repair '%s' without a wire intersection."
-msgstr ""
+msgstr "Није могуће поставити корекцију OrCAD мреже „%s“ без пресека жица."
 
 #: eeschema/sch_io/orcad/orcad_converter_sheet.cpp:3233
 #, c-format
@@ -29752,32 +29744,37 @@ msgid ""
 "OrCAD net repair joins source nets '%s' and '%s' at '%s' on sheet '%s' (net "
 "'%s')."
 msgstr ""
+"Корекција OrCAD мреже спаја изворне мреже „%s“ и „%s“ на позицији „%s“ на "
+"листу „%s“ (мрежа „%s“)."
 
 #: eeschema/sch_io/orcad/orcad_converter_sheet.cpp:3255
 #, c-format
 msgid "OrCAD source net '%s' remains disconnected after local repair:%s"
-msgstr ""
+msgstr "Изворна OrCAD мрежа „%s“ остаје неповезана након локалне корекције: %s"
 
 #: eeschema/sch_io/orcad/orcad_converter_sheet.cpp:3367
 #, c-format
 msgid "Cannot uniquely map OrCAD source pin %zu of '%s'."
-msgstr ""
+msgstr "Није могуће једнозначно мапирати изворни пин %zu компоненте „%s“."
 
 #: eeschema/sch_io/orcad/orcad_converter_sheet.cpp:3686
 #, c-format
 msgid "Cannot place OrCAD label '%s' without a wire intersection."
-msgstr ""
+msgstr "Није могуће поставити OrCAD ознаку „%s“ без пресека жица."
 
 #: eeschema/sch_io/orcad/orcad_converter_sheet.cpp:3706
 #, c-format
 msgid "Cannot place OrCAD interface '%s' clear of wires and pins."
 msgstr ""
+"Није могуће поставити OrCAD интерфејс „%s“ тако да не додирује жице и пинове."
 
 #: eeschema/sch_io/orcad/orcad_converter_sheet.cpp:6170
 #, c-format
 msgid ""
 "Page '%s': cannot determine the source net for interface '%s' at (%d, %d)."
 msgstr ""
+"Лист „%s“: није могуће одредити изворну мрежу за интерфејс „%s“ на "
+"координатама (%d, %d)."
 
 #: eeschema/sch_io/orcad/orcad_converter_sheet.cpp:7245
 #, c-format
@@ -29785,6 +29782,8 @@ msgid ""
 "Page '%s': the off-page connector at (%d, %d) is unconnected in the source "
 "design; skipped."
 msgstr ""
+"Лист „%s“: конектор између листова на координатама (%d, %d) није повезан у "
+"изворном дизајну; прескочен је."
 
 #: eeschema/sch_io/orcad/orcad_converter_sheet.cpp:7260
 #, c-format
@@ -29792,17 +29791,21 @@ msgid ""
 "Page '%s': cannot place off-page connector '%s' at (%d, %d) without a wire "
 "intersection."
 msgstr ""
+"Лист „%s“: није могуће поставити конектор између листова „%s“ на "
+"координатама (%d, %d) без пресека жица."
 
 #: eeschema/sch_io/orcad/orcad_converter_sheet.cpp:7349
 #, c-format
 msgid ""
 "Page '%s': cannot place port '%s' at (%d, %d) without a wire intersection."
 msgstr ""
+"Лист „%s“: није могуће поставити порт „%s“ на координатама (%d, %d) без "
+"пресека жица."
 
 #: eeschema/sch_io/orcad/orcad_converter_sheet.cpp:7849
-#, fuzzy, c-format
+#, c-format
 msgid "An embedded picture could not be decoded and was skipped (%s)."
-msgstr "Фајл '%s' није могао бити направљен."
+msgstr "Уграђену слику није могуће декодирати и прескочена је (%s)."
 
 #: eeschema/sch_io/orcad/orcad_converter_symbols.cpp:718
 #, c-format
@@ -29810,24 +29813,28 @@ msgid ""
 "Symbol '%s' is absent from the design cache; synthesized placeholder from %d "
 "instance(s)."
 msgstr ""
+"Симбол „%s“ не постоји у кешу дизајна; креиран је привремени симбол на "
+"основу %d инстанци."
 
 #: eeschema/sch_io/orcad/orcad_converter_symbols.cpp:956
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "The symbol '%s' duplicates the name of another library item and was left out "
 "of the library."
-msgstr "Ниједан симбол није учитан из библиотеке."
+msgstr ""
+"Симбол „%s“ има исти назив као друга ставка библиотеке и није додат у "
+"библиотеку."
 
 #: eeschema/sch_io/orcad/orcad_converter_symbols.cpp:1017
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "The symbol '%s' could not be converted and was left out of the library (%s)."
-msgstr "Ниједан симбол није учитан из библиотеке."
+msgstr "Симбол „%s“ није могуће конвертовати и није додат у библиотеку (%s)."
 
 #: eeschema/sch_io/orcad/orcad_converter_symbols.cpp:1608
 #, c-format
 msgid "No cached symbol for '%s' (%s); placeholder emitted."
-msgstr ""
+msgstr "Нема кешираног симбола за „%s“ (%s); уметнут је привремени симбол."
 
 #: eeschema/sch_io/orcad/orcad_converter_symbols.cpp:2792
 #, c-format
@@ -29835,6 +29842,8 @@ msgid ""
 "Native power units for '%s' have ambiguous package identity; their symbol "
 "definitions were kept separate."
 msgstr ""
+"Изворне јединице напајања за „%s“ имају двосмислен идентитет кућишта; "
+"дефиниције њихових симбола задржане су одвојено."
 
 #: eeschema/sch_io/orcad/orcad_converter_symbols.cpp:2895
 #, c-format
@@ -29842,31 +29851,35 @@ msgid ""
 "Page %s: %s uses a synthesized placeholder at a different orientation; pin "
 "layout approximate."
 msgstr ""
+"Лист %s: %s користи привремени симбол са другачијом оријентацијом; распоред "
+"пинова је приближан."
 
 #: eeschema/sch_io/orcad/orcad_converter_symbols.cpp:2901
 #, c-format
 msgid ""
 "Page %s: %s pin positions mismatch (orientation %d); geometry may be off."
 msgstr ""
+"Лист %s: положаји пинова симбола %s се не подударају (оријентација %d); "
+"геометрија можда није тачна."
 
 #: eeschema/sch_io/orcad/sch_io_orcad.cpp:82
 msgid "OrCAD stream size exceeds the compound file"
-msgstr ""
+msgstr "Величина OrCAD тока података премашује величину сложене датотеке"
 
 #: eeschema/sch_io/orcad/sch_io_orcad.cpp:315
 #, c-format
 msgid "The OrCAD CIS variant '%s' has no definition stream."
-msgstr ""
+msgstr "OrCAD CIS варијанта „%s“ нема ток података са дефиницијом."
 
 #: eeschema/sch_io/orcad/sch_io_orcad.cpp:328
 #, c-format
 msgid "The OrCAD CIS variant '%s' references an unknown property group."
-msgstr ""
+msgstr "OrCAD CIS варијанта „%s“ упућује на непознату групу својстава."
 
 #: eeschema/sch_io/orcad/sch_io_orcad.cpp:372
-#, fuzzy, c-format
+#, c-format
 msgid "Using OrCAD CIS variant '%s'."
-msgstr "Попуњавање зона"
+msgstr "Користи се OrCAD CIS варијанта „%s“."
 
 #: eeschema/sch_io/orcad/sch_io_orcad.cpp:451
 #, c-format
@@ -29874,33 +29887,37 @@ msgid ""
 "'%s' contains a complete OrCAD Capture design and cannot be loaded as a "
 "hierarchical sheet. Use File > Import > Non-KiCad Schematic... instead."
 msgstr ""
+"„%s“ садржи комплетан OrCAD Capture дизајн и не може се учитати као "
+"хијерархијски лист. Уместо тога, изаберите Датотека > Увоз > Електрична шема "
+"из другог CAD програма...."
 
 #: eeschema/sch_io/orcad/sch_io_orcad.cpp:460
-#, fuzzy
 msgid "The OrCAD file could not be read."
-msgstr "Фајл не може да се отвори."
+msgstr "Није могуће прочитати OrCAD датотеку."
 
 #: eeschema/sch_io/orcad/sch_io_orcad.cpp:518
 msgid ""
 "The file does not contain the 'Library' stream of an OrCAD Capture design."
-msgstr ""
+msgstr "Датотека не садржи ток „Library“ OrCAD Capture дизајна."
 
 #: eeschema/sch_io/orcad/sch_io_orcad.cpp:537
 msgid ""
 "The design has no 'Cache' stream; placeholder symbols will be synthesized "
 "for all parts."
 msgstr ""
+"Дизајн нема ток „Cache“; за све компоненте биће креирани привремени симболи."
 
 #: eeschema/sch_io/orcad/sch_io_orcad.cpp:564
-#, fuzzy, c-format
+#, c-format
 msgid "Package stream '%s' could not be parsed: %s"
-msgstr "Библиотека \"%s\" није пронађена."
+msgstr "Није могуће рашчланити ток кућишта „%s“: %s"
 
 #: eeschema/sch_io/orcad/sch_io_orcad.cpp:582
 msgid ""
 "The file does not contain a 'Views' storage; it is not a supported OrCAD "
 "Capture design."
 msgstr ""
+"Датотека не садржи складиште „Views“; није подржани OrCAD Capture дизајн."
 
 #: eeschema/sch_io/orcad/sch_io_orcad.cpp:617
 #, c-format
@@ -29908,17 +29925,20 @@ msgid ""
 "The schematic folder directory could not be read (%s); all stored folders "
 "are imported."
 msgstr ""
+"Није могуће прочитати директоријум фасцикли електричне шеме (%s); увезене су "
+"све сачуване фасцикле."
 
 #: eeschema/sch_io/orcad/sch_io_orcad.cpp:629
-#, fuzzy
 msgid "The design contains no schematic folders."
-msgstr "Симбол '%s' већ постоји у библиотеци '%s'"
+msgstr "Дизајн не садржи фасцикле електричних шема."
 
 #: eeschema/sch_io/orcad/sch_io_orcad.cpp:653
 msgid ""
 "The design does not name its root schematic; the first schematic folder is "
 "used instead."
 msgstr ""
+"Дизајн не наводи назив коренске електричне шеме; уместо ње користи се прва "
+"фасцикла електричне шеме."
 
 #: eeschema/sch_io/orcad/sch_io_orcad.cpp:658
 #, c-format
@@ -29926,6 +29946,8 @@ msgid ""
 "The design names '%s' as its root schematic, but no such folder is present; "
 "the first schematic folder is used instead."
 msgstr ""
+"Дизајн наводи „%s“ као коренску електричну шему, али таква фасцикла не "
+"постоји; уместо ње користи се прва фасцикла електричне шеме."
 
 #: eeschema/sch_io/orcad/sch_io_orcad.cpp:714
 #, c-format
@@ -29933,25 +29955,26 @@ msgid ""
 "The page display order for schematic folder '%s' could not be read (%s); "
 "pages are imported in name order."
 msgstr ""
+"Није могуће прочитати редослед приказа страница за фасциклу електричне шеме "
+"„%s“ (%s); странице се увозе према називу."
 
 #: eeschema/sch_io/orcad/sch_io_orcad.cpp:749
-#, fuzzy, c-format
+#, c-format
 msgid "Page '%s' could not be parsed and was skipped: %s"
-msgstr "Фајл '%s' није могао бити направљен."
+msgstr "Страница „%s“ није могла бити рашчлањена и прескочена је: %s"
 
 #: eeschema/sch_io/orcad/sch_io_orcad.cpp:781
-#, fuzzy
 msgid "No schematic pages could be read from the design."
-msgstr "Ниједан симбол није учитан из библиотеке."
+msgstr "Ниједна страница електричне шеме није могла бити прочитана из дизајна."
 
 #: eeschema/sch_io/orcad/sch_io_orcad.cpp:888
 msgid "The file is not an OrCAD Capture library (no 'Library' stream)."
-msgstr ""
+msgstr "Датотека није OrCAD Capture библиотека (не садржи ток „Library“)."
 
 #: eeschema/sch_io/orcad/sch_io_orcad.cpp:929
-#, fuzzy, c-format
+#, c-format
 msgid "The library stream '%s' could not be read and was skipped (%s)."
-msgstr "Фајл '%s' није могао бити направљен."
+msgstr "Ток библиотеке „%s“ није могао бити прочитан и прескочен је (%s)."
 
 #: eeschema/sch_io/orcad/sch_io_orcad.cpp:979
 #, c-format
@@ -29959,16 +29982,17 @@ msgid ""
 "The OrCAD library could not be fully parsed (%s); some symbols may be "
 "missing."
 msgstr ""
+"OrCAD библиотека није могла бити у потпуности рашчлањена (%s); неки симболи "
+"можда недостају."
 
 #: eeschema/sch_io/orcad/sch_io_orcad.h:78
-#, fuzzy
 msgid "OrCAD Capture symbol library files"
-msgstr "Датотеке библиотека симбола за KiCad"
+msgstr "Датотеке библиотека симбола OrCAD Capture"
 
 #: eeschema/sch_io/pads/pads_sch_parser.cpp:2111
 #, c-format
 msgid "BUSSES line %llu: unsupported record, %s. The bus was skipped."
-msgstr ""
+msgstr "Линија BUSSES %llu: неподржан запис, %s. Магистрала је прескочена."
 
 #: eeschema/sch_io/pads/sch_io_pads.cpp:374
 #, c-format
@@ -29976,100 +30000,98 @@ msgid ""
 "'%s' contains a complete PADS Logic schematic and cannot be loaded as a "
 "hierarchical sheet. Use File > Import > Non-KiCad Schematic... instead."
 msgstr ""
+"„%s“ садржи комплетну PADS Logic електричну шему и не може се учитати као "
+"хијерархијски лист. Уместо тога, изаберите Датотека > Увоз > Електрична шема "
+"из другог CAD програма...."
 
 #: eeschema/sch_io/pads/sch_io_pads.cpp:426
-#, fuzzy, c-format
+#, c-format
 msgid "Failed to parse PADS file: %s"
-msgstr "Није могуће обрадити PADS Logic датотеку '%s'."
+msgstr "Неуспешно рашчлањивање PADS датотеке: %s"
 
 #: eeschema/sch_io/pads/sch_io_pads.cpp:1306
-#, fuzzy, c-format
+#, c-format
 msgid "'%s' is not a valid PADS Logic binary schematic."
-msgstr "Датотека '%s' није исправна gEDA шема."
+msgstr "„%s“ није исправна PADS Logic бинарна електрична шема."
 
 #: eeschema/sch_io/pads/sch_io_pads.cpp:1337
 #, c-format
 msgid " (%zu occurrences)"
-msgstr ""
+msgstr " (%zu понављања)"
 
 #: eeschema/sch_io/pads/sch_io_pads.cpp:1428
-#, fuzzy, c-format
+#, c-format
 msgid "'%s' is not a PADS Logic ASCII file."
-msgstr "'%s' није PADS Logic ASCII датотека."
+msgstr "„%s“ није PADS Logic ASCII датотека."
 
 #: eeschema/sch_io/pads/sch_io_pads.cpp:1436
-#, fuzzy, c-format
+#, c-format
 msgid "Failed to parse PADS Logic file '%s'."
-msgstr "Није могуће обрадити PADS Logic датотеку '%s'."
+msgstr "Неуспешно рашчлањивање PADS Logic датотеке „%s“."
 
 #: eeschema/sch_io/pads/sch_io_pads.h:46
-#, fuzzy
 msgid "PADS Logic schematic files"
-msgstr "PADS Logic датотеке шема"
+msgstr "PADS Logic датотеке електричних шема"
 
 #: eeschema/sch_io/pads/sch_io_pads.h:52
-#, fuzzy
 msgid "PADS Logic library files"
 msgstr "PADS Logic датотеке библиотека"
 
 #: eeschema/sch_io/pcad/pcad_sch_parser.cpp:257
 msgid "Empty P-CAD document"
-msgstr ""
+msgstr "Празан P-CAD документ"
 
 #: eeschema/sch_io/pcad/sch_io_pcad.cpp:1254
-#, fuzzy, c-format
+#, c-format
 msgid "Symbol definition '%s' for '%s' not found."
-msgstr "Дефиниција симбола '%s' за '%s' није пронађена."
+msgstr "Дефиниција симбола „%s“ за „%s“ није пронађена."
 
 #: eeschema/sch_io/pcad/sch_io_pcad.h:56
-#, fuzzy
 msgid "P-CAD schematic files"
 msgstr "P-CAD датотеке шема"
 
 #: eeschema/sch_io/pcad/sch_io_pcad.h:61
-#, fuzzy
 msgid "P-CAD schematic and library files"
 msgstr "P-CAD датотеке шема и библиотека"
 
 #: eeschema/sch_io/sch_io_mgr.cpp:56 pcbnew/pcb_io/pcb_io_mgr.cpp:60
 #, c-format
 msgid "Plugin '%s' does not implement the '%s' function."
-msgstr ""
+msgstr "Додатак „%s“ не имплементира функцију „%s“."
 
 #: eeschema/sch_io/sch_io_mgr.cpp:57 pcbnew/pcb_io/pcb_io_mgr.cpp:61
-#, fuzzy, c-format
+#, c-format
 msgid "Plugin type '%s' is not found."
-msgstr "Тип додатка '%s' није пронађен."
+msgstr "Тип додатка „%s“ није пронађен."
 
 #: eeschema/sch_io/sch_io_mgr.cpp:130
-#, fuzzy, c-format
+#, c-format
 msgid "Unknown SCH_FILE_T value: %d"
-msgstr "Непозната SCH_FILE_T вредност: %d"
+msgstr "Непозната вредност SCH_FILE_T: %d"
 
 #: eeschema/sch_io/sch_io_mgr.cpp:266
-#, fuzzy
 msgid "Unrecognized library type"
-msgstr "Непрепознат слој '%s'"
+msgstr "Непознат тип библиотеке"
 
 #: eeschema/sch_io/sch_io_mgr.cpp:294
-#, fuzzy, c-format
+#, c-format
 msgid "Loading symbol library '%s'"
-msgstr "Грешка при учитавању библиотеке симбола '%s'."
+msgstr "Учитавање библиотеке симбола „%s“"
 
 #: eeschema/sch_io/sch_io_mgr.cpp:329
-#, fuzzy, c-format
+#, c-format
 msgid "Library '%s' Convert err: \"%s\""
-msgstr "Библиотека '%s': %s"
+msgstr "Грешка при конверзији библиотеке „%s“: „%s“"
 
 #: eeschema/sch_io/sch_io_mgr.cpp:335
-#, fuzzy, c-format
+#, c-format
 msgid "Error loading library '%s': %s"
-msgstr "Грешка при учитавању библиотеке '%s'"
+msgstr "Грешка при учитавању библиотеке „%s“: %s"
 
 #: eeschema/sch_io/sch_io_mgr.cpp:340
-#, fuzzy, c-format
+#, c-format
 msgid "Error loading library '%s': unknown error"
-msgstr "Грешка при учитавању библиотеке '%s'"
+msgstr "Грешка при учитавању библиотеке „%s“: непозната грешка"
 
 #: eeschema/sch_io/sch_io_mgr.cpp:357 eeschema/sch_io/sch_io_mgr.cpp:363
 #, fuzzy, c-format
