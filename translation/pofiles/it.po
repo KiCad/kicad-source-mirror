@@ -119,7 +119,7 @@ msgstr ""
 "Project-Id-Version: KiCad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-11-17 02:52+0000\n"
+"PO-Revision-Date: 2026-11-20 11:51+0000\n"
 "Last-Translator: Marco Ciampa <ciampix@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Italian <https://hosted.weblate.org/projects/kicad/master-"
 "source/it/>\n"
@@ -5532,17 +5532,24 @@ msgid ""
 "be committed or pushed from here. In the Advanced Git window, choose "
 "Branches and double click a branch to go back to it."
 msgstr ""
+"Questo progetto mostra un'istantanea (snapshot) datata anziché un branch; "
+"pertanto, da qui non è possibile eseguire operazioni di commit o push. Nella "
+"finestra Git avanzato, selezionare Branch e fare doppio clic su un branch "
+"per tornarvi."
 
 #: common/dialogs/git/git_commit_pane.cpp:597
 #: common/dialogs/git/git_commit_pane.cpp:661
 msgid "Version control is turned off in Preferences."
-msgstr ""
+msgstr "Il controllo di versione è disattivato nelle Preferenze."
 
 #: common/dialogs/git/git_commit_pane.cpp:604
 msgid ""
 "This project is not under version control. To set it up, right click the "
 "project in the project manager and choose Version Control."
 msgstr ""
+"Questo progetto non è sotto controllo di versione. Per configurarlo, fare "
+"clic con il tasto destro sul progetto nel gestore dei progetti e selezionare "
+"Controllo di versione."
 
 #: common/dialogs/git/git_commit_pane.cpp:607
 msgid ""
@@ -9797,7 +9804,7 @@ msgstr "Tasti comando"
 #: eeschema/sch_edit_frame.cpp:304 kicad/kicad_manager_frame.cpp:264
 #: kicad/project_tree_pane.cpp:1063 pcbnew/pcb_edit_frame.cpp:438
 msgid "Version Control"
-msgstr "Controllo versionamento"
+msgstr "Controllo di versione"
 
 #: common/eda_base_frame.cpp:1630 common/eda_base_frame.cpp:1641
 #: common/eda_base_frame.cpp:1666 common/eda_base_frame.cpp:1681
@@ -11590,7 +11597,7 @@ msgstr ""
 #: common/git/libgit_backend.cpp:1233
 #, c-format
 msgid "Could not set up version control in %s."
-msgstr "Impossibile configurare il controllo versionamento in %s."
+msgstr "Impossibile configurare il controllo di versione in %s."
 
 #: common/git/libgit_backend.cpp:1254
 msgid "No repository available to set up remote"
@@ -15804,7 +15811,7 @@ msgstr "Mostra/nascondi la finestra della gestione delle proprietà"
 
 #: common/tool/actions.cpp:1345
 msgid "Show/hide the version control panel"
-msgstr "Mostra/nascondi il pannello di controllo versionamenti"
+msgstr "Mostra/nascondi il pannello di controllo di versione"
 
 #: common/tool/actions.cpp:1354
 #: eeschema/dialogs/dialog_lib_fields_table.cpp:162
@@ -42337,7 +42344,7 @@ msgstr "Elimina i file ed i loro contenuti"
 
 #: kicad/project_tree_pane.cpp:994
 msgid "Add Project to Version Control..."
-msgstr "Aggiungi progetto a versionamento..."
+msgstr "Aggiungi progetto al controllo di versione..."
 
 #: kicad/project_tree_pane.cpp:995
 msgid "Initialize a new repository"
