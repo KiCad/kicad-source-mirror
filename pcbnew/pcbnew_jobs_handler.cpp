@@ -2381,7 +2381,13 @@ int PCBNEW_JOBS_HANDLER::JobExportDrc( JOB* aJob )
                 KIFACE* eeschema = m_kiway->KiFACE( KIWAY::FACE_SCH );
                 NETLIST_FN_PTR netlister =
                         (NETLIST_FN_PTR) eeschema->IfaceOrAddress( KIFACE_NETLIST_SCHEMATIC );
-                ( *netlister )( schematicPath.GetFullPath(), netlist_str );
+
+                if( !netlister || !( *netlister )( schematicPath.GetFullPath(), netlist_str ) )
+                {
+                    m_reporter->Report( _( "Failed to fetch schematic netlist for parity tests.\n" ),
+                                        RPT_SEVERITY_ERROR );
+                    checkParity = false;
+                }
             }
         }
 
