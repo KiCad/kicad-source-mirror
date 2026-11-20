@@ -190,7 +190,12 @@ void TARGET3001_PCB_BUILDER::Build()
         bbox = m_board->ComputeBoundingBox( false );
 
     const int margin = pcbIUScale.mmToIU( 20 );
-    m_board->Move( VECTOR2I( margin - bbox.GetX(), margin - bbox.GetY() ) );
+    const VECTOR2I shift( margin - bbox.GetX(), margin - bbox.GetY() );
+    m_board->Move( shift );
+
+    // Project origin is (0,0) before the shift
+    m_board->GetDesignSettings().SetGridOrigin( shift );
+    m_board->GetDesignSettings().SetAuxOrigin( shift );
 }
 
 
