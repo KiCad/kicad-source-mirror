@@ -342,9 +342,9 @@ bool isExprIdentChar( wxChar aCh )
 
 std::set<wxString> getQueryableFootprintFieldNames( const std::vector<PROPERTY_ROW_DATA>& aRows )
 {
-    // Reference must stay a property lookup so A.Reference still matches R1's pads.
+    // Mandatory fields are properties and must stay property lookups so A.Value still matches R1's pads.
     // getField() only answers on the footprint itself.
-    std::set<wxString> fieldNames = { _HKI( "Value" ), _HKI( "Datasheet" ), _HKI( "Description" ) };
+    std::set<wxString> fieldNames;
 
     for( const PROPERTY_ROW_DATA& row : aRows )
     {

@@ -625,17 +625,15 @@ BOOST_AUTO_TEST_CASE( VariantAwareEvaluation )
 }
 
 
-// Reference resolves as a property with the fallback above, so the query normalizer
-// must leave it alone. getField() has no such fallback.
+// Mandatory fields resolve as properties with the fallback above, so the query normalizer
+// must leave them alone. getField() has no such fallback.
 BOOST_AUTO_TEST_CASE( FieldAliasNormalization )
 {
     std::vector<PROPERTY_ROW_DATA> rows;
 
     BOOST_CHECK_EQUAL( normalizeQueryFieldAliases( wxS( "A.Reference == 'R1'" ), rows ), wxS( "A.Reference == 'R1'" ) );
 
-    // A field with no property behind it needs the rewrite to resolve at all.
-    BOOST_CHECK_EQUAL( normalizeQueryFieldAliases( wxS( "A.Value == 'X'" ), rows ),
-                       wxS( "A.getField('Value') == 'X'" ) );
+    BOOST_CHECK_EQUAL( normalizeQueryFieldAliases( wxS( "A.Value == 'X'" ), rows ), wxS( "A.Value == 'X'" ) );
 
     PROPERTY_ROW_DATA customField;
     customField.propertyName = wxS( "My Field" );

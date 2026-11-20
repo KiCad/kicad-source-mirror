@@ -461,22 +461,6 @@ std::vector<PROPERTY_BASE*> FOOTPRINT::GetDynamicProperties() const
                 return it->second.get();
             };
 
-    for( PCB_FIELD* field : GetFields() )
-    {
-        if( !field->IsMandatory() )
-            continue;
-
-        if( !isFPedit && field->IsPrivate() )
-            continue;
-
-        const wxString& name = field->GetUntranslatedName();
-
-        if( PROPERTY_MANAGER::Instance().GetProperty( TYPE_HASH( FOOTPRINT ), name ) )
-            continue;
-
-        props.push_back( getOrCreate( name ) );
-    }
-
     std::vector<PCB_FIELD*> userFields;
 
     for( PCB_FIELD* field : GetFields() )
@@ -5294,6 +5278,13 @@ static struct FOOTPRINT_DESC
         propMgr.AddProperty( new PROPERTY<FOOTPRINT, wxString>( _HKI( "Reference" ),
                     &FOOTPRINT::SetReference, &FOOTPRINT::GetReferenceAsString ),
                     groupFields );
+
+        // Rule expressions resolve names at class level, so register these before any panel exists
+        for( FIELD_T fieldType : { FIELD_T::VALUE, FIELD_T::DATASHEET, FIELD_T::DESCRIPTION } )
+        {
+            propMgr.AddProperty( new PCB_FOOTPRINT_FIELD_PROPERTY( GetDefaultFieldName( fieldType, UNTRANSLATED ) ),
+                                 groupFields );
+        }
 
         const wxString propertyFields = _HKI( "Footprint Properties" );
 
