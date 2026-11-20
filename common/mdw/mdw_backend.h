@@ -103,7 +103,8 @@ public:
     /**
      * Perform the Hello handshake and fetch the schema. aHello carries the workspace binding;
      * the protocol version is filled here. Blocking; run it on a worker thread at spawn time.
-     * Returns the backend's own error when it refused, else the timeout or transport failure.
+     * Returns the backend's own error when it refused, else the timeout or transport failure,
+     * and fails PROTOCOL when the backend speaks a protocol this client cannot.
      * aAnswered, when given, tells whether the backend replied on its channel at all.
      */
     MDW_RESULT Handshake( kiapi::mdw::Hello aHello, int aTimeoutMs, bool* aAnswered = nullptr );

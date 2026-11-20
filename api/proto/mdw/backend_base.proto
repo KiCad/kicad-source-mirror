@@ -45,9 +45,10 @@ message WorkspaceBinding
 }
 
 /*
- * Handshake. Major protocol_version must match; minors are additive-only. The
- * reply carries identity and capabilities so the framework can gate UI before
- * any further call. author is the name and email the user chose in KiCad for
+ * Handshake. protocol_version follows the STABILITY rule in mdw_envelope.proto,
+ * and a backend refuses another major with WE_PROTOCOL. The reply carries
+ * identity and capabilities so the framework can gate UI before any further
+ * call. author is the name and email the user chose in KiCad for
  * what the backend records on their behalf; absent, the backend uses its own
  * identity. A backend with no use for it ignores it.
  */

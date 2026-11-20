@@ -23,6 +23,28 @@
  * (events). Dispatch is method-per-message through this envelope's
  * google.protobuf.Any payload, as in the API_HANDLER model, so there are no
  * proto service blocks.
+ *
+ * STABILITY. This protocol is version 1 and is stable. A client and a backend work together when their majors match.
+ * A minor adds requests, fields or enum values and never changes or removes one. A peer ignores a field it does not
+ * know and answers a request it does not know with WE_NOT_SUPPORTED.
+ *
+ * EVOLUTION, from version 1 on.
+ * A field or enum number is never reused; a removed one is listed as reserved with its name.
+ * A new request is a new message and a minor bump.
+ * A field added to a request keeps the old behavior when absent, and its sender checks that the peer's minor knows
+ * it before relying on it.
+ * A reader takes an enum number it does not know as that enum's documented fallback; a new enum documents one, and it
+ * is the restrictive reading.
+ * A new field's emptiness never selects a behavior; a mode is an enum or a bool of its own. Existing fields keep their
+ * documented defaults for filters, scope, revisions, snapshots and pagination, and a reply leaves a field empty when it
+ * has no value. Documented request fields that still choose what a write does through field presence or an empty value,
+ * as their declarations specify, include CheckinRequest.base_revision_id, TransitionLifecycleRequest.revision_id,
+ * ReleaseRevisionRequest.base_revision_id, requested_label and member_digest, CreateBaselineRequest.revision_id and
+ * requested_label, PlacedPart.part and owner_facts, MaterializeSharedLibrariesRequest.pin, ConflictResolution.merged
+ * and whole_file_of, UnlockRequest.expected and Hello.author. ItemRef.source, PartMember.revision_id and BomLine.unit
+ * default by being empty. An empty CheckinRequest.local_path or CheckoutRequest.local_path is undeclared, and a
+ * working-copy backend takes it as the file in its own tree.
+ * New text meant for the user is display text and is never parsed. ProgressNotice.phase keeps its documented tokens.
  */
 
 syntax = "proto3";

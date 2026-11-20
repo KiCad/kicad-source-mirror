@@ -146,6 +146,16 @@ MDW_RESULT MDW_BACKEND::Handshake( kiapi::mdw::Hello aHello, int aTimeoutMs, boo
     if( !result.IsOk() )
         return result;
 
+    // Nothing else in a reply from another major can be read as this protocol's
+    if( const kiapi::workspace::Version& peer = reply.protocol_version(); peer.major() != MDW_PROTOCOL_VERSION_MAJOR )
+    {
+        return MDW_RESULT::Fail( MDW_ERROR_CODE::PROTOCOL,
+                                 wxString::Format( _( "The workspace backend speaks protocol %u.%u and this KiCad "
+                                                      "speaks %u.%u. Install the backend built for this KiCad." ),
+                                                   peer.major(), peer.minor(), MDW_PROTOCOL_VERSION_MAJOR,
+                                                   MDW_PROTOCOL_VERSION_MINOR ) );
+    }
+
     m_info = MdwToStruct( reply.backend_info() );
 
     if( reply.has_auth() )

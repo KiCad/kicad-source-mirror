@@ -98,6 +98,33 @@ BOOST_AUTO_TEST_CASE( BackendErrorHidesQuotedRemotes )
 }
 
 
+// A backend of another major may mean anything by the rest of its reply, so none of it is taken
+BOOST_AUTO_TEST_CASE( HandshakeRefusesAnotherMajor )
+{
+    SCOPED_SOCKET_DIR  sockets;
+    MDW_BACKEND_SERVER server;
+    const std::string  url = sockets.Url( "control" );
+
+    server.RegisterHandler<kiapi::mdw::Hello, kiapi::mdw::HelloReply>(
+            []( const kiapi::mdw::Hello&, kiapi::mdw::HelloReply& aReply )
+            {
+                aReply.mutable_protocol_version()->set_major( MDW_PROTOCOL_VERSION_MAJOR + 1 );
+                aReply.mutable_capabilities()->add_groups( kiapi::workspace::CG_LOCKING );
+                return MdwOk();
+            } );
+
+    BOOST_REQUIRE( server.Start( url, 1 ) );
+
+    MDW_BACKEND backend( url, wxEmptyString );
+    BOOST_REQUIRE( backend.Start() );
+
+    MDW_RESULT result = backend.Handshake( kiapi::mdw::Hello(), 8000 );
+
+    BOOST_CHECK( result.error == MDW_ERROR_CODE::PROTOCOL );
+    BOOST_CHECK( !backend.Has( MDW_CAPABILITY_GROUP::LOCKING ) );
+}
+
+
 // A token holding a URL that may carry a credential goes whole, since a cut could leave a host it never named
 BOOST_AUTO_TEST_CASE( ScrubHidesUncertainUrls )
 {
@@ -179,6 +206,7 @@ BOOST_AUTO_TEST_CASE( UnlistedLocksAreKnownFromEvents )
     server.RegisterHandler<kiapi::mdw::Hello, kiapi::mdw::HelloReply>(
             []( const kiapi::mdw::Hello&, kiapi::mdw::HelloReply& aReply )
             {
+                aReply.mutable_protocol_version()->set_major( MDW_PROTOCOL_VERSION_MAJOR );
                 aReply.mutable_capabilities()->add_groups( kiapi::workspace::CG_LOCKING );
                 return MdwOk();
             } );
@@ -209,6 +237,7 @@ BOOST_AUTO_TEST_CASE( EndlessLockPagesEndTheRefresh )
     server.RegisterHandler<kiapi::mdw::Hello, kiapi::mdw::HelloReply>(
             []( const kiapi::mdw::Hello&, kiapi::mdw::HelloReply& aReply )
             {
+                aReply.mutable_protocol_version()->set_major( MDW_PROTOCOL_VERSION_MAJOR );
                 aReply.mutable_capabilities()->add_groups( kiapi::workspace::CG_LOCKING );
                 return MdwOk();
             } );
