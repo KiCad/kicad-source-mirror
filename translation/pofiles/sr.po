@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: KiCad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:00-0700\n"
-"PO-Revision-Date: 2026-11-19 07:51+0000\n"
+"PO-Revision-Date: 2026-11-20 11:51+0000\n"
 "Last-Translator: Damjan <damjan_prerad@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Serbian <https://hosted.weblate.org/projects/kicad/v10/sr/>\n"
 "Language: sr\n"
@@ -20078,7 +20078,6 @@ msgstr "Искључено из симулације"
 #: eeschema/sch_sheet.cpp:317 eeschema/sch_sheet.cpp:1020
 #: eeschema/sch_symbol.cpp:2094 eeschema/sch_symbol.cpp:2721
 #: eeschema/widgets/search_handlers.cpp:170 pcbnew/footprint.cpp:2237
-#, fuzzy
 msgid "DNP"
 msgstr "DNP"
 
@@ -22240,13 +22239,11 @@ msgstr "Непозната вредност SCH_FILE_T: %d"
 
 #: eeschema/sch_item.cpp:183 eeschema/sch_item.cpp:204
 #: eeschema/sch_item.cpp:889
-#, fuzzy
 msgid "All units"
 msgstr "Све јединице"
 
 #: eeschema/sch_item.cpp:194 eeschema/sch_item.cpp:231
 #: eeschema/sch_item.cpp:911
-#, fuzzy
 msgid "All body styles"
 msgstr "Сви стилови симбола"
 
@@ -22260,33 +22257,29 @@ msgstr "Величина"
 #: eeschema/sch_junction.cpp:377
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:96 pcbnew/pad.cpp:1987
 #: pcbnew/pcb_track.cpp:2520 pcbnew/pcb_track.cpp:3284
-#, fuzzy
 msgid "Diameter"
 msgstr "Пречник"
 
 #: eeschema/sch_label.cpp:105
 msgid "Tri-State"
-msgstr ""
+msgstr "Тристабилно стање"
 
 #: eeschema/sch_label.cpp:222
-#, fuzzy
 msgid "Sheet References"
 msgstr "Референце листова"
 
 #: eeschema/sch_label.cpp:1402
-#, fuzzy
 msgid "Hierarchical Sheet Pin"
 msgstr "Пин хијерархијског листа"
 
 #: eeschema/sch_label.cpp:1415 eeschema/sch_tablecell.cpp:366
 #: eeschema/sch_text.cpp:638 eeschema/sch_textbox.cpp:467
 msgid "Bold Italic"
-msgstr ""
+msgstr "Подебљано курзивно"
 
 #: eeschema/sch_label.cpp:1430 eeschema/sch_text.cpp:668
-#, fuzzy
 msgid "Justification"
-msgstr "Поравнање"
+msgstr "Поравнање текста"
 
 #: eeschema/sch_label.cpp:1575 eeschema/sch_line.cpp:918
 #: pcbnew/board_connected_item.cpp:239
@@ -22303,53 +22296,48 @@ msgstr "Поравнање"
 #: pcbnew/widgets/search_handlers.cpp:227 pcbnew/zone.cpp:1015
 #: pcbnew/zone.cpp:2089 pcbnew/zone_manager/dialog_zone_manager_base.cpp:46
 #: pcbnew/zone_manager/model_zones_overview.h:74
-#, fuzzy
 msgid "Net"
 msgstr "Мрежа"
 
 #: eeschema/sch_label.cpp:1577 eeschema/sch_line.cpp:922
 #: eeschema/sch_rule_area.cpp:405
-#, fuzzy
 msgid "Resolved netclass"
 msgstr "Разрешена класа мреже"
 
 #: eeschema/sch_label.cpp:1592
-#, fuzzy
 msgid "Hierarchical Labels"
 msgstr "Хијерархијске ознаке"
 
 #: eeschema/sch_label.cpp:1677
-#, fuzzy, c-format
+#, c-format
 msgid "Label '%s'"
 msgstr "Ознака '%s'"
 
 #: eeschema/sch_label.cpp:1962
-#, fuzzy, c-format
+#, c-format
 msgid "Directive Label [%s (empty)]"
 msgstr "Ознака директиве [%s (празно)]"
 
 #: eeschema/sch_label.cpp:1966
-#, fuzzy, c-format
+#, c-format
 msgid "Directive Label [%s %s]"
 msgstr "Ознака директиве [%s %s]"
 
 #: eeschema/sch_label.cpp:2247
-#, fuzzy, c-format
+#, c-format
 msgid "Global Label '%s'"
 msgstr "Глобална ознака '%s'"
 
 #: eeschema/sch_label.cpp:2393
-#, fuzzy, c-format
+#, c-format
 msgid "Hierarchical Label '%s'"
 msgstr "Хијерархијска ознака '%s'"
 
 #: eeschema/sch_label.cpp:2505
-#, fuzzy
 msgid "Pin length"
 msgstr "Дужина пина"
 
 #: eeschema/sch_line.cpp:155
-#, fuzzy
 msgid "Graphic Line"
 msgstr "Графичка линија"
 
@@ -22359,12 +22347,12 @@ msgid "Vertical Wire, length %s"
 msgstr "Вертикална жица, дужина %s"
 
 #: eeschema/sch_line.cpp:755
-#, fuzzy, c-format
+#, c-format
 msgid "Vertical Bus, length %s"
 msgstr "Вертикална магистрала, дужина %s"
 
 #: eeschema/sch_line.cpp:756
-#, fuzzy, c-format
+#, c-format
 msgid "Vertical Graphic Line, length %s"
 msgstr "Вертикална графичка линија, дужина %s"
 
@@ -22374,7 +22362,7 @@ msgid "Horizontal Wire, length %s"
 msgstr "Хоризонтална жица, дужина %s"
 
 #: eeschema/sch_line.cpp:764
-#, fuzzy, c-format
+#, c-format
 msgid "Horizontal Bus, length %s"
 msgstr "Хоризонтална магистрала, дужина %s"
 
@@ -22389,7 +22377,7 @@ msgid "Wire, length %s"
 msgstr "Жица, дужина %s"
 
 #: eeschema/sch_line.cpp:773
-#, fuzzy, c-format
+#, c-format
 msgid "Bus, length %s"
 msgstr "Магистрала, дужина %s"
 
@@ -22399,34 +22387,28 @@ msgid "Graphic Line, length %s"
 msgstr "Графичка линија, дужина %s"
 
 #: eeschema/sch_line.cpp:956
-#, fuzzy
 msgid "Graphical"
-msgstr "Графика"
+msgstr "Графички"
 
 #: eeschema/sch_line.cpp:959
-#, fuzzy
 msgid "Line Type"
 msgstr "Тип линије"
 
 #: eeschema/sch_line.cpp:964
-#, fuzzy
 msgid "from netclass"
 msgstr "из класе мреже"
 
 #: eeschema/sch_marker.cpp:368 pcbnew/pcb_marker.cpp:245
-#, fuzzy
 msgid "Violation"
 msgstr "Прекршај"
 
 #: eeschema/sch_marker.cpp:373 eeschema/sch_marker.cpp:376
 #: eeschema/sch_marker.cpp:379 pcbnew/pcb_marker.cpp:250
 #: pcbnew/pcb_marker.cpp:253 pcbnew/pcb_marker.cpp:256
-#, fuzzy
 msgid "Severity"
 msgstr "Озбиљност"
 
 #: eeschema/sch_marker.cpp:412 pcbnew/pcb_marker.cpp:283
-#, fuzzy
 msgid "Excluded"
 msgstr "Искључено"
 
@@ -22435,9 +22417,8 @@ msgid "ERC Marker"
 msgstr "ERC маркер"
 
 #: eeschema/sch_no_connect.h:96 eeschema/tools/sch_edit_tool.cpp:266
-#, fuzzy
 msgid "No Connect"
-msgstr "Нема конекције"
+msgstr "Није повезано"
 
 #: eeschema/sch_pin.cpp:1448
 msgid "Pos X"
@@ -22458,48 +22439,46 @@ msgid "Pin %s [%s, %s]"
 msgstr "Пин %s [%s, %s]"
 
 #: eeschema/sch_pin.cpp:1758
-#, fuzzy, c-format
+#, c-format
 msgid "Hidden pin %s [%s, %s, %s]"
 msgstr "Скривени пин %s [%s, %s, %s]"
 
 #: eeschema/sch_pin.cpp:1766
-#, fuzzy, c-format
+#, c-format
 msgid "Hidden pin %s [%s, %s]"
 msgstr "Скривени пин %s [%s, %s]"
 
 #: eeschema/sch_pin.cpp:2028 pcbnew/pad.cpp:1928 pcbnew/pad.cpp:3500
-#, fuzzy
 msgid "Pin Name"
 msgstr "Име пина"
 
 #: eeschema/sch_plotter.cpp:117
-#, fuzzy
 msgid "No sheets to plot."
 msgstr "Нема листова за исцртавање."
 
 #: eeschema/sch_plotter.cpp:227 pcbnew/pcbnew_jobs_handler.cpp:1441
-#, fuzzy, c-format
+#, c-format
 msgid "Plotted to '%s'.\n"
 msgstr "Исцртано у '%s'.\n"
 
 #: eeschema/sch_plotter.cpp:403 eeschema/sch_plotter.cpp:561
 #: eeschema/sch_plotter.cpp:733 pcbnew/pcb_plotter.cpp:293
-#, fuzzy, c-format
+#, c-format
 msgid "Plotted to '%s'."
 msgstr "Исцртано у '%s'."
 
 #: eeschema/sch_plotter.cpp:859
-#, fuzzy, c-format
+#, c-format
 msgid "Failed to write plot files to folder '%s'."
 msgstr "Није могуће уписати датотеке исцртавања у директоријум '%s'."
 
 #: eeschema/sch_reference_list.cpp:640
-#, fuzzy, c-format
+#, c-format
 msgid "Item not annotated: %s%s (unit %d)"
 msgstr "Ставка није означена: %s%s (јединица %d)"
 
 #: eeschema/sch_reference_list.cpp:647
-#, fuzzy, c-format
+#, c-format
 msgid "Item not annotated: %s%s"
 msgstr "Ставка није означена: %s%s"
 
@@ -22507,6 +22486,7 @@ msgstr "Ставка није означена: %s%s"
 #, c-format
 msgid "Error: symbol %s%s%s (unit %d) exceeds units defined (%d)"
 msgstr ""
+"Грешка: симбол %s%s%s (јединица %d) премашује број дефинисаних јединица (%d)"
 
 #: eeschema/sch_reference_list.cpp:704
 #, c-format
@@ -22516,24 +22496,22 @@ msgstr "Удуплати предмете %s%s%s\n"
 #: eeschema/sch_reference_list.cpp:729
 #, c-format
 msgid "Differing unit counts for item %s%s%s and %s%s%s\n"
-msgstr ""
+msgstr "Различит број јединица за ставке %s%s%s и %s%s%s\n"
 
 #: eeschema/sch_reference_list.cpp:745
 #, c-format
 msgid "Different values for %s%d%s (%s) and %s%d%s (%s)"
-msgstr ""
+msgstr "Различите вредности за %s%d%s (%s) и %s%d%s (%s)"
 
 #: eeschema/sch_rule_area.cpp:211
-#, fuzzy
 msgid "Schematic rule area"
-msgstr "Област правила шеме"
+msgstr "Област правила електричне шеме"
 
 #: eeschema/sch_rule_area.cpp:464 eeschema/sch_sheet.cpp:2163
 #: eeschema/sch_symbol.cpp:1495 eeschema/sch_symbol.cpp:4042
 #: pcbnew/footprint.cpp:4968 pcbnew/widgets/pcb_properties_panel.cpp:605
 #: pcbnew/widgets/pcb_properties_panel.cpp:619
 #: pcbnew/widgets/pcb_properties_panel.cpp:717
-#, fuzzy
 msgid "Exclude From Bill of Materials"
 msgstr "Искључи из списка материјала"
 
@@ -22543,15 +22521,13 @@ msgstr "Искључи из списка материјала"
 #: pcbnew/widgets/pcb_properties_panel.cpp:604
 #: pcbnew/widgets/pcb_properties_panel.cpp:617
 #: pcbnew/widgets/pcb_properties_panel.cpp:712
-#, fuzzy
 msgid "Do not Populate"
 msgstr "Не постављати"
 
 #: eeschema/sch_screen.cpp:749 eeschema/sch_screen.cpp:851
-#, fuzzy, c-format
+#, c-format
 msgid "Setting schematic symbol '%s %s' library identifier to '%s'."
-msgstr ""
-"Постављање идентификатора библиотеке шематског симбола '%s %s' на '%s'."
+msgstr "Постављање идентификатора библиотеке шематског симбола '%s %s' на '%s'."
 
 #: eeschema/sch_screen.cpp:765
 #, c-format
@@ -22559,6 +22535,8 @@ msgid ""
 "Schematic symbol reference '%s' library identifier is not valid. Unable to "
 "link library symbol."
 msgstr ""
+"Идентификатор библиотеке референтног симбола „%s“ у електричној шеми није "
+"исправан. Није могуће повезати библиотечки симбол."
 
 #: eeschema/sch_screen.cpp:785
 #, c-format
@@ -22566,54 +22544,54 @@ msgid ""
 "Symbol library '%s' not found and no fallback cache library available.  "
 "Unable to link library symbol."
 msgstr ""
+"Библиотека симбола „%s“ није пронађена, а резервна кеширана библиотека није "
+"доступна. Није могуће повезати библиотечки симбол."
 
 #: eeschema/sch_screen.cpp:810
-#, fuzzy, c-format
+#, c-format
 msgid "I/O error %s resolving library symbol %s"
-msgstr "У/И грешка %s при разрешавању симбола из библиотеке %s"
+msgstr "Улазно-излазна грешка %s при разрешавању библиотечког симбола %s"
 
 #: eeschema/sch_screen.cpp:830
 #, c-format
 msgid "Falling back to cache to set symbol '%s:%s' link '%s'."
 msgstr ""
+"Користи се кеш као резервни извор за постављање везе „%s“ симбола „%s:%s“."
 
 #: eeschema/sch_screen.cpp:864
-#, fuzzy, c-format
+#, c-format
 msgid "No library symbol found for schematic symbol '%s %s'."
-msgstr "Није пронађен симбол из библиотеке за шематски симбол '%s %s'."
+msgstr "Није пронађен библиотечки симбол за симбол електричне шеме „%s %s“."
 
 #: eeschema/sch_shape.cpp:388
-#, fuzzy, c-format
+#, c-format
 msgid "Arc, radius %s"
 msgstr "Лук, полупречник %s"
 
 #: eeschema/sch_shape.cpp:392
-#, fuzzy, c-format
+#, c-format
 msgid "Circle, radius %s"
 msgstr "Круг, полупречник %s"
 
 #: eeschema/sch_shape.cpp:401
 #, c-format
 msgid "Polyline, %d points"
-msgstr ""
+msgstr "Полилинија, %d тачака"
 
 #: eeschema/sch_shape.cpp:405
-#, fuzzy, c-format
+#, c-format
 msgid "Bezier Curve, %d points"
 msgstr "Безијеова крива, %d тачака"
 
 #: eeschema/sch_shape.cpp:549
-#, fuzzy
 msgid "Body outline color"
 msgstr "Боја обриса тела"
 
 #: eeschema/sch_shape.cpp:550
-#, fuzzy
 msgid "Body background color"
 msgstr "Боја позадине тела"
 
 #: eeschema/sch_shape.cpp:551
-#, fuzzy
 msgid "Fill color"
 msgstr "Боја испуне"
 
@@ -22623,19 +22601,16 @@ msgid "Filled"
 msgstr "Попуњено"
 
 #: eeschema/sch_shape.cpp:618 pcbnew/zone.cpp:1073 pcbnew/zone.cpp:2149
-#, fuzzy
 msgid "Fill Mode"
 msgstr "Режим испуне"
 
 #: eeschema/sch_sheet.cpp:988 eeschema/sch_sheet.cpp:2127
 #: pcbnew/dialogs/dialog_multichannel_generate_rule_areas.cpp:63
 #: pcbnew/zone.cpp:2021
-#, fuzzy
 msgid "Sheet Name"
 msgstr "Име листа"
 
 #: eeschema/sch_sheet.cpp:1001
-#, fuzzy
 msgid "Hierarchical Path"
 msgstr "Хијерархијска путања"
 
@@ -22645,41 +22620,35 @@ msgstr "Име фајла"
 
 #: eeschema/sch_sheet.cpp:1011 eeschema/sch_symbol.cpp:2712
 #: eeschema/sch_text.cpp:634 eeschema/sch_textbox.cpp:463
-#, fuzzy
 msgid "Simulation"
 msgstr "Симулација"
 
 #: eeschema/sch_sheet.cpp:1014 eeschema/sch_symbol.cpp:2715
-#, fuzzy
 msgid "BOM"
 msgstr "BOM"
 
 #: eeschema/sch_sheet.cpp:1026 eeschema/sch_symbol.cpp:2727
 #: eeschema/sch_text.cpp:634 eeschema/sch_textbox.cpp:463
-#, fuzzy
 msgid "Exclude from"
 msgstr "Искључи из"
 
 #: eeschema/sch_sheet.cpp:1337
-#, fuzzy, c-format
+#, c-format
 msgid "Hierarchical Sheet '%s'"
 msgstr "Хијерархијски лист '%s'"
 
 #: eeschema/sch_sheet.cpp:2144 eeschema/sch_table.cpp:559
 #: pcbnew/pcb_table.cpp:965 pcbnew/pcb_tablecell.cpp:346
 #: pcbnew/pcb_textbox.cpp:886
-#, fuzzy
 msgid "Border Width"
 msgstr "Ширина оквира"
 
 #: eeschema/sch_sheet.cpp:2148 eeschema/sch_table.cpp:568
 #: pcbnew/pcb_table.cpp:974
-#, fuzzy
 msgid "Border Color"
 msgstr "Боја оквира"
 
 #: eeschema/sch_sheet.cpp:2151 pcbnew/dialogs/dialog_plot_base.cpp:438
-#, fuzzy
 msgid "Background Color"
 msgstr "Боја позадине"
 
@@ -22688,7 +22657,7 @@ msgid "(Deleted Item)"
 msgstr "(Избрисана ставка)"
 
 #: eeschema/sch_sheet_pin.cpp:333
-#, fuzzy, c-format
+#, c-format
 msgid "Hierarchical Sheet Pin '%s'"
 msgstr "Пин хијерархијског листа '%s'"
 
@@ -22700,21 +22669,18 @@ msgid "Exclude From Position Files"
 msgstr "Изузми из датотека са позицијама"
 
 #: eeschema/sch_symbol.cpp:2738
-#, fuzzy
 msgid "Power symbol"
 msgstr "Симбол напајања"
 
 #: eeschema/sch_symbol.cpp:2753
 msgid "flags"
-msgstr ""
+msgstr "заставице"
 
 #: eeschema/sch_symbol.cpp:2758
-#, fuzzy
 msgid "Missing parent"
 msgstr "Недостаје родитељ"
 
 #: eeschema/sch_symbol.cpp:2773
-#, fuzzy
 msgid "Undefined!!!"
 msgstr "Недефинисано!!!"
 
@@ -22732,130 +22698,111 @@ msgid "Symbol not found in %s!"
 msgstr "Смибол није пронађен у %s!"
 
 #: eeschema/sch_symbol.cpp:3081
-#, fuzzy, c-format
+#, c-format
 msgid "Symbol %s [%s]"
 msgstr "Симбол %s [%s]"
 
 #: eeschema/sch_symbol.cpp:3945
-#, fuzzy
 msgid "Mirror X"
 msgstr "Пресликај X"
 
 #: eeschema/sch_symbol.cpp:3947
-#, fuzzy
 msgid "Mirror Y"
 msgstr "Пресликај Y"
 
 #: eeschema/sch_symbol.cpp:3974 eeschema/widgets/search_handlers.cpp:171
 #: pcbnew/footprint.cpp:4945 pcbnew/widgets/search_handlers.cpp:145
-#, fuzzy
 msgid "Library Link"
 msgstr "Линк до библиотеке"
 
 #: eeschema/sch_symbol.cpp:3978 eeschema/widgets/search_handlers.cpp:172
 #: pcbnew/footprint.cpp:4948 pcbnew/plot_board_layers.cpp:206
 #: pcbnew/widgets/search_handlers.cpp:146
-#, fuzzy
 msgid "Library Description"
 msgstr "Опис библиотеке"
 
 #: eeschema/sch_table.cpp:301
 #, c-format
 msgid "%d Column Table"
-msgstr ""
+msgstr "Табела са %d колона"
 
 #: eeschema/sch_table.cpp:470 pcbnew/pcb_table.cpp:787
-#, fuzzy, c-format
+#, c-format
 msgid "%d Columns"
 msgstr "%d колона"
 
 #: eeschema/sch_table.cpp:551 pcbnew/pcb_table.cpp:957
-#, fuzzy
 msgid "External Border"
 msgstr "Спољашњи оквир"
 
 #: eeschema/sch_table.cpp:555 pcbnew/pcb_table.cpp:961
-#, fuzzy
 msgid "Header Border"
 msgstr "Оквир заглавља"
 
 #: eeschema/sch_table.cpp:564 pcbnew/pcb_table.cpp:970
 #: pcbnew/pcb_tablecell.cpp:345 pcbnew/pcb_textbox.cpp:883
-#, fuzzy
 msgid "Border Style"
 msgstr "Стил оквира"
 
 #: eeschema/sch_table.cpp:572 pcbnew/pcb_table.cpp:978
-#, fuzzy
 msgid "Row Separators"
 msgstr "Сепаратори редова"
 
 #: eeschema/sch_table.cpp:576 pcbnew/pcb_table.cpp:982
 msgid "Cell Separators"
-msgstr ""
+msgstr "Разделници ћелија"
 
 #: eeschema/sch_table.cpp:580 pcbnew/pcb_table.cpp:986
-#, fuzzy
 msgid "Separators Width"
 msgstr "Ширина сепаратора"
 
 #: eeschema/sch_table.cpp:585 pcbnew/pcb_table.cpp:991
-#, fuzzy
 msgid "Separators Style"
 msgstr "Стил сепаратора"
 
 #: eeschema/sch_table.cpp:589 pcbnew/pcb_table.cpp:995
-#, fuzzy
 msgid "Separators Color"
 msgstr "Боја сепаратора"
 
 #: eeschema/sch_tablecell.cpp:56
 #, c-format
 msgid "Table Cell %s"
-msgstr ""
+msgstr "Ћелија табеле %s"
 
 #: eeschema/sch_tablecell.cpp:361 pcbnew/pcb_tablecell.cpp:263
-#, fuzzy
 msgid "Cell Width"
 msgstr "Ширина ћелије"
 
 #: eeschema/sch_tablecell.cpp:362 pcbnew/pcb_tablecell.cpp:264
-#, fuzzy
 msgid "Cell Height"
 msgstr "Висина ћелије"
 
 #: eeschema/sch_tablecell.cpp:454 pcbnew/pcb_tablecell.cpp:365
-#, fuzzy
 msgid "Column Width"
 msgstr "Ширина колоне"
 
 #: eeschema/sch_tablecell.cpp:459 pcbnew/pcb_tablecell.cpp:370
-#, fuzzy
 msgid "Row Height"
 msgstr "Висина реда"
 
 #: eeschema/sch_tablecell.cpp:464
-#, fuzzy
 msgid "Cell Properties"
 msgstr "Својства ћелије"
 
 #: eeschema/sch_tablecell.cpp:467
-#, fuzzy
 msgid "Background Fill"
 msgstr "Испуна позадине"
 
 #: eeschema/sch_tablecell.cpp:470
-#, fuzzy
 msgid "Background Fill Color"
 msgstr "Боја испуне позадине"
 
 #: eeschema/sch_text.cpp:390
-#, fuzzy, c-format
+#, c-format
 msgid "Graphic Text '%s'"
 msgstr "Графички текст '%s'"
 
 #: eeschema/sch_text.cpp:647
-#, fuzzy
 msgid "Align center"
 msgstr "Поравнај по центру"
 
@@ -23264,54 +23211,444 @@ msgid ""
 "</ul>\n"
 "\n"
 msgstr ""
+"<table>\n"
+"<tr>\n"
+"<th>Форматирање текста</th>\n"
+"<th></th>\n"
+"<th>Резултат</th>\n"
+"</tr>\n"
+"<tr>\n"
+"<td> <br/><samp>^{superscript}</samp></td>\n"
+"<td></td>\n"
+"<td> <br/><samp><sup>суперскрипт</sup> </samp></td>\n"
+"</tr>\n"
+"<tr>\n"
+"<td> <br/><samp>Driver Board^{Rev A}</samp></td>\n"
+"<td></td>\n"
+"<td> <br/><samp>Driver Board<sup>Rev A</sup></samp></td>\n"
+"</tr>\n"
+"<tr>\n"
+"<td><br/></td>\n"
+"</tr>\n"
+"<tr>\n"
+"<td> <br/><samp>_{subscript}</samp></td>\n"
+"<td></td>\n"
+"<td> <br/><samp><sub>субскрипт</sub> </samp></td>\n"
+"</tr>\n"
+"<tr>\n"
+"<td> <br/><samp>D_{0} - D_{15}</samp></td>\n"
+"<td></td>\n"
+"<td> <br/><samp>D<sub>0</sub> - D<sub>15</sub></samp></td>\n"
+"</tr>\n"
+"<tr>\n"
+"<td></td>\n"
+"</tr>\n"
+"<tr>\n"
+"<td>  <br/><samp>~{overbar}</samp><br/>  <br/><samp>~{CLK}</samp></td>\n"
+"<td></td>\n"
+"<td> <samp><u>       </u></samp><br/> <samp>надвучена_ознака</samp><br/> "
+"<samp><u>   </u></samp><br/> <samp>CLK</samp></td>\n"
+"</tr>\n"
+"<tr>\n"
+"<td></td>\n"
+"</tr>\n"
+"<tr>\n"
+"<td> <br/><samp>${variable}</samp></td>\n"
+"<td></td>\n"
+"<td> <br/><samp><i>вредност_променљиве</i></samp></td>\n"
+"</tr>\n"
+"<tr>\n"
+"<td> <br/><samp>${REVISION}</samp></td>\n"
+"<td></td>\n"
+"<td> <br/><samp>2020.1</samp></td>\n"
+"</tr>\n"
+"<tr>\n"
+"<td><br/></td>\n"
+"</tr>\n"
+"<tr>\n"
+"<td> <br/><samp>${refdes:field}</samp></td>\n"
+"<td></td>\n"
+"<td> <br/><samp><i>вредност_поља</i> симбола <i>refdes</i></samp></td>\n"
+"</tr>\n"
+"<tr>\n"
+"<td> <br/><samp>${R3:VALUE}</samp></td>\n"
+"<td></td>\n"
+"<td> <br/><samp>150K</samp></td>\n"
+"</tr>\n"
+"<tr>\n"
+"<td><br/></td>\n"
+"</tr>\n"
+"<tr>\n"
+"<td> <br/><samp>${ROW}</samp> (у табелама)</td>\n"
+"<td></td>\n"
+"<td> <br/><samp>0, 1, 2...</samp> (индексирање од нуле)</td>\n"
+"</tr>\n"
+"<tr>\n"
+"<td> <br/><samp>${COL}</samp> (у табелама)</td>\n"
+"<td></td>\n"
+"<td> <br/><samp>0, 1, 2...</samp> (индексирање од нуле)</td>\n"
+"</tr>\n"
+"<tr>\n"
+"<td> <br/><samp>${ADDR}</samp> (у табелама)</td>\n"
+"<td></td>\n"
+"<td> <br/><samp>A0, B1, C2...</samp> (индексирање од нуле)</td>\n"
+"</tr>\n"
+"<tr>\n"
+"<td><br/></td>\n"
+"</tr>\n"
+"<tr>\n"
+"<td> <br/><samp>@{expression}</samp></td>\n"
+"<td></td>\n"
+"<td> <br/><samp><i>израчунати_резултат</i></samp></td>\n"
+"</tr>\n"
+"<tr>\n"
+"<td> <br/><samp>@{2 + 3}</samp></td>\n"
+"<td></td>\n"
+"<td> <br/><samp>5</samp></td>\n"
+"</tr>\n"
+"<tr>\n"
+"<td> <br/><samp>@{${ROW} + 1}</samp></td>\n"
+"<td></td>\n"
+"<td> <br/><samp>4</samp> (када је ROW=3)</td>\n"
+"</tr>\n"
+"<tr>\n"
+"<td><br/></td>\n"
+"</tr>\n"
+"<tr>\n"
+"<th>Поређење ниски и условни текст</th>\n"
+"<th></th>\n"
+"<th></th>\n"
+"</tr>\n"
+"<tr>\n"
+"<td> <br/><samp>@{\"text\" == \"text\"}</samp></td>\n"
+"<td></td>\n"
+"<td> <br/><samp>1</samp></td>\n"
+"</tr>\n"
+"<tr>\n"
+"<td> <br/><samp>@{\"text\" != \"other\"}</samp></td>\n"
+"<td></td>\n"
+"<td> <br/><samp>1</samp></td>\n"
+"</tr>\n"
+"<tr>\n"
+"<td> <br/><samp>@{if(condition, true_val, false_val)}</samp></td>\n"
+"<td></td>\n"
+"<td> <br/><samp>Conditional text display</samp></td>\n"
+"</tr>\n"
+"<tr>\n"
+"<td> <br/><samp>@{if(\"${LAYER}\" == \"F.Cu\", \"TOP\", \"BOTTOM\")}</samp></"
+"td>\n"
+"<td></td>\n"
+"<td> <br/><samp>TOP</samp> (на предњем слоју) или <samp>BOTTOM</samp></td>\n"
+"</tr>\n"
+"<tr>\n"
+"<td> <br/><samp>@{if(${ROW} &gt; 5, \"High\", \"Low\")}</samp></td>\n"
+"<td></td>\n"
+"<td> <br/><samp>Numeric comparisons work too</samp></td>\n"
+"</tr>\n"
+"<tr>\n"
+"<td><br/></td>\n"
+"</tr>\n"
+"<tr>\n"
+"<th>Функције пинова симбола</th>\n"
+"<th></th>\n"
+"<th></th>\n"
+"</tr>\n"
+"<tr>\n"
+"<td> <br/><samp>${refdes:REFERENCE(pin)}</samp></td>\n"
+"<td></td>\n"
+"<td> <br/><samp>Пуна ознака са јединицом за пин</samp></td>\n"
+"</tr>\n"
+"<tr>\n"
+"<td> <br/><samp>${J1:REFERENCE(3)}</samp></td>\n"
+"<td></td>\n"
+"<td> <br/><samp>J1B</samp> (за вишеделни симбол)</td>\n"
+"</tr>\n"
+"<tr>\n"
+"<td> <br/><samp>${refdes:SHORT_REFERENCE(pin)}</samp></td>\n"
+"<td></td>\n"
+"<td> <br/><samp>Ознака без слова јединице за пин</samp></td>\n"
+"</tr>\n"
+"<tr>\n"
+"<td> <br/><samp>${J1:SHORT_REFERENCE(3)}</samp></td>\n"
+"<td></td>\n"
+"<td> <br/><samp>J1</samp></td>\n"
+"</tr>\n"
+"<tr>\n"
+"<td> <br/><samp>${refdes:UNIT(pin)}</samp></td>\n"
+"<td></td>\n"
+"<td> <br/><samp>Само слово јединице за пин</samp></td>\n"
+"</tr>\n"
+"<tr>\n"
+"<td> <br/><samp>${J1:UNIT(3)}</samp></td>\n"
+"<td></td>\n"
+"<td> <br/><samp>B</samp> (ознака јединице за пин 3)</td>\n"
+"</tr>\n"
+"<tr>\n"
+"<td> <br/><samp>${refdes:NET_NAME(pin)}</samp></td>\n"
+"<td></td>\n"
+"<td> <br/><samp>Назив мреже повезане са пином</samp></td>\n"
+"</tr>\n"
+"<tr>\n"
+"<td> <br/><samp>${R1:NET_NAME(1)}</samp></td>\n"
+"<td></td>\n"
+"<td> <br/><samp>VCC</samp></td>\n"
+"</tr>\n"
+"<tr>\n"
+"<td> <br/><samp>${refdes:PIN_NAME(pin)}</samp></td>\n"
+"<td></td>\n"
+"<td> <br/><samp>Назив пина или изабрани алтернативни назив</samp></td>\n"
+"</tr>\n"
+"<tr>\n"
+"<td> <br/><samp>${U1:PIN_NAME(5)}</samp></td>\n"
+"<td></td>\n"
+"<td> <br/><samp>USART1_TX</samp> (алтернативни назив) или <samp>PA9</samp> "
+"(основни назив)</td>\n"
+"</tr>\n"
+"<tr>\n"
+"<td> <br/><samp>${refdes:PIN_BASE_NAME(pin)}</samp></td>\n"
+"<td></td>\n"
+"<td> <br/><samp>Основни назив пина (без алтернативних назива)</samp></td>\n"
+"</tr>\n"
+"<tr>\n"
+"<td> <br/><samp>${U1:PIN_BASE_NAME(5)}</samp></td>\n"
+"<td></td>\n"
+"<td> <br/><samp>PA9</samp></td>\n"
+"</tr>\n"
+"<tr>\n"
+"<td> <br/><samp>${refdes:PIN_ALT_LIST(pin)}</samp></td>\n"
+"<td></td>\n"
+"<td> <br/><samp>Све алтернативне функције пина (без основног назива)</samp></"
+"td>\n"
+"</tr>\n"
+"<tr>\n"
+"<td> <br/><samp>${U1:PIN_ALT_LIST(5)}</samp></td>\n"
+"<td></td>\n"
+"<td> <br/><samp>USART1_TX, TIM1_CH2, I2C1_SCL</samp></td>\n"
+"</tr>\n"
+"<tr>\n"
+"<td> <br/><samp>${refdes:SHORT_NET_NAME(pin)}</samp></td>\n"
+"<td></td>\n"
+"<td> <br/><samp>Скраћени назив мреже или NC ако није повезан</samp></td>\n"
+"</tr>\n"
+"<tr>\n"
+"<td> <br/><samp>${J1:SHORT_NET_NAME(3)}</samp></td>\n"
+"<td></td>\n"
+"<td> <br/><samp>GND</samp> или <samp>NC</samp></td>\n"
+"</tr>\n"
+"<tr>\n"
+"<td> <br/><samp>${refdes:NET_CLASS(pin)}</samp></td>\n"
+"<td></td>\n"
+"<td> <br/><samp>Класа мреже за пин</samp></td>\n"
+"</tr>\n"
+"<tr>\n"
+"<td> <br/><samp>${J1:NET_CLASS(1)}</samp></td>\n"
+"<td></td>\n"
+"<td> <br/><samp>Power</samp></td>\n"
+"</tr>\n"
+"<tr>\n"
+"<td><br/></td>\n"
+"</tr>\n"
+"<tr>\n"
+"<th>Излазне секвенце</th>\n"
+"<th></th>\n"
+"<th></th>\n"
+"</tr>\n"
+"<tr>\n"
+"<td> <br/><samp>\\${LITERAL}</samp></td>\n"
+"<td></td>\n"
+"<td> <br/><samp>${LITERAL}</samp> (не проширује се)</td>\n"
+"</tr>\n"
+"<tr>\n"
+"<td> <br/><samp>Price: \\$25.00</samp></td>\n"
+"<td></td>\n"
+"<td> <br/><samp>Price: $25.00</samp></td>\n"
+"</tr>\n"
+"<tr>\n"
+"<td> <br/><samp>\\@{x+y}</samp></td>\n"
+"<td></td>\n"
+"<td> <br/><samp>@{x+y}</samp> (не израчунава се)</td>\n"
+"</tr>\n"
+"<tr>\n"
+"<td><br/></td>\n"
+"</tr>\n"
+"<tr>\n"
+"<th>Угнежђене променљиве</th>\n"
+"<th></th>\n"
+"<th></th>\n"
+"</tr>\n"
+"<tr>\n"
+"<td> <br/><samp>${J1:REFERENCE(@{${ROW}+2})}</samp></td>\n"
+"<td></td>\n"
+"<td> <br/><samp>J1B</samp> (када је ROW=0, пин 2 у јединици B)</td>\n"
+"</tr>\n"
+"<tr>\n"
+"<td> <br/><samp>${J1:NET_NAME(${COL})}</samp></td>\n"
+"<td></td>\n"
+"<td> <br/><samp>Dynamic net lookup in tables</samp></td>\n"
+"</tr>\n"
+"<tr>\n"
+"<td><br/></td>\n"
+"</tr>\n"
+"<tr>\n"
+"<th>Референце на ћелије табеле</th>\n"
+"<th></th>\n"
+"<th></th>\n"
+"</tr>\n"
+"<tr>\n"
+"<td> <br/><samp>${CELL(\"A0\")}</samp></td>\n"
+"<td></td>\n"
+"<td> <br/><samp>Израчуната вредност из ћелије A0</samp></td>\n"
+"</tr>\n"
+"<tr>\n"
+"<td> <br/><samp>${CELL(0, 1)}</samp></td>\n"
+"<td></td>\n"
+"<td> <br/><samp>Вредност из реда 0, колоне 1</samp></td>\n"
+"</tr>\n"
+"<tr>\n"
+"<td> <br/><samp>${CELL(${ADDR})}</samp></td>\n"
+"<td></td>\n"
+"<td> <br/><samp>Динамичка референца на ћелију</samp></td>\n"
+"</tr>\n"
+"<tr>\n"
+"<td> <br/><samp>${CELL(${ROW}-1, ${COL})}</samp></td>\n"
+"<td></td>\n"
+"<td> <br/><samp>Вредност из ћелије изнад (ако је ROW &gt; 0)</samp></td>\n"
+"</tr>\n"
+"<tr>\n"
+"<td><br/></td>\n"
+"</tr>\n"
+"<tr>\n"
+"<td><br/></td>\n"
+"</tr>\n"
+"<tr>\n"
+"<th>Дефиниција магистрале</th>\n"
+"<th>             </th>\n"
+"<th>Резултатant Nets</th>\n"
+"</tr>\n"
+"<tr>\n"
+"<td> <br/><samp>prefix[m..n]</samp></td>\n"
+"<td></td>\n"
+"<td> <br/><samp>prefixm to prefixn</samp></td>\n"
+"</tr>\n"
+"<tr>\n"
+"<td> <br/><samp>D[0..7]</samp></td>\n"
+"<td></td>\n"
+"<td> <br/><samp>D0, D1, D2, D3, D4, D5, D6, D7</samp></td>\n"
+"</tr>\n"
+"<tr>\n"
+"<td><br/></td>\n"
+"</tr>\n"
+"<tr>\n"
+"<td> <br/><samp>{net1 net2 ...}</samp></td>\n"
+"<td></td>\n"
+"<td> <br/><samp>net1, net2, ...</samp></td>\n"
+"</tr>\n"
+"<tr>\n"
+"<td> <br/><samp>{SCL SDA}</samp></td>\n"
+"<td></td>\n"
+"<td> <br/><samp>SCL, SDA</samp></td>\n"
+"</tr>\n"
+"<tr>\n"
+"<td><br/></td>\n"
+"</tr>\n"
+"<tr>\n"
+"<td> <br/><samp>prefix{net1 net2 ...}</samp></td>\n"
+"<td></td>\n"
+"<td> <br/><samp>prefix.net1, prefix.net2, ...</samp></td>\n"
+"</tr>\n"
+"<tr>\n"
+"<td> <br/><samp>USB1{D+ D-}</samp></td>\n"
+"<td></td>\n"
+"<td> <br/><samp>USB1.D+, USB1.D-</samp></td>\n"
+"</tr>\n"
+"<tr>\n"
+"<td><br/></td>\n"
+"</tr>\n"
+"<tr>\n"
+"<td> <br/><samp>MEM{D[1..2] LATCH}</samp></td>\n"
+"<td></td>\n"
+"<td> <br/> <samp>MEM.D1, MEM.D2, MEM.LATCH</samp> </td>\n"
+"</tr>\n"
+"<tr>\n"
+"<td> <br/><samp>MEM{D_{[1..2]} ~{LATCH}}</samp></td>\n"
+"<td></td>\n"
+"<td> <samp>     <sub> </sub>       <sub> </sub>      <u>     </u></samp>"
+"<br/> <samp>MEM.D<sub>1</sub>, MEM.D<sub>2</sub>, MEM.LATCH</samp> </td>\n"
+"</tr>\n"
+"<tr>\n"
+"<td><br/></td>\n"
+"</tr>\n"
+"</table>\n"
+"<p></p>\n"
+"<p></p>\n"
+"<i>Имајте у виду да форматирање текста има предност над дефиницијама "
+"магистрала.</i>\n"
+"<p></p>\n"
+"<p><b>Функције пинова:</b> Аутоматски проналазе одговарајући положај "
+"јединице. Код вишеделних симбола, функције као што је <samp>NET_NAME(pin)</"
+"samp> функционишу чак и када се пин налази у другој јединици од оне која је "
+"постављена на тренутном листу.</p>\n"
+"<p><b>Референце на ћелије табеле:</b> The <samp>CELL()</samp> функција ради "
+"само у ћелијама табеле. Користите <samp>${CELL(\"A0\")}</samp> или <samp>$"
+"{CELL(row, col)}</samp> за упућивање на друге ћелије у истој табели. Бројеви "
+"редова и колона индексирају се од нуле (A0 је први ред, прва колона). CELL "
+"враћа израчунату/приказану вредност, а не изворни текст ћелије.</p>\n"
+"<p><b>Угнежђене променљиве:</b> Променљиве могу да садрже друге променљиве. "
+"Унутрашње променљиве се проширују прве. Највећа дубина угнежђивања: 6 "
+"нивоа.</p>\n"
+"<p><b>Поруке о грешкама:</b></p>\n"
+"<ul>\n"
+"<li><samp>&lt;UNRESOLVED: token&gt;</samp> - Variable или function cannot be "
+"resolved</li>\n"
+"<li><samp>&lt;Unit X not placed&gt;</samp> - Пин се налази у јединици која "
+"није постављена ни на једном листу</li>\n"
+"<li><samp>&lt;Unresolved: Cell X not found&gt;</samp> - Адреса ћелије је "
+"изван опсега табеле</li>\n"
+"</ul>\n"
+"\n"
 
 #: eeschema/sch_textbox.cpp:363
-#, fuzzy, c-format
+#, c-format
 msgid "Text box '%s'"
 msgstr "Текстуално поље '%s'"
 
 #: eeschema/sch_textbox.cpp:473 pcbnew/pcb_textbox.cpp:513
-#, fuzzy
 msgid "Box Width"
 msgstr "Ширина поља"
 
 #: eeschema/sch_textbox.cpp:475 pcbnew/pcb_textbox.cpp:515
-#, fuzzy
 msgid "Box Height"
 msgstr "Висина поља"
 
 #: eeschema/sch_textbox.cpp:612 pcbnew/pcb_textbox.cpp:890
-#, fuzzy
 msgid "Margins"
 msgstr "Маргине"
 
 #: eeschema/sch_textbox.cpp:614 pcbnew/pcb_textbox.cpp:892
-#, fuzzy
 msgid "Margin Left"
 msgstr "Лева маргина"
 
 #: eeschema/sch_textbox.cpp:617 pcbnew/pcb_textbox.cpp:895
-#, fuzzy
 msgid "Margin Top"
 msgstr "Горња маргина"
 
 #: eeschema/sch_textbox.cpp:620 pcbnew/pcb_textbox.cpp:898
-#, fuzzy
 msgid "Margin Right"
 msgstr "Десна маргина"
 
 #: eeschema/sch_textbox.cpp:623 pcbnew/pcb_textbox.cpp:901
-#, fuzzy
 msgid "Margin Bottom"
 msgstr "Доња маргина"
 
 #: eeschema/sch_validators.cpp:59
 msgid "Signal name contains '{' and '}' but is not a valid bus name"
 msgstr ""
+"Назив сигнала садржи знакове „{“ и „}“, али није исправан назив магистрале"
 
 #: eeschema/sch_validators.cpp:64
 msgid "Signal name contains '[' or ']' but is not a valid bus name."
 msgstr ""
+"Назив сигнала садржи знакове „[“ и „]“, али није исправан назив магистрале."
 
 #: eeschema/schematic.cpp:2035
 msgid "Schematic Cleanup"
@@ -23324,6 +23661,9 @@ msgid ""
 "the sheet '%s' or one of its subsheets as a parent somewhere in the "
 "schematic hierarchy."
 msgstr ""
+"Измене листова се не могу извршити јер одредишни лист већ има лист „%s“ или "
+"неки од његових подлистова као надређени лист на неком месту у хијерархији "
+"шеме."
 
 #: eeschema/sheet.cpp:105
 #, c-format
@@ -23332,6 +23672,9 @@ msgid ""
 "symbol library table.  The project this schematic belongs to must first be "
 "remapped before it can be imported into the current project."
 msgstr ""
+"Везе са библиотекама симбола у шеми „%s“ нису поново мапиране према табели "
+"библиотека симбола. Пре увоза у тренутни пројекат, потребно је поново "
+"мапирати библиотеке у пројекту коме ова шема припада."
 
 #: eeschema/sheet.cpp:197
 #, c-format
@@ -23341,44 +23684,47 @@ msgid ""
 "against parent sheet schematic file path:\n"
 "'%s'."
 msgstr ""
+"Није могуће нормализовати путању до датотеке шеме новог листа:\n"
+"„%s“\n"
+"у односу на путању до датотеке шеме надређеног листа:\n"
+"„%s“."
 
 #: eeschema/sheet.cpp:239 kicad/tools/kicad_manager_control.cpp:677
-#, fuzzy, c-format
+#, c-format
 msgid "'%s' already exists."
 msgstr "'%s' већ постоји."
 
 #: eeschema/sheet.cpp:242
-#, fuzzy, c-format
+#, c-format
 msgid "Link '%s' to this file?"
 msgstr "Повезати '%s' са овом датотеком?"
 
 #: eeschema/sheet.cpp:255
-#, fuzzy, c-format
+#, c-format
 msgid "Failed to copy schematic file '%s' to destination '%s'."
 msgstr "Неуспешно копирање датотеке шеме '%s' на одредиште '%s'."
 
 #: eeschema/sheet.cpp:286
-#, fuzzy, c-format
+#, c-format
 msgid "Change '%s' link from '%s' to '%s'?"
 msgstr "Променити линк '%s' са '%s' на '%s'?"
 
 #: eeschema/sheet.cpp:291 eeschema/sheet.cpp:309
-#, fuzzy
 msgid "This action cannot be undone."
 msgstr "Ова радња се не може опозвати."
 
 #: eeschema/sheet.cpp:304
 #, c-format
 msgid "Create new file '%s' with contents of '%s'?"
-msgstr ""
+msgstr "Направити нову датотеку „%s“ са садржајем датотеке „%s“?"
 
 #: eeschema/sheet.cpp:333
-#, fuzzy, c-format
+#, c-format
 msgid "Error occurred saving schematic file '%s'."
 msgstr "Дошло је до грешке при чувању датотеке шеме '%s'."
 
 #: eeschema/sheet.cpp:337
-#, fuzzy, c-format
+#, c-format
 msgid "Failed to save schematic '%s'"
 msgstr "Неуспешно чување шеме '%s'"
 
@@ -23387,24 +23733,22 @@ msgid ""
 "The entire schematic could not be loaded.  Errors occurred attempting to "
 "load hierarchical sheet schematics."
 msgstr ""
+"Није било могуће учитати целу електричну шему. Дошло је до грешака при "
+"покушају учитавања шема хијерархијских листова."
 
 #: eeschema/sheet.cpp:462
-#, fuzzy
 msgid "Schematic Load Error"
 msgstr "Грешка при учитавању шеме"
 
 #: eeschema/sheet.cpp:465
-#, fuzzy
 msgid "Use partial schematic"
 msgstr "Користи делимичну шему"
 
 #: eeschema/sheet.cpp:551
-#, fuzzy
 msgid "Continue Load"
 msgstr "Настави учитавање"
 
 #: eeschema/sheet.cpp:552
-#, fuzzy
 msgid "Cancel Load"
 msgstr "Откажи учитавање"
 
@@ -23419,10 +23763,17 @@ msgid ""
 "\n"
 "Do you wish to continue?"
 msgstr ""
+"У учитаној датотеци електричне шеме постоје хијерархијски листови из старије "
+"верзије датотеке, због чега недостају подаци о инстанцама симбола. Као "
+"резултат тога, за све симболе у учитаној шеми користиће се или подразумевана "
+"подешавања инстанци или подешавања из библиотечких симбола. Овај проблем ће "
+"бити отклоњен учитавањем пројекта који користи ову датотеку шеме и његовим "
+"чувањем у најновијој верзији формата датотеке.\n"
+"\n"
+"Да ли желите да наставите?"
 
 #: eeschema/sheet.cpp:568 eeschema/sheet.cpp:596 eeschema/sheet.cpp:636
 #: eeschema/sheet.cpp:681 eeschema/sheet.cpp:742
-#, fuzzy
 msgid "Continue Load Schematic"
 msgstr "Настави учитавање шеме"
 
@@ -23434,6 +23785,11 @@ msgid ""
 "\n"
 "Do you wish to continue?"
 msgstr ""
+"У изабраној шеми постоје називи библиотека који недостају у табели "
+"библиотека тренутног пројекта. То може довести до неисправних референци на "
+"библиотеке симбола у учитаној шеми.\n"
+"\n"
+"Да ли желите да наставите?"
 
 #: eeschema/sheet.cpp:632
 msgid ""
@@ -23443,9 +23799,14 @@ msgid ""
 "\n"
 "Do you wish to continue?"
 msgstr ""
+"Изабрана датотека је направљена у оквиру другог пројекта. Повезивање ове "
+"датотеке са тренутним пројектом може довести до недостајућих или неисправних "
+"референци на библиотеке симбола.\n"
+"\n"
+"Да ли желите да наставите?"
 
 #: eeschema/sheet.cpp:648
-#, fuzzy, c-format
+#, c-format
 msgid "Error loading the symbol library table '%s'."
 msgstr "Грешка при учитавању табеле библиотека симбола '%s'."
 
@@ -23457,6 +23818,11 @@ msgid ""
 "\n"
 "Do you wish to continue?"
 msgstr ""
+"У изабраној шеми постоје називи библиотека симбола који недостају у табели "
+"библиотека пројекта коме шема припада. То може довести до неисправних "
+"референци на библиотеке симбола.\n"
+"\n"
+"Да ли желите да наставите?"
 
 #: eeschema/sheet.cpp:738
 msgid ""
@@ -23466,17 +23832,20 @@ msgid ""
 "\n"
 "Do you wish to continue?"
 msgstr ""
+"У тренутној табели библиотека постоји дуплирани назив библиотеке који "
+"упућује на другу библиотеку. Овај конфликт се не може разрешити и може "
+"довести до неисправних референци на библиотеке симбола.\n"
+"\n"
+"Да ли желите да наставите?"
 
 #: eeschema/sheet.cpp:809 eeschema/symbol_editor/symbol_edit_frame.cpp:1258
 #: eeschema/symbol_editor/symbol_edit_frame.cpp:1314
 #: eeschema/symbol_editor/symbol_edit_frame.cpp:2139
 #: eeschema/symbol_editor/symbol_edit_frame.cpp:2208
-#, fuzzy
 msgid "Error saving library table."
 msgstr "Грешка при чувању табеле библиотека."
 
 #: eeschema/sheet.cpp:937 eeschema/tools/sch_editor_control.cpp:3114
-#, fuzzy
 msgid "Cannot create the schematic image"
 msgstr "Није могуће направити слику шеме"
 
@@ -23491,477 +23860,410 @@ msgid ""
 "\n"
 "Do you wish to continue?"
 msgstr ""
+"Назив датотеке „%s“ може изазвати проблеме са већ постојећим називом\n"
+"датотеке дефинисаним у шеми на оперативним системима који не разликују\n"
+"велика и мала слова у називима датотека. То може изазвати проблеме ако\n"
+"копирате овај пројекат на оперативни систем који не разликује велика и мала\n"
+"слова у називима датотека.\n"
+"\n"
+"Да ли желите да наставите?"
 
 #: eeschema/sheet.cpp:1021
-#, fuzzy
 msgid "Do not show this message again."
 msgstr "Не приказуј ову поруку поново."
 
 #: eeschema/sheet.cpp:1022
-#, fuzzy
 msgid "Create New Sheet"
 msgstr "Направи нови лист"
 
 #: eeschema/sim/kibis/ibis_parser.cpp:67
 msgid "Dimension of matrices should be >= 1."
-msgstr ""
+msgstr "Димензије матрица морају бити најмање 1."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:75
 msgid "There are NaN elements in a matrix."
-msgstr ""
+msgstr "Матрица садржи елементе који нису бројеви (NaN)."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:137
-#, fuzzy
 msgid "Missing or invalid R_pkg value."
 msgstr "Вредност R_pkg недостаје или је неважећа."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:143
-#, fuzzy
 msgid "Missing or invalid L_pkg value."
 msgstr "Вредност L_pkg недостаје или је неважећа."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:149
-#, fuzzy
 msgid "Missing or invalid C_pkg value."
 msgstr "Вредност C_pkg недостаје или је неважећа."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:164
-#, fuzzy
 msgid "Checking pin "
 msgstr "Провера пина "
 
 #: eeschema/sim/kibis/ibis_parser.cpp:171
-#, fuzzy
 msgid "Pin name cannot be empty."
 msgstr "Име пина не може бити празно."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:180
-#, fuzzy
 msgid "Signal name cannot be empty."
 msgstr "Име сигнала не може бити празно."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:189
-#, fuzzy
 msgid "Model name cannot be empty."
 msgstr "Име модела не може бити празно."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:198
-#, fuzzy
 msgid "Rpin is not valid."
 msgstr "Rpin није важећи."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:207
-#, fuzzy
 msgid "Lpin is not valid."
 msgstr "Lpin није важећи."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:216
-#, fuzzy
 msgid "Cpin is not valid."
 msgstr "Cpin није важећи."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:230
-#, fuzzy
 msgid "Checking component "
 msgstr "Провера компоненте "
 
 #: eeschema/sim/kibis/ibis_parser.cpp:237
-#, fuzzy
 msgid "Component: name cannot be empty."
 msgstr "Компонента: име не може бити празно."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:246
-#, fuzzy
 msgid "Component: manufacturer cannot be empty."
 msgstr "Компонента: произвођач не може бити празан."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:255
-#, fuzzy
 msgid "Component: invalid package."
 msgstr "Компонента: неважеће кућиште."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:264
-#, fuzzy
 msgid "Component: no pin"
 msgstr "Компонента: нема пинова"
 
 #: eeschema/sim/kibis/ibis_parser.cpp:364
 msgid "Cannot interpolate the current based on this IV table."
-msgstr ""
+msgstr "Није могуће интерполирати струју на основу ове I–V табеле."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:383
 msgid "There is an invalid voltage in an IV table"
-msgstr ""
+msgstr "У I–V табели постоји неважећа вредност напона"
 
 #: eeschema/sim/kibis/ibis_parser.cpp:390
 msgid "There is an invalid current in an IV table"
-msgstr ""
+msgstr "У I–V табели постоји неважећа вредност струје"
 
 #: eeschema/sim/kibis/ibis_parser.cpp:436
-#, fuzzy
 msgid "Invalid R_load."
 msgstr "Неважећи R_load."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:441
-#, fuzzy
 msgid "Invalid falling dV/dt."
 msgstr "Неважећи опадајући dV/dt."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:447
-#, fuzzy
 msgid "Invalid rising dV/dt."
 msgstr "Неважећи растући dV/dt."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:462
-#, fuzzy
 msgid "Model name cannot be empty"
 msgstr "Име модела не може бити празно"
 
 #: eeschema/sim/kibis/ibis_parser.cpp:467
-#, fuzzy
 msgid "Checking model "
 msgstr "Провера модела "
 
 #: eeschema/sim/kibis/ibis_parser.cpp:474
-#, fuzzy
 msgid "Undefined model type."
 msgstr "Недефинисан тип модела."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:483
-#, fuzzy
 msgid "Invalid Vinh value."
 msgstr "Неважећа вредност Vinh."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:492
-#, fuzzy
 msgid "Invalid Vinl value."
 msgstr "Неважећа вредност Vinl."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:501
-#, fuzzy
 msgid "Invalid R_ref value."
 msgstr "Неважећа вредност R_ref."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:510
-#, fuzzy
 msgid "Invalid C_ref value."
 msgstr "Неважећа вредност C_ref."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:519
-#, fuzzy
 msgid "Invalid V_ref value."
 msgstr "Неважећа вредност V_ref."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:528
-#, fuzzy
 msgid "Invalid V_meas value."
 msgstr "Неважећа вредност V_meas."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:537
-#, fuzzy
 msgid "Missing or invalid C_comp value."
 msgstr "Недостаје или је неважећа вредност C_comp."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:546
 msgid "Missing or invalid C_comp_gnd_clamp value."
-msgstr ""
+msgstr "Недостаје вредност параметра C_comp_gnd_clamp или је она неважећа."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:555
 msgid "Missing or invalid C_comp_power_clamp value."
-msgstr ""
+msgstr "Недостаје вредност параметра C_comp_power_clamp или је она неважећа."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:564
 msgid "Missing or invalid C_comp_pullup value."
-msgstr ""
+msgstr "Недостаје вредност параметра C_comp_pullup или је она неважећа."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:573
 msgid "Missing or invalid C_comp_pulldown value."
-msgstr ""
+msgstr "Недостаје вредност параметра C_comp_pulldown или је она неважећа."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:583
 msgid "No C_comp values are available."
-msgstr ""
+msgstr "Нису доступне вредности параметра C_comp."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:592
-#, fuzzy
 msgid "Missing or invalid Temperature Range value."
-msgstr "Недостаје или је неважећа вредност Temperature Range."
+msgstr "Недостаје вредност параметра Temperature Range или је она неважећа."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:601
 msgid "Missing or invalid Voltage Range value."
-msgstr ""
+msgstr "Недостаје вредност параметра Voltage Range или је она неважећа."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:610
 msgid "Missing or invalid Pullup Reference value."
-msgstr ""
+msgstr "Недостаје вредност параметра Pullup Reference или је она неважећа."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:619
 msgid "Missing or invalid Pulldown Reference value."
-msgstr ""
+msgstr "Недостаје вредност параметра Pulldown Reference или је она неважећа."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:628
 msgid "Missing or invalid GND Clamp Reference value."
-msgstr ""
+msgstr "Недостаје вредност параметра GND Clamp Reference или је она неважећа."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:637
 msgid "Missing or invalid POWER Clamp Reference value."
-msgstr ""
+msgstr "Недостаје вредност параметра POWER Clamp Reference или је она неважећа."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:647
-#, fuzzy
 msgid "Voltage Range or Reference is missing."
-msgstr "Недостаје Voltage Range или Reference."
+msgstr "Недостаје опсег напона или референтна вредност напона."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:653
 #: eeschema/sim/kibis/ibis_parser.cpp:758
-#, fuzzy
 msgid "Invalid Pulldown table."
 msgstr "Неважећа Pulldown табела."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:659
 #: eeschema/sim/kibis/ibis_parser.cpp:753
-#, fuzzy
 msgid "Invalid Pullup table."
 msgstr "Неважећа Pullup табела."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:665
-#, fuzzy
 msgid "Invalid ISSO_PD table."
 msgstr "Неважећа ISSO_PD табела."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:671
-#, fuzzy
 msgid "Invalid ISSO_PU table."
 msgstr "Неважећа ISSO_PU табела."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:677
-#, fuzzy
 msgid "Invalid Composite Current table."
-msgstr "Неважећа Composite Current табела."
+msgstr "Табела сложене струје није исправна."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:683
 #: eeschema/sim/kibis/ibis_parser.cpp:768
-#, fuzzy
 msgid "Invalid POWER Clamp table."
-msgstr "Неважећа POWER Clamp табела."
+msgstr "Неисправна табела за POWER Clamp."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:689
 #: eeschema/sim/kibis/ibis_parser.cpp:763
-#, fuzzy
 msgid "Invalid GND Clamp table."
 msgstr "Неважећа GND Clamp табела."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:698
 #: eeschema/sim/kibis/ibis_parser.cpp:783
-#, fuzzy
 msgid "Invalid Ramp specification."
-msgstr "Неважећа спецификација рампе."
+msgstr "Неисправна спецификација рампе."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:711
-#, fuzzy
 msgid "Submodel name cannot be empty."
 msgstr "Име подмодела не може бити празно."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:716
-#, fuzzy
 msgid "Checking submodel "
 msgstr "Провера подмодела "
 
 #: eeschema/sim/kibis/ibis_parser.cpp:723
-#, fuzzy
 msgid "The submodel has no type."
 msgstr "Подмодел нема тип."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:732
-#, fuzzy
 msgid "Missing or invalid V_trigger_r value."
 msgstr "Недостаје или је неважећа вредност V_trigger_r."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:740
-#, fuzzy
 msgid "Missing or invalid V_trigger_f value."
 msgstr "Недостаје или је неважећа вредност V_trigger_f."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:748
-#, fuzzy
 msgid "Missing or invalid Off_delay value."
 msgstr "Недостаје или је неважећа вредност Off_delay."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:773
-#, fuzzy
 msgid "Invalid GND Pulse table."
-msgstr "Неважећа GND Pulse табела."
+msgstr "Неисправна табела GND импулса."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:778
-#, fuzzy
 msgid "Invalid POWER Pulse table."
-msgstr "Неважећа POWER Pulse табела."
+msgstr "Неисправна табела POWER импулса."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:795
-#, fuzzy
 msgid " submodels are not yet supported."
 msgstr " подмодели још нису подржани."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:801
-#, fuzzy
 msgid "Triggered mode dynamic clamp submodels are not yet supported."
-msgstr "Подмодели типа dynamic clamp у окидачком режиму још нису подржани."
+msgstr ""
+"Динамички модели стезних кола (dynamic clamp) у режиму активирања још увек "
+"нису подржани."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:813
-#, fuzzy
 msgid "Checking Header..."
 msgstr "Провера заглавља..."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:820
-#, fuzzy
 msgid "Missing [IBIS Ver]"
 msgstr "Недостаје [IBIS Ver]"
 
 #: eeschema/sim/kibis/ibis_parser.cpp:829
 msgid "The parser does not handle this IBIS version"
-msgstr ""
+msgstr "Парсер не подржава ову верзију IBIS формата"
 
 #: eeschema/sim/kibis/ibis_parser.cpp:838
-#, fuzzy
 msgid "Missing [File Rev]"
 msgstr "Недостаје [File Rev]"
 
 #: eeschema/sim/kibis/ibis_parser.cpp:847
-#, fuzzy
 msgid "Missing [File Name]"
 msgstr "Недостаје [File Name]"
 
 #: eeschema/sim/kibis/ibis_parser.cpp:872
-#, fuzzy
 msgid "Package model name cannot be empty."
 msgstr "Име модела кућишта не може бити празно."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:877
-#, fuzzy
 msgid "Checking package model "
 msgstr "Провера модела кућишта "
 
 #: eeschema/sim/kibis/ibis_parser.cpp:884
-#, fuzzy
 msgid "Manufacturer cannot be empty."
 msgstr "Произвођач не може бити празан."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:893
-#, fuzzy
 msgid "OEM cannot be empty."
 msgstr "OEM не може бити празан."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:902
-#, fuzzy
 msgid "Negative number of pins."
 msgstr "Негативан број пинова."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:922
-#, fuzzy
 msgid "Resistance matrix is incorrect."
 msgstr "Матрица отпорности је неисправна."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:933
-#, fuzzy
 msgid "Capacitance matrix is undefined."
 msgstr "Матрица капацитивности није дефинисана."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:942
-#, fuzzy
 msgid "Capacitance matrix is incorrect."
 msgstr "Матрица капацитивности је неисправна."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:951
-#, fuzzy
 msgid "Capacitance matrix is nullptr."
 msgstr "Матрица капацитивности је nullptr."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:962
-#, fuzzy
 msgid "Inductance matrix is undefined."
 msgstr "Матрица индуктивности није дефинисана."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:971
-#, fuzzy
 msgid "Inductance matrix is incorrect."
 msgstr "Матрица индуктивности је неисправна."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:980
-#, fuzzy
 msgid "Inductance matrix is nullptr."
 msgstr "Матрица индуктивности је nullptr."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:996
-#, fuzzy
 msgid "Cannot open file "
 msgstr "Није могуће отворити датотеку "
 
 #: eeschema/sim/kibis/ibis_parser.cpp:1020
-#, fuzzy
 msgid "Unexpected end of file. Missing [END] ?"
 msgstr "Неочекиван крај датотеке. Недостаје [END] ?"
 
 #: eeschema/sim/kibis/ibis_parser.cpp:1030
-#, fuzzy
 msgid "Error on line "
 msgstr "Грешка на линији "
 
 #: eeschema/sim/kibis/ibis_parser.cpp:1048
-#, fuzzy
 msgid " submodel not found."
 msgstr " подмодел није пронађен."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:1075
 msgid "A line did not end properly."
-msgstr ""
+msgstr "Ред се не завршава исправно."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:1137
-#, fuzzy
 msgid " is not a valid dV/dt value."
 msgstr " није важећа dV/dt вредност."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:1144
-#, fuzzy
 msgid "A dV/dt value is missing."
 msgstr "Недостаје dV/dt вредност."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:1233
 #: eeschema/sim/kibis/ibis_parser.cpp:1248
 msgid "Line exceeds maximum length."
-msgstr ""
+msgstr "Ред премашује максималну дозвољену дужину."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:1273
-#, fuzzy
 msgid "Failed to read a double."
 msgstr "Неуспешно читање броја типа double."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:1279
 #: eeschema/sim/kibis/ibis_parser.cpp:1323
-#, fuzzy
 msgid "Failed to read a word."
 msgstr "Неуспешно читање речи."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:1316
-#, fuzzy
 msgid "Number is not an integer"
 msgstr "Број није целобројан"
 
 #: eeschema/sim/kibis/ibis_parser.cpp:1404
-#, fuzzy
 msgid "New comment character is invalid."
 msgstr "Нови знак за коментар је неважећи."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:1417
 msgid "Invalid syntax. Should be |_char or &_char, etc..."
-msgstr ""
+msgstr "Неисправна синтакса. Очекивани формат је |_char или &_char итд."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:1426
 msgid "No extra argument was expected"
-msgstr ""
+msgstr "Није се очекивао додатни аргумент"
 
 #: eeschema/sim/kibis/ibis_parser.cpp:1533
 msgid "Submodel name is not unique: "
-msgstr ""
+msgstr "Назив подмодела није јединствен: "
 
 #: eeschema/sim/kibis/ibis_parser.cpp:1585
 msgid "Unknown keyword in "
@@ -23972,104 +24274,92 @@ msgid " context: "
 msgstr " Контекст: "
 
 #: eeschema/sim/kibis/ibis_parser.cpp:1655
-#, fuzzy
 msgid "Invalid ramp data"
-msgstr "Неважећи подаци рампе"
+msgstr "Неисправни подаци о рампи"
 
 #: eeschema/sim/kibis/ibis_parser.cpp:1733
 msgid "The submodel name is missing."
-msgstr ""
+msgstr "Недостаје назив подмодела."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:1740
 msgid "The submodel mode is missing."
-msgstr ""
+msgstr "Недостаје режим рада подмодела."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:1760
 msgid " is not a recognised submodel mode."
-msgstr ""
+msgstr " није препознатљив режим рада подмодела."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:1856
 msgid " is not a recognised Submodel Spec subparameter."
 msgstr ""
+" није препознатљив потпараметар спецификације подмодела (Submodel Spec)."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:1915
-#, fuzzy
 msgid "Missing pin name/number for matrix row."
 msgstr "Недостаје име/број пина за ред матрице."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:1921
-#, fuzzy
 msgid "Invalid pin name/number in matrix row."
 msgstr "Неважеће име/број пина у реду матрице."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:1942
-#, fuzzy
 msgid "The matrix type is missing."
 msgstr "Недостаје тип матрице."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:1960
-#, fuzzy
 msgid " is not a recognised matrix type."
 msgstr " није препознат тип матрице."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:1982
-#, fuzzy
 msgid "Unexpected [Bandwidth] keyword."
 msgstr "Неочекивана кључна реч [Bandwidth]."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:1992
-#, fuzzy
 msgid "Matrix bandwidth must be >= 0."
-msgstr "Ширина траке матрице мора бити >= 0."
+msgstr "Ширина опсега матрице мора бити већа или једнака 0."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:2007
-#, fuzzy
 msgid "Unexpected [Row] keyword."
 msgstr "Неочекивана кључна реч [Row]."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:2037
 msgid "Too much data for this matrix row."
-msgstr ""
+msgstr "Превише података за овај ред матрице."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:2043
 #: eeschema/sim/kibis/ibis_parser.cpp:2073
 msgid "Element location is outside the matrix."
-msgstr ""
+msgstr "Положај елемента је изван матрице."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:2048
 #: eeschema/sim/kibis/ibis_parser.cpp:2067
-#, fuzzy
 msgid "Failed to read a matrix element."
 msgstr "Неуспешно читање елемента матрице."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:2061
-#, fuzzy
 msgid "Failed to read a matrix pin name."
 msgstr "Неуспешно читање имена пина матрице."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:2236
 msgid "Typ-Min-Max Values requires at least Typ."
-msgstr ""
+msgstr "За вредности Typ-Min-Max неопходно је навести барем вредност Typ."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:2323
 msgid "Unknown Model_type "
 msgstr "Непознат тип модела "
 
 #: eeschema/sim/kibis/ibis_parser.cpp:2330
-#, fuzzy
 msgid "Internal Error while reading model_type"
 msgstr "Интерна грешка при читању model_type"
 
 #: eeschema/sim/kibis/ibis_parser.cpp:2345
-#, fuzzy
 msgid "Unknown Enable: "
-msgstr "Непознат Enable: "
+msgstr "Непозната вредност параметра Enable: "
 
 #: eeschema/sim/kibis/ibis_parser.cpp:2352
 #: eeschema/sim/kibis/ibis_parser.cpp:2374
-#, fuzzy
 msgid "Internal Error while reading Enable"
-msgstr "Интерна грешка при читању Enable"
+msgstr "Интерна грешка при читању параметра Enable"
 
 #: eeschema/sim/kibis/ibis_parser.cpp:2367
 msgid "Unknown polarity "
@@ -24077,96 +24367,87 @@ msgstr "Непознат поларитет "
 
 #: eeschema/sim/kibis/ibis_parser.cpp:2413
 msgid "Continued reading a model that did not begin. ( internal error )"
-msgstr ""
+msgstr "Настављено је читање модела чије читање није започето (интерна грешка)"
 
 #: eeschema/sim/kibis/ibis_parser.cpp:2442
-#, fuzzy
 msgid " is not a recognised submodel type."
 msgstr " није препознат тип подмодела."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:2449
 msgid "The Submodel_type value is missing."
-msgstr ""
+msgstr "Недостаје вредност параметра Submodel_type."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:2456
 msgid " is not a recognised Submodel subparameter."
-msgstr ""
+msgstr " није препознатљив потпараметар подмодела."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:2620
 msgid "A [Package] line requires exactly 4 elements."
-msgstr ""
+msgstr "Ред [Package] мора да садржи тачно 4 елемента."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:2672
 msgid "Invalid pin entry: 6 values from a table with only 3."
-msgstr ""
+msgstr "Неисправан унос извода: 6 вредности у табели која садржи само 3."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:2682
 msgid "Can't read a R, L or C value for a pin."
 msgstr ""
+"Није могуће прочитати вредност отпорности (R), индуктивности (L) или "
+"капацитивности (C) извода."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:2705
-#, fuzzy
 msgid "Invalid field name in [Pin]"
 msgstr "Неважеће име поља у [Pin]"
 
 #: eeschema/sim/kibis/ibis_parser.cpp:2712
-#, fuzzy
 msgid "Missing argument in [Pin]"
 msgstr "Недостаје аргумент у [Pin]"
 
 #: eeschema/sim/kibis/ibis_parser.cpp:2748
 msgid "Wrong number of columns for pin mapping."
-msgstr ""
+msgstr "Погрешан број колона за мапирање извода."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:2789
-#, fuzzy
 msgid "Incorrect diff pin name"
-msgstr "Неисправно име diff пина"
+msgstr "Неисправан назив диференцијалног извода"
 
 #: eeschema/sim/kibis/ibis_parser.cpp:2795
-#, fuzzy
 msgid "Incorrect inv_pin name"
 msgstr "Неисправно име inv_pin"
 
 #: eeschema/sim/kibis/ibis_parser.cpp:2839
 msgid "Wrong number of columns for series pin mapping."
-msgstr ""
+msgstr "Погрешан број колона за мапирање серијских извода."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:2949
 msgid "Internal error detected, a waveform should exist"
-msgstr ""
+msgstr "Откривена је интерна грешка: требало би да постоји таласни облик"
 
 #: eeschema/sim/kibis/ibis_parser.cpp:3026
 msgid "Internal error: Bad parser context."
-msgstr ""
+msgstr "Интерна грешка: неисправан контекст парсера."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:3105
-#, fuzzy
 msgid "Missing keyword."
 msgstr "Недостаје кључна реч."
 
 #: eeschema/sim/kibis/kibis.cpp:538
-#, fuzzy
 msgid "waveform has less than two points"
 msgstr "таласни облик има мање од две тачке"
 
 #: eeschema/sim/kibis/kibis.cpp:740 eeschema/sim/kibis/kibis.cpp:819
-#, fuzzy
 msgid "Cannot remove temporary output file"
 msgstr "Није могуће уклонити привремену излазну датотеку"
 
 #: eeschema/sim/kibis/kibis.cpp:771
-#, fuzzy
 msgid "Missing 'Values:' tag in temporary file"
 msgstr "Недостаје ознака 'Values:' у привременој датотеци"
 
 #: eeschema/sim/kibis/kibis.cpp:799 eeschema/sim/kibis/kibis.cpp:807
-#, fuzzy
 msgid "Error while reading temporary file"
 msgstr "Грешка при читању привремене датотеке"
 
 #: eeschema/sim/kibis/kibis.cpp:814
-#, fuzzy
 msgid "Error while creating temporary output file"
 msgstr "Грешка при креирању привремене излазне датотеке"
 
