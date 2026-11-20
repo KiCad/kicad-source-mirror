@@ -21,8 +21,11 @@
 #define KICAD_API_CLIENT_H
 
 #include <string>
+#include <kinng.h>
 #include <nng/nng.h>
+#if NNG_MAJOR_VERSION == 1
 #include <nng/protocol/reqrep0/req.h>
+#endif
 #include <wx/string.h>
 
 #include <google/protobuf/message.h>
@@ -56,11 +59,12 @@ public:
     const wxString& GetLastError() const { return m_lastError; }
 
 private:
-    nng_socket m_socket;
-    bool       m_isOpen;
-    bool       m_isConnected;
-    wxString   m_lastError;
-    bool       m_block;
+    KINNG_INIT_FINI_PAIR m_nngInitFiniPair;
+    nng_socket           m_socket;
+    bool                 m_isOpen;
+    bool                 m_isConnected;
+    wxString             m_lastError;
+    bool                 m_block;
 };
 
 
