@@ -1228,7 +1228,8 @@ openSession( const wxString& aKey, const MDW_PROJECT_BINDING& aBinding, const wx
             [opened, aKey, aBinding, aAccount]()
             {
                 if( MDW_FRAMEWORK_LEASE fw = runningFramework() )
-                    opened->second = fw->OpenSession( aKey, aBinding, CONNECT_TIMEOUT_MS, aAccount, &opened->first );
+                    opened->second = fw->OpenSession( aKey, aBinding, CONNECT_TIMEOUT_MS, aAccount, &opened->first,
+                                                      kiapi::mdw::BR_LIBRARY_SOURCE );
 
                 return MDW_RESULT::Ok();
             },
@@ -1564,6 +1565,7 @@ MDW_SETUP::TestConnection( const wxString& aBackendId, const wxString& aWorkspac
     context.projectPath = aProjectPath;
     context.workspaceId = aWorkspaceId;
     context.locator = aLocator;
+    context.role = aProjectPath.IsEmpty() ? kiapi::mdw::BR_CONNECTION_TEST : kiapi::mdw::BR_PROJECT;
 
     auto       supervisor = std::make_unique<MDW_BACKEND_SUPERVISOR>( *manifest, context );
     MDW_RESULT launched = supervisor->Launch( CONNECT_TIMEOUT_MS );

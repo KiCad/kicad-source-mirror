@@ -36,6 +36,25 @@
 BOOST_AUTO_TEST_SUITE( MdwGitWorkspaceListing )
 
 
+// Git reads a locator as a library source, so a project binding that names one is refused, not served as a library
+BOOST_FIXTURE_TEST_CASE( ProjectBindingNamingALocatorIsRefused, KI_TEST::GIT_TEST_FIXTURE )
+{
+    KI_TEST::SCOPED_PROCESS_ENV_VAR dataDir( wxS( "KICAD_MDW_DATA_DIR" ),
+                                             TempPath() + wxFileName::GetPathSeparator() + wxS( "data" ) );
+
+    const wxString          tree = TempPath() + wxFileName::GetPathSeparator() + wxS( "work" );
+    KIGIT::GitRepositoryPtr repo = KI_TEST::InitGitRepository( tree );
+
+    MDW_BACKEND_CONTEXT context;
+    context.workspaceId = wxS( "acme" );
+    context.projectPath = tree + wxFileName::GetPathSeparator() + wxS( "board.kicad_pro" );
+    context.locator = tree;
+
+    MDW_BACKEND_SUPERVISOR supervisor( gitManifest(), context );
+    BOOST_CHECK( supervisor.Launch( 8000 ).message.Contains( wxS( "no locator" ) ) );
+}
+
+
 // The git root folder has an empty id, so asking for its children must not hand back the root again
 BOOST_FIXTURE_TEST_CASE( ListingWalksNestedFoldersOnce, KI_TEST::GIT_TEST_FIXTURE )
 {

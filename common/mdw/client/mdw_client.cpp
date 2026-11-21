@@ -361,7 +361,8 @@ std::vector<std::shared_ptr<MDW_SOURCE>> MDW_CLIENT::LibrarySources() const
         return sources;
 
     for( const IMPL::LIBRARY_SOURCE& entry : connect )
-        fw->EnsureSessionAsync( entry.key, entry.binding, CONNECT_TIMEOUT_MS, entry.account );
+        fw->EnsureSessionAsync( entry.key, entry.binding, CONNECT_TIMEOUT_MS, entry.account, wxEmptyString,
+                                kiapi::mdw::BR_LIBRARY_SOURCE );
 
     return sources;
 }

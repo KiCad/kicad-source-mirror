@@ -475,6 +475,7 @@ kiapi::mdw::Hello MDW_BACKEND_SUPERVISOR::makeHello()
     kiapi::mdw::Hello hello;
     hello.mutable_workspace()->set_workspace_id( MdwToUtf8( m_context.workspaceId ) );
     hello.mutable_workspace()->set_locator( MdwToUtf8( m_context.locator ) );
+    hello.mutable_workspace()->set_role( m_context.role );
 
     if( !m_context.projectPath.IsEmpty() )
         hello.mutable_workspace()->set_local_root( MdwToUtf8( wxFileName( m_context.projectPath ).GetPath() ) );

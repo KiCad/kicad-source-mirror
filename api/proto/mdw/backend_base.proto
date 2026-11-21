@@ -31,6 +31,15 @@ package kiapi.mdw;
 
 import "workspace/workspace_types.proto";
 
+// What a binding is for, which decides the fields a backend may rely on and the capabilities it offers
+enum BindingRole
+{
+  BR_UNKNOWN         = 0; // Refused with WE_INVALID_PARAMETER
+  BR_PROJECT         = 1; // local_root is the project's working tree
+  BR_LIBRARY_SOURCE  = 2; // locator names a library source, local_root its copy, which may not exist yet
+  BR_CONNECTION_TEST = 3; // locator names the source to probe, and local_root is empty
+}
+
 /*
  * Which workspace a backend process serves. Each workspace gets its own
  * process, so this is the only place a backend learns its server, repository
@@ -39,9 +48,10 @@ import "workspace/workspace_types.proto";
  */
 message WorkspaceBinding
 {
-  string workspace_id = 1;
-  string locator      = 2;
-  string local_root   = 3;
+  string      workspace_id = 1;
+  string      locator      = 2;
+  string      local_root   = 3;
+  BindingRole role         = 4;
 }
 
 /*

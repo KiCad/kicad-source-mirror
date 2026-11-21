@@ -53,9 +53,10 @@
 /// What a backend is told about its project when it launches
 struct MDW_BACKEND_CONTEXT
 {
-    wxString projectPath;
-    wxString workspaceId;     ///< What Hello.workspace tells the backend
-    wxString locator;
+    wxString                projectPath;
+    wxString                workspaceId; ///< What Hello.workspace tells the backend
+    wxString                locator;
+    kiapi::mdw::BindingRole role = kiapi::mdw::BR_PROJECT;
 };
 
 class KICOMMON_API MDW_BACKEND_SUPERVISOR

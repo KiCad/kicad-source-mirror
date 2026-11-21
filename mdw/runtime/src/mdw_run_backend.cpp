@@ -112,6 +112,9 @@ void MDW_BACKEND_SERVER::registerBuiltins()
                                             + std::to_string( MDW_PROTOCOL_VERSION_MINOR ) );
                 }
 
+                if( aReq.workspace().role() == mdw::BR_UNKNOWN )
+                    return MdwFail( kiapi::workspace::WE_INVALID_PARAMETER, "The workspace binding names no role" );
+
                 kiapi::workspace::WorkspaceError accepted = acceptHello( aReq );
 
                 if( accepted.code() != kiapi::workspace::WE_OK )

@@ -80,13 +80,17 @@ public:
     explicit MDW_GIT_BACKEND( MDW_BACKEND_SERVER& aServer, MDW_EVENT_PUBLISHER* aPublisher = nullptr );
 
     /// What the backend advertises, with the journal scoped to the repository a Hello names
-    static MDW_BACKEND_DESCRIPTOR Descriptor();
+    MDW_BACKEND_DESCRIPTOR Descriptor() const;
 
-    /// Register every handler and the filter that refuses a Hello naming no working tree. Call before serving.
+    /// Register every handler. Call before serving.
     void Register();
 
 private:
     friend class MDW_GIT_LIFECYCLE;
+
+    /// Refuse a binding whose fields do not fit its role, else fill what it may use
+    kiapi::workspace::WorkspaceError capabilitiesFor( const kiapi::mdw::Hello&      aHello,
+                                                      kiapi::workspace::Capabilities& aCapabilities ) const;
 
     /// Open the repository the accepted Hello names, once it exists; call with m_repoMutex held
     bool ensureOpen();

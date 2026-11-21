@@ -209,8 +209,17 @@ kiapi::workspace::WorkspaceError MDW_BACKEND_SERVER::acceptHello( const kiapi::m
         return MdwOk();
     }
 
-    std::function<std::string( const kiapi::mdw::Hello& )> scope = Descriptor().idempotency_scope;
-    const std::string                                      key = scope ? scope( aHello ) : std::string();
+    MDW_BACKEND_DESCRIPTOR descriptor = Descriptor();
+
+    if( descriptor.capabilitiesFor )
+    {
+        kiapi::workspace::WorkspaceError refused = descriptor.capabilitiesFor( aHello, descriptor.capabilities );
+
+        if( refused.code() != kiapi::workspace::WE_OK )
+            return refused;
+    }
+
+    const std::string key = descriptor.idempotency_scope ? descriptor.idempotency_scope( aHello ) : std::string();
 
     // An empty scope would share one journal across workspaces and replay one's reply to another
     if( key.empty() )
@@ -225,6 +234,7 @@ kiapi::workspace::WorkspaceError MDW_BACKEND_SERVER::acceptHello( const kiapi::m
         std::lock_guard<std::mutex> lock( m_contextMutex );
         m_hello = aHello;
         m_idempotency = std::move( store );
+        m_descriptor.capabilities = descriptor.capabilities;
     }
 
     m_helloAccepted.store( true );
@@ -440,15 +450,6 @@ void MDW_BACKEND_SERVER::dispatch( const kiapi::mdw::MdwRequest& aRequest,
         std::fprintf( stderr, "kicad-mdw: no handler for %s\n", typeName.c_str() );
         aResponse.mutable_error()->set_code( kiapi::workspace::WE_NOT_SUPPORTED );
         return;
-    }
-
-    if( m_filter )
-    {
-        if( std::optional<kiapi::workspace::WorkspaceError> refused = m_filter( typeName, aRequest ) )
-        {
-            *aResponse.mutable_error() = *refused;
-            return;
-        }
     }
 
     std::shared_ptr<MDW_IDEMPOTENCY_STORE> journal;

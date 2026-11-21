@@ -1146,7 +1146,8 @@ BOOST_FIXTURE_TEST_CASE( SyncSurvivesARespawnedBackend, ONE_LIBRARIAN )
 
     const MDW_LIBRARY_SOURCE_CONFIG& config = m_alice.config;
     std::shared_ptr<MDW_SESSION>     session = framework->OpenSession(
-            m_alice.sources->SessionKey( config ), { config.backend_id, config.name, config.locator }, 8000 );
+            m_alice.sources->SessionKey( config ), { config.backend_id, config.name, config.locator }, 8000,
+            wxEmptyString, nullptr, kiapi::mdw::BR_LIBRARY_SOURCE );
     BOOST_REQUIRE( session );
 
     auto source = std::make_shared<MDW_SOURCE>( session );

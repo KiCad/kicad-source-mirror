@@ -374,7 +374,7 @@ MDW_GIT_BACKEND::MDW_GIT_BACKEND( MDW_BACKEND_SERVER& aServer, MDW_EVENT_PUBLISH
 }
 
 
-MDW_BACKEND_DESCRIPTOR MDW_GIT_BACKEND::Descriptor()
+MDW_BACKEND_DESCRIPTOR MDW_GIT_BACKEND::Descriptor() const
 {
     MDW_BACKEND_DESCRIPTOR descriptor;
     descriptor.info.set_backend_id( BACKEND_ID );
@@ -385,6 +385,11 @@ MDW_BACKEND_DESCRIPTOR MDW_GIT_BACKEND::Descriptor()
     descriptor.info.mutable_version()->set_minor( 0 );
     descriptor.info.set_checkin_model( ws::CM_WORKING_COPY );
     descriptor.capabilities.add_groups( ws::CG_REVISIONS );
+
+    descriptor.capabilitiesFor = [this]( const mdw::Hello& aHello, ws::Capabilities& aCapabilities )
+    {
+        return capabilitiesFor( aHello, aCapabilities );
+    };
 
     // Journals of different repositories sharing one data directory stay apart
     descriptor.idempotency_scope = []( const mdw::Hello& aHello )
@@ -424,76 +429,63 @@ MDW_BACKEND_DESCRIPTOR MDW_GIT_BACKEND::Descriptor()
 }
 
 
+ws::WorkspaceError MDW_GIT_BACKEND::capabilitiesFor( const mdw::Hello& aHello, ws::Capabilities& aCapabilities ) const
+{
+    const mdw::WorkspaceBinding& binding = aHello.workspace();
+    const fs::path               root = MdwFsPath( binding.local_root() );
+    MDW_GIT_REPO                 repo;
+    bool                         claims = true;
+
+    switch( binding.role() )
+    {
+    case mdw::BR_PROJECT:
+
+        if( !binding.locator().empty() || !root.is_absolute() )
+            return MdwFail( ws::WE_INVALID_PARAMETER, "A project binding names its working tree and no locator" );
+
+        if( !repo.Open( root ) )
+            return MdwFail( ws::WE_ITEM_NOT_FOUND, binding.local_root() + " is not in a git working tree" );
+
+        // Claims travel through the remote, so a repository without one cannot share editing
+        claims = repo.HasRemote();
+        break;
+
+    case mdw::BR_LIBRARY_SOURCE:
+    case mdw::BR_CONNECTION_TEST:
+        // A connection test is made before any copy exists, and a source's copy may not be made yet
+        if( binding.locator().empty()
+            || ( binding.role() == mdw::BR_CONNECTION_TEST ? !root.empty() : !root.is_absolute() ) )
+        {
+            return MdwFail( ws::WE_INVALID_PARAMETER, "The library binding's locator or copy does not fit its role" );
+        }
+
+        // This session keeps the source's copy and releases its members
+        aCapabilities.add_groups( ws::CG_SHARED_LIBRARIES );
+        aCapabilities.add_groups( ws::CG_PERMISSIONS );
+        aCapabilities.add_groups( ws::CG_LIFECYCLE );
+        aCapabilities.set_adopts_whole_files( true );
+
+        for( const ws::CustomState& state : MDW_GIT_LIFECYCLE::States() )
+            *aCapabilities.add_custom_states() = state;
+
+        break;
+
+    default: return MdwFail( ws::WE_NOT_SUPPORTED, "This backend serves no binding of that role" );
+    }
+
+    if( claims )
+        aCapabilities.add_groups( ws::CG_LOCKING );
+
+    // Claims and library changes are announced, and the host matches its own claims by their echoes
+    if( m_publisher && claims )
+        aCapabilities.add_groups( ws::CG_EVENTS );
+
+    return MdwOk();
+}
+
+
 void MDW_GIT_BACKEND::Register()
 {
-    m_server.SetRequestFilter(
-            [this]( const std::string& aType, const mdw::MdwRequest& aRequest ) -> std::optional<ws::WorkspaceError>
-            {
-                mdw::Hello hello;
-
-                if( aType != mdw::Hello::descriptor()->full_name() || !aRequest.payload().UnpackTo( &hello ) )
-                    return std::nullopt;
-
-                fs::path   root = MdwFsPath( hello.workspace().local_root() );
-                const bool source = !hello.workspace().locator().empty();
-
-                // A library source's connection is tested before it has a copy, so only its locator is known
-                if( root.empty() ? !source : !root.is_absolute() )
-                    return MdwFail( ws::WE_INVALID_PARAMETER, "The workspace names no local working tree" );
-
-                MDW_GIT_REPO repo;
-                bool         opened = !root.empty() && repo.Open( root );
-
-                // A source with a locator may not be cloned yet; anything else must already be a working tree
-                if( hello.workspace().locator().empty() && !opened )
-                {
-                    return MdwFail( ws::WE_ITEM_NOT_FOUND,
-                                    hello.workspace().local_root() + " is not in a git working tree" );
-                }
-
-                // The first Hello binds the workspace and a later one cannot rebind it
-                if( !m_server.HelloContext().workspace().local_root().empty() )
-                    return std::nullopt;
-
-                // Claims travel through the remote, so a repository without one cannot share editing
-                MDW_BACKEND_DESCRIPTOR descriptor = m_server.Descriptor();
-                ws::Capabilities&      capabilities = descriptor.capabilities;
-                auto*                  groups = capabilities.mutable_groups();
-
-                groups->erase( std::remove( groups->begin(), groups->end(), ws::CG_LOCKING ), groups->end() );
-                groups->erase( std::remove( groups->begin(), groups->end(), ws::CG_EVENTS ), groups->end() );
-                groups->erase( std::remove( groups->begin(), groups->end(), ws::CG_SHARED_LIBRARIES ), groups->end() );
-                groups->erase( std::remove( groups->begin(), groups->end(), ws::CG_LIFECYCLE ), groups->end() );
-                groups->erase( std::remove( groups->begin(), groups->end(), ws::CG_PERMISSIONS ), groups->end() );
-                capabilities.clear_custom_states();
-
-                // A locator names a library repository, whose copy this session keeps and whose members it releases
-                if( !hello.workspace().locator().empty() )
-                {
-                    capabilities.add_groups( ws::CG_SHARED_LIBRARIES );
-                    capabilities.add_groups( ws::CG_PERMISSIONS );
-                    capabilities.set_adopts_whole_files( true );
-
-                    capabilities.add_groups( ws::CG_LIFECYCLE );
-
-                    for( const ws::CustomState& state : MDW_GIT_LIFECYCLE::States() )
-                        *capabilities.add_custom_states() = state;
-                }
-
-                // Decided once per session, so a source whose copy is made after this Hello still shares editing
-                const bool claims = source || ( opened && repo.HasRemote() );
-
-                if( claims )
-                    capabilities.add_groups( ws::CG_LOCKING );
-
-                // Claims and library changes are announced, and the host matches its own claims by their echoes
-                if( m_publisher && claims )
-                    capabilities.add_groups( ws::CG_EVENTS );
-
-                m_server.SetDescriptor( descriptor );
-                return std::nullopt;
-            } );
-
     registerAuthHandlers();
     registerClaimHandlers();
     registerItemHandlers();

@@ -34,5 +34,5 @@ int main( int argc, char** argv )
 
     backend.Register();
 
-    return server.Run( launch, MDW_GIT_BACKEND::Descriptor(), &publisher );
+    return server.Run( launch, backend.Descriptor(), &publisher );
 }

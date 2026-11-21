@@ -82,6 +82,14 @@ struct MDW_BACKEND_DESCRIPTOR
 
     /// The credential form answered as HelloReply.auth. Unset or empty, the workspace is never sent Authenticate
     std::function<std::optional<kiapi::workspace::AuthChallenge>( const kiapi::mdw::Hello& aHello )> auth;
+
+    /**
+     * Checks the binding the first Hello names and fills the capabilities it gets, which start as capabilities.
+     * Its error refuses the Hello. Unset, every binding gets capabilities as they are.
+     */
+    std::function<kiapi::workspace::WorkspaceError( const kiapi::mdw::Hello&  aHello,
+                                                    kiapi::workspace::Capabilities& aCapabilities )>
+            capabilitiesFor;
 };
 
 struct MDW_BACKEND_LAUNCH
@@ -187,13 +195,6 @@ public:
 
     /// The last Hello accepted, with its workspace binding
     kiapi::mdw::Hello HelloContext() const;
-
-    /// Sees each request bound for a registered handler by full type name. An error it returns is the answer
-    using REQUEST_FILTER = std::function<std::optional<kiapi::workspace::WorkspaceError>(
-            const std::string& aRequestType, const kiapi::mdw::MdwRequest& aRequest )>;
-
-    /// Call before Start. Sees built-in requests too
-    void SetRequestFilter( REQUEST_FILTER aFilter ) { m_filter = std::move( aFilter ); }
 
     /**
      * Register a handler for request Req answering Resp. On WE_OK the filled Resp is the payload, otherwise the
@@ -408,7 +409,6 @@ private:
     MDW_BACKEND_DESCRIPTOR                 m_descriptor;
     kiapi::mdw::Hello                      m_hello;
     std::map<std::string, HANDLER>         m_handlers;
-    REQUEST_FILTER                         m_filter;
     std::atomic<bool>                      m_bye{ false };
     MDW_EVENT_PUBLISHER*                   m_publisher = nullptr;
     std::shared_ptr<MDW_IDEMPOTENCY_STORE> m_idempotency; ///< Under m_contextMutex

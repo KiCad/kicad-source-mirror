@@ -76,7 +76,8 @@ public:
      * receives why no session opened, the backend's own refusal included.
      */
     SESSION_PTR OpenSession( const wxString& aProjectPath, const MDW_PROJECT_BINDING& aBinding, int aTimeoutMs,
-                             const wxString& aUsername = wxEmptyString, MDW_RESULT* aOutcome = nullptr );
+                             const wxString& aUsername = wxEmptyString, MDW_RESULT* aOutcome = nullptr,
+                             kiapi::mdw::BindingRole aRole = kiapi::mdw::BR_PROJECT );
 
     /// How far opening a session has got, until there is one to ask
     enum class CONNECT_STATE
@@ -94,7 +95,8 @@ public:
      * with, empty for the backend's default.
      */
     void EnsureSessionAsync( const wxString& aProjectPath, const MDW_PROJECT_BINDING& aBinding, int aTimeoutMs,
-                             const wxString& aUsername = wxEmptyString, const wxString& aKeyFile = wxEmptyString );
+                             const wxString& aUsername = wxEmptyString, const wxString& aKeyFile = wxEmptyString,
+                             kiapi::mdw::BindingRole aRole = kiapi::mdw::BR_PROJECT );
 
     /// aFailure, when given, gets why the project is in BACKEND_STOPPED, the backend's own refusal included, and
     /// Ok() in any other state. Read under the same lock as the state, so a retry between them cannot clear it
@@ -194,8 +196,9 @@ private:
     using OPENED = std::pair<MDW_RESULT, SESSION_PTR>;
 
     /// OpenSession() that publishes only while aProjectPath is still at aEpoch.
-    OPENED openSession( const wxString& aProjectPath, const MDW_PROJECT_BINDING& aBinding, int aTimeoutMs,
-                        std::uint64_t aEpoch, const wxString& aUsername, const wxString& aKeyFile = wxEmptyString );
+    OPENED openSession( const wxString& aProjectPath, const MDW_PROJECT_BINDING& aBinding,
+                        kiapi::mdw::BindingRole aRole, int aTimeoutMs, std::uint64_t aEpoch,
+                        const wxString& aUsername, const wxString& aKeyFile = wxEmptyString );
 
     MDW_BACKEND_REGISTRY                                        m_registry;
     MDW_CREDENTIALS                                             m_credentials;

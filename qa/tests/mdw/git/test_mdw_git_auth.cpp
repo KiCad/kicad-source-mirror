@@ -98,6 +98,18 @@ BOOST_AUTO_TEST_CASE( BackendErrorHidesQuotedRemotes )
 }
 
 
+// A backend decides what a binding may use by its role, so a binding without one is never served
+BOOST_AUTO_TEST_CASE( HelloWithoutARoleIsRefused )
+{
+    SCOPED_DATA_DIR     dataDir;
+    MDW_BACKEND_CONTEXT context;
+    context.role = kiapi::mdw::BR_UNKNOWN;
+
+    MDW_BACKEND_SUPERVISOR supervisor( gitManifest(), context );
+    BOOST_CHECK( supervisor.Launch( 8000 ).message.Contains( wxS( "names no role" ) ) );
+}
+
+
 // A backend of another major may mean anything by the rest of its reply, so none of it is taken
 BOOST_AUTO_TEST_CASE( HandshakeRefusesAnotherMajor )
 {
@@ -339,6 +351,7 @@ BOOST_AUTO_TEST_CASE( MissingLocalSourceIsNotSignedIn )
     MDW_BACKEND_CONTEXT library;
     library.workspaceId = wxS( "library" );
     library.locator = wxString::FromUTF8( ( dataDir.Path() / "missing" ).string() );
+    library.role = kiapi::mdw::BR_CONNECTION_TEST;
 
     auto supervisor = std::make_unique<MDW_BACKEND_SUPERVISOR>( gitManifest(), library );
     BOOST_REQUIRE( supervisor->Launch( 8000 ).IsOk() );
