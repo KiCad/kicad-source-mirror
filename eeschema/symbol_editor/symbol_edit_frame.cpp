@@ -2544,27 +2544,16 @@ bool SYMBOL_EDIT_FRAME::replaceLibTableEntry( const wxString& aLibNickname, cons
     SYMBOL_LIBRARY_ADAPTER* adapter = PROJECT_SCH::SymbolLibAdapter( &Prj() );
     LIBRARY_MANAGER&        manager = Pgm().GetLibraryManager();
     LIBRARY_TABLE*          table = nullptr;
-    LIBRARY_TABLE_SCOPE     scope = LIBRARY_TABLE_SCOPE::GLOBAL;
+    LIBRARY_TABLE_SCOPE     scope = LIBRARY_TABLE_SCOPE::PROJECT;
 
-    // Check the global library table first because checking the project library table
-    // checks the global library table as well due to library chaining.
+    // Prefer the project row, which shadows a global row of the same name
+    if( !adapter->GetRow( aLibNickname, scope ) )
+        scope = LIBRARY_TABLE_SCOPE::GLOBAL;
+
     if( adapter->GetRow( aLibNickname, scope ) )
     {
-        std::optional<LIBRARY_TABLE*> optTable = manager.Table( LIBRARY_TABLE_TYPE::SYMBOL, scope );
-        wxCHECK( optTable.has_value(), false );
-        table = optTable.value();
-    }
-    else
-    {
-        scope = LIBRARY_TABLE_SCOPE::PROJECT;
-
-        if( adapter->GetRow( aLibNickname, scope ) )
-        {
-            std::optional<LIBRARY_TABLE*> optTable = manager.Table( LIBRARY_TABLE_TYPE::SYMBOL, scope );
-
-            if( optTable.has_value() )
-                table = optTable.value();
-        }
+        if( std::optional<LIBRARY_TABLE*> optTable = manager.Table( LIBRARY_TABLE_TYPE::SYMBOL, scope ) )
+            table = optTable.value();
     }
 
     wxCHECK( table, false );
