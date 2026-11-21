@@ -1656,11 +1656,19 @@ bool SYMBOL_EDIT_FRAME::saveLibrary( const wxString& aLibrary, SAVE_LIBRARY_AS a
         return false;
     }
 
-    bool newPackedLibrary = ( ( aSaveType == SAVE_LIBRARY_AS::ORIGINAL ) && wxFileName::FileExists( aLibrary ) ) ||
-                            ( aSaveType == SAVE_LIBRARY_AS::PACKED );
+    bool sourceIsUnpacked = false;
 
-    bool newUnpackedLibrary = ( ( aSaveType == SAVE_LIBRARY_AS::ORIGINAL ) && wxFileName::DirExists( aLibrary ) ) ||
-                              ( aSaveType == SAVE_LIBRARY_AS::UNPACKED );
+    if( aSaveType == SAVE_LIBRARY_AS::NEW )
+    {
+        if( std::optional<LIBRARY_TABLE_ROW*> optRow = adapter->GetRow( aLibrary ) )
+            sourceIsUnpacked = wxFileName::DirExists( LIBRARY_MANAGER::GetFullURI( *optRow, true ) );
+    }
+
+    bool newPackedLibrary = ( aSaveType == SAVE_LIBRARY_AS::NEW && !sourceIsUnpacked )
+                            || aSaveType == SAVE_LIBRARY_AS::PACKED;
+
+    bool newUnpackedLibrary = ( aSaveType == SAVE_LIBRARY_AS::NEW && sourceIsUnpacked )
+                              || aSaveType == SAVE_LIBRARY_AS::UNPACKED;
 
     if( newPackedLibrary )
     {
@@ -1678,7 +1686,7 @@ bool SYMBOL_EDIT_FRAME::saveLibrary( const wxString& aLibrary, SAVE_LIBRARY_AS a
         wxString wildcards = FILEEXT::KiCadSymbolLibFileWildcard();
         wxString dlgPrompt;
 
-        if( aSaveType == SAVE_LIBRARY_AS::ORIGINAL )
+        if( aSaveType == SAVE_LIBRARY_AS::NEW )
             dlgPrompt.Printf( _( "Save Library '%s' As..." ), aLibrary );
         else
             dlgPrompt.Printf( _( "Save Library '%s' As Packed Library..." ), aLibrary );
@@ -1718,7 +1726,7 @@ bool SYMBOL_EDIT_FRAME::saveLibrary( const wxString& aLibrary, SAVE_LIBRARY_AS a
 
         wxString dlgPrompt;
 
-        if( aSaveType == SAVE_LIBRARY_AS::ORIGINAL )
+        if( aSaveType == SAVE_LIBRARY_AS::NEW )
             dlgPrompt.Printf( _( "Save Library '%s' As..." ), aLibrary );
         else
             dlgPrompt.Printf( _( "Save Library '%s' As Unpacked Library..." ), aLibrary );
