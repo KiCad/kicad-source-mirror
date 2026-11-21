@@ -18,7 +18,7 @@ msgstr ""
 "Project-Id-Version: kicad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-11-18 05:51+0000\n"
+"PO-Revision-Date: 2026-11-22 13:51+0000\n"
 "Last-Translator: 2tama3 <2tama3@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/kicad/master-"
 "source/ja/>\n"
@@ -5534,7 +5534,7 @@ msgstr "ブランチ上でない"
 
 #: common/dialogs/git/git_commit_pane.cpp:1037
 msgid "No commits yet"
-msgstr ""
+msgstr "まだコミットはありません"
 
 #: common/dialogs/git/git_commit_pane.cpp:1050
 msgid "Recent messages"
@@ -5555,7 +5555,7 @@ msgstr[0] "%d 個のファイルがコミットされました"
 #, c-format
 msgid "%d left out"
 msgid_plural "%d left out"
-msgstr[0] ""
+msgstr[0] "%d 個残存"
 
 #: common/dialogs/git/git_commit_pane.cpp:1149
 #: common/dialogs/git/panel_git_history.cpp:454
@@ -5583,6 +5583,9 @@ msgid ""
 "An editor has unsaved changes. Save or revert them before discarding files, "
 "so the discard is not undone by the next save."
 msgstr ""
+"編集中のファイルには保存されていない変更があります。ファイルを破棄する前に保"
+"存するか元に戻してください。次の保存によって破棄が取り消されないようにするた"
+"めです。"
 
 #: common/dialogs/git/git_commit_pane.cpp:1219
 #, c-format
@@ -5600,6 +5603,9 @@ msgid ""
 "\n"
 "The file goes back to the last committed version."
 msgstr ""
+"'%s' への変更を破棄しますか？\n"
+"\n"
+"このファイルは最後にコミットされた版数に戻ります。"
 
 #: common/dialogs/git/git_commit_pane.cpp:1233
 #, c-format
@@ -5608,6 +5614,9 @@ msgid ""
 "\n"
 "It has never been committed, so there is no version to bring back."
 msgstr ""
+"'%s' をゴミ箱に移動しますか？\n"
+"\n"
+"このファイルは一度もコミットされていないため、戻れる版数はありません。"
 
 #: common/dialogs/git/git_commit_pane.cpp:1239
 msgid "Resolve"
@@ -5635,6 +5644,8 @@ msgid ""
 "Could not move '%s' to the trash. The file is still on disk, so discard it "
 "again to retry."
 msgstr ""
+"'%s' をゴミ箱に移動できませんでした。ファイルはまだディスク上にあるため、再度"
+"破棄してください。"
 
 #: common/dialogs/git/git_commit_pane.cpp:1340
 #: common/dialogs/git/git_commit_pane.cpp:2113
@@ -5646,12 +5657,12 @@ msgstr "キャンセルした。"
 
 #: common/dialogs/git/git_commit_pane.cpp:1352
 msgid "Cancelling. A stalled connection stops only when it times out."
-msgstr ""
+msgstr "キャンセル中。接続が停滞した場合タイムアウトするまで停止しません。"
 
 #: common/dialogs/git/git_commit_pane.cpp:1377
 #, c-format
 msgid "Finish or abandon the %s in progress first."
-msgstr ""
+msgstr "まず進行中の %s を完了するか、諦めてください。"
 
 #: common/dialogs/git/git_commit_pane.cpp:1425
 #: common/dialogs/git/panel_git_branches.cpp:460
@@ -5682,6 +5693,9 @@ msgid ""
 "\n"
 "Changes made to the files since that commit are discarded."
 msgstr ""
+"%s を諦めて最後のコミットに戻しますか？\n"
+"\n"
+"そのコミット以降に行われたファイルの変更は破棄されます。"
 
 #: common/dialogs/git/git_commit_pane.cpp:1505
 #, c-format
@@ -5690,6 +5704,10 @@ msgid ""
 "\n"
 "This also discards uncommitted changes elsewhere in this repository:%s"
 msgstr ""
+"\n"
+"\n"
+"これにより、このリポジトリ内の他の場所でのコミットされていない変更も破棄され"
+"ます:%s"
 
 #: common/dialogs/git/git_commit_pane.cpp:1528
 #, c-format
@@ -5698,7 +5716,7 @@ msgstr "'%s' を諦められませんでした。"
 
 #: common/dialogs/git/git_commit_pane.cpp:1534
 msgid "Back at the last commit."
-msgstr ""
+msgstr "最後のコミットに戻した。"
 
 #: common/dialogs/git/git_commit_pane.cpp:1573
 msgid "The selected commit is no longer the last commit on this branch."
@@ -5717,10 +5735,12 @@ msgid ""
 "The branch changed while preparing the commit. Review the changes and commit "
 "again."
 msgstr ""
+"コミットを準備中にブランチが変更されました。変更内容を確認して再度コミットを"
+"実施してください。"
 
 #: common/dialogs/git/git_commit_pane.cpp:1790
 msgid "Nothing was saved, so there is nothing to commit."
-msgstr ""
+msgstr "保存したものは何もないため、コミットするものはありません。"
 
 #: common/dialogs/git/git_commit_pane.cpp:1817
 msgid ""
@@ -5764,6 +5784,9 @@ msgid ""
 "\n"
 "Get their changes and push again?"
 msgstr ""
+"誰かが先に変更をプッシュしました。\n"
+"\n"
+"その変更を取得して、再度プッシュしますか？"
 
 #: common/dialogs/git/git_commit_pane.cpp:2170
 msgid "Push failed."
@@ -5795,6 +5818,9 @@ msgid ""
 "be settled here by merging. Carry on and make a merge commit, or cancel and "
 "rebase from a git command line?"
 msgstr ""
+"このプロジェクトは変更を取得する際にリベースするよう設定されていますが、衝突"
+"を解決するにはマージするしかありません。続行してマージコミットを作成しますか"
+"、それともキャンセルしてgitコマンドラインからリベースしますか？"
 
 #: common/dialogs/git/git_commit_pane.cpp:2266
 #: common/dialogs/git/git_commit_pane.cpp:2277
@@ -5839,6 +5865,9 @@ msgid ""
 "\n"
 "How should it be resolved?"
 msgstr ""
+"'%s' はリモートにのみ存在します（%zu / %zu）。\n"
+"\n"
+"どのように決すべきですか？"
 
 #: common/dialogs/git/git_commit_pane.cpp:2341
 #, c-format
@@ -5847,6 +5876,9 @@ msgid ""
 "\n"
 "How should it be resolved?"
 msgstr ""
+"'%s' は削除されたがリモートでは変更されました（%zu / %zu）。\n"
+"\n"
+"どのように決すべきですか？"
 
 #: common/dialogs/git/git_commit_pane.cpp:2346
 #, c-format
@@ -5855,6 +5887,9 @@ msgid ""
 "\n"
 "How should it be resolved?"
 msgstr ""
+"'%s' はここにのみ存在しています（%zu / %zu）。\n"
+"\n"
+"どのように決すべきですか？"
 
 #: common/dialogs/git/git_commit_pane.cpp:2351
 #, c-format
@@ -5863,6 +5898,9 @@ msgid ""
 "\n"
 "How should it be resolved?"
 msgstr ""
+"'%s' は変更されたがリモートでは削除されました（%zu / %zu）。\n"
+"\n"
+"どのように決すべきですか？"
 
 #: common/dialogs/git/git_commit_pane.cpp:2356
 #, c-format
@@ -5871,6 +5909,9 @@ msgid ""
 "\n"
 "How should it be resolved?"
 msgstr ""
+"'%s' はここでもリモートでも変更されました（%zu / %zu）。\n"
+"\n"
+"どのように決すべきですか？"
 
 #: common/dialogs/git/git_commit_pane.cpp:2361
 msgid "Resolve Conflict"
@@ -5895,7 +5936,7 @@ msgstr ""
 msgid ""
 "Could not save the version you are replacing as '%s', so the merge was "
 "stopped."
-msgstr ""
+msgstr "置換版数 '%s' を保存できませんでしたのでマージは停止しました。"
 
 #: common/dialogs/git/git_commit_pane.cpp:2487
 msgid "Another git operation is in progress. Try again?"
@@ -5912,7 +5953,7 @@ msgstr "変更がマージーされました。"
 #: common/dialogs/git/git_commit_pane.cpp:2520
 #, c-format
 msgid "Changes merged. The versions you replaced are in '%s'."
-msgstr ""
+msgstr "変更がマージーされました。置換た版数は '%s' にあります。"
 
 #: common/dialogs/git/git_commit_pane.cpp:2575
 msgid "Getting changes..."
@@ -6736,6 +6777,8 @@ msgid ""
 "Fills in the Set Author dialog when Git has no name and email for a "
 "repository."
 msgstr ""
+"Git がリポジトリに名前とメールアドレスを持っていない場合に、作者の設定"
+"ダイアログを埋める。"
 
 #: common/dialogs/git/panel_git_repos_base.cpp:119
 msgid "Contributor Photos"
@@ -6743,15 +6786,15 @@ msgstr "寄稿者の写真"
 
 #: common/dialogs/git/panel_git_repos_base.cpp:126
 msgid "Show contributor photos from the web (Gravatar)"
-msgstr ""
+msgstr "webから寄稿者の写真を表示する (Gravatar)"
 
 #: common/dialogs/git/panel_git_repos_base.cpp:129
 msgid "Each contributor's email is sent to Gravatar to look up a photo."
-msgstr ""
+msgstr "各寄稿者のメールアドレスは、写真を確認するためにGravatarに送られます。"
 
 #: common/dialogs/git/panel_git_repository.cpp:41
 msgid "Edits apply to this repository only."
-msgstr ""
+msgstr "編集はこのリポジトリにだけ適用されます。"
 
 #: common/dialogs/git/panel_git_repository.cpp:42
 msgid "Edit Author..."
@@ -6762,6 +6805,8 @@ msgid ""
 "Name and email apply to this project only. Preferences holds the default "
 "used when these are empty."
 msgstr ""
+"名前とメールアドレスはこのプロジェクトにのみ適用されます。設定はそれらが空欄"
+"の場合に使用されるデフォルトを保持します。"
 
 #: common/dialogs/git/panel_git_repository_base.cpp:55
 #: common/dialogs/rule_editor_dialog_base.cpp:185 common/tool/actions.cpp:89
@@ -6778,13 +6823,13 @@ msgstr "保存"
 
 #: common/dialogs/git/panel_git_stashes.cpp:71
 msgid "Double click a file to see what the stash changes in it."
-msgstr ""
+msgstr "ファイルをダブルクリックして、スタッシュした変更内容を見る。"
 
 #: common/dialogs/git/panel_git_stashes.cpp:176
 #, c-format
 msgid "%d stash"
 msgid_plural "%d stashes"
-msgstr[0] ""
+msgstr[0] "%d 個スタッシュ"
 
 #: common/dialogs/git/panel_git_stashes.cpp:230
 #, c-format
@@ -6799,23 +6844,27 @@ msgstr "コミット: %s"
 
 #: common/dialogs/git/panel_git_stashes.cpp:279
 msgid "Apply this stash and remove it from the list?"
-msgstr ""
+msgstr "このスタッシュを適用してリストから削除しますか？"
 
 #: common/dialogs/git/panel_git_stashes.cpp:280
 msgid "Apply this stash to the working tree?"
-msgstr ""
+msgstr "このスタッシュを作業ツリーに適用する？"
 
 #: common/dialogs/git/panel_git_stashes.cpp:298
 msgid ""
 "Could not pop the stash. Another program may have changed the stash list, so "
 "nothing was applied."
 msgstr ""
+"スタッシュをポップできませんでした。別のプログラムがスタッシュ リストを変更し"
+"た可能性があるため、何も適用しませんでした。"
 
 #: common/dialogs/git/panel_git_stashes.cpp:300
 msgid ""
 "Could not apply the stash. Another program may have changed the stash list, "
 "so nothing was applied."
 msgstr ""
+"スタッシュを適用できませんでした。別のプログラムがスタッシュ リストを変更した"
+"可能性があるため、何も適用しませんでした。"
 
 #: common/dialogs/git/panel_git_stashes.cpp:331
 msgid "Drop this stash? This cannot be undone."
@@ -6826,6 +6875,8 @@ msgid ""
 "Could not drop the stash. Another program may have changed the stash list, "
 "so nothing was dropped."
 msgstr ""
+"スタッシュを捨てることができませんでした。別のプログラムがスタッシュ リストを"
+"変更した可能性があるため、何も捨てませんでした。"
 
 #: common/dialogs/git/panel_git_stashes.cpp:429
 msgid ""
@@ -6833,6 +6884,9 @@ msgid ""
 "that have been. Commit them from the Version Control panel first, or discard "
 "them there."
 msgstr ""
+"変更されたファイルはまだコミットされていません。そしてスタッシュにはその"
+"ファイルしか含まれません。まずは版数コントロールパネルからコミットするかそこ"
+"で破棄をしてください。"
 
 #: common/dialogs/git/panel_git_stashes.cpp:435
 msgid "There are no changes to stash."
@@ -6864,11 +6918,11 @@ msgstr "スタッシュを適用"
 
 #: common/dialogs/git/panel_git_stashes_base.cpp:83
 msgid "Pop Stash"
-msgstr ""
+msgstr "スタッシュをポップ"
 
 #: common/dialogs/git/panel_git_stashes_base.cpp:89
 msgid "Drop Stash"
-msgstr ""
+msgstr "スタッシュを捨てる"
 
 #: common/dialogs/git/panel_git_stashes_base.cpp:102
 msgid "Stash Changes..."
@@ -6882,7 +6936,7 @@ msgstr "タグ"
 #, c-format
 msgid "%d tag"
 msgid_plural "%d tags"
-msgstr[0] ""
+msgstr[0] "%d 個のタグ"
 
 #: common/dialogs/git/panel_git_tags.cpp:171
 #, c-format
@@ -6906,6 +6960,10 @@ msgid ""
 "commits you make here, create a new branch before committing. Switching away "
 "without one leaves those commits outside every branch."
 msgstr ""
+"'%s' タグをチェックアウトしますか？これはプロジェクトの古いスナップショットを"
+"表示します。コミットを保持するには、コミットする前に新しいブランチを作成して"
+"ください。ブランチを作らずに切り替えると、それらのコミットはすべてのブランチ"
+"の外に残ります。"
 
 #: common/dialogs/git/panel_git_tags.cpp:243
 #, c-format
@@ -9268,6 +9326,10 @@ msgid ""
 "The merged file is written in the current file format, whichever side is "
 "kept. KiCad cannot write the older format back."
 msgstr ""
+"マージさたファイルのうちの一つは古い版数のKiCadで書かれたものでした。\n"
+"\n"
+"マージ ファイルはどちらの側を保持しても現在のファイル形式で書かれます。KiCad"
+"は古い形式に戻して書くことはできません。"
 
 #: common/draw_panel_gal.cpp:378
 msgid "Could not use Metal, switching to OpenGL"
@@ -10913,6 +10975,9 @@ msgid ""
 "KiCad could not read the key %s presented, so the connection was not made. "
 "Ask your administrator which host key the server uses."
 msgstr ""
+"KiCadは提示されたキー %s で読み取ることができなかったので接続は行われませんで"
+"した。サーバーが使用しているホストキーについては、サーバー管理者に聞いてくだ"
+"さい。"
 
 #: common/git/kicad_git_common.cpp:2888
 #, c-format
@@ -10920,6 +10985,8 @@ msgid ""
 "The address of %s could not be matched to the remote, so its key was not "
 "checked. Check the remote URL."
 msgstr ""
+"%s のアドレスがリモートと一致しなかったためそのキーは確認されませんでした。"
+"リモートのURLをチェックしてください。"
 
 #: common/git/kicad_git_common.cpp:3086
 msgid "Enter a name for the branch."
@@ -10939,7 +11006,7 @@ msgstr "ブランチ名は2つのドットを含めることはできません�
 
 #: common/git/kicad_git_common.cpp:3100
 msgid "A branch name cannot end with a slash."
-msgstr ""
+msgstr "ブランチ名はスラッシュで終わることはできません。"
 
 #: common/git/kicad_git_common.cpp:3105
 #, c-format
@@ -11048,6 +11115,8 @@ msgid ""
 "%s did not accept the SSH key %s. Check the key's passphrase, and that "
 "%s.pub is added to your account on %s."
 msgstr ""
+"%s は SSH キー %s を受け入れませんでした。キーのパスフレーズの確認と %s.pub "
+"に %s のアカウントが追加されているか確認してください。"
 
 #: common/git/kigit_failure.cpp:265
 #, c-format
@@ -11055,6 +11124,8 @@ msgid ""
 "%s did not accept the SSH key %s. Check that %s.pub is added to your account "
 "on %s, or choose another key."
 msgstr ""
+"%s は SSH キー %s を受け入れませんでした。%s.pub に %s のアカウントが追加され"
+"ているか確認あるいは別のキーを選択してください。"
 
 #: common/git/kigit_failure.cpp:270
 #, c-format
@@ -11063,6 +11134,9 @@ msgid ""
 "offered none that %s accepts. Create or choose a key, and add its .pub to "
 "your account on %s."
 msgstr ""
+"%s は SSH キー を受け入れませんでした。KiCad はキー ファイルを見つけられず、"
+"SSH エージェントも %s が受け入れるキーを提供しませんでした。キーを作成するか"
+"選択し、それを .pub に %s のアカウントを追加してください。"
 
 #: common/git/kigit_failure.cpp:276
 #, c-format
@@ -11070,6 +11144,8 @@ msgid ""
 "%s did not accept the username and password. Many servers require a personal "
 "access token in place of a password."
 msgstr ""
+"%s はユーザー名とパスワードを受け入れませんでした。多くのサーバーでは"
+"パスワードの代わりにパーソナル アクセス トークンが必要です。"
 
 #: common/git/kigit_failure.cpp:281
 #, c-format
@@ -11077,6 +11153,8 @@ msgid ""
 "The SSH key %s could not be opened. Check the passphrase, and that you chose "
 "the private key file rather than the .pub file."
 msgstr ""
+"SSH キー %s を開くことができませんでした。パスフレーズを確認し .pubファイルで"
+"はなくプライベート キー ファイルを選択したことを確認してください。"
 
 #: common/git/kigit_failure.cpp:286
 #, c-format
@@ -64083,24 +64161,28 @@ msgid "Changed %s field '%s' to '%s' on variant %s."
 msgstr "%s のフィールド値を '%s' から '%s'に変更した バリアント %s 。"
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:1752
-#, fuzzy, c-format
+#, c-format
 msgid "Remove %s field '%s' override on variant %s (footprint %s)."
-msgstr "%s の属性 '%s' をバリアント %s から削除 (フットプリント %s )。"
+msgstr ""
+"%s のフィールド値 '%s' をバリアント %s から上書きして削除 (フットプリント "
+"%s )。"
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:1760
-#, fuzzy, c-format
+#, c-format
 msgid "Remove %s field '%s' override on variant %s."
-msgstr "%s の属性 '%s' をバリアント %s から削除。"
+msgstr "%s のフィールド値 '%s' をバリアント %s から上書きして削除。"
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:1770
-#, fuzzy, c-format
+#, c-format
 msgid "Removed %s field '%s' override on variant %s (footprint %s)."
-msgstr "%s の属性 '%s' をバリアント %s から削除した (フットプリント %s )。"
+msgstr ""
+"%s のフィールド値 '%s' をバリアント %s から上書きして削除した "
+"(フットプリント %s )。"
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:1778
-#, fuzzy, c-format
+#, c-format
 msgid "Removed %s field '%s' override on variant %s."
-msgstr "%s の属性 '%s' をバリアント %s から削除した。"
+msgstr "%s のフィールド値 '%s' をバリアント %s から上書きして削除した。"
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:1795
 #, c-format
