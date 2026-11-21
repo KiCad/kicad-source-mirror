@@ -41,9 +41,8 @@ msgstr ""
 "Project-Id-Version: KiCad i18n Deutsch\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-11-18 05:51+0000\n"
-"Last-Translator: Frank Sonnenberg "
-"<audiofrank@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-11-22 13:51+0000\n"
+"Last-Translator: \"Pferd O.\" <pferdob@users.noreply.hosted.weblate.org>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/kicad/master-"
 "source/de/>\n"
 "Language: de\n"
@@ -1002,7 +1001,7 @@ msgstr "Werte"
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:136
 #: pcbnew/widgets/appearance_controls.cpp:355
 msgid "Show footprint values"
-msgstr "Zeige Footprintwerte"
+msgstr "Footprintwerte anzeigen"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:137
 #: common/dialogs/dialog_fields_table_base.cpp:207
@@ -2293,6 +2292,8 @@ msgstr "lesen der Tabelle %s wurde gestoppt"
 #, c-format
 msgid "table %s in database file %s is being modified by another user"
 msgstr ""
+"Tabelle %s in Datenbankdatei %s wird gerade von einem anderen Benutzer "
+"geändert"
 
 #: common/database/database_backend.cpp:59
 #, fuzzy, c-format
@@ -2307,7 +2308,7 @@ msgstr "unbekannter Quelltyp \"%s\""
 #: common/database/db_backend_support.cpp:38
 #, c-format
 msgid "still waiting on an earlier request for %s"
-msgstr ""
+msgstr "Warte noch auf eine frühere Anfrage für %s"
 
 #: common/database/db_backend_support.cpp:42
 #, c-format
@@ -2326,12 +2327,12 @@ msgstr "Konnte keinen Writer für %s ermitteln"
 
 #: common/database/db_backend_support.cpp:91
 msgid "the rows read from the database were not accepted"
-msgstr ""
+msgstr "Die aus der Datenbank gelesenen Zeilen wurden nicht akzeptiert"
 
 #: common/database/sqlite_backend.cpp:994
 #, c-format
 msgid "database file %s is locked by another program (%s)"
-msgstr ""
+msgstr "Datenbankdatei %s ist durch ein anderes Programm gesperrt (%s)"
 
 #: common/database/sqlite_backend.cpp:998
 #, c-format
@@ -2339,6 +2340,9 @@ msgid ""
 "database file %s uses write-ahead logging on a network drive, which SQLite "
 "cannot read safely; set journal_mode=DELETE on the database"
 msgstr ""
+"Datenbankdatei %s verwendet Write-Ahead-Logging auf einem Netzlaufwerk, das "
+"SQLite nicht sicher lesen kann; setzen Sie journal_mode=DELETE für die "
+"Datenbank"
 
 #: common/database/sqlite_backend.cpp:1003
 #, fuzzy, c-format
@@ -5087,7 +5091,7 @@ msgstr "Schlüsselkennwort:"
 
 #: common/dialogs/git/dialog_git_credentials.cpp:115
 msgid "Leave empty if the key has no passphrase."
-msgstr ""
+msgstr "Leer lassen, wenn der Schlüssel kein Kennwort hat."
 
 #: common/dialogs/git/dialog_git_credentials.cpp:119
 #: common/dialogs/git/dialog_git_credentials_base.cpp:51
@@ -5136,15 +5140,17 @@ msgstr "Git-Authentifizierung erforderlich"
 #: common/dialogs/git/dialog_git_identity_base.cpp:19
 msgid "Commits record who made them. Enter the name and email to use."
 msgstr ""
+"Commits speichern, wer sie erstellt hat. Geben Sie den zu verwendenden Namen "
+"und die E-Mail ein."
 
 #: common/dialogs/git/dialog_git_identity_base.cpp:40
 #: common/dialogs/git/panel_git_repository_base.cpp:35
 msgid "Email:"
-msgstr ""
+msgstr "E-Mail:"
 
 #: common/dialogs/git/dialog_git_identity_base.h:44
 msgid "Introduce Yourself"
-msgstr ""
+msgstr "Stellen Sie sich vor"
 
 #: common/dialogs/git/dialog_git_new_tag.cpp:47
 #, fuzzy
@@ -5167,6 +5173,8 @@ msgstr "Meldungen:"
 #: common/dialogs/git/dialog_git_new_tag_base.cpp:43
 msgid "A message makes an annotated tag. Leave it empty for a plain tag."
 msgstr ""
+"Eine Nachricht erzeugt ein annotiertes Tag. Für ein einfaches Tag leer "
+"lassen."
 
 #: common/dialogs/git/dialog_git_new_tag_base.h:44
 #, fuzzy
@@ -16976,7 +16984,7 @@ msgstr "VRML- und X3D-Dateien"
 
 #: common/wildcards_and_files_ext.cpp:509
 msgid "IDFv3 footprint files"
-msgstr "IDFv3 Footprintdateien"
+msgstr "IDFv3-Footprintdateien"
 
 #: common/wildcards_and_files_ext.cpp:515
 msgid "Text files"
@@ -17115,7 +17123,7 @@ msgstr "Gefilterte Footprints"
 
 #: cvpcb/cvpcb_mainframe.cpp:227
 msgid "Symbol to footprint changes are unsaved"
-msgstr "Schaltplan zu Footprintänderungen sind nicht gespeichert"
+msgstr "Symbol-zu-Footprint-Änderungen sind nicht gespeichert"
 
 #: cvpcb/cvpcb_mainframe.cpp:397
 msgid "Symbol to Footprint links have been modified. Save changes?"
@@ -17446,8 +17454,7 @@ msgstr "Symbol-Footprintfilter anwenden"
 
 #: cvpcb/tools/cvpcb_actions.cpp:147
 msgid "Filter footprint list by footprint filters defined in the symbol"
-msgstr ""
-"Filtere Footprintliste nach den in den Symbolen definierten Footprint-Filtern"
+msgstr "Footprintliste nach den im Symbol definierten Footprintfiltern filtern"
 
 #: cvpcb/tools/cvpcb_actions.cpp:156
 msgid "Filter by pin count"
@@ -20229,7 +20236,7 @@ msgstr "V-Ausrichtung:"
 #: pcbnew/dialogs/dialog_shape_properties_base.cpp:283
 #: pcbnew/tools/convert_tool.cpp:107
 msgid "Line width:"
-msgstr "Linenbreite:"
+msgstr "Linienbreite:"
 
 #: eeschema/dialogs/dialog_global_edit_text_and_graphics_base.cpp:355
 msgid "Line color:"
@@ -21038,8 +21045,8 @@ msgid ""
 "Check this option when all symbol units are identical except\n"
 "for pin numbers."
 msgstr ""
-"Aktivieren Sie diese Option, wenn alle Symboleinheiten abgesehen\n"
-"von der Pin-Nummerung identisch sind."
+"Aktivieren Sie diese Option, wenn alle Symboleinheiten\n"
+"von Pinnummern abgesehen identisch sind."
 
 #: eeschema/dialogs/dialog_lib_new_symbol_base.cpp:97
 msgid "Create symbol with alternate body style (De Morgan)"
@@ -36963,7 +36970,7 @@ msgid ""
 "active. Switch to the default variant first."
 msgstr ""
 "\"Sammelbearbeitung von Symbolbibliothek-Verknüpfungen\" ist in einer "
-"aktiven Desginvariante nicht verfügbar. Wechseln Sie zuerst zur "
+"aktiven Designvariante nicht verfügbar. Wechseln Sie zuerst zur "
 "Standardvariante."
 
 #: eeschema/tools/sch_editor_control.cpp:3607
@@ -37323,7 +37330,7 @@ msgstr "Bibliothek für Vergleich auswählen"
 
 #: eeschema/tools/symbol_editor_control.cpp:1162
 msgid "Select a KiCad symbol library file (.kicad_sym)."
-msgstr "Wähle eine KiCad-Symbolbibliothekdatei (.kicad_sym)."
+msgstr "Wählen Sie eine KiCad-Symbolbibliotheksdatei (.kicad_sym)."
 
 #: eeschema/tools/symbol_editor_control.cpp:1193
 #: eeschema/tools/symbol_editor_control.cpp:1199
@@ -38656,7 +38663,7 @@ msgstr "Grafische Lage"
 
 #: gerbview/gerber_file_image.cpp:406
 msgid "Img Rot."
-msgstr "Bildrot."
+msgstr "Bilddreh."
 
 #: gerbview/gerber_file_image.cpp:409
 msgid "Negative"
@@ -42052,8 +42059,8 @@ msgstr ""
 #: kicad/import_project.cpp:69
 msgid "The selected file does not appear to be a PADS ASCII schematic or PCB."
 msgstr ""
-"Die ausgewählte Datei scheint kein PADS-ASCII-Schalplan oder -Leiterplatte "
-"zu sein."
+"Die ausgewählte Datei scheint weder ein PADS-ASCII-Schaltplan noch eine PADS-"
+"ASCII-Leiterplatte zu sein."
 
 #: kicad/import_project.cpp:90
 msgid "KiCad Project Destination"
@@ -45316,7 +45323,7 @@ msgstr "Effektive Drahtgröße:"
 
 #: pcb_calculator/calculator_panels/panel_pth_size.cpp:276
 msgid "Minimum hole size:"
-msgstr "Minimale Löchgröße:"
+msgstr "Minimale Lochgröße:"
 
 #: pcb_calculator/calculator_panels/panel_pth_size.cpp:276
 #: pcb_calculator/calculator_panels/panel_pth_size.cpp:277
@@ -45918,7 +45925,7 @@ msgstr "Rechteckiger Leiter"
 
 #: pcb_calculator/calculator_panels/panel_transline_base.cpp:22
 msgid "Coaxial Line"
-msgstr "Koaxialleiter"
+msgstr "Koaxialleitung"
 
 #: pcb_calculator/calculator_panels/panel_transline_base.cpp:22
 msgid "Twisted Pair"
@@ -47140,7 +47147,7 @@ msgstr "Automatische Bauteilplatzierung ..."
 #: pcbnew/autorouter/ar_autoplacer.cpp:825
 #, c-format
 msgid "Autoplacing %s"
-msgstr "Autoplatziere %s"
+msgstr "Automatische Platzierung von %s"
 
 #: pcbnew/autorouter/autoplace_tool.cpp:63
 #, c-format
@@ -49252,7 +49259,7 @@ msgstr "Steuernd (sperrt die Geometrie)"
 
 #: pcbnew/dialogs/dialog_constraint_value_base.h:46
 msgid "Constraint Value"
-msgstr "Einschränkungwert"
+msgstr "Einschränkungswert"
 
 #: pcbnew/dialogs/dialog_copper_zones.cpp:116
 msgid "Legacy Teardrop Properties"
@@ -50364,7 +50371,7 @@ msgstr "Footprints aktualisieren mit Bibliotheks-ID:"
 
 #: pcbnew/dialogs/dialog_exchange_footprints_base.cpp:81
 msgid "New footprint library id:"
-msgstr "Neue Footprintbliotheks-ID:"
+msgstr "Neue Footprintbibliotheks-ID:"
 
 #: pcbnew/dialogs/dialog_exchange_footprints_base.cpp:107
 msgid "Remove text items if not in library footprint"
@@ -56629,7 +56636,6 @@ msgid "solder mask"
 msgstr "Lötstoppmaske"
 
 #: pcbnew/dialogs/panel_fab_export_content.cpp:54
-#, fuzzy
 msgid "solder paste"
 msgstr "Lötpaste"
 
@@ -68850,7 +68856,7 @@ msgstr "Unbekannter Via-Typ %d"
 #: pcbnew/pcb_io/kicad_sexpr/writers/pcb_writer_v9.cpp:2303
 #, c-format
 msgid "unknown zone corner smoothing type %d"
-msgstr "unbekannter Zonenecken-Glättungstyp %d"
+msgstr "Unbekannter Zonenecken-Glättungstyp %d"
 
 #: pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.cpp:3899
 msgid "This file does not contain a PCB."
@@ -72350,7 +72356,7 @@ msgstr "Prüfe Platinen-Footprints gegen Bibliothek ..."
 
 #: pcbnew/tools/board_inspection_tool.cpp:2230
 msgid "No local history snapshots change this board."
-msgstr "Keien kokal Verlaufs-Snapshots verändern diese Platine."
+msgstr "Keine lokalen Verlaufs-Snapshots verändern diese Platine."
 
 #: pcbnew/tools/board_inspection_tool.cpp:2452
 msgid "Select a footprint for a footprint associations report."
@@ -73985,7 +73991,7 @@ msgstr "Entfernt Attribut \"Von Simulation ausschließen\""
 
 #: pcbnew/tools/pcb_actions.cpp:943
 msgid "Toggle the exclude from position files attribute"
-msgstr "Schaltet das Attribut \"Von Positiondateien ausschließen\" um"
+msgstr "Schaltet das Attribut \"Von Positionsdateien ausschließen\" um"
 
 #: pcbnew/tools/pcb_actions.cpp:948
 msgid "Find by Properties..."
@@ -74520,9 +74526,7 @@ msgstr "Standard-Pad-Eigenschaften auf Auswahl anwenden"
 
 #: pcbnew/tools/pcb_actions.cpp:1570
 msgid "Replace the current pad's properties with those copied earlier"
-msgstr ""
-"Ersetzt die Eigenschaften der ausgewählten Pads durch die (ggf. zuvor "
-"kopierten) Standard-Pad-Eigenschaften"
+msgstr "Ersetzt die Eigenschaften des aktuellen Pads durch die zuvor kopierten"
 
 #: pcbnew/tools/pcb_actions.cpp:1576
 msgid "Push Pad Properties to Other Pads..."
@@ -74557,7 +74561,7 @@ msgstr "THT-Pad hinzufügen"
 
 #: pcbnew/tools/pcb_actions.cpp:1601
 msgid "Add a through-hole pad"
-msgstr "Durchsteckpad pinzufügen"
+msgstr "Durchsteckpad hinzufügen"
 
 #: pcbnew/tools/pcb_actions.cpp:1609
 msgid "Add an SMD Pad"
@@ -75083,7 +75087,7 @@ msgstr "Automatisch auf Footprint-Änderung zoomen"
 
 #: pcbnew/tools/pcb_actions.cpp:2335
 msgid "Switch to Component (F.Cu) layer"
-msgstr "Zur oberen Kupferlage bzw. Lötseite (F.Cu) wechseln"
+msgstr "Zur oberen Kupferlage bzw. Bestückungsseite (F.Cu) wechseln"
 
 #: pcbnew/tools/pcb_actions.cpp:2344
 msgid "Switch to Inner Layer 1"
