@@ -2496,18 +2496,9 @@ bool SYMBOL_EDIT_FRAME::addLibTableEntry( const wxString& aLibFile, LIBRARY_TABL
     LIBRARY_MANAGER&        manager = Pgm().GetLibraryManager();
     const ENV_VAR_MAP&      envVars = Pgm().GetLocalEnvVariables();
 
-    if( adapter->HasLibrary( libNickname ) )
-    {
-        wxString tmp;
-        int suffix = 1;
-
-        while( adapter->HasLibrary( libNickname ) )
-        {
-            tmp.Printf( "%s%d", fn.GetName(), suffix );
-            libNickname = tmp;
-            suffix += 1;
-        }
-    }
+    // Rows that failed to load still own their nickname
+    for( int suffix = 1; adapter->GetRow( libNickname ); ++suffix )
+        libNickname = wxString::Format( wxS( "%s%d" ), fn.GetName(), suffix );
 
     std::optional<LIBRARY_TABLE*> optTable = manager.Table( LIBRARY_TABLE_TYPE::SYMBOL, aScope );
     wxCHECK( optTable.has_value(), false );
@@ -2523,7 +2514,7 @@ bool SYMBOL_EDIT_FRAME::addLibTableEntry( const wxString& aLibFile, LIBRARY_TABL
                                                                                     : wxString( wxEmptyString ) );
 
     row->SetURI( normalizedPath );
-    row->SetType( SCH_IO_MGR::ShowType( SCH_IO_MGR::GuessPluginTypeFromLibPath( normalizedPath ) ) );
+    row->SetType( SCH_IO_MGR::ShowType( SCH_IO_MGR::SCH_KICAD ) );
 
     bool success = true;
 
