@@ -381,9 +381,10 @@ void DIALOG_MDW_DESIGN_RELEASE::startCheck()
                                        {
                                            if( !aCheckResult.IsOk() )
                                            {
-                                               // The commit that makes a revision does not need the parts checked
-                                               if( !revised )
-                                                   showReadiness( MDW_BASELINE_HOLD::NONE, wxEmptyString );
+                                               // The commit that makes a revision does not need the parts checked,
+                                               // but a malformed verdict may be a hold the commit must not skip
+                                               if( !revised && aCheckResult.error != MDW_ERROR_CODE::PROTOCOL )
+                                                   showReadiness( MDW_BASELINE_VERDICT() );
 
                                                setLine( m_summary,
                                                         wxString::Format( _( "Could not check the placed parts: %s" ),
@@ -392,11 +393,11 @@ void DIALOG_MDW_DESIGN_RELEASE::startCheck()
                                            }
 
                                            m_parts = aCheck.parts;
-                                           m_checks = aCheck.checks;
+                                           m_checks = aCheck.verdict.checks;
                                            m_checked = true;
 
                                            fill();
-                                           showReadiness( aCheck.hold, aCheck.holder );
+                                           showReadiness( aCheck.verdict );
 
                                            if( revised )
                                                startEcoCheck();
@@ -408,10 +409,10 @@ void DIALOG_MDW_DESIGN_RELEASE::startCheck()
 }
 
 
-void DIALOG_MDW_DESIGN_RELEASE::showReadiness( MDW_BASELINE_HOLD aHold, const wxString& aHolder )
+void DIALOG_MDW_DESIGN_RELEASE::showReadiness( const MDW_BASELINE_VERDICT& aVerdict )
 {
     // The source's hold is the one its release refuses on, so the dialog never offers a release it would refuse
-    m_readiness = MdwReleaseReadiness( DocumentEditorsDirty( m_frame->Kiway() ), m_state, aHold, aHolder,
+    m_readiness = MdwReleaseReadiness( DocumentEditorsDirty( m_frame->Kiway() ), m_state, aVerdict,
                                        m_source->Info().backend.checkin_model );
     updateControls();
 }
@@ -568,8 +569,8 @@ void DIALOG_MDW_DESIGN_RELEASE::setLine( wxStaticText* aLine, const wxString& aT
     if( aLine == m_reviewLine && m_reviewLink->IsShown() )
         width -= m_reviewLink->GetSize().x + FromDIP( 10 );
 
-    // Wrap rather than clip or widen the dialog when a reason runs long
-    aLine->SetLabel( aText );
+    // Wrap rather than clip or widen the dialog when a reason runs long. A backend's "&" is text, not a mnemonic
+    aLine->SetLabelText( aText );
     aLine->Wrap( width );
     Layout();
 }
@@ -584,8 +585,10 @@ void DIALOG_MDW_DESIGN_RELEASE::showPending()
         if( entry.kind != MDW_PENDING_KIND::DESIGN_BASELINE )
             continue;
 
-        AccumulateDescription( waiting, entry.change.display_id.IsEmpty() ? entry.change.change_id
-                                                                          : entry.change.display_id );
+        // Both ids are the backend's and only shown here
+        AccumulateDescription( waiting, MdwScrubBackendText( entry.change.display_id.IsEmpty()
+                                                                     ? entry.change.change_id
+                                                                     : entry.change.display_id ) );
     }
 
     // Advisory, since the backend decides whether another release may start while one waits
@@ -783,7 +786,7 @@ void DIALOG_MDW_DESIGN_RELEASE::updateControls()
         const int parts = static_cast<int>( m_parts.size() );
         wxString  summary = wxString::Format( wxPLURAL( "Releasing revision %s with %d placed part.",
                                                         "Releasing revision %s with %d placed parts.", parts ),
-                                              m_revisionLabel, parts );
+                                              MdwScrubBackendText( m_revisionLabel ), parts );
 
         if( blocking )
         {
@@ -1128,9 +1131,9 @@ void DIALOG_MDW_DESIGN_RELEASE::release()
                 }
 
                 m_parts = aCheck.parts;
-                m_checks = aCheck.checks;
+                m_checks = aCheck.verdict.checks;
                 fill();
-                showReadiness( aCheck.hold, aCheck.holder );
+                showReadiness( aCheck.verdict );
 
                 bool worse = m_checks.size() != shown.size();
 
@@ -1185,14 +1188,14 @@ void DIALOG_MDW_DESIGN_RELEASE::createBaseline()
                     wxString                  detail = MdwScrubBackendText( pending.reason );
 
                     if( !pending.url.IsEmpty() )
-                        detail << wxS( "\n" ) << pending.url;
+                        detail << wxS( "\n" ) << MdwScrubBackendText( pending.url );
 
                     DisplayInfoMessage( this,
                                         pending.display_id.IsEmpty()
                                                 ? wxString( _( "The release is waiting for approval." ) )
                                                 : wxString::Format( _( "The release is waiting for approval "
                                                                        "in %s." ),
-                                                                    pending.display_id ),
+                                                                    MdwScrubBackendText( pending.display_id ) ),
                                         detail );
                 }
                 else

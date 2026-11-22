@@ -53,9 +53,8 @@ enum class MDW_BASELINE_HOLD
 {
     NONE        = 0,
     UNCOMMITTED = 1,            ///< The project has changes no revision holds
-    DETACHED    = 2,            ///< The project is on no branch
-    NO_REMOTE   = 3,            ///< The project has nowhere to share a release
-    LOCKED      = 4             ///< Another user has the project checked out
+    LOCKED      = 2,            ///< Another user has the project checked out
+    BACKEND     = 3             ///< A condition of the backend's own, stated by the verdict's hold_message
 };
 
 /// What the source owning a placed member knows about it
@@ -105,7 +104,8 @@ struct MDW_BASELINE_VERDICT
 {
     std::vector<MDW_BASELINE_CHECK> checks; ///< One per part, in order
     MDW_BASELINE_HOLD               hold = MDW_BASELINE_HOLD::NONE;
-    wxString                        holder; ///< Display name of the user holding a LOCKED project
+    wxString                        holder;       ///< Display name of the user holding a LOCKED project
+    wxString                        hold_message; ///< The backend's sentence for a BACKEND hold
 };
 
 /// Read a CheckBaseline reply for aCount request parts, false when it is malformed

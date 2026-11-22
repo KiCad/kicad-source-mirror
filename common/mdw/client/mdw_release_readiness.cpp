@@ -22,8 +22,8 @@
 #include <wx/intl.h>
 
 
-MDW_RELEASE_READINESS MdwReleaseReadiness( bool aDirtyEditors, const MDW_PROJECT_STATE& aState, MDW_BASELINE_HOLD aHold,
-                                           const wxString& aHolder, MDW_CHECKIN_MODEL aModel )
+MDW_RELEASE_READINESS MdwReleaseReadiness( bool aDirtyEditors, const MDW_PROJECT_STATE& aState,
+                                           const MDW_BASELINE_VERDICT& aVerdict, MDW_CHECKIN_MODEL aModel )
 {
     const bool workingCopy = aModel == MDW_CHECKIN_MODEL::WORKING_COPY;
 
@@ -38,18 +38,15 @@ MDW_RELEASE_READINESS MdwReleaseReadiness( bool aDirtyEditors, const MDW_PROJECT
     }
 
     // No step here clears another user's checkout, so it comes before them all
-    if( aHold == MDW_BASELINE_HOLD::LOCKED )
+    if( aVerdict.hold == MDW_BASELINE_HOLD::LOCKED )
     {
         return { MDW_RELEASE_STEP::LOCKED, MDW_RELEASE_ACTION::NONE,
-                 wxString::Format( _( "Locked by %s." ), aHolder ) };
+                 wxString::Format( _( "Locked by %s." ), aVerdict.holder ) };
     }
 
-    // A commit made on no branch could not be shared, so the branch comes before the commit
-    if( aHold == MDW_BASELINE_HOLD::DETACHED )
-    {
-        return { MDW_RELEASE_STEP::NOT_ON_BRANCH, MDW_RELEASE_ACTION::NONE,
-                 _( "The project is not on a branch. Switch to a branch to release the design." ) };
-    }
+    // The source orders its own holds, and one it reports may make a commit made here unshareable
+    if( aVerdict.hold == MDW_BASELINE_HOLD::BACKEND )
+        return { MDW_RELEASE_STEP::BACKEND, MDW_RELEASE_ACTION::NONE, aVerdict.hold_message };
 
     // Without a base the files on disk are not a revision the source holds
     if( aState.base_revision_id.IsEmpty() )
@@ -59,19 +56,13 @@ MDW_RELEASE_READINESS MdwReleaseReadiness( bool aDirtyEditors, const MDW_PROJECT
                              : _( "The design is not checked in yet. Check it in before releasing." ) };
     }
 
-    if( aHold == MDW_BASELINE_HOLD::UNCOMMITTED || aState.locally_modified )
+    if( aVerdict.hold == MDW_BASELINE_HOLD::UNCOMMITTED || aState.locally_modified )
     {
         return { MDW_RELEASE_STEP::COMMIT, MDW_RELEASE_ACTION::COMMIT,
                  workingCopy ? _( "The design has changes that are not committed yet. Commit and push them "
                                   "before releasing." )
                              : _( "The design has changes that are not checked in yet. Check them in before "
                                   "releasing." ) };
-    }
-
-    if( aHold == MDW_BASELINE_HOLD::NO_REMOTE )
-    {
-        return { MDW_RELEASE_STEP::NO_REMOTE, MDW_RELEASE_ACTION::NONE,
-                 _( "The project has no remote to share a release through. Add one to release the design." ) };
     }
 
     return { MDW_RELEASE_STEP::READY, MDW_RELEASE_ACTION::RELEASE, _( "The design is ready to release." ) };

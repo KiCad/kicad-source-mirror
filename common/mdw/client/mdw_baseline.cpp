@@ -31,6 +31,7 @@
 #include <api/mdw/backend_revisions.pb.h>
 #include <kiid.h>
 
+#include <algorithm>
 #include <utility>
 
 namespace mdw = kiapi::mdw;
@@ -116,6 +117,28 @@ bool oneEach( const T& aRows, size_t aExpected )
     return static_cast<size_t>( aRows.size() ) == aExpected;
 }
 
+
+// White space, default-ignorables and the cut marker U+2026, all in the BMP so UTF-16 and UTF-32 builds agree
+bool showsNothing( wxUniChar aChar )
+{
+    static constexpr std::pair<wxUint32, wxUint32> NOTHING[] = {
+        { 0x0009, 0x000D }, { 0x0020, 0x0020 }, { 0x0085, 0x0085 }, { 0x00A0, 0x00A0 }, { 0x00AD, 0x00AD },
+        { 0x034F, 0x034F }, { 0x115F, 0x1160 }, { 0x1680, 0x1680 }, { 0x17B4, 0x17B5 }, { 0x180B, 0x180F },
+        { 0x2000, 0x200F }, { 0x2026, 0x2026 }, { 0x2028, 0x202F }, { 0x205F, 0x206F }, { 0x3000, 0x3000 },
+        { 0x3164, 0x3164 }, { 0xFE00, 0xFE0F }, { 0xFEFF, 0xFEFF }, { 0xFFA0, 0xFFA0 }, { 0xFFF0, 0xFFF8 }
+    };
+
+    const wxUint32 code = aChar.GetValue();
+
+    for( const auto& [first, last] : NOTHING )
+    {
+        if( code >= first && code <= last )
+            return true;
+    }
+
+    return false;
+}
+
 } // namespace
 
 
@@ -150,8 +173,16 @@ bool MdwReadBaselineVerdict( const kiapi::mdw::CheckBaselineReply& aReply, size_
     if( aReply.hold() == mdw::HOLD_UNKNOWN || !mdw::BaselineHold_IsValid( aReply.hold() ) )
         return false;
 
+    const wxString message = MdwScrubBackendText( MdwFromUtf8( aReply.hold_message() ) );
+    const bool     blank = std::all_of( message.begin(), message.end(), showsNothing );
+
+    // A backend hold's text is all the user learns of what to clear, and any text on another hold contradicts it
+    if( aReply.hold() == mdw::HOLD_BACKEND ? blank : !aReply.hold_message().empty() )
+        return false;
+
     aVerdict.hold = MdwFromProto( aReply.hold() );
-    aVerdict.holder = wxString::FromUTF8( aReply.holder() );
+    aVerdict.holder = MdwScrubBackendText( MdwFromUtf8( aReply.holder() ) );
+    aVerdict.hold_message = message;
     return true;
 }
 

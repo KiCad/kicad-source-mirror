@@ -292,6 +292,7 @@ void serveRevisions( MDW_BACKEND_SERVER& aServer, const MDW_LIFECYCLE_HOOKS& aHo
 
                             aReply.set_hold( source.hold );
                             aReply.set_holder( source.holder );
+                            aReply.set_hold_message( source.hold_message );
                             return MdwOk();
                         } );
             } );

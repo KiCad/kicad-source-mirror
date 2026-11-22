@@ -140,17 +140,17 @@ enum BaselineHold
   HOLD_UNKNOWN     = 0;
   HOLD_NONE        = 1;
   HOLD_UNCOMMITTED = 2; // The project has changes no revision holds
-  HOLD_DETACHED    = 3; // The project is on no branch
-  HOLD_NO_REMOTE   = 4; // The project has nowhere to share a release
-  HOLD_LOCKED      = 5; // Another user has the project checked out
+  HOLD_LOCKED      = 3; // Another user has the project checked out
+  HOLD_BACKEND     = 4; // A condition of the backend's own, which hold_message states and only the user can clear
 }
 
 // One check per request part, in request order
 message CheckBaselineReply
 {
-  repeated PlacedPartCheck parts  = 1;
-  BaselineHold             hold   = 2; // The first hold, in the order the user must clear them
-  string                   holder = 3; // Display name of the user holding a HOLD_LOCKED project
+  repeated PlacedPartCheck parts        = 1;
+  BaselineHold             hold         = 2; // The first hold, in the order the user must clear them
+  string                   holder       = 3; // Display name of the user holding a HOLD_LOCKED project
+  string                   hold_message = 4; // Display text for HOLD_BACKEND, required there and empty otherwise
 }
 
 // Why parts[part_index] may be released as placed despite its check

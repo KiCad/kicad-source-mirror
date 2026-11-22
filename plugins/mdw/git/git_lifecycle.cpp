@@ -119,6 +119,21 @@ ws::Revision baselineRevision( const MDW_GIT_RELEASE& aRelease )
     return revision;
 }
 
+
+const char NOT_ON_BRANCH[] = "The project is not on a branch. Switch to a branch to release the design.";
+const char NO_REMOTE[] = "The project has no remote to share a release through. Add one to release the design.";
+
+
+/// Hold aOut for a reason only git has, stated in aText, which a create also refuses with aCode
+void gitHold( MDW_BASELINE_SOURCE& aOut, bool aCreating, ws::WorkspaceErrorCode aCode, const char* aText )
+{
+    aOut.hold = mdw::HOLD_BACKEND;
+    aOut.hold_message = aText;
+
+    if( aCreating )
+        aOut.held = MdwFail( aCode, aText );
+}
+
 } // namespace
 
 
@@ -465,7 +480,11 @@ ws::WorkspaceError MDW_GIT_LIFECYCLE::BaselineSource( const std::string& aItemId
     // A design no commit holds waits only for its first, which an unborn head still puts on a branch
     if( !newest || aItemId.empty() )
     {
-        aOut.hold = KIGIT_COMMON( repo.Handle() ).IsHeadDetached() ? mdw::HOLD_DETACHED : mdw::HOLD_UNCOMMITTED;
+        if( KIGIT_COMMON( repo.Handle() ).IsHeadDetached() )
+            gitHold( aOut, aCreating, ws::WE_INVALID_STATE_TRANSITION, NOT_ON_BRANCH );
+        else
+            aOut.hold = mdw::HOLD_UNCOMMITTED;
+
         return MdwOk();
     }
 
@@ -489,7 +508,7 @@ ws::WorkspaceError MDW_GIT_LIFECYCLE::BaselineSource( const std::string& aItemId
     // Checked in the order the user must clear them, since a commit on no branch could not be shared
     if( common.IsHeadDetached() || repo.HeadOid().empty() )
     {
-        aOut.hold = mdw::HOLD_DETACHED;
+        gitHold( aOut, aCreating, ws::WE_INVALID_STATE_TRANSITION, NOT_ON_BRANCH );
     }
     else
     {
@@ -502,28 +521,11 @@ ws::WorkspaceError MDW_GIT_LIFECYCLE::BaselineSource( const std::string& aItemId
         if( !changes->empty() )
             aOut.hold = mdw::HOLD_UNCOMMITTED;
         else if( !repo.HasRemote() )
-            aOut.hold = mdw::HOLD_NO_REMOTE;
+            gitHold( aOut, aCreating, ws::WE_NOT_SUPPORTED, NO_REMOTE );
     }
 
-    if( !aCreating )
-        return MdwOk();
-
-    switch( aOut.hold )
-    {
-    case mdw::HOLD_DETACHED:
-        aOut.held = MdwFail( ws::WE_INVALID_STATE_TRANSITION, "The project is not on a branch" );
-        break;
-
-    case mdw::HOLD_UNCOMMITTED:
+    if( aCreating && aOut.hold == mdw::HOLD_UNCOMMITTED )
         aOut.held = MdwFail( ws::WE_VERSION_CONFLICT, "The project has changes to commit before releasing it" );
-        break;
-
-    case mdw::HOLD_NO_REMOTE:
-        aOut.held = MdwFail( ws::WE_NOT_SUPPORTED, "The project has no remote to share a release through" );
-        break;
-
-    default: break;
-    }
 
     return MdwOk();
 }

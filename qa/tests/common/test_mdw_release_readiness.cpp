@@ -26,7 +26,7 @@ BOOST_AUTO_TEST_SUITE( MdwReleaseReadinessTests )
 
 
 // One step at a time, in the order the user must take them
-BOOST_AUTO_TEST_CASE( ReadinessOrdersSaveLockBranchCommit )
+BOOST_AUTO_TEST_CASE( ReadinessOrdersSaveLockBackendCommit )
 {
     for( bool dirty : { false, true } )
     {
@@ -34,9 +34,8 @@ BOOST_AUTO_TEST_CASE( ReadinessOrdersSaveLockBranchCommit )
         {
             for( bool baseKnown : { false, true } )
             {
-                for( MDW_BASELINE_HOLD hold :
-                     { MDW_BASELINE_HOLD::NONE, MDW_BASELINE_HOLD::UNCOMMITTED, MDW_BASELINE_HOLD::DETACHED,
-                       MDW_BASELINE_HOLD::NO_REMOTE, MDW_BASELINE_HOLD::LOCKED } )
+                for( MDW_BASELINE_HOLD hold : { MDW_BASELINE_HOLD::NONE, MDW_BASELINE_HOLD::UNCOMMITTED,
+                                                MDW_BASELINE_HOLD::BACKEND, MDW_BASELINE_HOLD::LOCKED } )
                 {
                     MDW_PROJECT_STATE state;
                     state.locally_modified = modified;
@@ -55,9 +54,9 @@ BOOST_AUTO_TEST_CASE( ReadinessOrdersSaveLockBranchCommit )
                         step = MDW_RELEASE_STEP::LOCKED;
                         action = MDW_RELEASE_ACTION::NONE;
                     }
-                    else if( hold == MDW_BASELINE_HOLD::DETACHED )
+                    else if( hold == MDW_BASELINE_HOLD::BACKEND )
                     {
-                        step = MDW_RELEASE_STEP::NOT_ON_BRANCH;
+                        step = MDW_RELEASE_STEP::BACKEND;
                         action = MDW_RELEASE_ACTION::NONE;
                     }
                     else if( hold == MDW_BASELINE_HOLD::UNCOMMITTED || modified || !baseKnown )
@@ -65,14 +64,14 @@ BOOST_AUTO_TEST_CASE( ReadinessOrdersSaveLockBranchCommit )
                         step = MDW_RELEASE_STEP::COMMIT;
                         action = MDW_RELEASE_ACTION::COMMIT;
                     }
-                    else if( hold == MDW_BASELINE_HOLD::NO_REMOTE )
-                    {
-                        step = MDW_RELEASE_STEP::NO_REMOTE;
-                        action = MDW_RELEASE_ACTION::NONE;
-                    }
+
+                    MDW_BASELINE_VERDICT verdict;
+                    verdict.hold = hold;
+                    verdict.holder = wxS( "carol" );
+                    verdict.hold_message = wxS( "Held." );
 
                     MDW_RELEASE_READINESS readiness =
-                            MdwReleaseReadiness( dirty, state, hold, wxS( "carol" ), MDW_CHECKIN_MODEL::WORKING_COPY );
+                            MdwReleaseReadiness( dirty, state, verdict, MDW_CHECKIN_MODEL::WORKING_COPY );
 
                     BOOST_TEST_CONTEXT( "dirty " << dirty << " modified " << modified << " base " << baseKnown
                                                  << " hold " << static_cast<int>( hold ) )
@@ -82,6 +81,8 @@ BOOST_AUTO_TEST_CASE( ReadinessOrdersSaveLockBranchCommit )
                         BOOST_CHECK( !readiness.summary.IsEmpty() );
                         BOOST_CHECK( readiness.summary.Contains( wxS( "carol" ) )
                                      == ( step == MDW_RELEASE_STEP::LOCKED ) );
+                        BOOST_CHECK( readiness.summary.Contains( wxS( "Held." ) )
+                                     == ( step == MDW_RELEASE_STEP::BACKEND ) );
                     }
                 }
             }

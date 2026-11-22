@@ -101,6 +101,43 @@ BOOST_AUTO_TEST_CASE( UnclearBaselineVerdictIsMalformed )
 }
 
 
+// A backend's own hold is shown as it wrote it, and one with nothing to show has not cleared the release
+BOOST_AUTO_TEST_CASE( BackendHoldCarriesItsText )
+{
+    kiapi::mdw::CheckBaselineReply reply;
+    reply.add_parts()->set_severity( kiapi::mdw::SEV_NONE );
+    reply.set_hold( kiapi::mdw::HOLD_BACKEND );
+    reply.set_hold_message( "The project is on no branch." );
+
+    MDW_BASELINE_VERDICT verdict;
+    BOOST_REQUIRE( MdwReadBaselineVerdict( reply, 1, verdict ) );
+    BOOST_CHECK( verdict.hold_message == wxS( "The project is on no branch." ) );
+
+    // Zero-width characters show nothing either
+    reply.set_hold_message( "\xE2\x80\x8B\xEF\xBB\xBF" );
+    BOOST_CHECK( !MdwReadBaselineVerdict( reply, 1, verdict ) );
+
+    // Any text on a hold that is not the backend's contradicts it
+    reply.set_hold( kiapi::mdw::HOLD_NONE );
+    reply.set_hold_message( "\x1b[0m" );
+    BOOST_CHECK( !MdwReadBaselineVerdict( reply, 1, verdict ) );
+}
+
+
+// The holder's name is only shown, so it may not show a credential
+BOOST_AUTO_TEST_CASE( BaselineHolderIsScrubbed )
+{
+    kiapi::mdw::CheckBaselineReply reply;
+    reply.add_parts()->set_severity( kiapi::mdw::SEV_NONE );
+    reply.set_hold( kiapi::mdw::HOLD_LOCKED );
+    reply.set_holder( "https://dave:qa-secret@cad.example/u" );
+
+    MDW_BASELINE_VERDICT verdict;
+    BOOST_REQUIRE( MdwReadBaselineVerdict( reply, 1, verdict ) );
+    BOOST_CHECK( !verdict.holder.Contains( wxS( "qa-secret" ) ) );
+}
+
+
 BOOST_AUTO_TEST_CASE( MissingSourceTakesTheAnsweringLocator )
 {
     kiapi::workspace::ItemRef own;

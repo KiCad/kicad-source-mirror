@@ -64,7 +64,8 @@ struct MDW_BASELINE_SOURCE
     /// Every call fills it, so the release dialog and a create refusal never disagree
     kiapi::mdw::BaselineHold hold = kiapi::mdw::HOLD_NONE;
 
-    std::string holder; ///< Display name of the user holding a HOLD_LOCKED item
+    std::string holder;       ///< Display name of the user holding a HOLD_LOCKED item
+    std::string hold_message; ///< Display text for HOLD_BACKEND, which the client shows as written
 };
 
 /// A baseline request that passed every check, ready for the store to record

@@ -140,9 +140,7 @@ struct DESIGN_CHECK_RUN : OP_FAN, std::enable_shared_from_this<DESIGN_CHECK_RUN>
                 projectRef, revisionId, parts,
                 [self = shared_from_this()]( const MDW_RESULT& aResult, const MDW_BASELINE_VERDICT& aVerdict )
                 {
-                    self->result.checks = aVerdict.checks;
-                    self->result.hold = aVerdict.hold;
-                    self->result.holder = aVerdict.holder;
+                    self->result.verdict = aVerdict;
                     self->Finish( aResult );
                 } ) );
     }

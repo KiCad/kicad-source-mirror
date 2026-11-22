@@ -68,7 +68,7 @@ private:
     void     startCheck();
 
     /// Name the next step, from the editors, the project state and what the source said it would refuse on
-    void     showReadiness( MDW_BASELINE_HOLD aHold, const wxString& aHolder );
+    void     showReadiness( const MDW_BASELINE_VERDICT& aVerdict );
     bool     workingCopy() const;
 
     void     startReviewCheck();

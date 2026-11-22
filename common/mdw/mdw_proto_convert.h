@@ -293,14 +293,13 @@ inline MDW_SEVERITY MdwFromProto( kiapi::mdw::Severity aSeverity )
 }
 
 
-/// An unset or unknown hold reads as LOCKED, the one hold no release step clears
+/// An unset or unknown hold reads as LOCKED, which no release step clears
 inline MDW_BASELINE_HOLD MdwFromProto( kiapi::mdw::BaselineHold aHold )
 {
     switch( aHold )
     {
     case kiapi::mdw::HOLD_UNCOMMITTED: return MDW_BASELINE_HOLD::UNCOMMITTED;
-    case kiapi::mdw::HOLD_DETACHED:    return MDW_BASELINE_HOLD::DETACHED;
-    case kiapi::mdw::HOLD_NO_REMOTE:   return MDW_BASELINE_HOLD::NO_REMOTE;
+    case kiapi::mdw::HOLD_BACKEND:     return MDW_BASELINE_HOLD::BACKEND;
     case kiapi::mdw::HOLD_NONE:        return MDW_BASELINE_HOLD::NONE;
     case kiapi::mdw::HOLD_LOCKED:
     case kiapi::mdw::HOLD_UNKNOWN:

@@ -31,9 +31,8 @@ enum class MDW_RELEASE_STEP
 {
     SAVE,          ///< An editor holds changes the release would not include
     LOCKED,        ///< Another user has the project checked out
-    NOT_ON_BRANCH, ///< A commit made here would belong to no branch
+    BACKEND,       ///< The project source holds the release for a reason of its own
     COMMIT,        ///< The files differ from the revision a release would name
-    NO_REMOTE,     ///< The project has nowhere to share a release
     READY
 };
 
@@ -58,12 +57,11 @@ struct MDW_RELEASE_READINESS
  *
  * @param aDirtyEditors The schematic or board editor holds unsaved changes.
  * @param aState Where the project stands against its design source.
- * @param aHold What the project source's baseline check said a release would be refused on.
- * @param aHolder Who holds a LOCKED project, by display name.
+ * @param aVerdict The project source's baseline check, whose hold names what a release would be refused on.
  * @param aModel How the project source takes changes, which names the step that puts them in a revision.
  */
 KICOMMON_API MDW_RELEASE_READINESS MdwReleaseReadiness( bool aDirtyEditors, const MDW_PROJECT_STATE& aState,
-                                                        MDW_BASELINE_HOLD aHold, const wxString& aHolder,
-                                                        MDW_CHECKIN_MODEL aModel );
+                                                        const MDW_BASELINE_VERDICT& aVerdict,
+                                                        MDW_CHECKIN_MODEL           aModel );
 
 #endif // MDW_RELEASE_READINESS_H

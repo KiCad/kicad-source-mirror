@@ -80,10 +80,8 @@ struct MDW_DESIGN_PART
 
 struct MDW_DESIGN_CHECK
 {
-    std::vector<MDW_DESIGN_PART>    parts;  ///< With owner_facts attached, ready for Create
-    std::vector<MDW_BASELINE_CHECK> checks; ///< One per part, in order
-    MDW_BASELINE_HOLD               hold = MDW_BASELINE_HOLD::NONE;
-    wxString                        holder; ///< Display name of the user holding a LOCKED project
+    std::vector<MDW_DESIGN_PART> parts;   ///< With owner_facts attached, ready for Create
+    MDW_BASELINE_VERDICT         verdict; ///< Its checks hold one per part, in order
 };
 
 /**

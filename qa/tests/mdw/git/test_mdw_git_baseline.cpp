@@ -227,6 +227,7 @@ public:
 
         BOOST_REQUIRE( m_backend->CallSync( request, reply, 8000 ).IsOk() );
         BOOST_CHECK_EQUAL( reply.parts_size(), 1 );
+        m_holdMessage = reply.hold_message();
         return reply.hold();
     }
 
@@ -235,6 +236,7 @@ public:
     KIGIT::GitRepositoryPtr                 m_repo;
     std::unique_ptr<MDW_BACKEND_SUPERVISOR> m_supervisor;
     std::shared_ptr<MDW_BACKEND>            m_backend;
+    std::string                             m_holdMessage;
 };
 
 
@@ -477,11 +479,12 @@ BOOST_FIXTURE_TEST_CASE( CheckReportsTheHoldReleaseRefusesOn, PROJECT_REPO_FIXTU
     git_oid oid;
     BOOST_REQUIRE_EQUAL( git_oid_fromstr( &oid, head.c_str() ), GIT_OK );
     BOOST_REQUIRE_EQUAL( git_repository_set_head_detached( m_repo.get(), &oid ), GIT_OK );
-    BOOST_CHECK_EQUAL( Hold( "ctrl-board.kicad_pro" ), mdw::HOLD_DETACHED );
+    BOOST_CHECK_EQUAL( Hold( "ctrl-board.kicad_pro" ), mdw::HOLD_BACKEND );
+    BOOST_CHECK_NE( m_holdMessage.find( "not on a branch" ), std::string::npos );
     BOOST_REQUIRE_EQUAL( git_repository_set_head( m_repo.get(), "refs/heads/main" ), GIT_OK );
 
     BOOST_REQUIRE_EQUAL( git_remote_delete( m_repo.get(), "origin" ), GIT_OK );
-    BOOST_CHECK_EQUAL( Hold( "ctrl-board.kicad_pro" ), mdw::HOLD_NO_REMOTE );
+    BOOST_CHECK_EQUAL( Hold( "ctrl-board.kicad_pro" ), mdw::HOLD_BACKEND );
 }
 
 
