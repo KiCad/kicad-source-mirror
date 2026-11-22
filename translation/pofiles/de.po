@@ -35,7 +35,7 @@ msgstr ""
 "Project-Id-Version: KiCad i18n Deutsch\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:00-0700\n"
-"PO-Revision-Date: 2026-11-22 13:51+0000\n"
+"PO-Revision-Date: 2026-11-23 16:51+0000\n"
 "Last-Translator: \"Pferd O.\" <pferdob@users.noreply.hosted.weblate.org>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/kicad/v10/de/>\n"
 "Language: de\n"
@@ -162,7 +162,7 @@ msgstr "Netz %s\tNetzklasse %s"
 #: 3d-viewer/3d_canvas/eda_3d_canvas.cpp:1033
 #, c-format
 msgid "Pad %s\t"
-msgstr "Anschluß %s\t"
+msgstr "Pad %s\t"
 
 #: 3d-viewer/3d_canvas/eda_3d_canvas.cpp:1064
 #, c-format
@@ -667,11 +667,11 @@ msgstr "Metallisierte Bohrungen von Durchkontaktierungen und Vias anzeigen"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:60
 msgid "Show front copper / surface finish color"
-msgstr "Zeige vordere Kupfer- / Oberflächenbeschichtungsfarbe"
+msgstr "Farbe für vorderes Kupfer / Oberflächenveredelung anzeigen"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:61
 msgid "Show back copper / surface finish color"
-msgstr "Zeige hintere Kupfer- / Oberflächenbeschichtungsfarbe"
+msgstr "Farbe für hinteres Kupfer / Oberflächenveredelung anzeigen"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:62
 msgid "Adhesive"
@@ -2401,7 +2401,7 @@ msgstr "Designblock \"%s\" existiert nicht."
 #: common/design_block_io.cpp:370
 #, c-format
 msgid "Design block metadata file '%s' could not be read."
-msgstr "Designblock Metadatendatei \"%s\" konnte nicht gelesen werden."
+msgstr "Designblock-Metadatendatei \"%s\" konnte nicht gelesen werden."
 
 #: common/design_block_io.cpp:397
 msgid "Design block does not have a valid library ID."
@@ -2448,7 +2448,7 @@ msgstr "Fehler beim Speichern der Designblock-Metadaten \"%s\": %s"
 #: common/design_block_io.cpp:505
 #, c-format
 msgid "Design block metadata file '%s' could not be saved."
-msgstr "Designblock Metadatendatei \"%s\" konnte nicht gespeichert werden."
+msgstr "Designblock-Metadatendatei \"%s\" konnte nicht gespeichert werden."
 
 #: common/design_block_io.cpp:525
 #, c-format
@@ -9003,7 +9003,7 @@ msgstr "Schaltplan: PDF exportieren"
 
 #: common/jobs/job_export_sch_pythonbom.cpp:35
 msgid "Schematic PythonBOM export"
-msgstr "Schaltplan: Pythonstücklistenexport"
+msgstr "Schaltplan: Python-Stücklistenexport"
 
 #: common/jobs/job_pcb_drc.cpp:42
 msgid "Perform DRC"
@@ -9238,7 +9238,7 @@ msgstr "Schaltplannamen"
 
 #: common/layer_id.cpp:97
 msgid "Sheet fields"
-msgstr "Schaltplanfelder"
+msgstr "Schaltplanblattfelder"
 
 #: common/layer_id.cpp:98
 msgid "Sheet file names"
@@ -12961,8 +12961,8 @@ msgid ""
 "Hierarchical label '%s' in root sheet cannot be connected to non-existent "
 "parent sheet"
 msgstr ""
-"Hierarchischer Bezeichner \"%s\" im Hauptschaltplanblatt kann nicht zu nicht-"
-"vorhandenem übergeordneten Schaltplanblatt verbunden werden"
+"Hierarchischer Bezeichner \"%s\" im Hauptschaltplanblatt kann nicht mit "
+"nicht vorhandenem übergeordnetem Schaltplanblatt verbunden werden"
 
 #: eeschema/connection_graph.cpp:4826
 #, c-format
@@ -13521,7 +13521,7 @@ msgstr "Symbole aktualisieren, die mit Wert übereinstimmen:"
 
 #: eeschema/dialogs/dialog_change_symbols_base.cpp:46
 msgid "Update symbols matching library identifier:"
-msgstr "Symbole mit Bibliotheks-ID aktualisieren :"
+msgstr "Symbole mit Bibliotheks-ID aktualisieren:"
 
 #: eeschema/dialogs/dialog_change_symbols_base.cpp:79
 msgid "New library identifier:"
@@ -14150,8 +14150,8 @@ msgstr "Externer Simulator nicht gefunden"
 msgid ""
 "Note: command line is usually: <tt>&lt;path to SPICE binary&gt; \"%I\"</tt>"
 msgstr ""
-"Beachte: Befehlszeile ist üblicherweise: <tt>&lt;Pfad zu Spice-Programm&gt; "
-"\"%l\"</tt>"
+"Hinweis: Die Befehlszeile lautet üblicherweise: <tt>&lt;Pfad zum Spice-"
+"Programm&gt; \"%I\"</tt>"
 
 #: eeschema/dialogs/dialog_export_netlist.cpp:691
 msgid "external simulator has the wrong format or architecture"
@@ -20241,7 +20241,7 @@ msgstr "Interaktive Platzierung"
 
 #: eeschema/import_gfx/dialog_import_gfx_sch_base.cpp:55
 msgid "At"
-msgstr "an"
+msgstr "An"
 
 #: eeschema/import_gfx/dialog_import_gfx_sch_base.cpp:74
 #: pcbnew/import_gfx/dialog_import_graphics_base.cpp:115
@@ -21778,9 +21778,9 @@ msgid ""
 "parts library. If none specified it is assumed to be 'symbol.csa' in the "
 "same folder."
 msgstr ""
-"Pfad zum CADSTAR-Schemaarchiv (*.csa), das zu dieser CADSTAR-"
-"Bauteilbibliothek gehört. Sofern kein Pfad angegeben ist, wird angenommen, "
-"dass \"symbol.csa\" im gleichen Verzeichnis existiert."
+"Pfad zur CADSTAR-Schaltplanarchivdatei (*.csa), die zu dieser CADSTAR-"
+"Bauteilbibliothek gehört. Sofern keine angegeben ist, wird \"symbol.csa\" im "
+"gleichen Verzeichnis angenommen."
 
 #: eeschema/sch_io/cadstar/sch_io_cadstar_archive.cpp:232
 msgid ""
@@ -21801,7 +21801,7 @@ msgstr ""
 
 #: eeschema/sch_io/cadstar/sch_io_cadstar_archive.h:55
 msgid "CADSTAR Schematic Archive files"
-msgstr "CADSTAR Schaltplanarchivdateien"
+msgstr "CADSTAR-Schaltplanarchiv-Dateien"
 
 #: eeschema/sch_io/cadstar/sch_io_cadstar_archive.h:61
 msgid "CADSTAR Parts Library files"
@@ -22280,7 +22280,7 @@ msgstr "Ungültiges Namenssuffix für Symboleinheit %s"
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.cpp:520
 #, c-format
 msgid "Invalid symbol unit number %s"
-msgstr "Ungültige Symboleinheitnummer %s"
+msgstr "Ungültige Symboleinheitsnummer %s"
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.cpp:528
 #, c-format
@@ -25233,7 +25233,7 @@ msgstr " (Amplitude)"
 #: eeschema/sim/simulator_frame_ui.cpp:304
 #, c-format
 msgid "Fourier Analysis of %s"
-msgstr "Fourieranalysis von %s"
+msgstr "Fourieranalyse von %s"
 
 #: eeschema/sim/simulator_frame_ui.cpp:306
 msgid "Fourier Analyses of Multiple Signals"
@@ -29808,7 +29808,7 @@ msgstr "Datei \"%s\" wurde übersprungen (unbekannter Typ)."
 #: gerbview/files.cpp:637
 #, c-format
 msgid "<b>unzipped file %s read error</b>"
-msgstr "<b>entzippte Datei %s Lesefehler</b>"
+msgstr "<b>Lesefehler bei entpackter Datei %s</b>"
 
 #: gerbview/files.cpp:690
 msgid "Open Zip File"
@@ -30936,7 +30936,7 @@ msgstr "Ausgabepfad für Bericht"
 
 #: kicad/cli/command_pcb_export_drill.cpp:105
 msgid "Generate a file specifically for tenting"
-msgstr "Spez. Datei für Abdeckungen erzeugen"
+msgstr "Separate Datei für Abdeckungen erzeugen"
 
 #: kicad/cli/command_pcb_export_drill.cpp:110
 msgid "Valid options: pdf, gerberx2, ps, dxf, svg"
@@ -31076,7 +31076,7 @@ msgid ""
 "of this command will change in a future release."
 msgstr ""
 "Das Verhalten dieses Befehls ist ab KiCad 9.0 als veraltet gekennzeichnet. "
-"Das Standardverhalten wird sich in einer zuk. Version verändern."
+"Das Standardverhalten wird sich in einer zukünftigen Version ändern."
 
 #: kicad/cli/command_pcb_export_dxf.cpp:190
 #: kicad/cli/command_pcb_export_svg.cpp:202
@@ -32574,7 +32574,7 @@ msgstr "gEDA / Lepton EDA-Projekt ..."
 
 #: kicad/menubar.cpp:154
 msgid "Import gEDA or Lepton EDA schematic and PCB layout"
-msgstr "gEDA oder Lepton EDA-Schaltplan und -platinenlayout importieren"
+msgstr "gEDA oder Lepton EDA-Schaltplan und -Platinenlayout importieren"
 
 #: kicad/menubar.cpp:183
 msgid "Edit Advanced Config..."
@@ -32962,8 +32962,8 @@ msgid ""
 "Resources file hash doesn't match and will not be used. Repository may be "
 "corrupted."
 msgstr ""
-"Prüfsumme der Resourcendatei stimmt nicht. Letztere wird deshalb nicht "
-"benutzt. Das Repository könnte beschädigt sein."
+"Prüfsumme der Ressourcendatei stimmt nicht; die Datei wird nicht verwendet. "
+"Das Repository könnte beschädigt sein."
 
 #: kicad/pcm/pcm.cpp:815
 msgid "Local file"
@@ -34919,11 +34919,11 @@ msgid ""
 "\n"
 "Events that last for a few milliseconds or less."
 msgstr ""
-"Transienten Überspannungen infolge von:\n"
+"Transiente Überspannungen infolge von:\n"
 "\n"
-"- atmosphärische Störungen, die über das Stromnetz übertragen werden (z.B. "
+"- atmosphärischen Störungen, die über das Stromnetz übertragen werden (z.B. "
 "Blitzeinschlag),\n"
-"- Schaltvorgänge netzgebundener Lasten,\n"
+"- Schaltvorgängen netzgebundener Lasten,\n"
 "- externen Schaltungen,\n"
 "- Erzeugung innerhalb des Gerätes.\n"
 "\n"
@@ -35040,12 +35040,12 @@ msgid ""
 "Material group IIIa: 175 <= CTI < 400\n"
 "Material group IIIb: 100 <= CTI < 175"
 msgstr ""
-"Materialien mit hoher Kriechstromfestigkeit (CTI) bieten eine höhere "
-"Isolationsfestigkeit der Oberfläche.\n"
+"Materialien mit hoher Kriechstromfestigkeit (CTI) bieten eine bessere "
+"Isolation.\n"
 "\n"
 "Materialgruppe I: 600 <= CTI\n"
 "Materialgruppe II: 400 <= CTI < 600\n"
-"Materialgruppe IIIa: 175 <= CTI < 400 (Platinen)\n"
+"Materialgruppe IIIa: 175 <= CTI < 400\n"
 "Materialgruppe IIIb: 100 <= CTI < 175"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:200
@@ -36773,8 +36773,7 @@ msgstr "Z_gerade"
 #: pcb_calculator/transline_ident.cpp:375
 msgid "Even mode impedance (lines driven by common voltages)"
 msgstr ""
-"gleichförmige Taktimpedanz (Leitungen durch gemeinsame Spannungen "
-"angesteuert)"
+"Gleichtaktimpedanz (Leitungen durch gleichläufige Spannungen angesteuert)"
 
 #: pcb_calculator/transline_ident.cpp:344
 #: pcb_calculator/transline_ident.cpp:378
@@ -36785,7 +36784,7 @@ msgstr "Z_ungerade"
 #: pcb_calculator/transline_ident.cpp:379
 msgid "Odd mode impedance (lines driven by opposite (differential) voltages)"
 msgstr ""
-"gegenläufige Taktimpedanz (Leitungen durch gegen laufende Spannungen "
+"Gegentaktimpedanz (Leitungen durch gegenläufige (differentielle) Spannungen "
 "angesteuert)"
 
 #: pcb_calculator/transline_ident.cpp:399
@@ -36908,7 +36907,7 @@ msgstr "Footprints automatisch platzieren"
 
 #: pcbnew/board.cpp:1207 pcbnew/drc/drc_cache_generator.cpp:222
 msgid "Tessellating copper zones..."
-msgstr "Tesseliere Kupferzonen ..."
+msgstr "Tesselliere Kupferzonen ..."
 
 #: pcbnew/board.cpp:2563 pcbnew/board_statistics_report.cpp:604
 #: pcbnew/dialogs/dialog_board_statistics_base.cpp:79
@@ -37457,7 +37456,7 @@ msgstr "Datum"
 
 #: pcbnew/board_statistics_report.cpp:541
 msgid "Board name"
-msgstr "Platinennname"
+msgstr "Platinenname"
 
 #: pcbnew/board_statistics_report.cpp:551
 #: pcbnew/board_statistics_report.cpp:557 pcbnew/pad.cpp:1955
@@ -37493,7 +37492,7 @@ msgstr "Min. Bohrdurchmesser"
 
 #: pcbnew/board_statistics_report.cpp:577
 msgid "Board stackup thickness"
-msgstr "Platinen Lagenaufbaudicke"
+msgstr "Lagenaufbaudicke"
 
 #: pcbnew/board_statistics_report.cpp:581
 msgid "Front footprint area"
@@ -38281,7 +38280,7 @@ msgid ""
 "in the front prefix box if present"
 msgstr ""
 "Wenn diese Option aktiviert ist, wird das Vorderseiten-Präfix\n"
-"im Vorderseite-Präfixfeld entfernt, falls vorhanden"
+"im Vorderseiten-Präfixfeld entfernt, falls vorhanden"
 
 #: pcbnew/dialogs/dialog_board_reannotate_base.cpp:277
 msgid "Remove back prefix"
@@ -39089,7 +39088,7 @@ msgstr ""
 
 #: pcbnew/dialogs/dialog_dimension_properties.cpp:334
 msgid "Edit Dimension Properties"
-msgstr "Bemaßungseinstellungen"
+msgstr "Bemaßungseigenschaften bearbeiten"
 
 #: pcbnew/dialogs/dialog_dimension_properties_base.cpp:22
 msgid "Leader Format"
@@ -40001,7 +40000,7 @@ msgstr "TGZ"
 
 #: pcbnew/dialogs/dialog_export_step.cpp:168
 msgid "Non-unity scaled models:"
-msgstr "Nicht-Einheitsskalierte Modelle:"
+msgstr "Modelle mit Skalierung ungleich 1:"
 
 #: pcbnew/dialogs/dialog_export_step.cpp:170
 msgid ""
@@ -40230,7 +40229,7 @@ msgstr "Zonen auf externen Kupferlagen exportieren."
 
 #: pcbnew/dialogs/dialog_export_step_base.cpp:145
 msgid "Export inner conductor layers"
-msgstr "Kupferinnnenlagen exportieren"
+msgstr "Kupferinnenlagen exportieren"
 
 #: pcbnew/dialogs/dialog_export_step_base.cpp:148
 msgid "Fuse shapes (time consuming)"
@@ -41349,7 +41348,7 @@ msgstr "Gerber X2"
 
 #: pcbnew/dialogs/dialog_gendrill_base.cpp:93
 msgid "Generate tenting layers"
-msgstr "Erzeuge Abdeckungslagen"
+msgstr "Abdeckungslagen erzeugen"
 
 #: pcbnew/dialogs/dialog_gendrill_base.cpp:107
 msgid "Generate map:"
@@ -41889,7 +41888,7 @@ msgstr "Nach Lage:"
 
 #: pcbnew/dialogs/dialog_global_edit_text_and_graphics_base.cpp:104
 msgid "By parent footprint library link:"
-msgstr "Nach Footprintbliotheksverknüpfung:"
+msgstr "Nach Footprintbibliotheksverknüpfung:"
 
 #: pcbnew/dialogs/dialog_global_edit_text_and_graphics_base.cpp:125
 #: pcbnew/dialogs/dialog_global_edit_tracks_and_vias_base.cpp:161
@@ -44016,7 +44015,7 @@ msgstr "Hintergrundstil:"
 
 #: pcbnew/dialogs/dialog_render_job_base.cpp:100
 msgid "Procedural textures"
-msgstr "Prozeduale Texturen"
+msgstr "Prozedurale Texturen"
 
 #: pcbnew/dialogs/dialog_render_job_base.cpp:104
 msgid "Add floor"
@@ -44546,7 +44545,7 @@ msgstr "Zielversatz: "
 
 #: pcbnew/dialogs/dialog_tuning_pattern_properties.cpp:60
 msgid "Target Skew Delay: "
-msgstr "Zielversatzverzögerung: "
+msgstr "Zielverzögerungsversatz: "
 
 #: pcbnew/dialogs/dialog_tuning_pattern_properties.cpp:132
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2238
@@ -45106,8 +45105,8 @@ msgid ""
 "%s: Text size is incorrect.\n"
 "Size must be between %s and %s"
 msgstr ""
-"%s: Ungültige Schriftgrösse.\n"
-"Die Schriftgrösse muss zwischen %s und %s liegen"
+"%s: Ungültige Schriftgröße.\n"
+"Die Schriftgröße muss zwischen %s und %s liegen"
 
 #: pcbnew/dialogs/panel_fp_editor_graphics_defaults.cpp:250
 #: pcbnew/dialogs/panel_setup_text_and_graphics.cpp:249
@@ -45426,7 +45425,7 @@ msgstr "Minimaler Spalt für Kriechstrecke:"
 
 #: pcbnew/dialogs/panel_setup_constraints_base.cpp:178
 msgid "The minimum slot width from DRC creepage checks"
-msgstr "Die minimale Schlitzbreite aus DRC-Kriechsteckenprüfungen"
+msgstr "Die minimale Schlitzbreite aus DRC-Kriechstreckenprüfungen"
 
 #: pcbnew/dialogs/panel_setup_constraints_base.cpp:186
 msgid "Holes"
@@ -45762,7 +45761,7 @@ msgid ""
 "Power plane layers are removed from Freerouter's layer menus."
 msgstr ""
 "Kupferlagentyp für Freerouter und andere externe Router.\n"
-"Versorgungslagen werden aus den Lagenmenüs von Freeroutern entfernt."
+"Versorgungslagen werden aus den Lagenmenüs von Freerouter entfernt."
 
 #: pcbnew/dialogs/panel_setup_layers.cpp:538
 msgid "Off-board, front"
@@ -45901,7 +45900,7 @@ msgid ""
 "Minimum distance between openings in the solder mask.\n"
 "Pad openings closer than this distance will be plotted as a single opening."
 msgstr ""
-"Mindestabstand zwischen den Öffnungen in der Lötmaske.\n"
+"Mindestabstand zwischen den Öffnungen in der Lötstoppmaske.\n"
 "Pad-Öffnungen mit kleinerem Abstand werden als einzelne Öffnung geplottet."
 
 #: pcbnew/dialogs/panel_setup_mask_and_paste_base.cpp:90
@@ -47786,7 +47785,7 @@ msgid ""
 "Default pad connection type to zone.\n"
 "This setting can be overridden by local  pad settings"
 msgstr ""
-"Standard-Padverbindungtyp zur Zone.\n"
+"Standard-Padverbindungstyp zur Zone.\n"
 "Diese Einstellung kann durch lokale Pad-Einstellungen überschrieben werden"
 
 #: pcbnew/dialogs/panel_zone_properties_base.cpp:106 pcbnew/footprint.cpp:4889
@@ -47893,7 +47892,9 @@ msgstr "Einschränkungen aus Platinenkonfiguration zur Bestückungsdruckhöhe"
 
 #: pcbnew/drc/drc_engine.cpp:218
 msgid "board setup constraints silk text thickness"
-msgstr "Einschränkungen aus Platinenkonfiguration zur Bestückungsdruckdicke"
+msgstr ""
+"Einschränkungen aus Platinenkonfiguration zur Schriftstärke im "
+"Bestückungsdruck"
 
 #: pcbnew/drc/drc_engine.cpp:225
 msgid "board setup constraints hole"
@@ -49110,7 +49111,7 @@ msgstr "%s Abrundung weicht ab."
 #: pcbnew/drc/drc_test_provider_library_parity.cpp:605
 #, c-format
 msgid "%s corner smoothing radius differs."
-msgstr "%s Abrundungssradius weicht ab."
+msgstr "%s Abrundungsradius weicht ab."
 
 #: pcbnew/drc/drc_test_provider_library_parity.cpp:607
 #, c-format
@@ -49716,7 +49717,7 @@ msgstr "Der maximale Versatz muss größer oder gleich 0 sein"
 
 #: pcbnew/drc/rule_editor/drc_re_abs_length_two_overlay_panel.cpp:95
 msgid "Time domain (ps)"
-msgstr "Zeitdomäne (ps)"
+msgstr "Zeitbereich (ps)"
 
 #: pcbnew/drc/rule_editor/drc_re_allowed_orientation_constraint_data.h:64
 msgid "Allow 0°"
@@ -51081,7 +51082,7 @@ msgstr "Footprint \"%s\" hinzugefügt zu \"%s\""
 
 #: pcbnew/footprint_viewer_frame.cpp:111
 msgid "KiCad Footprint Library Browser"
-msgstr "KiCad-Footprint-Bibliothekbrowser"
+msgstr "KiCad Footprintbibliotheks-Browser"
 
 #: pcbnew/footprint_viewer_frame.cpp:153
 msgid ""
@@ -53364,8 +53365,8 @@ msgid ""
 "equivalent. It has been moved to KiCad layer Eco1_User."
 msgstr ""
 "Fehler beim Laden der Bibliothek \"%s\":\n"
-"Footprint %s mit kupferlosen Pad %s auf Altium-Lage %d hat kein KiCad-"
-"Äquivalent. Es wurde auf die KiCad-Lage auf Eco1_User verschoben."
+"Footprint %s mit kupferlosem Pad %s auf Altium-Lage %d hat kein KiCad-"
+"Äquivalent. Es wurde auf die KiCad-Lage Eco1_User verschoben."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:4727
 #, c-format
@@ -53373,8 +53374,8 @@ msgid ""
 "Footprint %s non-copper pad %s found on an Altium layer (%d) with no KiCad "
 "equivalent. It has been moved to KiCad layer Eco1_User."
 msgstr ""
-"Footprint %s mit kupferlosen Pad %s auf Altium-Lage %d hat kein KiCad-"
-"Äquivalent. Es wurde auf die KiCad-Lage auf Eco1_User verschoben."
+"Footprint %s mit kupferlosem Pad %s auf Altium-Lage %d hat kein KiCad-"
+"Äquivalent. Es wurde auf die KiCad-Lage Eco1_User verschoben."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:4755
 #, c-format
@@ -54027,7 +54028,7 @@ msgstr "Es konnten keine gültigen Footprints in \"%s\" gefunden werden"
 #: pcbnew/pcb_io/easyeda/pcb_io_easyeda_plugin.cpp:372
 #, c-format
 msgid "Error enumerating footprints in library '%s': %s"
-msgstr "Fehler beim Enumerieren der Symbolbibliothek \"%s\": %s"
+msgstr "Fehler beim Enumerieren der Footprints in Bibliothek \"%s\": %s"
 
 #: pcbnew/pcb_io/easyeda/pcb_io_easyeda_plugin.cpp:527
 #: pcbnew/pcb_io/easyeda/pcb_io_easyeda_plugin.cpp:532
@@ -54107,7 +54108,7 @@ msgstr "Ungültige Padgröße in Zeile %zu."
 #: pcbnew/pcb_io/fabmaster/import_fabmaster.cpp:601
 #, c-format
 msgid "Expecting pad offset values but found %s:%s in row %zu."
-msgstr "Padversatz-Werte erwartet, aber %s : %s in Zeile %zu gefunden."
+msgstr "Padversatz-Werte erwartet, aber %s:%s in Zeile %zu gefunden."
 
 #: pcbnew/pcb_io/fabmaster/import_fabmaster.cpp:657
 #, c-format
@@ -54321,7 +54322,7 @@ msgstr "Pad hat nicht unterstützen Typ; es wurde übersprungen."
 
 #: pcbnew/pcb_io/ipc2581/pcb_io_ipc2581.cpp:1489
 msgid "Generating history section"
-msgstr "Erzeuge Geschichts-Abschnitt"
+msgstr "Erzeuge Verlaufsabschnitt"
 
 #: pcbnew/pcb_io/ipc2581/pcb_io_ipc2581.cpp:1517
 #: pcbnew/pcb_io/ipc2581/pcb_io_ipc2581.cpp:4033
@@ -54402,7 +54403,7 @@ msgstr "Die Datei \"%s\" hat eine nicht erkannte Version: %d."
 #: pcbnew/pcb_io/kicad_legacy/pcb_io_kicad_legacy.cpp:796
 #, c-format
 msgid "Unknown sheet type '%s' on line: %d."
-msgstr "Unbekannter Schaltplantyp \"%s\" in Zeile: %d."
+msgstr "Unbekannter Blatttyp \"%s\" in Zeile: %d."
 
 #: pcbnew/pcb_io/kicad_legacy/pcb_io_kicad_legacy.cpp:1376
 #, c-format
@@ -55718,7 +55719,7 @@ msgstr "Aus Lagenaufbau"
 
 #: pcbnew/pcb_track.cpp:2960
 msgid "Tented"
-msgstr "abgedeckt"
+msgstr "Abgedeckt"
 
 #: pcbnew/pcb_track.cpp:2961
 msgid "Not tented"
@@ -60716,11 +60717,11 @@ msgstr "Zeige kollidierende Footprint-Abstandsflächen"
 
 #: pcbnew/widgets/appearance_controls.cpp:359
 msgid "Board Area Shadow"
-msgstr "Platinenflächeschatten"
+msgstr "Platinenbereichsschatten"
 
 #: pcbnew/widgets/appearance_controls.cpp:359
 msgid "Show board area shadow"
-msgstr "Platinenflächeschatten anzeigen"
+msgstr "Platinenbereichsschatten anzeigen"
 
 #: pcbnew/widgets/appearance_controls.cpp:360
 msgid "Show drawing sheet borders and title block"
@@ -61455,7 +61456,7 @@ msgstr "Unverbundene Netze zeigen"
 
 #: pcbnew/widgets/pcb_net_inspector_panel.cpp:1305
 msgid "Show Time Domain Details"
-msgstr "Zeitbereichdetails anzeigen"
+msgstr "Zeitbereichsdetails anzeigen"
 
 #: pcbnew/widgets/pcb_net_inspector_panel.cpp:1313
 msgid "Save Net Inspector Report..."
