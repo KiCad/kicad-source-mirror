@@ -38,6 +38,8 @@ target_link_libraries( mdw_runtime
     PUBLIC
         kiapi
         ${NNG_LIBRARY}
+    PRIVATE
+        picosha2
     )
 
 target_include_directories( mdw_runtime

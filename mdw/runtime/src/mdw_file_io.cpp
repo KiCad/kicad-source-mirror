@@ -21,6 +21,8 @@
 
 #include "mdw_runtime_internal.h"
 
+#include <picosha2.h>
+
 #include <algorithm>
 #include <fstream>
 #include <random>
@@ -343,4 +345,22 @@ MDW_FILE_LOCK::~MDW_FILE_LOCK()
     if( m_impl->fd >= 0 )
         ::close( m_impl->fd );
 #endif
+}
+
+
+std::string MdwFileDigest( std::string_view aBytes )
+{
+    picosha2::hash256_one_by_one hash;
+
+    // picosha2 counts one call's length in an unsigned long, 32 bits on Win64, and copies what it is given
+    while( !aBytes.empty() )
+    {
+        const std::string_view chunk = aBytes.substr( 0, 64 * 1024 );
+
+        hash.process( chunk.begin(), chunk.end() );
+        aBytes.remove_prefix( chunk.size() );
+    }
+
+    hash.finish();
+    return "sha256:" + picosha2::get_hash_hex_string( hash );
 }

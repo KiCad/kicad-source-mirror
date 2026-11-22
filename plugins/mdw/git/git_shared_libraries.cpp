@@ -3647,7 +3647,7 @@ void MDW_GIT_SHARED_LIBRARIES::Register()
                     {
                         std::optional<std::string> bytes = MDW_ReadFile( copy.root / MdwFsPath( fileOf( id ) ) );
 
-                        if( !bytes || KIGIT::BlobDigest( *bytes ) != resolution.whole_file_of() )
+                        if( !bytes || MdwFileDigest( *bytes ) != resolution.whole_file_of() )
                         {
                             resolved.erase( id );
                             stale.insert( id );
@@ -4384,7 +4384,7 @@ void MDW_GIT_SHARED_LIBRARIES::Register()
                     // One read is digested and then committed, so an edit saved since listing cannot go in unseen
                     std::optional<std::string> raw = MDW_ReadFile( copy.root / MdwFsPath( file ) );
 
-                    if( !raw || KIGIT::BlobDigest( *raw ) != digest )
+                    if( !raw || MdwFileDigest( *raw ) != digest )
                         return MdwFail( ws::WE_VERSION_CONFLICT, file + " changed since it was listed" );
 
                     // Only an edit to a released member keeps to the release rules, since the request vouches that the

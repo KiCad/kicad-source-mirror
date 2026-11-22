@@ -129,9 +129,11 @@ message UpdateConflict
  * writes it, under a header of its file's format version, and every other
  * member of its file is left untouched. With whole_file_of set, merged is
  * instead the member's whole symbol file, holding every other symbol the file
- * holds here, and replaces that file as it is; whole_file_of is the git blob id
- * of the file's bytes the answer was made from, and a file that no longer holds
- * them counts as a moved ours. A merged that is empty, or a
+ * holds here, and replaces that file as it is; whole_file_of is the file digest
+ * of the bytes the answer was made from, and a file that no longer holds them
+ * counts as a moved ours. A file digest is "sha256:" followed by the lowercase
+ * hex SHA-256 of the file's bytes; a digest naming any other algorithm never
+ * matches. A merged that is empty, or a
  * symbol file without the member, removes it. ours_token echoes the
  * conflict's, and is empty in a keep answer no conflict asked for, which is
  * never refused; a merged answer whose ours or theirs has moved since is never
@@ -242,8 +244,9 @@ message CheckInSharedLibraryRequest
   repeated string     item_ids       = 2;
   string              comment        = 3;
   string              idempotency_id = 4;
-  // Files committed as they are on disk, relative to local_root, to the digest of their bytes. Each was only
-  // reformatted, or its real edits are all members in item_ids, whose splice stands if the file is not adopted
+  // Files committed as they are on disk, relative to local_root, to their file digest (see ConflictResolution).
+  // Each was only reformatted, or its real edits are all members in item_ids, whose splice stands if the file is not
+  // adopted
   map<string, string> whole_files    = 5;
   // whole_files only reformat members that stay where they are, as a file format upgrade does, so the commit
   // revises no member and may reformat released ones. The caller vouches for each member, and item_ids is empty

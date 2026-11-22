@@ -29,6 +29,7 @@
 #include <git/git_library_members.h>
 #include <git/kigit_symbol_split.h>
 #include <mdw/client/mdw_op.h>
+#include <mdw_runtime/mdw_file_io.h>
 #include <widgets/mdw_part_controller.h>
 #include <mdw_git_repo.h>
 
@@ -646,7 +647,7 @@ mdw::UpdateSharedLibrariesReply answerWhole( const MDW_GIT_LIBRARIAN&           
         resolution->set_theirs_revision_id( conflict.theirs_revision_id.utf8_string() );
         resolution->set_merged( aWhole );
         resolution->set_ours_token( conflict.ours_token.utf8_string() );
-        resolution->set_whole_file_of( KIGIT::BlobDigest( aBuiltFrom ) );
+        resolution->set_whole_file_of( MdwFileDigest( aBuiltFrom ) );
     }
 
     MDW_RESULT result = aLibrarian.backend->CallSync( request, reply, 30000 );
@@ -1308,7 +1309,7 @@ mdw::CheckInSharedLibraryRequest checkInWhole( const MDW_GIT_LIBRARIAN& aLibrari
 
     for( const std::string& file : aWhole )
         ( *request.mutable_whole_files() )[file] =
-                KIGIT::BlobDigest( MDW_GIT_LIBRARY_FIXTURE::ReadFile( aLibrarian.Copy() / file ) );
+                MdwFileDigest( MDW_GIT_LIBRARY_FIXTURE::ReadFile( aLibrarian.Copy() / file ) );
 
     return request;
 }
@@ -1462,7 +1463,7 @@ BOOST_FIXTURE_TEST_CASE( LibraryListsReformattedFileAsOneRow, REFORMATTED_ICS )
     BOOST_REQUIRE_EQUAL( listed.changes.size(), 1u );
     BOOST_CHECK_EQUAL( listed.changes[0].relative_path, wxString::FromUTF8( ICS ) );
     BOOST_CHECK_EQUAL( listed.changes[0].format_digest,
-                       wxString::FromUTF8( KIGIT::BlobDigest( ReadFile( m_reformatted ) ) ) );
+                       wxString::FromUTF8( MdwFileDigest( ReadFile( m_reformatted ) ) ) );
 
     MDW_LIBRARY_CHECKIN_RESULT checkedIn = MDW_SETUP::CheckInLibraryCopy(
             *m_alice.sources, m_alice.source, *m_alice.sources->Copy( marker ), listed.changes, wxS( "Adopt" ) );

@@ -131,7 +131,7 @@ struct MDW_CONFLICT_RESOLUTION
     wxString ours_token; ///< The conflict's, so a member saved since is not overwritten
 
     /// Set when merged is the member's whole library file, upgraded to hold it. It replaces that file only while
-    /// the file still has this git blob id, the one it was built from
+    /// the file still has this file digest, the one it was built from
     wxString whole_file_of;
 };
 

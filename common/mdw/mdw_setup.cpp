@@ -49,6 +49,7 @@
 #include <git/kigit_symbol_split.h>
 #include <gestfich.h>
 #include <kiplatform/io.h>
+#include <mdw_runtime/mdw_file_io.h>
 #include <mdw_runtime/mdw_paths.h>
 #include <mdw_runtime/mdw_staged_folder.h>
 
@@ -818,7 +819,7 @@ MDW_LIBRARY_CHANGES_RESULT libraryChanges( const std::shared_ptr<MDW_SOURCE>& aS
                 continue;
 
             const wxString digest =
-                    wxString::FromUTF8( KIGIT::BlobDigest( files.texts[libraryPath( aCopy.local_root, file )] ) );
+                    wxString::FromUTF8( MdwFileDigest( files.texts[libraryPath( aCopy.local_root, file )] ) );
 
             // A file with a real edit goes whole with its edits, or its re-save would stay behind after them
             if( edited.contains( file ) )
@@ -2217,7 +2218,7 @@ MDW_SETUP::PlacedAnswers( const wxString& aLocalRoot, const std::vector<MDW_UPDA
                 return std::nullopt;
 
             whole[conflict->relative_path] = { *text, KIGIT::FormatVersion( *text ),
-                                               wxString::FromUTF8( KIGIT::BlobDigest( *text ) ), *folder };
+                                               wxString::FromUTF8( MdwFileDigest( *text ) ), *folder };
         }
     }
 
@@ -2590,7 +2591,7 @@ MDW_LIBRARY_CHECKIN_RESULT MDW_SETUP::CheckInFormatUpgrade( MDW_LIBRARY_SOURCES&
         row.relative_path = relativePath( aCopy.local_root, file );
         row.name = row.relative_path;
         row.change = MDW_CHANGE_TYPE::MODIFIED;
-        row.format_digest = wxString::FromUTF8( KIGIT::BlobDigest( text ) );
+        row.format_digest = wxString::FromUTF8( MdwFileDigest( text ) );
         installed[row.relative_path] = file;
     }
 

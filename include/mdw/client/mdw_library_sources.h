@@ -643,7 +643,7 @@ public:
      * them in the copy at aLocalRoot. A symbol answer is spliced as is only into a library file of its own format, and
      * only when it does not extend another. Every answer to any other file goes into that whole file instead, which
      * aUpgrade saves in the current format where formats differ, and each such resolution carries the file with
-     * whole_file_of set to the blob id of the file it was built from. Nothing when an answer cannot be placed.
+     * whole_file_of set to the file digest of the file it was built from. Nothing when an answer cannot be placed.
      */
     static std::optional<std::vector<MDW_CONFLICT_RESOLUTION>>
     PlacedAnswers( const wxString& aLocalRoot, const std::vector<MDW_UPDATE_CONFLICT>& aConflicts,

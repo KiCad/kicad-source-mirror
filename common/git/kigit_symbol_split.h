@@ -62,7 +62,7 @@ std::string FormatVersion( const std::string& aText );
 /// True when format version aVersion, as FormatVersion() gives it, is newer than aThan
 bool NewerFormat( const std::string& aVersion, const std::string& aThan );
 
-/// The git blob id of aText, which a client and a backend reading the same bytes agree on
+/// The git blob id of aText
 APIEXPORT std::string BlobDigest( const std::string& aText );
 
 } // namespace KIGIT
