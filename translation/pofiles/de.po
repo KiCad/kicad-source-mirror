@@ -42,9 +42,8 @@ msgstr ""
 "Project-Id-Version: KiCad i18n Deutsch\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-11-23 12:49+0000\n"
-"Last-Translator: Ettore Atalan <atalanttore@users.noreply.hosted.weblate.org>"
-"\n"
+"PO-Revision-Date: 2026-11-23 12:50+0000\n"
+"Last-Translator: \"Pferd O.\" <pferdob@users.noreply.hosted.weblate.org>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/kicad/master-"
 "source/de/>\n"
 "Language: de\n"
@@ -171,7 +170,7 @@ msgstr "Netz %s\tNetzklasse %s"
 #: 3d-viewer/3d_canvas/eda_3d_canvas.cpp:1076
 #, c-format
 msgid "Pad %s\t"
-msgstr "Anschluß %s\t"
+msgstr "Pad %s\t"
 
 #: 3d-viewer/3d_canvas/eda_3d_canvas.cpp:1107
 #, c-format
@@ -715,11 +714,11 @@ msgstr "Metallisierte Bohrungen von Durchkontaktierungen und Vias anzeigen"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:67
 msgid "Show front copper / surface finish color"
-msgstr "Zeige vordere Kupfer- / Oberflächenbeschichtungsfarbe"
+msgstr "Farbe für vorderes Kupfer / Oberflächenveredelung anzeigen"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:68
 msgid "Show back copper / surface finish color"
-msgstr "Zeige hintere Kupfer- / Oberflächenbeschichtungsfarbe"
+msgstr "Farbe für hinteres Kupfer / Oberflächenveredelung anzeigen"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:69
 msgid "Adhesive"
@@ -2417,7 +2416,7 @@ msgstr "Designblock \"%s\" existiert in Bibliothek \"%s\" nicht."
 #: common/design_block_io.cpp:352
 #, c-format
 msgid "Design block metadata file '%s' could not be read."
-msgstr "Designblock Metadatendatei \"%s\" konnte nicht gelesen werden."
+msgstr "Designblock-Metadatendatei \"%s\" konnte nicht gelesen werden."
 
 #: common/design_block_io.cpp:377
 msgid "Design block does not have a valid library ID."
@@ -2464,7 +2463,7 @@ msgstr "Fehler beim Speichern der Designblock-Metadaten \"%s\": %s"
 #: common/design_block_io.cpp:469
 #, c-format
 msgid "Design block metadata file '%s' could not be saved."
-msgstr "Designblock Metadatendatei \"%s\" konnte nicht gespeichert werden."
+msgstr "Designblock-Metadatendatei \"%s\" konnte nicht gespeichert werden."
 
 #: common/design_block_io.cpp:480
 #, c-format
@@ -4130,7 +4129,7 @@ msgstr "Interaktive Platzierung"
 
 #: common/dialogs/dialog_import_gfx_base.cpp:52
 msgid "At"
-msgstr "an"
+msgstr "An"
 
 #: common/dialogs/dialog_import_gfx_base.cpp:71
 #: pcbnew/import_gfx/dialog_import_graphics_base.cpp:177
@@ -5182,24 +5181,24 @@ msgstr "Erstellen"
 #: common/dialogs/git/dialog_git_remote.cpp:26
 #: common/dialogs/git/dialog_git_remote_base.h:43
 msgid "Add Remote"
-msgstr "Gegenstelle hinzufügen"
+msgstr "Remote hinzufügen"
 
 #: common/dialogs/git/dialog_git_remote.cpp:26
 msgid "Edit Remote"
-msgstr "Gegenstelle bearbeiten"
+msgstr "Remote bearbeiten"
 
 #: common/dialogs/git/dialog_git_remote.cpp:53
 msgid "Enter a name for the remote."
-msgstr "Namen für die Gegenstelle eingeben."
+msgstr "Namen für Remote eingeben."
 
 #: common/dialogs/git/dialog_git_remote.cpp:60
 msgid "Enter the remote's URL."
-msgstr ""
+msgstr "URL des Remotes eingeben."
 
 #: common/dialogs/git/dialog_git_remote_base.cpp:34
 #: common/dialogs/git/panel_git_remotes_base.cpp:47
 msgid "URL:"
-msgstr ""
+msgstr "URL:"
 
 #: common/dialogs/git/dialog_git_repository.cpp:65
 #: common/dialogs/git/dialog_git_repository.cpp:325
@@ -5497,13 +5496,16 @@ msgstr ""
 #: common/dialogs/git/git_commit_pane.cpp:597
 #: common/dialogs/git/git_commit_pane.cpp:661
 msgid "Version control is turned off in Preferences."
-msgstr ""
+msgstr "Die Versionskontrolle ist in den Einstellungen deaktiviert."
 
 #: common/dialogs/git/git_commit_pane.cpp:604
 msgid ""
 "This project is not under version control. To set it up, right click the "
 "project in the project manager and choose Version Control."
 msgstr ""
+"Dieses Projekt steht nicht unter Versionskontrolle. Zum Einrichten in der "
+"Projektverwaltung mit der rechten Maustaste auf das Projekt klicken und "
+"Versionskontrolle wählen."
 
 #: common/dialogs/git/git_commit_pane.cpp:607
 msgid ""
@@ -5513,7 +5515,7 @@ msgstr ""
 
 #: common/dialogs/git/git_commit_pane.cpp:609
 msgid "Committed changes are waiting to be pushed."
-msgstr ""
+msgstr "Committete Änderungen warten darauf, übertragen zu werden (push)."
 
 #: common/dialogs/git/git_commit_pane.cpp:611
 #: common/dialogs/git/git_commit_pane_base.cpp:93
@@ -5544,7 +5546,7 @@ msgstr "&Rebase"
 
 #: common/dialogs/git/git_commit_pane.cpp:806 common/git/libgit_backend.cpp:476
 msgid "cherry-pick"
-msgstr ""
+msgstr "Herauspicken"
 
 #: common/dialogs/git/git_commit_pane.cpp:807 common/git/libgit_backend.cpp:474
 #, fuzzy
@@ -5566,7 +5568,7 @@ msgstr "Rebase verlassen"
 
 #: common/dialogs/git/git_commit_pane.cpp:819
 msgid "Abandon Cherry-pick"
-msgstr ""
+msgstr "Nicht herauspicken"
 
 #: common/dialogs/git/git_commit_pane.cpp:820
 #, fuzzy
@@ -5587,7 +5589,7 @@ msgstr "Netzketten"
 
 #: common/dialogs/git/git_commit_pane.cpp:853
 msgid "The tracked branch has commits this project does not have."
-msgstr ""
+msgstr "Der verfolgte Zweig enthält Commits, die dieses Projekt nicht hat."
 
 #: common/dialogs/git/git_commit_pane.cpp:867
 #: common/dialogs/git/git_commit_pane_base.cpp:118
@@ -5599,11 +5601,11 @@ msgstr "Commit"
 
 #: common/dialogs/git/git_commit_pane.cpp:880
 msgid "Amend"
-msgstr ""
+msgstr "Nachbessern"
 
 #: common/dialogs/git/git_commit_pane.cpp:881
 msgid "Amend and Push"
-msgstr ""
+msgstr "Nachbessern und ablegen (push)."
 
 #: common/dialogs/git/git_commit_pane.cpp:886
 #, fuzzy
@@ -5616,14 +5618,15 @@ msgstr ""
 #: common/dialogs/git/git_commit_pane.cpp:888
 msgid "Write a summary to amend the last commit."
 msgstr ""
+"Schreiben Sie eine Zusammenfassung, um den letzten Commit nachzubessern."
 
 #: common/dialogs/git/git_commit_pane.cpp:897
 msgid "Write a summary to commit."
-msgstr ""
+msgstr "Schreiben Sie eine Zusammenfassung, um zu committen."
 
 #: common/dialogs/git/git_commit_pane.cpp:899
 msgid "Name the new branch, or untick Create a new branch."
-msgstr ""
+msgstr "Neuen Zweig benennen oder \"Einen neuen Zweig erstellen\" abwählen."
 
 #: common/dialogs/git/git_commit_pane.cpp:909
 #, fuzzy
@@ -5642,6 +5645,9 @@ msgid ""
 "This project has no remote, so there is nothing to get changes from or push "
 "to. Add one from the Remotes page of the Advanced Git window."
 msgstr ""
+"Dieses Projekt hat kein Remote-Repository, daher gibt es nichts, wovon "
+"Änderungen abgerufen oder wohin sie abgelegt werden könnten (push). Fügen "
+"Sie eines auf der Seite \"Remotes\" im Fenster \"Erweitertes Git\" hinzu."
 
 #: common/dialogs/git/git_commit_pane.cpp:1037
 #, fuzzy
@@ -5650,7 +5656,7 @@ msgstr "Gehört nicht zum Zweig"
 
 #: common/dialogs/git/git_commit_pane.cpp:1037
 msgid "No commits yet"
-msgstr ""
+msgstr "Noch keine Commits"
 
 #: common/dialogs/git/git_commit_pane.cpp:1050
 #, fuzzy
@@ -5660,7 +5666,7 @@ msgstr "Meldungen ansehen"
 #: common/dialogs/git/git_commit_pane.cpp:1119
 #, c-format
 msgid "Changes to Commit (%d of %d)"
-msgstr ""
+msgstr "Änderungen für Commit (%d von %d)"
 
 #: common/dialogs/git/git_commit_pane.cpp:1126
 #, c-format
@@ -5704,6 +5710,9 @@ msgid ""
 "An editor has unsaved changes. Save or revert them before discarding files, "
 "so the discard is not undone by the next save."
 msgstr ""
+"Ein Editor enthält ungespeicherte Änderungen. Speichern Sie diese oder "
+"setzen Sie sie zurück, bevor Sie Dateien verwerfen. Andernfalls würde das "
+"Verwerfen durch das nächste Speichern rückgängig gemacht."
 
 #: common/dialogs/git/git_commit_pane.cpp:1219
 #, c-format
@@ -5713,6 +5722,11 @@ msgid ""
 "\n"
 "The version that arrived is dropped, and the file no longer needs resolving."
 msgstr ""
+"Konflikt in \"%s\" durch Rückkehr zur bisherigen Version dieses Projekts "
+"auflösen?\n"
+"\n"
+"Die eingegangene Version wird verworfen, und die Datei muss nicht mehr "
+"aufgelöst werden."
 
 #: common/dialogs/git/git_commit_pane.cpp:1227
 #, c-format
@@ -5721,6 +5735,9 @@ msgid ""
 "\n"
 "The file goes back to the last committed version."
 msgstr ""
+"Änderungen an \"%s\" verwerfen?\n"
+"\n"
+"Die Datei wird auf die zuletzt committete Version zurückgesetzt."
 
 #: common/dialogs/git/git_commit_pane.cpp:1233
 #, c-format
@@ -5729,6 +5746,10 @@ msgid ""
 "\n"
 "It has never been committed, so there is no version to bring back."
 msgstr ""
+"\"%s\" in den Papierkorb verschieben?\n"
+"\n"
+"Die Datei wurde nie committet, daher gibt es keine Version, die "
+"wiederhergestellt werden kann."
 
 #: common/dialogs/git/git_commit_pane.cpp:1239
 #, fuzzy
@@ -5757,6 +5778,9 @@ msgid ""
 "Could not move '%s' to the trash. The file is still on disk, so discard it "
 "again to retry."
 msgstr ""
+"Konnte \"%s\" nicht in den Papierkorb verschieben. Die Datei befindet sich "
+"weiterhin auf dem Datenträger. Verwerfen Sie sie erneut, um es erneut zu "
+"versuchen."
 
 #: common/dialogs/git/git_commit_pane.cpp:1340
 #: common/dialogs/git/git_commit_pane.cpp:2113
@@ -5770,11 +5794,13 @@ msgstr "Abgebrochen"
 #: common/dialogs/git/git_commit_pane.cpp:1352
 msgid "Cancelling. A stalled connection stops only when it times out."
 msgstr ""
+"Wird abgebrochen. Eine hängende Verbindung endet erst, wenn ihr Zeitlimit "
+"überschritten ist."
 
 #: common/dialogs/git/git_commit_pane.cpp:1377
 #, c-format
 msgid "Finish or abandon the %s in progress first."
-msgstr ""
+msgstr "Zuerst muss der laufende Vorgang %s beendet oder verworfen werden."
 
 #: common/dialogs/git/git_commit_pane.cpp:1425
 #: common/dialogs/git/panel_git_branches.cpp:460
@@ -5809,6 +5835,9 @@ msgid ""
 "\n"
 "Changes made to the files since that commit are discarded."
 msgstr ""
+"Laufenden Vorgang %s verwerfen und zum letzten Commit zurückkehren?\n"
+"\n"
+"Seit diesem Commit an den Dateien vorgenommene Änderungen werden verworfen."
 
 #: common/dialogs/git/git_commit_pane.cpp:1505
 #, c-format
@@ -5817,6 +5846,10 @@ msgid ""
 "\n"
 "This also discards uncommitted changes elsewhere in this repository:%s"
 msgstr ""
+"\n"
+"\n"
+"Dadurch werden auch nicht committete Änderungen anderswo im Repository "
+"verworfen:%s"
 
 #: common/dialogs/git/git_commit_pane.cpp:1528
 #, fuzzy, c-format
@@ -5825,7 +5858,7 @@ msgstr "Konnte Datei \"%s\" nicht lesen."
 
 #: common/dialogs/git/git_commit_pane.cpp:1534
 msgid "Back at the last commit."
-msgstr ""
+msgstr "Wieder Stand des letzten Commits."
 
 #: common/dialogs/git/git_commit_pane.cpp:1573
 #, fuzzy
@@ -5850,16 +5883,20 @@ msgid ""
 "The branch changed while preparing the commit. Review the changes and commit "
 "again."
 msgstr ""
+"Der Zweig hat sich während der Commitvorbereitung verändert. Überprüfen Sie "
+"die Änderungen und committen Sie erneut."
 
 #: common/dialogs/git/git_commit_pane.cpp:1790
 msgid "Nothing was saved, so there is nothing to commit."
-msgstr ""
+msgstr "Es wurde nichts gespeichert, daher ist kein Commit möglich."
 
 #: common/dialogs/git/git_commit_pane.cpp:1817
 msgid ""
 "The branch or its last commit changed while preparing the commit. Review the "
 "changes and commit again."
 msgstr ""
+"Der Zweig oder sein letzter Commit hat sich während der Commitvorbereitung "
+"verändert. Überprüfen Sie die Änderungen und committen Sie erneut."
 
 #: common/dialogs/git/git_commit_pane.cpp:1881
 #: common/git/libgit_backend.cpp:710
@@ -5903,6 +5940,9 @@ msgid ""
 "\n"
 "Get their changes and push again?"
 msgstr ""
+"Jemand anderes hat zuvor Änderungen übertragen (push).\n"
+"\n"
+"Dessen Änderungen abrufen und erneut übertragen?"
 
 #: common/dialogs/git/git_commit_pane.cpp:2170
 msgid "Push failed."
@@ -5937,6 +5977,10 @@ msgid ""
 "be settled here by merging. Carry on and make a merge commit, or cancel and "
 "rebase from a git command line?"
 msgstr ""
+"Dieses Projekt ist so eingestellt, dass beim Abrufen von Änderungen ein "
+"Rebase durchgeführt wird. Ein Konflikt kann hier jedoch nur durch "
+"Zusammenführen gelöst werden. Fortfahren und einen Merge-Commit erstellen "
+"oder abbrechen und den Rebase mittels Git-Kommandozeile durchführen?"
 
 #: common/dialogs/git/git_commit_pane.cpp:2266
 #: common/dialogs/git/git_commit_pane.cpp:2277
@@ -5945,6 +5989,7 @@ msgstr ""
 #: common/dialogs/git/git_commit_pane.cpp:2490
 msgid "Getting changes was cancelled. Your files are unchanged."
 msgstr ""
+"Das Abrufen von Änderungen wurde abgebrochen. Ihre Dateien sind unverändert."
 
 #: common/dialogs/git/git_commit_pane.cpp:2322
 #, fuzzy
@@ -5988,6 +6033,9 @@ msgid ""
 "\n"
 "How should it be resolved?"
 msgstr ""
+"\"%s\" ist nur auf dem Remote vorhanden (%zu von %zu).\n"
+"\n"
+"Wie soll dies aufgelöst werden?"
 
 #: common/dialogs/git/git_commit_pane.cpp:2341
 #, c-format
@@ -5996,6 +6044,9 @@ msgid ""
 "\n"
 "How should it be resolved?"
 msgstr ""
+"\"%s\" wurde hier gelöscht, aber auf dem Remote geändert (%zu von %zu).\n"
+"\n"
+"Wie soll dies aufgelöst werden?"
 
 #: common/dialogs/git/git_commit_pane.cpp:2346
 #, c-format
@@ -6004,6 +6055,9 @@ msgid ""
 "\n"
 "How should it be resolved?"
 msgstr ""
+"\"%s\" existiert nur hier (%zu von %zu).\n"
+"\n"
+"Wie soll dies aufgelöst werden?"
 
 #: common/dialogs/git/git_commit_pane.cpp:2351
 #, c-format
@@ -6012,6 +6066,9 @@ msgid ""
 "\n"
 "How should it be resolved?"
 msgstr ""
+"\"%s\" wurde hier geändert, aber auf dem Remote gelöscht (%zu von %zu).\n"
+"\n"
+"Wie soll dies aufgelöst werden?"
 
 #: common/dialogs/git/git_commit_pane.cpp:2356
 #, c-format
@@ -6020,6 +6077,9 @@ msgid ""
 "\n"
 "How should it be resolved?"
 msgstr ""
+"\"%s\" wurde sowohl hier als auch auf dem Remote geändert (%zu von %zu).\n"
+"\n"
+"Wie soll dies aufgelöst werden?"
 
 #: common/dialogs/git/git_commit_pane.cpp:2361
 #, fuzzy
@@ -6029,16 +6089,20 @@ msgstr "Zusammenführungskonflikte auflösen"
 #: common/dialogs/git/git_commit_pane.cpp:2366
 msgid "Stop resolving? The file you merged by hand is discarded with the rest."
 msgstr ""
+"Auflösen abbrechen? Die von Ihnen händisch zusammengeführte Datei wird mit "
+"dem Rest verworfen."
 
 #: common/dialogs/git/git_commit_pane.cpp:2368
 #, c-format
 msgid ""
 "Stop resolving? The %d files you merged by hand are discarded with the rest."
 msgstr ""
+"Auflösen beenden? Die %d händisch zusammengeführten Dateien werden mit dem "
+"Rest verworfen."
 
 #: common/dialogs/git/git_commit_pane.cpp:2396
 msgid "The merge tool did not produce a result."
-msgstr ""
+msgstr "Das Zusammenführungswerkzeug lieferte kein Ergebnis."
 
 #: common/dialogs/git/git_commit_pane.cpp:2460
 #, c-format
@@ -6046,6 +6110,8 @@ msgid ""
 "Could not save the version you are replacing as '%s', so the merge was "
 "stopped."
 msgstr ""
+"Konnte die Version, die Sie ersetzen, nicht als \"%s\" speichern, weshalb "
+"das Zusammenführen abgebrochen wurde."
 
 #: common/dialogs/git/git_commit_pane.cpp:2487
 msgid "Another git operation is in progress. Try again?"
@@ -6065,6 +6131,8 @@ msgstr "Blatt ändern"
 #, c-format
 msgid "Changes merged. The versions you replaced are in '%s'."
 msgstr ""
+"Änderungen zusammengeführt. Die von Ihnen ersetzten Versionen befinden sich "
+"in \"%s\"."
 
 #: common/dialogs/git/git_commit_pane.cpp:2575
 msgid "Getting changes..."
@@ -6094,6 +6162,10 @@ msgid ""
 "over them. Commit them first, then get changes again. To set them aside "
 "instead, use Stash Changes in the Advanced Git window."
 msgstr ""
+"Es gibt Änderungen, die noch nicht committet wurden, und das Abrufen von "
+"Änderungen würde sie überschreiben. Committen Sie sie zuerst und rufen Sie "
+"dann die Änderungen erneut ab. Um sie stattdessen beiseitezulegen, verwenden "
+"Sie \"Stash Changes\" im Fenster \"Erweiterte Git-Funktionen\"."
 
 #: common/dialogs/git/git_commit_pane.cpp:2737
 #, fuzzy
@@ -6107,7 +6179,7 @@ msgstr "Comittet"
 
 #: common/dialogs/git/git_commit_pane_base.cpp:36
 msgid "Commit settings and the advanced window"
-msgstr ""
+msgstr "Commit-Einstellungen und erweiterte Git-Funktionen"
 
 #: common/dialogs/git/git_commit_pane_base.cpp:55
 msgid "Commit Options"
@@ -6148,12 +6220,16 @@ msgstr "Kopieren"
 #: common/dialogs/git/git_credentials_prompt.cpp:117
 msgid "The remote changed while this window was open. Try the operation again."
 msgstr ""
+"Das Remote hat sich verändert, während dieses Fenster geöffnet war. "
+"Versuchen Sie es erneut."
 
 #: common/dialogs/git/git_credentials_prompt.cpp:125
 msgid ""
 "The credentials could not be saved to the system keychain, so they are kept "
 "for this session only."
 msgstr ""
+"Die Zugangsdaten konnten nicht im Systemschlüsselbund gespeichert werden, "
+"sie werden deshalb nur für diese Sitzung beibehalten."
 
 #: common/dialogs/git/git_credentials_prompt.cpp:163
 #, c-format
@@ -6161,6 +6237,9 @@ msgid ""
 "%s is already known by a different key type. The key it presented has "
 "fingerprint SHA256:%s. Connect and remember this key too?"
 msgstr ""
+"%s ist bereits mit einem anderen Schlüsseltyp bekannt. Der vorgelegte "
+"Schlüssel hat den Fingerabdruck SHA256:%s. Verbinden und diesen Schlüssel "
+"ebenfalls speichern?"
 
 #: common/dialogs/git/git_credentials_prompt.cpp:168
 #, c-format
@@ -6168,10 +6247,12 @@ msgid ""
 "This is the first time connecting to %s. Its key fingerprint is SHA256:%s. "
 "Connect and remember this server?"
 msgstr ""
+"Dies ist die erste Verbindung zu %s. Der Fingerabdruck des Schlüssels lautet "
+"SHA256:%s. Verbinden und diesen Server speichern?"
 
 #: common/dialogs/git/git_credentials_prompt.cpp:174
 msgid "Verify Server"
-msgstr ""
+msgstr "Server überprüfen"
 
 #: common/dialogs/git/git_credentials_prompt.cpp:175
 #, fuzzy
@@ -6184,6 +6265,8 @@ msgid ""
 "The key for %s could not be saved, so the connection was not made. Check "
 "that your .ssh folder can be written to."
 msgstr ""
+"Der Schlüssel für %s konnte nicht gespeichert werden, deshalb wurde keine "
+"Verbindung hergestellt. Prüfen Sie, ob Ihr .ssh-Ordner beschreibbar ist."
 
 #: common/dialogs/git/git_credentials_prompt.cpp:285
 msgid "Set Author"
@@ -6213,10 +6296,12 @@ msgstr "Konnte kein temporäres Verzeichnis für den Vergleich erstellen."
 #: common/dialogs/git/git_file_diff_area.cpp:190
 msgid "This is not a plain text file, so there is no comparison to show."
 msgstr ""
+"Dies ist keine reine Textdatei, es kann daher kein Vergleich angezeigt "
+"werden."
 
 #: common/dialogs/git/git_file_diff_area.cpp:239
 msgid "Double click the file to open its comparison."
-msgstr ""
+msgstr "Auf Datei doppelklicken, um ihren Vergleich zu öffnen."
 
 #: common/dialogs/git/git_status_entries.cpp:80
 msgid "New"
@@ -6232,6 +6317,8 @@ msgid ""
 "Switch to branch '%s'? This replaces the project files on disk with that "
 "branch's version."
 msgstr ""
+"Zum Zweig \"%s\" wechseln? Dies ersetzt die Projektdateien auf der "
+"Festplatte durch die dieses Zweigs."
 
 #: common/dialogs/git/git_status_entries.cpp:547
 #, c-format
@@ -6301,6 +6388,8 @@ msgstr ""
 msgid ""
 "Could not check the working files. Try again before rewriting project files."
 msgstr ""
+"Konnte die Arbeitsdateien nicht prüfen. Versuchen Sie es erneut, bevor "
+"Projektdateien überschrieben werden."
 
 #: common/dialogs/git/git_status_entries.cpp:735
 #, c-format
@@ -6309,6 +6398,10 @@ msgid ""
 "\n"
 "Commit or discard them from that project first, then try again."
 msgstr ""
+"Es gibt nicht committete Änderungen anderswo in diesem Repository:%s\n"
+"\n"
+"Committen oder verwerfen Sie diese zuerst in dem betreffenden Projekt und "
+"versuchen Sie es dann erneut."
 
 #: common/dialogs/git/git_status_entries.cpp:740
 msgid ""
@@ -13134,7 +13227,7 @@ msgstr "Schaltplan: PNG exportieren"
 
 #: common/jobs/job_export_sch_pythonbom.cpp:35
 msgid "Schematic PythonBOM export"
-msgstr "Schaltplan: Pythonstücklistenexport"
+msgstr "Schaltplan: Python-Stücklistenexport"
 
 #: common/jobs/job_fp_diff.cpp:37
 msgid "Diff two .pretty footprint libraries"
@@ -13498,7 +13591,7 @@ msgstr "Schaltplannamen"
 
 #: common/layer_id.cpp:97
 msgid "Sheet fields"
-msgstr "Schaltplanfelder"
+msgstr "Schaltplanblattfelder"
 
 #: common/layer_id.cpp:98
 msgid "Sheet file names"
@@ -17601,8 +17694,8 @@ msgid ""
 "Hierarchical label '%s' in root sheet cannot be connected to non-existent "
 "parent sheet"
 msgstr ""
-"Hierarchischer Bezeichner \"%s\" im Hauptschaltplanblatt kann nicht zu nicht-"
-"vorhandenem übergeordneten Schaltplanblatt verbunden werden"
+"Hierarchischer Bezeichner \"%s\" im Hauptschaltplanblatt kann nicht mit "
+"nicht vorhandenem übergeordnetem Schaltplanblatt verbunden werden"
 
 #: eeschema/connection_graph.cpp:5185 eeschema/erc/erc.cpp:2445
 #, c-format
@@ -18195,7 +18288,7 @@ msgstr "Symbole aktualisieren, die mit Wert übereinstimmen:"
 
 #: eeschema/dialogs/dialog_change_symbols_base.cpp:46
 msgid "Update symbols matching library identifier:"
-msgstr "Symbole mit Bibliotheks-ID aktualisieren :"
+msgstr "Symbole mit Bibliotheks-ID aktualisieren:"
 
 #: eeschema/dialogs/dialog_change_symbols_base.cpp:79
 msgid "New library identifier:"
@@ -19868,8 +19961,8 @@ msgstr "Externer Simulator nicht gefunden"
 msgid ""
 "Note: command line is usually: <tt>&lt;path to SPICE binary&gt; \"%I\"</tt>"
 msgstr ""
-"Beachte: Befehlszeile ist üblicherweise: <tt>&lt;Pfad zu Spice-Programm&gt; "
-"\"%l\"</tt>"
+"Hinweis: Die Befehlszeile lautet üblicherweise: <tt>&lt;Pfad zum Spice-"
+"Programm&gt; \"%I\"</tt>"
 
 #: eeschema/dialogs/dialog_export_netlist.cpp:699
 msgid "external simulator has the wrong format or architecture"
@@ -28770,9 +28863,9 @@ msgid ""
 "parts library. If none specified it is assumed to be 'symbol.csa' in the "
 "same folder."
 msgstr ""
-"Pfad zum CADSTAR-Schemaarchiv (*.csa), das zu dieser CADSTAR-"
-"Bauteilbibliothek gehört. Sofern kein Pfad angegeben ist, wird angenommen, "
-"dass \"symbol.csa\" im gleichen Verzeichnis existiert."
+"Pfad zur CADSTAR-Schaltplanarchivdatei (*.csa), die zu dieser CADSTAR-"
+"Bauteilbibliothek gehört. Sofern keine angegeben ist, wird \"symbol.csa\" im "
+"gleichen Verzeichnis angenommen."
 
 #: eeschema/sch_io/cadstar/sch_io_cadstar_archive.cpp:213
 msgid ""
@@ -28793,7 +28886,7 @@ msgstr ""
 
 #: eeschema/sch_io/cadstar/sch_io_cadstar_archive.h:55
 msgid "CADSTAR Schematic Archive files"
-msgstr "CADSTAR Schaltplanarchivdateien"
+msgstr "CADSTAR-Schaltplanarchiv-Dateien"
 
 #: eeschema/sch_io/cadstar/sch_io_cadstar_archive.h:61
 msgid "CADSTAR Parts Library files"
@@ -29692,7 +29785,7 @@ msgstr "Ungültiges Namenssuffix für Symboleinheit %s"
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.cpp:559
 #, c-format
 msgid "Invalid symbol unit number %s"
-msgstr "Ungültige Symboleinheitnummer %s"
+msgstr "Ungültige Symboleinheitsnummer %s"
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.cpp:567
 #, c-format
@@ -33265,7 +33358,7 @@ msgstr " (Amplitude)"
 #: eeschema/sim/simulator_frame_ui.cpp:325
 #, c-format
 msgid "Fourier Analysis of %s"
-msgstr "Fourieranalysis von %s"
+msgstr "Fourieranalyse von %s"
 
 #: eeschema/sim/simulator_frame_ui.cpp:327
 msgid "Fourier Analyses of Multiple Signals"
@@ -38558,7 +38651,7 @@ msgstr "Datei \"%s\" wurde übersprungen (unbekannter Typ)."
 #: gerbview/files.cpp:667
 #, c-format
 msgid "<b>unzipped file %s read error</b>"
-msgstr "<b>entzippte Datei %s Lesefehler</b>"
+msgstr "<b>Lesefehler bei entpackter Datei %s</b>"
 
 #: gerbview/files.cpp:721
 msgid "Open Zip File"
@@ -40307,7 +40400,7 @@ msgstr "Ausgabepfad für Bericht"
 
 #: kicad/cli/command_pcb_export_drill.cpp:105
 msgid "Generate a file specifically for tenting"
-msgstr "Spez. Datei für Abdeckungen erzeugen"
+msgstr "Separate Datei für Abdeckungen erzeugen"
 
 #: kicad/cli/command_pcb_export_drill.cpp:110
 msgid "Valid options: pdf, gerberx2, ps, dxf, svg"
@@ -40434,7 +40527,7 @@ msgid ""
 "of this command will change in a future release."
 msgstr ""
 "Das Verhalten dieses Befehls ist ab KiCad 9.0 als veraltet gekennzeichnet. "
-"Das Standardverhalten wird sich in einer zuk. Version verändern."
+"Das Standardverhalten wird sich in einer zukünftigen Version ändern."
 
 #: kicad/cli/command_pcb_export_dxf.cpp:193
 #: kicad/cli/command_pcb_export_svg.cpp:205
@@ -42365,7 +42458,7 @@ msgstr "gEDA / Lepton EDA-Projekt ..."
 
 #: kicad/menubar.cpp:155
 msgid "Import gEDA or Lepton EDA schematic and PCB layout"
-msgstr "gEDA oder Lepton EDA-Schaltplan und -platinenlayout importieren"
+msgstr "gEDA oder Lepton EDA-Schaltplan und -Platinenlayout importieren"
 
 #: kicad/menubar.cpp:159
 msgid "DipTrace Project..."
@@ -42819,8 +42912,8 @@ msgid ""
 "Resources file hash doesn't match and will not be used. Repository may be "
 "corrupted."
 msgstr ""
-"Prüfsumme der Resourcendatei stimmt nicht. Letztere wird deshalb nicht "
-"benutzt. Das Repository könnte beschädigt sein."
+"Prüfsumme der Ressourcendatei stimmt nicht; die Datei wird nicht verwendet. "
+"Das Repository könnte beschädigt sein."
 
 #: kicad/pcm/pcm.cpp:870
 msgid "Local file"
@@ -44723,11 +44816,11 @@ msgid ""
 "\n"
 "Events that last for a few milliseconds or less."
 msgstr ""
-"Transienten Überspannungen infolge von:\n"
+"Transiente Überspannungen infolge von:\n"
 "\n"
-"- atmosphärische Störungen, die über das Stromnetz übertragen werden (z.B. "
+"- atmosphärischen Störungen, die über das Stromnetz übertragen werden (z.B. "
 "Blitzeinschlag),\n"
-"- Schaltvorgänge netzgebundener Lasten,\n"
+"- Schaltvorgängen netzgebundener Lasten,\n"
 "- externen Schaltungen,\n"
 "- Erzeugung innerhalb des Gerätes.\n"
 "\n"
@@ -44844,12 +44937,12 @@ msgid ""
 "Material group IIIa: 175 <= CTI < 400\n"
 "Material group IIIb: 100 <= CTI < 175"
 msgstr ""
-"Materialien mit hoher Kriechstromfestigkeit (CTI) bieten eine höhere "
-"Isolationsfestigkeit der Oberfläche.\n"
+"Materialien mit hoher Kriechstromfestigkeit (CTI) bieten eine bessere "
+"Isolation.\n"
 "\n"
 "Materialgruppe I: 600 <= CTI\n"
 "Materialgruppe II: 400 <= CTI < 600\n"
-"Materialgruppe IIIa: 175 <= CTI < 400 (Platinen)\n"
+"Materialgruppe IIIa: 175 <= CTI < 400\n"
 "Materialgruppe IIIb: 100 <= CTI < 175"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:200
@@ -46973,8 +47066,7 @@ msgstr "Z_gerade"
 #: pcb_calculator/transline_ident.cpp:389
 msgid "Even mode impedance (lines driven by common voltages)"
 msgstr ""
-"gleichförmige Taktimpedanz (Leitungen durch gemeinsame Spannungen "
-"angesteuert)"
+"Gleichtaktimpedanz (Leitungen durch gleichläufige Spannungen angesteuert)"
 
 #: pcb_calculator/transline_ident.cpp:350
 #: pcb_calculator/transline_ident.cpp:392
@@ -46985,7 +47077,7 @@ msgstr "Z_ungerade"
 #: pcb_calculator/transline_ident.cpp:393
 msgid "Odd mode impedance (lines driven by opposite (differential) voltages)"
 msgstr ""
-"gegenläufige Taktimpedanz (Leitungen durch gegen laufende Spannungen "
+"Gegentaktimpedanz (Leitungen durch gegenläufige (differentielle) Spannungen "
 "angesteuert)"
 
 #: pcb_calculator/transline_ident.cpp:368
@@ -47155,7 +47247,7 @@ msgstr "Footprints automatisch platzieren"
 
 #: pcbnew/board.cpp:1368 pcbnew/drc/drc_cache_generator.cpp:234
 msgid "Tessellating copper zones..."
-msgstr "Tesseliere Kupferzonen ..."
+msgstr "Tesselliere Kupferzonen ..."
 
 #: pcbnew/board.cpp:2637 pcbnew/board_statistics_report.cpp:624
 #: pcbnew/dialogs/dialog_board_statistics_base.cpp:79
@@ -47778,7 +47870,7 @@ msgstr ""
 
 #: pcbnew/board_statistics_report.cpp:564
 msgid "Board name"
-msgstr "Platinennname"
+msgstr "Platinenname"
 
 #: pcbnew/board_statistics_report.cpp:574
 #: pcbnew/board_statistics_report.cpp:580 pcbnew/pad.cpp:2322
@@ -47814,7 +47906,7 @@ msgstr "Min. Bohrdurchmesser"
 
 #: pcbnew/board_statistics_report.cpp:597
 msgid "Board stackup thickness"
-msgstr "Platinen Lagenaufbaudicke"
+msgstr "Lagenaufbaudicke"
 
 #: pcbnew/board_statistics_report.cpp:601
 msgid "Front footprint area"
@@ -48837,7 +48929,7 @@ msgid ""
 "in the front prefix box if present"
 msgstr ""
 "Wenn diese Option aktiviert ist, wird das Vorderseiten-Präfix\n"
-"im Vorderseite-Präfixfeld entfernt, falls vorhanden"
+"im Vorderseiten-Präfixfeld entfernt, falls vorhanden"
 
 #: pcbnew/dialogs/dialog_board_reannotate_base.cpp:277
 msgid "Remove back prefix"
@@ -49705,7 +49797,7 @@ msgstr "Ungültiger Wert"
 
 #: pcbnew/dialogs/dialog_dimension_properties.cpp:405
 msgid "Edit Dimension Properties"
-msgstr "Bemaßungseinstellungen"
+msgstr "Bemaßungseigenschaften bearbeiten"
 
 #: pcbnew/dialogs/dialog_dimension_properties.cpp:434
 #: pcbnew/dialogs/dialog_dimension_properties_base.cpp:111
@@ -50808,7 +50900,7 @@ msgstr "Obere Referenz"
 
 #: pcbnew/dialogs/dialog_export_step.cpp:166
 msgid "Non-unity scaled models:"
-msgstr "Nicht-Einheitsskalierte Modelle:"
+msgstr "Modelle mit Skalierung ungleich 1:"
 
 #: pcbnew/dialogs/dialog_export_step.cpp:168
 msgid ""
@@ -51035,7 +51127,7 @@ msgstr "Zonen auf externen Kupferlagen exportieren."
 
 #: pcbnew/dialogs/dialog_export_step_base.cpp:145
 msgid "Export inner conductor layers"
-msgstr "Kupferinnnenlagen exportieren"
+msgstr "Kupferinnenlagen exportieren"
 
 #: pcbnew/dialogs/dialog_export_step_base.cpp:148
 msgid "Fuse shapes (time consuming)"
@@ -52379,7 +52471,7 @@ msgstr "Gerber X2"
 
 #: pcbnew/dialogs/dialog_gendrill_base.cpp:93
 msgid "Generate tenting layers"
-msgstr "Erzeuge Abdeckungslagen"
+msgstr "Abdeckungslagen erzeugen"
 
 #: pcbnew/dialogs/dialog_gendrill_base.cpp:107
 msgid "Generate map:"
@@ -52936,7 +53028,7 @@ msgstr "Nach Lage:"
 
 #: pcbnew/dialogs/dialog_global_edit_text_and_graphics_base.cpp:104
 msgid "By parent footprint library link:"
-msgstr "Nach Footprintbliotheksverknüpfung:"
+msgstr "Nach Footprintbibliotheksverknüpfung:"
 
 #: pcbnew/dialogs/dialog_global_edit_text_and_graphics_base.cpp:125
 #: pcbnew/dialogs/dialog_global_edit_tracks_and_vias_base.cpp:161
@@ -55396,7 +55488,7 @@ msgstr "Hintergrundstil:"
 
 #: pcbnew/dialogs/dialog_render_job_base.cpp:100
 msgid "Procedural textures"
-msgstr "Prozeduale Texturen"
+msgstr "Prozedurale Texturen"
 
 #: pcbnew/dialogs/dialog_render_job_base.cpp:104
 msgid "Add floor"
@@ -55959,7 +56051,7 @@ msgstr "Zielversatz: "
 
 #: pcbnew/dialogs/dialog_tuning_pattern_properties.cpp:60
 msgid "Target Skew Delay: "
-msgstr "Zielversatzverzögerung: "
+msgstr "Zielverzögerungsversatz: "
 
 #: pcbnew/dialogs/dialog_tuning_pattern_properties.cpp:132
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2847
@@ -56888,8 +56980,8 @@ msgid ""
 "%s: Text size is incorrect.\n"
 "Size must be between %s and %s"
 msgstr ""
-"%s: Ungültige Schriftgrösse.\n"
-"Die Schriftgrösse muss zwischen %s und %s liegen"
+"%s: Ungültige Schriftgröße.\n"
+"Die Schriftgröße muss zwischen %s und %s liegen"
 
 #: pcbnew/dialogs/panel_fp_editor_graphics_defaults.cpp:247
 #: pcbnew/dialogs/panel_setup_text_and_graphics.cpp:246
@@ -57347,7 +57439,7 @@ msgstr "Minimaler Spalt für Kriechstrecke:"
 
 #: pcbnew/dialogs/panel_setup_constraints_base.cpp:178
 msgid "The minimum slot width from DRC creepage checks"
-msgstr "Die minimale Schlitzbreite aus DRC-Kriechsteckenprüfungen"
+msgstr "Die minimale Schlitzbreite aus DRC-Kriechstreckenprüfungen"
 
 #: pcbnew/dialogs/panel_setup_constraints_base.cpp:186
 msgid "Holes"
@@ -57727,7 +57819,7 @@ msgid ""
 "Power plane layers are removed from Freerouter's layer menus."
 msgstr ""
 "Kupferlagentyp für Freerouter und andere externe Router.\n"
-"Versorgungslagen werden aus den Lagenmenüs von Freeroutern entfernt."
+"Versorgungslagen werden aus den Lagenmenüs von Freerouter entfernt."
 
 #: pcbnew/dialogs/panel_setup_layers.cpp:534
 msgid "Off-board, front"
@@ -57866,7 +57958,7 @@ msgid ""
 "Minimum distance between openings in the solder mask.\n"
 "Pad openings closer than this distance will be plotted as a single opening."
 msgstr ""
-"Mindestabstand zwischen den Öffnungen in der Lötmaske.\n"
+"Mindestabstand zwischen den Öffnungen in der Lötstoppmaske.\n"
 "Pad-Öffnungen mit kleinerem Abstand werden als einzelne Öffnung geplottet."
 
 #: pcbnew/dialogs/panel_setup_mask_and_paste_base.cpp:90
@@ -60161,7 +60253,7 @@ msgid ""
 "Default pad connection type to zone.\n"
 "This setting can be overridden by local  pad settings"
 msgstr ""
-"Standard-Padverbindungtyp zur Zone.\n"
+"Standard-Padverbindungstyp zur Zone.\n"
 "Diese Einstellung kann durch lokale Pad-Einstellungen überschrieben werden"
 
 #: pcbnew/dialogs/panel_zone_properties_base.cpp:106 pcbnew/footprint.cpp:5207
@@ -60743,7 +60835,9 @@ msgstr "Einschränkungen aus Platinenkonfiguration zur Bestückungsdruckhöhe"
 
 #: pcbnew/drc/drc_engine.cpp:216
 msgid "board setup constraints silk text thickness"
-msgstr "Einschränkungen aus Platinenkonfiguration zur Bestückungsdruckdicke"
+msgstr ""
+"Einschränkungen aus Platinenkonfiguration zur Schriftstärke im "
+"Bestückungsdruck"
 
 #: pcbnew/drc/drc_engine.cpp:223
 msgid "board setup constraints hole"
@@ -62032,7 +62126,7 @@ msgstr "%s Abrundung weicht ab."
 #: pcbnew/drc/drc_test_provider_library_parity.cpp:693
 #, c-format
 msgid "%s corner smoothing radius differs."
-msgstr "%s Abrundungssradius weicht ab."
+msgstr "%s Abrundungsradius weicht ab."
 
 #: pcbnew/drc/drc_test_provider_library_parity.cpp:695
 #, c-format
@@ -62731,7 +62825,7 @@ msgstr "Der maximale Versatz muss größer oder gleich 0 sein"
 
 #: pcbnew/drc/rule_editor/drc_re_abs_length_two_overlay_panel.cpp:91
 msgid "Time domain (ps)"
-msgstr "Zeitdomäne (ps)"
+msgstr "Zeitbereich (ps)"
 
 #: pcbnew/drc/rule_editor/drc_re_abs_length_two_overlay_panel.cpp:92
 #, fuzzy
@@ -64587,7 +64681,7 @@ msgstr "(Pad %s erscheint in mehr als einer Netzverbund-Padgruppe)"
 
 #: pcbnew/footprint_viewer_frame.cpp:107
 msgid "KiCad Footprint Library Browser"
-msgstr "KiCad-Footprint-Bibliothekbrowser"
+msgstr "KiCad Footprintbibliotheks-Browser"
 
 #: pcbnew/footprint_viewer_frame.cpp:149
 msgid ""
@@ -67279,8 +67373,8 @@ msgid ""
 "equivalent. It has been moved to KiCad layer Eco1_User."
 msgstr ""
 "Fehler beim Laden der Bibliothek \"%s\":\n"
-"Footprint %s mit kupferlosen Pad %s auf Altium-Lage %d hat kein KiCad-"
-"Äquivalent. Es wurde auf die KiCad-Lage auf Eco1_User verschoben."
+"Footprint %s mit kupferlosem Pad %s auf Altium-Lage %d hat kein KiCad-"
+"Äquivalent. Es wurde auf die KiCad-Lage Eco1_User verschoben."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:5296
 #, c-format
@@ -67288,8 +67382,8 @@ msgid ""
 "Footprint %s non-copper pad %s found on an Altium layer (%d) with no KiCad "
 "equivalent. It has been moved to KiCad layer Eco1_User."
 msgstr ""
-"Footprint %s mit kupferlosen Pad %s auf Altium-Lage %d hat kein KiCad-"
-"Äquivalent. Es wurde auf die KiCad-Lage auf Eco1_User verschoben."
+"Footprint %s mit kupferlosem Pad %s auf Altium-Lage %d hat kein KiCad-"
+"Äquivalent. Es wurde auf die KiCad-Lage Eco1_User verschoben."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:5324
 #, c-format
@@ -68175,7 +68269,7 @@ msgstr "Es konnten keine gültigen Footprints in \"%s\" gefunden werden"
 #: pcbnew/pcb_io/easyeda/pcb_io_easyeda_plugin.cpp:366
 #, c-format
 msgid "Error enumerating footprints in library '%s': %s"
-msgstr "Fehler beim Enumerieren der Symbolbibliothek \"%s\": %s"
+msgstr "Fehler beim Enumerieren der Footprints in Bibliothek \"%s\": %s"
 
 #: pcbnew/pcb_io/easyeda/pcb_io_easyeda_plugin.cpp:517
 #: pcbnew/pcb_io/easyeda/pcb_io_easyeda_plugin.cpp:524
@@ -68338,7 +68432,7 @@ msgstr "Ungültige Padgröße in Zeile %zu."
 #: pcbnew/pcb_io/fabmaster/import_fabmaster.cpp:592
 #, c-format
 msgid "Expecting pad offset values but found %s:%s in row %zu."
-msgstr "Padversatz-Werte erwartet, aber %s : %s in Zeile %zu gefunden."
+msgstr "Padversatz-Werte erwartet, aber %s:%s in Zeile %zu gefunden."
 
 #: pcbnew/pcb_io/fabmaster/import_fabmaster.cpp:648
 #, c-format
@@ -68611,7 +68705,7 @@ msgstr "Pad hat nicht unterstützen Typ; es wurde übersprungen."
 
 #: pcbnew/pcb_io/ipc2581/pcb_io_ipc2581.cpp:1759
 msgid "Generating history section"
-msgstr "Erzeuge Geschichts-Abschnitt"
+msgstr "Erzeuge Verlaufsabschnitt"
 
 #: pcbnew/pcb_io/ipc2581/pcb_io_ipc2581.cpp:1789
 msgid "Generating BOM section"
@@ -68730,7 +68824,7 @@ msgstr "Die Datei \"%s\" hat eine nicht erkannte Version: %d."
 #: pcbnew/pcb_io/kicad_legacy/pcb_io_kicad_legacy.cpp:773
 #, c-format
 msgid "Unknown sheet type '%s' on line: %d."
-msgstr "Unbekannter Schaltplantyp \"%s\" in Zeile: %d."
+msgstr "Unbekannter Blatttyp \"%s\" in Zeile: %d."
 
 #: pcbnew/pcb_io/kicad_legacy/pcb_io_kicad_legacy.cpp:1349
 #, c-format
@@ -70429,7 +70523,7 @@ msgstr "Aus Lagenaufbau"
 
 #: pcbnew/pcb_track.cpp:3320
 msgid "Tented"
-msgstr "abgedeckt"
+msgstr "Abgedeckt"
 
 #: pcbnew/pcb_track.cpp:3321
 msgid "Not tented"
@@ -76573,11 +76667,11 @@ msgstr "Schatten auf gesperrten Elementen anzeigen"
 
 #: pcbnew/widgets/appearance_controls.cpp:371
 msgid "Board Area Shadow"
-msgstr "Platinenflächeschatten"
+msgstr "Platinenbereichsschatten"
 
 #: pcbnew/widgets/appearance_controls.cpp:371
 msgid "Show board area shadow"
-msgstr "Platinenflächeschatten anzeigen"
+msgstr "Platinenbereichsschatten anzeigen"
 
 #: pcbnew/widgets/appearance_controls.cpp:372
 msgid "Show drawing sheet borders and title block"
@@ -77354,7 +77448,7 @@ msgstr "Unverbundene Netze zeigen"
 
 #: pcbnew/widgets/pcb_net_inspector_panel.cpp:1490
 msgid "Show Time Domain Details"
-msgstr "Zeitbereichdetails anzeigen"
+msgstr "Zeitbereichsdetails anzeigen"
 
 #: pcbnew/widgets/pcb_net_inspector_panel.cpp:1498
 msgid "Save Net Inspector Report..."
