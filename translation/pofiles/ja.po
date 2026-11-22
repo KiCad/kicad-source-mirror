@@ -18,7 +18,7 @@ msgstr ""
 "Project-Id-Version: kicad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-11-22 13:51+0000\n"
+"PO-Revision-Date: 2026-11-23 12:50+0000\n"
 "Last-Translator: 2tama3 <2tama3@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/kicad/master-"
 "source/ja/>\n"
@@ -4308,6 +4308,11 @@ msgid ""
 "Where both changed the same thing, your version is kept.\n"
 "Pick a side to take that version whole instead."
 msgstr ""
+"\n"
+"\n"
+"両者がこの項目を変更し、その編集が統合されています\n"
+" 両者が同じ部分を変更した場合は、あなたの版が保持されます。\n"
+"どちらか全体を採用する側を選んでください。"
 
 #: common/dialogs/dialog_kicad_merge_3way.cpp:447
 msgid "Pick Ours, Theirs, or Ancestor to preview and keep that version."
@@ -4980,7 +4985,7 @@ msgstr "プッシュ"
 
 #: common/dialogs/git/dialog_git_advanced_base.h:51
 msgid "Advanced Git"
-msgstr "高度な Git"
+msgstr "詳細Git"
 
 #: common/dialogs/git/dialog_git_credentials.cpp:38
 msgid "Authentication is required to access the remote repository."
@@ -5376,6 +5381,9 @@ msgid ""
 "interrupted. Abandon it to go back to the last commit, or finish it with the "
 "program that started it."
 msgstr ""
+"このプロジェクトはKiCadの外部で開始されたか中断された %s の途中にあります。最"
+"後のコミットに戻るには、中止するか、開始したプログラム側で作業を終えてくださ"
+"い。"
 
 #: common/dialogs/git/git_commit_pane.cpp:585
 #: common/dialogs/git/git_commit_pane.cpp:1385
@@ -5384,6 +5392,9 @@ msgid ""
 "be committed or pushed from here. In the Advanced Git window, choose "
 "Branches and double click a branch to go back to it."
 msgstr ""
+"このプロジェクトは、ブランチではなく古いスナップショットを表示しているためこ"
+"こからコミットやプッシュを行うことはできません。 詳細Gitウインドウで戻りたい"
+"ブランチをダブルクリックで選択してください。"
 
 #: common/dialogs/git/git_commit_pane.cpp:597
 #: common/dialogs/git/git_commit_pane.cpp:661
@@ -5418,7 +5429,7 @@ msgstr "変更なし"
 
 #: common/dialogs/git/git_commit_pane.cpp:740
 msgid "Open Advanced Git Window..."
-msgstr ""
+msgstr "詳細Gitウインドウを開く..."
 
 #: common/dialogs/git/git_commit_pane.cpp:751
 msgid "Set Author..."
@@ -5430,7 +5441,7 @@ msgstr "作者を読み込み中..."
 
 #: common/dialogs/git/git_commit_pane.cpp:804 common/git/libgit_backend.cpp:472
 msgid "merge"
-msgstr ""
+msgstr "マージ"
 
 #: common/dialogs/git/git_commit_pane.cpp:805 common/git/libgit_backend.cpp:478
 msgid "rebase"
@@ -5438,7 +5449,7 @@ msgstr "リベース"
 
 #: common/dialogs/git/git_commit_pane.cpp:806 common/git/libgit_backend.cpp:476
 msgid "cherry-pick"
-msgstr ""
+msgstr "取捨選択"
 
 #: common/dialogs/git/git_commit_pane.cpp:807 common/git/libgit_backend.cpp:474
 msgid "revert"
@@ -5458,7 +5469,7 @@ msgstr "リベースを諦める"
 
 #: common/dialogs/git/git_commit_pane.cpp:819
 msgid "Abandon Cherry-pick"
-msgstr ""
+msgstr "取捨選択を諦める"
 
 #: common/dialogs/git/git_commit_pane.cpp:820
 msgid "Abandon Revert"
@@ -5476,7 +5487,7 @@ msgstr "変更を取得"
 
 #: common/dialogs/git/git_commit_pane.cpp:853
 msgid "The tracked branch has commits this project does not have."
-msgstr ""
+msgstr "追跡ブランチには、このプロジェクトが持っていないコミットがあります。"
 
 #: common/dialogs/git/git_commit_pane.cpp:867
 #: common/dialogs/git/git_commit_pane_base.cpp:118
@@ -5488,28 +5499,30 @@ msgstr "コミット"
 
 #: common/dialogs/git/git_commit_pane.cpp:880
 msgid "Amend"
-msgstr ""
+msgstr "修正"
 
 #: common/dialogs/git/git_commit_pane.cpp:881
 msgid "Amend and Push"
-msgstr ""
+msgstr "修正してプッシュ"
 
 #: common/dialogs/git/git_commit_pane.cpp:886
 msgid ""
 "This commit can no longer be amended. Untick Amend to start a new commit."
 msgstr ""
+"このコミットはもう修正できません。新しいコミットを開始すには修正のチェックを"
+"外してください。"
 
 #: common/dialogs/git/git_commit_pane.cpp:888
 msgid "Write a summary to amend the last commit."
-msgstr ""
+msgstr "最終コミットを修正する概要を書き込んでください。"
 
 #: common/dialogs/git/git_commit_pane.cpp:897
 msgid "Write a summary to commit."
-msgstr ""
+msgstr "コミット概要を書き込んでください。"
 
 #: common/dialogs/git/git_commit_pane.cpp:899
 msgid "Name the new branch, or untick Create a new branch."
-msgstr ""
+msgstr "新しいブランチ名を付けるか、新しいブランチを作成のチェックを外してください。"
 
 #: common/dialogs/git/git_commit_pane.cpp:909
 msgid "Tick a file to commit it."
@@ -5527,6 +5540,9 @@ msgid ""
 "This project has no remote, so there is nothing to get changes from or push "
 "to. Add one from the Remotes page of the Advanced Git window."
 msgstr ""
+"このプロジェクトにはリモートが設定されていないため、変更を取得やプッシュした"
+"りする対象がありません。 詳細Gitウインドウのリモートページから追加してくださ"
+"い。"
 
 #: common/dialogs/git/git_commit_pane.cpp:1037
 msgid "Not on a branch"
@@ -5595,6 +5611,9 @@ msgid ""
 "\n"
 "The version that arrived is dropped, and the file no longer needs resolving."
 msgstr ""
+"このプロジェクトが存在していた版に戻ることで、'%s' の競合を解決しますか？\n"
+"\n"
+"受けとった版は破棄され、ファイルの解決は不要になります。"
 
 #: common/dialogs/git/git_commit_pane.cpp:1227
 #, c-format
@@ -5747,6 +5766,8 @@ msgid ""
 "The branch or its last commit changed while preparing the commit. Review the "
 "changes and commit again."
 msgstr ""
+"コミット準備中にブランチや最終コミットが変更されました。 変更を確認して、もう"
+"一度コミットしてください。"
 
 #: common/dialogs/git/git_commit_pane.cpp:1881
 #: common/git/libgit_backend.cpp:710
@@ -5919,17 +5940,19 @@ msgstr "マージ衝突を解決する"
 
 #: common/dialogs/git/git_commit_pane.cpp:2366
 msgid "Stop resolving? The file you merged by hand is discarded with the rest."
-msgstr ""
+msgstr "解決を止めますか？手作業でマージしたファイルは、他のと一緒に破棄されます。"
 
 #: common/dialogs/git/git_commit_pane.cpp:2368
 #, c-format
 msgid ""
 "Stop resolving? The %d files you merged by hand are discarded with the rest."
 msgstr ""
+"解決を止めますか？手作業でマージした %d個のファイルは、他のと一緒に破棄されま"
+"す。"
 
 #: common/dialogs/git/git_commit_pane.cpp:2396
 msgid "The merge tool did not produce a result."
-msgstr ""
+msgstr "マージツールは結果を生成しませんでした。"
 
 #: common/dialogs/git/git_commit_pane.cpp:2460
 #, c-format
@@ -5981,6 +6004,10 @@ msgid ""
 "over them. Commit them first, then get changes again. To set them aside "
 "instead, use Stash Changes in the Advanced Git window."
 msgstr ""
+"まだコミットしていない変更があります。 変更を取得するとこれを上書きしてしまう"
+"ので、 まずはコミットしてください。 その後で再度変更を取得できます。 代わりに"
+"変更を一時的に退避させたい場合は、詳細Gitウインドウで変更をスタッシュを使って"
+"ください。"
 
 #: common/dialogs/git/git_commit_pane.cpp:2737
 msgid "Could not get changes."
@@ -5992,7 +6019,7 @@ msgstr "コミット:"
 
 #: common/dialogs/git/git_commit_pane_base.cpp:36
 msgid "Commit settings and the advanced window"
-msgstr ""
+msgstr "コミット設定と詳細ウィンドウ"
 
 #: common/dialogs/git/git_commit_pane_base.cpp:55
 msgid "Commit Options"
@@ -6004,7 +6031,7 @@ msgstr "最終コミットを修正"
 
 #: common/dialogs/git/git_commit_pane_base.cpp:60
 msgid "Sign off (add Signed-off-by)"
-msgstr ""
+msgstr "署名する (Signed-off-by を追加)"
 
 #: common/dialogs/git/git_commit_pane_base.cpp:66
 msgid "Create a new branch"
@@ -6032,12 +6059,16 @@ msgstr "コピー"
 #: common/dialogs/git/git_credentials_prompt.cpp:117
 msgid "The remote changed while this window was open. Try the operation again."
 msgstr ""
+"このウィンドウを開いている間にリモートが変更されました。 操作をもう一度してく"
+"ださい。"
 
 #: common/dialogs/git/git_credentials_prompt.cpp:125
 msgid ""
 "The credentials could not be saved to the system keychain, so they are kept "
 "for this session only."
 msgstr ""
+"認証情報をシステムキーチェーンに保存できなかったので、このセッションの間だけ"
+"の保持になります。"
 
 #: common/dialogs/git/git_credentials_prompt.cpp:163
 #, c-format
@@ -12600,11 +12631,11 @@ msgstr "オフセット %zu でTARGET 3001! ファイルが想定外の終点。
 #: common/io/target3001/target3001_parser.cpp:302
 #, c-format
 msgid "Invalid TARGET 3001! file at offset %zu (%s)."
-msgstr ""
+msgstr "不正な TARGET 3001! ファイル、オフセット %zu (%s)。"
 
 #: common/io/target3001/target3001_parser.cpp:353
 msgid "Password-protected TARGET 3001! projects are not supported."
-msgstr ""
+msgstr "パスワードで保護された TARGET 3001! プロジェクトはサポートされていません。"
 
 #: common/jobs/job.cpp:82
 msgid "Job Settings"
@@ -14258,7 +14289,7 @@ msgstr "ティアドロップをデフォルトで有効化"
 
 #: common/project/project_file_downgrade.cpp:955
 msgid "The target cannot retain enabled teardrop defaults."
-msgstr ""
+msgstr "ターゲットは有効なティアドロップのデフォルトを保持できません。"
 
 #: common/project/project_file_downgrade.cpp:975
 msgid "Newer project settings schema"
@@ -14267,7 +14298,7 @@ msgstr "新規プロジェクトの設定スキーマ"
 #: common/project/project_file_downgrade.cpp:976
 #, c-format
 msgid "The %s schema is newer than the exporter has reviewed."
-msgstr ""
+msgstr "%s スキーマはエクスポーターが確認したものより新しいです。"
 
 #: common/project/project_file_downgrade.cpp:986
 msgid "net settings"
@@ -14303,7 +14334,7 @@ msgstr "等長配線の調整プロファイル 周波数"
 
 #: common/project/project_file_downgrade.cpp:1087
 msgid "The target uses its default calculation frequency."
-msgstr ""
+msgstr "ターゲットはデフォルトの計算周波数を使用します。"
 
 #: common/project/project_file_downgrade.cpp:1093
 msgid "Tuning profile solder mask modelling"
@@ -14319,7 +14350,7 @@ msgstr "ネット チェーンブリッジ伝播遅延"
 
 #: common/project/project_file_downgrade.cpp:1105
 msgid "The target cannot model delay across net chain bridges."
-msgstr ""
+msgstr "ターゲットはネットチェーンブリッジ間の遅延をモデル化できません。"
 
 #: common/project/project_file_downgrade.cpp:1119
 msgid "Time-domain tuning profiles"
@@ -18187,7 +18218,7 @@ msgstr "(ニックネーム無し)"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:154
 msgid "The database password is missing or wrong."
-msgstr ""
+msgstr "データベースのパスワードが無いか間違っています。"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:156
 msgid "The server rejected the user name or password."
@@ -18243,7 +18274,7 @@ msgstr "データベース ファイルが見つかりません。"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:194
 msgid "The database file is locked by another program."
-msgstr ""
+msgstr "別のプログラムによってデータベース ファイルはロックされています。"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:196
 msgid "The Microsoft Access Database Engine is not installed."
@@ -18251,7 +18282,7 @@ msgstr "マイクロソフト Access データベース エンジンがインス
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:198
 msgid "Microsoft Access databases can only be read on Windows."
-msgstr ""
+msgstr "マイクロソフト AccessのデータベースはWindows上でのみ読み取ることができます。"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:201
 #, c-format
@@ -18263,6 +18294,8 @@ msgid ""
 "A database in write-ahead log mode cannot be read safely from a network "
 "drive."
 msgstr ""
+"先行書き込みログモードのデータベースは、 ネットワークドライブから安全に読み取"
+"ることはできません。"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:210
 msgid "Could not connect to the database."
@@ -18527,11 +18560,11 @@ msgstr "マイクロソフト Access"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:977
 msgid "ODBC"
-msgstr ""
+msgstr "ODBC"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:978
 msgid "SQLite"
-msgstr ""
+msgstr "SQLite"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:995
 #, c-format
@@ -18551,6 +18584,8 @@ msgid ""
 "SQLite databases (*.sqlite;*.sqlite3;*.db)|*.sqlite;*.sqlite3;*.db|Access "
 "databases (*.accdb;*.mdb)|*.accdb;*.mdb|All files|*"
 msgstr ""
+"SQLite databases (*.sqlite;*.sqlite3;*.db)|*.sqlite;*.sqlite3;*.db|Access "
+"databases (*.accdb;*.mdb)|*.accdb;*.mdb|All files|*"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:1175
 msgid "Data source changed; click Test Connection to apply it."
@@ -18582,7 +18617,7 @@ msgstr "%s に接続中..."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:1311
 msgid "Stop"
-msgstr ""
+msgstr "停止"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:1363
 #, c-format
@@ -18592,7 +18627,7 @@ msgstr[0] "接続しました; %zu のテーブル、ビューが見つかりま
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2088
 msgid "<key>"
-msgstr ""
+msgstr "<key>"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2096
 #, c-format
@@ -18601,7 +18636,7 @@ msgstr "シンボル は %s として表示"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2115
 msgid "Choose a library on the Libraries page to see its table."
-msgstr ""
+msgstr "ライブラリのページでライブラリを選択すると、 その表を見ることができます。"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2121
 msgid "No rows loaded."
@@ -18632,6 +18667,8 @@ msgstr[0] "最初の %zu 行"
 #, c-format
 msgid "Library '%s', table '%s', %s. Click a column header to map it."
 msgstr ""
+"ライブラリ '%s'、テーブル '%s'、%s。列ヘッダーをクリックしてマッピングしてく"
+"ださい。"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2178
 msgid "Remove Field Mapping"
@@ -18670,10 +18707,14 @@ msgid_plural ""
 "'%s' repeats in %zu of the first %zu rows, and parts that share a key hide "
 "each other. Choose a column with a unique value per part."
 msgstr[0] ""
+"'%s' は %zu 回繰り返されており(最初の行は %zu)、キーを共有する部品は互いに隠"
+"れます。部品ごとに一意の値を持つ列を選んでください。"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2455
 msgid "Add a library on the Libraries page to preview it."
 msgstr ""
+"ライブラリをプレビューするには、ライブラリページにライブラリを追加してくださ"
+"い。"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2461
 msgid "Not connected to a database."
@@ -18699,7 +18740,7 @@ msgstr[0] "%zu 個のシンボル。"
 #, c-format
 msgid "%zu symbol from the first %zu rows."
 msgid_plural "%zu symbols from the first %zu rows."
-msgstr[0] ""
+msgstr[0] "%zu 個のシンボル 最初の行は %zu 。"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:55
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:60
@@ -18707,6 +18748,8 @@ msgid ""
 "Names the contents of this file. The nickname shown in the symbol library "
 "table is set in the library table, not here."
 msgstr ""
+"このファイルの内容の名前です。シンボルライブラリテーブルに表示される"
+"ニックネームは、ここではなくライブラリテーブルで設定します。"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:67
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:72
@@ -18714,6 +18757,8 @@ msgid ""
 "Describes the contents of this file. The nickname shown in the symbol "
 "library table is set in the library table, not here."
 msgstr ""
+"このファイルの内容の説明です。シンボルライブラリテーブルに表示される"
+"ニックネームは、ここではなくライブラリテーブルで設定します。"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:83
 msgid "Data Source"
@@ -18725,7 +18770,7 @@ msgstr "データベース タイプ:"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:99
 msgid "The kind of database this library reads. Every kind is read only."
-msgstr ""
+msgstr "ライブラリが読み取るデータベースの種類。 すべての種類は読み取り専用。"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:103
 msgid "Database file:"
@@ -18736,6 +18781,8 @@ msgid ""
 "A file in the same folder as the library file, or below it, is stored "
 "relative to it."
 msgstr ""
+"ライブラリファイルと同じフォルダまたはその下の階層のファイルは、ライブラリ "
+"ファイルに対して相対的に保存されます。"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:116
 #: pcb_calculator/calculator_panels/panel_regulator_base.cpp:98
@@ -18793,6 +18840,8 @@ msgid ""
 "The library file is stored in plain text and is often shared.  When "
 "unchecked, the password is kept in this computer's system keyring."
 msgstr ""
+"ライブラリファイルはプレーンテキストで保存され、共有されます。チェックを外す"
+"と、パスワードはこのコンピュータのシステムキーリングに保持されます。"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:192
 msgid "Connection string"
@@ -18804,7 +18853,7 @@ msgstr "ドライバーを挿入:"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:216
 msgid "${CWD}"
-msgstr ""
+msgstr "${CWD}"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:224
 msgid "Connection timeout:"
@@ -18815,7 +18864,7 @@ msgstr "接続時間切れ:"
 msgid ""
 "How long to wait for the database to answer before a connection attempt is "
 "given up."
-msgstr ""
+msgstr "接続試行を諦めるまでの、データベースの応答をどれくらい待つか。"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:236
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:297
@@ -18828,7 +18877,7 @@ msgstr "秒"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:260
 msgid "Advanced"
-msgstr ""
+msgstr "詳細"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:268
 msgid "Cache size:"
@@ -18837,7 +18886,7 @@ msgstr "キャッシュ サイズ:"
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:270
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:275
 msgid "Number of tables kept in memory; each holds the rows read from it."
-msgstr ""
+msgstr "メモリに保持されるテーブル数;それぞれがそこから読み取られた行を保持。"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:280
 msgid "tables"
@@ -18851,21 +18900,26 @@ msgstr "キャッシュの生存時間:"
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:292
 msgid ""
 "How long a cached row is trusted before it is read from the database again."
-msgstr ""
+msgstr "キャッシュされた行を再度データベースから読み込むキャッシュ信頼期間。"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:304
 msgid "Name symbols by key only, without the library nickname"
-msgstr ""
+msgstr "シンボルはライブラリのニックネームを使わず、 キーのみで名前を付ける"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:305
 msgid ""
 "Use only when every key is unique across all libraries in this file. Symbols "
 "are then named by key alone, for example C14996, instead of Diodes/C14996."
 msgstr ""
+"このファイル内のすべてのライブラリで各キーがユニークな場合にのみ使用してくだ"
+"さい。 その場合、シンボルはキーだけで名前が付けられます。例えば Diodes/"
+"C14996 ではなく C14996 となります。"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:328
 msgid "No libraries yet. Add one to map a database table to symbols."
 msgstr ""
+"まだライブラリはありません。 データベースのテーブルをシンボルにマッピングする"
+"ためのライブラリを追加してください。"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:332
 msgid "Add Library"
@@ -18893,7 +18947,7 @@ msgstr "テーブル: *"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:410
 msgid "Key column: *"
-msgstr ""
+msgstr "Key 列: *"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:418
 msgid "Symbols column:"
@@ -18913,10 +18967,13 @@ msgid ""
 "Optional column holding JSON that maps symbol pin numbers to footprint pads, "
 "for example [{\"sym\":\"1\",\"fp\":\"A\"},{\"sym\":\"2\",\"fp\":\"K\"}]"
 msgstr ""
+"シンボルのピン番号とフットプリントパッドをマッピングするJSONを保持する"
+"オプションの列。 例: [{\"sym\":\"1\",\"fp\":\"A\"},"
+"{\"sym\":\"2\",\"fp\":\"K\"}]"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:448
 msgid "* required"
-msgstr ""
+msgstr "* 必須"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:453
 msgid "Symbol Properties (optional)"
@@ -18966,11 +19023,11 @@ msgstr "列"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:541
 msgid "On add"
-msgstr ""
+msgstr "追加時"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:542
 msgid "In chooser"
-msgstr ""
+msgstr "選択中"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:543
 msgid "Show name"
@@ -24861,17 +24918,19 @@ msgstr ""
 
 #: eeschema/downgrade/sch_downgrade.cpp:1652
 msgid "Zero-padded bus vectors"
-msgstr ""
+msgstr "ゼロパディングされたバスベクトル"
 
 #: eeschema/downgrade/sch_downgrade.cpp:1653
 msgid ""
 "The target removes the leading zeros from bus members and would change their "
 "net names."
 msgstr ""
+"ターゲットはバスメンバーの先頭のゼロを削除するので結果としてネット名を変更し"
+"ます。"
 
 #: eeschema/downgrade/sch_downgrade.cpp:1662
 msgid "Incompatible bus-vector parsing"
-msgstr ""
+msgstr "互換性のないバスベクター解析"
 
 #: eeschema/downgrade/sch_downgrade.cpp:1663
 msgid ""
