@@ -392,4 +392,26 @@ BOOST_AUTO_TEST_CASE( MultiSheetPowerReferencesAreUnique )
 }
 
 
+// Pulsonix writes the CAEDECAL font lines unquoted, which shifted the attribute and graphic parse
+BOOST_AUTO_TEST_CASE( Issue25511_PulsonixUnquotedDecalFonts )
+{
+    SCH_IO_PADS plugin;
+    wxString    path = wxString::FromUTF8( KI_TEST::GetEeschemaTestDataDir() )
+                       + wxS( "/plugins/pads/issue25511_schematic.txt" );
+
+    SCH_SHEET* root = nullptr;
+
+    BOOST_REQUIRE_NO_THROW( root = plugin.LoadSchematicFile( path, &m_schematic ) );
+    BOOST_REQUIRE( root );
+    BOOST_REQUIRE( root->GetScreen() );
+
+    size_t sheets = 0;
+
+    for( [[maybe_unused]] SCH_ITEM* item : root->GetScreen()->Items().OfType( SCH_SHEET_T ) )
+        sheets++;
+
+    BOOST_CHECK_EQUAL( sheets, 5 );
+}
+
+
 BOOST_AUTO_TEST_SUITE_END()
