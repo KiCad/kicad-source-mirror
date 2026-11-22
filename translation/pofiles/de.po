@@ -36,13 +36,15 @@
 # Frank Sonnenberg <audiofrank@users.noreply.hosted.weblate.org>, 2026.
 # Karl SCHUH <karls0@users.noreply.hosted.weblate.org>, 2026.
 # "Pferd O." <pferdob@users.noreply.hosted.weblate.org>, 2026.
+# Ettore Atalan <atalanttore@users.noreply.hosted.weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: KiCad i18n Deutsch\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-11-22 13:51+0000\n"
-"Last-Translator: \"Pferd O.\" <pferdob@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-11-23 12:49+0000\n"
+"Last-Translator: Ettore Atalan <atalanttore@users.noreply.hosted.weblate.org>"
+"\n"
 "Language-Team: German <https://hosted.weblate.org/projects/kicad/master-"
 "source/de/>\n"
 "Language: de\n"
@@ -1130,9 +1132,9 @@ msgid "Show or hide %s"
 msgstr "%s ein- oder ausblenden"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:760
-#, fuzzy, c-format
+#, c-format
 msgid "Show %s"
-msgstr "Seite %s anzeigen"
+msgstr "%s anzeigen"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:837
 #: pcbnew/widgets/appearance_controls.cpp:2758
@@ -2275,9 +2277,8 @@ msgid "database file %s could not be read"
 msgstr "Datenbank \"%s\" konnte nicht gelesen werden"
 
 #: common/database/ace_backend.cpp:1720 common/database/sqlite_backend.cpp:1062
-#, fuzzy
 msgid "not connected to a database"
-msgstr "Keine Verbindung zur Datenbank"
+msgstr "nicht mit einer Datenbank verbunden"
 
 #: common/database/ace_backend.cpp:1829 common/database/sqlite_backend.cpp:1096
 msgid "no database file is set"
@@ -2296,9 +2297,9 @@ msgstr ""
 "geändert"
 
 #: common/database/database_backend.cpp:59
-#, fuzzy, c-format
+#, c-format
 msgid "source type '%s' is only available on Windows"
-msgstr "Quelldatei \"%s\" ist nicht vorhanden"
+msgstr "Quelltyp ‚%s‘ ist nur unter Windows verfügbar"
 
 #: common/database/database_backend.cpp:67
 #, c-format
@@ -4202,9 +4203,8 @@ msgstr "Sim-Parameter"
 
 #: common/dialogs/dialog_import_gfx_base.h:100
 #: pcbnew/import_gfx/dialog_import_graphics_base.h:110
-#, fuzzy
 msgid "Import Graphics File"
-msgstr "Grafiken importieren"
+msgstr "Grafikdatei importieren"
 
 #: common/dialogs/dialog_kicad_diff.cpp:66
 #: pcbnew/dialogs/dialog_find_by_properties.cpp:57
@@ -4420,9 +4420,8 @@ msgid "Pick a side"
 msgstr "Seite wählen"
 
 #: common/dialogs/dialog_kicad_merge_3way_base.cpp:60
-#, fuzzy
 msgid "Unresolved"
-msgstr "Unerkannt"
+msgstr "Ungelöst"
 
 #: common/dialogs/dialog_kicad_merge_3way_base.cpp:64
 msgid "Ours"
@@ -5166,9 +5165,8 @@ msgstr "Bereichsname:"
 #: common/dialogs/git/panel_git_branches_base.cpp:62
 #: common/dialogs/git/panel_git_stashes_base.cpp:60
 #: common/dialogs/git/panel_git_tags_base.cpp:59
-#, fuzzy
 msgid "Message:"
-msgstr "Meldungen:"
+msgstr "Nachricht:"
 
 #: common/dialogs/git/dialog_git_new_tag_base.cpp:43
 msgid "A message makes an annotated tag. Leave it empty for a plain tag."
@@ -5183,19 +5181,16 @@ msgstr "Erstellen"
 
 #: common/dialogs/git/dialog_git_remote.cpp:26
 #: common/dialogs/git/dialog_git_remote_base.h:43
-#, fuzzy
 msgid "Add Remote"
-msgstr "Rechteck hinzufügen"
+msgstr "Gegenstelle hinzufügen"
 
 #: common/dialogs/git/dialog_git_remote.cpp:26
-#, fuzzy
 msgid "Edit Remote"
-msgstr "Vorlage bearbeiten"
+msgstr "Gegenstelle bearbeiten"
 
 #: common/dialogs/git/dialog_git_remote.cpp:53
-#, fuzzy
 msgid "Enter a name for the remote."
-msgstr "Neuen Namen für die Vorlage eingeben:"
+msgstr "Namen für die Gegenstelle eingeben."
 
 #: common/dialogs/git/dialog_git_remote.cpp:60
 msgid "Enter the remote's URL."
@@ -5522,9 +5517,8 @@ msgstr ""
 
 #: common/dialogs/git/git_commit_pane.cpp:611
 #: common/dialogs/git/git_commit_pane_base.cpp:93
-#, fuzzy
 msgid "No changes"
-msgstr ": (keine Änderungen)"
+msgstr "Keine Änderungen"
 
 #: common/dialogs/git/git_commit_pane.cpp:740
 msgid "Open Advanced Git Window..."
