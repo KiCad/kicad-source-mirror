@@ -546,27 +546,22 @@ message WorkspaceError
 }
 
 /**
- * Types of workspace state transitions. BACKEND_EVENT carries a
- * backend-defined type string; the framework treats its payload as opaque.
+ * The workspace state transitions a backend publishes. A client drops an
+ * envelope whose type is ET_UNKNOWN or a number it does not know, and still
+ * acknowledges it.
  */
 enum EventType
 {
   ET_UNKNOWN                    = 0;
-  ET_WORKSPACE_BOUND            = 1;
-  ET_WORKSPACE_UNBOUND          = 2;
-  ET_WORKSPACE_RECONNECTED      = 3;
-  ET_ITEM_LOCKED                = 4;
-  ET_ITEM_UNLOCKED              = 5;
-  ET_REVISION_CHECKED_IN        = 6;
-  ET_REVISION_CHECKED_OUT       = 7;
-  ET_LIFECYCLE_CATEGORY_CHANGED = 8;
-  ET_BACKEND_EVENT              = 9;
-  ET_REVISION_RELEASED          = 10; // A release or baseline was applied; item_id names the item
-  ET_PENDING_RESOLVED           = 11; // A CO_PENDING change was applied, rejected or withdrawn; re-read item_id
-  ET_CAPABILITIES_CHANGED       = 12; // Re-read GetCapabilities
-  ET_LIBRARY_CHANGED            = 13; // A shared library has upstream changes; item_id is its library_id, or empty
-  ET_PROGRESS                   = 14; // How far a running request has got; see ProgressNotice. Never numbered
-  ET_LOCKS_CHANGED              = 15; // Raised by the client after it reads every lock again; a backend never sends it
+  ET_ITEM_LOCKED                = 1;
+  ET_ITEM_UNLOCKED              = 2;
+  ET_REVISION_CHECKED_IN        = 3;
+  ET_LIFECYCLE_CATEGORY_CHANGED = 4;
+  ET_REVISION_RELEASED          = 5; // A release or baseline was applied; item_id names the item
+  ET_PENDING_RESOLVED           = 6; // A CO_PENDING change was applied, rejected or withdrawn; re-read item_id
+  ET_CAPABILITIES_CHANGED       = 7; // Re-read GetCapabilities
+  ET_LIBRARY_CHANGED            = 8; // A shared library has upstream changes; item_id is its library_id, or empty
+  ET_PROGRESS                   = 9; // How far a running request has got; see ProgressNotice. Never numbered
 }
 
 /*
@@ -596,9 +591,8 @@ message EventEnvelope
   string         payload            = 5; // JSON, opaque to the framework
   uint64         seq                = 6;
   int64          timestamp_unix     = 7;
-  string         backend_event_type = 8; // Set only for ET_BACKEND_EVENT
-  string         operation_id       = 9; // Idempotency id of the request that caused the event
-  string         change_id          = 10; // Set only for ET_PENDING_RESOLVED
-  string         path_hint          = 11; // Display text for item_id; never parsed as an id
-  ProgressNotice progress           = 12; // Set only for ET_PROGRESS
+  string         operation_id       = 8; // Idempotency id of the request that caused the event
+  string         change_id          = 9; // Set only for ET_PENDING_RESOLVED
+  string         path_hint          = 10; // Display text for item_id; never parsed as an id
+  ProgressNotice progress           = 11; // Set only for ET_PROGRESS
 }

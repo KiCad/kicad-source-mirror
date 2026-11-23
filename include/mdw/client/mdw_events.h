@@ -36,10 +36,11 @@
 #include <wx/datetime.h>
 #include <cstdint>
 
-/// Workspace state transitions. Numbering matches kiapi.workspace.EventType
+/// Workspace state transitions. The workspace, checked-out and locks-changed values are raised by the client alone
+/// and have no kiapi.workspace.EventType; the rest are read from it by name
 enum class MDW_EVENT_TYPE
 {
-    UNKNOWN                    = 0,
+    UNKNOWN                    = 0,     ///< A backend event this client cannot read, holding only its sequence number
     WORKSPACE_BOUND            = 1,
     WORKSPACE_UNBOUND          = 2,
     WORKSPACE_RECONNECTED      = 3,
@@ -48,7 +49,6 @@ enum class MDW_EVENT_TYPE
     REVISION_CHECKED_IN        = 6,
     REVISION_CHECKED_OUT       = 7,
     LIFECYCLE_CATEGORY_CHANGED = 8,
-    BACKEND_EVENT              = 10,
     REVISION_RELEASED          = 11,    ///< A release or baseline was applied
     PENDING_RESOLVED           = 12,    ///< A pending change was decided; change_id names it
     CAPABILITIES_CHANGED       = 13,    ///< Re-read capabilities and schema
@@ -67,7 +67,6 @@ struct MDW_EVENT
     wxString       path_hint;              ///< Display text for item_id, empty when the backend gave none
     wxString       client_identity;
     wxString       payload;                ///< JSON; framework treats as opaque
-    wxString       backend_event_type;     ///< Set only for BACKEND_EVENT
     wxString       operation_id;           ///< Idempotency id of the request that caused it
     wxString       change_id;              ///< Set only for PENDING_RESOLVED
     wxString       source;                 ///< The source's locator, filled by the client

@@ -20,6 +20,13 @@
 #include <qa_utils/wx_utils/unit_test_utils.h>
 
 #include <mdw/client/mdw_event_notice.h>
+#include <mdw/mdw_event_bus.h>
+#include <mdw/mdw_event_ingress.h>
+
+#include <api/workspace/workspace_types.pb.h>
+
+#include <condition_variable>
+#include <mutex>
 
 
 namespace
@@ -136,6 +143,68 @@ BOOST_AUTO_TEST_CASE( LibraryEventsReachTheBellOnlyForMyReleasedClaim )
         BOOST_CHECK( notice->message.Contains( wxS( "board review" ) ) );
         BOOST_CHECK( !MdwEventNotice( checkedIn, project ) );
     }
+}
+
+
+BOOST_AUTO_TEST_CASE( UnreadableEventHoldsItsPlaceInTheSequence )
+{
+    MDW_EVENT_BUS               bus;
+    std::mutex                  mutex;
+    std::condition_variable     arrived;
+    std::vector<MDW_EVENT_TYPE> seen;
+    bool                        done = false;
+
+    MDW_SUBSCRIPTION subscription = bus.Subscribe(
+            [&]( const MDW_EVENT& aEvent )
+            {
+                std::lock_guard<std::mutex> lock( mutex );
+
+                if( aEvent.item_id == wxS( "end" ) )
+                    done = true;
+                else
+                    seen.push_back( aEvent.type );
+
+                arrived.notify_all();
+            } );
+
+    auto publish = [&]( const char* aWorkspace, uint64_t aSeq, kiapi::workspace::EventType aType )
+    {
+        kiapi::workspace::EventEnvelope envelope;
+        envelope.set_type( aType );
+        envelope.set_workspace_id( aWorkspace );
+        envelope.set_seq( aSeq );
+
+        std::optional<MDW_EVENT> event = MdwEventFromWire( envelope );
+
+        BOOST_REQUIRE( event );
+        bus.PublishFromBackend( *event );
+    };
+
+    const auto unknown = static_cast<kiapi::workspace::EventType>( 99 );
+
+    publish( "a", 1, kiapi::workspace::ET_ITEM_LOCKED );
+    publish( "a", 2, unknown );
+    publish( "a", 3, kiapi::workspace::ET_ITEM_UNLOCKED );
+    publish( "b", 1, unknown );
+    publish( "b", 3, kiapi::workspace::ET_ITEM_LOCKED );
+
+    MDW_EVENT end;
+    end.item_id = wxS( "end" );
+    bus.Publish( end );
+
+    std::unique_lock<std::mutex> lock( mutex );
+
+    BOOST_REQUIRE( arrived.wait_for( lock, std::chrono::seconds( 10 ),
+                                     [&]()
+                                     {
+                                         return done;
+                                     } ) );
+
+    const std::vector<MDW_EVENT_TYPE> expected = { MDW_EVENT_TYPE::ITEM_LOCKED, MDW_EVENT_TYPE::ITEM_UNLOCKED,
+                                                   MDW_EVENT_TYPE::ITEM_LOCKED,
+                                                   MDW_EVENT_TYPE::WORKSPACE_RECONNECTED };
+
+    BOOST_CHECK( seen == expected );
 }
 
 

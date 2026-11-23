@@ -83,7 +83,8 @@ public:
     /**
      * Ingest an event from the backend stream. A re-delivered sequence number is
      * dropped. A gap in the sequence also dispatches WORKSPACE_RECONNECTED so
-     * subscribers re-read state the missing events would have changed.
+     * subscribers re-read state the missing events would have changed. An UNKNOWN
+     * event advances the sequence and reaches nobody.
      *
      * @return false for a re-delivered event, which nobody sees.
      */

@@ -33,15 +33,26 @@
 #define MDW_EVENT_INGRESS_H
 
 #include <kicommon.h>
+#include <mdw/client/mdw_events.h>
 
 #include <functional>
 #include <memory>
+#include <optional>
 #include <string>
 
 #include <wx/string.h>
 
 class KINNG_REQUEST_SERVER;
-struct MDW_EVENT;
+
+namespace kiapi::workspace
+{
+class EventEnvelope;
+}
+
+
+/// The client event in aEnvelope. An unknown type keeps only its workspace and seq, so the bus tracks gaps,
+/// and an unnumbered one yields nothing
+KICOMMON_API std::optional<MDW_EVENT> MdwEventFromWire( const kiapi::workspace::EventEnvelope& aEnvelope );
 
 
 class KICOMMON_API MDW_EVENT_INGRESS

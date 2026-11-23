@@ -22,7 +22,6 @@
  */
 
 #include <mdw/mdw_event_ingress.h>
-#include <mdw/client/mdw_events.h>
 #include <mdw/mdw_proto_convert.h>
 
 #include <kinng.h>
@@ -33,19 +32,23 @@
 
 #include <wx/datetime.h>
 
-static MDW_EVENT eventFromEnvelope( const kiapi::workspace::EventEnvelope& aEnvelope )
+std::optional<MDW_EVENT> MdwEventFromWire( const kiapi::workspace::EventEnvelope& aEnvelope )
 {
     MDW_EVENT event;
     event.type = MdwFromProto( aEnvelope.type() );
     event.workspace_id = MdwFromUtf8( aEnvelope.workspace_id() );
+    event.seq = aEnvelope.seq();
+
+    // An unreadable event keeps only its place in the sequence
+    if( event.type == MDW_EVENT_TYPE::UNKNOWN )
+        return event.seq == 0 ? std::nullopt : std::optional<MDW_EVENT>( std::move( event ) );
+
     event.item_id = MdwFromUtf8( aEnvelope.item_id() );
     event.path_hint = MdwFromUtf8( aEnvelope.path_hint() );
     event.client_identity = MdwFromUtf8( aEnvelope.client_identity() );
     event.payload = MdwFromUtf8( aEnvelope.payload() );
-    event.backend_event_type = MdwFromUtf8( aEnvelope.backend_event_type() );
     event.operation_id = MdwFromUtf8( aEnvelope.operation_id() );
     event.change_id = MdwFromUtf8( aEnvelope.change_id() );
-    event.seq = aEnvelope.seq();
     event.progress_done = aEnvelope.progress().done();
     event.progress_total = aEnvelope.progress().total();
     event.progress_phase = MdwFromUtf8( aEnvelope.progress().phase() );
@@ -111,14 +114,15 @@ void MDW_EVENT_INGRESS::onMessage( std::string* aMessage )
         return;
     }
 
-    MDW_EVENT event = eventFromEnvelope( publish.event() );
+    std::optional<MDW_EVENT> event = MdwEventFromWire( publish.event() );
 
     // Acknowledged first, so a subscriber that throws or blocks cannot make the backend resend an accepted event
+    // An unreadable event is acknowledged too, or the backend would resend it forever
     kiapi::mdw::PublishEventAck ack;
     ack.set_channel_token( m_channelToken );
-    ack.set_seq( event.seq );
+    ack.set_seq( publish.event().seq() );
     m_server->Reply( ack.SerializeAsString() );
 
-    if( m_sink )
-        m_sink( event );
+    if( event && m_sink )
+        m_sink( *event );
 }

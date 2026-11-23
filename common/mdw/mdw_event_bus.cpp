@@ -381,11 +381,14 @@ bool MDW_EVENT_BUS::PublishFromBackend( const MDW_EVENT& aEvent )
         hook = state->acceptHook;
     }
 
+    // An unreadable event only holds its place in the sequence
+    const bool readable = event.type != MDW_EVENT_TYPE::UNKNOWN;
+
     // Authoritative state is applied even for a suppressed echo, before anyone reads it
-    if( hook )
+    if( hook && readable )
         hook( event );
 
-    if( !suppress )
+    if( !suppress && readable )
         dispatch( state, event );
 
     if( gap )

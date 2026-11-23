@@ -233,21 +233,15 @@ inline MDW_EVENT_TYPE MdwFromProto( kiapi::workspace::EventType aType )
 {
     switch( aType )
     {
-    case kiapi::workspace::ET_WORKSPACE_BOUND:            return MDW_EVENT_TYPE::WORKSPACE_BOUND;
-    case kiapi::workspace::ET_WORKSPACE_UNBOUND:          return MDW_EVENT_TYPE::WORKSPACE_UNBOUND;
-    case kiapi::workspace::ET_WORKSPACE_RECONNECTED:      return MDW_EVENT_TYPE::WORKSPACE_RECONNECTED;
     case kiapi::workspace::ET_ITEM_LOCKED:                return MDW_EVENT_TYPE::ITEM_LOCKED;
     case kiapi::workspace::ET_ITEM_UNLOCKED:              return MDW_EVENT_TYPE::ITEM_UNLOCKED;
     case kiapi::workspace::ET_REVISION_CHECKED_IN:        return MDW_EVENT_TYPE::REVISION_CHECKED_IN;
-    case kiapi::workspace::ET_REVISION_CHECKED_OUT:       return MDW_EVENT_TYPE::REVISION_CHECKED_OUT;
     case kiapi::workspace::ET_LIFECYCLE_CATEGORY_CHANGED: return MDW_EVENT_TYPE::LIFECYCLE_CATEGORY_CHANGED;
-    case kiapi::workspace::ET_BACKEND_EVENT:              return MDW_EVENT_TYPE::BACKEND_EVENT;
     case kiapi::workspace::ET_REVISION_RELEASED:          return MDW_EVENT_TYPE::REVISION_RELEASED;
     case kiapi::workspace::ET_PENDING_RESOLVED:           return MDW_EVENT_TYPE::PENDING_RESOLVED;
     case kiapi::workspace::ET_CAPABILITIES_CHANGED:       return MDW_EVENT_TYPE::CAPABILITIES_CHANGED;
     case kiapi::workspace::ET_LIBRARY_CHANGED:            return MDW_EVENT_TYPE::LIBRARY_CHANGED;
     case kiapi::workspace::ET_PROGRESS:                   return MDW_EVENT_TYPE::PROGRESS;
-    case kiapi::workspace::ET_LOCKS_CHANGED:              return MDW_EVENT_TYPE::LOCKS_CHANGED;
     case kiapi::workspace::ET_UNKNOWN:
     default:                                              return MDW_EVENT_TYPE::UNKNOWN;
     }
