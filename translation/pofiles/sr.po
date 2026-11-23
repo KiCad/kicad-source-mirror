@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: KiCad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:00-0700\n"
-"PO-Revision-Date: 2026-11-22 13:51+0000\n"
+"PO-Revision-Date: 2026-11-23 16:51+0000\n"
 "Last-Translator: Damjan <damjan_prerad@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Serbian <https://hosted.weblate.org/projects/kicad/v10/sr/>\n"
 "Language: sr\n"
@@ -1490,7 +1490,7 @@ msgstr "Нагласи објекте на прелазак курзором"
 
 #: 3d-viewer/dialogs/panel_3D_opengl_options_base.cpp:44
 msgid "Anti-aliasing:"
-msgstr "Anti-aliasing:"
+msgstr "Антиалијасинг:"
 
 #: 3d-viewer/dialogs/panel_3D_opengl_options_base.cpp:48
 msgid "Disabled"
@@ -2640,7 +2640,7 @@ msgstr "Донирај KiCad-у"
 
 #: common/dialog_shim.cpp:2057
 msgid "&Apply"
-msgstr "Примени"
+msgstr "&Примени"
 
 #: common/dialog_shim.cpp:2059 common/dialog_shim.cpp:2060
 #: common/eda_base_frame.cpp:920
@@ -2932,7 +2932,7 @@ msgstr "Путања"
 #: common/dialogs/dialog_design_block_properties.cpp:102
 #, c-format
 msgid "Illegal character '%c' in name '%s'."
-msgstr "Недозвољени карактер '%c' у имену '%s'"
+msgstr "Недозвољени карактер '%c' у имену '%s'."
 
 #: common/dialogs/dialog_design_block_properties.cpp:127
 #: eeschema/dialogs/panel_template_fieldnames.cpp:102
@@ -3038,7 +3038,7 @@ msgstr "Име извора података"
 
 #: common/dialogs/dialog_generate_database_connection.cpp:54
 msgid "Username"
-msgstr "Име"
+msgstr "Корисничко име"
 
 #: common/dialogs/dialog_generate_database_connection.cpp:58
 msgid "Password"
@@ -4804,7 +4804,7 @@ msgstr "Упозорење: Дупли надимци"
 #: pcbnew/dialogs/panel_fp_lib_table.cpp:700
 #, c-format
 msgid "An item nicknamed '%s' already exists."
-msgstr "Библитека са надимком '%s' већ постоји."
+msgstr "Ставка са надимком „%s“ већ постоји."
 
 #: common/dialogs/panel_design_block_lib_table.cpp:773
 #: eeschema/dialogs/panel_sym_lib_table.cpp:608
@@ -5063,7 +5063,7 @@ msgstr "Сачувај копију свих коришћених фонтова
 
 #: common/dialogs/panel_embedded_files_base.cpp:82
 msgid "&Export..."
-msgstr "Извези..."
+msgstr "&Извези..."
 
 #: common/dialogs/panel_gal_options_base.cpp:17
 #: common/widgets/gal_options_panel_base.cpp:17
@@ -6107,9 +6107,14 @@ msgid ""
 "loaded. Global libraries are available in every project, and you may also "
 "add project-specific libraries if desired."
 msgstr ""
-"KiCad долази уз велику скуп симбола и библиотека подножја које одржава KiCad "
-"тим за библиотеке. Можда пожелите да направите сопствене библиотеке, и "
-"инсталирате неке креиране од другог извора у Менаџеру Садржаја и Прикључака"
+"KiCad долази са великим бројем библиотека симбола и отисака које одржава "
+"KiCad тим за одржавање библиотека. Можете и сами креирати библиотеке, као и "
+"инсталирати библиотеке других аутора помоћу Управљача додатним компонентама "
+"и садржајем или из других извора.\n"
+"\n"
+"Табеле библиотека су конфигурационе датотеке које садрже списак библиотека "
+"које треба учитати. Глобалне библиотеке доступне су у сваком пројекту, а по "
+"потреби можете додати и библиотеке специфичне за одређени пројекат."
 
 #: common/dialogs/panel_startwizard_libraries_base.cpp:24
 #: common/dialogs/panel_startwizard_libraries_base.cpp:25
@@ -6707,7 +6712,7 @@ msgstr "Шаблони имена поља"
 
 #: common/eda_base_frame.cpp:1662
 msgid "Data Sources"
-msgstr "Извор"
+msgstr "Извори података"
 
 #: common/eda_base_frame.cpp:1663 eeschema/sim/simulator_frame.cpp:128
 #: eeschema/sim/toolbars_simulator_frame.cpp:112
@@ -7214,7 +7219,7 @@ msgstr "Тачке"
 #: pcbnew/pcb_target.cpp:250 pcbnew/pcb_text.cpp:359 pcbnew/pcb_textbox.cpp:856
 #: pcbnew/pcb_track.cpp:2414 pcbnew/pcb_track.cpp:3229
 msgid "Width"
-msgstr "Дужина"
+msgstr "Ширина"
 
 #: common/eda_shape.cpp:1319 common/eda_shape.cpp:2948 common/eda_text.cpp:1393
 #: eeschema/sch_bitmap.cpp:202 eeschema/sch_bitmap.cpp:340
@@ -7250,7 +7255,7 @@ msgstr "Врати шрафирање"
 #: eeschema/dialogs/dialog_shape_properties_base.cpp:149
 #: pcbnew/dialogs/dialog_shape_properties_base.cpp:261
 msgid "Cross-hatch"
-msgstr "Шрафирање"
+msgstr "Укрштено шрафирање"
 
 #: common/eda_shape.cpp:2895 eeschema/sch_shape.cpp:620
 msgid "Shape Properties"
@@ -7692,7 +7697,7 @@ msgstr "Наредба \"%s\" није пронађена."
 #: common/gestfich.cpp:322
 #, c-format
 msgid "Unable to find a PDF viewer for '%s'."
-msgstr "Немогуће пронаћи PDF прегледник за \"%s\""
+msgstr "Немогуће пронаћи PDF прегледник за \"%s\"."
 
 #: common/gestfich.cpp:337
 #, c-format
@@ -7728,12 +7733,12 @@ msgstr "Грешка у уклањању директоријума '%s': %s"
 #: common/gestfich.cpp:498 common/gestfich.cpp:575 common/gestfich.cpp:675
 #, c-format
 msgid "Could not open source directory: %s"
-msgstr "Немогуће отворити изворни директоријум: %s."
+msgstr "Немогуће отворити изворни директоријум: %s"
 
 #: common/gestfich.cpp:505 common/gestfich.cpp:631
 #, c-format
 msgid "Could not create destination directory: %s"
-msgstr "Немогуће направити одредишни директоријум: %s."
+msgstr "Немогуће направити одредишни директоријум: %s"
 
 #: common/gestfich.cpp:533 common/gestfich.cpp:563
 #, c-format
@@ -7753,7 +7758,7 @@ msgstr "Изворни директоријум не постоји: %s"
 #: common/gestfich.cpp:705
 #, c-format
 msgid "Could not read file: %s"
-msgstr "Немогуће учитати датотеку:  %s"
+msgstr "Немогуће учитати датотеку: %s"
 
 #: common/git/kicad_git_common.cpp:998
 #, c-format
@@ -7884,7 +7889,7 @@ msgstr "Без грешке"
 #: common/git/libgit_backend.cpp:164
 #, c-format
 msgid "Could not create directory '%s'"
-msgstr "Немогуће направити директоријум %s."
+msgstr "Немогуће направити директоријум %s"
 
 #: common/git/libgit_backend.cpp:188
 #, c-format
@@ -8132,7 +8137,7 @@ msgstr "Немогуће добавити главу репозиторијум�
 
 #: common/git/libgit_backend.cpp:1539
 msgid "Could not look up the commits to merge."
-msgstr "Немогуће пронаћи комит за спајање"
+msgstr "Немогуће пронаћи комит за спајање."
 
 #: common/git/libgit_backend.cpp:1548 common/git/libgit_backend.cpp:1580
 msgid ""
@@ -10722,7 +10727,7 @@ msgstr "Додајте ред испод"
 
 #: common/tool/actions.cpp:523
 msgid "Insert a new table row below the selected cell(s)"
-msgstr "Уметните нови ред табеле испод изабране ћелије (или ћелија)."
+msgstr "Уметните нови ред табеле испод изабране ћелије (или ћелија)"
 
 #: common/tool/actions.cpp:529 include/tool/edit_table_tool_base.h:264
 msgid "Add Column Before"
@@ -11645,9 +11650,7 @@ msgid ""
 "Error saving library table:\n"
 "\n"
 msgstr ""
-"Грешка при чувању табеле библиотеке:\n"
-"\n"
-"%s\n"
+"Грешка при чувању табеле библиотека:\n"
 "\n"
 
 #: common/widgets/design_block_pane.cpp:294
@@ -11693,7 +11696,7 @@ msgstr "Дизајн блок „%s” је обрисан из библиоте
 #: eeschema/sch_design_block_utils.cpp:48 pcbnew/pcb_design_block_utils.cpp:56
 #, c-format
 msgid "Design block '%s' already exists in library '%s'."
-msgstr "Дизајн блок '%s' већ постоји у библиотеци '%s'"
+msgstr "Дизајн блок '%s' већ постоји у библиотеци '%s'."
 
 #: common/widgets/design_block_pane.cpp:437
 #: eeschema/sch_design_block_utils.cpp:52 pcbnew/pcb_design_block_utils.cpp:59
@@ -12426,7 +12429,6 @@ msgid ""
 "%s"
 msgstr ""
 "Грешка при учитавању шеме.\n"
-"\n"
 "%s"
 
 #: cvpcb/dialogs/dialog_config_equfiles.cpp:47
@@ -12773,7 +12775,7 @@ msgstr ""
 msgid ""
 "Both %s and %s are attached to the same items; %s will be used in the netlist"
 msgstr ""
-"И %s и %s су повезани са истим елементима; %s ће се користити у нетлисти."
+"И %s и %s су повезани са истим елементима; %s ће се користити у нетлисти"
 
 #: eeschema/connection_graph.cpp:4028
 #, c-format
@@ -13122,90 +13124,86 @@ msgid ""
 "Double quotes (`\"`) around the arguments are recommended in case filenames "
 "contain spaces or special characters.\n"
 msgstr ""
-"# 1. Сажетак\n"
+"# 1. Преглед\n"
 "\n"
-"Алат за спецификацију материјала (BOM) прави спецификацију материјала која "
-"садржи списак свих компоненти у пројекту.\n"
+"Алат за генерисање списка материјала (BOM) креира BOM који садржи списак "
+"свих компоненти у дизајну.\n"
 "\n"
-"Алат користи спољну скрипту за генерисање спецификације материјала у жељеном "
-"излазном формату. Избором друге скрипте мења се начин форматирања "
-"спецификације материјала.\n"
+"Алат користи спољну скрипту за генерисање BOM-а у жељеном излазном формату. "
+"Избором друге скрипте мења се начин форматирања BOM-а.\n"
 "\n"
-"Генерисање спецификације материјала је детаљније описано у приручнику за "
-"Уређивач шеме.\n"
+"Генерисање BOM-а детаљније је описано у приручнику за уређивач шема.\n"
 "\n"
 "# 2. Употреба\n"
 "\n"
-"Изаберите скрипту за генерисање у списку **Скрипте за генерисање "
-"спецификације материјала**. Подаци о изабраном генератору приказани су на "
-"десној страни дијалога.\n"
+"Изаберите скрипту за генерисање са листе **Скрипте за генерисање BOM-а**. "
+"Детаљи о изабраном генератору приказују се на десној страни дијалога.\n"
 "\n"
-"Кликом на дугме **Генериши** прави се датотека спецификације материјала "
-"помоћу изабраног генератора.\n"
+"Кликом на дугме **Генериши** креира се BOM датотека помоћу изабраног "
+"генератора.\n"
 "\n"
-"Подразумевана подешавања нуде неколико скрипти за генерисање, мада су уз "
-"KiCad инсталиране и неке додатне скрипте које се могу додати у списак помоћу "
+"Подразумевана подешавања нуде неколико опција скрипти за генерисање, а неке "
+"додатне скрипте инсталирају се уз KiCad и могу се додати на листу помоћу "
 "дугмета **+**.\n"
 "\n"
-"**Напомена:** На систему Windows постоји додатна опција **Прикажи прозор "
-"конзоле**. Када је ова опција искључена, генератори спецификације материјала "
-"покрећу се у скривеном прозору конзоле, а сав излаз се преусмерава и "
-"приказује у дијалогу. Када је ова опција укључена, генератори спецификације "
-"материјала покрећу се у видљивом прозору конзоле.\n"
+"**Напомена:** У оперативном систему Windows доступна је и додатна опција "
+"**Прикажи прозор конзоле**. Када ова опција није означена, генератори BOM-а "
+"покрећу се у скривеном прозору конзоле, а њихов излаз се преусмерава и "
+"приказује у дијалогу. Када је ова опција означена, генератори BOM-а покрећу "
+"се у видљивом прозору конзоле.\n"
 "\n"
 "# 3. Прилагођени генератори и командне линије\n"
 "\n"
-"KiCad интерно прави привремену netlist датотеку у XML формату која садржи "
-"информације о свим компонентама у пројекту. Скрипта за генерисање "
-"спецификације материјала претвара ову међудатотеку мреже веза у жељени "
-"излазни формат. KiCad покреће скрипте за генерисање спецификације материјала "
-"у складу са командном линијом унетом на дну дијалога за спецификацију "
-"материјала.\n"
+"KiCad интерно креира привремену мрежну листу у XML формату која садржи "
+"информације о свим компонентама у дизајну. Скрипта за генерисање BOM-а "
+"претвара привремену мрежну листу у жељени излазни формат. KiCad покреће "
+"скрипте за генерисање BOM-а на основу командне линије унете на дну дијалога "
+"BOM-а.\n"
 "\n"
 "Формат командне линије прихвата параметре за називе датотека. Сваки "
-"параметар за форматирање замењује се путањом или именом датотеке специфичним "
-"за пројекат. Подржани параметри за форматирање су:\n"
+"параметар за форматирање замењује се путањом или називом датотеке "
+"специфичним за пројекат. Подржани су следећи параметри за форматирање:\n"
 "\n"
-" * `%I`: апсолутна путања и назив међудатотеке мреже веза, која представља "
-"улаз за генератор спецификације материјала\n"
+" * `%I`: апсолутна путања и назив привремене мрежне листе која представља "
+"улаз за генератор BOM-а\n"
+" * `%O`: апсолутна путања и назив излазне BOM датотеке (без наставка "
+"датотеке)\n"
+" * `%B`: основни назив излазне BOM датотеке (без наставка датотеке)\n"
+" * `%P`: апсолутна путања до директоријума пројекта, без завршне косе црте\n"
 "\n"
-" * `%O`: апсолутна путања и назив излазне датотеке спецификације материјала "
-"(без наставка датотеке)\n"
+"**Напомена:** Параметар `%O` за излазну датотеку не садржи наставак "
+"датотеке. KiCad ће покушати да аутоматски дода одговарајући наставак у "
+"командну линију, али ће можда бити потребно да га ручно додате.\n"
 "\n"
-" * `%B`: основни назив излазне датотеке спецификације материјала (без "
-"наставка датотеке)\n"
-"\n"
-" * `%P`: апсолутна путања директоријума пројекта, без завршне косе црте\n"
-"\n"
-"**Напомена:** Параметар излазне датотеке `%O` не укључује наставак датотеке. "
-"KiCad ће покушати да аутоматски дода одговарајући наставак у командну "
-"линију, али ће у неким случајевима наставак можда морати да се дода ручно.\n"
-"\n"
-"Python је препоручени алат за писање скрипти за генерисање спецификације "
-"материјала, али се могу користити и други алати.\n"
+"Python је препоручени алат за писање скрипти за генерисање BOM-а, али могу "
+"се користити и други алати.\n"
 "\n"
 "## Примери командних линија за Python скрипте\n"
 "\n"
-"Формат командне линије за Python скрипту је:\n"
-"python <назив датотеке скрипте> <улазна датотека> <излазна датотека>\n"
+"Формат командне линије за Python скрипту је следећи:\n"
 "\n"
+"```\n"
+"python <назив_датотеке_скрипте> <назив_улазне_датотеке> "
+"<назив_излазне_датотеке>\n"
+"```\n"
 "\n"
-"На систему Windows, ако је жељена скрипта за генерисање CSV спецификације "
-"материјала `C:\\Users\\username\\kicad\\my_python_script.py`, командна "
-"линија би била:\n"
+"У оперативном систему Windows, ако је жељена скрипта за генерисање CSV BOM-а "
+"`C:\\Users\\username\\kicad\\my_python_script.py`, командна линија би била:\n"
 "\n"
+"```\n"
 "python.exe C:\\Users\\username\\kicad\\my_python_script.py \"%I\" "
 "\"%O.csv\"\n"
+"```\n"
 "\n"
+"У оперативном систему Linux, ако је жељена скрипта за генерисање CSV BOM-а `/"
+"home/username/kicad/my_python_script.py`, командна линија би била:\n"
 "\n"
-"На систему Linux, ако је жељена скрипта за генерисање CSV спецификације "
-"материјала `/home/username/kicad/my_python_script.py`, командна линија би "
-"била:\n"
-"\n"
+"```\n"
 "python /home/username/kicad/my_python_script.py \"%I\" \"%O.csv\"\n"
+"```\n"
 "\n"
-"Препоручује се употреба двоструких наводника (`\"`) око аргумената, у "
-"случају да називи датотека садрже размаке или посебне знакове.\n"
+"Препоручује се стављање аргумената под двоструке наводнике (`\"`) у случају "
+"да називи датотека садрже размаке или посебне знакове.\n"
 
 #: eeschema/dialogs/dialog_change_symbols.cpp:56
 msgid "Change all symbols in schematic"
@@ -13995,7 +13993,7 @@ msgstr "Максималан број додатака је већ додат у
 
 #: eeschema/dialogs/dialog_export_netlist.cpp:882
 msgid "You must provide a netlist generator title"
-msgstr "Морате навести назив генератора нетлисте."
+msgstr "Морате навести назив генератора нетлисте"
 
 #: eeschema/dialogs/dialog_export_netlist_base.cpp:27
 #: kicad/dialogs/dialog_executecommand_job_settings_base.cpp:64
@@ -16444,7 +16442,7 @@ msgstr ""
 "Ово је корисно за додавање симбола који се извозе само у спецификацију "
 "материјала,\n"
 "али нису потребни за распоред плоче, као што су механички причвршћивачи и "
-"кућишта."
+"кућишта"
 
 #: eeschema/dialogs/dialog_shape_properties_base.cpp:59
 #: eeschema/dialogs/dialog_sheet_properties_base.cpp:162
@@ -29426,7 +29424,7 @@ msgstr "Прескочена датотека '%s' (непознат тип)."
 #: gerbview/files.cpp:637
 #, c-format
 msgid "<b>unzipped file %s read error</b>"
-msgstr ""
+msgstr "<b>Грешка при читању распаковане датотеке %s</b>"
 
 #: gerbview/files.cpp:690
 msgid "Open Zip File"
@@ -29477,7 +29475,7 @@ msgstr "AB оса"
 #: pcbnew/dialogs/dialog_shape_properties_base.cpp:267
 #: pcbnew/dialogs/dialog_track_via_properties_base.cpp:28
 msgid "Net:"
-msgstr ""
+msgstr "Мрежа:"
 
 #: gerbview/gerber_draw_item.cpp:753
 #, c-format
@@ -29492,16 +29490,16 @@ msgstr "Комп.: %s Подлога: %s Функција: %s"
 #: gerbview/gerber_draw_item.cpp:768 gerbview/toolbars_gerber.cpp:185
 #: gerbview/toolbars_gerber.cpp:188
 msgid "Cmp:"
-msgstr ""
+msgstr "Упореди:"
 
 #: gerbview/gerber_draw_item.cpp:1029
 #, c-format
 msgid "%s (D%d) on layer %d: %s"
-msgstr ""
+msgstr "%s (D%d) на слоју %d: %s"
 
 #: gerbview/gerber_file_image.cpp:125
 msgid "Too many messages, some are skipped"
-msgstr ""
+msgstr "Превише порука, неке су прескочене"
 
 #: gerbview/gerber_file_image.cpp:407
 msgid "Image name"
@@ -29513,7 +29511,7 @@ msgstr "Графички слој"
 
 #: gerbview/gerber_file_image.cpp:416
 msgid "Img Rot."
-msgstr ""
+msgstr "Рот. слике"
 
 #: gerbview/gerber_file_image.cpp:424
 msgid "X Justify"
@@ -29567,11 +29565,11 @@ msgstr "Назив слике: „%s“  Назив слоја: „%s“"
 
 #: gerbview/gerbview_frame.cpp:720
 msgid "X2 attr"
-msgstr ""
+msgstr "X2 атрибути"
 
 #: gerbview/job_file_reader.cpp:154
 msgid "This job file uses an outdated format. Please recreate it."
-msgstr ""
+msgstr "Ова датотека посла користи застарели формат. Направите је поново."
 
 #: gerbview/job_file_reader.cpp:190
 msgid "Open Gerber Job File"
@@ -29611,12 +29609,16 @@ msgid ""
 "Warning: this file has no D-Code definition\n"
 "Therefore the size of some items is undefined"
 msgstr ""
+"Упозорење: ова датотека не садржи дефиниције D-кодова.\n"
+"Због тога величина неких елемената није дефинисана"
 
 #: gerbview/readgerb.cpp:92
 msgid ""
 "Warning: this file has some missing D-Code definitions\n"
 "Therefore the size of some items is undefined"
 msgstr ""
+"Упозорење: у овој датотеци недостају неке дефиниције D-кодова.\n"
+"Због тога величина неких елемената није дефинисана"
 
 #: gerbview/rs274d.cpp:417
 #, fuzzy
@@ -29625,29 +29627,29 @@ msgstr "Попуњавање зона"
 
 #: gerbview/rs274d.cpp:618
 msgid "Invalid Gerber file: missing G74 or G75 arc command"
-msgstr ""
+msgstr "Неисправна Gerber датотека: недостаје команда G74 или G75 за кружни лук"
 
 #: gerbview/rs274x.cpp:232
 #, c-format
 msgid "RS274X: Invalid GERBER format command '%c' at line %d: '%s'"
-msgstr ""
+msgstr "RS274X: Неисправна команда GERBER формата „%c“ у линији %d: „%s“"
 
 #: gerbview/rs274x.cpp:235
 #, c-format
 msgid "GERBER file '%s' may not display as intended."
-msgstr ""
+msgstr "GERBER датотека „%s“ можда неће бити приказана на очекивани начин."
 
 #: gerbview/rs274x.cpp:539
 msgid "RS274X: Command \"IR\" rotation value not allowed"
-msgstr ""
+msgstr "RS274X: Вредност ротације у команди „IR“ није дозвољена"
 
 #: gerbview/rs274x.cpp:660
 msgid "RS274X: Command KNOCKOUT ignored by GerbView"
-msgstr ""
+msgstr "RS274X: GerbView занемарује команду KNOCKOUT"
 
 #: gerbview/rs274x.cpp:691
 msgid "IPNEG Gerber command is deprecated since 2012. Skip it"
-msgstr ""
+msgstr "Gerber команда IPNEG је застарела од 2012. године. Занемари је"
 
 #: gerbview/toolbars_gerber.cpp:187 gerbview/toolbars_gerber.cpp:306
 msgid "Highlight items belonging to this component"
@@ -29663,11 +29665,11 @@ msgstr "Атрибут:"
 
 #: gerbview/toolbars_gerber.cpp:231 gerbview/toolbars_gerber.cpp:314
 msgid "Highlight items with this aperture attribute"
-msgstr ""
+msgstr "Истакни елементе са овим атрибутом отвора"
 
 #: gerbview/toolbars_gerber.cpp:254 gerbview/toolbars_gerber.cpp:256
 msgid "DCode:"
-msgstr ""
+msgstr "D-код:"
 
 #: gerbview/toolbars_gerber.cpp:301 gerbview/toolbars_gerber.cpp:302
 msgid "Text info entry"
@@ -29728,6 +29730,7 @@ msgstr "Отвори Gerber Job датотеку..."
 #: gerbview/tools/gerbview_actions.cpp:63
 msgid "Open a Gerber job file and its associated gerber plot files"
 msgstr ""
+"Отвори Gerber датотеку посла и њене придружене Gerber датотеке за исцртавање"
 
 #: gerbview/tools/gerbview_actions.cpp:69
 msgid "Open Zip Archive File..."
@@ -29735,7 +29738,7 @@ msgstr "Отвори Gerber датотеку задатка..."
 
 #: gerbview/tools/gerbview_actions.cpp:70
 msgid "Open a zipped archive (Gerber and Drill) file"
-msgstr ""
+msgstr "Отвори ZIP архиву са Gerber и бушеним датотекама"
 
 #: gerbview/tools/gerbview_actions.cpp:76
 msgid "Show Layers Manager"
@@ -29763,7 +29766,7 @@ msgstr "Извези у уређивач штампане плоче..."
 
 #: gerbview/tools/gerbview_actions.cpp:98
 msgid "Export data as a KiCad PCB file"
-msgstr ""
+msgstr "Извези податке као KiCad датотеку штампане плоче"
 
 #: gerbview/tools/gerbview_actions.cpp:104
 #: gerbview/widgets/gerbview_layer_widget.cpp:197
@@ -29840,7 +29843,7 @@ msgstr "Прикажи негативне објекте као провидне
 
 #: gerbview/tools/gerbview_actions.cpp:217
 msgid "Show negative objects in ghost color"
-msgstr ""
+msgstr "Прикажи негативне објекте провидном бојом"
 
 #: gerbview/tools/gerbview_actions.cpp:226
 msgid "Show DCodes"
@@ -29876,7 +29879,7 @@ msgstr "Прикажи као пресликану слику"
 
 #: gerbview/tools/gerbview_control.cpp:120
 msgid "None of the Gerber layers contain any data"
-msgstr ""
+msgstr "Ниједан Gerber слој не садржи податке"
 
 #: gerbview/tools/gerbview_control.cpp:127
 msgid "Export as KiCad Board File"
@@ -29894,7 +29897,7 @@ msgstr "Изворна датотека „%s“ није пронађена."
 #: gerbview/tools/gerbview_inspection_tool.cpp:189
 #, c-format
 msgid "No file loaded on the active layer %d."
-msgstr ""
+msgstr "На активном слоју %d није учитана ниједна датотека."
 
 #: gerbview/tools/gerbview_selection_tool.cpp:46
 msgid "Highlight"
@@ -29947,43 +29950,38 @@ msgstr "Прикажи идентификацију D-кодова"
 
 #: gerbview/widgets/gerbview_layer_widget.cpp:134
 msgid "Show negative objects in this color"
-msgstr ""
+msgstr "Прикажи негативне објекте овом бојом"
 
 #: gerbview/widgets/gerbview_layer_widget.cpp:137
 #: pcbnew/widgets/appearance_controls.cpp:361
 msgid "Show the (x,y) grid dots"
-msgstr ""
+msgstr "Прикажи тачке мреже (X, Y)"
 
 #: gerbview/widgets/gerbview_layer_widget.cpp:139
 msgid "Show drawing sheet border and title block"
 msgstr "Прикажи оквир листа за цртање и блок наслова"
 
 #: gerbview/widgets/gerbview_layer_widget.cpp:141
-#, fuzzy
 msgid "Show drawing sheet page limits"
-msgstr "Прикажи"
+msgstr "Прикажи границе странице цртежа"
 
 #: gerbview/widgets/gerbview_layer_widget.cpp:143
-#, fuzzy
 msgid "PCB Background"
-msgstr "Тијело"
+msgstr "Позадина штампане плоче"
 
 #: gerbview/widgets/gerbview_layer_widget.cpp:162
 #: pcbnew/widgets/appearance_controls.cpp:1991
-#, fuzzy
 msgid "Show All Layers"
-msgstr "Прикажи"
+msgstr "Прикажи све слојеве"
 
 #: gerbview/widgets/gerbview_layer_widget.cpp:165
 #: pcbnew/widgets/appearance_controls.cpp:1978
-#, fuzzy
 msgid "Hide All Layers But Active"
-msgstr "Сакриј све слојеве"
+msgstr "Сакриј све слојеве осим активног"
 
 #: gerbview/widgets/gerbview_layer_widget.cpp:169
-#, fuzzy
 msgid "Always Hide All Layers But Active"
-msgstr "Сакриј све слојеве"
+msgstr "Увек сакриј све слојеве осим активног"
 
 #: gerbview/widgets/gerbview_layer_widget.cpp:172
 #: pcbnew/widgets/appearance_controls.cpp:1994
@@ -29991,37 +29989,32 @@ msgid "Hide All Layers"
 msgstr "Сакриј све слојеве"
 
 #: gerbview/widgets/gerbview_layer_widget.cpp:177
-#, fuzzy
 msgid "Sort Layers if X2 Mode"
-msgstr "Креирање слојева"
+msgstr "Сортирај слојеве ако је укључен X2 режим"
 
 #: gerbview/widgets/gerbview_layer_widget.cpp:180
 msgid "Sort Layers by File Extension"
-msgstr ""
+msgstr "Поређај слојеве према наставку датотеке"
 
 #: gerbview/widgets/gerbview_layer_widget.cpp:186
 msgid "Layers Display Parameters: Offset and Rotation"
-msgstr ""
+msgstr "Параметри приказа слојева: померај и ротација"
 
 #: gerbview/widgets/gerbview_layer_widget.cpp:191
-#, fuzzy
 msgid "Move Current Layer Up"
-msgstr "Струја"
+msgstr "Помери тренутни слој нагоре"
 
 #: gerbview/widgets/gerbview_layer_widget.cpp:194
-#, fuzzy
 msgid "Move Current Layer Down"
-msgstr "Струја"
+msgstr "Помери тренутни слој надоле"
 
 #: gerbview/widgets/layer_widget.cpp:131
-#, fuzzy
 msgid "Change Layer Color for"
-msgstr "Боја:"
+msgstr "Промени боју слоја за"
 
 #: gerbview/widgets/layer_widget.cpp:187
-#, fuzzy
 msgid "Change Render Color for"
-msgstr "Боја:"
+msgstr "Промени боју приказа за"
 
 #: gerbview/widgets/layer_widget.cpp:341
 #: pcbnew/widgets/appearance_controls.cpp:2324
@@ -30029,24 +30022,25 @@ msgstr "Боја:"
 msgid ""
 "Left double click or middle click for color change, right click for menu"
 msgstr ""
+"Двоструки клик левим или клик средњим тастером миша за промену боје, десни "
+"клик за отварање менија"
 
 #: gerbview/widgets/layer_widget.cpp:351
-#, fuzzy
 msgid "Enable this for visibility"
-msgstr "претражи текст"
+msgstr "Омогући ово ради видљивости"
 
 #: gerbview/widgets/layer_widget.cpp:446
 msgid "Left double click or middle click for color change"
-msgstr ""
+msgstr "Двоструки клик левим или клик средњим тастером миша за промену боје"
 
 #: include/dialogs/panel_color_settings.h:50
 msgid "Reset all colors in this theme to the KiCad defaults"
-msgstr ""
+msgstr "Врати све боје у овој теми на подразумеване KiCad вредности"
 
 #: include/libeval_compiler/libeval_compiler.h:418
 #: include/libeval_compiler/libeval_compiler.h:430
 msgid "Malformed expression"
-msgstr ""
+msgstr "Неисправан израз"
 
 #: include/lockfile.h:118
 #, fuzzy
@@ -30060,134 +30054,119 @@ msgstr "Попуњавање зона"
 
 #: include/panel_hotkeys_editor.h:57
 msgid "Reset all hotkeys to the built-in KiCad defaults"
-msgstr ""
+msgstr "Врати све пречице на подразумеване KiCad вредности"
 
 #: include/stroke_params.h:87
-#, fuzzy
 msgid "Leave unchanged"
-msgstr "Сачувај промјене"
+msgstr "Остави непромењено"
 
 #: include/tool/edit_table_tool_base.h:397
-#, fuzzy
 msgid "Delete Rows"
-msgstr "Избриши"
+msgstr "Обриши редове"
 
 #: include/tool/edit_table_tool_base.h:399
-#, fuzzy
 msgid "Delete Row"
-msgstr "Избриши"
+msgstr "Обриши ред"
 
 #: include/tool/edit_table_tool_base.h:475
-#, fuzzy
 msgid "Delete Columns"
-msgstr "Изабери"
+msgstr "Обриши колоне"
 
 #: include/tool/edit_table_tool_base.h:477
-#, fuzzy
 msgid "Delete Column"
-msgstr "Изабери"
+msgstr "Обриши колону"
 
 #: include/tool/edit_table_tool_base.h:643
-#, fuzzy
 msgid "No cells selected"
-msgstr "Ниједан облик није изабран"
+msgstr "Ниједна ћелија није изабрана"
 
 #: include/tool/edit_table_tool_base.h:656
-#, fuzzy
 msgid "Selection contains non-cell items"
-msgstr "Селекција садржи %zu закључаних ставки."
+msgstr "Избор садржи елементе који нису ћелије"
 
 #: include/tool/edit_table_tool_base.h:666
 msgid "Selected cells are from different tables"
-msgstr ""
+msgstr "Изабране ћелије припадају различитим табелама"
 
 #: include/tool/edit_table_tool_base.h:673
-#, fuzzy
 msgid "Cannot paste into merged cells"
-msgstr "Немогуће направити излазни директоријум '%s'."
+msgstr "Није могуће налепити садржај у обједињене ћелије"
 
 #: include/tool/edit_table_tool_base.h:683
 msgid "Selected cells must form a contiguous block"
-msgstr ""
+msgstr "Изабране ћелије морају чинити непрекидан блок"
 
 #: include/widgets/filedlg_hook_embed_file.h:59
 msgid "Embed file"
 msgstr "Угради датотеку"
 
 #: include/widgets/filedlg_hook_new_library.h:42
-#, fuzzy
 msgid "Add new library to global library table"
-msgstr "Додај у табелу библиотека"
+msgstr "Додај нову библиотеку у глобалну табелу библиотека"
 
 #: include/widgets/filedlg_hook_new_library.h:43
-#, fuzzy
 msgid "Add new library to project library table"
-msgstr "Додај у табелу библиотека"
+msgstr "Додај нову библиотеку у табелу библиотека пројекта"
 
 #: include/widgets/filedlg_hook_relative_path.h:65
-#, fuzzy
 msgid "Use relative path"
-msgstr "Користити релативну путању?"
+msgstr "Користи релативну путању"
 
 #: include/widgets/filedlg_import_non_kicad.h:38
-#, fuzzy
 msgid "Show import issues"
-msgstr "Прикажи или сакриј %s"
+msgstr "Прикажи проблеме при увозу"
 
 #: include/widgets/resettable_panel.h:66
 msgid "Reset all settings on this page to their default"
-msgstr ""
+msgstr "Врати сва подешавања на овој страници на подразумеване вредности"
 
 #: include/widgets/wx_infobar.h:111
 msgid "Hide this message."
-msgstr ""
+msgstr "Сакриј ову поруку."
 
 #: include/wxstream_helper.h:49
-#, fuzzy
 msgid "Failed to output data"
-msgstr "Попуњавање зона"
+msgstr "Није успело исписивање података"
 
 #: kicad/cli/command.cpp:112
 msgid ""
 "When specifying multiple variants, the output path must contain ${VARIANT} "
 "to generate separate output files for each variant.\n"
 msgstr ""
+"Приликом навођења више варијанти, излазна путања мора да садржи ${VARIANT} "
+"како би се за сваку варијанту генерисала засебна излазна датотека.\n"
 
 #: kicad/cli/command.cpp:144
-#, fuzzy
 msgid "Input file"
-msgstr "Унос"
+msgstr "Улазна датотека"
 
 #: kicad/cli/command.cpp:151
-#, fuzzy
 msgid "Input directory"
-msgstr "Изабери библиотеку"
+msgstr "Улазни директоријум"
 
 #: kicad/cli/command.cpp:158
-#, fuzzy
 msgid "Input file or directory"
-msgstr "Изабери библиотеку"
+msgstr "Улазна датотека или директоријум"
 
 #: kicad/cli/command.cpp:174
-#, fuzzy
 msgid "Output file"
-msgstr "фајл не постоји"
+msgstr "Излазна датотека"
 
 #: kicad/cli/command.cpp:182
-#, fuzzy
 msgid "Output directory"
-msgstr "Изабери библиотеку"
+msgstr "Излазни директоријум"
 
 #: kicad/cli/command.cpp:190
-#, fuzzy
 msgid "Output file or directory"
-msgstr "Изабери библиотеку"
+msgstr "Излазна датотека или директоријум"
 
 #: kicad/cli/command.cpp:206
 msgid ""
 "Path to drawing sheet, this overrides any existing project defined sheet "
 "when used"
 msgstr ""
+"Путања до листа цртежа, која, када се користи, има предност над постојећим "
+"листом дефинисаним у пројекту"
 
 #: kicad/cli/command.cpp:220
 msgid ""
@@ -30195,6 +30174,9 @@ msgid ""
 "multiple variables.\n"
 "Use in the format of '--define-var key=value' or '-D key=value'"
 msgstr ""
+"Замењује или додаје променљиве пројекта. Може се користити више пута за "
+"дефинисање више променљивих.\n"
+"Користи се у облику „--define-var key=value“ или „-D key=value“"
 
 #: kicad/cli/command.cpp:235
 msgid ""
@@ -30204,423 +30186,428 @@ msgid ""
 "generate separate files for each variant.\n"
 "When no --variant argument is provided, the default variant is output."
 msgstr ""
+"Назив(и) варијанти за извоз. Може се користити више пута за навођење више "
+"варијанти.\n"
+"Приликом навођења више варијанти, користите $ у излазној путањи како би се "
+"генерисале засебне датотеке за сваку варијанту.\n"
+"Ако аргумент --variant није наведен, извози се подразумевана варијанта."
 
 #: kicad/cli/command.h:32
 msgid "Shows help message and exits"
-msgstr ""
+msgstr "Приказује поруку помоћи и завршава програм"
 
 #: kicad/cli/command_fp.h:31
-#, fuzzy
 msgid "Footprint and Footprint Libraries"
-msgstr "Учитавање  "
+msgstr "Отисци и библиотеке отисака"
 
 #: kicad/cli/command_fp_export.h:32 kicad/cli/command_sym_export.h:33
-#, fuzzy
 msgid "Export utilities (svg)"
-msgstr "фајл не постоји"
+msgstr "Помоћни алати за извоз (SVG)"
 
 #: kicad/cli/command_fp_export_svg.cpp:36
-#, fuzzy
 msgid "Exports the footprint or entire footprint library to SVG"
-msgstr "Учитавање  "
+msgstr "Извози отисак или целу библиотеку отисака у SVG формат"
 
 #: kicad/cli/command_fp_export_svg.cpp:44
 msgid "Color theme to use (will default to footprint editor settings)"
 msgstr ""
+"Тема боја која ће се користити (подразумевано се користе подешавања "
+"уређивача отисака)"
 
 #: kicad/cli/command_fp_export_svg.cpp:49
-#, fuzzy
 msgid "Specific footprint to export within the library"
-msgstr "Копирај"
+msgstr "Одређени отисак за извоз из библиотеке"
 
 #: kicad/cli/command_fp_export_svg.cpp:92
-#, fuzzy
 msgid "Footprint library does not exist or is not accessible\n"
-msgstr "Додјела шеме"
+msgstr "Библиотека отисака не постоји или јој није могуће приступити\n"
 
 #: kicad/cli/command_fp_upgrade.cpp:36
 msgid "Upgrades the footprint library to the current kicad version format"
-msgstr ""
+msgstr "Ажурира библиотеку отисака на формат тренутне верзије KiCad-а"
 
 #: kicad/cli/command_fp_upgrade.cpp:41
 msgid "Forces the footprint library to be resaved regardless of versioning"
-msgstr ""
+msgstr "Приморава поновно чување библиотеке отисака без обзира на њену верзију"
 
 #: kicad/cli/command_jobset.h:32
 msgid "Jobset"
-msgstr ""
+msgstr "Скуп послова"
 
 #: kicad/cli/command_jobset_run.cpp:46
-#, fuzzy
 msgid "Runs a jobset file"
-msgstr "Преименуј фајл"
+msgstr "Покреће датотеку скупа послова"
 
 #: kicad/cli/command_jobset_run.cpp:50
 msgid ""
 "Stops processing jobs as they are executed sequentially on the first failure "
 "of a job"
 msgstr ""
+"Зауставља обраду послова, јер се извршавају секвенцијално, на првом неуспеху "
+"посла"
 
 #: kicad/cli/command_jobset_run.cpp:54
-#, fuzzy
 msgid "Jobset file to be run"
-msgstr "Изабери"
+msgstr "Датотека скупа послова коју треба покренути"
 
 #: kicad/cli/command_jobset_run.cpp:59
 msgid ""
 "Jobset file output to generate, leave blank for all outputs defined in the "
 "jobset"
 msgstr ""
+"Излаз Jobset датотеке који треба генерисати; оставите празно за све излазе "
+"дефинисане у скупу послова"
 
 #: kicad/cli/command_pcb_drc.cpp:49
 msgid "Runs the Design Rules Check (DRC) on the PCB and creates a report"
-msgstr ""
+msgstr "Покреће проверу правила дизајна (DRC) на PCB-у и прави извештај"
 
 #: kicad/cli/command_pcb_drc.cpp:54 kicad/cli/command_pcb_export_stats.cpp:40
 #: kicad/cli/command_sch_erc.cpp:50
 msgid "Output file format, options: json, report"
-msgstr ""
+msgstr "Формат излазне датотеке, опције: json, report"
 
 #: kicad/cli/command_pcb_drc.cpp:67 kicad/cli/command_sch_erc.cpp:55
 msgid "Report units; valid options: in, mm, mils"
-msgstr ""
+msgstr "Јединице извештаја; важеће опције: in, mm, mils"
 
 #: kicad/cli/command_pcb_drc.cpp:71
 msgid ""
 "Report all DRC violations, this is equivalent to including all the other "
 "severity arguments"
 msgstr ""
+"Прикажи сва DRC кршења; ово је исто као да су укључени сви остали аргументи "
+"озбиљности"
 
 #: kicad/cli/command_pcb_drc.cpp:76
 msgid ""
 "Report all DRC error level violations, this can be combined with the other "
 "severity arguments"
 msgstr ""
+"Прикажи сва DRC кршења на нивоу грешке; ово се може комбиновати са осталим "
+"аргументима озбиљности"
 
 #: kicad/cli/command_pcb_drc.cpp:81
 msgid ""
 "Report all DRC warning level violations, this can be combined with the other "
 "severity arguments"
 msgstr ""
+"Прикажи сва DRC кршења на нивоу упозорења; ово се може комбиновати са "
+"осталим аргументима озбиљности"
 
 #: kicad/cli/command_pcb_drc.cpp:86
 msgid ""
 "Report all excluded DRC violations, this can be combined with the other "
 "severity arguments"
 msgstr ""
+"Прикажи сва искључена DRC кршења; ово се може комбиновати са осталим "
+"аргументима озбиљности"
 
 #: kicad/cli/command_pcb_drc.cpp:91
 msgid "Return a nonzero exit code if DRC violations exist"
-msgstr ""
+msgstr "Врати ненулти излазни код ако постоје DRC кршења"
 
 #: kicad/cli/command_pcb_drc.cpp:95
 msgid "Refill zones before running DRC"
-msgstr ""
+msgstr "Поново попуни зоне пре покретања DRC-а"
 
 #: kicad/cli/command_pcb_drc.cpp:99
 msgid "Save the board after DRC, must be used with --refill-zones"
-msgstr ""
+msgstr "Сачувај плочу после DRC-а; мора се користити са --refill-zones"
 
 #: kicad/cli/command_pcb_drc.cpp:156 kicad/cli/command_pcb_export_3d.cpp:309
 #: kicad/cli/command_pcb_export_drill.cpp:166
 #: kicad/cli/command_pcb_export_dxf.cpp:172
 #: kicad/cli/command_pcb_export_pos.cpp:150
 #: kicad/cli/command_pcb_export_stats.cpp:98 kicad/cli/command_sch_erc.cpp:132
-#, fuzzy
 msgid "Invalid units specified\n"
-msgstr "јединица"
+msgstr "Наведене су неважеће јединице\n"
 
 #: kicad/cli/command_pcb_drc.cpp:171 kicad/cli/command_pcb_export_stats.cpp:86
 #: kicad/cli/command_sch_erc.cpp:148
-#, fuzzy
 msgid "Invalid report format\n"
-msgstr "Попуњавање зона"
+msgstr "Неважећи формат извештаја\n"
 
 #: kicad/cli/command_pcb_export.h:33
 msgid "Export utilities (Gerbers, drill, position files, etc)"
-msgstr ""
+msgstr "Алатке за извоз (Gerber, бушотине, датотеке позиција итд.)"
 
 #: kicad/cli/command_pcb_export_3d.cpp:79
 msgid ""
 "Output file format, options: step, stepz, brep, xao, glb (binary glTF), ply, "
 "stl"
 msgstr ""
+"Формат излазне датотеке, опције: step, stepz, brep, xao, glb (бинарни glTF), "
+"ply, stl"
 
 #: kicad/cli/command_pcb_export_3d.cpp:84
-#, fuzzy
 msgid "Overwrite output file"
-msgstr "Сви фајлови (*.*)|*.*"
+msgstr "Препиши излазну датотеку"
 
 #: kicad/cli/command_pcb_export_3d.cpp:88
-#, fuzzy
 msgid "Exclude 3D models for components with 'Unspecified' footprint type"
-msgstr "3D модели се учитавају"
+msgstr "Искључи 3D моделе за компоненте са типом отиска „Неодређено“"
 
 #: kicad/cli/command_pcb_export_3d.cpp:93
 msgid "Exclude 3D models for components with 'Do not populate' attribute"
-msgstr ""
+msgstr "Искључи 3D моделе за компоненте са атрибутом „Не попуњавати“"
 
 #: kicad/cli/command_pcb_export_3d.cpp:103
 msgid "Use Grid Origin for output origin"
-msgstr ""
+msgstr "Користи исходиште мреже као исходиште излаза"
 
 #: kicad/cli/command_pcb_export_3d.cpp:107
 msgid "Use Drill Origin for output origin"
-msgstr ""
+msgstr "Користи исходиште бушотина као исходиште излаза"
 
 #: kicad/cli/command_pcb_export_3d.cpp:111
 msgid ""
 "Substitute STEP or IGS models with the same name in place of VRML models"
-msgstr ""
+msgstr "Замени VRML моделе STEP или IGS моделима истог назива"
 
 #: kicad/cli/command_pcb_export_3d.cpp:116
-#, fuzzy
 msgid "Only generate a board with no components"
-msgstr "Сви фајлови (*.*)|*.*"
+msgstr "Генериши само плочу без компоненти"
 
 #: kicad/cli/command_pcb_export_3d.cpp:120
 #: pcbnew/dialogs/dialog_export_step_base.cpp:78
 msgid "Cut via holes in board body even if conductor layers are not exported."
 msgstr ""
+"Избуши рупе за међуспојнице у телу плоче чак и ако проводни слојеви нису "
+"извезени."
 
 #: kicad/cli/command_pcb_export_3d.cpp:125
-#, fuzzy
 msgid "Exclude board body"
-msgstr "Чисто"
+msgstr "Искључи тело плоче"
 
 #: kicad/cli/command_pcb_export_3d.cpp:129
-#, fuzzy
 msgid "Exclude 3D models for components"
-msgstr "3D модели се учитавају"
+msgstr "Искључи 3D моделе за компоненте"
 
 #: kicad/cli/command_pcb_export_3d.cpp:133
 msgid ""
 "Only include component 3D models matching this list of reference designators "
 "(comma-separated, wildcards supported)"
 msgstr ""
+"Укључи само 3D моделе компоненти који одговарају овој листи референтних "
+"ознака (раздвојених зарезом, џокери подржани)"
 
 #: kicad/cli/command_pcb_export_3d.cpp:139
 #: pcbnew/dialogs/dialog_export_step_base.cpp:132
-#, fuzzy
 msgid "Export tracks and vias"
-msgstr "Креирање зона"
+msgstr "Извези водове и међуспојнице"
 
 #: kicad/cli/command_pcb_export_3d.cpp:143
 #: pcbnew/dialogs/dialog_export_step_base.cpp:137
-#, fuzzy
 msgid "Export pads"
-msgstr "Прикажи"
+msgstr "Извези контактне подлоге"
 
 #: kicad/cli/command_pcb_export_3d.cpp:147
 #: pcbnew/dialogs/dialog_export_step_base.cpp:140
-#, fuzzy
 msgid "Export zones"
-msgstr "Сви фајлови (*.*)|*.*"
+msgstr "Извези зоне"
 
 #: kicad/cli/command_pcb_export_3d.cpp:151
-#, fuzzy
 msgid "Export elements on inner copper layers"
-msgstr "Унутрашњи бакарни слој"
+msgstr "Извези елементе на унутрашњим бакарним слојевима"
 
 #: kicad/cli/command_pcb_export_3d.cpp:155
-#, fuzzy
 msgid "Export silkscreen graphics as a set of flat faces"
-msgstr "Прикажи"
+msgstr "Извези графику ситоштампе као скуп равних површи"
 
 #: kicad/cli/command_pcb_export_3d.cpp:159
 msgid "Export soldermask layers as a set of flat faces"
-msgstr ""
+msgstr "Извези слојеве маске за лемљење као скуп равних површи"
 
 #: kicad/cli/command_pcb_export_3d.cpp:163
 msgid "Fuse overlapping geometry together"
-msgstr ""
+msgstr "Спој геометрију која се преклапа"
 
 #: kicad/cli/command_pcb_export_3d.cpp:167
 #: pcbnew/dialogs/dialog_export_step_base.cpp:154
-#, fuzzy
 msgid "Don't cut via holes in conductor layers."
-msgstr "Сви бакарни слојеви"
+msgstr "Не буши рупе за међуспојнице у проводним слојевима."
 
 #: kicad/cli/command_pcb_export_3d.cpp:171
 msgid "Disable extra pad thickness (pads will have normal thickness)"
 msgstr ""
+"Онемогући додатну дебљину контактних подлога (подлоге ће имати нормалну "
+"дебљину)"
 
 #: kicad/cli/command_pcb_export_3d.cpp:176
 msgid "Minimum distance between points to treat them as separate ones"
-msgstr ""
+msgstr "Минимално растојање између тачака да би се третирале као одвојене"
 
 #: kicad/cli/command_pcb_export_3d.cpp:182
 msgid "Only include copper items belonging to nets matching this wildcard"
 msgstr ""
+"Укључи само бакарне ставке које припадају мрежама које одговарају овом џокеру"
 
 #: kicad/cli/command_pcb_export_3d.cpp:189
 msgid "Do not optimize STEP file (enables writing parametric curves)"
-msgstr ""
+msgstr "Не оптимизуј STEP датотеку (омогућава упис параметарских кривих)"
 
 #: kicad/cli/command_pcb_export_3d.cpp:196
 msgid ""
 "User-specified output origin ex. 1x1in, 1x1inch, 25.4x25.4mm (default unit "
 "mm)"
 msgstr ""
+"Кориснички одређено исходиште излаза, нпр. 1x1in, 1x1inch, 25.4x25.4mm "
+"(подразумевана јединица mm)"
 
 #: kicad/cli/command_pcb_export_3d.cpp:203
 msgid "Output units; valid options: mm, m, in, tenths"
-msgstr ""
+msgstr "Излазне јединице; важеће опције: mm, m, in, tenths"
 
 #: kicad/cli/command_pcb_export_3d.cpp:207
 msgid ""
 "Name of folder to create and store 3d models in, if not specified or empty, "
 "the models will be embedded in main exported VRML file"
 msgstr ""
+"Назив фасцикле за креирање и смештање 3D модела; ако није наведен или је "
+"празан, модели ће бити уграђени у главну извезену VRML датотеку"
 
 #: kicad/cli/command_pcb_export_3d.cpp:212
 msgid "Used with --models-dir to output relative paths in the resulting file"
 msgstr ""
+"Користи се са --models-dir за излаз релативних путања у резултујућој датотеци"
 
 #: kicad/cli/command_pcb_export_3d.cpp:290
-#, fuzzy
 msgid "Invalid format specified\n"
-msgstr "Попуњавање зона"
+msgstr "Наведен је неважећи формат\n"
 
 #: kicad/cli/command_pcb_export_base.cpp:38
 msgid ""
 "Comma separated list of untranslated layer names to include such as F.Cu,B.Cu"
 msgstr ""
+"Листа непреведених назива слојева раздвојених зарезом које треба укључити, "
+"као што су F.Cu,B.Cu"
 
 #: kicad/cli/command_pcb_export_base.cpp:48
 msgid ""
 "Layers to include on each plot, comma separated list of untranslated layer "
 "names to include such as F.Cu,B.Cu"
 msgstr ""
+"Слојеви које треба укључити у сваки цртеж; листа непреведених назива слојева "
+"раздвојених зарезом, као што су F.Cu,B.Cu"
 
 #: kicad/cli/command_pcb_export_drill.cpp:51
 #: pcbnew/dialogs/dialog_gendrill_base.h:90
-#, fuzzy
 msgid "Generate Drill Files"
-msgstr "Сви фајлови (*.*)|*.*"
+msgstr "Генериши датотеке бушотина"
 
 #: kicad/cli/command_pcb_export_drill.cpp:55
 msgid "Valid options excellon, gerber."
-msgstr ""
+msgstr "Важеће опције: excellon, gerber."
 
 #: kicad/cli/command_pcb_export_drill.cpp:60
 msgid "Valid options are: absolute, plot"
-msgstr ""
+msgstr "Важеће опције су: absolute, plot"
 
 #: kicad/cli/command_pcb_export_drill.cpp:66
 msgid "Valid options are: decimal, suppressleading, suppresstrailing, keep."
-msgstr ""
+msgstr "Важеће опције су: decimal, suppressleading, suppresstrailing, keep."
 
 #: kicad/cli/command_pcb_export_drill.cpp:71
 msgid "Valid options are: route, alternate."
-msgstr ""
+msgstr "Важеће опције су: route, alternate."
 
 #: kicad/cli/command_pcb_export_drill.cpp:76
 msgid "Output units, valid options: in, mm"
-msgstr ""
+msgstr "Излазне јединице; важеће опције: in, mm"
 
 #: kicad/cli/command_pcb_export_drill.cpp:80
 #: pcbnew/dialogs/dialog_gendrill_base.cpp:61
-#, fuzzy
 msgid "Mirror Y axis"
-msgstr "Y позиција"
+msgstr "Пресликај Y осу"
 
 #: kicad/cli/command_pcb_export_drill.cpp:84
 #: pcbnew/dialogs/dialog_gendrill_base.cpp:66
 msgid "Minimal header"
-msgstr ""
+msgstr "Минимално заглавље"
 
 #: kicad/cli/command_pcb_export_drill.cpp:88
 msgid "Generate independent files for NPTH and PTH holes"
-msgstr ""
+msgstr "Генериши одвојене датотеке за NPTH и PTH рупе"
 
 #: kicad/cli/command_pcb_export_drill.cpp:92
 msgid "Generate map / summary of drill hits"
-msgstr ""
+msgstr "Генериши мапу / резиме бушотина"
 
 #: kicad/cli/command_pcb_export_drill.cpp:96
-#, fuzzy
 msgid "Generate report of drill hits"
-msgstr "Drill фајлови"
+msgstr "Генериши извештај о бушотинама"
 
 #: kicad/cli/command_pcb_export_drill.cpp:101
-#, fuzzy
 msgid "Report output file path"
-msgstr "Изабери путању"
+msgstr "Путања излазне датотеке извештаја"
 
 #: kicad/cli/command_pcb_export_drill.cpp:105
-#, fuzzy
 msgid "Generate a file specifically for tenting"
-msgstr "Сачувај &Као..."
+msgstr "Генериши датотеку посебно за прекривање лемне маске"
 
 #: kicad/cli/command_pcb_export_drill.cpp:110
 msgid "Valid options: pdf, gerberx2, ps, dxf, svg"
-msgstr ""
+msgstr "Важеће опције: pdf, gerberx2, ps, dxf, svg"
 
 #: kicad/cli/command_pcb_export_drill.cpp:114
 msgid "Precision of Gerber coordinates (5 or 6)"
-msgstr ""
+msgstr "Прецизност Gerber координата (5 или 6)"
 
 #: kicad/cli/command_pcb_export_drill.cpp:133
-#, fuzzy
 msgid "Output must be a directory\n"
-msgstr "Изабери библиотеку"
+msgstr "Излаз мора бити директоријум\n"
 
 #: kicad/cli/command_pcb_export_drill.cpp:150
-#, fuzzy
 msgid "Invalid drill format\n"
-msgstr "Немогуће направити архивиран фајл \"%s\"\n"
+msgstr "Неважећи формат бушотина\n"
 
 #: kicad/cli/command_pcb_export_drill.cpp:190
-#, fuzzy
 msgid "Invalid zeros format specified\n"
-msgstr "Попуњавање зона"
+msgstr "Наведен је неважећи формат нула\n"
 
 #: kicad/cli/command_pcb_export_drill.cpp:207
-#, fuzzy
 msgid "Invalid oval drill format specified\n"
-msgstr "Попуњавање зона"
+msgstr "Наведен је неважећи формат овалних бушотина\n"
 
 #: kicad/cli/command_pcb_export_drill.cpp:235
-#, fuzzy
 msgid "Invalid map format specified\n"
-msgstr "Попуњавање зона"
+msgstr "Наведен је неважећи формат мапе\n"
 
 #: kicad/cli/command_pcb_export_drill.cpp:251
-#, fuzzy
 msgid "Invalid origin mode specified\n"
-msgstr "јединица"
+msgstr "Наведен је неважећи режим исходишта\n"
 
 #: kicad/cli/command_pcb_export_drill.cpp:265
 #: kicad/cli/command_pcb_export_gerber.cpp:146
 msgid "Gerber coordinate precision should be either 5 or 6\n"
-msgstr ""
+msgstr "Прецизност Gerber координата мора бити 5 или 6\n"
 
 #: kicad/cli/command_pcb_export_drill.cpp:277
 msgid ""
 "Warning: Report path supplied without --generate-report, no report will be "
 "generated\n"
 msgstr ""
+"Упозорење: наведена је путања до извештаја без аргумента --generate-report, "
+"па извештај неће бити генерисан\n"
 
 #: kicad/cli/command_pcb_export_dxf.cpp:39
 msgid "Generate a DXF from a list of layers"
-msgstr ""
+msgstr "Генериши DXF датотеку на основу листе слојева"
 
 #: kicad/cli/command_pcb_export_dxf.cpp:47
 #: kicad/cli/command_pcb_export_gerber.cpp:42
 #: kicad/cli/command_pcb_export_pdf.cpp:48
 #: kicad/cli/command_pcb_export_ps.cpp:51
-#, fuzzy
 msgid "Exclude the reference designator text"
-msgstr "Референца"
+msgstr "Искључи текст референтне ознаке"
 
 #: kicad/cli/command_pcb_export_dxf.cpp:51
 #: kicad/cli/command_pcb_export_gerber.cpp:46
 #: kicad/cli/command_pcb_export_pdf.cpp:52
 #: kicad/cli/command_pcb_export_ps.cpp:55
-#, fuzzy
 msgid "Exclude the value text"
-msgstr "Вриједност"
+msgstr "Искључи текст вредности"
 
 #: kicad/cli/command_pcb_export_dxf.cpp:71
 #: kicad/cli/command_pcb_export_gerber.cpp:78
@@ -30629,28 +30616,27 @@ msgstr "Вриједност"
 #: kicad/cli/command_pcb_export_svg.cpp:49
 #: pcbnew/dialogs/dialog_plot_base.cpp:119
 msgid "Subtract soldermask from silkscreen"
-msgstr ""
+msgstr "Уклони делове ситоштампе који се преклапају са маском за лемљење"
 
 #: kicad/cli/command_pcb_export_dxf.cpp:75
 #: pcbnew/dialogs/dialog_plot_base.cpp:337
 msgid "Plot graphic items using their contours"
-msgstr ""
+msgstr "Исцртај графичке елементе према њиховим контурама"
 
 #: kicad/cli/command_pcb_export_dxf.cpp:79
-#, fuzzy
 msgid "Plot using the drill/place file origin"
-msgstr "Drill фајл формат"
+msgstr "Исцртај користећи исходиште датотеке бушотина/постављања"
 
 #: kicad/cli/command_pcb_export_dxf.cpp:83
 #: kicad/cli/command_pcb_export_gerber.cpp:50
 #: kicad/cli/command_pcb_export_pdf.cpp:56
 #: kicad/cli/command_pcb_export_ps.cpp:59
 msgid "Include the border and title block"
-msgstr ""
+msgstr "Укључи оквир и заглавље цртежа"
 
 #: kicad/cli/command_pcb_export_dxf.cpp:88
 msgid "Output units, valid options: mm, in"
-msgstr ""
+msgstr "Излазне јединице, дозвољене вредности: mm, in"
 
 #: kicad/cli/command_pcb_export_dxf.cpp:98
 #: kicad/cli/command_pcb_export_pdf.cpp:99
@@ -30661,6 +30647,9 @@ msgid ""
 "directory and filename path. COMMON_LAYER_LIST does not function in this "
 "mode. Instead LAYER_LIST controls all layers plotted."
 msgstr ""
+"Генерише једну датотеку, при чему излазна путања представља пуну путању до "
+"директоријума и назива датотеке. COMMON_LAYER_LIST не функционише у овом "
+"режиму. Уместо тога, LAYER_LIST одређује све слојеве који се исцртавају."
 
 #: kicad/cli/command_pcb_export_dxf.cpp:104
 #: kicad/cli/command_pcb_export_ps.cpp:108
@@ -30669,6 +30658,9 @@ msgid ""
 "Generates one or more files with behavior similar to the KiCad GUI plotting. "
 "The given output path specifies a directory in which files may be output."
 msgstr ""
+"Генерише једну или више датотека на начин сличан исцртавању у графичком "
+"интерфејсу KiCad-а. Наведена излазна путања одређује директоријум у који се "
+"датотеке могу сачувати."
 
 #: kicad/cli/command_pcb_export_dxf.cpp:143
 #: kicad/cli/command_pcb_export_gencad.cpp:74
@@ -30682,9 +30674,8 @@ msgstr ""
 #: kicad/cli/command_pcb_export_stats.cpp:70
 #: kicad/cli/command_pcb_export_svg.cpp:186
 #: kicad/cli/command_pcb_upgrade.cpp:47
-#, fuzzy
 msgid "Board file does not exist or is not accessible\n"
-msgstr "Додјела шеме"
+msgstr "Датотека плоче не постоји или није доступна\n"
 
 #: kicad/cli/command_pcb_export_dxf.cpp:186
 #: kicad/cli/command_pcb_export_svg.cpp:198
@@ -30692,273 +30683,266 @@ msgid ""
 "This command has deprecated behavior as of KiCad 9.0, the default behavior "
 "of this command will change in a future release."
 msgstr ""
+"Ова команда има застарело понашање од верзије KiCad 9.0. Подразумевано "
+"понашање ове команде биће промењено у некој од будућих верзија."
 
 #: kicad/cli/command_pcb_export_dxf.cpp:190
 #: kicad/cli/command_pcb_export_svg.cpp:202
 msgid "The new behavior will match --mode-multi"
-msgstr ""
+msgstr "Ново понашање биће у складу са режимом --mode-multi"
 
 #: kicad/cli/command_pcb_export_gencad.cpp:32
-#, fuzzy
 msgid "Export the PCB in Gencad format"
-msgstr "Унеси текст који ће бити кориштен унутар шеме"
+msgstr "Извези PCB у Gencad формату"
 
 #: kicad/cli/command_pcb_export_gencad.cpp:37
 #: pcbnew/dialogs/dialog_gencad_export_options.cpp:217
-#, fuzzy
 msgid "Flip bottom footprint padstacks"
-msgstr "Избриши поље"
+msgstr "Пресликај стекове подлога доњих отисака"
 
 #: kicad/cli/command_pcb_export_gencad.cpp:41
 #: pcbnew/dialogs/dialog_gencad_export_options.cpp:218
-#, fuzzy
 msgid "Generate unique pin names"
-msgstr "фајл не постоји"
+msgstr "Генериши јединствена имена пинова"
 
 #: kicad/cli/command_pcb_export_gencad.cpp:45
 #: pcbnew/dialogs/dialog_gencad_export_options.cpp:219
 msgid "Generate a new shape for each footprint instance (do not reuse shapes)"
 msgstr ""
+"Генериши нови облик за сваку инстанцу отиска (не користи поново постојеће "
+"облике)"
 
 #: kicad/cli/command_pcb_export_gencad.cpp:49
 #: pcbnew/dialogs/dialog_gencad_export_options.cpp:220
-#, fuzzy
 msgid "Use drill/place file origin as origin"
-msgstr "Сачувај као .csv фајл"
+msgstr "Користи исходиште датотеке бушотина/постављања као исходиште"
 
 #: kicad/cli/command_pcb_export_gencad.cpp:53
 #: pcbnew/dialogs/dialog_gencad_export_options.cpp:221
-#, fuzzy
 msgid "Save the origin coordinates in the file"
-msgstr "Сачувај као .csv фајл"
+msgstr "Сачувај координате исходишта у датотеци"
 
 #: kicad/cli/command_pcb_export_gerber.cpp:39
 msgid "Plot given layers to a single Gerber file"
-msgstr ""
+msgstr "Исцртај наведене слојеве у једну Gerber датотеку"
 
 #: kicad/cli/command_pcb_export_gerber.cpp:70
-#, fuzzy
 msgid "Do not use the extended X2 format"
-msgstr "Користи проширени X2 формат (препоручено)"
+msgstr "Не користи проширени X2 формат"
 
 #: kicad/cli/command_pcb_export_gerber.cpp:74
 msgid "Do not generate netlist attributes"
-msgstr ""
+msgstr "Не генериши атрибуте мрежне листе"
 
 #: kicad/cli/command_pcb_export_gerber.cpp:82
-#, fuzzy
 msgid "Disable aperture macros"
-msgstr "Сви фајлови (*.*)|*.*"
+msgstr "Онемогући макрое апертуре"
 
 #: kicad/cli/command_pcb_export_gerber.cpp:86
 #: pcbnew/dialogs/dialog_gen_footprint_position_file_base.cpp:119
 #: pcbnew/dialogs/dialog_plot_base.cpp:169
-#, fuzzy
 msgid "Use drill/place file origin"
-msgstr "Drill фајл формат"
+msgstr "Користи исходиште датотеке бушотина/постављања"
 
 #: kicad/cli/command_pcb_export_gerber.cpp:90
 msgid "Precision of Gerber coordinates, valid options: 5 or 6"
-msgstr ""
+msgstr "Прецизност Gerber координата, дозвољене вредности: 5 или 6"
 
 #: kicad/cli/command_pcb_export_gerber.cpp:96
-#, fuzzy
 msgid "Use KiCad Gerber file extension"
-msgstr "Неочекивано '%s'"
+msgstr "Користи KiCad наставак за Gerber датотеке"
 
 #: kicad/cli/command_pcb_export_gerbers.cpp:33
 msgid ""
 "Plot multiple Gerbers for a PCB, including the ability to use stored board "
 "plot settings"
 msgstr ""
+"Исцртај више Gerber датотека за штампану плочу, уз могућност коришћења "
+"сачуваних подешавања за исцртавање плоче"
 
 #: kicad/cli/command_pcb_export_gerbers.cpp:37
 msgid "Use the Gerber plot settings already configured in the board file"
 msgstr ""
+"Користи подешавања за Gerber исцртавање већ конфигурисана у датотеци плоче"
 
 #: kicad/cli/command_pcb_export_hpgl.cpp:30
 msgid "No longer supported as of KiCad 10.0."
-msgstr ""
+msgstr "Више није подржано од верзије KiCad 10.0."
 
 #: kicad/cli/command_pcb_export_pdf.cpp:36
-#, fuzzy
 msgid "Generate PDF from a list of layers"
-msgstr "IPC-D-356 тест фајлови"
+msgstr "Генериши PDF из листе слојева"
 
 #: kicad/cli/command_pcb_export_pdf.cpp:44
 #: kicad/cli/command_pcb_export_ps.cpp:47
 #: kicad/cli/command_pcb_export_svg.cpp:53
 msgid "Mirror the board (useful for trying to show bottom layers)"
-msgstr ""
+msgstr "Пресликај штампану плочу (корисно за приказ доњих слојева)"
 
 #: kicad/cli/command_pcb_export_pdf.cpp:89
 #: kicad/cli/command_pcb_export_ps.cpp:92
 msgid "Color theme to use (will default to PCB Editor settings)"
 msgstr ""
+"Тема боја која ће се користити (подразумевано се користе подешавања "
+"уређивача штампаних плоча)"
 
 #: kicad/cli/command_pcb_export_pdf.cpp:105
 msgid "Plot the layers to individual PDF files"
-msgstr ""
+msgstr "Исцртај сваки слој у засебну PDF датотеку"
 
 #: kicad/cli/command_pcb_export_pdf.cpp:109
 msgid "Plot the layers to a single PDF file with multiple pages"
-msgstr ""
+msgstr "Исцртај све слојеве у једну PDF датотеку са више страница"
 
 #: kicad/cli/command_pcb_export_pdf.cpp:128
-#, fuzzy
 msgid "Suppress footprint property popups"
-msgstr "Генериши грешку"
+msgstr "Сакриј искачуће прозоре својстава отиска"
 
 #: kicad/cli/command_pcb_export_pdf.cpp:192
 msgid "Cannot use more than one mode flag\n"
-msgstr ""
+msgstr "Није могуће користити више од једне ознаке режима\n"
 
 #: kicad/cli/command_pcb_export_pos.cpp:46
 #: pcbnew/dialogs/dialog_gen_footprint_position.cpp:79
-#, fuzzy
 msgid "Generate Position File"
-msgstr "Позиција:"
+msgstr "Генериши датотеку позиција"
 
 #: kicad/cli/command_pcb_export_pos.cpp:50
 msgid ""
 "Valid options: front, back, both. Gerber format only supports \"front\" or "
 "\"back\"."
 msgstr ""
+"Дозвољене вредности: front, back, both. Gerber формат подржава само "
+"вредности „front“ и „back“."
 
 #: kicad/cli/command_pcb_export_pos.cpp:55
 msgid "Valid options: ascii, csv, gerber"
-msgstr ""
+msgstr "Дозвољене вредности: ascii, csv, gerber"
 
 #: kicad/cli/command_pcb_export_pos.cpp:60
 msgid "Output units; ascii or csv format only; valid options: in, mm"
 msgstr ""
+"Излазне јединице (само за ascii или csv формат); дозвољене вредности: in, mm"
 
 #: kicad/cli/command_pcb_export_pos.cpp:64
 msgid ""
 "Use negative X coordinates for footprints on bottom layer (ascii or csv "
 "formats only)"
 msgstr ""
+"Користи негативне X координате за отиске на доњем слоју (само за ascii или "
+"csv формате)"
 
 #: kicad/cli/command_pcb_export_pos.cpp:69
-#, fuzzy
 msgid "Use drill/place file origin (ascii or csv only)"
-msgstr "Сачувај као .csv фајл"
+msgstr "Користи исходиште датотеке бушотина/постављања (само ASCII или CSV)"
 
 #: kicad/cli/command_pcb_export_pos.cpp:73
-#, fuzzy
 msgid "Include only SMD footprints (ascii or csv only)"
-msgstr "Додај поље"
+msgstr "Укључи само SMD отиске (само ASCII или CSV)"
 
 #: kicad/cli/command_pcb_export_pos.cpp:78
-#, fuzzy
 msgid "Exclude all footprints with through-hole pads (ascii or csv only)"
-msgstr "Претражи"
+msgstr "Искључи све отиске са рупама за проводне пинове (само ASCII или CSV)"
 
 #: kicad/cli/command_pcb_export_pos.cpp:82
 #: pcbnew/dialogs/dialog_gen_footprint_position_file_base.cpp:110
-#, fuzzy
 msgid "Exclude all footprints with the Do Not Populate flag set"
-msgstr "Претражи"
+msgstr "Искључи све отиске којима је постављена ознака „Не попуњавати“"
 
 #: kicad/cli/command_pcb_export_pos.cpp:86
-#, fuzzy
 msgid "Include board edge layer (Gerber only)"
-msgstr "Тијело"
+msgstr "Укључи слој ивице плоче (само Gerber)"
 
 #: kicad/cli/command_pcb_export_pos.cpp:134
 #: kicad/cli/command_sch_export_netlist.cpp:97 kicad/cli/command_version.cpp:71
-#, fuzzy
 msgid "Invalid format\n"
-msgstr "Попуњавање зона"
+msgstr "Неважећи формат\n"
 
 #: kicad/cli/command_pcb_export_pos.cpp:160
 msgid "\"both\" not supported for Gerber format\n"
-msgstr ""
+msgstr "вредност „both“ није подржана за Gerber формат\n"
 
 #: kicad/cli/command_pcb_export_pos.cpp:176
-#, fuzzy
 msgid "Invalid side specified\n"
-msgstr "јединица"
+msgstr "Наведена је неважећа страна\n"
 
 #: kicad/cli/command_pcb_export_ps.cpp:39
-#, fuzzy
 msgid "Generate Postscript from a list of layers"
-msgstr "IPC-D-356 тест фајлови"
+msgstr "Генериши PostScript из листе слојева"
 
 #: kicad/cli/command_pcb_export_ps.cpp:114
 msgid ""
 "Track width correction [mm]. Used to compensate errors in track widths, pad "
 "and via sizes."
 msgstr ""
+"Корекција ширине проводника [mm]. Користи се за компензацију одступања у "
+"ширини проводника и величинама падова и вија."
 
 #: kicad/cli/command_pcb_export_ps.cpp:121
 msgid "X scale adjust for exact scale."
-msgstr ""
+msgstr "Корекција размере по X оси ради постизања тачне размере."
 
 #: kicad/cli/command_pcb_export_ps.cpp:127
 msgid "Y scale adjust for exact scale."
-msgstr ""
+msgstr "Корекција размере по Y оси ради постизања тачне размере."
 
 #: kicad/cli/command_pcb_export_ps.cpp:133
-#, fuzzy
 msgid "Force A4 paper size."
-msgstr "Папир"
+msgstr "Присили величину папира A4."
 
 #: kicad/cli/command_pcb_export_stats.cpp:36
-#, fuzzy
 msgid "Generate a board statistics report"
-msgstr "Прикажи"
+msgstr "Генериши извештај са статистиком плоче"
 
 #: kicad/cli/command_pcb_export_stats.cpp:45
 msgid "Report units; valid options: in, mm"
-msgstr ""
+msgstr "Јединице извештаја; дозвољене вредности: in, mm"
 
 #: kicad/cli/command_pcb_export_stats.cpp:49
-#, fuzzy
 msgid "Exclude footprints without pads"
-msgstr "Претражи"
+msgstr "Искључи отиске без контактних подлога"
 
 #: kicad/cli/command_pcb_export_stats.cpp:53
-#, fuzzy
 msgid "Subtract holes from the board area"
-msgstr "Чисто"
+msgstr "Одузми рупе од површине плоче"
 
 #: kicad/cli/command_pcb_export_stats.cpp:57
 #: pcbnew/dialogs/dialog_board_statistics_base.cpp:208
 #: pcbnew/dialogs/dialog_board_stats_job_base.cpp:62
-#, fuzzy
 msgid "Subtract holes from copper areas"
-msgstr "Чисто"
+msgstr "Одузми рупе од бакарних површина"
 
 #: kicad/cli/command_pcb_export_svg.cpp:41
 msgid "Generate SVG outputs of a given layer list"
-msgstr ""
+msgstr "Генериши SVG датотеке за наведену листу слојева"
 
 #: kicad/cli/command_pcb_export_svg.cpp:58
 msgid "Color theme to use (will default to PCB editor settings)"
 msgstr ""
+"Тема боја која ће се користити (подразумевано се користе подешавања "
+"уређивача штампаних плоча)"
 
 #: kicad/cli/command_pcb_export_svg.cpp:86
 msgid ""
 "Set page sizing mode (0 = page with frame and title block, 1 = current page "
 "size, 2 = board area only)"
 msgstr ""
+"Постави режим одређивања величине странице (0 = страница са оквиром и "
+"заглављем цртежа, 1 = тренутна величина странице, 2 = само област штампане "
+"плоче)"
 
 #: kicad/cli/command_pcb_export_svg.cpp:93
-#, fuzzy
 msgid "Fit the page to the board"
-msgstr "Копирај"
+msgstr "Прилагоди страницу плочи"
 
 #: kicad/cli/command_pcb_export_svg.cpp:97
 #: kicad/cli/command_sch_export_plot.cpp:69
-#, fuzzy
 msgid "No drawing sheet"
-msgstr "Опције цртања"
+msgstr "Нема оквира за цртање"
 
 #: kicad/cli/command_pcb_import.cpp:40
-#, fuzzy
 msgid "Import a non-KiCad PCB file to KiCad format"
-msgstr "Унеси текст који ће бити кориштен унутар шеме"
+msgstr "Увези не-KiCad PCB датотеку у KiCad формат"
 
 #: kicad/cli/command_pcb_import.cpp:44
 msgid ""
@@ -30968,793 +30952,740 @@ msgstr ""
 
 #: kicad/cli/command_pcb_import.cpp:50
 msgid "Import report format: none, json, text (default: none)"
-msgstr ""
+msgstr "Формат извештаја о увозу: none, json, text (подразумевано: none)"
 
 #: kicad/cli/command_pcb_import.cpp:55
 msgid "File path for import report (default: stdout)"
 msgstr ""
+"Путања до датотеке за извештај о увозу (подразумевано: стандардни излаз – "
+"stdout)"
 
 #: kicad/cli/command_pcb_import.cpp:103
-#, fuzzy, c-format
+#, c-format
 msgid "Invalid format: %s\n"
-msgstr "Попуњавање зона"
+msgstr "Неважећи формат: %s\n"
 
 #: kicad/cli/command_pcb_import.cpp:123
-#, fuzzy, c-format
+#, c-format
 msgid "Invalid report format: %s\n"
-msgstr "Попуњавање зона"
+msgstr "Неважећи формат извештаја: %s\n"
 
 #: kicad/cli/command_pcb_render.cpp:221
 msgid "Renders the PCB in 3D view to PNG or JPEG image"
-msgstr ""
+msgstr "Приказује штампану плочу у 3D приказу и чува је као PNG или JPEG слику"
 
 #: kicad/cli/command_pcb_render.cpp:227
-#, fuzzy
 msgid "Image width"
-msgstr "dPair ширина"
+msgstr "Ширина слике"
 
 #: kicad/cli/command_pcb_render.cpp:233
-#, fuzzy
 msgid "Image height"
-msgstr "Висина текста"
+msgstr "Висина слике"
 
 #: kicad/cli/command_pcb_render.cpp:239
-#, fuzzy, c-format
+#, c-format
 msgid "Render from side. Options: %s"
-msgstr "Render опције"
+msgstr "Рендеруј са стране. Опције: %s"
 
 #: kicad/cli/command_pcb_render.cpp:244
 #, c-format
 msgid ""
 "Image background. Options: %s. Default: transparent for PNG, opaque for JPEG"
 msgstr ""
+"Позадина слике. Опције: %s. Подразумевано: провидна за PNG, непровидна за "
+"JPEG"
 
 #: kicad/cli/command_pcb_render.cpp:253
-#, fuzzy, c-format
+#, c-format
 msgid "Render quality. Options: %s"
-msgstr "Render опције"
+msgstr "Квалитет рендеровања. Опције: %s"
 
 #: kicad/cli/command_pcb_render.cpp:259
 #, c-format
 msgid "Appearance preset. Options: %s, %s, or user-defined preset name"
 msgstr ""
+"Унапред подешен изглед. Опције: %s, %s или назив кориснички дефинисаног "
+"скупа подешавања"
 
 #: kicad/cli/command_pcb_render.cpp:266
 msgid "Use colors defined in the board stackup instead of those in the preset"
 msgstr ""
+"Користи боје дефинисане у слојевитој структури плоче уместо боја из унапред "
+"подешеног изгледа"
 
 #: kicad/cli/command_pcb_render.cpp:271
 msgid ""
 "Enables floor, shadows and post-processing, even if disabled in quality "
 "setting"
 msgstr ""
+"Омогућава приказ подлоге, сенки и накнадну обраду слике, чак и ако су "
+"искључени у подешавањима квалитета"
 
 #: kicad/cli/command_pcb_render.cpp:276
 msgid "Use perspective projection instead of orthogonal"
-msgstr ""
+msgstr "Користи перспективну пројекцију уместо ортогоналне"
 
 #: kicad/cli/command_pcb_render.cpp:282
-#, fuzzy
 msgid "Camera zoom"
-msgstr "Опције камере"
+msgstr "Зум камере"
 
 #: kicad/cli/command_pcb_render.cpp:287
 msgid "Pan camera, format 'X,Y,Z' e.g.: '3,0,0'"
-msgstr ""
+msgstr "Помери камеру, формат „X,Y,Z“, нпр.: „3,0,0“"
 
 #: kicad/cli/command_pcb_render.cpp:292
 msgid ""
 "Set pivot point relative to the board center in centimeters, format 'X,Y,Z' "
 "e.g.: '-10,2,0'"
 msgstr ""
+"Постави тачку окретања у односу на центар плоче, у центиметрима, у формату „"
+"X,Y,Z“, нпр.: „-10,2,0“"
 
 #: kicad/cli/command_pcb_render.cpp:299
 msgid "Rotate board, format 'X,Y,Z' e.g.: '-45,0,45' for isometric view"
-msgstr ""
+msgstr "Ротирај плочу, формат „X,Y,Z“, нпр.: „-45,0,45“ за изометријски приказ"
 
 #: kicad/cli/command_pcb_render.cpp:304
 msgid "Top light intensity, format 'R,G,B' or a single number, range: 0-1"
 msgstr ""
+"Интензитет горњег осветљења, формат „R,G,B“ или једна бројчана вредност, "
+"опсег: 0–1"
 
 #: kicad/cli/command_pcb_render.cpp:309
 msgid "Bottom light intensity, format 'R,G,B' or a single number, range: 0-1"
 msgstr ""
+"Интензитет доњег осветљења, формат „R,G,B“ или једна бројчана вредност, "
+"опсег: 0–1"
 
 #: kicad/cli/command_pcb_render.cpp:314
 msgid "Side lights intensity, format 'R,G,B' or a single number, range: 0-1"
 msgstr ""
+"Интензитет бочног осветљења, формат „R,G,B“ или једна бројчана вредност, "
+"опсег: 0–1"
 
 #: kicad/cli/command_pcb_render.cpp:319
 msgid "Camera light intensity, format 'R,G,B' or a single number, range: 0-1"
 msgstr ""
+"Интензитет осветљења камере, формат „R,G,B“ или једна бројчана вредност, "
+"опсег: 0–1"
 
 #: kicad/cli/command_pcb_render.cpp:325
 msgid "Side lights elevation angle in degrees, range: 0-90"
-msgstr ""
+msgstr "Угао елевације бочног осветљења у степенима, опсег: 0–90"
 
 #: kicad/cli/command_pcb_render.cpp:344
-#, fuzzy
 msgid "Invalid preset\n"
-msgstr "Попуњавање зона"
+msgstr "Неважећа предефинисана поставка\n"
 
 #: kicad/cli/command_pcb_render.cpp:362
-#, fuzzy
 msgid "Invalid background\n"
-msgstr "Тијело"
+msgstr "Неважећа позадина\n"
 
 #: kicad/cli/command_pcb_render.cpp:368
-#, fuzzy
 msgid "Invalid rotation format\n"
-msgstr "Попуњавање зона"
+msgstr "Неважећи формат ротације\n"
 
 #: kicad/cli/command_pcb_render.cpp:374
-#, fuzzy
 msgid "Invalid pan format\n"
-msgstr "Попуњавање зона"
+msgstr "Неважећи формат померања приказа\n"
 
 #: kicad/cli/command_pcb_render.cpp:380
-#, fuzzy
 msgid "Invalid pivot format\n"
-msgstr "Попуњавање зона"
+msgstr "Неважећи формат тачке ослонца\n"
 
 #: kicad/cli/command_pcb_render.cpp:387
-#, fuzzy
 msgid "Invalid light top intensity format\n"
-msgstr "Попуњавање зона"
+msgstr "Неважећи формат интензитета горњег светла\n"
 
 #: kicad/cli/command_pcb_render.cpp:394
-#, fuzzy
 msgid "Invalid light bottom intensity format\n"
-msgstr "Попуњавање зона"
+msgstr "Неважећи формат интензитета доњег светла\n"
 
 #: kicad/cli/command_pcb_render.cpp:401
-#, fuzzy
 msgid "Invalid light side intensity format\n"
-msgstr "Попуњавање зона"
+msgstr "Неважећи формат интензитета бочног светла\n"
 
 #: kicad/cli/command_pcb_render.cpp:408
-#, fuzzy
 msgid "Invalid light camera intensity format\n"
-msgstr "Попуњавање зона"
+msgstr "Неважећи формат интензитета светла камере\n"
 
 #: kicad/cli/command_pcb_render.cpp:423
-#, fuzzy
 msgid "Invalid image format\n"
-msgstr "Попуњавање зона"
+msgstr "Неважећи формат слике\n"
 
 #: kicad/cli/command_pcb_upgrade.cpp:31
 msgid "Upgrade the board file's format to the latest one"
-msgstr ""
+msgstr "Ажурирај формат датотеке плоче на најновију верзију"
 
 #: kicad/cli/command_pcb_upgrade.cpp:34
 msgid "Forces the board file to be resaved regardless of versioning"
-msgstr ""
+msgstr "Приморава поновно чување датотеке плоче без обзира на њену верзију"
 
 #: kicad/cli/command_sch.h:31
-#, fuzzy
 msgid "Schematics"
-msgstr "Додјела шеме"
+msgstr "Шеме"
 
 #: kicad/cli/command_sch_erc.cpp:45
 msgid ""
 "Runs the Electrical Rules Check (ERC) on the schematic and creates a report"
-msgstr ""
+msgstr "Покреће проверу електричних правила (ERC) на шеми и прави извештај"
 
 #: kicad/cli/command_sch_erc.cpp:58
 msgid ""
 "Report all ERC violations, this is equivalent to including all the other "
 "severity arguments"
 msgstr ""
+"Прикажи сва ERC кршења; ово је исто као да су укључени сви остали аргументи "
+"озбиљности"
 
 #: kicad/cli/command_sch_erc.cpp:63
 msgid ""
 "Report all ERC error level violations, this can be combined with the other "
 "severity arguments"
 msgstr ""
+"Прикажи сва ERC кршења на нивоу грешке; ово се може комбиновати са осталим "
+"аргументима озбиљности"
 
 #: kicad/cli/command_sch_erc.cpp:68
 msgid ""
 "Report all ERC warning level violations, this can be combined with the other "
 "severity arguments"
 msgstr ""
+"Прикажи сва ERC кршења на нивоу упозорења; ово се може комбиновати са "
+"осталим аргументима озбиљности"
 
 #: kicad/cli/command_sch_erc.cpp:73
 msgid ""
 "Report all excluded ERC violations, this can be combined with the other "
 "severity arguments"
 msgstr ""
+"Прикажи сва искључена ERC кршења; ово се може комбиновати са осталим "
+"аргументима озбиљности"
 
 #: kicad/cli/command_sch_erc.cpp:78
 msgid "Return a nonzero exit code if ERC violations exist"
-msgstr ""
+msgstr "Врати ненулти излазни код ако постоје ERC кршења"
 
 #: kicad/cli/command_sch_export.h:33
 msgid "Export utilities (netlist, pdf, bom, etc)"
-msgstr ""
+msgstr "Алатке за извоз (нетлиста, PDF, BOM итд.)"
 
 #: kicad/cli/command_sch_export_bom.cpp:36
-#, fuzzy
 msgid "Generate a Bill of Materials (BOM)"
-msgstr "Сачувај &Као..."
+msgstr "Генериши списак материјала (BOM)"
 
 #: kicad/cli/command_sch_export_bom.cpp:176
 #: kicad/cli/command_sch_export_netlist.cpp:58
 #: kicad/cli/command_sch_export_plot.cpp:139
 #: kicad/cli/command_sch_export_pythonbom.cpp:51
 #: kicad/cli/command_sch_upgrade.cpp:47
-#, fuzzy
 msgid "Schematic file does not exist or is not accessible\n"
-msgstr "Додјела шеме"
+msgstr "Датотека шеме не постоји или није доступна\n"
 
 #: kicad/cli/command_sch_export_netlist.cpp:35
-#, fuzzy
 msgid "Export a netlist"
-msgstr "Унеси"
+msgstr "Извези нетлисту"
 
 #: kicad/cli/command_sch_export_netlist.cpp:41
 msgid ""
 "Netlist output format, valid options: kicadsexpr, kicadxml, cadstar, "
 "orcadpcb2, spice, spicemodel, pads, allegro"
 msgstr ""
+"Излазни формат нетлисте; важеће опције: kicadsexpr, kicadxml, cadstar, "
+"orcadpcb2, spice, spicemodel, pads, allegro"
 
 #: kicad/cli/command_sch_export_plot.cpp:62
 msgid "Color theme to use (will default to schematic settings)"
-msgstr ""
+msgstr "Тема боја која се користи (подразумевано се узимају подешавања шеме)"
 
 #: kicad/cli/command_sch_export_plot.cpp:73
-#, fuzzy
 msgid "Default font name"
-msgstr "Дужина линије:"
+msgstr "Подразумевани назив фонта"
 
 #: kicad/cli/command_sch_export_plot.cpp:77
 msgid "Draw hop over at wire crossings"
-msgstr ""
+msgstr "Нацртај прескоке на прелазима жица"
 
 #: kicad/cli/command_sch_export_plot.cpp:83
-#, fuzzy
 msgid "Do not generate property popups in PDF"
-msgstr "Генериши грешку"
+msgstr "Не генериши искачуће прозоре својстава у PDF-у"
 
 #: kicad/cli/command_sch_export_plot.cpp:87
 msgid "Do not generate clickable links for hierarchical elements in PDF"
-msgstr ""
+msgstr "Не генериши кликабилне везе за хијерархијске елементе у PDF-у"
 
 #: kicad/cli/command_sch_export_plot.cpp:91
 msgid "Do not generate PDF metadata from AUTHOR and SUBJECT variables"
-msgstr ""
+msgstr "Не генериши PDF метаподатке из променљивих AUTHOR и SUBJECT"
 
 #: kicad/cli/command_sch_export_plot.cpp:100
 msgid "Avoid setting a background color (regardless of theme)"
-msgstr ""
+msgstr "Избегавај постављање боје позадине (без обзира на тему)"
 
 #: kicad/cli/command_sch_export_plot.cpp:106
 msgid ""
 "List of page numbers separated by comma to print, blank or unspecified is "
 "equivalent to all pages"
 msgstr ""
+"Листа бројева страница раздвојених зарезом за штампу; празно или ненаведено "
+"значи све странице"
 
 #: kicad/cli/command_sch_export_plot.cpp:113
 #: kicad/cli/command_sch_export_plot.cpp:119
-#, fuzzy
 msgid "Deprecated.  Has no effect."
-msgstr "Неочекиван крај фајла"
+msgstr "Застарело. Нема ефекта."
 
 #: kicad/cli/command_sch_export_pythonbom.cpp:36
 msgid ""
 "Export the legacy BOM XML format used in the schematic editor with Python "
 "scripts"
 msgstr ""
+"Извези застарели BOM XML формат који се користи у уређивачу шеме са Python "
+"скриптама"
 
 #: kicad/cli/command_sch_upgrade.cpp:31
 msgid "Upgrade the schematic file's format to the latest one"
-msgstr ""
+msgstr "Надогради формат датотеке шеме на најновији"
 
 #: kicad/cli/command_sch_upgrade.cpp:34
 msgid "Forces the schematic file to be resaved regardless of versioning"
-msgstr ""
+msgstr "Присилно поново сачувај датотеку шеме без обзира на верзију"
 
 #: kicad/cli/command_sym.h:31
-#, fuzzy
 msgid "Symbol and Symbol Libraries"
-msgstr "Учитавање библиотека симбола"
+msgstr "Симболи и библиотеке симбола"
 
 #: kicad/cli/command_sym_export_svg.cpp:44
-#, fuzzy
 msgid "Exports the symbol or entire symbol library to SVG"
-msgstr "Креирање зона"
+msgstr "Извози симбол или целу библиотеку симбола у SVG"
 
 #: kicad/cli/command_sym_export_svg.cpp:49
 msgid "Color theme to use (will default to symbol editor settings)"
 msgstr ""
+"Тема боја која се користи (подразумевано се узимају подешавања уређивача "
+"симбола)"
 
 #: kicad/cli/command_sym_export_svg.cpp:55
-#, fuzzy
 msgid "Specific symbol to export within the library"
-msgstr "Копирај"
+msgstr "Одређени симбол за извоз из библиотеке"
 
 #: kicad/cli/command_sym_export_svg.cpp:63
-#, fuzzy
 msgid "Include hidden pins"
-msgstr "Прикажи"
+msgstr "Укључи сакривене пинове"
 
 #: kicad/cli/command_sym_export_svg.cpp:67
-#, fuzzy
 msgid "Include hidden fields"
-msgstr "Прикажи"
+msgstr "Укључи сакривена поља"
 
 #: kicad/cli/command_sym_export_svg.cpp:86
-#, fuzzy
 msgid "Symbol file does not exist or is not accessible\n"
-msgstr "Додјела шеме"
+msgstr "Датотека симбола не постоји или није доступна\n"
 
 #: kicad/cli/command_sym_upgrade.cpp:39
 msgid "Upgrades the symbol library to the current kicad version format"
-msgstr ""
+msgstr "Надограђује библиотеку симбола на формат тренутне верзије KiCad-а"
 
 #: kicad/cli/command_sym_upgrade.cpp:44
 msgid "Forces the symbol library to be resaved regardless of versioning"
-msgstr ""
+msgstr "Присилно поново сачувај библиотеку симбола без обзира на верзију"
 
 #: kicad/cli/command_sym_upgrade.cpp:61
-#, fuzzy
 msgid "Symbol library does not exist or is not accessible\n"
-msgstr "Додјела шеме"
+msgstr "Библиотека симбола не постоји или није доступна\n"
 
 #: kicad/cli/command_version.cpp:35
 msgid "Reports the version info in various formats"
-msgstr ""
+msgstr "Приказује информације о верзији у различитим форматима"
 
 #: kicad/cli/command_version.cpp:39
 msgid "version info format (plain, commit, about)"
-msgstr ""
+msgstr "Формат информација о верзији (plain, commit, about)"
 
 #: kicad/dialogs/dialog_copyfiles_job_settings_base.cpp:33
-#, fuzzy
 msgid "Destination:"
-msgstr "Опис"
+msgstr "Одредиште:"
 
 #: kicad/dialogs/dialog_copyfiles_job_settings_base.cpp:48
-#, fuzzy
 msgid "Generate error if no files copied"
-msgstr "Gerber job фајл"
+msgstr "Прикажи грешку ако ниједна датотека није копирана"
 
 #: kicad/dialogs/dialog_copyfiles_job_settings_base.cpp:51
-#, fuzzy
 msgid "Overwrite files in destination"
-msgstr "Пројект"
+msgstr "Пребриши датотеке у одредишту"
 
 #: kicad/dialogs/dialog_copyfiles_job_settings_base.h:53
-#, fuzzy
 msgid "Copy Files Job Settings"
-msgstr "Поставке филтера:"
+msgstr "Подешавања посла копирања датотека"
 
 #: kicad/dialogs/dialog_destination.cpp:60
 #: kicad/dialogs/dialog_destination_base.h:62
-#, fuzzy, c-format
+#, c-format
 msgid "%s Destination"
-msgstr "Опис"
+msgstr "Одредиште за %s"
 
 #: kicad/dialogs/dialog_destination.cpp:96
-#, fuzzy
 msgid "Select output directory"
-msgstr "Изабери библиотеку"
+msgstr "Изабери излазни директоријум"
 
 #: kicad/dialogs/dialog_destination.cpp:121
-#, fuzzy
 msgid "Select output path"
-msgstr "Изабери путању"
+msgstr "Изабери излазну путању"
 
 #: kicad/dialogs/dialog_destination.cpp:159
-#, fuzzy
 msgid "Output path cannot be empty"
-msgstr "Попуњавање зона"
+msgstr "Излазна путања не може бити празна"
 
 #: kicad/dialogs/dialog_destination.cpp:239
 msgid "Zip"
-msgstr ""
+msgstr "Zip"
 
 #: kicad/dialogs/dialog_destination_base.cpp:46
-#, fuzzy
 msgid "Destination path:"
-msgstr "Опис"
+msgstr "Путања одредишта:"
 
 #: kicad/dialogs/dialog_destination_base.cpp:64
-#, fuzzy
 msgid "Include jobs:"
-msgstr "Креирање зона"
+msgstr "Укључи послове:"
 
 #: kicad/dialogs/dialog_edit_cfg.cpp:160
-#, fuzzy
 msgid "Edit Advanced Configuration"
-msgstr "Потврда"
+msgstr "Уреди напредну конфигурацију"
 
 #: kicad/dialogs/dialog_edit_cfg.cpp:173
 msgid "Key"
-msgstr ""
+msgstr "Кључ"
 
 #: kicad/dialogs/dialog_edit_cfg.cpp:175
 msgid "Extant"
-msgstr ""
+msgstr "Постојећи"
 
 #: kicad/dialogs/dialog_edit_cfg.cpp:311
-#, fuzzy
 msgid "Reset to default"
-msgstr "Врати на подразумевана подешавања"
+msgstr "Врати на подразумевано"
 
 #: kicad/dialogs/dialog_executecommand_job_settings.cpp:229
 msgid "<value set at runtime>"
-msgstr ""
+msgstr "<вредност постављена у време извршавања>"
 
 #: kicad/dialogs/dialog_executecommand_job_settings_base.cpp:79
-#, fuzzy
 msgid "Record output messages"
-msgstr "Излазне поруке"
+msgstr "Бележи излазне поруке"
 
 #: kicad/dialogs/dialog_executecommand_job_settings_base.cpp:82
 msgid "Ignore non-zero exit code"
-msgstr ""
+msgstr "Занемари ненулти излазни код"
 
 #: kicad/dialogs/dialog_executecommand_job_settings_base.cpp:92
-#, fuzzy
 msgid "Available text variables:"
-msgstr "Попуњавање зона"
+msgstr "Доступне текстуалне променљиве:"
 
 #: kicad/dialogs/dialog_executecommand_job_settings_base.h:58
-#, fuzzy
 msgid "Execute Command Job Settings"
-msgstr "Уреди опције"
+msgstr "Подешавања посла извршавања команде"
 
 #: kicad/dialogs/dialog_template_selector.cpp:298
-#, fuzzy
 msgid "Edit Template"
-msgstr "Поље"
+msgstr "Уреди шаблон"
 
 #: kicad/dialogs/dialog_template_selector.cpp:298
 msgid "Open Template (Read-Only)"
-msgstr ""
+msgstr "Отвори шаблон (само за читање)"
 
 #: kicad/dialogs/dialog_template_selector.cpp:299
-#, fuzzy
 msgid "Open Template Folder"
-msgstr "Отвори директоријум са темама"
+msgstr "Отвори фасциклу шаблона"
 
 #: kicad/dialogs/dialog_template_selector.cpp:300
 #: kicad/dialogs/dialog_template_selector.cpp:373
-#, fuzzy
 msgid "Duplicate Template"
-msgstr "Избриши"
+msgstr "Дуплирај шаблон"
 
 #: kicad/dialogs/dialog_template_selector.cpp:329
-#, fuzzy
 msgid "Could not open template directory."
-msgstr "Немогуће сачувати фајл %s."
+msgstr "Није могуће отворити директоријум шаблона."
 
 #: kicad/dialogs/dialog_template_selector.cpp:338
 msgid "No project file found in template directory."
-msgstr ""
+msgstr "Није пронађена датотека пројекта у директоријуму шаблона."
 
 #: kicad/dialogs/dialog_template_selector.cpp:359
 #: kicad/dialogs/panel_jobset.cpp:313
-#, fuzzy, c-format
+#, c-format
 msgid "Failed to open '%s'."
-msgstr "Грешка у отварању фајла '%s'."
+msgstr "Није могуће отворити '%s'."
 
 #: kicad/dialogs/dialog_template_selector.cpp:373
-#, fuzzy
 msgid "Enter name for the new template:"
-msgstr "потребан је број за '%s'"
+msgstr "Унесите назив новог шаблона:"
 
 #: kicad/dialogs/dialog_template_selector.cpp:374
 #: pcbnew/tools/footprint_editor_control.cpp:419
-#, fuzzy
 msgid "_copy"
-msgstr "Копирај"
+msgstr "_копирај"
 
 #: kicad/dialogs/dialog_template_selector.cpp:383
-#, fuzzy
 msgid "Template name cannot be empty."
-msgstr "Попуњавање зона"
+msgstr "Назив шаблона не може бити празан."
 
 #: kicad/dialogs/dialog_template_selector.cpp:391
-#, fuzzy
 msgid "Could not find user templates directory."
-msgstr "Немогуће сачувати фајл %s."
+msgstr "Није могуће пронаћи директоријум корисничких шаблона."
 
 #: kicad/dialogs/dialog_template_selector.cpp:401
-#, fuzzy, c-format
+#, c-format
 msgid "Directory '%s' already exists."
-msgstr "Излазна фасцикла '%s' је направљена."
+msgstr "Директоријум '%s' већ постоји."
 
 #: kicad/dialogs/dialog_template_selector.cpp:407
-#, fuzzy, c-format
+#, c-format
 msgid "Could not create directory '%s'."
-msgstr "Немогуће сачувати фајл %s."
+msgstr "Није могуће направити директоријум '%s'."
 
 #: kicad/dialogs/dialog_template_selector.cpp:415
-#, fuzzy
 msgid "Could not open source template directory."
-msgstr "Немогуће сачувати фајл %s."
+msgstr "Није могуће отворити изворни директоријум шаблона."
 
 #: kicad/dialogs/dialog_template_selector.cpp:476
 #, c-format
 msgid "Template duplicated successfully to '%s'."
-msgstr ""
+msgstr "Шаблон је успешно дуплиран у '%s'."
 
 #: kicad/dialogs/dialog_template_selector.cpp:489
 #: kicad/dialogs/dialog_template_selector_base.h:75
-#, fuzzy
 msgid "Project Template Selector"
-msgstr "Пројект"
+msgstr "Избор шаблона пројекта"
 
 #: kicad/dialogs/dialog_template_selector.cpp:1345
-#, fuzzy
 msgid "Select Templates Directory"
-msgstr "Изабери библиотеку"
+msgstr "Изабери директоријум шаблона"
 
 #: kicad/dialogs/dialog_template_selector.cpp:1393
-#, fuzzy
 msgid "(no other directory)"
-msgstr "Изабери библиотеку"
+msgstr "(нема другог директоријума)"
 
 #: kicad/dialogs/dialog_template_selector_base.cpp:28
-#, fuzzy
 msgid "Recent project templates"
-msgstr "Нови"
+msgstr "Недавни шаблони пројеката"
 
 #: kicad/dialogs/dialog_template_selector_base.cpp:64
-#, fuzzy
 msgid "All Templates"
-msgstr "Поље"
+msgstr "Сви шаблони"
 
 #: kicad/dialogs/dialog_template_selector_base.cpp:64
-#, fuzzy
 msgid "User Templates"
-msgstr "Поље"
+msgstr "Кориснички шаблони"
 
 #: kicad/dialogs/dialog_template_selector_base.cpp:64
-#, fuzzy
 msgid "System Templates"
-msgstr "Поље"
+msgstr "Системски шаблони"
 
 #: kicad/dialogs/dialog_template_selector_base.cpp:64
-#, fuzzy
 msgid "Other Templates"
-msgstr "Поље"
+msgstr "Други шаблони"
 
 #: kicad/dialogs/dialog_template_selector_base.cpp:74
-#, fuzzy
 msgid "Browse for templates in another directory"
-msgstr "Немогуће сачувати фајл %s."
+msgstr "Потражи шаблоне у другом директоријуму"
 
 #: kicad/dialogs/dialog_template_selector_base.cpp:79
 msgid "Stop showing templates from the browsed directory"
-msgstr ""
+msgstr "Престани да приказујеш шаблоне из прегледаног директоријума"
 
 #: kicad/dialogs/dialog_template_selector_base.cpp:125
-#, fuzzy
 msgid "Go Back"
-msgstr "Поглед отпозади"
+msgstr "Иди назад"
 
 #: kicad/dialogs/dialog_update_notice.cpp:38
 #, c-format
 msgid ""
 "KiCad %s is now available (you have %s). Would you like to download it now?"
-msgstr ""
+msgstr "KiCad %s је сада доступан (имате %s). Желите ли да га преузмете сада?"
 
 #: kicad/dialogs/dialog_update_notice_base.cpp:30
 msgid "A new version of KiCad is available!"
-msgstr ""
+msgstr "Доступна је нова верзија KiCad-а!"
 
 #: kicad/dialogs/dialog_update_notice_base.cpp:52
-#, fuzzy
 msgid "&Skip This Version"
-msgstr "Очекује се %s"
+msgstr "&Прескочи ову верзију"
 
 #: kicad/dialogs/dialog_update_notice_base.cpp:53
 msgid ""
 "Ignores the update notice for the announced new version. Additional update "
 "notes will be displayed for newer versions."
 msgstr ""
+"Занемарује обавештење о ажурирању за најављену нову верзију. Додатне "
+"напомене о ажурирању биће приказане за новије верзије."
 
 #: kicad/dialogs/dialog_update_notice_base.cpp:60
 msgid "&Remind Me Later"
-msgstr ""
+msgstr "&Подсети ме касније"
 
 #: kicad/dialogs/dialog_update_notice_base.cpp:61
 msgid ""
 "Close this update notice. The update notice will be shown again when you "
 "relaunch KiCad."
 msgstr ""
+"Затвори ово обавештење о ажурирању. Обавештење о ажурирању биће поново "
+"приказано када поново покренете KiCad."
 
 #: kicad/dialogs/dialog_update_notice_base.cpp:65
-#, fuzzy
 msgid "&View Details"
-msgstr "Класа 1"
+msgstr "&Прикажи детаље"
 
 #: kicad/dialogs/dialog_update_notice_base.cpp:66
 msgid "Launch a web browser to the release announcements page."
-msgstr ""
+msgstr "Отвори веб прегледач на страници са најавама издања."
 
 #: kicad/dialogs/dialog_update_notice_base.cpp:70
-#, fuzzy
 msgid "Open &Downloads Page"
-msgstr "Учитавање  "
+msgstr "Отвори страницу &преузимања"
 
 #: kicad/dialogs/dialog_update_notice_base.cpp:71
 msgid "Go to the platform appropriate downloads page."
-msgstr ""
+msgstr "Иди на страницу за преузимање одговарајућу за платформу."
 
 #: kicad/dialogs/dialog_update_notice_base.h:55
-#, fuzzy
 msgid "Update Available"
-msgstr "Поља"
+msgstr "Доступно је ажурирање"
 
 #: kicad/dialogs/panel_jobset.cpp:70
-#, fuzzy, c-format
+#, c-format
 msgid "Destination: %s"
-msgstr "Опис"
+msgstr "Одредиште: %s"
 
 #: kicad/dialogs/panel_jobset.cpp:74
-#, fuzzy
 msgid "No."
-msgstr "Не"
+msgstr "Не."
 
 #: kicad/dialogs/panel_jobset.cpp:75
-#, fuzzy
 msgid "Job Description"
-msgstr "Опис"
+msgstr "Опис посла"
 
 #: kicad/dialogs/panel_jobset.cpp:76
 msgid "Source"
 msgstr "Извор"
 
 #: kicad/dialogs/panel_jobset.cpp:159
-#, fuzzy
 msgid "No output messages"
-msgstr "Излазне поруке"
+msgstr "Нема излазних порука"
 
 #: kicad/dialogs/panel_jobset.cpp:235
-#, fuzzy
 msgid "Last run successful"
-msgstr "Нема конекције"
+msgstr "Последње покретање је успело"
 
 #: kicad/dialogs/panel_jobset.cpp:241
 msgid "Last run failed"
-msgstr ""
+msgstr "Последње покретање није успело"
 
 #: kicad/dialogs/panel_jobset.cpp:275 kicad/dialogs/panel_jobset.cpp:1014
-#, fuzzy
 msgid "Running Jobs"
-msgstr "Дефинисане боје"
+msgstr "Покретање послова"
 
 #: kicad/dialogs/panel_jobset.cpp:331
-#, fuzzy
 msgid "Edit Destination Options..."
-msgstr "Измјени опције правоугаоника..."
+msgstr "Уреди опције одредишта..."
 
 #: kicad/dialogs/panel_jobset.cpp:332
-#, fuzzy
 msgid "Delete Destination"
-msgstr "Избриши"
+msgstr "Обриши одредиште"
 
 #: kicad/dialogs/panel_jobset.cpp:335
-#, fuzzy
 msgid "View Last Run Log..."
-msgstr "Симбол"
+msgstr "Прикажи дневник последњег покретања..."
 
 #: kicad/dialogs/panel_jobset.cpp:336
-#, fuzzy
 msgid "Open Output"
-msgstr "Излазне јединице:"
+msgstr "Отвори излаз"
 
 #: kicad/dialogs/panel_jobset.cpp:438
-#, fuzzy
 msgid "Edit Job Description"
-msgstr "Опис"
+msgstr "Уреди опис посла"
 
 #: kicad/dialogs/panel_jobset.cpp:439
-#, fuzzy
 msgid "Edit Job Settings..."
-msgstr "Уреди опције"
+msgstr "Уреди подешавања посла..."
 
 #: kicad/dialogs/panel_jobset.cpp:442
-#, fuzzy
 msgid "Delete selected jobs"
-msgstr "Избриши"
+msgstr "Обриши изабране послове"
 
 #: kicad/dialogs/panel_jobset.cpp:443
-#, fuzzy
 msgid "Select all jobs"
-msgstr "Изабери све"
+msgstr "Изабери све послове"
 
 #: kicad/dialogs/panel_jobset.cpp:694
-#, fuzzy, c-format
+#, c-format
 msgid "This version of KiCad does not support the '%s' job type."
-msgstr "Ова инсталација KiCad-а нема омогућену подршку за API."
+msgstr "Ова верзија KiCad-а не подржава тип посла '%s'."
 
 #: kicad/dialogs/panel_jobset.cpp:741
-#, fuzzy
 msgid "Job Types"
-msgstr "Job фајлови"
+msgstr "Типови послова"
 
 #: kicad/dialogs/panel_jobset.cpp:755
-#, fuzzy
 msgid "Add New Job"
-msgstr "Нова библиотека"
+msgstr "Додај нови посао"
 
 #: kicad/dialogs/panel_jobset.cpp:756
-#, fuzzy
 msgid "Select job type:"
-msgstr "Изабери"
+msgstr "Изаберите тип посла:"
 
 #: kicad/dialogs/panel_jobset.cpp:820
-#, fuzzy
 msgid "Destination Types"
-msgstr "Опис"
+msgstr "Типови одредишта"
 
 #: kicad/dialogs/panel_jobset.cpp:829
-#, fuzzy
 msgid "Add New Destination"
-msgstr "Опис"
+msgstr "ОписДодај ново одредиште"
 
 #: kicad/dialogs/panel_jobset.cpp:830
-#, fuzzy
 msgid "Select destination type:"
-msgstr "Изабери"
+msgstr "ИзабериИзаберите тип одредишта:"
 
 #: kicad/dialogs/panel_jobset.cpp:995
-#, fuzzy
 msgid "No destinations defined"
-msgstr "Нема конекције"
+msgstr "Нема конекцијеНису дефинисана одредишта"
 
 #: kicad/dialogs/panel_jobset_base.cpp:24
-#, fuzzy
 msgid "Jobs"
-msgstr "%s или %s"
+msgstr "Послови"
 
 #: kicad/dialogs/panel_jobset_base.cpp:83
-#, fuzzy
 msgid "Destinations"
-msgstr "Опис"
+msgstr "Одредишта"
 
 #: kicad/dialogs/panel_jobset_base.cpp:116
-#, fuzzy
 msgid "Save Jobset"
-msgstr "Сачувај као"
+msgstr "Сачувај скуп послова"
 
 #: kicad/dialogs/panel_jobset_base.cpp:122
-#, fuzzy
 msgid "Generate All Destinations"
-msgstr "Опште опције"
+msgstr "Генериши сва одредишта"
 
 #: kicad/dialogs/panel_jobset_base.h:136
 msgid "Jobset Run Log"
-msgstr ""
+msgstr "Дневник покретања скупа послова"
 
 #: kicad/dialogs/panel_kicad_launcher.cpp:148
-#, fuzzy
 msgid "Edit the project schematic"
-msgstr "Додјела шеме"
+msgstr "Уреди електричну шему пројекта"
 
 #: kicad/dialogs/panel_kicad_launcher.cpp:151
-#, fuzzy
 msgid "Edit global and/or project schematic symbol libraries"
-msgstr "Учитавање  "
+msgstr "Уреди глобалне и/или библиотеке симбола електричне шеме пројекта"
 
 #: kicad/dialogs/panel_kicad_launcher.cpp:154
-#, fuzzy
 msgid "Edit the project PCB design"
-msgstr "Додјела шеме"
+msgstr "Уреди дизајн штампане плоче пројекта"
 
 #: kicad/dialogs/panel_kicad_launcher.cpp:157
-#, fuzzy
 msgid "Edit global and/or project PCB footprint libraries"
-msgstr "Учитавање  "
+msgstr "Уреди глобалне и/или библиотеке отисака штампане плоче пројекта"
 
 #: kicad/dialogs/panel_kicad_launcher.cpp:160
-#, fuzzy
 msgid "Preview Gerber files"
-msgstr "Покажи Gerber фајлове"
+msgstr "Прегледај Gerber датотеке"
 
 #: kicad/dialogs/panel_kicad_launcher.cpp:163
 msgid "Convert bitmap images to schematic symbols or PCB footprints"
@@ -31762,163 +31693,158 @@ msgstr ""
 
 #: kicad/dialogs/panel_kicad_launcher.cpp:166
 msgid "Show tools for calculating resistance, current capacity, etc."
-msgstr ""
+msgstr "Прикажи алате за израчунавање отпора, струјне носивости итд."
 
 #: kicad/dialogs/panel_kicad_launcher.cpp:169
 msgid ""
 "Edit drawing sheet borders and title blocks for use in schematics and PCB "
 "designs"
 msgstr ""
+"Уреди оквире листа за цртање и блокове наслова за употребу у шемама и PCB "
+"дизајнима"
 
 #: kicad/dialogs/panel_kicad_launcher.cpp:172
 msgid "Manage downloadable packages from KiCad and 3rd party repositories"
-msgstr ""
+msgstr "Управљај пакетима за преузимање са KiCad и репозиторијума трећих страна"
 
 #: kicad/dialogs/template_default_html.h:234
-#, fuzzy
 msgid "Select a Template"
-msgstr "Изабери фајл"
+msgstr "Изабери шаблон"
 
 #: kicad/dialogs/template_default_html.h:236
 msgid ""
 "Templates provide pre-configured project structures to jumpstart your design."
 msgstr ""
+"Шаблони пружају унапред подешене структуре пројекта за бржи почетак дизајна."
 
 #: kicad/dialogs/template_default_html.h:243
-#, fuzzy
 msgid "Pre-configured Libraries"
-msgstr "Премести библиотеке"
+msgstr "Унапред подешене библиотеке"
 
 #: kicad/dialogs/template_default_html.h:244
-#, fuzzy
 msgid "Common symbols and footprints already linked and ready to use."
-msgstr "Учитавање  "
+msgstr "Уобичајени симболи и отисци су већ повезани и спремни за употребу."
 
 #: kicad/dialogs/template_default_html.h:250
 #: pcbnew/dialogs/dialog_board_setup.cpp:164
-#, fuzzy
 msgid "Design Rules"
-msgstr "Дизајн"
+msgstr "Правила дизајна"
 
 #: kicad/dialogs/template_default_html.h:251
 msgid ""
 "Electrical and mechanical constraints configured for the intended "
 "application."
-msgstr ""
+msgstr "Електрична и механичка ограничења подешена за намењену примену."
 
 #: kicad/dialogs/template_default_html.h:257
-#, fuzzy
 msgid "Board Stackups"
-msgstr "Подешавање странице..."
+msgstr "Слојеви штампане плоче (stackup)"
 
 #: kicad/dialogs/template_default_html.h:258
 msgid "Layer configurations optimized for common manufacturing processes."
-msgstr ""
+msgstr "Конфигурације слојева оптимизоване за уобичајене производне процесе."
 
 #: kicad/dialogs/template_default_html.h:265
 msgid ""
 "Recently used templates appear at the top. Use the folder icon to browse "
 "custom template directories."
 msgstr ""
+"Недавно коришћени шаблони се приказују на врху. Користите икону фасцикле за "
+"прегледање директоријума прилагођених шаблона."
 
 #: kicad/dialogs/template_default_html.h:399
-#, fuzzy
 msgid "Template"
-msgstr "Поље"
+msgstr "Шаблон"
 
 #: kicad/dialogs/template_default_html.h:403
 msgid ""
 "This template does not include a description. You can still use it to create "
 "a new project."
 msgstr ""
+"Овај шаблон не садржи опис. Ипак можете га користити за креирање новог "
+"пројекта."
 
 #: kicad/dialogs/template_default_html.h:406
-#, fuzzy
 msgid "To use this template"
-msgstr "Поље"
+msgstr "За коришћење овог шаблона"
 
 #: kicad/dialogs/template_default_html.h:410
-#, fuzzy
 msgid "Create the project"
-msgstr "Нови"
+msgstr "Направи пројекат"
 
 #: kicad/dialogs/template_default_html.h:411
-#, fuzzy
 msgid "Click OK to create a new project folder with this template's contents."
-msgstr "Нови"
+msgstr ""
+"Кликните на „У реду“ да бисте направили нову фасциклу пројекта са садржајем "
+"овог шаблона."
 
 #: kicad/dialogs/template_default_html.h:417
-#, fuzzy
 msgid "Open schematic and PCB"
-msgstr "Отвори шему"
+msgstr "Отвори електричну шему и штампану плочу"
 
 #: kicad/dialogs/template_default_html.h:418
-#, fuzzy
 msgid "Use the Project Manager to launch the Schematic and PCB editors."
-msgstr "Додјела шеме"
+msgstr ""
+"Користите менаџер пројекта за покретање уређивача електричне шеме и штампане "
+"плоче."
 
 #: kicad/dialogs/template_default_html.h:424
-#, fuzzy
 msgid "Review settings"
-msgstr "Подешавање прегледа"
+msgstr "Прегледај подешавања"
 
 #: kicad/dialogs/template_default_html.h:425
 msgid "Verify libraries, design rules, and board stackup match your needs."
 msgstr ""
+"Проверите да ли библиотеке, правила дизајна и стек слојева плоче одговарају "
+"вашим потребама."
 
 #: kicad/dialogs/template_default_html.h:432
 msgid "Add a description by creating"
-msgstr ""
+msgstr "Додајте опис тако што ћете направити"
 
 #: kicad/dialogs/template_default_html.h:433
-#, fuzzy
 msgid "inside this template's directory."
-msgstr "Немогуће сачувати фајл %s."
+msgstr "у директоријуму овог шаблона."
 
 #: kicad/dialogs/template_default_html.h:541
-#, fuzzy
 msgid "No Templates Found"
-msgstr "Није пронађено"
+msgstr "Нема пронађених шаблона"
 
 #: kicad/dialogs/template_default_html.h:543
-#, fuzzy
 msgid "The selected directory does not contain any project templates."
-msgstr "Избриши"
+msgstr "Изабрани директоријум не садржи ниједан шаблон пројекта."
 
 #: kicad/dialogs/template_default_html.h:546
-#, fuzzy
 msgid "Suggestions"
-msgstr "Питање"
+msgstr "Предлози"
 
 #: kicad/dialogs/template_default_html.h:548
 msgid "Browse to a different directory using the folder icon"
-msgstr ""
+msgstr "Прегледајте други директоријум помоћу иконе фасцикле"
 
 #: kicad/dialogs/template_default_html.h:549
 msgid "Use the refresh icon to reload the current directory"
-msgstr ""
+msgstr "Користите икону за освежавање да поново учитате тренутни директоријум"
 
 #: kicad/dialogs/template_default_html.h:550
-#, fuzzy
 msgid "Switch to a system templates tab"
-msgstr "Поље"
+msgstr "Пређи на картицу системских шаблона"
 
 #: kicad/dialogs/template_default_html.h:556
 msgid "Each template needs a 'meta' folder containing configuration files."
 msgstr ""
+"Сваки шаблон захтева фасциклу 'meta' која садржи конфигурационе датотеке."
 
 #: kicad/files-io.cpp:42
-#, fuzzy
 msgid "KiCad project file"
-msgstr "Пројект"
+msgstr "Датотека KiCad пројекта"
 
 #: kicad/files-io.cpp:61
-#, fuzzy
 msgid "Unzip Project"
-msgstr "Пројект"
+msgstr "Распакуј пројекат"
 
 #: kicad/files-io.cpp:69
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "\n"
 "Open '%s'\n"
@@ -31927,42 +31853,40 @@ msgstr ""
 "Отвори \"%s\"\n"
 
 #: kicad/files-io.cpp:72
-#, fuzzy
 msgid "Target Directory"
-msgstr "Избриши"
+msgstr "Одредишни директоријум"
 
 #: kicad/files-io.cpp:78
-#, fuzzy, c-format
+#, c-format
 msgid "Unzipping project in '%s'.\n"
-msgstr "Пројект"
+msgstr "Распакује се пројекат у директоријум „%s“.\n"
 
 #: kicad/import_proj.cpp:400
-#, fuzzy, c-format
+#, c-format
 msgid "Could not open gEDA / Lepton EDA project file '%s'."
-msgstr "Немогуће пронаћи %s пин '%s'."
+msgstr "Није могуће отворити датотеку gEDA / Lepton EDA пројекта „%s“."
 
 #: kicad/import_proj.cpp:516 kicad/import_proj.cpp:527
 msgid "Locate gEDA / Lepton EDA Schematic"
-msgstr ""
+msgstr "Пронађи gEDA / Lepton EDA шему"
 
 #: kicad/import_proj.cpp:625
-#, fuzzy
 msgid "gEDA / Lepton EDA PCB files"
-msgstr "EasyEDA (JLCEDA) Pro фајлови"
+msgstr "gEDA / Lepton EDA датотеке штампаних плоча"
 
 #: kicad/import_proj.cpp:628
 msgid "Locate gEDA / Lepton EDA PCB"
-msgstr ""
+msgstr "Пронађи gEDA / Lepton EDA PCB"
 
 #: kicad/import_project.cpp:73
-#, fuzzy
 msgid "The selected file does not appear to be a PADS ASCII schematic or PCB."
-msgstr "Архивирани фајл \"%s\""
+msgstr ""
+"Изгледа да изабрана датотека није PADS ASCII датотека електричне шеме или "
+"штампане плоче."
 
 #: kicad/import_project.cpp:94
-#, fuzzy
 msgid "KiCad Project Destination"
-msgstr "Пројект"
+msgstr "Одредиште KiCad пројекта"
 
 #: kicad/import_project.cpp:125
 msgid ""
@@ -31971,176 +31895,163 @@ msgid ""
 "\n"
 "Do you want to create a new empty directory for the project?"
 msgstr ""
+"Изабрани директоријум није празан. Препоручујемо да пројекте правите у "
+"сопственом, чистом директоријуму.\n"
+"\n"
+"Да ли желите да направите нови празан директоријум за пројекат?"
 
 #: kicad/import_project.cpp:141
 msgid ""
 "Error creating new directory. Please try a different path. The project "
 "cannot be imported."
 msgstr ""
+"Грешка при креирању новог директоријума. Покушајте са другом путањом. "
+"Пројекат не може бити увезен."
 
 #: kicad/import_project.cpp:180
-#, fuzzy
 msgid "Import Altium Project Files"
-msgstr "Пројект"
+msgstr "Увези датотеке Altium пројекта"
 
 #: kicad/import_project.cpp:189
-#, fuzzy
 msgid "Import CADSTAR Archive Project Files"
-msgstr "Пројект"
+msgstr "Увези архивске датотеке CADSTAR пројекта"
 
 #: kicad/import_project.cpp:197
-#, fuzzy
 msgid "Import Eagle Project Files"
-msgstr "Пројект"
+msgstr "Увези датотеке EAGLE пројекта"
 
 #: kicad/import_project.cpp:204
 msgid "Import EasyEDA Std Backup"
-msgstr ""
+msgstr "Увези EasyEDA Std резервну копију"
 
 #: kicad/import_project.cpp:211
-#, fuzzy
 msgid "Import EasyEDA Pro Project"
-msgstr "Пројект"
+msgstr "Увези EasyEDA Pro пројекат"
 
 #: kicad/import_project.cpp:218
-#, fuzzy
 msgid "Import PADS Project Files"
-msgstr "Пројект"
+msgstr "Увези датотеке PADS пројекта"
 
 #: kicad/import_project.cpp:226
-#, fuzzy
 msgid "Import gEDA / Lepton EDA Project Files"
-msgstr "Пројект"
+msgstr "Увези датотеке gEDA / Lepton EDA пројекта"
 
 #: kicad/jobs_runner.cpp:251
-#, fuzzy, c-format
+#, c-format
 msgid "Running job %d: %s"
-msgstr "Дефинисане боје"
+msgstr "Извршавање посла %d: %s"
 
 #: kicad/jobs_runner.cpp:313
-#, fuzzy
 msgid "Job successful"
-msgstr "Нема конекције"
+msgstr "Посао је успешно завршен"
 
 #: kicad/jobs_runner.cpp:320
-#, fuzzy
 msgid "Job failed"
-msgstr "Job фајлови"
+msgstr "Извршавање посла није успело"
 
 #: kicad/kicad.cpp:366
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "File '%s'\n"
 "does not appear to be a KiCad project file."
-msgstr "Архивирани фајл \"%s\""
+msgstr ""
+"Датотека „%s“\n"
+"не изгледа као датотека KiCad пројекта."
 
 #: kicad/kicad_cli.cpp:136
 msgid "Export GLB (binary GLTF)"
-msgstr ""
+msgstr "Извези GLB (бинарни GLTF)"
 
 #: kicad/kicad_cli.cpp:137
-#, fuzzy
 msgid "Export STEP"
-msgstr "Симбол"
+msgstr "Извези STEP"
 
 #: kicad/kicad_cli.cpp:138
-#, fuzzy
 msgid "Export BREP"
-msgstr "Симбол"
+msgstr "Извези BREP"
 
 #: kicad/kicad_cli.cpp:139
-#, fuzzy
 msgid "Export XAO"
-msgstr "фајл не постоји"
+msgstr "Извези XAO"
 
 #: kicad/kicad_cli.cpp:140
-#, fuzzy
 msgid "Export VRML"
-msgstr "Попуњавање зона"
+msgstr "Извези VRML"
 
 #: kicad/kicad_cli.cpp:141
-#, fuzzy
 msgid "Export PLY"
-msgstr "Симбол"
+msgstr "Извези PLY"
 
 #: kicad/kicad_cli.cpp:142
-#, fuzzy
 msgid "Export STL"
-msgstr "Симбол"
+msgstr "Извези STL"
 
 #: kicad/kicad_cli.cpp:143
-#, fuzzy
 msgid "Export STEPZ"
-msgstr "Симбол"
+msgstr "Извези STEPZ"
 
 #: kicad/kicad_cli.cpp:144
-#, fuzzy
 msgid "Export U3D"
-msgstr "фајл не постоји"
+msgstr "Извези U3D"
 
 #: kicad/kicad_cli.cpp:169
-#, fuzzy
 msgid "Export PS"
-msgstr "Симбол"
+msgstr "Извези PS"
 
 #: kicad/kicad_cli.cpp:444
 msgid "prints version information and exits"
-msgstr ""
+msgstr "приказује информације о верзији и излази"
 
 #: kicad/kicad_manager_frame.cpp:102
-#, fuzzy
 msgid "Editors"
-msgstr "Текстуални едитор"
+msgstr "Уређивачи"
 
 #: kicad/kicad_manager_frame.cpp:103
-#, fuzzy
 msgid "Project Files"
-msgstr "Пројект"
+msgstr "Датотеке пројекта"
 
 #: kicad/kicad_manager_frame.cpp:244 kicad/kicad_manager_frame.cpp:837
 #: kicad/tools/kicad_manager_actions.cpp:245
-#, fuzzy
 msgid "Local History"
-msgstr "Уреди локални фајл"
+msgstr "Локална историја"
 
 #: kicad/kicad_manager_frame.cpp:404 kicad/project_tree_pane.cpp:1530
 msgid "Local path: monitoring folder changes"
-msgstr ""
+msgstr "Локална путања: праћење промена фасцикле"
 
 #: kicad/kicad_manager_frame.cpp:405 kicad/project_tree_pane.cpp:1524
 msgid "Network path: not monitoring folder changes"
-msgstr ""
+msgstr "Мрежна путања: не прати промене фасцикле"
 
 #: kicad/kicad_manager_frame.cpp:434
-#, fuzzy
 msgid "PCM Updates Available"
-msgstr "Поља"
+msgstr "Доступна су ажурирања PCM-а"
 
 #: kicad/kicad_manager_frame.cpp:435
-#, fuzzy, c-format
+#, c-format
 msgid "%d package update(s) available"
-msgstr "Поља"
+msgstr "Доступна су ажурирања за %d пакета"
 
 #: kicad/kicad_manager_frame.cpp:908
-#, fuzzy
 msgid "Error opening jobs file"
-msgstr "фајл не постоји"
+msgstr "Грешка при отварању датотеке са пословима"
 
 #: kicad/kicad_manager_frame.cpp:948 kicad/kicad_manager_frame.cpp:1269
-#, fuzzy, c-format
+#, c-format
 msgid "Project '%s' is already open by '%s' at '%s'."
-msgstr "фајл не постоји"
+msgstr "Пројекат „%s“ је већ отворио корисник „%s“ на локацији „%s“."
 
 #: kicad/kicad_manager_frame.cpp:992
 msgid ""
 "KiCad found unsaved changes from your last session that are newer than the "
 "saved project files."
 msgstr ""
+"KiCad је пронашао несачуване промене из ваше последње сесије које су новије "
+"од сачуваних датотека пројекта."
 
 #: kicad/kicad_manager_frame.cpp:994
-#, fuzzy
 msgid "Recover Unsaved Changes"
-msgstr "Врати све промјене"
+msgstr "Врати несачуване измене"
 
 #: kicad/kicad_manager_frame.cpp:996
 msgid ""
@@ -32149,6 +32060,10 @@ msgid ""
 "Choose 'Restore' to recover those changes, or 'Discard' to keep the "
 "currently saved files."
 msgstr ""
+"Ово се може догодити ако се ваша претходна сесија неочекивано завршила.\n"
+"\n"
+"Изаберите „Врати“ да повратите те промене или „Одбаци“ да задржите тренутно "
+"сачуване датотеке."
 
 #: kicad/kicad_manager_frame.cpp:1172
 #, fuzzy
@@ -32212,7 +32127,7 @@ msgstr "Пројект"
 
 #: kicad/menubar.cpp:127
 msgid "Import Altium Schematic and PCB (*.PrjPcb)"
-msgstr ""
+msgstr "Увези Altium електричну шему и штампану плочу (*.PrjPcb)"
 
 #: kicad/menubar.cpp:130
 #, fuzzy
@@ -32221,7 +32136,7 @@ msgstr "Пројект"
 
 #: kicad/menubar.cpp:131
 msgid "Import CADSTAR Archive Schematic and PCB (*.csa, *.cpa)"
-msgstr ""
+msgstr "Увези CADSTAR архиву електричне шеме и штампане плоче (*.csa, *.cpa)"
 
 #: kicad/menubar.cpp:135
 #, fuzzy
@@ -32230,15 +32145,16 @@ msgstr "Пројект"
 
 #: kicad/menubar.cpp:136
 msgid "Import EAGLE CAD XML schematic and board"
-msgstr ""
+msgstr "Увези електричну шему и штампану плочу из EAGLE CAD XML формата"
 
 #: kicad/menubar.cpp:140
 msgid "EasyEDA (JLCEDA) Std Backup..."
-msgstr ""
+msgstr "EasyEDA (JLCEDA) стандардна резервна копија..."
 
 #: kicad/menubar.cpp:141
 msgid "Import EasyEDA (JLCEDA) Standard schematic and board"
 msgstr ""
+"Увези електричну шему и штампану плочу из EasyEDA (JLCEDA) Standard формата"
 
 #: kicad/menubar.cpp:145
 #, fuzzy
@@ -32248,6 +32164,8 @@ msgstr "Пројект"
 #: kicad/menubar.cpp:146
 msgid "Import EasyEDA (JLCEDA) Professional schematic and board"
 msgstr ""
+"Увези електричну шему и штампану плочу из EasyEDA (JLCEDA) Professional "
+"формата"
 
 #: kicad/menubar.cpp:149
 #, fuzzy
@@ -32257,6 +32175,7 @@ msgstr "Пројект"
 #: kicad/menubar.cpp:150
 msgid "Import PADS Logic schematic and PADS ASCII PCB (*.asc, *.txt)"
 msgstr ""
+"Увези PADS Logic електричну шему и PADS ASCII штампану плочу (*.asc, *.txt)"
 
 #: kicad/menubar.cpp:153
 #, fuzzy
@@ -32266,10 +32185,12 @@ msgstr "Пројект"
 #: kicad/menubar.cpp:154
 msgid "Import gEDA or Lepton EDA schematic and PCB layout"
 msgstr ""
+"Увези електричну шему и распоред штампане плоче из gEDA или Lepton EDA "
+"формата"
 
 #: kicad/menubar.cpp:183
 msgid "Edit Advanced Config..."
-msgstr ""
+msgstr "Уреди напредна подешавања..."
 
 #: kicad/menubar.cpp:184
 #, fuzzy
@@ -32345,6 +32266,8 @@ msgstr "Боја:"
 #, c-format
 msgid "Are you sure you want to update pinned package from version %s to %s?"
 msgstr ""
+"Да ли сте сигурни да желите да ажурирате закачени пакет са верзије %s на "
+"верзију %s?"
 
 #: kicad/pcm/dialogs/dialog_pcm.cpp:88
 #, fuzzy
@@ -32390,6 +32313,8 @@ msgid ""
 "Are you sure you want to close the package manager and discard pending "
 "changes?"
 msgstr ""
+"Да ли сте сигурни да желите да затворите менаџер пакета и одбаците "
+"несачуване измене?"
 
 #: kicad/pcm/dialogs/dialog_pcm.cpp:323
 #, fuzzy
@@ -32438,7 +32363,7 @@ msgstr "Избриши"
 
 #: kicad/pcm/dialogs/dialog_pcm_base.h:76
 msgid "Plugin And Content Manager"
-msgstr ""
+msgstr "Менаџер додатака и садржаја"
 
 #: kicad/pcm/dialogs/dialog_pcm_progress.cpp:53
 #, fuzzy
@@ -32486,6 +32411,8 @@ msgid ""
 "Pinned packages don't affect available update notification and will not be "
 "updated with 'Update All' button."
 msgstr ""
+"Закачени пакети не утичу на обавештења о доступним ажурирањима и неће бити "
+"ажурирани кликом на дугме „Ажурирај све“."
 
 #: kicad/pcm/dialogs/panel_package.cpp:144
 #, fuzzy
@@ -32505,7 +32432,7 @@ msgstr "Поља"
 #: kicad/pcm/dialogs/panel_packages_view.cpp:227
 #: pcbnew/dialogs/dialog_footprint_properties_fp_editor_base.cpp:103
 msgid "Metadata"
-msgstr ""
+msgstr "Метаподаци"
 
 #: kicad/pcm/dialogs/panel_packages_view.cpp:229
 #, fuzzy
@@ -32518,7 +32445,7 @@ msgstr "Лиценца: "
 
 #: kicad/pcm/dialogs/panel_packages_view.cpp:244
 msgid "Tags: "
-msgstr ""
+msgstr "Ознаке: "
 
 #: kicad/pcm/dialogs/panel_packages_view.cpp:276
 msgid "Author"
@@ -32526,7 +32453,7 @@ msgstr "Аутор"
 
 #: kicad/pcm/dialogs/panel_packages_view.cpp:279
 msgid "Maintainer"
-msgstr ""
+msgstr "Одржавалац"
 
 #: kicad/pcm/dialogs/panel_packages_view.cpp:283
 #, fuzzy
@@ -32535,7 +32462,7 @@ msgstr "Извор"
 
 #: kicad/pcm/dialogs/panel_packages_view.cpp:508
 msgid "Package download url is not specified"
-msgstr ""
+msgstr "URL за преузимање пакета није наведен"
 
 #: kicad/pcm/dialogs/panel_packages_view.cpp:508
 #, fuzzy
@@ -32557,6 +32484,8 @@ msgid ""
 "Integrity of the downloaded package could not be verified, hash does not "
 "match. Are you sure you want to keep this file?"
 msgstr ""
+"Није могуће потврдити интегритет преузетог пакета јер се контролна сума не "
+"подудара. Да ли сте сигурни да желите да задржите ову датотеку?"
 
 #: kicad/pcm/dialogs/panel_packages_view.cpp:549
 #, fuzzy
@@ -32569,6 +32498,8 @@ msgid ""
 "This package version is incompatible with your KiCad version or platform. "
 "Are you sure you want to install it anyway?"
 msgstr ""
+"Ова верзија пакета није компатибилна са вашом верзијом KiCad-а или "
+"платформом. Да ли сте сигурни да ипак желите да је инсталирате?"
 
 #: kicad/pcm/dialogs/panel_packages_view.cpp:600
 #: kicad/pcm/pcm_task_manager.cpp:416
@@ -32598,7 +32529,7 @@ msgstr "Величина текста"
 
 #: kicad/pcm/dialogs/panel_packages_view_base.cpp:93
 msgid "Compatible"
-msgstr ""
+msgstr "Компатибилан"
 
 #: kicad/pcm/dialogs/panel_packages_view_base.cpp:112
 #, fuzzy
@@ -32640,10 +32571,12 @@ msgid ""
 "The given repository URL does not look like a valid KiCad package "
 "repository. Please double check the URL."
 msgstr ""
+"Наведени URL репозиторијума не изгледа као важећи репозиторијум KiCad "
+"пакета. Проверите да ли је URL исправан."
 
 #: kicad/pcm/pcm.cpp:349
 msgid "Fetching repository packages"
-msgstr ""
+msgstr "Добављање пакета из репозиторијума"
 
 #: kicad/pcm/pcm.cpp:355
 #, fuzzy
@@ -32652,7 +32585,7 @@ msgstr "Попуњавање зона"
 
 #: kicad/pcm/pcm.cpp:365
 msgid "Packages hash doesn't match. Repository may be corrupted."
-msgstr ""
+msgstr "Контролна сума пакета се не подудара. Репозиторијум је можда оштећен."
 
 #: kicad/pcm/pcm.cpp:386
 #, fuzzy, c-format
@@ -32670,7 +32603,7 @@ msgstr "Попуњавање зона"
 #: kicad/pcm/pcm.cpp:498
 msgid ""
 "Packages cache for current repository is corrupted, it will be redownloaded."
-msgstr ""
+msgstr "Кеш пакета за тренутни репозиторијум је оштећен и биће поново преузет."
 
 #: kicad/pcm/pcm.cpp:552
 msgid "Downloading resources"
@@ -32681,6 +32614,8 @@ msgid ""
 "Resources file hash doesn't match and will not be used. Repository may be "
 "corrupted."
 msgstr ""
+"Контролна сума датотеке са ресурсима се не подудара и она неће бити "
+"коришћена. Репозиторијум је можда оштећен."
 
 #: kicad/pcm/pcm.cpp:815
 #, fuzzy
@@ -32712,6 +32647,8 @@ msgid ""
 "This plugin requires the KiCad API, which is currently disabled in "
 "preferences. Would you like to enable it?"
 msgstr ""
+"Овај додатак захтева KiCad API, који је тренутно онемогућен у подешавањима. "
+"Да ли желите да га омогућите?"
 
 #: kicad/pcm/pcm_task_manager.cpp:75 kicad/pcm/pcm_task_manager.cpp:169
 #, fuzzy, c-format
@@ -32742,11 +32679,14 @@ msgid ""
 "may indicate a problem with the package, if the issue persists report this "
 "to repository maintainers."
 msgstr ""
+"Контролна сума преузете архиве пакета %s не подудара се са податком у "
+"репозиторијуму. Ово може указивати на проблем са пакетом. Ако се проблем "
+"настави, пријавите га одржаваоцима репозиторијума."
 
 #: kicad/pcm/pcm_task_manager.cpp:207 kicad/pcm/pcm_task_manager.cpp:457
 #, c-format
 msgid "Removing previous version of package '%s'."
-msgstr ""
+msgstr "Уклањање претходне верзије пакета „%s“."
 
 #: kicad/pcm/pcm_task_manager.cpp:215
 #, fuzzy, c-format
@@ -32759,10 +32699,11 @@ msgid ""
 "Package archive entry '%s' would be extracted outside of the package "
 "directory."
 msgstr ""
+"Ставка „%s“ из архиве пакета била би распакована ван директоријума пакета."
 
 #: kicad/pcm/pcm_task_manager.cpp:343
 msgid "Aborting package installation."
-msgstr ""
+msgstr "Прекида се инсталација пакета."
 
 #: kicad/pcm/pcm_task_manager.cpp:391
 #, fuzzy, c-format
@@ -32774,11 +32715,11 @@ msgstr "Немогуће креирати %s"
 
 #: kicad/pcm/pcm_task_manager.cpp:400
 msgid "Archive does not contain a valid metadata.json file"
-msgstr ""
+msgstr "Архива не садржи исправну датотеку metadata.json"
 
 #: kicad/pcm/pcm_task_manager.cpp:409
 msgid "Archive metadata must have a single version defined"
-msgstr ""
+msgstr "Метаподаци архиве морају да садрже тачно једну дефинисану верзију"
 
 #: kicad/pcm/pcm_task_manager.cpp:436
 #, c-format
@@ -32786,6 +32727,8 @@ msgid ""
 "Package with identifier %s is already installed. Would you like to update it "
 "to the version from selected file?"
 msgstr ""
+"Пакет са идентификатором %s је већ инсталиран. Да ли желите да га ажурирате "
+"на верзију изабране датотеке?"
 
 #: kicad/pcm/pcm_task_manager.cpp:439
 #, fuzzy
@@ -32814,12 +32757,12 @@ msgstr "Сви фајлови (*.*)|*.*"
 
 #: kicad/pcm/pcm_task_manager.cpp:717
 msgid "All operations completed successfully."
-msgstr ""
+msgstr "Све операције су успешно завршене."
 
 #: kicad/pcm/pcm_task_manager.cpp:722
 #, c-format
 msgid "%d out of %d operations were initialized but not successful."
-msgstr ""
+msgstr "%d од %d покренутих операција није успешно завршено."
 
 #: kicad/project_template.cpp:57
 #, fuzzy, c-format
@@ -32846,6 +32789,8 @@ msgid ""
 "Changing file extension will change file type.\n"
 "Do you want to continue ?"
 msgstr ""
+"Промена екстензије датотеке промениће и њен тип.\n"
+"Да ли желите да наставите?"
 
 #: kicad/project_tree_item.cpp:139
 #, fuzzy
@@ -32888,7 +32833,7 @@ msgstr "Пројект"
 
 #: kicad/project_tree_pane.cpp:932
 msgid "Close all editors, and switch to the selected project"
-msgstr ""
+msgstr "Затвори све уређиваче и пређи на изабрани пројекат"
 
 #: kicad/project_tree_pane.cpp:939
 #, fuzzy
@@ -32902,15 +32847,15 @@ msgstr "Креирање зона"
 
 #: kicad/project_tree_pane.cpp:948 kicad/project_tree_pane.cpp:958
 msgid "Reveal in Finder"
-msgstr ""
+msgstr "Прикажи у Finder-у"
 
 #: kicad/project_tree_pane.cpp:949
 msgid "Reveals the directory in a Finder window"
-msgstr ""
+msgstr "Прикажи директоријум у Finder-у"
 
 #: kicad/project_tree_pane.cpp:951
 msgid "Open Directory in File Explorer"
-msgstr ""
+msgstr "Отвори директоријум у Истраживачу датотека"
 
 #: kicad/project_tree_pane.cpp:952 pcbnew/tools/pcb_actions.cpp:1204
 msgid "Opens the directory in the default system file manager"
@@ -32918,15 +32863,15 @@ msgstr "Отвара директоријум у подразумеваном у
 
 #: kicad/project_tree_pane.cpp:959
 msgid "Reveals the directories in a Finder window"
-msgstr ""
+msgstr "Отвара директоријуме у Finder-у"
 
 #: kicad/project_tree_pane.cpp:961
 msgid "Open Directories in File Explorer"
-msgstr ""
+msgstr "Отвори фасцикле у управљачу датотекама"
 
 #: kicad/project_tree_pane.cpp:962
 msgid "Opens the directories in the default system file manager"
-msgstr ""
+msgstr "Отвара фасцикле у подразумеваном управљачу датотекама"
 
 #: kicad/project_tree_pane.cpp:973
 #, fuzzy
@@ -32983,7 +32928,7 @@ msgstr "Премести у смеће"
 
 #: kicad/project_tree_pane.cpp:1036
 msgid "Add Project to Version Control..."
-msgstr ""
+msgstr "Додај пројекат у систем за контролу верзија..."
 
 #: kicad/project_tree_pane.cpp:1037
 #, fuzzy
@@ -32998,6 +32943,8 @@ msgstr "Конфигуриши путање..."
 #: kicad/project_tree_pane.cpp:1041
 msgid "Set or change the default remote URL and credentials"
 msgstr ""
+"Постави или промени подразумевани URL удаљеног репозиторијума и приступне "
+"податке"
 
 #: kicad/project_tree_pane.cpp:1044
 #, fuzzy
@@ -33073,7 +33020,7 @@ msgstr "Омогући Git праћење"
 
 #: kicad/project_tree_pane.cpp:1102
 msgid "Re-enable Git integration for this project"
-msgstr ""
+msgstr "Поново омогући Git интеграцију за овај пројекат"
 
 #: kicad/project_tree_pane.cpp:1106
 #, fuzzy
@@ -33082,7 +33029,7 @@ msgstr "Омогући Git праћење"
 
 #: kicad/project_tree_pane.cpp:1107
 msgid "Disable Git integration for this project"
-msgstr ""
+msgstr "Онемогући Git интеграцију за овај пројекат"
 
 #: kicad/project_tree_pane.cpp:1164
 #, fuzzy, c-format
@@ -33109,6 +33056,8 @@ msgid ""
 "A Git operation is still running.\n"
 "Keep waiting, or abandon?"
 msgstr ""
+"Git операција је још увек у току.\n"
+"Наставити са чекањем или прекинути?"
 
 #: kicad/project_tree_pane.cpp:1748
 #, fuzzy
@@ -33122,7 +33071,7 @@ msgstr "Референца"
 
 #: kicad/project_tree_pane.cpp:1750
 msgid "Abandon"
-msgstr ""
+msgstr "Прекини"
 
 #: kicad/project_tree_pane.cpp:1933
 #, fuzzy
@@ -33446,11 +33395,11 @@ msgstr ""
 
 #: kicad/tools/kicad_manager_actions.cpp:179
 msgid "Edit drawing sheet borders and title block"
-msgstr ""
+msgstr "Уреди оквире листа за цртање и блок наслова"
 
 #: kicad/tools/kicad_manager_actions.cpp:188
 msgid "Run Plugin and Content Manager"
-msgstr ""
+msgstr "Покрени менаџер додатака и садржаја"
 
 #: kicad/tools/kicad_manager_actions.cpp:194
 #, fuzzy
@@ -33523,10 +33472,14 @@ msgid ""
 "\n"
 "Do you want to continue?"
 msgstr ""
+"Изабрана фасцикла није празна. Препоручује се да пројекте правите у "
+"сопственој празној фасцикли.\n"
+"\n"
+"Да ли желите да наставите?"
 
 #: kicad/tools/kicad_manager_control.cpp:276
 msgid "No project template was selected.  Cannot generate new project."
-msgstr ""
+msgstr "Није изабран шаблон пројекта. Није могуће генерисати нови пројекат."
 
 #: kicad/tools/kicad_manager_control.cpp:286
 #, fuzzy
@@ -33546,11 +33499,11 @@ msgstr "Сви фајлови (*.*)|*.*"
 
 #: kicad/tools/kicad_manager_control.cpp:350
 msgid "Similar files already exist in the destination folder."
-msgstr ""
+msgstr "Сличне датотеке већ постоје у одредишној фасцикли."
 
 #: kicad/tools/kicad_manager_control.cpp:365
 msgid "A problem occurred creating new project from template."
-msgstr ""
+msgstr "Дошло је до проблема при креирању новог пројекта из шаблона."
 
 #: kicad/tools/kicad_manager_control.cpp:395
 #, fuzzy
@@ -33629,7 +33582,7 @@ msgstr "Поља"
 
 #: kicad/update_manager.cpp:187
 msgid "Requesting update info"
-msgstr ""
+msgstr "Захтевам информације о ажурирању"
 
 #: kicad/update_manager.cpp:267
 #, fuzzy, c-format
@@ -33644,7 +33597,7 @@ msgstr "Нови"
 #: libs/kiplatform/include/printing.h:48
 #: pcbnew/dialogs/dialog_export_step_process.cpp:202
 msgid "Success"
-msgstr ""
+msgstr "Успех"
 
 #: libs/kiplatform/include/printing.h:49
 #, fuzzy
@@ -33691,7 +33644,7 @@ msgstr "Преглед"
 #: pagelayout_editor/dialogs/design_inspector.cpp:233
 #, c-format
 msgid "Size: %.1fx%.1fmm"
-msgstr ""
+msgstr "Величина: %.1fx%.1fmm"
 
 #: pagelayout_editor/dialogs/dialog_new_dataitem_base.cpp:30
 #, fuzzy
@@ -33968,7 +33921,7 @@ msgstr "Опште опције"
 
 #: pagelayout_editor/files.cpp:66 pagelayout_editor/files.cpp:110
 msgid "The current drawing sheet has been modified. Save changes?"
-msgstr ""
+msgstr "Тренутни лист за цртање је измењен. Сачувати промене?"
 
 #: pagelayout_editor/files.cpp:82
 #, fuzzy, c-format
@@ -34017,7 +33970,7 @@ msgstr "Опције цртања"
 
 #: pagelayout_editor/pl_editor_frame.cpp:172
 msgid "coord origin: Right Bottom page corner"
-msgstr ""
+msgstr "исходиште координата: доњи десни угао странице"
 
 #: pagelayout_editor/pl_editor_frame.cpp:496
 #, fuzzy
@@ -34061,15 +34014,15 @@ msgstr "Направити угао"
 
 #: pagelayout_editor/pl_editor_frame.h:295
 msgid "Right Bottom page corner"
-msgstr ""
+msgstr "Доњи десни угао странице"
 
 #: pagelayout_editor/pl_editor_frame.h:296
 msgid "Left Bottom page corner"
-msgstr ""
+msgstr "Доњи леви угао странице"
 
 #: pagelayout_editor/pl_editor_frame.h:297
 msgid "Right Top page corner"
-msgstr ""
+msgstr "Горњи десни угао странице"
 
 #: pagelayout_editor/pl_editor_frame.h:298
 #, fuzzy
@@ -34078,7 +34031,7 @@ msgstr "Направити угао"
 
 #: pagelayout_editor/toolbars_pl_editor.cpp:129
 msgid "Origin of coordinates displayed to the status bar"
-msgstr ""
+msgstr "Исходиште координата приказано у статусној траци"
 
 #: pagelayout_editor/toolbars_pl_editor.cpp:143
 msgid "Page 1"
@@ -34093,6 +34046,9 @@ msgid ""
 "Simulate page 1 or other pages to show how items\n"
 "which are not on all page are displayed"
 msgstr ""
+"Симулирај страницу 1 или друге странице да прикажеш како се приказују "
+"ставке\n"
+"које нису на свим страницама"
 
 #: pagelayout_editor/toolbars_pl_editor.cpp:177
 #, fuzzy
@@ -34141,7 +34097,7 @@ msgstr "Поставке странице"
 
 #: pagelayout_editor/tools/pl_actions.cpp:112
 msgid "Edit preview data for page size and title block"
-msgstr ""
+msgstr "Уреди податке прегледа за величину странице и блок наслова"
 
 #: pagelayout_editor/tools/pl_actions.cpp:118
 #, fuzzy
@@ -34150,7 +34106,7 @@ msgstr "Прикажи"
 
 #: pagelayout_editor/tools/pl_actions.cpp:119
 msgid "Text placeholders will be replaced with preview data"
-msgstr ""
+msgstr "Текстуални чувари места биће замењени подацима прегледа"
 
 #: pagelayout_editor/tools/pl_actions.cpp:126
 #, fuzzy
@@ -34159,7 +34115,7 @@ msgstr "Прикажи"
 
 #: pagelayout_editor/tools/pl_actions.cpp:127
 msgid "Text placeholders are shown as ${keyword} tokens"
-msgstr ""
+msgstr "Текстуални чувари места приказују се као ${keyword} токени"
 
 #: pagelayout_editor/tools/pl_edit_tool.cpp:541
 #, fuzzy
@@ -34178,6 +34134,15 @@ msgid ""
 "___R1 = Z<sub>0</sub> &middot; (L&minus;1)___<br>\n"
 "___R2 = Z<sub>0</sub> / (L&minus;1)___\n"
 msgstr ""
+"### Мостни T пригушивач\n"
+"___a___ је слабљење у dB<br>\n"
+"___Z<sub>in</sub>___ је жељена улазна импеданса у &#x2126;<br>\n"
+"___Z<sub>out</sub>___ је жељена излазна импеданса у &#x2126;<br>\n"
+"___Z<sub>0</sub> = Z<sub>in</sub> = Z<sub>out</sub>___\n"
+"\n"
+"___L = 10<sup>a/20</sup>___<br>\n"
+"___R1 = Z<sub>0</sub> &middot; (L&minus;1)___<br>\n"
+"___R2 = Z<sub>0</sub> / (L&minus;1)___\n"
 
 #: pcb_calculator/attenuators/pi_formula.h:2
 msgid ""
@@ -34194,6 +34159,18 @@ msgid ""
 "___R1 = 1 / (A/Z<sub>in</sub> &minus; 1/R2)___<br>\n"
 "___R3 = 1 / (A/Z<sub>out</sub> &minus; 1/R2)___\n"
 msgstr ""
+"### Пи пригушивач\n"
+"___a___ је слабљење у dB<br>\n"
+"___Z<sub>in</sub>___ је жељена улазна импеданса у &#x2126;<br>\n"
+"___Z<sub>out</sub>___ је жељена излазна импеданса у &#x2126;<br>\n"
+"\n"
+"___K = V<sub>I</sub>/V<sub>O</sub> = 10<sup>a/20</sup>___<br>\n"
+"___L = K<sup>2</sup> = 10<sup>a/10</sup>___<br>\n"
+"___A = (L+1) / (L&minus;1)___<br><br>\n"
+"___R2 = (L&minus;1) / 2&middot;&radic;(Z<sub>in</sub> &middot; Z<sub>out</"
+"sub> / L)___<br>\n"
+"___R1 = 1 / (A/Z<sub>in</sub> &minus; 1/R2)___<br>\n"
+"___R3 = 1 / (A/Z<sub>out</sub> &minus; 1/R2)___\n"
 
 #: pcb_calculator/attenuators/splitter_formula.h:2
 msgid ""
@@ -34205,6 +34182,13 @@ msgid ""
 "\n"
 "___R1 = R2 = R3 = Z<sub>0</sub>/3___\n"
 msgstr ""
+"### Раздвојни пригушивач\n"
+"Слабљење је 6 dB<br>\n"
+"___Z<sub>in</sub>___ је жељена улазна импеданса у &#x2126;<br>\n"
+"___Z<sub>out</sub>___ је жељена излазна импеданса у &#x2126;<br>\n"
+"___Z<sub>0</sub> = Z<sub>in</sub> = Z<sub>out</sub>___\n"
+"\n"
+"___R1 = R2 = R3 = Z<sub>0</sub>/3___\n"
 
 #: pcb_calculator/attenuators/tee_formula.h:2
 msgid ""
@@ -34221,10 +34205,22 @@ msgid ""
 "___R1 = Z<sub>in</sub> &middot; A &minus; R2___<br>\n"
 "___R3 = Z<sub>out</sub> &middot; A &minus; R2___\n"
 msgstr ""
+"### T пригушивач\n"
+"___a___ је слабљење у dB<br>\n"
+"___Z<sub>in</sub>___ је жељена улазна импеданса у &#x2126;<br>\n"
+"___Z<sub>out</sub>___ је жељена излазна импеданса у &#x2126;<br>\n"
+"\n"
+"___K = V<sub>I</sub>/V<sub>O</sub> = 10<sup>a/20</sup>___<br>\n"
+"___L = K<sup>2</sup> = 10<sup>a/10</sup>___<br>\n"
+"___A = (L+1) / (L&minus;1)___<br><br>\n"
+"___R2 = 2&middot;&radic;(L &middot; Z<sub>in</sub> &middot; Z<sub>out</"
+"sub>) / (L&minus;1)___<br>\n"
+"___R1 = Z<sub>in</sub> &middot; A &minus; R2___<br>\n"
+"___R3 = Z<sub>out</sub> &middot; A &minus; R2___\n"
 
 #: pcb_calculator/calculator_panels/panel_board_class_base.cpp:33
 msgid "Note: Values are minimal values"
-msgstr ""
+msgstr "Напомена: Вредности су минималне вредности"
 
 #: pcb_calculator/calculator_panels/panel_board_class_base.cpp:57
 msgid "Class 1"
@@ -34266,11 +34262,11 @@ msgstr "Параметри:"
 
 #: pcb_calculator/calculator_panels/panel_board_class_base.cpp:76
 msgid "Plated Pad: (diameter - drill)"
-msgstr ""
+msgstr "Метализована контактна подлога: (пречник - бушотина)"
 
 #: pcb_calculator/calculator_panels/panel_board_class_base.cpp:77
 msgid "NP Pad: (diameter - drill)"
-msgstr ""
+msgstr "NP подлошка: (пречник − пречник бушења)"
 
 #: pcb_calculator/calculator_panels/panel_cable_size.cpp:94
 #, fuzzy
@@ -34294,127 +34290,127 @@ msgstr "0000"
 
 #: pcb_calculator/calculator_panels/panel_cable_size.cpp:98
 msgid "AWG1"
-msgstr ""
+msgstr "AWG1"
 
 #: pcb_calculator/calculator_panels/panel_cable_size.cpp:99
 msgid "AWG2"
-msgstr ""
+msgstr "AWG2"
 
 #: pcb_calculator/calculator_panels/panel_cable_size.cpp:100
 msgid "AWG3"
-msgstr ""
+msgstr "AWG3"
 
 #: pcb_calculator/calculator_panels/panel_cable_size.cpp:101
 msgid "AWG4"
-msgstr ""
+msgstr "AWG4"
 
 #: pcb_calculator/calculator_panels/panel_cable_size.cpp:102
 msgid "AWG5"
-msgstr ""
+msgstr "AWG5"
 
 #: pcb_calculator/calculator_panels/panel_cable_size.cpp:103
 msgid "AWG6"
-msgstr ""
+msgstr "AWG6"
 
 #: pcb_calculator/calculator_panels/panel_cable_size.cpp:104
 msgid "AWG7"
-msgstr ""
+msgstr "AWG7"
 
 #: pcb_calculator/calculator_panels/panel_cable_size.cpp:105
 msgid "AWG8"
-msgstr ""
+msgstr "AWG8"
 
 #: pcb_calculator/calculator_panels/panel_cable_size.cpp:106
 msgid "AWG9"
-msgstr ""
+msgstr "AWG9"
 
 #: pcb_calculator/calculator_panels/panel_cable_size.cpp:107
 msgid "AWG10"
-msgstr ""
+msgstr "AWG10"
 
 #: pcb_calculator/calculator_panels/panel_cable_size.cpp:108
 msgid "AWG11"
-msgstr ""
+msgstr "AWG11"
 
 #: pcb_calculator/calculator_panels/panel_cable_size.cpp:109
 msgid "AWG12"
-msgstr ""
+msgstr "AWG12"
 
 #: pcb_calculator/calculator_panels/panel_cable_size.cpp:110
 msgid "AWG13"
-msgstr ""
+msgstr "AWG13"
 
 #: pcb_calculator/calculator_panels/panel_cable_size.cpp:111
 msgid "AWG14"
-msgstr ""
+msgstr "AWG14"
 
 #: pcb_calculator/calculator_panels/panel_cable_size.cpp:112
 msgid "AWG15"
-msgstr ""
+msgstr "AWG15"
 
 #: pcb_calculator/calculator_panels/panel_cable_size.cpp:113
 msgid "AWG16"
-msgstr ""
+msgstr "AWG16"
 
 #: pcb_calculator/calculator_panels/panel_cable_size.cpp:114
 msgid "AWG17"
-msgstr ""
+msgstr "AWG17"
 
 #: pcb_calculator/calculator_panels/panel_cable_size.cpp:115
 msgid "AWG18"
-msgstr ""
+msgstr "AWG18"
 
 #: pcb_calculator/calculator_panels/panel_cable_size.cpp:116
 msgid "AWG19"
-msgstr ""
+msgstr "AWG19"
 
 #: pcb_calculator/calculator_panels/panel_cable_size.cpp:117
 msgid "AWG20"
-msgstr ""
+msgstr "AWG20"
 
 #: pcb_calculator/calculator_panels/panel_cable_size.cpp:118
 msgid "AWG21"
-msgstr ""
+msgstr "AWG21"
 
 #: pcb_calculator/calculator_panels/panel_cable_size.cpp:119
 msgid "AWG22"
-msgstr ""
+msgstr "AWG22"
 
 #: pcb_calculator/calculator_panels/panel_cable_size.cpp:120
 msgid "AWG23"
-msgstr ""
+msgstr "AWG23"
 
 #: pcb_calculator/calculator_panels/panel_cable_size.cpp:121
 msgid "AWG24"
-msgstr ""
+msgstr "AWG24"
 
 #: pcb_calculator/calculator_panels/panel_cable_size.cpp:122
 msgid "AWG25"
-msgstr ""
+msgstr "AWG25"
 
 #: pcb_calculator/calculator_panels/panel_cable_size.cpp:123
 msgid "AWG26"
-msgstr ""
+msgstr "AWG26"
 
 #: pcb_calculator/calculator_panels/panel_cable_size.cpp:124
 msgid "AWG27"
-msgstr ""
+msgstr "AWG27"
 
 #: pcb_calculator/calculator_panels/panel_cable_size.cpp:125
 msgid "AWG28"
-msgstr ""
+msgstr "AWG28"
 
 #: pcb_calculator/calculator_panels/panel_cable_size.cpp:126
 msgid "AWG29"
-msgstr ""
+msgstr "AWG29"
 
 #: pcb_calculator/calculator_panels/panel_cable_size.cpp:127
 msgid "AWG30"
-msgstr ""
+msgstr "AWG30"
 
 #: pcb_calculator/calculator_panels/panel_cable_size.cpp:244
 msgid "Electrical Resistivity in Ohm*m at 20 deg C"
-msgstr ""
+msgstr "Електрична отпорност на 20 °C (Ω·m)"
 
 #: pcb_calculator/calculator_panels/panel_cable_size.cpp:268
 #, fuzzy
@@ -34439,7 +34435,7 @@ msgstr "Име:"
 
 #: pcb_calculator/calculator_panels/panel_cable_size_base.cpp:65
 msgid "mm^2"
-msgstr ""
+msgstr "mm^2"
 
 #: pcb_calculator/calculator_panels/panel_cable_size_base.cpp:69
 #, fuzzy
@@ -34448,7 +34444,7 @@ msgstr "Бакар:"
 
 #: pcb_calculator/calculator_panels/panel_cable_size_base.cpp:71
 msgid "Specific resistance in Ohm*m at 20 deg C"
-msgstr ""
+msgstr "Специфична електрична отпорност на 20 °C (Ω·m)"
 
 #: pcb_calculator/calculator_panels/panel_cable_size_base.cpp:83
 #: pcb_calculator/calculator_panels/panel_cable_size_base.cpp:105
@@ -34478,7 +34474,7 @@ msgstr "Сви фајлови (*.*)|*.*"
 
 #: pcb_calculator/calculator_panels/panel_cable_size_base.cpp:95
 msgid "Thermal coefficient at 20 deg C"
-msgstr ""
+msgstr "Температурни коефицијент на 20 °C"
 
 #: pcb_calculator/calculator_panels/panel_cable_size_base.cpp:114
 #, fuzzy
@@ -34488,7 +34484,7 @@ msgstr "Измјери удаљеност"
 #: pcb_calculator/calculator_panels/panel_cable_size_base.cpp:126
 #, c-format
 msgid "Frequency for 100% skin depth:"
-msgstr ""
+msgstr "Фреквенција за 100% дубину продирања:"
 
 #: pcb_calculator/calculator_panels/panel_cable_size_base.cpp:138
 #, fuzzy
@@ -34502,7 +34498,7 @@ msgstr "Тренутно дугме:"
 
 #: pcb_calculator/calculator_panels/panel_cable_size_base.cpp:156
 msgid "A/mm^2"
-msgstr ""
+msgstr "A/mm^2"
 
 #: pcb_calculator/calculator_panels/panel_cable_size_base.cpp:167
 #, fuzzy
@@ -34517,6 +34513,8 @@ msgstr "Сви фајлови (*.*)|*.*"
 #: pcb_calculator/calculator_panels/panel_cable_size_base.cpp:177
 msgid "Off-Load max conductor temp. Reference: 20 deg C"
 msgstr ""
+"Максимална температура неоптерећеног проводника. Референтна температура: 20 °"
+"C"
 
 #: pcb_calculator/calculator_panels/panel_cable_size_base.cpp:186
 #: pcb_calculator/calculator_panels/panel_fusing_current_base.cpp:40
@@ -34524,7 +34522,7 @@ msgstr ""
 #: pcb_calculator/calculator_panels/panel_track_width_base.cpp:49
 #: pcb_calculator/calculator_panels/panel_via_size_base.cpp:176
 msgid "deg C"
-msgstr ""
+msgstr "°C"
 
 #: pcb_calculator/calculator_panels/panel_cable_size_base.cpp:190
 #: pcb_calculator/calculator_panels/panel_fusing_current_base.cpp:92
@@ -34538,7 +34536,7 @@ msgstr "Дужина:"
 
 #: pcb_calculator/calculator_panels/panel_cable_size_base.cpp:203
 msgid "Length includes the return path"
-msgstr ""
+msgstr "Дужина укључује и повратну путању"
 
 #: pcb_calculator/calculator_panels/panel_cable_size_base.cpp:215
 #, fuzzy
@@ -34547,7 +34545,7 @@ msgstr "Удаљеност:"
 
 #: pcb_calculator/calculator_panels/panel_cable_size_base.cpp:217
 msgid "DC Resistance of the conductor"
-msgstr ""
+msgstr "Једносмерна отпорност проводника"
 
 #: pcb_calculator/calculator_panels/panel_cable_size_base.cpp:224
 #: pcb_calculator/calculator_panels/panel_track_width_base.cpp:156
@@ -34555,7 +34553,7 @@ msgstr ""
 #: pcb_calculator/calculator_panels/panel_via_size_base.cpp:234
 #: pcb_calculator/calculator_panels/panel_via_size_base.cpp:344
 msgid "ohm"
-msgstr ""
+msgstr "Ω (ом)"
 
 #: pcb_calculator/calculator_panels/panel_cable_size_base.cpp:228
 #: pcb_calculator/calculator_panels/panel_track_width_base.cpp:160
@@ -34566,15 +34564,15 @@ msgstr "Пад напона:"
 
 #: pcb_calculator/calculator_panels/panel_cable_size_base.cpp:240
 msgid "Dissipated power:"
-msgstr ""
+msgstr "Расипана снага:"
 
 #: pcb_calculator/calculator_panels/panel_color_code_base.cpp:20
 msgid "10% / 5%"
-msgstr ""
+msgstr "10% / 5%"
 
 #: pcb_calculator/calculator_panels/panel_color_code_base.cpp:20
 msgid "<= 2%"
-msgstr ""
+msgstr "<= 2%"
 
 #: pcb_calculator/calculator_panels/panel_color_code_base.cpp:22
 #: pcb_calculator/calculator_panels/panel_color_code_base.cpp:54
@@ -34584,51 +34582,51 @@ msgstr "Толеранција:"
 
 #: pcb_calculator/calculator_panels/panel_color_code_base.cpp:34
 msgid "1st Band"
-msgstr ""
+msgstr "први опсег"
 
 #: pcb_calculator/calculator_panels/panel_color_code_base.cpp:38
 msgid "2nd Band"
-msgstr ""
+msgstr "други опсег"
 
 #: pcb_calculator/calculator_panels/panel_color_code_base.cpp:42
 msgid "3rd Band"
-msgstr ""
+msgstr "трећи опсег"
 
 #: pcb_calculator/calculator_panels/panel_color_code_base.cpp:46
 msgid "4th Band"
-msgstr ""
+msgstr "четврти опсег"
 
 #: pcb_calculator/calculator_panels/panel_color_code_base.cpp:50
 msgid "Multiplier"
-msgstr ""
+msgstr "Множилац"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_base.cpp:19
 msgid "IPC 2221"
-msgstr ""
+msgstr "IPC 2221"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_base.cpp:21
 msgid "IEC 60664"
-msgstr ""
+msgstr "IEC 60664"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:24
 msgid "Insulation for equipment within low-voltage supply systems"
-msgstr ""
+msgstr "Изолација опреме унутар нисконапонских система напајања"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:31
 msgid "Determine the transient impulse voltage to withstand"
-msgstr ""
+msgstr "Одреди потребни ниво издржљивости на пренапонски импулс"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:41
 msgid "Rated Voltage (RMS or DC):"
-msgstr ""
+msgstr "Називни напон (ефективна вредност или једносмерни напон):"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:43
 msgid "Voltage of the mains supply"
-msgstr ""
+msgstr "Напон мрежног напајања"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:54
 msgid "Overvoltage category:"
-msgstr ""
+msgstr "Категорија пренапона:"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:56
 msgid ""
@@ -34645,22 +34643,34 @@ msgid ""
 "OVC IV: Equipment at the origin of the installation (eg: electricity meters, "
 "primary overcurrent protection devices)"
 msgstr ""
+"OVC I: Опрема која није директно повезана на мрежно напајање.\n"
+"\n"
+"OVC II: Потрошачка опрема која се напаја из фиксне електричне инсталације "
+"(нпр. кућни апарати, преносиви алати и потрошачи у домаћинству). OVC III се "
+"примењује ако постоје захтеви у погледу поузданости и расположивости.\n"
+"\n"
+"OVC III: Опрема у фиксним електричним инсталацијама за коју постоје захтеви "
+"у погледу поузданости и расположивости (нпр. електрични прекидачи и опрема "
+"за индустријску употребу).\n"
+"\n"
+"OVC IV: Опрема на почетку електричне инсталације (нпр. електрична бројила и "
+"уређаји за примарну заштиту од прекомерне струје)"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:60
 msgid "OVC I"
-msgstr ""
+msgstr "OVC I"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:60
 msgid "OVC II"
-msgstr ""
+msgstr "OVC II"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:60
 msgid "OVC III"
-msgstr ""
+msgstr "OVC III"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:60
 msgid "OVC IV"
-msgstr ""
+msgstr "OVC IV"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:83
 #, fuzzy
@@ -34673,6 +34683,9 @@ msgid ""
 "withstand this value without a breakdown of insulation. This impulse voltage "
 "is a standard 1.2/50µs wave"
 msgstr ""
+"На основу називног напона и категорије пренапона одређује се вредност "
+"импулсног напона коју уређај мора да издржи без пробоја изолације. Овај "
+"импулсни напон има стандардни таласни облик 1,2/50 µs"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:95
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:145
@@ -34683,7 +34696,7 @@ msgstr "m"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:109
 msgid "Compute the clearance and creepage distances"
-msgstr ""
+msgstr "Израчунај ваздушна и пузна растојања"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:119
 #, fuzzy
@@ -34692,7 +34705,7 @@ msgstr "Напон"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:121
 msgid "Expected RMS voltage."
-msgstr ""
+msgstr "Очекивани ефективни напон."
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:134
 #, fuzzy
@@ -34711,6 +34724,15 @@ msgid ""
 "\n"
 "Events that last for a few milliseconds or less."
 msgstr ""
+"Прелазни пренапони настали услед:\n"
+"\n"
+"- Атмосферских поремећаја који се преносе мрежним напајањем (нпр. удар грома)"
+".\n"
+"- Прекидања и укључивања потрошача у мрежи напајања.\n"
+"- Спољашњих кола.\n"
+"- Унутрашњег генерисања пренапона.\n"
+"\n"
+"Појаве које трају неколико милисекунди или краће."
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:149
 #, fuzzy
@@ -34725,6 +34747,11 @@ msgid ""
 "\n"
 "Events of relatively long duration."
 msgstr ""
+"- Вредност напона у стационарном стању\n"
+"- Привремени пренапон\n"
+"- Понављајући вршни напон\n"
+"\n"
+"Појаве релативно дугог трајања."
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:164
 #, fuzzy
@@ -34742,6 +34769,13 @@ msgid ""
 "equivalent to a double insulation. ( which is two separate basic "
 "insulations, in case one of them fails  )."
 msgstr ""
+"Функционална: Изолација је неопходна само за правилно функционисање опреме.\n"
+"\n"
+"Основна: Изолација делова под опасним напоном.\n"
+"\n"
+"Појачана: Једнострука изолација која обезбеђује степен заштите еквивалентан "
+"двострукој изолацији (коју чине две одвојене основне изолације, тако да у "
+"случају отказа једне од њих друга наставља да пружа заштиту)."
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:170
 #, fuzzy
@@ -34754,11 +34788,11 @@ msgstr "Основно"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:170
 msgid "Reinforced"
-msgstr ""
+msgstr "Појачана"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:179
 msgid "Pollution Degree:"
-msgstr ""
+msgstr "Степен загађења:"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:181
 msgid ""
@@ -34771,6 +34805,14 @@ msgid ""
 "\n"
 "PD4: Continuous conductivity occurs due to conductive dust, rain, ..."
 msgstr ""
+"PD1: Нема загађења или се јавља само суво, непроводно загађење.\n"
+"\n"
+"PD2: Јавља се само непроводно загађење. Може доћи до кондензације.\n"
+"\n"
+"PD3: Јавља се проводно загађење или непроводно загађење које постаје "
+"проводно услед очекиване кондензације.\n"
+"\n"
+"PD4: Присутна је трајна проводљивост услед проводне прашине, кише итд."
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:185
 #, fuzzy
@@ -34807,18 +34849,25 @@ msgid ""
 "Material group IIIa: 175 <= CTI < 400\n"
 "Material group IIIb: 100 <= CTI < 175"
 msgstr ""
+"Материјали са високим индексом отпорности на пузајуће пражњење (CTI) "
+"обезбеђују бољу изолацију.\n"
+"\n"
+"Група материјала I: 600 ≤ CTI\n"
+"Група материјала II: 400 ≤ CTI < 600\n"
+"Група материјала IIIa: 175 ≤ CTI < 400\n"
+"Група материјала IIIб: 100 ≤ CTI < 175"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:200
 msgid "II"
-msgstr ""
+msgstr "II"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:200
 msgid "IIIa"
-msgstr ""
+msgstr "IIIa"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:200
 msgid "IIIb"
-msgstr ""
+msgstr "IIIб"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:209
 #, fuzzy
@@ -34830,6 +34879,8 @@ msgid ""
 "Printed wiring material can benefit of a creepage distance reduction for RMS "
 "voltages lower than 1000V"
 msgstr ""
+"Материјал штампаних веза може имати користи од смањења пузног растојања при "
+"ефективним напонима нижим од 1000 V"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:221
 #, fuzzy
@@ -34844,6 +34895,11 @@ msgid ""
 "A coating that could easily delaminate in the lifespan of the product (such "
 "as a soldermask) should not be considered for a reduction."
 msgstr ""
+"Премазивање и заливање омогућавају смањење растојања за изолацију и пузање. "
+"Калкулатор то не подржава.\n"
+"\n"
+"Премаз који би могао лако да се одвоји током животног века производа (као "
+"што је маска за лемљење) не треба узимати у обзир за смањење."
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:254
 #: pcbnew/dialogs/panel_zone_properties_base.cpp:74
@@ -37543,7 +37599,7 @@ msgstr ""
 #: pcbnew/widgets/search_handlers.cpp:919
 #: pcbnew/widgets/search_handlers.cpp:920
 msgid "N/A"
-msgstr ""
+msgstr "Није применљиво"
 
 #: pcbnew/board_tables/board_characteristics_table.cpp:70
 msgid "BOARD CHARACTERISTICS"
@@ -40238,9 +40294,8 @@ msgid "U3D"
 msgstr ""
 
 #: pcbnew/dialogs/dialog_export_step_base.cpp:33
-#, fuzzy
 msgid "Variant:"
-msgstr "Библиотекари"
+msgstr "Варијанта:"
 
 #: pcbnew/dialogs/dialog_export_step_base.cpp:65
 #, fuzzy
@@ -42305,9 +42360,8 @@ msgstr "Креирање зона"
 
 #: pcbnew/dialogs/dialog_import_settings.cpp:47
 #: pcbnew/dialogs/dialog_import_settings.cpp:103
-#, fuzzy
 msgid "Deselect All"
-msgstr "Изабери све ћелије"
+msgstr "Поништи избор свега"
 
 #: pcbnew/dialogs/dialog_import_settings_base.cpp:51
 msgid "Board layers and physical stackup"
