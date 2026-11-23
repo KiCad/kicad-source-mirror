@@ -1211,19 +1211,6 @@ void MDW_GIT_BACKEND::registerClaimHandlers()
     m_server.RegisterRecovery<mdw::LockRequest, mdw::LockReply>( noToken, rerun );
     m_server.RegisterRecovery<mdw::UnlockRequest, mdw::UnlockReply>( unlockToken, rerunUnlock );
 
-    m_server.RegisterHandler<mdw::GetLockInfoRequest, mdw::GetLockInfoReply>( withRepo(
-            [this, noRemote]( const mdw::GetLockInfoRequest& aRequest, mdw::GetLockInfoReply& aReply )
-            {
-                if( !m_claims )
-                    return noRemote();
-
-                if( ws::WorkspaceError error = readClaims(); error.code() != ws::WE_OK )
-                    return error;
-
-                *aReply.mutable_lock() = lockInfoOf( m_claims->Find( aRequest.item_id() ) );
-                return MdwOk();
-            } ) );
-
     m_server.RegisterHandler<mdw::ListLocksRequest, mdw::ListLocksReply>( withRepo(
             [this, noRemote]( const mdw::ListLocksRequest&, mdw::ListLocksReply& aReply )
             {

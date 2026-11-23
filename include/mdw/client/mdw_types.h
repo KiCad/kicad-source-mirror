@@ -78,9 +78,8 @@ enum class MDW_REVISION_KIND
     CHECKIN  = 1,
     RELEASE  = 2,          ///< Approved; an attempt still awaiting approval is RELEASE_PENDING
     BASELINE = 3,
-    WORKING  = 4,          ///< Planned or in progress, holding no released data yet
-    RELEASE_PENDING  = 5,
-    RELEASE_REJECTED = 6   ///< Refused or withdrawn; it never released data
+    RELEASE_PENDING  = 4,
+    RELEASE_REJECTED = 5   ///< Refused or withdrawn; it never released data
 };
 
 /// How a source's items reach the disk. Numbering matches kiapi.workspace.CheckinModel.

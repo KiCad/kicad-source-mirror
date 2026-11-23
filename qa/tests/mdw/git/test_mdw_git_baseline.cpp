@@ -562,11 +562,13 @@ BOOST_FIXTURE_TEST_CASE( LockInfoNamesTheHolderOwnerAndAuthor, PROJECT_REPO_FIXT
 
     BOOST_REQUIRE( m_backend->CallSync( lock, locked, 30000 ).IsOk() );
 
-    mdw::GetLockInfoRequest query;
-    mdw::GetLockInfoReply   held;
-    query.set_item_id( "ctrl-board.kicad_pcb" );
+    mdw::ListLocksRequest query;
+    mdw::ListLocksReply   reply;
 
-    BOOST_REQUIRE( m_backend->CallSync( query, held, 30000 ).IsOk() );
+    BOOST_REQUIRE( m_backend->CallSync( query, reply, 30000 ).IsOk() );
+    BOOST_REQUIRE_EQUAL( reply.locks_size(), 1 );
+
+    const mdw::ItemLock& held = reply.locks( 0 );
     BOOST_REQUIRE( held.lock().is_locked() );
     BOOST_CHECK( held.lock().locked_by_me() );
 

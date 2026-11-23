@@ -2163,12 +2163,14 @@ BOOST_FIXTURE_TEST_CASE( AdvisoryClaimBrokenWithReasonIsAnnouncedToHolder, TWO_L
     // Bob restarts, so his backend asks the remote instead of answering from the claims his set-up read
     Reconnect( m_bob );
 
-    mdw::GetLockInfoRequest query;
-    mdw::GetLockInfoReply   held;
-    query.set_item_id( L );
+    mdw::ListLocksRequest query;
+    mdw::ListLocksReply   reply;
 
-    MDW_RESULT result = m_bob.backend->CallSync( query, held, 30000 );
+    MDW_RESULT result = m_bob.backend->CallSync( query, reply, 30000 );
     BOOST_REQUIRE_MESSAGE( result.IsOk(), result.message );
+    BOOST_REQUIRE_EQUAL( reply.locks_size(), 1 );
+
+    const mdw::ItemLock& held = reply.locks( 0 );
     BOOST_REQUIRE( held.lock().is_locked() );
     BOOST_CHECK( held.lock().advisory() );
     BOOST_CHECK( held.lock().lock_timestamp_unix() != 0 );

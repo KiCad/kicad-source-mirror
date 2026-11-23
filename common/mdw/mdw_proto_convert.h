@@ -193,7 +193,6 @@ inline MDW_REVISION_KIND MdwFromProto( kiapi::workspace::RevisionKind aKind )
     case kiapi::workspace::RK_CHECKIN:          return MDW_REVISION_KIND::CHECKIN;
     case kiapi::workspace::RK_RELEASE:          return MDW_REVISION_KIND::RELEASE;
     case kiapi::workspace::RK_BASELINE:         return MDW_REVISION_KIND::BASELINE;
-    case kiapi::workspace::RK_WORKING:          return MDW_REVISION_KIND::WORKING;
     case kiapi::workspace::RK_RELEASE_PENDING:  return MDW_REVISION_KIND::RELEASE_PENDING;
     case kiapi::workspace::RK_RELEASE_REJECTED: return MDW_REVISION_KIND::RELEASE_REJECTED;
     case kiapi::workspace::RK_UNKNOWN:
@@ -266,7 +265,6 @@ inline MDW_LIBRARY_TYPE MdwFromProto( kiapi::mdw::SharedLibType aType )
     {
     case kiapi::mdw::SLT_SYMBOL:    return MDW_LIBRARY_TYPE::SYMBOL;
     case kiapi::mdw::SLT_FOOTPRINT: return MDW_LIBRARY_TYPE::FOOTPRINT;
-    case kiapi::mdw::SLT_MODEL_3D:  return MDW_LIBRARY_TYPE::MODEL_3D;
     case kiapi::mdw::SLT_UNKNOWN:
     default:                        return MDW_LIBRARY_TYPE::UNKNOWN;
     }

@@ -60,7 +60,6 @@ wxString MdwRevisionText( const MDW_REVISION& aRevision )
     case MDW_REVISION_KIND::BASELINE:         return aRevision.label;
     case MDW_REVISION_KIND::UNKNOWN:
     case MDW_REVISION_KIND::CHECKIN:
-    case MDW_REVISION_KIND::WORKING:
     case MDW_REVISION_KIND::RELEASE_PENDING:
     case MDW_REVISION_KIND::RELEASE_REJECTED: break;
     }

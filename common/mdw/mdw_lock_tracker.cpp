@@ -100,33 +100,6 @@ std::uint64_t MDW_LOCK_TRACKER::generationOf( const wxString& aItemId ) const
 }
 
 
-std::uint64_t MDW_LOCK_TRACKER::Generation( const wxString& aItemId ) const
-{
-    std::lock_guard<std::mutex> lock( m_mutex );
-
-    return generationOf( aItemId );
-}
-
-
-bool MDW_LOCK_TRACKER::SetIfUnchanged( const wxString& aItemId, const MDW_LOCK_INFO& aInfo,
-                                       std::uint64_t aGeneration )
-{
-    std::lock_guard<std::mutex> lock( m_mutex );
-
-    if( generationOf( aItemId ) != aGeneration )
-        return false;
-
-    m_changed[aItemId] = ++m_clock;
-
-    if( aInfo.is_locked )
-        m_locks[aItemId] = aInfo;
-    else
-        m_locks.erase( aItemId );
-
-    return true;
-}
-
-
 MDW_LOCK_INFO MDW_LOCK_TRACKER::Get( const wxString& aItemId ) const
 {
     std::lock_guard<std::mutex> lock( m_mutex );

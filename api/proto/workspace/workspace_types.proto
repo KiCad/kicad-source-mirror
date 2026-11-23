@@ -132,13 +132,12 @@ message CustomState
   string            display_name        = 2;
   string            description         = 3;
   LifecycleCategory category            = 4;
-  int32             sort_order          = 5;
-  bool              not_for_new_designs = 6;
+  bool              not_for_new_designs = 5;
 }
 
 /**
- * The states an item can be in. Definitions can differ between items of one
- * backend.
+ * The states an item can be in, in the order the user sees them. Definitions
+ * can differ between items of one backend.
  */
 message LifecycleDefinition
 {
@@ -304,9 +303,8 @@ enum RevisionKind
   RK_CHECKIN  = 1; // A saved version, such as a commit or a file edition
   RK_RELEASE  = 2; // An approved release, made by ReleaseRevision
   RK_BASELINE = 3; // Made by CreateBaseline
-  RK_WORKING  = 4; // Planned or in progress, holding no released data yet
-  RK_RELEASE_PENDING  = 5; // A release attempt awaiting approval; becomes RK_RELEASE or RK_RELEASE_REJECTED
-  RK_RELEASE_REJECTED = 6; // A release attempt that was refused or withdrawn; it never released data
+  RK_RELEASE_PENDING  = 4; // A release attempt awaiting approval; becomes RK_RELEASE or RK_RELEASE_REJECTED
+  RK_RELEASE_REJECTED = 5; // A release attempt that was refused or withdrawn; it never released data
 }
 
 /**

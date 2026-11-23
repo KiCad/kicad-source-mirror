@@ -548,45 +548,11 @@ MDW_OP MDW_SOURCE::Unlock( const MDW_ITEM_REF& aItem, bool aForce, MDW_DONE<MDW_
 
     return MdwCall<mdw::UnlockRequest, mdw::UnlockReply, MDW_LOCK_INFO>(
             op, shared_from_this(), MDW_CAPABILITY_GROUP::LOCKING, request,
-            []( const mdw::UnlockReply& aReply )
+            []( const mdw::UnlockReply& )
             {
-                return MdwToStruct( aReply.lock() );
+                return MDW_LOCK_INFO();
             },
             std::move( aDone ), settleLock( op, wxString::FromUTF8( *id ), MDW_EVENT_TYPE::ITEM_UNLOCKED ) );
-}
-
-
-MDW_OP MDW_SOURCE::LockInfo( const MDW_ITEM_REF& aItem, MDW_DONE<MDW_LOCK_INFO> aDone )
-{
-    std::optional<std::string> id = MdwWireId( *this, aItem );
-
-    if( !id )
-        return MdwForeignItem( shared_from_this(), std::move( aDone ) );
-
-    mdw::GetLockInfoRequest request;
-    request.set_item_id( *id );
-
-    std::shared_ptr<MDW_SESSION>           session = Session();
-    std::shared_ptr<MDW_WORKSPACE_SERVICE> service = session ? session->Service() : nullptr;
-    wxString                               itemId = wxString::FromUTF8( *id );
-    std::uint64_t                          generation = service ? service->LockTracker().Generation( itemId ) : 0;
-
-    // Asks the session whose tracker it refreshes, even if a restart replaces it meanwhile
-    return MdwCallOn<mdw::GetLockInfoRequest, mdw::GetLockInfoReply, MDW_LOCK_INFO>(
-            shared_from_this(), service ? service->Backend() : nullptr, MDW_CAPABILITY_GROUP::LOCKING, request,
-            MdwAlwaysValid<mdw::GetLockInfoReply, MDW_LOCK_INFO>(
-                    []( const mdw::GetLockInfoReply& aReply )
-                    {
-                        return MdwToStruct( aReply.lock() );
-                    } ),
-            std::move( aDone ),
-            [service, itemId, generation]( const MDW_RESULT& aResult, const MDW_LOCK_INFO& aLock )
-            {
-                // An event that landed during the query is newer than its answer
-                if( service && aResult.IsOk() )
-                    service->LockTracker().SetIfUnchanged( itemId, aLock, generation );
-            },
-            MDW_CALL_TIMEOUT_MS );
 }
 
 

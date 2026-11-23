@@ -51,10 +51,7 @@ message UnlockRequest
   kiapi.workspace.LockInfo expected = 5;
 }
 
-message UnlockReply { kiapi.workspace.LockInfo lock = 1; }
-
-message GetLockInfoRequest { string item_id = 1; }
-message GetLockInfoReply { kiapi.workspace.LockInfo lock = 1; }
+message UnlockReply {}
 
 // The locked items under a folder, so a file list can show ownership without a query per row
 message ListLocksRequest

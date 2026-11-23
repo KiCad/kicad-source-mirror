@@ -204,8 +204,7 @@ wxString pinSuffix( const MDW_SNAPSHOT& aPin )
 
 
 const std::map<MDW_LIBRARY_TYPE, std::string> LIBRARY_TYPES = { { MDW_LIBRARY_TYPE::SYMBOL, "symbol" },
-                                                                 { MDW_LIBRARY_TYPE::FOOTPRINT, "footprint" },
-                                                                 { MDW_LIBRARY_TYPE::MODEL_3D, "model_3d" } };
+                                                                 { MDW_LIBRARY_TYPE::FOOTPRINT, "footprint" } };
 
 } // namespace
 

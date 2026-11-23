@@ -158,9 +158,6 @@ public:
                    const wxString& aReason = wxEmptyString,
                    const std::optional<MDW_LOCK_INFO>& aExpected = std::nullopt );
 
-    /// The backend's view of aItem's lock, which also refreshes the session's lock tracker
-    MDW_OP LockInfo( const MDW_ITEM_REF& aItem, MDW_DONE<MDW_LOCK_INFO> aDone );
-
     /**
      * The lock on aItem as the session's lock tracker holds it, without asking the backend. The tracker is
      * filled when the session comes online and kept by events, and outlives the backend.

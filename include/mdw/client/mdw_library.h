@@ -48,8 +48,7 @@ enum class MDW_LIBRARY_TYPE
 {
     UNKNOWN   = 0,
     SYMBOL    = 1,
-    FOOTPRINT = 2,
-    MODEL_3D  = 3
+    FOOTPRINT = 2
 };
 
 struct MDW_LIBRARY_INFO
@@ -174,8 +173,6 @@ class KICOMMON_API MDW_LIBRARY
 {
 public:
     explicit MDW_LIBRARY( std::shared_ptr<MDW_SOURCE> aSource );
-
-    MDW_OP List( MDW_DONE<MDW_LIBRARY_LIST> aDone );
 
     /// aPin is a snapshot token; empty means the latest
     MDW_OP Materialize( const wxString& aLocalRoot, const wxString& aPin, MDW_DONE<MDW_LIBRARY_LIST> aDone );

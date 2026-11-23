@@ -107,18 +107,6 @@ MDW_LIBRARY::MDW_LIBRARY( std::shared_ptr<MDW_SOURCE> aSource ) :
 }
 
 
-MDW_OP MDW_LIBRARY::List( MDW_DONE<MDW_LIBRARY_LIST> aDone )
-{
-    return MdwCall<mdw::ListSharedLibrariesRequest, mdw::ListSharedLibrariesReply, MDW_LIBRARY_LIST>(
-            m_source, MDW_CAPABILITY_GROUP::SHARED_LIBRARIES, mdw::ListSharedLibrariesRequest(),
-            []( const mdw::ListSharedLibrariesReply& aReply )
-            {
-                return MDW_LIBRARY_LIST{ toLibraries( aReply.libraries() ), toSnapshot( aReply.latest() ), {} };
-            },
-            std::move( aDone ) );
-}
-
-
 MDW_OP MDW_LIBRARY::Materialize( const wxString& aLocalRoot, const wxString& aPin, MDW_DONE<MDW_LIBRARY_LIST> aDone )
 {
     mdw::MaterializeSharedLibrariesRequest request;

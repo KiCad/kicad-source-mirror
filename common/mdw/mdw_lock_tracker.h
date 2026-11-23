@@ -49,12 +49,6 @@ public:
 
     MDW_LOCK_INFO Get( const wxString& aItemId ) const;
 
-    /// When aItemId last changed, so a slow query can tell its answer went stale.
-    std::uint64_t Generation( const wxString& aItemId ) const;
-
-    /// Store a queried lock only if aItemId has not changed since \a aGeneration was read.
-    bool SetIfUnchanged( const wxString& aItemId, const MDW_LOCK_INFO& aInfo, std::uint64_t aGeneration );
-
     /// The clock to pass to ReplaceAll() for a query about to start.
     std::uint64_t Clock() const;
 

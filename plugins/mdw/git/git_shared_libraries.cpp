@@ -1056,9 +1056,8 @@ void stageLineEnds( git_repository* aRepo, const std::string& aHead,
 }
 
 
-/// What commit aCommit holds as libraries below aFolder. With aNamesOnly only the library list, which reads no blob
-CONTENT contentAt( git_repository* aRepo, const std::string& aCommit, const std::string& aFolder = std::string(),
-                   bool aNamesOnly = false )
+/// What commit aCommit holds as libraries below aFolder
+CONTENT contentAt( git_repository* aRepo, const std::string& aCommit, const std::string& aFolder = std::string() )
 {
     CONTENT content;
 
@@ -1081,12 +1080,6 @@ CONTENT contentAt( git_repository* aRepo, const std::string& aCommit, const std:
         if( aEntry.mode == GIT_FILEMODE_LINK )
         {
             content.links.insert( aEntry.path );
-            return KIGIT_WALK::CONTINUE;
-        }
-
-        if( aNamesOnly )
-        {
-            content.AddLibrary( aEntry.path );
             return KIGIT_WALK::CONTINUE;
         }
 
@@ -3287,28 +3280,6 @@ void MDW_GIT_SHARED_LIBRARIES::Register()
 
         return MdwOk();
     };
-
-    m_server.RegisterHandler<mdw::ListSharedLibrariesRequest, mdw::ListSharedLibrariesReply>(
-            [this, view, fetch, snapshot, latest]( const mdw::ListSharedLibrariesRequest&,
-                                                   mdw::ListSharedLibrariesReply& aReply )
-            {
-                std::lock_guard<std::mutex> lock( m_repoMutex );
-                COPY                        copy;
-                std::string                 head;
-
-                if( ws::WorkspaceError error = view( copy ); error.code() != ws::WE_OK )
-                    return error;
-
-                if( ws::WorkspaceError error = fetch( copy ); error.code() != ws::WE_OK )
-                    return error;
-
-                if( ws::WorkspaceError error = latest( copy, head ); error.code() != ws::WE_OK )
-                    return error;
-
-                addLibraries( contentAt( copy.Handle(), head, std::string(), true ), *aReply.mutable_libraries() );
-                snapshot( copy, head, std::string(), *aReply.mutable_latest() );
-                return MdwOk();
-            } );
 
     m_server.RegisterHandler<mdw::MaterializeSharedLibrariesRequest, mdw::MaterializeSharedLibrariesReply>(
             [this, open, fetch, snapshot, latest, memberRows]( const mdw::MaterializeSharedLibrariesRequest& aRequest,
