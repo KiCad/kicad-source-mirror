@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: KiCad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:00-0700\n"
-"PO-Revision-Date: 2026-11-23 16:51+0000\n"
+"PO-Revision-Date: 2026-11-24 05:40+0000\n"
 "Last-Translator: Damjan <damjan_prerad@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Serbian <https://hosted.weblate.org/projects/kicad/v10/sr/>\n"
 "Language: sr\n"
@@ -32066,14 +32066,12 @@ msgstr ""
 "сачуване датотеке."
 
 #: kicad/kicad_manager_frame.cpp:1172
-#, fuzzy
 msgid "Edit File in Text Editor"
-msgstr "Текстуални едитор"
+msgstr "Уреди датотеку у уређивачу текста"
 
 #: kicad/kicad_manager_frame.cpp:1297
-#, fuzzy
 msgid "[no project loaded]"
-msgstr "Име симбола:"
+msgstr "[није учитан ниједан пројекат]"
 
 #: kicad/kicad_manager_frame.cpp:1349
 #, c-format
@@ -32081,19 +32079,17 @@ msgid "Project: %s"
 msgstr "Пројект: %s"
 
 #: kicad/kicad_manager_frame.cpp:1383
-#, fuzzy
 msgid "Restoring session"
-msgstr "Очекује се \"%s\""
+msgstr "Враћање сесије"
 
 #: kicad/kicad_manager_frame.cpp:1394
-#, fuzzy, c-format
+#, c-format
 msgid "Restoring '%s'"
-msgstr "Очекује се \"%s\""
+msgstr "Враћање сесије „%s“"
 
 #: kicad/local_history_pane.cpp:114
-#, fuzzy
 msgid "Moments ago"
-msgstr "Коментар1"
+msgstr "Пре неколико тренутака"
 
 #: kicad/local_history_pane.cpp:119
 #, fuzzy, c-format
@@ -32106,42 +32102,36 @@ msgid "%d hours ago"
 msgstr ""
 
 #: kicad/local_history_pane.cpp:183
-#, fuzzy
 msgid "Restore Commit"
-msgstr "Последњи комит"
+msgstr "Врати потврђене измене (commit)"
 
 #: kicad/menubar.cpp:64
-#, fuzzy
 msgid "Clear Recent Projects"
-msgstr "Пројект"
+msgstr "Обриши листу недавних пројеката"
 
 #: kicad/menubar.cpp:123
-#, fuzzy
 msgid "Import Non-KiCad Project..."
-msgstr "Пројект"
+msgstr "Увези пројекат који није из KiCad-а..."
 
 #: kicad/menubar.cpp:126
-#, fuzzy
 msgid "Altium Project..."
-msgstr "Пројект"
+msgstr "Altium пројекат..."
 
 #: kicad/menubar.cpp:127
 msgid "Import Altium Schematic and PCB (*.PrjPcb)"
 msgstr "Увези Altium електричну шему и штампану плочу (*.PrjPcb)"
 
 #: kicad/menubar.cpp:130
-#, fuzzy
 msgid "CADSTAR Project..."
-msgstr "Пројект"
+msgstr "CADSTAR пројекат..."
 
 #: kicad/menubar.cpp:131
 msgid "Import CADSTAR Archive Schematic and PCB (*.csa, *.cpa)"
 msgstr "Увези CADSTAR архиву електричне шеме и штампане плоче (*.csa, *.cpa)"
 
 #: kicad/menubar.cpp:135
-#, fuzzy
 msgid "EAGLE Project..."
-msgstr "Пројект"
+msgstr "EAGLE пројекат..."
 
 #: kicad/menubar.cpp:136
 msgid "Import EAGLE CAD XML schematic and board"
@@ -32157,9 +32147,8 @@ msgstr ""
 "Увези електричну шему и штампану плочу из EasyEDA (JLCEDA) Standard формата"
 
 #: kicad/menubar.cpp:145
-#, fuzzy
 msgid "EasyEDA (JLCEDA) Pro Project..."
-msgstr "Пројект"
+msgstr "EasyEDA (JLCEDA) Pro пројекат..."
 
 #: kicad/menubar.cpp:146
 msgid "Import EasyEDA (JLCEDA) Professional schematic and board"
@@ -32168,9 +32157,8 @@ msgstr ""
 "формата"
 
 #: kicad/menubar.cpp:149
-#, fuzzy
 msgid "PADS Project..."
-msgstr "Пројект"
+msgstr "PADS пројекат..."
 
 #: kicad/menubar.cpp:150
 msgid "Import PADS Logic schematic and PADS ASCII PCB (*.asc, *.txt)"
@@ -32178,9 +32166,8 @@ msgstr ""
 "Увези PADS Logic електричну шему и PADS ASCII штампану плочу (*.asc, *.txt)"
 
 #: kicad/menubar.cpp:153
-#, fuzzy
 msgid "gEDA / Lepton EDA Project..."
-msgstr "Пројект"
+msgstr "gEDA / Lepton пројекат..."
 
 #: kicad/menubar.cpp:154
 msgid "Import gEDA or Lepton EDA schematic and PCB layout"
@@ -32193,74 +32180,65 @@ msgid "Edit Advanced Config..."
 msgstr "Уреди напредна подешавања..."
 
 #: kicad/menubar.cpp:184
-#, fuzzy
 msgid "Edit advanced settings"
-msgstr "Поставке странице"
+msgstr "Уреди напредна подешавања"
 
 #: kicad/menubar.cpp:234
-#, fuzzy
 msgid "Edit Local File..."
-msgstr "Уреди локални фајл"
+msgstr "Уреди локални фајл..."
 
 #: kicad/menubar.cpp:235
-#, fuzzy
 msgid "Edit local file in text editor"
-msgstr "Уреди локални фајл"
+msgstr "Уреди локалну датотеку у уређивачу текста"
 
 #: kicad/pcm/dialogs/dialog_manage_repositories.cpp:53
-#, fuzzy
 msgid "Add Default Repository"
-msgstr "Стави  "
+msgstr "Додај подразумевано спремиште"
 
 #: kicad/pcm/dialogs/dialog_manage_repositories.cpp:96
-#, fuzzy
 msgid "Fully qualified repository url:"
-msgstr "Попуњавање зона"
+msgstr "Потпуна URL адреса спремишта:"
 
 #: kicad/pcm/dialogs/dialog_manage_repositories.cpp:97
-#, fuzzy
 msgid "Add Repository"
-msgstr "Стави  "
+msgstr "Додај спремиште"
 
 #: kicad/pcm/dialogs/dialog_manage_repositories_base.cpp:59
-#, fuzzy
 msgid "Add repository"
-msgstr "Стави  "
+msgstr "Додај спремиште"
 
 #: kicad/pcm/dialogs/dialog_manage_repositories_base.cpp:77
-#, fuzzy
 msgid "Remove repository"
-msgstr "ERC извјештај"
+msgstr "Уклони спремиште"
 
 #: kicad/pcm/dialogs/dialog_manage_repositories_base.h:62
-#, fuzzy
 msgid "Manage Repositories"
-msgstr "ERC извјештај"
+msgstr "Управљај спремиштима"
 
 #: kicad/pcm/dialogs/dialog_pcm.cpp:52
-#, fuzzy, c-format
+#, c-format
 msgid "Plugins (%d)"
-msgstr "Тип:"
+msgstr "Додаци (%d)"
 
 #: kicad/pcm/dialogs/dialog_pcm.cpp:53
-#, fuzzy, c-format
+#, c-format
 msgid "Fabrication plugins (%d)"
-msgstr "Опције цртања"
+msgstr "Додаци за производњу (%d)"
 
 #: kicad/pcm/dialogs/dialog_pcm.cpp:54
-#, fuzzy, c-format
+#, c-format
 msgid "Libraries (%d)"
-msgstr "Библиотеке"
+msgstr "Библиотеке (%d)"
 
 #: kicad/pcm/dialogs/dialog_pcm.cpp:55
-#, fuzzy, c-format
+#, c-format
 msgid "Data sources (%d)"
-msgstr "Извор"
+msgstr "Извори података (%d)"
 
 #: kicad/pcm/dialogs/dialog_pcm.cpp:56
-#, fuzzy, c-format
+#, c-format
 msgid "Color themes (%d)"
-msgstr "Боја:"
+msgstr "Теме боја (%d)"
 
 #: kicad/pcm/dialogs/dialog_pcm.cpp:85
 #, c-format
@@ -32270,43 +32248,38 @@ msgstr ""
 "верзију %s?"
 
 #: kicad/pcm/dialogs/dialog_pcm.cpp:88
-#, fuzzy
 msgid "Confirm update"
-msgstr "Потврди промјену"
+msgstr "Потврди ажурирање"
 
 #: kicad/pcm/dialogs/dialog_pcm.cpp:109 kicad/pcm/dialogs/panel_package.cpp:121
 #: kicad/pcm/dialogs/panel_package.cpp:127
 #: kicad/pcm/dialogs/panel_package_base.cpp:72
 #: kicad/pcm/dialogs/panel_packages_view.cpp:707
 #: kicad/pcm/dialogs/panel_packages_view_base.cpp:121
-#, fuzzy
 msgid "Install"
-msgstr "Величина текста"
+msgstr "Инсталирај"
 
 #: kicad/pcm/dialogs/dialog_pcm.cpp:124 kicad/pcm/dialogs/panel_package.cpp:84
 #: kicad/pcm/dialogs/panel_package.cpp:134
 #: kicad/pcm/dialogs/panel_package.cpp:159
 #: kicad/pcm/dialogs/panel_package.cpp:173
 #: kicad/pcm/dialogs/panel_packages_view.cpp:708
-#, fuzzy
 msgid "Uninstall"
-msgstr "Render опције"
+msgstr "Деинсталирај"
 
 #: kicad/pcm/dialogs/dialog_pcm.cpp:161 kicad/pcm/dialogs/dialog_pcm.cpp:429
 #: kicad/pcm/dialogs/dialog_pcm_base.cpp:53
-#, fuzzy, c-format
+#, c-format
 msgid "Repository (%d)"
-msgstr "ERC извјештај"
+msgstr "Спремиште (%d)"
 
 #: kicad/pcm/dialogs/dialog_pcm.cpp:169
-#, fuzzy
 msgid "Apply Pending Changes"
-msgstr "Сачувај промјене"
+msgstr "Примени измене на чекању"
 
 #: kicad/pcm/dialogs/dialog_pcm.cpp:170
-#, fuzzy
 msgid "Discard Pending Changes"
-msgstr "Сачувај промјене"
+msgstr "Одбаци измене на чекању"
 
 #: kicad/pcm/dialogs/dialog_pcm.cpp:233
 msgid ""
@@ -32317,26 +32290,24 @@ msgstr ""
 "несачуване измене?"
 
 #: kicad/pcm/dialogs/dialog_pcm.cpp:323
-#, fuzzy
 msgid "Install Package"
-msgstr "У пакету"
+msgstr "Инсталирај пакет"
 
 #: kicad/pcm/dialogs/dialog_pcm.cpp:446
 #: kicad/pcm/dialogs/dialog_pcm_base.cpp:121
-#, fuzzy, c-format
+#, c-format
 msgid "Pending (%d)"
-msgstr "Величина текста"
+msgstr "На чекању (%d)"
 
 #: kicad/pcm/dialogs/dialog_pcm.cpp:486
 #: kicad/pcm/dialogs/dialog_pcm_base.cpp:62
-#, fuzzy, c-format
+#, c-format
 msgid "Installed (%d)"
-msgstr "Величина текста"
+msgstr "Инсталирано (%d)"
 
 #: kicad/pcm/dialogs/dialog_pcm_base.cpp:37
-#, fuzzy
 msgid "Manage..."
-msgstr "&Правоугаоник..."
+msgstr "Управљај..."
 
 #: kicad/pcm/dialogs/dialog_pcm_base.cpp:86
 msgid "Package"
@@ -32347,64 +32318,54 @@ msgid "Repository"
 msgstr "Репозиторијум"
 
 #: kicad/pcm/dialogs/dialog_pcm_base.cpp:107
-#, fuzzy
 msgid "Discard action"
-msgstr "Дисторзија"
+msgstr "Одбаци радњу"
 
 #: kicad/pcm/dialogs/dialog_pcm_base.cpp:134
-#, fuzzy
 msgid "Install from File..."
-msgstr "Преименуј фајл"
+msgstr "Инсталирај из датотеке..."
 
 #: kicad/pcm/dialogs/dialog_pcm_base.cpp:137
-#, fuzzy
 msgid "Open Package Directory"
-msgstr "Избриши"
+msgstr "Отвори директоријум пакета"
 
 #: kicad/pcm/dialogs/dialog_pcm_base.h:76
 msgid "Plugin And Content Manager"
 msgstr "Менаџер додатака и садржаја"
 
 #: kicad/pcm/dialogs/dialog_pcm_progress.cpp:53
-#, fuzzy
 msgid "Aborting remaining tasks."
-msgstr "Избриши"
+msgstr "Прекидање преосталих задатака."
 
 #: kicad/pcm/dialogs/dialog_pcm_progress.cpp:131
-#, fuzzy, c-format
+#, c-format
 msgid "Downloaded %lld/%lld kB"
-msgstr "Учитавање  "
+msgstr "Преузето %lld/%lld kB"
 
 #: kicad/pcm/dialogs/dialog_pcm_progress_base.cpp:21
-#, fuzzy
 msgid "Download Progress"
-msgstr "Учитавање  "
+msgstr "Напредак преузимања"
 
 #: kicad/pcm/dialogs/dialog_pcm_progress_base.cpp:23
-#, fuzzy
 msgid "Waiting..."
-msgstr "Учитава се..."
+msgstr "Чекање..."
 
 #: kicad/pcm/dialogs/dialog_pcm_progress_base.cpp:42
-#, fuzzy
 msgid "Overall Progress"
-msgstr "Својства материјала"
+msgstr "Укупан напредак"
 
 #: kicad/pcm/dialogs/dialog_pcm_progress_base.cpp:52
 #: pcbnew/dialogs/dialog_multichannel_repeat_layout_base.cpp:79
-#, fuzzy
 msgid "Details"
-msgstr "Класа 1"
+msgstr "Детаљи"
 
 #: kicad/pcm/dialogs/dialog_pcm_progress_base.h:58
-#, fuzzy
 msgid "Applying Package Changes"
-msgstr "Сачувај промјене"
+msgstr "Примена измена пакета"
 
 #: kicad/pcm/dialogs/panel_package.cpp:77
-#, fuzzy
 msgid "Pin package"
-msgstr "Пакет"
+msgstr "Закачи пакет"
 
 #: kicad/pcm/dialogs/panel_package.cpp:78
 msgid ""
@@ -32415,19 +32376,16 @@ msgstr ""
 "ажурирани кликом на дугме „Ажурирај све“."
 
 #: kicad/pcm/dialogs/panel_package.cpp:144
-#, fuzzy
 msgid "Install Pending"
-msgstr "Величина текста"
+msgstr "Инсталирај пакет на чекању"
 
 #: kicad/pcm/dialogs/panel_package.cpp:150
-#, fuzzy
 msgid "Uninstall Pending"
-msgstr "Величина текста"
+msgstr "Деинсталирај пакет на чекању"
 
 #: kicad/pcm/dialogs/panel_package.cpp:183
-#, fuzzy
 msgid "Update Pending"
-msgstr "Поља"
+msgstr "Ажурирај пакете на чекању"
 
 #: kicad/pcm/dialogs/panel_packages_view.cpp:227
 #: pcbnew/dialogs/dialog_footprint_properties_fp_editor_base.cpp:103
@@ -32435,9 +32393,8 @@ msgid "Metadata"
 msgstr "Метаподаци"
 
 #: kicad/pcm/dialogs/panel_packages_view.cpp:229
-#, fuzzy
 msgid "Package identifier: "
-msgstr "Библиотека није дефинисана!"
+msgstr "Идентификатор пакета: "
 
 #: kicad/pcm/dialogs/panel_packages_view.cpp:230
 msgid "License: "
@@ -32456,28 +32413,24 @@ msgid "Maintainer"
 msgstr "Одржавалац"
 
 #: kicad/pcm/dialogs/panel_packages_view.cpp:283
-#, fuzzy
 msgid "Resources"
-msgstr "Извор"
+msgstr "Ресурси"
 
 #: kicad/pcm/dialogs/panel_packages_view.cpp:508
 msgid "Package download url is not specified"
 msgstr "URL за преузимање пакета није наведен"
 
 #: kicad/pcm/dialogs/panel_packages_view.cpp:508
-#, fuzzy
 msgid "Error downloading package"
-msgstr "Грешка: "
+msgstr "Грешка при преузимању пакета"
 
 #: kicad/pcm/dialogs/panel_packages_view.cpp:517
-#, fuzzy
 msgid "Save Package"
-msgstr "Сачувај промјене"
+msgstr "Сачувај пакет"
 
 #: kicad/pcm/dialogs/panel_packages_view.cpp:531
-#, fuzzy
 msgid "Download Package"
-msgstr "Учитавање  "
+msgstr "Преузми пакет"
 
 #: kicad/pcm/dialogs/panel_packages_view.cpp:547
 msgid ""
@@ -32488,9 +32441,8 @@ msgstr ""
 "подудара. Да ли сте сигурни да желите да задржите ову датотеку?"
 
 #: kicad/pcm/dialogs/panel_packages_view.cpp:549
-#, fuzzy
 msgid "Keep downloaded file"
-msgstr "Доле"
+msgstr "Задржи преузету датотеку"
 
 #: kicad/pcm/dialogs/panel_packages_view.cpp:598
 #: kicad/pcm/pcm_task_manager.cpp:414
@@ -32503,68 +32455,59 @@ msgstr ""
 
 #: kicad/pcm/dialogs/panel_packages_view.cpp:600
 #: kicad/pcm/pcm_task_manager.cpp:416
-#, fuzzy
 msgid "Install package"
-msgstr "У пакету"
+msgstr "Инсталирај пакет"
 
 #: kicad/pcm/dialogs/panel_packages_view.cpp:715
-#, fuzzy
 msgid "Pending"
-msgstr "Величина текста"
+msgstr "На чекању"
 
 #: kicad/pcm/dialogs/panel_packages_view_base.cpp:38
-#, fuzzy
 msgid "Update All"
-msgstr "Поља"
+msgstr "Ажурирај све"
 
 #: kicad/pcm/dialogs/panel_packages_view_base.cpp:91
-#, fuzzy
 msgid "Download Size"
-msgstr "Доле"
+msgstr "Величина преузимања"
 
 #: kicad/pcm/dialogs/panel_packages_view_base.cpp:92
-#, fuzzy
 msgid "Install Size"
-msgstr "Величина текста"
+msgstr "Величина након инсталације"
 
 #: kicad/pcm/dialogs/panel_packages_view_base.cpp:93
 msgid "Compatible"
 msgstr "Компатибилан"
 
 #: kicad/pcm/dialogs/panel_packages_view_base.cpp:112
-#, fuzzy
 msgid "Show all versions"
-msgstr "Прикажи"
+msgstr "Прикажи све верзије"
 
 #: kicad/pcm/dialogs/panel_packages_view_base.cpp:118
-#, fuzzy
 msgid "Download"
-msgstr "Доле"
+msgstr "Преузми"
 
 #: kicad/pcm/pcm.cpp:122
-#, fuzzy, c-format
+#, c-format
 msgid "Error loading installed packages list: %s"
-msgstr "Грешка: "
+msgstr "Грешка при учитавању листе инсталираних пакета: %s"
 
 #: kicad/pcm/pcm.cpp:222 kicad/update_manager.cpp:123
-#, fuzzy, c-format
+#, c-format
 msgid "Downloading %lld/%lld kB"
-msgstr "Учитавање  "
+msgstr "Преузимање %lld/%lld kB"
 
 #: kicad/pcm/pcm.cpp:258 kicad/update_manager.cpp:159
-#, fuzzy
 msgid "Download is too large."
-msgstr "Учитавање  "
+msgstr "Преузимање је превелико."
 
 #: kicad/pcm/pcm.cpp:275
-#, fuzzy
 msgid "Fetching repository"
-msgstr "Стави  "
+msgstr "Преузимање спремишта"
 
 #: kicad/pcm/pcm.cpp:312
-#, fuzzy, c-format
+#, c-format
 msgid "Unable to parse repository: %s"
-msgstr "Попуњавање зона"
+msgstr "Није могуће рашчланити спремиште: %s"
 
 #: kicad/pcm/pcm.cpp:313
 msgid ""
@@ -32579,26 +32522,27 @@ msgid "Fetching repository packages"
 msgstr "Добављање пакета из репозиторијума"
 
 #: kicad/pcm/pcm.cpp:355
-#, fuzzy
 msgid "Unable to load repository packages url."
-msgstr "Попуњавање зона"
+msgstr "Није могуће учитати URL пакета спремишта."
 
 #: kicad/pcm/pcm.cpp:365
 msgid "Packages hash doesn't match. Repository may be corrupted."
 msgstr "Контролна сума пакета се не подудара. Репозиторијум је можда оштећен."
 
 #: kicad/pcm/pcm.cpp:386
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "Unable to parse packages metadata:\n"
 "\n"
 "%s"
-msgstr "Попуњавање зона"
+msgstr ""
+"Није могуће рашчланити метаподатке пакета:\n"
+"\n"
+"%s"
 
 #: kicad/pcm/pcm.cpp:470
-#, fuzzy
 msgid "Failed to parse locally stored repository.json."
-msgstr "Попуњавање зона"
+msgstr "Није могуће рашчланити локално сачувану датотеку repository.json."
 
 #: kicad/pcm/pcm.cpp:498
 msgid ""
@@ -32618,29 +32562,24 @@ msgstr ""
 "коришћена. Репозиторијум је можда оштећен."
 
 #: kicad/pcm/pcm.cpp:815
-#, fuzzy
 msgid "Local file"
-msgstr "Уреди локални фајл"
+msgstr "Локална датотека"
 
 #: kicad/pcm/pcm.cpp:1168
-#, fuzzy
 msgid "PCM Update"
-msgstr "Поља"
+msgstr "Ажурирање менаџера пакета и садржаја (PCM)"
 
 #: kicad/pcm/pcm.cpp:1180
-#, fuzzy
 msgid "Preparing to fetch repositories"
-msgstr "ERC извјештај"
+msgstr "Припрема за довлачење спремишта"
 
 #: kicad/pcm/pcm.cpp:1198
-#, fuzzy
 msgid "Fetching repository..."
-msgstr "Стави  "
+msgstr "Довлачење спремишта..."
 
 #: kicad/pcm/pcm.cpp:1211
-#, fuzzy
 msgid "Reviewing packages..."
-msgstr "Креирање зона"
+msgstr "Прегледање пакета..."
 
 #: kicad/pcm/pcm.cpp:1265
 msgid ""
@@ -32651,26 +32590,28 @@ msgstr ""
 "Да ли желите да га омогућите?"
 
 #: kicad/pcm/pcm_task_manager.cpp:75 kicad/pcm/pcm_task_manager.cpp:169
-#, fuzzy, c-format
+#, c-format
 msgid "Version %s of package %s not found!"
-msgstr "%s пин %s није пронађен"
+msgstr "Верзија %s пакета %s није пронађена!"
 
 #: kicad/pcm/pcm_task_manager.cpp:84
-#, fuzzy
 msgid "Unable to create download directory!"
-msgstr "Попуњавање зона"
+msgstr "Није могуће направити директоријум за преузимање!"
 
 #: kicad/pcm/pcm_task_manager.cpp:133
-#, fuzzy, c-format
+#, c-format
 msgid "Downloading package url: '%s'"
-msgstr "Учитавање  "
+msgstr "Преузимање URL-а пакета: '%s'"
 
 #: kicad/pcm/pcm_task_manager.cpp:147
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "Failed to download url %s\n"
 "%s"
-msgstr "Попуњавање зона"
+msgstr ""
+"Није могуће преузети URL %s\n"
+"\n"
+"%s"
 
 #: kicad/pcm/pcm_task_manager.cpp:192
 #, c-format
@@ -32689,9 +32630,9 @@ msgid "Removing previous version of package '%s'."
 msgstr "Уклањање претходне верзије пакета „%s“."
 
 #: kicad/pcm/pcm_task_manager.cpp:215
-#, fuzzy, c-format
+#, c-format
 msgid "Installing package '%s'."
-msgstr "фајл не постоји"
+msgstr "Инсталирање пакета '%s'."
 
 #: kicad/pcm/pcm_task_manager.cpp:266 kicad/pcm/pcm_task_manager.cpp:292
 #, c-format
@@ -32706,12 +32647,15 @@ msgid "Aborting package installation."
 msgstr "Прекида се инсталација пакета."
 
 #: kicad/pcm/pcm_task_manager.cpp:391
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "Unable to parse package metadata:\n"
 "\n"
 "%s"
-msgstr "Немогуће креирати %s"
+msgstr ""
+"Није могуће рашчланити метаподатке пакета:\n"
+"\n"
+"%s"
 
 #: kicad/pcm/pcm_task_manager.cpp:400
 msgid "Archive does not contain a valid metadata.json file"
@@ -32731,29 +32675,28 @@ msgstr ""
 "на верзију изабране датотеке?"
 
 #: kicad/pcm/pcm_task_manager.cpp:439
-#, fuzzy
 msgid "Update package"
-msgstr "Сачувај промјене"
+msgstr "Ажурирај пакет"
 
 #: kicad/pcm/pcm_task_manager.cpp:545
-#, fuzzy, c-format
+#, c-format
 msgid "Removing directory %s"
-msgstr "Избриши"
+msgstr "Уклањање директоријума %s"
 
 #: kicad/pcm/pcm_task_manager.cpp:553
-#, fuzzy, c-format
+#, c-format
 msgid "Failed to remove directory %s"
-msgstr "Попуњавање зона"
+msgstr "Није могуће уклонити директоријум %s"
 
 #: kicad/pcm/pcm_task_manager.cpp:614
-#, fuzzy, c-format
+#, c-format
 msgid "Package %s uninstalled"
-msgstr "Render опције"
+msgstr "Пакет %s је деинсталиран"
 
 #: kicad/pcm/pcm_task_manager.cpp:710
-#, fuzzy, c-format
+#, c-format
 msgid "%d out of %d operations failed."
-msgstr "Сви фајлови (*.*)|*.*"
+msgstr "Није успело %d од %d операција."
 
 #: kicad/pcm/pcm_task_manager.cpp:717
 msgid "All operations completed successfully."
@@ -32765,24 +32708,24 @@ msgid "%d out of %d operations were initialized but not successful."
 msgstr "%d од %d покренутих операција није успешно завршено."
 
 #: kicad/project_template.cpp:57
-#, fuzzy, c-format
+#, c-format
 msgid "Could not open the template path '%s'"
-msgstr "Немогуће пронаћи %s пин '%s'."
+msgstr "Није могуће отворити путању шаблона '%s'"
 
 #: kicad/project_template.cpp:62
-#, fuzzy, c-format
+#, c-format
 msgid "Could not find the expected 'meta' directory at '%s'"
-msgstr "Немогуће сачувати фајл %s."
+msgstr "Није могуће пронаћи очекивани директоријум 'meta' на '%s'"
 
 #: kicad/project_template.cpp:67
-#, fuzzy, c-format
+#, c-format
 msgid "Could not find the expected meta HTML file at '%s'"
-msgstr "Отвори"
+msgstr "Није могуће пронаћи очекивану meta HTML датотеку на '%s'"
 
 #: kicad/project_template.cpp:351
-#, fuzzy, c-format
+#, c-format
 msgid "Cannot create folder '%s'."
-msgstr "Немогуће сачувати фајл %s."
+msgstr "Није могуће направити фасциклу '%s'."
 
 #: kicad/project_tree_item.cpp:137
 msgid ""
@@ -32793,7 +32736,6 @@ msgstr ""
 "Да ли желите да наставите?"
 
 #: kicad/project_tree_item.cpp:139
-#, fuzzy
 msgid "Rename File"
 msgstr "Преименуј фајл"
 
@@ -32802,48 +32744,42 @@ msgid "Unable to rename file ... "
 msgstr "Немогуће преименовати датотеку ... "
 
 #: kicad/project_tree_item.cpp:147
-#, fuzzy
 msgid "Permission denied"
-msgstr "онемогућен приступ"
+msgstr "Приступ одбијен"
 
 #: kicad/project_tree_item.cpp:166
-#, fuzzy, c-format
+#, c-format
 msgid "Can not move '%s' to recycle bin."
-msgstr "Немогуће сачувати фајл %s."
+msgstr "Није могуће преместити '%s' у корпу."
 
 #: kicad/project_tree_item.cpp:169
-#, fuzzy, c-format
+#, c-format
 msgid "Can not move '%s' to trash."
-msgstr "Немогуће сачувати фајл %s."
+msgstr "Није могуће преместити '%s' у смеће."
 
 #: kicad/project_tree_pane.cpp:366
-#, fuzzy
 msgid "Directory name:"
-msgstr "Име:"
+msgstr "Назив директоријума:"
 
 #: kicad/project_tree_pane.cpp:366
-#, fuzzy
 msgid "Create New Directory"
-msgstr "Креирање зона"
+msgstr "Направи нови директоријум"
 
 #: kicad/project_tree_pane.cpp:931
-#, fuzzy
 msgid "Switch to this Project"
-msgstr "Пројект"
+msgstr "Пребаци на овај пројекат"
 
 #: kicad/project_tree_pane.cpp:932
 msgid "Close all editors, and switch to the selected project"
 msgstr "Затвори све уређиваче и пређи на изабрани пројекат"
 
 #: kicad/project_tree_pane.cpp:939
-#, fuzzy
 msgid "New Directory..."
-msgstr "Нова библиотека"
+msgstr "Нови директоријум..."
 
 #: kicad/project_tree_pane.cpp:940
-#, fuzzy
 msgid "Create a New Directory"
-msgstr "Креирање зона"
+msgstr "Направи нови директоријум"
 
 #: kicad/project_tree_pane.cpp:948 kicad/project_tree_pane.cpp:958
 msgid "Reveal in Finder"
@@ -32874,53 +32810,44 @@ msgid "Opens the directories in the default system file manager"
 msgstr "Отвара фасцикле у подразумеваном управљачу датотекама"
 
 #: kicad/project_tree_pane.cpp:973
-#, fuzzy
 msgid "Open the file in a Text Editor"
-msgstr "Текстуални едитор"
+msgstr "Отвори датотеку у уређивачу текста"
 
 #: kicad/project_tree_pane.cpp:975
-#, fuzzy
 msgid "Open files in a Text Editor"
-msgstr "Текстуални едитор"
+msgstr "Отвори датотеке у уређивачу текста"
 
 #: kicad/project_tree_pane.cpp:977
-#, fuzzy
 msgid "Edit in a Text Editor"
-msgstr "Текстуални едитор"
+msgstr "Уреди у уређивачу текста"
 
 #: kicad/project_tree_pane.cpp:983
-#, fuzzy
 msgid "Run Jobs"
-msgstr "%s или %s"
+msgstr "Покрени послове"
 
 #: kicad/project_tree_pane.cpp:991
-#, fuzzy
 msgid "Rename File..."
-msgstr "&Преименуј фајл..."
+msgstr "Преименуј датотеку..."
 
 #: kicad/project_tree_pane.cpp:992
 msgid "Rename file"
 msgstr "Преименуј фајл"
 
 #: kicad/project_tree_pane.cpp:996
-#, fuzzy
 msgid "Rename Files..."
-msgstr "&Преименуј фајл..."
+msgstr "Преименуј датотеке..."
 
 #: kicad/project_tree_pane.cpp:997
-#, fuzzy
 msgid "Rename files"
-msgstr "Преименуј фајл"
+msgstr "Преименуј датотеке"
 
 #: kicad/project_tree_pane.cpp:1007
-#, fuzzy
 msgid "Delete the file and its content"
-msgstr "Избриши"
+msgstr "Обриши датотеку и њен садржај"
 
 #: kicad/project_tree_pane.cpp:1009
-#, fuzzy
 msgid "Delete the files and their contents"
-msgstr "Избриши"
+msgstr "Обриши датотеке и њихов садржај"
 
 #: kicad/project_tree_pane.cpp:1024
 msgid "Move to Trash"
@@ -32931,14 +32858,12 @@ msgid "Add Project to Version Control..."
 msgstr "Додај пројекат у систем за контролу верзија..."
 
 #: kicad/project_tree_pane.cpp:1037
-#, fuzzy
 msgid "Initialize a new repository"
-msgstr "Попуњавање зона"
+msgstr "Иницијализуј ново спремиште"
 
 #: kicad/project_tree_pane.cpp:1040
-#, fuzzy
 msgid "Configure Default Remote..."
-msgstr "Конфигуриши путање..."
+msgstr "Подеси подразумевано удаљено спремиште..."
 
 #: kicad/project_tree_pane.cpp:1041
 msgid "Set or change the default remote URL and credentials"
@@ -32995,61 +32920,53 @@ msgid "Commit File..."
 msgstr "&Преименуј фајл..."
 
 #: kicad/project_tree_pane.cpp:1086
-#, fuzzy
 msgid "Switch to branch "
-msgstr "Пројект"
+msgstr "Пребаци на грану "
 
 #: kicad/project_tree_pane.cpp:1091
 msgid "Other..."
 msgstr "Остало..."
 
 #: kicad/project_tree_pane.cpp:1092
-#, fuzzy
 msgid "Switch to a different branch"
-msgstr "Релативна"
+msgstr "Пребаци на другу грану"
 
 #: kicad/project_tree_pane.cpp:1095
-#, fuzzy
 msgid "Switch to Branch"
-msgstr "Текстуални едитор"
+msgstr "Пребаци на грану"
 
 #: kicad/project_tree_pane.cpp:1101
-#, fuzzy
 msgid "Enable Git Integration"
-msgstr "Омогући Git праћење"
+msgstr "Омогући Git интеграцију"
 
 #: kicad/project_tree_pane.cpp:1102
 msgid "Re-enable Git integration for this project"
 msgstr "Поново омогући Git интеграцију за овај пројекат"
 
 #: kicad/project_tree_pane.cpp:1106
-#, fuzzy
 msgid "Disable Git Integration"
-msgstr "Омогући Git праћење"
+msgstr "Онемогући Git интеграцију"
 
 #: kicad/project_tree_pane.cpp:1107
 msgid "Disable Git integration for this project"
 msgstr "Онемогући Git интеграцију за овај пројекат"
 
 #: kicad/project_tree_pane.cpp:1164
-#, fuzzy, c-format
+#, c-format
 msgid "Change filename: '%s'"
-msgstr "Промјена облика курсора"
+msgstr "Промени назив датотеке: '%s'"
 
 #: kicad/project_tree_pane.cpp:1166
-#, fuzzy
 msgid "Change filename"
-msgstr "Промјена облика курсора"
+msgstr "Промени назив датотеке"
 
 #: kicad/project_tree_pane.cpp:1728
-#, fuzzy
 msgid "Please wait"
-msgstr "Дужина:"
+msgstr "Сачекајте"
 
 #: kicad/project_tree_pane.cpp:1729
-#, fuzzy
 msgid "Closing project..."
-msgstr "Нови пројект"
+msgstr "Затварање пројекта..."
 
 #: kicad/project_tree_pane.cpp:1746
 msgid ""
@@ -33060,23 +32977,20 @@ msgstr ""
 "Наставити са чекањем или прекинути?"
 
 #: kicad/project_tree_pane.cpp:1748
-#, fuzzy
 msgid "Git Operation Delayed"
-msgstr "(крајња тачка)"
+msgstr "Git операција је одложена"
 
 #: kicad/project_tree_pane.cpp:1750
-#, fuzzy
 msgid "Keep Waiting"
-msgstr "Референца"
+msgstr "Настави да чекаш"
 
 #: kicad/project_tree_pane.cpp:1750
 msgid "Abandon"
 msgstr "Прекини"
 
 #: kicad/project_tree_pane.cpp:1933
-#, fuzzy
 msgid "The selected directory is already a Git project."
-msgstr "Избриши"
+msgstr "Изабрани директоријум је већ Git пројекат."
 
 #: kicad/project_tree_pane.cpp:1940
 #, fuzzy
@@ -33084,9 +32998,8 @@ msgid "Failed to initialize Git project."
 msgstr "Попуњавање зона"
 
 #: kicad/project_tree_pane.cpp:1959
-#, fuzzy
 msgid "Set default remote"
-msgstr "Изабери језик"
+msgstr "Постави подразумевани удаљени репозиторијум"
 
 #: kicad/project_tree_pane.cpp:1975
 #, fuzzy
@@ -33095,14 +33008,12 @@ msgstr "Грешка у креирању датотеке '%s'."
 
 #: kicad/project_tree_pane.cpp:1990 kicad/project_tree_pane.cpp:2092
 #: kicad/project_tree_pane.cpp:2191
-#, fuzzy
 msgid "Fetch Remote"
-msgstr "Стави  "
+msgstr "Довуци са удаљеног репозиторијума"
 
 #: kicad/project_tree_pane.cpp:2035
-#, fuzzy
 msgid "Configure Default Remote"
-msgstr "Изабери језик"
+msgstr "Подеси подразумевани удаљени репозиторијум"
 
 #: kicad/project_tree_pane.cpp:2051
 #, fuzzy
@@ -33325,69 +33236,57 @@ msgid "Fetch failed."
 msgstr "Job фајлови"
 
 #: kicad/project_tree_traverser.cpp:217
-#, fuzzy, c-format
+#, c-format
 msgid "Cannot copy folder '%s'."
-msgstr "Немогуће сачувати фајл %s."
+msgstr "Није могуће копирати фасциклу '%s'."
 
 #: kicad/tools/kicad_manager_actions.cpp:43
-#, fuzzy
 msgid "New Project..."
-msgstr "Нови пројект"
+msgstr "Нови пројект..."
 
 #: kicad/tools/kicad_manager_actions.cpp:44
-#, fuzzy
 msgid "Create a new project based on an existing project"
-msgstr "Име симбола:"
+msgstr "Направи нови пројекат на основу постојећег пројекта"
 
 #: kicad/tools/kicad_manager_actions.cpp:51
-#, fuzzy
 msgid "Clone Project from Repository..."
-msgstr "Пројект"
+msgstr "Клонирај пројекат из спремишта..."
 
 #: kicad/tools/kicad_manager_actions.cpp:58
-#, fuzzy
 msgid "New Jobset File..."
-msgstr "Пројект"
+msgstr "Нова датотека скупа послова..."
 
 #: kicad/tools/kicad_manager_actions.cpp:65
-#, fuzzy
 msgid "Open Demo Project..."
-msgstr "&Отвори пројект..."
+msgstr "Отвори демо пројекат..."
 
 #: kicad/tools/kicad_manager_actions.cpp:73
-#, fuzzy
 msgid "Open Project..."
-msgstr "&Отвори пројект..."
+msgstr "Отвори пројекaт..."
 
 #: kicad/tools/kicad_manager_actions.cpp:80
-#, fuzzy
 msgid "Open Jobset File..."
-msgstr "Пројект"
+msgstr "Отвори датотеку скупа послова..."
 
 #: kicad/tools/kicad_manager_actions.cpp:87
-#, fuzzy
 msgid "Close Project"
-msgstr "Нови пројект"
+msgstr "Затвори пројекат"
 
 #: kicad/tools/kicad_manager_actions.cpp:106
-#, fuzzy
 msgid "Edit schematic in schematic editor"
-msgstr "Додјела шеме"
+msgstr "Уреди шему у уређивачу шеме"
 
 #: kicad/tools/kicad_manager_actions.cpp:128
-#, fuzzy
 msgid "Edit PCB in PCB editor"
-msgstr "Текстуални едитор"
+msgstr "Уреди PCB у уређивачу PCB-а"
 
 #: kicad/tools/kicad_manager_actions.cpp:139
-#, fuzzy
 msgid "Create, delete and edit PCB footprints"
-msgstr "Креирање зона"
+msgstr "Направи, обриши и уреди отиске PCB-а"
 
 #: kicad/tools/kicad_manager_actions.cpp:150
-#, fuzzy
 msgid "Preview Gerber output files"
-msgstr "Покажи Gerber фајлове"
+msgstr "Прегледај излазне Gerber датотеке"
 
 #: kicad/tools/kicad_manager_actions.cpp:160
 msgid "Convert bitmap images to schematic or PCB components"
@@ -33402,68 +33301,56 @@ msgid "Run Plugin and Content Manager"
 msgstr "Покрени менаџер додатака и садржаја"
 
 #: kicad/tools/kicad_manager_actions.cpp:194
-#, fuzzy
 msgid "Open Text Editor"
-msgstr "Отвори"
+msgstr "Отвори уређивач текста"
 
 #: kicad/tools/kicad_manager_actions.cpp:195
-#, fuzzy
 msgid "Launch preferred text editor"
-msgstr "Текстуални едитор"
+msgstr "Покрени жељени уређивач текста"
 
 #: kicad/tools/kicad_manager_actions.cpp:212
-#, fuzzy
 msgid "Archive Project..."
-msgstr "&Архивирати пројект..."
+msgstr "Архивирај пројекат..."
 
 #: kicad/tools/kicad_manager_actions.cpp:213
 msgid "Archive all project files"
 msgstr "Архивирати све пројектне фајлове"
 
 #: kicad/tools/kicad_manager_actions.cpp:219
-#, fuzzy
 msgid "Unarchive Project..."
-msgstr "Пројект"
+msgstr "Дерархивирај пројекат..."
 
 #: kicad/tools/kicad_manager_actions.cpp:220
-#, fuzzy
 msgid "Unarchive project files from zip archive"
-msgstr "Архивирати све пројектне фајлове"
+msgstr "Отпакуј датотеке пројекта из zip архиве"
 
 #: kicad/tools/kicad_manager_actions.cpp:227
-#, fuzzy
 msgid "Reveal Project in Finder"
-msgstr "Отвори"
+msgstr "Прикажи пројекат у Finder-у"
 
 #: kicad/tools/kicad_manager_actions.cpp:228
-#, fuzzy
 msgid "Open project folder in Finder"
-msgstr "Прикажи"
+msgstr "Отвори фасциклу пројекта у Finder-у"
 
 #: kicad/tools/kicad_manager_actions.cpp:230
-#, fuzzy
 msgid "Browse Project Files"
-msgstr "Пројект"
+msgstr "Прегледај датотеке пројекта"
 
 #: kicad/tools/kicad_manager_actions.cpp:231
-#, fuzzy
 msgid "Open project directory in file explorer"
-msgstr "Пројект"
+msgstr "Отвори директоријум пројекта у истраживачу датотека"
 
 #: kicad/tools/kicad_manager_actions.cpp:239
-#, fuzzy
 msgid "Restore project files from local history"
-msgstr "Архивирати све пројектне фајлове"
+msgstr "Врати датотеке пројекта из локалне историје"
 
 #: kicad/tools/kicad_manager_actions.cpp:246
-#, fuzzy
 msgid "Show or hide local history panel"
-msgstr "Прикажи"
+msgstr "Прикажи или сакриј панел локалне историје"
 
 #: kicad/tools/kicad_manager_control.cpp:82
-#, fuzzy
 msgid "Create New Project"
-msgstr "Нови"
+msgstr "Направи нови пројекат"
 
 #: kicad/tools/kicad_manager_control.cpp:134
 msgid ""
@@ -33482,20 +33369,18 @@ msgid "No project template was selected.  Cannot generate new project."
 msgstr "Није изабран шаблон пројекта. Није могуће генерисати нови пројекат."
 
 #: kicad/tools/kicad_manager_control.cpp:286
-#, fuzzy
 msgid "New Project Folder"
-msgstr "Нови"
+msgstr "Нова фасцикла пројекта"
 
 #: kicad/tools/kicad_manager_control.cpp:326
 #: kicad/tools/kicad_manager_control.cpp:692
-#, fuzzy, c-format
+#, c-format
 msgid "Insufficient permissions to write to folder '%s'."
-msgstr "Немогуће сачувати фајл %s."
+msgstr "Недовољне дозволе за упис у фасциклу '%s'."
 
 #: kicad/tools/kicad_manager_control.cpp:345
-#, fuzzy
 msgid "Overwriting files:"
-msgstr "Сви фајлови (*.*)|*.*"
+msgstr "Преписивање датотека:"
 
 #: kicad/tools/kicad_manager_control.cpp:350
 msgid "Similar files already exist in the destination folder."
@@ -33506,93 +33391,80 @@ msgid "A problem occurred creating new project from template."
 msgstr "Дошло је до проблема при креирању новог пројекта из шаблона."
 
 #: kicad/tools/kicad_manager_control.cpp:395
-#, fuzzy
 msgid "Clone Project from Git Repository"
-msgstr "Нови"
+msgstr "Клонирај пројекат из Git спремишта"
 
 #: kicad/tools/kicad_manager_control.cpp:420
-#, fuzzy
 msgid "Clone Repository"
-msgstr "ERC извјештај"
+msgstr "Клонирај спремиште"
 
 #: kicad/tools/kicad_manager_control.cpp:433
 msgid "No project files were found in the repository."
 msgstr ""
 
 #: kicad/tools/kicad_manager_control.cpp:460
-#, fuzzy
 msgid "Create New Jobset"
-msgstr "Нови"
+msgstr "Направи нови скуп послова"
 
 #: kicad/tools/kicad_manager_control.cpp:496
-#, fuzzy
 msgid "Open Existing Project"
-msgstr "Пројект"
+msgstr "Отвори постојећи пројекат"
 
 #: kicad/tools/kicad_manager_control.cpp:540
-#, fuzzy
 msgid "Open Jobset"
-msgstr "Сачувај као"
+msgstr "Отвори скуп послова"
 
 #: kicad/tools/kicad_manager_control.cpp:577
-#, fuzzy
 msgid "Archive Project Files"
-msgstr "Пројект"
+msgstr "Архивирај датотеке пројекта"
 
 #: kicad/tools/kicad_manager_control.cpp:661
-#, fuzzy
 msgid "Save Project To"
-msgstr "Сачувај пројект"
+msgstr "Сачувај пројекат у"
 
 #: kicad/tools/kicad_manager_control.cpp:684
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "Folder '%s' could not be created.\n"
 "\n"
 "Please make sure you have sufficient permissions."
 msgstr ""
-"Путања бибилиотеке '%s' се не може направити.\n"
+"Фасцикла '%s' није могла бити направљена.\n"
 "\n"
-"Осигурајте да имате право уписа и покушајте поново."
+"Уверите се да имате довољне дозволе."
 
 #: kicad/tools/kicad_manager_control.cpp:748
-#, fuzzy
 msgid "Create (or open) a project to edit a schematic."
-msgstr "Нови"
+msgstr "Направите (или отворите) пројекат да бисте уређивали шему."
 
 #: kicad/tools/kicad_manager_control.cpp:753
-#, fuzzy
 msgid "Create (or open) a project to edit a pcb."
-msgstr "Нови"
+msgstr "Направите (или отворите) пројекат да бисте уређивали PCB."
 
 #: kicad/tools/kicad_manager_control.cpp:768
-#, fuzzy
 msgid "Application failed to load:\n"
-msgstr "Попуњавање зона"
+msgstr "Апликација није успела да се учита:\n"
 
 #: kicad/tools/kicad_manager_control.cpp:774
-#, fuzzy
 msgid "Application cannot start."
-msgstr "Попуњавање зона"
+msgstr "Апликација не може да се покрене."
 
 #: kicad/update_manager.cpp:176
-#, fuzzy
 msgid "Update Check"
-msgstr "Поља"
+msgstr "Провера ажурирања"
 
 #: kicad/update_manager.cpp:187
 msgid "Requesting update info"
 msgstr "Захтевам информације о ажурирању"
 
 #: kicad/update_manager.cpp:267
-#, fuzzy, c-format
+#, c-format
 msgid "Unable to parse update response: %s"
-msgstr "Попуњавање зона"
+msgstr "Није могуће рашчланити одговор о ажурирању: %s"
 
 #: kicad/widgets/filedlg_new_project.h:36
-#, fuzzy
 msgid "Create a new folder for the project"
-msgstr "Нови"
+msgstr "Направи нову фасциклу за пројекат"
 
 #: libs/kiplatform/include/printing.h:48
 #: pcbnew/dialogs/dialog_export_step_process.cpp:202
@@ -33600,9 +33472,8 @@ msgid "Success"
 msgstr "Успех"
 
 #: libs/kiplatform/include/printing.h:49
-#, fuzzy
 msgid "Cancelled"
-msgstr "Прекид"
+msgstr "Отказано"
 
 #: libs/kiplatform/include/printing.h:50
 #: pcbnew/dialogs/panel_fp_properties_3d_model.cpp:558
@@ -33611,35 +33482,30 @@ msgid "File not found"
 msgstr "Фајл није пронађен"
 
 #: libs/kiplatform/include/printing.h:51
-#, fuzzy
 msgid "Failed to load PDF"
-msgstr "Попуњавање зона"
+msgstr "Није могуће учитати PDF"
 
 #: libs/kiplatform/include/printing.h:52
-#, fuzzy
 msgid "Failed to print"
-msgstr "Залијепи"
+msgstr "Штампање није успело"
 
 #: libs/kiplatform/include/printing.h:53
-#, fuzzy
 msgid "Unsupported"
-msgstr "Отвори"
+msgstr "Неподржано"
 
 #: libs/kiplatform/include/printing.h:54
 #: pcbnew/dialogs/panel_fp_properties_3d_model.cpp:568
-#, fuzzy
 msgid "Unknown error"
-msgstr "Непозната метода"
+msgstr "Непозната грешка"
 
 #: libs/kiplatform/os/windows/environment.cpp:82
-#, fuzzy, c-format
+#, c-format
 msgid "Error code: %d"
-msgstr "Грешка: "
+msgstr "Код грешке: %d"
 
 #: pagelayout_editor/dialogs/design_inspector.cpp:226
-#, fuzzy
 msgid "Layout"
-msgstr "Преглед"
+msgstr "Распоред"
 
 #: pagelayout_editor/dialogs/design_inspector.cpp:233
 #, c-format
@@ -33647,54 +33513,47 @@ msgid "Size: %.1fx%.1fmm"
 msgstr "Величина: %.1fx%.1fmm"
 
 #: pagelayout_editor/dialogs/dialog_new_dataitem_base.cpp:30
-#, fuzzy
 msgid "Y start:"
-msgstr "Y:"
+msgstr "Почетак Y:"
 
 #: pagelayout_editor/dialogs/dialog_new_dataitem_base.cpp:44
-#, fuzzy
 msgid "X start:"
-msgstr "X:"
+msgstr "Почетак X:"
 
 #: pagelayout_editor/dialogs/dialog_new_dataitem_base.cpp:64
 #: pagelayout_editor/dialogs/dialog_new_dataitem_base.cpp:124
-#, fuzzy
 msgid "Origin"
-msgstr "Почетак:"
+msgstr "Исходиште"
 
 #: pagelayout_editor/dialogs/dialog_new_dataitem_base.cpp:68
 #: pagelayout_editor/dialogs/dialog_new_dataitem_base.cpp:128
 #: pagelayout_editor/dialogs/properties_frame_base.cpp:275
 #: pagelayout_editor/dialogs/properties_frame_base.cpp:328
-#, fuzzy
 msgid "Upper Right"
-msgstr "Десно"
+msgstr "Горњи десни"
 
 #: pagelayout_editor/dialogs/dialog_new_dataitem_base.cpp:68
 #: pagelayout_editor/dialogs/dialog_new_dataitem_base.cpp:128
 #: pagelayout_editor/dialogs/properties_frame_base.cpp:276
 #: pagelayout_editor/dialogs/properties_frame_base.cpp:329
-#, fuzzy
 msgid "Upper Left"
-msgstr "Лијево"
+msgstr "Горњи леви"
 
 #: pagelayout_editor/dialogs/dialog_new_dataitem_base.cpp:68
 #: pagelayout_editor/dialogs/dialog_new_dataitem_base.cpp:128
 #: pagelayout_editor/dialogs/properties_frame_base.cpp:274
 #: pagelayout_editor/dialogs/properties_frame_base.cpp:277
 #: pagelayout_editor/dialogs/properties_frame_base.cpp:330
-#, fuzzy
 msgid "Lower Right"
-msgstr "Десно"
+msgstr "Доњи десни"
 
 #: pagelayout_editor/dialogs/dialog_new_dataitem_base.cpp:68
 #: pagelayout_editor/dialogs/dialog_new_dataitem_base.cpp:128
 #: pagelayout_editor/dialogs/properties_frame_base.cpp:278
 #: pagelayout_editor/dialogs/properties_frame_base.cpp:327
 #: pagelayout_editor/dialogs/properties_frame_base.cpp:331
-#, fuzzy
 msgid "Lower Left"
-msgstr "Лијево"
+msgstr "Доњи леви"
 
 #: pagelayout_editor/dialogs/dialog_new_dataitem_base.cpp:90
 msgid "X end:"
@@ -33705,19 +33564,16 @@ msgid "Y end:"
 msgstr "Крај Y :"
 
 #: pagelayout_editor/dialogs/dialog_new_dataitem_base.h:69
-#, fuzzy
 msgid "New Item"
-msgstr "Нови"
+msgstr "Нова ставка"
 
 #: pagelayout_editor/dialogs/dialogs_for_printing.cpp:236
-#, fuzzy
 msgid "Print Drawing Sheet"
-msgstr "Опције цртања"
+msgstr "Одштампај лист за цртање"
 
 #: pagelayout_editor/dialogs/dialogs_for_printing.cpp:241
-#, fuzzy
 msgid "An error occurred attempting to print the drawing sheet."
-msgstr "Грешка: "
+msgstr "Дошло је до грешке при покушају штампања листа за цртање."
 
 #: pagelayout_editor/dialogs/dialogs_for_printing.cpp:242
 msgid "Printing"
@@ -33771,9 +33627,8 @@ msgid "Show on all pages"
 msgstr "Прикажи"
 
 #: pagelayout_editor/dialogs/properties_frame_base.cpp:38
-#, fuzzy
 msgid "First page only"
-msgstr "Поставке странице"
+msgstr "Само прва страница"
 
 #: pagelayout_editor/dialogs/properties_frame_base.cpp:38
 #, fuzzy
@@ -33828,9 +33683,8 @@ msgid "From:"
 msgstr "Од:"
 
 #: pagelayout_editor/dialogs/properties_frame_base.cpp:293
-#, fuzzy
 msgid "End Position"
-msgstr "X позиција"
+msgstr "Крајња позиција"
 
 #: pagelayout_editor/dialogs/properties_frame_base.cpp:365
 #: pcbnew/dialogs/dialog_render_job_base.cpp:228
@@ -33924,93 +33778,81 @@ msgid "The current drawing sheet has been modified. Save changes?"
 msgstr "Тренутни лист за цртање је измењен. Сачувати промене?"
 
 #: pagelayout_editor/files.cpp:82
-#, fuzzy, c-format
+#, c-format
 msgid "File '%s' loaded"
-msgstr "Фајл \"%s\" је учитан"
+msgstr "Датотека '%s' је учитана"
 
 #: pagelayout_editor/files.cpp:132
-#, fuzzy
 msgid "Append Existing Drawing Sheet"
-msgstr "Пројект"
+msgstr "Додај постојећи лист за цртање"
 
 #: pagelayout_editor/files.cpp:145 pagelayout_editor/files.cpp:173
-#, fuzzy, c-format
+#, c-format
 msgid "Unable to load %s file"
-msgstr "грешка у отварању фајла"
+msgstr "Није могуће учитати %s датотеку"
 
 #: pagelayout_editor/files.cpp:152
-#, fuzzy, c-format
+#, c-format
 msgid "File '%s' inserted"
-msgstr "Фајл \"%s\" је унешен"
+msgstr "Датотека '%s' је уметнута"
 
 #: pagelayout_editor/files.cpp:161
-#, fuzzy
 msgid "Open Drawing Sheet"
-msgstr "Опције цртања"
+msgstr "Отвори лист за цртање"
 
 #: pagelayout_editor/files.cpp:189 pcbnew/router/router_tool.cpp:761
-#, fuzzy, c-format
+#, c-format
 msgid "Unable to write '%s'."
-msgstr "Попуњавање зона"
+msgstr "Није могуће уписати '%s'."
 
 #: pagelayout_editor/files.cpp:203
-#, fuzzy
 msgid "Save Drawing Sheet As"
-msgstr "Опције цртања"
+msgstr "Сачувај лист за цртање као"
 
 #: pagelayout_editor/files.cpp:280
-#, fuzzy
 msgid "Layout file is read only."
-msgstr "фајл не постоји"
+msgstr "Датотека распореда је само за читање."
 
 #: pagelayout_editor/pl_editor_frame.cpp:107
-#, fuzzy
 msgid "KiCad Drawing Sheet Editor"
-msgstr "Опције цртања"
+msgstr "KiCad уређивач листова за цртање"
 
 #: pagelayout_editor/pl_editor_frame.cpp:172
 msgid "coord origin: Right Bottom page corner"
 msgstr "исходиште координата: доњи десни угао странице"
 
 #: pagelayout_editor/pl_editor_frame.cpp:496
-#, fuzzy
 msgid "Error Init Printer info"
-msgstr "Грешка: "
+msgstr "Грешка при иницијализацији података штампача"
 
 #: pagelayout_editor/pl_editor_frame.cpp:582
-#, fuzzy
 msgid "[no drawing sheet loaded]"
-msgstr "Опције цртања"
+msgstr "[није учитан лист за цртање]"
 
 #: pagelayout_editor/pl_editor_frame.cpp:804
-#, fuzzy, c-format
+#, c-format
 msgid "coord origin: %s"
-msgstr "Попуњавање зона"
+msgstr "исходиште координата: %s"
 
 #: pagelayout_editor/pl_editor_frame.cpp:933
-#, fuzzy
 msgid "New drawing sheet file is unsaved"
-msgstr "Додјела шеме"
+msgstr "Нова датотека листа за цртање није сачувана"
 
 #: pagelayout_editor/pl_editor_frame.cpp:937
-#, fuzzy
 msgid "Drawing sheet changes are unsaved"
-msgstr "Попуњавање зона"
+msgstr "Промене на листу за цртање нису сачуване"
 
 #: pagelayout_editor/pl_editor_frame.cpp:984
-#, fuzzy
 msgid "Page Width"
-msgstr "dPair ширина"
+msgstr "Ширина странице"
 
 #: pagelayout_editor/pl_editor_frame.cpp:985
-#, fuzzy
 msgid "Page Height"
-msgstr "Висина текста"
+msgstr "Висина странице"
 
 #: pagelayout_editor/pl_editor_frame.h:294
-#, fuzzy
 msgid "Left Top paper corner"
-msgstr "Направити угао"
+msgstr "Горњи леви угао папира"
 
 #: pagelayout_editor/pl_editor_frame.h:295
 msgid "Right Bottom page corner"
@@ -34025,9 +33867,8 @@ msgid "Right Top page corner"
 msgstr "Горњи десни угао странице"
 
 #: pagelayout_editor/pl_editor_frame.h:298
-#, fuzzy
 msgid "Left Top page corner"
-msgstr "Направити угао"
+msgstr "Горњи леви угао странице"
 
 #: pagelayout_editor/toolbars_pl_editor.cpp:129
 msgid "Origin of coordinates displayed to the status bar"
@@ -43247,27 +43088,23 @@ msgstr ""
 
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:240
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:296
-#, fuzzy
 msgid "Top left"
-msgstr "Лијево"
+msgstr "Горњи леви"
 
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:244
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:300
-#, fuzzy
 msgid "Top right"
-msgstr "Десно"
+msgstr "Горњи десни"
 
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:247
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:303
-#, fuzzy
 msgid "Bottom left"
-msgstr "Лијево"
+msgstr "Доњи леви"
 
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:250
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:306
-#, fuzzy
 msgid "Bottom right"
-msgstr "Десно"
+msgstr "Доњи десни"
 
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:386
 msgid "Offset shape from hole"
