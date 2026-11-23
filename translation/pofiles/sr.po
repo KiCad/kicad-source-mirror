@@ -12,7 +12,7 @@ msgstr ""
 "Project-Id-Version: KiCad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-11-23 12:50+0000\n"
+"PO-Revision-Date: 2026-11-24 05:40+0000\n"
 "Last-Translator: Damjan <damjan_prerad@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Serbian <https://hosted.weblate.org/projects/kicad/master-"
 "source/sr/>\n"
@@ -41776,14 +41776,12 @@ msgstr ""
 "система Git."
 
 #: kicad/kicad_manager_frame.cpp:1237
-#, fuzzy
 msgid "Edit File in Text Editor"
-msgstr "Текстуални едитор"
+msgstr "Уреди датотеку у уређивачу текста"
 
 #: kicad/kicad_manager_frame.cpp:1357
-#, fuzzy
 msgid "[no project loaded]"
-msgstr "Име симбола:"
+msgstr "[није учитан ниједан пројекат]"
 
 #: kicad/kicad_manager_frame.cpp:1411
 #, c-format
@@ -41791,57 +41789,49 @@ msgid "Project: %s"
 msgstr "Пројект: %s"
 
 #: kicad/kicad_manager_frame.cpp:1445
-#, fuzzy
 msgid "Restoring session"
-msgstr "Очекује се \"%s\""
+msgstr "Враћање сесије"
 
 #: kicad/kicad_manager_frame.cpp:1456
-#, fuzzy, c-format
+#, c-format
 msgid "Restoring '%s'"
-msgstr "Очекује се \"%s\""
+msgstr "Враћање сесије „%s“"
 
 #: kicad/local_history_pane.cpp:110
-#, fuzzy
 msgid "Moments ago"
-msgstr "Коментар1"
+msgstr "Пре неколико тренутака"
 
 #: kicad/local_history_pane.cpp:179
-#, fuzzy
 msgid "Restore Commit"
-msgstr "Последњи комит"
+msgstr "Врати потврђене измене (commit)"
 
 #: kicad/menubar.cpp:60
-#, fuzzy
 msgid "Clear Recent Projects"
-msgstr "Пројект"
+msgstr "Обриши листу недавних пројеката"
 
 #: kicad/menubar.cpp:120
-#, fuzzy
 msgid "Import Non-KiCad Project..."
-msgstr "Пројект"
+msgstr "Увези пројекат који није из KiCad-а..."
 
 #: kicad/menubar.cpp:123
-#, fuzzy
 msgid "Altium Project..."
-msgstr "Пројект"
+msgstr "Altium пројекат..."
 
 #: kicad/menubar.cpp:124
 msgid "Import Altium Schematic and PCB (*.PrjPcb)"
 msgstr "Увези Altium електричну шему и штампану плочу (*.PrjPcb)"
 
 #: kicad/menubar.cpp:127
-#, fuzzy
 msgid "CADSTAR Project..."
-msgstr "Пројект"
+msgstr "CADSTAR пројекат..."
 
 #: kicad/menubar.cpp:128
 msgid "Import CADSTAR Archive Schematic and PCB (*.csa, *.cpa)"
 msgstr "Увези CADSTAR архиву електричне шеме и штампане плоче (*.csa, *.cpa)"
 
 #: kicad/menubar.cpp:132
-#, fuzzy
 msgid "EAGLE Project..."
-msgstr "Пројект"
+msgstr "EAGLE пројекат..."
 
 #: kicad/menubar.cpp:133
 msgid "Import EAGLE CAD XML schematic and board"
@@ -41857,9 +41847,8 @@ msgstr ""
 "Увези електричну шему и штампану плочу из EasyEDA (JLCEDA) Standard формата"
 
 #: kicad/menubar.cpp:142
-#, fuzzy
 msgid "EasyEDA (JLCEDA) Pro Project..."
-msgstr "Пројект"
+msgstr "EasyEDA (JLCEDA) Pro пројекат..."
 
 #: kicad/menubar.cpp:143
 msgid "Import EasyEDA (JLCEDA) Professional schematic and board"
@@ -41868,9 +41857,8 @@ msgstr ""
 "формата"
 
 #: kicad/menubar.cpp:146
-#, fuzzy
 msgid "PADS Project..."
-msgstr "Пројект"
+msgstr "PADS пројекат..."
 
 #: kicad/menubar.cpp:147
 msgid "Import PADS Logic schematic and PADS ASCII PCB (*.asc, *.txt)"
@@ -41878,18 +41866,16 @@ msgstr ""
 "Увези PADS Logic електричну шему и PADS ASCII штампану плочу (*.asc, *.txt)"
 
 #: kicad/menubar.cpp:150
-#, fuzzy
 msgid "P-CAD Project..."
-msgstr "Пројект"
+msgstr "P-CAD пројекат..."
 
 #: kicad/menubar.cpp:151
 msgid "Import P-CAD ASCII schematic and board"
 msgstr "Увези електричну шему и штампану плочу из P-CAD ASCII формата"
 
 #: kicad/menubar.cpp:154
-#, fuzzy
 msgid "gEDA / Lepton EDA Project..."
-msgstr "Пројект"
+msgstr "gEDA / Lepton пројекат..."
 
 #: kicad/menubar.cpp:155
 msgid "Import gEDA or Lepton EDA schematic and PCB layout"
@@ -41898,9 +41884,8 @@ msgstr ""
 "формата"
 
 #: kicad/menubar.cpp:159
-#, fuzzy
 msgid "DipTrace Project..."
-msgstr "&Отвори пројект..."
+msgstr "DipTrace пројекат..."
 
 #: kicad/menubar.cpp:160
 msgid "Import DipTrace schematic and PCB (*.dch, *.dip)"
@@ -41920,18 +41905,16 @@ msgstr ""
 "(*.prj, *.sch, *.pcb)"
 
 #: kicad/menubar.cpp:169
-#, fuzzy
 msgid "TARGET 3001! Project..."
-msgstr "Пројект"
+msgstr "TARGET 3001! пројекат..."
 
 #: kicad/menubar.cpp:170
 msgid "Import TARGET 3001! project schematic and PCB (*.T3001)"
 msgstr "Увези TARGET 3001! пројекат, електричну шему и штампану плочу (*.T3001)"
 
 #: kicad/menubar.cpp:174
-#, fuzzy
 msgid "OrCAD Project..."
-msgstr "Пројект"
+msgstr "OrCAD пројекат..."
 
 #: kicad/menubar.cpp:175
 msgid "Import OrCAD schematic (*.dsn) and optional Allegro board (*.brd)"
@@ -41944,33 +41927,28 @@ msgid "Edit Advanced Config..."
 msgstr "Уреди напредна подешавања..."
 
 #: kicad/menubar.cpp:205
-#, fuzzy
 msgid "Edit advanced settings"
-msgstr "Поставке странице"
+msgstr "Уреди напредна подешавања"
 
 #: kicad/menubar.cpp:255
-#, fuzzy
 msgid "Compare Project Branches..."
-msgstr "Нови пројект"
+msgstr "Упореди гране пројекта..."
 
 #: kicad/menubar.cpp:256
 msgid "Review the file changes between two git refs in the current project"
 msgstr "Прегледај измене датотека између две Git референце у тренутном пројекту"
 
 #: kicad/menubar.cpp:261
-#, fuzzy
 msgid "Edit Local File..."
-msgstr "Уреди локални фајл"
+msgstr "Уреди локални фајл..."
 
 #: kicad/menubar.cpp:262
-#, fuzzy
 msgid "Edit local file in text editor"
-msgstr "Уреди локални фајл"
+msgstr "Уреди локалну датотеку у уређивачу текста"
 
 #: kicad/mergetool_frame.cpp:61 kicad/mergetool_frame.cpp:90
-#, fuzzy
 msgid "KiCad Merge Tool"
-msgstr "Алат за мјерење"
+msgstr "KiCad алат за спајање (merge)"
 
 #: kicad/mergetool_frame.cpp:86
 #, c-format
@@ -41983,59 +41961,53 @@ msgstr ""
 ".kicad_mod."
 
 #: kicad/pcm/dialogs/dialog_manage_repositories.cpp:53
-#, fuzzy
 msgid "Add Default Repository"
-msgstr "Стави  "
+msgstr "Додај подразумевано спремиште"
 
 #: kicad/pcm/dialogs/dialog_manage_repositories.cpp:96
-#, fuzzy
 msgid "Fully qualified repository url:"
-msgstr "Попуњавање зона"
+msgstr "Потпуна URL адреса спремишта:"
 
 #: kicad/pcm/dialogs/dialog_manage_repositories.cpp:97
-#, fuzzy
 msgid "Add Repository"
-msgstr "Стави  "
+msgstr "Додај спремиште"
 
 #: kicad/pcm/dialogs/dialog_manage_repositories_base.cpp:59
-#, fuzzy
 msgid "Add repository"
-msgstr "Стави  "
+msgstr "Додај спремиште"
 
 #: kicad/pcm/dialogs/dialog_manage_repositories_base.cpp:77
-#, fuzzy
 msgid "Remove repository"
-msgstr "ERC извјештај"
+msgstr "Уклони спремиште"
 
 #: kicad/pcm/dialogs/dialog_manage_repositories_base.h:62
-#, fuzzy
 msgid "Manage Repositories"
-msgstr "ERC извјештај"
+msgstr "Управљај спремиштима"
 
 #: kicad/pcm/dialogs/dialog_pcm.cpp:53
-#, fuzzy, c-format
+#, c-format
 msgid "Plugins (%d)"
-msgstr "Тип:"
+msgstr "Додаци (%d)"
 
 #: kicad/pcm/dialogs/dialog_pcm.cpp:54
-#, fuzzy, c-format
+#, c-format
 msgid "Fabrication plugins (%d)"
-msgstr "Опције цртања"
+msgstr "Додаци за производњу (%d)"
 
 #: kicad/pcm/dialogs/dialog_pcm.cpp:55
-#, fuzzy, c-format
+#, c-format
 msgid "Libraries (%d)"
-msgstr "Библиотеке"
+msgstr "Библиотеке (%d)"
 
 #: kicad/pcm/dialogs/dialog_pcm.cpp:56
-#, fuzzy, c-format
+#, c-format
 msgid "Data sources (%d)"
-msgstr "Извор"
+msgstr "Извори података (%d)"
 
 #: kicad/pcm/dialogs/dialog_pcm.cpp:57
-#, fuzzy, c-format
+#, c-format
 msgid "Color themes (%d)"
-msgstr "Боја:"
+msgstr "Теме боја (%d)"
 
 #: kicad/pcm/dialogs/dialog_pcm.cpp:86
 #, c-format
@@ -42045,43 +42017,38 @@ msgstr ""
 "верзију %s?"
 
 #: kicad/pcm/dialogs/dialog_pcm.cpp:89
-#, fuzzy
 msgid "Confirm update"
-msgstr "Потврди промјену"
+msgstr "Потврди ажурирање"
 
 #: kicad/pcm/dialogs/dialog_pcm.cpp:110 kicad/pcm/dialogs/panel_package.cpp:129
 #: kicad/pcm/dialogs/panel_package.cpp:135
 #: kicad/pcm/dialogs/panel_package_base.cpp:83
 #: kicad/pcm/dialogs/panel_packages_view.cpp:722
 #: kicad/pcm/dialogs/panel_packages_view_base.cpp:121
-#, fuzzy
 msgid "Install"
-msgstr "Величина текста"
+msgstr "Инсталирај"
 
 #: kicad/pcm/dialogs/dialog_pcm.cpp:125 kicad/pcm/dialogs/panel_package.cpp:87
 #: kicad/pcm/dialogs/panel_package.cpp:142
 #: kicad/pcm/dialogs/panel_package.cpp:167
 #: kicad/pcm/dialogs/panel_package.cpp:181
 #: kicad/pcm/dialogs/panel_packages_view.cpp:723
-#, fuzzy
 msgid "Uninstall"
-msgstr "Render опције"
+msgstr "Деинсталирај"
 
 #: kicad/pcm/dialogs/dialog_pcm.cpp:162 kicad/pcm/dialogs/dialog_pcm.cpp:556
 #: kicad/pcm/dialogs/dialog_pcm_base.cpp:53
-#, fuzzy, c-format
+#, c-format
 msgid "Repository (%d)"
-msgstr "ERC извјештај"
+msgstr "Спремиште (%d)"
 
 #: kicad/pcm/dialogs/dialog_pcm.cpp:170
-#, fuzzy
 msgid "Apply Pending Changes"
-msgstr "Сачувај промјене"
+msgstr "Примени измене на чекању"
 
 #: kicad/pcm/dialogs/dialog_pcm.cpp:171
-#, fuzzy
 msgid "Discard Pending Changes"
-msgstr "Сачувај промјене"
+msgstr "Одбаци измене на чекању"
 
 #: kicad/pcm/dialogs/dialog_pcm.cpp:234
 msgid ""
@@ -42092,95 +42059,82 @@ msgstr ""
 "несачуване измене?"
 
 #: kicad/pcm/dialogs/dialog_pcm.cpp:290
-#, fuzzy
 msgid "-- All repositories --"
-msgstr "ERC извјештај"
+msgstr "-- Сва спремишта --"
 
 #: kicad/pcm/dialogs/dialog_pcm.cpp:353
-#, fuzzy
 msgid "Install Package"
-msgstr "У пакету"
+msgstr "Инсталирај пакет"
 
 #: kicad/pcm/dialogs/dialog_pcm.cpp:569
 #: kicad/pcm/dialogs/dialog_pcm_base.cpp:121
-#, fuzzy, c-format
+#, c-format
 msgid "Pending (%d)"
-msgstr "Величина текста"
+msgstr "На чекању (%d)"
 
 #: kicad/pcm/dialogs/dialog_pcm.cpp:615
 #: kicad/pcm/dialogs/dialog_pcm_base.cpp:62
-#, fuzzy, c-format
+#, c-format
 msgid "Installed (%d)"
-msgstr "Величина текста"
+msgstr "Инсталирано (%d)"
 
 #: kicad/pcm/dialogs/dialog_pcm_base.cpp:37
-#, fuzzy
 msgid "Manage..."
-msgstr "&Правоугаоник..."
+msgstr "Управљај..."
 
 #: kicad/pcm/dialogs/dialog_pcm_base.cpp:86 pcbnew/footprint_wizard.cpp:215
 msgid "Package"
 msgstr "Пакет"
 
 #: kicad/pcm/dialogs/dialog_pcm_base.cpp:107
-#, fuzzy
 msgid "Discard action"
-msgstr "Дисторзија"
+msgstr "Одбаци радњу"
 
 #: kicad/pcm/dialogs/dialog_pcm_base.cpp:134
-#, fuzzy
 msgid "Install from File..."
-msgstr "Преименуј фајл"
+msgstr "Инсталирај из датотеке..."
 
 #: kicad/pcm/dialogs/dialog_pcm_base.cpp:137
-#, fuzzy
 msgid "Open Package Directory"
-msgstr "Избриши"
+msgstr "Отвори директоријум пакета"
 
 #: kicad/pcm/dialogs/dialog_pcm_base.h:76
 msgid "Plugin And Content Manager"
 msgstr "Менаџер додатака и садржаја"
 
 #: kicad/pcm/dialogs/dialog_pcm_progress.cpp:53
-#, fuzzy
 msgid "Aborting remaining tasks."
-msgstr "Избриши"
+msgstr "Прекидање преосталих задатака."
 
 #: kicad/pcm/dialogs/dialog_pcm_progress.cpp:131
-#, fuzzy, c-format
+#, c-format
 msgid "Downloaded %lld/%lld kB"
-msgstr "Учитавање  "
+msgstr "Преузето %lld/%lld kB"
 
 #: kicad/pcm/dialogs/dialog_pcm_progress_base.cpp:21
-#, fuzzy
 msgid "Download Progress"
-msgstr "Учитавање  "
+msgstr "Напредак преузимања"
 
 #: kicad/pcm/dialogs/dialog_pcm_progress_base.cpp:23
-#, fuzzy
 msgid "Waiting..."
-msgstr "Учитава се..."
+msgstr "Чекање..."
 
 #: kicad/pcm/dialogs/dialog_pcm_progress_base.cpp:42
-#, fuzzy
 msgid "Overall Progress"
-msgstr "Својства материјала"
+msgstr "Укупан напредак"
 
 #: kicad/pcm/dialogs/dialog_pcm_progress_base.cpp:52
 #: pcbnew/dialogs/dialog_multichannel_repeat_layout_base.cpp:79
-#, fuzzy
 msgid "Details"
-msgstr "Класа 1"
+msgstr "Детаљи"
 
 #: kicad/pcm/dialogs/dialog_pcm_progress_base.h:58
-#, fuzzy
 msgid "Applying Package Changes"
-msgstr "Сачувај промјене"
+msgstr "Примена измена пакета"
 
 #: kicad/pcm/dialogs/panel_package.cpp:80
-#, fuzzy
 msgid "Pin package"
-msgstr "Пакет"
+msgstr "Закачи пакет"
 
 #: kicad/pcm/dialogs/panel_package.cpp:81
 msgid ""
@@ -42200,19 +42154,16 @@ msgstr ""
 "овој верзији KiCad-а."
 
 #: kicad/pcm/dialogs/panel_package.cpp:152
-#, fuzzy
 msgid "Install Pending"
-msgstr "Величина текста"
+msgstr "Инсталирај пакет на чекању"
 
 #: kicad/pcm/dialogs/panel_package.cpp:158
-#, fuzzy
 msgid "Uninstall Pending"
-msgstr "Величина текста"
+msgstr "Деинсталирај пакет на чекању"
 
 #: kicad/pcm/dialogs/panel_package.cpp:191
-#, fuzzy
 msgid "Update Pending"
-msgstr "Поља"
+msgstr "Ажурирај пакете на чекању"
 
 #: kicad/pcm/dialogs/panel_packages_view.cpp:242
 #: pcbnew/dialogs/dialog_footprint_properties_fp_editor_base.cpp:103
@@ -42220,9 +42171,8 @@ msgid "Metadata"
 msgstr "Метаподаци"
 
 #: kicad/pcm/dialogs/panel_packages_view.cpp:244
-#, fuzzy
 msgid "Package identifier: "
-msgstr "Библиотека није дефинисана!"
+msgstr "Идентификатор пакета: "
 
 #: kicad/pcm/dialogs/panel_packages_view.cpp:245
 msgid "License: "
@@ -42237,28 +42187,24 @@ msgid "Maintainer"
 msgstr "Одржавалац"
 
 #: kicad/pcm/dialogs/panel_packages_view.cpp:298
-#, fuzzy
 msgid "Resources"
-msgstr "Извор"
+msgstr "Ресурси"
 
 #: kicad/pcm/dialogs/panel_packages_view.cpp:523
 msgid "Package download url is not specified"
 msgstr "URL за преузимање пакета није наведен"
 
 #: kicad/pcm/dialogs/panel_packages_view.cpp:523
-#, fuzzy
 msgid "Error downloading package"
-msgstr "Грешка: "
+msgstr "Грешка при преузимању пакета"
 
 #: kicad/pcm/dialogs/panel_packages_view.cpp:532
-#, fuzzy
 msgid "Save Package"
-msgstr "Сачувај промјене"
+msgstr "Сачувај пакет"
 
 #: kicad/pcm/dialogs/panel_packages_view.cpp:546
-#, fuzzy
 msgid "Download Package"
-msgstr "Учитавање  "
+msgstr "Преузми пакет"
 
 #: kicad/pcm/dialogs/panel_packages_view.cpp:562
 msgid ""
@@ -42269,9 +42215,8 @@ msgstr ""
 "подудара. Да ли сте сигурни да желите да задржите ову датотеку?"
 
 #: kicad/pcm/dialogs/panel_packages_view.cpp:564
-#, fuzzy
 msgid "Keep downloaded file"
-msgstr "Доле"
+msgstr "Задржи преузету датотеку"
 
 #: kicad/pcm/dialogs/panel_packages_view.cpp:614
 #: kicad/pcm/pcm_task_manager.cpp:414
@@ -42284,68 +42229,59 @@ msgstr ""
 
 #: kicad/pcm/dialogs/panel_packages_view.cpp:616
 #: kicad/pcm/pcm_task_manager.cpp:416
-#, fuzzy
 msgid "Install package"
-msgstr "У пакету"
+msgstr "Инсталирај пакет"
 
 #: kicad/pcm/dialogs/panel_packages_view.cpp:730
-#, fuzzy
 msgid "Pending"
-msgstr "Величина текста"
+msgstr "На чекању"
 
 #: kicad/pcm/dialogs/panel_packages_view_base.cpp:38
-#, fuzzy
 msgid "Update All"
-msgstr "Поља"
+msgstr "Ажурирај све"
 
 #: kicad/pcm/dialogs/panel_packages_view_base.cpp:91
-#, fuzzy
 msgid "Download Size"
-msgstr "Доле"
+msgstr "Величина преузимања"
 
 #: kicad/pcm/dialogs/panel_packages_view_base.cpp:92
-#, fuzzy
 msgid "Install Size"
-msgstr "Величина текста"
+msgstr "Величина након инсталације"
 
 #: kicad/pcm/dialogs/panel_packages_view_base.cpp:93
 msgid "Compatible"
 msgstr "Компатибилан"
 
 #: kicad/pcm/dialogs/panel_packages_view_base.cpp:112
-#, fuzzy
 msgid "Show all versions"
-msgstr "Прикажи"
+msgstr "Прикажи све верзије"
 
 #: kicad/pcm/dialogs/panel_packages_view_base.cpp:118
-#, fuzzy
 msgid "Download"
-msgstr "Доле"
+msgstr "Преузми"
 
 #: kicad/pcm/pcm.cpp:122
-#, fuzzy, c-format
+#, c-format
 msgid "Error loading installed packages list: %s"
-msgstr "Грешка: "
+msgstr "Грешка при учитавању листе инсталираних пакета: %s"
 
 #: kicad/pcm/pcm.cpp:222 kicad/update_manager.cpp:119
-#, fuzzy, c-format
+#, c-format
 msgid "Downloading %lld/%lld kB"
-msgstr "Учитавање  "
+msgstr "Преузимање %lld/%lld kB"
 
 #: kicad/pcm/pcm.cpp:258 kicad/update_manager.cpp:155
-#, fuzzy
 msgid "Download is too large."
-msgstr "Учитавање  "
+msgstr "Преузимање је превелико."
 
 #: kicad/pcm/pcm.cpp:275
-#, fuzzy
 msgid "Fetching repository"
-msgstr "Стави  "
+msgstr "Преузимање спремишта"
 
 #: kicad/pcm/pcm.cpp:312
-#, fuzzy, c-format
+#, c-format
 msgid "Unable to parse repository: %s"
-msgstr "Попуњавање зона"
+msgstr "Није могуће рашчланити спремиште: %s"
 
 #: kicad/pcm/pcm.cpp:313
 msgid ""
@@ -42360,26 +42296,27 @@ msgid "Fetching repository packages"
 msgstr "Добављање пакета из репозиторијума"
 
 #: kicad/pcm/pcm.cpp:355
-#, fuzzy
 msgid "Unable to load repository packages url."
-msgstr "Попуњавање зона"
+msgstr "Није могуће учитати URL пакета спремишта."
 
 #: kicad/pcm/pcm.cpp:365
 msgid "Packages hash doesn't match. Repository may be corrupted."
 msgstr "Контролна сума пакета се не подудара. Репозиторијум је можда оштећен."
 
 #: kicad/pcm/pcm.cpp:386
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "Unable to parse packages metadata:\n"
 "\n"
 "%s"
-msgstr "Попуњавање зона"
+msgstr ""
+"Није могуће рашчланити метаподатке пакета:\n"
+"\n"
+"%s"
 
 #: kicad/pcm/pcm.cpp:476
-#, fuzzy
 msgid "Failed to parse locally stored repository.json."
-msgstr "Попуњавање зона"
+msgstr "Није могуће рашчланити локално сачувану датотеку repository.json."
 
 #: kicad/pcm/pcm.cpp:504
 msgid ""
@@ -42399,29 +42336,24 @@ msgstr ""
 "коришћена. Репозиторијум је можда оштећен."
 
 #: kicad/pcm/pcm.cpp:870
-#, fuzzy
 msgid "Local file"
-msgstr "Уреди локални фајл"
+msgstr "Локална датотека"
 
 #: kicad/pcm/pcm.cpp:1304
-#, fuzzy
 msgid "PCM Update"
-msgstr "Поља"
+msgstr "Ажурирање менаџера пакета и садржаја (PCM)"
 
 #: kicad/pcm/pcm.cpp:1316
-#, fuzzy
 msgid "Preparing to fetch repositories"
-msgstr "ERC извјештај"
+msgstr "Припрема за довлачење спремишта"
 
 #: kicad/pcm/pcm.cpp:1334
-#, fuzzy
 msgid "Fetching repository..."
-msgstr "Стави  "
+msgstr "Довлачење спремишта..."
 
 #: kicad/pcm/pcm.cpp:1347
-#, fuzzy
 msgid "Reviewing packages..."
-msgstr "Креирање зона"
+msgstr "Прегледање пакета..."
 
 #: kicad/pcm/pcm.cpp:1401
 msgid ""
@@ -42432,26 +42364,28 @@ msgstr ""
 "Да ли желите да га омогућите?"
 
 #: kicad/pcm/pcm_task_manager.cpp:75 kicad/pcm/pcm_task_manager.cpp:169
-#, fuzzy, c-format
+#, c-format
 msgid "Version %s of package %s not found!"
-msgstr "%s пин %s није пронађен"
+msgstr "Верзија %s пакета %s није пронађена!"
 
 #: kicad/pcm/pcm_task_manager.cpp:84
-#, fuzzy
 msgid "Unable to create download directory!"
-msgstr "Попуњавање зона"
+msgstr "Није могуће направити директоријум за преузимање!"
 
 #: kicad/pcm/pcm_task_manager.cpp:133
-#, fuzzy, c-format
+#, c-format
 msgid "Downloading package url: '%s'"
-msgstr "Учитавање  "
+msgstr "Преузимање URL-а пакета: '%s'"
 
 #: kicad/pcm/pcm_task_manager.cpp:147
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "Failed to download url %s\n"
 "%s"
-msgstr "Попуњавање зона"
+msgstr ""
+"Није могуће преузети URL %s\n"
+"\n"
+"%s"
 
 #: kicad/pcm/pcm_task_manager.cpp:192
 #, c-format
@@ -42470,9 +42404,9 @@ msgid "Removing previous version of package '%s'."
 msgstr "Уклањање претходне верзије пакета „%s“."
 
 #: kicad/pcm/pcm_task_manager.cpp:215
-#, fuzzy, c-format
+#, c-format
 msgid "Installing package '%s'."
-msgstr "фајл не постоји"
+msgstr "Инсталирање пакета '%s'."
 
 #: kicad/pcm/pcm_task_manager.cpp:266 kicad/pcm/pcm_task_manager.cpp:292
 #, c-format
@@ -42487,12 +42421,15 @@ msgid "Aborting package installation."
 msgstr "Прекида се инсталација пакета."
 
 #: kicad/pcm/pcm_task_manager.cpp:391
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "Unable to parse package metadata:\n"
 "\n"
 "%s"
-msgstr "Немогуће креирати %s"
+msgstr ""
+"Није могуће рашчланити метаподатке пакета:\n"
+"\n"
+"%s"
 
 #: kicad/pcm/pcm_task_manager.cpp:400
 msgid "Archive does not contain a valid metadata.json file"
@@ -42512,29 +42449,28 @@ msgstr ""
 "на верзију изабране датотеке?"
 
 #: kicad/pcm/pcm_task_manager.cpp:439
-#, fuzzy
 msgid "Update package"
-msgstr "Сачувај промјене"
+msgstr "Ажурирај пакет"
 
 #: kicad/pcm/pcm_task_manager.cpp:545
-#, fuzzy, c-format
+#, c-format
 msgid "Removing directory %s"
-msgstr "Избриши"
+msgstr "Уклањање директоријума %s"
 
 #: kicad/pcm/pcm_task_manager.cpp:553
-#, fuzzy, c-format
+#, c-format
 msgid "Failed to remove directory %s"
-msgstr "Попуњавање зона"
+msgstr "Није могуће уклонити директоријум %s"
 
 #: kicad/pcm/pcm_task_manager.cpp:614
-#, fuzzy, c-format
+#, c-format
 msgid "Package %s uninstalled"
-msgstr "Render опције"
+msgstr "Пакет %s је деинсталиран"
 
 #: kicad/pcm/pcm_task_manager.cpp:710
-#, fuzzy, c-format
+#, c-format
 msgid "%d out of %d operations failed."
-msgstr "Сви фајлови (*.*)|*.*"
+msgstr "Није успело %d од %d операција."
 
 #: kicad/pcm/pcm_task_manager.cpp:717
 msgid "All operations completed successfully."
@@ -42546,14 +42482,14 @@ msgid "%d out of %d operations were initialized but not successful."
 msgstr "%d од %d покренутих операција није успешно завршено."
 
 #: kicad/project_downgrade.cpp:142
-#, fuzzy, c-format
+#, c-format
 msgid "Could not read library table '%s'."
-msgstr "Није могуће додати библиотеку '%s'."
+msgstr "Није могуће прочитати табелу библиотека '%s'."
 
 #: kicad/project_downgrade.cpp:154
-#, fuzzy, c-format
+#, c-format
 msgid "Library table '%s' is invalid: %s"
-msgstr "Табела библиотеке '%s' је само за читање"
+msgstr "Табела библиотека '%s' је неважећа: %s"
 
 #: kicad/project_downgrade.cpp:165
 #, c-format
@@ -42570,39 +42506,33 @@ msgstr ""
 "да представи."
 
 #: kicad/project_downgrade.cpp:317
-#, fuzzy
 msgid "This project has no board or schematic to export."
-msgstr "Овај пројекат нема ништа за спасавање."
+msgstr "Овај пројекат нема плочу ни шему за извоз."
 
 #: kicad/project_downgrade.cpp:359
-#, fuzzy
 msgid "Could not read the board to check compatibility."
-msgstr "Није могуће креирати привремени директоријум."
+msgstr "Није могуће прочитати плочу да би се проверила компатибилност."
 
 #: kicad/project_downgrade.cpp:378
-#, fuzzy
 msgid "Could not read the schematic to check compatibility."
-msgstr "Отвори"
+msgstr "ОтвориaНије могуће прочитати шему да би се проверила компатибилност."
 
 #: kicad/project_downgrade.cpp:396
-#, fuzzy
 msgid "Project library tables"
-msgstr "Табела библиотека за пројекат"
+msgstr "Табеле библиотека пројекта"
 
 #: kicad/project_downgrade.cpp:409
-#, fuzzy
 msgid "Invalid custom DRC rules"
-msgstr "Изабери језик"
+msgstr "Неважећа прилагођена DRC правила"
 
 #: kicad/project_downgrade.cpp:413
-#, fuzzy
 msgid "unnamed"
-msgstr "<без имена>"
+msgstr "без имена"
 
 #: kicad/project_downgrade.cpp:415
-#, fuzzy, c-format
+#, c-format
 msgid "Custom DRC rule '%s'"
-msgstr "Изабери језик"
+msgstr "Прилагођено DRC правило '%s'"
 
 #: kicad/project_downgrade.cpp:416
 msgid ""
@@ -42613,19 +42543,18 @@ msgstr ""
 "као коментар."
 
 #: kicad/project_downgrade.cpp:435
-#, fuzzy, c-format
+#, c-format
 msgid "Unknown target version '%s'. Valid targets: %s"
-msgstr "Непознат параметар '%s' у '%s'"
+msgstr "Непозната циљна верзија '%s'. Важећи циљеви: %s"
 
 #: kicad/project_downgrade.cpp:458
-#, fuzzy
 msgid "Choose a destination outside the current project."
-msgstr "Струја"
+msgstr "Изаберите одредиште изван тренутног пројекта."
 
 #: kicad/project_downgrade.cpp:467
-#, fuzzy, c-format
+#, c-format
 msgid "Could not create the folder '%s'."
-msgstr "Немогуће сачувати фајл %s."
+msgstr "Није могуће направити фасциклу '%s'."
 
 #: kicad/project_downgrade.cpp:473
 #, c-format
@@ -42633,14 +42562,13 @@ msgid "The folder '%s' is not empty. Choose a new or empty folder."
 msgstr "Директоријум „%s“ није празан. Изаберите нови или празан директоријум."
 
 #: kicad/project_downgrade.cpp:504
-#, fuzzy, c-format
+#, c-format
 msgid "Some files could not be removed from '%s'."
-msgstr "Попуњавање зона"
+msgstr "Неке датотеке нису могле бити уклоњене из '%s'."
 
 #: kicad/project_downgrade.cpp:526 kicad/project_downgrade.cpp:529
-#, fuzzy
 msgid "Could not copy the project."
-msgstr "Немогуће направити комит након спајања: %s"
+msgstr "Није могуће копирати пројекат."
 
 #: kicad/project_downgrade.cpp:553
 msgid "Export failed: the board could not be converted. Nothing was written."
@@ -42662,24 +42590,21 @@ msgstr ""
 "формат."
 
 #: kicad/project_downgrade.cpp:599
-#, fuzzy
 msgid "Export failed: could not read the design rules file."
-msgstr "Немогуће пронаћи %s пин '%s'."
+msgstr "Извоз није успео: није могуће прочитати датотеку правила дизајна."
 
 #: kicad/project_downgrade.cpp:605
-#, fuzzy, c-format
+#, c-format
 msgid "Export failed: %s"
-msgstr "Грешка током спајања: %s"
+msgstr "Извоз није успео: %s"
 
 #: kicad/project_downgrade.cpp:610
-#, fuzzy
 msgid "Export failed: could not write the design rules file."
-msgstr "Немогуће пронаћи %s пин '%s'."
+msgstr "Извоз није успео: није могуће уписати датотеку правила дизајна."
 
 #: kicad/project_downgrade.cpp:622
-#, fuzzy
 msgid "Export failed: could not write the library table."
-msgstr "Неуспешно ажурирање табеле библиотека."
+msgstr "Извоз није успео: није могуће уписати табелу библиотека."
 
 #: kicad/project_downgrade.cpp:635
 #, c-format
@@ -42692,24 +42617,24 @@ msgstr ""
 "уписано."
 
 #: kicad/project_template.cpp:53
-#, fuzzy, c-format
+#, c-format
 msgid "Could not open the template path '%s'"
-msgstr "Немогуће пронаћи %s пин '%s'."
+msgstr "Није могуће отворити путању шаблона '%s'"
 
 #: kicad/project_template.cpp:58
-#, fuzzy, c-format
+#, c-format
 msgid "Could not find the expected 'meta' directory at '%s'"
-msgstr "Немогуће сачувати фајл %s."
+msgstr "Није могуће пронаћи очекивани директоријум 'meta' на '%s'"
 
 #: kicad/project_template.cpp:63
-#, fuzzy, c-format
+#, c-format
 msgid "Could not find the expected meta HTML file at '%s'"
-msgstr "Отвори"
+msgstr "Није могуће пронаћи очекивану meta HTML датотеку на '%s'"
 
 #: kicad/project_template.cpp:347
-#, fuzzy, c-format
+#, c-format
 msgid "Cannot create folder '%s'."
-msgstr "Немогуће сачувати фајл %s."
+msgstr "Није могуће направити фасциклу '%s'."
 
 #: kicad/project_tree_item.cpp:133
 msgid ""
@@ -42720,7 +42645,6 @@ msgstr ""
 "Да ли желите да наставите?"
 
 #: kicad/project_tree_item.cpp:135
-#, fuzzy
 msgid "Rename File"
 msgstr "Преименуј фајл"
 
@@ -42729,48 +42653,42 @@ msgid "Unable to rename file ... "
 msgstr "Немогуће преименовати датотеку ... "
 
 #: kicad/project_tree_item.cpp:143
-#, fuzzy
 msgid "Permission denied"
-msgstr "онемогућен приступ"
+msgstr "Приступ одбијен"
 
 #: kicad/project_tree_item.cpp:162
-#, fuzzy, c-format
+#, c-format
 msgid "Can not move '%s' to recycle bin."
-msgstr "Немогуће сачувати фајл %s."
+msgstr "Није могуће преместити '%s' у корпу."
 
 #: kicad/project_tree_item.cpp:165
-#, fuzzy, c-format
+#, c-format
 msgid "Can not move '%s' to trash."
-msgstr "Немогуће сачувати фајл %s."
+msgstr "Није могуће преместити '%s' у смеће."
 
 #: kicad/project_tree_pane.cpp:343
-#, fuzzy
 msgid "Directory name:"
-msgstr "Име:"
+msgstr "Назив директоријума:"
 
 #: kicad/project_tree_pane.cpp:343
-#, fuzzy
 msgid "Create New Directory"
-msgstr "Креирање зона"
+msgstr "Направи нови директоријум"
 
 #: kicad/project_tree_pane.cpp:889
-#, fuzzy
 msgid "Switch to this Project"
-msgstr "Пројект"
+msgstr "Пребаци на овај пројекат"
 
 #: kicad/project_tree_pane.cpp:890
 msgid "Close all editors, and switch to the selected project"
 msgstr "Затвори све уређиваче и пређи на изабрани пројекат"
 
 #: kicad/project_tree_pane.cpp:897
-#, fuzzy
 msgid "New Directory..."
-msgstr "Нова библиотека"
+msgstr "Нови директоријум..."
 
 #: kicad/project_tree_pane.cpp:898
-#, fuzzy
 msgid "Create a New Directory"
-msgstr "Креирање зона"
+msgstr "Направи нови директоријум"
 
 #: kicad/project_tree_pane.cpp:906 kicad/project_tree_pane.cpp:916
 msgid "Reveal in Finder"
@@ -42797,67 +42715,56 @@ msgid "Opens the directories in the default system file manager"
 msgstr "Отвара фасцикле у подразумеваном управљачу датотекама"
 
 #: kicad/project_tree_pane.cpp:931
-#, fuzzy
 msgid "Open the file in a Text Editor"
-msgstr "Текстуални едитор"
+msgstr "Отвори датотеку у уређивачу текста"
 
 #: kicad/project_tree_pane.cpp:933
-#, fuzzy
 msgid "Open files in a Text Editor"
-msgstr "Текстуални едитор"
+msgstr "Отвори датотеке у уређивачу текста"
 
 #: kicad/project_tree_pane.cpp:935
-#, fuzzy
 msgid "Edit in a Text Editor"
-msgstr "Текстуални едитор"
+msgstr "Уреди у уређивачу текста"
 
 #: kicad/project_tree_pane.cpp:941
-#, fuzzy
 msgid "Run Jobs"
-msgstr "%s или %s"
+msgstr "Покрени послове"
 
 #: kicad/project_tree_pane.cpp:949
-#, fuzzy
 msgid "Rename File..."
-msgstr "&Преименуј фајл..."
+msgstr "Преименуј датотеку..."
 
 #: kicad/project_tree_pane.cpp:950
 msgid "Rename file"
 msgstr "Преименуј фајл"
 
 #: kicad/project_tree_pane.cpp:954
-#, fuzzy
 msgid "Rename Files..."
-msgstr "&Преименуј фајл..."
+msgstr "Преименуј датотеке..."
 
 #: kicad/project_tree_pane.cpp:955
-#, fuzzy
 msgid "Rename files"
-msgstr "Преименуј фајл"
+msgstr "Преименуј датотеке"
 
 #: kicad/project_tree_pane.cpp:965
-#, fuzzy
 msgid "Delete the file and its content"
-msgstr "Избриши"
+msgstr "Обриши датотеку и њен садржај"
 
 #: kicad/project_tree_pane.cpp:967
-#, fuzzy
 msgid "Delete the files and their contents"
-msgstr "Избриши"
+msgstr "Обриши датотеке и њихов садржај"
 
 #: kicad/project_tree_pane.cpp:994
 msgid "Add Project to Version Control..."
 msgstr "Додај пројекат у систем за контролу верзија..."
 
 #: kicad/project_tree_pane.cpp:995
-#, fuzzy
 msgid "Initialize a new repository"
-msgstr "Попуњавање зона"
+msgstr "Иницијализуј ново спремиште"
 
 #: kicad/project_tree_pane.cpp:998
-#, fuzzy
 msgid "Configure Default Remote..."
-msgstr "Конфигуриши путање..."
+msgstr "Подеси подразумевано удаљено спремиште..."
 
 #: kicad/project_tree_pane.cpp:999
 msgid "Set or change the default remote URL and credentials"
@@ -42866,61 +42773,53 @@ msgstr ""
 "податке"
 
 #: kicad/project_tree_pane.cpp:1035
-#, fuzzy
 msgid "Switch to branch "
-msgstr "Пројект"
+msgstr "Пребаци на грану "
 
 #: kicad/project_tree_pane.cpp:1040
 msgid "Other..."
 msgstr "Остало..."
 
 #: kicad/project_tree_pane.cpp:1041
-#, fuzzy
 msgid "Switch to a different branch"
-msgstr "Релативна"
+msgstr "Пребаци на другу грану"
 
 #: kicad/project_tree_pane.cpp:1044
-#, fuzzy
 msgid "Switch to Branch"
-msgstr "Текстуални едитор"
+msgstr "Пребаци на грану"
 
 #: kicad/project_tree_pane.cpp:1051
-#, fuzzy
 msgid "Enable Git Integration"
-msgstr "Омогући Git праћење"
+msgstr "Омогући Git интеграцију"
 
 #: kicad/project_tree_pane.cpp:1052
 msgid "Re-enable Git integration for this project"
 msgstr "Поново омогући Git интеграцију за овај пројекат"
 
 #: kicad/project_tree_pane.cpp:1056
-#, fuzzy
 msgid "Disable Git Integration"
-msgstr "Омогући Git праћење"
+msgstr "Онемогући Git интеграцију"
 
 #: kicad/project_tree_pane.cpp:1057
 msgid "Disable Git integration for this project"
 msgstr "Онемогући Git интеграцију за овај пројекат"
 
 #: kicad/project_tree_pane.cpp:1114
-#, fuzzy, c-format
+#, c-format
 msgid "Change filename: '%s'"
-msgstr "Промјена облика курсора"
+msgstr "Промени назив датотеке: '%s'"
 
 #: kicad/project_tree_pane.cpp:1116
-#, fuzzy
 msgid "Change filename"
-msgstr "Промјена облика курсора"
+msgstr "Промени назив датотеке"
 
 #: kicad/project_tree_pane.cpp:1689
-#, fuzzy
 msgid "Please wait"
-msgstr "Дужина:"
+msgstr "Сачекајте"
 
 #: kicad/project_tree_pane.cpp:1690
-#, fuzzy
 msgid "Closing project..."
-msgstr "Нови пројект"
+msgstr "Затварање пројекта..."
 
 #: kicad/project_tree_pane.cpp:1707
 msgid ""
@@ -42931,108 +42830,89 @@ msgstr ""
 "Наставити са чекањем или прекинути?"
 
 #: kicad/project_tree_pane.cpp:1709
-#, fuzzy
 msgid "Git Operation Delayed"
-msgstr "(крајња тачка)"
+msgstr "Git операција је одложена"
 
 #: kicad/project_tree_pane.cpp:1711
-#, fuzzy
 msgid "Keep Waiting"
-msgstr "Референца"
+msgstr "Настави да чекаш"
 
 #: kicad/project_tree_pane.cpp:1711
 msgid "Abandon"
 msgstr "Прекини"
 
 #: kicad/project_tree_pane.cpp:1856
-#, fuzzy
 msgid "The selected directory is already a Git project."
-msgstr "Избриши"
+msgstr "Изабрани директоријум је већ Git пројекат."
 
 #: kicad/project_tree_pane.cpp:1882
-#, fuzzy
 msgid "Set default remote"
-msgstr "Изабери језик"
+msgstr "Постави подразумевани удаљени репозиторијум"
 
 #: kicad/project_tree_pane.cpp:1915
-#, fuzzy
 msgid "Fetch Remote"
-msgstr "Стави  "
+msgstr "Довуци са удаљеног репозиторијума"
 
 #: kicad/project_tree_pane.cpp:1982
-#, fuzzy
 msgid "Configure Default Remote"
-msgstr "Изабери језик"
+msgstr "Подеси подразумевани удаљени репозиторијум"
 
 #: kicad/project_tree_pane.cpp:2142
-#, fuzzy
 msgid "Could not create the branch."
-msgstr "Немогуће читање удаљене гране."
+msgstr "Није могуће направити грану."
 
 #: kicad/project_tree_traverser.cpp:213
-#, fuzzy, c-format
+#, c-format
 msgid "Cannot copy folder '%s'."
-msgstr "Немогуће сачувати фајл %s."
+msgstr "Није могуће копирати фасциклу '%s'."
 
 #: kicad/tools/kicad_manager_actions.cpp:39
-#, fuzzy
 msgid "New Project..."
-msgstr "Нови пројект"
+msgstr "Нови пројект..."
 
 #: kicad/tools/kicad_manager_actions.cpp:40
-#, fuzzy
 msgid "Create a new project based on an existing project"
-msgstr "Име симбола:"
+msgstr "Направи нови пројекат на основу постојећег пројекта"
 
 #: kicad/tools/kicad_manager_actions.cpp:47
-#, fuzzy
 msgid "Clone Project from Repository..."
-msgstr "Пројект"
+msgstr "Клонирај пројекат из спремишта..."
 
 #: kicad/tools/kicad_manager_actions.cpp:54
-#, fuzzy
 msgid "New Jobset File..."
-msgstr "Пројект"
+msgstr "Нова датотека скупа послова..."
 
 #: kicad/tools/kicad_manager_actions.cpp:61
-#, fuzzy
 msgid "Open Demo Project..."
-msgstr "&Отвори пројект..."
+msgstr "Отвори демо пројекат..."
 
 #: kicad/tools/kicad_manager_actions.cpp:69
-#, fuzzy
 msgid "Open Project..."
-msgstr "&Отвори пројект..."
+msgstr "Отвори пројекaт..."
 
 #: kicad/tools/kicad_manager_actions.cpp:76
-#, fuzzy
 msgid "Open Jobset File..."
-msgstr "Пројект"
+msgstr "Отвори датотеку скупа послова..."
 
 #: kicad/tools/kicad_manager_actions.cpp:83
-#, fuzzy
 msgid "Close Project"
-msgstr "Нови пројект"
+msgstr "Затвори пројекат"
 
 #: kicad/tools/kicad_manager_actions.cpp:102
-#, fuzzy
 msgid "Edit schematic in schematic editor"
-msgstr "Додјела шеме"
+msgstr "Уреди шему у уређивачу шеме"
 
 #: kicad/tools/kicad_manager_actions.cpp:124
-#, fuzzy
 msgid "Edit PCB in PCB editor"
-msgstr "Текстуални едитор"
+msgstr "Уреди PCB у уређивачу PCB-а"
 
 #: kicad/tools/kicad_manager_actions.cpp:135
-#, fuzzy
 msgid "Create, delete and edit PCB footprints"
-msgstr "Креирање зона"
+msgstr "Направи, обриши и уреди отиске PCB-а"
 
 #: kicad/tools/kicad_manager_actions.cpp:146
-#, fuzzy
 msgid "Preview Gerber output files"
-msgstr "Покажи Gerber фајлове"
+msgstr "Прегледај излазне Gerber датотеке"
 
 #: kicad/tools/kicad_manager_actions.cpp:165
 msgid "Edit drawing sheet borders and title block"
@@ -43043,14 +42923,12 @@ msgid "Run Plugin and Content Manager"
 msgstr "Покрени менаџер додатака и садржаја"
 
 #: kicad/tools/kicad_manager_actions.cpp:180
-#, fuzzy
 msgid "Open Text Editor"
-msgstr "Отвори"
+msgstr "Отвори уређивач текста"
 
 #: kicad/tools/kicad_manager_actions.cpp:181
-#, fuzzy
 msgid "Launch preferred text editor"
-msgstr "Текстуални едитор"
+msgstr "Покрени жељени уређивач текста"
 
 #: kicad/tools/kicad_manager_actions.cpp:199
 msgid "Export for Older KiCad Version..."
@@ -43061,58 +42939,48 @@ msgid "Export a copy of the project that an older KiCad can open"
 msgstr "Извези копију пројекта коју старији KiCad може да отвори"
 
 #: kicad/tools/kicad_manager_actions.cpp:205
-#, fuzzy
 msgid "Archive Project..."
-msgstr "&Архивирати пројект..."
+msgstr "Архивирај пројекат..."
 
 #: kicad/tools/kicad_manager_actions.cpp:206
 msgid "Archive all project files"
 msgstr "Архивирати све пројектне фајлове"
 
 #: kicad/tools/kicad_manager_actions.cpp:212
-#, fuzzy
 msgid "Unarchive Project..."
-msgstr "Пројект"
+msgstr "Дерархивирај пројекат..."
 
 #: kicad/tools/kicad_manager_actions.cpp:213
-#, fuzzy
 msgid "Unarchive project files from zip archive"
-msgstr "Архивирати све пројектне фајлове"
+msgstr "Отпакуј датотеке пројекта из zip архиве"
 
 #: kicad/tools/kicad_manager_actions.cpp:220
-#, fuzzy
 msgid "Reveal Project in Finder"
-msgstr "Отвори"
+msgstr "Прикажи пројекат у Finder-у"
 
 #: kicad/tools/kicad_manager_actions.cpp:221
-#, fuzzy
 msgid "Open project folder in Finder"
-msgstr "Прикажи"
+msgstr "Отвори фасциклу пројекта у Finder-у"
 
 #: kicad/tools/kicad_manager_actions.cpp:223
-#, fuzzy
 msgid "Browse Project Files"
-msgstr "Пројект"
+msgstr "Прегледај датотеке пројекта"
 
 #: kicad/tools/kicad_manager_actions.cpp:224
-#, fuzzy
 msgid "Open project directory in file explorer"
-msgstr "Пројект"
+msgstr "Отвори директоријум пројекта у истраживачу датотека"
 
 #: kicad/tools/kicad_manager_actions.cpp:232
-#, fuzzy
 msgid "Restore project files from local history"
-msgstr "Архивирати све пројектне фајлове"
+msgstr "Врати датотеке пројекта из локалне историје"
 
 #: kicad/tools/kicad_manager_actions.cpp:239
-#, fuzzy
 msgid "Show or hide local history panel"
-msgstr "Прикажи"
+msgstr "Прикажи или сакриј панел локалне историје"
 
 #: kicad/tools/kicad_manager_control.cpp:93
-#, fuzzy
 msgid "Create New Project"
-msgstr "Нови"
+msgstr "Направи нови пројекат"
 
 #: kicad/tools/kicad_manager_control.cpp:145
 msgid ""
@@ -43131,20 +42999,18 @@ msgid "No project template was selected.  Cannot generate new project."
 msgstr "Није изабран шаблон пројекта. Није могуће генерисати нови пројекат."
 
 #: kicad/tools/kicad_manager_control.cpp:298
-#, fuzzy
 msgid "New Project Folder"
-msgstr "Нови"
+msgstr "Нова фасцикла пројекта"
 
 #: kicad/tools/kicad_manager_control.cpp:338
 #: kicad/tools/kicad_manager_control.cpp:948
-#, fuzzy, c-format
+#, c-format
 msgid "Insufficient permissions to write to folder '%s'."
-msgstr "Немогуће сачувати фајл %s."
+msgstr "Недовољне дозволе за упис у фасциклу '%s'."
 
 #: kicad/tools/kicad_manager_control.cpp:357
-#, fuzzy
 msgid "Overwriting files:"
-msgstr "Сви фајлови (*.*)|*.*"
+msgstr "Преписивање датотека:"
 
 #: kicad/tools/kicad_manager_control.cpp:362
 msgid "Similar files already exist in the destination folder."
@@ -43155,14 +43021,12 @@ msgid "A problem occurred creating new project from template."
 msgstr "Дошло је до проблема при креирању новог пројекта из шаблона."
 
 #: kicad/tools/kicad_manager_control.cpp:407
-#, fuzzy
 msgid "Clone Project from Git Repository"
-msgstr "Нови"
+msgstr "Клонирај пројекат из Git спремишта"
 
 #: kicad/tools/kicad_manager_control.cpp:444
-#, fuzzy
 msgid "Clone Repository"
-msgstr "ERC извјештај"
+msgstr "Клонирај спремиште"
 
 #: kicad/tools/kicad_manager_control.cpp:486
 #, c-format
@@ -43174,31 +43038,24 @@ msgstr ""
 "у '%s', које можете обрисати ако вам нису потребне."
 
 #: kicad/tools/kicad_manager_control.cpp:555
-#, fuzzy
 msgid "Create New Jobset"
-msgstr "Нови"
+msgstr "Направи нови скуп послова"
 
 #: kicad/tools/kicad_manager_control.cpp:591
-#, fuzzy
 msgid "Open Existing Project"
-msgstr "Пројект"
+msgstr "Отвори постојећи пројекат"
 
 #: kicad/tools/kicad_manager_control.cpp:635
-#, fuzzy
 msgid "Open Jobset"
-msgstr "Сачувај као"
+msgstr "Отвори скуп послова"
 
 #: kicad/tools/kicad_manager_control.cpp:672
-#, fuzzy
 msgid "Archive Project Files"
-msgstr "Пројект"
+msgstr "Архивирај датотеке пројекта"
 
 #: kicad/tools/kicad_manager_control.cpp:716
-#, fuzzy
 msgid "You have unsaved changes. Save them before exporting?"
-msgstr ""
-"Немогуће обједињење: Имате измјене које нису у стејџу. Молим комитујте или "
-"стеширајте их прије новог повлачења."
+msgstr "Имате несачуване промене. Сачувати их пре извоза?"
 
 #: kicad/tools/kicad_manager_control.cpp:733
 msgid "The schematic was not saved. Nothing was exported."
@@ -43223,64 +43080,57 @@ msgid ""
 msgstr "Фасцикла '%s' није празна. Изаберите локацију на којој још не постоји."
 
 #: kicad/tools/kicad_manager_control.cpp:851
-#, fuzzy, c-format
+#, c-format
 msgid "Exported to '%s'."
-msgstr "Попуњавање зона"
+msgstr "Извезено у '%s'."
 
 #: kicad/tools/kicad_manager_control.cpp:917
-#, fuzzy
 msgid "Save Project To"
-msgstr "Сачувај пројект"
+msgstr "Сачувај пројекат у"
 
 #: kicad/tools/kicad_manager_control.cpp:940
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "Folder '%s' could not be created.\n"
 "\n"
 "Please make sure you have sufficient permissions."
 msgstr ""
-"Путања бибилиотеке '%s' се не може направити.\n"
+"Фасцикла '%s' није могла бити направљена.\n"
 "\n"
-"Осигурајте да имате право уписа и покушајте поново."
+"Уверите се да имате довољне дозволе."
 
 #: kicad/tools/kicad_manager_control.cpp:1004
-#, fuzzy
 msgid "Create (or open) a project to edit a schematic."
-msgstr "Нови"
+msgstr "Направите (или отворите) пројекат да бисте уређивали шему."
 
 #: kicad/tools/kicad_manager_control.cpp:1009
-#, fuzzy
 msgid "Create (or open) a project to edit a pcb."
-msgstr "Нови"
+msgstr "Направите (или отворите) пројекат да бисте уређивали PCB."
 
 #: kicad/tools/kicad_manager_control.cpp:1024
-#, fuzzy
 msgid "Application failed to load:\n"
-msgstr "Попуњавање зона"
+msgstr "Апликација није успела да се учита:\n"
 
 #: kicad/tools/kicad_manager_control.cpp:1030
-#, fuzzy
 msgid "Application cannot start."
-msgstr "Попуњавање зона"
+msgstr "Апликација не може да се покрене."
 
 #: kicad/update_manager.cpp:172
-#, fuzzy
 msgid "Update Check"
-msgstr "Поља"
+msgstr "Провера ажурирања"
 
 #: kicad/update_manager.cpp:183
 msgid "Requesting update info"
 msgstr "Захтевам информације о ажурирању"
 
 #: kicad/update_manager.cpp:263
-#, fuzzy, c-format
+#, c-format
 msgid "Unable to parse update response: %s"
-msgstr "Попуњавање зона"
+msgstr "Није могуће рашчланити одговор о ажурирању: %s"
 
 #: kicad/widgets/filedlg_new_project.h:36
-#, fuzzy
 msgid "Create a new folder for the project"
-msgstr "Нови"
+msgstr "Направи нову фасциклу за пројекат"
 
 #: libs/kiplatform/include/printing.h:48
 #: pcbnew/dialogs/dialog_export_step_process.cpp:198
@@ -43289,9 +43139,8 @@ msgstr "Успех"
 
 #: libs/kiplatform/include/printing.h:49
 #: pcbnew/tools/multichannel_tool.cpp:2458
-#, fuzzy
 msgid "Cancelled"
-msgstr "Прекид"
+msgstr "Отказано"
 
 #: libs/kiplatform/include/printing.h:50
 #: pcbnew/dialogs/panel_fp_properties_3d_model.cpp:835
@@ -43300,36 +43149,31 @@ msgid "File not found"
 msgstr "Фајл није пронађен"
 
 #: libs/kiplatform/include/printing.h:51
-#, fuzzy
 msgid "Failed to load PDF"
-msgstr "Попуњавање зона"
+msgstr "Није могуће учитати PDF"
 
 #: libs/kiplatform/include/printing.h:52
-#, fuzzy
 msgid "Failed to print"
-msgstr "Залијепи"
+msgstr "Штампање није успело"
 
 #: libs/kiplatform/include/printing.h:53
-#, fuzzy
 msgid "Unsupported"
-msgstr "Отвори"
+msgstr "Неподржано"
 
 #: libs/kiplatform/include/printing.h:54
 #: pcbnew/dialogs/panel_fp_properties_3d_model.cpp:845
-#, fuzzy
 msgid "Unknown error"
-msgstr "Непозната метода"
+msgstr "Непозната грешка"
 
 #: libs/kiplatform/os/windows/environment.cpp:84
-#, fuzzy, c-format
+#, c-format
 msgid "Error code: %d"
-msgstr "Грешка: "
+msgstr "Код грешке: %d"
 
 #: pagelayout_editor/dialogs/design_inspector.cpp:226
 #: pcbnew/generators/pcb_via_stitch.cpp:1725
-#, fuzzy
 msgid "Layout"
-msgstr "Преглед"
+msgstr "Распоред"
 
 #: pagelayout_editor/dialogs/design_inspector.cpp:233
 #, c-format
@@ -43337,44 +43181,37 @@ msgid "Size: %.1fx%.1fmm"
 msgstr "Величина: %.1fx%.1fmm"
 
 #: pagelayout_editor/dialogs/dialog_new_dataitem_base.cpp:30
-#, fuzzy
 msgid "Y start:"
-msgstr "Y:"
+msgstr "Почетак Y:"
 
 #: pagelayout_editor/dialogs/dialog_new_dataitem_base.cpp:44
-#, fuzzy
 msgid "X start:"
-msgstr "X:"
+msgstr "Почетак X:"
 
 #: pagelayout_editor/dialogs/dialog_new_dataitem_base.cpp:64
 #: pagelayout_editor/dialogs/dialog_new_dataitem_base.cpp:124
-#, fuzzy
 msgid "Origin"
-msgstr "Почетак:"
+msgstr "Исходиште"
 
 #: pagelayout_editor/dialogs/dialog_new_dataitem_base.cpp:68
 #: pagelayout_editor/dialogs/dialog_new_dataitem_base.cpp:128
-#, fuzzy
 msgid "Upper Right"
-msgstr "Десно"
+msgstr "Горњи десни"
 
 #: pagelayout_editor/dialogs/dialog_new_dataitem_base.cpp:68
 #: pagelayout_editor/dialogs/dialog_new_dataitem_base.cpp:128
-#, fuzzy
 msgid "Upper Left"
-msgstr "Лијево"
+msgstr "Горњи леви"
 
 #: pagelayout_editor/dialogs/dialog_new_dataitem_base.cpp:68
 #: pagelayout_editor/dialogs/dialog_new_dataitem_base.cpp:128
-#, fuzzy
 msgid "Lower Right"
-msgstr "Десно"
+msgstr "Доњи десни"
 
 #: pagelayout_editor/dialogs/dialog_new_dataitem_base.cpp:68
 #: pagelayout_editor/dialogs/dialog_new_dataitem_base.cpp:128
-#, fuzzy
 msgid "Lower Left"
-msgstr "Лијево"
+msgstr "Доњи леви"
 
 #: pagelayout_editor/dialogs/dialog_new_dataitem_base.cpp:90
 msgid "X end:"
@@ -43385,19 +43222,16 @@ msgid "Y end:"
 msgstr "Крај Y :"
 
 #: pagelayout_editor/dialogs/dialog_new_dataitem_base.h:69
-#, fuzzy
 msgid "New Item"
-msgstr "Нови"
+msgstr "Нова ставка"
 
 #: pagelayout_editor/dialogs/dialogs_for_printing.cpp:232
-#, fuzzy
 msgid "Print Drawing Sheet"
-msgstr "Опције цртања"
+msgstr "Одштампај лист за цртање"
 
 #: pagelayout_editor/dialogs/dialogs_for_printing.cpp:237
-#, fuzzy
 msgid "An error occurred attempting to print the drawing sheet."
-msgstr "Грешка: "
+msgstr "Дошло је до грешке при покушају штампања листа за цртање."
 
 #: pagelayout_editor/dialogs/dialogs_for_printing.cpp:238
 msgid "Printing"
@@ -43408,94 +43242,82 @@ msgid "The current drawing sheet has been modified. Save changes?"
 msgstr "Тренутни лист за цртање је измењен. Сачувати промене?"
 
 #: pagelayout_editor/files.cpp:77
-#, fuzzy, c-format
+#, c-format
 msgid "File '%s' loaded"
-msgstr "Фајл \"%s\" је учитан"
+msgstr "Датотека '%s' је учитана"
 
 #: pagelayout_editor/files.cpp:127
-#, fuzzy
 msgid "Append Existing Drawing Sheet"
-msgstr "Пројект"
+msgstr "Додај постојећи лист за цртање"
 
 #: pagelayout_editor/files.cpp:140 pagelayout_editor/files.cpp:168
-#, fuzzy, c-format
+#, c-format
 msgid "Unable to load %s file"
-msgstr "грешка у отварању фајла"
+msgstr "Није могуће учитати %s датотеку"
 
 #: pagelayout_editor/files.cpp:147
-#, fuzzy, c-format
+#, c-format
 msgid "File '%s' inserted"
-msgstr "Фајл \"%s\" је унешен"
+msgstr "Датотека '%s' је уметнута"
 
 #: pagelayout_editor/files.cpp:156
-#, fuzzy
 msgid "Open Drawing Sheet"
-msgstr "Опције цртања"
+msgstr "Отвори лист за цртање"
 
 #: pagelayout_editor/files.cpp:184 pcbnew/router/router_tool.cpp:850
 #: pcbnew/router/router_tool.cpp:911
-#, fuzzy, c-format
+#, c-format
 msgid "Unable to write '%s'."
-msgstr "Попуњавање зона"
+msgstr "Није могуће уписати '%s'."
 
 #: pagelayout_editor/files.cpp:198
-#, fuzzy
 msgid "Save Drawing Sheet As"
-msgstr "Опције цртања"
+msgstr "Сачувај лист за цртање као"
 
 #: pagelayout_editor/files.cpp:275
-#, fuzzy
 msgid "Layout file is read only."
-msgstr "фајл не постоји"
+msgstr "Датотека распореда је само за читање."
 
 #: pagelayout_editor/pl_editor_frame.cpp:106
-#, fuzzy
 msgid "KiCad Drawing Sheet Editor"
-msgstr "Опције цртања"
+msgstr "KiCad уређивач листова за цртање"
 
 #: pagelayout_editor/pl_editor_frame.cpp:172
 msgid "coord origin: Right Bottom page corner"
 msgstr "исходиште координата: доњи десни угао странице"
 
 #: pagelayout_editor/pl_editor_frame.cpp:497
-#, fuzzy
 msgid "Error Init Printer info"
-msgstr "Грешка: "
+msgstr "Грешка при иницијализацији података штампача"
 
 #: pagelayout_editor/pl_editor_frame.cpp:584
-#, fuzzy
 msgid "[no drawing sheet loaded]"
-msgstr "Опције цртања"
+msgstr "[није учитан лист за цртање]"
 
 #: pagelayout_editor/pl_editor_frame.cpp:806
-#, fuzzy, c-format
+#, c-format
 msgid "coord origin: %s"
-msgstr "Попуњавање зона"
+msgstr "исходиште координата: %s"
 
 #: pagelayout_editor/pl_editor_frame.cpp:926
-#, fuzzy
 msgid "New drawing sheet file is unsaved"
-msgstr "Додјела шеме"
+msgstr "Нова датотека листа за цртање није сачувана"
 
 #: pagelayout_editor/pl_editor_frame.cpp:930
-#, fuzzy
 msgid "Drawing sheet changes are unsaved"
-msgstr "Попуњавање зона"
+msgstr "Промене на листу за цртање нису сачуване"
 
 #: pagelayout_editor/pl_editor_frame.cpp:977
-#, fuzzy
 msgid "Page Width"
-msgstr "dPair ширина"
+msgstr "Ширина странице"
 
 #: pagelayout_editor/pl_editor_frame.cpp:978
-#, fuzzy
 msgid "Page Height"
-msgstr "Висина текста"
+msgstr "Висина странице"
 
 #: pagelayout_editor/pl_editor_frame.h:288
-#, fuzzy
 msgid "Left Top paper corner"
-msgstr "Направити угао"
+msgstr "Горњи леви угао папира"
 
 #: pagelayout_editor/pl_editor_frame.h:289
 msgid "Right Bottom page corner"
@@ -43510,86 +43332,73 @@ msgid "Right Top page corner"
 msgstr "Горњи десни угао странице"
 
 #: pagelayout_editor/pl_editor_frame.h:292
-#, fuzzy
 msgid "Left Top page corner"
-msgstr "Направити угао"
+msgstr "Горњи леви угао странице"
 
 #: pagelayout_editor/pl_properties.cpp:95
-#, fuzzy
 msgid "Enter an integer value."
-msgstr "Име симбола:"
+msgstr "Унесите цео број."
 
 #: pagelayout_editor/pl_properties.cpp:119
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:240
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:296
-#, fuzzy
 msgid "Top left"
-msgstr "Лијево"
+msgstr "Горњи леви"
 
 #: pagelayout_editor/pl_properties.cpp:120
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:244
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:300
-#, fuzzy
 msgid "Top right"
-msgstr "Десно"
+msgstr "Горњи десни"
 
 #: pagelayout_editor/pl_properties.cpp:121
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:247
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:303
-#, fuzzy
 msgid "Bottom left"
-msgstr "Лијево"
+msgstr "Доњи леви"
 
 #: pagelayout_editor/pl_properties.cpp:122
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:250
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:306
-#, fuzzy
 msgid "Bottom right"
-msgstr "Десно"
+msgstr "Доњи десни"
 
 #: pagelayout_editor/pl_properties.cpp:125
-#, fuzzy
 msgid "All pages"
 msgstr "Све странице"
 
 #: pagelayout_editor/pl_properties.cpp:126
-#, fuzzy
 msgid "First page only"
-msgstr "Поставке странице"
+msgstr "Само прва страница"
 
 #: pagelayout_editor/pl_properties.cpp:127
-#, fuzzy
 msgid "Subsequent pages"
 msgstr "Наредне странице"
 
 #: pagelayout_editor/pl_properties.cpp:178
-#, fuzzy
 msgid "Page Option"
-msgstr "Опције слика:"
+msgstr "Опција странице"
 
 #: pagelayout_editor/pl_properties.cpp:188
-#, fuzzy
 msgid "Anchor"
-msgstr "Сидра"
+msgstr "Сидро"
 
 #: pagelayout_editor/pl_properties.cpp:195
 #: pagelayout_editor/pl_properties.cpp:200
 #: pagelayout_editor/pl_properties.cpp:206
-#, fuzzy
 msgid "End Position"
-msgstr "X позиција"
+msgstr "Крајња позиција"
 
 #: pagelayout_editor/pl_properties.cpp:203
-#, fuzzy
 msgid "End Anchor"
-msgstr "Сидра"
+msgstr "Крајње сидро"
 
 #: pagelayout_editor/pl_properties.cpp:217
 #: pagelayout_editor/pl_properties.cpp:268
 #: pagelayout_editor/pl_properties.cpp:276
-#, fuzzy
 msgid "Set to 0 to use the drawing sheet default."
-msgstr "Врати на почетна подешавања"
+msgstr ""
+"Поставите на 0 да бисте користили подразумевану вредност листа за цртање."
 
 #: pagelayout_editor/pl_properties.cpp:228
 #, fuzzy
@@ -43983,7 +43792,7 @@ msgstr "Метализована контактна подлога: (пречн�
 
 #: pcb_calculator/calculator_panels/panel_board_class_base.cpp:77
 msgid "NP Pad: (diameter - drill)"
-msgstr ""
+msgstr "NP подлошка: (пречник − пречник бушења)"
 
 #: pcb_calculator/calculator_panels/panel_cable_size.cpp:94
 #, fuzzy
@@ -44007,127 +43816,127 @@ msgstr "0000"
 
 #: pcb_calculator/calculator_panels/panel_cable_size.cpp:98
 msgid "AWG1"
-msgstr ""
+msgstr "AWG1"
 
 #: pcb_calculator/calculator_panels/panel_cable_size.cpp:99
 msgid "AWG2"
-msgstr ""
+msgstr "AWG2"
 
 #: pcb_calculator/calculator_panels/panel_cable_size.cpp:100
 msgid "AWG3"
-msgstr ""
+msgstr "AWG3"
 
 #: pcb_calculator/calculator_panels/panel_cable_size.cpp:101
 msgid "AWG4"
-msgstr ""
+msgstr "AWG4"
 
 #: pcb_calculator/calculator_panels/panel_cable_size.cpp:102
 msgid "AWG5"
-msgstr ""
+msgstr "AWG5"
 
 #: pcb_calculator/calculator_panels/panel_cable_size.cpp:103
 msgid "AWG6"
-msgstr ""
+msgstr "AWG6"
 
 #: pcb_calculator/calculator_panels/panel_cable_size.cpp:104
 msgid "AWG7"
-msgstr ""
+msgstr "AWG7"
 
 #: pcb_calculator/calculator_panels/panel_cable_size.cpp:105
 msgid "AWG8"
-msgstr ""
+msgstr "AWG8"
 
 #: pcb_calculator/calculator_panels/panel_cable_size.cpp:106
 msgid "AWG9"
-msgstr ""
+msgstr "AWG9"
 
 #: pcb_calculator/calculator_panels/panel_cable_size.cpp:107
 msgid "AWG10"
-msgstr ""
+msgstr "AWG10"
 
 #: pcb_calculator/calculator_panels/panel_cable_size.cpp:108
 msgid "AWG11"
-msgstr ""
+msgstr "AWG11"
 
 #: pcb_calculator/calculator_panels/panel_cable_size.cpp:109
 msgid "AWG12"
-msgstr ""
+msgstr "AWG12"
 
 #: pcb_calculator/calculator_panels/panel_cable_size.cpp:110
 msgid "AWG13"
-msgstr ""
+msgstr "AWG13"
 
 #: pcb_calculator/calculator_panels/panel_cable_size.cpp:111
 msgid "AWG14"
-msgstr ""
+msgstr "AWG14"
 
 #: pcb_calculator/calculator_panels/panel_cable_size.cpp:112
 msgid "AWG15"
-msgstr ""
+msgstr "AWG15"
 
 #: pcb_calculator/calculator_panels/panel_cable_size.cpp:113
 msgid "AWG16"
-msgstr ""
+msgstr "AWG16"
 
 #: pcb_calculator/calculator_panels/panel_cable_size.cpp:114
 msgid "AWG17"
-msgstr ""
+msgstr "AWG17"
 
 #: pcb_calculator/calculator_panels/panel_cable_size.cpp:115
 msgid "AWG18"
-msgstr ""
+msgstr "AWG18"
 
 #: pcb_calculator/calculator_panels/panel_cable_size.cpp:116
 msgid "AWG19"
-msgstr ""
+msgstr "AWG19"
 
 #: pcb_calculator/calculator_panels/panel_cable_size.cpp:117
 msgid "AWG20"
-msgstr ""
+msgstr "AWG20"
 
 #: pcb_calculator/calculator_panels/panel_cable_size.cpp:118
 msgid "AWG21"
-msgstr ""
+msgstr "AWG21"
 
 #: pcb_calculator/calculator_panels/panel_cable_size.cpp:119
 msgid "AWG22"
-msgstr ""
+msgstr "AWG22"
 
 #: pcb_calculator/calculator_panels/panel_cable_size.cpp:120
 msgid "AWG23"
-msgstr ""
+msgstr "AWG23"
 
 #: pcb_calculator/calculator_panels/panel_cable_size.cpp:121
 msgid "AWG24"
-msgstr ""
+msgstr "AWG24"
 
 #: pcb_calculator/calculator_panels/panel_cable_size.cpp:122
 msgid "AWG25"
-msgstr ""
+msgstr "AWG25"
 
 #: pcb_calculator/calculator_panels/panel_cable_size.cpp:123
 msgid "AWG26"
-msgstr ""
+msgstr "AWG26"
 
 #: pcb_calculator/calculator_panels/panel_cable_size.cpp:124
 msgid "AWG27"
-msgstr ""
+msgstr "AWG27"
 
 #: pcb_calculator/calculator_panels/panel_cable_size.cpp:125
 msgid "AWG28"
-msgstr ""
+msgstr "AWG28"
 
 #: pcb_calculator/calculator_panels/panel_cable_size.cpp:126
 msgid "AWG29"
-msgstr ""
+msgstr "AWG29"
 
 #: pcb_calculator/calculator_panels/panel_cable_size.cpp:127
 msgid "AWG30"
-msgstr ""
+msgstr "AWG30"
 
 #: pcb_calculator/calculator_panels/panel_cable_size.cpp:244
 msgid "Electrical Resistivity in Ohm*m at 20 deg C"
-msgstr ""
+msgstr "Електрична отпорност на 20 °C (Ω·m)"
 
 #: pcb_calculator/calculator_panels/panel_cable_size.cpp:268
 #, fuzzy
@@ -44152,7 +43961,7 @@ msgstr "Име:"
 
 #: pcb_calculator/calculator_panels/panel_cable_size_base.cpp:65
 msgid "mm^2"
-msgstr ""
+msgstr "mm^2"
 
 #: pcb_calculator/calculator_panels/panel_cable_size_base.cpp:69
 #, fuzzy
@@ -44161,7 +43970,7 @@ msgstr "Бакар:"
 
 #: pcb_calculator/calculator_panels/panel_cable_size_base.cpp:71
 msgid "Specific resistance in Ohm*m at 20 deg C"
-msgstr ""
+msgstr "Специфична електрична отпорност на 20 °C (Ω·m)"
 
 #: pcb_calculator/calculator_panels/panel_cable_size_base.cpp:83
 #: pcb_calculator/calculator_panels/panel_cable_size_base.cpp:105
@@ -44191,7 +44000,7 @@ msgstr "Сви фајлови (*.*)|*.*"
 
 #: pcb_calculator/calculator_panels/panel_cable_size_base.cpp:95
 msgid "Thermal coefficient at 20 deg C"
-msgstr ""
+msgstr "Температурни коефицијент на 20 °C"
 
 #: pcb_calculator/calculator_panels/panel_cable_size_base.cpp:114
 #, fuzzy
@@ -44201,7 +44010,7 @@ msgstr "Измјери удаљеност"
 #: pcb_calculator/calculator_panels/panel_cable_size_base.cpp:126
 #, c-format
 msgid "Frequency for 100% skin depth:"
-msgstr ""
+msgstr "Фреквенција за 100% дубину продирања:"
 
 #: pcb_calculator/calculator_panels/panel_cable_size_base.cpp:138
 #, fuzzy
@@ -44215,7 +44024,7 @@ msgstr "Тренутно дугме:"
 
 #: pcb_calculator/calculator_panels/panel_cable_size_base.cpp:156
 msgid "A/mm^2"
-msgstr ""
+msgstr "A/mm^2"
 
 #: pcb_calculator/calculator_panels/panel_cable_size_base.cpp:167
 #, fuzzy
@@ -44230,6 +44039,8 @@ msgstr "Сви фајлови (*.*)|*.*"
 #: pcb_calculator/calculator_panels/panel_cable_size_base.cpp:177
 msgid "Off-Load max conductor temp. Reference: 20 deg C"
 msgstr ""
+"Максимална температура неоптерећеног проводника. Референтна температура: 20 °"
+"C"
 
 #: pcb_calculator/calculator_panels/panel_cable_size_base.cpp:186
 #: pcb_calculator/calculator_panels/panel_fusing_current_base.cpp:40
@@ -44237,7 +44048,7 @@ msgstr ""
 #: pcb_calculator/calculator_panels/panel_track_width_base.cpp:49
 #: pcb_calculator/calculator_panels/panel_via_size_base.cpp:176
 msgid "deg C"
-msgstr ""
+msgstr "°C"
 
 #: pcb_calculator/calculator_panels/panel_cable_size_base.cpp:190
 #: pcb_calculator/calculator_panels/panel_fusing_current_base.cpp:92
@@ -44247,7 +44058,7 @@ msgstr "Струја"
 
 #: pcb_calculator/calculator_panels/panel_cable_size_base.cpp:203
 msgid "Length includes the return path"
-msgstr ""
+msgstr "Дужина укључује и повратну путању"
 
 #: pcb_calculator/calculator_panels/panel_cable_size_base.cpp:215
 #, fuzzy
@@ -44256,7 +44067,7 @@ msgstr "Удаљеност:"
 
 #: pcb_calculator/calculator_panels/panel_cable_size_base.cpp:217
 msgid "DC Resistance of the conductor"
-msgstr ""
+msgstr "Једносмерна отпорност проводника"
 
 #: pcb_calculator/calculator_panels/panel_cable_size_base.cpp:224
 #: pcb_calculator/calculator_panels/panel_track_width_base.cpp:156
@@ -44264,7 +44075,7 @@ msgstr ""
 #: pcb_calculator/calculator_panels/panel_via_size_base.cpp:234
 #: pcb_calculator/calculator_panels/panel_via_size_base.cpp:344
 msgid "ohm"
-msgstr ""
+msgstr "Ω (ом)"
 
 #: pcb_calculator/calculator_panels/panel_cable_size_base.cpp:228
 #: pcb_calculator/calculator_panels/panel_track_width_base.cpp:160
@@ -44275,15 +44086,15 @@ msgstr "Пад напона:"
 
 #: pcb_calculator/calculator_panels/panel_cable_size_base.cpp:240
 msgid "Dissipated power:"
-msgstr ""
+msgstr "Расипана снага:"
 
 #: pcb_calculator/calculator_panels/panel_color_code_base.cpp:20
 msgid "10% / 5%"
-msgstr ""
+msgstr "10% / 5%"
 
 #: pcb_calculator/calculator_panels/panel_color_code_base.cpp:20
 msgid "<= 2%"
-msgstr ""
+msgstr "<= 2%"
 
 #: pcb_calculator/calculator_panels/panel_color_code_base.cpp:22
 #: pcb_calculator/calculator_panels/panel_color_code_base.cpp:54
@@ -44293,31 +44104,31 @@ msgstr "Толеранција:"
 
 #: pcb_calculator/calculator_panels/panel_color_code_base.cpp:34
 msgid "1st Band"
-msgstr ""
+msgstr "први опсег"
 
 #: pcb_calculator/calculator_panels/panel_color_code_base.cpp:38
 msgid "2nd Band"
-msgstr ""
+msgstr "други опсег"
 
 #: pcb_calculator/calculator_panels/panel_color_code_base.cpp:42
 msgid "3rd Band"
-msgstr ""
+msgstr "трећи опсег"
 
 #: pcb_calculator/calculator_panels/panel_color_code_base.cpp:46
 msgid "4th Band"
-msgstr ""
+msgstr "четврти опсег"
 
 #: pcb_calculator/calculator_panels/panel_color_code_base.cpp:50
 msgid "Multiplier"
-msgstr ""
+msgstr "Множилац"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_base.cpp:19
 msgid "IPC 2221"
-msgstr ""
+msgstr "IPC 2221"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_base.cpp:21
 msgid "IEC 60664"
-msgstr ""
+msgstr "IEC 60664"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664.cpp:221
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664.cpp:232
@@ -44338,27 +44149,27 @@ msgstr ""
 #: pcbnew/widgets/search_handlers.cpp:919
 #: pcbnew/widgets/search_handlers.cpp:920
 msgid "N/A"
-msgstr ""
+msgstr "Није применљиво"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:24
 msgid "Insulation for equipment within low-voltage supply systems"
-msgstr ""
+msgstr "Изолација опреме унутар нисконапонских система напајања"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:31
 msgid "Determine the transient impulse voltage to withstand"
-msgstr ""
+msgstr "Одреди потребни ниво издржљивости на пренапонски импулс"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:41
 msgid "Rated Voltage (RMS or DC):"
-msgstr ""
+msgstr "Називни напон (ефективна вредност или једносмерни напон):"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:43
 msgid "Voltage of the mains supply"
-msgstr ""
+msgstr "Напон мрежног напајања"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:54
 msgid "Overvoltage category:"
-msgstr ""
+msgstr "Категорија пренапона:"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:56
 msgid ""
@@ -44375,22 +44186,34 @@ msgid ""
 "OVC IV: Equipment at the origin of the installation (eg: electricity meters, "
 "primary overcurrent protection devices)"
 msgstr ""
+"OVC I: Опрема која није директно повезана на мрежно напајање.\n"
+"\n"
+"OVC II: Потрошачка опрема која се напаја из фиксне електричне инсталације "
+"(нпр. кућни апарати, преносиви алати и потрошачи у домаћинству). OVC III се "
+"примењује ако постоје захтеви у погледу поузданости и расположивости.\n"
+"\n"
+"OVC III: Опрема у фиксним електричним инсталацијама за коју постоје захтеви "
+"у погледу поузданости и расположивости (нпр. електрични прекидачи и опрема "
+"за индустријску употребу).\n"
+"\n"
+"OVC IV: Опрема на почетку електричне инсталације (нпр. електрична бројила и "
+"уређаји за примарну заштиту од прекомерне струје)"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:60
 msgid "OVC I"
-msgstr ""
+msgstr "OVC I"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:60
 msgid "OVC II"
-msgstr ""
+msgstr "OVC II"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:60
 msgid "OVC III"
-msgstr ""
+msgstr "OVC III"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:60
 msgid "OVC IV"
-msgstr ""
+msgstr "OVC IV"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:83
 #, fuzzy
@@ -44403,6 +44226,9 @@ msgid ""
 "withstand this value without a breakdown of insulation. This impulse voltage "
 "is a standard 1.2/50µs wave"
 msgstr ""
+"На основу називног напона и категорије пренапона одређује се вредност "
+"импулсног напона коју уређај мора да издржи без пробоја изолације. Овај "
+"импулсни напон има стандардни таласни облик 1,2/50 µs"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:95
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:145
@@ -44413,7 +44239,7 @@ msgstr "m"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:109
 msgid "Compute the clearance and creepage distances"
-msgstr ""
+msgstr "Израчунај ваздушна и пузна растојања"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:119
 #, fuzzy
@@ -44422,7 +44248,7 @@ msgstr "Напон"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:121
 msgid "Expected RMS voltage."
-msgstr ""
+msgstr "Очекивани ефективни напон."
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:134
 #, fuzzy
@@ -44441,6 +44267,15 @@ msgid ""
 "\n"
 "Events that last for a few milliseconds or less."
 msgstr ""
+"Прелазни пренапони настали услед:\n"
+"\n"
+"- Атмосферских поремећаја који се преносе мрежним напајањем (нпр. удар грома)"
+".\n"
+"- Прекидања и укључивања потрошача у мрежи напајања.\n"
+"- Спољашњих кола.\n"
+"- Унутрашњег генерисања пренапона.\n"
+"\n"
+"Појаве које трају неколико милисекунди или краће."
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:149
 #, fuzzy
@@ -44455,6 +44290,11 @@ msgid ""
 "\n"
 "Events of relatively long duration."
 msgstr ""
+"- Вредност напона у стационарном стању\n"
+"- Привремени пренапон\n"
+"- Понављајући вршни напон\n"
+"\n"
+"Појаве релативно дугог трајања."
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:164
 #, fuzzy
@@ -44472,6 +44312,13 @@ msgid ""
 "equivalent to a double insulation. ( which is two separate basic "
 "insulations, in case one of them fails  )."
 msgstr ""
+"Функционална: Изолација је неопходна само за правилно функционисање опреме.\n"
+"\n"
+"Основна: Изолација делова под опасним напоном.\n"
+"\n"
+"Појачана: Једнострука изолација која обезбеђује степен заштите еквивалентан "
+"двострукој изолацији (коју чине две одвојене основне изолације, тако да у "
+"случају отказа једне од њих друга наставља да пружа заштиту)."
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:170
 #, fuzzy
@@ -44484,11 +44331,11 @@ msgstr "Основно"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:170
 msgid "Reinforced"
-msgstr ""
+msgstr "Појачана"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:179
 msgid "Pollution Degree:"
-msgstr ""
+msgstr "Степен загађења:"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:181
 msgid ""
@@ -44501,6 +44348,14 @@ msgid ""
 "\n"
 "PD4: Continuous conductivity occurs due to conductive dust, rain, ..."
 msgstr ""
+"PD1: Нема загађења или се јавља само суво, непроводно загађење.\n"
+"\n"
+"PD2: Јавља се само непроводно загађење. Може доћи до кондензације.\n"
+"\n"
+"PD3: Јавља се проводно загађење или непроводно загађење које постаје "
+"проводно услед очекиване кондензације.\n"
+"\n"
+"PD4: Присутна је трајна проводљивост услед проводне прашине, кише итд."
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:185
 #, fuzzy
@@ -44537,18 +44392,25 @@ msgid ""
 "Material group IIIa: 175 <= CTI < 400\n"
 "Material group IIIb: 100 <= CTI < 175"
 msgstr ""
+"Материјали са високим индексом отпорности на пузајуће пражњење (CTI) "
+"обезбеђују бољу изолацију.\n"
+"\n"
+"Група материјала I: 600 ≤ CTI\n"
+"Група материјала II: 400 ≤ CTI < 600\n"
+"Група материјала IIIa: 175 ≤ CTI < 400\n"
+"Група материјала IIIб: 100 ≤ CTI < 175"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:200
 msgid "II"
-msgstr ""
+msgstr "II"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:200
 msgid "IIIa"
-msgstr ""
+msgstr "IIIa"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:200
 msgid "IIIb"
-msgstr ""
+msgstr "IIIб"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:209
 #, fuzzy
@@ -44560,6 +44422,8 @@ msgid ""
 "Printed wiring material can benefit of a creepage distance reduction for RMS "
 "voltages lower than 1000V"
 msgstr ""
+"Материјал штампаних веза може имати користи од смањења пузног растојања при "
+"ефективним напонима нижим од 1000 V"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:221
 #, fuzzy
@@ -44574,6 +44438,11 @@ msgid ""
 "A coating that could easily delaminate in the lifespan of the product (such "
 "as a soldermask) should not be considered for a reduction."
 msgstr ""
+"Премазивање и заливање омогућавају смањење растојања за изолацију и пузање. "
+"Калкулатор то не подржава.\n"
+"\n"
+"Премаз који би могао лако да се одвоји током животног века производа (као "
+"што је маска за лемљење) не треба узимати у обзир за смањење."
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:254
 #: pcbnew/dialogs/panel_zone_properties_base.cpp:74
