@@ -119,7 +119,7 @@ msgstr ""
 "Project-Id-Version: KiCad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-11-20 11:51+0000\n"
+"PO-Revision-Date: 2026-11-23 12:50+0000\n"
 "Last-Translator: Marco Ciampa <ciampix@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Italian <https://hosted.weblate.org/projects/kicad/master-"
 "source/it/>\n"
@@ -5556,10 +5556,12 @@ msgid ""
 "The tracked branch has changes this project does not. Get Changes brings "
 "them in."
 msgstr ""
+"Il branch monitorato presenta modifiche che non sono presenti in questo "
+"progetto. «Ottieni modifiche» le importa."
 
 #: common/dialogs/git/git_commit_pane.cpp:609
 msgid "Committed changes are waiting to be pushed."
-msgstr ""
+msgstr "Le modifiche nel commit sono in attesa di essere inviate tramite push."
 
 #: common/dialogs/git/git_commit_pane.cpp:611
 #: common/dialogs/git/git_commit_pane_base.cpp:93
@@ -5568,7 +5570,7 @@ msgstr "Nessun cambiamento"
 
 #: common/dialogs/git/git_commit_pane.cpp:740
 msgid "Open Advanced Git Window..."
-msgstr ""
+msgstr "Apri finestra git avanzato..."
 
 #: common/dialogs/git/git_commit_pane.cpp:751
 msgid "Set Author..."
@@ -5580,15 +5582,15 @@ msgstr "Lettura autore..."
 
 #: common/dialogs/git/git_commit_pane.cpp:804 common/git/libgit_backend.cpp:472
 msgid "merge"
-msgstr ""
+msgstr "merge"
 
 #: common/dialogs/git/git_commit_pane.cpp:805 common/git/libgit_backend.cpp:478
 msgid "rebase"
-msgstr ""
+msgstr "rebase"
 
 #: common/dialogs/git/git_commit_pane.cpp:806 common/git/libgit_backend.cpp:476
 msgid "cherry-pick"
-msgstr ""
+msgstr "cherry-pick"
 
 #: common/dialogs/git/git_commit_pane.cpp:807 common/git/libgit_backend.cpp:474
 msgid "revert"
@@ -5600,15 +5602,15 @@ msgstr "operazione git"
 
 #: common/dialogs/git/git_commit_pane.cpp:817
 msgid "Abandon Merge"
-msgstr ""
+msgstr "Abbandona il merge"
 
 #: common/dialogs/git/git_commit_pane.cpp:818
 msgid "Abandon Rebase"
-msgstr ""
+msgstr "Abbandona il rebase"
 
 #: common/dialogs/git/git_commit_pane.cpp:819
 msgid "Abandon Cherry-pick"
-msgstr ""
+msgstr "Abbandona il cherry-pick"
 
 #: common/dialogs/git/git_commit_pane.cpp:820
 msgid "Abandon Revert"
@@ -5627,6 +5629,8 @@ msgstr "Ottieni i cambiamenti"
 #: common/dialogs/git/git_commit_pane.cpp:853
 msgid "The tracked branch has commits this project does not have."
 msgstr ""
+"Il branch monitorato (tracked) contiene commit che questo progetto non "
+"possiede."
 
 #: common/dialogs/git/git_commit_pane.cpp:867
 #: common/dialogs/git/git_commit_pane_base.cpp:118
@@ -5638,28 +5642,32 @@ msgstr "Commit"
 
 #: common/dialogs/git/git_commit_pane.cpp:880
 msgid "Amend"
-msgstr ""
+msgstr "Amend"
 
 #: common/dialogs/git/git_commit_pane.cpp:881
 msgid "Amend and Push"
-msgstr ""
+msgstr "Amend e Push"
 
 #: common/dialogs/git/git_commit_pane.cpp:886
 msgid ""
 "This commit can no longer be amended. Untick Amend to start a new commit."
 msgstr ""
+"Questo commit non può più essere modificato. Deselezionare Amend (modifica) "
+"per avviare un nuovo commit."
 
 #: common/dialogs/git/git_commit_pane.cpp:888
 msgid "Write a summary to amend the last commit."
-msgstr ""
+msgstr "Scrivi un riepilogo (summary) per modificare (amend) l'ultimo commit."
 
 #: common/dialogs/git/git_commit_pane.cpp:897
 msgid "Write a summary to commit."
-msgstr ""
+msgstr "Scrivi un riepilogo per il commit."
 
 #: common/dialogs/git/git_commit_pane.cpp:899
 msgid "Name the new branch, or untick Create a new branch."
 msgstr ""
+"Assegna un nome al nuovo branch (ramo), oppure deseleziona Crea un nuovo "
+"branch."
 
 #: common/dialogs/git/git_commit_pane.cpp:909
 msgid "Tick a file to commit it."
