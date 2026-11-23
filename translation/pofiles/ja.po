@@ -18,7 +18,7 @@ msgstr ""
 "Project-Id-Version: kicad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-11-23 12:50+0000\n"
+"PO-Revision-Date: 2026-11-24 05:40+0000\n"
 "Last-Translator: 2tama3 <2tama3@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/kicad/master-"
 "source/ja/>\n"
@@ -6006,8 +6006,8 @@ msgid ""
 msgstr ""
 "まだコミットしていない変更があります。 変更を取得するとこれを上書きしてしまう"
 "ので、 まずはコミットしてください。 その後で再度変更を取得できます。 代わりに"
-"変更を一時的に退避させたい場合は、詳細Gitウインドウで変更をスタッシュを使って"
-"ください。"
+"変更を一時退避させたい場合は、詳細Gitウインドウで変更を一時退避(Stash "
+"Changes)を使ってください。"
 
 #: common/dialogs/git/git_commit_pane.cpp:2737
 msgid "Could not get changes."
@@ -6076,6 +6076,8 @@ msgid ""
 "%s is already known by a different key type. The key it presented has "
 "fingerprint SHA256:%s. Connect and remember this key too?"
 msgstr ""
+"%s は既知の異なるキータイプです。 今回提示されたキーのフィンガープリントは "
+"SHA256:%s です。 接続してこのキーも記憶しますか？"
 
 #: common/dialogs/git/git_credentials_prompt.cpp:168
 #, c-format
@@ -6083,10 +6085,12 @@ msgid ""
 "This is the first time connecting to %s. Its key fingerprint is SHA256:%s. "
 "Connect and remember this server?"
 msgstr ""
+"%s に初めて接続します。 キーのフィンガープリントは SHA256:%s です。 接続して"
+"このサーバーを記憶しますか？"
 
 #: common/dialogs/git/git_credentials_prompt.cpp:174
 msgid "Verify Server"
-msgstr ""
+msgstr "サーバーを確認"
 
 #: common/dialogs/git/git_credentials_prompt.cpp:175
 msgid "&Connect"
@@ -6098,6 +6102,8 @@ msgid ""
 "The key for %s could not be saved, so the connection was not made. Check "
 "that your .ssh folder can be written to."
 msgstr ""
+"%s のキーを保存できなかったため、 接続は行われませんでした。 あなたの .ssh "
+"フォルダに書き込みができるか、確認してください。"
 
 #: common/dialogs/git/git_credentials_prompt.cpp:285
 msgid "Set Author"
@@ -6124,11 +6130,11 @@ msgstr "差分用の一時的なディレクトリを作成できませんでし
 
 #: common/dialogs/git/git_file_diff_area.cpp:190
 msgid "This is not a plain text file, so there is no comparison to show."
-msgstr ""
+msgstr "平文のファイルでないので、 比較を表示することはできません。"
 
 #: common/dialogs/git/git_file_diff_area.cpp:239
 msgid "Double click the file to open its comparison."
-msgstr ""
+msgstr "ファイルのダブルクリックで比較を開く。"
 
 #: common/dialogs/git/git_status_entries.cpp:80
 msgid "New"
@@ -6144,6 +6150,8 @@ msgid ""
 "Switch to branch '%s'? This replaces the project files on disk with that "
 "branch's version."
 msgstr ""
+"ブランチ '%s' に切り替えますか？ これによりディスク上のプロジェクトファイルが"
+"、そのブランチの版に置き換えられます。"
 
 #: common/dialogs/git/git_status_entries.cpp:547
 #, c-format
@@ -6212,6 +6220,8 @@ msgstr ""
 msgid ""
 "Could not check the working files. Try again before rewriting project files."
 msgstr ""
+"作業ファイルを確認できませんでした。 プロジェクト ファイルを上書きの前に、も"
+"う一度試してください。"
 
 #: common/dialogs/git/git_status_entries.cpp:735
 #, c-format
@@ -6220,12 +6230,17 @@ msgid ""
 "\n"
 "Commit or discard them from that project first, then try again."
 msgstr ""
+"このリポジトリの他の場所にコミットしていない変更があります:%s\n"
+"\n"
+"そのプロジェクトをまずコミットするか破棄してから、もう一度試してください。"
 
 #: common/dialogs/git/git_status_entries.cpp:740
 msgid ""
 "There are changes that are not committed yet, and this would run over them. "
 "Commit them first, or set them aside with Stash Changes."
 msgstr ""
+"まだコミットされていない変更があります。 この操作はそれらに影響を与えます。 "
+"先にコミットするか、変更を一時退避（Stash Changes）してください。"
 
 #: common/dialogs/git/git_status_entries.cpp:776
 #, c-format
@@ -6287,6 +6302,8 @@ msgid ""
 "'%s' is not a plain text file. KiCad compares design files and text files "
 "only, so there is no comparison to show."
 msgstr ""
+"'%s' は平文ファイルではありません。 KiCad は設計ファイルとテキスト ファイルだ"
+"けを比較するので、 比較は表示されません。"
 
 #: common/dialogs/git/git_status_entries.cpp:1016
 #, c-format
@@ -6315,6 +6332,8 @@ msgstr "このコミットには表示するファイルの変更はありませ
 #: common/dialogs/git/git_status_entries.cpp:1135
 msgid "This commit changed more than one file. Select one to compare:"
 msgstr ""
+"このコミットでは複数のファイルが変更されています。 比較対象を1つ選択してくだ"
+"さい:"
 
 #: common/dialogs/git/git_status_entries.cpp:1137
 msgid "Select File to Compare"
@@ -6327,7 +6346,7 @@ msgstr "このコミットのファイル内容を読み取ることができま
 #: common/dialogs/git/git_status_entries.cpp:1218
 #, c-format
 msgid "This commit did not change '%s'."
-msgstr ""
+msgstr "このコミットでは '%s' を変更していません。"
 
 #: common/dialogs/git/git_transfer.cpp:237
 #, c-format
@@ -6362,12 +6381,14 @@ msgstr[0] "%d 日前"
 
 #: common/dialogs/git/git_ui_utils.cpp:175
 msgid "Enter your name. It is recorded as the author of your commits."
-msgstr ""
+msgstr "名前を入力してください。 これは今回のコミットの作者として記録されます。"
 
 #: common/dialogs/git/git_ui_utils.cpp:181
 msgid ""
 "Enter a valid email address. It is recorded as the author of your commits."
 msgstr ""
+"有効なメールアドレスを入力してください。 これは今回のコミットの作者として記録"
+"されます。"
 
 #: common/dialogs/git/panel_git_branches.cpp:44
 msgid "Search branches"
@@ -6384,12 +6405,16 @@ msgstr "日付"
 #: common/dialogs/git/panel_git_branches.cpp:82
 msgid "Double click a local branch to switch the project to it."
 msgstr ""
+"ローカル ブランチをダブルクリックして、プロジェクトをそのブランチに切り替える"
+"。"
 
 #: common/dialogs/git/panel_git_branches.cpp:92
 msgid ""
 "This branch is on the remote. Select it and press New Branch to start your "
 "own branch from it."
 msgstr ""
+"このブランチはリモート上にあります。 選択し、新しいブランチを押すと、そこから"
+"あなたのブランチを開始します。"
 
 #: common/dialogs/git/panel_git_branches.cpp:170
 msgid "current"
@@ -6398,7 +6423,7 @@ msgstr "現在"
 #: common/dialogs/git/panel_git_branches.cpp:172
 #: common/dialogs/git/panel_git_branches.cpp:332
 msgid "remote"
-msgstr ""
+msgstr "リモート"
 
 #: common/dialogs/git/panel_git_branches.cpp:184
 #, c-format
@@ -6447,13 +6472,13 @@ msgstr[0] "%zu 個 %s よりコミットが進んでいます。"
 #, c-format
 msgid "%zu commit behind %s."
 msgid_plural "%zu commits behind %s."
-msgstr[0] ""
+msgstr[0] "%zu 個 %s よりコミットが遅れています。"
 
 #: common/dialogs/git/panel_git_branches.cpp:265
 #, c-format
 msgid "%zu commit ahead and %zu behind %s."
 msgid_plural "%zu commits ahead and %zu behind %s."
-msgstr[0] ""
+msgstr[0] "%zu 個 進んでいて%zu 個 遅れています。(コミット %s に対して)。"
 
 #: common/dialogs/git/panel_git_branches.cpp:294
 msgid "New branch name:"
@@ -6462,7 +6487,7 @@ msgstr "新しいブランチ名:"
 #: common/dialogs/git/panel_git_branches.cpp:294
 #, c-format
 msgid "New branch from '%s', name:"
-msgstr ""
+msgstr "'%s' から新しいブランチを作成、名前:"
 
 #: common/dialogs/git/panel_git_branches.cpp:303
 msgid "New Branch"
@@ -6470,7 +6495,7 @@ msgstr "新しいブランチ"
 
 #: common/dialogs/git/panel_git_branches.cpp:334
 msgid "This branch lives on the remote, so it cannot be deleted from here."
-msgstr ""
+msgstr "このブランチはリモートに存在するので、 ここから削除することはできません。"
 
 #: common/dialogs/git/panel_git_branches.cpp:362
 msgid "You cannot delete the branch you are on."
@@ -6487,6 +6512,9 @@ msgid ""
 "\n"
 "Delete it anyway?"
 msgstr ""
+"ブランチ '%s' には現在の版に含まれていないコミットが1つあります。\n"
+"\n"
+"それでも削除しますか？"
 
 #: common/dialogs/git/panel_git_branches.cpp:382
 #, c-format
@@ -6495,6 +6523,9 @@ msgid ""
 "\n"
 "Delete it anyway?"
 msgstr ""
+"ブランチ '%s' には現在の版に含まれていないコミットが %zu 個あります。\n"
+"\n"
+"それでも削除しますか？"
 
 #: common/dialogs/git/panel_git_branches.cpp:388
 #, c-format
@@ -6520,6 +6551,9 @@ msgid ""
 "This project is showing an old snapshot rather than a branch, so there is no "
 "branch to push. Double click a branch to go back to it first."
 msgstr ""
+"このプロジェクトはブランチではなく古いスナップショットを表示しているので、"
+"プッシュするブランチはありません。 まずブランチをダブルクリックしてブランチに"
+"戻ってください。"
 
 #: common/dialogs/git/panel_git_branches.cpp:466
 #, c-format
@@ -6528,6 +6562,9 @@ msgid ""
 "\n"
 "Commits that exist only on the remote will be lost."
 msgstr ""
+"強制的プッシュはリモート '%s' をローカル '%s' で置き換えます。\n"
+"\n"
+"リモートにのみ存在するコミットは失われます。"
 
 #: common/dialogs/git/panel_git_branches.cpp:469
 #: common/dialogs/git/panel_git_branches_base.cpp:100
@@ -6581,7 +6618,7 @@ msgstr "作者"
 
 #: common/dialogs/git/panel_git_history.cpp:305
 msgid "Refs"
-msgstr ""
+msgstr "リファレンス"
 
 #: common/dialogs/git/panel_git_history.cpp:379
 msgid "Double click a commit to see what it changed. Right click for more."
@@ -6854,7 +6891,7 @@ msgstr "保存"
 
 #: common/dialogs/git/panel_git_stashes.cpp:71
 msgid "Double click a file to see what the stash changes in it."
-msgstr "ファイルをダブルクリックして、スタッシュした変更内容を見る。"
+msgstr "ファイルをダブルクリックして、変更を一時退避(Stash Changes)を見る。"
 
 #: common/dialogs/git/panel_git_stashes.cpp:176
 #, c-format
@@ -6929,7 +6966,7 @@ msgstr "このスタッシュの任意の説明:"
 
 #: common/dialogs/git/panel_git_stashes.cpp:441
 msgid "Stash Changes"
-msgstr "変更をスタッシュ"
+msgstr "変更を一時退避(Stash Changes)"
 
 #: common/dialogs/git/panel_git_stashes.cpp:458
 msgid "Could not stash the changes."
@@ -6957,7 +6994,7 @@ msgstr "スタッシュを捨てる"
 
 #: common/dialogs/git/panel_git_stashes_base.cpp:102
 msgid "Stash Changes..."
-msgstr "変更をスタッシュ..."
+msgstr "変更を一時退避(Stash Changes)..."
 
 #: common/dialogs/git/panel_git_tags.cpp:38
 msgid "Tag"
@@ -18791,9 +18828,7 @@ msgstr "閲覧"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:128
 msgid "The database password. It is saved in plain text in the library file."
-msgstr ""
-"データベースのパスワード。これはライブラリ ファイルに平文のテキストで保存され"
-"ます。"
+msgstr "データベースのパスワード。これはライブラリ ファイルに平文で保存されます。"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:135
 msgid "ODBC data source name (DSN)"
@@ -18840,8 +18875,8 @@ msgid ""
 "The library file is stored in plain text and is often shared.  When "
 "unchecked, the password is kept in this computer's system keyring."
 msgstr ""
-"ライブラリファイルはプレーンテキストで保存され、共有されます。チェックを外す"
-"と、パスワードはこのコンピュータのシステムキーリングに保持されます。"
+"ライブラリファイルは平文で保存され、共有されます。チェックを外すと、"
+"パスワードはこのコンピュータのシステムキーリングに保持されます。"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:192
 msgid "Connection string"
@@ -51197,7 +51232,7 @@ msgstr "フットプリント レポート"
 
 #: pcbnew/dialogs/dialog_gen_footprint_position_file_base.cpp:70
 msgid "Plain text"
-msgstr "プレーン テキスト"
+msgstr "平文"
 
 #: pcbnew/dialogs/dialog_gen_footprint_position_file_base.cpp:70
 msgid "Gerber X3"
@@ -59216,7 +59251,7 @@ msgstr ""
 
 #: pcbnew/downgrade/board_downgrade.cpp:2791
 msgid "Drawn as plain text boxes."
-msgstr "プレーン テキスト ボックスを描画。"
+msgstr "平文のボックスを描画。"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2794
 msgid "Knockout text boxes are omitted instead of drawn as plain text."
