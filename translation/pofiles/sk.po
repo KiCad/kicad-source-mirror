@@ -15,7 +15,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:00-0700\n"
 "PO-Revision-Date: 2026-11-23 16:51+0000\n"
-"Last-Translator: EdizonTN <edizontn@users.noreply.hosted.weblate.org>\n"
+"Last-Translator: Neviem <proste_ad4m@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Slovak <https://hosted.weblate.org/projects/kicad/v10/sk/>\n"
 "Language: sk\n"
 "MIME-Version: 1.0\n"
@@ -2588,7 +2588,7 @@ msgstr "Knihovníci"
 
 #: common/dialog_about/dialog_about.cpp:150
 msgid "Artists"
-msgstr "Umelci"
+msgstr "Interpreti"
 
 #: common/dialog_about/dialog_about.cpp:152
 msgid "Translators"
