@@ -11,13 +11,14 @@
 # EdizonTN <edizontn@gmail.com>, 2026.
 # Integration <bot-kicad-integration@bots.noreply.weblate.org>, 2026.
 # EdizonTN <edizontn@users.noreply.hosted.weblate.org>, 2026.
+# Neviem <proste_ad4m@users.noreply.hosted.weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: kicad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-11-23 12:50+0000\n"
-"Last-Translator: EdizonTN <edizontn@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-11-24 05:40+0000\n"
+"Last-Translator: Neviem <proste_ad4m@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Slovak <https://hosted.weblate.org/projects/kicad/master-"
 "source/sk/>\n"
 "Language: sk\n"
@@ -2668,7 +2669,7 @@ msgstr "Knihovníci"
 
 #: common/dialog_about/dialog_about.cpp:146
 msgid "Artists"
-msgstr "Umelci"
+msgstr "Interpreti"
 
 #: common/dialog_about/dialog_about.cpp:148
 msgid "Translators"
