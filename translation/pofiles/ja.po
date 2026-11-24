@@ -18,7 +18,7 @@ msgstr ""
 "Project-Id-Version: kicad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-11-24 05:40+0000\n"
+"PO-Revision-Date: 2026-11-24 10:32+0000\n"
 "Last-Translator: 2tama3 <2tama3@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/kicad/master-"
 "source/ja/>\n"
@@ -5257,7 +5257,7 @@ msgstr "リモート"
 
 #: common/dialogs/git/git_advanced_dialog.cpp:116
 msgid "Stashes"
-msgstr "スタッシュ"
+msgstr "一時退避(Stashes)"
 
 #: common/dialogs/git/git_advanced_dialog.cpp:119
 msgid "Tags"
@@ -6201,7 +6201,7 @@ msgid ""
 msgstr ""
 "次のエディタには保存されていない変更があります:%s\n"
 "\n"
-"変更をスタッシュする前に保存するか破棄してください。"
+"変更を一時退避する(stashing)前に保存するか破棄してください。"
 
 #: common/dialogs/git/git_status_entries.cpp:712
 #, c-format
@@ -6214,7 +6214,7 @@ msgstr ""
 "次のエディターには保存されていない変更があります:%s\n"
 "\n"
 "まずそれらの変更を保存するか破棄してください。保存時に未コミットのファイルが"
-"残る場合は、再試行する前にそれらをコミットするかスタッシュしてください。"
+"残る場合は、再試行する前にそれらをコミットするか一時退避(stash)してください。"
 
 #: common/dialogs/git/git_status_entries.cpp:720
 msgid ""
@@ -6263,6 +6263,10 @@ msgid ""
 "This rewrites those files on disk. They must be saved first, otherwise the "
 "next save would overwrite what arrives."
 msgstr ""
+"次のエディターには保存されていない変更があります:%s\n"
+"\n"
+"これはディスク上のファイルを書き換えます。まずは保存する必要があります。そう"
+"しないと次に保存したときに受けとった物が上書きされて消えてしまいます。"
 
 #: common/dialogs/git/git_status_entries.cpp:807
 #, c-format
@@ -6637,6 +6641,8 @@ msgstr "この版数に復元"
 #: common/dialogs/git/panel_git_history.cpp:461
 msgid "Double click a file to see what the commit changed in it."
 msgstr ""
+"ファイルをダブルクリックすると、そのコミットで何が変更されたかを見ることがで"
+"きます。"
 
 #: common/dialogs/git/panel_git_history.cpp:516
 msgid "All Branches"
@@ -6667,11 +6673,11 @@ msgstr "%s %s から"
 
 #: common/dialogs/git/panel_git_history.cpp:635
 msgid "binary"
-msgstr ""
+msgstr "バイナリー"
 
 #: common/dialogs/git/panel_git_history.cpp:698
 msgid "BASE (nothing)"
-msgstr ""
+msgstr "ベース(無し)"
 
 #: common/dialogs/git/panel_git_history.cpp:990
 msgid ""
@@ -6891,18 +6897,18 @@ msgstr "保存"
 
 #: common/dialogs/git/panel_git_stashes.cpp:71
 msgid "Double click a file to see what the stash changes in it."
-msgstr "ファイルをダブルクリックして、変更を一時退避(Stash Changes)を見る。"
+msgstr "ファイルをダブルクリックして、変更の一時退避(Stash Changes)を見る。"
 
 #: common/dialogs/git/panel_git_stashes.cpp:176
 #, c-format
 msgid "%d stash"
 msgid_plural "%d stashes"
-msgstr[0] "%d 個スタッシュ"
+msgstr[0] "%d 個 一時退避(Stashes)"
 
 #: common/dialogs/git/panel_git_stashes.cpp:230
 #, c-format
 msgid "Stashed: %s"
-msgstr "スタッシュした: %s"
+msgstr "一時退避(stash)した: %s"
 
 #: common/dialogs/git/panel_git_stashes.cpp:232
 #: common/dialogs/git/panel_git_tags.cpp:172
@@ -6912,39 +6918,39 @@ msgstr "コミット: %s"
 
 #: common/dialogs/git/panel_git_stashes.cpp:279
 msgid "Apply this stash and remove it from the list?"
-msgstr "このスタッシュを適用してリストから削除しますか？"
+msgstr "この一時退避(stash)を適用してリストから削除しますか？"
 
 #: common/dialogs/git/panel_git_stashes.cpp:280
 msgid "Apply this stash to the working tree?"
-msgstr "このスタッシュを作業ツリーに適用する？"
+msgstr "この一時退避(stash)を作業ツリーに適用する？"
 
 #: common/dialogs/git/panel_git_stashes.cpp:298
 msgid ""
 "Could not pop the stash. Another program may have changed the stash list, so "
 "nothing was applied."
 msgstr ""
-"スタッシュをポップできませんでした。別のプログラムがスタッシュ リストを変更し"
-"た可能性があるため、何も適用しませんでした。"
+"一時退避(stash)をポップできませんでした。別のプログラムが一時退避 リストを変"
+"更した可能性があるため、何も適用しませんでした。"
 
 #: common/dialogs/git/panel_git_stashes.cpp:300
 msgid ""
 "Could not apply the stash. Another program may have changed the stash list, "
 "so nothing was applied."
 msgstr ""
-"スタッシュを適用できませんでした。別のプログラムがスタッシュ リストを変更した"
-"可能性があるため、何も適用しませんでした。"
+"一時退避(stash)を適用できませんでした。別のプログラムがス一時退避 リストを変"
+"更した可能性があるため、何も適用しませんでした。"
 
 #: common/dialogs/git/panel_git_stashes.cpp:331
 msgid "Drop this stash? This cannot be undone."
-msgstr "スタッシュを捨てますか? このアクションは元に戻せません。"
+msgstr "一時退避(stash)を捨てますか? このアクションは元に戻せません。"
 
 #: common/dialogs/git/panel_git_stashes.cpp:344
 msgid ""
 "Could not drop the stash. Another program may have changed the stash list, "
 "so nothing was dropped."
 msgstr ""
-"スタッシュを捨てることができませんでした。別のプログラムがスタッシュ リストを"
-"変更した可能性があるため、何も捨てませんでした。"
+"一時退避(stash)を捨てることができませんでした。別のプログラムが一時退避 "
+"リストを変更した可能性があるため、何も捨てませんでした。"
 
 #: common/dialogs/git/panel_git_stashes.cpp:429
 msgid ""
@@ -6952,17 +6958,17 @@ msgid ""
 "that have been. Commit them from the Version Control panel first, or discard "
 "them there."
 msgstr ""
-"変更されたファイルはまだコミットされていません。そしてスタッシュにはその"
+"変更されたファイルはまだコミットされていません。そして一時退避(stash)にはその"
 "ファイルしか含まれません。まずは版数コントロールパネルからコミットするかそこ"
 "で破棄をしてください。"
 
 #: common/dialogs/git/panel_git_stashes.cpp:435
 msgid "There are no changes to stash."
-msgstr "スタッシュに変更は見つかりません。"
+msgstr "一時退避(stash)に変更は見つかりません。"
 
 #: common/dialogs/git/panel_git_stashes.cpp:441
 msgid "Optional description for this stash:"
-msgstr "このスタッシュの任意の説明:"
+msgstr "この一時退避(stash)の任意の説明:"
 
 #: common/dialogs/git/panel_git_stashes.cpp:441
 msgid "Stash Changes"
@@ -6970,11 +6976,11 @@ msgstr "変更を一時退避(Stash Changes)"
 
 #: common/dialogs/git/panel_git_stashes.cpp:458
 msgid "Could not stash the changes."
-msgstr "変更をスタッシュできませんでした。"
+msgstr "変更を一時退避(stash)できませんでした。"
 
 #: common/dialogs/git/panel_git_stashes_base.cpp:41
 msgid "Stash Details"
-msgstr "スタッシュの詳細"
+msgstr "一時退避(stash)の詳細"
 
 #: common/dialogs/git/panel_git_stashes_base.cpp:70
 msgid "Changes:"
@@ -6982,15 +6988,15 @@ msgstr "変更:"
 
 #: common/dialogs/git/panel_git_stashes_base.cpp:80
 msgid "Apply Stash"
-msgstr "スタッシュを適用"
+msgstr "一時退避(stash)を適用"
 
 #: common/dialogs/git/panel_git_stashes_base.cpp:83
 msgid "Pop Stash"
-msgstr "スタッシュをポップ"
+msgstr "一時退避(stash)をポップ"
 
 #: common/dialogs/git/panel_git_stashes_base.cpp:89
 msgid "Drop Stash"
-msgstr "スタッシュを捨てる"
+msgstr "一時退避(stash)を捨てる"
 
 #: common/dialogs/git/panel_git_stashes_base.cpp:102
 msgid "Stash Changes..."
@@ -11704,8 +11710,7 @@ msgid ""
 "pulling."
 msgstr ""
 "マージできません: コミットされていない(ステージングされていない)変更がありま"
-"す。コミットまたは変更を一時退避 (Stash)してコミットしてからpullしてくださ"
-"い。"
+"す。コミットまたは変更を一時退避(stash)してコミットしてからpullしてください。"
 
 #: common/git/libgit_backend.cpp:2193
 msgid "Could not merge the fetched changes."
