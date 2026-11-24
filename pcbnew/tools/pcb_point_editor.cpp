@@ -5129,8 +5129,8 @@ int PCB_POINT_EDITOR::OnSelectionChange( const TOOL_EVENT& aEvent )
 
                 if( idx != wxNOT_FOUND )
                 {
-                    int prevIdx = ( idx + m_editPoints->PointsSize() - 1 ) % m_editPoints->PointsSize();
-                    int nextIdx = ( idx + 1 ) % m_editPoints->PointsSize();
+                    int prevIdx = m_editPoints->IsContourStart( idx ) ? m_editPoints->GetContourEndIdx( idx ) : idx - 1;
+                    int nextIdx = m_editPoints->IsContourEnd( idx ) ? m_editPoints->GetContourStartIdx( idx ) : idx + 1;
                     VECTOR2I prev = m_editPoints->Point( prevIdx ).GetPosition();
                     VECTOR2I next = m_editPoints->Point( nextIdx ).GetPosition();
                     SEG      segA( pos, prev );
