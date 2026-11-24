@@ -23,6 +23,7 @@
 #include <sch_group.h>
 #include <sch_text.h>
 #include <sch_line.h>
+#include <sch_shape.h>
 #include <sch_screen.h>
 #include <sch_label.h>
 #include <sch_symbol.h>
@@ -145,6 +146,39 @@ BOOST_AUTO_TEST_CASE( RevertingCleanupRestoresMergedWireBeforeItsMove )
     BOOST_CHECK( wire->GetEndPoint() == end );
     BOOST_CHECK( !wire->HasFlag( STRUCT_DELETED ) );
     BOOST_CHECK( screen->GetConnectivityItem( wire->m_Uuid ) == wire );
+}
+
+// Cancelling a point drag relies on Revert() alone to rehatch the restored shape
+BOOST_AUTO_TEST_CASE( RevertRehatchesRestoredShape )
+{
+    SETTINGS_MANAGER           settings;
+    std::unique_ptr<SCHEMATIC> schematic;
+    KI_TEST::LoadSchematic( settings, "api_kitchen_sink", schematic );
+    SCH_SCREEN* screen = schematic->GetCurrentScreen();
+    SCH_SHAPE*  rect = nullptr;
+
+    for( SCH_ITEM* item : screen->Items().OfType( SCH_SHAPE_T ) )
+    {
+        if( item->m_Uuid == KIID( "9ae3d9fc-24b2-4d24-b8c9-278985af495f" ) )
+            rect = static_cast<SCH_SHAPE*>( item );
+    }
+
+    BOOST_REQUIRE( rect && rect->IsHatchedFill() );
+    const std::vector<SEG> original = rect->GetHatchLines();
+    BOOST_REQUIRE( !original.empty() );
+
+    TOOL_MANAGER manager;
+    manager.SetEnvironment( schematic.get(), nullptr, nullptr, nullptr, nullptr );
+    SCH_COMMIT drag( &manager );
+    drag.Modify( rect, screen );
+    rect->SetFlags( IS_MOVING );
+    rect->SetEnd( rect->GetEnd() + VECTOR2I( 0, schIUScale.mmToIU( 10 ) ) );
+    rect->UpdateHatching();
+    BOOST_REQUIRE( rect->GetHatchLines() != original );
+
+    rect->ClearFlags( IS_MOVING );
+    drag.Revert();
+    BOOST_CHECK( rect->GetHatchLines() == original );
 }
 
 BOOST_AUTO_TEST_CASE( HeadlessCommitsRetainDirtyScreensAfterCleanup )

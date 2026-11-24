@@ -1358,21 +1358,12 @@ int SCH_POINT_EDITOR::Main( const TOOL_EVENT& aEvent )
                     grid = nullptr;
                 }
 
-                // Revert() keeps edit flags and, in the library editor, replaces the symbol and
-                // frees item, so drop the flag first and rehatch the reverted geometry after
+                // Revert() keeps edit flags and can free item, so drop the flag first and leave the
+                // parent alone afterwards; the restored shape comes back with dirty hatching
                 if( SCH_SHAPE* shape = dynamic_cast<SCH_SHAPE*>( item ) )
                     shape->ClearFlags( IS_MOVING );
 
                 commit.Revert();
-
-                if( m_editPoints )
-                {
-                    if( SCH_SHAPE* shape = dynamic_cast<SCH_SHAPE*>( m_editPoints->GetParent() ) )
-                    {
-                        shape->SetHatchingDirty();
-                        shape->UpdateHatching();
-                    }
-                }
 
                 inDrag = false;
                 break;
