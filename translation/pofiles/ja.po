@@ -18,7 +18,7 @@ msgstr ""
 "Project-Id-Version: kicad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-11-24 10:32+0000\n"
+"PO-Revision-Date: 2026-11-25 02:31+0000\n"
 "Last-Translator: 2tama3 <2tama3@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/kicad/master-"
 "source/ja/>\n"
@@ -5392,8 +5392,8 @@ msgid ""
 "be committed or pushed from here. In the Advanced Git window, choose "
 "Branches and double click a branch to go back to it."
 msgstr ""
-"このプロジェクトは、ブランチではなく古いスナップショットを表示しているためこ"
-"こからコミットやプッシュを行うことはできません。 詳細Gitウインドウで戻りたい"
+"このプロジェクトはブランチではなく古いスナップショットを表示しているので、こ"
+"からコミットやプッシュを行うことはできません。 詳細Gitウインドウで戻りたい"
 "ブランチをダブルクリックで選択してください。"
 
 #: common/dialogs/git/git_commit_pane.cpp:597
@@ -6684,18 +6684,25 @@ msgid ""
 "This project is showing an old snapshot rather than a branch. Double click a "
 "branch on the Branches page first, then restore."
 msgstr ""
+"このプロジェクトはブランチではなく古いスナップショットを表示しているので、ま"
+"ずブランチページでブランチをダブルクリックし、復元してください。"
 
 #: common/dialogs/git/panel_git_history.cpp:1009
 msgid ""
 "There are unsaved changes in the open editors. Commit them first, so the "
 "restore stays a separate step that can be undone."
 msgstr ""
+"開いているエディターに保存されていない変更があります。 まずそれらをコミットし"
+"てください。 それにより復元が独立したステップとして保持され、元に戻せるように"
+"なります。"
 
 #: common/dialogs/git/panel_git_history.cpp:1017
 msgid ""
 "A library editor has unsaved changes. Save or discard them first, so the "
 "restore does not overwrite what it is editing."
 msgstr ""
+"ライブラリ エディターに保存されていない変更があります。 まずそれらを保存する"
+"か破棄してください。 復元によって今編集中の内容を上書きしてしまいます。"
 
 #: common/dialogs/git/panel_git_history.cpp:1029
 #, c-format
@@ -6706,6 +6713,11 @@ msgid ""
 "the history is lost. Files outside the project folder, including any shared "
 "with other projects, keep their current state."
 msgstr ""
+"このプロジェクトのファイルを版 %s の状態に復元しますか？\n"
+"\n"
+"ファイルはその版に置き換えられ、 新しいコミットとして記録されるため、 履歴は"
+"失われません。 プロジェクトフォルダ外のファイル (他のプロジェクトと共有されて"
+"いるファイルを含む) は、 現在の状態のまま保持されます。"
 
 #: common/dialogs/git/panel_git_history.cpp:1035 common/local_history.cpp:2798
 msgid "Restore Version"
@@ -6727,12 +6739,18 @@ msgid ""
 "Commit or discard them from that project first, or set them aside with Stash "
 "Changes."
 msgstr ""
+"このリポジトリの他の場所に、コミットされていない変更があります: %s\n"
+"\n"
+"まずそのプロジェクトで、変更をコミットするか、破棄するか、 または変更を一時退"
+"避(Stash Changes)で脇に置いておいて置くこともできます。"
 
 #: common/dialogs/git/panel_git_history.cpp:1110
 msgid ""
 "There are uncommitted changes. Commit them first, so the restore stays a "
 "separate step that can be undone."
 msgstr ""
+"コミットされていない変更があります。 まずそれらをコミットしてください。 それ"
+"により、復元が独立したステップとして保持され、 元に戻すことができます。"
 
 #: common/dialogs/git/panel_git_history.cpp:1119
 msgid "Could not restore that version."
@@ -6744,7 +6762,7 @@ msgstr "リファレンスを表示"
 
 #: common/dialogs/git/panel_git_history_base.cpp:42
 msgid "Showing commits that changed"
-msgstr ""
+msgstr "変更したコミットを表示"
 
 #: common/dialogs/git/panel_git_history_base.cpp:52
 msgid "Show All Commits"
@@ -11236,6 +11254,8 @@ msgid ""
 "%s is not a known server yet. Use Get Changes to check its key and remember "
 "it."
 msgstr ""
+"%s はまだ既知のサーバーではありません。 変更の取得を使用してキーを確認して覚"
+"えておいてください。"
 
 #: common/git/kigit_failure.cpp:294
 #, c-format
@@ -11243,6 +11263,8 @@ msgid ""
 "The known hosts file %s has a line that could not be read. Fix or remove "
 "that line, then try again."
 msgstr ""
+"既知のホストファイル %s に読み取れない行があります。 その行を修正するか削除し"
+"てから、もう一度試してください。"
 
 #: common/git/kigit_failure.cpp:299
 #, c-format
@@ -11250,12 +11272,16 @@ msgid ""
 "Could not find the server %s. Check the address, and that you are connected "
 "to the network or VPN that reaches it."
 msgstr ""
+"サーバー %s が見つかりません。 アドレスと、 それに接続できるネットワークまた"
+"は VPN に接続していることを、確認してください。"
 
 #: common/git/kigit_failure.cpp:304
 #, c-format
 msgid ""
 "%s did not answer. Check your network or VPN connection, then try again."
 msgstr ""
+"%s は応答しませんでした。 ネットワークやVPNの接続を確認してから、 もう一度試"
+"してください。"
 
 #: common/git/kigit_failure.cpp:308
 #, c-format
@@ -11263,6 +11289,8 @@ msgid ""
 "This computer does not trust the security certificate of %s. Ask your "
 "administrator to install your organization's certificate."
 msgstr ""
+"このコンピューターは %s のセキュリティ証明書を信頼していません。 管理者に組織"
+"の証明書をインストールするよう依頼してください。"
 
 #: common/git/kigit_failure.cpp:313
 #, c-format
@@ -11270,6 +11298,8 @@ msgid ""
 "The proxy refused the connection to %s. Check the proxy configured for Git "
 "(http.proxy) or in your system settings."
 msgstr ""
+"プロキシが %s への接続を拒否しました。 Git で設定したプロキシ (http.proxy) や"
+"システム設定を確認してください。"
 
 #: common/git/kigit_failure.cpp:321
 #, c-format
@@ -11277,6 +11307,8 @@ msgid ""
 "%s has no repository at this address, or your account cannot see it. Check "
 "the repository address."
 msgstr ""
+"%s はこのアドレスにリポジトリが存在しないか、あるいは、あなたのアカウントでは"
+"見ることができません。 リポジトリ アドレスを確認してください。"
 
 #: common/git/kigit_failure.cpp:326
 #, c-format
@@ -11284,6 +11316,9 @@ msgid ""
 "%s has no repository at this address, or your account cannot see it. Check "
 "the remote's address in the Advanced Git window, Remotes page."
 msgstr ""
+"%s はこのアドレスにリポジトリが存在しないか、あるいは、あなたのアカウントでは"
+"見ることができません。 詳細Gitウインドウのリモート ページで、リポジトリ "
+"アドレスを確認してください。"
 
 #: common/git/kigit_failure.cpp:331
 #, c-format
@@ -11291,38 +11326,46 @@ msgid ""
 "%s refused the push. Your account may not have write access, or the branch "
 "is protected."
 msgstr ""
+"%sがプッシュを拒否しました。 あなたのアカウントに書き込み権限がないか、 "
+"ブランチが保護されている可能性があります。"
 
 #: common/git/kigit_failure.cpp:337
 #, c-format
 msgid "%s refused the push. The server's reason is shown in the details."
-msgstr ""
+msgstr "%s がプッシュを拒否しました。 サーバーの理由は詳細に表示されています。"
 
 #: common/git/kigit_failure.cpp:339
 #, c-format
 msgid "%s refused the request. The server's reason is shown in the details."
-msgstr ""
+msgstr "%s がリクエストを拒否しました。 サーバーの理由は詳細に表示されています。"
 
 #: common/git/kigit_failure.cpp:342
 msgid ""
 "The remote has changes you do not have yet. Get changes first, then push "
 "again."
 msgstr ""
+"リモートにはまだ取得していない変更があります。 先ずは変更の取得をしてから、 "
+"再度プッシュしてください。"
 
 #: common/git/kigit_failure.cpp:360
 #, c-format
 msgid "Could not clone from %s. The details below may help your administrator."
 msgstr ""
+"%s からのクローン作成に失敗しました。 次の詳細が管理者の助けになるかもしれま"
+"せん。"
 
 #: common/git/kigit_failure.cpp:364
 #, c-format
 msgid ""
 "Could not get changes from %s. The details below may help your administrator."
 msgstr ""
+"%s から変更の取得ができませんでした。 次の詳細が管理者の助けになるかもしれま"
+"せん。"
 
 #: common/git/kigit_failure.cpp:368
 #, c-format
 msgid "Could not push to %s. The details below may help your administrator."
-msgstr ""
+msgstr "%s にプッシュできませんでした。 次の詳細が管理者の助けになるかもしれません。"
 
 #: common/git/kigit_failure.cpp:371
 #, c-format
@@ -11330,11 +11373,13 @@ msgid ""
 "Could not set up the remote %s. The details below may help your "
 "administrator."
 msgstr ""
+"リモート %s を設定できませんでした。 次の詳細が管理者の助けになるかもしれませ"
+"ん。"
 
 #: common/git/kigit_failure.cpp:375
 #, c-format
 msgid "Could not connect to %s. The details below may help your administrator."
-msgstr ""
+msgstr "%s に接続できませんでした。 次の詳細が管理者の助けになるかもしれません。"
 
 #: common/git/kigit_failure.cpp:407
 msgid "SSH agent"
@@ -11536,6 +11581,8 @@ msgid ""
 "This project is showing an old snapshot rather than a branch, so there is "
 "nothing to push. Go back to a branch first."
 msgstr ""
+"このプロジェクトはブランチではなく古いスナップショットを表示しているので、"
+"プッシュするものがありません。 まずブランチに戻ってください。"
 
 #: common/git/libgit_backend.cpp:1233
 #, c-format
@@ -28812,7 +28859,7 @@ msgstr ""
 #: pcbnew/pcb_io/easypc/pcb_io_easypc.cpp:142
 #, c-format
 msgid "Easy-PC library item '%s' in '%s' is not a symbol"
-msgstr ""
+msgstr "Easy-PC ライブラリ アイテム '%s' ( '%s' 内)は シンボルではありません"
 
 #: eeschema/sch_io/easypc/sch_io_easypc.cpp:305
 #, c-format
@@ -28841,7 +28888,7 @@ msgstr "'%s' は回路図デザインではありません"
 #: eeschema/sch_io/easypc/sch_io_easypc.cpp:373
 #, c-format
 msgid "'%s' holds %zu schematics; only one can be appended to a sheet"
-msgstr ""
+msgstr "'%s' には %zu 個の回路図が含まれている; 用紙には1つだけ追加することができる"
 
 #: eeschema/sch_io/easypc/sch_io_easypc.h:52
 msgid "Easy-PC / DesignSpark schematic and project files"
@@ -28849,7 +28896,7 @@ msgstr "Easy-PC / DesignSpark 回路図そしてプロジェクト ファイル"
 
 #: eeschema/sch_io/easypc/sch_io_easypc.h:57
 msgid "Easy-PC / DesignSpark symbol and component libraries"
-msgstr ""
+msgstr "Easy-PC / DesignSpark のシンボルおよびコンポーネント ライブラリー"
 
 #: eeschema/sch_io/geda/sch_io_geda.cpp:3643
 #, c-format
@@ -36168,7 +36215,7 @@ msgstr "シートのページ番号を編集"
 
 #: eeschema/tools/sch_edit_tool.cpp:3972 pcbnew/tools/drawing_tool.cpp:2362
 msgid "No shapes to trace at this threshold."
-msgstr ""
+msgstr "この閾値では、トレースする形状はありません。"
 
 #: eeschema/tools/sch_edit_tool.cpp:4008 pcbnew/tools/drawing_tool.cpp:2398
 msgid "Convert Image to Outlines"
@@ -38544,19 +38591,19 @@ msgstr "ターゲット: %s"
 
 #: include/compatibility_report.h:107
 msgid "Compatibility preview. This report describes planned changes."
-msgstr ""
+msgstr "互換性プレビュー。このレポートは計画されている変更について説明します。"
 
 #: include/compatibility_report.h:110
 msgid "Export is blocked by unsupported features."
-msgstr ""
+msgstr "サポートされていない機能によりエクスポートはブロックされています。"
 
 #: include/compatibility_report.h:112
 msgid "Export requires approval for the changes below."
-msgstr ""
+msgstr "エクスポートには以下の変更の承認が必要です。"
 
 #: include/compatibility_report.h:114
 msgid "No compatibility changes were reported."
-msgstr ""
+msgstr "互換性の変更はレポートされなかった。"
 
 #: include/compatibility_report.h:116
 msgid "Counts cover reported items only."
@@ -38570,7 +38617,7 @@ msgstr "近似する"
 #: include/compatibility_report.h:137
 #: kicad/dialogs/dialog_downgrade_report.cpp:63
 msgid "Drop"
-msgstr ""
+msgstr "欠落"
 
 #: include/compatibility_report.h:138
 #: kicad/dialogs/dialog_downgrade_report.cpp:64
@@ -38579,7 +38626,7 @@ msgstr "エクスポートできません"
 
 #: include/compatibility_report.h:151
 msgid "keep"
-msgstr ""
+msgstr "保持"
 
 #: include/compatibility_report.h:152
 msgid "approximate"
@@ -38599,7 +38646,7 @@ msgstr "このテーマのすべての色を KiCad のデフォルトに戻す"
 
 #: include/downgrade_copy.h:38
 msgid "An output path is required. Use --output."
-msgstr ""
+msgstr "出力パスが必要です。--output を使用。"
 
 #: include/downgrade_copy.h:47 include/downgrade_copy.h:132
 msgid "The output path is not accessible."
@@ -38609,6 +38656,8 @@ msgstr "出力パスにアクセス出来ません。"
 msgid ""
 "The output path already exists or is inaccessible. Choose a new destination."
 msgstr ""
+"出力パスはすでに存在するか、アクセスできません。 新しい宛先を選択してください"
+"。"
 
 #: include/downgrade_copy.h:79
 msgid "The library folder is not accessible."
@@ -40222,11 +40271,11 @@ msgstr "基板ファイルのフォーマットを最新形式にアップグレ
 
 #: kicad/cli/command_pcb_upgrade.cpp:34
 msgid "Forces the board file to be resaved regardless of versioning"
-msgstr "バージョンに関係なく基板ファイルを強制的に再保存します"
+msgstr "版数に関係なく基板ファイルを強制的に再保存します"
 
 #: kicad/cli/command_project_downgrade.cpp:47
 msgid "Export a copy of the whole project readable by an older KiCad version"
-msgstr ""
+msgstr "古いKiCad版数でも読めるようにプロジェクト全体のコピーをエクスポートする"
 
 #: kicad/cli/command_project_downgrade.cpp:70
 msgid "Also write the compatibility report as JSON to this file"
@@ -40239,11 +40288,11 @@ msgstr "プロジェクト ファイルは存在しないかアクセスでき�
 #: kicad/cli/command_project_downgrade.cpp:123
 #: kicad/cli/command_sch_downgrade.cpp:90
 msgid "An output folder is required. Use --output.\n"
-msgstr ""
+msgstr "出力フォルダが必要です。 --output を使う。\n"
 
 #: kicad/cli/command_project_downgrade.cpp:147
 msgid "The report file must differ from the source project files.\n"
-msgstr ""
+msgstr "レポート ファイルはソース プロジェクト ファイルと異なる必要があります\n"
 
 #: kicad/cli/command_project_downgrade.cpp:189
 #, c-format
@@ -40253,6 +40302,8 @@ msgstr "'%s' にJSONレポートを書き込みできませんでした。\n"
 #: kicad/cli/command_project_downgrade.cpp:199
 msgid "Cannot export: the project uses features the target cannot represent.\n"
 msgstr ""
+"エクスポートできません: このプロジェクトがターゲットが表現できない機能を使用"
+"しています。\n"
 
 #: kicad/cli/command_project_downgrade.cpp:219
 #, c-format
@@ -40281,12 +40332,16 @@ msgid ""
 "Export a copy of the schematic readable by an older KiCad version. A new --"
 "output folder is required except for --dry-run."
 msgstr ""
+"古い版数のKiCadで読み取れる回路図のコピーをエクスポートする。--dry-runを除き"
+"、新しい --output フォルダーが必要です。"
 
 #: kicad/cli/command_sch_downgrade.cpp:62
 msgid ""
 "Copy this symbol-library folder into the output folder and downgrade the "
 "copies"
 msgstr ""
+"このシンボル ライブラリ フォルダーを出力フォルダーにコピーし、 コピーを"
+"ダウングレードしてください"
 
 #: kicad/cli/command_sch_downgrade.cpp:84
 #: kicad/cli/command_sch_export_netlist.cpp:58
@@ -40298,7 +40353,7 @@ msgstr "回路図ファイルは存在しないかアクセス不可です\n"
 
 #: kicad/cli/command_sch_downgrade.cpp:106
 msgid "The output folder must differ from the schematic folder.\n"
-msgstr ""
+msgstr "出力フォルダは回路図フォルダと異なる必要があります。\n"
 
 #: kicad/cli/command_sch_erc.cpp:45
 msgid ""
@@ -40581,7 +40636,7 @@ msgstr "このプロジェクトでは %s が表現できない機能をつか�
 #: kicad/dialogs/dialog_downgrade_report.cpp:75
 #, c-format
 msgid "Exporting to %s will change some features:"
-msgstr ""
+msgstr "%s にエクスポートすると、一部の機能が変更されます:"
 
 #: kicad/dialogs/dialog_downgrade_report.cpp:86
 #: kicad/dialogs/dialog_downgrade_report.cpp:103
@@ -40599,7 +40654,7 @@ msgstr "エクスポートするといくつかの機能が変更されます:"
 
 #: kicad/dialogs/dialog_downgrade_report_base.cpp:28
 msgid "Your current project is not modified."
-msgstr ""
+msgstr "現在のプロジェクトは変更されていません。"
 
 #: kicad/dialogs/dialog_downgrade_report_base.cpp:35
 msgid "Save Report..."
@@ -40664,6 +40719,8 @@ msgstr "続行"
 #: kicad/dialogs/dialog_export_older_version.cpp:76
 msgid "The target supports variants. All variants are exported."
 msgstr ""
+"ターゲットはバリアントをサポートしています。 すべてのバリアントがエクスポート"
+"されます。"
 
 #: kicad/dialogs/dialog_export_older_version.cpp:77
 msgid "Choose the variant to flatten into the exported design."
@@ -40693,13 +40750,15 @@ msgstr "フォルダを選択"
 
 #: kicad/dialogs/dialog_export_older_version_base.cpp:55
 msgid "Drop features instead of approximating them"
-msgstr ""
+msgstr "機能を近似するのではなく捨てる"
 
 #: kicad/dialogs/dialog_export_older_version_base.cpp:56
 msgid ""
 "Omit features that would otherwise be approximated. This may remove drawing "
 "or electrical data from the exported copy."
 msgstr ""
+"近似される機能を省略する。これはエクスポートされたコピーから図形や電気データ"
+"が削除される場合があります。"
 
 #: kicad/dialogs/dialog_export_older_version_base.h:50
 #: kicad/tools/kicad_manager_control.cpp:717
@@ -41237,7 +41296,7 @@ msgstr "Easy-PC プロジェクトを読み取れません。"
 #: kicad/import_proj.cpp:829
 #, c-format
 msgid "The board '%s' named by the Easy-PC project was not found."
-msgstr ""
+msgstr "Easy-PCプロジェクトで基板 '%s' が見つかりません。"
 
 #: kicad/import_project.cpp:69
 msgid "The selected file does not appear to be a PADS ASCII schematic or PCB."
@@ -41566,7 +41625,7 @@ msgstr "DipTrace 回路図とプリント基板(*.dch, *.dip)をインポート�
 
 #: kicad/menubar.cpp:164
 msgid "Easy-PC / DesignSpark PCB Project..."
-msgstr ""
+msgstr "Easy-PC / DesignSpark PCB プロジェクト..."
 
 #: kicad/menubar.cpp:165
 msgid ""
@@ -42165,12 +42224,14 @@ msgstr "ライブラリ テーブル '%s' が無効です: %s"
 #, c-format
 msgid "Library table '%s' uses a nested table that %s cannot open."
 msgstr ""
+"ライブラリ テーブル '%s' は開けない入れ子になったテーブル %s を使用しています"
+"。"
 
 #: kicad/project_downgrade.cpp:187
 #, c-format
 msgid ""
 "Library table '%s' contains a quoted value that %s cannot represent exactly."
-msgstr ""
+msgstr "ライブラリ テーブル '%s' は表現できない引用符値 %s を含んでいます。"
 
 #: kicad/project_downgrade.cpp:317
 msgid "This project has no board or schematic to export."
@@ -42206,6 +42267,8 @@ msgid ""
 "The target cannot evaluate it with the same meaning. The rule is kept as a "
 "comment."
 msgstr ""
+"ターゲットは同じ意味で評価することができません。 ルールはコメントとして保持し"
+"ます。"
 
 #: kicad/project_downgrade.cpp:435
 #, c-format
@@ -42224,7 +42287,7 @@ msgstr "フォルダ '%s' を作成できません。"
 #: kicad/project_downgrade.cpp:473
 #, c-format
 msgid "The folder '%s' is not empty. Choose a new or empty folder."
-msgstr ""
+msgstr "フォルダ '%s' は空ではありません。空または新しいフォルダを選択してください。"
 
 #: kicad/project_downgrade.cpp:504
 #, c-format
@@ -42237,12 +42300,12 @@ msgstr "プロジェクトをコピーできませんでした。"
 
 #: kicad/project_downgrade.cpp:553
 msgid "Export failed: the board could not be converted. Nothing was written."
-msgstr ""
+msgstr "エクスポート 失敗: 基板は変換できませんでした。何も書き込みません。"
 
 #: kicad/project_downgrade.cpp:573
 msgid ""
 "Export failed: the schematic could not be converted. Nothing was written."
-msgstr ""
+msgstr "エクスポート 失敗: 回路図は変換できませんでした。何も書き込みません。"
 
 #: kicad/project_downgrade.cpp:585
 msgid "Export failed: could not migrate the project file."
@@ -42271,6 +42334,9 @@ msgid ""
 "Export failed: '%s' is not handled by the export and %s cannot open it. "
 "Remove or update the file and try again. Nothing was written."
 msgstr ""
+"エクスポート 失敗: '%s' はエクスポートで処理できず、 %s も開けません。"
+"ファイルを削除するか更新して、もう一度試してください。 何も書き込みませんでし"
+"た。"
 
 #: kicad/project_template.cpp:53
 #, c-format
@@ -42586,11 +42652,11 @@ msgstr "お気に入りのテキスト エディターを起動します"
 
 #: kicad/tools/kicad_manager_actions.cpp:199
 msgid "Export for Older KiCad Version..."
-msgstr ""
+msgstr "古いKiCad版数用にエクスポート..."
 
 #: kicad/tools/kicad_manager_actions.cpp:200
 msgid "Export a copy of the project that an older KiCad can open"
-msgstr ""
+msgstr "古いKiCad版数でも開けるように、プロジェクトのコピーをエクスポートする"
 
 #: kicad/tools/kicad_manager_actions.cpp:205
 msgid "Archive Project..."
@@ -42690,6 +42756,8 @@ msgid ""
 "The repository has no KiCad project to open. Its files were cloned to '%s', "
 "which can be deleted if they are not needed."
 msgstr ""
+"このリポジトリにはKiCadで開けるプロジェクトがありません。 ファイルは '%s' に"
+"クローンされましたが、 不要であれば削除してください。"
 
 #: kicad/tools/kicad_manager_control.cpp:555
 msgid "Create New Jobset"
@@ -42717,19 +42785,21 @@ msgstr "回路図は保存されませんでした。 何もエクスポート�
 
 #: kicad/tools/kicad_manager_control.cpp:746
 msgid "The board was not saved. Nothing was exported."
-msgstr ""
+msgstr "基板は保存されませんでした。 何もエクスポートされませんでした。"
 
 #: kicad/tools/kicad_manager_control.cpp:761
 msgid ""
 "A library editor has unsaved changes. The export uses the last saved library "
 "files. Continue?"
 msgstr ""
+"ライブラリ エディターに保存されていない変更があります。 エクスポートは最後に"
+"保存したライブラリ ファイルを使用します。 続行しますか？"
 
 #: kicad/tools/kicad_manager_control.cpp:813
 #, c-format
 msgid ""
 "The folder '%s' is not empty. Choose a location where it does not exist yet."
-msgstr ""
+msgstr "フォルダー '%s' は空ではありません。存在していない位置を選択してください。"
 
 #: kicad/tools/kicad_manager_control.cpp:851
 #, c-format
@@ -43063,6 +43133,8 @@ msgstr "イメージ PPI"
 msgid ""
 "Text supports ${keyword} variables. Click the button to edit multiple lines."
 msgstr ""
+"テキストは ${keyword} 変数をサポートしています。 複数行を編集するにはボタンを"
+"クリックしてください。"
 
 #: pagelayout_editor/pl_properties.cpp:263
 #: pcbnew/dialogs/dialog_global_edit_text_and_graphics.cpp:240
@@ -46338,6 +46410,8 @@ msgid ""
 "twice the minimum annular width (%s), so it has no effect. The effective "
 "minimum via diameter is %s."
 msgstr ""
+"最小ビア直径 (%s) は、最小ドリルサイズ (%s) に最小アニュラー幅 (%s) の2倍を足"
+"したものより小さいので、影響はありません。有効な最小ビア直径は %s です。"
 
 #: pcbnew/board_item.cpp:292
 msgid "all copper layers"
@@ -47513,7 +47587,7 @@ msgstr "カスタム ルール"
 
 #: pcbnew/cross-probing.cpp:790
 msgid "The schematic gave no netlist, so the board nets keep their names.\n"
-msgstr ""
+msgstr "回路図にはネットリストがないので、基板上のネットはその名前のままです。\n"
 
 #: pcbnew/cross-probing.cpp:800 pcbnew/pcb_edit_frame.cpp:2702
 #: pcbnew/pcbnew_jobs_handler.cpp:2971
@@ -47538,6 +47612,12 @@ msgid ""
 "Discard Changes on the file in the Version Control panel, which drops your "
 "edits to it."
 msgstr ""
+"編集中にディスク上の基板が変更されました。\n"
+"\n"
+"再読み込みすると、保存されていない編集内容は失われます。 保持すると、次回の保"
+"存時に受けとった変更が上書きされます。 後でこれらの変更を取り戻すには、版数"
+"コントロールパネルのファイルで変更の破棄を使用してください。 これにより、編集"
+"内容が破棄されます。"
 
 #: pcbnew/cross-probing.cpp:937
 msgid "Board Changed on Disk"
@@ -49193,7 +49273,7 @@ msgstr "Ops"
 
 #: pcbnew/dialogs/dialog_drill_groups.cpp:80
 msgid "Sites"
-msgstr ""
+msgstr "Sites"
 
 #: pcbnew/dialogs/dialog_drill_groups_base.cpp:22
 msgid "Profile:"
@@ -50601,7 +50681,7 @@ msgstr "面:"
 msgid ""
 "Optional overall height specification for the footprint, independent from "
 "any 3D models."
-msgstr ""
+msgstr "3Dモデルとは関係なく、フットプリント用の高さを任意に指定できます。"
 
 #: pcbnew/dialogs/dialog_footprint_properties_base.cpp:197
 #: pcbnew/dialogs/dialog_footprint_properties_fp_editor_base.cpp:165
@@ -52469,6 +52549,8 @@ msgid ""
 "KiCad will auto-select suitable STEP file matches from the configured 3D "
 "directories, plus any additional directories specified below.  "
 msgstr ""
+"KiCadは、設定された3Dディレクトリから一致する適切なSTEPファイルを自動的に選択"
+"し、さらに下に指定した追加のディレクトリも考慮します。  "
 
 #: pcbnew/dialogs/dialog_migrate_3d_models_base.cpp:33
 msgid ""
@@ -52476,6 +52558,8 @@ msgid ""
 "another candidate from the search directories, or with a specific STEP model "
 "file."
 msgstr ""
+"個別の一致は、検索ディレクトリからの別の候補や特定のSTEPモデルファイルを使用"
+"して、置換リストで上書きすることもできます。"
 
 #: pcbnew/dialogs/dialog_migrate_3d_models_base.cpp:59
 msgid "Missing 3D model references:"
@@ -52483,7 +52567,7 @@ msgstr "3Dモデル参照が不足しています:"
 
 #: pcbnew/dialogs/dialog_migrate_3d_models_base.cpp:66
 msgid "References with no match (auto or override) are shown in bold."
-msgstr ""
+msgstr "一致するリファレンスがないもの (自動または上書き) は太字で表示しています。"
 
 #: pcbnew/dialogs/dialog_migrate_3d_models_base.cpp:81
 msgid "Replacement:"
@@ -52491,7 +52575,7 @@ msgstr "置き換え:"
 
 #: pcbnew/dialogs/dialog_migrate_3d_models_base.cpp:92
 msgid "Select a STEP model file from disk as a replacement"
-msgstr ""
+msgstr "置き換え用のSTEPモデルファイルをディスクから選択してください"
 
 #: pcbnew/dialogs/dialog_migrate_3d_models_base.cpp:112
 msgid "Extra 3D model search directories:"
@@ -52501,13 +52585,15 @@ msgstr "追加の3Dモデル検索ディレクトリ:"
 msgid ""
 "Add a directory to be included in the search for suitable 3D model "
 "replacement files"
-msgstr ""
+msgstr "3Dモデルの置換ファイルを検索するディレクトリを追加"
 
 #: pcbnew/dialogs/dialog_migrate_3d_models_base.cpp:173
 msgid ""
 "Remove the selected directory from the list.  Its contents will no longer be "
 "considered in the search for suitable replacements."
 msgstr ""
+"選択したディレクトリをリストから削除します。 置換を検索する際に使わなくなりま"
+"す。"
 
 #: pcbnew/dialogs/dialog_migrate_3d_models_base.h:81
 msgid "Migrate 3D Models"
@@ -52598,7 +52684,7 @@ msgstr "マルチチャンネルルール領域を生成する"
 
 #: pcbnew/dialogs/dialog_multichannel_repeat_layout.cpp:164
 msgid "OK (linked)"
-msgstr ""
+msgstr "OK (関連付けられる)"
 
 #: pcbnew/dialogs/dialog_multichannel_repeat_layout.cpp:215
 #, c-format
@@ -52675,13 +52761,15 @@ msgstr "リファレンス 領域からコピーし対象 領域に含まれて�
 
 #: pcbnew/dialogs/dialog_multichannel_repeat_layout_base.cpp:128
 msgid "Link these areas"
-msgstr ""
+msgstr "これらの領域を関連付ける"
 
 #: pcbnew/dialogs/dialog_multichannel_repeat_layout_base.cpp:129
 msgid ""
 "Update Linked Layouts copies a selected area to the others. Unlink Layout "
 "detaches it"
 msgstr ""
+"リンクされたレイアウトを更新は、選択した領域を他のレイアウトにコピーします。"
+"レイアウトのリンク解除はそれを切り離します"
 
 #: pcbnew/dialogs/dialog_multichannel_repeat_layout_base.cpp:133
 msgid "Allow loose matching"
@@ -55923,7 +56011,7 @@ msgstr "金属"
 
 #: pcbnew/dialogs/panel_fp_properties_3d_model_base.cpp:192
 msgid "Color of the extruded body. Overrides the material default."
-msgstr ""
+msgstr "押し出しボディの色。材料のデフォルト色を上書きします。"
 
 #: pcbnew/dialogs/panel_fp_properties_3d_model_base.cpp:200
 msgid "Export generated 3D model"
@@ -58944,6 +59032,8 @@ msgid ""
 "Unknown generator kinds or detached generated children cannot be safely "
 "exported."
 msgstr ""
+"不明なジェネレーターや切り離された生成済みの子要素は、安全にエクスポートする"
+"ことができません。"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2590
 msgid "Unreviewed tuning properties"
@@ -58954,6 +59044,8 @@ msgid ""
 "The tuning generator contains properties outside the reviewed historical "
 "schemas."
 msgstr ""
+"チューニング ジェネレーターはレビューされた歴史的回路図の外側のプロパティを含"
+"む。"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2593
 msgid "Time-domain tuning patterns"
@@ -58966,6 +59058,8 @@ msgid ""
 "Generator editability is removed. Existing generated copper and group "
 "membership are kept."
 msgstr ""
+"ジェネレーターの編集機能は削除されます。既存の生成済みの導体および"
+"グループメンバーシップは保持されます。"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2596
 msgid "Group placement areas"
@@ -58976,6 +59070,8 @@ msgid ""
 "Group placement linkage is removed. Zone geometry, keepout settings, groups, "
 "and copper are kept."
 msgstr ""
+"グループ配置の関係性は削除されます。ゾーンの形状、禁止領域設定、グループ、そ"
+"して導体は保持されます。"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2599
 msgid "Unreviewed board graphics"
@@ -58986,6 +59082,8 @@ msgid ""
 "An unrecognized graphic item cannot be safely represented by the target "
 "writer."
 msgstr ""
+"認識されないグラフィック アイテムは、ターゲット書き込みによって安全に表現する"
+"ことはできません。"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2602
 msgid "Geometric constraints"
@@ -58995,7 +59093,7 @@ msgstr "幾何学的拘束"
 msgid ""
 "Solver relationships are removed. Existing geometry is kept in its current "
 "position."
-msgstr ""
+msgstr "ソルバーの関係は削除されます。 既存ジオメトリは現在の位置に保持されます。"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2605
 msgid "Local grids"
@@ -59005,7 +59103,7 @@ msgstr "ローカル グリッド"
 msgid ""
 "Placement, snapping, and routing grid configuration is removed. Copper is "
 "unchanged."
-msgstr ""
+msgstr "配置、吸着、配線グリッドの設定は削除されました。導体は変更されていません。"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2608
 msgid "Via stitching and guarding"
