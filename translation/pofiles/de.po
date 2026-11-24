@@ -42,7 +42,7 @@ msgstr ""
 "Project-Id-Version: KiCad i18n Deutsch\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-11-24 05:40+0000\n"
+"PO-Revision-Date: 2026-11-25 02:31+0000\n"
 "Last-Translator: \"Pferd O.\" <pferdob@users.noreply.hosted.weblate.org>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/kicad/master-"
 "source/de/>\n"
@@ -651,7 +651,7 @@ msgstr "3D-Modelle von unbestimmten Bauteilen anzeigen"
 
 #: 3d-viewer/3d_viewer/tools/eda_3d_actions.cpp:341
 msgid "Show 3D models for 'unspecified' type footprints"
-msgstr "3D-Modelle für unbestimmte Footprinttypen anzeigen"
+msgstr "3D-Modelle von Footprints mit unbestimmtem Typ anzeigen"
 
 #: 3d-viewer/3d_viewer/tools/eda_3d_actions.cpp:349
 msgid "Show 3D Models not in POS File"
@@ -1703,7 +1703,7 @@ msgstr "Verteilungsfaktor in %"
 
 #: 3d-viewer/dialogs/panel_3D_raytracing_options_base.cpp:65
 msgid "Recursion Level"
-msgstr "Rekursionsstufe"
+msgstr "Rekursionstiefe"
 
 #: 3d-viewer/dialogs/panel_3D_raytracing_options_base.cpp:69
 msgid "Shadows:"
@@ -7313,9 +7313,8 @@ msgid "Could not delete tag '%s'."
 msgstr "Konnte Datei \"%s\" nicht lesen."
 
 #: common/dialogs/git/panel_git_tags_base.cpp:74
-#, fuzzy
 msgid "Check Out"
-msgstr "Syntax überprüfen"
+msgstr "Auschecken"
 
 #: common/dialogs/git/panel_git_tags_base.cpp:77
 msgid "Delete Tag"
@@ -7462,7 +7461,7 @@ msgstr ""
 msgid ""
 "Explorer command with mandatory '%s' suffix after last entered character."
 msgstr ""
-"Explorerkommando mit obligatorischem \"%s\" Suffix nach dem letzten "
+"Explorerkommando mit obligatorischem Suffix \"%s\" nach dem letzten "
 "eingegebenen Zeichen."
 
 #: common/dialogs/panel_common_settings.cpp:443
@@ -8920,7 +8919,7 @@ msgstr "Pfad zum Python-Interpreter:"
 
 #: common/dialogs/panel_plugin_settings_base.cpp:59
 msgid "Select the path to a Python interpreter"
-msgstr "Pfad zum Pythoninterpreter wählen"
+msgstr "Pfad zum Python-Interpreter wählen"
 
 #: common/dialogs/panel_plugin_settings_base.cpp:59
 msgid "*.*"
@@ -11510,6 +11509,8 @@ msgid ""
 "%s did not accept the SSH key %s. Check the key's passphrase, and that "
 "%s.pub is added to your account on %s."
 msgstr ""
+"%s hat den SSH-Schlüssel %s nicht akzeptiert. Prüfen Sie das Kennwort des "
+"Schlüssels und ob %s.pub zu Ihrem Konto auf %s hinzugefügt wurde."
 
 #: common/git/kigit_failure.cpp:265
 #, c-format
@@ -11517,6 +11518,8 @@ msgid ""
 "%s did not accept the SSH key %s. Check that %s.pub is added to your account "
 "on %s, or choose another key."
 msgstr ""
+"%s hat den SSH-Schlüssel %s nicht akzeptiert. Prüfen Sie, ob %s.pub zu Ihrem "
+"Konto auf %s hinzugefügt ist, oder wählen Sie einen anderen Schlüssel."
 
 #: common/git/kigit_failure.cpp:270
 #, c-format
@@ -11525,6 +11528,10 @@ msgid ""
 "offered none that %s accepts. Create or choose a key, and add its .pub to "
 "your account on %s."
 msgstr ""
+"%s hat keinen SSH-Schlüssel akzeptiert. KiCad hat keine Schlüsseldateien "
+"gefunden, und Ihr SSH-Agent hat keine angeboten, die %s akzeptiert. "
+"Erstellen oder wählen Sie einen Schlüssel und fügen Sie dessen .pub-Datei zu "
+"Ihrem Konto auf %s hinzu."
 
 #: common/git/kigit_failure.cpp:276
 #, c-format
@@ -11532,6 +11539,8 @@ msgid ""
 "%s did not accept the username and password. Many servers require a personal "
 "access token in place of a password."
 msgstr ""
+"%s hat Benutzername und Kennwort nicht akzeptiert. Viele Server verlangen "
+"anstelle eines Kennworts ein persönliches Zugriffstoken."
 
 #: common/git/kigit_failure.cpp:281
 #, c-format
@@ -11539,6 +11548,8 @@ msgid ""
 "The SSH key %s could not be opened. Check the passphrase, and that you chose "
 "the private key file rather than the .pub file."
 msgstr ""
+"Der SSH-Schlüssel %s konnte nicht geöffnet werden. Prüfen Sie das Kennwort "
+"und ob Sie die private Schlüsseldatei statt der .pub-Datei gewählt haben."
 
 #: common/git/kigit_failure.cpp:286
 #, c-format
@@ -11546,6 +11557,8 @@ msgid ""
 "%s is not a known server yet. Use Get Changes to check its key and remember "
 "it."
 msgstr ""
+"%s ist noch kein bekannter Server. Verwenden Sie \"Änderungen abrufen\", um "
+"seinen Schlüssel zu prüfen und zu speichern."
 
 #: common/git/kigit_failure.cpp:294
 #, c-format
@@ -11553,6 +11566,9 @@ msgid ""
 "The known hosts file %s has a line that could not be read. Fix or remove "
 "that line, then try again."
 msgstr ""
+"Die Datei mit den bekannten Hosts %s enthält eine Zeile, die nicht gelesen "
+"werden konnte. Korrigieren oder entfernen Sie diese Zeile und versuchen Sie "
+"es dann erneut."
 
 #: common/git/kigit_failure.cpp:299
 #, c-format
@@ -11560,12 +11576,16 @@ msgid ""
 "Could not find the server %s. Check the address, and that you are connected "
 "to the network or VPN that reaches it."
 msgstr ""
+"Der Server %s wurde nicht gefunden. Prüfen Sie die Adresse und ob Sie mit "
+"dem Netzwerk oder VPN verbunden sind, über das er erreichbar ist."
 
 #: common/git/kigit_failure.cpp:304
 #, c-format
 msgid ""
 "%s did not answer. Check your network or VPN connection, then try again."
 msgstr ""
+"%s hat nicht geantwortet. Prüfen Sie Ihre Netzwerk- oder VPN-Verbindung und "
+"versuchen Sie es erneut."
 
 #: common/git/kigit_failure.cpp:308
 #, c-format
@@ -11573,6 +11593,8 @@ msgid ""
 "This computer does not trust the security certificate of %s. Ask your "
 "administrator to install your organization's certificate."
 msgstr ""
+"Dieser Computer vertraut dem Sicherheitszertifikat von %s nicht. Bitten Sie "
+"Ihren Administrator, das Zertifikat Ihrer Organisation zu installieren."
 
 #: common/git/kigit_failure.cpp:313
 #, c-format
@@ -11580,6 +11602,8 @@ msgid ""
 "The proxy refused the connection to %s. Check the proxy configured for Git "
 "(http.proxy) or in your system settings."
 msgstr ""
+"Der Proxy hat die Verbindung zu %s abgelehnt. Prüfen Sie den für Git "
+"(http.proxy) oder in Ihren Systemeinstellungen konfigurierten Proxy."
 
 #: common/git/kigit_failure.cpp:321
 #, c-format
@@ -11587,6 +11611,8 @@ msgid ""
 "%s has no repository at this address, or your account cannot see it. Check "
 "the repository address."
 msgstr ""
+"%s hat unter dieser Adresse kein Repository, oder es ist für Ihr Konto "
+"unsichtbar. Prüfen Sie die Repository-Adresse."
 
 #: common/git/kigit_failure.cpp:326
 #, c-format
@@ -11594,6 +11620,9 @@ msgid ""
 "%s has no repository at this address, or your account cannot see it. Check "
 "the remote's address in the Advanced Git window, Remotes page."
 msgstr ""
+"%s hat unter dieser Adresse kein Repository, oder es ist für Ihr Konto "
+"unsichtbar. Prüfen Sie die Adresse des Remotes auf der Seite \"Remotes\" im "
+"Fenster \"Erweitertes Git\"."
 
 #: common/git/kigit_failure.cpp:331
 #, c-format
@@ -11601,38 +11630,52 @@ msgid ""
 "%s refused the push. Your account may not have write access, or the branch "
 "is protected."
 msgstr ""
+"%s hat die Übertragung (push) abgelehnt. Möglicherweise hat Ihr Konto keine "
+"Schreibrechte, oder der Zweig ist geschützt."
 
 #: common/git/kigit_failure.cpp:337
 #, c-format
 msgid "%s refused the push. The server's reason is shown in the details."
 msgstr ""
+"%s hat die Übertragung (push) abgelehnt. Die Begründung des Servers wird in "
+"den Details angezeigt."
 
 #: common/git/kigit_failure.cpp:339
 #, c-format
 msgid "%s refused the request. The server's reason is shown in the details."
 msgstr ""
+"%s hat die Anfrage abgelehnt. Die Begründung des Servers wird in den Details "
+"angezeigt."
 
 #: common/git/kigit_failure.cpp:342
 msgid ""
 "The remote has changes you do not have yet. Get changes first, then push "
 "again."
 msgstr ""
+"Das Remote enthält Änderungen, die Sie noch nicht haben. Rufen Sie zuerst "
+"die Änderungen ab und übertragen Sie dann erneut (push)."
 
 #: common/git/kigit_failure.cpp:360
 #, c-format
 msgid "Could not clone from %s. The details below may help your administrator."
 msgstr ""
+"Das Klonen von %s ist fehlgeschlagen. Die folgenden Details können Ihrem "
+"Administrator helfen."
 
 #: common/git/kigit_failure.cpp:364
 #, c-format
 msgid ""
 "Could not get changes from %s. The details below may help your administrator."
 msgstr ""
+"Das Abrufen der Änderungen von %s ist fehlgeschlagen. Die folgenden Details "
+"können Ihrem Administrator helfen."
 
 #: common/git/kigit_failure.cpp:368
 #, c-format
 msgid "Could not push to %s. The details below may help your administrator."
 msgstr ""
+"Konnte nicht zu %s übertragen (push). Die folgenden Details können Ihrem "
+"Administrator weiterhelfen."
 
 #: common/git/kigit_failure.cpp:371
 #, c-format
@@ -11640,11 +11683,15 @@ msgid ""
 "Could not set up the remote %s. The details below may help your "
 "administrator."
 msgstr ""
+"Konnte das Remote %s nicht einrichten. Die folgenden Details können Ihrem "
+"Administrator weiterhelfen."
 
 #: common/git/kigit_failure.cpp:375
 #, c-format
 msgid "Could not connect to %s. The details below may help your administrator."
 msgstr ""
+"Konnte keine Verbindung zu %s herstellen. Die folgenden Details können Ihrem "
+"Administrator weiterhelfen."
 
 #: common/git/kigit_failure.cpp:407
 #, fuzzy
@@ -11668,6 +11715,9 @@ msgid ""
 "reads a folder named '*' as a wildcard, so rename the folder before trusting "
 "it."
 msgstr ""
+"Das Repository in \"%s\" gehört einem anderen Benutzer, daher öffnet git es "
+"nicht. Git interpretiert einen Ordner namens \"*\" als Platzhalter; benennen "
+"Sie den Ordner daher um, bevor Sie ihm vertrauen."
 
 #: common/git/kigit_failure.cpp:665
 #, c-format
@@ -11676,6 +11726,9 @@ msgid ""
 "trust it, add its folder to git's safe.directory setting and reopen the "
 "project."
 msgstr ""
+"Das Repository in \"%s\" gehört einem anderen Benutzer, daher öffnet Git es "
+"nicht. Um ihm zu vertrauen, fügen Sie seinen Ordner zur Git-Einstellung "
+"safe.directory hinzu und öffnen Sie das Projekt erneut."
 
 #: common/git/kigit_failure.cpp:672
 #, c-format
@@ -11683,6 +11736,9 @@ msgid ""
 "The repository at '%s' belongs to another user, so git will not open it. To "
 "trust it, run the command below and reopen the project."
 msgstr ""
+"Das Repository in \"%s\" gehört einem anderen Benutzer, daher öffnet Git es "
+"nicht. Um ihm zu vertrauen, führen Sie den untenstehenden Befehl aus und "
+"öffnen Sie das Projekt erneut."
 
 #: common/git/kigit_known_hosts.cpp:464
 #, c-format
@@ -11690,6 +11746,8 @@ msgid ""
 "The key for %s has been revoked. Ask your administrator before connecting "
 "again."
 msgstr ""
+"Der Schlüssel für %s wurde widerrufen. Fragen Sie Ihren Administrator, bevor "
+"Sie erneut eine Verbindung herstellen."
 
 #: common/git/kigit_known_hosts.cpp:471
 #, c-format
@@ -11698,6 +11756,10 @@ msgid ""
 "server was replaced or that someone is intercepting the connection. Ask your "
 "administrator before connecting again."
 msgstr ""
+"Der Schlüssel für %s hat sich seit der letzten Verbindung geändert. Dies "
+"kann bedeuten, dass der Server ersetzt wurde oder dass jemand die Verbindung "
+"abfängt. Fragen Sie Ihren Administrator, bevor Sie erneut eine Verbindung "
+"herstellen."
 
 #: common/git/kigit_known_hosts.cpp:477
 #, c-format
@@ -11705,10 +11767,15 @@ msgid ""
 "%s still could not be verified after its key was saved. Ask your "
 "administrator before connecting again."
 msgstr ""
+"%s konnte auch nach dem Speichern seines Schlüssels nicht verifiziert "
+"werden. Fragen Sie Ihren Administrator, bevor Sie erneut eine Verbindung "
+"herstellen."
 
 #: common/git/libgit_backend.cpp:119
 msgid "Set your name and email before committing (gear menu > Set Author...)."
 msgstr ""
+"Legen Sie vor dem Commit Ihren Namen und Ihre e-Mail-Adresse fest "
+"(Zahnradmenü > Autor festlegen ...)."
 
 #: common/git/libgit_backend.cpp:121 common/git/libgit_backend.cpp:689
 #: common/git/libgit_backend.cpp:821
@@ -11722,6 +11789,8 @@ msgid ""
 "There is no remote named '%s'. Add it on the Remotes page of the Advanced "
 "Git window."
 msgstr ""
+"Es gibt kein Remote namens \"%s\". Fügen Sie es auf der Seite \"Remotes\" im "
+"Fenster \"Erweitertes Git\" hinzu."
 
 #: common/git/libgit_backend.cpp:136
 #, fuzzy, c-format
@@ -11738,10 +11807,13 @@ msgid ""
 "This project has conflicts that are not resolved yet. Finish or abort the "
 "merge with git, then commit here."
 msgstr ""
+"Dieses Projekt hat Konflikte, die noch nicht aufgelöst sind. Schließen Sie "
+"das Zusammenführen mit Git ab oder brechen Sie es ab, und erstellen Sie dann "
+"hier den Commit."
 
 #: common/git/libgit_backend.cpp:477
 msgid "bisect"
-msgstr ""
+msgstr "Fehler eingrenzen (bisect)"
 
 #: common/git/libgit_backend.cpp:481
 #, c-format
@@ -11749,6 +11821,8 @@ msgid ""
 "This project is in the middle of a %s. Finish or abort it with git, then "
 "commit here."
 msgstr ""
+"Dieses Projekt befindet sich mitten im Vorgang \"%s\". Schließen Sie ihn mit "
+"Git ab oder brechen Sie ihn ab und committen Sie dann hier."
 
 #: common/git/libgit_backend.cpp:509
 #, fuzzy
@@ -11772,12 +11846,17 @@ msgid ""
 "The branch moved while this was running, so nothing was committed. Review "
 "the changes and try again."
 msgstr ""
+"Der Zweig hat sich während der Ausführung verändert, daher wurde nichts "
+"committet. Überprüfen Sie die Änderungen und versuchen Sie es erneut."
 
 #: common/git/libgit_backend.cpp:587
 msgid ""
 "The staged files changed outside KiCad while this ran. Nothing was "
 "committed. Review the changes and try again."
 msgstr ""
+"Die zum Commit vorgemerkten Dateien haben sich während der Ausführung "
+"außerhalb von KiCad verändert. Es wurde nichts committet. Überprüfen Sie die "
+"Änderungen und versuchen Sie es erneut."
 
 #: common/git/libgit_backend.cpp:625 common/git/libgit_backend.cpp:634
 #: common/git/libgit_backend.cpp:670 common/git/libgit_backend.cpp:678
@@ -11792,12 +11871,17 @@ msgid ""
 "The commit was created, but the list of staged files was left alone, because "
 "the staged files changed outside KiCad while this ran."
 msgstr ""
+"Der Commit wurde erstellt, aber die Liste der vorgemerkten Dateien wurde "
+"nicht verändert, da sich die vorgemerkten Dateien während der Ausführung "
+"außerhalb von KiCad verändert haben."
 
 #: common/git/libgit_backend.cpp:729
 msgid ""
 "The commit was created, but the list of staged files was left alone, because "
 "another program kept changing it."
 msgstr ""
+"Der Commit wurde erstellt, aber die Liste der vorgemerkten Dateien wurde "
+"nicht verändert, da ein anderes Programm sie immer wieder verändert hat."
 
 #: common/git/libgit_backend.cpp:736
 #, fuzzy
@@ -11821,12 +11905,18 @@ msgid ""
 "The commit was amended, but the list of staged files was left alone, because "
 "the staged files changed outside KiCad while this ran."
 msgstr ""
+"Der Commit wurde nachträglich geändert (amend), aber die Liste der zum "
+"Commit vorgemerkten Dateien wurde unverändert gelassen, da sich Dateien "
+"während der Ausführung außerhalb von KiCad verändert haben."
 
 #: common/git/libgit_backend.cpp:850
 msgid ""
 "The commit was amended, but the list of staged files was left alone, because "
 "another program kept changing it."
 msgstr ""
+"Der Commit wurde nachträglich geändert (amend), aber die Liste der zum "
+"Commit vorgemerkten Dateien wurde unverändert gelassen, da ein anderes "
+"Programm sie fortlaufend verändert hat."
 
 #: common/git/libgit_backend.cpp:857
 #, fuzzy
@@ -11841,6 +11931,8 @@ msgid ""
 "The branch or its last commit changed while the push was waiting. Review the "
 "changes and try again."
 msgstr ""
+"Der Zweig oder sein letzter Commit hat sich verändert, während das Ablegen "
+"(push) wartete. Überprüfen Sie die Änderungen und versuchen Sie es erneut."
 
 #: common/git/libgit_backend.cpp:974 common/git/libgit_backend.cpp:1662
 #: common/git/libgit_backend.cpp:1919 common/git/libgit_backend.cpp:2256
@@ -11855,6 +11947,8 @@ msgid ""
 "This project is showing an old snapshot rather than a branch, so there is "
 "nothing to push. Go back to a branch first."
 msgstr ""
+"Dieses Projekt zeigt einen alten Stand (Snapshot) statt eines Zweigs an, "
+"daher gibt es nichts zum Ablegen (push). Zuerst zu einem Zweig zurückkehren."
 
 #: common/git/libgit_backend.cpp:1233
 #, c-format
@@ -11885,6 +11979,8 @@ msgid ""
 "'%s' is a branch on the remote, so the project cannot be switched to it. "
 "Make a local branch from it instead."
 msgstr ""
+"\"%s\" ist ein Zweig auf dem Remote, daher kann das Projekt nicht zu ihm "
+"wechseln. Stattdessen einen lokalen Zweig daraus erstellen."
 
 #: common/git/libgit_backend.cpp:1394
 #, fuzzy
@@ -11902,10 +11998,14 @@ msgid ""
 "included in a stash, so commit or discard those from the Version Control "
 "panel."
 msgstr ""
+"Committen oder zwischenspeichern (stash) Sie zuerst Ihre Änderungen. "
+"Dateien, die noch nie committet wurden, sind in einer Zwischenspeicherung "
+"nicht enthalten; committen oder verwerfen Sie diese daher im "
+"Versionskontroll-Panel."
 
 #: common/git/libgit_backend.cpp:1405
 msgid "Commit or stash your changes first."
-msgstr ""
+msgstr "Committen oder legen Sie Ihre Änderungen zuerst zurück (stash)."
 
 #: common/git/libgit_backend.cpp:1407
 #, c-format
@@ -11915,6 +12015,10 @@ msgid ""
 "%s\n"
 "%s"
 msgstr ""
+"Der Wechsel zum Zweig \"%s\" würde Folgendes überschreiben:\n"
+"\n"
+"%s\n"
+"%s"
 
 #: common/git/libgit_backend.cpp:1413 common/git/libgit_backend.cpp:1420
 #, c-format
@@ -11928,6 +12032,10 @@ msgid ""
 "\n"
 "Commit or discard them first."
 msgstr ""
+"Das Abrufen von Änderungen würde Dateien überschreiben, die nie committet "
+"wurden:%s\n"
+"\n"
+"Committen oder verwerfen Sie diese zuerst."
 
 #: common/git/libgit_backend.cpp:1670 common/git/libgit_backend.cpp:1679
 #: common/git/libgit_backend.cpp:1849 common/git/libgit_backend.cpp:1961
@@ -11942,6 +12050,9 @@ msgid ""
 "Could not read the status of the project files, so getting changes was "
 "stopped. Files that were never committed could have been overwritten."
 msgstr ""
+"Der Status der Projektdateien konnte nicht gelesen werden, deshalb wurde das "
+"Abrufen von Änderungen abgebrochen. Dateien, die nie committet wurden, "
+"könnten überschrieben worden sein."
 
 #: common/git/libgit_backend.cpp:1709
 #, fuzzy, c-format
@@ -11957,6 +12068,8 @@ msgstr ""
 msgid ""
 "Could not check out the remote branch, and the project may be partly changed."
 msgstr ""
+"Konnte den Remote-Zweig nicht auschecken, und das Projekt wurde "
+"möglicherweise teilweise geändert."
 
 #: common/git/libgit_backend.cpp:1766
 #, fuzzy
@@ -11976,6 +12089,9 @@ msgid ""
 "The changes being fetched keep '%s' in Git LFS, which KiCad cannot read or "
 "write. Use git on the command line for this repository."
 msgstr ""
+"Die abgerufenen Änderungen legen \"%s\" in Git LFS ab, das KiCad weder lesen "
+"noch schreiben kann. Verwenden Sie für dieses Repository Git auf der "
+"Befehlszeile."
 
 #: common/git/libgit_backend.cpp:1860
 #, fuzzy
@@ -12009,6 +12125,8 @@ msgid ""
 "There are changes that are not committed yet, and getting changes would run "
 "over them. Commit them first."
 msgstr ""
+"Es gibt Änderungen, die noch nicht committet wurden, und das Abrufen von "
+"Änderungen würde sie überschreiben. Committen Sie sie zuerst."
 
 #: common/git/libgit_backend.cpp:2061
 #, fuzzy
@@ -12020,6 +12138,8 @@ msgstr ""
 #: common/git/libgit_backend.cpp:2062
 msgid "Could not update the project files, and they may be partly changed."
 msgstr ""
+"Konnte die Projektdateien nicht aktualisieren, und sie wurden möglicherweise "
+"teilweise geändert."
 
 #: common/git/libgit_backend.cpp:2077
 #, fuzzy
@@ -12033,6 +12153,8 @@ msgid ""
 "Could not move the branch, and the project files may be left at the incoming "
 "version while the branch is not."
 msgstr ""
+"Konnte den Zweig nicht verschieben, und die Projektdateien befinden sich "
+"möglicherweise auf dem Stand der eingehenden Version, der Zweig jedoch nicht."
 
 #: common/git/libgit_backend.cpp:2140
 msgid ""
@@ -12109,6 +12231,8 @@ msgid ""
 "Commit or discard the current changes first, so the stash has a clean "
 "version to apply to."
 msgstr ""
+"Committen oder verwerfen Sie zuerst die aktuellen Änderungen, damit die "
+"Zwischenspeicherung auf eine saubere Version angewendet werden kann."
 
 #: common/git/libgit_backend.cpp:2555
 msgid ""
@@ -12116,6 +12240,9 @@ msgid ""
 "nothing was changed. Restore the version it was made on from History, then "
 "apply it there."
 msgstr ""
+"Die Zwischenspeicherung passt nicht auf die aktuelle Version der Dateien, "
+"weshalb nichts geändert wurde. Stellen Sie die Version, auf der sie erstellt "
+"wurde, aus dem Verlauf wieder her und wenden Sie sie dann dort an."
 
 #: common/git/libgit_backend.cpp:2746 common/git/libgit_backend.cpp:2756
 #, fuzzy
@@ -12144,6 +12271,8 @@ msgid ""
 "Could not work out which folder this project occupies in the repository, so "
 "nothing was restored."
 msgstr ""
+"Konnte nicht ermitteln, welchen Ordner dieses Projekt im Repository belegt, "
+"weshalb nichts wiederhergestellt wurde."
 
 #: common/git/libgit_backend.cpp:3027 common/git/libgit_backend.cpp:3037
 #, fuzzy
@@ -12189,12 +12318,16 @@ msgstr "Konnte Zusammenführungs-Commit nicht anlegen: %s"
 #, c-format
 msgid "Could not update the working files, so nothing was changed: %s"
 msgstr ""
+"Konnte die Arbeitsdateien nicht aktualisieren, weshalb nichts geändert "
+"wurde: %s"
 
 #: common/git/libgit_backend.cpp:3223 common/git/libgit_backend.cpp:3779
 #, c-format
 msgid ""
 "Could not update the working files, and they may be partially changed: %s"
 msgstr ""
+"Konnte die Arbeitsdateien nicht aktualisieren, und sie wurden möglicherweise "
+"teilweise geändert: %s"
 
 #: common/git/libgit_backend.cpp:3230
 #, fuzzy, c-format
@@ -12207,12 +12340,16 @@ msgid ""
 "Could not record the restore commit, and the working files may have been "
 "changed: %s"
 msgstr ""
+"Konnte den Wiederherstellungs-Commit nicht speichern, und die Arbeitsdateien "
+"wurden möglicherweise geändert: %s"
 
 #: common/git/libgit_backend.cpp:3359
 msgid ""
 "This rebase was started by another program, and only that program can finish "
 "or abort it."
 msgstr ""
+"Dieser Rebase wurde von einem anderen Programm gestartet, und nur dieses "
+"Programm kann ihn abschließen oder abbrechen."
 
 #: common/git/libgit_backend.cpp:3392
 msgid ""
@@ -12220,6 +12357,9 @@ msgid ""
 "another program. Only that program can end the search and bring the project "
 "back."
 msgstr ""
+"Dieses Projekt befindet sich mitten in einer Suche durch seinen Verlauf, die "
+"von einem anderen Programm gestartet wurde. Nur dieses Programm kann die "
+"Suche beenden und das Projekt in seinen vorherigen Zustand zurückversetzen."
 
 #: common/git/libgit_backend.cpp:3536
 #, fuzzy
@@ -12242,10 +12382,16 @@ msgid ""
 "merge would overwrite those changes. Get changes again to redo the merge "
 "with the current files."
 msgstr ""
+"Während die Konflikte aufgelöst wurden, haben sich Dateien geändert, und das "
+"Abschließen des Zusammenführens würde diese Änderungen überschreiben. Rufen "
+"Sie die Änderungen erneut ab, um das Zusammenführen mit den aktuellen "
+"Dateien zu wiederholen."
 
 #: common/git/libgit_backend.cpp:3651
 msgid "The repository changed while resolving. Get changes again."
 msgstr ""
+"Das Repository hat sich während der Konfliktauflösung verändert. Rufen Sie "
+"die Änderungen erneut ab."
 
 #: common/git/libgit_backend.cpp:3669 common/git/libgit_backend.cpp:3703
 #, fuzzy, c-format
@@ -12283,12 +12429,16 @@ msgid ""
 "Could not record the merge commit, and the working files may have been "
 "changed: %s"
 msgstr ""
+"Konnte den Zusammenführungs-Commit nicht speichern, und die Arbeitsdateien "
+"wurden möglicherweise geändert: %s"
 
 #: common/git/project_git_utils.cpp:375
 msgid ""
 "Could not work out which folder this project occupies in the repository, so "
 "the operation was cancelled."
 msgstr ""
+"Konnte nicht ermitteln, welchen Ordner dieses Projekt im Repository belegt, "
+"weshalb der Vorgang abgebrochen wurde."
 
 #: common/git/project_git_utils.cpp:384
 #, c-format
@@ -12296,6 +12446,8 @@ msgid ""
 "This project keeps '%s' in Git LFS, which KiCad cannot read or write. Use "
 "git on the command line for this repository."
 msgstr ""
+"Dieses Projekt legt \"%s\" in Git LFS ab, das KiCad weder lesen noch "
+"schreiben kann. Verwenden Sie für dieses Repository Git auf der Befehlszeile."
 
 #: common/grid_tricks.cpp:391 common/tool/actions.cpp:309
 #: common/widgets/listbox_tricks.cpp:205 eeschema/tools/sch_actions.cpp:277
@@ -12830,32 +12982,36 @@ msgstr ""
 #, c-format
 msgid "Easy-PC archive ends at offset %zu, %zu bytes short of a %zu byte read."
 msgstr ""
+"Easy-PC-Archiv endet bei Offset %zu, es fehlen %zu Bytes für einen "
+"Lesevorgang von %zu Bytes."
 
 #: common/io/easypc/easypc_archive.cpp:249
 #, c-format
 msgid "Easy-PC class name of %u bytes at offset %zu."
-msgstr ""
+msgstr "Easy-PC-Klassenname mit %u Bytes bei Offset %zu."
 
 #: common/io/easypc/easypc_archive.cpp:259
 #, c-format
 msgid "Unsupported Easy-PC object '%s' at offset %zu."
-msgstr ""
+msgstr "Nicht unterstütztes Easy-PC-Objekt \"%s\" bei Offset %zu."
 
 #: common/io/easypc/easypc_archive.cpp:272
 #, c-format
 msgid "Easy-PC class reference to slot %u at offset %zu is not a class."
-msgstr ""
+msgstr "Easy-PC-Klassenverweis auf Slot %u bei Offset %zu ist keine Klasse."
 
 #: common/io/easypc/easypc_archive.cpp:287
 #, c-format
 msgid "Easy-PC object reference to slot %u at offset %zu is not an object."
-msgstr ""
+msgstr "Easy-PC-Objektverweis auf Slot %u bei Offset %zu ist kein Objekt."
 
 #: common/io/easypc/easypc_archive.cpp:298
 #: common/io/easypc/easypc_archive.cpp:350
 #, c-format
 msgid "Easy-PC archive nests deeper than %d objects at offset %zu."
 msgstr ""
+"Verschachtelungstiefe des Easy-PC-Archivs überschreitet %d Objekte bei "
+"Offset %zu."
 
 #: common/io/easypc/easypc_archive.cpp:452
 #, c-format
@@ -12866,21 +13022,23 @@ msgstr "Easy-PC-Klasse \"%s\" ist nicht registriert."
 #, c-format
 msgid "Easy-PC object '%s' at offset %zu is not of the class required there."
 msgstr ""
+"Easy-PC-Objekt \"%s\" bei Offset %zu gehört nicht zur dort erforderlichen "
+"Klasse."
 
 #: common/io/easypc/easypc_classes_root.cpp:357
 #, c-format
 msgid "Easy-PC design format %d at offset %zu is too new."
-msgstr ""
+msgstr "Easy-PC-Designformat %d bei Offset %zu ist zu neu."
 
 #: common/io/easypc/easypc_classes_styles.cpp:64
 #, c-format
 msgid "Easy-PC item format %d at offset %zu is too new."
-msgstr ""
+msgstr "Easy-PC-Elementformat %d bei Offset %zu ist zu neu."
 
 #: common/io/easypc/easypc_classes_styles.cpp:142
 #, c-format
 msgid "Easy-PC %s at offset %zu has a cyclic parent chain."
-msgstr ""
+msgstr "Easy-PC %s bei Offset %zu hat eine zyklische Elternkette."
 
 #: common/io/easypc/easypc_classes_styles.cpp:289
 #, fuzzy, c-format
@@ -12890,21 +13048,21 @@ msgstr "Übertragungsmodus \"%s\" wird nicht unterstützt."
 #: common/io/easypc/easypc_design_settings.cpp:67
 #, c-format
 msgid "Easy-PC SummaryInformation is cut short at %zu."
-msgstr ""
+msgstr "Easy-PC-SummaryInformation ist bei %zu abgeschnitten."
 
 #: common/io/easypc/easypc_design_settings.cpp:78
 msgid "Easy-PC SummaryInformation has no byte order mark."
-msgstr ""
+msgstr "Easy-PC-SummaryInformation hat keine Byte-Reihenfolge-Markierung."
 
 #: common/io/easypc/easypc_document.cpp:52
 #, c-format
 msgid "Easy-PC %s ends at offset %zu of %zu."
-msgstr ""
+msgstr "Easy-PC %s endet bei Offset %zu von %zu."
 
 #: common/io/easypc/easypc_document.cpp:98
 #, c-format
 msgid "Easy-PC project holds %u OLE items."
-msgstr ""
+msgstr "Easy-PC-Projekt enthält %u OLE-Elemente."
 
 #: common/io/easypc/easypc_document.cpp:103
 #, c-format
@@ -12938,7 +13096,7 @@ msgstr "Bibliothek \"%s\" enthält \"%s\", was kein Element ist."
 #: common/io/easypc/easypc_document.cpp:220
 #, c-format
 msgid "Library '%s' lists duplicate item '%s' as '%s'."
-msgstr ""
+msgstr "Bibliothek \"%s\" führt doppeltes Element \"%s\" als \"%s\" auf."
 
 #: common/io/easypc/easypc_document.cpp:235
 #, fuzzy, c-format
@@ -12953,7 +13111,7 @@ msgstr "Kupferzone \"%s\" hat keine verbundenen Pads."
 #: common/io/easypc/easypc_file.cpp:50
 #, c-format
 msgid "Easy-PC compound file is malformed: %s."
-msgstr ""
+msgstr "Easy-PC-Verbunddatei ist fehlerhaft: %s."
 
 #: common/io/easypc/easypc_file.cpp:98 common/io/easypc/easypc_file.cpp:103
 #: common/io/pcad/s_expr_loader.cpp:194 common/io/pcad/s_expr_loader.cpp:199
@@ -12965,24 +13123,24 @@ msgstr "Kann Datei \"%s\" nicht lesen."
 
 #: common/io/easypc/easypc_file.cpp:115
 msgid "Not an Easy-PC / DesignSpark file: no compound file signature."
-msgstr ""
+msgstr "Keine Easy-PC-/DesignSpark-Datei: Verbunddateisignatur fehlt."
 
 #: common/io/easypc/easypc_file.cpp:242
 msgid "Easy-PC / DesignSpark file has no FileType stream."
-msgstr ""
+msgstr "Easy-PC-/DesignSpark-Datei hat keinen FileType-Datenstrom."
 
 #: common/io/easypc/easypc_file.cpp:254
 #, c-format
 msgid "Easy-PC / DesignSpark file type '%s' is not supported."
-msgstr ""
+msgstr "Easy-PC-/DesignSpark-Dateityp \"%s\" wird nicht unterstützt."
 
 #: common/io/easypc/easypc_text_metrics.cpp:70
 msgid "Easy-PC text metrics are outside the supported range."
-msgstr ""
+msgstr "Easy-PC-Textmetriken liegen außerhalb des unterstützten Bereichs."
 
 #: common/io/easypc/easypc_text_metrics.cpp:131
 msgid "Easy-PC TrueType text cannot be measured."
-msgstr ""
+msgstr "Easy-PC TrueType-Text kann nicht vermessen werden."
 
 #: common/io/idf/idf_parser.cpp:3259
 #, c-format
@@ -13017,11 +13175,11 @@ msgstr "Unerwartetes Ende der TARGET 3001!-Datei bei Offset %zu."
 #: common/io/target3001/target3001_parser.cpp:302
 #, c-format
 msgid "Invalid TARGET 3001! file at offset %zu (%s)."
-msgstr ""
+msgstr "Ungültige TARGET 3001!-Datei bei Offset %zu (%s)."
 
 #: common/io/target3001/target3001_parser.cpp:353
 msgid "Password-protected TARGET 3001! projects are not supported."
-msgstr ""
+msgstr "Passwortgeschützte TARGET 3001!-Projekte werden nicht unterstützt."
 
 #: common/jobs/job.cpp:82
 msgid "Job Settings"
@@ -13576,7 +13734,7 @@ msgstr "Rettung"
 #: common/layer_id.cpp:72 eeschema/widgets/panel_sch_selection_filter.cpp:233
 #: eeschema/widgets/panel_sch_selection_filter_base.cpp:34
 msgid "Wires"
-msgstr "Elektr. Verbindungen"
+msgstr "Verbindungen"
 
 #: common/layer_id.cpp:73
 msgid "Buses"
@@ -13678,7 +13836,7 @@ msgstr "Schaltplanränder"
 
 #: common/layer_id.cpp:95
 msgid "Sheet backgrounds"
-msgstr "Schaltplanhintergründe"
+msgstr "Schaltplanblatthintergründe"
 
 #: common/layer_id.cpp:96
 msgid "Sheet names"
@@ -13877,9 +14035,8 @@ msgid "DRC highlighted"
 msgstr "DRC-Hervorhebung"
 
 #: common/layer_id.cpp:149
-#, fuzzy
 msgid "Via stitching"
-msgstr "Übereinstimmend"
+msgstr "Via-Stitching"
 
 #: common/layer_id.cpp:155
 msgid "Grid axes"
@@ -14533,6 +14690,9 @@ msgid ""
 "cannot use it. Clone the repository normally and open the project from the "
 "clone."
 msgstr ""
+"Das Git-Repository, das dieses Projekt enthält, hat kein Arbeitsverzeichnis, "
+"daher kann KiCad es nicht verwenden. Klonen Sie das Repository auf normale "
+"Weise und öffnen Sie das Projekt aus dem Klon."
 
 #: common/project/net_settings.cpp:68 pcbnew/board.cpp:161
 msgid "This is the default net class."
@@ -14643,6 +14803,7 @@ msgstr "BOM-Felder"
 #: common/project/project_file_downgrade.cpp:783
 msgid "The target can only filter references. The field filter is removed."
 msgstr ""
+"Das Ziel kann nur nach Referenzen filtern. Der Feldfilter wird entfernt."
 
 #: common/project/project_file_downgrade.cpp:796
 #, fuzzy
@@ -14652,14 +14813,18 @@ msgstr "Byte-Reihenfolge-Markierung einschließen"
 #: common/project/project_file_downgrade.cpp:797
 msgid "The target cannot retain the BOM byte order mark option."
 msgstr ""
+"Das Ziel kann die Option für die Byte-Reihenfolge-Markierung der Stückliste "
+"nicht beibehalten."
 
 #: common/project/project_file_downgrade.cpp:850
 msgid "IPC-2581 output customization"
-msgstr ""
+msgstr "Anpassung der IPC-2581-Ausgabe"
 
 #: common/project/project_file_downgrade.cpp:851
 msgid "The target cannot retain the selected output sections or naming rules."
 msgstr ""
+"Das Ziel kann die ausgewählten Ausgabeabschnitte oder Benennungsregeln nicht "
+"beibehalten."
 
 #: common/project/project_file_downgrade.cpp:866
 #, fuzzy
@@ -14669,14 +14834,17 @@ msgstr "Footprintzuordnung"
 #: common/project/project_file_downgrade.cpp:867
 msgid "The target cannot retain the selected IDF export settings."
 msgstr ""
+"Das Ziel kann die ausgewählten IDF-Exporteinstellungen nicht beibehalten."
 
 #: common/project/project_file_downgrade.cpp:892
 msgid "PCB BOM output customization"
-msgstr ""
+msgstr "Anpassung der Leiterplatten-Stücklistenausgabe"
 
 #: common/project/project_file_downgrade.cpp:893
 msgid "The target cannot retain the PCB BOM export settings."
 msgstr ""
+"Das Ziel kann die Exporteinstellungen der Leiterplatten-Stückliste nicht "
+"beibehalten."
 
 #: common/project/project_file_downgrade.cpp:940
 #, fuzzy
@@ -14698,7 +14866,7 @@ msgstr "Vorgaben für Teardrops"
 
 #: common/project/project_file_downgrade.cpp:955
 msgid "The target cannot retain enabled teardrop defaults."
-msgstr ""
+msgstr "Das Ziel kann aktivierte Teardrop-Standardwerte nicht beibehalten."
 
 #: common/project/project_file_downgrade.cpp:975
 #, fuzzy
@@ -14708,7 +14876,7 @@ msgstr "Ein neues Projekt für diesen Schaltplan erstellen"
 #: common/project/project_file_downgrade.cpp:976
 #, c-format
 msgid "The %s schema is newer than the exporter has reviewed."
-msgstr ""
+msgstr "Das Schema für %s ist neuer als die vom Exporter geprüfte Version."
 
 #: common/project/project_file_downgrade.cpp:986
 #, fuzzy
@@ -14752,7 +14920,7 @@ msgstr "Abstimmungsprofil-Leiterbahngeometrien"
 
 #: common/project/project_file_downgrade.cpp:1087
 msgid "The target uses its default calculation frequency."
-msgstr ""
+msgstr "Das Ziel verwendet seine standardmäßige Berechnungsfrequenz."
 
 #: common/project/project_file_downgrade.cpp:1093
 #, fuzzy
@@ -14772,6 +14940,8 @@ msgstr "Ausbreitung im Via"
 #: common/project/project_file_downgrade.cpp:1105
 msgid "The target cannot model delay across net chain bridges."
 msgstr ""
+"Das Ziel kann die Verzögerung über Netzkettenbrücken hinweg nicht "
+"modellieren."
 
 #: common/project/project_file_downgrade.cpp:1119
 #, fuzzy
@@ -16715,7 +16885,7 @@ msgstr "Spalten auswählen"
 #: common/widgets/margin_offset_binder.cpp:231
 #, c-format
 msgid "%s could not be parsed as a distance and/or percentage offset."
-msgstr ""
+msgstr "%s konnte nicht als Abstands- und/oder Prozentversatz geparst werden."
 
 #: common/widgets/mathplot.cpp:1486
 msgid "Zoom in plot view."
@@ -17289,7 +17459,7 @@ msgstr "CvPcb-Warnung"
 #: cvpcb/cvpcb_mainframe.cpp:71 cvpcb/cvpcb_mainframe.cpp:86
 #: cvpcb/menubar.cpp:47
 msgid "Assign Footprints"
-msgstr "Bauteilfootprints zuweisen"
+msgstr "Footprints zuweisen"
 
 #: cvpcb/cvpcb_mainframe.cpp:121 pcbnew/dialogs/panel_fp_lib_table.cpp:1016
 msgid "Footprint Libraries"
@@ -17718,7 +17888,7 @@ msgstr "Mittels API gelöschte Elemente"
 
 #: eeschema/api/api_handler_sch.cpp:2147 eeschema/sch_edit_frame.cpp:2003
 msgid "Unable to rebuild schematic connectivity."
-msgstr "Schaltplanverbindungen können nicht wiederhergestellt werden."
+msgstr "Schaltplanverbindungen können nicht neu aufgebaut werden."
 
 #: eeschema/api/api_handler_sch.cpp:2837 eeschema/toolbars_sch_editor.cpp:435
 msgid "Add Variant"
@@ -17855,6 +18025,14 @@ msgid ""
 "Discard Changes on the file in the Version Control panel, which drops your "
 "edits to it."
 msgstr ""
+"Der Schaltplan wurde auf dem Datenträger geändert, während Sie ihn "
+"bearbeitet haben.\n"
+"\n"
+"Beim Neuladen gehen Ihre nicht gespeicherten Bearbeitungen verloren. Wenn "
+"Sie sie behalten, überschreibt Ihr nächstes Speichern die soeben "
+"eingetroffenen Änderungen. Um diese später zurückzuholen, verwenden Sie im "
+"Versionskontroll-Panel für die Datei \"Änderungen verwerfen\"; dadurch "
+"werden Ihre Bearbeitungen an der Datei verworfen."
 
 #: eeschema/cross-probing.cpp:685
 #, fuzzy
@@ -17873,7 +18051,7 @@ msgstr "Tabulatoren erhalten"
 
 #: eeschema/dialogs/dialog_annotate.cpp:108
 msgid "Annotation Messages:"
-msgstr "Annotierungsmeldungen:"
+msgstr "Annotationsmeldungen:"
 
 #: eeschema/dialogs/dialog_annotate.cpp:111
 #: eeschema/dialogs/dialog_annotate.cpp:255
@@ -18692,49 +18870,55 @@ msgstr "Plugin Aliasname:"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:154
 msgid "The database password is missing or wrong."
-msgstr ""
+msgstr "Das Datenbankpasswort fehlt oder ist falsch."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:156
 msgid "The server rejected the user name or password."
-msgstr ""
+msgstr "Der Server hat den Benutzernamen oder das Passwort abgelehnt."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:160
 msgid ""
 "Could not reach the database file; check that its drive or share is "
 "available."
 msgstr ""
+"Konnte die Datenbankdatei nicht erreichen; prüfen Sie, ob ihr Laufwerk oder "
+"ihre Freigabe verfügbar ist."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:162
 msgid "Could not reach the database server; check that it is running."
-msgstr ""
+msgstr "Konnte den Datenbankserver nicht erreichen; prüfen Sie, ob er läuft."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:169
 #, c-format
 msgid "The database file '%s' did not respond within %d second."
 msgid_plural "The database file '%s' did not respond within %d seconds."
 msgstr[0] ""
+"Die Datenbankdatei \"%s\" hat nicht innerhalb von %d Sekunde geantwortet."
 msgstr[1] ""
+"Die Datenbankdatei \"%s\" hat nicht innerhalb von %d Sekunden geantwortet."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:176
 msgid "The server did not answer in time."
-msgstr ""
+msgstr "Der Server hat nicht rechtzeitig geantwortet."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:178
 #, c-format
 msgid "The server did not answer within %d second."
 msgid_plural "The server did not answer within %d seconds."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Der Server hat nicht innerhalb von %d Sekunde geantwortet."
+msgstr[1] "Der Server hat nicht innerhalb von %d Sekunden geantwortet."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:185
 msgid ""
 "The connection string names a data source or driver that is not configured."
 msgstr ""
+"Die Verbindungszeichenfolge nennt eine Datenquelle oder einen Treiber, der "
+"nicht konfiguriert ist."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:187
 #, c-format
 msgid "There is no ODBC data source named '%s'."
-msgstr ""
+msgstr "Es gibt keine ODBC-Datenquelle mit dem Namen \"%s\"."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:190
 #, fuzzy
@@ -18748,7 +18932,7 @@ msgstr "Schaltplandatei \"%s\" nicht gefunden."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:194
 msgid "The database file is locked by another program."
-msgstr ""
+msgstr "Die Datenbankdatei ist durch ein anderes Programm gesperrt."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:196
 #, fuzzy
@@ -18757,7 +18941,7 @@ msgstr "Die KiCad-Sprachdatei für diese Sprache ist nicht installiert."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:198
 msgid "Microsoft Access databases can only be read on Windows."
-msgstr ""
+msgstr "Microsoft-Access-Datenbanken können nur unter Windows gelesen werden."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:201
 #, fuzzy, c-format
@@ -18769,6 +18953,8 @@ msgid ""
 "A database in write-ahead log mode cannot be read safely from a network "
 "drive."
 msgstr ""
+"Eine Datenbank im Write-Ahead-Log-Modus (WAL) kann nicht sicher von einem "
+"Netzlaufwerk gelesen werden."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:210
 #, fuzzy
@@ -18843,7 +19029,7 @@ msgstr "Beschreibung"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:312
 msgid "desc"
-msgstr ""
+msgstr "Beschr."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:314
 #, fuzzy
@@ -18852,7 +19038,7 @@ msgstr "Schlüsselwörter"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:314
 msgid "tags"
-msgstr ""
+msgstr "Tags"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:316
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:317
@@ -18893,12 +19079,13 @@ msgstr "Von Platine ausschließen"
 #, c-format
 msgid "${CWD} is replaced by %s (the folder the file will be saved in)"
 msgstr ""
+"${CWD} wird durch %s ersetzt (Ordner, in dem die Datei gespeichert wird)"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:404
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:798
 #, c-format
 msgid "${CWD} is replaced by %s"
-msgstr ""
+msgstr "${CWD} wird durch %s ersetzt"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:411
 msgid "This file could not be read and is shown read-only."
@@ -18918,10 +19105,12 @@ msgid ""
 "Choose a data source and click Test Connection, then add a library on the "
 "Libraries page."
 msgstr ""
+"Wählen Sie eine Datenquelle aus, klicken Sie auf \"Verbindung testen\" und "
+"fügen Sie dann auf der Seite \"Bibliotheken\" eine Bibliothek hinzu."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:452
 msgid "Database column the field reads its value from"
-msgstr ""
+msgstr "Datenbankspalte, aus der das Feld seinen Wert liest"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:453
 #, fuzzy
@@ -18945,7 +19134,7 @@ msgstr "Feldnamen zusätzlich zu seinem Wert anzeigen"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:457
 msgid "Take position and style from the symbol's own field of the same name"
-msgstr ""
+msgstr "Position und Stil vom gleichnamigen Feld des Symbols übernehmen"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:473
 #, fuzzy
@@ -18964,6 +19153,12 @@ msgid ""
 "\n"
 "Check 'Save password in the library file' to keep it there instead."
 msgstr ""
+"Das Passwort konnte nicht im Schlüsselbund des Systems gespeichert werden; "
+"dafür sind ein Benutzername und ein laufender Schlüsselbunddienst "
+"erforderlich.\n"
+"\n"
+"Aktivieren Sie \"Passwort in der Bibliotheksdatei speichern\", um es "
+"stattdessen dort abzulegen."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:676
 #, fuzzy, c-format
@@ -19009,6 +19204,9 @@ msgid ""
 "The data source uses ${CWD} and was tested again in the folder you chose. "
 "Check the result, then click OK to save."
 msgstr ""
+"Die Datenquelle verwendet ${CWD} und wurde im gewählten Ordner erneut "
+"getestet. Prüfen Sie das Ergebnis und klicken Sie dann auf OK, um zu "
+"speichern."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:840
 #, fuzzy
@@ -19050,11 +19248,11 @@ msgstr "Erfolg"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:977
 msgid "ODBC"
-msgstr ""
+msgstr "ODBC"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:978
 msgid "SQLite"
-msgstr ""
+msgstr "SQLite"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:995
 #, c-format
@@ -19063,7 +19261,7 @@ msgstr "Unbekannt (%s)"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:1119
 msgid "The file is tried when typing pauses."
-msgstr ""
+msgstr "Die Datei wird getestet, sobald die Eingabe pausiert."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:1130
 #, fuzzy
@@ -19075,10 +19273,12 @@ msgid ""
 "SQLite databases (*.sqlite;*.sqlite3;*.db)|*.sqlite;*.sqlite3;*.db|Access "
 "databases (*.accdb;*.mdb)|*.accdb;*.mdb|All files|*"
 msgstr ""
+"SQLite-Datenbanken (*.sqlite;*.sqlite3;*.db)|*.sqlite;*.sqlite3;*.db|Access-"
+"Datenbanken (*.accdb;*.mdb)|*.accdb;*.mdb|Alle Dateien|*"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:1175
 msgid "Data source changed; click Test Connection to apply it."
-msgstr ""
+msgstr "Datenquelle geändert; zum Übernehmen auf \"Verbindung testen\" klicken."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:1203
 #, fuzzy
@@ -19128,6 +19328,8 @@ msgstr "Symbole erscheinen als %s"
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2115
 msgid "Choose a library on the Libraries page to see its table."
 msgstr ""
+"Auf der Seite \"Bibliotheken\" eine Bibliothek auswählen, um ihre Tabelle "
+"anzuzeigen."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2121
 #, fuzzy
@@ -19162,6 +19364,8 @@ msgstr[1] "die ersten %zu Zeilen"
 #, c-format
 msgid "Library '%s', table '%s', %s. Click a column header to map it."
 msgstr ""
+"Bibliothek \"%s\", Tabelle \"%s\", %s. Auf einen Spaltenkopf klicken, um ihn "
+"zuzuordnen."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2178
 #, fuzzy
@@ -19204,11 +19408,19 @@ msgid_plural ""
 "'%s' repeats in %zu of the first %zu rows, and parts that share a key hide "
 "each other. Choose a column with a unique value per part."
 msgstr[0] ""
+"\"%s\" wiederholt sich in %zu der ersten %zu Zeile, und Bauteile mit "
+"demselben Schlüssel verdecken sich gegenseitig. Wählen Sie eine Spalte mit "
+"einem eindeutigen Wert pro Bauteil."
 msgstr[1] ""
+"\"%s\" wiederholt sich in %zu der ersten %zu Zeilen, und Bauteile mit "
+"demselben Schlüssel verdecken sich gegenseitig. Wählen Sie eine Spalte mit "
+"einem eindeutigen Wert pro Bauteil."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2455
 msgid "Add a library on the Libraries page to preview it."
 msgstr ""
+"Fügen Sie auf der Seite \"Bibliotheken\" eine Bibliothek hinzu, um deren "
+"Vorschau anzuzeigen."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2461
 #, fuzzy
@@ -19236,8 +19448,8 @@ msgstr[1] "%zu Symbole."
 #, c-format
 msgid "%zu symbol from the first %zu rows."
 msgid_plural "%zu symbols from the first %zu rows."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%zu Symbol aus den ersten %zu Zeilen."
+msgstr[1] "%zu Symbole aus den ersten %zu Zeilen."
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:55
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:60
@@ -19245,6 +19457,8 @@ msgid ""
 "Names the contents of this file. The nickname shown in the symbol library "
 "table is set in the library table, not here."
 msgstr ""
+"Benennt den Inhalt dieser Datei. Der in der Symbolbibliothekstabelle "
+"angezeigte Aliasname wird in der Bibliothekstabelle festgelegt, nicht hier."
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:67
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:72
@@ -19252,6 +19466,8 @@ msgid ""
 "Describes the contents of this file. The nickname shown in the symbol "
 "library table is set in the library table, not here."
 msgstr ""
+"Beschreibt den Inhalt dieser Datei. Der in der Symbolbibliothekstabelle "
+"angezeigte Aliasname wird in der Bibliothekstabelle festgelegt, nicht hier."
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:83
 #, fuzzy
@@ -19266,6 +19482,7 @@ msgstr "Datensatz:"
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:99
 msgid "The kind of database this library reads. Every kind is read only."
 msgstr ""
+"Datenbanktyp, den die diese Bibliothek liest. Jeder Typ ist schreibgeschützt."
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:103
 #, fuzzy
@@ -19277,6 +19494,8 @@ msgid ""
 "A file in the same folder as the library file, or below it, is stored "
 "relative to it."
 msgstr ""
+"Eine Datei im selben Ordner wie die Bibliotheksdatei oder darunter wird "
+"relativ zu dieser gespeichert."
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:116
 #: pcb_calculator/calculator_panels/panel_regulator_base.cpp:98
@@ -19335,6 +19554,9 @@ msgid ""
 "The library file is stored in plain text and is often shared.  When "
 "unchecked, the password is kept in this computer's system keyring."
 msgstr ""
+"Die Bibliotheksdatei wird als Klartext gespeichert und häufig weitergegeben. "
+"Wenn deaktiviert, wird das Passwort im Systemschlüsselbund dieses Computers "
+"aufbewahrt."
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:192
 #, fuzzy
@@ -19348,7 +19570,7 @@ msgstr "Platzhalter einfügen"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:216
 msgid "${CWD}"
-msgstr ""
+msgstr "${CWD}"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:224
 #, fuzzy
@@ -19361,6 +19583,8 @@ msgid ""
 "How long to wait for the database to answer before a connection attempt is "
 "given up."
 msgstr ""
+"Wie lange auf eine Antwort der Datenbank gewartet wird, bevor ein "
+"Verbindungsversuch abgebrochen wird."
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:236
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:297
@@ -19373,7 +19597,7 @@ msgstr "Sekunden"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:260
 msgid "Advanced"
-msgstr ""
+msgstr "Erweitert"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:268
 msgid "Cache size:"
@@ -19383,6 +19607,8 @@ msgstr "Cache-Größe:"
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:275
 msgid "Number of tables kept in memory; each holds the rows read from it."
 msgstr ""
+"Anzahl der im Speicher gehaltenen Tabellen; jede enthält die aus ihr "
+"gelesenen Zeilen."
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:280
 #, fuzzy
@@ -19399,20 +19625,27 @@ msgstr "Cache-Verweildauer:"
 msgid ""
 "How long a cached row is trusted before it is read from the database again."
 msgstr ""
+"Wie lange eine zwischengespeicherte Zeile als gültig gilt, bevor sie erneut "
+"aus der Datenbank gelesen wird."
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:304
 msgid "Name symbols by key only, without the library nickname"
-msgstr ""
+msgstr "Symbole nur nach Schlüssel benennen, ohne den Aliasnamen der Bibliothek"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:305
 msgid ""
 "Use only when every key is unique across all libraries in this file. Symbols "
 "are then named by key alone, for example C14996, instead of Diodes/C14996."
 msgstr ""
+"Nur verwenden, wenn jeder Schlüssel in allen Bibliotheken dieser Datei "
+"eindeutig ist. Symbole werden dann nur nach dem Schlüssel benannt, zum "
+"Beispiel C14996 statt Diodes/C14996."
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:328
 msgid "No libraries yet. Add one to map a database table to symbols."
 msgstr ""
+"Noch keine Bibliotheken. Fügen Sie eine hinzu, um eine Datenbanktabelle "
+"Symbolen zuzuordnen."
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:332
 msgid "Add Library"
@@ -19445,7 +19678,7 @@ msgstr "Tabelle"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:410
 msgid "Key column: *"
-msgstr ""
+msgstr "Schlüsselspalte: *"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:418
 #, fuzzy
@@ -19468,10 +19701,12 @@ msgid ""
 "Optional column holding JSON that maps symbol pin numbers to footprint pads, "
 "for example [{\"sym\":\"1\",\"fp\":\"A\"},{\"sym\":\"2\",\"fp\":\"K\"}]"
 msgstr ""
+"Optionale Spalte mit JSON, das Symbolpinnummern Footprintpads zuordnet, zum "
+"Beispiel [{\"sym\":\"1\",\"fp\":\"A\"},{\"sym\":\"2\",\"fp\":\"K\"}]"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:448
 msgid "* required"
-msgstr ""
+msgstr "* erforderlich"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:453
 #, fuzzy
@@ -19526,11 +19761,11 @@ msgstr "Spalten"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:541
 msgid "On add"
-msgstr ""
+msgstr "Beim Hinzufügen"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:542
 msgid "In chooser"
-msgstr ""
+msgstr "In Auswahl"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:543
 #, fuzzy
@@ -21288,7 +21523,7 @@ msgstr "Pinname-Text anzeigen"
 
 #: eeschema/dialogs/dialog_lib_new_symbol_base.cpp:161
 msgid "Pin name inside"
-msgstr "Innenseitiger Pinname"
+msgstr "Pinname innen"
 
 #: eeschema/dialogs/dialog_lib_new_symbol_base.h:84
 msgid "New Symbol"
@@ -22507,7 +22742,7 @@ msgstr "Stücklistenvoreinstellungen"
 
 #: eeschema/dialogs/dialog_sch_import_settings_base.cpp:60
 msgid "BOM format presets"
-msgstr "Stücklistenformatvoreinstellungen"
+msgstr "Stücklistenformat-Voreinstellungen"
 
 #: eeschema/dialogs/dialog_sch_import_settings_base.cpp:63
 #, fuzzy
@@ -22699,7 +22934,7 @@ msgstr "Nicht füllen"
 
 #: eeschema/dialogs/dialog_shape_properties_base.cpp:199
 msgid "Fill with body outline color"
-msgstr "Mit Körper-Umrandungsfarbe füllen"
+msgstr "Mit Körperumrissfarbe füllen"
 
 #: eeschema/dialogs/dialog_shape_properties_base.cpp:202
 msgid "Fill with body background color"
@@ -22745,7 +22980,7 @@ msgstr "Einen relativen Pfad für Schaltplanblatt-Datei verwenden?"
 
 #: eeschema/dialogs/dialog_sheet_properties.cpp:345
 msgid "Sheet File Path"
-msgstr "Dateipfad des Schaltplanblattes"
+msgstr "Dateipfad des Schaltplanblatts"
 
 #: eeschema/dialogs/dialog_sheet_properties.cpp:348
 msgid ""
@@ -22997,7 +23232,7 @@ msgstr "Endzeit:"
 
 #: eeschema/dialogs/dialog_sim_command_base.cpp:275
 msgid "Initial time:"
-msgstr "Initialzeit:"
+msgstr "Startzeit:"
 
 #: eeschema/dialogs/dialog_sim_command_base.cpp:286
 msgid "(optional; default 0)"
@@ -23456,7 +23691,7 @@ msgstr "Pro Einheit wiederholen"
 
 #: eeschema/dialogs/dialog_sim_model_base.cpp:257
 msgid "Shared model pins:"
-msgstr "Mehrfach verw. Modellpins:"
+msgstr "Mehrfach genutzte Modellpins:"
 
 #: eeschema/dialogs/dialog_sim_model_base.cpp:281
 #: eeschema/dialogs/panel_symbol_pin_map.cpp:146
@@ -23598,7 +23833,7 @@ msgstr "Variante \"%s\" existiert bereits."
 
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:1320
 msgid "Cannot edit the default variant description."
-msgstr "Die Standardvariantenbeschreibung kann nicht bearbeitet werden."
+msgstr "Die Beschreibung der Standardvariante kann nicht bearbeitet werden."
 
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:1328
 #: eeschema/sch_edit_frame.cpp:3354
@@ -24174,7 +24409,7 @@ msgstr "Stücklisten-Voreinstellungen"
 
 #: eeschema/dialogs/panel_bom_presets_base.cpp:63
 msgid "Bill of Materials Formatting Presets"
-msgstr "Stücklisten-Formatvoreinstellungen"
+msgstr "Stücklistenformat-Voreinstellungen"
 
 #: eeschema/dialogs/panel_eeschema_annotation_options_base.cpp:30
 msgid "Symbol unit notation:"
@@ -24368,7 +24603,7 @@ msgstr "Netzklassenfarbe hervorheben"
 
 #: eeschema/dialogs/panel_eeschema_display_options_base.cpp:223
 msgid "Color highlight thickness:"
-msgstr "Farb-Hervorhebungsbreite:"
+msgstr "Farb-Hervorhebungsdicke:"
 
 #: eeschema/dialogs/panel_eeschema_display_options_base.cpp:231
 msgid "Color highlight opacity:"
@@ -24599,7 +24834,7 @@ msgstr "Autop&latzierung darf Ausrichtung von Feldern ändern"
 
 #: eeschema/dialogs/panel_eeschema_editing_options_base.cpp:327
 msgid "Al&ways align autoplaced fields to the 50 mil grid"
-msgstr "Autoplatzierte Felder i&mmer am Raster 50 mil ausrichten"
+msgstr "Automatisch platzierte Felder i&mmer am 50-mil-Raster ausrichten"
 
 #: eeschema/dialogs/panel_eeschema_editing_options_base.cpp:336
 #: eeschema/dialogs/panel_sym_editing_options_base.cpp:101
@@ -24729,7 +24964,7 @@ msgstr "Überstrich-Versatz:"
 
 #: eeschema/dialogs/panel_setup_formatting_base.cpp:59
 msgid "Label offset ratio:"
-msgstr "Bezeichnerversatz-Verhältnis:"
+msgstr "Bezeichner-Versatz:"
 
 #: eeschema/dialogs/panel_setup_formatting_base.cpp:61
 #: eeschema/dialogs/panel_setup_formatting_base.cpp:66
@@ -25505,6 +25740,8 @@ msgid ""
 "Dynamic evaluation of unsupported references and expressions is removed. "
 "Resolved literal values are kept."
 msgstr ""
+"Die dynamische Auswertung nicht unterstützter Verweise und Ausdrücke wird "
+"entfernt. Aufgelöste literale Werte bleiben erhalten."
 
 #: eeschema/downgrade/sch_downgrade.cpp:1394
 #, fuzzy
@@ -25516,26 +25753,33 @@ msgid ""
 "The target cannot preserve these references, literal escapes or page-border "
 "expressions and a reliable compatible value is unavailable."
 msgstr ""
+"Die dynamische Auswertung nicht unterstützter Verweise und Ausdrücke "
+"entfällt; die aufgelösten Werte bleiben als Text erhalten."
 
 #: eeschema/downgrade/sch_downgrade.cpp:1652
 msgid "Zero-padded bus vectors"
-msgstr ""
+msgstr "Busvektoren mit führenden Nullen"
 
 #: eeschema/downgrade/sch_downgrade.cpp:1653
 msgid ""
 "The target removes the leading zeros from bus members and would change their "
 "net names."
 msgstr ""
+"Das Ziel entfernt die führenden Nullen aus Busmitgliedern und würde deren "
+"Netznamen ändern."
 
 #: eeschema/downgrade/sch_downgrade.cpp:1662
 msgid "Incompatible bus-vector parsing"
-msgstr ""
+msgstr "Inkompatibles Parsen von Busvektoren"
 
 #: eeschema/downgrade/sch_downgrade.cpp:1663
 msgid ""
 "The target would reinterpret a literal as a bus, rename formatted bus "
 "members or overflow while expanding the range."
 msgstr ""
+"Das Zielformat würde einen wörtlich gemeinten Namen als Bus deuten, "
+"formatierte Busmitglieder umbenennen oder beim Auflösen des Bereichs "
+"überlaufen."
 
 #: eeschema/downgrade/sch_downgrade.cpp:2061
 #, fuzzy
@@ -25557,6 +25801,8 @@ msgid ""
 "Alternate-symbol choices in retained variant definitions are removed. The "
 "base symbol is unchanged."
 msgstr ""
+"Die Auswahl alternativer Symbole in beibehaltenen Variantendefinitionen wird "
+"entfernt. Das Basissymbol bleibt unverändert."
 
 #: eeschema/downgrade/sch_downgrade.cpp:2070
 #, fuzzy
@@ -25567,12 +25813,16 @@ msgstr "Benutzerdefinierte Symbolformen:"
 msgid ""
 "The selected drawing and pins are baked into a separate base-style symbol."
 msgstr ""
+"Die ausgewählte Zeichnung und die Pins werden fest in ein separates Symbol "
+"mit Basissymbolform übernommen."
 
 #: eeschema/downgrade/sch_downgrade.cpp:2078
 msgid ""
 "Symbols selecting a custom body style are omitted, including their pins. "
 "Connectivity may change."
 msgstr ""
+"Symbole, die eine benutzerdefinierte Symbolform auswählen, werden "
+"einschließlich ihrer Pins weggelassen. Verbindungen können sich ändern."
 
 #: eeschema/downgrade/sch_downgrade.cpp:2079
 #, fuzzy
@@ -25582,6 +25832,8 @@ msgstr "Benutzerdefinierte Symbolformen:"
 #: eeschema/downgrade/sch_downgrade.cpp:2080
 msgid "The selected drawing cannot be preserved without its library symbol."
 msgstr ""
+"Die ausgewählte Zeichnung kann ohne ihr Bibliothekssymbol nicht erhalten "
+"werden."
 
 #: eeschema/downgrade/sch_downgrade.cpp:2082
 #: eeschema/widgets/panel_sch_selection_filter.cpp:229
@@ -25599,6 +25851,7 @@ msgstr "Die Netzlistendatei existiert nicht."
 #: eeschema/downgrade/sch_downgrade.cpp:2090
 msgid "Lock metadata is removed; the supported items are kept."
 msgstr ""
+"Sperrmetadaten werden entfernt; die unterstützten Elemente bleiben erhalten."
 
 #: eeschema/downgrade/sch_downgrade.cpp:2091
 #, fuzzy
@@ -25608,11 +25861,15 @@ msgstr "Leiterlänge"
 #: eeschema/downgrade/sch_downgrade.cpp:2092
 msgid "Solid line bodies and endings are approximated by filled polygons."
 msgstr ""
+"Durchgezogene Linienkörper und Linienenden werden durch gefüllte Polygone "
+"angenähert."
 
 #: eeschema/downgrade/sch_downgrade.cpp:2095
 msgid ""
 "Line-ending embellishments are removed. The original supported body is kept."
 msgstr ""
+"Verzierungen an Linienenden werden entfernt. Der ursprüngliche, unterstützte "
+"Körper bleibt erhalten."
 
 #: eeschema/downgrade/sch_downgrade.cpp:2096
 #: pcbnew/downgrade/board_downgrade.cpp:2676
@@ -25631,7 +25888,7 @@ msgstr "Näherung:"
 #: eeschema/downgrade/sch_downgrade.cpp:2099
 #: pcbnew/downgrade/board_downgrade.cpp:2679
 msgid "Ellipse graphics are omitted instead of approximated."
-msgstr ""
+msgstr "Ellipsengrafiken werden weggelassen statt angenähert."
 
 #: eeschema/downgrade/sch_downgrade.cpp:2100
 #: pcbnew/downgrade/board_downgrade.cpp:2737
@@ -25642,11 +25899,13 @@ msgstr "Schraffierte Füllung"
 #: eeschema/downgrade/sch_downgrade.cpp:2101
 #: pcbnew/downgrade/board_downgrade.cpp:2738
 msgid "Converted to a solid fill."
-msgstr ""
+msgstr "In Vollfüllung umgewandelt."
 
 #: eeschema/downgrade/sch_downgrade.cpp:2104
 msgid "The hatch fill is omitted; the supported outline is kept."
 msgstr ""
+"Die Schraffurfüllung wird weggelassen; der unterstützte Umriss bleibt "
+"erhalten."
 
 #: eeschema/downgrade/sch_downgrade.cpp:2105
 #, fuzzy
@@ -25655,7 +25914,7 @@ msgstr "Pad-Formen bearbeiten"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2106
 msgid "No equivalent in the target. The map is removed."
-msgstr ""
+msgstr "Kein Äquivalent im Ziel. Die Zuordnung wird entfernt."
 
 #: eeschema/downgrade/sch_downgrade.cpp:2108
 #: eeschema/widgets/search_handlers.cpp:511
@@ -25666,11 +25925,13 @@ msgstr "Gruppen"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2109
 msgid "Grouping is removed; the items are kept."
-msgstr ""
+msgstr "Gruppierung wird entfernt; die Elemente bleiben erhalten."
 
 #: eeschema/downgrade/sch_downgrade.cpp:2116
 msgid "Group metadata is removed; the supported items are kept."
 msgstr ""
+"Gruppenmetadaten werden entfernt; die unterstützten Elemente bleiben "
+"erhalten."
 
 #: eeschema/downgrade/sch_downgrade.cpp:2117
 #, fuzzy
@@ -25692,6 +25953,8 @@ msgid ""
 "Custom names are removed. The target can select only the base and De Morgan "
 "styles."
 msgstr ""
+"Benutzerdefinierte Namen werden entfernt. Das Ziel kann nur den Basis- und "
+"den De-Morgan-Stil auswählen."
 
 #: eeschema/downgrade/sch_downgrade.cpp:2123
 #, fuzzy
@@ -25724,6 +25987,8 @@ msgstr "Lokales Spannungssymbol"
 #: eeschema/downgrade/sch_downgrade.cpp:2132
 msgid "The target would treat it as global power and merge nets across sheets."
 msgstr ""
+"Das Ziel würde es als globales Versorgungssymbol behandeln und Netze über "
+"Schaltplanblätter hinweg zusammenführen."
 
 #: eeschema/downgrade/sch_downgrade.cpp:2134
 #, fuzzy
@@ -25732,7 +25997,7 @@ msgstr "Regelbereiche"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2135
 msgid "DNP and exclusion flags on rule areas are removed."
-msgstr ""
+msgstr "DNP- und Ausschlusskennzeichnungen an Regelbereichen werden entfernt."
 
 #: eeschema/downgrade/sch_downgrade.cpp:2137
 #, fuzzy
@@ -25742,6 +26007,7 @@ msgstr "Leere Pin-Nummer"
 #: eeschema/downgrade/sch_downgrade.cpp:2138
 msgid "The target misreads the escaping and would rename the pins."
 msgstr ""
+"Das Ziel interpretiert die Maskierung falsch und würde die Pins umbenennen."
 
 #: eeschema/downgrade/sch_downgrade.cpp:2140
 #, fuzzy
@@ -25753,6 +26019,8 @@ msgid ""
 "The target reads the brackets as one literal pin number and the netlist "
 "changes."
 msgstr ""
+"Das Zielformat versteht die eckigen Klammern nicht als Bereich, sondern als "
+"Teil einer einzelnen Pinnummer. Dadurch ändert sich die Netzliste."
 
 #: eeschema/downgrade/sch_downgrade.cpp:2143
 #: pcbnew/downgrade/board_downgrade.cpp:2667
@@ -25776,11 +26044,13 @@ msgstr "Referenzbild"
 #: pcbnew/downgrade/board_downgrade.cpp:2671
 msgid "The target cannot store an image opacity. Opacity will be ignored."
 msgstr ""
+"Das Ziel kann keine Deckkraft von Bildern speichern. Die Deckkraft wird "
+"ignoriert."
 
 #: eeschema/downgrade/sch_downgrade.cpp:2184
 #: eeschema/downgrade/sch_downgrade.cpp:2324
 msgid "Styled line endings"
-msgstr ""
+msgstr "Formatierte Linienenden"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2185
 msgid ""
@@ -25923,8 +26193,8 @@ msgid ""
 "Warning: schematic has annotation errors, please use the schematic editor to "
 "fix them\n"
 msgstr ""
-"Warnung: Schaltplan hat Annotationsfehler, die mit dem Schaltplaneditor "
-"behoben werden müssen\n"
+"Warnung: Schaltplan enthält Annotationsfehler. Bitte beheben Sie diese "
+"mithilfe des Schaltplaneditors\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:531
 #: eeschema/eeschema_jobs_handler.cpp:659
@@ -28056,7 +28326,7 @@ msgstr "Konnte nicht auf Symbolbibliothek-Verwaltung zugreifen."
 #: eeschema/remote_symbol_import_job.cpp:319
 #: eeschema/remote_symbol_import_utils.cpp:322
 msgid "Unable to access the KiCad symbol plugin."
-msgstr "Konnte nicht auf KiCad Symbolplugin zugreifen."
+msgstr "Konnte nicht auf das KiCad-Symbolplugin zugreifen."
 
 #: eeschema/remote_symbol_import_job.cpp:327
 #, c-format
@@ -28353,7 +28623,7 @@ msgstr "Konnte CvPcb nicht öffnen"
 #: eeschema/sch_edit_frame.cpp:1928 eeschema/sim/simulator_frame.cpp:351
 #: pcbnew/pcb_edit_frame.cpp:2467
 msgid "[Unsaved]"
-msgstr "[Ungespeichert]"
+msgstr "[Nicht gespeichert]"
 
 #: eeschema/sch_edit_frame.cpp:1932
 msgid "[no schematic loaded]"
@@ -30255,7 +30525,7 @@ msgstr ""
 
 #: eeschema/sch_io/orcad/sch_io_orcad.cpp:82
 msgid "OrCAD stream size exceeds the compound file"
-msgstr "Die OrCAD-Streamgröße überschreitet die zusammengesetzte Datei"
+msgstr "Die OrCAD-Streamgröße überschreitet die Größe der Verbunddatei"
 
 #: eeschema/sch_io/orcad/sch_io_orcad.cpp:315
 #, fuzzy, c-format
@@ -30884,7 +31154,7 @@ msgstr "Elliptischer Bogen, %s x %s"
 
 #: eeschema/sch_shape.cpp:768
 msgid "Body outline color"
-msgstr "Körper-Umrandungsfarbe"
+msgstr "Körperumrissfarbe"
 
 #: eeschema/sch_shape.cpp:769
 msgid "Body background color"
@@ -31074,7 +31344,7 @@ msgstr "Kopfzeilenrand"
 #: eeschema/sch_table.cpp:719 pcbnew/pcb_table.cpp:1117
 #: pcbnew/pcb_tablecell.cpp:359 pcbnew/pcb_textbox.cpp:1096
 msgid "Border Style"
-msgstr "Umrandungsstil"
+msgstr "Rahmenstil"
 
 #: eeschema/sch_table.cpp:727 pcbnew/pcb_table.cpp:1125
 msgid "Row Separators"
@@ -31937,16 +32207,16 @@ msgstr ""
 "<p><b>Pin-Funktionen:</b> Automatisch die richtige Platzierung der Einheit "
 "finden. Bei Symbolen mit mehreren Einheiten funktionieren Funktionen wie "
 "<samp>NET_NAME(pin)</samp> auch dann, wenn sich der Pin in einer anderen "
-"Einheit als der auf dem aktuellen Schaltplanblatt befindet.\n"
+"Einheit als der auf dem aktuellen Schaltplanblatt befindet.</p>\n"
 "<p><b>Tabellenzellreferenzen:</b> Die Funktion <samp>CELL()</samp> "
 "funktioniert nur in Tabellenzellen. Verwenden Sie <samp>${CELL(\"A0\")}</"
 "samp> oder <samp>${CELL(row, col)}</samp>, um auf andere Zellen in derselben "
 "Tabelle zu verweisen. Zeilen- und Spaltennummern beginnen bei 0 (A0 "
 "entspricht der ersten Zeile, erste Spalte). CELL gibt den ausgewerteten/"
-"angezeigten Wert zurück, nicht den ursprünglichen Text der Zelle.\n"
+"angezeigten Wert zurück, nicht den ursprünglichen Text der Zelle.</p>\n"
 "<p><b>Verschachtelte Variablen:</b> Variablen können andere Variablen "
 "enthalten. Innere Variablen werden zuerst aufgelöst. Tiefst mögliche "
-"Verschachtelung: 6 Ebenen.\n"
+"Verschachtelung: 6 Ebenen.</p>\n"
 "<p><b>Fehlermeldungen:</b></p>\n"
 "<ul>\n"
 "<li><samp>&lt;NICHT AUFGELÖST: Symbol&gt;</samp> – Variable oder Funktion "
@@ -32114,13 +32384,12 @@ msgid ""
 "\n"
 "Do you wish to continue?"
 msgstr ""
-"Die geladene Schaltplandatei enthält ein hierarchisches Schaltplanblatt in "
-"einem älteren  Dateiformat, in dem die Daten von Symbolinstanzen "
-"ausschließlich im Stammblatt hinterlegt waren.  Beim Öffnen dieser Datei "
-"werden alle darin enthaltenen Symbole auf die Standard-Instanzeinstellungen "
-"oder die Bibliothekssymbol-Einstellungen zurückfallen.  Um das Problem zu "
-"lösen, wird empfohlen, das Projekt, das die zu öffnende Datei verwendet, zu "
-"öffnen und den Schaltplan im aktuellen Dateiformat abzuspeichern.\n"
+"Die geladene Schaltplandatei enthält hierarchische Schaltplanblätter aus "
+"einer älteren Dateiversion, wodurch Daten von Symbolinstanzen fehlen. Dies "
+"führt dazu, dass alle Symbole im geladenen Schaltplan entweder die Standard-"
+"Instanzeinstellungen verwenden oder auf die Bibliothekssymbol-Einstellungen "
+"zurückfallen. Das Laden des Projekts, das diese Schaltplandatei verwendet, "
+"und das Speichern in der aktuellen Dateiversion behebt dieses Problem.\n"
 "\n"
 "Möchten Sie fortfahren?"
 
@@ -32535,7 +32804,7 @@ msgstr " Untermodelle werden derzeit nicht unterstützt."
 #: eeschema/sim/kibis/ibis_parser.cpp:881
 msgid "Triggered mode dynamic clamp submodels are not yet supported."
 msgstr ""
-"Triggergesteuerte dynamische clamp-Untermodelle werden noch nicht "
+"Triggergesteuerte dynamische Clamp-Untermodelle werden noch nicht "
 "unterstützt."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:893
@@ -35306,7 +35575,7 @@ msgstr "Knotenpunkte einfügen"
 
 #: eeschema/tools/sch_actions.cpp:594
 msgid "Place Wire to Bus Entries"
-msgstr "Elektr. Verbindung zu Buseingang einfügen"
+msgstr "Buseingänge für Verbindungen einfügen"
 
 #: eeschema/tools/sch_actions.cpp:605
 msgid "Place Net Labels"
@@ -35613,7 +35882,7 @@ msgstr "Felder automatisch anordnen"
 msgid ""
 "Runs the automatic placement algorithm on the symbol's (or sheet's) fields"
 msgstr ""
-"Automatischen Platzierungsalgorithmus für Symbol- oder Schaltplanfelder "
+"Automatischen Platzierungsalgorithmus für Symbol- oder Schaltplanblattfelder "
 "ausführen"
 
 #: eeschema/tools/sch_actions.cpp:1037
@@ -35652,8 +35921,7 @@ msgstr "Alternatives Bibliothekssymbol dieser Designvariante zuweisen"
 #: eeschema/tools/sch_actions.cpp:1073
 msgid "Remove the variant symbol override and revert to the base symbol"
 msgstr ""
-"Die Variantensymbolüberschreibung entfernen und wieder das Basissymbol "
-"einsetzen"
+"Überschreibung durch Variantensymbol entfernen und Basissymbol einsetzen"
 
 #: eeschema/tools/sch_actions.cpp:1079 pcbnew/tools/pcb_actions.cpp:1877
 msgid "Assign Netclass..."
@@ -36187,7 +36455,7 @@ msgstr "Alternative Pin-Icons anzeigen"
 
 #: eeschema/tools/sch_actions.cpp:1560
 msgid "Show indicator icons for pins with alternate modes"
-msgstr "Indikatorsymbole für Pins mit alternativen Modi anzeigen"
+msgstr "Indikatoricons für Pins mit alternativen Modi anzeigen"
 
 #: eeschema/tools/sch_actions.cpp:1566 eeschema/tools/sch_actions.cpp:1575
 #: eeschema/tools/sch_actions.cpp:1584 eeschema/tools/sch_actions.cpp:1594
@@ -36303,7 +36571,7 @@ msgstr "Hierarchienavigator"
 
 #: eeschema/tools/sch_actions.cpp:1694
 msgid "Show/hide the schematic sheet hierarchy navigator"
-msgstr "Schaltplanblatthierarchie-Navigation ein-/ausblenden"
+msgstr "Schaltplanblatt-Hierarchienavigator ein-/ausblenden"
 
 #: eeschema/tools/sch_actions.cpp:1707
 #: eeschema/tools/sch_line_wire_bus_tool.cpp:907
@@ -36548,7 +36816,7 @@ msgstr "Messpunkt hinzufügen ..."
 
 #: eeschema/tools/sch_actions.cpp:1982
 msgid "Add a simulator probe"
-msgstr "Simulator-Tastkopf hinzufügen"
+msgstr "Simulatormesspunkt hinzufügen"
 
 #: eeschema/tools/sch_actions.cpp:1989
 msgid "Add Tuned Value..."
@@ -38402,8 +38670,8 @@ msgid ""
 "Display flashed items (items drawn using standard or macro apertures) in "
 "outlines mode"
 msgstr ""
-"Zeige hervorgehobene Elemente (mit Standard- oder Makroblende gezeichnete "
-"Elemente) im Umrissmodus"
+"Ausgefüllte Elemente (mit Standard- oder Makroblenden gezeichnete Elemente) "
+"als Umriss darstellen"
 
 #: gerbview/dialogs/panel_gerbview_display_options_base.cpp:65
 msgid "Sketch lines"
@@ -38814,7 +39082,7 @@ msgstr "Netz:"
 #: gerbview/gerber_draw_item.cpp:754
 #, c-format
 msgid "Cmp: %s  Pad: %s"
-msgstr "Komp: %s; Pad: %s"
+msgstr "Komp: %s  Pad: %s"
 
 #: gerbview/gerber_draw_item.cpp:760
 #, c-format
@@ -44991,16 +45259,16 @@ msgid ""
 "PD4: Continuous conductivity occurs due to conductive dust, rain, ..."
 msgstr ""
 "PD1: Es tritt keine Verschmutzung oder nur trockene, nicht leitfähige "
-"Verschmutzung auf.\n"
+"Verschmutzung auf\n"
 "\n"
-"PD2: Es tritt nichtleitende Verschmutzung auf, die durch gelegentliches "
-"Kondenswasser leitfähig werden könnte.\n"
+"PD2: Es tritt nur nicht leitfähige Verschmutzung auf. Betauung kann "
+"auftreten.\n"
 "\n"
 "PD3: Es tritt leitfähige Verschmutzung oder nicht leitfähige Verschmutzung "
 "auf, die durch zu erwartende Betauung leitfähig wird.\n"
 "\n"
-"PD4: Es tritt dauerhafte leitfähige Verschmutzung auf, z.B. durch "
-"leitfähigen Staub, Regen, ..."
+"PD4: Es tritt dauerhafte Leitfähigkeit auf, z.B. durch leitfähigen Staub, "
+"Regen, ..."
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:185
 msgid "PD1"
@@ -48405,8 +48673,8 @@ msgstr "Bauteil %s hat %d Pads, aber das in Frage kommende Bauteil %s hat %d."
 msgid ""
 "Reference prefix mismatch: %s uses prefix '%s' but candidate %s uses '%s'."
 msgstr ""
-"Bezeichnerpräfix stimmt nicht überein: %s nutzt \"%s\", aber das in Frage "
-"kommende Bauteil %s nutzt \"%s\"."
+"Referenzpräfix stimmt nicht überein: %s nutzt das Präfix \"%s\", aber das in "
+"Frage kommende Bauteil %s nutzt \"%s\"."
 
 #: pcbnew/connectivity/topo_match.cpp:1361
 #, c-format
@@ -56315,13 +56583,12 @@ msgid "Update PCB from Schematic"
 msgstr "Platine aus Schaltplan aktualisieren"
 
 #: pcbnew/dialogs/dialog_via_stitch_properties.cpp:63
-#, fuzzy
 msgid "Via Stitching Properties"
-msgstr "Via-Eigenschaften"
+msgstr "Via-Stitching-Eigenschaften"
 
 #: pcbnew/dialogs/dialog_via_stitch_properties_base.cpp:39
 msgid "Stitch Net:"
-msgstr "Nahtnetz:"
+msgstr "Stitching-Netz:"
 
 #: pcbnew/dialogs/dialog_via_stitch_properties_base.cpp:75
 msgid "Normal Grid"
@@ -56353,9 +56620,8 @@ msgstr "Modus:"
 
 #: pcbnew/dialogs/dialog_via_stitch_properties_base.cpp:110
 #: pcbnew/generators/pcb_via_stitch.cpp:1737
-#, fuzzy
 msgid "Stitch"
-msgstr "Wechseln"
+msgstr "Stitch"
 
 #: pcbnew/dialogs/dialog_via_stitch_properties_base.cpp:111
 #: pcbnew/generators/pcb_via_stitch.cpp:1738
@@ -56368,9 +56634,8 @@ msgid "Guard Net:"
 msgstr "Schutznetz:"
 
 #: pcbnew/dialogs/dialog_via_stitch_properties_base.h:85
-#, fuzzy
 msgid "Via Stitch Properties"
-msgstr "Via-Eigenschaften"
+msgstr "Via-Stitch-Eigenschaften"
 
 #: pcbnew/dialogs/panel_assign_component_classes.cpp:189
 #, c-format
@@ -59431,9 +59696,9 @@ msgstr ""
 "```\n"
 "> Wahr, wenn `A` vollständig innerhalb des Zonenumrisses liegt.\n"
 "\n"
-"> Anmerkung: Dies ist ein potentiell aufwendigerer Aufruf als "
-"`intersectsArea()`.\n"
-"Wenn möglich, sollte letzteres verwendet werden.\n"
+"> Anmerkung: Dies ist ein potentiell aufwendigerer Aufruf als `intersectsArea"
+"()`.\n"
+"Wenn möglich, sollte `intersectsArea()` verwendet werden.\n"
 "\n"
 "\n"
 "```\n"
@@ -59443,15 +59708,18 @@ msgstr ""
 "kann entweder der in Platinenkonfiguration > Platineneditor-Lagen\n"
 "vergebene Name oder der kanonische Name sein (z.B.: `F.Cu`).\n"
 "\n"
-">Anmerkung: Wahr wird zurückgegeben, wenn `A` auf der angegebenen Lage ist,\n"
+"> Anmerkung: Wahr wird zurückgegeben, wenn `A` auf der angegebenen Lage "
+"ist,\n"
 "unabhängig davon, ob die Regel für diese Lage ausgewertet wird oder nicht.\n"
-"Für letzteres muss `(layer \"Lagenname\")` in der Regel definiert sein.\n"
+"Für Letzteres muss die Regel eine `(layer \"Lagenname\")`-Klausel "
+"enthalten.\n"
 "\n"
 "\n"
 "```\n"
 "    A.fromTo('x', 'y')\n"
 "```\n"
-"> Wahr, wenn Objekt auf Kupferpfad zwischen angegebenen Pads existiert.\n"
+"> Wahr, wenn das Objekt auf dem Kupferpfad zwischen den angegebenen Pads "
+"existiert.\n"
 "`x` und `y` sind die vollständigen Padnamen innerhalb des Designs,\n"
 "wie z.B. `R1-Pad1`.\n"
 "\n"
@@ -59481,9 +59749,9 @@ msgstr ""
 "```\n"
 "    A.inDiffPair('<Netzname>')\n"
 "```\n"
-"> Wahr, wenn `A` ein Netz hat, das Teil des angegebenen Differentialpaares "
+"> Wahr, wenn `A` ein Netz hat, das Teil des angegebenen Differenzialpaares "
 "ist.\n"
-"`<Netzname>` ist der Basisname des Differentialpaares.  Zum Beispiel passt\n"
+"`<Netzname>` ist der Basisname des Differenzialpaares.  Zum Beispiel passt\n"
 "`inDiffPair('/CLK')` zu Elementen in den Netzen `/CLK_P` und `/CLK_N`.\n"
 "\n"
 "\n"
@@ -59491,7 +59759,7 @@ msgstr ""
 "```\n"
 "    A.inNetChain('<Kettenname>')\n"
 "```\n"
-"> Wahr, wenn das Netz von `A` Teil der genannten Kette ist.  `<chain_name>`\n"
+"> Wahr, wenn das Netz von `A` Teil der genannten Kette ist.  `<Kettenname>`\n"
 "unterstützt Wildcards: `inNetChain('DDR_*')` stimmt mit jeder Kette "
 "überein,\n"
 "deren Name mit `DDR_` beginnt.\n"
@@ -59501,17 +59769,17 @@ msgstr ""
 "```\n"
 "    A.hasNetChain()\n"
 "```\n"
-"> Wahr, wenn das Netz von `A` jeder beliebigen Kette angehört.\n"
+"> Wahr, wenn das Netz von `A` irgendeiner Kette angehört.\n"
 "\n"
 "\n"
 "\n"
 "```\n"
 "    A.inNetChainClass('<Klassenname>')\n"
 "```\n"
-"> Wahr, wenn das Netz von `A`zu einer Kette gehört, deren zugewiesene "
+"> Wahr, wenn das Netz von `A` zu einer Kette gehört, deren zugewiesene "
 "Kettenklasse\n"
-"mit `<class_name>` übereinstimmt.  Klassenzuweisungen befinden sich in der\n"
-"`net_chain_classes`-Map des Projekts.  `<class_name>` unterstützen "
+"mit `<Klassenname>` übereinstimmt.  Klassenzuweisungen befinden sich in der\n"
+"`net_chain_classes`-Map des Projekts.  `<Klassenname>` unterstützt "
 "Wildcards.\n"
 "\n"
 "\n"
@@ -59525,34 +59793,34 @@ msgstr ""
 "```\n"
 "    A.intersectsCourtyard('<Footprintreferenz>')\n"
 "```\n"
-"> Wahr, wenn ein Teil von `A` innerhalb der Abstandsfläche des Footprints "
-"liegt.\n"
+"> Wahr, wenn ein Teil von `A` innerhalb der Hauptabstandsfläche des "
+"angegebenen Footprints liegt.\n"
 "\n"
 "\n"
 "```\n"
 "    A.intersectsFrontCourtyard('<Footprintreferenz>')\n"
 "```\n"
 "> Wahr, wenn ein Teil von `A` innerhalb der vorderseitigen Abstandsfläche "
-"des Footprints liegt.\n"
+"des angegebenen Footprints liegt.\n"
 "\n"
 "\n"
 "```\n"
 "    A.intersectsBackCourtyard('<Footprintreferenz>')\n"
 "```\n"
 "> Wahr, wenn ein Teil von `A` innerhalb der rückseitigen Abstandsfläche des "
-"Footprints liegt.\n"
+"angegebenen Footprints liegt.\n"
 "\n"
 "\n"
-"> Die oben aufgeführte Footprintreferenz kann folgendes sein:\n"
+"> Die oben aufgeführte Footprintreferenz kann Folgendes sein:\n"
 "\n"
-"> 1. Ein Referenzbezeichner, möglicherweise mit den Platzhaltern `*` und `?"
-"`\n"
-"> 2. Ein Footprint-Bibliotheksbezeichner wie z.B. `LibName:FootprintName`. "
-"In diesem Fall\n"
-"   muss der Bibliotheksbezeichner einen Doppelpunkt `:` enthalten, um den "
+"> 1. Ein Referenzbezeichner, möglicherweise mit den Platzhaltern `*` und "
+"`?`\n"
+"> 2. Ein Bibliothekidentifizierer für Footprints wie z.B. "
+"`LibName:FootprintName`. In diesem Fall\n"
+"   muss der Bibliothekidentifizierer einen Doppelpunkt `:` enthalten, um den "
 "Bibliotheksnamen\n"
 "   vom Footprintnamen zu trennen; beide können Platzhalter enthalten.\n"
-"> 3. Eine Komponentenklasse in der Form `${Klasse:Klassenname}`. Das "
+"> 3. Eine Bauteilklasse in der Form `${Class:Klassenname}`. Das "
 "Schlüsselwort `Class`\n"
 "   unterscheidet nicht zwischen Groß- und Kleinschreibung, "
 "Bauteilklassennamen jedoch sehr wohl.\n"
@@ -59561,7 +59829,7 @@ msgstr ""
 "```\n"
 "    AB.isCoupledDiffPair()\n"
 "```\n"
-"> Wahr, wenn `A` und `B` Teil desselben Differentialpaares sind.\n"
+"> Wahr, wenn `A` und `B` Teil desselben Differenzialpaares sind.\n"
 "\n"
 "\n"
 "```\n"
@@ -60508,9 +60776,8 @@ msgid ""
 msgstr ""
 
 #: pcbnew/downgrade/board_downgrade.cpp:2608
-#, fuzzy
 msgid "Via stitching and guarding"
-msgstr "Übereinstimmend"
+msgstr "Via-Stitching und -Schutzring"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2618
 #, fuzzy
@@ -61556,9 +61823,8 @@ msgid "Footprint field does not match symbol field"
 msgstr "Footprintfeld stimmt nicht mit dem des Symbols überein"
 
 #: pcbnew/drc/drc_item.cpp:268
-#, fuzzy
 msgid "Via-stitching zones overlap for same net"
-msgstr "Via-Nahtzonen überlappen dasselbe Netz"
+msgstr "Via-Stitching-Zonenüberlappung für dasselbe Netz"
 
 #: pcbnew/drc/drc_item.cpp:272
 msgid "Footprint not found in libraries"
@@ -62641,7 +62907,8 @@ msgstr "Pad fehlt Netz gemäß Schaltplan (%s)"
 #: pcbnew/drc/drc_test_provider_schematic_parity.cpp:321
 #, c-format
 msgid "Pad net (%s) doesn't match net given by schematic (%s)"
-msgstr "Das Padnetz (%s) stimmt nicht mit dem Schaltplannetz (%s) überein"
+msgstr ""
+"Das Padnetz (%s) stimmt nicht mit dem Netz gemäß Schaltplan (%s) überein"
 
 #: pcbnew/drc/drc_test_provider_schematic_parity.cpp:354
 #, c-format
@@ -62797,9 +63064,8 @@ msgid "Checking hole aspect ratios and microvia stacks..."
 msgstr "Prüfe Mikro-Via-Löcher ..."
 
 #: pcbnew/drc/drc_test_provider_via_stitch.cpp:56
-#, fuzzy
 msgid "Checking via-stitch zone overlaps..."
-msgstr "Prüfe Via-Löcher ..."
+msgstr "Prüfe Via-Stitching-Zonenüberlappungen ..."
 
 #: pcbnew/drc/drc_test_provider_zone_connections.cpp:195
 #: pcbnew/drc/drc_test_provider_zone_connections.cpp:290
@@ -65123,14 +65389,12 @@ msgstr "Microvia Stack bearbeiten"
 #: pcbnew/generators/pcb_via_stitch.h:73 pcbnew/generators/pcb_via_stitch.h:76
 #: pcbnew/generators/pcb_via_stitch.h:78
 #: pcbnew/widgets/appearance_controls.cpp:367
-#, fuzzy
 msgid "Via Stitching"
-msgstr "Übereinstimmend"
+msgstr "Via-Stitching"
 
 #: pcbnew/generators/pcb_via_stitch.cpp:1508
-#, fuzzy
 msgid "Edit Via Stitching"
-msgstr "Schneller Rasterwechsel"
+msgstr "Via Stitching bearbeiten"
 
 #: pcbnew/generators/pcb_via_stitch.cpp:1713
 msgid "Drill"
@@ -65165,13 +65429,12 @@ msgid "Stitching Update"
 msgstr "Stitching Aktualisierung"
 
 #: pcbnew/generators/via_stitch_tool.cpp:106
-#, fuzzy
 msgid "Exclude Via From Stitching"
-msgstr "Von Simulation ausschließen"
+msgstr "Via vom Stitching ausschließen"
 
 #: pcbnew/generators/via_stitch_tool.cpp:146 pcbnew/tools/pcb_actions.cpp:3353
 msgid "Clear Via Stitching Exclusions"
-msgstr ""
+msgstr "Via-Stitching Ausschlüsse leeren"
 
 #: pcbnew/import_design_rules.cpp:37
 msgid "Imported design rules were not saved, the board has no name.\n"
@@ -72887,7 +73150,7 @@ msgstr "Linien abfasen"
 
 #: pcbnew/tools/edit_tool.cpp:1701
 msgid "Chamfer setback:"
-msgstr "Fasenabsenkung:"
+msgstr "Abfasungsabstand:"
 
 #: pcbnew/tools/edit_tool.cpp:1797
 msgid "Exactly two lines must be selected to extend them."
@@ -73876,14 +74139,12 @@ msgid "Create outset lines from the selected item"
 msgstr "Außenlinien um gewähltes Element erzeugen"
 
 #: pcbnew/tools/pcb_actions.cpp:354
-#, fuzzy
 msgid "Draw Via Stitch area"
-msgstr "Via-Nahtbereich zeichnen"
+msgstr "Via-Stitching-Bereich zeichnen"
 
 #: pcbnew/tools/pcb_actions.cpp:355
-#, fuzzy
 msgid "Draw a via stitch area"
-msgstr "Einen Via-Nahtbereich zeichnen"
+msgstr "Einen Via-Stitching-Bereich zeichnen"
 
 #: pcbnew/tools/pcb_actions.cpp:382
 msgid "Draw an ellipse"
@@ -76054,20 +76315,23 @@ msgid "Show a manager dialog for Generator objects"
 msgstr "Einen Verwaltungsdialog for Generatoren-Objekte anzeigen"
 
 #: pcbnew/tools/pcb_actions.cpp:3346
-#, fuzzy
 msgid "Exclude From Stitching"
-msgstr "Von Simulation ausschließen"
+msgstr "Vom Stitching ausschließen"
 
 #: pcbnew/tools/pcb_actions.cpp:3347
 msgid ""
 "Remove the selected via from its via-stitch generator and prevent it from "
 "being regenerated"
 msgstr ""
+"Gewähltes Via aus seinem Via-Stitch-Generator entfernen und verhindern, dass "
+"es neu generiert wird"
 
 #: pcbnew/tools/pcb_actions.cpp:3354
 msgid ""
 "Restore all vias previously excluded from the selected via-stitch generators"
 msgstr ""
+"Alle Vias wiederherstellen, die zuvor aus den ausgewählten Via-Stitch-"
+"Generatoren ausgeschlossen wurden"
 
 #: pcbnew/tools/pcb_actions.cpp:3367
 msgid "Length Tuning Settings"
@@ -76459,9 +76723,8 @@ msgid "Draw Zone"
 msgstr "Zone zeichnen"
 
 #: pcbnew/tools/zone_create_helper.cpp:290
-#, fuzzy
 msgid "Create Via Stitch"
-msgstr "Schaltplan erzeugen"
+msgstr "Via-Stitch erzeugen"
 
 #: pcbnew/tools/zone_create_helper.cpp:312
 msgid "Draw Polygon"
@@ -76730,9 +76993,8 @@ msgid "Show custom routing/placement grids"
 msgstr "Automatische Platzierung erlauben"
 
 #: pcbnew/widgets/appearance_controls.cpp:367
-#, fuzzy
 msgid "Show via stitching generator outlines"
-msgstr "Vias als Umriss darstellen"
+msgstr "Zeige Via-Stitching-Generatorumriss"
 
 #: pcbnew/widgets/appearance_controls.cpp:368
 msgid "Locked Item Shadow"
