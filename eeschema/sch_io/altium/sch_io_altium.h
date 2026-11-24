@@ -30,6 +30,7 @@
 #include <wx/filename.h>
 #include <wx/gdicmn.h>
 #include <case_insensitive_map.h>
+#include <io/altium/altium_project_variants.h>
 
 #include "altium_parser_sch.h"
 
@@ -172,6 +173,12 @@ private:
      * wherever that cannot change connectivity.
      */
     void NameNetsAfterNetLabels();
+
+    /**
+     * Make net labels global where the project's net identifier scope joins them across sheets,
+     * which a local label cannot do.
+     */
+    void ApplyNetIdentifierScope( ALTIUM_NET_SCOPE aScope );
     void AddTextBox( const ASCH_TEXT_FRAME* aElem );
     void AddLibTextBox( const ASCH_TEXT_FRAME* aElem, std::vector<LIB_SYMBOL*>& aSymbol = nullsym,
                         std::vector<int>& aFontSize = nullint );
@@ -259,6 +266,8 @@ private:
     std::map<int, LIB_SYMBOL*>         m_libSymbols;        // every symbol has its unique lib_symbol
 
     std::map<wxString, LIB_SYMBOL*>    m_powerSymbols;
+    std::set<wxString>                 m_powerPortNames;
+    bool                               m_hasSheetEntriesOrPorts = false;
     std::vector<ASCH_STORAGE_FILE>     m_altiumStorage;
     std::vector<ASCH_ADDITIONAL_FILE>  m_altiumAdditional;
 

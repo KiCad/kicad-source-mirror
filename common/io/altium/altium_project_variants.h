@@ -102,6 +102,29 @@ bool AltiumPowerPortNamesTakePriority( const wxString& aPrjPcbPath );
 
 
 /**
+ * The project's Net Identifier Scope option, which decides how far a net label reaches.
+ */
+enum class ALTIUM_NET_SCOPE
+{
+    AUTOMATIC = 0,
+    FLAT = 1,
+    HIERARCHICAL = 2,
+    GLOBAL = 3,
+    STRICT_HIERARCHICAL = 4
+};
+
+
+/**
+ * Read the project's Net Identifier Scope option.
+ *
+ * An absent or unknown value reads as Automatic, Altium's default.
+ *
+ * @param aPrjPcbPath Full path to the .PrjPcb file.
+ */
+ALTIUM_NET_SCOPE ParseAltiumNetIdentifierScope( const wxString& aPrjPcbPath );
+
+
+/**
  * Register Altium project parameters as KiCad project text variables so that imported board
  * text referencing special strings (e.g. ".PCB_Revision") resolves to its value.
  *

@@ -563,6 +563,8 @@ SCH_SHEET* SCH_IO_ALTIUM::LoadSchematicFile( const wxString& aFileName, SCHEMATI
     m_sheetSpecialStrings.clear();
     m_unsetSheetParams.clear();
     m_sheets.clear();
+    m_powerPortNames.clear();
+    m_hasSheetEntriesOrPorts = false;
     m_sheetPath = SCH_SHEET_PATH();
     m_rootFilepath.clear();
 
@@ -889,6 +891,9 @@ SCH_SHEET* SCH_IO_ALTIUM::LoadSchematicFile( const wxString& aFileName, SCHEMATI
             }
         }
     }
+
+    if( aProperties && aProperties->count( "project_file" ) )
+        ApplyNetIdentifierScope( ParseAltiumNetIdentifierScope( aProperties->at( "project_file" ) ) );
 
     if( aProperties && aProperties->count( "project_file" )
         && !AltiumPowerPortNamesTakePriority( aProperties->at( "project_file" ) ) )
@@ -1512,6 +1517,25 @@ static bool sameNets( const ITEM_NET_CODES& aBefore, const ITEM_NET_CODES& aAfte
 }
 
 
+static SCH_GLOBALLABEL* makeGlobalLabel( const SCH_LABEL* aLabel )
+{
+    SCH_GLOBALLABEL* globalLabel = new SCH_GLOBALLABEL( aLabel->GetPosition(), aLabel->GetText() );
+
+    globalLabel->SetShape( LABEL_FLAG_SHAPE::L_UNSPECIFIED );
+    globalLabel->SetAttributes( *aLabel, false );
+    globalLabel->SetSpinStyle( aLabel->GetSpinStyle() );
+    globalLabel->GetField( FIELD_T::INTERSHEET_REFS )->SetVisible( false );
+
+    // Same mirroring as the change-label-type tool so the text keeps its side
+    if( aLabel->GetSpinStyle() == SPIN_STYLE::SPIN::UP || aLabel->GetSpinStyle() == SPIN_STYLE::SPIN::BOTTOM )
+        globalLabel->MirrorVertically( aLabel->GetPosition().y );
+    else
+        globalLabel->MirrorHorizontally( aLabel->GetPosition().x );
+
+    return globalLabel;
+}
+
+
 void SCH_IO_ALTIUM::NameNetsAfterNetLabels()
 {
     SCH_SHEET_LIST    hierarchy = m_schematic->Hierarchy();
@@ -1614,23 +1638,7 @@ void SCH_IO_ALTIUM::NameNetsAfterNetLabels()
 
         for( SCH_LABEL* label : nets[codes.front()].labels )
         {
-            SCH_GLOBALLABEL* globalLabel = new SCH_GLOBALLABEL( label->GetPosition(), label->GetText() );
-
-            globalLabel->SetShape( LABEL_FLAG_SHAPE::L_UNSPECIFIED );
-            globalLabel->SetAttributes( *label, false );
-            globalLabel->SetSpinStyle( label->GetSpinStyle() );
-            globalLabel->GetField( FIELD_T::INTERSHEET_REFS )->SetVisible( false );
-
-            // Same mirroring as the change-label-type tool so the text keeps its side
-            if( label->GetSpinStyle() == SPIN_STYLE::SPIN::UP
-                || label->GetSpinStyle() == SPIN_STYLE::SPIN::BOTTOM )
-            {
-                globalLabel->MirrorVertically( label->GetPosition().y );
-            }
-            else
-            {
-                globalLabel->MirrorHorizontally( label->GetPosition().x );
-            }
+            SCH_GLOBALLABEL* globalLabel = makeGlobalLabel( label );
 
             converted.emplace_back( label, globalLabel );
         }
@@ -1692,6 +1700,85 @@ void SCH_IO_ALTIUM::NameNetsAfterNetLabels()
     if( m_reporter )
         m_reporter->Report( wxS( "Net labels kept local, a global label would have changed connectivity" ),
                             RPT_SEVERITY_DEBUG );
+}
+
+
+void SCH_IO_ALTIUM::ApplyNetIdentifierScope( ALTIUM_NET_SCOPE aScope )
+{
+    // Automatic joins net labels across sheets only when nothing else connects the sheets
+    bool labelsAreGlobal = aScope == ALTIUM_NET_SCOPE::GLOBAL
+                           || ( aScope == ALTIUM_NET_SCOPE::AUTOMATIC && !m_hasSheetEntriesOrPorts );
+
+    if( !labelsAreGlobal )
+        return;
+
+    SCH_SHEET_LIST hierarchy = m_schematic->Hierarchy();
+
+    std::map<wxString, int>                        sheetCount;
+    std::map<SCH_SCREEN*, std::vector<SCH_LABEL*>> screenLabels;
+
+    for( const SCH_SHEET_PATH& path : hierarchy )
+    {
+        SCH_SCREEN* screen = path.LastScreen();
+
+        if( !screen )
+            continue;
+
+        auto [it, firstVisit] = screenLabels.try_emplace( screen );
+
+        if( firstVisit )
+        {
+            for( SCH_ITEM* item : screen->Items().OfType( SCH_LABEL_T ) )
+                it->second.push_back( static_cast<SCH_LABEL*>( item ) );
+        }
+
+        std::set<wxString> names;
+
+        for( SCH_LABEL* label : it->second )
+            names.insert( label->GetText() );
+
+        for( const wxString& name : names )
+            sheetCount[name]++;
+    }
+
+    std::set<wxString> promoted;
+
+    for( auto& [screen, labels] : screenLabels )
+    {
+        std::vector<SCH_LABEL*> toConvert;
+
+        for( SCH_LABEL* label : labels )
+        {
+            // Bus group labels from harnesses are not net names
+            if( wxString( label->GetText() ).Trim().IsEmpty() || label->GetText().StartsWith( wxT( "{" ) ) )
+                continue;
+
+            if( sheetCount[label->GetText()] > 1 || m_powerPortNames.count( label->GetText() ) )
+                toConvert.push_back( label );
+        }
+
+        for( SCH_LABEL* label : toConvert )
+        {
+            promoted.insert( label->GetText() );
+
+            SCH_GLOBALLABEL* globalLabel = makeGlobalLabel( label );
+
+            screen->Remove( label );
+            screen->Append( globalLabel );
+            delete label;
+        }
+    }
+
+    if( m_reporter )
+    {
+        for( const wxString& name : promoted )
+        {
+            m_reporter->Report( wxString::Format( _( "Net label '%s' made global because the project's net "
+                                                     "identifier scope joins it across sheets." ),
+                                                  UnescapeString( name ) ),
+                                RPT_SEVERITY_INFO );
+        }
+    }
 }
 
 
@@ -4787,6 +4874,8 @@ void SCH_IO_ALTIUM::ParseSheetEntry( const std::map<wxString, wxString>& aProper
 {
     ASCH_SHEET_ENTRY elem( aProperties );
 
+    m_hasSheetEntriesOrPorts = true;
+
     const auto& sheetIt = m_sheets.find( elem.ownerindex );
 
     if( sheetIt == m_sheets.end() )
@@ -5078,6 +5167,8 @@ void SCH_IO_ALTIUM::ParsePowerPort( const std::map<wxString, wxString>& aPropert
 
     wxString kicadText = AltiumSchSpecialStringsToKiCadVariables( elem.text, variableMap );
 
+    m_powerPortNames.insert( kicadText );
+
     wxString    symName( kicadText );
     std::string styleName( magic_enum::enum_name<ASCH_POWER_PORT_STYLE>( elem.style ) );
 
@@ -5184,6 +5275,8 @@ void SCH_IO_ALTIUM::ParseHarnessPort( const ASCH_PORT& aElem )
 
 void SCH_IO_ALTIUM::ParsePort( const ASCH_PORT& aElem )
 {
+    m_hasSheetEntriesOrPorts = true;
+
     if( !aElem.HarnessType.IsEmpty() )
     {
         // Parse harness ports after "Additional" compound section is parsed

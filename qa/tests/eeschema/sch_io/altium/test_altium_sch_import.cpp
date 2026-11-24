@@ -507,4 +507,45 @@ BOOST_AUTO_TEST_CASE( Issue16903_ImportKeepsGeometryOnGrid )
 }
 
 
+// https://gitlab.com/kicad/code/kicad/-/issues/26131
+// Automatic scope without sheet entries or ports joins same-named labels across sheets
+BOOST_AUTO_TEST_CASE( Issue26131_AutomaticScopeJoinsLabelsAcrossSheets )
+{
+    SCH_IO_ALTIUM plugin;
+    plugin.SetReporter( &NULL_REPORTER::GetInstance() );
+
+    std::map<std::string, UTF8> properties;
+    properties.emplace( "project_file", UTF8( eDPAdapterDataFile( wxT( "eDP_adapter_dvt1.PrjPcb" ) ) ) );
+    properties.emplace( "sch0", UTF8( eDPAdapterDataFile( wxT( "it6251_core.SchDoc" ) ) ) );
+    properties.emplace( "sch1", UTF8( eDPAdapterDataFile( wxT( "power.SchDoc" ) ) ) );
+
+    SCH_SHEET* rootSheet = plugin.LoadSchematicFile( wxEmptyString, &m_schematic, nullptr, &properties );
+    BOOST_REQUIRE( rootSheet );
+
+    m_schematic.RefreshHierarchy();
+    m_schematic.ConnectionGraph()->Recalculate( m_schematic.Hierarchy(), true );
+
+    std::set<wxString> netNames;
+    int                labelCount = 0;
+
+    for( const SCH_SHEET_PATH& sheetPath : m_schematic.Hierarchy() )
+    {
+        for( SCH_ITEM* item : sheetPath.LastScreen()->Items() )
+        {
+            if( item->Type() != SCH_LABEL_T && item->Type() != SCH_GLOBAL_LABEL_T )
+                continue;
+
+            if( static_cast<SCH_LABEL_BASE*>( item )->GetText() != wxT( "LCD_XM" ) )
+                continue;
+
+            labelCount++;
+            netNames.insert( item->Connection( &sheetPath )->Name() );
+        }
+    }
+
+    BOOST_CHECK_EQUAL( labelCount, 2 );
+    BOOST_CHECK_EQUAL( netNames.size(), 1 );
+}
+
+
 BOOST_AUTO_TEST_SUITE_END()

@@ -170,6 +170,20 @@ bool AltiumPowerPortNamesTakePriority( const wxString& aPrjPcbPath )
 }
 
 
+ALTIUM_NET_SCOPE ParseAltiumNetIdentifierScope( const wxString& aPrjPcbPath )
+{
+    wxFileConfig config( wxEmptyString, wxEmptyString, wxEmptyString, absoluteProjectPath( aPrjPcbPath ),
+                         wxCONFIG_USE_NO_ESCAPE_CHARACTERS );
+
+    long mode = config.ReadLong( wxS( "Design/HierarchyMode" ), 0 );
+
+    if( mode < 0 || mode > static_cast<long>( ALTIUM_NET_SCOPE::STRICT_HIERARCHICAL ) )
+        return ALTIUM_NET_SCOPE::AUTOMATIC;
+
+    return static_cast<ALTIUM_NET_SCOPE>( mode );
+}
+
+
 void ApplyAltiumProjectParametersToProject( PROJECT* aProject,
                                             const std::map<wxString, wxString>& aParameters )
 {
