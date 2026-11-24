@@ -12,7 +12,7 @@ msgstr ""
 "Project-Id-Version: KiCad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-11-24 05:40+0000\n"
+"PO-Revision-Date: 2026-11-24 10:32+0000\n"
 "Last-Translator: Damjan <damjan_prerad@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Serbian <https://hosted.weblate.org/projects/kicad/master-"
 "source/sr/>\n"
@@ -43401,14 +43401,12 @@ msgstr ""
 "Поставите на 0 да бисте користили подразумевану вредност листа за цртање."
 
 #: pagelayout_editor/pl_properties.cpp:228
-#, fuzzy
 msgid "Enter a finite angle."
-msgstr "Име симбола:"
+msgstr "Унесите коначан угао."
 
 #: pagelayout_editor/pl_properties.cpp:233
-#, fuzzy
 msgid "Image PPI"
-msgstr "ППИ слике:"
+msgstr "PPI слике"
 
 #: pagelayout_editor/pl_properties.cpp:243
 msgid ""
@@ -43438,57 +43436,47 @@ msgid "Text Height"
 msgstr "Висина текста"
 
 #: pagelayout_editor/pl_properties.cpp:288
-#, fuzzy
 msgid "Horizontal Alignment"
 msgstr "Хоризонтално поравнање"
 
 #: pagelayout_editor/pl_properties.cpp:294
-#, fuzzy
 msgid "Vertical Alignment"
 msgstr "Вертикално поравнање"
 
 #: pagelayout_editor/pl_properties.cpp:300
-#, fuzzy
 msgid "Text Color"
-msgstr "Боја текста:"
+msgstr "Боја текста"
 
 #: pagelayout_editor/pl_properties.cpp:306
-#, fuzzy
 msgid "Maximum Text Width"
-msgstr "Дужина:"
+msgstr "Максимална ширина текста"
 
 #: pagelayout_editor/pl_properties.cpp:313
-#, fuzzy
 msgid "Maximum Text Height"
-msgstr "Висина текста:"
+msgstr "Максимална висина текста"
 
 #: pagelayout_editor/pl_properties.cpp:323
 #: pagelayout_editor/pl_properties.cpp:328
 #: pagelayout_editor/pl_properties.cpp:332
 #: pagelayout_editor/pl_properties.cpp:337
-#, fuzzy
 msgid "Repeat"
-msgstr "Име:"
+msgstr "Понови"
 
 #: pagelayout_editor/pl_properties.cpp:326
-#, fuzzy
 msgid "Step X"
-msgstr "X:"
+msgstr "Корак X"
 
 #: pagelayout_editor/pl_properties.cpp:330
-#, fuzzy
 msgid "Step Y"
-msgstr "Y:"
+msgstr "Корак Y"
 
 #: pagelayout_editor/pl_properties.cpp:334
-#, fuzzy
 msgid "Label Increment"
-msgstr "Увећање ознаке:"
+msgstr "Корак повећања ознаке"
 
 #: pagelayout_editor/pl_properties.cpp:340
-#, fuzzy
 msgid "Default Text Width"
-msgstr "Подразумевана ширина линије:"
+msgstr "Подразумевана ширина текста"
 
 #: pagelayout_editor/pl_properties.cpp:343
 #: pagelayout_editor/pl_properties.cpp:350
@@ -43496,49 +43484,40 @@ msgstr "Подразумевана ширина линије:"
 #: pagelayout_editor/pl_properties.cpp:363
 #: pagelayout_editor/widgets/pl_properties_panel.cpp:164
 #: pcbnew/dialogs/dialog_board_setup.cpp:151
-#, fuzzy
 msgid "Defaults"
-msgstr "Врати на почетна подешавања"
+msgstr "Подразумевано"
 
 #: pagelayout_editor/pl_properties.cpp:347
-#, fuzzy
 msgid "Default Text Height"
-msgstr "Висина текста"
+msgstr "Подразумевана висина текста"
 
 #: pagelayout_editor/pl_properties.cpp:354
-#, fuzzy
 msgid "Default Line Width"
-msgstr "Подразумевана ширина линије:"
+msgstr "Подразумевана ширина линије"
 
 #: pagelayout_editor/pl_properties.cpp:360
-#, fuzzy
 msgid "Default Text Thickness"
-msgstr "Дебљина текста"
+msgstr "Подразумевана дебљина линије"
 
 #: pagelayout_editor/pl_properties.cpp:366
-#, fuzzy
 msgid "Left Margin"
-msgstr "Маргине странице:"
+msgstr "Лева маргина"
 
 #: pagelayout_editor/pl_properties.cpp:371
-#, fuzzy
 msgid "Right Margin"
-msgstr "Маргине странице:"
+msgstr "Десна маргина"
 
 #: pagelayout_editor/pl_properties.cpp:376
-#, fuzzy
 msgid "Top Margin"
-msgstr "Горњи главни"
+msgstr "Горња маргина"
 
 #: pagelayout_editor/pl_properties.cpp:380
-#, fuzzy
 msgid "Bottom Margin"
-msgstr "Лијево"
+msgstr "Доња маргина"
 
 #: pagelayout_editor/pl_properties.h:140
-#, fuzzy
 msgid "Drawing Sheet Defaults"
-msgstr "Датотеке листова цртежа"
+msgstr "Подразумевана подешавања цртежа листа"
 
 #: pagelayout_editor/toolbars_pl_editor.cpp:129
 msgid "Origin of coordinates displayed to the status bar"
@@ -43562,91 +43541,76 @@ msgstr ""
 "које нису на свим страницама"
 
 #: pagelayout_editor/toolbars_pl_editor.cpp:177
-#, fuzzy
 msgid "Origin selector"
-msgstr "Оригинална слика"
+msgstr "Бирач почетне тачке"
 
 #: pagelayout_editor/toolbars_pl_editor.cpp:178
-#, fuzzy
 msgid "Select the origin of the status bar coordinates"
-msgstr "Прикажи"
+msgstr "Изаберите почетну тачку координата у статусној траци"
 
 #: pagelayout_editor/toolbars_pl_editor.cpp:181
-#, fuzzy
 msgid "Page selector"
-msgstr "Појасни избор"
+msgstr "Бирач странице"
 
 #: pagelayout_editor/toolbars_pl_editor.cpp:182
-#, fuzzy
 msgid "Select the page to simulate item displays"
-msgstr "Изабери ћошак за брисање."
+msgstr "Изаберите страницу за симулацију приказа ставки"
 
 #: pagelayout_editor/tools/pl_actions.cpp:70
-#, fuzzy
 msgid "Place Bitmaps"
-msgstr "Стави предмет"
+msgstr "Постави битмапе"
 
 #: pagelayout_editor/tools/pl_actions.cpp:101
-#, fuzzy
 msgid "Append Existing Drawing Sheet..."
-msgstr "Пројект"
+msgstr "Додај постојећи цртеж листа..."
 
 #: pagelayout_editor/tools/pl_actions.cpp:102
-#, fuzzy
 msgid "Append an existing drawing sheet file to the current file"
-msgstr "Пројект"
+msgstr "Додај датотеку постојећег цртежа листа у тренутну датотеку"
 
 #: pagelayout_editor/tools/pl_actions.cpp:113
-#, fuzzy
 msgid "Show Design Inspector"
-msgstr "Прикажи"
+msgstr "Прикажи инспектор дизајна"
 
 #: pagelayout_editor/tools/pl_actions.cpp:119
-#, fuzzy
 msgid "Page Preview Settings..."
-msgstr "Поставке странице"
+msgstr "Подешавања прегледа странице..."
 
 #: pagelayout_editor/tools/pl_actions.cpp:120
 msgid "Edit preview data for page size and title block"
 msgstr "Уреди податке прегледа за величину странице и блок наслова"
 
 #: pagelayout_editor/tools/pl_actions.cpp:126
-#, fuzzy
 msgid "Show Title Block in Preview Mode"
-msgstr "Прикажи"
+msgstr "Прикажи заглавље цртежа у режиму прегледа"
 
 #: pagelayout_editor/tools/pl_actions.cpp:127
 msgid "Text placeholders will be replaced with preview data"
 msgstr "Текстуални чувари места биће замењени подацима прегледа"
 
 #: pagelayout_editor/tools/pl_actions.cpp:134
-#, fuzzy
 msgid "Show Title Block in Edit Mode"
-msgstr "Прикажи"
+msgstr "Прикажи заглавље цртежа у режиму уређивања"
 
 #: pagelayout_editor/tools/pl_actions.cpp:135
 msgid "Text placeholders are shown as ${keyword} tokens"
 msgstr "Текстуални чувари места приказују се као ${keyword} токени"
 
 #: pagelayout_editor/tools/pl_edit_tool.cpp:537
-#, fuzzy
 msgid "Error writing objects to clipboard"
-msgstr "Опције цртања"
+msgstr "Грешка при уписивању објеката у клипборд"
 
 #: pagelayout_editor/widgets/pl_properties_panel.cpp:60
-#, fuzzy
 msgid "Edit Text"
-msgstr "Уреди табелу"
+msgstr "Уреди текст"
 
 #: pagelayout_editor/widgets/pl_properties_panel.cpp:103
-#, fuzzy
 msgid "Predefined Keywords"
-msgstr "Додај поље"
+msgstr "Унапред дефинисане кључне речи"
 
 #: pagelayout_editor/widgets/pl_properties_panel.cpp:104
-#, fuzzy
 msgid "Text can include variables using ${keyword} notation."
-msgstr "Попуњавање зона"
+msgstr "Текст може да садржи променљиве помоћу нотације ${кључна реч}."
 
 #: pcb_calculator/attenuators/bridget_tee_formula.h:2
 msgid ""
@@ -43777,14 +43741,12 @@ msgid "Lines width"
 msgstr "Ширина линије"
 
 #: pcb_calculator/calculator_panels/panel_board_class_base.cpp:74
-#, fuzzy
 msgid "Minimum clearance"
-msgstr "Дужина:"
+msgstr "Минимално растојање"
 
 #: pcb_calculator/calculator_panels/panel_board_class_base.cpp:75
-#, fuzzy
 msgid "Via: (diameter - drill)"
-msgstr "Параметри:"
+msgstr "Прелазни отвор: (пречник - пречник бушења)"
 
 #: pcb_calculator/calculator_panels/panel_board_class_base.cpp:76
 msgid "Plated Pad: (diameter - drill)"
@@ -43795,24 +43757,20 @@ msgid "NP Pad: (diameter - drill)"
 msgstr "NP подлошка: (пречник − пречник бушења)"
 
 #: pcb_calculator/calculator_panels/panel_cable_size.cpp:94
-#, fuzzy
 msgid "AWG0000"
-msgstr "0000"
+msgstr "AWG0000"
 
 #: pcb_calculator/calculator_panels/panel_cable_size.cpp:95
-#, fuzzy
 msgid "AWG000"
-msgstr "0000"
+msgstr "AWG000"
 
 #: pcb_calculator/calculator_panels/panel_cable_size.cpp:96
-#, fuzzy
 msgid "AWG00"
-msgstr "0000"
+msgstr "AWG00"
 
 #: pcb_calculator/calculator_panels/panel_cable_size.cpp:97
-#, fuzzy
 msgid "AWG0"
-msgstr "0000"
+msgstr "AWG0"
 
 #: pcb_calculator/calculator_panels/panel_cable_size.cpp:98
 msgid "AWG1"
@@ -43939,34 +43897,29 @@ msgid "Electrical Resistivity in Ohm*m at 20 deg C"
 msgstr "Електрична отпорност на 20 °C (Ω·m)"
 
 #: pcb_calculator/calculator_panels/panel_cable_size.cpp:268
-#, fuzzy
 msgid "Temperature coefficient"
-msgstr "Сви фајлови (*.*)|*.*"
+msgstr "Температурни коефицијент"
 
 #: pcb_calculator/calculator_panels/panel_cable_size_base.cpp:26
-#, fuzzy
 msgid "Wire properties"
-msgstr "Својства круга"
+msgstr "Својства жице"
 
 #: pcb_calculator/calculator_panels/panel_cable_size_base.cpp:34
-#, fuzzy
 msgid "Standard Size:"
-msgstr "Стандардни тип"
+msgstr "Стандардна величина:"
 
 #: pcb_calculator/calculator_panels/panel_cable_size_base.cpp:58
 #: pcbnew/dialogs/dialog_board_statistics.cpp:129
-#, fuzzy
 msgid "Area:"
-msgstr "Име:"
+msgstr "Површина:"
 
 #: pcb_calculator/calculator_panels/panel_cable_size_base.cpp:65
 msgid "mm^2"
 msgstr "mm^2"
 
 #: pcb_calculator/calculator_panels/panel_cable_size_base.cpp:69
-#, fuzzy
 msgid "Conductor resistivity:"
-msgstr "Бакар:"
+msgstr "Отпорност проводника:"
 
 #: pcb_calculator/calculator_panels/panel_cable_size_base.cpp:71
 msgid "Specific resistance in Ohm*m at 20 deg C"
@@ -43981,31 +43934,27 @@ msgstr "Специфична електрична отпорност на 20 °C
 #: pcb_calculator/calculator_panels/panel_via_size_base.cpp:158
 #: pcb_calculator/calculator_panels/panel_wavelength_base.cpp:96
 #: pcbnew/board_stackup_manager/panel_board_stackup.cpp:916
-#, fuzzy
 msgid "..."
-msgstr "&Нови..."
+msgstr "..."
 
 #: pcb_calculator/calculator_panels/panel_cable_size_base.cpp:89
 #: pcb_calculator/calculator_panels/panel_track_width_base.cpp:75
 #: pcb_calculator/calculator_panels/panel_transline_base.cpp:174
 #: pcb_calculator/calculator_panels/panel_via_size_base.cpp:142
-#, fuzzy
 msgid "ohm-meter"
-msgstr "метар"
+msgstr "ом-метар"
 
 #: pcb_calculator/calculator_panels/panel_cable_size_base.cpp:93
-#, fuzzy
 msgid "Temperature Coefficient:"
-msgstr "Сви фајлови (*.*)|*.*"
+msgstr "Температурни коефицијент:"
 
 #: pcb_calculator/calculator_panels/panel_cable_size_base.cpp:95
 msgid "Thermal coefficient at 20 deg C"
 msgstr "Температурни коефицијент на 20 °C"
 
 #: pcb_calculator/calculator_panels/panel_cable_size_base.cpp:114
-#, fuzzy
 msgid "Linear resistance:"
-msgstr "Измјери удаљеност"
+msgstr "Подужна отпорност:"
 
 #: pcb_calculator/calculator_panels/panel_cable_size_base.cpp:126
 #, c-format
@@ -44013,28 +43962,24 @@ msgid "Frequency for 100% skin depth:"
 msgstr "Фреквенција за 100% дубину продирања:"
 
 #: pcb_calculator/calculator_panels/panel_cable_size_base.cpp:138
-#, fuzzy
 msgid "Ampacity:"
-msgstr "Кондензатор"
+msgstr "Струјна оптеретивост:"
 
 #: pcb_calculator/calculator_panels/panel_cable_size_base.cpp:149
-#, fuzzy
 msgid "Current density"
-msgstr "Тренутно дугме:"
+msgstr "Густина струје"
 
 #: pcb_calculator/calculator_panels/panel_cable_size_base.cpp:156
 msgid "A/mm^2"
 msgstr "A/mm^2"
 
 #: pcb_calculator/calculator_panels/panel_cable_size_base.cpp:167
-#, fuzzy
 msgid "Application"
-msgstr "Помоћне апликације"
+msgstr "Примена"
 
 #: pcb_calculator/calculator_panels/panel_cable_size_base.cpp:175
-#, fuzzy
 msgid "Cable temperature:"
-msgstr "Сви фајлови (*.*)|*.*"
+msgstr "Температура кабла:"
 
 #: pcb_calculator/calculator_panels/panel_cable_size_base.cpp:177
 msgid "Off-Load max conductor temp. Reference: 20 deg C"
@@ -44052,18 +43997,16 @@ msgstr "°C"
 
 #: pcb_calculator/calculator_panels/panel_cable_size_base.cpp:190
 #: pcb_calculator/calculator_panels/panel_fusing_current_base.cpp:92
-#, fuzzy
 msgid "Current:"
-msgstr "Струја"
+msgstr "Струја:"
 
 #: pcb_calculator/calculator_panels/panel_cable_size_base.cpp:203
 msgid "Length includes the return path"
 msgstr "Дужина укључује и повратну путању"
 
 #: pcb_calculator/calculator_panels/panel_cable_size_base.cpp:215
-#, fuzzy
 msgid "Resistance DC:"
-msgstr "Удаљеност:"
+msgstr "Отпорност на једносмерну струју:"
 
 #: pcb_calculator/calculator_panels/panel_cable_size_base.cpp:217
 msgid "DC Resistance of the conductor"
@@ -44098,9 +44041,8 @@ msgstr "<= 2%"
 
 #: pcb_calculator/calculator_panels/panel_color_code_base.cpp:22
 #: pcb_calculator/calculator_panels/panel_color_code_base.cpp:54
-#, fuzzy
 msgid "Tolerance"
-msgstr "Толеранција:"
+msgstr "Толеранција"
 
 #: pcb_calculator/calculator_panels/panel_color_code_base.cpp:34
 msgid "1st Band"
@@ -44216,9 +44158,8 @@ msgid "OVC IV"
 msgstr "OVC IV"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:83
-#, fuzzy
 msgid "Impulse voltage:"
-msgstr "Вриједност"
+msgstr "Импулсни напон:"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:85
 msgid ""
@@ -44233,27 +44174,24 @@ msgstr ""
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:95
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:145
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:160
-#, fuzzy
 msgid "kV"
-msgstr "m"
+msgstr "kV"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:109
 msgid "Compute the clearance and creepage distances"
 msgstr "Израчунај ваздушна и пузна растојања"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:119
-#, fuzzy
 msgid "RMS Voltage:"
-msgstr "Напон"
+msgstr "Ефективни напон:"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:121
 msgid "Expected RMS voltage."
 msgstr "Очекивани ефективни напон."
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:134
-#, fuzzy
 msgid "Transient overvoltage:"
-msgstr "Сачувај све напоне"
+msgstr "Прелазни пренапон:"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:136
 msgid ""
@@ -44278,9 +44216,8 @@ msgstr ""
 "Појаве које трају неколико милисекунди или краће."
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:149
-#, fuzzy
 msgid "Recurring peak voltage:"
-msgstr "Сачувај све напоне"
+msgstr "Понављајући вршни напон:"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:151
 msgid ""
@@ -44297,9 +44234,8 @@ msgstr ""
 "Појаве релативно дугог трајања."
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:164
-#, fuzzy
 msgid "Type of insulation:"
-msgstr "Оријентација"
+msgstr "Врста изолације:"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:166
 msgid ""
@@ -44321,9 +44257,8 @@ msgstr ""
 "случају отказа једне од њих друга наставља да пружа заштиту)."
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:170
-#, fuzzy
 msgid "Functional"
-msgstr "Величина текста:"
+msgstr "Функционално"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:170
 msgid "Basic"
@@ -44358,29 +44293,24 @@ msgstr ""
 "PD4: Присутна је трајна проводљивост услед проводне прашине, кише итд."
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:185
-#, fuzzy
 msgid "PD1"
-msgstr "PDF"
+msgstr "PD1"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:185
-#, fuzzy
 msgid "PD2"
-msgstr "PDF"
+msgstr "PD2"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:185
-#, fuzzy
 msgid "PD3"
-msgstr "PDF"
+msgstr "PD3"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:185
-#, fuzzy
 msgid "PD4"
-msgstr "PDF"
+msgstr "PD4"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:194
-#, fuzzy
 msgid "Material group:"
-msgstr "Својства материјала"
+msgstr "Група материјала:"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:196
 msgid ""
@@ -44413,9 +44343,8 @@ msgid "IIIb"
 msgstr "IIIб"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:209
-#, fuzzy
 msgid "PCB material:"
-msgstr "Заједничко свим јединицама"
+msgstr "Материјал штампане плоче:"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:211
 msgid ""
@@ -44426,9 +44355,8 @@ msgstr ""
 "ефективним напонима нижим од 1000 V"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:221
-#, fuzzy
 msgid "Max altitude:"
-msgstr "Амплитуда:"
+msgstr "Максимална висина:"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:223
 msgid ""
@@ -44446,134 +44374,116 @@ msgstr ""
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:254
 #: pcbnew/dialogs/panel_zone_properties_base.cpp:74
-#, fuzzy
 msgid "Clearance:"
-msgstr "Размак: %s."
+msgstr "Растојање:"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:268
 msgid "Creepage:"
-msgstr ""
+msgstr "Пузна удаљеност:"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:282
-#, fuzzy
 msgid "Min groove width:"
-msgstr "Дужина линије:"
+msgstr "Минимална ширина жлеба:"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:284
 msgid ""
 "A groove which width is smaller has no effect on the path considered for "
 "creepage"
 msgstr ""
+"Жлеб чија је ширина мања не утиче на путању која се узима у обзир при "
+"одређивању пузне удаљености"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:313
 msgid ""
 "solid: clearance\n"
 "dashed: creepage"
 msgstr ""
+"пуна линија: ваздушно растојање\n"
+"испрекидана линија: пузна удаљеност"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_ipc2221_base.cpp:36
-#, fuzzy
 msgid "Voltage > 500 V:"
-msgstr "Напон > 500V:"
+msgstr "Напон > 500 V:"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_ipc2221_base.cpp:43
-#, fuzzy
 msgid "Update Values"
-msgstr "Поља"
+msgstr "Ажурирај вредности"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_ipc2221_base.cpp:51
 msgid "Note: Values are minimal values (from IPC 2221)"
-msgstr ""
+msgstr "Напомена: Вредности су минималне (према стандарду IPC-2221)"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_ipc2221_base.cpp:77
-#, fuzzy
 msgid "B1"
-msgstr "B"
+msgstr "Б1"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_ipc2221_base.cpp:78
-#, fuzzy
 msgid "B2"
-msgstr "B"
+msgstr "Б2"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_ipc2221_base.cpp:79
-#, fuzzy
 msgid "B3"
-msgstr "B"
+msgstr "Б3"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_ipc2221_base.cpp:80
-#, fuzzy
 msgid "B4"
-msgstr "B"
+msgstr "Б4"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_ipc2221_base.cpp:81
-#, fuzzy
 msgid "B5"
-msgstr "5"
+msgstr "Б5"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_ipc2221_base.cpp:82
-#, fuzzy
 msgid "A6"
-msgstr "A"
+msgstr "A6"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_ipc2221_base.cpp:83
-#, fuzzy
 msgid "A7"
-msgstr "A"
+msgstr "A7"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_ipc2221_base.cpp:84
-#, fuzzy
 msgid "A8"
-msgstr "A"
+msgstr "A8"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_ipc2221_base.cpp:100
-#, fuzzy
 msgid "0 .. 15 V"
-msgstr "0 ... 15V"
+msgstr "0 .. 15 V"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_ipc2221_base.cpp:101
-#, fuzzy
 msgid "16 .. 30 V"
-msgstr "16 ... 30V"
+msgstr "16 ... 30 V"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_ipc2221_base.cpp:102
-#, fuzzy
 msgid "31 .. 50 V"
-msgstr "31 ... 50V"
+msgstr "31 ... 50 V"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_ipc2221_base.cpp:103
-#, fuzzy
 msgid "51 .. 100 V"
-msgstr "51 ... 100V"
+msgstr "51 ... 100 V"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_ipc2221_base.cpp:104
-#, fuzzy
 msgid "101 .. 150 V"
-msgstr "101 ... 150V"
+msgstr "101 ... 150 V"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_ipc2221_base.cpp:105
-#, fuzzy
 msgid "151 .. 170 V"
-msgstr "151 ... 170V"
+msgstr "151 ... 170 V"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_ipc2221_base.cpp:106
-#, fuzzy
 msgid "171 .. 250 V"
-msgstr "171 ... 250V"
+msgstr "171 ... 250 V"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_ipc2221_base.cpp:107
-#, fuzzy
 msgid "251 .. 300 V"
-msgstr "251 ... 300V"
+msgstr "251 ... 300 V"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_ipc2221_base.cpp:108
-#, fuzzy
 msgid "301 .. 500 V"
-msgstr "301 ... 500V"
+msgstr "301 ... 500 V"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_ipc2221_base.cpp:109
-#, fuzzy
 msgid " > 500 V"
-msgstr " > 500V"
+msgstr " > 500 V"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_ipc2221_base.cpp:119
 msgid ""
@@ -44588,35 +44498,48 @@ msgid ""
 "*  A8 - External Component lead/termination, uncoated, over 3050m or in a "
 "vacuum"
 msgstr ""
+"*  B1 - Унутрашњи проводници\n"
+"*  B2 - Спољашњи проводници, без заштитног премаза, од нивоа мора до 3050 m\n"
+"*  B3 - Спољашњи проводници, без заштитног премаза, изнад 3050 m или у "
+"вакууму\n"
+"*  B4 - Спољашњи проводници, са трајним полимерним премазом (на било којој "
+"надморској висини)\n"
+"*  B5 - Спољашњи проводници, са заштитним премазом (на било којој надморској "
+"висини или у вакууму)\n"
+"*  A6 - Завршни спојеви извода спољашњих компонената, са заштитним премазом "
+"(на било којој надморској висини или у вакууму)\n"
+"*  A7 - Изводи/завршни спојеви спољашњих компонената, без заштитног премаза, "
+"од нивоа мора до 3050 m\n"
+"*  A8 - Изводи/завршни спојеви спољашњих компонената, без заштитног премаза, "
+"изнад 3050 m или у вакууму"
 
 #: pcb_calculator/calculator_panels/panel_eseries_display_base.cpp:21
 msgid "E24,E48,E96"
-msgstr ""
+msgstr "E24,E48,E96"
 
 #: pcb_calculator/calculator_panels/panel_eseries_display_base.cpp:52
 msgid "E1,E3,E6,E12"
-msgstr ""
+msgstr "E1,E3,E6,E12"
 
 #: pcb_calculator/calculator_panels/panel_fusing_current.cpp:231
 msgid "Current calculation is underestimated due to long fusing time."
 msgstr ""
+"Тренутни прорачун је потцењен због предугог времена прегоревања осигурача."
 
 #: pcb_calculator/calculator_panels/panel_fusing_current_base.cpp:31
 msgid "Ambient temperature:"
-msgstr ""
+msgstr "Температура околине:"
 
 #: pcb_calculator/calculator_panels/panel_fusing_current_base.cpp:48
-#, fuzzy
 msgid "Melting point:"
-msgstr "(крајња тачка)"
+msgstr "Тачка топљења:"
 
 #: pcb_calculator/calculator_panels/panel_fusing_current_base.cpp:62
 #: pcbnew/dialogs/dialog_global_edit_tracks_and_vias_base.cpp:178
 #: pcbnew/dialogs/dialog_track_via_properties_base.cpp:134
 #: pcbnew/dialogs/dialog_track_via_size_base.cpp:25
-#, fuzzy
 msgid "Track width:"
-msgstr "Дужина:"
+msgstr "Ширина проводника:"
 
 #: pcb_calculator/calculator_panels/panel_fusing_current_base.cpp:77
 #, fuzzy
