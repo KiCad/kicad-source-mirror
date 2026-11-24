@@ -238,7 +238,7 @@ private:
 
         MDW_BACKEND_MANIFEST manifest;
         manifest.backend_id = config.backend_id;
-        manifest.executable_path = wxString::FromUTF8( MDW_GIT_EXECUTABLE );
+        manifest.command = { wxString::FromUTF8( MDW_GIT_EXECUTABLE ) };
 
         MDW_BACKEND_CONTEXT library;
         library.projectPath = aLibrarian.sources->SessionKey( config );

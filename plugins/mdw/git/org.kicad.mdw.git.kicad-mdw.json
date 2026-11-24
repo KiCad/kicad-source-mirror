@@ -1,8 +1,9 @@
 {
+    "manifest_version": 1,
+    "protocol": { "major": 1, "minor": 0 },
     "id": "org.kicad.mdw.git",
     "name": "Git",
-    "executable": "kicad-mdw-git",
-    "capability_hints": [ "REVISIONS", "LOCKING", "SHARED_LIBRARIES", "LIFECYCLE" ],
-    "binding_fields": [],
-    "binding_source": "git_remote"
+    "command": [ "kicad-mdw-git" ],
+    "capability_hints": [ "REVISIONS", "LOCKING", "EVENTS", "SHARED_LIBRARIES", "LIFECYCLE", "PERMISSIONS" ],
+    "binding": { "kind": "local_repository" }
 }

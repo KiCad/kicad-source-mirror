@@ -315,7 +315,7 @@ BOOST_AUTO_TEST_CASE( SourceCheckinSendsItsBase )
     MDW_BACKEND_CONTEXT  context;
 
     manifest.backend_id = wxS( "org.kicad.mdw.qa.realm" );
-    manifest.executable_path = wxString::FromUTF8( MDW_REALM_EXECUTABLE );
+    manifest.command = { wxString::FromUTF8( MDW_REALM_EXECUTABLE ) };
     context.workspaceId = wxS( "realm" );
 
     auto supervisor = std::make_unique<MDW_BACKEND_SUPERVISOR>( manifest, context );
@@ -348,7 +348,7 @@ BOOST_AUTO_TEST_CASE( SourceCheckoutNamesItsPathWhenTheReplyOmitsIt )
     MDW_BACKEND_CONTEXT  context;
 
     manifest.backend_id = wxS( "org.kicad.mdw.qa.realm" );
-    manifest.executable_path = wxString::FromUTF8( MDW_REALM_EXECUTABLE );
+    manifest.command = { wxString::FromUTF8( MDW_REALM_EXECUTABLE ) };
     context.workspaceId = wxS( "realm" );
 
     auto supervisor = std::make_unique<MDW_BACKEND_SUPERVISOR>( manifest, context );
@@ -401,7 +401,7 @@ BOOST_AUTO_TEST_CASE( StaleBackendStaysStopped )
     SCOPED_DATA_DIR                 dataDir;
     MDW_BACKEND_MANIFEST            manifest;
     manifest.backend_id = realmBinding().backend_id;
-    manifest.executable_path = wxString::FromUTF8( MDW_REALM_EXECUTABLE );
+    manifest.command = { wxString::FromUTF8( MDW_REALM_EXECUTABLE ) };
 
     MDW_BACKEND_CONTEXT context;
     context.workspaceId = wxS( "stale" );
@@ -433,7 +433,7 @@ BOOST_AUTO_TEST_CASE( LateFailureOfEarlierCallLeavesCheckOnline )
     KI_TEST::SCOPED_PROCESS_ENV_VAR late( wxS( "QA_MDW_LATE_FAILURE" ), wxString::FromUTF8( listing.string() ) );
     MDW_BACKEND_MANIFEST            manifest;
     manifest.backend_id = realmBinding().backend_id;
-    manifest.executable_path = wxString::FromUTF8( MDW_REALM_EXECUTABLE );
+    manifest.command = { wxString::FromUTF8( MDW_REALM_EXECUTABLE ) };
 
     MDW_BACKEND_CONTEXT context;
     context.workspaceId = wxS( "late" );
@@ -486,7 +486,7 @@ BOOST_AUTO_TEST_CASE( LateRefusalOfEarlierCallLeavesCheckOnline )
     KI_TEST::SCOPED_PROCESS_ENV_VAR refusal( wxS( "QA_MDW_LATE_REFUSAL" ), wxString::FromUTF8( release.string() ) );
     MDW_BACKEND_MANIFEST            manifest;
     manifest.backend_id = realmBinding().backend_id;
-    manifest.executable_path = wxString::FromUTF8( MDW_REALM_EXECUTABLE );
+    manifest.command = { wxString::FromUTF8( MDW_REALM_EXECUTABLE ) };
 
     MDW_BACKEND_CONTEXT context;
     context.workspaceId = wxS( "refused" );
@@ -542,7 +542,7 @@ BOOST_AUTO_TEST_CASE( LateSuccessOfEarlierCheckLeavesRefusalShown )
     KI_TEST::SCOPED_PROCESS_ENV_VAR held( wxS( "QA_MDW_CHECK_HOLD" ), wxString::FromUTF8( hold.string() ) );
     MDW_BACKEND_MANIFEST            manifest;
     manifest.backend_id = realmBinding().backend_id;
-    manifest.executable_path = wxString::FromUTF8( MDW_REALM_EXECUTABLE );
+    manifest.command = { wxString::FromUTF8( MDW_REALM_EXECUTABLE ) };
 
     MDW_BACKEND_CONTEXT context;
     context.workspaceId = wxS( "held" );
@@ -601,7 +601,7 @@ BOOST_AUTO_TEST_CASE( FailureSentBeforeProbeLoginLeavesLoginOnline )
     KI_TEST::SCOPED_PROCESS_ENV_VAR race( wxS( "QA_MDW_RELOGIN_RACE" ), wxString::FromUTF8( checking.string() ) );
     MDW_BACKEND_MANIFEST            manifest;
     manifest.backend_id = realmBinding().backend_id;
-    manifest.executable_path = wxString::FromUTF8( MDW_REALM_EXECUTABLE );
+    manifest.command = { wxString::FromUTF8( MDW_REALM_EXECUTABLE ) };
 
     MDW_BACKEND_CONTEXT context;
     context.workspaceId = wxS( "relogin" );

@@ -1,0 +1,86 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://go.kicad.org/api/schemas/mdw_backend.v1",
+  "title": "KiCad Workspace Backend Manifest",
+  "description": "A <name>.kicad-mdw.json file beside a workspace backend. Keys not listed here are ignored.",
+  "type": "object",
+  "required": [ "manifest_version", "protocol", "id", "command" ],
+  "properties": {
+    "manifest_version": {
+      "const": 1,
+      "description": "The manifest format. A backend whose manifest is newer is not offered"
+    },
+    "protocol": {
+      "type": "object",
+      "required": [ "major", "minor" ],
+      "description": "The workspace protocol version the backend speaks. The major version must match KiCad's",
+      "properties": {
+        "major": { "type": "number", "multipleOf": 1, "minimum": 0, "maximum": 4294967295 },
+        "minor": { "type": "number", "multipleOf": 1, "minimum": 0, "maximum": 4294967295 }
+      }
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Reverse-domain identifier a project binding names, such as org.kicad.mdw.git"
+    },
+    "name": {
+      "type": "string",
+      "description": "The name shown when choosing a backend"
+    },
+    "command": {
+      "type": "array",
+      "minItems": 1,
+      "items": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[^\\u0000]*$",
+          "description": "Bare names use PATH after local lookup. Windows adds .exe to extensionless names"
+        }
+      ],
+      "additionalItems": { "type": "string", "pattern": "^[^\\u0000]*$" },
+      "description": "Program and arguments. KiCad starts it in the manifest folder and appends its arguments"
+    },
+    "capability_hints": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "examples": [ "LOCKING", "REVISIONS", "LIFECYCLE", "EVENTS", "SEARCH", "SHARED_LIBRARIES", "BOM", "ECO",
+                      "REVIEW", "PARTS", "PERMISSIONS" ]
+      },
+      "description": "Capability groups the backend serves, used before a session. Unknown names are ignored"
+    },
+    "binding": {
+      "type": "object",
+      "required": [ "kind" ],
+      "description": "How a project names what it binds to",
+      "properties": {
+        "kind": {
+          "enum": [ "local_repository", "fields" ],
+          "description": "local_repository binds to the project's own repository; fields asks for the listed fields"
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [ "id" ],
+            "properties": {
+              "id": { "enum": [ "workspace_id", "binding" ] },
+              "label": { "type": "string" },
+              "hint": { "type": "string" }
+            }
+          }
+        },
+        "search": {
+          "type": "boolean",
+          "description": "The backend answers FindBindingTargetsRequest, so a binding can be picked from a list"
+        },
+        "target_param": {
+          "type": "string",
+          "description": "The locator query key that picks the binding target"
+        }
+      }
+    }
+  }
+}

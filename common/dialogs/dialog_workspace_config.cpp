@@ -271,7 +271,7 @@ void DIALOG_WORKSPACE_CONFIG::updateFields()
 
     m_findProduct->Show( backend && backend->binding_search );
 
-    const bool      gitRemote = backend && backend->binding_source == MDW_BINDING_SOURCE::GIT_REMOTE;
+    const bool      gitRemote = backend && backend->binding_source == MDW_BINDING_SOURCE::LOCAL_REPOSITORY;
     PROJECT*        project = gitRemote ? Pgm().GetSettingsManager().GetProject( m_projectPath ) : nullptr;
     git_repository* repo = nullptr;
     wxString        name;

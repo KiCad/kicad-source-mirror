@@ -251,7 +251,7 @@ BOOST_AUTO_TEST_CASE( LaunchIgnoresTheTempDirectory )
     const size_t         baseBytes = dataDir.PathStr().utf8_string().size();
 
     manifest.backend_id = realmBinding().backend_id;
-    manifest.executable_path = wxString::FromUTF8( MDW_REALM_EXECUTABLE );
+    manifest.command = { wxString::FromUTF8( MDW_REALM_EXECUTABLE ) };
 
     // The long directory alone reaches NNG's 128 bytes yet stays within MAX_PATH
     std::vector<wxString> leaves = { wxString( 'x', baseBytes < 127 ? 127 - baseBytes : 1 ) };

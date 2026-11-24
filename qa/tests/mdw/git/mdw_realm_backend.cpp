@@ -23,6 +23,7 @@
 // also asks for an SSH key and that key alone signs in
 
 #include <mdw_runtime/mdw_backend_server.h>
+#include <mdw_runtime/mdw_paths.h>
 
 #include <api/mdw/backend_base.pb.h>
 #include <api/mdw/backend_locking.pb.h>
@@ -57,6 +58,16 @@ int main( int argc, char** argv )
 #else
         std::ofstream( pidFile ) << getpid();
 #endif
+    }
+
+    // Tells a test the arguments its manifest gave and where it started
+    if( const char* argsFile = std::getenv( "QA_MDW_ARGS_FILE" ) )
+    {
+        std::ofstream out( argsFile );
+        out << MdwUtf8Path( std::filesystem::current_path() ) << '\n';
+
+        for( int i = 1; i < argc && std::string( argv[i] ) != "--kicad-mdw"; ++i )
+            out << argv[i] << '\n';
     }
 
     descriptor.info.set_backend_id( "org.kicad.mdw.qa.realm" );

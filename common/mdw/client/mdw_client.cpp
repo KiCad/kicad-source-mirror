@@ -158,7 +158,7 @@ bool MDW_CLIENT::BindsGitRemote( const MDW_PROJECT_BINDING& aBinding )
     MDW_FRAMEWORK_LEASE         fw = framework();
     const MDW_BACKEND_MANIFEST* manifest = fw ? fw->Registry().Find( aBinding.backend_id ) : nullptr;
 
-    return manifest && manifest->binding_source == MDW_BINDING_SOURCE::GIT_REMOTE;
+    return manifest && manifest->binding_source == MDW_BINDING_SOURCE::LOCAL_REPOSITORY;
 }
 
 

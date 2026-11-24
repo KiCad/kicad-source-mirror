@@ -161,17 +161,48 @@ static wxString runtimeRoot()
 }
 
 
-/// Launch a child without wxExecute, which may only run on the main thread while every
+#if defined( _WIN32 )
+/// aArg quoted so the child's C runtime reads it back unchanged
+static wxString quoteArgument( const wxString& aArg )
+{
+    wxString quoted = wxS( "\"" );
+    size_t   slashes = 0;
+
+    for( wxUniChar c : aArg )
+    {
+        if( c == '\\' )
+        {
+            ++slashes;
+            continue;
+        }
+
+        // Backslashes escape only before a quote, which needs one more of its own
+        quoted.Append( '\\', c == '"' ? 2 * slashes + 1 : slashes );
+        quoted += c;
+        slashes = 0;
+    }
+
+    // Doubled so the closing quote is not escaped
+    quoted.Append( '\\', 2 * slashes );
+    quoted += '"';
+
+    return quoted;
+}
+#endif
+
+
+/// Launch a child in aDir, when set, without wxExecute, which may only run on the main thread while every
 /// launch and restart happens on a worker. Returns the pid, or 0 on failure. On Windows the child runs
 /// in aJob and aProcess receives its handle, which the caller must close
-static long spawnDetached( const std::vector<wxString>& aArgv, const wxEnvVariableHashMap& aEnv, void* aJob,
-                           void*& aProcess )
+static long spawnDetached( const std::vector<wxString>& aArgv, const wxEnvVariableHashMap& aEnv, const wxString& aDir,
+                           void* aJob, void*& aProcess )
 {
     aProcess = nullptr;
 
 #if defined( __unix__ ) || defined( __APPLE__ )
     std::vector<std::string> argStrings;
     std::vector<std::string> envStrings;
+    const std::string        dir = aDir.utf8_string();
 
     for( const wxString& arg : aArgv )
         argStrings.push_back( arg.utf8_string() );
@@ -207,6 +238,9 @@ static long spawnDetached( const std::vector<wxString>& aArgv, const wxEnvVariab
         for( int fd = 3; fd < maxFd; ++fd )
             close( fd );
 
+        if( !dir.empty() && chdir( dir.c_str() ) != 0 )
+            _exit( 127 );
+
         execve( argvPtrs[0], argvPtrs.data(), envPtrs.data() );
         _exit( 127 );
     }
@@ -215,13 +249,12 @@ static long spawnDetached( const std::vector<wxString>& aArgv, const wxEnvVariab
 #elif defined( _WIN32 )
     wxString commandLine;
 
-    // None of the arguments contains a quote or ends in a backslash, so plain quoting is exact
     for( const wxString& arg : aArgv )
     {
         if( !commandLine.IsEmpty() )
             commandLine += wxS( " " );
 
-        commandLine += wxS( "\"" ) + arg + wxS( "\"" );
+        commandLine += quoteArgument( arg );
     }
 
     std::vector<wxString> names;
@@ -260,6 +293,7 @@ static long spawnDetached( const std::vector<wxString>& aArgv, const wxEnvVariab
         return 0;
 
     std::wstring        cmd = commandLine.ToStdWstring();
+    std::wstring        dir = aDir.ToStdWstring();
     HANDLE              job = aJob;
     STARTUPINFOEXW      startup = {};
     PROCESS_INFORMATION info = {};
@@ -268,11 +302,12 @@ static long spawnDetached( const std::vector<wxString>& aArgv, const wxEnvVariab
     startup.lpAttributeList = attributes;
 
     // Born in the job, so a KiCad exit at any moment takes the backend with it
-    bool created = UpdateProcThreadAttribute( attributes, 0, PROC_THREAD_ATTRIBUTE_JOB_LIST, &job, sizeof( job ),
-                                              nullptr, nullptr )
-                   && CreateProcessW( nullptr, cmd.data(), nullptr, nullptr, FALSE,
-                                      CREATE_UNICODE_ENVIRONMENT | CREATE_NO_WINDOW | EXTENDED_STARTUPINFO_PRESENT,
-                                      envBlock.data(), nullptr, &startup.StartupInfo, &info );
+    bool created =
+            UpdateProcThreadAttribute( attributes, 0, PROC_THREAD_ATTRIBUTE_JOB_LIST, &job, sizeof( job ), nullptr,
+                                       nullptr )
+            && CreateProcessW( nullptr, cmd.data(), nullptr, nullptr, FALSE,
+                               CREATE_UNICODE_ENVIRONMENT | CREATE_NO_WINDOW | EXTENDED_STARTUPINFO_PRESENT,
+                               envBlock.data(), dir.empty() ? nullptr : dir.c_str(), &startup.StartupInfo, &info );
     DWORD error = created ? ERROR_SUCCESS : GetLastError();
 
     DeleteProcThreadAttributeList( attributes );
@@ -355,30 +390,34 @@ bool MDW_BACKEND_SUPERVISOR::spawnProcess()
         return false;
     }
 
+    // A relative program would be found from whatever folder the child starts in
+    if( m_manifest.command.empty() || !MdwIsAbsolutePath( m_manifest.command.front() ) )
+    {
+        wxLogTrace( traceMdw, wxS( "MDW manifest %s names no absolute program" ), m_manifest.backend_id );
+        return false;
+    }
+
     if( !makeRuntimeDir() )
         return false;
 
     wxString eventsUrl = IpcUrl( wxS( "events.sock" ) );
 
-    std::vector<wxString> argv = { m_manifest.executable_path,
-                                   wxS( "--kicad-mdw" ),
-                                   wxS( "--control" ),
-                                   m_controlUrl,
-                                   wxS( "--events" ),
-                                   eventsUrl,
-                                   wxS( "--parent-pid" ),
-                                   wxString::Format( wxS( "%ld" ), static_cast<long>( wxGetProcessId() ) ) };
+    std::vector<wxString> argv = m_manifest.command;
+
+    argv.insert( argv.end(),
+                 { wxS( "--kicad-mdw" ), wxS( "--control" ), m_controlUrl, wxS( "--events" ), eventsUrl,
+                   wxS( "--parent-pid" ), wxString::Format( wxS( "%ld" ), static_cast<long>( wxGetProcessId() ) ) } );
 
     // The channel token travels in the environment, never on the command line
     wxEnvVariableHashMap env;
     wxGetEnvMap( &env );
     env[wxS( "KICAD_MDW_TOKEN" )] = m_channelToken;
 
-    m_pid = spawnDetached( argv, env, m_job, m_process );
+    m_pid = spawnDetached( argv, env, m_manifest.working_dir, m_job, m_process );
 
     if( m_pid <= 0 )
     {
-        wxLogTrace( traceMdw, wxS( "MDW supervisor failed to launch %s" ), m_manifest.executable_path );
+        wxLogTrace( traceMdw, wxS( "MDW supervisor failed to launch %s" ), m_manifest.command.front() );
         return false;
     }
 

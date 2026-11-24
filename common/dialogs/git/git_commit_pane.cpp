@@ -856,7 +856,7 @@ wxString GIT_COMMIT_PANE::itemIdFor( const wxString& aPath ) const
             framework ? framework->Registry().Find( projectFile.m_WorkspaceBackend ) : nullptr;
 
     // A backend bound to the repository names its items by their path in it
-    if( !manifest || manifest->binding_source != MDW_BINDING_SOURCE::GIT_REMOTE )
+    if( !manifest || manifest->binding_source != MDW_BINDING_SOURCE::LOCAL_REPOSITORY )
         return project.GetLocalSettings().GetWorkspaceItemId( localPath );
 
     std::shared_ptr<KIGIT_COMMON> git = project.GetGitCommon();

@@ -38,6 +38,8 @@
 #include <qa_utils/env_var_utils.h>
 #include <qa_utils/file_utils.h>
 
+#include <mdw_runtime/mdw_backend_server.h>
+
 #include <wx/app.h>
 #include <wx/filename.h>
 #include <wx/utils.h>
@@ -213,7 +215,7 @@ inline MDW_BACKEND_MANIFEST gitManifest()
 {
     MDW_BACKEND_MANIFEST manifest;
     manifest.backend_id = wxS( "org.kicad.mdw.git" );
-    manifest.executable_path = wxString::FromUTF8( MDW_GIT_EXECUTABLE );
+    manifest.command = { wxString::FromUTF8( MDW_GIT_EXECUTABLE ) };
 
     return manifest;
 }
@@ -244,16 +246,24 @@ inline std::unique_ptr<MDW_SESSION> projectGitSession( const SCOPED_DATA_DIR& aD
 }
 
 
+/// A current manifest for the backend aId run by aCommand
+inline nlohmann::json backendManifest( const std::string& aId, const std::vector<std::string>& aCommand )
+{
+    return { { "manifest_version", 1 },
+             { "protocol", { { "major", MDW_PROTOCOL_VERSION_MAJOR }, { "minor", MDW_PROTOCOL_VERSION_MINOR } } },
+             { "id", aId },
+             { "command", aCommand } };
+}
+
+
 /// Offer aFramework the backend aId run from aExecutable, as an installed manifest would
 inline void offerBackend( MDW_FRAMEWORK& aFramework, const SCOPED_DATA_DIR& aData, const std::string& aId,
-                          const std::string& aExecutable, nlohmann::json aManifest = nlohmann::json::object() )
+                          const std::string& aExecutable )
 {
     const fs::path dir = aData.Path() / "backends";
     fs::create_directories( dir );
 
-    aManifest["id"] = aId;
-    aManifest["executable"] = aExecutable;
-    std::ofstream( dir / ( aId + ".kicad-mdw.json" ) ) << aManifest.dump();
+    std::ofstream( dir / ( aId + ".kicad-mdw.json" ) ) << backendManifest( aId, { aExecutable } ).dump();
 
     aFramework.Registry().Discover( { wxString::FromUTF8( dir.string() ) } );
     BOOST_REQUIRE( aFramework.Registry().Find( wxString::FromUTF8( aId ) ) );

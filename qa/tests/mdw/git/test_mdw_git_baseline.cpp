@@ -142,7 +142,7 @@ public:
     {
         MDW_BACKEND_MANIFEST manifest;
         manifest.backend_id = wxS( "org.kicad.mdw.git" );
-        manifest.executable_path = wxString::FromUTF8( MDW_GIT_EXECUTABLE );
+        manifest.command = { wxString::FromUTF8( MDW_GIT_EXECUTABLE ) };
 
         MDW_BACKEND_CONTEXT context;
         context.workspaceId = wxS( "acme" );

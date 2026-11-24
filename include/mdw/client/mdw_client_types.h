@@ -78,7 +78,7 @@ struct MDW_PROJECT_BINDING
 enum class MDW_BINDING_SOURCE
 {
     NONE,
-    GIT_REMOTE ///< The remote of the project's own git repository
+    LOCAL_REPOSITORY ///< The project's own repository, whose remote is the binding
 };
 
 
