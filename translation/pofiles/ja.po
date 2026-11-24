@@ -16,7 +16,7 @@ msgstr ""
 "Project-Id-Version: kicad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:00-0700\n"
-"PO-Revision-Date: 2026-11-24 05:40+0000\n"
+"PO-Revision-Date: 2026-11-24 10:32+0000\n"
 "Last-Translator: 2tama3 <2tama3@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/kicad/v10/ja/>\n"
 "Language: ja\n"
@@ -8126,8 +8126,7 @@ msgid ""
 "pulling."
 msgstr ""
 "マージできません: コミットされていない(ステージングされていない)変更がありま"
-"す。コミットまたは変更を一時退避 (Stash)してコミットしてからpullしてくださ"
-"い。"
+"す。コミットまたは変更を一時退避(stash)してコミットしてからpullしてください。"
 
 #: common/git/libgit_backend.cpp:1481
 #, c-format
