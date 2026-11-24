@@ -52,6 +52,7 @@ class PROJECT;
 class SCH_COMMIT;
 class SCH_LINE;
 class SCH_SCREEN;
+class SCH_SCREENS;
 class SCH_SHEET;
 class SCH_SHEET_LIST;
 class SCH_GLOBALLABEL;
@@ -563,6 +564,12 @@ public:
      * @param aOnSplit receives the retained wire and its new segment to preserve import provenance.
      */
     int FixupJunctionsAfterImport( const std::function<void( SCH_LINE*, SCH_LINE* )>& aOnSplit = {} );
+
+    /**
+     * Add junctions to the given screens only, for imports that are not rooted at this schematic.
+     */
+    int FixupJunctionsAfterImport( SCH_SCREENS& aScreens,
+                                   const std::function<void( SCH_LINE*, SCH_LINE* )>& aOnSplit = {} );
 
     /**
      * Scan existing markers and record data from any that are Excluded.

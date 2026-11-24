@@ -768,6 +768,9 @@ SCH_SHEET* SCH_IO_ALTIUM::LoadSchematicFile( const wxString& aFileName, SCHEMATI
     allSheets.UpdateSymbolLinks();
     allSheets.ClearEditFlags();
 
+    // Altium stores only manual junctions and joins 3 or more connections on its own
+    m_schematic->FixupJunctionsAfterImport( allSheets );
+
     // Apply Altium project variants to schematic symbols
     if( aProperties && aProperties->count( "project_file" ) )
     {
