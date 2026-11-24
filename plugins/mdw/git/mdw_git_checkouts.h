@@ -154,8 +154,9 @@ public:
     std::vector<MDW_GIT_CLAIM> All();
 
     /// Claim aItemId. aCreated gets the claim when this call took it fresh, and stays empty when it was already
-    /// ours.
-    RESULT Take( const std::string& aItemId, const MDW_GIT_HOLDER& aHolder, std::string* aCreated = nullptr );
+    /// ours. aTaken gets the claim now held, read under the claims lock, so no later write can change it.
+    RESULT Take( const std::string& aItemId, const MDW_GIT_HOLDER& aHolder, std::string* aCreated = nullptr,
+                 std::optional<MDW_GIT_CLAIM>* aTaken = nullptr );
 
     /// Who removed someone else's claim, and why
     struct RELEASE
@@ -225,7 +226,8 @@ private:
     std::string localRef( const std::string& aItemId ) const;
     std::string trackingRef( const std::string& aItemId ) const;
 
-    RESULT take( const std::string& aItemId, const MDW_GIT_HOLDER& aHolder, std::string* aCreated );
+    RESULT take( const std::string& aItemId, const MDW_GIT_HOLDER& aHolder, std::string* aCreated,
+                 std::optional<MDW_GIT_CLAIM>* aTaken );
     std::string releasedRef( const std::string& aItemId ) const;
 
     /// Release from aClaimId, or from our recorded claim when null

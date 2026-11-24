@@ -20,6 +20,8 @@
 #ifndef MDW_GIT_TEST_UTILS_H
 #define MDW_GIT_TEST_UTILS_H
 
+#include "mdw_git_checkouts.h"
+
 #include <boost/test/unit_test.hpp>
 
 #include <mdw/mdw_backend_supervisor.h>
@@ -193,6 +195,17 @@ inline fs::path makeProject( const fs::path& aDir, const std::string& aUrl )
     git_libgit2_shutdown();
 
     return aDir / "board.kicad_pro";
+}
+
+
+/// Hold aItemId's tracking ref in the repository at aGitDir as another git process would, so a claim taken now is not
+/// tracked and Find reads it as free
+inline void holdTrackingRef( const fs::path& aGitDir, const std::string& aItemId )
+{
+    const fs::path tracking = aGitDir / "refs/kicad-remote/origin/checkouts";
+
+    fs::create_directories( tracking );
+    std::ofstream( tracking / ( MDW_GIT_CHECKOUTS::RefComponent( aItemId ) + ".lock" ) ) << "held";
 }
 
 

@@ -53,6 +53,12 @@ std::optional<MDW_EVENT> MdwEventFromWire( const kiapi::workspace::EventEnvelope
     event.progress_total = aEnvelope.progress().total();
     event.progress_phase = MdwFromUtf8( aEnvelope.progress().phase() );
 
+    if( aEnvelope.has_lock() )
+        event.lock = MdwToStruct( aEnvelope.lock() );
+
+    if( aEnvelope.has_release() )
+        event.release = MdwToStruct( aEnvelope.release() );
+
     if( aEnvelope.timestamp_unix() != 0 )
         event.timestamp = wxDateTime( static_cast<time_t>( aEnvelope.timestamp_unix() ) );
 

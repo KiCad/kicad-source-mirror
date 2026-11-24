@@ -20,13 +20,17 @@
 #include "mdw_git_library_fixture.h"
 #include "mdw_git_test_utils.h"
 
+#include <api/mdw/backend_locking.pb.h>
 #include <mdw/client/mdw_op.h>
 #include <mdw/client/mdw_revision_copy.h>
 #include <mdw/client/mdw_source.h>
 
 #include <chrono>
+#include <condition_variable>
 #include <filesystem>
 #include <fstream>
+#include <functional>
+#include <mutex>
 #include <optional>
 #include <sstream>
 #include <string>
@@ -132,6 +136,36 @@ public:
         return page.rows;
     }
 
+    /// The event the backend publishes for request aOperationId, which aCall sends
+    MDW_EVENT EchoOf( const std::string& aOperationId, const std::function<void()>& aCall )
+    {
+        std::mutex               mutex;
+        std::condition_variable  arrived;
+        std::optional<MDW_EVENT> echo;
+
+        MDW_SUBSCRIPTION events = m_session->EventBus().Subscribe(
+                [&]( const MDW_EVENT& aEvent )
+                {
+                    std::lock_guard<std::mutex> lock( mutex );
+
+                    if( !echo && aEvent.operation_id == wxString::FromUTF8( aOperationId ) )
+                        echo = aEvent;
+
+                    arrived.notify_all();
+                } );
+
+        aCall();
+
+        std::unique_lock<std::mutex> lock( mutex );
+
+        BOOST_REQUIRE( arrived.wait_for( lock, std::chrono::seconds( 10 ),
+                                         [&]()
+                                         {
+                                             return echo.has_value();
+                                         } ) );
+        return *echo;
+    }
+
     fs::path                     m_tree;
     fs::path                     m_targetDir;
     std::shared_ptr<MDW_SESSION> m_session;
@@ -160,6 +194,29 @@ private:
 
 
 BOOST_AUTO_TEST_SUITE( MdwGitRevisionCopy )
+
+
+// A lock's reply and echo name the claim taken, even when the tracking ref that other reads use is not written
+BOOST_FIXTURE_TEST_CASE( LockReplyCarriesTheClaimTaken, PROJECT_HISTORY_FIXTURE )
+{
+    holdTrackingRef( m_tree / ".git", "board.kicad_pcb" );
+    BOOST_REQUIRE( m_session->StartEventIngress() );
+
+    kiapi::mdw::LockRequest request;
+    kiapi::mdw::LockReply   reply;
+    request.set_item_id( "board.kicad_pcb" );
+    request.set_idempotency_id( "lock-echo" );
+
+    MDW_EVENT echo = EchoOf( "lock-echo",
+                             [&]()
+                             {
+                                 MDW_RESULT result = m_session->Backend()->CallSync( request, reply, 30000 );
+                                 BOOST_REQUIRE_MESSAGE( result.IsOk(), result.message );
+                             } );
+
+    BOOST_CHECK( reply.lock().locked_by_me() );
+    BOOST_CHECK( echo.lock && echo.lock->is_locked );
+}
 
 
 // History lists the newest first, so the copy of the older entry is the board as first committed

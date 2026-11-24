@@ -22,6 +22,7 @@
  */
 
 #include <mdw/client/mdw_event_notice.h>
+#include <mdw/client/mdw_types.h>
 #include <mdw/mdw_claim_text.h>
 
 #include <kiid.h>
@@ -40,8 +41,9 @@ std::optional<MDW_NOTICE> MdwEventNotice( const MDW_EVENT& aEvent, const wxStrin
     if( !project && aEvent.type != MDW_EVENT_TYPE::ITEM_UNLOCKED )
         return std::nullopt;
 
-    wxString                  who = aEvent.client_identity.IsEmpty() ? _( "another user" ) : aEvent.client_identity;
-    wxString                  name = aEvent.path_hint.IsEmpty() ? aEvent.item_id : aEvent.path_hint;
+    wxString who =
+            aEvent.client_identity.IsEmpty() ? _( "another user" ) : MdwScrubBackendText( aEvent.client_identity );
+    wxString name = MdwScrubBackendText( aEvent.path_hint.IsEmpty() ? aEvent.item_id : aEvent.path_hint );
     std::optional<MDW_NOTICE> notice;
 
     switch( aEvent.type )

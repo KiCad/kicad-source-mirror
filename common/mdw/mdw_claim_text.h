@@ -80,9 +80,9 @@ KICOMMON_API wxString MdwClaimCommitWarning( const MDW_LOCK_INFO& aLock, const w
                                              size_t aContested = 1 );
 
 /**
- * The news in an ITEM_UNLOCKED event whose payload says this user's claim was released by someone else, or
- * nothing when the claim was another user's or this user released it. A payload naming no releaser reads
- * only that the claim is gone.
+ * The news in an ITEM_UNLOCKED event whose lock says this user's claim was released by someone else, or
+ * nothing when the claim was another user's or this user released it. A release naming nobody reads only
+ * that the claim is gone.
  */
 KICOMMON_API std::optional<wxString> MdwClaimNotice( const MDW_EVENT& aEvent );
 

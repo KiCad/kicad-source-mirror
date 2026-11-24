@@ -152,4 +152,34 @@ BOOST_AUTO_TEST_CASE( MissingSourceTakesTheAnsweringLocator )
 }
 
 
+// A holder's name is only shown, while its id goes back to the backend as sent
+BOOST_AUTO_TEST_CASE( LockHolderNameIsScrubbedAndIdKept )
+{
+    const std::string url = "https://dave:qa-secret@cad.example/r";
+
+    kiapi::workspace::LockInfo proto;
+    proto.set_owner_id( url );
+    proto.set_owner_display_name( url );
+
+    MDW_LOCK_INFO lock = MdwToStruct( proto );
+    BOOST_CHECK( !lock.owner_display_name.Contains( wxS( "qa-secret" ) ) );
+    BOOST_CHECK( lock.owner_id == wxString::FromUTF8( url ) );
+}
+
+
+// Who removed a claim and why are only shown
+BOOST_AUTO_TEST_CASE( LockReleaseTextIsScrubbed )
+{
+    const std::string url = "https://dave:qa-secret@cad.example/r";
+
+    kiapi::workspace::LockRelease proto;
+    proto.set_released_by( url );
+    proto.set_reason( url );
+
+    MDW_LOCK_RELEASE release = MdwToStruct( proto );
+    BOOST_CHECK( !release.released_by.Contains( wxS( "qa-secret" ) ) );
+    BOOST_CHECK( !release.reason.Contains( wxS( "qa-secret" ) ) );
+}
+
+
 BOOST_AUTO_TEST_SUITE_END()

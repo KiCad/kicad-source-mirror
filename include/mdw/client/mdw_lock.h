@@ -50,4 +50,13 @@ struct MDW_LOCK_INFO
 };
 
 
+/// Who removed a lock its holder did not release, as an unlock event names them
+struct MDW_LOCK_RELEASE
+{
+    wxString released_by;           ///< Display name, empty when the backend cannot tell
+    bool     released_by_me = false;
+    wxString reason;
+};
+
+
 #endif // MDW_LOCK_H

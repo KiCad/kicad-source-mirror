@@ -18,6 +18,7 @@
  */
 
 #include "mdw_git_library_fixture.h"
+#include "mdw_git_test_utils.h"
 
 #include <api/mdw/backend_base.pb.h>
 #include <api/mdw/backend_lifecycle.pb.h>
@@ -2155,6 +2156,23 @@ BOOST_FIXTURE_TEST_CASE( AnsweredPartKeepsLineEndings, MDW_GIT_LIBRARY_FIXTURE )
 }
 
 
+// A member checkout names the claim it took, even when the tracking ref that other reads use is not written
+BOOST_FIXTURE_TEST_CASE( MemberCheckoutCarriesTheClaimTaken, ONE_LIBRARIAN )
+{
+    holdTrackingRef( m_alice.Copy() / ".git", L );
+
+    mdw::CheckoutRequest checkout;
+    mdw::CheckoutReply   reply;
+    checkout.set_item_id( L );
+    checkout.set_lock( true );
+    checkout.set_idempotency_id( "claim-" + L );
+
+    MDW_RESULT result = m_alice.backend->CallSync( checkout, reply, 30000 );
+    BOOST_REQUIRE_MESSAGE( result.IsOk(), result.message );
+    BOOST_CHECK( reply.item().lock().locked_by_me() );
+}
+
+
 // A claim git cannot enforce can be broken with a reason, and the holder hears who broke it and why
 BOOST_FIXTURE_TEST_CASE( AdvisoryClaimBrokenWithReasonIsAnnouncedToHolder, TWO_LIBRARIANS )
 {
@@ -2223,14 +2241,12 @@ BOOST_FIXTURE_TEST_CASE( AdvisoryClaimBrokenWithReasonIsAnnouncedToHolder, TWO_L
                                          return unlocked.has_value();
                                      } ) );
 
-    nlohmann::json payload = nlohmann::json::parse( unlocked->payload.utf8_string(), nullptr, false );
-
-    BOOST_REQUIRE( payload.is_object() );
-    BOOST_CHECK_EQUAL( payload.value( "owner_display_name", "" ), "alice" );
-    BOOST_CHECK_EQUAL( payload.value( "released_by", "" ), "bob" );
-    BOOST_CHECK_EQUAL( payload.value( "reason", "" ), "left company" );
-    BOOST_CHECK( payload.value( "locked_by_me", false ) );
-    BOOST_CHECK( !payload.value( "released_by_me", true ) );
+    BOOST_REQUIRE( unlocked->lock && unlocked->release );
+    BOOST_CHECK_EQUAL( unlocked->lock->owner_display_name, wxS( "alice" ) );
+    BOOST_CHECK( unlocked->lock->locked_by_me );
+    BOOST_CHECK_EQUAL( unlocked->release->released_by, wxS( "bob" ) );
+    BOOST_CHECK_EQUAL( unlocked->release->reason, wxS( "left company" ) );
+    BOOST_CHECK( !unlocked->release->released_by_me );
 }
 
 

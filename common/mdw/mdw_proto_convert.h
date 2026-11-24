@@ -438,17 +438,30 @@ inline MDW_PENDING_CHANGE MdwToStruct( const kiapi::workspace::PendingChange& aP
 }
 
 
+/// The holder's display name is only ever shown, so it is scrubbed here, and owner_id is kept as sent
 inline MDW_LOCK_INFO MdwToStruct( const kiapi::workspace::LockInfo& aProto )
 {
     MDW_LOCK_INFO info;
     info.is_locked = aProto.is_locked();
     info.owner_id = MdwFromUtf8( aProto.owner_id() );
-    info.owner_display_name = MdwFromUtf8( aProto.owner_display_name() );
+    info.owner_display_name = MdwScrubBackendText( MdwFromUtf8( aProto.owner_display_name() ) );
     info.lock_timestamp = MdwFromUnixTime( aProto.lock_timestamp_unix() );
     info.locked_by_me = aProto.locked_by_me();
     info.advisory = aProto.advisory();
 
     return info;
+}
+
+
+/// The release texts are only ever shown, so they are scrubbed here
+inline MDW_LOCK_RELEASE MdwToStruct( const kiapi::workspace::LockRelease& aProto )
+{
+    MDW_LOCK_RELEASE release;
+    release.released_by = MdwScrubBackendText( MdwFromUtf8( aProto.released_by() ) );
+    release.released_by_me = aProto.released_by_me();
+    release.reason = MdwScrubBackendText( MdwFromUtf8( aProto.reason() ) );
+
+    return release;
 }
 
 

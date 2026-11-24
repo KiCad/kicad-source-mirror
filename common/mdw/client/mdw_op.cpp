@@ -23,6 +23,7 @@
 
 #include "mdw_op_state.h"
 
+#include <mdw/client/mdw_types.h>
 #include <mdw/mdw_serial_worker.h>
 #include <trace_helpers.h>
 
@@ -208,7 +209,7 @@ MDW_PROGRESS_SCOPE::SINK MDW_PROGRESS_SCOPE::Current()
 
 wxString MdwProgressText( const MDW_PROGRESS& aProgress )
 {
-    wxString what = aProgress.phase;
+    wxString what;
 
     if( aProgress.phase == wxS( "receive" ) )
         what = _( "Receiving objects" );
@@ -216,6 +217,8 @@ wxString MdwProgressText( const MDW_PROGRESS& aProgress )
         what = _( "Writing files" );
     else if( aProgress.phase == wxS( "index" ) )
         what = _( "Reading libraries" );
+    else
+        what = MdwScrubBackendText( aProgress.phase );
 
     if( aProgress.total == 0 )
         return what;

@@ -261,6 +261,14 @@ message LockInfo
   bool   advisory            = 6; // The backend accepts another user's check-in or push while this lock is held
 }
 
+// Who removed a lock, on ET_ITEM_UNLOCKED only
+message LockRelease
+{
+  string released_by    = 1; // Display name; empty when the backend cannot tell
+  bool   released_by_me = 2;
+  string reason         = 3;
+}
+
 /**
  * A managed file or folder. The revision and state fields describe the item's
  * latest revision, and the lock its last-known lock, so a listing needs no
@@ -593,4 +601,7 @@ message EventEnvelope
   string         change_id          = 9; // Set only for ET_PENDING_RESOLVED
   string         path_hint          = 10; // Display text for item_id; never parsed as an id
   ProgressNotice progress           = 11; // Set only for ET_PROGRESS
+  LockInfo       lock               = 12; // The lock taken, or for ET_ITEM_UNLOCKED the lock removed. Absent, the
+                                            // holder is unknown and never this user
+  LockRelease    release            = 13; // ET_ITEM_UNLOCKED only. Absent, nobody is named as having removed it
 }

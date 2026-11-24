@@ -23,7 +23,9 @@
 
 #include <qa_utils/wx_utils/unit_test_utils.h>
 
+#include <mdw/client/mdw_events.h>
 #include <mdw/mdw_claim_text.h>
+#include <mdw/mdw_lock_tracker.h>
 
 
 BOOST_AUTO_TEST_SUITE( MdwClaimText )
@@ -81,6 +83,31 @@ BOOST_AUTO_TEST_CASE( UnknownClaimNeverReadsFree )
             MdwClaimCommitWarning( unread, wxS( "amp-board.kicad_sch" ), false ).Contains( wxS( "not loaded yet" ) ) );
     BOOST_CHECK( MdwClaimCommitWarning( unread, wxS( "amp-board.kicad_sch" ), false, 3 )
                          .Contains( wxS( "3 of these files are not" ) ) );
+}
+
+
+// A lock event without its lock still locks the item, and never as this user's even from this client
+BOOST_AUTO_TEST_CASE( LockedEventWithoutLockIsAnUnknownHolder )
+{
+    MDW_EVENT locked;
+    locked.type = MDW_EVENT_TYPE::ITEM_LOCKED;
+    locked.item_id = wxS( "amp-board.kicad_sch" );
+    locked.client_identity = wxS( "sync-service" );
+    locked.from_this_client = true;
+
+    MDW_LOCK_TRACKER tracker;
+    tracker.ApplyEvent( locked );
+
+    MDW_LOCK_INFO info = tracker.Get( locked.item_id );
+
+    BOOST_CHECK( info.is_locked );
+    BOOST_CHECK( !info.locked_by_me );
+
+    // A holder named only by id is shown by that id
+    MDW_LOCK_INFO byId;
+    byId.is_locked = true;
+    byId.owner_id = wxS( "https://dave:qa-secret@cad.example/r" );
+    BOOST_CHECK( !MdwClaimHolder( byId ).Contains( wxS( "qa-secret" ) ) );
 }
 
 

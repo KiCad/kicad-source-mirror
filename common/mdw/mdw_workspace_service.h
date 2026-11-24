@@ -45,6 +45,7 @@
 
 #include <functional>
 #include <memory>
+#include <optional>
 
 #include <wx/string.h>
 
@@ -84,9 +85,10 @@ public:
     void ApplyLock( const wxString& aItemId, const MDW_LOCK_INFO& aLock, MDW_EVENT_TYPE aType,
                     const wxString& aOperationId );
 
-    /// Publish the local event for a completed operation, applying aApply only when it is accepted.
+    /// Publish the local event for a completed operation, carrying aLock, applying aApply only when it is accepted.
     void Emit( MDW_EVENT_TYPE aType, const wxString& aItemId, const wxString& aOperationId,
-               const std::function<void()>& aApply = nullptr );
+               const std::function<void()>& aApply = nullptr,
+               const std::optional<MDW_LOCK_INFO>& aLock = std::nullopt );
 
     /// Settle an operation that failed with aCode. Unless the backend may still have done it, its
     /// echo will never come.

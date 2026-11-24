@@ -32,9 +32,12 @@
 #ifndef MDW_EVENTS_H
 #define MDW_EVENTS_H
 
+#include <mdw/client/mdw_lock.h>
+
 #include <wx/string.h>
 #include <wx/datetime.h>
 #include <cstdint>
+#include <optional>
 
 /// Workspace state transitions. The workspace, checked-out and locks-changed values are raised by the client alone
 /// and have no kiapi.workspace.EventType; the rest are read from it by name
@@ -73,6 +76,8 @@ struct MDW_EVENT
     std::uint64_t  progress_done = 0;      ///< Set only for PROGRESS
     std::uint64_t  progress_total = 0;     ///< Set only for PROGRESS, 0 while unknown
     wxString       progress_phase;         ///< Set only for PROGRESS
+    std::optional<MDW_LOCK_INFO>    lock;    ///< The lock taken, or for ITEM_UNLOCKED the lock removed
+    std::optional<MDW_LOCK_RELEASE> release; ///< Who removed it, for ITEM_UNLOCKED only
     bool           from_this_client = false; ///< Set by the bus for this client's own operations
     std::uint64_t  seq = 0;
     wxDateTime     timestamp;

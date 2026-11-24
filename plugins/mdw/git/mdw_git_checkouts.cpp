@@ -548,7 +548,7 @@ MDW_GIT_HOLDER MdwGitHolder( const GIT_IDENTITY& aAuthor, const std::string& aUs
 
 
 MDW_GIT_CHECKOUTS::RESULT MDW_GIT_CHECKOUTS::Take( const std::string& aItemId, const MDW_GIT_HOLDER& aHolder,
-                                                   std::string* aCreated )
+                                                   std::string* aCreated, std::optional<MDW_GIT_CLAIM>* aTaken )
 {
     m_holder.reset();
 
@@ -557,12 +557,12 @@ MDW_GIT_CHECKOUTS::RESULT MDW_GIT_CHECKOUTS::Take( const std::string& aItemId, c
     if( !lock )
         return RESULT::BUSY;
 
-    return take( aItemId, aHolder, aCreated );
+    return take( aItemId, aHolder, aCreated, aTaken );
 }
 
 
 MDW_GIT_CHECKOUTS::RESULT MDW_GIT_CHECKOUTS::take( const std::string& aItemId, const MDW_GIT_HOLDER& aHolder,
-                                                   std::string* aCreated )
+                                                   std::string* aCreated, std::optional<MDW_GIT_CLAIM>* aTaken )
 {
     if( RESULT fetched = Refresh(); fetched != RESULT::OK )
         return fetched;
@@ -570,7 +570,12 @@ MDW_GIT_CHECKOUTS::RESULT MDW_GIT_CHECKOUTS::take( const std::string& aItemId, c
     std::optional<MDW_GIT_CLAIM> held = Find( aItemId );
 
     if( held && held->mine )
+    {
+        if( aTaken )
+            *aTaken = held;
+
         return RESULT::OK;
+    }
 
     if( held )
     {
@@ -580,11 +585,13 @@ MDW_GIT_CHECKOUTS::RESULT MDW_GIT_CHECKOUTS::take( const std::string& aItemId, c
         return RESULT::HELD_BY_OTHER;
     }
 
+    const std::int64_t since = static_cast<std::int64_t>( std::time( nullptr ) );
+
     nlohmann::json record = { { "owner", aHolder.owner },
                               { "user", aHolder.user },
                               { "email", aHolder.email },
                               { "host", wxGetHostName().utf8_string() },
-                              { "since", static_cast<std::int64_t>( std::time( nullptr ) ) },
+                              { "since", since },
                               { "item_id", aItemId },
                               { "token", MdwRandomToken() } };
 
@@ -627,6 +634,15 @@ MDW_GIT_CHECKOUTS::RESULT MDW_GIT_CHECKOUTS::take( const std::string& aItemId, c
 
         if( aCreated )
             *aCreated = oid;
+
+        // As read() would find it, but from what was pushed, since the tracking ref write above may have failed
+        if( aTaken )
+        {
+            *aTaken = MDW_GIT_CLAIM{
+                oid, aItemId, MdwValidUtf8( aHolder.owner ), MdwValidUtf8( holder ), MdwValidUtf8( aHolder.email ),
+                since, true
+            };
+        }
 
         return RESULT::OK;
     }

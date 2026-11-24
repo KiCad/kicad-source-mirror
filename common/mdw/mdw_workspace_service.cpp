@@ -127,7 +127,7 @@ void MDW_WORKSPACE_SERVICE::AbandonOperation( const wxString& aOperationId, MDW_
 
 
 void MDW_WORKSPACE_SERVICE::Emit( MDW_EVENT_TYPE aType, const wxString& aItemId, const wxString& aOperationId,
-                                  const std::function<void()>& aApply )
+                                  const std::function<void()>& aApply, const std::optional<MDW_LOCK_INFO>& aLock )
 {
     MDW_EVENT event;
     event.type = aType;
@@ -135,6 +135,7 @@ void MDW_WORKSPACE_SERVICE::Emit( MDW_EVENT_TYPE aType, const wxString& aItemId,
     event.item_id = aItemId;
     event.client_identity = m_clientIdentity;
     event.operation_id = aOperationId;
+    event.lock = aLock;
 
     m_bus->PublishLocal( event, aApply );
 }
@@ -143,11 +144,14 @@ void MDW_WORKSPACE_SERVICE::Emit( MDW_EVENT_TYPE aType, const wxString& aItemId,
 void MDW_WORKSPACE_SERVICE::ApplyLock( const wxString& aItemId, const MDW_LOCK_INFO& aLock, MDW_EVENT_TYPE aType,
                                        const wxString& aOperationId )
 {
-    Emit( aType, aItemId, aOperationId,
-          [&]()
-          {
-              m_locks->Set( aItemId, aLock );
-          } );
+    // This stands in for the backend's echo, whose ITEM_LOCKED names the holder
+    Emit(
+            aType, aItemId, aOperationId,
+            [&]()
+            {
+                m_locks->Set( aItemId, aLock );
+            },
+            aType == MDW_EVENT_TYPE::ITEM_LOCKED ? std::optional<MDW_LOCK_INFO>( aLock ) : std::nullopt );
 }
 
 

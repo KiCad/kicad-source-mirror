@@ -39,7 +39,6 @@
 #include <api/mdw/backend_revisions.pb.h>
 
 #include <git2.h>
-#include <nlohmann/json.hpp>
 
 #include <algorithm>
 #include <fstream>
@@ -654,35 +653,29 @@ ws::LockInfo lockInfoOf( const std::optional<MDW_GIT_CLAIM>& aClaim )
 }
 
 
-/// Every backend's lock event keys, so the tracker reads the owner a reply would give
-/// With aRelease the event says aLock went, and aRelease's keys say who removed it
+/// With aRelease the event says aLock went, and aRelease says who removed it
 ws::EventEnvelope claimEvent( const std::string& aWorkspaceId, const std::string& aItemId, const ws::LockInfo& aLock,
-                              const nlohmann::json& aRelease = nlohmann::json() )
+                              const std::optional<ws::LockRelease>& aRelease = std::nullopt )
 {
     ws::EventEnvelope event;
-    event.set_type( aLock.is_locked() && aRelease.is_null() ? ws::ET_ITEM_LOCKED : ws::ET_ITEM_UNLOCKED );
+    event.set_type( aLock.is_locked() && !aRelease ? ws::ET_ITEM_LOCKED : ws::ET_ITEM_UNLOCKED );
     event.set_workspace_id( aWorkspaceId );
     event.set_item_id( aItemId );
 
     if( !aLock.is_locked() )
         return event;
 
-    if( aRelease.is_null() )
+    if( !aRelease )
     {
         event.set_client_identity( aLock.owner_display_name().empty() ? aLock.owner_id() : aLock.owner_display_name() );
         event.set_timestamp_unix( aLock.lock_timestamp_unix() );
     }
 
-    nlohmann::json payload = { { "owner_id", aLock.owner_id() },
-                               { "owner_display_name", aLock.owner_display_name() },
-                               { "lock_timestamp_unix", aLock.lock_timestamp_unix() },
-                               { "locked_by_me", aLock.locked_by_me() },
-                               { "advisory", aLock.advisory() } };
+    *event.mutable_lock() = aLock;
 
-    if( aRelease.is_object() )
-        payload.update( aRelease );
+    if( aRelease )
+        *event.mutable_release() = *aRelease;
 
-    event.set_payload( payload.dump( -1, ' ', false, nlohmann::json::error_handler_t::replace ) );
     return event;
 }
 } // namespace
@@ -708,16 +701,19 @@ void MDW_GIT_BACKEND::publishClaimChanges( const std::vector<MDW_GIT_CHECKOUTS::
         const MDW_GIT_CLAIM& claim = change.claim;
         lock.set_locked_by_me( claim.mine || me.Is( claim.owner, claim.email ) );
 
-        // With no record its holder gave it up, unless this repository still recorded it as ours
-        nlohmann::json release = { { "released_by", claim.mine ? std::string() : claim.user },
-                                   { "released_by_me", !claim.mine && me.Is( claim.owner, claim.email ) },
-                                   { "reason", "" } };
+        ws::LockRelease release;
 
         if( change.release )
         {
-            release = { { "released_by", change.release->user },
-                        { "released_by_me", me.Is( change.release->owner, change.release->email ) },
-                        { "reason", change.release->reason } };
+            release.set_released_by( change.release->user );
+            release.set_released_by_me( me.Is( change.release->owner, change.release->email ) );
+            release.set_reason( change.release->reason );
+        }
+        else
+        {
+            // With no record its holder gave it up, unless this repository still recorded it as ours
+            release.set_released_by( claim.mine ? std::string() : claim.user );
+            release.set_released_by_me( !claim.mine && me.Is( claim.owner, claim.email ) );
         }
 
         m_publisher->Publish( claimEvent( workspaceId, claim.item, lock, release ) );
@@ -725,11 +721,20 @@ void MDW_GIT_BACKEND::publishClaimChanges( const std::vector<MDW_GIT_CHECKOUTS::
 }
 
 
-void MDW_GIT_BACKEND::echoClaim( const std::string& aItemId, const std::string& aOperationId )
+void MDW_GIT_BACKEND::echoClaim( const std::string& aItemId, const std::string& aOperationId,
+                                 const std::optional<ws::LockInfo>& aTaken )
 {
     // Without an id the host cannot match the echo to its request and would take our claim for a teammate's
     if( aOperationId.empty() )
         return;
+
+    // The claim read under the claims lock, which a later Find can miss while the tracking ref lags behind it
+    if( aTaken )
+    {
+        m_publisher->Publish( claimEvent( m_server.HelloContext().workspace().workspace_id(), aItemId, *aTaken ),
+                              aOperationId );
+        return;
+    }
 
     std::optional<MDW_GIT_CLAIM> claim = m_claims->Find( aItemId );
 
@@ -807,6 +812,26 @@ bool changesClaim( const mdw::CancelCheckoutRequest& )
 {
     return true;
 }
+
+
+/// The claim a successful request took, as its reply names it
+std::optional<ws::LockInfo> takenLock( const mdw::LockReply& aReply )
+{
+    return aReply.lock();
+}
+
+
+std::optional<ws::LockInfo> takenLock( const mdw::CheckoutReply& aReply )
+{
+    return aReply.item().lock();
+}
+
+
+template <typename REPLY>
+std::optional<ws::LockInfo> takenLock( const REPLY& )
+{
+    return std::nullopt;
+}
 } // namespace
 
 
@@ -818,7 +843,7 @@ auto MDW_GIT_BACKEND::echoes( FN aFn )
         ws::WorkspaceError error = aFn( aRequest, aReply );
 
         if( error.code() == ws::WE_OK && m_claims && m_publisher && changesClaim( aRequest ) )
-            echoClaim( aRequest.item_id(), aRequest.idempotency_id() );
+            echoClaim( aRequest.item_id(), aRequest.idempotency_id(), takenLock( aReply ) );
 
         return error;
     };
@@ -867,9 +892,10 @@ void MDW_GIT_BACKEND::registerAuthHandlers()
 }
 
 
-MDW_GIT_CHECKOUTS::RESULT MDW_GIT_BACKEND::takeClaim( const std::string& aItemId, std::string* aCreated )
+MDW_GIT_CHECKOUTS::RESULT MDW_GIT_BACKEND::takeClaim( const std::string& aItemId, std::string* aCreated,
+                                                      std::optional<MDW_GIT_CLAIM>* aTaken )
 {
-    MDW_GIT_CHECKOUTS::RESULT result = m_claims->Take( aItemId, holder( m_repo ), aCreated );
+    MDW_GIT_CHECKOUTS::RESULT result = m_claims->Take( aItemId, holder( m_repo ), aCreated, aTaken );
 
     // The claim reached the remote, so an outage the last poll met is over
     if( result == MDW_GIT_CHECKOUTS::RESULT::OK )
@@ -1016,6 +1042,8 @@ ws::WorkspaceError MDW_GIT_BACKEND::checkoutMember( const mdw::CheckoutRequest& 
     if( ws::WorkspaceError error = check(); error.code() != ws::WE_OK )
         return error;
 
+    std::optional<MDW_GIT_CLAIM> taken;
+
     if( aRequest.lock() )
     {
         if( !m_claims )
@@ -1023,8 +1051,11 @@ ws::WorkspaceError MDW_GIT_BACKEND::checkoutMember( const mdw::CheckoutRequest& 
 
         std::string created;
 
-        if( MDW_GIT_CHECKOUTS::RESULT result = takeClaim( id, &created ); result != MDW_GIT_CHECKOUTS::RESULT::OK )
+        if( MDW_GIT_CHECKOUTS::RESULT result = takeClaim( id, &created, &taken );
+            result != MDW_GIT_CHECKOUTS::RESULT::OK )
+        {
             return claimFailure( result );
+        }
 
         // Checked again, since the copy may have changed while the remote was asked
         if( ws::WorkspaceError error = check(); error.code() != ws::WE_OK )
@@ -1036,8 +1067,9 @@ ws::WorkspaceError MDW_GIT_BACKEND::checkoutMember( const mdw::CheckoutRequest& 
         }
     }
 
+    // A claim just taken is the one held, while without one the reply shows a teammate's
     if( m_claims )
-        *aReply.mutable_item()->mutable_lock() = lockInfoOf( m_claims->Find( id ) );
+        *aReply.mutable_item()->mutable_lock() = lockInfoOf( taken ? taken : m_claims->Find( id ) );
 
     aReply.set_local_path( path );
     return MdwOk();
@@ -1097,10 +1129,12 @@ void MDW_GIT_BACKEND::registerClaimHandlers()
                 if( !m_repo.IsTracked( aRequest.item_id() ) )
                     return MdwFail( ws::WE_ITEM_NOT_FOUND, "No such tracked file" );
 
-                if( RESULT result = takeClaim( aRequest.item_id() ); result != RESULT::OK )
+                std::optional<MDW_GIT_CLAIM> taken;
+
+                if( RESULT result = takeClaim( aRequest.item_id(), nullptr, &taken ); result != RESULT::OK )
                     return claimFailure( result );
 
-                *aReply.mutable_lock() = lockInfoOf( m_claims->Find( aRequest.item_id() ) );
+                *aReply.mutable_lock() = lockInfoOf( taken );
                 return MdwOk();
             } ) ) );
 
@@ -1581,14 +1615,15 @@ void MDW_GIT_BACKEND::registerItemHandlers()
                         return error;
                 }
 
-                std::string created;
+                std::string                  created;
+                std::optional<MDW_GIT_CLAIM> taken;
 
                 if( aRequest.lock() )
                 {
                     if( !m_claims )
                         return MdwFail( ws::WE_NOT_SUPPORTED, "The repository has no remote to share editing through" );
 
-                    if( MDW_GIT_CHECKOUTS::RESULT result = takeClaim( aRequest.item_id(), &created );
+                    if( MDW_GIT_CHECKOUTS::RESULT result = takeClaim( aRequest.item_id(), &created, &taken );
                         result != MDW_GIT_CHECKOUTS::RESULT::OK )
                     {
                         return claimFailure( result );
@@ -1607,15 +1642,9 @@ void MDW_GIT_BACKEND::registerItemHandlers()
 
                 *aReply.mutable_item() = itemInfo( aRequest.item_id() );
 
+                // The same claim the echo announces, since a reply arriving first stands in for it
                 if( aRequest.lock() )
-                {
-                    const MDW_GIT_HOLDER by = holder( repo );
-                    ws::LockInfo*        lock = aReply.mutable_item()->mutable_lock();
-                    lock->set_is_locked( true );
-                    lock->set_owner_id( by.owner );
-                    lock->set_owner_display_name( by.user );
-                    lock->set_locked_by_me( true );
-                }
+                    *aReply.mutable_item()->mutable_lock() = lockInfoOf( taken );
 
                 // The working tree is already the local copy unless the caller asked for it elsewhere
                 if( target.empty() )

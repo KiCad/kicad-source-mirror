@@ -62,8 +62,8 @@ public:
     /// Read free items as free from now on, for a backend whose events are its only report of locks.
     void TrustEvents();
 
-    /// Fold an accepted backend lock or unlock event into the tracked state. A lock event's
-    /// payload, when it parses, names the owner; otherwise the envelope's client identity does.
+    /// Fold an accepted backend lock or unlock event into the tracked state. A lock event without its lock names no
+    /// holder, and never this user.
     void ApplyEvent( const MDW_EVENT& aEvent );
 
 private:

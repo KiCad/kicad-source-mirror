@@ -238,6 +238,35 @@ BOOST_AUTO_TEST_CASE( UnlistedLocksAreKnownFromEvents )
 }
 
 
+// A reply that overtakes its echo suppresses it, so the local event must name the holder the echo would have
+BOOST_AUTO_TEST_CASE( LocalLockEventNamesItsHolder )
+{
+    auto                  bus = std::make_shared<MDW_EVENT_BUS>();
+    MDW_WORKSPACE_SERVICE service( nullptr, bus, std::make_shared<MDW_LOCK_TRACKER>(),
+                                   std::make_shared<MDW_DIRTY_TRACKER>(), wxS( "project" ), wxS( "carol" ) );
+
+    std::promise<MDW_EVENT> delivered;
+    MDW_SUBSCRIPTION        subscription = bus->Subscribe(
+            [&]( const MDW_EVENT& aEvent )
+            {
+                delivered.set_value( aEvent );
+            } );
+
+    MDW_LOCK_INFO lock;
+    lock.is_locked = true;
+    lock.locked_by_me = true;
+
+    service.ApplyLock( wxS( "board.kicad_sch" ), lock, MDW_EVENT_TYPE::ITEM_LOCKED, wxS( "op-1" ) );
+
+    std::future<MDW_EVENT> event = delivered.get_future();
+    BOOST_REQUIRE( event.wait_for( std::chrono::seconds( 10 ) ) == std::future_status::ready );
+
+    MDW_EVENT locked = event.get();
+    BOOST_REQUIRE( locked.lock );
+    BOOST_CHECK( locked.lock->locked_by_me );
+}
+
+
 // A backend that mints a fresh token for every page must not hold the session worker forever
 BOOST_AUTO_TEST_CASE( EndlessLockPagesEndTheRefresh )
 {
