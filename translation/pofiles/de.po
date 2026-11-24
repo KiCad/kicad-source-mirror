@@ -35,7 +35,7 @@ msgstr ""
 "Project-Id-Version: KiCad i18n Deutsch\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:00-0700\n"
-"PO-Revision-Date: 2026-11-24 05:40+0000\n"
+"PO-Revision-Date: 2026-11-25 09:38+0000\n"
 "Last-Translator: \"Pferd O.\" <pferdob@users.noreply.hosted.weblate.org>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/kicad/v10/de/>\n"
 "Language: de\n"
@@ -604,7 +604,7 @@ msgstr "3D-Modelle von unbestimmten Bauteilen anzeigen"
 
 #: 3d-viewer/3d_viewer/tools/eda_3d_actions.cpp:334
 msgid "Show 3D models for 'unspecified' type footprints"
-msgstr "3D-Modelle für unbestimmte Footprinttypen anzeigen"
+msgstr "3D-Modelle von Footprints mit unbestimmtem Typ anzeigen"
 
 #: 3d-viewer/3d_viewer/tools/eda_3d_actions.cpp:342
 msgid "Show 3D Models not in POS File"
@@ -1620,7 +1620,7 @@ msgstr "Verteilungsfaktor in %"
 
 #: 3d-viewer/dialogs/panel_3D_raytracing_options_base.cpp:65
 msgid "Recursion Level"
-msgstr "Rekursionsstufe"
+msgstr "Rekursionstiefe"
 
 #: 3d-viewer/dialogs/panel_3D_raytracing_options_base.cpp:69
 msgid "Shadows:"
@@ -4390,7 +4390,7 @@ msgstr ""
 msgid ""
 "Explorer command with mandatory '%s' suffix after last entered character."
 msgstr ""
-"Explorerkommando mit obligatorischem \"%s\" Suffix nach dem letzten "
+"Explorerkommando mit obligatorischem Suffix \"%s\" nach dem letzten "
 "eingegebenen Zeichen."
 
 #: common/dialogs/panel_common_settings.cpp:417
@@ -5845,7 +5845,7 @@ msgstr "Pfad zum Python-Interpreter:"
 
 #: common/dialogs/panel_plugin_settings_base.cpp:59
 msgid "Select the path to a Python interpreter"
-msgstr "Pfad zum Pythoninterpreter wählen"
+msgstr "Pfad zum Python-Interpreter wählen"
 
 #: common/dialogs/panel_plugin_settings_base.cpp:59
 msgid "*.*"
@@ -9131,7 +9131,7 @@ msgstr "Rettung"
 #: common/layer_id.cpp:72 eeschema/widgets/panel_sch_selection_filter.cpp:233
 #: eeschema/widgets/panel_sch_selection_filter_base.cpp:41
 msgid "Wires"
-msgstr "Elektr. Verbindungen"
+msgstr "Verbindungen"
 
 #: common/layer_id.cpp:73
 msgid "Buses"
@@ -9230,7 +9230,7 @@ msgstr "Schaltplanränder"
 
 #: common/layer_id.cpp:95
 msgid "Sheet backgrounds"
-msgstr "Schaltplanhintergründe"
+msgstr "Schaltplanblatthintergründe"
 
 #: common/layer_id.cpp:96
 msgid "Sheet names"
@@ -12499,7 +12499,7 @@ msgstr "CvPcb-Warnung"
 #: cvpcb/cvpcb_mainframe.cpp:73 cvpcb/cvpcb_mainframe.cpp:88
 #: cvpcb/menubar.cpp:51
 msgid "Assign Footprints"
-msgstr "Bauteilfootprints zuweisen"
+msgstr "Footprints zuweisen"
 
 #: cvpcb/cvpcb_mainframe.cpp:123 pcbnew/dialogs/panel_fp_lib_table.cpp:1008
 msgid "Footprint Libraries"
@@ -13006,7 +13006,7 @@ msgstr "Hervorgehobenes Netz:"
 
 #: eeschema/dialogs/dialog_annotate.cpp:112
 msgid "Annotation Messages:"
-msgstr "Annotierungsmeldungen:"
+msgstr "Annotationsmeldungen:"
 
 #: eeschema/dialogs/dialog_annotate.cpp:115
 #: eeschema/dialogs/dialog_annotate.cpp:260
@@ -15411,7 +15411,7 @@ msgstr "Pinname-Text anzeigen"
 
 #: eeschema/dialogs/dialog_lib_new_symbol_base.cpp:147
 msgid "Pin name inside"
-msgstr "Innenseitiger Pinname"
+msgstr "Pinname innen"
 
 #: eeschema/dialogs/dialog_lib_new_symbol_base.h:82
 #: eeschema/symbol_editor/symbol_editor.cpp:355
@@ -16511,7 +16511,7 @@ msgstr "Stücklistenvoreinstellungen"
 
 #: eeschema/dialogs/dialog_sch_import_settings_base.cpp:60
 msgid "BOM format presets"
-msgstr "Stücklistenformatvoreinstellungen"
+msgstr "Stücklistenformat-Voreinstellungen"
 
 #: eeschema/dialogs/dialog_sch_import_settings_base.cpp:63
 #: pcbnew/dialogs/dialog_import_settings_base.cpp:90
@@ -16683,7 +16683,7 @@ msgstr "Nicht füllen"
 
 #: eeschema/dialogs/dialog_shape_properties_base.cpp:199
 msgid "Fill with body outline color"
-msgstr "Mit Körper-Umrandungsfarbe füllen"
+msgstr "Mit Körperumrissfarbe füllen"
 
 #: eeschema/dialogs/dialog_shape_properties_base.cpp:202
 msgid "Fill with body background color"
@@ -16727,7 +16727,7 @@ msgstr "Einen relativen Pfad für Schaltplanblatt-Datei verwenden?"
 
 #: eeschema/dialogs/dialog_sheet_properties.cpp:328
 msgid "Sheet File Path"
-msgstr "Dateipfad des Schaltplanblattes"
+msgstr "Dateipfad des Schaltplanblatts"
 
 #: eeschema/dialogs/dialog_sheet_properties.cpp:331
 msgid ""
@@ -16974,7 +16974,7 @@ msgstr "Endzeit:"
 
 #: eeschema/dialogs/dialog_sim_command_base.cpp:275
 msgid "Initial time:"
-msgstr "Initialzeit:"
+msgstr "Startzeit:"
 
 #: eeschema/dialogs/dialog_sim_command_base.cpp:286
 msgid "(optional; default 0)"
@@ -17652,7 +17652,7 @@ msgstr "Designvariante kopieren"
 
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:3000
 msgid "Cannot edit the default variant description."
-msgstr "Die Standardvariantenbeschreibung kann nicht bearbeitet werden."
+msgstr "Die Beschreibung der Standardvariante kann nicht bearbeitet werden."
 
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:3008
 #: eeschema/sch_edit_frame.cpp:3101
@@ -18295,7 +18295,7 @@ msgstr "Stücklisten-Voreinstellungen"
 
 #: eeschema/dialogs/panel_bom_presets_base.cpp:63
 msgid "Bill of Materials Formatting Presets"
-msgstr "Stücklisten-Formatvoreinstellungen"
+msgstr "Stücklistenformat-Voreinstellungen"
 
 #: eeschema/dialogs/panel_eeschema_annotation_options_base.cpp:30
 msgid "Symbol unit notation:"
@@ -18485,7 +18485,7 @@ msgstr "Netzklassenfarbe hervorheben"
 
 #: eeschema/dialogs/panel_eeschema_display_options_base.cpp:219
 msgid "Color highlight thickness:"
-msgstr "Farb-Hervorhebungsbreite:"
+msgstr "Farb-Hervorhebungsdicke:"
 
 #: eeschema/dialogs/panel_eeschema_display_options_base.cpp:227
 msgid "Color highlight opacity:"
@@ -18686,7 +18686,7 @@ msgstr "Autop&latzierung darf Ausrichtung von Feldern ändern"
 
 #: eeschema/dialogs/panel_eeschema_editing_options_base.cpp:297
 msgid "Al&ways align autoplaced fields to the 50 mil grid"
-msgstr "Autoplatzierte Felder i&mmer am Raster 50 mil ausrichten"
+msgstr "Automatisch platzierte Felder i&mmer am 50-mil-Raster ausrichten"
 
 #: eeschema/dialogs/panel_eeschema_editing_options_base.cpp:306
 #: eeschema/dialogs/panel_sym_editing_options_base.cpp:101
@@ -18780,7 +18780,7 @@ msgstr "Überstrich-Versatz:"
 
 #: eeschema/dialogs/panel_setup_formatting_base.cpp:55
 msgid "Label offset ratio:"
-msgstr "Bezeichnerversatz-Verhältnis:"
+msgstr "Bezeichner-Versatz:"
 
 #: eeschema/dialogs/panel_setup_formatting_base.cpp:57
 #: eeschema/dialogs/panel_setup_formatting_base.cpp:62
@@ -19299,8 +19299,8 @@ msgid ""
 "Warning: schematic has annotation errors, please use the schematic editor to "
 "fix them\n"
 msgstr ""
-"Warnung: Schaltplan hat Annotationsfehler, die mit dem Schaltplaneditor "
-"behoben werden müssen\n"
+"Warnung: Schaltplan enthält Annotationsfehler. Bitte beheben Sie diese "
+"mithilfe des Schaltplaneditors\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:455
 #: eeschema/eeschema_jobs_handler.cpp:582
@@ -20947,7 +20947,7 @@ msgstr "Konnte nicht auf Symbolbibliothek-Verwaltung zugreifen."
 #: eeschema/remote_symbol_import_job.cpp:323
 #: eeschema/remote_symbol_import_utils.cpp:329
 msgid "Unable to access the KiCad symbol plugin."
-msgstr "Konnte nicht auf KiCad Symbolplugin zugreifen."
+msgstr "Konnte nicht auf das KiCad-Symbolplugin zugreifen."
 
 #: eeschema/remote_symbol_import_job.cpp:332
 #, c-format
@@ -21268,7 +21268,7 @@ msgstr "[Schreibgeschützt]"
 #: eeschema/sch_edit_frame.cpp:1856 eeschema/sim/simulator_frame.cpp:354
 #: pcbnew/footprint_edit_frame.cpp:1128 pcbnew/pcb_edit_frame.cpp:2144
 msgid "[Unsaved]"
-msgstr "[Ungespeichert]"
+msgstr "[Nicht gespeichert]"
 
 #: eeschema/sch_edit_frame.cpp:1860
 msgid "[no schematic loaded]"
@@ -22855,7 +22855,7 @@ msgstr "Bézierkurve, %d Punkte"
 
 #: eeschema/sch_shape.cpp:549
 msgid "Body outline color"
-msgstr "Körper-Umrandungsfarbe"
+msgstr "Körperumrissfarbe"
 
 #: eeschema/sch_shape.cpp:550
 msgid "Body background color"
@@ -23012,7 +23012,7 @@ msgstr "Kopfzeilenrand"
 #: eeschema/sch_table.cpp:564 pcbnew/pcb_table.cpp:970
 #: pcbnew/pcb_tablecell.cpp:345 pcbnew/pcb_textbox.cpp:883
 msgid "Border Style"
-msgstr "Umrandungsstil"
+msgstr "Rahmenstil"
 
 #: eeschema/sch_table.cpp:572 pcbnew/pcb_table.cpp:978
 msgid "Row Separators"
@@ -23875,16 +23875,16 @@ msgstr ""
 "<p><b>Pin-Funktionen:</b> Automatisch die richtige Platzierung der Einheit "
 "finden. Bei Symbolen mit mehreren Einheiten funktionieren Funktionen wie "
 "<samp>NET_NAME(pin)</samp> auch dann, wenn sich der Pin in einer anderen "
-"Einheit als der auf dem aktuellen Schaltplanblatt befindet.\n"
+"Einheit als der auf dem aktuellen Schaltplanblatt befindet.</p>\n"
 "<p><b>Tabellenzellreferenzen:</b> Die Funktion <samp>CELL()</samp> "
 "funktioniert nur in Tabellenzellen. Verwenden Sie <samp>${CELL(\"A0\")}</"
 "samp> oder <samp>${CELL(row, col)}</samp>, um auf andere Zellen in derselben "
 "Tabelle zu verweisen. Zeilen- und Spaltennummern beginnen bei 0 (A0 "
 "entspricht der ersten Zeile, erste Spalte). CELL gibt den ausgewerteten/"
-"angezeigten Wert zurück, nicht den ursprünglichen Text der Zelle.\n"
+"angezeigten Wert zurück, nicht den ursprünglichen Text der Zelle.</p>\n"
 "<p><b>Verschachtelte Variablen:</b> Variablen können andere Variablen "
 "enthalten. Innere Variablen werden zuerst aufgelöst. Tiefst mögliche "
-"Verschachtelung: 6 Ebenen.\n"
+"Verschachtelung: 6 Ebenen.</p>\n"
 "<p><b>Fehlermeldungen:</b></p>\n"
 "<ul>\n"
 "<li><samp>&lt;NICHT AUFGELÖST: Symbol&gt;</samp> – Variable oder Funktion "
@@ -24053,13 +24053,12 @@ msgid ""
 "\n"
 "Do you wish to continue?"
 msgstr ""
-"Die geladene Schaltplandatei enthält ein hierarchisches Schaltplanblatt in "
-"einem älteren  Dateiformat, in dem die Daten von Symbolinstanzen "
-"ausschließlich im Stammblatt hinterlegt waren.  Beim Öffnen dieser Datei "
-"werden alle darin enthaltenen Symbole auf die Standard-Instanzeinstellungen "
-"oder die Bibliothekssymbol-Einstellungen zurückfallen.  Um das Problem zu "
-"lösen, wird empfohlen, das Projekt, das die zu öffnende Datei verwendet, zu "
-"öffnen und den Schaltplan im aktuellen Dateiformat abzuspeichern.\n"
+"Die geladene Schaltplandatei enthält hierarchische Schaltplanblätter aus "
+"einer älteren Dateiversion, wodurch Daten von Symbolinstanzen fehlen. Dies "
+"führt dazu, dass alle Symbole im geladenen Schaltplan entweder die Standard-"
+"Instanzeinstellungen verwenden oder auf die Bibliothekssymbol-Einstellungen "
+"zurückfallen. Das Laden des Projekts, das diese Schaltplandatei verwendet, "
+"und das Speichern in der aktuellen Dateiversion behebt dieses Problem.\n"
 "\n"
 "Möchten Sie fortfahren?"
 
@@ -24429,7 +24428,7 @@ msgstr " Untermodelle werden derzeit nicht unterstützt."
 #: eeschema/sim/kibis/ibis_parser.cpp:801
 msgid "Triggered mode dynamic clamp submodels are not yet supported."
 msgstr ""
-"Triggergesteuerte dynamische clamp-Untermodelle werden noch nicht "
+"Triggergesteuerte dynamische Clamp-Untermodelle werden noch nicht "
 "unterstützt."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:813
@@ -26858,7 +26857,7 @@ msgstr "Knotenpunkte einfügen"
 
 #: eeschema/tools/sch_actions.cpp:542
 msgid "Place Wire to Bus Entries"
-msgstr "Elektr. Verbindung zu Buseingang einfügen"
+msgstr "Buseingänge für Verbindungen einfügen"
 
 #: eeschema/tools/sch_actions.cpp:553
 msgid "Place Net Labels"
@@ -27071,7 +27070,7 @@ msgstr "Felder automatisch anordnen"
 msgid ""
 "Runs the automatic placement algorithm on the symbol's (or sheet's) fields"
 msgstr ""
-"Automatischen Platzierungsalgorithmus für Symbol- oder Schaltplanfelder "
+"Automatischen Platzierungsalgorithmus für Symbol- oder Schaltplanblattfelder "
 "ausführen"
 
 #: eeschema/tools/sch_actions.cpp:872
@@ -27561,7 +27560,7 @@ msgstr "Alternative Pin-Icons anzeigen"
 
 #: eeschema/tools/sch_actions.cpp:1338
 msgid "Show indicator icons for pins with alternate modes"
-msgstr "Indikatorsymbole für Pins mit alternativen Modi anzeigen"
+msgstr "Indikatoricons für Pins mit alternativen Modi anzeigen"
 
 #: eeschema/tools/sch_actions.cpp:1344 eeschema/tools/sch_actions.cpp:1353
 #: eeschema/tools/sch_actions.cpp:1362 eeschema/tools/sch_actions.cpp:1372
@@ -27681,7 +27680,7 @@ msgstr "Hierarchienavigator"
 
 #: eeschema/tools/sch_actions.cpp:1472
 msgid "Show/hide the schematic sheet hierarchy navigator"
-msgstr "Schaltplanblatthierarchie-Navigation ein-/ausblenden"
+msgstr "Schaltplanblatt-Hierarchienavigator ein-/ausblenden"
 
 #: eeschema/tools/sch_actions.cpp:1485
 #: eeschema/tools/sch_line_wire_bus_tool.cpp:839
@@ -27918,7 +27917,7 @@ msgstr "Messpunkt hinzufügen ..."
 
 #: eeschema/tools/sch_actions.cpp:1754
 msgid "Add a simulator probe"
-msgstr "Simulator-Tastkopf hinzufügen"
+msgstr "Simulatormesspunkt hinzufügen"
 
 #: eeschema/tools/sch_actions.cpp:1761
 msgid "Add Tuned Value..."
@@ -29465,8 +29464,8 @@ msgid ""
 "Display flashed items (items drawn using standard or macro apertures) in "
 "outlines mode"
 msgstr ""
-"Zeige hervorgehobene Elemente (mit Standard- oder Makroblende gezeichnete "
-"Elemente) im Umrissmodus"
+"Ausgefüllte Elemente (mit Standard- oder Makroblenden gezeichnete Elemente) "
+"als Umriss darstellen"
 
 #: gerbview/dialogs/panel_gerbview_display_options_base.cpp:65
 msgid "Sketch lines"
@@ -29864,7 +29863,7 @@ msgstr "Netz:"
 #: gerbview/gerber_draw_item.cpp:753
 #, c-format
 msgid "Cmp: %s  Pad: %s"
-msgstr "Komp: %s; Pad: %s"
+msgstr "Komp: %s  Pad: %s"
 
 #: gerbview/gerber_draw_item.cpp:759
 #, c-format
@@ -34999,16 +34998,16 @@ msgid ""
 "PD4: Continuous conductivity occurs due to conductive dust, rain, ..."
 msgstr ""
 "PD1: Es tritt keine Verschmutzung oder nur trockene, nicht leitfähige "
-"Verschmutzung auf.\n"
+"Verschmutzung auf\n"
 "\n"
-"PD2: Es tritt nichtleitende Verschmutzung auf, die durch gelegentliches "
-"Kondenswasser leitfähig werden könnte.\n"
+"PD2: Es tritt nur nicht leitfähige Verschmutzung auf. Betauung kann "
+"auftreten.\n"
 "\n"
 "PD3: Es tritt leitfähige Verschmutzung oder nicht leitfähige Verschmutzung "
 "auf, die durch zu erwartende Betauung leitfähig wird.\n"
 "\n"
-"PD4: Es tritt dauerhafte leitfähige Verschmutzung auf, z.B. durch "
-"leitfähigen Staub, Regen, ..."
+"PD4: Es tritt dauerhafte Leitfähigkeit auf, z.B. durch leitfähigen Staub, "
+"Regen, ..."
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:185
 msgid "PD1"
@@ -37858,8 +37857,8 @@ msgstr "Bauteil %s hat %d Pads, aber das in Frage kommende Bauteil %s hat %d."
 msgid ""
 "Reference prefix mismatch: %s uses prefix '%s' but candidate %s uses '%s'."
 msgstr ""
-"Bezeichnerpräfix stimmt nicht überein: %s nutzt \"%s\", aber das in Frage "
-"kommende Bauteil %s nutzt \"%s\"."
+"Referenzpräfix stimmt nicht überein: %s nutzt das Präfix \"%s\", aber das in "
+"Frage kommende Bauteil %s nutzt \"%s\"."
 
 #: pcbnew/connectivity/topo_match.cpp:1187
 #: pcbnew/connectivity/topo_match.cpp:1190
@@ -49484,7 +49483,8 @@ msgstr "Pad fehlt Netz gemäß Schaltplan (%s)"
 #: pcbnew/drc/drc_test_provider_schematic_parity.cpp:312
 #, c-format
 msgid "Pad net (%s) doesn't match net given by schematic (%s)"
-msgstr "Das Padnetz (%s) stimmt nicht mit dem Schaltplannetz (%s) überein"
+msgstr ""
+"Das Padnetz (%s) stimmt nicht mit dem Netz gemäß Schaltplan (%s) überein"
 
 #: pcbnew/drc/drc_test_provider_schematic_parity.cpp:345
 #, c-format
@@ -57609,7 +57609,7 @@ msgstr "Linien abfasen"
 
 #: pcbnew/tools/edit_tool.cpp:1557
 msgid "Chamfer setback:"
-msgstr "Fasenabsenkung:"
+msgstr "Abfasungsabstand:"
 
 #: pcbnew/tools/edit_tool.cpp:1653
 msgid "Exactly two lines must be selected to extend them."
