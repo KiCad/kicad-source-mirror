@@ -16,7 +16,7 @@ msgstr ""
 "Project-Id-Version: kicad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:00-0700\n"
-"PO-Revision-Date: 2026-11-24 10:32+0000\n"
+"PO-Revision-Date: 2026-11-25 09:38+0000\n"
 "Last-Translator: 2tama3 <2tama3@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/kicad/v10/ja/>\n"
 "Language: ja\n"
@@ -31094,7 +31094,7 @@ msgstr "基板ファイルのフォーマットを最新形式にアップグレ
 
 #: kicad/cli/command_pcb_upgrade.cpp:34
 msgid "Forces the board file to be resaved regardless of versioning"
-msgstr "バージョンに関係なく基板ファイルを強制的に再保存します"
+msgstr "版数に関係なく基板ファイルを強制的に再保存します"
 
 #: kicad/cli/command_sch.h:31
 msgid "Schematics"
