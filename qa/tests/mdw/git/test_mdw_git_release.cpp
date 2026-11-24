@@ -1731,6 +1731,23 @@ BOOST_FIXTURE_TEST_CASE( CommentCannotNameAReformattedMember, ONE_LIBRARIAN )
 }
 
 
+// A check-in that names nothing is refused rather than read as every change
+BOOST_FIXTURE_TEST_CASE( CheckInWithNoScopeIsRefused, ONE_LIBRARIAN )
+{
+    edit( m_alice.Copy() / LIBRARY, "Inductor", "Inductor, 10uH" );
+
+    mdw::CheckInSharedLibraryRequest request = checkInWhole( m_alice, {} );
+    mdw::CheckInSharedLibraryReply   reply;
+
+    BOOST_CHECK( m_alice.backend->CallSync( request, reply, 30000 ).error == MDW_ERROR_CODE::INVALID_PARAMETER );
+
+    request.set_all_changed( true );
+    request.set_idempotency_id( "all-changed" );
+    BOOST_REQUIRE( m_alice.backend->CallSync( request, reply, 30000 ).IsOk() );
+    BOOST_CHECK( headText( m_alice.Copy(), LIBRARY ).find( "Inductor, 10uH" ) != std::string::npos );
+}
+
+
 // History trusts a format upgrade to revise no symbol, so one that adds a symbol is refused
 BOOST_FIXTURE_TEST_CASE( FormatUpgradeRefusesAnAddedSymbol, REFORMATTED_ICS )
 {

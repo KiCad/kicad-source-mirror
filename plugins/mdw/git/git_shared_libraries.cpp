@@ -4138,6 +4138,12 @@ void MDW_GIT_SHARED_LIBRARIES::Register()
                 if( locator().empty() )
                     return noLibrarySource();
 
+                const bool named = !aRequest.item_ids().empty() || !aRequest.whole_files().empty();
+
+                // A request that lost its list must not read as every change
+                if( named == aRequest.all_changed() )
+                    return MdwFail( ws::WE_INVALID_PARAMETER, "A check-in names its members or sets all_changed" );
+
                 if( !IsCopy( aRequest.local_root() ) )
                     return MdwFail( ws::WE_INVALID_PARAMETER, aRequest.local_root() + " is not a copy of this source" );
 
@@ -4228,8 +4234,7 @@ void MDW_GIT_SHARED_LIBRARIES::Register()
                     }
                 }
 
-                // Files named whole are all the caller asks for, so no member is added to them
-                if( wanted.empty() && aRequest.whole_files().empty() )
+                if( aRequest.all_changed() )
                 {
                     std::set<std::string> ids;
 

@@ -221,8 +221,9 @@ message MemberResult
 /*
  * Check in the local changes under local_root, which is the binding's
  * local_root or a copy Materialize or Update wrote. Any other directory fails
- * with WE_INVALID_PARAMETER and checks in nothing. Empty item_ids means every
- * changed member, unless whole_files names files, which are then all it asks for.
+ * with WE_INVALID_PARAMETER and checks in nothing. The request names what it
+ * checks in, through item_ids or whole_files, or sets all_changed for every
+ * changed member; both or neither fails with WE_INVALID_PARAMETER.
  * item_ids may hold provisional ids from ListLocalChanges; an
  * expired one fails in its own MemberResult with WE_ITEM_NOT_FOUND, after any
  * idempotent replay. A new member gets its item here. Each member answers on
@@ -242,6 +243,7 @@ message CheckInSharedLibraryRequest
   // whole_files only reformat members that stay where they are, as a file format upgrade does, so the commit
   // revises no member and may reformat released ones. The caller vouches for each member, and item_ids is empty
   bool                format_upgrade = 6;
+  bool                all_changed    = 7; // Every changed member; item_ids and whole_files are empty
 }
 
 // A whole file the check-in left out, and a sentence saying why
