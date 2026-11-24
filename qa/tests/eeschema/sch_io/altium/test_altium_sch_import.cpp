@@ -548,4 +548,23 @@ BOOST_AUTO_TEST_CASE( Issue26131_AutomaticScopeJoinsLabelsAcrossSheets )
 }
 
 
+// A reused importer must not free the previous schematic's root sheet
+BOOST_AUTO_TEST_CASE( ReusedImporterLeavesPreviousRootAlone )
+{
+    SCH_IO_ALTIUM plugin;
+    plugin.SetReporter( &NULL_REPORTER::GetInstance() );
+
+    BOOST_REQUIRE( plugin.LoadSchematicFile( eDPAdapterDataFile( "power.SchDoc" ), &m_schematic ) );
+
+    SCHEMATIC second( nullptr );
+    second.SetProject( &m_settingsManager.Prj() );
+    second.Reset();
+
+    BOOST_REQUIRE( plugin.LoadSchematicFile( eDPAdapterDataFile( "it6251_core.SchDoc" ), &second ) );
+
+    m_schematic.Reset();
+    second.Reset();
+}
+
+
 BOOST_AUTO_TEST_SUITE_END()
