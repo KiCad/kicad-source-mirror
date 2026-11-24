@@ -494,14 +494,27 @@ enum WorkspaceErrorCode
 }
 
 /**
+ * What a credential field holds, which decides how a client asks for it and
+ * keeps it. A client reads AFK_UNKNOWN or a kind it does not know as
+ * AFK_SECRET, so the value is never shown or stored in clear.
+ */
+enum AuthFieldKind
+{
+  AFK_UNKNOWN  = 0;
+  AFK_TEXT     = 1; // Shown as typed, such as a user name
+  AFK_SECRET   = 2; // Never shown or stored in clear, such as a password
+  AFK_KEY_FILE = 3; // The path of the private key the project chose for its connection; only the first is filled
+}
+
+/**
  * One field of a credential form.
  */
 message AuthField
 {
-  string field_id     = 1; // The key in Credentials.fields
-  string display_name = 2;
-  bool   secret       = 3;
-  bool   required     = 4;
+  string        field_id     = 1; // The key in Credentials.fields
+  string        display_name = 2;
+  AuthFieldKind kind         = 3;
+  bool          required     = 4;
 }
 
 /**

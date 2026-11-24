@@ -535,20 +535,18 @@ MDW_RESULT MDW_SESSION::authenticate( const MDW_TYPED_CREDENTIALS& aCredentials,
         return MDW_RESULT::Fail( MDW_ERROR_CODE::BACKEND_LOST );
 
     MDW_TYPED_CREDENTIALS sent = aCredentials;
-    const wxString        keyField = wxS( "ssh_key_path" );
 
     {
         std::lock_guard<std::mutex> lock( m_statusMutex );
 
         // Rides along with every login rather than living in the store, so a refusal never marks it
-        if( !m_keyFile.IsEmpty() && backend->AuthChallenge() && !sent.fields.contains( keyField )
-            && std::ranges::any_of( backend->AuthChallenge()->fields,
-                                    [&]( const MDW_AUTH_FIELD& aField )
-                                    {
-                                        return aField.field_id == keyField;
-                                    } ) )
+        if( !m_keyFile.IsEmpty() && backend->AuthChallenge() )
         {
-            sent.fields[keyField] = m_keyFile;
+            const std::vector<MDW_AUTH_FIELD>& fields = backend->AuthChallenge()->fields;
+            auto key = std::ranges::find( fields, MDW_AUTH_FIELD_KIND::KEY_FILE, &MDW_AUTH_FIELD::kind );
+
+            if( key != fields.end() )
+                sent.fields.try_emplace( key->field_id, m_keyFile );
         }
     }
 

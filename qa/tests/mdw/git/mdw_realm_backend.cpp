@@ -76,8 +76,13 @@ int main( int argc, char** argv )
 
             challenge.set_realm( realm ? realm : "" );
 
+            // A name of its own, so the client finds the key field by its kind
             if( std::getenv( "QA_MDW_KEY_FILE" ) )
-                challenge.add_fields()->set_field_id( "ssh_key_path" );
+            {
+                kiapi::workspace::AuthField* key = challenge.add_fields();
+                key->set_field_id( "identity_file" );
+                key->set_kind( kiapi::workspace::AFK_KEY_FILE );
+            }
 
             return challenge;
         };
@@ -216,7 +221,7 @@ int main( int argc, char** argv )
 
                 const auto& fields = aRequest.credentials().fields();
                 auto        password = fields.find( "password" );
-                auto        key = fields.find( "ssh_key_path" );
+                auto        key = fields.find( "identity_file" );
                 const char* keyFile = std::getenv( "QA_MDW_KEY_FILE" );
 
                 signedIn = ( password != fields.end() && !password->second.empty() )

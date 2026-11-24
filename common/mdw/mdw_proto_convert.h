@@ -582,6 +582,24 @@ inline void MdwToProto( kiapi::workspace::HostKey* aOut, const MDW_HOST_KEY& aKe
 }
 
 
+inline MDW_AUTH_FIELD_KIND MdwFromProto( kiapi::workspace::AuthFieldKind aKind )
+{
+    switch( aKind )
+    {
+    case kiapi::workspace::AFK_TEXT:      return MDW_AUTH_FIELD_KIND::TEXT;
+    case kiapi::workspace::AFK_KEY_FILE:  return MDW_AUTH_FIELD_KIND::KEY_FILE;
+    default:                              return MDW_AUTH_FIELD_KIND::SECRET;
+    }
+}
+
+
+inline MDW_AUTH_FIELD MdwToStruct( const kiapi::workspace::AuthField& aProto )
+{
+    return { MdwFromUtf8( aProto.field_id() ), MdwScrubBackendText( MdwFromUtf8( aProto.display_name() ) ),
+             MdwFromProto( aProto.kind() ), aProto.required() };
+}
+
+
 inline MDW_AUTH_CHALLENGE MdwToStruct( const kiapi::workspace::AuthChallenge& aProto )
 {
     MDW_AUTH_CHALLENGE challenge;
@@ -589,10 +607,7 @@ inline MDW_AUTH_CHALLENGE MdwToStruct( const kiapi::workspace::AuthChallenge& aP
     challenge.username_hint = MdwFromUtf8( aProto.username_hint() );
 
     for( const kiapi::workspace::AuthField& field : aProto.fields() )
-    {
-        challenge.fields.push_back( { MdwFromUtf8( field.field_id() ), MdwFromUtf8( field.display_name() ),
-                                      field.secret(), field.required() } );
-    }
+        challenge.fields.push_back( MdwToStruct( field ) );
 
     return challenge;
 }

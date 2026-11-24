@@ -121,12 +121,13 @@ ws::AuthChallenge MdwGitAuthChallenge( const std::string& aUsernameHint, bool aS
     ws::AuthChallenge challenge;
     challenge.set_username_hint( aUsernameHint );
 
-    for( auto [id, secret] : { std::pair( "username", false ), std::pair( "password", true ),
-                               std::pair( "ssh_key_path", false ), std::pair( "ssh_passphrase", true ) } )
+    for( auto [id, kind] : { std::pair( "username", ws::AFK_TEXT ), std::pair( "password", ws::AFK_SECRET ),
+                             std::pair( "ssh_key_path", ws::AFK_KEY_FILE ),
+                             std::pair( "ssh_passphrase", ws::AFK_SECRET ) } )
     {
         ws::AuthField* field = challenge.add_fields();
         field->set_field_id( id );
-        field->set_secret( secret );
+        field->set_kind( kind );
     }
 
     if( aSsh )

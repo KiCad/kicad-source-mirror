@@ -182,4 +182,20 @@ BOOST_AUTO_TEST_CASE( LockReleaseTextIsScrubbed )
 }
 
 
+// A field of no kind or a newer kind is kept as a secret, never shown or stored in clear
+BOOST_AUTO_TEST_CASE( UnknownAuthFieldKindIsSecret )
+{
+    kiapi::workspace::AuthField field;
+    field.set_field_id( "token" );
+    BOOST_CHECK( MdwToStruct( field ).kind == MDW_AUTH_FIELD_KIND::SECRET );
+
+    field.set_kind( static_cast<kiapi::workspace::AuthFieldKind>( 99 ) );
+    BOOST_CHECK( MdwToStruct( field ).kind == MDW_AUTH_FIELD_KIND::SECRET );
+
+    // The label is shown on the sign-in form
+    field.set_display_name( "https://dave:qa-secret@cad.example/u" );
+    BOOST_CHECK( !MdwToStruct( field ).display_name.Contains( wxS( "qa-secret" ) ) );
+}
+
+
 BOOST_AUTO_TEST_SUITE_END()
