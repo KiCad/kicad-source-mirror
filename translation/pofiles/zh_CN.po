@@ -46,7 +46,7 @@ msgstr ""
 "Project-Id-Version: KiCad_zh_CN_Master_v0.0.32\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:00-0700\n"
-"PO-Revision-Date: 2026-11-19 07:51+0000\n"
+"PO-Revision-Date: 2026-11-26 09:51+0000\n"
 "Last-Translator: CloverGit <w991593239@163.com>\n"
 "Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/"
 "projects/kicad/v10/zh_Hans/>\n"
@@ -21634,7 +21634,7 @@ msgstr "无法将 %s 作为符号进行解析"
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.cpp:337
 msgid "Invalid symbol name"
-msgstr "无效符号名称"
+msgstr "无效的符号名称"
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.cpp:353
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.cpp:3172
@@ -23544,7 +23544,7 @@ msgstr "信号名不能为空。"
 
 #: eeschema/sim/kibis/ibis_parser.cpp:189
 msgid "Model name cannot be empty."
-msgstr "型号名不能为空。"
+msgstr "模型名称不能为空。"
 
 #: eeschema/sim/kibis/ibis_parser.cpp:198
 msgid "Rpin is not valid."
@@ -23584,7 +23584,7 @@ msgstr "无法根据此 IV 表对电流进行插值。"
 
 #: eeschema/sim/kibis/ibis_parser.cpp:383
 msgid "There is an invalid voltage in an IV table"
-msgstr "IV 表中有一个无效电压"
+msgstr "IV 表中存在无效电压"
 
 #: eeschema/sim/kibis/ibis_parser.cpp:390
 msgid "There is an invalid current in an IV table"
@@ -23604,7 +23604,7 @@ msgstr "无效的上升 dV/dt。"
 
 #: eeschema/sim/kibis/ibis_parser.cpp:462
 msgid "Model name cannot be empty"
-msgstr "型号名称不能为空"
+msgstr "模型名称不能为空"
 
 #: eeschema/sim/kibis/ibis_parser.cpp:467
 msgid "Checking model "
@@ -24478,15 +24478,15 @@ msgstr "保存对工作簿的更改?"
 
 #: eeschema/sim/simulator_frame_ui.cpp:156
 msgid "Measure Min"
-msgstr "测量最小"
+msgstr "测量最小值"
 
 #: eeschema/sim/simulator_frame_ui.cpp:157
 msgid "Measure Max"
-msgstr "测量最大"
+msgstr "测量最大值"
 
 #: eeschema/sim/simulator_frame_ui.cpp:158
 msgid "Measure Average"
-msgstr "测量平均"
+msgstr "测量平均值"
 
 #: eeschema/sim/simulator_frame_ui.cpp:159
 msgid "Measure RMS"
@@ -26900,7 +26900,7 @@ msgstr "从总线上展开一条连线"
 
 #: eeschema/tools/sch_actions.cpp:1530 pcbnew/tools/pcb_actions.cpp:2672
 msgid "Undo Last Segment"
-msgstr "撤消上一段"
+msgstr "撤销上一段"
 
 #: eeschema/tools/sch_actions.cpp:1531
 msgid "Walks the current line back one segment."
@@ -27710,7 +27710,7 @@ msgstr "找不到 '%s' 页面。"
 #: eeschema/tools/sch_point_editor.cpp:1230
 #: pcbnew/tools/pcb_point_editor.cpp:2754
 msgid "Move Point"
-msgstr "移动端点"
+msgstr "移动点"
 
 #: eeschema/tools/sch_point_editor.cpp:1463
 msgid "Add Corner"
@@ -27869,7 +27869,7 @@ msgstr "禁用「同步引脚模式」选项以避免此提示。"
 
 #: eeschema/tools/symbol_editor_pin_tool.cpp:272
 msgid "Place Pin Anyway"
-msgstr "任意位置放置引脚"
+msgstr "仍要放置引脚"
 
 #: eeschema/tools/symbol_editor_pin_tool.cpp:490
 msgid "Repeat Pin"
@@ -28917,7 +28917,7 @@ msgstr "无法创建临时文件以解压 '%s'。"
 #: gerbview/files.cpp:510
 #, c-format
 msgid "Skipped file '%s' (gerber job file)."
-msgstr "已跳过文件 '%s'(Gerber 作业文件)。"
+msgstr "已跳过文件 '%s' (Gerber 作业文件)。"
 
 #: gerbview/files.cpp:554
 #, c-format
@@ -28932,7 +28932,7 @@ msgstr "<b>无法写入临时文件 '%s'。</b>"
 #: gerbview/files.cpp:603
 #, c-format
 msgid "Skipped file '%s' (unknown type)."
-msgstr "已跳过文件 '%s'(未知类型)。"
+msgstr "已跳过文件 '%s' (未知类型)。"
 
 #: gerbview/files.cpp:637
 #, c-format
@@ -29237,7 +29237,7 @@ msgstr "在新层上打开 Excellon 钻孔文件。"
 
 #: gerbview/tools/gerbview_actions.cpp:62
 msgid "Open Gerber Job File..."
-msgstr "打开 Gerber Job 文件..."
+msgstr "打开 Gerber 作业文件..."
 
 #: gerbview/tools/gerbview_actions.cpp:63
 msgid "Open a Gerber job file and its associated gerber plot files"
@@ -40140,7 +40140,7 @@ msgstr "零点:"
 
 #: pcbnew/dialogs/dialog_gendrill_base.cpp:168
 msgid "Decimal format (recommended)"
-msgstr "十进制格式(推荐)"
+msgstr "十进制格式 (推荐)"
 
 #: pcbnew/dialogs/dialog_gendrill_base.cpp:168
 msgid "Suppress leading zeros"
@@ -41426,7 +41426,7 @@ msgstr "封装 %s (%s), %s, 旋转 %g°"
 #: pcbnew/dialogs/dialog_pad_properties.cpp:677
 #: pcbnew/dialogs/dialog_text_properties.cpp:315
 msgid "back side (mirrored)"
-msgstr "背面(镜像)"
+msgstr "背面 (镜像)"
 
 #: pcbnew/dialogs/dialog_pad_properties.cpp:677
 #: pcbnew/dialogs/dialog_text_properties.cpp:315
@@ -42916,7 +42916,7 @@ msgstr "根据拐角和尺寸"
 
 #: pcbnew/dialogs/dialog_shape_properties_base.cpp:69
 msgid "By Center and Size"
-msgstr "根据中点和尺寸"
+msgstr "根据中心和尺寸"
 
 #: pcbnew/dialogs/dialog_shape_properties_base.cpp:85
 msgid "By Endpoints"
@@ -52594,7 +52594,7 @@ msgstr "库 '%s' 没有封装 '%s'。"
 #: pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr_parser.cpp:1370
 #, c-format
 msgid "Unknown token '%s'"
-msgstr "未知标记 \"%s\""
+msgstr "未知标记 '%s'"
 
 #: pcbnew/pcb_io/geda/pcb_io_geda.cpp:366
 #: pcbnew/pcb_io/geda/pcb_io_geda.cpp:1337
@@ -58197,7 +58197,7 @@ msgstr "显示向导选择器"
 
 #: pcbnew/tools/pcb_actions.cpp:2837
 msgid "Select wizard script to run"
-msgstr "选择向导脚本运行"
+msgstr "选择要运行的向导脚本"
 
 #: pcbnew/tools/pcb_actions.cpp:2843
 msgid "Reset wizard parameters"
