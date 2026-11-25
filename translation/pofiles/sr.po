@@ -12,7 +12,7 @@ msgstr ""
 "Project-Id-Version: KiCad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-11-24 10:32+0000\n"
+"PO-Revision-Date: 2026-11-25 02:31+0000\n"
 "Last-Translator: Damjan <damjan_prerad@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Serbian <https://hosted.weblate.org/projects/kicad/master-"
 "source/sr/>\n"
@@ -44542,218 +44542,203 @@ msgid "Track width:"
 msgstr "Ширина проводника:"
 
 #: pcb_calculator/calculator_panels/panel_fusing_current_base.cpp:77
-#, fuzzy
 msgid "Track thickness:"
-msgstr "Дебљина:"
+msgstr "Дебљина проводника:"
 
 #: pcb_calculator/calculator_panels/panel_fusing_current_base.cpp:106
-#, fuzzy
 msgid "Time to fuse:"
-msgstr "Вријеме:"
+msgstr "Време прегоревања осигурача:"
 
 #: pcb_calculator/calculator_panels/panel_fusing_current_base.cpp:113
-#, fuzzy
 msgid "s"
-msgstr "n"
+msgstr "s"
 
 #: pcb_calculator/calculator_panels/panel_fusing_current_base.cpp:123
 #: pcb_calculator/calculator_panels/panel_r_calculator_base.cpp:168
 #: pcb_calculator/calculator_panels/panel_regulator_base.cpp:353
 #: pcb_calculator/calculator_panels/panel_rf_attenuators_base.cpp:99
-#, fuzzy
 msgid "Calculate"
-msgstr "Покрени"
+msgstr "Израчунај"
 
 #: pcb_calculator/calculator_panels/panel_galvanic_corrosion.cpp:83
 msgid "Rhodium"
-msgstr ""
+msgstr "Родијум"
 
 #: pcb_calculator/calculator_panels/panel_galvanic_corrosion.cpp:87
 msgid "Platinum"
-msgstr ""
+msgstr "Платина"
 
 #: pcb_calculator/calculator_panels/panel_galvanic_corrosion.cpp:91
 msgid "Palladium"
-msgstr ""
+msgstr "Паладијум"
 
 #: pcb_calculator/calculator_panels/panel_galvanic_corrosion.cpp:95
 msgid "Gold"
-msgstr ""
+msgstr "Злато"
 
 #: pcb_calculator/calculator_panels/panel_galvanic_corrosion.cpp:99
 msgid "Stainless steel 316L"
-msgstr ""
+msgstr "Нерђајући челик 316L"
 
 #: pcb_calculator/calculator_panels/panel_galvanic_corrosion.cpp:103
 msgid "Inconel"
-msgstr ""
+msgstr "Инконел"
 
 #: pcb_calculator/calculator_panels/panel_galvanic_corrosion.cpp:107
 msgid "Indium"
-msgstr ""
+msgstr "Индијум"
 
 #: pcb_calculator/calculator_panels/panel_galvanic_corrosion.cpp:111
 msgid "Titanium, passive"
-msgstr ""
+msgstr "Титанијум, пасивизован"
 
 #: pcb_calculator/calculator_panels/panel_galvanic_corrosion.cpp:115
 msgid "Stainless steel 18-9"
-msgstr ""
+msgstr "Нерђајући челик 18-9"
 
 #: pcb_calculator/calculator_panels/panel_galvanic_corrosion.cpp:119
 msgid "Silver"
-msgstr ""
+msgstr "Сребро"
 
 #: pcb_calculator/calculator_panels/panel_galvanic_corrosion.cpp:123
 msgid "Mercury"
-msgstr ""
+msgstr "Жива"
 
 #: pcb_calculator/calculator_panels/panel_galvanic_corrosion.cpp:127
 msgid "ENEPIG (Ni/Pd/Au)"
-msgstr ""
+msgstr "ENEPIG (Ni/Pd/Au)"
 
 #: pcb_calculator/calculator_panels/panel_galvanic_corrosion.cpp:131
 msgid "ENIG (Ni/Au)"
-msgstr ""
+msgstr "ENIG (Ni/Au)"
 
 #: pcb_calculator/calculator_panels/panel_galvanic_corrosion.cpp:135
 msgid "Nickel"
-msgstr ""
+msgstr "Никл"
 
 #: pcb_calculator/calculator_panels/panel_galvanic_corrosion.cpp:139
-#, fuzzy
 msgid "Carbon (Graphitic)"
-msgstr "Текст и графика"
+msgstr "Угљеник (графитни)"
 
 #: pcb_calculator/calculator_panels/panel_galvanic_corrosion.cpp:143
 #: pcbnew/board_stackup_manager/panel_board_stackup.cpp:891
 #: pcbnew/dialogs/panel_fp_properties_3d_model_base.cpp:185
 #: pcbnew/dialogs/panel_setup_constraints_base.cpp:31
-#, fuzzy
 msgid "Copper"
-msgstr "Бакар:"
+msgstr "Бакар"
 
 #: pcb_calculator/calculator_panels/panel_galvanic_corrosion.cpp:147
-#, fuzzy
 msgid "Copper-Aluminium"
-msgstr "Бакар:"
+msgstr "Бакар-алуминијум"
 
 #: pcb_calculator/calculator_panels/panel_galvanic_corrosion.cpp:151
 msgid "Brass"
-msgstr ""
+msgstr "Месинг"
 
 #: pcb_calculator/calculator_panels/panel_galvanic_corrosion.cpp:155
 msgid "Beryllium copper"
-msgstr ""
+msgstr "Берилијумски бакар"
 
 #: pcb_calculator/calculator_panels/panel_galvanic_corrosion.cpp:159
 msgid "Lead-free Solder"
-msgstr ""
+msgstr "Безоловни лем"
 
 #: pcb_calculator/calculator_panels/panel_galvanic_corrosion.cpp:163
 msgid "Phosphor bronze"
-msgstr ""
+msgstr "Фосфорна бронза"
 
 #: pcb_calculator/calculator_panels/panel_galvanic_corrosion.cpp:167
 msgid "Bronze"
-msgstr ""
+msgstr "Бронза"
 
 #: pcb_calculator/calculator_panels/panel_galvanic_corrosion.cpp:171
 msgid "Tin-Nickel (Sn/Ni)"
-msgstr ""
+msgstr "Калај-никл (Sn/Ni)"
 
 #: pcb_calculator/calculator_panels/panel_galvanic_corrosion.cpp:175
 msgid "Solder 63/37 (Eutectic)"
-msgstr ""
+msgstr "Лем 63/37 (еутектички)"
 
 #: pcb_calculator/calculator_panels/panel_galvanic_corrosion.cpp:179
 msgid "Solder 60/40 (Leaded)"
-msgstr ""
+msgstr "Лем 60/40 (са оловом)"
 
 #: pcb_calculator/calculator_panels/panel_galvanic_corrosion.cpp:183
-#, fuzzy
 msgid "Tin"
-msgstr "in"
+msgstr "Калај"
 
 #: pcb_calculator/calculator_panels/panel_galvanic_corrosion.cpp:187
 msgid "Lead"
-msgstr ""
+msgstr "Олово"
 
 #: pcb_calculator/calculator_panels/panel_galvanic_corrosion.cpp:191
 msgid "2xxx series Al alloy"
-msgstr ""
+msgstr "Легура алуминијума серије 2xxx"
 
 #: pcb_calculator/calculator_panels/panel_galvanic_corrosion.cpp:195
 msgid "Cast iron"
-msgstr ""
+msgstr "Ливено гвожђе"
 
 #: pcb_calculator/calculator_panels/panel_galvanic_corrosion.cpp:199
 msgid "Carbon steel"
-msgstr ""
+msgstr "Угљенични челик"
 
 #: pcb_calculator/calculator_panels/panel_galvanic_corrosion.cpp:203
-#, fuzzy
 msgid "Aluminium, chromated"
-msgstr "Бакар:"
+msgstr "Алуминијум, хроматиран"
 
 #: pcb_calculator/calculator_panels/panel_galvanic_corrosion.cpp:207
 msgid "Aluminium, pure, passive"
-msgstr ""
+msgstr "Чисти алуминијум, пасивизован"
 
 #: pcb_calculator/calculator_panels/panel_galvanic_corrosion.cpp:211
 msgid "Cadmium"
-msgstr ""
+msgstr "Кадмијум"
 
 #: pcb_calculator/calculator_panels/panel_galvanic_corrosion.cpp:215
 msgid "Iron"
-msgstr ""
+msgstr "Гвожђе"
 
 #: pcb_calculator/calculator_panels/panel_galvanic_corrosion.cpp:219
 msgid "Chrome, passive"
-msgstr ""
+msgstr "Хром, пасивизован"
 
 #: pcb_calculator/calculator_panels/panel_galvanic_corrosion.cpp:223
 msgid "Zinc"
-msgstr ""
+msgstr "Цинк"
 
 #: pcb_calculator/calculator_panels/panel_galvanic_corrosion.cpp:227
 msgid "Steel, zinc-plated"
-msgstr ""
+msgstr "Челик, поцинкован"
 
 #: pcb_calculator/calculator_panels/panel_galvanic_corrosion.cpp:231
-#, fuzzy
 msgid "Manganese"
-msgstr "Јапански"
+msgstr "Манган"
 
 #: pcb_calculator/calculator_panels/panel_galvanic_corrosion.cpp:235
 msgid "Magnesium"
-msgstr ""
+msgstr "Магнезијум"
 
 #: pcb_calculator/calculator_panels/panel_galvanic_corrosion_base.cpp:33
 #: pcb_calculator/calculator_panels/panel_galvanic_corrosion_base.cpp:38
-#, fuzzy
 msgid "Copper (Cu)"
-msgstr "Бакар:"
+msgstr "Бакар (Cu)"
 
 #: pcb_calculator/calculator_panels/panel_galvanic_corrosion_base.cpp:64
-#, fuzzy
 msgid "Threshold voltage:"
-msgstr "Крајњи напон:"
+msgstr "Напонски праг:"
 
 #: pcb_calculator/calculator_panels/panel_galvanic_corrosion_base.cpp:88
-#, fuzzy
 msgid "Material names:"
-msgstr "Сачувај &Као..."
+msgstr "Називи материјала:"
 
 #: pcb_calculator/calculator_panels/panel_galvanic_corrosion_base.cpp:92
-#, fuzzy
 msgid "Chemical symbols"
-msgstr "Симбол"
+msgstr "Хемијски симболи"
 
 #: pcb_calculator/calculator_panels/panel_galvanic_corrosion_base.cpp:95
-#, fuzzy
 msgid "Names"
-msgstr "Име"
+msgstr "Имена"
 
 #: pcb_calculator/calculator_panels/panel_pth_size.cpp:250
 #: pcb_calculator/calculator_panels/panel_pth_size_base.cpp:38
@@ -44762,60 +44747,52 @@ msgstr "Име"
 #: pcbnew/dialogs/dialog_board_statistics.cpp:377
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:441 pcbnew/pad.cpp:3646
 #: pcbnew/widgets/search_handlers.cpp:914
-#, fuzzy
 msgid "Round"
-msgstr "%s пронађен"
+msgstr "Заобљеног облика"
 
 #: pcb_calculator/calculator_panels/panel_pth_size.cpp:251
 #: pcb_calculator/calculator_panels/panel_pth_size.cpp:256
 #: pcb_calculator/calculator_panels/panel_pth_size.cpp:271
 #, c-format
 msgid "%s – %s mm"
-msgstr ""
+msgstr "%s – %s mm"
 
 #: pcb_calculator/calculator_panels/panel_pth_size.cpp:260
 #: pcb_calculator/calculator_panels/panel_pth_size_base.cpp:38
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:127
-#, fuzzy
 msgid "Rectangular"
-msgstr "Правоугаоник"
+msgstr "Правоугаоно"
 
 #: pcb_calculator/calculator_panels/panel_pth_size.cpp:261
 #, c-format
 msgid "%s – %s mm x %s – %s mm"
-msgstr ""
+msgstr "%s – %s mm x %s – %s mm"
 
 #: pcb_calculator/calculator_panels/panel_pth_size.cpp:266
 #: pcb_calculator/calculator_panels/panel_pth_size_base.cpp:110
-#, fuzzy
 msgid "Standard:"
-msgstr "Стандардни"
+msgstr "Стандардно:"
 
 #: pcb_calculator/calculator_panels/panel_pth_size.cpp:267
-#, fuzzy
 msgid "Production level:"
-msgstr "Отворити документацију"
+msgstr "Ниво производње:"
 
 #: pcb_calculator/calculator_panels/panel_pth_size.cpp:268
 #: pcb_calculator/calculator_panels/panel_pth_size_base.cpp:34
-#, fuzzy
 msgid "Lead shape:"
-msgstr "Тип:"
+msgstr "Облик извода:"
 
 #: pcb_calculator/calculator_panels/panel_pth_size.cpp:269
-#, fuzzy
 msgid "Lead size:"
-msgstr "Величина странице:"
+msgstr "Димензије извода:"
 
 #: pcb_calculator/calculator_panels/panel_pth_size.cpp:271
-#, fuzzy
 msgid "Effective lead size:"
-msgstr "Очекује се %s"
+msgstr "Ефективне димензије извода:"
 
 #: pcb_calculator/calculator_panels/panel_pth_size.cpp:276
-#, fuzzy
 msgid "Minimum hole size:"
-msgstr "Попуњавање зона"
+msgstr "Минимална величина отвора:"
 
 #: pcb_calculator/calculator_panels/panel_pth_size.cpp:276
 #: pcb_calculator/calculator_panels/panel_pth_size.cpp:277
@@ -44825,58 +44802,52 @@ msgstr "Попуњавање зона"
 #: pcb_calculator/calculator_panels/panel_pth_size.cpp:282
 #, c-format
 msgid "%s mm"
-msgstr ""
+msgstr "%s mm"
 
 #: pcb_calculator/calculator_panels/panel_pth_size.cpp:277
-#, fuzzy
 msgid "Maximum hole size:"
-msgstr "Максимална укупна величина резервне копије:"
+msgstr "Максимална величина отвора:"
 
 #: pcb_calculator/calculator_panels/panel_pth_size.cpp:278
 #: pcb_calculator/calculator_panels/panel_pth_size_base.cpp:237
 msgid "Recommended hole size:"
-msgstr ""
+msgstr "Препоручена величина отвора:"
 
 #: pcb_calculator/calculator_panels/panel_pth_size.cpp:279
-#, fuzzy
 msgid "Hole clearance over max. lead:"
-msgstr "Поставке..."
+msgstr "Зазор отвора у односу на максималну димензију извода:"
 
 #: pcb_calculator/calculator_panels/panel_pth_size.cpp:281
 #: pcb_calculator/calculator_panels/panel_pth_size_base.cpp:173
-#, fuzzy
 msgid "Annular ring:"
-msgstr "Дужина:"
+msgstr "Ширина бакарног прстена:"
 
 #: pcb_calculator/calculator_panels/panel_pth_size.cpp:282
-#, fuzzy
 msgid "Pad diameter:"
-msgstr "Параметри:"
+msgstr "Пречник пад-а:"
 
 #: pcb_calculator/calculator_panels/panel_pth_size.cpp:333
-#, fuzzy
 msgid "Copy the report to the clipboard"
-msgstr "Копирај тренутну 3D слику у привремену меморију"
+msgstr "Копирај извештај у клипборд"
 
 #: pcb_calculator/calculator_panels/panel_pth_size.cpp:415
 #, c-format
 msgid "%s Summary"
-msgstr ""
+msgstr "%s – сажетак"
 
 #: pcb_calculator/calculator_panels/panel_pth_size.cpp:459
-#, fuzzy, c-format
+#, c-format
 msgid "Maximum lead diameter + %smm"
-msgstr "Параметри:"
+msgstr "Максимални пречник извода + %s mm"
 
 #: pcb_calculator/calculator_panels/panel_pth_size.cpp:463
-#, fuzzy, c-format
+#, c-format
 msgid "Minimum lead diameter + %smm"
-msgstr "Параметри:"
+msgstr "Минимални пречник извода + %s mm"
 
 #: pcb_calculator/calculator_panels/panel_pth_size.cpp:485
-#, fuzzy
 msgid "Side length:"
-msgstr "Својства извода:"
+msgstr "Дужина странице:"
 
 #: pcb_calculator/calculator_panels/panel_pth_size.cpp:490
 #: pcb_calculator/calculator_panels/panel_pth_size_base.cpp:64
@@ -44885,14 +44856,12 @@ msgid "Size X:"
 msgstr "Величина X:"
 
 #: pcb_calculator/calculator_panels/panel_pth_size_base.cpp:53
-#, fuzzy
 msgid "Min"
-msgstr "Мин.:"
+msgstr "Мин."
 
 #: pcb_calculator/calculator_panels/panel_pth_size_base.cpp:57
-#, fuzzy
 msgid "Max"
-msgstr "Макс.:"
+msgstr "Макс."
 
 #: pcb_calculator/calculator_panels/panel_pth_size_base.cpp:78
 #: pcbnew/dialogs/dialog_barcode_properties_base.cpp:122
@@ -44900,100 +44869,88 @@ msgid "Size Y:"
 msgstr "Величина Y:"
 
 #: pcb_calculator/calculator_panels/panel_pth_size_base.cpp:102
-#, fuzzy
 msgid "Hole size standard"
-msgstr "Величина рупе X:"
+msgstr "Стандард величине отвора"
 
 #: pcb_calculator/calculator_panels/panel_pth_size_base.cpp:122
 msgid "Level:"
-msgstr ""
+msgstr "Ниво:"
 
 #: pcb_calculator/calculator_panels/panel_pth_size_base.cpp:134
-#, fuzzy
 msgid "Round to:"
-msgstr "%s пронађен"
+msgstr "Заокружи на:"
 
 #: pcb_calculator/calculator_panels/panel_pth_size_base.cpp:145
-#, fuzzy
 msgid "Rounding:"
-msgstr "%s пронађен"
+msgstr "Заокруживање:"
 
 #: pcb_calculator/calculator_panels/panel_pth_size_base.cpp:149
 msgid "Nearest"
-msgstr ""
+msgstr "Најближе"
 
 #: pcb_calculator/calculator_panels/panel_pth_size_base.cpp:165
-#, fuzzy
 msgid "Annular ring"
-msgstr "Дужина:"
+msgstr "Ширина бакарног прстена"
 
 #: pcb_calculator/calculator_panels/panel_pth_size_base.cpp:194
-#, fuzzy
 msgid "Result"
-msgstr "Резултати:"
+msgstr "Резултат"
 
 #: pcb_calculator/calculator_panels/panel_pth_size_base.cpp:211
-#, fuzzy
 msgid "Show minimum lead size"
-msgstr "Попуњавање зона"
+msgstr "Прикажи минималну димензију извода"
 
 #: pcb_calculator/calculator_panels/panel_pth_size_base.cpp:214
-#, fuzzy
 msgid "Show minimum hole size"
-msgstr "Дужина:"
+msgstr "Прикажи минималну величину отвора"
 
 #: pcb_calculator/calculator_panels/panel_pth_size_base.cpp:217
-#, fuzzy
 msgid "Show maximum hole size"
-msgstr "Прикажи лепак"
+msgstr "Прикажи максималну величину отвора"
 
 #: pcb_calculator/calculator_panels/panel_pth_size_base.cpp:248
 msgid "Recommended pad size:"
-msgstr ""
+msgstr "Препоручена величина пад-а:"
 
 #: pcb_calculator/calculator_panels/panel_pth_size_base.cpp:288
 msgid "IPC-2222B Summary"
-msgstr ""
+msgstr "IPC-2222B – сажетак"
 
 #: pcb_calculator/calculator_panels/panel_pth_size_base.cpp:314
-#, fuzzy
 msgid "Min. hole diameter"
-msgstr "Параметри:"
+msgstr "Минимални пречник отвора"
 
 #: pcb_calculator/calculator_panels/panel_pth_size_base.cpp:315
-#, fuzzy
 msgid "Max. hole diameter"
-msgstr "Параметри:"
+msgstr "Максимални пречник отвора"
 
 #: pcb_calculator/calculator_panels/panel_r_calculator.cpp:63
 #: pcb_calculator/calculator_panels/panel_r_calculator.cpp:147
 msgid "Exact"
-msgstr ""
+msgstr "Тачно"
 
 #: pcb_calculator/calculator_panels/panel_r_calculator.cpp:107
-#, fuzzy, c-format
+#, c-format
 msgid "Incorrect required resistance value: %s"
-msgstr "Попуњавање зона"
+msgstr "Неисправна тражена вредност отпорности: %s"
 
 #: pcb_calculator/calculator_panels/panel_r_calculator.cpp:155
 msgid "Not worth using"
-msgstr ""
+msgstr "Не исплати се користити"
 
 #: pcb_calculator/calculator_panels/panel_r_calculator_base.cpp:21
-#, fuzzy
 msgid "Inputs"
-msgstr "Унос"
+msgstr "Улази"
 
 #: pcb_calculator/calculator_panels/panel_r_calculator_base.cpp:29
-#, fuzzy
 msgid "Required resistance:"
-msgstr "Измјери удаљеност"
+msgstr "Потребна отпорност:"
 
 #: pcb_calculator/calculator_panels/panel_r_calculator_base.cpp:36
 #: pcb_calculator/calculator_panels/panel_r_calculator_base.cpp:47
 #: pcb_calculator/calculator_panels/panel_r_calculator_base.cpp:58
 msgid "kOhm"
-msgstr ""
+msgstr "kΩ"
 
 #: pcb_calculator/calculator_panels/panel_r_calculator_base.cpp:40
 #, fuzzy
