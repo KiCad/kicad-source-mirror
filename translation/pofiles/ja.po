@@ -18,7 +18,7 @@ msgstr ""
 "Project-Id-Version: kicad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-11-25 02:31+0000\n"
+"PO-Revision-Date: 2026-11-25 10:26+0000\n"
 "Last-Translator: 2tama3 <2tama3@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/kicad/master-"
 "source/ja/>\n"
@@ -28757,12 +28757,12 @@ msgstr "EasyEDA (JLCEDA) Pro v3 ファイル"
 #: eeschema/sch_io/easypc/easypc_sch_builder.cpp:133
 #, c-format
 msgid "Easy-PC symbol %s has a point too far from its origin"
-msgstr ""
+msgstr "Easy-PC のシンボル %s は、原点から離れすぎた点があります"
 
 #: eeschema/sch_io/easypc/easypc_sch_builder.cpp:141
 #, c-format
 msgid "Easy-PC symbol %s has a point outside the design"
-msgstr ""
+msgstr "Easy-PC のシンボル %s は、デザイン以外の点があります"
 
 #: eeschema/sch_io/easypc/easypc_sch_builder.cpp:550
 #, c-format
@@ -28775,6 +28775,8 @@ msgid ""
 "Unplaced gate %d of %s has connected pins and is placed at its stored "
 "position"
 msgstr ""
+"配置されていないゲート %d 番 (%s) は接続されているピンと保存された位置に配置"
+"されています"
 
 #: eeschema/sch_io/easypc/easypc_sch_builder.cpp:1023
 #, c-format
@@ -28782,12 +28784,14 @@ msgid ""
 "A wire of net %s ends on a connection of another net at (%.4f, %.4f) mm; it "
 "stops %d nm short"
 msgstr ""
+"ネット %s の配線はネットの別の接続点 (%.4f, %.4f) mmに到達しようとしています"
+"が、あと %d nm 長さが足りません"
 
 #: eeschema/sch_io/easypc/easypc_sch_builder.cpp:1041
 #, c-format
 msgid ""
 "A wire of net %s is drawn over a wire of another net; it is offset by %d nm"
-msgstr ""
+msgstr "ネット %s の配線は別のネットの上に描かれています; オフセット は %d nm です"
 
 #: eeschema/sch_io/easypc/easypc_sch_builder.cpp:1070
 #, c-format
@@ -28795,32 +28799,34 @@ msgid ""
 "A wire of net %s passes over a connection of another net at (%.4f, %.4f) mm; "
 "it detours by %d nm to stay unconnected"
 msgstr ""
+"ネット %s の配線はネットの別の接続点 (%.4f, %.4f) mmを越えて通過していますが"
+"、接続しないように %d nm 迂回します"
 
 #: eeschema/sch_io/easypc/easypc_sch_items.cpp:84
 #, c-format
 msgid "Easy-PC point (%lld, %lld) is outside KiCad's coordinate range"
-msgstr ""
+msgstr "Easy-PCの点 (%lld, %lld) はKiCadの座標範囲外です"
 
 #: eeschema/sch_io/easypc/easypc_sch_items.cpp:631
 msgid "Easy-PC component has no schematic part"
-msgstr ""
+msgstr "Easy-PCのコンポーネントには回路図のパーツがありません"
 
 #: eeschema/sch_io/easypc/easypc_sch_items.cpp:643
 #, c-format
 msgid "Easy-PC component '%s' gate %zu is empty"
-msgstr "Easy-PC コンポーネント '%s' のゲート %zu は空欄です"
+msgstr "Easy-PC コンポーネント '%s' のゲート %zu 番は空欄です"
 
 #: eeschema/sch_io/easypc/easypc_sch_items.cpp:651
 #, c-format
 msgid "Easy-PC component '%s' has %zu gates but %zu gate symbols"
 msgstr ""
-"Easy-PC コンポーネント '%s' には ゲート %zu がありますが、 ゲート %zu "
+"Easy-PC コンポーネント '%s' には ゲートが %zu 個ありますが、 ゲート %zu 個の"
 "シンボルです"
 
 #: eeschema/sch_io/easypc/sch_io_easypc.cpp:160
 #, c-format
 msgid "Easy-PC component '%s' in '%s' has no schematic part"
-msgstr ""
+msgstr "Easy-PCのコンポーネント '%s' ('%s'内)には回路図のパーツがありません"
 
 #: eeschema/sch_io/easypc/sch_io_easypc.cpp:194
 #, c-format
@@ -28828,32 +28834,34 @@ msgid ""
 "Easy-PC component '%s' in '%s' has no default package and its packages "
 "number the pins differently; its pins are left unnumbered."
 msgstr ""
+"Easy-PC のコンポーネント '%s' ('%s' 内) にはデフォルトのパッケージがなく、"
+"パッケージごとにピンの番号が異なるため、ピンに番号を付けれません。"
 
 #: eeschema/sch_io/easypc/sch_io_easypc.cpp:214
 #, c-format
 msgid "Easy-PC component '%s' in '%s' has an empty gate slot"
-msgstr ""
+msgstr "Easy-PCのコンポーネント '%s' ('%s'内) はゲート スロットが空です"
 
 #: eeschema/sch_io/easypc/sch_io_easypc.cpp:226
 #, c-format
 msgid "Component '%s': gate %d symbol library '%s' not found beside '%s'."
 msgstr ""
-"コンポーネント '%s': ゲート %d シンボル ライブラリ'%s' が '%s' の隣に見つかり"
-"ません。"
+"コンポーネント '%s': ゲート %d 番 シンボル ライブラリ'%s' が'%s' の隣に見つか"
+"りません。"
 
 #: eeschema/sch_io/easypc/sch_io_easypc.cpp:240
 #, c-format
 msgid "Component '%s': gate %d item '%s' in '%s' is not a symbol."
 msgstr ""
-"コンポーネント '%s': ゲート %d アイテム '%s' は '%s' ではシンボルではありませ"
-"ん。"
+"コンポーネント '%s': ゲート %d 番アイテム '%s' は '%s' ではシンボルではありま"
+"せん。"
 
 #: eeschema/sch_io/easypc/sch_io_easypc.cpp:246
 #, c-format
 msgid "Component '%s': gate %d symbol '%s' could not be loaded from '%s' (%s)."
 msgstr ""
-"コンポーネント '%s': ゲート %d シンボル '%s' を '%s' から読み込むことができま"
-"せんでした (%s)。"
+"コンポーネント '%s': ゲート %d 番 シンボル '%s' を '%s' から読み込むことがで"
+"きませんでした (%s)。"
 
 #: eeschema/sch_io/easypc/sch_io_easypc.cpp:297
 #: pcbnew/pcb_io/easypc/pcb_io_easypc.cpp:142
