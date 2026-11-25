@@ -35,8 +35,8 @@
 #include <wx/log.h>
 #include <wx/intl.h>
 
+#include <algorithm>
 #include <chrono>
-#include <condition_variable>
 #include <memory>
 #include <mutex>
 
@@ -64,66 +64,91 @@ bool askSave( wxWindow* aParent, const wxString& aMessage, const wxString& aSave
 
 bool MdwConfirmSave( wxWindow* aParent, WX_INFOBAR* aInfoBar, const PROJECT& aProject, const wxString& aLocalPath )
 {
+    return MdwConfirmSaves( aParent, aInfoBar, aProject, { aLocalPath } );
+}
+
+
+bool MdwConfirmSaves( wxWindow* aParent, WX_INFOBAR* aInfoBar, const PROJECT& aProject,
+                      const std::vector<wxString>& aLocalPaths )
+{
     using namespace MDW_SAVE_GUARD;
 
     // Without a workspace there is nothing to ask, so skip the blocking round trip to the client worker
     if( !MDW_CLIENT::Get().ProjectSource() )
         return true;
 
-    struct WAIT
+    struct CHECKS
     {
-        std::mutex              mutex;
-        std::condition_variable cv;
-        bool                    settled = false;
-        MDW_SAVE_CHECK          check;
+        std::mutex                  mutex;
+        std::vector<MDW_SAVE_CHECK> results;
     };
 
-    auto   wait = std::make_shared<WAIT>();
-    auto   progress = std::make_shared<MDW_SAVE_PROGRESS>();
-    MDW_OP op;
+    struct FILE_CHECK
+    {
+        std::shared_ptr<MDW_SAVE_PROGRESS> progress = std::make_shared<MDW_SAVE_PROGRESS>();
+        MDW_OP                             op;
+        MDW_LOCK_INFO                      lock;
+        bool                               foreignLock = false;
+        SAVE_ACTION                        action = SAVE_ACTION::SAVE;
+    };
+
+    auto                    checks = std::make_shared<CHECKS>();
+    std::vector<FILE_CHECK> files( aLocalPaths.size() );
+
+    checks->results.resize( files.size() );
 
     {
-        // Delivered on the client worker, so this thread may block on it
+        // Delivered on the client worker, so this thread may block on them
         MDW_SYNC_SCOPE scope;
 
-        op = MDW_CLIENT::Get().CheckSave( aProject, aLocalPath, progress,
-                                          [wait]( const MDW_RESULT&, const MDW_SAVE_CHECK& aCheck )
-                                          {
-                                              std::lock_guard<std::mutex> guard( wait->mutex );
-                                              wait->check = aCheck;
-                                              wait->settled = true;
-                                              wait->cv.notify_all();
-                                          } );
+        for( size_t i = 0; i < files.size(); ++i )
+        {
+            files[i].op = MDW_CLIENT::Get().CheckSave( aProject, aLocalPaths[i], files[i].progress,
+                                                       [checks, i]( const MDW_RESULT&, const MDW_SAVE_CHECK& aCheck )
+                                                       {
+                                                           std::lock_guard<std::mutex> guard( checks->mutex );
+                                                           checks->results[i] = aCheck;
+                                                       } );
+        }
     }
 
-    {
-        std::unique_lock<std::mutex> lock( wait->mutex );
-        wait->cv.wait_for( lock, SAVE_CHECK_TIMEOUT,
-                           [&]()
-                           {
-                               return wait->settled;
-                           } );
-    }
+    // One deadline for all, so a hung backend costs one timeout however many files the save writes
+    const auto deadline = std::chrono::steady_clock::now() + SAVE_CHECK_TIMEOUT;
+
+    for( FILE_CHECK& file : files )
+        file.op.WaitFor(
+                std::chrono::duration_cast<std::chrono::milliseconds>( deadline - std::chrono::steady_clock::now() ) );
 
     // Waits out a delivery already running, so what is read below no longer moves
-    op.Cancel();
+    for( FILE_CHECK& file : files )
+        file.op.Cancel();
 
-    MDW_SAVE_CHECK check;
-    SAVE_PHASE     phase = progress->phase.load();
+    std::vector<MDW_SAVE_CHECK> results;
 
     {
-        std::lock_guard<std::mutex> guard( wait->mutex );
-        check = wait->check;
+        std::lock_guard<std::mutex> guard( checks->mutex );
+        results = checks->results;
     }
 
-    const MDW_LOCK_INFO lock = phase == SAVE_PHASE::SETTLED ? check.lock : progress->Lock();
-    const bool          foreignLock = lock.is_locked && !lock.locked_by_me;
-    const SAVE_ACTION   action = SaveAction( foreignLock, phase, check );
+    for( size_t i = 0; i < files.size(); ++i )
+    {
+        FILE_CHECK&      file = files[i];
+        const SAVE_PHASE phase = file.progress->phase.load();
 
-    wxLogTrace( traceMdw, wxS( "Save of %s: phase %d, action %d" ), aLocalPath, static_cast<int>( phase ),
-                static_cast<int>( action ) );
+        file.lock = phase == SAVE_PHASE::SETTLED ? results[i].lock : file.progress->Lock();
+        file.foreignLock = file.lock.is_locked && !file.lock.locked_by_me;
+        file.action = SaveAction( file.foreignLock, phase, results[i] );
 
-    if( action == SAVE_ACTION::SAVE_UNCHECKED && aInfoBar )
+        wxLogTrace( traceMdw, wxS( "Save of %s: phase %d, action %d" ), aLocalPaths[i], static_cast<int>( phase ),
+                    static_cast<int>( file.action ) );
+    }
+
+    auto unchecked = []( const FILE_CHECK& aFile )
+    {
+        return aFile.action == SAVE_ACTION::SAVE_UNCHECKED;
+    };
+
+    if( aInfoBar && std::ranges::any_of( files, unchecked ) )
     {
         // An earlier message's close button would let the save's own cleanup dismiss this at once
         aInfoBar->RemoveAllButtons();
@@ -132,21 +157,31 @@ bool MdwConfirmSave( wxWindow* aParent, WX_INFOBAR* aInfoBar, const PROJECT& aPr
                                   10000, wxICON_INFORMATION );
     }
 
-    if( action != SAVE_ACTION::PROMPT )
-        return true;
-
-    if( check.item_name.IsEmpty() )
-        check.item_name = wxFileName( aLocalPath ).GetFullName();
-
-    if( foreignLock )
+    for( size_t i = 0; i < files.size(); ++i )
     {
-        return askSave( aParent, MdwClaimSavePrompt( lock, check.item_name ),
-                        lock.advisory ? _( "Save" ) : _( "Save Locally" ) );
+        const FILE_CHECK& file = files[i];
+        MDW_SAVE_CHECK&   check = results[i];
+
+        if( file.action != SAVE_ACTION::PROMPT )
+            continue;
+
+        if( check.item_name.IsEmpty() )
+            check.item_name = wxFileName( aLocalPaths[i] ).GetFullName();
+
+        wxString message = wxString::Format( _( "\"%s\" is %s in the Design Workspace and may not accept edits.\n\n"
+                                                "Save the local changes anyway?" ),
+                                             check.item_name, MdwCategoryName( check.category ) );
+        wxString saveLabel = _( "Save Anyway" );
+
+        if( file.foreignLock )
+        {
+            message = MdwClaimSavePrompt( file.lock, check.item_name );
+            saveLabel = file.lock.advisory ? _( "Save" ) : _( "Save Locally" );
+        }
+
+        if( !askSave( aParent, message, saveLabel ) )
+            return false;
     }
 
-    return askSave( aParent,
-                    wxString::Format( _( "\"%s\" is %s in the Design Workspace and may not accept edits.\n\n"
-                                         "Save the local changes anyway?" ),
-                                      check.item_name, MdwCategoryName( check.category ) ),
-                    _( "Save Anyway" ) );
+    return true;
 }

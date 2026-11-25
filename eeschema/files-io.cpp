@@ -1530,7 +1530,8 @@ bool SCH_EDIT_FRAME::SaveProject( bool aSaveAs )
     if( !overwrittenFiles.IsEmpty() && !confirmOverwrite( overwrittenFiles ) )
         return false;
 
-    // A workspace may refuse a sheet's state, so ask before the first write rather than leave a partial save
+    std::vector<wxString> sheetPaths;
+
     for( size_t i = 0; i < screens.GetCount(); i++ )
     {
         wxFileName sheetFn = filenameMap[screens.GetScreen( i )];
@@ -1538,11 +1539,13 @@ bool SCH_EDIT_FRAME::SaveProject( bool aSaveAs )
         if( sheetFn.IsOk() )
         {
             sheetFn.SetExt( FILEEXT::KiCadSchematicFileExtension );
-
-            if( !MdwConfirmSave( this, GetInfoBar(), Prj(), Prj().AbsolutePath( sheetFn.GetFullPath() ) ) )
-                return false;
+            sheetPaths.push_back( Prj().AbsolutePath( sheetFn.GetFullPath() ) );
         }
     }
+
+    // A workspace may refuse a sheet's state, so ask before the first write rather than leave a partial save
+    if( !MdwConfirmSaves( this, GetInfoBar(), Prj(), sheetPaths ) )
+        return false;
 
     screens.BuildClientSheetPathList();
 

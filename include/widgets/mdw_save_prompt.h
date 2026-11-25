@@ -26,6 +26,8 @@
 
 #include <wx/string.h>
 
+#include <vector>
+
 class PROJECT;
 class WX_INFOBAR;
 class wxWindow;
@@ -37,5 +39,12 @@ class wxWindow;
  * unchecked. Returns true to save.
  */
 bool MdwConfirmSave( wxWindow* aParent, WX_INFOBAR* aInfoBar, const PROJECT& aProject, const wxString& aLocalPath );
+
+/**
+ * MdwConfirmSave for every file of one save. The checks share the three second wait, aInfoBar says once that
+ * some went unchecked, and the prompts come in the order of aLocalPaths. Returns false at the first refusal.
+ */
+bool MdwConfirmSaves( wxWindow* aParent, WX_INFOBAR* aInfoBar, const PROJECT& aProject,
+                      const std::vector<wxString>& aLocalPaths );
 
 #endif // MDW_SAVE_PROMPT_H
