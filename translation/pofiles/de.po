@@ -42,7 +42,7 @@ msgstr ""
 "Project-Id-Version: KiCad i18n Deutsch\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-11-25 02:31+0000\n"
+"PO-Revision-Date: 2026-11-26 10:51+0000\n"
 "Last-Translator: \"Pferd O.\" <pferdob@users.noreply.hosted.weblate.org>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/kicad/master-"
 "source/de/>\n"
@@ -39272,7 +39272,7 @@ msgstr "RS274X: KNOCKOUT-Befehl wurde von GerbView ignoriert"
 
 #: gerbview/rs274x.cpp:690
 msgid "IPNEG Gerber command is deprecated since 2012. Skip it"
-msgstr "IPNEG Gerberkommando ist seit 2012 veraltet. Es wird übersprungen"
+msgstr "Gerber-Befehl IPNEG ist seit 2012 veraltet. Er wird übersprungen"
 
 #: gerbview/toolbars_gerber.cpp:190 gerbview/toolbars_gerber.cpp:309
 msgid "Highlight items belonging to this component"
