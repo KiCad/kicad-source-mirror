@@ -28,10 +28,13 @@ syntax = "proto3";
 package kiapi.mdw;
 
 import "mdw/backend_base.proto";
+import "mdw/mdw_envelope.proto";
 import "workspace/workspace_types.proto";
 
 message LockRequest
 {
+  option (capability_group) = CG_LOCKING;
+
   string item_id        = 1;
   string idempotency_id = 2;
 }
@@ -40,6 +43,8 @@ message LockReply { kiapi.workspace.LockInfo lock = 1; }
 
 message UnlockRequest
 {
+  option (capability_group) = CG_LOCKING;
+
   string item_id        = 1;
   bool   force          = 2; // Administrator override of another user's lock
   string idempotency_id = 3;
@@ -56,6 +61,8 @@ message UnlockReply {}
 // The locked items under a folder, so a file list can show ownership without a query per row
 message ListLocksRequest
 {
+  option (capability_group) = CG_LOCKING;
+
   string      folder_id = 1; // Empty for every lock in the workspace
   PageRequest page      = 2;
 }

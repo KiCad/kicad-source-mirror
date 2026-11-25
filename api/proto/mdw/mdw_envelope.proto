@@ -52,7 +52,17 @@ syntax = "proto3";
 package kiapi.mdw;
 
 import "google/protobuf/any.proto";
+import "google/protobuf/descriptor.proto";
 import "workspace/workspace_types.proto";
+
+/*
+ * The capability group a backend request belongs to, so a client can tell from the request type whether the backend
+ * offers it. A request without the option, as in backend_base.proto, is always allowed.
+ */
+extend google.protobuf.MessageOptions
+{
+  kiapi.workspace.CapabilityGroup capability_group = 50001;
+}
 
 /*
  * A request from the client to the backend on the control channel. channel_token is

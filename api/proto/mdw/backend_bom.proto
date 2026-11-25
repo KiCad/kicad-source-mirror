@@ -28,6 +28,7 @@ syntax = "proto3";
 
 package kiapi.mdw;
 
+import "mdw/mdw_envelope.proto";
 import "workspace/workspace_types.proto";
 
 message BomLine
@@ -52,6 +53,8 @@ message Bom
 // An item without a BOM answers WE_ITEM_NOT_FOUND
 message GetBomRequest
 {
+  option (capability_group) = CG_BOM;
+
   string item_id     = 1; // The project item
   string revision_id = 2;
 }

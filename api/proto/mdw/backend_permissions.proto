@@ -29,11 +29,14 @@ syntax = "proto3";
 
 package kiapi.mdw;
 
+import "mdw/mdw_envelope.proto";
 import "workspace/workspace_types.proto";
 
 // An empty item_id asks for workspace-level permissions, an empty revision_id for the latest revision
 message GetPermissionsRequest
 {
+  option (capability_group) = CG_PERMISSIONS;
+
   string item_id     = 1;
   string revision_id = 2;
 }

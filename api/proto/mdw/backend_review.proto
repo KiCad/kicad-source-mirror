@@ -30,6 +30,7 @@ syntax = "proto3";
 package kiapi.mdw;
 
 import "mdw/backend_base.proto";
+import "mdw/mdw_envelope.proto";
 import "workspace/workspace_types.proto";
 
 enum ReviewState
@@ -64,7 +65,7 @@ message Review
   kiapi.workspace.ItemRef item           = 10; // The reviewed item; an empty source is the answering one
 }
 
-message GetReviewRequest { string review_id = 1; }
+message GetReviewRequest { option (capability_group) = CG_REVIEW; string review_id = 1; }
 message GetReviewReply { Review review = 1; }
 
 /*
@@ -75,6 +76,8 @@ message GetReviewReply { Review review = 1; }
  */
 message ListReviewsRequest
 {
+  option (capability_group) = CG_REVIEW;
+
   string      item_id     = 1;
   string      revision_id = 2; // Empty for every revision, otherwise only reviews naming it or WE_NOT_SUPPORTED
   PageRequest page        = 3;

@@ -29,11 +29,14 @@ syntax = "proto3";
 package kiapi.mdw;
 
 import "mdw/backend_base.proto";
+import "mdw/mdw_envelope.proto";
 import "workspace/workspace_types.proto";
 
 // An empty revision_id reads the latest revision
 message GetPartRequest
 {
+  option (capability_group) = CG_PARTS;
+
   string part_id     = 1;
   string revision_id = 2;
 }
@@ -41,6 +44,8 @@ message GetPartReply { kiapi.workspace.Part part = 1; }
 
 message SearchPartsRequest
 {
+  option (capability_group) = CG_PARTS;
+
   string      text = 1;
   PageRequest page = 2;
 }
@@ -58,7 +63,7 @@ message SearchPartsReply
  * symbol serves many parts, so the caller shows the candidates and never picks
  * one. At most 1000 members per request.
  */
-message ResolvePartsRequest { repeated kiapi.workspace.ItemRef members = 1; }
+message ResolvePartsRequest { option (capability_group) = CG_PARTS; repeated kiapi.workspace.ItemRef members = 1; }
 
 message ResolvedPart
 {

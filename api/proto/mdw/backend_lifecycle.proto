@@ -34,13 +34,16 @@ syntax = "proto3";
 package kiapi.mdw;
 
 import "mdw/backend_shared_libs.proto";
+import "mdw/mdw_envelope.proto";
 import "workspace/workspace_types.proto";
 
-message GetLifecycleDefinitionRequest { string item_id = 1; }
+message GetLifecycleDefinitionRequest { option (capability_group) = CG_LIFECYCLE; string item_id = 1; }
 message GetLifecycleDefinitionReply { kiapi.workspace.LifecycleDefinition definition = 1; }
 
 message GetAvailableTransitionsRequest
 {
+  option (capability_group) = CG_LIFECYCLE;
+
   string item_id     = 1;
   string revision_id = 2;
 }
@@ -49,6 +52,8 @@ message GetAvailableTransitionsReply { repeated kiapi.workspace.LifecycleTransit
 
 message TransitionLifecycleRequest
 {
+  option (capability_group) = CG_LIFECYCLE;
+
   string item_id         = 1;
   string revision_id     = 2;
   string target_state_id = 3;
@@ -74,6 +79,8 @@ message TransitionLifecycleReply
  */
 message ReleaseRevisionRequest
 {
+  option (capability_group) = CG_LIFECYCLE;
+
   string item_id          = 1;
   string base_revision_id = 2;
   string local_path       = 3;

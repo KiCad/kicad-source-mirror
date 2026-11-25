@@ -46,6 +46,7 @@ syntax = "proto3";
 package kiapi.mdw;
 
 import "mdw/backend_base.proto";
+import "mdw/mdw_envelope.proto";
 import "workspace/workspace_types.proto";
 
 enum SharedLibType
@@ -73,6 +74,8 @@ message SharedLibrary
 // Write every library at a snapshot into local_root. pin is a Snapshot token; empty means the latest
 message MaterializeSharedLibrariesRequest
 {
+  option (capability_group) = CG_SHARED_LIBRARIES;
+
   string local_root     = 1;
   string pin            = 2; // A Snapshot token
   string idempotency_id = 3;
@@ -150,6 +153,8 @@ message ConflictResolution
  */
 message UpdateSharedLibrariesRequest
 {
+  option (capability_group) = CG_SHARED_LIBRARIES;
+
   string                      local_root     = 1;
   repeated ConflictResolution resolutions    = 2;
   string                      idempotency_id = 3;
@@ -192,6 +197,8 @@ message MemberRelease
 // Membership and revisions at snapshot, a Snapshot token; empty means the latest
 message ListMembersRequest
 {
+  option (capability_group) = CG_SHARED_LIBRARIES;
+
   string      library_id = 1;
   PageRequest page       = 2;
   string      snapshot   = 3;
@@ -232,6 +239,8 @@ message MemberResult
  */
 message CheckInSharedLibraryRequest
 {
+  option (capability_group) = CG_SHARED_LIBRARIES;
+
   string              local_root     = 1;
   repeated string     item_ids       = 2;
   string              comment        = 3;

@@ -29,13 +29,16 @@ syntax = "proto3";
 package kiapi.mdw;
 
 import "mdw/backend_base.proto";
+import "mdw/mdw_envelope.proto";
 import "workspace/workspace_types.proto";
 
-message GetSearchSchemaRequest {}
+message GetSearchSchemaRequest { option (capability_group) = CG_SEARCH; }
 message GetSearchSchemaReply { repeated kiapi.workspace.SearchField fields = 1; }
 
 message SearchRequest
 {
+  option (capability_group) = CG_SEARCH;
+
   string                                text    = 1;
   repeated kiapi.workspace.SearchFilter filters = 2;
   PageRequest                           page    = 3;

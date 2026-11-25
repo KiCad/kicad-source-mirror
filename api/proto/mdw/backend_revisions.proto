@@ -34,11 +34,14 @@ syntax = "proto3";
 package kiapi.mdw;
 
 import "mdw/backend_base.proto";
+import "mdw/mdw_envelope.proto";
 import "workspace/workspace_types.proto";
 
 // Newest first
 message GetRevisionHistoryRequest
 {
+  option (capability_group) = CG_REVISIONS;
+
   string      item_id = 1;
   PageRequest page    = 2;
 }
@@ -51,6 +54,8 @@ message GetRevisionHistoryReply
 
 message DownloadRevisionRequest
 {
+  option (capability_group) = CG_REVISIONS;
+
   string item_id     = 1;
   string revision_id = 2;
   string local_path  = 3;
@@ -108,7 +113,7 @@ message PlacedPart
 }
 
 // Asked of the source that owns the members. One answer per part, in request order
-message CheckPlacedPartsRequest { repeated PlacedPart parts = 1; }
+message CheckPlacedPartsRequest { option (capability_group) = CG_REVISIONS; repeated PlacedPart parts = 1; }
 message CheckPlacedPartsReply { repeated PartFacts facts = 1; }
 
 enum Severity
@@ -129,6 +134,8 @@ message PlacedPartCheck
 
 message CheckBaselineRequest
 {
+  option (capability_group) = CG_REVISIONS;
+
   string              item_id     = 1; // The project item, empty for a design not added to the source yet
   string              revision_id = 2; // The project revision to release
   repeated PlacedPart parts       = 3;
@@ -163,6 +170,8 @@ message BaselineException
 
 message CreateBaselineRequest
 {
+  option (capability_group) = CG_REVISIONS;
+
   string                     item_id         = 1; // The project item
   string                     revision_id     = 2; // The project revision to release
   repeated PlacedPart        parts           = 3;
