@@ -2057,6 +2057,9 @@ void DIALOG_TRACK_VIA_PROPERTIES::syncPostMachineControls( bool aFront, bool aFr
         ctrls.m_AngleOrDepthLabel->SetLabel( _( "Angle:" ) );
         ctrls.m_AngleOrDepthUnits->SetLabel( _( "deg" ) );
         ctrls.m_AngleOrDepth.SetUnits( EDA_UNITS::DEGREES );
+
+        if( selection == POST_MACHINE_NONE )
+            ctrls.m_AngleOrDepth.SetValue( wxEmptyString );
     }
 
     // Initialize values if this was a user event that turned on post machining
