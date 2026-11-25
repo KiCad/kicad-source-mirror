@@ -50,7 +50,7 @@ msgstr ""
 "Project-Id-Version: KiCad_zh_CN_Master_v0.0.32\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-11-19 07:51+0000\n"
+"PO-Revision-Date: 2026-11-26 10:51+0000\n"
 "Last-Translator: CloverGit <w991593239@163.com>\n"
 "Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/"
 "projects/kicad/master-source/zh_Hans/>\n"
@@ -27768,12 +27768,8 @@ msgstr ""
 
 #: eeschema/eeschema_jobs_handler.cpp:2008
 #: pcbnew/downgrade/board_downgrade.cpp:2673
-#, fuzzy
 msgid "Net chains"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "网络链"
 
 #: eeschema/eeschema_jobs_handler.cpp:2009
 #, fuzzy
@@ -27943,12 +27939,8 @@ msgstr ""
 "DO NOT submit any content without human review.\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:3218
-#, fuzzy
 msgid "Failed to load one or more input schematics\n"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review.\n"
+msgstr "加载一个或多个输入原理图失败\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:3233
 #, fuzzy
@@ -28005,12 +27997,9 @@ msgid "Failed to save merged project file: %s\n"
 msgstr "保存合并后的工程文件失败: %s\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:3541 pcbnew/pcbnew_jobs_handler.cpp:4638
-#, c-format, fuzzy
+#, c-format
 msgid "Merge completed with %zu unresolved conflict(s) in %s\n"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review.\n"
+msgstr "合并完成, %2$s 中有 %1$zu 个未解决的冲突\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:3564 kicad/cli/command_mergetool.cpp:118
 #: pcbnew/pcbnew_jobs_handler.cpp:5036
@@ -28018,20 +28007,14 @@ msgid "--output is required\n"
 msgstr "需要指定 --output 参数\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:3651
-#, c-format, fuzzy
+#, c-format
 msgid "Failed to save merged symbol library: %s\n"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review.\n"
+msgstr "保存合并后的符号库失败: %s\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:3666
-#, c-format, fuzzy
+#, c-format
 msgid "Symbol library merge completed with %zu unresolved conflict(s) in %s\n"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review.\n"
+msgstr "符号库合并完成, %2$s 中有 %1$zu 个未解决的冲突\n"
 
 #: eeschema/eeschema_settings.cpp:69 eeschema/tools/sch_actions.cpp:1286
 msgid "Net Navigator"
@@ -31506,7 +31489,7 @@ msgstr "无法将 %s 作为符号进行解析"
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.cpp:358
 msgid "Invalid symbol name"
-msgstr "无效符号名称"
+msgstr "无效的符号名称"
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.cpp:374
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.cpp:3642
@@ -31811,12 +31794,9 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: eeschema/sch_io/orcad/orcad_converter_sheet.cpp:3686
-#, c-format, fuzzy
+#, c-format
 msgid "Cannot place OrCAD label '%s' without a wire intersection."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "缺少连线交点, 无法放置 OrCAD 标签 '%s'。"
 
 #: eeschema/sch_io/orcad/orcad_converter_sheet.cpp:3706
 #, c-format, fuzzy
@@ -31865,12 +31845,9 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: eeschema/sch_io/orcad/orcad_converter_sheet.cpp:7849
-#, c-format, fuzzy
+#, c-format
 msgid "An embedded picture could not be decoded and was skipped (%s)."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "无法解码内嵌图片, 已跳过 (%s)。"
 
 #: eeschema/sch_io/orcad/orcad_converter_symbols.cpp:718
 #, c-format, fuzzy
@@ -32718,12 +32695,8 @@ msgid "Library Description"
 msgstr "库描述"
 
 #: eeschema/sch_symbol.cpp:5512
-#, fuzzy
 msgid "Local Power"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "局部电源符号"
 
 #: eeschema/sch_table.cpp:447
 #, c-format
@@ -33900,7 +33873,7 @@ msgstr "信号名不能为空。"
 
 #: eeschema/sim/kibis/ibis_parser.cpp:189
 msgid "Model name cannot be empty."
-msgstr "型号名不能为空。"
+msgstr "模型名称不能为空。"
 
 #: eeschema/sim/kibis/ibis_parser.cpp:198
 msgid "Rpin is not valid."
@@ -33940,7 +33913,7 @@ msgstr "无法根据此 IV 表对电流进行插值。"
 
 #: eeschema/sim/kibis/ibis_parser.cpp:383
 msgid "There is an invalid voltage in an IV table"
-msgstr "IV 表中有一个无效电压"
+msgstr "IV 表中存在无效电压"
 
 #: eeschema/sim/kibis/ibis_parser.cpp:390
 msgid "There is an invalid current in an IV table"
@@ -33960,7 +33933,7 @@ msgstr "无效的上升 dV/dt。"
 
 #: eeschema/sim/kibis/ibis_parser.cpp:470
 msgid "Model name cannot be empty"
-msgstr "型号名称不能为空"
+msgstr "模型名称不能为空"
 
 #: eeschema/sim/kibis/ibis_parser.cpp:475
 msgid "Checking model "
@@ -35015,15 +34988,15 @@ msgstr "保存对工作簿的更改?"
 
 #: eeschema/sim/simulator_frame_ui.cpp:177
 msgid "Measure Min"
-msgstr "测量最小"
+msgstr "测量最小值"
 
 #: eeschema/sim/simulator_frame_ui.cpp:178
 msgid "Measure Max"
-msgstr "测量最大"
+msgstr "测量最大值"
 
 #: eeschema/sim/simulator_frame_ui.cpp:179
 msgid "Measure Average"
-msgstr "测量平均"
+msgstr "测量平均值"
 
 #: eeschema/sim/simulator_frame_ui.cpp:180
 msgid "Measure RMS"
@@ -35417,12 +35390,8 @@ msgid "<b>A Power Symbol should have only one unit</b><br><br>"
 msgstr "<b> 电源符号只应有一个单元</b><br><br>"
 
 #: eeschema/symbol_checker.cpp:262
-#, fuzzy
 msgid "<b>A Power Symbol should have exactly one pin</b><br><br>"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "<b>电源符号应有且仅有一个引脚</b><br><br>"
 
 #: eeschema/symbol_checker.cpp:269
 msgid "<b>A Power Symbol should have only one pin</b><br><br>"
@@ -35551,12 +35520,9 @@ msgid "Library changes are unsaved"
 msgstr "库变更未保存"
 
 #: eeschema/symbol_editor/symbol_edit_frame.cpp:1110
-#, c-format, fuzzy
+#, c-format
 msgid "Editing %s from schematic.  Saving will update the schematic only."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "正在编辑来自项目原理图的符号 %s, 保存时将仅更新原理图。"
 
 #: eeschema/symbol_editor/symbol_edit_frame.cpp:1114
 #, c-format
@@ -35643,12 +35609,9 @@ msgstr "正在加载 '%s' 库..."
 
 #: eeschema/symbol_editor/symbol_edit_frame.cpp:1677
 #: eeschema/symbol_editor/symbol_edit_frame.cpp:1703
-#, c-format, fuzzy
+#, c-format
 msgid "Failed to remove existing library backup file '%s'."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "无法移除已有的库备份文件 '%s'。"
 
 #: eeschema/symbol_editor/symbol_edit_frame.cpp:1685
 #, c-format
@@ -37895,7 +37858,7 @@ msgstr "从总线上展开一条连线"
 
 #: eeschema/tools/sch_actions.cpp:1752 pcbnew/tools/pcb_actions.cpp:3201
 msgid "Undo Last Segment"
-msgstr "撤消上一段"
+msgstr "撤销上一段"
 
 #: eeschema/tools/sch_actions.cpp:1753
 msgid "Walks the current line back one segment."
@@ -38929,7 +38892,7 @@ msgstr "找不到 '%s' 页面。"
 #: eeschema/tools/sch_point_editor.cpp:1330
 #: pcbnew/tools/pcb_point_editor.cpp:3116
 msgid "Move Point"
-msgstr "移动端点"
+msgstr "移动点"
 
 #: eeschema/tools/sch_point_editor.cpp:1589
 msgid "Add Corner"
@@ -39131,7 +39094,7 @@ msgstr "禁用「同步引脚模式」选项以避免此提示。"
 
 #: eeschema/tools/symbol_editor_pin_tool.cpp:270
 msgid "Place Pin Anyway"
-msgstr "任意位置放置引脚"
+msgstr "仍要放置引脚"
 
 #: eeschema/tools/symbol_editor_pin_tool.cpp:488
 msgid "Repeat Pin"
@@ -40282,7 +40245,7 @@ msgstr "无法创建临时文件以解压 '%s'。"
 #: gerbview/files.cpp:539
 #, c-format
 msgid "Skipped file '%s' (gerber job file)."
-msgstr "已跳过文件 '%s'(Gerber 作业文件)。"
+msgstr "已跳过文件 '%s' (Gerber 作业文件)。"
 
 #: gerbview/files.cpp:583
 #, c-format
@@ -40297,7 +40260,7 @@ msgstr "<b>无法写入临时文件 '%s'。</b>"
 #: gerbview/files.cpp:630
 #, c-format
 msgid "Skipped file '%s' (unknown type)."
-msgstr "已跳过文件 '%s'(未知类型)。"
+msgstr "已跳过文件 '%s' (未知类型)。"
 
 #: gerbview/files.cpp:667
 #, c-format
@@ -40642,7 +40605,7 @@ msgstr "在新层上打开 Excellon 钻孔文件。"
 
 #: gerbview/tools/gerbview_actions.cpp:62
 msgid "Open Gerber Job File..."
-msgstr "打开 Gerber Job 文件..."
+msgstr "打开 Gerber 作业文件..."
 
 #: gerbview/tools/gerbview_actions.cpp:63
 msgid "Open a Gerber job file and its associated gerber plot files"
@@ -53910,7 +53873,7 @@ msgstr "零点:"
 
 #: pcbnew/dialogs/dialog_gendrill_base.cpp:168
 msgid "Decimal format (recommended)"
-msgstr "十进制格式(推荐)"
+msgstr "十进制格式 (推荐)"
 
 #: pcbnew/dialogs/dialog_gendrill_base.cpp:168
 msgid "Suppress leading zeros"
@@ -54591,7 +54554,7 @@ msgstr "根据拐角和尺寸"
 #: pcbnew/dialogs/dialog_grid_item_properties_base.cpp:67
 #: pcbnew/dialogs/dialog_shape_properties_base.cpp:69
 msgid "By Center and Size"
-msgstr "根据中点和尺寸"
+msgstr "根据中心和尺寸"
 
 #: pcbnew/dialogs/dialog_grid_item_properties.cpp:352
 msgid "Radius spacing:"
@@ -55580,7 +55543,7 @@ msgstr "封装 %s (%s), %s, 旋转 %g°"
 #: pcbnew/dialogs/dialog_pad_properties.cpp:704
 #: pcbnew/dialogs/dialog_text_properties.cpp:312
 msgid "back side (mirrored)"
-msgstr "背面(镜像)"
+msgstr "背面 (镜像)"
 
 #: pcbnew/dialogs/dialog_pad_properties.cpp:704
 #: pcbnew/dialogs/dialog_text_properties.cpp:312
@@ -69926,7 +69889,7 @@ msgstr "库 '%s' 没有封装 '%s'。"
 #: pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr_parser.cpp:1459
 #, c-format
 msgid "Unknown token '%s'"
-msgstr "未知标记 \"%s\""
+msgstr "未知标记 '%s'"
 
 #: pcbnew/pcb_io/geda/pcb_io_geda.cpp:353
 #: pcbnew/pcb_io/geda/pcb_io_geda.cpp:1314
@@ -75880,12 +75843,8 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: pcbnew/tools/pcb_actions.cpp:1252
-#, fuzzy
 msgid "Match Properties Settings..."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "匹配属性设置..."
 
 #: pcbnew/tools/pcb_actions.cpp:1253
 #, fuzzy
@@ -77538,7 +77497,7 @@ msgstr "显示向导选择器"
 
 #: pcbnew/tools/pcb_actions.cpp:3394
 msgid "Select wizard script to run"
-msgstr "选择向导脚本运行"
+msgstr "选择要运行的向导脚本"
 
 #: pcbnew/tools/pcb_actions.cpp:3400
 msgid "Reset wizard parameters"
