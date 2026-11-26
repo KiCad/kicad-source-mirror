@@ -20,6 +20,8 @@
 
 #include "allegro_builder.h"
 #include "allegro_db_utils.h"
+#include "convert/allegro_db.h"
+#include "layer_ids.h"
 
 #include <algorithm>
 #include <array>
@@ -2483,10 +2485,10 @@ std::vector<std::unique_ptr<BOARD_ITEM>> BOARD_BUILDER::buildGraphicItems( const
     }
     case 0x28:
     {
-        const auto&                shapeData = BlockDataAs<BLK_0x28_SHAPE>( aBlock );
-        std::unique_ptr<PCB_SHAPE> shape = buildPolygon( shapeData, aParent );
+        const auto&                             shapeData = BlockDataAs<BLK_0x28_SHAPE>( aBlock );
+        std::vector<std::unique_ptr<PCB_SHAPE>> shapes = buildShape( shapeData, aParent );
 
-        if( shape )
+        for( std::unique_ptr<PCB_SHAPE>& shape : shapes )
             newItems.push_back( std::move( shape ) );
 
         break;
@@ -2715,48 +2717,18 @@ std::unique_ptr<PCB_SHAPE> BOARD_BUILDER::buildRect( const BLK_0x0E_RECT& aRect,
 }
 
 
-std::unique_ptr<PCB_SHAPE> BOARD_BUILDER::buildPolygon( const BLK_0x28_SHAPE& aPolygon, BOARD_ITEM_CONTAINER& aParent )
-{
-    std::unique_ptr<PCB_SHAPE> shape = std::make_unique<PCB_SHAPE>( &aParent );
-
-    PCB_LAYER_ID layer = getLayer( aPolygon.m_Layer );
-    shape->SetLayer( layer );
-
-    shape->SetShape( SHAPE_T::POLY );
-
-    SHAPE_LINE_CHAIN chain = buildOutline( aPolygon );
-
-    if( chain.PointCount() < 3 )
-    {
-        wxLogTrace( traceAllegroBuilder, "Polygon (0x28) with key %#010x has fewer than 3 points, skipping",
-                    aPolygon.m_Key );
-        return nullptr;
-    }
-
-    chain.SetClosed( true );
-    shape->SetPolyShape( chain );
-
-    const int lineWidth = 0;
-    shape->SetWidth( lineWidth );
-
-    return shape;
-}
-
-
-std::vector<std::unique_ptr<PCB_SHAPE>> BOARD_BUILDER::buildPolygonShapes( const BLK_0x28_SHAPE& aShapeData,
+std::vector<std::unique_ptr<PCB_SHAPE>> BOARD_BUILDER::buildShapeSegments( const BLK_0x28_SHAPE& aShapeData,
+                                                                           PCB_LAYER_ID          aLayer,
                                                                            BOARD_ITEM_CONTAINER& aParent )
 {
     std::vector<std::unique_ptr<PCB_SHAPE>> shapes;
 
-    PCB_LAYER_ID layer = getLayer( aShapeData.m_Layer );
-
-    // Walk the segments in this shape and create PCB_SHAPE objects on Edge_Cuts
     const LL_WALKER segWalker{ aShapeData.m_FirstSegmentPtr, aShapeData.m_Key, m_brdDb };
 
     for( const BLOCK_BASE* segBlock : segWalker )
     {
-        std::unique_ptr<PCB_SHAPE> shape = std::make_unique<PCB_SHAPE>( &m_board );
-        shape->SetLayer( layer );
+        std::unique_ptr<PCB_SHAPE> shape = std::make_unique<PCB_SHAPE>( &aParent );
+        shape->SetLayer( aLayer );
 
         switch( segBlock->GetBlockType() )
         {
@@ -2764,13 +2736,14 @@ std::vector<std::unique_ptr<PCB_SHAPE>> BOARD_BUILDER::buildPolygonShapes( const
         {
             const auto& arc = BlockDataAs<BLK_0x01_ARC>( *segBlock );
 
-            shape->SetWidth( shapeWidth( arc.m_Width, layer ) );
+            shape->SetWidth( shapeWidth( arc.m_Width, aLayer ) );
 
             VECTOR2I start = scale( { arc.m_StartX, arc.m_StartY } );
             VECTOR2I end = scale( { arc.m_EndX, arc.m_EndY } );
             VECTOR2I c = scale( KiROUND( VECTOR2D{ arc.m_CenterX, arc.m_CenterY } ) );
 
             int radius = scale( arc.m_Radius );
+
             if( start == end )
             {
                 shape->SetShape( SHAPE_T::CIRCLE );
@@ -2815,7 +2788,7 @@ std::vector<std::unique_ptr<PCB_SHAPE>> BOARD_BUILDER::buildPolygonShapes( const
             shape->SetShape( SHAPE_T::SEGMENT );
             shape->SetStart( start );
             shape->SetEnd( end );
-            shape->SetWidth( shapeWidth( seg.m_Width, layer ) );
+            shape->SetWidth( shapeWidth( seg.m_Width, aLayer ) );
             break;
         }
         default:
@@ -2825,6 +2798,84 @@ std::vector<std::unique_ptr<PCB_SHAPE>> BOARD_BUILDER::buildPolygonShapes( const
 
         shapes.push_back( std::move( shape ) );
     }
+
+    return shapes;
+}
+
+
+/**
+ * Get the outline width of a 0x28 shape.
+ *
+ * The width is stored on the outline primitives, not on the shape itself. Every chain seen
+ * so far is uniform, so the first block is enough.
+ */
+static uint32_t getShapeOutlineWidth( const BLK_0x28_SHAPE& aShape, const BRD_DB& aBoard )
+{
+    LL_WALKER segWalker( aShape.m_FirstSegmentPtr, aShape.m_Key, aBoard );
+
+    for( const auto& segBlock : segWalker )
+    {
+        switch( segBlock->GetBlockType() )
+        {
+        case 0x01:
+            return BlockDataAs<BLK_0x01_ARC>( *segBlock ).m_Width;
+
+        case 0x15:
+        case 0x16:
+        case 0x17:
+            return BlockDataAs<BLK_0x15_16_17_SEGMENT>( *segBlock ).m_Width;
+
+        default:
+            return 0;
+        }
+    }
+
+    return 0;
+}
+
+
+std::vector<std::unique_ptr<PCB_SHAPE>> BOARD_BUILDER::buildShape( const BLK_0x28_SHAPE& aShape,
+                                                                   BOARD_ITEM_CONTAINER& aParent )
+{
+    std::vector<std::unique_ptr<PCB_SHAPE>> shapes;
+
+    const PCB_LAYER_ID layer = getLayer( aShape.m_Layer );
+
+    SHAPE_POLY_SET polySet = shapeToPolySet( aShape );
+
+    if( polySet.OutlineCount() == 0 || polySet.Outline( 0 ).PointCount() < 3 )
+    {
+        wxLogTrace( traceAllegroBuilder, "Polygon (0x28) with key %#010x does not enclose an area, skipping",
+                    aShape.m_Key );
+        return shapes;
+    }
+
+    const bool filledInAllegro = ( aShape.GetFlags() & BLK_0x28_SHAPE::FLAGS::FILLED ) != 0;
+
+    // Some common layers are treated as outlines rather than filled regions, even if
+    // they were filled in Allegro. Primarily this is to do with KiCad's renderer,
+    // as opaque filled regions would obscure other objects, whereas in Allegro a solid fill
+    // is a fine dot pattern that does not obscure underlying layers.
+    const bool forceOutline = layer == Edge_Cuts || layer == F_CrtYd || layer == B_CrtYd;
+
+    const bool isFilled = filledInAllegro && !forceOutline;
+
+    // The width comes from the outline primitives. It is 0 on filled shapes and on some
+    // unfilled ones, which then fall back to the layer's default width in KiCad.
+    const uint32_t width_unscaled = getShapeOutlineWidth( aShape, m_brdDb );
+    int            width_iu = 0;
+
+    if( width_unscaled > 0 || !isFilled )
+        width_iu = shapeWidth( width_unscaled, layer );
+
+    std::unique_ptr<PCB_SHAPE> shape = std::make_unique<PCB_SHAPE>( &aParent );
+    shape->SetLayer( layer );
+    shape->SetShape( SHAPE_T::POLY );
+    shape->SetWidth( width_iu );
+    shape->SetPolyShape( polySet );
+    shape->SetFilled( isFilled );
+
+    shapes.push_back( std::move( shape ) );
 
     return shapes;
 }
@@ -3756,17 +3807,6 @@ std::unique_ptr<FOOTPRINT> BOARD_BUILDER::buildFootprint( const BLK_0x2D_FOOTPRI
 
             for( std::unique_ptr<BOARD_ITEM>& item : shapes )
             {
-                // If we find shapes in the areas list, they are (presumably) filled.
-                // Maybe there's a flag to look at rather than just assuming this?
-                if( item->Type() == PCB_SHAPE_T )
-                {
-                    PCB_SHAPE& shape = static_cast<PCB_SHAPE&>( *item );
-
-                    // But in KiCad, courtyards are usually not filled even if they come in as "areas"
-                    if( shape.GetLayer() != F_CrtYd && shape.GetLayer() != B_CrtYd )
-                        shape.SetFilled( true );
-                }
-
                 if( fpGraphics.IsFirst( item.get() ) )
                     fp->Add( item.release() );
             }
@@ -4160,7 +4200,7 @@ void BOARD_BUILDER::createBoardShapes()
             if( layerIsZone( shapeData.m_Layer ) )
                 continue;
 
-            std::vector<std::unique_ptr<PCB_SHAPE>> shapeItems = buildPolygonShapes( shapeData, m_board );
+            std::vector<std::unique_ptr<PCB_SHAPE>> shapeItems = buildShape( shapeData, m_board );
             uint32_t                                idSeq = 0;
 
             for( std::unique_ptr<PCB_SHAPE>& shapeItem : shapeItems )
@@ -4219,7 +4259,7 @@ void BOARD_BUILDER::createBoardShapes()
             if( layerIsZone( shapeData.m_Layer ) )
                 continue;
 
-            std::vector<std::unique_ptr<PCB_SHAPE>> shapeItems = buildPolygonShapes( shapeData, m_board );
+            std::vector<std::unique_ptr<PCB_SHAPE>> shapeItems = buildShape( shapeData, m_board );
             uint32_t                                idSeq = 0;
 
             for( std::unique_ptr<PCB_SHAPE>& shapeItem : shapeItems )

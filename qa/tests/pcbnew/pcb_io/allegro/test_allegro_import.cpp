@@ -1077,8 +1077,9 @@ BOOST_AUTO_TEST_CASE( UnlinkedCalculatedFillsJoinZones )
         }
     }
 
-    // These 62 copper drawings have no confirmed zone owner in this fixture.
-    BOOST_CHECK_EQUAL( fixedCopperPolygons, 62 );
+    // 62 of these are calculated fills with no confirmed zone owner in this fixture. The other
+    // 3 are copper 0x28 blocks that sit on the board's shape lists.
+    BOOST_CHECK_EQUAL( fixedCopperPolygons, 62 + 3 );
 }
 
 
@@ -2537,6 +2538,29 @@ BOOST_AUTO_TEST_CASE( OutlineEndpoints )
     const double milToNm = 25400.0;
     const int    toleranceNm = static_cast<int>( 2.0 * milToNm );
 
+    struct EDGE
+    {
+        VECTOR2I start;
+        VECTOR2I end;
+    };
+
+    struct ARC_EDGE
+    {
+        VECTOR2I start;
+        VECTOR2I end;
+        VECTOR2I center;
+        double   radius;
+    };
+
+    // Compute the Manhattan distance between an Allegro point and a board point.
+    // The importer negates Y, so the .alg Y is compared with the negated board Y.
+    const auto dist = []( const VECTOR2I& aAlgPt, const VECTOR2I& aBoardPt ) -> int64_t
+    {
+        int64_t dx = std::abs( static_cast<int64_t>( aAlgPt.x ) - static_cast<int64_t>( aBoardPt.x ) );
+        int64_t dy = std::abs( static_cast<int64_t>( aAlgPt.y ) + static_cast<int64_t>( aBoardPt.y ) );
+        return dx + dy;
+    };
+
     for( const auto& [brdFile, algFile] : testBoards )
     {
         BOOST_TEST_CONTEXT( "Board: " << brdFile )
@@ -2546,36 +2570,11 @@ BOOST_AUTO_TEST_CASE( OutlineEndpoints )
             if( algOutlines.designOutlineCount == 0 )
                 continue;
 
-            // Only validate endpoint-by-endpoint for pure-LINE outlines
-            bool allLines = true;
-
-            for( const auto& seg : algOutlines.designOutlineSegments )
-            {
-                if( seg.type != ALG_OUTLINE_DATA::SEGMENT_TYPE::LINE
-                    && seg.type != ALG_OUTLINE_DATA::SEGMENT_TYPE::RECTANGLE )
-                {
-                    allLines = false;
-                    break;
-                }
-            }
-
-            if( !allLines )
-            {
-                BOOST_TEST_MESSAGE( "  Outline has arcs, skipping endpoint-level validation" );
-                continue;
-            }
-
             BOARD* board = GetCachedBoard( brdFile );
             BOOST_REQUIRE( board );
 
-            // Collect all Edge_Cuts segment endpoints
-            struct ENDPOINT_PAIR
-            {
-                VECTOR2I start;
-                VECTOR2I end;
-            };
-
-            std::vector<ENDPOINT_PAIR> boardSegments;
+            std::vector<EDGE>     boardLines;
+            std::vector<ARC_EDGE> boardArcs;
 
             for( BOARD_ITEM* item : board->Drawings() )
             {
@@ -2585,21 +2584,72 @@ BOOST_AUTO_TEST_CASE( OutlineEndpoints )
                 PCB_SHAPE* shape = static_cast<PCB_SHAPE*>( item );
 
                 if( shape->GetShape() == SHAPE_T::SEGMENT )
-                    boardSegments.push_back( { shape->GetStart(), shape->GetEnd() } );
+                {
+                    boardLines.push_back( { shape->GetStart(), shape->GetEnd() } );
+                }
+                else if( shape->GetShape() == SHAPE_T::ARC )
+                {
+                    boardArcs.push_back( {
+                            shape->GetStart(),
+                            shape->GetEnd(),
+                            shape->GetCenter(),
+                            static_cast<double>( shape->GetRadius() ),
+                    } );
+                }
+                else if( shape->GetShape() == SHAPE_T::POLY )
+                {
+                    // The outline may be a single polygon, in which case the shapes have to be
+                    // walked rather than the segments: one arc spans many segments.
+                    const SHAPE_LINE_CHAIN& chain = shape->GetPolyShape().COutline( 0 );
+
+                    for( int i = 0; i != -1 && i < chain.PointCount(); i = chain.NextShape( i ) )
+                    {
+                        // The final shape of a closed chain wraps back to the first point
+                        int endIdx = chain.NextShape( i );
+
+                        if( endIdx < 0 )
+                            endIdx = chain.IsClosed() ? 0 : chain.PointCount() - 1;
+
+                        // A closed chain can carry duplicate points at the join, which would
+                        // otherwise be counted as a zero-length edge
+                        if( i == endIdx || chain.CPoint( i ) == chain.CPoint( endIdx ) )
+                            continue;
+
+                        if( chain.IsArcStart( i ) )
+                        {
+                            const SHAPE_ARC& arc = chain.Arc( chain.ArcIndex( i ) );
+
+                            boardArcs.push_back( { arc.GetStart(), arc.GetEnd(), arc.GetCenter(), arc.GetRadius() } );
+                        }
+                        else
+                        {
+                            boardLines.push_back( { chain.CPoint( i ), chain.CPoint( endIdx ) } );
+                        }
+                    }
+                }
             }
 
-            // Build expected segments from .alg, expanding RECTANGLEs into 4 segments
-            std::vector<ENDPOINT_PAIR> algSegments;
+            // Build the expected shapes from .alg, expanding RECTANGLEs into 4 segments.
+            std::vector<EDGE>     algLines;
+            std::vector<ARC_EDGE> algArcs;
 
             for( const auto& seg : algOutlines.designOutlineSegments )
             {
-                if( seg.type == ALG_OUTLINE_DATA::SEGMENT_TYPE::LINE )
+                if( seg.type == ALG_OUTLINE_DATA::SEGMENT_TYPE::ARC )
                 {
-                    VECTOR2I start( static_cast<int>( seg.x1 * milToNm ),
-                                    static_cast<int>( seg.y1 * milToNm ) );
-                    VECTOR2I end( static_cast<int>( seg.x2 * milToNm ),
-                                  static_cast<int>( seg.y2 * milToNm ) );
-                    algSegments.push_back( { start, end } );
+                    algArcs.push_back( {
+                            { static_cast<int>( seg.x1 * milToNm ), static_cast<int>( seg.y1 * milToNm ) },
+                            { static_cast<int>( seg.x2 * milToNm ), static_cast<int>( seg.y2 * milToNm ) },
+                            { static_cast<int>( seg.centerX * milToNm ), static_cast<int>( seg.centerY * milToNm ) },
+                            seg.radius * milToNm,
+                    } );
+                }
+                else if( seg.type == ALG_OUTLINE_DATA::SEGMENT_TYPE::LINE )
+                {
+                    algLines.push_back( {
+                            { static_cast<int>( seg.x1 * milToNm ), static_cast<int>( seg.y1 * milToNm ) },
+                            { static_cast<int>( seg.x2 * milToNm ), static_cast<int>( seg.y2 * milToNm ) },
+                    } );
                 }
                 else if( seg.type == ALG_OUTLINE_DATA::SEGMENT_TYPE::RECTANGLE )
                 {
@@ -2608,51 +2658,38 @@ BOOST_AUTO_TEST_CASE( OutlineEndpoints )
                     int x2 = static_cast<int>( seg.x2 * milToNm );
                     int y2 = static_cast<int>( seg.y2 * milToNm );
 
-                    algSegments.push_back( { { x1, y1 }, { x2, y1 } } );
-                    algSegments.push_back( { { x2, y1 }, { x2, y2 } } );
-                    algSegments.push_back( { { x2, y2 }, { x1, y2 } } );
-                    algSegments.push_back( { { x1, y2 }, { x1, y1 } } );
+                    algLines.push_back( { { x1, y1 }, { x2, y1 } } );
+                    algLines.push_back( { { x2, y1 }, { x2, y2 } } );
+                    algLines.push_back( { { x2, y2 }, { x1, y2 } } );
+                    algLines.push_back( { { x1, y2 }, { x1, y1 } } );
                 }
             }
 
-            BOOST_CHECK_EQUAL( boardSegments.size(), algSegments.size() );
+            BOOST_TEST_MESSAGE( "  board: " << boardLines.size() << " lines, " << boardArcs.size() << " arcs; .alg: "
+                                            << algLines.size() << " lines, " << algArcs.size() << " arcs" );
 
-            if( boardSegments.size() != algSegments.size() )
-                continue;
 
-            // Match each .alg segment to a board segment by finding closest start/end pair.
-            // Allegro and KiCad may have opposite Y axis, so we compare using absolute
-            // coordinate deltas.
-            int matchedCount = 0;
+            BOOST_CHECK_EQUAL( boardLines.size(), algLines.size() );
+            BOOST_CHECK_EQUAL( boardArcs.size(), algArcs.size() );
 
-            std::vector<bool> used( boardSegments.size(), false );
+            // Match each .alg line to a board line, either orientation, by closest endpoints
+            std::vector<bool> usedLines( boardLines.size(), false );
+            int               matchedLines = 0;
 
-            for( size_t ai = 0; ai < algSegments.size(); ++ai )
+            for( const EDGE& algLine : algLines )
             {
-                const auto& algSeg = algSegments[ai];
-                int         bestIdx = -1;
-                int64_t     bestDist = std::numeric_limits<int64_t>::max();
+                int64_t bestDist = std::numeric_limits<int64_t>::max();
+                int     bestIdx = -1;
 
-                for( size_t bi = 0; bi < boardSegments.size(); ++bi )
+                for( size_t bi = 0; bi < boardLines.size(); ++bi )
                 {
-                    if( used[bi] )
+                    if( usedLines[bi] )
                         continue;
 
-                    const auto& bSeg = boardSegments[bi];
+                    const EDGE& bLine = boardLines[bi];
 
-                    // Try both orientations (start-start or start-end swap)
-                    auto dist = [&]( const VECTOR2I& aAlgPt, const VECTOR2I& aBoardPt ) -> int64_t
-                    {
-                        int64_t dx = std::abs( static_cast<int64_t>( aAlgPt.x )
-                                               - static_cast<int64_t>( aBoardPt.x ) );
-                        int64_t dy = std::abs( static_cast<int64_t>( aAlgPt.y )
-                                               - static_cast<int64_t>( aBoardPt.y ) );
-                        return dx + dy;
-                    };
-
-                    int64_t d1 = dist( algSeg.start, bSeg.start ) + dist( algSeg.end, bSeg.end );
-                    int64_t d2 = dist( algSeg.start, bSeg.end ) + dist( algSeg.end, bSeg.start );
-                    int64_t d = std::min( d1, d2 );
+                    int64_t d = std::min( dist( algLine.start, bLine.start ) + dist( algLine.end, bLine.end ),
+                                          dist( algLine.start, bLine.end ) + dist( algLine.end, bLine.start ) );
 
                     if( d < bestDist )
                     {
@@ -2663,24 +2700,70 @@ BOOST_AUTO_TEST_CASE( OutlineEndpoints )
 
                 if( bestIdx >= 0 && bestDist < 2LL * toleranceNm )
                 {
-                    used[bestIdx] = true;
-                    matchedCount++;
+                    usedLines[bestIdx] = true;
+                    matchedLines++;
                 }
                 else
                 {
-                    BOOST_TEST_MESSAGE( "  Unmatched .alg segment " << ai << ": ("
-                                        << algSeg.start.x / 1000000.0 << ", "
-                                        << algSeg.start.y / 1000000.0 << ") -> ("
-                                        << algSeg.end.x / 1000000.0 << ", "
-                                        << algSeg.end.y / 1000000.0 << ") mm"
-                                        << " bestDist=" << bestDist );
+                    BOOST_TEST_MESSAGE( "  Unmatched .alg line: ("
+                                        << algLine.start.x / 1000000.0
+                                        << ", " << algLine.start.y / 1000000.0
+                                        << ") -> (" << algLine.end.x / 1000000.0
+                                        << ", " << algLine.end.y / 1000000.0
+                                        << ") mm, bestDist=" << bestDist );
                 }
             }
 
-            BOOST_TEST_MESSAGE( "  Matched " << matchedCount << " / " << algSegments.size()
-                                << " outline segments" );
+            // Arcs are matched by endpoints and by centre, and the radius must agree too
+            std::vector<bool> usedArcs( boardArcs.size(), false );
+            int               matchedArcs = 0;
 
-            BOOST_CHECK_EQUAL( matchedCount, static_cast<int>( algSegments.size() ) );
+            for( const ARC_EDGE& algArc : algArcs )
+            {
+                int64_t bestDist = std::numeric_limits<int64_t>::max();
+                int     bestIdx = -1;
+
+                for( size_t bi = 0; bi < boardArcs.size(); ++bi )
+                {
+                    if( usedArcs[bi] )
+                        continue;
+
+                    const ARC_EDGE& bArc = boardArcs[bi];
+
+                    int64_t d = std::min( dist( algArc.start, bArc.start ) + dist( algArc.end, bArc.end ),
+                                          dist( algArc.start, bArc.end ) + dist( algArc.end, bArc.start ) )
+                                + dist( algArc.center, bArc.center );
+
+                    if( d < bestDist )
+                    {
+                        bestDist = d;
+                        bestIdx = static_cast<int>( bi );
+                    }
+                }
+
+                if( bestIdx >= 0 && bestDist < 3LL * toleranceNm )
+                {
+                    usedArcs[bestIdx] = true;
+                    matchedArcs++;
+
+                    BOOST_CHECK_CLOSE( algArc.radius, boardArcs[bestIdx].radius, 1.0 );
+                }
+                else
+                {
+                    BOOST_TEST_MESSAGE( "  Unmatched .alg arc: centre ("
+                                        << algArc.center.x / 1000000.0
+                                        << ", " << algArc.center.y / 1000000.0
+                                        << ") mm, r="
+                                        << algArc.radius / 1000000.0
+                                        << " mm, bestDist=" << bestDist );
+                }
+            }
+
+            BOOST_TEST_MESSAGE( "  Matched " << matchedLines << " / " << algLines.size() << " lines and " << matchedArcs
+                                             << " / " << algArcs.size() << " arcs" );
+
+            BOOST_CHECK_EQUAL( matchedLines, static_cast<int>( algLines.size() ) );
+            BOOST_CHECK_EQUAL( matchedArcs, static_cast<int>( algArcs.size() ) );
         }
     }
 }
@@ -2748,6 +2831,20 @@ BOOST_AUTO_TEST_CASE( PadDrillConsistency )
 
 
 /**
+ * Not every KiCad zone comes from an Allegro entity that produces a BOUNDARY record in the .alg file.
+ *
+ * Use this function to skip them when counting zones against the .alg file.
+ */
+const bool ZoneExpectsNoBoundaryRecord( const ZONE& zone )
+{
+    // Dynamic copper (pad and via fillets, teardrops) has no BOUNDARY record in the .alg
+    // (it is represented as an ETCH shape instead)
+    // Rule areas are also not represented as BOUNDARY records in the .alg, they are
+    return ( zone.GetIsRuleArea() || zone.IsTeardropArea() );
+}
+
+
+/**
  * Cross-validate the number of copper zones against .alg ETCH SHAPE records.
  */
 BOOST_AUTO_TEST_CASE( ZoneCountMatchesAlg )
@@ -2769,8 +2866,10 @@ BOOST_AUTO_TEST_CASE( ZoneCountMatchesAlg )
 
             for( const ZONE* zone : board->Zones() )
             {
-                if( !zone->GetIsRuleArea() )
-                    boardCopperZoneLayers += ( zone->GetLayerSet() & LSET::AllCuMask() ).count();
+                if( ZoneExpectsNoBoundaryRecord( *zone ) )
+                    continue;
+
+                boardCopperZoneLayers += ( zone->GetLayerSet() & LSET::AllCuMask() ).count();
             }
 
             size_t algZoneCount = algData.zonePolygons.size();
@@ -2812,7 +2911,7 @@ BOOST_AUTO_TEST_CASE( ZoneLayerDistribution )
 
             for( const ZONE* zone : board->Zones() )
             {
-                if( zone->GetIsRuleArea() )
+                if( ZoneExpectsNoBoundaryRecord( *zone ) )
                     continue;
 
                 for( PCB_LAYER_ID layer : zone->GetLayerSet().Seq() )
@@ -2872,7 +2971,7 @@ BOOST_AUTO_TEST_CASE( ZoneBoundingBoxes )
 
             for( const ZONE* zone : board->Zones() )
             {
-                if( zone->GetIsRuleArea() )
+                if( ZoneExpectsNoBoundaryRecord( *zone ) )
                     continue;
 
                 BOX2I  bbox = zone->GetBoundingBox();

@@ -207,13 +207,16 @@ private:
 
     /**
      * Build a graphic polygon from a 0x28 SHAPE block.
+     *
+     * A shape that encloses an area becomes one polygon, with holes from its 0x34 keepout
+     * chain, so that it can be filled.
      */
-    std::unique_ptr<PCB_SHAPE> buildPolygon( const BLK_0x28_SHAPE& aShape, BOARD_ITEM_CONTAINER& aParent );
+    std::vector<std::unique_ptr<PCB_SHAPE>> buildShape( const BLK_0x28_SHAPE& aShape, BOARD_ITEM_CONTAINER& aParent );
 
     /**
-     * Build graphics from an 0x28 SHAPE, with separate items per segment/arc
+     * Build the segments of a 0x28 SHAPE as individual items, for edge contours.
      */
-    std::vector<std::unique_ptr<PCB_SHAPE>> buildPolygonShapes( const BLK_0x28_SHAPE& aShape,
+    std::vector<std::unique_ptr<PCB_SHAPE>> buildShapeSegments( const BLK_0x28_SHAPE& aShape, PCB_LAYER_ID aLayer,
                                                                 BOARD_ITEM_CONTAINER& aParent );
 
     /**
