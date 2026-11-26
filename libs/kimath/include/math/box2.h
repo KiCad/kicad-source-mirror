@@ -411,8 +411,8 @@ public:
         rotation.Normalize();
 
         /*
-         * Most rectangles will be axis aligned.  It is quicker to check for this case and pass
-         * the rect to the simpler intersection test.
+         * Most rectangles will be axis aligned (cardinally rotated).  It is quicker to check for
+         * this case and pass the rect to the simpler intersection test.
          */
 
         // Prevent floating point comparison errors
@@ -430,16 +430,16 @@ public:
         {
             if( std::abs( rotation - jj ) < ROT_EPSILON )
             {
-                BOX2<Vec> rotRect;
+                BOX2<VECTOR2I> rotRect;
 
                 // Rotate the supplied rect by 90 degrees
                 rotRect.SetOrigin( aRect.Centre() );
-                rotRect.Inflate( ( aRect.GetHeight() / 2 ) + 1, ( aRect.GetWidth() / 2 ) + 1 );
+                rotRect.Inflate( aRect.GetHeight() / 2, aRect.GetWidth() / 2 );
                 return Intersects( rotRect );
             }
         }
 
-        /* There is some non-orthogonal rotation.
+        /* There is some non-cardinal rotation.
          * There are three cases to test:
          * A) One point of this rect is inside the rotated rect
          * B) One point of the rotated rect is inside this rect
