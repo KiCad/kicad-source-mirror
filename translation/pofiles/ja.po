@@ -16,7 +16,7 @@ msgstr ""
 "Project-Id-Version: kicad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:00-0700\n"
-"PO-Revision-Date: 2026-11-25 09:38+0000\n"
+"PO-Revision-Date: 2026-11-26 09:51+0000\n"
 "Last-Translator: 2tama3 <2tama3@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/kicad/v10/ja/>\n"
 "Language: ja\n"
@@ -82,7 +82,7 @@ msgstr "テクニカルレイヤー %d をビルド"
 
 #: 3d-viewer/3d_canvas/create_layer_items.cpp:1709
 msgid "Simplifying copper layer polygons"
-msgstr "導体レイヤーのポリゴンを簡略化"
+msgstr "導体レイヤーの多角形を簡略化"
 
 #: 3d-viewer/3d_canvas/create_layer_items.cpp:1714
 msgid "Calculating plated copper"
@@ -108,8 +108,7 @@ msgstr "OpenGLコンテキストの生成に失敗"
 
 #: 3d-viewer/3d_canvas/eda_3d_canvas.cpp:460
 msgid "Your OpenGL version is not supported. Minimum required is 1.5."
-msgstr ""
-"サポートされていないOpenGLのバージョンです。最低限必要なバージョンは1.5です。"
+msgstr "対応していないOpenGLの版数です。最低限必要な版数は1.5です。"
 
 #: 3d-viewer/3d_canvas/eda_3d_canvas.cpp:599
 #, c-format
@@ -1378,7 +1377,7 @@ msgstr "%d × %d ピクセル"
 #: 3d-viewer/dialogs/dialog_select_3d_model.cpp:94
 #, c-format
 msgid "All supported files (%s)"
-msgstr "サポートされているすべてのファイル (%s)"
+msgstr "対応しているすべてのファイル (%s)"
 
 #: 3d-viewer/dialogs/dialog_select_3d_model_base.cpp:64
 msgid "Available paths:"
@@ -2171,13 +2170,11 @@ msgstr "出力ディレクトリ '%s' を作成できませんでした。"
 
 #: common/common.cpp:861
 msgid "This operating system is not supported by KiCad and its dependencies."
-msgstr ""
-"このオペレーティングシステムは、KiCad とその依存関係でサポートされていませ"
-"ん。"
+msgstr "このオペレーティングシステムは、KiCad とその依存関係で対応していません。"
 
 #: common/common.cpp:863
 msgid "Unsupported Operating System"
-msgstr "サポートされていないオペレーティングシステム"
+msgstr "対応していないオペレーティングシステム"
 
 #: common/common.cpp:865
 msgid ""
@@ -3543,7 +3540,7 @@ msgstr "オプション選択"
 
 #: common/dialogs/dialog_plugin_options_base.cpp:81
 msgid "Options supported by current plugin"
-msgstr "現在のプラグインにより、次のオプションがサポートされています"
+msgstr "現在のプラグインにより、オプションで対応している"
 
 #: common/dialogs/dialog_plugin_options_base.cpp:85
 msgid "<<    Append Selected Option"
@@ -5702,8 +5699,8 @@ msgid ""
 "No valid Python interpreter chosen; external Python plugins will not be "
 "available"
 msgstr ""
-"有効な Python のインタープリタが選択されていません。外部の Python プラグイン"
-"は利用できません"
+"有効な Python のインタプリタが選択されていません。外部の Python プラグインは"
+"利用できません"
 
 #: common/dialogs/panel_plugin_settings.cpp:155
 #, c-format
@@ -5712,7 +5709,7 @@ msgstr "発見 %s"
 
 #: common/dialogs/panel_plugin_settings.cpp:160
 msgid "Not a valid Python 3 interpreter"
-msgstr "Python 3 インタープリターが見つかりません"
+msgstr "Python 3 インタプリタが見つかりません"
 
 #: common/dialogs/panel_plugin_settings_base.cpp:17
 msgid "KiCad API"
@@ -5740,15 +5737,15 @@ msgstr ""
 
 #: common/dialogs/panel_plugin_settings_base.cpp:42
 msgid "Python Interpreter"
-msgstr "Python インタープリター"
+msgstr "Python インタプリタ"
 
 #: common/dialogs/panel_plugin_settings_base.cpp:55
 msgid "Path to Python interpreter:"
-msgstr "Python インタープリターのパス:"
+msgstr "Python インタプリタのパス:"
 
 #: common/dialogs/panel_plugin_settings_base.cpp:59
 msgid "Select the path to a Python interpreter"
-msgstr "Python インタープリターのパスを選択"
+msgstr "Python インタプリタのパスを選択"
 
 #: common/dialogs/panel_plugin_settings_base.cpp:59
 msgid "*.*"
@@ -5762,12 +5759,12 @@ msgstr "自動的に検出"
 msgid ""
 "No Python interpreter chosen; external Python plugins will not be available"
 msgstr ""
-"Python のインタープリターが選択されていません。外部の Python プラグインは利用"
-"できません"
+"Python のインタプリタが選択されていません。外部の Python プラグインは利用でき"
+"ません"
 
 #: common/dialogs/panel_plugin_settings_base.cpp:70
 msgid "Python interpreter status"
-msgstr "Python インタープリターの状態"
+msgstr "Python インタプリタの状態"
 
 #: common/dialogs/panel_printer_list.cpp:155
 #: common/dialogs/panel_printer_list.cpp:176
@@ -7144,7 +7141,7 @@ msgstr "ベジェ曲線"
 
 #: common/eda_shape.cpp:391 common/eda_shape.cpp:1277 common/eda_shape.cpp:2837
 msgid "Polygon"
-msgstr "ポリゴン"
+msgstr "多角形"
 
 #: common/eda_shape.cpp:1261
 msgid "Pad Number Box"
@@ -8480,16 +8477,16 @@ msgstr "無効なスプラインの定義が検出されました"
 #: common/import_gfx/dxf_import_plugin.h:224
 #, c-format
 msgid "%s is not supported."
-msgstr "%s はサポートされていません。"
+msgstr "%s は対応していない。"
 
 #: common/import_gfx/dxf_import_plugin.h:474
 #: common/import_gfx/dxf_import_plugin.h:479
 msgid "DXF construction lines not currently supported."
-msgstr "DXFの下書き線は現在サポートされていません。"
+msgstr "DXFの下書き線は現在対応していない。"
 
 #: common/import_gfx/dxf_import_plugin.h:484
 msgid "DXF arc-aligned text not currently supported."
-msgstr "DXFの円弧揃えテキストは現在サポートされていません。"
+msgstr "DXFの円弧揃えテキストは現在対応してない。"
 
 #: common/import_gfx/dxf_import_plugin.h:489
 #: common/import_gfx/dxf_import_plugin.h:494
@@ -8500,27 +8497,27 @@ msgstr "DXFの円弧揃えテキストは現在サポートされていません
 #: common/import_gfx/dxf_import_plugin.h:519
 #: common/import_gfx/dxf_import_plugin.h:524
 msgid "DXF dimensions not currently supported."
-msgstr "DXFの寸法は現在サポートされていません。"
+msgstr "DXFの寸法は現在対応してない。"
 
 #: common/import_gfx/dxf_import_plugin.h:530
 msgid "DXF hatches not currently supported."
-msgstr "DXFのハッチングは現在サポートされていません。"
+msgstr "DXFのハッチングは現在対応してない。"
 
 #: common/import_gfx/dxf_import_plugin.h:538
 msgid "DXF traces not currently supported."
-msgstr "DXFのトレースは現在サポートされていません。"
+msgstr "DXFのトレースは現在対応してない。"
 
 #: common/import_gfx/dxf_import_plugin.h:543
 msgid "DXF 3dfaces not currently supported."
-msgstr "DXFの3D面は現在サポートされていません。"
+msgstr "DXFの3D面は現在対応してない。"
 
 #: common/import_gfx/dxf_import_plugin.h:548
 msgid "DXF solids not currently supported."
-msgstr "DXFの塗りつぶしは現在サポートされていません。"
+msgstr "DXFの塗りつぶしは現在対応してない。"
 
 #: common/import_gfx/dxf_import_plugin.h:553
 msgid "DXF images not currently supported."
-msgstr "DXFのイメージは現在サポートされていません。"
+msgstr "DXFのイメージは現在対応してない。"
 
 #: common/import_gfx/graphics_importer_buffer.cpp:126
 #, c-format
@@ -9866,7 +9863,7 @@ msgstr "環境変数 HOME が空です。続行できません。"
 
 #: common/pgm_base.cpp:627
 msgid "This language is not supported by the operating system."
-msgstr "この言語はオペレーティングシステムでサポートされていません。"
+msgstr "この言語はオペレーティングシステムで対応していない。"
 
 #: common/pgm_base.cpp:678 common/pgm_base.cpp:719
 msgid "The KiCad language file for this language is not installed."
@@ -10072,7 +10069,7 @@ msgstr "遠隔提供者付帯情報スキーマの検証に失敗しました: %
 #: common/remote_provider_metadata.cpp:124
 #, c-format
 msgid "Unsupported provider capability '%s'."
-msgstr "サポートされていない 提供者 機能 '%s'。"
+msgstr "対応していないプロバイダ 機能 '%s'。"
 
 #: common/remote_provider_metadata.cpp:147
 #, c-format
@@ -10597,7 +10594,7 @@ msgstr "投げ縄"
 
 #: common/tool/actions.cpp:363
 msgid "Set selection mode to use polygon lasso"
-msgstr "選択モードを投げ縄選択に設定する"
+msgstr "選択モードを多角形投げ縄選択に設定する"
 
 #: common/tool/actions.cpp:373
 msgid "Select all items on screen"
@@ -11640,7 +11637,7 @@ msgstr "フィールド検証エラー"
 
 #: common/view/view.cpp:571
 msgid "Mirroring for Y axis is not supported yet"
-msgstr "Y軸でのミラーリングは未だサポートされていません"
+msgstr "Y軸でのミラーリングは未だ対応していない"
 
 #: common/widgets/design_block_pane.cpp:192
 #: pcbnew/footprint_libraries_utils.cpp:389
@@ -13146,8 +13143,8 @@ msgstr ""
 "\n"
 "部品表ツールは、設計内のすべての部品を一覧にした部品表(BOM)を作成します。\n"
 "\n"
-"このツールは外部スクリプトを使用して、目的の出力形式でを部品表(BOM)生成しま"
-"す。別のスクリプトを選択すると、部品表(BOM)の書式が変わります。\n"
+"このツールは外部スクリプトを使用して、目的の出力形式でを部品表(BOM)生成します"
+"。別のスクリプトを選択すると、部品表(BOM)の書式が変わります。\n"
 "\n"
 "部品表の生成の生成の詳細については、回路図 エディターのマニュアルに記載されて"
 "います。\n"
@@ -13155,33 +13152,33 @@ msgstr ""
 "# 2. 使用方法\n"
 "\n"
 "**部品表(BOM)ジェネレーター スクリプト**のリストからジェネレーター スクリプト"
-"を選択します。選択したジェネレーターの詳細がダイアログの右側に表示されま"
-"す。\n"
+"を選択します。選択したジェネレーターの詳細がダイアログの右側に表示されます"
+"。\n"
 "\n"
 "**生成** ボタンをクリックすると、選択したジェネレーターで部品表(BOM)ファイル"
 "を作成します。\n"
 "\n"
 "デフォルト設定ではいくつかのジェネレータースクリプトが表示されますが、KiCadと"
-"共にインストールされた追加のスクリプトは、**+** ボタンでリストに追加できま"
-"す。\n"
+"共にインストールされた追加のスクリプトは、**+** ボタンでリストに追加できます"
+"。\n"
 "\n"
 "**注:** Windowsでは、追加のオプション **コンソール ウィンドウを表示する**があ"
-"ります。このオプションをオフにすると、部品表(BOM)ジェネレータは非表示のコン"
-"ソール ウィンドウで実行され、出力はリダイレクトされてダイアログに出力されま"
-"す。このオプションをオンにすると、部品表(BOM)ジェネレータは独立したコンソー"
-"ル ウィンドウで実行されます。\n"
+"ります。このオプションをオフにすると、部品表(BOM)ジェネレータは非表示の"
+"コンソール ウィンドウで実行され、出力はリダイレクトされてダイアログに出力され"
+"ます。このオプションをオンにすると、部品表(BOM)ジェネレータは独立した"
+"コンソール ウィンドウで実行されます。\n"
 "\n"
 "# 3.カスタムジェネレーターとコマンドライン\n"
 "\n"
 "内部的には、KiCadはデザイン内のすべてのコンポーネントに関する情報を含む中間"
-"ネットリスト ファイルをXMLフォーマットで作成します。部品表(BOM)ジェネレー"
-"ター スクリプトは、中間ネットリスト ファイルを目的の出力形式に変換します。"
-"KiCadは部品表(BOM)ダイアログの一番下に入力されたコマンドラインに従って部品表"
-"(BOM)ジェネレーター スクリプトを実行します。\n"
+"ネットリスト ファイルをXMLフォーマットで作成します。部品表(BOM)"
+"ジェネレーター スクリプトは、中間ネットリスト ファイルを目的の出力形式に変換"
+"します。KiCadは部品表(BOM)ダイアログの一番下に入力されたコマンドラインに従っ"
+"て部品表(BOM)ジェネレーター スクリプトを実行します。\n"
 "\n"
 "コマンドラインでファイル名のパラメータを受け付けます。各書式設定パラメーター"
-"は、プロジェクト固有のパスまたはファイル名に置き換えられます。サポートされて"
-"いるパラメーターは次のとおりです。\n"
+"は、プロジェクト固有のパスまたはファイル名に置き換えられます。対応している"
+"パラメーターは次のとおりです。\n"
 "\n"
 " * `%I`: 部品表(BOM)ジェネレーターへの入力である中間ネットリスト ファイルの絶"
 "対パスとファイル名\n"
@@ -13193,8 +13190,8 @@ msgstr ""
 "KiCad はコマンドラインに適切な拡張子を自動的に追加しようとしますが、 拡張子は"
 "手動で追加する必要があるかもしれません。\n"
 "\n"
-"Pythonは部品表(BOM)ジェネレータ スクリプトに推奨されるツールですが、他のツー"
-"ルも使用できます。\n"
+"Pythonは部品表(BOM)ジェネレータ スクリプトに推奨されるツールですが、他の"
+"ツールも使用できます。\n"
 "\n"
 "## Pythonスクリプトのコマンドラインの例\n"
 "\n"
@@ -13204,9 +13201,9 @@ msgstr ""
 "python <スクリプトファイル名> <入力ファイル名> <出力ファイル名>\n"
 "```\n"
 "\n"
-"Windowsでは、CSV 部品表(BOM)に使うジェネレーター スクリプトが `C:"
-"\\Users\\username\\kicad\\my_python_script.py` の場合、コマンドラインは以下の"
-"ようになります。\n"
+"Windowsでは、CSV 部品表(BOM)に使うジェネレーター スクリプトが `C:\\Users\\u"
+"sername\\kicad\\my_python_script.py` の場合、コマンドラインは以下のようになり"
+"ます。\n"
 "\n"
 "```\n"
 "python.exe C:\\Users\\username\\kicad\\my_python_script.py \"%I\" "
@@ -14813,7 +14810,7 @@ msgstr "ボディスタイル"
 msgid ""
 "The value '%s' can't be converted to boolean correctly, it has been "
 "interpreted as 'False'"
-msgstr "値 '%s' をブーリアンに正しく変換できません。'False'として扱います"
+msgstr "値 '%s' をブール値に正しく変換できません。'False'として解釈しました"
 
 #: eeschema/dialogs/dialog_lib_edit_pin_table.cpp:1017
 #: eeschema/dialogs/dialog_lib_edit_pin_table.cpp:1607
@@ -15920,7 +15917,7 @@ msgstr "背景色をプロット"
 
 #: eeschema/dialogs/dialog_plot_schematic_base.cpp:108
 msgid "Plot the background color if the output format supports it"
-msgstr "出力フォーマットがサポートしている場合、背景色をプロットする"
+msgstr "出力フォーマットが対応している場合、背景色をプロットする"
 
 #: eeschema/dialogs/dialog_plot_schematic_base.cpp:112
 msgid "Minimum line width:"
@@ -19041,7 +19038,7 @@ msgstr "ルート"
 
 #: eeschema/eeschema_jobs_handler.cpp:138 pcbnew/pcbnew_jobs_handler.cpp:299
 msgid "Plotting to HPGL is no longer supported as of KiCad 10.0."
-msgstr "HPGLへのプロットは KiCad 10.0ではサポート外です。"
+msgstr "HPGLへのプロットは KiCad 10.0以降では対応していない。"
 
 #: eeschema/eeschema_jobs_handler.cpp:210
 msgid "Failed to load schematic\n"
@@ -19051,7 +19048,7 @@ msgstr "回路図の読み込みに失敗しました\n"
 #: kicad/cli/command_pcb_export_hpgl.cpp:36
 #: kicad/cli/command_sch_export_plot.cpp:131 pcbnew/pcbnew_jobs_handler.cpp:287
 msgid "Plotting to HPGL is no longer supported as of KiCad 10.0.\n"
-msgstr "HPGLへのプロットは KiCad 10.0ではサポート外です。\n"
+msgstr "HPGLへのプロットは KiCad 10.0以降では対応していない。\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:364
 #: eeschema/eeschema_jobs_handler.cpp:523
@@ -19774,8 +19771,8 @@ msgid ""
 "\n"
 "This may cause broken symbol library links under certain conditions."
 msgstr ""
-"プロジェクト ファイルのシンボル ライブラリ リストで定義されたシンボル ライブ"
-"ラリはすでにサポートされておらず、削除されます。\n"
+"プロジェクト ファイルのシンボル ライブラリ リストで定義されたシンボル "
+"ライブラリはすでに対応しておらず、削除されます。\n"
 "\n"
 "これは特定の条件下でシンボル ライブラリのリンクを破壊する原因となります。"
 
@@ -19855,7 +19852,7 @@ msgstr ""
 #: pcbnew/files.cpp:169 pcbnew/footprint_libraries_utils.cpp:128
 #: pcbnew/import_gfx/dialog_import_graphics.cpp:151
 msgid "All supported formats"
-msgstr "サポートされているすべてのフォーマット"
+msgstr "対応しているすべてのフォーマット"
 
 #: eeschema/files-io.cpp:920 eeschema/files-io.cpp:1555
 msgid "Import Schematic"
@@ -20913,7 +20910,7 @@ msgstr "デザイン ブロックを保存するライブラリを選択して�
 #: eeschema/sch_design_block_utils.cpp:277
 #: eeschema/sch_design_block_utils.cpp:488
 msgid "Design blocks with nested sheets are not supported."
-msgstr "入れ子になったシートを含むデザイン ブロックはサポートされていません。"
+msgstr "入れ子になったシートを含むデザイン ブロックは対応していない。"
 
 #: eeschema/sch_design_block_utils.cpp:126
 #: eeschema/sch_design_block_utils.cpp:217
@@ -21188,15 +21185,15 @@ msgstr "'IEEE_SYMBOL'のレコードは処理されません。"
 
 #: eeschema/sch_io/altium/sch_io_altium.cpp:1852
 msgid "Parameter Set not currently supported."
-msgstr "パラメータセットは現在サポートされていません。"
+msgstr "パラメータセットは現在対応してない。"
 
 #: eeschema/sch_io/altium/sch_io_altium.cpp:1877
 msgid "Compile mask not currently supported."
-msgstr "コンパイル マスクは現在サポートされていません。"
+msgstr "コンパイル マスクは現在対応してない。"
 
 #: eeschema/sch_io/altium/sch_io_altium.cpp:1902
 msgid "Blanket not currently supported."
-msgstr "ブランケットは現在サポートされていません。"
+msgstr "ブランケットは現在対応してない。"
 
 #: eeschema/sch_io/altium/sch_io_altium.cpp:1907
 #: eeschema/sch_io/altium/sch_io_altium.cpp:5355
@@ -21441,8 +21438,8 @@ msgid ""
 "revert to the original 1:1 scale."
 msgstr ""
 "シンボル '%s' は、元の CADSTAR 回路図では拡大／縮小されていますが、KiCad では"
-"サポートされていません。シンボルがライブラリから再度読み込まれたときに、元の"
-"1:1の拡大／縮小率に戻されます。"
+"対応していない。シンボルがライブラリから再度読み込まれたときに、元の1:1の拡大"
+"／縮小率に戻されます。"
 
 #: eeschema/sch_io/cadstar/cadstar_sch_archive_loader.cpp:1478
 #, c-format
@@ -21466,8 +21463,8 @@ msgid ""
 "connecting wires will need manual fixing."
 msgstr ""
 "シンボル '%s' は、元の CADSTAR のデザインでは %.1f 度の角度で回転されています"
-"が、KiCad は 90 度単位での回転しかサポートしていません。ワイヤーの接続は手動"
-"で修正する必要があります。"
+"が、KiCad は 90 度単位での回転しか対応していない。ワイヤーの接続は手動で修正"
+"する必要があります。"
 
 #: eeschema/sch_io/cadstar/cadstar_sch_archive_loader.cpp:2135
 #, c-format
@@ -24150,13 +24147,11 @@ msgstr ""
 
 #: eeschema/sim/kibis/ibis_parser.cpp:795
 msgid " submodels are not yet supported."
-msgstr " サブモデルは現在サポートされていません。"
+msgstr " サブモデルは現在対応していない。"
 
 #: eeschema/sim/kibis/ibis_parser.cpp:801
 msgid "Triggered mode dynamic clamp submodels are not yet supported."
-msgstr ""
-"トリガー モードのダイナミック クランプ サブモデルはまだサポートされていませ"
-"ん。"
+msgstr "トリガー モードのダイナミック クランプ サブモデルはまだ対応していない。"
 
 #: eeschema/sim/kibis/ibis_parser.cpp:813
 msgid "Checking Header..."
@@ -24479,9 +24474,7 @@ msgstr "出力の一時ファイル作成に失敗しました"
 msgid ""
 "Kibis does not support DUT values yet. https://ibis.org/summits/nov16a/"
 "chen.pdf"
-msgstr ""
-"KibisはまだDUT値をサポートしていません。https://ibis.org/summits/nov16a/"
-"chen.pdf"
+msgstr "KibisはまだDUT値に対応していません。https://ibis.org/summits/nov16a/chen.pdf"
 
 #: eeschema/sim/kibis/kibis.cpp:956
 msgid "Model has only one waveform pair, reduced accuracy"
@@ -25063,7 +25056,7 @@ msgstr "エラー: シミュレーション タイプが定義されていませ
 
 #: eeschema/sim/simulator_frame_ui.cpp:1838
 msgid "Error: simulation type doesn't support plotting.\n"
-msgstr "エラー: シミュレーション タイプはプロットをサポートしていません。\n"
+msgstr "エラー: シミュレーション タイプはプロットを対応していません。\n"
 
 #: eeschema/sim/simulator_frame_ui.cpp:3393
 #: eeschema/sim/simulator_frame_ui.cpp:3509
@@ -26466,7 +26459,7 @@ msgstr "つながった図形ラインを描画"
 
 #: eeschema/tools/sch_actions.cpp:417 pcbnew/tools/pcb_actions.cpp:120
 msgid "Draw Polygons"
-msgstr "ポリゴンを描画"
+msgstr "多角形を描画"
 
 #: eeschema/tools/sch_actions.cpp:426
 msgid "Move Symbol Anchor"
@@ -28465,7 +28458,7 @@ msgstr "リモートシンボルの実データのbase64復号化に失敗しま
 #: eeschema/widgets/panel_remote_symbol.cpp:106
 #, c-format
 msgid "Unsupported compression '%s'."
-msgstr "サポートされていない圧縮形式 '%s'。"
+msgstr "対応していない圧縮形式 '%s'。"
 
 #: eeschema/widgets/panel_remote_symbol.cpp:113
 msgid "Compressed payload was empty."
@@ -28516,7 +28509,7 @@ msgstr "保存されていた遠隔提供者トークンを削除できません
 #: eeschema/widgets/panel_remote_symbol.cpp:758
 #, c-format
 msgid "Unsupported RPC version %d."
-msgstr "サポートされていない RPC 版数 %d."
+msgstr "対応していない RPC 版数 %d."
 
 #: eeschema/widgets/panel_remote_symbol.cpp:767
 msgid "Missing session identifier."
@@ -28537,16 +28530,16 @@ msgstr "提供者の実データを処理できません。"
 #: eeschema/widgets/panel_remote_symbol.cpp:989
 #, c-format
 msgid "Command '%s' is not supported."
-msgstr "コマンド '%s' はサポートされていません。"
+msgstr "コマンド '%s' は対応していない。"
 
 #: eeschema/widgets/panel_remote_symbol.cpp:1003
 #, c-format
 msgid "Unsupported transfer mode '%s'."
-msgstr "サポートされていないモード '%s'."
+msgstr "対応していない転送モード '%s'."
 
 #: eeschema/widgets/panel_remote_symbol.cpp:1009
 msgid "Unsupported symbol payload type."
-msgstr "サポートされていないシンボル タイプです。"
+msgstr "対応していないシンボル 実データ(ペイロード)タイプです。"
 
 #: eeschema/widgets/panel_remote_symbol.cpp:1015
 msgid "No schematic editor is available to store symbols."
@@ -28572,11 +28565,11 @@ msgstr "コンポーネント エントリーにタイプが欠落していま�
 #: eeschema/widgets/panel_remote_symbol.cpp:1195
 #, c-format
 msgid "Unsupported component type '%s'."
-msgstr "サポートされていないコンポーネント タイプ '%s'。"
+msgstr "対応していないコンポーネント タイプ '%s'。"
 
 #: eeschema/widgets/panel_remote_symbol.cpp:1244
 msgid "Unsupported footprint payload type."
-msgstr "サポートされていないリモートのフットプリント コンテンツタイプ。"
+msgstr "対応していないリモートのフットプリント 実データ(ペイロード)タイプ。"
 
 #: eeschema/widgets/panel_remote_symbol.cpp:1372
 msgid "Remote provider metadata is not loaded."
@@ -29103,11 +29096,11 @@ msgstr "線をスケッチ モードで表示"
 
 #: gerbview/dialogs/panel_gerbview_display_options_base.cpp:68
 msgid "Sketch polygons"
-msgstr "ポリゴンをスケッチ モードで表示"
+msgstr "多角形をスケッチ モードで表示"
 
 #: gerbview/dialogs/panel_gerbview_display_options_base.cpp:70
 msgid "Display polygon items in outline mode"
-msgstr "アウトライン モードでポリゴンを表示"
+msgstr "アウトライン モードで多角形を表示"
 
 #: gerbview/dialogs/panel_gerbview_display_options_base.cpp:77
 msgid "Forced opacity:"
@@ -29286,7 +29279,7 @@ msgstr "ツール定義の形状が見つかりません"
 #: gerbview/excellon_read_drill_file.cpp:794
 #, c-format
 msgid "Tool definition '%c' not supported"
-msgstr "ツール定義 \"%c\" はサポートされていません"
+msgstr "対応していない ツール定義 \"%c\""
 
 #: gerbview/excellon_read_drill_file.cpp:875
 #: gerbview/excellon_read_drill_file.cpp:933
@@ -29847,11 +29840,11 @@ msgstr "アウトライン モードでフラッシュ アイテムを表示"
 
 #: gerbview/tools/gerbview_actions.cpp:207
 msgid "Sketch Polygons"
-msgstr "ポリゴンをスケッチ モードで表示"
+msgstr "多角形をスケッチ モードで表示"
 
 #: gerbview/tools/gerbview_actions.cpp:208
 msgid "Show polygons in outline mode"
-msgstr "アウトライン モードでポリゴンを表示"
+msgstr "アウトライン モードで多角形を表示"
 
 #: gerbview/tools/gerbview_actions.cpp:216
 msgid "Ghost Negative Objects"
@@ -30398,8 +30391,8 @@ msgid ""
 "Only include component 3D models matching this list of reference designators "
 "(comma-separated, wildcards supported)"
 msgstr ""
-"この参照指定子のリストに一致するコンポーネント 3D モデルのみを含めます (カン"
-"マ区切り、ワイルドカードをサポート)"
+"この参照指定子のリストに一致するコンポーネント 3D モデルのみを含めます "
+"(カンマ区切り、ワイルドカードに対応している)"
 
 #: kicad/cli/command_pcb_export_3d.cpp:139
 #: pcbnew/dialogs/dialog_export_step_base.cpp:132
@@ -30765,7 +30758,7 @@ msgstr "基板ファイルで設定されているガーバーのプロット設
 
 #: kicad/cli/command_pcb_export_hpgl.cpp:30
 msgid "No longer supported as of KiCad 10.0."
-msgstr "KiCad 10.0 ではサポートしていません。"
+msgstr "KiCad 10.0 以降では対応していない。"
 
 #: kicad/cli/command_pcb_export_pdf.cpp:36
 msgid "Generate PDF from a list of layers"
@@ -30808,8 +30801,8 @@ msgid ""
 "Valid options: front, back, both. Gerber format only supports \"front\" or "
 "\"back\"."
 msgstr ""
-"有効なオプション: front,back,both ガーバーの場合は\"front\"と\"back\"のみサ"
-"ポート."
+"有効なオプション: front,back,both ガーバーの場合は \"front\" と \"back\" のみ"
+"対応。"
 
 #: kicad/cli/command_pcb_export_pos.cpp:55
 msgid "Valid options: ascii, csv, gerber"
@@ -30854,7 +30847,7 @@ msgstr "不正な フォーマットです\n"
 
 #: kicad/cli/command_pcb_export_pos.cpp:160
 msgid "\"both\" not supported for Gerber format\n"
-msgstr "\"both\"はガーバーではサポートされていません\n"
+msgstr "\"both\"はガーバーでは対応していない\n"
 
 #: kicad/cli/command_pcb_export_pos.cpp:176
 msgid "Invalid side specified\n"
@@ -31592,7 +31585,7 @@ msgstr "すべてのジョブを選択"
 #: kicad/dialogs/panel_jobset.cpp:694
 #, c-format
 msgid "This version of KiCad does not support the '%s' job type."
-msgstr "この KiCad 版数ではジョブの種類 '%s' をサポートをしていません。"
+msgstr "この KiCad 版数ではジョブの種類 '%s' に対応していない。"
 
 #: kicad/dialogs/panel_jobset.cpp:741
 msgid "Job Types"
@@ -33469,7 +33462,7 @@ msgstr "印刷に失敗しました"
 
 #: libs/kiplatform/include/printing.h:53
 msgid "Unsupported"
-msgstr "サポートしていません"
+msgstr "対応していない"
 
 #: libs/kiplatform/include/printing.h:54
 #: pcbnew/dialogs/panel_fp_properties_3d_model.cpp:568
@@ -34635,10 +34628,10 @@ msgid ""
 "as a soldermask) should not be considered for a reduction."
 msgstr ""
 "コーティングとポッティングにより、クリアランスと沿面距離を短縮できます。 この"
-"計算機ではサポートされていません。\n"
+"計算機では対応していない。\n"
 "\n"
-"製品の寿命内に容易に剥離する可能性のあるコーティング (ソルダーマスクなど) "
-"は、 短縮の要因として考慮すべきではありません。"
+"製品の寿命内に容易に剥離する可能性のあるコーティング (ソルダーマスクなど) は"
+"、 短縮の要因として考慮すべきではありません。"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:254
 #: pcbnew/dialogs/panel_zone_properties_base.cpp:74
@@ -37398,7 +37391,7 @@ msgstr "コンポーネント パッドは %s と %sで異なる。"
 
 #: pcbnew/convert_shape_list_to_polygon.cpp:446
 msgid "(multiple board outlines not supported)"
-msgstr "(複数の基板外形線はサポートされていません)"
+msgstr "(複数の基板外形線は対応していない)"
 
 #: pcbnew/convert_shape_list_to_polygon.cpp:574
 #: pcbnew/convert_shape_list_to_polygon.cpp:584
@@ -39418,8 +39411,7 @@ msgstr "ODB++ファイルにエクスポート"
 
 #: pcbnew/dialogs/dialog_export_odbpp.cpp:164
 msgid "The selected output file name is not a supported archive format."
-msgstr ""
-"選択した出力ファイル名はサポートされているアーカイブ形式ではありません。"
+msgstr "選択した出力ファイル名は対応しているアーカイブ形式ではありません。"
 
 #: pcbnew/dialogs/dialog_export_odbpp.cpp:221
 msgid "Output file name cannot be empty."
@@ -39695,7 +39687,7 @@ msgid ""
 "supported)"
 msgstr ""
 "エクスポートするコンマで選択されたリファレンス指定子のリスト（ワイルドカード"
-"がサポートされています）"
+"に対応している）"
 
 #: pcbnew/dialogs/dialog_export_step_base.cpp:130
 msgid "Conductor Options"
@@ -39727,7 +39719,7 @@ msgstr "全ビアを塗り潰し"
 
 #: pcbnew/dialogs/dialog_export_step_base.cpp:158
 msgid "Net filter (supports wildcards):"
-msgstr "ネットフィルター（ワイルドカードをサポート）:"
+msgstr "ネットフィルター（ワイルドカードに対応している）:"
 
 #: pcbnew/dialogs/dialog_export_step_base.cpp:163
 msgid ""
@@ -43643,8 +43635,7 @@ msgstr "コーナーの半径は小さい辺の半分以下でなければなり
 
 #: pcbnew/dialogs/dialog_shape_properties.cpp:1272
 msgid "Line width must be greater than zero for an unfilled polygon."
-msgstr ""
-"塗りつぶされていないポリゴンの場合、線幅を0より大きくする必要があります。"
+msgstr "塗りつぶされていない多角形の場合、線幅を0より大きくする必要があります。"
 
 #: pcbnew/dialogs/dialog_shape_properties.cpp:1284
 msgid "Line width must be greater than zero for an unfilled curve."
@@ -44937,8 +44928,8 @@ msgid ""
 "approximate it.\n"
 "The error max defines the number of segments of this polygon."
 msgstr ""
-"これは円と近似されるポリゴン図形との間の最大距離です。\n"
-"誤差の最大値がこのポリゴンのセグメント数を定義します。"
+"これは円と近似される多角形図形との間の最大距離です。\n"
+"誤差の最大値がこの多角形の線分数を定義します。"
 
 #: pcbnew/dialogs/panel_setup_constraints_base.cpp:404
 msgid ""
@@ -49474,8 +49465,8 @@ msgid ""
 "File contains pad shapes that are not supported by the Hyperlynx exporter "
 "(supported shapes are oval, rectangle, rounded rectangle, and circle)."
 msgstr ""
-"ファイルには、Hyperlynx エクスポーターがサポートしていないパッド形状が含まれ"
-"ています（サポートされている形状は、楕円、矩形、角を丸めた矩形、円です）。"
+"ファイルには、Hyperlynx エクスポーターの対応していないパッド形状が含まれてい"
+"ます（対応形状は、楕円、矩形、角を丸めた矩形、円です）。"
 
 #: pcbnew/exporters/export_hyperlynx.cpp:182
 msgid "They have been exported as oval pads."
@@ -49700,7 +49691,7 @@ msgstr "形状を融合中に OpenCASCADE エラーが発生しました: %s"
 
 #: pcbnew/exporters/step/step_pcb_model.cpp:1041
 msgid "OCC error adding pad/via polygon."
-msgstr "パッド/ビア ポリゴン追加中にOCC エラー。"
+msgstr "パッド/ビア 多角形を追加中にOCC エラー。"
 
 #: pcbnew/exporters/step/step_pcb_model.cpp:1289
 msgid "Failed to create counterbore cylinder shape"
@@ -49816,7 +49807,7 @@ msgstr ""
 
 #: pcbnew/exporters/step/step_pcb_model.cpp:2388
 msgid "Using non-simplified polygon."
-msgstr "単純化されていないポリゴンを使用します。"
+msgstr "単純化されていない多角形を使用します。"
 
 #: pcbnew/exporters/step/step_pcb_model.cpp:2436
 #, c-format
@@ -49992,7 +49983,7 @@ msgstr "PCBを作成"
 
 #: pcbnew/files.cpp:579 pcbnew/files.cpp:668
 msgid "File format is not supported"
-msgstr "ファイルフォーマットはサポートされていません"
+msgstr "対応していないファイルフォーマット"
 
 #: pcbnew/files.cpp:728 pcbnew/files.cpp:738
 #, c-format
@@ -52021,8 +52012,8 @@ msgid ""
 "This barcode type does not support international characters. Use QR Code or "
 "Data Matrix instead."
 msgstr ""
-"このバーコードタイプは国際文字をサポートしていません。QRコードかデータマト"
-"リックスを代わりに使用してください。"
+"このバーコードタイプは国際文字に対応していない。QRコードかデータマトリックス"
+"を代わりに使用してください。"
 
 #: pcbnew/pcb_barcode.cpp:641
 #, c-format
@@ -52340,7 +52331,7 @@ msgid ""
 "later and re-save, then import the resulting file."
 msgstr ""
 "このファイルは %s で作成されていますが、Allegro 16.0より前のバイナリ形式を使"
-"用しているため、サポートされていません。\n"
+"用しているため、対応していない。\n"
 "\n"
 "この設計をインポートするには、Cadence Allegro PCB Editor 16.0以降で開いて再保"
 "存し、そのファイルを再度インポートしてください。"
@@ -52487,28 +52478,28 @@ msgstr "寸法図を読み込み中..."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:2686
 msgid "Ignored Angular dimension (not yet supported)."
-msgstr "角度寸法は無視されます (まだサポートされていません)。"
+msgstr "角度寸法は無視されます (まだ対応していません)。"
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:2699
 msgid "Ignored Datum dimension (not yet supported)."
-msgstr "無視されたデータム寸法 (まだサポートされていません)。"
+msgstr "無視されたデータム寸法 (まだ対応していません)。"
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:2707
 msgid "Ignored Baseline dimension (not yet supported)."
-msgstr "基準線寸法は無視されます (まだサポートされていません)。"
+msgstr "基準線寸法は無視されます (まだ対応していません)。"
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:2717
 msgid "Ignored Linear dimension (not yet supported)."
-msgstr "無視された線形寸法 (まだサポートされていません)。"
+msgstr "無視された線形寸法 (まだ対応していません)。"
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:2724
 msgid "Ignored Radial dimension (not yet supported)."
-msgstr "半径寸法は無視されます (まだサポートされていません)。"
+msgstr "半径寸法は無視されます (まだ対応していません)。"
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:2732
 #, c-format
 msgid "Ignored dimension of kind %d (not yet supported)."
-msgstr "種別 %d の次元は無視されました。(まだサポートされていません)."
+msgstr "種別 %d の次元は無視されました。(まだ対応していません)."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:2780
 #, c-format
@@ -52527,7 +52518,7 @@ msgstr "Altium ネット %zu は名前がありません; '%s'としてインポ
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:2978
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:3284
 msgid "Loading polygons..."
-msgstr "ポリゴンを読み込み中..."
+msgstr "多角形を読み込み中..."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:2989
 #, c-format
@@ -52535,13 +52526,13 @@ msgid ""
 "Polygon on layer '%s' has %d vertices outside the coordinate range; they "
 "were dropped."
 msgstr ""
-"レイヤー '%s' 上のポリゴンに %d 個の座標範囲外の頂点がありました;それらは削除"
-"されました。"
+"レイヤー '%s' 上の多角形に %d 個の座標範囲外の頂点がありました;それらは削除さ"
+"れました。"
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:3028
 #, c-format
 msgid "Polygon outline count is %d, expected 1."
-msgstr "ポリゴンのアウトライン数は%dですが、1 である必要があります。"
+msgstr "多角形のアウトライン数は%dですが、1 である必要があります。"
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:3155
 msgid "Loading rules..."
@@ -52572,7 +52563,7 @@ msgstr ""
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:3484
 #, c-format
 msgid "Ignored polygon shape of kind %d (not yet supported)."
-msgstr "種別 %d のポリゴン形状は無視されました。(まだサポートされていません)."
+msgstr "種別 %d の多角形形状は無視されました。(まだ対応していません)."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:3558
 #, c-format
@@ -52603,15 +52594,15 @@ msgid ""
 "Footprint %s contains polygon shape of kind %d (not yet supported)."
 msgstr ""
 "ライブラリ '%s' の読み込み中にエラー:\n"
-"フットプリント %s に含まれる種別 %d のポリゴン形状は無視されました。(まだサ"
-"ポートされていません)."
+"フットプリント %s に含まれる種別 %d の多角形形状は無視されました。(まだ対応し"
+"ていません)."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:3628
 #, c-format
 msgid "Footprint %s contains polygon shape of kind %d (not yet supported)."
 msgstr ""
-"フットプリント %s 種別 %d のポリゴン形状は無視されました。(まだサポートされて"
-"いません)."
+"フットプリント %s 種別 %d の多角形形状は無視されました。(まだ対応していませ"
+"ん)."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:3817
 msgid "Loading zone fills..."
@@ -52649,13 +52640,12 @@ msgid ""
 "Footprint %s pad %s has a square hole (not yet supported)."
 msgstr ""
 "ライブラリ '%s' の読み込み中にエラー:\n"
-"フットプリント %s の パッド '%s' は角穴を持っています(未サポートです)。"
+"フットプリント %s の パッド '%s' は角穴を持っています(まだ対応していません)。"
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:4411
 #, c-format
 msgid "Footprint %s pad %s has a square hole (not yet supported)."
-msgstr ""
-"フットプリント %s の パッド '%s' は角穴を持っています(未サポートです)。"
+msgstr "フットプリント %s の パッド '%s' は角穴を持っています(まだ対応していません)。"
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:4441
 #, c-format
@@ -52666,7 +52656,7 @@ msgid ""
 msgstr ""
 "ライブラリ '%s' の読み込み中にエラー:\n"
 "フットプリント %s の パッド '%s' は %d 度回転した穴です。KiCad は 90度の回転"
-"のみサポートしています。"
+"のみ対応している。"
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:4456
 #, c-format
@@ -52675,7 +52665,7 @@ msgid ""
 "90 degree rotations."
 msgstr ""
 "フットプリント %s の パッド '%s' は %d 度回転した穴です。KiCad は 90度の回転"
-"のみサポートしています。"
+"のみ対応している。"
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:4476
 #, c-format
@@ -52739,19 +52729,19 @@ msgstr ""
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:4755
 #, c-format
 msgid "Non-copper pad %s is connected to a net, which is not supported."
-msgstr ""
-"非銅箔パッド '%s' はネットに接続されています。これはサポートされていません。"
+msgstr "非銅箔パッド '%s' はネットに接続されています。これは対応していない。"
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:4766
 #, c-format
 msgid "Non-copper pad %s has a hole, which is not supported."
-msgstr "非銅箔パッド '%s' には穴があります。これはサポートされていません。"
+msgstr "非銅箔パッド '%s' には穴があります。これは対応していない。"
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:4776
 #, c-format
 msgid "Non-copper pad %s has a complex pad stack (not yet supported)."
 msgstr ""
-"非導体パッド '%s' は複雑なパッド スタックを使用しています。(未サポートです)."
+"非導体パッド '%s' は複雑なパッド スタックを使用しています。(まだ対応していま"
+"せん)."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:4923
 #, c-format
@@ -52767,8 +52757,8 @@ msgstr "ビアを読み込み中..."
 msgid ""
 "Via from layer %d to %d uses a non-copper layer, which is not supported."
 msgstr ""
-"レイヤー %d から %d へのビアは、サポートされていない非導体レイヤーを使用しま"
-"す。"
+"レイヤー %d から %d へのビアは非導体レイヤーを使用します。これは対応していな"
+"い。"
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:5078
 msgid "Loading tracks..."
@@ -52998,8 +52988,8 @@ msgid ""
 "internal dimension style instead."
 msgstr ""
 "寸法ID %s はCADSTARで'External'スタイルを持っています。Externalの寸法スタイル"
-"はKiCadではまだサポートされていません。寸法オブジェクトは代わりに内部寸法のス"
-"タイルでインポートされました。"
+"はKiCadではまだ対応していません。寸法オブジェクトは代わりに内部寸法のスタイル"
+"でインポートされました。"
 
 #: pcbnew/pcb_io/cadstar/cadstar_pcb_archive_loader.cpp:1522
 #, c-format
@@ -53023,8 +53013,8 @@ msgid ""
 "were imported."
 msgstr ""
 "CADSTAR の領域 '%s' は CADSTARでは配置領域としてマークされています。配置領域"
-"は KiCad ではサポートされていません。その領域でサポートされている要素のみがイ"
-"ンポートされました。"
+"は KiCad では対応していない。その領域で対応している要素のみがインポートされま"
+"した。"
 
 #: pcbnew/pcb_io/cadstar/cadstar_pcb_archive_loader.cpp:1704
 #, c-format
@@ -53032,8 +53022,8 @@ msgid ""
 "The CADSTAR area '%s' does not have a KiCad equivalent. Pure Placement areas "
 "are not supported."
 msgstr ""
-"CADSTAR の領域 '%s' は、KiCad に相当するものはありません。純粋な配置領域はサ"
-"ポートされていません。"
+"CADSTAR の領域 '%s' は、KiCad に相当するものはありません。純粋な配置領域は対"
+"応していない。"
 
 #: pcbnew/pcb_io/cadstar/cadstar_pcb_archive_loader.cpp:1731
 #, c-format
@@ -53104,8 +53094,8 @@ msgid ""
 "pads has been applied."
 msgstr ""
 "CADSTAR のテンプレート '%s' はパッドとビアでサーマルリリーフの設定が異なりま"
-"す。KiCad は両方に対して 1つの設定のみサポートしています。パッドの設定が適用"
-"されました。"
+"す。KiCad は両方に対して 1つの設定のみ対応している。パッドの設定が適用されま"
+"した。"
 
 #: pcbnew/pcb_io/cadstar/cadstar_pcb_archive_loader.cpp:2026
 #, c-format
@@ -53173,7 +53163,7 @@ msgid ""
 "them, so the teardrops in the design have been ignored."
 msgstr ""
 "CADSTARのデザインにはティアドロップが含まれています。このインポーターはまだそ"
-"れらをサポートしていないため、デザインのティアドロップは無視されます。"
+"れらに対応していないので、デザインのティアドロップは無視されます。"
 
 #: pcbnew/pcb_io/cadstar/cadstar_pcb_archive_loader.cpp:2588
 #, c-format
@@ -53183,8 +53173,8 @@ msgid ""
 "with circular shape of %.2f mm diameter."
 msgstr ""
 "CADSTARの ビア コード '%s' は、定義された円とは異なる形状を持っています。"
-"KiCadは円形のビアのみをサポートしているので、このビアタイプは直径 %.2f mmの円"
-"形のビアに変更されています。"
+"KiCadは円形のビアのみ対応しているので、このビアタイプは直径 %.2f mmの円形の"
+"ビアに変更されています。"
 
 #: pcbnew/pcb_io/cadstar/cadstar_pcb_archive_loader.cpp:3563
 #, c-format
@@ -53194,7 +53184,7 @@ msgid ""
 "crosshatched."
 msgstr ""
 "CADSTAR のハッチングコード '%s' には %d つのハッチングが定義されています。"
-"KiCad は、90 度離れた 2 つのハッチ (クロスハッチング) のみをサポートします。"
+"KiCad は、90 度離れた 2 つのハッチ (クロスハッチング) のみ対応している。"
 "インポートされたハッチングはクロスハッチングになります。"
 
 #: pcbnew/pcb_io/cadstar/cadstar_pcb_archive_loader.cpp:3573
@@ -53228,9 +53218,9 @@ msgid ""
 "hatching has two hatches 90 degrees apart, oriented %.1f degrees from "
 "horizontal."
 msgstr ""
-"CADSTAR のハッチングコード '%s'のハッチの角度の差は%.1f度です。KiCad は 90 度"
-"離れたハッチングのみをサポートしています。 インポートされたハッチングは、水平"
-"から%.1f度向きの90度離れた2つのハッチになります。"
+"CADSTAR のハッチングコード '%s'のハッチの角度の差は%.1f度です。 KiCad は 90 "
+"度離れたハッチングのみ対応している。 インポートされたハッチングは、 水平か"
+"ら%.1f度向きの90度離れた2つのハッチになります。"
 
 #: pcbnew/pcb_io/cadstar/cadstar_pcb_archive_loader.cpp:3668
 #, c-format
@@ -53238,8 +53228,8 @@ msgid ""
 "Dimension ID %s uses a type of unit that is not supported in KiCad. "
 "Millimeters were applied instead."
 msgstr ""
-"寸法 ID %s はKiCad でサポートされていないタイプの単位を使用しています。代わり"
-"にミリメートルを適用します。"
+"寸法 ID %s はKiCad で対応していない種類の単位を使用しています。不明なので代わ"
+"りにミリメートルとして適用しました。"
 
 #: pcbnew/pcb_io/cadstar/cadstar_pcb_archive_loader.cpp:3946
 msgid ""
@@ -53283,18 +53273,17 @@ msgstr "パッケージ '%s' がライブラリ '%s' にありません。"
 #: pcbnew/pcb_io/eagle/pcb_io_eagle.cpp:2293
 #, c-format
 msgid "Ignoring a polygon since Eagle layer '%s' (%d) was not mapped"
-msgstr ""
-"Eagle のレイヤー '%s'（%d）がマップされていないため、ポリゴンを無視します"
+msgstr "Eagle のレイヤー '%s'（%d）がマップされていないため、多角形を無視します"
 
 #: pcbnew/pcb_io/eagle/pcb_io_eagle.cpp:1552
 #, c-format
 msgid "Skipping a polygon on layer '%s' (%d): less than 3 vertices"
-msgstr "レイヤー '%s' (%d) 上のポリゴンを無視します:頂点数が3つ未満のため"
+msgstr "レイヤー '%s' (%d) 上の多角形を無視します:頂点数が3つ未満のため"
 
 #: pcbnew/pcb_io/eagle/pcb_io_eagle.cpp:1598
 #, c-format
 msgid "Skipping a polygon on layer '%s' (%d): outline count is not 1"
-msgstr "外形線の1つではないため '%s'（%d）のポリゴンを無視します"
+msgstr "外形線の1つではないため '%s'（%d）の多角形を無視します"
 
 #: pcbnew/pcb_io/eagle/pcb_io_eagle.cpp:1897
 #, c-format
@@ -53531,7 +53520,7 @@ msgid ""
 "supported in padstack mode."
 msgstr ""
 "パッド '%s' はレイヤーごとにカスタム形状です;カスタム プレミティブはパッドス "
-"タック モードではサポートされていません。"
+"タック モードでは対応していない。"
 
 #: pcbnew/pcb_io/fabmaster/import_fabmaster.cpp:2894
 #: pcbnew/pcb_io/fabmaster/import_fabmaster.cpp:2926
@@ -53657,7 +53646,7 @@ msgstr "contextセクションを生成"
 
 #: pcbnew/pcb_io/ipc2581/pcb_io_ipc2581.cpp:1114
 msgid "Pad has unsupported type; it was skipped."
-msgstr "パッドのタイプはサポートされていないため、スキップされました。"
+msgstr "対応していないパッドのタイプなので、スキップされました。"
 
 #: pcbnew/pcb_io/ipc2581/pcb_io_ipc2581.cpp:1489
 msgid "Generating history section"
@@ -53705,22 +53694,22 @@ msgstr "レイヤー %s, ネット %s をエクスポート"
 #: pcbnew/pcb_io/ipc2581/pcb_io_ipc2581.cpp:3570
 msgid "Via uses unsupported padstack; omitted from drill data."
 msgstr ""
-"ビアがサポートされていないパッド スタックを使用しているため、ドリル データで"
-"は省きます。"
+"ビアが対応していないパッド スタックを使用しているため、ドリル データでは省き"
+"ます。"
 
 #: pcbnew/pcb_io/ipc2581/pcb_io_ipc2581.cpp:3597
 msgid "Pad uses unsupported padstack; hole was omitted from drill data."
 msgstr ""
-"パッドがサポートされていないパッド スタックを使用しているため、穴はドリル "
-"データでは省きます。"
+"パッドが対応していないパッド スタックを使用しているため、穴はドリル データで"
+"は省きます。"
 
 #: pcbnew/pcb_io/ipc2581/pcb_io_ipc2581.cpp:3740
 msgid ""
 "Teardrops are not supported in IPC-2581 revision B; they were exported as "
 "zones."
 msgstr ""
-"ティアドロップは IPC-2581 リビジョン B ではサポートされていないため、ゾーンと"
-"してエクスポートされました。"
+"ティアドロップは IPC-2581 リビジョン B では対応していないため、ゾーンとして"
+"エクスポートされました。"
 
 #: pcbnew/pcb_io/ipc2581/pcb_io_ipc2581.cpp:4240
 msgid "Generating logistic section"
@@ -53781,7 +53770,7 @@ msgid ""
 "The legacy segment zone fill mode is no longer supported.\n"
 "Zone fills will be converted on a best-effort basis."
 msgstr ""
-"以前のセグメントの塗りつぶしモードは現在サポートされていません。\n"
+"以前のセグメントの塗りつぶしモードは現在対応していません。\n"
 "ゾーンの塗りつぶしを可能な限り忠実に変換します。"
 
 #: pcbnew/pcb_io/kicad_legacy/pcb_io_kicad_legacy.cpp:2622
@@ -54052,7 +54041,7 @@ msgid ""
 "Legacy zone fill strategy is not supported anymore.\n"
 "Zone fills will be converted on best-effort basis."
 msgstr ""
-"以前のゾーンの塗りつぶし方式は現在ではサポートされていません。\n"
+"以前のゾーンの塗りつぶし方式は現在では対応していない。\n"
 "ゾーンの塗りつぶしを可能な限り忠実に変換します。"
 
 #: pcbnew/pcb_io/odbpp/odb_component.cpp:72
@@ -54158,7 +54147,7 @@ msgstr "不明な PCad レイヤー %u"
 
 #: pcbnew/pcb_io/pcad/pcad_pcb.cpp:861
 msgid "KiCad only supports 32 signal layers."
-msgstr "KiCad は 32層までの信号レイヤーをサポートします。"
+msgstr "KiCad は 32層までの信号レイヤーに対応している。"
 
 #: pcbnew/pcb_io/pcad/pcad_via.cpp:93
 msgid "Unable to find library section."
@@ -55453,7 +55442,7 @@ msgstr "複数のレイヤー"
 
 #: pcbnew/plot_board_layers.cpp:1351
 msgid "HPGL plotting is no longer supported as of KiCad 10.0"
-msgstr "HPGLプロットはKiCad 10.0以降サポートされなくなりました"
+msgstr "HPGLプロットはKiCad 10.0以降では対応していない"
 
 #: pcbnew/python/scripting/pcb_scripting_tool.cpp:106
 #, c-format
@@ -55608,7 +55597,7 @@ msgid ""
 "Please verify it is not a self-intersecting polygon."
 msgstr ""
 "このゾーンは配線ツールでは扱えません。\n"
-"自己交差したポリゴンではないことを確認して下さい。"
+"自己交差した多角形ではないことを確認して下さい。"
 
 #: pcbnew/router/pns_kicad_iface.cpp:2965
 msgid "Routing"
@@ -55996,13 +55985,13 @@ msgstr "セッション ビアのパッド スタックは形状がありませ�
 #: pcbnew/specctra_import_export/specctra_import.cpp:254
 #, c-format
 msgid "Unsupported via shape: %s."
-msgstr "サポートされていないビア形状: %s."
+msgstr "対応していないビア形状: %s."
 
 #: pcbnew/specctra_import_export/specctra_import.cpp:273
 #: pcbnew/specctra_import_export/specctra_import.cpp:299
 #, c-format
 msgid "Unsupported via shape: %s"
-msgstr "サポートされていないビア形状: %s"
+msgstr "対応していないビア形状: %s"
 
 #: pcbnew/specctra_import_export/specctra_import.cpp:308
 #, c-format
@@ -56739,7 +56728,7 @@ msgstr "選択対象から作成"
 
 #: pcbnew/tools/convert_tool.cpp:456
 msgid "Resulting polygon would be empty"
-msgstr "結果のポリゴンが空になります"
+msgstr "結果の多角形が空になります"
 
 #: pcbnew/tools/convert_tool.cpp:458
 msgid "Objects must form a closed shape"
@@ -56751,11 +56740,11 @@ msgstr "選択対象を変換できません"
 
 #: pcbnew/tools/convert_tool.cpp:575
 msgid "Convert to Polygon"
-msgstr "ポリゴンに変換"
+msgstr "多角形に変換"
 
 #: pcbnew/tools/convert_tool.cpp:577
 msgid "Create Polygon"
-msgstr "ポリゴンを作成"
+msgstr "多角形を作成"
 
 #: pcbnew/tools/convert_tool.cpp:582
 msgid "Convert to Zone"
@@ -56941,7 +56930,7 @@ msgstr "許容差値:"
 
 #: pcbnew/tools/edit_tool.cpp:1879 pcbnew/tools/pcb_actions.cpp:792
 msgid "Simplify Polygons"
-msgstr "ポリゴンを単純化する"
+msgstr "多角形を単純化する"
 
 #: pcbnew/tools/edit_tool.cpp:1917 pcbnew/tools/edit_tool.cpp:1942
 #: pcbnew/tools/pcb_actions.cpp:805
@@ -57184,41 +57173,41 @@ msgstr "いくつかの線は延長しても交差しません。"
 #: pcbnew/tools/item_modification_routine.cpp:548
 #: pcbnew/tools/pcb_actions.cpp:818
 msgid "Merge Polygons"
-msgstr "ポリゴンをマージ"
+msgstr "多角形をマージ"
 
 #: pcbnew/tools/item_modification_routine.cpp:555
 msgid "Unable to merge the selected polygons."
-msgstr "選択したポリゴンをマージできません。"
+msgstr "選択した多角形をマージできません。"
 
 #: pcbnew/tools/item_modification_routine.cpp:557
 msgid "Some of the polygons could not be merged."
-msgstr "いくつかのポリゴンはマージできません。"
+msgstr "いくつかの多角形はマージできません。"
 
 #: pcbnew/tools/item_modification_routine.cpp:575
 #: pcbnew/tools/pcb_actions.cpp:825
 msgid "Subtract Polygons"
-msgstr "ポリゴンを分割"
+msgstr "多角形を分割"
 
 #: pcbnew/tools/item_modification_routine.cpp:582
 msgid "Unable to subtract the selected polygons."
-msgstr "選択したポリゴンは分割できません。"
+msgstr "選択した多角形は分割できません。"
 
 #: pcbnew/tools/item_modification_routine.cpp:584
 msgid "Some of the polygons could not be subtracted."
-msgstr "いくつかのポリゴンは分割できません。"
+msgstr "いくつかの多角形は分割できません。"
 
 #: pcbnew/tools/item_modification_routine.cpp:607
 #: pcbnew/tools/pcb_actions.cpp:832
 msgid "Intersect Polygons"
-msgstr "ポリゴンの交差"
+msgstr "多角形の交差"
 
 #: pcbnew/tools/item_modification_routine.cpp:614
 msgid "Unable to intersect the selected polygons."
-msgstr "選択したポリゴンは交差することができません。"
+msgstr "選択した多角形は交差することができません。"
 
 #: pcbnew/tools/item_modification_routine.cpp:616
 msgid "Some of the polygons could not be intersected."
-msgstr "いくつかのポリゴンは交差することができません。"
+msgstr "いくつかの多角形は交差することができません。"
 
 #: pcbnew/tools/item_modification_routine.cpp:653
 msgid "Unable to outset the selected items."
@@ -57384,11 +57373,11 @@ msgstr "パッド編集モード。  終了するには %s を押して下さい
 
 #: pcbnew/tools/pcb_actions.cpp:56
 msgid "Create Polygon from Selection..."
-msgstr "選択対象からポリゴンを作成..."
+msgstr "選択対象から多角形を作成..."
 
 #: pcbnew/tools/pcb_actions.cpp:57
 msgid "Creates a graphic polygon from the selection"
-msgstr "選択対象からポリゴンを作成"
+msgstr "選択対象から多角形を作成"
 
 #: pcbnew/tools/pcb_actions.cpp:63
 msgid "Create Zone from Selection..."
@@ -57799,7 +57788,7 @@ msgstr "選択した線にドッグボーンコーナーを追加する"
 
 #: pcbnew/tools/pcb_actions.cpp:793
 msgid "Simplify polygon outlines, removing superfluous points"
-msgstr "ポリゴンのアウトラインを簡素化し、余分なポイントを削除します"
+msgstr "多角形のアウトラインを簡素化し、余分な点を削除します"
 
 #: pcbnew/tools/pcb_actions.cpp:798
 msgid "Edit Corners..."
@@ -57807,7 +57796,7 @@ msgstr "コーナーを編集..."
 
 #: pcbnew/tools/pcb_actions.cpp:799
 msgid "Edit polygon corners using a table"
-msgstr "テーブルを使用してポリゴンの頂点を編集"
+msgstr "テーブルを使用して多角形の頂点を編集"
 
 #: pcbnew/tools/pcb_actions.cpp:806
 msgid ""
@@ -57820,15 +57809,15 @@ msgstr "他の線と交差するまで線を延長"
 
 #: pcbnew/tools/pcb_actions.cpp:819
 msgid "Merge selected polygons into a single polygon"
-msgstr "選択したポリゴンを一つのポリゴンにマージ"
+msgstr "選択した多角形を一つの多角形にマージ"
 
 #: pcbnew/tools/pcb_actions.cpp:826
 msgid "Subtract selected polygons from the last one selected"
-msgstr "選択した最後のポリゴンから選択したポリゴンを除去します"
+msgstr "選択した最後の多角形から選択した多角形を除去します"
 
 #: pcbnew/tools/pcb_actions.cpp:833
 msgid "Create the intersection of the selected polygons"
-msgstr "選択したポリゴンの交差を作成します"
+msgstr "選択した多角形の交差を作成します"
 
 #: pcbnew/tools/pcb_actions.cpp:841
 msgid "Delete Full Track"
@@ -58070,11 +58059,11 @@ msgstr "高周波基板用に指定長のスタブ (円弧) を作成"
 
 #: pcbnew/tools/pcb_actions.cpp:1114
 msgid "Draw Microwave Polygonal Shapes"
-msgstr "マイクロ波用のポリゴン形状を描画"
+msgstr "マイクロ波用の多角形形状を描画"
 
 #: pcbnew/tools/pcb_actions.cpp:1115
 msgid "Create a microwave polygonal shape from a list of vertices"
-msgstr "頂点のリストからマイクロ波用のポリゴンを作成"
+msgstr "頂点のリストからマイクロ波用の多角形を作成"
 
 #: pcbnew/tools/pcb_actions.cpp:1123
 msgid "Draw Microwave Lines"
@@ -59619,7 +59608,7 @@ msgstr "ゾーンの角を削除"
 
 #: pcbnew/tools/pcb_point_editor.cpp:3427
 msgid "Remove Polygon Corner"
-msgstr "ポリゴンの角を削除"
+msgstr "多角形の角を削除"
 
 #: pcbnew/tools/pcb_point_editor.cpp:3523
 msgid "Break Zone Corner"
@@ -59627,7 +59616,7 @@ msgstr "ゾーンの角を切断"
 
 #: pcbnew/tools/pcb_point_editor.cpp:3525
 msgid "Break Polygon Corner"
-msgstr "ポリゴンの角を切断"
+msgstr "多角形の角を切断"
 
 #: pcbnew/tools/pcb_selection_tool.cpp:83
 msgid "Select"
@@ -59663,7 +59652,7 @@ msgstr "ゾーンを描画"
 
 #: pcbnew/tools/zone_create_helper.cpp:265
 msgid "Draw Polygon"
-msgstr "ポリゴンを描画"
+msgstr "多角形を描画"
 
 #: pcbnew/tools/zone_filler_tool.cpp:90
 msgid "Check Zones"
