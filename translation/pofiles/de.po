@@ -42,7 +42,7 @@ msgstr ""
 "Project-Id-Version: KiCad i18n Deutsch\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-11-26 10:51+0000\n"
+"PO-Revision-Date: 2026-11-27 11:51+0000\n"
 "Last-Translator: \"Pferd O.\" <pferdob@users.noreply.hosted.weblate.org>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/kicad/master-"
 "source/de/>\n"
@@ -17959,7 +17959,7 @@ msgid ""
 "Hierarchical label '%s' in root sheet cannot be connected to non-existent "
 "parent sheet"
 msgstr ""
-"Hierarchischer Bezeichner \"%s\" im Hauptschaltplanblatt kann nicht mit "
+"Hierarchischer Bezeichner \"%s\" im Stammschaltplanblatt kann nicht mit "
 "nicht vorhandenem übergeordnetem Schaltplanblatt verbunden werden"
 
 #: eeschema/connection_graph.cpp:5185 eeschema/erc/erc.cpp:2445
@@ -24204,7 +24204,7 @@ msgstr "Textfeld-Eigenschaften"
 
 #: eeschema/dialogs/dialog_text_properties.cpp:178 eeschema/schematic.cpp:1588
 msgid "<root sheet>"
-msgstr "<Stammblatt>"
+msgstr "<Stammschaltplanblatt>"
 
 #: eeschema/dialogs/dialog_text_properties.cpp:182
 #, c-format
@@ -26058,6 +26058,9 @@ msgid ""
 "approximated faithfully. Explicitly dropping approximations keeps the "
 "supported body."
 msgstr ""
+"Gestrichelte, gefüllte, andersfarbige oder nicht grafische Enden können "
+"nicht originalgetreu angenähert werden. Durch explizites Verwerfen der "
+"Näherungen bleibt der unterstützte Hauptteil erhalten."
 
 #: eeschema/downgrade/sch_downgrade.cpp:2232
 #, fuzzy
@@ -26066,23 +26069,29 @@ msgstr "Top-Level Schaltplanblatt löschen"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2233
 msgid "The target can only open a single root sheet."
-msgstr ""
+msgstr "Das Ziel kann nur ein einziges Stammschaltplanblatt öffnen."
 
 #: eeschema/downgrade/sch_downgrade.cpp:2250
 msgid "Unrepresentable alternate variant symbols"
-msgstr ""
+msgstr "Nicht darstellbare alternative Variantensymbole"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2251
 msgid ""
 "The target keeps variants but cannot store a variant's alternate symbol, so "
 "the variant would resolve to the base symbol."
 msgstr ""
+"Das Ziel behält Varianten bei, kann aber das alternative Symbol einer "
+"Variante nicht speichern, sodass die Variante auf das Basissymbol aufgelöst "
+"würde."
 
 #: eeschema/downgrade/sch_downgrade.cpp:2325
 msgid ""
 "Dashed, filled or differently colored endings cannot be approximated "
 "faithfully. Explicitly dropping approximations keeps the supported body."
 msgstr ""
+"Gestrichelte, gefüllte oder andersfarbige Enden können nicht originalgetreu "
+"angenähert werden. Durch explizites Verwerfen der Näherungen bleibt der "
+"unterstützte Linienkörper erhalten."
 
 #: eeschema/downgrade/sch_downgrade.cpp:2579
 #, c-format
@@ -26098,12 +26107,16 @@ msgstr ""
 msgid ""
 "Shared symbol '%s' has different effective values between sheet instances."
 msgstr ""
+"Gemeinsam genutztes Symbol \"%s\" hat in den einzelnen "
+"Schaltplanblattinstanzen unterschiedliche effektive Werte."
 
 #: eeschema/downgrade/sch_downgrade.cpp:2612
 #, c-format
 msgid ""
 "Shared sheet '%s' has different effective values between sheet instances."
 msgstr ""
+"Gemeinsam genutztes Schaltplanblatt \"%s\" hat in den einzelnen "
+"Schaltplanblattinstanzen unterschiedliche effektive Werte."
 
 #: eeschema/eeschema.cpp:945 eeschema/eeschema.cpp:955
 #: eeschema/libraries/legacy_symbol_library.cpp:499
@@ -26116,8 +26129,8 @@ msgstr "Symbolbibliotheken laden"
 msgid ""
 "Cannot copy file '%s' as it will be overwritten by the new root sheet file."
 msgstr ""
-"Kann Datei \"%s\" nicht kopieren, da sie von der neuen Stammblatt-Datei "
-"überschrieben wird."
+"Kann Datei \"%s\" nicht kopieren, da sie von der neuen Stammschaltplanblatt-"
+"Datei überschrieben wird."
 
 #: eeschema/eeschema_config.cpp:235
 #, c-format
@@ -26467,6 +26480,8 @@ msgid ""
 "Cannot export: the result still uses '%s', which %s cannot open. This "
 "feature has no downgrade rule yet.\n"
 msgstr ""
+"Export gescheitert: das Ergebnis verwendet weiterhin \"%s\", was %s nicht "
+"öffnen kann. Für dieses Feature gibt es noch keine Downgrade-Regel.\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:2218
 #, c-format
@@ -27811,7 +27826,7 @@ msgstr "Fehler beim Laden der Symbolbibliothek \"%s\"."
 #: eeschema/link_imported_footprints.cpp:93
 #, c-format
 msgid "Linked %d symbol(s) to the footprint with the same reference.\n"
-msgstr ""
+msgstr "%d Symbol(e) mit dem Footprint gleicher Referenz verknüpft.\n"
 
 #: eeschema/menubar.cpp:71 kicad/menubar.cpp:76
 #: pagelayout_editor/menubar.cpp:59 pcbnew/menubar_pcb_editor.cpp:70
@@ -28802,6 +28817,8 @@ msgid ""
 "Net label '%s' made global so it names its net ahead of the power port, as "
 "in Altium."
 msgstr ""
+"Netzbezeichner \"%s\" wurde als global eingestellt, damit er sein Netz "
+"vorrangig vor der Spannungsquelle benennt, wie in Altium."
 
 #: eeschema/sch_io/altium/sch_io_altium.cpp:1680
 #, c-format
@@ -28826,6 +28843,8 @@ msgstr ""
 #, c-format
 msgid "The file %s of sheet %s was not found; the sheet is empty."
 msgstr ""
+"Die Datei %s des Schaltplanblatts %s wurde nicht gefunden; das "
+"Schaltplanblatt ist leer."
 
 #: eeschema/sch_io/altium/sch_io_altium.cpp:2010
 #, c-format
@@ -29067,7 +29086,8 @@ msgstr ""
 #: eeschema/sch_io/cadstar/cadstar_sch_archive_loader.cpp:613
 msgid "The CADSTAR schematic might be corrupt: there is no root sheet."
 msgstr ""
-"Das CADSTAR-Schema ist möglicherweise beschädigt: Es gibt kein Stammblatt."
+"Das CADSTAR-Schema ist möglicherweise beschädigt: Es gibt kein "
+"Stammschaltplanblatt."
 
 #: eeschema/sch_io/cadstar/cadstar_sch_archive_loader.cpp:687
 #, c-format
@@ -29261,6 +29281,8 @@ msgstr "CADSTAR Bauteilbibliothek-Dateien"
 #, c-format
 msgid "Symbol '%s' is in a database library and is not previewed."
 msgstr ""
+"Symbol \"%s\" befindet sich in einer Datenbankbibliothek und wird nicht in "
+"der Vorschau angezeigt."
 
 #: eeschema/sch_io/database/sch_io_database.cpp:332
 #, fuzzy, c-format
@@ -29276,6 +29298,8 @@ msgstr "(Pad %s erscheint in mehr als einer Netzverbund-Padgruppe)"
 #, c-format
 msgid "Keys '%s' and '%s' are both listed as '%s'; only the last is kept."
 msgstr ""
+"Schlüssel \"%s\" und \"%s\" sind beide als \"%s\" aufgeführt; nur der letzte "
+"Eintrag wird beibehalten."
 
 #: eeschema/sch_io/database/sch_io_database.cpp:530
 #: eeschema/sch_io/database/sch_io_database.cpp:539
@@ -29555,7 +29579,7 @@ msgstr "Eagle XML-Bibliotheksdateien"
 #: eeschema/sch_io/easyeda/sch_easyeda_parser.cpp:85
 #, c-format
 msgid "Skipped a text with %d of %d fields."
-msgstr ""
+msgstr "Ein Text mit %d von %d Feldern wurde übersprungen."
 
 #: eeschema/sch_io/easyeda/sch_io_easyeda.cpp:162
 #: eeschema/sch_io/easyeda/sch_io_easyeda.cpp:338
@@ -29669,11 +29693,13 @@ msgstr "\"EasyEDA (JLCEDA) Pro v3\"-Dateien"
 #, c-format
 msgid "Easy-PC symbol %s has a point too far from its origin"
 msgstr ""
+"Easy-PC-Symbol %s hat einen Punkt, der zu weit von seinem Ursprung entfernt "
+"ist"
 
 #: eeschema/sch_io/easypc/easypc_sch_builder.cpp:141
 #, c-format
 msgid "Easy-PC symbol %s has a point outside the design"
-msgstr ""
+msgstr "Easy-PC-Symbol %s hat einen Punkt außerhalb des Designs"
 
 #: eeschema/sch_io/easypc/easypc_sch_builder.cpp:550
 #, fuzzy, c-format
@@ -29686,6 +29712,8 @@ msgid ""
 "Unplaced gate %d of %s has connected pins and is placed at its stored "
 "position"
 msgstr ""
+"Unplatziertes Gatter %d von %s hat verbundene Pins und wird an seiner "
+"gespeicherten Position platziert"
 
 #: eeschema/sch_io/easypc/easypc_sch_builder.cpp:1023
 #, c-format
@@ -29693,12 +29721,16 @@ msgid ""
 "A wire of net %s ends on a connection of another net at (%.4f, %.4f) mm; it "
 "stops %d nm short"
 msgstr ""
+"Eine Verbindung des Netzes %s endet bei (%.4f, %.4f) mm auf einem "
+"Verbindungspunkt eines anderen Netzes; sie endet %d nm davor"
 
 #: eeschema/sch_io/easypc/easypc_sch_builder.cpp:1041
 #, c-format
 msgid ""
 "A wire of net %s is drawn over a wire of another net; it is offset by %d nm"
 msgstr ""
+"Eine Verbindung des Netzes %s ist über eine Verbindung eines anderen Netzes "
+"gezeichnet; sie wird um %d nm versetzt"
 
 #: eeschema/sch_io/easypc/easypc_sch_builder.cpp:1070
 #, c-format
@@ -29706,15 +29738,19 @@ msgid ""
 "A wire of net %s passes over a connection of another net at (%.4f, %.4f) mm; "
 "it detours by %d nm to stay unconnected"
 msgstr ""
+"Eine Verbindung des Netzes %s verläuft bei (%.4f, %.4f) mm über einen "
+"Verbindungspunkt eines anderen Netzes; sie macht einen Umweg von %d nm, um "
+"nicht verbunden zu werden"
 
 #: eeschema/sch_io/easypc/easypc_sch_items.cpp:84
 #, c-format
 msgid "Easy-PC point (%lld, %lld) is outside KiCad's coordinate range"
 msgstr ""
+"Easy-PC-Punkt (%lld, %lld) liegt außerhalb des Koordinatenbereichs von KiCad"
 
 #: eeschema/sch_io/easypc/easypc_sch_items.cpp:631
 msgid "Easy-PC component has no schematic part"
-msgstr ""
+msgstr "Easy-PC-Bauteil hat kein Schaltplansymbol"
 
 #: eeschema/sch_io/easypc/easypc_sch_items.cpp:643
 #, fuzzy, c-format
@@ -29729,7 +29765,7 @@ msgstr "Bauteil %s hat %d Pads, aber das in Frage kommende Bauteil %s hat %d."
 #: eeschema/sch_io/easypc/sch_io_easypc.cpp:160
 #, c-format
 msgid "Easy-PC component '%s' in '%s' has no schematic part"
-msgstr ""
+msgstr "Easy-PC-Bauteil \"%s\" in \"%s\" hat kein Schaltplansymbol"
 
 #: eeschema/sch_io/easypc/sch_io_easypc.cpp:194
 #, c-format
@@ -29737,11 +29773,13 @@ msgid ""
 "Easy-PC component '%s' in '%s' has no default package and its packages "
 "number the pins differently; its pins are left unnumbered."
 msgstr ""
+"Easy-PC-Bauteil \"%s\" in \"%s\" hat kein Standardgehäuse und seine Gehäuse "
+"nummerieren die Pins unterschiedlich; seine Pins bleiben unnummeriert."
 
 #: eeschema/sch_io/easypc/sch_io_easypc.cpp:214
 #, c-format
 msgid "Easy-PC component '%s' in '%s' has an empty gate slot"
-msgstr ""
+msgstr "Easy-PC-Bauteil \"%s\" in \"%s\" hat einen leeren Gatterslot"
 
 #: eeschema/sch_io/easypc/sch_io_easypc.cpp:226
 #, fuzzy, c-format
@@ -29763,7 +29801,7 @@ msgstr ""
 #: pcbnew/pcb_io/easypc/pcb_io_easypc.cpp:142
 #, c-format
 msgid "Easy-PC library item '%s' in '%s' is not a symbol"
-msgstr ""
+msgstr "Easy-PC-Bibliothekselement \"%s\" in \"%s\" ist kein Symbol"
 
 #: eeschema/sch_io/easypc/sch_io_easypc.cpp:305
 #, fuzzy, c-format
@@ -29794,6 +29832,8 @@ msgstr "\"%s\" ist kein bekanntes Schaltplanformat."
 #, c-format
 msgid "'%s' holds %zu schematics; only one can be appended to a sheet"
 msgstr ""
+"\"%s\" enthält %zu Schaltpläne; nur einer kann an ein Schaltplanblatt "
+"angehängt werden"
 
 #: eeschema/sch_io/easypc/sch_io_easypc.h:52
 #, fuzzy
@@ -29802,7 +29842,7 @@ msgstr "P-CAD-Schaltplan- und Bibliotheksdateien"
 
 #: eeschema/sch_io/easypc/sch_io_easypc.h:57
 msgid "Easy-PC / DesignSpark symbol and component libraries"
-msgstr ""
+msgstr "Easy-PC-/DesignSpark-Symbol- und Bauteilbibliotheken"
 
 #: eeschema/sch_io/geda/sch_io_geda.cpp:3643
 #, c-format
@@ -37270,7 +37310,7 @@ msgstr "Schaltplanblatt-Seitennummer bearbeiten"
 
 #: eeschema/tools/sch_edit_tool.cpp:3972 pcbnew/tools/drawing_tool.cpp:2362
 msgid "No shapes to trace at this threshold."
-msgstr ""
+msgstr "Keine nachzuzeichnenden Formen bei diesem Schwellwert."
 
 #: eeschema/tools/sch_edit_tool.cpp:4008 pcbnew/tools/drawing_tool.cpp:2398
 #, fuzzy
@@ -37562,11 +37602,15 @@ msgstr "Schaltplan vor Vergleich mit lokalem Verlauf speichern."
 #: eeschema/tools/sch_inspection_tool.cpp:880
 #: pcbnew/tools/board_inspection_tool.cpp:2198
 msgid "No local history snapshots for this project."
-msgstr "Es sind keine lokalen Verlaufs-Snapshots für dieses Projekt vorhanden."
+msgstr ""
+"Es sind keine lokalen Verlaufsstände (Snapshots) für dieses Projekt "
+"vorhanden."
 
 #: eeschema/tools/sch_inspection_tool.cpp:918
 msgid "No local history snapshots change this schematic."
 msgstr ""
+"Keine lokalen Verlaufsstände (Snsapshots) enthalten Änderungen an diesem "
+"Schaltplan."
 
 #: eeschema/tools/sch_inspection_tool.cpp:1113
 #: eeschema/tools/sch_inspection_tool.cpp:1265
@@ -39682,18 +39726,19 @@ msgstr "Ziele"
 #: include/compatibility_report.h:107
 msgid "Compatibility preview. This report describes planned changes."
 msgstr ""
+"Kompatibilitätsvorschau. Dieses Protokoll beschreibt geplante Änderungen."
 
 #: include/compatibility_report.h:110
 msgid "Export is blocked by unsupported features."
-msgstr ""
+msgstr "Export wird durch nicht unterstützte Funktionen blockiert."
 
 #: include/compatibility_report.h:112
 msgid "Export requires approval for the changes below."
-msgstr ""
+msgstr "Export erfordert Zustimmung zu unten aufgeführten Änderungen."
 
 #: include/compatibility_report.h:114
 msgid "No compatibility changes were reported."
-msgstr ""
+msgstr "Es wurden keine Kompatibilitätsänderungen gemeldet."
 
 #: include/compatibility_report.h:116
 #, fuzzy
@@ -39709,7 +39754,7 @@ msgstr "Näherung:"
 #: include/compatibility_report.h:137
 #: kicad/dialogs/dialog_downgrade_report.cpp:63
 msgid "Drop"
-msgstr ""
+msgstr "Verwerfen"
 
 #: include/compatibility_report.h:138
 #: kicad/dialogs/dialog_downgrade_report.cpp:64
@@ -39719,7 +39764,7 @@ msgstr "Nicht exportieren"
 
 #: include/compatibility_report.h:151
 msgid "keep"
-msgstr ""
+msgstr "behalten"
 
 #: include/compatibility_report.h:152
 #, fuzzy
@@ -39744,7 +39789,7 @@ msgstr ""
 
 #: include/downgrade_copy.h:38
 msgid "An output path is required. Use --output."
-msgstr ""
+msgstr "Ausgabepfad erforderlich. Verwenden Sie --output."
 
 #: include/downgrade_copy.h:47 include/downgrade_copy.h:132
 #, fuzzy
@@ -39755,6 +39800,8 @@ msgstr "Ausgabedatei oder -verzeichnis"
 msgid ""
 "The output path already exists or is inaccessible. Choose a new destination."
 msgstr ""
+"Der Ausgabepfad existiert bereits oder ist nicht zugänglich. Wählen Sie ein "
+"neues Ziel."
 
 #: include/downgrade_copy.h:79
 msgid "The library folder is not accessible."
@@ -39763,10 +39810,14 @@ msgstr "Das Bibliotheksverzeichnis ist nicht verfügbar."
 #: include/downgrade_copy.h:97
 msgid "Library folders containing directory links cannot be copied safely."
 msgstr ""
+"Bibliotheksverzeichnisse, die Verzeichnisverknüpfungen enthalten, können "
+"nicht sicher kopiert werden."
 
 #: include/downgrade_copy.h:102
 msgid "The library folder contains an inaccessible or unsupported file."
 msgstr ""
+"Das Bibliotheksverzeichnis enthält eine nicht zugängliche oder nicht "
+"unterstützte Datei."
 
 #: include/downgrade_copy.h:112
 #, fuzzy
@@ -39776,6 +39827,8 @@ msgstr "Designblockbibliothek-Verzeichnis \"%s\" konnte nicht geöffnet werden."
 #: include/downgrade_copy.h:140
 msgid "The library output must be outside the source library folder."
 msgstr ""
+"Die Bibliotheksausgabe muss außerhalb des Verzeichnisses der Quellbibliothek "
+"liegen."
 
 #: include/downgrade_copy.h:228
 #, fuzzy
@@ -39801,7 +39854,7 @@ msgstr "Konnte Stückliste-Ausgabe \"%s\" nicht schreiben."
 
 #: include/drc_rules_downgrade.h:146
 msgid "Design rule comments must start on a separate line."
-msgstr ""
+msgstr "Kommentare in Designregeln müssen in einer eigenen Zeile beginnen."
 
 #: include/drc_rules_downgrade.h:157
 #, fuzzy
@@ -40211,6 +40264,8 @@ msgid ""
 "Internal git merge-driver hook (configured automatically by KiCad's git "
 "integration; not intended for direct use)."
 msgstr ""
+"Interner Git-Merge-Driver-Hook (wird automatisch durch die Git-Integration "
+"von KiCad eingerichtet; nicht für die direkte Verwendung vorgesehen)."
 
 #: kicad/cli/command_git_mergedriver.cpp:57
 msgid "Document kind: pcb, sch, sym, or fp"
@@ -40405,6 +40460,7 @@ msgstr "PCB-Vergleichsdatei"
 #: kicad/cli/command_pcb_downgrade.cpp:39
 msgid "Export a copy of the board readable by an older KiCad version"
 msgstr ""
+"Eine für eine ältere KiCad-Version lesbare Kopie der Platine exportieren"
 
 #: kicad/cli/command_pcb_downgrade.cpp:44
 #: kicad/cli/command_project_downgrade.cpp:53
@@ -40413,18 +40469,22 @@ msgid ""
 "Target version name or id, e.g. \"KiCad 10.0\" or \"10.0\". Defaults to the "
 "newest."
 msgstr ""
+"Name oder ID der Zielversion, z. B. \"KiCad 10.0\" oder \"10.0\". "
+"Standardmäßig die neueste."
 
 #: kicad/cli/command_pcb_downgrade.cpp:47
 #: kicad/cli/command_project_downgrade.cpp:56
 #: kicad/cli/command_sch_downgrade.cpp:47
 msgid "Export even if some features must be dropped or approximated"
 msgstr ""
+"Exportieren, auch wenn einige Funktionen weggelassen oder angenähert werden "
+"müssen"
 
 #: kicad/cli/command_pcb_downgrade.cpp:51
 #: kicad/cli/command_project_downgrade.cpp:60
 #: kicad/cli/command_sch_downgrade.cpp:51
 msgid "Print the compatibility report without writing anything"
-msgstr ""
+msgstr "Kompatibilitätsprotokoll ausgeben, ohne etwas zu schreiben"
 
 #: kicad/cli/command_pcb_downgrade.cpp:56
 #: kicad/cli/command_project_downgrade.cpp:65
@@ -40433,17 +40493,22 @@ msgid ""
 "Omit features instead of approximating them; may remove drawing or "
 "electrical data"
 msgstr ""
+"Funktionen weglassen, statt sie anzunähern; kann Zeichnungs- oder "
+"elektrische Daten entfernen"
 
 #: kicad/cli/command_pcb_downgrade.cpp:61
 msgid ""
 "Copy this library folder beside the output board and downgrade its footprints"
 msgstr ""
+"Diesen Bibliotheksordner neben die Ausgabeplatine kopieren und dessen "
+"Footprints auf die ältere Version konvertieren"
 
 #: kicad/cli/command_pcb_downgrade.cpp:65
 #: kicad/cli/command_project_downgrade.cpp:74
 #: kicad/cli/command_sch_downgrade.cpp:66
 msgid "Flatten this variant into the export. Default is the base design."
 msgstr ""
+"Diese Variante fest in den Export übernehmen. Standard ist das Basisdesign."
 
 #: kicad/cli/command_pcb_downgrade.cpp:83
 #: kicad/cli/command_pcb_export_dxf.cpp:146
@@ -40868,9 +40933,9 @@ msgid ""
 "directory and filename path. COMMON_LAYER_LIST does not function in this "
 "mode. Instead LAYER_LIST controls all layers plotted."
 msgstr ""
-"Erzeugt eine einzelne Datei mit dem Ausgabepfadargument als vollständiger "
-"Pfad inkl. Dateiname. COMMON_LAYER_LIST funktioniert in diesem Modus nicht. "
-"Stattdessen steuert LAYER_LIST die geplotteten Lagen."
+"Erzeugt eine einzelne Datei mit dem Ausgabepfadargument als vollständigem "
+"Pfad inkl. Dateinamen. COMMON_LAYER_LIST funktioniert in diesem Modus nicht. "
+"Stattdessen steuert LAYER_LIST alle geplotteten Lagen."
 
 #: kicad/cli/command_pcb_export_dxf.cpp:108
 #: kicad/cli/command_pcb_export_ps.cpp:112
@@ -40968,7 +41033,8 @@ msgstr ""
 
 #: kicad/cli/command_pcb_export_gerbers.cpp:37
 msgid "Use the Gerber plot settings already configured in the board file"
-msgstr "Gerber-Ploteinstellungen aus der Platinendatei verwenden"
+msgstr ""
+"Bereits in der Platinendatei konfigurierte Gerber-Ploteinstellungen verwenden"
 
 #: kicad/cli/command_pcb_export_hpgl.cpp:30
 msgid "No longer supported as of KiCad 10.0."
@@ -41124,7 +41190,7 @@ msgstr "Nur SMD-Footprints einbeziehen (nur ASCII oder CSV)"
 
 #: kicad/cli/command_pcb_export_pos.cpp:78
 msgid "Exclude all footprints with through-hole pads (ascii or csv only)"
-msgstr "Alle Footprints mit Durchlochpads ausschließen (nur ASCII oder CSV)"
+msgstr "Alle Footprints mit Durchsteckpad ausschließen (nur ASCII oder CSV)"
 
 #: kicad/cli/command_pcb_export_pos.cpp:82
 #: pcbnew/dialogs/dialog_gen_footprint_position_file_base.cpp:110
@@ -41457,6 +41523,8 @@ msgstr ""
 #: kicad/cli/command_project_downgrade.cpp:47
 msgid "Export a copy of the whole project readable by an older KiCad version"
 msgstr ""
+"Eine für eine ältere KiCad-Version lesbare Kopie des gesamten Projekts "
+"exportieren"
 
 #: kicad/cli/command_project_downgrade.cpp:70
 #, fuzzy
@@ -41471,11 +41539,12 @@ msgstr "Eingabedatei existiert nicht oder ist nicht zugänglich\n"
 #: kicad/cli/command_project_downgrade.cpp:123
 #: kicad/cli/command_sch_downgrade.cpp:90
 msgid "An output folder is required. Use --output.\n"
-msgstr ""
+msgstr "Ein Ausgabeordner ist erforderlich. Verwenden Sie --output.\n"
 
 #: kicad/cli/command_project_downgrade.cpp:147
 msgid "The report file must differ from the source project files.\n"
 msgstr ""
+"Die Protokolldatei muss sich von den Quellprojektdateien unterscheiden.\n"
 
 #: kicad/cli/command_project_downgrade.cpp:189
 #, fuzzy, c-format
@@ -41485,6 +41554,8 @@ msgstr "Konnte den JSON-Bericht nicht nach \"%s\" schreiben\n"
 #: kicad/cli/command_project_downgrade.cpp:199
 msgid "Cannot export: the project uses features the target cannot represent.\n"
 msgstr ""
+"Export gescheitert: das Projekt verwendet Funktionen, die das Ziel nicht "
+"darstellen kann.\n"
 
 #: kicad/cli/command_project_downgrade.cpp:219
 #, c-format
@@ -41514,12 +41585,16 @@ msgid ""
 "Export a copy of the schematic readable by an older KiCad version. A new --"
 "output folder is required except for --dry-run."
 msgstr ""
+"Eine für eine ältere KiCad-Version lesbare Kopie des Schaltplans "
+"exportieren. Außer bei --dry-run ist ein neuer --output-Ordner erforderlich."
 
 #: kicad/cli/command_sch_downgrade.cpp:62
 msgid ""
 "Copy this symbol-library folder into the output folder and downgrade the "
 "copies"
 msgstr ""
+"Diesen Symbolbibliotheksordner in den Ausgabeordner kopieren und die Kopien "
+"auf die ältere Version konvertieren"
 
 #: kicad/cli/command_sch_downgrade.cpp:84
 #: kicad/cli/command_sch_export_netlist.cpp:58
@@ -41531,7 +41606,7 @@ msgstr "Schaltplandatei existiert nicht oder ist nicht zugänglich\n"
 
 #: kicad/cli/command_sch_downgrade.cpp:106
 msgid "The output folder must differ from the schematic folder.\n"
-msgstr ""
+msgstr "Der Ausgabeordner muss sich vom Schaltplanordner unterscheiden.\n"
 
 #: kicad/cli/command_sch_erc.cpp:45
 msgid ""
@@ -41827,7 +41902,7 @@ msgstr "In diesem Projekt gibt es keine Daten, die gerettet werden können."
 #: kicad/dialogs/dialog_downgrade_report.cpp:75
 #, c-format
 msgid "Exporting to %s will change some features:"
-msgstr ""
+msgstr "Der Export nach %s ändert einige Funktionen:"
 
 #: kicad/dialogs/dialog_downgrade_report.cpp:86
 #: kicad/dialogs/dialog_downgrade_report.cpp:103
@@ -41848,7 +41923,7 @@ msgstr "Exportiere Lage %s, Netz %s"
 
 #: kicad/dialogs/dialog_downgrade_report_base.cpp:28
 msgid "Your current project is not modified."
-msgstr ""
+msgstr "Das aktuelle Projekt wird nicht geändert."
 
 #: kicad/dialogs/dialog_downgrade_report_base.cpp:35
 #, fuzzy
@@ -41917,7 +41992,7 @@ msgstr "Fortfahren"
 
 #: kicad/dialogs/dialog_export_older_version.cpp:76
 msgid "The target supports variants. All variants are exported."
-msgstr ""
+msgstr "Das Ziel unterstützt Varianten. Alle Varianten werden exportiert."
 
 #: kicad/dialogs/dialog_export_older_version.cpp:77
 #, fuzzy
@@ -41952,13 +42027,16 @@ msgstr "Datei auswählen"
 
 #: kicad/dialogs/dialog_export_older_version_base.cpp:55
 msgid "Drop features instead of approximating them"
-msgstr ""
+msgstr "Funktionen weglassen, statt sie anzunähern"
 
 #: kicad/dialogs/dialog_export_older_version_base.cpp:56
 msgid ""
 "Omit features that would otherwise be approximated. This may remove drawing "
 "or electrical data from the exported copy."
 msgstr ""
+"Funktionen weglassen, die andernfalls angenähert würden. Dadurch können "
+"Zeichnungs- oder elektrische Daten aus der exportierten Kopie entfernt "
+"werden."
 
 #: kicad/dialogs/dialog_export_older_version_base.h:50
 #: kicad/tools/kicad_manager_control.cpp:717
@@ -42068,7 +42146,7 @@ msgstr "Benutzervorlagen"
 
 #: kicad/dialogs/dialog_template_selector_base.cpp:64
 msgid "System Templates"
-msgstr "Systemspezifische Vorlagen"
+msgstr "Systemvorlagen"
 
 #: kicad/dialogs/dialog_template_selector_base.cpp:64
 msgid "Other Templates"
@@ -42504,7 +42582,7 @@ msgstr "Ein Projekt erstellen"
 #: kicad/import_proj.cpp:829
 #, c-format
 msgid "The board '%s' named by the Easy-PC project was not found."
-msgstr ""
+msgstr "Die im Easy-PC-Projekt angegebene Platine \"%s\" wurde nicht gefunden."
 
 #: kicad/import_project.cpp:69
 msgid "The selected file does not appear to be a PADS ASCII schematic or PCB."
@@ -42833,7 +42911,7 @@ msgstr "DipTrace-Schaltplan und -PCB importieren (*.dch, *.dip)"
 
 #: kicad/menubar.cpp:164
 msgid "Easy-PC / DesignSpark PCB Project..."
-msgstr ""
+msgstr "Easy-PC-/DesignSpark-PCB-Projekt ..."
 
 #: kicad/menubar.cpp:165
 #, fuzzy
@@ -42898,6 +42976,9 @@ msgid ""
 "No mergetool handler for output '%s'.\n"
 "Output extension must be .kicad_pcb, .kicad_sch, .kicad_sym, or .kicad_mod."
 msgstr ""
+"Kein Zusammenführungswerkzeug-Handler für Ausgabe \"%s\".\n"
+"Die Ausgabeerweiterung muss .kicad_pcb, .kicad_sch, .kicad_sym oder "
+".kicad_mod sein."
 
 #: kicad/pcm/dialogs/dialog_manage_repositories.cpp:53
 msgid "Add Default Repository"
@@ -43439,12 +43520,16 @@ msgstr "Bibliothekstabelle \"%s\" ist schreibgeschützt"
 #, c-format
 msgid "Library table '%s' uses a nested table that %s cannot open."
 msgstr ""
+"Bibliothekstabelle \"%s\" verwendet eine verschachtelte Tabelle, die %s "
+"nicht öffnen kann."
 
 #: kicad/project_downgrade.cpp:187
 #, c-format
 msgid ""
 "Library table '%s' contains a quoted value that %s cannot represent exactly."
 msgstr ""
+"Bibliothekstabelle \"%s\" enthält einen in Anführungszeichen gesetzten Wert, "
+"den %s nicht exakt darstellen kann."
 
 #: kicad/project_downgrade.cpp:317
 #, fuzzy
@@ -43486,6 +43571,8 @@ msgid ""
 "The target cannot evaluate it with the same meaning. The rule is kept as a "
 "comment."
 msgstr ""
+"Das Ziel kann sie nicht mit derselben Bedeutung auswerten. Die Regel wird "
+"als Kommentar beibehalten."
 
 #: kicad/project_downgrade.cpp:435
 #, c-format
@@ -43506,6 +43593,7 @@ msgstr "Konnte Verzeichnis \"%s\" nicht erstellen."
 #, c-format
 msgid "The folder '%s' is not empty. Choose a new or empty folder."
 msgstr ""
+"Der Ordner \"%s\" ist nicht leer. Wählen Sie einen neuen oder leeren Ordner."
 
 #: kicad/project_downgrade.cpp:504
 #, fuzzy, c-format
@@ -43519,11 +43607,15 @@ msgstr "Konnte Projekt nicht kopieren."
 #: kicad/project_downgrade.cpp:553
 msgid "Export failed: the board could not be converted. Nothing was written."
 msgstr ""
+"Export fehlgeschlagen: Die Platine konnte nicht umgewandelt werden. Es wurde "
+"nichts geschrieben."
 
 #: kicad/project_downgrade.cpp:573
 msgid ""
 "Export failed: the schematic could not be converted. Nothing was written."
 msgstr ""
+"Export fehlgeschlagen: Der Schaltplan konnte nicht umgewandelt werden. Es "
+"wurde nichts geschrieben."
 
 #: kicad/project_downgrade.cpp:585
 msgid "Export failed: could not migrate the project file."
@@ -43559,6 +43651,9 @@ msgid ""
 "Export failed: '%s' is not handled by the export and %s cannot open it. "
 "Remove or update the file and try again. Nothing was written."
 msgstr ""
+"Export fehlgeschlagen: \"%s\" wird vom Export nicht verarbeitet und %s kann "
+"die Datei nicht öffnen. Entfernen oder aktualisieren Sie die Datei und "
+"versuchen Sie es erneut. Es wurde nichts geschrieben."
 
 #: kicad/project_template.cpp:53
 #, c-format
@@ -43875,11 +43970,13 @@ msgstr "Bevorzugten Texteditor starten"
 
 #: kicad/tools/kicad_manager_actions.cpp:199
 msgid "Export for Older KiCad Version..."
-msgstr ""
+msgstr "Für ältere KiCad-Version exportieren ..."
 
 #: kicad/tools/kicad_manager_actions.cpp:200
 msgid "Export a copy of the project that an older KiCad can open"
 msgstr ""
+"Eine Kopie des Projekts exportieren, die durch eine ältere KiCad-Version "
+"geöffnet werden kann"
 
 #: kicad/tools/kicad_manager_actions.cpp:205
 msgid "Archive Project..."
@@ -43919,7 +44016,7 @@ msgstr "Projektdateien aus lokalem Verlauf wiederherstellen"
 
 #: kicad/tools/kicad_manager_actions.cpp:239
 msgid "Show or hide local history panel"
-msgstr "Verlaufspanel ein- oder ausblenden"
+msgstr "Panel für lokalen Verlauf ein- oder ausblenden"
 
 #: kicad/tools/kicad_manager_control.cpp:93
 msgid "Create New Project"
@@ -43981,6 +44078,9 @@ msgid ""
 "The repository has no KiCad project to open. Its files were cloned to '%s', "
 "which can be deleted if they are not needed."
 msgstr ""
+"Das Repository enthält kein KiCad-Projekt, das geöffnet werden kann. Die "
+"Dateien wurden nach \"%s\" geklont und können gelöscht werden, wenn sie "
+"nicht benötigt werden."
 
 #: kicad/tools/kicad_manager_control.cpp:555
 msgid "Create New Jobset"
@@ -44017,12 +44117,16 @@ msgid ""
 "A library editor has unsaved changes. The export uses the last saved library "
 "files. Continue?"
 msgstr ""
+"Ein Bibliothekseditor enthält ungespeicherte Änderungen. Beim Export werden "
+"die zuletzt gespeicherten Bibliotheksdateien verwendet. Fortfahren?"
 
 #: kicad/tools/kicad_manager_control.cpp:813
 #, c-format
 msgid ""
 "The folder '%s' is not empty. Choose a location where it does not exist yet."
 msgstr ""
+"Der Ordner \"%s\" ist nicht leer. Wählen Sie einen Speicherort, an dem er "
+"noch nicht existiert."
 
 #: kicad/tools/kicad_manager_control.cpp:851
 #, c-format
@@ -44368,6 +44472,8 @@ msgstr "Bild PPI:"
 msgid ""
 "Text supports ${keyword} variables. Click the button to edit multiple lines."
 msgstr ""
+"Text unterstützt ${keyword}-Variablen. Klicken Sie auf die Schaltfläche, um "
+"mehrere Zeilen zu bearbeiten."
 
 #: pagelayout_editor/pl_properties.cpp:263
 #: pcbnew/dialogs/dialog_global_edit_text_and_graphics.cpp:240
@@ -46305,7 +46411,7 @@ msgid ""
 "'Djordjevic-Sarkar': causal wideband Debye anchored at the spec frequency."
 msgstr ""
 "\"Konstant\": εr und tan δ gelten frequenzunabhängig.\n"
-"\"Djordjevic-Sarkar\": kausales Breitband-Debye-Modell, verankert an "
+"\"Djordjevic-Sarkar\": kausales Breitband-Debye-Modell, verankert an der "
 "Spezifikationsfrequenz."
 
 #: pcb_calculator/calculator_panels/panel_transline.cpp:63
@@ -46330,8 +46436,8 @@ msgid ""
 "Mask relative permittivity.  Default 3.5 for standard green LPI.  Range "
 "3.3-3.8 for typical resins."
 msgstr ""
-"Rel. Dielektrizitätskonstante des Lötstopplacks.  Standard: 3,5 für grün-"
-"LPI.  3,3–3,8 für typische Harze."
+"Rel. Dielektrizitätskonstante des Lötstopplacks.  Standard: 3,5 für übliches "
+"grünes LPI.  Bereich 3,3–3,8 für typische Harze."
 
 #: pcb_calculator/calculator_panels/panel_transline.cpp:77
 msgid "Mask loss tangent.  Default 0.025 for LPI."
@@ -46520,7 +46626,7 @@ msgstr "Fertiger Lochdurchmesser (D):"
 
 #: pcb_calculator/calculator_panels/panel_via_size_base.cpp:45
 msgid "Plating thickness (T):"
-msgstr "Beschichtungsstärke (T):"
+msgstr "Metallisierungsdicke (T):"
 
 #: pcb_calculator/calculator_panels/panel_via_size_base.cpp:57
 msgid "Via length:"
@@ -46528,7 +46634,7 @@ msgstr "Via-Länge:"
 
 #: pcb_calculator/calculator_panels/panel_via_size_base.cpp:59
 msgid "Via length is the board thickness for through hole vias"
-msgstr "Via-Länge ist die Dicke der Platine für Durchloch-Vias"
+msgstr "Via-Länge ist die Dicke der Platine für durchgehende Vias"
 
 #: pcb_calculator/calculator_panels/panel_via_size_base.cpp:71
 msgid "Via pad diameter:"
@@ -46576,7 +46682,7 @@ msgstr "Maximal akzeptabler Temperaturanstieg"
 
 #: pcb_calculator/calculator_panels/panel_via_size_base.cpp:180
 msgid "Pulse rise time:"
-msgstr "Pulsanstiegszeit:"
+msgstr "Impulsanstiegszeit:"
 
 #: pcb_calculator/calculator_panels/panel_via_size_base.cpp:182
 msgid "Pulse rise time to calculate reactance"
@@ -47726,6 +47832,9 @@ msgid ""
 "twice the minimum annular width (%s), so it has no effect. The effective "
 "minimum via diameter is %s."
 msgstr ""
+"Der minimale Via-Durchmesser (%s) ist kleiner als die minimale Bohrgröße "
+"(%s) plus die doppelte minimale Ringbreite (%s) und hat daher keine Wirkung. "
+"Der effektive minimale Via-Durchmesser beträgt %s."
 
 #: pcbnew/board_item.cpp:292
 msgid "all copper layers"
@@ -48912,6 +49021,8 @@ msgstr "Benutzerdefinierte Regeln"
 #: pcbnew/cross-probing.cpp:790
 msgid "The schematic gave no netlist, so the board nets keep their names.\n"
 msgstr ""
+"Der Schaltplan hat keine Netzliste geliefert, deshalb behalten die "
+"Platinennetze ihre Namen.\n"
 
 #: pcbnew/cross-probing.cpp:800 pcbnew/pcb_edit_frame.cpp:2702
 #: pcbnew/pcbnew_jobs_handler.cpp:2971
@@ -48936,6 +49047,14 @@ msgid ""
 "Discard Changes on the file in the Version Control panel, which drops your "
 "edits to it."
 msgstr ""
+"Die Platine wurde auf dem Datenträger geändert, während Sie sie bearbeitet "
+"haben.\n"
+"\n"
+"Beim Neuladen gehen nicht gespeicherte Änderungen verloren. Wenn sie "
+"beibehalten werden, überschreibt das nächste Speichern die soeben "
+"eingetroffenen Änderungen. Um diese später zurückzuholen, verwenden Sie im "
+"Versionskontroll-Panel für die Datei \"Änderungen verwerfen\"; dadurch "
+"werden Ihre Änderungen an der Datei verworfen."
 
 #: pcbnew/cross-probing.cpp:937
 #, fuzzy
@@ -49624,7 +49743,7 @@ msgstr "&Entferne redundante Vias"
 
 #: pcbnew/dialogs/dialog_cleanup_tracks_and_vias_base.cpp:45
 msgid "remove vias on through hole pads and superimposed vias"
-msgstr "Entferne Vias auf Durchlochpads und übereinanderliegenden Vias"
+msgstr "Entferne Vias auf Durchsteckpads und übereinanderliegenden Vias"
 
 #: pcbnew/dialogs/dialog_cleanup_tracks_and_vias_base.cpp:49
 msgid "Delete vias connected on only one layer"
@@ -50638,7 +50757,7 @@ msgstr "Anz."
 
 #: pcbnew/dialogs/dialog_drill_groups.cpp:80
 msgid "Sites"
-msgstr ""
+msgstr "Positionen"
 
 #: pcbnew/dialogs/dialog_drill_groups_base.cpp:22
 msgid "Profile:"
@@ -51229,7 +51348,7 @@ msgstr "Produktname:"
 
 #: pcbnew/dialogs/dialog_export_odbpp_base.cpp:114
 msgid "Product model name in ODB++"
-msgstr ""
+msgstr "Produktmodellname in ODB++"
 
 #: pcbnew/dialogs/dialog_export_odbpp_base.cpp:118
 #: pcbnew/dialogs/dialog_gendrill_base.cpp:144
@@ -52073,6 +52192,7 @@ msgid ""
 "Optional overall height specification for the footprint, independent from "
 "any 3D models."
 msgstr ""
+"Optionale Gesamthöhe für den Footprint, unabhängig von etwaigen 3D-Modellen."
 
 #: pcbnew/dialogs/dialog_footprint_properties_base.cpp:197
 #: pcbnew/dialogs/dialog_footprint_properties_fp_editor_base.cpp:165
@@ -52738,7 +52858,7 @@ msgstr "Nur SMD-Footprints einbeziehen"
 
 #: pcbnew/dialogs/dialog_gen_footprint_position_file_base.cpp:107
 msgid "Exclude all footprints with through hole pads"
-msgstr "Alle Footprints mit Durchlochpads ausschließen"
+msgstr "Alle Footprints mit Durchsteckpads ausschließen"
 
 #: pcbnew/dialogs/dialog_gen_footprint_position_file_base.cpp:113
 msgid "Exclude all footprints with the Exclude from BOM flag set"
@@ -53521,7 +53641,7 @@ msgstr "Endpunkt"
 
 #: pcbnew/dialogs/dialog_grid_item_properties.cpp:169
 msgid "Angular extent"
-msgstr ""
+msgstr "Winkelausdehnung"
 
 #: pcbnew/dialogs/dialog_grid_item_properties.cpp:310
 #: pcbnew/dialogs/dialog_grid_item_properties_base.cpp:83
@@ -54005,6 +54125,9 @@ msgid ""
 "KiCad will auto-select suitable STEP file matches from the configured 3D "
 "directories, plus any additional directories specified below.  "
 msgstr ""
+"KiCad wählt automatisch passende STEP-Dateien aus den konfigurierten 3D-"
+"Verzeichnissen sowie aus allen unten angegebenen zusätzlichen Verzeichnissen "
+"aus.  "
 
 #: pcbnew/dialogs/dialog_migrate_3d_models_base.cpp:33
 msgid ""
@@ -54012,6 +54135,9 @@ msgid ""
 "another candidate from the search directories, or with a specific STEP model "
 "file."
 msgstr ""
+"Einzelne Treffer können in der Ersatzliste überschrieben werden, entweder "
+"mit einem anderen Kandidaten aus den Suchverzeichnissen oder mit einer "
+"bestimmten STEP-Modelldatei."
 
 #: pcbnew/dialogs/dialog_migrate_3d_models_base.cpp:59
 msgid "Missing 3D model references:"
@@ -54020,6 +54146,8 @@ msgstr "3D-Modellreferenzen fehlen:"
 #: pcbnew/dialogs/dialog_migrate_3d_models_base.cpp:66
 msgid "References with no match (auto or override) are shown in bold."
 msgstr ""
+"Referenzen ohne Treffer (automatisch oder per Überschreibung) werden fett "
+"dargestellt."
 
 #: pcbnew/dialogs/dialog_migrate_3d_models_base.cpp:81
 #, fuzzy
@@ -54028,7 +54156,7 @@ msgstr "Platzierung"
 
 #: pcbnew/dialogs/dialog_migrate_3d_models_base.cpp:92
 msgid "Select a STEP model file from disk as a replacement"
-msgstr ""
+msgstr "STEP-Modelldatei vom Datenträger als Ersatz wählen"
 
 #: pcbnew/dialogs/dialog_migrate_3d_models_base.cpp:112
 #, fuzzy
@@ -54040,12 +54168,16 @@ msgid ""
 "Add a directory to be included in the search for suitable 3D model "
 "replacement files"
 msgstr ""
+"Verzeichnis hinzufügen, das in die Suche nach geeigneten Ersatzdateien für "
+"3D-Modelle einbezogen werden soll"
 
 #: pcbnew/dialogs/dialog_migrate_3d_models_base.cpp:173
 msgid ""
 "Remove the selected directory from the list.  Its contents will no longer be "
 "considered in the search for suitable replacements."
 msgstr ""
+"Ausgewähltes Verzeichnis aus der Liste entfernen.  Sein Inhalt wird bei der "
+"Suche nach geeignetem Ersatz nicht mehr berücksichtigt."
 
 #: pcbnew/dialogs/dialog_migrate_3d_models_base.h:81
 msgid "Migrate 3D Models"
@@ -54138,7 +54270,7 @@ msgstr "Mehrkanal-Regelbereiche erzeugen"
 
 #: pcbnew/dialogs/dialog_multichannel_repeat_layout.cpp:164
 msgid "OK (linked)"
-msgstr ""
+msgstr "OK (verknüpft)"
 
 #: pcbnew/dialogs/dialog_multichannel_repeat_layout.cpp:215
 #, fuzzy, c-format
@@ -54220,7 +54352,7 @@ msgstr ""
 
 #: pcbnew/dialogs/dialog_multichannel_repeat_layout_base.cpp:128
 msgid "Link these areas"
-msgstr ""
+msgstr "Diese Bereiche verknüpfen"
 
 #: pcbnew/dialogs/dialog_multichannel_repeat_layout_base.cpp:129
 msgid ""
@@ -54522,7 +54654,7 @@ msgstr "%s, %s und verbundene Lagen"
 
 #: pcbnew/dialogs/dialog_pad_properties.cpp:1630
 msgid "Error: Through hole pad has no hole."
-msgstr "Fehler: Durchlochpad hat kein Loch."
+msgstr "Fehler: Durchsteckpad hat kein Loch."
 
 #: pcbnew/dialogs/dialog_pad_properties.cpp:1636
 msgid "Pad Properties Errors"
@@ -61270,7 +61402,7 @@ msgstr "Ermittelter Zonenverbindungstyp: %s."
 #: pcbnew/drc/drc_engine.cpp:1019
 #, c-format
 msgid "Pad is not a through hole pad; connection will be: %s."
-msgstr "Pad ist kein Durchlochpad; Verbindung wird sein: %s."
+msgstr "Pad ist kein Durchsteckpad; Verbindung wird sein: %s."
 
 #: pcbnew/drc/drc_engine.cpp:1166
 #, c-format
@@ -61915,7 +62047,7 @@ msgstr "Footprint-Bauteiltyp passt nicht zu Footprint-Pads"
 
 #: pcbnew/drc/drc_item.cpp:365
 msgid "Through hole pad has no hole"
-msgstr "Durchlochpad hat kein Loch"
+msgstr "Durchsteckpad hat kein Loch"
 
 #: pcbnew/drc/drc_item.cpp:369
 #, fuzzy
