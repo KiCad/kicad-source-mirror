@@ -168,7 +168,7 @@ bool SCH_BITMAP::Deserialize( const google::protobuf::Any& aContainer )
     kiapi::common::UnpackCustomProperties( image.custom_properties(), *this );
 
     m_referenceImage.SetOrientation( EDA_ANGLE( image.orientation().value_degrees(), DEGREES_T ) );
-    m_referenceImage.SetOpacity( image.opacity() );
+    m_referenceImage.SetOpacity( image.has_opacity() ? image.opacity() : 1.0 );
 
     return true;
 }

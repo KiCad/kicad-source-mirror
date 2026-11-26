@@ -1235,7 +1235,7 @@ message ReferenceImage
 
   // Since: 11.0
   kiapi.common.types.Angle orientation = 10;
-  double opacity = 11;
+  optional double opacity = 11;
 }
 
 message GridItemAffects
