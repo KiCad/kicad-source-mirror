@@ -1618,24 +1618,34 @@ struct BLK_0x1F_PADSTACK_DIM
 
 
 /**
- * Unknown purpose.
+ * One hatch direction of the fill (e.g. of a 0x28 SHAPE)
  *
- * Seems to contain one or two fixed-size arrays of uint32 values
- * (but they could be some set of fields).
+ * A hatched shape points at one of these through BLK_0x28_SHAPE::m_HatchPtr. The block owns the
+ * hatch lines Allegro drew for its direction, so the geometry can be reproduced exactly rather
+ * than re-hatched from the outline.
  *
- * This block is sometimes used at the parent of, e.g. line segments.
+ * m_Next leads to the next direction and the last one leads back to the shape, so a hatched
+ * shape and its hatch blocks form a ring.
  *
- * Only seen so far in Project Olympus 15061-1b.brd
+ * Only seen so far in Project Olympus 15061-1b.brd, on MANUFACTURING:SMD_TO_THRU_PIN, as two
+ * directions at 45 and 135 degrees.
  */
-struct BLK_0x20_UNKNOWN
+struct BLK_0x20_HATCH
 {
     static constexpr uint8_t BLOCK_TYPE_CODE = 0x20;
 
-    uint8_t                 m_Type;
-    uint16_t                m_R;
-    uint32_t                m_Key;
-    uint32_t                m_Next;
-    std::array<uint32_t, 7> m_UnknownArray1;
+    uint8_t  m_Type;
+    uint16_t m_R; ///< 1287 in every sample seen
+    uint32_t m_Key;
+    uint32_t m_Next; ///< next hatch direction, or the owning shape to close the ring
+
+    uint32_t m_FirstSegmentPtr; ///< key of the first hatch line segment
+    uint32_t m_LineWidth;       ///< width of the hatch lines
+    uint32_t m_Spacing;         ///< distance between hatch lines
+    uint32_t m_Unknown1;        ///< 0 in every sample
+    uint32_t m_Unknown2;        ///< 0 in every sample
+    uint32_t m_Unknown3;        ///< 1 on the first direction, 3 on the second; undecoded
+    uint32_t m_Angle;           ///< hatch angle in millidegrees: 45000 is 45 degrees
 
     COND_GE<FMT_VER::V_174, std::array<uint32_t, 10>> m_UnknownArray2;
 };
@@ -1812,31 +1822,70 @@ struct BLK_0x28_SHAPE
     LAYER_INFO m_Layer;
     uint32_t   m_Key;
     uint32_t   m_Next;
-    uint32_t   m_Ptr1;
-    uint32_t   m_Unknown1;
+
+    /**
+     * Parent of the shape. Can be a 0x2B footprint definition, 0x2D placed instance,
+     * 0x04 net assignment, or the a list terminator of the list that contains this shape.
+     */
+    uint32_t m_ParentPtr;
+    uint32_t m_Unknown1; ///< 0 on most board. Sometimes holds values that are not block keys
 
     COND_GE<FMT_VER::V_172, uint32_t> m_Unknown2;
     COND_GE<FMT_VER::V_172, uint32_t> m_Unknown3;
 
-    uint32_t m_Ptr2;
+    uint32_t m_Ptr2; ///< 0x28 or 0x2D or 0 (usually 0)
+
+    /**
+     * Net-assignment chain entry (0x09) or track (0x05) for this shape, or 0.
+     */
     uint32_t m_Ptr3;
+
+    /**
+     * First 0x34 KEEPOUT block, or 0 when there is none.
+     *
+     * This defines holes in the shape.
+     */
     uint32_t m_FirstKeepoutPtr;
+
+    /**
+     * 0x01 or 0x15/0x16/0x17 segment or arc block, which forms the
+     * outline of the shape.
+     */
     uint32_t m_FirstSegmentPtr;
-    uint32_t m_Unknown4;
-    uint32_t m_Unknown5;
 
-    COND_GE<FMT_VER::V_172, uint32_t> m_TablePtr;
+    /**
+     * First 0x20 HATCH block, or 0 when the shape is filled solidly.
+     *
+     * Solid is the common case and has no block of its own. A hatched shape gets one 0x20 per
+     * hatch direction, chained through m_Next and closed back to this shape.
+     */
+    uint32_t m_HatchPtr;
 
-    uint32_t m_Ptr6;
+    /**
+     * A small flags word, only before V172.
+     *
+     * Measured values are 0, 1, 2 and 0x101.
+     */
+    COND_LT<FMT_VER::V_172, uint32_t> m_Flags;
 
-    COND_LT<FMT_VER::V_172, uint32_t> m_TablePtr_16x;
+    /**
+     * A 0x03 FIELD block holding a property of this shape, or 0.
+     *
+     * Roles seen include CLIP_DRAWING (0x88), 0x0110 and several file-local ones.
+     */
+    uint32_t m_FieldPtr;
+
+    /**
+     * A 0x2C TABLE, or a 0x26 MATCH_GROUP that resolves to one.
+     */
+    uint32_t m_TablePtr;
+
+    /**
+     * Always 0.
+     */
+    COND_GE<FMT_VER::V_172, uint32_t> m_UnusedZero;
 
     std::array<int32_t, 4> m_Coords;
-
-    uint32_t GetTablePtr() const
-    {
-        return m_TablePtr.value_or( m_TablePtr_16x.value_or( 0 ) );
-    }
 };
 
 

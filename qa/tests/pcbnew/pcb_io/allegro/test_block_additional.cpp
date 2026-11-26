@@ -78,10 +78,19 @@ static void TestOlympus0x20( const BLOCK_BASE& aBlock )
 {
     BOOST_REQUIRE( aBlock.GetBlockType() == 0x20 );
 
-    const auto& blk = static_cast<const BLOCK<BLK_0x20_UNKNOWN>&>( aBlock ).GetData();
+    const auto& blk = static_cast<const BLOCK<BLK_0x20_HATCH>&>( aBlock ).GetData();
     BOOST_TEST( blk.m_R == 0x0507 );
     BOOST_TEST( blk.m_Key == 0x812AB498 );
     BOOST_TEST( blk.m_Next == 0x824DF8F0 );
+
+    // The 45 degree direction of this shape's hatch
+    BOOST_TEST( blk.m_FirstSegmentPtr == 0x81928C20 );
+    BOOST_TEST( blk.m_LineWidth == 500 );
+    BOOST_TEST( blk.m_Spacing == 500 );
+    BOOST_TEST( blk.m_Unknown1 == 0 );
+    BOOST_TEST( blk.m_Unknown2 == 0 );
+    BOOST_TEST( blk.m_Unknown3 == 1 );
+    BOOST_TEST( blk.m_Angle == 45000 );
 }
 
 

@@ -4719,7 +4719,7 @@ std::unique_ptr<ZONE> BOARD_BUILDER::buildZone( const BLOCK_BASE&               
 
 const BLK_0x2C_TABLE* BOARD_BUILDER::resolveBoundaryTable( const BLK_0x28_SHAPE& aShape ) const
 {
-    uint32_t key = aShape.GetTablePtr();
+    uint32_t key = aShape.m_TablePtr;
 
     // Group nesting is one hop on tested boards. Safety limit to prevent infinite loops on corrupt data.
     static constexpr int MAX_GROUP_DEPTH = 8;
@@ -4981,7 +4981,7 @@ void BOARD_BUILDER::createZones()
         if( m_usedZoneFillShapes.contains( fillKey ) || fill.netCode == NETINFO_LIST::UNCONNECTED )
             continue;
 
-        const BLOCK_BASE* groupBlock = m_brdDb.GetObjectByKey( fill.shape->GetTablePtr() );
+        const BLOCK_BASE* groupBlock = m_brdDb.GetObjectByKey( fill.shape->m_TablePtr );
 
         if( !groupBlock || groupBlock->GetBlockType() != BLK_0x26_MATCH_GROUP::BLOCK_TYPE_CODE )
             continue;

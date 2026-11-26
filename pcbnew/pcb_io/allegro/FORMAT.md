@@ -172,7 +172,7 @@ have 24 descriptors starting at offset 0x60.
 | 0x1D | BLK_0x1D                | Physical constraint set (see below)  |
 | 0x1E | BLK_0x1E                | Signal integrity model (IBIS data)   |
 | 0x1F | BLK_0x1F                | Linked list connector (empty)        |
-| 0x20 | BLK_0x20_UNKNOWN        | Unknown                              |
+| 0x20 | BLK_0x20_HATCH          | Hatch fill style (one per direction) |
 | 0x21 | BLK_0x21                | Headered block (rules, stackup)      |
 | 0x22 | BLK_0x22                | Unknown                              |
 | 0x23 | BLK_0x23_RATLINE        | Ratsnest line                        |
@@ -219,7 +219,7 @@ horizontally/diagonally/vertically oriented segments respectively.
 The parent field can be:
 * 0x05: Track
 * 0x14: Graphics container
-* 0x20: Unknown
+* 0x20: Hatch fill style (owns its hatch lines)
 * 0x28: Polygon shape
 * 0x34: Keepout area
 
@@ -369,6 +369,30 @@ form the polygon outline.
 Used for: zone outlines, copper fills, board outline, keepout areas,
 and custom pad shapes.
 
+### Fill Styles
+
+`m_HatchPtr` is 0 when the shape is filled solidly, which is the usual
+case. Otherwise it is the key of a 0x20 HATCH block, and the shape is
+filled with hatch lines instead of solid fill.
+
+A hatched shape gets one 0x20 block per hatch direction. `m_Next` forms
+a ring of hatch blocks.
+
+Each 0x20 points to the actual line geometry, so the lines can be reconstructed
+exactly. `m_FirstSegmentPtr` heads an ordinary segment (0x15/0x16/0x17) chain
+whose segments name the 0x20 as their parent.
+
+The 0x20 payload, in order:
+
+| Field | Meaning |
+|---|---|
+| `m_FirstSegmentPtr` | key of first hatch line segment (0x15/0x16/0x17) |
+| `m_LineWidth` | width of the hatch lines |
+| `m_Spacing` | distance between hatch lines |
+| `m_Unknown1`, `m_Unknown2` | 0 in every sample |
+| `m_Unknown3` | 1 on the first direction, 3 on the second |
+| `m_Angle` | hatch angle in millidegrees: 45000 is 45 degrees |
+
 ### Zone Outlines vs Copper Fills
 
 0x28 shapes appear in these contexts:
@@ -421,16 +445,17 @@ To find the net for a BOUNDARY shape, follow this pointer chain:
 
 ```
 BOUNDARY 0x28 shape
-  └─ m_TablePtr (V172+) or m_TablePtr_16x (pre-V172)
-       └─ 0x2C TABLE
+  └─ m_TablePtr
+       └─ 0x2C TABLE (or a 0x26 block that resolves to one)
             └─ m_Ptr1
                  └─ 0x37 pointer array
                       └─ m_Ptrs[0] (usually)
                            └─ 0x1B NET block
 ```
 
-The table pointer is version-conditional: `m_TablePtr` exists in V172+,
-`m_TablePtr_16x` exists in pre-V172. One or the other will be populated.
+A table pointer can name a 0x26 MATCH_GROUP block rather than a 0x2C TABLE,
+which is how a fill reaches the same table as its boundary without being listed
+in the boundary's pointer array.
 
 A boundary that also belongs to a module or replicate group points at a
 0x26 group indirection instead of at its 0x2C TABLE. Its `m_MemberPtr`
