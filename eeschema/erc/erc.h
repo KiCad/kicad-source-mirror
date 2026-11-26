@@ -42,7 +42,6 @@ struct KIFACE;
 class PROJECT;
 class SCH_RULE_AREA;
 class SCH_SYMBOL;
-class MDW_LIBRARY_SOURCES;
 
 
 extern const wxString CommentERC_H[];
@@ -250,10 +249,6 @@ public:
 
     /// Replace how TestLibPartNotReleased reads the team libraries, which is from the member index by default
     void SetLibraryListing( LIBRARY_LISTING aListing ) { m_listing = std::move( aListing ); }
-
-    /// The listing without integration, which names the team libraries aSources holds a copy of but lists none.
-    /// aSources must outlive the listing
-    static LIBRARY_LISTING UnintegratedListing( const MDW_LIBRARY_SOURCES& aSources );
 
     /**
      * Report symbols placed from a team library part that never was released, differs from every release, sits in

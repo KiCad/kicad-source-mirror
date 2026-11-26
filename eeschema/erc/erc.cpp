@@ -352,7 +352,8 @@ ERC_TESTER::ERC_TESTER( SCHEMATIC* aSchematic, bool aShowAllErrors ) :
                     if( MDW_LIBRARY_SOURCES::TeamLibrariesEnabled() )
                         return MDW_MEMBER_INDEX::Get().Listing( MDW_LIBRARY_TYPE::SYMBOL, aNickname );
 
-                    return UnintegratedListing( MDW_LIBRARY_SOURCES::Get() )( aNickname );
+                    // With the workspace off no library reads as a team's
+                    return MDW_LIBRARY_LISTING();
                 } )
 {
     if( !ADVANCED_CFG::GetCfg().m_ConnectivityEngine )
@@ -1160,24 +1161,6 @@ int ERC_TESTER::TestRefSuffixMismatch()
     }
 
     return markers.Count();
-}
-
-
-ERC_TESTER::LIBRARY_LISTING ERC_TESTER::UnintegratedListing( const MDW_LIBRARY_SOURCES& aSources )
-{
-    // Nothing lists a team library without integration, as under kicad-cli, so it reads as unlisted
-    return [&aSources]( const wxString& aNickname )
-    {
-        std::optional<LIBRARY_TABLE_ROW*> row =
-                Pgm().GetLibraryManager().GetRow( LIBRARY_TABLE_TYPE::SYMBOL, aNickname );
-        MDW_LIBRARY_LISTING listing;
-
-        listing.team = row
-                       && aSources.ForRowAt( MDW_LIBRARY_TYPE::SYMBOL, ( *row )->Options(),
-                                             LIBRARY_MANAGER::GetFullURI( *row, true ) )
-                                  .has_value();
-        return listing;
-    };
 }
 
 

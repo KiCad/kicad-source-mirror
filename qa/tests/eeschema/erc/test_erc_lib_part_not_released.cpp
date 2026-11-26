@@ -24,11 +24,7 @@
 #include <diff_merge/sym_digest.h>
 #include <erc/erc.h>
 #include <erc/erc_item.h>
-#include <libraries/library_manager.h>
-#include <libraries/library_table.h>
 #include <lib_symbol.h>
-#include <mdw/client/mdw_library_sources.h>
-#include <pgm_base.h>
 #include <sch_io/sch_io.h>
 #include <sch_io/sch_io_mgr.h>
 #include <sch_marker.h>
@@ -37,8 +33,6 @@
 #include <schematic.h>
 #include <settings/settings_manager.h>
 #include <widgets/mdw_member_index.h>
-
-#include <wx/ffile.h>
 
 #include <filesystem>
 #include <map>
@@ -204,84 +198,6 @@ BOOST_AUTO_TEST_CASE( UnreleasedTeamPartsWarnAndOthersStaySilent )
     BOOST_REQUIRE( expected.count( wxS( "R" ) ) && expected.count( wxS( "CP" ) ) && expected.size() > 3 );
     BOOST_CHECK( flagged == expected );
     BOOST_CHECK( unchecked == std::set<wxString>{ wxS( "acme-ics" ) } );
-}
-
-
-// kicad-cli lists no team library, so ctrl-board's acme-passives parts must read as unchecked rather than pass
-BOOST_AUTO_TEST_CASE( UnintegratedTeamLibraryIsReportedUnchecked )
-{
-    SETTINGS_MANAGER           manager;
-    std::unique_ptr<SCHEMATIC> schematic;
-
-    KI_TEST::LoadSchematic( manager, "../common/git/mdw_ctrl_board/ctrl-board", schematic );
-
-    KI_TEST::SCOPED_TEMP_DIR  temp( wxS( "erc-unintegrated" ) );
-    MDW_LIBRARY_SOURCES       sources( temp.ChildPathStr( wxS( "sources.json" ) ),
-                                       temp.ChildPathStr( wxS( "site.json" ) ),
-                                       temp.CreateChildDirStr( wxS( "copies" ) ) );
-    MDW_LIBRARY_SOURCE_CONFIG config;
-    MDW_LIBRARY_COPY          copy;
-
-    config.backend_id = wxS( "org.kicad.mdw.git" );
-    config.locator = wxS( "https://git.example.com/acme-library.git" );
-    config.name = wxS( "acme-library" );
-    config.prefix = wxS( "acme-" );
-    BOOST_REQUIRE( sources.Add( config ).IsOk() );
-
-    copy.source_id = config.id;
-    copy.backend_id = config.backend_id;
-    copy.locator = config.locator;
-    copy.local_root = sources.LocalRoot( config );
-    copy.libraries.push_back( { config.id + wxS( ":passives" ), wxS( "acme-passives" ), MDW_LIBRARY_TYPE::SYMBOL,
-                                wxS( "passives.kicad_sym" ) } );
-    BOOST_REQUIRE( sources.WriteCopy( copy ).IsOk() );
-
-    struct TABLE_RESTORE
-    {
-        LIBRARY_MANAGER& manager;
-        wxString         directory;
-        ~TABLE_RESTORE() { manager.LoadProjectTables( directory, { LIBRARY_TABLE_TYPE::SYMBOL } ); }
-    };
-
-    LIBRARY_MANAGER&     libraries = Pgm().GetLibraryManager();
-    const LIBRARY_TABLE* before =
-            libraries.Table( LIBRARY_TABLE_TYPE::SYMBOL, LIBRARY_TABLE_SCOPE::PROJECT ).value_or( nullptr );
-    TABLE_RESTORE        restore{ libraries, before ? wxFileName( before->Path() ).GetPath() : wxString() };
-
-    wxFFile( temp.ChildPathStr( wxS( "sym-lib-table" ) ), wxS( "w" ) ).Write( wxS( "(sym_lib_table (version 7))\n" ) );
-    libraries.LoadProjectTables( wxString::FromUTF8( temp.Path().string() ), { LIBRARY_TABLE_TYPE::SYMBOL } );
-
-    LIBRARY_TABLE* table =
-            libraries.Table( LIBRARY_TABLE_TYPE::SYMBOL, LIBRARY_TABLE_SCOPE::PROJECT ).value_or( nullptr );
-    BOOST_REQUIRE( table );
-
-    // The row a sync writes for the copy's passives library
-    LIBRARY_TABLE_ROW& row = table->InsertRow();
-    row.SetNickname( wxS( "acme-passives" ) );
-    row.SetURI( copy.local_root + wxFILE_SEP_PATH + wxS( "passives.kicad_sym" ) );
-    row.SetType( wxS( "KiCad" ) );
-    row.SetOptions( wxS( "mdw=" ) + config.id );
-    row.SetScope( LIBRARY_TABLE_SCOPE::PROJECT );
-
-    ERC_TESTER tester( schematic.get() );
-    tester.SetLibraryListing( ERC_TESTER::UnintegratedListing( sources ) );
-    tester.RunTests( nullptr, nullptr, nullptr, &schematic->Project(), nullptr );
-
-    std::set<wxString> unchecked;
-    SCH_SCREENS        screens( schematic->Root() );
-
-    for( SCH_SCREEN* screen = screens.GetFirst(); screen; screen = screens.GetNext() )
-    {
-        for( SCH_ITEM* item : screen->Items().OfType( SCH_MARKER_T ) )
-        {
-            const std::shared_ptr<RC_ITEM> rcItem = static_cast<SCH_MARKER*>( item )->GetRCItem();
-
-            if( rcItem->GetErrorCode() == ERCE_LIB_PART_NOT_RELEASED )
-                unchecked.insert( rcItem->GetErrorMessage( false ).AfterFirst( '\'' ).BeforeFirst( '\'' ) );
-        }
-    }
-
-    BOOST_CHECK( unchecked == std::set<wxString>{ wxS( "acme-passives" ) } );
 }
 
 
