@@ -119,7 +119,7 @@ msgstr ""
 "Project-Id-Version: KiCad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-11-25 02:31+0000\n"
+"PO-Revision-Date: 2026-11-26 10:52+0000\n"
 "Last-Translator: Marco Ciampa <ciampix@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Italian <https://hosted.weblate.org/projects/kicad/master-"
 "source/it/>\n"
@@ -5695,7 +5695,7 @@ msgstr "Non su un branch"
 
 #: common/dialogs/git/git_commit_pane.cpp:1037
 msgid "No commits yet"
-msgstr ""
+msgstr "Ancora nessun commit"
 
 #: common/dialogs/git/git_commit_pane.cpp:1050
 msgid "Recent messages"
@@ -5704,7 +5704,7 @@ msgstr "Messaggi recenti"
 #: common/dialogs/git/git_commit_pane.cpp:1119
 #, c-format
 msgid "Changes to Commit (%d of %d)"
-msgstr ""
+msgstr "Modifiche da inviare come commit (%d di %d)"
 
 #: common/dialogs/git/git_commit_pane.cpp:1126
 #, c-format
@@ -5717,8 +5717,8 @@ msgstr[1] "%d file verranno sottoposti a commit"
 #, c-format
 msgid "%d left out"
 msgid_plural "%d left out"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d esclusa"
+msgstr[1] "%d escluse"
 
 #: common/dialogs/git/git_commit_pane.cpp:1149
 #: common/dialogs/git/panel_git_history.cpp:454
@@ -5746,6 +5746,9 @@ msgid ""
 "An editor has unsaved changes. Save or revert them before discarding files, "
 "so the discard is not undone by the next save."
 msgstr ""
+"Un editor presenta modifiche non salvate. Salvarle o farne il revert prima "
+"di eliminare i file, in modo che l'eliminazione non venga vanificata dal "
+"prossimo salvataggio."
 
 #: common/dialogs/git/git_commit_pane.cpp:1219
 #, c-format
@@ -5755,6 +5758,11 @@ msgid ""
 "\n"
 "The version that arrived is dropped, and the file no longer needs resolving."
 msgstr ""
+"Risolvere il conflitto in '%s' tornando alla versione su cui si trovava "
+"questo progetto?\n"
+"\n"
+"La versione ricevuta viene scartata e il file non richiede più alcuna "
+"risoluzione."
 
 #: common/dialogs/git/git_commit_pane.cpp:1227
 #, c-format
@@ -5763,6 +5771,9 @@ msgid ""
 "\n"
 "The file goes back to the last committed version."
 msgstr ""
+"Scartare le modifiche a '%s'?\n"
+"\n"
+"Il file tornerà alla versione del commit più di recente."
 
 #: common/dialogs/git/git_commit_pane.cpp:1233
 #, c-format
@@ -5771,6 +5782,10 @@ msgid ""
 "\n"
 "It has never been committed, so there is no version to bring back."
 msgstr ""
+"Spostare '%s' nel cestino?\n"
+"\n"
+"Non è mai stato sottoposto a commit, quindi non esiste alcuna versione da "
+"poter ripristinare."
 
 #: common/dialogs/git/git_commit_pane.cpp:1239
 msgid "Resolve"
@@ -5798,6 +5813,8 @@ msgid ""
 "Could not move '%s' to the trash. The file is still on disk, so discard it "
 "again to retry."
 msgstr ""
+"Impossibile spostare '%s' nel cestino. Il file è ancora sul disco; provare a "
+"eliminarlo di nuovo."
 
 #: common/dialogs/git/git_commit_pane.cpp:1340
 #: common/dialogs/git/git_commit_pane.cpp:2113
@@ -5810,11 +5827,13 @@ msgstr "Annullato."
 #: common/dialogs/git/git_commit_pane.cpp:1352
 msgid "Cancelling. A stalled connection stops only when it times out."
 msgstr ""
+"Annullato. Una connessione bloccata si interrompe solo quando scade il tempo "
+"limite (timeout)."
 
 #: common/dialogs/git/git_commit_pane.cpp:1377
 #, c-format
 msgid "Finish or abandon the %s in progress first."
-msgstr ""
+msgstr "Completa o abbandona prima il %s in corso."
 
 #: common/dialogs/git/git_commit_pane.cpp:1425
 #: common/dialogs/git/panel_git_branches.cpp:460
@@ -5845,6 +5864,9 @@ msgid ""
 "\n"
 "Changes made to the files since that commit are discarded."
 msgstr ""
+"Abbandonare %s e tornare all'ultimo commit?\n"
+"\n"
+"Le modifiche apportate ai file dopo tale commit verranno scartate."
 
 #: common/dialogs/git/git_commit_pane.cpp:1505
 #, c-format
@@ -5853,6 +5875,10 @@ msgid ""
 "\n"
 "This also discards uncommitted changes elsewhere in this repository:%s"
 msgstr ""
+"\n"
+"\n"
+"Ciò comporta anche l'eliminazione delle modifiche non ancora confermate "
+"presenti altrove in questo repository:%s"
 
 #: common/dialogs/git/git_commit_pane.cpp:1528
 #, c-format
@@ -5861,7 +5887,7 @@ msgstr "Impossibile abbandonare %s."
 
 #: common/dialogs/git/git_commit_pane.cpp:1534
 msgid "Back at the last commit."
-msgstr ""
+msgstr "Di nuovo all'ultimo commit."
 
 #: common/dialogs/git/git_commit_pane.cpp:1573
 msgid "The selected commit is no longer the last commit on this branch."
@@ -5881,16 +5907,20 @@ msgid ""
 "The branch changed while preparing the commit. Review the changes and commit "
 "again."
 msgstr ""
+"Il branch è cambiato durante la preparazione del commit. Esaminare le "
+"modifiche ed effettuare nuovamente il commit."
 
 #: common/dialogs/git/git_commit_pane.cpp:1790
 msgid "Nothing was saved, so there is nothing to commit."
-msgstr ""
+msgstr "Non è stato salvato nulla, quindi non c'è nulla da confermare."
 
 #: common/dialogs/git/git_commit_pane.cpp:1817
 msgid ""
 "The branch or its last commit changed while preparing the commit. Review the "
 "changes and commit again."
 msgstr ""
+"Il branch o il suo ultimo commit sono cambiati durante la preparazione del "
+"commit. Esaminare le modifiche ed effettuare nuovamente il commit."
 
 #: common/dialogs/git/git_commit_pane.cpp:1881
 #: common/git/libgit_backend.cpp:710
@@ -5928,6 +5958,9 @@ msgid ""
 "\n"
 "Get their changes and push again?"
 msgstr ""
+"Qualcun ha già inviato tramite push delle modifiche.\n"
+"\n"
+"Recuperare le sue modifiche e riprovare il push per inviare le proprie?"
 
 #: common/dialogs/git/git_commit_pane.cpp:2170
 msgid "Push failed."
@@ -5959,6 +5992,10 @@ msgid ""
 "be settled here by merging. Carry on and make a merge commit, or cancel and "
 "rebase from a git command line?"
 msgstr ""
+"Questo progetto è configurato per eseguire un rebase al momento di ricevere "
+"modifiche, ma in questo caso un conflitto può essere risolto solo tramite un "
+"merge. Creare un commit di merge, oppure annullare ed eseguire un rebase "
+"dalla riga di comando di Git?"
 
 #: common/dialogs/git/git_commit_pane.cpp:2266
 #: common/dialogs/git/git_commit_pane.cpp:2277
@@ -5967,6 +6004,7 @@ msgstr ""
 #: common/dialogs/git/git_commit_pane.cpp:2490
 msgid "Getting changes was cancelled. Your files are unchanged."
 msgstr ""
+"Recupero delle modifiche annullato. I file locali sono rimasti invariati."
 
 #: common/dialogs/git/git_commit_pane.cpp:2322
 msgid "Open the merge tool"
@@ -6003,6 +6041,9 @@ msgid ""
 "\n"
 "How should it be resolved?"
 msgstr ""
+"'%s' esiste solo sul sistema remoto (%zu di %zu).\n"
+"\n"
+"Come deve essere risolto?"
 
 #: common/dialogs/git/git_commit_pane.cpp:2341
 #, c-format
@@ -6011,6 +6052,9 @@ msgid ""
 "\n"
 "How should it be resolved?"
 msgstr ""
+"'%s' è stato eliminato qui, ma modificato sul sistema remoto (%zu di %zu).\n"
+"\n"
+"Come si dovrebbe risolvere?"
 
 #: common/dialogs/git/git_commit_pane.cpp:2346
 #, c-format
@@ -6019,6 +6063,9 @@ msgid ""
 "\n"
 "How should it be resolved?"
 msgstr ""
+"'%s' è presente solo qui (%zu di %zu).\n"
+"\n"
+"Come dovrebbe essere risolto?"
 
 #: common/dialogs/git/git_commit_pane.cpp:2351
 #, c-format
@@ -6027,6 +6074,9 @@ msgid ""
 "\n"
 "How should it be resolved?"
 msgstr ""
+"'%s' è stato modificato qui, ma eliminato sul sistema remoto (%zu di %zu).\n"
+"\n"
+"Come dovrebbe essere risolto?"
 
 #: common/dialogs/git/git_commit_pane.cpp:2356
 #, c-format
@@ -6035,6 +6085,9 @@ msgid ""
 "\n"
 "How should it be resolved?"
 msgstr ""
+"'%s' è stato modificato sia qui che sul repository remoto (%zu di %zu).\n"
+"\n"
+"Come dovrebbe essere risolto?"
 
 #: common/dialogs/git/git_commit_pane.cpp:2361
 msgid "Resolve Conflict"
@@ -6043,16 +6096,20 @@ msgstr "Risolvi il conflitto"
 #: common/dialogs/git/git_commit_pane.cpp:2366
 msgid "Stop resolving? The file you merged by hand is discarded with the rest."
 msgstr ""
+"Interrompere la risoluzione? Il file che hai unito manualmente verrà "
+"scartato insieme al resto."
 
 #: common/dialogs/git/git_commit_pane.cpp:2368
 #, c-format
 msgid ""
 "Stop resolving? The %d files you merged by hand are discarded with the rest."
 msgstr ""
+"Interrompere la risoluzione? I %d file che hai unito manualmente verranno "
+"scartati insieme al resto."
 
 #: common/dialogs/git/git_commit_pane.cpp:2396
 msgid "The merge tool did not produce a result."
-msgstr ""
+msgstr "Il merge non ha prodotto alcun risultato."
 
 #: common/dialogs/git/git_commit_pane.cpp:2460
 #, c-format
@@ -6060,6 +6117,8 @@ msgid ""
 "Could not save the version you are replacing as '%s', so the merge was "
 "stopped."
 msgstr ""
+"Non è stato possibile salvare come '%s' la versione che si sta sostituendo; "
+"pertanto, l'operazione di merge è stata interrotta."
 
 #: common/dialogs/git/git_commit_pane.cpp:2487
 msgid "Another git operation is in progress. Try again?"
@@ -6076,7 +6135,7 @@ msgstr "Merge effettuato sui cambiamenti."
 #: common/dialogs/git/git_commit_pane.cpp:2520
 #, c-format
 msgid "Changes merged. The versions you replaced are in '%s'."
-msgstr ""
+msgstr "Modifiche unite. Le versioni sostituite si trovano in '%s'."
 
 #: common/dialogs/git/git_commit_pane.cpp:2575
 msgid "Getting changes..."
@@ -6104,6 +6163,11 @@ msgid ""
 "over them. Commit them first, then get changes again. To set them aside "
 "instead, use Stash Changes in the Advanced Git window."
 msgstr ""
+"Sono presenti modifiche non ancora salvate (con commit); l'operazione di "
+"recupero delle modifiche le sovrascriverebbe. Eseguire prima il commit, "
+"quindi riprovare a recuperare le modifiche. In alternativa, per metterle "
+"temporaneamente da parte, utilizzare la funzione Stash delle modifiche nella "
+"finestra Git avanzato."
 
 #: common/dialogs/git/git_commit_pane.cpp:2737
 msgid "Could not get changes."
@@ -6115,7 +6179,7 @@ msgstr "Commit-tato su:"
 
 #: common/dialogs/git/git_commit_pane_base.cpp:36
 msgid "Commit settings and the advanced window"
-msgstr ""
+msgstr "Impostazioni di commit e finestra avanzata"
 
 #: common/dialogs/git/git_commit_pane_base.cpp:55
 msgid "Commit Options"
@@ -6127,7 +6191,7 @@ msgstr "Modifica ultimo commit"
 
 #: common/dialogs/git/git_commit_pane_base.cpp:60
 msgid "Sign off (add Signed-off-by)"
-msgstr ""
+msgstr "Aggiungi firma (Signed-off-by)"
 
 #: common/dialogs/git/git_commit_pane_base.cpp:66
 msgid "Create a new branch"
@@ -6155,12 +6219,16 @@ msgstr "Copia"
 #: common/dialogs/git/git_credentials_prompt.cpp:117
 msgid "The remote changed while this window was open. Try the operation again."
 msgstr ""
+"Il dispositivo remoto è cambiato mentre questa finestra era aperta. "
+"Riprovare l'operazione."
 
 #: common/dialogs/git/git_credentials_prompt.cpp:125
 msgid ""
 "The credentials could not be saved to the system keychain, so they are kept "
 "for this session only."
 msgstr ""
+"Non è stato possibile salvare le credenziali nel portachiavi di sistema; "
+"pertanto, vengono conservate solo per questa sessione."
 
 #: common/dialogs/git/git_credentials_prompt.cpp:163
 #, c-format
@@ -6168,6 +6236,8 @@ msgid ""
 "%s is already known by a different key type. The key it presented has "
 "fingerprint SHA256:%s. Connect and remember this key too?"
 msgstr ""
+"%s è già noto con un diverso tipo di chiave. La chiave presentata ha "
+"fingerprint SHA256:%s. Connettersi e memorizzare anche questa chiave?"
 
 #: common/dialogs/git/git_credentials_prompt.cpp:168
 #, c-format
@@ -6175,10 +6245,12 @@ msgid ""
 "This is the first time connecting to %s. Its key fingerprint is SHA256:%s. "
 "Connect and remember this server?"
 msgstr ""
+"È la prima volta che ti connetti a %s. La fingerprint della sua chiave è "
+"SHA256:%s. Connettersi e ricordare questo server?"
 
 #: common/dialogs/git/git_credentials_prompt.cpp:174
 msgid "Verify Server"
-msgstr ""
+msgstr "Verifica server"
 
 #: common/dialogs/git/git_credentials_prompt.cpp:175
 msgid "&Connect"
@@ -6190,6 +6262,8 @@ msgid ""
 "The key for %s could not be saved, so the connection was not made. Check "
 "that your .ssh folder can be written to."
 msgstr ""
+"Non è stato possibile salvare la chiave per %s, pertanto la connessione non "
+"è stata stabilita. Verificare che sia possibile scrivere nella cartella .ssh."
 
 #: common/dialogs/git/git_credentials_prompt.cpp:285
 msgid "Set Author"
@@ -6218,10 +6292,11 @@ msgstr "Impossibile creare cartella temporanea per il diff."
 #: common/dialogs/git/git_file_diff_area.cpp:190
 msgid "This is not a plain text file, so there is no comparison to show."
 msgstr ""
+"Questo non è un file di testo semplice, nessuna comparazione da mostrare."
 
 #: common/dialogs/git/git_file_diff_area.cpp:239
 msgid "Double click the file to open its comparison."
-msgstr ""
+msgstr "Fai doppio clic sul file per aprirne la comparazione."
 
 #: common/dialogs/git/git_status_entries.cpp:80
 msgid "New"
