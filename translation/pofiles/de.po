@@ -35,7 +35,7 @@ msgstr ""
 "Project-Id-Version: KiCad i18n Deutsch\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:00-0700\n"
-"PO-Revision-Date: 2026-11-26 09:51+0000\n"
+"PO-Revision-Date: 2026-11-27 10:51+0000\n"
 "Last-Translator: \"Pferd O.\" <pferdob@users.noreply.hosted.weblate.org>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/kicad/v10/de/>\n"
 "Language: de\n"
@@ -12961,7 +12961,7 @@ msgid ""
 "Hierarchical label '%s' in root sheet cannot be connected to non-existent "
 "parent sheet"
 msgstr ""
-"Hierarchischer Bezeichner \"%s\" im Hauptschaltplanblatt kann nicht mit "
+"Hierarchischer Bezeichner \"%s\" im Stammschaltplanblatt kann nicht mit "
 "nicht vorhandenem übergeordnetem Schaltplanblatt verbunden werden"
 
 #: eeschema/connection_graph.cpp:4826
@@ -18088,7 +18088,7 @@ msgstr "Textfeld-Eigenschaften"
 
 #: eeschema/dialogs/dialog_text_properties.cpp:181 eeschema/schematic.cpp:902
 msgid "<root sheet>"
-msgstr "<Stammblatt>"
+msgstr "<Stammschaltplanblatt>"
 
 #: eeschema/dialogs/dialog_text_properties.cpp:185
 #, c-format
@@ -19249,8 +19249,8 @@ msgstr "Symbolbibliotheken laden"
 msgid ""
 "Cannot copy file '%s' as it will be overwritten by the new root sheet file."
 msgstr ""
-"Kann Datei \"%s\" nicht kopieren, da sie von der neuen Stammblatt-Datei "
-"überschrieben wird."
+"Kann Datei \"%s\" nicht kopieren, da sie von der neuen Stammschaltplanblatt-"
+"Datei überschrieben wird."
 
 #: eeschema/eeschema_config.cpp:207
 #, c-format
@@ -21635,7 +21635,8 @@ msgstr ""
 #: eeschema/sch_io/cadstar/cadstar_sch_archive_loader.cpp:608
 msgid "The CADSTAR schematic might be corrupt: there is no root sheet."
 msgstr ""
-"Das CADSTAR-Schema ist möglicherweise beschädigt: Es gibt kein Stammblatt."
+"Das CADSTAR-Schema ist möglicherweise beschädigt: Es gibt kein "
+"Stammschaltplanblatt."
 
 #: eeschema/sch_io/cadstar/cadstar_sch_archive_loader.cpp:682
 #, c-format
@@ -31038,9 +31039,9 @@ msgid ""
 "directory and filename path. COMMON_LAYER_LIST does not function in this "
 "mode. Instead LAYER_LIST controls all layers plotted."
 msgstr ""
-"Erzeugt eine einzelne Datei mit dem Ausgabepfadargument als vollständiger "
-"Pfad inkl. Dateiname. COMMON_LAYER_LIST funktioniert in diesem Modus nicht. "
-"Stattdessen steuert LAYER_LIST die geplotteten Lagen."
+"Erzeugt eine einzelne Datei mit dem Ausgabepfadargument als vollständigem "
+"Pfad inkl. Dateinamen. COMMON_LAYER_LIST funktioniert in diesem Modus nicht. "
+"Stattdessen steuert LAYER_LIST alle geplotteten Lagen."
 
 #: kicad/cli/command_pcb_export_dxf.cpp:104
 #: kicad/cli/command_pcb_export_ps.cpp:108
@@ -31153,7 +31154,8 @@ msgstr ""
 
 #: kicad/cli/command_pcb_export_gerbers.cpp:37
 msgid "Use the Gerber plot settings already configured in the board file"
-msgstr "Gerber-Ploteinstellungen aus der Platinendatei verwenden"
+msgstr ""
+"Bereits in der Platinendatei konfigurierte Gerber-Ploteinstellungen verwenden"
 
 #: kicad/cli/command_pcb_export_hpgl.cpp:30
 msgid "No longer supported as of KiCad 10.0."
@@ -31231,7 +31233,7 @@ msgstr "Nur SMD-Footprints einbeziehen (nur ASCII oder CSV)"
 
 #: kicad/cli/command_pcb_export_pos.cpp:78
 msgid "Exclude all footprints with through-hole pads (ascii or csv only)"
-msgstr "Alle Footprints mit Durchlochpads ausschließen (nur ASCII oder CSV)"
+msgstr "Alle Footprints mit Durchsteckpad ausschließen (nur ASCII oder CSV)"
 
 #: kicad/cli/command_pcb_export_pos.cpp:82
 #: pcbnew/dialogs/dialog_gen_footprint_position_file_base.cpp:110
@@ -31870,7 +31872,7 @@ msgstr "Benutzervorlagen"
 
 #: kicad/dialogs/dialog_template_selector_base.cpp:64
 msgid "System Templates"
-msgstr "Systemspezifische Vorlagen"
+msgstr "Systemvorlagen"
 
 #: kicad/dialogs/dialog_template_selector_base.cpp:64
 msgid "Other Templates"
@@ -33752,7 +33754,7 @@ msgstr "Projektdateien aus lokalem Verlauf wiederherstellen"
 
 #: kicad/tools/kicad_manager_actions.cpp:246
 msgid "Show or hide local history panel"
-msgstr "Verlaufspanel ein- oder ausblenden"
+msgstr "Panel für lokalen Verlauf ein- oder ausblenden"
 
 #: kicad/tools/kicad_manager_control.cpp:82
 msgid "Create New Project"
@@ -35968,7 +35970,7 @@ msgstr "Fertiger Lochdurchmesser (D):"
 
 #: pcb_calculator/calculator_panels/panel_via_size_base.cpp:45
 msgid "Plating thickness (T):"
-msgstr "Beschichtungsstärke (T):"
+msgstr "Metallisierungsdicke (T):"
 
 #: pcb_calculator/calculator_panels/panel_via_size_base.cpp:57
 msgid "Via length:"
@@ -35976,7 +35978,7 @@ msgstr "Via-Länge:"
 
 #: pcb_calculator/calculator_panels/panel_via_size_base.cpp:59
 msgid "Via length is the board thickness for through hole vias"
-msgstr "Via-Länge ist die Dicke der Platine für Durchloch-Vias"
+msgstr "Via-Länge ist die Dicke der Platine für durchgehende Vias"
 
 #: pcb_calculator/calculator_panels/panel_via_size_base.cpp:71
 msgid "Via pad diameter:"
@@ -36024,7 +36026,7 @@ msgstr "Maximal akzeptabler Temperaturanstieg"
 
 #: pcb_calculator/calculator_panels/panel_via_size_base.cpp:180
 msgid "Pulse rise time:"
-msgstr "Pulsanstiegszeit:"
+msgstr "Impulsanstiegszeit:"
 
 #: pcb_calculator/calculator_panels/panel_via_size_base.cpp:182
 msgid "Pulse rise time to calculate reactance"
@@ -38581,7 +38583,7 @@ msgstr "&Entferne redundante Vias"
 
 #: pcbnew/dialogs/dialog_cleanup_tracks_and_vias_base.cpp:42
 msgid "remove vias on through hole pads and superimposed vias"
-msgstr "Entferne Vias auf Durchlochpads und übereinanderliegenden Vias"
+msgstr "Entferne Vias auf Durchsteckpads und übereinanderliegenden Vias"
 
 #: pcbnew/dialogs/dialog_cleanup_tracks_and_vias_base.cpp:46
 msgid "Delete vias connected on only one layer"
@@ -41251,7 +41253,7 @@ msgstr "Nur SMD-Footprints einbeziehen"
 
 #: pcbnew/dialogs/dialog_gen_footprint_position_file_base.cpp:107
 msgid "Exclude all footprints with through hole pads"
-msgstr "Alle Footprints mit Durchlochpads ausschließen"
+msgstr "Alle Footprints mit Durchsteckpads ausschließen"
 
 #: pcbnew/dialogs/dialog_gen_footprint_position_file_base.cpp:113
 msgid "Exclude all footprints with the Exclude from BOM flag set"
@@ -42722,7 +42724,7 @@ msgstr "%s, %s und verbundene Lagen"
 
 #: pcbnew/dialogs/dialog_pad_properties.cpp:1590
 msgid "Error: Through hole pad has no hole."
-msgstr "Fehler: Durchlochpad hat kein Loch."
+msgstr "Fehler: Durchsteckpad hat kein Loch."
 
 #: pcbnew/dialogs/dialog_pad_properties.cpp:1595
 msgid "Pad Properties Errors"
@@ -47963,7 +47965,7 @@ msgstr "Ermittelter Zonenverbindungstyp: %s."
 #: pcbnew/drc/drc_engine.cpp:1004
 #, c-format
 msgid "Pad is not a through hole pad; connection will be: %s."
-msgstr "Pad ist kein Durchlochpad; Verbindung wird sein: %s."
+msgstr "Pad ist kein Durchsteckpad; Verbindung wird sein: %s."
 
 #: pcbnew/drc/drc_engine.cpp:1137
 #, c-format
@@ -48550,7 +48552,7 @@ msgstr "Footprint-Bauteiltyp passt nicht zu Footprint-Pads"
 
 #: pcbnew/drc/drc_item.cpp:294
 msgid "Through hole pad has no hole"
-msgstr "Durchlochpad hat kein Loch"
+msgstr "Durchsteckpad hat kein Loch"
 
 #: pcbnew/drc/drc_item.cpp:298
 msgid "Mirrored text on front layer"
