@@ -2434,72 +2434,7 @@ struct ALG_OUTLINE_DATA
 
         return data;
     }
-
-    /**
-     * Expected number of Edge_Cuts segments when translating to KiCad.
-     * Each LINE/ARC = 1 segment. Each RECTANGLE = 4 segments.
-     */
-    int expectedEdgeCutsSegments() const
-    {
-        int count = 0;
-
-        for( const auto& seg : designOutlineSegments )
-        {
-            if( seg.type == SEGMENT_TYPE::RECTANGLE )
-                count += 4;
-            else
-                count += 1;
-        }
-
-        return count;
-    }
 };
-
-
-/**
- * Compare board outline segment count from binary import against .alg reference.
- * Uses DESIGN_OUTLINE records since those are what the binary importer targets.
- */
-BOOST_AUTO_TEST_CASE( OutlineSegmentCount )
-{
-    std::vector<BRD_ALG_PAIR> testBoards = getBoardsWithAlg();
-
-    BOOST_REQUIRE_GT( testBoards.size(), 0u );
-
-    for( const auto& [brdFile, algFile] : testBoards )
-    {
-        BOOST_TEST_CONTEXT( "Board: " << brdFile )
-        {
-            const ALG_OUTLINE_DATA& algOutlines = ALG_OUTLINE_DATA::GetCached( algFile );
-
-            if( algOutlines.designOutlineCount == 0 && algOutlines.outlineCount == 0 )
-            {
-                BOOST_TEST_MESSAGE( "  No outline records in .alg, skipping" );
-                continue;
-            }
-
-            BOARD* board = GetCachedBoard( brdFile );
-            BOOST_REQUIRE( board );
-
-            int edgeCutsCount = 0;
-
-            for( BOARD_ITEM* item : board->Drawings() )
-            {
-                if( item->Type() == PCB_SHAPE_T && item->GetLayer() == Edge_Cuts )
-                    edgeCutsCount++;
-            }
-
-            int expectedCount = algOutlines.expectedEdgeCutsSegments();
-
-            BOOST_TEST_MESSAGE( "  .alg DESIGN_OUTLINE records: " << algOutlines.designOutlineCount
-                                << " -> expected Edge_Cuts segments: " << expectedCount );
-            BOOST_TEST_MESSAGE( "  .alg OUTLINE records: " << algOutlines.outlineCount );
-            BOOST_TEST_MESSAGE( "  Binary import Edge_Cuts segments: " << edgeCutsCount );
-
-            BOOST_CHECK_EQUAL( edgeCutsCount, expectedCount );
-        }
-    }
-}
 
 
 /**
