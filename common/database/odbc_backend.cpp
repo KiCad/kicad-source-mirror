@@ -343,7 +343,7 @@ bool ODBC_BACKEND::NeedsDriverLock( const std::string& aDsn, const std::string& 
 
 bool ODBC_BACKEND::IsAccessDriver( const std::string& aDriverName )
 {
-    return aDriverName.starts_with( "Microsoft Access Driver" );
+    return wxString( aDriverName ).Lower().StartsWith( wxT( "microsoft access driver" ) );
 }
 
 
