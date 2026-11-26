@@ -69,6 +69,14 @@ private:
     int scale( int aVal ) const;
 
     /**
+     * Convert the line width a segment block carries into KiCad units.
+     *
+     * Allegro stores the width on each 0x01 arc and 0x15/0x16/0x17 segment.
+     * A block with no width of its own gets the layer's default.
+     */
+    int shapeWidth( uint32_t aAllegroWidth, PCB_LAYER_ID aLayer ) const;
+
+    /**
      * Get a block by its key, and check that it is of the expected type.
      *
      * @tparam T must be a BLOCK_DATA struct with a BLOCK_TYPE_CODE member

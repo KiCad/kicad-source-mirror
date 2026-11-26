@@ -1393,6 +1393,17 @@ VECTOR2I BOARD_BUILDER::scaleSize( const VECTOR2I& aSize ) const
 }
 
 
+int BOARD_BUILDER::shapeWidth( uint32_t aAllegroWidth, PCB_LAYER_ID aLayer ) const
+{
+    const int width = scale( static_cast<int>( aAllegroWidth ) );
+
+    if( width <= 0 )
+        return m_board.GetDesignSettings().GetLineThickness( aLayer );
+
+    return width;
+}
+
+
 static EDA_ANGLE fromMillidegrees( uint32_t aMilliDegrees )
 {
     return EDA_ANGLE{ static_cast<double>( aMilliDegrees ) / 1000.0, DEGREES_T };
@@ -2117,7 +2128,6 @@ std::unique_ptr<PCB_SHAPE> BOARD_BUILDER::buildLineSegment( const BLK_0x15_16_17
 {
     VECTOR2I  start = scale( { aSegment.m_StartX, aSegment.m_StartY } );
     VECTOR2I  end = scale( { aSegment.m_EndX, aSegment.m_EndY } );
-    const int width = scale( aSegment.m_Width );
 
     if( !m_layerMapper->IsLayerMapped( aLayer ) )
     {
@@ -2129,15 +2139,7 @@ std::unique_ptr<PCB_SHAPE> BOARD_BUILDER::buildLineSegment( const BLK_0x15_16_17
     shape->SetLayer( aLayer );
     shape->SetStart( start );
     shape->SetEnd( end );
-
-    {
-        int adjustedWidth = width;
-
-        if( adjustedWidth <= 0 )
-            adjustedWidth = m_board.GetDesignSettings().GetLineThickness( aLayer );
-
-        shape->SetWidth( adjustedWidth );
-    }
+    shape->SetWidth( shapeWidth( aSegment.m_Width, aLayer ) );
 
     return shape;
 }
@@ -2168,14 +2170,7 @@ std::unique_ptr<PCB_SHAPE> BOARD_BUILDER::buildArc( const BLK_0x01_ARC& aArc, co
 
     bool clockwise = ( aArc.m_SubType & 0x40 ) != 0;
 
-    {
-        int arcWidth = scale( aArc.m_Width );
-
-        if( arcWidth <= 0 )
-            arcWidth = m_board.GetDesignSettings().GetLineThickness( aLayer );
-
-        shape->SetWidth( arcWidth );
-    }
+    shape->SetWidth( shapeWidth( aArc.m_Width, aLayer ) );
 
     if( start == end )
     {
@@ -2762,13 +2757,14 @@ std::vector<std::unique_ptr<PCB_SHAPE>> BOARD_BUILDER::buildPolygonShapes( const
     {
         std::unique_ptr<PCB_SHAPE> shape = std::make_unique<PCB_SHAPE>( &m_board );
         shape->SetLayer( layer );
-        shape->SetWidth( m_board.GetDesignSettings().GetLineThickness( layer ) );
 
         switch( segBlock->GetBlockType() )
         {
         case 0x01:
         {
             const auto& arc = BlockDataAs<BLK_0x01_ARC>( *segBlock );
+
+            shape->SetWidth( shapeWidth( arc.m_Width, layer ) );
 
             VECTOR2I start = scale( { arc.m_StartX, arc.m_StartY } );
             VECTOR2I end = scale( { arc.m_EndX, arc.m_EndY } );
@@ -2819,7 +2815,7 @@ std::vector<std::unique_ptr<PCB_SHAPE>> BOARD_BUILDER::buildPolygonShapes( const
             shape->SetShape( SHAPE_T::SEGMENT );
             shape->SetStart( start );
             shape->SetEnd( end );
-            shape->SetWidth( m_board.GetDesignSettings().GetLineThickness( layer ) );
+            shape->SetWidth( shapeWidth( seg.m_Width, layer ) );
             break;
         }
         default:
