@@ -140,12 +140,11 @@ std::optional<POLYGON_POUR> parsePolygonPour( const std::string& aValue )
     std::vector<std::string> head = splitFields( aValue.substr( 0, star ), ',' );
     std::vector<std::string> tail = splitFields( aValue.substr( star + 1 ), ',' );
     POLYGON_POUR             poly;
-    int                      hatch = 0;
     int                      thermals = 0;
     int                      islands = 0;
 
     if( head.size() < 9 || !toInt( head[0], poly.layer ) || !toInt( head[1], poly.id ) || !toInt( head[2], poly.width )
-        || !toInt( head[3], hatch ) || !toInt( head[4], poly.rank ) || !toInt( head[5], thermals )
+        || !toInt( head[3], poly.hatchGap ) || !toInt( head[4], poly.rank ) || !toInt( head[5], thermals )
         || !toInt( head[6], islands ) )
     {
         return std::nullopt;

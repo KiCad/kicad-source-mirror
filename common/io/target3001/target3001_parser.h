@@ -346,12 +346,13 @@ struct POLYGON_POUR
 {
     int     layer = 0;
     int64_t id = 0;
-    int32_t width = 0;       ///< fill stroke width, 0 for the board default
-    int32_t rank = 0;        ///< a polygon is cut out of every one of lower rank on its layer
-    bool    thermals = true; ///< own pads join by spokes rather than solidly
+    int32_t width = 0;               ///< fill stroke width, 0 for the board default
+    int32_t hatchGap = 0;            ///< fill gap width, 0 for solid fill
+    int32_t rank = 0;                ///< a polygon is cut out of every one of lower rank on its layer
+    bool    thermals = true;         ///< own pads join by spokes rather than solidly
     bool    removeIslands = false;
-    int32_t edgeClearance = 0; ///< distance kept from the board contour, 0 for none
-    int32_t aura = 0;          ///< distance kept from other signals' polygons, 0 for the default
+    int32_t edgeClearance = 0;       ///< distance kept from the board contour, 0 for none
+    int32_t aura = 0;                ///< distance kept from other signals' polygons, 0 for the default
 
     std::vector<std::pair<int32_t, int32_t>> outline; ///< closed, first vertex repeated last
 };

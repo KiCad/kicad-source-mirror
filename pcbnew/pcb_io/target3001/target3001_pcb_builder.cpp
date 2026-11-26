@@ -854,6 +854,8 @@ void TARGET3001_PCB_BUILDER::buildPourAreas()
 
 void TARGET3001_PCB_BUILDER::buildPolygonPours()
 {
+    BOARD_DESIGN_SETTINGS& bds = m_board->GetDesignSettings();
+
     for( const ELEMENT& e : m_project.signals )
     {
         if( e.type != ELEMENT_TYPE::SIGNAL || !e.signal )
@@ -882,6 +884,18 @@ void TARGET3001_PCB_BUILDER::buildPolygonPours()
 
             // An unset stroke width falls back to the vendor default
             int width = poly.width > 0 ? poly.width : pcbIUScale.mmToIU( 0.15 );
+
+            if( poly.hatchGap > 0 )
+            {
+                zone->SetHatchThickness( width );
+                zone->SetHatchGap( poly.hatchGap );
+
+                zone->SetHatchOrientation( bds.GetDefaultZoneSettings().m_HatchOrientation );
+                zone->SetHatchSmoothingLevel( bds.GetDefaultZoneSettings().m_HatchSmoothingLevel );
+                zone->SetHatchSmoothingValue( bds.GetDefaultZoneSettings().m_HatchSmoothingValue );
+                zone->SetHatchHoleMinArea( bds.GetDefaultZoneSettings().m_HatchHoleMinArea );
+                zone->SetHatchBorderAlgorithm( bds.GetDefaultZoneSettings().m_HatchBorderAlgorithm );
+            }
 
             zone->SetMinThickness( width );
             zone->SetThermalReliefSpokeWidth( 2 * width );
