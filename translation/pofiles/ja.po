@@ -16,7 +16,7 @@ msgstr ""
 "Project-Id-Version: kicad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:00-0700\n"
-"PO-Revision-Date: 2026-11-26 09:51+0000\n"
+"PO-Revision-Date: 2026-11-27 10:51+0000\n"
 "Last-Translator: 2tama3 <2tama3@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/kicad/v10/ja/>\n"
 "Language: ja\n"
@@ -4956,8 +4956,8 @@ msgid ""
 "\n"
 "Do you want to replace the embedded file with the new version?"
 msgstr ""
-"ファイル名 '%s' は既に埋め込まれていますが、ディスク上のファイルの内容は異な"
-"ります。\n"
+"ファイルに名付けられた '%s' は既に埋め込まれていますが、ディスク上のファイル"
+"の内容は異なります。\n"
 "\n"
 "埋め込まれた内容をファイルを新しいバージョンに置き換えますか?"
 
@@ -6672,7 +6672,7 @@ msgstr "ホットキー"
 
 #: common/eda_base_frame.cpp:1618 kicad/project_tree_pane.cpp:1113
 msgid "Version Control"
-msgstr "バージョン管理"
+msgstr "版数管理"
 
 #: common/eda_base_frame.cpp:1645 common/tool/actions.cpp:1285
 #: common/tool/common_tools.cpp:624 eeschema/symbol_editor/symbol_editor.cpp:86
@@ -17085,7 +17085,7 @@ msgstr "<不明>"
 #: eeschema/dialogs/dialog_sim_model.cpp:249
 #, c-format
 msgid "No model named '%s' in library."
-msgstr "ライブラリに '%s' という名前のモデルがありません。"
+msgstr "'%s' と名付けられたモデルがライブラリにありません。"
 
 #: eeschema/dialogs/dialog_sim_model.cpp:337
 msgid "Failed to read simulation model from fields."
@@ -17138,7 +17138,7 @@ msgstr "未接続"
 #: eeschema/dialogs/dialog_sim_model.cpp:921
 #, c-format
 msgid "No model named '%s' in '%s'."
-msgstr "'%s' に '%s' という名前のモデルがありません。"
+msgstr "'%s' と名付けられたモデルが '%s' にありません。"
 
 #: eeschema/dialogs/dialog_sim_model.cpp:1308
 msgid "Browse Models"
@@ -21846,7 +21846,7 @@ msgstr "シンボル ドキュメント ライブラリ ファイルが空です
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_lib_cache.cpp:795
 #, c-format
 msgid "library %s does not contain a symbol named %s"
-msgstr "ライブラリ %s は %s と言う名前のシンボルを含んでいません"
+msgstr "ライブラリ %s は %s と名付けられたシンボルを含んでいません"
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr.cpp:223
 #, c-format
@@ -30440,7 +30440,7 @@ msgstr "別の点として扱う点間の最小距離"
 
 #: kicad/cli/command_pcb_export_3d.cpp:182
 msgid "Only include copper items belonging to nets matching this wildcard"
-msgstr "このワイルドカードに一致するネットに属する導体アイテムのみを含めます"
+msgstr "このワイルドカードに一致するネットに属している導体アイテムのみを含めます"
 
 #: kicad/cli/command_pcb_export_3d.cpp:189
 msgid "Do not optimize STEP file (enables writing parametric curves)"
@@ -32826,7 +32826,7 @@ msgstr "ゴミ箱へ移動"
 
 #: kicad/project_tree_pane.cpp:1036
 msgid "Add Project to Version Control..."
-msgstr "プロジェクトをバージョン管理に追加..."
+msgstr "プロジェクトを版数管理に追加..."
 
 #: kicad/project_tree_pane.cpp:1037
 msgid "Initialize a new repository"
@@ -39725,8 +39725,8 @@ msgstr "ネットフィルター（ワイルドカードに対応している）
 msgid ""
 "Only copper items belonging to nets matching this filter will be exported."
 msgstr ""
-"このフィルターに一致するネットに属する導体アイテムのみがエクスポートされま"
-"す。"
+"このフィルターに一致するネットに属している導体アイテムのみがエクスポートされ"
+"ます。"
 
 #: pcbnew/dialogs/dialog_export_step_base.cpp:177
 msgid "Coordinates"
