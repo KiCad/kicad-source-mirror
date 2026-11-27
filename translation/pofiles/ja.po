@@ -18,7 +18,7 @@ msgstr ""
 "Project-Id-Version: kicad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-11-26 10:51+0000\n"
+"PO-Revision-Date: 2026-11-27 11:51+0000\n"
 "Last-Translator: 2tama3 <2tama3@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/kicad/master-"
 "source/ja/>\n"
@@ -5568,7 +5568,7 @@ msgstr[0] "%d 個のファイルがコミットされました"
 #, c-format
 msgid "%d left out"
 msgid_plural "%d left out"
-msgstr[0] "%d 個残存"
+msgstr[0] "%d 個除外"
 
 #: common/dialogs/git/git_commit_pane.cpp:1149
 #: common/dialogs/git/panel_git_history.cpp:454
@@ -5836,9 +5836,9 @@ msgid ""
 "be settled here by merging. Carry on and make a merge commit, or cancel and "
 "rebase from a git command line?"
 msgstr ""
-"このプロジェクトは変更を取得する際にリベースするよう設定されていますが、衝突"
-"を解決するにはマージするしかありません。続行してマージコミットを作成しますか"
-"、それともキャンセルしてgitコマンドラインからリベースしますか？"
+"このプロジェクトは変更の取得の際にリベースするよう設定されていますが、衝突を"
+"解決するにはマージするしかありません。続行してマージコミットを作成しますか、"
+"それともキャンセルしてgitコマンドラインからリベースしますか？"
 
 #: common/dialogs/git/git_commit_pane.cpp:2266
 #: common/dialogs/git/git_commit_pane.cpp:2277
@@ -6001,9 +6001,9 @@ msgid ""
 "over them. Commit them first, then get changes again. To set them aside "
 "instead, use Stash Changes in the Advanced Git window."
 msgstr ""
-"まだコミットしていない変更があります。 変更を取得するとこれを上書きしてしまう"
-"ので、 まずはコミットしてください。 その後で再度変更を取得できます。 代わりに"
-"変更を一時退避させたい場合は、詳細Gitウインドウで変更を一時退避(Stash "
+"まだコミットしていない変更があります。 変更の取得をするとこれを上書きしてしま"
+"うので、 まずはコミットしてください。 その後で再度変更を取得できます。 代わり"
+"に変更を一時退避させたい場合は、詳細Gitウインドウで変更を一時退避(Stash "
 "Changes)を使ってください。"
 
 #: common/dialogs/git/git_commit_pane.cpp:2737
@@ -6974,8 +6974,8 @@ msgid ""
 "them there."
 msgstr ""
 "変更されたファイルはまだコミットされていません。そして一時退避(stash)にはその"
-"ファイルしか含まれません。まずは版数コントロールパネルからコミットするかそこ"
-"で破棄をしてください。"
+"ファイルしか含まれません。まずは版数管理パネルからコミットするかそこで破棄を"
+"してください。"
 
 #: common/dialogs/git/panel_git_stashes.cpp:435
 msgid "There are no changes to stash."
@@ -7851,8 +7851,8 @@ msgid ""
 "\n"
 "Do you want to replace the embedded file with the new version?"
 msgstr ""
-"ファイル名 '%s' は既に埋め込まれていますが、ディスク上のファイルの内容は異な"
-"ります。\n"
+"ファイルに名付けられた '%s' は既に埋め込まれていますが、ディスク上のファイル"
+"の内容は異なります。\n"
 "\n"
 "埋め込まれた内容をファイルを新しいバージョンに置き換えますか?"
 
@@ -9756,7 +9756,7 @@ msgstr "ホットキー"
 #: eeschema/sch_edit_frame.cpp:304 kicad/kicad_manager_frame.cpp:264
 #: kicad/project_tree_pane.cpp:1063 pcbnew/pcb_edit_frame.cpp:438
 msgid "Version Control"
-msgstr "バージョン管理"
+msgstr "版数管理"
 
 #: common/eda_base_frame.cpp:1630 common/eda_base_frame.cpp:1641
 #: common/eda_base_frame.cpp:1666 common/eda_base_frame.cpp:1681
@@ -11544,12 +11544,17 @@ msgid ""
 "The commit was amended, but the list of staged files was left alone, because "
 "the staged files changed outside KiCad while this ran."
 msgstr ""
+"コミットは改正されましたが、ステージされたファイルのリストは置き去りです。"
+"コミットを実行しているあいだにステージされたファイルがKiCadの外側で変更された"
+"からです。"
 
 #: common/git/libgit_backend.cpp:850
 msgid ""
 "The commit was amended, but the list of staged files was left alone, because "
 "another program kept changing it."
 msgstr ""
+"コミットは改正されましたが、ステージされたファイルのリストは置き去りです。別"
+"のプログラムがそれを変更し続けていたためです。"
 
 #: common/git/libgit_backend.cpp:857
 msgid ""
@@ -11563,6 +11568,8 @@ msgid ""
 "The branch or its last commit changed while the push was waiting. Review the "
 "changes and try again."
 msgstr ""
+"プッシュを待っている間にブランチまたは最終コミットが変更しました。変更内容を"
+"確認してもう一度実行してください。"
 
 #: common/git/libgit_backend.cpp:974 common/git/libgit_backend.cpp:1662
 #: common/git/libgit_backend.cpp:1919 common/git/libgit_backend.cpp:2256
@@ -11609,6 +11616,8 @@ msgid ""
 "'%s' is a branch on the remote, so the project cannot be switched to it. "
 "Make a local branch from it instead."
 msgstr ""
+"'%s' はリモート ブランチであるため、 プロジェクトをそのブランチに切り替えるこ"
+"とはできません。 代わりに、そこからローカル ブランチを作成してください。"
 
 #: common/git/libgit_backend.cpp:1394
 msgid "(never committed)"
@@ -11625,10 +11634,13 @@ msgid ""
 "included in a stash, so commit or discard those from the Version Control "
 "panel."
 msgstr ""
+"まず変更をコミットするか一時退避(stash)してください。コミットされていない"
+"ファイルは一時退避に含まれないため、版数管理パネルからそれらをコミットするか"
+"破棄してください。"
 
 #: common/git/libgit_backend.cpp:1405
 msgid "Commit or stash your changes first."
-msgstr ""
+msgstr "先ずはコミットか一時退避(stash)してください。"
 
 #: common/git/libgit_backend.cpp:1407
 #, c-format
@@ -11638,6 +11650,10 @@ msgid ""
 "%s\n"
 "%s"
 msgstr ""
+"ブランチ '%s' に切り替えると以下が上書きされます:\n"
+"\n"
+"%s\n"
+"%s"
 
 #: common/git/libgit_backend.cpp:1413 common/git/libgit_backend.cpp:1420
 #, c-format
@@ -11651,6 +11667,9 @@ msgid ""
 "\n"
 "Commit or discard them first."
 msgstr ""
+"変更の取得によってまだコミットしていないファイルが上書きされます:%s\n"
+"\n"
+"まずはコミットするか破棄してください。"
 
 #: common/git/libgit_backend.cpp:1670 common/git/libgit_backend.cpp:1679
 #: common/git/libgit_backend.cpp:1849 common/git/libgit_backend.cpp:1961
@@ -11664,6 +11683,9 @@ msgid ""
 "Could not read the status of the project files, so getting changes was "
 "stopped. Files that were never committed could have been overwritten."
 msgstr ""
+"プロジェクトファイルの状態を読み取ることができませんでしたので、 変更の取得が"
+"中止されました。 まだコミットされていないファイルが上書きされる可能性がありま"
+"す。"
 
 #: common/git/libgit_backend.cpp:1709
 #, c-format
@@ -11678,6 +11700,8 @@ msgstr "リモートブランチをチェックアウトできなかったので
 msgid ""
 "Could not check out the remote branch, and the project may be partly changed."
 msgstr ""
+"リモートブランチをチェックアウトできませんでした。 そしてプロジェクトが部分的"
+"に変更された可能性があります。"
 
 #: common/git/libgit_backend.cpp:1766
 msgid "Could not read the fetched changes."
@@ -11696,6 +11720,8 @@ msgid ""
 "The changes being fetched keep '%s' in Git LFS, which KiCad cannot read or "
 "write. Use git on the command line for this repository."
 msgstr ""
+"取得中の変更 '%s' が Git LFS に保持されているので、 KiCad では読み書きできま"
+"せん。 このリポジトリではコマンドラインで git を使ってください。"
 
 #: common/git/libgit_backend.cpp:1860
 msgid "Could not compare the fetched changes with this branch."
@@ -11728,6 +11754,8 @@ msgid ""
 "There are changes that are not committed yet, and getting changes would run "
 "over them. Commit them first."
 msgstr ""
+"まだコミットされていない変更があります。 変更の取得を実行するとそれらに影響し"
+"てしまうで、先ずはコミットしてください。"
 
 #: common/git/libgit_backend.cpp:2061
 msgid "Could not update the project files, so nothing was changed."
@@ -11736,6 +11764,8 @@ msgstr "プロジェクト ファイルを更新できなかったので、な�
 #: common/git/libgit_backend.cpp:2062
 msgid "Could not update the project files, and they may be partly changed."
 msgstr ""
+"プロジェクト ファイルを更新できませんでした。部分的に変更した可能性があります"
+"。"
 
 #: common/git/libgit_backend.cpp:2077
 msgid "Could not move the branch, so nothing was changed."
@@ -11816,6 +11846,8 @@ msgid ""
 "Commit or discard the current changes first, so the stash has a clean "
 "version to apply to."
 msgstr ""
+"まず現在の変更をコミットするか破棄してください。 そうすることで一時退避"
+"(stash)を適用するためのきれいな版数が確保されます。"
 
 #: common/git/libgit_backend.cpp:2555
 msgid ""
@@ -11823,6 +11855,8 @@ msgid ""
 "nothing was changed. Restore the version it was made on from History, then "
 "apply it there."
 msgstr ""
+"その一時退避(stash)は現在のファイルの版数には適用できないので何も変更しません"
+"でした。 作成済みの版数を履歴から復元し、そこで適用してください。"
 
 #: common/git/libgit_backend.cpp:2746 common/git/libgit_backend.cpp:2756
 msgid "Could not find the fetched remote commit."
@@ -11848,6 +11882,8 @@ msgid ""
 "Could not work out which folder this project occupies in the repository, so "
 "nothing was restored."
 msgstr ""
+"このプロジェクトがリポジトリのどのフォルダーにあるのか特定できませんでしたの"
+"で、 何も復元されませんでした。"
 
 #: common/git/libgit_backend.cpp:3027 common/git/libgit_backend.cpp:3037
 msgid "Could not find that version."
@@ -11887,13 +11923,15 @@ msgstr "復元コミットを作成できませんでした: %s"
 #: common/git/libgit_backend.cpp:3219 common/git/libgit_backend.cpp:3775
 #, c-format
 msgid "Could not update the working files, so nothing was changed: %s"
-msgstr ""
+msgstr "作業ファイルを更新できませんでしたので、何も変更されませんでした: %s"
 
 #: common/git/libgit_backend.cpp:3223 common/git/libgit_backend.cpp:3779
 #, c-format
 msgid ""
 "Could not update the working files, and they may be partially changed: %s"
 msgstr ""
+"作業ファイルを更新できませんでした、そして一部分が変更された可能性がありま"
+"す: %s"
 
 #: common/git/libgit_backend.cpp:3230
 #, c-format
@@ -11906,6 +11944,8 @@ msgid ""
 "Could not record the restore commit, and the working files may have been "
 "changed: %s"
 msgstr ""
+"復元コミットを記録できませんでした。そしてファイルが変更されている可能性があ"
+"ります:%s"
 
 #: common/git/libgit_backend.cpp:3359
 msgid ""
@@ -15785,7 +15825,7 @@ msgstr "プロパティ マネージャーの表示/非表示"
 
 #: common/tool/actions.cpp:1345
 msgid "Show/hide the version control panel"
-msgstr "バージョンコントロールパネルの表示/非表示"
+msgstr "版数管理パネルの表示/非表示"
 
 #: common/tool/actions.cpp:1354
 #: eeschema/dialogs/dialog_lib_fields_table.cpp:162
@@ -17489,9 +17529,9 @@ msgstr ""
 "編集中にディスク上の回路図が変更されました。\n"
 "\n"
 "再読み込みすると編集内容は保存していないので失われます。編集内容を保持し次の"
-"保存時に到着した変更が上書きされます。後で元に戻したい場合は、バージョン "
-"コントロール パネルでファイルの「変更を破棄」を使用してください。これにより、"
-"そのファイルへの編集内容が破棄されます。"
+"保存時に到着した変更が上書きされます。後で元に戻したい場合は、版数管理パネル"
+"でファイルの「変更を破棄」を使用してください。これにより、そのファイルへの編"
+"集内容が破棄されます。"
 
 #: eeschema/cross-probing.cpp:685
 msgid "Schematic Changed on Disk"
@@ -18142,7 +18182,7 @@ msgstr "チェーン名は空白文字、引用符文字、括弧文字を含め
 #: eeschema/tools/sch_editor_control.cpp:1716
 #, c-format
 msgid "A net chain named '%s' already exists."
-msgstr "ネット チェーン名 '%s' はすでに存在します。"
+msgstr "'%s' と名付けられたネット チェーンはすでに存在します。"
 
 #: eeschema/dialogs/dialog_create_net_chain.cpp:190
 msgid "Failed to create the net chain."
@@ -18350,7 +18390,7 @@ msgstr ""
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:187
 #, c-format
 msgid "There is no ODBC data source named '%s'."
-msgstr "'%s'という名前のODBCデータ ソースはありません。"
+msgstr "'%s' と名付けられたODBCデータ ソースはありません。"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:190
 msgid "The ODBC driver for this data source is not installed."
@@ -18588,7 +18628,7 @@ msgstr "ライブラリ '%s' はキー列が必要です。"
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:728
 #, c-format
 msgid "More than one library is named '%s'."
-msgstr "'%s' という名前のライブラリが複数あります。"
+msgstr "'%s' と名付けられたライブラリが複数あります。"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:769
 #: eeschema/sch_io/database/sch_io_database.h:65
@@ -22832,7 +22872,7 @@ msgstr "<不明>"
 #: eeschema/dialogs/dialog_sim_model.cpp:248
 #, c-format
 msgid "No model named '%s' in library."
-msgstr "ライブラリに '%s' という名前のモデルがありません。"
+msgstr "'%s' と名付けられたモデルがライブラリにありません。"
 
 #: eeschema/dialogs/dialog_sim_model.cpp:346
 msgid "Failed to read simulation model from fields."
@@ -22888,7 +22928,7 @@ msgstr "未接続"
 #: eeschema/dialogs/dialog_sim_model.cpp:1006
 #, c-format
 msgid "No model named '%s' in '%s'."
-msgstr "'%s' に '%s' という名前のモデルがありません。"
+msgstr "'%s' と名付けられたモデルが '%s' にありません。"
 
 #: eeschema/dialogs/dialog_sim_model.cpp:1397
 msgid "Browse Models"
@@ -24903,7 +24943,7 @@ msgstr "マップ名を変更"
 #: eeschema/dialogs/panel_symbol_pin_map.cpp:491
 #, c-format
 msgid "A pin map named '%s' already exists."
-msgstr "ピン マップ名 '%s' はすでに存在します。"
+msgstr "'%s' と名付けられたピン マップはすでに存在します。"
 
 #: eeschema/dialogs/panel_symbol_pin_map.cpp:538
 msgid "Invalid footprint identifier."
@@ -25596,7 +25636,7 @@ msgstr "ターゲットはバリアント対象しているので、平坦化す
 #: eeschema/eeschema_jobs_handler.cpp:1969
 #, c-format
 msgid "The schematic has no variant named '%s'.\n"
-msgstr "この回路図にはバリアント名 '%s' がありません。\n"
+msgstr "この回路図には '%s' と名付けられたバリアントがありません。\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:1979
 #, c-format
@@ -27179,8 +27219,8 @@ msgid ""
 "Symbol '%s' uses repeat-per-unit decomposition, which requires a named "
 "subcircuit model."
 msgstr ""
-"シンボル '%s' は ユニット毎に繰り返す モード分解を使用しているので、 名前付き"
-"の サブ回路 モデルが必要です。"
+"シンボル '%s' は ユニット毎に繰り返す モード分解を使用しているので、 サブ回路"
+"に名前を付けられたモデルが必要です。"
 
 #: eeschema/netlist_exporters/netlist_exporter_spice.cpp:770
 #, c-format
@@ -27955,6 +27995,8 @@ msgid ""
 "Net label '%s' made global so it names its net ahead of the power port, as "
 "in Altium."
 msgstr ""
+"ネットラベル '%s' はグローバルとなっているので、Altium のように電源ポートの前"
+"にネット名を付けます。"
 
 #: eeschema/sch_io/altium/sch_io_altium.cpp:1680
 #, c-format
@@ -27978,7 +28020,7 @@ msgstr ""
 #: eeschema/sch_io/altium/sch_io_altium.cpp:1790
 #, c-format
 msgid "The file %s of sheet %s was not found; the sheet is empty."
-msgstr ""
+msgstr "シート %s のファイル %s が見つかりませんでした。 シートは空です。"
 
 #: eeschema/sch_io/altium/sch_io_altium.cpp:2010
 #, c-format
@@ -28397,7 +28439,7 @@ msgstr "CADSTAR 部品ライブラリ ファイル"
 #: eeschema/sch_io/database/sch_io_database.cpp:320
 #, c-format
 msgid "Symbol '%s' is in a database library and is not previewed."
-msgstr ""
+msgstr "シンボル '%s' はデータベースライブラリにあってプレビューされません。"
 
 #: eeschema/sch_io/database/sch_io_database.cpp:332
 #, c-format
@@ -28413,6 +28455,8 @@ msgstr "キー '%s' は複数の行に存在します;最後の行のみを保�
 #, c-format
 msgid "Keys '%s' and '%s' are both listed as '%s'; only the last is kept."
 msgstr ""
+"キー '%s' と '%s' はどちらも '%s' としてリストされています; 最後のものだけが"
+"保持されます。"
 
 #: eeschema/sch_io/database/sch_io_database.cpp:530
 #: eeschema/sch_io/database/sch_io_database.cpp:539
@@ -29116,7 +29160,7 @@ msgstr "シンボル ドキュメント ライブラリ ファイルが空です
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_lib_cache.cpp:865
 #, c-format
 msgid "library %s does not contain a symbol named %s"
-msgstr "ライブラリ %s は %s と言う名前のシンボルを含んでいません"
+msgstr "ライブラリ %s は %s と名付けられたシンボルを含んでいません"
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr.cpp:226
 #, c-format
@@ -33735,8 +33779,8 @@ msgid ""
 "A symbol library named '%s' is already registered; leaving imported symbols "
 "unresolved."
 msgstr ""
-"シンボル ライブラリ 名 '%s' がすでに存在します; インポートされたシンボルは未"
-"解決です。"
+"'%s' と名付けられたシンボル ライブラリがすでに存在します; インポートされた"
+"シンボルは未解決です。"
 
 #: eeschema/symbol_import_reconciler.cpp:445
 msgid "Cannot reconcile imported symbols: no KiCad symbol writer."
@@ -35175,7 +35219,8 @@ msgstr "ネット チェーンを作成..."
 #: eeschema/tools/sch_actions.cpp:1281
 msgid "Detect net chain paths through passives and create a named net chain"
 msgstr ""
-"パッシブを通してネット チェーン パスを検出し名前付きネット チェーンを作成する"
+"受動素子を経由してネット チェーン 経路を検出し名前付きネット チェーンを作成す"
+"る"
 
 #: eeschema/tools/sch_actions.cpp:1287
 msgid "Show/hide the net navigator"
@@ -38698,11 +38743,13 @@ msgstr "ライブラリ フォルダにアクセス出来ません。"
 
 #: include/downgrade_copy.h:97
 msgid "Library folders containing directory links cannot be copied safely."
-msgstr ""
+msgstr "ディレクトリ リンクを含むライブラリフォルダーは、安全にコピーできません。"
 
 #: include/downgrade_copy.h:102
 msgid "The library folder contains an inaccessible or unsupported file."
 msgstr ""
+"ライブラリ フォルダにはアクセスできないか対応していないファイルが含まれていま"
+"す。"
 
 #: include/downgrade_copy.h:112
 msgid "The library folder could not be read completely."
@@ -38710,7 +38757,7 @@ msgstr "ライブラリフォルダを完全に読み取ることができませ
 
 #: include/downgrade_copy.h:140
 msgid "The library output must be outside the source library folder."
-msgstr ""
+msgstr "ライブラリの出力は、 ソースライブラリのフォルダーの外側である必要があります。"
 
 #: include/downgrade_copy.h:228
 msgid "Could not create the library output folder."
@@ -38732,7 +38779,7 @@ msgstr "不完全な出力 '%s' を削除できませんでした。"
 
 #: include/drc_rules_downgrade.h:146
 msgid "Design rule comments must start on a separate line."
-msgstr ""
+msgstr "デザインルールのコメントは別の行から開始する必要があります。"
 
 #: include/drc_rules_downgrade.h:157
 msgid "Design rules contain text outside a rule."
@@ -39310,7 +39357,7 @@ msgstr "比較するプリント基板 ファイル"
 
 #: kicad/cli/command_pcb_downgrade.cpp:39
 msgid "Export a copy of the board readable by an older KiCad version"
-msgstr ""
+msgstr "古いKiCad版数で読み取れる基板のコピーをエクスポートする"
 
 #: kicad/cli/command_pcb_downgrade.cpp:44
 #: kicad/cli/command_project_downgrade.cpp:53
@@ -39319,18 +39366,20 @@ msgid ""
 "Target version name or id, e.g. \"KiCad 10.0\" or \"10.0\". Defaults to the "
 "newest."
 msgstr ""
+"ターゲットの版数名やID、例:\"KiCad 10.0\" や \"10.0\"。デフォルトは新しいもの"
+"。"
 
 #: kicad/cli/command_pcb_downgrade.cpp:47
 #: kicad/cli/command_project_downgrade.cpp:56
 #: kicad/cli/command_sch_downgrade.cpp:47
 msgid "Export even if some features must be dropped or approximated"
-msgstr ""
+msgstr "一部の機能を削除したり近似したりしてもエクスポートする"
 
 #: kicad/cli/command_pcb_downgrade.cpp:51
 #: kicad/cli/command_project_downgrade.cpp:60
 #: kicad/cli/command_sch_downgrade.cpp:51
 msgid "Print the compatibility report without writing anything"
-msgstr ""
+msgstr "何も書かずに互換性レポートをプリント"
 
 #: kicad/cli/command_pcb_downgrade.cpp:56
 #: kicad/cli/command_project_downgrade.cpp:65
@@ -39338,7 +39387,7 @@ msgstr ""
 msgid ""
 "Omit features instead of approximating them; may remove drawing or "
 "electrical data"
-msgstr ""
+msgstr "機能を近似ではなく省略; 描画や電気データを削除する可能性があります"
 
 #: kicad/cli/command_pcb_downgrade.cpp:61
 msgid ""
@@ -39556,7 +39605,7 @@ msgstr "別の点として扱う点間の最小距離"
 
 #: kicad/cli/command_pcb_export_3d.cpp:182
 msgid "Only include copper items belonging to nets matching this wildcard"
-msgstr "このワイルドカードに一致するネットに属する導体アイテムのみを含めます"
+msgstr "このワイルドカードに一致するネットに属している導体アイテムのみを含めます"
 
 #: kicad/cli/command_pcb_export_3d.cpp:189
 msgid "Do not optimize STEP file (enables writing parametric curves)"
@@ -41329,7 +41378,7 @@ msgstr "Easy-PC プロジェクトを読み取れません。"
 #: kicad/import_proj.cpp:829
 #, c-format
 msgid "The board '%s' named by the Easy-PC project was not found."
-msgstr "Easy-PCプロジェクトで基板 '%s' が見つかりません。"
+msgstr "Easy-PCプロジェクトで '%s' と名付けられた基板が見つかりません。"
 
 #: kicad/import_project.cpp:69
 msgid "The selected file does not appear to be a PADS ASCII schematic or PCB."
@@ -42511,7 +42560,7 @@ msgstr "ファイルとその内容を削除"
 
 #: kicad/project_tree_pane.cpp:994
 msgid "Add Project to Version Control..."
-msgstr "プロジェクトをバージョン管理に追加..."
+msgstr "プロジェクトを版数管理に追加..."
 
 #: kicad/project_tree_pane.cpp:995
 msgid "Initialize a new repository"
@@ -47648,9 +47697,9 @@ msgstr ""
 "編集中にディスク上の基板が変更されました。\n"
 "\n"
 "再読み込みすると、保存されていない編集内容は失われます。 保持すると、次回の保"
-"存時に受けとった変更が上書きされます。 後でこれらの変更を取り戻すには、版数"
-"コントロールパネルのファイルで変更の破棄を使用してください。 これにより、編集"
-"内容が破棄されます。"
+"存時に受けとった変更が上書きされます。 後でこれらの変更を取り戻すには、版数管"
+"理パネルのファイルで変更の破棄を使用してください。 これにより、編集内容が破棄"
+"されます。"
 
 #: pcbnew/cross-probing.cpp:937
 msgid "Board Changed on Disk"
@@ -50156,8 +50205,8 @@ msgstr "ネットフィルター（ワイルドカードに対応している）
 msgid ""
 "Only copper items belonging to nets matching this filter will be exported."
 msgstr ""
-"このフィルターに一致するネットに属する導体アイテムのみがエクスポートされま"
-"す。"
+"このフィルターに一致するネットに属している導体アイテムのみがエクスポートされ"
+"ます。"
 
 #: pcbnew/dialogs/dialog_export_step_base.cpp:177
 msgid "Coordinates"
@@ -54185,8 +54234,8 @@ msgid ""
 "When enabled, dragging one track belonging to a differential pair drags the "
 "other, maintaining their coupling,"
 msgstr ""
-"有効になっている場合、差動ペアに属する片方の配線をドラッグすると、もう一方の"
-"配線も一緒にドラッグされ、その結合が維持されます,"
+"有効になっている場合、差動ペアに属している片方の配線をドラッグすると、もう一"
+"方の配線も一緒にドラッグされ、その結合が維持されます,"
 
 #: pcbnew/dialogs/dialog_pns_settings_base.h:64
 msgid "Interactive Router Settings"
@@ -57869,6 +57918,7 @@ msgstr ""
 "\n"
 
 #: pcbnew/dialogs/panel_setup_rules_help_8expression_functions.h:2
+#, fuzzy
 msgid ""
 "### Expression functions\n"
 "\n"
@@ -58080,7 +58130,8 @@ msgid ""
 msgstr ""
 "### 式関数\n"
 "\n"
-"全ての関数のパラメーターは単純なワイルドカード (`*` と `?`に対応)。\n"
+"全ての関数のパラメーターは単純なワイルドカード (`*` と `?`)をサポートします"
+"。\n"
 "\n"
 "\n"
 "```\n"
@@ -59210,7 +59261,7 @@ msgstr ""
 
 #: pcbnew/downgrade/board_downgrade.cpp:2674
 msgid "No equivalent in the target. Connectivity will change."
-msgstr ""
+msgstr "ターゲットに相当するものはありません。接続性が変更されます。"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2680
 msgid "Extruded 3D bodies"
@@ -59218,7 +59269,7 @@ msgstr "押し出し 3D ボディ"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2681
 msgid "No equivalent in the target. The 3D body is left out."
-msgstr ""
+msgstr "ターゲットに相当するものはありません。3Dボディは除外する。"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2683
 msgid "Footprint overall height"
@@ -59226,7 +59277,7 @@ msgstr "フットプリント全高"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2684
 msgid "No equivalent in the target. The footprint height is left out."
-msgstr ""
+msgstr "ターゲットに相当するものはありません。フットプリント高さは除外する。"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2686
 msgid "Copper-thieving zones"
@@ -59234,7 +59285,7 @@ msgstr "導体平衡ブロック"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2687
 msgid "A refill in the target would turn the pattern into solid copper."
-msgstr ""
+msgstr "対象に塗り直しを行うと、パターンは純銅になります。"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2689
 msgid "Pad simulation types"
@@ -59242,7 +59293,7 @@ msgstr "パッドSimulationタイプ"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2690
 msgid "The simulation electrical type is left out."
-msgstr "シミュレーション エレクトリカル タイプが省略されています。"
+msgstr "シミュレーション エレクトリカル タイプが除外されています。"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2692
 msgid "Footprint unit metadata"
@@ -59287,7 +59338,7 @@ msgstr "バックドリル / 三次ドリル"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2706
 msgid "Backdrilling changes copper connectivity and cannot be represented."
-msgstr ""
+msgstr "バックドリルは導体の接続性を変化しそして表現できません。"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2708
 msgid "Counterbore / countersink"
@@ -61604,11 +61655,11 @@ msgstr "この条件によってアイテムがどの様に一致するのか"
 
 #: pcbnew/drc/rule_editor/drc_re_condition_row_panel.cpp:82
 msgid "Net an item must belong to"
-msgstr "アイテムが所属するネット"
+msgstr "ネットアイテムは所属しなければならない"
 
 #: pcbnew/drc/rule_editor/drc_re_condition_row_panel.cpp:89
 msgid "Net class an item must belong to"
-msgstr "アイテムが所属するネットクラス"
+msgstr "ネットクラスは所属しなければならない"
 
 #: pcbnew/drc/rule_editor/drc_re_condition_row_panel.cpp:96
 msgid "Rule area an item must be inside"
