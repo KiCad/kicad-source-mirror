@@ -357,6 +357,36 @@ bool MdwReleaseNeedsConfirmation( const MDW_PART_FACTS& aFacts )
 }
 
 
+std::vector<wxString> MdwSupersededEntries( const std::vector<MDW_INDEX_ENTRY>&            aEntries,
+                                            const std::set<std::pair<wxString, wxString>>& aNamed )
+{
+    auto named = [&aNamed]( const MDW_INDEX_ENTRY& aEntry )
+    {
+        return aNamed.count( { aEntry.library, aEntry.snapshot } ) > 0;
+    };
+
+    std::set<wxString> awaiting;
+
+    for( const MDW_INDEX_ENTRY& entry : aEntries )
+    {
+        if( !entry.listed && named( entry ) )
+            awaiting.insert( entry.library );
+    }
+
+    std::vector<wxString> superseded;
+
+    for( const MDW_INDEX_ENTRY& entry : aEntries )
+    {
+        if( entry.inFlight || named( entry ) || ( entry.fallback && awaiting.count( entry.library ) ) )
+            continue;
+
+        superseded.push_back( entry.key );
+    }
+
+    return superseded;
+}
+
+
 MDW_LIBRARY_LISTING MDW_MEMBER_INDEX::Listing( MDW_LIBRARY_TYPE aType, const wxString& aNickname )
 {
     const LIBRARY_TABLE_TYPE tableType =
@@ -454,19 +484,77 @@ void MDW_MEMBER_INDEX::relistDirty()
 {
     m_relistQueued = false;
 
+    std::set<std::pair<wxString, wxString>> named;
+
+    for( const auto& [copy, snapshot] : m_copySnapshots )
+        named.emplace( copy.first, snapshot );
+
+    // Each relist costs a listing per snapshot held, so the ones a release left behind go first
+    evictSuperseded( named );
+
     std::map<wxString, DIRTY> dirty;
     dirty.swap( m_dirty );
 
     for( auto& [key, lib] : m_libraries )
     {
-        auto it = dirty.find( lib->source->Info().locator );
+        const wxString locator = lib->source->Info().locator;
+        auto           it = dirty.find( locator );
 
-        if( it != dirty.end() && ( it->second.all || it->second.libraryIds.count( lib->libraryId ) ) )
+        if( it == dirty.end() || !( it->second.all || it->second.libraryIds.count( lib->libraryId ) ) )
+            continue;
+
+        // A snapshot no copy names is kept only until its read lands, so it is read again only if a copy names it
+        if( named.count( { keyOf( locator, lib->libraryId, wxEmptyString ), lib->snapshot } ) )
+        {
             relist( *lib );
+        }
+        else
+        {
+            lib->stale = false;
+            lib->relistOnUse = true;
+        }
     }
 
     for( const auto& [locator, unused] : dirty )
         relistLocks( locator );
+}
+
+
+void MDW_MEMBER_INDEX::evictSuperseded( const std::set<std::pair<wxString, wxString>>& aNamed )
+{
+    std::vector<MDW_INDEX_ENTRY> entries;
+    std::map<wxString, LIBRARY*> replacements;
+
+    for( const auto& [key, lib] : m_libraries )
+    {
+        const wxString library = keyOf( lib->source->Info().locator, lib->libraryId, wxEmptyString );
+        auto           last = m_lastListed.find( library );
+
+        entries.push_back( { key, library, lib->snapshot, lib->listed, lib->listing,
+                             last != m_lastListed.end() && last->second == lib.get() } );
+
+        // A listing a copy names is never evicted, so a reader's fallback can move to it
+        if( lib->listed && aNamed.count( { library, lib->snapshot } ) )
+            replacements[library] = lib.get();
+    }
+
+    for( const wxString& key : MdwSupersededEntries( entries, aNamed ) )
+    {
+        auto           it = m_libraries.find( key );
+        const wxString library = keyOf( it->second->source->Info().locator, it->second->libraryId, wxEmptyString );
+
+        if( auto last = m_lastListed.find( library ); last != m_lastListed.end() && last->second == it->second.get() )
+        {
+            if( auto replacement = replacements.find( library ); replacement != replacements.end() )
+                last->second = replacement->second;
+            else
+                m_lastListed.erase( last );
+        }
+
+        wxLogTrace( traceMdw, wxS( "Member index drops %s at snapshot %s" ), it->second->libraryId,
+                    it->second->snapshot );
+        m_libraries.erase( it );
+    }
 }
 
 
@@ -573,6 +661,9 @@ MDW_MEMBER_INDEX::LIBRARY* MDW_MEMBER_INDEX::library( const MDW_TEAM_LIBRARY& aB
     const wxString key = keyOf( locator, aBinding.library_id, aBinding.snapshot );
     auto           it = m_libraries.find( key );
 
+    // A release moves a copy to a new snapshot, and the one it named before goes at the next relist
+    m_copySnapshots[{ keyOf( locator, aBinding.library_id, wxEmptyString ), aBinding.local_root }] = aBinding.snapshot;
+
     auto       bound = m_boundSources.find( locator );
     const bool boundHere = bound != m_boundSources.end() && bound->second.lock() == aBinding.source;
 
@@ -582,7 +673,12 @@ MDW_MEMBER_INDEX::LIBRARY* MDW_MEMBER_INDEX::library( const MDW_TEAM_LIBRARY& aB
         rebind( locator );
 
     if( it != m_libraries.end() )
+    {
+        if( std::exchange( it->second->relistOnUse, false ) )
+            relist( *it->second );
+
         return it->second.get();
+    }
 
     auto lib = std::make_unique<LIBRARY>();
     lib->source = aBinding.source;

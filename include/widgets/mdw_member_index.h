@@ -51,6 +51,7 @@
 #include <memory>
 #include <optional>
 #include <set>
+#include <utility>
 #include <vector>
 
 class LIB_ID;
@@ -153,6 +154,27 @@ KICOMMON_API std::optional<MDW_PART_FACTS> MdwListedLatestFacts( const MDW_LIBRA
 KICOMMON_API bool MdwReleaseNeedsConfirmation( const MDW_PART_FACTS& aFacts );
 
 
+/// One library and snapshot the member index holds, as MdwSupersededEntries weighs it
+struct KICOMMON_API MDW_INDEX_ENTRY
+{
+    wxString key;     ///< The index's key for the library and snapshot
+    wxString library; ///< The same for every snapshot of one library
+    wxString snapshot;
+    bool     listed;   ///< A listing has landed
+    bool     inFlight; ///< A listing is running
+    bool     fallback; ///< What readers of its library's snapshots not listed yet are shown
+};
+
+
+/**
+ * Keys of the entries whose snapshot no local copy names any more, as a release moving a copy leaves behind.
+ * aNamed holds each library and the snapshot a copy of it names. An entry being listed is kept, and so is a
+ * fallback while a snapshot a copy names has no listing yet.
+ */
+KICOMMON_API std::vector<wxString> MdwSupersededEntries( const std::vector<MDW_INDEX_ENTRY>&            aEntries,
+                                                         const std::set<std::pair<wxString, wxString>>& aNamed );
+
+
 /// The libraries whose listings changed since listeners last heard
 struct KICOMMON_API MDW_MEMBER_CHANGES
 {
@@ -222,8 +244,9 @@ private:
         wxString                             libraryId;
         wxString                             snapshot;
         bool                                 listed = false;
-        bool                                 listing = false; ///< A listing is in flight
-        bool                                 stale = false;   ///< Changed since the listing in flight began
+        bool                                 listing = false;     ///< A listing is in flight
+        bool                                 stale = false;       ///< Changed since the listing in flight began
+        bool                                 relistOnUse = false; ///< Missed a relist while no copy named it
         std::map<wxString, MDW_MEMBER_ENTRY> members;
         MDW_OP                               op;
     };
@@ -247,6 +270,7 @@ private:
     LIBRARY* library( const MDW_TEAM_LIBRARY& aBinding );
     void     forget( const wxString& aLocator, const wxString& aLibraryId );
     void     relistDirty();
+    void     evictSuperseded( const std::set<std::pair<wxString, wxString>>& aNamed );
     void     relist( LIBRARY& aLibrary );
     void     listMembers( LIBRARY& aLibrary );
     void     listLocks( const std::shared_ptr<MDW_SOURCE>& aSource );
@@ -262,6 +286,7 @@ private:
 
     wxEvtHandler                                         m_owner;
     std::map<wxString, std::unique_ptr<LIBRARY>>         m_libraries;
+    std::map<std::pair<wxString, wxString>, wxString>    m_copySnapshots; ///< By library and local copy root
     std::map<wxString, LIBRARY*>                         m_lastListed; ///< Each library's newest listed snapshot
     std::map<wxString, std::unique_ptr<SOURCE_LOCKS>>    m_locks;      ///< By source locator
     std::map<wxString, std::weak_ptr<MDW_SOURCE>>        m_boundSources; ///< The one source of each locator's libraries

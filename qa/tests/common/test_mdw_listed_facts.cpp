@@ -209,4 +209,38 @@ BOOST_AUTO_TEST_CASE( MissingFootprintIsNamedMissing )
 }
 
 
+namespace
+{
+
+MDW_INDEX_ENTRY indexEntry( const wxString& aSnapshot, const wxString& aLibrary = wxS( "passives" ) )
+{
+    return { aLibrary + wxS( "@" ) + aSnapshot, aLibrary, aSnapshot, true, false, false };
+}
+
+} // namespace
+
+
+// A release moves the latest copy from s2 to s3 beside a copy pinned at s1, and s2 must stop costing a listing
+BOOST_AUTO_TEST_CASE( SupersededSnapshotIsEvicted )
+{
+    const std::set<std::pair<wxString, wxString>> named = { { wxS( "passives" ), wxS( "s1" ) },
+                                                            { wxS( "passives" ), wxS( "s3" ) } };
+    MDW_INDEX_ENTRY old = indexEntry( wxS( "s2" ) );
+    MDW_INDEX_ENTRY current = indexEntry( wxS( "s3" ) );
+    MDW_INDEX_ENTRY reading = indexEntry( wxS( "s0" ) );
+
+    old.fallback = true;
+    current.listed = false;
+    reading.inFlight = true;
+
+    // Until s3 lands, its readers see s2 rather than the pinned s1
+    BOOST_CHECK( MdwSupersededEntries( { indexEntry( wxS( "s1" ) ), old, current }, named ).empty() );
+
+    // A listing in flight is kept until it lands
+    current.listed = true;
+    BOOST_CHECK( MdwSupersededEntries( { indexEntry( wxS( "s1" ) ), old, current, reading }, named )
+                 == std::vector<wxString>{ old.key } );
+}
+
+
 BOOST_AUTO_TEST_SUITE_END()
