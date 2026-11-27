@@ -121,17 +121,19 @@ void MdwSetEditing( wxWindow* aOwner, const std::shared_ptr<MDW_SOURCE>& aSource
     std::shared_ptr<wxWeakRef<wxWindow>> owner( new wxWeakRef<wxWindow>( aOwner ), deleteOnUiThread );
     wxString                             name = wxFileName( aItem.item_id ).GetFullName();
     const MDW_LOCK_INFO                  held = aSource->Claim( aItem );
+    const bool                           advisory = aExpected ? aExpected->advisory : held.advisory;
 
-    auto report = [owner, name, aStart, aForce, aDone]( const MDW_RESULT& aResult )
+    auto report = [owner, name, aStart, aForce, advisory, aDone]( const MDW_RESULT& aResult )
     {
         if( !*owner )
             return;
 
         if( !aResult.IsOk() )
         {
-            wxString what = aStart   ? wxString::Format( _( "Could not start editing %s." ), name )
-                            : aForce ? wxString::Format( _( "Could not release the claim on %s." ), name )
-                                     : wxString::Format( _( "Could not stop editing %s." ), name );
+            wxString what = aStart     ? wxString::Format( _( "Could not start editing %s." ), name )
+                            : !aForce  ? wxString::Format( _( "Could not stop editing %s." ), name )
+                            : advisory ? wxString::Format( _( "Could not clear the claim on %s." ), name )
+                                       : wxString::Format( _( "Could not break the lock on %s." ), name );
 
             MdwReportFailure( owner->get(), what, aResult );
         }

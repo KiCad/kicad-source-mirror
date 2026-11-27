@@ -756,7 +756,7 @@ MDW_GIT_CHECKOUTS::RESULT MDW_GIT_CHECKOUTS::give( const std::string& aItemId, c
 
         std::optional<std::string> created = GetGitBackend()->CreateRecordCommit(
                 m_repo,
-                MdwGitRecordMessage( by + " released " + held->user + "'s claim on " + MdwGitBaseName( aItemId ),
+                MdwGitRecordMessage( by + " cleared " + held->user + "'s claim on " + MdwGitBaseName( aItemId ),
                                      aForced->reason, record ),
                 by, aForced->email.empty() ? "local" : aForced->email );
 

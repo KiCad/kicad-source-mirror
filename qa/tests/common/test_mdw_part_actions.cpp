@@ -153,8 +153,8 @@ BOOST_AUTO_TEST_CASE( OtherClaimOffersItsRelease )
 
     auto release = std::ranges::find( actions, ID::RELEASE_CLAIM, &MDW_PART_ACTION::id );
 
-    BOOST_CHECK_EQUAL( MDW_PART_CONTROLLER::Label( *release ), wxS( "Release Alice's Claim..." ) );
-    BOOST_CHECK( state.EditRefusal( wxS( "R_TEST" ) ).Contains( wxS( "choose Release Alice's Claim, then Revise" ) ) );
+    BOOST_CHECK_EQUAL( MDW_PART_CONTROLLER::Label( *release ), wxS( "Clear Alice's Claim..." ) );
+    BOOST_CHECK( state.EditRefusal( wxS( "R_TEST" ) ).Contains( wxS( "choose Clear Alice's Claim, then Revise" ) ) );
 }
 
 

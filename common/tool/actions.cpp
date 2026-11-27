@@ -154,7 +154,7 @@ TOOL_ACTION ACTIONS::teamPartCancelRevision( TOOL_ACTION_ARGS()
 TOOL_ACTION ACTIONS::teamPartReleaseClaim( TOOL_ACTION_ARGS()
         .Name( "common.Control.teamPartReleaseClaim" )
         .Scope( AS_GLOBAL )
-        .FriendlyName( _( "Release Editing Claim..." ) )
+        .FriendlyName( _( "Clear Editing Claim..." ) )
         .Tooltip( _( "Remove a teammate's editing claim on the part, telling them why" ) ) );
 
 TOOL_ACTION ACTIONS::teamPartRelease( TOOL_ACTION_ARGS()

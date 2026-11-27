@@ -50,7 +50,11 @@ std::optional<MDW_NOTICE> MdwEventNotice( const MDW_EVENT& aEvent, const wxStrin
     {
     case MDW_EVENT_TYPE::ITEM_UNLOCKED:
         if( std::optional<wxString> released = MdwClaimNotice( aEvent ) )
-            notice = MDW_NOTICE{ wxString(), _( "Editing claim released" ), *released };
+        {
+            notice = MDW_NOTICE{ wxString(),
+                                 aEvent.lock->advisory ? _( "Editing claim cleared" ) : _( "Check out no longer held" ),
+                                 *released };
+        }
 
         break;
 

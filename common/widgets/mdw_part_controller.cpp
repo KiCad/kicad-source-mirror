@@ -1046,7 +1046,7 @@ wxString MDW_PART_CONTROLLER::Label( const MDW_PART_ACTION& aAction )
     case MDW_PART_ACTION::ID::CANCEL_REVISION: return _( "Cancel Revision" );
     case MDW_PART_ACTION::ID::RELEASE:         return _( "Release..." );
     case MDW_PART_ACTION::ID::RELEASE_CLAIM:
-        return aAction.label.IsEmpty() ? wxString( _( "Release Editing Claim..." ) ) : aAction.label;
+        return aAction.label.IsEmpty() ? wxString( _( "Clear Editing Claim..." ) ) : aAction.label;
     case MDW_PART_ACTION::ID::HISTORY:         return _( "History..." );
     case MDW_PART_ACTION::ID::TRANSITION:
         return aAction.label.IsEmpty() ? wxString( _( "Change State..." ) ) : aAction.label;
@@ -1070,7 +1070,12 @@ wxString MDW_PART_CONTROLLER::Refusal( const MDW_PART_ACTION& aAction )
         return wxString::Format( _( "You may not release it: %s" ), aAction.reason );
 
     case MDW_PART_ACTION::ID::RELEASE_CLAIM:
-        return wxString::Format( _( "You may not release the editing claim: %s" ), aAction.reason );
+    {
+        // The command names a claim or a lock, so the refusal quotes it
+        wxString command = Label( aAction );
+        command.EndsWith( wxS( "..." ), &command );
+        return wxString::Format( _( "%s is not allowed: %s" ), command, aAction.reason );
+    }
 
     default:
         return wxString::Format( _( "%s is not allowed: %s" ), Label( aAction ), aAction.reason );
@@ -1389,8 +1394,10 @@ void MDW_PART_CONTROLLER::ReleaseClaim()
 
                 if( !aResult.IsOk() )
                 {
-                    failed( key, wxString::Format( _( "Could not release %s's claim on %s: %s" ), holder, name,
-                                                   MdwErrorText( aResult ) ) );
+                    wxString what = advisory ? _( "Could not clear %s's claim on %s: %s" )
+                                             : _( "Could not break %s's lock on %s: %s" );
+
+                    failed( key, wxString::Format( what, holder, name, MdwErrorText( aResult ) ) );
                 }
 
                 if( !m_target || partKey() != key )
@@ -1399,7 +1406,7 @@ void MDW_PART_CONTROLLER::ReleaseClaim()
                 if( aResult.IsOk() )
                 {
                     m_state.lock = aLock;
-                    setOutcome( advisory ? wxString::Format( _( "Released %s's claim on %s." ), holder, name )
+                    setOutcome( advisory ? wxString::Format( _( "Cleared %s's claim on %s." ), holder, name )
                                          : wxString::Format( _( "Broke %s's lock on %s." ), holder, name ) );
                 }
 

@@ -1194,7 +1194,7 @@ void MDW_GIT_BACKEND::registerClaimHandlers()
         if( aRequest.force() )
         {
             aError = MdwFail( ws::WE_VERSION_CONFLICT,
-                              "A forced release was interrupted; check who is editing and release it again" );
+                              "A forced unlock was interrupted; check who is editing before trying again" );
             return MDW_RECOVERY::FAIL;
         }
 

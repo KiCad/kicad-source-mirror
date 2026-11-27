@@ -143,10 +143,16 @@ std::optional<wxString> MdwClaimNotice( const MDW_EVENT& aEvent )
         return wxString::Format( _( "Your editing claim on %s is no longer held." ), name );
     }
 
-    if( reason.IsEmpty() )
-        return wxString::Format( _( "%s released your editing claim on %s." ), by, name );
+    if( !aEvent.lock->advisory )
+    {
+        return reason.IsEmpty() ? wxString::Format( _( "%s broke your lock on %s." ), by, name )
+                                : wxString::Format( _( "%s broke your lock on %s: %s" ), by, name, reason );
+    }
 
-    return wxString::Format( _( "%s released your editing claim on %s: %s" ), by, name, reason );
+    if( reason.IsEmpty() )
+        return wxString::Format( _( "%s cleared your editing claim on %s." ), by, name );
+
+    return wxString::Format( _( "%s cleared your editing claim on %s: %s" ), by, name, reason );
 }
 
 
@@ -177,9 +183,9 @@ std::vector<MDW_CLAIM_ACTION> MdwClaimActions( const MDW_LOCK_INFO& aLock )
 
     if( aLock.advisory )
     {
-        release.label = wxString::Format( _( "Release %s's Claim..." ), who );
+        release.label = wxString::Format( _( "Clear %s's Claim..." ), who );
         release.confirm =
-                wxString::Format( _( "Release %s's editing claim? %s will be told, with your reason." ), who, who );
+                wxString::Format( _( "Clear %s's editing claim? %s will be told, with your reason." ), who, who );
     }
     else
     {
