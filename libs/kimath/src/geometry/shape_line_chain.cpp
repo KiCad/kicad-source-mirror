@@ -158,33 +158,35 @@ Clipper2Lib::Path64 SHAPE_LINE_CHAIN::convertToClipper2( bool aRequiredOrientati
                                                      std::vector<CLIPPER_Z_VALUE>& aZValueBuffer,
                                                      std::vector<SHAPE_ARC>& aArcBuffer ) const
 {
-    Clipper2Lib::Path64 c_path;
-    SHAPE_LINE_CHAIN input;
-    bool             orientation = Area( false ) >= 0;
-    ssize_t          shape_offset = aArcBuffer.size();
+    auto emit =
+            [&]( const SHAPE_LINE_CHAIN& aInput ) -> Clipper2Lib::Path64
+            {
+                Clipper2Lib::Path64 c_path;
+                ssize_t             shape_offset = aArcBuffer.size();
+                int                 pointCount = aInput.PointCount();
 
-    if( orientation != aRequiredOrientation )
-        input = Reverse();
-    else
-        input = *this;
+                c_path.reserve( pointCount );
 
-    int pointCount = input.PointCount();
-    c_path.reserve( pointCount );
+                for( int i = 0; i < pointCount; i++ )
+                {
+                    const VECTOR2I& vertex = aInput.CPoint( i );
 
-    for( int i = 0; i < pointCount; i++ )
-    {
-        const VECTOR2I& vertex = input.CPoint( i );
+                    CLIPPER_Z_VALUE z_value( aInput.m_shapes[i], shape_offset );
+                    size_t          z_value_ptr = aZValueBuffer.size();
+                    aZValueBuffer.push_back( z_value );
 
-        CLIPPER_Z_VALUE z_value( input.m_shapes[i], shape_offset );
-        size_t          z_value_ptr = aZValueBuffer.size();
-        aZValueBuffer.push_back( z_value );
+                    c_path.emplace_back( vertex.x, vertex.y, z_value_ptr );
+                }
 
-        c_path.emplace_back( vertex.x, vertex.y, z_value_ptr );
-    }
+                aArcBuffer.insert( aArcBuffer.end(), aInput.m_arcs.begin(), aInput.m_arcs.end() );
 
-    aArcBuffer.insert( aArcBuffer.end(), input.m_arcs.begin(), input.m_arcs.end() );
+                return c_path;
+            };
 
-    return c_path;
+    if( ( Area( false ) >= 0 ) == aRequiredOrientation )
+        return emit( *this );
+
+    return emit( Reverse() );
 }
 
 
