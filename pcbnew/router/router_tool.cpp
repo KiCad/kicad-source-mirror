@@ -2618,7 +2618,8 @@ int ROUTER_TOOL::SpreadTracks( const TOOL_EVENT& aEvent )
             m_router->ClearWorld();
             loadTrackItems();
         }
-        else if( evt->Action() == TA_UNDO_REDO_POST || evt->Action() == TA_MODEL_CHANGE )
+        else if( evt->Action() == TA_UNDO_REDO_POST
+                 || ( evt->Action() == TA_MODEL_CHANGE && !isWorldInSync() ) )
         {
             m_router->SyncWorld();
             loadTrackItems();
@@ -2785,7 +2786,8 @@ int ROUTER_TOOL::MainLoop( const TOOL_EVENT& aEvent )
         {
             m_router->ClearWorld();
         }
-        else if( evt->Action() == TA_UNDO_REDO_POST || evt->Action() == TA_MODEL_CHANGE )
+        else if( evt->Action() == TA_UNDO_REDO_POST
+                 || ( evt->Action() == TA_MODEL_CHANGE && !isWorldInSync() ) )
         {
             m_router->SyncWorld();
         }
@@ -3255,7 +3257,8 @@ int ROUTER_TOOL::InlineDrag( const TOOL_EVENT& aEvent )
 
     // The PNS world may be stale if the board has been modified since the last sync (e.g. by
     // a Move operation). Sync it now so that FindItemByParent and joint lookups work correctly.
-    m_router->SyncWorld();
+    if( wasLocked || !isWorldInSync() )
+        m_router->SyncWorld();
 
     // The router moves a footprint through its pads, so one with none it can see is carried here
     std::vector<FOOTPRINT*> carriedFootprints;

@@ -2584,6 +2584,15 @@ void PNS_KICAD_IFACE_BASE::SyncWorld( PNS::NODE *aWorld )
 
     aWorld->SetRuleResolver( m_ruleResolver );
     aWorld->SetMaxClearance( worstClearance + m_ruleResolver->ClearanceEpsilon() );
+
+    m_boardConnectedCache.clear();
+    m_syncedTimeStamp = m_board->GetTimeStamp();
+}
+
+
+bool PNS_KICAD_IFACE_BASE::IsWorldInSync() const
+{
+    return m_world && m_board && m_syncedTimeStamp == m_board->GetTimeStamp();
 }
 
 
@@ -3111,7 +3120,15 @@ void PNS_KICAD_IFACE::Commit()
     m_removedItems.clear();
     m_replacementMap.clear();
 
+    // Footprints carry copper the router does not move with their pads
+    bool keepsSync = IsWorldInSync() && processedFootprints.empty();
+
     m_commit->Push( _( "Routing" ), m_commitFlags | SKIP_ENTERED_GROUP );
+
+    // The world already holds what was just pushed, so only side effects need a resync
+    if( keepsSync && !m_commit->PushStagedSideEffects() )
+        m_syncedTimeStamp = m_board->GetTimeStamp();
+
     m_commit = std::make_unique<BOARD_COMMIT>( m_tool );
 }
 

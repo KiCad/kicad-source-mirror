@@ -119,6 +119,12 @@ public:
 
     virtual PNS::NODE* GetWorld() const override { return m_world; };
 
+    /**
+     * @return true if the board has not changed since the world was synced from it, apart from
+     *         router commits the world already holds.
+     */
+    bool IsWorldInSync() const;
+
     BOARD* GetBoard() const { return m_board; }
 
     virtual EDA_UNITS GetUnits() const { return EDA_UNITS::MM; };
@@ -150,6 +156,7 @@ protected:
     PNS::NODE* m_world;
     BOARD*     m_board;
     int        m_startLayer; // The starting layer, in PNS layer coordinates
+    int        m_syncedTimeStamp = -1;
 
 private:
     const std::vector<BOARD_CONNECTED_ITEM*>& boardConnectedItems( BOARD_CONNECTED_ITEM* aItem ) const;

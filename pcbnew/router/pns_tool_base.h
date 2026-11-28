@@ -54,6 +54,9 @@ public:
     PNS_KICAD_IFACE* GetInterface() const;
 
 protected:
+    /// @return true if the router world matches the board and needs no resync.
+    bool isWorldInSync() const;
+
     bool checkSnap( ITEM* aItem );
 
     const VECTOR2I snapToItem( ITEM* aSnapToItem, const VECTOR2I& aP);

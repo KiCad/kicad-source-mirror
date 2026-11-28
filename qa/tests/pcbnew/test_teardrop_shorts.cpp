@@ -36,6 +36,9 @@
 #include <geometry/shape_poly_set.h>
 #include <teardrop/teardrop.h>
 #include <tool/tool_manager.h>
+#include <connectivity/connectivity_data.h>
+
+#include <algorithm>
 
 #include <map>
 #include <set>
@@ -218,4 +221,85 @@ BOOST_AUTO_TEST_CASE( TeardropsIgnoreTrackOrder )
     board->BuildConnectivity();
 
     BOOST_CHECK( rebuild() == before );
+}
+
+
+BOOST_AUTO_TEST_CASE( CommitReportsTeardropSideEffects )
+{
+    SETTINGS_MANAGER       settingsManager;
+    std::unique_ptr<BOARD> board;
+
+    KI_TEST::LoadBoard( settingsManager, "teardrop_spike", board );
+    board->BuildConnectivity();
+
+    TOOL_MANAGER toolMgr;
+    toolMgr.SetEnvironment( board.get(), nullptr, nullptr, nullptr, nullptr );
+    toolMgr.RegisterTool( new KI_TEST::DUMMY_TOOL() );
+
+    auto countTeardrops =
+            [&]()
+            {
+                return std::count_if( board->Zones().begin(), board->Zones().end(),
+                                      []( ZONE* aZone )
+                                      {
+                                          return aZone->IsTeardropArea();
+                                      } );
+            };
+
+    PCB_TRACK* track = nullptr;
+
+    for( PCB_TRACK* candidate : board->Tracks() )
+    {
+        std::vector<PAD*>     pads;
+        std::vector<PCB_VIA*> vias;
+
+        if( candidate->Type() == PCB_TRACE_T )
+            board->GetConnectivity()->GetConnectedPadsAndVias( candidate, &pads, &vias );
+
+        if( !pads.empty() || !vias.empty() )
+            track = candidate;
+    }
+
+    BOOST_REQUIRE( track );
+
+    const auto teardropCount = countTeardrops();
+    BOOST_REQUIRE( teardropCount > 0 );
+
+    // Touching the track refits its teardrops, which the router must resync for
+    {
+        BOARD_COMMIT commit( &toolMgr, true, false );
+        commit.Modify( track );
+        commit.Push( wxT( "Touch track" ), SKIP_UNDO );
+
+        BOOST_CHECK( commit.PushStagedSideEffects() );
+        BOOST_CHECK( countTeardrops() > 0 );
+    }
+
+    for( PCB_TRACK* item : board->Tracks() )
+        item->GetTeardropParams().m_Enabled = false;
+
+    for( FOOTPRINT* footprint : board->Footprints() )
+    {
+        for( PAD* pad : footprint->Pads() )
+            pad->GetTeardropParams().m_Enabled = false;
+    }
+
+    for( ZONE* zone : std::vector<ZONE*>( board->Zones().begin(), board->Zones().end() ) )
+    {
+        if( zone->IsTeardropArea() )
+        {
+            board->Remove( zone );
+            delete zone;
+        }
+    }
+
+    board->BuildConnectivity();
+
+    {
+        BOARD_COMMIT commit( &toolMgr, true, false );
+        commit.Modify( track );
+        commit.Push( wxT( "Touch track" ), SKIP_UNDO );
+
+        BOOST_CHECK( !commit.PushStagedSideEffects() );
+    }
 }

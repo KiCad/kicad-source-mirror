@@ -79,6 +79,12 @@ public:
 
     virtual EDA_ITEM* ResolveItem( KIID& aID ) override;
 
+    /**
+     * @return true if the last Push() staged changes of its own, such as teardrops or nets
+     *         propagated by connectivity, beyond the ones its caller made.
+     */
+    bool PushStagedSideEffects() const { return m_pushStagedSideEffects; }
+
     static EDA_ITEM* MakeImage( EDA_ITEM* aItem );
 
 protected:
@@ -94,4 +100,5 @@ private:
     TOOL_MANAGER*  m_toolMgr;
     bool           m_isBoardEditor;
     bool           m_isFootprintEditor;
+    bool           m_pushStagedSideEffects = false;
 };

@@ -248,6 +248,8 @@ void BOARD_COMMIT::Push( const wxString& aMessage, int aCommitFlags )
     std::vector<ZONE*>*      staleZones = nullptr;
     std::vector<BOX2I>       staleRuleAreas;
 
+    m_pushStagedSideEffects = false;
+
     if( Empty() )
         return;
 
@@ -266,8 +268,9 @@ void BOARD_COMMIT::Push( const wxString& aMessage, int aCommitFlags )
         return;
     }
 
-    bool containsDrillMap = false;
-    bool containsGeneratedTable = false;
+    const size_t callerEntryCount = m_entries.size();
+    bool         containsDrillMap = false;
+    bool         containsGeneratedTable = false;
 
     for( const COMMIT_LINE& entry : m_entries )
     {
@@ -897,6 +900,7 @@ void BOARD_COMMIT::Push( const wxString& aMessage, int aCommitFlags )
     if( containsDrillMap && frame )
         frame->RefreshDrillSymbols( KIGFX::LAYERS | KIGFX::GEOMETRY | KIGFX::REPAINT );
 
+    m_pushStagedSideEffects = m_entries.size() != callerEntryCount;
     clear();
 }
 

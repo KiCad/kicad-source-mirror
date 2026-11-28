@@ -75,6 +75,12 @@ TOOL_BASE::~TOOL_BASE()
 }
 
 
+bool TOOL_BASE::isWorldInSync() const
+{
+    return m_router && m_router->GetWorld() && m_iface && m_iface->IsWorldInSync();
+}
+
+
 void TOOL_BASE::Reset( RESET_REASON aReason )
 {
     delete m_gridHelper;
