@@ -84,26 +84,37 @@ bool TOOL_BASE::isWorldInSync() const
 void TOOL_BASE::Reset( RESET_REASON aReason )
 {
     delete m_gridHelper;
-    delete m_router;
-    delete m_iface; // Delete after m_router because PNS::NODE dtor needs m_ruleResolver
+    m_gridHelper = nullptr;
 
-    if( aReason == RESET_REASON::SHUTDOWN )
+    // Rebuilding the world from a large board is the bulk of starting to route, so an unchanged
+    // board keeps the world of the last session
+    bool reuseWorld = aReason == RESET_REASON::RUN && m_worldReusable && m_iface && m_router
+                      && m_iface->GetBoard() == board() && !m_router->RoutingInProgress() && isWorldInSync();
+
+    if( !reuseWorld )
     {
-        m_gridHelper = nullptr;
+        delete m_router;
+        delete m_iface; // Delete after m_router because PNS::NODE dtor needs m_ruleResolver
         m_router = nullptr;
         m_iface = nullptr;
-        return;
     }
 
-    m_iface = new PNS_KICAD_IFACE;
-    m_iface->SetBoard( board() );
-    m_iface->SetView( getView() );
-    m_iface->SetHostTool( this );
+    if( aReason == RESET_REASON::SHUTDOWN )
+        return;
 
-    m_router = new ROUTER;
-    m_router->SetInterface( m_iface );
-    m_router->ClearWorld();
-    m_router->SyncWorld();
+    if( !reuseWorld )
+    {
+        m_iface = new PNS_KICAD_IFACE;
+        m_iface->SetBoard( board() );
+        m_iface->SetView( getView() );
+        m_iface->SetHostTool( this );
+
+        m_router = new ROUTER;
+        m_router->SetInterface( m_iface );
+        m_router->ClearWorld();
+        m_router->SyncWorld();
+        m_worldReusable = true;
+    }
 
     m_router->UpdateSizes( m_savedSizes );
 

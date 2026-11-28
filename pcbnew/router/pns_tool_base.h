@@ -57,6 +57,9 @@ protected:
     /// @return true if the router world matches the board and needs no resync.
     bool isWorldInSync() const;
 
+    /// Make the next Reset() rebuild the world even if the board looks unchanged.
+    void invalidateWorld() { m_worldReusable = false; }
+
     bool checkSnap( ITEM* aItem );
 
     const VECTOR2I snapToItem( ITEM* aSnapToItem, const VECTOR2I& aP);
@@ -79,6 +82,8 @@ protected:
     ITEM*            m_startItem;
     VECTOR2I         m_startSnapPoint;
     std::set<int>    m_startHighlightNetcodes; // The set of nets highlighted before routing
+
+    bool             m_worldReusable = false;
 
     ITEM*            m_endItem;
     VECTOR2I         m_endSnapPoint;

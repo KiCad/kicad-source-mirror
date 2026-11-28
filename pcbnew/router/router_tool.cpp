@@ -801,6 +801,8 @@ void ROUTER_TOOL::Reset( RESET_REASON aReason )
 {
     if( aReason == RUN )
         TOOL_BASE::Reset( aReason );
+    else
+        invalidateWorld();
 }
 
 // Saves the complete event log and the dump of the PCB, allowing us to
