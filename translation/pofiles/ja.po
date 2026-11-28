@@ -16,7 +16,7 @@ msgstr ""
 "Project-Id-Version: kicad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:00-0700\n"
-"PO-Revision-Date: 2026-11-28 20:53+0000\n"
+"PO-Revision-Date: 2026-11-28 23:23+0000\n"
 "Last-Translator: 2tama3 <2tama3@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/kicad/v10/ja/>\n"
 "Language: ja\n"
@@ -47358,11 +47358,11 @@ msgstr "パッドはスルーホール パッドではありません。接続�
 #: pcbnew/drc/drc_engine.cpp:1137
 #, c-format
 msgid "Net tie on %s; clearance: 0."
-msgstr "%s でシート タイトルを上書き; クリアランス: 0."
+msgstr "%s のネットタイ; クリアランス: 0."
 
 #: pcbnew/drc/drc_engine.cpp:1140
 msgid "net tie"
-msgstr "シート タイトル"
+msgstr "ネットタイ"
 
 #: pcbnew/drc/drc_engine.cpp:1167 pcbnew/drc/drc_engine.cpp:1177
 #, c-format
