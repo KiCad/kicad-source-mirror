@@ -35,6 +35,12 @@
 
 namespace PNS {
 
+// Margin clusters stay under about 1500 items on dense boards, while a joined BGA field passes 6000
+static constexpr size_t MaxMarginClusterItems = 2048;
+
+// A negative override hands collision checks back to the rule clearance
+static constexpr int RuleClearanceOverride = -1;
+
 void WALKAROUND::SetCollisionFilter( COLLISION_FILTER_FUNC aFilter )
 {
     m_collisionFilter = aFilter;
@@ -154,7 +160,27 @@ bool WALKAROUND::singleStep()
 
         if( m_useClustering )
         {
-            pendingClusters[ i ] = topo.AssembleCluster( obstacle->m_item, line.Layer(), 0.0, line.Net(), clusterMargin );
+            // In dense pad fields the margin joins whole BGAs into one cluster, and walking its
+            // thousands of hulls on every step freezes routing. Rule clearance keeps them local
+            bool overflows = m_overflowObstacles.count( obstacle->m_item );
+
+            if( !overflows )
+            {
+                pendingClusters[ i ] = topo.AssembleCluster( obstacle->m_item, line.Layer(), 0.0, line.Net(),
+                                                             clusterMargin, MaxMarginClusterItems );
+
+                if( pendingClusters[ i ].m_truncated )
+                {
+                    overflows = true;
+                    m_overflowObstacles.insert( obstacle->m_item );
+                }
+            }
+
+            if( overflows )
+            {
+                pendingClusters[ i ] = topo.AssembleCluster( obstacle->m_item, line.Layer(), 0.0, line.Net(),
+                                                             RuleClearanceOverride );
+            }
         }
         else
         {
@@ -368,6 +394,7 @@ const WALKAROUND::RESULT WALKAROUND::Route( const LINE& aInitialPath )
     start( aInitialPath );
 
     m_processedItems.clear();
+    m_overflowObstacles.clear();
 
     PNS_DBG( Dbg(), AddItem, &aInitialPath, WHITE, 10000, wxT( "initial-path" ) );
 

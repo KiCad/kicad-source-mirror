@@ -1234,7 +1234,9 @@ bool clusterOrderTieLess( const ITEM* aA, const ITEM* aB )
 } // namespace
 
 
-const TOPOLOGY::CLUSTER TOPOLOGY::AssembleCluster( ITEM* aStart, int aLayer, double aAreaExpansionLimit, NET_HANDLE aExcludedNet, int aOverrideClearance )
+const TOPOLOGY::CLUSTER TOPOLOGY::AssembleCluster( ITEM* aStart, int aLayer, double aAreaExpansionLimit,
+                                                  NET_HANDLE aExcludedNet, int aOverrideClearance,
+                                                  size_t aMaxItems )
 {
     CLUSTER cluster;
     std::deque<ITEM*> pending;
@@ -1337,6 +1339,12 @@ const TOPOLOGY::CLUSTER TOPOLOGY::AssembleCluster( ITEM* aStart, int aLayer, dou
                 processed.insert( obs.m_item );
                 cluster.m_items.push_back( obs.m_item );
                 pending.push_back( obs.m_item );
+
+                if( aMaxItems && cluster.m_items.size() > aMaxItems )
+                {
+                    cluster.m_truncated = true;
+                    return cluster;
+                }
             }
         }
     }
