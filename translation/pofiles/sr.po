@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: KiCad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:00-0700\n"
-"PO-Revision-Date: 2026-11-28 11:52+0000\n"
+"PO-Revision-Date: 2026-11-28 20:53+0000\n"
 "Last-Translator: Damjan <damjan_prerad@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Serbian <https://hosted.weblate.org/projects/kicad/v10/sr/>\n"
 "Language: sr\n"
@@ -2374,9 +2374,9 @@ msgid "Board file '%s' could not be saved as design block at '%s'."
 msgstr "Фајл плоче '%s' не може да се сачува као design block у '%s'."
 
 #: common/design_block_io.cpp:493
-#, fuzzy, c-format
+#, c-format
 msgid "Cannot save design block metadata '%s': %s"
-msgstr "Неуспешно чување библиотеке дизајн блока '%s'."
+msgstr "Није могуће сачувати метаподатке блока дизајна „%s“: %s"
 
 #: common/design_block_io.cpp:505
 #, c-format
@@ -8175,9 +8175,9 @@ msgid "Rebase commit failed: %s"
 msgstr "Грешка у ребазирању комита: %s"
 
 #: common/git/libgit_backend.cpp:1631
-#, fuzzy, c-format
+#, c-format
 msgid "Rebase failed: %s"
-msgstr "Грешка у ребазирању на крају: %s"
+msgstr "Неуспјешно поновно заснивање: %s"
 
 #: common/git/libgit_backend.cpp:1639
 #, c-format
@@ -9598,14 +9598,13 @@ msgid "Restore Failed"
 msgstr "Враћање није успело"
 
 #: common/local_history.cpp:2401
-#, fuzzy, c-format
+#, c-format
 msgid "Restore the project to the version from %s?"
-msgstr "Архивирати све пројектне фајлове"
+msgstr "Да ли желиш да вратиш пројекат на верзију од %s?"
 
 #: common/local_history.cpp:2403
-#, fuzzy
 msgid "Restore Version"
-msgstr "Очекује се \"%s\""
+msgstr "Врати верзију"
 
 #: common/local_history.cpp:2406
 msgid ""
@@ -10152,9 +10151,9 @@ msgid "Line length exceeded"
 msgstr "Дужина линије прекорачена"
 
 #: common/richio.cpp:649
-#, fuzzy, c-format
+#, c-format
 msgid "Cannot flush '%s' to disk: %s"
-msgstr "Немогуће сачувати фајл %s."
+msgstr "Није могуће уписати „%s“ на диск: %s"
 
 #: common/richio.cpp:656
 #, c-format
@@ -10162,9 +10161,9 @@ msgid "Cannot close '%s': %s"
 msgstr "Није могуће затворити „%s“: %s"
 
 #: common/richio.cpp:728
-#, fuzzy, c-format
+#, c-format
 msgid "Write failed to '%s': %s"
-msgstr "Грешка у старту приликом ребазирања: %s"
+msgstr "Уписивање у „%s“ није успјело: %s"
 
 #: common/settings/bom_settings.cpp:126
 msgid "Default Editing"
@@ -11965,18 +11964,18 @@ msgid "Restore Defaults"
 msgstr "Врати на подразумевано"
 
 #: common/widgets/widget_hotkey_list.cpp:510
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "'%s' is already assigned to '%s' in section '%s'. Both bindings are kept, "
 "but only one runs per key press. Continue?"
 msgstr ""
-"\"%s\" је већ додељено \"%s\" у одељку \"%s\". Да ли си сигуран да желиш да "
-"промениш доделу?"
+"„%s“ је већ додијељена команди „%s“ у одјељку „%s“. Обје додјеле ће бити "
+"задржане, али ће се при сваком притиску тастера извршити само једна. Желиш "
+"ли да наставиш?"
 
 #: common/widgets/widget_hotkey_list.cpp:516
-#, fuzzy
 msgid "Hotkey conflict"
-msgstr "Листа активних тастера"
+msgstr "Сукоб пречица на тастатури"
 
 #: common/widgets/widget_hotkey_list.cpp:529
 msgid "Command"
@@ -18382,7 +18381,6 @@ msgid "Sheet background:"
 msgstr "Позадина листа:"
 
 #: eeschema/dialogs/panel_eeschema_editing_options_base.cpp:115
-#, fuzzy
 msgid "Power Symbols:"
 msgstr "Симболи напајања:"
 
@@ -20045,7 +20043,6 @@ msgstr "Подразумеване јединице:"
 
 #: eeschema/import_gfx/dialog_import_gfx_sch_base.h:76
 #: pcbnew/import_gfx/dialog_import_graphics_base.h:84
-#, fuzzy
 msgid "Import Vector Graphics File"
 msgstr "Увези датотеку векторске графике"
 
@@ -20056,19 +20053,16 @@ msgstr "Јединица %s"
 
 #: eeschema/lib_symbol.cpp:957 eeschema/sch_label.cpp:871
 #: eeschema/sch_sheet.cpp:290 eeschema/sch_symbol.cpp:2067
-#, fuzzy
 msgid "Excluded from BOM"
 msgstr "Искључено из BOM-а"
 
 #: eeschema/lib_symbol.cpp:962 eeschema/sch_label.cpp:884
 #: eeschema/sch_sheet.cpp:299 eeschema/sch_symbol.cpp:2076
-#, fuzzy
 msgid "Excluded from board"
 msgstr "Искључено са плоче"
 
 #: eeschema/lib_symbol.cpp:967 eeschema/sch_label.cpp:897
 #: eeschema/sch_sheet.cpp:308 eeschema/sch_symbol.cpp:2085
-#, fuzzy
 msgid "Excluded from simulation"
 msgstr "Искључено из симулације"
 
@@ -21257,9 +21251,9 @@ msgid "Port %s has no connections."
 msgstr "Порт %s нема веза."
 
 #: eeschema/sch_io/altium/sch_io_altium.cpp:4627
-#, fuzzy, c-format
+#, c-format
 msgid "Embedded file %s not found in storage."
-msgstr "Попуњавање зона"
+msgstr "Уграђена датотека %s није пронађена у складишту."
 
 #: eeschema/sch_io/altium/sch_io_altium.cpp:4644
 #: eeschema/sch_io/altium/sch_io_altium.cpp:4663
@@ -21268,9 +21262,9 @@ msgid "Error reading image %s."
 msgstr "Грешка у учитавању слике %s."
 
 #: eeschema/sch_io/altium/sch_io_altium.cpp:4656
-#, fuzzy, c-format
+#, c-format
 msgid "File not found %s."
-msgstr "Фајл није пронађен."
+msgstr "Фајл није пронађен %s."
 
 #: eeschema/sch_io/altium/sch_io_altium.cpp:5470
 #, c-format
@@ -21608,7 +21602,6 @@ msgid "Could not find '%s' in the imported library."
 msgstr "Није могуће пронаћи '%s' у увезеној библиотеци."
 
 #: eeschema/sch_io/eagle/sch_io_eagle.h:89
-#, fuzzy
 msgid "Eagle XML schematic files"
 msgstr "Eagle XML датотеке шема"
 
@@ -21772,7 +21765,6 @@ msgstr "KiCad датотеке HTTP библиотека"
 #: pcbnew/pcb_io/kicad_legacy/pcb_io_kicad_legacy.cpp:505
 #: pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.cpp:3151
 #: pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr_parser.cpp:159
-#, fuzzy
 msgid "Open canceled by user."
 msgstr "Корисник је отказао отварање."
 
@@ -25374,7 +25366,6 @@ msgstr "Симбол као SVG..."
 
 #: eeschema/symbol_editor/menubar_symbol_editor.cpp:88
 #: eeschema/symbol_editor/symbol_edit_frame.cpp:120
-#, fuzzy
 msgid "Library Editor"
 msgstr "Уређивач библиотека"
 
@@ -25516,22 +25507,18 @@ msgid "[from schematic]"
 msgstr "[из шеме]"
 
 #: eeschema/symbol_editor/symbol_editor.cpp:79
-#, fuzzy
 msgid "[Read Only Library]"
 msgstr "[библиотека само за читање]"
 
 #: eeschema/symbol_editor/symbol_editor.cpp:83
-#, fuzzy
 msgid "[no symbol loaded]"
 msgstr "[није учитан ниједан симбол]"
 
 #: eeschema/symbol_editor/symbol_editor.cpp:96
-#, fuzzy
 msgid "Select Symbol Library"
 msgstr "Изабери библиотеку симбола"
 
 #: eeschema/symbol_editor/symbol_editor.cpp:96
-#, fuzzy
 msgid "Library:"
 msgstr "Библиотека:"
 
@@ -25562,7 +25549,6 @@ msgid "The current symbol has been modified.  Save changes?"
 msgstr "Тренутни симбол је измењен. Сачувати промене?"
 
 #: eeschema/symbol_editor/symbol_editor.cpp:355
-#, fuzzy
 msgid "Create symbol in library:"
 msgstr "Направи симбол у библиотеци:"
 
@@ -26511,9 +26497,8 @@ msgid "Save selected group to linked design block"
 msgstr "Сачувај изабрану групу у повезани блок дизајна"
 
 #: eeschema/tools/sch_actions.cpp:520
-#, fuzzy
 msgid "Place No Connect Flags"
-msgstr "Додај поље"
+msgstr "Постави ознаке за неповезане изводе"
 
 #: eeschema/tools/sch_actions.cpp:531
 msgid "Place Junctions"
@@ -27640,9 +27625,9 @@ msgstr "Захтевана јединица је већ постављена."
 #: eeschema/tools/sch_editor_control.cpp:3426
 #: eeschema/tools/sch_editor_control.cpp:3473 pcbnew/tools/pcb_control.cpp:1432
 #: pcbnew/tools/pcb_control.cpp:1867 pcbnew/tools/pcb_control.cpp:1923
-#, fuzzy, c-format
+#, c-format
 msgid "Could not find design block %s."
-msgstr "Отвори"
+msgstr "Није могуће пронаћи блок дизајна %s."
 
 #: eeschema/tools/sch_drawing_tools.cpp:819
 msgid "Design block has no schematic to place."
@@ -27740,15 +27725,14 @@ msgstr "Додај пин листа"
 
 #: eeschema/tools/sch_drawing_tools.cpp:2688
 #: eeschema/tools/symbol_editor_drawing_tools.cpp:502
-#, fuzzy
 msgid "Add Text Box"
-msgstr "Додај текст"
+msgstr "Додај оквир за текст"
 
 #: eeschema/tools/sch_drawing_tools.cpp:2697
 #: eeschema/tools/symbol_editor_drawing_tools.cpp:508
-#, fuzzy, c-format
+#, c-format
 msgid "Add %s"
-msgstr "Додај"
+msgstr "Додај %s"
 
 #: eeschema/tools/sch_drawing_tools.cpp:2763
 #, c-format
@@ -27764,14 +27748,12 @@ msgid "Press <ESC> to cancel sheet creation."
 msgstr "Притисни <ESC> да откажеш креирање листа."
 
 #: eeschema/tools/sch_drawing_tools.cpp:3678
-#, fuzzy
 msgid "Modify sheet pin"
-msgstr "Име:"
+msgstr "Измени извод хијерархијског листа"
 
 #: eeschema/tools/sch_drawing_tools.cpp:3684
-#, fuzzy
 msgid "Modify schematic item"
-msgstr "Додјела шеме"
+msgstr "Измени елемент електричне шеме"
 
 #: eeschema/tools/sch_drawing_tools.cpp:3860
 msgid "Auto-place Sheet Pins"
@@ -28318,9 +28300,9 @@ msgid "All pins must be at the same location"
 msgstr "Сви пинови морају бити на истој локацији"
 
 #: eeschema/tools/symbol_editor_edit_tool.cpp:1401
-#, fuzzy, c-format
+#, c-format
 msgid "Convert %zu Stacked Pins to '%s'"
-msgstr "Повежи %s пин %s до %s."
+msgstr "Претвори %zu наслаганих извода у „%s“"
 
 #: eeschema/tools/symbol_editor_edit_tool.cpp:1423
 msgid "Select a single pin with stacked notation to explode"
@@ -28432,9 +28414,8 @@ msgid "Enter page number for sheet path %s"
 msgstr "Унесите број странице за путању листа %s"
 
 #: eeschema/widgets/hierarchy_pane.cpp:755
-#, fuzzy
 msgid "Renaming sheet"
-msgstr "Опције цртања"
+msgstr "Преименовање листа"
 
 #: eeschema/widgets/hierarchy_pane.cpp:846
 #, c-format
@@ -58871,27 +58852,22 @@ msgstr ""
 "Те ставке нису могле да се налепе.\n"
 
 #: pcbnew/tools/pcb_control.cpp:1210
-#, fuzzy
 msgid "Paste Text"
 msgstr "Налепи текст"
 
 #: pcbnew/tools/pcb_control.cpp:1379
-#, fuzzy
 msgid "Invalid clipboard contents"
 msgstr "Неисправан садржај клипборда"
 
 #: pcbnew/tools/pcb_control.cpp:1439
-#, fuzzy
 msgid "Design block has no layout to place."
 msgstr "Блок дизајна нема размештај за постављање."
 
 #: pcbnew/tools/pcb_control.cpp:1497
-#, fuzzy
 msgid "No groups with a linked design block are selected."
 msgstr "Нема изабраних група са повезаним блоком дизајна."
 
 #: pcbnew/tools/pcb_control.cpp:1522 pcbnew/tools/pcb_selection_tool.cpp:4639
-#, fuzzy
 msgid ""
 "Selection contains locked items. Enable 'Override locks' to operate on them."
 msgstr ""
@@ -58899,7 +58875,6 @@ msgstr ""
 "радили са њима."
 
 #: pcbnew/tools/pcb_control.cpp:1546
-#, fuzzy
 msgid "Applying Design Block Layouts"
 msgstr "Примена размештаја блокова дизајна"
 
@@ -58933,12 +58908,11 @@ msgid "layout copy failed"
 msgstr "Немогуће копирати датотеку \"%s\"."
 
 #: pcbnew/tools/pcb_control.cpp:1761
-#, c-format, fuzzy
+#, c-format
 msgid "Applying layout to group %zu of %zu..."
 msgstr "Примена размештаја на групу %zu од %zu..."
 
 #: pcbnew/tools/pcb_control.cpp:1784
-#, fuzzy
 msgid "Apply design block layout cancelled."
 msgstr "Примена размештаја блока дизајна је отказана."
 
@@ -58948,64 +58922,57 @@ msgid "Apply design block layout to %d group(s)"
 msgstr "Прекид"
 
 #: pcbnew/tools/pcb_control.cpp:1793
-#, fuzzy
 msgid "Copied copper has no net assigned. Assign nets to connect it."
 msgstr ""
 "Копираном бакру није додељена мрежа. Доделите мреже да бисте га повезали."
 
 #: pcbnew/tools/pcb_control.cpp:1805
-#, fuzzy, c-format
+#, c-format
 msgid "Applied design block layout to %d of %d group(s)."
 msgstr "Размештај блока дизајна је примењен на %d од %d група."
 
 #: pcbnew/tools/pcb_control.cpp:1812
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "Skipped %d selected item(s) that are not groups linked to a design block."
 msgstr ""
 "Прескочено је %d изабраних ставки које нису групе повезане са блоком дизајна."
 
 #: pcbnew/tools/pcb_control.cpp:1820
-#, fuzzy
 msgid "The following groups could not be processed:"
 msgstr "Следеће групе нису могле да се обраде:"
 
 #: pcbnew/tools/pcb_control.cpp:1824
-#, fuzzy
 msgid "(unnamed group)"
 msgstr "(неименована група)"
 
 #: pcbnew/tools/pcb_control.cpp:1875
-#, fuzzy, c-format
+#, c-format
 msgid "Design block %s does not have a board file."
 msgstr "Блок дизајна %s нема датотеку плоче."
 
 #: pcbnew/tools/pcb_control.cpp:2175
-#, fuzzy
 msgid "Error loading board."
 msgstr "Грешка при учитавању плоче."
 
 #: pcbnew/tools/pcb_control.cpp:2232
-#, c-format, fuzzy
+#, c-format
 msgid "Board changed from %d to %d copper layers, stackup updated."
 msgstr ""
 "Плоча је промењена са %d на %d бакарних слојева, структура слојева је "
 "ажурирана."
 
 #: pcbnew/tools/pcb_control.cpp:2309
-#, fuzzy
 msgid "Append Board"
 msgstr "Додај плочу"
 
 #: pcbnew/tools/pcb_control.cpp:2380
-#, fuzzy
 msgid "Active Layer"
 msgstr "Активни слој"
 
 #: pcbnew/tools/pcb_control.cpp:2381 pcbnew/widgets/appearance_controls.cpp:385
 #: pcbnew/widgets/appearance_controls_base.cpp:165
 #: pcbnew/zone_manager/dialog_zone_manager.cpp:89
-#, fuzzy
 msgid "All Layers"
 msgstr "Сви слојеви"
 
@@ -59014,113 +58981,93 @@ msgid "Object Snapping"
 msgstr "Привлачење за објекте"
 
 #: pcbnew/tools/pcb_control.cpp:2469
-#, fuzzy, c-format
+#, c-format
 msgid "DP Gap Constraints: %s"
-msgstr "Ограничења размака ДП: %s"
+msgstr "Ограничења размака диференцијалног пара: %s"
 
 #: pcbnew/tools/pcb_control.cpp:2513
-#, fuzzy
 msgid "Resolved Clearance"
 msgstr "Разрешено растојање"
 
 #: pcbnew/tools/pcb_control.cpp:2524
-#, fuzzy
 msgid "Actual Clearance"
 msgstr "Стварно растојање"
 
 #: pcbnew/tools/pcb_control.cpp:2567
-#, fuzzy
 msgid "Resolved Hole Clearance"
 msgstr "Разрешено растојање отвора"
 
 #: pcbnew/tools/pcb_control.cpp:2572
-#, fuzzy
 msgid "Actual Hole Clearance"
 msgstr "Стварно растојање отвора"
 
 #: pcbnew/tools/pcb_control.cpp:2607
-#, fuzzy
 msgid "Resolved Edge Clearance"
 msgstr "Разрешено растојање од ивице"
 
 #: pcbnew/tools/pcb_control.cpp:2612
-#, fuzzy
 msgid "Resolved Margin Clearance"
 msgstr "Разрешено растојање маргине"
 
 #: pcbnew/tools/pcb_control.cpp:2669
-#, fuzzy
 msgid "Pad Size"
 msgstr "Величина пада"
 
 #: pcbnew/tools/pcb_control.cpp:2701
-#, fuzzy
 msgid "Selected Items"
 msgstr "Изабране ставке"
 
 #: pcbnew/tools/pcb_control.cpp:2787
-#, fuzzy
 msgid "Selected 2D Length"
 msgstr "Изабрана 2D дужина"
 
 #: pcbnew/tools/pcb_control.cpp:2876
-#, fuzzy
 msgid "Selected 2D Copper Area"
 msgstr "Изабрана 2D површина бакра"
 
 #: pcbnew/tools/pcb_control.cpp:2878
-#, fuzzy
 msgid "Selected 2D Area"
 msgstr "Изабрана 2D површина"
 
 #: pcbnew/tools/pcb_control.cpp:2880
-#, fuzzy
 msgid "Selected 2D Total Area"
 msgstr "Изабрана укупна 2D површина"
 
 #: pcbnew/tools/pcb_control.cpp:2938
-#, fuzzy
 msgid "Place Board Characteristics"
 msgstr "Постави карактеристике плоче"
 
 #: pcbnew/tools/pcb_control.cpp:2958
-#, fuzzy
 msgid "Place Board Stackup Table"
 msgstr "Постави табелу структуре слојева"
 
 #: pcbnew/tools/pcb_control.cpp:3089
-#, fuzzy
 msgid "Embed 3D Models"
 msgstr "Угради 3D моделе"
 
 #: pcbnew/tools/pcb_control.cpp:3090
-#, c-format, fuzzy
+#, c-format
 msgid "%d 3D model(s) successfully embedded."
 msgstr "Успешно је уграђено %d 3D модела."
 
 #: pcbnew/tools/pcb_group_tool.cpp:58
-#, fuzzy
 msgid ""
 "Footprint items cannot be grouped separately from their parent footprint."
 msgstr "Ставке отиска не могу се груписати одвојено од свог матичног отиска."
 
 #: pcbnew/tools/pcb_point_editor.cpp:2750
-#, fuzzy
 msgid "Resize Table Cells"
 msgstr "Промени величину ћелија табеле"
 
 #: pcbnew/tools/pcb_point_editor.cpp:2882
-#, fuzzy
 msgid "Move Midpoint to Location"
 msgstr "Помери средишњу тачку на локацију"
 
 #: pcbnew/tools/pcb_point_editor.cpp:2883
-#, fuzzy
 msgid "Move Midpoint"
 msgstr "Помери средишњу тачку"
 
 #: pcbnew/tools/pcb_point_editor.cpp:2887
-#, fuzzy
 msgid "Move Corner to Location"
 msgstr "Помери угао на локацију"
 
@@ -59129,37 +59076,30 @@ msgid "Move Corner"
 msgstr "Помјери угао"
 
 #: pcbnew/tools/pcb_point_editor.cpp:3304
-#, fuzzy
 msgid "Add Zone Corner"
 msgstr "Додај угао зоне"
 
 #: pcbnew/tools/pcb_point_editor.cpp:3327
-#, fuzzy
 msgid "Split Segment"
 msgstr "Подели сегмент"
 
 #: pcbnew/tools/pcb_point_editor.cpp:3348
-#, fuzzy
 msgid "Split Arc"
 msgstr "Подели лук"
 
 #: pcbnew/tools/pcb_point_editor.cpp:3425
-#, fuzzy
 msgid "Remove Zone Corner"
 msgstr "Уклони угао зоне"
 
 #: pcbnew/tools/pcb_point_editor.cpp:3427
-#, fuzzy
 msgid "Remove Polygon Corner"
 msgstr "Уклони угао полигона"
 
 #: pcbnew/tools/pcb_point_editor.cpp:3523
-#, fuzzy
 msgid "Break Zone Corner"
 msgstr "Прекини угао зоне"
 
 #: pcbnew/tools/pcb_point_editor.cpp:3525
-#, fuzzy
 msgid "Break Polygon Corner"
 msgstr "Прекини угао полигона"
 
@@ -59168,47 +59108,38 @@ msgid "Select"
 msgstr "Изабери"
 
 #: pcbnew/tools/pcb_selection_tool.cpp:2064
-#, fuzzy
 msgid "Select/Expand Connection..."
 msgstr "Изабери/прошири везу..."
 
 #: pcbnew/tools/position_relative_tool.cpp:240
-#, fuzzy
 msgid "Select the reference point on the item to move."
 msgstr "Изаберите референтну тачку на ставци коју померате."
 
 #: pcbnew/tools/position_relative_tool.cpp:246
-#, fuzzy
 msgid "Select the point to define the new offset from."
 msgstr "Изаберите тачку од које се одређује нови померај."
 
 #: pcbnew/tools/position_relative_tool.cpp:271
-#, fuzzy
 msgid "Set Relative Position Interactively"
 msgstr "Интерактивно постави релативни положај"
 
 #: pcbnew/tools/position_relative_tool.cpp:461
-#, fuzzy
 msgid "Position Relative"
 msgstr "Положај у односу на"
 
 #: pcbnew/tools/zone_create_helper.cpp:211
-#, fuzzy
 msgid "Add Zone Cutout"
 msgstr "Додај исечак у зони"
 
 #: pcbnew/tools/zone_create_helper.cpp:243
-#, fuzzy
 msgid "Draw Zone"
 msgstr "Нацртај зону"
 
 #: pcbnew/tools/zone_create_helper.cpp:265
-#, fuzzy
 msgid "Draw Polygon"
 msgstr "Нацртај полигон"
 
 #: pcbnew/tools/zone_filler_tool.cpp:90
-#, fuzzy
 msgid "Check Zones"
 msgstr "Провери зоне"
 
@@ -59218,17 +59149,14 @@ msgid "Fill Zone(s)"
 msgstr "Попуњавање зона"
 
 #: pcbnew/tools/zone_filler_tool.cpp:147 pcbnew/tools/zone_filler_tool.cpp:240
-#, fuzzy
 msgid "Show DRC rules"
 msgstr "Прикажи DRC правила"
 
 #: pcbnew/tools/zone_filler_tool.cpp:153 pcbnew/tools/zone_filler_tool.cpp:246
-#, fuzzy
 msgid "Rules"
 msgstr "Правила"
 
 #: pcbnew/tools/zone_filler_tool.cpp:159 pcbnew/tools/zone_filler_tool.cpp:252
-#, fuzzy
 msgid "Zone fills may be inaccurate.  DRC rules contain errors."
 msgstr "Попуне зона могу бити непрецизне.  DRC правила садрже грешке."
 
@@ -59238,18 +59166,15 @@ msgid "Refill %d Zones"
 msgstr "Поновно попуњавање %d зона"
 
 #: pcbnew/tools/zone_filler_tool.cpp:275
-#, fuzzy
 msgid "Auto-fill Zone(s)"
 msgstr "Аутоматски попуни зоне"
 
 #: pcbnew/tools/zone_filler_tool.cpp:286
 #: pcbnew/widgets/appearance_controls.cpp:3642
-#, fuzzy
 msgid "Open Preferences"
 msgstr "Отвори поставке"
 
 #: pcbnew/tools/zone_filler_tool.cpp:297
-#, fuzzy
 msgid ""
 "Automatic refill of zones can be turned off in Preferences if it becomes too "
 "slow."
@@ -59262,142 +59187,114 @@ msgid "Fill Zone"
 msgstr "Попуни зону"
 
 #: pcbnew/tools/zone_filler_tool.cpp:418
-#, fuzzy
 msgid "Unfill Zone"
 msgstr "Испразни зону"
 
 #: pcbnew/tracks_cleaner.cpp:78
-#, fuzzy
 msgid "Checking null tracks and vias..."
 msgstr "Проверавање водова и вија нулте величине..."
 
 #: pcbnew/tracks_cleaner.cpp:80
-#, fuzzy
 msgid "Removing null tracks and vias..."
 msgstr "Уклањање водова и вија нулте величине..."
 
 #: pcbnew/tracks_cleaner.cpp:91
-#, fuzzy
 msgid "Checking redundant tracks..."
 msgstr "Проверавање сувишних водова..."
 
 #: pcbnew/tracks_cleaner.cpp:93
-#, fuzzy
 msgid "Removing redundant tracks..."
 msgstr "Уклањање сувишних водова..."
 
 #: pcbnew/tracks_cleaner.cpp:107
-#, fuzzy
 msgid "Checking shorting tracks..."
 msgstr "Проверавање водова који кратко спајају..."
 
 #: pcbnew/tracks_cleaner.cpp:109
-#, fuzzy
 msgid "Removing shorting tracks..."
 msgstr "Уклањање водова који кратко спајају..."
 
 #: pcbnew/tracks_cleaner.cpp:122
-#, fuzzy
 msgid "Checking tracks in pads..."
 msgstr "Проверавање водова унутар падова..."
 
 #: pcbnew/tracks_cleaner.cpp:124
-#, fuzzy
 msgid "Removing tracks in pads..."
 msgstr "Уклањање водова унутар падова..."
 
 #: pcbnew/tracks_cleaner.cpp:138
-#, fuzzy
 msgid "Checking dangling tracks and vias..."
 msgstr "Проверавање водова и вија са слободним крајем..."
 
 #: pcbnew/tracks_cleaner.cpp:143
-#, fuzzy
 msgid "Removing dangling tracks..."
 msgstr "Уклањање водова са слободним крајем..."
 
 #: pcbnew/tracks_cleaner.cpp:146
-#, fuzzy
 msgid "Removing dangling vias..."
 msgstr "Уклањање вија са слободним крајем..."
 
 #: pcbnew/tracks_cleaner.cpp:160
-#, fuzzy
 msgid "Checking collinear tracks..."
 msgstr "Проверавање колинеарних водова..."
 
 #: pcbnew/tracks_cleaner.cpp:162
-#, fuzzy
 msgid "Merging collinear tracks..."
 msgstr "Спајање колинеарних водова..."
 
 #: pcbnew/undo_redo.cpp:629
-#, fuzzy
 msgid "Incomplete undo/redo operation: some items not found"
 msgstr "Непотпуна операција поништавања/понављања: неке ставке нису нађене"
 
 #: pcbnew/via_protection_ui_mixin.h:117
-#, fuzzy
 msgid "From rules"
 msgstr "Из правила"
 
 #: pcbnew/via_protection_ui_mixin.h:119
-#, fuzzy
 msgid "Type I-a (tented top)"
 msgstr "Тип I-a (прекривена маском са горње стране)"
 
 #: pcbnew/via_protection_ui_mixin.h:120
-#, fuzzy
 msgid "Type I-b (tented both sides)"
 msgstr "Тип I-b (прекривена маском са обе стране)"
 
 #: pcbnew/via_protection_ui_mixin.h:121
-#, fuzzy
 msgid "Type I-a (tented bottom)"
 msgstr "Тип I-a (прекривена маском са доње стране)"
 
 #: pcbnew/via_protection_ui_mixin.h:122
-#, fuzzy
 msgid "Type II-a (covered and tented top)"
 msgstr "Тип II-a (прекривена материјалом и маском са горње стране)"
 
 #: pcbnew/via_protection_ui_mixin.h:123
-#, fuzzy
 msgid "Type II-b (covered and tented both sides)"
 msgstr "Тип II-b (прекривена материјалом и маском са обе стране)"
 
 #: pcbnew/via_protection_ui_mixin.h:124
-#, fuzzy
 msgid "Type II-a (covered and tented bottom)"
 msgstr "Тип II-a (прекривена материјалом и маском са доње стране)"
 
 #: pcbnew/via_protection_ui_mixin.h:125
-#, fuzzy
 msgid "Type III-a (plugged top)"
 msgstr "Тип III-a (запушена са горње стране)"
 
 #: pcbnew/via_protection_ui_mixin.h:126
-#, fuzzy
 msgid "Type III-b (plugged both sides)"
 msgstr "Тип III-b (запушена са обе стране)"
 
 #: pcbnew/via_protection_ui_mixin.h:127
-#, fuzzy
 msgid "Type III-a (plugged bottom)"
 msgstr "Тип III-a (запушена са доње стране)"
 
 #: pcbnew/via_protection_ui_mixin.h:128
-#, fuzzy
 msgid "Type IV-a (plugged and tented top)"
 msgstr "Тип IV-a (запушена и прекривена маском са горње стране)"
 
 #: pcbnew/via_protection_ui_mixin.h:129
-#, fuzzy
 msgid "Type IV-b (plugged and tented both sides)"
 msgstr "Тип IV-b (запушена и прекривена маском са обе стране)"
 
 #: pcbnew/via_protection_ui_mixin.h:130
-#, fuzzy
 msgid "Type IV-a (plugged and tented bottom)"
 msgstr "Тип IV-a (запушена и прекривена маском са доње стране)"
 
@@ -59407,197 +59304,159 @@ msgid "Type V (filled )"
 msgstr "Унесите текст филтера"
 
 #: pcbnew/via_protection_ui_mixin.h:132
-#, fuzzy
 msgid "Type VI-a (filled and tented top)"
 msgstr "Тип VI-a (испуњена и прекривена маском са горње стране)"
 
 #: pcbnew/via_protection_ui_mixin.h:133
-#, fuzzy
 msgid "Type VI-b (filled and tented both sides)"
 msgstr "Тип VI-b (испуњена и прекривена маском са обе стране)"
 
 #: pcbnew/via_protection_ui_mixin.h:134
-#, fuzzy
 msgid "Type VI-a (filled and tented bottom)"
 msgstr "Тип VI-a (испуњена и прекривена маском са доње стране)"
 
 #: pcbnew/via_protection_ui_mixin.h:135
-#, fuzzy
 msgid "Type VII (filled and capped)"
 msgstr "Тип VII (испуњена и затворена)"
 
 #: pcbnew/widgets/appearance_controls.cpp:337
-#, fuzzy
 msgid "Show tracks"
 msgstr "Прикажи водове"
 
 #: pcbnew/widgets/appearance_controls.cpp:338
-#, fuzzy
 msgid "Show all vias"
 msgstr "Прикажи све вије"
 
 #: pcbnew/widgets/appearance_controls.cpp:339
-#, fuzzy
 msgid "Show all pads"
 msgstr "Прикажи све падове"
 
 #: pcbnew/widgets/appearance_controls.cpp:340
-#, fuzzy
 msgid "Show copper zones"
 msgstr "Прикажи бакарне зоне"
 
 #: pcbnew/widgets/appearance_controls.cpp:341
-#, fuzzy
 msgid "Filled Shapes"
 msgstr "Попуњени облици"
 
 #: pcbnew/widgets/appearance_controls.cpp:341
-#, fuzzy
 msgid "Opacity of filled shapes"
 msgstr "Непрозирност попуњених облика"
 
 #: pcbnew/widgets/appearance_controls.cpp:342
-#, fuzzy
 msgid "Show user images"
 msgstr "Прикажи корисничке слике"
 
 #: pcbnew/widgets/appearance_controls.cpp:344
-#, fuzzy
 msgid "Footprints Front"
 msgstr "Отисци на предњој страни"
 
 #: pcbnew/widgets/appearance_controls.cpp:344
-#, fuzzy
 msgid "Show footprints that are on board's front"
 msgstr "Прикажи отиске на предњој страни плоче"
 
 #: pcbnew/widgets/appearance_controls.cpp:345
-#, fuzzy
 msgid "Footprints Back"
 msgstr "Отисци на задњој страни"
 
 #: pcbnew/widgets/appearance_controls.cpp:345
-#, fuzzy
 msgid "Show footprints that are on board's back"
 msgstr "Прикажи отиске на задњој страни плоче"
 
 #: pcbnew/widgets/appearance_controls.cpp:351
-#, fuzzy
 msgid "Show unconnected nets as a ratsnest"
 msgstr "Прикажи неповезане мреже као ратснест"
 
 #: pcbnew/widgets/appearance_controls.cpp:352
-#, fuzzy
 msgid "DRC Warnings"
 msgstr "DRC упозорења"
 
 #: pcbnew/widgets/appearance_controls.cpp:352
-#, fuzzy
 msgid "DRC violations with a Warning severity"
 msgstr "DRC кршења нивоа упозорења"
 
 #: pcbnew/widgets/appearance_controls.cpp:353
-#, fuzzy
 msgid "DRC Errors"
 msgstr "DRC грешке"
 
 #: pcbnew/widgets/appearance_controls.cpp:353
-#, fuzzy
 msgid "DRC violations with an Error severity"
 msgstr "DRC кршења нивоа грешке"
 
 #: pcbnew/widgets/appearance_controls.cpp:354
-#, fuzzy
 msgid "DRC Exclusions"
 msgstr "DRC изузећа"
 
 #: pcbnew/widgets/appearance_controls.cpp:354
-#, fuzzy
 msgid "DRC violations which have been individually excluded"
 msgstr "DRC кршења која су појединачно изузета"
 
 #: pcbnew/widgets/appearance_controls.cpp:355
-#, fuzzy
 msgid "Show footprint and text origins as a cross"
 msgstr "Прикажи исходишта отисака и текста као крстић"
 
 #: pcbnew/widgets/appearance_controls.cpp:356
-#, fuzzy
 msgid "Show explicit snap points as crosses"
 msgstr "Прикажи изричите тачке привлачења као крстиће"
 
 #: pcbnew/widgets/appearance_controls.cpp:357
-#, fuzzy
 msgid "Locked Item Shadow"
 msgstr "Сенка закључане ставке"
 
 #: pcbnew/widgets/appearance_controls.cpp:357
-#, fuzzy
 msgid "Show a shadow on locked items"
 msgstr "Прикажи сенку на закључаним ставкама"
 
 #: pcbnew/widgets/appearance_controls.cpp:358
-#, fuzzy
 msgid "Colliding Courtyards"
 msgstr "Дворишта у колизији"
 
 #: pcbnew/widgets/appearance_controls.cpp:358
-#, fuzzy
 msgid "Show colliding footprint courtyards"
 msgstr "Прикажи дворишта отисака која се преклапају"
 
 #: pcbnew/widgets/appearance_controls.cpp:359
-#, fuzzy
 msgid "Board Area Shadow"
 msgstr "Сенка површине плоче"
 
 #: pcbnew/widgets/appearance_controls.cpp:359
-#, fuzzy
 msgid "Show board area shadow"
 msgstr "Прикажи сенку површине плоче"
 
 #: pcbnew/widgets/appearance_controls.cpp:360
-#, fuzzy
 msgid "Show drawing sheet borders and title block"
 msgstr "Прикажи оквире листа за цртање и насловни блок"
 
 #: pcbnew/widgets/appearance_controls.cpp:383
-#, fuzzy
 msgid "No Layers"
 msgstr "Без слојева"
 
 #: pcbnew/widgets/appearance_controls.cpp:388
-#, fuzzy
 msgid "All Copper Layers"
 msgstr "Сви бакарни слојеви"
 
 #: pcbnew/widgets/appearance_controls.cpp:391
-#, fuzzy
 msgid "Inner Copper Layers"
 msgstr "Унутрашњи бакарни слојеви"
 
 #: pcbnew/widgets/appearance_controls.cpp:394
-#, fuzzy
 msgid "Front Layers"
 msgstr "Предњи слојеви"
 
 #: pcbnew/widgets/appearance_controls.cpp:397
-#, fuzzy
 msgid "Front Assembly View"
 msgstr "Приказ монтаже са предње стране"
 
 #: pcbnew/widgets/appearance_controls.cpp:400
-#, fuzzy
 msgid "Back Layers"
 msgstr "Задњи слојеви"
 
 #: pcbnew/widgets/appearance_controls.cpp:403
-#, fuzzy
 msgid "Back Assembly View"
 msgstr "Приказ монтаже са задње стране"
 
 #: pcbnew/widgets/appearance_controls.cpp:455
-#, c-format, fuzzy
+#, c-format
 msgid ""
 "Save and restore layer visibility combinations.\n"
 "Use %s+Tab to activate selector.\n"
@@ -59610,7 +59469,7 @@ msgstr ""
 "предефинисане поставке у искачућем прозору."
 
 #: pcbnew/widgets/appearance_controls.cpp:462
-#, c-format, fuzzy
+#, c-format
 msgid ""
 "Save and restore view location and zoom.\n"
 "Use %s+Tab to activate selector.\n"
@@ -59624,185 +59483,161 @@ msgstr ""
 
 #: pcbnew/widgets/appearance_controls.cpp:627
 #: pcbnew/widgets/appearance_controls.cpp:1941
-#, fuzzy
 msgid "Layer Display Options"
 msgstr "Опције приказа слојева"
 
 #: pcbnew/widgets/appearance_controls.cpp:639
 #: pcbnew/widgets/appearance_controls.cpp:1947
-#, fuzzy, c-format
+#, c-format
 msgid "Inactive layers (%s):"
 msgstr "Неактивни слојеви (%s):"
 
 #: pcbnew/widgets/appearance_controls.cpp:641
 #: pcbnew/widgets/appearance_controls.cpp:1949
-#, fuzzy
 msgid "Inactive layers:"
 msgstr "Неактивни слојеви:"
 
 #: pcbnew/widgets/appearance_controls.cpp:655
 #: pcbnew/widgets/appearance_controls.cpp:1954
-#, fuzzy
 msgid "Inactive layers will be shown in full color"
 msgstr "Неактивни слојеви ће се приказивати у пуној боји"
 
 #: pcbnew/widgets/appearance_controls.cpp:660
 #: pcbnew/widgets/appearance_controls.cpp:1956
-#, fuzzy
 msgid "Dim"
 msgstr "Пригуши"
 
 #: pcbnew/widgets/appearance_controls.cpp:662
 #: pcbnew/widgets/appearance_controls.cpp:1957
-#, fuzzy
 msgid "Inactive layers will be dimmed"
 msgstr "Неактивни слојеви ће бити пригушени"
 
 #: pcbnew/widgets/appearance_controls.cpp:669
 #: pcbnew/widgets/appearance_controls.cpp:1960
-#, fuzzy
 msgid "Inactive layers will be hidden"
 msgstr "Неактивни слојеви ће бити скривени"
 
 #: pcbnew/widgets/appearance_controls.cpp:680
 #: pcbnew/widgets/appearance_controls.cpp:1962
-#, fuzzy
 msgid "Flip board view"
 msgstr "Преврни приказ плоче"
 
 #: pcbnew/widgets/appearance_controls.cpp:702
 #: pcbnew/widgets/appearance_controls.cpp:2678
-#, fuzzy
 msgid "Net Display Options"
 msgstr "Опције приказа мрежа"
 
 #: pcbnew/widgets/appearance_controls.cpp:714
 #: pcbnew/widgets/appearance_controls.cpp:2683
-#, fuzzy, c-format
+#, c-format
 msgid "Net colors (%s):"
 msgstr "Боје мрежа (%s):"
 
 #: pcbnew/widgets/appearance_controls.cpp:716
 #: pcbnew/widgets/appearance_controls.cpp:2685
-#, fuzzy
 msgid "Net colors:"
 msgstr "Боје мрежа:"
 
 #: pcbnew/widgets/appearance_controls.cpp:721
 #: pcbnew/widgets/appearance_controls.cpp:2688
-#, fuzzy
 msgid "Choose when to show net and netclass colors"
 msgstr "Изаберите када ће се приказивати боје мрежа и класа мрежа"
 
 #: pcbnew/widgets/appearance_controls.cpp:730
 #: pcbnew/widgets/appearance_controls.cpp:2691
-#, fuzzy
 msgid "Net and netclass colors are shown on all copper items"
 msgstr "Боје мрежа и класа мрежа се приказују на свим бакарним ставкама"
 
 #: pcbnew/widgets/appearance_controls.cpp:738
 #: pcbnew/widgets/appearance_controls.cpp:2694
-#, fuzzy
 msgid "Net and netclass colors are shown on the ratsnest only"
 msgstr "Боје мрежа и класа мрежа се приказују само на ратснесту"
 
 #: pcbnew/widgets/appearance_controls.cpp:745
 #: pcbnew/widgets/appearance_controls.cpp:2697
-#, fuzzy
 msgid "Net and netclass colors are not shown"
 msgstr "Боје мрежа и класа мрежа се не приказују"
 
 #: pcbnew/widgets/appearance_controls.cpp:756
 #: pcbnew/widgets/appearance_controls.cpp:2702
-#, fuzzy, c-format
+#, c-format
 msgid "Ratsnest display (%s):"
 msgstr "Приказ ратснеста (%s):"
 
 #: pcbnew/widgets/appearance_controls.cpp:758
 #: pcbnew/widgets/appearance_controls.cpp:2704
-#, fuzzy
 msgid "Ratsnest display:"
 msgstr "Приказ ратснеста:"
 
 #: pcbnew/widgets/appearance_controls.cpp:763
 #: pcbnew/widgets/appearance_controls.cpp:2707
-#, fuzzy
 msgid "Choose which ratsnest lines to display"
 msgstr "Изаберите које линије ратснеста ће се приказивати"
 
 #: pcbnew/widgets/appearance_controls.cpp:773
 #: pcbnew/widgets/appearance_controls.cpp:2710
-#, fuzzy
 msgid "Show ratsnest lines to items on all layers"
 msgstr "Прикажи линије ратснеста до ставки на свим слојевима"
 
 #: pcbnew/widgets/appearance_controls.cpp:778
 #: pcbnew/widgets/appearance_controls.cpp:2712
-#, fuzzy
 msgid "Visible layers"
 msgstr "Видљиви слојеви"
 
 #: pcbnew/widgets/appearance_controls.cpp:780
 #: pcbnew/widgets/appearance_controls.cpp:2713
-#, fuzzy
 msgid "Show ratsnest lines to items on visible layers"
 msgstr "Прикажи линије ратснеста до ставки на видљивим слојевима"
 
 #: pcbnew/widgets/appearance_controls.cpp:787
 #: pcbnew/widgets/appearance_controls.cpp:2716
-#, fuzzy
 msgid "Hide all ratsnest lines"
 msgstr "Сакриј све линије ратснеста"
 
 #: pcbnew/widgets/appearance_controls.cpp:947
-#, fuzzy
 msgid "Set Net Color"
 msgstr "Постави боју мреже"
 
 #: pcbnew/widgets/appearance_controls.cpp:949
-#, fuzzy
 msgid "Clear Net Color"
 msgstr "Очисти боју мреже"
 
 #: pcbnew/widgets/appearance_controls.cpp:955
-#, fuzzy, c-format
+#, c-format
 msgid "Highlight %s"
 msgstr "Истакни %s"
 
 #: pcbnew/widgets/appearance_controls.cpp:958
 #: pcbnew/widgets/appearance_controls.cpp:2546
-#, fuzzy, c-format
+#, c-format
 msgid "Select Tracks and Vias in %s"
 msgstr "Изабери водове и вије у %s"
 
 #: pcbnew/widgets/appearance_controls.cpp:961
 #: pcbnew/widgets/appearance_controls.cpp:2549
-#, fuzzy, c-format
+#, c-format
 msgid "Unselect Tracks and Vias in %s"
 msgstr "Укини избор водова и вија у %s"
 
 #: pcbnew/widgets/appearance_controls.cpp:966
-#, fuzzy
 msgid "Show All Nets"
 msgstr "Прикажи све мреже"
 
 #: pcbnew/widgets/appearance_controls.cpp:968
-#, fuzzy
 msgid "Hide All Other Nets"
 msgstr "Сакриј све остале мреже"
 
 #: pcbnew/widgets/appearance_controls.cpp:1000
-#, fuzzy, c-format
+#, c-format
 msgid "Click to hide ratsnest for %s"
 msgstr "Кликните да сакријете ратснест за %s"
 
 #: pcbnew/widgets/appearance_controls.cpp:1001
-#, fuzzy, c-format
+#, c-format
 msgid "Click to show ratsnest for %s"
 msgstr "Кликните да прикажете ратснест за %s"
 
 #: pcbnew/widgets/appearance_controls.cpp:1007
-#, fuzzy
 msgid ""
 "Double click (or middle click) to change color; right click for more actions"
 msgstr ""
@@ -59811,329 +59646,264 @@ msgstr ""
 
 #: pcbnew/widgets/appearance_controls.cpp:1052
 #: pcbnew/widgets/appearance_controls_base.cpp:45
-#, fuzzy
 msgid "Objects"
 msgstr "Објекти"
 
 #: pcbnew/widgets/appearance_controls.cpp:1680
-#, fuzzy
 msgid "Double click or middle click for color change, right click for menu"
 msgstr ""
 "Двоструки клик или клик средњим тастером за промену боје, десни клик за мени"
 
 #: pcbnew/widgets/appearance_controls.cpp:1686
-#, fuzzy
 msgid "Show or hide this layer"
 msgstr "Прикажи или сакриј овај слој"
 
 #: pcbnew/widgets/appearance_controls.cpp:1757
-#, fuzzy
 msgid "Adhesive on board's front"
 msgstr "Лепак на предњој страни плоче"
 
 #: pcbnew/widgets/appearance_controls.cpp:1758
-#, fuzzy
 msgid "Adhesive on board's back"
 msgstr "Лепак на задњој страни плоче"
 
 #: pcbnew/widgets/appearance_controls.cpp:1759
-#, fuzzy
 msgid "Solder paste on board's front"
 msgstr "Паста за лемљење на предњој страни плоче"
 
 #: pcbnew/widgets/appearance_controls.cpp:1760
-#, fuzzy
 msgid "Solder paste on board's back"
 msgstr "Паста за лемљење на задњој страни плоче"
 
 #: pcbnew/widgets/appearance_controls.cpp:1761
-#, fuzzy
 msgid "Silkscreen on board's front"
 msgstr "Ситоштампа на предњој страни плоче"
 
 #: pcbnew/widgets/appearance_controls.cpp:1762
-#, fuzzy
 msgid "Silkscreen on board's back"
 msgstr "Ситоштампа на задњој страни плоче"
 
 #: pcbnew/widgets/appearance_controls.cpp:1763
-#, fuzzy
 msgid "Solder mask on board's front"
 msgstr "Маска за лемљење на предњој страни плоче"
 
 #: pcbnew/widgets/appearance_controls.cpp:1764
-#, fuzzy
 msgid "Solder mask on board's back"
 msgstr "Маска за лемљење на задњој страни плоче"
 
 #: pcbnew/widgets/appearance_controls.cpp:1765
-#, fuzzy
 msgid "Explanatory drawings"
 msgstr "Објашњавајући цртежи"
 
 #: pcbnew/widgets/appearance_controls.cpp:1766
-#, fuzzy
 msgid "Explanatory comments"
 msgstr "Објашњавајући коментари"
 
 #: pcbnew/widgets/appearance_controls.cpp:1767
 #: pcbnew/widgets/appearance_controls.cpp:1768
-#, fuzzy
 msgid "User defined meaning"
 msgstr "Кориснички дефинисано значење"
 
 #: pcbnew/widgets/appearance_controls.cpp:1769
-#, fuzzy
 msgid "Board's perimeter definition"
 msgstr "Дефиниција обима плоче"
 
 #: pcbnew/widgets/appearance_controls.cpp:1770
-#, fuzzy
 msgid "Board's edge setback outline"
 msgstr "Контура увучене ивице плоче"
 
 #: pcbnew/widgets/appearance_controls.cpp:1771
-#, fuzzy
 msgid "Footprint courtyards on board's front"
 msgstr "Дворишта отисака на предњој страни плоче"
 
 #: pcbnew/widgets/appearance_controls.cpp:1772
-#, fuzzy
 msgid "Footprint courtyards on board's back"
 msgstr "Дворишта отисака на задњој страни плоче"
 
 #: pcbnew/widgets/appearance_controls.cpp:1773
-#, fuzzy
 msgid "Footprint assembly on board's front"
 msgstr "Монтажа отисака на предњој страни плоче"
 
 #: pcbnew/widgets/appearance_controls.cpp:1774
-#, fuzzy
 msgid "Footprint assembly on board's back"
 msgstr "Монтажа отисака на задњој страни плоче"
 
 #: pcbnew/widgets/appearance_controls.cpp:1775
-#, fuzzy
 msgid "User defined layer 1"
 msgstr "Кориснички слој 1"
 
 #: pcbnew/widgets/appearance_controls.cpp:1776
-#, fuzzy
 msgid "User defined layer 2"
 msgstr "Кориснички слој 2"
 
 #: pcbnew/widgets/appearance_controls.cpp:1777
-#, fuzzy
 msgid "User defined layer 3"
 msgstr "Кориснички слој 3"
 
 #: pcbnew/widgets/appearance_controls.cpp:1778
-#, fuzzy
 msgid "User defined layer 4"
 msgstr "Кориснички слој 4"
 
 #: pcbnew/widgets/appearance_controls.cpp:1779
-#, fuzzy
 msgid "User defined layer 5"
 msgstr "Кориснички слој 5"
 
 #: pcbnew/widgets/appearance_controls.cpp:1780
-#, fuzzy
 msgid "User defined layer 6"
 msgstr "Кориснички слој 6"
 
 #: pcbnew/widgets/appearance_controls.cpp:1781
-#, fuzzy
 msgid "User defined layer 7"
 msgstr "Кориснички слој 7"
 
 #: pcbnew/widgets/appearance_controls.cpp:1782
-#, fuzzy
 msgid "User defined layer 8"
 msgstr "Кориснички слој 8"
 
 #: pcbnew/widgets/appearance_controls.cpp:1783
-#, fuzzy
 msgid "User defined layer 9"
 msgstr "Кориснички слој 9"
 
 #: pcbnew/widgets/appearance_controls.cpp:1784
-#, fuzzy
 msgid "User defined layer 10"
 msgstr "Кориснички слој 10"
 
 #: pcbnew/widgets/appearance_controls.cpp:1785
-#, fuzzy
 msgid "User defined layer 11"
 msgstr "Кориснички слој 11"
 
 #: pcbnew/widgets/appearance_controls.cpp:1786
-#, fuzzy
 msgid "User defined layer 12"
 msgstr "Кориснички слој 12"
 
 #: pcbnew/widgets/appearance_controls.cpp:1787
-#, fuzzy
 msgid "User defined layer 13"
 msgstr "Кориснички слој 13"
 
 #: pcbnew/widgets/appearance_controls.cpp:1788
-#, fuzzy
 msgid "User defined layer 14"
 msgstr "Кориснички слој 14"
 
 #: pcbnew/widgets/appearance_controls.cpp:1789
-#, fuzzy
 msgid "User defined layer 15"
 msgstr "Кориснички слој 15"
 
 #: pcbnew/widgets/appearance_controls.cpp:1790
-#, fuzzy
 msgid "User defined layer 16"
 msgstr "Кориснички слој 16"
 
 #: pcbnew/widgets/appearance_controls.cpp:1791
-#, fuzzy
 msgid "User defined layer 17"
 msgstr "Кориснички слој 17"
 
 #: pcbnew/widgets/appearance_controls.cpp:1792
-#, fuzzy
 msgid "User defined layer 18"
 msgstr "Кориснички слој 18"
 
 #: pcbnew/widgets/appearance_controls.cpp:1793
-#, fuzzy
 msgid "User defined layer 19"
 msgstr "Кориснички слој 19"
 
 #: pcbnew/widgets/appearance_controls.cpp:1794
-#, fuzzy
 msgid "User defined layer 20"
 msgstr "Кориснички слој 20"
 
 #: pcbnew/widgets/appearance_controls.cpp:1795
-#, fuzzy
 msgid "User defined layer 21"
 msgstr "Кориснички слој 21"
 
 #: pcbnew/widgets/appearance_controls.cpp:1796
-#, fuzzy
 msgid "User defined layer 22"
 msgstr "Кориснички слој 22"
 
 #: pcbnew/widgets/appearance_controls.cpp:1797
-#, fuzzy
 msgid "User defined layer 23"
 msgstr "Кориснички слој 23"
 
 #: pcbnew/widgets/appearance_controls.cpp:1798
-#, fuzzy
 msgid "User defined layer 24"
 msgstr "Кориснички слој 24"
 
 #: pcbnew/widgets/appearance_controls.cpp:1799
-#, fuzzy
 msgid "User defined layer 25"
 msgstr "Кориснички слој 25"
 
 #: pcbnew/widgets/appearance_controls.cpp:1800
-#, fuzzy
 msgid "User defined layer 26"
 msgstr "Кориснички слој 26"
 
 #: pcbnew/widgets/appearance_controls.cpp:1801
-#, fuzzy
 msgid "User defined layer 27"
 msgstr "Кориснички слој 27"
 
 #: pcbnew/widgets/appearance_controls.cpp:1802
-#, fuzzy
 msgid "User defined layer 28"
 msgstr "Кориснички слој 28"
 
 #: pcbnew/widgets/appearance_controls.cpp:1803
-#, fuzzy
 msgid "User defined layer 29"
 msgstr "Кориснички слој 29"
 
 #: pcbnew/widgets/appearance_controls.cpp:1804
-#, fuzzy
 msgid "User defined layer 30"
 msgstr "Кориснички слој 30"
 
 #: pcbnew/widgets/appearance_controls.cpp:1805
-#, fuzzy
 msgid "User defined layer 31"
 msgstr "Кориснички слој 31"
 
 #: pcbnew/widgets/appearance_controls.cpp:1806
-#, fuzzy
 msgid "User defined layer 32"
 msgstr "Кориснички слој 32"
 
 #: pcbnew/widgets/appearance_controls.cpp:1807
-#, fuzzy
 msgid "User defined layer 33"
 msgstr "Кориснички слој 33"
 
 #: pcbnew/widgets/appearance_controls.cpp:1808
-#, fuzzy
 msgid "User defined layer 34"
 msgstr "Кориснички слој 34"
 
 #: pcbnew/widgets/appearance_controls.cpp:1809
-#, fuzzy
 msgid "User defined layer 35"
 msgstr "Кориснички слој 35"
 
 #: pcbnew/widgets/appearance_controls.cpp:1810
-#, fuzzy
 msgid "User defined layer 36"
 msgstr "Кориснички слој 36"
 
 #: pcbnew/widgets/appearance_controls.cpp:1811
-#, fuzzy
 msgid "User defined layer 37"
 msgstr "Кориснички слој 37"
 
 #: pcbnew/widgets/appearance_controls.cpp:1812
-#, fuzzy
 msgid "User defined layer 38"
 msgstr "Кориснички слој 38"
 
 #: pcbnew/widgets/appearance_controls.cpp:1813
-#, fuzzy
 msgid "User defined layer 39"
 msgstr "Кориснички слој 39"
 
 #: pcbnew/widgets/appearance_controls.cpp:1814
-#, fuzzy
 msgid "User defined layer 40"
 msgstr "Кориснички слој 40"
 
 #: pcbnew/widgets/appearance_controls.cpp:1815
-#, fuzzy
 msgid "User defined layer 41"
 msgstr "Кориснички слој 41"
 
 #: pcbnew/widgets/appearance_controls.cpp:1816
-#, fuzzy
 msgid "User defined layer 42"
 msgstr "Кориснички слој 42"
 
 #: pcbnew/widgets/appearance_controls.cpp:1817
-#, fuzzy
 msgid "User defined layer 43"
 msgstr "Кориснички слој 43"
 
 #: pcbnew/widgets/appearance_controls.cpp:1818
-#, fuzzy
 msgid "User defined layer 44"
 msgstr "Кориснички слој 44"
 
 #: pcbnew/widgets/appearance_controls.cpp:1819
-#, fuzzy
 msgid "User defined layer 45"
 msgstr "Кориснички слој 45"
 
@@ -60142,7 +59912,6 @@ msgid "Front copper layer"
 msgstr "Предњи бакарни слој"
 
 #: pcbnew/widgets/appearance_controls.cpp:1867
-#, fuzzy
 msgid "Back copper layer"
 msgstr "Задњи бакарни слој"
 
@@ -60167,72 +59936,61 @@ msgid "Hide All Non Copper Layers"
 msgstr "Сакриј све небакарне слојеве"
 
 #: pcbnew/widgets/appearance_controls.cpp:1999
-#, fuzzy
 msgid "Show Only Front Assembly Layers"
 msgstr "Прикажи само предње монтажне слојеве"
 
 #: pcbnew/widgets/appearance_controls.cpp:2002
-#, fuzzy
 msgid "Show Only Front Layers"
 msgstr "Прикажи само предње слојеве"
 
 #: pcbnew/widgets/appearance_controls.cpp:2008
-#, fuzzy
 msgid "Show Only Inner Layers"
 msgstr "Прикажи само унутрашње слојеве"
 
 #: pcbnew/widgets/appearance_controls.cpp:2012
-#, fuzzy
 msgid "Show Only Back Layers"
 msgstr "Прикажи само задње слојеве"
 
 #: pcbnew/widgets/appearance_controls.cpp:2015
-#, fuzzy
 msgid "Show Only Back Assembly Layers"
 msgstr "Прикажи само задње монтажне слојеве"
 
 #: pcbnew/widgets/appearance_controls.cpp:2398
-#, c-format, fuzzy
+#, c-format
 msgid "Set opacity of %s"
 msgstr "Постави непрозирност за %s"
 
 #: pcbnew/widgets/appearance_controls.cpp:2522
-#, fuzzy
 msgid "Set Netclass Color"
 msgstr "Постави боју класе мреже"
 
 #: pcbnew/widgets/appearance_controls.cpp:2526
-#, fuzzy
 msgid "Use Color from Schematic"
 msgstr "Користи боју из шеме"
 
 #: pcbnew/widgets/appearance_controls.cpp:2535
-#, fuzzy
 msgid "Clear Netclass Color"
 msgstr "Очисти боју класе мреже"
 
 #: pcbnew/widgets/appearance_controls.cpp:2543
-#, fuzzy, c-format
+#, c-format
 msgid "Highlight Nets in %s"
 msgstr "Истакни мреже у %s"
 
 #: pcbnew/widgets/appearance_controls.cpp:2554
-#, fuzzy
 msgid "Show All Netclasses"
 msgstr "Прикажи све класе мрежа"
 
 #: pcbnew/widgets/appearance_controls.cpp:2556
-#, fuzzy
 msgid "Hide All Other Netclasses"
 msgstr "Сакриј све остале класе мрежа"
 
 #: pcbnew/widgets/appearance_controls.cpp:2618
-#, fuzzy, c-format
+#, c-format
 msgid "Show or hide ratsnest for nets in %s"
 msgstr "Прикажи или сакриј ратснест за мреже у %s"
 
 #: pcbnew/widgets/appearance_controls.cpp:3654
-#, fuzzy
 msgid ""
 "The current color theme is read-only.  Create a new theme in Preferences to "
 "enable color editing."
@@ -60241,216 +59999,174 @@ msgstr ""
 "бисте могли да мењате боје."
 
 #: pcbnew/widgets/appearance_controls_base.cpp:71
-#, fuzzy
 msgid "Show the Net Inspector"
 msgstr "Прикажи инспектор мрежа"
 
 #: pcbnew/widgets/appearance_controls_base.cpp:123
-#, fuzzy
 msgid "Configure net classes"
 msgstr "Подеси класе мрежа"
 
 #: pcbnew/widgets/filedlg_hook_save_project.h:36
-#, fuzzy
 msgid "Create a new project for this board"
 msgstr "Направи нови пројекат за ову плочу"
 
 #: pcbnew/widgets/legacyfiledlg_netlist_options.h:35
-#, fuzzy
 msgid "Omit extra information"
 msgstr "Изостави додатне информације"
 
 #: pcbnew/widgets/legacyfiledlg_netlist_options.h:36
-#, fuzzy
 msgid "Omit nets"
 msgstr "Изостави мреже"
 
 #: pcbnew/widgets/legacyfiledlg_netlist_options.h:38
-#, fuzzy
 msgid "Do not prefix path with footprint UUID."
 msgstr "Не додај UUID отиска као префикс путањи."
 
 #: pcbnew/widgets/net_inspector_panel.cpp:50
 #: pcbnew/widgets/net_inspector_panel.cpp:97
-#, fuzzy
 msgid "Configure netlist inspector"
 msgstr "Подеси инспектор нетлисте"
 
 #: pcbnew/widgets/panel_footprint_chooser.cpp:368
-#, fuzzy
 msgid "No footprint selected"
 msgstr "Није изабран ниједан отисак"
 
 #: pcbnew/widgets/pcb_design_block_pane.cpp:113
-#, fuzzy
 msgid ""
 "Preserve reference designators in the source layout. Otherwise, clear them."
 msgstr ""
 "Задржи ознаке компонената из изворног размештаја. У супротном, обриши их."
 
 #: pcbnew/widgets/pcb_net_inspector_panel.cpp:117
-#, fuzzy
 msgid "Total Delay"
 msgstr "Укупно кашњење"
 
 #: pcbnew/widgets/pcb_net_inspector_panel.cpp:122
-#, fuzzy
 msgid "Total Length"
 msgstr "Укупна дужина"
 
 #: pcbnew/widgets/pcb_net_inspector_panel.cpp:126
-#, fuzzy
 msgid "Via Count"
 msgstr "Број вија"
 
 #: pcbnew/widgets/pcb_net_inspector_panel.cpp:130
-#, fuzzy
 msgid "Via Delay"
 msgstr "Кашњење кроз вију"
 
 #: pcbnew/widgets/pcb_net_inspector_panel.cpp:132
-#, fuzzy
 msgid "Track Delay"
 msgstr "Кашњење по воду"
 
 #: pcbnew/widgets/pcb_net_inspector_panel.cpp:134
-#, fuzzy
 msgid "Die Delay"
 msgstr "Кашњење до чипа"
 
 #: pcbnew/widgets/pcb_net_inspector_panel.cpp:139
-#, fuzzy
 msgid "Via Length"
 msgstr "Дужина вие"
 
 #: pcbnew/widgets/pcb_net_inspector_panel.cpp:141
-#, fuzzy
 msgid "Track Length"
 msgstr "Дужина вода"
 
 #: pcbnew/widgets/pcb_net_inspector_panel.cpp:143
-#, fuzzy
 msgid "Die Length"
 msgstr "Дужина до чипа"
 
 #: pcbnew/widgets/pcb_net_inspector_panel.cpp:147
-#, fuzzy
 msgid "Pad Count"
 msgstr "Број падова"
 
 #: pcbnew/widgets/pcb_net_inspector_panel.cpp:1094
-#, fuzzy
 msgid "Highlight Selected Net"
 msgstr "Истакни изабрану мрежу"
 
 #: pcbnew/widgets/pcb_net_inspector_panel.cpp:1110
-#, fuzzy
 msgid "Rename Selected Net..."
 msgstr "Преименуј изабрану мрежу..."
 
 #: pcbnew/widgets/pcb_net_inspector_panel.cpp:1114
-#, fuzzy
 msgid "Delete Selected Net"
 msgstr "Обриши изабрану мрежу"
 
 #: pcbnew/widgets/pcb_net_inspector_panel.cpp:1120
-#, fuzzy
 msgid "Add Net..."
 msgstr "Додај мрежу..."
 
 #: pcbnew/widgets/pcb_net_inspector_panel.cpp:1133
-#, fuzzy
 msgid "Highlight Selected Nets"
 msgstr "Истакни изабране мреже"
 
 #: pcbnew/widgets/pcb_net_inspector_panel.cpp:1135
-#, fuzzy
 msgid "Delete Selected Nets"
 msgstr "Обриши изабране мреже"
 
 #: pcbnew/widgets/pcb_net_inspector_panel.cpp:1142
 #: pcbnew/widgets/pcb_net_inspector_panel.cpp:1278
-#, fuzzy
 msgid "Remove Selected Custom Group"
 msgstr "Уклони изабрану прилагођену групу"
 
 #: pcbnew/widgets/pcb_net_inspector_panel.cpp:1167
-#, fuzzy
 msgid "Group name / pattern:"
 msgstr "Име групе / образац:"
 
 #: pcbnew/widgets/pcb_net_inspector_panel.cpp:1167
-#, fuzzy
 msgid "New Group"
 msgstr "Нова група"
 
 #: pcbnew/widgets/pcb_net_inspector_panel.cpp:1168
-#, fuzzy
 msgid "(Use /.../ to indicate a regular expression.)"
 msgstr "(Користите /.../ да означите регуларни израз.)"
 
 #: pcbnew/widgets/pcb_net_inspector_panel.cpp:1222
-#, fuzzy
 msgid "Auto-fit Column"
 msgstr "Аутоматски прилагоди колону"
 
 #: pcbnew/widgets/pcb_net_inspector_panel.cpp:1223
-#, fuzzy
 msgid "Auto-fit All Columns"
 msgstr "Аутоматски прилагоди све колоне"
 
 #: pcbnew/widgets/pcb_net_inspector_panel.cpp:1247
-#, fuzzy
 msgid "Filter by Net Name"
 msgstr "Филтрирај по имену мреже"
 
 #: pcbnew/widgets/pcb_net_inspector_panel.cpp:1252
-#, fuzzy
 msgid "Filter by Netclass"
 msgstr "Филтрирај по класи мреже"
 
 #: pcbnew/widgets/pcb_net_inspector_panel.cpp:1266
-#, fuzzy
 msgid "Group by Netclass"
 msgstr "Групиши по класи мреже"
 
 #: pcbnew/widgets/pcb_net_inspector_panel.cpp:1273
-#, fuzzy
 msgid "Add Custom Group..."
 msgstr "Додај прилагођену групу..."
 
 #: pcbnew/widgets/pcb_net_inspector_panel.cpp:1285
-#, fuzzy
 msgid "Remove All Custom Groups"
 msgstr "Уклони све прилагођене групе"
 
 #: pcbnew/widgets/pcb_net_inspector_panel.cpp:1292
-#, fuzzy
 msgid "Show Zero Pad Nets"
 msgstr "Прикажи мреже без падова"
 
 #: pcbnew/widgets/pcb_net_inspector_panel.cpp:1297
-#, fuzzy
 msgid "Show Unconnected Nets"
 msgstr "Прикажи неповезане мреже"
 
 #: pcbnew/widgets/pcb_net_inspector_panel.cpp:1305
-#, fuzzy
 msgid "Show Time Domain Details"
 msgstr "Прикажи детаље у временском домену"
 
 #: pcbnew/widgets/pcb_net_inspector_panel.cpp:1313
-#, fuzzy
 msgid "Save Net Inspector Report..."
 msgstr "Сачувај извештај инспектора мрежа..."
 
 #: pcbnew/widgets/pcb_net_inspector_panel.cpp:1322
-#, fuzzy
 msgid "Show / Hide Columns"
 msgstr "Прикажи / сакриј колоне"
 
 #: pcbnew/widgets/pcb_net_inspector_panel.cpp:1489
-#, fuzzy
 msgid "Save Net Inspector Report File"
 msgstr "Сачувај датотеку извештаја инспектора мрежа"
 
@@ -60459,38 +60175,35 @@ msgid "Report file"
 msgstr "Report фајл"
 
 #: pcbnew/widgets/pcb_net_inspector_panel.cpp:1513
-#, fuzzy, c-format
+#, c-format
 msgid "%s (%s)"
 msgstr "%s (%s)"
 
 #: pcbnew/widgets/pcb_net_inspector_panel.cpp:1626
-#, fuzzy
 msgid "New Net"
 msgstr "Нова мрежа"
 
 #: pcbnew/widgets/pcb_net_inspector_panel.cpp:1638
 #: pcbnew/widgets/pcb_net_inspector_panel.cpp:1704
-#, fuzzy, c-format
+#, c-format
 msgid "Net name '%s' is already in use."
 msgstr "Име мреже '%s' је већ у употреби."
 
 #: pcbnew/widgets/pcb_net_inspector_panel.cpp:1682
-#, fuzzy
 msgid "Rename Net"
 msgstr "Преименуј мрежу"
 
 #: pcbnew/widgets/pcb_net_inspector_panel.cpp:1695
-#, fuzzy
 msgid "Net name cannot be empty."
 msgstr "Име мреже не може бити празно."
 
 #: pcbnew/widgets/pcb_net_inspector_panel.cpp:1761
-#, c-format, fuzzy
+#, c-format
 msgid "Net '%s' is in use.  Delete anyway?"
 msgstr "Мрежа '%s' је у употреби.  Желите ли да је ипак обришете?"
 
 #: pcbnew/widgets/pcb_net_inspector_panel.cpp:1801
-#, c-format, fuzzy
+#, c-format
 msgid "Delete all nets in group '%s'?"
 msgstr "Обрисати све мреже у групи '%s'?"
 
@@ -60500,74 +60213,60 @@ msgid "Priority"
 msgstr "Приоритет"
 
 #: pcbnew/widgets/search_handlers.cpp:363
-#, fuzzy
 msgid "Textbox"
 msgstr "Текстуално поље"
 
 #: pcbnew/widgets/search_handlers.cpp:453
 #: pcbnew/widgets/search_handlers.cpp:539
-#, fuzzy
 msgid "Class"
 msgstr "Класа"
 
 #: pcbnew/widgets/search_handlers.cpp:493
 #: pcbnew/widgets/search_handlers.cpp:584
-#, fuzzy
 msgid "No Net"
 msgstr "Без мреже"
 
 #: pcbnew/widgets/search_handlers.cpp:627
-#, fuzzy
 msgid "Drills"
 msgstr "Бушотине"
 
 #: pcbnew/widgets/vertex_editor_pane.cpp:56
-#, fuzzy
 msgid "X coord"
 msgstr "X координата"
 
 #: pcbnew/widgets/vertex_editor_pane.cpp:57
-#, fuzzy
 msgid "Y coord"
 msgstr "Y координата"
 
 #: pcbnew/widgets/vertex_editor_pane.cpp:339
-#, fuzzy
 msgid "Edit Vertex"
 msgstr "Уреди теме"
 
 #: pcbnew/zone.cpp:991
-#, fuzzy
 msgid "No vias"
 msgstr "Без вија"
 
 #: pcbnew/zone.cpp:994
-#, fuzzy
 msgid "No tracks"
 msgstr "Без водова"
 
 #: pcbnew/zone.cpp:997
-#, fuzzy
 msgid "No pads"
 msgstr "Без падова"
 
 #: pcbnew/zone.cpp:1000
-#, fuzzy
 msgid "No zone fills"
 msgstr "Без попуна зона"
 
 #: pcbnew/zone.cpp:1003
-#, fuzzy
 msgid "No footprints"
 msgstr "Без отисака"
 
 #: pcbnew/zone.cpp:1006
-#, fuzzy
 msgid "Restrictions"
 msgstr "Ограничења"
 
 #: pcbnew/zone.cpp:1009
-#, fuzzy
 msgid "Placement source"
 msgstr "Извор размештаја"
 
@@ -60577,77 +60276,71 @@ msgid "%s"
 msgstr "%s"
 
 #: pcbnew/zone.cpp:1075
-#, fuzzy
 msgid "Filled Area"
 msgstr "Попуњена површина"
 
 #: pcbnew/zone.cpp:1093
-#, fuzzy
 msgid "Outline Area"
 msgstr "Површина контуре"
 
 #: pcbnew/zone.cpp:1105
-#, fuzzy
 msgid "Corner Count"
 msgstr "Број углова"
 
 #: pcbnew/zone.cpp:1152
-#, fuzzy
 msgid "Teardrop Area"
 msgstr "Површина сузе"
 
 #: pcbnew/zone.cpp:1154
-#, fuzzy
 msgid "Copper Zone"
 msgstr "Бакарна зона"
 
 #: pcbnew/zone.cpp:1156
-#, fuzzy
 msgid "Non-copper Zone"
 msgstr "Небакарна зона"
 
 #: pcbnew/zone.cpp:1304
-#, fuzzy, c-format
+#, c-format
 msgid "on %s"
 msgstr "на %s"
 
 #: pcbnew/zone.cpp:1308
-#, fuzzy, c-format
+#, c-format
 msgid "on %s and %s"
 msgstr "на %s и %s"
 
 #: pcbnew/zone.cpp:1314
-#, fuzzy, c-format
+#, c-format
 msgid "on %s, %s and %s"
 msgstr "на %s, %s и %s"
 
 #: pcbnew/zone.cpp:1321
-#, fuzzy, c-format
+#, c-format
 msgid "on %s, %s and %zu more"
 msgstr "на %s, %s и још %zu"
 
 #: pcbnew/zone.cpp:1331
-#, fuzzy, c-format
+#, c-format
 msgid "Rule Area %s"
 msgstr "Област правила %s"
 
 #: pcbnew/zone.cpp:1336
-#, fuzzy, c-format
+#, c-format
 msgid "Rule area '%s' %s"
 msgstr "Област правила '%s' %s"
 
 #: pcbnew/zone.cpp:1343
-#, fuzzy, c-format
+#, c-format
 msgid "Teardrop %s %s"
 msgstr "Суза %s %s"
 
 #: pcbnew/zone.cpp:1351
-#, fuzzy, c-format
+#, c-format
 msgid "Zone %s %s, priority %d"
 msgstr "Зона %s %s, приоритет %d"
 
 #: pcbnew/zone.cpp:1358
-#, c-format, fuzzy
+#, c-format
 msgid "Zone '%s' %s %s, priority %d"
 msgstr "Зона '%s' %s %s, приоритет %d"
 
@@ -60656,112 +60349,91 @@ msgid "Keepout"
 msgstr "Зона забране"
 
 #: pcbnew/zone.cpp:2103
-#, fuzzy
 msgid "Keep Out Tracks"
 msgstr "Забрани водове"
 
 #: pcbnew/zone.cpp:2108
-#, fuzzy
 msgid "Keep Out Vias"
 msgstr "Забрани вије"
 
 #: pcbnew/zone.cpp:2113
-#, fuzzy
 msgid "Keep Out Pads"
 msgstr "Забрани падове"
 
 #: pcbnew/zone.cpp:2118
-#, fuzzy
 msgid "Keep Out Zone Fills"
 msgstr "Забрани попуне зона"
 
 #: pcbnew/zone.cpp:2123
-#, fuzzy
 msgid "Keep Out Footprints"
 msgstr "Забрани отиске"
 
 #: pcbnew/zone.cpp:2136
-#, fuzzy
 msgid "Source Type"
 msgstr "Тип извора"
 
 #: pcbnew/zone.cpp:2141
-#, fuzzy
 msgid "Source Name"
 msgstr "Назив извора"
 
 #: pcbnew/zone.cpp:2154
-#, fuzzy
 msgid "Hatch Orientation"
 msgstr "Оријентација шрафуре"
 
 #: pcbnew/zone.cpp:2169
-#, fuzzy
 msgid "Cannot be less than zone minimum width"
 msgstr "Не може бити мање од минималне ширине зоне"
 
 #: pcbnew/zone.cpp:2174
-#, fuzzy
 msgid "Hatch Width"
 msgstr "Ширина шрафуре"
 
 #: pcbnew/zone.cpp:2181
-#, fuzzy
 msgid "Hatch Gap"
 msgstr "Размак шрафуре"
 
 #: pcbnew/zone.cpp:2188
-#, fuzzy
 msgid "Hatch Minimum Hole Ratio"
 msgstr "Минимални однос отвора шрафуре"
 
 #: pcbnew/zone.cpp:2196
-#, fuzzy
 msgid "Smoothing Effort"
 msgstr "Степен заобљавања"
 
 #: pcbnew/zone.cpp:2202
-#, fuzzy
 msgid "Smoothing Amount"
 msgstr "Количина заобљавања"
 
 #: pcbnew/zone.cpp:2208
-#, fuzzy
 msgid "Remove Islands"
 msgstr "Уклони острва"
 
 #: pcbnew/zone.cpp:2213
-#, fuzzy
 msgid "Minimum Island Area"
 msgstr "Минимална површина острва"
 
 #: pcbnew/zone.cpp:2227
-#, fuzzy
 msgid "Minimum Width"
 msgstr "Минимална ширина"
 
 #: pcbnew/zone_filler.cpp:508
-#, fuzzy
 msgid "Checking zone fills..."
 msgstr "Проверавање попуна зона..."
 
 #: pcbnew/zone_filler.cpp:509
-#, fuzzy
 msgid "Building zone fills..."
 msgstr "Изградња попуна зона..."
 
 #: pcbnew/zone_filler.cpp:955
-#, fuzzy
 msgid "Removing isolated copper islands..."
 msgstr "Уклањање изолованих бакарних острва..."
 
 #: pcbnew/zone_filler.cpp:1214
-#, fuzzy
 msgid "Refilling overlapping zones..."
 msgstr "Поновно попуњавање зона које се преклапају..."
 
 #: pcbnew/zone_filler.cpp:1375
-#, c-format, fuzzy
+#, c-format
 msgid ""
 "Zone fills may be incorrect: iterative refill did not converge after %d "
 "passes.\n"
@@ -60776,14 +60448,12 @@ msgstr ""
 "поједноставите зоне."
 
 #: pcbnew/zone_filler.cpp:1647
-#, fuzzy
 msgid "Prototype zone fill enabled. Disable setting and refill?"
 msgstr ""
 "Пробни режим попуњавања зона је укључен. Желите ли да га искључите и поново "
 "попуните зоне?"
 
 #: pcbnew/zone_filler.cpp:1649
-#, fuzzy
 msgid "Disable and refill"
 msgstr "Искључи и поново попуни"
 
@@ -60792,7 +60462,6 @@ msgid "Continue without Refill"
 msgstr "Настави без поновног попуњавања"
 
 #: pcbnew/zone_filler.cpp:1664
-#, fuzzy
 msgid "Zone fills are out-of-date. Refill?"
 msgstr "Попуне зона нису ажурне. Желите ли да их поново попуните?"
 
@@ -60812,7 +60481,6 @@ msgstr "Померај Y"
 #: pcbnew/zone_manager/dialog_zone_manager_base.cpp:79
 #: pcbnew/zone_manager/dialog_zone_manager_base.cpp:84
 #: pcbnew/zone_manager/dialog_zone_manager_base.cpp:89
-#, fuzzy
 msgid ""
 "Top zone has the highest priority. When a zone is inside another zone, if "
 "its priority is higher, its outlines are removed from the other zone."
@@ -60821,7 +60489,6 @@ msgstr ""
 "виши приоритет, њене контуре се уклањају из друге зоне."
 
 #: pcbnew/zone_manager/dialog_zone_manager_base.cpp:97
-#, fuzzy
 msgid ""
 "Automatically assign zone priorities based on connectivity analysis of "
 "overlapping regions."
@@ -60830,22 +60497,18 @@ msgstr ""
 "се преклапају."
 
 #: pcbnew/zone_manager/dialog_zone_manager_base.cpp:146
-#, fuzzy
 msgid "Refill zones"
 msgstr "Поново попуни зоне"
 
 #: pcbnew/zone_manager/dialog_zone_manager_base.cpp:147
-#, fuzzy
 msgid "Refill zones after changes made on board"
 msgstr "Поново попуни зоне после измена на плочи"
 
 #: pcbnew/zone_manager/dialog_zone_manager_base.cpp:154
-#, fuzzy
 msgid "Update Displayed Zones"
 msgstr "Ажурирај приказане зоне"
 
 #: pcbnew/zone_manager/dialog_zone_manager_base.cpp:155
-#, fuzzy
 msgid ""
 "Update filled areas shown in dialog, according to the new current settings"
 msgstr ""
@@ -60857,22 +60520,18 @@ msgid "Zone Manager"
 msgstr "Менаџер зона"
 
 #: pcbnew/zones.h:61
-#, fuzzy
 msgid "inherited"
 msgstr "наслеђено"
 
 #: pcbnew/zones.h:63
-#, fuzzy
 msgid "thermal reliefs"
 msgstr "термално повезивање"
 
 #: pcbnew/zones.h:64
-#, fuzzy
 msgid "solid"
 msgstr "пуна"
 
 #: pcbnew/zones.h:65
-#, fuzzy
 msgid "thermal reliefs for PTH"
 msgstr "термално повезивање за PTH"
 
@@ -60895,17 +60554,14 @@ msgid "Create a component from a bitmap for use with KiCad"
 msgstr ""
 
 #: resources/linux/launchers/org.kicad.eeschema.desktop.in:10
-#, fuzzy
 msgid "KiCad Schematic Editor (Standalone)"
 msgstr "KiCad уређивач шема (самостални)"
 
 #: resources/linux/launchers/org.kicad.eeschema.desktop.in:11
-#, fuzzy
 msgid "Schematic Capture Tool"
 msgstr "Алат за израду електричних шема"
 
 #: resources/linux/launchers/org.kicad.eeschema.desktop.in:12
-#, fuzzy
 msgid "Standalone schematic editor for KiCad schematics"
 msgstr "Самостални уређивач шема за KiCad шеме"
 
@@ -60914,17 +60570,14 @@ msgid "eeschema"
 msgstr "еeschema"
 
 #: resources/linux/launchers/org.kicad.gerbview.desktop.in:11
-#, fuzzy
 msgid "Gerber File Viewer"
 msgstr "Прегледач Gerber датотека"
 
 #: resources/linux/launchers/org.kicad.gerbview.desktop.in:12
-#, fuzzy
 msgid "View Gerber files"
 msgstr "Прегледај Gerber датотеке"
 
 #: resources/linux/launchers/org.kicad.gerbview.desktop.in:13
-#, fuzzy
 msgid "gerbview;PCB;Gerber;"
 msgstr "gerbview;PCB;Gerber;"
 
@@ -60933,12 +60586,10 @@ msgid "Projectmanager;"
 msgstr "Пројектменаџер;"
 
 #: resources/linux/launchers/org.kicad.kicad.desktop.in:12
-#, fuzzy
 msgid "EDA Suite"
 msgstr "EDA пакет"
 
 #: resources/linux/launchers/org.kicad.kicad.desktop.in:13
-#, fuzzy
 msgid "Suite of tools for schematic design and circuit board layout"
 msgstr ""
 "Пакет алата за пројектовање електричних шема и размештај штампаних плоча"
@@ -60956,47 +60607,38 @@ msgid "PCB Calculator"
 msgstr "PCB дигитрон"
 
 #: resources/linux/launchers/org.kicad.pcbcalculator.desktop.in:12
-#, fuzzy
 msgid "Calculator for various electronics-related computations"
 msgstr "Калкулатор за разна израчунавања из електронике"
 
 #: resources/linux/launchers/org.kicad.pcbnew.desktop.in:4
-#, fuzzy
 msgid "pcbnew;PCB;Circuit;Layout;Design;Editor;Footprint;"
 msgstr "pcbnew;PCB;Circuit;Layout;Design;Editor;Footprint;"
 
 #: resources/linux/launchers/org.kicad.pcbnew.desktop.in:11
-#, fuzzy
 msgid "KiCad PCB Editor (Standalone)"
 msgstr "KiCad уређивач плоче (самостални)"
 
 #: resources/linux/launchers/org.kicad.pcbnew.desktop.in:12
-#, fuzzy
 msgid "PCB layout editor"
 msgstr "Уређивач размештаја плоче"
 
 #: resources/linux/launchers/org.kicad.pcbnew.desktop.in:13
-#, fuzzy
 msgid "Standalone circuit board editor for KiCad boards"
 msgstr "Самостални уређивач штампаних плоча за KiCad плоче"
 
 #: resources/linux/metainfo/org.kicad.kicad.metainfo.xml.in:14
-#, fuzzy
 msgid "An EDA suite for schematic and circuit board design"
 msgstr "EDA пакет за пројектовање електричних шема и штампаних плоча"
 
 #: resources/linux/metainfo/org.kicad.kicad.metainfo.xml.in:35
-#, fuzzy
 msgid "EDA"
 msgstr "EDA"
 
 #: resources/linux/metainfo/org.kicad.kicad.metainfo.xml.in:38
-#, fuzzy
 msgid "Circuit board"
 msgstr "Штампана плоча"
 
 #: resources/linux/metainfo/org.kicad.kicad.metainfo.xml.in:50
-#, fuzzy
 msgid ""
 "KiCad is a free and open-source electronics design automation (EDA) suite. "
 "It features schematic capture, integrated circuit simulation, printed "
@@ -61013,22 +60655,18 @@ msgstr ""
 "на Linux-у, Windows-у и macOS-у."
 
 #: resources/linux/metainfo/org.kicad.kicad.metainfo.xml.in:62
-#, fuzzy
 msgid "KiCad PCB Layout Editor"
 msgstr "KiCad уређивач штампаних плоча"
 
 #: resources/linux/metainfo/org.kicad.kicad.metainfo.xml.in:82
-#, fuzzy
 msgid "The KiCad Developers"
 msgstr "KiCad програмери"
 
 #: resources/linux/mime/kicad-gerbers.xml.in:5
-#, fuzzy
 msgid "Gerber file"
 msgstr "Gerber датотека"
 
 #: resources/linux/mime/kicad-gerbers.xml.in:27
-#, fuzzy
 msgid "Excellon drill file"
 msgstr "Excellon датотека бушења"
 
@@ -61041,22 +60679,18 @@ msgid "KiCad Schematic"
 msgstr "KiCad шема"
 
 #: resources/linux/mime/kicad-kicad.xml.in:27
-#, fuzzy
 msgid "KiCad Printed Circuit Board"
 msgstr "KiCad штампана плоча"
 
 #: resources/linux/mime/kicad-kicad.xml.in:41
-#, fuzzy
 msgid "KiCad Footprint"
 msgstr "KiCad отисак"
 
 #: resources/linux/mime/kicad-kicad.xml.in:55
-#, fuzzy
 msgid "KiCad Schematic Symbol"
 msgstr "KiCad симбол шеме"
 
 #: resources/linux/mime/kicad-kicad.xml.in:69
-#, fuzzy
 msgid "KiCad Drawing Sheet"
 msgstr "KiCad лист за цртање"
 
