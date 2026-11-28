@@ -18,7 +18,7 @@ msgstr ""
 "Project-Id-Version: kicad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-11-28 12:51+0000\n"
+"PO-Revision-Date: 2026-11-28 23:22+0000\n"
 "Last-Translator: 2tama3 <2tama3@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/kicad/master-"
 "source/ja/>\n"
@@ -39405,12 +39405,14 @@ msgstr "機能を近似ではなく省略; 描画や電気データを削除す�
 msgid ""
 "Copy this library folder beside the output board and downgrade its footprints"
 msgstr ""
+"このライブラリ フォルダを出力基板の隣にコピーして、そしてそのフットプリントを"
+"、ダウングレードしてください"
 
 #: kicad/cli/command_pcb_downgrade.cpp:65
 #: kicad/cli/command_project_downgrade.cpp:74
 #: kicad/cli/command_sch_downgrade.cpp:66
 msgid "Flatten this variant into the export. Default is the base design."
-msgstr ""
+msgstr "このエクスポートでバリアントをフラット化します。デフォルトは基本設計です。"
 
 #: kicad/cli/command_pcb_downgrade.cpp:83
 #: kicad/cli/command_pcb_export_dxf.cpp:146
@@ -40804,7 +40806,7 @@ msgstr "実行コマンドジョブ設定"
 
 #: kicad/dialogs/dialog_export_older_version.cpp:34
 msgid "Base design"
-msgstr "基底設計"
+msgstr "基本設計"
 
 #: kicad/dialogs/dialog_export_older_version.cpp:47
 msgid "Continue"
@@ -59213,7 +59215,7 @@ msgstr "グラフィック線の終端"
 msgid ""
 "Converted to printed polygons with the shortened line body. Ending "
 "editability is lost."
-msgstr ""
+msgstr "短くした線のボディは多角形に変換されました。端の編集はもうできません。"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2650
 msgid ""
@@ -59414,7 +59416,7 @@ msgstr "ハッチング導体塗りつぶし"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2761
 msgid "Converted to a solid fill. Copper geometry may change."
-msgstr ""
+msgstr "塗りつぶしに変換されました。導体の形状が変更されるかもしれません。"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2778
 msgid "PCB points"
@@ -59459,12 +59461,16 @@ msgstr "平文のボックスを描画。"
 #: pcbnew/downgrade/board_downgrade.cpp:2794
 msgid "Knockout text boxes are omitted instead of drawn as plain text."
 msgstr ""
+"白抜き文字ボックスは、平文テキストとして描画されるのではなく、省略されました"
+"。"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2798
 msgid ""
 "Rounded rectangles and rounded custom pad primitives are omitted. Copper "
 "geometry may change."
 msgstr ""
+"角を丸めた長方形や、角を丸めたカスタム パッドは、省略されました。導体の形状が"
+"変更されるかもしれません。"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2799
 msgid "Knockout table cells"
@@ -59477,7 +59483,7 @@ msgstr "プレーン セルを描画。"
 #: pcbnew/downgrade/board_downgrade.cpp:2803
 msgid ""
 "Knockout cell contents are omitted; empty cells and the table grid are kept."
-msgstr ""
+msgstr "切り抜きセルの内容は省略されます; 空のセルと表の枠は保持されます。"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2804
 msgid "Per-zone layer properties"
@@ -59485,7 +59491,7 @@ msgstr "ゾーン毎のプロパティ"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2805
 msgid "The per-layer overrides are removed."
-msgstr ""
+msgstr "レイヤー毎の上書きは削除しました。"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2807
 msgid "User layers past User_9"
@@ -59493,7 +59499,7 @@ msgstr "ユーザー レイヤーが User_9 を越えた"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2808
 msgid "The target supports only 9 user layers."
-msgstr ""
+msgstr "ターゲットはユーザーレイヤー9だけに対応している。"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2810
 msgid "Custom footprint stackups"
@@ -59503,7 +59509,7 @@ msgstr "カスタム フットプリント 積層構造"
 msgid ""
 "The target would expand the footprint's inner layers and change its "
 "connectivity."
-msgstr ""
+msgstr "ターゲットはフットプリントの内層を展開し、その接続性を変更します。"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2813
 msgid "Scaled footprints"
@@ -59520,7 +59526,7 @@ msgstr "未レビューの基板フォーマット"
 #: pcbnew/downgrade/board_downgrade.cpp:2835
 msgid ""
 "The current board format has changed since the downgrade rules were reviewed."
-msgstr ""
+msgstr "ダウングレード ルールが見直されて以来、現在の基板の形式は変更されました。"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2840
 msgid "PNG plot selection"
@@ -59528,7 +59534,7 @@ msgstr "PNG プロット選択"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2841
 msgid "The unsupported plot format is reset to Gerber."
-msgstr ""
+msgstr "対応していないプロット フォーマットはガーバーにリセットされた。"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2850
 msgid "Unresolved post-target text"
@@ -59537,13 +59543,13 @@ msgstr "未解決の対象テキスト"
 #: pcbnew/downgrade/board_downgrade.cpp:2851
 msgid ""
 "Affected property variables or expressions could not be safely resolved."
-msgstr ""
+msgstr "影響を受けるプロパティの変数または式を、安全に解決できませんでした。"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2858
 msgid ""
 "Affected displayed text is resolved to its current value and loses dynamic "
 "evaluation."
-msgstr ""
+msgstr "影響を受けた表示テキストは現在値で決まり、動的評価を失います。"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2867
 msgid "Styled graphic line endings"
@@ -59554,6 +59560,8 @@ msgid ""
 "Dashed, colored, or unresolved-width line endings cannot be faithfully "
 "converted. The omission policy can remove just the endpoint embellishments."
 msgstr ""
+"破線、色付き、または幅が未決の線の終端は正確に変換できません。 省略ポリシーで"
+"は終端の装飾だけを取り除くことができます。"
 
 #: pcbnew/drc/drc_cache_generator.cpp:198
 msgid "Gathering copper items..."
@@ -59658,11 +59666,11 @@ msgstr "パッドはスルーホール パッドではありません。接続�
 #: pcbnew/drc/drc_engine.cpp:1166
 #, c-format
 msgid "Net tie on %s; clearance: 0."
-msgstr "%s でシート タイトルを上書き; クリアランス: 0."
+msgstr "%s のネットタイ; クリアランス: 0."
 
 #: pcbnew/drc/drc_engine.cpp:1169
 msgid "net tie"
-msgstr "シート タイトル"
+msgstr "ネットタイ"
 
 #: pcbnew/drc/drc_engine.cpp:1196 pcbnew/drc/drc_engine.cpp:1206
 #, c-format
@@ -61182,6 +61190,8 @@ msgid ""
 "Net class '%s' cannot be used in rules; its clearance and width are not "
 "checked"
 msgstr ""
+"ネットクラス '%s' はルールで使用できません; クリアランスと幅はチェックされま"
+"せん"
 
 #: pcbnew/drc/drc_test_provider_misc.cpp:662
 msgid "Checking net class names..."
@@ -61795,7 +61805,7 @@ msgstr "ひとつのマイクロビアに積み重ねることができる最大
 msgid ""
 "Hole depth divided by drill diameter, 8 to 10 for drilled holes and 1 for "
 "microvias"
-msgstr ""
+msgstr "穴の深さをドリル直径で割った値、ドリル穴は8～10、マイクロビアは1"
 
 #: pcbnew/drc/rule_editor/drc_re_numeric_constraint_types.h:229
 msgid "Minimum drill diameter"
@@ -63498,7 +63508,7 @@ msgstr "他の調整パターン内のセグメントを調整することはで
 #: pcbnew/generators/pcb_tuning_pattern.cpp:3151
 #, c-format
 msgid "No tuning pattern added: no meanders were needed or would fit (%s)."
-msgstr ""
+msgstr "チューニング パターンは追加しません: 蛇行や寄り添う必要はなかった (%s) 。"
 
 #: pcbnew/generators/pcb_tuning_pattern.cpp:3158
 msgid "Tune"
@@ -63687,6 +63697,8 @@ msgstr "ビア ステッチング除外の除去"
 #: pcbnew/import_design_rules.cpp:37
 msgid "Imported design rules were not saved, the board has no name.\n"
 msgstr ""
+"インポートされたデザイン ルールは保存されません。 基板には名前がありません"
+"。\n"
 
 #: pcbnew/import_design_rules.cpp:56
 #, c-format
@@ -63772,6 +63784,8 @@ msgid ""
 "Named %d board nets after the schematic, %d already matched, %d differ and "
 "%d unconnected pads named.\n"
 msgstr ""
+"回路図に基づいて %d 個の基板ネットに名前を付けました。 %d 個は既に一致してお"
+"り、 %d 個は異なり、%d 個の接続されていないパッドに名前を付けました。\n"
 
 #: pcbnew/initpcb.cpp:48
 msgid ""
@@ -64605,6 +64619,8 @@ msgid ""
 "Found a footprint matching %s, but the footprint's 'Not in schematic' flag "
 "indicates there should be no matching symbol."
 msgstr ""
+"フットプリント %s に一致するものが見つかりましたが、 フットプリントの '回路図"
+"にない ' フラグは一致するシンボルが存在しないことを示しています。"
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:2551
 #, c-format
@@ -65530,6 +65546,8 @@ msgstr "配置に影響を及ぼす"
 msgid ""
 "Footprint %s has stacked pads on different nets and is imported as a net tie"
 msgstr ""
+"フットプリント %s は異なるネット上にスタック化されたパッドがあり、ネットタイ"
+"としてインポートされた"
 
 #: pcbnew/pcb_io/allegro/allegro_builder.cpp:4938
 msgid "Constructing caches"
@@ -65659,6 +65677,8 @@ msgid ""
 "%d tiny jogs in the board outline were removed; the largest moved an outline "
 "end by %s."
 msgstr ""
+"基板外形の %d 個の小さな凹凸を削除しました。大きな のもの %s は輪郭の端を移動"
+"させました。"
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:2536
 msgid "Loading netclasses..."
@@ -66847,7 +66867,7 @@ msgstr "EasyEDA (JLCEDA) Pro v3 プロジェクト"
 
 #: pcbnew/pcb_io/easypc/easypc_pcb_builder.cpp:194
 msgid "Easy-PC design has no design root."
-msgstr ""
+msgstr "Easy-PCデザインにはデザイン ルートがありません。"
 
 #: pcbnew/pcb_io/easypc/easypc_pcb_builder.cpp:653
 #, c-format
