@@ -18,7 +18,7 @@ msgstr ""
 "Project-Id-Version: kicad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-11-27 11:51+0000\n"
+"PO-Revision-Date: 2026-11-28 12:51+0000\n"
 "Last-Translator: 2tama3 <2tama3@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/kicad/master-"
 "source/ja/>\n"
@@ -11952,6 +11952,8 @@ msgid ""
 "This rebase was started by another program, and only that program can finish "
 "or abort it."
 msgstr ""
+"このリベースは別のプログラムが始めたものです。 そして完了または中止できるのは"
+"そのプログラムだけです。"
 
 #: common/git/libgit_backend.cpp:3392
 msgid ""
@@ -11959,6 +11961,9 @@ msgid ""
 "another program. Only that program can end the search and bring the project "
 "back."
 msgstr ""
+"このプロジェクトは、 別のプログラムによって始められた履歴の検索の途中にありま"
+"す。 その検索を終えプロジェクトを元に戻すことができるのは、 そのプログラムだ"
+"けです。"
 
 #: common/git/libgit_backend.cpp:3536
 msgid "The merge has no conflicts."
@@ -11978,10 +11983,13 @@ msgid ""
 "merge would overwrite those changes. Get changes again to redo the merge "
 "with the current files."
 msgstr ""
+"衝突を解決するあいだにファイルが変更されており、マージを終了するとこれら変更"
+"が上書きされます。現在のファイルでマージをやり直すために再度変更の取得をして"
+"ください。"
 
 #: common/git/libgit_backend.cpp:3651
 msgid "The repository changed while resolving. Get changes again."
-msgstr ""
+msgstr "解決するあいだにリポジトリが変更されており、再度変更の取得をしてください。"
 
 #: common/git/libgit_backend.cpp:3669 common/git/libgit_backend.cpp:3703
 #, c-format
@@ -12018,6 +12026,8 @@ msgid ""
 "Could not record the merge commit, and the working files may have been "
 "changed: %s"
 msgstr ""
+"マージ コミットが記録できませんでした。作業ファイルが変更された可能性がありま"
+"す: %s"
 
 #: common/git/project_git_utils.cpp:375
 msgid ""
@@ -25708,6 +25718,8 @@ msgid ""
 "Cannot export: the result still uses '%s', which %s cannot open. This "
 "feature has no downgrade rule yet.\n"
 msgstr ""
+"エクスポートできません: 結果はまだ %s を使用していて、%s では開けません。 こ"
+"の機能にはまだダウングレードのルールがありません。\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:2218
 #, c-format
@@ -47722,7 +47734,7 @@ msgstr "バーコードを変更"
 #: pcbnew/pcb_fields_grid_table.cpp:161 pcbnew/pcb_text.cpp:933
 #: pcbnew/pcb_textbox.cpp:1083 pcbnew/tools/match_properties.cpp:175
 msgid "Knockout"
-msgstr "白抜き文字"
+msgstr "白抜き文字／切り抜き"
 
 #: pcbnew/dialogs/dialog_barcode_properties_base.cpp:59
 msgid "If checked, the barcode will be inverted with a margin around it"
@@ -59207,7 +59219,7 @@ msgstr ""
 msgid ""
 "Endpoint embellishments are removed. The supported line body and its style "
 "are kept."
-msgstr ""
+msgstr "端点の装飾は削除されます。対応している線のボディとスタイルは保持されます。"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2651
 msgid "Footprint simulation exclusions"
@@ -59218,6 +59230,8 @@ msgid ""
 "Simulation exclusions are removed. The target may include these footprints "
 "in simulation."
 msgstr ""
+"シミュレーションの除外は削除されます。 ターゲットはこれらのフットプリントを"
+"シミュレーションに含めることができます。"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2654
 msgid "Custom properties"
@@ -59228,6 +59242,8 @@ msgid ""
 "Custom item metadata is removed after affected displayed text has been "
 "resolved."
 msgstr ""
+"カスタム アイテムの付帯情報は影響した表示テキストを解決したあとで削除されます"
+"。"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2657
 msgid "Drill charts and maps"
@@ -59238,6 +59254,8 @@ msgid ""
 "Drill chart tables and drill map symbols are removed from the fabrication "
 "drawings. Holes are kept."
 msgstr ""
+"ドリル表 テーブルとドリル マップ シンボルは基板製造用図から削除されます。穴は"
+"保持されます。"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2660
 msgid "Drill symbol configuration"
@@ -59247,7 +59265,7 @@ msgstr "ドリルシンボル設定"
 msgid ""
 "Drill symbol assignments and display settings are removed. Holes are "
 "unchanged."
-msgstr ""
+msgstr "ドリル シンボル 割り当てと表示設定は削除しました。穴は変更されていません。"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2663
 msgid "Linked placement rule areas"
@@ -59258,6 +59276,8 @@ msgid ""
 "Links between placement rule areas and their saved repeat layout options are "
 "removed. The copied layouts are kept."
 msgstr ""
+"レイアウト ルール領域とそれに保存された繰り返しレイアウト オプションとの関連"
+"は削除されました。 コピーされたレイアウトは保持されます。"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2674
 msgid "No equivalent in the target. Connectivity will change."
@@ -59301,7 +59321,7 @@ msgstr "フットプリントユニット付帯情報"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2693
 msgid "Pin-to-unit assignments used for gate swapping are removed."
-msgstr ""
+msgstr "ゲートの交換に使用されるピンとユニットの割り当ては削除しました。"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2695
 #: pcbnew/tools/match_properties.cpp:72
@@ -59310,11 +59330,11 @@ msgstr "バーコード"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2696
 msgid "Converted to the printed polygons. No longer editable as a barcode."
-msgstr ""
+msgstr "多角形に変換されました。バーコードの編集はもうできません。"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2698
 msgid "Barcodes are omitted instead of converted to polygons."
-msgstr ""
+msgstr "バーコードは多角形に変換ではなく省略した。"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2699
 msgid "PCB variants"
@@ -59322,7 +59342,7 @@ msgstr "プリント基板バリアント"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2700
 msgid "Variant registry and per-footprint overrides are removed."
-msgstr ""
+msgstr "バリアントのレジストリとフットプリント毎の上書きは削除しました。"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2702
 msgid "Jumper pad groups"
@@ -59362,11 +59382,11 @@ msgstr "ビアをスキップ"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2714
 msgid "Approximated by keeping only the start and end layers."
-msgstr ""
+msgstr "開始と終了のレイヤーを残して近似された。"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2723
 msgid "Written with the older combined blind type."
-msgstr ""
+msgstr "旧式のブラインド タイプで書かれています。"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2731
 msgid "Zone layer defaults"
@@ -59382,11 +59402,11 @@ msgstr "パッドからダイまでの遅延"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2735
 msgid "Pad-to-die delay is removed."
-msgstr ""
+msgstr "パッドからダイまでの遅延は削除しました。"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2759
 msgid "The hatch fill is omitted. The supported outline is kept."
-msgstr ""
+msgstr "ハッチ塗りつぶしは省略した。対応しているアウトラインは保持されます。"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2760
 msgid "Hatched copper fills"
@@ -59402,7 +59422,7 @@ msgstr "プリント基板のポイント"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2779
 msgid "No equivalent in the target. Points are removed."
-msgstr ""
+msgstr "ターゲットに相当するものはありません。ポイントは削除しました。"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2781
 msgid "Via protection"
@@ -59410,7 +59430,7 @@ msgstr "ビア保護"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2782
 msgid "IPC-4761 covering, plugging, capping, and filling are removed."
-msgstr ""
+msgstr "IPC-4761のカバー、プラグ、キャップ、充填を削除しました。"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2784
 msgid "Dielectric frequency models"
@@ -59418,7 +59438,7 @@ msgstr "誘電体周波数モデル:"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2785
 msgid "The frequency-dependent dielectric model is removed."
-msgstr ""
+msgstr "周波数依存の誘電体モデルを削除しました。"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2787
 msgid "Group design block links"
@@ -59430,7 +59450,7 @@ msgstr "グループからそのデザインブロックへのリンクを削除
 
 #: pcbnew/downgrade/board_downgrade.cpp:2790
 msgid "Knockout text boxes"
-msgstr ""
+msgstr "白抜き文字ボックス"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2791
 msgid "Drawn as plain text boxes."
