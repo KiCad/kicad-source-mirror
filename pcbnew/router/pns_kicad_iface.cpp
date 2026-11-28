@@ -64,6 +64,7 @@
 
 #include <wx/log.h>
 
+#include <algorithm>
 #include <memory>
 #include <unordered_map>
 #include <unordered_set>
@@ -346,9 +347,16 @@ private:
     // collideSimple inner loop and walks the DRC engine map otherwise.
     std::optional<bool> m_hasUserPhysicalConstraint;
 
+    void cacheClearance( const PNS::ITEM* aA, const PNS::ITEM* aB, bool aFlag, int aValue );
+
     std::unordered_map<CLEARANCE_CACHE_KEY, int> m_clearanceCache;
     std::unordered_map<TEMP_CLEARANCE_CACHE_KEY, int>    m_tempClearanceCache;
     std::unordered_map<HULL_CACHE_KEY, SHAPE_LINE_CHAIN> m_hullCache;
+
+    // Reverse indices so each NODE teardown clears only the dirty items' entries instead of scanning the cache.
+    // Partner vectors list each pair once per side, so resolver teardown frees one block per item
+    std::unordered_map<const PNS::ITEM*, std::vector<const PNS::ITEM*>> m_clearancePartners;
+    std::unordered_map<const PNS::ITEM*, std::vector<HULL_CACHE_KEY>>   m_hullKeys;
 };
 
 
@@ -840,30 +848,71 @@ bool PNS_PCBNEW_RULE_RESOLVER::QueryConstraint( PNS::CONSTRAINT_TYPE aType,
 
 void PNS_PCBNEW_RULE_RESOLVER::ClearCacheForItems( std::vector<const PNS::ITEM*>& aItems )
 {
-    if( aItems.empty() )
+    for( const PNS::ITEM* item : aItems )
+    {
+        if( auto it = m_clearancePartners.find( item ); it != m_clearancePartners.end() )
+        {
+            for( const PNS::ITEM* partner : it->second )
+            {
+                m_clearanceCache.erase( CLEARANCE_CACHE_KEY( item, partner, false ) );
+                m_clearanceCache.erase( CLEARANCE_CACHE_KEY( item, partner, true ) );
+
+                if( partner == item )
+                    continue;
+
+                if( auto pit = m_clearancePartners.find( partner ); pit != m_clearancePartners.end() )
+                {
+                    std::vector<const PNS::ITEM*>& links = pit->second;
+                    auto                           link = std::find( links.begin(), links.end(), item );
+
+                    if( link != links.end() )
+                    {
+                        *link = links.back();
+                        links.pop_back();
+                    }
+
+                    if( links.empty() )
+                        m_clearancePartners.erase( pit );
+                }
+            }
+
+            m_clearancePartners.erase( item );
+        }
+
+        if( auto it = m_hullKeys.find( item ); it != m_hullKeys.end() )
+        {
+            for( const HULL_CACHE_KEY& key : it->second )
+                m_hullCache.erase( key );
+
+            m_hullKeys.erase( it );
+        }
+    }
+}
+
+
+void PNS_PCBNEW_RULE_RESOLVER::cacheClearance( const PNS::ITEM* aA, const PNS::ITEM* aB, bool aFlag,
+                                               int aValue )
+{
+    bool inserted = m_clearanceCache.insert_or_assign( CLEARANCE_CACHE_KEY( aA, aB, aFlag ), aValue ).second;
+
+    // The pair is already linked if either flag's entry was cached before
+    if( !inserted || m_clearanceCache.count( CLEARANCE_CACHE_KEY( aA, aB, !aFlag ) ) )
         return;
 
-    std::unordered_set<const PNS::ITEM*> dirtyItems( aItems.begin(), aItems.end() );
+    m_clearancePartners[aA].push_back( aB );
 
-    std::erase_if( m_clearanceCache,
-                   [&dirtyItems]( const auto& entry )
-                   {
-                       return dirtyItems.contains( entry.first.A ) || dirtyItems.contains( entry.first.B );
-                   } );
-
-    std::erase_if( m_hullCache,
-                   [&dirtyItems]( const auto& entry )
-                   {
-                       return dirtyItems.contains( entry.first.item );
-                   } );
+    if( aB != aA )
+        m_clearancePartners[aB].push_back( aA );
 }
 
 
 void PNS_PCBNEW_RULE_RESOLVER::ClearCaches()
 {
     m_clearanceCache.clear();
+    m_clearancePartners.clear();
     m_tempClearanceCache.clear();
     m_hullCache.clear();
+    m_hullKeys.clear();
     m_hasUserPhysicalConstraint.reset();
 }
 
@@ -888,6 +937,7 @@ const SHAPE_LINE_CHAIN& PNS_PCBNEW_RULE_RESOLVER::HullCache( const PNS::ITEM* aI
 
     SHAPE_LINE_CHAIN hull = aItem->Hull( aClearance, aWalkaroundThickness, aLayer );
     auto result = m_hullCache.emplace( key, std::move( hull ) );
+    m_hullKeys[aItem].push_back( key );
 
     return result.first->second;
 }
@@ -1020,7 +1070,7 @@ int PNS_PCBNEW_RULE_RESOLVER::Clearance( const PNS::ITEM* aA, const PNS::ITEM* a
     // cache. Temporary items the router creates while routing go in a separate cache we can
     // clear on their own.
     if( bothOwned )
-        m_clearanceCache[CLEARANCE_CACHE_KEY( aA, aB, aUseClearanceEpsilon )] = rv;
+        cacheClearance( aA, aB, aUseClearanceEpsilon, rv );
     else if( aA && aB )
         m_tempClearanceCache[TEMP_CLEARANCE_CACHE_KEY( aA, aB, aUseClearanceEpsilon )] = rv;
 
