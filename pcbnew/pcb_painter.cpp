@@ -3154,9 +3154,16 @@ void PCB_PAINTER::draw( const PCB_SHAPE* aShape, int aLayer )
                 chain.SetClosed( false );
 
                 if( outline_mode )
+                {
                     m_gal->DrawSegmentChain( chain, thickness );
+                }
                 else if( lineStyle == LINE_STYLE::SOLID )
+                {
+                    m_gal->SetIsFill( true );
+                    m_gal->SetIsStroke( false );
+
                     m_gal->DrawSegmentChain( chain, thickness );
+                }
             }
 
             break;
