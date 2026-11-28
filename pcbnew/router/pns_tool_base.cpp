@@ -20,11 +20,14 @@
  */
 
 
+#include <algorithm>
 #include <functional>
+#include <iterator>
 using namespace std::placeholders;
 
 #include <gal/graphics_abstraction_layer.h>
 #include <geometry/geometry_utils.h>
+#include <connectivity/connectivity_data.h>
 #include <pcb_painter.h>
 #include <pcbnew_settings.h>
 #include <view/view_controls.h>
@@ -260,10 +263,13 @@ ITEM* TOOL_BASE::pickSingleItem( const VECTOR2I& aWhere, NET_HANDLE aNet, int aL
 }
 
 
-void TOOL_BASE::highlightNets( bool aEnabled, std::set<NET_HANDLE> aNets )
+bool TOOL_BASE::highlightNets( bool aEnabled, std::set<NET_HANDLE> aNets )
 {
     RENDER_SETTINGS* rs = getView()->GetPainter()->GetSettings();
     std::set<int>    netcodes;
+
+    const bool          wasEnabled = rs->IsHighlightEnabled();
+    const std::set<int> wasNetcodes = rs->GetHighlightNetCodes();
 
     for( const NET_HANDLE& net : aNets )
         netcodes.insert( m_router->GetInterface()->GetNetCode( net ) );
@@ -297,9 +303,38 @@ void TOOL_BASE::highlightNets( bool aEnabled, std::set<NET_HANDLE> aNets )
         rs->SetHighlight( m_startHighlightNetcodes, m_startHighlightNetcodes.size() > 0 );
     }
 
+    const bool           isEnabled = rs->IsHighlightEnabled();
+    const std::set<int>& isNetcodes = rs->GetHighlightNetCodes();
+
+    if( wasEnabled == isEnabled && ( !isEnabled || wasNetcodes == isNetcodes ) )
+        return false;
+
+    // Moving the highlight between nets only recolours those nets, everything else stays dimmed
+    if( wasEnabled && isEnabled )
+    {
+        std::set<int> changed;
+
+        std::set_symmetric_difference( wasNetcodes.begin(), wasNetcodes.end(), isNetcodes.begin(),
+                                       isNetcodes.end(), std::inserter( changed, changed.end() ) );
+
+        std::shared_ptr<CONNECTIVITY_DATA> connectivity = board()->GetConnectivity();
+
+        for( int netcode : changed )
+        {
+            for( BOARD_CONNECTED_ITEM* item : connectivity->GetNetItems(
+                         netcode, { PCB_TRACE_T, PCB_ARC_T, PCB_VIA_T, PCB_PAD_T, PCB_ZONE_T, PCB_SHAPE_T } ) )
+            {
+                getView()->Update( item, KIGFX::COLOR );
+            }
+        }
+
+        return false;
+    }
+
     // Do not remove this call.  This is required to update the layers when we highlight a net.
     // In this case, highlighting a net dims all other elements, so the colors need to update
     getView()->UpdateAllLayersColor();
+    return true;
 }
 
 

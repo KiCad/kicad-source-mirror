@@ -1819,14 +1819,14 @@ bool ROUTER_TOOL::prepareInteractive( VECTOR2D aStartPosition )
         {
             if( PNS::NET_HANDLE coupledNet = m_router->GetRuleResolver()->DpCoupledNet( m_startItem->Net() ) )
             {
-                highlightNets( true, { m_startItem->Net(), coupledNet } );
-                recolorPending = false;
+                if( highlightNets( true, { m_startItem->Net(), coupledNet } ) )
+                    recolorPending = false;
             }
         }
         else
         {
-            highlightNets( true, { m_startItem->Net() } );
-            recolorPending = false;
+            if( highlightNets( true, { m_startItem->Net() } ) )
+                recolorPending = false;
         }
     }
 
@@ -1889,13 +1889,24 @@ bool ROUTER_TOOL::finishInteractive()
     m_startItem = nullptr;
     m_endItem   = nullptr;
 
-    frame()->SetActiveLayer( m_originalActiveLayer );
+    // As when starting, the layer change and the highlight would each recolour the whole view
+    bool recolorPending = false;
+
+    {
+        PCB_DRAW_PANEL_GAL::DEFERRED_RECOLOR deferRecolor( frame()->GetCanvas() );
+
+        frame()->SetActiveLayer( m_originalActiveLayer );
+        recolorPending = frame()->GetCanvas()->WasRecolorDeferred();
+    }
+
     UpdateMessagePanel();
     frame()->GetCanvas()->SetCurrentCursor( KICURSOR::ARROW );
     controls()->SetAutoPan( false );
     controls()->ForceCursorPosition( false );
     frame()->UndoRedoBlock( false );
-    highlightNets( false );
+
+    if( !highlightNets( false ) && recolorPending )
+        frame()->GetCanvas()->ChangeHighContrastLayer( m_originalActiveLayer );
 
     return true;
 }
