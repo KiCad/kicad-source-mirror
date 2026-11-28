@@ -28,12 +28,6 @@
 class APIEXPORT GIT_PROGRESS
 {
 public:
-    GIT_PROGRESS() :
-            m_previousProgress( 0 )
-    {
-        m_progressReporter.reset();
-    }
-
     void SetProgressReporter( std::unique_ptr<PROGRESS_REPORTER> aProgressReporter )
     {
         m_progressReporter = std::move( aProgressReporter );
@@ -44,16 +38,17 @@ public:
     {
         if( m_progressReporter )
         {
-            // A transfer reports a zero total until the server announces the object count.
-            // Pulse until then, or the gauge sits frozen.
-            m_progressReporter->SetIndeterminate( aTotal == 0 );
+            // A transfer reports a zero total until the server announces the object count, and a full gauge
+            // hides an auto-hiding window while checkout still runs, so pulse in both cases
+            const bool pulse = aTotal == 0 || aCurrent >= aTotal;
 
-            if( aTotal != 0 && aCurrent != m_previousProgress )
+            m_progressReporter->SetIndeterminate( pulse );
+
+            if( !pulse )
                 m_progressReporter->SetCurrentProgress( static_cast<double>( aCurrent ) / aTotal );
 
             m_progressReporter->Report( aMessage );
 
-            m_previousProgress = aCurrent;
             return m_progressReporter->KeepRefreshing();
         }
 
@@ -64,8 +59,6 @@ public:
 
 
 protected:
-    int m_previousProgress;
-
     std::unique_ptr<PROGRESS_REPORTER> m_progressReporter;
 };
 

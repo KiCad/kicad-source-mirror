@@ -267,9 +267,12 @@ T RunWithProgress( wxWindow* aParent, const wxString& aTitle, std::function<T()>
         if( !reported || cancelled->load() )
             return;
 
-        reporter.SetIndeterminate( reported->total == 0 );
+        // A full gauge closes an auto-hiding progress window while the task still runs
+        const bool pulse = reported->total == 0 || reported->done >= reported->total;
 
-        if( reported->total != 0 )
+        reporter.SetIndeterminate( pulse );
+
+        if( !pulse )
             reporter.SetCurrentProgress( static_cast<double>( reported->done ) / reported->total );
 
         reporter.Report( MdwProgressText( *reported ) );

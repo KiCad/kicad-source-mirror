@@ -20,18 +20,48 @@
 #include <qa_utils/wx_utils/unit_test_utils.h>
 
 #include <git/git_clone_handler.h>
+#include <git/git_progress.h>
 #include <git/kicad_git_common.h>
 #include <git/kicad_git_memory.h>
 #include <qa_utils/git_test_fixture.h>
 
 #include <git2.h>
 
+#include <widgets/progress_reporter_base.h>
+
 #include <wx/ffile.h>
 #include <wx/filename.h>
 #include <wx/filesys.h>
 
 
+namespace
+{
+struct GAUGE : public PROGRESS_REPORTER_BASE
+{
+    GAUGE() :
+            PROGRESS_REPORTER_BASE( 1 )
+    {
+    }
+
+    bool updateUI() override { return true; }
+};
+} // namespace
+
+
 BOOST_AUTO_TEST_SUITE( GitCloneHandler )
+
+
+// Receiving every object fills the gauge and closes the Clone Repository window while checkout runs
+BOOST_AUTO_TEST_CASE( FinishedTransferStepPulses )
+{
+    auto         gauge = std::make_unique<GAUGE>();
+    GAUGE*       spy = gauge.get();
+    GIT_PROGRESS progress;
+
+    progress.SetProgressReporter( std::move( gauge ) );
+    progress.ReportProgress( 500, 500, wxS( "Received 500 of 500 objects" ) );
+    BOOST_CHECK_LT( spy->CurrentProgress(), 1000 );
+}
 
 
 // Cloning through KiCad must not leave the team's work tree modified (WIN-45)
