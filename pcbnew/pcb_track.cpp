@@ -1787,10 +1787,23 @@ bool PCB_VIA::IsTented( PCB_LAYER_ID aLayer ) const
 
 int PCB_VIA::GetSolderMaskExpansion() const
 {
-    if( const BOARD* board = GetBoard() )
-        return board->GetDesignSettings().m_SolderMaskExpansion;
-    else
-        return 0;
+    const BOARD*       board = GetBoard();
+    std::optional<int> margin;
+
+    if( board && board->GetDesignSettings().m_DRCEngine
+        && board->GetDesignSettings().m_DRCEngine->HasRulesForConstraintType( SOLDER_MASK_EXPANSION_CONSTRAINT ) )
+    {
+        DRC_CONSTRAINT constraint = board->GetDesignSettings().m_DRCEngine->EvalRules( SOLDER_MASK_EXPANSION_CONSTRAINT,
+                                                                                       this, nullptr, GetLayer() );
+
+        if( constraint.m_Value.HasOpt() )
+            margin = constraint.m_Value.Opt();
+    }
+
+    if( !margin.has_value() && board )
+        margin = board->GetDesignSettings().m_SolderMaskExpansion;
+
+    return std::max( margin.value_or( 0 ), -GetWidth( GetLayer() ) / 2 );
 }
 
 
