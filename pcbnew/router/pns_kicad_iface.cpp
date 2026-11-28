@@ -659,7 +659,7 @@ bool PNS_PCBNEW_RULE_RESOLVER::QueryConstraint( PNS::CONSTRAINT_TYPE aType,
     bool lineANeedsSegmentEval = false;
     bool lineBNeedsSegmentEval = false;
 
-    if( drcEngine->HasGeometryDependentRules() )
+    if( drcEngine->HasGeometryDependentRules( hostType ) )
     {
         lineANeedsSegmentEval = isMultiSegmentLine( aItemA, parentA );
         lineBNeedsSegmentEval = isMultiSegmentLine( aItemB, parentB );

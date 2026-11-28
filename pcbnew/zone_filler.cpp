@@ -5391,7 +5391,7 @@ void ZONE_FILLER::recoverRejectedSpokes( const std::vector<ZONE*>&              
     std::shared_ptr<DRC_ENGINE> drc = m_board->GetDesignSettings().m_DRCEngine;
 
     // A user rule may hinge on the fill or connectivity a recovered spoke changes
-    if( !drc || drc->HasUserDefinedConstraints() || drc->HasGeometryDependentRules() )
+    if( !drc || drc->HasUserDefinedConstraints() )
         return;
 
     // Text, graphics and tables carry netless copper the first pass alone accounts for

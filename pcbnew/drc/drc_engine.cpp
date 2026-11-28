@@ -786,7 +786,7 @@ void DRC_ENGINE::compileRules()
     }
 
     m_hasExplicitClearanceRules = false;
-    m_hasGeometryDependentRules = false;
+    m_geometryDependentConstraints.clear();
     m_explicitConstraints.clear();
 
     for( auto& [constraintType, ruleList] : m_constraintMap )
@@ -800,12 +800,8 @@ void DRC_ENGINE::compileRules()
                 if( constraintType == CLEARANCE_CONSTRAINT )
                     m_hasExplicitClearanceRules = true;
 
-                if( !m_hasGeometryDependentRules
-                    && c->condition
-                    && c->condition->HasGeometryDependentFunctions() )
-                {
-                    m_hasGeometryDependentRules = true;
-                }
+                if( c->condition && c->condition->HasGeometryDependentFunctions() )
+                    m_geometryDependentConstraints.insert( constraintType );
             }
         }
     }
@@ -917,6 +913,7 @@ void DRC_ENGINE::InitEngine( const wxFileName& aRulePath )
 
     m_hasExplicitClearanceRules = false;
     m_hasDiffPairClearanceOverrides = false;
+    m_geometryDependentConstraints.clear();
     m_explicitConstraints.clear();
 
     m_board->IncrementTimeStamp();  // Clear board-level caches
@@ -2603,6 +2600,17 @@ bool DRC_ENGINE::HasRulesForConstraintType( DRC_CONSTRAINT_T constraintID )
 {
     auto it = m_constraintMap.find( constraintID );
     return it != m_constraintMap.end() && !it->second->empty();
+}
+
+
+bool DRC_ENGINE::HasGeometryDependentRules( DRC_CONSTRAINT_T aConstraintType ) const
+{
+    if( m_geometryDependentConstraints.contains( aConstraintType ) )
+        return true;
+
+    // EvalRules folds clearance rules into the diff pair gap
+    return aConstraintType == DIFF_PAIR_GAP_CONSTRAINT
+           && m_geometryDependentConstraints.contains( CLEARANCE_CONSTRAINT );
 }
 
 

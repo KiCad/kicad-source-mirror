@@ -23,6 +23,7 @@
 #include <mutex>
 #include <thread>
 #include <shared_mutex>
+#include <set>
 #include <vector>
 #include <unordered_map>
 
@@ -280,7 +281,11 @@ public:
 
     bool HasRulesForConstraintType( DRC_CONSTRAINT_T constraintID );
 
-    bool HasGeometryDependentRules() const { return m_hasGeometryDependentRules; }
+    /**
+     * @return true if a user rule for \a aConstraintType has a condition that depends on item
+     *         geometry, such as intersectsCourtyard().
+     */
+    bool HasGeometryDependentRules( DRC_CONSTRAINT_T aConstraintType ) const;
 
     /// True if any constraint comes from a user rule rather than board, netclass or item settings.
     bool HasUserDefinedConstraints() const { return !m_explicitConstraints.empty(); }
@@ -442,7 +447,7 @@ protected:
     // Uses shared_mutex for reader-writer pattern (many concurrent reads, exclusive writes).
     mutable std::shared_mutex m_clearanceCacheMutex;
     bool m_hasExplicitClearanceRules = false;
-    bool m_hasGeometryDependentRules = false;
+    std::set<DRC_CONSTRAINT_T> m_geometryDependentConstraints;
     bool m_hasDiffPairClearanceOverrides = false;
     std::map<DRC_CONSTRAINT_T, std::vector<DRC_ENGINE_CONSTRAINT*>> m_explicitConstraints;
 };

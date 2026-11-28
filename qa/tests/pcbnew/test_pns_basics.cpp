@@ -22,6 +22,9 @@
 #include <optional>
 
 #include <pcbnew/board.h>
+#include <board_design_settings.h>
+#include <pcbnew/drc/drc_engine.h>
+#include <pcbnew_utils/board_test_utils.h>
 #include <pcbnew/pad.h>
 #include <pcbnew/pcb_track.h>
 #include <pcbnew/pcbexpr_evaluator.h>
@@ -867,6 +870,26 @@ BOOST_AUTO_TEST_CASE( PCBExprGeometryDependentFunctionDetection )
     // Deprecated aliases should also be detected
     compileAndCheck( wxT( "A.insideCourtyard('U1')" ), true );
     compileAndCheck( wxT( "A.insideArea('Zone1')" ), true );
+}
+
+
+/**
+ * A geometry function in one constraint type must not force per-segment rule evaluation for the
+ * clearance queries the router makes while moving.
+ */
+BOOST_AUTO_TEST_CASE( DRCGeometryDependentRulesArePerConstraint )
+{
+    SETTINGS_MANAGER       settingsManager;
+    std::unique_ptr<BOARD> board;
+
+    // Only its assertion rules test geometry
+    KI_TEST::LoadBoard( settingsManager, "component_classes_drc", board );
+
+    const std::shared_ptr<DRC_ENGINE>& engine = board->GetDesignSettings().m_DRCEngine;
+
+    BOOST_CHECK( engine->HasGeometryDependentRules( ASSERTION_CONSTRAINT ) );
+    BOOST_CHECK( !engine->HasGeometryDependentRules( CLEARANCE_CONSTRAINT ) );
+    BOOST_CHECK( !engine->HasGeometryDependentRules( DIFF_PAIR_GAP_CONSTRAINT ) );
 }
 
 
