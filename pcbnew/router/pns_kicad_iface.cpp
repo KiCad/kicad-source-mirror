@@ -41,6 +41,7 @@
 #include <eda_group.h>
 #include <layer_ids.h>
 #include <optional>
+#include <tuple>
 #include <kidialog.h>
 #include <tools/pcb_tool_base.h>
 #include <tools/pcb_selection_tool.h>
@@ -159,28 +160,9 @@ struct TEMP_CLEARANCE_CACHE_KEY
 
         bool operator<( const PARTICIPANT& o ) const
         {
-            if( boardItem != o.boardItem )
-                return boardItem < o.boardItem;
-
-            if( net != o.net )
-                return net < o.net;
-
-            if( start < o.start )
-                return start < o.start;
-
-            if( end < o.end )
-                return end < o.end;
-
-            if( layerStart != o.layerStart )
-                return layerStart < o.layerStart;
-
-            if( layerEnd != o.layerEnd )
-                return layerEnd < o.layerEnd;
-
-            if( kind != o.kind )
-                return kind < o.kind;
-
-            return freePad < o.freePad;
+            return std::tie( boardItem, net, start.x, start.y, end.x, end.y, layerStart, layerEnd, kind, freePad )
+                   < std::tie( o.boardItem, o.net, o.start.x, o.start.y, o.end.x, o.end.y, o.layerStart,
+                               o.layerEnd, o.kind, o.freePad );
         }
     };
 
