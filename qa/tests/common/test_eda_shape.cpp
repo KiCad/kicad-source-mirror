@@ -26,6 +26,7 @@
 #include <tool/point_editor_behavior.h>
 #include <qa_utils/geometry/geometry.h> // For KI_TEST::IsVecWithinTol
 #include <geometry/shape_arc.h> // For SHAPE_ARC::DefaultAccuracyForPCB()
+#include <geometry/shape_ellipse.h>
 #include <geometry/shape_line_chain.h>
 #include <geometry/shape_segment.h>
 #include <render_settings.h>
@@ -419,6 +420,47 @@ BOOST_AUTO_TEST_CASE( EllipseArcIsOpenCurve )
     // Start/end angles round trip through the accessors.
     BOOST_CHECK_CLOSE( arc.GetEllipseStartAngle().AsDegrees(), 0.0, 1e-6 );
     BOOST_CHECK_CLOSE( arc.GetEllipseEndAngle().AsDegrees(), 180.0, 1e-6 );
+}
+
+
+BOOST_AUTO_TEST_CASE( EllipseArcEndingTangentsFollowBody )
+{
+    auto checkCase = []( const std::string& aCaseName, int aMajorRadius, int aMinorRadius, double aRotation,
+                         double aStartAngle, double aEndAngle )
+    {
+        BOOST_TEST_INFO_SCOPE( aCaseName );
+
+        EDA_SHAPE_MOCK arc( SHAPE_T::ELLIPSE_ARC );
+        arc.SetEllipseCenter( VECTOR2I( 0, 0 ) );
+        arc.SetEllipseMajorRadius( aMajorRadius );
+        arc.SetEllipseMinorRadius( aMinorRadius );
+        arc.SetEllipseRotation( EDA_ANGLE( aRotation, DEGREES_T ) );
+        arc.SetEllipseStartAngle( EDA_ANGLE( aStartAngle, DEGREES_T ) );
+        arc.SetEllipseEndAngle( EDA_ANGLE( aEndAngle, DEGREES_T ) );
+
+        const SHAPE_ELLIPSE ellipse( arc.GetEllipseCenter(), arc.GetEllipseMajorRadius(), arc.GetEllipseMinorRadius(),
+                                     arc.GetEllipseRotation(), arc.GetEllipseStartAngle(), arc.GetEllipseEndAngle() );
+
+        // The polyline the body is drawn from
+        const SHAPE_LINE_CHAIN body = ellipse.ConvertToPolyline( 1 );
+
+        // An ending faces away from the body, so the start one runs back along it
+        const EDA_ANGLE bodyStart( body.CPoint( 0 ) - body.CPoint( 1 ) );
+        const EDA_ANGLE bodyEnd( body.CPoint( -1 ) - body.CPoint( -2 ) );
+
+        EDA_ANGLE startTangent;
+        EDA_ANGLE endTangent;
+
+        arc.GetEndingTangents( startTangent, endTangent, 0 );
+
+        BOOST_CHECK_SMALL( ( startTangent - bodyStart ).Normalize180().AsDegrees(), 0.5 );
+        BOOST_CHECK_SMALL( ( endTangent - bodyEnd ).Normalize180().AsDegrees(), 0.5 );
+    };
+
+    checkCase( "endpoints on the axes", 20000000, 5000000, 0.0, 0.0, 90.0 );
+    checkCase( "across a quadrant", 20000000, 5000000, 0.0, 45.0, 135.0 );
+    checkCase( "rotated ellipse", 10000000, 5000000, 30.0, 20.0, 100.0 );
+    checkCase( "end angle below the start", 10000000, 10000000, 0.0, 90.0, 0.0 );
 }
 
 

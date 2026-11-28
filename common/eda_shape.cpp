@@ -4143,23 +4143,23 @@ void EDA_SHAPE::GetEndingTangents( EDA_ANGLE& aStartTangent, EDA_ANGLE& aEndTang
 
     case SHAPE_T::ELLIPSE_ARC:
     {
-        // Don't factor in the shortening.  If I have a cardinal-section arc, then I expect my arrowhead
-        // to be cardinally rotated.  Having the arrow be on the tangent of the arc at the back of the
-        // arrowhead looks prettier, but can be misleading as to intent.
+        // The shortening is deliberately left out of the angle, as it is for a circular arc.
 
-        EDA_ANGLE startAngle( GetStart() - getCenter() );
-        EDA_ANGLE endAngle( GetEnd() - getCenter() );
+        // An ellipse tangent is not its radius turned by a quarter turn, so differentiate the
+        // parameterisation the body is drawn from. That body always runs the increasing way.
+        const double cosRot = std::cos( m_ellipse.Rotation.AsRadians() );
+        const double sinRot = std::sin( m_ellipse.Rotation.AsRadians() );
 
-        if( m_ellipse.StartAngle - m_ellipse.EndAngle > ANGLE_0 )
+        auto outwardTangent = [&]( const EDA_ANGLE& aTheta, double aSign )
         {
-            aStartTangent = startAngle + ANGLE_90;
-            aEndTangent = endAngle - ANGLE_90;
-        }
-        else
-        {
-            aStartTangent = startAngle - ANGLE_90;
-            aEndTangent = endAngle + ANGLE_90;
-        }
+            const double dx = -m_ellipse.MajorRadius * std::sin( aTheta.AsRadians() ) * aSign;
+            const double dy = m_ellipse.MinorRadius * std::cos( aTheta.AsRadians() ) * aSign;
+
+            return EDA_ANGLE( VECTOR2D( dx * cosRot - dy * sinRot, dx * sinRot + dy * cosRot ) );
+        };
+
+        aStartTangent = outwardTangent( m_ellipse.StartAngle, -1.0 );
+        aEndTangent = outwardTangent( m_ellipse.EndAngle, 1.0 );
 
         break;
     }
