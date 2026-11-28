@@ -568,6 +568,9 @@ void TOOL_DISPATCHER::DispatchWxEvent( wxEvent& aEvent )
 
     wxEventType type = aEvent.GetEventType();
 
+    if( aEvent.IsKindOf( wxCLASSINFO( wxMouseEvent ) ) || aEvent.IsKindOf( wxCLASSINFO( wxKeyEvent ) ) )
+        m_lastInputTime = wxGetLocalTimeMillis();
+
     if( m_lastKeyCode > MAX_MOUSE_BUTTON && KIPLATFORM::UI::SupportsKeyState()
         && !wxGetKeyState( static_cast<wxKeyCode>( m_lastKeyCode ) ) )
         m_lastKeyCode = 0;

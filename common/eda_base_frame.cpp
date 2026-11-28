@@ -91,6 +91,10 @@
 
 
 
+// How long input must pause before an autosave may freeze the frame
+static constexpr long AUTOSAVE_INPUT_IDLE_MS = 2000;
+
+
 // Minimum window size
 static const wxSize minSizeLookup( FRAME_T aFrameType, wxWindow* aWindow )
 {
@@ -650,7 +654,11 @@ bool EDA_BASE_FRAME::doAutoSave()
     // rescheduled timer tick will pick the work up once the operation completes.  To avoid
     // starving the snapshot when the user parks in an interactive tool, the deferral is bounded
     // and the save is forced once it has been outstanding for longer than the cap.
-    if( !canRunAutoSave() )
+    // Saving a large document takes a second or more, so wait for a pause in the user's input
+    bool inputActive = m_toolDispatcher
+                       && wxGetLocalTimeMillis() - m_toolDispatcher->GetLastInputTime() < AUTOSAVE_INPUT_IDLE_MS;
+
+    if( !canRunAutoSave() || inputActive )
     {
         wxDateTime now = wxDateTime::Now();
 

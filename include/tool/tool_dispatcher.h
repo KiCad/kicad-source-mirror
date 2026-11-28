@@ -69,6 +69,9 @@ public:
      */
     virtual void DispatchWxEvent( wxEvent& aEvent );
 
+    /// @return the wxGetLocalTimeMillis() time of the last mouse or keyboard event, or 0 before any.
+    wxLongLong GetLastInputTime() const { return m_lastInputTime; }
+
     /**
      * Map a wxWidgets key event to a TOOL_EVENT.
      */
@@ -138,6 +141,8 @@ private:
     /// The time threshold for a mouse button press that distinguishes between a single mouse
     /// click and a beginning of drag event (expressed in milliseconds).
     static const int DragTimeThreshold = 300;
+
+    wxLongLong m_lastInputTime = 0;
 
     /// The distance threshold for mouse cursor that distinguishes between a single mouse click
     /// and a beginning of drag event (expressed in screen pixels).
