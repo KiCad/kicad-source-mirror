@@ -12,7 +12,7 @@ msgstr ""
 "Project-Id-Version: KiCad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-11-27 11:51+0000\n"
+"PO-Revision-Date: 2026-11-28 12:51+0000\n"
 "Last-Translator: Damjan <damjan_prerad@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Serbian <https://hosted.weblate.org/projects/kicad/master-"
 "source/sr/>\n"
@@ -72141,22 +72141,18 @@ msgid "Lock the selected circle or arc to its current radius"
 msgstr "Закључај изабрану кружницу или лук на тренутни радијус"
 
 #: pcbnew/tools/pcb_actions.cpp:188
-#, fuzzy
 msgid "Arc Angle"
 msgstr "Угао лука"
 
 #: pcbnew/tools/pcb_actions.cpp:189
-#, fuzzy
 msgid "Drive the selected arc's swept angle"
 msgstr "Управљај углом изабраног лука"
 
 #: pcbnew/tools/pcb_actions.cpp:198
-#, fuzzy
 msgid "Fix in Place..."
 msgstr "Фиксирај на месту..."
 
 #: pcbnew/tools/pcb_actions.cpp:199
-#, fuzzy
 msgid ""
 "Click a point to pin it where it is, grounding the shapes constrained to it"
 msgstr ""
@@ -72164,248 +72160,200 @@ msgstr ""
 "ограничени на њу"
 
 #: pcbnew/tools/pcb_actions.cpp:208
-#, fuzzy
 msgid "Coincident..."
 msgstr "Поклапање..."
 
 #: pcbnew/tools/pcb_actions.cpp:209
-#, fuzzy
 msgid "Click two shape endpoints to make them coincide"
 msgstr "Кликните на две крајње тачке облика да бисте их поклопили"
 
 #: pcbnew/tools/pcb_actions.cpp:218
-#, fuzzy
 msgid "Point on Line..."
 msgstr "Тачка на линији..."
 
 #: pcbnew/tools/pcb_actions.cpp:219
-#, fuzzy
 msgid "Click an endpoint, then a segment or circle, to put the point on it"
 msgstr ""
 "Кликните на крајњу тачку, затим на сегмент или кружницу, да бисте тачку "
 "поставили на њих"
 
 #: pcbnew/tools/pcb_actions.cpp:228
-#, fuzzy
 msgid "Midpoint..."
 msgstr "Средишња тачка..."
 
 #: pcbnew/tools/pcb_actions.cpp:229
-#, fuzzy
 msgid "Click an endpoint, then a segment, to put the point at its midpoint"
 msgstr ""
 "Кликните на крајњу тачку, затим на сегмент, да бисте тачку поставили на "
 "његову средину"
 
 #: pcbnew/tools/pcb_actions.cpp:238
-#, fuzzy
 msgid "Symmetric..."
 msgstr "Симетричност..."
 
 #: pcbnew/tools/pcb_actions.cpp:239
-#, fuzzy
 msgid "Click two endpoints, then a segment axis, to mirror them across it"
 msgstr ""
 "Кликните на две крајње тачке, затим на осу сегмента, да бисте их пресликали "
 "преко ње"
 
 #: pcbnew/tools/pcb_actions.cpp:248
-#, fuzzy
 msgid "Always Show Geometric Constraints"
 msgstr "Увек приказуј геометријска ограничења"
 
 #: pcbnew/tools/pcb_actions.cpp:249
-#, fuzzy
 msgid "Always show the geometric-constraint diagnostics overlay"
 msgstr "Увек приказуј дијагностички слој геометријских ограничења"
 
 #: pcbnew/tools/pcb_actions.cpp:256
-#, fuzzy
 msgid "Show Geometric Constraints on Hover Only"
 msgstr "Прикажи геометријска ограничења само на прелазу курсором"
 
 #: pcbnew/tools/pcb_actions.cpp:257
-#, fuzzy
 msgid "Reveal a shape's geometric constraints only while hovering it"
 msgstr "Приказуј геометријска ограничења облика само док је курсор над њим"
 
 #: pcbnew/tools/pcb_actions.cpp:264
-#, fuzzy
 msgid "Geometric Constraints..."
 msgstr "Геометријска ограничења..."
 
 #: pcbnew/tools/pcb_actions.cpp:265
-#, fuzzy
 msgid "List, locate and delete the board's geometric constraints"
 msgstr "Прикажи, пронађи и обриши геометријска ограничења на плочи"
 
 #: pcbnew/tools/pcb_actions.cpp:272
-#, fuzzy
 msgid "Remove geometric constraints referencing the selected items"
 msgstr "Уклони геометријска ограничења која се односе на изабране ставке"
 
 #: pcbnew/tools/pcb_actions.cpp:279
-#, fuzzy
 msgid "Show/hide the geometric constraints panel"
 msgstr "Прикажи/сакриј панел геометријских ограничења"
 
 #: pcbnew/tools/pcb_actions.cpp:285
-#, fuzzy
 msgid "Automatic Constraints"
 msgstr "Аутоматска ограничења"
 
 #: pcbnew/tools/pcb_actions.cpp:286
-#, fuzzy
 msgid "Automatically add geometric constraints while drawing"
 msgstr "Аутоматски додај геометријска ограничења током цртања"
 
 #: pcbnew/tools/pcb_actions.cpp:293
-#, fuzzy
 msgid "Create Rule Area from Selection..."
 msgstr "Направи област правила од избора..."
 
 #: pcbnew/tools/pcb_actions.cpp:294
-#, fuzzy
 msgid "Creates a rule area from the selection"
 msgstr "Прави област правила од избора"
 
 #: pcbnew/tools/pcb_actions.cpp:300
-#, fuzzy
 msgid "Create Lines from Selection..."
 msgstr "Направи линије од избора..."
 
 #: pcbnew/tools/pcb_actions.cpp:301
-#, fuzzy
 msgid "Creates graphic lines from the selection"
 msgstr "Прави графичке линије од избора"
 
 #: pcbnew/tools/pcb_actions.cpp:307
-#, fuzzy
 msgid "Create Arc from Selection"
 msgstr "Направи лук од избора"
 
 #: pcbnew/tools/pcb_actions.cpp:308
-#, fuzzy
 msgid "Creates an arc from the selected line segment"
 msgstr "Прави лук од изабраног линијског сегмента"
 
 #: pcbnew/tools/pcb_actions.cpp:314
-#, fuzzy
 msgid "Create Tracks from Selection"
 msgstr "Направи водове од избора"
 
 #: pcbnew/tools/pcb_actions.cpp:315
-#, fuzzy
 msgid "Creates tracks from the selected graphic lines"
 msgstr "Прави водове од изабраних графичких линија"
 
 #: pcbnew/tools/pcb_actions.cpp:321
-#, fuzzy
 msgid "Create Outsets from Selection..."
 msgstr "Направи одмаке од избора..."
 
 #: pcbnew/tools/pcb_actions.cpp:322
-#, fuzzy
 msgid "Create outset lines from the selected item"
 msgstr "Направи линије одмака од изабране ставке"
 
 #: pcbnew/tools/pcb_actions.cpp:354
-#, fuzzy
 msgid "Draw Via Stitch area"
 msgstr "Нацртај област за прошивање вијама"
 
 #: pcbnew/tools/pcb_actions.cpp:355
-#, fuzzy
 msgid "Draw a via stitch area"
 msgstr "Нацртај област за прошивање вијама"
 
 #: pcbnew/tools/pcb_actions.cpp:382
-#, fuzzy
 msgid "Draw an ellipse"
 msgstr "Нацртај елипсу"
 
 #: pcbnew/tools/pcb_actions.cpp:391
-#, fuzzy
 msgid "Draw an elliptical arc"
 msgstr "Нацртај елиптични лук"
 
 #: pcbnew/tools/pcb_actions.cpp:484
-#, fuzzy
 msgid "Add Barcode"
 msgstr "Додај бар-код"
 
 #: pcbnew/tools/pcb_actions.cpp:485
-#, fuzzy
 msgid "Add a barcode"
 msgstr "Додај бар-код"
 
 #: pcbnew/tools/pcb_actions.cpp:494
-#, fuzzy
 msgid "Add Board Characteristics"
 msgstr "Додај карактеристике плоче"
 
 #: pcbnew/tools/pcb_actions.cpp:495
-#, fuzzy
 msgid "Add a board characteristics table on a graphic layer"
 msgstr "Додај табелу карактеристика плоче на графички слој"
 
 #: pcbnew/tools/pcb_actions.cpp:503
-#, fuzzy
 msgid "Add Stackup Table"
 msgstr "Додај табелу структуре слојева"
 
 #: pcbnew/tools/pcb_actions.cpp:504
-#, fuzzy
 msgid "Add a board stackup table on a graphic layer"
 msgstr "Додај табелу структуре слојева на графички слој"
 
 #: pcbnew/tools/pcb_actions.cpp:511
-#, fuzzy
 msgid "Add Drill Chart"
 msgstr "Додај табелу бушења"
 
 #: pcbnew/tools/pcb_actions.cpp:512
-#, fuzzy
 msgid "Add a drill chart that tracks the board's holes"
 msgstr "Додај табелу бушења која прати отворе на плочи"
 
 #: pcbnew/tools/pcb_actions.cpp:519
-#, fuzzy
 msgid "Add Drill Map"
 msgstr "Додај мапу бушења"
 
 #: pcbnew/tools/pcb_actions.cpp:520
-#, fuzzy
 msgid "Draw drill symbols at the holes on a documentation layer"
 msgstr "Нацртај симболе бушења на местима отвора, на слоју документације"
 
 #: pcbnew/tools/pcb_actions.cpp:527
-#, fuzzy
 msgid "Drill Groups..."
 msgstr "Групе бушења..."
 
 #: pcbnew/tools/pcb_actions.cpp:528
-#, fuzzy
 msgid "Inspect drill groups and assign symbols"
 msgstr "Прегледај групе бушења и додели симболе"
 
 #: pcbnew/tools/pcb_actions.cpp:533
-#, fuzzy
 msgid "Place Point"
 msgstr "Постави тачку"
 
 #: pcbnew/tools/pcb_actions.cpp:534
-#, fuzzy
 msgid "Add reference/snap points"
 msgstr "Додај референтне тачке / тачке привлачења"
 
 #: pcbnew/tools/pcb_actions.cpp:542
-#, fuzzy
 msgid "Place Reference Images"
 msgstr "Постави референтне слике"
 
 #: pcbnew/tools/pcb_actions.cpp:543
-#, fuzzy
 msgid ""
 "Add bitmap images to be used as reference (images will not be included in "
 "any output)"
@@ -72414,7 +72362,6 @@ msgstr ""
 "један излаз)"
 
 #: pcbnew/tools/pcb_actions.cpp:553
-#, fuzzy
 msgid "Trace the image into board graphics"
 msgstr "Исцртај слику у графичке елементе плоче"
 
@@ -72423,7 +72370,6 @@ msgid "Increase Spacing"
 msgstr "Повећајте размак"
 
 #: pcbnew/tools/pcb_actions.cpp:588
-#, fuzzy
 msgid "Increase tuning pattern spacing by one step."
 msgstr "Повећај размак образца за подешавање дужине за један корак."
 
@@ -72432,7 +72378,6 @@ msgid "Decrease Spacing"
 msgstr "Смањите размак"
 
 #: pcbnew/tools/pcb_actions.cpp:597
-#, fuzzy
 msgid "Decrease tuning pattern spacing by one step."
 msgstr "Смањи размак образца за подешавање дужине за један корак."
 
@@ -72441,7 +72386,6 @@ msgid "Increase Amplitude"
 msgstr "Повећати амплитуду"
 
 #: pcbnew/tools/pcb_actions.cpp:606
-#, fuzzy
 msgid "Increase tuning pattern amplitude by one step."
 msgstr "Повећај амплитуду образца за подешавање дужине за један корак."
 
@@ -72450,102 +72394,82 @@ msgid "Decrease Amplitude"
 msgstr "Смањити амплитуду"
 
 #: pcbnew/tools/pcb_actions.cpp:615
-#, fuzzy
 msgid "Decrease tuning pattern amplitude by one step."
 msgstr "Смањи амплитуду образца за подешавање дужине за један корак."
 
 #: pcbnew/tools/pcb_actions.cpp:623
-#, fuzzy
 msgid "Draw Aligned Dimensions"
 msgstr "Нацртај поравнате димензије"
 
 #: pcbnew/tools/pcb_actions.cpp:631
-#, fuzzy
 msgid "Draw Center Dimensions"
 msgstr "Нацртај димензије од центра"
 
 #: pcbnew/tools/pcb_actions.cpp:639
-#, fuzzy
 msgid "Draw Radial Dimensions"
 msgstr "Нацртај радијалне димензије"
 
 #: pcbnew/tools/pcb_actions.cpp:648
-#, fuzzy
 msgid "Draw Orthogonal Dimensions"
 msgstr "Нацртај ортогоналне димензије"
 
 #: pcbnew/tools/pcb_actions.cpp:656
-#, fuzzy
 msgid "Draw Leaders"
 msgstr "Нацртај показиваче"
 
 #: pcbnew/tools/pcb_actions.cpp:670
-#, fuzzy
 msgid "Draw Filled Zones"
 msgstr "Нацртај попуњене зоне"
 
 #: pcbnew/tools/pcb_actions.cpp:679
-#, fuzzy
 msgid "Draw Copper Thieving Zone"
 msgstr "Нацртај зону додатног бакра"
 
 #: pcbnew/tools/pcb_actions.cpp:680
-#, fuzzy
 msgid "Add a non-electrical thieving zone for plating-balance copper"
 msgstr "Додај неелектричну зону за додатни бакар ради равномерне галванизације"
 
 #: pcbnew/tools/pcb_actions.cpp:691
-#, fuzzy
 msgid "Place Vias"
 msgstr "Постави вије"
 
 #: pcbnew/tools/pcb_actions.cpp:692
-#, fuzzy
 msgid "Place free-standing vias"
 msgstr "Постави самостојеће вије"
 
 #: pcbnew/tools/pcb_actions.cpp:701
-#, fuzzy
 msgid "Place a stacked or staggered microvia stack"
 msgstr "Постави наслагани или степенасти низ микровија"
 
 #: pcbnew/tools/pcb_actions.cpp:709
-#, fuzzy
 msgid "Create Stack from Selection"
 msgstr "Направи низ од избора"
 
 #: pcbnew/tools/pcb_actions.cpp:710
-#, fuzzy
 msgid "Wrap the selected microvias and traces into a microvia stack"
 msgstr "Обједини изабране микровије и водове у низ микровија"
 
 #: pcbnew/tools/pcb_actions.cpp:729
-#, fuzzy
 msgid "Add a Zone Cutout"
 msgstr "Додај исечак у зони"
 
 #: pcbnew/tools/pcb_actions.cpp:730
-#, fuzzy
 msgid "Add a cutout to an existing zone or rule area"
 msgstr "Додај исечак у постојећу зону или област правила"
 
 #: pcbnew/tools/pcb_actions.cpp:741
-#, fuzzy
 msgid "Add a Similar Zone"
 msgstr "Додај сличну зону"
 
 #: pcbnew/tools/pcb_actions.cpp:742
-#, fuzzy
 msgid "Add a zone with the same settings as an existing zone"
 msgstr "Додај зону са истим подешавањима као постојећа зона"
 
 #: pcbnew/tools/pcb_actions.cpp:762
-#, fuzzy
 msgid "Place the Footprint Anchor"
 msgstr "Постави тачку везивања отиска"
 
 #: pcbnew/tools/pcb_actions.cpp:763
-#, fuzzy
 msgid "Set the anchor point of the footprint"
 msgstr "Постави тачку везивања отиска"
 
@@ -72558,222 +72482,179 @@ msgid "Decrease Line Width"
 msgstr "Смањити ширину линије"
 
 #: pcbnew/tools/pcb_actions.cpp:793
-#, fuzzy
 msgid "Snap to Objects on the Active Layer Only"
 msgstr "Привлачи само за објекте на активном слоју"
 
 #: pcbnew/tools/pcb_actions.cpp:794
-#, fuzzy
 msgid "Enables snapping to objects on the active layer only"
 msgstr "Укључује привлачење само за објекте на активном слоју"
 
 #: pcbnew/tools/pcb_actions.cpp:799
-#, fuzzy
 msgid "Snap to Objects on All Layers"
 msgstr "Привлачи за објекте на свим слојевима"
 
 #: pcbnew/tools/pcb_actions.cpp:800
-#, fuzzy
 msgid "Enables snapping to objects on all visible layers"
 msgstr "Укључује привлачење за објекте на свим видљивим слојевима"
 
 #: pcbnew/tools/pcb_actions.cpp:806
-#, fuzzy
 msgid "Toggle Snapping Between Active and All Layers"
 msgstr "Пребаци привлачење између активног слоја и свих слојева"
 
 #: pcbnew/tools/pcb_actions.cpp:807
-#, fuzzy
 msgid "Toggles between snapping on all visible layers and only the active area"
 msgstr ""
 "Пребацује привлачење између свих видљивих слојева и само активне области"
 
 #: pcbnew/tools/pcb_actions.cpp:813
-#, fuzzy
 msgid "Close the in progress outline"
 msgstr "Затвори контуру у току цртања"
 
 #: pcbnew/tools/pcb_actions.cpp:822
-#, fuzzy
 msgid "Show the design rules checker window"
 msgstr "Прикажи прозор за проверу правила дизајна"
 
 #: pcbnew/tools/pcb_actions.cpp:831
-#, fuzzy
 msgid "Add selected design block to current board"
 msgstr "Додај изабрани блок дизајна на тренутну плочу"
 
 #: pcbnew/tools/pcb_actions.cpp:848 pcbnew/tools/pcb_control.cpp:1806
 #: pcbnew/tools/pcb_control.cpp:1850
-#, fuzzy
 msgid "Apply Design Block Layout"
 msgstr "Примени размештај блока дизајна"
 
 #: pcbnew/tools/pcb_actions.cpp:849
-#, fuzzy
 msgid "Apply linked design block layout to selected group"
 msgstr "Примени размештај повезаног блока дизајна на изабрану групу"
 
 #: pcbnew/tools/pcb_actions.cpp:871
-#, fuzzy
 msgid "Save Board as Design Block..."
 msgstr "Сачувај плочу као блок дизајна..."
 
 #: pcbnew/tools/pcb_actions.cpp:872
-#, fuzzy
 msgid "Create a new design block from the current board"
 msgstr "Направи нови блок дизајна од тренутне плоче"
 
 #: pcbnew/tools/pcb_actions.cpp:885
-#, fuzzy
 msgid "Update Design Block from Board"
 msgstr "Ажурирај блок дизајна са плоче"
 
 #: pcbnew/tools/pcb_actions.cpp:886
-#, fuzzy
 msgid "Set design block layout to current board"
 msgstr "Постави размештај блока дизајна на тренутну плочу"
 
 #: pcbnew/tools/pcb_actions.cpp:893
-#, fuzzy
 msgid "Set design block layout to current selection"
 msgstr "Постави размештај блока дизајна на тренутни избор"
 
 #: pcbnew/tools/pcb_actions.cpp:931
-#, fuzzy
 msgid "Toggle the exclude from bill of materials attribute"
 msgstr "Укључи/искључи атрибут за изузимање из списка материјала"
 
 #: pcbnew/tools/pcb_actions.cpp:937
-#, fuzzy
 msgid "Toggle the exclude from simulation attribute"
 msgstr "Укључи/искључи атрибут за изузимање из симулације"
 
 #: pcbnew/tools/pcb_actions.cpp:943
-#, fuzzy
 msgid "Toggle the exclude from position files attribute"
 msgstr "Укључи/искључи атрибут за изузимање из датотека позиција"
 
 #: pcbnew/tools/pcb_actions.cpp:948
-#, fuzzy
 msgid "Find by Properties..."
 msgstr "Пронађи по својствима..."
 
 #: pcbnew/tools/pcb_actions.cpp:949
-#, fuzzy
 msgid "Find board items matching property criteria or expressions"
 msgstr ""
 "Нађи ставке на плочи које одговарају критеријумима својстава или изразима"
 
 #: pcbnew/tools/pcb_actions.cpp:958
-#, fuzzy
 msgid ""
 "Selects a footprint by reference designator and places it under the cursor "
 "for moving"
 msgstr "Бира отисак по ознаци и поставља га под курсор за померање"
 
 #: pcbnew/tools/pcb_actions.cpp:976
-#, fuzzy
 msgid "Move Individually"
 msgstr "Помери појединачно"
 
 #: pcbnew/tools/pcb_actions.cpp:977
-#, fuzzy
 msgid "Moves the selected items one-by-one"
 msgstr "Помера изабране ставке једну по једну"
 
 #: pcbnew/tools/pcb_actions.cpp:985
-#, fuzzy
 msgid "Move with Reference..."
 msgstr "Помери са референтном тачком..."
 
 #: pcbnew/tools/pcb_actions.cpp:986
-#, fuzzy
 msgid "Moves the selected item(s) with a specified starting point"
 msgstr "Помера изабране ставке са задатом почетном тачком"
 
 #: pcbnew/tools/pcb_actions.cpp:994
-#, fuzzy
 msgid "Copy with Reference..."
 msgstr "Копирај са референтном тачком..."
 
 #: pcbnew/tools/pcb_actions.cpp:995
-#, fuzzy
 msgid "Copy selected item(s) to clipboard with a specified starting point"
 msgstr "Копирај изабране ставке у клипборд са задатом почетном тачком"
 
 #: pcbnew/tools/pcb_actions.cpp:1004
-#, fuzzy
 msgid "Duplicate and Increment"
 msgstr "Дуплирај и увећај"
 
 #: pcbnew/tools/pcb_actions.cpp:1005
-#, fuzzy
 msgid "Duplicates the selected item(s), incrementing pad numbers"
 msgstr "Дуплира изабране ставке и увећава бројеве падова"
 
 #: pcbnew/tools/pcb_actions.cpp:1013
-#, fuzzy
 msgid "Move Exactly..."
 msgstr "Помери прецизно..."
 
 #: pcbnew/tools/pcb_actions.cpp:1014
-#, fuzzy
 msgid "Moves the selected item(s) by an exact amount"
 msgstr "Помера изабране ставке за тачно задату вредност"
 
 #: pcbnew/tools/pcb_actions.cpp:1020
-#, fuzzy
 msgid "Move Corner To..."
-msgstr "Помери угао на..."
+msgstr "Помери врх на..."
 
 #: pcbnew/tools/pcb_actions.cpp:1021
-#, fuzzy
 msgid "Move the active corner to an exact location"
 msgstr "Помери активни угао на тачно задату локацију"
 
 #: pcbnew/tools/pcb_actions.cpp:1027
-#, fuzzy
 msgid "Move Midpoint To..."
 msgstr "Помери средишњу тачку на..."
 
 #: pcbnew/tools/pcb_actions.cpp:1028
-#, fuzzy
 msgid "Move the active midpoint to an exact location"
 msgstr "Помери активну средишњу тачку на тачно задату локацију"
 
 #: pcbnew/tools/pcb_actions.cpp:1058
-#, fuzzy
 msgid "Flips selected item(s) to opposite side of board"
 msgstr "Пребацује изабране ставке на супротну страну плоче"
 
 #: pcbnew/tools/pcb_actions.cpp:1065
-#, fuzzy
 msgid "Mirrors selected item(s) across the Y axis"
 msgstr "Пресликава изабране ставке преко Y осе"
 
 #: pcbnew/tools/pcb_actions.cpp:1072
-#, fuzzy
 msgid "Mirrors selected item(s) across the X axis"
 msgstr "Пресликава изабране ставке преко X осе"
 
 #: pcbnew/tools/pcb_actions.cpp:1087
-#, fuzzy
 msgid "Swap nets between two selected pads and their connected copper"
 msgstr "Замени мреже између два изабрана пада и њиховог повезаног бакра"
 
 #: pcbnew/tools/pcb_actions.cpp:1094
-#, fuzzy
 msgid "Swap nets between gates of a footprint and their connected copper"
 msgstr "Замени мреже између елемената отиска и њиховог повезаног бакра"
 
 #: pcbnew/tools/pcb_actions.cpp:1102
-#, fuzzy
 msgid "Pack and Move Footprints"
 msgstr "Збиј и помери отиске"
 
 #: pcbnew/tools/pcb_actions.cpp:1103
-#, fuzzy
 msgid ""
 "Sorts selected footprints by reference, packs based on size and initiates "
 "movement"
@@ -72781,101 +72662,82 @@ msgstr ""
 "Сортира изабране отиске по ознаци, пакује их по величини и почиње померање"
 
 #: pcbnew/tools/pcb_actions.cpp:1111
-#, fuzzy
 msgid "Skip to next item"
 msgstr "Пређи на следећу ставку"
 
 #: pcbnew/tools/pcb_actions.cpp:1117
-#, fuzzy
 msgid "Change Track Width"
 msgstr "Промени ширину вода"
 
 #: pcbnew/tools/pcb_actions.cpp:1118
-#, fuzzy
 msgid "Updates selected track & via sizes"
 msgstr "Ажурира величине изабраних водова и вија"
 
 #: pcbnew/tools/pcb_actions.cpp:1125
-#, fuzzy
 msgid "Switch track to next enabled copper layer"
 msgstr "Пребаци вод на следећи омогућени бакарни слој"
 
 #: pcbnew/tools/pcb_actions.cpp:1132
-#, fuzzy
 msgid "Switch track to previous enabled copper layer"
 msgstr "Пребаци вод на претходни омогућени бакарни слој"
 
 #: pcbnew/tools/pcb_actions.cpp:1138
-#, fuzzy
 msgid "Adds arcs tangent to the selected straight track segments"
 msgstr "Додаје лукове тангентне на изабране праве сегменте водова"
 
 #: pcbnew/tools/pcb_actions.cpp:1143
-#, fuzzy
 msgid "Fillet Lines..."
 msgstr "Заобли линије..."
 
 #: pcbnew/tools/pcb_actions.cpp:1144
-#, fuzzy
 msgid "Adds arcs tangent to the selected lines"
 msgstr "Додаје лукове тангентне на изабране линије"
 
 #: pcbnew/tools/pcb_actions.cpp:1150
-#, fuzzy
 msgid "Chamfer Lines..."
 msgstr "Закоси линије..."
 
 #: pcbnew/tools/pcb_actions.cpp:1151
-#, fuzzy
 msgid "Cut away corners between selected lines"
 msgstr "Одсеци углове између изабраних линија"
 
 #: pcbnew/tools/pcb_actions.cpp:1157
-#, fuzzy
 msgid "Dogbone Corners..."
 msgstr "Углови у облику псеће коске..."
 
 #: pcbnew/tools/pcb_actions.cpp:1158
-#, fuzzy
 msgid "Add dogbone corners to selected lines"
 msgstr "Додај углове у облику псеће коске изабраним линијама"
 
 #: pcbnew/tools/pcb_actions.cpp:1164
-#, fuzzy
 msgid "Simplify polygon outlines, removing superfluous points"
 msgstr "Поједностави контуре полигона уклањањем сувишних тачака"
 
 #: pcbnew/tools/pcb_actions.cpp:1169
-#, fuzzy
 msgid "Edit Corners..."
 msgstr "Уреди углове..."
 
 #: pcbnew/tools/pcb_actions.cpp:1170
-#, fuzzy
 msgid "Edit polygon corners using a table"
 msgstr "Уреди углове полигона помоћу табеле"
 
 #: pcbnew/tools/pcb_actions.cpp:1177
-#, fuzzy
 msgid ""
 "Connect shapes, possibly extending or cutting them, or adding extra geometry"
 msgstr ""
 "Повежи облике, по потреби их продужи или скрати, или додај додатну геометрију"
 
 #: pcbnew/tools/pcb_actions.cpp:1184
-#, fuzzy
 msgid "Extend lines to meet each other"
 msgstr "Продужи линије да се састану"
 
 #: pcbnew/tools/pcb_actions.cpp:1190
-#, fuzzy
 msgid "Hover a graphical line or arc to extend it until it meets another"
 msgstr ""
 "Задржите курсор над графичком линијом или луком да бисте их продужили док се "
 "не састану са другим"
 
 #: pcbnew/tools/pcb_actions.cpp:1197
-#, fuzzy
 msgid ""
 "Hover the part of a graphical shape to remove between the nearest crossings"
 msgstr ""
@@ -72883,43 +72745,35 @@ msgstr ""
 "најближих пресека"
 
 #: pcbnew/tools/pcb_actions.cpp:1204
-#, fuzzy
 msgid "Merge selected polygons into a single polygon"
 msgstr "Споји изабране полигоне у један полигон"
 
 #: pcbnew/tools/pcb_actions.cpp:1211
-#, fuzzy
 msgid "Subtract selected polygons from the last one selected"
 msgstr "Одузми изабране полигоне од последњег изабраног"
 
 #: pcbnew/tools/pcb_actions.cpp:1218
-#, fuzzy
 msgid "Create the intersection of the selected polygons"
 msgstr "Направи пресек изабраних полигона"
 
 #: pcbnew/tools/pcb_actions.cpp:1226
-#, fuzzy
 msgid "Delete Full Track"
 msgstr "Обриши цео вод"
 
 #: pcbnew/tools/pcb_actions.cpp:1227
-#, fuzzy
 msgid "Deletes selected item(s) and copper connections"
 msgstr "Брише изабране ставке и бакарне везе"
 
 #: pcbnew/tools/pcb_actions.cpp:1244
-#, fuzzy
 msgid "Copy selected properties from a source item to compatible target items"
 msgstr ""
 "Копирај изабрана својства са изворне ставке на компатибилне циљне ставке"
 
 #: pcbnew/tools/pcb_actions.cpp:1252
-#, fuzzy
 msgid "Match Properties Settings..."
 msgstr "Подешавања усклађивања својстава..."
 
 #: pcbnew/tools/pcb_actions.cpp:1253
-#, fuzzy
 msgid "Choose the properties copied by Match Properties"
 msgstr "Изаберите својства која се копирају усклађивањем својстава"
 
@@ -72928,490 +72782,394 @@ msgid "Create Array..."
 msgstr "Направи низ..."
 
 #: pcbnew/tools/pcb_actions.cpp:1273
-#, fuzzy
 msgid "New Footprint"
 msgstr "Нови отисак"
 
 #: pcbnew/tools/pcb_actions.cpp:1274
-#, fuzzy
 msgid "Create a new, empty footprint"
 msgstr "Направи нов, празан отисак"
 
 #: pcbnew/tools/pcb_actions.cpp:1280
-#, fuzzy
 msgid "Create Footprint..."
 msgstr "Направи отисак..."
 
 #: pcbnew/tools/pcb_actions.cpp:1281
-#, fuzzy
 msgid "Create a new footprint using the Footprint Wizard"
 msgstr "Направи нови отисак помоћу чаробњака за отиске"
 
 #: pcbnew/tools/pcb_actions.cpp:1287
-#, fuzzy
 msgid "Edit Footprint"
 msgstr "Уреди отисак"
 
 #: pcbnew/tools/pcb_actions.cpp:1288
-#, fuzzy
 msgid "Show selected footprint on editor canvas"
 msgstr "Прикажи изабрани отисак на радној површини уређивача"
 
 #: pcbnew/tools/pcb_actions.cpp:1294
-#, fuzzy
 msgid "Duplicate Footprint"
 msgstr "Дуплирај отисак"
 
 #: pcbnew/tools/pcb_actions.cpp:1300
-#, fuzzy
 msgid "Rename Footprint..."
 msgstr "Преименуј отисак..."
 
 #: pcbnew/tools/pcb_actions.cpp:1306
-#, fuzzy
 msgid "Delete Footprint from Library"
 msgstr "Обриши отисак из библиотеке"
 
 #: pcbnew/tools/pcb_actions.cpp:1312
-#, fuzzy
 msgid "Cut Footprint"
 msgstr "Исеци отисак"
 
 #: pcbnew/tools/pcb_actions.cpp:1318
-#, fuzzy
 msgid "Copy Footprint"
 msgstr "Копирај отисак"
 
 #: pcbnew/tools/pcb_actions.cpp:1324
-#, fuzzy
 msgid "Paste Footprint"
 msgstr "Налепи отисак"
 
 #: pcbnew/tools/pcb_actions.cpp:1330
-#, fuzzy
 msgid "Import Footprint..."
 msgstr "Увези отисак..."
 
 #: pcbnew/tools/pcb_actions.cpp:1331
-#, fuzzy
 msgid "Import footprint from file"
 msgstr "Увези отисак из датотеке"
 
 #: pcbnew/tools/pcb_actions.cpp:1337
-#, fuzzy
 msgid "Export Current Footprint..."
 msgstr "Извези тренутни отисак..."
 
 #: pcbnew/tools/pcb_actions.cpp:1338
-#, fuzzy
 msgid "Export edited footprint to file"
 msgstr "Извези отисак који се уређује у датотеку"
 
 #: pcbnew/tools/pcb_actions.cpp:1344
-#, fuzzy
 msgid "Export Current Footprint as SVG..."
 msgstr "Извези тренутни отисак као SVG..."
 
 #: pcbnew/tools/pcb_actions.cpp:1345
-#, fuzzy
 msgid "Export the current footprint to an SVG file"
 msgstr "Извези тренутни отисак у SVG датотеку"
 
 #: pcbnew/tools/pcb_actions.cpp:1352
-#, fuzzy
 msgid "Diff the current footprint library against another .pretty directory"
 msgstr "Упореди тренутну библиотеку отисака са другим .pretty директоријумом"
 
 #: pcbnew/tools/pcb_actions.cpp:1358 pcbnew/tools/pcb_actions.cpp:1711
-#, fuzzy
 msgid "Bulk Edit Footprint Fields..."
 msgstr "Групно уређивање поља отисака..."
 
 #: pcbnew/tools/pcb_actions.cpp:1359
-#, fuzzy
 msgid "Edit a table of fields from all footprints in the library"
 msgstr "Уреди табелу поља свих отисака у библиотеци"
 
 #: pcbnew/tools/pcb_actions.cpp:1365
-#, fuzzy
 msgid "Footprint Properties..."
 msgstr "Својства отиска..."
 
 #: pcbnew/tools/pcb_actions.cpp:1371
-#, fuzzy
 msgid "Pad Table..."
 msgstr "Табела падова..."
 
 #: pcbnew/tools/pcb_actions.cpp:1372
-#, fuzzy
 msgid "Displays pad table for bulk editing of pads"
 msgstr "Приказује табелу падова за групно уређивање падова"
 
 #: pcbnew/tools/pcb_actions.cpp:1379
-#, fuzzy
 msgid "Show the footprint checker window"
 msgstr "Прикажи прозор за проверу отиска"
 
 #: pcbnew/tools/pcb_actions.cpp:1385
-#, fuzzy
 msgid "Footprint Users"
 msgstr "Корисници отиска"
 
 #: pcbnew/tools/pcb_actions.cpp:1386
-#, fuzzy
 msgid "Show the symbols that use this footprint"
 msgstr "Прикажи симболе који користе овај отисак"
 
 #: pcbnew/tools/pcb_actions.cpp:1392
-#, fuzzy
 msgid "Load footprint from current PCB"
 msgstr "Учитај отисак са тренутне плоче"
 
 #: pcbnew/tools/pcb_actions.cpp:1393
-#, fuzzy
 msgid "Load footprint from current board"
 msgstr "Учитај отисак са тренутне плоче"
 
 #: pcbnew/tools/pcb_actions.cpp:1399
-#, fuzzy
 msgid "Insert footprint into PCB"
 msgstr "Убаци отисак на плочу"
 
 #: pcbnew/tools/pcb_actions.cpp:1400
-#, fuzzy
 msgid "Insert footprint into current board"
 msgstr "Убаци отисак на тренутну плочу"
 
 #: pcbnew/tools/pcb_actions.cpp:1406
-#, fuzzy
 msgid "Display previous footprint"
 msgstr "Прикажи претходни отисак"
 
 #: pcbnew/tools/pcb_actions.cpp:1413
-#, fuzzy
 msgid "Display next footprint"
 msgstr "Прикажи следећи отисак"
 
 #: pcbnew/tools/pcb_actions.cpp:1422
-#, fuzzy
 msgid "Update Footprint..."
 msgstr "Ажурирај отисак..."
 
 #: pcbnew/tools/pcb_actions.cpp:1423
-#, fuzzy
 msgid "Update footprint to include any changes from the library"
 msgstr "Ажурирај отисак да укључи све промене из библиотеке"
 
 #: pcbnew/tools/pcb_actions.cpp:1429
-#, fuzzy
 msgid "Update Footprints from Library..."
 msgstr "Ажурирај отиске из библиотеке..."
 
 #: pcbnew/tools/pcb_actions.cpp:1430
-#, fuzzy
 msgid "Update footprints to include any changes from the library"
 msgstr "Ажурирај отиске да укључе све промене из библиотеке"
 
 #: pcbnew/tools/pcb_actions.cpp:1436
-#, fuzzy
 msgid "Migrate 3D Models..."
 msgstr "Пренеси 3D моделе..."
 
 #: pcbnew/tools/pcb_actions.cpp:1437
-#, fuzzy
 msgid "Replace obsolete WRL 3D model references with current STEP models"
 msgstr "Замени застареле упуте на WRL 3D моделе актуелним STEP моделима"
 
 #: pcbnew/tools/pcb_actions.cpp:1443
-#, fuzzy
 msgid "Remove Unused Pads..."
 msgstr "Уклони неискоришћене падове..."
 
 #: pcbnew/tools/pcb_actions.cpp:1444
-#, fuzzy
 msgid ""
 "Remove or restore the unconnected inner layers on through hole pads and vias"
 msgstr ""
 "Уклони или врати неповезане унутрашње слојеве на падовима са отвором и вијама"
 
 #: pcbnew/tools/pcb_actions.cpp:1451
-#, fuzzy
 msgid "Assign a different footprint from the library"
 msgstr "Додели други отисак из библиотеке"
 
 #: pcbnew/tools/pcb_actions.cpp:1457
-#, fuzzy
 msgid "Change Footprints..."
 msgstr "Промени отиске..."
 
 #: pcbnew/tools/pcb_actions.cpp:1458
-#, fuzzy
 msgid "Assign different footprints from the library"
 msgstr "Додели различите отиске из библиотеке"
 
 #: pcbnew/tools/pcb_actions.cpp:1464
-#, fuzzy
 msgid "Swap Layers..."
 msgstr "Замени слојеве..."
 
 #: pcbnew/tools/pcb_actions.cpp:1465
-#, fuzzy
 msgid "Move tracks or drawings from one layer to another"
 msgstr "Премести водове или цртеже са једног слоја на други"
 
 #: pcbnew/tools/pcb_actions.cpp:1471
-#, fuzzy
 msgid "Edit Track & Via Properties..."
 msgstr "Уреди својства водова и вија..."
 
 #: pcbnew/tools/pcb_actions.cpp:1472
-#, fuzzy
 msgid "Edit track and via properties globally across board"
 msgstr "Уреди својства водова и вија глобално на целој плочи"
 
 #: pcbnew/tools/pcb_actions.cpp:1479
-#, fuzzy
 msgid "Edit Text and graphics properties globally across board"
 msgstr "Уреди својства текста и графике глобално на целој плочи"
 
 #: pcbnew/tools/pcb_actions.cpp:1485
-#, fuzzy
 msgid "Edit Teardrops..."
 msgstr "Уреди сузе..."
 
 #: pcbnew/tools/pcb_actions.cpp:1486
-#, fuzzy
 msgid "Add, remove or edit teardrops globally across board"
 msgstr "Додај, уклони или уреди сузе глобално на целој плочи"
 
 #: pcbnew/tools/pcb_actions.cpp:1492
-#, fuzzy
 msgid "Global Deletions..."
 msgstr "Глобално брисање..."
 
 #: pcbnew/tools/pcb_actions.cpp:1493
-#, fuzzy
 msgid "Delete tracks, footprints and graphic items from board"
 msgstr "Обриши водове, отиске и графичке ставке са плоче"
 
 #: pcbnew/tools/pcb_actions.cpp:1499
-#, fuzzy
 msgid "Cleanup Tracks & Vias..."
 msgstr "Очисти водове и вије..."
 
 #: pcbnew/tools/pcb_actions.cpp:1500
-#, fuzzy
 msgid "Cleanup redundant items, shorting items, etc."
 msgstr "Очисти сувишне ставке, ставке које кратко спајају и слично."
 
 #: pcbnew/tools/pcb_actions.cpp:1506
-#, fuzzy
 msgid "Cleanup Graphics..."
 msgstr "Очисти графику..."
 
 #: pcbnew/tools/pcb_actions.cpp:1507
-#, fuzzy
 msgid "Cleanup redundant items, etc."
 msgstr "Очисти сувишне ставке и слично."
 
 #: pcbnew/tools/pcb_actions.cpp:1515
-#, fuzzy
 msgid "Draw Microwave Gaps"
 msgstr "Нацртај микроталасне прекиде"
 
 #: pcbnew/tools/pcb_actions.cpp:1516
-#, fuzzy
 msgid "Create gap of specified length for microwave applications"
 msgstr "Направи прекид задате дужине за микроталасне примене"
 
 #: pcbnew/tools/pcb_actions.cpp:1524
-#, fuzzy
 msgid "Draw Microwave Stubs"
 msgstr "Нацртај микроталасне одвојке"
 
 #: pcbnew/tools/pcb_actions.cpp:1525
-#, fuzzy
 msgid "Create stub of specified length for microwave applications"
 msgstr "Направи одвојак задате дужине за микроталасне примене"
 
 #: pcbnew/tools/pcb_actions.cpp:1533
-#, fuzzy
 msgid "Draw Microwave Arc Stubs"
 msgstr "Нацртај микроталасне лучне одвојке"
 
 #: pcbnew/tools/pcb_actions.cpp:1534
-#, fuzzy
 msgid "Create stub (arc) of specified size for microwave applications"
 msgstr "Направи одвојак (лук) задате величине за микроталасне примене"
 
 #: pcbnew/tools/pcb_actions.cpp:1542
-#, fuzzy
 msgid "Draw Microwave Polygonal Shapes"
 msgstr "Нацртај микроталасне полигонске облике"
 
 #: pcbnew/tools/pcb_actions.cpp:1543
-#, fuzzy
 msgid "Create a microwave polygonal shape from a list of vertices"
 msgstr "Направи микроталасни полигонски облик на основу списка темена"
 
 #: pcbnew/tools/pcb_actions.cpp:1551
-#, fuzzy
 msgid "Draw Microwave Lines"
 msgstr "Нацртај микроталасне линије"
 
 #: pcbnew/tools/pcb_actions.cpp:1552
-#, fuzzy
 msgid "Create line of specified length for microwave applications"
 msgstr "Направи линију задате дужине за микроталасне примене"
 
 #: pcbnew/tools/pcb_actions.cpp:1562
-#, fuzzy
 msgid "Copy Pad Properties to Default"
 msgstr "Копирај својства пада у подразумевана"
 
 #: pcbnew/tools/pcb_actions.cpp:1563
-#, fuzzy
 msgid "Copy current pad's properties"
 msgstr "Копирај својства тренутног пада"
 
 #: pcbnew/tools/pcb_actions.cpp:1569
-#, fuzzy
 msgid "Paste Default Pad Properties to Selected"
 msgstr "Налепи подразумевана својства пада на изабрано"
 
 #: pcbnew/tools/pcb_actions.cpp:1570
-#, fuzzy
 msgid "Replace the current pad's properties with those copied earlier"
 msgstr "Замени својства тренутног пада претходно копираним својствима"
 
 #: pcbnew/tools/pcb_actions.cpp:1576
-#, fuzzy
 msgid "Push Pad Properties to Other Pads..."
 msgstr "Пренеси својства пада на друге падове..."
 
 #: pcbnew/tools/pcb_actions.cpp:1577
-#, fuzzy
 msgid "Copy the current pad's properties to other pads"
 msgstr "Копирај својства тренутног пада на друге падове"
 
 #: pcbnew/tools/pcb_actions.cpp:1583
-#, fuzzy
 msgid "Renumber Pads..."
 msgstr "Поново нумериши падове..."
 
 #: pcbnew/tools/pcb_actions.cpp:1584
-#, fuzzy
 msgid "Renumber pads by clicking on them in the desired order"
 msgstr "Поново нумериши падове кликом на њих у жељеном реду"
 
 #: pcbnew/tools/pcb_actions.cpp:1591
-#, fuzzy
 msgid "Add Pad"
 msgstr "Додај пад"
 
 #: pcbnew/tools/pcb_actions.cpp:1592
-#, fuzzy
 msgid ""
 "Add a pad of the most recently-placed type, or a copy of the selected pad"
 msgstr "Додај пад последње постављеног типа или копију изабраног пада"
 
 #: pcbnew/tools/pcb_actions.cpp:1600
-#, fuzzy
 msgid "Add a THT Pad"
-msgstr "Додај THT пад"
+msgstr "Додај пролазни пад"
 
 #: pcbnew/tools/pcb_actions.cpp:1601
-#, fuzzy
 msgid "Add a through-hole pad"
-msgstr "Додај пад са отвором"
+msgstr "Додај пролазни пад"
 
 #: pcbnew/tools/pcb_actions.cpp:1609
-#, fuzzy
 msgid "Add an SMD Pad"
 msgstr "Додај SMD пад"
 
 #: pcbnew/tools/pcb_actions.cpp:1610
-#, fuzzy
 msgid "Add a surface-mount pad"
 msgstr "Додај SMD пад"
 
 #: pcbnew/tools/pcb_actions.cpp:1618
-#, fuzzy
 msgid "Add an NPTH Pad"
 msgstr "Додај NPTH пад"
 
 #: pcbnew/tools/pcb_actions.cpp:1619
-#, fuzzy
 msgid "Add a non-plated through-hole pad"
 msgstr "Додај неметализован пад са отвором"
 
 #: pcbnew/tools/pcb_actions.cpp:1627
-#, fuzzy
 msgid "Add a Paste Aperture Pad"
 msgstr "Додај пад са отвором за пасту"
 
 #: pcbnew/tools/pcb_actions.cpp:1628
-#, fuzzy
 msgid "Add a paste aperture pad"
 msgstr "Додај пад са отвором за пасту"
 
 #: pcbnew/tools/pcb_actions.cpp:1637
-#, fuzzy
 msgid "Edit Pad as Graphic Shapes"
 msgstr "Уреди пад као графичке облике"
 
 #: pcbnew/tools/pcb_actions.cpp:1638
-#, fuzzy
 msgid "Ungroups a custom-shaped pad for editing as individual graphic shapes"
 msgstr ""
 "Разгрупише пад прилагођеног облика ради уређивања појединачних графичких "
 "облика"
 
 #: pcbnew/tools/pcb_actions.cpp:1645
-#, fuzzy
 msgid "Finish Pad Edit"
 msgstr "Заврши уређивање пада"
 
 #: pcbnew/tools/pcb_actions.cpp:1646
-#, fuzzy
 msgid "Regroups all touching graphic shapes into the edited pad"
 msgstr ""
 "Поново групише све графичке облике који се додирују у пад који се уређује"
 
 #: pcbnew/tools/pcb_actions.cpp:1654
-#, fuzzy
 msgid "Append Board..."
 msgstr "Додај плочу..."
 
 #: pcbnew/tools/pcb_actions.cpp:1655
-#, fuzzy
 msgid "Open another board and append its contents to this board"
 msgstr "Отвори другу плочу и додај њен садржај овој плочи"
 
 #: pcbnew/tools/pcb_actions.cpp:1662
-#, fuzzy
 msgid "Clear board and get last rescue file automatically saved by PCB editor"
 msgstr ""
 "Очисти плочу и учитај последњу спасену датотеку коју је уређивач плоче "
 "аутоматски сачувао"
 
 #: pcbnew/tools/pcb_actions.cpp:1668
-#, fuzzy
 msgid "Import Non-KiCad Board File..."
 msgstr "Увези датотеку плоче која није KiCad..."
 
 #: pcbnew/tools/pcb_actions.cpp:1669
-#, fuzzy
 msgid "Import board file from other applications"
 msgstr "Увези датотеку плоче из других програма"
 
 #: pcbnew/tools/pcb_actions.cpp:1675
-#, fuzzy
 msgid "Export Footprints..."
 msgstr "Извези отиске..."
 
 #: pcbnew/tools/pcb_actions.cpp:1676
-#, fuzzy
 msgid ""
 "Add footprints from board to a new or an existing footprint library\n"
 "(does not remove other footprints from this library)"
@@ -73420,240 +73178,193 @@ msgstr ""
 "(не уклања друге отиске из те библиотеке)"
 
 #: pcbnew/tools/pcb_actions.cpp:1683
-#, fuzzy
 msgid "Board Setup..."
 msgstr "Подешавања плоче..."
 
 #: pcbnew/tools/pcb_actions.cpp:1684
-#, fuzzy
 msgid "Edit board setup including layers, design rules and various defaults"
 msgstr ""
 "Уреди подешавања плоче, укључујући слојеве, правила дизајна и разне "
 "подразумеване вредности"
 
 #: pcbnew/tools/pcb_actions.cpp:1690
-#, fuzzy
 msgid "Import Netlist..."
 msgstr "Увези нетлисту..."
 
 #: pcbnew/tools/pcb_actions.cpp:1691
-#, fuzzy
 msgid "Read netlist and update board connectivity"
 msgstr "Прочитај нетлисту и ажурирај повезаност на плочи"
 
 #: pcbnew/tools/pcb_actions.cpp:1697
-#, fuzzy
 msgid "Import Specctra Session..."
 msgstr "Увези Specctra сесију..."
 
 #: pcbnew/tools/pcb_actions.cpp:1698
-#, fuzzy
 msgid "Import routed Specctra session (*.ses) file"
 msgstr "Увези рутирану Specctra сесију (*.ses)"
 
 #: pcbnew/tools/pcb_actions.cpp:1704
-#, fuzzy
 msgid "Export Specctra DSN..."
 msgstr "Извези Specctra DSN..."
 
 #: pcbnew/tools/pcb_actions.cpp:1705
-#, fuzzy
 msgid "Export Specctra DSN routing info"
 msgstr "Извези податке о рутирању у Specctra DSN формату"
 
 #: pcbnew/tools/pcb_actions.cpp:1712
-#, fuzzy
 msgid "Edit a table of fields from all footprints in the board"
 msgstr "Уреди табелу поља свих отисака на плочи"
 
 #: pcbnew/tools/pcb_actions.cpp:1718
-#, fuzzy
 msgid "Gerbers (.gbr)..."
 msgstr "Gerber датотеке (.gbr)..."
 
 #: pcbnew/tools/pcb_actions.cpp:1719
-#, fuzzy
 msgid "Generate Gerbers for fabrication"
 msgstr "Направи Gerber датотеке за производњу"
 
 #: pcbnew/tools/pcb_actions.cpp:1725
-#, fuzzy
 msgid "Drill Files (.drl)..."
 msgstr "Датотеке бушења (.drl)..."
 
 #: pcbnew/tools/pcb_actions.cpp:1726
-#, fuzzy
 msgid "Generate Excellon drill file(s)"
 msgstr "Направи Excellon датотеке бушења"
 
 #: pcbnew/tools/pcb_actions.cpp:1732
-#, fuzzy
 msgid "Component Placement (.pos, .gbr)..."
 msgstr "Положаји компонената (.pos, .gbr)..."
 
 #: pcbnew/tools/pcb_actions.cpp:1733
-#, fuzzy
 msgid "Generate component placement file(s) for pick and place"
 msgstr "Направи датотеке положаја компонената за аутоматску монтажу"
 
 #: pcbnew/tools/pcb_actions.cpp:1739
-#, fuzzy
 msgid "Footprint Report (.rpt)..."
 msgstr "Извештај о отисцима (.rpt)..."
 
 #: pcbnew/tools/pcb_actions.cpp:1740
-#, fuzzy
 msgid "Create report of all footprints from current board"
 msgstr "Направи извештај о свим отисцима са тренутне плоче"
 
 #: pcbnew/tools/pcb_actions.cpp:1746
-#, fuzzy
 msgid "IPC-2581 File (.xml)..."
 msgstr "IPC-2581 датотека (.xml)..."
 
 #: pcbnew/tools/pcb_actions.cpp:1747
-#, fuzzy
 msgid "Generate an IPC-2581 file"
 msgstr "Направи IPC-2581 датотеку"
 
 #: pcbnew/tools/pcb_actions.cpp:1753
-#, fuzzy
 msgid "ODB++ Output File..."
 msgstr "ODB++ излазна датотека..."
 
 #: pcbnew/tools/pcb_actions.cpp:1754
-#, fuzzy
 msgid "Generate ODB++ output files"
 msgstr "Направи ODB++ излазне датотеке"
 
 #: pcbnew/tools/pcb_actions.cpp:1760
-#, fuzzy
 msgid "IPC-D-356 Netlist File..."
 msgstr "IPC-D-356 датотека нетлисте..."
 
 #: pcbnew/tools/pcb_actions.cpp:1767
-#, fuzzy
 msgid "Bill of Materials..."
 msgstr "Списак материјала..."
 
 #: pcbnew/tools/pcb_actions.cpp:1768
-#, fuzzy
 msgid "Create bill of materials from board"
 msgstr "Направи списак материјала са плоче"
 
 #: pcbnew/tools/pcb_actions.cpp:1775
-#, fuzzy
 msgid ""
 "Generate a bill of materials for the current board using the legacy exporter"
 msgstr "Направи списак материјала за тренутну плочу помоћу старог извоза"
 
 #: pcbnew/tools/pcb_actions.cpp:1781
-#, fuzzy
 msgid "Export GenCAD..."
 msgstr "Извези GenCAD..."
 
 #: pcbnew/tools/pcb_actions.cpp:1782
-#, fuzzy
 msgid "Export GenCAD board representation"
 msgstr "Извези приказ плоче у GenCAD формату"
 
 #: pcbnew/tools/pcb_actions.cpp:1788
-#, fuzzy
 msgid "Export VRML..."
 msgstr "Извези VRML..."
 
 #: pcbnew/tools/pcb_actions.cpp:1789
-#, fuzzy
 msgid "Export VRML 3D board representation"
 msgstr "Извези 3D приказ плоче у VRML формату"
 
 #: pcbnew/tools/pcb_actions.cpp:1795
-#, fuzzy
 msgid "Export IDFv3..."
 msgstr "Извези IDFv3..."
 
 #: pcbnew/tools/pcb_actions.cpp:1796
-#, fuzzy
 msgid "Export IDF 3D board representation"
 msgstr "Извези 3D приказ плоче у IDF формату"
 
 #: pcbnew/tools/pcb_actions.cpp:1802
-#, fuzzy
 msgid "Export STEP/GLB/BREP/XAO/PLY/STL..."
 msgstr "Извези STEP/GLB/BREP/XAO/PLY/STL..."
 
 #: pcbnew/tools/pcb_actions.cpp:1803
-#, fuzzy
 msgid "Export STEP, GLB, BREP, XAO, PLY or STL 3D board representation"
 msgstr "Извези 3D приказ плоче у STEP, GLB, BREP, XAO, PLY или STL формату"
 
 #: pcbnew/tools/pcb_actions.cpp:1809
-#, fuzzy
 msgid "Export Footprint Association (.cmp) File..."
 msgstr "Извези датотеку повезивања отисака (.cmp)..."
 
 #: pcbnew/tools/pcb_actions.cpp:1810
-#, fuzzy
 msgid "Export footprint association file (*.cmp) for schematic back annotation"
 msgstr "Извези датотеку повезивања отисака (*.cmp) за повратно означавање шеме"
 
 #: pcbnew/tools/pcb_actions.cpp:1822
-#, fuzzy
 msgid "Collect And Embed 3D Models"
 msgstr "Прикупи и угради 3D моделе"
 
 #: pcbnew/tools/pcb_actions.cpp:1823
-#, fuzzy
 msgid "Collect footprint 3D models and embed them into the board"
 msgstr "Прикупи 3D моделе отисака и угради их у плочу"
 
 #: pcbnew/tools/pcb_actions.cpp:1833
-#, fuzzy
 msgid "Switch Track Width to Next"
 msgstr "Пребаци ширину вода на следећу"
 
 #: pcbnew/tools/pcb_actions.cpp:1834
-#, fuzzy
 msgid "Change track width to next pre-defined size"
 msgstr "Промени ширину вода на следећу предефинисану величину"
 
 #: pcbnew/tools/pcb_actions.cpp:1841
-#, fuzzy
 msgid "Switch Track Width to Previous"
 msgstr "Пребаци ширину вода на претходну"
 
 #: pcbnew/tools/pcb_actions.cpp:1842
-#, fuzzy
 msgid "Change track width to previous pre-defined size"
 msgstr "Промени ширину вода на претходну предефинисану величину"
 
 #: pcbnew/tools/pcb_actions.cpp:1849
-#, fuzzy
 msgid "Increase Via Size"
 msgstr "Повећај величину вие"
 
 #: pcbnew/tools/pcb_actions.cpp:1850
-#, fuzzy
 msgid "Change via size to next pre-defined size"
 msgstr "Промени величину вие на следећу предефинисану величину"
 
 #: pcbnew/tools/pcb_actions.cpp:1857
-#, fuzzy
 msgid "Decrease Via Size"
 msgstr "Смањи величину вие"
 
 #: pcbnew/tools/pcb_actions.cpp:1858
-#, fuzzy
 msgid "Change via size to previous pre-defined size"
 msgstr "Промени величину вие на претходну предефинисану величину"
 
 #: pcbnew/tools/pcb_actions.cpp:1863
-#, fuzzy
 msgid "Automatically select track width"
 msgstr "Аутоматски бирај ширину вода"
 
 #: pcbnew/tools/pcb_actions.cpp:1864
-#, fuzzy
 msgid ""
 "When routing from an existing track use its width instead of the current "
 "width setting"
@@ -73661,195 +73372,157 @@ msgstr ""
 "При рутирању од постојећег вода користи његову ширину, а не тренутно подешену"
 
 #: pcbnew/tools/pcb_actions.cpp:1889
-#, fuzzy
 msgid "Duplicate Zone onto Layer..."
 msgstr "Дуплирај зону на слој..."
 
 #: pcbnew/tools/pcb_actions.cpp:1895
-#, fuzzy
 msgid "Move to Top"
 msgstr "Премести на врх"
 
 #: pcbnew/tools/pcb_actions.cpp:1901
-#, fuzzy
 msgid "Raise"
 msgstr "Подигни"
 
 #: pcbnew/tools/pcb_actions.cpp:1907
-#, fuzzy
 msgid "Lower"
 msgstr "Спусти"
 
 #: pcbnew/tools/pcb_actions.cpp:1913
-#, fuzzy
 msgid "Move to Bottom"
 msgstr "Премести на дно"
 
 #: pcbnew/tools/pcb_actions.cpp:1921
-#, fuzzy
 msgid "Place Footprints"
 msgstr "Постави отиске"
 
 #: pcbnew/tools/pcb_actions.cpp:1930
-#, fuzzy
 msgid "Drill/Place File Origin"
 msgstr "Исходиште датотека бушења/постављања"
 
 #: pcbnew/tools/pcb_actions.cpp:1931
-#, fuzzy
 msgid "Place origin point for drill files and component placement files"
 msgstr "Постави исходиште за датотеке бушења и датотеке положаја компонената"
 
 #: pcbnew/tools/pcb_actions.cpp:1939
-#, fuzzy
 msgid "Reset Drill Origin"
 msgstr "Врати исходиште бушења на подразумевано"
 
 #: pcbnew/tools/pcb_actions.cpp:1959 pcbnew/tools/pcb_actions.cpp:1968
 #: pcbnew/tools/pcb_actions.cpp:1977 pcbnew/tools/pcb_actions.cpp:1987
-#, fuzzy
 msgid "Line Modes"
 msgstr "Режими линија"
 
 #: pcbnew/tools/pcb_actions.cpp:2023
-#, fuzzy
 msgid "Toggle Last Net Highlight"
 msgstr "Укључи/искључи истицање последње мреже"
 
 #: pcbnew/tools/pcb_actions.cpp:2024
-#, fuzzy
 msgid "Toggle between last two highlighted nets"
 msgstr "Пребацуј између последње две истакнуте мреже"
 
 #: pcbnew/tools/pcb_actions.cpp:2037
-#, fuzzy
 msgid "Toggle Net Highlight"
 msgstr "Укључи/искључи истицање мреже"
 
 #: pcbnew/tools/pcb_actions.cpp:2046
-#, fuzzy
 msgid "Highlight all copper items on the selected net(s)"
 msgstr "Истакни све бакарне ставке на изабраним мрежама"
 
 #: pcbnew/tools/pcb_actions.cpp:2054
-#, fuzzy
 msgid "Highlight every net in the net chain"
 msgstr "Истакни све мреже у ланцу мрежа"
 
 #: pcbnew/tools/pcb_actions.cpp:2061
-#, fuzzy
 msgid "Set Terminal Pad"
 msgstr "Постави као крајњи пад"
 
 #: pcbnew/tools/pcb_actions.cpp:2070
-#, fuzzy
 msgid "Hide Net in Ratsnest"
 msgstr "Сакриј мрежу у ратснесту"
 
 #: pcbnew/tools/pcb_actions.cpp:2071
-#, fuzzy
 msgid "Hide the selected net in the ratsnest of unconnected net lines/arcs"
 msgstr "Сакриј изабрану мрежу у ратснесту неповезаних линија/лукова мрежа"
 
 #: pcbnew/tools/pcb_actions.cpp:2078
-#, fuzzy
 msgid "Show Net in Ratsnest"
 msgstr "Прикажи мрежу у ратснесту"
 
 #: pcbnew/tools/pcb_actions.cpp:2079
-#, fuzzy
 msgid "Show the selected net in the ratsnest of unconnected net lines/arcs"
 msgstr "Прикажи изабрану мрежу у ратснесту неповезаних линија/лукова мрежа"
 
 #: pcbnew/tools/pcb_actions.cpp:2086
-#, fuzzy
 msgid "Switch to Schematic Editor"
 msgstr "Пређи на уређивач шема"
 
 #: pcbnew/tools/pcb_actions.cpp:2087
-#, fuzzy
 msgid "Open schematic in schematic editor"
 msgstr "Отвори шему у уређивачу шема"
 
 #: pcbnew/tools/pcb_actions.cpp:2094
-#, fuzzy
 msgid "DRC Rule Editor"
 msgstr "Уређивач DRC правила"
 
 #: pcbnew/tools/pcb_actions.cpp:2095
-#, fuzzy
 msgid "Open DRC rule editor window"
 msgstr "Отвори прозор уређивача DRC правила"
 
 #: pcbnew/tools/pcb_actions.cpp:2103
-#, fuzzy
 msgid "Local Ratsnest"
 msgstr "Локални ратснест"
 
 #: pcbnew/tools/pcb_actions.cpp:2104
-#, fuzzy
 msgid "Toggle ratsnest display of selected item(s)"
 msgstr "Укључи/искључи приказ ратснеста за изабране ставке"
 
 #: pcbnew/tools/pcb_actions.cpp:2130
-#, fuzzy
 msgid "Show/hide the net inspector"
 msgstr "Прикажи/сакриј инспектор мрежа"
 
 #: pcbnew/tools/pcb_actions.cpp:2137
-#, fuzzy
 msgid "Zone Manager..."
 msgstr "Менаџер зона..."
 
 #: pcbnew/tools/pcb_actions.cpp:2138
-#, fuzzy
 msgid "Show the zone manager dialog"
 msgstr "Прикажи дијалог менаџера зона"
 
 #: pcbnew/tools/pcb_actions.cpp:2144
-#, fuzzy
 msgid "Flip Board View"
 msgstr "Преврни приказ плоче"
 
 #: pcbnew/tools/pcb_actions.cpp:2145
-#, fuzzy
 msgid "View board from the opposite side"
 msgstr "Прикажи плочу са супротне стране"
 
 #: pcbnew/tools/pcb_actions.cpp:2158
-#, fuzzy
 msgid "Show Ratsnest"
 msgstr "Прикажи ратснест"
 
 #: pcbnew/tools/pcb_actions.cpp:2159
-#, fuzzy
 msgid "Show lines/arcs representing missing connections on the board"
 msgstr "Прикажи линије/лукове који представљају недостајуће везе на плочи"
 
 #: pcbnew/tools/pcb_actions.cpp:2166
-#, fuzzy
 msgid "Curved Ratsnest Lines"
 msgstr "Закривљене линије ратснеста"
 
 #: pcbnew/tools/pcb_actions.cpp:2174
-#, fuzzy
 msgid "Ratsnest Mode (3-state)"
 msgstr "Режим ратснеста (3 стања)"
 
 #: pcbnew/tools/pcb_actions.cpp:2175
-#, fuzzy
 msgid ""
 "Cycle between showing ratsnests for all layers, just visible layers, and none"
 msgstr ""
 "Кружно мењај приказ ратснеста: сви слојеви, само видљиви слојеви, ниједан"
 
 #: pcbnew/tools/pcb_actions.cpp:2180
-#, fuzzy
 msgid "Net Color Mode (3-state)"
 msgstr "Режим боја мрежа (3 стања)"
 
 #: pcbnew/tools/pcb_actions.cpp:2181
-#, fuzzy
 msgid ""
 "Cycle between using net and netclass colors for all nets, just ratsnests, "
 "and none"
@@ -73858,454 +73531,364 @@ msgstr ""
 "ниједно"
 
 #: pcbnew/tools/pcb_actions.cpp:2188
-#, fuzzy
 msgid "Sketch Tracks"
-msgstr "Прикажи водове као контуре"
+msgstr "Скицирај водове"
 
 #: pcbnew/tools/pcb_actions.cpp:2189
-#, fuzzy
 msgid "Show tracks in outline mode"
 msgstr "Прикажи водове као контуре"
 
 #: pcbnew/tools/pcb_actions.cpp:2196
-#, fuzzy
 msgid "Sketch Pads"
-msgstr "Прикажи падове као контуре"
+msgstr "Скицирај падове"
 
 #: pcbnew/tools/pcb_actions.cpp:2197
-#, fuzzy
 msgid "Show pads in outline mode"
 msgstr "Прикажи падове као контуре"
 
 #: pcbnew/tools/pcb_actions.cpp:2204
-#, fuzzy
 msgid "Sketch Vias"
-msgstr "Прикажи вије као контуре"
+msgstr "Скицирај вије"
 
 #: pcbnew/tools/pcb_actions.cpp:2205
-#, fuzzy
 msgid "Show vias in outline mode"
 msgstr "Прикажи вије као контуре"
 
 #: pcbnew/tools/pcb_actions.cpp:2212
-#, fuzzy
 msgid "Sketch Graphic Items"
-msgstr "Прикажи графичке ставке као контуре"
+msgstr "Скицирај графичке елементе"
 
 #: pcbnew/tools/pcb_actions.cpp:2213
-#, fuzzy
 msgid "Show graphic items in outline mode"
 msgstr "Прикажи графичке ставке као контуре"
 
 #: pcbnew/tools/pcb_actions.cpp:2220
-#, fuzzy
 msgid "Sketch Text Items"
-msgstr "Прикажи текстуалне ставке као контуре"
+msgstr "Скицирај текстуалне ставке"
 
 #: pcbnew/tools/pcb_actions.cpp:2221
-#, fuzzy
 msgid "Show footprint texts in line mode"
 msgstr "Прикажи текстове отиска у линијском режиму"
 
 #: pcbnew/tools/pcb_actions.cpp:2228
-#, fuzzy
 msgid "Show Pad Numbers"
 msgstr "Прикажи бројеве падова"
 
 #: pcbnew/tools/pcb_actions.cpp:2235
-#, fuzzy
 msgid "Draw Zone Fills"
 msgstr "Прикажи попуне зона"
 
 #: pcbnew/tools/pcb_actions.cpp:2236
-#, fuzzy
 msgid "Show filled areas of zones"
 msgstr "Прикажи попуњене површине зона"
 
 #: pcbnew/tools/pcb_actions.cpp:2243
-#, fuzzy
 msgid "Draw Zone Outlines"
 msgstr "Прикажи контуре зона"
 
 #: pcbnew/tools/pcb_actions.cpp:2244
-#, fuzzy
 msgid "Show only zone boundaries"
 msgstr "Прикажи само границе зона"
 
 #: pcbnew/tools/pcb_actions.cpp:2251
-#, fuzzy
 msgid "Draw Zone Fill Fracture Borders"
 msgstr "Прикажи границе фрагмената попуне зоне"
 
 #: pcbnew/tools/pcb_actions.cpp:2258
-#, fuzzy
 msgid "Draw Zone Fill Triangulation"
 msgstr "Прикажи триангулацију попуне зоне"
 
 #: pcbnew/tools/pcb_actions.cpp:2265
-#, fuzzy
 msgid "Toggle Zone Display"
 msgstr "Промени приказ зона"
 
 #: pcbnew/tools/pcb_actions.cpp:2266
-#, fuzzy
 msgid "Cycle between showing zone fills and just their outlines"
 msgstr "Кружно мењај приказ попуна зона и само њихових контура"
 
 #: pcbnew/tools/pcb_actions.cpp:2273
-#, fuzzy
 msgid "Automatic zoom"
 msgstr "Аутоматско увећање"
 
 #: pcbnew/tools/pcb_actions.cpp:2274
-#, fuzzy
 msgid "Automatic Zoom on footprint change"
 msgstr "Аутоматско увећање при промени отиска"
 
 #: pcbnew/tools/pcb_actions.cpp:2335
-#, fuzzy
 msgid "Switch to Component (F.Cu) layer"
 msgstr "Пређи на слој компонената (F.Cu)"
 
 #: pcbnew/tools/pcb_actions.cpp:2344
-#, fuzzy
 msgid "Switch to Inner Layer 1"
 msgstr "Пређи на унутрашњи слој 1"
 
 #: pcbnew/tools/pcb_actions.cpp:2353
-#, fuzzy
 msgid "Switch to Inner Layer 2"
 msgstr "Пређи на унутрашњи слој 2"
 
 #: pcbnew/tools/pcb_actions.cpp:2362
-#, fuzzy
 msgid "Switch to Inner Layer 3"
 msgstr "Пређи на унутрашњи слој 3"
 
 #: pcbnew/tools/pcb_actions.cpp:2371
-#, fuzzy
 msgid "Switch to Inner Layer 4"
 msgstr "Пређи на унутрашњи слој 4"
 
 #: pcbnew/tools/pcb_actions.cpp:2380
-#, fuzzy
 msgid "Switch to Inner Layer 5"
 msgstr "Пређи на унутрашњи слој 5"
 
 #: pcbnew/tools/pcb_actions.cpp:2389
-#, fuzzy
 msgid "Switch to Inner Layer 6"
 msgstr "Пређи на унутрашњи слој 6"
 
 #: pcbnew/tools/pcb_actions.cpp:2397
-#, fuzzy
 msgid "Switch to Inner Layer 7"
 msgstr "Пређи на унутрашњи слој 7"
 
 #: pcbnew/tools/pcb_actions.cpp:2405
-#, fuzzy
 msgid "Switch to Inner Layer 8"
 msgstr "Пређи на унутрашњи слој 8"
 
 #: pcbnew/tools/pcb_actions.cpp:2413
-#, fuzzy
 msgid "Switch to Inner Layer 9"
 msgstr "Пређи на унутрашњи слој 9"
 
 #: pcbnew/tools/pcb_actions.cpp:2421
-#, fuzzy
 msgid "Switch to Inner Layer 10"
 msgstr "Пређи на унутрашњи слој 10"
 
 #: pcbnew/tools/pcb_actions.cpp:2429
-#, fuzzy
 msgid "Switch to Inner Layer 11"
 msgstr "Пређи на унутрашњи слој 11"
 
 #: pcbnew/tools/pcb_actions.cpp:2437
-#, fuzzy
 msgid "Switch to Inner Layer 12"
 msgstr "Пређи на унутрашњи слој 12"
 
 #: pcbnew/tools/pcb_actions.cpp:2445
-#, fuzzy
 msgid "Switch to Inner Layer 13"
 msgstr "Пређи на унутрашњи слој 13"
 
 #: pcbnew/tools/pcb_actions.cpp:2453
-#, fuzzy
 msgid "Switch to Inner Layer 14"
 msgstr "Пређи на унутрашњи слој 14"
 
 #: pcbnew/tools/pcb_actions.cpp:2461
-#, fuzzy
 msgid "Switch to Inner Layer 15"
 msgstr "Пређи на унутрашњи слој 15"
 
 #: pcbnew/tools/pcb_actions.cpp:2469
-#, fuzzy
 msgid "Switch to Inner Layer 16"
 msgstr "Пређи на унутрашњи слој 16"
 
 #: pcbnew/tools/pcb_actions.cpp:2477
-#, fuzzy
 msgid "Switch to Inner Layer 17"
 msgstr "Пређи на унутрашњи слој 17"
 
 #: pcbnew/tools/pcb_actions.cpp:2485
-#, fuzzy
 msgid "Switch to Inner Layer 18"
 msgstr "Пређи на унутрашњи слој 18"
 
 #: pcbnew/tools/pcb_actions.cpp:2493
-#, fuzzy
 msgid "Switch to Inner Layer 19"
 msgstr "Пређи на унутрашњи слој 19"
 
 #: pcbnew/tools/pcb_actions.cpp:2501
-#, fuzzy
 msgid "Switch to Inner Layer 20"
 msgstr "Пређи на унутрашњи слој 20"
 
 #: pcbnew/tools/pcb_actions.cpp:2509
-#, fuzzy
 msgid "Switch to Inner Layer 21"
 msgstr "Пређи на унутрашњи слој 21"
 
 #: pcbnew/tools/pcb_actions.cpp:2517
-#, fuzzy
 msgid "Switch to Inner Layer 22"
 msgstr "Пређи на унутрашњи слој 22"
 
 #: pcbnew/tools/pcb_actions.cpp:2525
-#, fuzzy
 msgid "Switch to Inner Layer 23"
 msgstr "Пређи на унутрашњи слој 23"
 
 #: pcbnew/tools/pcb_actions.cpp:2533
-#, fuzzy
 msgid "Switch to Inner Layer 24"
 msgstr "Пређи на унутрашњи слој 24"
 
 #: pcbnew/tools/pcb_actions.cpp:2541
-#, fuzzy
 msgid "Switch to Inner Layer 25"
 msgstr "Пређи на унутрашњи слој 25"
 
 #: pcbnew/tools/pcb_actions.cpp:2549
-#, fuzzy
 msgid "Switch to Inner Layer 26"
 msgstr "Пређи на унутрашњи слој 26"
 
 #: pcbnew/tools/pcb_actions.cpp:2557
-#, fuzzy
 msgid "Switch to Inner Layer 27"
 msgstr "Пређи на унутрашњи слој 27"
 
 #: pcbnew/tools/pcb_actions.cpp:2565
-#, fuzzy
 msgid "Switch to Inner Layer 28"
 msgstr "Пређи на унутрашњи слој 28"
 
 #: pcbnew/tools/pcb_actions.cpp:2573
-#, fuzzy
 msgid "Switch to Inner Layer 29"
 msgstr "Пређи на унутрашњи слој 29"
 
 #: pcbnew/tools/pcb_actions.cpp:2581
-#, fuzzy
 msgid "Switch to Inner Layer 30"
 msgstr "Пређи на унутрашњи слој 30"
 
 #: pcbnew/tools/pcb_actions.cpp:2591
-#, fuzzy
 msgid "Switch to Copper (B.Cu) Layer"
 msgstr "Пређи на бакарни слој (B.Cu)"
 
 #: pcbnew/tools/pcb_actions.cpp:2600
-#, fuzzy
 msgid "Switch to Next Layer"
 msgstr "Пређи на следећи слој"
 
 #: pcbnew/tools/pcb_actions.cpp:2608
-#, fuzzy
 msgid "Switch to Previous Layer"
 msgstr "Пређи на претходни слој"
 
 #: pcbnew/tools/pcb_actions.cpp:2616
-#, fuzzy
 msgid "Toggle Layer"
 msgstr "Укључи/искључи слој"
 
 #: pcbnew/tools/pcb_actions.cpp:2617
-#, fuzzy
 msgid "Switch between layers in active layer pair"
 msgstr "Пребацуј између слојева у активном пару слојева"
 
 #: pcbnew/tools/pcb_actions.cpp:2626
-#, fuzzy
 msgid "Increase Layer Opacity"
 msgstr "Повећај непрозирност слоја"
 
 #: pcbnew/tools/pcb_actions.cpp:2627
-#, fuzzy
 msgid "Make the current layer less transparent"
 msgstr "Учини тренутни слој мање прозирним"
 
 #: pcbnew/tools/pcb_actions.cpp:2636
-#, fuzzy
 msgid "Decrease Layer Opacity"
 msgstr "Смањи непрозирност слоја"
 
 #: pcbnew/tools/pcb_actions.cpp:2637
-#, fuzzy
 msgid "Make the current layer more transparent"
 msgstr "Учини тренутни слој прозирнијим"
 
 #: pcbnew/tools/pcb_actions.cpp:2644
-#, fuzzy
 msgid "Cycle Layer Pair Presets"
 msgstr "Кружно мењај предефинисане парове слојева"
 
 #: pcbnew/tools/pcb_actions.cpp:2645
-#, fuzzy
 msgid "Cycle between preset layer pairs"
 msgstr "Кружно мењај предефинисане парове слојева"
 
 #: pcbnew/tools/pcb_actions.cpp:2656
-#, fuzzy
 msgid "Show Board Statistics"
 msgstr "Прикажи статистику плоче"
 
 #: pcbnew/tools/pcb_actions.cpp:2657
-#, fuzzy
 msgid "Shows board statistics"
 msgstr "Приказује статистику плоче"
 
 #: pcbnew/tools/pcb_actions.cpp:2663
-#, fuzzy
 msgid "Clearance Resolution"
 msgstr "Разрешавање растојања"
 
 #: pcbnew/tools/pcb_actions.cpp:2664
-#, fuzzy
 msgid ""
 "Show clearance resolution for the active layer between two selected objects"
 msgstr ""
 "Прикажи разрешено растојање на активном слоју између два изабрана објекта"
 
 #: pcbnew/tools/pcb_actions.cpp:2670
-#, fuzzy
 msgid "Constraints Resolution"
 msgstr "Разрешавање ограничења"
 
 #: pcbnew/tools/pcb_actions.cpp:2671
-#, fuzzy
 msgid "Show constraints resolution for the selected object"
 msgstr "Прикажи разрешавање ограничења за изабрани објекат"
 
 #: pcbnew/tools/pcb_actions.cpp:2678
-#, fuzzy
 msgid "Show differences between board footprint and its library equivalent"
 msgstr "Прикажи разлике између отиска на плочи и његове верзије у библиотеци"
 
 #: pcbnew/tools/pcb_actions.cpp:2684
-#, fuzzy
 msgid "Compare Board with File..."
 msgstr "Упореди плочу са датотеком..."
 
 #: pcbnew/tools/pcb_actions.cpp:2685
-#, fuzzy
 msgid "Diff the current PCB against another .kicad_pcb file"
 msgstr "Упореди тренутну плочу са другом .kicad_pcb датотеком"
 
 #: pcbnew/tools/pcb_actions.cpp:2691
-#, fuzzy
 msgid "Compare Board with Local History..."
 msgstr "Упореди плочу са локалном историјом..."
 
 #: pcbnew/tools/pcb_actions.cpp:2692
-#, fuzzy
 msgid "Diff the current PCB against the most recent local-history snapshot"
 msgstr "Упореди тренутну плочу са најновијим снимком локалне историје"
 
 #: pcbnew/tools/pcb_actions.cpp:2698
-#, fuzzy
 msgid "Show Footprint Associations"
 msgstr "Прикажи повезаност отиска"
 
 #: pcbnew/tools/pcb_actions.cpp:2699
-#, fuzzy
 msgid "Show footprint library and schematic symbol associations"
 msgstr "Прикажи повезаност библиотека отисака и симбола у шеми"
 
 #: pcbnew/tools/pcb_actions.cpp:2706
-#, fuzzy
 msgid "Geographical Reannotate..."
 msgstr "Поновно означавање по положају..."
 
 #: pcbnew/tools/pcb_actions.cpp:2707
-#, fuzzy
 msgid "Reannotate PCB in geographical order"
 msgstr "Поново означи плочу по положају"
 
 #: pcbnew/tools/pcb_actions.cpp:2713
-#, fuzzy
 msgid "Repair Board"
 msgstr "Поправи плочу"
 
 #: pcbnew/tools/pcb_actions.cpp:2714
-#, fuzzy
 msgid "Run various diagnostics and attempt to repair board"
 msgstr "Покрени разне дијагностике и пробај да поправиш плочу"
 
 #: pcbnew/tools/pcb_actions.cpp:2721
-#, fuzzy
 msgid "Repair Footprint"
 msgstr "Поправи отисак"
 
 #: pcbnew/tools/pcb_actions.cpp:2722
-#, fuzzy
 msgid "Run various diagnostics and attempt to repair footprint"
 msgstr "Покрени разне дијагностике и пробај да поправиш отисак"
 
 #: pcbnew/tools/pcb_actions.cpp:2730
-#, fuzzy
 msgid "Next Footprint Tab"
 msgstr "Следећа картица отиска"
 
 #: pcbnew/tools/pcb_actions.cpp:2731
-#, fuzzy
 msgid "Switch to the next open footprint tab"
 msgstr "Пређи на следећу отворену картицу отиска"
 
 #: pcbnew/tools/pcb_actions.cpp:2736
-#, fuzzy
 msgid "Previous Footprint Tab"
 msgstr "Претходна картица отиска"
 
 #: pcbnew/tools/pcb_actions.cpp:2737
-#, fuzzy
 msgid "Switch to the previous open footprint tab"
 msgstr "Пређи на претходну отворену картицу отиска"
 
 #: pcbnew/tools/pcb_actions.cpp:2742
-#, fuzzy
 msgid "Close Footprint Tab"
 msgstr "Затвори картицу отиска"
 
 #: pcbnew/tools/pcb_actions.cpp:2743
-#, fuzzy
 msgid "Close the active footprint tab"
 msgstr "Затвори активну картицу отиска"
 
 #: pcbnew/tools/pcb_actions.cpp:2793
-#, fuzzy
 msgid "Distribute Horizontally by Centers"
 msgstr "Распореди хоризонтално по центрима"
 
 #: pcbnew/tools/pcb_actions.cpp:2794
-#, fuzzy
 msgid ""
 "Distributes selected items between the left-most item and the right-most "
 "item so that the item centers are equally distributed"
@@ -74314,12 +73897,10 @@ msgstr ""
 "ставки равномерно распоређени"
 
 #: pcbnew/tools/pcb_actions.cpp:2801
-#, fuzzy
 msgid "Distribute Horizontally with Even Gaps"
 msgstr "Распореди хоризонтално са једнаким размацима"
 
 #: pcbnew/tools/pcb_actions.cpp:2802
-#, fuzzy
 msgid ""
 "Distributes selected items between the left-most item and the right-most "
 "item so that the gaps between items are equal"
@@ -74328,12 +73909,10 @@ msgstr ""
 "између ставки једнаки"
 
 #: pcbnew/tools/pcb_actions.cpp:2809
-#, fuzzy
 msgid "Distribute Vertically with Even Gaps"
 msgstr "Распореди вертикално са једнаким размацима"
 
 #: pcbnew/tools/pcb_actions.cpp:2810
-#, fuzzy
 msgid ""
 "Distributes selected items between the top-most item and the bottom-most "
 "item so that the gaps between items are equal"
@@ -74342,12 +73921,10 @@ msgstr ""
 "између ставки једнаки"
 
 #: pcbnew/tools/pcb_actions.cpp:2817
-#, fuzzy
 msgid "Distribute Vertically by Centers"
 msgstr "Распореди вертикално по центрима"
 
 #: pcbnew/tools/pcb_actions.cpp:2818
-#, fuzzy
 msgid ""
 "Distributes selected items between the top-most item and the bottom-most "
 "item so that the item centers are equally distributed"
@@ -74364,38 +73941,31 @@ msgid "Remove corner"
 msgstr "Избриши угао"
 
 #: pcbnew/tools/pcb_actions.cpp:2846
-#, fuzzy
 msgid "Chamfer Corner"
 msgstr "Закоси угао"
 
 #: pcbnew/tools/pcb_actions.cpp:2847
-#, fuzzy
 msgid "Chamfer corner"
 msgstr "Закоси угао"
 
 #: pcbnew/tools/pcb_actions.cpp:2857
-#, fuzzy
 msgid "Position Relative To..."
 msgstr "Положај у односу на..."
 
 #: pcbnew/tools/pcb_actions.cpp:2858
-#, fuzzy
 msgid "Positions the selected item(s) by an exact amount relative to another"
 msgstr ""
 "Поставља изабране ставке на тачно задато растојање у односу на другу ставку"
 
 #: pcbnew/tools/pcb_actions.cpp:2864
-#, fuzzy
 msgid "Interactive Offset Tool"
 msgstr "Интерактивни алат за померај"
 
 #: pcbnew/tools/pcb_actions.cpp:2865
-#, fuzzy
 msgid "Interactive tool for offsetting items by exact amounts"
 msgstr "Интерактивни алат за померање ставки за тачно задате вредности"
 
 #: pcbnew/tools/pcb_actions.cpp:2887
-#, fuzzy
 msgid ""
 "Selects a connection or expands an existing selection to junctions, pads, or "
 "entire connections"
@@ -74403,52 +73973,42 @@ msgstr ""
 "Бира везу или проширује постојећи избор на чворове, падове или целе везе"
 
 #: pcbnew/tools/pcb_actions.cpp:2893 pcbnew/tools/pcb_selection_tool.cpp:2183
-#, fuzzy
 msgid "Unroute Selected"
 msgstr "Разрутирај изабрано"
 
 #: pcbnew/tools/pcb_actions.cpp:2894
-#, fuzzy
 msgid "Unroutes selected items to the nearest pad."
 msgstr "Разрутира изабране ставке до најближег пада."
 
 #: pcbnew/tools/pcb_actions.cpp:2901 pcbnew/tools/pcb_selection_tool.cpp:2295
-#, fuzzy
 msgid "Unroute Segment"
 msgstr "Разрутирај сегмент"
 
 #: pcbnew/tools/pcb_actions.cpp:2902
-#, fuzzy
 msgid "Unroutes segment to the nearest segment."
 msgstr "Разрутира сегмент до најближег сегмента."
 
 #: pcbnew/tools/pcb_actions.cpp:2916
-#, fuzzy
 msgid "Select All Tracks in Net"
 msgstr "Изабери све водове у мрежи"
 
 #: pcbnew/tools/pcb_actions.cpp:2917
-#, fuzzy
 msgid "Selects all tracks & vias belonging to the same net."
 msgstr "Бира све водове и вије које припадају истој мрежи."
 
 #: pcbnew/tools/pcb_actions.cpp:2923
-#, fuzzy
 msgid "Deselect All Tracks in Net"
 msgstr "Укини избор свих водова у мрежи"
 
 #: pcbnew/tools/pcb_actions.cpp:2924
-#, fuzzy
 msgid "Deselects all tracks & vias belonging to the same net."
 msgstr "Укида избор свих водова и вија које припадају истој мрежи."
 
 #: pcbnew/tools/pcb_actions.cpp:2930
-#, fuzzy
 msgid "Select All Tracks in Net Chain"
 msgstr "Изабери све водове у ланцу мрежа"
 
 #: pcbnew/tools/pcb_actions.cpp:2931
-#, fuzzy
 msgid ""
 "Selects all tracks & vias belonging to every net in the same net chain (nets "
 "joined through series passives)."
@@ -74457,22 +74017,18 @@ msgstr ""
 "(мреже спојене серијским пасивним компонентама)."
 
 #: pcbnew/tools/pcb_actions.cpp:2938
-#, fuzzy
 msgid "Select All Unconnected Footprints"
 msgstr "Изабери све неповезане отиске"
 
 #: pcbnew/tools/pcb_actions.cpp:2939
-#, fuzzy
 msgid "Selects all unconnected footprints belonging to each selected net."
 msgstr "Бира све неповезане отиске који припадају свакој изабраној мрежи."
 
 #: pcbnew/tools/pcb_actions.cpp:2945
-#, fuzzy
 msgid "Grab Nearest Unconnected Footprints"
 msgstr "Прихвати најближе неповезане отиске"
 
 #: pcbnew/tools/pcb_actions.cpp:2946
-#, fuzzy
 msgid ""
 "Selects and initiates moving the nearest unconnected footprint on each "
 "selected net."
@@ -74481,47 +74037,38 @@ msgstr ""
 "мрежи."
 
 #: pcbnew/tools/pcb_actions.cpp:2952
-#, fuzzy
 msgid "Selects all footprints and tracks in the schematic sheet"
 msgstr "Бира све отиске и водове на листу шеме"
 
 #: pcbnew/tools/pcb_actions.cpp:2958
-#, fuzzy
 msgid "Items in Same Hierarchical Sheet"
 msgstr "Ставке на истом хијерархијском листу"
 
 #: pcbnew/tools/pcb_actions.cpp:2959
-#, fuzzy
 msgid "Selects all footprints and tracks in the same schematic sheet"
 msgstr "Бира све отиске и водове на истом листу шеме"
 
 #: pcbnew/tools/pcb_actions.cpp:2965
-#, fuzzy
 msgid "Select on Schematic"
 msgstr "Изабери у шеми"
 
 #: pcbnew/tools/pcb_actions.cpp:2966
-#, fuzzy
 msgid "Selects corresponding items in Schematic editor"
 msgstr "Бира одговарајуће ставке у уређивачу шеме"
 
 #: pcbnew/tools/pcb_actions.cpp:2972
-#, fuzzy
 msgid "Filter Selected Items..."
 msgstr "Филтрирај изабране ставке..."
 
 #: pcbnew/tools/pcb_actions.cpp:2973
-#, fuzzy
 msgid "Remove items from the selection by type"
 msgstr "Уклони ставке из избора по типу"
 
 #: pcbnew/tools/pcb_actions.cpp:2982
-#, fuzzy
 msgid "Draft Fill Selected Zone(s)"
 msgstr "Грубо попуни изабране зоне"
 
 #: pcbnew/tools/pcb_actions.cpp:2983
-#, fuzzy
 msgid ""
 "Update copper fill of selected zone(s) without regard to other interacting "
 "zones"
@@ -74535,82 +74082,66 @@ msgid "Fill All Zones"
 msgstr "Попуњавање свих зона"
 
 #: pcbnew/tools/pcb_actions.cpp:2993
-#, fuzzy
 msgid "Update copper fill of all zones"
 msgstr "Ажурирај бакарну попуну свих зона"
 
 #: pcbnew/tools/pcb_actions.cpp:3003
-#, fuzzy
 msgid "Unfill Selected Zone(s)"
 msgstr "Испразни изабране зоне"
 
 #: pcbnew/tools/pcb_actions.cpp:3004
-#, fuzzy
 msgid "Remove copper fill from selected zone(s)"
 msgstr "Уклони бакарну попуну из изабраних зона"
 
 #: pcbnew/tools/pcb_actions.cpp:3012 pcbnew/tools/zone_filler_tool.cpp:503
-#, fuzzy
 msgid "Unfill All Zones"
 msgstr "Испразни све зоне"
 
 #: pcbnew/tools/pcb_actions.cpp:3013
-#, fuzzy
 msgid "Remove copper fill from all zones"
 msgstr "Уклони бакарну попуну из свих зона"
 
 #: pcbnew/tools/pcb_actions.cpp:3022
-#, fuzzy
 msgid "Place Selected Footprints"
 msgstr "Постави изабране отиске"
 
 #: pcbnew/tools/pcb_actions.cpp:3023
-#, fuzzy
 msgid "Performs automatic placement of selected components"
 msgstr "Аутоматски размешта изабране компоненте"
 
 #: pcbnew/tools/pcb_actions.cpp:3028
-#, fuzzy
 msgid "Place Off-Board Footprints"
 msgstr "Постави отиске који су изван плоче"
 
 #: pcbnew/tools/pcb_actions.cpp:3029
-#, fuzzy
 msgid "Performs automatic placement of components outside board area"
 msgstr "Аутоматски размешта компоненте које су изван површине плоче"
 
 #: pcbnew/tools/pcb_actions.cpp:3034
-#, fuzzy
 msgid "Generate Placement Rule Areas..."
 msgstr "Направи области правила за размештај..."
 
 #: pcbnew/tools/pcb_actions.cpp:3035
-#, fuzzy
 msgid "Creates best-fit placement rule areas"
 msgstr "Прави најбоље прилагођене области правила за размештај"
 
 #: pcbnew/tools/pcb_actions.cpp:3042
-#, fuzzy
 msgid "Repeat Layout..."
 msgstr "Понови размештај..."
 
 #: pcbnew/tools/pcb_actions.cpp:3043
-#, fuzzy
 msgid "Clones placement & routing across multiple identical channels"
 msgstr "Клонира размештај и рутирање на више идентичних канала"
 
 #: pcbnew/tools/pcb_actions.cpp:3051
-#, fuzzy
 msgid "Copies the selected Rule Area onto the Rule Areas linked to it"
 msgstr "Копира изабрану област правила у области правила које су с њом повезане"
 
 #: pcbnew/tools/pcb_actions.cpp:3057
-#, fuzzy
 msgid "Expand Selection by One Step"
 msgstr "Прошири избор за један корак"
 
 #: pcbnew/tools/pcb_actions.cpp:3058
-#, fuzzy
 msgid ""
 "Adds the neighbouring parts, as long as the selection still repeats "
 "elsewhere on the board"
@@ -74618,137 +74149,110 @@ msgstr ""
 "Додаје суседне компоненте, док се избор још понавља на другом месту на плочи"
 
 #: pcbnew/tools/pcb_actions.cpp:3064
-#, fuzzy
 msgid "Expand Selection to Largest Matching Topology"
 msgstr "Прошири избор на највећу одговарајућу топологију"
 
 #: pcbnew/tools/pcb_actions.cpp:3065
-#, fuzzy
 msgid "Adds parts until the selection no longer repeats elsewhere on the board"
 msgstr "Додаје компоненте док се избор више не понавља на другом месту на плочи"
 
 #: pcbnew/tools/pcb_actions.cpp:3072
-#, fuzzy
 msgid "Removes the selected Rule Areas from the set of linked layouts"
 msgstr "Уклања изабране области правила из скупа повезаних размештаја"
 
 #: pcbnew/tools/pcb_actions.cpp:3082
-#, fuzzy
 msgid "Route Single Track"
 msgstr "Рутирај један вод"
 
 #: pcbnew/tools/pcb_actions.cpp:3083
-#, fuzzy
 msgid "Route tracks"
 msgstr "Рутирај водове"
 
 #: pcbnew/tools/pcb_actions.cpp:3095
-#, fuzzy
 msgid "Route Differential Pair"
 msgstr "Рутирај диференцијални пар"
 
 #: pcbnew/tools/pcb_actions.cpp:3096
-#, fuzzy
 msgid "Route differential pairs"
 msgstr "Рутирај диференцијалне парове"
 
 #: pcbnew/tools/pcb_actions.cpp:3107
-#, fuzzy
 msgid "Interactive Router Settings..."
 msgstr "Подешавања интерактивног рутера..."
 
 #: pcbnew/tools/pcb_actions.cpp:3108
-#, fuzzy
 msgid "Open Interactive Router settings"
 msgstr "Отвори подешавања интерактивног рутера"
 
 #: pcbnew/tools/pcb_actions.cpp:3114
-#, fuzzy
 msgid "Differential Pair Dimensions..."
 msgstr "Димензије диференцијалног пара..."
 
 #: pcbnew/tools/pcb_actions.cpp:3115
-#, fuzzy
 msgid "Open Differential Pair Dimension settings"
 msgstr "Отвори подешавања димензија диференцијалног пара"
 
 #: pcbnew/tools/pcb_actions.cpp:3121
-#, fuzzy
 msgid "Router Highlight Mode"
 msgstr "Режим рутера: истицање"
 
 #: pcbnew/tools/pcb_actions.cpp:3122
-#, fuzzy
 msgid "Switch router to highlight mode"
 msgstr "Пребаци рутер у режим истицања"
 
 #: pcbnew/tools/pcb_actions.cpp:3129
-#, fuzzy
 msgid "Router Shove Mode"
 msgstr "Режим рутера: потискивање"
 
 #: pcbnew/tools/pcb_actions.cpp:3130
-#, fuzzy
 msgid "Switch router to shove mode"
 msgstr "Пребаци рутер у режим потискивања"
 
 #: pcbnew/tools/pcb_actions.cpp:3137
-#, fuzzy
 msgid "Router Walkaround Mode"
 msgstr "Режим рутера: обилазак"
 
 #: pcbnew/tools/pcb_actions.cpp:3138
-#, fuzzy
 msgid "Switch router to walkaround mode"
 msgstr "Пребаци рутер у режим обилажења"
 
 #: pcbnew/tools/pcb_actions.cpp:3145
-#, fuzzy
 msgid "Cycle Router Mode"
 msgstr "Промени режим рутера"
 
 #: pcbnew/tools/pcb_actions.cpp:3146
-#, fuzzy
 msgid "Cycle router to the next mode"
 msgstr "Пребаци рутер на следећи режим"
 
 #: pcbnew/tools/pcb_actions.cpp:3151
-#, fuzzy
 msgid "Set Layer Pair..."
 msgstr "Постави пар слојева..."
 
 #: pcbnew/tools/pcb_actions.cpp:3152
-#, fuzzy
 msgid "Change active layer pair for routing"
 msgstr "Промени активни пар слојева за рутирање"
 
 #: pcbnew/tools/pcb_actions.cpp:3162
-#, fuzzy
 msgid "Tune Length of a Single Track"
 msgstr "Подеси дужину једног вода"
 
 #: pcbnew/tools/pcb_actions.cpp:3174
-#, fuzzy
 msgid "Tune Length of a Differential Pair"
 msgstr "Подеси дужину диференцијалног пара"
 
 #: pcbnew/tools/pcb_actions.cpp:3186
-#, fuzzy
 msgid "Tune Skew of a Differential Pair"
 msgstr "Подеси искривљење диференцијалног пара"
 
 #: pcbnew/tools/pcb_actions.cpp:3202
-#, fuzzy
 msgid "Walks the current track back one segment."
 msgstr "Враћа тренутни вод за један сегмент уназад."
 
 #: pcbnew/tools/pcb_actions.cpp:3208
-#, fuzzy
 msgid "Route From Other End"
 msgstr "Рутирај са другог краја"
 
 #: pcbnew/tools/pcb_actions.cpp:3209
-#, fuzzy
 msgid ""
 "Commits current segments and starts next segment from nearest ratsnest end."
 msgstr ""
@@ -74756,78 +74260,63 @@ msgstr ""
 "ратснеста."
 
 #: pcbnew/tools/pcb_actions.cpp:3215
-#, fuzzy
 msgid "Attempt Finish"
 msgstr "Пробај да завршиш"
 
 #: pcbnew/tools/pcb_actions.cpp:3216
-#, fuzzy
 msgid "Attempts to complete current route to nearest ratsnest end."
 msgstr "Покушава да заврши тренутни вод до најближег краја ратснеста."
 
 #: pcbnew/tools/pcb_actions.cpp:3223
-#, fuzzy
 msgid "Route Selected"
 msgstr "Рутирај изабрано"
 
 #: pcbnew/tools/pcb_actions.cpp:3224
-#, fuzzy
 msgid "Sequentially route selected items from ratsnest anchor."
 msgstr "Редом рутирај изабране ставке од краја везе у ратснесту."
 
 #: pcbnew/tools/pcb_actions.cpp:3232
-#, fuzzy
 msgid "Route Selected From Other End"
 msgstr "Рутирај изабрано са другог краја"
 
 #: pcbnew/tools/pcb_actions.cpp:3233
-#, fuzzy
 msgid "Sequentially route selected items from other end of ratsnest anchor."
 msgstr "Редом рутирај изабране ставке са другог краја везе у ратснесту."
 
 #: pcbnew/tools/pcb_actions.cpp:3241
-#, fuzzy
 msgid "Attempt Finish Selected (Autoroute)"
 msgstr "Пробај да завршиш изабрано (аутоматско рутирање)"
 
 #: pcbnew/tools/pcb_actions.cpp:3242
-#, fuzzy
 msgid "Sequentially attempt to automatically route all selected pads."
 msgstr "Редом покушај аутоматско рутирање свих изабраних падова."
 
 #: pcbnew/tools/pcb_actions.cpp:3250
-#, fuzzy
 msgid "Optimize Selected Track(s)"
 msgstr "Оптимизуј изабране водове"
 
 #: pcbnew/tools/pcb_actions.cpp:3251
-#, fuzzy
 msgid "Simplify selected routed track(s)."
 msgstr "Поједностави изабране рутиране водове."
 
 #: pcbnew/tools/pcb_actions.cpp:3258
-#, fuzzy
 msgid "Cancel Current Item"
 msgstr "Откажи тренутну ставку"
 
 #: pcbnew/tools/pcb_actions.cpp:3259
-#, fuzzy
 msgid "Skip current item and route next selected item."
 msgstr "Прескочи тренутну ставку и рутирај следећу изабрану."
 
 #: pcbnew/tools/pcb_actions.cpp:3265
-#, fuzzy
 msgid ""
 "Splits the track segment into two segments connected at the cursor position."
 msgstr "Дели сегмент вода на два сегмента спојена на положају курсора."
 
 #: pcbnew/tools/pcb_actions.cpp:3273
-#, fuzzy
 msgid "Drag 45 Degree Mode"
 msgstr "Превлачење у режиму 45 степени"
 
 #: pcbnew/tools/pcb_actions.cpp:3274
-#, fuzzy
 msgid ""
 "Drags a track segment, or a mixed selection as one block, keeping connected "
 "tracks at 45 degrees."
@@ -74836,65 +74325,53 @@ msgstr ""
 "водове под 45 степени."
 
 #: pcbnew/tools/pcb_actions.cpp:3283
-#, fuzzy
 msgid "Drag Free Angle"
 msgstr "Превлачење са слободним углом"
 
 #: pcbnew/tools/pcb_actions.cpp:3284
-#, fuzzy
 msgid ""
 "Drags the nearest joint in the track without restricting the track angle."
 msgstr "Превлачи најближи спој на воду без ограничавања угла вода."
 
 #: pcbnew/tools/pcb_actions.cpp:3294
-#, fuzzy
 msgid "Update All Tuning Patterns"
 msgstr "Ажурирај све обрасце за подешавање дужине"
 
 #: pcbnew/tools/pcb_actions.cpp:3295
-#, fuzzy
 msgid "Attempt to re-tune existing tuning patterns within their bounds"
 msgstr ""
 "Пробај да поново подесиш постојеће обрасце за подешавање дужине у њиховим "
 "границама"
 
 #: pcbnew/tools/pcb_actions.cpp:3302
-#, fuzzy
 msgid "Rebuild All Generators"
 msgstr "Поново изгради све генераторе"
 
 #: pcbnew/tools/pcb_actions.cpp:3303
-#, fuzzy
 msgid "Rebuilds geometry of all generators"
 msgstr "Поново изграђује геометрију свих генератора"
 
 #: pcbnew/tools/pcb_actions.cpp:3310
-#, fuzzy
 msgid "Rebuild Selected Generators"
 msgstr "Поново изгради изабране генераторе"
 
 #: pcbnew/tools/pcb_actions.cpp:3311
-#, fuzzy
 msgid "Rebuilds geometry of selected generator(s)"
 msgstr "Поново изграђује геометрију изабраних генератора"
 
 #: pcbnew/tools/pcb_actions.cpp:3339
-#, fuzzy
 msgid "Generators Manager"
 msgstr "Менаџер генератора"
 
 #: pcbnew/tools/pcb_actions.cpp:3340
-#, fuzzy
 msgid "Show a manager dialog for Generator objects"
 msgstr "Прикажи дијалог за управљање објектима генератора"
 
 #: pcbnew/tools/pcb_actions.cpp:3346
-#, fuzzy
 msgid "Exclude From Stitching"
 msgstr "Изузми из прошивања"
 
 #: pcbnew/tools/pcb_actions.cpp:3347
-#, fuzzy
 msgid ""
 "Remove the selected via from its via-stitch generator and prevent it from "
 "being regenerated"
@@ -74903,74 +74380,61 @@ msgstr ""
 "генерисање"
 
 #: pcbnew/tools/pcb_actions.cpp:3354
-#, fuzzy
 msgid ""
 "Restore all vias previously excluded from the selected via-stitch generators"
 msgstr ""
 "Врати све вије које су претходно изузете из изабраних генератора прошивања"
 
 #: pcbnew/tools/pcb_actions.cpp:3367
-#, fuzzy
 msgid "Length Tuning Settings"
 msgstr "Поставке подешавања дужине"
 
 #: pcbnew/tools/pcb_actions.cpp:3368
-#, fuzzy
 msgid "Length Tuning Settings..."
 msgstr "Поставке подешавања дужине..."
 
 #: pcbnew/tools/pcb_actions.cpp:3369
-#, fuzzy
 msgid "Displays tuning pattern properties dialog"
 msgstr "Приказује дијалог својстава образца за подешавање дужине"
 
 #: pcbnew/tools/pcb_actions.cpp:3393
-#, fuzzy
 msgid "Show wizards selector"
 msgstr "Прикажи бирач чаробњака"
 
 #: pcbnew/tools/pcb_actions.cpp:3394
-#, fuzzy
 msgid "Select wizard script to run"
 msgstr "Изаберите скрипту чаробњака за покретање"
 
 #: pcbnew/tools/pcb_actions.cpp:3400
-#, fuzzy
 msgid "Reset wizard parameters"
 msgstr "Врати параметре чаробњака на подразумеване"
 
 #: pcbnew/tools/pcb_actions.cpp:3401
-#, fuzzy
 msgid "Reset wizard parameters to default"
 msgstr "Врати параметре чаробњака на подразумеване"
 
 #: pcbnew/tools/pcb_actions.cpp:3407 pcbnew/tools/pcb_actions.cpp:3408
-#, fuzzy
 msgid "Export footprint to editor"
 msgstr "Пошаљи отисак у уређивач"
 
 #: pcbnew/tools/pcb_actions.cpp:3416 pcbnew/tools/pcb_actions.cpp:3417
-#, fuzzy
 msgid "Show relative skew of diff pair tracks"
 msgstr "Прикажи релативно искривљење водова диференцијалног пара"
 
 #: pcbnew/tools/pcb_actions.cpp:3426
-#, fuzzy
 msgid "Adds a subgrid to the board"
 msgstr "Додаје подмрежу на плочу"
 
 #: pcbnew/tools/pcb_control.cpp:164 pcbnew/tools/pcb_control.cpp:194
-#, fuzzy
 msgid "Add Footprint Library"
 msgstr "Додај библиотеку отисака"
 
 #: pcbnew/tools/pcb_control.cpp:313
-#, fuzzy
 msgid "Don't show again"
 msgstr "Не приказуј поново"
 
 #: pcbnew/tools/pcb_control.cpp:321
-#, c-format, fuzzy
+#, c-format
 msgid ""
 "Not all zones are filled. Use Edit > Fill All Zones (%s) if you wish to see "
 "all fills."
@@ -74979,22 +74443,18 @@ msgstr ""
 "да видите све попуне."
 
 #: pcbnew/tools/pcb_control.cpp:414
-#, fuzzy
 msgid "Dimmed"
 msgstr "Пригушено"
 
 #: pcbnew/tools/pcb_control.cpp:415
-#, fuzzy
 msgid "Hidden"
 msgstr "Скривено"
 
 #: pcbnew/tools/pcb_control.cpp:424
-#, fuzzy
 msgid "Inactive Layer Display"
 msgstr "Приказ неактивних слојева"
 
 #: pcbnew/tools/pcb_control.cpp:753
-#, fuzzy
 msgid "Preset Layer Pairs"
 msgstr "Предефинисани парови слојева"
 
@@ -75003,7 +74463,6 @@ msgid "Item locked."
 msgstr "Закључана ставка."
 
 #: pcbnew/tools/pcb_control.cpp:1059
-#, fuzzy
 msgid ""
 "Warning: some pasted items were on layers which are not present in the "
 "current board.\n"
@@ -75014,27 +74473,22 @@ msgstr ""
 "Те ставке нису могле да се налепе.\n"
 
 #: pcbnew/tools/pcb_control.cpp:1218
-#, fuzzy
 msgid "Paste Text"
 msgstr "Налепи текст"
 
 #: pcbnew/tools/pcb_control.cpp:1405
-#, fuzzy
 msgid "Invalid clipboard contents"
 msgstr "Неисправан садржај клипборда"
 
 #: pcbnew/tools/pcb_control.cpp:1460
-#, fuzzy
 msgid "Design block has no layout to place."
 msgstr "Блок дизајна нема размештај за постављање."
 
 #: pcbnew/tools/pcb_control.cpp:1518
-#, fuzzy
 msgid "No groups with a linked design block are selected."
 msgstr "Нема изабраних група са повезаним блоком дизајна."
 
 #: pcbnew/tools/pcb_control.cpp:1544 pcbnew/tools/pcb_selection_tool.cpp:5138
-#, fuzzy
 msgid ""
 "Selection contains locked items. Enable 'Override locks' to operate on them."
 msgstr ""
@@ -75042,242 +74496,204 @@ msgstr ""
 "радили са њима."
 
 #: pcbnew/tools/pcb_control.cpp:1568
-#, fuzzy
 msgid "Applying Design Block Layouts"
 msgstr "Примена размештаја блокова дизајна"
 
 #: pcbnew/tools/pcb_control.cpp:1603
-#, fuzzy
 msgid "the design block has no saved board layout"
 msgstr "блок дизајна нема сачуван размештај плоче"
 
 #: pcbnew/tools/pcb_control.cpp:1634
-#, fuzzy
 msgid "the design block's board file could not be read"
 msgstr "датотека плоче блока дизајна није могла да се прочита"
 
 #: pcbnew/tools/pcb_control.cpp:1661
-#, fuzzy
 msgid "the design block's board layout is empty"
 msgstr "размештај плоче блока дизајна је празан"
 
 #: pcbnew/tools/pcb_control.cpp:1712
-#, fuzzy
 msgid "the group has no items"
 msgstr "група нема ставке"
 
 #: pcbnew/tools/pcb_control.cpp:1717 pcbnew/tools/pcb_control.cpp:1840
-#, fuzzy
 msgid "(unnamed group)"
 msgstr "(неименована група)"
 
 #: pcbnew/tools/pcb_control.cpp:1759
-#, fuzzy
 msgid "the layout could not be copied onto the group"
 msgstr "размештај није могао да се копира на групу"
 
 #: pcbnew/tools/pcb_control.cpp:1777
-#, c-format, fuzzy
+#, c-format
 msgid "Applying layout to group %zu of %zu..."
 msgstr "Примена размештаја на групу %zu од %zu..."
 
 #: pcbnew/tools/pcb_control.cpp:1800
-#, fuzzy
 msgid "Apply design block layout cancelled."
 msgstr "Примена размештаја блока дизајна је отказана."
 
 #: pcbnew/tools/pcb_control.cpp:1809
-#, fuzzy
 msgid "Copied copper has no net assigned. Assign nets to connect it."
 msgstr ""
 "Копираном бакру није додељена мрежа. Доделите мреже да бисте га повезали."
 
 #: pcbnew/tools/pcb_control.cpp:1821
-#, fuzzy, c-format
+#, c-format
 msgid "Applied design block layout to %d of %d group(s)."
 msgstr "Размештај блока дизајна је примењен на %d од %d група."
 
 #: pcbnew/tools/pcb_control.cpp:1828
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "Skipped %d selected item(s) that are not groups linked to a design block."
 msgstr ""
 "Прескочено је %d изабраних ставки које нису групе повезане са блоком дизајна."
 
 #: pcbnew/tools/pcb_control.cpp:1836
-#, fuzzy
 msgid "The following groups could not be processed:"
 msgstr "Следеће групе нису могле да се обраде:"
 
 #: pcbnew/tools/pcb_control.cpp:1889
-#, fuzzy, c-format
+#, c-format
 msgid "Design block %s does not have a board file."
 msgstr "Блок дизајна %s нема датотеку плоче."
 
 #: pcbnew/tools/pcb_control.cpp:2223
-#, fuzzy
 msgid "Error loading board."
 msgstr "Грешка при учитавању плоче."
 
 #: pcbnew/tools/pcb_control.cpp:2288
-#, c-format, fuzzy
+#, c-format
 msgid "Board changed from %d to %d copper layers, stackup updated."
 msgstr ""
 "Плоча је промењена са %d на %d бакарних слојева, структура слојева је "
 "ажурирана."
 
 #: pcbnew/tools/pcb_control.cpp:2366
-#, fuzzy
 msgid "Append Board"
 msgstr "Додај плочу"
 
 #: pcbnew/tools/pcb_control.cpp:2437
-#, fuzzy
 msgid "Active Layer"
 msgstr "Активни слој"
 
 #: pcbnew/tools/pcb_control.cpp:2438 pcbnew/widgets/appearance_controls.cpp:398
 #: pcbnew/widgets/appearance_controls_base.cpp:165
 #: pcbnew/zone_manager/dialog_zone_manager.cpp:93
-#, fuzzy
 msgid "All Layers"
 msgstr "Сви слојеви"
 
 #: pcbnew/tools/pcb_control.cpp:2526
-#, fuzzy, c-format
+#, c-format
 msgid "DP Gap Constraints: %s"
-msgstr "Ограничења размака ДП: %s"
+msgstr "Ограничења размака диференцијалног пара: %s"
 
 #: pcbnew/tools/pcb_control.cpp:2570
-#, fuzzy
 msgid "Resolved Clearance"
 msgstr "Разрешено растојање"
 
 #: pcbnew/tools/pcb_control.cpp:2581
-#, fuzzy
 msgid "Actual Clearance"
 msgstr "Стварно растојање"
 
 #: pcbnew/tools/pcb_control.cpp:2624
-#, fuzzy
 msgid "Resolved Hole Clearance"
 msgstr "Разрешено растојање отвора"
 
 #: pcbnew/tools/pcb_control.cpp:2629
-#, fuzzy
 msgid "Actual Hole Clearance"
 msgstr "Стварно растојање отвора"
 
 #: pcbnew/tools/pcb_control.cpp:2664
-#, fuzzy
 msgid "Resolved Edge Clearance"
 msgstr "Разрешено растојање од ивице"
 
 #: pcbnew/tools/pcb_control.cpp:2669
-#, fuzzy
 msgid "Resolved Margin Clearance"
 msgstr "Разрешено растојање маргине"
 
 #: pcbnew/tools/pcb_control.cpp:2726
-#, fuzzy
 msgid "Pad Size"
 msgstr "Величина пада"
 
 #: pcbnew/tools/pcb_control.cpp:2758
-#, fuzzy
 msgid "Selected Items"
 msgstr "Изабране ставке"
 
 #: pcbnew/tools/pcb_control.cpp:2843
-#, fuzzy
 msgid "Selected 2D Length"
 msgstr "Изабрана 2D дужина"
 
 #: pcbnew/tools/pcb_control.cpp:2937
-#, fuzzy
 msgid "Selected 2D Copper Area"
 msgstr "Изабрана 2D површина бакра"
 
 #: pcbnew/tools/pcb_control.cpp:2939
-#, fuzzy
 msgid "Selected 2D Area"
 msgstr "Изабрана 2D површина"
 
 #: pcbnew/tools/pcb_control.cpp:2941
-#, fuzzy
 msgid "Selected 2D Total Area"
 msgstr "Изабрана укупна 2D површина"
 
 #: pcbnew/tools/pcb_control.cpp:3000
-#, fuzzy
 msgid "Place Board Characteristics"
 msgstr "Постави карактеристике плоче"
 
 #: pcbnew/tools/pcb_control.cpp:3021
-#, fuzzy
 msgid "Place Board Stackup Table"
 msgstr "Постави табелу структуре слојева"
 
 #: pcbnew/tools/pcb_control.cpp:3032
-#, fuzzy
 msgid "No documentation layer is enabled to hold a drill chart."
 msgstr ""
 "Нема укљученог слоја документације на који би се поставила табела бушења."
 
 #: pcbnew/tools/pcb_control.cpp:3033
-#, fuzzy
 msgid "Place Drill Chart"
 msgstr "Постави табелу бушења"
 
 #: pcbnew/tools/pcb_control.cpp:3063
-#, c-format, fuzzy
+#, c-format
 msgid "Layer '%s' is hidden; nothing will be shown until you make it visible."
 msgstr ""
 "Слој '%s' је скривен; ништа се неће приказати док га не учините видљивим."
 
 #: pcbnew/tools/pcb_control.cpp:3155
-#, fuzzy
 msgid "Every documentation layer already has a drill map."
 msgstr "Сваки слој документације већ има мапу бушења."
 
 #: pcbnew/tools/pcb_control.cpp:3168
-#, fuzzy
 msgid "Place Drill Map"
 msgstr "Постави мапу бушења"
 
 #: pcbnew/tools/pcb_control.cpp:3322
-#, fuzzy
 msgid "Embed 3D Models"
 msgstr "Угради 3D моделе"
 
 #: pcbnew/tools/pcb_control.cpp:3323
-#, c-format, fuzzy
+#, c-format
 msgid "%d 3D model(s) successfully embedded."
 msgstr "Успешно је уграђено %d 3D модела."
 
 #: pcbnew/tools/pcb_group_tool.cpp:54
-#, fuzzy
 msgid ""
 "Footprint items cannot be grouped separately from their parent footprint."
 msgstr "Ставке отиска не могу се груписати одвојено од свог матичног отиска."
 
 #: pcbnew/tools/pcb_point_editor.cpp:3112
-#, fuzzy
 msgid "Resize Table Cells"
 msgstr "Промени величину ћелија табеле"
 
 #: pcbnew/tools/pcb_point_editor.cpp:3250
-#, fuzzy
 msgid "Move Midpoint to Location"
 msgstr "Помери средишњу тачку на локацију"
 
 #: pcbnew/tools/pcb_point_editor.cpp:3251
-#, fuzzy
 msgid "Move Midpoint"
 msgstr "Помери средишњу тачку"
 
 #: pcbnew/tools/pcb_point_editor.cpp:3255
-#, fuzzy
 msgid "Move Corner to Location"
 msgstr "Помери угао на локацију"
 
@@ -75286,17 +74702,14 @@ msgid "Move Corner"
 msgstr "Помјери угао"
 
 #: pcbnew/tools/pcb_point_editor.cpp:3879
-#, fuzzy
 msgid "Add Zone Corner"
 msgstr "Додај угао зоне"
 
 #: pcbnew/tools/pcb_point_editor.cpp:3902
-#, fuzzy
 msgid "Split Segment"
 msgstr "Подели сегмент"
 
 #: pcbnew/tools/pcb_point_editor.cpp:3923
-#, fuzzy
 msgid "Split Arc"
 msgstr "Подели лук"
 
@@ -75306,17 +74719,14 @@ msgid "Remove Zone Corner"
 msgstr "Уклони угао зоне"
 
 #: pcbnew/tools/pcb_point_editor.cpp:4011
-#, fuzzy
 msgid "Remove Polygon Corner"
 msgstr "Уклони угао полигона"
 
 #: pcbnew/tools/pcb_point_editor.cpp:4118
-#, fuzzy
 msgid "Break Zone Corner"
 msgstr "Прекини угао зоне"
 
 #: pcbnew/tools/pcb_point_editor.cpp:4120
-#, fuzzy
 msgid "Break Polygon Corner"
 msgstr "Прекини угао полигона"
 
@@ -75325,77 +74735,62 @@ msgid "Select"
 msgstr "Изабери"
 
 #: pcbnew/tools/pcb_selection_tool.cpp:122
-#, fuzzy
 msgid "Set terminal pad"
 msgstr "Постави као крајњи пад"
 
 #: pcbnew/tools/pcb_selection_tool.cpp:202
-#, fuzzy
 msgid "Net Chains..."
 msgstr "Ланци мрежа..."
 
 #: pcbnew/tools/pcb_selection_tool.cpp:2345
-#, fuzzy
 msgid "Select/Expand Connection..."
 msgstr "Изабери/прошири везу..."
 
 #: pcbnew/tools/position_relative_tool.cpp:249
-#, fuzzy
 msgid "Select the reference point on the item to move."
 msgstr "Изаберите референтну тачку на ставци коју померате."
 
 #: pcbnew/tools/position_relative_tool.cpp:255
-#, fuzzy
 msgid "Select the point to define the new offset from."
 msgstr "Изаберите тачку од које се одређује нови померај."
 
 #: pcbnew/tools/position_relative_tool.cpp:280
-#, fuzzy
 msgid "Set Relative Position Interactively"
 msgstr "Интерактивно постави релативни положај"
 
 #: pcbnew/tools/position_relative_tool.cpp:470
-#, fuzzy
 msgid "Position Relative"
 msgstr "Положај у односу на"
 
 #: pcbnew/tools/zone_create_helper.cpp:219
-#, fuzzy
 msgid "Add Zone Cutout"
 msgstr "Додај исечак у зони"
 
 #: pcbnew/tools/zone_create_helper.cpp:251
-#, fuzzy
 msgid "Draw Zone"
 msgstr "Нацртај зону"
 
 #: pcbnew/tools/zone_create_helper.cpp:290
-#, fuzzy
 msgid "Create Via Stitch"
 msgstr "Направи прошивање вијама"
 
 #: pcbnew/tools/zone_create_helper.cpp:312
-#, fuzzy
 msgid "Draw Polygon"
 msgstr "Нацртај полигон"
 
 #: pcbnew/tools/zone_filler_tool.cpp:152
-#, fuzzy
 msgid "Check Zones"
 msgstr "Провери зоне"
 
 #: pcbnew/tools/zone_filler_tool.cpp:210 pcbnew/tools/zone_filler_tool.cpp:303
-#, fuzzy
 msgid "Show DRC rules"
 msgstr "Прикажи DRC правила"
 
 #: pcbnew/tools/zone_filler_tool.cpp:213 pcbnew/tools/zone_filler_tool.cpp:306
-#, fuzzy
 msgid "Rules"
 msgstr "Правила"
 
 #: pcbnew/tools/zone_filler_tool.cpp:216 pcbnew/tools/zone_filler_tool.cpp:309
-#, fuzzy
 msgid "Zone fills may be inaccurate.  DRC rules contain errors."
 msgstr "Попуне зона могу бити непрецизне.  DRC правила садрже грешке."
 
@@ -75405,18 +74800,15 @@ msgid "Refill %d Zones"
 msgstr "Поновно попуњавање %d зона"
 
 #: pcbnew/tools/zone_filler_tool.cpp:339
-#, fuzzy
 msgid "Auto-fill Zone(s)"
 msgstr "Аутоматски попуни зоне"
 
 #: pcbnew/tools/zone_filler_tool.cpp:358
 #: pcbnew/widgets/appearance_controls.cpp:3678
-#, fuzzy
 msgid "Open Preferences"
 msgstr "Отвори поставке"
 
 #: pcbnew/tools/zone_filler_tool.cpp:364
-#, fuzzy
 msgid ""
 "Automatic refill of zones can be turned off in Preferences if it becomes too "
 "slow."
@@ -75429,242 +74821,194 @@ msgid "Fill Zone"
 msgstr "Попуни зону"
 
 #: pcbnew/tools/zone_filler_tool.cpp:484
-#, fuzzy
 msgid "Unfill Zone"
 msgstr "Испразни зону"
 
 #: pcbnew/tracks_cleaner.cpp:76
-#, fuzzy
 msgid "Checking null tracks and vias..."
 msgstr "Проверавање водова и вија нулте величине..."
 
 #: pcbnew/tracks_cleaner.cpp:78
-#, fuzzy
 msgid "Removing null tracks and vias..."
 msgstr "Уклањање водова и вија нулте величине..."
 
 #: pcbnew/tracks_cleaner.cpp:89
-#, fuzzy
 msgid "Checking redundant tracks..."
 msgstr "Проверавање сувишних водова..."
 
 #: pcbnew/tracks_cleaner.cpp:91
-#, fuzzy
 msgid "Removing redundant tracks..."
 msgstr "Уклањање сувишних водова..."
 
 #: pcbnew/tracks_cleaner.cpp:105
-#, fuzzy
 msgid "Checking shorting tracks..."
 msgstr "Проверавање водова који кратко спајају..."
 
 #: pcbnew/tracks_cleaner.cpp:107
-#, fuzzy
 msgid "Removing shorting tracks..."
 msgstr "Уклањање водова који кратко спајају..."
 
 #: pcbnew/tracks_cleaner.cpp:120
-#, fuzzy
 msgid "Checking tracks in pads..."
 msgstr "Проверавање водова унутар падова..."
 
 #: pcbnew/tracks_cleaner.cpp:122
-#, fuzzy
 msgid "Removing tracks in pads..."
 msgstr "Уклањање водова унутар падова..."
 
 #: pcbnew/tracks_cleaner.cpp:136
-#, fuzzy
 msgid "Checking dangling tracks and vias..."
 msgstr "Проверавање водова и вија са слободним крајем..."
 
 #: pcbnew/tracks_cleaner.cpp:141
-#, fuzzy
 msgid "Removing dangling tracks..."
 msgstr "Уклањање водова са слободним крајем..."
 
 #: pcbnew/tracks_cleaner.cpp:144
-#, fuzzy
 msgid "Removing dangling vias..."
 msgstr "Уклањање вија са слободним крајем..."
 
 #: pcbnew/tracks_cleaner.cpp:158
-#, fuzzy
 msgid "Checking collinear tracks..."
 msgstr "Проверавање колинеарних водова..."
 
 #: pcbnew/tracks_cleaner.cpp:160
-#, fuzzy
 msgid "Merging collinear tracks..."
 msgstr "Спајање колинеарних водова..."
 
 #: pcbnew/undo_redo.cpp:661
-#, fuzzy
 msgid "Incomplete undo/redo operation: some items not found"
 msgstr "Непотпуна операција поништавања/понављања: неке ставке нису нађене"
 
 #: pcbnew/via_protection_ui_mixin.h:113
-#, fuzzy
 msgid "From rules"
 msgstr "Из правила"
 
 #: pcbnew/via_protection_ui_mixin.h:115
-#, fuzzy
 msgid "Type I-a (tented top)"
 msgstr "Тип I-a (прекривена маском са горње стране)"
 
 #: pcbnew/via_protection_ui_mixin.h:116
-#, fuzzy
 msgid "Type I-b (tented both sides)"
 msgstr "Тип I-b (прекривена маском са обе стране)"
 
 #: pcbnew/via_protection_ui_mixin.h:117
-#, fuzzy
 msgid "Type I-a (tented bottom)"
 msgstr "Тип I-a (прекривена маском са доње стране)"
 
 #: pcbnew/via_protection_ui_mixin.h:118
-#, fuzzy
 msgid "Type II-a (covered and tented top)"
 msgstr "Тип II-a (прекривена материјалом и маском са горње стране)"
 
 #: pcbnew/via_protection_ui_mixin.h:119
-#, fuzzy
 msgid "Type II-b (covered and tented both sides)"
 msgstr "Тип II-b (прекривена материјалом и маском са обе стране)"
 
 #: pcbnew/via_protection_ui_mixin.h:120
-#, fuzzy
 msgid "Type II-a (covered and tented bottom)"
 msgstr "Тип II-a (прекривена материјалом и маском са доње стране)"
 
 #: pcbnew/via_protection_ui_mixin.h:121
-#, fuzzy
 msgid "Type III-a (plugged top)"
 msgstr "Тип III-a (запушена са горње стране)"
 
 #: pcbnew/via_protection_ui_mixin.h:122
-#, fuzzy
 msgid "Type III-b (plugged both sides)"
 msgstr "Тип III-b (запушена са обе стране)"
 
 #: pcbnew/via_protection_ui_mixin.h:123
-#, fuzzy
 msgid "Type III-a (plugged bottom)"
 msgstr "Тип III-a (запушена са доње стране)"
 
 #: pcbnew/via_protection_ui_mixin.h:124
-#, fuzzy
 msgid "Type IV-a (plugged and tented top)"
 msgstr "Тип IV-a (запушена и прекривена маском са горње стране)"
 
 #: pcbnew/via_protection_ui_mixin.h:125
-#, fuzzy
 msgid "Type IV-b (plugged and tented both sides)"
 msgstr "Тип IV-b (запушена и прекривена маском са обе стране)"
 
 #: pcbnew/via_protection_ui_mixin.h:126
-#, fuzzy
 msgid "Type IV-a (plugged and tented bottom)"
 msgstr "Тип IV-a (запушена и прекривена маском са доње стране)"
 
 #: pcbnew/via_protection_ui_mixin.h:127
-#, fuzzy
 msgid "Type V (filled)"
 msgstr "Тип V (испуњена)"
 
 #: pcbnew/via_protection_ui_mixin.h:128
-#, fuzzy
 msgid "Type VI-a (filled and tented top)"
 msgstr "Тип VI-a (испуњена и прекривена маском са горње стране)"
 
 #: pcbnew/via_protection_ui_mixin.h:129
-#, fuzzy
 msgid "Type VI-b (filled and tented both sides)"
 msgstr "Тип VI-b (испуњена и прекривена маском са обе стране)"
 
 #: pcbnew/via_protection_ui_mixin.h:130
-#, fuzzy
 msgid "Type VI-a (filled and tented bottom)"
 msgstr "Тип VI-a (испуњена и прекривена маском са доње стране)"
 
 #: pcbnew/via_protection_ui_mixin.h:131
-#, fuzzy
 msgid "Type VII (filled and capped)"
 msgstr "Тип VII (испуњена и затворена)"
 
 #: pcbnew/widgets/appearance_controls.cpp:346
-#, fuzzy
 msgid "Show tracks"
 msgstr "Прикажи водове"
 
 #: pcbnew/widgets/appearance_controls.cpp:347
-#, fuzzy
 msgid "Show all vias"
 msgstr "Прикажи све вије"
 
 #: pcbnew/widgets/appearance_controls.cpp:348
-#, fuzzy
 msgid "Show all pads"
 msgstr "Прикажи све падове"
 
 #: pcbnew/widgets/appearance_controls.cpp:349
-#, fuzzy
 msgid "Show copper zones"
 msgstr "Прикажи бакарне зоне"
 
 #: pcbnew/widgets/appearance_controls.cpp:350
-#, fuzzy
 msgid "Filled Shapes"
 msgstr "Попуњени облици"
 
 #: pcbnew/widgets/appearance_controls.cpp:350
-#, fuzzy
 msgid "Opacity of filled shapes"
 msgstr "Непрозирност попуњених облика"
 
 #: pcbnew/widgets/appearance_controls.cpp:351
-#, fuzzy
 msgid "Show user images"
 msgstr "Прикажи корисничке слике"
 
 #: pcbnew/widgets/appearance_controls.cpp:353
-#, fuzzy
 msgid "Footprints Front"
 msgstr "Отисци на предњој страни"
 
 #: pcbnew/widgets/appearance_controls.cpp:353
-#, fuzzy
 msgid "Show footprints that are on board's front"
 msgstr "Прикажи отиске на предњој страни плоче"
 
 #: pcbnew/widgets/appearance_controls.cpp:354
-#, fuzzy
 msgid "Footprints Back"
 msgstr "Отисци на задњој страни"
 
 #: pcbnew/widgets/appearance_controls.cpp:354
-#, fuzzy
 msgid "Show footprints that are on board's back"
 msgstr "Прикажи отиске на задњој страни плоче"
 
 #: pcbnew/widgets/appearance_controls.cpp:360
-#, fuzzy
 msgid "Show unconnected nets as a ratsnest"
 msgstr "Прикажи неповезане мреже као ратснест"
 
 #: pcbnew/widgets/appearance_controls.cpp:361
-#, fuzzy
 msgid "DRC Warnings"
 msgstr "DRC упозорења"
 
 #: pcbnew/widgets/appearance_controls.cpp:361
-#, fuzzy
 msgid "DRC violations with a Warning severity"
 msgstr "DRC кршења нивоа упозорења"
 
 #: pcbnew/widgets/appearance_controls.cpp:362
-#, fuzzy
 msgid "DRC Errors"
 msgstr "DRC грешке"
 
