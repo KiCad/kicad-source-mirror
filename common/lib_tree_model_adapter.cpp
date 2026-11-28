@@ -1177,12 +1177,12 @@ void LIB_TREE_MODEL_ADAPTER::FinishTreeInitialization()
 
     for( ; idx < m_columns.size() - 1; idx++ )
     {
-        wxASSERT( m_colIdxMap.count( idx ) );
+        wxCHECK2( m_colIdxMap.count( idx ), continue );
 
         col    = m_columns[idx];
         header = m_colIdxMap[idx];
 
-        wxASSERT( m_colWidths.count( header ) );
+        wxCHECK2( m_colWidths.count( header ), continue );
 
         col->SetWidth( m_colWidths[header] );
         totalWidth += col->GetWidth();
@@ -1202,7 +1202,7 @@ void LIB_TREE_MODEL_ADAPTER::RefreshTree()
     // user's scroll position (which re-attaching or deleting/re-inserting columns does).
     static int walk = 1;
 
-    wxASSERT( !m_columns.empty() );
+    wxCHECK( !m_columns.empty(), /* void */ );
 
     // Only use the widths read back if they are non-zero.
     // GTK returns the displayed width of the column, which is not calculated immediately
@@ -1232,7 +1232,7 @@ void LIB_TREE_MODEL_ADAPTER::RefreshTree()
         if( colPtr == m_columns[0] || colPtr == nullptr )
             continue;
 
-        wxASSERT( m_colWidths.count( colName ) );
+        wxCHECK2( m_colWidths.count( colName ), continue );
 
         if( colName == first->first )
             m_redrawNudge[colName] = walk;
