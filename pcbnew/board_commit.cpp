@@ -311,6 +311,21 @@ void BOARD_COMMIT::Push( const wxString& aMessage, int aCommitFlags )
             zone->CacheBoundingBox();
     }
 
+    bool updateTeardrops = false;
+
+    if( m_isBoardEditor && !( aCommitFlags & SKIP_TEARDROPS ) )
+    {
+        std::vector<BOARD_ITEM*> pendingItems;
+
+        for( const COMMIT_LINE& entry : m_entries )
+        {
+            if( entry.m_item && entry.m_item->IsBOARD_ITEM() )
+                pendingItems.push_back( static_cast<BOARD_ITEM*>( entry.m_item ) );
+        }
+
+        updateTeardrops = teardropMgr.InUse( pendingItems );
+    }
+
     for( COMMIT_LINE& entry : m_entries )
     {
         if( !entry.m_item || !entry.m_item->IsBOARD_ITEM() )
@@ -340,7 +355,7 @@ void BOARD_COMMIT::Push( const wxString& aMessage, int aCommitFlags )
                 updateBoardBoundingBox = true;
             }
 
-            if( !( aCommitFlags & SKIP_TEARDROPS ) )
+            if( updateTeardrops )
             {
                 // Teardrops are fitted to the copper around them, so any changed copper item
                 // can invalidate one, not only what a teardrop connects to.
@@ -773,10 +788,13 @@ void BOARD_COMMIT::Push( const wxString& aMessage, int aCommitFlags )
 
         if( !staleTeardropPadsAndVias.empty() || !staleTeardropTracks.empty() )
         {
+            size_t entriesBeforeTeardrops = m_entries.size();
+
             teardropMgr.UpdateTeardrops( *this, &staleTeardropPadsAndVias, &staleTeardropTracks );
 
             // UpdateTeardrops() can modify the ratsnest data. So rebuild this ratsnest data
-            connectivity->RecalculateRatsnest( this );
+            if( m_entries.size() != entriesBeforeTeardrops )
+                connectivity->RecalculateRatsnest( this );
         }
 
         // Log undo items for any connectivity or teardrop changes

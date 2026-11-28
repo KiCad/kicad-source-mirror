@@ -25,7 +25,9 @@
 #include <advanced_config.h>
 #include <board_design_settings.h>
 #include <pcb_track.h>
+#include <footprint.h>
 #include <pad.h>
+#include <zone.h>
 #include <zone_filler.h>
 #include <board_commit.h>
 
@@ -54,6 +56,58 @@ TEARDROP_MANAGER::TEARDROP_MANAGER( BOARD* aBoard, TOOL_MANAGER* aToolManager ) 
 {
     m_prmsList = m_board->GetDesignSettings().GetTeadropParamsList();
     m_tolerance = 0;
+}
+
+
+bool TEARDROP_MANAGER::InUse( const std::vector<BOARD_ITEM*>& aPendingItems ) const
+{
+    if( m_prmsList->GetParameters( TARGET_TRACK )->m_Enabled )
+        return true;
+
+    bool enabled = false;
+
+    auto check =
+            [&]( BOARD_ITEM* aItem )
+            {
+                if( aItem->Type() == PCB_PAD_T )
+                    enabled |= static_cast<PAD*>( aItem )->GetTeardropParams().m_Enabled;
+                else if( aItem->Type() == PCB_VIA_T )
+                    enabled |= static_cast<PCB_VIA*>( aItem )->GetTeardropParams().m_Enabled;
+                else if( aItem->Type() == PCB_ZONE_T )
+                    enabled |= static_cast<ZONE*>( aItem )->IsTeardropArea();
+            };
+
+    for( BOARD_ITEM* item : aPendingItems )
+    {
+        check( item );
+        item->RunOnChildren( check, RECURSE_MODE::RECURSE );
+
+        if( enabled )
+            return true;
+    }
+
+    for( ZONE* zone : m_board->Zones() )
+    {
+        if( zone->IsTeardropArea() )
+            return true;
+    }
+
+    for( PCB_TRACK* track : m_board->Tracks() )
+    {
+        if( track->Type() == PCB_VIA_T && static_cast<PCB_VIA*>( track )->GetTeardropParams().m_Enabled )
+            return true;
+    }
+
+    for( FOOTPRINT* footprint : m_board->Footprints() )
+    {
+        for( PAD* pad : footprint->Pads() )
+        {
+            if( pad->GetTeardropParams().m_Enabled )
+                return true;
+        }
+    }
+
+    return false;
 }
 
 

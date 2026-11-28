@@ -98,6 +98,12 @@ public:
     TEARDROP_MANAGER( BOARD* aBoard, TOOL_MANAGER* aToolManager );
 
     /**
+     * @return false when the board has no teardrops and neither it nor \a aPendingItems enables
+     *         any, so removing and updating teardrops cannot change anything.
+     */
+    bool InUse( const std::vector<BOARD_ITEM*>& aPendingItems ) const;
+
+    /**
      * Remove teardrops on dirty pads, vias or tracks, and any whose neighbouring copper moved,
      * dirtying the anchors of the latter.  Call this BEFORE connectivity is updated.
      */
