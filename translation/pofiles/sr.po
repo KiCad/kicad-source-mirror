@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: KiCad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:00-0700\n"
-"PO-Revision-Date: 2026-11-28 20:53+0000\n"
+"PO-Revision-Date: 2026-11-28 23:23+0000\n"
 "Last-Translator: Damjan <damjan_prerad@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Serbian <https://hosted.weblate.org/projects/kicad/v10/sr/>\n"
 "Language: sr\n"
@@ -9611,6 +9611,9 @@ msgid ""
 "Your current files are backed up first so you can undo the restore. Files "
 "that are not part of this version are left untouched."
 msgstr ""
+"Ваше тренутне датотеке се прво архивирају како бисте могли да поништите "
+"враћање у претходно стање. Датотеке које нису део ове верзије остају "
+"непромењене."
 
 #: common/netclass.cpp:331 pcbnew/component_classes/component_class.cpp:67
 #: pcbnew/dialogs/dialog_pad_properties.cpp:1229 pcbnew/zone.cpp:1040
@@ -29604,9 +29607,8 @@ msgstr ""
 "Због тога величина неких елемената није дефинисана"
 
 #: gerbview/rs274d.cpp:417
-#, fuzzy
 msgid "Invalid Code Number"
-msgstr "Попуњавање зона"
+msgstr "Неисправан број кода"
 
 #: gerbview/rs274d.cpp:618
 msgid "Invalid Gerber file: missing G74 or G75 arc command"
@@ -30026,14 +30028,12 @@ msgid "Malformed expression"
 msgstr "Неисправан израз"
 
 #: include/lockfile.h:118
-#, fuzzy
 msgid "Lock file already exists"
-msgstr "\"%s\" већ постоји."
+msgstr "Датотека за закључавање већ постоји"
 
 #: include/lockfile.h:136
-#, fuzzy
 msgid "Failed to access lock file"
-msgstr "Попуњавање зона"
+msgstr "Приступ датотеци за закључавање није успио"
 
 #: include/panel_hotkeys_editor.h:57
 msgid "Reset all hotkeys to the built-in KiCad defaults"
@@ -32075,9 +32075,9 @@ msgid "Moments ago"
 msgstr "Пре неколико тренутака"
 
 #: kicad/local_history_pane.cpp:119
-#, fuzzy, c-format
+#, c-format
 msgid "%d minutes ago"
-msgstr "минуте"
+msgstr "Прије %d минута"
 
 #: kicad/local_history_pane.cpp:124
 #, c-format
@@ -32855,9 +32855,8 @@ msgstr ""
 "податке"
 
 #: kicad/project_tree_pane.cpp:1044
-#, fuzzy
 msgid "Commit Project..."
-msgstr "Нови пројект"
+msgstr "Потврди измене пројекта..."
 
 #: kicad/project_tree_pane.cpp:1045 kicad/project_tree_pane.cpp:1072
 msgid "Commit changes to the local repository"
@@ -32880,14 +32879,14 @@ msgid "Pull"
 msgstr "Повуци"
 
 #: kicad/project_tree_pane.cpp:1057
-#, fuzzy, c-format
+#, c-format
 msgid "Push %s to %s"
-msgstr "%s или %s"
+msgstr "Пошаљи %s на %s"
 
 #: kicad/project_tree_pane.cpp:1058
-#, fuzzy, c-format
+#, c-format
 msgid "Pull from %s"
-msgstr "(од %s)"
+msgstr "Преузми измене са %s"
 
 #: kicad/project_tree_pane.cpp:1062
 msgid "Push committed local changes to remote repository"
@@ -32898,9 +32897,8 @@ msgid "Pull changes from remote repository into local"
 msgstr ""
 
 #: kicad/project_tree_pane.cpp:1071
-#, fuzzy
 msgid "Commit File..."
-msgstr "&Преименуј фајл..."
+msgstr "Потврди измене датотеке..."
 
 #: kicad/project_tree_pane.cpp:1086
 msgid "Switch to branch "
