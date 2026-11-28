@@ -16,7 +16,7 @@ msgstr ""
 "Project-Id-Version: kicad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:00-0700\n"
-"PO-Revision-Date: 2026-11-27 10:51+0000\n"
+"PO-Revision-Date: 2026-11-28 20:53+0000\n"
 "Last-Translator: 2tama3 <2tama3@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/kicad/v10/ja/>\n"
 "Language: ja\n"
@@ -37450,7 +37450,7 @@ msgstr "バーコードを変更"
 #: pcbnew/pcb_tablecell.cpp:343 pcbnew/pcb_text.cpp:767
 #: pcbnew/pcb_textbox.cpp:870
 msgid "Knockout"
-msgstr "白抜き文字"
+msgstr "白抜き文字／切り抜き"
 
 #: pcbnew/dialogs/dialog_barcode_properties_base.cpp:59
 msgid "If checked, the barcode will be inverted with a margin around it"
