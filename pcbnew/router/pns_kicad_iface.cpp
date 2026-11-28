@@ -2215,7 +2215,12 @@ bool PNS_KICAD_IFACE_BASE::syncGraphicalItem( PNS::NODE* aWorld, PCB_SHAPE* aIte
                 }
             }
 
-            solid->SetAnchorPoints( aItem->GetConnectionPoints() );
+            std::vector<VECTOR2I> anchors = aItem->GetConnectionPoints();
+
+            // A routable solid joins tracks at its position, and the origin would join every graphic
+            // of a net into one joint
+            solid->SetPos( anchors.empty() ? shape->BBox().Centre() : anchors.front() );
+            solid->SetAnchorPoints( anchors );
             solid->SetNet( aItem->GetNet() );
             solid->SetParent( aItem );
             solid->SetShape( shape );       // takes ownership
