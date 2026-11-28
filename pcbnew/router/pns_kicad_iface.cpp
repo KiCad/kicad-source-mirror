@@ -2271,6 +2271,7 @@ bool PNS_KICAD_IFACE_BASE::syncBarcode( PNS::NODE* aWorld, PCB_BARCODE* aBarcode
 void PNS_KICAD_IFACE_BASE::SetBoard( BOARD* aBoard )
 {
     m_board = aBoard;
+    m_boardConnectedCache.clear();
     wxLogTrace( wxT( "PNS" ), wxT( "m_board = %p" ), m_board );
 }
 
@@ -3313,8 +3314,7 @@ void PNS_KICAD_IFACE_BASE::RemoveBoardConnected( const std::vector<const PNS::IT
     if( !m_board )
         return;
 
-    std::shared_ptr<CONNECTIVITY_DATA> connectivity = m_board->GetConnectivity();
-    std::set<const BOARD_ITEM*>        boardJoined;
+    std::set<const BOARD_ITEM*> boardJoined;
 
     for( const PNS::ITEM* item : aJoined )
     {
@@ -3323,11 +3323,8 @@ void PNS_KICAD_IFACE_BASE::RemoveBoardConnected( const std::vector<const PNS::IT
         if( !parent || !parent->IsConnected() || !boardJoined.insert( parent ).second )
             continue;
 
-        for( BOARD_CONNECTED_ITEM* connected :
-             connectivity->GetConnectedItems( static_cast<BOARD_CONNECTED_ITEM*>( parent ) ) )
-        {
+        for( BOARD_CONNECTED_ITEM* connected : boardConnectedItems( static_cast<BOARD_CONNECTED_ITEM*>( parent ) ) )
             boardJoined.insert( connected );
-        }
     }
 
     std::erase_if( aItems,
@@ -3335,6 +3332,24 @@ void PNS_KICAD_IFACE_BASE::RemoveBoardConnected( const std::vector<const PNS::IT
                    {
                        return aItem->Parent() && boardJoined.count( aItem->Parent() );
                    } );
+}
+
+
+const std::vector<BOARD_CONNECTED_ITEM*>&
+PNS_KICAD_IFACE_BASE::boardConnectedItems( BOARD_CONNECTED_ITEM* aItem ) const
+{
+    if( m_boardConnectedStamp != m_board->GetTimeStamp() )
+    {
+        m_boardConnectedCache.clear();
+        m_boardConnectedStamp = m_board->GetTimeStamp();
+    }
+
+    auto [it, inserted] = m_boardConnectedCache.try_emplace( aItem );
+
+    if( inserted )
+        it->second = m_board->GetConnectivity()->GetConnectedItems( aItem );
+
+    return it->second;
 }
 
 
