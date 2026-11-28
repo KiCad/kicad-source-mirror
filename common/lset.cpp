@@ -753,7 +753,7 @@ PCB_LAYER_ID ToLAYER_ID( int aLayer )
     if( aLayer == std::numeric_limits<int>::max() )
         return B_Cu;
 
-    wxASSERT( aLayer < GAL_LAYER_ID_END );
+    wxCHECK( ( aLayer >= UNSELECTED_LAYER ) && ( aLayer < GAL_LAYER_ID_END ), UNDEFINED_LAYER );
     return PCB_LAYER_ID( aLayer );
 }
 
