@@ -588,16 +588,18 @@ bool SHOVE::ShoveObstacleLine( const LINE& aCurLine, const LINE& aObstacleLine,
             for( int i = 0; i < currentLineSegmentCount; i++ )
             {
                 SEGMENT seg( aCurLine, aCurLine.CSegment( i ) );
+                int     segClearance = clearance;
 
                 // Arcs need additional clearance to ensure the hulls are always bigger than the arc
                 if( aCurLine.CLine().IsArcSegment( i ) )
                 {
                     PNS_DBG( Dbg(), Message, wxString::Format( wxT( "shove add-extra-clearance %d" ),
                                                             SHAPE_ARC::DefaultAccuracyForPCB() ) );
-                    clearance += KiROUND( SHAPE_ARC::DefaultAccuracyForPCB() );
+                    segClearance += KiROUND( SHAPE_ARC::DefaultAccuracyForPCB() );
                 }
 
-                SHAPE_LINE_CHAIN hull = seg.Hull( clearance + extraHullExpansion, obstacleLineWidth, obstacleLine.Layer() );
+                SHAPE_LINE_CHAIN hull = seg.Hull( segClearance + extraHullExpansion, obstacleLineWidth,
+                                                  obstacleLine.Layer() );
 
                 hulls.push_back( hull );
             }
