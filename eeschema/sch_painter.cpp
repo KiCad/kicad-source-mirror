@@ -2128,24 +2128,16 @@ void SCH_PAINTER::draw( const SCH_SHAPE* aShape, int aLayer, bool aDimmed )
 
                 case SHAPE_T::ELLIPSE_ARC:
                 {
-                    const VECTOR2D        center( aShape->GetEllipseCenter() );
-                    const int             majorR = aShape->GetEllipseMajorRadius();
-                    const int             minorR = aShape->GetEllipseMinorRadius();
-                    const EDA_ANGLE&      rot = aShape->GetEllipseRotation();
-                    const EDA_ANGLE&      start = aShape->GetEllipseStartAngle();
-                    const EDA_ANGLE&      end = aShape->GetEllipseEndAngle();
-                    SHAPE_ELLIPSE         ellipse( center, majorR, minorR, rot, start, end );
-                    SHAPE_LINE_CHAIN      chain = ellipse.ConvertToPolyline( aShape->GetMaxError() );
-                    std::vector<VECTOR2I> pts;
+                    const SHAPE_ELLIPSE ellipse( shape->GetEllipseCenter(), shape->GetEllipseMajorRadius(),
+                                                 shape->GetEllipseMinorRadius(), shape->GetEllipseRotation(),
+                                                 shape->GetEllipseStartAngle(), shape->GetEllipseEndAngle() );
 
-                    if( aShape->GetShortenedBodyPolyPoints( chain, 0, pts, lineWidth ) )
+                    const SHAPE_LINE_CHAIN curve = ellipse.ConvertToPolyline( shape->GetMaxError() );
+                    std::vector<VECTOR2I>  pts;
+
+                    if( shape->GetShortenedBodyPolyPoints( curve, 0, pts, lineWidth ) )
                     {
-                        chain.Clear();
-
-                        for( const VECTOR2I& pt : pts )
-                            chain.Append( pt );
-
-                        chain.SetClosed( false );
+                        const SHAPE_LINE_CHAIN chain( pts );
 
                         if( m_gal->GetIsFill() && !m_gal->GetIsStroke() )
                             m_gal->DrawPolygon( chain );

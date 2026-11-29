@@ -434,6 +434,8 @@ void formatEllipseArc( OUTPUTFORMATTER* aFormatter, EDA_SHAPE* aEllipseArc, bool
                        EDA_UNIT_UTILS::FormatAngle( aEllipseArc->GetEllipseEndAngle() ).c_str() );
 
     aStroke.Format( aFormatter, schIUScale );
+    aEllipseArc->GetStartEnding().Format( aFormatter, schIUScale, "start_shape" );
+    aEllipseArc->GetEndEnding().Format( aFormatter, schIUScale, "end_shape" );
     formatFill( aFormatter, aFillMode, aFillColor );
 
     if( aUuid != niluuid )
