@@ -186,9 +186,9 @@ public:
 
     // add a component at the given position and orientation
     bool AddComponent( const wxString& aBaseName, const wxString& aFileName,
-                       const std::vector<wxString>& aAltFilenames, const wxString& aRefDes,
-                       bool aBottom, VECTOR2D aPosition, double aRotation, VECTOR3D aOffset,
-                       VECTOR3D aOrientation, VECTOR3D aScale, bool aSubstituteModels = true );
+                       const std::vector<std::pair<wxString, wxString>>& aAltFilenames, const wxString& aRefDes,
+                       bool aBottom, VECTOR2D aPosition, double aRotation, VECTOR3D aOffset, VECTOR3D aOrientation,
+                       VECTOR3D aScale, bool aSubstituteModels = true );
 
     void SetCopperColor( double r, double g, double b );
     void SetPadColor( double r, double g, double b );
@@ -345,17 +345,18 @@ private:
      * @param aFileName is the filename (different formats allowed)
      * but for WRML files a model data can be loaded instead of the vrml data,
      * not suitable in a step file.
-     * @param aAltFilenames provides additional filenames for WRL substitution.
+     * @param aAltFilenames provides source extension and filename pairs for WRL substitution.
      * @param aScale is the X,Y,Z scaling factors.
      * @param aLabel is the TDF_Label to store the data.
      * @param aSubstituteModels = true to allows data substitution, false to disallow.
      * @param aErrorMessage (can be nullptr) is an error message to be displayed on error.
+     * @param aCacheKey (can be nullptr) replaces the model cache key derived from \a aFileName.
      * @return true if successfully loaded, false on error.
      */
     bool getModelLabel( const wxString& aBaseName, const wxString& aFileName,
-                        const std::vector<wxString>& aAltFilenames, VECTOR3D aScale,
-                        TDF_Label& aLabel, bool aSubstituteModels,
-                        wxString* aErrorMessage = nullptr );
+                        const std::vector<std::pair<wxString, wxString>>& aAltFilenames, VECTOR3D aScale,
+                        TDF_Label& aLabel, bool aSubstituteModels, wxString* aErrorMessage = nullptr,
+                        const std::string* aCacheKey = nullptr );
 
     bool getModelLocation( bool aBottom, const VECTOR2D& aPosition, double aRotation, const VECTOR3D& aOffset,
                            const VECTOR3D& aOrientation, TopLoc_Location& aLocation );
