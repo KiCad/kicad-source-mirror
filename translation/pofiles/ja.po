@@ -18,7 +18,7 @@ msgstr ""
 "Project-Id-Version: kicad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-11-28 23:22+0000\n"
+"PO-Revision-Date: 2026-11-30 07:51+0000\n"
 "Last-Translator: 2tama3 <2tama3@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/kicad/master-"
 "source/ja/>\n"
@@ -712,7 +712,7 @@ msgstr "ユーザー説明用の図を表示"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:76
 msgid "Show user comments layer"
-msgstr "ユーザー説明用のコメントを表示"
+msgstr "ユーザー説明用のコメント レイヤーを表示"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:77
 msgid "Show user ECO1 layer"
@@ -6866,7 +6866,7 @@ msgid ""
 "Fills in the Set Author dialog when Git has no name and email for a "
 "repository."
 msgstr ""
-"Git がリポジトリに名前とメールアドレスを持っていない場合に、作者の設定"
+"Git がリポジトリに名前とメールアドレスを持っていない場合に、作者を設定"
 "ダイアログを埋める。"
 
 #: common/dialogs/git/panel_git_repos_base.cpp:119
@@ -11419,7 +11419,7 @@ msgstr ""
 msgid ""
 "The key for %s has been revoked. Ask your administrator before connecting "
 "again."
-msgstr ""
+msgstr "キー %s は無効化されています。 再接続の前に管理者に問い合わせてください。"
 
 #: common/git/kigit_known_hosts.cpp:471
 #, c-format
@@ -11428,6 +11428,9 @@ msgid ""
 "server was replaced or that someone is intercepting the connection. Ask your "
 "administrator before connecting again."
 msgstr ""
+"キー %s は前回の接続以降変更されました。 これはサーバーが置き換えられたか、 "
+"誰かが接続を傍受している可能性があります。 再接続する前に管理者に確認してくだ"
+"さい。"
 
 #: common/git/kigit_known_hosts.cpp:477
 #, c-format
@@ -11435,10 +11438,14 @@ msgid ""
 "%s still could not be verified after its key was saved. Ask your "
 "administrator before connecting again."
 msgstr ""
+"キー %s は保存した後でもまだ確認できていません。 再接続の前に管理者に問い合わ"
+"せてください。"
 
 #: common/git/libgit_backend.cpp:119
 msgid "Set your name and email before committing (gear menu > Set Author...)."
 msgstr ""
+"コミット前に名前とメールアドレスを設定してください (歯車メニュー > 作者を設"
+"定)。"
 
 #: common/git/libgit_backend.cpp:121 common/git/libgit_backend.cpp:689
 #: common/git/libgit_backend.cpp:821
@@ -11451,6 +11458,8 @@ msgid ""
 "There is no remote named '%s'. Add it on the Remotes page of the Advanced "
 "Git window."
 msgstr ""
+"'%s' と名付けられたリモートはありません。詳細Gitウインドウのリモート ページで"
+"追加してください。"
 
 #: common/git/libgit_backend.cpp:136
 #, c-format
@@ -11470,7 +11479,7 @@ msgstr ""
 
 #: common/git/libgit_backend.cpp:477
 msgid "bisect"
-msgstr ""
+msgstr "bisect"
 
 #: common/git/libgit_backend.cpp:481
 #, c-format
@@ -25676,7 +25685,7 @@ msgstr ""
 msgid ""
 "Cannot export: the schematic uses features the target cannot represent.\n"
 msgstr ""
-"エクスポートできません: この回路図がターゲットが表現できない機能を使用してい"
+"エクスポートできません: この回路図はターゲットが表現できない機能を使用してい"
 "ます。\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:2060
@@ -28736,7 +28745,7 @@ msgstr "Eagle XML ライブラリ ファイル"
 #: eeschema/sch_io/easyeda/sch_easyeda_parser.cpp:85
 #, c-format
 msgid "Skipped a text with %d of %d fields."
-msgstr ""
+msgstr "%d 個のうち %d 個のフィールドを含むテキストをスキップしました。"
 
 #: eeschema/sch_io/easyeda/sch_io_easyeda.cpp:162
 #: eeschema/sch_io/easyeda/sch_io_easyeda.cpp:338
@@ -40398,7 +40407,7 @@ msgstr "'%s' にJSONレポートを書き込みできませんでした。\n"
 #: kicad/cli/command_project_downgrade.cpp:199
 msgid "Cannot export: the project uses features the target cannot represent.\n"
 msgstr ""
-"エクスポートできません: このプロジェクトがターゲットが表現できない機能を使用"
+"エクスポートできません: このプロジェクトはターゲットが表現できない機能を使用"
 "しています。\n"
 
 #: kicad/cli/command_project_downgrade.cpp:219
@@ -52253,7 +52262,7 @@ msgstr "極座標"
 
 #: pcbnew/dialogs/dialog_grid_item_properties_base.cpp:147
 msgid "Major tick every:"
-msgstr "主要メモリ間隔:"
+msgstr "主目盛間隔:"
 
 #: pcbnew/dialogs/dialog_grid_item_properties_base.cpp:156
 msgid "lines"
@@ -65527,7 +65536,7 @@ msgstr "優先度"
 
 #: pcbnew/pcb_grid_item.cpp:576
 msgid "Tick Interval"
-msgstr "メモリ間隔"
+msgstr "目盛間隔"
 
 #: pcbnew/pcb_grid_item.cpp:579
 msgid "Affects Cursor Snap"
@@ -66883,11 +66892,14 @@ msgid ""
 "%d Easy-PC routing areas were imported as outlines on Cmts.User; the design "
 "does not run its routing area check, so they restrict nothing."
 msgstr ""
+"%d 個の Easy-PC ルーティング エリアが、 ユーザー説明用のコメント レイヤーとし"
+"て、 インポートされました; このデザインは配線エリアのチェックには使用ないので"
+"、 なにも制限をしません。"
 
 #: pcbnew/pcb_io/easypc/easypc_pcb_items.cpp:70
 #, c-format
 msgid "Easy-PC length %lld is outside KiCad's range"
-msgstr ""
+msgstr "Easy-PCの長さ %lld はKiCadの範囲外です"
 
 #: pcbnew/pcb_io/easypc/easypc_pcb_items.cpp:279
 #, c-format
@@ -66897,7 +66909,7 @@ msgstr "対応していないEasy-PCのパッド形状 %d 。"
 #: pcbnew/pcb_io/easypc/easypc_pcb_items.cpp:468
 #, c-format
 msgid "Easy-PC coordinate (%.0f, %.0f) is outside KiCad's range"
-msgstr ""
+msgstr "Easy-PCの座標 (%.0f, %.0f) はKiCadの範囲外です"
 
 #: pcbnew/pcb_io/easypc/easypc_pcb_items.cpp:577
 #, c-format
@@ -66907,7 +66919,7 @@ msgstr "レイヤー スパン '%s' 上の対応していないEasy-PCパッド�
 #: pcbnew/pcb_io/easypc/easypc_pcb_items.cpp:1040
 #, c-format
 msgid "Easy-PC symbol '%s' pad %d has no pad style"
-msgstr ""
+msgstr "Easy-PCのシンボル '%s' のパッド %d にパッド スタイルがありません"
 
 #: pcbnew/pcb_io/easypc/pcb_io_easypc.cpp:83
 #, c-format
@@ -68194,12 +68206,14 @@ msgstr "テキストの子要素がSprint Layout オブジェクト内に多す�
 
 #: pcbnew/pcb_io/target3001/pcb_io_target3001.cpp:48
 msgid "TARGET 3001! boards cannot be appended to an existing board."
-msgstr ""
+msgstr "TARGET 3001!の基板は既存の基板に追加することはできません。"
 
 #: pcbnew/pcb_io/target3001/target3001_pcb_builder.cpp:389
 #, c-format
 msgid "TARGET 3001! board has %zu copper layers; at most %d are supported."
 msgstr ""
+"TARGET 3001!の基板には%zu 個の導体レイヤーがあります; 対応しているのは最大で "
+"%d です。"
 
 #: pcbnew/pcb_layer_box_selector.cpp:70
 msgid "(not activated)"
@@ -69456,7 +69470,7 @@ msgstr ""
 
 #: pcbnew/pcbnew_jobs_handler.cpp:3496
 msgid "The board has no variant data. The base board is exported.\n"
-msgstr ""
+msgstr "基板にはバリアント データがありません。 基底基板がエクスポートされます。\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:3502
 #, c-format
@@ -69466,6 +69480,8 @@ msgstr "基板には '%s' という名前のバリアントがありません。
 #: pcbnew/pcbnew_jobs_handler.cpp:3528
 msgid "Cannot export: the board uses features the target cannot represent.\n"
 msgstr ""
+"エクスポートできません: この基板はターゲットが表現できない機能を使用していま"
+"す。\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:3550
 msgid "Could not create the output folder.\n"
@@ -69482,7 +69498,7 @@ msgstr "ダウングレードした基板を '%s' に保存しました\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:3626
 msgid "A board input is required for a library copy export.\n"
-msgstr ""
+msgstr "ライブラリ コピーのエクスポートには、基板の入力が必要です。\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:3672
 msgid "Downgraded footprint libraries\n"
@@ -70047,7 +70063,7 @@ msgstr "選択範囲内では何もドラッグできません。"
 #, c-format
 msgid "%zu selected arc cannot move because both ends are fixed."
 msgid_plural "%zu selected arcs cannot move because both ends are fixed."
-msgstr[0] ""
+msgstr[0] "選択した円弧 %zu は、両端が固定されているため、移動できません。"
 
 #: pcbnew/router/router_tool.cpp:3492 pcbnew/tools/pcb_actions.cpp:3264
 msgid "Break Track"
@@ -71773,11 +71789,11 @@ msgstr ""
 #: pcbnew/tools/multichannel_tool.cpp:1732
 #, c-format
 msgid "Selected %d parts that repeat elsewhere."
-msgstr ""
+msgstr "他の場所で繰り返す %d個のパーツを選択した。"
 
 #: pcbnew/tools/multichannel_tool.cpp:1772
 msgid "The ticked channels share no selected part"
-msgstr ""
+msgstr "しるしをつけたチャンネルは、選択されたパーツを共有していません"
 
 #: pcbnew/tools/multichannel_tool.cpp:1810
 msgid "Search limit reached"
@@ -71790,7 +71806,7 @@ msgstr "一致するチャネル…"
 #: pcbnew/tools/multichannel_tool.cpp:1828
 #, c-format
 msgid "Loose: prunes %s"
-msgstr ""
+msgstr "緩い:刈り込み %s"
 
 #: pcbnew/tools/multichannel_tool.cpp:1879
 #, c-format
@@ -71806,7 +71822,7 @@ msgstr "配置を繰り返す"
 #: pcbnew/tools/multichannel_tool.cpp:1961
 #, c-format
 msgid "Created %d linked channels."
-msgstr ""
+msgstr "%d 個のリンクされたチャネルを作成した。"
 
 #: pcbnew/tools/multichannel_tool.cpp:1962
 #, c-format
@@ -71839,18 +71855,22 @@ msgstr "%d 個 ルール 領域にコピーしました。"
 #: pcbnew/tools/multichannel_tool.cpp:2722
 msgid "Select a linked Rule Area, or a part of one, to update the others from."
 msgstr ""
+"他を更新するために、 リンクされたルールエリアまたはその一部を選択してください"
+"。"
 
 #: pcbnew/tools/multichannel_tool.cpp:2724
 msgid "Select items from a single linked channel."
-msgstr ""
+msgstr "シングルのリンクしたチャンネルからアイテムを選択。"
 
 #: pcbnew/tools/multichannel_tool.cpp:2731
 msgid "Finish routing before updating linked layouts."
-msgstr ""
+msgstr "リンクしたレイアウトの更新前に配線を完了。"
 
 #: pcbnew/tools/multichannel_tool.cpp:2745
 msgid "Select a linked Rule Area, or a part of one, to unlink."
 msgstr ""
+"リンクを削除するため、 リンクされたルールエリアまたはその一部を選択してくださ"
+"い。"
 
 #: pcbnew/tools/multichannel_tool.cpp:2767 pcbnew/tools/pcb_actions.cpp:3071
 msgid "Unlink Layout"
@@ -71860,7 +71880,7 @@ msgstr "レイアウトのリンク解除"
 #: pcbnew/tools/multichannel_tool.cpp:2889
 #, c-format
 msgid "'%s' overlaps another linked Rule Area."
-msgstr ""
+msgstr "'%s' は別のリンクしたルール 領域と重なっている。"
 
 #: pcbnew/tools/multichannel_tool.cpp:2853
 msgid "Updating linked layouts..."
@@ -72272,7 +72292,7 @@ msgstr ""
 
 #: pcbnew/tools/pcb_actions.cpp:553
 msgid "Trace the image into board graphics"
-msgstr ""
+msgstr "イメージを基板図形用にトレースする"
 
 #: pcbnew/tools/pcb_actions.cpp:587
 msgid "Increase Spacing"
@@ -72991,7 +73011,7 @@ msgstr "パッドを追加"
 #: pcbnew/tools/pcb_actions.cpp:1592
 msgid ""
 "Add a pad of the most recently-placed type, or a copy of the selected pad"
-msgstr ""
+msgstr "最近配置されたタイプのパッド、 または選択されたパッドのコピーを追加します"
 
 #: pcbnew/tools/pcb_actions.cpp:1600
 msgid "Add a THT Pad"
@@ -74037,15 +74057,15 @@ msgstr "選択をいちステップ拡大"
 msgid ""
 "Adds the neighbouring parts, as long as the selection still repeats "
 "elsewhere on the board"
-msgstr ""
+msgstr "選択範囲が基板上の他の場所でまだ繰り返される限り、隣接する部分を追加します"
 
 #: pcbnew/tools/pcb_actions.cpp:3064
 msgid "Expand Selection to Largest Matching Topology"
-msgstr ""
+msgstr "選択範囲を最大一致するトポロジーまで拡大"
 
 #: pcbnew/tools/pcb_actions.cpp:3065
 msgid "Adds parts until the selection no longer repeats elsewhere on the board"
-msgstr ""
+msgstr "選んだ部分が基板上の他の場所で繰り返されなくなるまでパーツを追加"
 
 #: pcbnew/tools/pcb_actions.cpp:3072
 msgid "Removes the selected Rule Areas from the set of linked layouts"
