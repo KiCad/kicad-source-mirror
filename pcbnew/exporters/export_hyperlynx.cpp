@@ -31,6 +31,7 @@
 #include <board.h>
 #include <board_design_settings.h>
 #include <board_item.h>
+#include <confirm.h>
 #include <footprint.h>
 #include <pad.h>
 #include <pcb_track.h>
@@ -744,6 +745,9 @@ int BOARD_EDITOR_CONTROL::ExportHyperlynx( const TOOL_EVENT& aEvent )
 
     // always enforce filename extension, user may not have entered it.
     fn.SetExt( FILEEXT::HyperlynxFileExtension );
+
+    if( !ConfirmAddedExtensionOverwrite( m_frame, dlg.GetPath(), fn.GetFullPath() ) )
+        return 0;
 
     ExportBoardToHyperlynxFile( board, fn.GetFullPath() );
 

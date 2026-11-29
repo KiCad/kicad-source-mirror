@@ -1701,6 +1701,9 @@ bool SYMBOL_EDIT_FRAME::saveLibrary( const wxString& aLibrary, SAVE_LIBRARY_AS a
         if( fn.GetExt().IsEmpty() )
             fn.SetExt( FILEEXT::KiCadSymbolLibFileExtension );
 
+        if( !ConfirmAddedExtensionOverwrite( this, dlg.GetPath(), fn.GetFullPath() ) )
+            return false;
+
         type = saveAsHook.GetOption();
     }
     else if( newUnpackedLibrary )

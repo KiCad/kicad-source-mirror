@@ -783,12 +783,8 @@ bool DIALOG_DATABASE_LIB_SETTINGS::chooseSavePath()
     wxFileName fn( dlg.GetPath() );
     fn.SetExt( FILEEXT::DatabaseLibraryFileExtension );
 
-    // The file dialog only confirmed the name as typed, not the one with the extension added
-    if( fn.GetFullPath() != dlg.GetPath() && fn.FileExists()
-        && !IsOK( this, wxString::Format( _( "Overwrite '%s'?" ), fn.GetFullPath() ) ) )
-    {
+    if( !ConfirmAddedExtensionOverwrite( this, dlg.GetPath(), fn.GetFullPath() ) )
         return false;
-    }
 
     wxString oldBase = cwdDir();
     m_path = fn.GetFullPath();

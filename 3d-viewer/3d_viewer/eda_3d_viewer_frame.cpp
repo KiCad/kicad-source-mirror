@@ -38,6 +38,7 @@
 #include <board.h>
 #include <advanced_config.h>
 #include <bitmaps.h>
+#include <confirm.h>
 #include <board_design_settings.h>
 #include <core/arraydim.h>
 #include <dpi_scaling_common.h>
@@ -827,6 +828,9 @@ bool EDA_3D_VIEWER_FRAME::getExportFileName( EDA_3D_VIEWER_EXPORT_FORMAT& aForma
         const wxString ext = ( detectedFormat == EDA_3D_VIEWER_EXPORT_FORMAT::JPEG ) ?
                             FILEEXT::JpegFileExtension : FILEEXT::PngFileExtension;
         m_defaultSaveScreenshotFileName.SetExt( ext );
+
+        if( !ConfirmAddedExtensionOverwrite( this, dlg.GetPath(), m_defaultSaveScreenshotFileName.GetFullPath() ) )
+            return false;
     }
 
     // Update the format parameter

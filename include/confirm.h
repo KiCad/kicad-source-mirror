@@ -133,6 +133,17 @@ KICOMMON_API void DisplayInfoMessage( wxWindow* aParent, const wxString& aMessag
 KICOMMON_API bool IsOK( wxWindow* aParent, const wxString& aMessage );
 
 /**
+ * Ask before replacing a file that exists only under the extension added after a save dialog.
+ *
+ * @param aParent is the parent window.
+ * @param aDialogPath is the path returned by the save dialog.
+ * @param aSavePath is the path that will actually be written.
+ * @return true if the save may proceed, false if the user declined.
+ */
+KICOMMON_API bool ConfirmAddedExtensionOverwrite( wxWindow* aParent, const wxString& aDialogPath,
+                                                  const wxString& aSavePath );
+
+/**
  * Display a warning dialog with \a aMessage and returns the user response.
  *
  * @param aParent is the parent window.  NULL can be used if the parent is the top level window.

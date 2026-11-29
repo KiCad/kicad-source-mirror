@@ -1186,6 +1186,9 @@ void DIALOG_ERC::OnSaveReport( wxCommandEvent& aEvent )
     if( fn.GetExt().IsEmpty() )
         fn.SetExt( FILEEXT::ReportFileExtension );
 
+    if( !ConfirmAddedExtensionOverwrite( this, dlg.GetPath(), fn.GetFullPath() ) )
+        return;
+
     if( !fn.IsAbsolute() )
     {
         wxString prj_path = Prj().GetProjectPath();

@@ -1249,6 +1249,9 @@ bool EDA_DRAW_FRAME::LibraryFileBrowser( const wxString& aTitle, bool doOpen, wx
 
         aFilename = dlg.GetPath();
         aFilename.SetExt( ext );
+
+        if( !doOpen && !ConfirmAddedExtensionOverwrite( this, dlg.GetPath(), aFilename.GetFullPath() ) )
+            return false;
     }
 
     SetMruPath( aFilename.GetPath() );

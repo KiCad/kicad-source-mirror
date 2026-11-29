@@ -434,6 +434,9 @@ int SCH_EDITOR_CONTROL::SaveCurrSheetCopyAs( const TOOL_EVENT& aEvent )
 
     wxString newFilename = EnsureFileExtension( dlg.GetPath(), FILEEXT::KiCadSchematicFileExtension );
 
+    if( !ConfirmAddedExtensionOverwrite( m_frame, dlg.GetPath(), newFilename ) )
+        return 0;
+
     // A copy written over a checked-out file replaces that working copy just the same
     if( !MdwConfirmSave( m_frame, m_frame->GetInfoBar(), m_frame->Prj(), newFilename ) )
         return 0;

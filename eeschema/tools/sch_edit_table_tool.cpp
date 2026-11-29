@@ -25,6 +25,7 @@
 #include <dialogs/dialog_table_properties.h>
 #include <wx/filedlg.h>
 #include <fstream>
+#include <confirm.h>
 #include <kiplatform/ui.h>
 #include <sch_sheet_path.h>
 #include <wx/msgdlg.h>
@@ -134,6 +135,14 @@ int SCH_EDIT_TABLE_TOOL::ExportTableToCSV( const TOOL_EVENT& aEvent )
     // Ensure .csv extension
     if( !filePath.Lower().EndsWith( ".csv" ) )
         filePath += ".csv";
+
+    if( !ConfirmAddedExtensionOverwrite( m_frame, saveDialog.GetPath(), filePath ) )
+    {
+        if( clearSelection )
+            m_toolMgr->RunAction( ACTIONS::selectionClear );
+
+        return 0;
+    }
 
     // Open file for writing
     std::ofstream outFile( filePath.ToStdString() );

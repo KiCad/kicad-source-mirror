@@ -214,6 +214,9 @@ void PL_EDITOR_FRAME::Files_io( wxCommandEvent& event )
         if( fn.GetExt() != FILEEXT::DrawingSheetFileExtension )
             filename << wxT( "." ) << FILEEXT::DrawingSheetFileExtension;
 
+        if( !ConfirmAddedExtensionOverwrite( this, openFileDialog.GetPath(), filename ) )
+            return;
+
         if( !SaveDrawingSheetFile( filename ) )
         {
             msg.Printf( _( "Failed to create file '%s'." ), filename );

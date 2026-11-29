@@ -24,6 +24,7 @@
 #include "wx_html_report_panel.h"
 
 #include <wildcards_and_files_ext.h>
+#include <confirm.h>
 #include <gal/color4d.h>
 #include <wx/clipbrd.h>
 #include <string_utils.h>
@@ -324,6 +325,9 @@ void WX_HTML_REPORT_PANEL::onBtnSaveToFile( wxCommandEvent& event )
 
     if( fn.GetExt().IsEmpty() )
         fn.SetExt( "txt" );
+
+    if( !ConfirmAddedExtensionOverwrite( wxGetTopLevelParent( this ), dlg.GetPath(), fn.GetFullPath() ) )
+        return;
 
     wxFFile f( fn.GetFullPath(), "wb" );
 

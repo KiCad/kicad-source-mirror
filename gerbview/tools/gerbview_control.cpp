@@ -135,6 +135,9 @@ int GERBVIEW_CONTROL::ExportToPcbnew( const TOOL_EVENT& aEvent )
 
     wxFileName fileName = EnsureFileExtension( filedlg.GetPath(), FILEEXT::KiCadPcbFileExtension );
 
+    if( !ConfirmAddedExtensionOverwrite( m_frame, filedlg.GetPath(), fileName.GetFullPath() ) )
+        return 0;
+
     DIALOG_MAP_GERBER_LAYERS_TO_PCB layerdlg( m_frame );
 
     if( layerdlg.ShowModal() != wxID_OK )

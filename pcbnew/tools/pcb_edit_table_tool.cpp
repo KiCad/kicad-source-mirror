@@ -25,6 +25,7 @@
 #include <wx/filedlg.h>
 #include <wx/msgdlg.h>
 #include <fstream>
+#include <confirm.h>
 #include <kiplatform/ui.h>
 
 
@@ -169,6 +170,14 @@ int PCB_EDIT_TABLE_TOOL::ExportTableToCSV( const TOOL_EVENT& aEvent )
     // Ensure .csv extension
     if( !filePath.Lower().EndsWith( ".csv" ) )
         filePath += ".csv";
+
+    if( !ConfirmAddedExtensionOverwrite( frame(), saveDialog.GetPath(), filePath ) )
+    {
+        if( clearSelection )
+            m_toolMgr->RunAction( ACTIONS::selectionClear );
+
+        return 0;
+    }
 
     // Open file for writing
     std::ofstream outFile( filePath.ToStdString() );

@@ -253,8 +253,10 @@ bool AskSaveBoardFileName( PCB_EDIT_FRAME* aParent, wxString* aFileName, bool* a
     if( dlg.ShowModal() != wxID_OK )
         return false;
 
-    *aFileName = dlg.GetPath();
-    *aFileName = EnsureFileExtension( *aFileName, FILEEXT::KiCadPcbFileExtension );
+    *aFileName = EnsureFileExtension( dlg.GetPath(), FILEEXT::KiCadPcbFileExtension );
+
+    if( !ConfirmAddedExtensionOverwrite( aParent, dlg.GetPath(), *aFileName ) )
+        return false;
 
     if( newProjectHook.IsAttachedToDialog() )
         *aCreateProject = newProjectHook.GetCreateNewProject();

@@ -924,6 +924,12 @@ wxString EnsureFileExtension( const wxString& aFilename, const wxString& aExtens
 }
 
 
+bool AddedExtensionOverwritesFile( const wxString& aDialogPath, const wxString& aSavePath )
+{
+    return aDialogPath != aSavePath && wxFileExists( aSavePath );
+}
+
+
 wxString JoinExtensions( const std::vector<std::string>& aExts )
 {
     wxString joined;
