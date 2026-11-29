@@ -503,6 +503,87 @@ void SHAPE_LINE_CHAIN::Rotate( const EDA_ANGLE& aAngle, const VECTOR2I& aCenter 
 }
 
 
+// ClosestSegments that only reports a pair strictly closer than aBoundSq
+static bool closestSegmentsBelow( int64_t aBoundSq, const VECTOR2I& aMyPrevPt, SHAPE_LINE_CHAIN::point_citer aMyStart,
+                                  SHAPE_LINE_CHAIN::point_citer aMyEnd, const VECTOR2I& aOtherPrevPt,
+                                  SHAPE_LINE_CHAIN::point_citer aOtherStart, SHAPE_LINE_CHAIN::point_citer aOtherEnd,
+                                  VECTOR2I& aPt0, VECTOR2I& aPt1, int64_t& aDistSq )
+{
+    if( aMyStart == aMyEnd )
+        return false;
+
+    if( aOtherStart == aOtherEnd )
+        return false;
+
+    // NearestPoints returns points inside the two segment boxes, so a pair whose boxes are at least
+    // the best distance apart cannot strictly win and skipping it leaves the result unchanged
+    auto boxGapSq = []( const BOX2I_MINMAX& aA, const BOX2I_MINMAX& aB )
+    {
+        int64_t dx = std::max( { int64_t( 0 ), int64_t( aB.m_Left ) - aA.m_Right, int64_t( aA.m_Left ) - aB.m_Right } );
+        int64_t dy = std::max( { int64_t( 0 ), int64_t( aB.m_Top ) - aA.m_Bottom, int64_t( aA.m_Top ) - aB.m_Bottom } );
+
+        return dx * dx + dy * dy;
+    };
+
+    BOX2I_MINMAX otherBox( aOtherPrevPt );
+
+    for( auto itB = aOtherStart; itB != aOtherEnd; itB++ )
+        otherBox.Merge( *itB );
+
+    int64_t  closest_dist_sq = aBoundSq;
+    VECTOR2I lastPtA = aMyPrevPt;
+
+    for( auto itA = aMyStart; itA != aMyEnd; itA++ )
+    {
+        const VECTOR2I&    ptA = *itA;
+        const BOX2I_MINMAX boxA( lastPtA, ptA );
+
+        if( boxGapSq( boxA, otherBox ) >= closest_dist_sq )
+        {
+            lastPtA = ptA;
+            continue;
+        }
+
+        VECTOR2I lastPtB = aOtherPrevPt;
+
+        for( auto itB = aOtherStart; itB != aOtherEnd; itB++ )
+        {
+            const VECTOR2I& ptB = *itB;
+
+            if( boxGapSq( boxA, BOX2I_MINMAX( lastPtB, ptB ) ) >= closest_dist_sq )
+            {
+                lastPtB = ptB;
+                continue;
+            }
+
+            SEG segA( lastPtA, ptA );
+            SEG segB( lastPtB, ptB );
+
+            VECTOR2I nearestA, nearestB;
+
+            int64_t dist_sq;
+
+            if( segA.NearestPoints( segB, nearestA, nearestB, dist_sq ) )
+            {
+                if( dist_sq < closest_dist_sq )
+                {
+                    closest_dist_sq = dist_sq;
+                    aPt0 = nearestA;
+                    aPt1 = nearestB;
+                }
+            }
+
+            lastPtB = ptB;
+        }
+
+        lastPtA = ptA;
+    }
+
+    aDistSq = closest_dist_sq;
+    return closest_dist_sq < aBoundSq;
+}
+
+
 bool SHAPE_LINE_CHAIN::ClosestSegmentsFast( const SHAPE_LINE_CHAIN& aOther, VECTOR2I& aPt0,
                                             VECTOR2I& aPt1 ) const
 {
@@ -647,9 +728,10 @@ bool SHAPE_LINE_CHAIN::ClosestSegmentsFast( const SHAPE_LINE_CHAIN& aOther, VECT
 
         VECTOR2I otherPrevPt = otherPts[otherStartId == 0 ? otherPts.size() - 1 : otherStartId - 1];
 
-        if( ClosestSegments( myPrevPt, myPts.begin() + myStartId, myPts.begin() + myEndId,
-                             otherPrevPt, otherPts.begin() + otherStartId,
-                             otherPts.begin() + otherEndId, ptA, ptB, dist_sq ) )
+        // Only a strictly closer pair is kept below, so the search may ignore anything at the best so far
+        if( closestSegmentsBelow( total_closest_dist_sq, myPrevPt, myPts.begin() + myStartId, myPts.begin() + myEndId,
+                                  otherPrevPt, otherPts.begin() + otherStartId, otherPts.begin() + otherEndId, ptA, ptB,
+                                  dist_sq ) )
         {
             if( dist_sq < total_closest_dist_sq )
             {
@@ -670,49 +752,8 @@ bool SHAPE_LINE_CHAIN::ClosestSegments( const VECTOR2I& aMyPrevPt, const point_c
                                         const point_citer& aOtherEnd, VECTOR2I& aPt0,
                                         VECTOR2I& aPt1, int64_t& aDistSq )
 {
-    if( aMyStart == aMyEnd )
-        return false;
-
-    if( aOtherStart == aOtherEnd )
-        return false;
-
-    int64_t  closest_dist_sq = VECTOR2I::ECOORD_MAX;
-    VECTOR2I lastPtA = aMyPrevPt;
-
-    for( point_citer itA = aMyStart; itA != aMyEnd; itA++ )
-    {
-        const VECTOR2I& ptA = *itA;
-        VECTOR2I        lastPtB = aOtherPrevPt;
-
-        for( point_citer itB = aOtherStart; itB != aOtherEnd; itB++ )
-        {
-            const VECTOR2I& ptB = *itB;
-
-            SEG segA( lastPtA, ptA );
-            SEG segB( lastPtB, ptB );
-
-            VECTOR2I nearestA, nearestB;
-
-            int64_t dist_sq;
-
-            if( segA.NearestPoints( segB, nearestA, nearestB, dist_sq ) )
-            {
-                if( dist_sq < closest_dist_sq )
-                {
-                    closest_dist_sq = dist_sq;
-                    aPt0 = nearestA;
-                    aPt1 = nearestB;
-                }
-            }
-
-            lastPtB = ptB;
-        }
-
-        lastPtA = ptA;
-    }
-
-    aDistSq = closest_dist_sq;
-    return closest_dist_sq != VECTOR2I::ECOORD_MAX;
+    return closestSegmentsBelow( VECTOR2I::ECOORD_MAX, aMyPrevPt, aMyStart, aMyEnd, aOtherPrevPt, aOtherStart,
+                                 aOtherEnd, aPt0, aPt1, aDistSq );
 }
 
 
