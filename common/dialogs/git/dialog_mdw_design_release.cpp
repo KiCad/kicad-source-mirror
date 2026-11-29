@@ -132,7 +132,13 @@ DIALOG_MDW_DESIGN_RELEASE::DIALOG_MDW_DESIGN_RELEASE( EDA_BASE_FRAME* aFrame, GI
     m_list->AppendColumn( _( "Status" ) );
     m_exceptionColumn = m_list->AppendColumn( _( "Exception" ) );
     findEcoSources();
-    m_list->SetSmallImages( { KiBitmapBundle( BITMAPS::small_warning ), KiBitmapBundle( BITMAPS::ercerr ) } );
+
+    wxVector<wxBitmapBundle> images;
+    images.push_back( KiBitmapBundle( BITMAPS::small_warning ) );
+    images.push_back( KiBitmapBundle( BITMAPS::ercerr ) );
+    m_list->SetSmallImages( images );
+
+
     mainSizer->Add( m_list, 1, wxLEFT | wxRIGHT | wxEXPAND, 10 );
 
     mainSizer->Add( new wxStaticText( this, wxID_ANY, _( "Release note:" ) ), 0, wxLEFT | wxRIGHT | wxTOP, 10 );

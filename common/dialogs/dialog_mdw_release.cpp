@@ -33,8 +33,11 @@ DIALOG_MDW_RELEASE::DIALOG_MDW_RELEASE( wxWindow* aParent, const MDW_RELEASE_PRO
 
     for( size_t i = 0; i < aPrompt.rows.size(); ++i )
     {
-        m_partsList->AppendItem( { wxVariant( aPrompt.rows[i].first ), wxVariant( aPrompt.rows[i].second ),
-                                   wxVariant( aPrompt.concerns[i] ) } );
+        wxVector<wxVariant> values;
+        values.push_back( wxVariant( aPrompt.rows[i].first ) );
+        values.push_back( wxVariant( aPrompt.rows[i].second ) );
+        values.push_back( wxVariant( aPrompt.concerns[i] ) );
+        m_partsList->AppendItem( values );
     }
 
     SetPrompt( aPrompt );
