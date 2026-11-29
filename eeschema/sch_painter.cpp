@@ -2147,7 +2147,10 @@ void SCH_PAINTER::draw( const SCH_SHAPE* aShape, int aLayer, bool aDimmed )
 
                         chain.SetClosed( false );
 
-                        m_gal->DrawSegmentChain( chain, lineWidth );
+                        if( m_gal->GetIsFill() && !m_gal->GetIsStroke() )
+                            m_gal->DrawPolygon( chain );
+                        else
+                            m_gal->DrawPolyline( chain );
                     }
 
                     break;
