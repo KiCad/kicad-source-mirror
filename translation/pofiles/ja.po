@@ -16,7 +16,7 @@ msgstr ""
 "Project-Id-Version: kicad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:00-0700\n"
-"PO-Revision-Date: 2026-11-28 23:23+0000\n"
+"PO-Revision-Date: 2026-11-30 00:51+0000\n"
 "Last-Translator: 2tama3 <2tama3@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/kicad/v10/ja/>\n"
 "Language: ja\n"
@@ -670,7 +670,7 @@ msgstr "ユーザー説明用の図を表示"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:69
 msgid "Show user comments layer"
-msgstr "ユーザー説明用のコメントを表示"
+msgstr "ユーザー説明用のコメント レイヤーを表示"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:70
 msgid "Show user ECO1 layer"
