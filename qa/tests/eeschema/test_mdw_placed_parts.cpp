@@ -85,12 +85,17 @@ BOOST_AUTO_TEST_CASE( CollectFromSavedSchematicMatchesPlacedSymbols )
 
     BOOST_REQUIRE( collected );
 
+    const nlohmann::json payload = nlohmann::json::parse( *collected );
+
     // Each load walks a screen's items in its own order
-    for( const nlohmann::json& part : nlohmann::json::parse( *collected ) )
+    for( const nlohmann::json& part : payload.at( "parts" ) )
         actual.emplace( part["reference"].get<std::string>(), part["lib_id"].get<std::string>(),
                         part["digest"].get<std::string>() );
 
     BOOST_CHECK( actual == expected );
+
+    // Saving only the child sheet must leave the parts stale, so both sheet files are named
+    BOOST_CHECK_EQUAL( payload.at( "files" ).size(), 2u );
 
     // The open editor keeps its own settings
     BOOST_CHECK( project.GetProjectFile().m_SchematicSettings == editorSettings );

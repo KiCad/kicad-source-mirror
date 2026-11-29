@@ -44,6 +44,7 @@
 #include <schematic_lexer.h>
 #include <sch_bitmap.h>
 #include <sch_bus_entry.h>
+#include <gestfich.h>
 #include <sch_edit_frame.h>       // SYMBOL_ORIENTATION_T
 #include <sch_group.h>
 #include <sch_io/kicad_sexpr/sch_io_kicad_sexpr.h>
@@ -331,6 +332,11 @@ void SCH_IO_KICAD_SEXPR::loadHierarchy( const SCH_SHEET_PATH& aParentSheetPath, 
 
 void SCH_IO_KICAD_SEXPR::loadFile( const wxString& aFileName, SCH_SHEET* aSheet )
 {
+    std::error_code ec;
+
+    // Taken before the open, so a write during the load leaves this time older than the file
+    m_fileTimesAtOpen[aFileName] = std::filesystem::last_write_time( ToFsPath( aFileName ), ec );
+
     FILE_LINE_READER reader( aFileName );
 
     size_t lineCount = 0;

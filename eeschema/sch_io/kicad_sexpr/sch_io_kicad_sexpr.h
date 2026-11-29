@@ -24,6 +24,8 @@
 #define SCH_IO_KICAD_SEXPR_H_
 
 #include <atomic>
+#include <filesystem>
+#include <map>
 #include <memory>
 #include <optional>
 #include <sch_io/sch_io.h>
@@ -156,6 +158,9 @@ public:
                                                      int aFileVersion = SEXPR_SCHEMATIC_FILE_VERSION );
     static void FormatLibSymbol( LIB_SYMBOL* aPart, OUTPUTFORMATTER& aFormatter );
 
+    /// Each schematic file this loader opened, with its write time taken just before the open
+    const std::map<wxString, std::filesystem::file_time_type>& FileTimesAtOpen() const { return m_fileTimesAtOpen; }
+
 private:
     void loadHierarchy( const SCH_SHEET_PATH& aParentSheetPath, SCH_SHEET* aSheet );
     void loadFile( const wxString& aFileName, SCH_SHEET* aSheet );
@@ -197,6 +202,7 @@ protected:
                                                 ///< calls, enabling screen reuse across top-level
                                                 ///< sheets that share sub-sheet files.
     SCH_SHEET_PATH          m_currentSheetPath;
+    std::map<wxString, std::filesystem::file_time_type> m_fileTimesAtOpen;
     SCHEMATIC*              m_schematic = nullptr;  ///< init() reads this before assigning it.
     OUTPUTFORMATTER*        m_out;              ///< The formatter for saving SCH_SCREEN objects.
     SCH_IO_KICAD_SEXPR_LIB_CACHE* m_cache;

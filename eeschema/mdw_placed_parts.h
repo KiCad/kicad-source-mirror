@@ -30,9 +30,11 @@ class PROJECT;
 
 
 /**
- * The symbols placed in the schematic saved at aFile, read as Release Design checks them. A JSON array of
- * objects with reference, lib_id, digest, power and, for a symbol with an MDW_Part field, part. Nothing when
- * the schematic does not load. aReporter, when given, shows the load's progress.
+ * The symbols placed in the schematic saved at aFile, read as Release Design checks them. A JSON object whose
+ * parts array holds objects with reference, lib_id, digest, power and, for a symbol with an MDW_Part field, part,
+ * and whose files array holds each sheet file read once, as an object with its path as opened and written, its
+ * std::filesystem::file_time_type count taken just before the open. Nothing when the schematic does not load.
+ * aReporter, when given, shows the load's progress.
  */
 std::optional<std::string> SchCollectPlacedParts( const wxString& aFile, PROJECT& aProject,
                                                   PROGRESS_REPORTER* aReporter = nullptr );

@@ -21,13 +21,11 @@
 
 #include <diff_merge/sym_digest.h>
 #include <erc/erc_settings.h>
-#include <io/io_mgr.h>
 #include <json_common.h>
 #include <mdw_part_field.h>
 #include <project.h>
 #include <project/project_file.h>
-#include <sch_io/sch_io.h>
-#include <sch_io/sch_io_mgr.h>
+#include <sch_io/kicad_sexpr/sch_io_kicad_sexpr.h>
 #include <sch_screen.h>
 #include <sch_sheet.h>
 #include <sch_symbol.h>
@@ -70,16 +68,14 @@ struct BORROWED_SETTINGS
 
 
 /// The schematic saved at aFile with every top-level sheet the project declares
-bool loadSchematic( const wxString& aFile, PROJECT& aProject, SCHEMATIC& aSchematic, PROGRESS_REPORTER* aReporter )
+bool loadSchematic( SCH_IO_KICAD_SEXPR& aIo, const wxString& aFile, PROJECT& aProject, SCHEMATIC& aSchematic,
+                    PROGRESS_REPORTER* aReporter )
 {
-    IO_RELEASER<SCH_IO> pi( SCH_IO_MGR::FindPlugin( SCH_IO_MGR::SCH_KICAD ) );
+    aIo.SetProgressReporter( aReporter );
 
-    pi->SetProgressReporter( aReporter );
+    SCH_SHEET* root = aIo.LoadSchematicFile( aFile, &aSchematic );
 
-    SCH_SHEET* root = pi->LoadSchematicFile( aFile, &aSchematic );
-
-    // An incomplete hierarchy would leave its parts unchecked
-    if( !root || !pi->GetError().IsEmpty() )
+    if( !root )
         return false;
 
     std::vector<SCH_SHEET*> topLevelSheets = aSchematic.GetTopLevelSheets();
@@ -87,11 +83,19 @@ bool loadSchematic( const wxString& aFile, PROJECT& aProject, SCHEMATIC& aSchema
     bool rootIsVirtualRoot = root == &aSchematic.Root() || root->IsVirtualRootSheet();
     bool changed = false;
 
+    // Owned until the schematic adopts them, so a load that stops early frees them
+    std::vector<std::unique_ptr<SCH_SHEET>> adopting;
+
     if( !rootIsTopLevel && !rootIsVirtualRoot )
     {
+        adopting.emplace_back( root );
         topLevelSheets = { root };
         changed = true;
     }
+
+    // An incomplete hierarchy would leave its parts unchecked
+    if( !aIo.GetError().IsEmpty() )
+        return false;
 
     if( !rootIsVirtualRoot )
     {
@@ -108,9 +112,12 @@ bool loadSchematic( const wxString& aFile, PROJECT& aProject, SCHEMATIC& aSchema
             if( fn == rootFile )
                 continue;
 
-            SCH_SHEET* sibling = pi->LoadSchematicFile( fn.GetFullPath(), &aSchematic );
+            SCH_SHEET* sibling = aIo.LoadSchematicFile( fn.GetFullPath(), &aSchematic );
 
-            if( !sibling || !pi->GetError().IsEmpty() )
+            if( sibling )
+                adopting.emplace_back( sibling );
+
+            if( !sibling || !aIo.GetError().IsEmpty() )
                 return false;
 
             // Sheet instance paths below a top-level sheet start at the uuid the project file gives it
@@ -126,6 +133,9 @@ bool loadSchematic( const wxString& aFile, PROJECT& aProject, SCHEMATIC& aSchema
     if( changed )
         aSchematic.SetTopLevelSheets( topLevelSheets );
 
+    for( std::unique_ptr<SCH_SHEET>& sheet : adopting )
+        sheet.release();
+
     aSchematic.RefreshHierarchy();
 
     if( aSchematic.RootScreen()->GetFileFormatVersionAtLoad() < 20221002 )
@@ -140,14 +150,15 @@ bool loadSchematic( const wxString& aFile, PROJECT& aProject, SCHEMATIC& aSchema
 std::optional<std::string> SchCollectPlacedParts( const wxString& aFile, PROJECT& aProject,
                                                   PROGRESS_REPORTER* aReporter )
 {
-    BORROWED_SETTINGS settings( aProject.GetProjectFile() );
-    SCHEMATIC         schematic( &aProject );
+    BORROWED_SETTINGS  settings( aProject.GetProjectFile() );
+    SCHEMATIC          schematic( &aProject );
+    SCH_IO_KICAD_SEXPR io;
 
     schematic.CreateDefaultScreens();
 
     try
     {
-        if( !loadSchematic( aFile, aProject, schematic, aReporter ) )
+        if( !loadSchematic( io, aFile, aProject, schematic, aReporter ) )
             return std::nullopt;
     }
     catch( ... )
@@ -157,6 +168,10 @@ std::optional<std::string> SchCollectPlacedParts( const wxString& aFile, PROJECT
     }
 
     nlohmann::json parts = nlohmann::json::array();
+    nlohmann::json files = nlohmann::json::array();
+
+    for( const auto& [file, written] : io.FileTimesAtOpen() )
+        files.push_back( { { "path", file.utf8_string() }, { "written", written.time_since_epoch().count() } } );
 
     // Units and sheet instances placing one library symbol of a screen share its digest
     std::map<std::tuple<const SCH_SCREEN*, wxString, wxString>, wxString> digests;
@@ -189,5 +204,5 @@ std::optional<std::string> SchCollectPlacedParts( const wxString& aFile, PROJECT
         }
     }
 
-    return parts.dump();
+    return nlohmann::json( { { "parts", std::move( parts ) }, { "files", std::move( files ) } } ).dump();
 }

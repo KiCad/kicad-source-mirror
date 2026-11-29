@@ -20,6 +20,7 @@
 #ifndef PANEL_GIT_WORKSPACE_H
 #define PANEL_GIT_WORKSPACE_H
 
+#include <dialogs/git/mdw_design_parts.h>
 #include <dialogs/git/panel_git_workspace_base.h>
 #include <mdw/client/mdw_item.h>
 #include <dialogs/git/workspace_detail.h>
@@ -37,7 +38,6 @@
 
 #include <atomic>
 #include <cstdint>
-#include <filesystem>
 #include <map>
 #include <memory>
 #include <optional>
@@ -126,13 +126,11 @@ private:
         wxString                     revisionId; ///< The revision the action names
     };
 
-    /// The parts the saved design placed when Find last read it, shown until Find or a save of its root files
+    /// The parts the saved design placed when Find last read it, shown until Find or a save of any file it read
     struct DESIGN_PARTS
     {
-        wxString                                     project; ///< The project's full name
-        std::vector<std::filesystem::file_time_type> savedAt; ///< MdwDesignWriteTimes() before the read
-        std::vector<MDW_PLACED_INPUT>                inputs;
-        wxString                                     unread; ///< Why the design could not be read, or empty
+        wxString              project; ///< The project's full name
+        MDW_DESIGN_PARTS_READ read;
     };
 
     std::shared_ptr<MDW_SESSION> session() const;

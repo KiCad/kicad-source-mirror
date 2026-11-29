@@ -306,13 +306,19 @@ static float footprintLibraryLoadProgress()
 
 
 /**
- * The footprints placed on the board saved at aFile, read as Release Design checks them, as a JSON array of
- * objects with reference, lib_id and digest. Nothing when the board does not load.
+ * The footprints placed on the board saved at aFile, read as Release Design checks them. A JSON object whose
+ * parts array holds objects with reference, lib_id and digest, and whose files array holds aFile as an object with
+ * its path and written, its std::filesystem::file_time_type count taken just before the open. Nothing when the
+ * board does not load.
  */
 static std::optional<std::string> PcbCollectPlacedParts( const wxString& aFile, PROJECT& aProject,
                                                          PROGRESS_REPORTER* aReporter )
 {
     std::unique_ptr<BOARD> board;
+    std::error_code        ec;
+
+    // Taken before the open, so a write during the load leaves this time older than the file
+    const std::filesystem::file_time_type written = std::filesystem::last_write_time( ToFsPath( aFile ), ec );
 
     try
     {
@@ -336,7 +342,9 @@ static std::optional<std::string> PcbCollectPlacedParts( const wxString& aFile, 
                            { "digest", KICAD_DIFF::FootprintDigest( *footprint ).utf8_string() } } );
     }
 
-    return parts.dump();
+    nlohmann::json file = { { "path", aFile.utf8_string() }, { "written", written.time_since_epoch().count() } };
+
+    return nlohmann::json( { { "parts", std::move( parts ) }, { "files", nlohmann::json::array( { file } ) } } ).dump();
 }
 
 

@@ -41,6 +41,7 @@
 class EDA_BASE_FRAME;
 class GIT_COMMIT_PANE;
 class MDW_SOURCE;
+struct MDW_DESIGN_PARTS_READ;
 class PROJECT;
 
 
@@ -55,9 +56,9 @@ class PROJECT;
 class DIALOG_MDW_DESIGN_RELEASE : public DIALOG_MDW_DESIGN_RELEASE_BASE
 {
 public:
-    /// aPane commits and pushes for the design, and may be null
+    /// aPane commits and pushes for the design, and may be null. aRead is the design read that found the parts
     DIALOG_MDW_DESIGN_RELEASE( EDA_BASE_FRAME* aFrame, GIT_COMMIT_PANE* aPane, PROJECT& aProject,
-                               std::shared_ptr<MDW_SOURCE> aSource, std::vector<MDW_PLACED_INPUT> aInputs );
+                               std::shared_ptr<MDW_SOURCE> aSource, const MDW_DESIGN_PARTS_READ& aRead );
 
     /// The design item, known once its state has been read
     const MDW_ITEM_REF& DesignItem() const { return m_projectRef; }
@@ -146,7 +147,8 @@ private:
     std::vector<int>                         m_contentWidths; ///< Each column's autosized width
     MDW_SUBSCRIPTION                         m_connections;
 
-    std::vector<std::filesystem::file_time_type> m_savedAt;  ///< The design files' times at the last read
+    std::vector<wxString>                        m_files;    ///< The design files the last read found
+    std::vector<std::filesystem::file_time_type> m_savedAt;  ///< Their times at the last read
     std::vector<std::filesystem::file_time_type> m_failedAt; ///< Their times at the last read that failed
     bool                                         m_reading = false;      ///< The parts are being read
     bool                                         m_stale = false;        ///< Saved since the last read

@@ -45,9 +45,10 @@
 namespace
 {
 
-/// Add the parts placed in the saved document aFile, read by aFace's kiface; false when it does not load
+/// Add the parts placed in the saved document aFile, read by aFace's kiface, and each file it read; false when it
+/// does not load
 bool collect( KIWAY& aKiway, KIWAY::FACE_T aFace, const wxString& aFile, LIBRARY_TABLE_TYPE aType, PROJECT& aProject,
-              PROGRESS_REPORTER& aReporter, std::vector<MDW_PLACED_INPUT>& aInputs )
+              PROGRESS_REPORTER& aReporter, MDW_DESIGN_PARTS_READ& aRead )
 {
     const MDW_LIBRARY_SOURCES&                   sources = MDW_LIBRARY_SOURCES::Get();
     const std::vector<MDW_LIBRARY_SOURCE_CONFIG> configured = sources.Sources();
@@ -60,12 +61,20 @@ bool collect( KIWAY& aKiway, KIWAY::FACE_T aFace, const wxString& aFile, LIBRARY
     if( !payload )
         return false;
 
-    nlohmann::json parts = nlohmann::json::parse( *payload, nullptr, false );
+    const nlohmann::json read = nlohmann::json::parse( *payload, nullptr, false );
 
-    if( !parts.is_array() )
+    if( !read.contains( "parts" ) || !read.contains( "files" ) )
         return false;
 
-    for( const nlohmann::json& entry : parts )
+    for( const nlohmann::json& file : read.at( "files" ) )
+    {
+        using TIME = std::filesystem::file_time_type;
+
+        aRead.files.push_back( wxString::FromUTF8( file.value( "path", std::string() ) ) );
+        aRead.savedAt.push_back( TIME( TIME::duration( file.value( "written", TIME::rep() ) ) ) );
+    }
+
+    for( const nlohmann::json& entry : read.at( "parts" ) )
     {
         LIB_ID                      libId;
         wxString                    libIdText = wxString::FromUTF8( entry.value( "lib_id", "" ) );
@@ -112,7 +121,7 @@ bool collect( KIWAY& aKiway, KIWAY::FACE_T aFace, const wxString& aFile, LIBRARY
         if( !member && teamSource.name.IsEmpty() && entry.value( "power", false ) )
             continue;
 
-        MDW_PLACED_INPUT& input = aInputs.emplace_back();
+        MDW_PLACED_INPUT& input = aRead.inputs.emplace_back();
         input.kind = aType == LIBRARY_TABLE_TYPE::SYMBOL ? MDW_PLACED_KIND::SYMBOL : MDW_PLACED_KIND::FOOTPRINT;
         input.reference = wxString::FromUTF8( entry.value( "reference", "" ) );
         input.lib_id = libIdText;
@@ -146,30 +155,43 @@ std::array<wxFileName, 2> designFiles( PROJECT& aProject )
 } // namespace
 
 
-std::vector<std::filesystem::file_time_type> MdwDesignWriteTimes( PROJECT& aProject )
+bool MdwDesignExists( PROJECT& aProject )
+{
+    const auto [schematicFile, boardFile] = designFiles( aProject );
+
+    return schematicFile.FileExists() || boardFile.FileExists();
+}
+
+
+std::vector<std::filesystem::file_time_type> MdwWriteTimes( const std::vector<wxString>& aFiles )
 {
     std::vector<std::filesystem::file_time_type> times;
 
-    for( const wxFileName& file : designFiles( aProject ) )
+    for( const wxString& file : aFiles )
     {
         std::error_code ec;
-        times.push_back( std::filesystem::last_write_time( ToFsPath( file.GetFullPath() ), ec ) );
-
-        if( ec )
-            times.back() = std::filesystem::file_time_type::min();
+        times.push_back( std::filesystem::last_write_time( ToFsPath( file ), ec ) );
     }
 
     return times;
 }
 
 
-wxString MdwCollectPlacedParts( wxWindow* aParent, KIWAY& aKiway, PROJECT& aProject,
-                                std::vector<MDW_PLACED_INPUT>& aInputs )
+MDW_DESIGN_PARTS_READ MdwCollectPlacedParts( wxWindow* aParent, KIWAY& aKiway, PROJECT& aProject )
 {
     const auto [schematicFile, boardFile] = designFiles( aProject );
+    MDW_DESIGN_PARTS_READ read;
+
+    // The project file lists a flat hierarchy's top-level sheets, and times taken first leave a save during the read
+    // stale rather than current
+    read.files = { schematicFile.GetFullPath(), boardFile.GetFullPath(), aProject.GetProjectFullName() };
+    read.savedAt = MdwWriteTimes( read.files );
 
     if( !schematicFile.FileExists() && !boardFile.FileExists() )
-        return _( "The design has no schematic or board to release." );
+    {
+        read.unread = _( "The design has no schematic or board to release." );
+        return read;
+    }
 
     WX_PROGRESS_REPORTER reporter( aParent, _( "Read Design" ), 2, PR_NO_ABORT );
     int                  phase = 0;
@@ -180,11 +202,14 @@ wxString MdwCollectPlacedParts( wxWindow* aParent, KIWAY& aKiway, PROJECT& aProj
     {
         reporter.BeginPhase( phase++ );
 
-        if( file.FileExists() && !collect( aKiway, face, file.GetFullPath(), type, aProject, reporter, aInputs ) )
-            return wxString::Format( _( "Could not read %s." ), file.GetFullName() );
+        if( file.FileExists() && !collect( aKiway, face, file.GetFullPath(), type, aProject, reporter, read ) )
+        {
+            read.unread = wxString::Format( _( "Could not read %s." ), file.GetFullName() );
+            return read;
+        }
     }
 
-    return wxEmptyString;
+    return read;
 }
 
 

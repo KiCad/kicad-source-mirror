@@ -125,15 +125,16 @@ protected:
 
 
 DIALOG_MDW_DESIGN_RELEASE::DIALOG_MDW_DESIGN_RELEASE( EDA_BASE_FRAME* aFrame, GIT_COMMIT_PANE* aPane, PROJECT& aProject,
-                                                      std::shared_ptr<MDW_SOURCE>   aSource,
-                                                      std::vector<MDW_PLACED_INPUT> aInputs ) :
+                                                      std::shared_ptr<MDW_SOURCE>  aSource,
+                                                      const MDW_DESIGN_PARTS_READ& aRead ) :
         DIALOG_MDW_DESIGN_RELEASE_BASE( aFrame ),
         m_frame( aFrame ),
         m_pane( aPane ),
         m_project( aProject ),
         m_source( std::move( aSource ) ),
-        m_parts( MdwGroupPlacedParts( aInputs ) ),
-        m_savedAt( MdwDesignWriteTimes( aProject ) ),
+        m_parts( MdwGroupPlacedParts( aRead.inputs ) ),
+        m_files( aRead.files ),
+        m_savedAt( aRead.savedAt ),
         m_pollTimer( this )
 {
     // A source without reviews gets no row at all, never a disabled one
@@ -1001,8 +1002,7 @@ void DIALOG_MDW_DESIGN_RELEASE::reloadParts()
 
     m_stale = false;
 
-    std::vector<MDW_PLACED_INPUT>                      inputs;
-    const std::vector<std::filesystem::file_time_type> times = MdwDesignWriteTimes( m_project );
+    const std::vector<std::filesystem::file_time_type> times = MdwWriteTimes( m_files );
 
     // The list no longer matches the files, so nothing may be released from it until they are read
     m_checked = false;
@@ -1010,16 +1010,19 @@ void DIALOG_MDW_DESIGN_RELEASE::reloadParts()
     updateControls();
 
     // The saved files are what a release names, so the list follows them
-    if( wxString unread = MdwCollectPlacedParts( this, m_frame->Kiway(), m_project, inputs ); !unread.IsEmpty() )
+    MDW_DESIGN_PARTS_READ read = MdwCollectPlacedParts( this, m_frame->Kiway(), m_project );
+
+    if( !read.unread.IsEmpty() )
     {
         m_failedAt = times;
-        setLine( m_summary, unread );
-        DisplayErrorMessage( this, unread );
+        setLine( m_summary, read.unread );
+        DisplayErrorMessage( this, read.unread );
         return;
     }
 
-    m_savedAt = times;
-    setParts( inputs );
+    m_files = std::move( read.files );
+    m_savedAt = std::move( read.savedAt );
+    setParts( read.inputs );
     startCheck();
 }
 
@@ -1030,7 +1033,7 @@ void DIALOG_MDW_DESIGN_RELEASE::recheckIfChanged( bool aActivated )
     if( m_busy || m_committing || m_prompting || m_reading )
         return;
 
-    const std::vector<std::filesystem::file_time_type> times = MdwDesignWriteTimes( m_project );
+    const std::vector<std::filesystem::file_time_type> times = MdwWriteTimes( m_files );
 
     if( times != m_savedAt )
     {
@@ -1127,6 +1130,15 @@ void DIALOG_MDW_DESIGN_RELEASE::release()
                     DisplayErrorMessage(
                             this, _( "The design was not released." ),
                             wxString::Format( _( "Could not check the placed parts: %s" ), MdwErrorText( aResult ) ) );
+                    return;
+                }
+
+                // The poll waits while busy, so a save during the check is caught here
+                if( MdwWriteTimes( m_files ) != m_savedAt )
+                {
+                    m_busy = false;
+                    recheckIfChanged( false );
+                    updateControls();
                     return;
                 }
 
@@ -1229,16 +1241,16 @@ void ShowDesignRelease( EDA_BASE_FRAME* aFrame, GIT_COMMIT_PANE* aPane )
         return;
     }
 
-    std::vector<MDW_PLACED_INPUT> inputs;
+    MDW_DESIGN_PARTS_READ read = MdwCollectPlacedParts( aFrame, aFrame->Kiway(), project );
 
-    if( wxString unread = MdwCollectPlacedParts( aFrame, aFrame->Kiway(), project, inputs ); !unread.IsEmpty() )
+    if( !read.unread.IsEmpty() )
     {
-        DisplayErrorMessage( aFrame, unread );
+        DisplayErrorMessage( aFrame, read.unread );
         return;
     }
 
     // Quasi-modal keeps the project open under the dialog while the editors stay free to change the design
-    DIALOG_MDW_DESIGN_RELEASE dlg( aFrame, aPane, project, source, std::move( inputs ) );
+    DIALOG_MDW_DESIGN_RELEASE dlg( aFrame, aPane, project, source, read );
     int                       result = dlg.ShowQuasiModal();
 
     if( result == ID_CHECK_IN && aPane )

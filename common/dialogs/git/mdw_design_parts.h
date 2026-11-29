@@ -37,15 +37,25 @@ class PROJECT;
 class wxWindow;
 
 
-/// When the schematic and board were last written, the minimum for one that does not exist
-std::vector<std::filesystem::file_time_type> MdwDesignWriteTimes( PROJECT& aProject );
+struct MDW_DESIGN_PARTS_READ
+{
+    wxString                                     unread; ///< Why the design could not be read, or empty
+    std::vector<MDW_PLACED_INPUT>                inputs;
+    std::vector<wxString>                        files;   ///< Every file read, the root files first
+    std::vector<std::filesystem::file_time_type> savedAt; ///< Each file's write time, taken before the read opened it
+};
+
+/// True when the project has a schematic or board to read
+bool MdwDesignExists( PROJECT& aProject );
+
+/// Write times of aFiles in order, the minimum for one that does not exist
+std::vector<std::filesystem::file_time_type> MdwWriteTimes( const std::vector<wxString>& aFiles );
 
 /**
- * Collect the parts placed in the project's saved schematic and board into aInputs, showing progress over
- * aParent. Answers the reason when they cannot be read, and empty when they were.
+ * Collect the parts placed in the project's saved schematic and board, showing progress over aParent. The files
+ * always start with the schematic, board and project file, whether or not they exist.
  */
-wxString MdwCollectPlacedParts( wxWindow* aParent, KIWAY& aKiway, PROJECT& aProject,
-                                std::vector<MDW_PLACED_INPUT>& aInputs );
+MDW_DESIGN_PARTS_READ MdwCollectPlacedParts( wxWindow* aParent, KIWAY& aKiway, PROJECT& aProject );
 
 /// The references that place aMember, each once, in the order a schematic numbers them
 std::vector<wxString> MdwWhereUsed( const std::vector<MDW_PLACED_INPUT>& aInputs, const MDW_ITEM_REF& aMember );
