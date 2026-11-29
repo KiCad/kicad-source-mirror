@@ -49,6 +49,10 @@ DIALOG_POSITION_RELATIVE::DIALOG_POSITION_RELATIVE( PCB_BASE_FRAME* aParent ) :
         m_stdButtonsCancel
     };
 
+    // Don't wake up in ANCHOR_POINT mode as m_anchorItemPosition isn't persisted
+    if( s_anchorType == DIALOG_POSITION_RELATIVE::ANCHOR_POINT )
+        s_anchorType = DIALOG_POSITION_RELATIVE::ANCHOR_ITEM;
+
     // Configure display origin transforms
     m_xOffset.SetCoordType( ORIGIN_TRANSFORMS::REL_X_COORD );
     m_yOffset.SetCoordType( ORIGIN_TRANSFORMS::REL_Y_COORD );
