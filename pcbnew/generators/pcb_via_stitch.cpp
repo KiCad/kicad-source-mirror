@@ -383,15 +383,31 @@ bool PCB_VIA_STITCH::Update( GENERATOR_TOOL* aTool, BOARD* aBoard, BOARD_COMMIT*
 
     m_childGridConfig = currentConfig;
 
+    // Take snapshot of existing vias, we then selectively remove vias only if they should be removed
+    // we want to reduce file churn of KIIDs
+    std::vector<PCB_VIA*> existingVias;
+
+    for( BOARD_ITEM* item : GetBoardItems() )
+    {
+        if( item->Type() == PCB_VIA_T )
+            existingVias.push_back( static_cast<PCB_VIA*>( item ) );
+    }
+
+    // Vias sharing a cell or both off the grid compete, and the group's hash order is not stable
+    auto byUuid =
+            []( const PCB_VIA* aLhs, const PCB_VIA* aRhs )
+            {
+                return aLhs->m_Uuid < aRhs->m_Uuid;
+            };
+
+    std::sort( existingVias.begin(), existingVias.end(), byUuid );
+
     // Try to detect origin offset change due to moved via
     if( usesGridCells() && childrenAreOnThisGrid )
     {
-        for( BOARD_ITEM* it : GetBoardItems() )
+        for( PCB_VIA* via : existingVias )
         {
-            if( it->Type() != PCB_VIA_T )
-                continue;
-
-            VECTOR2I p = static_cast<PCB_VIA*>( it )->GetPosition();
+            VECTOR2I p = via->GetPosition();
             VECTOR2I expectedPos = positionForCell( cellForPosition( p ), detectPitch );
 
             if( expectedPos != p )
@@ -413,16 +429,6 @@ bool PCB_VIA_STITCH::Update( GENERATOR_TOOL* aTool, BOARD* aBoard, BOARD_COMMIT*
                 break;
             }
         }
-    }
-
-    // Take snapshot of existing vias, we then selectively remove vias only if they should be removed
-    // we want to reduce file churn of KIIDs
-    std::vector<PCB_VIA*> existingVias;
-
-    for( BOARD_ITEM* item : GetBoardItems() )
-    {
-        if( item->Type() == PCB_VIA_T )
-            existingVias.push_back( static_cast<PCB_VIA*>( item ) );
     }
 
     bool changed = false;
@@ -506,8 +512,11 @@ bool PCB_VIA_STITCH::Update( GENERATOR_TOOL* aTool, BOARD* aBoard, BOARD_COMMIT*
     // Vias retired earlier may need to be unretired, this usually occurs when someone
     // is shrinking the outline and then changes their mind in the same drag
     std::map<VECTOR2I, PCB_VIA*> resurrectable;
+    std::vector<PCB_VIA*>        pending( m_pendingRemovals.begin(), m_pendingRemovals.end() );
 
-    for( PCB_VIA* via : m_pendingRemovals )
+    std::sort( pending.begin(), pending.end(), byUuid );
+
+    for( PCB_VIA* via : pending )
         resurrectable.try_emplace( cellForPosition( via->GetPosition() ), via );
 
     // Now create a reference via to compare against, we need to see if existing vias need to be nuked

@@ -19,6 +19,7 @@
  */
 
 #include <boost/test/unit_test.hpp>
+#include <boost/test/data/test_case.hpp>
 
 #include <algorithm>
 #include <filesystem>
@@ -1013,5 +1014,35 @@ BOOST_FIXTURE_TEST_CASE( FootprintRuleAreaBlocksStitchVias, STITCH_BOARD_FIXTURE
                                   pcbIUScale.IUTomm( pos.x ), pcbIUScale.IUTomm( pos.y ) ) );
     }
 }
+
+
+// Two vias in one cell keep the lower UUID whichever joined the group first, so a save does not
+// depend on the group's hash order
+BOOST_DATA_TEST_CASE_F( STITCH_UPDATE_FIXTURE, SharedCellKeepsLowestUuid,
+                        boost::unit_test::data::make( { false, true } ), aLowFirst )
+{
+    const KIID low( "00000000-0000-0000-0000-000000000001" );
+    const KIID high( "00000000-0000-0000-0000-000000000002" );
+
+    for( const KIID& id : { aLowFirst ? low : high, aLowFirst ? high : low } )
+    {
+        PCB_VIA* via = static_cast<PCB_VIA*>( m_stitch->ViaTemplate()->Clone() );
+        via->SetUuidDirect( id );
+        via->SetParent( m_board.get() );
+        via->SetPosition( VECTOR2I( pcbIUScale.mmToIU( 10 ), pcbIUScale.mmToIU( 10 ) ) );
+        via->SetNetCode( 1 );
+        via->SetIsFree( true );
+        m_board->Add( via );
+        m_stitch->AddItem( via );
+    }
+
+    regenerate();
+
+    std::set<KIID> ids = childViaIds();
+
+    BOOST_CHECK_EQUAL( ids.count( low ), 1 );
+    BOOST_CHECK_EQUAL( ids.count( high ), 0 );
+}
+
 
 BOOST_AUTO_TEST_SUITE_END()

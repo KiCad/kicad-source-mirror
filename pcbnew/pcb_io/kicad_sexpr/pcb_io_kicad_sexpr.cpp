@@ -938,7 +938,7 @@ void PCB_IO_KICAD_SEXPR::format( const BOARD* aBoard ) const
                                                                aBoard->Tracks().end() );
     std::set<PCB_POINT*, PCB_POINT::cmp_points> sorted_points( aBoard->Points().begin(),
                                                                aBoard->Points().end() );
-    std::set<BOARD_ITEM*, BOARD_ITEM::ptr_cmp> sorted_zones( aBoard->Zones().begin(),
+    std::set<ZONE*, BOARD::cmp_zones>          sorted_zones( aBoard->Zones().begin(),
                                                              aBoard->Zones().end() );
     std::set<BOARD_ITEM*, BOARD_ITEM::ptr_cmp> sorted_groups( aBoard->Groups().begin(),
                                                               aBoard->Groups().end() );

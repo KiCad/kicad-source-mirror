@@ -26,7 +26,15 @@
 
 #include <qa_utils/wx_utils/unit_test_utils.h>
 
+#include <pcbnew_utils/board_test_utils.h>
+#include <board.h>
 #include <kiid.h>
+#include <pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.h>
+#include <settings/settings_manager.h>
+#include <zone.h>
+
+#include <algorithm>
+#include <set>
 
 
 BOOST_AUTO_TEST_SUITE( TeardropUUID )
@@ -110,6 +118,86 @@ BOOST_AUTO_TEST_CASE( StableAcrossRegenerations )
 
     // Should be identical
     BOOST_CHECK_EQUAL( teardropUuid1.AsString(), teardropUuid2.AsString() );
+}
+
+
+BOOST_AUTO_TEST_CASE( LoadedTeardropsKeepTheirUuids )
+{
+    // The file omits teardrop UUIDs, so each load has to derive the same ones
+    auto teardropIds =
+            []()
+            {
+                SETTINGS_MANAGER       settingsManager;
+                std::unique_ptr<BOARD> board;
+                std::set<KIID>         ids;
+                size_t                 count = 0;
+
+                KI_TEST::LoadBoard( settingsManager, "issue25580", board );
+
+                for( ZONE* zone : board->Zones() )
+                {
+                    if( zone->IsTeardropArea() )
+                    {
+                        ids.insert( zone->m_Uuid );
+                        count++;
+                    }
+                }
+
+                BOOST_CHECK_EQUAL( ids.size(), count );
+                return ids;
+            };
+
+    std::set<KIID> first = teardropIds();
+
+    BOOST_REQUIRE( !first.empty() );
+    BOOST_CHECK( teardropIds() == first );
+}
+
+
+BOOST_AUTO_TEST_CASE( TeardropSaveOrderIgnoresUuids )
+{
+    // A refill gives each teardrop another UUID, which must not reorder the saved file
+    SETTINGS_MANAGER       settingsManager;
+    std::unique_ptr<BOARD> board;
+
+    KI_TEST::LoadBoard( settingsManager, "issue25580", board );
+
+    auto save =
+            [&]()
+            {
+                STRING_FORMATTER   formatter;
+                PCB_IO_KICAD_SEXPR io;
+
+                io.SetOutputFormatter( &formatter );
+                io.Format( board.get() );
+                return formatter.GetString();
+            };
+
+    std::string        before = save();
+    std::vector<ZONE*> teardrops;
+
+    for( ZONE* zone : board->Zones() )
+    {
+        if( zone->IsTeardropArea() )
+            teardrops.push_back( zone );
+    }
+
+    BOOST_REQUIRE_GT( teardrops.size(), 1 );
+
+    std::sort( teardrops.begin(), teardrops.end(),
+               []( const ZONE* aLhs, const ZONE* aRhs )
+               {
+                   return aLhs->m_Uuid < aRhs->m_Uuid;
+               } );
+
+    // Reverse the UUID order, so sorting by UUID would reverse the teardrops too
+    for( size_t ii = 0; ii < teardrops.size(); ++ii )
+    {
+        teardrops[ii]->SetUuidDirect(
+                KIID( wxString::Format( wxS( "00000000-0000-0000-0000-%012zu" ), teardrops.size() - ii ) ) );
+    }
+
+    BOOST_CHECK( save() == before );
 }
 
 

@@ -4066,6 +4066,37 @@ bool BOARD::cmp_items::operator()( const BOARD_ITEM* a, const BOARD_ITEM* b ) co
 }
 
 
+bool BOARD::cmp_zones::operator()( const ZONE* aFirst, const ZONE* aSecond ) const
+{
+    if( aFirst->GetLayerSet() != aSecond->GetLayerSet() )
+        return aFirst->GetLayerSet().Seq() < aSecond->GetLayerSet().Seq();
+
+    if( aFirst->IsTeardropArea() != aSecond->IsTeardropArea() )
+        return aSecond->IsTeardropArea();
+
+    // The file keeps no teardrop UUID, and a load and a refill give the same teardrop different ones
+    if( aFirst->IsTeardropArea() )
+    {
+        const SHAPE_POLY_SET* first = aFirst->Outline();
+        const SHAPE_POLY_SET* second = aSecond->Outline();
+
+        if( first->TotalVertices() != second->TotalVertices() )
+            return first->TotalVertices() < second->TotalVertices();
+
+        for( int ii = 0; ii < first->TotalVertices(); ++ii )
+        {
+            if( int cmp = LexicographicalCompare( first->CVertex( ii ), second->CVertex( ii ) ) )
+                return cmp < 0;
+        }
+    }
+
+    if( aFirst->m_Uuid != aSecond->m_Uuid )
+        return aFirst->m_Uuid < aSecond->m_Uuid;
+
+    return aFirst < aSecond;
+}
+
+
 bool BOARD::cmp_drawings::operator()( const BOARD_ITEM* aFirst, const BOARD_ITEM* aSecond ) const
 {
     if( aFirst->Type() != aSecond->Type() )

@@ -25,6 +25,7 @@
 #include <pcbnew_utils/board_test_utils.h>
 #include <pcbnew_utils/board_file_utils.h>
 #include <board.h>
+#include <pcb_field.h>
 #include <settings/settings_manager.h>
 
 
@@ -66,4 +67,16 @@ BOOST_DATA_TEST_CASE_F( SAVE_LOAD_TEST_FIXTURE, RegressionSaveLoadTests,
     KI_TEST::DumpBoardToFile( *m_board.get(), savePath.string() );
 
     std::unique_ptr<BOARD> board2 = KI_TEST::ReadBoardFromFileOrStream( savePath.string() );
+}
+
+
+// Hidden footprint text loads as a user field, which must keep the text's UUID
+BOOST_FIXTURE_TEST_CASE( HiddenFootprintTextKeepsUuid, SAVE_LOAD_TEST_FIXTURE )
+{
+    KI_TEST::LoadBoard( m_settingsManager, "issue18878", m_board );
+
+    BOARD_ITEM* item = m_board->ResolveItem( KIID( "bd990908-8def-4f9e-8ae6-da94382fc2d0" ), true );
+
+    BOOST_REQUIRE( item && item->Type() == PCB_FIELD_T );
+    BOOST_CHECK( static_cast<PCB_FIELD*>( item )->GetText() == wxS( "FP:R1206" ) );
 }

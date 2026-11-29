@@ -112,6 +112,7 @@ void PCB_IO_KICAD_SEXPR_PARSER::init()
     m_layerMasks.clear();
     m_resetKIIDMap.clear();
     m_linkedZones.clear();
+    m_teardropUuids.clear();
 
     // Add untranslated default (i.e. English) layernames.
     // Some may be overridden later if parsing a board rather than a footprint.
@@ -4648,8 +4649,12 @@ PCB_TEXT* PCB_IO_KICAD_SEXPR_PARSER::parsePCB_TEXT( BOARD_ITEM* aParent, PCB_TEX
         // Convert hidden footprint text (which is no longer supported) into a hidden field
         if( !text->IsVisible() && text->Type() == PCB_TEXT_T )
         {
-            wxString fieldName = GetUserFieldName( parentFP->GetFields().size(), UNTRANSLATED );
-            return new PCB_FIELD( *text.get(), FIELD_T::USER, fieldName );
+            wxString   fieldName = GetUserFieldName( parentFP->GetFields().size(), UNTRANSLATED );
+            PCB_FIELD* field = new PCB_FIELD( *text.get(), FIELD_T::USER, fieldName );
+
+            // Keep the discarded text's UUID, or every load mints a new one
+            field->SetUuidDirect( text->m_Uuid );
+            return field;
         }
     }
     else
@@ -9621,6 +9626,7 @@ ZONE* PCB_IO_KICAD_SEXPR_PARSER::parseZONE( BOARD_ITEM_CONTAINER* aParent )
     int      hatchPitch = ZONE::GetDefaultHatchPitch();
     int      tmp;
     wxString legacyNetnameFromFile;    // the (non-authoratative) zone net name found in a legacy file
+    bool     hasUuid = false;
 
     // bigger scope since each filled_polygon is concatenated in here
     std::map<PCB_LAYER_ID, SHAPE_POLY_SET> pts;
@@ -9690,6 +9696,7 @@ ZONE* PCB_IO_KICAD_SEXPR_PARSER::parseZONE( BOARD_ITEM_CONTAINER* aParent )
         case T_uuid:
             NextTok();
             zone->SetUuidDirect( CurStrToKIID() );
+            hasUuid = true;
             NeedRIGHT();
             break;
 
@@ -10472,6 +10479,23 @@ ZONE* PCB_IO_KICAD_SEXPR_PARSER::parseZONE( BOARD_ITEM_CONTAINER* aParent )
 
     if( m_board && zone->IsTeardropArea() && m_requiredVersion < 20230517 )
         m_board->SetLegacyTeardrops( true );
+
+    // The writer omits teardrop UUIDs so refills don't churn the file, and a random one per load
+    // makes every DRC report differ
+    if( zone->IsTeardropArea() && !hasUuid && !m_appendToExisting )
+    {
+        std::string key = "teardrop:" + LSET::Name( zone->GetFirstLayer() ).ToStdString();
+
+        for( auto it = zone->Outline()->CIterateWithHoles(); it; it++ )
+            key += fmt::format( ";{},{}", it->x, it->y );
+
+        KIID uuid = KIID::FromName( key );
+
+        while( !m_teardropUuids.insert( uuid ).second )
+            uuid.Increment();
+
+        zone->SetUuidDirect( uuid );
+    }
 
     // Clear flags used in zone edition:
     zone->SetNeedRefill( false );
