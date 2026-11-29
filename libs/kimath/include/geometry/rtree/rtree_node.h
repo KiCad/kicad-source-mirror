@@ -28,6 +28,7 @@
 #include <cstring>
 #include <limits>
 #include <memory>
+#include <utility>
 #include <vector>
 
 #if defined( __SSE2__ )
@@ -49,6 +50,21 @@ inline uint64_t InterleaveZero32( uint64_t aValue )
     aValue = ( aValue | ( aValue << 4 ) ) & 0x0F0F0F0F0F0F0F0Full;
     aValue = ( aValue | ( aValue << 2 ) ) & 0x3333333333333333ull;
     aValue = ( aValue | ( aValue << 1 ) ) & 0x5555555555555555ull;
+    return aValue;
+}
+
+
+/**
+ * Spread the low 21 bits of a value so bit i moves to bit 3i.
+ */
+inline uint64_t InterleaveZero21x3( uint64_t aValue )
+{
+    aValue &= 0x1FFFFFull;
+    aValue = ( aValue | ( aValue << 32 ) ) & 0x001F00000000FFFFull;
+    aValue = ( aValue | ( aValue << 16 ) ) & 0x001F0000FF0000FFull;
+    aValue = ( aValue | ( aValue << 8 ) ) & 0x100F00F00F00F00Full;
+    aValue = ( aValue | ( aValue << 4 ) ) & 0x10C30C30C30C30C3ull;
+    aValue = ( aValue | ( aValue << 2 ) ) & 0x1249249249249249ull;
     return aValue;
 }
 
@@ -133,6 +149,57 @@ inline uint64_t HilbertXY2D( int aOrder, uint32_t aX, uint32_t aY )
 }
 
 
+/// Radix setup costs more than it saves below this size, where a comparison sort stays in cache
+constexpr size_t RADIX_SORT_MIN_ITEMS = 2048;
+
+
+/**
+ * Stable LSD radix sort of (key, index) pairs by key, in 11-bit digits.
+ *
+ * Ties keep their input order, so the result matches std::sort on pairs whose indices ascend.
+ */
+inline void RadixSortPairs( std::vector<std::pair<uint64_t, size_t>>& aPairs )
+{
+    constexpr int    BITS = 11;
+    constexpr size_t BUCKETS = size_t{ 1 } << BITS;
+    constexpr int    PASSES = ( 64 + BITS - 1 ) / BITS;
+
+    std::vector<uint32_t> counts( BUCKETS * PASSES, 0 );
+
+    for( const auto& e : aPairs )
+    {
+        for( int p = 0; p < PASSES; ++p )
+            counts[p * BUCKETS + ( ( e.first >> ( p * BITS ) ) & ( BUCKETS - 1 ) )]++;
+    }
+
+    std::vector<std::pair<uint64_t, size_t>> scratch( aPairs.size() );
+    const size_t                             n = aPairs.size();
+
+    for( int p = 0; p < PASSES; ++p )
+    {
+        uint32_t* c = &counts[p * BUCKETS];
+
+        // Nearby items share their high curve digits, and a pass where every key lands in one bucket moves nothing
+        if( std::find( c, c + BUCKETS, static_cast<uint32_t>( n ) ) != c + BUCKETS )
+            continue;
+
+        uint32_t sum = 0;
+
+        for( size_t b = 0; b < BUCKETS; ++b )
+        {
+            uint32_t v = c[b];
+            c[b] = sum;
+            sum += v;
+        }
+
+        for( const auto& e : aPairs )
+            scratch[c[( e.first >> ( p * BITS ) ) & ( BUCKETS - 1 )]++] = e;
+
+        aPairs.swap( scratch );
+    }
+}
+
+
 /**
  * Compute Hilbert index for N-dimensional coordinates.
  *
@@ -161,6 +228,15 @@ inline uint64_t HilbertND2D( int aOrder, const uint32_t aCoords[NUMDIMS] )
         // shifts the significant ones back out of the index, so take the high bits.
         const int bits = std::min( aOrder, 64 / NUMDIMS );
         const int drop = aOrder - bits;
+
+        if constexpr( NUMDIMS == 3 )
+        {
+            const uint64_t mask = ( uint64_t{ 1 } << bits ) - 1;
+
+            return ( InterleaveZero21x3( ( aCoords[2] >> drop ) & mask ) << 2 )
+                   | ( InterleaveZero21x3( ( aCoords[1] >> drop ) & mask ) << 1 )
+                   | InterleaveZero21x3( ( aCoords[0] >> drop ) & mask );
+        }
 
         uint64_t d = 0;
 

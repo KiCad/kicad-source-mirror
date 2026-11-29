@@ -284,7 +284,10 @@ public:
             order[i] = { HilbertND2D<NUMDIMS>( 32, coords ), i };
         }
 
-        std::sort( order.begin(), order.end() );
+        if( n >= RADIX_SORT_MIN_ITEMS )
+            RadixSortPairs( order );
+        else
+            std::sort( order.begin(), order.end() );
 
         // Drop the old tree only after the last large allocation, so a caller that runs out
         // of memory keeps its index instead of an empty tree that reports a size
