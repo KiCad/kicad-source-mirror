@@ -4,8 +4,8 @@ msgstr ""
 "Project-Id-Version: KiCad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:00-0700\n"
-"PO-Revision-Date: 2026-04-24 17:17+0000\n"
-"Last-Translator: Anonymous <noreply@weblate.org>\n"
+"PO-Revision-Date: 2026-11-30 00:51+0000\n"
+"Last-Translator: Dominik M <dominik11@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Croatian <https://hosted.weblate.org/projects/kicad/v10/hr/>\n"
 "Language: hr\n"
 "MIME-Version: 1.0\n"
@@ -13,103 +13,107 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
-"X-Generator: Weblate 5.17.1-dev\n"
+"X-Generator: Weblate 2026.12.dev0\n"
 
 #: 3d-viewer/3d_cache/3d_plugin_manager.cpp:58
 #: common/dialogs/panel_embedded_files.cpp:383
 #: common/properties/pg_editors.cpp:643
 #: common/widgets/grid_text_button_helpers.cpp:255
 msgid "All Files"
-msgstr ""
+msgstr "Svi Dokumenti"
 
 #: 3d-viewer/3d_canvas/board_adapter.cpp:386
 msgid "Build board outline"
-msgstr ""
+msgstr "Izradi obrub ploče"
 
 #: 3d-viewer/3d_canvas/board_adapter.cpp:622
 msgid "Create layers"
-msgstr ""
+msgstr "Napravi slojeve"
 
 #: 3d-viewer/3d_canvas/board_adapter.cpp:1051
 msgid "No footprint loaded."
-msgstr ""
+msgstr "Nije učitan fizički otisak komponente."
 
 #: 3d-viewer/3d_canvas/board_adapter.cpp:1066
 msgid ""
 "Footprint outline is missing or malformed. Run Footprint Checker for a full "
 "analysis."
 msgstr ""
+"Silueta komponente je nepravilno oblikovana ili nedostaje. Pokreni Provjera "
+"Otiska za punu analizu."
 
 #: 3d-viewer/3d_canvas/board_adapter.cpp:1075
 msgid "Board outline is missing or malformed. Run DRC for a full analysis."
 msgstr ""
+"Silueta ploče je nepravilno oblikovana ili nedostaje. Pokreni DRC za punu "
+"analizu."
 
 #: 3d-viewer/3d_canvas/create_layer_items.cpp:337
 msgid "Create tracks and vias"
-msgstr ""
+msgstr "Napravi staze i spojne prolaze"
 
 #: 3d-viewer/3d_canvas/create_layer_items.cpp:1238
 msgid "Create zones"
-msgstr ""
+msgstr "Napravi zone"
 
 #: 3d-viewer/3d_canvas/create_layer_items.cpp:1347
 msgid "Build Tech layers"
-msgstr ""
+msgstr "Napravi Tech slojeve"
 
 #: 3d-viewer/3d_canvas/create_layer_items.cpp:1424
 #, c-format
 msgid "Build Tech layer %d"
-msgstr ""
+msgstr "Napravi Tech slojeve %d"
 
 #: 3d-viewer/3d_canvas/create_layer_items.cpp:1709
 msgid "Simplifying copper layer polygons"
-msgstr ""
+msgstr "Pojednostavi poligone bakrenih slojeva"
 
 #: 3d-viewer/3d_canvas/create_layer_items.cpp:1714
 msgid "Calculating plated copper"
-msgstr ""
+msgstr "Kalkulacija prevlake bakra"
 
 #: 3d-viewer/3d_canvas/create_layer_items.cpp:1764
 #, c-format
 msgid "Simplifying %d copper layers"
-msgstr ""
+msgstr "Pojednostavljivanje %d bakrenih slojeva"
 
 #: 3d-viewer/3d_canvas/create_layer_items.cpp:1805
 msgid "Simplify holes contours"
-msgstr ""
+msgstr "Pojednostavi konture rupa"
 
 #: 3d-viewer/3d_canvas/create_layer_items.cpp:1825
 msgid "Build BVH for holes and vias"
-msgstr ""
+msgstr "Napravi BVH za rupe i spojne prolaze"
 
 #: 3d-viewer/3d_canvas/eda_3d_canvas.cpp:429
 #: 3d-viewer/3d_canvas/eda_3d_canvas.cpp:670
 msgid "OpenGL context creation error"
-msgstr ""
+msgstr "OpenGL greška pri stvaranju konteksta"
 
 #: 3d-viewer/3d_canvas/eda_3d_canvas.cpp:460
 msgid "Your OpenGL version is not supported. Minimum required is 1.5."
-msgstr ""
+msgstr "Vaša verzija OpenGL nije podržana. Minimalna potrevna verzija je 1.5."
 
 #: 3d-viewer/3d_canvas/eda_3d_canvas.cpp:599
 #, c-format
 msgid "Last render time %.0f ms"
-msgstr ""
+msgstr "Prethodno vrijeme učitavanja prikaza je %.0f ms"
 
 #: 3d-viewer/3d_canvas/eda_3d_canvas.cpp:845
 #, c-format
 msgid "OpenGL error during off-screen rendering: 0x%04X\n"
-msgstr ""
+msgstr "OpenGL greška tijekom učitavanja prikaza: 0x%04X\n"
 
 #: 3d-viewer/3d_canvas/eda_3d_canvas.cpp:1010
 #, c-format
 msgid "Net %s\tNet class %s"
-msgstr ""
+msgstr "Mreža %s\tKlasa mreže %s"
 
 #: 3d-viewer/3d_canvas/eda_3d_canvas.cpp:1033
 #, c-format
 msgid "Pad %s\t"
-msgstr ""
+msgstr "Oznaka %s\t"
 
 #: 3d-viewer/3d_canvas/eda_3d_canvas.cpp:1064
 #, c-format
@@ -119,30 +123,30 @@ msgstr ""
 #: 3d-viewer/3d_canvas/eda_3d_canvas.cpp:1066
 #, c-format
 msgid "Zone %s\t"
-msgstr ""
+msgstr "Zona %s\t"
 
 #: 3d-viewer/3d_rendering/opengl/create_scene.cpp:701
 msgid "Load OpenGL: board"
-msgstr ""
+msgstr "Učitaj OpenGL: ploča"
 
 #: 3d-viewer/3d_rendering/opengl/create_scene.cpp:751
 msgid "Load OpenGL: holes and vias"
-msgstr ""
+msgstr "Učitaj OpenGL: rupe i spojne prolaze"
 
 #: 3d-viewer/3d_rendering/opengl/create_scene.cpp:808
 msgid "Load OpenGL: layers"
-msgstr ""
+msgstr "Učitaj OpenGL: slojeve"
 
 #: 3d-viewer/3d_rendering/opengl/create_scene.cpp:822
 #, c-format
 msgid "Load OpenGL layer %s"
-msgstr ""
+msgstr "Učitaj OpenGL sloj %s"
 
 #: 3d-viewer/3d_rendering/opengl/create_scene.cpp:934
 #: 3d-viewer/3d_rendering/raytracing/create_scene.cpp:890
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:2749
 msgid "Loading 3D models..."
-msgstr ""
+msgstr "Učitavam 3D modele..."
 
 #: 3d-viewer/3d_rendering/opengl/create_scene.cpp:943
 #: 3d-viewer/3d_rendering/raytracing/create_scene.cpp:1071
@@ -164,13 +168,13 @@ msgstr ""
 #: pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.cpp:3148
 #, c-format
 msgid "Loading %s..."
-msgstr ""
+msgstr "Učitavam %s..."
 
 #: 3d-viewer/3d_rendering/opengl/render_3d_opengl.cpp:530
 #: 3d-viewer/3d_rendering/raytracing/render_3d_raytrace_gl.cpp:111
 #: 3d-viewer/3d_rendering/raytracing/render_3d_raytrace_ram.cpp:99
 msgid "Loading..."
-msgstr ""
+msgstr "Učitavam..."
 
 #: 3d-viewer/3d_rendering/raytracing/create_scene.cpp:429
 msgid "Load Raytracing: board"
