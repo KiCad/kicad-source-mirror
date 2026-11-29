@@ -1766,6 +1766,31 @@ void ZONE::CacheTriangulation( PCB_LAYER_ID aLayer, const SHAPE_POLY_SET::TASK_S
 }
 
 
+void ZONE::RemapIslands( PCB_LAYER_ID aLayer, std::vector<int> aDeleted )
+{
+    auto it = m_insulatedIslands.find( aLayer );
+
+    if( it == m_insulatedIslands.end() || it->second.empty() )
+        return;
+
+    std::sort( aDeleted.begin(), aDeleted.end() );
+
+    std::set<int> remapped;
+
+    for( int idx : it->second )
+    {
+        auto below = std::lower_bound( aDeleted.begin(), aDeleted.end(), idx );
+
+        if( below != aDeleted.end() && *below == idx )
+            continue;
+
+        remapped.insert( idx - static_cast<int>( below - aDeleted.begin() ) );
+    }
+
+    it->second = std::move( remapped );
+}
+
+
 bool ZONE::IsIsland( PCB_LAYER_ID aLayer, int aPolyIdx ) const
 {
     if( GetNetCode() < 1 )

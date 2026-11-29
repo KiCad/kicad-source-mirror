@@ -542,7 +542,8 @@ bool ZONE_FILLER::RemoveIsolatedIslands( ZONE* aZone, PCB_LAYER_ID aLayer, const
     std::shared_ptr<SHAPE_POLY_SET> poly = aZone->GetFilledPolysList( aLayer );
     long long int                   minArea = aZone->GetMinIslandArea();
     ISLAND_REMOVAL_MODE             mode = aZone->GetIslandRemovalMode();
-    bool                            removed = false;
+    std::vector<int>                kept;
+    int                             deleted = 0;
 
     for( int idx : islands )
     {
@@ -552,17 +553,29 @@ bool ZONE_FILLER::RemoveIsolatedIslands( ZONE* aZone, PCB_LAYER_ID aLayer, const
             || ( mode == ISLAND_REMOVAL_MODE::AREA && outline.Area( true ) < minArea ) )
         {
             poly->DeletePolygonAndTriangulationData( idx, false );
-            removed = true;
+            deleted++;
         }
         else
         {
-            aZone->SetIsIsland( aLayer, idx );
+            // Only the deletions still to come lie below it
+            kept.push_back( idx + deleted );
         }
     }
 
+    std::set<int> flags;
+
+    for( int idx : kept )
+        flags.insert( idx - deleted );
+
+    // The list is every island on the layer, so flags an earlier fill left behind go too
+    aZone->SetIslands( aLayer, std::move( flags ) );
+
+    if( deleted == 0 )
+        return false;
+
     poly->UpdateTriangulationDataHash();
     aZone->CalculateFilledArea();
-    return removed;
+    return true;
 }
 
 
@@ -593,9 +606,6 @@ bool ZONE_FILLER::RemoveIslands( const std::map<ZONE*, std::map<PCB_LAYER_ID, IS
         for( const auto& [ layer, layerIslands ] : zoneIslands )
         {
             if( aDebug && LSET::InternalCuMask().Contains( layer ) )
-                continue;
-
-            if( layerIslands.m_IsolatedOutlines.empty() )
                 continue;
 
             if( RemoveIsolatedIslands( zone, layer, layerIslands ) && aRemovedLayers )
@@ -1719,9 +1729,6 @@ bool ZONE_FILLER::Fill( const std::vector<ZONE*>& aZones, bool aCheck, wxWindow*
                     if( m_debugZoneFiller && LSET::InternalCuMask().Contains( layer ) )
                         continue;
 
-                    if( layerIslands.m_IsolatedOutlines.empty() )
-                        continue;
-
                     // Preserve layers that were initially fully isolated (unconnected pours):
                     // if every outline on this layer is still an island, keep them as-is.
                     if( initiallyFullyIsolatedLayers.count( { zone, layer } ) > 0 )
@@ -1789,6 +1796,7 @@ bool ZONE_FILLER::Fill( const std::vector<ZONE*>& aZones, bool aCheck, wxWindow*
     using island_check_return = std::vector<std::pair<std::shared_ptr<SHAPE_POLY_SET>, int>>;
 
     std::vector<std::pair<std::shared_ptr<SHAPE_POLY_SET>, double>> polys_to_check;
+    std::map<const SHAPE_POLY_SET*, std::pair<ZONE*, PCB_LAYER_ID>> polyOwners;
 
     // rough estimate to save re-allocation time
     polys_to_check.reserve( m_board->GetCopperLayerCount() * aZones.size() );
@@ -1814,6 +1822,7 @@ bool ZONE_FILLER::Fill( const std::vector<ZONE*>& aZones, bool aCheck, wxWindow*
                 continue;
 
             polys_to_check.emplace_back( zone->GetFilledPolysList( layer ), minArea );
+            polyOwners[polys_to_check.back().first.get()] = { zone, layer };
         }
     }
 
@@ -1904,6 +1913,8 @@ bool ZONE_FILLER::Fill( const std::vector<ZONE*>& aZones, bool aCheck, wxWindow*
     if( cancelled.load() )
         return false;
 
+    std::map<const SHAPE_POLY_SET*, std::vector<int>> deletedOutlines;
+
     for( size_t ii = 0; ii < island_returns.size(); ++ii )
     {
         std::future<island_check_return>& ret = island_returns[ii];
@@ -1911,8 +1922,18 @@ bool ZONE_FILLER::Fill( const std::vector<ZONE*>& aZones, bool aCheck, wxWindow*
         if( ret.valid() )
         {
             for( auto& action_item : ret.get() )
+            {
                 action_item.first->DeletePolygonAndTriangulationData( action_item.second, true );
+                deletedOutlines[action_item.first.get()].push_back( action_item.second );
+            }
         }
+    }
+
+    // Island flags were set before these deletions
+    for( const auto& [poly, deleted] : deletedOutlines )
+    {
+        const auto& [zone, layer] = polyOwners.at( poly );
+        zone->RemapIslands( layer, deleted );
     }
 
     for( ZONE* zone : aZones )
