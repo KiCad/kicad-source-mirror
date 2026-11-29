@@ -282,6 +282,9 @@ public:
 
     bool HasGeometryDependentRules() const { return m_hasGeometryDependentRules; }
 
+    /// True if any constraint comes from a user rule rather than board, netclass or item settings.
+    bool HasUserDefinedConstraints() const { return !m_explicitConstraints.empty(); }
+
     bool GetReportAllTrackErrors() const { return m_reportAllTrackErrors; }
     bool GetTestFootprints() const { return m_testFootprints; }
 

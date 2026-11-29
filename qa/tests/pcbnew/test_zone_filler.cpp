@@ -2095,6 +2095,101 @@ BOOST_FIXTURE_TEST_CASE( RegressionThermalReliefsToNowhere, ZONE_FILL_TEST_FIXTU
 }
 
 
+// J1 pad 1 regains its In3.Cu spokes once island removal clears the +3.3V copper round it (issue 24175)
+// H1 pad 1, which GND never reaches, keeps an empty thermal gap
+BOOST_FIXTURE_TEST_CASE( RegressionSpokesRecoveredAfterIslandRemoval, ZONE_FILL_TEST_FIXTURE )
+{
+    ADVANCED_CFG& cfg = const_cast<ADVANCED_CFG&>( ADVANCED_CFG::GetCfg() );
+    bool          originalIterativeRefill = cfg.m_ZoneFillIterativeRefill;
+    cfg.m_ZoneFillIterativeRefill = true;
+
+    struct ScopeGuard
+    {
+        bool& ref;
+        bool  orig;
+        ~ScopeGuard() { ref = orig; }
+    } guard{ cfg.m_ZoneFillIterativeRefill, originalIterativeRefill };
+
+    KI_TEST::LoadBoard( m_settingsManager, "issue24175/issue24175", m_board );
+
+    KI_TEST::FillZones( m_board.get() );
+
+    auto findPad =
+            [&]( const wxString& aReference ) -> PAD*
+            {
+                for( FOOTPRINT* footprint : m_board->Footprints() )
+                {
+                    if( footprint->GetReference() == aReference )
+                        return footprint->FindPadByNumber( wxT( "1" ) );
+                }
+
+                return nullptr;
+            };
+
+    // Thin strips along the four spoke directions, from aInner to aOuter mm off the pad centre
+    auto spokeStrips =
+            []( const PAD* aPad, double aInner, double aOuter ) -> SHAPE_POLY_SET
+            {
+                const EDA_ANGLE spokeAngle = aPad->GetOrientation() + aPad->GetThermalSpokeAngle( In3_Cu );
+                const int       halfWidth = pcbIUScale.mmToIU( 0.01 );
+                const int       inner = pcbIUScale.mmToIU( aInner );
+                const int       outer = pcbIUScale.mmToIU( aOuter );
+                SHAPE_POLY_SET  strips;
+
+                for( int ii = 0; ii < 4; ++ii )
+                {
+                    SHAPE_LINE_CHAIN strip( { VECTOR2I( inner, -halfWidth ), VECTOR2I( outer, -halfWidth ),
+                                              VECTOR2I( outer, halfWidth ), VECTOR2I( inner, halfWidth ) },
+                                            true );
+
+                    strip.Rotate( spokeAngle + ANGLE_90 * ii );
+                    strip.Move( aPad->GetPosition() );
+                    strips.AddOutline( strip );
+                }
+
+                return strips;
+            };
+
+    PAD* recovered = findPad( wxT( "J1" ) );
+    PAD* blocked = findPad( wxT( "H1" ) );
+
+    BOOST_REQUIRE( recovered && blocked );
+
+    SHAPE_POLY_SET gndFill;
+
+    for( ZONE* zone : m_board->Zones() )
+    {
+        if( zone->GetNetname() == wxT( "GND" ) && zone->HasFilledPolysForLayer( In3_Cu ) )
+            gndFill.Append( *zone->GetFilledPolysList( In3_Cu ) );
+    }
+
+    // From just outside J1's 0.4 mm drill radius across the thermal gap into the plane
+    SHAPE_POLY_SET strips = spokeStrips( recovered, 0.45, 0.80 );
+    bool           connected = false;
+
+    for( int ii = 0; ii < gndFill.OutlineCount() && !connected; ++ii )
+    {
+        SHAPE_POLY_SET uncovered = strips.CloneDropTriangulation();
+        uncovered.BooleanSubtract( gndFill.UnitSet( ii ) );
+        connected = uncovered.IsEmpty();
+    }
+
+    BOOST_CHECK_MESSAGE( connected, "J1 pad 1 lacks one of its four In3.Cu spokes" );
+
+    SHAPE_POLY_SET drill;
+    recovered->TransformHoleToPolygon( drill, 0, pcbIUScale.mmToIU( 0.001 ), ERROR_INSIDE );
+    drill.BooleanIntersection( gndFill );
+
+    BOOST_CHECK_MESSAGE( drill.IsEmpty(), "GND fill reaches into the J1 pad 1 drill" );
+
+    // H1's thermal gap on In3.Cu, between its copper and the spoke ends
+    SHAPE_POLY_SET gap = spokeStrips( blocked, 0.65, 0.84 );
+    gap.BooleanIntersection( gndFill );
+
+    BOOST_CHECK_MESSAGE( gap.IsEmpty(), "H1 pad 1 has an In3.Cu spoke to nowhere" );
+}
+
+
 /**
  * Test for issue 23380: Teardrops on off-center tracks should be approximately symmetric
  * about the track axis.
