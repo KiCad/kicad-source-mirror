@@ -193,6 +193,8 @@ bool ZONE_FILLER_TOOL::FillAllZones( wxWindow* aCaller, PROGRESS_REPORTER* aRepo
     TEARDROP_MANAGER                      teardropMgr( board(), m_toolMgr );
     std::vector<ZONE*>                    toFill;
 
+    // Zone-connected pads are judged after the fill, never by the fill being replaced
+    teardropMgr.SetDeferZoneTest( true );
     teardropMgr.UpdateTeardrops( commit, nullptr, nullptr, true /* forceFullUpdate */ );
 
     board()->IncrementTimeStamp();    // Clear caches
@@ -231,6 +233,11 @@ bool ZONE_FILLER_TOOL::FillAllZones( wxWindow* aCaller, PROGRESS_REPORTER* aRepo
 
     if( m_filler->Fill( toFill ) )
     {
+        teardropMgr.PruneTeardropsInZones( commit );
+
+        // The prune deletes teardrops toFill still points to
+        toFill.assign( board()->Zones().begin(), board()->Zones().end() );
+
         if( m_filler->GetProgressReporter() )
             m_filler->GetProgressReporter()->AdvancePhase();
 

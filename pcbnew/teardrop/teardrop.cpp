@@ -22,6 +22,7 @@
 
 #include <confirm.h>
 
+#include <advanced_config.h>
 #include <board_design_settings.h>
 #include <pcb_track.h>
 #include <pad.h>
@@ -48,6 +49,7 @@
 TEARDROP_MANAGER::TEARDROP_MANAGER( BOARD* aBoard, TOOL_MANAGER* aToolManager ) :
         m_board( aBoard ),
         m_toolManager( aToolManager ),
+        m_deferZoneTest( false ),
         m_copperIndexed( false )
 {
     m_prmsList = m_board->GetDesignSettings().GetTeadropParamsList();
@@ -525,10 +527,14 @@ void TEARDROP_MANAGER::UpdateTeardrops( BOARD_COMMIT& aCommit,
                 continue;
             }
 
+            bool deferZoneTest = !tdParams.m_TdOnPadsInZones && m_deferZoneTest;
+
             // Skip case where pad and the track are within a copper zone with the same net
             // (and the pad can be connected to the zone)
-            if( !tdParams.m_TdOnPadsInZones && areItemsInSameZone( pad, track ) )
+            if( !tdParams.m_TdOnPadsInZones && !deferZoneTest && areItemsInSameZone( pad, track ) )
                 continue;
+
+            size_t firstCreated = m_createdTdList.size();
 
             // A track crossing the pad earns one teardrop per side, not one over the whole track.
             if( !startHitsPad && !endHitsPad && track->HitTest( pad->GetPosition() ) )
@@ -551,6 +557,12 @@ void TEARDROP_MANAGER::UpdateTeardrops( BOARD_COMMIT& aCommit,
                 tryCreateTrackTeardrop( aCommit, tdParams, TEARDROP_MANAGER::TD_TYPE_PADVIA, track,
                                         track, pad, pad->GetPosition(),
                                         teardropUuid( track, pad, 0 ) );
+            }
+
+            if( deferZoneTest )
+            {
+                for( size_t ii = firstCreated; ii < m_createdTdList.size(); ++ii )
+                    m_deferredZoneTests.push_back( { m_createdTdList[ii], pad, track } );
             }
         }
 
@@ -622,6 +634,100 @@ void TEARDROP_MANAGER::UpdateTeardrops( BOARD_COMMIT& aCommit,
     }
 
     // Now set priority of teardrops now all teardrops are added
+    setTeardropPriorities();
+}
+
+
+namespace
+{
+
+// Island removal counted the dropped teardrops as joining these outlines to their pads
+void removeOrphanedIslands( BOARD* aBoard, const std::set<int>& aNets )
+{
+    LSET cuMask = LSET::AllCuMask( aBoard->GetCopperLayerCount() );
+    std::map<ZONE*, std::map<PCB_LAYER_ID, ISOLATED_ISLANDS>> islandsMap;
+
+    // An orphan can reach other zones of its net through vias, so every one is reclassified
+    for( ZONE* zone : aBoard->Zones() )
+    {
+        if( zone->GetIsRuleArea() || zone->IsTeardropArea() || zone->IsCopperThieving()
+            || !aNets.contains( zone->GetNetCode() ) )
+        {
+            continue;
+        }
+
+        LSET layers = zone->GetLayerSet() & cuMask;
+
+        for( PCB_LAYER_ID layer : layers )
+            islandsMap[zone][layer] = ISOLATED_ISLANDS();
+    }
+
+    if( islandsMap.empty() )
+        return;
+
+    aBoard->GetConnectivity()->FillIsolatedIslandsMap( islandsMap );
+    ZONE_FILLER::RemoveIslands( islandsMap, ADVANCED_CFG::GetCfg().m_DebugZoneFiller );
+}
+
+} // namespace
+
+
+void TEARDROP_MANAGER::PruneTeardropsInZones( BOARD_COMMIT& aCommit )
+{
+    std::set<ZONE*>          dropped;
+    std::unordered_set<KIID> droppedMasks;
+    std::set<int>            droppedNets;
+
+    // Cached against the fill the zone filler just replaced
+    m_zoneConnectionCache.clear();
+
+    for( const DEFERRED_ZONE_TEST& test : m_deferredZoneTests )
+    {
+        if( !areItemsInSameZone( test.m_pad, test.m_track ) )
+            continue;
+
+        droppedNets.insert( test.m_teardrop->GetNetCode() );
+        dropped.insert( test.m_teardrop );
+        droppedMasks.insert( maskUuidFor( test.m_teardrop->m_Uuid ) );
+    }
+
+    m_deferredZoneTests.clear();
+
+    if( dropped.empty() )
+        return;
+
+    for( ZONE* zone : m_board->Zones() )
+    {
+        if( zone->IsTeardropArea() && droppedMasks.contains( zone->m_Uuid ) )
+            dropped.insert( zone );
+    }
+
+    std::lock_guard<KISPINLOCK> lock( m_board->GetConnectivity()->GetLock() );
+
+    for( ZONE* zone : dropped )
+    {
+        wxCHECK2( ( aCommit.GetStatus( zone ) & CHT_TYPE ) == CHT_ADD, continue );
+
+        m_board->Remove( zone, REMOVE_MODE::BULK );
+
+        // Never pushed, so unstaging frees it and leaves the undo stack nothing to hold
+        aCommit.Unstage( zone, nullptr );
+    }
+
+    removeOrphanedIslands( m_board, droppedNets );
+
+    // A dropped teardrop or island may have been the only fill reaching an annulus
+    ZONE_FILLER::UnflashUnreachedItems( m_board, &droppedNets );
+
+    std::erase_if( m_createdTdList,
+                   [&]( ZONE* aZone )
+                   {
+                       return dropped.contains( aZone );
+                   } );
+
+    m_createdTdRTree.clear();
+
+    // Numbered as if the dropped ones had never been built
     setTeardropPriorities();
 }
 

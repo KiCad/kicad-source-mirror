@@ -698,9 +698,11 @@ public:
      * Check to see whether the via should have a pad on the specific layer.
      *
      * @param aLayer Layer to check for connectivity
+     * @param aOnlyCheckIfPermitted indicates that the routine should just return whether or not
+     *        a flashed connection is permitted on this layer (without checking for a connection)
      * @return true if connected by pad or track (or optionally zone)
      */
-    bool FlashLayer( int aLayer ) const;
+    bool FlashLayer( int aLayer, bool aOnlyCheckIfPermitted = false ) const;
 
     /**
      * Check to see if the via is present on any of the layers in the set.

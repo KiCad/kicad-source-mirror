@@ -2359,7 +2359,7 @@ bool PCB_VIA::FlashLayer( const LSET& aLayers ) const
 }
 
 
-bool PCB_VIA::FlashLayer( int aLayer ) const
+bool PCB_VIA::FlashLayer( int aLayer, bool aOnlyCheckIfPermitted ) const
 {
     // Return the "normal" shape if the caller doesn't specify a particular layer
     if( aLayer == UNDEFINED_LAYER )
@@ -2397,7 +2397,7 @@ bool PCB_VIA::FlashLayer( int aLayer ) const
         return layer == Padstack().Drill().start || layer == Padstack().Drill().end;
     }
 
-    if( GetZoneLayerOverride( layer ) == ZLO_FORCE_FLASHED )
+    if( GetZoneLayerOverride( layer ) == ZLO_FORCE_FLASHED || aOnlyCheckIfPermitted )
     {
         return true;
     }

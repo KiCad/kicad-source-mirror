@@ -24,6 +24,7 @@
 
 #include <map>
 #include <mutex>
+#include <set>
 #include <vector>
 #include <zone.h>
 #include <geometry/rtree/packed_rtree.h>
@@ -60,7 +61,38 @@ public:
 
     bool IsDebug() const { return m_debugZoneFiller; }
 
+    typedef std::set<std::pair<ZONE*, PCB_LAYER_ID>> ZONE_LAYERS;
+
+    /**
+     * Apply each zone's island removal mode to the isolated outlines of @a aIslandsMap.  A zone
+     * that is an island on every layer is an unconnected pour and keeps all of them.  Debug fills
+     * keep their islands on the inner layers.
+     *
+     * @param aRemovedLayers collects the zone layers that lost an outline, if not null.
+     * @param aFullyIsolatedLayers collects the zone layers that are all island, if not null.
+     * @return false if @a aReporter was cancelled.
+     */
+    static bool RemoveIslands( const std::map<ZONE*, std::map<PCB_LAYER_ID, ISOLATED_ISLANDS>>& aIslandsMap,
+                               bool aDebug, PROGRESS_REPORTER* aReporter = nullptr,
+                               ZONE_LAYERS* aRemovedLayers = nullptr, ZONE_LAYERS* aFullyIsolatedLayers = nullptr );
+
+    /**
+     * Stop flashing the via and pad annuli forced flashed by a zone outline that no same-net fill
+     * actually reaches.
+     *
+     * @param aNets limits the pass to these nets, if not null.
+     */
+    static void UnflashUnreachedItems( BOARD* aBoard, const std::set<int>* aNets = nullptr );
+
 private:
+
+    /**
+     * Delete the isolated outlines of a zone layer or flag them as islands, as the zone's island
+     * removal mode asks.
+     *
+     * @return true if any outline was deleted.
+     */
+    static bool RemoveIsolatedIslands( ZONE* aZone, PCB_LAYER_ID aLayer, const ISOLATED_ISLANDS& aIslands );
 
     void addKnockout( BOARD_ITEM* aItem, PCB_LAYER_ID aLayer, int aGap, SHAPE_POLY_SET& aHoles );
 

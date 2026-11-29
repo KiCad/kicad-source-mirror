@@ -31,12 +31,14 @@
 #include <pad.h>
 #include <pcb_track.h>
 #include <zone.h>
+#include <zone_filler.h>
 #include <settings/settings_manager.h>
 #include <geometry/shape_poly_set.h>
 #include <teardrop/teardrop.h>
 #include <tool/tool_manager.h>
 
 #include <map>
+#include <set>
 #include <vector>
 
 
@@ -104,6 +106,68 @@ BOOST_AUTO_TEST_CASE( NoTeardropOnZoneConnectedThermalPad )
     }
 
     BOOST_CHECK_EQUAL( teardropsOnPad, 0 );
+}
+
+
+// A board refilled from no fill must end with the teardrops a refill from its own fill gives
+BOOST_AUTO_TEST_CASE( TeardropsIgnorePreviousFill )
+{
+    // As ZONE_FILLER_TOOL::FillAllZones, which the QA build mocks, or as it was before the prune
+    auto fillAll =
+            []( BOARD* aBoard, bool aDefer )
+            {
+                TOOL_MANAGER toolMgr;
+                toolMgr.SetEnvironment( aBoard, nullptr, nullptr, nullptr, nullptr );
+
+                KI_TEST::DUMMY_TOOL* dummyTool = new KI_TEST::DUMMY_TOOL();
+                toolMgr.RegisterTool( dummyTool );
+
+                BOARD_COMMIT     commit( dummyTool );
+                TEARDROP_MANAGER teardropMgr( aBoard, &toolMgr );
+
+                teardropMgr.SetDeferZoneTest( aDefer );
+                teardropMgr.UpdateTeardrops( commit, nullptr, nullptr, true );
+
+                ZONE_FILLER filler( aBoard, &commit );
+                BOOST_REQUIRE( filler.Fill( aBoard->Zones() ) );
+
+                teardropMgr.PruneTeardropsInZones( commit );
+
+                commit.Push( wxT( "Fill" ), SKIP_UNDO | SKIP_SET_DIRTY | ZONE_FILL_OP | SKIP_CONNECTIVITY );
+
+                std::set<std::vector<std::pair<int, int>>> teardrops;
+
+                for( ZONE* zone : aBoard->Zones() )
+                {
+                    if( !zone->IsTeardropArea() || !IsCopperLayer( zone->GetFirstLayer() ) )
+                        continue;
+
+                    std::vector<std::pair<int, int>> pts;
+
+                    for( const VECTOR2I& pt : zone->Outline()->COutline( 0 ).CPoints() )
+                        pts.emplace_back( pt.x, pt.y );
+
+                    teardrops.insert( pts );
+                }
+
+                return teardrops;
+            };
+
+    SETTINGS_MANAGER       settingsManager;
+    std::unique_ptr<BOARD> board;
+
+    // Saved unfilled, so the first refill finds no fill on the exposed pad's pour
+    KI_TEST::LoadBoard( settingsManager, "teardrop_qfn_thermal_pad_zone", board );
+    auto fromEmpty = fillAll( board.get(), true );
+
+    // A current fill was always judged right, so it is the reference
+    KI_TEST::LoadBoard( settingsManager, "teardrop_qfn_thermal_pad_zone", board );
+    KI_TEST::FillZones( board.get() );
+    auto reference = fillAll( board.get(), false );
+
+    BOOST_CHECK( !reference.empty() );
+    BOOST_CHECK_EQUAL( fromEmpty.size(), reference.size() );
+    BOOST_CHECK( fromEmpty == reference );
 }
 
 
