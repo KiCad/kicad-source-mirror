@@ -440,12 +440,8 @@ void ERC_TREE_MODEL::GetValue( wxVariant& aVariant, wxDataViewItem const& aItem,
                     // SCH_EDIT_FRAME::SetCurrentSheet, which recreates the drawing sheet
                     // proxy with potentially stale page number state.
                     schEditFrame->Schematic().SetCurrentSheet( *currentPath );
-                    currentPath->UpdateAllScreenReferences();
-                    {
-                        desc = aCurrItem->GetItemDescription( m_editFrame, true );
-                    }
+                    desc = aCurrItem->GetItemDescription( m_editFrame, true );
                     schEditFrame->Schematic().SetCurrentSheet( curSheet );
-                    curSheet.UpdateAllScreenReferences();
                 }
                 else
                 {
@@ -543,19 +539,14 @@ wxString ERC_ITEM::getItemDescription( EDA_ITEM* aItem, int aIndex, UNITS_PROVID
     if( sch->CurrentSheet() == *currentPath )
         return RC_ITEM::getItemDescription( aItem, aIndex, aUnitsProvider );
 
-    // Temporarily point the schematic at the affected item's sheet so per-instance
-    // fields (notably the symbol reference) resolve to the same text the GUI ERC
-    // dialog shows.  Mirrors the lambda in ERC_TREE_MODEL::GetValue.
-    SCH_SHEET_PATH savedSheet  = sch->CurrentSheet();
-    SCH_SHEET_PATH targetSheet = *currentPath;
+    // Descriptions resolve references by the current sheet path, so the screens need no refresh
+    SCH_SHEET_PATH savedSheet = sch->CurrentSheet();
 
-    sch->SetCurrentSheet( targetSheet );
-    targetSheet.UpdateAllScreenReferences();
+    sch->SetCurrentSheet( *currentPath );
 
     wxString desc = RC_ITEM::getItemDescription( aItem, aIndex, aUnitsProvider );
 
     sch->SetCurrentSheet( savedSheet );
-    savedSheet.UpdateAllScreenReferences();
 
     return desc;
 }
