@@ -160,6 +160,12 @@ bool DRC_RULE_CONDITION::HasGeometryDependentFunctions() const
 }
 
 
+bool DRC_RULE_CONDITION::DependsOnItemGeometry() const
+{
+    return m_ucode && ( m_ucode->HasGeometryDependentFunctions() || m_ucode->ReadsItemGeometry() );
+}
+
+
 bool DRC_RULE_CONDITION::RequiresPairItems() const
 {
     return m_ucode && m_ucode->RequiresPairItems();

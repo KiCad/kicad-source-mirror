@@ -73,11 +73,13 @@ public:
     virtual LIBEVAL::FUNC_CALL_REF CreateFuncCall( const wxString& aName ) override;
 
     bool HasGeometryDependentFunctions() const { return m_hasGeometryDependentFunctions; }
+    bool ReadsItemGeometry() const { return m_readsItemGeometry; }
     bool RequiresPairItems() const { return m_requiresPairItems; }
     bool ReferencesItemB() const { return m_referencesItemB; }
 
 private:
     bool m_hasGeometryDependentFunctions = false;
+    bool m_readsItemGeometry = false;
     bool m_requiresPairItems = false;
     bool m_referencesItemB = false;
 };

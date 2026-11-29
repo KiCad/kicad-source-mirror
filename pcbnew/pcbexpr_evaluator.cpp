@@ -22,6 +22,7 @@
 #include <cstdio>
 #include <memory>
 #include <mutex>
+#include <set>
 
 #include <board.h>
 #include <footprint.h>
@@ -29,6 +30,7 @@
 #include <geometry/eda_angle.h>
 #include <lset.h>
 #include <board_connected_item.h>
+#include <pcb_track.h>
 #include <drc/drc_engine.h>
 #include <component_classes/component_class.h>
 #include <string_utils.h>
@@ -674,6 +676,42 @@ LIBEVAL::VALUE* PCBEXPR_TYPE_REF::GetValue( LIBEVAL::CONTEXT* aCtx )
 }
 
 
+// A track property not listed here counts as geometry, so a new one costs speed, never correctness
+static bool readsItemGeometry( TYPE_ID aType, const PROPERTY_BASE* aProperty )
+{
+    static const std::set<wxString> trackPropertiesWithoutGeometry = {
+        wxS( "Layer" ),
+        wxS( "Locked" ),
+        wxS( "Net" ),
+        wxS( "Net Class" ),
+        wxS( "NetClass" ),
+        wxS( "NetName" ),
+        wxS( "Parent" ),
+        wxS( "Type" ),
+        wxS( "Width" ),
+        wxS( "Soldermask" ),
+        wxS( "Soldermask Margin Override" ),
+        wxS( "Enable Teardrops" ),
+        wxS( "Allow Teardrops To Span Two Tracks" ),
+        wxS( "Best Length Ratio" ),
+        wxS( "Max Length" ),
+        wxS( "Best Width Ratio" ),
+        wxS( "Max Width" ),
+        wxS( "Max Width Ratio" ),
+        wxS( "Curved Teardrops" ),
+        wxS( "Prefer Zone Connections" )
+    };
+
+    if( aProperty->CoordType() != ORIGIN_TRANSFORMS::NOT_A_COORD )
+        return true;
+
+    if( aType == TYPE_HASH( PCB_TRACK ) || aType == TYPE_HASH( PCB_ARC ) )
+        return !trackPropertiesWithoutGeometry.contains( aProperty->Name() );
+
+    return false;
+}
+
+
 LIBEVAL::FUNC_CALL_REF PCBEXPR_UCODE::CreateFuncCall( const wxString& aName )
 {
     wxString nameLower = aName.Lower();
@@ -828,6 +866,9 @@ std::unique_ptr<LIBEVAL::VAR_REF> PCBEXPR_UCODE::CreateVarRef( const wxString& a
 
                 vref->AddAllowedClass( cls.type, prop, kind );
                 vref->SetType( expressionType );
+
+                if( readsItemGeometry( cls.type, prop ) )
+                    m_readsItemGeometry = true;
             }
         }
     }

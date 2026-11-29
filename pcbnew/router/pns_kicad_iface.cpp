@@ -660,14 +660,19 @@ bool PNS_PCBNEW_RULE_RESOLVER::QueryConstraint( PNS::CONSTRAINT_TYPE aType,
                 dummyTrack.SetNet( static_cast<NETINFO_ITEM*>( aLineItem->Net() ) );
                 dummyTrack.SetWidth( line->Width() );
 
+                // Only the segment moves between calls, so conditions blind to geometry run once per line
+                DRC_GEOMETRY_INVARIANT_CONDITIONS invariantConditions;
+
                 for( int i = 0; i < chain.SegmentCount(); i++ )
                 {
                     dummyTrack.SetStart( chain.CPoint( i ) );
                     dummyTrack.SetEnd( chain.CPoint( i + 1 ) );
 
                     DRC_CONSTRAINT segConstraint = aLineIsFirst
-                        ? drcEngine->EvalRules( hostType, &dummyTrack, aOpposingItem, board_layer )
-                        : drcEngine->EvalRules( hostType, aOpposingItem, &dummyTrack, board_layer );
+                        ? drcEngine->EvalRules( hostType, &dummyTrack, aOpposingItem, board_layer, nullptr,
+                                                &invariantConditions )
+                        : drcEngine->EvalRules( hostType, aOpposingItem, &dummyTrack, board_layer, nullptr,
+                                                &invariantConditions );
 
                     if( pickSmallerConstraint( bestConstraint, segConstraint ) )
                         break;
@@ -727,6 +732,8 @@ bool PNS_PCBNEW_RULE_RESOLVER::QueryConstraint( PNS::CONSTRAINT_TYPE aType,
             bool  done = false;
             BOX2I bboxA, bboxB;
 
+            DRC_GEOMETRY_INVARIANT_CONDITIONS invariantConditions;
+
             for( int i = 0; i < chainA.SegmentCount() && !done; i++ )
             {
                 const VECTOR2I& ptA1 = chainA.CPoint( i );
@@ -755,8 +762,8 @@ bool PNS_PCBNEW_RULE_RESOLVER::QueryConstraint( PNS::CONSTRAINT_TYPE aType,
                     dummyB.SetStart( ptB1 );
                     dummyB.SetEnd( ptB2 );
 
-                    DRC_CONSTRAINT segConstraint =
-                            drcEngine->EvalRules( hostType, &dummyA, &dummyB, board_layer );
+                    DRC_CONSTRAINT segConstraint = drcEngine->EvalRules( hostType, &dummyA, &dummyB, board_layer,
+                                                                         nullptr, &invariantConditions );
 
                     if( pickSmallerConstraint( hostConstraint, segConstraint ) )
                     {

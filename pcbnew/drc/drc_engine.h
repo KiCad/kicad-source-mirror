@@ -21,6 +21,7 @@
 
 #include <memory>
 #include <mutex>
+#include <map>
 #include <thread>
 #include <shared_mutex>
 #include <set>
@@ -102,6 +103,23 @@ class DRC_CONSTRAINT;
 typedef std::function<void( const std::shared_ptr<DRC_ITEM>& aItem,
                             const VECTOR2I& aPos, int aLayer,
                             const std::function<void( PCB_MARKER* )>& aPathGenerator )> DRC_VIOLATION_HANDLER;
+
+
+/**
+ * Rule condition results reused across EvalRules() calls that pass the same items and layer while
+ * only the geometry of those items changes, as when the router tests a line segment by segment.
+ * Conditions whose result can depend on item geometry are never stored.  A call with other items or
+ * another layer starts the memo afresh; changing any other property of the items between calls is
+ * not allowed.
+ */
+struct DRC_GEOMETRY_INVARIANT_CONDITIONS
+{
+    const BOARD_ITEM* m_itemA = nullptr;
+    const BOARD_ITEM* m_itemB = nullptr;
+    PCB_LAYER_ID      m_layer = UNDEFINED_LAYER;
+
+    std::map<std::pair<const DRC_RULE_CONDITION*, DRC_CONSTRAINT_T>, bool> m_results;
+};
 
 
 /**
@@ -218,9 +236,14 @@ public:
      */
     int GetErrorLimit( int error_code );
 
+    /**
+     * @param aInvariantConditions optional condition results to share with other calls on the same
+     *                             items and layer that differ only in item geometry.
+     */
     DRC_CONSTRAINT EvalRules( DRC_CONSTRAINT_T aConstraintType, const BOARD_ITEM* a,
                               const BOARD_ITEM* b, PCB_LAYER_ID aLayer,
-                              REPORTER* aReporter = nullptr );
+                              REPORTER* aReporter = nullptr,
+                              DRC_GEOMETRY_INVARIANT_CONDITIONS* aInvariantConditions = nullptr );
 
     DRC_CONSTRAINT EvalZoneConnection( const BOARD_ITEM* a, const BOARD_ITEM* b,
                                        PCB_LAYER_ID aLayer, REPORTER* aReporter = nullptr );

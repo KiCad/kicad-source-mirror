@@ -43,6 +43,13 @@ public:
     wxString GetExpression() const { return m_expression; }
 
     bool HasGeometryDependentFunctions() const;
+
+    /**
+     * @return true if the result can change when only the position or shape of an item changes,
+     *         through a geometry function or a property such as A.Start_X.
+     */
+    bool DependsOnItemGeometry() const;
+
     bool RequiresPairItems() const;
     bool ReferencesItemB() const;
 
