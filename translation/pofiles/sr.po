@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: KiCad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:00-0700\n"
-"PO-Revision-Date: 2026-11-28 23:23+0000\n"
+"PO-Revision-Date: 2026-11-30 00:51+0000\n"
 "Last-Translator: Damjan <damjan_prerad@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Serbian <https://hosted.weblate.org/projects/kicad/v10/sr/>\n"
 "Language: sr\n"
@@ -7909,12 +7909,12 @@ msgstr "Немогуће додати датотеку у индекс %s."
 #: common/git/libgit_backend.cpp:232 common/git/libgit_backend.cpp:442
 #, c-format
 msgid "Failed to write index: %s"
-msgstr "Грешка у писању индекса '%s'."
+msgstr "Грешка у писању индекса '%s'"
 
 #: common/git/libgit_backend.cpp:241 common/git/libgit_backend.cpp:451
 #, c-format
 msgid "Failed to write tree: %s"
-msgstr "Грешка у писању стабла датотека '%s'."
+msgstr "Грешка у писању стабла датотека '%s'"
 
 #: common/git/libgit_backend.cpp:250 common/git/libgit_backend.cpp:460
 #, c-format
@@ -7939,7 +7939,7 @@ msgstr "Грешка у изради потписа аутора: %s"
 #: common/git/libgit_backend.cpp:306 kicad/project_tree_pane.cpp:2790
 #, c-format
 msgid "Failed to create commit: %s"
-msgstr "Грешка у креирању комита '%s'."
+msgstr "Грешка у креирању комита '%s'"
 
 #: common/git/libgit_backend.cpp:326 kicad/project_tree_pane.cpp:2832
 msgid "Cannot amend: the branch has no commits yet."
@@ -7963,12 +7963,12 @@ msgstr "Грешка у добављању HEADа стабла: %s"
 #: common/git/libgit_backend.cpp:388 common/git/libgit_backend.cpp:411
 #, c-format
 msgid "Failed to reset index: %s"
-msgstr "Грешка у ресетовању индекса '%s'."
+msgstr "Грешка у ресетовању индекса '%s'"
 
 #: common/git/libgit_backend.cpp:402
 #, c-format
 msgid "Failed to get parent tree: %s"
-msgstr "Грешка у добављању родитељског стабла: '%s'."
+msgstr "Грешка у добављању родитељског стабла: '%s'"
 
 #: common/git/libgit_backend.cpp:480 kicad/project_tree_pane.cpp:3085
 #, c-format
@@ -9799,7 +9799,7 @@ msgstr "Кориснички дефинисано"
 
 #: common/page_info.cpp:64
 msgid "US Letter 8.5 x 11in"
-msgstr "US Letter 8.5 x 11in"
+msgstr "Америчко писмо 8,5 × 11 инча"
 
 #: common/page_info.cpp:65
 msgid "US Legal 8.5 x 14in"
@@ -9807,7 +9807,7 @@ msgstr "US Legal 8.5 x 14in"
 
 #: common/page_info.cpp:66
 msgid "US Ledger 11 x 17in"
-msgstr "US Ledger 11 x 17in"
+msgstr "Амерички табак 11 × 17 инча"
 
 #: common/paths.cpp:565
 #, c-format
@@ -10089,15 +10089,15 @@ msgstr ""
 
 #: common/remote_provider_models.cpp:55
 msgid "authorization_endpoint"
-msgstr ""
+msgstr "authorization_endpoint"
 
 #: common/remote_provider_models.cpp:60
 msgid "token_endpoint"
-msgstr ""
+msgstr "token_endpoint"
 
 #: common/remote_provider_models.cpp:66
 msgid "revocation_endpoint"
-msgstr ""
+msgstr "revocation_endpoint"
 
 #: common/remote_provider_models.cpp:98
 #, c-format
@@ -10111,7 +10111,7 @@ msgstr "Валидација шеме манифеста удаљеног доб
 
 #: common/remote_provider_models.cpp:136
 msgid "assets[].download_url"
-msgstr ""
+msgstr "assets[].download_url"
 
 #: common/remote_provider_models.cpp:147
 #, c-format
@@ -12755,7 +12755,7 @@ msgstr "Анотација је завршена."
 
 #: eeschema/api/api_handler_sch.cpp:258
 msgid "Added items via API"
-msgstr ""
+msgstr "Ставке додате путем API-ја"
 
 #: eeschema/api/api_handler_sch.cpp:276 pcbnew/api/api_handler_pcb.cpp:565
 msgid "Created items via API"
@@ -12799,7 +12799,7 @@ msgid ""
 "Hierarchical label '%s' in root sheet cannot be connected to non-existent "
 "parent sheet"
 msgstr ""
-"Хијерархијска ознака „%s” на основном листу не може се повезати са "
+"Хијерархијска ознака „%s“ у коренском листу не може се повезати са "
 "непостојећим надређеним листом"
 
 #: eeschema/connection_graph.cpp:4826
@@ -17347,6 +17347,8 @@ msgid ""
 "Cannot make path relative (target volume different from schematic file "
 "volume)!"
 msgstr ""
+"Није могуће учинити путању релативном (циљни волумен се разликује од "
+"волумена датотеке шеме)!"
 
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:1503
 msgid "Unsaved data"
@@ -19539,15 +19541,16 @@ msgstr "Ознака повезана само са једним пином"
 
 #: eeschema/erc/erc_item.cpp:115
 msgid "Labels are similar (lower/upper case difference only)"
-msgstr ""
+msgstr "Ознаке су сличне (разлика је само у малим/великим словима)"
 
 #: eeschema/erc/erc_item.cpp:119
 msgid "Power pins are similar (lower/upper case difference only)"
-msgstr ""
+msgstr "Пинови за напајање су слични (разлика је само у малим/великим словима)"
 
 #: eeschema/erc/erc_item.cpp:123
 msgid "Power pin and label are similar (lower/upper case difference only)"
 msgstr ""
+"Пин за напајање и ознака су слични (разлика је само у малим/великим словима)"
 
 #: eeschema/erc/erc_item.cpp:127
 msgid "Global label only appears once in the schematic"
@@ -19997,7 +20000,7 @@ msgstr "Не постоји додатак за руковање овом врс
 #: pcbnew/import_gfx/dialog_import_graphics_base.cpp:27
 #: pcbnew/import_gfx/dialog_import_graphics_base.cpp:32
 msgid "Only vectors will be imported.  Bitmaps and fonts will be ignored."
-msgstr ""
+msgstr "Увозе се само вектори.  Битмапе и фонтови биће игнорисани."
 
 #: eeschema/import_gfx/dialog_import_gfx_sch_base.cpp:43
 #: pcbnew/dialogs/dialog_rule_area_properties.cpp:134 pcbnew/zone.cpp:2129
@@ -21314,12 +21317,16 @@ msgid ""
 "The CADSTAR design contains variants which has no KiCad equivalent. Only the "
 "master variant ('%s') was loaded."
 msgstr ""
+"CADSTAR дизајн садржи варијанте које немају KiCad еквивалент. Учитана је "
+"само главна варијанта („%s“)."
 
 #: eeschema/sch_io/cadstar/cadstar_sch_archive_loader.cpp:397
 msgid ""
 "The CADSTAR design contains grouped items which has no KiCad equivalent. Any "
 "grouped items have been ungrouped."
 msgstr ""
+"CADSTAR дизајн садржи груписане ставке које немају KiCad еквивалент. Све "
+"груписане ставке су разгруписане."
 
 #: eeschema/sch_io/cadstar/cadstar_sch_archive_loader.cpp:404
 #: pcbnew/pcb_io/cadstar/cadstar_pcb_archive_loader.cpp:163
@@ -21403,6 +21410,8 @@ msgid ""
 "Symbol '%s' references part '%s' which could not be found in the library. "
 "The symbol was not loaded"
 msgstr ""
+"Симбол „%s“ упућује на компоненту „%s“ која није пронађена у библиотеци. "
+"Симбол није учитан"
 
 #: eeschema/sch_io/cadstar/cadstar_sch_archive_loader.cpp:839
 #, c-format
@@ -25384,7 +25393,7 @@ msgstr "Промене у библиотеци нису сачуване"
 #, c-format
 msgid ""
 "Editing symbol %s from schematic.  Saving will update the schematic only."
-msgstr ""
+msgstr "Уређујете симбол %s из шеме.  Чување ће ажурирати само шему."
 
 #: eeschema/symbol_editor/symbol_edit_frame.cpp:1001
 #, c-format
@@ -30932,6 +30941,8 @@ msgid ""
 "Input format hint: auto, pads, altium, eagle, cadstar, fabmaster, pcad, "
 "solidworks (default: auto)"
 msgstr ""
+"Назнака улазног формата: auto, pads, altium, eagle, cadstar, fabmaster, "
+"pcad, solidworks (подразумевано: auto)"
 
 #: kicad/cli/command_pcb_import.cpp:50
 msgid "Import report format: none, json, text (default: none)"
@@ -31672,7 +31683,7 @@ msgstr "Прегледај Gerber датотеке"
 
 #: kicad/dialogs/panel_kicad_launcher.cpp:163
 msgid "Convert bitmap images to schematic symbols or PCB footprints"
-msgstr ""
+msgstr "Претвори битмап слике у симболе шеме или отиске за PCB"
 
 #: kicad/dialogs/panel_kicad_launcher.cpp:166
 msgid "Show tools for calculating resistance, current capacity, etc."
@@ -32082,7 +32093,7 @@ msgstr "Прије %d минута"
 #: kicad/local_history_pane.cpp:124
 #, c-format
 msgid "%d hours ago"
-msgstr ""
+msgstr "пре %d сати"
 
 #: kicad/local_history_pane.cpp:183
 msgid "Restore Commit"
@@ -32593,7 +32604,6 @@ msgid ""
 "%s"
 msgstr ""
 "Није могуће преузети URL %s\n"
-"\n"
 "%s"
 
 #: kicad/pcm/pcm_task_manager.cpp:192
@@ -32860,7 +32870,7 @@ msgstr "Потврди измене пројекта..."
 
 #: kicad/project_tree_pane.cpp:1045 kicad/project_tree_pane.cpp:1072
 msgid "Commit changes to the local repository"
-msgstr ""
+msgstr "Потврди измене у локалном репозиторијуму"
 
 #: kicad/project_tree_pane.cpp:1048
 msgid "Amend Last Commit..."
@@ -32868,7 +32878,7 @@ msgstr "Измени последњу потврђену измену..."
 
 #: kicad/project_tree_pane.cpp:1049
 msgid "Rewrite the most recent commit on the current branch"
-msgstr ""
+msgstr "Препиши најновији комит на тренутној грани"
 
 #: kicad/project_tree_pane.cpp:1052
 msgid "Push"
@@ -32890,11 +32900,11 @@ msgstr "Преузми измене са %s"
 
 #: kicad/project_tree_pane.cpp:1062
 msgid "Push committed local changes to remote repository"
-msgstr ""
+msgstr "Пошаљи потврђене локалне измене на удаљени репозиторијум"
 
 #: kicad/project_tree_pane.cpp:1066
 msgid "Pull changes from remote repository into local"
-msgstr ""
+msgstr "Преузми измене са удаљеног репозиторијума у локални"
 
 #: kicad/project_tree_pane.cpp:1071
 msgid "Commit File..."
@@ -32974,18 +32984,16 @@ msgid "The selected directory is already a Git project."
 msgstr "Изабрани директоријум је већ Git пројекат."
 
 #: kicad/project_tree_pane.cpp:1940
-#, fuzzy
 msgid "Failed to initialize Git project."
-msgstr "Попуњавање зона"
+msgstr "Иницијализација Git пројекта није успела."
 
 #: kicad/project_tree_pane.cpp:1959
 msgid "Set default remote"
 msgstr "Постави подразумевани удаљени репозиторијум"
 
 #: kicad/project_tree_pane.cpp:1975
-#, fuzzy
 msgid "Failed to set default remote."
-msgstr "Грешка у креирању датотеке '%s'."
+msgstr "Постављање подразумеваног удаљеног репозиторијума није успело."
 
 #: kicad/project_tree_pane.cpp:1990 kicad/project_tree_pane.cpp:2092
 #: kicad/project_tree_pane.cpp:2191
@@ -32997,37 +33005,35 @@ msgid "Configure Default Remote"
 msgstr "Подеси подразумевани удаљени репозиторијум"
 
 #: kicad/project_tree_pane.cpp:2051
-#, fuzzy
 msgid "Failed to configure remote."
-msgstr "Грешка у креирању датотеке '%s'."
+msgstr "Подешавање удаљеног репозиторијума није успело."
 
 #: kicad/project_tree_pane.cpp:2104
 msgid "Already up to date."
 msgstr "Већ је ажурирано."
 
 #: kicad/project_tree_pane.cpp:2105
-#, fuzzy, c-format
+#, c-format
 msgid "Already up to date with %s."
-msgstr "Дужина:"
+msgstr "Већ је ажурирано са %s."
 
 #: kicad/project_tree_pane.cpp:2111
 msgid "Pulled changes (fast-forward)."
-msgstr ""
+msgstr "Измене су преузете (fast-forward)."
 
 #: kicad/project_tree_pane.cpp:2112
 #, c-format
 msgid "Pulled %s into %s (fast-forward)."
-msgstr ""
+msgstr "%s је преузето у %s (fast-forward)."
 
 #: kicad/project_tree_pane.cpp:2117
-#, fuzzy
 msgid "Pulled changes."
-msgstr "Сачувај промјене?"
+msgstr "Измене су преузете."
 
 #: kicad/project_tree_pane.cpp:2118
-#, fuzzy, c-format
+#, c-format
 msgid "Pulled %s into %s."
-msgstr "Попуњавање зона"
+msgstr "%s је преузето у %s."
 
 #: kicad/project_tree_pane.cpp:2128
 msgid ""
@@ -33037,62 +33043,60 @@ msgid ""
 "You can discard your local commits and use the remote version, or rebase "
 "your commits on top of the remote."
 msgstr ""
+"Ваше локалне измене и измене на удаљеном репозиторијуму су у сукобу, па је "
+"преузимање измена отказано и ништа није промењено.\n"
+"\n"
+"Можете одбацити своје локалне потврђене измене и користити удаљену верзију "
+"или ребазирати своје измене на удаљену верзију."
 
 #: kicad/project_tree_pane.cpp:2132
-#, fuzzy
 msgid "Pull Conflict"
-msgstr "Закључане ствари"
+msgstr "Сукоб при преузимању измена"
 
 #: kicad/project_tree_pane.cpp:2135
 msgid "&Use Remote (discard my changes)"
-msgstr ""
+msgstr "&Користи удаљену верзију (одбаци моје измене)"
 
 #: kicad/project_tree_pane.cpp:2135
 msgid "&Rebase"
-msgstr ""
+msgstr "&Ребазирај"
 
 #: kicad/project_tree_pane.cpp:2142
 msgid "Reset to the remote version."
-msgstr ""
+msgstr "Враћено на удаљену верзију."
 
 #: kicad/project_tree_pane.cpp:2144
-#, fuzzy
 msgid "Failed to reset to remote"
-msgstr "Грешка у креирању датотеке '%s'."
+msgstr "Враћање на удаљену верзију није успело"
 
 #: kicad/project_tree_pane.cpp:2151
-#, fuzzy
 msgid "Rebased your changes onto the remote."
-msgstr "Грешка у слању иѕмена на удаљени репозиторијум."
+msgstr "Ваше измене су ребазиране на удаљену верзију."
 
 #: kicad/project_tree_pane.cpp:2153
-#, fuzzy
 msgid "Could not rebase"
-msgstr "Немогуће учитати датотеку "
+msgstr "Није могуће извршити ребазирање"
 
 #: kicad/project_tree_pane.cpp:2157
-#, fuzzy
 msgid "Pull cancelled."
-msgstr "Прекид"
+msgstr "Преузимање измена је отказано."
 
 #: kicad/project_tree_pane.cpp:2166
-#, fuzzy
 msgid "Pull failed."
-msgstr "Сви фајлови"
+msgstr "Преузимање измена није успело."
 
 #: kicad/project_tree_pane.cpp:2167
-#, fuzzy
 msgid "Failed to pull project"
-msgstr "Попуњавање зона"
+msgstr "Повлачење пројекта није успело"
 
 #: kicad/project_tree_pane.cpp:2201
 msgid "Pushed to remote."
 msgstr "Постављено на удаљени репозиторијум."
 
 #: kicad/project_tree_pane.cpp:2202
-#, fuzzy, c-format
+#, c-format
 msgid "Pushed %s to %s."
-msgstr "Попуњавање зона"
+msgstr "%s је послато на %s."
 
 #: kicad/project_tree_pane.cpp:2215
 #, c-format
@@ -33104,28 +33108,33 @@ msgid ""
 "\n"
 "Anyone who already pulled the previous version will need to reset their copy."
 msgstr ""
+"Слање је одбијено: ваша локална грана и %s су се разишле.\n"
+"\n"
+"То се обично дешава после измене или преписивања комита који је већ био "
+"послат.  Да ли да се измене поставе силом и препише удаљена верзија?\n"
+"\n"
+"Свако ко је већ повукао претходну верзију мораће да врати своју копију на "
+"почетно стање."
 
 #: kicad/project_tree_pane.cpp:2221
 msgid "Force Push?"
-msgstr ""
+msgstr "Поставити измене силом?"
 
 #: kicad/project_tree_pane.cpp:2223
 msgid "&Force Push"
-msgstr ""
+msgstr "&Постави измене силом"
 
 #: kicad/project_tree_pane.cpp:2232
 msgid "Push failed."
 msgstr "Слање није успело."
 
 #: kicad/project_tree_pane.cpp:2233
-#, fuzzy
 msgid "Failed to push project"
-msgstr "Попуњавање зона"
+msgstr "Слање пројекта није успело"
 
 #: kicad/project_tree_pane.cpp:2597 kicad/project_tree_pane.cpp:2806
-#, fuzzy
 msgid "The selected directory is not a Git project."
-msgstr "Избриши"
+msgstr "Изабрани директоријум није Git пројекат."
 
 #: kicad/project_tree_pane.cpp:2634
 #, c-format
@@ -33134,15 +33143,17 @@ msgid ""
 "\n"
 "Save them before committing?"
 msgstr ""
+"Следећи уређивачи имају несачуване измене:%s\n"
+"\n"
+"Да ли да се сачувају пре потврђивања измена?"
 
 #: kicad/project_tree_pane.cpp:2637 kicad/project_tree_pane.cpp:2923
 msgid "Unsaved Changes"
 msgstr "Несачуване измене"
 
 #: kicad/project_tree_pane.cpp:2640
-#, fuzzy
 msgid "&Save and Commit"
-msgstr "Сачувај копију као..."
+msgstr "&Сачувај и потврди измене"
 
 #: kicad/project_tree_pane.cpp:2640
 msgid "Commit &Anyway"
@@ -33155,11 +33166,11 @@ msgstr "Није било могуће сачувати %s."
 
 #: kicad/project_tree_pane.cpp:2774
 msgid "Discarding commit due to empty commit message."
-msgstr ""
+msgstr "Потврђивање измена се одбацује због празне поруке уз измену."
 
 #: kicad/project_tree_pane.cpp:2780
 msgid "Discarding commit due to empty file selection."
-msgstr ""
+msgstr "Потврђивање измена се одбацује јер није изабрана ниједна датотека."
 
 #: kicad/project_tree_pane.cpp:2875
 #, c-format
@@ -33169,15 +33180,18 @@ msgid ""
 "Amending rewrites public history.  Anyone who pulled this commit will need "
 "to reset their copy."
 msgstr ""
+"Последњи комит је већ послат на %s.\n"
+"\n"
+"Измена комита преписује јавну историју.  Свако ко је повукао овај комит "
+"мораће да врати своју копију на почетно стање."
 
 #: kicad/project_tree_pane.cpp:2879
 msgid "Amend Published Commit?"
-msgstr ""
+msgstr "Изменити објављени комит?"
 
 #: kicad/project_tree_pane.cpp:2881 kicad/project_tree_pane.cpp:2926
-#, fuzzy
 msgid "Amend &Anyway"
-msgstr "Додај свеједно"
+msgstr "Измени &свеједно"
 
 #: kicad/project_tree_pane.cpp:2920
 #, c-format
@@ -33186,35 +33200,34 @@ msgid ""
 "\n"
 "Save them before amending?"
 msgstr ""
+"Следећи уређивачи имају несачуване измене:%s\n"
+"\n"
+"Да ли да се сачувају пре измене комита?"
 
 #: kicad/project_tree_pane.cpp:2926
-#, fuzzy
 msgid "&Save and Amend"
-msgstr "Сачувај као слику"
+msgstr "&Сачувај и измени"
 
 #: kicad/project_tree_pane.cpp:3066
-#, fuzzy
 msgid "Amend Last Commit"
-msgstr "Последњи комит"
+msgstr "Измени последњи комит"
 
 #: kicad/project_tree_pane.cpp:3075
 msgid "Discarding amend due to empty commit message."
-msgstr ""
+msgstr "Измена комита се одбацује због празне поруке уз измену."
 
 #: kicad/project_tree_pane.cpp:3156
-#, fuzzy
 msgid "Fetched from remote."
-msgstr "Стави  "
+msgstr "Дохваћено са удаљеног репозиторијума."
 
 #: kicad/project_tree_pane.cpp:3157
-#, fuzzy, c-format
+#, c-format
 msgid "Fetched from %s."
-msgstr "(од %s)"
+msgstr "Дохваћено са %s."
 
 #: kicad/project_tree_pane.cpp:3164
-#, fuzzy
 msgid "Fetch failed."
-msgstr "Job фајлови"
+msgstr "Дохватање није успело."
 
 #: kicad/project_tree_traverser.cpp:217
 #, c-format
@@ -33271,7 +33284,7 @@ msgstr "Прегледај излазне Gerber датотеке"
 
 #: kicad/tools/kicad_manager_actions.cpp:160
 msgid "Convert bitmap images to schematic or PCB components"
-msgstr ""
+msgstr "Претвори битмап слике у компоненте шеме или PCB-а"
 
 #: kicad/tools/kicad_manager_actions.cpp:179
 msgid "Edit drawing sheet borders and title block"
@@ -33381,7 +33394,7 @@ msgstr "Клонирај спремиште"
 
 #: kicad/tools/kicad_manager_control.cpp:433
 msgid "No project files were found in the repository."
-msgstr ""
+msgstr "У репозиторијуму нису пронађене датотеке пројекта."
 
 #: kicad/tools/kicad_manager_control.cpp:460
 msgid "Create New Jobset"
@@ -33565,55 +33578,48 @@ msgid "Predefined Keywords"
 msgstr "Унапред дефинисане кључне речи"
 
 #: pagelayout_editor/dialogs/properties_frame.cpp:686
-#, fuzzy
 msgid "Texts can include keywords."
-msgstr "Попуњавање зона"
+msgstr "Текстови могу садржати кључне речи."
 
 #: pagelayout_editor/dialogs/properties_frame.cpp:687
 msgid "Keyword notation is ${keyword}"
-msgstr ""
+msgstr "Нотација кључне речи је ${keyword}"
 
 #: pagelayout_editor/dialogs/properties_frame.cpp:688
 msgid "Each keyword is replaced by its value"
-msgstr ""
+msgstr "Свака кључна реч се замењује својом вредношћу"
 
 #: pagelayout_editor/dialogs/properties_frame.cpp:689
 msgid "These build-in keywords are always available:"
-msgstr ""
+msgstr "Ове уграђене кључне речи су увек доступне:"
 
 #: pagelayout_editor/dialogs/properties_frame.cpp:693
-#, fuzzy
 msgid "(sheet number)"
-msgstr "Име:"
+msgstr "(број листа)"
 
 #: pagelayout_editor/dialogs/properties_frame.cpp:694
-#, fuzzy
 msgid "(sheet count)"
-msgstr "Тијело"
+msgstr "(укупан број листова)"
 
 #: pagelayout_editor/dialogs/properties_frame.cpp:700
-#, fuzzy
 msgid "(paper size)"
-msgstr "Папир"
+msgstr "(величина папира)"
 
 #: pagelayout_editor/dialogs/properties_frame_base.cpp:29
-#, fuzzy
 msgid "Item Type"
-msgstr "Текст"
+msgstr "Тип ставке"
 
 #: pagelayout_editor/dialogs/properties_frame_base.cpp:38
-#, fuzzy
 msgid "Show on all pages"
-msgstr "Прикажи"
+msgstr "Прикажи на свим страницама"
 
 #: pagelayout_editor/dialogs/properties_frame_base.cpp:38
 msgid "First page only"
 msgstr "Само прва страница"
 
 #: pagelayout_editor/dialogs/properties_frame_base.cpp:38
-#, fuzzy
 msgid "Subsequent pages only"
-msgstr "Струја"
+msgstr "Само наредне странице"
 
 #: pagelayout_editor/dialogs/properties_frame_base.cpp:161
 #: pagelayout_editor/dialogs/properties_frame_base.cpp:469
@@ -33632,24 +33638,21 @@ msgid "Text height:"
 msgstr "Висина текста:"
 
 #: pagelayout_editor/dialogs/properties_frame_base.cpp:183
-#, fuzzy
 msgid "Maximum width:"
-msgstr "Дужина:"
+msgstr "Максимална ширина:"
 
 #: pagelayout_editor/dialogs/properties_frame_base.cpp:185
 #: pagelayout_editor/dialogs/properties_frame_base.cpp:198
 msgid "Set to 0 to disable this constraint"
-msgstr ""
+msgstr "Поставите на 0 да бисте онемогућили ово ограничење"
 
 #: pagelayout_editor/dialogs/properties_frame_base.cpp:196
-#, fuzzy
 msgid "Maximum height:"
-msgstr "Висина:"
+msgstr "Максимална висина:"
 
 #: pagelayout_editor/dialogs/properties_frame_base.cpp:226
-#, fuzzy
 msgid "Set to 0 to use default values"
-msgstr "Врати на почетна подешавања"
+msgstr "Поставите на 0 за подразумеване вредности"
 
 #: pagelayout_editor/dialogs/properties_frame_base.cpp:233
 #: pcbnew/drc/rule_editor/panel_drc_rule_editor_base.cpp:40
@@ -33672,56 +33675,48 @@ msgid "Rotation:"
 msgstr "Ротација:"
 
 #: pagelayout_editor/dialogs/properties_frame_base.cpp:372
-#, fuzzy
 msgid "Bitmap DPI:"
-msgstr "Додај Bitmap..."
+msgstr "DPI битмапе:"
 
 #: pagelayout_editor/dialogs/properties_frame_base.cpp:388
-#, fuzzy
 msgid "Repeat Parameters"
-msgstr "Параметри компоненте:"
+msgstr "Параметри понављања"
 
 #: pagelayout_editor/dialogs/properties_frame_base.cpp:396
-#, fuzzy
 msgid "Count:"
-msgstr "Дужина чиоде:"
+msgstr "Број:"
 
 #: pagelayout_editor/dialogs/properties_frame_base.cpp:406
-#, fuzzy
 msgid "Step text:"
-msgstr "X:"
+msgstr "Корак текста:"
 
 #: pagelayout_editor/dialogs/properties_frame_base.cpp:411
 msgid "Number of characters or digits to step text by for each repeat."
-msgstr ""
+msgstr "Број знакова или цифара за које се текст помера при сваком понављању."
 
 #: pagelayout_editor/dialogs/properties_frame_base.cpp:418
-#, fuzzy
 msgid "Step X:"
-msgstr "X:"
+msgstr "Корак X:"
 
 #: pagelayout_editor/dialogs/properties_frame_base.cpp:423
 msgid "Distance on the X axis to step for each repeat."
-msgstr ""
+msgstr "Растојање по X оси за сваки корак понављања."
 
 #: pagelayout_editor/dialogs/properties_frame_base.cpp:431
-#, fuzzy
 msgid "Step Y:"
-msgstr "Y:"
+msgstr "Корак Y:"
 
 #: pagelayout_editor/dialogs/properties_frame_base.cpp:436
 msgid "Distance to step on Y axis for each repeat."
-msgstr ""
+msgstr "Растојање по Y оси за сваки корак понављања."
 
 #: pagelayout_editor/dialogs/properties_frame_base.cpp:454
-#, fuzzy
 msgid "Item Properties"
-msgstr "претражи текст"
+msgstr "Својства ставке"
 
 #: pagelayout_editor/dialogs/properties_frame_base.cpp:461
-#, fuzzy
 msgid "Default Values"
-msgstr "Врати на почетна подешавања"
+msgstr "Подразумеване вредности"
 
 #: pagelayout_editor/dialogs/properties_frame_base.cpp:497
 #: pcbnew/dialogs/dialog_dimension_properties_base.cpp:396
@@ -33735,14 +33730,12 @@ msgid "Text thickness:"
 msgstr "Дебљина текста:"
 
 #: pagelayout_editor/dialogs/properties_frame_base.cpp:531
-#, fuzzy
 msgid "Set to Default"
-msgstr "Изабери језик"
+msgstr "Постави на подразумевано"
 
 #: pagelayout_editor/dialogs/properties_frame_base.cpp:538
-#, fuzzy
 msgid "Page Margins"
-msgstr "Маргине странице:"
+msgstr "Маргине странице"
 
 #: pagelayout_editor/dialogs/properties_frame_base.cpp:612
 #: pcbnew/dialogs/dialog_plot_base.cpp:107
@@ -34729,9 +34722,8 @@ msgid "B4"
 msgstr "Б4"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_ipc2221_base.cpp:80
-#, fuzzy
 msgid "A5"
-msgstr "A"
+msgstr "A5"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_ipc2221_base.cpp:81
 msgid "A6"
@@ -34793,6 +34785,16 @@ msgid ""
 "*  A7 - External Component lead termination, with conformal coating (any "
 "elevation)"
 msgstr ""
+"*  B1 - Унутрашњи проводници\n"
+"*  B2 - Спољашњи проводници, без заштитног премаза, од нивоа мора до 3050 m\n"
+"*  B3 - Спољашњи проводници, без заштитног премаза, изнад 3050 m\n"
+"*  B4 - Спољашњи проводници, са трајним полимерним премазом (на било којој "
+"надморској висини)\n"
+"*  A5 - Спољашњи проводници, са заштитним премазом преко склопа (на било "
+"којој надморској висини)\n"
+"*  A6 - Изводи/завршни спојеви спољашњих компонената, без заштитног премаза\n"
+"*  A7 - Завршни спојеви извода спољашњих компонената, са заштитним премазом "
+"(на било којој надморској висини)"
 
 #: pcb_calculator/calculator_panels/panel_eseries_display_base.cpp:21
 msgid "E24,E48,E96"
@@ -35857,6 +35859,19 @@ msgid ""
 "- Insulations trough liquids, compressed air or gases other than air are not "
 "in the scope of IEC60664"
 msgstr ""
+"Циљ стандарда IEC60664-1 је да пружи смернице за пројектовање изолације "
+"производа који се прикључују на мрежно напајање.\n"
+"\n"
+"Међутим, неки случајеви нису обухваћени овим калкулатором:\n"
+"\n"
+"- За фреквенције веће од 30kHz, диелектричне карактеристике су деградиране. "
+"Ови случајеви су обухваћени стандардом IEC60664-4\n"
+"- При коришћењу заштитног премаза или заливања ради заштите од загађења, ако "
+"су испуњени сви услови наведени у стандарду IEC60664-3, ваздушна растојања и "
+"пузне удаљености могу се смањити. Маска за лемљење се обично не сматра "
+"заштитним премазом.\n"
+"- Изолација помоћу течности, компримованог ваздуха или гасова који нису "
+"ваздух није обухваћена стандардом IEC60664"
 
 #: pcb_calculator/pcb_calculator_frame.cpp:68
 msgid "KiCad Calculator Tools"
@@ -36004,6 +36019,27 @@ msgid ""
 "___H___ is thickness (height) in mils<br>\n"
 "___K___ is 0.024 for internal tracks or 0.048 for external tracks\n"
 msgstr ""
+"Ако задаш максималну струју, ширине траса ће бити израчунате у складу са "
+"тим.\n"
+"\n"
+"Ако задаш једну од ширина траса, израчунаће се максимална струја коју та "
+"траса може да поднесе. Затим ће бити израчуната ширина друге трасе потребна "
+"да би и она могла да поднесе исту струју.\n"
+"\n"
+"Вредност која одређује прорачун приказана је подебљано.\n"
+"\n"
+"Прорачуни су важећи за струје до 35 A (спољашње) или 17.5 A (унутрашње), "
+"пораст температуре до 100 °C и ширине до 400 mils (10 mm).\n"
+"\n"
+"Формула, из стандарда IPC 2221, је\n"
+"<center>___I = K &middot; &Delta;T<sup>0.44</sup> &middot; (W &middot; H)"
+"<sup>0.725</sup>___</center>\n"
+"где је:<br>\n"
+"___I___ максимална струја у A<br>\n"
+"___&Delta;T___ пораст температуре изнад температуре околине у &deg;C<br>\n"
+"___W___ ширина у mils<br>\n"
+"___H___ дебљина (висина) у mils<br>\n"
+"___K___ је 0.024 за унутрашње трасе или 0.048 за спољашње трасе\n"
 
 #: pcb_calculator/transline_dlg_funct.cpp:63
 msgid "Dielectric Loss Factor"
@@ -36090,9 +36126,8 @@ msgstr "Висина подлоге"
 
 #: pcb_calculator/transline_ident.cpp:131
 #: pcb_calculator/transline_ident.cpp:323
-#, fuzzy
 msgid "Height of box top"
-msgstr "Висина:"
+msgstr "Висина горње стране кутије"
 
 #: pcb_calculator/transline_ident.cpp:134
 #: pcb_calculator/transline_ident.cpp:174
@@ -37359,16 +37394,15 @@ msgstr "У циљној области није нађена компатиби�
 
 #: pcbnew/connectivity/topo_match.cpp:661
 msgid "One or both of the areas has no components assigned."
-msgstr ""
+msgstr "Једној или обема областима нису додељене компоненте."
 
 #: pcbnew/connectivity/topo_match.cpp:669
-#, fuzzy
 msgid "Component count mismatch"
-msgstr "Број компоненти: %d."
+msgstr "Број компонената се не поклапа"
 
 #: pcbnew/connectivity/topo_match.cpp:769
 msgid "Iteration count exceeded (timeout)"
-msgstr ""
+msgstr "Прекорачен је број итерација (истекло време)"
 
 #: pcbnew/connectivity/topo_match.cpp:1164
 #, c-format
@@ -37450,7 +37484,7 @@ msgstr "Грешка бар-кода"
 
 #: pcbnew/dialogs/dialog_barcode_properties.cpp:255
 msgid "Modify barcode"
-msgstr ""
+msgstr "Измени бар-код"
 
 #: pcbnew/dialogs/dialog_barcode_properties_base.cpp:58
 #: pcbnew/dialogs/dialog_text_properties_base.cpp:96 pcbnew/pcb_barcode.cpp:988
@@ -37842,9 +37876,8 @@ msgid "Solder Mask/Paste"
 msgstr "Маска/паста за лемљење"
 
 #: pcbnew/dialogs/dialog_board_setup.cpp:140
-#, fuzzy
 msgid "Zone Hatch Offsets"
-msgstr "Помак"
+msgstr "Помераји шрафирања зоне"
 
 #: pcbnew/dialogs/dialog_board_setup.cpp:142
 msgid "Text & Graphics"
@@ -38269,12 +38302,12 @@ msgstr "вертикално бројање"
 #: pcbnew/dialogs/dialog_create_array.cpp:443
 #, c-format
 msgid "horizontal delta of zero with %ld objects"
-msgstr ""
+msgstr "хоризонтална делта је нула са %ld објеката"
 
 #: pcbnew/dialogs/dialog_create_array.cpp:449
 #, c-format
 msgid "vertical delta of zero with %ld objects"
-msgstr ""
+msgstr "вертикална делта је нула са %ld објеката"
 
 #: pcbnew/dialogs/dialog_create_array.cpp:455
 msgid "stagger"
@@ -38287,7 +38320,7 @@ msgstr "број тачака"
 #: pcbnew/dialogs/dialog_create_array.cpp:519
 #, c-format
 msgid "angular delta of zero with %ld objects"
-msgstr ""
+msgstr "угаона делта је нула са %ld објеката"
 
 #: pcbnew/dialogs/dialog_create_array.cpp:581
 msgid "Bad parameters"
@@ -38626,14 +38659,15 @@ msgid "Measured value of this dimension"
 msgstr "Измерена вредност ове димензије"
 
 #: pcbnew/dialogs/dialog_dimension_properties_base.cpp:108
-#, fuzzy
 msgid "Override value"
-msgstr "Сакривен текст"
+msgstr "Замени вредност"
 
 #: pcbnew/dialogs/dialog_dimension_properties_base.cpp:109
 msgid ""
 "When checked, the actual measurement is ignored and any value can be entered"
 msgstr ""
+"Када је означено, стварна измерена вредност се игнорише и може се унети било "
+"која вредност"
 
 #: pcbnew/dialogs/dialog_dimension_properties_base.cpp:118
 #: pcbnew/dialogs/dialog_dimension_properties_base.cpp:126
@@ -39181,9 +39215,8 @@ msgid "Update/reset text sizes and styles"
 msgstr "Ажурирај/врати величине и стилове текста"
 
 #: pcbnew/dialogs/dialog_exchange_footprints_base.cpp:118
-#, fuzzy
 msgid "Update/reset text positions"
-msgstr "Додај поље"
+msgstr "Ажурирај/врати положаје текста"
 
 #: pcbnew/dialogs/dialog_exchange_footprints_base.cpp:121
 msgid "Update/reset text content"
@@ -39254,11 +39287,13 @@ msgstr ""
 "%s"
 
 #: pcbnew/dialogs/dialog_export_2581.cpp:398
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "Error generating IPC-2581 file '%s'.\n"
 "Failed to rename temporary file '%s."
-msgstr "Попуњавање зона"
+msgstr ""
+"Грешка при прављењу IPC-2581 датотеке '%s'.\n"
+"Није успело преименовање привремене датотеке '%s."
 
 #: pcbnew/dialogs/dialog_export_2581_base.cpp:29
 #: pcbnew/dialogs/dialog_export_odbpp_base.cpp:28
@@ -39298,9 +39333,8 @@ msgid "Compress output into 'zip' file"
 msgstr "Компресуј излаз у 'zip' датотеку"
 
 #: pcbnew/dialogs/dialog_export_2581_base.cpp:108
-#, fuzzy
 msgid "BOM Columns"
-msgstr "Колоне"
+msgstr "Колоне BOM-а"
 
 #: pcbnew/dialogs/dialog_export_2581_base.cpp:121
 msgid "BOM revision:"
@@ -39382,9 +39416,8 @@ msgid "*.emn"
 msgstr "*.emn"
 
 #: pcbnew/dialogs/dialog_export_idf_base.cpp:33
-#, fuzzy
 msgid "Set board reference point:"
-msgstr "Референца"
+msgstr "Постави референтну тачку плоче:"
 
 #: pcbnew/dialogs/dialog_export_idf_base.cpp:36
 #: pcbnew/dialogs/dialog_export_step_base.cpp:203
@@ -39441,14 +39474,14 @@ msgid "The output file name conflicts with the selected compression format."
 msgstr "Назив излазне датотеке не одговара изабраном формату компресије."
 
 #: pcbnew/dialogs/dialog_export_odbpp.cpp:325
-#, fuzzy, c-format
+#, c-format
 msgid "Output files '%s' already exists. Do you want to overwrite it?"
-msgstr "\"%s\" већ постоји."
+msgstr "Излазне датотеке '%s' већ постоје. Желите ли да их препишете?"
 
 #: pcbnew/dialogs/dialog_export_odbpp.cpp:336
-#, fuzzy, c-format
+#, c-format
 msgid "Cannot remove existing output file '%s'."
-msgstr "Попуњавање зона"
+msgstr "Није могуће уклонити постојећу излазну датотеку '%s'."
 
 #: pcbnew/dialogs/dialog_export_odbpp.cpp:349
 msgid "Cannot create temporary output directory."
@@ -39464,16 +39497,18 @@ msgstr ""
 "препишете?"
 
 #: pcbnew/dialogs/dialog_export_odbpp.cpp:378
-#, fuzzy, c-format
+#, c-format
 msgid "Cannot remove existing output directory '%s'."
-msgstr "Немогуће сачувати фајл %s."
+msgstr "Није могуће уклонити постојећи излазни директоријум '%s'."
 
 #: pcbnew/dialogs/dialog_export_odbpp.cpp:406
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "Error generating ODBPP files '%s'.\n"
 "%s"
-msgstr "Сви фајлови (*.*)|*.*"
+msgstr ""
+"Грешка при прављењу ODBPP датотека '%s'.\n"
+"%s"
 
 #: pcbnew/dialogs/dialog_export_odbpp.cpp:449
 msgid "Compressing output"
@@ -40466,6 +40501,15 @@ msgid ""
 "This value can be overridden on a pad-by-pad basis in the Local Clearance "
 "and Settings tab of Pad Properties."
 msgstr ""
+"Ово је локални однос растојања, изражен као процент ширине и висине пада за "
+"овај отисак.\n"
+"Вредност 10 значи да је хоризонтално растојање 10 процената ширине пада, а "
+"вертикално растојање 10 процената висине пада.\n"
+"Коначна вредност растојања је сума ове вредности и апсолутне вредности "
+"растојања.\n"
+"Негативна вредност значи да је отвор у шаблону мањи од пада.\n"
+"Ова вредност може се заменити за сваки пад посебно, на картици „Локална "
+"растојања и подешавања“ у својствима пада."
 
 #: pcbnew/dialogs/dialog_footprint_properties_fp_editor_base.cpp:423
 #: pcbnew/dialogs/dialog_global_edit_text_and_graphics.cpp:232
@@ -40524,12 +40568,11 @@ msgstr "Експлицитне групе падова џампера:"
 
 #: pcbnew/dialogs/dialog_footprint_wizard_list.cpp:120
 msgid "All footprint generator scripts were loaded"
-msgstr ""
+msgstr "Све скрипте за генерисање отисака су учитане"
 
 #: pcbnew/dialogs/dialog_footprint_wizard_list_base.cpp:65
-#, fuzzy
 msgid "Available Footprint Generators"
-msgstr "Додај поље"
+msgstr "Доступни генератори отисака"
 
 #: pcbnew/dialogs/dialog_footprint_wizard_list_base.cpp:70
 msgid "Search paths:"
@@ -40537,22 +40580,19 @@ msgstr "Претражи путање:"
 
 #: pcbnew/dialogs/dialog_footprint_wizard_list_base.cpp:77
 msgid "Not loadable python scripts:"
-msgstr ""
+msgstr "Python скрипте које се не могу учитати:"
 
 #: pcbnew/dialogs/dialog_footprint_wizard_list_base.cpp:84
-#, fuzzy
 msgid "Show Trace"
-msgstr "Прикажи"
+msgstr "Прикажи траг грешке"
 
 #: pcbnew/dialogs/dialog_footprint_wizard_list_base.cpp:98
-#, fuzzy
 msgid "Update Python Modules"
-msgstr "3D модели се учитавају"
+msgstr "Ажурирај Python модуле"
 
 #: pcbnew/dialogs/dialog_footprint_wizard_list_base.h:65
-#, fuzzy
 msgid "Footprint Generators"
-msgstr "Текстуални едитор"
+msgstr "Генератори отисака"
 
 #: pcbnew/dialogs/dialog_footprint_wizard_list_base.h:85
 msgid "Traceback of Python Script Errors"
@@ -41533,9 +41573,8 @@ msgid "Delete/replace footprints even if locked"
 msgstr "Обриши/замени отиске чак и ако су закључани"
 
 #: pcbnew/dialogs/dialog_import_netlist_base.cpp:67
-#, fuzzy
 msgid "Delete tracks shorting multiple nets"
-msgstr "Креирање зона"
+msgstr "Обриши водове који кратко спајају више мрежа"
 
 #: pcbnew/dialogs/dialog_import_settings.cpp:47
 #: pcbnew/dialogs/dialog_import_settings.cpp:103
@@ -41686,7 +41725,7 @@ msgstr ""
 
 #: pcbnew/dialogs/dialog_migrate_3d_models.cpp:437
 msgid "Auto-migrate 3D model references"
-msgstr ""
+msgstr "Аутоматски пренеси референце 3D модела"
 
 #: pcbnew/dialogs/dialog_migrate_3d_models.cpp:663
 msgid "(keep existing reference)"
@@ -41705,43 +41744,40 @@ msgid "user-selected"
 msgstr "изабрано од корисника"
 
 #: pcbnew/dialogs/dialog_migrate_3d_models.cpp:1065
-#, fuzzy
 msgid "Migrate 3D model references"
-msgstr "Референце рама за штампу."
+msgstr "Пренеси референце 3D модела"
 
 #: pcbnew/dialogs/dialog_migrate_3d_models_base.cpp:19
 msgid ""
 "This board references 3D models that are no longer present on your system.\n"
 "Select replacements below, or keep the existing references unchanged."
 msgstr ""
+"Ова плоча упућује на 3D моделе којих више нема на вашем систему.\n"
+"Изаберите замене испод или оставите постојеће референце неизмењене."
 
 #: pcbnew/dialogs/dialog_migrate_3d_models_base.cpp:31
 msgid "Missing 3D model references:"
 msgstr "Недостајуће референце 3D модела:"
 
 #: pcbnew/dialogs/dialog_migrate_3d_models_base.cpp:54
-#, fuzzy
 msgid "Potential replacements:"
-msgstr "Footprint place фајлови"
+msgstr "Могуће замене:"
 
 #: pcbnew/dialogs/dialog_migrate_3d_models_base.cpp:64
-#, fuzzy
 msgid "Add Search Directory..."
-msgstr "Нова библиотека"
+msgstr "Додај директоријум за претрагу..."
 
 #: pcbnew/dialogs/dialog_migrate_3d_models_base.cpp:67
-#, fuzzy
 msgid "Open External File..."
-msgstr "&Отворити локални фајл..."
+msgstr "Отвори спољну датотеку..."
 
 #: pcbnew/dialogs/dialog_migrate_3d_models_base.cpp:105
 msgid "Replace Models"
 msgstr "Замени моделе"
 
 #: pcbnew/dialogs/dialog_migrate_3d_models_base.cpp:108
-#, fuzzy
 msgid "Keep Existing"
-msgstr "Искористи постојеће"
+msgstr "Задржи постојеће"
 
 #: pcbnew/dialogs/dialog_migrate_3d_models_base.h:68
 msgid "Migrate 3D Models"
@@ -42130,9 +42166,8 @@ msgid "Pad Properties"
 msgstr "Својства пада"
 
 #: pcbnew/dialogs/dialog_pad_properties.cpp:191
-#, fuzzy
 msgid "Default Pad Properties for Add Pad Tool"
-msgstr "Залијепи"
+msgstr "Подразумевана својства пада за алатку за додавање падова"
 
 #: pcbnew/dialogs/dialog_pad_properties.cpp:233
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:1030
@@ -42664,7 +42699,7 @@ msgstr "Горња и доња страна"
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:1213
 #: pcbnew/dialogs/dialog_track_via_properties_base.cpp:461
 msgid "Top backdrill must-cut:"
-msgstr ""
+msgstr "Обавезно резање горњег повратног бушења:"
 
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:1215
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:1220
@@ -42682,7 +42717,7 @@ msgstr "Величина горњег повратног бушења:"
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:1246
 #: pcbnew/dialogs/dialog_track_via_properties_base.cpp:493
 msgid "Bottom backdrill must-cut:"
-msgstr ""
+msgstr "Обавезно резање доњег повратног бушења:"
 
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:1257
 #: pcbnew/dialogs/dialog_track_via_properties_base.cpp:476
@@ -43587,7 +43622,7 @@ msgstr "Угао лука мора бити већи од 0"
 
 #: pcbnew/dialogs/dialog_shape_properties.cpp:471
 msgid "Arc must have 3 distinct points"
-msgstr ""
+msgstr "Лук мора имати 3 различите тачке"
 
 #: pcbnew/dialogs/dialog_shape_properties.cpp:485
 #, c-format
@@ -44434,19 +44469,16 @@ msgstr "Option:"
 
 #: pcbnew/dialogs/panel_edit_options_base.cpp:294
 #: pcbnew/dialogs/panel_edit_options_base.cpp:324
-#, fuzzy
 msgid "Magnetic Points"
-msgstr "Текст и графика"
+msgstr "Магнетне тачке"
 
 #: pcbnew/dialogs/panel_edit_options_base.cpp:304
-#, fuzzy
 msgid "Magnetic pads"
-msgstr "Текст и графика"
+msgstr "Магнетни падови"
 
 #: pcbnew/dialogs/panel_edit_options_base.cpp:308
-#, fuzzy
 msgid "Magnetic graphics"
-msgstr "Текст и графика"
+msgstr "Магнетна графика"
 
 #: pcbnew/dialogs/panel_edit_options_base.cpp:336
 msgid "Snap to pads:"
@@ -45503,6 +45535,27 @@ msgid ""
 "<br>\n"
 "\n"
 msgstr ""
+"### Клаузуле највишег нивоа\n"
+"\n"
+"    (version 1)\n"
+"\n"
+"    (rule <назив_правила> <клаузула_правила> ...)\n"
+"\n"
+"<br>\n"
+"\n"
+"### Клаузуле правила\n"
+"\n"
+"    (constraint <тип_ограничења> ...)\n"
+"\n"
+"    (condition \"<израз>\")\n"
+"\n"
+"    (layer \"<назив_слоја>\")\n"
+"\n"
+"    (severity <назив_озбиљности>)\n"
+"\n"
+"\n"
+"<br>\n"
+"\n"
 
 #: pcbnew/dialogs/panel_setup_rules_help_2constraints.h:2
 msgid ""
@@ -45767,6 +45820,150 @@ msgid ""
 "\n"
 "\n"
 msgstr ""
+"### Ограничења\n"
+"\n"
+"| Тип ограничења | Тип аргумента | Опис |\n"
+"|---|---|---|\n"
+"| `annular_width` | min/max | Проверава ширину бакарних прстенова на "
+"вијама.<br> |\n"
+"| `assertion` | \"&lt;expression>\" | Проверава дати израз.<br> |\n"
+"| `bridged_mask` |  | Проверава мостове маске за лемљење између бакарних "
+"ставки.  Ово ограничење не прима min/opt/max вредност.  У комбинацији са "
+"клаузулом severity, може се користити да се повезивање маске за лемљење "
+"дозволи или забрани под различитим условима.<br> |\n"
+"| `clearance` | min | Задаје **електрично** растојање између бакарних "
+"објеката на различитим мрежама.  (Видети `physical_clearance` ако желите да "
+"зададете растојање између објеката без обзира на мрежу.)<br><br>Да бисте "
+"дозволили преклапање (колизију) бакарних објеката, направите ограничење "
+"`clearance` са `min` вредношћу мањом од нуле (на пример `-1`).<br> |\n"
+"| `connection_width` | min | Проверава ширину веза између падова и зона.  За "
+"сваку везу пада која је ужа од `min` вредности биће пријављена грешка.<br> "
+"|\n"
+"| `courtyard_clearance` | min | Проверава растојање између дворишта отисака "
+"и пријављује грешку ако су било која два дворишта ближа од `min` растојања.  "
+"Ако отисак не садржи облик дворишта, ово ограничење за њега не пријављује "
+"грешке.<br> |\n"
+"| `creepage` | min | Задаје пузно растојање између бакарних објеката на "
+"различитим мрежама.<br> |\n"
+"| `diff_pair_gap` | min/opt/max | Проверава размак између паралелних водова "
+"у диференцијалном пару.  `opt` вредност користи интерактивни рутер при "
+"постављању нових диференцијалних парова.  Грешка се пријављује ако је размак "
+"између водова у диференцијалном пару изван `min` и `max` вредности.  Размак "
+"диференцијалног пара не проверава се на деловима где водови нису паралелни "
+"(на пример при извођењу водова из компоненте).<br> |\n"
+"| `diff_pair_uncoupled` | max | Проверава на којој дужини је вод "
+"диференцијалног пара рутиран неспрегнуто са водом друге поларности из истог "
+"пара (на пример где се пар изводи из компоненте или се раздваја да би обишао "
+"други објекат, као што је виа).<br> |\n"
+"| `disallow` | `track`<br>`via`<br>`through_via`<br>`blind_via`<br>"
+"`buried_via`<br>`micro_via`<br>`pad`<br>`zone`<br>`text`<br>`graphic`<br>"
+"`hole`<br>`footprint`<br> | Наведите један или више типова објеката који се "
+"забрањују, раздвојене размацима.  На пример, `(constraint disallow track)` "
+"или `(constraint disallow track via pad)`.  Ако објекат тог типа одговара "
+"услову правила, биће направљена DRC грешка.<br><br>Ово ограничење је у "
+"суштини исто као област правила са зоном забране, али омогућава прецизније "
+"забране.<br> |\n"
+"| `edge_clearance` | min | Проверава растојање између објеката и ивице "
+"плоче.<br><br>Може се посматрати и као „толеранција фрезовања“, пошто ивица "
+"плоче обухвата све графичке елементе на слоју `Edge.Cuts`, као и све "
+"*овалне* отворе падова.  (За толеранцију бушења видети "
+"`physical_hole_clearance`.)<br> |\n"
+"| `hole_clearance` | min | Проверава растојање између бушеног отвора у паду "
+"или вии и бакарних објеката на другој мрежи.  Растојање се мери од пречника "
+"отвора, а не од његовог центра.<br> |\n"
+"| `hole_size` | min/opt/max | Проверава величину (пречник) бушеног отвора у "
+"паду или вии.  Код овалних отвора, мањи пречник се проверава према `min` "
+"вредности (ако је задата), а већи према `max` вредности (ако је задата).  "
+"`opt` вредност интерактивни рутер користи као подразумевану величину отвора "
+"вие за мреже које одговарају услову правила.<br> |\n"
+"| `hole_to_hole` | min | Проверава растојање између механички бушених отвора "
+"у падовима и вијама.  Растојање се мери између пречника отвора, а не између "
+"њихових центара.<br><br>Ово ограничење служи искључиво за заштиту бургија.  "
+"Растојање између **ласерски бушених** отвора (микровије) и других отвора "
+"који нису механички бушени не проверава се, као ни растојање између "
+"**фрезованих** (овалних) и других отвора који нису механички бушени.<br> |\n"
+"| `length` | min/opt/max | Проверава укупну рутирану дужину мрежа које "
+"одговарају услову правила и пријављује грешку за сваку мрежу која је испод "
+"`min` вредности (ако је задата) или изнад `max` вредности (ако је задата) "
+"ограничења.<br>`opt` вредност одређује циљну дужину коју алат за подешавање "
+"дужине користи за све мреже које одговарају услову правила.<br> |\n"
+"| `min_resolved_spokes` | `0`<br>`1`<br>`2`<br>`3`<br>`4`<br> | Проверава "
+"укупан број веза (кракова) са падом.  За сваки пад који има мање кракова од "
+"задатог броја биће пријављена грешка.<br> |\n"
+"| `physical_clearance` | min | Проверава растојање између два објекта на "
+"датом слоју (укључујући небакарне слојеве).<br><br>Иако омогућава општије "
+"провере од `clearance`, много је спорије.  Где је могуће, користите "
+"`clearance`.<br> |\n"
+"| `physical_hole_clearance` | min | Проверава растојање између бушеног "
+"отвора у паду или вии и другог објекта, без обзира на мрежу. Растојање се "
+"мери од пречника отвора, а не од његовог центра.<br><br>Може се посматрати и "
+"као „толеранција бушења“, пошто обухвата само **округле** отворе (за "
+"толеранцију фрезовања видети `edge_clearance`).<br> |\n"
+"| `silk_clearance` | min | Проверава растојање између објеката на слојевима "
+"ситоштампе и других објеката.<br> |\n"
+"| `skew` | min/opt/max/within\\_diff\\_pairs | Проверава укупно искривљење "
+"за мреже које одговарају услову правила, то јест разлику између дужине сваке "
+"мреже и најдуже мреже коју правило обухвата.  Ако је разлика између најдуже "
+"мреже и било које друге мреже већа од `max` вредности ограничења, биће "
+"пријављена грешка.<br>Ово ограничење такође поставља циљно искривљење које "
+"алат за подешавање искривљења користи за све мреже које одговарају услову "
+"правила.  Циљно искривљење је `opt` вредност ако је задата, а у супротном "
+"`min` вредност.  Ако ни `min` ни `opt` нису задати, циљно искривљење је "
+"`0`.<br>Ако је задата опција `within_diff_pairs`, искривљење се проверава "
+"одвојено за сваки диференцијални пар међу мрежама које одговарају правилу.  "
+"Ако `within_diff_pairs` није задато, искривљење се проверава за све мреже "
+"које одговарају правилу (на пример при подешавању искривљења магистрале)"
+".<br> |\n"
+"| `solder_mask_expansion` | opt | Задаје ширење маске за лемљење за падове, "
+"облике и водове. |\n"
+"| `solder_paste_abs_margin` | opt | Задаје апсолутно растојање пасте за "
+"лемљење за падове.  Обично је негативно, да се паста увуче.<br><br>Коначно "
+"растојање пасте за лемљење је сума апсолутног и релативног растојања. |\n"
+"| `solder_paste_rel_margin` | opt | Задаје релативно растојање пасте за "
+"лемљење за падове.  Обично је негативно, да се паста увуче.<br><br>Коначно "
+"растојање пасте за лемљење је сума апсолутног и релативног растојања. |\n"
+"| `text_height` | min/max | Проверава висину текста, укључујући текстуална "
+"поља.  За сваку текстуалну ставку чија је висина испод `min` вредности (ако "
+"је задата) или изнад `max` вредности (ако је задата) биће пријављена "
+"грешка.<br> |\n"
+"| `text_thickness` | min/max | Проверава дебљину текста, укључујући "
+"текстуална поља.  За сваку текстуалну ставку чија је дебљина испод `min` "
+"вредности (ако је задата) или изнад `max` вредности (ако је задата) биће "
+"пријављена грешка.<br> |\n"
+"| `thermal_relief_gap` | min | Задаје ширину размака између пада и зоне код "
+"термалног повезивања.<br> |\n"
+"| `thermal_spoke_width` | opt | Задаје ширину кракова који повезују пад са "
+"зоном код термалног повезивања.<br> |\n"
+"| `track_angle` | min/max | Проверава угао између два повезана сегмента "
+"вода.  За сваки повезани пар чији је угао испод `min` вредности (ако је "
+"задата) или изнад `max` вредности (ако је задата) биће пријављена "
+"грешка.<br> |\n"
+"| `track_segment_length` | min/max | Проверава дужину сегмената водова и "
+"лукова.  За сваки сегмент чија је дужина испод `min` вредности (ако је "
+"задата) или изнад `max` вредности (ако је задата) биће пријављена "
+"грешка.<br> |\n"
+"| `track_width` | min/opt/max | Проверава ширину сегмената водова и лукова.  "
+"За сваки сегмент чија је ширина испод `min` вредности (ако је задата) или "
+"изнад `max` вредности (ако је задата) биће пријављена грешка.  `opt` "
+"вредност интерактивни рутер користи као подразумевану ширину вода за мреже "
+"које одговарају услову правила.<br> |\n"
+"| `via_count` | min/max | Броји вије на свакој мрежи коју обухвата услов "
+"правила.  За сваку мрежу која има мање вија од `min` вредности (ако је "
+"задата) или више од `max` вредности (ако је задата) биће пријављена "
+"грешка.<br> |\n"
+"| `via_dangling` |  | Тражи вије које нису повезане или су повезане само на "
+"једном слоју.  Ово ограничење не прима min/opt/max вредност.  У комбинацији "
+"са клаузулом severity, може се користити да се такве вије дозволе или "
+"забране под различитим условима.<br> |\n"
+"| `via_diameter` | min/opt/max | Проверава пречник вија.  За сваку вију чији "
+"је пречник испод `min` вредности (ако је задата) или изнад `max` вредности "
+"(ако је задата) биће пријављена грешка.  `opt` вредност интерактивни рутер "
+"користи као подразумевани пречник вие за мреже које одговарају услову "
+"правила.<br> |\n"
+"| `zone_connection` | `solid`<br>`thermal_reliefs`<br>`none` | Задаје начин "
+"повезивања зоне и пада.<br> |\n"
+"\n"
+"\n"
 
 #: pcbnew/dialogs/panel_setup_rules_help_3items.h:2
 msgid ""
@@ -45779,6 +45976,15 @@ msgid ""
 "<br>\n"
 "\n"
 msgstr ""
+"### Ставке\n"
+"\n"
+" * `A` &nbsp;&nbsp; _прва (или једина) ставка која се проверава_\n"
+" * `B` &nbsp;&nbsp; _друга ставка која се проверава (за провере са два "
+"објекта)_\n"
+" * `L` &nbsp;&nbsp; _слој који се тренутно проверава_\n"
+"\n"
+"<br>\n"
+"\n"
 
 #: pcbnew/dialogs/panel_setup_rules_help_4severity_names.h:2
 msgid ""
@@ -45836,6 +46042,37 @@ msgid ""
 "<br><br>\n"
 "\n"
 msgstr ""
+"### Примери\n"
+"\n"
+"    (version 1)\n"
+"\n"
+"    (rule HV\n"
+"       (constraint clearance (min 1.5mm))\n"
+"       (condition \"A.hasNetclass('HV')\"))\n"
+"\n"
+"\n"
+"    (rule HV\n"
+"       (layer outer)\n"
+"       (constraint clearance (min 1.5mm))\n"
+"       (condition \"A.hasNetclass('HV')\"))\n"
+"\n"
+"\n"
+"    (rule HV_HV\n"
+"       # веће растојање између HV водова\n"
+"       (constraint clearance (min \"1.5mm + 2.0mm\"))\n"
+"       (condition \"A.hasNetclass('HV') && B.hasNetclass('HV')\"))\n"
+"\n"
+"\n"
+"    (rule HV_unshielded\n"
+"       (constraint clearance (min 2mm))\n"
+"       (condition \"A.hasNetclass('HV') && !A.enclosedByArea('Shield*')\"))\n"
+"\n"
+"\n"
+"    (rule heavy_thermals\n"
+"       (constraint thermal_spoke_width (min 0.5mm))\n"
+"       (condition \"A.hasNetclass('HV')\"))\n"
+"<br><br>\n"
+"\n"
 
 #: pcbnew/dialogs/panel_setup_rules_help_6notes.h:2
 msgid ""
@@ -45870,6 +46107,38 @@ msgid ""
 "<br><br><br>\n"
 "\n"
 msgstr ""
+"### Напомене\n"
+"\n"
+"Клаузула version мора бити прва клаузула.  Она означава верзију синтаксе "
+"датотеке, да би\n"
+"будући читачи правила могли да изврше аутоматско ажурирање.  Треба да буде\n"
+"постављена на „1“.\n"
+"\n"
+"Правила треба поређати по специфичности.  Касније правило има\n"
+"предност над ранијим; када се нађе правило које одговара,\n"
+"остала правила се више не проверавају.\n"
+"\n"
+"Користите Ctrl+/ да закоментаришете или откоментаришете ред(ове).\n"
+"\n"
+"### Графички уређивач правила\n"
+"\n"
+"Када се правила учитају у графички уређивач, ограничења се аутоматски\n"
+"мапирају на одговарајуће панеле за уређивање. Правило са више ограничења "
+"може\n"
+"бити подељено на више панела, од којих сваки приказује део његових "
+"ограничења.\n"
+"\n"
+"Прво се упарују панели са више ограничења, као Via Style (`via_diameter` + "
+"`hole_size`) и\n"
+"Differential Pair Routing (`track_width` + `diff_pair_gap`).\n"
+"Остало преузимају панели са једним ограничењем. Ограничења која се не могу "
+"мапирати\n"
+"појављују се у панелу Custom Rule.\n"
+"\n"
+"Правила која се не измене у графичком уређивачу при чувању задржавају своје\n"
+"оригинално форматирање текста.\n"
+"<br><br><br>\n"
+"\n"
 
 #: pcbnew/dialogs/panel_setup_rules_help_7properties.h:2
 msgid ""
@@ -46061,6 +46330,173 @@ msgid ""
 "\n"
 "\n"
 msgstr ""
+"### Функције у изразима\n"
+"\n"
+"Сви параметри функција подржавају просте џокере (`*` и `?`).\n"
+"\n"
+"\n"
+"```\n"
+"    A.enclosedByArea('<zone_name>')\n"
+"```\n"
+"> Тачно ако се цео `A` налази унутар контуре дате зоне.\n"
+"\n"
+"> Напомена: овај позив је потенцијално скупљи од `intersectsArea()`.\n"
+"Где је могуће, користите `intersectsArea()`.\n"
+"\n"
+"\n"
+"```\n"
+"    A.existsOnLayer('<layer_name>')\n"
+"```\n"
+"> Тачно ако `A` постоји на датом слоју.  Назив слоја може бити\n"
+"или назив додељен у „Подешавања плоче > Слојеви уређивача плоче“ или\n"
+"канонски назив (на пример `F.Cu`).\n"
+"\n"
+"> Напомена: ово враћа тачно ако је `A` на датом слоју, независно\n"
+"од тога да ли се правило уопште израчунава за тај слој.\n"
+"За то друго употребите клаузулу `(layer \"layer_name\")` у правилу.\n"
+"\n"
+"\n"
+"```\n"
+"    A.fromTo('x', 'y')\n"
+"```\n"
+"> Тачно ако објекат постоји на бакарној путањи између датих\n"
+"падова. `x` и `y` су пуна имена падова у дизајну, као што је\n"
+"`R1-Pad1`.\n"
+"\n"
+"\n"
+"```\n"
+"    A.getField('<field_name>')\n"
+"```\n"
+"> Вредност датог поља. Само отисци имају поља, па се вредност враћа само ако "
+"је\n"
+"`A` отисак.\n"
+"\n"
+"\n"
+"```\n"
+"    A.hasComponentClass('<component_class_name>')\n"
+"```\n"
+"> Тачно ако скуп класа компонената додељених објекту `A` садржи наведену\n"
+"класу компонената.\n"
+"\n"
+"\n"
+"```\n"
+"    A.hasNetclass('<netclass_name>')\n"
+"```\n"
+"> Тачно ако је објекту `A` додељена дата класа мреже, било изричитом ознаком "
+"класе мреже\n"
+"било доделом преко поклапања са обрасцем.\n"
+"\n"
+"\n"
+"```\n"
+"    A.inDiffPair('<net_name>')\n"
+"```\n"
+"> Тачно ако `A` има мрежу која је део наведеног диференцијалног пара.\n"
+"`<net_name>` је основно име диференцијалног пара.\n"
+"На пример, `inDiffPair('/CLK')` обухвата ставке на мрежама `/CLK_P` и `/"
+"CLK_N`.\n"
+"\n"
+"\n"
+"\n"
+"```\n"
+"    A.intersectsArea('<zone_name>')\n"
+"```\n"
+"> Тачно ако се било који део објекта `A` налази унутар контуре дате зоне.\n"
+"\n"
+"\n"
+"```\n"
+"    A.intersectsCourtyard('<footprint_identifier>')\n"
+"```\n"
+"> Тачно ако се било који део објекта `A` налази унутар главног дворишта "
+"датог отиска.\n"
+"\n"
+"\n"
+"```\n"
+"    A.intersectsFrontCourtyard('<footprint_identifier>')\n"
+"```\n"
+"> Тачно ако се било који део објекта `A` налази унутар предњег дворишта "
+"датог отиска.\n"
+"\n"
+"\n"
+"```\n"
+"    A.intersectsBackCourtyard('<footprint_identifier>')\n"
+"```\n"
+"> Тачно ако се било који део објекта `A` налази унутар задњег дворишта датог "
+"отиска.\n"
+"\n"
+"\n"
+"> Горе наведени `footprint_identifier` може бити једно од следећег:\n"
+"\n"
+"> 1. Ознака компоненте, која може садржати џокере `*` и `?`\n"
+"> 2. Идентификатор отиска у библиотеци, као `LibName:FootprintName`. У том "
+"случају\n"
+"   идентификатор мора садржати знак `:` који раздваја име библиотеке\n"
+"   од имена отиска, а оба имена могу садржати џокере.\n"
+"> 3. Класа компонената, у облику `${Class:ClassName}`.  Кључна реч `Class` "
+"није\n"
+"   осетљива на велика и мала слова, али називи класа компонената јесу.\n"
+"\n"
+"\n"
+"```\n"
+"    AB.isCoupledDiffPair()\n"
+"```\n"
+"> Тачно ако су `A` и `B` чланови истог диференцијалног пара.\n"
+"\n"
+"\n"
+"```\n"
+"    A.isMicroVia()\n"
+"```\n"
+"> Тачно ако је `A` микровиа.\n"
+"\n"
+"\n"
+"```\n"
+"    A.isBlindVia()\n"
+"```\n"
+"> Тачно ако је `A` слепа виа.\n"
+"\n"
+"\n"
+"```\n"
+"    A.isBuriedVia()\n"
+"```\n"
+"> Тачно ако је `A` закопана виа.\n"
+"\n"
+"\n"
+"```\n"
+"    A.isPlated()\n"
+"```\n"
+"> Тачно ако `A` има метализован отвор.\n"
+"\n"
+"\n"
+"```\n"
+"    A.memberOfGroup('<group_name>')\n"
+"```\n"
+"> Тачно ако је `A` члан дате групе\n"
+"Име може садржати џокере.\n"
+"Укључује и припадност угнежђеним групама.\n"
+"\n"
+"\n"
+"```\n"
+"    A.memberOfFootprint('<footprint_identifier>')\n"
+"```\n"
+"> Тачно ако је `A` члан датог отиска\n"
+"(на пример пад или графички облик дефинисан унутар тог отиска).\n"
+"Начини на које се задаје `footprint_identifier` описани су горе.\n"
+"\n"
+"\n"
+"```\n"
+"    A.memberOfSheet('<sheet_path>')\n"
+"```\n"
+"> Тачно ако је `A` члан датог листа шеме.\n"
+"Путања листа може садржати џокере.\n"
+"\n"
+"\n"
+"```\n"
+"    A.memberOfSheetOrChildren('<sheet_path>')\n"
+"```\n"
+"> Тачно ако је `A` члан датог листа шеме или било ког његовог подређеног "
+"хијерархијског листа.\n"
+"Путања листа може садржати џокере.\n"
+"\n"
+"\n"
 
 #: pcbnew/dialogs/panel_setup_rules_help_9more_examples.h:2
 msgid ""
@@ -46839,12 +47275,12 @@ msgstr "класа мреже '%s'"
 #: pcbnew/drc/drc_engine.cpp:350
 #, c-format
 msgid "netclass '%s' (diff pair)"
-msgstr ""
+msgstr "класа мреже '%s' (диференцијални пар)"
 
 #: pcbnew/drc/drc_engine.cpp:403 pcbnew/drc/drc_engine.cpp:420
-#, fuzzy, c-format
+#, c-format
 msgid "netclass '%s' (uvia)"
-msgstr "Изабери језик"
+msgstr "класа мреже '%s' (микровиа)"
 
 #: pcbnew/drc/drc_engine.cpp:473 pcbnew/drc/drc_engine.cpp:499
 #: pcbnew/drc/drc_engine.cpp:517 pcbnew/drc/drc_engine.cpp:538
@@ -47127,7 +47563,7 @@ msgstr "Слој ограничења се не поклапа."
 #: pcbnew/drc/drc_engine.cpp:1780
 #, c-format
 msgid "%s is not a drilled hole; rule ignored."
-msgstr ""
+msgstr "%s није бушени отвор; правило се занемарује."
 
 #: pcbnew/drc/drc_engine.cpp:1789
 msgid "Unconditional constraint applied."
@@ -47268,9 +47704,8 @@ msgid "Board edge clearance violation"
 msgstr "Кршење растојања од ивице плоче"
 
 #: pcbnew/drc/drc_item.cpp:85
-#, fuzzy
 msgid "Copper zones intersect"
-msgstr "Попуњавање зона"
+msgstr "Бакарне зоне се пресецају"
 
 #: pcbnew/drc/drc_item.cpp:89
 msgid "Isolated copper fill"
@@ -47762,7 +48197,7 @@ msgstr "(%s растојање %s; стварно < 0)"
 
 #: pcbnew/drc/drc_test_provider_copper_clearance.cpp:1261
 msgid "(intersecting zones must have distinct priorities)"
-msgstr ""
+msgstr "(зоне које се пресецају морају имати различите приоритете)"
 
 #: pcbnew/drc/drc_test_provider_courtyard_clearance.cpp:74
 msgid "Checking footprint courtyard definitions..."
@@ -48898,14 +49333,12 @@ msgid "Please select at least one option from %s list."
 msgstr "Изаберите најмање једну опцију са листе %s."
 
 #: pcbnew/drc/rule_editor/panel_drc_group_header.cpp:42
-#, fuzzy
 msgid "Rule type"
-msgstr "Додај поље"
+msgstr "Тип правила"
 
 #: pcbnew/drc/rule_editor/panel_drc_group_header.cpp:43
-#, fuzzy
 msgid "Rule name"
-msgstr "Преименуј"
+msgstr "Назив правила"
 
 #: pcbnew/drc/rule_editor/panel_drc_rule_editor.cpp:444
 msgid "Rule name must be unique."
@@ -49007,9 +49440,8 @@ msgstr "Извези Hyperlynx размештај"
 
 #: pcbnew/exporters/export_idf.cpp:657 pcbnew/exporters/export_idf.cpp:666
 #: pcbnew/exporters/export_idf.cpp:674
-#, fuzzy
 msgid "IDF Export Failed:\n"
-msgstr "Опције:"
+msgstr "IDF извоз није успео:\n"
 
 #: pcbnew/exporters/exporter_vrml.cpp:810
 msgid "VRML Export Failed: Could not add holes to contours."
@@ -49558,9 +49990,8 @@ msgid "Generate ODB++ Files"
 msgstr "Направи ODB++ датотеке"
 
 #: pcbnew/footprint.cpp:1728
-#, fuzzy
 msgid "Other"
-msgstr "Остали"
+msgstr "Остало"
 
 #: pcbnew/footprint.cpp:2189
 msgid "Footprint Name"
@@ -49736,28 +50167,27 @@ msgid "Editing %s from board.  Saving will update the board only."
 msgstr "Уређујете %s са плоче.  Чување ће ажурирати само плочу."
 
 #: pcbnew/footprint_edit_frame.cpp:659
-#, fuzzy, c-format
+#, c-format
 msgid "Open in library %s"
-msgstr "Креирање зона"
+msgstr "Отвори у библиотеци %s"
 
 #: pcbnew/footprint_edit_frame.cpp:683
-#, fuzzy, c-format
+#, c-format
 msgid "Editing footprint from read-only library %s."
-msgstr "Избриши поље"
+msgstr "Уређујете отисак из библиотеке %s која је само за читање."
 
 #: pcbnew/footprint_edit_frame.cpp:687
 msgid "Save as editable copy"
 msgstr "Сачувај као измењиву копију"
 
 #: pcbnew/footprint_edit_frame.cpp:1097
-#, fuzzy, c-format
+#, c-format
 msgid "[from %s]"
-msgstr "(од %s)"
+msgstr "[из %s]"
 
 #: pcbnew/footprint_edit_frame.cpp:1132
-#, fuzzy
 msgid "[no footprint loaded]"
-msgstr "Име симбола:"
+msgstr "[отисак није учитан]"
 
 #: pcbnew/footprint_edit_frame.cpp:1560
 msgid "No footprint selected."
@@ -49795,6 +50225,7 @@ msgid ""
 "Imported footprint '%s' has conflicting placed definitions; keeping the "
 "first."
 msgstr ""
+"Увезени отисак '%s' има конфликтне дефиниције постављања; задржава се прва."
 
 #: pcbnew/footprint_import_reconciler.cpp:270
 msgid "Cannot reconcile imported footprints: no KiCad footprint writer."
@@ -49825,9 +50256,8 @@ msgstr ""
 "пројекта."
 
 #: pcbnew/footprint_import_reconciler.cpp:393
-#, fuzzy
 msgid "Error saving project footprint library table."
-msgstr "Грешка: "
+msgstr "Грешка при чувању табеле библиотека отисака пројекта."
 
 #: pcbnew/footprint_info_impl.cpp:196
 msgid "Loading footprints..."
@@ -49984,18 +50414,17 @@ msgid "Footprint Wizard"
 msgstr "Чаробњак за отиске"
 
 #: pcbnew/footprint_wizard_frame.cpp:592
-#, fuzzy, c-format
+#, c-format
 msgid "ModView: 3D Viewer [%s]"
-msgstr "Избор 3D модела"
+msgstr "ModView: 3D прегледач [%s]"
 
 #: pcbnew/footprint_wizard_frame_functions.cpp:51
 msgid "no wizard selected"
 msgstr "није изабран ниједан чаробњак"
 
 #: pcbnew/footprint_wizard_frame_functions.cpp:103
-#, fuzzy
 msgid "Couldn't reload footprint wizard"
-msgstr "Отвори"
+msgstr "Није могуће поново учитати чаробњака за отиске"
 
 #: pcbnew/generate_footprint_info.cpp:45
 msgid "Documentation"
@@ -50248,6 +50677,8 @@ msgid ""
 "If checked, use the selected layer in this dialog\n"
 "If unchecked, use the Board Editor active layer"
 msgstr ""
+"Ако је означено, користи се слој изабран у овом дијалогу\n"
+"Ако није означено, користи се активни слој у уређивачу плоче"
 
 #: pcbnew/import_gfx/dialog_import_graphics_base.cpp:158
 msgid "Group imported items"
@@ -50281,7 +50712,7 @@ msgstr "Тренутни отисак је измењен.  Желите ли д
 
 #: pcbnew/kicad_clipboard.cpp:546
 msgid "Clipboard content is not KiCad compatible"
-msgstr ""
+msgstr "Садржај клипборда није компатибилан са KiCad-ом"
 
 #: pcbnew/load_select_footprint.cpp:300
 #, c-format
@@ -51228,133 +51659,133 @@ msgstr "PTH пад %s"
 msgid ""
 "(plated through holes normally have a copper pad on at least one outer layer)"
 msgstr ""
+"(метализовани отвори обично имају бакарни пад на најмање једном спољном "
+"слоју)"
 
 #: pcbnew/pad.cpp:2913
 msgid "('fiducial' pads are normally plated)"
-msgstr ""
+msgstr "(„реперни“ падови су обично метализовани)"
 
 #: pcbnew/pad.cpp:2917
 msgid "('testpoint' pads are normally plated)"
-msgstr ""
+msgstr "(падови типа „тестна тачка“ су обично метализовани)"
 
 #: pcbnew/pad.cpp:2920
 msgid "('heatsink' pads are normally plated)"
-msgstr ""
+msgstr "(падови типа „хладњак“ су обично метализовани)"
 
 #: pcbnew/pad.cpp:2923
 msgid "('castellated' pads are normally PTH)"
-msgstr ""
+msgstr "(„зупчасти“ падови су обично PTH)"
 
 #: pcbnew/pad.cpp:2926
 msgid "('BGA' property is for SMD pads)"
-msgstr ""
+msgstr "(својство „BGA“ је за SMD падове)"
 
 #: pcbnew/pad.cpp:2929
 msgid "('mechanical' pads are normally PTH)"
-msgstr ""
+msgstr "(„механички“ падови су обично PTH)"
 
 #: pcbnew/pad.cpp:2934
 msgid "('press-fit' pads are normally PTH with round holes)"
-msgstr ""
+msgstr "(падови „за утискивање“ су обично PTH са округлим отворима)"
 
 #: pcbnew/pad.cpp:2951
 msgid "(connector pads normally have no solder paste; use a SMD pad instead)"
-msgstr ""
+msgstr "(конекторски падови обично немају пасту за лемљење; користите SMD пад)"
 
 #: pcbnew/pad.cpp:2959
-#, fuzzy
 msgid "(SMD pad has a hole)"
-msgstr "Прикажи"
+msgstr "(SMD пад има отвор)"
 
 #: pcbnew/pad.cpp:2965
 msgid "(SMD pad has copper on both sides of the board)"
-msgstr ""
+msgstr "(SMD пад има бакар на обе стране плоче)"
 
 #: pcbnew/pad.cpp:2971 pcbnew/pad.cpp:2984
 msgid "(SMD pad has copper and mask layers on different sides of the board)"
-msgstr ""
+msgstr "(SMD пад има слојеве бакра и маске на различитим странама плоче)"
 
 #: pcbnew/pad.cpp:2976 pcbnew/pad.cpp:2989
 msgid "(SMD pad has copper and paste layers on different sides of the board)"
-msgstr ""
+msgstr "(SMD пад има слојеве бакра и пасте на различитим странама плоче)"
 
 #: pcbnew/pad.cpp:2995
-#, fuzzy
 msgid "(SMD pad has no outer layers)"
-msgstr "Сви бакарни слојеви"
+msgstr "(SMD пад нема спољне слојеве)"
 
 #: pcbnew/pad.cpp:3014
 msgid "(Pad must have a positive size)"
-msgstr ""
+msgstr "(Пад мора имати позитивну величину)"
 
 #: pcbnew/pad.cpp:3025
-#, fuzzy, c-format
+#, c-format
 msgid "(PTH pad hole size must be larger than %s)"
-msgstr "%s мора бити најмање %s."
+msgstr "(Величина отвора PTH пада мора бити већа од %s)"
 
 #: pcbnew/pad.cpp:3048
-#, fuzzy
 msgid "(PTH pad hole leaves no copper)"
-msgstr "Сви бакарни слојеви"
+msgstr "(Отвор PTH пада не оставља бакар)"
 
 #: pcbnew/pad.cpp:3058
-#, fuzzy
 msgid "(PTH pad hole not fully inside copper)"
-msgstr "Сви бакарни слојеви"
+msgstr "(Отвор PTH пада није потпуно унутар бакра)"
 
 #: pcbnew/pad.cpp:3065
-#, fuzzy
 msgid "(pad hole not inside pad shape)"
-msgstr "Сви бакарни слојеви"
+msgstr "(отвор пада није унутар облика пада)"
 
 #: pcbnew/pad.cpp:3070
 msgid "(negative local clearance values have no effect)"
-msgstr ""
+msgstr "(негативне вредности локалног растојања немају ефекта)"
 
 #: pcbnew/pad.cpp:3089
 msgid ""
 "(negative solder mask clearance is larger than some shape primitives; "
 "results may be surprising)"
 msgstr ""
+"(негативно растојање маске за лемљење је веће од неких примитива облика; "
+"резултат може бити неочекиван)"
 
 #: pcbnew/pad.cpp:3099
 msgid ""
 "(negative solder mask clearance is larger than pad; no solder mask will be "
 "generated)"
 msgstr ""
+"(негативно растојање маске за лемљење је веће од пада; маска за лемљење неће "
+"бити направљена)"
 
 #: pcbnew/pad.cpp:3118
 msgid ""
 "(negative solder paste margin is larger than pad; no solder paste mask will "
 "be generated)"
 msgstr ""
+"(негативна маргина пасте за лемљење је већа од пада; шаблон за пасту неће "
+"бити направљен)"
 
 #: pcbnew/pad.cpp:3125
 msgid "(negative corner radius is not allowed)"
-msgstr ""
+msgstr "(негативан радијус угла није дозвољен)"
 
 #: pcbnew/pad.cpp:3127
 msgid "(corner size will make pad circular)"
-msgstr ""
+msgstr "(ова величина угла ће пад учинити кружним)"
 
 #: pcbnew/pad.cpp:3132
-#, fuzzy
 msgid "(negative corner chamfer is not allowed)"
-msgstr "Учитавање  "
+msgstr "(негативно закошење угла није дозвољено)"
 
 #: pcbnew/pad.cpp:3134
-#, fuzzy
 msgid "(corner chamfer is too large)"
-msgstr "Учитавање  "
+msgstr "(закошење угла је превелико)"
 
 #: pcbnew/pad.cpp:3143
-#, fuzzy
 msgid "(trapezoid delta is too large)"
-msgstr "Учитавање  "
+msgstr "(делта трапеза је превелика)"
 
 #: pcbnew/pad.cpp:3153
 msgid "(custom pad shape must resolve to a single polygon)"
-msgstr ""
+msgstr "(прилагођени облик пада мора да се сведе на један полигон)"
 
 #: pcbnew/pad.cpp:3353
 msgid "Edge connector"
@@ -51701,9 +52132,9 @@ msgstr "Нова датотека плоче није сачувана"
 #, c-format
 msgid "%d WRL 3D model could not be matched to an equivalent STEP model."
 msgid_plural "%d WRL 3D models could not be matched to equivalent STEP models."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "%d WRL 3D модел није могао да се упари са одговарајућим STEP моделом."
+msgstr[1] "%d WRL 3D модела нису могла да се упаре са одговарајућим STEP моделима."
+msgstr[2] "%d WRL 3D модела није могло да се упари са одговарајућим STEP моделима."
 
 #: pcbnew/pcb_edit_frame.cpp:1939
 msgid "Show options"
@@ -51856,32 +52287,32 @@ msgstr "Allegro PCB датотеке"
 #: pcbnew/pcb_io/altium/altium_parser_pcb.cpp:240
 #, c-format
 msgid "Unknown mapping of the Altium layer '%s'."
-msgstr ""
+msgstr "Непознато мапирање Altium слоја '%s'."
 
 #: pcbnew/pcb_io/altium/altium_parser_pcb.cpp:302
-#, fuzzy, c-format
+#, c-format
 msgid "Unknown mapping of the Altium layer kind '%s'."
-msgstr "Непознат токен \"%s\""
+msgstr "Непознато мапирање врсте Altium слоја '%s'."
 
 #: pcbnew/pcb_io/altium/altium_parser_pcb.cpp:369
-#, fuzzy, c-format
+#, c-format
 msgid "Unknown Mode string: '%s'."
-msgstr "Непознат токен \"%s\""
+msgstr "Непознат текст за Mode: '%s'."
 
 #: pcbnew/pcb_io/altium/altium_parser_pcb.cpp:396
-#, fuzzy, c-format
+#, c-format
 msgid "Unknown Record name string: '%s'."
-msgstr "Непозната метода"
+msgstr "Непознат текст за назив записа: '%s'."
 
 #: pcbnew/pcb_io/altium/altium_parser_pcb.cpp:410
 #, c-format
 msgid "Unknown Extended Primitive Information type: '%s'."
-msgstr ""
+msgstr "Непознат тип проширених података о примитиву: '%s'."
 
 #: pcbnew/pcb_io/altium/altium_parser_pcb.cpp:1284
 #, c-format
 msgid "Pads6 stream has unexpected length for subrecord 6: %d."
-msgstr ""
+msgstr "Pads6 ток има неочекивану дужину за подзапис 6: %d."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:670
 #, c-format
@@ -52427,6 +52858,9 @@ msgid ""
 "supported in KiCad. Please review the imported pads as they may require "
 "manual correction."
 msgstr ""
+"CADSTAR дефиниција пада '%s' је сложени низ падова (pad stack), што KiCad не "
+"подржава. Прегледајте увезене падове јер ће можда бити потребна ручна "
+"исправка."
 
 #: pcbnew/pcb_io/cadstar/cadstar_pcb_archive_loader.cpp:1295
 #, c-format
@@ -52443,9 +52877,9 @@ msgid "The CADSTAR pad definition '%s' has import errors: %s"
 msgstr "CADSTAR дефиниција пада '%s' има грешке при увозу: %s"
 
 #: pcbnew/pcb_io/cadstar/cadstar_pcb_archive_loader.cpp:1342
-#, fuzzy, c-format
+#, c-format
 msgid "Unable to find pad index '%d' in footprint '%s'."
-msgstr "Немогуће пронаћи PDF посматрач за \"%s\""
+msgstr "Није могуће наћи индекс пада '%d' у отиску '%s'."
 
 #: pcbnew/pcb_io/cadstar/cadstar_pcb_archive_loader.cpp:1375
 #, c-format
@@ -52634,6 +53068,8 @@ msgid ""
 "The net '%s' references non-existent pad index '%d' in component '%s'. This "
 "has been ignored."
 msgstr ""
+"Мрежа '%s' упућује на непостојећи индекс пада '%d' у компоненти '%s'. "
+"Занемарено је."
 
 #: pcbnew/pcb_io/cadstar/cadstar_pcb_archive_loader.cpp:2474
 msgid "Text Variables could not be set as there is no project loaded."
@@ -52964,9 +53400,9 @@ msgstr ""
 "%zu."
 
 #: pcbnew/pcb_io/fabmaster/import_fabmaster.cpp:1758
-#, fuzzy, c-format
+#, c-format
 msgid "Unhandled graphic item '%s' in row %zu."
-msgstr "Непрепознат слој '%s'."
+msgstr "Необрађена графичка ставка '%s' у реду %zu."
 
 #: pcbnew/pcb_io/fabmaster/import_fabmaster.cpp:1803
 #: pcbnew/pcb_io/fabmaster/import_fabmaster.cpp:1817
@@ -53018,7 +53454,7 @@ msgstr ""
 #: pcbnew/pcb_io/fabmaster/import_fabmaster.cpp:3505
 #, c-format
 msgid "Unhandled shape type %d in polygon on layer %s, seq %d %d"
-msgstr ""
+msgstr "Необрађен тип облика %d у полигону на слоју %s, секв. %d %d"
 
 #: pcbnew/pcb_io/fabmaster/import_fabmaster.cpp:3684
 #, c-format
@@ -53157,9 +53593,9 @@ msgstr ""
 "неисправан."
 
 #: pcbnew/pcb_io/ipc2581/pcb_io_ipc2581.cpp:3534
-#, fuzzy, c-format
+#, c-format
 msgid "Exporting Layer %s, Net %s"
-msgstr "Унеси"
+msgstr "Извоз слоја %s, мрежа %s"
 
 #: pcbnew/pcb_io/ipc2581/pcb_io_ipc2581.cpp:3570
 msgid "Via uses unsupported padstack; omitted from drill data."
@@ -53283,9 +53719,9 @@ msgid "Footprint library '%s' is read only."
 msgstr "Библиотека отисака '%s' је само за читање."
 
 #: pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.cpp:204
-#, fuzzy, c-format
+#, c-format
 msgid "Warning in file '%s'"
-msgstr "Немогуће сачувати фајл %s."
+msgstr "Упозорење у датотеци '%s'"
 
 #: pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.cpp:1653
 #, c-format
@@ -53525,9 +53961,8 @@ msgstr ""
 "преименована у '%s'."
 
 #: pcbnew/pcb_io/odbpp/odb_entity.cpp:1270
-#, fuzzy
 msgid "Failed to add component data"
-msgstr "Попуњавање зона"
+msgstr "Додавање података о компоненти није успело"
 
 #: pcbnew/pcb_io/odbpp/pcb_io_odbpp.cpp:97
 msgid "Creating ODB++ Structure"
@@ -53600,9 +54035,9 @@ msgstr "Почетак увоза бинарне PADS плоче"
 
 #: pcbnew/pcb_io/pcad/pcad_pcb.cpp:48 pcbnew/pcb_io/pcad/pcad_pcb.cpp:59
 #: pcbnew/pcb_io/pcad/pcad_pcb.cpp:70
-#, fuzzy, c-format
+#, c-format
 msgid "Unknown PCad layer %u"
-msgstr "Непозната метода"
+msgstr "Непознат PCad слој %u"
 
 #: pcbnew/pcb_io/pcad/pcad_pcb.cpp:861
 msgid "KiCad only supports 32 signal layers."
@@ -54558,34 +54993,28 @@ msgid "Via Type"
 msgstr "Тип вие"
 
 #: pcbnew/pcb_track.cpp:3298
-#, fuzzy
 msgid "Front tenting"
-msgstr "Формат"
+msgstr "Покривање маском са предње стране"
 
 #: pcbnew/pcb_track.cpp:3300
-#, fuzzy
 msgid "Back tenting"
-msgstr "Прати ширину"
+msgstr "Покривање маском са задње стране"
 
 #: pcbnew/pcb_track.cpp:3302
-#, fuzzy
 msgid "Front covering"
-msgstr "Формат"
+msgstr "Прекривање са предње стране"
 
 #: pcbnew/pcb_track.cpp:3304
-#, fuzzy
 msgid "Back covering"
-msgstr "Прати ширину"
+msgstr "Прекривање са задње стране"
 
 #: pcbnew/pcb_track.cpp:3306
-#, fuzzy
 msgid "Front plugging"
-msgstr "Формат"
+msgstr "Запушавање са предње стране"
 
 #: pcbnew/pcb_track.cpp:3308
-#, fuzzy
 msgid "Back plugging"
-msgstr "Прати ширину"
+msgstr "Запушавање са задње стране"
 
 #: pcbnew/pcb_track.cpp:3310
 msgid "Capping"
@@ -54690,19 +55119,16 @@ msgid "Missing field name argument to %s."
 msgstr "Недостаје аргумент са називом поља за %s."
 
 #: pcbnew/pcbexpr_functions.cpp:1466
-#, fuzzy
 msgid "Missing netclass name argument to hasNetclass()"
-msgstr "Недостаје име или тип слоја."
+msgstr "Недостаје аргумент са називом класе мреже за hasNetclass()"
 
 #: pcbnew/pcbexpr_functions.cpp:1505
-#, fuzzy
 msgid "Missing netclass name argument to hasExactNetclass()"
-msgstr "Недостаје име или тип слоја."
+msgstr "Недостаје аргумент са називом класе мреже за hasExactNetclass()"
 
 #: pcbnew/pcbexpr_functions.cpp:1566
-#, fuzzy
 msgid "Missing component class name argument to hasComponentClass()"
-msgstr "Недостаје име или тип слоја."
+msgstr "Недостаје аргумент са називом класе компонената за hasComponentClass()"
 
 #: pcbnew/pcbnew.cpp:790 pcbnew/pcbnew.cpp:803
 msgid "Loading Footprint Libraries"
@@ -54865,9 +55291,9 @@ msgid "Board file was not updated\n"
 msgstr "Датотека плоче није ажурирана\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:2838
-#, fuzzy, c-format
+#, c-format
 msgid "Unable to determine file format for '%s'\n"
-msgstr "Попуњавање зона"
+msgstr "Није могуће одредити формат датотеке за '%s'\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:2847
 #, c-format
@@ -54885,9 +55311,8 @@ msgid "Importing '%s' using %s format...\n"
 msgstr "Увоз датотеке „%s“ у формату %s...\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:2887
-#, fuzzy
 msgid "Failed to load board\n"
-msgstr "Попуњавање зона"
+msgstr "Учитавање плоче није успело\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:2895
 #, c-format
@@ -54912,18 +55337,21 @@ msgstr "Исцртавање у HPGL више није подржано од в�
 msgid ""
 "Failed first phase initializing Python module '%s', through Python C API."
 msgstr ""
+"Прва фаза иницијализације Python модула '%s' преко Python C API-ја није "
+"успела."
 
 #: pcbnew/python/scripting/pcb_scripting_tool.cpp:108
 #: pcbnew/python/scripting/pcb_scripting_tool.cpp:121
-#, fuzzy
 msgid "Scripting init"
-msgstr "Претражи"
+msgstr "Иницијализација скриптовања"
 
 #: pcbnew/python/scripting/pcb_scripting_tool.cpp:119
 #, c-format
 msgid ""
 "Failed second phase initializing Python module '%s', through Python C API."
 msgstr ""
+"Друга фаза иницијализације Python модула '%s' преко Python C API-ја није "
+"успела."
 
 #: pcbnew/python/scripting/pcb_scripting_tool.cpp:221
 #: pcbnew/python/scripting/pcb_scripting_tool.cpp:238
@@ -54935,14 +55363,13 @@ msgstr "Није могуће отворити директоријум са п�
 #: pcbnew/python/scripting/pcb_scripting_tool.cpp:230
 #: pcbnew/python/scripting/pcb_scripting_tool.cpp:239
 #: pcbnew/python/scripting/pcb_scripting_tool.cpp:245
-#, fuzzy
 msgid "Plugin Directory"
-msgstr "Избриши"
+msgstr "Директоријум са прикључцима"
 
 #: pcbnew/python/scripting/pcb_scripting_tool.cpp:228
-#, fuzzy, c-format
+#, c-format
 msgid "The plugin directory '%s' does not exist.  Create it?"
-msgstr "\"%s\" већ постоји."
+msgstr "Директоријум са прикључцима '%s' не постоји.  Направити га?"
 
 #: pcbnew/python/scripting/pcb_scripting_tool.cpp:244
 #, c-format
@@ -54951,13 +55378,13 @@ msgstr "Није могуће креирати директоријум са п�
 
 #: pcbnew/python/scripting/pcbnew_action_plugins.cpp:83
 msgid "Exception on python action plugin code"
-msgstr ""
+msgstr "Изузетак у коду Python додатка за акције"
 
 #: pcbnew/python/scripting/pcbnew_action_plugins.cpp:139
 #: pcbnew/python/scripting/pcbnew_footprint_wizards.cpp:83
 #, c-format
 msgid "Method '%s' not found, or not callable"
-msgstr ""
+msgstr "Метод '%s' није пронађен или се не може позвати"
 
 #: pcbnew/python/scripting/pcbnew_action_plugins.cpp:140
 #: pcbnew/python/scripting/pcbnew_footprint_wizards.cpp:84
@@ -54965,18 +55392,17 @@ msgid "Unknown Method"
 msgstr "Непозната метода"
 
 #: pcbnew/python/scripting/pcbnew_action_plugins.cpp:379
-#, fuzzy
 msgid "Apply Action Script"
-msgstr "Помоћне апликације"
+msgstr "Примени скрипту акције"
 
 #: pcbnew/python/scripting/pcbnew_footprint_wizards.cpp:70
 msgid "Exception on python footprint wizard code"
-msgstr ""
+msgstr "Изузетак у коду Python чаробњака за отиске"
 
 #: pcbnew/python/scripting/pcbnew_scripting_helpers.cpp:226
-#, fuzzy, c-format
+#, c-format
 msgid "Error loading drawing sheet '%s': %s"
-msgstr "Грешка: "
+msgstr "Грешка у учитавању листа за цртеже '%s': %s"
 
 #: pcbnew/python/scripting/pcbnew_scripting_helpers.cpp:338
 #, c-format
@@ -55007,7 +55433,7 @@ msgstr ""
 #: pcbnew/router/pns_diff_pair_placer.cpp:605
 #, c-format
 msgid "Can't find a suitable starting point for coupled net \"%s\"."
-msgstr ""
+msgstr "Није могуће наћи одговарајућу почетну тачку за спрегнуту мрежу „%s“."
 
 #: pcbnew/router/pns_dp_meander_placer.cpp:91
 #: pcbnew/router/pns_meander_placer.cpp:70
@@ -56711,6 +57137,7 @@ msgstr "Топологије области правила се не покла�
 #, c-format
 msgid "Copy Rule Area contents failed between rule areas '%s' and '%s'."
 msgstr ""
+"Копирање садржаја области правила између области '%s' и '%s' није успело."
 
 #: pcbnew/tools/multichannel_tool.cpp:1006
 msgid "Target group does not have a group."
@@ -56718,9 +57145,8 @@ msgstr "Циљна група не припада ниједној групи."
 
 #: pcbnew/tools/multichannel_tool.cpp:1021
 #: pcbnew/tools/multichannel_tool.cpp:1094
-#, fuzzy
 msgid "Repeat layout"
-msgstr "Тијело"
+msgstr "Понови размештај"
 
 #: pcbnew/tools/multichannel_tool.cpp:1097
 #, c-format
@@ -56754,7 +57180,7 @@ msgstr ""
 #: pcbnew/tools/multichannel_tool.cpp:2278
 #, c-format
 msgid "Reference area total components: %d"
-msgstr ""
+msgstr "Укупно компонената у референтној области: %d"
 
 #: pcbnew/tools/multichannel_tool.cpp:2279
 #, c-format
@@ -56766,9 +57192,9 @@ msgstr ""
 "%s"
 
 #: pcbnew/tools/multichannel_tool.cpp:2282
-#, fuzzy, c-format
+#, c-format
 msgid "Target area total components: %d"
-msgstr "Попуњавање зона"
+msgstr "Укупно компонената у циљној области: %d"
 
 #: pcbnew/tools/multichannel_tool.cpp:2283
 #, c-format
@@ -56788,9 +57214,8 @@ msgstr ""
 "један хијерархијски лист (или ниједан), групу или класу компонената."
 
 #: pcbnew/tools/multichannel_tool.cpp:2567
-#, fuzzy
 msgid "Auto-generate placement rule areas"
-msgstr "Генериши Map фајл"
+msgstr "Аутоматски направи области правила за размештај"
 
 #: pcbnew/tools/pad_tool.cpp:163
 msgid "Paste Pad Properties"
@@ -57574,9 +57999,8 @@ msgid "Add Pad"
 msgstr "Додај пад"
 
 #: pcbnew/tools/pcb_actions.cpp:1164
-#, fuzzy
 msgid "Add a pad"
-msgstr "Додај"
+msgstr "Додај пад"
 
 #: pcbnew/tools/pcb_actions.cpp:1173
 msgid "Edit Pad as Graphic Shapes"
@@ -57598,13 +58022,12 @@ msgstr ""
 "Поново групише све графичке облике који се додирују у пад који се уређује"
 
 #: pcbnew/tools/pcb_actions.cpp:1188
-#, fuzzy
 msgid "Default Pad Properties..."
-msgstr "Залијепи"
+msgstr "Подразумевана својства пада..."
 
 #: pcbnew/tools/pcb_actions.cpp:1189
 msgid "Edit the pad properties used when creating new pads"
-msgstr ""
+msgstr "Уреди својства пада која се користе при прављењу нових падова"
 
 #: pcbnew/tools/pcb_actions.cpp:1200
 msgid "Reveal Plugin Folder in Finder"
@@ -57944,11 +58367,11 @@ msgstr "Укључи/искључи приказ ратснеста за иза�
 
 #: pcbnew/tools/pcb_actions.cpp:1653
 msgid "Scripting Console"
-msgstr ""
+msgstr "Конзола за скриптовање"
 
 #: pcbnew/tools/pcb_actions.cpp:1654
 msgid "Show the Python scripting console"
-msgstr ""
+msgstr "Прикажи Python конзолу за скриптовање"
 
 #: pcbnew/tools/pcb_actions.cpp:1670
 msgid "Show/hide the net inspector"
@@ -58705,7 +59128,7 @@ msgstr "Превлачење у режиму 45 степени"
 
 #: pcbnew/tools/pcb_actions.cpp:2736
 msgid "Drags the track segment while keeping connected tracks at 45 degrees."
-msgstr ""
+msgstr "Превлачи сегмент вода држећи повезане водове под 45 степени."
 
 #: pcbnew/tools/pcb_actions.cpp:2744
 msgid "Drag Free Angle"
@@ -58779,24 +59202,20 @@ msgid "Reset wizard parameters to default"
 msgstr "Врати параметре чаробњака на подразумеване"
 
 #: pcbnew/tools/pcb_actions.cpp:2850
-#, fuzzy
 msgid "Select previous wizard page"
-msgstr "Симбол"
+msgstr "Изабери претходну страницу чаробњака"
 
 #: pcbnew/tools/pcb_actions.cpp:2851
-#, fuzzy
 msgid "Select previous parameters page"
-msgstr "Симбол"
+msgstr "Изабери претходну страницу параметара"
 
 #: pcbnew/tools/pcb_actions.cpp:2857
-#, fuzzy
 msgid "Select next wizard page"
-msgstr "Тип:"
+msgstr "Изабери следећу страницу чаробњака"
 
 #: pcbnew/tools/pcb_actions.cpp:2858
-#, fuzzy
 msgid "Select next parameters page"
-msgstr "Тип:"
+msgstr "Изабери следећу страницу параметара"
 
 #: pcbnew/tools/pcb_actions.cpp:2864 pcbnew/tools/pcb_actions.cpp:2865
 msgid "Export footprint to editor"
@@ -58877,33 +59296,28 @@ msgid "Applying Design Block Layouts"
 msgstr "Примена размештаја блокова дизајна"
 
 #: pcbnew/tools/pcb_control.cpp:1577
-#, fuzzy
 msgid "design block is not in the loaded libraries"
-msgstr "Design block нема валидан ID у библиотеци."
+msgstr "блок дизајна није у учитаним библиотекама"
 
 #: pcbnew/tools/pcb_control.cpp:1583
-#, fuzzy
 msgid "design block has no saved PCB layout"
-msgstr "Симбол '%s' већ постоји у библиотеци '%s'"
+msgstr "блок дизајна нема сачуван размештај плоче"
 
 #: pcbnew/tools/pcb_control.cpp:1614
-#, fuzzy
 msgid "could not load the design block's layout"
-msgstr "Отвори"
+msgstr "није могуће учитати размештај блока дизајна"
 
 #: pcbnew/tools/pcb_control.cpp:1641
-#, fuzzy
 msgid "design block contains no items to apply"
-msgstr "Симбол '%s' већ постоји у библиотеци '%s'"
+msgstr "блок дизајна не садржи ставке за примену"
 
 #: pcbnew/tools/pcb_control.cpp:1691
 msgid "group is empty"
-msgstr ""
+msgstr "група је празна"
 
 #: pcbnew/tools/pcb_control.cpp:1743
-#, fuzzy
 msgid "layout copy failed"
-msgstr "Немогуће копирати датотеку \"%s\"."
+msgstr "копирање размештаја није успело"
 
 #: pcbnew/tools/pcb_control.cpp:1761
 #, c-format
@@ -58915,9 +59329,9 @@ msgid "Apply design block layout cancelled."
 msgstr "Примена размештаја блока дизајна је отказана."
 
 #: pcbnew/tools/pcb_control.cpp:1790
-#, fuzzy, c-format
+#, c-format
 msgid "Apply design block layout to %d group(s)"
-msgstr "Прекид"
+msgstr "Примени размештај блока дизајна на %d група"
 
 #: pcbnew/tools/pcb_control.cpp:1793
 msgid "Copied copper has no net assigned. Assign nets to connect it."
@@ -59297,9 +59711,8 @@ msgid "Type IV-a (plugged and tented bottom)"
 msgstr "Тип IV-a (запушена и прекривена маском са доње стране)"
 
 #: pcbnew/via_protection_ui_mixin.h:131
-#, fuzzy
 msgid "Type V (filled )"
-msgstr "Унесите текст филтера"
+msgstr "Тип V (испуњена )"
 
 #: pcbnew/via_protection_ui_mixin.h:132
 msgid "Type VI-a (filled and tented top)"
@@ -60536,20 +60949,19 @@ msgstr "термално повезивање за PTH"
 #: plugins/3d/vrml/vrml.cpp:239
 #, c-format
 msgid "[INFO] load failed: %s"
-msgstr ""
+msgstr "[INFO] учитавање није успело: %s"
 
 #: resources/linux/launchers/org.kicad.bitmap2component.desktop.in:5
 msgid "bitmap2component;Bitmap;Converter;"
 msgstr "Bitmap-у-компоненту;Bitmap;Конвертер;"
 
 #: resources/linux/launchers/org.kicad.bitmap2component.desktop.in:11
-#, fuzzy
 msgid "Bitmap to Component Converter"
-msgstr "компонента"
+msgstr "Конвертор битмапе у компоненту"
 
 #: resources/linux/launchers/org.kicad.bitmap2component.desktop.in:12
 msgid "Create a component from a bitmap for use with KiCad"
-msgstr ""
+msgstr "Направи компоненту од битмапе за употребу у KiCad-у"
 
 #: resources/linux/launchers/org.kicad.eeschema.desktop.in:10
 msgid "KiCad Schematic Editor (Standalone)"
@@ -60697,9 +61109,9 @@ msgid "Process could not be created"
 msgstr "Процес не може да се направи"
 
 #: scripting/python_scripting.cpp:367
-#, fuzzy, c-format
+#, c-format
 msgid "Could not create user scripting path %s."
-msgstr "Немогуће пронаћи %s пин '%s'."
+msgstr "Није могуће направити корисничку путању за скриптовање %s."
 
 #, fuzzy, c-format
 #~ msgid "Symbol '%s.asy' not found"
