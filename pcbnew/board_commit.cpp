@@ -456,6 +456,10 @@ void BOARD_COMMIT::Push( const wxString& aMessage, int aCommitFlags )
                     if( FOOTPRINT* parentFP = board->GetFirstFootprint() )
                         parentFP->Add( boardItem );
                 }
+                else if( FOOTPRINT* parentFP = boardItem->GetParentFootprint() )
+                {
+                    parentFP->Add( boardItem );
+                }
                 else
                 {
                     board->Add( boardItem, ADD_MODE::BULK_INSERT ); // handles connectivity
