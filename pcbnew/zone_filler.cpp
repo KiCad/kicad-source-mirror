@@ -632,10 +632,6 @@ bool ZONE_FILLER::Fill( const std::vector<ZONE*>& aZones, bool aCheck, wxWindow*
     // time.
     ADVANCED_CFG::GetCfg();
 
-    // Rebuild (from scratch, ignoring dirty flags) just in case. This really needs to be reliable.
-    connectivity->ClearRatsnest();
-    connectivity->Build( m_board, m_progressReporter );
-
     m_worstClearance = m_board->GetMaxClearanceValue();
 
     if( m_progressReporter )

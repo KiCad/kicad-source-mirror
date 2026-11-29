@@ -28,6 +28,7 @@
 #include <board_commit.h>
 #include <wx/log.h>
 #include <zone_filler.h>
+#include <tool/tool_manager.h>
 #include <board_design_settings.h>
 #include <drc/drc_engine.h>
 #include <pad.h>
@@ -4639,4 +4640,29 @@ BOOST_FIXTURE_TEST_CASE( RegressionSameNetTouchingZonesCorner, ZONE_FILL_TEST_FI
 
     BOOST_CHECK_MESSAGE( uncovered < 0.01,
                          wxString::Format( "%.4f mm^2 unfilled at the shared edge", uncovered ) );
+}
+
+
+
+// Filling one zone through an incremental commit must keep the ratsnest of every other net
+BOOST_FIXTURE_TEST_CASE( FillKeepsRatsnestOfUntouchedNets, ZONE_FILL_TEST_FIXTURE )
+{
+    KI_TEST::LoadBoard( m_settingsManager, "issue22267", m_board );
+    m_board->BuildConnectivity();
+
+    BOOST_REQUIRE( m_board->GetConnectivity()->GetUnconnectedCount( false ) > 0 );
+
+    TOOL_MANAGER toolMgr;
+    toolMgr.SetEnvironment( m_board.get(), nullptr, nullptr, nullptr, nullptr );
+
+    BOARD_COMMIT commit( &toolMgr, true, false );
+    ZONE_FILLER  filler( m_board.get(), &commit );
+
+    BOOST_REQUIRE( filler.Fill( { m_board->Zones().front() } ) );
+    commit.Push( wxT( "Fill" ), SKIP_UNDO | SKIP_SET_DIRTY | ZONE_FILL_OP );
+
+    unsigned incremental = m_board->GetConnectivity()->GetUnconnectedCount( false );
+
+    m_board->BuildConnectivity();
+    BOOST_CHECK_EQUAL( incremental, m_board->GetConnectivity()->GetUnconnectedCount( false ) );
 }
