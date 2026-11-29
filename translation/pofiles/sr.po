@@ -12,7 +12,7 @@ msgstr ""
 "Project-Id-Version: KiCad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-11-28 20:53+0000\n"
+"PO-Revision-Date: 2026-11-30 07:51+0000\n"
 "Last-Translator: Damjan <damjan_prerad@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Serbian <https://hosted.weblate.org/projects/kicad/master-"
 "source/sr/>\n"
@@ -14247,7 +14247,7 @@ msgstr "Кориснички дефинисано"
 
 #: common/page_info.cpp:60
 msgid "US Letter 8.5 x 11in"
-msgstr "US Letter 8.5 x 11in"
+msgstr "Америчко писмо 8,5 × 11 инча"
 
 #: common/page_info.cpp:61
 msgid "US Legal 8.5 x 14in"
@@ -14255,7 +14255,7 @@ msgstr "US Legal 8.5 x 14in"
 
 #: common/page_info.cpp:62
 msgid "US Ledger 11 x 17in"
-msgstr "US Ledger 11 x 17in"
+msgstr "Амерички табак 11 × 17 инча"
 
 #: common/paths.cpp:517
 #, c-format
@@ -17547,7 +17547,7 @@ msgid ""
 "Hierarchical label '%s' in root sheet cannot be connected to non-existent "
 "parent sheet"
 msgstr ""
-"Хијерархијска ознака „%s” на основном листу не може се повезати са "
+"Хијерархијска ознака „%s“ у коренском листу не може се повезати са "
 "непостојећим надређеним листом"
 
 #: eeschema/connection_graph.cpp:5185 eeschema/erc/erc.cpp:2445
@@ -42384,7 +42384,6 @@ msgid ""
 "%s"
 msgstr ""
 "Није могуће преузети URL %s\n"
-"\n"
 "%s"
 
 #: kicad/pcm/pcm_task_manager.cpp:192
