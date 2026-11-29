@@ -466,7 +466,17 @@ void TEARDROP_MANAGER::UpdateTeardrops( BOARD_COMMIT& aCommit,
     if( dirtyPadsAndVias )
         dirtyPadViaSet.insert( dirtyPadsAndVias->begin(), dirtyPadsAndVias->end() );
 
-    for( PCB_TRACK* track : m_board->Tracks() )
+    // Teardrops of different nets shrink to fit each other, so build them in an order no edit or
+    // reload can change
+    std::vector<PCB_TRACK*> tracks( m_board->Tracks().begin(), m_board->Tracks().end() );
+
+    std::sort( tracks.begin(), tracks.end(),
+               []( const PCB_TRACK* aLhs, const PCB_TRACK* aRhs )
+               {
+                   return aLhs->m_Uuid < aRhs->m_Uuid;
+               } );
+
+    for( PCB_TRACK* track : tracks )
     {
         if( ! ( track->Type() == PCB_TRACE_T || track->Type() == PCB_ARC_T ) )
             continue;
@@ -712,11 +722,17 @@ void TEARDROP_MANAGER::AddTeardropsOnTracks( BOARD_COMMIT& aCommit,
         if( sublist->size() <= 1 )  // We need at least 2 track segments
             continue;
 
-        // The sort function to sort by increasing track widths
+        // The sort function to sort by increasing track widths.  Unconnected copper has no net to
+        // tell its conductors apart, so equal widths still compete and need a stable order
         struct
         {
             bool operator()(PCB_TRACK* a, PCB_TRACK* b) const
-                { return a->GetWidth() < b->GetWidth(); }
+            {
+                if( a->GetWidth() != b->GetWidth() )
+                    return a->GetWidth() < b->GetWidth();
+
+                return a->m_Uuid < b->m_Uuid;
+            }
         } compareLess;
 
         std::sort( sublist->begin(), sublist->end(), compareLess );

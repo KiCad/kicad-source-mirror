@@ -29,11 +29,15 @@
 #include <board_design_settings.h>
 #include <footprint.h>
 #include <pad.h>
+#include <pcb_track.h>
 #include <zone.h>
 #include <settings/settings_manager.h>
 #include <geometry/shape_poly_set.h>
 #include <teardrop/teardrop.h>
 #include <tool/tool_manager.h>
+
+#include <map>
+#include <vector>
 
 
 /**
@@ -100,4 +104,54 @@ BOOST_AUTO_TEST_CASE( NoTeardropOnZoneConnectedThermalPad )
     }
 
     BOOST_CHECK_EQUAL( teardropsOnPad, 0 );
+}
+
+
+// Teardrops of different nets fit around each other, so the result must not follow the order
+// the tracks were added in
+BOOST_AUTO_TEST_CASE( TeardropsIgnoreTrackOrder )
+{
+    SETTINGS_MANAGER       settingsManager;
+    std::unique_ptr<BOARD> board;
+
+    KI_TEST::LoadBoard( settingsManager, "issue11814", board );
+    board->BuildConnectivity();
+
+    TOOL_MANAGER toolMgr;
+    toolMgr.SetEnvironment( board.get(), nullptr, nullptr, nullptr, nullptr );
+
+    auto rebuild =
+            [&]()
+            {
+                BOARD_COMMIT     commit( &toolMgr, false, false );
+                TEARDROP_MANAGER teardropMgr( board.get(), &toolMgr );
+
+                teardropMgr.UpdateTeardrops( commit, nullptr, nullptr, true );
+                commit.Push( wxT( "Add teardrops" ), SKIP_UNDO | SKIP_SET_DIRTY );
+
+                std::map<KIID, std::vector<VECTOR2I>> outlines;
+
+                for( ZONE* zone : board->Zones() )
+                {
+                    if( zone->IsTeardropArea() && zone->Outline()->OutlineCount() > 0 )
+                        outlines[zone->m_Uuid] = zone->Outline()->COutline( 0 ).CPoints();
+                }
+
+                return outlines;
+            };
+
+    std::map<KIID, std::vector<VECTOR2I>> before = rebuild();
+    BOOST_REQUIRE( !before.empty() );
+
+    std::vector<PCB_TRACK*> tracks( board->Tracks().begin(), board->Tracks().end() );
+
+    for( PCB_TRACK* track : tracks )
+        board->Remove( track );
+
+    for( auto it = tracks.rbegin(); it != tracks.rend(); ++it )
+        board->Add( *it, ADD_MODE::APPEND );
+
+    board->BuildConnectivity();
+
+    BOOST_CHECK( rebuild() == before );
 }

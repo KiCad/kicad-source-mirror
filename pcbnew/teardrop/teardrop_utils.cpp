@@ -558,8 +558,12 @@ PCB_TRACK* TEARDROP_MANAGER::findTouchingTrack( EDA_ITEM_FLAGS& aMatchType, PCB_
                         double previous_len = candidate->GetLength();
                         double curr_len = curr_track->GetLength();
 
-                        if( previous_len >= curr_len )
+                        // A tie would otherwise go to the R-tree's insertion order
+                        if( previous_len > curr_len
+                            || ( previous_len == curr_len && candidate->m_Uuid < curr_track->m_Uuid ) )
+                        {
                             return true;
+                        }
                     }
 
                     aMatchType = match;
