@@ -1,11 +1,12 @@
 # Seth Hillbrand <seth@kipro-pcb.com>, 2026.
+# Dominik M <dominik11@users.noreply.hosted.weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: KiCad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-03-13 19:57+0000\n"
-"Last-Translator: Seth Hillbrand <seth@kipro-pcb.com>\n"
+"PO-Revision-Date: 2026-11-30 07:52+0000\n"
+"Last-Translator: Dominik M <dominik11@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Croatian <https://hosted.weblate.org/projects/kicad/master-"
 "source/hr/>\n"
 "Language: hr\n"
@@ -14,103 +15,107 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
-"X-Generator: Weblate 5.17-dev\n"
+"X-Generator: Weblate 2026.12.dev0\n"
 
 #: 3d-viewer/3d_cache/3d_plugin_manager.cpp:54
 #: common/dialogs/panel_embedded_files.cpp:379
 #: common/properties/pg_editors.cpp:644
 #: common/widgets/grid_text_button_helpers.cpp:301
 msgid "All Files"
-msgstr ""
+msgstr "Svi Dokumenti"
 
 #: 3d-viewer/3d_canvas/board_adapter.cpp:400
 msgid "Build board outline"
-msgstr ""
+msgstr "Izradi obrub ploče"
 
 #: 3d-viewer/3d_canvas/board_adapter.cpp:640
 msgid "Create layers"
-msgstr ""
+msgstr "Napravi slojeve"
 
 #: 3d-viewer/3d_canvas/board_adapter.cpp:1126
 msgid "No footprint loaded."
-msgstr ""
+msgstr "Nije učitan fizički otisak komponente."
 
 #: 3d-viewer/3d_canvas/board_adapter.cpp:1141
 msgid ""
 "Footprint outline is missing or malformed. Run Footprint Checker for a full "
 "analysis."
 msgstr ""
+"Silueta komponente je nepravilno oblikovana ili nedostaje. Pokreni Provjera "
+"Otiska za punu analizu."
 
 #: 3d-viewer/3d_canvas/board_adapter.cpp:1150
 msgid "Board outline is missing or malformed. Run DRC for a full analysis."
 msgstr ""
+"Silueta ploče je nepravilno oblikovana ili nedostaje. Pokreni DRC za punu "
+"analizu."
 
 #: 3d-viewer/3d_canvas/create_layer_items.cpp:382
 msgid "Create tracks and vias"
-msgstr ""
+msgstr "Napravi staze i spojne prolaze"
 
 #: 3d-viewer/3d_canvas/create_layer_items.cpp:1324
 msgid "Create zones"
-msgstr ""
+msgstr "Napravi zone"
 
 #: 3d-viewer/3d_canvas/create_layer_items.cpp:1439
 msgid "Build Tech layers"
-msgstr ""
+msgstr "Napravi Tech slojeve"
 
 #: 3d-viewer/3d_canvas/create_layer_items.cpp:1523
 #, c-format
 msgid "Build Tech layer %d"
-msgstr ""
+msgstr "Napravi Tech slojeve %d"
 
 #: 3d-viewer/3d_canvas/create_layer_items.cpp:1832
 msgid "Simplifying copper layer polygons"
-msgstr ""
+msgstr "Pojednostavi poligone bakrenih slojeva"
 
 #: 3d-viewer/3d_canvas/create_layer_items.cpp:1837
 msgid "Calculating plated copper"
-msgstr ""
+msgstr "Kalkulacija prevlake bakra"
 
 #: 3d-viewer/3d_canvas/create_layer_items.cpp:1890
 #, c-format
 msgid "Simplifying %d copper layers"
-msgstr ""
+msgstr "Pojednostavljivanje %d bakrenih slojeva"
 
 #: 3d-viewer/3d_canvas/create_layer_items.cpp:1934
 msgid "Simplify holes contours"
-msgstr ""
+msgstr "Pojednostavi konture rupa"
 
 #: 3d-viewer/3d_canvas/create_layer_items.cpp:1957
 msgid "Build BVH for holes and vias"
-msgstr ""
+msgstr "Napravi BVH za rupe i spojne prolaze"
 
 #: 3d-viewer/3d_canvas/eda_3d_canvas.cpp:487
 #: 3d-viewer/3d_canvas/eda_3d_canvas.cpp:710
 msgid "OpenGL context creation error"
-msgstr ""
+msgstr "OpenGL greška pri stvaranju konteksta"
 
 #: 3d-viewer/3d_canvas/eda_3d_canvas.cpp:518
 msgid "Your OpenGL version is not supported. Minimum required is 1.5."
-msgstr ""
+msgstr "Vaša verzija OpenGL nije podržana. Minimalna potrevna verzija je 1.5."
 
 #: 3d-viewer/3d_canvas/eda_3d_canvas.cpp:638
 #, c-format
 msgid "Last render time %.0f ms"
-msgstr ""
+msgstr "Prethodno vrijeme učitavanja prikaza je %.0f ms"
 
 #: 3d-viewer/3d_canvas/eda_3d_canvas.cpp:878
 #, c-format
 msgid "OpenGL error during off-screen rendering: 0x%04X\n"
-msgstr ""
+msgstr "OpenGL greška tijekom učitavanja prikaza: 0x%04X\n"
 
 #: 3d-viewer/3d_canvas/eda_3d_canvas.cpp:1052
 #, c-format
 msgid "Net %s\tNet class %s"
-msgstr ""
+msgstr "Mreža %s\tKlasa mreže %s"
 
 #: 3d-viewer/3d_canvas/eda_3d_canvas.cpp:1076
 #, c-format
 msgid "Pad %s\t"
-msgstr ""
+msgstr "Oznaka %s\t"
 
 #: 3d-viewer/3d_canvas/eda_3d_canvas.cpp:1107
 #, c-format
@@ -120,39 +125,39 @@ msgstr ""
 #: 3d-viewer/3d_canvas/eda_3d_canvas.cpp:1109
 #, c-format
 msgid "Zone %s\t"
-msgstr ""
+msgstr "Zona %s\t"
 
 #: 3d-viewer/3d_rendering/opengl/create_scene.cpp:865
 msgid "Load OpenGL: board"
-msgstr ""
+msgstr "Učitaj OpenGL: ploča"
 
 #: 3d-viewer/3d_rendering/opengl/create_scene.cpp:928
 msgid "Load OpenGL: holes and vias"
-msgstr ""
+msgstr "Učitaj OpenGL: rupe i spojne prolaze"
 
 #: 3d-viewer/3d_rendering/opengl/create_scene.cpp:989
 msgid "Load OpenGL: layers"
-msgstr ""
+msgstr "Učitaj OpenGL: slojeve"
 
 #: 3d-viewer/3d_rendering/opengl/create_scene.cpp:1003
 #, c-format
 msgid "Load OpenGL layer %s"
-msgstr ""
+msgstr "Učitaj OpenGL sloj %s"
 
 #: 3d-viewer/3d_rendering/opengl/create_scene.cpp:1127
 #: 3d-viewer/3d_rendering/raytracing/create_scene.cpp:929
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:3312
 msgid "Loading 3D models..."
-msgstr ""
+msgstr "Učitavam 3D modele..."
 
 #: 3d-viewer/3d_rendering/opengl/create_scene.cpp:1156
 #, c-format
 msgid "Load completed in %.3f s"
-msgstr ""
+msgstr "Učitavanje završeno u %.3f s"
 
 #: 3d-viewer/3d_rendering/opengl/create_scene.cpp:1229
 msgid "Stopping background load..."
-msgstr ""
+msgstr "Zaustavljam pozadinsko učitavanje..."
 
 #: 3d-viewer/3d_rendering/opengl/create_scene.cpp:1931
 #: eeschema/libraries/legacy_symbol_library.cpp:515
@@ -176,13 +181,13 @@ msgstr ""
 #: pcbnew/pcb_io/target3001/pcb_io_target3001.cpp:57
 #, c-format
 msgid "Loading %s..."
-msgstr ""
+msgstr "Učitavam %s..."
 
 #: 3d-viewer/3d_rendering/opengl/render_3d_opengl.cpp:561
 #: 3d-viewer/3d_rendering/raytracing/render_3d_raytrace_gl.cpp:106
 #: 3d-viewer/3d_rendering/raytracing/render_3d_raytrace_ram.cpp:94
 msgid "Loading..."
-msgstr ""
+msgstr "Učitavam..."
 
 #: 3d-viewer/3d_rendering/raytracing/create_scene.cpp:443
 msgid "Building hit-test scene..."
