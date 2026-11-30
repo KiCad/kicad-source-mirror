@@ -53,13 +53,27 @@ PANEL_DISPLAY_OPTIONS::~PANEL_DISPLAY_OPTIONS()
 }
 
 
+PCB_VIEWERS_SETTINGS_BASE* PANEL_DISPLAY_OPTIONS::viewerSettings() const
+{
+    if( m_isPCBEdit )
+        return GetAppSettings<PCBNEW_SETTINGS>( "pcbnew" );
+
+    return GetAppSettings<FOOTPRINT_EDITOR_SETTINGS>( "fpedit" );
+}
+
+
+void PANEL_DISPLAY_OPTIONS::loadPadSettings( PCB_VIEWERS_SETTINGS_BASE* aCfg )
+{
+    m_OptDisplayPadClearence->SetValue( aCfg->m_ViewersDisplay.m_PadClearance );
+    m_OptUseViaColorForNormalTHPadstacks->SetValue( aCfg->m_ViewersDisplay.m_UseViaColorForNormalTHPadstacks );
+}
+
+
 void PANEL_DISPLAY_OPTIONS::loadPCBSettings( PCBNEW_SETTINGS* aCfg )
 {
     int i = UTIL::GetConfigForVal( clearanceModeMap, aCfg->m_Display.m_TrackClearance );
     m_OptDisplayTracksClearance->SetSelection( i );
 
-    m_OptDisplayPadClearence->SetValue( aCfg->m_Display.m_PadClearance );
-    m_OptUseViaColorForNormalTHPadstacks->SetValue( aCfg->m_Display.m_UseViaColorForNormalTHPadstacks );
     m_OptDisplayPadNumber->SetValue( aCfg->m_ViewersDisplay.m_DisplayPadNumbers );
     m_ShowNetNamesOption->SetSelection( aCfg->m_Display.m_NetNames );
     m_checkForceShowFieldsWhenFPSelected->SetValue( aCfg->m_Display.m_ForceShowFieldsWhenFPSelected );
@@ -77,6 +91,9 @@ bool PANEL_DISPLAY_OPTIONS::TransferDataToWindow()
     if( m_isPCBEdit )
         loadPCBSettings( GetAppSettings<PCBNEW_SETTINGS>( "pcbnew" ) );
 
+    if( PCB_VIEWERS_SETTINGS_BASE* cfg = viewerSettings() )
+        loadPadSettings( cfg );
+
     m_galOptsPanel->TransferDataToWindow();
 
     return true;
@@ -90,6 +107,12 @@ bool PANEL_DISPLAY_OPTIONS::TransferDataFromWindow()
 {
     m_galOptsPanel->TransferDataFromWindow();
 
+    if( PCB_VIEWERS_SETTINGS_BASE* cfg = viewerSettings() )
+    {
+        cfg->m_ViewersDisplay.m_PadClearance = m_OptDisplayPadClearence->GetValue();
+        cfg->m_ViewersDisplay.m_UseViaColorForNormalTHPadstacks = m_OptUseViaColorForNormalTHPadstacks->GetValue();
+    }
+
     if( m_isPCBEdit )
     {
         if( PCBNEW_SETTINGS* cfg = GetAppSettings<PCBNEW_SETTINGS>( "pcbnew" ) )
@@ -97,8 +120,6 @@ bool PANEL_DISPLAY_OPTIONS::TransferDataFromWindow()
             int i = m_OptDisplayTracksClearance->GetSelection();
             cfg->m_Display.m_TrackClearance = UTIL::GetValFromConfig( clearanceModeMap, i );
 
-            cfg->m_Display.m_PadClearance = m_OptDisplayPadClearence->GetValue();
-            cfg->m_Display.m_UseViaColorForNormalTHPadstacks = m_OptUseViaColorForNormalTHPadstacks->GetValue();
             cfg->m_ViewersDisplay.m_DisplayPadNumbers = m_OptDisplayPadNumber->GetValue();
             cfg->m_Display.m_NetNames = m_ShowNetNamesOption->GetSelection();
             cfg->m_Display.m_ForceShowFieldsWhenFPSelected = m_checkForceShowFieldsWhenFPSelected->GetValue();
@@ -123,6 +144,7 @@ void PANEL_DISPLAY_OPTIONS::ResetPanel()
         cfg.Load(); // Loading without a file will init to defaults
 
         loadPCBSettings( &cfg );
+        loadPadSettings( &cfg );
         m_galOptsPanel->ResetPanel( &cfg );
     }
     else
@@ -130,6 +152,7 @@ void PANEL_DISPLAY_OPTIONS::ResetPanel()
         FOOTPRINT_EDITOR_SETTINGS cfg;
         cfg.Load(); // Loading without a file will init to defaults
 
+        loadPadSettings( &cfg );
         m_galOptsPanel->ResetPanel( &cfg );
     }
 }

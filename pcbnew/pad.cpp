@@ -66,8 +66,6 @@
 #include <macros.h>
 #include <magic_enum.hpp>
 #include <drc/drc_item.h>
-#include "kiface_base.h"
-#include "pcbnew_settings.h"
 
 #include <pcb_group.h>
 #include <gal/graphics_abstraction_layer.h>
@@ -2518,15 +2516,12 @@ const BOX2I PAD::ViewBBox() const
                 solderPasteMargin.y = std::max( solderPasteMargin.y, layerMargin.y );
             } );
 
-    BOX2I    bbox              = GetBoundingBox();
-    int      clearance                                 = 0;
+    BOX2I bbox = GetBoundingBox();
+    int   clearance = 0;
 
-    // If we're drawing clearance lines then get the biggest possible clearance
-    if( PCBNEW_SETTINGS* cfg = dynamic_cast<PCBNEW_SETTINGS*>( Kiface().KifaceSettings() ) )
-    {
-        if( cfg && cfg->m_Display.m_PadClearance && GetBoard() )
-            clearance = GetBoard()->GetMaxClearanceValue();
-    }
+    // The box is captured when the pad enters the view, so it cannot follow a display preference
+    if( GetBoard() )
+        clearance = GetBoard()->GetMaxClearanceValue();
 
     // Look for the biggest possible bounding box
     int xMargin = std::max( solderMaskMargin, solderPasteMargin.x ) + clearance;

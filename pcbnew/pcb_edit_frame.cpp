@@ -1685,7 +1685,7 @@ void PCB_EDIT_FRAME::ShowBoardSetupDialog( const wxString& aInitialPage, wxWindo
 
                     if( item->Type() == PCB_PAD_T )
                     {
-                        if( settings->m_Display.m_PadClearance )
+                        if( settings->m_ViewersDisplay.m_PadClearance )
                             flags |= KIGFX::REPAINT;
                     }
 
