@@ -22,7 +22,7 @@
     "boost-uuid",
     "cairo",
     {
-      "name": "wxwidgets-33",
+      "name": "wxwidgets-34",
       "features": [ "webview" ]
     },
     "curl",
@@ -77,8 +77,8 @@
       "$comment": "Pinned due to bad vcpkg port updating to a non-real version"
     },
     {
-      "name": "wxwidgets-33",
-      "version": "3.3.4#0"
+      "name": "wxwidgets-34",
+      "version": "3.4.0-rc1#0"
     },
     {
       "name": "ngspice",
