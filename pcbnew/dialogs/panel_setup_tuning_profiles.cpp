@@ -29,14 +29,15 @@
 #include <widgets/paged_dialog.h>
 
 PANEL_SETUP_TUNING_PROFILES::PANEL_SETUP_TUNING_PROFILES( wxWindow* aParentWindow, PCB_EDIT_FRAME* aFrame,
-                                                          BOARD* aBoard,
+                                                          BOARD*                           aBoard,
                                                           std::shared_ptr<TUNING_PROFILES> aTimeDomainParameters ) :
         PANEL_SETUP_TUNING_PROFILES_BASE( aParentWindow ),
         m_tuningProfileParameters( std::move( aTimeDomainParameters ) ),
         m_dlg( dynamic_cast<DIALOG_SHIM*>( aParentWindow ) ),
         m_frame( aFrame ),
         m_board( aFrame->GetBoard() ),
-        m_unitsProvider( std::make_unique<UNITS_PROVIDER>( pcbIUScale, m_frame->GetUserUnits() ) )
+        m_unitsProvider( std::make_unique<UNITS_PROVIDER>( pcbIUScale, m_frame->GetUserUnits() ) ),
+        m_numCopperLayers( m_board->GetCopperLayerCount() )
 {
     Freeze();
 
@@ -57,7 +58,7 @@ PANEL_SETUP_TUNING_PROFILES::~PANEL_SETUP_TUNING_PROFILES()
 bool PANEL_SETUP_TUNING_PROFILES::TransferDataToWindow()
 {
     m_tuningProfiles->DeleteAllPages();
-    SyncCopperLayers( m_board->GetCopperLayerCount() );
+    SyncCopperLayers( m_numCopperLayers );
 
     const std::vector<TUNING_PROFILE>& tuningProfiles = m_tuningProfileParameters->GetTuningProfiles();
 
@@ -94,6 +95,7 @@ bool PANEL_SETUP_TUNING_PROFILES::TransferDataFromWindow()
 
 void PANEL_SETUP_TUNING_PROFILES::SyncCopperLayers( const int aNumCopperLayers )
 {
+    m_numCopperLayers = aNumCopperLayers;
     m_prevLayerNamesToIDs = m_layerNamesToIDs;
     m_copperLayerIdsToIndex.clear();
     m_copperIndexToLayerId.clear();
@@ -112,7 +114,7 @@ void PANEL_SETUP_TUNING_PROFILES::SyncCopperLayers( const int aNumCopperLayers )
         ++layerIdx;
     }
 
-    if( m_prevLayerNamesToIDs.empty() )
+    if( m_tuningProfiles->GetPageCount() == 0 )
         m_prevLayerNamesToIDs = m_layerNamesToIDs;
 
     for( size_t i = 0; i < m_tuningProfiles->GetPageCount(); ++i )
@@ -170,11 +172,13 @@ void PANEL_SETUP_TUNING_PROFILES::UpdateProfileName( PANEL_SETUP_TUNING_PROFILE_
 }
 
 
-void PANEL_SETUP_TUNING_PROFILES::ImportSettingsFrom( const std::shared_ptr<TUNING_PROFILES>& aOtherParameters )
+void PANEL_SETUP_TUNING_PROFILES::ImportSettingsFrom( const std::shared_ptr<TUNING_PROFILES>& aOtherParameters,
+                                                      const int                               aNumCopperLayers )
 {
     std::shared_ptr<TUNING_PROFILES> savedSettings = m_tuningProfileParameters;
 
     m_tuningProfileParameters = aOtherParameters;
+    m_numCopperLayers = aNumCopperLayers;
     TransferDataToWindow();
 
     m_tuningProfileParameters = std::move( savedSettings );

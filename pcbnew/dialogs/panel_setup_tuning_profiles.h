@@ -58,7 +58,7 @@ public:
     std::map<wxString, wxString> TakeProfileRenames();
 
     /// Load configuration from the given settings object
-    void ImportSettingsFrom( const std::shared_ptr<TUNING_PROFILES>& aOtherParameters );
+    void ImportSettingsFrom( const std::shared_ptr<TUNING_PROFILES>& aOtherParameters, int aNumCopperLayers );
 
     /// Adds a new tuning profile entry to the tuning profile grid
     void OnAddTuningProfileClick( wxCommandEvent& event ) override;
@@ -86,6 +86,8 @@ private:
     BOARD* m_board;
 
     std::unique_ptr<UNITS_PROVIDER> m_unitsProvider;
+
+    int m_numCopperLayers;
 
     // Layer / index lookups
     std::map<PCB_LAYER_ID, int> m_copperLayerIdsToIndex;

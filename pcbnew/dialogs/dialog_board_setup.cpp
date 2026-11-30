@@ -898,8 +898,9 @@ void DIALOG_BOARD_SETUP::onAuxiliaryAction( wxCommandEvent& aEvent )
         {
             PROJECT_FILE& otherProjectFile = otherPrj->GetProjectFile();
 
-            RESOLVE_PAGE( PANEL_SETUP_TUNING_PROFILES,
-                          m_tuningProfilesPage )->ImportSettingsFrom( otherProjectFile.TuningProfileParameters() );
+            RESOLVE_PAGE( PANEL_SETUP_TUNING_PROFILES, m_tuningProfilesPage )
+                    ->ImportSettingsFrom( otherProjectFile.TuningProfileParameters(),
+                                          m_physicalStackup->GetCopperLayerCount() );
         }
 
     }
