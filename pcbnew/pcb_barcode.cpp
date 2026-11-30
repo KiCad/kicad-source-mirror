@@ -405,7 +405,7 @@ void PCB_BARCODE::AssembleBarcode() const
 
     m_cache->poly.Fracture();
 
-    if( IsKnockout() )
+    if( IsKnockout() && m_cache->poly.OutlineCount() > 0 )
     {
         // Enforce minimum margin: at least 10% of the smallest side of the barcode, rounded up
         // to the nearest 0.1 mm. Use this as a lower bound for both axes.
@@ -544,7 +544,10 @@ void PCB_BARCODE::ComputeBarcode() const
     unsigned char* dataPtr = reinterpret_cast<unsigned char*>( utf8Text.data() );
 
     if( text.empty() )
+    {
+        m_cache->lastError = _( "The barcode text is empty. Enter the text to encode." );
         return;
+    }
 
     if( ( m_kind == BARCODE_T::QR_CODE || m_kind == BARCODE_T::DATA_MATRIX ) && !text.IsAscii() )
     {

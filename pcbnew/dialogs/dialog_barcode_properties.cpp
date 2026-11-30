@@ -238,9 +238,10 @@ bool DIALOG_BARCODE_PROPERTIES::TransferDataFromWindow()
 {
     transferDataToBarcode( m_dummyBarcode );
 
-    if( !m_dummyBarcode->GetText().empty() && m_dummyBarcode->GetSymbolPoly().OutlineCount() == 0 )
+    if( m_dummyBarcode->GetSymbolPoly().OutlineCount() == 0 )
     {
         wxMessageBox( m_dummyBarcode->GetLastError(), _( "Barcode Error" ), wxOK | wxICON_ERROR, this );
+        m_textInput->SetFocus();
         return false;
     }
 
