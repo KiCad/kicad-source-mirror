@@ -294,14 +294,16 @@ MDW_TYPED_CREDENTIALS MDW_FRAMEWORK::StoredCredentials( const MDW_SESSION& aSess
     if( status.realm.IsEmpty() )
         return MDW_TYPED_CREDENTIALS();
 
-    return m_credentials.Find( status.realm, status.username ).value_or( MDW_TYPED_CREDENTIALS() );
+    return m_credentials.Find( status.realm, status.username, aSession.SignInForm() )
+            .value_or( MDW_TYPED_CREDENTIALS() );
 }
 
 
 bool MDW_FRAMEWORK::HasUnrefusedStoredLogin( const MDW_SESSION& aSession ) const
 {
     const MDW_CONNECTION_STATUS          status = aSession.Status();
-    std::optional<MDW_TYPED_CREDENTIALS> stored = m_credentials.Find( status.realm, status.username );
+    std::optional<MDW_TYPED_CREDENTIALS> stored =
+            m_credentials.Find( status.realm, status.username, aSession.SignInForm() );
 
     return stored && !aSession.StoredLoginRefused( *stored );
 }

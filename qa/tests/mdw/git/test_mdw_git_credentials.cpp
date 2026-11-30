@@ -28,6 +28,7 @@
 #include <git/kigit_remote_url.h>
 #include <mdw/client/mdw_library_sources.h>
 #include <mdw/mdw_framework.h>
+#include <mdw/mdw_proto_convert.h>
 #include <project.h>
 #include <project/project_local_settings.h>
 #include <settings/settings_manager.h>
@@ -36,6 +37,7 @@
 #include <qa_utils/scoped_git_backend.h>
 #include <qa_utils/wx_utils/unit_test_utils.h>
 
+#include "mdw_git_remote.h"
 #include "mdw_git_test_utils.h"
 
 #include <json_common.h>
@@ -104,6 +106,13 @@ struct FAKE_VAULT
     std::map<std::pair<wxString, wxString>, wxString> secrets;
     std::map<wxString, wxString>                      accounts;
 };
+
+
+/// The form the git backend sends for an HTTP(S) remote
+MDW_AUTH_CHALLENGE gitForm()
+{
+    return MdwToStruct( MdwGitAuthChallenge( "", false ) );
+}
 
 
 /// A session on the project aName whose origin is aUrl, reading its credential as the framework has it read
@@ -221,7 +230,7 @@ BOOST_AUTO_TEST_CASE( OnlyAStoredLoginIsWorthAFreshSession )
     BOOST_REQUIRE( session->Status().realm == wxString::FromUTF8( host ) );
     BOOST_CHECK( !framework.HasUnrefusedStoredLogin( *session ) );
 
-    BOOST_REQUIRE( framework.Credentials().Save( session->Status().realm, carol() ) );
+    BOOST_REQUIRE( framework.Credentials().Save( session->Status().realm, carol(), gitForm() ) );
     BOOST_CHECK( framework.HasUnrefusedStoredLogin( *session ) );
 }
 
@@ -255,12 +264,12 @@ BOOST_AUTO_TEST_CASE( WorkspaceSignInServesTheNextPanePush )
 
     // A binding tested as someone else is not the server's account, so the pane does not push as carol
     vault.accounts[realm] = wxS( "bob" );
-    BOOST_REQUIRE( framework.Credentials().Save( realm, carol() ) );
+    BOOST_REQUIRE( framework.Credentials().Save( realm, carol(), gitForm() ) );
     BOOST_CHECK( common->GetCredentialIdentity().username.IsEmpty() );
 
     MDW_TYPED_CREDENTIALS bob;
     bob.fields = { { wxS( "username" ), wxS( "bob" ) }, { wxS( "password" ), wxS( "bob-pw" ) } };
-    BOOST_REQUIRE( framework.Credentials().Save( realm, bob ) );
+    BOOST_REQUIRE( framework.Credentials().Save( realm, bob, gitForm() ) );
 
     BOOST_CHECK( common->GetCredentialIdentity().username == wxS( "bob" ) );
     BOOST_CHECK( common->GetPassword() == wxS( "bob-pw" ) );
@@ -347,6 +356,11 @@ BOOST_AUTO_TEST_CASE( BackendNamingAnotherServerGetsNoCredential )
             realmSession( framework, wxS( "https://github.com" ), wxS( "https://git.example.com/acme/board.git" ) );
 
     BOOST_CHECK( framework.StoredCredentials( *session ).fields.empty() );
+
+    // Its own server's login reaches it, through the username and password a form naming no secret implies
+    session = realmSession( framework, wxS( "https://github.com" ), wxS( "https://github.com/acme/board.git" ) );
+    BOOST_CHECK_EQUAL( framework.StoredCredentials( *session ).fields.at( wxS( "password" ) ),
+                       wxString( wxS( "github-token" ) ) );
 
     BOOST_CHECK_EQUAL( MDW_CREDENTIALS::BoundRealm( wxS( "https://erp.example.com/odoo" ),
                                                     wxS( "odoo://erp.example.com:443/odoo?db=acme" ), wxEmptyString ),
@@ -454,6 +468,92 @@ BOOST_AUTO_TEST_CASE( KnownHostsPathWithoutGitBackend )
     BOOST_CHECK_EQUAL( KIGIT::KnownHostsPath(), wxString::FromUTF8( ( home / ".ssh" / "known_hosts" ).string() ) );
 }
 #endif
+
+
+// A form with no username keeps its token, found again by a later run
+BOOST_AUTO_TEST_CASE( TokenOnlyLoginRoundTrips )
+{
+    FAKE_VAULT         vault;
+    MDW_CREDENTIALS    store;
+    const wxString     realm = wxS( "https://plm.example.com" );
+    MDW_AUTH_CHALLENGE form;
+
+    form.fields.push_back( { wxS( "api_token" ), wxS( "API token" ), MDW_AUTH_FIELD_KIND::SECRET, true } );
+
+    MDW_TYPED_CREDENTIALS token;
+    token.fields = { { wxS( "api_token" ), wxS( "t0k" ) } };
+    BOOST_REQUIRE( store.Save( realm, token, form ) );
+
+    // Every later release must read what this one stored
+    BOOST_CHECK( vault.secrets.at( { wxS( "mdw1-unnamed:" ) + realm, wxS( "kicad-workspace" ) } )
+                 == wxS( "{\"api_token\":\"t0k\"}" ) );
+
+    std::optional<MDW_TYPED_CREDENTIALS> found = MDW_CREDENTIALS().Find( realm, wxEmptyString, form );
+
+    BOOST_REQUIRE( found );
+    BOOST_CHECK( found->fields == token.fields );
+}
+
+
+// A git login's password is the keychain item the Version Control pane reads and writes
+BOOST_AUTO_TEST_CASE( PlainPasswordStaysShared )
+{
+    FAKE_VAULT     vault;
+    const wxString realm = wxS( "https://git.example.com" );
+
+    // The previous release kept only the pane's own item
+    vault.secrets[{ realm, wxS( "carol" ) }] = wxS( "old-pw" );
+
+    std::optional<MDW_TYPED_CREDENTIALS> found = MDW_CREDENTIALS().Find( realm, wxS( "carol" ), gitForm() );
+
+    BOOST_REQUIRE( found );
+    BOOST_CHECK( found->fields.at( wxS( "password" ) ) == wxS( "old-pw" ) );
+    BOOST_CHECK( found->fields.at( wxS( "username" ) ) == wxS( "carol" ) );
+
+    // A blank password is one not given, never an order to drop the pane's
+    MDW_AUTH_CHALLENGE    either = MDW_CREDENTIALS::PasswordForm();
+    MDW_TYPED_CREDENTIALS token;
+
+    either.fields.push_back( { wxS( "api_token" ), wxEmptyString, MDW_AUTH_FIELD_KIND::SECRET, false } );
+    token.fields = { { wxS( "username" ), wxS( "carol" ) },
+                     { wxS( "password" ), wxEmptyString },
+                     { wxS( "api_token" ), wxS( "t0k" ) } };
+    BOOST_REQUIRE( MDW_CREDENTIALS().Save( realm, token, either ) );
+    BOOST_CHECK( vault.secrets.at( { realm, wxS( "carol" ) } ) == wxS( "old-pw" ) );
+}
+
+
+// Every secret the form names is kept, and a key path, which is no secret, is not
+BOOST_AUTO_TEST_CASE( EverySecretFieldIsKept )
+{
+    FAKE_VAULT            vault;
+    MDW_CREDENTIALS       store;
+    const wxString        realm = wxS( "https://git.example.com" );
+    const wxString        fieldSet = wxS( "mdw1:" ) + realm;
+    MDW_TYPED_CREDENTIALS typed = carol();
+
+    typed.fields[wxS( "ssh_passphrase" )] = wxS( "pp" );
+    typed.fields[wxS( "ssh_key_path" )] = wxS( "/keys/id_team" );
+    BOOST_REQUIRE( store.Save( realm, typed, gitForm() ) );
+
+    BOOST_CHECK( vault.secrets.at( { realm, wxS( "carol" ) } ) == wxS( "carol-pw" ) );
+    BOOST_CHECK( vault.secrets.at( { fieldSet, wxS( "carol" ) } ) == wxS( "{\"ssh_passphrase\":\"pp\"}" ) );
+}
+
+
+// A stored field set that does not read as one is no login, whatever else is stored
+BOOST_AUTO_TEST_CASE( DamagedEnvelopeIsNoLogin )
+{
+    FAKE_VAULT     vault;
+    const wxString realm = wxS( "https://git.example.com" );
+
+    vault.secrets[{ realm, wxS( "carol" ) }] = wxS( "carol-pw" );
+
+    // The parser stops at a NUL, so the set must not read as whole
+    vault.secrets[{ wxS( "mdw1:" ) + realm, wxS( "carol" ) }] =
+            wxString( wxS( "{\"ssh_passphrase\":\"pp\"}" ) ) + wxUniChar( 0 ) + wxS( "garbage" );
+    BOOST_CHECK( !MDW_CREDENTIALS().Find( realm, wxS( "carol" ), gitForm() ) );
+}
 
 
 BOOST_AUTO_TEST_SUITE_END()

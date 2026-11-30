@@ -29,20 +29,130 @@
 #include <git/kicad_git_memory.h>
 #include <git/kigit_platform.h>
 #include <git/kigit_remote_url.h>
+#include <json_common.h>
 #include <trace_helpers.h>
 
 #include <wx/log.h>
 
+#include <algorithm>
 #include <string>
 
 
 namespace
 {
 
+const wxString USERNAME = wxS( "username" );
+const wxString PASSWORD = wxS( "password" );
+
+
 wxString field( const MDW_TYPED_CREDENTIALS& aCredentials, const wxString& aName )
 {
     auto it = aCredentials.fields.find( aName );
     return it == aCredentials.fields.end() ? wxString() : it->second;
+}
+
+
+bool asks( const MDW_AUTH_CHALLENGE& aForm, const wxString& aFieldId, MDW_AUTH_FIELD_KIND aKind )
+{
+    return std::any_of( aForm.fields.begin(), aForm.fields.end(),
+                        [&]( const MDW_AUTH_FIELD& aField )
+                        {
+                            return aField.field_id == aFieldId && aField.kind == aKind;
+                        } );
+}
+
+
+bool named( const MDW_AUTH_CHALLENGE& aForm )
+{
+    return asks( aForm, USERNAME, MDW_AUTH_FIELD_KIND::TEXT );
+}
+
+
+// The username a login signs in as, never a secret a form happens to call username
+wxString identity( const MDW_TYPED_CREDENTIALS& aCredentials, const MDW_AUTH_CHALLENGE& aForm )
+{
+    return named( aForm ) ? field( aCredentials, USERNAME ) : wxString();
+}
+
+
+// The password the Version Control pane reads and writes as the realm's own item
+bool sharesPassword( const MDW_AUTH_CHALLENGE& aForm )
+{
+    return named( aForm ) && asks( aForm, PASSWORD, MDW_AUTH_FIELD_KIND::SECRET );
+}
+
+
+// Each secret has one home, so no read ever has to pick the newer of two
+bool inFieldSet( const MDW_AUTH_CHALLENGE& aForm, const wxString& aFieldId )
+{
+    return asks( aForm, aFieldId, MDW_AUTH_FIELD_KIND::SECRET ) && !( aFieldId == PASSWORD && sharesPassword( aForm ) );
+}
+
+
+bool hasFieldSet( const MDW_AUTH_CHALLENGE& aForm )
+{
+    return std::any_of( aForm.fields.begin(), aForm.fields.end(),
+                        [&]( const MDW_AUTH_FIELD& aField )
+                        {
+                            return inFieldSet( aForm, aField.field_id );
+                        } );
+}
+
+
+// The keychain service and account of a login's field set; a form with no username has its own service
+std::pair<wxString, wxString> fieldSetKey( const wxString& aRealm, const MDW_AUTH_CHALLENGE& aForm,
+                                           const wxString& aUsername )
+{
+    if( named( aForm ) )
+        return { wxS( "mdw1:" ) + aRealm, aUsername };
+
+    return { wxS( "mdw1-unnamed:" ) + aRealm, wxS( "kicad-workspace" ) };
+}
+
+
+// Who a login of aForm is stored under, empty for a form with no username
+// and none for a named form with no one to sign in as
+std::optional<wxString> signInName( const wxString& aRealm, const wxString& aUsername, const MDW_AUTH_CHALLENGE& aForm )
+{
+    if( !named( aForm ) )
+        return wxString();
+
+    const KIGIT::PLATFORM_SERVICES& services = KIGIT::PlatformServices();
+    wxString                        name = aUsername;
+
+    if( name.IsEmpty() && services.getAccount )
+        name = services.getAccount( aRealm );
+
+    if( name.IsEmpty() )
+        return std::nullopt;
+
+    return name;
+}
+
+
+// The secrets of aForm a stored field set holds, or none when it is not a JSON object of strings
+std::optional<MDW_TYPED_CREDENTIALS> unpack( const wxString& aFieldSet, const MDW_AUTH_CHALLENGE& aForm )
+{
+    const nlohmann::json  fields = nlohmann::json::parse( aFieldSet.utf8_string(), nullptr, false );
+    MDW_TYPED_CREDENTIALS found;
+
+    // The parser reads a NUL as the end, so a set cut short by one would pass as whole
+    if( !fields.is_object() || aFieldSet.find( wxUniChar( 0 ) ) != wxString::npos )
+        return std::nullopt;
+
+    for( const auto& [name, value] : fields.items() )
+    {
+        if( !value.is_string() )
+            return std::nullopt;
+
+        const wxString     fieldId = wxString::FromUTF8( name );
+        const std::string& text = value.get_ref<const std::string&>();
+
+        if( inFieldSet( aForm, fieldId ) && !text.empty() )
+            found.fields[fieldId] = wxString::FromUTF8( text );
+    }
+
+    return found;
 }
 
 
@@ -79,61 +189,125 @@ wxString serverUrl( const wxString& aLocator )
 } // anonymous namespace
 
 
-std::optional<MDW_TYPED_CREDENTIALS> MDW_CREDENTIALS::Find( const wxString& aRealm, const wxString& aUsername ) const
+std::optional<MDW_TYPED_CREDENTIALS> MDW_CREDENTIALS::Find( const wxString& aRealm, const wxString& aUsername,
+                                                            const MDW_AUTH_CHALLENGE& aForm ) const
 {
     const KIGIT::PLATFORM_SERVICES& services = KIGIT::PlatformServices();
+    const bool                      shared = sharesPassword( aForm );
+    const bool                      fieldSet = hasFieldSet( aForm );
+    wxString                        secret;
     MDW_TYPED_CREDENTIALS           found;
-    wxString                        username = aUsername;
-    wxString                        password;
 
     if( aRealm.IsEmpty() )
         return std::nullopt;
 
-    if( username.IsEmpty() && services.getAccount )
-        username = services.getAccount( aRealm );
+    const std::optional<wxString> name = signInName( aRealm, aUsername, aForm );
 
-    if( username.IsEmpty() )
+    if( !name )
         return std::nullopt;
 
-    {
-        std::lock_guard<std::mutex> lock( m_mutex );
+    const wxString&                     username = *name;
+    const std::pair<wxString, wxString> account = fieldSetKey( aRealm, aForm, username );
 
-        if( auto it = m_unsaved.find( { aRealm, username } ); it != m_unsaved.end() )
-            return it->second;
+    auto read = [&]( const std::pair<wxString, wxString>& aItem )
+    {
+        {
+            std::lock_guard<std::mutex> lock( m_mutex );
+
+            if( auto it = m_unsaved.find( aItem ); it != m_unsaved.end() )
+            {
+                secret = it->second;
+                return true;
+            }
+        }
+
+        return services.getSecretNoPrompt && services.getSecretNoPrompt( aItem.first, aItem.second, secret );
+    };
+
+    if( shared && read( { aRealm, username } ) && !secret.IsEmpty() )
+        found.fields[PASSWORD] = secret;
+
+    if( fieldSet && read( account ) )
+    {
+        std::optional<MDW_TYPED_CREDENTIALS> stored = unpack( secret, aForm );
+
+        if( !stored )
+            return std::nullopt;
+
+        found.fields.merge( stored->fields );
     }
 
-    if( !services.getSecretNoPrompt || !services.getSecretNoPrompt( aRealm, username, password ) )
+    if( found.fields.empty() )
         return std::nullopt;
 
-    found.fields[wxS( "username" )] = username;
-    found.fields[wxS( "password" )] = password;
+    if( named( aForm ) )
+        found.fields[USERNAME] = username;
+
     return found;
 }
 
 
-bool MDW_CREDENTIALS::Save( const wxString& aRealm, const MDW_TYPED_CREDENTIALS& aCredentials )
+const MDW_AUTH_CHALLENGE& MDW_CREDENTIALS::PasswordForm()
 {
-    const KIGIT::PLATFORM_SERVICES& services = KIGIT::PlatformServices();
-    const wxString                  username = field( aCredentials, wxS( "username" ) );
-    const wxString                  password = field( aCredentials, wxS( "password" ) );
+    static const MDW_AUTH_CHALLENGE form{ wxEmptyString,
+                                          { { USERNAME, wxEmptyString, MDW_AUTH_FIELD_KIND::TEXT, true },
+                                            { PASSWORD, wxEmptyString, MDW_AUTH_FIELD_KIND::SECRET, true } },
+                                          wxEmptyString };
 
-    if( aRealm.IsEmpty() || username.IsEmpty() )
+    return form;
+}
+
+
+bool MDW_CREDENTIALS::Save( const wxString& aRealm, const MDW_TYPED_CREDENTIALS& aCredentials,
+                            const MDW_AUTH_CHALLENGE& aForm )
+{
+    const KIGIT::PLATFORM_SERVICES&     services = KIGIT::PlatformServices();
+    const wxString                      username = identity( aCredentials, aForm );
+    const wxString                      password = field( aCredentials, PASSWORD );
+    const std::pair<wxString, wxString> account = fieldSetKey( aRealm, aForm, username );
+    const bool                          shared = sharesPassword( aForm );
+    const bool                          fieldSet = hasFieldSet( aForm );
+    bool                                stored = true;
+
+    if( aRealm.IsEmpty() || ( named( aForm ) && username.IsEmpty() ) )
         return false;
 
-    const bool stored =
-            password.IsEmpty() || ( services.storeSecret && services.storeSecret( aRealm, username, password ) );
+    std::lock_guard<std::mutex> saving( m_saveMutex );
 
+    // An item the keychain refused still serves this process, in place of whatever the keychain holds
+    auto store = [&]( const std::pair<wxString, wxString>& aItem, const wxString& aSecret )
     {
+        const bool written = services.storeSecret && services.storeSecret( aItem.first, aItem.second, aSecret );
+
         std::lock_guard<std::mutex> lock( m_mutex );
 
-        if( stored )
-            m_unsaved.erase( { aRealm, username } );
+        if( written )
+            m_unsaved.erase( aItem );
         else
-            m_unsaved[{ aRealm, username }] = aCredentials;
+            m_unsaved[aItem] = aSecret;
+
+        return written;
+    };
+
+    if( shared && !password.IsEmpty() )
+        stored = store( { aRealm, username }, password );
+
+    if( fieldSet )
+    {
+        nlohmann::json secrets = nlohmann::json::object();
+
+        for( const auto& [name, value] : aCredentials.fields )
+        {
+            if( inFieldSet( aForm, name ) && !value.IsEmpty() )
+                secrets[name.utf8_string()] = value.utf8_string();
+        }
+
+        // An empty set still replaces whatever an earlier login left there
+        stored = store( account, wxString::FromUTF8( secrets.dump() ) ) && stored;
     }
 
     // A test of one binding as someone else must not re-point every other binding on the server
-    if( services.setAccount && ( !services.getAccount || services.getAccount( aRealm ).IsEmpty() ) )
+    if( named( aForm ) && services.setAccount && ( !services.getAccount || services.getAccount( aRealm ).IsEmpty() ) )
         services.setAccount( aRealm, username );
 
     if( m_onSave )
@@ -150,8 +324,10 @@ MDW_RESULT MDW_CREDENTIALS::SignIn( MDW_SESSION& aSession, const MDW_TYPED_CREDE
     // A refused credential is never kept, and one the keychain cannot keep still serves this process
     if( result.IsOk() )
     {
-        Save( aSession.Status().realm, aCredentials );
-        aSession.SetUsername( field( aCredentials, wxS( "username" ) ) );
+        const MDW_AUTH_CHALLENGE form = aSession.SignInForm();
+
+        Save( aSession.Status().realm, aCredentials, form );
+        aSession.SetUsername( identity( aCredentials, form ) );
     }
 
     return result;
@@ -186,8 +362,12 @@ std::size_t MDW_CREDENTIALS::Fingerprint( const MDW_TYPED_CREDENTIALS& aCredenti
 {
     std::string joined;
 
+    // An empty field is never sent, so a login typed with one is the same login
     for( const auto& [name, value] : aCredentials.fields )
-        joined += name.utf8_string() + '\0' + value.utf8_string() + '\0';
+    {
+        if( !value.IsEmpty() )
+            joined += name.utf8_string() + '\0' + value.utf8_string() + '\0';
+    }
 
     return std::hash<std::string>()( joined );
 }
@@ -214,16 +394,17 @@ bool MDW_CREDENTIALS::Refused( const wxString& aRealm, const MDW_TYPED_CREDENTIA
 }
 
 
-bool MDW_CREDENTIALS::LoginRefused( const wxString& aRealm, const wxString& aUsername ) const
+bool MDW_CREDENTIALS::LoginRefused( const wxString& aRealm, const wxString& aUsername,
+                                    const MDW_AUTH_CHALLENGE& aForm ) const
 {
-    const KIGIT::PLATFORM_SERVICES& services = KIGIT::PlatformServices();
-    wxString                        username = aUsername;
+    const std::optional<wxString> username = signInName( aRealm, aUsername, aForm );
 
-    if( username.IsEmpty() && services.getAccount )
-        username = services.getAccount( aRealm );
+    // A named form with no one to sign in as has no stored login to have been refused
+    if( !username )
+        return false;
 
     std::lock_guard<std::mutex> lock( m_mutex );
-    return m_refused.contains( { aRealm, username } );
+    return m_refused.contains( { aRealm, *username } );
 }
 
 

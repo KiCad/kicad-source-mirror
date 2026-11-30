@@ -178,6 +178,25 @@ MDW_CONNECTION_STATUS MDW_SESSION::Status() const
 }
 
 
+MDW_AUTH_CHALLENGE MDW_SESSION::SignInForm() const
+{
+    std::shared_ptr<MDW_BACKEND> backend = Backend();
+    MDW_AUTH_CHALLENGE form = backend && backend->AuthChallenge() ? *backend->AuthChallenge() : MDW_AUTH_CHALLENGE();
+
+    // The sign-in prompt asks a form that names no secret for a username and password
+    if( std::ranges::find( form.fields, MDW_AUTH_FIELD_KIND::SECRET, &MDW_AUTH_FIELD::kind ) == form.fields.end() )
+    {
+        for( const MDW_AUTH_FIELD& field : MDW_CREDENTIALS::PasswordForm().fields )
+        {
+            if( std::ranges::find( form.fields, field.field_id, &MDW_AUTH_FIELD::field_id ) == form.fields.end() )
+                form.fields.push_back( field );
+        }
+    }
+
+    return form;
+}
+
+
 wxString MDW_SESSION::challengeRealm() const
 {
     std::shared_ptr<MDW_BACKEND> backend = Backend();
@@ -434,7 +453,7 @@ bool MDW_SESSION::StoredLoginRefused() const
         username = m_status.username;
     }
 
-    return m_refusals->LoginRefused( challengeRealm(), username );
+    return m_refusals->LoginRefused( challengeRealm(), username, SignInForm() );
 }
 
 

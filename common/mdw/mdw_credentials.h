@@ -48,7 +48,10 @@
 class MDW_SESSION;
 
 /**
- * The password lives in the platform keychain under (realm, username), the item stock git reads.
+ * The password of a form with a username lives in the platform keychain under (realm, username), the item stock
+ * git reads. Every other secret field of the form is kept as one JSON object under (`mdw1:` realm, username), or
+ * under (`mdw1-unnamed:` realm, `kicad-workspace`) when the form asks for no username. Other fields are never
+ * stored.
  * COMMON_SETTINGS::m_Workspace.accounts holds the server's default account for a binding that names no username.
  * Save() sets it only while it is empty. A credential the server accepted but the keychain refused is kept for
  * this process only.
@@ -57,16 +60,21 @@ class KICOMMON_API MDW_CREDENTIALS
 {
 public:
     /**
-     * The password saved for aUsername at aRealm, or for the server's default account when aUsername is empty,
-     * never prompting; a locked keychain reads as none
+     * The login saved for aUsername at aRealm, or for the server's default account when aUsername is empty, as
+     * the form aForm reads it, never prompting; a locked keychain reads as none
      */
-    std::optional<MDW_TYPED_CREDENTIALS> Find( const wxString& aRealm, const wxString& aUsername ) const;
+    std::optional<MDW_TYPED_CREDENTIALS> Find( const wxString& aRealm, const wxString& aUsername,
+                                               const MDW_AUTH_CHALLENGE& aForm ) const;
 
     /**
-     * Keep a credential the server accepted for aRealm. False when the keychain refused it, which still leaves
-     * it serving this process. It may wait on an unlock prompt, so never call it on the UI thread.
+     * Keep a credential the server accepted for aRealm through the form aForm. False when the keychain refused
+     * it, which still leaves it serving this process. It may wait on an unlock prompt, so never call it on the UI
+     * thread.
      */
-    bool Save( const wxString& aRealm, const MDW_TYPED_CREDENTIALS& aCredentials );
+    bool Save( const wxString& aRealm, const MDW_TYPED_CREDENTIALS& aCredentials, const MDW_AUTH_CHALLENGE& aForm );
+
+    /// A username and a password, the form a lookup made before any backend names its own reads
+    static const MDW_AUTH_CHALLENGE& PasswordForm();
 
     /**
      * MDW_SESSION::Authenticate(), saving aCredentials once the server accepts them, after which the session
@@ -86,8 +94,11 @@ public:
     /// Whether the server refused aStored as its user's stored login at aRealm
     bool Refused( const wxString& aRealm, const MDW_TYPED_CREDENTIALS& aStored ) const;
 
-    /// Whether the last stored login of aUsername at aRealm, or of the server's account when empty, was refused
-    bool LoginRefused( const wxString& aRealm, const wxString& aUsername ) const;
+    /**
+     * Whether the last stored login of aUsername at aRealm, or of the server's account when empty and the form
+     * aForm asks for a username, was refused
+     */
+    bool LoginRefused( const wxString& aRealm, const wxString& aUsername, const MDW_AUTH_CHALLENGE& aForm ) const;
 
     /// Run after every Save() or Forget() with the realm and the username saved, empty after Forget()
     void SetSaveListener( std::function<void( const wxString& aRealm, const wxString& aUsername )> aListener );
@@ -111,8 +122,11 @@ private:
 
     std::function<void( const wxString& aRealm, const wxString& aUsername )> m_onSave;
 
-    /// Accepted but refused by the keychain, by realm and username
-    std::map<std::pair<wxString, wxString>, MDW_TYPED_CREDENTIALS> m_unsaved;
+    /// Keeps the two keychain items of one account from mixing logins of two saves
+    std::mutex m_saveMutex;
+
+    /// Keychain items the keychain refused, by service and account, read in their place for this process
+    std::map<std::pair<wxString, wxString>, wxString> m_unsaved;
 };
 
 #endif // MDW_CREDENTIALS_H

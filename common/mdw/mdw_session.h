@@ -85,6 +85,12 @@ public:
     MDW_CONNECTION_STATUS Status() const;
 
     /**
+     * The credential form the backend's Hello named. One naming no secret also has the username and password of
+     * MDW_CREDENTIALS::PasswordForm(), which the sign-in prompt asks for.
+     */
+    MDW_AUTH_CHALLENGE SignInForm() const;
+
+    /**
      * Called from any thread when the phase changes. Set it before the session is published; it must not
      * call back into the session.
      */

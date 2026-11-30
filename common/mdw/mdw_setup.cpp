@@ -1537,7 +1537,7 @@ bool MDW_SETUP::HasCredential( const wxString& aRealm, const wxString& aUsername
 {
     MDW_FRAMEWORK_LEASE fw = framework();
 
-    return fw && fw->Credentials().Find( aRealm, aUsername ).has_value();
+    return fw && fw->Credentials().Find( aRealm, aUsername, MDW_CREDENTIALS::PasswordForm() ).has_value();
 }
 
 
@@ -1649,7 +1649,7 @@ MDW_SETUP::TestConnection( const wxString& aBackendId, const wxString& aWorkspac
     // Only an answer the wait saw is kept, never one that came after it gave up
     if( typed && tested.IsOk() )
     {
-        fw->Credentials().Save( session->Status().realm, aTyped );
+        fw->Credentials().Save( session->Status().realm, aTyped, session->SignInForm() );
 
         if( fw->Credentials().Refused( session->Status().realm, aTyped ) )
             fw->Credentials().JudgeStored( session->Status().realm, aTyped, false );
