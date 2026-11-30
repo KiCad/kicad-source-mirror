@@ -181,6 +181,27 @@ bool parseManifest( const nlohmann::json& aRoot, const wxString& aDir, MDW_BACKE
         }
     }
 
+    // value() throws on a key of the wrong type, which reports the manifest
+    const nlohmann::json authFields =
+            aRoot.value( "auth", nlohmann::json::object() ).value( "fields", nlohmann::json::array() );
+
+    for( const nlohmann::json& entry : authFields )
+    {
+        const std::string fieldId = entry.value( "id", std::string() );
+        const std::string kindName = entry.value( "kind", std::string() );
+
+        if( fieldId.empty() || kindName.empty() )
+            return fail( wxS( "auth field without an id and a kind" ) );
+
+        kiapi::workspace::AuthFieldKind kind = kiapi::workspace::AFK_UNKNOWN;
+
+        // A kind a newer protocol added stays UNKNOWN, and is skipped like an unknown key
+        kiapi::workspace::AuthFieldKind_Parse( "AFK_" + kindName, &kind );
+
+        if( kind != kiapi::workspace::AFK_UNKNOWN )
+            aManifest.auth_fields.push_back( { wxString::FromUTF8( fieldId ), wxEmptyString, MdwFromProto( kind ) } );
+    }
+
     if( !aRoot.contains( "binding" ) )
         return true;
 
@@ -198,6 +219,18 @@ bool parseManifest( const nlohmann::json& aRoot, const wxString& aDir, MDW_BACKE
 
     aManifest.binding_search = binding.value( "search", false );
     aManifest.binding_target_param = wxString::FromUTF8( binding.value( "target_param", std::string() ) );
+    aManifest.per_project_login = binding.value( "per_project_login", false );
+    aManifest.items_are_relative_paths = binding.value( "items_are_relative_paths", false );
+
+    const std::string scheme = binding.value( "server_scheme", std::string() );
+    const bool        isScheme = !scheme.empty() && scheme.front() >= 'a' && scheme.front() <= 'z'
+                          && scheme.find_first_not_of( "abcdefghijklmnopqrstuvwxyz0123456789+.-" ) == std::string::npos;
+
+    // It replaces a locator's scheme, so anything else would garble the server's address
+    if( binding.contains( "server_scheme" ) && !isScheme )
+        return fail( wxString::Format( wxS( "binding server_scheme '%s'" ), wxString::FromUTF8( scheme ) ) );
+
+    aManifest.server_scheme = wxString::FromUTF8( scheme );
 
     std::vector<MDW_BINDING_FIELD> fields;
 

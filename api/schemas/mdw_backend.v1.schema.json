@@ -51,6 +51,28 @@
       },
       "description": "Capability groups the backend serves, used before a session. Unknown names are ignored"
     },
+    "auth": {
+      "type": "object",
+      "description": "The sign-in form, to lay out a dialog before any session. Its AuthChallenge decides the rest",
+      "properties": {
+        "fields": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [ "id", "kind" ],
+            "properties": {
+              "id": { "type": "string", "minLength": 1, "description": "The key in Credentials.fields" },
+              "kind": {
+                "type": "string",
+                "minLength": 1,
+                "examples": [ "TEXT", "SECRET", "KEY_FILE" ],
+                "description": "An AuthFieldKind without its AFK_ prefix. A field of an unknown kind is ignored"
+              }
+            }
+          }
+        }
+      }
+    },
     "binding": {
       "type": "object",
       "required": [ "kind" ],
@@ -79,6 +101,20 @@
         "target_param": {
           "type": "string",
           "description": "The locator query key that picks the binding target"
+        },
+        "server_scheme": {
+          "type": "string",
+          "pattern": "^[a-z]",
+          "not": { "type": "string", "pattern": "[^a-z0-9+.-]" },
+          "description": "The scheme the locator's server is reached by, such as https for odoo://host/db"
+        },
+        "per_project_login": {
+          "type": "boolean",
+          "description": "The login name is kept with each project, not shared by every project on the server"
+        },
+        "items_are_relative_paths": {
+          "type": "boolean",
+          "description": "A project file's item id is its path under the bound folder"
         }
       }
     }

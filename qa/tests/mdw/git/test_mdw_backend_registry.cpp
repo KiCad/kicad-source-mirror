@@ -111,6 +111,44 @@ BOOST_AUTO_TEST_CASE( NewerManifestVersionIsNotOffered )
 }
 
 
+// A sign-in field of a kind this version does not know is left out, not fatal
+BOOST_AUTO_TEST_CASE( AuthFormDeclaresItsFields )
+{
+    KI_TEST::SCOPED_TEMP_DIR temp( wxS( "mdw-qa-registry" ) );
+    nlohmann::json           manifest = backendManifest( "org.kicad.mdw.qa.realm", { MDW_REALM_EXECUTABLE } );
+
+    manifest["auth"]["fields"] = nlohmann::json::parse( R"([ { "id": "user", "kind": "TEXT" },
+                                                             { "id": "token", "kind": "BIOMETRIC" } ])" );
+    writeManifest( temp.Path(), "realm", manifest.dump() );
+
+    MDW_BACKEND_REGISTRY registry;
+    registry.Discover( { temp.PathStr() } );
+
+    BOOST_REQUIRE_EQUAL( registry.Manifests().size(), 1u );
+
+    const std::vector<MDW_AUTH_FIELD>& fields = registry.Manifests().front().auth_fields;
+
+    BOOST_REQUIRE_EQUAL( fields.size(), 1u );
+    BOOST_CHECK( fields[0].field_id == wxS( "user" ) && fields[0].kind == MDW_AUTH_FIELD_KIND::TEXT );
+}
+
+
+// A server_scheme replaces a locator's scheme, so one that is no scheme would garble the login's realm
+BOOST_AUTO_TEST_CASE( ServerSchemeThatIsNoSchemeIsRefused )
+{
+    KI_TEST::SCOPED_TEMP_DIR temp( wxS( "mdw-qa-registry" ) );
+    nlohmann::json           manifest = backendManifest( "org.kicad.mdw.qa.realm", { MDW_REALM_EXECUTABLE } );
+
+    manifest["binding"] = { { "kind", "fields" }, { "server_scheme", "https://" } };
+    writeManifest( temp.Path(), "realm", manifest.dump() );
+
+    MDW_BACKEND_REGISTRY registry;
+    registry.Discover( { temp.PathStr() } );
+
+    BOOST_CHECK( registry.Manifests().empty() );
+}
+
+
 // A bare name is found beside the manifest, then beside KiCad, then in an absolute PATH entry, never from the
 // current folder
 BOOST_AUTO_TEST_CASE( ProgramResolvesByItsForm )

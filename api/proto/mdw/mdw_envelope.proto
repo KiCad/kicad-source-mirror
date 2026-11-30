@@ -35,6 +35,7 @@
  * it before relying on it.
  * A reader takes an enum number it does not know as that enum's documented fallback; a new enum documents one, and it
  * is the restrictive reading.
+ * A backend manifest names enum values without their prefix, and a reader skips an entry whose name it does not know.
  * A new field's emptiness never selects a behavior; a mode is an enum or a bool of its own. Existing fields keep their
  * documented defaults for filters, scope, revisions, snapshots and pagination, and a reply leaves a field empty when it
  * has no value. Documented request fields that still choose what a write does through field presence or an empty value,
