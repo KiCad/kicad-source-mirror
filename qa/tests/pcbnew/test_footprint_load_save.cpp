@@ -140,7 +140,7 @@ BOOST_AUTO_TEST_CASE( FootprintFieldLockRoundTrip )
     KI_TEST::SCOPED_TEMP_DIR    tempDir( "kicad_qa_field_lock" );
     const std::filesystem::path path = tempDir.Path() / "field_lock.kicad_pcb";
 
-    KI_TEST::DumpBoardToFile( board, path );
+    KI_TEST::DumpBoardToFile( board, path.string() );
     std::unique_ptr<BOARD> restored = KI_TEST::ReadBoardFromFileOrStream( path.string() );
     BOOST_REQUIRE( restored );
     BOOST_REQUIRE_EQUAL( restored->Footprints().size(), 1 );
@@ -187,7 +187,7 @@ BOOST_AUTO_TEST_CASE( FootprintUserFieldKeepsAutoThickness )
     KI_TEST::SCOPED_TEMP_DIR    tempDir( "kicad_qa_auto_thickness" );
     const std::filesystem::path path = tempDir.Path() / "auto_thickness.kicad_pcb";
 
-    KI_TEST::DumpBoardToFile( board, path );
+    KI_TEST::DumpBoardToFile( board, path.string() );
     std::unique_ptr<BOARD> restored = KI_TEST::ReadBoardFromFileOrStream( path.string() );
     BOOST_REQUIRE( restored );
     BOOST_REQUIRE_EQUAL( restored->Footprints().size(), 1 );
