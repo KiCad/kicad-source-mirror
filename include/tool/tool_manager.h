@@ -371,6 +371,33 @@ public:
     bool ProcessEvent( const TOOL_EVENT& aEvent );
 
     /**
+     * Drops every event, action and posted event for its lifetime.  Held while the model is
+     * replaced, because tools keep pointers into the old model until they are reset.
+     */
+    class DISPATCH_BLOCKER
+    {
+    public:
+        explicit DISPATCH_BLOCKER( TOOL_MANAGER* aManager ) :
+                m_manager( aManager )
+        {
+            if( m_manager )
+                m_manager->m_dispatchBlockers++;
+        }
+
+        ~DISPATCH_BLOCKER()
+        {
+            if( m_manager )
+                m_manager->m_dispatchBlockers--;
+        }
+
+        DISPATCH_BLOCKER( const DISPATCH_BLOCKER& ) = delete;
+        DISPATCH_BLOCKER& operator=( const DISPATCH_BLOCKER& ) = delete;
+
+    private:
+        TOOL_MANAGER* m_manager;
+    };
+
+    /**
      * Put an event to the event queue to be processed at the end of event processing cycle.
      *
      * @param aEvent is the event to be put into the queue.
@@ -632,6 +659,9 @@ private:
      */
     bool processEvent( const TOOL_EVENT& aEvent );
 
+    /// Return true, after tracing it, if \a aEvent must be dropped because a DISPATCH_BLOCKER lives.
+    bool dropWhileBlocked( const TOOL_EVENT& aEvent ) const;
+
     /**
      * Save the previous active state and sets a new one.
      *
@@ -694,6 +724,9 @@ private:
 
     /// True if the tool manager is shutting down (don't process additional events)
     bool m_shuttingDown;
+
+    /// Number of live DISPATCH_BLOCKERs; nothing is dispatched or queued while non-zero
+    int m_dispatchBlockers;
 };
 
 #endif // TOOL_MANAGER_H

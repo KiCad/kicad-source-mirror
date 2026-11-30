@@ -126,6 +126,7 @@ set( QA_COMMON_SRCS
     test_template_fieldnames.cpp
     test_text_attributes.cpp
     test_tool_dispatcher.cpp
+    test_tool_dispatch_blocker.cpp
     test_tool_prime.cpp
     git/test_libgit_backend.cpp
     git/test_git_clone_handler.cpp

@@ -219,7 +219,8 @@ TOOL_MANAGER::TOOL_MANAGER() :
         m_menuActive( false ),
         m_menuOwner( -1 ),
         m_activeState( nullptr ),
-        m_shuttingDown( false )
+        m_shuttingDown( false ),
+        m_dispatchBlockers( 0 )
 {
     m_actionMgr = new ACTION_MANAGER( this );
 }
@@ -342,6 +343,9 @@ bool TOOL_MANAGER::doRunAction( const TOOL_ACTION& aAction, bool aNow, const ki:
     bool       retVal = false;
     TOOL_EVENT event = aAction.MakeEvent();
 
+    if( dropWhileBlocked( event ) )
+        return false;
+
     if( event.Category() == TC_COMMAND )
         event.SetMousePosition( m_hotKeyPos.value_or( GetCursorPosition() ) );
 
@@ -434,6 +438,9 @@ void TOOL_MANAGER::PrimeTool( const VECTOR2D& aPosition )
 
 void TOOL_MANAGER::PostEvent( const TOOL_EVENT& aEvent )
 {
+    if( dropWhileBlocked( aEvent ) )
+        return;
+
     // Horrific hack, but it's a crash bug.  Don't let inter-frame commands stack up
     // waiting to be processed.
     if( aEvent.IsSimulator() && m_eventQueue.size() > 0 && m_eventQueue.back().IsSimulator() )
@@ -1101,6 +1108,9 @@ bool TOOL_MANAGER::ProcessEvent( const TOOL_EVENT& aEvent )
     if( m_shuttingDown )
         return true;
 
+    if( dropWhileBlocked( aEvent ) )
+        return false;
+
     bool handled = processEvent( aEvent );
 
     TOOL_STATE* activeTool = GetCurrentToolState();
@@ -1216,9 +1226,22 @@ void TOOL_MANAGER::applyViewControls( const TOOL_STATE* aState )
 }
 
 
+bool TOOL_MANAGER::dropWhileBlocked( const TOOL_EVENT& aEvent ) const
+{
+    if( m_dispatchBlockers == 0 )
+        return false;
+
+    wxLogTrace( kicadTraceToolStack, wxS( "TOOL_MANAGER - dropped while blocked: %s" ), aEvent.Format() );
+    return true;
+}
+
+
 bool TOOL_MANAGER::processEvent( const TOOL_EVENT& aEvent )
 {
     wxLogTrace( kicadTraceToolStack, wxS( "TOOL_MANAGER::processEvent - %s" ), aEvent.Format() );
+
+    if( dropWhileBlocked( aEvent ) )
+        return false;
 
     // Capture the cursor position from the keyboard event so that hotkey-triggered actions use
     // the position at keypress time rather than polling a potentially stale position later in the
