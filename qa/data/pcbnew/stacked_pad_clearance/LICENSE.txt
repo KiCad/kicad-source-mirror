@@ -1,0 +1,7 @@
+bb-ch340t.kicad_pcb is the OLIMEX BB-CH340T Rev.B board, copied unmodified
+from https://github.com/OLIMEX/BB-CH340T
+
+OLIMEX releases this hardware under the CERN Open Hardware Licence
+Version 2 - Strongly Reciprocal.
+
+SPDX-License-Identifier: CERN-OHL-S-2.0

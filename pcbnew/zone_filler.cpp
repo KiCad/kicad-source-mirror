@@ -30,6 +30,7 @@
 #include <wx/filename.h>
 #include <hash.h>
 #include <mmh3_hash.h>
+#include <optional>
 #include <set>
 #include <unordered_map>
 #include <unordered_set>
@@ -252,6 +253,41 @@ private:
 namespace
 {
 
+/// Coincident items on one net share a key, which only nominates them as possible duplicates
+struct KNOCKOUT_KEY
+{
+    explicit KNOCKOUT_KEY( const BOARD_CONNECTED_ITEM* aItem ) :
+            type( aItem->Type() ),
+            start( aItem->GetPosition() ),
+            end( aItem->GetPosition() ),
+            netCode( aItem->GetNetCode() )
+    {
+        if( type == PCB_TRACE_T || type == PCB_ARC_T )
+        {
+            start = static_cast<const PCB_TRACK*>( aItem )->GetStart();
+            end = static_cast<const PCB_TRACK*>( aItem )->GetEnd();
+
+            if( end.x < start.x || ( end.x == start.x && end.y < start.y ) )
+                std::swap( start, end );
+        }
+    }
+
+    bool operator==( const KNOCKOUT_KEY& aOther ) const = default;
+
+    KICAD_T  type;
+    VECTOR2I start;
+    VECTOR2I end;
+    int      netCode;
+};
+
+struct KNOCKOUT_KEY_HASH
+{
+    size_t operator()( const KNOCKOUT_KEY& aKey ) const
+    {
+        return hash_val( aKey.type, aKey.start.x, aKey.start.y, aKey.end.x, aKey.end.y, aKey.netCode );
+    }
+};
+
 /// Key for deduplicating coincident pads.
 /// For circular pads: uses max of drill and pad size.
 /// For non-circular pads: uses pad size only.
@@ -306,42 +342,125 @@ struct VIA_KNOCKOUT_KEY_HASH
     }
 };
 
-/// Key for deduplicating coincident tracks (same endpoints, width)
-/// Endpoints are canonicalized so that start < end lexicographically
-struct TRACK_KNOCKOUT_KEY
+/// Hashes a knockout run paired with a thermal key
+template<typename KEY_HASH>
+struct RUN_KEY_HASH
 {
-    VECTOR2I start;
-    VECTOR2I end;
-    int      width;
-
-    TRACK_KNOCKOUT_KEY( const VECTOR2I& aStart, const VECTOR2I& aEnd, int aWidth ) :
-            width( aWidth )
+    template<typename KEY>
+    size_t operator()( const std::pair<int, KEY>& aKey ) const
     {
-        // Canonicalize endpoint order for consistent hashing
-        if( aStart.x < aEnd.x || ( aStart.x == aEnd.x && aStart.y <= aEnd.y ) )
-        {
-            start = aStart;
-            end = aEnd;
-        }
-        else
-        {
-            start = aEnd;
-            end = aStart;
-        }
-    }
-
-    bool operator==( const TRACK_KNOCKOUT_KEY& other ) const
-    {
-        return start == other.start && end == other.end && width == other.width;
+        return hash_val( aKey.first, KEY_HASH()( aKey.second ) );
     }
 };
 
-struct TRACK_KNOCKOUT_KEY_HASH
+std::optional<PAD_KNOCKOUT_KEY> thermalKey( const PAD* aPad, PCB_LAYER_ID aLayer )
 {
-    size_t operator()( const TRACK_KNOCKOUT_KEY& key ) const
+    PAD_SHAPE padShapeType = aPad->GetShape( aLayer );
+
+    // Custom pads carry their own spoke templates, so they never share spokes
+    if( padShapeType == PAD_SHAPE::CUSTOM )
+        return std::nullopt;
+
+    // For circular pads: use max of drill and pad size; otherwise just pad size
+    VECTOR2I padSize = aPad->GetSize( aLayer );
+    VECTOR2I effectiveSize;
+
+    if( padShapeType == PAD_SHAPE::CIRCLE )
     {
-        return hash_val( key.start.x, key.start.y, key.end.x, key.end.y, key.width );
+        int drill = std::max( aPad->GetDrillSize().x, aPad->GetDrillSize().y );
+        int maxDim = std::max( { padSize.x, padSize.y, drill } );
+        effectiveSize = VECTOR2I( maxDim, maxDim );
     }
+    else
+    {
+        effectiveSize = padSize;
+    }
+
+    return PAD_KNOCKOUT_KEY{ aPad->GetPosition(), effectiveSize, static_cast<int>( padShapeType ),
+                             aPad->GetOrientation(), aPad->GetNetCode() };
+}
+
+VIA_KNOCKOUT_KEY thermalKey( const PCB_VIA* aVia, PCB_LAYER_ID aLayer )
+{
+    return { aVia->GetPosition(), std::max( aVia->GetDrillValue(), aVia->GetWidth( aLayer ) ), aVia->GetNetCode() };
+}
+
+/// Drops a knockout that repeats one a coincident item already added, since Clipper crawls on repeated outlines
+/// Comparing the polygons covers everything the knockout reads
+class KNOCKOUT_DEDUP
+{
+public:
+    explicit KNOCKOUT_DEDUP( SHAPE_POLY_SET& aHoles ) :
+            m_holes( aHoles )
+    {
+    }
+
+    /// Runs aKnockout, which appends one item's knockout to the hole set, and drops what it appended
+    /// when a coincident item already added the same polygons
+    /// @return the first outline of the run that holds this knockout, or -1 if it added none
+    template<typename FUNC>
+    int Knockout( const BOARD_CONNECTED_ITEM* aItem, FUNC&& aKnockout )
+    {
+        int first = m_holes.OutlineCount();
+
+        aKnockout();
+        return finish( aItem, first );
+    }
+
+private:
+    struct RUN
+    {
+        int first;
+        int count;
+    };
+
+    int finish( const BOARD_CONNECTED_ITEM* aItem, int aFirst )
+    {
+        int count = m_holes.OutlineCount() - aFirst;
+
+        if( count == 0 )
+            return -1;
+
+        KNOCKOUT_KEY key( aItem );
+        auto [begin, end] = m_runs.equal_range( key );
+
+        for( auto it = begin; it != end; ++it )
+        {
+            if( it->second.count == count && sameRun( it->second.first, aFirst, count ) )
+            {
+                while( m_holes.OutlineCount() > aFirst )
+                    m_holes.DeletePolygon( m_holes.OutlineCount() - 1 );
+
+                return it->second.first;
+            }
+        }
+
+        m_runs.emplace( key, RUN{ aFirst, count } );
+        return aFirst;
+    }
+
+    bool sameRun( int aFirstA, int aFirstB, int aCount ) const
+    {
+        for( int ii = 0; ii < aCount; ++ii )
+        {
+            const SHAPE_POLY_SET::POLYGON& a = m_holes.CPolygon( aFirstA + ii );
+            const SHAPE_POLY_SET::POLYGON& b = m_holes.CPolygon( aFirstB + ii );
+
+            if( !std::equal( a.begin(), a.end(), b.begin(), b.end(),
+                             []( const SHAPE_LINE_CHAIN& aA, const SHAPE_LINE_CHAIN& aB )
+                             {
+                                 return aA.CPoints() == aB.CPoints();
+                             } ) )
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    SHAPE_POLY_SET&                                               m_holes;
+    std::unordered_multimap<KNOCKOUT_KEY, RUN, KNOCKOUT_KEY_HASH> m_runs;
 };
 
 template<typename Func>
@@ -2228,8 +2347,7 @@ void ZONE_FILLER::addKnockout( BOARD_ITEM* aItem, PCB_LAYER_ID aLayer, int aGap,
 void ZONE_FILLER::knockoutThermalReliefs( const ZONE* aZone, PCB_LAYER_ID aLayer, SHAPE_POLY_SET& aFill,
                                           std::vector<BOARD_ITEM*>& aThermalConnectionPads,
                                           std::vector<PAD*>&        aNoConnectionPads,
-                                          std::vector<BOARD_ITEM*>& aSolidConnectionItems,
-                                          std::vector<BOX2I>* aDedupSkipped )
+                                          std::vector<BOARD_ITEM*>& aSolidConnectionItems )
 {
     BOARD_DESIGN_SETTINGS& bds = m_board->GetDesignSettings();
     ZONE_CONNECTION        connection;
@@ -2239,9 +2357,11 @@ void ZONE_FILLER::knockoutThermalReliefs( const ZONE* aZone, PCB_LAYER_ID aLayer
     int                    holeClearance;
     SHAPE_POLY_SET         holes;
 
-    // Deduplication sets for coincident pads and vias
-    std::unordered_set<PAD_KNOCKOUT_KEY, PAD_KNOCKOUT_KEY_HASH> processedPads;
-    std::unordered_set<VIA_KNOCKOUT_KEY, VIA_KNOCKOUT_KEY_HASH> processedVias;
+    KNOCKOUT_DEDUP         dedup( holes );
+
+    // A twin keeps its spokes unless its thermal key and its gap both match an earlier thermal item
+    std::unordered_set<std::pair<int, PAD_KNOCKOUT_KEY>, RUN_KEY_HASH<PAD_KNOCKOUT_KEY_HASH>> padThermals;
+    std::unordered_set<std::pair<int, VIA_KNOCKOUT_KEY>, RUN_KEY_HASH<VIA_KNOCKOUT_KEY_HASH>> viaThermals;
 
     // Inflating the query window is equivalent to inflating each pad box below.
     BOX2I padQueryBox = aZone->GetBoundingBox();
@@ -2252,184 +2372,164 @@ void ZONE_FILLER::knockoutThermalReliefs( const ZONE* aZone, PCB_LAYER_ID aLayer
 
     for( const INDEXED_ITEM& padHit : padHits )
     {
-        {
-            PAD* pad = static_cast<PAD*>( padHit.m_item );
+        PAD*   pad = static_cast<PAD*>( padHit.m_item );
+        size_t thermals = aThermalConnectionPads.size();
 
-            // NPTH pads with a drill hole affect all copper layers even when they carry no copper
-            // on that layer (e.g. layers limited to "*.Mask"). The physical hole still requires
-            // a clearance knockout, so skip only pads that are truly irrelevant to this layer.
-            bool npthWithHole = pad->GetAttribute() == PAD_ATTRIB::NPTH
-                                && pad->GetDrillSize().x > 0;
-
-            if( !pad->IsOnLayer( aLayer ) && !npthWithHole )
-                continue;
-
-            BOX2I padBBox = pad->GetBoundingBox();
-            padBBox.Inflate( m_worstClearance );
-
-            if( !padBBox.Intersects( aZone->GetBoundingBox() ) )
-                continue;
-
-            // Deduplicate coincident pads (skip custom pads - they have complex shapes)
-            PAD_SHAPE padShapeType = pad->GetShape( aLayer );
-
-            if( padShapeType != PAD_SHAPE::CUSTOM )
-            {
-                // For circular pads: use max of drill and pad size; otherwise just pad size
-                VECTOR2I padSize = pad->GetSize( aLayer );
-                VECTOR2I effectiveSize;
-
-                if( padShapeType == PAD_SHAPE::CIRCLE )
+        int run = dedup.Knockout( pad,
+                [&]()
                 {
-                    int drill = std::max( pad->GetDrillSize().x, pad->GetDrillSize().y );
-                    int maxDim = std::max( { padSize.x, padSize.y, drill } );
-                    effectiveSize = VECTOR2I( maxDim, maxDim );
-                }
-                else
-                {
-                    effectiveSize = padSize;
-                }
+                    // NPTH pads with a drill hole affect all copper layers even when they carry no copper
+                    // on that layer (e.g. layers limited to "*.Mask"). The physical hole still requires
+                    // a clearance knockout, so skip only pads that are truly irrelevant to this layer.
+                    bool npthWithHole = pad->GetAttribute() == PAD_ATTRIB::NPTH
+                                        && pad->GetDrillSize().x > 0;
 
-                PAD_KNOCKOUT_KEY padKey{ pad->GetPosition(), effectiveSize,
-                                         static_cast<int>( padShapeType ),
-                                         pad->GetOrientation(), pad->GetNetCode() };
+                    if( !pad->IsOnLayer( aLayer ) && !npthWithHole )
+                        return;
 
-                if( !processedPads.insert( padKey ).second )
-                {
-                    if( aDedupSkipped )
-                        aDedupSkipped->push_back( pad->GetBoundingBox() );
+                    BOX2I padBBox = pad->GetBoundingBox();
+                    padBBox.Inflate( m_worstClearance );
 
-                    continue;
-                }
-            }
+                    if( !padBBox.Intersects( aZone->GetBoundingBox() ) )
+                        return;
 
-            bool noConnection = pad->GetNetCode() != aZone->GetNetCode();
+                    bool noConnection = pad->GetNetCode() != aZone->GetNetCode();
 
-            if( !aZone->IsTeardropArea() )
-            {
-                if( aZone->GetNetCode() == 0
-                    || pad->GetZoneLayerOverride( aLayer ) == ZLO_FORCE_NO_ZONE_CONNECTION )
-                {
-                    noConnection = true;
-                }
-            }
-
-            // Check if the pad is backdrilled or post-machined on this layer
-            if( pad->IsBackdrilledOrPostMachined( aLayer ) )
-                noConnection = true;
-
-            if( noConnection )
-            {
-                // collect these for knockout in buildCopperItemClearances()
-                aNoConnectionPads.push_back( pad );
-                continue;
-            }
-
-            // For hatch zones, respect the zone connection type just like solid zones
-            // Pads with THERMAL connection get thermal rings; FULL connections get no knockout;
-            // NONE connections get handled later in buildCopperItemClearances.
-            if( aZone->GetFillMode() == ZONE_FILL_MODE::HATCH_PATTERN )
-            {
-                constraint = bds.m_DRCEngine->EvalZoneConnection( pad, aZone, aLayer );
-                connection = constraint.m_ZoneConnection;
-
-                if( connection == ZONE_CONNECTION::THERMAL && !pad->CanFlashLayer( aLayer ) )
-                    connection = ZONE_CONNECTION::NONE;
-
-                switch( connection )
-                {
-                case ZONE_CONNECTION::THERMAL:
-                {
-                    padShape = pad->GetEffectiveShape( aLayer, FLASHING::ALWAYS_FLASHED );
-
-                    if( aFill.Collide( padShape.get(), 0 ) )
+                    if( !aZone->IsTeardropArea() )
                     {
-                        // Get the thermal relief gap
-                        constraint = bds.m_DRCEngine->EvalRules( THERMAL_RELIEF_GAP_CONSTRAINT, pad,
-                                                                  aZone, aLayer );
-                        int thermalGap = constraint.GetValue().Min();
-
-                        // Knock out the thermal gap only - the thermal ring will be added separately
-                        aThermalConnectionPads.push_back( pad );
-                        addKnockout( pad, aLayer, thermalGap, holes );
+                        if( aZone->GetNetCode() == 0
+                            || pad->GetZoneLayerOverride( aLayer ) == ZLO_FORCE_NO_ZONE_CONNECTION )
+                        {
+                            noConnection = true;
+                        }
                     }
 
-                    break;
-                }
+                    // Check if the pad is backdrilled or post-machined on this layer
+                    if( pad->IsBackdrilledOrPostMachined( aLayer ) )
+                        noConnection = true;
 
-                case ZONE_CONNECTION::NONE:
-                    // Will be handled by buildCopperItemClearances
-                    aNoConnectionPads.push_back( pad );
-                    break;
+                    if( noConnection )
+                    {
+                        // collect these for knockout in buildCopperItemClearances()
+                        aNoConnectionPads.push_back( pad );
+                        return;
+                    }
 
-                case ZONE_CONNECTION::FULL:
-                default:
-                    // No knockout - pad connects directly to the hatch
-                    break;
-                }
+                    // For hatch zones, respect the zone connection type just like solid zones
+                    // Pads with THERMAL connection get thermal rings; FULL connections get no knockout;
+                    // NONE connections get handled later in buildCopperItemClearances.
+                    if( aZone->GetFillMode() == ZONE_FILL_MODE::HATCH_PATTERN )
+                    {
+                        constraint = bds.m_DRCEngine->EvalZoneConnection( pad, aZone, aLayer );
+                        connection = constraint.m_ZoneConnection;
 
-                continue;
-            }
+                        if( connection == ZONE_CONNECTION::THERMAL && !pad->CanFlashLayer( aLayer ) )
+                            connection = ZONE_CONNECTION::NONE;
 
-            if( aZone->IsTeardropArea() )
-            {
-                connection = ZONE_CONNECTION::FULL;
-            }
-            else
-            {
-                constraint = bds.m_DRCEngine->EvalZoneConnection( pad, aZone, aLayer );
-                connection = constraint.m_ZoneConnection;
-            }
+                        switch( connection )
+                        {
+                        case ZONE_CONNECTION::THERMAL:
+                        {
+                            padShape = pad->GetEffectiveShape( aLayer, FLASHING::ALWAYS_FLASHED );
 
-            if( connection == ZONE_CONNECTION::THERMAL && !pad->CanFlashLayer( aLayer ) )
-                connection = ZONE_CONNECTION::NONE;
+                            if( aFill.Collide( padShape.get(), 0 ) )
+                            {
+                                // Get the thermal relief gap
+                                constraint = bds.m_DRCEngine->EvalRules( THERMAL_RELIEF_GAP_CONSTRAINT, pad,
+                                                                          aZone, aLayer );
+                                int thermalGap = constraint.GetValue().Min();
 
-            switch( connection )
-            {
-            case ZONE_CONNECTION::THERMAL:
-                padShape = pad->GetEffectiveShape( aLayer, FLASHING::ALWAYS_FLASHED );
+                                // Knock out the thermal gap only - the thermal ring will be added separately
+                                aThermalConnectionPads.push_back( pad );
+                                addKnockout( pad, aLayer, thermalGap, holes );
+                            }
 
-                if( aFill.Collide( padShape.get(), 0 ) )
-                {
-                    constraint = bds.m_DRCEngine->EvalRules( THERMAL_RELIEF_GAP_CONSTRAINT, pad, aZone, aLayer );
-                    padClearance = constraint.GetValue().Min();
+                            break;
+                        }
 
-                    aThermalConnectionPads.push_back( pad );
-                    addKnockout( pad, aLayer, padClearance, holes );
-                }
+                        case ZONE_CONNECTION::NONE:
+                            // Will be handled by buildCopperItemClearances
+                            aNoConnectionPads.push_back( pad );
+                            break;
 
-                break;
+                        case ZONE_CONNECTION::FULL:
+                        default:
+                            // No knockout - pad connects directly to the hatch
+                            break;
+                        }
 
-            case ZONE_CONNECTION::NONE:
-                constraint = bds.m_DRCEngine->EvalRules( PHYSICAL_CLEARANCE_CONSTRAINT, pad, aZone, aLayer );
+                        return;
+                    }
 
-                if( constraint.GetValue().Min() > aZone->GetLocalClearance().value() )
-                    padClearance = constraint.GetValue().Min();
-                else
-                    padClearance = aZone->GetLocalClearance().value();
-
-                if( pad->FlashLayer( aLayer ) )
-                {
-                    addKnockout( pad, aLayer, padClearance, holes );
-                }
-                else if( pad->GetDrillSize().x > 0 )
-                {
-                    constraint = bds.m_DRCEngine->EvalRules( PHYSICAL_HOLE_CLEARANCE_CONSTRAINT, pad, aZone, aLayer );
-
-                    if( constraint.GetValue().Min() > padClearance )
-                        holeClearance = constraint.GetValue().Min();
+                    if( aZone->IsTeardropArea() )
+                    {
+                        connection = ZONE_CONNECTION::FULL;
+                    }
                     else
-                        holeClearance = padClearance;
+                    {
+                        constraint = bds.m_DRCEngine->EvalZoneConnection( pad, aZone, aLayer );
+                        connection = constraint.m_ZoneConnection;
+                    }
 
-                    pad->TransformHoleToPolygon( holes, holeClearance, m_maxError, ERROR_OUTSIDE );
-                }
+                    if( connection == ZONE_CONNECTION::THERMAL && !pad->CanFlashLayer( aLayer ) )
+                        connection = ZONE_CONNECTION::NONE;
 
-                break;
+                    switch( connection )
+                    {
+                    case ZONE_CONNECTION::THERMAL:
+                        padShape = pad->GetEffectiveShape( aLayer, FLASHING::ALWAYS_FLASHED );
 
-            default:
-                // No knockout
-                continue;
-            }
+                        if( aFill.Collide( padShape.get(), 0 ) )
+                        {
+                            constraint = bds.m_DRCEngine->EvalRules( THERMAL_RELIEF_GAP_CONSTRAINT, pad, aZone,
+                                                                     aLayer );
+                            padClearance = constraint.GetValue().Min();
+
+                            aThermalConnectionPads.push_back( pad );
+                            addKnockout( pad, aLayer, padClearance, holes );
+                        }
+
+                        break;
+
+                    case ZONE_CONNECTION::NONE:
+                        constraint = bds.m_DRCEngine->EvalRules( PHYSICAL_CLEARANCE_CONSTRAINT, pad, aZone, aLayer );
+
+                        if( constraint.GetValue().Min() > aZone->GetLocalClearance().value() )
+                            padClearance = constraint.GetValue().Min();
+                        else
+                            padClearance = aZone->GetLocalClearance().value();
+
+                        if( pad->FlashLayer( aLayer ) )
+                        {
+                            addKnockout( pad, aLayer, padClearance, holes );
+                        }
+                        else if( pad->GetDrillSize().x > 0 )
+                        {
+                            constraint = bds.m_DRCEngine->EvalRules( PHYSICAL_HOLE_CLEARANCE_CONSTRAINT, pad,
+                                                                     aZone, aLayer );
+
+                            if( constraint.GetValue().Min() > padClearance )
+                                holeClearance = constraint.GetValue().Min();
+                            else
+                                holeClearance = padClearance;
+
+                            pad->TransformHoleToPolygon( holes, holeClearance, m_maxError, ERROR_OUTSIDE );
+                        }
+
+                        break;
+
+                    default:
+                        // No knockout
+                        return;
+                    }
+                } );
+
+        if( aThermalConnectionPads.size() > thermals )
+        {
+            std::optional<PAD_KNOCKOUT_KEY> key = thermalKey( pad, aLayer );
+
+            if( key && !padThermals.emplace( run, *key ).second )
+                aThermalConnectionPads.pop_back();
         }
     }
 
@@ -2444,88 +2544,87 @@ void ZONE_FILLER::knockoutThermalReliefs( const ZONE* aZone, PCB_LAYER_ID aLayer
                 continue;
 
             PCB_VIA* via = static_cast<PCB_VIA*>( track );
+            size_t   thermals = aThermalConnectionPads.size();
 
-            if( !via->IsOnLayer( aLayer ) )
-                continue;
+            int run = dedup.Knockout( via,
+                    [&]()
+                    {
+                        if( !via->IsOnLayer( aLayer ) )
+                            return;
 
-            BOX2I viaBBox = via->GetBoundingBox();
-            viaBBox.Inflate( m_worstClearance );
+                        BOX2I viaBBox = via->GetBoundingBox();
+                        viaBBox.Inflate( m_worstClearance );
 
-            if( !viaBBox.Intersects( aZone->GetBoundingBox() ) )
-                continue;
+                        if( !viaBBox.Intersects( aZone->GetBoundingBox() ) )
+                            return;
 
-            // Deduplicate coincident vias (circular, so use max of drill and width)
-            int viaEffectiveSize = std::max( via->GetDrillValue(), via->GetWidth( aLayer ) );
-            VIA_KNOCKOUT_KEY viaKey{ via->GetPosition(), viaEffectiveSize, via->GetNetCode() };
+                        bool noConnection = via->GetNetCode() != aZone->GetNetCode()
+                                || ( via->Padstack().UnconnectedLayerMode() == UNCONNECTED_LAYER_MODE::START_END_ONLY
+                                     && aLayer != via->Padstack().Drill().start
+                                     && aLayer != via->Padstack().Drill().end );
 
-            if( !processedVias.insert( viaKey ).second )
+                        if( via->GetZoneLayerOverride( aLayer ) == ZLO_FORCE_NO_ZONE_CONNECTION )
+                            noConnection = true;
+
+                        // Check if this layer is affected by backdrill or post-machining
+                        if( via->IsBackdrilledOrPostMachined( aLayer ) )
+                        {
+                            noConnection = true;
+
+                            // Either drill slot may hold a bottom backdrill, so read the whole padstack
+                            int knockoutSize = via->Padstack().GetMaxHoleSize();
+
+                            if( knockoutSize > 0 )
+                            {
+                                int clearance = aZone->GetLocalClearance().value_or( 0 );
+
+                                TransformCircleToPolygon( holes, via->GetPosition(), knockoutSize / 2 + clearance,
+                                                          m_maxError, ERROR_OUTSIDE );
+                            }
+                        }
+
+                        if( noConnection )
+                            return;
+
+                        constraint = bds.m_DRCEngine->EvalZoneConnection( via, aZone, aLayer );
+                        connection = constraint.m_ZoneConnection;
+
+                        switch( connection )
+                        {
+                        case ZONE_CONNECTION::THERMAL:
+                        {
+                            constraint = bds.m_DRCEngine->EvalRules( THERMAL_RELIEF_GAP_CONSTRAINT, via,
+                                                                      aZone, aLayer );
+                            int thermalGap = constraint.GetValue().Min();
+
+                            // Only force thermal if the via is small enough to be isolated in a hatch hole.
+                            // A via wider than the hole width will always touch the webbing naturally.
+                            if( thermalGap > 0 )
+                            {
+                                aThermalConnectionPads.push_back( via );
+                                addKnockout( via, aLayer, thermalGap, holes );
+                            }
+
+                            break;
+                        }
+
+                        case ZONE_CONNECTION::NONE:
+                            // Will be handled by buildCopperItemClearances
+                            break;
+
+                        case ZONE_CONNECTION::FULL:
+                        default:
+                            // No knockout. A small via in a hatch hole would be isolated, so register it
+                            // to drop that hole and keep the via on the webbing.
+                            aSolidConnectionItems.push_back( via );
+                            break;
+                        }
+                    } );
+
+            if( aThermalConnectionPads.size() > thermals
+                && !viaThermals.emplace( run, thermalKey( via, aLayer ) ).second )
             {
-                if( aDedupSkipped )
-                    aDedupSkipped->push_back( via->GetBoundingBox() );
-
-                continue;
-            }
-
-            bool noConnection = via->GetNetCode() != aZone->GetNetCode()
-                    || ( via->Padstack().UnconnectedLayerMode() == UNCONNECTED_LAYER_MODE::START_END_ONLY
-                         && aLayer != via->Padstack().Drill().start
-                         && aLayer != via->Padstack().Drill().end );
-
-            if( via->GetZoneLayerOverride( aLayer ) == ZLO_FORCE_NO_ZONE_CONNECTION )
-                noConnection = true;
-
-            // Check if this layer is affected by backdrill or post-machining
-            if( via->IsBackdrilledOrPostMachined( aLayer ) )
-            {
-                noConnection = true;
-
-                // Either drill slot may hold a bottom backdrill, so read the whole padstack
-                int knockoutSize = via->Padstack().GetMaxHoleSize();
-
-                if( knockoutSize > 0 )
-                {
-                    int clearance = aZone->GetLocalClearance().value_or( 0 );
-
-                    TransformCircleToPolygon( holes, via->GetPosition(), knockoutSize / 2 + clearance,
-                                              m_maxError, ERROR_OUTSIDE );
-                }
-            }
-
-            if( noConnection )
-                continue;
-
-            constraint = bds.m_DRCEngine->EvalZoneConnection( via, aZone, aLayer );
-            connection = constraint.m_ZoneConnection;
-
-            switch( connection )
-            {
-            case ZONE_CONNECTION::THERMAL:
-            {
-                constraint = bds.m_DRCEngine->EvalRules( THERMAL_RELIEF_GAP_CONSTRAINT, via,
-                                                          aZone, aLayer );
-                int thermalGap = constraint.GetValue().Min();
-
-                // Only force thermal if the via is small enough to be isolated in a hatch hole.
-                // A via wider than the hole width will always touch the webbing naturally.
-                if( thermalGap > 0 )
-                {
-                    aThermalConnectionPads.push_back( via );
-                    addKnockout( via, aLayer, thermalGap, holes );
-                }
-
-                break;
-            }
-
-            case ZONE_CONNECTION::NONE:
-                // Will be handled by buildCopperItemClearances
-                break;
-
-            case ZONE_CONNECTION::FULL:
-            default:
-                // No knockout. A small via in a hatch hole would be isolated, so register it
-                // to drop that hole and keep the via on the webbing.
-                aSolidConnectionItems.push_back( via );
-                break;
+                aThermalConnectionPads.pop_back();
             }
         }
     }
@@ -2541,16 +2640,12 @@ void ZONE_FILLER::knockoutThermalReliefs( const ZONE* aZone, PCB_LAYER_ID aLayer
 void ZONE_FILLER::buildCopperItemClearances( const ZONE* aZone, PCB_LAYER_ID aLayer,
                                              const std::vector<PAD*>& aNoConnectionPads,
                                              SHAPE_POLY_SET& aHoles,
-                                             bool aIncludeZoneClearances,
-                                             std::vector<BOX2I>* aDedupSkipped )
+                                             bool aIncludeZoneClearances )
 {
     BOARD_DESIGN_SETTINGS& bds = m_board->GetDesignSettings();
     long                   ticker = 0;
 
-    // Deduplication sets for coincident items
-    std::unordered_set<PAD_KNOCKOUT_KEY, PAD_KNOCKOUT_KEY_HASH>     processedPads;
-    std::unordered_set<VIA_KNOCKOUT_KEY, VIA_KNOCKOUT_KEY_HASH>     processedVias;
-    std::unordered_set<TRACK_KNOCKOUT_KEY, TRACK_KNOCKOUT_KEY_HASH> processedTracks;
+    KNOCKOUT_DEDUP         dedup( aHoles );
 
     auto checkForCancel =
             [&ticker]( PROGRESS_REPORTER* aReporter ) -> bool
@@ -2634,39 +2729,7 @@ void ZONE_FILLER::buildCopperItemClearances( const ZONE* aZone, PCB_LAYER_ID aLa
         if( checkForCancel( m_progressReporter ) )
             return;
 
-        // Deduplicate coincident pads (skip custom pads - they have complex shapes)
-        PAD_SHAPE padShape = pad->GetShape( aLayer );
-
-        if( padShape != PAD_SHAPE::CUSTOM )
-        {
-            // For circular pads: use max of drill and pad size; otherwise just pad size
-            VECTOR2I padSize = pad->GetSize( aLayer );
-            VECTOR2I effectiveSize;
-
-            if( padShape == PAD_SHAPE::CIRCLE )
-            {
-                int drill = std::max( pad->GetDrillSize().x, pad->GetDrillSize().y );
-                int maxDim = std::max( { padSize.x, padSize.y, drill } );
-                effectiveSize = VECTOR2I( maxDim, maxDim );
-            }
-            else
-            {
-                effectiveSize = padSize;
-            }
-
-            PAD_KNOCKOUT_KEY padKey{ pad->GetPosition(), effectiveSize, static_cast<int>( padShape ),
-                                     pad->GetOrientation(), pad->GetNetCode() };
-
-            if( !processedPads.insert( padKey ).second )
-            {
-                if( aDedupSkipped )
-                    aDedupSkipped->push_back( pad->GetBoundingBox() );
-
-                continue;
-            }
-        }
-
-        knockoutPadClearance( pad );
+        dedup.Knockout( pad, [&]() { knockoutPadClearance( pad ); } );
     }
 
     // Add non-connected track clearances
@@ -2763,35 +2826,7 @@ void ZONE_FILLER::buildCopperItemClearances( const ZONE* aZone, PCB_LAYER_ID aLa
         if( checkForCancel( m_progressReporter ) )
             return;
 
-        // Deduplicate coincident tracks and vias
-        if( track->Type() == PCB_VIA_T )
-        {
-            PCB_VIA* via = static_cast<PCB_VIA*>( track );
-            int viaEffectiveSize = std::max( via->GetDrillValue(), via->GetWidth( aLayer ) );
-            VIA_KNOCKOUT_KEY viaKey{ via->GetPosition(), viaEffectiveSize, via->GetNetCode() };
-
-            if( !processedVias.insert( viaKey ).second )
-            {
-                if( aDedupSkipped )
-                    aDedupSkipped->push_back( via->GetBoundingBox() );
-
-                continue;
-            }
-        }
-        else
-        {
-            TRACK_KNOCKOUT_KEY trackKey( track->GetStart(), track->GetEnd(), track->GetWidth() );
-
-            if( !processedTracks.insert( trackKey ).second )
-            {
-                if( aDedupSkipped )
-                    aDedupSkipped->push_back( track->GetBoundingBox() );
-
-                continue;
-            }
-        }
-
-        knockoutTrackClearance( track );
+        dedup.Knockout( track, [&]() { knockoutTrackClearance( track ); } );
     }
 
     // Add graphic item clearances.
@@ -3286,7 +3321,6 @@ bool ZONE_FILLER::fillCopperZone( const ZONE* aZone, PCB_LAYER_ID aLayer, PCB_LA
     std::deque<SHAPE_LINE_CHAIN> thermalSpokes;
     std::vector<BOARD_ITEM*>     thermalSpokeOwners;
     SHAPE_POLY_SET               clearanceHoles;
-    std::vector<BOX2I>           dedupSkipped;
 
     aFillPolys = aSmoothedOutline;
     DUMP_POLYS_TO_COPPER_LAYER( aFillPolys, In1_Cu, wxT( "smoothed-outline" ) );
@@ -3298,8 +3332,7 @@ bool ZONE_FILLER::fillCopperZone( const ZONE* aZone, PCB_LAYER_ID aLayer, PCB_LA
      * Knockout thermal reliefs.
      */
 
-    knockoutThermalReliefs( aZone, aLayer, aFillPolys, thermalConnectionPads, noConnectionPads, solidConnectionItems,
-                            &dedupSkipped );
+    knockoutThermalReliefs( aZone, aLayer, aFillPolys, thermalConnectionPads, noConnectionPads, solidConnectionItems );
     DUMP_POLYS_TO_COPPER_LAYER( aFillPolys, In2_Cu, wxT( "minus-thermal-reliefs" ) );
 
     if( m_progressReporter && m_progressReporter->IsCancelled() )
@@ -3336,7 +3369,7 @@ bool ZONE_FILLER::fillCopperZone( const ZONE* aZone, PCB_LAYER_ID aLayer, PCB_LA
     const bool iterativeRefill = ADVANCED_CFG::GetCfg().m_ZoneFillIterativeRefill;
 
     buildCopperItemClearances( aZone, aLayer, noConnectionPads, clearanceHoles,
-                               !iterativeRefill /* include zone clearances only if not iterative */, &dedupSkipped );
+                               !iterativeRefill /* include zone clearances only if not iterative */ );
 
     if( iterativeRefill )
     {
@@ -3526,10 +3559,6 @@ bool ZONE_FILLER::fillCopperZone( const ZONE* aZone, PCB_LAYER_ID aLayer, PCB_LA
             blocked = alg::contains( noConnectionPads, other ) || !other->CanFlashLayer( aLayer )
                       || connection.m_ZoneConnection == ZONE_CONNECTION::NONE;
         }
-
-        // A coincident item skipped by the knockout dedup may differ from the one kept
-        for( size_t ii = 0; ii < dedupSkipped.size() && !blocked; ++ii )
-            blocked = dedupSkipped[ii].Intersects( spokeBox );
 
         if( blocked )
             continue;

@@ -102,24 +102,14 @@ private:
 
     void addHoleKnockout( PAD* aPad, int aGap, SHAPE_POLY_SET& aHoles );
 
-    /**
-     * @param aDedupSkipped if non-null, receives the bounding box of each coincident pad or via
-     *                      skipped as a duplicate.
-     */
     void knockoutThermalReliefs( const ZONE* aZone, PCB_LAYER_ID aLayer, SHAPE_POLY_SET& aFill,
                                  std::vector<BOARD_ITEM*>& aThermalConnectionPads, std::vector<PAD*>& aNoConnectionPads,
-                                 std::vector<BOARD_ITEM*>& aSolidConnectionItems,
-                                 std::vector<BOX2I>* aDedupSkipped = nullptr );
+                                 std::vector<BOARD_ITEM*>& aSolidConnectionItems );
 
-    /**
-     * @param aDedupSkipped if non-null, receives the bounding box of each coincident pad, via or
-     *                      track skipped as a duplicate.
-     */
     void buildCopperItemClearances( const ZONE* aZone, PCB_LAYER_ID aLayer,
                                     const std::vector<PAD*>& aNoConnectionPads,
                                     SHAPE_POLY_SET& aHoles,
-                                    bool aIncludeZoneClearances = true,
-                                    std::vector<BOX2I>* aDedupSkipped = nullptr );
+                                    bool aIncludeZoneClearances = true );
 
     /**
      * Build clearance knockout holes for higher-priority zones on different nets.
