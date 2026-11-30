@@ -1459,8 +1459,10 @@ void SCH_IO_EAGLE::loadFrame( const std::unique_ptr<EFRAME>& aFrame, std::vector
 SCH_IO_EAGLE::SHEET_WIRING SCH_IO_EAGLE::collectSheetWiring( const std::unique_ptr<ESHEET>& aSheet,
                                                               SCH_SCREEN* aScreen )
 {
-    SHEET_WIRING             wiring;
-    std::map<VECTOR2I, int>  netAt;
+    SHEET_WIRING wiring;
+
+    // libc++ bypasses std::less<VECTOR2I> and orders by length, merging distinct equidistant points
+    std::map<std::pair<int, int>, int> netAt;
 
     for( const std::unique_ptr<ENET>& enet : aSheet->nets )
     {
@@ -1481,8 +1483,8 @@ SCH_IO_EAGLE::SHEET_WIRING SCH_IO_EAGLE::collectSheetWiring( const std::unique_p
 
                 wiring.Detour.AddWire( seg, net );
                 segmentWires.push_back( seg );
-                netAt.try_emplace( seg.A, net );
-                netAt.try_emplace( seg.B, net );
+                netAt.try_emplace( std::pair( seg.A.x, seg.A.y ), net );
+                netAt.try_emplace( std::pair( seg.B.x, seg.B.y ), net );
             }
 
             for( const std::unique_ptr<EJUNCTION>& ejunction : esegment->junctions )
@@ -1490,7 +1492,7 @@ SCH_IO_EAGLE::SHEET_WIRING SCH_IO_EAGLE::collectSheetWiring( const std::unique_p
                 VECTOR2I pos( ejunction->x.ToSchUnits(), -ejunction->y.ToSchUnits() );
 
                 wiring.Detour.AddContact( pos, net );
-                netAt.try_emplace( pos, net );
+                netAt.try_emplace( std::pair( pos.x, pos.y ), net );
             }
 
             // A detached label is moved onto its wire later, so only labels already on a wire are obstacles
@@ -1522,7 +1524,7 @@ SCH_IO_EAGLE::SHEET_WIRING SCH_IO_EAGLE::collectSheetWiring( const std::unique_p
                 continue;
 
             const VECTOR2I pos = symbol->GetPinPhysicalPosition( pin );
-            auto           it = netAt.find( pos );
+            auto           it = netAt.find( std::pair( pos.x, pos.y ) );
 
             wiring.Detour.AddContact( pos, it != netAt.end() ? it->second : wiring.Detour.AnonymousNet() );
         }

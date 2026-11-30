@@ -30,6 +30,7 @@
 #include <core/mirror.h>
 #include <core/kicad_algo.h>
 #include <set>
+#include <tuple>
 #include <eda_text.h>
 #include <macros.h>
 #include <progress_reporter.h>
@@ -1112,7 +1113,9 @@ void CADSTAR_SCH_ARCHIVE_LOADER::loadNets()
     // Every pin is an obstacle for wires of other nets, the terminals of a net carry its identity
     std::map<LAYER_ID, SCH_IO_WIRE_DETOUR> detours;
     std::map<NET_ID, int>                  netIds;
-    std::set<std::pair<LAYER_ID, VECTOR2I>> terminalPoints;
+
+    // VECTOR2I orders by length on 10.0, which would merge distinct equidistant points
+    std::set<std::tuple<LAYER_ID, int, int>> terminalPoints;
 
     for( const auto& [netID, net] : Schematic.Nets )
     {
@@ -1129,7 +1132,7 @@ void CADSTAR_SCH_ARCHIVE_LOADER::loadNets()
             const VECTOR2I kiPos = getKiCadPoint( pos );
 
             detours[symIt->second.LayerID].AddContact( kiPos, netIndex );
-            terminalPoints.emplace( symIt->second.LayerID, kiPos );
+            terminalPoints.emplace( symIt->second.LayerID, kiPos.x, kiPos.y );
         }
     }
 
@@ -1146,7 +1149,7 @@ void CADSTAR_SCH_ARCHIVE_LOADER::loadNets()
 
                 const VECTOR2I pos = symbol->GetPinPhysicalPosition( pin );
 
-                if( !terminalPoints.count( { layerID, pos } ) )
+                if( !terminalPoints.count( { layerID, pos.x, pos.y } ) )
                     detours[layerID].AddContact( pos, detours[layerID].AnonymousNet() );
             }
         }
