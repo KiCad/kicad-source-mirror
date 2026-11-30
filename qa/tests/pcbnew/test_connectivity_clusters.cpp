@@ -23,10 +23,14 @@
 #include <pcbnew_utils/board_test_utils.h>
 
 #include <board.h>
+#include <board_commit.h>
 #include <connectivity/connectivity_algo.h>
 #include <connectivity/connectivity_data.h>
+#include <pcb_track.h>
 #include <ratsnest/ratsnest_data.h>
 #include <settings/settings_manager.h>
+#include <tool/tool_manager.h>
+#include <zone.h>
 
 #include <deque>
 #include <map>
@@ -207,6 +211,71 @@ BOOST_DATA_TEST_CASE( ClustersAndRatsnestMatchTheBoard, boost::unit_test::data::
 
     checkClustersAreConnectedComponents( m_board.get() );
     checkRatsnestSpansClusters( m_board.get() );
+}
+
+
+// Re-adding one zone must weigh every zone a zone-only via touches, as a full rebuild does
+BOOST_AUTO_TEST_CASE( ZoneUpdateKeepsViaOnItsOwnZone )
+{
+    KI_TEST::LoadBoard( m_settingsManager, "issue24312/issue24312", m_board );
+
+    ZONE* power = nullptr;
+
+    for( ZONE* zone : m_board->Zones() )
+    {
+        if( zone->GetNetname() == wxS( "+3V3" ) )
+            power = zone;
+    }
+
+    BOOST_REQUIRE( power );
+
+    std::shared_ptr<CN_CONNECTIVITY_ALGO> algo = m_board->GetConnectivity()->GetConnectivityAlgo();
+
+    auto zoneNets =
+            [&]( PCB_VIA* aVia )
+            {
+                std::set<wxString> nets;
+
+                for( CN_ITEM* item : algo->ItemEntry( aVia ).GetItems() )
+                {
+                    for( CN_ITEM* connected : item->ConnectedItems() )
+                    {
+                        if( connected->Parent()->Type() != PCB_ZONE_T )
+                            return std::set<wxString>();
+
+                        nets.insert( connected->Parent()->GetNetname() );
+                    }
+                }
+
+                return nets;
+            };
+
+    const VECTOR2I viaPos( pcbIUScale.mmToIU( 151.8 ), pcbIUScale.mmToIU( 105.1 ) );
+    PCB_VIA*       via = nullptr;
+
+    for( PCB_TRACK* track : m_board->Tracks() )
+    {
+        if( track->Type() == PCB_VIA_T && track->GetPosition() == viaPos )
+            via = static_cast<PCB_VIA*>( track );
+    }
+
+    BOOST_REQUIRE( via );
+    BOOST_REQUIRE( zoneNets( via ) == std::set<wxString>{ wxS( "GND" ) } );
+
+    // A moved zone keeps its old fill, which now overlaps the GND via
+    TOOL_MANAGER toolMgr;
+    toolMgr.SetEnvironment( m_board.get(), nullptr, nullptr, nullptr, nullptr );
+
+    KI_TEST::DUMMY_TOOL* dummyTool = new KI_TEST::DUMMY_TOOL();
+    toolMgr.RegisterTool( dummyTool );
+
+    BOARD_COMMIT commit( &toolMgr, true, false );
+    commit.Modify( power );
+    power->Move( VECTOR2I( pcbIUScale.mmToIU( 1 ), 0 ) );
+    commit.Push( wxS( "Move zone" ), SKIP_UNDO | SKIP_SET_DIRTY );
+
+    BOOST_REQUIRE( zoneNets( via ).count( wxS( "+3V3" ) ) );
+    BOOST_CHECK_EQUAL( via->GetNetname(), wxS( "GND" ) );
 }
 
 

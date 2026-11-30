@@ -309,7 +309,7 @@ public:
     void SetProgressReporter( PROGRESS_REPORTER* aReporter );
 
 private:
-    void searchConnections();
+    void searchConnections( BOARD_COMMIT* aCommit = nullptr );
 
     void propagateConnections( BOARD_COMMIT* aCommit = nullptr );
 
@@ -346,11 +346,10 @@ private:
 class CN_VISITOR
 {
 public:
-    CN_VISITOR( CN_ITEM* aItem, std::vector<std::pair<CN_ITEM*, int>>* aDeferredNetCodes,
-                std::mutex* aDeferredNetCodesMutex ) :
+    CN_VISITOR( CN_ITEM* aItem, std::vector<CN_ITEM*>* aZoneVias, std::mutex* aZoneViasMutex ) :
         m_item( aItem ),
-        m_deferredNetCodes( aDeferredNetCodes ),
-        m_deferredNetCodesMutex( aDeferredNetCodesMutex )
+        m_zoneVias( aZoneVias ),
+        m_zoneViasMutex( aZoneViasMutex )
     {}
 
     bool operator()( CN_ITEM* aCandidate );
@@ -363,10 +362,10 @@ protected:
 protected:
     CN_ITEM* m_item;        ///< The item we are looking for connections to.
 
-    /// Deferred net code changes collected during parallel connectivity search. Thread-safe
-    /// collection via mutex. Processed after parallel search completes.
-    std::vector<std::pair<CN_ITEM*, int>>* m_deferredNetCodes;
-    std::mutex* m_deferredNetCodesMutex;
+    /// Vias found touching a zone during parallel connectivity search. Thread-safe
+    /// collection via mutex. Their net codes are resolved after parallel search completes.
+    std::vector<CN_ITEM*>* m_zoneVias;
+    std::mutex*            m_zoneViasMutex;
 };
 
 #endif
