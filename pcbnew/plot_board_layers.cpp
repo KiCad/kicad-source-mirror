@@ -48,11 +48,10 @@
 
 void GenerateLayerPoly( SHAPE_POLY_SET* aResult, BOARD *aBoard, PLOTTER* aPlotter, PCB_LAYER_ID aLayer,
                         bool aPlotFPText, bool aPlotReferences, bool aPlotValues,
-                        std::function<void( const FOOTPRINT* )> aFootprintHandler = []( const FOOTPRINT* ){} );
+                        const std::function<void( const FOOTPRINT* )>& aFootprintHandler = []( const FOOTPRINT* ){} );
 
 
-void PlotLayer( BOARD* aBoard, PLOTTER* aPlotter, const LSET& layerMask,
-                const PCB_PLOT_PARAMS& plotOpts )
+void PlotLayer( BOARD* aBoard, PLOTTER* aPlotter, const LSET& layerMask, const PCB_PLOT_PARAMS& plotOpts )
 {
     // PlotLayerOutlines() is designed only for DXF plotters.
     if( plotOpts.GetFormat() == PLOT_FORMAT::DXF && plotOpts.GetDXFPlotPolygonMode() )
@@ -62,10 +61,10 @@ void PlotLayer( BOARD* aBoard, PLOTTER* aPlotter, const LSET& layerMask,
 };
 
 
-void PlotPolySet( BOARD* aBoard, PLOTTER* aPlotter, const PCB_PLOT_PARAMS& aPlotOpt,
-                  SHAPE_POLY_SET* aPolySet, PCB_LAYER_ID aLayer )
+void PlotPolySet( BOARD* aBoard, PLOTTER* aPlotter, const PCB_PLOT_PARAMS& aPlotParams, SHAPE_POLY_SET* aPolySet,
+                  PCB_LAYER_ID aLayer )
 {
-    BRDITEMS_PLOTTER itemplotter( aPlotter, aBoard, aPlotOpt );
+    BRDITEMS_PLOTTER itemplotter( aPlotter, aBoard, aPlotParams );
     LSET             layers = { aLayer };
 
     itemplotter.SetLayerSet( layers );
@@ -91,63 +90,62 @@ void PlotPolySet( BOARD* aBoard, PLOTTER* aPlotter, const PCB_PLOT_PARAMS& aPlot
  * unless the minimum thickness is 0.
  */
 void PlotSolderMaskLayer( BOARD* aBoard, PLOTTER* aPlotter, const LSET& aLayerMask,
-                          const PCB_PLOT_PARAMS& aPlotOpt )
+                          const PCB_PLOT_PARAMS& aPlotParams )
 {
     if( aBoard->GetDesignSettings().m_SolderMaskMinWidth == 0 )
     {
-        PlotLayer( aBoard, aPlotter, aLayerMask, aPlotOpt );
+        PlotLayer( aBoard, aPlotter, aLayerMask, aPlotParams );
         return;
     }
 
     SHAPE_POLY_SET solderMask;
     PCB_LAYER_ID   layer = aLayerMask[B_Mask] ? B_Mask : F_Mask;
 
-    GenerateLayerPoly( &solderMask, aBoard, aPlotter, layer, aPlotOpt.GetPlotFPText(),
-                       aPlotOpt.GetPlotReference(), aPlotOpt.GetPlotValue() );
+    GenerateLayerPoly( &solderMask, aBoard, aPlotter, layer, aPlotParams.GetPlotFPText(),
+                       aPlotParams.GetPlotReference(), aPlotParams.GetPlotValue() );
 
-    PlotPolySet( aBoard, aPlotter, aPlotOpt, &solderMask, layer );
+    PlotPolySet( aBoard, aPlotter, aPlotParams, &solderMask, layer );
 }
 
 
 void PlotClippedSilkLayer( BOARD* aBoard, PLOTTER* aPlotter, const LSET& aLayerMask,
-                           const PCB_PLOT_PARAMS& aPlotOpt )
+                           const PCB_PLOT_PARAMS& aPlotParams )
 {
     SHAPE_POLY_SET silkscreen, solderMask;
     PCB_LAYER_ID   silkLayer = aLayerMask[F_SilkS] ? F_SilkS : B_SilkS;
     PCB_LAYER_ID   maskLayer = aLayerMask[F_SilkS] ? F_Mask : B_Mask;
 
-    GenerateLayerPoly( &silkscreen, aBoard, aPlotter, silkLayer, aPlotOpt.GetPlotFPText(),
-                       aPlotOpt.GetPlotReference(), aPlotOpt.GetPlotValue(),
+    GenerateLayerPoly( &silkscreen, aBoard, aPlotter, silkLayer, aPlotParams.GetPlotFPText(),
+                       aPlotParams.GetPlotReference(), aPlotParams.GetPlotValue(),
                        [&]( const FOOTPRINT* footprint )
                        {
                            aPlotter->MarkFootprintPlotted( footprint );
                        } );
 
-    GenerateLayerPoly( &solderMask, aBoard, aPlotter, maskLayer, aPlotOpt.GetPlotFPText(),
-                       aPlotOpt.GetPlotReference(), aPlotOpt.GetPlotValue() );
+    GenerateLayerPoly( &solderMask, aBoard, aPlotter, maskLayer, aPlotParams.GetPlotFPText(),
+                       aPlotParams.GetPlotReference(), aPlotParams.GetPlotValue() );
 
     silkscreen.BooleanSubtract( solderMask );
-    PlotPolySet( aBoard, aPlotter, aPlotOpt, &silkscreen, silkLayer );
+    PlotPolySet( aBoard, aPlotter, aPlotParams, &silkscreen, silkLayer );
 }
 
 
-void PlotBoardLayers( BOARD* aBoard, PLOTTER* aPlotter, const LSEQ& aLayers,
-                      const PCB_PLOT_PARAMS& aPlotOptions )
+void PlotBoardLayers( BOARD* aBoard, PLOTTER* aPlotter, const LSEQ& aLayers, const PCB_PLOT_PARAMS& aPlotParams )
 {
     if( !aBoard || !aPlotter || aLayers.empty() )
         return;
 
     aPlotter->ClearPlottedFootprints();
 
-    PCB_PLOT_PARAMS plotOptions = aPlotOptions;
+    PCB_PLOT_PARAMS plotParams = aPlotParams;
 
     // Gerber carries no colour, so a drill mark lands as ink instead of knocking out its pad
     // The plot dialog forces them off for gerber but API and CLI callers arrive here directly
     if( aPlotter->GetPlotterType() == PLOT_FORMAT::GERBER )
-        plotOptions.SetDrillMarksType( DRILL_MARKS::NO_DRILL_SHAPE );
+        plotParams.SetDrillMarksType( DRILL_MARKS::NO_DRILL_SHAPE );
 
     for( PCB_LAYER_ID layer : aLayers )
-        PlotOneBoardLayer( aBoard, aPlotter, layer, plotOptions, layer == aLayers[0] );
+        PlotOneBoardLayer( aBoard, aPlotter, layer, plotParams, layer == aLayers[0] );
 
     // Drill symbols go after the normal layers but before the physical marks, so a symbol is
     // never sitting under a knockout
@@ -155,7 +153,7 @@ void PlotBoardLayers( BOARD* aBoard, PLOTTER* aPlotter, const LSEQ& aLayers,
 
     if( mapLayers.any() )
     {
-        BRDITEMS_PLOTTER itemplotter( aPlotter, aBoard, plotOptions );
+        BRDITEMS_PLOTTER itemplotter( aPlotter, aBoard, plotParams );
         itemplotter.SetLayerSet( aLayers );
 
         for( PCB_LAYER_ID layer : mapLayers.Seq() )
@@ -168,25 +166,25 @@ void PlotBoardLayers( BOARD* aBoard, PLOTTER* aPlotter, const LSEQ& aLayers,
 
     // One global knockout pass, so a plotted layer carrying a map skips them rather than
     // punching through the symbols they would annotate
-    if( plotOptions.GetDrillMarksType() != DRILL_MARKS::NO_DRILL_SHAPE && !mapLayers.any() )
+    if( plotParams.GetDrillMarksType() != DRILL_MARKS::NO_DRILL_SHAPE && !mapLayers.any() )
     {
-        BRDITEMS_PLOTTER itemplotter( aPlotter, aBoard, plotOptions );
+        BRDITEMS_PLOTTER itemplotter( aPlotter, aBoard, plotParams );
         itemplotter.SetLayerSet( aLayers );
         itemplotter.PlotDrillMarks();
     }
 }
 
 
-void PlotInteractiveLayer( BOARD* aBoard, PLOTTER* aPlotter, const PCB_PLOT_PARAMS& aPlotOpt )
+void PlotInteractiveLayer( BOARD* aBoard, PLOTTER* aPlotter, const PCB_PLOT_PARAMS& aPlotParams )
 {
     for( const FOOTPRINT* fp : aBoard->Footprints() )
     {
         bool onBack = fp->GetLayer() == B_Cu;
 
-        if( !onBack && !aPlotOpt.m_PDFFrontFPPropertyPopups )
+        if( !onBack && !aPlotParams.m_PDFFrontFPPropertyPopups )
             continue;
 
-        if( onBack && !aPlotOpt.m_PDFBackFPPropertyPopups )
+        if( onBack && !aPlotParams.m_PDFBackFPPropertyPopups )
             continue;
 
         // A bookmark or a popup where the footprint draws nothing would point at empty space
@@ -244,20 +242,20 @@ void PlotInteractiveLayer( BOARD* aBoard, PLOTTER* aPlotter, const PCB_PLOT_PARA
         // However the bbox need to be inflated for a better look.
         bbox = fp->GetBoundingBox( true );
         bbox.Move( offset );
-        bbox.Inflate( bbox.GetWidth() /2, bbox.GetHeight() /2 );
+        bbox.Inflate( bbox.GetWidth() / 2, bbox.GetHeight() / 2 );
         aPlotter->Bookmark( bbox, fp->GetReference(), _( "Footprints" ) );
     }
 }
 
 
-void PlotOneBoardLayer( BOARD *aBoard, PLOTTER* aPlotter, PCB_LAYER_ID aLayer,
-                        const PCB_PLOT_PARAMS& aPlotOpt, bool isPrimaryLayer )
+void PlotOneBoardLayer( BOARD *aBoard, PLOTTER* aPlotter, PCB_LAYER_ID aLayer, const PCB_PLOT_PARAMS& aPlotParams,
+                        bool isPrimaryLayer )
 {
-    PCB_PLOT_PARAMS plotOpt = aPlotOpt;
+    PCB_PLOT_PARAMS plotParams = aPlotParams;
 
     // Set a default color and the text mode for this layer
     aPlotter->SetColor( BLACK );
-    aPlotter->SetTextMode( aPlotOpt.GetTextMode() );
+    aPlotter->SetTextMode( aPlotParams.GetTextMode() );
 
     // Specify that the contents of the "Edges Pcb" layer are to be plotted in addition to the
     // contents of the currently specified layer.
@@ -267,12 +265,12 @@ void PlotOneBoardLayer( BOARD *aBoard, PLOTTER* aPlotter, PCB_LAYER_ID aLayer,
     {
         // Skip NPTH pads on copper layers ( only if hole size == pad size ):
         // Drill mark will be plotted if drill mark is SMALL_DRILL_SHAPE or FULL_DRILL_SHAPE
-        if( plotOpt.GetFormat() == PLOT_FORMAT::DXF )
-            plotOpt.SetDXFPlotPolygonMode( true );
+        if( plotParams.GetFormat() == PLOT_FORMAT::DXF )
+            plotParams.SetDXFPlotPolygonMode( true );
         else
-            plotOpt.SetSkipPlotNPTH_Pads( true );
+            plotParams.SetSkipPlotNPTH_Pads( true );
 
-        PlotLayer( aBoard, aPlotter, layer_mask, plotOpt );
+        PlotLayer( aBoard, aPlotter, layer_mask, plotParams );
     }
     else
     {
@@ -281,10 +279,10 @@ void PlotOneBoardLayer( BOARD *aBoard, PLOTTER* aPlotter, PCB_LAYER_ID aLayer,
         case B_Mask:
         case F_Mask:
             // Use outline mode for DXF
-            plotOpt.SetDXFPlotPolygonMode( true );
+            plotParams.SetDXFPlotPolygonMode( true );
 
             // Plot solder mask:
-            PlotSolderMaskLayer( aBoard, aPlotter, layer_mask, plotOpt );
+            PlotSolderMaskLayer( aBoard, aPlotter, layer_mask, plotParams );
 
             break;
 
@@ -293,18 +291,18 @@ void PlotOneBoardLayer( BOARD *aBoard, PLOTTER* aPlotter, PCB_LAYER_ID aLayer,
         case B_Paste:
         case F_Paste:
             // Disable plot pad holes
-            plotOpt.SetDrillMarksType( DRILL_MARKS::NO_DRILL_SHAPE );
+            plotParams.SetDrillMarksType( DRILL_MARKS::NO_DRILL_SHAPE );
 
             // Use outline mode for DXF
-            plotOpt.SetDXFPlotPolygonMode( true );
+            plotParams.SetDXFPlotPolygonMode( true );
 
-            PlotLayer( aBoard, aPlotter, layer_mask, plotOpt );
+            PlotLayer( aBoard, aPlotter, layer_mask, plotParams );
 
             break;
 
         case F_SilkS:
         case B_SilkS:
-            if( plotOpt.GetSubtractMaskFromSilk() )
+            if( plotParams.GetSubtractMaskFromSilk() )
             {
                 if( aPlotter->GetPlotterType() == PLOT_FORMAT::GERBER && isPrimaryLayer )
                 {
@@ -313,30 +311,30 @@ void PlotOneBoardLayer( BOARD *aBoard, PLOTTER* aPlotter, PCB_LAYER_ID aLayer,
                     // layer is the primary layer as the negative mask will also knockout any other
                     // (non-silk) layers that were plotted before the silk layer.
 
-                    PlotStandardLayer( aBoard, aPlotter, layer_mask, plotOpt );
+                    PlotStandardLayer( aBoard, aPlotter, layer_mask, plotParams );
 
                     // Create the mask to subtract by creating a negative layer polarity
                     aPlotter->SetLayerPolarity( false );
 
                     // Disable plot pad holes
-                    plotOpt.SetDrillMarksType( DRILL_MARKS::NO_DRILL_SHAPE );
+                    plotParams.SetDrillMarksType( DRILL_MARKS::NO_DRILL_SHAPE );
 
                     // Plot the mask
                     layer_mask = ( aLayer == F_SilkS ) ? LSET( { F_Mask } ) : LSET( { B_Mask } );
-                    PlotSolderMaskLayer( aBoard, aPlotter, layer_mask, plotOpt );
+                    PlotSolderMaskLayer( aBoard, aPlotter, layer_mask, plotParams );
 
                     // Disable the negative polarity
                     aPlotter->SetLayerPolarity( true );
                 }
                 else
                 {
-                    PlotClippedSilkLayer( aBoard, aPlotter, layer_mask, plotOpt );
+                    PlotClippedSilkLayer( aBoard, aPlotter, layer_mask, plotParams );
                 }
 
                 break;
             }
 
-            PlotLayer( aBoard, aPlotter, layer_mask, plotOpt );
+            PlotLayer( aBoard, aPlotter, layer_mask, plotParams );
             break;
 
         case Dwgs_User:
@@ -350,7 +348,7 @@ void PlotOneBoardLayer( BOARD *aBoard, PLOTTER* aPlotter, PCB_LAYER_ID aLayer,
         case F_Fab:
         case B_Fab:
         default:
-            PlotLayer( aBoard, aPlotter, layer_mask, plotOpt );
+            PlotLayer( aBoard, aPlotter, layer_mask, plotParams );
             break;
         }
     }
@@ -361,9 +359,9 @@ void PlotOneBoardLayer( BOARD *aBoard, PLOTTER* aPlotter, PCB_LAYER_ID aLayer,
  * Plot any layer EXCEPT a solder-mask with an enforced minimum width.
  */
 void PlotStandardLayer( BOARD* aBoard, PLOTTER* aPlotter, const LSET& aLayerMask,
-                        const PCB_PLOT_PARAMS& aPlotOpt )
+                        const PCB_PLOT_PARAMS& aPlotParams )
 {
-    BRDITEMS_PLOTTER itemplotter( aPlotter, aBoard, aPlotOpt );
+    BRDITEMS_PLOTTER itemplotter( aPlotter, aBoard, aPlotParams );
     int              maxError = aBoard->GetDesignSettings().m_MaxError;
 
     itemplotter.SetLayerSet( aLayerMask );
@@ -373,7 +371,7 @@ void PlotStandardLayer( BOARD* aBoard, PLOTTER* aPlotter, const LSET& aLayerMask
     bool onSolderPasteLayer = ( LSET( { F_Paste, B_Paste } ) & aLayerMask ).any();
     bool onFrontFab = ( LSET( { F_Fab } ) & aLayerMask ).any();
     bool onBackFab  = ( LSET( { B_Fab } ) & aLayerMask ).any();
-    bool sketchPads = ( onFrontFab || onBackFab ) && aPlotOpt.GetSketchPadsOnFabLayers();
+    bool sketchPads = ( onFrontFab || onBackFab ) && aPlotParams.GetSketchPadsOnFabLayers();
     const wxString variantName = aBoard->GetCurrentVariant();
 
     // Plot edge layer and graphic items
@@ -426,26 +424,26 @@ void PlotStandardLayer( BOARD* aBoard, PLOTTER* aPlotter, const LSET& aLayerMask
             // If we're plotting a single layer, the color for that layer can be used directly.
             if( aLayerMask.count() == 1 )
             {
-                color = aPlotOpt.ColorSettings()->GetColor( aLayerMask.Seq()[0] );
+                color = aPlotParams.ColorSettings()->GetColor( aLayerMask.Seq()[0] );
             }
             else
             {
                 if( ( pad->GetLayerSet() & aLayerMask )[B_Cu] )
-                    color = aPlotOpt.ColorSettings()->GetColor( B_Cu );
+                    color = aPlotParams.ColorSettings()->GetColor( B_Cu );
 
                 if( ( pad->GetLayerSet() & aLayerMask )[F_Cu] )
-                    color = color.LegacyMix( aPlotOpt.ColorSettings()->GetColor( F_Cu ) );
+                    color = color.LegacyMix( aPlotParams.ColorSettings()->GetColor( F_Cu ) );
 
                 if( sketchPads && aLayerMask[F_Fab] )
-                    color = aPlotOpt.ColorSettings()->GetColor( F_Fab );
+                    color = aPlotParams.ColorSettings()->GetColor( F_Fab );
                 else if( sketchPads && aLayerMask[B_Fab] )
-                    color = aPlotOpt.ColorSettings()->GetColor( B_Fab );
+                    color = aPlotParams.ColorSettings()->GetColor( B_Fab );
             }
 
             if( sketchPads && (   ( onFrontFab && pad->GetLayerSet().Contains( F_Cu ) )
                                 || ( onBackFab && pad->GetLayerSet().Contains( B_Cu ) ) ) )
             {
-                if( aPlotOpt.GetPlotPadNumbers() )
+                if( aPlotParams.GetPlotPadNumbers() )
                     itemplotter.PlotPadNumber( pad, color );
             }
 
@@ -497,8 +495,8 @@ void PlotStandardLayer( BOARD* aBoard, PLOTTER* aPlotter, const LSET& aLayerMask
                     case PAD_SHAPE::OVAL:
                         pad->SetSize( aLayer, padPlotsSize );
 
-                        if( aPlotOpt.GetSkipPlotNPTH_Pads() &&
-                            ( aPlotOpt.GetDrillMarksType() == DRILL_MARKS::NO_DRILL_SHAPE ) &&
+                        if( aPlotParams.GetSkipPlotNPTH_Pads() &&
+                            ( aPlotParams.GetDrillMarksType() == DRILL_MARKS::NO_DRILL_SHAPE ) &&
                             ( pad->GetSize(aLayer ) == pad->GetDrillSize() ) &&
                             ( pad->GetAttribute() == PAD_ATTRIB::NPTH ) )
                         {
@@ -733,12 +731,12 @@ void PlotStandardLayer( BOARD* aBoard, PLOTTER* aPlotter, const LSET& aLayerMask
             int width = aBoard->GetDesignSettings().m_LineThickness[ LAYER_CLASS_FAB ];
 
             // Use DNP cross color from color scheme
-            COLOR4D dnpMarkerColor = aPlotOpt.ColorSettings()->GetColor( LAYER_DNP_MARKER );
+            COLOR4D dnpMarkerColor = aPlotParams.ColorSettings()->GetColor( LAYER_DNP_MARKER );
 
             if( dnpMarkerColor != COLOR4D::UNSPECIFIED )
                 aPlotter->SetColor( dnpMarkerColor );
             else
-                aPlotter->SetColor( aPlotOpt.ColorSettings()->GetColor( onFrontFab ? F_Fab : B_Fab ) );
+                aPlotter->SetColor( aPlotParams.ColorSettings()->GetColor( onFrontFab ? F_Fab : B_Fab ) );
 
             aPlotter->ThickSegment( corner1, corner3, width, nullptr );
             aPlotter->ThickSegment( corner2, corner4, width, nullptr );
@@ -763,7 +761,7 @@ void PlotStandardLayer( BOARD* aBoard, PLOTTER* aPlotter, const LSET& aLayerMask
                 if( aPlotter->GetPlotterType() == PLOT_FORMAT::GERBER )
                     return (void*) &gbr_metadata;
                 else if( aPlotter->GetPlotterType() == PLOT_FORMAT::DXF )
-                    return (void*) &aPlotOpt;
+                    return (void*) &aPlotParams;
                 else
                     return (void*) nullptr;
             };
@@ -818,9 +816,9 @@ void PlotStandardLayer( BOARD* aBoard, PLOTTER* aPlotter, const LSET& aLayerMask
 
         // If we're plotting a single layer, the color for that layer can be used directly.
         if( aLayerMask.count() == 1 )
-            color = aPlotOpt.ColorSettings()->GetColor( aLayerMask.Seq()[0] );
+            color = aPlotParams.ColorSettings()->GetColor( aLayerMask.Seq()[0] );
         else
-            color = aPlotOpt.ColorSettings()->GetColor( LAYER_VIAS + static_cast<int>( via->GetViaType() ) );
+            color = aPlotParams.ColorSettings()->GetColor( LAYER_VIAS + static_cast<int>( via->GetViaType() ) );
 
         // Change UNSPECIFIED or WHITE to LIGHTGRAY because the white items are not seen on a
         // white paper or screen
@@ -941,9 +939,9 @@ void PlotStandardLayer( BOARD* aBoard, PLOTTER* aPlotter, const LSET& aLayerMask
  * Plot outlines.
  */
 void PlotLayerOutlines( BOARD* aBoard, PLOTTER* aPlotter, const LSET& aLayerMask,
-                        const PCB_PLOT_PARAMS& aPlotOpt )
+                        const PCB_PLOT_PARAMS& aPlotParams )
 {
-    BRDITEMS_PLOTTER itemplotter( aPlotter, aBoard, aPlotOpt );
+    BRDITEMS_PLOTTER itemplotter( aPlotter, aBoard, aPlotParams );
     itemplotter.SetLayerSet( aLayerMask );
 
     int smallDrill = pcbIUScale.mmToIU( ADVANCED_CFG::GetCfg().m_SmallDrillMarkSize );
@@ -974,7 +972,7 @@ void PlotLayerOutlines( BOARD* aBoard, PLOTTER* aPlotter, const LSET& aLayerMask
         }
 
         // Plot pad holes
-        if( aPlotOpt.GetDrillMarksType() != DRILL_MARKS::NO_DRILL_SHAPE )
+        if( aPlotParams.GetDrillMarksType() != DRILL_MARKS::NO_DRILL_SHAPE )
         {
             for( FOOTPRINT* footprint : aBoard->Footprints() )
             {
@@ -986,7 +984,7 @@ void PlotLayerOutlines( BOARD* aBoard, PLOTTER* aPlotter, const LSET& aLayerMask
                         {
                             int drill = pad->GetDrillSize().x;
 
-                            if( aPlotOpt.GetDrillMarksType() == DRILL_MARKS::SMALL_DRILL_SHAPE )
+                            if( aPlotParams.GetDrillMarksType() == DRILL_MARKS::SMALL_DRILL_SHAPE )
                                 drill = std::min( smallDrill, drill );
 
                             aPlotter->ThickCircle( pad->ShapePos( layer ), drill,
@@ -1028,7 +1026,7 @@ void PlotLayerOutlines( BOARD* aBoard, PLOTTER* aPlotter, const LSET& aLayerMask
  */
 void GenerateLayerPoly( SHAPE_POLY_SET* aResult, BOARD *aBoard, PLOTTER* aPlotter, PCB_LAYER_ID aLayer,
                         bool aPlotFPText, bool aPlotReferences, bool aPlotValues,
-                        std::function<void( FOOTPRINT* )> aFootprintHandler )
+                        const std::function<void( const FOOTPRINT* )>& aFootprintHandler )
 {
     int             maxError = aBoard->GetDesignSettings().m_MaxError;
     SHAPE_POLY_SET  buffer;
@@ -1288,22 +1286,22 @@ void GenerateLayerPoly( SHAPE_POLY_SET* aResult, BOARD *aBoard, PLOTTER* aPlotte
  *      page size is the 'drawing' page size,
  *      paper size is the physical page size
  */
-static void initializePlotter( PLOTTER* aPlotter, const BOARD* aBoard, const PCB_PLOT_PARAMS* aPlotOpts )
+static void initializePlotter( PLOTTER* aPlotter, const BOARD* aBoard, const PCB_PLOT_PARAMS* aPlotParams )
 {
-    PAGE_INFO pageA4( PAGE_SIZE_TYPE::A4 );
+    PAGE_INFO        pageA4( PAGE_SIZE_TYPE::A4 );
     const PAGE_INFO& pageInfo = aBoard->GetPageSettings();
     const PAGE_INFO* sheet_info;
-    double paperscale; // Page-to-paper ratio
-    VECTOR2I paperSizeIU;
-    VECTOR2I pageSizeIU( pageInfo.GetSizeIU( pcbIUScale.IU_PER_MILS ) );
-    bool autocenter = false;
+    double           paperscale; // Page-to-paper ratio
+    VECTOR2I         paperSizeIU;
+    VECTOR2I         pageSizeIU( pageInfo.GetSizeIU( pcbIUScale.IU_PER_MILS ) );
+    bool             autocenter = false;
 
     // Special options: to fit the sheet to an A4 sheet replace the paper size. However there
     // is a difference between the autoscale and the a4paper option:
     //  - Autoscale fits the board to the paper size
     //  - A4paper fits the original paper size to an A4 sheet
     //  - Both of them fit the board to an A4 sheet
-    if( aPlotOpts->GetA4Output() )
+    if( aPlotParams->GetA4Output() )
     {
         sheet_info  = &pageA4;
         paperSizeIU = pageA4.GetSizeIU( pcbIUScale.IU_PER_MILS );
@@ -1317,7 +1315,7 @@ static void initializePlotter( PLOTTER* aPlotter, const BOARD* aBoard, const PCB
         paperscale  = 1;
 
         // Need autocentering only if scale is not 1:1
-        autocenter  = (aPlotOpts->GetScale() != 1.0) || aPlotOpts->GetAutoScale();
+        autocenter  = (aPlotParams->GetScale() != 1.0) || aPlotParams->GetAutoScale();
     }
 
     BOX2I    bbox = aBoard->ComputeBoundingBox( false, false );
@@ -1328,7 +1326,7 @@ static void initializePlotter( PLOTTER* aPlotter, const BOARD* aBoard, const PCB
 
     // Fit to 80% of the page if asked; it could be that the board is empty, in this case
     // regress to 1:1 scale
-    if( aPlotOpts->GetAutoScale() && boardSize.x > 0 && boardSize.y > 0 )
+    if( aPlotParams->GetAutoScale() && boardSize.x > 0 && boardSize.y > 0 )
     {
         double xscale = (paperSizeIU.x * 0.8) / boardSize.x;
         double yscale = (paperSizeIU.y * 0.8) / boardSize.y;
@@ -1337,7 +1335,7 @@ static void initializePlotter( PLOTTER* aPlotter, const BOARD* aBoard, const PCB
     }
     else
     {
-        compound_scale = aPlotOpts->GetScale() * paperscale;
+        compound_scale = aPlotParams->GetScale() * paperscale;
     }
 
     // For the plot offset we have to keep in mind the auxiliary origin too: if autoscaling is
@@ -1351,29 +1349,29 @@ static void initializePlotter( PLOTTER* aPlotter, const BOARD* aBoard, const PCB
     }
     else
     {
-        if( aPlotOpts->GetUseAuxOrigin() )
+        if( aPlotParams->GetUseAuxOrigin() )
             offset = aBoard->GetDesignSettings().GetAuxOrigin();
     }
 
     aPlotter->SetPageSettings( *sheet_info );
 
-    aPlotter->SetViewport( offset, pcbIUScale.IU_PER_MILS/10, compound_scale, aPlotOpts->GetMirror() );
+    aPlotter->SetViewport( offset, pcbIUScale.IU_PER_MILS/10, compound_scale, aPlotParams->GetMirror() );
 
     // For SVG fit-to-board plots the page is the board bounding box and the origin is at
     // (0,0), so the SVG viewBox must be that bounding box (it can extend to negative
     // coordinates relative to the origin, and the origin doesn't need to be on the page).
-    if( aPlotOpts->GetFormat() == PLOT_FORMAT::SVG && aPlotOpts->GetSvgFitPagetoBoard() )
+    if( aPlotParams->GetFormat() == PLOT_FORMAT::SVG && aPlotParams->GetSvgFitPagetoBoard() )
         aPlotter->SetPlotBBox( bbox );
 
     // Has meaning only for gerber plotter. Must be called only after SetViewport
-    aPlotter->SetGerberCoordinatesFormat( aPlotOpts->GetGerberPrecision() );
+    aPlotter->SetGerberCoordinatesFormat( aPlotParams->GetGerberPrecision() );
 
     // Has meaning only for SVG plotter. Must be called only after SetViewport
-    aPlotter->SetSvgCoordinatesFormat( aPlotOpts->GetSvgPrecision() );
+    aPlotter->SetSvgCoordinatesFormat( aPlotParams->GetSvgPrecision() );
 
     aPlotter->SetCreator( wxT( "PCBNEW" ) );
-    aPlotter->SetColorMode( !aPlotOpts->GetBlackAndWhite() );        // default is plot in Black and White.
-    aPlotter->SetTextMode( aPlotOpts->GetTextMode() );
+    aPlotter->SetColorMode( !aPlotParams->GetBlackAndWhite() );        // default is plot in Black and White.
+    aPlotter->SetTextMode( aPlotParams->GetTextMode() );
 }
 
 
@@ -1393,16 +1391,16 @@ static void FillNegativeKnockout( PLOTTER *aPlotter, const BOX2I &aBbbox )
 }
 
 
-static void plotBackgroundColor( BOARD* aBoard, const PCB_PLOT_PARAMS* aPlotOpts, PLOTTER* aPlotter )
+static void plotBackgroundColor( BOARD* aBoard, const PCB_PLOT_PARAMS* aPlotParams, PLOTTER* aPlotter )
 {
     const PAGE_INFO& pageInfo = aPlotter->PageSettings();
     const VECTOR2I   pageSizeIU( pageInfo.GetWidthIU( pcbIUScale.IU_PER_MILS ),
                                  pageInfo.GetHeightIU( pcbIUScale.IU_PER_MILS ) );
 
     if( aPlotter->GetColorMode()
-        && aPlotOpts->GetBackgroundColor() != COLOR4D::UNSPECIFIED )
+        && aPlotParams->GetBackgroundColor() != COLOR4D::UNSPECIFIED )
     {
-        aPlotter->SetColor( aPlotOpts->GetBackgroundColor() );
+        aPlotter->SetColor( aPlotParams->GetBackgroundColor() );
 
         const VECTOR2I plotOffset = aPlotter->GetPlotOffsetUserUnits();
         const double   plotScale = aPlotter->GetPlotScale();
@@ -1424,11 +1422,9 @@ static void plotBackgroundColor( BOARD* aBoard, const PCB_PLOT_PARAMS* aPlotOpts
  *
  * @return the plotter object if OK, NULL if the file is not created (or has a problem).
  */
-PLOTTER* StartPlotBoard( BOARD *aBoard, const PCB_PLOT_PARAMS *aPlotOpts, int aLayer,
-                         const wxString& aLayerName, const wxString& aFullFileName,
-                         const wxString& aSheetName, const wxString& aSheetPath,
-                         const wxString& aPageName, const wxString& aPageNumber,
-                         const int aPageCount )
+PLOTTER* StartPlotBoard( BOARD *aBoard, const PCB_PLOT_PARAMS *aPlotOpts, int aLayer, const wxString& aLayerName,
+                         const wxString& aFullFileName, const wxString& aSheetName, const wxString& aSheetPath,
+                         const wxString& aPageName, const wxString& aPageNumber, const int aPageCount )
 {
     wxCHECK( aBoard && aPlotOpts, nullptr );
 
@@ -1446,13 +1442,13 @@ PLOTTER* StartPlotBoard( BOARD *aBoard, const PCB_PLOT_PARAMS *aPlotOpts, int aL
 
         if( !aPlotOpts->GetLayersToExport().empty() )
             plotter->SetLayersToExport( aPlotOpts->GetLayersToExport() );
+
         break;
 
     case PLOT_FORMAT::POST:
         PS_PLOTTER* PS_plotter;
         PS_plotter = new PS_PLOTTER();
-        PS_plotter->SetScaleAdjust( aPlotOpts->GetFineScaleAdjustX(),
-                                    aPlotOpts->GetFineScaleAdjustY() );
+        PS_plotter->SetScaleAdjust( aPlotOpts->GetFineScaleAdjustX(), aPlotOpts->GetFineScaleAdjustY() );
         plotter = PS_plotter;
         break;
 
@@ -1465,8 +1461,8 @@ PLOTTER* StartPlotBoard( BOARD *aBoard, const PCB_PLOT_PARAMS *aPlotOpts, int aL
         return nullptr;
 
     case PLOT_FORMAT::GERBER:
-        // For Gerber plotter, a valid board layer must be set, in order to create a valid
-        // Gerber header, especially the TF.FileFunction and .FilePolarity data
+        // For Gerber plotter, a valid board layer must be set, in order to create a valid Gerber header,
+        // especially the TF.FileFunction and .FilePolarity data
         if( aLayer < PCBNEW_LAYER_ID_START || aLayer >= PCB_LAYER_ID_COUNT )
         {
             wxLogError( wxString::Format( "Invalid board layer %d, cannot build a valid Gerber file header",
@@ -1520,8 +1516,10 @@ PLOTTER* StartPlotBoard( BOARD *aBoard, const PCB_PLOT_PARAMS *aPlotOpts, int aL
     {
         if( plotOpts.GetMirror() )
             plotOpts.SetMirror( false );
+
         if( plotOpts.GetScale() != 1.0 )
             plotOpts.SetScale( 1.0 );
+
         if( plotOpts.GetAutoScale() )
             plotOpts.SetAutoScale( false );
     }
@@ -1602,30 +1600,29 @@ PLOTTER* StartPlotBoard( BOARD *aBoard, const PCB_PLOT_PARAMS *aPlotOpts, int aL
 }
 
 
-void setupPlotterNewPDFPage( PLOTTER* aPlotter, BOARD* aBoard, PCB_PLOT_PARAMS* aPlotOpts,
-                             const wxString& aLayerName, const wxString& aSheetName,
-                             const wxString& aSheetPath, const wxString& aPageNumber,
-                             int aPageCount )
+void setupPlotterNewPDFPage( PLOTTER* aPlotter, BOARD* aBoard, PCB_PLOT_PARAMS* aPlotParams,
+                             const wxString& aLayerName, const wxString& aSheetName, const wxString& aSheetPath,
+                             const wxString& aPageNumber, int aPageCount )
 {
-    plotBackgroundColor( aBoard, aPlotOpts, aPlotter );
+    plotBackgroundColor( aBoard, aPlotParams, aPlotter );
 
     aPlotter->RenderSettings()->SetLayerName( aLayerName );
 
     // Plot the frame reference if requested
-    if( aPlotOpts->GetPlotFrameRef() )
+    if( aPlotParams->GetPlotFrameRef() )
     {
         // Mirror and scale shouldn't be applied to the drawing sheet
         bool   revertOps = false;
-        bool   oldMirror = aPlotOpts->GetMirror();
-        bool   oldAutoScale = aPlotOpts->GetAutoScale();
-        double oldScale = aPlotOpts->GetScale();
+        bool   oldMirror = aPlotParams->GetMirror();
+        bool   oldAutoScale = aPlotParams->GetAutoScale();
+        double oldScale = aPlotParams->GetScale();
 
         if( oldMirror || oldAutoScale || oldScale != 1.0 )
         {
-            aPlotOpts->SetMirror( false );
-            aPlotOpts->SetScale( 1.0 );
-            aPlotOpts->SetAutoScale( false );
-            initializePlotter( aPlotter, aBoard, aPlotOpts );
+            aPlotParams->SetMirror( false );
+            aPlotParams->SetScale( 1.0 );
+            aPlotParams->SetAutoScale( false );
+            initializePlotter( aPlotter, aBoard, aPlotParams );
             revertOps = true;
         }
 
@@ -1639,10 +1636,10 @@ void setupPlotterNewPDFPage( PLOTTER* aPlotter, BOARD* aBoard, PCB_PLOT_PARAMS* 
 
         if( revertOps )
         {
-            aPlotOpts->SetMirror( oldMirror );
-            aPlotOpts->SetScale( oldScale );
-            aPlotOpts->SetAutoScale( oldAutoScale );
-            initializePlotter( aPlotter, aBoard, aPlotOpts );
+            aPlotParams->SetMirror( oldMirror );
+            aPlotParams->SetScale( oldScale );
+            aPlotParams->SetAutoScale( oldAutoScale );
+            initializePlotter( aPlotter, aBoard, aPlotParams );
         }
     }
 }

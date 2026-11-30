@@ -169,7 +169,7 @@ PLOTTER* StartPlotBoard( BOARD* aBoard, const PCB_PLOT_PARAMS* aPlotOpts, int aL
                          const wxString& aPageNumber = wxEmptyString,
                          const int aPageCount = 1);
 
-void setupPlotterNewPDFPage( PLOTTER* aPlotter, BOARD* aBoard, PCB_PLOT_PARAMS* aPlotOpts,
+void setupPlotterNewPDFPage( PLOTTER* aPlotter, BOARD* aBoard, PCB_PLOT_PARAMS* aPlotParams,
                              const wxString& aLayerName, const wxString& aSheetName,
                              const wxString& aSheetPath, const wxString& aPageNumber,
                              int aPageCount );
@@ -179,15 +179,15 @@ void setupPlotterNewPDFPage( PLOTTER* aPlotter, BOARD* aBoard, PCB_PLOT_PARAMS* 
  * @param aBoard is the board to plot.
  * @param aPlotter is the plotter to use.
  * @param aLayerSequence is the sequence of layer IDs to plot.
- * @param aPlotOptions are the plot options (files, sketch). Has meaning for some formats only.
+ * @param aPlotParams are the plot options (files, sketch). Has meaning for some formats only.
  */
 void PlotBoardLayers( BOARD* aBoard, PLOTTER* aPlotter, const LSEQ& aLayerSequence,
-                      const PCB_PLOT_PARAMS& aPlotOptions );
+                      const PCB_PLOT_PARAMS& aPlotParams );
 
 /**
  * Plot interactive items (hypertext links, properties, etc.) for the footprints the page drew.
  */
-void PlotInteractiveLayer( BOARD* aBoard, PLOTTER* aPlotter, const PCB_PLOT_PARAMS& aPlotOpt );
+void PlotInteractiveLayer( BOARD* aBoard, PLOTTER* aPlotter, const PCB_PLOT_PARAMS& aPlotParams );
 
 /**
  * Plot one copper or technical layer.
@@ -197,11 +197,11 @@ void PlotInteractiveLayer( BOARD* aBoard, PLOTTER* aPlotter, const PCB_PLOT_PARA
  * @param aBoard is the board to plot.
  * @param aPlotter is the plotter to use.
  * @param aLayer is the layer id to plot.
- * @param aPlotOpt is the plot options (files, sketch). Has meaning for some formats only.
+ * @param aPlotParams is the plot options (files, sketch). Has meaning for some formats only.
  * @param isPrimaryLayer
  */
 void PlotOneBoardLayer( BOARD* aBoard, PLOTTER* aPlotter, PCB_LAYER_ID aLayer,
-                        const PCB_PLOT_PARAMS& aPlotOpt, bool isPrimaryLayer );
+                        const PCB_PLOT_PARAMS& aPlotParams, bool isPrimaryLayer );
 
 /**
  * Plot copper or technical layers.
@@ -212,7 +212,7 @@ void PlotOneBoardLayer( BOARD* aBoard, PLOTTER* aPlotter, PCB_LAYER_ID aLayer,
  * @param aBoard is the board to plot.
  * @param aPlotter is the plotter to use.
  * @param aLayerMask is the mask to define the layers to plot.
- * @param aPlotOpt is the plot options (files, sketch). Has meaning for some formats only.
+ * @param aPlotParams is the plot options (files, sketch). Has meaning for some formats only.
  *
  * aPlotOpt has 3 important options which are set depending on the layer type to plot:
  *    SetEnablePlotVia( bool aEnable )
@@ -224,7 +224,7 @@ void PlotOneBoardLayer( BOARD* aBoard, PLOTTER* aPlotter, PCB_LAYER_ID aLayer,
  *        aVal = no hole, small hole, actual hole size
  */
 void PlotStandardLayer( BOARD* aBoard, PLOTTER* aPlotter, const LSET& aLayerMask,
-                        const PCB_PLOT_PARAMS& aPlotOpt );
+                        const PCB_PLOT_PARAMS& aPlotParams );
 
 /**
  * Plot copper outline of a copper layer.
@@ -232,10 +232,10 @@ void PlotStandardLayer( BOARD* aBoard, PLOTTER* aPlotter, const LSET& aLayerMask
  * @param aBoard is the board to plot.
  * @param aPlotter is the plotter to use.
  * @param aLayerMask is the mask to define the layers to plot.
- * @param aPlotOpt is the plot options. Has meaning for some formats only.
+ * @param aPlotParams is the plot options. Has meaning for some formats only.
  */
 void PlotLayerOutlines( BOARD* aBoard, PLOTTER* aPlotter, const LSET& aLayerMask,
-                        const PCB_PLOT_PARAMS& aPlotOpt );
+                        const PCB_PLOT_PARAMS& aPlotParams );
 
 
 /**
