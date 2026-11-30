@@ -105,10 +105,7 @@ DIALOG_DIMENSION_PROPERTIES::DIALOG_DIMENSION_PROPERTIES( PCB_BASE_EDIT_FRAME* a
 
     // Value mode choice offered only for aligned orthogonal and radial
     // centre and leader have no measured value
-    if( hasValueModeChoice() )
-        buildValueModeChoice();
-    else
-        m_choiceValueMode->Show( false );
+    m_choiceValueMode->Show( hasValueModeChoice() );
 
     m_separator0->SetIsSeparator();
 
@@ -366,9 +363,18 @@ bool DIALOG_DIMENSION_PROPERTIES::TransferDataFromWindow()
     if( !DIALOG_DIMENSION_PROPERTIES_BASE::TransferDataFromWindow() )
         return false;
 
-    // Non positive length keeps dialog open avoids collapsing constraint to zero
     if( hasValueModeChoice() && selectedValueMode() == DIM_VALUE_MODE::DRIVING )
     {
+        // Offer the mode even when it cannot be taken, and say what it needs. Dropping it from
+        // the list left no way to find out the mode exists (issue 26068)
+        if( !DimensionCanDrive( m_frame->GetBoard(), m_dimension ) )
+        {
+            wxMessageBox( _( "Driving requires both dimension endpoints bound to objects" ),
+                          _( "Driving Not Available" ), wxOK | wxICON_ERROR, this );
+            return false;
+        }
+
+        // Non positive length keeps dialog open avoids collapsing constraint to zero
         int lengthIU = 0;
 
         if( !parseDrivingLength( lengthIU ) )
@@ -426,57 +432,25 @@ bool DIALOG_DIMENSION_PROPERTIES::hasValueModeChoice() const
 }
 
 
-void DIALOG_DIMENSION_PROPERTIES::buildValueModeChoice()
-{
-    m_valueModeHasDriving = DimensionCanDrive( m_frame->GetBoard(), m_dimension );
-
-    m_choiceValueMode->Clear();
-    m_choiceValueMode->Append( _( "Driven" ) );
-
-    if( m_valueModeHasDriving )
-        m_choiceValueMode->Append( _( "Driving" ) );
-
-    m_choiceValueMode->Append( _( "Arbitrary" ) );
-    m_choiceValueMode->SetSelection( 0 );
-    m_choiceValueMode->Show( true );
-}
-
-
 DIM_VALUE_MODE DIALOG_DIMENSION_PROPERTIES::selectedValueMode() const
 {
-    int selection = m_choiceValueMode->GetSelection();
-
-    if( selection <= 0 )
-        return DIM_VALUE_MODE::DRIVEN;
-
-    if( m_valueModeHasDriving )
-        return selection == 1 ? DIM_VALUE_MODE::DRIVING : DIM_VALUE_MODE::ARBITRARY;
-
-    return DIM_VALUE_MODE::ARBITRARY;
+    switch( m_choiceValueMode->GetSelection() )
+    {
+    case 1: return DIM_VALUE_MODE::DRIVING;
+    case 2: return DIM_VALUE_MODE::ARBITRARY;
+    default: return DIM_VALUE_MODE::DRIVEN;
+    }
 }
 
 
 void DIALOG_DIMENSION_PROPERTIES::setValueModeSelection( DIM_VALUE_MODE aMode )
 {
-    int selection = 0;
-
     switch( aMode )
     {
-    case DIM_VALUE_MODE::DRIVEN:
-        selection = 0;
-        break;
-
-    case DIM_VALUE_MODE::DRIVING:
-        // Driving may not be offered (endpoints not both bound); fall back to Driven.
-        selection = m_valueModeHasDriving ? 1 : 0;
-        break;
-
-    case DIM_VALUE_MODE::ARBITRARY:
-        selection = m_valueModeHasDriving ? 2 : 1;
-        break;
+    case DIM_VALUE_MODE::DRIVEN: m_choiceValueMode->SetSelection( 0 ); break;
+    case DIM_VALUE_MODE::DRIVING: m_choiceValueMode->SetSelection( 1 ); break;
+    case DIM_VALUE_MODE::ARBITRARY: m_choiceValueMode->SetSelection( 2 ); break;
     }
-
-    m_choiceValueMode->SetSelection( selection );
 }
 
 

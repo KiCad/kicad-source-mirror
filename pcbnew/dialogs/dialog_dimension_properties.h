@@ -61,13 +61,10 @@ private:
     /// True for value bearing dims aligned orthogonal or radial centre and leader have no value
     bool hasValueModeChoice() const;
 
-    /// Populate the value-mode choice, offering the Driving entry only when DimensionCanDrive.
-    void buildValueModeChoice();
-
     /// The value mode the current choice selection represents.
     DIM_VALUE_MODE selectedValueMode() const;
 
-    /// Select the choice entry for @p aMode, falling back to Driven when Driving is not offered.
+    /// Select the choice entry for @p aMode.
     void setValueModeSelection( DIM_VALUE_MODE aMode );
 
     /// True when field mirrors geometry in Driven mode refreshable by other edits
@@ -95,9 +92,6 @@ private:
 
     // Units the value field is shown in captured on open not reformatted when units dropdown changes
     EDA_UNITS               m_valueFieldUnits;
-
-    // True when choice includes Driving entry with both endpoints bound indices shift when absent
-    bool                    m_valueModeHasDriving = false;
 
     UNIT_BINDER             m_textWidth;
     UNIT_BINDER             m_textHeight;
