@@ -109,9 +109,7 @@ bool DRC_TEST_PROVIDER_TEXT_MIRRORING::Run()
 
                 if( EDA_TEXT* text = dynamic_cast<EDA_TEXT*>( item ) )
                 {
-                    if( !text->IsVisible()
-                            || !m_drcEngine->GetBoard()->IsLayerEnabled( item->GetLayer() )
-                            || !m_drcEngine->GetBoard()->IsLayerVisible( item->GetLayer() ) )
+                    if( !text->IsVisible() || !m_drcEngine->GetBoard()->IsLayerEnabled( item->GetLayer() ) )
                     {
                         return true;
                     }

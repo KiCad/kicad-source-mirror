@@ -91,3 +91,33 @@ BOOST_FIXTURE_TEST_CASE( DRCIncorrectTextMirror, DRC_INCORRECT_TEXT_MIRROR_TEST_
         }
     }
 }
+
+
+BOOST_FIXTURE_TEST_CASE( DRCIncorrectTextMirrorOnHiddenLayers, DRC_INCORRECT_TEXT_MIRROR_TEST_FIXTURE )
+{
+    KI_TEST::LoadBoard( m_settingsManager, "incorrect_text_mirroring_drc", m_board );
+
+    // Layer visibility is editor view state and must not change the DRC result
+    m_board->SetVisibleLayers( LSET() );
+
+    BOARD_DESIGN_SETTINGS& bds = m_board->GetDesignSettings();
+    int                    violationCount = 0;
+
+    for( int ii = DRCE_FIRST; ii <= DRCE_LAST; ++ii )
+        bds.m_DRCSeverities[ii] = SEVERITY::RPT_SEVERITY_IGNORE;
+
+    bds.m_DRCSeverities[DRCE_MIRRORED_TEXT_ON_FRONT_LAYER] = SEVERITY::RPT_SEVERITY_ERROR;
+    bds.m_DRCSeverities[DRCE_UNMIRRORED_TEXT_ON_BACK_LAYER] = SEVERITY::RPT_SEVERITY_ERROR;
+
+    bds.m_DRCEngine->SetViolationHandler(
+            [&]( const std::shared_ptr<DRC_ITEM>& aItem, const VECTOR2I& aPos, int aLayer,
+                 const std::function<void( PCB_MARKER* )>& aPathGenerator )
+            {
+                if( bds.GetSeverity( aItem->GetErrorCode() ) == SEVERITY::RPT_SEVERITY_ERROR )
+                    violationCount++;
+            } );
+
+    bds.m_DRCEngine->RunTests( EDA_UNITS::MM, true, false );
+
+    BOOST_CHECK_EQUAL( violationCount, 8 );
+}
