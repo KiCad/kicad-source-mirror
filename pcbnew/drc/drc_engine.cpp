@@ -2365,10 +2365,14 @@ void DRC_ENGINE::ProcessAssertions( const BOARD_ITEM* a, std::function<void( con
                 REPORT( "" )
                 REPORT( wxString::Format( _( "Checking %s." ), c->constraint.GetName() ) )
 
-                if( !( a->GetLayerSet() & c->layerTest ).any() )
+                LSET itemLayers = a->GetLayerSet();
+
+                // A hole pad may have no layers at all and then has no layer to mismatch
+                if( itemLayers.any() && !( itemLayers & c->layerTest ).any() )
                 {
                     REPORT( wxString::Format( _( "Rule layer '%s' not matched; rule ignored." ),
                                               EscapeHTML( c->parentRule->m_LayerSource ) ) )
+                    return;
                 }
 
                 if( !c->condition || c->condition->GetExpression().IsEmpty() )

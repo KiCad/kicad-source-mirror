@@ -28,6 +28,7 @@
 #include <footprint.h>
 #include <drc/drc_engine.h>
 #include <drc/drc_item.h>
+#include <drc/drc_rule_parser.h>
 #include <settings/settings_manager.h>
 #include <widgets/report_severity.h>
 
@@ -409,4 +410,41 @@ BOOST_FIXTURE_TEST_CASE( DRCHoleToHoleReportsRuleValue, DRC_REGRESSION_TEST_FIXT
                              wxString::Format( "Reported the epsilon-relaxed minimum '%s': %s",
                                                relaxedValue, msg ) );
     }
+}
+
+
+BOOST_FIXTURE_TEST_CASE( DRCAssertionHonorsRuleLayer, DRC_REGRESSION_TEST_FIXTURE )
+{
+    // An assertion rule limited to F.Cu must not test tracks on other layers
+
+    KI_TEST::LoadBoard( m_settingsManager, "issue17967/issue17967", m_board );
+
+    std::vector<std::shared_ptr<DRC_RULE>> rules;
+    DRC_RULES_PARSER parser( wxT( "(version 1) (rule fcu_only (layer F.Cu) (condition \"A.Type == 'Track'\") "
+                                  "(constraint assertion \"A.Width > 100mm\"))" ),
+                             wxT( "assertion layer" ) );
+
+    parser.Parse( rules, nullptr );
+    BOOST_REQUIRE_EQUAL( rules.size(), 1 );
+
+    std::shared_ptr<DRC_ENGINE> engine = m_board->GetDesignSettings().m_DRCEngine;
+    engine->InitEngine( rules[0] );
+
+    int frontFailures = 0;
+    int otherFailures = 0;
+
+    for( PCB_TRACK* track : m_board->Tracks() )
+    {
+        engine->ProcessAssertions( track,
+                [&]( const DRC_CONSTRAINT* )
+                {
+                    if( track->GetLayer() == F_Cu )
+                        frontFailures++;
+                    else
+                        otherFailures++;
+                } );
+    }
+
+    BOOST_CHECK_GT( frontFailures, 0 );
+    BOOST_CHECK_EQUAL( otherFailures, 0 );
 }
