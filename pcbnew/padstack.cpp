@@ -180,6 +180,22 @@ bool PADSTACK::operator==( const PADSTACK& aOther ) const
     if( m_backPostMachining != aOther.m_backPostMachining )
         return false;
 
+    // A custom padstack stores some layers and reads the rest through, so compare what every copper
+    // layer resolves to; walking only one side's stored layers makes equality one-sided
+    if( m_mode == MODE::CUSTOM )
+    {
+        if( m_copperProps.empty() || aOther.m_copperProps.empty() )
+            return m_copperProps.empty() == aOther.m_copperProps.empty();
+
+        for( PCB_LAYER_ID layer : LSET::AllCuMask().Seq() )
+        {
+            if( CopperLayer( layer ) != aOther.CopperLayer( layer ) )
+                return false;
+        }
+
+        return true;
+    }
+
     bool copperMatches = true;
 
     ForEachUniqueLayer(

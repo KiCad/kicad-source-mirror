@@ -1965,6 +1965,9 @@ bool PCB_SHAPE::operator==( const PCB_SHAPE& aOther ) const
     if( m_isKnockout != other.m_isKnockout )
         return false;
 
+    if( m_proxyItem != other.m_proxyItem )
+        return false;
+
     if( m_isLocked != other.m_isLocked )
         return false;
 
