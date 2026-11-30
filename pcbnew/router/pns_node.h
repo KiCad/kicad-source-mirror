@@ -133,6 +133,7 @@ static CLEARANCE_OVERRIDE_FUNC FixedClearanceOverrideLambda( int aFixedValue )
 struct COLLISION_SEARCH_OPTIONS
 {
     bool m_differentNetsOnly = true;
+    int m_hullRoundingTolerance = 0;
     int m_limitCount = -1;
     int m_kindMask = -1;
     bool m_useClearanceEpsilon = true;

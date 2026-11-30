@@ -74,6 +74,8 @@ NODE::OPT_OBSTACLE WALKAROUND::nearestObstacle( const LINE& aPath )
     }
 
     opts.m_useClearanceEpsilon = false;
+    // Allow for integer rounding in walkaround hulls
+    opts.m_hullRoundingTolerance = HULL_ROUNDING_TOLERANCE_IU;
     
     return m_world->NearestObstacle( &aPath, opts );
 }

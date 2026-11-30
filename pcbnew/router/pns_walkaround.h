@@ -38,6 +38,8 @@ class WALKAROUND : public ALGO_BASE
     static constexpr int MaxWalkPolicies = 3;
 
 public:
+    static constexpr int HULL_ROUNDING_TOLERANCE_IU = 5;
+
     WALKAROUND( NODE* aWorld, ROUTER* aRouter ) :
         ALGO_BASE ( aRouter ),
         m_world( aWorld )

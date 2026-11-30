@@ -48,6 +48,8 @@ const SHAPE_LINE_CHAIN OctagonalHull( const VECTOR2I& aP0, const VECTOR2I& aSize
 const SHAPE_LINE_CHAIN SegmentHull( const SHAPE_SEGMENT& aSeg, int aClearance,
                                     int aWalkaroundThickness );
 
+bool SegmentHullUsesNormalBranch( const SHAPE_SEGMENT& aSeg, int aClearance );
+
 /**
  * Function ConvexHull()
  *
