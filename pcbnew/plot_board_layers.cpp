@@ -47,7 +47,8 @@
 #include <advanced_config.h>
 
 void GenerateLayerPoly( SHAPE_POLY_SET* aResult, BOARD *aBoard, PLOTTER* aPlotter, PCB_LAYER_ID aLayer,
-                        bool aPlotFPText, bool aPlotReferences, bool aPlotValues );
+                        bool aPlotFPText, bool aPlotReferences, bool aPlotValues,
+                        std::function<void( const FOOTPRINT* )> aFootprintHandler = []( const FOOTPRINT* ){} );
 
 
 void PlotLayer( BOARD* aBoard, PLOTTER* aPlotter, const LSET& layerMask,
@@ -116,7 +117,12 @@ void PlotClippedSilkLayer( BOARD* aBoard, PLOTTER* aPlotter, const LSET& aLayerM
     PCB_LAYER_ID   maskLayer = aLayerMask[F_SilkS] ? F_Mask : B_Mask;
 
     GenerateLayerPoly( &silkscreen, aBoard, aPlotter, silkLayer, aPlotOpt.GetPlotFPText(),
-                       aPlotOpt.GetPlotReference(), aPlotOpt.GetPlotValue() );
+                       aPlotOpt.GetPlotReference(), aPlotOpt.GetPlotValue(),
+                       [&]( const FOOTPRINT* footprint )
+                       {
+                           aPlotter->MarkFootprintPlotted( footprint );
+                       } );
+
     GenerateLayerPoly( &solderMask, aBoard, aPlotter, maskLayer, aPlotOpt.GetPlotFPText(),
                        aPlotOpt.GetPlotReference(), aPlotOpt.GetPlotValue() );
 
@@ -1021,7 +1027,8 @@ void PlotLayerOutlines( BOARD* aBoard, PLOTTER* aPlotter, const LSET& aLayerMask
  * Generates a SHAPE_POLY_SET representing the plotted items on a layer.
  */
 void GenerateLayerPoly( SHAPE_POLY_SET* aResult, BOARD *aBoard, PLOTTER* aPlotter, PCB_LAYER_ID aLayer,
-                        bool aPlotFPText, bool aPlotReferences, bool aPlotValues )
+                        bool aPlotFPText, bool aPlotReferences, bool aPlotValues,
+                        std::function<void( FOOTPRINT* )> aFootprintHandler )
 {
     int             maxError = aBoard->GetDesignSettings().m_MaxError;
     SHAPE_POLY_SET  buffer;
@@ -1133,7 +1140,7 @@ void GenerateLayerPoly( SHAPE_POLY_SET* aResult, BOARD *aBoard, PLOTTER* aPlotte
             footprint->TransformPadsToPolySet( *aResult, aLayer, inflate, maxError, ERROR_OUTSIDE );
 
             if( aResult->OutlineCount() > outlinesBefore )
-                aPlotter->MarkFootprintPlotted( footprint );
+                aFootprintHandler( footprint );
 
             for( const PCB_FIELD* field : footprint->GetFields() )
             {
