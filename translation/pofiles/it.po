@@ -119,7 +119,7 @@ msgstr ""
 "Project-Id-Version: KiCad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-11-28 20:53+0000\n"
+"PO-Revision-Date: 2026-11-30 07:51+0000\n"
 "Last-Translator: Marco Ciampa <ciampix@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Italian <https://hosted.weblate.org/projects/kicad/master-"
 "source/it/>\n"
@@ -6166,7 +6166,7 @@ msgstr ""
 "Sono presenti modifiche non ancora salvate (con commit); l'operazione di "
 "recupero delle modifiche le sovrascriverebbe. Eseguire prima il commit, "
 "quindi riprovare a recuperare le modifiche. In alternativa, per metterle "
-"temporaneamente da parte, utilizzare la funzione Stash delle modifiche nella "
+"temporaneamente da parte, utilizzare la funzione Stash modifiche nella "
 "finestra Git avanzato."
 
 #: common/dialogs/git/git_commit_pane.cpp:2737
@@ -6393,12 +6393,18 @@ msgid ""
 "\n"
 "Commit or discard them from that project first, then try again."
 msgstr ""
+"Sono presenti modifiche non in commit in questo repository:%s\n"
+"\n"
+"Eseguire il commit o scartare tali modifiche e riprovare."
 
 #: common/dialogs/git/git_status_entries.cpp:740
 msgid ""
 "There are changes that are not committed yet, and this would run over them. "
 "Commit them first, or set them aside with Stash Changes."
 msgstr ""
+"Ci sono modifiche non ancora in un commit; procedendo, queste verrebbero "
+"sovrascritte. Eseguire il commit oppure accantonalre usando la funzione "
+"Stash modifiche."
 
 #: common/dialogs/git/git_status_entries.cpp:776
 #, c-format
@@ -6421,6 +6427,11 @@ msgid ""
 "This rewrites those files on disk. They must be saved first, otherwise the "
 "next save would overwrite what arrives."
 msgstr ""
+"I seguenti editor presentano modifiche non salvate:%s\n"
+"\n"
+"Questa operazione sovrascrive tali file sul disco. È necessario salvarli "
+"prima; in caso contrario, il salvataggio successivo sovrascriverebbe quanto "
+"appena scritto."
 
 #: common/dialogs/git/git_status_entries.cpp:807
 #, c-format
@@ -6461,6 +6472,9 @@ msgid ""
 "'%s' is not a plain text file. KiCad compares design files and text files "
 "only, so there is no comparison to show."
 msgstr ""
+"'%s' non è un file di testo semplice. KiCad compara esclusivamente file di "
+"progettazione e file di testo; pertanto, non c'è alcuna comparazione da "
+"mostrare."
 
 #: common/dialogs/git/git_status_entries.cpp:1016
 #, c-format
@@ -6471,7 +6485,7 @@ msgstr "BASE (genitore di %s)"
 #: common/dialogs/git/panel_git_history.cpp:699
 #, c-format
 msgid "WORKING (%s)"
-msgstr ""
+msgstr "IN ESECUZIONE (%s)"
 
 #: common/dialogs/git/git_status_entries.cpp:1027
 msgid "Could not open the diff."
@@ -6489,6 +6503,8 @@ msgstr "Questo commit non ha cambiamenti di file da mostrare."
 #: common/dialogs/git/git_status_entries.cpp:1135
 msgid "This commit changed more than one file. Select one to compare:"
 msgstr ""
+"Questo commit ha modificato più di un file. Selezionarne uno per la "
+"comparazione:"
 
 #: common/dialogs/git/git_status_entries.cpp:1137
 msgid "Select File to Compare"
@@ -6501,7 +6517,7 @@ msgstr "Impossibile leggere i contenuti dei file di questo commit."
 #: common/dialogs/git/git_status_entries.cpp:1218
 #, c-format
 msgid "This commit did not change '%s'."
-msgstr ""
+msgstr "Questo commit non ha modificato '%s'."
 
 #: common/dialogs/git/git_transfer.cpp:237
 #, c-format
@@ -6514,7 +6530,7 @@ msgstr "Impossibile leggere il repository git."
 
 #: common/dialogs/git/git_ui_utils.cpp:107
 msgid "just now"
-msgstr ""
+msgstr "proprio adesso"
 
 #: common/dialogs/git/git_ui_utils.cpp:110 kicad/local_history_pane.cpp:115
 #, c-format
@@ -6540,11 +6556,14 @@ msgstr[1] "%d giorni fa"
 #: common/dialogs/git/git_ui_utils.cpp:175
 msgid "Enter your name. It is recorded as the author of your commits."
 msgstr ""
+"Inserire il proprio nome. Verrà registrato come autore dei propri commit."
 
 #: common/dialogs/git/git_ui_utils.cpp:181
 msgid ""
 "Enter a valid email address. It is recorded as the author of your commits."
 msgstr ""
+"Inserire un indirizzo email valido. Verrà registrato come autore dei propri "
+"commit."
 
 #: common/dialogs/git/panel_git_branches.cpp:44
 msgid "Search branches"
@@ -6560,13 +6579,15 @@ msgstr "Data"
 
 #: common/dialogs/git/panel_git_branches.cpp:82
 msgid "Double click a local branch to switch the project to it."
-msgstr ""
+msgstr "Fare doppio clic su un branch locale per passare a esso nel progetto."
 
 #: common/dialogs/git/panel_git_branches.cpp:92
 msgid ""
 "This branch is on the remote. Select it and press New Branch to start your "
 "own branch from it."
 msgstr ""
+"Questo branch si trova sul repository remoto. Selezionarlo e premere Nuovo "
+"branch per creare un proprio branch a partire da esso."
 
 #: common/dialogs/git/panel_git_branches.cpp:170
 msgid "current"
@@ -6575,7 +6596,7 @@ msgstr "corrente"
 #: common/dialogs/git/panel_git_branches.cpp:172
 #: common/dialogs/git/panel_git_branches.cpp:332
 msgid "remote"
-msgstr ""
+msgstr "remoto"
 
 #: common/dialogs/git/panel_git_branches.cpp:184
 #, c-format
@@ -6626,15 +6647,15 @@ msgstr[1] "%zu commit avanti a %s."
 #, c-format
 msgid "%zu commit behind %s."
 msgid_plural "%zu commits behind %s."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%zu commit indietro rispetto a %s."
+msgstr[1] "%zu commit indietro rispetto a %s."
 
 #: common/dialogs/git/panel_git_branches.cpp:265
 #, c-format
 msgid "%zu commit ahead and %zu behind %s."
 msgid_plural "%zu commits ahead and %zu behind %s."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%zu commit avanti e %zu indietro rispetto a %s."
+msgstr[1] "%zu commit avanti e %zu indietro rispetto a %s."
 
 #: common/dialogs/git/panel_git_branches.cpp:294
 msgid "New branch name:"
@@ -6643,7 +6664,7 @@ msgstr "Nuovo nome branch:"
 #: common/dialogs/git/panel_git_branches.cpp:294
 #, c-format
 msgid "New branch from '%s', name:"
-msgstr ""
+msgstr "Nuovo branch da '%s', di nome:"
 
 #: common/dialogs/git/panel_git_branches.cpp:303
 msgid "New Branch"
@@ -6652,6 +6673,8 @@ msgstr "Nuovo branch"
 #: common/dialogs/git/panel_git_branches.cpp:334
 msgid "This branch lives on the remote, so it cannot be deleted from here."
 msgstr ""
+"Questo branch esiste sul repository remoto, pertanto non può essere "
+"eliminato da qui."
 
 #: common/dialogs/git/panel_git_branches.cpp:362
 msgid "You cannot delete the branch you are on."
@@ -6668,6 +6691,10 @@ msgid ""
 "\n"
 "Delete it anyway?"
 msgstr ""
+"Il branch '%s' contiene un commit che non è presente nella versione "
+"corrente.\n"
+"\n"
+"Eliminarlo comunque?"
 
 #: common/dialogs/git/panel_git_branches.cpp:382
 #, c-format
@@ -6676,6 +6703,9 @@ msgid ""
 "\n"
 "Delete it anyway?"
 msgstr ""
+"Il branch '%s' contiene %zu commit non presenti nella versione corrente.\n"
+"\n"
+"Eliminarlo comunque?"
 
 #: common/dialogs/git/panel_git_branches.cpp:388
 #, c-format
@@ -6701,6 +6731,9 @@ msgid ""
 "This project is showing an old snapshot rather than a branch, so there is no "
 "branch to push. Double click a branch to go back to it first."
 msgstr ""
+"Questo progetto mostra un'istantanea (snapshot) precedente anziché un ramo "
+"(branch); pertanto, non c'è alcun ramo da inviare (push). Fare doppio clic "
+"su un branch per tornarvi."
 
 #: common/dialogs/git/panel_git_branches.cpp:466
 #, c-format
@@ -6865,6 +6898,10 @@ msgid ""
 "Commit or discard them from that project first, or set them aside with Stash "
 "Changes."
 msgstr ""
+"Sono presenti modifiche non in commit in questo repository:%s\n"
+"\n"
+"Eseguire il commit o scartare tali modifiche, oppure accantonalre "
+"utilizzando la funzione Stash modifiche."
 
 #: common/dialogs/git/panel_git_history.cpp:1110
 msgid ""
@@ -7035,6 +7072,8 @@ msgstr "Salva"
 #: common/dialogs/git/panel_git_stashes.cpp:71
 msgid "Double click a file to see what the stash changes in it."
 msgstr ""
+"Fai doppio clic su un file per vedere quali modifiche lo stash vi ha "
+"apportato."
 
 #: common/dialogs/git/panel_git_stashes.cpp:176
 #, c-format
@@ -7101,7 +7140,7 @@ msgstr "Descrizione opzionale per lo stash:"
 
 #: common/dialogs/git/panel_git_stashes.cpp:441
 msgid "Stash Changes"
-msgstr "Stash cambiamenti"
+msgstr "Stash modifiche"
 
 #: common/dialogs/git/panel_git_stashes.cpp:458
 msgid "Could not stash the changes."
@@ -7129,7 +7168,7 @@ msgstr ""
 
 #: common/dialogs/git/panel_git_stashes_base.cpp:102
 msgid "Stash Changes..."
-msgstr "Stash dei cambiamenti..."
+msgstr "Stash modifiche..."
 
 #: common/dialogs/git/panel_git_tags.cpp:38
 msgid "Tag"
