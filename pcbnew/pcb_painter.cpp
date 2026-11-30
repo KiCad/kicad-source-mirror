@@ -140,6 +140,8 @@ PCB_RENDER_SETTINGS::PCB_RENDER_SETTINGS()
     SetGapLengthRatio( 3 );         // From ISO 128-2
 
     m_ForceShowFieldsWhenFPSelected = true;
+    m_PadClearance = true;
+    m_UseViaColorForNormalTHPadstacks = false;
 
     update();
 }
@@ -222,7 +224,7 @@ bool PCB_RENDER_SETTINGS::IsCanvasFadedLayer( int aLayer ) const
         return false;
 
     // These through-hole pads follow the via layer's colour and activity, not their own
-    if( IsPadCopperLayer( aLayer ) && pcbconfig() && pcbconfig()->m_Display.m_UseViaColorForNormalTHPadstacks )
+    if( IsPadCopperLayer( aLayer ) && m_UseViaColorForNormalTHPadstacks )
         return false;
 
     return true;
@@ -382,14 +384,13 @@ COLOR4D PCB_RENDER_SETTINGS::GetColor( const BOARD_ITEM* aItem, int aLayer ) con
     // Pad and via copper and clearance outlines take their color from the copper layer
     if( IsPadCopperLayer( aLayer ) )
     {
-        if( pcbconfig() && aItem && aItem->Type() == PCB_PAD_T )
+        if( aItem && aItem->Type() == PCB_PAD_T )
         {
             const PAD* pad = static_cast<const PAD*>( aItem );
 
             // Old-skool display for people who struggle with change
-            if( pcbconfig()->m_Display.m_UseViaColorForNormalTHPadstacks
-                    && pad->GetAttribute() == PAD_ATTRIB::PTH
-                    && pad->Padstack().Mode() == PADSTACK::MODE::NORMAL )
+            if( m_UseViaColorForNormalTHPadstacks && pad->GetAttribute() == PAD_ATTRIB::PTH
+                && pad->Padstack().Mode() == PADSTACK::MODE::NORMAL )
             {
                 aLayer = LAYER_VIA_HOLES;
             }
@@ -2598,9 +2599,7 @@ void PCB_PAINTER::draw( const PAD* aPad, int aLayer )
         drawPostMachiningIndicator( aPad, holePos, pcbLayer );
     }
 
-    if( IsClearanceLayer( aLayer )
-            && ( ( pcbconfig() && pcbconfig()->m_Display.m_PadClearance ) || !pcbconfig() )
-            && !m_pcbSettings.m_isPrinting )
+    if( IsClearanceLayer( aLayer ) && m_pcbSettings.m_PadClearance && !m_pcbSettings.m_isPrinting )
     {
         const PCB_LAYER_ID copperLayerForClearance = ToLAYER_ID( aLayer - LAYER_CLEARANCE_START );
 

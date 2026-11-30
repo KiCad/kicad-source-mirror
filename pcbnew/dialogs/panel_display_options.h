@@ -21,6 +21,7 @@
 #include "panel_display_options_base.h"
 
 class PCBNEW_SETTINGS;
+class PCB_VIEWERS_SETTINGS_BASE;
 class APP_SETTINGS_BASE;
 class PANEL_GAL_OPTIONS;
 
@@ -38,6 +39,10 @@ public:
 
 private:
     void loadPCBSettings( PCBNEW_SETTINGS* aCfg );
+    void loadPadSettings( PCB_VIEWERS_SETTINGS_BASE* aCfg );
+
+    /// The editor this page belongs to, which is where its pad options are kept
+    PCB_VIEWERS_SETTINGS_BASE* viewerSettings() const;
 
 private:
     bool               m_isPCBEdit;

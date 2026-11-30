@@ -2011,7 +2011,7 @@ void PCB_EDIT_FRAME::RefreshProjectSettings()
 
                 if( item->Type() == PCB_PAD_T )
                 {
-                    if( settings->m_Display.m_PadClearance )
+                    if( settings->m_ViewersDisplay.m_PadClearance )
                         flags |= KIGFX::REPAINT;
                 }
 
