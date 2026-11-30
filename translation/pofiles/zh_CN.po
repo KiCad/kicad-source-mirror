@@ -45,13 +45,14 @@
 # Stereo Optimal <stereo-optimal0m@icloud.com>, 2026.
 # cicur <cicur@proton.me>, 2026.
 # hui6900 <hui6900@users.noreply.hosted.weblate.org>, 2026.
+# Hubert Hu <qinghan.hu@users.noreply.hosted.weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: KiCad_zh_CN_Master_v0.0.32\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-11-26 10:51+0000\n"
-"Last-Translator: CloverGit <w991593239@163.com>\n"
+"PO-Revision-Date: 2026-12-01 10:52+0000\n"
+"Last-Translator: Hubert Hu <qinghan.hu@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/"
 "projects/kicad/master-source/zh_Hans/>\n"
 "Language: zh_CN\n"
@@ -67200,12 +67201,9 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:2144
-#, c-format, fuzzy
+#, c-format
 msgid "Added group '%s' to group '%s'."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "将分组 '%s' 添加到分组 '%s'"
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:2184
 #, c-format
