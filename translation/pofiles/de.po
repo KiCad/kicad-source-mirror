@@ -42,7 +42,7 @@ msgstr ""
 "Project-Id-Version: KiCad i18n Deutsch\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-11-27 11:51+0000\n"
+"PO-Revision-Date: 2026-12-01 10:51+0000\n"
 "Last-Translator: \"Pferd O.\" <pferdob@users.noreply.hosted.weblate.org>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/kicad/master-"
 "source/de/>\n"
@@ -13723,7 +13723,7 @@ msgstr "Konnte nicht auf Sprache %s wechseln"
 #: pcbnew/tools/board_inspection_tool.cpp:499
 #: pcbnew/tools/board_inspection_tool.cpp:508
 msgid "undefined"
-msgstr "nicht definiert"
+msgstr "undefiniert"
 
 #: common/layer_id.cpp:68
 #: pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr_parser.cpp:1512
@@ -21080,7 +21080,7 @@ msgstr "Textgröße Name"
 #: eeschema/sch_item.cpp:1076 eeschema/sch_item.cpp:1138
 #: eeschema/sch_symbol.cpp:5478
 msgid "Unit"
-msgstr "Komponente"
+msgstr "Einheit"
 
 #: eeschema/dialogs/dialog_lib_edit_pin_table.cpp:78
 #: eeschema/dialogs/dialog_lib_edit_pin_table_base.cpp:106
@@ -21735,7 +21735,7 @@ msgstr "Einheiten"
 #: pcbnew/drc/drc_test_provider_library_parity.cpp:934
 #: pcbnew/drc/drc_test_provider_schematic_parity.cpp:206
 msgid "Exclude from simulation"
-msgstr "Von der Simulation ausschließen"
+msgstr "Von Simulation ausschließen"
 
 #: eeschema/dialogs/dialog_lib_symbol_properties_base.cpp:260
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:234
@@ -22083,7 +22083,7 @@ msgstr "Wird vom ERC verwendet."
 
 #: eeschema/dialogs/dialog_pin_properties_base.cpp:104
 msgid "Graphic style:"
-msgstr "Grafikstil:"
+msgstr "Grafische Darstellung:"
 
 #: eeschema/dialogs/dialog_pin_properties_base.cpp:152
 #: eeschema/dialogs/dialog_shape_properties_base.cpp:256
@@ -27849,7 +27849,7 @@ msgstr "Footprint-Zuweisungen ..."
 #: eeschema/menubar.cpp:104 eeschema/symbol_editor/menubar_symbol_editor.cpp:70
 #: pcbnew/menubar_footprint_editor.cpp:68 pcbnew/menubar_pcb_editor.cpp:122
 msgid "Graphics..."
-msgstr "Grafische Elemente ..."
+msgstr "Grafiken ..."
 
 #: eeschema/menubar.cpp:113
 msgid "Drawing to Clipboard"
@@ -51202,7 +51202,7 @@ msgstr "Drill/Place-Datei-Ursprung"
 #: pcbnew/dialogs/panel_pcbnew_display_origin_base.cpp:41
 #: pcbnew/import_gfx/dialog_import_graphics_base.cpp:206
 msgid "Grid origin"
-msgstr "Raster-Ursprungspunkt"
+msgstr "Rasterursprung"
 
 #: pcbnew/dialogs/dialog_export_idf_base.cpp:76
 #: pcbnew/dialogs/dialog_export_step_base.cpp:186
@@ -51214,12 +51214,12 @@ msgstr "Benutzerdefinierter Ursprungspunkt"
 #: pcbnew/dialogs/dialog_export_idf_base.cpp:87
 #: pcbnew/dialogs/dialog_export_step_base.cpp:203
 msgid "X position:"
-msgstr "X Position:"
+msgstr "X-Position:"
 
 #: pcbnew/dialogs/dialog_export_idf_base.cpp:106
 #: pcbnew/dialogs/dialog_export_step_base.cpp:222
 msgid "Y position:"
-msgstr "Y Position:"
+msgstr "Y-Position:"
 
 #: pcbnew/dialogs/dialog_export_idf_base.cpp:132
 msgid "Component options"
@@ -54359,6 +54359,8 @@ msgid ""
 "Update Linked Layouts copies a selected area to the others. Unlink Layout "
 "detaches it"
 msgstr ""
+"\"Verknüpfte Layouts aktualisieren\" kopiert einen ausgewählten Bereich in "
+"die anderen. \"Layoutverknüpfung aufheben\" trennt ihn ab"
 
 #: pcbnew/dialogs/dialog_multichannel_repeat_layout_base.cpp:133
 #, fuzzy
@@ -54370,6 +54372,8 @@ msgid ""
 "Also offer channels that lack some of the selected parts on the edge of the "
 "circuit; those parts are left out of every channel"
 msgstr ""
+"Auch Kanäle anbieten, denen einige der ausgewählten Bauteile am Rand der "
+"Schaltung fehlen; diese Bauteile werden in keinem Kanal berücksichtigt"
 
 #: pcbnew/dialogs/dialog_multichannel_repeat_layout_base.h:63
 msgid "Repeat Multichannel Layout"
@@ -56736,7 +56740,7 @@ msgstr "Poisson"
 
 #: pcbnew/dialogs/dialog_via_stitch_properties_base.cpp:91
 msgid "Seed:"
-msgstr ""
+msgstr "Startwert:"
 
 #: pcbnew/dialogs/dialog_via_stitch_properties_base.cpp:98
 msgid "Via Properties:"
@@ -57276,6 +57280,8 @@ msgid ""
 "Choose sections to include. Intentional shorts are written when the board "
 "has net ties."
 msgstr ""
+"Wählen Sie die einzuschließenden Abschnitte. Beabsichtigte Kurzschlüsse "
+"werden ausgegeben, wenn die Platine Netzverbinder enthält."
 
 #: pcbnew/dialogs/panel_fab_export_content.cpp:101
 #: pcbnew/dialogs/panel_fab_export_content.cpp:397
@@ -57682,7 +57688,7 @@ msgstr "Metadaten"
 
 #: pcbnew/dialogs/panel_fp_properties_3d_model_base.cpp:192
 msgid "Color of the extruded body. Overrides the material default."
-msgstr ""
+msgstr "Farbe des extrudierten Körpers. Überschreibt die Materialvorgabe."
 
 #: pcbnew/dialogs/panel_fp_properties_3d_model_base.cpp:200
 msgid "Export generated 3D model"
@@ -60669,7 +60675,7 @@ msgstr "Name der Stückliste-Voreinstellung:"
 
 #: pcbnew/dialogs/panel_setup_via_stacks.cpp:117
 msgid "New Microvia Stack Preset"
-msgstr ""
+msgstr "Neue Voreinstellung für Microvia Stack"
 
 #: pcbnew/dialogs/panel_setup_via_stacks.cpp:131
 #: pcbnew/dialogs/panel_setup_via_stacks.cpp:172
@@ -60838,6 +60844,8 @@ msgid ""
 "Unknown generator kinds or detached generated children cannot be safely "
 "exported."
 msgstr ""
+"Unbekannte Generatorarten oder abgetrennte generierte Unterelemente können "
+"nicht sicher exportiert werden."
 
 #: pcbnew/downgrade/board_downgrade.cpp:2590
 #, fuzzy
@@ -60849,6 +60857,8 @@ msgid ""
 "The tuning generator contains properties outside the reviewed historical "
 "schemas."
 msgstr ""
+"Der Generator für Längenabstimmung enthält Eigenschaften außerhalb der "
+"geprüften historischen Schemata."
 
 #: pcbnew/downgrade/board_downgrade.cpp:2593
 #, fuzzy
@@ -60862,6 +60872,8 @@ msgid ""
 "Generator editability is removed. Existing generated copper and group "
 "membership are kept."
 msgstr ""
+"Die Bearbeitbarkeit über den Generator wird entfernt. Vorhandenes "
+"generiertes Kupfer und die Gruppenzugehörigkeit bleiben erhalten."
 
 #: pcbnew/downgrade/board_downgrade.cpp:2596
 #, fuzzy
@@ -60873,6 +60885,8 @@ msgid ""
 "Group placement linkage is removed. Zone geometry, keepout settings, groups, "
 "and copper are kept."
 msgstr ""
+"Die Verknüpfung der Gruppenplatzierung wird entfernt. Zonengeometrie, "
+"Sperrflächeneinstellungen, Gruppen und Kupfer bleiben erhalten."
 
 #: pcbnew/downgrade/board_downgrade.cpp:2599
 #, fuzzy
@@ -60884,6 +60898,8 @@ msgid ""
 "An unrecognized graphic item cannot be safely represented by the target "
 "writer."
 msgstr ""
+"Ein nicht erkanntes Grafikelement kann im Zielformat nicht sicher abgebildet "
+"werden."
 
 #: pcbnew/downgrade/board_downgrade.cpp:2602
 #, fuzzy
@@ -60895,6 +60911,8 @@ msgid ""
 "Solver relationships are removed. Existing geometry is kept in its current "
 "position."
 msgstr ""
+"Löserbeziehungen werden entfernt. Die vorhandene Geometrie bleibt an ihrer "
+"aktuellen Position erhalten."
 
 #: pcbnew/downgrade/board_downgrade.cpp:2605
 #, fuzzy
@@ -60906,6 +60924,8 @@ msgid ""
 "Placement, snapping, and routing grid configuration is removed. Copper is "
 "unchanged."
 msgstr ""
+"Die Rasterkonfiguration für Platzierung, Einrasten und Routing wird "
+"entfernt. Das Kupfer bleibt unverändert."
 
 #: pcbnew/downgrade/board_downgrade.cpp:2608
 msgid "Via stitching and guarding"
@@ -60926,12 +60946,16 @@ msgid ""
 "Converted to printed polygons with the shortened line body. Ending "
 "editability is lost."
 msgstr ""
+"In gezeichnete Polygone mit verkürztem Linienkörper umgewandelt. Die "
+"Bearbeitbarkeit der Linienenden geht verloren."
 
 #: pcbnew/downgrade/board_downgrade.cpp:2650
 msgid ""
 "Endpoint embellishments are removed. The supported line body and its style "
 "are kept."
 msgstr ""
+"Verzierungen an Endpunkten werden entfernt. Der unterstützte Linienkörper "
+"und sein Stil bleiben erhalten."
 
 #: pcbnew/downgrade/board_downgrade.cpp:2651
 #, fuzzy
@@ -60943,6 +60967,8 @@ msgid ""
 "Simulation exclusions are removed. The target may include these footprints "
 "in simulation."
 msgstr ""
+"Simulationsausschlüsse werden entfernt. Das Ziel kann diese Footprints in "
+"die Simulation einbeziehen."
 
 #: pcbnew/downgrade/board_downgrade.cpp:2654
 #, fuzzy
@@ -60954,6 +60980,8 @@ msgid ""
 "Custom item metadata is removed after affected displayed text has been "
 "resolved."
 msgstr ""
+"Benutzerdefinierte Elementmetadaten werden entfernt, nachdem betroffener "
+"angezeigter Text aufgelöst wurde."
 
 #: pcbnew/downgrade/board_downgrade.cpp:2657
 #, fuzzy
@@ -60965,6 +60993,8 @@ msgid ""
 "Drill chart tables and drill map symbols are removed from the fabrication "
 "drawings. Holes are kept."
 msgstr ""
+"Bohrtabellen und Bohrplansymbole werden aus den Fertigungszeichnungen "
+"entfernt. Löcher bleiben erhalten."
 
 #: pcbnew/downgrade/board_downgrade.cpp:2660
 #, fuzzy
@@ -60976,6 +61006,8 @@ msgid ""
 "Drill symbol assignments and display settings are removed. Holes are "
 "unchanged."
 msgstr ""
+"Bohrsymbolzuweisungen und -anzeigeeinstellungen werden entfernt. Löcher "
+"bleiben unverändert."
 
 #: pcbnew/downgrade/board_downgrade.cpp:2663
 #, fuzzy
@@ -60987,10 +61019,13 @@ msgid ""
 "Links between placement rule areas and their saved repeat layout options are "
 "removed. The copied layouts are kept."
 msgstr ""
+"Verknüpfungen zwischen Platzierungsregelbereichen und ihren gespeicherten "
+"Optionen zum Wiederholen des Layouts werden entfernt. Die kopierten Layouts "
+"bleiben erhalten."
 
 #: pcbnew/downgrade/board_downgrade.cpp:2674
 msgid "No equivalent in the target. Connectivity will change."
-msgstr ""
+msgstr "Kein Äquivalent im Ziel. Die Konnektivität ändert sich."
 
 #: pcbnew/downgrade/board_downgrade.cpp:2680
 #, fuzzy
@@ -60999,7 +61034,7 @@ msgstr "Extrudierter 3D-Körper"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2681
 msgid "No equivalent in the target. The 3D body is left out."
-msgstr ""
+msgstr "Kein Äquivalent im Ziel. Der 3D-Körper wird weggelassen."
 
 #: pcbnew/downgrade/board_downgrade.cpp:2683
 #, fuzzy
@@ -61008,7 +61043,7 @@ msgstr "Gesamthöhe:"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2684
 msgid "No equivalent in the target. The footprint height is left out."
-msgstr ""
+msgstr "Kein Äquivalent im Ziel. Die Footprinthöhe wird weggelassen."
 
 #: pcbnew/downgrade/board_downgrade.cpp:2686
 #, fuzzy
@@ -61018,6 +61053,7 @@ msgstr "Copper Thieving"
 #: pcbnew/downgrade/board_downgrade.cpp:2687
 msgid "A refill in the target would turn the pattern into solid copper."
 msgstr ""
+"Ein Neufüllen im Ziel würde das Muster in vollgefülltes Kupfer umwandeln."
 
 #: pcbnew/downgrade/board_downgrade.cpp:2689
 #, fuzzy
@@ -61036,7 +61072,7 @@ msgstr "Footprint-Text"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2693
 msgid "Pin-to-unit assignments used for gate swapping are removed."
-msgstr ""
+msgstr "Pin-zu-Einheit-Zuweisungen für den Gattertausch werden entfernt."
 
 #: pcbnew/downgrade/board_downgrade.cpp:2695
 #: pcbnew/tools/match_properties.cpp:72
@@ -61046,10 +61082,11 @@ msgstr "Barcodes"
 #: pcbnew/downgrade/board_downgrade.cpp:2696
 msgid "Converted to the printed polygons. No longer editable as a barcode."
 msgstr ""
+"In gezeichnete Polygone umgewandelt. Nicht mehr als Barcode bearbeitbar."
 
 #: pcbnew/downgrade/board_downgrade.cpp:2698
 msgid "Barcodes are omitted instead of converted to polygons."
-msgstr ""
+msgstr "Barcodes werden weggelassen statt in Polygone umgewandelt."
 
 #: pcbnew/downgrade/board_downgrade.cpp:2699
 #, fuzzy
@@ -61059,6 +61096,7 @@ msgstr "Alle Varianten"
 #: pcbnew/downgrade/board_downgrade.cpp:2700
 msgid "Variant registry and per-footprint overrides are removed."
 msgstr ""
+"Das Variantenregister und Überschreibungen je Footprint werden entfernt."
 
 #: pcbnew/downgrade/board_downgrade.cpp:2702
 #, fuzzy
@@ -61078,6 +61116,8 @@ msgstr "Backdrill-Eigenschaften"
 #: pcbnew/downgrade/board_downgrade.cpp:2706
 msgid "Backdrilling changes copper connectivity and cannot be represented."
 msgstr ""
+"Backdrilling verändert die Kupferverbindungen und kann nicht abgebildet "
+"werden."
 
 #: pcbnew/downgrade/board_downgrade.cpp:2708
 #, fuzzy
@@ -61106,11 +61146,11 @@ msgstr "Blinde Vias"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2714
 msgid "Approximated by keeping only the start and end layers."
-msgstr ""
+msgstr "Angenähert, indem nur die Start- und Endlagen beibehalten werden."
 
 #: pcbnew/downgrade/board_downgrade.cpp:2723
 msgid "Written with the older combined blind type."
-msgstr ""
+msgstr "Mit dem älteren kombinierten Blind-Via-Typ geschrieben."
 
 #: pcbnew/downgrade/board_downgrade.cpp:2731
 #, fuzzy
@@ -61129,11 +61169,13 @@ msgstr "Pad→Die Verzögerung"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2735
 msgid "Pad-to-die delay is removed."
-msgstr ""
+msgstr "Die Pad-zu-Die-Verzögerung wird entfernt."
 
 #: pcbnew/downgrade/board_downgrade.cpp:2759
 msgid "The hatch fill is omitted. The supported outline is kept."
 msgstr ""
+"Die schraffierte Füllung wird weggelassen. Der unterstützte Umriss bleibt "
+"erhalten."
 
 #: pcbnew/downgrade/board_downgrade.cpp:2760
 #, fuzzy
@@ -61142,7 +61184,7 @@ msgstr "Isolierte Kupferfüllung"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2761
 msgid "Converted to a solid fill. Copper geometry may change."
-msgstr ""
+msgstr "In Vollfüllung umgewandelt. Die Kupfergeometrie kann sich ändern."
 
 #: pcbnew/downgrade/board_downgrade.cpp:2778
 #, fuzzy
@@ -61151,7 +61193,7 @@ msgstr "PCB-Punkt"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2779
 msgid "No equivalent in the target. Points are removed."
-msgstr ""
+msgstr "Kein Äquivalent im Ziel. Punkte werden entfernt."
 
 #: pcbnew/downgrade/board_downgrade.cpp:2781
 #, fuzzy
@@ -61160,7 +61202,7 @@ msgstr "Schutz"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2782
 msgid "IPC-4761 covering, plugging, capping, and filling are removed."
-msgstr ""
+msgstr "IPC-4761-Abdeckung, -Verschluss, -Kappung und -Füllung werden entfernt."
 
 #: pcbnew/downgrade/board_downgrade.cpp:2784
 #, fuzzy
@@ -61169,7 +61211,7 @@ msgstr "Dielektrisches Modell:"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2785
 msgid "The frequency-dependent dielectric model is removed."
-msgstr ""
+msgstr "Das frequenzabhängige Dielektrikumsmodell wird entfernt."
 
 #: pcbnew/downgrade/board_downgrade.cpp:2787
 #, fuzzy
@@ -61185,7 +61227,7 @@ msgstr ""
 
 #: pcbnew/downgrade/board_downgrade.cpp:2790
 msgid "Knockout text boxes"
-msgstr ""
+msgstr "Ausgesparte Textfelder"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2791
 #, fuzzy
@@ -61195,12 +61237,15 @@ msgstr "Textfeld-Elemente zeichnen"
 #: pcbnew/downgrade/board_downgrade.cpp:2794
 msgid "Knockout text boxes are omitted instead of drawn as plain text."
 msgstr ""
+"Knockout-Textfelder werden weggelassen statt als einfacher Text gezeichnet."
 
 #: pcbnew/downgrade/board_downgrade.cpp:2798
 msgid ""
 "Rounded rectangles and rounded custom pad primitives are omitted. Copper "
 "geometry may change."
 msgstr ""
+"Abgerundete Rechtecke und abgerundete benutzerdefinierte Padformen werden "
+"weggelassen. Die Kupfergeometrie kann sich ändern."
 
 #: pcbnew/downgrade/board_downgrade.cpp:2799
 #, fuzzy
@@ -61216,6 +61261,8 @@ msgstr "Eine Ellipse zeichnen"
 msgid ""
 "Knockout cell contents are omitted; empty cells and the table grid are kept."
 msgstr ""
+"Ausgesparte Zellinhalte werden weggelassen; leere Zellen und das "
+"Tabellenraster bleiben erhalten."
 
 #: pcbnew/downgrade/board_downgrade.cpp:2804
 #, fuzzy
@@ -61224,7 +61271,7 @@ msgstr "Referenzbild-Eigenschaften"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2805
 msgid "The per-layer overrides are removed."
-msgstr ""
+msgstr "Die ebenenspezifischen Überschreibungen werden entfernt."
 
 #: pcbnew/downgrade/board_downgrade.cpp:2807
 #, fuzzy
@@ -61233,7 +61280,7 @@ msgstr "Benutzerlagen:"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2808
 msgid "The target supports only 9 user layers."
-msgstr ""
+msgstr "Das Ziel unterstützt nur 9 benutzerdefinierte Lagen."
 
 #: pcbnew/downgrade/board_downgrade.cpp:2810
 #, fuzzy
@@ -61245,6 +61292,8 @@ msgid ""
 "The target would expand the footprint's inner layers and change its "
 "connectivity."
 msgstr ""
+"Das Ziel würde die Innenlagen des Footprints erweitern und dessen "
+"Verbindungen ändern."
 
 #: pcbnew/downgrade/board_downgrade.cpp:2813
 #, fuzzy
@@ -61265,6 +61314,8 @@ msgstr "Nicht überprüftes Platinenformat"
 msgid ""
 "The current board format has changed since the downgrade rules were reviewed."
 msgstr ""
+"Das aktuelle Platinenformat hat sich geändert, seit die Downgrade-Regeln "
+"überprüft wurden."
 
 #: pcbnew/downgrade/board_downgrade.cpp:2840
 #, fuzzy
@@ -61273,7 +61324,7 @@ msgstr "<Keine Auswahl>"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2841
 msgid "The unsupported plot format is reset to Gerber."
-msgstr ""
+msgstr "Das nicht unterstützte Plotformat wird auf Gerber zurückgesetzt."
 
 #: pcbnew/downgrade/board_downgrade.cpp:2850
 #, fuzzy
@@ -61284,12 +61335,16 @@ msgstr "Nicht-aufgelöste Textvariable"
 msgid ""
 "Affected property variables or expressions could not be safely resolved."
 msgstr ""
+"Betroffene Eigenschaftsvariablen oder Ausdrücke konnten nicht sicher "
+"aufgelöst werden."
 
 #: pcbnew/downgrade/board_downgrade.cpp:2858
 msgid ""
 "Affected displayed text is resolved to its current value and loses dynamic "
 "evaluation."
 msgstr ""
+"Betroffener angezeigter Text wird auf seinen aktuellen Wert aufgelöst und "
+"verliert die dynamische Auswertung."
 
 #: pcbnew/downgrade/board_downgrade.cpp:2867
 #, fuzzy
@@ -77126,7 +77181,7 @@ msgstr "Automatische Platzierung erlauben"
 
 #: pcbnew/widgets/appearance_controls.cpp:367
 msgid "Show via stitching generator outlines"
-msgstr "Zeige Via-Stitching-Generatorumriss"
+msgstr "Via-Stitching-Generatorumrisse anzeigen"
 
 #: pcbnew/widgets/appearance_controls.cpp:368
 msgid "Locked Item Shadow"
