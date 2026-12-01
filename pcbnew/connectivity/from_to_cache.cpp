@@ -17,13 +17,18 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+#include <algorithm>
 #include <cstdio>
 #include <memory>
+#include <queue>
+#include <unordered_map>
+#include <unordered_set>
 
 #include <reporter.h>
 #include <board.h>
 #include <footprint.h>
 #include <pad.h>
+#include <pcb_track.h>
 #include <string_utils.h>
 
 #include <pcbexpr_evaluator.h>
@@ -56,73 +61,102 @@ void FROM_TO_CACHE::buildEndpointList( )
 
 enum PATH_STATUS {
     PS_OK = 0,
-    PS_MULTIPLE_PATHS = -1,
     PS_NO_PATH = -2
 };
 
 
-static bool isVertexVisited( CN_ITEM* v, const std::vector<CN_ITEM*>& path )
+// ConnectedItems() is ordered by address, which changes from run to run
+static bool stableItemOrder( const CN_ITEM* a, const CN_ITEM* b )
 {
-    for( CN_ITEM* u : path )
-    {
-        if ( u == v )
-            return true;
-    }
+    if( a->Parent()->m_Uuid != b->Parent()->m_Uuid )
+        return a->Parent()->m_Uuid < b->Parent()->m_Uuid;
 
-    return false;
+    if( a->Layer() != b->Layer() )
+        return a->Layer() < b->Layer();
+
+    // Legacy boards can repeat a KIID, so fall back to board order
+    return a->ListIndex() < b->ListIndex();
 }
 
 
-static PATH_STATUS uniquePathBetweenNodes( CN_ITEM* u, CN_ITEM* v, std::vector<CN_ITEM*>& outPath )
+static int64_t routedLength( const CN_ITEM* aItem )
 {
-    using Path = std::vector<CN_ITEM*>;
-    std::deque<Path> Q;
+    const BOARD_CONNECTED_ITEM* parent = aItem->Parent();
 
-    Path pInit;
-    bool pathFound = false;
-    pInit.push_back( u );
-    Q.push_back( std::move( pInit ) );
+    if( parent->Type() == PCB_TRACE_T || parent->Type() == PCB_ARC_T )
+        return KiROUND<double, int64_t>( static_cast<const PCB_TRACK*>( parent )->GetLength() );
 
-    while( Q.size() )
+    return 0;
+}
+
+
+static PATH_STATUS shortestPathBetweenNodes( CN_ITEM* u, CN_ITEM* v, std::vector<CN_ITEM*>& outPath )
+{
+    // Copper graphics count first because length DRC cannot measure them
+    using COST = std::pair<int, int64_t>;
+
+    struct REACHED
     {
-        Path path = Q.front();
-        Q.pop_front();
-        CN_ITEM* last = path.back();
+        COST     cost;
+        CN_ITEM* prev;
+    };
 
-        if( last == v )
+    using ENTRY = std::pair<COST, CN_ITEM*>;
+
+    auto later =
+            []( const ENTRY& a, const ENTRY& b )
+            {
+                if( a.first != b.first )
+                    return a.first > b.first;
+
+                return stableItemOrder( b.second, a.second );
+            };
+
+    std::unordered_map<CN_ITEM*, REACHED>                       reached = { { u, { COST(), nullptr } } };
+    std::unordered_set<CN_ITEM*>                                settled;
+    std::priority_queue<ENTRY, std::vector<ENTRY>, decltype( later )> open( later );
+
+    open.emplace( COST(), u );
+
+    // Overlapping copper makes loops, so keep the shortest route and break ties in a stable order
+    while( !open.empty() )
+    {
+        auto [cost, item] = open.top();
+        open.pop();
+
+        if( !settled.insert( item ).second )
+            continue;
+
+        if( item == v )
         {
-            outPath = path;
+            for( CN_ITEM* step = v; step; step = reached[step].prev )
+                outPath.push_back( step );
 
-            if( pathFound )
-                return PS_MULTIPLE_PATHS;
-
-            pathFound = true;
+            std::reverse( outPath.begin(), outPath.end() );
+            return PS_OK;
         }
 
-        for( CN_ITEM* ci : last->ConnectedItems() )
+        for( CN_ITEM* next : item->ConnectedItems() )
         {
-            bool vertexVisited = isVertexVisited( ci, path );
+            // A pour costs nothing and would short-cut the routed copper the length is measured on
+            if( settled.count( next ) || next->Parent()->Type() == PCB_ZONE_T || next->Net() != u->Net() )
+                continue;
 
-            for( std::vector<CN_ITEM*>& p : Q )
-            {
-                if( isVertexVisited( ci, p ) )
-                {
-                    vertexVisited = true;
-                    break;
-                }
-            }
+            COST nextCost = { cost.first + ( next->Parent()->Type() == PCB_SHAPE_T ),
+                              cost.second + routedLength( next ) };
+            auto it = reached.find( next );
 
-            if( !vertexVisited )
+            if( it == reached.end() || nextCost < it->second.cost
+                || ( nextCost == it->second.cost && stableItemOrder( item, it->second.prev ) ) )
             {
-                Path newpath( path );
-                newpath.push_back( ci );
-                Q.push_back( std::move( newpath ) );
+                reached[next] = { nextCost, item };
+                open.emplace( nextCost, next );
             }
         }
     }
 
-    return pathFound ? PS_OK : PS_NO_PATH;
-};
+    return PS_NO_PATH;
+}
 
 
 int FROM_TO_CACHE::cacheFromToPaths( const wxString& aFrom, const wxString& aTo )
@@ -203,7 +237,7 @@ int FROM_TO_CACHE::cacheFromToPaths( const wxString& aFrom, const wxString& aTo 
         CN_ITEM*              cnTo = cnAlgo->ItemEntry( path.to ).GetItems().front();
         std::vector<CN_ITEM*> upath;
 
-        auto result = uniquePathBetweenNodes( cnFrom, cnTo, upath );
+        auto result = shortestPathBetweenNodes( cnFrom, cnTo, upath );
 
         if( result == PS_OK )
             path.isUnique = true;

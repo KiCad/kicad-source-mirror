@@ -21,6 +21,8 @@
 #include <pcbnew_utils/board_test_utils.h>
 #include <board.h>
 #include <board_design_settings.h>
+#include <connectivity/connectivity_data.h>
+#include <connectivity/from_to_cache.h>
 #include <drc/drc_engine.h>
 #include <pad.h>
 #include <pcb_track.h>
@@ -30,7 +32,10 @@
 #include <drc/drc_item.h>
 #include <length_delay_calculation/length_delay_calculation.h>
 #include <length_delay_calculation/length_delay_calculation_item.h>
+#include <netinfo.h>
 #include <settings/settings_manager.h>
+
+#include <set>
 
 
 namespace
@@ -162,4 +167,95 @@ BOOST_FIXTURE_TEST_CASE( ViaElectricalSpan, DRC_REGRESSION_TEST_FIXTURE )
     }
 
     BOOST_CHECK_EQUAL( viaCount, 2 ); // Net 3 has 2 vias
+}
+
+
+// vme-wren's DDR4 copper loops at IC5 pad stubs and meander bends, so from-to paths must take the
+// shortest route whatever the address order of the connectivity items
+BOOST_FIXTURE_TEST_CASE( FromToPathIgnoresConnectivityOrder, DRC_REGRESSION_TEST_FIXTURE )
+{
+    KI_TEST::LoadBoard( m_settingsManager, "vme-wren", m_board );
+
+    const std::vector<std::pair<wxString, wxString>> fromTos = { { wxT( "IC13-*" ), wxT( "IC5-*" ) },
+                                                                 { wxT( "IC14-*" ), wxT( "IC13-*" ) },
+                                                                 { wxT( "IC14-*" ), wxT( "IC5-*" ) } };
+    const std::vector<KIID> stubs = { KIID( "a3d802ab-9f62-4af9-bede-c434ed3c8a04" ),
+                                      KIID( "8f7b701b-882b-4d7a-8bce-ee260d8cda20" ),
+                                      KIID( "ae779f5e-ce97-494b-bcb4-6e638e9502e3" ) };
+
+    // Each alternative route is 7 to 37 um longer
+    const std::vector<std::pair<wxString, double>> expectedMm = { { wxT( "/DDR4-PS.A3" ), 17.6744 },
+                                                                  { wxT( "/DDR4-PS.BA1" ), 17.5062 },
+                                                                  { wxT( "/DDR4-PS.A13" ), 17.5885 },
+                                                                  { wxT( "/DDR4-PS.A7" ), 18.3494 } };
+
+    constexpr PATH_OPTIMISATIONS opts = {
+        .OptimiseVias = true, .MergeTracks = true, .OptimiseTracesInPads = true, .InferViaInPad = false
+    };
+
+    std::shared_ptr<CONNECTIVITY_DATA> connectivity = m_board->GetConnectivity();
+    LENGTH_DELAY_CALCULATION*          calc = m_board->GetLengthCalculation();
+    std::vector<std::set<KIID>>        firstPaths;
+
+    for( int pass = 0; pass < 6; ++pass )
+    {
+        // Each build reallocates the connectivity items, reordering their connections
+        connectivity->Build( m_board.get() );
+
+        std::shared_ptr<FROM_TO_CACHE> ftCache = connectivity->GetFromToCache();
+        ftCache->Rebuild( m_board.get() );
+
+        std::vector<std::set<KIID>> paths( fromTos.size() );
+
+        for( PCB_TRACK* track : m_board->Tracks() )
+        {
+            for( size_t ii = 0; ii < fromTos.size(); ++ii )
+            {
+                if( ftCache->IsOnFromToPath( track, fromTos[ii].first, fromTos[ii].second ) )
+                    paths[ii].insert( track->m_Uuid );
+            }
+        }
+
+        if( pass == 0 )
+            firstPaths = paths;
+
+        for( size_t ii = 0; ii < fromTos.size(); ++ii )
+        {
+            BOOST_CHECK_MESSAGE( paths[ii] == firstPaths[ii], fromTos[ii].first.ToStdString() << " to "
+                                                                      << fromTos[ii].second.ToStdString()
+                                                                      << " changed on pass " << pass );
+        }
+
+        for( const auto& [netName, mm] : expectedMm )
+        {
+            NETINFO_ITEM* net = m_board->FindNet( netName );
+            BOOST_REQUIRE( net );
+
+            std::vector<LENGTH_DELAY_CALCULATION_ITEM> items;
+
+            for( BOARD_CONNECTED_ITEM* item : connectivity->GetNetItems( net->GetNetCode(), { PCB_TRACE_T, PCB_ARC_T,
+                                                                                              PCB_VIA_T, PCB_PAD_T } ) )
+            {
+                if( ftCache->IsOnFromToPath( item, wxT( "IC13-*" ), wxT( "IC5-*" ) ) )
+                    items.emplace_back( calc->GetLengthCalculationItem( item ) );
+            }
+
+            double length = pcbIUScale.IUTomm( calc->CalculateLength( items, opts, nullptr, nullptr ) );
+
+            BOOST_CHECK_MESSAGE( std::abs( length - mm ) < 0.003,
+                                 netName.ToStdString() << " is " << length << " mm on pass " << pass );
+        }
+    }
+
+    // The shortest path reaches the pad without the stub
+    for( size_t ii = 0; ii < fromTos.size(); ++ii )
+    {
+        BOOST_CHECK( !firstPaths[ii].empty() );
+
+        for( const KIID& stub : stubs )
+        {
+            BOOST_CHECK_MESSAGE( !firstPaths[ii].count( stub ),
+                                 "stub " << stub.AsStdString() << " is on a from-to path" );
+        }
+    }
 }
