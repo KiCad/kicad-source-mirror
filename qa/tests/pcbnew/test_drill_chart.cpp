@@ -42,6 +42,10 @@
 #include <properties/property_mgr.h>
 #include <view/view.h>
 #include <pcbnew_utils/board_file_utils.h>
+#include <pcbnew_utils/board_test_utils.h>
+#include <router/pns_kicad_iface.h>
+#include <router/pns_router.h>
+#include <settings/settings_manager.h>
 
 #include <google/protobuf/any.pb.h>
 #include <wx/filename.h>
@@ -1063,6 +1067,28 @@ BOOST_AUTO_TEST_CASE( DefaultColumnHeadingsSurviveBeingLeftOutOfTheFile )
         BOOST_CHECK( reloaded->Columns()[ii].m_Heading == columns[ii].m_Heading );
         BOOST_CHECK( reloaded->Columns()[ii].m_Align == columns[ii].m_Align );
     }
+}
+
+
+// Drill maps sit on documentation layers, so the router has nothing to sync
+BOOST_AUTO_TEST_CASE( RouterSyncSkipsDrillMaps )
+{
+    SETTINGS_MANAGER       settingsManager;
+    std::unique_ptr<BOARD> board;
+
+    KI_TEST::LoadBoard( settingsManager, "api_kitchen_sink", board );
+    BOOST_REQUIRE( std::any_of( board->Drawings().begin(), board->Drawings().end(),
+                                []( const BOARD_ITEM* aItem )
+                                {
+                                    return aItem->Type() == PCB_DRILL_MAP_T;
+                                } ) );
+
+    PNS::ROUTER          router;
+    PNS_KICAD_IFACE_BASE iface;
+
+    iface.SetBoard( board.get() );
+    router.SetInterface( &iface );
+    BOOST_CHECK_NO_THROW( router.SyncWorld() );
 }
 
 
