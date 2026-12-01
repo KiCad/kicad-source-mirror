@@ -294,27 +294,46 @@ bool LIBRARY_SYMBOL_FACT::Matches( const LIBRARY_SYMBOL_FACT& aOther, int aCompa
             return false;
     }
 
+    // Jumper pins share a number, so pair each pin with an unused pin of that number and prefer one
+    // which matches.  Each pass claims its own pins, or two pins could both take the same one.
     auto findPin =
-            []( const LIBRARY_SYMBOL_FACT& aSource, const PIN_COMPARISON_DATA& aPin )  -> const PIN_COMPARISON_DATA*
-            {
-                const auto& candidates = aSource.inheritedPins ? *aSource.inheritedPins : aSource.pins;
+            [aCompareFlags]( const LIBRARY_SYMBOL_FACT& aSource, const PIN_COMPARISON_DATA& aPin,
+                             std::unordered_set<const PIN_COMPARISON_DATA*>& aUsed ) -> const PIN_COMPARISON_DATA*
+    {
+        const auto&                candidates = aSource.inheritedPins ? *aSource.inheritedPins : aSource.pins;
+        const PIN_COMPARISON_DATA* found = nullptr;
 
-                for( const PIN_COMPARISON_DATA& candidate : candidates )
+        for( const PIN_COMPARISON_DATA& candidate : candidates )
+        {
+            if( aUsed.count( &candidate ) )
+                continue;
+
+            if( candidate.number == aPin.number && ( !aPin.unit || !candidate.unit || aPin.unit == candidate.unit )
+                && ( !aPin.bodyStyle || !candidate.bodyStyle || aPin.bodyStyle == candidate.bodyStyle ) )
+            {
+                if( aPin.Compare( candidate, aCompareFlags ) == 0 )
                 {
-                    if( candidate.number == aPin.number
-                        && ( !aPin.unit || !candidate.unit || aPin.unit == candidate.unit )
-                        && ( !aPin.bodyStyle || !candidate.bodyStyle || aPin.bodyStyle == candidate.bodyStyle ) )
-                    {
-                        return &candidate;
-                    }
+                    found = &candidate;
+                    break;
                 }
 
-                return nullptr;
-            };
+                if( !found )
+                    found = &candidate;
+            }
+        }
+
+        if( found )
+            aUsed.insert( found );
+
+        return found;
+    };
+
+    std::unordered_set<const PIN_COMPARISON_DATA*> usedOtherPins;
+    std::unordered_set<const PIN_COMPARISON_DATA*> usedOwnPins;
 
     for( const PIN_COMPARISON_DATA& pin : pins )
     {
-        const PIN_COMPARISON_DATA* other = findPin( aOther, pin );
+        const PIN_COMPARISON_DATA* other = findPin( aOther, pin, usedOtherPins );
 
         if( !other || pin.Compare( *other, aCompareFlags ) != 0 )
             return false;
@@ -322,7 +341,7 @@ bool LIBRARY_SYMBOL_FACT::Matches( const LIBRARY_SYMBOL_FACT& aOther, int aCompa
 
     for( const PIN_COMPARISON_DATA& pin : aOther.pins )
     {
-        if( !findPin( *this, pin ) )
+        if( !findPin( *this, pin, usedOwnPins ) )
             return false;
     }
 

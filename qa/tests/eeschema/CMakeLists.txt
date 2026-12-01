@@ -126,6 +126,7 @@ set( QA_EESCHEMA_SRCS
     test_issue24314_power_flag_designators.cpp
     test_annotation_units_integration.cpp
     test_connectivity_algo.cpp
+    test_lib_symbol_jumper_pins.cpp
     test_connectivity_bus.cpp
     test_connectivity_facade.cpp
     test_connectivity_navigation.cpp
