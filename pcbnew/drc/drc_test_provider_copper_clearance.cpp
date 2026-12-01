@@ -637,7 +637,7 @@ void DRC_TEST_PROVIDER_COPPER_CLEARANCE::testTrackClearances()
     std::atomic<size_t> done( 0 );
     size_t              count = m_board->Tracks().size();
 
-    REPORT_AUX( wxString::Format( wxT( "Testing %d tracks & vias..." ), count ) );
+    REPORT_AUX( wxString::Format( wxT( "Testing %zu tracks & vias..." ), count ) );
 
     LSET boardCopperLayers = LSET::AllCuMask( m_board->GetCopperLayerCount() );
 
@@ -1099,7 +1099,7 @@ void DRC_TEST_PROVIDER_COPPER_CLEARANCE::testGraphicClearances()
     for( FOOTPRINT* footprint : m_board->Footprints() )
         count += footprint->GraphicalItems().size() + footprint->GetFields().size();
 
-    REPORT_AUX( wxString::Format( wxT( "Testing %d graphics..." ), count ) );
+    REPORT_AUX( wxString::Format( wxT( "Testing %zu graphics..." ), count ) );
 
     auto isKnockoutText =
             []( BOARD_ITEM* item )
