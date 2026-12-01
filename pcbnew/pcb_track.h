@@ -123,7 +123,7 @@ public:
     void SetLocalSolderMaskMargin( std::optional<int> aMargin ) { m_solderMaskMargin = aMargin; }
     std::optional<int> GetLocalSolderMaskMargin() const         { return m_solderMaskMargin; }
 
-    int GetSolderMaskExpansion() const;
+    virtual int GetSolderMaskExpansion() const;
 
     // Virtual function
     bool IsOnLayer( PCB_LAYER_ID aLayer ) const override;
@@ -510,7 +510,7 @@ public:
     FILLING_MODE GetFillingMode() const;
 
     bool IsTented( PCB_LAYER_ID aLayer ) const override;
-    int GetSolderMaskExpansion() const;
+    int  GetSolderMaskExpansion() const override;
 
     PCB_LAYER_ID GetLayer() const override;
     void SetLayer( PCB_LAYER_ID aLayer ) override;

@@ -1616,8 +1616,6 @@ void BOARD_ADAPTER::createLayers( REPORTER* aStatusReporter )
             // NON-TENTED VIAS
             if( ( layer == F_Mask || layer == B_Mask ) )
             {
-                int maskExpansion = GetBoard()->GetDesignSettings().m_SolderMaskExpansion;
-
                 for( PCB_TRACK* track : m_board->Tracks() )
                 {
                     if( track->Type() == PCB_VIA_T )
@@ -1626,16 +1624,16 @@ void BOARD_ADAPTER::createLayers( REPORTER* aStatusReporter )
 
                         if( via->FlashLayer( layer ) && !via->IsTented( layer ) )
                         {
-                            track->TransformShapeToPolygon( *layerPoly, layer, maskExpansion, track->GetMaxError(),
-                                                            ERROR_INSIDE );
+                            track->TransformShapeToPolygon( *layerPoly, layer, via->GetSolderMaskExpansion(),
+                                                            track->GetMaxError(), ERROR_INSIDE );
                         }
                     }
                     else
                     {
                         if( track->HasSolderMask() )
                         {
-                            track->TransformShapeToPolySet( *layerPoly, layer, maskExpansion, track->GetMaxError(),
-                                                            ERROR_INSIDE );
+                            track->TransformShapeToPolySet( *layerPoly, layer, track->GetSolderMaskExpansion(),
+                                                            track->GetMaxError(), ERROR_INSIDE );
                         }
                     }
                 }
