@@ -78,12 +78,31 @@ DIALOG_LIBRARY_SOURCE_SETUP::DIALOG_LIBRARY_SOURCE_SETUP( wxWindow*             
     // Saved control state would keep the typed password in the common settings
     OptOut( this );
 
+    // Undo would bring back a login cleared because it was typed for another server
+    ExcludeFromControlUndoRedo( m_usernameCtrl );
+    ExcludeFromControlUndoRedo( m_passwordCtrl );
+
     SetupStandardButtons( { { wxID_OK, _( "Set Up" ) } } );
     finishDialogSettings();
 
     // Sized to its content and centred on whichever window opened it, never where it was last left
     resetSize();
     Centre( wxBOTH );
+}
+
+
+MDW_HELD_LOGIN::DESTINATION DIALOG_LIBRARY_SOURCE_SETUP::loginDestination() const
+{
+    const MDW_LIBRARY_SOURCE_CONFIG source = collectSource();
+
+    return LoginDestination( wxEmptyString, source.backend_id, source.locator );
+}
+
+
+void DIALOG_LIBRARY_SOURCE_SETUP::OnLoginText( wxCommandEvent& aEvent )
+{
+    m_heldLogin.Edited( loginDestination(), m_usernameCtrl->IsEmpty() && m_passwordCtrl->IsEmpty() );
+    aEvent.Skip();
 }
 
 
@@ -258,7 +277,7 @@ bool DIALOG_LIBRARY_SOURCE_SETUP::TransferDataFromWindow()
 
     if( !resolveSource( source )
         || !VerifyTypedLogin( this, m_statusText, source.backend_id, source.name, source.locator, wxEmptyString,
-                              m_usernameCtrl, m_passwordCtrl ) )
+                              m_usernameCtrl, m_passwordCtrl, m_heldLogin, loginDestination() ) )
     {
         return false;
     }
@@ -310,16 +329,52 @@ void DIALOG_LIBRARY_SOURCE_SETUP::OnTestConnection( wxCommandEvent& aEvent )
         return;
 
     ShowConnectionTest( this, m_statusText, source.backend_id, source.name, source.locator, wxEmptyString,
-                        m_usernameCtrl, m_passwordCtrl );
+                        m_usernameCtrl, m_passwordCtrl, m_heldLogin, loginDestination() );
 }
 
 
-MDW_RESULT ShowConnectionTest( wxWindow* aDialog, wxStaticText* aStatus, const wxString& aBackendId,
+MDW_HELD_LOGIN::DESTINATION LoginDestination( const wxString& aProjectPath, const wxString& aBackendId,
+                                              const wxString& aLocator )
+{
+    return MDW_HELD_LOGIN::For( aBackendId, MDW_SETUP::Realm( aProjectPath, aBackendId, aLocator ), aLocator );
+}
+
+
+namespace
+{
+
+// False, with the fields cleared, when they hold a login typed or filled for another server
+bool loginHeldFor( DIALOG_SHIM* aDialog, wxStaticText* aStatus, MDW_HELD_LOGIN& aHeld,
+                   const MDW_HELD_LOGIN::DESTINATION& aDestination, wxTextCtrl* aUsername, wxTextCtrl* aPassword )
+{
+    if( aHeld.Allows( aDestination ) )
+        return true;
+
+    aUsername->Clear();
+    aPassword->Clear();
+
+    // Escape restores what a field held when it took focus, which would be the login just cleared
+    aDialog->ResetEscapeText( aUsername );
+    aDialog->ResetEscapeText( aPassword );
+
+    aHeld.Forget();
+    SetWrappedStatus( aDialog, aStatus, _( "The login was entered for another server. Enter it again." ) );
+    return false;
+}
+
+} // anonymous namespace
+
+
+MDW_RESULT ShowConnectionTest( DIALOG_SHIM* aDialog, wxStaticText* aStatus, const wxString& aBackendId,
                                const wxString& aWorkspaceId, const wxString& aLocator, const wxString& aProjectPath,
-                               wxTextCtrl* aUsername, wxTextCtrl* aPassword, std::shared_ptr<MDW_SESSION>* aKeep,
+                               wxTextCtrl* aUsername, wxTextCtrl* aPassword, MDW_HELD_LOGIN& aHeld,
+                               const MDW_HELD_LOGIN::DESTINATION& aDestination, std::shared_ptr<MDW_SESSION>* aKeep,
                                const wxString& aKeyFile )
 {
     using TESTED = std::pair<MDW_RESULT, MDW_SOURCE_INFO>;
+
+    if( !loginHeldFor( aDialog, aStatus, aHeld, aDestination, aUsername, aPassword ) )
+        return MDW_RESULT::Fail( MDW_ERROR_CODE::NOT_AUTHENTICATED );
 
     MDW_TYPED_CREDENTIALS typed;
     typed.fields[wxS( "username" )] = aUsername->GetValue();
@@ -384,15 +439,19 @@ MDW_RESULT ShowConnectionTest( wxWindow* aDialog, wxStaticText* aStatus, const w
 }
 
 
-bool VerifyTypedLogin( wxWindow* aDialog, wxStaticText* aStatus, const wxString& aBackendId,
+bool VerifyTypedLogin( DIALOG_SHIM* aDialog, wxStaticText* aStatus, const wxString& aBackendId,
                        const wxString& aWorkspaceId, const wxString& aLocator, const wxString& aProjectPath,
-                       wxTextCtrl* aUsername, wxTextCtrl* aPassword, const wxString& aKeyFile )
+                       wxTextCtrl* aUsername, wxTextCtrl* aPassword, MDW_HELD_LOGIN& aHeld,
+                       const MDW_HELD_LOGIN::DESTINATION& aDestination, const wxString& aKeyFile )
 {
+    if( !loginHeldFor( aDialog, aStatus, aHeld, aDestination, aUsername, aPassword ) )
+        return false;
+
     if( aPassword->IsEmpty() )
         return true;
 
     MDW_ERROR_CODE error = ShowConnectionTest( aDialog, aStatus, aBackendId, aWorkspaceId, aLocator, aProjectPath,
-                                               aUsername, aPassword, nullptr, aKeyFile )
+                                               aUsername, aPassword, aHeld, aDestination, nullptr, aKeyFile )
                                    .error;
 
     return error != MDW_ERROR_CODE::CANCELLED && error != MDW_ERROR_CODE::AUTH_FAILED

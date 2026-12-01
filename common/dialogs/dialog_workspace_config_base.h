@@ -66,6 +66,7 @@ class DIALOG_WORKSPACE_CONFIG_BASE : public DIALOG_SHIM
 		virtual void OnBackendChoice( wxCommandEvent& event ) { event.Skip(); }
 		virtual void OnBindingTextChanged( wxCommandEvent& event ) { event.Skip(); }
 		virtual void OnSSHKeyCheck( wxCommandEvent& event ) { event.Skip(); }
+		virtual void OnLoginText( wxCommandEvent& event ) { event.Skip(); }
 		virtual void OnTestConnection( wxCommandEvent& event ) { event.Skip(); }
 		virtual void OnFindProduct( wxCommandEvent& event ) { event.Skip(); }
 

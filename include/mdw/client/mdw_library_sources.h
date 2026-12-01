@@ -472,6 +472,60 @@ private:
 };
 
 
+/**
+ * The server a set-up dialog's login fields hold a login for. A login belongs to the server it was typed or filled
+ * for, so a dialog asks for it again rather than send it to another.
+ */
+class MDW_HELD_LOGIN
+{
+public:
+    /// Where a binding signs in, its backend and realm, or its location when no realm is known as over SSH
+    struct DESTINATION
+    {
+        wxString backend_id;
+        wxString realm;
+        wxString locator;
+
+        bool operator==( const DESTINATION& aOther ) const = default;
+    };
+
+    static DESTINATION For( const wxString& aBackendId, const wxString& aRealm, const wxString& aLocator )
+    {
+        return { aBackendId, aRealm, aRealm.IsEmpty() ? aLocator : wxString() };
+    }
+
+    /**
+     * The fields changed while the dialog named aDestination, leaving them aEmpty or not. Empty fields hold no login
+     * yet. A login keeps the server it was first entered for even when emptied, as Escape can bring it back, and an
+     * edit made for another server leaves one that goes to neither.
+     */
+    void Edited( const DESTINATION& aDestination, bool aEmpty )
+    {
+        if( m_destination )
+            m_mixed |= *m_destination != aDestination;
+        else if( !aEmpty )
+            m_destination = aDestination;
+    }
+
+    /// The dialog cleared the fields, so the next login is entered afresh
+    void Forget()
+    {
+        m_destination.reset();
+        m_mixed = false;
+    }
+
+    /// Whether the login held may be sent to aDestination
+    bool Allows( const DESTINATION& aDestination ) const
+    {
+        return !m_destination || ( !m_mixed && *m_destination == aDestination );
+    }
+
+private:
+    std::optional<DESTINATION> m_destination;
+    bool                       m_mixed = false;
+};
+
+
 /// A backend a workspace or library source can be set up with
 struct MDW_BACKEND_CHOICE
 {

@@ -58,6 +58,7 @@ class DIALOG_LIBRARY_SOURCE_SETUP_BASE : public DIALOG_SHIM
 
 		// Virtual event handlers, override them in your derived class
 		virtual void OnLocatorKillFocus( wxFocusEvent& event ) { event.Skip(); }
+		virtual void OnLoginText( wxCommandEvent& event ) { event.Skip(); }
 		virtual void OnTestConnection( wxCommandEvent& event ) { event.Skip(); }
 
 

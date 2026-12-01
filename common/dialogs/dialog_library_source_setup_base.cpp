@@ -107,6 +107,8 @@ DIALOG_LIBRARY_SOURCE_SETUP_BASE::DIALOG_LIBRARY_SOURCE_SETUP_BASE( wxWindow* pa
 
 	// Connect Events
 	m_locatorCtrl->Connect( wxEVT_KILL_FOCUS, wxFocusEventHandler( DIALOG_LIBRARY_SOURCE_SETUP_BASE::OnLocatorKillFocus ), NULL, this );
+	m_usernameCtrl->Connect( wxEVT_COMMAND_TEXT_UPDATED, wxCommandEventHandler( DIALOG_LIBRARY_SOURCE_SETUP_BASE::OnLoginText ), NULL, this );
+	m_passwordCtrl->Connect( wxEVT_COMMAND_TEXT_UPDATED, wxCommandEventHandler( DIALOG_LIBRARY_SOURCE_SETUP_BASE::OnLoginText ), NULL, this );
 	m_testButton->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( DIALOG_LIBRARY_SOURCE_SETUP_BASE::OnTestConnection ), NULL, this );
 }
 
@@ -114,6 +116,8 @@ DIALOG_LIBRARY_SOURCE_SETUP_BASE::~DIALOG_LIBRARY_SOURCE_SETUP_BASE()
 {
 	// Disconnect Events
 	m_locatorCtrl->Disconnect( wxEVT_KILL_FOCUS, wxFocusEventHandler( DIALOG_LIBRARY_SOURCE_SETUP_BASE::OnLocatorKillFocus ), NULL, this );
+	m_usernameCtrl->Disconnect( wxEVT_COMMAND_TEXT_UPDATED, wxCommandEventHandler( DIALOG_LIBRARY_SOURCE_SETUP_BASE::OnLoginText ), NULL, this );
+	m_passwordCtrl->Disconnect( wxEVT_COMMAND_TEXT_UPDATED, wxCommandEventHandler( DIALOG_LIBRARY_SOURCE_SETUP_BASE::OnLoginText ), NULL, this );
 	m_testButton->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( DIALOG_LIBRARY_SOURCE_SETUP_BASE::OnTestConnection ), NULL, this );
 
 }

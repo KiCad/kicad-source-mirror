@@ -84,8 +84,12 @@ private:
 
     void OnTestConnection( wxCommandEvent& aEvent ) override;
     void OnLocatorKillFocus( wxFocusEvent& aEvent ) override;
+    void OnLoginText( wxCommandEvent& aEvent ) override;
 
     MDW_LIBRARY_SOURCE_CONFIG collectSource() const;
+
+    /// The server the backend and location fields name, which a login typed now is held for
+    MDW_HELD_LOGIN::DESTINATION loginDestination() const;
 
     /// Swap aSource for the configured source it names, or refuse a name another source already uses
     bool resolveSource( MDW_LIBRARY_SOURCE_CONFIG& aSource );
@@ -98,6 +102,7 @@ private:
     std::vector<MDW_LIBRARY_REQUIREMENT>   m_projectNeeds;
     SET_UP                                 m_setUp;
     MDW_LIBRARY_SOURCE_CONFIG              m_source;
+    MDW_HELD_LOGIN                         m_heldLogin;
 
     std::vector<wxString> m_backendIds; ///< Parallel to m_backendChoice entries
 };
@@ -194,29 +199,37 @@ MDW_ROWS_REGISTERED RegisterLibrarySourceRows( wxWindow* aParent, KIWAY& aKiway,
 /// screen, with the whole text in its tooltip. aDialog grows to fit but never shrinks. Empty hides aStatus
 void SetWrappedStatus( wxWindow* aDialog, wxStaticText* aStatus, const wxString& aText );
 
+/// Where a binding to aBackendId at aLocator signs in, as a set-up dialog's login is held for
+MDW_HELD_LOGIN::DESTINATION LoginDestination( const wxString& aProjectPath, const wxString& aBackendId,
+                                              const wxString& aLocator );
+
 /**
  * Test a binding behind a progress dialog, signing in with aUsername and aPassword, and report it in aStatus. A
- * typed password is saved once the server accepts it.
+ * typed password is saved once the server accepts it. A login aHeld for other than aDestination, the server the
+ * dialog's fields name, is cleared and asked for again instead, and the test answers NOT_AUTHENTICATED.
  *
  * @param aKeep receives a passing test's running session, for the caller to shut down.
  * @param aKeyFile is the private key to sign in with, empty for the backend's default.
  * @return CANCELLED when aDialog closed meanwhile.
  */
-MDW_RESULT ShowConnectionTest( wxWindow* aDialog, wxStaticText* aStatus, const wxString& aBackendId,
+MDW_RESULT ShowConnectionTest( DIALOG_SHIM* aDialog, wxStaticText* aStatus, const wxString& aBackendId,
                                const wxString& aWorkspaceId, const wxString& aLocator, const wxString& aProjectPath,
-                               wxTextCtrl* aUsername, wxTextCtrl* aPassword,
-                               std::shared_ptr<MDW_SESSION>* aKeep = nullptr,
-                               const wxString&               aKeyFile = wxEmptyString );
+                               wxTextCtrl* aUsername, wxTextCtrl* aPassword, MDW_HELD_LOGIN& aHeld,
+                               const MDW_HELD_LOGIN::DESTINATION& aDestination,
+                               std::shared_ptr<MDW_SESSION>*      aKeep = nullptr,
+                               const wxString&                    aKeyFile = wxEmptyString );
 
 /**
  * ShowConnectionTest() for OK when aPassword holds a password, so it is saved only once the server accepts it.
  * An unreachable server does not hold up a binding that can sign in later.
  *
- * @return false, keeping the dialog open, when the server refused the password or aDialog closed.
+ * @return false, keeping the dialog open, when the server refused the password, aDialog closed, or the login was
+ *         entered for another server and is asked for again.
  */
-bool VerifyTypedLogin( wxWindow* aDialog, wxStaticText* aStatus, const wxString& aBackendId,
+bool VerifyTypedLogin( DIALOG_SHIM* aDialog, wxStaticText* aStatus, const wxString& aBackendId,
                        const wxString& aWorkspaceId, const wxString& aLocator, const wxString& aProjectPath,
-                       wxTextCtrl* aUsername, wxTextCtrl* aPassword, const wxString& aKeyFile = wxEmptyString );
+                       wxTextCtrl* aUsername, wxTextCtrl* aPassword, MDW_HELD_LOGIN& aHeld,
+                       const MDW_HELD_LOGIN::DESTINATION& aDestination, const wxString& aKeyFile = wxEmptyString );
 
 /// Fill an empty aUsername with the one the binding signs in to aRealm as, and hint at a saved password
 void PrefillCredentials( const wxString& aRealm, const wxString& aBindingAccount, wxTextCtrl* aUsername,

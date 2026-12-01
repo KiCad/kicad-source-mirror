@@ -54,6 +54,7 @@
 #include <wx/stattext.h>
 #include <wx/textctrl.h>
 #include <wx/textdlg.h>
+#include <wx/weakref.h>
 
 
 // Texts of the stock backends' manifests, listed for translation since only their keys are read from the manifest
@@ -77,6 +78,11 @@ DIALOG_WORKSPACE_CONFIG::DIALOG_WORKSPACE_CONFIG( wxWindow* aParent, const wxStr
 
     // Saved control state would keep the typed password in the common settings
     OptOut( this );
+
+    // Undo would bring back a login cleared because it was typed for another server
+    ExcludeFromControlUndoRedo( m_usernameCtrl );
+    ExcludeFromControlUndoRedo( m_passwordCtrl );
+
     SetupStandardButtons();
 
     finishDialogSettings();
@@ -84,6 +90,21 @@ DIALOG_WORKSPACE_CONFIG::DIALOG_WORKSPACE_CONFIG( wxWindow* aParent, const wxStr
     // Sized to its content and centred on whichever window opened it, never where it was last left
     resetSize();
     Centre( wxBOTH );
+}
+
+
+MDW_HELD_LOGIN::DESTINATION DIALOG_WORKSPACE_CONFIG::loginDestination() const
+{
+    const MDW_PROJECT_BINDING binding = collectBinding();
+
+    return LoginDestination( m_projectPath, binding.backend_id, binding.binding );
+}
+
+
+void DIALOG_WORKSPACE_CONFIG::OnLoginText( wxCommandEvent& aEvent )
+{
+    m_heldLogin.Edited( loginDestination(), m_usernameCtrl->IsEmpty() && m_passwordCtrl->IsEmpty() );
+    aEvent.Skip();
 }
 
 
@@ -151,6 +172,13 @@ bool DIALOG_WORKSPACE_CONFIG::reportUnusableKey()
     // The key checks word their reasons as headings, so each gets a line rather than punctuation
     SetWrappedStatus( this, m_statusText, error + wxS( "\n" ) + details );
     return true;
+}
+
+
+void DIALOG_WORKSPACE_CONFIG::refillAddressUsername()
+{
+    if( m_remoteType == KIGIT::GIT_CONN_TYPE::GIT_CONN_SSH && !m_remoteUsername.IsEmpty() && m_usernameCtrl->IsEmpty() )
+        m_usernameCtrl->SetValue( m_remoteUsername );
 }
 
 
@@ -322,8 +350,9 @@ void DIALOG_WORKSPACE_CONFIG::updateFields()
         }
     }
 
+    // Through the text event, so the login it starts is held for the remote's server
     if( !parsed.username.IsEmpty() )
-        m_usernameCtrl->ChangeValue( parsed.username );
+        m_usernameCtrl->SetValue( parsed.username );
 
     m_sshKeyCheck->Show( gitRemote );
     m_sshKeyPicker->Show( gitRemote );
@@ -365,8 +394,19 @@ bool DIALOG_WORKSPACE_CONFIG::TransferDataFromWindow()
     if( reportUnusableKey() )
         return false;
 
-    return VerifyTypedLogin( this, m_statusText, m_result.backend_id, m_result.workspace_id, m_result.binding,
-                             m_projectPath, m_usernameCtrl, m_passwordCtrl, sshKeyFile() );
+    wxWeakRef<wxWindow> alive( this );
+
+    if( VerifyTypedLogin( this, m_statusText, m_result.backend_id, m_result.workspace_id, m_result.binding,
+                          m_projectPath, m_usernameCtrl, m_passwordCtrl, m_heldLogin, loginDestination(),
+                          sshKeyFile() ) )
+    {
+        return true;
+    }
+
+    if( alive )
+        refillAddressUsername();
+
+    return false;
 }
 
 
@@ -385,11 +425,18 @@ void DIALOG_WORKSPACE_CONFIG::OnTestConnection( wxCommandEvent& aEvent )
 
     dropTested();
 
+    wxWeakRef<wxWindow> alive( this );
+
     if( ShowConnectionTest( this, m_statusText, binding.backend_id, binding.workspace_id, binding.binding,
-                            m_projectPath, m_usernameCtrl, m_passwordCtrl, &m_tested, sshKeyFile() )
+                            m_projectPath, m_usernameCtrl, m_passwordCtrl, m_heldLogin, loginDestination(), &m_tested,
+                            sshKeyFile() )
                 .IsOk() )
     {
         m_findProduct->Enable( m_findProduct->IsShown() );
+    }
+    else if( alive )
+    {
+        refillAddressUsername();
     }
 }
 

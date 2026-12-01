@@ -43,6 +43,7 @@ class wxSpinDoubleEvent;
 class wxStyledTextEvent;
 class wxPropertyGridEvent;
 class wxDataViewEvent;
+class wxTextCtrl;
 
 
 /**
@@ -190,6 +191,11 @@ public:
      * (and which manage their own undo), so such controls must opt out.
      */
     void ExcludeFromControlUndoRedo( wxWindow* aWindow );
+
+    /**
+     * Make aCtrl's current text the one Escape restores, so the text it held when it took focus cannot come back.
+     */
+    void ResetEscapeText( wxTextCtrl* aCtrl );
 
     /**
      * Register a UNIT_BINDER so that it can handle units in control-state save/restore

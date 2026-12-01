@@ -72,6 +72,7 @@ private:
     void OnSSHKeyCheck( wxCommandEvent& aEvent ) override;
     void OnTestConnection( wxCommandEvent& aEvent ) override;
     void OnFindProduct( wxCommandEvent& aEvent ) override;
+    void OnLoginText( wxCommandEvent& aEvent ) override;
 
     /// Stop the backend a passing test left running, since what it was tested with may have changed
     void dropTested();
@@ -80,6 +81,9 @@ private:
     void updateFields();
 
     MDW_PROJECT_BINDING collectBinding() const;
+
+    /// The server the backend and binding fields name, which a login typed now is held for
+    MDW_HELD_LOGIN::DESTINATION loginDestination() const;
 
     /// Enable the sign-in fields the project's git remote uses, as the git remote dialog does
     void updateAuthControls();
@@ -90,10 +94,14 @@ private:
     /// True, with the reason in the status line, when the picked key cannot be offered
     bool reportUnusableKey();
 
+    /// Put back the SSH username the remote's address names, which a refused login clears from its disabled field
+    void refillAddressUsername();
+
     wxString            m_projectPath;
     MDW_PROJECT_BINDING m_binding;
     MDW_PROJECT_BINDING m_result;
     wxString            m_username;
+    MDW_HELD_LOGIN      m_heldLogin;
 
     /// The transport of the project's git remote when the backend signs in through it, else none
     std::optional<KIGIT::GIT_CONN_TYPE> m_remoteType;

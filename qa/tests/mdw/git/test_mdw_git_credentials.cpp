@@ -381,6 +381,28 @@ BOOST_AUTO_TEST_CASE( BackendNamingAnotherServerGetsNoCredential )
 }
 
 
+// A login typed for one server is asked for again before it goes to another
+BOOST_AUTO_TEST_CASE( LoginGoesOnlyWhereItWasEntered )
+{
+    const MDW_HELD_LOGIN::DESTINATION a =
+            MDW_HELD_LOGIN::For( wxS( "git" ), wxS( "https://a.example" ), wxS( "https://a.example/board.git" ) );
+    const MDW_HELD_LOGIN::DESTINATION b =
+            MDW_HELD_LOGIN::For( wxS( "git" ), wxS( "https://b.example" ), wxS( "https://b.example/board.git" ) );
+    MDW_HELD_LOGIN held;
+
+    // Empty fields hold no login, as when a location with no saved account is left
+    held.Edited( b, true );
+    held.Edited( a, false );
+    BOOST_CHECK( held.Allows( a ) );
+    BOOST_CHECK( !held.Allows( b ) );
+
+    // An edit while another server is named, even one emptying the fields, leaves a login that goes to neither
+    held.Edited( b, true );
+    BOOST_CHECK( !held.Allows( a ) );
+    BOOST_CHECK( !held.Allows( b ) );
+}
+
+
 // An SSH secret unlocks a key and stays with stock git, so a workspace sign-in over SSH saves nothing
 BOOST_AUTO_TEST_CASE( SshWorkspaceSignInSavesNothing )
 {

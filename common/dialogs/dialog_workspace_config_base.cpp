@@ -144,6 +144,8 @@ DIALOG_WORKSPACE_CONFIG_BASE::DIALOG_WORKSPACE_CONFIG_BASE( wxWindow* parent, wx
 	m_workspaceIdCtrl->Connect( wxEVT_COMMAND_TEXT_UPDATED, wxCommandEventHandler( DIALOG_WORKSPACE_CONFIG_BASE::OnBindingTextChanged ), NULL, this );
 	m_bindingCtrl->Connect( wxEVT_COMMAND_TEXT_UPDATED, wxCommandEventHandler( DIALOG_WORKSPACE_CONFIG_BASE::OnBindingTextChanged ), NULL, this );
 	m_sshKeyCheck->Connect( wxEVT_COMMAND_CHECKBOX_CLICKED, wxCommandEventHandler( DIALOG_WORKSPACE_CONFIG_BASE::OnSSHKeyCheck ), NULL, this );
+	m_usernameCtrl->Connect( wxEVT_COMMAND_TEXT_UPDATED, wxCommandEventHandler( DIALOG_WORKSPACE_CONFIG_BASE::OnLoginText ), NULL, this );
+	m_passwordCtrl->Connect( wxEVT_COMMAND_TEXT_UPDATED, wxCommandEventHandler( DIALOG_WORKSPACE_CONFIG_BASE::OnLoginText ), NULL, this );
 	m_testButton->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( DIALOG_WORKSPACE_CONFIG_BASE::OnTestConnection ), NULL, this );
 	m_findProduct->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( DIALOG_WORKSPACE_CONFIG_BASE::OnFindProduct ), NULL, this );
 }
@@ -155,6 +157,8 @@ DIALOG_WORKSPACE_CONFIG_BASE::~DIALOG_WORKSPACE_CONFIG_BASE()
 	m_workspaceIdCtrl->Disconnect( wxEVT_COMMAND_TEXT_UPDATED, wxCommandEventHandler( DIALOG_WORKSPACE_CONFIG_BASE::OnBindingTextChanged ), NULL, this );
 	m_bindingCtrl->Disconnect( wxEVT_COMMAND_TEXT_UPDATED, wxCommandEventHandler( DIALOG_WORKSPACE_CONFIG_BASE::OnBindingTextChanged ), NULL, this );
 	m_sshKeyCheck->Disconnect( wxEVT_COMMAND_CHECKBOX_CLICKED, wxCommandEventHandler( DIALOG_WORKSPACE_CONFIG_BASE::OnSSHKeyCheck ), NULL, this );
+	m_usernameCtrl->Disconnect( wxEVT_COMMAND_TEXT_UPDATED, wxCommandEventHandler( DIALOG_WORKSPACE_CONFIG_BASE::OnLoginText ), NULL, this );
+	m_passwordCtrl->Disconnect( wxEVT_COMMAND_TEXT_UPDATED, wxCommandEventHandler( DIALOG_WORKSPACE_CONFIG_BASE::OnLoginText ), NULL, this );
 	m_testButton->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( DIALOG_WORKSPACE_CONFIG_BASE::OnTestConnection ), NULL, this );
 	m_findProduct->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( DIALOG_WORKSPACE_CONFIG_BASE::OnFindProduct ), NULL, this );
 
