@@ -448,6 +448,8 @@ set( PCBNEW_CLASS_SRCS
     pcb_io/kicad_sexpr/writers/pcb_writer_v9.cpp
     pcb_io/kicad_sexpr/writers/pcb_writer_v10.cpp
     edit_track_width.cpp
+    embedded_files_undo_item.cpp
+    embedded_model_extractor.cpp
     files.cpp
     footprint_info_impl.cpp
     footprint_wizard.cpp

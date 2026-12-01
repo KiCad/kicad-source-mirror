@@ -18,6 +18,7 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+#include <filesystem>
 #include <fstream>
 #include <mutex>
 #include <sstream>
@@ -31,6 +32,7 @@
 #include <embedded_files.h>
 #include <env_vars.h>
 #include <filename_resolver.h>
+#include <gestfich.h>
 #include <confirm.h>
 #include <wx_filename.h>
 
@@ -239,6 +241,23 @@ bool FILENAME_RESOLVER::UpdatePathList( const std::vector< SEARCH_PATH >& aPathL
 }
 
 
+wxString FILENAME_RESOLVER::ExpandPath( const wxString& aFileName, const PROJECT* aProject )
+{
+    wxString tname = aFileName;
+
+    // Swap separators for non-Windows, in case a Windows path is being passed
+#ifndef __WIN32__
+    tname.Replace( "\\", "/" );
+#endif
+
+    // Note: variable expansion must preferably be performed via a threadsafe wrapper for the
+    // getenv() system call. If we allow the wxFileName::Normalize() routine to perform expansion
+    // then we will have a race condition since wxWidgets does not assure a threadsafe wrapper
+    // for getenv().
+    return ExpandEnvVarSubstitutions( tname, aProject );
+}
+
+
 wxString FILENAME_RESOLVER::ResolvePath( const wxString& aFileName, const wxString& aWorkingPath,
                                          std::vector<const EMBEDDED_FILES*> aEmbeddedFilesStack )
 {
@@ -251,18 +270,7 @@ wxString FILENAME_RESOLVER::ResolvePath( const wxString& aFileName, const wxStri
         createPathList();
 
     // first attempt to use the name as specified:
-    wxString tname = aFileName;
-
-    // Swap separators for non-Windows, in case a Windows path is being passed
-#ifndef __WIN32__
-    tname.Replace( "\\", "/" );
-#endif
-
-    // Note: variable expansion must preferably be performed via a threadsafe wrapper for the
-    // getenv() system call. If we allow the wxFileName::Normalize() routine to perform expansion
-    // then we will have a race condition since wxWidgets does not assure a threadsafe wrapper
-    // for getenv().
-    tname = ExpandEnvVarSubstitutions( tname, m_project );
+    wxString tname = ExpandPath( aFileName, m_project );
 
     // Check to see if the file is a URI for an embedded file.
     if( tname.StartsWith( FILEEXT::KiCadUriPrefix + "://" ) )
@@ -656,74 +664,111 @@ wxString FILENAME_RESOLVER::ShortenPath( const wxString& aFullPathName )
 
     std::lock_guard<std::mutex> lock( mutex_resolver );
 
-    std::list< SEARCH_PATH >::const_iterator sL = m_paths.begin();
-    size_t idx;
-
-    while( sL != m_paths.end() )
-    {
-        // undefined paths do not participate in the
-        // file name shortening procedure
-        if( sL->m_Pathexp.empty() )
-        {
-            ++sL;
-            continue;
-        }
-
-        wxFileName fpath;
-
-        // in the case of aliases, ensure that we use the most recent definition
-        if( sL->m_Alias.StartsWith( wxS( "${" ) ) || sL->m_Alias.StartsWith( wxS( "$(" ) ) )
-        {
-            wxString tpath = ExpandEnvVarSubstitutions( sL->m_Alias, m_project );
-
-            if( tpath.empty() )
+    // A project variable can move a bare alias away from the cached folder the case test compares
+    auto followsCache =
+            [&]( const SEARCH_PATH& aPath )
             {
-                ++sL;
-                continue;
-            }
+                if( aPath.m_Alias.StartsWith( wxS( "${" ) ) || aPath.m_Alias.StartsWith( wxS( "$(" ) ) )
+                    return true;
 
-            fpath.Assign( tpath, wxT( "" ) );
-        }
-        else
-        {
-            fpath.Assign( sL->m_Pathexp, wxT( "" ) );
-        }
+                const wxString token = wxS( "${" ) + aPath.m_Alias + wxS( "}" );
+                const wxString live = ExpandEnvVarSubstitutions( token, m_project );
 
-        wxString fps = fpath.GetPathWithSep();
-        wxString tname;
+                if( live == token )
+                    return true;
 
-        idx = fname.find( fps );
+                const wxString liveDir = wxFileName::DirName( live ).GetPathWithSep();
+                std::error_code ec;
 
-        if( idx == 0 )
-        {
-            fname = fname.substr( fps.size() );
+                // Only a spelling that differs in case asks the filesystem, which may be a share that does not answer
+                return liveDir.IsSameAs( wxFileName::DirName( aPath.m_Pathexp ).GetPathWithSep(), false )
+                       && std::filesystem::equivalent( ToFsPath( live ), ToFsPath( aPath.m_Pathexp ), ec );
+            };
 
-            #ifdef _WIN32
-            // ensure only the '/' separator is used in the internal name
-            fname.Replace( wxT( "\\" ), wxT( "/" ) );
-            #endif
-
-            if( sL->m_Alias.StartsWith( wxS( "${" ) ) || sL->m_Alias.StartsWith( wxS( "$(" ) ) )
+    auto shorten =
+            [&]( bool aAnyCase ) -> wxString
             {
-                // old style ENV_VAR
-                tname = sL->m_Alias;
-                tname.Append( wxS( "/" ) );
-                tname.append( fname );
-            }
-            else
-            {
-                // user-defined alias: use ${alias}/path format
-                tname = wxS( "${" );
-                tname.append( sL->m_Alias );
-                tname.append( wxS( "}/" ) );
-                tname.append( fname );
-            }
+                std::list< SEARCH_PATH >::const_iterator sL = m_paths.begin();
 
-            return tname;
-        }
+                while( sL != m_paths.end() )
+                {
+                    // undefined paths do not participate in the
+                    // file name shortening procedure
+                    if( sL->m_Pathexp.empty() )
+                    {
+                        ++sL;
+                        continue;
+                    }
 
-        ++sL;
-    }
+                    wxFileName fpath;
+
+                    // in the case of aliases, ensure that we use the most recent definition
+                    if( sL->m_Alias.StartsWith( wxS( "${" ) ) || sL->m_Alias.StartsWith( wxS( "$(" ) ) )
+                    {
+                        wxString tpath = ExpandEnvVarSubstitutions( sL->m_Alias, m_project );
+
+                        if( tpath.empty() )
+                        {
+                            ++sL;
+                            continue;
+                        }
+
+                        fpath.Assign( tpath, wxT( "" ) );
+                    }
+                    else
+                    {
+                        fpath.Assign( sL->m_Pathexp, wxT( "" ) );
+                    }
+
+                    wxString        fps = fpath.GetPathWithSep();
+                    wxString        tname;
+                    const wxString  prefix = fname.Left( fps.length() );
+                    std::error_code ec;
+
+                    // A folder picked on a case-insensitive volume need not be spelled as the search path is
+                    if( prefix == fps
+                        || ( aAnyCase && prefix.IsSameAs( fps, false )
+                             && std::filesystem::equivalent( ToFsPath( prefix ), ToFsPath( fps ), ec )
+                             && followsCache( *sL ) ) )
+                    {
+                        wxString relpath = fname.substr( fps.size() );
+
+                        #ifdef _WIN32
+                        // ensure only the '/' separator is used in the internal name
+                        relpath.Replace( wxT( "\\" ), wxT( "/" ) );
+                        #endif
+
+                        if( sL->m_Alias.StartsWith( wxS( "${" ) ) || sL->m_Alias.StartsWith( wxS( "$(" ) ) )
+                        {
+                            // old style ENV_VAR
+                            tname = sL->m_Alias;
+                            tname.Append( wxS( "/" ) );
+                            tname.append( relpath );
+                        }
+                        else
+                        {
+                            // user-defined alias: use ${alias}/path format
+                            tname = wxS( "${" );
+                            tname.append( sL->m_Alias );
+                            tname.append( wxS( "}/" ) );
+                            tname.append( relpath );
+                        }
+
+                        return tname;
+                    }
+
+                    ++sL;
+                }
+
+                return wxEmptyString;
+            };
+
+    // An exact spelling wins over every other, since another alias may not exist where the board is opened next
+    if( wxString tname = shorten( false ); !tname.IsEmpty() )
+        return tname;
+
+    if( wxString tname = shorten( true ); !tname.IsEmpty() )
+        return tname;
 
 #ifdef _WIN32
     // it is strange to convert an MSWin full path to use the
@@ -743,8 +788,7 @@ const std::list< SEARCH_PATH >* FILENAME_RESOLVER::GetPaths() const
 }
 
 
-bool FILENAME_RESOLVER::SplitAlias( const wxString& aFileName,
-    wxString& anAlias, wxString& aRelPath ) const
+bool FILENAME_RESOLVER::SplitAlias( const wxString& aFileName, wxString& anAlias, wxString& aRelPath )
 {
     anAlias.clear();
     aRelPath.clear();

@@ -62,6 +62,7 @@
 #include <pcb_layer_box_selector.h>
 #include <footprint_edit_frame.h>
 #include <dialog_find.h>
+#include <embedded_model_extractor.h>
 #include <dialogs/dialog_find_by_properties.h>
 #include <dialogs/dialog_footprint_fields_table.h>
 #include <dialog_footprint_properties.h>
@@ -1195,6 +1196,12 @@ void PCB_EDIT_FRAME::setupUIConditions()
                 return GetUndoCommandCount() > 0;
             };
 
+    auto hasEmbedded3DModels =
+            [this]( const SELECTION& aSel )
+            {
+                return EMBEDDED_MODEL_EXTRACTOR::HasEmbeddedModels( *GetBoard() );
+            };
+
     auto groupWithDesignBlockLink =
             [] ( const SELECTION& aSel )
             {
@@ -1529,6 +1536,7 @@ void PCB_EDIT_FRAME::setupUIConditions()
     mgr->SetConditions( PCB_ACTIONS::drawZoneCutout,  ENABLE( singleZoneCond ) );
     mgr->SetConditions( PCB_ACTIONS::drawSimilarZone, ENABLE( singleZoneCond ) );
     mgr->SetConditions( PCB_ACTIONS::zoneMerge,       ENABLE( zoneMergeCond ) );
+    mgr->SetConditions( PCB_ACTIONS::extract3DModels, ENABLE( hasEmbedded3DModels ) );
 
     mgr->SetConditions( ACTIONS::selectSetRect,       CHECK( cond.CurrentTool( ACTIONS::selectionTool ) ) );
     mgr->SetConditions( ACTIONS::selectSetLasso,      CHECK( cond.CurrentTool( ACTIONS::selectionTool ) ) );

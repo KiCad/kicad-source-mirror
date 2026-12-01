@@ -62,7 +62,7 @@ wxString ExpandTextVars( const wxString& aSource, const PROJECT* aProject, RESOL
     std::function<bool( wxString* )> projectResolver =
             [&]( wxString* token ) -> bool
             {
-                return aProject->TextVarResolver( token );
+                return aProject && aProject->TextVarResolver( token );
             };
 
     return ExpandTextVars( aSource, &projectResolver, aContext );

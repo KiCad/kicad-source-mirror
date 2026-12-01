@@ -27,6 +27,7 @@
 #include <wx/mstream.h>
 #include <wx/wfstream.h>
 
+#include <array>
 #include <map>
 #include <memory>
 #include <sstream>
@@ -438,25 +439,35 @@ EMBEDDED_FILES::RETURN_CODE EMBEDDED_FILES::ComputeFileHash( const wxFileName& a
     if( !file.IsOk() )
         return RETURN_CODE::FILE_NOT_FOUND;
 
-    wxFileOffset length = file.GetLength();
-    std::vector<char> data( length );
+    const wxFileOffset length = file.GetLength();
 
-    if( !data.data() )
-        return RETURN_CODE::OUT_OF_MEMORY;
+    if( length == wxInvalidOffset )
+        return RETURN_CODE::PERMISSIONS_ERROR;
 
-    char* dataPtr = data.data();
-    wxFileOffset totalRead = 0;
+    // Hashed in pieces, since extraction hashes files on disk that may be far larger than any model
+    std::array<uint8_t, 65536> buffer;
+    MMH3_HASH                  hash( EMBEDDED_FILES::Seed() );
+    wxFileOffset               totalRead = 0;
 
-    while( !file.Eof() && totalRead < length )
+    while( !file.Eof() )
     {
-        file.Read( dataPtr, length - totalRead );
-        size_t bytesRead = file.LastRead();
-        dataPtr += bytesRead;
+        file.Read( buffer.data(), buffer.size() );
+        const size_t bytesRead = file.LastRead();
+
+        // A read error, or a file that changed size since GetLength(), leaves a hash of other bytes
+        if( file.GetFile()->Error() || totalRead + (wxFileOffset) bytesRead > length )
+            return RETURN_CODE::PERMISSIONS_ERROR;
+
+        if( bytesRead == 0 )
+            break;
+
+        hash.addData( buffer.data(), bytesRead );
         totalRead += bytesRead;
     }
 
-    MMH3_HASH hash( EMBEDDED_FILES::Seed() );
-    hash.add( data );
+    if( totalRead != length )
+        return RETURN_CODE::PERMISSIONS_ERROR;
+
     aHash = hash.digest().ToString();
 
     return RETURN_CODE::OK;

@@ -104,6 +104,12 @@ public:
                           std::vector<const EMBEDDED_FILES*> aEmbeddedFilesStack );
 
     /**
+     * @return @a aFileName as ResolvePath() reads it, with variables expanded and, off Windows, backslashes
+     *         turned into slashes.
+     */
+    static wxString ExpandPath( const wxString& aFileName, const PROJECT* aProject );
+
+    /**
      * Produce a relative path based on the existing search directories or returns the same path
      * if the path is not a superset of an existing search path.
      *
@@ -125,7 +131,7 @@ public:
      * Return true if the given name contains an alias and populates the string \a anAlias
      * with the alias and \a aRelPath with the relative path.
      */
-    bool SplitAlias( const wxString& aFileName, wxString& anAlias, wxString& aRelPath ) const;
+    static bool SplitAlias( const wxString& aFileName, wxString& anAlias, wxString& aRelPath );
 
     /**
      * Return true if the given path is a valid aliased relative path.

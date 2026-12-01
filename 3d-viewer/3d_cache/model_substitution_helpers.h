@@ -39,6 +39,12 @@ namespace MODEL_SUBSTITUTION
 /// True iff @p aFilename ends in `.wrl` or `.wrz` (case-insensitive).
 bool IsWrlExtension( const wxString& aFilename );
 
+/// True iff @p aFilename has an extension the STEP_CATALOG indexes (case-insensitive).
+bool IsStepFamilyExtension( const wxString& aFilename );
+
+/// The key STEP_CATALOG matches a WRL reference and its STEP-family replacements by.
+wxString MatchStem( const wxString& aFileName );
+
 
 /**
  * An index of STEP-family model files keyed by normalised filename stem.  The

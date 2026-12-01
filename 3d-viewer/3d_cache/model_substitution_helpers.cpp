@@ -191,6 +191,18 @@ bool IsWrlExtension( const wxString& aFilename )
 }
 
 
+bool IsStepFamilyExtension( const wxString& aFilename )
+{
+    return hasStepExtension( aFilename );
+}
+
+
+wxString MatchStem( const wxString& aFileName )
+{
+    return normalizeStem( wxFileName( aFileName ).GetFullName() );
+}
+
+
 void STEP_CATALOG::Build( const wxString& aProjectPath, const FILENAME_RESOLVER* aResolver )
 {
     m_byStem.clear();
