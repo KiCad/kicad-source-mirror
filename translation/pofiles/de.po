@@ -42,7 +42,7 @@ msgstr ""
 "Project-Id-Version: KiCad i18n Deutsch\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-12-01 10:51+0000\n"
+"PO-Revision-Date: 2026-12-02 13:53+0000\n"
 "Last-Translator: \"Pferd O.\" <pferdob@users.noreply.hosted.weblate.org>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/kicad/master-"
 "source/de/>\n"
@@ -51,7 +51,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.12.dev0\n"
+"X-Generator: Weblate 2026.12.1.dev0\n"
 "X-Poedit-Basepath: ../../../../../../mnt/kicad\n"
 "X-Poedit-KeywordsList: _;_HKI\n"
 "X-Poedit-SourceCharset: UTF-8\n"
@@ -1284,9 +1284,8 @@ msgid "Width:"
 msgstr "Breite:"
 
 #: 3d-viewer/dialogs/dialog_export_3d_image.cpp:91
-#, fuzzy
 msgid "Lock/unlock aspect ratio"
-msgstr "Maßstab sperren oder entsperren"
+msgstr "Seitenverhältnis sperren/entsperren"
 
 #: 3d-viewer/dialogs/dialog_export_3d_image.cpp:97
 #: common/dialogs/panel_gal_options_base.cpp:57
@@ -2052,14 +2051,14 @@ msgid "Error allocating memory for potrace bitmap"
 msgstr "Fehler bei der Allokation von Speicher für Potrace-Bitmap"
 
 #: common/bitmap_tracing.cpp:180
-#, fuzzy, c-format
+#, c-format
 msgid "Error allocating parameters: %s"
-msgstr "Fehler beim Laden des Footprints: %s"
+msgstr "Fehler bei der Allokation von Parametern: %s"
 
 #: common/bitmap_tracing.cpp:200
-#, fuzzy, c-format
+#, c-format
 msgid "Error tracing bitmap: %s"
-msgstr "Fehler beim Lesen des Bildes %s."
+msgstr "Fehler beim Vektorisieren der Bitmap: %s"
 
 #: common/bitmap_tracing.cpp:281
 #, c-format
@@ -2321,9 +2320,9 @@ msgid "could not start a thread to read %s"
 msgstr "konnte keinen Thread zum Lesen von %s starten"
 
 #: common/database/db_backend_support.cpp:50
-#, fuzzy, c-format
+#, c-format
 msgid "timed out waiting for %s"
-msgstr "Konnte keinen Writer für %s ermitteln"
+msgstr "Zeitüberschreitung beim Warten auf %s"
 
 #: common/database/db_backend_support.cpp:91
 msgid "the rows read from the database were not accepted"
@@ -2345,14 +2344,14 @@ msgstr ""
 "Datenbank"
 
 #: common/database/sqlite_backend.cpp:1003
-#, fuzzy, c-format
+#, c-format
 msgid "database file %s could not be reached (%s)"
-msgstr "Datenbank %s konnte nicht erreicht werden (%s)"
+msgstr "Datenbankdatei %s konnte nicht erreicht werden (%s)"
 
 #: common/database/sqlite_backend.cpp:1007
-#, fuzzy, c-format
+#, c-format
 msgid "database file %s could not be read (%s)"
-msgstr "Datenbank %s konnte nicht gelesen werden (%s)"
+msgstr "Datenbankdatei %s konnte nicht gelesen werden (%s)"
 
 #: common/design_block_io.cpp:64
 #: resources/linux/launchers/org.kicad.kicad.desktop.in:11
@@ -4157,15 +4156,13 @@ msgstr "1,0"
 
 #: common/dialogs/dialog_import_gfx_base.cpp:134
 #: pcbnew/import_gfx/dialog_import_graphics_base.cpp:56
-#, fuzzy
 msgid "Imported width:"
-msgstr "Stegbreite:"
+msgstr "Importierte Breite:"
 
 #: common/dialogs/dialog_import_gfx_base.cpp:145
 #: pcbnew/import_gfx/dialog_import_graphics_base.cpp:69
-#, fuzzy
 msgid "Imported height:"
-msgstr "Importierte Form"
+msgstr "Importierte Höhe:"
 
 #: common/dialogs/dialog_import_gfx_base.cpp:159
 #: pcbnew/import_gfx/dialog_import_graphics_base.cpp:85
@@ -4196,9 +4193,8 @@ msgid "Default units:"
 msgstr "Standardeinheiten:"
 
 #: common/dialogs/dialog_import_gfx_base.cpp:227
-#, fuzzy
 msgid "Image Parameters"
-msgstr "Sim-Parameter"
+msgstr "Grafikparameter"
 
 #: common/dialogs/dialog_import_gfx_base.h:100
 #: pcbnew/import_gfx/dialog_import_graphics_base.h:110
@@ -4374,9 +4370,8 @@ msgid "showing their version"
 msgstr "Deren Version anzeigen"
 
 #: common/dialogs/dialog_kicad_merge_3way.cpp:431
-#, fuzzy
 msgid "showing the common version"
-msgstr "Die gemeinsame Version anzeigen"
+msgstr "Gemeinsame Version anzeigen"
 
 #: common/dialogs/dialog_kicad_merge_3way.cpp:435
 #, c-format
@@ -5074,14 +5069,14 @@ msgid "Advanced Git"
 msgstr "Erweiterte Git-Funktionen"
 
 #: common/dialogs/git/dialog_git_credentials.cpp:38
-#, fuzzy
 msgid "Authentication is required to access the remote repository."
-msgstr "Authentifizierung für Remote-Repository fehlgeschlagen."
+msgstr ""
+"Authentifizierung ist für den Zugriff auf das Remote-Repository erforderlich."
 
 #: common/dialogs/git/dialog_git_credentials.cpp:48
-#, fuzzy, c-format
+#, c-format
 msgid "Authentication is required to access %s."
-msgstr "Authentifizierung ist für Zugriff auf %s erforderlich."
+msgstr "Authentifizierung ist für den Zugriff auf %s erforderlich."
 
 #: common/dialogs/git/dialog_git_credentials.cpp:114
 msgid "Key passphrase:"
@@ -5151,14 +5146,12 @@ msgid "Introduce Yourself"
 msgstr "Stellen Sie sich vor"
 
 #: common/dialogs/git/dialog_git_new_tag.cpp:47
-#, fuzzy
 msgid "Enter a name for the tag."
-msgstr "Neuen Namen für die Vorlage eingeben:"
+msgstr "Namen für das Tag eingeben."
 
 #: common/dialogs/git/dialog_git_new_tag_base.cpp:23
-#, fuzzy
 msgid "Tag name:"
-msgstr "Bereichsname:"
+msgstr "Tag-Name:"
 
 #: common/dialogs/git/dialog_git_new_tag_base.cpp:34
 #: common/dialogs/git/panel_git_branches_base.cpp:62
@@ -5174,9 +5167,8 @@ msgstr ""
 "lassen."
 
 #: common/dialogs/git/dialog_git_new_tag_base.h:44
-#, fuzzy
 msgid "Create Tag"
-msgstr "Erstellen"
+msgstr "Tag erstellen"
 
 #: common/dialogs/git/dialog_git_remote.cpp:26
 #: common/dialogs/git/dialog_git_remote_base.h:43
@@ -5377,28 +5369,24 @@ msgstr "IN ARBEIT (Änderungen)"
 #: common/dialogs/git/git_advanced_dialog.cpp:543
 #: common/dialogs/git/git_advanced_dialog.cpp:545
 #: common/dialogs/git/git_advanced_dialog.cpp:575
-#, fuzzy
 msgid "Fetching..."
-msgstr "Anforderung ..."
+msgstr "Wird abgerufen ..."
 
 #: common/dialogs/git/git_advanced_dialog.cpp:564
 #: common/dialogs/git/git_commit_pane.cpp:1406
-#, fuzzy
 msgid "No remote is configured to get changes from."
-msgstr "Es ist kein Remote konfiguriert, um von dort Änderungen abzuholen."
+msgstr "Kein Remote zum Abrufen von Änderungen konfiguriert."
 
 #: common/dialogs/git/git_advanced_dialog.cpp:672
-#, fuzzy
 msgid "Could not start the fetch."
-msgstr "Konnte die Anforderung nicht starten."
+msgstr "Konnte das Abrufen (fetch) nicht starten."
 
 #: common/dialogs/git/git_commit_pane.cpp:118
-#, fuzzy
 msgid ""
 "The branch or its last commit changed. Select the commit to amend again."
 msgstr ""
-"Der Zweig oder sein letzter Commit haben sich verändert. Wählen Sie noch "
-"einmal den nachzubessernden Commit."
+"Der Zweig oder sein letzter Commit hat sich verändert. Wählen Sie den "
+"nachzubessernden Commit erneut aus."
 
 #: common/dialogs/git/git_commit_pane.cpp:121
 msgid "Switch to a branch before amending its last commit."
@@ -5413,7 +5401,7 @@ msgstr ""
 
 #: common/dialogs/git/git_commit_pane.cpp:127
 msgid "Only an unpushed commit can be amended."
-msgstr "Nur ein nicht abgelegter Commit kann nachgebessert werden."
+msgstr "Nur ein nicht übertragener Commit (push) kann nachgebessert werden."
 
 #: common/dialogs/git/git_commit_pane.cpp:144
 #, c-format
@@ -5447,21 +5435,19 @@ msgstr "Ergänzende Beschreibung (optional)"
 #: common/dialogs/git/git_commit_pane.cpp:262
 #: common/dialogs/git/git_commit_pane.cpp:868
 msgid "Commit and Push"
-msgstr "Committen und ablegen"
+msgstr "Committen und übertragen (push)"
 
 #: common/dialogs/git/git_commit_pane.cpp:281
-#, fuzzy
 msgid "Show what changed in the selected file. Pick a file in the list first."
 msgstr ""
-"Zeigt, was sich in der ausgewählten Datei verändert hat. Wählen Sie zuerst "
-"eine Datei aus der Liste."
+"Zeigt, was sich in der ausgewählten Datei geändert hat. Wählen Sie zuerst "
+"eine Datei in der Liste aus."
 
 #: common/dialogs/git/git_commit_pane.cpp:291
-#, fuzzy
 msgid "Double click a file to see what changed in it. Right click for more."
 msgstr ""
-"Doppelklick (oder Mittelklick) um Farbe zu ändern, Rechtsklick für weitere "
-"Aktionen"
+"Auf Datei doppelklicken, um zu sehen, was sich darin geändert hat. "
+"Rechtsklick für weitere Optionen."
 
 #: common/dialogs/git/git_commit_pane.cpp:331
 msgid "Commit Message"
@@ -5474,7 +5460,7 @@ msgid "Summary"
 msgstr "Zusammenfassung"
 
 #: common/dialogs/git/git_commit_pane.cpp:577
-#, c-format, fuzzy
+#, c-format
 msgid ""
 "This project is in the middle of a %s that was started outside KiCad or "
 "interrupted. Abandon it to go back to the last commit, or finish it with the "
@@ -5531,32 +5517,28 @@ msgid "Set Author..."
 msgstr "Autor eintragen ..."
 
 #: common/dialogs/git/git_commit_pane.cpp:778
-#, fuzzy
 msgid "Reading author..."
-msgstr "Lade Bögen ..."
+msgstr "Lese Autor ..."
 
 #: common/dialogs/git/git_commit_pane.cpp:804 common/git/libgit_backend.cpp:472
 msgid "merge"
 msgstr "zusammenführen"
 
 #: common/dialogs/git/git_commit_pane.cpp:805 common/git/libgit_backend.cpp:478
-#, fuzzy
 msgid "rebase"
-msgstr "&Rebase"
+msgstr "Rebase"
 
 #: common/dialogs/git/git_commit_pane.cpp:806 common/git/libgit_backend.cpp:476
 msgid "cherry-pick"
 msgstr "Herauspicken"
 
 #: common/dialogs/git/git_commit_pane.cpp:807 common/git/libgit_backend.cpp:474
-#, fuzzy
 msgid "revert"
-msgstr "Zurücksetzen"
+msgstr "Zurücksetzen (revert)"
 
 #: common/dialogs/git/git_commit_pane.cpp:808
-#, fuzzy
 msgid "git operation"
-msgstr "Bohrvorgang"
+msgstr "Git-Vorgang"
 
 #: common/dialogs/git/git_commit_pane.cpp:817
 msgid "Abandon Merge"
@@ -5571,21 +5553,18 @@ msgid "Abandon Cherry-pick"
 msgstr "Nicht herauspicken"
 
 #: common/dialogs/git/git_commit_pane.cpp:820
-#, fuzzy
 msgid "Abandon Revert"
-msgstr "Abbrechen"
+msgstr "Zurücksetzen (revert) verlassen"
 
 #: common/dialogs/git/git_commit_pane.cpp:821
-#, fuzzy
 msgid "Abandon Operation"
-msgstr "Vorgang"
+msgstr "Vorgang verlassen"
 
 #: common/dialogs/git/git_commit_pane.cpp:848
 #: common/dialogs/git/git_commit_pane.cpp:1983
 #: common/dialogs/git/git_commit_pane_base.cpp:121
-#, fuzzy
 msgid "Get Changes"
-msgstr "Netzketten"
+msgstr "Änderungen abrufen"
 
 #: common/dialogs/git/git_commit_pane.cpp:853
 msgid "The tracked branch has commits this project does not have."
@@ -5605,15 +5584,14 @@ msgstr "Nachbessern"
 
 #: common/dialogs/git/git_commit_pane.cpp:881
 msgid "Amend and Push"
-msgstr "Nachbessern und ablegen (push)."
+msgstr "Nachbessern und übertragen (push)."
 
 #: common/dialogs/git/git_commit_pane.cpp:886
-#, fuzzy
 msgid ""
 "This commit can no longer be amended. Untick Amend to start a new commit."
 msgstr ""
 "Dieser Commit kann nicht mehr nachgebessert werden. \"Nachbessern\" "
-"abwählen, um einen neuen Commit zu starten."
+"abwählen, um einen neuen Commit zu beginnen."
 
 #: common/dialogs/git/git_commit_pane.cpp:888
 msgid "Write a summary to amend the last commit."
@@ -5629,9 +5607,8 @@ msgid "Name the new branch, or untick Create a new branch."
 msgstr "Neuen Zweig benennen oder \"Einen neuen Zweig erstellen\" abwählen."
 
 #: common/dialogs/git/git_commit_pane.cpp:909
-#, fuzzy
 msgid "Tick a file to commit it."
-msgstr "Änderungen konnten nicht committet werden."
+msgstr "Datei anwählen, um sie zu committen."
 
 #: common/dialogs/git/git_commit_pane.cpp:922
 msgid ""
@@ -5646,22 +5623,20 @@ msgid ""
 "to. Add one from the Remotes page of the Advanced Git window."
 msgstr ""
 "Dieses Projekt hat kein Remote-Repository, daher gibt es nichts, wovon "
-"Änderungen abgerufen oder wohin sie abgelegt werden könnten (push). Fügen "
+"Änderungen abgerufen oder wohin sie übertragen werden könnten (push). Fügen "
 "Sie eines auf der Seite \"Remotes\" im Fenster \"Erweitertes Git\" hinzu."
 
 #: common/dialogs/git/git_commit_pane.cpp:1037
-#, fuzzy
 msgid "Not on a branch"
-msgstr "Gehört nicht zum Zweig"
+msgstr "Auf keinem Zweig"
 
 #: common/dialogs/git/git_commit_pane.cpp:1037
 msgid "No commits yet"
 msgstr "Noch keine Commits"
 
 #: common/dialogs/git/git_commit_pane.cpp:1050
-#, fuzzy
 msgid "Recent messages"
-msgstr "Meldungen ansehen"
+msgstr "Letzte Nachrichten"
 
 #: common/dialogs/git/git_commit_pane.cpp:1119
 #, c-format
@@ -5684,9 +5659,8 @@ msgstr[1] "%d ausgelassen"
 
 #: common/dialogs/git/git_commit_pane.cpp:1149
 #: common/dialogs/git/panel_git_history.cpp:454
-#, fuzzy
 msgid "Show History for This File"
-msgstr "Diese Lage ein- oder ausblenden"
+msgstr "Verlauf dieser Datei anzeigen"
 
 #: common/dialogs/git/git_commit_pane.cpp:1151
 #: common/dialogs/git/git_commit_pane.cpp:1238
@@ -5701,9 +5675,8 @@ msgstr "Änderungen verwerfen"
 #: common/dialogs/git/git_commit_pane.cpp:1197
 #: common/dialogs/git/git_commit_pane.cpp:1732
 #: common/dialogs/git/git_commit_pane.cpp:2569
-#, fuzzy
 msgid "Checking changes..."
-msgstr "Prüfe Leiterbahnwinkel ..."
+msgstr "Prüfe Änderungen ..."
 
 #: common/dialogs/git/git_commit_pane.cpp:1207
 msgid ""
@@ -5752,9 +5725,8 @@ msgstr ""
 "wiederhergestellt werden kann."
 
 #: common/dialogs/git/git_commit_pane.cpp:1239
-#, fuzzy
 msgid "Resolve"
-msgstr "Ressourcen"
+msgstr "Auflösen"
 
 #: common/dialogs/git/git_commit_pane.cpp:1240
 #: common/dialogs/rule_editor_dialog_base.cpp:474
@@ -5768,9 +5740,9 @@ msgid "Move to Trash"
 msgstr "In Papierkorb verschieben"
 
 #: common/dialogs/git/git_commit_pane.cpp:1272
-#, fuzzy, c-format
+#, c-format
 msgid "Could not discard the changes to '%s'."
-msgstr "Kaonte Verzeichnis \"%s\" nicht erstellen."
+msgstr "Konnte Änderungen an \"%s\" nicht verwerfen."
 
 #: common/dialogs/git/git_commit_pane.cpp:1293
 #, c-format
@@ -5787,9 +5759,8 @@ msgstr ""
 #: common/dialogs/git/git_commit_pane.cpp:2132
 #: common/dialogs/git/git_commit_pane.cpp:2680
 #: common/dialogs/git/git_commit_pane.cpp:2699 common/git/kigit_failure.cpp:345
-#, fuzzy
 msgid "Cancelled."
-msgstr "Abgebrochen"
+msgstr "Abgebrochen."
 
 #: common/dialogs/git/git_commit_pane.cpp:1352
 msgid "Cancelling. A stalled connection stops only when it times out."
@@ -5804,29 +5775,25 @@ msgstr "Zuerst muss der laufende Vorgang %s beendet oder verworfen werden."
 
 #: common/dialogs/git/git_commit_pane.cpp:1425
 #: common/dialogs/git/panel_git_branches.cpp:460
-#, fuzzy
 msgid "No remote is configured to push to."
-msgstr "Keine Remote-Anbieter konfiguriert."
+msgstr "Kein Remote zum Übertragen (push) konfiguriert."
 
 #: common/dialogs/git/git_commit_pane.cpp:1431
-#, fuzzy
 msgid "There are no commits to push."
-msgstr "Der Zielbereich enthält keine übereinstimmenden Footprints."
+msgstr "Es gibt keine Commits zum Übertragen (push)."
 
 #: common/dialogs/git/git_commit_pane.cpp:1464
 #: common/dialogs/git/git_commit_pane.cpp:2165
-#, fuzzy
 msgid "Checking working files..."
-msgstr "Prüfe Füllung der Kupferzonen ..."
+msgstr "Prüfe Dateien im Arbeitsverzeichnis ..."
 
 #: common/dialogs/git/git_commit_pane.cpp:1483
-#, fuzzy
 msgid ""
 "The open editors have unsaved changes. Save or revert them first, so it is "
 "clear what is being abandoned."
 msgstr ""
-"Die offenen Editoren enthalten ungespeicherte Änderungen. Speichern oder "
-"setzen Sie sie zuerst zurück, damit klar ist, was verworfen werden soll."
+"Die geöffneten Editoren enthalten ungespeicherte Änderungen. Speichern oder "
+"setzen Sie sie zuerst zurück, damit klar ist, was verworfen wird."
 
 #: common/dialogs/git/git_commit_pane.cpp:1494
 #, c-format
@@ -5852,31 +5819,28 @@ msgstr ""
 "verworfen:%s"
 
 #: common/dialogs/git/git_commit_pane.cpp:1528
-#, fuzzy, c-format
+#, c-format
 msgid "Could not abandon the %s."
-msgstr "Konnte Datei \"%s\" nicht lesen."
+msgstr "Konnte laufenden Vorgang %s nicht verwerfen."
 
 #: common/dialogs/git/git_commit_pane.cpp:1534
 msgid "Back at the last commit."
 msgstr "Wieder Stand des letzten Commits."
 
 #: common/dialogs/git/git_commit_pane.cpp:1573
-#, fuzzy
 msgid "The selected commit is no longer the last commit on this branch."
 msgstr ""
-"Das ausgewählte Quellelement hat keine Eigenschaften für einen Abgleich."
+"Der ausgewählte Commit ist nicht mehr der letzte Commit in diesem Zweig."
 
 #: common/dialogs/git/git_commit_pane.cpp:1600
-#, fuzzy
 msgid "Replace the current commit message with the selected commit's message?"
 msgstr ""
-"Die aktuellen Commit-Einträge durch die ausgewählten Commit-Einträge "
+"Aktuelle Commitnachricht durch die Nachricht des ausgewählten Commits "
 "ersetzen?"
 
 #: common/dialogs/git/git_commit_pane.cpp:1639
-#, fuzzy
 msgid "Reading last commit..."
-msgstr "Letzten Commit nachbessern ..."
+msgstr "Lese letzten Commit ..."
 
 #: common/dialogs/git/git_commit_pane.cpp:1748
 msgid ""
@@ -5900,35 +5864,29 @@ msgstr ""
 
 #: common/dialogs/git/git_commit_pane.cpp:1881
 #: common/git/libgit_backend.cpp:710
-#, fuzzy
 msgid "Could not create the commit."
-msgstr "Konnte Zusammenführungs-Commit nicht anlegen: %s"
+msgstr "Konnte Commit nicht erstellen."
 
 #: common/dialogs/git/git_commit_pane.cpp:1901
-#, fuzzy
 msgid "Committed."
-msgstr "Comittet"
+msgstr "Committet."
 
 #: common/dialogs/git/git_commit_pane.cpp:2012
-#, fuzzy
 msgid "Committed. No remote is configured to push to."
-msgstr "Keine Remote-Anbieter konfiguriert."
+msgstr "Committet. Kein Remote zum Übertragen (push) konfiguriert."
 
 #: common/dialogs/git/git_commit_pane.cpp:2019
-#, fuzzy
 msgid "Checking remote..."
-msgstr "Prüfe Zonen ..."
+msgstr "Prüfe Remote ..."
 
 #: common/dialogs/git/git_commit_pane.cpp:2026
 #: common/dialogs/git/panel_git_branches.cpp:495
-#, fuzzy
 msgid "Pushing..."
-msgstr "Suche ..."
+msgstr "Übertrage (push) ..."
 
 #: common/dialogs/git/git_commit_pane.cpp:2085
-#, fuzzy
 msgid "Could not start the push."
-msgstr "Konnte %s nicht speichern."
+msgstr "Konnte das Übertragen (push) nicht starten."
 
 #: common/dialogs/git/git_commit_pane.cpp:2099
 msgid "Pushed to remote."
@@ -5949,21 +5907,18 @@ msgid "Push failed."
 msgstr "Push ist gescheitert."
 
 #: common/dialogs/git/git_commit_pane.cpp:2216
-#, fuzzy
 msgid "Preparing the merge..."
-msgstr "Bereite Abruf von Repositorys vor (fetch)"
+msgstr "Bereite Zusammenführung vor ..."
 
 #: common/dialogs/git/git_commit_pane.cpp:2225
 msgid "Could not create a temporary directory for the merge."
 msgstr "Konnte kein temporäres Verzeichnis für die Zusammenführung erstellen."
 
 #: common/dialogs/git/git_commit_pane.cpp:2231
-#, fuzzy
 msgid "Could not prepare the merge."
-msgstr "Konnte Zusammenführungsergebnis nicht schreiben."
+msgstr "Konnte Zusammenführung nicht vorbereiten."
 
 #: common/dialogs/git/git_commit_pane.cpp:2247
-#, fuzzy
 msgid ""
 "The open editors have unsaved changes. Save or revert them before resolving "
 "the merge."
@@ -5992,39 +5947,32 @@ msgstr ""
 "Das Abrufen von Änderungen wurde abgebrochen. Ihre Dateien sind unverändert."
 
 #: common/dialogs/git/git_commit_pane.cpp:2322
-#, fuzzy
 msgid "Open the merge tool"
-msgstr "Ordner mit Themen öffnen"
+msgstr "Zusammenführungswerkzeug öffnen"
 
 #: common/dialogs/git/git_commit_pane.cpp:2325
-#, fuzzy
 msgid "Keep my version"
-msgstr "Gespeicherte Version"
+msgstr "Meine Version beibehalten"
 
 #: common/dialogs/git/git_commit_pane.cpp:2326
-#, fuzzy
 msgid "Keep it deleted"
-msgstr "Text ausgerichtet halten"
+msgstr "Gelöscht lassen"
 
 #: common/dialogs/git/git_commit_pane.cpp:2327
-#, fuzzy
 msgid "Leave it out"
-msgstr "Gruppe verlassen"
+msgstr "Auslassen"
 
 #: common/dialogs/git/git_commit_pane.cpp:2328
-#, fuzzy
 msgid "Use the remote version"
-msgstr "Auf die Remote-Version zurücksetzen."
+msgstr "Remote-Version verwenden"
 
 #: common/dialogs/git/git_commit_pane.cpp:2329
-#, fuzzy
 msgid "Delete it, as on the remote"
-msgstr "Das Verzeichnis und seinen Inhalt löschen"
+msgstr "Löschen, wie auf dem Remote"
 
 #: common/dialogs/git/git_commit_pane.cpp:2330
-#, fuzzy
 msgid "Leave it out, as on the remote"
-msgstr "Ihre Änderungen wurden auf dem Remote als neue Basis übernommen."
+msgstr "Auslassen, wie auf dem Remote"
 
 #: common/dialogs/git/git_commit_pane.cpp:2336
 #, c-format
@@ -6082,9 +6030,8 @@ msgstr ""
 "Wie soll dies aufgelöst werden?"
 
 #: common/dialogs/git/git_commit_pane.cpp:2361
-#, fuzzy
 msgid "Resolve Conflict"
-msgstr "Zusammenführungskonflikte auflösen"
+msgstr "Konflikt auflösen"
 
 #: common/dialogs/git/git_commit_pane.cpp:2366
 msgid "Stop resolving? The file you merged by hand is discarded with the rest."
@@ -6118,14 +6065,12 @@ msgid "Another git operation is in progress. Try again?"
 msgstr "Eine andere Git-Operation wird gerade ausgeführt. Nochmal versuchen?"
 
 #: common/dialogs/git/git_commit_pane.cpp:2510
-#, fuzzy
 msgid "Could not finish the merge."
-msgstr "Konnte Zusammenführungsergebnis nicht schreiben."
+msgstr "Konnte Zusammenführung nicht abschließen."
 
 #: common/dialogs/git/git_commit_pane.cpp:2518
-#, fuzzy
 msgid "Changes merged."
-msgstr "Blatt ändern"
+msgstr "Änderungen zusammengeführt."
 
 #: common/dialogs/git/git_commit_pane.cpp:2520
 #, c-format
@@ -6147,14 +6092,12 @@ msgid "Already up to date."
 msgstr "Bereits aktuell."
 
 #: common/dialogs/git/git_commit_pane.cpp:2671
-#, fuzzy
 msgid "Changes received."
-msgstr "Ausstehende Änderungen"
+msgstr "Änderungen abgerufen."
 
 #: common/dialogs/git/git_commit_pane.cpp:2716
-#, fuzzy
 msgid "Commit your changes first."
-msgstr "Änderungen committen"
+msgstr "Committen Sie Ihre Änderungen zuerst."
 
 #: common/dialogs/git/git_commit_pane.cpp:2726
 msgid ""
@@ -6168,14 +6111,12 @@ msgstr ""
 "Sie \"Stash Changes\" im Fenster \"Erweiterte Git-Funktionen\"."
 
 #: common/dialogs/git/git_commit_pane.cpp:2737
-#, fuzzy
 msgid "Could not get changes."
-msgstr "Konnte %s nicht speichern."
+msgstr "Konnte Änderungen nicht abrufen."
 
 #: common/dialogs/git/git_commit_pane_base.cpp:22
-#, fuzzy
 msgid "Commit to:"
-msgstr "Comittet"
+msgstr "Committen in:"
 
 #: common/dialogs/git/git_commit_pane_base.cpp:36
 msgid "Commit settings and the advanced window"
@@ -6198,9 +6139,8 @@ msgid "Create a new branch"
 msgstr "Einen neuen Zweig erstellen"
 
 #: common/dialogs/git/git_commit_pane_base.cpp:80
-#, fuzzy
 msgid "Changes to Commit"
-msgstr "Letzter Commit"
+msgstr "Änderungen für Commit"
 
 #: common/dialogs/git/git_commit_pane_base.cpp:87
 msgid "Show Diff"
@@ -6255,9 +6195,8 @@ msgid "Verify Server"
 msgstr "Server überprüfen"
 
 #: common/dialogs/git/git_credentials_prompt.cpp:175
-#, fuzzy
 msgid "&Connect"
-msgstr "Anschluss"
+msgstr "&Verbinden"
 
 #: common/dialogs/git/git_credentials_prompt.cpp:183
 #, c-format
@@ -6277,16 +6216,14 @@ msgid "Could not save the name and email to the repository."
 msgstr "Konnte den Namen und die E-Mail nicht im Repository speichern."
 
 #: common/dialogs/git/git_file_diff_area.cpp:163
-#, fuzzy
 msgid "Loading comparison..."
-msgstr "Lade Bauteile ..."
+msgstr "Vergleich wird geladen ..."
 
 #: common/dialogs/git/git_file_diff_area.cpp:166
 #: common/dialogs/git/git_file_diff_area.cpp:274
 #: common/dialogs/git/git_status_entries.cpp:949
-#, fuzzy
 msgid "Could not compare this file."
-msgstr "Archivdatei kann nicht geöffnet werden."
+msgstr "Konnte diese Datei nicht vergleichen."
 
 #: common/dialogs/git/git_file_diff_area.cpp:176
 #: common/dialogs/git/git_status_entries.cpp:959
@@ -6441,7 +6378,7 @@ msgstr ""
 "Änderungen überschreiben."
 
 #: common/dialogs/git/git_status_entries.cpp:807
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "The following editors have unsaved changes:%s\n"
 "\n"
@@ -6449,21 +6386,19 @@ msgid ""
 msgstr ""
 "Folgende Editoren enthalten ungespeicherte Änderungen: %s\n"
 "\n"
-"Sollen diese vor dem Commit gespeichert werden?"
+"Diese speichern und die aktualisierte Dateiliste vor dem Commit überprüfen?"
 
 #: common/dialogs/git/git_status_entries.cpp:813
 msgid "Unsaved Changes"
 msgstr "Ungespeicherte Änderungen"
 
 #: common/dialogs/git/git_status_entries.cpp:816
-#, fuzzy
 msgid "&Save and Continue"
-msgstr "&Speichern und committen"
+msgstr "&Speichern und fortfahren"
 
 #: common/dialogs/git/git_status_entries.cpp:818
-#, fuzzy
 msgid "&Save and Review"
-msgstr "&Speichern und nachbessern"
+msgstr "&Speichern und überprüfen"
 
 #: common/dialogs/git/git_status_entries.cpp:818
 msgid "Commit &Anyway"
@@ -6484,9 +6419,9 @@ msgstr ""
 "Textdateien, es kann daher kein Vergleich angezeigt werden."
 
 #: common/dialogs/git/git_status_entries.cpp:1016
-#, fuzzy, c-format
+#, c-format
 msgid "BASE (parent of %s)"
-msgstr "Deckkraft von %s setzen"
+msgstr "BASIS (übergeordnet zu %s)"
 
 #: common/dialogs/git/git_status_entries.cpp:1018
 #: common/dialogs/git/panel_git_history.cpp:699
@@ -6495,19 +6430,17 @@ msgid "WORKING (%s)"
 msgstr "IN ARBEIT (%s)"
 
 #: common/dialogs/git/git_status_entries.cpp:1027
-#, fuzzy
 msgid "Could not open the diff."
-msgstr "Konnte die Bibliotheksdatei nicht öffnen."
+msgstr "Konnte den Vergleich nicht öffnen."
 
 #: common/dialogs/git/git_status_entries.cpp:1062
-#, fuzzy, c-format
+#, c-format
 msgid "Could not read the committed version of '%s'."
-msgstr "Kaonte Verzeichnis \"%s\" nicht erstellen."
+msgstr "Konnte die committete Version von \"%s\" nicht lesen."
 
 #: common/dialogs/git/git_status_entries.cpp:1122
-#, fuzzy
 msgid "This commit has no file changes to show."
-msgstr "In diesem Projekt gibt es keine Daten, die gerettet werden können."
+msgstr "Dieser Commit enthält keine anzuzeigenden Dateiänderungen."
 
 #: common/dialogs/git/git_status_entries.cpp:1135
 msgid "This commit changed more than one file. Select one to compare:"
@@ -6516,14 +6449,12 @@ msgstr ""
 "Vergleichen aus:"
 
 #: common/dialogs/git/git_status_entries.cpp:1137
-#, fuzzy
 msgid "Select File to Compare"
-msgstr "Einzubettende Datei wählen"
+msgstr "Zu vergleichende Datei wählen"
 
 #: common/dialogs/git/git_status_entries.cpp:1200
-#, fuzzy
 msgid "Could not read this commit's file contents."
-msgstr "Konnte Datei \"%s\" nicht lesen."
+msgstr "Konnte die Dateiinhalte dieses Commits nicht lesen."
 
 #: common/dialogs/git/git_status_entries.cpp:1218
 #, c-format
@@ -6531,14 +6462,13 @@ msgid "This commit did not change '%s'."
 msgstr "Dieser Commit hat \"%s\" nicht geändert."
 
 #: common/dialogs/git/git_transfer.cpp:237
-#, fuzzy, c-format
+#, c-format
 msgid "Could not read the Git repository: %s"
-msgstr "Konnte Verzeichnis \"%s\" nicht erstellen"
+msgstr "Konnte Git-Repository nicht lesen: %s"
 
 #: common/dialogs/git/git_transfer.cpp:241
-#, fuzzy
 msgid "Could not read the Git repository."
-msgstr "Konnte Repository-Head nicht abrufen."
+msgstr "Konnte Git-Repository nicht lesen."
 
 #: common/dialogs/git/git_ui_utils.cpp:107
 msgid "just now"
@@ -6577,9 +6507,8 @@ msgstr ""
 "eingetragen."
 
 #: common/dialogs/git/panel_git_branches.cpp:44
-#, fuzzy
 msgid "Search branches"
-msgstr "Suchpfade:"
+msgstr "Zweige durchsuchen"
 
 #: common/dialogs/git/panel_git_branches.cpp:49
 #: common/dialogs/git/panel_git_history.cpp:302
@@ -6635,45 +6564,43 @@ msgid "Author: %s <%s>"
 msgstr "Autor: %s <%s>"
 
 #: common/dialogs/git/panel_git_branches.cpp:249
-#, fuzzy
 msgid "Not tracking another branch."
-msgstr "Konnte den passenden Remote-Zweig nicht finden."
+msgstr "Verfolgt keinen anderen Zweig."
 
 #: common/dialogs/git/panel_git_branches.cpp:251
-#, fuzzy, c-format
+#, c-format
 msgid "Could not compare with %s."
-msgstr "Konnte Datei \"%s\" nicht lesen."
+msgstr "Konnte nicht mit %s vergleichen."
 
 #: common/dialogs/git/panel_git_branches.cpp:257
-#, fuzzy, c-format
+#, c-format
 msgid "Up to date with %s."
-msgstr "Auf gleichen Stand wie %s."
+msgstr "Auf dem gleichen Stand wie %s."
 
 #: common/dialogs/git/panel_git_branches.cpp:259
-#, fuzzy, c-format
+#, c-format
 msgid "%zu commit ahead of %s."
 msgid_plural "%zu commits ahead of %s."
 msgstr[0] "%zu Commit vor %s."
 msgstr[1] "%zu Commits vor %s."
 
 #: common/dialogs/git/panel_git_branches.cpp:262
-#, c-format, fuzzy
+#, c-format
 msgid "%zu commit behind %s."
 msgid_plural "%zu commits behind %s."
 msgstr[0] "%zu Commit hinter %s."
 msgstr[1] "%zu Commits hinter %s."
 
 #: common/dialogs/git/panel_git_branches.cpp:265
-#, c-format, fuzzy
+#, c-format
 msgid "%zu commit ahead and %zu behind %s."
 msgid_plural "%zu commits ahead and %zu behind %s."
 msgstr[0] "%zu Commit vor und %zu hinter %s."
 msgstr[1] "%zu Commits vor und %zu hinter %s."
 
 #: common/dialogs/git/panel_git_branches.cpp:294
-#, fuzzy
 msgid "New branch name:"
-msgstr "Neuer Name:"
+msgstr "Neuer Zweigname:"
 
 #: common/dialogs/git/panel_git_branches.cpp:294
 #, c-format
@@ -6681,9 +6608,8 @@ msgid "New branch from '%s', name:"
 msgstr "Neuer Zweig von \"%s\", Name:"
 
 #: common/dialogs/git/panel_git_branches.cpp:303
-#, fuzzy
 msgid "New Branch"
-msgstr "Zweig"
+msgstr "Neuer Zweig"
 
 #: common/dialogs/git/panel_git_branches.cpp:334
 msgid "This branch lives on the remote, so it cannot be deleted from here."
@@ -6692,14 +6618,12 @@ msgstr ""
 "gelöscht werden."
 
 #: common/dialogs/git/panel_git_branches.cpp:362
-#, fuzzy
 msgid "You cannot delete the branch you are on."
-msgstr "Die Standardvariante kann nicht gelöscht werden."
+msgstr "Der aktuelle Zweig kann nicht gelöscht werden."
 
 #: common/dialogs/git/panel_git_branches.cpp:368
-#, fuzzy
 msgid "Could not compare this branch with the current version."
-msgstr "Konnte den Remote-Zweig nicht lesen."
+msgstr "Konnte diesen Zweig nicht mit der aktuellen Version vergleichen."
 
 #: common/dialogs/git/panel_git_branches.cpp:376
 #, c-format
@@ -6726,24 +6650,23 @@ msgstr ""
 "Trotzdem löschen?"
 
 #: common/dialogs/git/panel_git_branches.cpp:388
-#, fuzzy, c-format
+#, c-format
 msgid "Delete branch '%s'?"
-msgstr "Netzkette \"%s\" löschen?"
+msgstr "Zweig \"%s\" löschen?"
 
 #: common/dialogs/git/panel_git_branches.cpp:391
 #: common/dialogs/git/panel_git_branches_base.cpp:84
-#, fuzzy
 msgid "Delete Branch"
-msgstr "Variante löschen"
+msgstr "Zweig löschen"
 
 #: common/dialogs/git/panel_git_branches.cpp:393
 msgid "&Delete"
 msgstr "&Entfernen"
 
 #: common/dialogs/git/panel_git_branches.cpp:403
-#, fuzzy, c-format
+#, c-format
 msgid "Could not delete branch '%s'."
-msgstr "Konnte Datei \"%s\" nicht lesen."
+msgstr "Konnte Zweig \"%s\" nicht löschen."
 
 #: common/dialogs/git/panel_git_branches.cpp:453
 msgid ""
@@ -6751,7 +6674,7 @@ msgid ""
 "branch to push. Double click a branch to go back to it first."
 msgstr ""
 "Dieses Projekt zeigt einen alten Stand (Snapshot) statt eines Zweigs an, "
-"daher gibt es keinen Zweig zum Ablegen (push). Zuerst auf einen Zweig "
+"daher gibt es keinen Zweig zum Übertragen (push). Zuerst auf einen Zweig "
 "doppelklicken, um zu ihm zurückzukehren."
 
 #: common/dialogs/git/panel_git_branches.cpp:466
@@ -6761,7 +6684,7 @@ msgid ""
 "\n"
 "Commits that exist only on the remote will be lost."
 msgstr ""
-"Ein erzwungenes Ablegen (push) ersetzt \"%s\" durch den lokalen Zweig "
+"Ein erzwungenes Übertragen (push) ersetzt \"%s\" durch den lokalen Zweig "
 "\"%s\".\n"
 "\n"
 "Commits, die nur auf dem Remote vorhanden sind, gehen verloren."
@@ -6780,44 +6703,36 @@ msgid "Could not start the force push."
 msgstr "Konnte den erzwungenen Push nicht starten."
 
 #: common/dialogs/git/panel_git_branches_base.cpp:81
-#, fuzzy
 msgid "New Branch..."
-msgstr "Neue Bibliothek ..."
+msgstr "Neuer Zweig ..."
 
 #: common/dialogs/git/panel_git_history.cpp:261
-#, fuzzy
 msgid "added"
-msgstr "Hinzugefügt"
+msgstr "hinzugefügt"
 
 #: common/dialogs/git/panel_git_history.cpp:262
-#, fuzzy
 msgid "removed"
 msgstr "Entfernt"
 
 #: common/dialogs/git/panel_git_history.cpp:263
-#, fuzzy
 msgid "renamed"
-msgstr "Umbenennen"
+msgstr "umbenannt"
 
 #: common/dialogs/git/panel_git_history.cpp:264
-#, fuzzy
 msgid "copied"
-msgstr "Kopiert ..."
+msgstr "kopiert"
 
 #: common/dialogs/git/panel_git_history.cpp:265
-#, fuzzy
 msgid "type changed"
-msgstr "Änderungen speichern"
+msgstr "Typ geändert"
 
 #: common/dialogs/git/panel_git_history.cpp:266
-#, fuzzy
 msgid "modified"
-msgstr "Geändert"
+msgstr "geändert"
 
 #: common/dialogs/git/panel_git_history.cpp:286
-#, fuzzy
 msgid "Search history"
-msgstr "Suchen nach:"
+msgstr "Verlauf durchsuchen"
 
 #: common/dialogs/git/panel_git_history.cpp:301
 #: kicad/pcm/dialogs/panel_packages_view.cpp:291
@@ -6829,11 +6744,10 @@ msgid "Refs"
 msgstr "Refs"
 
 #: common/dialogs/git/panel_git_history.cpp:379
-#, fuzzy
 msgid "Double click a commit to see what it changed. Right click for more."
 msgstr ""
-"Doppelklick (oder Mittelklick) um Farbe zu ändern, Rechtsklick für weitere "
-"Aktionen"
+"Auf Commit doppelklicken, um zu sehen, was er geändert hat. Rechtsklick für "
+"weitere Optionen."
 
 #: common/dialogs/git/panel_git_history.cpp:414
 msgid "Amend Last Commit..."
@@ -6849,14 +6763,12 @@ msgstr ""
 "Auf Datei doppelklicken, um zu sehen, was der Commit darin geändert hat."
 
 #: common/dialogs/git/panel_git_history.cpp:516
-#, fuzzy
 msgid "All Branches"
-msgstr "Zweig"
+msgstr "Alle Zweige"
 
 #: common/dialogs/git/panel_git_history.cpp:606
-#, fuzzy
 msgid "No parent"
-msgstr "Nicht platzieren"
+msgstr "Kein übergeordneter Commit"
 
 #: common/dialogs/git/panel_git_history.cpp:607
 #, c-format
@@ -6923,19 +6835,18 @@ msgid ""
 msgstr ""
 "Die Dateien dieses Projekts auf den Stand von Version %s wiederherstellen?\n"
 "\n"
-"Sie werden durch diese Version ersetzt und als neuer Commit abgelegt, sodass "
-"im Verlauf nichts verloren geht. Dateien außerhalb des Projektordners, "
-"einschließlich solcher, die mit anderen Projekten geteilt werden, behalten "
-"ihren aktuellen Stand."
+"Sie werden durch diese Version ersetzt und als neuer Commit übertragen, "
+"sodass im Verlauf nichts verloren geht. Dateien außerhalb des "
+"Projektordners, einschließlich solcher, die mit anderen Projekten geteilt "
+"werden, behalten ihren aktuellen Stand."
 
 #: common/dialogs/git/panel_git_history.cpp:1035 common/local_history.cpp:2798
 msgid "Restore Version"
 msgstr "Version wiederherstellen"
 
 #: common/dialogs/git/panel_git_history.cpp:1036
-#, fuzzy
 msgid "&Restore"
-msgstr "Wiederherstellen"
+msgstr "&Wiederherstellen"
 
 #: common/dialogs/git/panel_git_history.cpp:1074
 msgid "The project already matches that version."
@@ -6964,23 +6875,20 @@ msgstr ""
 "werden kann."
 
 #: common/dialogs/git/panel_git_history.cpp:1119
-#, fuzzy
 msgid "Could not restore that version."
-msgstr "Kaonte Verzeichnis \"%s\" nicht erstellen."
+msgstr "Konnte diese Version nicht wiederherstellen."
 
 #: common/dialogs/git/panel_git_history_base.cpp:32
-#, fuzzy
 msgid "Show refs"
-msgstr "Seite %s anzeigen"
+msgstr "Refs anzeigen"
 
 #: common/dialogs/git/panel_git_history_base.cpp:42
 msgid "Showing commits that changed"
 msgstr "Zeige Commits mit Änderungen"
 
 #: common/dialogs/git/panel_git_history_base.cpp:52
-#, fuzzy
 msgid "Show All Commits"
-msgstr "Alle Netze anzeigen"
+msgstr "Alle Commits anzeigen"
 
 #: common/dialogs/git/panel_git_remotes.cpp:41
 #: eeschema/dialogs/panel_template_fieldnames_base.cpp:44
@@ -6996,29 +6904,28 @@ msgstr[0] "%d Remote"
 msgstr[1] "%d Remotes"
 
 #: common/dialogs/git/panel_git_remotes.cpp:168
-#, fuzzy, c-format
+#, c-format
 msgid "Remote: %s"
-msgstr "Netz: %s"
+msgstr "Remote: %s"
 
 #: common/dialogs/git/panel_git_remotes.cpp:174
-#, fuzzy, c-format
+#, c-format
 msgid "Last fetch: %s"
-msgstr "Ziellänge: %s"
+msgstr "Letzter Abruf: %s"
 
 #: common/dialogs/git/panel_git_remotes.cpp:175
-#, fuzzy
 msgid "Not fetched yet."
-msgstr "Nicht abgedeckt"
+msgstr "Noch nicht abgerufen."
 
 #: common/dialogs/git/panel_git_remotes.cpp:225
-#, fuzzy, c-format
+#, c-format
 msgid "Could not add remote '%s'."
-msgstr "Konnte Remote-Adresse \"%s\" nicht auflösen"
+msgstr "Remote \"%s\" konnte nicht hinzugefügt werden."
 
 #: common/dialogs/git/panel_git_remotes.cpp:257
-#, fuzzy, c-format
+#, c-format
 msgid "Could not update remote '%s'."
-msgstr "Konnte Remote-Adresse \"%s\" nicht auflösen"
+msgstr "Remote \"%s\" konnte nicht aktualisiert werden."
 
 #: common/dialogs/git/panel_git_remotes.cpp:271
 #, c-format
@@ -7026,24 +6933,21 @@ msgid "Remove remote '%s'?"
 msgstr "Remote \"%s\" entfernen?"
 
 #: common/dialogs/git/panel_git_remotes.cpp:279
-#, fuzzy, c-format
+#, c-format
 msgid "Could not remove remote '%s'."
-msgstr "Konnte Remote-Adresse \"%s\" nicht auflösen"
+msgstr "Konnte Remote \"%s\" nicht entfernen."
 
 #: common/dialogs/git/panel_git_remotes_base.cpp:64
-#, fuzzy
 msgid "Edit URL..."
-msgstr "Bearbeiten ..."
+msgstr "URL bearbeiten ..."
 
 #: common/dialogs/git/panel_git_remotes_base.cpp:67
-#, fuzzy
 msgid "Remove Remote"
-msgstr "Aus Gruppe lösen"
+msgstr "Remote entfernen"
 
 #: common/dialogs/git/panel_git_remotes_base.cpp:83
-#, fuzzy
 msgid "Add Remote..."
-msgstr "Netz hinzufügen ..."
+msgstr "Remote hinzufügen ..."
 
 #: common/dialogs/git/panel_git_repos_base.cpp:20
 msgid "Enable Git tracking"
@@ -7094,9 +6998,8 @@ msgstr ""
 "Namen und keine E-Mail hat."
 
 #: common/dialogs/git/panel_git_repos_base.cpp:119
-#, fuzzy
 msgid "Contributor Photos"
-msgstr "Leiteroptionen"
+msgstr "Fotos von Mitwirkenden"
 
 #: common/dialogs/git/panel_git_repos_base.cpp:126
 msgid "Show contributor photos from the web (Gravatar)"
@@ -7113,9 +7016,8 @@ msgid "Edits apply to this repository only."
 msgstr "Änderungen gelten nur für dieses Repository."
 
 #: common/dialogs/git/panel_git_repository.cpp:42
-#, fuzzy
 msgid "Edit Author..."
-msgstr "Alternative bearbeiten ..."
+msgstr "Autor bearbeiten ..."
 
 #: common/dialogs/git/panel_git_repository_base.cpp:45
 msgid ""
@@ -7151,9 +7053,9 @@ msgstr[0] "%d Zwischenspeicherung"
 msgstr[1] "%d Zwischenspeicherungen"
 
 #: common/dialogs/git/panel_git_stashes.cpp:230
-#, fuzzy, c-format
+#, c-format
 msgid "Stashed: %s"
-msgstr "Verstrichen: %s"
+msgstr "Zwischengespeichert: %s"
 
 #: common/dialogs/git/panel_git_stashes.cpp:232
 #: common/dialogs/git/panel_git_tags.cpp:172
@@ -7188,9 +7090,10 @@ msgstr ""
 "angewendet wurde."
 
 #: common/dialogs/git/panel_git_stashes.cpp:331
-#, fuzzy
 msgid "Drop this stash? This cannot be undone."
-msgstr "Diese Änderung kann nicht rückgängig gemacht werden."
+msgstr ""
+"Diese Zwischenspeicherung verwerfen? Dies kann nicht rückgängig gemacht "
+"werden."
 
 #: common/dialogs/git/panel_git_stashes.cpp:344
 msgid ""
@@ -7213,38 +7116,32 @@ msgstr ""
 "dort."
 
 #: common/dialogs/git/panel_git_stashes.cpp:435
-#, fuzzy
 msgid "There are no changes to stash."
-msgstr "Der Zielbereich enthält keine übereinstimmenden Footprints."
+msgstr "Es gibt keine Änderungen zum Zwischenspeichern."
 
 #: common/dialogs/git/panel_git_stashes.cpp:441
-#, fuzzy
 msgid "Optional description for this stash:"
-msgstr "Geben Sie eine Beschreibung für die Bibliothek ein:"
+msgstr "Optionale Beschreibung für diese Zwischenspeicherung:"
 
 #: common/dialogs/git/panel_git_stashes.cpp:441
 msgid "Stash Changes"
 msgstr "Änderungen zwischenspeichern"
 
 #: common/dialogs/git/panel_git_stashes.cpp:458
-#, fuzzy
 msgid "Could not stash the changes."
-msgstr "Konnte den Schaltplanexport nicht bereitstellen."
+msgstr "Konnte die Änderungen nicht zwischenspeichern."
 
 #: common/dialogs/git/panel_git_stashes_base.cpp:41
-#, fuzzy
 msgid "Stash Details"
-msgstr "Details anzeigen"
+msgstr "Details der Zwischenspeicherung"
 
 #: common/dialogs/git/panel_git_stashes_base.cpp:70
-#, fuzzy
 msgid "Changes:"
-msgstr "Ändern"
+msgstr "Änderungen:"
 
 #: common/dialogs/git/panel_git_stashes_base.cpp:80
-#, fuzzy
 msgid "Apply Stash"
-msgstr "&Auf alle anwenden"
+msgstr "Zwischenspeicherung anwenden"
 
 #: common/dialogs/git/panel_git_stashes_base.cpp:83
 msgid "Pop Stash"
@@ -7259,9 +7156,8 @@ msgid "Stash Changes..."
 msgstr "Änderungen zwischenspeichern ..."
 
 #: common/dialogs/git/panel_git_tags.cpp:38
-#, fuzzy
 msgid "Tag"
-msgstr "Ziel"
+msgstr "Tag"
 
 #: common/dialogs/git/panel_git_tags.cpp:121
 #, c-format
@@ -7276,14 +7172,14 @@ msgid "Tag: %s"
 msgstr "Tag: %s"
 
 #: common/dialogs/git/panel_git_tags.cpp:174
-#, fuzzy, c-format
+#, c-format
 msgid "Date: %s"
-msgstr "3D-Form: %s"
+msgstr "Datum: %s"
 
 #: common/dialogs/git/panel_git_tags.cpp:209
-#, fuzzy, c-format
+#, c-format
 msgid "Could not create tag '%s'."
-msgstr "Konnte Datei \"%s\" nicht lesen."
+msgstr "Konnte Tag \"%s\" nicht erstellen."
 
 #: common/dialogs/git/panel_git_tags.cpp:226
 #, c-format
@@ -7303,12 +7199,12 @@ msgid "Could not check out tag '%s'."
 msgstr "Konnte Tag \"%s\" nicht auschecken."
 
 #: common/dialogs/git/panel_git_tags.cpp:259
-#, fuzzy, c-format
+#, c-format
 msgid "Delete tag '%s'?"
-msgstr "Netzkette \"%s\" löschen?"
+msgstr "Tag \"%s\" löschen?"
 
 #: common/dialogs/git/panel_git_tags.cpp:267
-#, fuzzy, c-format
+#, c-format
 msgid "Could not delete tag '%s'."
 msgstr "Konnte Datei \"%s\" nicht lesen."
 
@@ -7321,9 +7217,8 @@ msgid "Delete Tag"
 msgstr "Tag löschen"
 
 #: common/dialogs/git/panel_git_tags_base.cpp:93
-#, fuzzy
 msgid "Create Tag..."
-msgstr "Array erstellen ..."
+msgstr "Tag erstellen ..."
 
 #: common/dialogs/panel_color_settings.cpp:52
 msgid "Reveal Themes in Finder"
@@ -7396,18 +7291,16 @@ msgid "Accelerated Graphics"
 msgstr "Beschleunigte Grafik"
 
 #: common/dialogs/panel_common_settings.cpp:58
-#, fuzzy
 msgid "RHI Metal (Experimental)"
-msgstr "Gerber (experimentell)"
+msgstr "RHI Metal (experimentell)"
 
 #: common/dialogs/panel_common_settings.cpp:60
 msgid "Fallback Graphics"
 msgstr "Langsame Grafik"
 
 #: common/dialogs/panel_common_settings.cpp:61
-#, fuzzy
 msgid "RHI Vulkan (Experimental)"
-msgstr "Gerber (experimentell)"
+msgstr "RHI Vulkan (experimentell)"
 
 #: common/dialogs/panel_common_settings.cpp:114
 msgid ""
@@ -8273,9 +8166,8 @@ msgid "Minimum grid spacing:"
 msgstr "Mindestrasterweite:"
 
 #: common/dialogs/panel_gal_options_base.cpp:72
-#, fuzzy
 msgid "Show major grid"
-msgstr "Raster anzeigen"
+msgstr "Hauptraster anzeigen"
 
 #: common/dialogs/panel_gal_options_base.cpp:84 common/layer_id.cpp:111
 #: common/layer_id.cpp:152 eeschema/sim/simulator_frame_ui.cpp:776
@@ -9279,9 +9171,8 @@ msgstr ""
 "Lage eingerastet"
 
 #: common/dialogs/panel_snapping_base.cpp:108
-#, fuzzy
 msgid "Snap Inference"
-msgstr "Fang-Inferenz"
+msgstr "Einrast-Inferenz"
 
 #: common/dialogs/panel_snapping_base.cpp:117
 msgid "Object geometry"
@@ -9671,11 +9562,11 @@ msgid "Keep (default)"
 msgstr "Beibehalten (Standard)"
 
 #: common/diff_merge/auto_resolution.cpp:268
-#, fuzzy, c-format
+#, c-format
 msgid "%zu property edit in this resolution.\n"
 msgid_plural "%zu property edits in this resolution.\n"
-msgstr[0] "%zu editierte Eigenschaft in dieser Auflösung.\n"
-msgstr[1] "%zu editierte Eigenschaften in dieser Auflösung.\n"
+msgstr[0] "%zu Eigenschaftsänderung in dieser Konfliktlösung.\n"
+msgstr[1] "%zu Eigenschaftsänderungen in dieser Konfliktlösung.\n"
 
 #: common/diff_merge/diff_job_output.cpp:88
 msgid "Failed to render diff image\n"
@@ -9704,9 +9595,8 @@ msgstr ""
 "Format nicht zurückschreiben."
 
 #: common/draw_panel_gal.cpp:378
-#, fuzzy
 msgid "Could not use Metal, switching to OpenGL"
-msgstr "OpenGL kann nicht verwendet werden"
+msgstr "Metal konnte nicht verwendet werden; wechsle zu OpenGL"
 
 #: common/draw_panel_gal.cpp:380
 msgid "Could not use Vulkan, falling back to software rendering"
@@ -10406,9 +10296,8 @@ msgid "Grid"
 msgstr "Raster"
 
 #: common/eda_item.cpp:610 pcbnew/pcb_3d_body.h:110 pcbnew/pcb_3d_body.h:146
-#, fuzzy
 msgid "3D Body"
-msgstr "Körper"
+msgstr "3D-Körper"
 
 #: common/eda_item.cpp:613 eeschema/sch_junction.cpp:348
 #: eeschema/sch_junction.h:101
@@ -11298,9 +11187,8 @@ msgid "Cannot create temporary archive file"
 msgstr "Kann keine temporäre Archiv erstellen"
 
 #: common/gestfich.cpp:893
-#, fuzzy
 msgid "Write error"
-msgstr "Erzeuge Fehler"
+msgstr "Schreibfehler"
 
 #: common/gestfich.cpp:897
 msgid "Cannot flush or close temporary file"
@@ -11311,7 +11199,6 @@ msgid "Cannot replace archive"
 msgstr "Kann Archiv nicht ersetzen"
 
 #: common/gestfich.cpp:912
-#, fuzzy
 msgid ""
 "\n"
 "Cannot remove temporary archive file"
@@ -11374,25 +11261,20 @@ msgstr ""
 "dessen Schlüssel nicht geprüft. Prüfen Sie die Remote-URL."
 
 #: common/git/kicad_git_common.cpp:3086
-#, fuzzy
 msgid "Enter a name for the branch."
-msgstr "Bitte geben Sie einen Namen für die Netzkette ein."
+msgstr "Namen für den Zweig eingeben."
 
 #: common/git/kicad_git_common.cpp:3091
-#, fuzzy
 msgid "A branch name cannot contain spaces."
-msgstr "Signalnamen dürfen keine Leerzeichen enthalten"
+msgstr "Ein Zweigname darf keine Leerzeichen enthalten."
 
 #: common/git/kicad_git_common.cpp:3094
 msgid "A branch name cannot start with a dash."
 msgstr "Ein Zweigname darf nicht mit einem Bindestrich beginnen."
 
 #: common/git/kicad_git_common.cpp:3097
-#, fuzzy
 msgid "A branch name cannot contain two dots in a row."
-msgstr ""
-"Kettennamen dürfen keine Leerzeichen, Anführungszeichen oder Klammern "
-"enthalten."
+msgstr "Ein Zweigname darf keine zwei aufeinanderfolgenden Punkte enthalten."
 
 #: common/git/kicad_git_common.cpp:3100
 msgid "A branch name cannot end with a slash."
@@ -11404,9 +11286,10 @@ msgid "'%s' is not a valid branch name."
 msgstr "\"%s\" ist kein gültiger Zweigname."
 
 #: common/git/kicad_git_common.cpp:3127
-#, fuzzy
 msgid "Another git operation is in progress. Try again in a moment."
-msgstr "Eine andere Git-Operation wird gerade ausgeführt."
+msgstr ""
+"Eine andere Git-Operation wird gerade ausgeführt. Versuchen Sie es gleich "
+"noch einmal."
 
 #: common/git/kicad_git_errors.cpp:54
 msgid "Invalid repository."
@@ -11694,19 +11577,18 @@ msgstr ""
 "Administrator weiterhelfen."
 
 #: common/git/kigit_failure.cpp:407
-#, fuzzy
 msgid "SSH agent"
-msgstr "SSH-Schlüssel"
+msgstr "SSH-Agent"
 
 #: common/git/kigit_failure.cpp:413
-#, fuzzy, c-format
+#, c-format
 msgid "Keys offered: %s"
-msgstr "Schlüsselwörter: %s"
+msgstr "Angebotene Schlüssel: %s"
 
 #: common/git/kigit_failure.cpp:416
-#, fuzzy, c-format
+#, c-format
 msgid "Address: %s"
-msgstr "Enthält: %s"
+msgstr "Adresse: %s"
 
 #: common/git/kigit_failure.cpp:654
 #, c-format
@@ -11779,9 +11661,8 @@ msgstr ""
 
 #: common/git/libgit_backend.cpp:121 common/git/libgit_backend.cpp:689
 #: common/git/libgit_backend.cpp:821
-#, fuzzy
 msgid "Could not record the commit author."
-msgstr "Abrufen der zusammenzuführenden git Commits ist fehlgeschlagen."
+msgstr "Konnte den Commit-Autor nicht festlegen."
 
 #: common/git/libgit_backend.cpp:129
 #, c-format
@@ -11793,9 +11674,9 @@ msgstr ""
 "Fenster \"Erweitertes Git\" hinzu."
 
 #: common/git/libgit_backend.cpp:136
-#, fuzzy, c-format
+#, c-format
 msgid "Could not read the remote '%s'."
-msgstr "Konnte den Remote \"%s\" nicht lesen."
+msgstr "Konnte Remote \"%s\" nicht lesen."
 
 #: common/git/libgit_backend.cpp:179
 #, c-format
@@ -11825,21 +11706,18 @@ msgstr ""
 "Git ab oder brechen Sie ihn ab und committen Sie dann hier."
 
 #: common/git/libgit_backend.cpp:509
-#, fuzzy
 msgid "Could not read the list of staged files."
-msgstr "Konnte die Bibliotheksdatei nicht öffnen."
+msgstr "Konnte die Liste der vorgemerkten Dateien nicht lesen."
 
 #: common/git/libgit_backend.cpp:545
-#, fuzzy
 msgid "Could not stage the selected files."
-msgstr "Konnte den Schaltplanexport nicht bereitstellen."
+msgstr "Konnte die ausgewählten Dateien nicht vormerken."
 
 #: common/git/libgit_backend.cpp:561 common/git/libgit_backend.cpp:569
 #: common/git/libgit_backend.cpp:642 common/git/libgit_backend.cpp:648
 #: common/git/libgit_backend.cpp:803
-#, fuzzy
 msgid "Could not prepare the commit."
-msgstr "Konnte Zusammenführungs-Commit nicht anlegen: %s"
+msgstr "Konnte Commit nicht vorbereiten."
 
 #: common/git/libgit_backend.cpp:578
 msgid ""
@@ -11862,9 +11740,8 @@ msgstr ""
 #: common/git/libgit_backend.cpp:670 common/git/libgit_backend.cpp:678
 #: common/git/libgit_backend.cpp:765 common/git/libgit_backend.cpp:774
 #: common/git/libgit_backend.cpp:795 common/git/libgit_backend.cpp:2047
-#, fuzzy
 msgid "Could not read the current commit."
-msgstr "Konnte den Remote-Zweig nicht lesen."
+msgstr "Konnte den aktuellen Commit nicht lesen."
 
 #: common/git/libgit_backend.cpp:719
 msgid ""
@@ -11884,21 +11761,19 @@ msgstr ""
 "nicht verändert, da ein anderes Programm sie immer wieder verändert hat."
 
 #: common/git/libgit_backend.cpp:736
-#, fuzzy
 msgid ""
 "The commit was created, but the list of staged files could not be updated."
 msgstr ""
-"Die Bauteile in den beiden Bereichen konnten nicht miteinander abgeglichen "
-"werden."
+"Der Commit wurde erstellt, aber die Liste der vorgemerkten Dateien konnte "
+"nicht aktualisiert werden."
 
 #: common/git/libgit_backend.cpp:757
 msgid "Cannot amend: the branch has no commits yet."
 msgstr "Konnte nicht abändern: Bisher noch keine Commits im Zweig."
 
 #: common/git/libgit_backend.cpp:831
-#, fuzzy
 msgid "Could not amend the commit."
-msgstr "Konnte Zusammenführungs-Commit nicht anlegen: %s"
+msgstr "Konnte Commit nicht nachträglich ändern (amend)."
 
 #: common/git/libgit_backend.cpp:840
 msgid ""
@@ -11919,20 +11794,20 @@ msgstr ""
 "Programm sie fortlaufend verändert hat."
 
 #: common/git/libgit_backend.cpp:857
-#, fuzzy
 msgid ""
 "The commit was amended, but the list of staged files could not be updated."
 msgstr ""
-"Die Bauteile in den beiden Bereichen konnten nicht miteinander abgeglichen "
-"werden."
+"Der Commit wurde nachträglich geändert (amend), aber die Liste der zum "
+"Commit vorgemerkten Dateien konnte nicht aktualisiert werden."
 
 #: common/git/libgit_backend.cpp:885
 msgid ""
 "The branch or its last commit changed while the push was waiting. Review the "
 "changes and try again."
 msgstr ""
-"Der Zweig oder sein letzter Commit hat sich verändert, während das Ablegen "
-"(push) wartete. Überprüfen Sie die Änderungen und versuchen Sie es erneut."
+"Der Zweig oder sein letzter Commit hat sich verändert, während das "
+"Übertragen (push) wartete. Überprüfen Sie die Änderungen und versuchen Sie "
+"es erneut."
 
 #: common/git/libgit_backend.cpp:974 common/git/libgit_backend.cpp:1662
 #: common/git/libgit_backend.cpp:1919 common/git/libgit_backend.cpp:2256
@@ -11948,7 +11823,8 @@ msgid ""
 "nothing to push. Go back to a branch first."
 msgstr ""
 "Dieses Projekt zeigt einen alten Stand (Snapshot) statt eines Zweigs an, "
-"daher gibt es nichts zum Ablegen (push). Zuerst zu einem Zweig zurückkehren."
+"daher gibt es nichts zum Übertragen (push). Zuerst zu einem Zweig "
+"zurückkehren."
 
 #: common/git/libgit_backend.cpp:1233
 #, c-format
@@ -11969,9 +11845,9 @@ msgid "The branch '%s' no longer exists."
 msgstr "Der Zweig \"%s\" ist nicht mehr vorhanden."
 
 #: common/git/libgit_backend.cpp:1331 common/git/libgit_backend.cpp:1355
-#, fuzzy, c-format
+#, c-format
 msgid "Could not open the branch '%s'."
-msgstr "Konnte Pfad \"%s\" nicht öffnen/erstellen."
+msgstr "Konnte Zweig \"%s\" nicht öffnen."
 
 #: common/git/libgit_backend.cpp:1343
 #, c-format
@@ -11983,9 +11859,8 @@ msgstr ""
 "wechseln. Stattdessen einen lokalen Zweig daraus erstellen."
 
 #: common/git/libgit_backend.cpp:1394
-#, fuzzy
 msgid "(never committed)"
-msgstr "Comittet"
+msgstr "(noch nie committet)"
 
 #: common/git/libgit_backend.cpp:1400
 #, c-format
@@ -12040,9 +11915,8 @@ msgstr ""
 #: common/git/libgit_backend.cpp:1670 common/git/libgit_backend.cpp:1679
 #: common/git/libgit_backend.cpp:1849 common/git/libgit_backend.cpp:1961
 #: common/git/libgit_backend.cpp:1971
-#, fuzzy
 msgid "Could not read the fetched commit."
-msgstr "Konnte den Remote-Zweig nicht lesen."
+msgstr "Konnte den abgerufenen Commit nicht lesen."
 
 #: common/git/libgit_backend.cpp:1688 common/git/libgit_backend.cpp:1997
 #: common/git/libgit_backend.cpp:2176
@@ -12055,9 +11929,9 @@ msgstr ""
 "könnten überschrieben worden sein."
 
 #: common/git/libgit_backend.cpp:1709
-#, fuzzy, c-format
+#, c-format
 msgid "Could not create the branch '%s'."
-msgstr "Kaonte Verzeichnis \"%s\" nicht erstellen."
+msgstr "Konnte Zweig \"%s\" nicht erstellen."
 
 #: common/git/libgit_backend.cpp:1727
 msgid "Could not check out the remote branch, so nothing was changed."
@@ -12072,9 +11946,8 @@ msgstr ""
 "möglicherweise teilweise geändert."
 
 #: common/git/libgit_backend.cpp:1766
-#, fuzzy
 msgid "Could not read the fetched changes."
-msgstr "Konnte den Remote-Zweig nicht lesen."
+msgstr "Konnte die abgerufenen Änderungen nicht lesen."
 
 #: common/git/libgit_backend.cpp:1824
 msgid ""
@@ -12094,14 +11967,12 @@ msgstr ""
 "Befehlszeile."
 
 #: common/git/libgit_backend.cpp:1860
-#, fuzzy
 msgid "Could not compare the fetched changes with this branch."
-msgstr "Konnte den Remote-Zweig nicht lesen."
+msgstr "Konnte die abgerufenen Änderungen nicht mit diesem Zweig vergleichen."
 
 #: common/git/libgit_backend.cpp:1889
-#, fuzzy
 msgid "Could not read the repository settings."
-msgstr "Konnte Repository-Head nicht abrufen."
+msgstr "Konnte die Repository-Einstellungen nicht lesen."
 
 #: common/git/libgit_backend.cpp:1950
 #, c-format
@@ -12114,11 +11985,12 @@ msgid "Could not read the remote branch '%s'."
 msgstr "Konnte den Remote-Zweig \"%s\" nicht lesen."
 
 #: common/git/libgit_backend.cpp:1982
-#, fuzzy
 msgid ""
 "Could not read the status of the project files, so getting changes was "
 "stopped."
-msgstr "Konnte die Schaltplan-Projekteinstellungen nicht lesen."
+msgstr ""
+"Der Status der Projektdateien konnte nicht gelesen werden, deshalb wurde das "
+"Abrufen von Änderungen abgebrochen."
 
 #: common/git/libgit_backend.cpp:1988
 msgid ""
@@ -12129,11 +12001,9 @@ msgstr ""
 "Änderungen würde sie überschreiben. Committen Sie sie zuerst."
 
 #: common/git/libgit_backend.cpp:2061
-#, fuzzy
 msgid "Could not update the project files, so nothing was changed."
 msgstr ""
-"Für einige der Dateien des Projektes konnte keine Sicherungskopie angelegt "
-"werden."
+"Konnte die Projektdateien nicht aktualisieren, weshalb nichts geändert wurde."
 
 #: common/git/libgit_backend.cpp:2062
 msgid "Could not update the project files, and they may be partly changed."
@@ -12142,11 +12012,8 @@ msgstr ""
 "teilweise geändert."
 
 #: common/git/libgit_backend.cpp:2077
-#, fuzzy
 msgid "Could not move the branch, so nothing was changed."
-msgstr ""
-"Unbenutzter Footprint %s konnte nicht entfernt werden (Footprint ist "
-"gesperrt)."
+msgstr "Konnte den Zweig nicht verschieben, weshalb nichts geändert wurde."
 
 #: common/git/libgit_backend.cpp:2078
 msgid ""
@@ -12165,9 +12032,8 @@ msgstr ""
 "(unstaged). Bitte vor dem Pull committen oder zwischenspeichern."
 
 #: common/git/libgit_backend.cpp:2193
-#, fuzzy
 msgid "Could not merge the fetched changes."
-msgstr "Konnte den Remote-Zweig nicht lesen."
+msgstr "Konnte die abgerufenen Änderungen nicht zusammenführen."
 
 #: common/git/libgit_backend.cpp:2201
 msgid "Could not read repository index after merge."
@@ -12189,14 +12055,12 @@ msgid "Merge remote-tracking branch into %s"
 msgstr "Den Remote-Tracking-Zweig mit %s zusammenführen"
 
 #: common/git/libgit_backend.cpp:2293
-#, fuzzy
 msgid "Could not create the merge commit."
-msgstr "Konnte Zusammenführungs-Commit nicht anlegen: %s"
+msgstr "Konnte Zusammenführungs-Commit nicht erstellen."
 
 #: common/git/libgit_backend.cpp:2321
-#, fuzzy
 msgid "Could not start the rebase."
-msgstr "Rebase nicht möglich"
+msgstr "Konnte den Rebase nicht starten."
 
 #: common/git/libgit_backend.cpp:2345
 msgid ""
@@ -12207,16 +12071,13 @@ msgstr ""
 "Kommandozeile aus behoben."
 
 #: common/git/libgit_backend.cpp:2350 common/git/libgit_backend.cpp:2359
-#, fuzzy
 msgid "Could not rebase your commits onto the fetched changes."
 msgstr ""
-"Konnte ihre Commits nicht als neue Basis auf den abgerufenen Änderungen "
-"erstellen."
+"Konnte Ihre Commits nicht per Rebase auf die abgerufenen Änderungen setzen."
 
 #: common/git/libgit_backend.cpp:2367
-#, fuzzy
 msgid "Could not finish the rebase."
-msgstr "Rebase nicht möglich"
+msgstr "Konnte den Rebase nicht abschließen."
 
 #: common/git/libgit_backend.cpp:2381
 msgid ""
@@ -12245,14 +12106,12 @@ msgstr ""
 "wurde, aus dem Verlauf wieder her und wenden Sie sie dann dort an."
 
 #: common/git/libgit_backend.cpp:2746 common/git/libgit_backend.cpp:2756
-#, fuzzy
 msgid "Could not find the fetched remote commit."
-msgstr "Konnte den passenden Remote-Zweig nicht finden."
+msgstr "Konnte den abgerufenen Remote-Commit nicht finden."
 
 #: common/git/libgit_backend.cpp:2788 common/git/libgit_backend.cpp:2797
-#, fuzzy
 msgid "Could not read the commit trees."
-msgstr "Konnte den Remote-Zweig nicht lesen."
+msgstr "Konnte die Commitbäume nicht lesen."
 
 #: common/git/libgit_backend.cpp:2828
 #, c-format
@@ -12262,9 +12121,8 @@ msgstr "Zusammenführung fehlgeschlagen: %s"
 #: common/git/libgit_backend.cpp:3010 common/git/libgit_backend.cpp:3248
 #: common/git/libgit_backend.cpp:3352 common/git/libgit_backend.cpp:3517
 #: common/git/libgit_backend.cpp:3607
-#, fuzzy
 msgid "The project has no git repository."
-msgstr "In diesem Projekt gibt es keine Daten, die gerettet werden können."
+msgstr "Das Projekt hat kein Git-Repository."
 
 #: common/git/libgit_backend.cpp:3018
 msgid ""
@@ -12275,34 +12133,29 @@ msgstr ""
 "weshalb nichts wiederhergestellt wurde."
 
 #: common/git/libgit_backend.cpp:3027 common/git/libgit_backend.cpp:3037
-#, fuzzy
 msgid "Could not find that version."
-msgstr "Konnte den passenden Remote-Zweig nicht finden."
+msgstr "Konnte diese Version nicht finden."
 
 #: common/git/libgit_backend.cpp:3046
-#, fuzzy
 msgid "Could not read that version's contents."
-msgstr "Konnte den Remote-Zweig nicht lesen."
+msgstr "Konnte den Inhalt dieser Version nicht lesen."
 
 #: common/git/libgit_backend.cpp:3092 common/git/libgit_backend.cpp:3100
-#, fuzzy
 msgid "That version does not contain this project's folder."
-msgstr "Das ausgewählte Verzeichnis enthält keine Projektvorlagen."
+msgstr "Diese Version enthält den Ordner dieses Projekts nicht."
 
 #: common/git/libgit_backend.cpp:3114
-#, fuzzy, c-format
+#, c-format
 msgid "Could not build the restored content: %s"
-msgstr "Konnte nicht zu Remote übertragen: %s (push)"
+msgstr "Konnte den wiederhergestellten Inhalt nicht erstellen: %s"
 
 #: common/git/libgit_backend.cpp:3123
-#, fuzzy
 msgid "Could not build the restored content."
 msgstr "Konnte den wiederhergestellten Inhalt nicht aufbauen."
 
 #: common/git/libgit_backend.cpp:3143 common/git/libgit_backend.cpp:3623
-#, fuzzy
 msgid "Could not read the repository status."
-msgstr "Konnte Repository-Head nicht abrufen."
+msgstr "Konnte den Repository-Status nicht lesen."
 
 #: common/git/libgit_backend.cpp:3199
 #, c-format
@@ -12310,9 +12163,9 @@ msgid "Restore version %s"
 msgstr "Version %s wiederherstellen"
 
 #: common/git/libgit_backend.cpp:3207
-#, fuzzy, c-format
+#, c-format
 msgid "Could not create the restore commit: %s"
-msgstr "Konnte Zusammenführungs-Commit nicht anlegen: %s"
+msgstr "Konnte den Wiederherstellungs-Commit nicht erstellen: %s"
 
 #: common/git/libgit_backend.cpp:3219 common/git/libgit_backend.cpp:3775
 #, c-format
@@ -12330,9 +12183,11 @@ msgstr ""
 "teilweise geändert: %s"
 
 #: common/git/libgit_backend.cpp:3230
-#, fuzzy, c-format
+#, c-format
 msgid "Could not record the restore commit, so nothing was changed: %s"
-msgstr "Konnte Zusammenführungs-Commit nicht anlegen: %s"
+msgstr ""
+"Konnte den Wiederherstellungs-Commit nicht speichern, weshalb nichts "
+"geändert wurde: %s"
 
 #: common/git/libgit_backend.cpp:3234
 #, c-format
@@ -12362,19 +12217,16 @@ msgstr ""
 "Suche beenden und das Projekt in seinen vorherigen Zustand zurückversetzen."
 
 #: common/git/libgit_backend.cpp:3536
-#, fuzzy
 msgid "The merge has no conflicts."
-msgstr "Die Form hat keine Punkte."
+msgstr "Beim Zusammenführen gibt es keine Konflikte."
 
 #: common/git/libgit_backend.cpp:3554
-#, fuzzy
 msgid "Could not list the merge conflicts."
-msgstr "Konnte Zusammenführungsergebnis nicht schreiben."
+msgstr "Konnte Zusammenführungskonflikte nicht auflisten."
 
 #: common/git/libgit_backend.cpp:3589
-#, fuzzy
 msgid "Could not extract the conflicting file versions."
-msgstr "Konflikt-Iterator konnte nicht erstellt werden"
+msgstr "Konnte die in Konflikt stehenden Dateiversionen nicht extrahieren."
 
 #: common/git/libgit_backend.cpp:3631
 msgid ""
@@ -12394,24 +12246,23 @@ msgstr ""
 "die Änderungen erneut ab."
 
 #: common/git/libgit_backend.cpp:3669 common/git/libgit_backend.cpp:3703
-#, fuzzy, c-format
+#, c-format
 msgid "Could not mark '%s' as resolved."
-msgstr "Konnte %s nicht speichern."
+msgstr "Konnte \"%s\" nicht als aufgelöst markieren."
 
 #: common/git/libgit_backend.cpp:3680
-#, fuzzy, c-format
+#, c-format
 msgid "Could not read the resolved file for '%s'."
-msgstr "Kaonte Verzeichnis \"%s\" nicht erstellen."
+msgstr "Konnte die aufgelöste Datei für \"%s\" nicht lesen."
 
 #: common/git/libgit_backend.cpp:3690
-#, fuzzy, c-format
+#, c-format
 msgid "Could not store the resolved file for '%s'."
-msgstr "Kaonte Verzeichnis \"%s\" nicht erstellen."
+msgstr "Konnte die aufgelöste Datei für \"%s\" nicht speichern."
 
 #: common/git/libgit_backend.cpp:3710
-#, fuzzy
 msgid "Not every conflict was resolved."
-msgstr "Keine Konflikte zu lösen."
+msgstr "Nicht alle Konflikte wurden aufgelöst."
 
 #: common/git/libgit_backend.cpp:3762
 #, c-format
@@ -12419,9 +12270,11 @@ msgid "Could not create merge commit: %s"
 msgstr "Konnte Zusammenführungs-Commit nicht anlegen: %s"
 
 #: common/git/libgit_backend.cpp:3786
-#, fuzzy, c-format
+#, c-format
 msgid "Could not record the merge commit, so nothing was changed: %s"
-msgstr "Konnte Zusammenführungs-Commit nicht anlegen: %s"
+msgstr ""
+"Konnte den Zusammenführungs-Commit nicht speichern, weshalb nichts geändert "
+"wurde: %s"
 
 #: common/git/libgit_backend.cpp:3790
 #, c-format
@@ -12869,14 +12722,15 @@ msgstr ""
 "sind noch übrig."
 
 #: common/io/eagle/eagle_bin_parser.cpp:929
-#, fuzzy
 msgid "Short read in Eagle binary file (field out of bounds)."
-msgstr "Zu kurzer Abschnitt in Eagle-Binärdatei (Feld ausserhalb der Grenzen)."
+msgstr ""
+"Unvollständiger Lesevorgang in Eagle Binärdatei (Feld außerhalb des gültigen "
+"Bereichs)."
 
 #: common/io/eagle/eagle_bin_parser.cpp:1041
-#, fuzzy
 msgid "Short read in Eagle binary file (truncated block)."
-msgstr "Zu kurzer Abschnitt in Eagle-Binärdatei (abgeschnittener Block)."
+msgstr ""
+"Unvollständiger Lesevorgang in Eagle Binärdatei (abgeschnittener Block)."
 
 #: common/io/eagle/eagle_bin_parser.cpp:1093
 #, c-format
@@ -13041,9 +12895,9 @@ msgid "Easy-PC %s at offset %zu has a cyclic parent chain."
 msgstr "Easy-PC %s bei Offset %zu hat eine zyklische Elternkette."
 
 #: common/io/easypc/easypc_classes_styles.cpp:289
-#, fuzzy, c-format
+#, c-format
 msgid "Unsupported Easy-PC turned slot in pad style '%s'."
-msgstr "Übertragungsmodus \"%s\" wird nicht unterstützt."
+msgstr "Gedrehter Easy-PC-Schlitz im Padstil \"%s\" wird nicht unterstützt."
 
 #: common/io/easypc/easypc_design_settings.cpp:67
 #, c-format
@@ -13075,9 +12929,9 @@ msgid "'%s' is a %s, not a design."
 msgstr "\"%s\" ist ein %s und kein Design."
 
 #: common/io/easypc/easypc_document.cpp:146
-#, fuzzy, c-format
+#, c-format
 msgid "'%s' has no Contents stream."
-msgstr "\"%s\" verfügt über keinen Stream mit Inhalt."
+msgstr "\"%s\" hat keinen Contents-Stream."
 
 #: common/io/easypc/easypc_document.cpp:161
 msgid "design"
@@ -13099,14 +12953,14 @@ msgid "Library '%s' lists duplicate item '%s' as '%s'."
 msgstr "Bibliothek \"%s\" führt doppeltes Element \"%s\" als \"%s\" auf."
 
 #: common/io/easypc/easypc_document.cpp:235
-#, fuzzy, c-format
+#, c-format
 msgid "Library '%s' has no item '%s'."
-msgstr "Bibliothek \"%s\" hat keinen Footprint \"%s\"."
+msgstr "Bibliothek \"%s\" hat kein Element \"%s\"."
 
 #: common/io/easypc/easypc_document.cpp:252
-#, fuzzy, c-format
+#, c-format
 msgid "Component '%s' has no [ScmComponent] stream."
-msgstr "Kupferzone \"%s\" hat keine verbundenen Pads."
+msgstr "Bauteil \"%s\" hat keinen [ScmComponent]-Stream."
 
 #: common/io/easypc/easypc_file.cpp:50
 #, c-format
@@ -13386,34 +13240,28 @@ msgid "PCB: Export Postscript"
 msgstr "PCB: Postscript exportieren"
 
 #: common/jobs/job_export_pcb_specctra_dsn.cpp:32
-#, fuzzy
 msgid "Export Specctra DSN File"
-msgstr "Specctra DSN Datei"
+msgstr "Specctra DSN-Datei exportieren"
 
 #: common/jobs/job_export_pcb_specctra_dsn.cpp:38
-#, fuzzy
 msgid "Export Specctra DSN Job Settings"
-msgstr "Specctra DSN Routing Informationen exportieren"
+msgstr "Specctra DSN-Auftragseinstellungen exportieren"
 
 #: common/jobs/job_export_pcb_specctra_dsn.cpp:42
-#, fuzzy
 msgid "PCB: Export Specctra DSN"
-msgstr "Specctra DSN exportieren ..."
+msgstr "PCB: Specctra DSN exportieren"
 
 #: common/jobs/job_export_pcb_stackup.cpp:66
-#, fuzzy
 msgid "Export board stackup table"
-msgstr "Platinenstatistik exportieren"
+msgstr "Lagenaufbautabelle der Platine exportieren"
 
 #: common/jobs/job_export_pcb_stackup.cpp:72
-#, fuzzy
 msgid "Export Board Stackup Job Settings"
-msgstr "Platinenstatistik-Auftragseinstellungen exportieren"
+msgstr "Platinenlagenaufbau-Auftragseinstellungen exportieren"
 
 #: common/jobs/job_export_pcb_stackup.cpp:91
-#, fuzzy
 msgid "PCB: Export Stackup Table"
-msgstr "Platinenlagenaufbau einfügen"
+msgstr "PCB: Lagenaufbau-Tabelle exportieren"
 
 #: common/jobs/job_export_pcb_stats.cpp:62
 msgid "Export board statistics"
@@ -13527,7 +13375,7 @@ msgid "Gerber: Info"
 msgstr "Gerber: Info"
 
 #: common/jobs/job_import_utils.cpp:59
-#, fuzzy, c-format
+#, c-format
 msgid "Could not open layer map file '%s'"
 msgstr "Konnte Lagenzuordnungsdatei \"%s\" nicht öffnen"
 
@@ -13632,14 +13480,12 @@ msgid "Schematic Import Job Settings"
 msgstr "Schaltplanimport-Auftragseinstellungen"
 
 #: common/jobs/job_sch_link_footprints.cpp:33
-#, fuzzy
 msgid "Link symbols to imported footprints"
-msgstr "Die \"Pin zu Pad\"-Zuordnungen und zugehörigen Footprints bearbeiten"
+msgstr "Symbole mit importierten Footprints verknüpfen"
 
 #: common/jobs/job_sch_link_footprints.cpp:39
-#, fuzzy
 msgid "Link Footprints Job Settings"
-msgstr "Dateien kopieren-Auftragseinstellungen"
+msgstr "Footprints verknüpfen-Auftragseinstellungen"
 
 #: common/jobs/job_special_archive.cpp:38
 msgid "Special: Archive Project"
@@ -14067,14 +13913,12 @@ msgid "Over-constrained tint"
 msgstr "Überbestimmter Farbton"
 
 #: common/layer_id.cpp:164
-#, fuzzy
 msgid "Router clearance shadow"
-msgstr "Zonen-Freiraum: %s."
+msgstr "Freiraumschatten des Routers"
 
 #: common/layer_id.cpp:165
-#, fuzzy
 msgid "Router collision marker"
-msgstr "Netzkollision-Markerbreite:"
+msgstr "Kollisionsmarker des Routers"
 
 #: common/layer_id.cpp:166
 msgid "Board outline area"
@@ -14248,9 +14092,8 @@ msgid "Type mismatch between %lf and '%s'"
 msgstr "Typkonflikt zwischen %lf und \"%s\""
 
 #: common/libraries/lib_table_grid_data_model.cpp:124
-#, fuzzy
 msgid "Edit library settings"
-msgstr "Einstellungen bearbeiten"
+msgstr "Bibliothekseinstellungen bearbeiten"
 
 #: common/libraries/lib_table_grid_data_model.cpp:126
 msgid "Open library table"
@@ -14790,15 +14633,12 @@ msgstr "Zip-Archiv \"%s\" erstellt (%s unkomprimiert, %s komprimiert)."
 #: common/project/project_file_downgrade.cpp:713
 #: common/project/project_file_downgrade.cpp:916
 #: common/project/project_file_downgrade.cpp:930
-#, fuzzy
 msgid "The target cannot represent this exclusion. It is removed."
-msgstr ""
-"Es gibt keine nicht referenzierten Pins in diesem Schaltplan zu entfernen."
+msgstr "Das Ziel kann diese Ausnahme nicht darstellen. Sie wird entfernt."
 
 #: common/project/project_file_downgrade.cpp:782
-#, fuzzy
 msgid "BOM field filters"
-msgstr "BOM-Felder"
+msgstr "Stücklisten-Feldfilter"
 
 #: common/project/project_file_downgrade.cpp:783
 msgid "The target can only filter references. The field filter is removed."
@@ -14806,9 +14646,8 @@ msgstr ""
 "Das Ziel kann nur nach Referenzen filtern. Der Feldfilter wird entfernt."
 
 #: common/project/project_file_downgrade.cpp:796
-#, fuzzy
 msgid "BOM byte order marks"
-msgstr "Byte-Reihenfolge-Markierung einschließen"
+msgstr "Byte-Reihenfolge-Markierungen der Stückliste"
 
 #: common/project/project_file_downgrade.cpp:797
 msgid "The target cannot retain the BOM byte order mark option."
@@ -14827,9 +14666,8 @@ msgstr ""
 "beibehalten."
 
 #: common/project/project_file_downgrade.cpp:866
-#, fuzzy
 msgid "IDF output customization"
-msgstr "Footprintzuordnung"
+msgstr "Anpassung der IDF-Ausgabe"
 
 #: common/project/project_file_downgrade.cpp:867
 msgid "The target cannot retain the selected IDF export settings."
@@ -14847,31 +14685,27 @@ msgstr ""
 "beibehalten."
 
 #: common/project/project_file_downgrade.cpp:940
-#, fuzzy
 msgid "Microvia stack presets"
-msgstr "µVia-Paddurchmesser"
+msgstr "Voreinstellungen für Microviastacks"
 
 #: common/project/project_file_downgrade.cpp:940
 #: common/project/project_file_downgrade.cpp:1019
 #: common/project/project_file_downgrade.cpp:1032
 #: common/project/project_file_downgrade.cpp:1138
-#, fuzzy
 msgid "Removed from the project file."
-msgstr "Präfix auf Vorderseite entfernen"
+msgstr "Aus der Projektdatei entfernt."
 
 #: common/project/project_file_downgrade.cpp:954
-#, fuzzy
 msgid "Teardrop enable defaults"
-msgstr "Vorgaben für Teardrops"
+msgstr "Vorgaben für Teardropaktivierung"
 
 #: common/project/project_file_downgrade.cpp:955
 msgid "The target cannot retain enabled teardrop defaults."
 msgstr "Das Ziel kann aktivierte Teardrop-Standardwerte nicht beibehalten."
 
 #: common/project/project_file_downgrade.cpp:975
-#, fuzzy
 msgid "Newer project settings schema"
-msgstr "Ein neues Projekt für diesen Schaltplan erstellen"
+msgstr "Neueres Projekteinstellungsschema"
 
 #: common/project/project_file_downgrade.cpp:976
 #, c-format
@@ -14879,63 +14713,52 @@ msgid "The %s schema is newer than the exporter has reviewed."
 msgstr "Das Schema für %s ist neuer als die vom Exporter geprüfte Version."
 
 #: common/project/project_file_downgrade.cpp:986
-#, fuzzy
 msgid "net settings"
-msgstr "Einstellungen bearbeiten"
+msgstr "Netzeinstellungen"
 
 #: common/project/project_file_downgrade.cpp:989
-#, fuzzy
 msgid "tuning profiles"
-msgstr "Abstimmungsprofil \"%s\""
+msgstr "Abstimmungsprofile"
 
 #: common/project/project_file_downgrade.cpp:992
-#, fuzzy
 msgid "component class settings"
-msgstr "Bauteilklassen"
+msgstr "Bauteilklassen-Einstellungen"
 
 #: common/project/project_file_downgrade.cpp:995
-#, fuzzy
 msgid "ERC settings"
-msgstr "Einstellungen bearbeiten"
+msgstr "ERC-Einstellungen"
 
 #: common/project/project_file_downgrade.cpp:998
-#, fuzzy
 msgid "board design settings"
-msgstr "Umwandlungseinstellungen:"
+msgstr "Platinendesigneinstellungen"
 
 #: common/project/project_file_downgrade.cpp:1018
-#, fuzzy
 msgid "Net chain netclass assignments"
-msgstr "Netzklassenzuweisungen"
+msgstr "Netzklassenzuweisungen für Netzketten"
 
 #: common/project/project_file_downgrade.cpp:1032
-#, fuzzy
 msgid "Net chain classes"
 msgstr "Netzkettenklassen"
 
 #: common/project/project_file_downgrade.cpp:1086
-#, fuzzy
 msgid "Tuning profile frequencies"
-msgstr "Abstimmungsprofil-Leiterbahngeometrien"
+msgstr "Abstimmungsprofil-Frequenzen"
 
 #: common/project/project_file_downgrade.cpp:1087
 msgid "The target uses its default calculation frequency."
 msgstr "Das Ziel verwendet seine standardmäßige Berechnungsfrequenz."
 
 #: common/project/project_file_downgrade.cpp:1093
-#, fuzzy
 msgid "Tuning profile solder mask modelling"
-msgstr "Abstimmungsprofil muss einen Namen haben"
+msgstr "Abstimmungsprofil-Lötstoppmaskenmodellierung"
 
 #: common/project/project_file_downgrade.cpp:1094
-#, fuzzy
 msgid "The target cannot include solder mask in the calculation."
-msgstr "Die Bibliothek ist in der aktuellen Konfiguration nicht enthalten."
+msgstr "Das Ziel kann die Lötstoppmaske nicht in die Berechnung einbeziehen."
 
 #: common/project/project_file_downgrade.cpp:1104
-#, fuzzy
 msgid "Net chain bridge propagation delay"
-msgstr "Ausbreitung im Via"
+msgstr "Ausbreitungsverzögerung über Netzkettenbrücken"
 
 #: common/project/project_file_downgrade.cpp:1105
 msgid "The target cannot model delay across net chain bridges."
@@ -14944,20 +14767,19 @@ msgstr ""
 "modellieren."
 
 #: common/project/project_file_downgrade.cpp:1119
-#, fuzzy
 msgid "Time-domain tuning profiles"
-msgstr "Abstimmungsprofil fehlt"
+msgstr "Abstimmungsprofile im Zeitbereich"
 
 #: common/project/project_file_downgrade.cpp:1120
-#, fuzzy
 msgid ""
 "Removed saved profiles or netclass profile selections from the project file."
-msgstr "Entfernt dieses Top-Level Schaltplanblatt aus dem Projekt"
+msgstr ""
+"Gespeicherte Profile oder Netzklassen-Profilauswahlen aus der Projektdatei "
+"entfernt."
 
 #: common/project/project_file_downgrade.cpp:1137
-#, fuzzy
 msgid "Component class assignment rules"
-msgstr "Bauteilklassen-Zuweisungsregeln konnten nicht geladen werden"
+msgstr "Bauteilklassen-Zuweisungsregeln"
 
 #: common/properties/pg_editors.cpp:643
 #: common/widgets/grid_text_button_helpers.cpp:301
@@ -16305,9 +16127,8 @@ msgid "Show/hide the properties manager"
 msgstr "Eigenschaftsverwaltung anzeigen/ausblenden"
 
 #: common/tool/actions.cpp:1345
-#, fuzzy
 msgid "Show/hide the version control panel"
-msgstr "Das Panel für geometrische Einschränkungen anzeigen/ausblenden"
+msgstr "Versionskontrollpanel anzeigen/ausblenden"
 
 #: common/tool/actions.cpp:1354
 #: eeschema/dialogs/dialog_lib_fields_table.cpp:162
@@ -16785,18 +16606,18 @@ msgid "Close All Tabs"
 msgstr "Alle Tabs schließen"
 
 #: common/widgets/field_warning_icon.cpp:91
-#, fuzzy, c-format
+#, c-format
 msgid " (%zu times)"
-msgstr " (%zu Vorkommnisse)"
+msgstr " (%zu-mal)"
 
 #: common/widgets/field_warning_icon.cpp:95
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "\n"
 "... and %zu more"
 msgstr ""
 "\n"
-"... und weitere %zu"
+"... und %zu weitere"
 
 #: common/widgets/filter_combobox.cpp:156
 #: eeschema/dialogs/panel_footprint_filters.cpp:554
@@ -17049,13 +16870,13 @@ msgid "Restore Defaults"
 msgstr "Standardeinstellungen wiederherstellen"
 
 #: common/widgets/widget_hotkey_list.cpp:520
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "'%s' is already assigned to '%s' in section '%s'.  Both bindings will be "
 "kept, but only one will run per key press.  Continue?"
 msgstr ""
-"\"%s\" ist bereits zu \"%s\" in Sektion \"%s\" zugewiesen. Beide Zuweisungen "
-"bleiben erhalten, aber nur eine wird pro Tastendruck ausgeführt. Fortfahren?"
+"\"%s\" ist bereits \"%s\" im Abschnitt \"%s\" zugewiesen.  Beide Zuweisungen "
+"bleiben erhalten, aber pro Tastendruck wird nur eine ausgeführt.  Fortfahren?"
 
 #: common/widgets/widget_hotkey_list.cpp:526
 msgid "Hotkey conflict"
@@ -17239,16 +17060,14 @@ msgid "DipTrace files"
 msgstr "DipTrace-Dateien"
 
 #: common/wildcards_and_files_ext.cpp:368
-#, fuzzy
 msgid "Easy-PC / DesignSpark PCB files"
-msgstr "Altium Designer PCB Dateien"
+msgstr "Easy-PC-/DesignSpark-PCB-Dateien"
 
 #: common/wildcards_and_files_ext.cpp:374
 #: eeschema/sch_io/target3001/sch_io_target3001.h:41
 #: pcbnew/pcb_io/target3001/pcb_io_target3001.h:41
-#, fuzzy
 msgid "TARGET 3001! project files"
-msgstr "Alle KiCad Projektdateien"
+msgstr "TARGET 3001!-Projektdateien"
 
 #: common/wildcards_and_files_ext.cpp:380
 #: eeschema/sch_io/orcad/sch_io_orcad.h:73
@@ -17359,9 +17178,8 @@ msgid "SPICE netlist file"
 msgstr "SPICE Netzlistendatei"
 
 #: common/wildcards_and_files_ext.cpp:545
-#, fuzzy
 msgid "SPICE subcircuit model file"
-msgstr "SPICE-Modell-Problem"
+msgstr "SPICE-Subcircuit-Modelldatei"
 
 #: common/wildcards_and_files_ext.cpp:551
 msgid "CadStar netlist file"
@@ -18035,19 +17853,16 @@ msgstr ""
 "werden Ihre Bearbeitungen an der Datei verworfen."
 
 #: eeschema/cross-probing.cpp:685
-#, fuzzy
 msgid "Schematic Changed on Disk"
-msgstr "Schaltplan gespeichert"
+msgstr "Schaltplan auf dem Datenträger geändert"
 
 #: eeschema/cross-probing.cpp:687 pcbnew/cross-probing.cpp:938
-#, fuzzy
 msgid "&Reload"
-msgstr "Platine neu laden"
+msgstr "&Neu laden"
 
 #: eeschema/cross-probing.cpp:687 pcbnew/cross-probing.cpp:938
-#, fuzzy
 msgid "&Keep My Edits"
-msgstr "Tabulatoren erhalten"
+msgstr "Meine Bearbeitungen &beibehalten"
 
 #: eeschema/dialogs/dialog_annotate.cpp:108
 msgid "Annotation Messages:"
@@ -18640,9 +18455,8 @@ msgid "Update/reset symbol attributes"
 msgstr "Symbolattribute aktualisieren/zurücksetzen"
 
 #: eeschema/dialogs/dialog_change_symbols_base.cpp:187
-#, fuzzy
 msgid "Update/reset pin map overrides"
-msgstr "Freiraumüberschreibungen aktualisieren/zurücksetzen"
+msgstr "Überschreibungen der Pinzuordnung aktualisieren/zurücksetzen"
 
 #: eeschema/dialogs/dialog_change_symbols_base.cpp:193
 #: pcbnew/dialogs/dialog_exchange_footprints_base.cpp:158
@@ -61356,6 +61170,9 @@ msgid ""
 "Dashed, colored, or unresolved-width line endings cannot be faithfully "
 "converted. The omission policy can remove just the endpoint embellishments."
 msgstr ""
+"Gestrichelte, farbige oder in der Breite nicht aufgelöste Linienenden können "
+"nicht originalgetreu konvertiert werden. Die Auslassungsrichtlinie entfernt "
+"nur die Verzierungen an den Endpunkten."
 
 #: pcbnew/drc/drc_cache_generator.cpp:198
 msgid "Gathering copper items..."
@@ -62996,6 +62813,8 @@ msgid ""
 "Net class '%s' cannot be used in rules; its clearance and width are not "
 "checked"
 msgstr ""
+"Netzklasse \"%s\" kann nicht in Regeln verwendet werden; ihr Freiraum und "
+"ihre Breite werden nicht geprüft"
 
 #: pcbnew/drc/drc_test_provider_misc.cpp:662
 #, fuzzy
@@ -63523,7 +63342,7 @@ msgstr "Regelbereich muss ein Element enthalten"
 
 #: pcbnew/drc/rule_editor/drc_re_condition_row_panel.cpp:104
 msgid "Custom match expression in the DRC rule language"
-msgstr ""
+msgstr "Benutzerdefinierter Abgleichsausdruck in der DRC-Regelsprache"
 
 #: pcbnew/drc/rule_editor/drc_re_condition_row_panel.cpp:134
 msgid "Remove this condition"
@@ -63535,7 +63354,7 @@ msgstr "Regeltext darf nicht leer sein"
 
 #: pcbnew/drc/rule_editor/drc_re_custom_rule_panel.cpp:45
 msgid "Complete rule text in the DRC rule language"
-msgstr ""
+msgstr "Vollständiger Regeltext in der DRC-Regelsprache"
 
 #: pcbnew/drc/rule_editor/drc_re_custom_rule_panel.cpp:334
 #: pcbnew/drc/rule_editor/drc_re_custom_rule_panel.cpp:336
@@ -63642,6 +63461,8 @@ msgid ""
 "Hole depth divided by drill diameter, 8 to 10 for drilled holes and 1 for "
 "microvias"
 msgstr ""
+"Lochtiefe geteilt durch Bohrdurchmesser, 8 bis 10 für gebohrte Löcher und 1 "
+"für Microvias"
 
 #: pcbnew/drc/rule_editor/drc_re_numeric_constraint_types.h:229
 #, fuzzy
@@ -65429,6 +65250,8 @@ msgstr "Kann Segmente innerhalb Abstimmungsmuster nicht abstimmen."
 #, c-format
 msgid "No tuning pattern added: no meanders were needed or would fit (%s)."
 msgstr ""
+"Kein Abstimmungsmuster hinzugefügt: Mäander waren entweder nicht "
+"erforderlich oder passten nicht (%s)."
 
 #: pcbnew/generators/pcb_tuning_pattern.cpp:3158
 msgid "Tune"
@@ -65603,7 +65426,7 @@ msgstr "Poisson"
 
 #: pcbnew/generators/pcb_via_stitch.cpp:1743
 msgid "Seed"
-msgstr ""
+msgstr "Startwert"
 
 #: pcbnew/generators/pcb_via_stitch.cpp:1758
 #: pcbnew/widgets/pcb_properties_panel.cpp:1399
@@ -65626,6 +65449,8 @@ msgstr "Via-Stitching Ausschlüsse leeren"
 #: pcbnew/import_design_rules.cpp:37
 msgid "Imported design rules were not saved, the board has no name.\n"
 msgstr ""
+"Importierte Designregeln wurden nicht gespeichert, die Platine hat keinen "
+"Namen.\n"
 
 #: pcbnew/import_design_rules.cpp:56
 #, c-format
@@ -65719,6 +65544,8 @@ msgid ""
 "Named %d board nets after the schematic, %d already matched, %d differ and "
 "%d unconnected pads named.\n"
 msgstr ""
+"%d Platinennetze nach dem Schaltplan benannt, %d stimmten bereits überein, "
+"%d weichen ab und %d unverbundene Pads benannt.\n"
 
 #: pcbnew/initpcb.cpp:48
 msgid ""
@@ -66541,6 +66368,9 @@ msgid ""
 "Found a footprint matching %s, but the footprint's 'Not in schematic' flag "
 "indicates there should be no matching symbol."
 msgstr ""
+"Footprint passend zu %s gefunden, aber die Kennzeichnung \"Nicht im "
+"Schaltplan\" des Footprints gibt an, dass es kein passendes Symbol geben "
+"sollte."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:2551
 #, c-format
@@ -67200,10 +67030,12 @@ msgstr "1234.0 (mm)"
 #: pcbnew/pcb_dimension.cpp:2198
 msgid "Driving requires both dimension endpoints bound to objects"
 msgstr ""
+"Steuernde Bemaßung erfordert, dass beide Endpunkte der Bemaßung an Objekte "
+"gebunden sind"
 
 #: pcbnew/pcb_dimension.cpp:2224
 msgid "Enter a positive length for a driving dimension"
-msgstr ""
+msgstr "Eine positive Länge für eine steuernde Bemaßung eingeben"
 
 #: pcbnew/pcb_dimension.cpp:2235 pcbnew/widgets/pcb_properties_panel.cpp:1230
 #, fuzzy
@@ -67511,6 +67343,8 @@ msgstr "Beeinflusst Platzierung"
 msgid ""
 "Footprint %s has stacked pads on different nets and is imported as a net tie"
 msgstr ""
+"Footprint %s hat gestapelte Pads auf unterschiedlichen Netzen und wird als "
+"Netzverbinder importiert"
 
 #: pcbnew/pcb_io/allegro/allegro_builder.cpp:4938
 msgid "Constructing caches"
@@ -67642,6 +67476,8 @@ msgid ""
 "%d tiny jogs in the board outline were removed; the largest moved an outline "
 "end by %s."
 msgstr ""
+"%d winzige Versätze im Platinenumriss wurden entfernt; der Größte hat ein "
+"Umrissende um %s verschoben."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:2536
 msgid "Loading netclasses..."
@@ -68865,7 +68701,7 @@ msgstr "\"EasyEDA (JLCEDA) Pro v3\"-Projekt"
 
 #: pcbnew/pcb_io/easypc/easypc_pcb_builder.cpp:194
 msgid "Easy-PC design has no design root."
-msgstr ""
+msgstr "Easy-PC-Design hat kein Wurzelelement."
 
 #: pcbnew/pcb_io/easypc/easypc_pcb_builder.cpp:653
 #, c-format
@@ -68874,6 +68710,10 @@ msgid ""
 "KiCad cannot refill them the same way: a refill makes via thermals solid and "
 "clears foreign through-hole lands only around their holes."
 msgstr ""
+"Easy-PC-Versorgungslagen (%s) wurden mit dem Kupfer importiert, das das "
+"Programm plottet. KiCad kann sie nicht auf dieselbe Weise neu füllen: Beim "
+"Neufüllen werden die Wärmefallen von Vias massiv, und netzfremde THT-"
+"Lötflächen werden nur um ihre Löcher herum freigestellt."
 
 #: pcbnew/pcb_io/easypc/easypc_pcb_builder.cpp:1182
 #, c-format
@@ -68881,11 +68721,14 @@ msgid ""
 "%d Easy-PC routing areas were imported as outlines on Cmts.User; the design "
 "does not run its routing area check, so they restrict nothing."
 msgstr ""
+"%d Easy-PC-Routingbereiche wurden als Umrisse auf Cmts.User importiert; das "
+"Design führt keine Routingbereichsprüfung durch, daher schränken sie nichts "
+"ein."
 
 #: pcbnew/pcb_io/easypc/easypc_pcb_items.cpp:70
 #, c-format
 msgid "Easy-PC length %lld is outside KiCad's range"
-msgstr ""
+msgstr "Easy-PC-Länge %lld liegt außerhalb des Längenbereichs von KiCad"
 
 #: pcbnew/pcb_io/easypc/easypc_pcb_items.cpp:279
 #, fuzzy, c-format
@@ -68896,6 +68739,8 @@ msgstr "Nicht unterstützte Via-Form: %s."
 #, c-format
 msgid "Easy-PC coordinate (%.0f, %.0f) is outside KiCad's range"
 msgstr ""
+"Easy-PC-Koordinate (%.0f, %.0f) liegt außerhalb des Koordinatenbereichs von "
+"KiCad"
 
 #: pcbnew/pcb_io/easypc/easypc_pcb_items.cpp:577
 #, fuzzy, c-format
@@ -68905,7 +68750,7 @@ msgstr "Bauteiltyp \"%s\" wird nicht unterstützt."
 #: pcbnew/pcb_io/easypc/easypc_pcb_items.cpp:1040
 #, c-format
 msgid "Easy-PC symbol '%s' pad %d has no pad style"
-msgstr ""
+msgstr "Easy-PC-Symbol \"%s\": Pad %d hat keinen Padstil"
 
 #: pcbnew/pcb_io/easypc/pcb_io_easypc.cpp:83
 #, fuzzy, c-format
@@ -69750,6 +69595,8 @@ msgstr ""
 #: pcbnew/pcb_io/odbpp/odb_entity.cpp:704
 msgid "ODB++ partial drill layer omitted because a span layer is excluded."
 msgstr ""
+"ODB++-Lage für Teilbohrungen ausgelassen, da eine Lage des Bohrbereichs "
+"ausgeschlossen ist."
 
 #: pcbnew/pcb_io/odbpp/odb_entity.cpp:1385
 #, fuzzy
@@ -69907,7 +69754,7 @@ msgstr "Platine nach ODB++ exportieren"
 
 #: pcbnew/pcb_io/odbpp/pcb_io_odbpp.cpp:260
 msgid "ODB++ package section added because components reference packages."
-msgstr ""
+msgstr "ODB++-Gehäuseabschnitt hinzugefügt, da Bauteile auf Gehäuse verweisen."
 
 #: pcbnew/pcb_io/odbpp/pcb_io_odbpp.cpp:268
 #, fuzzy
@@ -69931,6 +69778,7 @@ msgstr ""
 #: pcbnew/pcb_io/odbpp/pcb_io_odbpp.cpp:304
 msgid "ODB++ fabrication data includes EDA nets for intentional shorts."
 msgstr ""
+"ODB++-Fertigungsdaten enthalten EDA-Netze für beabsichtigte Kurzschlüsse."
 
 #: pcbnew/pcb_io/odbpp/pcb_io_odbpp.cpp:313
 msgid "ODB++ export failed. See the messages above for the cause."
@@ -70048,11 +69896,14 @@ msgstr ""
 #, c-format
 msgid "Skipped a non-positive-width route on PADS layer %d."
 msgstr ""
+"Eine Verbindung mit nicht positiver Breite auf PADS-Lage %d übersprungen."
 
 #: pcbnew/pcb_io/pads/pcb_io_pads_binary.cpp:1082
 #, c-format
 msgid "Skipped a via on net '%s' with an unusable PADS layer span %d,%d."
 msgstr ""
+"Ein Via im Netz \"%s\" mit unbrauchbarem PADS-Lagenbereich %d,%d "
+"übersprungen."
 
 #: pcbnew/pcb_io/pads/pcb_io_pads_binary.cpp:1129
 #, fuzzy, c-format
@@ -70223,11 +70074,14 @@ msgstr "Zu viele Untertexte in Sprint Layout-Objekt"
 #: pcbnew/pcb_io/target3001/pcb_io_target3001.cpp:48
 msgid "TARGET 3001! boards cannot be appended to an existing board."
 msgstr ""
+"Platinen aus TARGET 3001! können nicht an eine vorhandene Platine angehängt "
+"werden."
 
 #: pcbnew/pcb_io/target3001/target3001_pcb_builder.cpp:389
 #, c-format
 msgid "TARGET 3001! board has %zu copper layers; at most %d are supported."
 msgstr ""
+"TARGET 3001!-Platine hat %zu Kupferlagen; maximal %d werden unterstützt."
 
 #: pcbnew/pcb_layer_box_selector.cpp:70
 msgid "(not activated)"
@@ -71493,6 +71347,7 @@ msgstr ""
 #: pcbnew/pcbnew_jobs_handler.cpp:3496
 msgid "The board has no variant data. The base board is exported.\n"
 msgstr ""
+"Die Platine hat keine Variantendaten. Die Basisplatine wird exportiert.\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:3502
 #, c-format
@@ -71502,6 +71357,8 @@ msgstr "Die Platine hat keine \"%s\" genannte Variante.\n"
 #: pcbnew/pcbnew_jobs_handler.cpp:3528
 msgid "Cannot export: the board uses features the target cannot represent.\n"
 msgstr ""
+"Export gescheitert: die Platine verwendet Funktionen, die das Ziel nicht "
+"darstellen kann.\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:3550
 #, fuzzy
@@ -71521,6 +71378,7 @@ msgstr "Importierte Platine erfolgreich als \"%s\" gespeichert\n"
 #: pcbnew/pcbnew_jobs_handler.cpp:3626
 msgid "A board input is required for a library copy export.\n"
 msgstr ""
+"Für einen Bibliothekskopie-Export wird eine Platine als Eingabe benötigt.\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:3672
 #, fuzzy
@@ -71828,7 +71686,7 @@ msgstr "Fügt ein Mikro-Via am Ende der aktuell gerouteten Leiterbahn hinzu."
 
 #: pcbnew/router/router_tool.cpp:239
 msgid "Place Microvia Stack at Track End"
-msgstr ""
+msgstr "Microviastack am Leiterbahnende platzieren"
 
 #: pcbnew/router/router_tool.cpp:240
 #, fuzzy
@@ -72038,10 +71896,13 @@ msgstr "Router-Protokoll speichern"
 msgid ""
 "No microvia stack presets defined. Add one in Board Setup, Microvia Stacks."
 msgstr ""
+"Keine Voreinstellungen für Microviastacks definiert. Fügen Sie eine unter "
+"Platinenkonfiguration, Microviastacks hinzu."
 
 #: pcbnew/router/router_tool.cpp:1230
 msgid "The microvia stack preset layers are not present on this board."
 msgstr ""
+"Die Lagen der Mikroviastack-Vorgabe sind auf dieser Platine nicht vorhanden."
 
 #: pcbnew/router/router_tool.cpp:1239
 #, c-format
@@ -72049,6 +71910,8 @@ msgid ""
 "The microvia stack runs between %s and %s. Route on one of those layers to "
 "place it."
 msgstr ""
+"Der Mikroviastack verläuft zwischen %s und %s. Routen Sie auf einer dieser "
+"Lagen, um ihn zu platzieren."
 
 #: pcbnew/router/router_tool.cpp:1269
 #, fuzzy
@@ -72104,7 +71967,11 @@ msgstr "Auf durch gezogene Maus erstellten Auswahlbereich zoomen"
 msgid "%zu selected arc cannot move because both ends are fixed."
 msgid_plural "%zu selected arcs cannot move because both ends are fixed."
 msgstr[0] ""
+"%zu ausgewählter Bogen kann nicht verschoben werden, da beide Enden fixiert "
+"sind."
 msgstr[1] ""
+"%zu ausgewählte Bögen können nicht verschoben werden, da beide Enden fixiert "
+"sind."
 
 #: pcbnew/router/router_tool.cpp:3492 pcbnew/tools/pcb_actions.cpp:3264
 msgid "Break Track"
@@ -72321,7 +72188,7 @@ msgstr ""
 
 #: pcbnew/toolbars_pcb_editor.cpp:479
 msgid "Select the microvia stack preset placed by the microvia stack tool."
-msgstr ""
+msgstr "Vom Mikroviastack-Werkzeug platzierte Mikro-Via-Stapelvorgabe wählen."
 
 #: pcbnew/toolbars_pcb_editor.cpp:688
 msgid "Track: use netclass width"
@@ -73874,15 +73741,16 @@ msgstr "Footprint zum Durchsuchen auswählen"
 #: pcbnew/tools/multichannel_tool.cpp:1723
 msgid "No larger topology repeats elsewhere on the board."
 msgstr ""
+"Keine größere Topologie wiederholt sich an anderer Stelle auf der Platine."
 
 #: pcbnew/tools/multichannel_tool.cpp:1732
 #, c-format
 msgid "Selected %d parts that repeat elsewhere."
-msgstr ""
+msgstr "%d Bauteile ausgewählt, die sich an anderer Stelle wiederholen."
 
 #: pcbnew/tools/multichannel_tool.cpp:1772
 msgid "The ticked channels share no selected part"
-msgstr ""
+msgstr "Die ausgewählten Kanäle haben kein ausgewähltes Bauteil gemeinsam"
 
 #: pcbnew/tools/multichannel_tool.cpp:1810
 #, fuzzy
@@ -73897,12 +73765,12 @@ msgstr "Aktualisiere Netze ..."
 #: pcbnew/tools/multichannel_tool.cpp:1828
 #, c-format
 msgid "Loose: prunes %s"
-msgstr ""
+msgstr "Grob: verwirft %s"
 
 #: pcbnew/tools/multichannel_tool.cpp:1879
 #, c-format
 msgid "%s channel"
-msgstr ""
+msgstr "Kanal %s"
 
 #: pcbnew/tools/multichannel_tool.cpp:1953
 #: pcbnew/tools/multichannel_tool.cpp:2551
@@ -73913,7 +73781,7 @@ msgstr "Layout wiederholen"
 #: pcbnew/tools/multichannel_tool.cpp:1961
 #, c-format
 msgid "Created %d linked channels."
-msgstr ""
+msgstr "%d verknüpfte Kanäle erstellt."
 
 #: pcbnew/tools/multichannel_tool.cpp:1962
 #, fuzzy, c-format
@@ -73946,18 +73814,22 @@ msgstr "In %d Regelbereiche kopiert."
 #: pcbnew/tools/multichannel_tool.cpp:2722
 msgid "Select a linked Rule Area, or a part of one, to update the others from."
 msgstr ""
+"Wählen Sie einen verknüpften Regelbereich oder einen Teil davon aus, anhand "
+"dessen die anderen aktualisiert werden sollen."
 
 #: pcbnew/tools/multichannel_tool.cpp:2724
 msgid "Select items from a single linked channel."
-msgstr ""
+msgstr "Wählen Sie Elemente aus einem einzigen verknüpften Kanal aus."
 
 #: pcbnew/tools/multichannel_tool.cpp:2731
 msgid "Finish routing before updating linked layouts."
-msgstr ""
+msgstr "Beenden Sie das Routing, bevor Sie verknüpfte Layouts aktualisieren."
 
 #: pcbnew/tools/multichannel_tool.cpp:2745
 msgid "Select a linked Rule Area, or a part of one, to unlink."
 msgstr ""
+"Einen verknüpften Regelbereich oder einen Teil davon zum Aufheben der "
+"Verknüpfung auswählen."
 
 #: pcbnew/tools/multichannel_tool.cpp:2767 pcbnew/tools/pcb_actions.cpp:3071
 #, fuzzy
@@ -73968,7 +73840,7 @@ msgstr "Layout"
 #: pcbnew/tools/multichannel_tool.cpp:2889
 #, c-format
 msgid "'%s' overlaps another linked Rule Area."
-msgstr ""
+msgstr "\"%s\" überlappt einen anderen verknüpften Regelbereich."
 
 #: pcbnew/tools/multichannel_tool.cpp:2853
 #, fuzzy
@@ -74412,7 +74284,7 @@ msgstr ""
 
 #: pcbnew/tools/pcb_actions.cpp:553
 msgid "Trace the image into board graphics"
-msgstr ""
+msgstr "Bild zu Platinengrafik vektorisieren"
 
 #: pcbnew/tools/pcb_actions.cpp:587
 msgid "Increase Spacing"
@@ -76258,6 +76130,7 @@ msgstr "Klont Platzierung & Routing zu anderen identischen Kanälen"
 #: pcbnew/tools/pcb_actions.cpp:3051
 msgid "Copies the selected Rule Area onto the Rule Areas linked to it"
 msgstr ""
+"Kopiert den ausgewählten Regelbereich in die damit verknüpften Regelbereiche"
 
 #: pcbnew/tools/pcb_actions.cpp:3057
 #, fuzzy
@@ -76269,14 +76142,18 @@ msgid ""
 "Adds the neighbouring parts, as long as the selection still repeats "
 "elsewhere on the board"
 msgstr ""
+"Fügt die benachbarten Bauteile hinzu, solange sich die Auswahl noch an "
+"anderer Stelle auf der Platine wiederholt"
 
 #: pcbnew/tools/pcb_actions.cpp:3064
 msgid "Expand Selection to Largest Matching Topology"
-msgstr ""
+msgstr "Auswahl auf größte übereinstimmende Topologie erweitern"
 
 #: pcbnew/tools/pcb_actions.cpp:3065
 msgid "Adds parts until the selection no longer repeats elsewhere on the board"
 msgstr ""
+"Fügt Bauteile hinzu, bis sich die Auswahl nicht mehr an anderer Stelle auf "
+"der Platine wiederholt"
 
 #: pcbnew/tools/pcb_actions.cpp:3072
 #, fuzzy
