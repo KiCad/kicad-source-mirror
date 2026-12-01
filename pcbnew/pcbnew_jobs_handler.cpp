@@ -2975,8 +2975,30 @@ int PCBNEW_JOBS_HANDLER::JobExportDrc( JOB* aJob )
         return CLI::EXIT_CODES::ERR_ARGS;
     }
 
-    // The board is cached across jobs, so put its variant back
-    wxON_BLOCK_EXIT_OBJ1( *brd, BOARD::SetCurrentVariant, brd->GetCurrentVariant() );
+    // The board is cached across jobs, so put its variant back along with rules compiled for it
+    const wxString savedVariant = brd->GetCurrentVariant();
+    bool           jobCompiledRules = false;
+
+    wxON_BLOCK_EXIT0(
+            [&]()
+            {
+                bool recompile = jobCompiledRules && brd->GetCurrentVariant() != savedVariant;
+
+                brd->SetCurrentVariant( savedVariant );
+
+                if( !recompile )
+                    return;
+
+                try
+                {
+                    brd->GetDesignSettings().m_DRCEngine->InitEngine( brd->GetDesignRulesPath() );
+                }
+                catch( const IO_ERROR& )
+                {
+                    // Rule errors are reported by the job or by the next DRC run
+                }
+            } );
+
     brd->SetCurrentVariant( drcJob->m_variant );
 
     // Running DRC requires libraries be loaded, so make sure they have been
@@ -3018,19 +3040,19 @@ int PCBNEW_JOBS_HANDLER::JobExportDrc( JOB* aJob )
     std::shared_ptr<DRC_ENGINE> drcEngine = brd->GetDesignSettings().m_DRCEngine;
     std::unique_ptr<NETLIST>    netlist = std::make_unique<NETLIST>();
 
-    if( !drcEngine->RulesValid() )
+    // Implicit rules come from board contents, so recompile to see edits made since the last compile
+    jobCompiledRules = true;
+
+    try
     {
-        try
-        {
-            drcEngine->InitEngine( brd->GetDesignRulesPath() );
-        }
-        catch( const PARSE_ERROR& error )
-        {
-            m_reporter->Report( _( "DRC incomplete: could not compile custom design rules." )
-                                       + wxS( "\n" ) + error.What() + wxS( "\n" ),
-                               RPT_SEVERITY_ERROR );
-            return CLI::EXIT_CODES::ERR_INVALID_INPUT_FILE;
-        }
+        drcEngine->InitEngine( brd->GetDesignRulesPath() );
+    }
+    catch( const IO_ERROR& error )
+    {
+        m_reporter->Report( _( "DRC incomplete: could not compile custom design rules." )
+                                   + wxS( "\n" ) + error.What() + wxS( "\n" ),
+                           RPT_SEVERITY_ERROR );
+        return CLI::EXIT_CODES::ERR_INVALID_INPUT_FILE;
     }
 
     drcEngine->SetDrawingSheet( getDrawingSheetProxyView( brd ) );
