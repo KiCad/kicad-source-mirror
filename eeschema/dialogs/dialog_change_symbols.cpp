@@ -714,6 +714,7 @@ int DIALOG_CHANGE_SYMBOLS::processSymbols( SCH_COMMIT* aCommit, const std::map<S
         bool resetVis = m_resetFieldVisibilities->GetValue();
         bool resetEffects = m_resetFieldEffects->GetValue();
         bool resetPositions = m_resetFieldPositions->GetValue();
+        bool positionsReset = false;
 
         for( int ii = (int) symbol->GetFields().size() - 1; ii >= 0; ii-- )
         {
@@ -809,7 +810,10 @@ int DIALOG_CHANGE_SYMBOLS::processSymbols( SCH_COMMIT* aCommit, const std::map<S
                 }
 
                 if( resetPositions )
+                {
                     field.SetTextPos( symbol->GetPosition() + libField->GetTextPos() );
+                    positionsReset = true;
+                }
             }
             else if( !field.IsMandatory() && removeExtras )
             {
@@ -839,20 +843,17 @@ int DIALOG_CHANGE_SYMBOLS::processSymbols( SCH_COMMIT* aCommit, const std::map<S
                 schField->SetTextPos( symbol->GetPosition() + libField->GetTextPos() );
                 schField->SetPrivate( libField->IsPrivate() );
             }
-
-            if( resetPositions && frame->eeconfig()->m_AutoplaceFields.enable )
-            {
-                AUTOPLACE_ALGO fieldsAutoplaced = symbol->GetFieldsAutoplaced();
-
-                if( fieldsAutoplaced == AUTOPLACE_AUTO || fieldsAutoplaced == AUTOPLACE_MANUAL )
-                    symbol->AutoplaceFields( screen, fieldsAutoplaced );
-            }
         }
 
         symbol->SetSchSymbolLibraryName( wxEmptyString );
         screen->Append( symbol );
 
-        if( resetPositions )
+        // Filed position are no longer governed by autoplace
+        if( positionsReset )
+        {
+            symbol->SetFieldsAutoplaced( AUTOPLACE_NONE );
+        }
+        else if( frame->eeconfig()->m_AutoplaceFields.enable )
         {
             AUTOPLACE_ALGO fieldsAutoplaced = symbol->GetFieldsAutoplaced();
 
