@@ -465,11 +465,6 @@ bool PCB_TOOL_BASE::Is90Limited() const
 }
 
 
-ZONE_FILLER::~ZONE_FILLER()
-{
-}
-
-
 ZONE_FILLER_TOOL::ZONE_FILLER_TOOL() :
     PCB_TOOL_BASE( ZONE_FILLER_TOOL_NAME ),
     m_fillInProgress( false )
