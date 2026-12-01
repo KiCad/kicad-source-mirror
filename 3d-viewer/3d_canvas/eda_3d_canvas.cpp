@@ -323,11 +323,7 @@ bool  EDA_3D_CANVAS::initializeOpenGL()
         }
     }
 
-#if wxCHECK_VERSION( 3, 3, 3 )
-    wxGLCanvas::SetSwapInterval( -1 );
-#else
     GL_UTILS::SetSwapInterval( this, -1 );
-#endif
 
     m_is_opengl_initialized = true;
 

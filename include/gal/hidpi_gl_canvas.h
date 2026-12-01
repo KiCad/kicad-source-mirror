@@ -59,6 +59,13 @@ public:
 
     void SetVcSettings( const KIGFX::VC_SETTINGS& aVcSettings ) { m_settings = aVcSettings; }
 
+    /**
+     * Swap buffers, keeping EGL canvases at swap interval 0.
+     *
+     * The context must be current for this canvas.
+     */
+    bool SwapBuffers() override;
+
 protected:
     /// Current VIEW_CONTROLS settings.
     KIGFX::VC_SETTINGS m_settings;

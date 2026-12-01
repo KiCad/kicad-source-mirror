@@ -32,16 +32,17 @@ class KICOMMON_API GL_UTILS
 public:
     static wxString DetectGLBackend( wxGLCanvas* aCanvas );
 
-#if !wxCHECK_VERSION( 3, 3, 3 )
     /**
      * Attempt to set the OpenGL swap interval.
+     *
+     * EGL canvases always get 0 because EGL cannot do adaptive vsync and a blocking swap hangs
+     * the application while the window is occluded.
      *
      * @param aCanvas the canvas for which to set the swap interval
      * @param aVal if -1 = try to set adaptive swapping, 0 = sync off, 1 = sync with VSYNC rate.
      * @return actual value set
      */
     static int SetSwapInterval( wxGLCanvas* aCanvas, int aVal );
-#endif /* !wxCHECK_VERSION( 3, 3, 3 ) */
 };
 
 #endif /* GL_UTILS_H */

@@ -62,6 +62,18 @@ wxPoint HIDPI_GL_CANVAS::GetNativePosition( const wxPoint& aPoint ) const
 }
 
 
+bool HIDPI_GL_CANVAS::SwapBuffers()
+{
+#if defined( __WXGTK__ ) && wxCHECK_VERSION( 3, 3, 2 )
+    // wx recreates the EGL surface on realize without reapplying the interval, and a new surface defaults to 1
+    if( GetEGLVersion( nullptr, nullptr ) )
+        SetSwapInterval( 0 );
+#endif
+
+    return wxGLCanvas::SwapBuffers();
+}
+
+
 double HIDPI_GL_CANVAS::GetScaleFactor() const
 {
     return GetContentScaleFactor();
