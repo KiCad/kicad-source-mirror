@@ -100,7 +100,10 @@ protected:
         msg += wxT( "\n" );
 #endif
 
-        m_reporter->Report( msg, getSeverity( theGravity ) );
+        // A probe on this thread decides the severity once it knows whether the alternate loaded
+        REPORTER* reporter = STEP_PROBE_REPORTER::s_active ? STEP_PROBE_REPORTER::s_active : m_reporter;
+
+        reporter->Report( msg, getSeverity( theGravity ) );
     }
 
 private:

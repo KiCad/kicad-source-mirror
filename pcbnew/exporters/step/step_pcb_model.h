@@ -90,6 +90,38 @@ enum class OUTPUT_FORMAT
     FMT_OUT_PDF
 };
 
+
+/**
+ * Hold the messages of an alternate model probe, OCCT's included, until the caller knows
+ * whether that alternate loaded.
+ */
+class STEP_PROBE_REPORTER : public REPORTER
+{
+public:
+    REPORTER& Report( const wxString& aText, SEVERITY aSeverity = RPT_SEVERITY_UNDEFINED ) override
+    {
+        m_messages.emplace_back( aText, aSeverity );
+        return *this;
+    }
+
+    /// Pass the held messages on, with errors as warnings when the alternate did not load.
+    void Flush( REPORTER& aReporter, bool aLoaded ) const
+    {
+        for( const auto& [text, severity] : m_messages )
+        {
+            aReporter.Report( text, !aLoaded && severity == RPT_SEVERITY_ERROR ? RPT_SEVERITY_WARNING
+                                                                             : severity );
+        }
+    }
+
+    /// The probe running on this thread, which the OCCT message printer reports to.
+    static thread_local STEP_PROBE_REPORTER* s_active;
+
+private:
+    std::vector<std::pair<wxString, SEVERITY>> m_messages;
+};
+
+
 class STEP_PCB_MODEL
 {
 public:

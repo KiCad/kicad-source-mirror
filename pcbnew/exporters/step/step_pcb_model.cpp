@@ -59,6 +59,7 @@
 #include <board_stackup_manager/board_stackup.h>
 #include <board_stackup_manager/stackup_predefined_prms.h>
 #include <reporter.h>
+#include <scoped_set_reset.h>
 
 #include <exporters/u3d/writer.h>
 
@@ -164,6 +165,8 @@
 
 #include <macros.h>
 #include <convert_basic_shapes_to_polygon.h>
+
+thread_local STEP_PROBE_REPORTER* STEP_PROBE_REPORTER::s_active = nullptr;
 
 static constexpr double USER_PREC = 1e-4;
 static constexpr double USER_ANGLE_PREC = 1e-6;
@@ -3834,11 +3837,36 @@ bool STEP_PCB_MODEL::getModelLabel( const wxString& aBaseName, const wxString& a
                     // named "model.wrl" and "model.stp" referring to different parts.
                     // TODO: Fix model handling in v7.  Default models should only be STP.
                     //       Have option to override this in DISPLAY.
-                    if( getModelLabel( aBaseName, altFile.GetFullPath(), {},
-                                       VECTOR3D( 1.0, 1.0, 1.0 ), aLabel, false ) )
+                    STEP_PROBE_REPORTER probeReporter;
+                    bool                loaded = false;
+
+                    try
                     {
-                        return true;
+                        SCOPED_SET_RESET<REPORTER*>            reporterGuard( m_reporter, &probeReporter );
+                        SCOPED_SET_RESET<STEP_PROBE_REPORTER*> activeGuard( STEP_PROBE_REPORTER::s_active,
+                                                                            &probeReporter );
+
+                        loaded = getModelLabel( aBaseName, altFile.GetFullPath(), {}, VECTOR3D( 1.0, 1.0, 1.0 ),
+                                                aLabel, false );
                     }
+                    catch( const Standard_Failure& e )
+                    {
+                        // Fail through AddComponent so a throwing alternate still fails the export
+                        probeReporter.Flush( *m_reporter, false );
+
+                        if( aErrorMessage )
+                        {
+                            aErrorMessage->Printf( _( "Could not load '%s': %s" ), altFile.GetFullPath(),
+                                                   OccFailureMessage( e ) );
+                        }
+
+                        return false;
+                    }
+
+                    probeReporter.Flush( *m_reporter, loaded );
+
+                    if( loaded )
+                        return true;
                 }
             }
         }

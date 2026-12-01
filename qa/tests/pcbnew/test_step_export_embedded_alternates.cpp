@@ -115,4 +115,57 @@ BOOST_AUTO_TEST_CASE( CompressedStepReplacesVrml )
 }
 
 
+BOOST_AUTO_TEST_CASE( FailedAlternateFallsThroughToNextOne )
+{
+    KI_TEST::SCOPED_TEMP_DIR libDir( wxS( "step_failed_alternate" ) );
+
+    const std::filesystem::path dataDir =
+            std::filesystem::path( KI_TEST::GetPcbnewTestDataDir() ) / "step_embedded_alternates";
+
+    std::filesystem::copy_file( dataDir / "R_1206_3216Metric.wrl", libDir.Path() / "R_1206_3216Metric.wrl" );
+    std::filesystem::copy_file( dataDir / "R_1206_3216Metric.step.gz",
+                                libDir.Path() / "R_1206_3216Metric.step.gz" );
+
+    // An interrupted download leaves a truncated model, and .stp is probed ahead of .step.gz
+    std::ifstream     stepIn( std::filesystem::path( KI_TEST::GetPcbnewTestDataDir() ) / "step_model_colors"
+                                      / "TO-252-2.step",
+                              std::ios::binary );
+    std::stringstream step;
+    step << stepIn.rdbuf();
+    BOOST_REQUIRE_GE( step.str().size(), 60000U );
+    std::ofstream( libDir.Path() / "R_1206_3216Metric.stp", std::ios::binary ) << step.str().substr( 0, 60000 );
+
+    SETTINGS_MANAGER       settingsManager;
+    std::unique_ptr<BOARD> board;
+
+    KI_TEST::LoadBoard( settingsManager, "issue16566", board );
+    BOOST_REQUIRE( board );
+    BOOST_REQUIRE_EQUAL( board->Footprints().size(), 1 );
+
+    FOOTPRINT* footprint = board->Footprints().front();
+    BOOST_REQUIRE_EQUAL( footprint->Models().size(), 1 );
+    footprint->Models().front().m_Filename = FromFsPath( libDir.Path() / "R_1206_3216Metric.wrl" );
+
+    const std::filesystem::path outputFile = libDir.Path() / "export.step";
+
+    EXPORTER_STEP_PARAMS params;
+    params.m_SubstModels = true;
+
+    WX_STRING_REPORTER reporter;
+    EXPORTER_STEP      exporter( board.get(), params, &reporter );
+    exporter.m_outputFile = FromFsPath( outputFile );
+
+    BOOST_CHECK( exporter.Export() );
+    BOOST_CHECK( !reporter.HasMessageOfSeverity( RPT_SEVERITY_ERROR ) );
+    BOOST_CHECK( reporter.GetMessages().Contains( wxS( "R_1206_3216Metric.stp" ) ) );
+
+    std::ifstream     in( outputFile );
+    std::stringstream contents;
+    contents << in.rdbuf();
+    in.close();
+
+    BOOST_CHECK( contents.str().find( "PRODUCT('R_1206_3216Metric'" ) != std::string::npos );
+}
+
+
 BOOST_AUTO_TEST_SUITE_END()
