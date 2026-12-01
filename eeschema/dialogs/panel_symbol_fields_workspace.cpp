@@ -117,7 +117,7 @@ PANEL_SYMBOL_FIELDS_WORKSPACE::PANEL_SYMBOL_FIELDS_WORKSPACE( wxWindow* aParent,
                                                               const MDW_PROJECT_STATE& aProjectState,
                                                               const MDW_RESULT& aLink, const wxString& aProjectName,
                                                               DESIGN_PROVIDER aDesign, CROSS_PROBE aCrossProbe ) :
-        wxPanel( aParent ),
+        PANEL_SYMBOL_FIELDS_WORKSPACE_BASE( aParent ),
         m_source( std::move( aSource ) ),
         m_projectState( aProjectState ),
         m_link( aLink ),
@@ -126,68 +126,14 @@ PANEL_SYMBOL_FIELDS_WORKSPACE::PANEL_SYMBOL_FIELDS_WORKSPACE( wxWindow* aParent,
         m_design( std::move( aDesign ) ),
         m_crossProbe( std::move( aCrossProbe ) )
 {
-    wxBoxSizer* mainSizer = new wxBoxSizer( wxVERTICAL );
-    wxBoxSizer* headerSizer = new wxBoxSizer( wxHORIZONTAL );
-
-    m_header = new wxStaticText( this, wxID_ANY, wxEmptyString );
-    headerSizer->Add( m_header, 1, wxALIGN_CENTER_VERTICAL | wxRIGHT, 5 );
-
-    m_refresh = new wxButton( this, wxID_ANY, _( "Refresh" ) );
-    headerSizer->Add( m_refresh, 0, wxALIGN_CENTER_VERTICAL );
-    mainSizer->Add( headerSizer, 0, wxEXPAND | wxLEFT | wxRIGHT | wxTOP, 5 );
-
-    // The link gets its own line so a long activity sentence never pushes it off the page
-    wxBoxSizer* activitySizer = new wxBoxSizer( wxVERTICAL );
-
     // A wrapped label's best width is the width it last wrapped to, which would stop the page shrinking
-    m_activity = new wxStaticText( this, wxID_ANY, wxEmptyString );
     m_activity->SetMinSize( wxSize( FromDIP( 200 ), -1 ) );
-    activitySizer->Add( m_activity, 0, wxEXPAND | wxBOTTOM, 2 );
 
-    m_activityLink = new wxHyperlinkCtrl( this, wxID_ANY, _( "Change Orders and Reviews..." ), wxEmptyString,
-                                          wxDefaultPosition, wxDefaultSize, wxHL_DEFAULT_STYLE );
-    activitySizer->Add( m_activityLink, 0 );
-    mainSizer->Add( activitySizer, 0, wxEXPAND | wxLEFT | wxRIGHT | wxTOP, 5 );
-
-    wxBoxSizer* filterSizer = new wxBoxSizer( wxHORIZONTAL );
-
-    m_differencesOnly = new wxCheckBox( this, wxID_ANY, _( "Show differences only" ) );
-    m_differencesOnly->SetValue( true );
-    filterSizer->Add( m_differencesOnly, 0, wxALIGN_CENTER_VERTICAL | wxRIGHT, 10 );
-    filterSizer->AddStretchSpacer();
-
-    m_summary = new wxStaticText( this, wxID_ANY, wxEmptyString );
-    filterSizer->Add( m_summary, 0, wxALIGN_CENTER_VERTICAL );
-    mainSizer->Add( filterSizer, 0, wxEXPAND | wxALL, 5 );
-
-    wxBoxSizer* messageSizer = new wxBoxSizer( wxHORIZONTAL );
-
-    m_message = new wxStaticText( this, wxID_ANY, wxEmptyString );
-    messageSizer->Add( m_message, 0, wxALIGN_CENTER_VERTICAL | wxRIGHT, 5 );
-
-    m_retry = new wxHyperlinkCtrl( this, wxID_ANY, _( "Retry" ), wxEmptyString, wxDefaultPosition, wxDefaultSize,
-                                   wxHL_DEFAULT_STYLE );
-    messageSizer->Add( m_retry, 0, wxALIGN_CENTER_VERTICAL );
-    mainSizer->Add( messageSizer, 0, wxEXPAND | wxLEFT | wxRIGHT | wxBOTTOM, 5 );
-
-    m_grid = new WX_GRID( this, wxID_ANY );
-    m_grid->CreateGrid( 0, COL_COUNT );
-    m_grid->EnableEditing( false );
-    m_grid->SetSelectionMode( wxGrid::wxGridSelectRows );
-    m_grid->SetRowLabelSize( 0 );
-    m_grid->SetColLabelValue( COL_STATUS, _( "Status" ) );
-    m_grid->SetColLabelValue( COL_DESIGN, _( "Design" ) );
-    m_grid->SetColLabelValue( COL_DESIGN_QTY, _( "Design Qty" ) );
-    m_grid->SetColLabelValue( COL_WORKSPACE, _( "Workspace" ) );
-    m_grid->SetColLabelValue( COL_PART, _( "Workspace Part" ) );
-    m_grid->SetColLabelValue( COL_WORKSPACE_QTY, _( "Workspace Qty" ) );
     m_grid->PushEventHandler( new GRID_TRICKS( m_grid ) );
+    m_grid->SetSelectionMode( wxGrid::wxGridSelectRows );
 
     // The grid scrolls, so its full column width must not become the dialog's minimum
     m_grid->SetMinSize( FromDIP( wxSize( 300, 150 ) ) );
-    mainSizer->Add( m_grid, 1, wxEXPAND | wxLEFT | wxRIGHT | wxBOTTOM, 5 );
-
-    SetSizer( mainSizer );
 
     m_refresh->Bind( wxEVT_BUTTON, &PANEL_SYMBOL_FIELDS_WORKSPACE::onRefresh, this );
     m_retry->Bind( wxEVT_HYPERLINK, &PANEL_SYMBOL_FIELDS_WORKSPACE::onRetry, this );
@@ -395,7 +341,7 @@ void PANEL_SYMBOL_FIELDS_WORKSPACE::showState( STATE aState, const wxString& aDe
     {
     case STATE::LOADING:
         m_header->SetLabel( wxEmptyString );
-        message = _( "Reading the workspace BOM…" );
+        message = _( "Loading the workspace BOM..." );
         break;
 
     case STATE::EMPTY:
@@ -413,7 +359,7 @@ void PANEL_SYMBOL_FIELDS_WORKSPACE::showState( STATE aState, const wxString& aDe
         {
             // The last good comparison stays readable, greyed
             m_header->SetLabel(
-                    wxString::Format( _( "Offline · last checked %s" ), m_checked.Format( wxS( "%H:%M" ) ) ) );
+                    wxString::Format( _( "Offline, last checked %s" ), m_checked.Format( wxS( "%H:%M" ) ) ) );
             grid = true;
         }
         else
@@ -436,7 +382,7 @@ void PANEL_SYMBOL_FIELDS_WORKSPACE::showState( STATE aState, const wxString& aDe
 
     case STATE::FAILED:
         m_header->SetLabel( wxEmptyString );
-        message = _( "Could not read the workspace BOM." ) + wxS( " " ) + aDetail;
+        message = _( "Could not load the workspace BOM." ) + wxS( " " ) + aDetail;
         retry = true;
         break;
 
@@ -560,7 +506,7 @@ void PANEL_SYMBOL_FIELDS_WORKSPACE::fetchActivity()
                          [this]( const MDW_RESULT& aResult, const MDW_REVIEW_READ& aRead )
                          {
                              if( !aResult.IsOk() )
-                                 m_reviewNote = readFailure( _( "Could not read reviews." ), aResult,
+                                 m_reviewNote = readFailure( _( "Could not load reviews." ), aResult,
                                                              m_source->Info().Name() );
                              else if( aRead.partial )
                                  m_reviewNote = _( "Too many reviews to summarize here." );
@@ -586,7 +532,7 @@ void PANEL_SYMBOL_FIELDS_WORKSPACE::fetchEcoActivity()
             [this]( const MDW_RESULT& aResult, const MDW_PAGED<kiapi::mdw::Eco>& aRead )
             {
                 if( !aResult.IsOk() )
-                    m_ecoNote = readFailure( _( "Could not read change orders." ), aResult, m_source->Info().Name() );
+                    m_ecoNote = readFailure( _( "Could not load change orders." ), aResult, m_source->Info().Name() );
                 else if( !aRead.next_page_token.IsEmpty() ) // A partial list would undercount
                     m_ecoNote = _( "Too many change orders to list here." );
                 else

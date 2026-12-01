@@ -204,6 +204,7 @@ set( EESCHEMA_DLGS
     dialogs/dialog_symbol_chooser.cpp
     dialogs/dialog_symbol_fields_table.cpp
     dialogs/panel_symbol_fields_workspace.cpp
+    dialogs/panel_symbol_fields_workspace_base.cpp
     dialogs/dialog_symbol_properties.cpp
     dialogs/dialog_symbol_properties_base.cpp
     dialogs/dialog_symbol_remap.cpp

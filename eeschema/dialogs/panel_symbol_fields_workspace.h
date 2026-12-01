@@ -23,6 +23,8 @@
 
 #pragma once
 
+#include "panel_symbol_fields_workspace_base.h"
+
 #include <mdw/client/mdw_bom.h>
 #include <mdw/client/mdw_client.h>
 #include <mdw/client/mdw_eco.h>
@@ -31,8 +33,6 @@
 #include <mdw_bom_compare.h>
 #include <widgets/mdw_change_orders.h>
 
-#include <wx/panel.h>
-
 #include <functional>
 #include <map>
 #include <memory>
@@ -40,21 +40,17 @@
 #include <vector>
 
 class MDW_SOURCE;
-class WX_GRID;
-class wxButton;
-class wxCheckBox;
 class wxGridEvent;
 class wxGridRangeSelectEvent;
 class wxHyperlinkCtrl;
 class wxHyperlinkEvent;
-class wxStaticText;
 
 
 /**
  * The Symbol Fields Table's read-only Workspace page: the design, grouped as the Edit page
  * groups it, compared with the project's BOM in its workspace source.
  */
-class PANEL_SYMBOL_FIELDS_WORKSPACE : public wxPanel
+class PANEL_SYMBOL_FIELDS_WORKSPACE : public PANEL_SYMBOL_FIELDS_WORKSPACE_BASE
 {
 public:
     using DESIGN_PROVIDER = std::function<std::vector<std::vector<MDW_DESIGN_SYMBOL>>()>;
@@ -141,14 +137,4 @@ private:
     wxString m_ecoNote;
     wxString m_reviewNote;
     wxString m_activityText; ///< Unwrapped, since wrapping rewrites the label
-
-    wxStaticText*    m_header;
-    wxStaticText*    m_activity;
-    wxHyperlinkCtrl* m_activityLink;
-    wxButton*        m_refresh;
-    wxCheckBox*      m_differencesOnly;
-    wxStaticText*    m_summary;
-    wxStaticText*    m_message;
-    wxHyperlinkCtrl* m_retry;
-    WX_GRID*         m_grid;
 };
