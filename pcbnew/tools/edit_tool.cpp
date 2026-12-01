@@ -3849,9 +3849,10 @@ int EDIT_TOOL::Duplicate( const TOOL_EVENT& aEvent )
                 break;
 
             case PCB_DRILL_CHART_T:
+            case PCB_DRILL_MAP_T:
             case PCB_STACKUP_TABLE_T:
-                // A second copy of a generated table says nothing the first does not, and it
-                // would land on top of it
+                // A second copy of a generated table or drill map says nothing the first does not,
+                // and it would land on top of it
                 break;
 
             case PCB_GENERATOR_T:
