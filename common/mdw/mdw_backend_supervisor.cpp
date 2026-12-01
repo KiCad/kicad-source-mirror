@@ -472,6 +472,9 @@ MDW_RESULT MDW_BACKEND_SUPERVISOR::Launch( int aHandshakeTimeoutMs )
     auto              backend = std::make_shared<MDW_BACKEND>( m_controlUrl.utf8_string(), m_channelToken );
     kiapi::mdw::Hello hello = makeHello();
     backend->SetOutcomeHook( outcomeHook() );
+    backend->SetBoundServer( m_manifest.server_scheme, m_manifest.binding_source == MDW_BINDING_SOURCE::LOCAL_REPOSITORY
+                                                               && m_context.role == kiapi::mdw::BR_PROJECT
+                                                               && !m_context.projectPath.IsEmpty() );
 
     if( !backend->Start() )
     {

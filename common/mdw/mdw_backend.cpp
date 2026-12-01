@@ -165,7 +165,7 @@ MDW_RESULT MDW_BACKEND::Handshake( kiapi::mdw::Hello aHello, int aTimeoutMs, boo
         // Credentials are keyed by the realm, so a backend can neither widen it nor name another server's
         m_authChallenge->realm =
                 MDW_CREDENTIALS::BoundRealm( m_authChallenge->realm, MdwFromUtf8( hello.workspace().locator() ),
-                                             MdwFromUtf8( hello.workspace().local_root() ) );
+                                             m_serverScheme, m_bindsProjectRepository );
     }
 
     commitCapabilities( reply.capabilities() );

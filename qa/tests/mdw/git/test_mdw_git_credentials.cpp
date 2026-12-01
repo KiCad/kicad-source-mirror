@@ -362,9 +362,22 @@ BOOST_AUTO_TEST_CASE( BackendNamingAnotherServerGetsNoCredential )
     BOOST_CHECK_EQUAL( framework.StoredCredentials( *session ).fields.at( wxS( "password" ) ),
                        wxString( wxS( "github-token" ) ) );
 
-    BOOST_CHECK_EQUAL( MDW_CREDENTIALS::BoundRealm( wxS( "https://erp.example.com/odoo" ),
-                                                    wxS( "odoo://erp.example.com:443/odoo?db=acme" ), wxEmptyString ),
-                       wxString( wxS( "https://erp.example.com" ) ) );
+    using C = MDW_CREDENTIALS;
+    const wxString gh = wxS( "https://github.com" );
+
+    // A declared scheme names a backend locator's server, but never an scp host's or an HTTP(S) locator's
+    BOOST_CHECK( C::BoundRealm( wxS( "https://erp.example.com/odoo" ), wxS( "odoo://erp.example.com:443/odoo?db=acme" ),
+                                wxS( "https" ), false )
+                 == wxS( "https://erp.example.com" ) );
+    BOOST_CHECK( C::BoundRealm( wxS( "https://git.example.com" ), wxS( "git@git.example.com:board.git" ), wxEmptyString,
+                                false )
+                         .IsEmpty() );
+    BOOST_CHECK( C::BoundRealm( gh, wxS( "http://github.com/acme/board.git" ), wxEmptyString, false ).IsEmpty() );
+    BOOST_CHECK( C::Realm( wxS( "http://erp.local/odoo?db=acme" ), wxS( "https" ) ) == wxS( "http://erp.local" ) );
+
+    // Only a backend on the project's own repository names its server without a locator
+    BOOST_CHECK( C::BoundRealm( gh, wxEmptyString, wxEmptyString, true ) == gh );
+    BOOST_CHECK( C::BoundRealm( gh, wxEmptyString, wxEmptyString, false ).IsEmpty() );
 }
 
 

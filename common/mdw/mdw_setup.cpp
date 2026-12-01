@@ -1524,12 +1524,18 @@ std::vector<MDW_BACKEND_CHOICE> MDW_SETUP::Backends( std::optional<MDW_CAPABILIT
 }
 
 
-wxString MDW_SETUP::Realm( const wxString& aProjectPath, const wxString& aLocator )
+wxString MDW_SETUP::Realm( const wxString& aProjectPath, const wxString& aBackendId, const wxString& aLocator )
 {
     MDW_FRAMEWORK_LEASE          fw = framework();
     std::shared_ptr<MDW_SESSION> session = fw && aLocator.IsEmpty() ? fw->Session( aProjectPath ) : nullptr;
 
-    return session ? session->Status().realm : MDW_CREDENTIALS::Realm( aLocator );
+    // A project moving to another backend still has the old one's session open
+    if( session && session->Binding().backend_id == aBackendId )
+        return session->Status().realm;
+
+    const MDW_BACKEND_MANIFEST* manifest = fw ? fw->Registry().Find( aBackendId ) : nullptr;
+
+    return MDW_CREDENTIALS::Realm( aLocator, manifest ? manifest->server_scheme : wxString() );
 }
 
 
@@ -1782,7 +1788,9 @@ void MDW_SETUP::RememberProjectAccount( PROJECT& aProject, const MDW_PROJECT_BIN
         return;
     }
 
-    if( const wxString realm = Realm( aProject.GetProjectFullName(), aBinding.binding ); !realm.IsEmpty() )
+    const wxString realm = Realm( aProject.GetProjectFullName(), aBinding.backend_id, aBinding.binding );
+
+    if( !realm.IsEmpty() )
         KIGIT::PlatformServices().setAccount( realm, aUsername );
 }
 
@@ -1793,7 +1801,7 @@ MDW_RESULT MDW_SETUP::RememberSourceAccount( MDW_LIBRARY_SOURCE_CONFIG& aSource,
 
     if( aSource.site )
     {
-        if( const wxString realm = Realm( wxEmptyString, aSource.locator ); !realm.IsEmpty() )
+        if( const wxString realm = Realm( wxEmptyString, aSource.backend_id, aSource.locator ); !realm.IsEmpty() )
             KIGIT::PlatformServices().setAccount( realm, aUsername );
     }
     else if( MDW_RESULT recorded = sources.SetAccount( aSource.id, aUsername ); recorded.IsOk() )

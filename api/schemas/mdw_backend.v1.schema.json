@@ -106,7 +106,7 @@
           "type": "string",
           "pattern": "^[a-z]",
           "not": { "type": "string", "pattern": "[^a-z0-9+.-]" },
-          "description": "The scheme the locator's server is reached by, such as https for odoo://host/db"
+          "description": "The scheme the locator's server is reached by, as https for odoo://host. http(s) keep theirs"
         },
         "per_project_login": {
           "type": "boolean",

@@ -89,11 +89,13 @@ DIALOG_LIBRARY_SOURCE_SETUP::DIALOG_LIBRARY_SOURCE_SETUP( wxWindow*             
 
 void DIALOG_LIBRARY_SOURCE_SETUP::OnLocatorKillFocus( wxFocusEvent& aEvent )
 {
-    if( m_nameCtrl->IsEmpty() )
-        m_nameCtrl->SetValue( MDW_LIBRARY_SOURCES::DefaultName( collectSource().locator ) );
+    const MDW_LIBRARY_SOURCE_CONFIG source = collectSource();
 
-    PrefillCredentials( MDW_SETUP::Realm( wxEmptyString, collectSource().locator ), wxEmptyString, m_usernameCtrl,
-                        m_passwordCtrl );
+    if( m_nameCtrl->IsEmpty() )
+        m_nameCtrl->SetValue( MDW_LIBRARY_SOURCES::DefaultName( source.locator ) );
+
+    PrefillCredentials( MDW_SETUP::Realm( wxEmptyString, source.backend_id, source.locator ), wxEmptyString,
+                        m_usernameCtrl, m_passwordCtrl );
     aEvent.Skip();
 }
 
@@ -149,8 +151,8 @@ bool DIALOG_LIBRARY_SOURCE_SETUP::TransferDataToWindow()
         m_locatorCtrl->Enable( false );
         m_prefixCtrl->Enable( false );
 
-        PrefillCredentials( MDW_SETUP::Realm( wxEmptyString, m_requirement->locator ), wxEmptyString, m_usernameCtrl,
-                            m_passwordCtrl );
+        PrefillCredentials( MDW_SETUP::Realm( wxEmptyString, m_requirement->backend_id, m_requirement->locator ),
+                            wxEmptyString, m_usernameCtrl, m_passwordCtrl );
     }
 
     return true;
@@ -270,7 +272,8 @@ bool DIALOG_LIBRARY_SOURCE_SETUP::TransferDataFromWindow()
         result = MDW_LIBRARY_SOURCES::Get().Add( source );
     }
     else if( !username.IsEmpty()
-             && username != MDW_SETUP::Username( MDW_SETUP::Realm( wxEmptyString, source.locator ), source.account ) )
+             && username != MDW_SETUP::Username( MDW_SETUP::Realm( wxEmptyString, source.backend_id, source.locator ),
+                                                   source.account ) )
     {
         result = MDW_SETUP::RememberSourceAccount( source, username );
     }
@@ -1371,7 +1374,7 @@ std::optional<MDW_LIBRARY_SOURCE_CONFIG> sourceWithoutDialog( const MDW_LIBRARY_
     source.name = MDW_LIBRARY_SOURCES::NameFor( aRequirement );
     source.prefix = aRequirement.prefix;
 
-    const wxString realm = MDW_SETUP::Realm( wxEmptyString, source.locator );
+    const wxString realm = MDW_SETUP::Realm( wxEmptyString, source.backend_id, source.locator );
     const auto     backends = MDW_SETUP::Backends( MDW_CAPABILITY_GROUP::SHARED_LIBRARIES );
 
     const bool installed = std::any_of( backends.begin(), backends.end(),

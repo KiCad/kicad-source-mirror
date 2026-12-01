@@ -216,6 +216,7 @@ inline MDW_BACKEND_MANIFEST gitManifest()
     MDW_BACKEND_MANIFEST manifest;
     manifest.backend_id = wxS( "org.kicad.mdw.git" );
     manifest.command = { wxString::FromUTF8( MDW_GIT_EXECUTABLE ) };
+    manifest.binding_source = MDW_BINDING_SOURCE::LOCAL_REPOSITORY;
 
     return manifest;
 }

@@ -25,14 +25,13 @@
 #include "mdw_credentials.h"
 #include "mdw_session.h"
 
-#include <git/kicad_git_common.h>
-#include <git/kicad_git_memory.h>
 #include <git/kigit_platform.h>
 #include <git/kigit_remote_url.h>
 #include <json_common.h>
 #include <trace_helpers.h>
 
 #include <wx/log.h>
+#include <wx/uri.h>
 
 #include <algorithm>
 #include <string>
@@ -156,34 +155,17 @@ std::optional<MDW_TYPED_CREDENTIALS> unpack( const wxString& aFieldSet, const MD
 }
 
 
-// The remote a git backend bound to the repository at aLocalRoot signs in to, read as that backend reads it
-wxString repositoryRemote( const wxString& aLocalRoot )
+// The server aLocator names, reached by aServerScheme in place of a non-HTTP(S) locator's own when one is given
+wxString locatorServer( const wxString& aLocator, const wxString& aServerScheme )
 {
-    KIGIT::LIBGIT2_SCOPE libgit2;
-    git_repository*      opened = nullptr;
-    wxString             found;
+    const wxURI    uri( aLocator );
+    const wxString scheme = uri.GetScheme().Lower();
 
-    if( !aLocalRoot.IsEmpty() && git_repository_open_ext( &opened, aLocalRoot.utf8_str(), 0, nullptr ) == GIT_OK )
-    {
-        KIGIT::GitRepositoryPtr repo( opened );
-        KIGIT_COMMON            common( opened );
-        const wxString          name = common.GetRemoteNameOrDefault();
+    // An scp address has no server to swap, and an HTTP(S) locator's scheme is the transport its secret goes over
+    if( aServerScheme.IsEmpty() || !uri.HasServer() || scheme == wxS( "http" ) || scheme == wxS( "https" ) )
+        return aLocator;
 
-        for( const auto& [remote, url] : common.GetRemotes() )
-        {
-            if( remote == name )
-                found = url;
-        }
-    }
-
-    return found;
-}
-
-
-// Odoo's locator scheme stands for https
-wxString serverUrl( const wxString& aLocator )
-{
-    return aLocator.Lower().StartsWith( wxS( "odoo://" ) ) ? wxS( "https" ) + aLocator.Mid( 4 ) : aLocator;
+    return aServerScheme + aLocator.Mid( uri.GetScheme().length() );
 }
 
 } // anonymous namespace
@@ -408,18 +390,25 @@ bool MDW_CREDENTIALS::LoginRefused( const wxString& aRealm, const wxString& aUse
 }
 
 
-wxString MDW_CREDENTIALS::Realm( const wxString& aLocator )
+wxString MDW_CREDENTIALS::Realm( const wxString& aLocator, const wxString& aServerScheme )
 {
-    return KIGIT::CredentialRealm( serverUrl( aLocator ) );
+    return KIGIT::CredentialRealm( locatorServer( aLocator, aServerScheme ) );
 }
 
 
-wxString MDW_CREDENTIALS::BoundRealm( const wxString& aRealm, const wxString& aLocator, const wxString& aLocalRoot )
+wxString MDW_CREDENTIALS::BoundRealm( const wxString& aRealm, const wxString& aLocator, const wxString& aServerScheme,
+                                      bool aBindsProjectRepository )
 {
-    const wxString realm = Realm( aRealm );
-    const wxString bound = aLocator.IsEmpty() ? repositoryRemote( aLocalRoot ) : serverUrl( aLocator );
+    const wxString realm = KIGIT::CredentialRealm( aRealm );
 
-    if( realm.IsEmpty() || KIGIT::CredentialServer( realm ) == KIGIT::CredentialServer( bound ) )
+    // A backend on the project's own repository runs with the user's rights and could read the keychain itself
+    if( realm.IsEmpty() || ( aLocator.IsEmpty() && aBindsProjectRepository ) )
+        return realm;
+
+    const wxString bound = locatorServer( aLocator, aServerScheme );
+
+    // An HTTP(S) server is its scheme and port too, so neither plain HTTP nor an SSH locator gets an HTTPS login
+    if( realm == KIGIT::CredentialRealm( bound ) )
         return realm;
 
     wxLogTrace( traceMdw, wxS( "A backend bound to %s named %s, which gets no stored credential" ),

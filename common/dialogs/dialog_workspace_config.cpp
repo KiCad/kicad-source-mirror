@@ -200,8 +200,8 @@ bool DIALOG_WORKSPACE_CONFIG::TransferDataToWindow()
 
     updateFields();
 
-    PrefillCredentials( MDW_SETUP::Realm( m_projectPath, m_binding.binding ), m_username, m_usernameCtrl,
-                        m_passwordCtrl );
+    PrefillCredentials( MDW_SETUP::Realm( m_projectPath, m_binding.backend_id, m_binding.binding ), m_username,
+                        m_usernameCtrl, m_passwordCtrl );
 
     return true;
 }

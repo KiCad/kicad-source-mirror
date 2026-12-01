@@ -496,8 +496,9 @@ public:
     /// Every installed backend, or those whose manifest offers aGroup, whether or not the preference is on
     static std::vector<MDW_BACKEND_CHOICE> Backends( std::optional<MDW_CAPABILITY_GROUP> aGroup = std::nullopt );
 
-    /// The server whose credential a binding signs in with, aLocator's or else that of aProjectPath's open session
-    static wxString Realm( const wxString& aProjectPath, const wxString& aLocator );
+    /// The server whose credential a binding to aBackendId signs in with, aLocator's as that backend reads it, or
+    /// else that of aProjectPath's open session
+    static wxString Realm( const wxString& aProjectPath, const wxString& aBackendId, const wxString& aLocator );
 
     /// Whether a password is saved for aUsername at aRealm, never prompting; a locked keyring reads as none
     static bool HasCredential( const wxString& aRealm, const wxString& aUsername );

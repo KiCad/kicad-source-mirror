@@ -103,16 +103,19 @@ public:
     /// Run after every Save() or Forget() with the realm and the username saved, empty after Forget()
     void SetSaveListener( std::function<void( const wxString& aRealm, const wxString& aUsername )> aListener );
 
-    /// The realm a credential for the server aLocator or a backend's challenge names is kept under. Empty unless
-    /// the server is HTTP(S), as only stock git keeps an SSH passphrase
-    static wxString Realm( const wxString& aLocator );
+    /// The realm a credential for the server aLocator names is kept under, with aServerScheme in place of the
+    /// locator's own when given and the locator is not HTTP(S). Empty unless the server is HTTP(S), as only stock git
+    /// keeps an SSH passphrase
+    static wxString Realm( const wxString& aLocator, const wxString& aServerScheme );
 
     /**
-     * The realm a backend bound to aLocator, or with none to the git repository at aLocalRoot, may sign in with
-     * when it names aRealm. Empty when aRealm is not HTTP(S) or is on another server, so no stored credential
-     * reaches it.
+     * The realm a backend bound to aLocator may sign in with when it names aRealm. aServerScheme, when given,
+     * replaces the scheme of a locator that is not HTTP(S). A backend with no locator on the project's own repository
+     * names its own. Empty when aRealm is not HTTP(S) or is not the HTTP(S) server aLocator names, so no stored
+     * credential reaches it.
      */
-    static wxString BoundRealm( const wxString& aRealm, const wxString& aLocator, const wxString& aLocalRoot );
+    static wxString BoundRealm( const wxString& aRealm, const wxString& aLocator, const wxString& aServerScheme,
+                                bool aBindsProjectRepository );
 
 private:
     mutable std::mutex m_mutex;

@@ -216,6 +216,16 @@ public:
      */
     void SetOutcomeHook( MDW_OUTCOME_HOOK aHook ) { m_onOutcome = std::move( aHook ); }
 
+    /**
+     * What the backend's manifest says about the server its binding signs in to: the scheme a locator's server is
+     * reached by, and whether it is bound to a project's own repository. Handshake reads them. Set before Start().
+     */
+    void SetBoundServer( const wxString& aServerScheme, bool aBindsProjectRepository )
+    {
+        m_serverScheme = aServerScheme;
+        m_bindsProjectRepository = aBindsProjectRepository;
+    }
+
     /// Number a call about to be sent. One counter serves every backend, so a respawn never restarts it
     static MDW_SEND_ORDER NextSendOrder();
 
@@ -317,6 +327,8 @@ private:
     wxString                              m_channelToken;
     MDW_BACKEND_INFO                      m_info;
     std::optional<MDW_AUTH_CHALLENGE>     m_authChallenge;
+    wxString                              m_serverScheme;
+    bool                                  m_bindsProjectRepository = false;
     std::mutex                            m_refreshMutex;    ///< Commits refreshes in the order they read
     mutable std::mutex                    m_descriptorMutex; ///< Guards m_capabilities
     MDW_CAPABILITIES                      m_capabilities;
