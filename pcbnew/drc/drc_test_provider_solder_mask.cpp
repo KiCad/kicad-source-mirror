@@ -206,10 +206,8 @@ void DRC_TEST_PROVIDER_SOLDER_MASK::addItemToRTrees( BOARD_ITEM* aItem )
 
             if( aItem->Type() == PCB_PAD_T )
                 clearance += static_cast<PAD*>( aItem )->GetSolderMaskExpansion( layer );
-            else if( aItem->Type() == PCB_VIA_T )
-                clearance += static_cast<PCB_VIA*>( aItem )->GetSolderMaskExpansion();
-            else if( aItem->Type() == PCB_TRACE_T )
-                clearance += static_cast<PCB_TRACK*>( aItem )->GetSolderMaskExpansion();
+            else if( PCB_TRACK* track = dynamic_cast<PCB_TRACK*>( aItem ) )
+                clearance += track->GetSolderMaskExpansion();
             else if( aItem->Type() == PCB_SHAPE_T )
                 clearance += static_cast<PCB_SHAPE*>( aItem )->GetSolderMaskExpansion();
 

@@ -3325,9 +3325,6 @@ void PCB_TRACK::TransformShapeToPolygon( SHAPE_POLY_SET& aBuffer, PCB_LAYER_ID a
         const PCB_ARC* arc = static_cast<const PCB_ARC*>( this );
         int            width = m_width + ( 2 * aClearance );
 
-        if( IsSolderMaskLayer( aLayer ) )
-            width += 2 * GetSolderMaskExpansion();
-
         TransformArcToPolygon( aBuffer, arc->GetStart(), arc->GetMid(), arc->GetEnd(), width, aError, aErrorLoc );
         break;
     }
@@ -3335,9 +3332,6 @@ void PCB_TRACK::TransformShapeToPolygon( SHAPE_POLY_SET& aBuffer, PCB_LAYER_ID a
     default:
     {
         int width = m_width + ( 2 * aClearance );
-
-        if( IsSolderMaskLayer( aLayer ) )
-            width += 2 * GetSolderMaskExpansion();
 
         TransformOvalToPolygon( aBuffer, m_Start, m_End, width, aError, aErrorLoc );
 

@@ -1634,7 +1634,7 @@ void PCB_PAINTER::draw( const PCB_VIA* aVia, int aLayer )
     else if( ( aLayer == F_Mask && aVia->IsOnLayer( F_Mask ) )
              || ( aLayer == B_Mask && aVia->IsOnLayer( B_Mask ) ) )
     {
-        int margin = board ? board->GetDesignSettings().m_SolderMaskExpansion : 0;
+        int margin = aVia->GetSolderMaskExpansion();
 
         m_gal->SetIsFill( true );
         m_gal->SetIsStroke( false );
