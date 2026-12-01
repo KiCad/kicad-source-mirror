@@ -1584,7 +1584,7 @@ static std::unique_ptr<BLOCK_BASE> ParseBlock_0x28_SHAPE( FILE_STREAM& aStream, 
     data.m_ParentPtr = aStream.ReadU32();
     data.m_Unknown1 = aStream.ReadU32();
 
-    ReadCond( aStream, aVer, data.m_Unknown2 );
+    ReadCond( aStream, aVer, data.m_Flags );
     ReadCond( aStream, aVer, data.m_Unknown3 );
 
     data.m_Ptr2 = aStream.ReadU32();
@@ -1593,7 +1593,7 @@ static std::unique_ptr<BLOCK_BASE> ParseBlock_0x28_SHAPE( FILE_STREAM& aStream, 
     data.m_FirstSegmentPtr = aStream.ReadU32();
     data.m_HatchPtr = aStream.ReadU32();
 
-    ReadCond( aStream, aVer, data.m_Flags );
+    ReadCond( aStream, aVer, data.m_Flags16x );
 
     data.m_FieldPtr = aStream.ReadU32();
     data.m_TablePtr = aStream.ReadU32();

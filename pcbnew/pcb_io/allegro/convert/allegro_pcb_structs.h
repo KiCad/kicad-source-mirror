@@ -1816,6 +1816,12 @@ struct BLK_0x27_CSTRMGR_XREF
  */
 struct BLK_0x28_SHAPE
 {
+    enum FLAGS
+    {
+        FILLED = 0x1,
+        DYNAMIC_SHAPE = 0x1000,
+    };
+
     static constexpr uint8_t BLOCK_TYPE_CODE = 0x28;
 
     uint8_t    m_Type;
@@ -1830,7 +1836,17 @@ struct BLK_0x28_SHAPE
     uint32_t m_ParentPtr;
     uint32_t m_Unknown1; ///< 0 on most board. Sometimes holds values that are not block keys
 
-    COND_GE<FMT_VER::V_172, uint32_t> m_Unknown2;
+    /**
+     * Flags for the shape.
+     *
+     * In earlier versions, these flags come later (m_Flags16x).
+     *
+     * Measured values include 0, 1, 2, 0x101, 0x1001, 0x3001 and 0x8001.
+     *
+     * See FLAGS for the meaning of the bits.
+     */
+    COND_GE<FMT_VER::V_172, uint32_t> m_Flags;
+
     COND_GE<FMT_VER::V_172, uint32_t> m_Unknown3;
 
     uint32_t m_Ptr2; ///< 0x28 or 0x2D or 0 (usually 0)
@@ -1854,19 +1870,14 @@ struct BLK_0x28_SHAPE
     uint32_t m_FirstSegmentPtr;
 
     /**
-     * First 0x20 HATCH block, or 0 when the shape is filled solidly.
-     *
-     * Solid is the common case and has no block of its own. A hatched shape gets one 0x20 per
-     * hatch direction, chained through m_Next and closed back to this shape.
+     * First 0x20 HATCH block, or 0 when there is no hatching
      */
     uint32_t m_HatchPtr;
 
     /**
-     * A small flags word, only before V172.
-     *
-     * Measured values are 0, 1, 2 and 0x101.
+     * Flags for the shape, stored here before V172 (see m_Flags).
      */
-    COND_LT<FMT_VER::V_172, uint32_t> m_Flags;
+    COND_LT<FMT_VER::V_172, uint32_t> m_Flags16x;
 
     /**
      * A 0x03 FIELD block holding a property of this shape, or 0.
@@ -1886,6 +1897,14 @@ struct BLK_0x28_SHAPE
     COND_GE<FMT_VER::V_172, uint32_t> m_UnusedZero;
 
     std::array<int32_t, 4> m_Coords;
+
+    uint32_t GetFlags() const
+    {
+        if( m_Flags.has_value() )
+            return m_Flags.value();
+
+        return m_Flags16x.value_or( 0 );
+    }
 };
 
 

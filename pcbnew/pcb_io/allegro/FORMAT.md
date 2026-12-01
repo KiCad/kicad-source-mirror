@@ -371,9 +371,12 @@ and custom pad shapes.
 
 ### Fill Styles
 
-`m_HatchPtr` is 0 when the shape is filled solidly, which is the usual
-case. Otherwise it is the key of a 0x20 HATCH block, and the shape is
-filled with hatch lines instead of solid fill.
+The shape's fill state is bit 0 of the flags word. In the `.alg` export,
+filled becomes `SHAPE` versus `POLYGON` for unfilled shapes.
+
+`m_HatchPtr` is the hatch of the fill. It is 0 when the shape has no hatch
+directions, which is true of both solid-filled and unfilled shapes. Otherwise it
+is the key of a 0x20 HATCH block.
 
 A hatched shape gets one 0x20 block per hatch direction. `m_Next` forms
 a ring of hatch blocks.
@@ -413,16 +416,15 @@ The 0x20 payload, in order:
    on ETCH layers). They are imported as filled PCB_SHAPE objects with the
    appropriate net assignment.
 
-   On V172+ boards, the m_Unknown2 field in 0x28 SHAPE blocks is a
-   discriminator for dynamic copper. Bit 12 (0x1000) marks shapes that
-   Allegro auto-generated (teardrops, via fillets, pad connection
-   polygons). Observed values:
+   The flags word in a 0x28 SHAPE block (`m_Flags` on V172+, `m_Flags16x`
+   before that) carries the fill state in bit 0 and a dynamic-copper marker
+   in bit 12 (0x1000). Observed values:
 
    - 0x3001: classic teardrop shapes (5 vertices, asymmetric bbox)
    - 0x1001: dynamic copper fillets at via/pad junctions
    - 0x0101: boundaries and calculated fills on tested boards
-   - 0x0001: standalone copper shapes on tested boards
-   - 0x0000: pre-V172 boards (field absent, value_or(0) returns 0)
+   - 0x0001: standalone copper shapes on tested boards, filled
+   - 0x0000: unfilled polygons
 
    The meaning of bit 0x100 is not confirmed. The importer does not use
    that bit alone to identify a fill's boundary.

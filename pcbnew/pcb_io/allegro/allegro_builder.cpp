@@ -5210,7 +5210,7 @@ void BOARD_BUILDER::applyZoneFills()
             fractured.ClearArcs();
             fractured.Fracture( /* aSimplify */ false );
 
-            const bool isDynCopperShape = ( fill.shape->m_Unknown2.value_or( 0 ) & 0x1000 ) != 0;
+            const bool isDynCopperShape = ( fill.shape->GetFlags() & BLK_0x28_SHAPE::FLAGS::DYNAMIC_SHAPE ) != 0;
 
             if( isDynCopperShape )
             {
