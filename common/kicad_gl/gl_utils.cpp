@@ -78,9 +78,28 @@ wxString GL_UTILS::DetectGLBackend( wxGLCanvas* aCanvas )
     return backend;
 }
 
-#if !wxCHECK_VERSION( 3, 3, 3 )
 int GL_UTILS::SetSwapInterval( wxGLCanvas* aCanvas, int aVal )
 {
+#if defined( __WXGTK__ ) && wxCHECK_VERSION( 3, 3, 2 )
+    // EGL has no adaptive vsync, and a blocking swap waits for a frame an occluded window never gets
+    if( wxGLCanvas::GetEGLVersion( nullptr, nullptr ) )
+    {
+        aCanvas->SetSwapInterval( 0 );
+        return 0;
+    }
+#endif
+
+#if wxCHECK_VERSION( 3, 3, 3 )
+    wxGLCanvas::SwapInterval result = aCanvas->SetSwapInterval( aVal );
+
+    // Qualified because OPENGL_GAL::GetSwapInterval() overrides this with its own cached value
+    int interval = aCanvas->wxGLCanvas::GetSwapInterval();
+
+    if( interval != wxGLCanvas::DefaultSwapInterval )
+        return interval;
+
+    return ( aVal == 0 || result == wxGLCanvas::SwapInterval::NotSet ) ? 0 : 1;
+#else
 #if defined( GLAD_GLX )
     // Check that wx is really using GLX
     if( !wxGLCanvas::GetGLXVersion() )
@@ -193,5 +212,5 @@ int GL_UTILS::SetSwapInterval( wxGLCanvas* aCanvas, int aVal )
 
 #endif
     return 0;
+#endif /* wxCHECK_VERSION( 3, 3, 3 ) */
 }
-#endif /* !wxCHECK_VERSION( 3, 3, 3 ) */
