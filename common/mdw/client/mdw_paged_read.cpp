@@ -112,7 +112,7 @@ struct PAGED_RUN : std::enable_shared_from_this<PAGED_RUN>
             if( asked.count( aNext ) )
             {
                 outcome = MDW_RESULT::Fail( MDW_ERROR_CODE::PROTOCOL,
-                                            _( "The backend sent a page it had already sent." ) );
+                                            _( "The workspace backend returned an invalid list." ) );
             }
             else if( ++pages < maxPages )
             {
@@ -125,8 +125,8 @@ struct PAGED_RUN : std::enable_shared_from_this<PAGED_RUN>
 
                 if( cap == MDW_READ_CAP::FAIL )
                 {
-                    outcome = MDW_RESULT::Fail( MDW_ERROR_CODE::PROTOCOL,
-                                                _( "The list is too long to read in full." ) );
+                    outcome =
+                            MDW_RESULT::Fail( MDW_ERROR_CODE::PROTOCOL, _( "The list is too long to load in full." ) );
                 }
             }
         }

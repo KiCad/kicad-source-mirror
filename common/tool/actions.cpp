@@ -125,8 +125,7 @@ TOOL_ACTION ACTIONS::checkInTeamLibrary( TOOL_ACTION_ARGS()
         .Name( "common.Control.checkInTeamLibrary" )
         .Scope( AS_GLOBAL )
         .FriendlyName( _( "Check In Team Library Changes..." ) )
-        .Tooltip( _( "List the local changes to every library of this team library, with this library's ticked, and "
-                     "check in those you keep ticked. Pinned copies are snapshots and cannot be checked in." ) ) );
+        .Tooltip( _( "Check in the selected local changes to this team library" ) ) );
 
 TOOL_ACTION ACTIONS::updateTeamLibrary( TOOL_ACTION_ARGS()
         .Name( "common.Control.updateTeamLibrary" )

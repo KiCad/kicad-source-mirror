@@ -133,7 +133,7 @@ BOOST_AUTO_TEST_CASE( PlacedPartWithoutDigestIsUnknown )
     std::optional<MDW_PART_FACTS> facts = MdwListedFacts( library.Listing(), wxS( "L" ), wxEmptyString );
 
     BOOST_CHECK( only( facts ) == kiapi::mdw::PPS_UNKNOWN );
-    BOOST_CHECK_EQUAL( facts->message, wxS( "The placed part carries no content digest" ) );
+    BOOST_CHECK_EQUAL( facts->message, wxS( "The placed part has no content fingerprint, so it cannot be compared" ) );
 }
 
 
@@ -145,7 +145,8 @@ BOOST_AUTO_TEST_CASE( TamperedNewestReleaseIsNotBlamedOnThePart )
     std::optional<MDW_PART_FACTS> facts = MdwListedLatestFacts( library.Listing(), wxS( "L" ) );
 
     BOOST_CHECK( only( facts ) == kiapi::mdw::PPS_UNKNOWN );
-    BOOST_CHECK_EQUAL( facts->message, wxS( "The newest release carries no content digest" ) );
+    BOOST_CHECK_EQUAL( facts->message,
+                       wxS( "The newest release has no content fingerprint, so it cannot be compared" ) );
 }
 
 
@@ -203,7 +204,7 @@ BOOST_AUTO_TEST_CASE( MissingFootprintIsNamedMissing )
 
     BOOST_REQUIRE( facts );
     BOOST_CHECK( MdwReleaseNeedsConfirmation( *facts ) );
-    BOOST_CHECK_EQUAL( MdwFootprintFactText( *facts, false ), wxS( "which does not exist" ) );
+    BOOST_CHECK_EQUAL( MdwFootprintFactText( *facts, false ), wxS( "It does not exist." ) );
     BOOST_CHECK( MdwFootprintFactText( *facts, true ).Contains( wxS( "Not checked in" ) ) );
 }
 

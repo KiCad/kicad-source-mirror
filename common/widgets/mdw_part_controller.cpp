@@ -148,8 +148,8 @@ FOOTPRINT_FACT footprintFact( const MDW_RELEASE_ITEM& aItem )
 
     const bool exists = facts->statuses.front() != kiapi::mdw::PPS_UNKNOWN || footprintFileExists( footprintId );
 
-    return { wxString::Format( _( "%s uses the footprint %s, %s." ), aItem.name, footprintId.GetUniStringLibId(),
-                               MdwFootprintFactText( *facts, exists ) ),
+    return { wxString::Format( _( "%s uses the footprint %s." ), aItem.name, footprintId.GetUniStringLibId() )
+                     + wxS( " " ) + MdwFootprintFactText( *facts, exists ),
              MdwReleaseNeedsConfirmation( *facts ) };
 }
 
@@ -161,15 +161,15 @@ wxString MdwFootprintFactText( const MDW_PART_FACTS& aFacts, bool aExists )
     const kiapi::mdw::PlacedPartStatus status = aFacts.statuses.front();
 
     if( status == kiapi::mdw::PPS_UNKNOWN && !aExists )
-        return _( "which does not exist" );
+        return _( "It does not exist." );
 
     if( status == kiapi::mdw::PPS_UNVERIFIED )
-        return wxString::Format( _( "whose release could not be checked: %s" ), MdwPlacedStatusText( aFacts ) );
+        return wxString::Format( _( "Its release could not be checked (%s)." ), MdwPlacedStatusText( aFacts ) );
 
     if( status == kiapi::mdw::PPS_NOT_FOR_NEW_DESIGNS )
-        return wxString::Format( _( "whose revision %s is not for new designs" ), aFacts.matched_revision_label );
+        return wxString::Format( _( "Its revision %s is not for new designs." ), aFacts.matched_revision_label );
 
-    return wxString::Format( _( "which is not released: %s" ), MdwPlacedStatusText( aFacts ) );
+    return wxString::Format( _( "It is not released (%s)." ), MdwPlacedStatusText( aFacts ) );
 }
 
 
@@ -254,18 +254,22 @@ wxString MdwReleaseSummary( const MDW_RELEASE_TALLY& aTally )
     if( aTally.stopped == 0 )
         return wxString();
 
-    wxString summary = wxString::Format( wxPLURAL( "%zu part released, ", "%zu parts released, ", aTally.released ),
-                                         aTally.released );
+    wxArrayString sentences;
+
+    sentences.Add( wxString::Format( wxPLURAL( "%zu part released.", "%zu parts released.", aTally.released ),
+                                     aTally.released ) );
 
     if( aTally.failed > 0 )
     {
-        summary += wxString::Format( wxPLURAL( "%zu part failed, ", "%zu parts failed, ", aTally.failed ),
-                                     aTally.failed );
+        sentences.Add( wxString::Format( wxPLURAL( "%zu part failed.", "%zu parts failed.", aTally.failed ),
+                                         aTally.failed ) );
     }
 
-    return summary + wxString::Format( wxPLURAL( "%zu part stopped before release.",
-                                                 "%zu parts stopped before release.", aTally.stopped ),
-                                       aTally.stopped );
+    sentences.Add( wxString::Format( wxPLURAL( "%zu part stopped before release.", "%zu parts stopped before release.",
+                                               aTally.stopped ),
+                                     aTally.stopped ) );
+
+    return wxJoin( sentences, ' ', '\0' );
 }
 
 

@@ -84,14 +84,14 @@ wxString MdwClaimCommitWarning( const MDW_LOCK_INFO& aLock, const wxString& aIte
 {
     if( !aLock.known && aContested > 1 )
     {
-        return wxString::Format( _( "Editing claims on %zu of these files have not been read yet, so a teammate may be "
+        return wxString::Format( _( "Editing claims on %zu of these files are not loaded yet, so a teammate may be "
                                     "editing them. Sharing these changes may require a merge." ),
                                  aContested );
     }
 
     if( !aLock.known )
     {
-        return wxString::Format( _( "The editing claim on %s has not been read yet, so a teammate may be editing it. "
+        return wxString::Format( _( "The editing claim on %s is not loaded yet, so a teammate may be editing it. "
                                     "Sharing these changes may require a merge." ),
                                  aItem );
     }
@@ -176,7 +176,7 @@ std::vector<MDW_CLAIM_ACTION> MdwClaimActions( const MDW_LOCK_INFO& aLock )
 
     // Unread claims may hide a teammate's, so starting stays possible but never reads as free
     if( !aLock.is_locked && !aLock.known )
-        return { { KIND::START, _( "Start Editing (claims not read yet)" ), true, wxEmptyString, MDW_LOCK_INFO() } };
+        return { { KIND::START, _( "Start Editing (claims not loaded yet)" ), true, wxEmptyString, MDW_LOCK_INFO() } };
 
     if( !aLock.is_locked )
         return { { KIND::START, _( "Start Editing" ), true, wxEmptyString, MDW_LOCK_INFO() } };

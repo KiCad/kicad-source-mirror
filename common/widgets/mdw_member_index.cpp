@@ -275,7 +275,7 @@ std::optional<MDW_PART_FACTS> MdwListedFacts( const MDW_LIBRARY_LISTING& aListin
     if( !aListing.members )
     {
         facts.statuses.push_back( kiapi::mdw::PPS_UNVERIFIED );
-        facts.message = _( "Its library's listing has not arrived" );
+        facts.message = _( "Its library is not loaded yet" );
         return facts;
     }
 
@@ -301,7 +301,7 @@ std::optional<MDW_PART_FACTS> MdwListedFacts( const MDW_LIBRARY_LISTING& aListin
     const MDW_MEMBER_VERDICT verdict = MdwWeighMember( views, aDigest.utf8_string() );
 
     if( aDigest.IsEmpty() && verdict.statuses.front() == kiapi::mdw::PPS_UNKNOWN )
-        facts.message = _( "The placed part carries no content digest" );
+        facts.message = _( "The placed part has no content fingerprint, so it cannot be compared" );
 
     if( !releases.empty() )
         facts.latest_revision_label = releases.back().label;
@@ -338,7 +338,7 @@ std::optional<MDW_PART_FACTS> MdwListedLatestFacts( const MDW_LIBRARY_LISTING& a
     if( facts && digest.IsEmpty() && aListing.members && aListing.members->count( aName )
         && !aListing.members->at( aName ).member.releases.empty() )
     {
-        facts->message = _( "The newest release carries no content digest" );
+        facts->message = _( "The newest release has no content fingerprint, so it cannot be compared" );
     }
 
     return facts;

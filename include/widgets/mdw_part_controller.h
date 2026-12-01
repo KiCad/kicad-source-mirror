@@ -152,8 +152,9 @@ struct KICOMMON_API MDW_RELEASE_PROMPT
 };
 
 /**
- * What aFacts say of a footprint a symbol names, as the tail of "<symbol> uses the footprint <id>". A footprint
- * absent from aFacts' listing is missing when its file is not there either, and only not checked in when it is.
+ * What aFacts say of a footprint a symbol names, as a sentence following "<symbol> uses the footprint <id>.". A
+ * footprint absent from aFacts' listing is missing when its file is not there either, and only not checked in when
+ * it is.
  */
 KICOMMON_API wxString MdwFootprintFactText( const MDW_PART_FACTS& aFacts, bool aExists );
 

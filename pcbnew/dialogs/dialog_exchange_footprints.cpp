@@ -75,7 +75,7 @@ static wxString formatRevisionChange( const LIB_ID& aId, const FOOTPRINT& aPlace
         return wxEmptyString;
 
     if( !listing.members )
-        return _( " [release state not checked yet]" );
+        return _( "[release state not checked yet]" );
 
     std::optional<MDW_PART_FACTS> library = MdwListedFacts( listing, name, KICAD_DIFF::FootprintDigest( aLibrary ) );
     std::optional<MDW_PART_FACTS> placed = MdwListedFacts( listing, name, KICAD_DIFF::FootprintDigest( aPlaced ) );
@@ -84,10 +84,10 @@ static wxString formatRevisionChange( const LIB_ID& aId, const FOOTPRINT& aPlace
         return wxEmptyString;
 
     if( library->statuses.front() == kiapi::mdw::PPS_NEVER_RELEASED )
-        return _( " [library copy never released]" );
+        return _( "[library copy never released]" );
 
     if( library->statuses.front() == kiapi::mdw::PPS_DIFFERS )
-        return wxString::Format( _( " [library copy differs from Rev %s]" ), library->latest_revision_label );
+        return wxString::Format( _( "[library copy differs from Rev %s]" ), library->latest_revision_label );
 
     const wxString& to = library->matched_revision_label;
     wxString        usable;
@@ -97,12 +97,12 @@ static wxString formatRevisionChange( const LIB_ID& aId, const FOOTPRINT& aPlace
 
     // The old revision is known only when the placed content matches one of the releases
     if( placed->matched_revision_id.IsEmpty() )
-        return wxString::Format( _( " [now Rev %s%s]" ), to, usable );
+        return wxString::Format( _( "[now Rev %s%s]" ), to, usable );
 
     if( placed->matched_revision_label == to )
         return wxEmptyString;
 
-    return wxString::Format( _( " [Rev %s \u2192 Rev %s%s]" ), placed->matched_revision_label, to, usable );
+    return wxString::Format( _( "[Rev %s \u2192 Rev %s%s]" ), placed->matched_revision_label, to, usable );
 }
 
 
@@ -502,6 +502,9 @@ void DIALOG_EXCHANGE_FOOTPRINTS::processFootprint( FOOTPRINT* aFootprint, const 
     PAD_CHANGE_SUMMARY padChanges = m_updateMode ? ComparePads( *aFootprint, *newFootprint ) : PAD_CHANGE_SUMMARY();
     wxString           revision =
             m_updateMode ? formatRevisionChange( oldFPID, *aFootprint, *newFootprint ) : wxString();
+
+    if( !revision.IsEmpty() )
+        revision.Prepend( wxS( " " ) );
 
     m_parent->GetBoard()->ExchangeFootprint( aFootprint, newFootprint, m_commit,
                                              m_parent->GetPcbNewSettings()->m_FlipDirection,

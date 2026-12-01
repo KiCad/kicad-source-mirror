@@ -78,9 +78,9 @@ BOOST_AUTO_TEST_CASE( UnknownClaimNeverReadsFree )
     BOOST_CHECK_NE( actions[0].label, MdwClaimActions( MDW_LOCK_INFO() )[0].label );
     BOOST_CHECK( !MdwClaimLabel( unread, wxDateTime::Now() ).IsEmpty() );
     BOOST_CHECK(
-            MdwClaimCommitWarning( unread, wxS( "amp-board.kicad_sch" ), false ).Contains( wxS( "not been read" ) ) );
+            MdwClaimCommitWarning( unread, wxS( "amp-board.kicad_sch" ), false ).Contains( wxS( "not loaded yet" ) ) );
     BOOST_CHECK( MdwClaimCommitWarning( unread, wxS( "amp-board.kicad_sch" ), false, 3 )
-                         .Contains( wxS( "3 of these files have not" ) ) );
+                         .Contains( wxS( "3 of these files are not" ) ) );
 }
 
 

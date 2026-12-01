@@ -110,7 +110,7 @@ BOOST_AUTO_TEST_CASE( HeldPartsAreNeitherReleasedNorStopped )
     BOOST_CHECK_EQUAL( tally.stopped, 2 );
 
     BOOST_CHECK_EQUAL( MdwReleaseSummary( tally ),
-                       wxString( wxS( "1 part released, 1 part failed, 2 parts stopped before release." ) ) );
+                       wxString( wxS( "1 part released. 1 part failed. 2 parts stopped before release." ) ) );
     BOOST_CHECK( MdwReleaseSummary( MdwReleaseTally( rows, rows.size() ) ).IsEmpty() );
 }
 
