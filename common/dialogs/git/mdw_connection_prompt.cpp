@@ -19,7 +19,7 @@
 
 #include <dialogs/git/mdw_connection_prompt.h>
 
-#include <dialog_shim.h>
+#include <dialogs/git/dialog_mdw_sign_in_base.h>
 #include <dialogs/git/git_credentials_prompt.h>
 #include <git/kigit_known_hosts.h>
 #include <git/kigit_platform.h>
@@ -39,6 +39,42 @@ namespace
 // Backends name their fields in English, so the names this form knows are extracted for translation
 [[maybe_unused]] const wxChar* const c_fieldNames[] = { _HKI( "Username" ), _HKI( "Password" ), _HKI( "Passphrase" ),
                                                         _HKI( "Login" ), _HKI( "API key" ) };
+
+
+/// The sign-in form, whose field labels the backend may name
+class DIALOG_MDW_SIGN_IN : public DIALOG_MDW_SIGN_IN_BASE
+{
+public:
+    DIALOG_MDW_SIGN_IN( wxWindow* aParent, const wxString& aIntro, const MDW_RESULT& aReason,
+                        const wxString& aUsernameLabel, const wxString& aPasswordLabel, const wxString& aUsername ) :
+            DIALOG_MDW_SIGN_IN_BASE( aParent )
+    {
+        m_intro->SetLabel( aIntro );
+        m_usernameLabel->SetLabel( aUsernameLabel );
+        m_passwordLabel->SetLabel( aPasswordLabel );
+        m_usernameCtrl->SetValue( aUsername );
+
+        if( !aReason.IsOk() )
+        {
+            m_reason->SetLabel( MdwErrorMessage( aReason ) );
+            m_reason->SetToolTip( MdwErrorText( aReason ) );
+            m_reason->Wrap( FromDIP( 340 ) );
+            m_reason->Show();
+        }
+
+        // The title-keyed dialog state is shared across realms and would store the typed password
+        OptOut( this );
+        SetupStandardButtons( { { wxID_OK, _( "Sign In" ) } } );
+        m_sdbSizerOK->SetDefault();
+
+        finishDialogSettings();
+        SetInitialFocus( m_usernameCtrl->IsEmpty() ? static_cast<wxWindow*>( m_usernameCtrl )
+                                                   : static_cast<wxWindow*>( m_passwordCtrl ) );
+    }
+
+    wxString GetUsername() const { return m_usernameCtrl->GetValue(); }
+    wxString GetPassword() const { return m_passwordCtrl->GetValue(); }
+};
 
 
 /// The username and password the user typed into the form aStatus names, or none when they cancelled
@@ -64,23 +100,8 @@ std::optional<MDW_TYPED_CREDENTIALS> askCredentials( wxWindow* aParent, const MD
         return aDefault;
     };
 
-    DIALOG_SHIM dlg( aParent, wxID_ANY, _( "Sign In" ) );
-    wxBoxSizer* sizer = new wxBoxSizer( wxVERTICAL );
-    wxString    intro = aStatus.realm.IsEmpty() ? _( "Sign in to the workspace server." )
-                                                : wxString::Format( _( "Sign in to %s." ), aStatus.realm );
-
-    sizer->Add( new wxStaticText( &dlg, wxID_ANY, intro ), 0, wxALL, 10 );
-
-    if( !aStatus.reason.IsOk() )
-    {
-        wxStaticText* reason = new wxStaticText( &dlg, wxID_ANY, MdwErrorMessage( aStatus.reason ) );
-
-        reason->SetToolTip( MdwErrorText( aStatus.reason ) );
-        sizer->Add( reason, 0, wxLEFT | wxRIGHT, 10 );
-    }
-
-    wxFlexGridSizer* grid = new wxFlexGridSizer( 2, 5, 5 );
-    grid->AddGrowableCol( 1 );
+    wxString intro = aStatus.realm.IsEmpty() ? _( "Sign in to the workspace server." )
+                                             : wxString::Format( _( "Sign in to %s." ), aStatus.realm );
 
     wxString hint = challenge ? challenge->username_hint : wxString();
 
@@ -90,30 +111,8 @@ std::optional<MDW_TYPED_CREDENTIALS> askCredentials( wxWindow* aParent, const MD
     if( hint.IsEmpty() )
         hint = aStatus.account.user_id;
 
-    wxTextCtrl* username = new wxTextCtrl( &dlg, wxID_ANY, hint, wxDefaultPosition, wxSize( dlg.FromDIP( 260 ), -1 ) );
-    wxTextCtrl* password =
-            new wxTextCtrl( &dlg, wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize, wxTE_PASSWORD );
-
-    grid->Add( new wxStaticText( &dlg, wxID_ANY, label( wxS( "username" ), _( "Username:" ) ) ), 0,
-               wxALIGN_CENTER_VERTICAL );
-    grid->Add( username, 1, wxEXPAND );
-    grid->Add( new wxStaticText( &dlg, wxID_ANY, label( wxS( "password" ), _( "Password:" ) ) ), 0,
-               wxALIGN_CENTER_VERTICAL );
-    grid->Add( password, 1, wxEXPAND );
-    sizer->Add( grid, 0, wxALL | wxEXPAND, 10 );
-
-    wxStdDialogButtonSizer* buttons = new wxStdDialogButtonSizer();
-    wxButton*               ok = new wxButton( &dlg, wxID_OK, _( "Sign In" ) );
-    ok->SetDefault();
-    buttons->AddButton( ok );
-    buttons->AddButton( new wxButton( &dlg, wxID_CANCEL ) );
-    buttons->Realize();
-    sizer->Add( buttons, 0, wxALL | wxEXPAND, 10 );
-
-    // The title-keyed dialog state is shared across realms and would store the typed password
-    dlg.OptOut( &dlg );
-    dlg.SetSizerAndFit( sizer );
-    dlg.SetInitialFocus( username->IsEmpty() ? username : password );
+    DIALOG_MDW_SIGN_IN dlg( aParent, intro, aStatus.reason, label( wxS( "username" ), _( "Username:" ) ),
+                            label( wxS( "password" ), _( "Password:" ) ), hint );
 
     wxWeakRef<wxWindow> parent( aParent );
 
@@ -122,8 +121,8 @@ std::optional<MDW_TYPED_CREDENTIALS> askCredentials( wxWindow* aParent, const MD
         return std::nullopt;
 
     MDW_TYPED_CREDENTIALS credentials;
-    credentials.fields[wxS( "username" )] = username->GetValue();
-    credentials.fields[wxS( "password" )] = password->GetValue();
+    credentials.fields[wxS( "username" )] = dlg.GetUsername();
+    credentials.fields[wxS( "password" )] = dlg.GetPassword();
     return credentials;
 }
 

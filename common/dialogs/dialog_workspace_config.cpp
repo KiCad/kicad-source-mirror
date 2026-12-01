@@ -65,124 +65,15 @@
 DIALOG_WORKSPACE_CONFIG::DIALOG_WORKSPACE_CONFIG( wxWindow* aParent, const wxString& aProjectPath,
                                                   const MDW_PROJECT_BINDING& aBinding, const wxString& aUsername,
                                                   const wxString& aSSHKey ) :
-        DIALOG_SHIM( aParent, wxID_ANY, _( "Configure Design Workspace" ), wxDefaultPosition,
-                     wxDefaultSize, wxDEFAULT_DIALOG_STYLE | wxRESIZE_BORDER ),
+        DIALOG_WORKSPACE_CONFIG_BASE( aParent ),
         m_projectPath( aProjectPath ),
         m_binding( aBinding ),
         m_username( aUsername )
 {
-    const int margin = FromDIP( KIUI::GetStdMargin() );
-    const int dlgMargin = 2 * margin;
-
-    wxBoxSizer* topSizer = new wxBoxSizer( wxVERTICAL );
-
-    wxFlexGridSizer* grid = nullptr;
-
-    auto newGrid =
-            [&]()
-            {
-                grid = new wxFlexGridSizer( 0, 2, margin, dlgMargin );
-                grid->AddGrowableCol( 1 );
-                grid->SetFlexibleDirection( wxHORIZONTAL );
-                return grid;
-            };
-
-    auto addRow =
-            [&]( const wxString& aLabel, wxWindow* aControl ) -> wxStaticText*
-            {
-                wxStaticText* label = new wxStaticText( this, wxID_ANY, aLabel );
-
-                grid->Add( label, 0, wxALIGN_CENTER_VERTICAL );
-                grid->Add( aControl, 1, wxEXPAND );
-                return label;
-            };
-
-    topSizer->Add( newGrid(), 0, wxEXPAND | wxALL, dlgMargin );
-
-    // The one row every backend shows, so the width holds when the binding rows hide
-    m_backendChoice = new wxChoice( this, wxID_ANY );
-    m_backendChoice->SetMinSize( FromDIP( wxSize( 360, -1 ) ) );
-    addRow( _( "Backend:" ), m_backendChoice );
-
-    m_workspaceIdCtrl = new wxTextCtrl( this, wxID_ANY );
-    m_workspaceIdLabel = addRow( _( "Workspace ID:" ), m_workspaceIdCtrl );
-
-    m_bindingCtrl = new wxTextCtrl( this, wxID_ANY );
-    m_bindingLabel = addRow( _( "Binding:" ), m_bindingCtrl );
-
-    m_noFieldsNote = new wxStaticText( this, wxID_ANY, wxEmptyString );
-    topSizer->Add( m_noFieldsNote, 0, wxEXPAND | wxLEFT | wxRIGHT | wxBOTTOM, dlgMargin );
-
-    topSizer->Add( new wxStaticText( this, wxID_ANY, _( "Authentication" ) ), 0, wxLEFT | wxRIGHT, dlgMargin );
-    topSizer->AddSpacer( margin );
-    topSizer->Add( new wxStaticLine( this ), 0, wxEXPAND | wxLEFT | wxRIGHT, dlgMargin );
-    topSizer->Add( newGrid(), 0, wxEXPAND | wxALL, dlgMargin );
-
     // Unticked leaves the choice to the SSH agent and the default keys, as the git remote dialog does
-    m_sshKeyCheck = new wxCheckBox( this, wxID_ANY, _( "SSH private key:" ) );
     m_sshKeyCheck->SetValue( !aSSHKey.IsEmpty() );
-    m_sshKeyPicker = new wxFilePickerCtrl( this, wxID_ANY, aSSHKey, _( "Select SSH private key file" ),
-                                           wxFileSelectorDefaultWildcardStr, wxDefaultPosition, wxDefaultSize,
-                                           wxFLP_DEFAULT_STYLE | wxFLP_FILE_MUST_EXIST | wxFLP_OPEN );
+    m_sshKeyPicker->SetPath( aSSHKey );
     m_sshKeyPicker->SetInitialDirectory( KIGIT::SSHKeyFolder() );
-    grid->Add( m_sshKeyCheck, 0, wxALIGN_CENTER_VERTICAL );
-    grid->Add( m_sshKeyPicker, 1, wxEXPAND );
-
-    m_usernameCtrl = new wxTextCtrl( this, wxID_ANY );
-    addRow( _( "Username:" ), m_usernameCtrl );
-
-    m_passwordCtrl = new wxTextCtrl( this, wxID_ANY, wxEmptyString, wxDefaultPosition,
-                                     wxDefaultSize, wxTE_PASSWORD );
-    m_passwordLabel = addRow( _( "Password or token:" ), m_passwordCtrl );
-
-    wxBoxSizer* testRow = new wxBoxSizer( wxHORIZONTAL );
-    wxButton*   testButton = new wxButton( this, wxID_ANY, _( "Test Connection" ) );
-
-    m_findProduct = new wxButton( this, wxID_ANY, _( "Find Product..." ) );
-    m_findProduct->SetToolTip( _( "List the products this server offers, once the connection test passes" ) );
-    testRow->Add( testButton, 0, wxRIGHT, margin );
-    testRow->Add( m_findProduct, 0 );
-    topSizer->Add( testRow, 0, wxLEFT | wxRIGHT | wxBOTTOM, dlgMargin );
-
-    // A row of its own, so a long result wraps instead of running off the dialog
-    m_statusText = new wxStaticText( this, wxID_ANY, wxEmptyString );
-    m_statusText->Hide();
-    topSizer->Add( m_statusText, 0, wxEXPAND | wxLEFT | wxRIGHT | wxBOTTOM, dlgMargin );
-
-    topSizer->Add( new wxStaticLine( this ), 0, wxEXPAND | wxLEFT | wxRIGHT, dlgMargin );
-
-    wxStdDialogButtonSizer* buttons = new wxStdDialogButtonSizer();
-    buttons->AddButton( new wxButton( this, wxID_OK ) );
-    buttons->AddButton( new wxButton( this, wxID_CANCEL ) );
-    buttons->Realize();
-    topSizer->Add( buttons, 0, wxEXPAND | wxALL, dlgMargin );
-
-    SetSizer( topSizer );
-
-    testButton->Bind( wxEVT_BUTTON, &DIALOG_WORKSPACE_CONFIG::onTestConnection, this );
-    m_sshKeyCheck->Bind( wxEVT_CHECKBOX,
-                         [this]( wxCommandEvent& )
-                         {
-                             updateAuthControls();
-                         } );
-    m_findProduct->Bind( wxEVT_BUTTON, &DIALOG_WORKSPACE_CONFIG::onFindProduct, this );
-    m_backendChoice->Bind( wxEVT_CHOICE,
-                           [this]( wxCommandEvent& )
-                           {
-                               dropTested();
-                               updateFields();
-                           } );
-
-    // The tested server is whatever these said, so a passing test no longer stands once they change
-    for( wxTextCtrl* ctrl : { m_workspaceIdCtrl, m_bindingCtrl } )
-    {
-        ctrl->Bind( wxEVT_TEXT,
-                    [this]( wxCommandEvent& aEvent )
-                    {
-                        dropTested();
-                        aEvent.Skip();
-                    } );
-    }
 
     // Saved control state would keep the typed password in the common settings
     OptOut( this );
@@ -193,6 +84,27 @@ DIALOG_WORKSPACE_CONFIG::DIALOG_WORKSPACE_CONFIG( wxWindow* aParent, const wxStr
     // Sized to its content and centred on whichever window opened it, never where it was last left
     resetSize();
     Centre( wxBOTH );
+}
+
+
+void DIALOG_WORKSPACE_CONFIG::OnBackendChoice( wxCommandEvent& aEvent )
+{
+    dropTested();
+    updateFields();
+}
+
+
+void DIALOG_WORKSPACE_CONFIG::OnBindingTextChanged( wxCommandEvent& aEvent )
+{
+    // The tested server is whatever these said, so a passing test no longer stands once they change
+    dropTested();
+    aEvent.Skip();
+}
+
+
+void DIALOG_WORKSPACE_CONFIG::OnSSHKeyCheck( wxCommandEvent& aEvent )
+{
+    updateAuthControls();
 }
 
 
@@ -236,7 +148,8 @@ bool DIALOG_WORKSPACE_CONFIG::reportUnusableKey()
     if( key.IsEmpty() || KIGIT::CheckSSHKey( key, error, details, encrypted ) )
         return false;
 
-    SetWrappedStatus( this, m_statusText, error + wxS( ". " ) + details );
+    // The key checks word their reasons as headings, so each gets a line rather than punctuation
+    SetWrappedStatus( this, m_statusText, error + wxS( "\n" ) + details );
     return true;
 }
 
@@ -380,15 +293,10 @@ void DIALOG_WORKSPACE_CONFIG::updateFields()
 
     wxString note;
 
-    if( backend && backend->binding_fields && backend->binding_fields->empty() )
+    if( gitRemote && backend->binding_fields && backend->binding_fields->empty() )
     {
-        note = _( "This backend needs no more details." );
-
-        if( gitRemote )
-        {
-            note = url.IsEmpty() ? _( "Uses this project's git remote, which is not set yet." )
-                                 : wxString::Format( _( "Uses this project's git remote: %s (%s)" ), name, url );
-        }
+        note = url.IsEmpty() ? _( "This project has no git remote yet." )
+                             : wxString::Format( _( "Remote: %s (%s)" ), name, url );
     }
 
     SetWrappedStatus( this, m_noFieldsNote, note );
@@ -462,7 +370,7 @@ bool DIALOG_WORKSPACE_CONFIG::TransferDataFromWindow()
 }
 
 
-void DIALOG_WORKSPACE_CONFIG::onTestConnection( wxCommandEvent& aEvent )
+void DIALOG_WORKSPACE_CONFIG::OnTestConnection( wxCommandEvent& aEvent )
 {
     MDW_PROJECT_BINDING binding = collectBinding();
 
@@ -486,7 +394,7 @@ void DIALOG_WORKSPACE_CONFIG::onTestConnection( wxCommandEvent& aEvent )
 }
 
 
-void DIALOG_WORKSPACE_CONFIG::onFindProduct( wxCommandEvent& aEvent )
+void DIALOG_WORKSPACE_CONFIG::OnFindProduct( wxCommandEvent& aEvent )
 {
     if( !m_tested )
         return;

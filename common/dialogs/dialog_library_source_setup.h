@@ -24,7 +24,7 @@
 #ifndef DIALOG_LIBRARY_SOURCE_SETUP_H
 #define DIALOG_LIBRARY_SOURCE_SETUP_H
 
-#include <dialog_shim.h>
+#include <dialogs/dialog_library_source_setup_base.h>
 #include <libraries/library_table.h>
 #include <mdw/client/mdw_library_sources.h>
 #include <mdw/client/mdw_op.h>
@@ -49,10 +49,8 @@ class KIWAY;
 class MDW_SESSION;
 struct MDW_PART_TARGET;
 class PROJECT;
-class wxChoice;
 class wxDialog;
 class wxStaticText;
-class wxTextCtrl;
 
 
 /**
@@ -60,7 +58,7 @@ class wxTextCtrl;
  * credentials. On OK the source is in the registry, or was already, and its credentials are stored; nothing
  * is synced yet.
  */
-class DIALOG_LIBRARY_SOURCE_SETUP : public DIALOG_SHIM
+class DIALOG_LIBRARY_SOURCE_SETUP : public DIALOG_LIBRARY_SOURCE_SETUP_BASE
 {
 public:
     /// Returns why the source was not set up, or empty when it was. The bool is whether OK added it.
@@ -84,7 +82,8 @@ private:
     bool TransferDataToWindow() override;
     bool TransferDataFromWindow() override;
 
-    void onTestConnection( wxCommandEvent& aEvent );
+    void OnTestConnection( wxCommandEvent& aEvent ) override;
+    void OnLocatorKillFocus( wxFocusEvent& aEvent ) override;
 
     MDW_LIBRARY_SOURCE_CONFIG collectSource() const;
 
@@ -99,14 +98,6 @@ private:
     std::vector<MDW_LIBRARY_REQUIREMENT>   m_projectNeeds;
     SET_UP                                 m_setUp;
     MDW_LIBRARY_SOURCE_CONFIG              m_source;
-
-    wxChoice*     m_backendChoice;
-    wxTextCtrl*   m_locatorCtrl;
-    wxTextCtrl*   m_nameCtrl;
-    wxTextCtrl*   m_prefixCtrl;
-    wxTextCtrl*   m_usernameCtrl;
-    wxTextCtrl*   m_passwordCtrl;
-    wxStaticText* m_statusText;
 
     std::vector<wxString> m_backendIds; ///< Parallel to m_backendChoice entries
 };

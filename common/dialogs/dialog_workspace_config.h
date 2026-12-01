@@ -24,7 +24,7 @@
 #ifndef DIALOG_WORKSPACE_CONFIG_H
 #define DIALOG_WORKSPACE_CONFIG_H
 
-#include <dialog_shim.h>
+#include <dialogs/dialog_workspace_config_base.h>
 #include <git/kigit_remote_url.h>
 #include <mdw/client/mdw_client_types.h>
 #include <mdw/client/mdw_library_sources.h>
@@ -37,19 +37,13 @@
 
 class MDW_SESSION;
 class PROJECT;
-class wxButton;
-class wxCheckBox;
-class wxChoice;
-class wxFilePickerCtrl;
-class wxTextCtrl;
-class wxStaticText;
 
 
 /**
  * Bind the active project to a Design Workspace backend, with its workspace, binding blob and credentials. OK
  * returns the binding for the caller to save in the project file.
  */
-class DIALOG_WORKSPACE_CONFIG : public DIALOG_SHIM
+class DIALOG_WORKSPACE_CONFIG : public DIALOG_WORKSPACE_CONFIG_BASE
 {
 public:
     /**
@@ -73,8 +67,11 @@ private:
     bool TransferDataToWindow() override;
     bool TransferDataFromWindow() override;
 
-    void onTestConnection( wxCommandEvent& aEvent );
-    void onFindProduct( wxCommandEvent& aEvent );
+    void OnBackendChoice( wxCommandEvent& aEvent ) override;
+    void OnBindingTextChanged( wxCommandEvent& aEvent ) override;
+    void OnSSHKeyCheck( wxCommandEvent& aEvent ) override;
+    void OnTestConnection( wxCommandEvent& aEvent ) override;
+    void OnFindProduct( wxCommandEvent& aEvent ) override;
 
     /// Stop the backend a passing test left running, since what it was tested with may have changed
     void dropTested();
@@ -97,20 +94,6 @@ private:
     MDW_PROJECT_BINDING m_binding;
     MDW_PROJECT_BINDING m_result;
     wxString            m_username;
-
-    wxChoice*         m_backendChoice;
-    wxTextCtrl*       m_workspaceIdCtrl;
-    wxTextCtrl*       m_bindingCtrl;
-    wxCheckBox*       m_sshKeyCheck;
-    wxFilePickerCtrl* m_sshKeyPicker;
-    wxTextCtrl*       m_usernameCtrl;
-    wxTextCtrl*       m_passwordCtrl;
-    wxStaticText*     m_passwordLabel;
-    wxStaticText*     m_statusText;
-    wxStaticText*     m_workspaceIdLabel;
-    wxStaticText*     m_bindingLabel;
-    wxStaticText*     m_noFieldsNote;
-    wxButton*         m_findProduct;
 
     /// The transport of the project's git remote when the backend signs in through it, else none
     std::optional<KIGIT::GIT_CONN_TYPE> m_remoteType;

@@ -70,77 +70,11 @@ DIALOG_LIBRARY_SOURCE_SETUP::DIALOG_LIBRARY_SOURCE_SETUP( wxWindow*             
                                                           const std::optional<MDW_LIBRARY_REQUIREMENT>& aRequirement,
                                                           const std::vector<MDW_LIBRARY_REQUIREMENT>&   aProjectNeeds,
                                                           SET_UP                                        aSetUp ) :
-        DIALOG_SHIM( aParent, wxID_ANY, _( "Set Up Team Library" ), wxDefaultPosition, wxDefaultSize,
-                     wxDEFAULT_DIALOG_STYLE | wxRESIZE_BORDER ),
+        DIALOG_LIBRARY_SOURCE_SETUP_BASE( aParent ),
         m_requirement( aRequirement ),
         m_projectNeeds( aProjectNeeds ),
         m_setUp( std::move( aSetUp ) )
 {
-    const int margin = FromDIP( KIUI::GetStdMargin() );
-    const int dlgMargin = 2 * margin;
-
-    wxBoxSizer*      topSizer = new wxBoxSizer( wxVERTICAL );
-    wxFlexGridSizer* grid = new wxFlexGridSizer( 0, 2, margin, dlgMargin );
-    grid->AddGrowableCol( 1 );
-    grid->SetFlexibleDirection( wxHORIZONTAL );
-
-    auto addRow = [&]( const wxString& aLabel, wxWindow* aControl )
-    {
-        grid->Add( new wxStaticText( this, wxID_ANY, aLabel ), 0, wxALIGN_CENTER_VERTICAL );
-        grid->Add( aControl, 1, wxEXPAND );
-    };
-
-    m_backendChoice = new wxChoice( this, wxID_ANY );
-    addRow( _( "Backend:" ), m_backendChoice );
-
-    m_locatorCtrl = new wxTextCtrl( this, wxID_ANY );
-    m_locatorCtrl->SetMinSize( FromDIP( wxSize( 360, -1 ) ) );
-    addRow( _( "Location:" ), m_locatorCtrl );
-
-    m_nameCtrl = new wxTextCtrl( this, wxID_ANY );
-    addRow( _( "Name:" ), m_nameCtrl );
-
-    m_prefixCtrl = new wxTextCtrl( this, wxID_ANY );
-    addRow( _( "Nickname prefix:" ), m_prefixCtrl );
-
-    m_usernameCtrl = new wxTextCtrl( this, wxID_ANY );
-    addRow( _( "Username:" ), m_usernameCtrl );
-
-    m_passwordCtrl = new wxTextCtrl( this, wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize, wxTE_PASSWORD );
-    addRow( _( "Password:" ), m_passwordCtrl );
-
-    topSizer->Add( grid, 0, wxEXPAND | wxALL, dlgMargin );
-
-    wxButton* testButton = new wxButton( this, wxID_ANY, _( "Test Connection" ) );
-    topSizer->Add( testButton, 0, wxLEFT | wxRIGHT | wxBOTTOM, dlgMargin );
-
-    // A row of its own, so a long result wraps instead of running off the dialog
-    m_statusText = new wxStaticText( this, wxID_ANY, wxEmptyString );
-    topSizer->Add( m_statusText, 0, wxEXPAND | wxLEFT | wxRIGHT | wxBOTTOM, dlgMargin );
-
-    topSizer->Add( new wxStaticLine( this ), 0, wxEXPAND | wxLEFT | wxRIGHT, dlgMargin );
-
-    wxStdDialogButtonSizer* buttons = new wxStdDialogButtonSizer();
-    buttons->AddButton( new wxButton( this, wxID_OK ) );
-    buttons->AddButton( new wxButton( this, wxID_CANCEL ) );
-    buttons->Realize();
-    topSizer->Add( buttons, 0, wxEXPAND | wxALL, dlgMargin );
-
-    SetSizer( topSizer );
-
-    testButton->Bind( wxEVT_BUTTON, &DIALOG_LIBRARY_SOURCE_SETUP::onTestConnection, this );
-
-    m_locatorCtrl->Bind( wxEVT_KILL_FOCUS,
-                         [this]( wxFocusEvent& aEvent )
-                         {
-                             if( m_nameCtrl->IsEmpty() )
-                                 m_nameCtrl->SetValue( MDW_LIBRARY_SOURCES::DefaultName( collectSource().locator ) );
-
-                             PrefillCredentials( MDW_SETUP::Realm( wxEmptyString, collectSource().locator ),
-                                                 wxEmptyString, m_usernameCtrl, m_passwordCtrl );
-                             aEvent.Skip();
-                         } );
-
     // Saved control state would keep the typed password in the common settings
     OptOut( this );
 
@@ -150,6 +84,17 @@ DIALOG_LIBRARY_SOURCE_SETUP::DIALOG_LIBRARY_SOURCE_SETUP( wxWindow*             
     // Sized to its content and centred on whichever window opened it, never where it was last left
     resetSize();
     Centre( wxBOTH );
+}
+
+
+void DIALOG_LIBRARY_SOURCE_SETUP::OnLocatorKillFocus( wxFocusEvent& aEvent )
+{
+    if( m_nameCtrl->IsEmpty() )
+        m_nameCtrl->SetValue( MDW_LIBRARY_SOURCES::DefaultName( collectSource().locator ) );
+
+    PrefillCredentials( MDW_SETUP::Realm( wxEmptyString, collectSource().locator ), wxEmptyString, m_usernameCtrl,
+                        m_passwordCtrl );
+    aEvent.Skip();
 }
 
 
@@ -347,7 +292,7 @@ bool DIALOG_LIBRARY_SOURCE_SETUP::TransferDataFromWindow()
 }
 
 
-void DIALOG_LIBRARY_SOURCE_SETUP::onTestConnection( wxCommandEvent& aEvent )
+void DIALOG_LIBRARY_SOURCE_SETUP::OnTestConnection( wxCommandEvent& aEvent )
 {
     MDW_LIBRARY_SOURCE_CONFIG source = collectSource();
 
@@ -978,7 +923,8 @@ wxString syncOutcome( const MDW_LIBRARY_SOURCE_CONFIG& aSource, const MDW_LIBRAR
         return wxString::Format( _( "%s: not updated. %s" ), aSource.name, MdwErrorText( aSync.result ) );
 
     if( !aSync.conflicts.empty() )
-        return wxString::Format( _( "%s: not updated, changes not checked in conflict with the latest version." ),
+        return wxString::Format( _( "%s: not updated. Local changes that are not checked in conflict with the latest "
+                                    "version." ),
                                  aSource.name );
 
     auto count = [&]( MDW_LIBRARY_TYPE aType )
@@ -1237,7 +1183,7 @@ MDW_RESULT updateLibrarySources( wxWindow* aParent, KIWAY& aKiway, PROJECT* aPro
             wxString why = MdwErrorText( sync.result );
 
             if( !sync.conflicts.empty() )
-                why = _( "Changes not checked in conflict with the latest version." );
+                why = _( "Local changes that are not checked in conflict with the latest version." );
 
             DisplayErrorMessage(
                     aParent, wxString::Format( _( "The libraries of '%s' could not be fetched." ), source.name ), why );
@@ -1321,7 +1267,8 @@ std::optional<SET_UP_FAILURE> fetchSource( wxWindow* aParent, KIWAY& aKiway, PRO
         if( sync.result.IsOk() && !sync.conflicts.empty() )
         {
             sync.result = MDW_RESULT::Fail( MDW_ERROR_CODE::VERSION_CONFLICT,
-                                            _( "Changes not checked in conflict with the latest version." ) );
+                                            _( "Local changes that are not checked in conflict with the latest "
+                                               "version." ) );
         }
 
         if( sync.result.IsOk() )
@@ -1620,7 +1567,7 @@ MDW_OVERWRITE_ANSWER SettleOverwrittenPart( wxWindow* aParent, KIWAY& aKiway, PR
     {
         DisplayErrorMessage( aParent,
                              wxString::Format( _( "%s was saved over a newer version in the team library and could "
-                                                  "not be settled with it, so it was not released." ),
+                                                  "not be merged with it. It was not released." ),
                                                member.name ),
                              aWhy );
         return MDW_OVERWRITE_ANSWER::CANCELLED;
