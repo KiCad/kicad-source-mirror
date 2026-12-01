@@ -1632,7 +1632,7 @@ void PANEL_GIT_WORKSPACE::showActions( const std::vector<WORKSPACE_ACTION>& aAct
         wxString                tip = action.reason;
 
         if( tip.IsEmpty() && action.id == WORKSPACE_ACTION::ID::EDITING )
-            tip = _( "Signals editing intent to teammates; others can still edit." );
+            tip = _( "Tells teammates you are editing. They can still edit." );
 
         // A holder's name may hold an ampersand, which a label would read as a mnemonic marker
         m_actionButtons[ii].first = action;
@@ -1960,7 +1960,7 @@ void PANEL_GIT_WORKSPACE::onChangeState()
     // A read started while the questions were up can still deny the change
     if( m_permissionsReading )
     {
-        MdwReportFailure( this, failed, _( "Its permission is still being read. Try again in a moment." ) );
+        MdwReportFailure( this, failed, _( "Its permissions are still loading. Try again in a moment." ) );
         return;
     }
 

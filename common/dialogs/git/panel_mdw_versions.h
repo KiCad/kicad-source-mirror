@@ -21,6 +21,7 @@
 #ifndef PANEL_MDW_VERSIONS_H
 #define PANEL_MDW_VERSIONS_H
 
+#include <dialogs/git/panel_mdw_versions_base.h>
 #include <dialogs/git/workspace_item_files.h>
 #include <mdw/client/mdw_client_types.h>
 #include <mdw/client/mdw_compare_doc.h>
@@ -44,11 +45,7 @@ class EDA_BASE_FRAME;
 class GIT_DIFF_WORKSPACE;
 class GIT_FILE_DIFF_AREA;
 class MDW_SOURCE;
-class wxButton;
-class wxListCtrl;
 class wxListEvent;
-class wxSplitterWindow;
-class wxStaticText;
 
 
 /**
@@ -56,7 +53,7 @@ class wxStaticText;
  * button that writes one to a file. It reads them from an MDW_SOURCE, so a design in the workspace and a part in a
  * library list and download the same way.
  */
-class PANEL_MDW_VERSIONS : public wxPanel
+class PANEL_MDW_VERSIONS : public PANEL_MDW_VERSIONS_BASE
 {
 public:
     PANEL_MDW_VERSIONS( wxWindow* aParent, wxWindowID aId = wxID_ANY, const wxPoint& aPos = wxDefaultPosition,
@@ -203,12 +200,7 @@ private:
     /// Put aSide at its path, then call aDone with the status
     MDW_OP fetch( const SIDE& aSide, std::function<void( const MDW_RESULT& )> aDone );
 
-    wxSplitterWindow*   m_splitter;
-    wxListCtrl*         m_list;
     GIT_FILE_DIFF_AREA* m_preview = nullptr;
-    wxButton*           m_compareButton;
-    wxButton*           m_saveCopyButton;
-    wxStaticText*       m_copyStatus;
 
     std::shared_ptr<MDW_SOURCE>         m_source;
     MDW_ITEM_REF                        m_item;

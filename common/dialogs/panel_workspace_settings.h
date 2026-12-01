@@ -24,16 +24,13 @@
 #ifndef PANEL_WORKSPACE_SETTINGS_H
 #define PANEL_WORKSPACE_SETTINGS_H
 
-#include <widgets/resettable_panel.h>
-
-class wxCheckBox;
-class wxChoice;
+#include <dialogs/panel_workspace_settings_base.h>
 
 /**
  * The Preferences > Design Workspace page. Until its enable box is ticked no backend loads and no workspace UI
  * appears.
  */
-class PANEL_WORKSPACE_SETTINGS : public RESETTABLE_PANEL
+class PANEL_WORKSPACE_SETTINGS : public PANEL_WORKSPACE_SETTINGS_BASE
 {
 public:
     PANEL_WORKSPACE_SETTINGS( wxWindow* aParent );
@@ -46,9 +43,6 @@ public:
 
 private:
     void loadBackendChoices();
-
-    wxCheckBox* m_enableIntegration;
-    wxChoice*   m_defaultBackend;
 };
 
 #endif // PANEL_WORKSPACE_SETTINGS_H

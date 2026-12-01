@@ -15,7 +15,7 @@ class PANEL_MDW_VERSIONS;
 #include "widgets/wx_dataviewctrl.h"
 #include "widgets/wx_splitter_window.h"
 #include <wx/string.h>
-#include <wx/textctrl.h>
+#include <wx/srchctrl.h>
 #include <wx/gdicmn.h>
 #include <wx/font.h>
 #include <wx/colour.h>
@@ -41,7 +41,7 @@ class PANEL_GIT_WORKSPACE_BASE : public wxPanel
 	private:
 
 	protected:
-		wxTextCtrl* m_search;
+		wxSearchCtrl* m_search;
 		WX_SPLITTER_WINDOW* m_workspaceSplitter;
 		wxPanel* m_itemListPanel;
 		WX_DATAVIEWCTRL* m_itemsTree;

@@ -27,54 +27,15 @@
 #include <pgm_base.h>
 #include <settings/common_settings.h>
 #include <mdw/client/mdw_library_sources.h>
-#include <widgets/ui_common.h>
 #include <widgets/wx_infobar.h>
 
-#include <wx/checkbox.h>
-#include <wx/choice.h>
-#include <wx/sizer.h>
-#include <wx/stattext.h>
 #include <wx/utils.h>
 #include <wx/intl.h>
 
 
 PANEL_WORKSPACE_SETTINGS::PANEL_WORKSPACE_SETTINGS( wxWindow* aParent ) :
-        RESETTABLE_PANEL( aParent ),
-        m_enableIntegration( nullptr ),
-        m_defaultBackend( nullptr )
+        PANEL_WORKSPACE_SETTINGS_BASE( aParent )
 {
-    const int margin = FromDIP( KIUI::GetStdMargin() );
-    const int panelMargin = 2 * margin;
-
-    wxBoxSizer* topSizer = new wxBoxSizer( wxVERTICAL );
-
-    wxStaticText* intro =
-            new wxStaticText( this, wxID_ANY,
-                              _( "Use your company's team libraries and shared projects. A Design Workspace "
-                                 "connects KiCad to a server such as a Git repository or a PLM system, and shows "
-                                 "its locks, revisions and part lifecycle inside KiCad." ) );
-    intro->Wrap( FromDIP( 640 ) );
-    topSizer->Add( intro, 0, wxALL, panelMargin );
-
-    m_enableIntegration = new wxCheckBox( this, wxID_ANY, _( "Enable workspace integration" ) );
-    m_enableIntegration->SetToolTip( _( "Turning this on adds a Design Workspace line to the Version Control pane "
-                                        "of the project manager. Use it to connect the project or a team library." ) );
-    topSizer->Add( m_enableIntegration, 0, wxLEFT | wxRIGHT, panelMargin );
-
-    wxBoxSizer* backendSizer = new wxBoxSizer( wxHORIZONTAL );
-
-    wxStaticText* backendLabel = new wxStaticText( this, wxID_ANY, _( "Default backend:" ) );
-    backendSizer->Add( backendLabel, 0, wxALIGN_CENTER_VERTICAL | wxRIGHT, margin );
-
-    m_defaultBackend = new wxChoice( this, wxID_ANY );
-    m_defaultBackend->SetToolTip( _( "The backend offered first when you connect a project or a team library. "
-                                     "Leave it at (none) to choose each time." ) );
-    backendSizer->Add( m_defaultBackend, 1, wxALIGN_CENTER_VERTICAL, 0 );
-
-    topSizer->Add( backendSizer, 0, wxALL | wxEXPAND, panelMargin );
-
-    SetSizer( topSizer );
-    Layout();
 }
 
 

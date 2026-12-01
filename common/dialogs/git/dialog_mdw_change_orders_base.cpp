@@ -162,8 +162,8 @@ DIALOG_MDW_CHANGE_ORDERS_BASE::DIALOG_MDW_CHANGE_ORDERS_BASE( wxWindow* parent, 
 	bMainSizer->Add( m_notebook, 1, wxEXPAND|wxALL, 5 );
 
 	m_sdbSizer = new wxStdDialogButtonSizer();
-	m_sdbSizerOK = new wxButton( this, wxID_OK );
-	m_sdbSizer->AddButton( m_sdbSizerOK );
+	m_sdbSizerCancel = new wxButton( this, wxID_CANCEL );
+	m_sdbSizer->AddButton( m_sdbSizerCancel );
 	m_sdbSizer->Realize();
 
 	bMainSizer->Add( m_sdbSizer, 0, wxEXPAND|wxALL, 5 );

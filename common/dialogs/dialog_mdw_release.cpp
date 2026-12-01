@@ -77,8 +77,6 @@ void DIALOG_MDW_RELEASE::showNote( const wxString& aOutcome )
 {
     wxArrayString lines = m_notes;
 
-    lines.Add( _( "A release cannot be undone once it starts." ) );
-
     if( !aOutcome.IsEmpty() )
         lines.Add( aOutcome );
 

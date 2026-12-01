@@ -724,6 +724,7 @@ set( COMMON_GIT_DLG_SRCS
     dialogs/git/dialog_mdw_part_history.cpp
     dialogs/git/dialog_mdw_part_history_base.cpp
     dialogs/git/panel_mdw_versions.cpp
+    dialogs/git/panel_mdw_versions_base.cpp
     dialogs/git/panel_git_workspace_base.cpp
     dialogs/git/workspace_tree_model.cpp
     dialogs/git/panel_git_repos.cpp
@@ -805,6 +806,7 @@ set( COMMON_DLG_SRCS
     widgets/mdw_part_actions.cpp
     widgets/mdw_workspace_strip.cpp
     dialogs/panel_workspace_settings.cpp
+    dialogs/panel_workspace_settings_base.cpp
     dialogs/panel_design_block_lib_table_base.cpp
     dialogs/panel_design_block_lib_table.cpp
     dialogs/panel_embedded_files.cpp

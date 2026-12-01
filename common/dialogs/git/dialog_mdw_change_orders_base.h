@@ -56,7 +56,7 @@ class DIALOG_MDW_CHANGE_ORDERS_BASE : public DIALOG_SHIM
 		WX_GRID* m_reviewGrid;
 		wxButton* m_reviewDetails;
 		wxStdDialogButtonSizer* m_sdbSizer;
-		wxButton* m_sdbSizerOK;
+		wxButton* m_sdbSizerCancel;
 
 		// Virtual event handlers, override them in your derived class
 		virtual void OnEcoRetry( wxHyperlinkEvent& event ) { event.Skip(); }

@@ -128,7 +128,7 @@ DIALOG_MDW_CHANGE_ORDERS::DIALOG_MDW_CHANGE_ORDERS( wxWindow* aParent, std::shar
 
     // finishDialogSettings takes the dialog's minimum from its sizer, so the floor goes on the content
     m_notebook->SetMinSize( FromDIP( wxSize( 780, 360 ) ) );
-    SetupStandardButtons();
+    SetupStandardButtons( { { wxID_CANCEL, _( "Close" ) } } );
     finishDialogSettings();
 }
 
@@ -204,7 +204,7 @@ wxString DIALOG_MDW_CHANGE_ORDERS::failureText( const MDW_RESULT& aResult, const
 void DIALOG_MDW_CHANGE_ORDERS::loadEcos()
 {
     m_ecos.clear();
-    m_ecoMessage->SetLabel( _( "Checking change orders…" ) );
+    m_ecoMessage->SetLabel( _( "Checking change orders..." ) );
     m_ecoRetry->Hide();
     m_ecoGrid->ClearRows();
     m_ecoDetails->Disable();
@@ -321,7 +321,7 @@ void DIALOG_MDW_CHANGE_ORDERS::fitColumns( WX_GRID* aGrid )
 void DIALOG_MDW_CHANGE_ORDERS::loadReviews()
 {
     m_reviews.clear();
-    m_reviewStatus->SetLabel( _( "Review: checking…" ) );
+    m_reviewStatus->SetLabel( _( "Review: checking..." ) );
     m_reviewMessage->SetLabel( wxEmptyString );
     m_reviewRetry->Hide();
     m_reviewGrid->ClearRows();

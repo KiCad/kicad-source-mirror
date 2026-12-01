@@ -98,7 +98,7 @@
               <property name="pos"></property>
               <property name="size"></property>
               <property name="subclass">; ; forward_declare</property>
-              <property name="style">wxTAB_TRAVERSAL</property>
+              <property name="window_style">wxTAB_TRAVERSAL</property>
               <object class="wxBoxSizer" expanded="true">
                 <property name="minimum_size"></property>
                 <property name="name">m_ecoPanelSizer</property>
@@ -227,7 +227,6 @@
                     <property name="row_sizes"></property>
                     <property name="rows">0</property>
                     <property name="size"></property>
-                    <property name="style"></property>
                     <property name="subclass">WX_GRID; widgets/wx_grid.h; forward_declare</property>
                     <property name="name">m_ecoGrid</property>
                     <property name="permission">protected</property>
@@ -291,7 +290,7 @@
               <property name="pos"></property>
               <property name="size"></property>
               <property name="subclass">; ; forward_declare</property>
-              <property name="style">wxTAB_TRAVERSAL</property>
+              <property name="window_style">wxTAB_TRAVERSAL</property>
               <object class="wxBoxSizer" expanded="true">
                 <property name="minimum_size"></property>
                 <property name="name">m_reviewPanelSizer</property>
@@ -441,7 +440,6 @@
                     <property name="row_sizes"></property>
                     <property name="rows">0</property>
                     <property name="size"></property>
-                    <property name="style"></property>
                     <property name="subclass">WX_GRID; widgets/wx_grid.h; forward_declare</property>
                     <property name="name">m_reviewGrid</property>
                     <property name="permission">protected</property>
@@ -499,11 +497,11 @@
         <property name="proportion">0</property>
         <object class="wxStdDialogButtonSizer" expanded="true">
           <property name="Apply">0</property>
-          <property name="Cancel">0</property>
+          <property name="Cancel">1</property>
           <property name="ContextHelp">0</property>
           <property name="Help">0</property>
           <property name="No">0</property>
-          <property name="OK">1</property>
+          <property name="OK">0</property>
           <property name="Save">0</property>
           <property name="Yes">0</property>
           <property name="minimum_size"></property>

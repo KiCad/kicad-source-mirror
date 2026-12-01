@@ -99,35 +99,13 @@ void settle( MDW_OP& aOp )
 
 PANEL_MDW_VERSIONS::PANEL_MDW_VERSIONS( wxWindow* aParent, wxWindowID aId, const wxPoint& aPos, const wxSize& aSize,
                                         long aStyle ) :
-        wxPanel( aParent, aId, aPos, aSize, aStyle )
+        PANEL_MDW_VERSIONS_BASE( aParent, aId, aPos, aSize, aStyle )
 {
-    wxBoxSizer*   sizer = new wxBoxSizer( wxVERTICAL );
-    wxStaticText* label = new wxStaticText( this, wxID_ANY, _( "Versions:" ) );
-
     // Holds the list alone until EnablePreview() splits the preview off below it
-    m_splitter =
-            new wxSplitterWindow( this, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxSP_LIVE_UPDATE | wxSP_3DSASH );
     m_splitter->SetMinimumPaneSize( FromDIP( 60 ) );
-    m_list = new wxListCtrl( m_splitter, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxLC_REPORT );
 
     // The list scrolls sideways, so its columns must not set the narrowest the panel may be
     m_list->SetMinSize( wxSize( FromDIP( 240 ), -1 ) );
-    m_splitter->Initialize( m_list );
-    m_copyStatus = new wxStaticText( this, wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize,
-                                    wxST_ELLIPSIZE_MIDDLE | wxST_NO_AUTORESIZE );
-    m_compareButton = new wxButton( this, wxID_ANY, _( "Compare" ) );
-    m_saveCopyButton = new wxButton( this, wxID_ANY, _( "Save Copy..." ) );
-
-    wxBoxSizer* buttons = new wxBoxSizer( wxHORIZONTAL );
-
-    buttons->Add( m_saveCopyButton, 0, wxRIGHT, FromDIP( 8 ) );
-    buttons->Add( m_compareButton, 0 );
-
-    sizer->Add( label, 0, wxBOTTOM, FromDIP( 4 ) );
-    sizer->Add( m_splitter, 1, wxEXPAND );
-    sizer->Add( m_copyStatus, 0, wxEXPAND | wxTOP, FromDIP( 4 ) );
-    sizer->Add( buttons, 0, wxALIGN_RIGHT | wxTOP, FromDIP( 8 ) );
-    SetSizer( sizer );
 
     m_list->AppendColumn( _( "Version" ), wxLIST_FORMAT_LEFT, FromDIP( 80 ) );
     m_list->AppendColumn( _( "Author" ), wxLIST_FORMAT_LEFT, FromDIP( 110 ) );
@@ -140,13 +118,6 @@ PANEL_MDW_VERSIONS::PANEL_MDW_VERSIONS( wxWindow* aParent, wxWindowID aId, const
                       fitMessageColumn();
                       aEvent.Skip();
                   } );
-
-    m_compareButton->SetToolTip( _( "Select a version to compare it with the previous one." ) );
-    m_compareButton->Disable();
-
-    m_saveCopyButton->SetToolTip( _( "Save the selected version to a file." ) );
-    m_saveCopyButton->Disable();
-    m_copyStatus->Hide();
 
     auto selectionChanged = [this]( wxListEvent& )
     {
@@ -237,7 +208,7 @@ void PANEL_MDW_VERSIONS::EnablePreview( EDA_BASE_FRAME* aFrame )
         return;
 
     m_preview = new GIT_FILE_DIFF_AREA( m_splitter, aFrame );
-    m_splitter->SplitHorizontally( m_list, m_preview, FromDIP( 140 ) );
+    m_splitter->SplitHorizontally( m_listPanel, m_preview, FromDIP( 140 ) );
     updatePreview();
 }
 
@@ -532,7 +503,7 @@ void PANEL_MDW_VERSIONS::fillList()
     }
 
     if( m_olderUnread )
-        m_list->InsertItem( m_list->GetItemCount(), _( "Older versions could not be read" ) );
+        m_list->InsertItem( m_list->GetItemCount(), _( "Older versions could not be loaded" ) );
 
     // Rows enough to scroll narrow the list without a size event
     fitMessageColumn();
@@ -848,7 +819,7 @@ void PANEL_MDW_VERSIONS::updatePreview()
 
     if( before.what == MDW_PREVIEW_BEFORE::WHAT::UNREAD )
     {
-        stopPreview( _( "The version before this one has not been read." ) );
+        stopPreview( _( "The version before this one is not loaded yet." ) );
         return;
     }
 
@@ -1044,7 +1015,7 @@ void PANEL_MDW_VERSIONS::onSaveCopy( long aRow )
     const wxString label = MdwVersionSideLabel( shown, revision );
 
     m_copying = true;
-    setCopyStatus( wxString::Format( _( "Saving %s…" ), label ) );
+    setCopyStatus( wxString::Format( _( "Saving %s..." ), label ) );
     updateCompare();
 
     m_copyOp = MdwSaveRevisionCopy( source, item, revision.revision_id, target, replace,
