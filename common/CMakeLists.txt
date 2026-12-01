@@ -680,6 +680,8 @@ set( COMMON_ABOUT_DLG_SRCS
 set( COMMON_GIT_DLG_SRCS
     dialogs/git/dialog_git_switch.cpp
     dialogs/git/dialog_mdw_design_release.cpp
+    dialogs/git/dialog_mdw_design_release_base.cpp
+    dialogs/git/dialog_mdw_record_exception_base.cpp
     dialogs/git/mdw_design_parts.cpp
     dialogs/git/dialog_mdw_change_orders.cpp
     dialogs/git/dialog_mdw_change_orders_base.cpp
@@ -720,6 +722,7 @@ set( COMMON_GIT_DLG_SRCS
     dialogs/git/dialog_design_workspace.cpp
     dialogs/git/panel_git_workspace.cpp
     dialogs/git/dialog_mdw_part_history.cpp
+    dialogs/git/dialog_mdw_part_history_base.cpp
     dialogs/git/panel_mdw_versions.cpp
     dialogs/git/panel_git_workspace_base.cpp
     dialogs/git/workspace_tree_model.cpp

@@ -19,54 +19,59 @@
 
 #include <dialogs/git/dialog_mdw_part_history.h>
 
-#include <dialog_shim.h>
+#include <dialogs/git/dialog_mdw_part_history_base.h>
 #include <dialogs/git/panel_mdw_versions.h>
 #include <eda_base_frame.h>
 #include <mdw/client/mdw_library_sources.h>
 #include <widgets/mdw_part_controller.h>
-#include <widgets/ui_common.h>
 
-#include <wx/button.h>
 #include <wx/intl.h>
-#include <wx/sizer.h>
+
+
+namespace
+{
+
+class DIALOG_MDW_PART_HISTORY : public DIALOG_MDW_PART_HISTORY_BASE
+{
+public:
+    DIALOG_MDW_PART_HISTORY( EDA_BASE_FRAME* aFrame, const wxString& aName ) :
+            DIALOG_MDW_PART_HISTORY_BASE( aFrame )
+    {
+        SetTitle( wxString::Format( _( "History of %s" ), aName ) );
+        SetupStandardButtons( { { wxID_CANCEL, _( "Close" ) } } );
+        GetSizer()->SetMinSize( FromDIP( wxSize( 560, 360 ) ) );
+        finishDialogSettings();
+        Centre();
+
+        Bind( wxEVT_CLOSE_WINDOW,
+              [this]( wxCloseEvent& )
+              {
+                  Destroy();
+              } );
+
+        Bind( wxEVT_BUTTON,
+              [this]( wxCommandEvent& )
+              {
+                  Close();
+              },
+              wxID_CANCEL );
+    }
+
+    PANEL_MDW_VERSIONS* Versions() { return m_versions; }
+};
+
+} // namespace
 
 
 void ShowMdwPartHistory( EDA_BASE_FRAME* aFrame, const MDW_PART_TARGET& aTarget, const wxString& aName )
 {
     // Modeless, so the diff viewer Compare opens takes input beside it
-    DIALOG_SHIM* dlg = new DIALOG_SHIM( aFrame, wxID_ANY, wxString::Format( _( "History of %s" ), aName ),
-                                        wxDefaultPosition, wxDefaultSize, wxDEFAULT_DIALOG_STYLE | wxRESIZE_BORDER );
-
-    PANEL_MDW_VERSIONS*     versions = new PANEL_MDW_VERSIONS( dlg );
-    wxBoxSizer*             sizer = new wxBoxSizer( wxVERTICAL );
-    wxStdDialogButtonSizer* buttons = new wxStdDialogButtonSizer();
-
-    buttons->AddButton( new wxButton( dlg, wxID_CANCEL, _( "Close" ) ) );
-    buttons->Realize();
-
-    sizer->Add( versions, 1, wxEXPAND | wxALL, KIUI::GetStdMargin() );
-    sizer->Add( buttons, 0, wxEXPAND | wxALL, KIUI::GetStdMargin() );
-    sizer->SetMinSize( dlg->FromDIP( wxSize( 560, 360 ) ) );
-    dlg->SetSizerAndFit( sizer );
+    DIALOG_MDW_PART_HISTORY* dlg = new DIALOG_MDW_PART_HISTORY( aFrame, aName );
 
     std::shared_ptr<const MDW_LIBRARY_COPY> copy = MDW_LIBRARY_SOURCES::Get().SharedCopy( aTarget.marker );
 
-    versions->SetItem( aTarget.source, aTarget.item, copy ? copy->local_root : wxString(),
-                       WORKSPACE_WORKING_FILES( aTarget.localPath ), aFrame, aName );
+    dlg->Versions()->SetItem( aTarget.source, aTarget.item, copy ? copy->local_root : wxString(),
+                              WORKSPACE_WORKING_FILES( aTarget.localPath ), aFrame, aName );
 
-    dlg->Bind( wxEVT_CLOSE_WINDOW,
-               [dlg]( wxCloseEvent& )
-               {
-                   dlg->Destroy();
-               } );
-
-    dlg->Bind( wxEVT_BUTTON,
-               [dlg]( wxCommandEvent& )
-               {
-                   dlg->Close();
-               },
-               wxID_CANCEL );
-
-    dlg->Centre();
     dlg->Show( true );
 }

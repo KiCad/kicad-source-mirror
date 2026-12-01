@@ -22,6 +22,7 @@
  */
 
 #include "dialog_mdw_design_release.h"
+#include "dialog_mdw_record_exception_base.h"
 #include "git_status_entries.h"
 #include "mdw_design_parts.h"
 
@@ -83,14 +84,50 @@ enum ICON
     ICON_BLOCKING = 1
 };
 
+class DIALOG_MDW_RECORD_EXCEPTION : public DIALOG_MDW_RECORD_EXCEPTION_BASE
+{
+public:
+    /// An empty aEcos hides the change order row
+    DIALOG_MDW_RECORD_EXCEPTION( wxWindow* aParent, const wxArrayString& aEcos ) :
+            DIALOG_MDW_RECORD_EXCEPTION_BASE( aParent )
+    {
+        if( aEcos.IsEmpty() )
+        {
+            m_ecoLabel->Hide();
+            m_ecoChoice->Hide();
+        }
+        else
+        {
+            m_ecoChoice->Append( _( "None" ) );
+            m_ecoChoice->Append( aEcos );
+            m_ecoChoice->SetSelection( 0 );
+        }
+
+        // A restored reason or change order would apply to the previous parts
+        OptOut( this );
+
+        SetupStandardButtons();
+        m_sdbSizerOK->Enable( false );
+        finishDialogSettings();
+        SetInitialFocus( m_reason );
+    }
+
+    wxString GetReason() const { return m_reason->GetValue().Trim().Trim( false ); }
+
+    /// The index in the offered change orders, or -1 for none
+    int GetEcoSelection() const { return m_ecoChoice->IsShown() ? m_ecoChoice->GetSelection() - 1 : -1; }
+
+protected:
+    void OnReasonText( wxCommandEvent& aEvent ) override { m_sdbSizerOK->Enable( !GetReason().IsEmpty() ); }
+};
+
 } // namespace
 
 
 DIALOG_MDW_DESIGN_RELEASE::DIALOG_MDW_DESIGN_RELEASE( EDA_BASE_FRAME* aFrame, GIT_COMMIT_PANE* aPane, PROJECT& aProject,
                                                       std::shared_ptr<MDW_SOURCE>   aSource,
                                                       std::vector<MDW_PLACED_INPUT> aInputs ) :
-        DIALOG_SHIM( aFrame, wxID_ANY, _( "Release Design" ), wxDefaultPosition, wxDefaultSize,
-                     wxDEFAULT_DIALOG_STYLE | wxRESIZE_BORDER ),
+        DIALOG_MDW_DESIGN_RELEASE_BASE( aFrame ),
         m_frame( aFrame ),
         m_pane( aPane ),
         m_project( aProject ),
@@ -99,33 +136,9 @@ DIALOG_MDW_DESIGN_RELEASE::DIALOG_MDW_DESIGN_RELEASE( EDA_BASE_FRAME* aFrame, GI
         m_savedAt( MdwDesignWriteTimes( aProject ) ),
         m_pollTimer( this )
 {
-    wxBoxSizer* mainSizer = new wxBoxSizer( wxVERTICAL );
-
-    m_summary = new wxStaticText( this, wxID_ANY, _( "Checking placed parts against their releases..." ) );
-    mainSizer->Add( m_summary, 0, wxALL | wxEXPAND, 10 );
-
-    m_pendingLine = new wxStaticText( this, wxID_ANY, wxEmptyString );
-    m_pendingLine->Hide();
-    mainSizer->Add( m_pendingLine, 0, wxLEFT | wxRIGHT | wxBOTTOM | wxEXPAND, 10 );
-
-    wxBoxSizer* reviewRow = new wxBoxSizer( wxHORIZONTAL );
-    m_reviewLine = new wxStaticText( this, wxID_ANY, wxEmptyString );
-    reviewRow->Add( m_reviewLine, 1, wxALIGN_CENTER_VERTICAL | wxRIGHT, 5 );
-    m_reviewLink = new wxHyperlinkCtrl( this, wxID_ANY, _( "View" ), wxEmptyString, wxDefaultPosition, wxDefaultSize,
-                                        wxHL_ALIGN_RIGHT | wxNO_BORDER );
-    reviewRow->Add( m_reviewLink, 0, wxALIGN_CENTER_VERTICAL );
-    mainSizer->Add( reviewRow, 0, wxLEFT | wxRIGHT | wxBOTTOM | wxEXPAND, 10 );
-
     // A source without reviews gets no row at all, never a disabled one
     m_reviewLine->Show( m_source->Has( MDW_CAPABILITY_GROUP::REVIEW ) );
-    m_reviewLink->Hide();
 
-    m_ecoLine = new wxStaticText( this, wxID_ANY, wxEmptyString );
-    m_ecoLine->Hide();
-    mainSizer->Add( m_ecoLine, 0, wxLEFT | wxRIGHT | wxBOTTOM | wxEXPAND, 10 );
-
-    m_list = new wxListView( this, wxID_ANY, wxDefaultPosition, FromDIP( wxSize( 760, 340 ) ),
-                             wxLC_REPORT | wxLC_HRULES );
     m_list->AppendColumn( _( "Reference" ) );
     m_list->AppendColumn( _( "Type" ) );
     m_list->AppendColumn( _( "Part" ) );
@@ -138,29 +151,14 @@ DIALOG_MDW_DESIGN_RELEASE::DIALOG_MDW_DESIGN_RELEASE( EDA_BASE_FRAME* aFrame, GI
     images.push_back( KiBitmapBundle( BITMAPS::ercerr ) );
     m_list->SetSmallImages( images );
 
-
-    mainSizer->Add( m_list, 1, wxLEFT | wxRIGHT | wxEXPAND, 10 );
-
-    mainSizer->Add( new wxStaticText( this, wxID_ANY, _( "Release note:" ) ), 0, wxLEFT | wxRIGHT | wxTOP, 10 );
-    m_releaseNote = new wxTextCtrl( this, wxID_ANY, wxEmptyString, wxDefaultPosition, FromDIP( wxSize( -1, 60 ) ),
-                                    wxTE_MULTILINE );
-    mainSizer->Add( m_releaseNote, 0, wxLEFT | wxRIGHT | wxTOP | wxEXPAND, 10 );
     // A restored note would describe the previous release
     OptOut( m_releaseNote );
 
-    wxBoxSizer* buttons = new wxBoxSizer( wxHORIZONTAL );
-    m_exceptionButton = new wxButton( this, wxID_ANY, _( "Record Exception..." ) );
-    buttons->Add( m_exceptionButton, 0, wxRIGHT, 5 );
-    buttons->AddStretchSpacer();
-    m_releaseButton = new wxButton( this, wxID_OK, _( "Release Design" ) );
-    buttons->Add( m_releaseButton, 0, wxRIGHT, 5 );
-    m_cancelButton = new wxButton( this, wxID_CANCEL, _( "Cancel" ) );
-    buttons->Add( m_cancelButton, 0 );
-    mainSizer->Add( buttons, 0, wxALL | wxEXPAND, 10 );
+    SetupStandardButtons( { { wxID_OK, _( "Release Design" ) } } );
 
-    SetSizerAndFit( mainSizer );
+    // Fixes the minimum before fill, which may grow the dialog to show every column
+    finishDialogSettings();
     fill();
-    Centre();
 
     m_exceptionButton->Bind( wxEVT_BUTTON, &DIALOG_MDW_DESIGN_RELEASE::onRecordException, this );
 
@@ -814,7 +812,7 @@ void DIALOG_MDW_DESIGN_RELEASE::updateControls()
 
     // A commit and push ends by reading the parts again, which would renumber the rows under the prompt
     m_exceptionButton->Enable( m_checked && !acting && selectedFlagged );
-    m_cancelButton->Enable( !m_busy );
+    m_sdbSizerCancel->Enable( !m_busy );
     m_releaseNote->Enable( !m_busy );
     bool reviewBlocks = m_reviewGate && m_reviewGate->blocks;
     wxString label = _( "Release Design" );
@@ -840,15 +838,14 @@ void DIALOG_MDW_DESIGN_RELEASE::updateControls()
         }
     }
 
-    if( m_releaseButton->GetLabel() != label )
+    if( m_sdbSizerOK->GetLabel() != label )
     {
-        m_releaseButton->SetLabel( label );
+        m_sdbSizerOK->SetLabel( label );
         Layout();
     }
 
-    m_releaseButton->Enable( enable );
-    m_releaseButton->SetToolTip( reviewBlocks ? _( "This design needs an approved review before release." )
-                                              : wxString() );
+    m_sdbSizerOK->Enable( enable );
+    m_sdbSizerOK->SetToolTip( reviewBlocks ? _( "This design needs an approved review before release." ) : wxString() );
 }
 
 
@@ -888,62 +885,30 @@ void DIALOG_MDW_DESIGN_RELEASE::recordException( const std::vector<long>& aRows 
         }
     }
 
-    DIALOG_SHIM dlg( this, wxID_ANY, _( "Record Exception" ) );
-    wxBoxSizer* sizer = new wxBoxSizer( wxVERTICAL );
-    sizer->Add( new wxStaticText( &dlg, wxID_ANY, _( "Why may the selected parts be released as placed?" ) ), 0, wxALL,
-                10 );
+    wxArrayString labels;
 
-    wxTextCtrl* text =
-            new wxTextCtrl( &dlg, wxID_ANY, wxEmptyString, wxDefaultPosition, wxSize( dlg.FromDIP( 400 ), -1 ) );
-    sizer->Add( text, 0, wxLEFT | wxRIGHT | wxEXPAND, 10 );
-
-    wxChoice* choice = nullptr;
-
-    if( !offered.empty() )
+    for( size_t index : offered )
     {
-        wxArrayString labels;
-        labels.Add( _( "None" ) );
-
-        for( size_t index : offered )
-        {
-            const kiapi::mdw::Eco& eco = ecos.ecos[index].eco;
-            labels.Add( wxString::FromUTF8( eco.display_id() + "  " + eco.title() ) );
-        }
-
-        wxBoxSizer* row = new wxBoxSizer( wxHORIZONTAL );
-        row->Add( new wxStaticText( &dlg, wxID_ANY, _( "Change order:" ) ), 0, wxALIGN_CENTER_VERTICAL | wxRIGHT, 5 );
-        choice = new wxChoice( &dlg, wxID_ANY, wxDefaultPosition, wxDefaultSize, labels );
-        choice->SetSelection( 0 );
-        row->Add( choice, 1 );
-        sizer->Add( row, 0, wxLEFT | wxRIGHT | wxTOP | wxEXPAND, 10 );
+        const kiapi::mdw::Eco& eco = ecos.ecos[index].eco;
+        labels.Add( wxString::FromUTF8( eco.display_id() + "  " + eco.title() ) );
     }
 
-    wxStdDialogButtonSizer* buttons = new wxStdDialogButtonSizer();
-    wxButton*               ok = new wxButton( &dlg, wxID_OK );
-    ok->SetDefault();
-    buttons->AddButton( ok );
-    buttons->AddButton( new wxButton( &dlg, wxID_CANCEL ) );
-    buttons->Realize();
-    sizer->Add( buttons, 0, wxALL | wxEXPAND, 10 );
-
-    // A restored reason or change order would apply to the previous parts
-    dlg.OptOut( &dlg );
-    dlg.SetSizerAndFit( sizer );
-    dlg.SetInitialFocus( text );
+    DIALOG_MDW_RECORD_EXCEPTION dlg( this, labels );
 
     if( dlg.ShowModal() != wxID_OK )
         return;
 
-    wxString note = text->GetValue();
+    wxString note = dlg.GetReason();
 
-    if( note.Trim().Trim( false ).IsEmpty() )
+    // Enter in the reason can still reach a disabled default button on some platforms
+    if( note.IsEmpty() )
         return;
 
     MDW_ECO_REF eco;
 
-    if( choice && choice->GetSelection() > 0 )
+    if( dlg.GetEcoSelection() >= 0 )
     {
-        const MDW_SOURCED_ECO& picked = ecos.ecos[offered[choice->GetSelection() - 1]];
+        const MDW_SOURCED_ECO& picked = ecos.ecos[offered[dlg.GetEcoSelection()]];
         eco = MDW_ECO_REF{ picked.source, wxString::FromUTF8( picked.eco.eco_id() ) };
     }
 
@@ -993,7 +958,7 @@ wxString DIALOG_MDW_DESIGN_RELEASE::exceptionText( const MDW_BASELINE_EXCEPTION&
 
 void DIALOG_MDW_DESIGN_RELEASE::onAction( wxCommandEvent& aEvent )
 {
-    if( !m_releaseButton->IsEnabled() || !m_readiness )
+    if( !m_sdbSizerOK->IsEnabled() || !m_readiness )
         return;
 
     switch( m_readiness->action )

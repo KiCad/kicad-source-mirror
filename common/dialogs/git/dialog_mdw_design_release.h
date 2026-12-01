@@ -24,7 +24,7 @@
 #ifndef DIALOG_MDW_DESIGN_RELEASE_H
 #define DIALOG_MDW_DESIGN_RELEASE_H
 
-#include <dialog_shim.h>
+#include "dialog_mdw_design_release_base.h"
 #include <mdw/client/mdw_baseline_design.h>
 #include <mdw/client/mdw_op.h>
 #include <mdw/client/mdw_release_readiness.h>
@@ -42,11 +42,6 @@ class EDA_BASE_FRAME;
 class GIT_COMMIT_PANE;
 class MDW_SOURCE;
 class PROJECT;
-class wxButton;
-class wxHyperlinkCtrl;
-class wxListView;
-class wxStaticText;
-class wxTextCtrl;
 
 
 /**
@@ -57,7 +52,7 @@ class wxTextCtrl;
  * Shown quasi-modal, so the editors stay usable beside it; it checks again whenever it is
  * reactivated.
  */
-class DIALOG_MDW_DESIGN_RELEASE : public DIALOG_SHIM
+class DIALOG_MDW_DESIGN_RELEASE : public DIALOG_MDW_DESIGN_RELEASE_BASE
 {
 public:
     /// aPane commits and pushes for the design, and may be null
@@ -159,17 +154,6 @@ private:
 
     /// Declared after the state its handler reads, so it is destroyed, and stopped, before that state
     wxTimer m_pollTimer;
-
-    wxStaticText*    m_summary;
-    wxStaticText*    m_pendingLine;
-    wxStaticText*    m_reviewLine;
-    wxHyperlinkCtrl* m_reviewLink;
-    wxStaticText*    m_ecoLine;
-    wxListView*      m_list;
-    wxTextCtrl*      m_releaseNote;
-    wxButton*        m_exceptionButton;
-    wxButton*        m_releaseButton;
-    wxButton*        m_cancelButton;
 };
 
 
