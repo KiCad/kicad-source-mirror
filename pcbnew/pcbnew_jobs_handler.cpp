@@ -3055,7 +3055,9 @@ int PCBNEW_JOBS_HANDLER::JobExportDrc( JOB* aJob )
         return CLI::EXIT_CODES::ERR_INVALID_INPUT_FILE;
     }
 
-    drcEngine->SetDrawingSheet( getDrawingSheetProxyView( brd ) );
+    std::unique_ptr<DS_PROXY_VIEW_ITEM> drawingSheet( getDrawingSheetProxyView( brd ) );
+    drcEngine->SetDrawingSheet( drawingSheet.get() );
+    wxON_BLOCK_EXIT_OBJ1( *drcEngine, DRC_ENGINE::SetDrawingSheet, nullptr );
 
     // BOARD_COMMIT uses TOOL_MANAGER to grab the board internally so we must give it one
     TOOL_MANAGER* toolManager = getToolManager( brd );
@@ -3138,6 +3140,8 @@ int PCBNEW_JOBS_HANDLER::JobExportDrc( JOB* aJob )
         drcEngine->SetSchematicNetlist( netlist.get() );
     }
 
+    wxON_BLOCK_EXIT_OBJ1( *drcEngine, DRC_ENGINE::SetSchematicNetlist, nullptr );
+
     if( drcJob->m_refillZones )
     {
         if( !toolManager->FindTool( ZONE_FILLER_TOOL_NAME ) )
@@ -3147,6 +3151,8 @@ int PCBNEW_JOBS_HANDLER::JobExportDrc( JOB* aJob )
     }
 
     drcEngine->SetProgressReporter( m_progressReporter );
+    wxON_BLOCK_EXIT_OBJ1( *drcEngine, DRC_ENGINE::SetProgressReporter, nullptr );
+
     drcEngine->SetViolationHandler(
             [&]( const std::shared_ptr<DRC_ITEM>& aItem, const VECTOR2I& aPos, int aLayer,
                  const std::function<void( PCB_MARKER* )>& aPathGenerator )
@@ -3155,11 +3161,11 @@ int PCBNEW_JOBS_HANDLER::JobExportDrc( JOB* aJob )
                 aPathGenerator( marker );
                 commit.Add( marker );
             } );
+    wxON_BLOCK_EXIT_OBJ0( *drcEngine, DRC_ENGINE::ClearViolationHandler );
 
     brd->RecordDRCExclusions();
     brd->DeleteMARKERs( true, true );
     drcEngine->RunTests( units, drcJob->m_reportAllTrackErrors, checkParity );
-    drcEngine->ClearViolationHandler();
 
     commit.Push( _( "DRC" ), SKIP_UNDO | SKIP_SET_DIRTY );
 
