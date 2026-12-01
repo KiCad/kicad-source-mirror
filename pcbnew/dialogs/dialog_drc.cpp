@@ -455,6 +455,20 @@ void DIALOG_DRC::OnCharHook( wxKeyEvent& aEvt )
         }
     }
 
+    int  key = aEvt.GetKeyCode();
+    bool space = key == WXK_SPACE || key == WXK_NUMPAD_SPACE;
+    bool enter = key == WXK_RETURN || key == WXK_NUMPAD_ENTER;
+    bool cancelFocused = FindFocus() == m_sdbSizerCancel;
+    bool cancelDefault = GetDefaultItem() == m_sdbSizerCancel;
+
+    // GTK clicks a key-activated button from a timer that can fire after Cancel becomes Close
+    if( m_running && aEvt.GetModifiers() == wxMOD_NONE
+            && ( ( space && cancelFocused ) || ( enter && ( cancelFocused || cancelDefault ) ) ) )
+    {
+        m_cancelled = true;
+        return;
+    }
+
     DIALOG_SHIM::OnCharHook( aEvt );
 }
 
@@ -567,6 +581,16 @@ void DIALOG_DRC::OnRunDRCClick( wxCommandEvent& aEvent )
                 return wxString::Format( wxS( "%.2f s" ), elapsedMs / 1000.0 );
             };
 
+    // Consume a Cancel queued during the run before the button becomes Close
+    // The run already finished, so keep it uncancelled
+    bool cancelled = m_cancelled;
+    Pgm().App().SafeYieldFor( this, wxEVT_CATEGORY_NATIVE_EVENTS );
+    m_cancelled = cancelled;
+
+    // Disabling ends a press the drain began, so its release cannot click Close
+    bool cancelHadFocus = FindFocus() == m_sdbSizerCancel;
+    m_sdbSizerCancel->Disable();
+
     if( m_cancelled )
     {
         m_messages->Report( _( "-------- DRC canceled by user.<br><br>" ) );
@@ -587,6 +611,12 @@ void DIALOG_DRC::OnRunDRCClick( wxCommandEvent& aEvent )
 
     m_running = false;
     m_sdbSizerCancel->SetLabel( _( "Close" ) );
+    m_sdbSizerCancel->Enable();
+
+    // GTK drops focus from a disabled button, and Escape needs it back
+    if( cancelHadFocus )
+        m_sdbSizerCancel->SetFocus();
+
     m_sdbSizerOK->Enable( true );
     m_DeleteCurrentMarkerButton->Enable( true );
     m_DeleteAllMarkersButton->Enable( true );
