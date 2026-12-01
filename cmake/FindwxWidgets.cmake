@@ -528,8 +528,17 @@ if(wxWidgets_FIND_STYLE STREQUAL "win32")
     if(VCPKG_TOOLCHAIN)
         if( CMAKE_BUILD_TYPE STREQUAL "Debug" )
             set( EXTRA_LIB_PATH "${WX_ROOT_DIR}/debug/lib" )
+            set( WX_VCPKG_CONFIGURATION mswud )
         else()
             set( EXTRA_LIB_PATH "${WX_ROOT_DIR}/lib" )
+            set( WX_VCPKG_CONFIGURATION mswu )
+        endif()
+
+        # The vcpkg wrapper presets wxWidgets_LIB_DIR to lib for both build types.
+        if( NOT CMAKE_CONFIGURATION_TYPES AND wxWidgets_LIB_DIR STREQUAL "${WX_ROOT_DIR}/lib" AND
+            EXISTS "${EXTRA_LIB_PATH}/${WX_VCPKG_CONFIGURATION}/wx/setup.h" )
+            set( wxWidgets_LIB_DIR "${EXTRA_LIB_PATH}" )
+            set( wxWidgets_CONFIGURATION "${WX_VCPKG_CONFIGURATION}" )
         endif()
     endif()
 
