@@ -118,11 +118,11 @@ static bool quoteLegacyLibraryTableValue( const std::string& aValue, bool aPreTe
 }
 
 
-static bool legacyLibraryTables( const wxString& aDir, const DOWNGRADE_TARGET& aTarget,
+static bool legacyLibraryTables( const wxString& aSrcDir, const wxString& aDestDir, const DOWNGRADE_TARGET& aTarget,
                                  std::vector<std::pair<wxString, wxString>>& aTables, wxString& aError )
 {
     wxArrayString files;
-    wxDir::GetAllFiles( aDir, &files );
+    wxDir::GetAllFiles( aSrcDir, &files );
 
     for( const wxString& path : files )
     {
@@ -172,15 +172,23 @@ static bool legacyLibraryTables( const wxString& aDir, const DOWNGRADE_TARGET& a
 
             output += "  (lib";
 
-            for( const auto& [key, value] : { std::pair{ "name", row.nickname },
-                                              { "type", row.type },
-                                              { "uri", row.uri },
-                                              { "options", row.options },
-                                              { "descr", row.description } } )
+            for( auto [key, value] : { std::pair{ "name", row.nickname },
+                                       { "type", row.type },
+                                       { "uri", row.uri },
+                                       { "options", row.options },
+                                       { "descr", row.description } } )
             {
                 // Keep an unspecified plugin type absent, matching the source's default.
                 if( std::string( key ) == "type" && value.empty() )
                     continue;
+
+                if( std::string( key ) == "uri" && !aDestDir.IsEmpty() )
+                {
+                    wxFileName rel( value );
+
+                    if( rel.MakeRelativeTo( aSrcDir ) )
+                        value = aDestDir + wxFileName::GetPathSeparator() + rel.GetFullPath();
+                }
 
                 std::string quoted;
 
@@ -397,7 +405,7 @@ bool ClassifyProjectForDowngrade( KIWAY& aKiway, const wxString& aProjectDir, co
         std::vector<std::pair<wxString, wxString>> tables;
         wxString                                   tableError;
 
-        if( !legacyLibraryTables( aProjectDir, *target, tables, tableError ) )
+        if( !legacyLibraryTables( aProjectDir, wxEmptyString, *target, tables, tableError ) )
             aReport.Add( DOWNGRADE_BUCKET::BLOCK, _( "Project library tables" ), tableError );
     }
 
@@ -445,7 +453,7 @@ bool ExportProjectForDowngrade( KIWAY& aKiway, const wxString& aProjectDir, cons
 
     std::vector<std::pair<wxString, wxString>> tables;
 
-    if( !legacyLibraryTables( aProjectDir, *target, tables, aError ) )
+    if( !legacyLibraryTables( aProjectDir, aDestDir, *target, tables, aError ) )
         return false;
 
     std::error_code       ec;
