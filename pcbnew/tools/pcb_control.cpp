@@ -2946,9 +2946,9 @@ int PCB_CONTROL::UpdateMessagePanel( const TOOL_EVENT& aEvent )
                             return;
                         }
 
-                        // An image has no physical area to contribute and no polygon
-                        // representation, so leave it out without invalidating the total.
-                        if( aItem->Type() == PCB_REFERENCE_IMAGE_T )
+                        // An image or a drill map has no physical area to contribute and no polygon
+                        // representation, so leave it out without invalidating the total
+                        if( aItem->Type() == PCB_REFERENCE_IMAGE_T || aItem->Type() == PCB_DRILL_MAP_T )
                             return;
 
                         if( PCB_GROUP* group = dynamic_cast<PCB_GROUP*>( aItem ) )
