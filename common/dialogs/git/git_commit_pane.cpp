@@ -367,6 +367,7 @@ GIT_COMMIT_PANE::GIT_COMMIT_PANE( wxWindow* aParent, EDA_BASE_FRAME* aFrame ) :
     m_historyLink->SetToolTip( _( "Show the commits made to this project" ) );
     m_historyLink->Hide();
     KIUI::FollowSystemLinkColour( m_historyLink );
+    KIUI::FollowSystemLinkColour( m_workspaceLink );
     m_historyLink->Bind( wxEVT_HYPERLINK,
                          [this]( wxHyperlinkEvent& )
                          {
@@ -450,6 +451,7 @@ void GIT_COMMIT_PANE::layoutWide()
     wxSizer* column = GetSizer();
     column->Detach( m_changesRow );
     column->Detach( m_emptyLabel );
+    column->Detach( m_workspaceLink );
     column->Detach( m_trustRow );
     column->Detach( m_undoCommitButton );
     column->Detach( m_checklist );
@@ -491,6 +493,7 @@ void GIT_COMMIT_PANE::layoutWide()
     wxBoxSizer* files = new wxBoxSizer( wxVERTICAL );
     files->Add( m_changesRow, 0, wxEXPAND | wxLEFT | wxRIGHT | wxTOP, 8 );
     files->Add( m_emptyLabel, 0, wxALL, 8 );
+    files->Add( m_workspaceLink, 0, wxBOTTOM | wxLEFT | wxRIGHT, 8 );
     files->Add( m_trustRow, 0, wxEXPAND | wxBOTTOM | wxLEFT | wxRIGHT, 8 );
     files->Add( m_undoCommitButton, 0, wxBOTTOM | wxLEFT | wxRIGHT, 8 );
     files->Add( m_checklist, 1, wxALL | wxEXPAND, 4 );
@@ -702,8 +705,7 @@ wxString GIT_COMMIT_PANE::workspaceStatus() const
 {
     constexpr size_t MAX_LISTED = 8;
 
-    wxString text = _( "This project is managed in a Design Workspace. Choose Open Design Workspace from "
-                       "the gear menu to check files out and in." );
+    wxString text = _( "This project is managed in a Design Workspace." );
 
     std::shared_ptr<MDW_SESSION> session = ownershipSession();
 
@@ -731,6 +733,18 @@ wxString GIT_COMMIT_PANE::workspaceStatus() const
         text << wxS( "\n" ) << wxString::Format( _( "and %zu more" ), held.size() - MAX_LISTED );
 
     return text;
+}
+
+
+void GIT_COMMIT_PANE::updateWorkspaceLink()
+{
+    m_workspaceLink->Show( m_workspaceStatus && m_emptyLabel->IsShown() && !m_inAdvancedWindow );
+}
+
+
+void GIT_COMMIT_PANE::OnOpenWorkspace( wxHyperlinkEvent& aEvent )
+{
+    ShowWorkspaceItem( wxEmptyString );
 }
 
 
@@ -896,7 +910,7 @@ void GIT_COMMIT_PANE::finishEditing( const std::set<wxString>& aChanged )
     if( items.empty() )
     {
         if( continuing )
-            setBusy( false, _( "Pushed; editing continues on files changed since the commit." ) );
+            setBusy( false, _( "Pushed. Editing continues on files changed since the commit." ) );
 
         return;
     }
@@ -930,11 +944,11 @@ void GIT_COMMIT_PANE::finishEditing( const std::set<wxString>& aChanged )
             [this, continuing]( bool aEnded )
             {
                 if( !aEnded )
-                    setBusy( false, _( "Pushed; could not end editing claim." ) );
+                    setBusy( false, _( "Pushed, but the editing claim could not be ended." ) );
                 else if( continuing )
-                    setBusy( false, _( "Pushed; editing continues on files changed since the commit." ) );
+                    setBusy( false, _( "Pushed. Editing continues on files changed since the commit." ) );
                 else
-                    setBusy( false, _( "Pushed; editing finished." ) );
+                    setBusy( false, _( "Pushed. Editing finished." ) );
 
                 refreshOwners();
             } );
@@ -1061,6 +1075,7 @@ void GIT_COMMIT_PANE::applyStatus( const STATUS& aStatus )
     }
 
     showTrustCommand( trustCommand );
+    updateWorkspaceLink();
     m_historyLink->Show( m_hasRepo && !m_inAdvancedWindow );
     m_undoCommitButton->Show( m_canAmend );
     m_undoCommitButton->Enable( m_canAmend && !m_actionPending && !m_transfer.IsBusy() );
@@ -1127,6 +1142,7 @@ void GIT_COMMIT_PANE::showDisabledState()
     m_undoHead = {};
     m_undoCommitButton->Hide();
     m_historyLink->Hide();
+    m_workspaceLink->Hide();
     updateMessageVisibility( false );
 
     setStatusText( gitOffStatus() );
@@ -1578,6 +1594,7 @@ void GIT_COMMIT_PANE::updateCommitButton()
     if( m_emptyLabel->IsShown() != showReason )
     {
         m_emptyLabel->Show( showReason );
+        updateWorkspaceLink();
         Layout();
     }
 

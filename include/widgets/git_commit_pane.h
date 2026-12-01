@@ -122,6 +122,7 @@ public:
 private:
     /// The split button's main half. It commits, or pushes when that is all there is to do.
     void onCommit( wxCommandEvent& aEvent );
+    void OnOpenWorkspace( wxHyperlinkEvent& aEvent ) override;
     void onCommitAndPush( wxCommandEvent& aEvent );
     void onPull( wxCommandEvent& aEvent );
 
@@ -213,6 +214,9 @@ private:
 
     /// What the pane says for a workspace-bound project with no repository, with the files checked out
     wxString workspaceStatus() const;
+
+    /// Offer the Design Workspace link only while the status line shows the workspace state
+    void updateWorkspaceLink();
 
     /// Offer to stop editing only while a ticked file is one the user is editing.
     void updateFinishEditing();
