@@ -495,6 +495,12 @@ void RN_NET::OptimizeRNEdges()
 
         const int c_polyPairsLimit = 3;
 
+        SEG::ecoord    best_dist_sq = VECTOR2I::ECOORD_MAX;
+        VECTOR2I       bestPtA;
+        VECTOR2I       bestPtB;
+        CN_ZONE_LAYER* bestZoneLayerA = nullptr;
+        CN_ZONE_LAYER* bestZoneLayerB = nullptr;
+
         for( size_t i = 0; i < pairsToTest.size() && i < c_polyPairsLimit; i++ )
         {
             const DIST_PAIR& pair = pairsToTest[i];
@@ -511,11 +517,26 @@ void RN_NET::OptimizeRNEdges()
             VECTOR2I ptA;
             VECTOR2I ptB;
 
-            if( shapeA.ClosestSegmentsFast( shapeB, ptA, ptB ) )
+            if( !shapeA.ClosestSegmentsFast( shapeB, ptA, ptB ) )
+                continue;
+
+            // The pairs are sorted by island centres, not by gap, so a later pair can be closer
+            SEG::ecoord dist_sq = ( ptB - ptA ).SquaredEuclideanNorm();
+
+            if( dist_sq < best_dist_sq )
             {
-                setOptimizedATo( std::make_shared<CN_ANCHOR>( ptA, zoneLayerA ) );
-                setOptimizedBTo( std::make_shared<CN_ANCHOR>( ptB, zoneLayerB ) );
+                best_dist_sq = dist_sq;
+                bestPtA = ptA;
+                bestPtB = ptB;
+                bestZoneLayerA = zoneLayerA;
+                bestZoneLayerB = zoneLayerB;
             }
+        }
+
+        if( bestZoneLayerA )
+        {
+            setOptimizedATo( std::make_shared<CN_ANCHOR>( bestPtA, bestZoneLayerA ) );
+            setOptimizedBTo( std::make_shared<CN_ANCHOR>( bestPtB, bestZoneLayerB ) );
         }
     };
 
