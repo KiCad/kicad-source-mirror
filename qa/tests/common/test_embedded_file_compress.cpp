@@ -21,9 +21,12 @@
 
 #include <random>
 
+#include <wx/filefn.h>
 #include <wx/wfstream.h>
 
+#include <qa_utils/env_var_utils.h>
 #include <qa_utils/file_utils.h>
+#include <qa_utils/wx_utils/unit_test_utils.h>
 
 #include <magic_enum.hpp>
 #include <magic_enum_iostream.hpp>
@@ -440,6 +443,35 @@ BOOST_AUTO_TEST_CASE( AddFileReturnsTheStoredEntry )
     BOOST_CHECK_EQUAL( std::string( stored->decompressedData.begin(),
                                     stored->decompressedData.end() ),
                        std::string( "kept" ) );
+}
+
+
+// The 3D plugin manager picks the loader of a .gz model from its inner extension
+BOOST_AUTO_TEST_CASE( TemporaryFileKeepsCompressedModelExtension )
+{
+    KI_TEST::SCOPED_TEMP_DIR        cacheHome( "kicad_embed_gz_cache" );
+    KI_TEST::SCOPED_PROCESS_ENV_VAR cacheEnv( wxS( "KICAD_CACHE_HOME" ), cacheHome.PathStr() );
+
+    wxFileName model( wxString::FromUTF8( KI_TEST::GetTestDataRootDir() ), wxS( "R_1206_3216Metric.step.gz" ) );
+    model.AppendDir( wxS( "pcbnew" ) );
+    model.AppendDir( wxS( "step_embedded_alternates" ) );
+
+    // Any other inner suffix stays out of the cache name so it cannot exceed the file name limit
+    wxFileName renamed( cacheHome.PathStr(), wxS( "R_1206_3216Metric.rev2.gz" ) );
+    BOOST_REQUIRE( wxCopyFile( model.GetFullPath(), renamed.GetFullPath() ) );
+
+    EMBEDDED_FILES files;
+    BOOST_REQUIRE( files.AddFile( model, false ) );
+    BOOST_REQUIRE( files.AddFile( renamed, false ) );
+
+    wxFileName cached = files.GetTemporaryFileName( model.GetFullName() );
+    wxFileName cachedOther = files.GetTemporaryFileName( renamed.GetFullName() );
+
+    BOOST_TEST_MESSAGE( "Cache files " << cached.GetFullPath() << " " << cachedOther.GetFullPath() );
+    BOOST_CHECK( cached.FileExists() );
+    BOOST_CHECK( cached.GetFullName().EndsWith( wxS( ".step.gz" ) ) );
+    BOOST_CHECK( cachedOther.FileExists() );
+    BOOST_CHECK( !cachedOther.GetFullName().Contains( wxS( "rev2" ) ) );
 }
 
 

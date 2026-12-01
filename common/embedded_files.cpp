@@ -656,11 +656,21 @@ wxFileName EMBEDDED_FILES::GetTemporaryFileName( const wxString& aName ) const
     }
 
     wxFileName inputName( aName );
+    wxString   ext = inputName.GetExt();
+
+    // 3D plugins pick the format of a .gz model from the inner extension
+    if( ext.IsSameAs( wxS( "gz" ), false ) )
+    {
+        wxString innerExt = wxFileName( inputName.GetName() ).GetExt();
+
+        if( innerExt.IsSameAs( wxS( "step" ), false ) || innerExt.IsSameAs( wxS( "stp" ), false ) )
+            ext = innerExt + wxS( "." ) + ext;
+    }
 
     // Store the cache file name using the data hash to allow for shared data between
     // multiple projects using the same files as well as deconflicting files with the same name
     cacheFile.SetName( "kicad_embedded_" + it->second->data_hash );
-    cacheFile.SetExt( inputName.GetExt() );
+    cacheFile.SetExt( ext );
 
     if( cacheFile.FileExists() && cacheFile.IsFileReadable() )
         return cacheFile;

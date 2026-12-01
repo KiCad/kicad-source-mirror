@@ -626,7 +626,7 @@ bool EXPORTER_STEP::buildFootprint3DShapes( FOOTPRINT* aFootprint, const VECTOR2
                         if( mainPath == altPath )
                             continue;
 
-                        // Match on the embedded name since cache files keep only its last extension
+                        // Match on the embedded name since cache files keep only the model extension
                         altFilenames.emplace_back( fname.Mid( baseName.length() + 1 ), altPath );
                     }
                 }
