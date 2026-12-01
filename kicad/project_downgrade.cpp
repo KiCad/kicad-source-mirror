@@ -105,11 +105,11 @@ static bool quoteLegacyLibraryTableValue( const std::string& aValue, bool aPreTe
         switch( c )
         {
         case '\\': aQuoted += "\\\\"; break;
-        case '"': aQuoted += "\\\""; break;
-        case '\n': aQuoted += "\\n"; break;
-        case '\r': aQuoted += "\\r"; break;
-        case '\t': aQuoted += "\\t"; break;
-        default: aQuoted += c; break;
+        case '"':  aQuoted += "\\\""; break;
+        case '\n': aQuoted += "\\n";  break;
+        case '\r': aQuoted += "\\r";  break;
+        case '\t': aQuoted += "\\t";  break;
+        default:   aQuoted += c;      break;
         }
     }
 
@@ -151,7 +151,9 @@ static bool legacyLibraryTables( const wxString& aDir, const DOWNGRADE_TARGET& a
 
         if( !parsed )
         {
-            aError = wxString::Format( _( "Library table '%s' is invalid: %s" ), path, parsed.error().description );
+            aError = wxString::Format( _( "Library table '%s' is invalid: %s" ),
+                                       path,
+                                       parsed.error().description );
             return false;
         }
 
@@ -162,7 +164,8 @@ static bool legacyLibraryTables( const wxString& aDir, const DOWNGRADE_TARGET& a
         {
             if( row.type == "Table" && aTarget.m_boardVersion < 20260206 )
             {
-                aError = wxString::Format( _( "Library table '%s' uses a nested table that %s cannot open." ), path,
+                aError = wxString::Format( _( "Library table '%s' uses a nested table that %s cannot open." ),
+                                           path,
                                            aTarget.m_name );
                 return false;
             }
@@ -183,9 +186,10 @@ static bool legacyLibraryTables( const wxString& aDir, const DOWNGRADE_TARGET& a
 
                 if( !quoteLegacyLibraryTableValue( value, aTarget.m_boardVersion < 20260206, quoted ) )
                 {
-                    aError = wxString::Format(
-                            _( "Library table '%s' contains a quoted value that %s cannot represent exactly." ), path,
-                            aTarget.m_name );
+                    aError = wxString::Format( _( "Library table '%s' contains a quoted value that %s cannot "
+                                                  "represent exactly." ),
+                                               path,
+                                               aTarget.m_name );
                     return false;
                 }
 
@@ -271,19 +275,20 @@ static int readSexprVersion( const wxString& aPath )
 // open there. Returns the first such file, or empty if all are safe.
 static wxString firstTooNewFile( const wxString& aDir, const DOWNGRADE_TARGET& aTarget )
 {
-    auto scan = [&]( const wxString& aPattern, int aMaxVersion ) -> wxString
-    {
-        wxArrayString files;
-        wxDir::GetAllFiles( aDir, &files, aPattern );
+    auto scan =
+            [&]( const wxString& aPattern, int aMaxVersion ) -> wxString
+            {
+                wxArrayString files;
+                wxDir::GetAllFiles( aDir, &files, aPattern );
 
-        for( const wxString& f : files )
-        {
-            if( !IsDowngradeWorkingArtifact( f ) && readSexprVersion( f ) > aMaxVersion )
-                return f;
-        }
+                for( const wxString& f : files )
+                {
+                    if( !IsDowngradeWorkingArtifact( f ) && readSexprVersion( f ) > aMaxVersion )
+                        return f;
+                }
 
-        return wxEmptyString;
-    };
+                return wxEmptyString;
+            };
 
     wxString bad = scan( wxT( "*.kicad_sym" ), aTarget.m_symLibVersion );
 
@@ -432,7 +437,8 @@ bool ExportProjectForDowngrade( KIWAY& aKiway, const wxString& aProjectDir, cons
 
     if( !target )
     {
-        aError = wxString::Format( _( "Unknown target version '%s'. Valid targets: %s" ), aTargetName,
+        aError = wxString::Format( _( "Unknown target version '%s'. Valid targets: %s" ),
+                                   aTargetName,
                                    DowngradeTargetNames() );
         return false;
     }
@@ -477,35 +483,36 @@ bool ExportProjectForDowngrade( KIWAY& aKiway, const wxString& aProjectDir, cons
     // Take away only what the export put there. A folder the user already had stays, because the
     // export did not create it. Report a cleanup that did not finish rather than claiming the
     // destination is untouched.
-    auto failClosed = [&]( const wxString& aMessage ) -> bool
-    {
-        std::error_code cleanupEc;
+    auto failClosed =
+            [&]( const wxString& aMessage ) -> bool
+            {
+                std::error_code cleanupEc;
 
-        if( created )
-        {
-            std::filesystem::remove_all( destPath, cleanupEc );
-        }
-        else
-        {
-            std::vector<std::filesystem::path> entries;
+                if( created )
+                {
+                    std::filesystem::remove_all( destPath, cleanupEc );
+                }
+                else
+                {
+                    std::vector<std::filesystem::path> entries;
 
-            for( const auto& entry : std::filesystem::directory_iterator( destPath, cleanupEc ) )
-                entries.push_back( entry.path() );
+                    for( const auto& entry : std::filesystem::directory_iterator( destPath, cleanupEc ) )
+                        entries.push_back( entry.path() );
 
-            for( const std::filesystem::path& entry : entries )
-                std::filesystem::remove_all( entry, cleanupEc );
-        }
+                    for( const std::filesystem::path& entry : entries )
+                        std::filesystem::remove_all( entry, cleanupEc );
+                }
 
-        aError = aMessage;
+                aError = aMessage;
 
-        if( cleanupEc )
-        {
-            aError << wxS( " " )
-                   << wxString::Format( _( "Some files could not be removed from '%s'." ), aDestDir );
-        }
+                if( cleanupEc )
+                {
+                    aError << wxS( " " )
+                           << wxString::Format( _( "Some files could not be removed from '%s'." ), aDestDir );
+                }
 
-        return false;
-    };
+                return false;
+            };
 
     // Design files only. Datasheets, gerbers, UI state and other working files stay behind.
     {
@@ -635,7 +642,8 @@ bool ExportProjectForDowngrade( KIWAY& aKiway, const wxString& aProjectDir, cons
         return failClosed( wxString::Format( _( "Export failed: '%s' is not handled by the export and %s cannot "
                                                 "open it. Remove or update the file and try again. Nothing was "
                                                 "written." ),
-                                             source, target->m_name ) );
+                                             source,
+                                             target->m_name ) );
     }
 
     return true;
