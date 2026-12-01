@@ -42,6 +42,8 @@ public:
 
     void Mirror( const SEG& aAxis ) { mirror( aAxis ); }
 
+    void Flip( const VECTOR2I& aCentre, FLIP_DIRECTION aFlipDirection ) { flip( aCentre, aFlipDirection ); }
+
     BOX2I BBox() const { return getBoundingBox(); }
 };
 
@@ -578,6 +580,44 @@ BOOST_AUTO_TEST_CASE( OpenArrowBezierTangentsUseDepth )
 
     checkAngleInRange( startTangent, -180.0, -90.0 );
     checkAngleInRange( endTangent, 0.0, 90.0 );
+}
+
+
+// https://gitlab.com/kicad/code/kicad/-/issues/25866
+// Mirroring an arc swaps its start and end points to keep the arc direction, so the line endings
+// must be swapped with them.
+BOOST_AUTO_TEST_CASE( MirroredArcKeepsLineEndingOnSamePoint )
+{
+    auto makeArc =
+            []()
+            {
+                auto arc = std::make_unique<EDA_SHAPE_MOCK>( SHAPE_T::ARC );
+                arc->SetArcGeometry( { 1000, 0 }, { 707, 707 }, { 0, 1000 } );
+                arc->SetStartEndingStyle( LINE_ENDING_STYLE::ARROW );
+                return arc;
+            };
+
+    // The ending is on the arc point at (1000, 0) before mirroring
+    auto endingPoint =
+            []( const EDA_SHAPE_MOCK& aArc )
+            {
+                BOOST_REQUIRE( ( aArc.GetStartEndingStyle() == LINE_ENDING_STYLE::NONE )
+                               != ( aArc.GetEndEndingStyle() == LINE_ENDING_STYLE::NONE ) );
+
+                return aArc.GetStartEndingStyle() != LINE_ENDING_STYLE::NONE ? aArc.GetStart() : aArc.GetEnd();
+            };
+
+    std::unique_ptr<EDA_SHAPE_MOCK> flipped = makeArc();
+    flipped->Flip( { 0, 0 }, FLIP_DIRECTION::LEFT_RIGHT );
+    checkVectorEqual( endingPoint( *flipped ), { -1000, 0 } );
+
+    flipped = makeArc();
+    flipped->Flip( { 0, 0 }, FLIP_DIRECTION::TOP_BOTTOM );
+    checkVectorEqual( endingPoint( *flipped ), { 1000, 0 } );
+
+    std::unique_ptr<EDA_SHAPE_MOCK> mirrored = makeArc();
+    mirrored->Mirror( SEG( { 0, 0 }, { 0, 1000 } ) );
+    checkVectorEqual( endingPoint( *mirrored ), { -1000, 0 } );
 }
 
 

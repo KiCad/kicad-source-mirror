@@ -1180,7 +1180,9 @@ void EDA_SHAPE::flip( const VECTOR2I& aCentre, FLIP_DIRECTION aFlipDirection )
         MIRROR( m_end, aCentre, aFlipDirection );
         MIRROR( m_arcCenter, aCentre, aFlipDirection );
 
+        // Keep the arc direction.  The line endings stay with their points.
         std::swap( m_start, m_end );
+        std::swap( m_startEnding, m_endEnding );
         break;
 
     case SHAPE_T::POLY:
@@ -1240,9 +1242,17 @@ void EDA_SHAPE::mirror( const SEG& aAxis )
         break;
 
     case SHAPE_T::ARC:
-        SetArcGeometry( aAxis.ReflectPoint( m_start ), aAxis.ReflectPoint( GetArcMid() ),
-                        aAxis.ReflectPoint( m_end ) );
+    {
+        const VECTOR2I start = aAxis.ReflectPoint( m_start );
+
+        SetArcGeometry( start, aAxis.ReflectPoint( GetArcMid() ), aAxis.ReflectPoint( m_end ) );
+
+        // SetArcGeometry() swaps the ends of a reversed arc.  The line endings stay with their points.
+        if( m_start != start )
+            std::swap( m_startEnding, m_endEnding );
+
         break;
+    }
 
     case SHAPE_T::POLY:
         GetPolyShape().Mirror( aAxis );
