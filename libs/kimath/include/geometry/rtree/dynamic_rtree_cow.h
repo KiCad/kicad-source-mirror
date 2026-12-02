@@ -20,7 +20,10 @@
 #ifndef DYNAMIC_RTREE_COW_H
 #define DYNAMIC_RTREE_COW_H
 
+#include <algorithm>
+#include <array>
 #include <atomic>
+#include <limits>
 #include <memory>
 #include <vector>
 
@@ -138,7 +141,7 @@ public:
     {
         if( !m_root )
         {
-            m_root = m_allocator->Allocate();
+            m_root = allocator().Allocate();
             m_root->level = 0;
         }
         else
@@ -147,12 +150,17 @@ public:
         }
 
         // Use a simplified insertion for CoW (no forced reinsert to avoid complexity)
-        insertSimple( m_root, aMin, aMax, aData );
+        if( NODE* sibling = insertSimple( m_root, aMin, aMax, aData ) )
+            growRoot( sibling );
+
         m_count++;
     }
 
     /**
      * Remove an item. If nodes along the path are shared, they are copied first.
+     *
+     * An item whose box no longer matches its insertion box is still found by identity, so a
+     * stored item is never left behind.
      */
     bool Remove( const ELEMTYPE aMin[NUMDIMS], const ELEMTYPE aMax[NUMDIMS],
                  const DATATYPE& aData )
@@ -160,34 +168,47 @@ public:
         if( !m_root )
             return false;
 
-        ensureWritable( m_root );
+        std::vector<int> path;
 
-        if( removeImpl( m_root, aMin, aMax, aData ) )
+        if( !findPath( m_root, aMin, aMax, aData, path ) )
         {
-            m_count--;
+            ELEMTYPE anyMin[NUMDIMS], anyMax[NUMDIMS];
 
-            // Condense root
-            while( m_root && m_root->IsInternal() && m_root->count == 1 )
+            for( int d = 0; d < NUMDIMS; ++d )
             {
-                NODE* oldRoot = m_root;
-                m_root = m_root->children[0];
-
-                if( m_root )
-                    m_root->refcount.fetch_add( 1, std::memory_order_relaxed );
-
-                releaseNode( oldRoot );
+                anyMin[d] = std::numeric_limits<ELEMTYPE>::lowest();
+                anyMax[d] = std::numeric_limits<ELEMTYPE>::max();
             }
 
-            if( m_root && m_root->count == 0 )
-            {
-                releaseNode( m_root );
-                m_root = nullptr;
-            }
+            path.clear();
 
-            return true;
+            if( !findPath( m_root, anyMin, anyMax, aData, path ) )
+                return false;
         }
 
-        return false;
+        ensureWritable( m_root );
+        removePath( m_root, path, 0 );
+        m_count--;
+
+        // Condense root
+        while( m_root && m_root->IsInternal() && m_root->count == 1 )
+        {
+            NODE* oldRoot = m_root;
+            m_root = m_root->children[0];
+
+            if( m_root )
+                m_root->refcount.fetch_add( 1, std::memory_order_relaxed );
+
+            releaseNode( oldRoot );
+        }
+
+        if( m_root && m_root->count == 0 )
+        {
+            releaseNode( m_root );
+            m_root = nullptr;
+        }
+
+        return true;
     }
 
     /**
@@ -294,7 +315,7 @@ public:
 
         while( idx < aEntries.size() )
         {
-            NODE* leaf = m_allocator->Allocate();
+            NODE* leaf = allocator().Allocate();
             leaf->level = 0;
 
             int fill = std::min( static_cast<int>( TMAXNODES ),
@@ -321,7 +342,7 @@ public:
 
             while( ci < currentLevel.size() )
             {
-                NODE* parent = m_allocator->Allocate();
+                NODE* parent = allocator().Allocate();
                 parent->level = level;
 
                 int fill = std::min( static_cast<int>( TMAXNODES ),
@@ -349,6 +370,9 @@ public:
 
     size_t size() const { return m_count; }
     bool   empty() const { return m_count == 0; }
+
+    /// Number of node levels from the root down to the leaves, 0 for an empty tree
+    int Height() const { return m_root ? m_root->level + 1 : 0; }
 
     /**
      * Iterator for traversing all data items.
@@ -382,7 +406,7 @@ public:
 
         bool operator==( const Iterator& aOther ) const
         {
-            return m_atEnd == aOther.m_atEnd;
+            return m_atEnd == aOther.m_atEnd && ( m_atEnd || m_stack == aOther.m_stack );
         }
 
         bool operator!=( const Iterator& aOther ) const
@@ -395,6 +419,8 @@ public:
         {
             NODE* node;
             int   childIdx;
+
+            bool operator==( const STACK_ENTRY& ) const = default;
         };
 
         void advance()
@@ -453,7 +479,7 @@ private:
 
         if( aNode->refcount.load( std::memory_order_relaxed ) > 1 )
         {
-            NODE* copy = m_allocator->Allocate();
+            NODE* copy = allocator().Allocate();
             copy->count = aNode->count;
             copy->level = aNode->level;
             std::memcpy( copy->bounds, aNode->bounds, sizeof( aNode->bounds ) );
@@ -509,6 +535,15 @@ private:
         }
     }
 
+    /// A moved-from tree has given its allocator away and needs a new one before it allocates
+    ALLOC& allocator()
+    {
+        if( !m_allocator )
+            m_allocator = std::make_shared<ALLOC>();
+
+        return *m_allocator;
+    }
+
     /**
      * Free a node through the allocator that actually owns its memory.
      * Without this, freeing a parent-allocated node through the clone's
@@ -524,7 +559,7 @@ private:
 
         for( auto chain = m_parentChain; chain; chain = chain->next )
         {
-            if( chain->allocator->Owns( aNode ) )
+            if( chain->allocator && chain->allocator->Owns( aNode ) )
             {
                 chain->allocator->Free( aNode );
                 return;
@@ -543,97 +578,167 @@ private:
     }
 
     /**
-     * Simplified insertion (no forced reinsert, just split on overflow).
-     * Sufficient for PNS router's incremental modifications to cloned trees.
+     * Simplified insertion (no forced reinsert, just split on overflow) into a node the caller
+     * has already made writable.
+     *
+     * @return the new sibling when aNode split, which the caller must link into the parent.
      */
-    void insertSimple( NODE* aNode, const ELEMTYPE aMin[NUMDIMS],
-                       const ELEMTYPE aMax[NUMDIMS], const DATATYPE& aData )
+    NODE* insertSimple( NODE* aNode, const ELEMTYPE aMin[NUMDIMS], const ELEMTYPE aMax[NUMDIMS], const DATATYPE& aData )
     {
         if( aNode->IsLeaf() )
         {
-            if( !aNode->IsFull() )
+            SPLIT_ENTRY entry;
+
+            for( int d = 0; d < NUMDIMS; ++d )
             {
-                int slot = aNode->count;
-                aNode->SetChildBounds( slot, aMin, aMax );
-                aNode->SetInsertBounds( slot, aMin, aMax );
-                aNode->data[slot] = aData;
-                aNode->count++;
+                entry.min[d] = entry.insertMin[d] = aMin[d];
+                entry.max[d] = entry.insertMax[d] = aMax[d];
             }
-            else
+
+            entry.data = aData;
+
+            if( aNode->IsFull() )
+                return splitNode( aNode, entry );
+
+            appendEntry( aNode, entry );
+            return nullptr;
+        }
+
+        // Choose child with minimum area enlargement
+        int     bestIdx = 0;
+        int64_t bestAreaInc = std::numeric_limits<int64_t>::max();
+        int64_t bestArea = std::numeric_limits<int64_t>::max();
+
+        for( int i = 0; i < aNode->count; ++i )
+        {
+            int64_t areaInc = aNode->ChildEnlargement( i, aMin, aMax );
+            int64_t area = aNode->ChildArea( i );
+
+            if( areaInc < bestAreaInc || ( areaInc == bestAreaInc && area < bestArea ) )
             {
-                // Simple split: sort by center of longest axis, split in half
-                simpleSplit( aNode, aMin, aMax, aData );
+                bestIdx = i;
+                bestAreaInc = areaInc;
+                bestArea = area;
             }
+        }
+
+        NODE* child = aNode->children[bestIdx];
+        ensureWritable( child );
+        aNode->children[bestIdx] = child;
+
+        NODE* childSibling = insertSimple( child, aMin, aMax, aData );
+
+        ELEMTYPE childMin[NUMDIMS], childMax[NUMDIMS];
+        child->ComputeEnclosingBounds( childMin, childMax );
+        aNode->SetChildBounds( bestIdx, childMin, childMax );
+
+        if( !childSibling )
+            return nullptr;
+
+        SPLIT_ENTRY entry;
+        childSibling->ComputeEnclosingBounds( entry.min, entry.max );
+        entry.child = childSibling;
+
+        if( aNode->IsFull() )
+            return splitNode( aNode, entry );
+
+        appendEntry( aNode, entry );
+        return nullptr;
+    }
+
+    /**
+     * Put the old root and its new sibling under a fresh root.
+     *
+     * Runs only after the insert has unwound, so the old root's bounds already hold the new item.
+     */
+    void growRoot( NODE* aSibling )
+    {
+        NODE* newRoot = allocator().Allocate();
+        newRoot->level = m_root->level + 1;
+
+        SPLIT_ENTRY entry;
+        m_root->ComputeEnclosingBounds( entry.min, entry.max );
+        entry.child = m_root;
+        appendEntry( newRoot, entry );
+
+        aSibling->ComputeEnclosingBounds( entry.min, entry.max );
+        entry.child = aSibling;
+        appendEntry( newRoot, entry );
+
+        m_root = newRoot;
+    }
+
+    struct SPLIT_ENTRY
+    {
+        ELEMTYPE min[NUMDIMS];
+        ELEMTYPE max[NUMDIMS];
+        ELEMTYPE insertMin[NUMDIMS];
+        ELEMTYPE insertMax[NUMDIMS];
+        DATATYPE data = {};
+        NODE*    child = nullptr;
+        int64_t  sortKey = 0;
+    };
+
+    static void appendEntry( NODE* aNode, const SPLIT_ENTRY& aEntry )
+    {
+        int slot = aNode->count++;
+        aNode->SetChildBounds( slot, aEntry.min, aEntry.max );
+
+        if( aNode->IsLeaf() )
+        {
+            aNode->SetInsertBounds( slot, aEntry.insertMin, aEntry.insertMax );
+            aNode->data[slot] = aEntry.data;
         }
         else
         {
-            // Choose child with minimum area enlargement
-            int    bestIdx = 0;
-            int64_t bestAreaInc = std::numeric_limits<int64_t>::max();
-
-            for( int i = 0; i < aNode->count; ++i )
-            {
-                int64_t areaInc = aNode->ChildEnlargement( i, aMin, aMax );
-
-                if( areaInc < bestAreaInc )
-                {
-                    bestIdx = i;
-                    bestAreaInc = areaInc;
-                }
-            }
-
-            NODE* child = aNode->children[bestIdx];
-            ensureWritable( child );
-            aNode->children[bestIdx] = child;
-
-            int oldCount = child->count;
-            insertSimple( child, aMin, aMax, aData );
-
-            // Update child bbox in parent
-            ELEMTYPE childMin[NUMDIMS], childMax[NUMDIMS];
-            child->ComputeEnclosingBounds( childMin, childMax );
-            aNode->SetChildBounds( bestIdx, childMin, childMax );
-
-            // Check if child split (count decreased means it was split and a sibling created)
-            if( child->count < oldCount && child->IsInternal() )
-            {
-                // The split created a new root subtree, handle it
-                // For simplicity in CoW, we just accept the tree as-is
-            }
+            aNode->children[slot] = aEntry.child;
         }
     }
 
     /**
-     * Simple split for CoW insertion: median split along longest axis.
+     * Median split of a full node plus aExtra along the longest axis.
+     *
+     * Moved children keep their refcount since each still has exactly one parent in this tree.
+     *
+     * @return the new sibling at the same level as aNode.
      */
-    void simpleSplit( NODE* aNode, const ELEMTYPE aMin[NUMDIMS],
-                      const ELEMTYPE aMax[NUMDIMS], const DATATYPE& aData )
+    NODE* splitNode( NODE* aNode, const SPLIT_ENTRY& aExtra )
     {
-        struct ENTRY
+        std::array<SPLIT_ENTRY, TMAXNODES + 1> entries;
+
+        for( int i = 0; i < aNode->count; ++i )
         {
-            ELEMTYPE min[NUMDIMS];
-            ELEMTYPE max[NUMDIMS];
-            ELEMTYPE insertMin[NUMDIMS];
-            ELEMTYPE insertMax[NUMDIMS];
-            DATATYPE data;
-            int64_t  sortKey;
-        };
+            SPLIT_ENTRY& entry = entries[i];
+            aNode->GetChildBounds( i, entry.min, entry.max );
 
-        int total = aNode->count + 1;
-        std::vector<ENTRY> entries( total );
+            if( aNode->IsLeaf() )
+            {
+                aNode->GetInsertBounds( i, entry.insertMin, entry.insertMax );
+                entry.data = aNode->data[i];
+            }
+            else
+            {
+                entry.child = aNode->children[i];
+            }
+        }
 
-        // Find longest axis
-        ELEMTYPE nodeMin[NUMDIMS], nodeMax[NUMDIMS];
-        aNode->ComputeEnclosingBounds( nodeMin, nodeMax );
+        entries[aNode->count] = aExtra;
 
-        int bestAxis = 0;
-        ELEMTYPE bestExtent = 0;
+        int     bestAxis = 0;
+        int64_t bestExtent = -1;
 
         for( int d = 0; d < NUMDIMS; ++d )
         {
-            ELEMTYPE lo = std::min( nodeMin[d], aMin[d] );
-            ELEMTYPE hi = std::max( nodeMax[d], aMax[d] );
-            ELEMTYPE extent = hi - lo;
+            ELEMTYPE lo = entries[0].min[d];
+            ELEMTYPE hi = entries[0].max[d];
+
+            for( const SPLIT_ENTRY& entry : entries )
+            {
+                lo = std::min( lo, entry.min[d] );
+                hi = std::max( hi, entry.max[d] );
+            }
+
+            int64_t extent = static_cast<int64_t>( hi ) - lo;
 
             if( extent > bestExtent )
             {
@@ -642,158 +747,81 @@ private:
             }
         }
 
-        // Gather entries
-        for( int i = 0; i < aNode->count; ++i )
-        {
-            aNode->GetChildBounds( i, entries[i].min, entries[i].max );
-            aNode->GetInsertBounds( i, entries[i].insertMin, entries[i].insertMax );
-            entries[i].data = aNode->data[i];
-            entries[i].sortKey = static_cast<int64_t>( entries[i].min[bestAxis] )
-                                 + entries[i].max[bestAxis];
-        }
+        for( SPLIT_ENTRY& entry : entries )
+            entry.sortKey = static_cast<int64_t>( entry.min[bestAxis] ) + entry.max[bestAxis];
 
-        for( int d = 0; d < NUMDIMS; ++d )
-        {
-            entries[aNode->count].min[d] = aMin[d];
-            entries[aNode->count].max[d] = aMax[d];
-            entries[aNode->count].insertMin[d] = aMin[d];
-            entries[aNode->count].insertMax[d] = aMax[d];
-        }
+        std::stable_sort( entries.begin(), entries.end(),
+                          []( const SPLIT_ENTRY& a, const SPLIT_ENTRY& b )
+                          {
+                              return a.sortKey < b.sortKey;
+                          } );
 
-        entries[aNode->count].data = aData;
-        entries[aNode->count].sortKey = static_cast<int64_t>( aMin[bestAxis] )
-                                        + aMax[bestAxis];
-
-        std::sort( entries.begin(), entries.end(),
-                   []( const ENTRY& a, const ENTRY& b )
-                   {
-                       return a.sortKey < b.sortKey;
-                   } );
-
-        int splitIdx = total / 2;
-
-        // Rebuild this node with first half
+        NODE* sibling = allocator().Allocate();
+        sibling->level = aNode->level;
         aNode->count = 0;
 
-        for( int i = 0; i < splitIdx; ++i )
-        {
-            int slot = aNode->count;
-            aNode->SetChildBounds( slot, entries[i].min, entries[i].max );
-            aNode->SetInsertBounds( slot, entries[i].insertMin, entries[i].insertMax );
-            aNode->data[slot] = entries[i].data;
-            aNode->count++;
-        }
+        const size_t splitIdx = entries.size() / 2;
 
-        // Create sibling with second half
-        NODE* sibling = m_allocator->Allocate();
-        sibling->level = 0;
+        for( size_t i = 0; i < entries.size(); ++i )
+            appendEntry( i < splitIdx ? aNode : sibling, entries[i] );
 
-        for( int i = splitIdx; i < total; ++i )
-        {
-            int slot = sibling->count;
-            sibling->SetChildBounds( slot, entries[i].min, entries[i].max );
-            sibling->SetInsertBounds( slot, entries[i].insertMin, entries[i].insertMax );
-            sibling->data[slot] = entries[i].data;
-            sibling->count++;
-        }
-
-        // Need to propagate the sibling up. For the CoW case, if there's no room in the
-        // parent we need to handle it. Since we modify the root on Insert, we handle
-        // root splits here.
-        ELEMTYPE sibMin[NUMDIMS], sibMax[NUMDIMS];
-        sibling->ComputeEnclosingBounds( sibMin, sibMax );
-
-        if( aNode == m_root )
-        {
-            NODE* newRoot = m_allocator->Allocate();
-            newRoot->level = 1;
-
-            ELEMTYPE nMin[NUMDIMS], nMax[NUMDIMS];
-            aNode->ComputeEnclosingBounds( nMin, nMax );
-
-            newRoot->SetChildBounds( 0, nMin, nMax );
-            newRoot->children[0] = aNode;
-            newRoot->SetChildBounds( 1, sibMin, sibMax );
-            newRoot->children[1] = sibling;
-            newRoot->count = 2;
-            m_root = newRoot;
-        }
-        else
-        {
-            // For non-root splits in CoW trees, we need to find the parent.
-            // This is a limitation of the simplified CoW approach -- the parent
-            // should be tracked during traversal. For now, create a new root.
-            NODE* newRoot = m_allocator->Allocate();
-            newRoot->level = m_root->level + 1;
-
-            ELEMTYPE rMin[NUMDIMS], rMax[NUMDIMS];
-            m_root->ComputeEnclosingBounds( rMin, rMax );
-
-            // Incorporate sibling bbox into root bbox
-            for( int d = 0; d < NUMDIMS; ++d )
-            {
-                if( sibMin[d] < rMin[d] )
-                    rMin[d] = sibMin[d];
-
-                if( sibMax[d] > rMax[d] )
-                    rMax[d] = sibMax[d];
-            }
-
-            newRoot->SetChildBounds( 0, rMin, rMax );
-            newRoot->children[0] = m_root;
-            newRoot->SetChildBounds( 1, sibMin, sibMax );
-            newRoot->children[1] = sibling;
-            newRoot->count = 2;
-            m_root = newRoot;
-        }
+        return sibling;
     }
 
-    bool removeImpl( NODE* aNode, const ELEMTYPE aMin[NUMDIMS],
-                     const ELEMTYPE aMax[NUMDIMS], const DATATYPE& aData )
+    /**
+     * Read-only search for aData within aMin/aMax, recording the slot taken at each level.
+     */
+    bool findPath( const NODE* aNode, const ELEMTYPE aMin[NUMDIMS], const ELEMTYPE aMax[NUMDIMS], const DATATYPE& aData,
+                   std::vector<int>& aPath ) const
     {
-        if( aNode->IsLeaf() )
-        {
-            for( int i = 0; i < aNode->count; ++i )
-            {
-                if( aNode->data[i] == aData
-                    && aNode->ChildOverlaps( i, aMin, aMax ) )
-                {
-                    aNode->RemoveChild( i );
-                    return true;
-                }
-            }
-
-            return false;
-        }
-
         for( int i = 0; i < aNode->count; ++i )
         {
             if( !aNode->ChildOverlaps( i, aMin, aMax ) )
                 continue;
 
-            NODE* child = aNode->children[i];
-            ensureWritable( child );
-            aNode->children[i] = child;
+            aPath.push_back( i );
 
-            if( removeImpl( child, aMin, aMax, aData ) )
+            if( aNode->IsLeaf() ? aNode->data[i] == aData : findPath( aNode->children[i], aMin, aMax, aData, aPath ) )
             {
-                if( child->count > 0 )
-                {
-                    ELEMTYPE childMin[NUMDIMS], childMax[NUMDIMS];
-                    child->ComputeEnclosingBounds( childMin, childMax );
-                    aNode->SetChildBounds( i, childMin, childMax );
-                }
-                else
-                {
-                    releaseNode( child );
-                    aNode->RemoveChild( i );
-                }
-
                 return true;
             }
+
+            aPath.pop_back();
         }
 
         return false;
+    }
+
+    /**
+     * Remove the entry at the end of aPath, copying only the nodes on that path.
+     */
+    void removePath( NODE* aNode, const std::vector<int>& aPath, size_t aDepth )
+    {
+        int slot = aPath[aDepth];
+
+        if( aNode->IsLeaf() )
+        {
+            aNode->RemoveChild( slot );
+            return;
+        }
+
+        NODE* child = aNode->children[slot];
+        ensureWritable( child );
+        aNode->children[slot] = child;
+
+        removePath( child, aPath, aDepth + 1 );
+
+        if( child->count > 0 )
+        {
+            ELEMTYPE childMin[NUMDIMS], childMax[NUMDIMS];
+            child->ComputeEnclosingBounds( childMin, childMax );
+            aNode->SetChildBounds( slot, childMin, childMax );
+        }
+        else
+        {
+            releaseNode( child );
+            aNode->RemoveChild( slot );
+        }
     }
 
     // Unwind every level once the visitor stops
