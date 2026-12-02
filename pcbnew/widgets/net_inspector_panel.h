@@ -66,8 +66,10 @@ public:
 
     /**
      * Notification from file loader when board changed and connectivity rebuilt
+     *
+     * @param aBoardLoaded false for the blank board left by a failed load, which owns no project settings
      */
-    virtual void OnBoardChanged() {}
+    virtual void OnBoardChanged( bool aBoardLoaded ) {}
 
 protected:
     // User-driven UI events (override in derrived classes as required)

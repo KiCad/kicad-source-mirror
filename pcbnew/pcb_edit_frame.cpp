@@ -2371,7 +2371,7 @@ void PCB_EDIT_FRAME::OnBoardLoaded()
 
     // Sync the net inspector now we have connectivity calculated
     if( m_netInspectorPanel )
-        m_netInspectorPanel->OnBoardChanged();
+        m_netInspectorPanel->OnBoardChanged( true );
 
     // Display the loaded board:
     Zoom_Automatique( false );

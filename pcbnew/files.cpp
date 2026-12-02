@@ -61,6 +61,7 @@
 #include <kiplatform/ui.h>
 #include <widgets/appearance_controls.h>
 #include <widgets/mdw_save_prompt.h>
+#include <widgets/net_inspector_panel.h>
 #include <widgets/wx_infobar.h>
 #include <widgets/wx_progress_reporters.h>
 #include <settings/settings_manager.h>
@@ -809,7 +810,8 @@ bool PCB_EDIT_FRAME::OpenProjectFiles( const std::vector<wxString>& aFileSet, in
         if( failedLoad || !loadedBoard )
         {
             // We didn't create a new blank board above, so do that now
-            Clear_Pcb( false );
+            if( Clear_Pcb( false ) && m_netInspectorPanel )
+                m_netInspectorPanel->OnBoardChanged( false );
 
             // Show any messages collected before the failure
             if( KISTATUSBAR* statusBar = dynamic_cast<KISTATUSBAR*>( GetStatusBar() ) )
@@ -845,7 +847,10 @@ bool PCB_EDIT_FRAME::OpenProjectFiles( const std::vector<wxString>& aFileSet, in
                     DisplayErrorMessage( this, _( "Duplicate imported layer name" ),
                                          wxString::Format( _( "Layer name '%s' is already in use." ), name ) );
                     delete loadedBoard;
-                    Clear_Pcb( false );
+
+                    if( Clear_Pcb( false ) && m_netInspectorPanel )
+                        m_netInspectorPanel->OnBoardChanged( false );
+
                     return false;
                 }
             }

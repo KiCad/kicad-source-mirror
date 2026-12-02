@@ -848,6 +848,7 @@ public:
         // BeforeReset() drives the canceller, dropping any deferred EnsureVisible before the
         // clear frees items it may point at.
         BeforeReset();
+        m_custom_group_map.clear();
         m_items.clear();
         AfterReset();
     }
