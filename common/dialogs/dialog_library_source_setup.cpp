@@ -36,6 +36,8 @@
 #include <libraries/library_table.h>
 #include <mail_type.h>
 #include <mdw/client/mdw_overwritten_parts.h>
+#include <mdw/mdw_backend_supervisor.h>
+#include <mdw/mdw_session.h>
 #include <pgm_base.h>
 #include <project.h>
 #include <project/project_file.h>
@@ -43,6 +45,7 @@
 #include <settings/common_settings.h>
 #include <settings/settings_manager.h>
 #include <string_utils.h>
+#include <thread_pool.h>
 #include <widgets/mdw_editing.h>
 #include <widgets/mdw_part_controller.h>
 #include <widgets/ui_common.h>
@@ -380,6 +383,10 @@ MDW_RESULT ShowConnectionTest( DIALOG_SHIM* aDialog, wxStaticText* aStatus, cons
     typed.fields[wxS( "username" )] = aUsername->GetValue();
     typed.fields[wxS( "password" )] = aPassword->GetValue();
 
+    // aKeep is the dialog's, which can close while the worker runs
+    std::shared_ptr<MDW_SESSION>  kept;
+    std::shared_ptr<MDW_SESSION>* keep = aKeep ? &kept : nullptr;
+
     auto test = [&]( const std::optional<MDW_HOST_KEY>& aTrust )
     {
         // The test stops itself at its own deadline, and at once when the user cancels
@@ -387,16 +394,16 @@ MDW_RESULT ShowConnectionTest( DIALOG_SHIM* aDialog, wxStaticText* aStatus, cons
                                         [=]()
                                         {
                                             return MDW_SETUP::TestConnection( aBackendId, aWorkspaceId, aLocator,
-                                                                              aProjectPath, typed, aTrust, aKeep,
+                                                                              aProjectPath, typed, aTrust, keep,
                                                                               aKeyFile );
                                         } );
     };
 
-    TESTED              tested = test( std::nullopt );
     wxWeakRef<wxWindow> alive( aDialog );
+    TESTED              tested = test( std::nullopt );
 
     // The dialog's own fields hold the credentials, so only a host key is asked about here
-    if( tested.second.connection.phase == MDW_CONNECTION::TRUST_NEEDED )
+    if( alive && tested.second.connection.phase == MDW_CONNECTION::TRUST_NEEDED )
     {
         MdwResolveConnection( aDialog, tested.second.connection,
                               [&]( const MDW_CONNECTION_ANSWER& aAnswer )
@@ -406,7 +413,21 @@ MDW_RESULT ShowConnectionTest( DIALOG_SHIM* aDialog, wxStaticText* aStatus, cons
     }
 
     if( !alive )
+    {
+        if( kept )
+        {
+            GetKiCadThreadPool().detach_task(
+                    [session = std::move( kept )]()
+                    {
+                        session->Supervisor()->Shutdown();
+                    } );
+        }
+
         return MDW_RESULT::Fail( MDW_ERROR_CODE::CANCELLED );
+    }
+
+    if( kept )
+        *aKeep = std::move( kept );
 
     if( tested.first.error == MDW_ERROR_CODE::CANCELLED )
     {
