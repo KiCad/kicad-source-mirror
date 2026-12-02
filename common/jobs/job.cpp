@@ -102,10 +102,15 @@ wxString JOB::ResolveOutputPath( const wxString& aPath, bool aPathIsDirectory, P
     std::function<bool( wxString* )> textResolver =
             [&]( wxString* token ) -> bool
             {
+                if( TextVarOverrideResolver( token ) )
+                    return true;
+
                 if( m_titleBlock.TextVarResolver( token, aProject ) )
                     return true;
+
                 if( aProject )
                     return aProject->TextVarResolver( token );
+
                 return false;
             };
 
@@ -164,6 +169,20 @@ void JOB::SetConfiguredOutputPath( const wxString& aPath )
     // A newly configured path must take precedence over any transient working path left over
     // from a prior run that fell back to a generated filename.
     m_workingOutputPath.clear();
+}
+
+
+bool JOB::TextVarOverrideResolver( wxString* aToken ) const
+{
+    wxCHECK( aToken, false );
+
+    if( m_varOverrides.count( *aToken ) )
+    {
+        *aToken = m_varOverrides.at( *aToken );
+        return true;
+    }
+
+    return false;
 }
 
 

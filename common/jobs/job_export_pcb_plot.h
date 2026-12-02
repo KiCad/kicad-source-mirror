@@ -41,6 +41,8 @@ public:
 
     JOB_EXPORT_PCB_PLOT( PLOT_FORMAT aFormat, const std::string& aType, bool aOutputIsDirectory );
 
+    void FromJson( const nlohmann::json& aJson ) override;
+
 public:
     std::optional<wxString> m_argLayers;
     std::optional<wxString> m_argCommonLayers;

@@ -107,3 +107,12 @@ JOB_EXPORT_PCB_PLOT::JOB_EXPORT_PCB_PLOT( PLOT_FORMAT aFormat, const std::string
 
     m_params.emplace_back( new JOB_PARAM<wxString>( "variant", &m_variant, m_variant ) );
 }
+
+
+void JOB_EXPORT_PCB_PLOT::FromJson( const nlohmann::json& aJson )
+{
+    JOB::FromJson( aJson );
+
+    if( aJson.contains( "variant" ) )
+        m_varOverrides[wxString( "VARIANT" )] = wxString( aJson.at( "variant" ) );
+}
