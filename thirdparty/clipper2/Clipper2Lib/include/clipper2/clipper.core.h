@@ -1161,6 +1161,46 @@ namespace Clipper2Lib
       {
         ip.x = static_cast<T>(RoundToInt64(ln1a.x + t * dx1));
         ip.y = static_cast<T>(RoundToInt64(ln1a.y + t * dy1));
+
+        // an end of one segment within half a unit of the other's line is the crossing as nearly
+        // as rounding can place it, so a crossing rounded beside it takes that end rather than
+        // leave near coincident edges a vertex a unit away. A unit's move can reshape what short
+        // segments bound, so they keep the rounded crossing
+        const double len1 = std::sqrt(dx1 * dx1 + dy1 * dy1);
+        const double len2 = std::sqrt(dx2 * dx2 + dy2 * dy2);
+        constexpr double min_snap_len = 8.0;
+
+        if (len1 >= min_snap_len && len2 >= min_snap_len)
+        {
+          auto on_line = [&wide](const Point<T>& pt, const Point<T>& org, double dx, double dy, double len)
+          {
+            return std::fabs(dx * static_cast<double>(wide(pt.y) - org.y) -
+              dy * static_cast<double>(wide(pt.x) - org.x)) <= 0.5 * len;
+          };
+          const Point<T>* ends[4] = { &ln1a, &ln1b, &ln2a, &ln2b };
+          const bool on_other[4] = { on_line(ln1a, ln2a, dx2, dy2, len2), on_line(ln1b, ln2a, dx2, dy2, len2),
+            on_line(ln2a, ln1a, dx1, dy1, len1), on_line(ln2b, ln1a, dx1, dy1, len1) };
+          const Point<T>* nearest = nullptr;
+          int64_t nearest_dist = 3; // more than the largest distance a snap may cover
+
+          for (int i = 0; i < 4; ++i)
+          {
+            const int64_t ex = std::abs(wide(ends[i]->x) - wide(ip.x));
+            const int64_t ey = std::abs(wide(ends[i]->y) - wide(ip.y));
+
+            if (on_other[i] && ex <= 1 && ey <= 1 && ex + ey < nearest_dist)
+            {
+              nearest = ends[i];
+              nearest_dist = ex + ey;
+            }
+          }
+
+          if (nearest)
+          {
+            ip.x = nearest->x;
+            ip.y = nearest->y;
+          }
+        }
       }
       else
       {
