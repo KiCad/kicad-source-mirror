@@ -3282,14 +3282,26 @@ std::unique_ptr<FOOTPRINT> BOARD_BUILDER::buildFootprint( const BLK_0x2D_FOOTPRI
         if( textClass == LAYER_INFO::CLASS::REF_DES && isSilk )
         {
             // Visible silkscreen refdes updates the built-in REFERENCE field.
+            // A '*' template placeholder keeps the existing reference.
             PCB_FIELD* const refDes = fp->GetField( FIELD_T::REFERENCE );
+            const wxString   existingRef = fp->GetReference();
 
-            // KiCad netlisting requires non-digit + digit annotation.
-            if( !text->GetText().IsEmpty() && !wxIsalpha( text->GetText()[0] ) )
-                text->SetText( wxString( "UNK" ) + text->GetText() );
+            if( text->GetText().Contains( wxS( "*" ) ) )
+            {
+                *refDes = PCB_FIELD( *text, FIELD_T::REFERENCE );
+                refDes->SetText( existingRef );
+                refDes->SetTextAngle( text->GetTextAngle() );
+                refDes->SetVisible( !existingRef.IsEmpty() );
+            }
+            else
+            {
+                // KiCad netlisting requires non-digit + digit annotation.
+                if( !text->GetText().IsEmpty() && !wxIsalpha( text->GetText()[0] ) )
+                    text->SetText( wxString( "UNK" ) + text->GetText() );
 
-            *refDes = PCB_FIELD( *text, FIELD_T::REFERENCE );
-            refDes->SetTextAngle( text->GetTextAngle() ); // Set to absolute orientation
+                *refDes = PCB_FIELD( *text, FIELD_T::REFERENCE );
+                refDes->SetTextAngle( text->GetTextAngle() ); // Set to absolute orientation
+            }
         }
         else if( textClass == LAYER_INFO::CLASS::REF_DES && isAssembly )
         {
