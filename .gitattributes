@@ -55,6 +55,9 @@ thirdparty/libwmf/**    -format.clang-format-kicad -whitespace
 # Vendored json-schema-validator sources are upstream sources and must not be reformatted
 thirdparty/json_schema_validator/**    -format.clang-format-kicad -whitespace
 
+# Vendored Clipper2 sources are upstream sources and must not be reformatted
+thirdparty/clipper2/Clipper2Lib/**    -format.clang-format-kicad -whitespace
+
 # Scripts
 *.bat   text eol=crlf
 

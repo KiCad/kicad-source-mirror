@@ -4,9 +4,11 @@ set(CLIPPER2_INC
   Clipper2Lib/include/clipper2/clipper.h
   Clipper2Lib/include/clipper2/clipper.core.h
   Clipper2Lib/include/clipper2/clipper.engine.h
+  Clipper2Lib/include/clipper2/clipper.export.h
   Clipper2Lib/include/clipper2/clipper.minkowski.h
   Clipper2Lib/include/clipper2/clipper.offset.h
   Clipper2Lib/include/clipper2/clipper.rectclip.h
+  Clipper2Lib/include/clipper2/clipper.version.h
 )
 
 set(CLIPPER2_SRC
@@ -23,6 +25,10 @@ target_include_directories(clipper2
 )
 
 target_compile_definitions(clipper2 PUBLIC USINGZ)
+
+# GCC fuses a * b + c on FMA targets and has no pragma to stop it, which moves Clipper2's rounding off
+# the other platforms. libs/kimath passes the same option to its sources that use the header math
+target_compile_options(clipper2 PRIVATE $<$<COMPILE_LANG_AND_ID:CXX,GNU>:-ffp-contract=off>)
 
 if (MSVC)
   target_compile_options(clipper2 PRIVATE /W4 /WX)
