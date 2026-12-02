@@ -139,6 +139,22 @@
                     "comment": "Padstack 200C125D, plated mech hole",
                     "extraBlockTest": true
                 }
+            ],
+            "boardExpectations": [
+                {
+                    "$comment": "Matches the DESIGN_OUTLINE records in the .alg reference for this board.",
+                    "type": "item",
+                    "itemType": "board_graphic",
+                    "expr": "A.Layer == 'Edge.Cuts'",
+                    "totalSegments": 8
+                },
+                {
+                    "$comment": "Footprint courtyards.",
+                    "type": "item",
+                    "itemType": "fp_graphic",
+                    "expr": "A.Layer == 'F.CrtYd'",
+                    "count": 263
+                }
             ]
         },
         "BeagleBone-AI-64": {
@@ -197,6 +213,13 @@
                 {
                     "type": "net",
                     "name": ["3V3", "5V_IN", "GND"]
+                },
+                {
+                    "comment": "Matches the DESIGN_OUTLINE records in the .alg reference for this board.",
+                    "type": "item",
+                    "itemType": "board_graphic",
+                    "expr": "A.Layer == 'Edge.Cuts'",
+                    "totalSegments": 30
                 }
             ]
         },

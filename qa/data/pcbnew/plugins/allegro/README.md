@@ -102,6 +102,7 @@ Current expectation types include:
     - If not given, the expectation is that there should be at least one matching item
   - `parentExpr`: if the item has a parent (e.g. footprint or group), the expression that should match
     and items that match `expr`.
+  - `totalSegments` - checks the total number of segments for matching polygonal graphic (arcs count as one segment each)
 - `net` - checks net properties
   - `count` - checks the number of nets (same structure as `expr` count)
   - `name` - checks that there are nets with names matching this pattern (can be a glob). If count is

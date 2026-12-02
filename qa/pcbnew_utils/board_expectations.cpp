@@ -709,11 +709,40 @@ public:
     std::optional<wxString>          m_Expression;
     std::optional<ITEM_TYPE>         m_ItemType;
     std::optional<SCALAR_CONSTRAINT> m_ExpectedMatches;
+    std::optional<SCALAR_CONSTRAINT> m_ExpectedSegments;
     std::optional<wxString>          m_ParentExpr;
 
     static void reportError( const wxString& aMessage, int aOffset )
     {
         BOOST_TEST_FAIL( "Expression error: " << aMessage.ToStdString() << " at offset " << aOffset );
+    }
+
+    /**
+     * Count the segments that make up a graphic item's outline.
+     *
+     * Arcs and circles count as one segment each, rectangles as four, and polygons as the
+     * number of segments (lines or arcs) in their main outline. Non-graphic items have no
+     * segments.
+     */
+    static int countSegments( const BOARD_ITEM& aItem )
+    {
+        if( aItem.Type() != PCB_SHAPE_T )
+            return 0;
+
+        const PCB_SHAPE& shape = static_cast<const PCB_SHAPE&>( aItem );
+
+        switch( shape.GetShape() )
+        {
+        case SHAPE_T::RECTANGLE: return 4;
+
+        case SHAPE_T::POLY:
+        {
+            const SHAPE_POLY_SET& poly = shape.GetPolyShape();
+            return poly.OutlineCount() > 0 ? poly.COutline( 0 ).ShapeCount() : 0;
+        }
+
+        default: return 1;
+        }
     }
 
     void RunTest( const BOARD& aBrd ) const override
@@ -770,10 +799,14 @@ public:
         }
 
         size_t matchCount = 0;
+        size_t segmentCount = 0;
 
         if( !m_Expression.has_value() )
         {
             matchCount = items.size();
+
+            for( const BOARD_ITEM* item : items )
+                segmentCount += countSegments( *item );
         }
         else
         {
@@ -784,6 +817,7 @@ public:
                 if( matchItem( *item, ucode ) )
                 {
                     matchCount++;
+                    segmentCount += countSegments( *item );
 
                     if( m_ParentExpr.has_value() )
                     {
@@ -813,6 +847,14 @@ public:
         {
             BOOST_TEST( matchCount > 0, "Expected expression to match at least one item, but it matched none" );
         }
+
+        if( m_ExpectedSegments.has_value() )
+        {
+            BOOST_TEST_CONTEXT( "Total segments: " + m_ExpectedSegments->Describe() )
+            {
+                CheckConstraint( *m_ExpectedSegments, static_cast<int>( segmentCount ) );
+            }
+        }
     }
 
     std::string GetName() const override
@@ -821,6 +863,8 @@ public:
         ss << "Eval: " << m_Expression.value_or( "<no_expr>" );
         if( m_ExpectedMatches.has_value() )
             ss << ", expected matches: " << m_ExpectedMatches->Describe();
+        if( m_ExpectedSegments.has_value() )
+            ss << ", expected segments: " << m_ExpectedSegments->Describe();
         return ss.str();
     }
 
@@ -1135,6 +1179,24 @@ static std::unique_ptr<BOARD_EXPECTATION> createItemExprExpectation( const nlohm
     if( aExpectationEntry.contains( "parentExpr" ) )
     {
         evalExpectation->m_ParentExpr = aExpectationEntry.at( "parentExpr" ).get<std::string>();
+    }
+
+    if( aExpectationEntry.contains( "totalSegments" ) )
+    {
+        evalExpectation->m_ExpectedSegments =
+                SCALAR_CONSTRAINT::FromJson( aExpectationEntry.at( "totalSegments" ), SCALAR_CONSTRAINT::ROLE::COUNT );
+
+        // Segment counting only applies to graphics, so reject item types that can never match.
+        if( evalExpectation->m_ItemType.has_value() )
+        {
+            using ITYPE = ITEM_EVAL_EXPECTATION::ITEM_TYPE;
+            const ITYPE itemType = *evalExpectation->m_ItemType;
+
+            if( itemType != ITYPE::BOARD_GRAPHIC && itemType != ITYPE::FP_GRAPHIC && itemType != ITYPE::ANY )
+            {
+                throw std::runtime_error( "Eval expectation 'totalSegments' requires a graphic item type" );
+            }
+        }
     }
 
     return evalExpectation;
