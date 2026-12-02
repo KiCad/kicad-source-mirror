@@ -442,19 +442,6 @@ bool DIALOG_BOARD_SETUP::TransferDataFromWindow()
     PANEL_SETUP_CONSTRAINTS::CopySettings( *m_stagedSettings, boardSettings );
     PANEL_SETUP_MASK_AND_PASTE::CopySettings( *m_stagedSettings, boardSettings );
 
-    // The engine builds its implicit rules from the board defaults, so it starts after they land
-    if( saveRules )
-    {
-        try
-        {
-            boardSettings.m_DRCEngine->InitEngine( m_frame->GetBoard()->GetDesignRulesPath() );
-        }
-        catch( PARSE_ERROR& )
-        {
-            // The rules are saved. DRC reports any compile problem when it runs.
-        }
-    }
-
     // References to renamed profiles can only be fixed up after all pages have saved
     auto* tuningProfiles =
             static_cast<PANEL_SETUP_TUNING_PROFILES*>( m_treebook->GetResolvedPage( m_tuningProfilesPage ) );
