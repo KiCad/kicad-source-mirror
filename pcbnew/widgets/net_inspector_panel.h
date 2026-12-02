@@ -55,6 +55,11 @@ public:
     virtual void OnParentSetupChanged() {};
 
     /**
+     * Rebuild every net after a netlist update moved items between nets
+     */
+    virtual void OnNetlistUpdated() {}
+
+    /**
      * Save the net inspector settings - called from EDA_EDIT_FRAME when hiding the panel
      */
     virtual void SaveSettings() {};

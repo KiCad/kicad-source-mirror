@@ -42,6 +42,7 @@ using namespace std::placeholders;
 #include <tools/drc_tool.h>
 #include <tools/pcb_actions.h>
 #include <tools/pcb_selection_tool.h>
+#include <widgets/net_inspector_panel.h>
 #include <project/project_file.h>  // LAST_PATH_TYPE
 
 
@@ -154,6 +155,9 @@ void PCB_EDIT_FRAME::OnNetlistChanged( BOARD_NETLIST_UPDATER& aUpdater, bool* aD
 
     board->CompileRatsnest();
     SetMsgPanel( board );
+
+    if( m_netInspectorPanel )
+        m_netInspectorPanel->OnNetlistUpdated();
 
     UpdateVariantSelectionCtrl();
 

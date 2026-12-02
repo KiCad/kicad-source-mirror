@@ -1828,6 +1828,14 @@ void PCB_NET_INSPECTOR_PANEL::OnParentSetupChanged()
 }
 
 
+void PCB_NET_INSPECTOR_PANEL::OnNetlistUpdated()
+{
+    // Item updates only refresh the nets that items moved to, not the nets they left
+    if( IsShownOnScreen() )
+        scheduleNetsListRebuild( false );
+}
+
+
 void PCB_NET_INSPECTOR_PANEL::onFrameBoardChanging( wxCommandEvent& aEvent )
 {
     if( m_board )

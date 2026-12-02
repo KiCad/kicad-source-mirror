@@ -1392,6 +1392,9 @@ public:
      * Must be called after a Design Rules edit, or after reading a netlist (or editing
      * the list of nets)  Also this function removes the non existing nets in netclasses
      * and add net nets in default netclass (this happens after reading a netlist)
+     *
+     * Listeners hear OnBoardNetSettingsChanged only when something they display changed: a net's
+     * netclasses, or the name, priority, color or tuning profile of a netclass, or a net color.
      */
     void SynchronizeNetsAndNetClasses( bool aResetTrackAndViaSizes );
 
@@ -1960,6 +1963,23 @@ private:
     NETINFO_LIST                              m_NetInfo;   // net info list (name, design constraints...
 
     std::vector<BOARD_LISTENER*>              m_listeners;
+
+    /// What OnBoardNetSettingsChanged listeners display
+    struct NET_LISTENER_VIEW
+    {
+        /// Net code, name, chain and newline-joined constituent netclass names
+        std::vector<std::tuple<int, wxString, wxString, wxString>> nets;
+
+        /// Netclass name, priority, PCB color and tuning profile
+        std::vector<std::tuple<wxString, int, KIGFX::COLOR4D, wxString>> netclasses;
+
+        std::map<wxString, KIGFX::COLOR4D> netColors;
+
+        bool operator==( const NET_LISTENER_VIEW& aOther ) const = default;
+    };
+
+    /// The view listeners were last notified of
+    NET_LISTENER_VIEW m_notifiedNetView;
 
     bool                                      m_embedFonts;
 

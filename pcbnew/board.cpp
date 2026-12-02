@@ -3305,6 +3305,40 @@ void BOARD::SynchronizeNetsAndNetClasses( bool aResetTrackAndViaSizes )
             bds.SetCustomDiffPairViaGap( bds.GetCustomDiffPairGap() );
     }
 
+    NET_LISTENER_VIEW view;
+    view.nets.reserve( m_NetInfo.GetNetCount() );
+
+    for( NETINFO_ITEM* net : m_NetInfo )
+    {
+        wxString netclasses;
+
+        if( const NETCLASS* netclass = net->GetNetClass() )
+        {
+            for( const NETCLASS* constituent : netclass->GetConstituentNetclasses() )
+                netclasses << constituent->GetName() << '\n';
+        }
+
+        view.nets.emplace_back( net->GetNetCode(), net->GetNetname(), net->GetNetChain(), netclasses );
+    }
+
+    auto addNetclass = [&]( const NETCLASS& aNetclass )
+    {
+        view.netclasses.emplace_back( aNetclass.GetName(), aNetclass.GetPriority(), aNetclass.GetPcbColor(),
+                                      aNetclass.GetTuningProfile() );
+    };
+
+    addNetclass( *defaultNetClass );
+
+    for( const auto& [name, netclass] : bds.m_NetSettings->GetNetclasses() )
+        addNetclass( *netclass );
+
+    view.netColors = bds.m_NetSettings->GetNetColorAssignments();
+
+    // Listeners rebuild every net, so spare them syncs that change nothing they show
+    if( view == m_notifiedNetView )
+        return;
+
+    m_notifiedNetView = std::move( view );
     InvokeListeners( &BOARD_LISTENER::OnBoardNetSettingsChanged, *this );
 }
 

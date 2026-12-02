@@ -54,6 +54,8 @@ public:
      */
     void OnParentSetupChanged() override;
 
+    void OnNetlistUpdated() override;
+
     /*
      * BOARD_LISTENER implementation
      */
