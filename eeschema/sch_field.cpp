@@ -586,34 +586,34 @@ const BOX2I SCH_FIELD::GetBoundingBox() const
 }
 
 
+bool SCH_FIELD::isAxisFlipped( const VECTOR2I& aAxis ) const
+{
+    // Orientation only, so empty or variant-resolved text cannot change the answer
+    VECTOR2I placed = aAxis;
+    VECTOR2I drawn = aAxis;
+
+    if( IsMirrored() )
+        placed.x = -placed.x;
+
+    RotatePoint( placed, GetTextAngle() );
+
+    if( m_parent && m_parent->Type() == SCH_SYMBOL_T )
+        placed = static_cast<SCH_SYMBOL*>( m_parent )->GetTransform().TransformCoordinate( placed );
+
+    if( GetDrawRotation().IsVertical() )
+        RotatePoint( drawn, ANGLE_VERTICAL );
+
+    return placed.Dot( drawn ) < 0;
+}
+
+
 bool SCH_FIELD::IsHorizJustifyFlipped() const
 {
-    if( GetShownText( FOR_CANVAS ).IsEmpty() )
-    {
-        SCH_FIELD copy( *this );
-        copy.EDA_TEXT::SetText( wxT( "M" ) );
-        return copy.IsHorizJustifyFlipped();
-    }
-
-    VECTOR2I render_center = GetBoundingBox().Centre();
-    VECTOR2I pos = GetPosition();
-
     switch( GetHorizJustify() )
     {
     case GR_TEXT_H_ALIGN_LEFT:
-        if( GetDrawRotation().IsVertical() )
-            return render_center.y > pos.y;
-        else
-            return render_center.x < pos.x;
-
-    case GR_TEXT_H_ALIGN_RIGHT:
-        if( GetDrawRotation().IsVertical() )
-            return render_center.y < pos.y;
-        else
-            return render_center.x > pos.x;
-
-    default:
-        return false;
+    case GR_TEXT_H_ALIGN_RIGHT: return isAxisFlipped( VECTOR2I( 1, 0 ) );
+    default:                    return false;
     }
 }
 
@@ -642,32 +642,11 @@ GR_TEXT_H_ALIGN_T SCH_FIELD::GetEffectiveHorizJustify() const
 
 bool SCH_FIELD::IsVertJustifyFlipped() const
 {
-    if( GetShownText( FOR_CANVAS ).IsEmpty() )
-    {
-        SCH_FIELD copy( *this );
-        copy.EDA_TEXT::SetText( wxT( "M" ) );
-        return copy.IsVertJustifyFlipped();
-    }
-
-    VECTOR2I render_center = GetBoundingBox().Centre();
-    VECTOR2I pos = GetPosition();
-
     switch( GetVertJustify() )
     {
     case GR_TEXT_V_ALIGN_TOP:
-        if( GetDrawRotation().IsVertical() )
-            return render_center.x < pos.x;
-        else
-            return render_center.y < pos.y;
-
-    case GR_TEXT_V_ALIGN_BOTTOM:
-        if( GetDrawRotation().IsVertical() )
-            return render_center.x > pos.x;
-        else
-            return render_center.y > pos.y;
-
-    default:
-        return false;
+    case GR_TEXT_V_ALIGN_BOTTOM: return isAxisFlipped( VECTOR2I( 0, 1 ) );
+    default:                     return false;
     }
 }
 

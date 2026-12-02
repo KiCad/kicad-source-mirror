@@ -29,6 +29,8 @@
 #include <sch_field.h>
 #include <sch_item.h>
 #include <geometry/eda_angle.h>
+#include <font/font.h>
+#include <schematic.h>
 
 
 class TEST_AUTOPLACE_FIELDS_FIXTURE : public KI_TEST::SCHEMATIC_TEST_FIXTURE
@@ -54,7 +56,36 @@ public:
 
         return nullptr;
     }
+
+    void LoadVariantsProject()
+    {
+        wxFileName fn( KI_TEST::GetEeschemaTestDataDir(), wxS( "variants" ),
+                       FILEEXT::KiCadSchematicFileExtension );
+        fn.AppendDir( wxS( "variants" ) );
+        LoadSchematic( fn.GetFullPath() );
+    }
 };
+
+
+// Flip as the drawn text box shows it; only meaningful for text with a measurable size
+static bool measuredHorizFlip( const SCH_FIELD& aField )
+{
+    VECTOR2I centre = aField.GetBoundingBox().Centre();
+    VECTOR2I pos = aField.GetPosition();
+    bool     extendsBack = aField.GetDrawRotation().IsVertical() ? centre.y > pos.y : centre.x < pos.x;
+
+    return aField.GetHorizJustify() == GR_TEXT_H_ALIGN_LEFT ? extendsBack : !extendsBack;
+}
+
+
+static bool measuredVertFlip( const SCH_FIELD& aField )
+{
+    VECTOR2I centre = aField.GetBoundingBox().Centre();
+    VECTOR2I pos = aField.GetPosition();
+    bool     extendsBack = aField.GetDrawRotation().IsVertical() ? centre.x < pos.x : centre.y < pos.y;
+
+    return aField.GetVertJustify() == GR_TEXT_V_ALIGN_TOP ? extendsBack : !extendsBack;
+}
 
 
 BOOST_FIXTURE_TEST_SUITE( AutoplaceFields, TEST_AUTOPLACE_FIELDS_FIXTURE )
@@ -380,6 +411,97 @@ BOOST_AUTO_TEST_CASE( EffectiveJustifyRoundTripFromCenter )
                                                static_cast<int>( justify ),
                                                static_cast<int>( field->GetEffectiveVertJustify() ) ) );
     }
+}
+
+
+BOOST_AUTO_TEST_CASE( JustifyFlipMatchesDrawnText )
+{
+    LoadVariantsProject();
+
+    SCH_SYMBOL* symbol = GetSymbolByRef( wxS( "R2" ) );
+    BOOST_REQUIRE( symbol );
+
+    SCH_FIELD* field = symbol->GetField( FIELD_T::REFERENCE );
+    BOOST_REQUIRE( field && !field->GetShownText( FOR_CANVAS ).IsEmpty() );
+
+    int cases = 0;
+    int flipped = 0;
+
+    for( int orient : { SYM_ORIENT_0, SYM_ORIENT_90, SYM_ORIENT_180, SYM_ORIENT_270 } )
+    {
+        for( int mirror : { 0, static_cast<int>( SYM_MIRROR_Y ) } )
+        {
+            for( const EDA_ANGLE& angle : { ANGLE_HORIZONTAL, ANGLE_VERTICAL } )
+            {
+                for( bool mirroredText : { false, true } )
+                {
+                    for( bool farSide : { false, true } )
+                    {
+                        symbol->SetOrientation( orient + mirror );
+                        field->SetTextAngle( angle );
+                        field->SetMirrored( mirroredText );
+                        field->SetHorizJustify( farSide ? GR_TEXT_H_ALIGN_RIGHT : GR_TEXT_H_ALIGN_LEFT );
+                        field->SetVertJustify( farSide ? GR_TEXT_V_ALIGN_BOTTOM : GR_TEXT_V_ALIGN_TOP );
+
+                        wxString what = wxString::Format( wxS( "orient %d mirror %d angle %.0f mirrored %d far %d" ),
+                                                          orient, mirror, angle.AsDegrees(), mirroredText, farSide );
+
+                        BOOST_CHECK_MESSAGE( field->IsHorizJustifyFlipped() == measuredHorizFlip( *field ),
+                                             "H flip differs from drawn text: " + what );
+                        BOOST_CHECK_MESSAGE( field->IsVertJustifyFlipped() == measuredVertFlip( *field ),
+                                             "V flip differs from drawn text: " + what );
+
+                        cases += 2;
+                        flipped += field->IsHorizJustifyFlipped() + field->IsVertJustifyFlipped();
+                    }
+                }
+            }
+        }
+    }
+
+    BOOST_CHECK( flipped > 0 && flipped < cases );
+}
+
+
+BOOST_AUTO_TEST_CASE( JustifyFlipIgnoresBlankVariantText )
+{
+    LoadVariantsProject();
+
+    wxFileName fontFile( KI_TEST::GetTestDataRootDir() );
+    fontFile.RemoveLastDir();
+    fontFile.AppendDir( wxS( "resources" ) );
+    fontFile.AppendDir( wxS( "fonts" ) );
+    fontFile.SetFullName( wxS( "NotoSans-Regular.ttf" ) );
+
+    std::vector<wxString> fontFiles = { fontFile.GetFullPath() };
+    KIFONT::FONT*         font = KIFONT::FONT::GetFont( wxS( "Noto Sans" ), false, false, &fontFiles );
+
+    // Empty text measures 0x0 only in an outline font
+    BOOST_REQUIRE( font && font->IsOutline() );
+
+    // Rotated 180, so both justifications are flipped
+    SCH_SYMBOL* symbol = GetSymbolByRef( wxS( "J1" ) );
+    BOOST_REQUIRE( symbol );
+
+    SCH_FIELD* field = symbol->GetField( FIELD_T::VALUE );
+    BOOST_REQUIRE( field );
+
+    field->SetFont( font );
+    field->SetHorizJustify( GR_TEXT_H_ALIGN_LEFT );
+    field->SetVertJustify( GR_TEXT_V_ALIGN_TOP );
+    BOOST_REQUIRE( field->IsHorizJustifyFlipped() && field->IsVertJustifyFlipped() );
+
+    const SCH_SHEET_PATH path = m_schematic->Hierarchy()[0];
+    m_schematic->SetCurrentSheet( path );
+    m_schematic->SetCurrentVariant( wxS( "Variant 1" ) );
+    symbol->SetFieldText( field->GetName(), wxEmptyString, &path, wxS( "Variant 1" ) );
+    BOOST_REQUIRE( field->GetShownText( FOR_CANVAS ).IsEmpty() );
+
+    field->SetEffectiveHorizJustify( GR_TEXT_H_ALIGN_LEFT );
+    field->SetEffectiveVertJustify( GR_TEXT_V_ALIGN_TOP );
+
+    BOOST_CHECK_EQUAL( static_cast<int>( field->GetHorizJustify() ), static_cast<int>( GR_TEXT_H_ALIGN_RIGHT ) );
+    BOOST_CHECK_EQUAL( static_cast<int>( field->GetVertJustify() ), static_cast<int>( GR_TEXT_V_ALIGN_BOTTOM ) );
 }
 
 
