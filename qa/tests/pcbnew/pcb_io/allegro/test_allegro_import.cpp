@@ -2993,4 +2993,315 @@ BOOST_AUTO_TEST_CASE( CopperZonesAndGroupedBoundaries )
 }
 
 
+/**
+ * Verify that enabled layer names across all imported Allegro boards are non-empty, unique,
+ * and free of forbidden filename characters or reserved names.
+ */
+BOOST_AUTO_TEST_CASE( LayerNamesValidForAllBoards )
+{
+    const wxString badChars = ForbiddenLayerNameChars();
+
+    for( const std::string& boardPath : GetAllBoardFiles() )
+    {
+        std::string boardName = std::filesystem::path( boardPath ).filename().string();
+        BOARD*      board = GetCachedBoard( boardPath );
+
+        if( !board )
+            continue;
+
+        BOOST_TEST_CONTEXT( "Testing board: " << boardName )
+        {
+            std::set<wxString> seenLayerNames;
+
+            for( PCB_LAYER_ID layer : LSET::AllLayersMask().Seq() )
+            {
+                if( !board->IsLayerEnabled( layer ) )
+                    continue;
+
+                const wxString layerName = board->GetLayerName( layer );
+                BOOST_CHECK( !layerName.IsEmpty() );
+                BOOST_CHECK_EQUAL( layerName.find_first_of( badChars ), wxString::npos );
+                BOOST_CHECK_NE( layerName, wxS( "signal" ) );
+                BOOST_CHECK_MESSAGE( seenLayerNames.insert( layerName ).second,
+                                     "Duplicate enabled layer name '" << layerName.ToStdString() << "' on "
+                                                                      << boardName );
+            }
+        }
+    }
+}
+
+
+BOOST_AUTO_TEST_CASE( LayerMappingDialogNamesValid )
+{
+    const wxString badChars = ForbiddenLayerNameChars();
+
+    for( const std::string& boardPath : GetAllBoardFiles() )
+    {
+        std::string boardName = std::filesystem::path( boardPath ).filename().string();
+
+        BOOST_TEST_CONTEXT( "Testing board: " << boardName )
+        {
+            bool           callbackInvoked = false;
+            PCB_IO_ALLEGRO plugin;
+
+            plugin.RegisterCallback(
+                    [&]( const std::vector<INPUT_LAYER_DESC>& aLayers ) -> std::map<wxString, PCB_LAYER_ID>
+                    {
+                        callbackInvoked = true;
+                        std::set<wxString>               seenInputNames;
+                        std::map<wxString, PCB_LAYER_ID> mapping;
+
+                        for( const INPUT_LAYER_DESC& desc : aLayers )
+                        {
+                            BOOST_CHECK( !desc.Name.IsEmpty() );
+                            BOOST_CHECK_EQUAL( desc.Name.find_first_of( badChars ), wxString::npos );
+                            BOOST_CHECK_NE( desc.Name, wxS( "signal" ) );
+                            BOOST_CHECK_MESSAGE( seenInputNames.insert( desc.Name ).second,
+                                                 "Duplicate input layer descriptor '" << desc.Name.ToStdString()
+                                                                                      << "'" );
+
+                            if( desc.AutoMapLayer != PCB_LAYER_ID::UNDEFINED_LAYER )
+                                mapping.emplace( desc.Name, desc.AutoMapLayer );
+                        }
+
+                        return mapping;
+                    } );
+
+            std::unique_ptr<BOARD> board( plugin.LoadBoard( boardPath, nullptr, nullptr, nullptr ) );
+            BOOST_REQUIRE( board != nullptr );
+            BOOST_CHECK( callbackInvoked );
+        }
+    }
+}
+
+
+/**
+ * DESIGN_OUTLINE is put on a user layer before the mapping dialog runs. Moving it in the dialog
+ * must take its name along rather than leave a copy behind on the layer it came from.
+ */
+BOOST_AUTO_TEST_CASE( MovedPreMappedLayerLeavesNoNameBehind )
+{
+    const wxString preMappedName = wxS( "Board Geometry.Design Outline" );
+
+    int boardsMoved = 0;
+
+    for( const std::string& boardPath : GetAllBoardFiles() )
+    {
+        std::string    boardName = std::filesystem::path( boardPath ).filename().string();
+        PCB_LAYER_ID   movedTo = PCB_LAYER_ID::UNDEFINED_LAYER;
+        PCB_IO_ALLEGRO plugin;
+
+        plugin.RegisterCallback(
+                [&]( const std::vector<INPUT_LAYER_DESC>& aLayers ) -> std::map<wxString, PCB_LAYER_ID>
+                {
+                    std::map<wxString, PCB_LAYER_ID> mapping;
+                    LSET                             taken;
+                    bool                             preMapped = false;
+
+                    for( const INPUT_LAYER_DESC& desc : aLayers )
+                    {
+                        taken |= LSET{ desc.AutoMapLayer };
+                        preMapped |= desc.Name == preMappedName;
+                    }
+
+                    for( PCB_LAYER_ID layer : LSET::UserDefinedLayersMask().Seq() )
+                    {
+                        if( preMapped && !taken.Contains( layer ) )
+                        {
+                            movedTo = layer;
+                            break;
+                        }
+                    }
+
+                    for( const INPUT_LAYER_DESC& desc : aLayers )
+                    {
+                        if( desc.Name == preMappedName && movedTo != PCB_LAYER_ID::UNDEFINED_LAYER )
+                            mapping.emplace( desc.Name, movedTo );
+                        else if( desc.AutoMapLayer != PCB_LAYER_ID::UNDEFINED_LAYER )
+                            mapping.emplace( desc.Name, desc.AutoMapLayer );
+                    }
+
+                    return mapping;
+                } );
+
+        std::unique_ptr<BOARD> board( plugin.LoadBoard( boardPath, nullptr, nullptr, nullptr ) );
+        BOOST_REQUIRE( board != nullptr );
+
+        if( movedTo == PCB_LAYER_ID::UNDEFINED_LAYER )
+            continue;
+
+        boardsMoved++;
+
+        BOOST_TEST_CONTEXT( "Testing board: " << boardName )
+        {
+            BOOST_CHECK_EQUAL( board->GetLayerName( movedTo ), preMappedName );
+
+            int namedWithIt = 0;
+
+            for( PCB_LAYER_ID layer : LSET::AllLayersMask().Seq() )
+            {
+                if( board->IsLayerEnabled( layer ) && board->GetLayerName( layer ) == preMappedName )
+                    namedWithIt++;
+            }
+
+            BOOST_CHECK_MESSAGE( namedWithIt == 1, namedWithIt << " layers are called '"
+                                                               << preMappedName.ToStdString() << "'" );
+        }
+    }
+
+    BOOST_CHECK_MESSAGE( boardsMoved > 0, "No test board pre-maps a layer before the dialog any more" );
+}
+
+
+/**
+ * Appending onto a board that already has its own user layers must leave those layers alone.
+ */
+BOOST_AUTO_TEST_CASE( AppendKeepsExistingUserLayerName )
+{
+    BOARD board;
+
+    board.SetEnabledLayers( board.GetEnabledLayers() | LSET{ User_1 } );
+    BOOST_REQUIRE( board.SetLayerName( User_1, wxS( "ASSY" ) ) );
+
+    PCB_IO_ALLEGRO plugin;
+    plugin.LoadBoard( KI_TEST::AllegroBoardFile( "TRS80_POWER/TRS80_POWER.brd" ), &board, nullptr, nullptr );
+
+    BOOST_CHECK( board.IsLayerEnabled( User_1 ) );
+    BOOST_CHECK_EQUAL( board.GetLayerName( User_1 ), wxS( "ASSY" ) );
+
+    std::set<wxString> seenLayerNames;
+
+    for( PCB_LAYER_ID layer : LSET::AllLayersMask().Seq() )
+    {
+        if( !board.IsLayerEnabled( layer ) )
+            continue;
+
+        const wxString layerName = board.GetLayerName( layer );
+        BOOST_CHECK_MESSAGE( seenLayerNames.insert( layerName ).second,
+                             "Duplicate enabled layer name '" << layerName.ToStdString() << "' after append" );
+    }
+}
+
+
+/**
+ * Boards with more layers than KiCad has user layers end up with layers sharing the last one.
+ * That has to be reported, because nothing else makes it visible.
+ */
+BOOST_AUTO_TEST_CASE( UserLayerLimitIsReported )
+{
+    int boardsAtLimit = 0;
+
+    for( const std::string& boardPath : GetAllBoardFiles() )
+    {
+        std::string        boardName = std::filesystem::path( boardPath ).filename().string();
+        PCB_IO_ALLEGRO     plugin;
+        CAPTURING_REPORTER reporter;
+
+        plugin.SetReporter( &reporter );
+
+        std::unique_ptr<BOARD> board( plugin.LoadBoard( boardPath, nullptr, nullptr, nullptr ) );
+        BOOST_REQUIRE( board != nullptr );
+
+        int userLayers = 0;
+
+        for( PCB_LAYER_ID layer : LSET::UserDefinedLayersMask().Seq() )
+        {
+            if( board->IsLayerEnabled( layer ) )
+                userLayers++;
+        }
+
+        if( userLayers < MAX_USER_DEFINED_LAYERS )
+            continue;
+
+        boardsAtLimit++;
+
+        bool reported = false;
+
+        for( const CAPTURING_REPORTER::MESSAGE& message : reporter.GetMessages() )
+        {
+            if( message.severity == RPT_SEVERITY_WARNING && message.text.Contains( wxS( "user layers" ) ) )
+                reported = true;
+        }
+
+        BOOST_CHECK_MESSAGE( reported, "No warning about the user layer limit on " << boardName );
+    }
+
+    BOOST_CHECK_MESSAGE( boardsAtLimit > 0, "No test board reaches the user layer limit any more" );
+}
+
+
+/**
+ * An import should only enable the user layers it actually mapped something onto, so no empty
+ * User.N layers are left behind from the default board.
+ */
+BOOST_AUTO_TEST_CASE( NoEmptyUserLayersAfterImport )
+{
+    for( const std::string& boardPath : GetAllBoardFiles() )
+    {
+        std::string boardName = std::filesystem::path( boardPath ).filename().string();
+        BOARD*      board = GetCachedBoard( boardPath );
+
+        if( !board )
+            continue;
+
+        BOOST_TEST_CONTEXT( "Testing board: " << boardName )
+        {
+            for( PCB_LAYER_ID layer : LSET::UserDefinedLayersMask().Seq() )
+            {
+                if( !board->IsLayerEnabled( layer ) )
+                    continue;
+
+                BOOST_CHECK_MESSAGE( board->GetLayerName( layer ) != board->GetStandardLayerName( layer ),
+                                     "Unused layer " << board->GetStandardLayerName( layer ).ToStdString()
+                                                     << " left enabled on " << boardName );
+            }
+        }
+    }
+}
+
+
+/**
+ * A layer put on a high user layer by hand must stay enabled and keep its name, even when the
+ * lower user layers are unused.
+ */
+BOOST_AUTO_TEST_CASE( LayerMappingHonoursHighUserLayer )
+{
+    const PCB_LAYER_ID targetLayer = User_20;
+
+    wxString       mappedName;
+    PCB_IO_ALLEGRO plugin;
+
+    plugin.RegisterCallback(
+            [&]( const std::vector<INPUT_LAYER_DESC>& aLayers ) -> std::map<wxString, PCB_LAYER_ID>
+            {
+                std::map<wxString, PCB_LAYER_ID> mapping;
+
+                for( const INPUT_LAYER_DESC& desc : aLayers )
+                {
+                    if( mappedName.IsEmpty() && !desc.Required )
+                    {
+                        mappedName = desc.Name;
+                        mapping.emplace( desc.Name, targetLayer );
+                    }
+                    else if( desc.AutoMapLayer != PCB_LAYER_ID::UNDEFINED_LAYER )
+                    {
+                        mapping.emplace( desc.Name, desc.AutoMapLayer );
+                    }
+                }
+
+                return mapping;
+            } );
+
+    std::unique_ptr<BOARD> board(
+            plugin.LoadBoard( KI_TEST::AllegroBoardFile( "TRS80_POWER/TRS80_POWER.brd" ), nullptr, nullptr,
+                              nullptr ) );
+
+    BOOST_REQUIRE( board != nullptr );
+    BOOST_REQUIRE( !mappedName.IsEmpty() );
+    BOOST_CHECK_MESSAGE( board->IsLayerEnabled( targetLayer ),
+                         "Hand-mapped layer '" << mappedName.ToStdString() << "' was not enabled" );
+    BOOST_CHECK_EQUAL( board->GetLayerName( targetLayer ), mappedName );
+}
+
+
 BOOST_AUTO_TEST_SUITE_END()
