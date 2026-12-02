@@ -242,7 +242,7 @@ LENGTH_DELAY_STATS LENGTH_DELAY_CALCULATION::CalculateLengthDetails(
     }
 
     // If this set of items has not been optimised, optimise for shortest electrical path
-    if( aOptimisations.OptimiseVias || aOptimisations.MergeTracks || aOptimisations.MergeTracks )
+    if( aOptimisations.OptimiseVias || aOptimisations.MergeTracks )
     {
         if( doTrace )
             wxLogTrace( wxT( "PNS_TUNE" ), wxT( "CalculateLengthDetails: performing optimisations..." ) );
