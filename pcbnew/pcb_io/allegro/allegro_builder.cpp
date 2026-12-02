@@ -3547,8 +3547,8 @@ static std::optional<FP_3DMODEL> build3DModel( const BRD_DB& aDb, const BLK_0x2B
 }
 
 
-void BOARD_BUILDER::addFootprintText( FOOTPRINT& aFp, GRAPHIC_DEDUP& aGraphics,
-                                      const BLK_0x30_STR_WRAPPER& aStrWrapper, bool& aValueFieldSet )
+void BOARD_BUILDER::addFootprintText( FOOTPRINT& aFp, GRAPHIC_DEDUP& aGraphics, const BLK_0x30_STR_WRAPPER& aStrWrapper,
+                                      uint32_t aRefDesFieldKey, uint32_t aValueFieldKey )
 {
     std::unique_ptr<PCB_TEXT> text = buildPcbText( aStrWrapper, aFp );
 
@@ -3563,7 +3563,8 @@ void BOARD_BUILDER::addFootprintText( FOOTPRINT& aFp, GRAPHIC_DEDUP& aGraphics,
     bool isAssembly = ( textSubclass == LAYER_INFO::SUBCLASS::ASSEMBLY_TOP
                         || textSubclass == LAYER_INFO::SUBCLASS::ASSEMBLY_BOTTOM );
 
-    if( textClass == LAYER_INFO::CLASS::REF_DES && isSilk )
+    // The caller has already chosen which texts own the built-in fields.
+    if( aStrWrapper.m_Key == aRefDesFieldKey )
     {
         // Visible silkscreen refdes updates the built-in REFERENCE field.
         // Unreferenced board-only footprints and '*' template placeholders keep their existing reference.
@@ -3586,8 +3587,19 @@ void BOARD_BUILDER::addFootprintText( FOOTPRINT& aFp, GRAPHIC_DEDUP& aGraphics,
             *refDes = PCB_FIELD( *text, FIELD_T::REFERENCE );
             refDes->SetTextAngle( text->GetTextAngle() ); // Set to absolute orientation
         }
+
+        return;
     }
-    else if( textClass == LAYER_INFO::CLASS::REF_DES && isAssembly )
+
+    if( aStrWrapper.m_Key == aValueFieldKey )
+    {
+        PCB_FIELD* const valField = aFp.GetField( FIELD_T::VALUE );
+        *valField = PCB_FIELD( *text, FIELD_T::VALUE );
+        return;
+    }
+
+    // Everything else becomes derived content: user fields or plain graphics.
+    if( textClass == LAYER_INFO::CLASS::REF_DES && ( isSilk || isAssembly ) )
     {
         // Assembly refdes becomes a text item with the magic ${REFERENCE}
         // if it's an un-referenced refdes (e.g. in an unplaced footprint)
@@ -3596,23 +3608,14 @@ void BOARD_BUILDER::addFootprintText( FOOTPRINT& aFp, GRAPHIC_DEDUP& aGraphics,
 
         aFp.Add( text.release() );
     }
-    else if( textClass == LAYER_INFO::CLASS::COMPONENT_VALUE && isAssembly )
+    else if( textClass == LAYER_INFO::CLASS::COMPONENT_VALUE )
     {
-        if( !aValueFieldSet )
-        {
-            // First COMPONENT_VALUE on assembly updates the built-in VALUE field
-            PCB_FIELD* valField = aFp.GetField( FIELD_T::VALUE );
-            *valField = PCB_FIELD( *text, FIELD_T::VALUE );
-            valField->SetTextAngle( text->GetTextAngle() ); // Set to absolute orientation
-            valField->SetVisible( false );
-            aValueFieldSet = true;
-        }
-        else
-        {
-            PCB_FIELD* field = new PCB_FIELD( *text, FIELD_T::USER, wxS( "Component Value" ) );
-            field->SetVisible( false );
-            aFp.Add( field, ADD_MODE::APPEND );
-        }
+        PCB_FIELD* field = new PCB_FIELD( *text, FIELD_T::USER, wxS( "Component Value" ) );
+
+        // By default, hide the component value field unless it's on the silkscreen
+        field->SetVisible( isSilk );
+
+        aFp.Add( field, ADD_MODE::APPEND );
     }
     else if( textClass == LAYER_INFO::CLASS::DEVICE_TYPE )
     {
@@ -3630,12 +3633,6 @@ void BOARD_BUILDER::addFootprintText( FOOTPRINT& aFp, GRAPHIC_DEDUP& aGraphics,
     {
         PCB_FIELD* field = new PCB_FIELD( *text, FIELD_T::USER, wxS( "User Part Number" ) );
         field->SetVisible( isSilk );
-        aFp.Add( field, ADD_MODE::APPEND );
-    }
-    else if( textClass == LAYER_INFO::CLASS::COMPONENT_VALUE && isSilk )
-    {
-        PCB_FIELD* field = new PCB_FIELD( *text, FIELD_T::USER, wxS( "Component Value" ) );
-        field->SetVisible( true );
         aFp.Add( field, ADD_MODE::APPEND );
     }
     else if( aGraphics.IsFirst( text.get() ) )
@@ -3779,13 +3776,71 @@ std::unique_ptr<FOOTPRINT> BOARD_BUILDER::buildFootprint( const BLK_0x2D_FOOTPRI
         }
     }
 
-    bool valueFieldSet = false;
+    // KiCad has one "real" REFERENCE and VALUE field per footprint, but Allegro can have
+    // several candidates for each. We choose the "best" once to be the "real" field and
+    // any remaining candidates are treated as plain graphics.
+    uint32_t refDesFieldKey = 0;
+    uint32_t valueFieldKey = 0;
+    int      refDesRank = -1;
+    int      valueRank = -1;
+
+    // Walk the text fields to determine the best REFERENCE and VALUE fields for this footprint
+    {
+        TYPED_LL_WALKER<BLK_0x30_STR_WRAPPER> fieldWalker{ aFpInstance.m_TextPtr, aFpInstance.m_Key, m_brdDb,
+                                                           MISMATCH_POLICY::LOG_TRACE };
+
+        for( const BLK_0x30_STR_WRAPPER& strWrapper : fieldWalker )
+        {
+            const uint8_t textClass = strWrapper.m_Layer.m_Class;
+            const uint8_t subclass = strWrapper.m_Layer.m_Subclass;
+
+            if( textClass == LAYER_INFO::CLASS::COMPONENT_VALUE )
+            {
+                // Prefer assembly values on the footprint's own side
+                int rank = 0;
+
+                const bool isAssembly = ( subclass == LAYER_INFO::SUBCLASS::ASSEMBLY_TOP
+                                          || subclass == LAYER_INFO::SUBCLASS::ASSEMBLY_BOTTOM );
+                const bool isOnBackSide = ( subclass == LAYER_INFO::SUBCLASS::ASSEMBLY_BOTTOM );
+
+                if( isAssembly )
+                    rank = ( isOnBackSide == backSide ) ? 2 : 1;
+
+                if( rank > valueRank )
+                {
+                    valueFieldKey = strWrapper.m_Key;
+                    valueRank = rank;
+                }
+
+                continue;
+            }
+
+            if( textClass == LAYER_INFO::CLASS::REF_DES )
+            {
+                // Likewise: silk refdes on the footprint's own side is preferred
+                int rank = 0;
+
+                const bool isSilk = ( subclass == LAYER_INFO::SUBCLASS::SILKSCREEN_TOP
+                                      || subclass == LAYER_INFO::SUBCLASS::SILKSCREEN_BOTTOM );
+                const bool isOnBackSide = ( subclass == LAYER_INFO::SUBCLASS::SILKSCREEN_BOTTOM );
+
+                if( isSilk )
+                    rank = ( isOnBackSide == backSide ) ? 2 : 1;
+
+                if( rank > refDesRank )
+                {
+                    refDesFieldKey = strWrapper.m_Key;
+                    refDesRank = rank;
+                }
+            }
+        }
+    }
 
     TYPED_LL_WALKER<BLK_0x30_STR_WRAPPER> textWalker{ aFpInstance.m_TextPtr, aFpInstance.m_Key, m_brdDb,
                                                       MISMATCH_POLICY::LOG_TRACE };
 
     for( const BLK_0x30_STR_WRAPPER& strWrapper : textWalker )
-        addFootprintText( *fp, fpGraphics, strWrapper, valueFieldSet );
+        addFootprintText( *fp, fpGraphics, strWrapper, refDesFieldKey, valueFieldKey );
 
     // Assembly drawing
     LL_WALKER assemblyWalker{ aFpInstance.m_AssemblyPtr, aFpInstance.m_Key, m_brdDb };
