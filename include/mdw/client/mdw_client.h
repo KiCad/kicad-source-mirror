@@ -109,12 +109,6 @@ public:
     /// The binding aProject uses on this computer, which is none while the project is left here
     static MDW_PROJECT_BINDING ProjectBinding( const PROJECT& aProject );
 
-    /**
-     * Whether aBinding's backend binds the project's own git remote, so it signs in as the project's git
-     * username rather than as the server's default account
-     */
-    static bool BindsGitRemote( const MDW_PROJECT_BINDING& aBinding );
-
     /// What the client knows now; never blocks and never opens anything
     MDW_PROJECT_CONNECTION ProjectConnection( const PROJECT& aProject ) const;
 

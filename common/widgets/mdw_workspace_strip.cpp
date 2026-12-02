@@ -387,8 +387,8 @@ void MDW_WORKSPACE_STRIP::ShowSettings()
     PROJECT&                  project = m_frame->Prj();
     PROJECT_LOCAL_SETTINGS&   local = project.GetLocalSettings();
     const MDW_PROJECT_BINDING binding = project.GetProjectFile().WorkspaceBinding();
-    const wxString            username = MDW_CLIENT::BindsGitRemote( binding ) ? local.m_GitRepoUsername : wxString();
-    DIALOG_WORKSPACE_CONFIG   dlg( m_frame, m_projectPath, binding, username, local.m_GitSSHKey );
+    DIALOG_WORKSPACE_CONFIG   dlg( m_frame, m_projectPath, binding,
+                                   MDW_SETUP::ProjectAccount( project, binding.backend_id ), local.m_GitSSHKey );
 
     if( dlg.ShowModal() != wxID_OK )
         return;
@@ -397,7 +397,7 @@ void MDW_WORKSPACE_STRIP::ShowSettings()
     MDW_SETUP::RememberProjectAccount( project, dlg.GetBinding(), dlg.GetUsername() );
 
     // The key is the git remote's, so the project's own git operations take it too
-    if( std::optional<wxString> key = dlg.GetSSHKey(); key && MDW_CLIENT::BindsGitRemote( dlg.GetBinding() ) )
+    if( std::optional<wxString> key = dlg.GetSSHKey() )
     {
         local.m_GitSSHKey = *key;
 

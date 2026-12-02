@@ -77,7 +77,8 @@ struct MDW_BACKEND_MANIFEST
     /// The binding fields the backend needs. Empty means none, and unset means a manifest that does not say
     std::optional<std::vector<MDW_BINDING_FIELD>> binding_fields;
 
-    MDW_BINDING_SOURCE binding_source = MDW_BINDING_SOURCE::NONE;
+    /// The binding is the project's own repository, so there is no locator to type
+    bool binds_project_repository = false;
 
     /// The backend answers FindBindingTargetsRequest, so a binding can be picked from a list
     bool binding_search = false;

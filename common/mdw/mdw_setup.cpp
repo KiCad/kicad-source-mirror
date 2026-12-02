@@ -1500,6 +1500,27 @@ wxString replaceIfUnchanged( const wxString& aPath, const std::string& aExpected
     return wxString::Format( _( "Could not write '%s': %s" ), aPath, error );
 }
 
+
+MDW_BACKEND_CHOICE backendChoice( const MDW_BACKEND_MANIFEST& aManifest )
+{
+    MDW_BACKEND_CHOICE choice;
+
+    choice.backend_id = aManifest.backend_id;
+    choice.display_name = aManifest.display_name.IsEmpty() ? aManifest.backend_id : aManifest.display_name;
+    choice.binding_fields = aManifest.binding_fields;
+    choice.binding_search = aManifest.binding_search;
+    choice.binds_project_repository = aManifest.binds_project_repository;
+    choice.per_project_login = aManifest.per_project_login;
+
+    // The project's git settings keep only its repository's key
+    choice.asks_key_file =
+            aManifest.binds_project_repository
+            && std::ranges::find( aManifest.auth_fields, MDW_AUTH_FIELD_KIND::KEY_FILE, &MDW_AUTH_FIELD::kind )
+                       != aManifest.auth_fields.end();
+
+    return choice;
+}
+
 } // namespace
 
 
@@ -1514,13 +1535,40 @@ std::vector<MDW_BACKEND_CHOICE> MDW_SETUP::Backends( std::optional<MDW_CAPABILIT
             if( aGroup && !manifest.capability_hints.contains( *aGroup ) )
                 continue;
 
-            choices.push_back( { manifest.backend_id,
-                                 manifest.display_name.IsEmpty() ? manifest.backend_id : manifest.display_name,
-                                 manifest.binding_fields, manifest.binding_source, manifest.binding_search } );
+            choices.push_back( backendChoice( manifest ) );
         }
     }
 
     return choices;
+}
+
+
+std::optional<MDW_BACKEND_CHOICE> MDW_SETUP::Backend( const wxString& aBackendId )
+{
+    MDW_FRAMEWORK_LEASE         fw = framework();
+    const MDW_BACKEND_MANIFEST* manifest = fw ? fw->Registry().Find( aBackendId ) : nullptr;
+
+    if( !manifest )
+        return std::nullopt;
+
+    return backendChoice( *manifest );
+}
+
+
+wxString MDW_SETUP::ProjectAccount( const PROJECT& aProject, const wxString& aBackendId )
+{
+    const std::optional<MDW_BACKEND_CHOICE> backend = Backend( aBackendId );
+
+    if( !backend || !backend->per_project_login )
+        return wxString();
+
+    const PROJECT_LOCAL_SETTINGS& local = aProject.GetLocalSettings();
+
+    if( backend->binds_project_repository )
+        return local.m_GitRepoUsername;
+
+    auto it = local.m_WorkspaceAccounts.find( aBackendId );
+    return it == local.m_WorkspaceAccounts.end() ? wxString() : it->second;
 }
 
 
@@ -1782,9 +1830,15 @@ void MDW_SETUP::RememberProjectAccount( PROJECT& aProject, const MDW_PROJECT_BIN
     if( aUsername.IsEmpty() )
         return;
 
-    if( MDW_CLIENT::BindsGitRemote( aBinding ) )
+    const std::optional<MDW_BACKEND_CHOICE> backend = Backend( aBinding.backend_id );
+
+    if( backend && backend->per_project_login )
     {
-        aProject.GetLocalSettings().m_GitRepoUsername = aUsername;
+        if( backend->binds_project_repository )
+            aProject.GetLocalSettings().m_GitRepoUsername = aUsername;
+        else
+            aProject.GetLocalSettings().m_WorkspaceAccounts[aBinding.backend_id] = aUsername;
+
         return;
     }
 

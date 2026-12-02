@@ -174,6 +174,10 @@ public:
     /// If true, this computer does not use the project's Design Workspace binding, which the project file still holds
     bool m_WorkspaceDisabledHere;
 
+    /// The login each workspace backend that keeps one per project signs in as, by backend id. A backend on the
+    /// project's own repository uses m_GitRepoUsername instead, which the project's git operations share
+    std::map<wxString, wxString> m_WorkspaceAccounts;
+
     /// Which workspace item each checked-out file came from, keyed by project-relative path, or none when
     /// they were recorded under another binding than the project file now holds.
     const std::map<wxString, wxString>& WorkspaceItems() const;

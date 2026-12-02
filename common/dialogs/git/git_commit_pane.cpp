@@ -855,12 +855,14 @@ wxString GIT_COMMIT_PANE::itemIdFor( const wxString& aPath ) const
     const MDW_BACKEND_MANIFEST* manifest =
             framework ? framework->Registry().Find( projectFile.m_WorkspaceBackend ) : nullptr;
 
-    // A backend bound to the repository names its items by their path in it
-    if( !manifest || manifest->binding_source != MDW_BINDING_SOURCE::LOCAL_REPOSITORY )
+    // A backend naming items by path takes the path under its bound folder
+    if( !manifest || !manifest->items_are_relative_paths )
         return project.GetLocalSettings().GetWorkspaceItemId( localPath );
 
-    std::shared_ptr<KIGIT_COMMON> git = project.GetGitCommon();
-    wxString relative = git ? MdwRootRelative( git->GetGitRootDirectory(), localPath ) : wxString();
+    // A fields-bound backend's Hello names the project's folder as its root
+    const wxString root = manifest->binds_project_repository ? project.GetGitCommon()->GetGitRootDirectory()
+                                                             : project.GetProjectPath();
+    wxString       relative = MdwRootRelative( root, localPath );
 
     return MdwIsSafeRelativePath( relative.ToStdString( wxConvUTF8 ) ) ? relative : wxString();
 }

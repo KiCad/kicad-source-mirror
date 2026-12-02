@@ -143,16 +143,22 @@ wxString DIALOG_WORKSPACE_CONFIG::GetUsername() const
 
 std::optional<wxString> DIALOG_WORKSPACE_CONFIG::GetSSHKey() const
 {
-    if( m_remoteType != KIGIT::GIT_CONN_TYPE::GIT_CONN_SSH )
+    if( !keyAuth() )
         return std::nullopt;
 
     return sshKeyFile();
 }
 
 
+bool DIALOG_WORKSPACE_CONFIG::keyAuth() const
+{
+    return m_asksKeyFile && m_remoteType == KIGIT::GIT_CONN_TYPE::GIT_CONN_SSH;
+}
+
+
 wxString DIALOG_WORKSPACE_CONFIG::sshKeyFile() const
 {
-    if( m_remoteType != KIGIT::GIT_CONN_TYPE::GIT_CONN_SSH || !m_sshKeyCheck->IsChecked() )
+    if( !keyAuth() || !m_sshKeyCheck->IsChecked() )
         return wxEmptyString;
 
     return KIGIT::PrivateKeyPath( m_sshKeyPicker->GetPath() );
@@ -299,8 +305,8 @@ void DIALOG_WORKSPACE_CONFIG::updateFields()
 
     m_findProduct->Show( backend && backend->binding_search );
 
-    const bool      gitRemote = backend && backend->binding_source == MDW_BINDING_SOURCE::LOCAL_REPOSITORY;
-    PROJECT*        project = gitRemote ? Pgm().GetSettingsManager().GetProject( m_projectPath ) : nullptr;
+    const bool      repository = backend && backend->binds_project_repository;
+    PROJECT*        project = repository ? Pgm().GetSettingsManager().GetProject( m_projectPath ) : nullptr;
     git_repository* repo = nullptr;
     wxString        name;
     wxString        url;
@@ -321,7 +327,7 @@ void DIALOG_WORKSPACE_CONFIG::updateFields()
 
     wxString note;
 
-    if( gitRemote && backend->binding_fields && backend->binding_fields->empty() )
+    if( repository && backend->binding_fields && backend->binding_fields->empty() )
     {
         note = url.IsEmpty() ? _( "This project has no git remote yet." )
                              : wxString::Format( _( "Remote: %s (%s)" ), name, url );
@@ -334,8 +340,10 @@ void DIALOG_WORKSPACE_CONFIG::updateFields()
     m_remoteType.reset();
     m_remoteUsername = parsed.username;
 
-    if( gitRemote )
+    if( repository )
         m_remoteType = url.IsEmpty() ? KIGIT::GIT_CONN_TYPE::GIT_CONN_LOCAL : parsed.connType;
+
+    m_asksKeyFile = backend && backend->asks_key_file;
 
     // As the git remote dialog does, an SSH remote starts from the key ssh itself would pick
     if( m_remoteType == KIGIT::GIT_CONN_TYPE::GIT_CONN_SSH && m_sshKeyPicker->GetPath().IsEmpty() )
@@ -354,8 +362,8 @@ void DIALOG_WORKSPACE_CONFIG::updateFields()
     if( !parsed.username.IsEmpty() )
         m_usernameCtrl->SetValue( parsed.username );
 
-    m_sshKeyCheck->Show( gitRemote );
-    m_sshKeyPicker->Show( gitRemote );
+    m_sshKeyCheck->Show( m_asksKeyFile );
+    m_sshKeyPicker->Show( m_asksKeyFile );
     updateAuthControls();
 
     // The size the constructor fitted had every row shown, and hidden rows would leave a gap below the buttons
@@ -366,18 +374,19 @@ void DIALOG_WORKSPACE_CONFIG::updateFields()
 void DIALOG_WORKSPACE_CONFIG::updateAuthControls()
 {
     const bool ssh = m_remoteType == KIGIT::GIT_CONN_TYPE::GIT_CONN_SSH;
-    const bool custom = ssh && m_sshKeyCheck->IsChecked();
+    const bool keyed = keyAuth();
+    const bool custom = keyed && m_sshKeyCheck->IsChecked();
 
     // A git remote with no transport yet has nothing to sign in to
     const bool local = m_remoteType == KIGIT::GIT_CONN_TYPE::GIT_CONN_LOCAL;
 
-    m_sshKeyCheck->Enable( ssh );
+    m_sshKeyCheck->Enable( keyed );
     m_sshKeyPicker->Enable( custom );
 
     // An SSH username written into the address is the one that signs in, so the field cannot disagree with it
-    m_usernameCtrl->Enable( ssh ? custom && m_remoteUsername.IsEmpty() : !local );
-    m_passwordCtrl->Enable( ssh ? custom : !local );
-    m_passwordLabel->SetLabel( ssh ? _( "SSH key password:" ) : _( "Password or token:" ) );
+    m_usernameCtrl->Enable( ssh ? ( custom || !keyed ) && m_remoteUsername.IsEmpty() : !local );
+    m_passwordCtrl->Enable( keyed ? custom : !local );
+    m_passwordLabel->SetLabel( keyed ? _( "SSH key password:" ) : _( "Password or token:" ) );
 }
 
 

@@ -74,14 +74,6 @@ struct MDW_PROJECT_BINDING
 };
 
 
-/// Where a backend that declares no binding fields takes its binding from
-enum class MDW_BINDING_SOURCE
-{
-    NONE,
-    LOCAL_REPOSITORY ///< The project's own repository, whose remote is the binding
-};
-
-
 /// A project binding field a backend asks the user for
 struct MDW_BINDING_FIELD
 {

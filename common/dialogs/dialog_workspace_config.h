@@ -91,6 +91,9 @@ private:
     /// The key a sign-in sends, empty for the default keys
     wxString sshKeyFile() const;
 
+    /// The remote is reached over SSH and the backend's sign-in form takes its key
+    bool keyAuth() const;
+
     /// True, with the reason in the status line, when the picked key cannot be offered
     bool reportUnusableKey();
 
@@ -106,6 +109,7 @@ private:
     /// The transport of the project's git remote when the backend signs in through it, else none
     std::optional<KIGIT::GIT_CONN_TYPE> m_remoteType;
     wxString                            m_remoteUsername; ///< The SSH username the remote's address names
+    bool                                m_asksKeyFile = false; ///< The backend's sign-in form takes the key
 
     /// The session of the last passing test, which lists products without a second login
     std::shared_ptr<MDW_SESSION> m_tested;

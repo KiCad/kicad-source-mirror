@@ -216,7 +216,9 @@ inline MDW_BACKEND_MANIFEST gitManifest()
     MDW_BACKEND_MANIFEST manifest;
     manifest.backend_id = wxS( "org.kicad.mdw.git" );
     manifest.command = { wxString::FromUTF8( MDW_GIT_EXECUTABLE ) };
-    manifest.binding_source = MDW_BINDING_SOURCE::LOCAL_REPOSITORY;
+    manifest.binds_project_repository = true;
+    manifest.per_project_login = true;
+    manifest.items_are_relative_paths = true;
 
     return manifest;
 }
@@ -257,17 +259,25 @@ inline nlohmann::json backendManifest( const std::string& aId, const std::vector
 }
 
 
+/// Offer aFramework the backend aManifest describes, as an installed manifest would
+inline void offerBackend( MDW_FRAMEWORK& aFramework, const SCOPED_DATA_DIR& aData, const nlohmann::json& aManifest )
+{
+    const fs::path    dir = aData.Path() / "backends";
+    const std::string id = aManifest.at( "id" );
+    fs::create_directories( dir );
+
+    std::ofstream( dir / ( id + ".kicad-mdw.json" ) ) << aManifest.dump();
+
+    aFramework.Registry().Discover( { wxString::FromUTF8( dir.string() ) } );
+    BOOST_REQUIRE( aFramework.Registry().Find( wxString::FromUTF8( id ) ) );
+}
+
+
 /// Offer aFramework the backend aId run from aExecutable, as an installed manifest would
 inline void offerBackend( MDW_FRAMEWORK& aFramework, const SCOPED_DATA_DIR& aData, const std::string& aId,
                           const std::string& aExecutable )
 {
-    const fs::path dir = aData.Path() / "backends";
-    fs::create_directories( dir );
-
-    std::ofstream( dir / ( aId + ".kicad-mdw.json" ) ) << backendManifest( aId, { aExecutable } ).dump();
-
-    aFramework.Registry().Discover( { wxString::FromUTF8( dir.string() ) } );
-    BOOST_REQUIRE( aFramework.Registry().Find( wxString::FromUTF8( aId ) ) );
+    offerBackend( aFramework, aData, backendManifest( aId, { aExecutable } ) );
 }
 
 

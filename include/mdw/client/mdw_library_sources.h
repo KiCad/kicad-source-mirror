@@ -535,8 +535,16 @@ struct MDW_BACKEND_CHOICE
     /// What the backend's manifest says it needs, or nothing when the manifest does not say
     std::optional<std::vector<MDW_BINDING_FIELD>> binding_fields;
 
-    MDW_BINDING_SOURCE binding_source = MDW_BINDING_SOURCE::NONE;
-    bool               binding_search = false;
+    bool binding_search = false;
+
+    /// The binding is the project's own repository, so there is no locator to type
+    bool binds_project_repository = false;
+
+    /// The login name is kept with each project, not shared by every project on the server
+    bool per_project_login = false;
+
+    /// The sign-in form takes the private key the project's repository is reached with
+    bool asks_key_file = false;
 };
 
 
@@ -549,6 +557,12 @@ class KICOMMON_API MDW_SETUP
 public:
     /// Every installed backend, or those whose manifest offers aGroup, whether or not the preference is on
     static std::vector<MDW_BACKEND_CHOICE> Backends( std::optional<MDW_CAPABILITY_GROUP> aGroup = std::nullopt );
+
+    /// The installed backend aBackendId, or nothing when there is none
+    static std::optional<MDW_BACKEND_CHOICE> Backend( const wxString& aBackendId );
+
+    /// The login aProject keeps for aBackendId, empty unless that backend keeps one per project
+    static wxString ProjectAccount( const PROJECT& aProject, const wxString& aBackendId );
 
     /// The server whose credential a binding to aBackendId signs in with, aLocator's as that backend reads it, or
     /// else that of aProjectPath's open session
@@ -605,9 +619,10 @@ public:
     static bool DisconnectHere( PROJECT& aProject );
 
     /**
-     * Remember that aProject signed in to aBinding as aUsername through its own dialog or prompt. A backend on the
-     * project's git remote records it as the project's git username; any other binding names no account, so the
-     * server's default account follows it. Nothing changes for an empty aUsername.
+     * Remember that aProject signed in to aBinding as aUsername through its own dialog or prompt. A backend that keeps
+     * its login per project records it with the project, as the project's git username when it binds the repository;
+     * any other binding names no account, so the server's default account follows it. Nothing changes for an empty
+     * aUsername.
      */
     static void RememberProjectAccount( PROJECT& aProject, const MDW_PROJECT_BINDING& aBinding,
                                         const wxString& aUsername );

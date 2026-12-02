@@ -26,10 +26,12 @@
 #include <git/kigit_known_hosts.h>
 #include <git/kigit_platform.h>
 #include <git/kigit_remote_url.h>
+#include <mdw/client/mdw_client.h>
 #include <mdw/client/mdw_library_sources.h>
 #include <mdw/mdw_framework.h>
 #include <mdw/mdw_proto_convert.h>
 #include <project.h>
+#include <project/project_file.h>
 #include <project/project_local_settings.h>
 #include <settings/settings_manager.h>
 
@@ -42,8 +44,10 @@
 
 #include <json_common.h>
 
+#include <chrono>
 #include <fstream>
 #include <map>
+#include <thread>
 #include <utility>
 #include <vector>
 
@@ -164,6 +168,101 @@ std::unique_ptr<MDW_SESSION> realmSession( const MDW_FRAMEWORK& aFramework, cons
 
 
 BOOST_AUTO_TEST_SUITE( MdwGitCredentials )
+
+
+// A per-project login is kept apart from git's, and only a backend on the project's repository gets its key
+BOOST_AUTO_TEST_CASE( PerProjectLoginStaysWithTheProject )
+{
+    SCOPED_DATA_DIR                 dataDir;
+    FAKE_VAULT                      vault;
+    SCOPED_PGM                      program;
+    KI_TEST::SCOPED_PROCESS_ENV_VAR keyFile( wxS( "QA_MDW_KEY_FILE" ), wxS( "/keys/id_team" ) );
+    nlohmann::json                  own = backendManifest( "org.kicad.mdw.qa.realm", { MDW_REALM_EXECUTABLE } );
+    nlohmann::json                  gitLike = backendManifest( "org.kicad.mdw.qa.gitlike", { MDW_REALM_EXECUTABLE } );
+    const nlohmann::json            keyForm = { { "fields", { { { "id", "key" }, { "kind", "KEY_FILE" } } } } };
+
+    own["binding"] = { { "kind", "fields" }, { "per_project_login", true } };
+    own["auth"] = keyForm;
+    gitLike["binding"] = { { "kind", "local_repository" }, { "per_project_login", true } };
+    gitLike["auth"] = keyForm;
+    Pgm().SetMdwEnabled( true );
+
+    MDW_FRAMEWORK* framework = Pgm().MdwFrameworkOrNull();
+
+    BOOST_REQUIRE( framework );
+    offerBackend( *framework, dataDir, own );
+    offerBackend( *framework, dataDir, gitLike );
+
+    // Only a repository backend's dialog may replace the project's git key
+    BOOST_CHECK( !MDW_SETUP::Backend( wxS( "org.kicad.mdw.qa.realm" ) )->asks_key_file );
+    BOOST_CHECK( MDW_SETUP::Backend( wxS( "org.kicad.mdw.qa.gitlike" ) )->asks_key_file );
+
+    SETTINGS_MANAGER manager;
+    const auto       deadline = std::chrono::steady_clock::now() + std::chrono::seconds( 20 );
+
+    auto open = [&]( const std::string& aFolder, const wxString& aBackendId ) -> PROJECT*
+    {
+        const fs::path file = dataDir.Path() / aFolder / "ctrl-board.kicad_pro";
+
+        fs::create_directories( file.parent_path() );
+        fs::copy_file( fs::path( KI_TEST::GetTestDataRootDir() ) / "common/git/mdw_ctrl_board/ctrl-board.kicad_pro",
+                       file );
+
+        if( !manager.LoadProject( FromFsPath( file ), false ) )
+            return nullptr;
+
+        PROJECT*                project = manager.GetProject( FromFsPath( file ) );
+        PROJECT_LOCAL_SETTINGS& local = project->GetLocalSettings();
+
+        project->GetProjectFile().SetWorkspaceBinding( { aBackendId, wxS( "realm" ), wxEmptyString } );
+        local.m_GitRepoUsername = wxS( "alice" );
+        local.m_GitSSHKey = wxS( "/keys/id_team.pub" );
+        local.m_WorkspaceAccounts[aBackendId] = wxS( "carol" );
+        MDW_CLIENT::Get().ConnectProject( *project );
+        return project;
+    };
+
+    auto settled = [&]( const PROJECT* aProject ) -> std::shared_ptr<MDW_SESSION>
+    {
+        const wxString path = aProject->GetProjectFullName();
+
+        while( framework->ConnectState( path ) == MDW_FRAMEWORK::CONNECT_STATE::OPENING
+               && std::chrono::steady_clock::now() < deadline )
+        {
+            std::this_thread::sleep_for( std::chrono::milliseconds( 20 ) );
+        }
+
+        std::shared_ptr<MDW_SESSION> session = framework->Session( path );
+
+        while( session && session->Status().phase == MDW_CONNECTION::CONNECTING
+               && std::chrono::steady_clock::now() < deadline )
+        {
+            std::this_thread::sleep_for( std::chrono::milliseconds( 20 ) );
+        }
+
+        return session;
+    };
+
+    PROJECT* mine = open( "own", wxS( "org.kicad.mdw.qa.realm" ) );
+    PROJECT* git = open( "git", wxS( "org.kicad.mdw.qa.gitlike" ) );
+
+    BOOST_REQUIRE( mine && git );
+
+    std::shared_ptr<MDW_SESSION> mineSession = settled( mine );
+    std::shared_ptr<MDW_SESSION> gitSession = settled( git );
+
+    // The realm backend signs in on the key alone, so only the repository backend is online
+    BOOST_REQUIRE( mineSession && gitSession );
+    BOOST_CHECK( mineSession->Status().username == wxS( "carol" ) );
+    BOOST_CHECK( mineSession->Status().phase == MDW_CONNECTION::SIGN_IN_NEEDED );
+    BOOST_CHECK( gitSession->Status().username == wxS( "alice" ) );
+    BOOST_CHECK( gitSession->Status().phase == MDW_CONNECTION::ONLINE );
+
+    MDW_SETUP::RememberProjectAccount( *mine, mine->GetProjectFile().WorkspaceBinding(), wxS( "bob" ) );
+
+    BOOST_CHECK( mine->GetLocalSettings().m_WorkspaceAccounts[wxS( "org.kicad.mdw.qa.realm" )] == wxS( "bob" ) );
+    BOOST_CHECK( mine->GetLocalSettings().m_GitRepoUsername == wxS( "alice" ) );
+}
 
 
 // Signing in again as someone else moves a binding that names no one, and is recorded on a source that does

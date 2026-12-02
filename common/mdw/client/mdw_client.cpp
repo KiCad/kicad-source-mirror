@@ -153,15 +153,6 @@ MDW_PROJECT_BINDING MDW_CLIENT::ProjectBinding( const PROJECT& aProject )
 }
 
 
-bool MDW_CLIENT::BindsGitRemote( const MDW_PROJECT_BINDING& aBinding )
-{
-    MDW_FRAMEWORK_LEASE         fw = framework();
-    const MDW_BACKEND_MANIFEST* manifest = fw ? fw->Registry().Find( aBinding.backend_id ) : nullptr;
-
-    return manifest && manifest->binding_source == MDW_BINDING_SOURCE::LOCAL_REPOSITORY;
-}
-
-
 MDW_CLIENT& MDW_CLIENT::Get()
 {
     static MDW_CLIENT client;
@@ -470,19 +461,16 @@ void MDW_CLIENT::ConnectProject( PROJECT& aProject )
 
     const MDW_PROJECT_BINDING binding = ProjectBinding( aProject );
 
-    // The framework skips a binding that is already open or opening, so every frame may ask
-    // A backend on the project's git remote signs in as the project's git settings do
-    if( binding.IsBound() && BindsGitRemote( binding ) )
-    {
-        const PROJECT_LOCAL_SETTINGS& local = aProject.GetLocalSettings();
+    if( !binding.IsBound() )
+        return;
 
-        fw->EnsureSessionAsync( path, binding, CONNECT_TIMEOUT_MS, local.m_GitRepoUsername,
-                                KIGIT::PrivateKeyPath( local.m_GitSSHKey ) );
-    }
-    else if( binding.IsBound() )
-    {
-        fw->EnsureSessionAsync( path, binding, CONNECT_TIMEOUT_MS );
-    }
+    const MDW_BACKEND_MANIFEST* manifest = fw->Registry().Find( binding.backend_id );
+    const bool                  repository = manifest && manifest->binds_project_repository;
+
+    // The framework skips a binding that is already open or opening, so every frame may ask
+    fw->EnsureSessionAsync(
+            path, binding, CONNECT_TIMEOUT_MS, MDW_SETUP::ProjectAccount( aProject, binding.backend_id ),
+            repository ? KIGIT::PrivateKeyPath( aProject.GetLocalSettings().m_GitSSHKey ) : wxString() );
 }
 
 

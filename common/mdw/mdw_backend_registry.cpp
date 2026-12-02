@@ -208,14 +208,10 @@ bool parseManifest( const nlohmann::json& aRoot, const wxString& aDir, MDW_BACKE
     const nlohmann::json& binding = aRoot["binding"];
     const std::string     kind = binding.value( "kind", std::string() );
 
-    if( kind == "local_repository" )
-    {
-        aManifest.binding_source = MDW_BINDING_SOURCE::LOCAL_REPOSITORY;
-    }
-    else if( kind != "fields" )
-    {
+    if( kind != "local_repository" && kind != "fields" )
         return fail( wxString::Format( wxS( "binding kind '%s'" ), wxString::FromUTF8( kind ) ) );
-    }
+
+    aManifest.binds_project_repository = kind == "local_repository";
 
     aManifest.binding_search = binding.value( "search", false );
     aManifest.binding_target_param = wxString::FromUTF8( binding.value( "target_param", std::string() ) );
