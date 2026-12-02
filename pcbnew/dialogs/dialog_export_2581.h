@@ -74,6 +74,7 @@ private:
 
     PCB_EDIT_FRAME*         m_parent;
     JOB_EXPORT_PCB_IPC2581* m_job;
+    wxString                m_browsedPath;  ///< Path the browse dialog confirmed for overwrite
 };
 
 #endif // IPC2581_EXPORT_DIALOG_H

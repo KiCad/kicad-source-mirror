@@ -19,11 +19,17 @@
 
 #pragma once
 
+#include <wx/string.h>
+
 class BOARD;
 class JOB_EXPORT_PCB_IPC2581;
 class PROGRESS_REPORTER;
 class REPORTER;
 
-/// Write the IPC-2581 file or archive of @a aJob and record it as a job output
+/**
+ * Write the IPC-2581 file or archive of @a aJob and record it as a job output
+ *
+ * @param aOutputPath is an already resolved destination, or empty to resolve the job's output path
+ */
 bool GenerateIpc2581File( JOB_EXPORT_PCB_IPC2581& aJob, BOARD* aBoard, PROGRESS_REPORTER* aProgressReporter,
-                          REPORTER* aReporter );
+                          REPORTER* aReporter, const wxString& aOutputPath = wxEmptyString );

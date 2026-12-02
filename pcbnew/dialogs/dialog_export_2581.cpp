@@ -25,6 +25,8 @@
 
 #include <bitmaps.h>
 #include <board.h>
+#include <confirm.h>
+#include <paths.h>
 #include <pcb_edit_frame.h>
 #include <project.h>
 #include <project/project_file.h>
@@ -128,8 +130,8 @@ void DIALOG_EXPORT_2581::onBrowseClicked( wxCommandEvent& event )
     if( dlg.ShowModal() == wxID_CANCEL )
         return;
 
-    m_outputFileName->SetValue( dlg.GetPath() );
-
+    m_browsedPath = dlg.GetPath();
+    m_outputFileName->SetValue( m_browsedPath );
 }
 
 void DIALOG_EXPORT_2581::onCompressCheck( wxCommandEvent& event )
@@ -174,7 +176,8 @@ void DIALOG_EXPORT_2581::onOKClick( wxCommandEvent& event )
 
     REPORTER& reporter = m_messagesPanel->Reporter();
 
-    wxFileName pcbFileName = GetOutputPath();
+    wxString   outPath = job.GetFullOutputPath( m_parent->GetBoard()->GetProject() );
+    wxFileName pcbFileName( outPath );
     WX_FILENAME::ResolvePossibleSymlinks( pcbFileName );
 
     if( pcbFileName.GetName().empty() )
@@ -184,7 +187,7 @@ void DIALOG_EXPORT_2581::onOKClick( wxCommandEvent& event )
         return;
     }
 
-    if( !m_parent->IsWritable( pcbFileName ) )
+    if( !PATHS::EnsurePathExists( outPath, true ) || !m_parent->IsWritable( pcbFileName ) )
     {
         reporter.Report( wxString::Format( _( "Insufficient permissions to write file '%s'." ),
                                            pcbFileName.GetFullPath() ),
@@ -192,12 +195,16 @@ void DIALOG_EXPORT_2581::onOKClick( wxCommandEvent& event )
         return;
     }
 
+    // The browse dialog confirmed only its own path, and the compress toggle may have changed the extension
+    if( !m_browsedPath.IsEmpty() && !ConfirmAddedExtensionOverwrite( this, m_browsedPath, outPath ) )
+        return;
+
     m_parent->GetToolManager()->GetTool<ZONE_FILLER_TOOL>()->CheckAllZones( this );
 
     WX_PROGRESS_REPORTER progress( this, _( "Generate IPC-2581 File" ),
                                    PCB_IO_IPC2581::EXPORT_PHASES, PR_CAN_ABORT );
 
-    if( !GenerateIpc2581File( job, m_parent->GetBoard(), &progress, &reporter ) )
+    if( !GenerateIpc2581File( job, m_parent->GetBoard(), &progress, &reporter, outPath ) )
         return;
 
     reporter.Report( _( "IPC-2581 file generated successfully." ), RPT_SEVERITY_ACTION );

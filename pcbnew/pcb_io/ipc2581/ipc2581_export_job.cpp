@@ -38,10 +38,10 @@
 
 
 bool GenerateIpc2581File( JOB_EXPORT_PCB_IPC2581& aJob, BOARD* aBoard, PROGRESS_REPORTER* aProgressReporter,
-                          REPORTER* aReporter )
+                          REPORTER* aReporter, const wxString& aOutputPath )
 {
     wxCHECK( aBoard, false );
-    wxString outPath = aJob.GetFullOutputPath( aBoard->GetProject() );
+    wxString outPath = aOutputPath.IsEmpty() ? aJob.GetFullOutputPath( aBoard->GetProject() ) : aOutputPath;
 
     if( !PATHS::EnsurePathExists( outPath, true ) )
     {
