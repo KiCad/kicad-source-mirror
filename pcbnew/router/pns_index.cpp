@@ -27,6 +27,9 @@ namespace PNS {
 
 void INDEX::Add( ITEM* aItem )
 {
+    if( !m_allItems.insert( aItem ).second )
+        return;
+
     const PNS_LAYER_RANGE& range = aItem->Layers();
     assert( range.Start() != -1 && range.End() != -1 );
 
@@ -44,7 +47,6 @@ void INDEX::Add( ITEM* aItem )
             m_subIndices[i]->Add( aItem );
     }
 
-    m_allItems.insert( aItem );
     NET_HANDLE net = aItem->Net();
 
     if( net )
@@ -85,6 +87,10 @@ void INDEX::BuildSpatialIndex()
 
 void INDEX::Remove( ITEM* aItem )
 {
+    // Lines sharing a segment each add and remove it
+    if( !m_allItems.erase( aItem ) )
+        return;
+
     const PNS_LAYER_RANGE& range = aItem->Layers();
     assert( range.Start() != -1 && range.End() != -1 );
 
@@ -92,9 +98,12 @@ void INDEX::Remove( ITEM* aItem )
         return;
 
     for( int i = range.Start(); i <= range.End(); ++i )
-        m_subIndices[i]->Remove( aItem );
+    {
+        // A miss would leave the tree pointing at an item its node is about to free
+        bool removed = m_subIndices[i]->Remove( aItem );
+        wxASSERT_MSG( removed || m_deferred, wxS( "Router item missing from its spatial index" ) );
+    }
 
-    m_allItems.erase( aItem );
     NET_HANDLE net = aItem->Net();
 
     if( net && m_netMap.find( net ) != m_netMap.end() )

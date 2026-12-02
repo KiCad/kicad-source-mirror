@@ -248,14 +248,15 @@ class SHAPE_INDEX
          * Remove a #SHAPE from the index.
          *
          * @param aShape is the #SHAPE to remove.
+         * @return false if the index did not hold aShape.
          */
-        void Remove( T aShape )
+        bool Remove( T aShape )
         {
             BOX2I box = boundingBox( aShape, m_shapeLayer );
             int min[2] = { box.GetX(), box.GetY() };
             int max[2] = { box.GetRight(), box.GetBottom() };
 
-            m_tree.Remove( min, max, aShape );
+            return m_tree.Remove( min, max, aShape );
         }
 
         /**
