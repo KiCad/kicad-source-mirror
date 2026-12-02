@@ -662,13 +662,12 @@ bool SIMULATOR_FRAME::LoadWorkbook( const wxString& aPath )
 {
     if( m_ui->LoadWorkbook( aPath ) )
     {
-        UpdateTitle();
-
         // Successfully loading a workbook does not count as modifying it.  Clear the modified
         // flag after all the EVT_WORKBOOK_MODIFIED events have been processed.
         CallAfter( [this]()
                    {
                        m_workbookModified = false;
+                       UpdateTitle();
                    } );
 
         return true;
