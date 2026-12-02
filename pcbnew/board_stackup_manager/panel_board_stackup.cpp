@@ -1284,7 +1284,7 @@ bool PANEL_SETUP_BOARD_STACKUP::transferDataFromUIToStackup()
                 case 3:  item->SetSpecFreq( freq * 1e9, sub_item ); break;
                 case 2:  item->SetSpecFreq( freq * 1e6, sub_item ); break;
                 case 1:  item->SetSpecFreq( freq * 1e3, sub_item ); break;
-                default: item->SetSpecFreq( freq );                 break;
+                default: item->SetSpecFreq( freq, sub_item );       break;
                 }
             };
 
