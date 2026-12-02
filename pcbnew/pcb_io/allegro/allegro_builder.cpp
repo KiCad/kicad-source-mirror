@@ -32,6 +32,7 @@
 
 #include <convert/allegro_pcb_structs.h>
 
+#include <wx/filename.h>
 #include <wx/log.h>
 
 #include <core/profile.h>
@@ -318,6 +319,35 @@ static const std::unordered_map<LAYER_INFO, wxString> s_OptionalFixedMappings = 
 };
 
 // clang-format on
+
+
+/**
+ * Replace the characters a layer name may not contain, so the result can be used as one.
+ *
+ * Layer names end up in plot file names, so the file system's rules apply.
+ */
+static wxString sanitizeLayerName( const wxString& aName )
+{
+    if( aName.IsEmpty() )
+        return wxEmptyString;
+
+    wxString badChars = wxFileName::GetForbiddenChars( wxPATH_DOS );
+    badChars.Append( '%' );
+
+    wxString sanitized = aName;
+    size_t   pos = 0;
+
+    while( ( pos = sanitized.find_first_of( badChars, pos ) ) != wxString::npos )
+    {
+        sanitized[pos] = '_';
+        ++pos;
+    }
+
+    if( sanitized == wxT( "signal" ) )
+        sanitized = wxT( "signal_layer" );
+
+    return sanitized;
+}
 
 
 static wxString layerClassDisplayName( uint8_t aClass )
@@ -728,7 +758,7 @@ public:
         for( size_t li = 0; li < numCuLayers; ++li )
         {
             const PCB_LAYER_ID defaultCu = getNthCopperLayer( li, numCuLayers );
-            wxString           cuName = SanitizeLayerName( etchLayers[li].m_Name );
+            wxString           cuName = sanitizeLayerName( etchLayers[li].m_Name );
 
             if( cuName.IsEmpty() )
                 cuName = m_board.GetStandardLayerName( defaultCu );
@@ -768,7 +798,7 @@ public:
                 if( s_LayerKiMap.count( li ) )
                     continue;
 
-                wxString dialogName = SanitizeLayerName( layerList->at( si ).m_Name );
+                wxString dialogName = sanitizeLayerName( layerList->at( si ).m_Name );
 
                 if( dialogName.IsEmpty() )
                     dialogName = layerInfoDisplayName( li );
@@ -1208,7 +1238,7 @@ private:
         // may yet land somewhere else. FinalizeLayers() names it.
         if( m_layersFinalized && m_namedUserLayers.insert( lId ).second )
         {
-            wxString safeName = SanitizeLayerName( aName );
+            wxString safeName = sanitizeLayerName( aName );
 
             if( safeName.IsEmpty() )
                 safeName = m_board.GetStandardLayerName( lId );

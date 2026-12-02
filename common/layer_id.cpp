@@ -19,7 +19,6 @@
 
 #include <layer_ids.h>
 #include <magic_enum.hpp>
-#include <wx/filename.h>
 #include <wx/translation.h>
 
 /**
@@ -398,58 +397,4 @@ int MapPCBLayerTo3DLayer( PCB_LAYER_ID aLayer )
     case User_45:   return LAYER_3D_USER_45;
     default:        return UNDEFINED_LAYER;
     }
-}
-
-
-wxString ForbiddenLayerNameChars()
-{
-    wxString badChars = wxFileName::GetForbiddenChars( wxPATH_DOS );
-    badChars.Append( '%' );
-
-    return badChars;
-}
-
-
-wxString LayerNameError( const wxString& aName )
-{
-    if( aName.IsEmpty() )
-        return _( "Layer names cannot be blank." );
-
-    const wxString badChars = ForbiddenLayerNameChars();
-
-    size_t pos = aName.find_first_of( badChars );
-
-    if( pos != wxString::npos )
-    {
-        return wxString::Format( _( "'%s' contains '%s'. Forbidden characters are: %s" ), aName, aName.Mid( pos, 1 ),
-                                 badChars );
-    }
-
-    if( aName == wxT( "signal" ) )
-        return _( "Layer name 'signal' is reserved." );
-
-    return wxEmptyString;
-}
-
-
-wxString SanitizeLayerName( const wxString& aName )
-{
-    if( aName.IsEmpty() )
-        return wxEmptyString;
-
-    const wxString badChars = ForbiddenLayerNameChars();
-
-    wxString sanitized = aName;
-    size_t   pos = 0;
-
-    while( ( pos = sanitized.find_first_of( badChars, pos ) ) != wxString::npos )
-    {
-        sanitized[pos] = '_';
-        ++pos;
-    }
-
-    if( sanitized == wxT( "signal" ) )
-        sanitized = wxT( "signal_layer" );
-
-    return sanitized;
 }

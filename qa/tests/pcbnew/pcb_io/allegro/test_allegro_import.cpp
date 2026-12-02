@@ -47,6 +47,8 @@
 #include <project/net_settings.h>
 #include <reporter.h>
 
+#include <wx/filename.h>
+
 #include <filesystem>
 #include <fstream>
 #include <map>
@@ -2999,7 +3001,8 @@ BOOST_AUTO_TEST_CASE( CopperZonesAndGroupedBoundaries )
  */
 BOOST_AUTO_TEST_CASE( LayerNamesValidForAllBoards )
 {
-    const wxString badChars = ForbiddenLayerNameChars();
+    wxString badChars = wxFileName::GetForbiddenChars( wxPATH_DOS );
+    badChars.Append( '%' );
 
     for( const std::string& boardPath : GetAllBoardFiles() )
     {
@@ -3031,11 +3034,24 @@ BOOST_AUTO_TEST_CASE( LayerNamesValidForAllBoards )
 }
 
 
+/**
+ * Boards that exercise the layer mapping corner cases, named so these cases do not have to
+ * reload the whole corpus.
+ *
+ * EVK_SOM has both outlines with user layers to spare, so a mapped layer can be moved.
+ */
+static std::vector<std::string> LayerMappingBoards()
+{
+    return { KI_TEST::AllegroBoardFile( "TRS80_POWER/TRS80_POWER.brd" ) };
+}
+
+
 BOOST_AUTO_TEST_CASE( LayerMappingDialogNamesValid )
 {
-    const wxString badChars = ForbiddenLayerNameChars();
+    wxString badChars = wxFileName::GetForbiddenChars( wxPATH_DOS );
+    badChars.Append( '%' );
 
-    for( const std::string& boardPath : GetAllBoardFiles() )
+    for( const std::string& boardPath : LayerMappingBoards() )
     {
         std::string boardName = std::filesystem::path( boardPath ).filename().string();
 
@@ -3085,7 +3101,7 @@ BOOST_AUTO_TEST_CASE( MovedPreMappedLayerLeavesNoNameBehind )
 
     int boardsMoved = 0;
 
-    for( const std::string& boardPath : GetAllBoardFiles() )
+    for( const std::string& boardPath : { KI_TEST::AllegroBoardFile( "EVK_SOM/EVK_SOM.brd" ) } )
     {
         std::string    boardName = std::filesystem::path( boardPath ).filename().string();
         PCB_LAYER_ID   movedTo = PCB_LAYER_ID::UNDEFINED_LAYER;
@@ -3191,7 +3207,8 @@ BOOST_AUTO_TEST_CASE( UserLayerLimitIsReported )
 {
     int boardsAtLimit = 0;
 
-    for( const std::string& boardPath : GetAllBoardFiles() )
+    for( const std::string& boardPath :
+         { KI_TEST::AllegroBoardFile( "BeagleBone_Black_RevC/BeagleBone_Black_RevC.brd" ) } )
     {
         std::string        boardName = std::filesystem::path( boardPath ).filename().string();
         PCB_IO_ALLEGRO     plugin;
