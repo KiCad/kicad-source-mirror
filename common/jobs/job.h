@@ -265,6 +265,8 @@ public:
 
     bool GetOutputPathIsDirectory() const { return m_outputPathIsDirectory; }
 
+    bool TextVarOverrideResolver( wxString* aToken ) const;
+
 protected:
     std::string                  m_type;
     std::map<wxString, wxString> m_varOverrides;

@@ -102,10 +102,15 @@ wxString JOB::ResolveOutputPath( const wxString& aPath, bool aPathIsDirectory, P
     std::function<bool( wxString* )> textResolver =
             [&]( wxString* token ) -> bool
             {
+                if( TextVarOverrideResolver( token ) )
+                    return true;
+
                 if( m_titleBlock.TextVarResolver( token, aProject, INTERNAL ) )
                     return true;
+
                 if( aProject )
                     return aProject->TextVarResolver( token );
+
                 return false;
             };
 
@@ -186,6 +191,21 @@ void JOB::SetConfiguredOutputPath( const wxString& aPath )
     // from a prior run that fell back to a generated filename.
     m_workingOutputPath.clear();
 }
+
+
+bool JOB::TextVarOverrideResolver( wxString* aToken ) const
+{
+    wxCHECK( aToken, false );
+
+    if( m_varOverrides.count( *aToken ) )
+    {
+        *aToken = m_varOverrides.at( *aToken );
+        return true;
+    }
+
+    return false;
+}
+
 
 
 KICOMMON_API void to_json( nlohmann::json& j, const JOB& f )

@@ -107,6 +107,15 @@ JOB_EXPORT_SCH_PLOT::JOB_EXPORT_SCH_PLOT( bool aOutputIsDirectory ) :
 }
 
 
+void JOB_EXPORT_SCH_PLOT::FromJson( const nlohmann::json& aJson )
+{
+    JOB::FromJson( aJson );
+
+    if( aJson.contains( "variant_name" ) )
+        m_varOverrides[wxString( "VARIANT" )] = wxString( aJson.at( "variant_name" ) );
+}
+
+
 JOB_EXPORT_SCH_PLOT_PDF::JOB_EXPORT_SCH_PLOT_PDF( bool aOutputIsDirectory ) :
 		JOB_EXPORT_SCH_PLOT( aOutputIsDirectory )
 {

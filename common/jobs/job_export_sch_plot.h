@@ -75,6 +75,8 @@ public:
 
     // Variant names to export. Empty vector means default variant only.
     std::vector<wxString> m_variantNames;
+
+    void FromJson( const nlohmann::json& aJson ) override;
 };
 
 
