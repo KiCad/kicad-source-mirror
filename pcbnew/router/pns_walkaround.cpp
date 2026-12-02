@@ -19,6 +19,7 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+#include <algorithm>
 #include <chrono>
 #include <optional>
 
@@ -162,7 +163,10 @@ bool WALKAROUND::singleStep()
         {
             // In dense pad fields the margin joins whole BGAs into one cluster, and walking its
             // thousands of hulls on every step freezes routing. Rule clearance keeps them local
-            bool overflows = m_overflowObstacles.count( obstacle->m_item );
+            ROUTER::CLUSTER_OVERFLOW_SET& sessionOverflows = Router()->ClusterOverflowCache();
+            const auto overflowKey = std::make_tuple( static_cast<const ITEM*>( obstacle->m_item ), line.Layer(),
+                                                      line.Net(), clusterMargin );
+            bool       overflows = sessionOverflows.count( overflowKey ) || m_overflowObstacles.count( overflowKey );
 
             if( !overflows )
             {
@@ -171,8 +175,19 @@ bool WALKAROUND::singleStep()
 
                 if( pendingClusters[ i ].m_truncated )
                 {
+                    NODE* root = Router()->GetWorld();
+                    auto  inRoot = [root]( const ITEM* aItem )
+                    {
+                        return aItem->BelongsTo( root );
+                    };
+
+                    // An overflow reached through branch items, such as a dragged track, ends with this run
+                    bool rootOnly = inRoot( obstacle->m_item )
+                                    && std::all_of( pendingClusters[i].m_items.begin(),
+                                                    pendingClusters[i].m_items.end(), inRoot );
+
                     overflows = true;
-                    m_overflowObstacles.insert( obstacle->m_item );
+                    ( rootOnly ? sessionOverflows : m_overflowObstacles ).insert( overflowKey );
                 }
             }
 

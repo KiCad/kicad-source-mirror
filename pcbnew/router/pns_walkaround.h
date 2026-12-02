@@ -172,9 +172,9 @@ private:
     TOPOLOGY::CLUSTER m_currentCluster[ MaxWalkPolicies ];
     std::set<ITEM*> m_processedItems;
 
-    // The world is read-only during a route, so an obstacle whose margin cluster overflowed once
-    // goes straight to rule clearance for the rest of it
-    std::set<const ITEM*> m_overflowObstacles;
+    // Margin clusters that overflowed through branch items during this run.  Overflows of root
+    // items alone live in the router's session cache instead, since branches change between moves
+    ROUTER::CLUSTER_OVERFLOW_SET m_overflowObstacles;
     COLLISION_FILTER_FUNC m_collisionFilter;
     CLEARANCE_OVERRIDE_FUNC m_overrideClearance;
     RESULT m_currentResult;
