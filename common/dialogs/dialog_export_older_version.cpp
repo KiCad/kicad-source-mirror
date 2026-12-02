@@ -22,6 +22,11 @@
 #include <confirm.h>
 #include <downgrade_target.h>
 #include <eda_base_frame.h>
+#include <bitmaps/bitmaps_list.h>
+#include <bitmaps/bitmap_types.h>
+#include <widgets/std_bitmap_button.h>
+#include <kiplatform/ui.h>
+#include <common.h>
 #include <wx/msgdlg.h>
 
 #include "dialog_downgrade_report.h"
@@ -46,11 +51,43 @@ DIALOG_EXPORT_OLDER_VERSION::DIALOG_EXPORT_OLDER_VERSION( wxWindow* aParent, con
                           } );
     updateVariantChoice();
 
-    m_destPicker->SetPath( aDefaultPath );
+    m_browseButton->SetBitmap( KiBitmapBundle( BITMAPS::small_folder ) );
+    m_destFolder->SetValue( aDefaultPath );
+
+	m_browseButton->Connect( wxEVT_COMMAND_BUTTON_CLICKED,
+	                         wxCommandEventHandler( DIALOG_EXPORT_OLDER_VERSION::onBrowseClicked ), NULL, this );
 
     SetupStandardButtons( { { wxID_OK, _( "Continue" ) } } );
 
     finishDialogSettings();
+}
+
+
+DIALOG_EXPORT_OLDER_VERSION::~DIALOG_EXPORT_OLDER_VERSION()
+{
+    // Disconnect Events
+    m_browseButton->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED,
+                                wxCommandEventHandler( DIALOG_EXPORT_OLDER_VERSION::onBrowseClicked ), NULL, this );
+}
+
+
+void DIALOG_EXPORT_OLDER_VERSION::onBrowseClicked( wxCommandEvent& aEvent )
+{
+    wxString current = ExpandTextVars( m_destFolder->GetValue(), &Prj(), INTERNAL );
+    current = ExpandEnvVarSubstitutions( current, &Prj() );
+
+#ifdef __WXOSX_MAC__
+    wxDirDialog dirDialog( this, _( "Select Output Folder" ), current );
+#else
+    wxDirDialog dirDialog( this, _( "Select Output Directory" ), current );
+#endif
+
+    KIPLATFORM::UI::AllowNetworkFileSystems( &dirDialog );
+
+    if( dirDialog.ShowModal() == wxID_CANCEL )
+        return;
+
+    m_destFolder->SetValue( dirDialog.GetPath() );
 }
 
 
@@ -84,7 +121,10 @@ void DIALOG_EXPORT_OLDER_VERSION::updateVariantChoice()
 
 wxString DIALOG_EXPORT_OLDER_VERSION::GetPath() const
 {
-    return m_destPicker->GetPath();
+    wxString current = ExpandTextVars( m_destFolder->GetValue(), &Prj(), INTERNAL );
+    current = ExpandEnvVarSubstitutions( current, &Prj() );
+
+    return current;
 }
 
 
@@ -96,7 +136,7 @@ bool DIALOG_EXPORT_OLDER_VERSION::GetDropInsteadOfApproximate() const
 
 bool DIALOG_EXPORT_OLDER_VERSION::TransferDataFromWindow()
 {
-    if( m_destPicker->GetPath().IsEmpty() )
+    if( GetPath().IsEmpty() )
     {
         DisplayErrorMessage( this, _( "Choose a destination folder." ) );
         return false;

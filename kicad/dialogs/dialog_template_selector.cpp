@@ -1439,8 +1439,13 @@ void DIALOG_TEMPLATE_SELECTOR::onBrowseClicked( wxCommandEvent& aEvent )
     if( startPath.IsEmpty() )
         startPath = m_userTemplatesPath;
 
+#ifdef __WXMAC__
+    wxDirDialog dirDialog( this, _( "Select Templates Folder" ), startPath,
+                           wxDD_DEFAULT_STYLE | wxDD_DIR_MUST_EXIST );
+#else
     wxDirDialog dirDialog( this, _( "Select Templates Directory" ), startPath,
                            wxDD_DEFAULT_STYLE | wxDD_DIR_MUST_EXIST );
+#endif
 
     if( dirDialog.ShowModal() != wxID_OK )
         return;

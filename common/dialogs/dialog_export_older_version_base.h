@@ -10,6 +10,8 @@
 #include <wx/artprov.h>
 #include <wx/xrc/xmlres.h>
 #include <wx/intl.h>
+class STD_BITMAP_BUTTON;
+
 #include "dialog_shim.h"
 #include <wx/string.h>
 #include <wx/stattext.h>
@@ -18,10 +20,15 @@
 #include <wx/colour.h>
 #include <wx/settings.h>
 #include <wx/choice.h>
-#include <wx/filepicker.h>
-#include <wx/sizer.h>
-#include <wx/checkbox.h>
+#include <wx/textctrl.h>
+#include <wx/bmpbuttn.h>
+#include <wx/bitmap.h>
+#include <wx/image.h>
+#include <wx/icon.h>
 #include <wx/button.h>
+#include <wx/sizer.h>
+#include <wx/gbsizer.h>
+#include <wx/checkbox.h>
 #include <wx/dialog.h>
 
 ///////////////////////////////////////////////////////////////////////////
@@ -39,7 +46,8 @@ class DIALOG_EXPORT_OLDER_VERSION_BASE : public DIALOG_SHIM
 		wxStaticText* m_variantLabel;
 		wxChoice* m_variantChoice;
 		wxStaticText* m_destLabel;
-		wxDirPickerCtrl* m_destPicker;
+		wxTextCtrl* m_destFolder;
+		STD_BITMAP_BUTTON* m_browseButton;
 		wxCheckBox* m_cbDropInsteadOfApproximate;
 		wxStdDialogButtonSizer* m_sdbSizer;
 		wxButton* m_sdbSizerOK;

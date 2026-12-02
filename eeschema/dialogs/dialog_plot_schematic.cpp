@@ -219,7 +219,11 @@ void DIALOG_PLOT_SCHEMATIC::onOutputDirectoryBrowseClicked( wxCommandEvent& even
         path = ResolveProjectPath( m_outputPath->GetValue(), &Prj() );
     }
 
+#ifdef __WXMAC__
+    wxDirDialog dirDialog( this, _( "Select Output Folder" ), path );
+#else
     wxDirDialog dirDialog( this, _( "Select Output Directory" ), path );
+#endif
 
     if( dirDialog.ShowModal() == wxID_CANCEL )
         return;

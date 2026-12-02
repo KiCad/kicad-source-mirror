@@ -84,6 +84,8 @@ public:
     DIALOG_EXPORT_OLDER_VERSION( wxWindow* aParent, const wxArrayString& aTargets, const wxArrayString& aVariants,
                                  const wxString& aDefaultPath );
 
+    ~DIALOG_EXPORT_OLDER_VERSION() override;
+
     wxString GetTarget() const;
 
     /// The variant to flatten, or empty for the base design.
@@ -94,6 +96,7 @@ public:
     bool GetDropInsteadOfApproximate() const;
 
 private:
+    void onBrowseClicked( wxCommandEvent& aEvent );
     void updateVariantChoice();
 
     bool TransferDataFromWindow() override;

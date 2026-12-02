@@ -101,8 +101,11 @@ void DIALOG_DESTINATION::onOutputPathBrowseClicked(wxCommandEvent& event)
         fn.Normalize( FN_NORMALIZE_FLAGS, projectPath );
         wxString currPath = fn.GetFullPath();
 
-        wxDirDialog dirDialog( this, _( "Select output directory" ), currPath,
-                               wxDD_DEFAULT_STYLE );
+#ifdef __WXMAC__
+        wxDirDialog dirDialog( this, _( "Select Output Folder" ), currPath, wxDD_DEFAULT_STYLE );
+#else
+        wxDirDialog dirDialog( this, _( "Select Output Directory" ), currPath, wxDD_DEFAULT_STYLE );
+#endif
 
         if( dirDialog.ShowModal() != wxID_OK )
             return;

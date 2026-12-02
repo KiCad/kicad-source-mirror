@@ -1035,7 +1035,11 @@ void DIALOG_PLOT::onOutputDirectoryBrowseClicked( wxCommandEvent& event )
 
     wxString path = ResolveProjectPath( m_outputDirectoryName->GetValue(), &Prj(), &textResolver );
 
+#ifdef __WXMAC__
+    wxDirDialog dirDialog( this, _( "Select Output Folder" ), path );
+#else
     wxDirDialog dirDialog( this, _( "Select Output Directory" ), path );
+#endif
 
     if( dirDialog.ShowModal() == wxID_CANCEL )
         return;

@@ -65,7 +65,11 @@ void KICAD_MANAGER_FRAME::UnarchiveFiles()
     wxString msg = wxString::Format( _( "\nOpen '%s'\n" ), zipfiledlg.GetPath() );
     PrintMsg( msg );
 
+#ifdef __WXMAC__
+    wxDirDialog dirDlg( this, _( "Target Folder" ), fn.GetPath(), wxDD_DEFAULT_STYLE );
+#else
     wxDirDialog dirDlg( this, _( "Target Directory" ), fn.GetPath(), wxDD_DEFAULT_STYLE );
+#endif
 
     if( dirDlg.ShowModal() == wxID_CANCEL )
         return;

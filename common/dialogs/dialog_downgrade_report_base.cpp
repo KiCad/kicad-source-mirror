@@ -18,16 +18,25 @@ DIALOG_DOWNGRADE_REPORT_BASE::DIALOG_DOWNGRADE_REPORT_BASE( wxWindow* parent, wx
 
 	m_headline = new wxStaticText( this, wxID_ANY, _("Exporting will change some features:"), wxDefaultPosition, wxDefaultSize, 0 );
 	m_headline->Wrap( -1 );
-	bSizerMain->Add( m_headline, 0, wxALL, 10 );
+	bSizerMain->Add( m_headline, 0, wxTOP|wxRIGHT|wxLEFT, 10 );
 
-	m_reportList = new wxDataViewListCtrl( this, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxDV_ROW_LINES );
-	m_reportList->SetMinSize( wxSize( 500,250 ) );
 
-	bSizerMain->Add( m_reportList, 1, wxALL|wxEXPAND, 10 );
+	bSizerMain->Add( 0, 3, 0, wxEXPAND, 5 );
 
-	m_note = new wxStaticText( this, wxID_ANY, _("Your current project is not modified."), wxDefaultPosition, wxDefaultSize, 0 );
+	m_reportList = new wxDataViewListCtrl( this, wxID_ANY, wxDefaultPosition, wxSize( -1,-1 ), wxDV_ROW_LINES );
+	m_reportList->SetMinSize( wxSize( 760,248 ) );
+
+	bSizerMain->Add( m_reportList, 1, wxEXPAND|wxBOTTOM|wxRIGHT|wxLEFT, 10 );
+
+	wxBoxSizer* bMargins;
+	bMargins = new wxBoxSizer( wxVERTICAL );
+
+	m_note = new wxStaticText( this, wxID_ANY, _("(Your current project will not be modified.)"), wxDefaultPosition, wxDefaultSize, 0 );
 	m_note->Wrap( -1 );
-	bSizerMain->Add( m_note, 0, wxALL, 5 );
+	bMargins->Add( m_note, 0, wxBOTTOM|wxRIGHT|wxLEFT, 5 );
+
+
+	bSizerMain->Add( bMargins, 0, wxEXPAND|wxALL, 5 );
 
 	wxBoxSizer* bSizerButtons;
 	bSizerButtons = new wxBoxSizer( wxHORIZONTAL );
@@ -35,7 +44,7 @@ DIALOG_DOWNGRADE_REPORT_BASE::DIALOG_DOWNGRADE_REPORT_BASE( wxWindow* parent, wx
 	m_buttonSaveReport = new wxButton( this, wxID_ANY, _("Save Report..."), wxDefaultPosition, wxDefaultSize, 0 );
 	m_buttonSaveReport->SetToolTip( _("Save the compatibility report as a text file.") );
 
-	bSizerButtons->Add( m_buttonSaveReport, 0, wxALIGN_CENTER_VERTICAL, 0 );
+	bSizerButtons->Add( m_buttonSaveReport, 0, wxALIGN_CENTER_VERTICAL|wxLEFT, 5 );
 
 
 	bSizerButtons->Add( 0, 0, 1, wxEXPAND, 0 );
@@ -55,6 +64,7 @@ DIALOG_DOWNGRADE_REPORT_BASE::DIALOG_DOWNGRADE_REPORT_BASE( wxWindow* parent, wx
 
 	this->SetSizer( bSizerMain );
 	this->Layout();
+	bSizerMain->Fit( this );
 
 	this->Centre( wxBOTH );
 

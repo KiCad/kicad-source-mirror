@@ -782,7 +782,11 @@ void DIALOG_MIGRATE_3D_MODELS::OnCandidateSelected( wxListEvent& aEvent )
 
 void DIALOG_MIGRATE_3D_MODELS::OnAddSearchDirectoryClick( wxCommandEvent& )
 {
+#ifdef __WXMAC__
+    wxDirDialog dlg( this, _( "Add 3D Model Search Folder" ) );
+#else
     wxDirDialog dlg( this, _( "Add 3D Model Search Directory" ) );
+#endif
 
     if( dlg.ShowModal() != wxID_OK )
         return;

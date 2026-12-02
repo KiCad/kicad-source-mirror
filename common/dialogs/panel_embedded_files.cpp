@@ -443,7 +443,11 @@ void PANEL_EMBEDDED_FILES::onDeleteEmbeddedFile( wxCommandEvent& event )
 
 void PANEL_EMBEDDED_FILES::onExportFiles( wxCommandEvent& event )
 {
-    wxDirDialog dirDialog( this, _( "Select a directory to export files" ) );
+#ifdef __WXMAC__
+    wxDirDialog dirDialog( this, _( "Select Export Folder" ) );
+#else
+    wxDirDialog dirDialog( this, _( "Select Export Directory" ) );
+#endif
 
     if( dirDialog.ShowModal() != wxID_OK )
         return;

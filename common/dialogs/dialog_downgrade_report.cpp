@@ -35,29 +35,32 @@ DIALOG_DOWNGRADE_REPORT::DIALOG_DOWNGRADE_REPORT( wxWindow* aParent, const wxStr
         m_reportText( aReport.ToText( aTargetName ) ),
         m_reportFileName( wxS( "compatibility-report.txt" ) )
 {
+    m_note->SetFont( KIUI::GetControlFont( this ).Italic() );
+
     m_reportList->AppendTextColumn( _( "Action" ), wxDATAVIEW_CELL_INERT, wxCOL_WIDTH_AUTOSIZE );
     m_reportList->AppendTextColumn( _( "Feature" ), wxDATAVIEW_CELL_INERT, wxCOL_WIDTH_AUTOSIZE );
     m_reportList->AppendTextColumn( _( "Detail" ), wxDATAVIEW_CELL_INERT, wxCOL_WIDTH_AUTOSIZE );
 
-    auto addRows = [&]( DOWNGRADE_BUCKET aBucket, const wxString& aLabel )
-    {
-        for( const COMPAT_ENTRY& entry : aReport.Entries() )
-        {
-            if( entry.m_bucket != aBucket )
-                continue;
+    auto addRows =
+            [&]( DOWNGRADE_BUCKET aBucket, const wxString& aLabel )
+            {
+                for( const COMPAT_ENTRY& entry : aReport.Entries() )
+                {
+                    if( entry.m_bucket != aBucket )
+                        continue;
 
-            wxString feature = entry.m_feature;
+                    wxString feature = entry.m_feature;
 
-            if( entry.m_count > 1 )
-                feature += wxString::Format( wxT( " (%d)" ), entry.m_count );
+                    if( entry.m_count > 1 )
+                        feature += wxString::Format( wxT( " (%d)" ), entry.m_count );
 
-            wxVector<wxVariant> row;
-            row.push_back( wxVariant( aLabel ) );
-            row.push_back( wxVariant( feature ) );
-            row.push_back( wxVariant( entry.m_detail ) );
-            m_reportList->AppendItem( row );
-        }
-    };
+                    wxVector<wxVariant> row;
+                    row.push_back( wxVariant( aLabel ) );
+                    row.push_back( wxVariant( feature ) );
+                    row.push_back( wxVariant( entry.m_detail ) );
+                    m_reportList->AppendItem( row );
+                }
+            };
 
     addRows( DOWNGRADE_BUCKET::LOWER, _( "Approximate" ) );
     addRows( DOWNGRADE_BUCKET::DROP, _( "Drop" ) );

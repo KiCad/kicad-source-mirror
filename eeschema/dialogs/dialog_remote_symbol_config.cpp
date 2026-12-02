@@ -249,7 +249,11 @@ void DIALOG_REMOTE_SYMBOL_CONFIG::onBrowseDestination( wxCommandEvent& aEvent )
             initialPath = Prj().GetProjectPath();
     }
 
+#ifdef __WXMAC__
+    wxDirDialog dlg( this, _( "Select Destination Folder" ), initialPath );
+#else
     wxDirDialog dlg( this, _( "Select Destination Directory" ), initialPath );
+#endif
 
     if( dlg.ShowModal() != wxID_OK )
         return;
