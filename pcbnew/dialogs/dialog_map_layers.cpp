@@ -29,31 +29,7 @@
 #include <widgets/wx_infobar.h>
 
 #include <wx/checkbox.h>
-#include <wx/filename.h>
 #include <wx/msgdlg.h>
-
-
-static wxString LayerNameError( const wxString& aName )
-{
-    if( aName.IsEmpty() )
-        return _( "Layer names cannot be blank." );
-
-    wxString badChars = wxFileName::GetForbiddenChars( wxPATH_DOS );
-    badChars.Append( '%' );
-
-    size_t pos = aName.find_first_of( badChars );
-
-    if( pos != wxString::npos )
-    {
-        return wxString::Format( _( "'%s' contains '%s'. Forbidden characters are: %s" ), aName, aName.Mid( pos, 1 ),
-                                 badChars );
-    }
-
-    if( aName == wxT( "signal" ) )
-        return _( "Layer name 'signal' is reserved." );
-
-    return wxEmptyString;
-}
 
 
 wxString DIALOG_MAP_LAYERS::WrapRequired( const wxString& aLayerName )
