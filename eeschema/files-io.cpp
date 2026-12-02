@@ -22,6 +22,7 @@
 
 
 #include <algorithm>
+#include <filesystem>
 
 #include <confirm.h>
 #include <common.h>
@@ -31,6 +32,7 @@
 #include <dialog_import_choose_project.h>
 #include <embedded_files.h>
 #include <eeschema_settings.h>
+#include <gestfich.h>
 #include <id.h>
 #include <kiface_base.h>
 #include <kiplatform/app.h>
@@ -1199,6 +1201,77 @@ bool SCH_EDIT_FRAME::saveSchematicFile( SCH_SHEET* aSheet, const wxString& aSave
 }
 
 
+// Resolve a subsheet's absolute source and its Save As destination, left empty when it stays put
+static bool saveAsSheetPaths( SCHEMATIC& aSchematic, SCH_SCREEN* aScreen, const wxFileName& aOldRoot,
+                              const wxFileName& aNewRoot, bool aCopySubsheets, bool aIncludeExternSheets,
+                              wxFileName& aSrc, wxFileName& aDest )
+{
+    if( aScreen == aSchematic.RootScreen() )
+        return false;
+
+    // The virtual root's screen only holds the top-level sheets and has no file of its own
+    // A destination here would be a nameless path that callers turn into a stray ".kicad_sch"
+    if( aScreen == aSchematic.Root().GetScreen() )
+        return false;
+
+    aSrc = aScreen->GetFileName();
+
+    if( !aSrc.IsAbsolute() )
+        aSrc.MakeAbsolute( aOldRoot.GetPath() );
+
+    bool internalSheet = aSrc.GetPath().StartsWith( aOldRoot.GetPath() );
+
+    aDest.Clear();
+
+    if( aCopySubsheets && ( internalSheet || aIncludeExternSheets ) )
+    {
+        aDest = aSrc;
+
+        if( internalSheet && aDest.MakeRelativeTo( aOldRoot.GetPath() ) )
+            aDest.MakeAbsolute( aNewRoot.GetPath() );
+        else
+            aDest.Assign( aNewRoot.GetPath(), aDest.GetFullName() );
+    }
+
+    return true;
+}
+
+
+wxArrayString GetSaveAsOverwrittenFiles( SCHEMATIC& aSchematic, SCH_SCREENS& aScreens, const wxFileName& aOldRoot,
+                                         const wxFileName& aNewRoot, bool aCopySubsheets, bool aIncludeExternSheets )
+{
+    wxArrayString files;
+
+    for( size_t i = 0; i < aScreens.GetCount(); i++ )
+    {
+        SCH_SCREEN* screen = aScreens.GetScreen( i );
+
+        wxCHECK2( screen, continue );
+
+        wxFileName src;
+        wxFileName dest;
+
+        if( !saveAsSheetPaths( aSchematic, screen, aOldRoot, aNewRoot, aCopySubsheets, aIncludeExternSheets, src,
+                               dest ) )
+        {
+            continue;
+        }
+
+        // Legacy sheets are written under a new extension, which the conversion warning checks
+        if( dest.GetExt() != FILEEXT::KiCadSchematicFileExtension || !dest.FileExists() )
+            continue;
+
+        // SameAs expands environment variables but the writer uses the literal path
+        std::error_code ec;
+
+        if( !std::filesystem::equivalent( ToFsPath( dest.GetFullPath() ), ToFsPath( src.GetFullPath() ), ec ) )
+            files.Add( dest.GetFullPath() );
+    }
+
+    return files;
+}
+
+
 bool PrepareSaveAsFiles( SCHEMATIC& aSchematic, SCH_SCREENS& aScreens, const wxFileName& aOldRoot,
                          const wxFileName& aNewRoot, bool aSaveCopy, bool aCopySubsheets, bool aIncludeExternSheets,
                          std::unordered_map<SCH_SCREEN*, wxString>& aFilenameMap, wxString& aErrorMsg )
@@ -1211,30 +1284,17 @@ bool PrepareSaveAsFiles( SCHEMATIC& aSchematic, SCH_SCREENS& aScreens, const wxF
 
         wxCHECK2( screen, continue );
 
-        if( screen == aSchematic.RootScreen() )
-            continue;
+        wxFileName src;
+        wxFileName dest;
 
-        // The virtual root's screen only holds the top-level sheets and has no file of its own
-        // A destination here would be a nameless path that callers turn into a stray ".kicad_sch"
-        if( screen == aSchematic.Root().GetScreen() )
-            continue;
-
-        wxFileName src = screen->GetFileName();
-
-        if( !src.IsAbsolute() )
-            src.MakeAbsolute( aOldRoot.GetPath() );
-
-        bool internalSheet = src.GetPath().StartsWith( aOldRoot.GetPath() );
-
-        if( aCopySubsheets && ( internalSheet || aIncludeExternSheets ) )
+        if( !saveAsSheetPaths( aSchematic, screen, aOldRoot, aNewRoot, aCopySubsheets, aIncludeExternSheets, src,
+                               dest ) )
         {
-            wxFileName dest = src;
+            continue;
+        }
 
-            if( internalSheet && dest.MakeRelativeTo( aOldRoot.GetPath() ) )
-                dest.MakeAbsolute( aNewRoot.GetPath() );
-            else
-                dest.Assign( aNewRoot.GetPath(), dest.GetFullName() );
-
+        if( dest.IsOk() )
+        {
             wxLogTrace( tracePathsAndFiles, wxS( "Moving schematic from '%s' to '%s'." ),
                         screen->GetFileName(), dest.GetFullPath() );
 
@@ -1288,6 +1348,28 @@ bool SCH_EDIT_FRAME::SaveProject( bool aSaveAs )
     // Path to save each screen to: will be the stored filename by default, but is overwritten by
     // a Save As Copy operation.
     std::unordered_map<SCH_SCREEN*, wxString> filenameMap;
+
+    auto confirmOverwrite =
+            [this]( const wxArrayString& aFiles )
+            {
+                wxString fileList;
+
+                for( const wxString& file : aFiles )
+                {
+                    if( fileList.IsEmpty() )
+                        fileList = file;
+                    else
+                        fileList += "\n" + file;
+                }
+
+                wxRichMessageDialog dlg( this, _( "Saving will overwrite existing files." ), _( "Save Warning" ),
+                                         wxOK | wxCANCEL | wxCANCEL_DEFAULT | wxCENTER | wxICON_EXCLAMATION );
+                dlg.ShowDetailedText( _( "The following files will be overwritten:\n\n" ) + fileList );
+                dlg.SetOKCancelLabels( KICAD_MESSAGE_DIALOG::ButtonLabel( _( "Overwrite Files" ) ),
+                                       KICAD_MESSAGE_DIALOG::ButtonLabel( _( "Abort Project Save" ) ) );
+
+                return dlg.ShowModal() != wxID_CANCEL;
+            };
 
     // Handle "Save As" and saving a new project/schematic for the first time in standalone
     if( Prj().IsNullProject() || aSaveAs )
@@ -1348,6 +1430,13 @@ bool SCH_EDIT_FRAME::SaveProject( bool aSaveAs )
             copySubsheets = newProjectHook.GetCopySubsheets();
             includeExternSheets = newProjectHook.GetIncludeExternSheets();
         }
+
+        // Ask before renaming any screen so a refusal leaves the schematic pointing at its own files
+        wxArrayString replacedSheets = GetSaveAsOverwrittenFiles( Schematic(), screens, fn, newFileName,
+                                                                  copySubsheets, includeExternSheets );
+
+        if( !replacedSheets.IsEmpty() && !confirmOverwrite( replacedSheets ) )
+            return false;
 
         if( !saveCopy )
         {
@@ -1435,25 +1524,8 @@ bool SCH_EDIT_FRAME::SaveProject( bool aSaveAs )
         return false;
     }
 
-    if( !overwrittenFiles.IsEmpty() )
-    {
-        for( const wxString& overwrittenFile : overwrittenFiles )
-        {
-            if( msg.IsEmpty() )
-                msg = overwrittenFile;
-            else
-                msg += "\n" + overwrittenFile;
-        }
-
-        wxRichMessageDialog dlg( this, _( "Saving will overwrite existing files." ), _( "Save Warning" ),
-                                 wxOK | wxCANCEL | wxCANCEL_DEFAULT | wxCENTER | wxICON_EXCLAMATION );
-        dlg.ShowDetailedText( _( "The following files will be overwritten:\n\n" ) + msg );
-        dlg.SetOKCancelLabels( KICAD_MESSAGE_DIALOG::ButtonLabel( _( "Overwrite Files" ) ),
-                               KICAD_MESSAGE_DIALOG::ButtonLabel( _( "Abort Project Save" ) ) );
-
-        if( dlg.ShowModal() == wxID_CANCEL )
-            return false;
-    }
+    if( !overwrittenFiles.IsEmpty() && !confirmOverwrite( overwrittenFiles ) )
+        return false;
 
     // A workspace may refuse a sheet's state, so ask before the first write rather than leave a partial save
     for( size_t i = 0; i < screens.GetCount(); i++ )

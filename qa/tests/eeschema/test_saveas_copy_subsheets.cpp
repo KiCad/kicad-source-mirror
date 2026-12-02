@@ -22,6 +22,7 @@
  * Tests for Save As subsheet copy options
  */
 
+#include <qa_utils/env_var_utils.h>
 #include <qa_utils/wx_utils/unit_test_utils.h>
 #include "eeschema_test_utils.h"
 
@@ -244,6 +245,61 @@ BOOST_AUTO_TEST_CASE( NoCopyKeepsOriginalPaths )
 
     wxFileName internalExpected( m_srcDir.GetFullPath(), wxS( "issue13212_subsheet_1.kicad_sch" ) );
     BOOST_CHECK_EQUAL( internal->GetFileName(), internalExpected.GetFullPath() );
+}
+
+// Copying subsheets replaced another design's same-named sheet in the destination without asking
+BOOST_AUTO_TEST_CASE( ListsSubsheetsThatReplaceExistingFiles )
+{
+    wxFileName dataDir( KI_TEST::GetEeschemaTestDataDir() );
+    wxFileName srcDir( m_baseDir.GetPath(), wxEmptyString );
+    wxFileName destDir( m_baseDir.GetPath(), wxEmptyString );
+
+    srcDir.AppendDir( wxS( "issue17771" ) );
+    destDir.AppendDir( wxS( "issue18119" ) );
+    BOOST_REQUIRE( srcDir.Mkdir() && destDir.Mkdir() );
+
+    for( const wxString& name : { wxS( "issue1771.kicad_pro" ), wxS( "issue1771.kicad_sch" ), wxS( "sub.kicad_sch" ),
+                                  wxS( "sub2.kicad_sch" ), wxS( "sub3.kicad_sch" ) } )
+    {
+        BOOST_REQUIRE( wxCopyFile( dataDir.GetPathWithSep() + wxS( "issue17771/" ) + name,
+                                   srcDir.GetPathWithSep() + name ) );
+    }
+
+    BOOST_REQUIRE( wxCopyFile( dataDir.GetPathWithSep() + wxS( "issue18119/sub.kicad_sch" ),
+                               destDir.GetPathWithSep() + wxS( "sub.kicad_sch" ) ) );
+
+    wxFileName srcRoot( srcDir.GetPath(), wxS( "issue1771" ), FILEEXT::KiCadSchematicFileExtension );
+    LoadSchematic( srcRoot );
+
+    SCH_SCREENS screens( m_schematic->Root() );
+
+    wxArrayString replaced = GetSaveAsOverwrittenFiles(
+            *m_schematic, screens, srcRoot,
+            wxFileName( destDir.GetPath(), wxS( "copy" ), FILEEXT::KiCadSchematicFileExtension ), true, false );
+
+    BOOST_REQUIRE_EQUAL( replaced.size(), 1 );
+    BOOST_CHECK_EQUAL( replaced[0], destDir.GetPathWithSep() + wxS( "sub.kicad_sch" ) );
+
+    // Saving beside the original writes each subsheet back onto itself
+    replaced = GetSaveAsOverwrittenFiles(
+            *m_schematic, screens, srcRoot,
+            wxFileName( srcDir.GetPath(), wxS( "copy" ), FILEEXT::KiCadSchematicFileExtension ), true, false );
+
+    BOOST_CHECK( replaced.IsEmpty() );
+
+    // A folder literally named like a variable that expands to the source folder is still another folder
+    wxFileName envDir( m_baseDir.GetPath(), wxEmptyString );
+    envDir.AppendDir( wxS( "$KICAD_QA_SAVEAS_DIR" ) );
+    BOOST_REQUIRE( envDir.Mkdir() );
+    BOOST_REQUIRE( wxCopyFile( dataDir.GetPathWithSep() + wxS( "issue18119/sub.kicad_sch" ),
+                               envDir.GetPathWithSep() + wxS( "sub.kicad_sch" ) ) );
+    KI_TEST::SCOPED_PROCESS_ENV_VAR env( wxS( "KICAD_QA_SAVEAS_DIR" ), wxS( "issue17771" ) );
+
+    replaced = GetSaveAsOverwrittenFiles(
+            *m_schematic, screens, srcRoot,
+            wxFileName( envDir.GetPath(), wxS( "copy" ), FILEEXT::KiCadSchematicFileExtension ), true, false );
+
+    BOOST_CHECK_EQUAL( replaced.size(), 1 );
 }
 
 // A destination on the virtual root's screen becomes a nameless path that the callers stamp
