@@ -119,7 +119,7 @@ msgstr ""
 "Project-Id-Version: KiCad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-11-30 07:51+0000\n"
+"PO-Revision-Date: 2026-12-02 13:53+0000\n"
 "Last-Translator: Marco Ciampa <ciampix@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Italian <https://hosted.weblate.org/projects/kicad/master-"
 "source/it/>\n"
@@ -128,7 +128,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.12.dev0\n"
+"X-Generator: Weblate 2026.12.1.dev0\n"
 "X-Poedit-Basepath: /home/marco/git/github/kicad/kicad-source-mirror\n"
 "X-Poedit-KeywordsList: _;_HKI\n"
 "X-Poedit-SearchPath-0: kicad\n"
@@ -6742,6 +6742,9 @@ msgid ""
 "\n"
 "Commits that exist only on the remote will be lost."
 msgstr ""
+"Il \"force push\" sostituisce '%s' con il tuo '%s' locale.\n"
+"\n"
+"I commit presenti solo sul repository remoto andranno perduti."
 
 #: common/dialogs/git/panel_git_branches.cpp:469
 #: common/dialogs/git/panel_git_branches_base.cpp:100
@@ -6795,7 +6798,7 @@ msgstr "Autore"
 
 #: common/dialogs/git/panel_git_history.cpp:305
 msgid "Refs"
-msgstr ""
+msgstr "Refs"
 
 #: common/dialogs/git/panel_git_history.cpp:379
 msgid "Double click a commit to see what it changed. Right click for more."
@@ -6814,6 +6817,8 @@ msgstr "Recupero di questa versione"
 #: common/dialogs/git/panel_git_history.cpp:461
 msgid "Double click a file to see what the commit changed in it."
 msgstr ""
+"Fare doppio clic su un file per vedere cosa è stato modificato al suo "
+"interno dal commit."
 
 #: common/dialogs/git/panel_git_history.cpp:516
 msgid "All Branches"
@@ -6844,29 +6849,36 @@ msgstr "%s da %s"
 
 #: common/dialogs/git/panel_git_history.cpp:635
 msgid "binary"
-msgstr ""
+msgstr "binario"
 
 #: common/dialogs/git/panel_git_history.cpp:698
 msgid "BASE (nothing)"
-msgstr ""
+msgstr "BASE (niente)"
 
 #: common/dialogs/git/panel_git_history.cpp:990
 msgid ""
 "This project is showing an old snapshot rather than a branch. Double click a "
 "branch on the Branches page first, then restore."
 msgstr ""
+"Questo progetto mostra una vecchia istantanea anziché un branch. Fare prima "
+"doppio clic su un branch nella pagina Branch, poi eseguire il ripristino."
 
 #: common/dialogs/git/panel_git_history.cpp:1009
 msgid ""
 "There are unsaved changes in the open editors. Commit them first, so the "
 "restore stays a separate step that can be undone."
 msgstr ""
+"Negli editor aperti sono presenti modifiche non salvate. Eseguirne il "
+"commit, in modo che il ripristino rimanga un passaggio distinto annullabile."
 
 #: common/dialogs/git/panel_git_history.cpp:1017
 msgid ""
 "A library editor has unsaved changes. Save or discard them first, so the "
 "restore does not overwrite what it is editing."
 msgstr ""
+"Un editor di libreria presenta modifiche non salvate. Salvarle o scartarle "
+"prima di procedere, in modo che l'operazione di ripristino non sovrascriva "
+"ciò che è in fase di modifica."
 
 #: common/dialogs/git/panel_git_history.cpp:1029
 #, c-format
@@ -6877,6 +6889,12 @@ msgid ""
 "the history is lost. Files outside the project folder, including any shared "
 "with other projects, keep their current state."
 msgstr ""
+"Ripristinare i file di questo progetto com'erano alla versione %s?\n"
+"\n"
+"I file verranno sostituiti con quelli di tale versione e l'operazione sarà "
+"registrata come un nuovo commit, in modo che nulla vada perduto nella "
+"cronologia. I file esterni alla cartella del progetto, inclusi quelli "
+"condivisi con altri progetti, manterranno il loro stato attuale."
 
 #: common/dialogs/git/panel_git_history.cpp:1035 common/local_history.cpp:2798
 msgid "Restore Version"
@@ -6908,6 +6926,8 @@ msgid ""
 "There are uncommitted changes. Commit them first, so the restore stays a "
 "separate step that can be undone."
 msgstr ""
+"Sono presenti modifiche non confermate da un commit. Eseguirne il commit, in "
+"modo che il ripristino rimanga un passaggio distinto e annullabile."
 
 #: common/dialogs/git/panel_git_history.cpp:1119
 msgid "Could not restore that version."
@@ -6919,7 +6939,7 @@ msgstr "Mostra ref"
 
 #: common/dialogs/git/panel_git_history_base.cpp:42
 msgid "Showing commits that changed"
-msgstr ""
+msgstr "Visualizzazione dei commit modificati"
 
 #: common/dialogs/git/panel_git_history_base.cpp:52
 msgid "Show All Commits"
@@ -7029,6 +7049,8 @@ msgid ""
 "Fills in the Set Author dialog when Git has no name and email for a "
 "repository."
 msgstr ""
+"Compila la finestra di dialogo Imposta autore quando Git non dispone di un "
+"nome e di un indirizzo e-mail per un repository."
 
 #: common/dialogs/git/panel_git_repos_base.cpp:119
 msgid "Contributor Photos"
@@ -7036,15 +7058,17 @@ msgstr "Foto collaboratori"
 
 #: common/dialogs/git/panel_git_repos_base.cpp:126
 msgid "Show contributor photos from the web (Gravatar)"
-msgstr ""
+msgstr "Mostra le foto dei contribuitori dal web (Gravatar)"
 
 #: common/dialogs/git/panel_git_repos_base.cpp:129
 msgid "Each contributor's email is sent to Gravatar to look up a photo."
 msgstr ""
+"L'indirizzo e-mail di ciascun contribuitore viene inviato a Gravatar per "
+"recuperare una foto."
 
 #: common/dialogs/git/panel_git_repository.cpp:41
 msgid "Edits apply to this repository only."
-msgstr ""
+msgstr "Le modifiche si applicano esclusivamente a questo repository."
 
 #: common/dialogs/git/panel_git_repository.cpp:42
 msgid "Edit Author..."
