@@ -27,8 +27,69 @@
 #include <geometry/geometry_utils.h>
 #include <geometry/shape_circle.h>
 #include <geometry/circle.h>
+#include <geometry/rtree/packed_rtree.h>
 #include <pad.h>
 #include <pcb_track.h>
+
+#include <algorithm>
+#include <limits>
+#include <optional>
+
+
+class LENGTH_DELAY_CALCULATION::VIA_INDEX
+{
+public:
+    explicit VIA_INDEX( const std::vector<LENGTH_DELAY_CALCULATION_ITEM*>& aVias )
+    {
+        KIRTREE::PACKED_RTREE<size_t, int, 2>::Builder builder;
+        builder.Reserve( aVias.size() );
+        m_maxRadius.reserve( aVias.size() );
+
+        for( size_t i = 0; i < aVias.size(); ++i )
+        {
+            const PCB_VIA* via = aVias[i]->GetVia();
+            int            radius = 0;
+
+            via->Padstack().ForEachUniqueLayer(
+                    [&]( PCB_LAYER_ID layer )
+                    {
+                        radius = std::max( radius, via->GetWidth( layer ) / 2 );
+                    } );
+
+            m_maxRadius.push_back( radius );
+
+            const VECTOR2I pos = via->GetPosition();
+            const int      min[2] = { pos.x - radius, pos.y - radius };
+            const int      max[2] = { pos.x + radius, pos.y + radius };
+
+            builder.Add( min, max, i );
+        }
+
+        m_tree = builder.Build();
+    }
+
+    /// Largest pad radius over every layer, which bounds the via shape on any one layer
+    int MaxRadius( size_t aIdx ) const { return m_maxRadius[aIdx]; }
+
+    /// Calls aFunc with the index of every via whose largest pad could contain aPt
+    template <typename FUNC>
+    void ForEachViaNear( const VECTOR2I& aPt, FUNC&& aFunc ) const
+    {
+        const int pt[2] = { aPt.x, aPt.y };
+
+        auto visitor = [&]( size_t aIdx )
+        {
+            aFunc( aIdx );
+            return true;
+        };
+
+        m_tree.Search( pt, pt, visitor );
+    }
+
+private:
+    KIRTREE::PACKED_RTREE<size_t, int, 2> m_tree;
+    std::vector<int>                      m_maxRadius;
+};
 
 
 bool LENGTH_DELAY_CALCULATION::findArcPadIntersection( const SHAPE_ARC&                       aArc,
@@ -193,15 +254,11 @@ LENGTH_DELAY_STATS LENGTH_DELAY_CALCULATION::CalculateLengthDetails(
         // Map of line endpoints to line objects
         std::map<VECTOR2I, std::unordered_set<LENGTH_DELAY_CALCULATION_ITEM*>> linesPositionMap;
 
-        // Map of pad positions to pad objects
-        std::map<VECTOR2I, std::unordered_set<LENGTH_DELAY_CALCULATION_ITEM*>> padsPositionMap;
-
         for( LENGTH_DELAY_CALCULATION_ITEM& item : aItems )
         {
             if( item.Type() == LENGTH_DELAY_CALCULATION_ITEM::TYPE::PAD )
             {
                 pads.emplace_back( &item );
-                padsPositionMap[item.GetPad()->GetPosition()].insert( &item );
             }
             else if( item.Type() == LENGTH_DELAY_CALCULATION_ITEM::TYPE::VIA )
             {
@@ -215,12 +272,15 @@ LENGTH_DELAY_STATS LENGTH_DELAY_CALCULATION::CalculateLengthDetails(
             }
         }
 
+        std::optional<VIA_INDEX> viaIndex;
+
         if( aOptimisations.OptimiseVias )
         {
             if( doTrace )
                 wxLogTrace( wxT( "PNS_TUNE" ), wxT( "CalculateLengthDetails: optimising via layers (%zu vias)" ), vias.size() );
 
-            optimiseVias( vias, lines, linesPositionMap, padsPositionMap );
+            viaIndex.emplace( vias );
+            optimiseVias( vias, *viaIndex, linesPositionMap );
         }
 
         if( aOptimisations.MergeTracks )
@@ -233,22 +293,7 @@ LENGTH_DELAY_STATS LENGTH_DELAY_CALCULATION::CalculateLengthDetails(
 
         // Clip traces inside VIA pads after merging
         if( aOptimisations.OptimiseVias )
-        {
-            for( LENGTH_DELAY_CALCULATION_ITEM* via : vias )
-            {
-                const PCB_VIA* pcbVia = via->GetVia();
-
-                for( LENGTH_DELAY_CALCULATION_ITEM* lineItem : lines )
-                {
-                    if( lineItem->GetMergeStatus() != LENGTH_DELAY_CALCULATION_ITEM::MERGE_STATUS::MERGED_IN_USE )
-                    {
-                        continue;
-                    }
-
-                    OptimiseTraceInVia( lineItem->GetLine(), pcbVia, lineItem->GetStartLayer() );
-                }
-            }
-        }
+            clipLinesInVias( vias, *viaIndex, lines );
 
         if( aOptimisations.OptimiseTracesInPads )
         {
@@ -637,60 +682,112 @@ void LENGTH_DELAY_CALCULATION::mergeShapeLineChains( SHAPE_LINE_CHAIN& aPrimary,
 void LENGTH_DELAY_CALCULATION::optimiseTracesInPads( const std::vector<LENGTH_DELAY_CALCULATION_ITEM*>& aPads,
                                                      const std::vector<LENGTH_DELAY_CALCULATION_ITEM*>& aLines )
 {
-    for( LENGTH_DELAY_CALCULATION_ITEM* padItem : aPads )
+    constexpr size_t NONE = std::numeric_limits<size_t>::max();
+
+    // Ascending pad indices per position, since only pads centred on a line end can clip it
+    std::map<VECTOR2I, std::vector<size_t>> padsAt;
+
+    for( size_t i = 0; i < aPads.size(); ++i )
+        padsAt[aPads[i]->GetPad()->GetPosition()].push_back( i );
+
+    auto firstPadAt = [&]( const VECTOR2I& aPos, size_t aFrom )
     {
-        const PAD* pad = padItem->GetPad();
+        auto it = padsAt.find( aPos );
 
-        for( LENGTH_DELAY_CALCULATION_ITEM* lineItem : aLines )
+        if( it == padsAt.end() )
+            return NONE;
+
+        auto idx = std::lower_bound( it->second.begin(), it->second.end(), aFrom );
+        return idx == it->second.end() ? NONE : *idx;
+    };
+
+    for( LENGTH_DELAY_CALCULATION_ITEM* lineItem : aLines )
+    {
+        // Ignore merged lines
+        if( lineItem->GetMergeStatus() != LENGTH_DELAY_CALCULATION_ITEM::MERGE_STATUS::MERGED_IN_USE )
+            continue;
+
+        const PCB_LAYER_ID pcbLayer = lineItem->GetStartLayer();
+        SHAPE_LINE_CHAIN&  line = lineItem->GetLine();
+
+        // A clip can move the line start onto the pad, so requery after each one and keep pads in list order
+        for( size_t next = 0;; )
         {
-            // Ignore merged lines
-            if( lineItem->GetMergeStatus() != LENGTH_DELAY_CALCULATION_ITEM::MERGE_STATUS::MERGED_IN_USE )
-                continue;
+            const size_t first =
+                    std::min( firstPadAt( line.CPoint( 0 ), next ), firstPadAt( line.CLastPoint(), next ) );
 
-            const PCB_LAYER_ID pcbLayer = lineItem->GetStartLayer();
-            SHAPE_LINE_CHAIN&  line = lineItem->GetLine();
+            if( first == NONE )
+                break;
 
-            OptimiseTraceInPad( line, pad, pcbLayer );
+            OptimiseTraceInPad( line, aPads[first]->GetPad(), pcbLayer );
+            next = first + 1;
+        }
+    }
+}
+
+
+void LENGTH_DELAY_CALCULATION::clipLinesInVias( const std::vector<LENGTH_DELAY_CALCULATION_ITEM*>& aVias,
+                                                const VIA_INDEX&                                   aViaIndex,
+                                                const std::vector<LENGTH_DELAY_CALCULATION_ITEM*>& aLines )
+{
+    constexpr size_t NONE = std::numeric_limits<size_t>::max();
+
+    for( LENGTH_DELAY_CALCULATION_ITEM* lineItem : aLines )
+    {
+        if( lineItem->GetMergeStatus() != LENGTH_DELAY_CALCULATION_ITEM::MERGE_STATUS::MERGED_IN_USE )
+            continue;
+
+        SHAPE_LINE_CHAIN& line = lineItem->GetLine();
+
+        // A clip moves the line end, so requery after each one and keep vias in list order
+        for( size_t next = 0;; )
+        {
+            size_t first = NONE;
+
+            auto lowest = [&]( size_t aIdx )
+            {
+                if( aIdx >= next && aIdx < first )
+                    first = aIdx;
+            };
+
+            aViaIndex.ForEachViaNear( line.CPoint( 0 ), lowest );
+            aViaIndex.ForEachViaNear( line.CLastPoint(), lowest );
+
+            if( first == NONE )
+                break;
+
+            OptimiseTraceInVia( line, aVias[first]->GetVia(), lineItem->GetStartLayer() );
+            next = first + 1;
         }
     }
 }
 
 
 void LENGTH_DELAY_CALCULATION::optimiseVias(
-        const std::vector<LENGTH_DELAY_CALCULATION_ITEM*>& aVias, std::vector<LENGTH_DELAY_CALCULATION_ITEM*>& aLines,
-        std::map<VECTOR2I, std::unordered_set<LENGTH_DELAY_CALCULATION_ITEM*>>&       aLinesPositionMap,
-        const std::map<VECTOR2I, std::unordered_set<LENGTH_DELAY_CALCULATION_ITEM*>>& aPadsPositionMap ) const
+        const std::vector<LENGTH_DELAY_CALCULATION_ITEM*>& aVias, const VIA_INDEX& aViaIndex,
+        const std::map<VECTOR2I, std::unordered_set<LENGTH_DELAY_CALCULATION_ITEM*>>& aLinesPositionMap ) const
 {
-    for( LENGTH_DELAY_CALCULATION_ITEM* via : aVias )
+    std::vector<std::unordered_set<LENGTH_DELAY_CALCULATION_ITEM*>> connectedLinesByVia( aVias.size() );
+
+    for( const auto& [pos, lineSet] : aLinesPositionMap )
     {
-        const PCB_VIA* pcbVia = via->GetVia();
-
-        std::unordered_set<LENGTH_DELAY_CALCULATION_ITEM*> connectedLines;
-
-        const VECTOR2I viaPos = pcbVia->GetPosition();
-
-        auto exactMatch = aLinesPositionMap.find( viaPos );
-
-        if( exactMatch != aLinesPositionMap.end() )
-            connectedLines.insert( exactMatch->second.begin(), exactMatch->second.end() );
-
-        int maxRadius = 0;
-
-        pcbVia->Padstack().ForEachUniqueLayer(
-                [&]( PCB_LAYER_ID layer )
-                {
-                    maxRadius = std::max( maxRadius, pcbVia->GetWidth( layer ) / 2 );
-                } );
-
-        const int64_t maxRadiusSq = static_cast<int64_t>( maxRadius ) * maxRadius;
-
-        for( const auto& [pos, lineSet] : aLinesPositionMap )
+        auto connectToVia = [&]( size_t aIdx )
         {
-            if( pos == viaPos )
-                continue;
+            const PCB_VIA* pcbVia = aVias[aIdx]->GetVia();
+            const VECTOR2I viaPos = pcbVia->GetPosition();
 
-            if( ( pos - viaPos ).SquaredEuclideanNorm() > maxRadiusSq )
-                continue;
+            std::unordered_set<LENGTH_DELAY_CALCULATION_ITEM*>& connectedLines = connectedLinesByVia[aIdx];
+
+            if( pos == viaPos )
+            {
+                connectedLines.insert( lineSet.begin(), lineSet.end() );
+                return;
+            }
+
+            const int64_t maxRadius = aViaIndex.MaxRadius( aIdx );
+
+            if( ( pos - viaPos ).SquaredEuclideanNorm() > maxRadius * maxRadius )
+                return;
 
             for( LENGTH_DELAY_CALCULATION_ITEM* lineItem : lineSet )
             {
@@ -700,7 +797,17 @@ void LENGTH_DELAY_CALCULATION::optimiseVias(
                 if( shape && shape->Collide( pos, 0 ) )
                     connectedLines.insert( lineItem );
             }
-        }
+        };
+
+        aViaIndex.ForEachViaNear( pos, connectToVia );
+    }
+
+    for( size_t viaIdx = 0; viaIdx < aVias.size(); ++viaIdx )
+    {
+        LENGTH_DELAY_CALCULATION_ITEM*                            via = aVias[viaIdx];
+        const PCB_VIA*                                            pcbVia = via->GetVia();
+        const VECTOR2I                                            viaPos = pcbVia->GetPosition();
+        const std::unordered_set<LENGTH_DELAY_CALCULATION_ITEM*>& connectedLines = connectedLinesByVia[viaIdx];
 
         const std::vector<PAD*> connectedPads = m_board->GetConnectivity()->GetConnectedPads( pcbVia );
         const PAD*              coincidentPad = connectedPads.empty() ? nullptr : connectedPads.front();
