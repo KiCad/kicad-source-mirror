@@ -279,3 +279,8 @@ wxString MDW_PART_STATE::EditRefusal( const wxString& aName ) const
 
     return wxString::Format( _( "%s is released, so the change was not kept. Choose Revise to change it." ), aName );
 }
+
+// needed on MINGW to avoid a link issue with MDW_PART_STATE::MAX_NAME_LENGTH
+#ifdef __MINGW32__
+constexpr size_t MDW_PART_STATE::MAX_NAME_LENGTH;
+#endif
