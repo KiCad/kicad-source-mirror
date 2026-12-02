@@ -3545,19 +3545,15 @@ static std::optional<double> modelUnitToMm( const wxString& aUnits )
 }
 
 
-// Allegro holds the model assignment on the package definition as two comma separated
-// properties, the file name plus cache metadata and the placement in the symbol frame
-static std::optional<FP_3DMODEL> build3DModel( const BRD_DB& aDb, const BLK_0x2B_FOOTPRINT_DEF& aFpDef )
+/**
+ * Build a KiCad 3D model from the two 3D model property values.
+ *
+ * @param aFileValue the MODEL_3D_FILE value
+ * @param aPlacementValue the MODEL_3D_PLACEMENT value, or nullptr when it is missing
+ */
+static std::optional<FP_3DMODEL> parse3DModel( const wxString& aFileValue, const wxString* aPlacementValue )
 {
-    std::optional<FIELD_VALUE> fileField =
-            GetFirstFieldOfType( aDb, aFpDef.m_FieldPtr, aFpDef.m_Key, FIELD_KEYS::MODEL_3D_FILE );
-
-    const wxString* fileValue = fileField.has_value() ? std::get_if<wxString>( &fileField.value() ) : nullptr;
-
-    if( !fileValue )
-        return std::nullopt;
-
-    wxString fileName = fileValue->BeforeFirst( ',' ).Trim( true ).Trim( false );
+    wxString fileName = aFileValue.BeforeFirst( ',' ).Trim( true ).Trim( false );
 
     if( fileName.IsEmpty() )
         return std::nullopt;
@@ -3565,20 +3561,15 @@ static std::optional<FP_3DMODEL> build3DModel( const BRD_DB& aDb, const BLK_0x2B
     FP_3DMODEL model;
     model.m_Filename = fileName;
 
-    std::optional<FIELD_VALUE> placementField =
-            GetFirstFieldOfType( aDb, aFpDef.m_FieldPtr, aFpDef.m_Key, FIELD_KEYS::MODEL_3D_PLACEMENT );
-
-    const wxString* placementValue =
-            placementField.has_value() ? std::get_if<wxString>( &placementField.value() ) : nullptr;
-
-    if( !placementValue )
+    // A symbol that names a file with no placement puts the model at its origin, unrotated
+    if( !aPlacementValue )
         return model;
 
-    wxArrayString tokens = wxSplit( *placementValue, ',', '\0' );
+    wxArrayString tokens = wxSplit( *aPlacementValue, ',', '\0' );
 
     if( tokens.size() < 7 )
     {
-        wxLogTrace( traceAllegroBuilder, "  Ignoring malformed 3D placement '%s'", *placementValue );
+        wxLogTrace( traceAllegroBuilder, "  Ignoring malformed 3D placement '%s'", *aPlacementValue );
         return model;
     }
 
@@ -3596,7 +3587,7 @@ static std::optional<FP_3DMODEL> build3DModel( const BRD_DB& aDb, const BLK_0x2B
     {
         if( !tokens[i + 1].Trim( true ).Trim( false ).ToCDouble( &placement[i] ) )
         {
-            wxLogTrace( traceAllegroBuilder, "  Ignoring malformed 3D placement '%s'", *placementValue );
+            wxLogTrace( traceAllegroBuilder, "  Ignoring malformed 3D placement '%s'", *aPlacementValue );
             return model;
         }
     }
@@ -3607,6 +3598,34 @@ static std::optional<FP_3DMODEL> build3DModel( const BRD_DB& aDb, const BLK_0x2B
     model.m_Rotation = VECTOR3D( -placement[3], -placement[4], -placement[5] );
 
     return model;
+}
+
+
+/**
+ * Look up the 3D model properties in a field chain and build the model from them.
+ *
+ * Both properties are comma separated, the file name plus cache metadata and the placement
+ * in the symbol frame. They are both optional and a symbol can have only the 3D model file.
+ *
+ * @param aFields the field list to search, which ends at its tail key
+ */
+static std::optional<FP_3DMODEL> build3DModel( const BRD_DB& aDb, const FILE_HEADER::LINKED_LIST& aFields )
+{
+    std::optional<FIELD_VALUE> fileField =
+            GetFirstFieldOfType( aDb, aFields.m_Head, aFields.m_Tail, FIELD_KEYS::MODEL_3D_FILE );
+
+    const wxString* fileValue = fileField.has_value() ? std::get_if<wxString>( &fileField.value() ) : nullptr;
+
+    if( !fileValue )
+        return std::nullopt;
+
+    std::optional<FIELD_VALUE> placementField =
+            GetFirstFieldOfType( aDb, aFields.m_Head, aFields.m_Tail, FIELD_KEYS::MODEL_3D_PLACEMENT );
+
+    const wxString* placementValue =
+            placementField.has_value() ? std::get_if<wxString>( &placementField.value() ) : nullptr;
+
+    return parse3DModel( *fileValue, placementValue );
 }
 
 
@@ -5621,7 +5640,10 @@ bool BOARD_BUILDER::BuildBoard()
                                        RPT_SEVERITY_ERROR );
                 } );
 
-        const std::optional<FP_3DMODEL> model3D = build3DModel( m_brdDb, fpBlock );
+        // A definition's own field chain ends at the definition itself
+        const FILE_HEADER::LINKED_LIST modelFields{ .m_Tail = fpBlock.m_Key, .m_Head = fpBlock.m_FieldPtr };
+
+        const std::optional<FP_3DMODEL> model3D = build3DModel( m_brdDb, modelFields );
 
         LIB_ID fpId;
         fpId.SetLibItemName( LIB_ID::FixIllegalLibItemChars( m_brdDb.GetString( fpBlock.m_FpStrRef ).utf8_string() ) );
@@ -5898,6 +5920,14 @@ std::unique_ptr<FOOTPRINT> BOARD_BUILDER::BuildFootprint()
 
     for( const BLK_0x30_STR_WRAPPER* strWrapper : texts )
         addFootprintText( *fp, fpGraphics, *strWrapper, refDesOwner.m_Key, valueOwner.m_Key );
+
+    // A package symbol has 3D model data as top-level fields in the drawing
+    const FILE_HEADER::LINKED_LIST& topLevelFields = m_brdDb.m_Header->m_LL_0x03_0x30;
+
+    if( std::optional<FP_3DMODEL> model3D = build3DModel( m_brdDb, topLevelFields ) )
+    {
+        fp->Models().push_back( *model3D );
+    }
 
     // Allegro seems to have no footprint-level mounting style, so derive it from the pads
     // like the Altium importer does.

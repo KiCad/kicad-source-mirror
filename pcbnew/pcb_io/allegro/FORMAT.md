@@ -581,9 +581,12 @@ A template that multiple placed instances share.
 
 ### 3D Models
 
-The 3D model assignment is a pair of string fields on the definition's
-0x03 chain. Both are comma separated and both are optional; a definition
-with no model has neither.
+The 3D model assignment is a pair of string fields. Both are comma
+separated and both are optional; a definition with no model has neither.
+
+On a board they sit on the 0x2B definition's 0x03 chain, so every placed
+instance of that definition shares one model. A .dra has no 0x2B and the
+fields sit at the top level of the drawing's field list (`m_LL_0x03_0x30`).
 
 | Field code | Content |
 |------------|---------|
