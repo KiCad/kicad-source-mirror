@@ -713,9 +713,8 @@ public:
             // layer mapping below.
             const auto etchIt = m_ClassCustomLayerLists.find( LAYER_INFO::CLASS::ETCH );
 
-            if( etchIt != m_ClassCustomLayerLists.end()
-                && cLayerList == etchIt->second
-                && aLayerInfo.m_Subclass < cLayerList->size() )
+            if( etchIt != m_ClassCustomLayerLists.end() && cLayerList == etchIt->second
+                && IsEtchSubclass( aLayerInfo.m_Subclass ) )
             {
                 const PCB_LAYER_ID cuLayer = getNthCopperLayer( aLayerInfo.m_Subclass, cLayerList->size() );
                 // Remember this mapping
@@ -778,6 +777,20 @@ public:
 
         return ( etchIt->second->at( aLayerInfo.m_Subclass ).m_Properties & LAYER_PROP_PLANE ) != 0;
     }
+
+    /**
+     * Return whether this subclass indexes the ETCH layer list, i.e. names a copper layer.
+     *
+     * BOUNDARY and other classes share the ETCH list, but their subclass values can run past the
+     * end of it (0xFD Team Design partitions, for example). Those do not name a copper layer.
+     */
+    bool IsEtchSubclass( uint8_t aSubclass ) const
+    {
+        const auto etchIt = m_ClassCustomLayerLists.find( LAYER_INFO::CLASS::ETCH );
+
+        return etchIt != m_ClassCustomLayerLists.end() && etchIt->second && aSubclass < etchIt->second->size();
+    }
+
 
     /**
      * Return whether this layer ID is something we mapped to, or the catch-all unmapped layer.
@@ -4321,13 +4334,12 @@ std::unique_ptr<ZONE> BOARD_BUILDER::buildZone( const BLOCK_BASE&               
 
     if( isCopperZone )
     {
-        // BOUNDARY shares the ETCH layer list, so resolve subclass via ETCH class
+        // BOUNDARY shares the ETCH layer list, so resolve subclass via ETCH class.
+        // Non-copper BOUNDARY subclasses (such as 0xFD Team Design partitions) exceed the ETCH list.
         if( layerInfo.m_Class == LAYER_INFO::CLASS::BOUNDARY )
         {
-            LAYER_INFO etchLayer{};
-            etchLayer.m_Class = LAYER_INFO::CLASS::ETCH;
-            etchLayer.m_Subclass = layerInfo.m_Subclass;
-            layer = getLayer( etchLayer );
+            if( m_layerMapper->IsEtchSubclass( layerInfo.m_Subclass ) )
+                layer = getLayer( LAYER_INFO{ LAYER_INFO::CLASS::ETCH, layerInfo.m_Subclass } );
         }
         else
         {
@@ -4339,9 +4351,9 @@ std::unique_ptr<ZONE> BOARD_BUILDER::buildZone( const BLOCK_BASE&               
         layer = F_Cu;
     }
 
-    if( isCopperZone && layer == UNDEFINED_LAYER )
+    if( isCopperZone && !IsCopperLayer( layer ) )
     {
-        wxLogTrace( traceAllegroBuilder, "  Skipping shape on layer %#02x:%#02x - unmapped copper layer",
+        wxLogTrace( traceAllegroBuilder, "  Skipping shape on layer %#02x:%#02x - not a copper layer",
                     layerInfo.m_Class, layerInfo.m_Subclass );
         return nullptr;
     }
@@ -4493,21 +4505,62 @@ std::unique_ptr<ZONE> BOARD_BUILDER::buildZone( const BLOCK_BASE&               
 }
 
 
-std::vector<const BLOCK_BASE*> BOARD_BUILDER::getShapeRelatedBlocks( const BLK_0x28_SHAPE& aShape ) const
+const BLK_0x2C_TABLE* BOARD_BUILDER::resolveBoundaryTable( const BLK_0x28_SHAPE& aShape ) const
 {
-    // Follow pointer chain: BOUNDARY.TablePtr -> 0x2C TABLE -> Ptr1 -> 0x37 -> m_Ptrs
+    uint32_t key = aShape.GetTablePtr();
+
+    // Group nesting is one hop on tested boards. Safety limit to prevent infinite loops on corrupt data.
+    static constexpr int MAX_GROUP_DEPTH = 8;
+
+    // A BOUNDARY that also belongs to a module/replicate group points to a 0x26 block whose
+    // m_GroupPtr references the parent group and whose m_MemberPtr references the shape's 0x2C table.
+    for( int depth = 0; depth < MAX_GROUP_DEPTH && key != 0; ++depth )
+    {
+        const BLOCK_BASE* block = m_brdDb.GetObjectByKey( key );
+
+        if( !block )
+        {
+            reportMissingBlock( key, BLK_0x2C_TABLE::BLOCK_TYPE_CODE );
+            return nullptr;
+        }
+
+        if( block->GetBlockType() == BLK_0x26_MATCH_GROUP::BLOCK_TYPE_CODE )
+        {
+            const auto& group = BlockDataAs<BLK_0x26_MATCH_GROUP>( *block );
+            key = group.m_MemberPtr;
+            continue;
+        }
+
+        if( block->GetBlockType() == BLK_0x2C_TABLE::BLOCK_TYPE_CODE )
+            return &BlockDataAs<BLK_0x2C_TABLE>( *block );
+
+        // Non-zone partition boundaries use a 0x26 whose m_MemberPtr points back to the 0x28 shape.
+        if( depth == 0 )
+            reportUnexpectedBlockType( block->GetBlockType(), BLK_0x2C_TABLE::BLOCK_TYPE_CODE, key,
+                                       block->GetOffset() );
+
+        return nullptr;
+    }
+
+    if( key != 0 )
+    {
+        wxLogTrace( traceAllegroBuilder, "  Gave up resolving the 0x2C table of BOUNDARY %#010x after %d hops",
+                    aShape.m_Key, MAX_GROUP_DEPTH );
+    }
+
+    return nullptr;
+}
+
+
+std::vector<const BLOCK_BASE*> BOARD_BUILDER::getShapeRelatedBlocks( const BLK_0x2C_TABLE* aTable ) const
+{
+    // Follow pointer chain: 0x2C TABLE -> Ptr1 -> 0x37 -> m_Ptrs
     std::vector<const BLOCK_BASE*> ret;
-    uint32_t                       tableKey = aShape.GetTablePtr();
 
-    if( tableKey == 0 )
+    if( !aTable )
         return ret;
 
-    const BLK_0x2C_TABLE* tbl = expectBlockByKey<BLK_0x2C_TABLE>( tableKey );
-
-    if( !tbl )
-        return ret;
-
-    const BLK_0x37_PTR_ARRAY* ptrArray = expectBlockByKey<BLK_0x37_PTR_ARRAY>( tbl->m_Ptr1 );
+    const BLK_0x37_PTR_ARRAY* ptrArray = expectBlockByKey<BLK_0x37_PTR_ARRAY>( aTable->m_Ptr1 );
 
     if( !ptrArray || ptrArray->m_Count == 0 )
         return ret;
@@ -4624,10 +4677,14 @@ void BOARD_BUILDER::createZones()
             if( !layerIsZone( shapeData.m_Layer ) )
                 continue;
 
-            zone = buildZone( *block, getShapeRelatedBlocks( shapeData ), zoneFillHandler, m_board );
+            const BLK_0x2C_TABLE* boundaryTable = resolveBoundaryTable( shapeData );
+
+            zone = buildZone( *block, getShapeRelatedBlocks( boundaryTable ), zoneFillHandler, m_board );
             layerInfo = shapeData.m_Layer;
-            if( shapeData.m_Layer.m_Class == LAYER_INFO::CLASS::BOUNDARY )
-                tableKey = shapeData.GetTablePtr();
+
+            if( shapeData.m_Layer.m_Class == LAYER_INFO::CLASS::BOUNDARY && boundaryTable )
+                tableKey = boundaryTable->m_Key;
+
             break;
         }
         default:

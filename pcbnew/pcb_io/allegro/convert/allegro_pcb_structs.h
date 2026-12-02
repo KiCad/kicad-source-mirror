@@ -1742,7 +1742,12 @@ struct BLK_0x24_RECT
  * Indirection used for match groups and, on tested boards, calculated copper fills.
  * For a NET match group: NET.m_MatchGroupPtr -> this block -> m_GroupPtr -> 0x2C TABLE.
  * For a fill: ETCH shape.m_TablePtr -> this block -> m_GroupPtr -> the same 0x2C TABLE
- * as its source BOUNDARY. The exact Cadence name for this record is not known.
+ * as its source BOUNDARY.
+ * For a BOUNDARY in a module or replicate group: shape.m_TablePtr -> this block ->
+ * m_MemberPtr -> the boundary's 0x2C TABLE, with m_GroupPtr naming the parent group.
+ * Non-zone boundaries use the same indirection but point m_MemberPtr back at the 0x28
+ * shape instead of at a table.
+ * The exact Cadence name for this record is not known.
  */
 struct BLK_0x26_MATCH_GROUP
 {
@@ -1797,6 +1802,7 @@ struct BLK_0x27_CSTRMGR_XREF
  *
  * A BOUNDARY's m_TablePtr (V172+) or m_TablePtr_16x (pre-V172) leads through a
  * 0x2C TABLE and 0x37 pointer array to its 0x1B NET record when one is present.
+ * A grouped BOUNDARY reaches that table through a 0x26 group indirection.
  */
 struct BLK_0x28_SHAPE
 {

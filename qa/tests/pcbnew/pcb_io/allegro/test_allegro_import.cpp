@@ -3717,4 +3717,57 @@ BOOST_AUTO_TEST_CASE( NetclassesCreatedForAllBoards )
 }
 
 
+/**
+ * Verify that non-rule-area zones only occupy copper layers (skipping non-copper BOUNDARY
+ * subclasses such as Team Design partitions) and that grouped BOUNDARY shapes (0x28 -> 0x26 -> 0x2C)
+ * resolve their nets.
+ */
+BOOST_AUTO_TEST_CASE( CopperZonesAndGroupedBoundaries )
+{
+    for( const std::string& boardPath : GetAllBoardFiles() )
+    {
+        std::string boardName = std::filesystem::path( boardPath ).filename().string();
+        BOARD*      board = GetCachedBoard( boardPath );
+
+        if( !board )
+            continue;
+
+        BOOST_TEST_CONTEXT( "Testing board: " << boardName )
+        {
+            int copperZones = 0;
+            int nonCopperZoneLayers = 0;
+            int netlessCopperZones = 0;
+
+            for( const ZONE* zone : board->Zones() )
+            {
+                if( zone->GetIsRuleArea() )
+                    continue;
+
+                BOOST_CHECK( zone->IsOnCopperLayer() );
+                copperZones++;
+
+                for( PCB_LAYER_ID layer : zone->GetLayerSet().Seq() )
+                {
+                    if( !IsCopperLayer( layer ) )
+                        nonCopperZoneLayers++;
+                }
+
+                if( !zone->IsTeardropArea() && zone->GetNetCode() <= 0 )
+                    netlessCopperZones++;
+            }
+
+            BOOST_CHECK_EQUAL( nonCopperZoneLayers, 0 );
+
+            if( boardName == "8851_HW-U1-VCU118_REV2-0_071417.brd" )
+            {
+                // 158 of VCU118's copper boundaries reach their net through a 0x26 group block.
+                // The zone count is golden so that losing those zones cannot pass as a net fix.
+                BOOST_CHECK_EQUAL( copperZones, 304 );
+                BOOST_CHECK_EQUAL( netlessCopperZones, 0 );
+            }
+        }
+    }
+}
+
+
 BOOST_AUTO_TEST_SUITE_END()

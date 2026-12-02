@@ -177,7 +177,7 @@ have 24 descriptors starting at offset 0x60.
 | 0x22 | BLK_0x22                | Unknown                              |
 | 0x23 | BLK_0x23_RATLINE        | Ratsnest line                        |
 | 0x24 | BLK_0x24_RECT           | Rectangle shape                      |
-| 0x26 | BLK_0x26                | Match group indirection (diff pair)  |
+| 0x26 | BLK_0x26                | Group indirection (groups, fills)    |
 | 0x27 | BLK_0x27                | Constraint manager cross-ref table   |
 | 0x28 | BLK_0x28_SHAPE          | Polygon shape (zones, fills, pads)   |
 | 0x29 | BLK_0x29_PIN            | Pin instance in .dra files           |
@@ -431,6 +431,18 @@ BOUNDARY 0x28 shape
 
 The table pointer is version-conditional: `m_TablePtr` exists in V172+,
 `m_TablePtr_16x` exists in pre-V172. One or the other will be populated.
+
+A boundary that also belongs to a module or replicate group points at a
+0x26 group indirection instead of at its 0x2C TABLE. Its `m_MemberPtr`
+leads on to the table and its `m_GroupPtr` names the parent group. Note
+that this is the mirror image of the fill case above, where the 0x26's
+`m_GroupPtr` is the one that reaches the table. Without this hop the
+zone imports with no net and no fill. VCU118 has 158 such boundaries.
+
+Non-zone boundaries, such as team design partition boundaries, use the
+same indirection but point `m_MemberPtr` back at the 0x28 shape instead
+of at a table. They are not copper zones: their subclass runs past the
+end of the ETCH layer list, so it does not name a copper layer.
 
 The 0x37 pointer array holds keys of blocks, of which the 0x1B NET
 block provides net information and 0x28 SHAPE blocks specify fills.
