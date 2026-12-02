@@ -1180,6 +1180,10 @@ void SHAPE_POLY_SET::inflate2( int aAmount, int aCircleSegCount, CORNER_STRATEGY
     c.ArcTolerance( std::abs( aAmount ) * coeff );
     c.MiterLimit( miterLimit );
 
+    // Outlines go in positive with their holes inside, so the input never winds negatively and concave
+    // round joins can be one crossing point instead of a loop for the union to resolve
+    c.NonNegativeInput( true );
+
     PolyTree64 tree;
 
     if( aSimplify )
