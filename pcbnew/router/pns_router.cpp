@@ -104,8 +104,10 @@ void ROUTER::SyncWorld()
     m_world = std::make_unique<NODE>();
     m_world->BeginBulkAdd();
     m_iface->SyncWorld( m_world.get() );
-    m_world->FinalizeBulkAdd();
+
+    // Inside the bulk add the virtual vias join the packed index instead of splitting it later
     m_world->FixupVirtualVias();
+    m_world->FinalizeBulkAdd();
 }
 
 
