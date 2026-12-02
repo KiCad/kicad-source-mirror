@@ -32,6 +32,7 @@
 #include <widgets/wx_infobar.h>
 #include <kiway.h>
 #include <confirm.h>
+#include <gestfich.h>
 #include <bitmaps.h>
 #include <wildcards_and_files_ext.h>
 #include <widgets/tuner_slider.h>
@@ -762,10 +763,13 @@ bool SIMULATOR_FRAME::canCloseWindow( wxCloseEvent& aEvent )
                 filename.SetFullName( Prj().GetProjectName() + wxT( ".wbk" ) );
         }
 
+        // Join literally, a picked file name may hold '$' or a leading '~'
+        filename = FromFsPath( ToFsPath( Prj().GetProjectPath() ) / ToFsPath( filename.GetFullPath() ) );
+
         return HandleUnsavedChanges( this, _( "Save changes to workbook?" ),
                 [&]() -> bool
                 {
-                    return SaveWorkbook( Prj().AbsolutePath( filename.GetFullName() ) );
+                    return SaveWorkbook( filename.GetFullPath() );
                 } );
     }
 

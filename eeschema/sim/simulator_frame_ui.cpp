@@ -40,6 +40,7 @@
 #include <project/project_file.h>
 #include <sch_edit_frame.h>
 #include <confirm.h>
+#include <gestfich.h>
 #include <wildcards_and_files_ext.h>
 #include <widgets/tuner_slider.h>
 #include <widgets/grid_color_swatch_helpers.h>
@@ -993,8 +994,9 @@ void SIMULATOR_FRAME_UI::InitWorkbook()
 
     if( !workbookFilename.IsEmpty() )
     {
-        wxFileName filename = workbookFilename;
-        filename.SetPath( m_schematicFrame->Prj().GetProjectPath() );
+        // Join literally, a picked file name may hold '$' or a leading '~'
+        wxFileName filename = FromFsPath( ToFsPath( m_schematicFrame->Prj().GetProjectPath() )
+                                          / ToFsPath( workbookFilename ) );
 
         if( !filename.FileExists() )
         {
