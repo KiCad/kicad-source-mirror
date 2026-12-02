@@ -53,6 +53,9 @@ bool askSave( wxWindow* aParent, const wxString& aMessage, const wxString& aSave
     KIDIALOG dialog( aParent, aMessage, _( "Design Workspace" ), wxYES_NO | wxNO_DEFAULT | wxICON_WARNING );
     dialog.SetYesNoLabels( aSaveLabel, _( "Cancel" ) );
 
+    // The generic dialog ignores Escape when Yes/No carry custom labels
+    dialog.SetEscapeId( wxID_NO );
+
     return dialog.ShowModal() == wxID_YES;
 }
 
