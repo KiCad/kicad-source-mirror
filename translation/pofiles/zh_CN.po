@@ -51,8 +51,8 @@ msgstr ""
 "Project-Id-Version: KiCad_zh_CN_Master_v0.0.32\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-12-01 10:52+0000\n"
-"Last-Translator: Hubert Hu <qinghan.hu@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-03 16:51+0000\n"
+"Last-Translator: CloverGit <w991593239@163.com>\n"
 "Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/"
 "projects/kicad/master-source/zh_Hans/>\n"
 "Language: zh_CN\n"
@@ -60,7 +60,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.12.dev0\n"
+"X-Generator: Weblate 2026.12.1.dev0\n"
 "X-Poedit-KeywordsList: _HKI;_\n"
 "X-Poedit-Basepath: ../../kicad-source-mirror\n"
 "X-Poedit-SourceCharset: UTF-8\n"
@@ -2225,120 +2225,75 @@ msgid "&No"
 msgstr "否 (&N)"
 
 #: common/database/access_engine_mutex.cpp:42
-#, fuzzy
 msgid "The Access database engine is busy with another library"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "Access 数据库引擎正在处理另一个库"
 
 #: common/database/ace_backend.cpp:1633
-#, fuzzy
 msgid ""
 "still checking for the Microsoft Access Database Engine; try again in a "
 "moment"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "正在检查 Microsoft Access 数据库引擎; 请稍后再试"
 
 #: common/database/ace_backend.cpp:1639
-#, fuzzy
 msgid ""
 "the Microsoft Access Database Engine (64-bit) is not installed; download it "
 "from https://www.microsoft.com/en-us/download/details.aspx?id=54920"
 msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+"未安装 Microsoft Access 数据库引擎 (64 位); 请访问 https://www.microsoft.com/"
+"en-us/download/details.aspx?id=54920 下载"
 
 #: common/database/ace_backend.cpp:1677 common/database/sqlite_backend.cpp:991
-#, c-format, fuzzy
+#, c-format
 msgid "database file %s was not found"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "未找到数据库文件 %s"
 
 #: common/database/ace_backend.cpp:1681
-#, c-format, fuzzy
+#, c-format
 msgid "database file %s is locked by another user"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "数据库文件 %s 被其他用户锁定"
 
 #: common/database/ace_backend.cpp:1685
-#, c-format, fuzzy
+#, c-format
 msgid "the password for database file %s is missing or wrong"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "数据库文件 %s 的密码缺失或错误"
 
 #: common/database/ace_backend.cpp:1689
-#, c-format, fuzzy
+#, c-format
 msgid "database file %s could not be reached"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "无法访问数据库文件 %s"
 
 #: common/database/ace_backend.cpp:1692
-#, c-format, fuzzy
+#, c-format
 msgid "database file %s could not be read"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "无法读取数据库文件 %s"
 
 #: common/database/ace_backend.cpp:1720 common/database/sqlite_backend.cpp:1062
-#, fuzzy
 msgid "not connected to a database"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "未连接到数据库"
 
 #: common/database/ace_backend.cpp:1829 common/database/sqlite_backend.cpp:1096
-#, fuzzy
 msgid "no database file is set"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "未设置数据库文件"
 
 #: common/database/ace_backend.cpp:2084
-#, c-format, fuzzy
+#, c-format
 msgid "the read of table %s was stopped"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "读取表 %s 的操作已停止"
 
 #: common/database/ace_backend.cpp:2265
-#, c-format, fuzzy
+#, c-format
 msgid "table %s in database file %s is being modified by another user"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "数据库文件 %2$s 中的表 %1$s 正在被另一位用户修改"
 
 #: common/database/database_backend.cpp:59
-#, c-format, fuzzy
+#, c-format
 msgid "source type '%s' is only available on Windows"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "源类型 '%s' 仅在 Windows 上可用"
 
 #: common/database/database_backend.cpp:67
-#, c-format, fuzzy
+#, c-format
 msgid "unknown source type '%s'"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "未知源类型 '%s'"
 
 #: common/database/db_backend_support.cpp:38
 #, c-format, fuzzy
@@ -5138,31 +5093,19 @@ msgid "Label"
 msgstr "标签"
 
 #: common/dialogs/git/dialog_git_advanced_base.cpp:22
-#, fuzzy
 msgid "Repository:"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "仓库:"
 
 #: common/dialogs/git/dialog_git_advanced_base.cpp:33
-#, fuzzy
 msgid "Branch:"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "分支:"
 
 #: common/dialogs/git/dialog_git_advanced_base.cpp:45
 #: common/dialogs/git/git_advanced_dialog.cpp:561
 #: common/dialogs/git/git_advanced_dialog.cpp:632
 #: common/dialogs/git/git_advanced_dialog.cpp:668
-#, fuzzy
 msgid "Fetch"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "Fetch"
 
 #: common/dialogs/git/dialog_git_advanced_base.cpp:48
 msgid "Pull"
@@ -5263,12 +5206,8 @@ msgstr ""
 
 #: common/dialogs/git/dialog_git_identity_base.cpp:40
 #: common/dialogs/git/panel_git_repository_base.cpp:35
-#, fuzzy
 msgid "Email:"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "Email:"
 
 #: common/dialogs/git/dialog_git_identity_base.h:44
 #, fuzzy
@@ -5279,80 +5218,44 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: common/dialogs/git/dialog_git_new_tag.cpp:47
-#, fuzzy
 msgid "Enter a name for the tag."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "输入 tag 名称。"
 
 #: common/dialogs/git/dialog_git_new_tag_base.cpp:23
-#, fuzzy
 msgid "Tag name:"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "Tag 名称:"
 
 #: common/dialogs/git/dialog_git_new_tag_base.cpp:34
 #: common/dialogs/git/panel_git_branches_base.cpp:62
 #: common/dialogs/git/panel_git_stashes_base.cpp:60
 #: common/dialogs/git/panel_git_tags_base.cpp:59
-#, fuzzy
 msgid "Message:"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "消息:"
 
 #: common/dialogs/git/dialog_git_new_tag_base.cpp:43
-#, fuzzy
 msgid "A message makes an annotated tag. Leave it empty for a plain tag."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "填写消息后会生成一个带有注释的 Tag。若要生成普通 Tag, 请留空。"
 
 #: common/dialogs/git/dialog_git_new_tag_base.h:44
-#, fuzzy
 msgid "Create Tag"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "创建 Tag"
 
 #: common/dialogs/git/dialog_git_remote.cpp:26
 #: common/dialogs/git/dialog_git_remote_base.h:43
-#, fuzzy
 msgid "Add Remote"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "添加远程仓库"
 
 #: common/dialogs/git/dialog_git_remote.cpp:26
-#, fuzzy
 msgid "Edit Remote"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "编辑远程仓库"
 
 #: common/dialogs/git/dialog_git_remote.cpp:53
-#, fuzzy
 msgid "Enter a name for the remote."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "输入远程仓库名称。"
 
 #: common/dialogs/git/dialog_git_remote.cpp:60
-#, fuzzy
 msgid "Enter the remote's URL."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "输入远程仓库 URL。"
 
 #: common/dialogs/git/dialog_git_remote_base.cpp:34
 #: common/dialogs/git/panel_git_remotes_base.cpp:47
@@ -5489,28 +5392,16 @@ msgstr "添加"
 
 #: common/dialogs/git/git_advanced_dialog.cpp:105
 #: common/dialogs/git/git_status_entries.cpp:162
-#, fuzzy
 msgid "Changes"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "变更"
 
 #: common/dialogs/git/git_advanced_dialog.cpp:107
-#, fuzzy
 msgid "History"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "历史"
 
 #: common/dialogs/git/git_advanced_dialog.cpp:110
-#, fuzzy
 msgid "Branches"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "分支"
 
 #: common/dialogs/git/git_advanced_dialog.cpp:113
 #, fuzzy
