@@ -193,9 +193,14 @@ private:
     const SHAPE_LINE_CHAIN& buildSegmentChain( uint32_t aStartKey ) const;
 
     /**
-     * Get blocks that are related to the BOUNDARY shape, i.e. NET and SHAPE (fill) info.
+     * Follow a BOUNDARY shape's table pointer (including 0x26 group indirection) to its 0x2C TABLE.
      */
-    std::vector<const BLOCK_BASE*> getShapeRelatedBlocks( const BLK_0x28_SHAPE& aShape ) const;
+    const BLK_0x2C_TABLE* resolveBoundaryTable( const BLK_0x28_SHAPE& aShape ) const;
+
+    /**
+     * Get blocks that are related to a BOUNDARY shape's 0x2C TABLE, i.e. NET and SHAPE (fill) info.
+     */
+    std::vector<const BLOCK_BASE*> getShapeRelatedBlocks( const BLK_0x2C_TABLE* aTable ) const;
 
     /**
      * Follow m_MatchGroupPtr through the 0x26/0x2C pointer chain to get

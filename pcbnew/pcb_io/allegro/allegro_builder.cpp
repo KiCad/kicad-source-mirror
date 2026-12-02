@@ -4150,9 +4150,9 @@ std::unique_ptr<ZONE> BOARD_BUILDER::buildZone( const BLOCK_BASE&               
         layer = F_Cu;
     }
 
-    if( isCopperZone && layer == UNDEFINED_LAYER )
+    if( isCopperZone && !IsCopperLayer( layer ) )
     {
-        wxLogTrace( traceAllegroBuilder, "  Skipping shape on layer %#02x:%#02x - unmapped copper layer",
+        wxLogTrace( traceAllegroBuilder, "  Skipping shape on layer %#02x:%#02x - not a copper layer",
                     layerInfo.m_Class, layerInfo.m_Subclass );
         return nullptr;
     }
@@ -4275,21 +4275,60 @@ std::unique_ptr<ZONE> BOARD_BUILDER::buildZone( const BLOCK_BASE&               
 }
 
 
-std::vector<const BLOCK_BASE*> BOARD_BUILDER::getShapeRelatedBlocks( const BLK_0x28_SHAPE& aShape ) const
+const BLK_0x2C_TABLE* BOARD_BUILDER::resolveBoundaryTable( const BLK_0x28_SHAPE& aShape ) const
 {
-    // Follow pointer chain: BOUNDARY.TablePtr -> 0x2C TABLE -> Ptr1 -> 0x37 -> m_Ptrs
+    uint32_t key = aShape.GetTablePtr();
+
+    // Group nesting is one hop on tested boards. Safety limit to prevent infinite loops on corrupt data.
+    static constexpr int MAX_GROUP_DEPTH = 8;
+
+    // A BOUNDARY that also belongs to a module/replicate group points to a 0x26 block whose
+    // m_GroupPtr references the parent group and whose m_MemberPtr references the shape's 0x2C table.
+    for( int depth = 0; depth < MAX_GROUP_DEPTH && key != 0; ++depth )
+    {
+        const BLOCK_BASE* block = m_brdDb.GetObjectByKey( key );
+
+        if( !block )
+        {
+            reportMissingBlock( key, 0x2C );
+            return nullptr;
+        }
+
+        if( block->GetBlockType() == 0x26 )
+        {
+            key = BlockDataAs<BLK_0x26_MATCH_GROUP>( *block ).m_MemberPtr;
+            continue;
+        }
+
+        if( block->GetBlockType() == 0x2C )
+            return &BlockDataAs<BLK_0x2C_TABLE>( *block );
+
+        // Non-zone partition boundaries use a 0x26 whose m_MemberPtr points back to the 0x28 shape.
+        if( depth == 0 )
+            reportUnexpectedBlockType( block->GetBlockType(), 0x2C, key, block->GetOffset() );
+
+        return nullptr;
+    }
+
+    if( key != 0 )
+    {
+        wxLogTrace( traceAllegroBuilder, "  Gave up resolving the 0x2C table of BOUNDARY %#010x after %d hops",
+                    aShape.m_Key, MAX_GROUP_DEPTH );
+    }
+
+    return nullptr;
+}
+
+
+std::vector<const BLOCK_BASE*> BOARD_BUILDER::getShapeRelatedBlocks( const BLK_0x2C_TABLE* aTable ) const
+{
+    // Follow pointer chain: 0x2C TABLE -> Ptr1 -> 0x37 -> m_Ptrs
     std::vector<const BLOCK_BASE*> ret;
-    uint32_t                       tableKey = aShape.GetTablePtr();
 
-    if( tableKey == 0 )
+    if( !aTable )
         return ret;
 
-    const BLK_0x2C_TABLE* tbl = expectBlockByKey<BLK_0x2C_TABLE>( tableKey, 0x2C );
-
-    if( !tbl )
-        return ret;
-
-    const BLK_0x37_PTR_ARRAY* ptrArray = expectBlockByKey<BLK_0x37_PTR_ARRAY>( tbl->m_Ptr1, 0x37 );
+    const BLK_0x37_PTR_ARRAY* ptrArray = expectBlockByKey<BLK_0x37_PTR_ARRAY>( aTable->m_Ptr1, 0x37 );
 
     if( !ptrArray || ptrArray->m_Count == 0 )
         return ret;
@@ -4407,7 +4446,7 @@ void BOARD_BUILDER::createZones()
             if( !layerIsZone( shapeData.m_Layer ) )
                 continue;
 
-            zone = buildZone( *block, getShapeRelatedBlocks( shapeData ), zoneFillHandler );
+            zone = buildZone( *block, getShapeRelatedBlocks( resolveBoundaryTable( shapeData ) ), zoneFillHandler );
             layerInfo = shapeData.m_Layer;
             break;
         }
