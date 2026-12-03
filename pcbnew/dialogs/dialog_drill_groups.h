@@ -63,6 +63,12 @@ public:
     {
         scheduleReload();
     }
+    void OnBoardCompositeUpdate( BOARD& aBoard, std::vector<BOARD_ITEM*>& aAddedItems,
+                                 std::vector<BOARD_ITEM*>& aRemovedItems,
+                                 std::vector<BOARD_ITEM*>& aChangedItems ) override
+    {
+        scheduleReload();
+    }
 
 private:
     void onFreezeChanged( wxCommandEvent& aEvent ) override;

@@ -130,6 +130,10 @@ void DIALOG_DRILL_GROUPS::Reload()
     // Whatever is in the detail pane belongs to the row we are about to discard
     commitDetail( m_detailRow );
 
+    // A key, not a row, since the rebuilt list can reorder and several rows can share a symbol
+    const bool        hadSelection = m_detailRow >= 0 && m_detailRow < static_cast<int>( m_groups.size() );
+    const std::string selectedKey = hadSelection ? m_groups[m_detailRow].m_Key : std::string();
+
     BOARD*                      board = m_frame->GetBoard();
     const DRILL_SYMBOL_PROFILE& profile = board->GetDesignSettings().GetDrillSymbolProfile();
 
@@ -193,7 +197,14 @@ void DIALOG_DRILL_GROUPS::Reload()
 
     m_groupGrid->AutoSizeColumns();
 
-    showDetail( m_groups.empty() ? -1 : 0 );
+    const auto selected = std::ranges::find( m_groups, selectedKey, &DRILL_CHART_GROUP::m_Key );
+
+    if( m_groups.empty() )
+        showDetail( -1 );
+    else if( selected == m_groups.end() )
+        showDetail( 0 );
+    else
+        showDetail( static_cast<int>( selected - m_groups.begin() ) );
 }
 
 
@@ -245,13 +256,24 @@ void DIALOG_DRILL_GROUPS::commitDetail( int aRow )
     if( m_loading || aRow < 0 || aRow >= static_cast<int>( m_groups.size() ) )
         return;
 
-    const DRILL_CHART_GROUP* group = &m_groups[aRow];
+    DRILL_CHART_GROUP* group = &m_groups[aRow];
 
     DRILL_SYMBOL_ASSIGNMENT assignment;
     assignment.m_MarkMode = static_cast<DRILL_MARK_MODE>( m_markCtrl->GetSelection() );
     assignment.m_ShapeIndex = m_shapeCtrl->GetValue();
     assignment.m_Letter = m_letterCtrl->GetValue();
     assignment.m_Description = m_descriptionCtrl->GetValue();
+
+    // A resolved symbol has no stored assignment, so writing it back unedited would add one
+    const DRILL_SYMBOL_ASSIGNMENT& shown = group->m_Symbol;
+
+    if( assignment.m_MarkMode == shown.m_MarkMode && assignment.m_ShapeIndex == shown.m_ShapeIndex
+        && assignment.m_Letter == shown.m_Letter && assignment.m_Description == shown.m_Description )
+    {
+        return;
+    }
+
+    group->m_Symbol = assignment;
 
     BOARD* board = m_frame->GetBoard();
 

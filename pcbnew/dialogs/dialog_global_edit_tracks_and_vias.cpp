@@ -23,11 +23,11 @@
 #include <pcb_edit_frame.h>
 #include <widgets/unit_binder.h>
 #include <board.h>
+#include <board_commit.h>
 #include <board_design_settings.h>
 #include <project/net_settings.h>
 #include <pcb_track.h>
 #include <pcb_group.h>
-#include <connectivity/connectivity_data.h>
 #include <pcb_layer_box_selector.h>
 #include <tool/tool_manager.h>
 #include <tools/pcb_selection_tool.h>
@@ -250,6 +250,18 @@ void DIALOG_GLOBAL_EDIT_TRACKS_AND_VIAS::processItem( PICKED_ITEMS_LIST* aUndoLi
     bool                   isTrack = aItem->Type() == PCB_TRACE_T;
     bool                   isArc = aItem->Type() == PCB_ARC_T;
     bool                   isVia = aItem->Type() == PCB_VIA_T;
+    const unsigned         initialCount = aUndoList->GetCount();
+
+    auto snapshot =
+            [&]()
+            {
+                if( aUndoList->GetCount() == initialCount )
+                {
+                    ITEM_PICKER picker( nullptr, aItem, UNDO_REDO::CHANGED );
+                    picker.SetLink( aItem->Clone() );
+                    aUndoList->PushItem( picker );
+                }
+            };
 
     if( m_setToSpecifiedValues->GetValue() )
     {
@@ -281,53 +293,57 @@ void DIALOG_GLOBAL_EDIT_TRACKS_AND_VIAS::processItem( PICKED_ITEMS_LIST* aUndoLi
 
         if( isVia && m_annularRingsCtrl->GetStringSelection() != INDETERMINATE_ACTION )
         {
-            PCB_VIA* v = static_cast<PCB_VIA*>( aItem );
+            PCB_VIA*               v = static_cast<PCB_VIA*>( aItem );
+            UNCONNECTED_LAYER_MODE mode = v->Padstack().UnconnectedLayerMode();
 
             switch( m_annularRingsCtrl->GetSelection() )
             {
             case 0:
-                v->Padstack().SetUnconnectedLayerMode( UNCONNECTED_LAYER_MODE::KEEP_ALL );
+                mode = UNCONNECTED_LAYER_MODE::KEEP_ALL;
                 break;
             case 1:
-                v->Padstack().SetUnconnectedLayerMode( UNCONNECTED_LAYER_MODE::REMOVE_EXCEPT_START_AND_END );
+                mode = UNCONNECTED_LAYER_MODE::REMOVE_EXCEPT_START_AND_END;
                 break;
             case 2:
-                v->Padstack().SetUnconnectedLayerMode( UNCONNECTED_LAYER_MODE::REMOVE_ALL );
+                mode = UNCONNECTED_LAYER_MODE::REMOVE_ALL;
                 break;
             case 3:
-                v->Padstack().SetUnconnectedLayerMode( UNCONNECTED_LAYER_MODE::START_END_ONLY );
+                mode = UNCONNECTED_LAYER_MODE::START_END_ONLY;
                 break;
             default:
                 break;
+            }
+
+            if( v->Padstack().UnconnectedLayerMode() != mode )
+            {
+                snapshot();
+                v->Padstack().SetUnconnectedLayerMode( mode );
             }
         }
 
         if( isVia && m_protectionFeatures->GetStringSelection() != INDETERMINATE_ACTION )
         {
-            PCB_VIA* v = static_cast<PCB_VIA*>( aItem );
+            PCB_VIA*       v = static_cast<PCB_VIA*>( aItem );
+            IPC4761_PRESET preset = static_cast<IPC4761_PRESET>( m_protectionFeatures->GetSelection() );
 
-            setViaConfiguration( v, static_cast<IPC4761_PRESET>( m_protectionFeatures->GetSelection() ) );
+            if( getViaConfiguration( v ) != preset )
+            {
+                snapshot();
+                setViaConfiguration( v, preset );
+            }
         }
 
-        if( ( isArc || isTrack ) && !m_layerCtrl->IsIndeterminate() )
+        if( ( isArc || isTrack ) && !m_layerCtrl->IsIndeterminate()
+            && aItem->GetLayer() != m_layerCtrl->GetLayerIDSelection() )
         {
-            if( aUndoList->FindItem( aItem ) < 0 )
-            {
-                ITEM_PICKER picker( nullptr, aItem, UNDO_REDO::CHANGED );
-                picker.SetLink( aItem->Clone() );
-                aUndoList->PushItem( picker );
-            }
-
+            snapshot();
             aItem->SetLayer( m_layerCtrl->GetLayerIDSelection() );
-            m_parent->GetBoard()->GetConnectivity()->Update( aItem );
         }
     }
     else
     {
         m_parent->SetTrackSegmentWidth( aItem, aUndoList, true );
     }
-
-    m_items_changed.push_back( aItem );
 }
 
 
@@ -418,25 +434,16 @@ bool DIALOG_GLOBAL_EDIT_TRACKS_AND_VIAS::TransferDataFromWindow()
 
     if( itemsListPicker.GetCount() > 0 )
     {
-        m_parent->SaveCopyInUndoList( itemsListPicker, UNDO_REDO::CHANGED );
+        BOARD_COMMIT commit( m_parent );
+        commit.Stage( itemsListPicker, UNDO_REDO::CHANGED );
+        commit.Push( _( "Edit Tracks and Vias" ) );
 
+        // A via that only lost a connection is not in the commit, but its unconnected layers changed
         for( PCB_TRACK* track : m_brd->Tracks() )
             m_parent->GetCanvas()->GetView()->Update( track );
     }
 
     m_parent->GetCanvas()->ForceRefresh();
-
-    if( m_items_changed.size() )
-    {
-        m_brd->OnItemsChanged( m_items_changed );
-        m_parent->OnModify();
-
-        m_brd->GetConnectivity()->ClearLocalRatsnest();
-        m_brd->CompileRatsnest();
-
-        m_parent->GetCanvas()->RedrawRatsnest();
-        m_brd->OnRatsnestChanged();
-    }
 
     return true;
 }
