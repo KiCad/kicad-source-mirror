@@ -76,7 +76,8 @@ private:
     SCH_TEXT* createNewText( const VECTOR2I& aPosition );
 
     bool createNewLabel( const VECTOR2I& aPosition, int aType,
-                        std::list<std::unique_ptr<SCH_LABEL_BASE>>& aLabelList );
+                        std::list<std::unique_ptr<SCH_LABEL_BASE>>& aLabelList,
+                        const wxString& aText = wxEmptyString );
 
     SCH_SHEET_PIN* createNewSheetPin( SCH_SHEET* aSheet, const VECTOR2I& aPosition );
 
