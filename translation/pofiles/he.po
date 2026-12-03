@@ -5,8 +5,9 @@ msgstr ""
 "Project-Id-Version: KiCad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:00-0700\n"
-"PO-Revision-Date: 2026-07-27 14:02+0000\n"
-"Last-Translator: Seth Hillbrand <seth@kipro-pcb.com>\n"
+"PO-Revision-Date: 2026-12-04 00:51+0000\n"
+"Last-Translator: Seth Hillbrand "
+"<sethhillbrand@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Hebrew <https://hosted.weblate.org/projects/kicad/v10/he/>\n"
 "Language: he\n"
 "MIME-Version: 1.0\n"
@@ -14,7 +15,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=4; plural=(n == 1) ? 0 : ((n == 2) ? 1 : ((n > 10 && "
 "n % 10 == 0) ? 2 : 3));\n"
-"X-Generator: Weblate 2026.8.dev0\n"
+"X-Generator: Weblate 2026.12.1.dev0\n"
 
 #: 3d-viewer/3d_cache/3d_plugin_manager.cpp:58
 #: common/dialogs/panel_embedded_files.cpp:383
@@ -121,7 +122,7 @@ msgstr "אזור כלל %s\t"
 #: 3d-viewer/3d_canvas/eda_3d_canvas.cpp:1066
 #, c-format
 msgid "Zone %s\t"
-msgstr "אזור %s\t"
+msgstr "אזור מילוי %s\t"
 
 #: 3d-viewer/3d_rendering/opengl/create_scene.cpp:701
 msgid "Load OpenGL: board"
@@ -491,19 +492,19 @@ msgstr "ללא סריג תלת-ממד"
 
 #: 3d-viewer/3d_viewer/tools/eda_3d_actions.cpp:262
 msgid "3D Grid 10mm"
-msgstr "סריג תלת-ממד 10ממ"
+msgstr "סריג תלת-ממד 10mm"
 
 #: 3d-viewer/3d_viewer/tools/eda_3d_actions.cpp:269
 msgid "3D Grid 5mm"
-msgstr "סריג תלת-ממד 5 ממ"
+msgstr "סריג תלת-ממד 5mm"
 
 #: 3d-viewer/3d_viewer/tools/eda_3d_actions.cpp:276
 msgid "3D Grid 2.5mm"
-msgstr "סריג תלת-ממד 2.5 ממ"
+msgstr "סריג תלת-ממד 2.5mm"
 
 #: 3d-viewer/3d_viewer/tools/eda_3d_actions.cpp:283
 msgid "3D Grid 1mm"
-msgstr "סריג תלת-ממד 1 ממ"
+msgstr "סריג תלת-ממד 1mm"
 
 #: 3d-viewer/3d_viewer/tools/eda_3d_actions.cpp:290
 msgid "Render Realistic Materials"
@@ -571,11 +572,11 @@ msgstr "הצג מודלים תלת-ממדיים גם אם מסומנים 'לא �
 
 #: 3d-viewer/3d_viewer/tools/eda_3d_actions.cpp:359
 msgid "Show Model Bounding Boxes"
-msgstr "הצג תיבה חוסמת של מודל תלת-ממד"
+msgstr "הצג תיבה תוחמת של מודל תלת-ממד"
 
 #: 3d-viewer/3d_viewer/tools/eda_3d_actions.cpp:360
 msgid "Show 3D model bounding boxes in realtime renderer"
-msgstr "הצג גבולות מודל תלת-ממד ברינדור בזמן אמת"
+msgstr "הצג תיבות תוחמות של מודל תלת-ממד ברינדור בזמן אמת"
 
 #: 3d-viewer/3d_viewer/tools/eda_3d_actions.cpp:367
 msgid "Show 3D Navigator"
@@ -616,11 +617,11 @@ msgstr "הצג צבע נחושת אחורית / גימור משטח"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:62
 msgid "Adhesive"
-msgstr "הדבקה"
+msgstr "דבק"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:62
 msgid "Show adhesive"
-msgstr "הצג הדבקה"
+msgstr "הצג דבק"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:63
 #: pcbnew/tools/board_inspection_tool.cpp:1794
@@ -884,12 +885,12 @@ msgstr "הצג ערכי תצורת רכיב"
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:126
 #: pcbnew/widgets/appearance_controls.cpp:347
 msgid "References"
-msgstr "ייחוסים"
+msgstr "הפניות"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:126
 #: pcbnew/widgets/appearance_controls.cpp:347
 msgid "Show footprint references"
-msgstr "הצג ייחוסים של תצורות רכיב"
+msgstr "הצג הפניות של תצורות רכיב"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:127
 #: pcbnew/widgets/appearance_controls.cpp:348
@@ -907,7 +908,7 @@ msgstr "הדפסת משי מחוץ ללוח"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:128
 msgid "Do not clip silk layers to board outline"
-msgstr "אל תחתוך שכבות משי לפי קו המתאר של הלוח"
+msgstr "אל תחתוך שכבות הדפסת משי לפי קו המתאר של הלוח"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:130
 msgid "3D Navigator"
@@ -954,8 +955,8 @@ msgid ""
 msgstr ""
 "שמור ושחזר שילובי צבעים ונראות.\n"
 "השתמש ב-%s+Tab כדי להפעיל את הבורר.\n"
-"כרטיסיות עוקבות תוך כדי החזקת %s לחוץ יעברו דרך הגדרות קבועות מראש בחלון "
-"הקופץ."
+"לחיצות Tab עוקבות תוך כדי החזקת %s לחוצה יעברו בין ההגדרות הקבועות מראש "
+"בחלון הקופץ."
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:213
 #, c-format
@@ -965,9 +966,9 @@ msgid ""
 "Successive Tabs while holding %s down will cycle through viewports in the "
 "popup."
 msgstr ""
-"שמור ושחזר את מיקום המצלמה וזום.\n"
+"שמור ושחזר את מיקום המצלמה והזום.\n"
 "השתמש ב-%s+Tab כדי להפעיל את הבורר.\n"
-"כרטיסיות עוקבות בזמן החזקת %s למטה יעברו דרך יציאות התצוגה בחלון הקופץ."
+"לחיצות Tab עוקבות תוך כדי החזקת %s לחוצה יעברו בין נקודות המבט בחלון הקופץ."
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:576
 msgid "Left double click or middle click to change color"
@@ -1317,7 +1318,7 @@ msgstr "%"
 #: pcbnew/import_gfx/dialog_import_graphics_base.cpp:186
 #: pcbnew/tools/convert_tool.cpp:107 pcbnew/tools/convert_tool.cpp:112
 msgid "mm"
-msgstr "ממ"
+msgstr "mm"
 
 #: 3d-viewer/dialogs/dialog_export_3d_image.cpp:82
 msgid "in"
@@ -1400,7 +1401,7 @@ msgstr "השתמש בצבע נחושת חשופה עבור נחושת לא מצ�
 
 #: 3d-viewer/dialogs/panel_3D_display_options_base.cpp:45
 msgid "Use different colors for plated and unplated copper. (Slow)"
-msgstr "השתמש בצבעים שונים עבור נחושת מצופה וחשופה (איטי)"
+msgstr "השתמש בצבעים שונים עבור נחושת מצופה ולא מצופה. (איטי)"
 
 #: 3d-viewer/dialogs/panel_3D_display_options_base.cpp:52
 msgid "Material properties:"
@@ -2124,7 +2125,7 @@ msgstr "משימות רקע"
 
 #: common/common.cpp:351 pcbnew/dialogs/dialog_board_reannotate.cpp:290
 msgid "unannotated footprint"
-msgstr "תצורת רכיב ללא סימון"
+msgstr "תצורת רכיב ללא מספור"
 
 #: common/common.cpp:545
 #, c-format
@@ -2205,7 +2206,7 @@ msgstr "השינויים הנוכחיים שלך יאבדו לצמיתות."
 
 #: common/confirm.cpp:142
 msgid "&Revert"
-msgstr "&שחזר"
+msgstr "&החזר"
 
 #: common/confirm.cpp:176 common/dialog_about/dialog_about_base.cpp:90
 #: common/dialog_shim.cpp:2053
@@ -2422,8 +2423,8 @@ msgid ""
 "The KiCad EDA Suite is a set of open source applications for the creation of "
 "electronic schematics and printed circuit boards."
 msgstr ""
-"חבילת KiCad EDA היא קבוצה של יישומי קוד פתוח ליצירת סכמות אלקטרוניות ומעגלים "
-"מודפסים."
+"חבילת KiCad EDA היא קבוצה של יישומי קוד פתוח ליצירת סכימות אלקטרוניות "
+"ומעגלים מודפסים."
 
 #: common/dialog_about/AboutDialog_main.cpp:124
 msgid "KiCad on the web"
@@ -2524,7 +2525,7 @@ msgstr "אובייקטי GDI בשימוש %u"
 #: common/dialog_about/dialog_about.cpp:115
 #, c-format
 msgid "About %s"
-msgstr "‬אודות %s"
+msgstr "אודות %s"
 
 #: common/dialog_about/dialog_about.cpp:135
 #: common/dialog_about/dialog_about_base.h:57
@@ -2673,8 +2674,8 @@ msgid ""
 "KiCad found auto-saved changes from a previous session. This usually means "
 "KiCad closed unexpectedly while you had unsaved work."
 msgstr ""
-"KiCad מצא שינויים שנשמרו אוטומטית מפגישה קודמת. בדרך כלל משמעות הדבר היא "
-"ש-KiCad נסגר באופן בלתי צפוי בזמן שהייתה לך עבודה שלא נשמרה."
+"KiCad מצא שינויים שנשמרו אוטומטית מהפעלה קודמת. בדרך כלל משמעות הדבר היא ש-"
+"KiCad נסגר באופן בלתי צפוי בזמן שהייתה לך עבודה שלא נשמרה."
 
 #: common/dialogs/dialog_autosave_recovery_base.cpp:28
 msgid "Restore Auto-saved"
@@ -2684,7 +2685,7 @@ msgstr "שחזר שמירה אוטומטית"
 msgid ""
 "Replaces your saved file with the auto-saved version. The previous saved "
 "content is discarded."
-msgstr "מחליף את הקובץ השמור בגרסה שנשמרה אוטומטית. התוכן השמור הקודם יימחק."
+msgstr "מחליף את הקובץ השמור בגרסה שנשמרה אוטומטית. התוכן השמור הקודם יושלך."
 
 #: common/dialogs/dialog_autosave_recovery_base.cpp:33
 msgid "Keep Current"
@@ -2692,7 +2693,7 @@ msgstr "שמור נוכחי"
 
 #: common/dialogs/dialog_autosave_recovery_base.cpp:34
 msgid "Keeps your saved file as-is and discards the auto-saved changes."
-msgstr "משאיר את הקובץ השמור כמות שהוא ומוחק את השינויים שנשמרו אוטומטית."
+msgstr "משאיר את הקובץ השמור כמות שהוא ומשליך את השינויים שנשמרו אוטומטית."
 
 #: common/dialogs/dialog_autosave_recovery_base.cpp:38
 msgid "Keep Both"
@@ -2817,7 +2818,7 @@ msgid ""
 msgstr ""
 "בפעם הבאה ש-KiCad יושק, כל הנתיבים שכבר הוגדרו\n"
 "ישמרו וכל ההגדרות שהוגדרו בתיבת הדו-שיח של\n"
-"תצורת הנתיבים יתעלמו. אם לא התכוונת להתנהגות\n"
+"תצורת הנתיבים לא יילקחו בחשבון. אם לא התכוונת להתנהגות\n"
 "זו, שנה את שם הערכים המתנגשים או הסר את משתני\n"
 "הסביבה החיצוניים מהמערכת שלך."
 
@@ -2836,7 +2837,8 @@ msgid ""
 msgstr ""
 "הזן את השם והערך עבור כל משתנה סביבה. ערכים אפורים הם שמות שהוגדרו חיצונית "
 "ברמת המערכת או המשתמש. משתני סביבה המוגדרים ברמת המערכת או המשתמש מקבלים "
-"עדיפות על פני אלה המוגדרים בטבלה זו. המשמעות היא שהערכים בטבלה זו מתעלמים."
+"עדיפות על פני אלה המוגדרים בטבלה זו. המשמעות היא שהמערכת מתעלמת מהערכים "
+"בטבלה זו."
 
 #: common/dialogs/dialog_configure_paths.cpp:452
 msgid ""
@@ -3230,7 +3232,7 @@ msgid ""
 "This project file contains multiple PCB+Schematic combinations.\n"
 "Choose which one should be imported to KiCad."
 msgstr ""
-"קובץ פרויקט זה מכיל מספר שילובים של מעגלים מדפסים + שרטוטים סכמטיים.\n"
+"קובץ פרויקט זה מכיל מספר שילובים של מעגלים מודפסים + שרטוטים סכמטיים.\n"
 "בחר איזה מהם יש לייבא ל-KiCad."
 
 #: common/dialogs/dialog_import_choose_project_base.h:48
@@ -3239,7 +3241,7 @@ msgstr "בחר פרויקט ליבוא"
 
 #: common/dialogs/dialog_page_settings.cpp:85
 msgid "Preview Settings"
-msgstr "תצוגה מקדימה של הגדרות"
+msgstr "הגדרות תצוגה מקדימה"
 
 #: common/dialogs/dialog_page_settings.cpp:86
 msgid "Preview Paper"
@@ -3247,7 +3249,7 @@ msgstr "תצוגה מקדימה של הנייר"
 
 #: common/dialogs/dialog_page_settings.cpp:87
 msgid "Preview Title Block Data"
-msgstr "תצוגה מקדימה של נתוני מסגרת הכותרת"
+msgstr "תצוגה מקדימה של נתוני תיבת הכותרת"
 
 #: common/dialogs/dialog_page_settings.cpp:91
 #: common/dialogs/dialog_page_settings_base.h:146
@@ -3263,7 +3265,7 @@ msgstr "נייר"
 
 #: common/dialogs/dialog_page_settings.cpp:93
 msgid "Title Block"
-msgstr "מסגרת הכותרת"
+msgstr "תיבת הכותרת"
 
 #: common/dialogs/dialog_page_settings.cpp:466
 #: eeschema/eeschema_jobs_handler.cpp:249 pagelayout_editor/files.cpp:254
@@ -3362,7 +3364,7 @@ msgstr "קובץ:"
 
 #: common/dialogs/dialog_page_settings_base.cpp:183
 msgid "Title Block Parameters"
-msgstr "פרמטרים של מסגרת הכותרת"
+msgstr "פרמטרים של תיבת הכותרת"
 
 #: common/dialogs/dialog_page_settings_base.cpp:196
 #, c-format
@@ -3435,29 +3437,29 @@ msgstr "הערה 9:"
 msgid ""
 "Finds the next available reference designator for any designators that "
 "already exist in the design."
-msgstr "מוצא את הרפרנס הזמין הבא עבור כל המייצגים שכבר קיימים בעיצוב."
+msgstr "מוצא את מזהה ההפניה הזמין הבא עבור כל מזהי ההפניה שכבר קיימים בעיצוב."
 
 #: common/dialogs/dialog_paste_special.cpp:39
 #, c-format
 msgid "Replaces reference designators with '%s'."
-msgstr "מחליף סמני ייחוס ב-'%s'."
+msgstr "מחליף מזהי הפניה ב-'%s'."
 
 #: common/dialogs/dialog_paste_special_base.cpp:22
 msgid "Assign unique reference designators to pasted symbols"
-msgstr "שייך סמני ייחוס ייחודיים לסמלים שהודבקו"
+msgstr "שייך מזהי הפניה ייחודיים לסמלים שהודבקו"
 
 #: common/dialogs/dialog_paste_special_base.cpp:22
 msgid "Keep existing reference designators, even if they are duplicated"
-msgstr "שמור סמני ייחוס קיימים, גם אם הם כפולים"
+msgstr "שמור מזהי הפניה קיימים, גם אם הם כפולים"
 
 #: common/dialogs/dialog_paste_special_base.cpp:22
 msgid "Clear reference designators on all pasted symbols"
-msgstr "נקה סמני ייחוס בכל הסמלים שהודבקו"
+msgstr "נקה מזהי הפניה בכל הסמלים שהודבקו"
 
 #: common/dialogs/dialog_paste_special_base.cpp:24
 #: pcbnew/dialogs/dialog_board_reannotate_base.cpp:213
 msgid "Reference Designators"
-msgstr "סמני ייחוס"
+msgstr "מזהי הפניה"
 
 #: common/dialogs/dialog_paste_special_base.cpp:28
 msgid "Clear net assignments"
@@ -3662,7 +3664,7 @@ msgstr "טקסט מידע"
 #: common/dialogs/dialog_print_generic_base.cpp:117
 #: eeschema/printing/dialog_print_base.cpp:84
 msgid "Page Setup..."
-msgstr "הגדרת עמוד ..."
+msgstr "הגדרת עמוד..."
 
 #: common/dialogs/dialog_rc_job.cpp:28
 #: pcbnew/dialogs/dialog_board_stats_job.cpp:29
@@ -3718,7 +3720,7 @@ msgstr "בדוק התאמה בין מעגל מודפס לסכימה"
 #: common/dialogs/dialog_rc_job_base.cpp:86
 #: pcbnew/dialogs/dialog_drc_base.cpp:45
 msgid "Refill all zones before performing DRC"
-msgstr "מלא מחדש את כל האזורים לפני ביצוע DRC"
+msgstr "מלא מחדש את כל אזורי המילוי לפני ביצוע DRC"
 
 #: common/dialogs/dialog_restore_local_history.cpp:34
 #: kicad/tools/kicad_manager_actions.cpp:238
@@ -4190,7 +4192,7 @@ msgstr "הדבק צבע"
 
 #: common/dialogs/panel_color_settings.cpp:309
 msgid "Revert to saved color"
-msgstr "חזור לצבע השמור"
+msgstr "החזר לצבע השמור"
 
 #: common/dialogs/panel_color_settings.cpp:397
 #: common/dialogs/panel_design_block_lib_table.cpp:287
@@ -7073,9 +7075,8 @@ msgid "Unrecognized"
 msgstr "לא מזוהה"
 
 #: common/eda_shape.cpp:1268
-#, fuzzy
 msgid "Connected Lines"
-msgstr "פריטים מחוברים:"
+msgstr "קווים מחוברים"
 
 #: common/eda_shape.cpp:1276
 msgid "Curve"
@@ -7246,9 +7247,8 @@ msgid "Line Color"
 msgstr "צבע קו"
 
 #: common/eda_shape.cpp:3014
-#, fuzzy
 msgid "Arc angle must not be zero."
-msgstr "זווית הקשת חייבת להיות גדולה מ-0"
+msgstr "זווית הקשת אינה יכולה להיות אפס."
 
 #: common/eda_shape.cpp:3049
 #: eeschema/dialogs/dialog_sheet_properties_base.cpp:217
@@ -7919,7 +7919,7 @@ msgstr "אתחול מאגר Git נכשל: %s"
 
 #: common/git/libgit_backend.cpp:847
 msgid "No repository available to set up remote"
-msgstr "אין מאגר זמין להגדרת remote"
+msgstr "אין מאגר זמין להגדרת מאגר מרוחק"
 
 #: common/git/libgit_backend.cpp:920
 #, c-format
@@ -8102,8 +8102,8 @@ msgid ""
 "Cannot pull with rebase: you have unstaged changes. Please commit or stash "
 "them before pulling."
 msgstr ""
-"לא ניתן לבצע pull עם rebase: יש לך שינויים שלא הוכנסו לאינדקס. בצע commit או "
-"stash לפני משיכה."
+"לא ניתן לבצע משיכה עם rebase: יש לך שינויים שלא הוכנסו לאינדקס. בצע commit "
+"או stash לפני משיכה."
 
 #: common/git/libgit_backend.cpp:1691 common/git/libgit_backend.cpp:1737
 msgid "Another git operation is in progress."
@@ -8240,9 +8240,8 @@ msgid "Failed to acquire git index lock (another operation in progress?): %s"
 msgstr "רכישת נעילת אינדקס git נכשלה (פעולה אחרת מתבצעת?): %s"
 
 #: common/history_lock.cpp:333
-#, fuzzy
 msgid "Cannot re-open history repository without the file lock"
-msgstr "לא ניתן להסיר קובץ פלט זמני"
+msgstr "לא ניתן לפתוח מחדש את מאגר ההיסטוריה ללא נעילת הקובץ"
 
 #: common/hotkey_store.cpp:44
 msgid "Accept Autocomplete"
@@ -8341,7 +8340,7 @@ msgstr "הזיכרון אזל בניסיון לטעון את קובץ ה-DXF, י
 
 #: common/import_gfx/dxf_import_plugin.cpp:1045
 msgid "Feet"
-msgstr "רגליים"
+msgstr "רגל"
 
 #: common/import_gfx/dxf_import_plugin.cpp:1046 common/tool/actions.cpp:1128
 #: eeschema/dialogs/dialog_plot_schematic_base.cpp:165
@@ -8815,7 +8814,7 @@ msgstr "רינדור %s"
 
 #: common/jobs/job_pcb_render.cpp:140
 msgid "Render PCB Job Settings"
-msgstr "הגדרות רינדור מעגל מודפס"
+msgstr "הגדרות משימת רינדור מעגל מודפס"
 
 #: common/jobs/job_pcb_render.cpp:144
 msgid "PCB: Render"
@@ -8973,7 +8972,7 @@ msgstr "הפניות מחלקות רשת"
 
 #: common/layer_id.cpp:86
 msgid "Rule areas"
-msgstr "אזורי כללים"
+msgstr "אזורי כלל"
 
 #: common/layer_id.cpp:87
 msgid "Symbol body outlines"
@@ -9036,11 +9035,11 @@ msgstr "סמלי ללא חיבור"
 
 #: common/layer_id.cpp:101
 msgid "DNP markers"
-msgstr "סמני DNP"
+msgstr "סימוני DNP"
 
 #: common/layer_id.cpp:102
 msgid "Excluded-from-simulation markers"
-msgstr "סמני החרגה מסימולציה"
+msgstr "סימוני החרגה מהדמיה"
 
 #: common/layer_id.cpp:103
 msgid "ERC warnings"
@@ -9131,7 +9130,7 @@ msgstr "תצורות רכיב אחוריות"
 #: eeschema/dialogs/dialog_update_from_pcb_base.cpp:53
 #: pcbnew/dialogs/dialog_global_edit_text_and_graphics_base.cpp:34
 msgid "Reference designators"
-msgstr "סמני ייחוס"
+msgstr "מזהי הפניה"
 
 #: common/layer_id.cpp:129
 msgid "Footprint text"
@@ -9212,7 +9211,7 @@ msgstr "החרגות DRC"
 
 #: common/layer_id.cpp:145
 msgid "DRC marker shadows"
-msgstr "צללי סמני DRC"
+msgstr "צללי סימוני DRC"
 
 #: common/layer_id.cpp:153
 msgid "Grid axes"
@@ -9582,7 +9581,7 @@ msgstr "לא ניתן לנתח שם תצורת רכיב במקטע הסמלים 
 #: common/netlist_reader/legacy_netlist_reader.cpp:139
 #: pcbnew/netlist_reader/legacy_netlist_reader.cpp:140
 msgid "Cannot parse reference designator in symbol section of netlist."
-msgstr "לא ניתן לפענח סמן הפניה במקטע סמל של רשימת הרשתות."
+msgstr "לא ניתן לפענח מזהה הפניה במקטע סמל של רשימת הרשתות."
 
 #: common/netlist_reader/legacy_netlist_reader.cpp:149
 #: pcbnew/netlist_reader/legacy_netlist_reader.cpp:150
@@ -9816,7 +9815,7 @@ msgstr "חילוץ קובץ '%s'."
 msgid ""
 "Refusing to extract file '%s': the archive entry points outside of the "
 "destination directory."
-msgstr ""
+msgstr "מסרב לחלץ את הקובץ '%s': רשומת הארכיון מפנה אל מחוץ לתיקיית היעד."
 
 #: common/project/project_archiver.cpp:177 kicad/pcm/pcm_task_manager.cpp:252
 #: kicad/pcm/pcm_task_manager.cpp:313
@@ -9870,9 +9869,9 @@ msgid "Failed to archive file '%s'."
 msgstr "נכשל בארכוב קובץ '%s'."
 
 #: common/project/project_archiver.cpp:356
-#, fuzzy, c-format
+#, c-format
 msgid "Failed to archive file '%s': %s"
-msgstr "נכשל בארכוב קובץ '%s'."
+msgstr "העברת הקובץ '%s' לארכיון נכשלה: %s"
 
 #: common/project/project_archiver.cpp:384
 #, c-format
@@ -10047,7 +10046,7 @@ msgstr "לא ניתן לפתוח את %s לקריאה."
 
 #: common/richio.cpp:217 common/richio.cpp:315
 msgid "Maximum line length exceeded"
-msgstr "אורך שורה מקסימלי חורג"
+msgstr "חריגה מאורך שורה מקסימלי"
 
 #: common/richio.cpp:280
 msgid "Line length exceeded"
@@ -10059,9 +10058,9 @@ msgid "Cannot flush '%s' to disk: %s"
 msgstr "לא ניתן להעביר את '%s' לאשפה."
 
 #: common/richio.cpp:656
-#, fuzzy, c-format
+#, c-format
 msgid "Cannot close '%s': %s"
-msgstr "לא ניתן לייבא את הסמל '%s': %s"
+msgstr "לא ניתן לסגור את '%s': %s"
 
 #: common/richio.cpp:728
 #, fuzzy, c-format
@@ -10154,13 +10153,13 @@ msgstr "לעזרה, בקר באתר "
 
 #: common/startwizard/startwizard.cpp:187
 msgid "KiCad Setup"
-msgstr "התקנת KiCad"
+msgstr "הגדרת KiCad"
 
 #: common/startwizard/startwizard.cpp:250
 msgid ""
 "Are you sure?  If you cancel KiCad setup, default settings will be chosen "
 "for you."
-msgstr "האם אתה בטוח? אם תבטל את התקנת KiCad, הגדרות ברירת מחדל ייבחרו עבורך."
+msgstr "האם אתה בטוח? אם תבטל את הגדרת KiCad, הגדרות ברירת מחדל ייבחרו עבורך."
 
 #: common/startwizard/startwizard_provider_libraries.cpp:162
 msgid "Symbol library table"
@@ -10341,7 +10340,7 @@ msgstr "שמור את כל השינויים"
 
 #: common/tool/actions.cpp:123
 msgid "Revert"
-msgstr "חזור"
+msgstr "החזר"
 
 #: common/tool/actions.cpp:124
 msgid "Throw away changes"
@@ -10498,7 +10497,7 @@ msgstr "שכפל"
 
 #: common/tool/actions.cpp:396
 msgid "Duplicates the selected item(s)"
-msgstr "שכפל את הפריטים הנבחרים"
+msgstr "משכפל את הפריטים הנבחרים"
 
 #: common/tool/actions.cpp:409
 msgid "Delete selected item(s)"
@@ -10833,7 +10832,7 @@ msgstr "הגדל אופקית"
 
 #: common/tool/actions.cpp:785
 msgid "Zoom in horizontally the plot area"
-msgstr "הגדל אופקית את אזור התרשים"
+msgstr "הגדל אופקית את אזור הגרף"
 
 #: common/tool/actions.cpp:791
 msgid "Zoom Out Horizontally"
@@ -10841,7 +10840,7 @@ msgstr "הקטן אופקית"
 
 #: common/tool/actions.cpp:792
 msgid "Zoom out horizontally the plot area"
-msgstr "הקטן אופקית את אזור התרשים"
+msgstr "הקטן אופקית את אזור הגרף"
 
 #: common/tool/actions.cpp:798
 msgid "Zoom In Vertically"
@@ -10849,7 +10848,7 @@ msgstr "הגדל אנכית"
 
 #: common/tool/actions.cpp:799
 msgid "Zoom in vertically the plot area"
-msgstr "הגדל אנכית את אזור התרשים"
+msgstr "הגדל אנכית את אזור הגרף"
 
 #: common/tool/actions.cpp:805
 msgid "Zoom Out Vertically"
@@ -10857,7 +10856,7 @@ msgstr "הקטן אנכית"
 
 #: common/tool/actions.cpp:806
 msgid "Zoom out vertically the plot area"
-msgstr "הקטן אנכית את אזור התרשים"
+msgstr "הקטן אנכית את אזור הגרף"
 
 #: common/tool/actions.cpp:814 common/widgets/mathplot.cpp:1487
 msgid "Center on Cursor"
@@ -10873,7 +10872,7 @@ msgstr "התמקד באזור בחירה שנוצר על ידי גרירת עכ�
 
 #: common/tool/actions.cpp:831 common/widgets/mathplot.cpp:1480
 msgid "Undo Last Zoom"
-msgstr "בטל זום אחרון"
+msgstr "שחזר זום אחרון"
 
 #: common/tool/actions.cpp:832 common/widgets/mathplot.cpp:1481
 msgid "Return zoom to level prior to last zoom action"
@@ -10881,7 +10880,7 @@ msgstr "חזור לרמת הזום שלפני פעולת הזום האחרונה
 
 #: common/tool/actions.cpp:838 common/widgets/mathplot.cpp:1482
 msgid "Redo Last Zoom"
-msgstr "שחזר זום אחרון"
+msgstr "בצע שוב זום אחרון"
 
 #: common/tool/actions.cpp:839 common/widgets/mathplot.cpp:1483
 msgid "Return zoom to level prior to last zoom undo"
@@ -11025,7 +11024,7 @@ msgstr "הצג סריג רקע בחלון העריכה"
 
 #: common/tool/actions.cpp:1091
 msgid "Enables item-specific grids that override the current grid"
-msgstr "אפשר סריגים ייחודיים לפריט שעוקפים את הסריג הנוכחי"
+msgstr "מאפשר סריגים ייחודיים לפריט שדורסים את הסריג הנוכחי"
 
 #: common/tool/actions.cpp:1099
 msgid "Edit grid definitions"
@@ -11134,7 +11133,7 @@ msgstr "הצג חלון פרויקט"
 
 #: common/tool/actions.cpp:1271
 msgid "Show 3D viewer window"
-msgstr "הצג חלון כלי צפייה תלת-ממד"
+msgstr "הצג חלון תצוגת תלת-ממד"
 
 #: common/tool/actions.cpp:1277 eeschema/symbol_viewer_frame.cpp:107
 #: eeschema/symbol_viewer_frame.cpp:1072
@@ -11267,7 +11266,7 @@ msgstr "רשימת קיצורי מקשים..."
 
 #: common/tool/actions.cpp:1414
 msgid "Displays current hotkeys table and corresponding commands"
-msgstr "הצג טבלת קיצורי מקשים נוכחית ופקודות מתאימות"
+msgstr "מציג את טבלת קיצורי המקשים הנוכחית והפקודות המתאימות"
 
 #: common/tool/actions.cpp:1420
 msgid "Get Involved"
@@ -11357,7 +11356,7 @@ msgid ""
 "Could not launch the default browser.\n"
 "For information on how to help the KiCad project, visit %s"
 msgstr ""
-"לא ניתן להפעיל את הדפדפן. \n"
+"לא ניתן להפעיל את דפדפן ברירת המחדל.\n"
 "למידע על אופן הסיוע לפרויקט KiCad, בקר באתר %s"
 
 #: common/tool/common_control.cpp:390
@@ -11461,7 +11460,7 @@ msgstr ", או "
 #: common/validators.cpp:355
 #, c-format
 msgid "The reference designator cannot contain %s character(s)."
-msgstr "סמן ההפניה לא יכול להכיל תווי %s."
+msgstr "מזהה ההפניה לא יכול להכיל תווי %s."
 
 #: common/validators.cpp:359
 #, c-format
@@ -11495,7 +11494,7 @@ msgstr "השדה לא יכול להכיל תווי %s."
 
 #: common/validators.cpp:389
 msgid "The reference designator cannot contain text variable references"
-msgstr "סמן ההפניה לא יכול להכיל הפניות למשתני טקסט"
+msgstr "מזהה ההפניה לא יכול להכיל הפניות למשתני טקסט"
 
 #: common/validators.cpp:393
 #: eeschema/dialogs/dialog_lib_symbol_properties.cpp:453
@@ -12186,7 +12185,7 @@ msgstr "קובץ מקשי קיצור"
 
 #: common/wildcards_and_files_ext.cpp:599
 msgid "KiCad jobset files"
-msgstr "קבצי ערכת עבודה של KiCad"
+msgstr "קבצי ערכת משימות של KiCad"
 
 #: cvpcb/auto_associate.cpp:108
 #, c-format
@@ -12525,7 +12524,7 @@ msgstr "בחר את הסמל הבא שלא הוקצה"
 
 #: cvpcb/tools/cvpcb_actions.cpp:99
 msgid "Select next symbol with no footprint assignment"
-msgstr "בחר סמל הבא ללא הקצאת תצורת רכיב"
+msgstr "בחר את הסמל הבא ללא הקצאת תצורת רכיב"
 
 #: cvpcb/tools/cvpcb_actions.cpp:107
 msgid "Select Previous Unassigned Symbol"
@@ -12670,8 +12669,7 @@ msgstr "כניסת חוט לאפיק לא מחוברת"
 msgid ""
 "Hierarchical label '%s' in root sheet cannot be connected to non-existent "
 "parent sheet"
-msgstr ""
-"תווית היררכית '%s' בגיליון הראשי לא ניתנת לחיבור לגיליון הורה שאינו קיים"
+msgstr "תווית היררכית '%s' בגיליון השורש לא ניתנת לחיבור לגיליון אב שאינו קיים"
 
 #: eeschema/connection_graph.cpp:4826
 #, c-format
@@ -12681,12 +12679,12 @@ msgstr "פין גיליון %s ללא תווית היררכית תואמת בת�
 #: eeschema/connection_graph.cpp:4843
 #, c-format
 msgid "Hierarchical label %s has no matching sheet pin in the parent sheet"
-msgstr "תווית היררכית %s ללא פין גיליון תואם בגיליון ההורה"
+msgstr "תווית היררכית %s ללא פין גיליון תואם בגיליון האב"
 
 #: eeschema/cross-probing.cpp:167
 #, c-format
 msgid "%s pin %s found"
-msgstr "פין %s של %s נמצא"
+msgstr "ב-%s נמצא פין %s"
 
 #: eeschema/cross-probing.cpp:169
 #, c-format
@@ -12743,7 +12741,7 @@ msgstr "בחירה"
 
 #: eeschema/dialogs/dialog_annotate_base.cpp:52
 msgid "Recurse into subsheets"
-msgstr "כלול גיליונות משנה"
+msgstr "כלול תתי-גיליונות"
 
 #: eeschema/dialogs/dialog_annotate_base.cpp:60
 #: eeschema/dialogs/panel_eeschema_annotation_options_base.cpp:49
@@ -13001,13 +12999,12 @@ msgstr ""
 "# 2. שימוש\n"
 "\n"
 "בחר סקריפט מחולל ברשימת **סקריפטים ליצירת BOM**. פרטים על המחולל שנבחר "
-"מוצגים בצד\n"
-"ימין של תיבת הדו-שיח.\n"
+"מוצגים בצד ימין של תיבת הדו-שיח.\n"
 "\n"
 "לחיצה על כפתור **צור** יוצרת קובץ BOM עם המחולל שנבחר.\n"
 "\n"
-"הגדרות ברירת המחדל מציגות מספר אפשרויות סקריפטים למחוללים, אם כי כמה "
-"סקריפטים נוספים מותקנים עם KiCad וניתן להוסיפם לרשימה באמצעות כפתור **+**.\n"
+"הגדרות ברירת המחדל כוללות מספר אפשרויות של סקריפטי מחולל, אם כי סקריפטים "
+"נוספים מותקנים עם KiCad וניתן להוסיפם לרשימה באמצעות כפתור **+**.\n"
 "\n"
 "**הערה:** ב-Windows, ישנה אפשרות נוספת **הצג חלון מסוף**. כאשר אפשרות זו "
 "אינה מסומנת, מחוללי BOM פועלים בחלון מסוף מוסתר וכל הפלט מנותב ומודפס בתיבת "
@@ -13015,18 +13012,19 @@ msgstr ""
 "\n"
 "# 3. מחוללים מותאמים אישית ושורות פקודה\n"
 "\n"
-"באופן פנימי, KiCad יוצר קובץ רשימת רשתות ביניים בפורמט XML המכיל מידע על כל "
-"הרכיבים בתכנון. סקריפט מחולל BOM ממיר את קובץ רשימת הרשתות לפורמט הפלט "
-"הרצוי. KiCad מריץ את סקריפטי מחולל ה-BOM בהתאם לשורת הפקודה שהוזנה בתחתית "
-"תיבת הדו-שיח של ה-BOM.\n"
+"באופן פנימי, KiCad יוצר קובץ ביניים של רשימת רשתות בפורמט XML המכיל מידע על "
+"כל הרכיבים בתכנון. סקריפט מחולל BOM ממיר את קובץ הביניים של רשימת הרשתות "
+"לפורמט הפלט הרצוי. KiCad מריץ את סקריפטי מחולל ה-BOM בהתאם לשורת הפקודה "
+"שהוזנה בתחתית תיבת הדו-שיח של ה-BOM.\n"
 "\n"
 "פורמט שורת הפקודה מקבל פרמטרים לשמות קבצים. כל פרמטר עיצוב מוחלף בנתיב או שם "
 "קובץ ספציפיים לפרויקט. פרמטרי העיצוב הנתמכים הם:\n"
 "\n"
-" * `%I`: נתיב מוחלט ושם קובץ של קובץ רשימת הרשתות, שהוא הקלט למחולל ה-BOM\n"
-" * `%O`: נתיב מוחלט ושם קובץ של קובץ ה-BOM (ללא סיומת קובץ)\n"
-" * `%B`: שם קובץ בסיסי של קובץ ה-BOM (ללא סיומת קובץ)\n"
-" * `%P`: נתיב מוחלט של תיקיית הפרויקט, ללא לוכסן נגרר\n"
+" * `%I`: נתיב מוחלט ושם קובץ של קובץ הביניים של רשימת הרשתות, שהוא הקלט "
+"למחולל ה-BOM\n"
+" * `%O`: נתיב מוחלט ושם קובץ של קובץ הפלט של ה-BOM (ללא סיומת קובץ)\n"
+" * `%B`: שם הקובץ הבסיסי של קובץ הפלט של ה-BOM (ללא סיומת קובץ)\n"
+" * `%P`: נתיב מוחלט של תיקיית הפרויקט, ללא לוכסן בסוף\n"
 "\n"
 "**הערה:** פרמטר קובץ הפלט `%O` אינו כולל סיומת קובץ. KiCad ינסה להוסיף סיומת "
 "מתאימה לשורת הפקודה באופן אוטומטי, אך ייתכן שיהיה צורך להוסיף סיומת ידנית.\n"
@@ -13034,32 +13032,31 @@ msgstr ""
 "Python הוא הכלי המומלץ לסקריפטים של מחולל BOM, אך ניתן להשתמש גם בכלים "
 "אחרים.\n"
 "\n"
-"## דוגמאות שורת פקודה לסקריפטי Python\n"
+"## דוגמאות לשורות פקודה עבור סקריפטי Python\n"
 "\n"
-"פורמט שורת הפקודה לסקריפט Python הוא מהצורה:\n"
+"פורמט שורת הפקודה עבור סקריפט Python הוא:\n"
 "\n"
 "```\n"
-"python <שם קובץ סקריפט> <שם קובץ קלט> <שם קובץ פלט>\n"
+"python <script file name> <input filename> <output filename>\n"
 "```\n"
 "\n"
-"ב-Windows, אם סקריפט המחולל הרצוי ל-BOM בפורמט CSV הוא\n"
-"`C:\\Users\\username\\kicad\\my_python_script.py`, שורת הפקודה תהיה:\n"
+"ב-Windows, אם סקריפט המחולל הרצוי ל-BOM בפורמט CSV הוא `C:\\Users\\u"
+"sername\\kicad\\my_python_script.py`, שורת הפקודה תהיה:\n"
 "\n"
 "```\n"
 "python.exe C:\\Users\\username\\kicad\\my_python_script.py \"%I\" "
 "\"%O.csv\"\n"
 "```\n"
 "\n"
-"ב-Linux, אם סקריפט המחולל הרצוי ל-BOM בפורמט CSV הוא\n"
-"`/home/username/kicad/my_python_script.py`, שורת הפקודה תהיה:\n"
+"ב-Linux, אם סקריפט המחולל הרצוי ל-BOM בפורמט CSV הוא `/home/username/kicad/"
+"my_python_script.py`, שורת הפקודה תהיה:\n"
 "\n"
 "```\n"
 "python /home/username/kicad/my_python_script.py \"%I\" \"%O.csv\"\n"
 "```\n"
 "\n"
-"מומלץ להשתמש במירכאות כפולות (`\"`) סביב הארגומנטים במקרה ששמות הקבצים "
-"מכילים רווחים\n"
-"או תווים מיוחדים.\n"
+"מומלץ להשתמש במירכאות כפולות (`\"`) סביב הארגומנטים למקרה ששמות הקבצים "
+"מכילים רווחים או תווים מיוחדים.\n"
 
 #: eeschema/dialogs/dialog_change_symbols.cpp:56
 msgid "Change all symbols in schematic"
@@ -13072,7 +13069,7 @@ msgstr "שנה סמלים"
 
 #: eeschema/dialogs/dialog_change_symbols.cpp:60
 msgid "Change symbols matching reference designator:"
-msgstr "שנה סמלים התואמים לסמן הפניה:"
+msgstr "שנה סמלים התואמים למזהה הפניה:"
 
 #: eeschema/dialogs/dialog_change_symbols.cpp:61
 msgid "Change symbols matching value:"
@@ -13200,7 +13197,7 @@ msgstr "עדכן סמלים נבחרים"
 
 #: eeschema/dialogs/dialog_change_symbols_base.cpp:34
 msgid "Update symbols matching reference designator:"
-msgstr "עדכן סמלים התואמים לסמן הפניה:"
+msgstr "עדכן סמלים התואמים למזהה הפניה:"
 
 #: eeschema/dialogs/dialog_change_symbols_base.cpp:40
 msgid "Update symbols matching value:"
@@ -13448,7 +13445,7 @@ msgstr "הסכימה לא ממוספרת במלואה. תוצאות ה-ERC יה�
 
 #: eeschema/dialogs/dialog_erc.cpp:243 pcbnew/dialogs/dialog_drc.cpp:325
 msgid "Cross-probe Selected Items"
-msgstr "איתור הדדי של פריטים נבחרים"
+msgstr "הצלבה של פריטים נבחרים"
 
 #: eeschema/dialogs/dialog_erc.cpp:244
 msgid "Highlight corresponding items on canvas when selected in the ERC list"
@@ -13456,11 +13453,11 @@ msgstr "הדגש פריטים מתאימים על הקנבס כאשר נבחרי
 
 #: eeschema/dialogs/dialog_erc.cpp:248 pcbnew/dialogs/dialog_drc.cpp:330
 msgid "Center on Cross-probe"
-msgstr "מרכז באיתור הדדי"
+msgstr "מרכז בהצלבה"
 
 #: eeschema/dialogs/dialog_erc.cpp:249 pcbnew/dialogs/dialog_drc.cpp:331
 msgid "When cross-probing, scroll the canvas so that the item is visible"
-msgstr "בעת איתור הדדי, גלול את הקנבס כך שהפריט יהיה גלוי"
+msgstr "בעת הצלבה, גלול את הקנבס כך שהפריט יהיה גלוי"
 
 #: eeschema/dialogs/dialog_erc.cpp:253
 msgid "Show all errors"
@@ -13468,7 +13465,7 @@ msgstr "הצג את כל השגיאות"
 
 #: eeschema/dialogs/dialog_erc.cpp:254
 msgid "Show duplicate ERC markers on all applicable pins"
-msgstr "הצג סמני ERC כפולים על כל הפינים הרלוונטיים"
+msgstr "הצג סימוני ERC כפולים על כל הפינים הרלוונטיים"
 
 #: eeschema/dialogs/dialog_erc.cpp:428 pcbnew/dialogs/dialog_drc.cpp:1317
 msgid "Delete exclusions too?"
@@ -13478,7 +13475,7 @@ msgstr "למחוק גם החרגות?"
 #: pcbnew/dialogs/dialog_drc.cpp:1317 pcbnew/dialogs/dialog_drc_base.cpp:233
 #: pcbnew/dialogs/dialog_footprint_checker_base.cpp:80
 msgid "Delete All Markers"
-msgstr "מחק את כל הסמנים"
+msgstr "מחק את כל הסימונים"
 
 #: eeschema/dialogs/dialog_erc.cpp:430 pcbnew/dialogs/dialog_drc.cpp:1319
 msgid "Errors and Warnings Only"
@@ -13686,7 +13683,7 @@ msgstr "החרגות"
 #: pcbnew/dialogs/dialog_drc_base.cpp:230
 #: pcbnew/dialogs/dialog_footprint_checker_base.cpp:77
 msgid "Delete Marker"
-msgstr "מחק סמן"
+msgstr "מחק סימון"
 
 #: eeschema/dialogs/dialog_erc_base.h:106 eeschema/tools/sch_actions.cpp:50
 msgid "Electrical Rules Checker"
@@ -13694,7 +13691,7 @@ msgstr "בודק כללי חשמל"
 
 #: eeschema/dialogs/dialog_erc_job_config.cpp:23
 msgid "ERC Job Settings"
-msgstr "הגדרות עבודת ERC"
+msgstr "הגדרות משימת ERC"
 
 #: eeschema/dialogs/dialog_export_netlist.cpp:272
 msgid "Export netlist in KiCad format"
@@ -14043,7 +14040,7 @@ msgstr "משותף לכל היחידות"
 #: eeschema/dialogs/dialog_field_properties_base.cpp:291
 #: eeschema/dialogs/dialog_text_properties_base.cpp:333
 msgid "Common to all body styles"
-msgstr "משותף לכל צורות הסמל"
+msgstr "משותף לכל סגנונות הגוף"
 
 #: eeschema/dialogs/dialog_field_properties_base.h:104
 msgid "Text Item Properties"
@@ -14097,7 +14094,7 @@ msgstr "לפי שם שדה:"
 #: eeschema/dialogs/dialog_global_edit_text_and_graphics_base.cpp:99
 #: pcbnew/dialogs/dialog_global_edit_text_and_graphics_base.cpp:98
 msgid "By parent reference designator:"
-msgstr "לפי סמן הפניה של הורה:"
+msgstr "לפי מזהה הפניה של הורה:"
 
 #: eeschema/dialogs/dialog_global_edit_text_and_graphics_base.cpp:107
 msgid "By parent symbol library id:"
@@ -14113,7 +14110,7 @@ msgstr "סמלים שאינם סמלי הספקה"
 
 #: eeschema/dialogs/dialog_global_edit_text_and_graphics_base.cpp:116
 msgid "Power symbols"
-msgstr "סמלי הספק"
+msgstr "סמלי הספקה"
 
 #: eeschema/dialogs/dialog_global_edit_text_and_graphics_base.cpp:128
 msgid "By net:"
@@ -14286,7 +14283,7 @@ msgstr "0 סמלים נבחרו"
 
 #: eeschema/dialogs/dialog_increment_annotations_base.cpp:28
 msgid "Start reference designator:"
-msgstr "סמן הפניה התחלתי:"
+msgstr "מזהה הפניה התחלתי:"
 
 #: eeschema/dialogs/dialog_increment_annotations_base.cpp:30
 #: eeschema/dialogs/dialog_lib_new_symbol_base.cpp:44
@@ -14636,7 +14633,7 @@ msgstr "יחידה"
 #: eeschema/sch_item.cpp:904 eeschema/sch_symbol.cpp:4019
 #: eeschema/tools/sch_edit_tool.cpp:148
 msgid "Body Style"
-msgstr "צורת סמל"
+msgstr "סגנון גוף"
 
 #: eeschema/dialogs/dialog_lib_edit_pin_table.cpp:344
 #, c-format
@@ -14740,7 +14737,7 @@ msgstr "סנן לפי יחידה:"
 
 #: eeschema/dialogs/dialog_lib_edit_pin_table_base.cpp:178
 msgid "Filter by body style:"
-msgstr "סנן לפי צורת סמל:"
+msgstr "סנן לפי סגנון גוף:"
 
 #: eeschema/dialogs/dialog_lib_edit_pin_table_base.cpp:186
 msgid "Filter by selection"
@@ -14988,7 +14985,7 @@ msgstr "גזור מסמל קיים:"
 
 #: eeschema/dialogs/dialog_lib_new_symbol_base.cpp:58
 msgid "Default reference designator:"
-msgstr "סמן הפניה ברירת מחדל:"
+msgstr "מזהה הפניה ברירת מחדל:"
 
 #: eeschema/dialogs/dialog_lib_new_symbol_base.cpp:62
 msgid "U"
@@ -15013,7 +15010,7 @@ msgstr ""
 
 #: eeschema/dialogs/dialog_lib_new_symbol_base.cpp:83
 msgid "Create symbol with alternate body style (De Morgan)"
-msgstr "צור סמל עם צורת סמל חלופית (De Morgan)"
+msgstr "צור סמל עם סגנון גוף חלופי (De Morgan)"
 
 #: eeschema/dialogs/dialog_lib_new_symbol_base.cpp:86
 msgid "Create symbol as power symbol"
@@ -15103,7 +15100,7 @@ msgstr "סגנונות גוף מותאמים אישית חייבים לכלול 
 
 #: eeschema/dialogs/dialog_lib_symbol_properties.cpp:563
 msgid "Delete extra body styles from symbol?"
-msgstr "למחוק צורות סמל עודפות מהסמל?"
+msgstr "למחוק סגנונות גוף עודפים מהסמל?"
 
 #: eeschema/dialogs/dialog_lib_symbol_properties.cpp:587
 #: eeschema/symbol_editor/symbol_editor.cpp:366
@@ -15324,23 +15321,23 @@ msgstr "שמות תצוגה ליחידות (אופציונלי):"
 #: eeschema/dialogs/dialog_lib_symbol_properties_base.cpp:351
 #: eeschema/lib_symbol.cpp:2830
 msgid "Body Styles"
-msgstr "צורות סמל"
+msgstr "סגנונות גוף"
 
 #: eeschema/dialogs/dialog_lib_symbol_properties_base.cpp:353
 msgid "Single body style"
-msgstr "צורת סמל יחידה"
+msgstr "סגנון גוף יחיד"
 
 #: eeschema/dialogs/dialog_lib_symbol_properties_base.cpp:359
 msgid "‘Standard’ and ‘Alternate’ De Morgan body styles"
-msgstr "צורות סמל 'רגיל' ו-'חלופי' De Morgan"
+msgstr "סגנונות גוף 'רגיל' ו-'חלופי' De Morgan"
 
 #: eeschema/dialogs/dialog_lib_symbol_properties_base.cpp:365
 msgid "Custom body styles:"
-msgstr "צורות סמל מותאמות אישית:"
+msgstr "סגנונות גוף מותאמים אישית:"
 
 #: eeschema/dialogs/dialog_lib_symbol_properties_base.cpp:436
 msgid "Units && Body Styles"
-msgstr "יחידות && צורות סמל"
+msgstr "יחידות && סגנונות גוף"
 
 #: eeschema/dialogs/dialog_lib_symbol_properties_base.cpp:444
 msgid "Footprint filters:"
@@ -15354,7 +15351,7 @@ msgid ""
 msgstr ""
 "רשימת שמות תצורות רכיב שניתן להשתמש בהם עבור סמל זה.\n"
 "שמות תצורות רכיב יכולים להשתמש בתווים כלליים כמו sm* כדי לאפשר את כל שמות "
-"הפוטפרינטים שמתחילים ב-sm."
+"תצורות הרכיב שמתחילים ב-sm."
 
 #: eeschema/dialogs/dialog_lib_symbol_properties_base.cpp:457
 msgid "Add footprint filter"
@@ -15387,7 +15384,7 @@ msgstr ""
 
 #: eeschema/dialogs/dialog_lib_symbol_properties_base.cpp:500
 msgid "Explicit jumper pin groups:"
-msgstr "קבוצות פינים מגושרים מפורשות:"
+msgstr "קבוצות פיני מגשר מפורשות:"
 
 #: eeschema/dialogs/dialog_lib_symbol_properties_base.cpp:555
 msgid "Pin Connections"
@@ -15605,12 +15602,11 @@ msgid "Plot Current Page"
 msgstr "שרטט את העמוד הנוכחי"
 
 #: eeschema/dialogs/dialog_plot_schematic.cpp:90
-#, fuzzy
 msgid ""
 "Target file for the plot. Can be absolute or relative to the schematic main "
 "file location."
 msgstr ""
-"תיקיית יעד לקבצי שרטוט. יכולה להיות מוחלטת או יחסית למיקום קובץ הסכימה הראשי."
+"קובץ היעד לשרטוט. יכול להיות נתיב מוחלט או יחסי למיקום קובץ הסכימה הראשי."
 
 #: eeschema/dialogs/dialog_plot_schematic.cpp:211
 #: pcbnew/dialogs/dialog_gen_footprint_position.cpp:224
@@ -15663,7 +15659,7 @@ msgstr ""
 #: pcbnew/dialogs/dialog_gen_footprint_position_file_base.cpp:26
 #: pcbnew/dialogs/dialog_plot_base.cpp:50
 msgid "Design variant:"
-msgstr "גרסת עיצוב:"
+msgstr "וריאנט עיצוב:"
 
 #: eeschema/dialogs/dialog_plot_schematic_base.cpp:54
 #: pcbnew/dialogs/dialog_gendrill_base.cpp:110
@@ -15952,7 +15948,7 @@ msgid ""
 msgstr ""
 "סכימה זו נוצרה באמצעות ספריות סמלים ישנות יותר שעלולות לשבור את הסכימה. "
 "ייתכן שחלק מהסמלים צריכים להיות מקושרים לשם סמל אחר. ייתכן שחלק מהסמלים "
-"צריכים להיות \"מחולצים\" (מועתקים ומשונים בשם) לספרייה חדשה.\n"
+"צריכים להיות \"מחולצים\" (מועתקים ומקבלים שם חדש) לספרייה חדשה.\n"
 "\n"
 "השינויים הבאים מומלצים לעדכון הפרויקט."
 
@@ -16075,7 +16071,7 @@ msgstr "חפש בבחירה הנוכחית &בלבד"
 
 #: eeschema/dialogs/dialog_sch_find_base.cpp:105
 msgid "Replace matches in reference designators"
-msgstr "החלף התאמות בסמני ייחוס"
+msgstr "החלף התאמות במזהי הפניה"
 
 #: eeschema/dialogs/dialog_sch_find_base.cpp:110
 #: pcbnew/dialogs/dialog_find_base.cpp:88
@@ -16124,7 +16120,7 @@ msgstr "העדפות עיצוב"
 
 #: eeschema/dialogs/dialog_sch_import_settings_base.cpp:51
 msgid "Annotation preferences"
-msgstr "העדפות סימון"
+msgstr "העדפות מספור"
 
 #: eeschema/dialogs/dialog_sch_import_settings_base.cpp:54
 msgid "Field name templates"
@@ -16162,7 +16158,7 @@ msgstr "משתני טקסט"
 
 #: eeschema/dialogs/dialog_schematic_setup.cpp:46
 msgid "Schematic Setup"
-msgstr "הגדרת סכימה"
+msgstr "הגדרות סכימה"
 
 #: eeschema/dialogs/dialog_schematic_setup.cpp:47
 msgid "Import Settings from Another Project..."
@@ -16321,9 +16317,8 @@ msgid "%s Properties"
 msgstr "מאפייני %s"
 
 #: eeschema/dialogs/dialog_sheet_pin_properties.cpp:133
-#, fuzzy
 msgid "Sheet pin name can not be empty."
-msgstr "שם הפין אינו יכול להיות ריק."
+msgstr "שם פין גיליון אינו יכול להיות ריק."
 
 #: eeschema/dialogs/dialog_sheet_pin_properties.cpp:166
 msgid "Edit Sheet Pin Properties"
@@ -17118,15 +17113,15 @@ msgstr ""
 
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:985
 msgid "Include 'Exclude from BOM' Symbols"
-msgstr "כלול סמלים מסומנים 'לא לכלול ב-BOM'"
+msgstr "כלול סמלים מסומנים 'החרג מ-BOM'"
 
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:986
 msgid ""
 "Show symbols marked 'Exclude from BOM' in the table.  Symbols marked "
 "'Exclude from BOM' are never included on export."
 msgstr ""
-"הצג סמלים המסומנים 'לא לכלול ב-BOM' בטבלה. סמלים המסומנים 'לא לכלול ב-BOM' "
-"לעולם אינם נכללים בייצוא."
+"הצג סמלים המסומנים 'החרג מ-BOM' בטבלה. סמלים המסומנים 'החרג מ-BOM' לעולם "
+"אינם נכללים בייצוא."
 
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:994
 msgid "Highlight corresponding item on canvas when it is selected in the table"
@@ -17212,50 +17207,50 @@ msgstr ""
 
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:2824
 msgid "Cannot delete the default variant."
-msgstr "לא ניתן למחוק את גרסת ברירת המחדל."
+msgstr "לא ניתן למחוק את וריאנט ברירת המחדל."
 
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:2871
 msgid "Cannot rename the default variant."
-msgstr "לא ניתן לשנות את שם גרסת ברירת המחדל."
+msgstr "לא ניתן לשנות את שם וריאנט ברירת המחדל."
 
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:2878
 msgid "Enter new variant name:"
-msgstr "הזן שם גרסה חדש:"
+msgstr "הזן שם וריאנט חדש:"
 
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:2878
 msgid "Rename Design Variant"
-msgstr "שנה שם גרסת עיצוב"
+msgstr "שנה שם וריאנט עיצוב"
 
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:2889
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:2963
 #: eeschema/toolbars_sch_editor.cpp:433
 msgid "Variant name cannot be empty."
-msgstr "שם הגרסה לא יכול להיות ריק."
+msgstr "שם הווריאנט לא יכול להיות ריק."
 
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:2896
 #: eeschema/toolbars_sch_editor.cpp:440
 #, c-format
 msgid "'%s' is a reserved variant name."
-msgstr "'%s' הוא שם גרסה שמור."
+msgstr "'%s' הוא שם וריאנט שמור."
 
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:2912
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:2970
 #: eeschema/toolbars_sch_editor.cpp:451
 #, c-format
 msgid "Variant '%s' already exists."
-msgstr "הגרסה '%s' כבר קיימת."
+msgstr "הווריאנט '%s' כבר קיים."
 
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:2945
 msgid "Cannot copy the default variant."
-msgstr "לא ניתן להעתיק את גרסת ברירת המחדל."
+msgstr "לא ניתן להעתיק את וריאנט ברירת המחדל."
 
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:2952
 msgid "Enter name for the copied variant:"
-msgstr "הזן שם לגרסה המועתקת:"
+msgstr "הזן שם לווריאנט המועתק:"
 
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:2952
 msgid "Copy Design Variant"
-msgstr "העתק גרסת עיצוב"
+msgstr "העתק וריאנט עיצוב"
 
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:3000
 msgid "Cannot edit the default variant description."
@@ -17285,7 +17280,7 @@ msgstr "הגדרות תצוגה מראש:"
 
 #: eeschema/dialogs/dialog_symbol_fields_table_base.cpp:137
 msgid "Schematic variants:"
-msgstr "גרסאות סכימה:"
+msgstr "וריאנטים של סכימה:"
 
 #: eeschema/dialogs/dialog_symbol_fields_table_base.cpp:210
 msgid "Entire Project"
@@ -17364,7 +17359,7 @@ msgstr "הקצאה חלופית"
 
 #: eeschema/dialogs/dialog_symbol_properties.cpp:411
 msgid " Design Variant"
-msgstr " גרסת עיצוב"
+msgstr " וריאנט עיצוב"
 
 #: eeschema/dialogs/dialog_symbol_properties.cpp:512
 #: eeschema/lib_symbol.cpp:495 eeschema/symbol_editor/symbol_edit_frame.h:47
@@ -17505,10 +17500,10 @@ msgid ""
 msgstr ""
 "סכימה זו משתמשת כעת בשיטת חיפוש רשימת סמלים של פרויקט לטעינת סמלי ספרייה. "
 "KiCad תנסה למפות את הסמלים הקיימים כדי להשתמש בטבלת ספריית הסמלים החדשה. "
-"מיפוי מחדש ישנה חלק מקבצי הפרויקט וייתכן שהסכמים לא יהיו תואמים לגרסאות "
-"ישנות יותר של KiCad. כל הקבצים שישתנו יגובו לתיקיית \"הצלה-גיבוי\" בתיקיית "
-"הפרויקט אם תצטרך לבטל שינויים כלשהם. אם תבחר לדלג על שלב זה, תהיה אחראי "
-"למיפוי מחדש של הסמלים באופן ידני."
+"מיפוי מחדש ישנה חלק מקבצי הפרויקט וייתכן שהסכימות לא יהיו תואמות לגרסאות "
+"ישנות יותר של KiCad. כל הקבצים שישתנו יגובו לתיקיית \"rescue-backup\" "
+"בתיקיית הפרויקט אם תצטרך לבטל שינויים כלשהם. אם תבחר לדלג על שלב זה, תהיה "
+"אחראי למיפוי מחדש של הסמלים באופן ידני."
 
 #: eeschema/dialogs/dialog_symbol_remap.cpp:217
 #, c-format
@@ -17736,7 +17731,7 @@ msgstr "עדכן סכימה"
 #: pcbnew/dialogs/dialog_update_pcb_base.cpp:27
 msgid ""
 "Re-link footprints to schematic symbols based on their reference designators"
-msgstr "קשר מחדש תצורות רכיב לסמלי סכימה על בסיס סמני ההפניה שלהם"
+msgstr "קשר מחדש תצורות רכיב לסמלי סכימה על בסיס מזהי ההפניה שלהם"
 
 #: eeschema/dialogs/dialog_update_from_pcb_base.cpp:33
 #: pcbnew/dialogs/dialog_update_pcb_base.cpp:28
@@ -17746,7 +17741,7 @@ msgid ""
 "their reference designators."
 msgstr ""
 "בדרך כלל תצורות רכיב מקושרות לסמלים שלהן באמצעות מזהים ייחודיים. בחר באפשרות "
-"זו רק אם ברצונך לאפס את קישורי תצורות הרכיב על בסיס סמני ההפניה שלהם."
+"זו רק אם ברצונך לאפס את קישורי תצורות הרכיב על בסיס מזהי ההפניה שלהם."
 
 #: eeschema/dialogs/dialog_update_from_pcb_base.cpp:55
 msgid "Update references of symbols that have been changed in the PCB editor."
@@ -18057,7 +18052,7 @@ msgstr "(ניתן לערוך את צבע הבחירה בעמוד \"צבעים\")
 
 #: eeschema/dialogs/panel_eeschema_display_options_base.cpp:192
 msgid "Net collision marker width:"
-msgstr "רוחב סמן התנגשות רשת:"
+msgstr "רוחב סימון התנגשות רשת:"
 
 #: eeschema/dialogs/panel_eeschema_display_options_base.cpp:200
 msgid "Highlight thickness:"
@@ -18668,7 +18663,7 @@ msgstr "הצג סוג &חשמלי של פין"
 
 #: eeschema/dialogs/panel_sym_display_options_base.cpp:45
 msgid "Show pin &alternate mode indicator icons"
-msgstr "הצג סמלי מצב &חלופי של פינים"
+msgstr "הצג סמלוני מצב &חלופי של פינים"
 
 #: eeschema/dialogs/panel_sym_editing_options_base.cpp:36
 msgid "&Default line width:"
@@ -18761,7 +18756,7 @@ msgid ""
 "modified."
 msgstr ""
 "בוצעו שינויים בספריית סמלים אחת או יותר.\n"
-"יש לשמור או לבטל שינויים לפני שניתן לשנות את טבלת ספריות הסמלים."
+"יש לשמור או להשליך שינויים לפני שניתן לשנות את טבלת ספריות הסמלים."
 
 #: eeschema/dialogs/panel_sym_lib_table.cpp:1061
 msgid "Symbol Libraries"
@@ -18832,7 +18827,7 @@ msgstr "שורש"
 
 #: eeschema/eeschema_jobs_handler.cpp:138 pcbnew/pcbnew_jobs_handler.cpp:299
 msgid "Plotting to HPGL is no longer supported as of KiCad 10.0."
-msgstr "הפקת פלט ל-HPGL אינה נתמכת עוד החל מ-KiCad 10.0."
+msgstr "שרטוט ל-HPGL אינו נתמך עוד החל מ-KiCad 10.0."
 
 #: eeschema/eeschema_jobs_handler.cpp:210
 msgid "Failed to load schematic\n"
@@ -18866,7 +18861,7 @@ msgstr "יצירת תיקיית פלט נכשלה\n"
 msgid ""
 "Warning: schematic has annotation errors, please use the schematic editor to "
 "fix them\n"
-msgstr "אזהרה: לסכימה יש שגיאות סימון, אנא השתמש בעורך הסכימה לתיקונן\n"
+msgstr "אזהרה: לסכימה יש שגיאות מספור, אנא השתמש בעורך הסכימה לתיקונן\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:455
 #: eeschema/eeschema_jobs_handler.cpp:582
@@ -19438,7 +19433,7 @@ msgstr "ליחידות של אותו סמל יש ערכים שונים"
 
 #: eeschema/erc/erc_item.cpp:239
 msgid "Duplicate reference designators"
-msgstr "סמני ייחוס כפולים"
+msgstr "מזהי הפניה כפולים"
 
 #: eeschema/erc/erc_item.cpp:243
 msgid "Bus Entry needed"
@@ -19744,9 +19739,8 @@ msgstr "לא נבחר קובץ!"
 
 #: eeschema/import_gfx/dialog_import_gfx_sch.cpp:181
 #: pcbnew/import_gfx/dialog_import_graphics.cpp:186
-#, fuzzy
 msgid "Import scale must be a positive number."
-msgstr "קנה המידה חייב להיות מספר חיובי."
+msgstr "קנה המידה של הייבוא חייב להיות מספר חיובי."
 
 #: eeschema/import_gfx/dialog_import_gfx_sch.cpp:217
 #: pcbnew/import_gfx/dialog_import_graphics.cpp:234
@@ -19776,7 +19770,7 @@ msgstr "מיקום אינטראקטיבי"
 
 #: eeschema/import_gfx/dialog_import_gfx_sch_base.cpp:55
 msgid "At"
-msgstr "ב"
+msgstr "במיקום"
 
 #: eeschema/import_gfx/dialog_import_gfx_sch_base.cpp:74
 #: pcbnew/import_gfx/dialog_import_graphics_base.cpp:115
@@ -19916,19 +19910,19 @@ msgstr "הגדרות הצגת מספרי פינים שונות."
 
 #: eeschema/lib_symbol.cpp:2490
 msgid "Exclude from simulation settings differ."
-msgstr "הגדרות אי-הכללה מהדמיה שונות."
+msgstr "הגדרות החרגה מהדמיה שונות."
 
 #: eeschema/lib_symbol.cpp:2499
 msgid "Exclude from bill of materials settings differ."
-msgstr "הגדרות אי-הכללה מרשימת חומרים שונות."
+msgstr "הגדרות החרגה מרשימת חומרים שונות."
 
 #: eeschema/lib_symbol.cpp:2508
 msgid "Exclude from board settings differ."
-msgstr "הגדרות אי-הכללה מהלוח שונות."
+msgstr "הגדרות החרגה מהלוח שונות."
 
 #: eeschema/lib_symbol.cpp:2517
 msgid "Exclude from position files settings differ."
-msgstr "הגדרות אי-הכללה מקבצי מיקום שונות."
+msgstr "הגדרות החרגה מקבצי מיקום שונות."
 
 #: eeschema/lib_symbol.cpp:2759 eeschema/symbol_editor/symbol_editor.cpp:1779
 msgid "Datasheet"
@@ -19986,7 +19980,7 @@ msgstr "החרג מקבצי מיקום"
 
 #: eeschema/lib_symbol.cpp:2812
 msgid "Units and Body Styles"
-msgstr "יחידות וצורות סמל"
+msgstr "יחידות וסגנונות גוף"
 
 #: eeschema/lib_symbol.cpp:2814
 msgid "Number of Symbol Units"
@@ -20045,7 +20039,7 @@ msgstr "חפש ספקי סמלים מרוחקים מחוברים והורד ספ
 
 #: eeschema/menubar.cpp:327
 msgid "Variants"
-msgstr "גרסאות"
+msgstr "וריאנטים"
 
 #: eeschema/menubar.cpp:356
 #: eeschema/symbol_editor/menubar_symbol_editor.cpp:187
@@ -20705,15 +20699,13 @@ msgstr "הגדר קישור בלוק עיצוב לקבוצה"
 
 #: eeschema/sch_design_block_utils.cpp:518
 #: pcbnew/pcb_design_block_utils.cpp:544
-#, fuzzy
 msgid "The selection contains more than one group linked to this design block."
-msgstr "%d פריטים שנבחרו דולגו מכיוון שאינם קבוצות המקושרות לבלוק עיצוב."
+msgstr "הבחירה מכילה יותר מקבוצה אחת המקושרת לבלוק עיצוב זה."
 
 #: eeschema/sch_design_block_utils.cpp:659
 #: pcbnew/pcb_design_block_utils.cpp:634
-#, fuzzy
 msgid "Update Design Block Group"
-msgstr "עדכן בלוק עיצוב מהלוח"
+msgstr "עדכן קבוצת בלוק עיצוב"
 
 #: eeschema/sch_edit_frame.cpp:185
 #: resources/linux/metainfo/org.kicad.kicad.metainfo.xml.in:57
@@ -20762,7 +20754,7 @@ msgstr "פתיחת סכימה"
 
 #: eeschema/sch_edit_frame.cpp:1584
 msgid "Assigning footprints requires a fully annotated schematic."
-msgstr "שיוך תצורות רכיב דורש סכימה עם סימון מלא."
+msgstr "שיוך תצורות רכיב דורש סכימה ממוספרת במלואה."
 
 #: eeschema/sch_edit_frame.cpp:1611
 msgid "Could not open CvPcb"
@@ -20826,11 +20818,11 @@ msgstr "ערוך תיאור וריאנט"
 
 #: eeschema/sch_edit_frame.cpp:3148
 msgid "Select variant name to remove:"
-msgstr "בחר שם גרסה להסרה:"
+msgstr "בחר שם וריאנט להסרה:"
 
 #: eeschema/sch_edit_frame.cpp:3149
 msgid "Remove Design Variant"
-msgstr "הסרת גרסת עיצוב"
+msgstr "הסרת וריאנט עיצוב"
 
 #: eeschema/sch_field.cpp:939
 #, c-format
@@ -20931,7 +20923,7 @@ msgid ""
 "The file name for sheet %s is undefined, this is probably an Altium signal "
 "harness that got converted to a sheet."
 msgstr ""
-"שם הקובץ עבור הגיליון %s אינו מוגדר, ככל הנראה זהו רתמת אותות של Altium "
+"שם הקובץ עבור הגיליון %s אינו מוגדר, ככל הנראה זוהי רתמת אותות של Altium "
 "שהומרה לגיליון."
 
 #: eeschema/sch_io/altium/sch_io_altium.cpp:1435
@@ -20991,7 +20983,7 @@ msgstr "לפין סוג קצה פנימי לא צפוי."
 #: eeschema/sch_io/altium/sch_io_altium.cpp:2731
 #, c-format
 msgid "Bezier has %d control points. At least 2 are expected."
-msgstr "ל-Bezier יש %d נקודות בקרה. נדרשות לפחות 2."
+msgstr "לעקומת בזייה יש %d נקודות בקרה. נדרשות לפחות 2."
 
 #: eeschema/sch_io/altium/sch_io_altium.cpp:4222
 #: eeschema/sch_io/easyeda/sch_easyeda_parser.cpp:373
@@ -21003,7 +20995,7 @@ msgstr "פורט הספקה עם סגנון לא מוכר יובא כסוג 'Bar
 #: eeschema/sch_io/easyedapro/sch_easyedapro_parser.cpp:702
 #, c-format
 msgid "Power symbol creates a global label with name '%s'"
-msgstr "סמל כוח יוצר תווית גלובלית עם השם '%s'"
+msgstr "סמל הספקה יוצר תווית גלובלית עם השם '%s'"
 
 #: eeschema/sch_io/altium/sch_io_altium.cpp:4431
 #, c-format
@@ -21183,7 +21175,7 @@ msgid ""
 "Symbol ID '%s' is of an unknown type. It is neither a symbol or a net "
 "power / symbol. The symbol was not loaded."
 msgstr ""
-"מזהה הסמל '%s' הוא מסוג לא ידוע. הוא אינו סמל ואינו סמל כוח/רשת. הסמל לא "
+"מזהה הסמל '%s' הוא מסוג לא ידוע. הוא אינו סמל ואינו סמל הספקה/רשת. הסמל לא "
 "נטען."
 
 #: eeschema/sch_io/cadstar/cadstar_sch_archive_loader.cpp:1010
@@ -21193,8 +21185,8 @@ msgid ""
 "supported in KiCad. When the symbol is reloaded from the library, it will "
 "revert to the original 1:1 scale."
 msgstr ""
-"הסמל '%s' מוגדל בסכימת CADSTAR המקורית אך זה אינו נתמך ב-KiCad. כאשר הסמל "
-"ייטען מחדש מהספרייה, הוא יחזור לקנה המידה המקורי 1:1."
+"קנה המידה של הסמל '%s' שונה בסכימת CADSTAR המקורית אך זה אינו נתמך ב-KiCad. "
+"כאשר הסמל ייטען מחדש מהספרייה, הוא יחזור לקנה המידה המקורי 1:1."
 
 #: eeschema/sch_io/cadstar/cadstar_sch_archive_loader.cpp:1478
 #, c-format
@@ -21453,9 +21445,9 @@ msgid "Error retrieving data from HTTP library %s: %s"
 msgstr "שגיאה באחזור נתונים מספריית HTTP %s: %s"
 
 #: eeschema/sch_io/http_lib/sch_io_http_lib.cpp:518
-#, fuzzy, c-format
+#, c-format
 msgid "Error retrieving part %s from HTTP library: %s"
-msgstr "שגיאה באחזור נתונים מספריית HTTP %s: %s"
+msgstr "שגיאה באחזור החלק %s מספריית HTTP: %s"
 
 #: eeschema/sch_io/http_lib/sch_io_http_lib.cpp:593
 #, c-format
@@ -21844,9 +21836,9 @@ msgid "Invalid library ID"
 msgstr "מזהה ספרייה לא חוקי"
 
 #: eeschema/sch_io/ltspice/ltspice_schematic.cpp:132
-#, fuzzy, c-format
+#, c-format
 msgid "Missing '%s' schematic file"
-msgstr "קבצי סכימה של LTspice"
+msgstr "קובץ הסכימה '%s' חסר"
 
 #: eeschema/sch_io/ltspice/ltspice_schematic.cpp:369
 #, c-format
@@ -21905,14 +21897,14 @@ msgid "Expecting CELL or BLOCK"
 msgstr "צפוי CELL או BLOCK"
 
 #: eeschema/sch_io/ltspice/ltspice_schematic.cpp:999
-#, fuzzy, c-format
+#, c-format
 msgid "Missing symbol file '%s.asy', referenced from '%s' at line %d"
-msgstr "שדה סמל חסר '%s' בתצורת הרכיב"
+msgstr "קובץ הסמל '%s.asy' חסר (הפניה מ-'%s' בשורה %d)"
 
 #: eeschema/sch_io/ltspice/ltspice_schematic.cpp:1004
-#, fuzzy, c-format
+#, c-format
 msgid "Unable to read '%s'"
-msgstr "לא ניתן לקרוא את הקובץ '%s'"
+msgstr "לא ניתן לקרוא את '%s'"
 
 #: eeschema/sch_io/ltspice/sch_io_ltspice.cpp:129
 #, c-format
@@ -22182,7 +22174,7 @@ msgstr "אין גיליונות לשרטוט."
 #: eeschema/sch_plotter.cpp:227 pcbnew/pcbnew_jobs_handler.cpp:1441
 #, c-format
 msgid "Plotted to '%s'.\n"
-msgstr "הופק פלט אל '%s'.\n"
+msgstr "שורטט אל '%s'.\n"
 
 #: eeschema/sch_plotter.cpp:403 eeschema/sch_plotter.cpp:561
 #: eeschema/sch_plotter.cpp:733 pcbnew/pcb_plotter.cpp:293
@@ -22227,7 +22219,7 @@ msgstr "ערכים שונים עבור %s%d%s (%s) ו-%s%d%s (%s)"
 
 #: eeschema/sch_rule_area.cpp:211
 msgid "Schematic rule area"
-msgstr "אזור כללים בסכימה"
+msgstr "אזור כלל בסכימה"
 
 #: eeschema/sch_rule_area.cpp:464 eeschema/sch_sheet.cpp:2163
 #: eeschema/sch_symbol.cpp:1495 eeschema/sch_symbol.cpp:4042
@@ -22390,7 +22382,7 @@ msgstr "החרג מקבצי מיקום"
 
 #: eeschema/sch_symbol.cpp:2738
 msgid "Power symbol"
-msgstr "סמל הספק"
+msgstr "סמל הספקה"
 
 #: eeschema/sch_symbol.cpp:2753
 msgid "flags"
@@ -24153,7 +24145,7 @@ msgstr "לא ניתן להסיר קובץ פלט זמני"
 
 #: eeschema/sim/kibis/kibis.cpp:771
 msgid "Missing 'Values:' tag in temporary file"
-msgstr "חסרת תגית 'Values:' בקובץ זמני"
+msgstr "חסרה תגית 'Values:' בקובץ זמני"
 
 #: eeschema/sim/kibis/kibis.cpp:799 eeschema/sim/kibis/kibis.cpp:807
 msgid "Error while reading temporary file"
@@ -24307,7 +24299,7 @@ msgid ""
 "Simulation terminated by ngspice. This may be caused by insufficient memory "
 "or an internal error. The simulator will be reset."
 msgstr ""
-"הסימולציה הופסקה על ידי ngspice. ייתכן שהסיבה היא זיכרון לא מספיק או שגיאה "
+"ההדמיה הופסקה על ידי ngspice. ייתכן שהסיבה היא זיכרון לא מספיק או שגיאה "
 "פנימית. הסימולטור יאופס."
 
 #: eeschema/sim/sim_lib_mgr.cpp:109 eeschema/sim/sim_lib_mgr.cpp:162
@@ -24707,7 +24699,7 @@ msgid ""
 "The current analysis must have a plot in order to tune the value of a "
 "passive R, L, C model or voltage or current source."
 msgstr ""
-"הניתוח הנוכחי חייב לכלול תרשים כדי לכוונן את הערך של מודל R, L, C פסיבי או "
+"הניתוח הנוכחי חייב לכלול גרף כדי לכוונן את הערך של מודל R, L, C פסיבי או "
 "מקור מתח או זרם."
 
 #: eeschema/sim/simulator_frame_ui.cpp:1705
@@ -24732,7 +24724,7 @@ msgstr "שגיאה: סוג ההדמיה לא הוגדר.\n"
 
 #: eeschema/sim/simulator_frame_ui.cpp:1838
 msgid "Error: simulation type doesn't support plotting.\n"
-msgstr "שגיאה: סוג ההדמיה אינו תומך בתצוגה גרפית.\n"
+msgstr "שגיאה: סוג ההדמיה אינו תומך בהצגת גרפים.\n"
 
 #: eeschema/sim/simulator_frame_ui.cpp:3393
 #: eeschema/sim/simulator_frame_ui.cpp:3509
@@ -24976,7 +24968,7 @@ msgid ""
 "Info: <b>Hidden power pin %s</b> %s at location <b>(%s, %s)</b> in %s body "
 "style."
 msgstr ""
-"מידע: <b>פין הספקה מוסתר %s</b> %s במיקום <b>(%s, %s)</b> בצורת סמל %s."
+"מידע: <b>פין הספקה מוסתר %s</b> %s במיקום <b>(%s, %s)</b> בסגנון גוף %s."
 
 #: eeschema/symbol_checker.cpp:318
 #, c-format
@@ -24984,8 +24976,8 @@ msgid ""
 "Info: <b>Hidden power pin %s</b> %s at location <b>(%s, %s)</b> in unit %c "
 "of %s body style."
 msgstr ""
-"מידע: <b>פין הספקה מוסתר %s</b> %s במיקום <b>(%s, %s)</b> ביחידה %c של צורת "
-"סמל %s."
+"מידע: <b>פין הספקה מוסתר %s</b> %s במיקום <b>(%s, %s)</b> ביחידה %c של סגנון "
+"גוף %s."
 
 #: eeschema/symbol_checker.cpp:332
 #, c-format
@@ -25505,8 +25497,8 @@ msgid ""
 "Changes made in this dialog occur immediately, use Undo in each affected "
 "document to undo them"
 msgstr ""
-"שינויים שנעשים בדו-שיח זה חלים מיידית, השתמש בביטול בכל מסמך שהושפע כדי "
-"לשחזר אותם"
+"שינויים שנעשים בדו-שיח זה חלים מיידית, השתמש בשחזר בכל מסמך שהושפע כדי לבטל "
+"אותם"
 
 #: eeschema/sync_sheet_pin/dialog_sync_sheet_pins_base.h:45
 msgid "Synchronize sheet pins and hierarchical labels"
@@ -25569,7 +25561,7 @@ msgstr "מצבי בחירה"
 
 #: eeschema/toolbars_sch_editor.cpp:243 pcbnew/toolbars_pcb_editor.cpp:446
 msgid "Select the current variant to display and edit."
-msgstr "בחר את הוריאנט הנוכחי להצגה ועריכה."
+msgstr "בחר את הווריאנט הנוכחי להצגה ועריכה."
 
 #: eeschema/toolbars_sch_editor.cpp:305
 msgid "Add New Design Variant..."
@@ -25609,7 +25601,7 @@ msgstr "הסתר את כל שדות תצורת הרכיב"
 
 #: eeschema/tools/assign_footprints.cpp:225
 msgid "Select the footprint field visibility setting."
-msgstr "בחר את הגדרת הנראות של שדה הפוטפרינט."
+msgstr "בחר את הגדרת הנראות של שדה תצורת הרכיב."
 
 #: eeschema/tools/assign_footprints.cpp:226
 msgid "Change Visibility"
@@ -25681,7 +25673,7 @@ msgstr "שקר"
 #: eeschema/tools/backannotate.cpp:825
 #, c-format
 msgid "Change %s reference designator to '%s'."
-msgstr "שנה את סמן ההפניה של %s ל-'%s'."
+msgstr "שנה את מזהה ההפניה של %s ל-'%s'."
 
 #: eeschema/tools/backannotate.cpp:839
 #, c-format
@@ -25701,7 +25693,7 @@ msgstr "שנה את 'לא לאכלוס' של %s מ-'%s' ל-'%s'."
 #: eeschema/tools/backannotate.cpp:882
 #, c-format
 msgid "Change %s 'Exclude from bill of materials' from '%s' to '%s'."
-msgstr "שנה את 'אל תכלול ברשימת חומרים' של %s מ-'%s' ל-'%s'."
+msgstr "שנה את 'החרג מרשימת חומרים' של %s מ-'%s' ל-'%s'."
 
 #: eeschema/tools/backannotate.cpp:896
 #, c-format
@@ -25711,22 +25703,22 @@ msgstr "שנה את %s 'החרג מקובצי מיקום' מ-'%s' ל-'%s'."
 #: eeschema/tools/backannotate.cpp:925
 #, c-format
 msgid "Cannot find %s pin '%s'."
-msgstr "לא ניתן למצוא פין '%s' של %s."
+msgstr "לא ניתן למצוא ב-%s את הפין '%s'."
 
 #: eeschema/tools/backannotate.cpp:968
 #, c-format
 msgid "Change %s field '%s' value to '%s'."
-msgstr "שנה את ערך השדה '%s' של %s ל-'%s'."
+msgstr "שנה ב-%s את ערך השדה '%s' ל-'%s'."
 
 #: eeschema/tools/backannotate.cpp:983
 #, c-format
 msgid "Add %s field '%s' with value '%s'."
-msgstr "הוסף שדה '%s' ל-%s עם הערך '%s'."
+msgstr "הוסף ל-%s שדה '%s' עם הערך '%s'."
 
 #: eeschema/tools/backannotate.cpp:1014
 #, c-format
 msgid "Delete %s field '%s.'"
-msgstr "מחק את השדה '%s' של %s."
+msgstr "מחק ב-%s את השדה '%s'."
 
 #: eeschema/tools/backannotate.cpp:1281
 #, c-format
@@ -25734,7 +25726,7 @@ msgid ""
 "Would swap %s pins %s and %s to match PCB, but the symbol is shared across "
 "other projects."
 msgstr ""
-"היה מחליף את הפינים %s ו-%s של %s כדי להתאים למעגל המודפס, אך הסמל משותף "
+"היה מחליף ב-%s את הפינים %s ו-%s כדי להתאים למעגל המודפס, אך הסמל משותף "
 "לפרויקטים אחרים."
 
 #: eeschema/tools/backannotate.cpp:1288
@@ -25743,7 +25735,7 @@ msgid ""
 "Would swap %s pins %s and %s to match PCB, but the symbol is shared across "
 "other projects (%s)."
 msgstr ""
-"היה מחליף את הפינים %s ו-%s של %s כדי להתאים למעגל המודפס, אך הסמל משותף "
+"היה מחליף ב-%s את הפינים %s ו-%s כדי להתאים למעגל המודפס, אך הסמל משותף "
 "לפרויקטים אחרים (%s)."
 
 #: eeschema/tools/backannotate.cpp:1298
@@ -25752,14 +25744,14 @@ msgid ""
 "Would swap %s pins %s and %s to match PCB, but the symbol is used by "
 "multiple sheet instances (%s)."
 msgstr ""
-"היה מחליף את הפינים %s ו-%s של %s כדי להתאים למעגל המודפס, אך הסמל בשימוש "
+"היה מחליף ב-%s את הפינים %s ו-%s כדי להתאים למעגל המודפס, אך הסמל בשימוש "
 "במופעי גיליון מרובים (%s)."
 
 #: eeschema/tools/backannotate.cpp:1306
 #, c-format
 msgid "Would swap %s pins %s and %s to match PCB, but the symbol is shared."
 msgstr ""
-"היה מחליף את הפינים %s ו-%s של %s כדי להתאים למעגל המודפס, אך הסמל משותף."
+"היה מחליף ב-%s את הפינים %s ו-%s כדי להתאים למעגל המודפס, אך הסמל משותף."
 
 #: eeschema/tools/backannotate.cpp:1313
 #, c-format
@@ -25767,18 +25759,18 @@ msgid ""
 "Would swap %s pins %s and %s to match PCB, but unconstrained pin swaps are "
 "disabled in the schematic preferences."
 msgstr ""
-"היה מחליף את הפינים %s ו-%s של %s כדי להתאים למעגל המודפס, אך החלפת פינים "
-"ללא אילוצים מושבתת בהעדפות הסכימה."
+"היה מחליף ב-%s את הפינים %s ו-%s כדי להתאים למעגל המודפס, אך החלפת פינים ללא "
+"אילוצים מושבתת בהעדפות הסכימה."
 
 #: eeschema/tools/backannotate.cpp:1349
 #, c-format
 msgid "Swap %s pins %s and %s to match PCB."
-msgstr "שנה סדר את הפינים %s ו-%s של %s כדי להתאים למעגל המודפס."
+msgstr "החלף ב-%s את הפינים %s ו-%s כדי להתאים למעגל המודפס."
 
 #: eeschema/tools/backannotate.cpp:1424 eeschema/tools/backannotate.cpp:1462
 #, c-format
 msgid "Change %s pin %s net label from '%s' to '%s'."
-msgstr "שינוי תווית רשת של פין %s ברכיב %s מ-'%s' ל-'%s'."
+msgstr "שנה ב-%s את תווית הרשת של פין %s מ-'%s' ל-'%s'."
 
 #: eeschema/tools/backannotate.cpp:1442
 #, c-format
@@ -25788,15 +25780,15 @@ msgstr "לא ניתן לשנות את הרשת %s ל-%s כי היא מונעת �
 #: eeschema/tools/backannotate.cpp:1488
 #, c-format
 msgid "Add label '%s' to %s pin %s net."
-msgstr "הוספת תווית '%s' לרשת פין %s ברכיב %s."
+msgstr "הוסף תווית '%s' ב-%s לרשת של פין %s."
 
 #: eeschema/tools/rule_area_create_helper.cpp:69
 msgid "Draw Rule Area"
-msgstr "שרטט אזור כללים"
+msgstr "שרטט אזור כלל"
 
 #: eeschema/tools/sch_actions.cpp:51
 msgid "Show the electrical rules checker window"
-msgstr "הצג את חלון בדיקת כללי החשמל"
+msgstr "הצג את חלון בודק כללי החשמל"
 
 #: eeschema/tools/sch_actions.cpp:57
 msgid "Symbol Checker"
@@ -26119,7 +26111,7 @@ msgstr "הזז עוגן סמל"
 
 #: eeschema/tools/sch_actions.cpp:436
 msgid "Push Pin Length"
-msgstr "החל אורך פין"
+msgstr "דחוף אורך פין"
 
 #: eeschema/tools/sch_actions.cpp:437
 msgid "Copy pin length to other pins in symbol"
@@ -26127,7 +26119,7 @@ msgstr "העתק אורך פין לפינים אחרים בסמל"
 
 #: eeschema/tools/sch_actions.cpp:443
 msgid "Push Pin Name Size"
-msgstr "החל גודל שם פין"
+msgstr "דחוף גודל שם פין"
 
 #: eeschema/tools/sch_actions.cpp:444
 msgid "Copy pin name size to other pins in symbol"
@@ -26135,7 +26127,7 @@ msgstr "העתק גודל שם פין לפינים אחרים בסמל"
 
 #: eeschema/tools/sch_actions.cpp:450
 msgid "Push Pin Number Size"
-msgstr "החל גודל מספר פין"
+msgstr "דחוף גודל מספר פין"
 
 #: eeschema/tools/sch_actions.cpp:451
 msgid "Copy pin number size to other pins in symbol"
@@ -26298,7 +26290,7 @@ msgstr "מקם תמונות"
 
 #: eeschema/tools/sch_actions.cpp:730 pcbnew/tools/pcb_actions.cpp:346
 msgid "Draw Rule Areas"
-msgstr "שרטט אזורי כללים"
+msgstr "שרטט אזורי כלל"
 
 #: eeschema/tools/sch_actions.cpp:739 pcbnew/tools/pcb_actions.cpp:447
 msgid "Delete Last Point"
@@ -26383,7 +26375,7 @@ msgstr "החלף תוויות בין יחידות שנבחרו"
 
 #: eeschema/tools/sch_actions.cpp:841
 msgid "Edit Reference Designator..."
-msgstr "ערוך מציין הפניה..."
+msgstr "ערוך מזהה הפניה..."
 
 #: eeschema/tools/sch_actions.cpp:849
 msgid "Edit Value..."
@@ -26601,11 +26593,11 @@ msgstr "פתח את הסמל הנבחר בעורך הסמלים"
 
 #: eeschema/tools/sch_actions.cpp:1080
 msgid "Set the exclude from bill of materials attribute"
-msgstr "הגדר את התכונה 'אל תכלול ברשימת חומרים'"
+msgstr "הגדר את התכונה 'החרג מרשימת חומרים'"
 
 #: eeschema/tools/sch_actions.cpp:1086
 msgid "Set the exclude from simulation attribute"
-msgstr "הגדר את התכונה 'אל תכלול בהדמיה'"
+msgstr "הגדר את התכונה 'החרג מהדמיה'"
 
 #: eeschema/tools/sch_actions.cpp:1092
 msgid "Set the exclude from board attribute"
@@ -26658,7 +26650,7 @@ msgstr "מספור סכימה..."
 
 #: eeschema/tools/sch_actions.cpp:1146
 msgid "Fill in schematic symbol reference designators"
-msgstr "מלא סמני ייחוס של סמלים בסכימה"
+msgstr "מלא מזהי הפניה של סמלים בסכימה"
 
 #: eeschema/tools/sch_actions.cpp:1152
 msgid "Increment Annotations From..."
@@ -26667,15 +26659,15 @@ msgstr "הגדל מספור מ..."
 #: eeschema/tools/sch_actions.cpp:1153
 msgid ""
 "Increment a subset of reference designators starting at a particular symbol"
-msgstr "הגדל תת-קבוצה של סמני ייחוס החל מסמל מסוים"
+msgstr "הגדל תת-קבוצה של מזהי הפניה החל מסמל מסוים"
 
 #: eeschema/tools/sch_actions.cpp:1160
 msgid "Schematic Setup..."
-msgstr "הגדרת סכימה..."
+msgstr "הגדרות סכימה..."
 
 #: eeschema/tools/sch_actions.cpp:1161
 msgid "Edit schematic setup including annotation styles and electrical rules"
-msgstr "ערוך הגדרת סכימה כולל סגנונות מספור וכללי חשמל"
+msgstr "ערוך הגדרות סכימה כולל סגנונות מספור וכללי חשמל"
 
 #: eeschema/tools/sch_actions.cpp:1167
 msgid "Edit Sheet Page Number..."
@@ -26817,7 +26809,7 @@ msgstr "הצג אזהרות ERC"
 
 #: eeschema/tools/sch_actions.cpp:1296
 msgid "Show markers for electrical rules checker warnings"
-msgstr "הצג סמנים עבור אזהרות בדיקת כללי חשמל"
+msgstr "הצג סימונים עבור אזהרות בודק כללי חשמל"
 
 #: eeschema/tools/sch_actions.cpp:1302
 msgid "Show ERC Errors"
@@ -26825,7 +26817,7 @@ msgstr "הצג שגיאות ERC"
 
 #: eeschema/tools/sch_actions.cpp:1303
 msgid "Show markers for electrical rules checker errors"
-msgstr "הצג סמנים עבור שגיאות בדיקת כללי חשמל"
+msgstr "הצג סימונים עבור שגיאות בודק כללי חשמל"
 
 #: eeschema/tools/sch_actions.cpp:1309
 msgid "Show ERC Exclusions"
@@ -26833,7 +26825,7 @@ msgstr "הצג החרגות ERC"
 
 #: eeschema/tools/sch_actions.cpp:1310
 msgid "Show markers for excluded electrical rules checker violations"
-msgstr "הצג סמנים עבור הפרות בדיקת כללי חשמל שהוחרגו"
+msgstr "הצג סימונים עבור הפרות בודק כללי חשמל שהוחרגו"
 
 #: eeschema/tools/sch_actions.cpp:1316
 msgid "Mark items excluded from simulation"
@@ -27228,19 +27220,19 @@ msgstr "הצג רשימת רשתות SPICE"
 
 #: eeschema/tools/sch_actions.cpp:1781
 msgid "Add Design Variant..."
-msgstr "הוסף גרסת עיצוב..."
+msgstr "הוסף וריאנט עיצוב..."
 
 #: eeschema/tools/sch_actions.cpp:1782
 msgid "Add new design variant to the schematic."
-msgstr "הוסף גרסת עיצוב חדשה לסכימה."
+msgstr "הוסף וריאנט עיצוב חדש לסכימה."
 
 #: eeschema/tools/sch_actions.cpp:1787
 msgid "Remove Design Variant..."
-msgstr "הסר גרסת עיצוב..."
+msgstr "הסר וריאנט עיצוב..."
 
 #: eeschema/tools/sch_actions.cpp:1788
 msgid "Remove an existing design variant from the schematic."
-msgstr "הסר גרסת עיצוב קיימת מהסכימה."
+msgstr "הסר וריאנט עיצוב קיים מהסכימה."
 
 #: eeschema/tools/sch_actions.cpp:1793
 msgid "Edit Variant Description..."
@@ -28272,7 +28264,7 @@ msgstr "תמונות"
 #: pcbnew/widgets/panel_selection_filter.cpp:231
 #: pcbnew/widgets/panel_selection_filter_base.cpp:57
 msgid "Rule Areas"
-msgstr "אזורי כללים"
+msgstr "אזורי כלל"
 
 #: eeschema/widgets/panel_sch_selection_filter.cpp:239
 #: eeschema/widgets/panel_sch_selection_filter_base.cpp:63
@@ -28287,11 +28279,11 @@ msgstr "צורות גרפיות"
 
 #: eeschema/widgets/panel_symbol_chooser.cpp:579
 msgid "No footprint specified"
-msgstr "לא צוין תצורת רכיב"
+msgstr "לא צוינה תצורת רכיב"
 
 #: eeschema/widgets/panel_symbol_chooser.cpp:592
 msgid "Invalid footprint specified"
-msgstr "צוין תצורת רכיב לא חוקי"
+msgstr "צוינה תצורת רכיב לא חוקית"
 
 #: eeschema/widgets/sch_design_block_pane.cpp:42
 msgid "Place as sheet"
@@ -28325,7 +28317,7 @@ msgstr "מקם את בלוק העיצוב כגיליון חדש."
 msgid ""
 "Preserve reference designators in the source schematic. Otherwise, clear "
 "then reannotate according to settings."
-msgstr "שמור על סמני ההפניה מסכימת המקור. אחרת, נקה ומספר מחדש בהתאם להגדרות."
+msgstr "שמור על מזהי ההפניה מסכימת המקור. אחרת, נקה ומספר מחדש בהתאם להגדרות."
 
 #: eeschema/widgets/sch_properties_panel.cpp:632
 #: pcbnew/widgets/pcb_properties_panel.cpp:633
@@ -29010,7 +29002,7 @@ msgstr "הקובץ לא נמצא:"
 #: gerbview/files.cpp:313
 #, c-format
 msgid "<b>A gerber job file cannot be loaded as a plot file</b> <i>%s</i>"
-msgstr "<b>לא ניתן לטעון קובץ עבודת גרבר כקובץ פלוט</b> <i>%s</i>"
+msgstr "<b>לא ניתן לטעון קובץ עבודת גרבר כקובץ שרטוט</b> <i>%s</i>"
 
 #: gerbview/files.cpp:326
 msgid "Load Files"
@@ -29027,9 +29019,9 @@ msgid "Zip file '%s' cannot be opened."
 msgstr "לא ניתן לפתוח את קובץ ה-Zip‏ '%s'."
 
 #: gerbview/files.cpp:481
-#, fuzzy, c-format
+#, c-format
 msgid "Unable to create a temporary file to unzip '%s'."
-msgstr "<b>לא ניתן ליצור קובץ זמני '%s'.</b>"
+msgstr "לא ניתן ליצור קובץ זמני לחילוץ '%s'."
 
 #: gerbview/files.cpp:510
 #, c-format
@@ -29042,9 +29034,9 @@ msgid "<b>Unable to create temporary file '%s'.</b>"
 msgstr "<b>לא ניתן ליצור קובץ זמני '%s'.</b>"
 
 #: gerbview/files.cpp:576
-#, fuzzy, c-format
+#, c-format
 msgid "<b>Unable to write temporary file '%s'.</b>"
-msgstr "<b>לא ניתן ליצור קובץ זמני '%s'.</b>"
+msgstr "<b>לא ניתן לכתוב את הקובץ הזמני '%s'.</b>"
 
 #: gerbview/files.cpp:603
 #, c-format
@@ -29338,11 +29330,11 @@ msgstr "פתח קבצים בזיהוי אוטומטי על שכבה חדשה."
 
 #: gerbview/tools/gerbview_actions.cpp:48
 msgid "Open Gerber Plot File(s)..."
-msgstr "פתח קבצי פלוט גרבר..."
+msgstr "פתח קבצי שרטוט גרבר..."
 
 #: gerbview/tools/gerbview_actions.cpp:49
 msgid "Open Gerber plot file(s) on a new layer."
-msgstr "פתח קבצי פלוט גרבר על שכבה חדשה."
+msgstr "פתח קבצי שרטוט גרבר על שכבה חדשה."
 
 #: gerbview/tools/gerbview_actions.cpp:55
 msgid "Open Excellon Drill File(s)..."
@@ -29358,7 +29350,7 @@ msgstr "פתח קובץ עבודת גרבר..."
 
 #: gerbview/tools/gerbview_actions.cpp:63
 msgid "Open a Gerber job file and its associated gerber plot files"
-msgstr "פתח קובץ עבודת גרבר וקבצי פלוט גרבר המשויכים אליו"
+msgstr "פתח קובץ עבודת גרבר וקבצי שרטוט גרבר המשויכים אליו"
 
 #: gerbview/tools/gerbview_actions.cpp:69
 msgid "Open Zip Archive File..."
@@ -29731,9 +29723,8 @@ msgid "Add new library to project library table"
 msgstr "הוסף ספרייה חדשה לטבלת ספריות הפרויקט"
 
 #: include/widgets/filedlg_hook_relative_path.h:65
-#, fuzzy
 msgid "Use relative path"
-msgstr "להשתמש בנתיב יחסי?"
+msgstr "השתמש בנתיב יחסי"
 
 #: include/widgets/filedlg_import_non_kicad.h:38
 msgid "Show import issues"
@@ -29977,7 +29968,7 @@ msgstr "צור לוח בלבד ללא רכיבים"
 #: kicad/cli/command_pcb_export_3d.cpp:120
 #: pcbnew/dialogs/dialog_export_step_base.cpp:78
 msgid "Cut via holes in board body even if conductor layers are not exported."
-msgstr "חתוך חורי מעבר בגוף הלוח גם אם שכבות מוליכות אינן מיוצאות."
+msgstr "חתוך חורי קדחי מעבר בגוף הלוח גם אם שכבות מוליכות אינן מיוצאות."
 
 #: kicad/cli/command_pcb_export_3d.cpp:125
 msgid "Exclude board body"
@@ -29992,7 +29983,7 @@ msgid ""
 "Only include component 3D models matching this list of reference designators "
 "(comma-separated, wildcards supported)"
 msgstr ""
-"כלול רק מודלים תלת-ממדיים של רכיבים התואמים לרשימת סמני ייחוס זו (מופרדים "
+"כלול רק מודלים תלת-ממדיים של רכיבים התואמים לרשימת מזהי הפניה זו (מופרדים "
 "בפסיק, תווים כלליים נתמכים)"
 
 #: kicad/cli/command_pcb_export_3d.cpp:139
@@ -30141,7 +30132,7 @@ msgstr "נתיב קובץ פלט הדוח"
 
 #: kicad/cli/command_pcb_export_drill.cpp:105
 msgid "Generate a file specifically for tenting"
-msgstr "צור קובץ ייעודי לכיסוי"
+msgstr "צור קובץ ייעודי לחיפוי"
 
 #: kicad/cli/command_pcb_export_drill.cpp:110
 msgid "Valid options: pdf, gerberx2, ps, dxf, svg"
@@ -30195,7 +30186,7 @@ msgstr "צור DXF מרשימת שכבות"
 #: kicad/cli/command_pcb_export_pdf.cpp:48
 #: kicad/cli/command_pcb_export_ps.cpp:51
 msgid "Exclude the reference designator text"
-msgstr "החרג את טקסט סמן ההפניה"
+msgstr "החרג את טקסט מזהה ההפניה"
 
 #: kicad/cli/command_pcb_export_dxf.cpp:51
 #: kicad/cli/command_pcb_export_gerber.cpp:46
@@ -30292,7 +30283,7 @@ msgstr "ייצא את המעגל המודפס בפורמט Gencad"
 #: kicad/cli/command_pcb_export_gencad.cpp:37
 #: pcbnew/dialogs/dialog_gencad_export_options.cpp:217
 msgid "Flip bottom footprint padstacks"
-msgstr "הפוך מחסניות פדים של תצורות רכיב תחתונות"
+msgstr "הפוך מבני פדים של תצורות רכיב תחתונות"
 
 #: kicad/cli/command_pcb_export_gencad.cpp:41
 #: pcbnew/dialogs/dialog_gencad_export_options.cpp:218
@@ -30435,7 +30426,7 @@ msgstr "החרג את כל תצורות הרכיב עם פדים של חור ע�
 #: kicad/cli/command_pcb_export_pos.cpp:82
 #: pcbnew/dialogs/dialog_gen_footprint_position_file_base.cpp:110
 msgid "Exclude all footprints with the Do Not Populate flag set"
-msgstr "אל תכלול תצורות רכיב שסומנו כ-DNP"
+msgstr "החרג את כל תצורות הרכיב שסומנו כ-DNP"
 
 #: kicad/cli/command_pcb_export_pos.cpp:86
 msgid "Include board edge layer (Gerber only)"
@@ -30498,7 +30489,7 @@ msgstr "הפחת חורים משטח הלוח"
 #: pcbnew/dialogs/dialog_board_statistics_base.cpp:208
 #: pcbnew/dialogs/dialog_board_stats_job_base.cpp:62
 msgid "Subtract holes from copper areas"
-msgstr "הפחת חורים מאזורי נחושת"
+msgstr "הפחת חורים משטחי נחושת"
 
 #: kicad/cli/command_pcb_export_svg.cpp:41
 msgid "Generate SVG outputs of a given layer list"
@@ -31294,7 +31285,7 @@ msgstr "אילוצים חשמליים ומכניים מוגדרים עבור ה�
 
 #: kicad/dialogs/template_default_html.h:257
 msgid "Board Stackups"
-msgstr "מחסניות שכבות לוח"
+msgstr "מבני שכבות לוח"
 
 #: kicad/dialogs/template_default_html.h:258
 msgid "Layer configurations optimized for common manufacturing processes."
@@ -31644,7 +31635,7 @@ msgstr "לפני %d שעות"
 
 #: kicad/local_history_pane.cpp:183
 msgid "Restore Commit"
-msgstr "שחזר גרסה"
+msgstr "שחזר commit"
 
 #: kicad/menubar.cpp:64
 msgid "Clear Recent Projects"
@@ -31712,7 +31703,7 @@ msgstr "ייבא סכימה ופריסת מעגל מודפס מ-gEDA או Lepton
 
 #: kicad/menubar.cpp:183
 msgid "Edit Advanced Config..."
-msgstr "עריכת הגדרות מתקדמות..."
+msgstr "ערוך הגדרות מתקדמות..."
 
 #: kicad/menubar.cpp:184
 msgid "Edit advanced settings"
@@ -31720,7 +31711,7 @@ msgstr "ערוך הגדרות מתקדמות"
 
 #: kicad/menubar.cpp:234
 msgid "Edit Local File..."
-msgstr "עריכת קובץ מקומי..."
+msgstr "ערוך קובץ מקומי..."
 
 #: kicad/menubar.cpp:235
 msgid "Edit local file in text editor"
@@ -31818,7 +31809,7 @@ msgstr "השלך שינויים ממתינים"
 msgid ""
 "Are you sure you want to close the package manager and discard pending "
 "changes?"
-msgstr "האם אתה בטוח שברצונך לסגור את מנהל החבילות ולבטל שינויים ממתינים?"
+msgstr "האם אתה בטוח שברצונך לסגור את מנהל החבילות ולהשליך שינויים ממתינים?"
 
 #: kicad/pcm/dialogs/dialog_pcm.cpp:323
 msgid "Install Package"
@@ -32166,7 +32157,7 @@ msgstr "מתקין חבילה '%s'."
 msgid ""
 "Package archive entry '%s' would be extracted outside of the package "
 "directory."
-msgstr ""
+msgstr "הרשומה '%s' בארכיון החבילה הייתה מחולצת אל מחוץ לתיקיית החבילה."
 
 #: kicad/pcm/pcm_task_manager.cpp:343
 msgid "Aborting package installation."
@@ -32527,7 +32518,7 @@ msgstr "נכשל בהגדרת מאגר מרוחק ברירת מחדל."
 #: kicad/project_tree_pane.cpp:1990 kicad/project_tree_pane.cpp:2092
 #: kicad/project_tree_pane.cpp:2191
 msgid "Fetch Remote"
-msgstr "Fetch ממאגר מרוחק"
+msgstr "אחזר ממאגר מרוחק"
 
 #: kicad/project_tree_pane.cpp:2035
 msgid "Configure Default Remote"
@@ -32925,7 +32916,7 @@ msgstr "לא נמצאו קבצי פרויקט במאגר."
 
 #: kicad/tools/kicad_manager_control.cpp:460
 msgid "Create New Jobset"
-msgstr "צור ערכת עבודה חדשה"
+msgstr "צור ערכת משימות חדשה"
 
 #: kicad/tools/kicad_manager_control.cpp:496
 msgid "Open Existing Project"
@@ -32933,7 +32924,7 @@ msgstr "פתח פרויקט קיים"
 
 #: kicad/tools/kicad_manager_control.cpp:540
 msgid "Open Jobset"
-msgstr "פתח ערכת עבודה"
+msgstr "פתח ערכת משימות"
 
 #: kicad/tools/kicad_manager_control.cpp:577
 msgid "Archive Project Files"
@@ -34813,7 +34804,7 @@ msgstr "Tee"
 
 #: pcb_calculator/calculator_panels/panel_rf_attenuators_base.cpp:24
 msgid "Bridged tee"
-msgstr "Bridged tee"
+msgstr "T מגושר"
 
 #: pcb_calculator/calculator_panels/panel_rf_attenuators_base.cpp:24
 msgid "Resistive splitter"
@@ -35020,11 +35011,11 @@ msgstr "פרמטרים פיזיים"
 
 #: pcb_calculator/calculator_panels/panel_transline_base.cpp:307
 msgid "Analyze"
-msgstr "ניתוח"
+msgstr "נתח"
 
 #: pcb_calculator/calculator_panels/panel_transline_base.cpp:316
 msgid "Synthesize"
-msgstr "סינתזה"
+msgstr "סנתז"
 
 #: pcb_calculator/calculator_panels/panel_transline_base.cpp:329
 msgid "Electrical Parameters"
@@ -35333,8 +35324,8 @@ msgid ""
 msgstr ""
 "טבלה זו מציגה את ההבדל בפוטנציאל האלקטרוכימי בין מתכות וסגסוגות שונות. "
 "קורוזיה גלוונית משפיעה על מתכות שונות במגע ובתנאים מסוימים.<br>\n"
-"האנודה של זוג אלקטרוכימיים מתחמצנת ונאכלת, בעוד שהקתודה מצופה במתכות מומסות "
-"אך נשארת מוגנת.<br>\n"
+"האנודה של זוג אלקטרוכימי מתחמצנת ונאכלת, בעוד שהקתודה מצופה במתכות מומסות אך "
+"נשארת מוגנת.<br>\n"
 "מספר חיובי מציין שהשורה היא אנודית (-) והעמודה היא קתודית (+), גווני צביעה "
 "קרים וחמים מציינים גם הם את הפוטנציאל של השורות.<br>\n"
 "EN 50310 מציע הפרש מתח מתחת ל-300mV. פרקטיקות ידועות עושות שימוש במתכת ממשק "
@@ -35481,14 +35472,14 @@ msgstr ""
 "- ניתן להזין את ההתנגדות הנדרשת מ-0.0025 עד 4000 kΩ.\n"
 "- ניתנים פתרונות המשתמשים בעד 4 רכיבים.\n"
 "\n"
-"הערך המבוקש אינו נכלל תמיד מערך הפתרונות.<br>\n"
-"ניתן לא לכלול עד שני ערכים נוספים במקרה של בעיות זמינות רכיבים.\n"
+"הערך המבוקש תמיד מוחרג מערך הפתרונות.<br>\n"
+"ניתן להחריג עד שני ערכים נוספים במקרה של בעיות זמינות רכיבים.\n"
 "\n"
 "הפתרונות ניתנים בפורמטים הבאים:\n"
 "\n"
-"\tנגדי R1 + R2 +...+ Rn בסדרות\n"
-"\tR1 | R2 |...| נגדי Rn במקביל\n"
-"\tR1 + (R2|R3)... כל שילוב של האמור לעיל\n"
+"\tR1 + R2 +...+ Rn\tנגדים בטור\n"
+"\tR1 | R2 |...| Rn\tנגדים במקביל\n"
+"\tR1 + (R2|R3)...\t\tכל שילוב של האמור לעיל\n"
 
 #: pcb_calculator/tracks_width_versus_current_formula.h:2
 msgid ""
@@ -35577,7 +35568,7 @@ msgstr "%s אפקטיבי:"
 #: pcb_calculator/transline_ident.cpp:201
 #: pcb_calculator/transline_ident.cpp:391
 msgid "Unit propagation delay:"
-msgstr "השהיית התקדמות ליחידת אורך:"
+msgstr "השהיית התפשטות ליחידת אורך:"
 
 #: pcb_calculator/transline_ident.cpp:124
 #: pcb_calculator/transline_ident.cpp:167
@@ -35793,12 +35784,12 @@ msgstr "%s אפקטיבי (אי-זוגי):"
 #: pcb_calculator/transline_ident.cpp:311
 #: pcb_calculator/transline_ident.cpp:358
 msgid "Unit propagation delay (even):"
-msgstr "השהיית התקדמות ליחידת אורך (זוגי):"
+msgstr "השהיית התפשטות ליחידת אורך (זוגי):"
 
 #: pcb_calculator/transline_ident.cpp:312
 #: pcb_calculator/transline_ident.cpp:359
 msgid "Unit propagation delay (odd):"
-msgstr "השהיית התקדמות ליחידת אורך (אי-זוגי):"
+msgstr "השהיית התפשטות ליחידת אורך (אי-זוגי):"
 
 #: pcb_calculator/transline_ident.cpp:313
 msgid "Conductor losses (even):"
@@ -35882,7 +35873,7 @@ msgstr "mil"
 #: pcb_calculator/widgets/unit_selector.cpp:213
 #: pcbnew/dialogs/dialog_export_vrml_base.cpp:102
 msgid "inch"
-msgstr "inch"
+msgstr "אינץ'"
 
 #: pcb_calculator/widgets/unit_selector.cpp:100
 msgid "GHz"
@@ -35937,9 +35928,8 @@ msgid "Deleted items via API"
 msgstr "פריטים שנמחקו דרך API"
 
 #: pcbnew/api/api_handler_pcb.cpp:1724
-#, fuzzy
 msgid "Flipped items via API"
-msgstr "פריטים שנמחקו דרך API"
+msgstr "פריטים שהופכו דרך API"
 
 #: pcbnew/autorouter/ar_autoplacer.cpp:813
 msgid "Autoplacing components..."
@@ -36476,7 +36466,7 @@ msgstr "מחורץ:"
 
 #: pcbnew/board_statistics_report.cpp:120
 msgid "Press-fit:"
-msgstr "כפיתה:"
+msgstr "התאמה בלחץ:"
 
 #: pcbnew/board_statistics_report.cpp:122
 msgid "Through vias:"
@@ -36723,7 +36713,7 @@ msgstr "פדים מחורצים: "
 
 #: pcbnew/board_tables/board_characteristics_table.cpp:117
 msgid "Press-fit pads: "
-msgstr "פדים בכיווץ: "
+msgstr "פדי התאמה בלחץ: "
 
 #: pcbnew/board_tables/board_characteristics_table.cpp:121
 msgid "Plated board edge: "
@@ -36766,7 +36756,7 @@ msgstr "שמור רשימת חומרים"
 
 #: pcbnew/build_BOM_from_board.cpp:108
 msgid "Designator"
-msgstr "מציין"
+msgstr "מזהה הפניה"
 
 #: pcbnew/build_BOM_from_board.cpp:110
 msgid "Quantity"
@@ -37064,11 +37054,11 @@ msgstr "(לא עודכן)"
 
 #: pcbnew/dialogs/dialog_board_reannotate.cpp:94
 msgid "(unannotated; not updated)"
-msgstr "(לא מתואר; לא עודכן)"
+msgstr "(לא ממוספר; לא עודכן)"
 
 #: pcbnew/dialogs/dialog_board_reannotate.cpp:95
 msgid "(excluded)"
-msgstr "(לא נכלל)"
+msgstr "(הוחרג)"
 
 #: pcbnew/dialogs/dialog_board_reannotate.cpp:117
 msgid "Reannotate PCB"
@@ -37088,12 +37078,12 @@ msgstr ""
 
 #: pcbnew/dialogs/dialog_board_reannotate.cpp:321
 msgid "Reference Designator Prefixes in Use"
-msgstr "קידומות סמני הפניה בשימוש"
+msgstr "קידומות מזהי הפניה בשימוש"
 
 #: pcbnew/dialogs/dialog_board_reannotate.cpp:338
 #, c-format
 msgid "(Excluding %s from reannotation.)"
-msgstr "(לא כולל %s ממספור מחדש.)"
+msgstr "(מחריג את %s ממספור מחדש.)"
 
 #: pcbnew/dialogs/dialog_board_reannotate.cpp:343
 msgid "Change Log"
@@ -37113,7 +37103,7 @@ msgstr "(ממוין לפי מיקום תצורת רכיב)"
 
 #: pcbnew/dialogs/dialog_board_reannotate.cpp:374
 msgid "(sorted by reference designator location)"
-msgstr "(ממוין לפי מיקום סמן ההפניה)"
+msgstr "(ממוין לפי מיקום מזהה ההפניה)"
 
 #: pcbnew/dialogs/dialog_board_reannotate.cpp:382
 #, c-format
@@ -37127,7 +37117,7 @@ msgstr "האפשרויות שנבחרו גרמו לשגיאות! שנה אותן
 #: pcbnew/dialogs/dialog_board_reannotate.cpp:409
 #, c-format
 msgid "PCB has %d empty or invalid reference designations."
-msgstr "במעגל המודפס יש %d סמני ייחוס ריקים או לא תקינים."
+msgstr "במעגל המודפס יש %d מזהי הפניה ריקים או לא תקינים."
 
 #: pcbnew/dialogs/dialog_board_reannotate.cpp:410
 msgid ""
@@ -37138,7 +37128,7 @@ msgstr "מומלץ להריץ DRC עם סימון 'בדוק התאמה בין מ
 #: pcbnew/dialogs/dialog_board_reannotate.cpp:414
 #, c-format
 msgid "<br/>    RefDes: %s; footprint: %s at %s on PCB."
-msgstr "<br/>    סמן הפניה: %s; תצורת רכיב: %s ב-%s על המעגל המודפס."
+msgstr "<br/>    מזהה הפניה: %s; תצורת רכיב: %s ב-%s על המעגל המודפס."
 
 #: pcbnew/dialogs/dialog_board_reannotate.cpp:422
 msgid "Reannotate anyway?"
@@ -37209,7 +37199,7 @@ msgid ""
 "This helps with misaligned parts."
 msgstr ""
 "מיקום הרכיב יעוגל\n"
-"לסריג זו לפני המיון.\n"
+"לסריג זה לפני המיון.\n"
 "זה עוזר עם חלקים לא מיושרים."
 
 #: pcbnew/dialogs/dialog_board_reannotate_base.cpp:165
@@ -37233,15 +37223,15 @@ msgstr "אחורי"
 
 #: pcbnew/dialogs/dialog_board_reannotate_base.cpp:193
 msgid "Exclude locked footprints"
-msgstr "אל תכלול תצורות רכיב נעולות"
+msgstr "החרג תצורות רכיב נעולות"
 
 #: pcbnew/dialogs/dialog_board_reannotate_base.cpp:194
 msgid "Locked footprints will not be reannotated"
-msgstr "תצורות רכיב נעולות לא יקבלו סימון מחדש"
+msgstr "תצורות רכיב נעולות לא ימוספרו מחדש"
 
 #: pcbnew/dialogs/dialog_board_reannotate_base.cpp:201
 msgid "Exclude references:"
-msgstr "אל תכלול הפניות:"
+msgstr "החרג מזהי הפניה:"
 
 #: pcbnew/dialogs/dialog_board_reannotate_base.cpp:203
 msgid ""
@@ -37257,7 +37247,7 @@ msgstr "התחלת הפניה קדמית:"
 
 #: pcbnew/dialogs/dialog_board_reannotate_base.cpp:228
 msgid "Starting reference designation for front."
-msgstr "סמן הפניה התחלתי לצד הקדמי."
+msgstr "מזהה הפניה התחלתי לצד הקדמי."
 
 #: pcbnew/dialogs/dialog_board_reannotate_base.cpp:233
 msgid "Default is 1"
@@ -37272,13 +37262,13 @@ msgid ""
 "Blank continues from front or enter a number greater than the highest "
 "reference designation on the front."
 msgstr ""
-"ריק ממשיך מהצד הקדמי או הזן מספר גדול מסמן ההפניה הגבוה ביותר בצד הקדמי."
+"ריק ממשיך מהצד הקדמי או הזן מספר גדול ממזהה ההפניה הגבוה ביותר בצד הקדמי."
 
 #: pcbnew/dialogs/dialog_board_reannotate_base.cpp:245
 msgid ""
 "Leave blank or zero, or enter a number greater than the highest reference "
 "designation on the front."
-msgstr "השאר ריק או אפס, או הזן מספר גדול מסמן ההפניה הגבוה ביותר בצד הקדמי."
+msgstr "השאר ריק או אפס, או הזן מספר גדול ממזהה ההפניה הגבוה ביותר בצד הקדמי."
 
 #: pcbnew/dialogs/dialog_board_reannotate_base.cpp:250
 msgid "Front prefix:"
@@ -37287,7 +37277,7 @@ msgstr "קידומת קדמית:"
 #: pcbnew/dialogs/dialog_board_reannotate_base.cpp:252
 #: pcbnew/dialogs/dialog_board_reannotate_base.cpp:257
 msgid "Optional prefix for component side reference designations (e.g. F_)"
-msgstr "קידומת אופציונלית לסמני ייחוס בצד הרכיבים (לדוגמה F_)"
+msgstr "קידומת אופציונלית למזהי הפניה בצד הרכיבים (לדוגמה F_)"
 
 #: pcbnew/dialogs/dialog_board_reannotate_base.cpp:261
 msgid "Back prefix:"
@@ -37296,7 +37286,7 @@ msgstr "קידומת אחורית:"
 #: pcbnew/dialogs/dialog_board_reannotate_base.cpp:263
 #: pcbnew/dialogs/dialog_board_reannotate_base.cpp:268
 msgid "Optional prefix for solder side reference designations (e.g. B_)"
-msgstr "קידומת אופציונלית לסמני ייחוס בצד ההלחמה (לדוגמה B_)"
+msgstr "קידומת אופציונלית למזהי הפניה בצד ההלחמה (לדוגמה B_)"
 
 #: pcbnew/dialogs/dialog_board_reannotate_base.cpp:272
 msgid "Remove front prefix"
@@ -37378,7 +37368,7 @@ msgstr "גדלים מוגדרים מראש"
 
 #: pcbnew/dialogs/dialog_board_setup.cpp:197
 msgid "Length-tuning Patterns"
-msgstr "דפוסי כוונון אורך"
+msgstr "תבניות כוונון אורך"
 
 #: pcbnew/dialogs/dialog_board_setup.cpp:207
 #: pcbnew/dialogs/dialog_import_settings_base.cpp:84
@@ -37399,14 +37389,12 @@ msgid "Project is missing or read-only. Some settings will not be editable."
 msgstr "הפרויקט חסר או לקריאה בלבד. חלק מההגדרות לא יהיו ניתנות לעריכה."
 
 #: pcbnew/dialogs/dialog_board_setup.cpp:302
-#, fuzzy
 msgid "Discard changes to custom rules?"
-msgstr "דרוס כללים מותאמים אישית"
+msgstr "להשליך את השינויים בכללים המותאמים אישית?"
 
 #: pcbnew/dialogs/dialog_board_setup.cpp:303
-#, fuzzy
 msgid "Discard Changes"
-msgstr "&השלך שינויים"
+msgstr "השלך שינויים"
 
 #: pcbnew/dialogs/dialog_board_setup.cpp:443
 #, c-format
@@ -37491,7 +37479,7 @@ msgstr "הפחת חורים משטח הלוח"
 #: pcbnew/dialogs/dialog_board_statistics_base.cpp:211
 #: pcbnew/dialogs/dialog_board_stats_job_base.cpp:65
 msgid "Exclude footprints with no pads"
-msgstr "אל תכלול תצורות רכיב ללא פדים"
+msgstr "החרג תצורות רכיב ללא פדים"
 
 #: pcbnew/dialogs/dialog_board_statistics_base.cpp:265
 msgid "Drill Holes"
@@ -37551,7 +37539,7 @@ msgstr "מזג גרפיקה חופפת לתוך פדים"
 msgid ""
 "(Pads which appear in a Net Tie pad group will not be considered for "
 "merging.)"
-msgstr "(פדים המופיעים בקבוצת פדי Net Tie לא ייחשבו למיזוג.)"
+msgstr "(פדים המופיעים בקבוצת פדי קשר רשתות לא ייחשבו למיזוג.)"
 
 #: pcbnew/dialogs/dialog_cleanup_graphics_base.cpp:41
 msgid "Fix discontinuities in board outlines"
@@ -37574,7 +37562,7 @@ msgstr "בנה שינויים"
 #: pcbnew/dialogs/dialog_cleanup_tracks_and_vias.cpp:211
 #: pcbnew/drc/drc_test_provider_copper_clearance.cpp:184
 msgid "Checking zones..."
-msgstr "בודק אזורים..."
+msgstr "בודק אזורי מילוי..."
 
 #: pcbnew/dialogs/dialog_cleanup_tracks_and_vias.cpp:221
 msgid "Rebuilding connectivity..."
@@ -37583,7 +37571,7 @@ msgstr "בונה מחדש קישוריות..."
 #: pcbnew/dialogs/dialog_cleanup_tracks_and_vias.cpp:235
 #: pcbnew/tools/drc_tool.cpp:160
 msgid "Refilling all zones..."
-msgstr "ממלא מחדש את כל האזורים..."
+msgstr "ממלא מחדש את כל אזורי המילוי..."
 
 #: pcbnew/dialogs/dialog_cleanup_tracks_and_vias.cpp:249
 msgid "Board Cleanup"
@@ -38077,19 +38065,19 @@ msgstr "סדר בחירה"
 msgid ""
 "This can conflict with reference designators in the schematic that have not "
 "yet been synchronized with the board."
-msgstr "פעולה זו עלולה להתנגש עם סמני ייחוס בסכימה שטרם סונכרנו עם הלוח."
+msgstr "פעולה זו עלולה להתנגש עם מזהי הפניה בסכימה שטרם סונכרנו עם הלוח."
 
 #: pcbnew/dialogs/dialog_create_array_base.cpp:516
 msgid "Footprint Annotation"
-msgstr "סימון תצורות רכיב"
+msgstr "מספור תצורות רכיב"
 
 #: pcbnew/dialogs/dialog_create_array_base.cpp:518
 msgid "Keep existing reference designators"
-msgstr "שמור סמני ייחוס קיימים"
+msgstr "שמור מזהי הפניה קיימים"
 
 #: pcbnew/dialogs/dialog_create_array_base.cpp:521
 msgid "Assign unique reference designators"
-msgstr "הקצה סמני ייחוס ייחודיים"
+msgstr "הקצה מזהי הפניה ייחודיים"
 
 #: pcbnew/dialogs/dialog_create_array_base.h:139
 #: pcbnew/tools/array_tool.cpp:397
@@ -38110,7 +38098,7 @@ msgstr "עריכת מאפייני מימד"
 
 #: pcbnew/dialogs/dialog_dimension_properties_base.cpp:22
 msgid "Leader Format"
-msgstr "פורמט מוביל"
+msgstr "פורמט קו מוביל"
 
 #: pcbnew/dialogs/dialog_dimension_properties_base.cpp:39
 msgid "Text frame:"
@@ -38119,7 +38107,7 @@ msgstr "מסגרת טקסט:"
 #: pcbnew/dialogs/dialog_dimension_properties_base.cpp:41
 #: pcbnew/dialogs/dialog_dimension_properties_base.cpp:49
 msgid "Draw a shape around the leader text"
-msgstr "צייר צורה סביב טקסט המוביל"
+msgstr "צייר צורה סביב טקסט הקו המוביל"
 
 #: pcbnew/dialogs/dialog_dimension_properties_base.cpp:69
 #: pcbnew/dialogs/dialog_dimension_properties_base.cpp:89
@@ -38569,7 +38557,7 @@ msgstr "שנה תצורת/ות רכיב נבחרת/ות"
 
 #: pcbnew/dialogs/dialog_exchange_footprints.cpp:70
 msgid "Change footprints matching reference designator:"
-msgstr "שנה תצורות רכיב התואמות לסמן הפניה:"
+msgstr "שנה תצורות רכיב התואמות למזהה הפניה:"
 
 #: pcbnew/dialogs/dialog_exchange_footprints.cpp:71
 msgid "Change footprints matching value:"
@@ -38654,7 +38642,7 @@ msgstr "עדכן תצורת/ות רכיב נבחרת/ות"
 
 #: pcbnew/dialogs/dialog_exchange_footprints_base.cpp:31
 msgid "Update footprints matching reference designator:"
-msgstr "עדכן תצורות רכיב התואמות לסמן הפניה:"
+msgstr "עדכן תצורות רכיב התואמות למזהה הפניה:"
 
 #: pcbnew/dialogs/dialog_exchange_footprints_base.cpp:39
 msgid "Update footprints matching value:"
@@ -38812,7 +38800,7 @@ msgid ""
 "Revision string for the BOM section. Auto-populated from schematic title "
 "block revision"
 msgstr ""
-"מחרוזת מהדורה עבור מדור BOM. מאוכלס אוטומטית ממהדורת בלוק הכותרת של הסכימה"
+"מחרוזת מהדורה עבור מדור BOM. מאוכלס אוטומטית ממהדורת תיבת הכותרת של הסכימה"
 
 #: pcbnew/dialogs/dialog_export_2581_base.cpp:132
 msgid "Internal ID:"
@@ -39201,7 +39189,7 @@ msgstr "רכיבים התואמים לסינון:"
 msgid ""
 "A list of comma-selected reference designators to export (wildcards are "
 "supported)"
-msgstr "רשימה של סמני ייחוס מופרדים בפסיקים לייצוא (תווי כללה נתמכים)"
+msgstr "רשימה של מזהי הפניה מופרדים בפסיקים לייצוא (תווי כללה נתמכים)"
 
 #: pcbnew/dialogs/dialog_export_step_base.cpp:130
 msgid "Conductor Options"
@@ -39436,7 +39424,7 @@ msgstr "כלול קדחי &מעבר"
 
 #: pcbnew/dialogs/dialog_filter_selection_base.cpp:51
 msgid "Include &zones"
-msgstr "כלול &אזורים"
+msgstr "כלול &אזורי מילוי"
 
 #: pcbnew/dialogs/dialog_filter_selection_base.h:56
 msgid "Filter Selected Items"
@@ -39483,11 +39471,11 @@ msgstr "גלי&שה מחזורית"
 
 #: pcbnew/dialogs/dialog_find_base.cpp:76
 msgid "Search footprint reference &designators"
-msgstr "חפש בסמני ייחוס של תצורות &רכיב"
+msgstr "חפש במזהי הפניה של תצורות &רכיב"
 
 #: pcbnew/dialogs/dialog_find_base.cpp:80
 msgid "Search DRC &markers"
-msgstr "חפש סמני &DRC"
+msgstr "חפש סימוני &DRC"
 
 #: pcbnew/dialogs/dialog_find_base.cpp:84
 msgid "Search footprint &values"
@@ -39650,7 +39638,7 @@ msgstr "היסט Y"
 #: pcbnew/dialogs/panel_fp_editor_field_defaults_base.cpp:56
 #: pcbnew/plot_board_layers.cpp:178
 msgid "Reference designator"
-msgstr "מציין הפניה"
+msgstr "מזהה הפניה"
 
 #: pcbnew/dialogs/dialog_footprint_properties_base.cpp:150
 #: pcbnew/dialogs/dialog_render_job_base.cpp:130
@@ -39713,7 +39701,7 @@ msgstr "מרווחים"
 
 #: pcbnew/dialogs/dialog_footprint_properties_base.cpp:263
 msgid "Leave values blank to use Board Setup values."
-msgstr "השאר ערכים ריקים כדי להשתמש בערכי הגדרת הלוח."
+msgstr "השאר ערכים ריקים כדי להשתמש בערכי הגדרות הלוח."
 
 #: pcbnew/dialogs/dialog_footprint_properties_base.cpp:273
 #: pcbnew/dialogs/dialog_footprint_properties_fp_editor_base.cpp:339
@@ -39990,7 +39978,7 @@ msgstr "חיבור לאזורי נחושת"
 
 #: pcbnew/dialogs/dialog_footprint_properties_fp_editor_base.cpp:462
 msgid "Net Ties"
-msgstr "קשרי רשת"
+msgstr "קשרי רשתות"
 
 #: pcbnew/dialogs/dialog_footprint_properties_fp_editor_base.cpp:464
 msgid "Pad groups allowed to short different nets:"
@@ -40223,11 +40211,11 @@ msgstr "כלול רק תצורות רכיב מסוג SMD"
 
 #: pcbnew/dialogs/dialog_gen_footprint_position_file_base.cpp:107
 msgid "Exclude all footprints with through hole pads"
-msgstr "הוצא את כל תצורות הרכיב עם פדי חור עובר"
+msgstr "החרג את כל תצורות הרכיב עם פדי חור עובר"
 
 #: pcbnew/dialogs/dialog_gen_footprint_position_file_base.cpp:113
 msgid "Exclude all footprints with the Exclude from BOM flag set"
-msgstr "הוצא את כל תצורות הרכיב עם דגל הוצאה מ-BOM"
+msgstr "החרג את כל תצורות הרכיב עם דגל החרגה מ-BOM"
 
 #: pcbnew/dialogs/dialog_gen_footprint_position_file_base.cpp:116
 msgid "Include board edge layer"
@@ -40310,7 +40298,7 @@ msgstr "Gerber X2"
 
 #: pcbnew/dialogs/dialog_gendrill_base.cpp:93
 msgid "Generate tenting layers"
-msgstr "צור שכבות כיסוי"
+msgstr "צור שכבות חיפוי"
 
 #: pcbnew/dialogs/dialog_gendrill_base.cpp:107
 msgid "Generate map:"
@@ -40377,7 +40365,7 @@ msgstr "אובייקטי מחולל"
 #: pcbnew/dialogs/dialog_get_footprint_by_name_base.cpp:28
 #: pcbnew/dialogs/dialog_text_properties_base.cpp:67
 msgid "Reference designator:"
-msgstr "סמן הפניה:"
+msgstr "מזהה הפניה:"
 
 #: pcbnew/dialogs/dialog_get_footprint_by_name_base.cpp:35
 msgid "(specify multiple items separated by spaces for successive placement)"
@@ -40407,7 +40395,7 @@ msgstr "פריטים למחיקה"
 #: pcbnew/widgets/panel_selection_filter_base.cpp:53
 #: pcbnew/widgets/search_handlers.cpp:224
 msgid "Zones"
-msgstr "אזורים"
+msgstr "אזורי מילוי"
 
 #: pcbnew/dialogs/dialog_global_deletion_base.cpp:31
 msgid "Board outlines"
@@ -40814,7 +40802,7 @@ msgstr "שדות נוספים של תצורת רכיב"
 
 #: pcbnew/dialogs/dialog_global_edit_text_and_graphics_base.cpp:47
 msgid "Footprint fields that are not the reference designator or value field"
-msgstr "שדות תצורת רכיב שאינם שדה סמן ההפניה או שדה הערך"
+msgstr "שדות תצורת רכיב שאינם שדה מזהה ההפניה או שדה הערך"
 
 #: pcbnew/dialogs/dialog_global_edit_text_and_graphics_base.cpp:51
 msgid "PCB dimensions"
@@ -40873,7 +40861,7 @@ msgstr "בחירה לא ידועה"
 
 #: pcbnew/dialogs/dialog_global_edit_tracks_and_vias_base.cpp:45
 msgid "Microvias"
-msgstr "מיקרו-קדחי מעבר"
+msgstr "מיקרו-קדחים"
 
 #: pcbnew/dialogs/dialog_global_edit_tracks_and_vias_base.cpp:111
 msgid "Filter tracks by width:"
@@ -40965,7 +40953,7 @@ msgstr "קורא קובץ רשימת רשתות '%s'.\n"
 
 #: pcbnew/dialogs/dialog_import_netlist.cpp:221
 msgid "Using reference designators to match symbols and footprints.\n"
-msgstr "שימוש בסמני ייחוס להתאמת סמלים ותצורות רכיב.\n"
+msgstr "שימוש במזהי הפניה להתאמת סמלים ותצורות רכיב.\n"
 
 #: pcbnew/dialogs/dialog_import_netlist.cpp:223
 msgid "Using tstamps (unique IDs) to match symbols and footprints.\n"
@@ -40981,7 +40969,7 @@ msgstr "קשר תצורות רכיב באמצעות tstamps של רכיבים (�
 
 #: pcbnew/dialogs/dialog_import_netlist_base.cpp:42
 msgid "Link footprints using reference designators"
-msgstr "קשר תצורות רכיב באמצעות סמני ייחוס"
+msgstr "קשר תצורות רכיב באמצעות מזהי הפניה"
 
 #: pcbnew/dialogs/dialog_import_netlist_base.cpp:44
 msgid "Link Method"
@@ -41032,7 +41020,7 @@ msgstr "ברירות מחדל של מסיכת הלחמה/משחת הלחמה"
 
 #: pcbnew/dialogs/dialog_import_settings_base.cpp:57
 msgid "Zone hatched fill offsets"
-msgstr "היסטי מילוי משורטט של אזור מילוי"
+msgstr "היסטי מילוי משורג של אזור מילוי"
 
 #: pcbnew/dialogs/dialog_import_settings_base.cpp:60
 msgid "Text && graphics default properties"
@@ -41297,20 +41285,20 @@ msgstr "גיליונות"
 
 #: pcbnew/dialogs/dialog_multichannel_generate_rule_areas_base.cpp:42
 msgid "Replace existing placement rule areas"
-msgstr "החלף אזורי כללי מיקום קיימים"
+msgstr "החלף אזורי כלל מיקום קיימים"
 
 #: pcbnew/dialogs/dialog_multichannel_generate_rule_areas_base.cpp:45
 msgid "Group footprints with their placement rule areas"
-msgstr "קבץ תצורות רכיב עם אזורי כללי המיקום שלהם"
+msgstr "קבץ תצורות רכיב עם אזורי כלל המיקום שלהן"
 
 #: pcbnew/dialogs/dialog_multichannel_generate_rule_areas_base.h:56
 msgid "Generate Multichannel Rule Areas"
-msgstr "צור אזורי כללים רב-ערוציים"
+msgstr "צור אזורי כלל רב-ערוציים"
 
 #: pcbnew/dialogs/dialog_multichannel_repeat_layout.cpp:190
 #, c-format
 msgid "Rule area topologies do not match: %s"
-msgstr "טופולוגיות אזורי הכללים אינן תואמות: %s"
+msgstr "טופולוגיות אזורי הכלל אינן תואמות: %s"
 
 #: pcbnew/dialogs/dialog_multichannel_repeat_layout_base.cpp:34
 msgid "Reference rule area:"
@@ -41364,7 +41352,7 @@ msgstr "העתק טקסט, צורות, אזורי מילוי ופריטים נו
 
 #: pcbnew/dialogs/dialog_multichannel_repeat_layout_base.cpp:120
 msgid "Group items with their target rule areas"
-msgstr "קבץ פריטים עם אזורי כללי היעד שלהם"
+msgstr "קבץ פריטים עם אזורי הכלל המיועדים להם"
 
 #: pcbnew/dialogs/dialog_multichannel_repeat_layout_base.cpp:123
 msgid "Include locked items"
@@ -41399,19 +41387,19 @@ msgstr "סגנון קו מתאר:"
 #: pcbnew/dialogs/dialog_rule_area_properties_base.cpp:75
 #: pcbnew/dialogs/panel_zone_properties_base.cpp:163 pcbnew/zone.cpp:1069
 msgid "Hatched"
-msgstr "משורטט"
+msgstr "משורג"
 
 #: pcbnew/dialogs/dialog_non_copper_zones_properties_base.cpp:62
 #: pcbnew/dialogs/dialog_rule_area_properties_base.cpp:75
 #: pcbnew/dialogs/panel_zone_properties_base.cpp:163
 msgid "Fully hatched"
-msgstr "משורטט במלואו"
+msgstr "משורג במלואו"
 
 #: pcbnew/dialogs/dialog_non_copper_zones_properties_base.cpp:68
 #: pcbnew/dialogs/dialog_rule_area_properties_base.cpp:81
 #: pcbnew/dialogs/panel_zone_properties_base.cpp:169
 msgid "Outline hatch pitch:"
-msgstr "פסיעת שריטת קו מתאר:"
+msgstr "פסיעת שריגת קו מתאר:"
 
 #: pcbnew/dialogs/dialog_non_copper_zones_properties_base.cpp:79
 #: pcbnew/dialogs/panel_zone_properties_base.cpp:87
@@ -41453,7 +41441,7 @@ msgstr "מילוי מלא"
 #: pcbnew/dialogs/dialog_non_copper_zones_properties_base.cpp:132
 #: pcbnew/zone.cpp:2003
 msgid "Hatch pattern"
-msgstr "תבנית משורטטת"
+msgstr "תבנית שריגה"
 
 #: pcbnew/dialogs/dialog_non_copper_zones_properties_base.cpp:148
 msgid "degree"
@@ -41462,12 +41450,12 @@ msgstr "מעלות"
 #: pcbnew/dialogs/dialog_non_copper_zones_properties_base.cpp:152
 #: pcbnew/dialogs/panel_zone_properties_base.cpp:215
 msgid "Hatch width:"
-msgstr "רוחב שריטה:"
+msgstr "רוחב שריגה:"
 
 #: pcbnew/dialogs/dialog_non_copper_zones_properties_base.cpp:163
 #: pcbnew/dialogs/panel_zone_properties_base.cpp:226
 msgid "Hatch gap:"
-msgstr "רווח שריטה:"
+msgstr "רווח שריגה:"
 
 #: pcbnew/dialogs/dialog_non_copper_zones_properties_base.cpp:174
 #: pcbnew/dialogs/panel_zone_properties_base.cpp:237
@@ -41643,7 +41631,7 @@ msgstr "שכבות פנימיות"
 msgid ""
 "Switching to non-circular hole will disable backdrills and post-machining. "
 "Continue?"
-msgstr "מעבר לחור לא עגול ישבית קידוח חוזר ועיבוד שלאחר ייצור. להמשיך?"
+msgstr "מעבר לחור לא עגול ישבית קידוחי גב ועיבוד שלאחר ייצור. להמשיך?"
 
 #: pcbnew/dialogs/dialog_pad_properties.cpp:1221
 #, c-format
@@ -41988,7 +41976,7 @@ msgstr "פד מחורץ (חור עובר בלבד)"
 
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:616
 msgid "Press-fit (round TH only)"
-msgstr "כיווץ (חור עובר עגול בלבד)"
+msgstr "התאמה בלחץ (חור עובר עגול בלבד)"
 
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:648
 #: pcbnew/dialogs/dialog_track_via_properties_base.cpp:629
@@ -42153,11 +42141,11 @@ msgstr "תצוגה מקדימה של פד במצב סקיצה"
 
 #: pcbnew/dialogs/dialog_plot.cpp:140
 msgid "Refill zones before plotting"
-msgstr "מלא מחדש אזורים לפני שרטוט"
+msgstr "מלא מחדש אזורי מילוי לפני שרטוט"
 
 #: pcbnew/dialogs/dialog_plot.cpp:200
 msgid "Plot on All Layers"
-msgstr "הדפס בכל השכבות"
+msgstr "שרטט בכל השכבות"
 
 #: pcbnew/dialogs/dialog_plot.cpp:229
 msgid "Move current selection up"
@@ -42172,11 +42160,10 @@ msgid "Generate Drill Files..."
 msgstr "צור קבצי קידוח..."
 
 #: pcbnew/dialogs/dialog_plot.cpp:478
-#, fuzzy
 msgid ""
 "Target file for the plot. Can be absolute or relative to the board file "
 "location."
-msgstr "תיקיית יעד לקבצי שרטוט. יכולה להיות מוחלטת או יחסית למיקום קובץ הלוח."
+msgstr "קובץ היעד לשרטוט. יכול להיות נתיב מוחלט או יחסי למיקום קובץ הלוח."
 
 #: pcbnew/dialogs/dialog_plot.cpp:704
 #: pcbnew/dialogs/dialog_print_pcbnew.cpp:278
@@ -42222,7 +42209,7 @@ msgstr ""
 
 #: pcbnew/dialogs/dialog_plot.cpp:1261
 msgid "No layer selected, Nothing to plot"
-msgstr "לא נבחרה שכבה, אין מה להדפיס"
+msgstr "לא נבחרה שכבה, אין מה לשרטט"
 
 #: pcbnew/dialogs/dialog_plot.cpp:1322
 msgid "Warning: Scale option set to a very small value"
@@ -42281,7 +42268,7 @@ msgstr "סקיצת פדים על שכבות ייצור"
 
 #: pcbnew/dialogs/dialog_plot_base.cpp:138
 msgid "Include pad outlines on F.Fab and B.Fab layers when plotting"
-msgstr "כלול קווי מתאר של פדים בשכבות F.Fab ו-B.Fab בעת הדפסה"
+msgstr "כלול קווי מתאר של פדים בשכבות F.Fab ו-B.Fab בעת שרטוט"
 
 #: pcbnew/dialogs/dialog_plot_base.cpp:142
 msgid "Include pad numbers"
@@ -42988,7 +42975,7 @@ msgstr "אזורים אסורים"
 
 #: pcbnew/dialogs/dialog_rule_area_properties.cpp:186
 msgid "Convert to Rule Area"
-msgstr "המר לאזור כללים"
+msgstr "המר לאזור כלל"
 
 #: pcbnew/dialogs/dialog_rule_area_properties.cpp:316
 msgid "Not found on board: "
@@ -43005,7 +42992,7 @@ msgstr "שם אזור:"
 #: pcbnew/dialogs/dialog_rule_area_properties_base.cpp:43
 #: pcbnew/dialogs/dialog_rule_area_properties_base.cpp:51
 msgid "A unique name for this rule area for use in DRC rules"
-msgstr "שם ייחודי לאזור כללים זה לשימוש בכללי DRC"
+msgstr "שם ייחודי לאזור כלל זה לשימוש בכללי DRC"
 
 #: pcbnew/dialogs/dialog_rule_area_properties_base.cpp:71
 #: pcbnew/dialogs/panel_zone_properties_base.cpp:159
@@ -43014,7 +43001,7 @@ msgstr "תצוגת קו מתאר:"
 
 #: pcbnew/dialogs/dialog_rule_area_properties_base.cpp:86
 msgid "Distance between parallel lines used for hatching the area"
-msgstr "מרחק בין קווים מקבילים המשמשים לקווי צלב של האזור"
+msgstr "מרחק בין קווים מקבילים המשמשים לשריגת האזור"
 
 #: pcbnew/dialogs/dialog_shape_properties.cpp:198
 msgid "Rectangle cannot be zero-sized."
@@ -43267,12 +43254,12 @@ msgstr "בטל שינויים"
 #: pcbnew/dialogs/dialog_track_via_properties.cpp:967
 #, c-format
 msgid "Changing the net will also update %s pad %s to %s."
-msgstr "שינוי הרשת יעדכן גם את פד %s של %s ל-%s."
+msgstr "שינוי הרשת יעדכן גם את %s פד %s ל-%s."
 
 #: pcbnew/dialogs/dialog_track_via_properties.cpp:976
 #, c-format
 msgid "Changing the net will also update %s pad %s and %s pad %s to %s."
-msgstr "שינוי הרשת יעדכן גם את פד %s של %s ופד %s של %s ל-%s."
+msgstr "שינוי הרשת יעדכן גם את %s פד %s ואת %s פד %s ל-%s."
 
 #: pcbnew/dialogs/dialog_track_via_properties.cpp:985
 #, c-format
@@ -43343,7 +43330,7 @@ msgstr "סוג קדח מעבר:"
 #: pcbnew/drc/rule_editor/drc_re_via_style_overlay_panel.cpp:61
 #: pcbnew/pcb_track.cpp:2952
 msgid "Through"
-msgstr "עובר"
+msgstr "חודר"
 
 #: pcbnew/dialogs/dialog_track_via_properties_base.cpp:355
 #: pcbnew/drc/rule_editor/drc_re_via_style_overlay_panel.cpp:62
@@ -43417,11 +43404,11 @@ msgstr "מימדי מוליך וקדח מעבר"
 
 #: pcbnew/dialogs/dialog_tuning_pattern_properties.cpp:59
 msgid "Target Skew: "
-msgstr "סטייה יעד: "
+msgstr "סטיית יעד: "
 
 #: pcbnew/dialogs/dialog_tuning_pattern_properties.cpp:60
 msgid "Target Skew Delay: "
-msgstr "השהיית סטייה יעד: "
+msgstr "השהיית סטיית יעד: "
 
 #: pcbnew/dialogs/dialog_tuning_pattern_properties.cpp:132
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2238
@@ -43509,7 +43496,7 @@ msgstr "חד-צדדי"
 
 #: pcbnew/dialogs/dialog_tuning_pattern_properties_base.h:81
 msgid "Tuning Pattern Properties"
-msgstr "מאפייני דפוס כוונון"
+msgstr "מאפייני תבנית כוונון"
 
 #: pcbnew/dialogs/dialog_unused_pad_layers.cpp:51
 msgid "Remove Unused Layers"
@@ -43698,7 +43685,7 @@ msgstr "שם גיליון:"
 
 #: pcbnew/dialogs/panel_display_options_base.cpp:41
 msgid "Use via color for normal through hole padstacks"
-msgstr "השתמש בצבע קדח מעבר עבור מחסניות פדי חור עובר רגילות"
+msgstr "השתמש בצבע קדח מעבר עבור מבני פדים רגילים של חור עובר"
 
 #: pcbnew/dialogs/panel_display_options_base.cpp:47
 msgid "Clearance Outlines"
@@ -43933,11 +43920,11 @@ msgstr "הצג התנגשויות חצר בעת הזזה/גרירה"
 
 #: pcbnew/dialogs/panel_edit_options_base.cpp:441
 msgid "Automatically refill zones"
-msgstr "מלא מחדש אזורים אוטומטית"
+msgstr "מלא מחדש אזורי מילוי אוטומטית"
 
 #: pcbnew/dialogs/panel_edit_options_base.cpp:443
 msgid "If checked, zones will be re-filled after each edit operation"
-msgstr "אם מסומן, האזורים ימולאו מחדש לאחר כל פעולת עריכה"
+msgstr "אם מסומן, אזורי המילוי ימולאו מחדש לאחר כל פעולת עריכה"
 
 #: pcbnew/dialogs/panel_fp_editor_color_settings.cpp:112
 msgid "Internal Layers"
@@ -44116,7 +44103,7 @@ msgstr "עולה למטה"
 
 #: pcbnew/dialogs/panel_rule_area_properties_keepout_base.cpp:18
 msgid "Keep out tracks"
-msgstr "חסום מוליכים"
+msgstr "אסור מוליכים"
 
 #: pcbnew/dialogs/panel_rule_area_properties_keepout_base.cpp:19
 msgid "Prevent tracks from routing into this area"
@@ -44124,7 +44111,7 @@ msgstr "מנע ניתוב מוליכים לתוך אזור זה"
 
 #: pcbnew/dialogs/panel_rule_area_properties_keepout_base.cpp:23
 msgid "Keep out vias"
-msgstr "מנע קדחי מעבר"
+msgstr "אסור קדחי מעבר"
 
 #: pcbnew/dialogs/panel_rule_area_properties_keepout_base.cpp:24
 msgid "Prevent vias from being placed in this area"
@@ -44132,7 +44119,7 @@ msgstr "מנע הצבת קדחי מעבר באזור זה"
 
 #: pcbnew/dialogs/panel_rule_area_properties_keepout_base.cpp:28
 msgid "Keep out pads"
-msgstr "הרחק פדים"
+msgstr "אסור פדים"
 
 #: pcbnew/dialogs/panel_rule_area_properties_keepout_base.cpp:29
 msgid "Raise a DRC error if a pad overlaps this area"
@@ -44140,7 +44127,7 @@ msgstr "הצג שגיאת DRC אם פד חופף לאזור זה"
 
 #: pcbnew/dialogs/panel_rule_area_properties_keepout_base.cpp:33
 msgid "Keep out zone fills"
-msgstr "מנע מילוי אזורים"
+msgstr "אסור מילוי אזורים"
 
 #: pcbnew/dialogs/panel_rule_area_properties_keepout_base.cpp:34
 msgid "Zones will not fill copper into this area"
@@ -44148,7 +44135,7 @@ msgstr "אזורי מילוי לא ימלאו נחושת באזור זה"
 
 #: pcbnew/dialogs/panel_rule_area_properties_keepout_base.cpp:38
 msgid "Keep out footprints"
-msgstr "אזור אסור לתצורות רכיב"
+msgstr "אסור תצורות רכיב"
 
 #: pcbnew/dialogs/panel_rule_area_properties_keepout_base.cpp:39
 msgid "Raise a DRC error if a footprint courtyard overlaps this area"
@@ -44178,7 +44165,7 @@ msgid ""
 "\n"
 "<br>\n"
 msgstr ""
-"### Clause\n"
+"### סעיף\n"
 "\n"
 "    (condition \"<expression>\")\n"
 "\n"
@@ -44194,7 +44181,7 @@ msgid ""
 msgstr ""
 "### הערות\n"
 "\n"
-"השתמש ב-Ctrl+/ כדי להגיב או לבטל הגבה של שורות.\n"
+"השתמש ב-Ctrl+/ כדי להוסיף או להסיר הערה משורות.\n"
 "<br><br><br>\n"
 "\n"
 
@@ -44420,7 +44407,7 @@ msgid ""
 "is ignored."
 msgstr ""
 "כשמופעל, המרחק בין שכבות נחושת ייכלל בחישובי אורך מוליך עבור מוליכים עם קדחי "
-"מעבר. כשמושבת, גובה מבנה קדחי המעבר יתעלם."
+"מעבר. כשמושבת, לא תתבצע התחשבות בגובה מבנה קדחי המעבר."
 
 #: pcbnew/dialogs/panel_setup_dimensions_base.cpp:17
 msgid "Default Properties for New Dimension Objects"
@@ -44694,7 +44681,8 @@ msgid ""
 "Consult your PCB manufacturer's specifications for solder mask expansion, "
 "web width, and clearance settings."
 msgstr ""
-"עיין במפרטי יצרן המעגל המודפס שלך להגדרות הרחבת מסיכת הלחמה, רוחב רשת ומרווח."
+"עיין במפרטי יצרן המעגל המודפס שלך להגדרות הרחבת מסיכת הלחמה, רוחב גשר המסיכה "
+"ומרווח."
 
 #: pcbnew/dialogs/panel_setup_mask_and_paste_base.cpp:33
 msgid ""
@@ -44720,7 +44708,7 @@ msgstr ""
 
 #: pcbnew/dialogs/panel_setup_mask_and_paste_base.cpp:75
 msgid "Solder mask minimum web width:"
-msgstr "רוחב רשת מינימלי של מסיכת הלחמה:"
+msgstr "רוחב גשר מינימלי של מסיכת הלחמה:"
 
 #: pcbnew/dialogs/panel_setup_mask_and_paste_base.cpp:77
 #: pcbnew/dialogs/panel_setup_mask_and_paste_base.cpp:82
@@ -44759,7 +44747,7 @@ msgstr ""
 
 #: pcbnew/dialogs/panel_setup_mask_and_paste_base.cpp:113
 msgid "Tent vias:"
-msgstr "כיסוי קדחי מעבר:"
+msgstr "חיפוי קדחי מעבר:"
 
 #: pcbnew/dialogs/panel_setup_mask_and_paste_base.cpp:118
 #: pcbnew/dialogs/panel_setup_mask_and_paste_base.cpp:123
@@ -44767,8 +44755,8 @@ msgid ""
 "Tented: vias are covered with solder mask.\n"
 "Not tented: vias are not covered with solder mask."
 msgstr ""
-"מכוסה: קדחי מעבר מכוסים במסיכת הלחמה.\n"
-"לא מכוסה: קדחי מעבר אינם מכוסים במסיכת הלחמה."
+"מחופה: קדחי מעבר מכוסים במסיכת הלחמה.\n"
+"לא מחופה: קדחי מעבר אינם מכוסים במסיכת הלחמה."
 
 #: pcbnew/dialogs/panel_setup_mask_and_paste_base.cpp:136
 msgid "Solder Paste Settings"
@@ -46074,159 +46062,162 @@ msgid ""
 msgstr ""
 "### דוגמאות נוספות\n"
 "\n"
-"(rule \"copper keepout\"\n"
-"(constraint disallow track via zone)\n"
-"(condition \"A.intersectsArea('zone3')\"))\n"
+"    (rule \"copper keepout\"\n"
+"       (constraint disallow track via zone)\n"
+"       (condition \"A.intersectsArea('zone3')\"))\n"
 "\n"
 "\n"
-"(rule \"BGA neckdown\"\n"
-"(constraint track_width (min 0.2mm) (opt 0.25mm))\n"
-"(constraint clearance (min 0.05mm) (opt 0.08mm))\n"
-"(condition \"A.intersectsCourtyard('U3')\"))\n"
+"    (rule \"BGA neckdown\"\n"
+"       (constraint track_width (min 0.2mm) (opt 0.25mm))\n"
+"       (constraint clearance (min 0.05mm) (opt 0.08mm))\n"
+"       (condition \"A.intersectsCourtyard('U3')\"))\n"
 "\n"
 "\n"
-"# מנע הדפס משי מעל קדחי מעבר מכוסים\n"
-"(rule silk_over_via\n"
-"(constraint silk_clearance (min 0.2mm))\n"
-"(condition \"A.Type == '*Text' && B.Type == 'Via'\"))\n"
+"    # מנע הדפסת משי מעל קדחי מעבר מכוסים\n"
+"    (rule silk_over_via\n"
+"       (constraint silk_clearance (min 0.2mm))\n"
+"       (condition \"A.Type == '*Text' && B.Type == 'Via'\"))\n"
 "\n"
 "\n"
-"(rule \"Distance between Vias of Different Nets\"\n"
-"(constraint hole_to_hole (min 0.254mm))\n"
-"(condition \"A.Type == 'Via' && B.Type == 'Via' && A.Net != B.Net\"))\n"
-"\n"
-"(rule \"Clearance between Pads of Different Nets\"\n"
-"(constraint clearance (min 3.0mm))\n"
-"(condition \"A.Type == 'Pad' && B.Type == 'Pad' && A.Net != B.Net\"))\n"
+"    (rule \"Distance between Vias of Different Nets\"\n"
+"        (constraint hole_to_hole (min 0.254mm))\n"
+"        (condition \"A.Type == 'Via' && B.Type == 'Via' && A.Net != B.Net\"))"
 "\n"
 "\n"
-"(rule \"Via Hole to Track Clearance\"\n"
-"(constraint hole_clearance (min 0.254mm))\n"
-"(condition \"A.Type == 'Via' && B.Type == 'Track'\"))\n"
-"\n"
-"(rule \"Pad to Track Clearance\"\n"
-"(constraint clearance (min 0.2mm))\n"
-"(condition \"A.Type == 'Pad' && B.Type == 'Track'\"))\n"
+"    (rule \"Clearance between Pads of Different Nets\"\n"
+"        (constraint clearance (min 3.0mm))\n"
+"        (condition \"A.Type == 'Pad' && B.Type == 'Pad' && A.Net != B.Net\"))"
 "\n"
 "\n"
-"(rule \"clearance-to-1mm-cutout\"\n"
-"(constraint edge_clearance (min 0.8mm))\n"
-"(condition \"A.Layer == 'Edge.Cuts' && A.Line_Width == 1.0mm\"))\n"
+"\n"
+"    (rule \"Via Hole to Track Clearance\"\n"
+"        (constraint hole_clearance (min 0.254mm))\n"
+"        (condition \"A.Type == 'Via' && B.Type == 'Track'\"))\n"
+"\n"
+"    (rule \"Pad to Track Clearance\"\n"
+"        (constraint clearance (min 0.2mm))\n"
+"        (condition \"A.Type == 'Pad' && B.Type == 'Track'\"))\n"
 "\n"
 "\n"
-"(rule \"Max Drill Hole Size Mechanical\"\n"
-"(constraint hole_size (max 6.3mm))\n"
-"(condition \"A.Pad_Type == 'NPTH, mechanical'\"))\n"
-"\n"
-"(rule \"Max Drill Hole Size PTH\"\n"
-"(constraint hole_size (max 6.35mm))\n"
-"(condition \"A.Pad_Type == 'Through-hole'\"))\n"
+"    (rule \"clearance-to-1mm-cutout\"\n"
+"        (constraint edge_clearance (min 0.8mm))\n"
+"        (condition \"A.Layer == 'Edge.Cuts' && A.Line_Width == 1.0mm\"))\n"
 "\n"
 "\n"
-"# ציין מרווח מיטבי עבור זוג דיפרנציאלי מסוים\n"
-"(rule \"dp clock gap\"\n"
-"(constraint diff_pair_gap (opt \"0.8mm\"))\n"
-"(condition \"A.inDiffPair('/CLK')\"))\n"
+"    (rule \"Max Drill Hole Size Mechanical\"\n"
+"        (constraint hole_size (max 6.3mm))\n"
+"        (condition \"A.Pad_Type == 'NPTH, mechanical'\"))\n"
 "\n"
-"# ציין מרווח גדול יותר סביב כל זוג דיפרנציאלי\n"
-"(rule \"dp clearance\"\n"
-"(constraint clearance (min \"1.5mm\"))\n"
-"(condition \"A.inDiffPair('*') && !AB.isCoupledDiffPair()\"))\n"
+"    (rule \"Max Drill Hole Size PTH\"\n"
+"        (constraint hole_size (max 6.35mm))\n"
+"        (condition \"A.Pad_Type == 'Through-hole'\"))\n"
 "\n"
 "\n"
-"# אל תשתמש בשחרור תרמי בפדי מפזר חום\n"
-"(rule heat_sink_pad\n"
-"(constraint zone_connection solid)\n"
-"(condition \"A.Fabrication_Property == 'Heatsink pad'\"))\n"
+"    # ציין מרווח מיטבי עבור זוג דיפרנציאלי מסוים\n"
+"    (rule \"dp clock gap\"\n"
+"        (constraint diff_pair_gap (opt \"0.8mm\"))\n"
+"        (condition \"A.inDiffPair('/CLK')\"))\n"
 "\n"
-"# דרוש שכל ארבע זרועות השחרור התרמי יתחברו לאזור האב\n"
-"(rule fully_spoked_pads\n"
-"(constraint min_resolved_spokes 4))\n"
-"\n"
-"# הגדר מרווח שחרור תרמי ורוחב זרוע עבור כל האזורים\n"
-"(rule defined_relief\n"
-"(constraint thermal_relief_gap (min 10mil))\n"
-"(constraint thermal_spoke_width (min 12mil)))\n"
-"\n"
-"# דרוס מרווח שחרור תרמי ורוחב זרוע עבור אזורי GND ו-PWR\n"
-"(rule defined_relief_pwr\n"
-"(constraint thermal_relief_gap (min 10mil))\n"
-"(constraint thermal_spoke_width (min 12mil))\n"
-"(condition \"A.Name == 'zone_GND' || A.Name == 'zone_PWR'\"))\n"
-"\n"
-"# מנע מילויי נחושת מתחת לחצרות של קבלים\n"
-"(rule no_copper_under_caps\n"
-"(constraint physical_clearance (min 0mm))\n"
-"(condition \"A.Type == 'Zone' && B.Reference == 'C*'\"))\n"
+"    # ציין מרווח גדול יותר סביב כל זוג דיפרנציאלי\n"
+"    (rule \"dp clearance\"\n"
+"        (constraint clearance (min \"1.5mm\"))\n"
+"        (condition \"A.inDiffPair('*') && !AB.isCoupledDiffPair()\"))\n"
 "\n"
 "\n"
-"# מנע נדידת בדיל מפדי SMD\n"
-"(rule holes_in_pads\n"
-"(constraint physical_hole_clearance (min 0.2mm))\n"
-"(condition \"B.Pad_Type == 'SMD'\"))\n"
+"    # אל תשתמש בשחרור תרמי בפדי פיזור חום\n"
+"    (rule heat_sink_pad\n"
+"        (constraint zone_connection solid)\n"
+"        (condition \"A.Fabrication_Property == 'Heatsink pad'\"))\n"
 "\n"
-"# אסור דריסות של שולי מסכת ההלחמה\n"
-"(rule \"disallow solder mask margin overrides\"\n"
-"(constraint assertion \"A.Soldermask_Margin_Override == null\")\n"
-"(condition \"A.Type == 'Pad'\"))\n"
+"    # דרוש שכל ארבע זרועות השחרור התרמי יתחברו לאזור האב\n"
+"    (rule fully_spoked_pads\n"
+"        (constraint min_resolved_spokes 4))\n"
 "\n"
+"    # הגדר מרווח שחרור תרמי ורוחב זרוע עבור כל האזורים\n"
+"    (rule defined_relief\n"
+"        (constraint thermal_relief_gap (min 10mil))\n"
+"        (constraint thermal_spoke_width (min 12mil)))\n"
 "\n"
-"# אכוף מרווח מכני בין רכיבים לבין קצה הלוח\n"
-"(rule front_mechanical_board_edge_clearance\n"
-"(layer \"F.Courtyard\")\n"
-"(constraint physical_clearance (min 3mm))\n"
-"(condition \"B.Layer == 'Edge.Cuts'\"))\n"
+"    # דרוס מרווח שחרור תרמי ורוחב זרוע עבור אזורי GND ו-PWR\n"
+"    (rule defined_relief_pwr\n"
+"        (constraint thermal_relief_gap (min 10mil))\n"
+"        (constraint thermal_spoke_width (min 12mil))\n"
+"        (condition \"A.Name == 'zone_GND' || A.Name == 'zone_PWR'\"))\n"
 "\n"
-"\n"
-"# אפשר חיתוך של הדפס המשי עם קצה הלוח עבור מחברים\n"
-"(rule silk_board_edge_clearance\n"
-"(constraint silk_clearance)\n"
-"(severity ignore)\n"
-"(condition \"A.memberOfFootprint('J*') && B.Layer=='Edge.Cuts'\"))\n"
-"\n"
-"\n"
-"# בדוק כושר נשיאת זרם\n"
-"(rule high-current\n"
-"(constraint track_width (min 1.0mm))\n"
-"(constraint connection_width (min 0.8mm))\n"
-"(condition \"A.hasNetclass('Power')\"))\n"
+"    # מנע מילויי נחושת מתחת לחצרות של קבלים\n"
+"    (rule no_copper_under_caps\n"
+"        (constraint physical_clearance (min 0mm))\n"
+"        (condition \"A.Type == 'Zone' && B.Reference == 'C*'\"))\n"
 "\n"
 "\n"
-"# הפרד בין אילוצי גודל של מקדח ושל כרסום\n"
-"(rule \"Plated through-hole size\"\n"
-"(constraint hole_size (min 0.2mm) (max 6.35mm))\n"
-"(condition \"A.isPlated() && A.Hole_Size_X == A.Hole_Size_Y\"))\n"
-"(rule \"Plated slot size\"\n"
-"(constraint hole_size (min 0.5mm))\n"
-"(condition \"A.isPlated() && A.Hole_Size_X != A.Hole_Size_Y\"))\n"
+"    # מנע זליגת הלחמה מפדי SMD\n"
+"    (rule holes_in_pads\n"
+"        (constraint physical_hole_clearance (min 0.2mm))\n"
+"        (condition \"B.Pad_Type == 'SMD'\"))\n"
+"\n"
+"    # אל תאפשר דריסה של שולי מסיכת ההלחמה\n"
+"    (rule \"disallow solder mask margin overrides\"\n"
+"        (constraint assertion \"A.Soldermask_Margin_Override == null\")\n"
+"        (condition \"A.Type == 'Pad'\"))\n"
 "\n"
 "\n"
-"# אפשר הפרות חור-לחור בין קדח סמוי למיקרו-קדח כאשר ידוע\n"
-"# שבית הייצור יקדח את הקדחים הסמויים מכנית -לפני- קדיחת הלייזר\n"
-"# של מיקרו-הקדחים.\n"
-"(rule hole_to_hole_uvia_exclusion\n"
-"(condition \"A.Via_Type == 'Blind' && B.Via_Type == 'Micro'\")\n"
-"(constraint hole_to_hole)\n"
-"(severity ignore))\n"
+"    # אכוף מרווח מכני בין רכיבים לבין קצה הלוח\n"
+"    (rule front_mechanical_board_edge_clearance\n"
+"        (layer \"F.Courtyard\")\n"
+"        (constraint physical_clearance (min 3mm))\n"
+"        (condition \"B.Layer == 'Edge.Cuts'\"))\n"
 "\n"
 "\n"
-"# ללא הרחבת מסכת הלחמה עבור קדחי מעבר.\n"
-"(rule \"no mask expansion on vias\"\n"
-"(constraint solder_mask_expansion (opt 0mm))\n"
-"(condition \"A.type == via\"))\n"
+"    # אפשר חפיפה של הדפסת המשי עם קצה הלוח עבור מחברים\n"
+"    (rule silk_board_edge_clearance\n"
+"        (constraint silk_clearance)\n"
+"        (severity ignore)\n"
+"        (condition \"A.memberOfFootprint('J*') && B.Layer=='Edge.Cuts'\"))\n"
 "\n"
 "\n"
-"# הסר משחת הלחמה מתצורות רכיב שאינן מורכבות.\n"
-"(rule remove_solder_paste_from_DNP\n"
-"(constraint solder_paste_abs_margin (opt -50mm))\n"
-"(condition \"A.Do_not_Populate\"))\n"
+"    # בדוק כושר נשיאת זרם\n"
+"    (rule high-current\n"
+"        (constraint track_width (min 1.0mm))\n"
+"        (constraint connection_width (min 0.8mm))\n"
+"        (condition \"A.hasNetclass('Power')\"))\n"
 "\n"
 "\n"
-"# אפשר גישור מסכת הלחמה מתחת לפתחי מסכה של טבעת מגן\n"
-"(rule guard_ring_bridging\n"
-"(constraint bridged_mask)\n"
-"(condition \"A.intersectsArea('guard_ring')\")\n"
-"(severity ignore))\n"
+"    # הפרד בין אילוצי הגודל של מקדח ושל כרסומת\n"
+"    (rule \"Plated through-hole size\"\n"
+"        (constraint hole_size (min 0.2mm) (max 6.35mm))\n"
+"        (condition \"A.isPlated() && A.Hole_Size_X == A.Hole_Size_Y\"))\n"
+"    (rule \"Plated slot size\"\n"
+"        (constraint hole_size (min 0.5mm))\n"
+"        (condition \"A.isPlated() && A.Hole_Size_X != A.Hole_Size_Y\"))\n"
+"\n"
+"\n"
+"    # אפשר הפרות חור-לחור בין קדח מעבר עיוור למיקרו-קדח כאשר ידוע\n"
+"    # שבית הייצור יקדח מכנית את חורי קדחי המעבר העיוורים -לפני- קדיחת "
+"הלייזר\n"
+"    # של מיקרו-הקדחים.\n"
+"    (rule hole_to_hole_uvia_exclusion\n"
+"        (condition \"A.Via_Type == 'Blind' && B.Via_Type == 'Micro'\")\n"
+"        (constraint hole_to_hole)\n"
+"        (severity ignore))\n"
+"\n"
+"\n"
+"    # ללא הרחבת מסיכת הלחמה עבור קדחי מעבר.\n"
+"    (rule \"no mask expansion on vias\"\n"
+"        (constraint solder_mask_expansion (opt 0mm))\n"
+"        (condition \"A.type == via\"))\n"
+"\n"
+"\n"
+"    # הסר משחת הלחמה מתצורות רכיב שאינן מורכבות.\n"
+"    (rule remove_solder_paste_from_DNP\n"
+"        (constraint solder_paste_abs_margin (opt -50mm))\n"
+"        (condition \"A.Do_not_Populate\"))\n"
+"\n"
+"\n"
+"    # אפשר גישור מסיכת הלחמה מתחת לפתחי מסיכה של טבעת מגן\n"
+"    (rule guard_ring_bridging\n"
+"        (constraint bridged_mask)\n"
+"        (condition \"A.intersectsArea('guard_ring')\")\n"
+"        (severity ignore))\n"
 
 #: pcbnew/dialogs/panel_setup_teardrops_base.cpp:19
 msgid "Default Properties for Round Shapes"
@@ -46290,7 +46281,7 @@ msgstr "רווח קדח מעבר"
 
 #: pcbnew/dialogs/panel_setup_tuning_patterns_base.cpp:19
 msgid "Default Properties for Single Track Tuning"
-msgstr "מאפייני ברירת מחדל לכיוונון מוליך בודד"
+msgstr "מאפייני ברירת מחדל לכוונון מוליך בודד"
 
 #: pcbnew/dialogs/panel_setup_tuning_patterns_base.cpp:148
 msgid "Default Properties for Differential Pairs"
@@ -46319,9 +46310,8 @@ msgid "Tuning profile must have a name"
 msgstr "לפרופיל כוונון חייב להיות שם"
 
 #: pcbnew/dialogs/panel_setup_tuning_profile_info.cpp:845
-#, fuzzy
 msgid "Tuning profile name already in use"
-msgstr "לפרופיל כוונון חייב להיות שם"
+msgstr "שם פרופיל הכוונון כבר בשימוש"
 
 #: pcbnew/dialogs/panel_setup_tuning_profile_info.cpp:861
 msgid "Duplicated signal layer configuration in tuning profile"
@@ -46394,7 +46384,7 @@ msgstr "חישוב רוחב נכשל"
 #: pcbnew/dialogs/panel_setup_tuning_profile_info.cpp:1267
 #: pcbnew/dialogs/panel_setup_tuning_profile_info.cpp:1368
 msgid "Delay calculation failed"
-msgstr "חישוב השהייה נכשל"
+msgstr "חישוב השהיה נכשל"
 
 #: pcbnew/dialogs/panel_setup_tuning_profile_info.cpp:1205
 #: pcbnew/dialogs/panel_setup_tuning_profile_info.cpp:1307
@@ -46409,7 +46399,7 @@ msgstr "רוחב חייב להיות גדול מ-0 לחישוב רווח זוג 
 #: pcbnew/dialogs/panel_setup_tuning_profile_info.cpp:1219
 #: pcbnew/dialogs/panel_setup_tuning_profile_info.cpp:1321
 msgid "Width and diff pair gap must be greater than 0 to calculate delay"
-msgstr "רוחב ורווח זוג דיפרנציאלי חייבים להיות גדולים מ-0 לחישוב השהייה"
+msgstr "רוחב ורווח זוג דיפרנציאלי חייבים להיות גדולים מ-0 לחישוב השהיה"
 
 #: pcbnew/dialogs/panel_setup_tuning_profile_info.cpp:1264
 #: pcbnew/dialogs/panel_setup_tuning_profile_info.cpp:1365
@@ -46490,7 +46480,7 @@ msgstr "שכבת קדח מעבר יעד"
 
 #: pcbnew/dialogs/panel_setup_zone_hatch_offsets_base.cpp:19
 msgid "Zone Hatched Fill Offsets"
-msgstr "היסטי מילוי משורטט של אזור"
+msgstr "היסטי מילוי משורג של אזור מילוי"
 
 #: pcbnew/dialogs/panel_setup_zones_base.cpp:16
 msgid "Default Properties for New Zones"
@@ -46515,7 +46505,7 @@ msgstr "שם אזור מילוי:"
 #: pcbnew/dialogs/panel_zone_properties_base.cpp:39
 #: pcbnew/dialogs/panel_zone_properties_base.cpp:44
 msgid "A unique name for this zone, used to identify it in DRC rules"
-msgstr "שם ייחודי לאזור זה, המשמש לזיהויו בכללי DRC"
+msgstr "שם ייחודי לאזור מילוי זה, המשמש לזיהויו בכללי DRC"
 
 #: pcbnew/dialogs/panel_zone_properties_base.cpp:76
 msgid "Copper clearance for this zone (set to 0 to use the netclass clearance)"
@@ -46580,7 +46570,7 @@ msgstr "דריסות תצוגה"
 
 #: pcbnew/dialogs/panel_zone_properties_base.cpp:200
 msgid "Hatched fill"
-msgstr "מילוי משורטט"
+msgstr "מילוי משורג"
 
 #: pcbnew/dialogs/panel_zone_properties_base.cpp:264
 msgid "Hatch offset overrides:"
@@ -46588,7 +46578,7 @@ msgstr "דריסות היסט שריגה:"
 
 #: pcbnew/dialogs/panel_zone_properties_base.cpp:325
 msgid "Hatched Fill"
-msgstr "מילוי משורטט"
+msgstr "מילוי משורג"
 
 #: pcbnew/dialogs/panel_zone_properties_base.cpp:343
 #: pcbnew/tools/edit_tool.cpp:1308 pcbnew/tools/edit_tool.cpp:1488
@@ -46629,35 +46619,35 @@ msgstr "אילוצי הגדרות לוח"
 
 #: pcbnew/drc/drc_engine.cpp:199
 msgid "board setup constraints zone fill strategy"
-msgstr "אסטרטגיית מילוי אזורים בהגדרות לוח"
+msgstr "אסטרטגיית מילוי אזורים באילוצי הגדרות לוח"
 
 #: pcbnew/drc/drc_engine.cpp:205
 msgid "board setup constraints silk"
-msgstr "הדפסת משי בהגדרות לוח"
+msgstr "אילוצי הגדרות לוח: הדפסת משי"
 
 #: pcbnew/drc/drc_engine.cpp:211
 msgid "board setup constraints silk text height"
-msgstr "גובה טקסט הדפסת משי בהגדרות לוח"
+msgstr "אילוצי הגדרות לוח: גובה טקסט הדפסת משי"
 
 #: pcbnew/drc/drc_engine.cpp:218
 msgid "board setup constraints silk text thickness"
-msgstr "עובי טקסט הדפסת משי בהגדרות לוח"
+msgstr "עובי טקסט הדפסת משי באילוצי הגדרות לוח"
 
 #: pcbnew/drc/drc_engine.cpp:225
 msgid "board setup constraints hole"
-msgstr "חור בהגדרות לוח"
+msgstr "אילוצי הגדרות לוח: חור"
 
 #: pcbnew/drc/drc_engine.cpp:230
 msgid "board setup constraints edge"
-msgstr "קצה בהגדרות לוח"
+msgstr "אילוצי הגדרות לוח: קצה"
 
 #: pcbnew/drc/drc_engine.cpp:235
 msgid "board setup constraints courtyard"
-msgstr "חצר בהגדרות לוח"
+msgstr "חצר באילוצי הגדרות לוח"
 
 #: pcbnew/drc/drc_engine.cpp:243
 msgid "board setup constraints micro-via"
-msgstr "מיקרו-קדח בהגדרות לוח"
+msgstr "אילוצי הגדרות לוח: מיקרו-קדח"
 
 #: pcbnew/drc/drc_engine.cpp:258
 msgid "barcode visual separation default"
@@ -46684,7 +46674,7 @@ msgstr "מחלקת רשת '%s' (מיקרו-קדח)"
 #: pcbnew/drc/drc_engine.cpp:517 pcbnew/drc/drc_engine.cpp:538
 #, c-format
 msgid "tuning profile '%s'"
-msgstr "פרופיל כיוונון '%s'"
+msgstr "פרופיל כוונון '%s'"
 
 #: pcbnew/drc/drc_engine.cpp:599
 #, c-format
@@ -46815,7 +46805,7 @@ msgstr "בודק אורך מקסימלי לא מצומד %s: %s."
 #: pcbnew/drc/drc_engine.cpp:1419
 #, c-format
 msgid "Checking %s max skew: %s."
-msgstr "בודק הסטה מקסימלית %s: %s."
+msgstr "בודק סטייה מקסימלית %s: %s."
 
 #: pcbnew/drc/drc_engine.cpp:1425
 #, c-format
@@ -46923,13 +46913,13 @@ msgid "Netclass clearances apply only between copper items."
 msgstr "מרווחי מחלקת רשת חלים רק בין פריטי נחושת."
 
 #: pcbnew/drc/drc_engine.cpp:1647 pcbnew/drc/drc_engine.cpp:1653
-#, fuzzy, c-format
+#, c-format
 msgid "%s contains no copper.  Constraint ignored."
-msgstr "%s אינו מכיל נחושת. הכלל הושמט."
+msgstr "‏%s אינו מכיל נחושת. המערכת מתעלמת מהאילוץ."
 
 #: pcbnew/drc/drc_engine.cpp:1664
 msgid "Keepout belongs to the footprint under test; constraint ignored."
-msgstr ""
+msgstr "האזור האסור שייך לתצורת הרכיב הנבדקת; המערכת מתעלמת מהאילוץ."
 
 #: pcbnew/drc/drc_engine.cpp:1719
 msgid "Keepout constraint not met."
@@ -47274,7 +47264,7 @@ msgstr "אורך מוליך מחוץ לטווח"
 
 #: pcbnew/drc/drc_item.cpp:269
 msgid "Skew between tracks out of range"
-msgstr "הטיה בין מוליכים מחוץ לטווח"
+msgstr "סטייה בין מוליכים מחוץ לטווח"
 
 #: pcbnew/drc/drc_item.cpp:274
 msgid "Too many or too few vias on a connection"
@@ -47318,7 +47308,7 @@ msgstr "גיאומטריות מוליך של פרופיל כוונון"
 
 #: pcbnew/drc/drc_item.cpp:314
 msgid "Track connected to post-machined or backdrilled layer"
-msgstr "מוליך מחובר לשכבה שעברה עיבוד שבבי או קידוח חוזר"
+msgstr "מוליך מחובר לשכבה שעברה עיבוד שבבי או קידוח גב"
 
 #: pcbnew/drc/drc_item.cpp:318
 msgid "Track endpoint not centered on via"
@@ -47497,9 +47487,9 @@ msgid "(%s min annular width %s; actual %s)"
 msgstr "(%s רוחב טבעת היקפית מינימלי %s; בפועל %s)"
 
 #: pcbnew/drc/drc_test_provider_annular_width.cpp:346
-#, fuzzy, c-format
+#, c-format
 msgid "(%s min annular width %s; actual %s on %s)"
-msgstr "(%s רוחב טבעת היקפית מינימלי %s; בפועל %s)"
+msgstr "(%s רוחב טבעת מזערי %s; בפועל %s על %s)"
 
 #: pcbnew/drc/drc_test_provider_annular_width.cpp:356
 #, c-format
@@ -48032,7 +48022,7 @@ msgstr "חיבור אזור מילוי נדרס."
 #: pcbnew/drc/drc_test_provider_library_parity.cpp:909
 #: pcbnew/drc/drc_test_provider_library_parity.cpp:914
 msgid "Net tie pad groups differ."
-msgstr "קבוצות פדים של קשר רשת שונות."
+msgstr "קבוצות פדים של קשר רשתות שונות."
 
 #: pcbnew/drc/drc_test_provider_library_parity.cpp:975
 #: pcbnew/drc/drc_test_provider_library_parity.cpp:1015
@@ -48133,11 +48123,11 @@ msgstr "%s (רווח %s)"
 
 #: pcbnew/drc/drc_test_provider_misc.cpp:236
 msgid "(Suspicious items found on Edge.Cuts layer)"
-msgstr "(פריטים חשודים נמצאו בשכבת קווי חיתוך)"
+msgstr "(פריטים חשודים נמצאו בשכבת Edge.Cuts)"
 
 #: pcbnew/drc/drc_test_provider_misc.cpp:260
 msgid "(no edges found on Edge.Cuts layer)"
-msgstr "(לא נמצאו קצוות בשכבת קווי חיתוך)"
+msgstr "(לא נמצאו קצוות בשכבת Edge.Cuts)"
 
 #: pcbnew/drc/drc_test_provider_misc.cpp:342
 #, c-format
@@ -48162,7 +48152,7 @@ msgstr "בודק טענות..."
 
 #: pcbnew/drc/drc_test_provider_misc.cpp:646
 msgid "Checking for missing tuning profiles..."
-msgstr "בודק פרופילי כיוונון חסרים..."
+msgstr "בודק פרופילי כוונון חסרים..."
 
 #: pcbnew/drc/drc_test_provider_physical_clearance.cpp:95
 msgid "Gathering physical items..."
@@ -48270,7 +48260,7 @@ msgstr "בודק מרווח מסיכת הלחמה מול הדפסת משי..."
 
 #: pcbnew/drc/drc_test_provider_solder_mask.cpp:964
 msgid "Checking solder mask web integrity..."
-msgstr "בודק שלמות רשת מסיכת הלחמה..."
+msgstr "בודק שלמות גשרי מסיכת הלחמה..."
 
 #: pcbnew/drc/drc_test_provider_text_dims.cpp:77
 msgid "Checking text dimensions..."
@@ -48346,9 +48336,9 @@ msgid "(%s min diameter %s; actual %s)"
 msgstr "(%s קוטר מינימום %s; בפועל %s)"
 
 #: pcbnew/drc/drc_test_provider_via_diameter.cpp:137
-#, fuzzy, c-format
+#, c-format
 msgid "(%s min diameter %s; actual %s on %s)"
-msgstr "(%s קוטר מינימום %s; בפועל %s)"
+msgstr "(%s קוטר מזערי %s; בפועל %s על %s)"
 
 #: pcbnew/drc/drc_test_provider_via_diameter.cpp:148
 #, c-format
@@ -48356,25 +48346,25 @@ msgid "(%s max diameter %s; actual %s)"
 msgstr "(%s קוטר מקסימום %s; בפועל %s)"
 
 #: pcbnew/drc/drc_test_provider_via_diameter.cpp:155
-#, fuzzy, c-format
+#, c-format
 msgid "(%s max diameter %s; actual %s on %s)"
-msgstr "(%s קוטר מקסימום %s; בפועל %s)"
+msgstr "(%s קוטר מרבי %s; בפועל %s על %s)"
 
 #: pcbnew/drc/drc_test_provider_zone_connections.cpp:199
 #: pcbnew/drc/drc_test_provider_zone_connections.cpp:294
 #, c-format
 msgid "(layer %s; %d spokes connected to isolated island)"
-msgstr "(שכבה %s; %d חיבורי שחרור תרמי מחוברים לאי מבודד)"
+msgstr "(שכבה %s; %d זרועות מחוברות לאי מבודד)"
 
 #: pcbnew/drc/drc_test_provider_zone_connections.cpp:206
 #, c-format
 msgid "(layer %s; %s custom spoke count %d; actual %d)"
-msgstr "(שכבה %s; %s ספירת חיבורי שחרור תרמי מותאמת %d; בפועל %d)"
+msgstr "(שכבה %s; %s ספירת זרועות מותאמת %d; בפועל %d)"
 
 #: pcbnew/drc/drc_test_provider_zone_connections.cpp:301
 #, c-format
 msgid "(layer %s; %s min spoke count %d; actual %d)"
-msgstr "(שכבה %s; %s ספירת חיבורי שחרור תרמי מינימלית %d; בפועל %d)"
+msgstr "(שכבה %s; %s ספירת זרועות מינימלית %d; בפועל %d)"
 
 #: pcbnew/drc/drc_test_provider_zone_connections.cpp:325
 msgid "Checking thermal reliefs..."
@@ -48437,9 +48427,8 @@ msgid "Tolerance must be greater than or equal to 0"
 msgstr "הסבילות חייבת להיות 0 או יותר"
 
 #: pcbnew/drc/rule_editor/drc_re_abs_length_two_constraint_data.h:96
-#, fuzzy
 msgid "Tolerance is too large: resulting minimum length is negative"
-msgstr "הסבילות גדולה מדי: האורך המינימלי המתקבל אינו חיובי"
+msgstr "הסבולת גדולה מדי: האורך המזערי המתקבל שלילי"
 
 #: pcbnew/drc/rule_editor/drc_re_abs_length_two_constraint_data.h:157
 msgid "Within diff pairs"
@@ -48454,9 +48443,8 @@ msgid "Maximum Skew must be greater than or equal to 0"
 msgstr "הסטייה המקסימלית חייבת להיות גדולה מ-0 או שווה ל-0"
 
 #: pcbnew/drc/rule_editor/drc_re_abs_length_two_overlay_panel.cpp:95
-#, fuzzy
 msgid "Time domain (ps)"
-msgstr "פרמטרים של מסגרת הכותרת"
+msgstr "תחום זמן (ps)"
 
 #: pcbnew/drc/rule_editor/drc_re_allowed_orientation_constraint_data.h:64
 msgid "Allow 0°"
@@ -48619,14 +48607,12 @@ msgid "Width Tolerance must be less than Optimum Width"
 msgstr "סבילות הרוחב חייבת להיות קטנה מהרוחב האופטימלי"
 
 #: pcbnew/drc/rule_editor/drc_re_rtg_diff_pair_constraint_data.h:76
-#, fuzzy
 msgid "Optimum Width must be greater than or equal to 0"
-msgstr "הרוחב האופטימלי חייב להיות גדול מ-0"
+msgstr "הרוחב האופטימלי חייב להיות גדול או שווה ל-0"
 
 #: pcbnew/drc/rule_editor/drc_re_rtg_diff_pair_constraint_data.h:79
-#, fuzzy
 msgid "Optimum Gap must be greater than or equal to 0"
-msgstr "הסטייה המקסימלית חייבת להיות גדולה מ-0 או שווה ל-0"
+msgstr "המרווח האופטימלי חייב להיות גדול או שווה ל-0"
 
 #: pcbnew/drc/rule_editor/drc_re_rtg_diff_pair_constraint_data.h:97
 msgid "Gap Tolerance must be greater than or equal to 0"
@@ -48934,7 +48920,7 @@ msgid ""
 "system memory.\n"
 msgstr ""
 "\n"
-"** אזלה הזיכרון בעת ייצוא קובץ %s. **\n"
+"** אזל הזיכרון בעת ייצוא קובץ %s. **\n"
 "ייתכן שהלוח מכיל יותר מדי אובייקטים (למשל קדחי מעבר, מוליכים, רכיבים) לעיבוד "
 "עם זיכרון המערכת הזמין.\n"
 "נסה להשבית את אפשרות 'מיזוג צורות', לצמצם את מורכבות הלוח, או לפנות זיכרון "
@@ -49068,7 +49054,7 @@ msgstr "חריגת OCC ביצירת שקע חרוטי: %s"
 msgid ""
 "Board stackup does not define a board thickness; exporting a %.3f mm board "
 "body."
-msgstr ""
+msgstr "מבנה השכבות של הלוח אינו מגדיר עובי לוח; מייצא גוף לוח בעובי %.3f mm."
 
 #: pcbnew/exporters/step/step_pcb_model.cpp:1788
 #, c-format
@@ -49307,7 +49293,7 @@ msgid ""
 " This may result in different fills from previous KiCad versions which used "
 "the line thicknesses of the board boundary on the Edge Cuts layer."
 msgstr ""
-"אם אזורי המילוי בלוח זה ימולאו מחדש, הגדרת מרווח קצה הנחושת תשמש (ראה הגדרת "
+"אם אזורי המילוי בלוח זה ימולאו מחדש, הגדרת מרווח קצה הנחושת תשמש (ראה הגדרות "
 "לוח > כללי עיצוב > אילוצים).\n"
 " ייתכן שהדבר יגרום למילויים שונים מגרסאות KiCad קודמות שהשתמשו בעובי הקווים "
 "של גבול הלוח בשכבת קווי החיתוך."
@@ -49438,7 +49424,7 @@ msgstr "<ללא>"
 
 #: pcbnew/footprint.cpp:2721 pcbnew/tools/edit_tool_move_fct.cpp:88
 msgid "<no reference designator>"
-msgstr "<ללא סמן הפניה>"
+msgstr "<ללא מזהה הפניה>"
 
 #: pcbnew/footprint.cpp:2723
 #, c-format
@@ -49458,12 +49444,12 @@ msgstr "(צפוי 'SMD'; בפועל '%s')"
 #: pcbnew/footprint.cpp:4179
 #, c-format
 msgid "(net-tie pad group contains unknown pad number %s)"
-msgstr "(קבוצת פדי קשר רשת מכילה מספר פד לא ידוע %s)"
+msgstr "(קבוצת פדי קשר רשתות מכילה מספר פד לא ידוע %s)"
 
 #: pcbnew/footprint.cpp:4184
 #, c-format
 msgid "(pad %s appears in more than one net-tie pad group)"
-msgstr "(פד %s מופיע ביותר מקבוצת פדי קשר רשת אחת)"
+msgstr "(פד %s מופיע ביותר מקבוצת פדי קשר רשתות אחת)"
 
 #: pcbnew/footprint.cpp:4887 pcbnew/pad.cpp:3424 pcbnew/zone.cpp:1990
 msgid "Inherited"
@@ -49825,17 +49811,17 @@ msgstr "קצר מדי"
 #: pcbnew/generators/pcb_tuning_pattern.cpp:1338
 #: pcbnew/generators/pcb_tuning_pattern.cpp:1925
 msgid "tuned"
-msgstr "מכוון"
+msgstr "מכוונן"
 
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2003
 #: pcbnew/generators/pcb_tuning_pattern.h:118
 msgid "Edit Tuning Pattern"
-msgstr "ערוך תבנית כיוונון"
+msgstr "ערוך תבנית כוונון"
 
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2070
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2072
 msgid "current skew"
-msgstr "הטיה נוכחית"
+msgstr "סטייה נוכחית"
 
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2077
 msgid "current delay"
@@ -49882,17 +49868,17 @@ msgstr "השהיה מלאה"
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2228
 #, c-format
 msgid "Target Skew: %s"
-msgstr "הטיית יעד: %s"
+msgstr "סטיית יעד: %s"
 
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2229
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2263
 msgid "(from tuning pattern properties)"
-msgstr "(ממאפייני תבנית הכיוונון)"
+msgstr "(ממאפייני תבנית הכוונון)"
 
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2237
 #, c-format
 msgid "Skew Constraints: %s"
-msgstr "אילוצי הטיה: %s"
+msgstr "אילוצי סטייה: %s"
 
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2252
 #, c-format
@@ -49918,11 +49904,11 @@ msgstr "אילוצי אורך: %s"
 #: pcbnew/generators/pcb_tuning_pattern.h:103
 #: pcbnew/generators/pcb_tuning_pattern.h:108
 msgid "Tuning Pattern"
-msgstr "תבנית כיוונון"
+msgstr "תבנית כוונון"
 
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2493
 msgid "Unable to tune segments inside other tuning patterns."
-msgstr "לא ניתן לכוונן מקטעים בתוך תבניות כיוונון אחרות."
+msgstr "לא ניתן לכוונן מקטעים בתוך תבניות כוונון אחרות."
 
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2531
 msgid "Tune"
@@ -49931,7 +49917,7 @@ msgstr "כוונן"
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2560
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2581
 msgid "Select a track to tune first."
-msgstr "בחר מוליך לכיוונון תחילה."
+msgstr "בחר מוליך לכוונון תחילה."
 
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2649
 msgid "Single track"
@@ -49943,7 +49929,7 @@ msgstr "זוג דיפרנציאלי"
 
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2651
 msgid "Diff pair skew"
-msgstr "הטיית זוג דיפרנציאלי"
+msgstr "סטיית זוג דיפרנציאלי"
 
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2689 pcbnew/pcb_shape.cpp:1149
 #: pcbnew/pcb_tablecell.cpp:337 pcbnew/pcb_textbox.cpp:866
@@ -49963,7 +49949,7 @@ msgstr "מאפייני תבנית"
 
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2711
 msgid "Tuning Mode"
-msgstr "מצב כיוונון"
+msgstr "מצב כוונון"
 
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2716
 msgid "Min Amplitude"
@@ -49995,15 +49981,15 @@ msgstr "השהיית יעד"
 
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2790
 msgid "Target Skew"
-msgstr "הטיית יעד"
+msgstr "סטיית יעד"
 
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2796
 msgid "Target Skew Delay"
-msgstr "השהיית הטיית יעד"
+msgstr "השהיית סטיית יעד"
 
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2802
 msgid "Override Custom Rules"
-msgstr "עקוף כללים מותאמים אישית"
+msgstr "דרוס כללים מותאמים אישית"
 
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2811
 msgid "Rounded"
@@ -50011,11 +49997,11 @@ msgstr "מעוגל"
 
 #: pcbnew/generators/pcb_tuning_pattern.h:113
 msgid "Tuning Patterns"
-msgstr "תבניות כיוונון"
+msgstr "תבניות כוונון"
 
 #: pcbnew/generators/pcb_tuning_pattern.h:524
 msgid "Tuning"
-msgstr "כיוונון"
+msgstr "כוונון"
 
 #: pcbnew/import_gfx/dialog_import_graphics.cpp:170
 msgid "Please select a file to import."
@@ -50399,12 +50385,12 @@ msgstr "תצורת הרכיב של %s שונתה מ-'%s' ל-'%s'."
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:431
 #, c-format
 msgid "Change %s reference designator to %s."
-msgstr "שנה סמן הפניה של %s ל-%s."
+msgstr "שנה מזהה הפניה של %s ל-%s."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:437
 #, c-format
 msgid "Changed %s reference designator to %s."
-msgstr "סמן הפניה של %s שונה ל-%s."
+msgstr "מזהה ההפניה של %s שונה ל-%s."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:461
 #, c-format
@@ -50561,12 +50547,12 @@ msgstr "הסר תכונת 'מספרי פד כפולים הם מגשרים' מ-%s
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:894
 #, c-format
 msgid "Updated %s jumper pad groups"
-msgstr "עודכנו קבוצות פד מגשרים של %s"
+msgstr "עודכנו קבוצות פדי מגשר של %s"
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:898
 #, c-format
 msgid "Update %s jumper pad groups"
-msgstr "עדכן קבוצות פד מגשרים של %s"
+msgstr "עדכן קבוצות פדי מגשר של %s"
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:960
 #, c-format
@@ -50591,12 +50577,12 @@ msgstr "%s נוסף לקבוצה '%s'."
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:1112
 #, c-format
 msgid "Disconnect %s pin %s."
-msgstr "נתק פין %s של %s."
+msgstr "נתק ב-%s את פין %s."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:1118
 #, c-format
 msgid "Disconnected %s pin %s."
-msgstr "פין %s של %s נותק."
+msgstr "ב-%s נותק פין %s."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:1128
 #, c-format
@@ -50611,22 +50597,22 @@ msgstr "הוסף רשת %s."
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:1206
 #, c-format
 msgid "Reconnect %s pin %s from %s to %s."
-msgstr "חבר מחדש פין %s של %s מ-%s ל-%s."
+msgstr "חבר מחדש ב-%s את פין %s מ-%s ל-%s."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:1214
 #, c-format
 msgid "Reconnected %s pin %s from %s to %s."
-msgstr "פין %s של %s חובר מחדש מ-%s ל-%s."
+msgstr "ב-%s פין %s חובר מחדש מ-%s ל-%s."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:1225
 #, c-format
 msgid "Connect %s pin %s to %s."
-msgstr "חבר פין %s של %s ל-%s."
+msgstr "חבר ב-%s את פין %s ל-%s."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:1232
 #, c-format
 msgid "Connected %s pin %s to %s."
-msgstr "פין %s של %s חובר ל-%s."
+msgstr "ב-%s פין %s חובר ל-%s."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:1298
 #, c-format
@@ -50642,47 +50628,47 @@ msgstr "מטא-נתוני יחידה של %s עודכנו."
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:2179
 #, c-format
 msgid "Invalid footprint ID '%s' for variant '%s' on %s."
-msgstr "מזהה תצורת רכיב לא חוקי '%s' עבור גרסה '%s' ב-%s."
+msgstr "מזהה תצורת רכיב לא חוקי '%s' עבור וריאנט '%s' ב-%s."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:1405
 #, c-format
 msgid "Add %s '%s' attribute to variant %s (footprint %s)."
-msgstr "הוסף את התכונה '%s' של %s לגרסה %s (תצורת רכיב %s)."
+msgstr "הוסף ל-%s את התכונה '%s' בווריאנט %s (תצורת רכיב %s)."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:1406
 #, c-format
 msgid "Remove %s '%s' attribute from variant %s (footprint %s)."
-msgstr "הסר את התכונה '%s' של %s מגרסה %s (תצורת רכיב %s)."
+msgstr "הסר מ-%s את התכונה '%s' בווריאנט %s (תצורת רכיב %s)."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:1414
 #, c-format
 msgid "Add %s '%s' attribute to variant %s."
-msgstr "הוסף תכונת '%s' של %s לגרסה %s."
+msgstr "הוסף ל-%s את התכונה '%s' בווריאנט %s."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:1415
 #, c-format
 msgid "Remove %s '%s' attribute from variant %s."
-msgstr "הסר תכונת '%s' של %s מגרסה %s."
+msgstr "הסר מ-%s את התכונה '%s' בווריאנט %s."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:1425
 #, c-format
 msgid "Added %s '%s' attribute to variant %s (footprint %s)."
-msgstr "התכונה '%s' של %s נוספה לגרסה %s (תצורת רכיב %s)."
+msgstr "ל-%s נוספה התכונה '%s' בווריאנט %s (תצורת רכיב %s)."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:1426
 #, c-format
 msgid "Removed %s '%s' attribute from variant %s (footprint %s)."
-msgstr "התכונה '%s' של %s הוסרה מגרסה %s (תצורת רכיב %s)."
+msgstr "מ-%s הוסרה התכונה '%s' בווריאנט %s (תצורת רכיב %s)."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:1434
 #, c-format
 msgid "Added %s '%s' attribute to variant %s."
-msgstr "תכונת '%s' של %s נוספה לגרסה %s."
+msgstr "ל-%s נוספה התכונה '%s' בווריאנט %s."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:1435
 #, c-format
 msgid "Removed %s '%s' attribute from variant %s."
-msgstr "תכונת '%s' של %s הוסרה מגרסה %s."
+msgstr "מ-%s הוסרה התכונה '%s' בווריאנט %s."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:1501
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:1523
@@ -50696,32 +50682,32 @@ msgstr "החרג מקבצי מיקום"
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:1587
 #, c-format
 msgid "Change %s field '%s' to '%s' on variant %s (footprint %s)."
-msgstr "שנה את השדה '%s' של %s ל-'%s' בגרסה %s (תצורת רכיב %s)."
+msgstr "שנה ב-%s את השדה '%s' ל-'%s' בווריאנט %s (תצורת רכיב %s)."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:1596
 #, c-format
 msgid "Change %s field '%s' to '%s' on variant %s."
-msgstr "שנה שדה '%s' של %s ל-'%s' בגרסה %s."
+msgstr "שנה ב-%s את השדה '%s' ל-'%s' בווריאנט %s."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:1607
 #, c-format
 msgid "Changed %s field '%s' to '%s' on variant %s (footprint %s)."
-msgstr "השדה '%s' של %s שונה ל-'%s' בגרסה %s (תצורת רכיב %s)."
+msgstr "ב-%s השדה '%s' שונה ל-'%s' בווריאנט %s (תצורת רכיב %s)."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:1616
 #, c-format
 msgid "Changed %s field '%s' to '%s' on variant %s."
-msgstr "שדה '%s' של %s שונה ל-'%s' בגרסה %s."
+msgstr "ב-%s השדה '%s' שונה ל-'%s' בווריאנט %s."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:1637
 #, c-format
 msgid "Remove variant %s:%s no longer associated with footprint %s."
-msgstr "הסר גרסה %s:%s שאינה משויכת עוד לתצורת רכיב %s."
+msgstr "הסר וריאנט %s:%s שאינו משויך עוד לתצורת רכיב %s."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:1644
 #, c-format
 msgid "Removed variant %s:%s no longer associated with footprint %s."
-msgstr "גרסה %s:%s שאינה משויכת עוד לתצורת רכיב %s הוסרה."
+msgstr "וריאנט %s:%s שאינו משויך עוד לתצורת רכיב %s הוסר."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:1714
 #, c-format
@@ -50808,7 +50794,7 @@ msgstr "לסמל %s יש פינים ללא מספר. לא ניתן להתאים 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:2032
 #, c-format
 msgid "%s pad %s not found in %s."
-msgstr "פד %s של %s לא נמצא ב-%s."
+msgstr "עבור %s, פד %s לא נמצא ב-%s."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:2095
 #, c-format
@@ -50821,7 +50807,7 @@ msgid ""
 "Warning: %s footprint '%s' is missing a library name. Use the full "
 "'Library:Footprint' format to avoid repeated update notifications."
 msgstr ""
-"אזהרה: לתצורת הרכיב '%s' של %s חסר שם ספרייה. השתמש בפורמט המלא "
+"אזהרה: עבור %s, לתצורת הרכיב '%s' חסר שם ספרייה. השתמש בפורמט המלא "
 "'ספרייה:תצורת רכיב' כדי למנוע התראות עדכון חוזרות."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:2376
@@ -50851,22 +50837,22 @@ msgstr "רשת לא בשימוש %s הוסרה."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:2445
 msgid "Updating design variants..."
-msgstr "מעדכן גרסאות עיצוב..."
+msgstr "מעדכן וריאנטים של עיצוב..."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:2473
 #, c-format
 msgid "Added variant '%s'."
-msgstr "גרסה '%s' נוספה."
+msgstr "וריאנט '%s' נוסף."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:2488
 #, c-format
 msgid "Updated description for variant '%s'."
-msgstr "תיאור גרסה '%s' עודכן."
+msgstr "תיאור וריאנט '%s' עודכן."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:2517
 #, c-format
 msgid "Removed variant '%s'."
-msgstr "גרסה '%s' הוסרה."
+msgstr "וריאנט '%s' הוסר."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:2529
 msgid "Update Netlist"
@@ -50905,14 +50891,14 @@ msgstr ""
 #: pcbnew/netlist_reader/netlist.cpp:254
 #, c-format
 msgid "%s footprint ID '%s' is not valid."
-msgstr "מזהה תצורת הרכיב '%s' של %s אינו חוקי."
+msgstr "עבור %s, מזהה תצורת הרכיב '%s' אינו חוקי."
 
 #: pcbnew/netlist_reader/netlist.cpp:271
 #, c-format
 msgid ""
 "%s footprint '%s' not found in any libraries in the footprint library table."
 msgstr ""
-"תצורת הרכיב '%s' של %s לא נמצאה באף ספרייה בטבלת ספריות תצורות הרכיבים."
+"עבור %s, תצורת הרכיב '%s' לא נמצאה באף ספרייה בטבלת ספריות תצורות הרכיבים."
 
 #: pcbnew/pad.cpp:1669 pcbnew/pad.cpp:1883 pcbnew/pad.cpp:1899
 #: pcbnew/pad.cpp:1908
@@ -50945,11 +50931,11 @@ msgstr "גוף קירור"
 
 #: pcbnew/pad.cpp:1973
 msgid "Castellated"
-msgstr "קסטלציה"
+msgstr "מחורץ"
 
 #: pcbnew/pad.cpp:1975
 msgid "Press-fit"
-msgstr "כפיתה"
+msgstr "התאמה בלחץ"
 
 #: pcbnew/pad.cpp:2008
 msgid "Length in Package"
@@ -51164,7 +51150,7 @@ msgstr "NPTH, מכני"
 
 #: pcbnew/pad.cpp:3372
 msgid "Castellated pad"
-msgstr "פד קסטלציה"
+msgstr "פד מחורץ"
 
 #: pcbnew/pad.cpp:3373
 msgid "Mechanical pad"
@@ -51172,7 +51158,7 @@ msgstr "פד מכני"
 
 #: pcbnew/pad.cpp:3374
 msgid "Press-fit pad"
-msgstr "פד כפיתה"
+msgstr "פד התאמה בלחץ"
 
 #: pcbnew/pad.cpp:3377
 msgid "Undefined"
@@ -51184,19 +51170,19 @@ msgstr "ללא עיבוד שבבי נוסף"
 
 #: pcbnew/pad.cpp:3402 pcbnew/pcb_track.cpp:3005
 msgid "No backdrill"
-msgstr "ללא קידוח חוזר"
+msgstr "ללא קידוח גב"
 
 #: pcbnew/pad.cpp:3403 pcbnew/pcb_track.cpp:3006
 msgid "Backdrill bottom"
-msgstr "קידוח חוזר תחתון"
+msgstr "קידוח גב תחתון"
 
 #: pcbnew/pad.cpp:3404 pcbnew/pcb_track.cpp:3007
 msgid "Backdrill top"
-msgstr "קידוח חוזר עליון"
+msgstr "קידוח גב עליון"
 
 #: pcbnew/pad.cpp:3405 pcbnew/pcb_track.cpp:3008
 msgid "Backdrill both"
-msgstr "קידוח חוזר דו-צדדי"
+msgstr "קידוח גב דו-צדדי"
 
 #: pcbnew/pad.cpp:3434
 msgid "Front, back and connected layers"
@@ -51204,11 +51190,11 @@ msgstr "שכבות קדמיות, אחוריות ומחוברות"
 
 #: pcbnew/pad.cpp:3483
 msgid "Post-machining Properties"
-msgstr "תכונות עיבוד שבבי נוסף"
+msgstr "מאפייני עיבוד שבבי נוסף"
 
 #: pcbnew/pad.cpp:3484
 msgid "Backdrill Properties"
-msgstr "תכונות קידוח חוזר"
+msgstr "מאפייני קידוח גב"
 
 #: pcbnew/pad.cpp:3486
 msgid "Pad Type"
@@ -51276,27 +51262,27 @@ msgstr "זווית שקע חרוטי תחתון"
 
 #: pcbnew/pad.cpp:3719 pcbnew/pcb_track.cpp:3330
 msgid "Backdrill Mode"
-msgstr "מצב קידוח חוזר"
+msgstr "מצב קידוח גב"
 
 #: pcbnew/pad.cpp:3722 pcbnew/pcb_track.cpp:3334
 msgid "Bottom Backdrill Size"
-msgstr "גודל קידוח חוזר תחתון"
+msgstr "גודל קידוח גב תחתון"
 
 #: pcbnew/pad.cpp:3739 pcbnew/pcb_track.cpp:3348
 #: pcbnew/widgets/pcb_properties_panel.cpp:667
 #: pcbnew/widgets/pcb_properties_panel.cpp:671
 msgid "Bottom Backdrill Must-Cut"
-msgstr "חיתוך חובה של קידוח חוזר תחתון"
+msgstr "חיתוך חובה של קידוח גב תחתון"
 
 #: pcbnew/pad.cpp:3756 pcbnew/pcb_track.cpp:3361
 msgid "Top Backdrill Size"
-msgstr "גודל קידוח חוזר עליון"
+msgstr "גודל קידוח גב עליון"
 
 #: pcbnew/pad.cpp:3773 pcbnew/pcb_track.cpp:3375
 #: pcbnew/widgets/pcb_properties_panel.cpp:668
 #: pcbnew/widgets/pcb_properties_panel.cpp:672
 msgid "Top Backdrill Must-Cut"
-msgstr "חיתוך חובה של קידוח חוזר עליון"
+msgstr "חיתוך חובה של קידוח גב עליון"
 
 #: pcbnew/pad.cpp:3791
 msgid "Fabrication Property"
@@ -51416,7 +51402,7 @@ msgstr "קידומת"
 
 #: pcbnew/pcb_dimension.cpp:639 pcbnew/pcb_dimension.cpp:1937
 msgid "Override Text"
-msgstr "טקסט עוקף"
+msgstr "טקסט דריסה"
 
 #: pcbnew/pcb_dimension.cpp:657 pcbnew/pcb_dimension.cpp:1933
 msgid "Suffix"
@@ -51452,19 +51438,16 @@ msgid "Arrow Direction"
 msgstr "כיוון חץ"
 
 #: pcbnew/pcb_dimension.cpp:1974
-#, fuzzy
 msgid "Arrow Length"
-msgstr "אורך חץ:"
+msgstr "אורך חץ"
 
 #: pcbnew/pcb_dimension.cpp:1980
-#, fuzzy
 msgid "Extension Line Offset"
-msgstr "היסט קו הארכה:"
+msgstr "היסט קו הארכה"
 
 #: pcbnew/pcb_dimension.cpp:1988
-#, fuzzy
 msgid "Text Position"
-msgstr "מיקום טקסט:"
+msgstr "מיקום טקסט"
 
 #: pcbnew/pcb_dimension.cpp:1999
 msgid "Keep Aligned with Dimension"
@@ -51740,7 +51723,7 @@ msgstr "טוען נתוני לוח..."
 msgid ""
 "Board outline has %d vertices outside the coordinate range; they were "
 "dropped."
-msgstr ""
+msgstr "לקו המתאר של הלוח יש %d קודקודים מחוץ לטווח הקואורדינטות; הם הושמטו."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:1839
 #, c-format
@@ -51821,7 +51804,7 @@ msgstr "טוען רשתות..."
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:2957
 #, c-format
 msgid "Altium net %zu has no name; imported as '%s'."
-msgstr ""
+msgstr "לרשת Altium %zu אין שם; היא יובאה בשם '%s'."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:2978
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:3284
@@ -51833,7 +51816,7 @@ msgstr "טוען מצולעים..."
 msgid ""
 "Polygon on layer '%s' has %d vertices outside the coordinate range; they "
 "were dropped."
-msgstr ""
+msgstr "למצולע בשכבה '%s' יש %d קודקודים מחוץ לטווח הקואורדינטות; הם הושמטו."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:3028
 #, c-format
@@ -51850,6 +51833,8 @@ msgid ""
 "Altium rule '%s' applies to netclass '%s', which this board does not define. "
 "Its constraint is not imported."
 msgstr ""
+"כלל Altium '%s' חל על מחלקת הרשת '%s', שאינה מוגדרת בלוח זה. האילוץ שלו אינו "
+"מיובא."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:3264
 msgid "Loading board regions..."
@@ -51867,7 +51852,7 @@ msgstr ""
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:3484
 #, c-format
 msgid "Ignored polygon shape of kind %d (not yet supported)."
-msgstr "צורת מצולע מסוג %d התעלמה (עדיין לא נתמכת)."
+msgstr "צורת מצולע מסוג %d הושמטה (עדיין לא נתמכת)."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:3558
 #, c-format
@@ -51922,12 +51907,12 @@ msgid ""
 "Footprint %s pad %s is not marked as multilayer, but is a TH pad."
 msgstr ""
 "שגיאה בטעינת ספרייה '%s':\n"
-"פד %s של תצורת הרכיב %s אינו מסומן כרב-שכבתי, אך הוא פד חור עובר."
+"בתצורת הרכיב %s, הפד %s אינו מסומן כרב-שכבתי, אך הוא פד חור עובר."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:4369
 #, c-format
 msgid "Footprint %s pad %s is not marked as multilayer, but is a TH pad."
-msgstr "פד %s של תצורת הרכיב %s אינו מסומן כרב-שכבתי, אך הוא פד חור עובר."
+msgstr "בתצורת הרכיב %s, הפד %s אינו מסומן כרב-שכבתי, אך הוא פד חור עובר."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:4398
 #, c-format
@@ -51936,12 +51921,12 @@ msgid ""
 "Footprint %s pad %s has a square hole (not yet supported)."
 msgstr ""
 "טוען ספרייה '%s':\n"
-"לפד %s של תצורת הרכיב %s חור מרובע (עדיין לא נתמך)."
+"בתצורת הרכיב %s, לפד %s חור מרובע (עדיין לא נתמך)."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:4411
 #, c-format
 msgid "Footprint %s pad %s has a square hole (not yet supported)."
-msgstr "לפד %s של תצורת הרכיב %s חור מרובע (עדיין לא נתמך)."
+msgstr "בתצורת הרכיב %s, לפד %s חור מרובע (עדיין לא נתמך)."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:4441
 #, c-format
@@ -51951,7 +51936,7 @@ msgid ""
 "90 degree rotations."
 msgstr ""
 "טוען ספרייה '%s':\n"
-"לפד %s של תצורת הרכיב %s סיבוב חור של %d מעלות. KiCad תומך רק בסיבובים של 90 "
+"בתצורת הרכיב %s, לפד %s סיבוב חור של %d מעלות. KiCad תומך רק בסיבובים של 90 "
 "מעלות."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:4456
@@ -51960,7 +51945,7 @@ msgid ""
 "Footprint %s pad %s has a hole-rotation of %d degrees. KiCad only supports "
 "90 degree rotations."
 msgstr ""
-"לפד %s של תצורת הרכיב %s סיבוב חור של %d מעלות. KiCad תומך רק בסיבובים של 90 "
+"בתצורת הרכיב %s, לפד %s סיבוב חור של %d מעלות. KiCad תומך רק בסיבובים של 90 "
 "מעלות."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:4476
@@ -51970,12 +51955,12 @@ msgid ""
 "Footprint %s pad %s uses a hole of unknown kind %d."
 msgstr ""
 "שגיאה בטעינת ספרייה '%s':\n"
-"פד %s של תצורת הרכיב %s משתמש בחור מסוג לא ידוע %d."
+"בתצורת הרכיב %s, הפד %s משתמש בחור מסוג לא ידוע %d."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:4490
 #, c-format
 msgid "Footprint %s pad %s uses a hole of unknown kind %d."
-msgstr "פד %s של תצורת הרכיב %s משתמש בחור מסוג לא ידוע %d."
+msgstr "בתצורת הרכיב %s, הפד %s משתמש בחור מסוג לא ידוע %d."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:4557
 #, c-format
@@ -51984,12 +51969,12 @@ msgid ""
 "Footprint %s pad %s uses an unknown pad shape."
 msgstr ""
 "שגיאה בטעינת ספרייה '%s':\n"
-"פד %s של תצורת הרכיב %s משתמש בצורת פד לא ידועה."
+"בתצורת הרכיב %s, הפד %s משתמש בצורת פד לא ידועה."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:4570
 #, c-format
 msgid "Footprint %s pad %s uses an unknown pad shape."
-msgstr "פד %s של תצורת הרכיב %s משתמש בצורת פד לא ידועה."
+msgstr "בתצורת הרכיב %s, הפד %s משתמש בצורת פד לא ידועה."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:4684
 #, c-format
@@ -52008,8 +51993,8 @@ msgid ""
 "equivalent. It has been moved to KiCad layer Eco1_User."
 msgstr ""
 "טוען ספרייה '%s':\n"
-"פד לא-נחושתי %s של תצורת הרכיב %s נמצא בשכבת Altium‏ (%d) ללא שכבה מקבילה "
-"ב-KiCad. הוא הועבר לשכבת Eco1_User של KiCad."
+"בתצורת הרכיב %s, הפד הלא-נחושתי %s נמצא בשכבת Altium‏ (%d) ללא שכבה מקבילה ב-"
+"KiCad. הוא הועבר לשכבת Eco1_User של KiCad."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:4727
 #, c-format
@@ -52017,8 +52002,8 @@ msgid ""
 "Footprint %s non-copper pad %s found on an Altium layer (%d) with no KiCad "
 "equivalent. It has been moved to KiCad layer Eco1_User."
 msgstr ""
-"פד לא-נחושתי %s של תצורת הרכיב %s נמצא בשכבת Altium‏ (%d) ללא שכבה מקבילה "
-"ב-KiCad. הוא הועבר לשכבת Eco1_User של KiCad."
+"בתצורת הרכיב %s, הפד הלא-נחושתי %s נמצא בשכבת Altium‏ (%d) ללא שכבה מקבילה ב-"
+"KiCad. הוא הועבר לשכבת Eco1_User של KiCad."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:4755
 #, c-format
@@ -52078,7 +52063,7 @@ msgstr "טוען מלבנים..."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:6542
 msgid "Ignored a keep-out area with no restrictions."
-msgstr ""
+msgstr "אזור אסור ללא הגבלות הושמט."
 
 #: pcbnew/pcb_io/altium/pcb_io_altium_circuit_maker.h:38
 msgid "Altium Circuit Maker PCB files"
@@ -52143,7 +52128,8 @@ msgstr ""
 msgid ""
 "The CADSTAR design contains variants which has no KiCad equivalent. Only the "
 "variant '%s' was loaded."
-msgstr "עיצוב ה-CADSTAR מכיל גרסאות ללא מקבילה ב-KiCad. רק הגרסה '%s' נטענה."
+msgstr ""
+"עיצוב ה-CADSTAR מכיל וריאנטים ללא מקבילה ב-KiCad. רק הווריאנט '%s' נטען."
 
 #: pcbnew/pcb_io/cadstar/cadstar_pcb_archive_loader.cpp:167
 msgid ""
@@ -52353,8 +52339,8 @@ msgid ""
 "between these two settings. The setting for disjoint copper has been applied "
 "as the minimum island area of the KiCad Zone."
 msgstr ""
-"לתבנית CADSTAR‏ '%s' יש הגדרות שונות עבור 'שמור נחושת שנשפכה - מנותק' ו-'שמור "
-"נחושת שנשפכה - מבודד'. KiCad אינו מבדיל בין שתי ההגדרות הללו. ההגדרה עבור "
+"לתבנית CADSTAR‏ '%s' יש הגדרות שונות עבור 'שמור מילוי נחושת - מנותק' ו-'שמור "
+"מילוי נחושת - מבודד'. KiCad אינו מבדיל בין שתי ההגדרות הללו. ההגדרה עבור "
 "נחושת מנותקת הוחלה כשטח האי המינימלי של אזור המילוי של KiCad."
 
 #: pcbnew/pcb_io/cadstar/cadstar_pcb_archive_loader.cpp:2009
@@ -52399,7 +52385,7 @@ msgid ""
 "closed)."
 msgstr ""
 "עיצוב CADSTAR מכיל אלמנטי COPPER, שאין להם מקבילה ישירה ב-KiCad. אלו יובאו "
-"כאזור מילוי של KiCad אם מלאים או ממולאים בשריטה, או כמוליך של KiCad אם הצורה "
+"כאזור מילוי של KiCad אם מלאים או ממולאים בשריגה, או כמוליך של KiCad אם הצורה "
 "הייתה קו מתאר לא ממולא (פתוח או סגור)."
 
 #: pcbnew/pcb_io/cadstar/cadstar_pcb_archive_loader.cpp:2269
@@ -52445,8 +52431,8 @@ msgid ""
 "hatches (crosshatching) 90 degrees apart. The imported hatching is "
 "crosshatched."
 msgstr ""
-"לקוד הקו-קו של CADSTAR‏ '%s' יש %d קווים מוגדרים. KiCad תומך רק ב-2 קווים (קו-"
-"קו מוצלב) ב-90 מעלות הפרש. הקו-קו המיובא הוא מוצלב."
+"לקוד השריגה של CADSTAR‏ '%s' יש %d קווים מוגדרים. KiCad תומך רק ב-2 קווים "
+"(שריגה מוצלבת) ב-90 מעלות הפרש. השריגה המיובאת היא מוצלבת."
 
 #: pcbnew/pcb_io/cadstar/cadstar_pcb_archive_loader.cpp:3573
 #, c-format
@@ -52455,8 +52441,9 @@ msgid ""
 "KiCad only supports one width for the hatching. The imported hatching uses "
 "the width defined in the first hatch definition, i.e. %.2f mm."
 msgstr ""
-"לקוד הקו-קו של CADSTAR‏ '%s' יש רוחבי קו שונים לכל קו. KiCad תומך רק ברוחב "
-"אחד עבור קו-קו. הקו-קו המיובא משתמש ברוחב המוגדר בקו הראשון, כלומר %.2f מ\"מ."
+"לקוד השריגה של CADSTAR‏ '%s' יש רוחבי קו שונים לכל שריגה. KiCad תומך רק ברוחב "
+"אחד עבור שריגה. השריגה המיובאת משתמשת ברוחב המוגדר בהגדרת השריגה הראשונה, "
+"כלומר %.2f מ\"מ."
 
 #: pcbnew/pcb_io/cadstar/cadstar_pcb_archive_loader.cpp:3585
 #, c-format
@@ -52465,8 +52452,8 @@ msgid ""
 "KiCad only supports one step size for the hatching. The imported hatching "
 "uses the step size defined in the first hatching definition, i.e. %.2f mm."
 msgstr ""
-"לקוד הקו-קו של CADSTAR‏ '%s' יש גדלי צעד שונים לכל קו. KiCad תומך רק בגודל "
-"צעד אחד עבור קו-קו. הקו-קו המיובא משתמש בגודל הצעד המוגדר בהגדרת הקו-קו "
+"לקוד השריגה של CADSTAR‏ '%s' יש גדלי צעד שונים לכל שריגה. KiCad תומך רק בגודל "
+"צעד אחד עבור שריגה. השריגה המיובאת משתמשת בגודל הצעד המוגדר בהגדרת השריגה "
 "הראשונה, כלומר %.2f מ\"מ."
 
 #: pcbnew/pcb_io/cadstar/cadstar_pcb_archive_loader.cpp:3598
@@ -52477,8 +52464,8 @@ msgid ""
 "hatching has two hatches 90 degrees apart, oriented %.1f degrees from "
 "horizontal."
 msgstr ""
-"לקווים בקוד הקו-קו של CADSTAR‏ '%s' יש הפרש זוויות של %.1f מעלות. KiCad תומך "
-"רק בקו-קו ב-90 מעלות הפרש. הקו-קו המיובא מכיל שני קווים ב-90 מעלות הפרש, "
+"לקווים בקוד השריגה של CADSTAR‏ '%s' יש הפרש זוויות של %.1f מעלות. KiCad תומך "
+"רק בשריגה ב-90 מעלות הפרש. השריגה המיובאת מכילה שני קווים ב-90 מעלות הפרש, "
 "מכוונים %.1f מעלות מהאופק."
 
 #: pcbnew/pcb_io/cadstar/cadstar_pcb_archive_loader.cpp:3668
@@ -52749,7 +52736,8 @@ msgid ""
 "Missing X, Y, or rotation data in row %zu for refdes %s. This may be an "
 "unplaced component."
 msgstr ""
-"חסרים נתוני X,‏ Y או סיבוב בשורה %zu עבור סמן %s. ייתכן שזהו רכיב לא מוצב."
+"חסרים נתוני X,‏ Y או סיבוב בשורה %zu עבור מזהה הפניה %s. ייתכן שזהו רכיב לא "
+"מוצב."
 
 #: pcbnew/pcb_io/fabmaster/import_fabmaster.cpp:2721
 #, c-format
@@ -53274,14 +53262,16 @@ msgid ""
 "Component '%s' has non-ASCII characters in its designator; converted to '%s' "
 "for ODB++ export."
 msgstr ""
-"לרכיב '%s' יש תווים שאינם ASCII בסמן שלו; הומר ל-'%s' עבור ייצוא ODB++."
+"לרכיב '%s' יש תווים שאינם ASCII במזהה ההפניה שלו; הומר ל-'%s' עבור ייצוא "
+"ODB++."
 
 #: pcbnew/pcb_io/odbpp/odb_component.cpp:89
 #, c-format
 msgid ""
 "Component '%s' has an ambiguous designator after conversion; renamed to '%s' "
 "for ODB++ export."
-msgstr "לרכיב '%s' יש סמן דו-משמעי לאחר המרה; שונה ל-'%s' עבור ייצוא ODB++."
+msgstr ""
+"לרכיב '%s' יש מזהה הפניה דו-משמעי לאחר המרה; שונה ל-'%s' עבור ייצוא ODB++."
 
 #: pcbnew/pcb_io/odbpp/odb_entity.cpp:1270
 msgid "Failed to add component data"
@@ -53334,7 +53324,7 @@ msgstr "פריט COPPER בשכבה לא ממופה %d מוגדר כברירת מ
 #: pcbnew/pcb_io/pads/pcb_io_pads_binary.cpp:580
 #, c-format
 msgid "Skipping pour on unmapped layer %d"
-msgstr "מדלג על יציקה בשכבה לא ממופה %d"
+msgstr "מדלג על מילוי נחושת בשכבה לא ממופה %d"
 
 #: pcbnew/pcb_io/pads/pcb_io_pads.cpp:2292
 #, c-format
@@ -54185,11 +54175,11 @@ msgstr "שכבת התחלה ושכבת סיום של קדח מעבר אינן י
 
 #: pcbnew/pcb_track.cpp:1947
 msgid "Backdrill diameter is too small."
-msgstr "קוטר קידוח אחורי קטן מדי."
+msgstr "קוטר קידוח גב קטן מדי."
 
 #: pcbnew/pcb_track.cpp:1963
 msgid "Tertiary backdrill diameter is too small."
-msgstr "קוטר קידוח אחורי שלישוני קטן מדי."
+msgstr "קוטר קידוח גב שלישוני קטן מדי."
 
 #: pcbnew/pcb_track.cpp:2395
 msgid "Track (arc)"
@@ -54205,7 +54195,7 @@ msgstr "השהיית מקטע"
 
 #: pcbnew/pcb_track.cpp:2480
 msgid "Copper Area"
-msgstr "אזור נחושת"
+msgstr "שטח נחושת"
 
 #: pcbnew/pcb_track.cpp:2495
 #, c-format
@@ -54255,11 +54245,11 @@ msgstr "ממבנה שכבות הלוח"
 
 #: pcbnew/pcb_track.cpp:2960
 msgid "Tented"
-msgstr "מכוסה"
+msgstr "מחופה"
 
 #: pcbnew/pcb_track.cpp:2961
 msgid "Not tented"
-msgstr "לא מכוסה"
+msgstr "לא מחופה"
 
 #: pcbnew/pcb_track.cpp:2966
 msgid "Covered"
@@ -54271,11 +54261,11 @@ msgstr "לא מכוסה"
 
 #: pcbnew/pcb_track.cpp:2972
 msgid "Plugged"
-msgstr "מאוטם"
+msgstr "אטום"
 
 #: pcbnew/pcb_track.cpp:2973
 msgid "Not plugged"
-msgstr "לא מאוטם"
+msgstr "לא אטום"
 
 #: pcbnew/pcb_track.cpp:2978
 msgid "Capped"
@@ -54298,9 +54288,8 @@ msgid "Post-machining"
 msgstr "עיבוד שבבי משני"
 
 #: pcbnew/pcb_track.cpp:3280
-#, fuzzy
 msgid "Automatically Update Net"
-msgstr "עדכן רשתות קדחי מעבר אוטומטית"
+msgstr "עדכן רשת אוטומטית"
 
 #: pcbnew/pcb_track.cpp:3290 pcbnew/widgets/pcb_properties_panel.cpp:669
 msgid "Layer Top"
@@ -54395,7 +54384,7 @@ msgstr "שכבה לא מזוהה '%s'"
 #: pcbnew/pcbexpr_functions.cpp:307
 #, c-format
 msgid "Missing footprint argument (A, B, or reference designator) to %s."
-msgstr "חסר ארגומנט תצורת רכיב (A, B, או סמן הפניה) ל-%s."
+msgstr "חסר ארגומנט תצורת רכיב (A, B, או מזהה הפניה) ל-%s."
 
 #: pcbnew/pcbexpr_functions.cpp:588
 msgid "Footprint's courtyard is not a single, closed shape."
@@ -54427,7 +54416,7 @@ msgstr "חסר ארגומנט שם גיליון ל-%s."
 #: pcbnew/pcbexpr_functions.cpp:1205
 #, c-format
 msgid "Missing footprint argument (reference designator) to %s."
-msgstr "חסר ארגומנט תצורת רכיב (סמן הפניה) ל-%s."
+msgstr "חסר ארגומנט תצורת רכיב (מזהה הפניה) ל-%s."
 
 #: pcbnew/pcbexpr_functions.cpp:1347
 #, c-format
@@ -54557,7 +54546,7 @@ msgstr "שגיאה ביצירת קובץ SVG"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:2353 pcbnew/tools/drc_tool.cpp:170
 msgid "Schematic parity tests require a fully annotated schematic."
-msgstr "בדיקות זהות לסכימה דורשות סכימה עם סימון מלא."
+msgstr "בדיקות זהות לסכימה דורשות סכימה ממוספרת במלואה."
 
 #: pcbnew/pcbnew_jobs_handler.cpp:2374 pcbnew/pcbnew_jobs_handler.cpp:2407
 msgid "Failed to fetch schematic netlist for parity tests.\n"
@@ -54763,7 +54752,7 @@ msgid ""
 "sure the names of the nets belonging to a differential pair end with either "
 "_N/_P or +/-."
 msgstr ""
-"לא ניתן למצוא רשת זוג דיפרנציאלי משלימה לכיוונון אורך. ודא ששמות הרשתות "
+"לא ניתן למצוא רשת זוג דיפרנציאלי משלימה לכוונון אורך. ודא ששמות הרשתות "
 "השייכות לזוג דיפרנציאלי מסתיימות ב-‎_N/_P או ב-+/-."
 
 #: pcbnew/router/pns_dragger.cpp:165
@@ -54818,7 +54807,7 @@ msgid ""
 "sure the names of the nets belonging to a differential pair end with either "
 "_N/_P or +/-."
 msgstr ""
-"לא ניתן למצוא רשת זוג דיפרנציאלי משלימה לכיוונון הטיה. ודא ששמות הרשתות "
+"לא ניתן למצוא רשת זוג דיפרנציאלי משלימה לכוונון סטייה. ודא ששמות הרשתות "
 "השייכות לזוג דיפרנציאלי מסתיימות ב-‎_N/_P או ב-+/-."
 
 #: pcbnew/router/pns_router.cpp:229
@@ -55168,13 +55157,13 @@ msgstr ""
 
 #: pcbnew/specctra_import_export/specctra_import.cpp:93
 msgid "Session file imported and merged OK."
-msgstr "קובץ הפעלה יובא ומוזג בהצלחה."
+msgstr "קובץ הסשן יובא ומוזג בהצלחה."
 
 #: pcbnew/specctra_import_export/specctra_import.cpp:153
 #: pcbnew/specctra_import_export/specctra_import.cpp:183
 #, c-format
 msgid "Session file uses invalid layer id '%s'."
-msgstr "קובץ הפעלה משתמש במזהה שכבה לא חוקי '%s'."
+msgstr "קובץ הסשן משתמש במזהה שכבה לא חוקי '%s'."
 
 #: pcbnew/specctra_import_export/specctra_import.cpp:246
 msgid "Session via padstack has no shapes"
@@ -55194,19 +55183,19 @@ msgstr "צורת קדח מעבר לא נתמכת: %s"
 #: pcbnew/specctra_import_export/specctra_import.cpp:308
 #, c-format
 msgid "Session file uses invalid layer id '%s'"
-msgstr "קובץ הפעלה משתמש במזהה שכבה לא חוקי '%s'"
+msgstr "קובץ הסשן משתמש במזהה שכבה לא חוקי '%s'"
 
 #: pcbnew/specctra_import_export/specctra_import.cpp:369
 msgid "Session file is missing the \"session\" section"
-msgstr "בקובץ ההפעלה חסר החלק \"session\""
+msgstr "בקובץ הסשן חסר החלק \"session\""
 
 #: pcbnew/specctra_import_export/specctra_import.cpp:372
 msgid "Session file is missing the \"routes\" section"
-msgstr "בקובץ ההפעלה חסר החלק \"routes\""
+msgstr "בקובץ הסשן חסר החלק \"routes\""
 
 #: pcbnew/specctra_import_export/specctra_import.cpp:375
 msgid "Session file is missing the \"library_out\" section"
-msgstr "בקובץ ההפעלה חסר החלק \"library_out\""
+msgstr "בקובץ הסשן חסר החלק \"library_out\""
 
 #: pcbnew/specctra_import_export/specctra_import.cpp:574
 #, c-format
@@ -55242,7 +55231,7 @@ msgstr "פקד לבחירת קוטר קדח המעבר"
 
 #: pcbnew/toolbars_pcb_editor.cpp:137
 msgid "Control to select the current variant"
-msgstr "פקד לבחירת הגרסה הנוכחית"
+msgstr "פקד לבחירת הווריאנט הנוכחי"
 
 #: pcbnew/toolbars_pcb_editor.cpp:220
 msgid "Track routing tools"
@@ -55294,7 +55283,7 @@ msgstr "יישור/פיזור"
 
 #: pcbnew/tools/board_editor_control.cpp:212
 msgid "Zone Priority"
-msgstr "עדיפות אזור"
+msgstr "עדיפות אזור מילוי"
 
 #: pcbnew/tools/board_editor_control.cpp:310
 msgid "Locking"
@@ -55302,7 +55291,7 @@ msgstr "נעילה"
 
 #: pcbnew/tools/board_editor_control.cpp:615
 msgid "Specctra Session File"
-msgstr "קובץ הפעלה Specctra"
+msgstr "קובץ סשן של Specctra"
 
 #: pcbnew/tools/board_editor_control.cpp:642
 msgid "Specctra DSN File"
@@ -55345,7 +55334,7 @@ msgstr "לא נמצאו בעיות בלוח."
 
 #: pcbnew/tools/board_editor_control.cpp:842
 msgid "Updating PCB requires a fully annotated schematic."
-msgstr "עדכון מעגל מודפס דורש סכימה עם סימון מלא."
+msgstr "עדכון מעגל מודפס דורש סכימה ממוספרת במלואה."
 
 #: pcbnew/tools/board_editor_control.cpp:858
 msgid ""
@@ -55419,19 +55408,19 @@ msgstr "שכפל אזור מילוי"
 
 #: pcbnew/tools/board_editor_control.cpp:1897
 msgid "Move Zone to Top Priority"
-msgstr "העבר את האזור לעדיפות עליונה"
+msgstr "העבר את אזור המילוי לעדיפות עליונה"
 
 #: pcbnew/tools/board_editor_control.cpp:1951
 msgid "Raise Zone Priority"
-msgstr "העלה את עדיפות האזור"
+msgstr "העלה את עדיפות אזור המילוי"
 
 #: pcbnew/tools/board_editor_control.cpp:2005
 msgid "Lower Zone Priority"
-msgstr "הורד את עדיפות האזור"
+msgstr "הורד את עדיפות אזור המילוי"
 
 #: pcbnew/tools/board_editor_control.cpp:2086
 msgid "Move Zone to Bottom Priority"
-msgstr "העבר את האזור לעדיפות תחתונה"
+msgstr "העבר את אזור המילוי לעדיפות תחתונה"
 
 #: pcbnew/tools/board_editor_control.cpp:2162
 msgid "Selection contains no items with labeled nets."
@@ -55456,7 +55445,7 @@ msgstr "אורך לא מצומד"
 
 #: pcbnew/tools/board_inspection_tool.cpp:579
 msgid "Diff pair uncoupled length resolution for:"
-msgstr "רזולוציית אורך לא מצומד של זוג דיפרנציאלי עבור:"
+msgstr "קביעת אורך לא מצומד של זוג דיפרנציאלי עבור:"
 
 #: pcbnew/tools/board_inspection_tool.cpp:587
 #: pcbnew/tools/board_inspection_tool.cpp:1343
@@ -55467,7 +55456,7 @@ msgstr "אורך מקסימלי לא מצומד שנקבע: %s."
 #: pcbnew/tools/board_inspection_tool.cpp:594
 #: pcbnew/tools/board_inspection_tool.cpp:1825
 msgid "Text height resolution for:"
-msgstr "רזולוציית גובה טקסט עבור:"
+msgstr "קביעת גובה טקסט עבור:"
 
 #: pcbnew/tools/board_inspection_tool.cpp:602
 #, c-format
@@ -55477,7 +55466,7 @@ msgstr "אילוצי גובה שנקבעו: מינימום %s; מקסימום %s
 #: pcbnew/tools/board_inspection_tool.cpp:609
 #: pcbnew/tools/board_inspection_tool.cpp:1841
 msgid "Text thickness resolution for:"
-msgstr "רזולוציית עובי טקסט עבור:"
+msgstr "קביעת עובי טקסט עבור:"
 
 #: pcbnew/tools/board_inspection_tool.cpp:617
 #, c-format
@@ -55487,7 +55476,7 @@ msgstr "אילוצי עובי שנקבעו: מינימום %s; מקסימום %s
 #: pcbnew/tools/board_inspection_tool.cpp:624
 #: pcbnew/tools/board_inspection_tool.cpp:1702
 msgid "Track width resolution for:"
-msgstr "רזולוציית רוחב מוליך עבור:"
+msgstr "קביעת רוחב מוליך עבור:"
 
 #: pcbnew/tools/board_inspection_tool.cpp:632
 #, c-format
@@ -55500,7 +55489,7 @@ msgstr "זווית מוליך"
 
 #: pcbnew/tools/board_inspection_tool.cpp:639
 msgid "Track Angle resolution for:"
-msgstr "רזולוציית זווית מוליך עבור:"
+msgstr "קביעת זווית מוליך עבור:"
 
 #: pcbnew/tools/board_inspection_tool.cpp:647
 #, c-format
@@ -55513,7 +55502,7 @@ msgstr "אורך מקטע מוליך"
 
 #: pcbnew/tools/board_inspection_tool.cpp:654
 msgid "Track segment length resolution for:"
-msgstr "רזולוציית אורך מקטע מוליך עבור:"
+msgstr "קביעת אורך מקטע מוליך עבור:"
 
 #: pcbnew/tools/board_inspection_tool.cpp:662
 #, c-format
@@ -55526,7 +55515,7 @@ msgstr "רוחב חיבור"
 
 #: pcbnew/tools/board_inspection_tool.cpp:669
 msgid "Connection width resolution for:"
-msgstr "רזולוציית רוחב חיבור עבור:"
+msgstr "קביעת רוחב חיבור עבור:"
 
 #: pcbnew/tools/board_inspection_tool.cpp:677
 #, c-format
@@ -55541,7 +55530,7 @@ msgstr "קוטר קדח מעבר"
 #: pcbnew/tools/board_inspection_tool.cpp:683
 #: pcbnew/tools/board_inspection_tool.cpp:1721
 msgid "Via diameter resolution for:"
-msgstr "רזולוציית קוטר קדח מעבר עבור:"
+msgstr "קביעת קוטר קדח מעבר עבור:"
 
 #: pcbnew/tools/board_inspection_tool.cpp:691
 #, c-format
@@ -55555,7 +55544,7 @@ msgstr "טבעת קדח מעבר"
 #: pcbnew/tools/board_inspection_tool.cpp:698
 #: pcbnew/tools/board_inspection_tool.cpp:1738
 msgid "Via annular width resolution for:"
-msgstr "רזולוציית רוחב טבעת קדח מעבר עבור:"
+msgstr "קביעת רוחב טבעת קדח מעבר עבור:"
 
 #: pcbnew/tools/board_inspection_tool.cpp:706
 #, c-format
@@ -55570,7 +55559,7 @@ msgstr "גודל חור"
 #: pcbnew/tools/board_inspection_tool.cpp:714
 #: pcbnew/tools/board_inspection_tool.cpp:1759
 msgid "Hole size resolution for:"
-msgstr "רזולוציית גודל חור עבור:"
+msgstr "קביעת גודל חור עבור:"
 
 #: pcbnew/tools/board_inspection_tool.cpp:722
 #, c-format
@@ -55584,7 +55573,7 @@ msgstr "מרווח חור"
 #: pcbnew/tools/board_inspection_tool.cpp:729
 #: pcbnew/tools/board_inspection_tool.cpp:1448
 msgid "Hole clearance resolution for:"
-msgstr "רזולוציית מרווח חור עבור:"
+msgstr "קביעת מרווח חור עבור:"
 
 #: pcbnew/tools/board_inspection_tool.cpp:737
 #: pcbnew/tools/board_inspection_tool.cpp:840
@@ -55614,7 +55603,7 @@ msgstr "מרווח מינימלי שנקבע: %s."
 #: pcbnew/tools/board_inspection_tool.cpp:752
 #: pcbnew/tools/board_inspection_tool.cpp:1610
 msgid "Physical hole clearance resolution for:"
-msgstr "רזולוציית מרווח חור פיזי עבור:"
+msgstr "קביעת מרווח חור פיזי עבור:"
 
 #: pcbnew/tools/board_inspection_tool.cpp:761
 #: pcbnew/tools/board_inspection_tool.cpp:1622
@@ -55628,7 +55617,7 @@ msgstr "חור לחור"
 #: pcbnew/tools/board_inspection_tool.cpp:773
 #: pcbnew/tools/board_inspection_tool.cpp:1477
 msgid "Hole-to-hole clearance resolution for:"
-msgstr "רזולוציית מרווח חור-לחור עבור:"
+msgstr "קביעת מרווח חור-לחור עבור:"
 
 #: pcbnew/tools/board_inspection_tool.cpp:787
 msgid "Edge Clearance"
@@ -55637,18 +55626,18 @@ msgstr "מרווח קצה"
 #: pcbnew/tools/board_inspection_tool.cpp:788
 #: pcbnew/tools/board_inspection_tool.cpp:1516
 msgid "Edge clearance resolution for:"
-msgstr "רזולוציית מרווח קצה עבור:"
+msgstr "קביעת מרווח קצה עבור:"
 
 #: pcbnew/tools/board_inspection_tool.cpp:832
 #: pcbnew/tools/board_inspection_tool.cpp:1204
 msgid "Clearance resolution for:"
-msgstr "רזולוציית מרווח עבור:"
+msgstr "קביעת מרווח עבור:"
 
 #: pcbnew/tools/board_inspection_tool.cpp:855
 #: pcbnew/tools/board_inspection_tool.cpp:1565
 #: pcbnew/tools/board_inspection_tool.cpp:1590
 msgid "Physical clearance resolution for:"
-msgstr "רזולוציית מרווח פיזי עבור:"
+msgstr "קביעת מרווח פיזי עבור:"
 
 #: pcbnew/tools/board_inspection_tool.cpp:864
 #: pcbnew/tools/board_inspection_tool.cpp:1541
@@ -55667,15 +55656,15 @@ msgstr "אימותים עבור:"
 
 #: pcbnew/tools/board_inspection_tool.cpp:940
 msgid "Select first item for clearance resolution..."
-msgstr "בחר פריט ראשון לרזולוציית מרווח..."
+msgstr "בחר פריט ראשון לקביעת מרווח..."
 
 #: pcbnew/tools/board_inspection_tool.cpp:951
 msgid "Select second item for clearance resolution..."
-msgstr "בחר פריט שני לרזולוציית מרווח..."
+msgstr "בחר פריט שני לקביעת מרווח..."
 
 #: pcbnew/tools/board_inspection_tool.cpp:961
 msgid "Select two different items for clearance resolution."
-msgstr "בחר שני פריטים שונים לרזולוציית מרווח."
+msgstr "בחר שני פריטים שונים לקביעת מרווח."
 
 #: pcbnew/tools/board_inspection_tool.cpp:984
 #: pcbnew/tools/board_inspection_tool.cpp:997
@@ -55688,7 +55677,7 @@ msgstr "פתרון חיבור אזור מילוי עבור:"
 
 #: pcbnew/tools/board_inspection_tool.cpp:1081
 msgid "Thermal-relief gap resolution for:"
-msgstr "רזולוציית רווח שחרור תרמי עבור:"
+msgstr "קביעת רווח שחרור תרמי עבור:"
 
 #: pcbnew/tools/board_inspection_tool.cpp:1090
 #, c-format
@@ -55697,7 +55686,7 @@ msgstr "רווח שחרור תרמי שנקבע: %s."
 
 #: pcbnew/tools/board_inspection_tool.cpp:1095
 msgid "Thermal-relief spoke width resolution for:"
-msgstr "רזולוציית רוחב זרוע שחרור תרמי עבור:"
+msgstr "קביעת רוחב זרוע שחרור תרמי עבור:"
 
 #: pcbnew/tools/board_inspection_tool.cpp:1104
 #, c-format
@@ -55706,7 +55695,7 @@ msgstr "רוחב זרוע שנקבע: %s."
 
 #: pcbnew/tools/board_inspection_tool.cpp:1109
 msgid "Thermal-relief min spoke count resolution for:"
-msgstr "רזולוציית מספר זרועות מינימלי של שחרור תרמי עבור:"
+msgstr "קביעת מספר זרועות מינימלי של שחרור תרמי עבור:"
 
 #: pcbnew/tools/board_inspection_tool.cpp:1118
 #, c-format
@@ -55726,12 +55715,12 @@ msgstr "מרווח אזור מילוי: %s."
 #: pcbnew/tools/board_inspection_tool.cpp:1141
 #, c-format
 msgid "Overridden by larger physical clearance from %s;clearance: %s."
-msgstr "נדחה על ידי מרווח פיזי גדול יותר מ-%s; מרווח: %s."
+msgstr "נדרס על ידי מרווח פיזי גדול יותר מ-%s; מרווח: %s."
 
 #: pcbnew/tools/board_inspection_tool.cpp:1157
 #, c-format
 msgid "Overridden by larger physical hole clearance from %s; clearance: %s."
-msgstr "נדחה על ידי מרווח חור פיזי גדול יותר מ-%s; מרווח: %s."
+msgstr "נדרס על ידי מרווח חור פיזי גדול יותר מ-%s; מרווח: %s."
 
 #: pcbnew/tools/board_inspection_tool.cpp:1208
 msgid "Items belong to the same net. Min clearance is 0."
@@ -55752,7 +55741,7 @@ msgstr "זוג דיפרנציאלי"
 
 #: pcbnew/tools/board_inspection_tool.cpp:1318
 msgid "Diff-pair gap resolution for:"
-msgstr "רזולוציית רווח זוג דיפרנציאלי עבור:"
+msgstr "קביעת רווח זוג דיפרנציאלי עבור:"
 
 #: pcbnew/tools/board_inspection_tool.cpp:1323
 #, c-format
@@ -55761,7 +55750,7 @@ msgstr "אילוצי רווח שנקבעו: מינימום %s; אופטימלי 
 
 #: pcbnew/tools/board_inspection_tool.cpp:1331
 msgid "Diff-pair max uncoupled length resolution for:"
-msgstr "רזולוציית אורך מקסימלי לא מצומד של זוג דיפרנציאלי עבור:"
+msgstr "קביעת אורך מקסימלי לא מצומד של זוג דיפרנציאלי עבור:"
 
 #: pcbnew/tools/board_inspection_tool.cpp:1336
 msgid "No 'diff_pair_uncoupled' constraints defined."
@@ -55770,15 +55759,15 @@ msgstr "לא הוגדרו אילוצי 'diff_pair_uncoupled'."
 #: pcbnew/tools/board_inspection_tool.cpp:1368
 #, c-format
 msgid "Note: %s is tented; clearance will only be applied to holes."
-msgstr "הערה: %s מכוסה; המרווח יוחל רק על חורים."
+msgstr "הערה: %s מחופה; המרווח יוחל רק על חורים."
 
 #: pcbnew/tools/board_inspection_tool.cpp:1385
 msgid "Silkscreen clearance resolution for:"
-msgstr "רזולוציית מרווח הדפסת משי עבור:"
+msgstr "קביעת מרווח הדפסת משי עבור:"
 
 #: pcbnew/tools/board_inspection_tool.cpp:1413
 msgid "Courtyard clearance resolution for:"
-msgstr "רזולוציית מרווח חצר עבור:"
+msgstr "קביעת מרווח חצר עבור:"
 
 #: pcbnew/tools/board_inspection_tool.cpp:1532
 msgid "Physical Clearances"
@@ -55798,11 +55787,11 @@ msgstr ""
 
 #: pcbnew/tools/board_inspection_tool.cpp:1674
 msgid "Select item for constraints resolution..."
-msgstr "בחר פריט לרזולוציית אילוצים..."
+msgstr "בחר פריט לקביעת אילוצים..."
 
 #: pcbnew/tools/board_inspection_tool.cpp:1682
 msgid "Select a single item for a constraints resolution report."
-msgstr "בחר פריט יחיד לדוח רזולוציית אילוצים."
+msgstr "בחר פריט יחיד לדוח קביעת אילוצים."
 
 #: pcbnew/tools/board_inspection_tool.cpp:1710
 #, c-format
@@ -55834,7 +55823,7 @@ msgstr "מסיכת הלחמה"
 
 #: pcbnew/tools/board_inspection_tool.cpp:1778
 msgid "Solder mask expansion resolution for:"
-msgstr "רזולוציית הרחבת מסיכת הלחמה עבור:"
+msgstr "קביעת הרחבת מסיכת הלחמה עבור:"
 
 #: pcbnew/tools/board_inspection_tool.cpp:1786
 #, c-format
@@ -55843,7 +55832,7 @@ msgstr "הרחבת מסיכת הלחמה שנקבעה: %s."
 
 #: pcbnew/tools/board_inspection_tool.cpp:1795
 msgid "Solder paste absolute clearance resolution for:"
-msgstr "רזולוציית מרווח מוחלט של משחת הלחמה עבור:"
+msgstr "קביעת מרווח מוחלט של משחת הלחמה עבור:"
 
 #: pcbnew/tools/board_inspection_tool.cpp:1803
 #, c-format
@@ -55958,7 +55947,7 @@ msgstr "בחר גודל קדח מעבר"
 
 #: pcbnew/tools/drawing_tool.cpp:350
 msgid "Constrain to H, V"
-msgstr "הגבל ל-אופקי, אנכי"
+msgstr "הגבל לאופקי, אנכי"
 
 #: pcbnew/tools/drawing_tool.cpp:391 pcbnew/tools/drawing_tool.cpp:2613
 msgid "Draw Line"
@@ -56038,12 +56027,12 @@ msgstr "שינוי צורה"
 
 #: pcbnew/tools/edit_tool.cpp:318
 msgid "Swap Gate Nets..."
-msgstr "שנה סדר רשתות שער..."
+msgstr "החלף רשתות שער..."
 
 #: pcbnew/tools/edit_tool.cpp:500
 #, c-format
 msgid "Swap with %s"
-msgstr "שנה סדר עם %s"
+msgstr "החלף עם %s"
 
 #: pcbnew/tools/edit_tool.cpp:1199
 msgid "Edit Track Width/Via Size"
@@ -56193,12 +56182,12 @@ msgstr "התעלם מפדים לא נבחרים"
 
 #: pcbnew/tools/edit_tool_move_fct.cpp:94
 msgid "Swap All Connected Pads"
-msgstr "שנה סדר את כל הפדים המחוברים"
+msgstr "החלף את כל הפדים המחוברים"
 
 #: pcbnew/tools/edit_tool_move_fct.cpp:333
 #: pcbnew/tools/edit_tool_move_fct.cpp:366 pcbnew/tools/pcb_actions.cpp:715
 msgid "Swap Pad Nets"
-msgstr "שנה סדר רשתות פדים"
+msgstr "החלף רשתות פדים"
 
 #: pcbnew/tools/edit_tool_move_fct.cpp:387
 msgid ""
@@ -56220,7 +56209,7 @@ msgstr "להחלפת שערים אין השפעה: לכל השערים הנבח�
 #: pcbnew/tools/edit_tool_move_fct.cpp:632
 #: pcbnew/tools/edit_tool_move_fct.cpp:674 pcbnew/tools/pcb_actions.cpp:722
 msgid "Swap Gate Nets"
-msgstr "שנה סדר רשתות שער"
+msgstr "החלף רשתות שער"
 
 #: pcbnew/tools/edit_tool_move_fct.cpp:733
 msgid "Pack Footprints"
@@ -56445,7 +56434,7 @@ msgstr "הועתק ל-%d אזורי כלל."
 
 #: pcbnew/tools/multichannel_tool.cpp:2134
 msgid "Target Rule Area shares components with the reference area"
-msgstr "אזור הכללים היעד חולק רכיבים עם אזור הייחוס"
+msgstr "אזור הכלל המשמש כיעד חולק רכיבים עם אזור הייחוס"
 
 #: pcbnew/tools/multichannel_tool.cpp:2137
 msgid ""
@@ -56453,9 +56442,9 @@ msgid ""
 "Repeat layout cannot copy a Rule Area onto itself. Give each placement Rule "
 "Area a distinct sheet, component class or group."
 msgstr ""
-"אזור כללים יעד זה בוחר את אותם רכיבים כמו אזור הייחוס. חזרה על פריסה אינה "
-"יכולה להעתיק אזור כללים על עצמו. תן לכל אזור כללים של מיקום גיליון, מחלקת "
-"רכיבים או קבוצה נפרדים."
+"אזור כלל יעד זה בוחר את אותם רכיבים כמו אזור הייחוס. חזרה על פריסה אינה "
+"יכולה להעתיק אזור כלל על עצמו. תן גיליון, מחלקת רכיבים או קבוצה נפרדים לכל "
+"אזור כלל מיקום."
 
 #: pcbnew/tools/multichannel_tool.cpp:2140
 #, c-format
@@ -56508,7 +56497,7 @@ msgstr "יצירה אוטומטית של אזורי כלל מיקום"
 
 #: pcbnew/tools/pad_tool.cpp:163
 msgid "Paste Pad Properties"
-msgstr "הדבק תכונות פד"
+msgstr "הדבק מאפייני פד"
 
 #: pcbnew/tools/pad_tool.cpp:268
 msgid "Push Pad Settings"
@@ -56813,7 +56802,7 @@ msgstr "פתח בעורך תצורת רכיב"
 
 #: pcbnew/tools/pcb_actions.cpp:573
 msgid "Toggle the exclude from bill of materials attribute"
-msgstr "החלף את המאפיין 'החרג מרשימת הרכיבים'"
+msgstr "החלף את התכונה 'החרג מרשימת חומרים'"
 
 #: pcbnew/tools/pcb_actions.cpp:579
 msgid "Toggle the exclude from position files attribute"
@@ -56823,7 +56812,7 @@ msgstr "החלף את המאפיין 'החרג מקובצי מיקום'"
 msgid ""
 "Selects a footprint by reference designator and places it under the cursor "
 "for moving"
-msgstr "בוחר תצורת רכיב לפי סמן הפניה וממקם אותה מתחת לסמן להזזה"
+msgstr "בוחר תצורת רכיב לפי מזהה הפניה וממקם אותה מתחת לסמן להזזה"
 
 #: pcbnew/tools/pcb_actions.cpp:605
 msgid "Move Individually"
@@ -56895,11 +56884,11 @@ msgstr "משקף את הפריטים הנבחרים סביב ציר X"
 
 #: pcbnew/tools/pcb_actions.cpp:716
 msgid "Swap nets between two selected pads and their connected copper"
-msgstr "משנה סדר רשתות בין שני פדים נבחרים והנחושת המחוברת אליהם"
+msgstr "מחליף רשתות בין שני פדים נבחרים והנחושת המחוברת אליהם"
 
 #: pcbnew/tools/pcb_actions.cpp:723
 msgid "Swap nets between gates of a footprint and their connected copper"
-msgstr "שנה סדר רשתות בין שערים של תצורת רכיב והנחושת המחוברת אליהם"
+msgstr "החלף רשתות בין שערים של תצורת רכיב והנחושת המחוברת אליהם"
 
 #: pcbnew/tools/pcb_actions.cpp:731
 msgid "Pack and Move Footprints"
@@ -57106,7 +57095,7 @@ msgstr "הצג תצורת רכיב קודמת"
 
 #: pcbnew/tools/pcb_actions.cpp:985
 msgid "Display next footprint"
-msgstr "הצג תצורת רכיב הבאה"
+msgstr "הצג את תצורת הרכיב הבאה"
 
 #: pcbnew/tools/pcb_actions.cpp:994
 msgid "Update Footprint..."
@@ -57155,7 +57144,7 @@ msgstr "הקצה תצורות רכיב שונות מהספרייה"
 
 #: pcbnew/tools/pcb_actions.cpp:1036
 msgid "Swap Layers..."
-msgstr "שנה סדר שכבות..."
+msgstr "החלף שכבות..."
 
 #: pcbnew/tools/pcb_actions.cpp:1037
 msgid "Move tracks or drawings from one layer to another"
@@ -57203,7 +57192,7 @@ msgstr "ניקוי גרפיקה..."
 
 #: pcbnew/tools/pcb_actions.cpp:1079
 msgid "Cleanup redundant items, etc."
-msgstr "ניקוי פריטים מיותרים וכו'"
+msgstr "ניקוי פריטים מיותרים וכו'."
 
 #: pcbnew/tools/pcb_actions.cpp:1087
 msgid "Draw Microwave Gaps"
@@ -57247,27 +57236,27 @@ msgstr "צור קו באורך מוגדר עבור יישומי מיקרוגל"
 
 #: pcbnew/tools/pcb_actions.cpp:1134
 msgid "Copy Pad Properties to Default"
-msgstr "העתק תכונות פד לברירת מחדל"
+msgstr "העתק מאפייני פד לברירת מחדל"
 
 #: pcbnew/tools/pcb_actions.cpp:1135
 msgid "Copy current pad's properties"
-msgstr "העתק תכונות הפד הנוכחי"
+msgstr "העתק מאפייני הפד הנוכחי"
 
 #: pcbnew/tools/pcb_actions.cpp:1141
 msgid "Paste Default Pad Properties to Selected"
-msgstr "הדבק תכונות פד ברירת מחדל לנבחרים"
+msgstr "הדבק מאפייני פד ברירת מחדל לנבחרים"
 
 #: pcbnew/tools/pcb_actions.cpp:1142
 msgid "Replace the current pad's properties with those copied earlier"
-msgstr "החלף את תכונות הפד הנוכחי באלה שהועתקו קודם"
+msgstr "החלף את מאפייני הפד הנוכחי באלה שהועתקו קודם"
 
 #: pcbnew/tools/pcb_actions.cpp:1148
 msgid "Push Pad Properties to Other Pads..."
-msgstr "דחוף תכונות פד לפדים אחרים..."
+msgstr "דחוף מאפייני פד לפדים אחרים..."
 
 #: pcbnew/tools/pcb_actions.cpp:1149
 msgid "Copy the current pad's properties to other pads"
-msgstr "העתק את תכונות הפד הנוכחי לפדים אחרים"
+msgstr "העתק את מאפייני הפד הנוכחי לפדים אחרים"
 
 #: pcbnew/tools/pcb_actions.cpp:1155
 msgid "Renumber Pads..."
@@ -57508,7 +57497,7 @@ msgstr "שנה רוחב מוליך לגודל המוגדר מראש הקודם"
 
 #: pcbnew/tools/pcb_actions.cpp:1395
 msgid "Change via size to next pre-defined size"
-msgstr "שנה גודל קדח מעבר לגודל מוגדר מראש הבא"
+msgstr "שנה גודל קדח מעבר לגודל המוגדר מראש הבא"
 
 #: pcbnew/tools/pcb_actions.cpp:1402
 msgid "Decrease Via Size"
@@ -57516,7 +57505,7 @@ msgstr "הקטן גודל קדח מעבר"
 
 #: pcbnew/tools/pcb_actions.cpp:1403
 msgid "Change via size to previous pre-defined size"
-msgstr "שנה גודל קדח מעבר לגודל מוגדר מראש הקודם"
+msgstr "שנה גודל קדח מעבר לגודל המוגדר מראש הקודם"
 
 #: pcbnew/tools/pcb_actions.cpp:1408
 msgid "Automatically select track width"
@@ -57579,11 +57568,11 @@ msgstr "מצבי קו"
 
 #: pcbnew/tools/pcb_actions.cpp:1544
 msgid "Prevent items from being moved and/or resized on the canvas"
-msgstr "מנע מפריטים להיות מוזזים ו/או משנים גודל על הקנבס"
+msgstr "מנע הזזה ו/או שינוי גודל של פריטים על הקנבס"
 
 #: pcbnew/tools/pcb_actions.cpp:1551
 msgid "Allow items to be moved and/or resized on the canvas"
-msgstr "אפשר לפריטים להיות מוזזים ו/או משנים גודל על הקנבס"
+msgstr "אפשר הזזה ו/או שינוי גודל של פריטים על הקנבס"
 
 #: pcbnew/tools/pcb_actions.cpp:1568
 msgid "Toggle Last Net Highlight"
@@ -57992,11 +57981,11 @@ msgstr "הצג שיוכי ספריית תצורות רכיב וסמלי סכימ
 
 #: pcbnew/tools/pcb_actions.cpp:2232
 msgid "Geographical Reannotate..."
-msgstr "סימון מחדש גאוגרפי..."
+msgstr "מספור מחדש גאוגרפי..."
 
 #: pcbnew/tools/pcb_actions.cpp:2233
 msgid "Reannotate PCB in geographical order"
-msgstr "סמן מחדש את המעגל המודפס בסדר גאוגרפי"
+msgstr "מספר מחדש את המעגל המודפס בסדר גאוגרפי"
 
 #: pcbnew/tools/pcb_actions.cpp:2239
 msgid "Repair Board"
@@ -58181,7 +58170,7 @@ msgstr "הסר פריטים מהבחירה לפי סוג"
 
 #: pcbnew/tools/pcb_actions.cpp:2481
 msgid "Draft Fill Selected Zone(s)"
-msgstr "מלא טיוטה אזורי מילוי נבחרים"
+msgstr "מלא אזורי מילוי נבחרים (טיוטה)"
 
 #: pcbnew/tools/pcb_actions.cpp:2482
 msgid ""
@@ -58329,7 +58318,7 @@ msgstr "כוונן אורך של זוג דיפרנציאלי"
 
 #: pcbnew/tools/pcb_actions.cpp:2657
 msgid "Tune Skew of a Differential Pair"
-msgstr "כוונן הטיה של זוג דיפרנציאלי"
+msgstr "כוונן סטייה של זוג דיפרנציאלי"
 
 #: pcbnew/tools/pcb_actions.cpp:2673
 msgid "Walks the current track back one segment."
@@ -58343,8 +58332,7 @@ msgstr "נתב מהקצה השני"
 msgid ""
 "Commits current segments and starts next segment from nearest ratsnest end."
 msgstr ""
-"מחייב את המקטעים הנוכחיים ומתחיל מקטע חדש מקצה קווי החיבור החסרים הקרוב "
-"ביותר."
+"מקבע את המקטעים הנוכחיים ומתחיל מקטע חדש מקצה קווי החיבור החסרים הקרוב ביותר."
 
 #: pcbnew/tools/pcb_actions.cpp:2686
 msgid "Attempt Finish"
@@ -58410,11 +58398,11 @@ msgstr "גורר את הצומת הקרוב ביותר במוליך ללא הג�
 
 #: pcbnew/tools/pcb_actions.cpp:2755
 msgid "Update All Tuning Patterns"
-msgstr "עדכן את כל דפוסי הכוונון"
+msgstr "עדכן את כל תבניות הכוונון"
 
 #: pcbnew/tools/pcb_actions.cpp:2756
 msgid "Attempt to re-tune existing tuning patterns within their bounds"
-msgstr "ניסיון לכוונן מחדש דפוסי כוונון קיימים בתוך גבולותיהם"
+msgstr "ניסיון לכוונן מחדש תבניות כוונון קיימות בתוך גבולותיהן"
 
 #: pcbnew/tools/pcb_actions.cpp:2763
 msgid "Rebuild All Generators"
@@ -58450,7 +58438,7 @@ msgstr "הגדרות כוונון אורך..."
 
 #: pcbnew/tools/pcb_actions.cpp:2816
 msgid "Displays tuning pattern properties dialog"
-msgstr "מציג את חלון מאפייני דפוס הכוונון"
+msgstr "מציג את חלון מאפייני תבנית הכוונון"
 
 #: pcbnew/tools/pcb_actions.cpp:2836
 msgid "Show wizards selector"
@@ -58914,7 +58902,7 @@ msgstr "ממזג מוליכים קו-ליניאריים..."
 
 #: pcbnew/undo_redo.cpp:629
 msgid "Incomplete undo/redo operation: some items not found"
-msgstr "פעולת ביטול/שחזור לא שלמה: חלק מהפריטים לא נמצאו"
+msgstr "פעולת שחזור/ביצוע חוזר לא שלמה: חלק מהפריטים לא נמצאו"
 
 #: pcbnew/via_protection_ui_mixin.h:117
 msgid "From rules"
@@ -58922,51 +58910,51 @@ msgstr "מכללים"
 
 #: pcbnew/via_protection_ui_mixin.h:119
 msgid "Type I-a (tented top)"
-msgstr "סוג I-a (כיסוי עליון)"
+msgstr "סוג I-a (מחופה בצד העליון)"
 
 #: pcbnew/via_protection_ui_mixin.h:120
 msgid "Type I-b (tented both sides)"
-msgstr "סוג I-b (כיסוי משני הצדדים)"
+msgstr "סוג I-b (מחופה בשני הצדדים)"
 
 #: pcbnew/via_protection_ui_mixin.h:121
 msgid "Type I-a (tented bottom)"
-msgstr "סוג I-a (כיסוי תחתון)"
+msgstr "סוג I-a (מחופה בצד התחתון)"
 
 #: pcbnew/via_protection_ui_mixin.h:122
 msgid "Type II-a (covered and tented top)"
-msgstr "סוג II-a (מכוסה וכיסוי עליון)"
+msgstr "סוג II-a (מכוסה ומחופה בצד העליון)"
 
 #: pcbnew/via_protection_ui_mixin.h:123
 msgid "Type II-b (covered and tented both sides)"
-msgstr "סוג II-b (מכוסה וכיסוי משני הצדדים)"
+msgstr "סוג II-b (מכוסה ומחופה בשני הצדדים)"
 
 #: pcbnew/via_protection_ui_mixin.h:124
 msgid "Type II-a (covered and tented bottom)"
-msgstr "סוג II-a (מכוסה וכיסוי תחתון)"
+msgstr "סוג II-a (מכוסה ומחופה בצד התחתון)"
 
 #: pcbnew/via_protection_ui_mixin.h:125
 msgid "Type III-a (plugged top)"
-msgstr "סוג III-a (אטום עליון)"
+msgstr "סוג III-a (אטום בצד העליון)"
 
 #: pcbnew/via_protection_ui_mixin.h:126
 msgid "Type III-b (plugged both sides)"
-msgstr "סוג III-b (אטום משני הצדדים)"
+msgstr "סוג III-b (אטום בשני הצדדים)"
 
 #: pcbnew/via_protection_ui_mixin.h:127
 msgid "Type III-a (plugged bottom)"
-msgstr "סוג III-a (אטום תחתון)"
+msgstr "סוג III-a (אטום בצד התחתון)"
 
 #: pcbnew/via_protection_ui_mixin.h:128
 msgid "Type IV-a (plugged and tented top)"
-msgstr "סוג IV-a (אטום וכיסוי עליון)"
+msgstr "סוג IV-a (אטום ומחופה בצד העליון)"
 
 #: pcbnew/via_protection_ui_mixin.h:129
 msgid "Type IV-b (plugged and tented both sides)"
-msgstr "סוג IV-b (אטום וכיסוי משני הצדדים)"
+msgstr "סוג IV-b (אטום ומחופה בשני הצדדים)"
 
 #: pcbnew/via_protection_ui_mixin.h:130
 msgid "Type IV-a (plugged and tented bottom)"
-msgstr "סוג IV-a (אטום וכיסוי תחתון)"
+msgstr "סוג IV-a (אטום ומחופה בצד התחתון)"
 
 #: pcbnew/via_protection_ui_mixin.h:131
 msgid "Type V (filled )"
@@ -58974,19 +58962,19 @@ msgstr "סוג V (מלא)"
 
 #: pcbnew/via_protection_ui_mixin.h:132
 msgid "Type VI-a (filled and tented top)"
-msgstr "סוג VI-a (מלא וכיסוי עליון)"
+msgstr "סוג VI-a (ממולא ומחופה בצד העליון)"
 
 #: pcbnew/via_protection_ui_mixin.h:133
 msgid "Type VI-b (filled and tented both sides)"
-msgstr "סוג VI-b (מלא וכיסוי משני הצדדים)"
+msgstr "סוג VI-b (ממולא ומחופה בשני הצדדים)"
 
 #: pcbnew/via_protection_ui_mixin.h:134
 msgid "Type VI-a (filled and tented bottom)"
-msgstr "סוג VI-a (מלא וכיסוי תחתון)"
+msgstr "סוג VI-a (ממולא ומחופה בצד התחתון)"
 
 #: pcbnew/via_protection_ui_mixin.h:135
 msgid "Type VII (filled and capped)"
-msgstr "סוג VII (מלא ומכוסה)"
+msgstr "סוג VII (ממולא ומצופה)"
 
 #: pcbnew/widgets/appearance_controls.cpp:337
 msgid "Show tracks"
@@ -59018,7 +59006,7 @@ msgstr "הצג תמונות משתמש"
 
 #: pcbnew/widgets/appearance_controls.cpp:344
 msgid "Footprints Front"
-msgstr "תצורות רכיב קדמי"
+msgstr "תצורות רכיב קדמיות"
 
 #: pcbnew/widgets/appearance_controls.cpp:344
 msgid "Show footprints that are on board's front"
@@ -59026,7 +59014,7 @@ msgstr "הצג תצורות רכיב שנמצאות בצד הקדמי של הל�
 
 #: pcbnew/widgets/appearance_controls.cpp:345
 msgid "Footprints Back"
-msgstr "תצורות רכיב אחורי"
+msgstr "תצורות רכיב אחוריות"
 
 #: pcbnew/widgets/appearance_controls.cpp:345
 msgid "Show footprints that are on board's back"
@@ -59324,11 +59312,11 @@ msgstr "הצג או הסתר שכבה זו"
 
 #: pcbnew/widgets/appearance_controls.cpp:1757
 msgid "Adhesive on board's front"
-msgstr "הדבקה בצד הקדמי של הלוח"
+msgstr "דבק בצד הקדמי של הלוח"
 
 #: pcbnew/widgets/appearance_controls.cpp:1758
 msgid "Adhesive on board's back"
-msgstr "הדבקה בצד האחורי של הלוח"
+msgstr "דבק בצד האחורי של הלוח"
 
 #: pcbnew/widgets/appearance_controls.cpp:1759
 msgid "Solder paste on board's front"
@@ -59698,7 +59686,7 @@ msgstr "לא נבחרה תצורת רכיב"
 #: pcbnew/widgets/pcb_design_block_pane.cpp:113
 msgid ""
 "Preserve reference designators in the source layout. Otherwise, clear them."
-msgstr "שמור סמני ייחוס בפריסת המקור. אחרת, נקה אותם."
+msgstr "שמור מזהי הפניה בפריסת המקור. אחרת, נקה אותם."
 
 #: pcbnew/widgets/pcb_net_inspector_panel.cpp:117
 msgid "Total Delay"
@@ -59960,7 +59948,7 @@ msgstr "אזור נחושת"
 
 #: pcbnew/zone.cpp:1156
 msgid "Non-copper Zone"
-msgstr "אזור ללא נחושת"
+msgstr "אזור שאינו נחושת"
 
 #: pcbnew/zone.cpp:1304
 #, c-format
@@ -60093,7 +60081,7 @@ msgstr "מסיר איי נחושת מנותקים..."
 
 #: pcbnew/zone_filler.cpp:1214
 msgid "Refilling overlapping zones..."
-msgstr "ממלא מחדש אזורים חופפים..."
+msgstr "ממלא מחדש אזורי מילוי חופפים..."
 
 #: pcbnew/zone_filler.cpp:1375
 #, c-format
@@ -60104,9 +60092,9 @@ msgid ""
 "This can happen with complex overlapping zones.  Consider simplifying your "
 "zones."
 msgstr ""
-"ייתכן שמילויי האזורים שגויים: מילוי חוזר איטרטיבי לא התכנס לאחר %d מעברים.\n"
+"ייתכן שמילויי האזורים שגויים: מילוי מחדש איטרטיבי לא התכנס לאחר %d מעברים.\n"
 "\n"
-"זה יכול לקרות עם אזורים חופפים מורכבים. שקול לפשט את האזורים שלך."
+"זה יכול לקרות עם אזורי מילוי חופפים מורכבים. שקול לפשט את אזורי המילוי שלך."
 
 #: pcbnew/zone_filler.cpp:1647
 msgid "Prototype zone fill enabled. Disable setting and refill?"
@@ -60144,22 +60132,24 @@ msgid ""
 "Top zone has the highest priority. When a zone is inside another zone, if "
 "its priority is higher, its outlines are removed from the other zone."
 msgstr ""
-"לאזור העליון יש את העדיפות הגבוהה ביותר. כאשר אזור נמצא בתוך אזור אחר, אם "
-"העדיפות שלו גבוהה יותר, קווי המתאר שלו מוסרים מהאזור השני."
+"לאזור המילוי העליון יש את העדיפות הגבוהה ביותר. כאשר אזור מילוי נמצא בתוך "
+"אזור מילוי אחר, אם העדיפות שלו גבוהה יותר, קווי המתאר שלו מוסרים מאזור "
+"המילוי השני."
 
 #: pcbnew/zone_manager/dialog_zone_manager_base.cpp:97
 msgid ""
 "Automatically assign zone priorities based on connectivity analysis of "
 "overlapping regions."
-msgstr "הקצה אוטומטית עדיפויות אזורים על בסיס ניתוח קישוריות של אזורים חופפים."
+msgstr ""
+"הקצה אוטומטית עדיפויות אזורי מילוי על בסיס ניתוח קישוריות של אזורים חופפים."
 
 #: pcbnew/zone_manager/dialog_zone_manager_base.cpp:146
 msgid "Refill zones"
-msgstr "מלא מחדש אזורים"
+msgstr "מלא מחדש אזורי מילוי"
 
 #: pcbnew/zone_manager/dialog_zone_manager_base.cpp:147
 msgid "Refill zones after changes made on board"
-msgstr "מלא מחדש אזורים לאחר שינויים בלוח"
+msgstr "מלא מחדש אזורי מילוי לאחר שינויים בלוח"
 
 #: pcbnew/zone_manager/dialog_zone_manager_base.cpp:154
 msgid "Update Displayed Zones"
@@ -60188,7 +60178,7 @@ msgstr "מוצק"
 
 #: pcbnew/zones.h:65
 msgid "thermal reliefs for PTH"
-msgstr "שחרור תרמי לחורים עוברים מצופים"
+msgstr "שחרור תרמי ל-PTH"
 
 #: plugins/3d/vrml/vrml.cpp:239
 #, c-format
@@ -60273,7 +60263,7 @@ msgstr "עורך מעגלים מודפסים של KiCad (עצמאי)"
 
 #: resources/linux/launchers/org.kicad.pcbnew.desktop.in:12
 msgid "PCB layout editor"
-msgstr "עורך מעגלים"
+msgstr "עורך פריסת מעגלים מודפסים"
 
 #: resources/linux/launchers/org.kicad.pcbnew.desktop.in:13
 msgid "Standalone circuit board editor for KiCad boards"
@@ -60300,15 +60290,15 @@ msgid ""
 "featuring thousands of symbols, footprints, and 3D models. KiCad has minimal "
 "system requirements and runs on Linux, Windows, and macOS."
 msgstr ""
-"KiCad היא חבילה חינמית וקוד פתוח לעיצוב אלקטרוניקה (EDA). היא כוללת שרטוט "
-"סכימטי, סימולציית מעגלים משולבים, עריכת מעגלים מודפסים (PCB), רינדור תלת "
-"מימד, ותכנון/ייצוא נתונים לפורמטים רבים. KiCad כולל גם ספריית רכיבים איכותית "
-"הכוללת אלפי סמלים, תצורות רכיבים ודגמי תלת-ממד. ל-KiCad דרישות מערכת "
-"מינימליות והוא פועל על לינוקס, חלונות ו-macOS."
+"KiCad היא חבילה חינמית בקוד פתוח לאוטומציה של תכנון אלקטרוני (EDA). היא "
+"כוללת שרטוט סכימטי, הדמיית מעגלים משולבת, פריסת מעגלים מודפסים (PCB), רינדור "
+"תלת-ממדי, ושרטוט/ייצוא נתונים לפורמטים רבים. KiCad כוללת גם ספריית רכיבים "
+"איכותית הכוללת אלפי סמלים, תצורות רכיב ומודלים תלת-ממדיים. ל-KiCad דרישות "
+"מערכת מינימליות והיא פועלת על לינוקס, חלונות ו-macOS."
 
 #: resources/linux/metainfo/org.kicad.kicad.metainfo.xml.in:62
 msgid "KiCad PCB Layout Editor"
-msgstr "עורך המעגלים KiCad"
+msgstr "עורך פריסת המעגלים המודפסים של KiCad"
 
 #: resources/linux/metainfo/org.kicad.kicad.metainfo.xml.in:82
 msgid "The KiCad Developers"
