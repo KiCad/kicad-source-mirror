@@ -805,6 +805,15 @@ BOOST_AUTO_TEST_CASE( MixedVariablesResolveStagedFieldsAndLiveFallbacks )
 }
 
 
+BOOST_AUTO_TEST_CASE( EscapedExpressionsRemainLiteralInDisplayAndExport )
+{
+    m_model.SetValue( 0, 3, wxS( "Literal \\@{1+2}, evaluated @{1+2}" ) );
+    const wxString expected = wxS( "Literal @{1+2}, evaluated 3" );
+    BOOST_CHECK_EQUAL( m_model.GetResolvedValue( 0, 3 ), expected );
+    BOOST_CHECK( m_model.Export( BOM_FMT_PRESET() ).Contains( expected ) );
+}
+
+
 BOOST_AUTO_TEST_CASE( StagedVariableCyclesRemainBounded )
 {
     m_model.SetValue( 0, 1, wxS( "${PartNumber}" ) );

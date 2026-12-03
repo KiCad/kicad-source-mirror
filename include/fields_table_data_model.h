@@ -718,6 +718,7 @@ public:
                     else if( ColIsComputed( aCol ) )
                     {
                         itemFieldValue = getFieldResolvedLiveValue( item, m_cols[aCol].m_fieldName );
+                        FinalizeTextVarExpansion( itemFieldValue, FOR_GUI );
                     }
                     // We have a field that contains both non-variable text and a variable
                     else if( IsGeneratedValue( itemFieldValue ) )
@@ -725,6 +726,7 @@ public:
                         // Resolve variables in the un-applied value using the parent symbol and instance
                         // data.
                         itemFieldValue = resolveTextVars( item, itemFieldValue );
+                        FinalizeTextVarExpansion( itemFieldValue, FOR_GUI );
                     }
                 }
 
