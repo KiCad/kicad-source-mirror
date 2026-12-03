@@ -25,6 +25,7 @@
 
 #include <gerbview_frame.h>
 #include <layer_range.h>
+#include <lseq.h>
 #include <lset.h>
 #include <dialogs/dialog_map_gerber_layers_to_pcb.h>
 
@@ -90,42 +91,27 @@ SELECT_LAYER_DIALOG::SELECT_LAYER_DIALOG( GERBVIEW_FRAME* parent, int aDefaultLa
     // Store the passed default layer in case the user hits Cancel
     m_selectedLayer = aDefaultLayer;
 
-    // Build the layer list; first build copper layers list
     LSET layers = LSET::AllCuMask( aCopperLayerCount ) | LSET::AllTechMask() | LSET::UserMask();
+    LSEQ uiOrder = layers.UIOrder();
+    std::vector<int> ids( uiOrder.begin(), uiOrder.end() );
 
-    for( auto copper_it = layers.copper_layers_begin(); copper_it != layers.copper_layers_end(); ++copper_it )
+    ids.push_back( UNDEFINED_LAYER );
+    ids.push_back( UNSELECTED_LAYER );
+
+    for( int layer : ids )
     {
-        layerList.Add( LSET::Name( *copper_it ) );
+        if( layer == UNDEFINED_LAYER )
+            layerList.Add( _( "Hole data" ) );
+        else if( layer == UNSELECTED_LAYER )
+            layerList.Add( _( "Do not export" ) );
+        else
+            layerList.Add( LSET::Name( ToLAYER_ID( layer ) ) );
 
-        if( aDefaultLayer == *copper_it )
+        if( layer == aDefaultLayer )
             selected = m_layerId.size();
 
-        m_layerId.push_back( *copper_it );
+        m_layerId.push_back( layer );
     }
-
-    for( auto non_copper_it = layers.non_copper_layers_begin(); non_copper_it != layers.non_copper_layers_end(); ++non_copper_it )
-    {
-        layerList.Add( LSET::Name( *non_copper_it ) );
-
-        if( aDefaultLayer == *non_copper_it )
-            selected = m_layerId.size();
-
-        m_layerId.push_back( *non_copper_it );
-    }
-
-    layerList.Add( _( "Hole data" ) );
-
-    if( aDefaultLayer == UNDEFINED_LAYER )
-        selected = m_layerId.size();
-
-    m_layerId.push_back( UNDEFINED_LAYER );
-
-    layerList.Add( _( "Do not export" ) );
-
-    if( aDefaultLayer == UNSELECTED_LAYER )
-        selected = m_layerId.size();
-
-    m_layerId.push_back( UNSELECTED_LAYER );
 
     m_layerRadioBox = new wxRadioBox( this, ID_LAYER_SELECT, _( "Layer" ), wxDefaultPosition,
                                       wxDefaultSize, layerList, std::min( int( m_layerId.size() ), 12 ),
