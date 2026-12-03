@@ -2110,7 +2110,7 @@ void MULTICHANNEL_TOOL::UpdateRepeatPreview()
         for( BOARD_ITEM* fp : moved )
             connectivity->Update( fp );
 
-        connectivity->RecalculateRatsnest();
+        connectivity->RecalculateRatsnest( &commit );
 
         auto movedPad =
                 [&]( const std::shared_ptr<const CN_ANCHOR>& aNode )

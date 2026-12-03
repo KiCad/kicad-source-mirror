@@ -815,6 +815,10 @@ void BOARD_COMMIT::Push( const wxString& aMessage, int aCommitFlags )
 
             wxCHECK2( boardItem, continue );
 
+            // Listeners such as the net inspector must see a net the ratsnest update changed
+            if( ( entry.m_type & CHT_TYPE ) == CHT_MODIFY )
+                itemsChanged.push_back( boardItem );
+
             if( !( aCommitFlags & SKIP_UNDO ) )
             {
                 ITEM_PICKER itemWrapper( nullptr, boardItem, convert( entry.m_type & CHT_TYPE ) );

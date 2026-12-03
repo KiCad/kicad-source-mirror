@@ -250,7 +250,7 @@ void CN_CONNECTIVITY_ALGO::RemoveInvalidRefs()
 }
 
 
-void CN_CONNECTIVITY_ALGO::searchConnections( BOARD_COMMIT* aCommit )
+void CN_CONNECTIVITY_ALGO::searchConnections( COMMIT* aCommit )
 {
     std::lock_guard lock( m_mutex );
 #ifdef PROFILE
@@ -266,8 +266,20 @@ void CN_CONNECTIVITY_ALGO::searchConnections( BOARD_COMMIT* aCommit )
 
     m_itemList.RemoveInvalidItems( garbage );
 
+    // Vias that may take a zone net, resolved after the parallel search to avoid data races
+    std::vector<CN_ITEM*> zoneVias;
+
     for( CN_ITEM* item : garbage )
+    {
+        // A via that loses a contact is not searched again, so resolve it from what it still touches
+        for( CN_ITEM* neighbor : item->ConnectedItems() )
+        {
+            if( neighbor->CanChangeNet() && neighbor->Parent()->Type() == PCB_VIA_T )
+                zoneVias.push_back( neighbor );
+        }
+
         delete item;
+    }
 
 #ifdef PROFILE
     garbage_collection.Show();
@@ -287,14 +299,18 @@ void CN_CONNECTIVITY_ALGO::searchConnections( BOARD_COMMIT* aCommit )
         m_progressReporter->SetMaxProgress( dirtyItems.size() );
 
         if( !m_progressReporter->KeepRefreshing() )
+        {
+            // The removed items are gone, so a retry must search these vias again
+            for( CN_ITEM* via : zoneVias )
+                via->SetDirty( true );
+
             return;
+        }
     }
 
     if( m_itemList.IsDirty() )
     {
-        // Vias that touched a zone, resolved after the parallel search to avoid data races
-        std::vector<CN_ITEM*> zoneVias;
-        std::mutex            zoneViasMutex;
+        std::mutex zoneViasMutex;
 
         // One task per item made the queue and its futures cost more than the searches they
         // carried, so hand the pool blocks of items instead.
@@ -316,6 +332,18 @@ void CN_CONNECTIVITY_ALGO::searchConnections( BOARD_COMMIT* aCommit )
         {
             if( m_progressReporter )
                 m_progressReporter->KeepRefreshing();
+        }
+
+        // A cancelled search found only some contacts, so leave everything for the retry
+        if( m_progressReporter && m_progressReporter->IsCancelled() )
+        {
+            for( CN_ITEM* item : dirtyItems )
+                item->SetDirty( true );
+
+            for( CN_ITEM* via : zoneVias )
+                via->SetDirty( true );
+
+            return;
         }
 
         // Apply deferred zone net changes, but only for vias that have no non-zone
@@ -384,12 +412,13 @@ void CN_CONNECTIVITY_ALGO::searchConnections( BOARD_COMMIT* aCommit )
 
 const CN_CONNECTIVITY_ALGO::CLUSTERS CN_CONNECTIVITY_ALGO::SearchClusters( CLUSTER_SEARCH_MODE aMode )
 {
-    return SearchClusters( aMode, ( aMode == CSM_PROPAGATE ), -1 );
+    return SearchClusters( aMode, ( aMode == CSM_PROPAGATE ), nullptr );
 }
 
 
 const CN_CONNECTIVITY_ALGO::CLUSTERS
-CN_CONNECTIVITY_ALGO::SearchClusters( CLUSTER_SEARCH_MODE aMode, bool aExcludeZones, int aSingleNet )
+CN_CONNECTIVITY_ALGO::SearchClusters( CLUSTER_SEARCH_MODE aMode, bool aExcludeZones,
+                                      const BOARD_CONNECTED_ITEM* aSingleNetSource )
 {
     bool withinAnyNet = ( aMode != CSM_PROPAGATE );
 
@@ -398,6 +427,9 @@ CN_CONNECTIVITY_ALGO::SearchClusters( CLUSTER_SEARCH_MODE aMode, bool aExcludeZo
     if( m_itemList.IsDirty() )
         searchConnections();
 
+    // Read after the search, which can move a zone-only via to another net
+    const int singleNet = aSingleNetSource ? aSingleNetSource->GetNetCode() : -1;
+
     // Numbering stays local rather than stamped on the items because several DRC threads can
     // be inside this function at once, each with a different view of who takes part
     std::vector<CN_ITEM*> members;
@@ -405,7 +437,7 @@ CN_CONNECTIVITY_ALGO::SearchClusters( CLUSTER_SEARCH_MODE aMode, bool aExcludeZo
 
     members.reserve( m_itemList.Size() );
 
-    // aSingleNet restricts which items may seed a cluster, not which may be reached, since
+    // singleNet restricts which items may seed a cluster, not which may be reached, since
     // propagation mode crosses nets once started.  Hold the net test back for the emit
     std::vector<bool> selected;
     selected.reserve( m_itemList.Size() );
@@ -414,14 +446,14 @@ CN_CONNECTIVITY_ALGO::SearchClusters( CLUSTER_SEARCH_MODE aMode, bool aExcludeZo
     {
         bool participates = item->Valid()
                             && !( withinAnyNet && item->Net() <= 0 )
-                            && !( withinAnyNet && aSingleNet >= 0 && item->Net() != aSingleNet )
+                            && !( withinAnyNet && singleNet >= 0 && item->Net() != singleNet )
                             && !( aExcludeZones && item->Parent()->Type() == PCB_ZONE_T );
 
         if( participates )
         {
             memberOf[item->ListIndex()] = static_cast<int>( members.size() );
             members.push_back( item );
-            selected.push_back( aSingleNet < 0 || item->Net() == aSingleNet );
+            selected.push_back( singleNet < 0 || item->Net() == singleNet );
         }
     }
 
@@ -483,8 +515,8 @@ CN_CONNECTIVITY_ALGO::SearchClusters( CLUSTER_SEARCH_MODE aMode, bool aExcludeZo
             clusterSelected[clusterOf[root]] = true;
     }
 
-    // A component reached only from items outside aSingleNet was never a result
-    if( aSingleNet >= 0 )
+    // A component reached only from items outside singleNet was never a result
+    if( singleNet >= 0 )
     {
         CLUSTERS keep;
 
@@ -743,7 +775,7 @@ void CN_CONNECTIVITY_ALGO::PropagateNets( BOARD_COMMIT* aCommit )
 
 
 void CN_CONNECTIVITY_ALGO::FillIsolatedIslandsMap( std::map<ZONE*, std::map<PCB_LAYER_ID, ISOLATED_ISLANDS>>& aMap,
-                                                   bool aConnectivityAlreadyRebuilt )
+                                                   bool aConnectivityAlreadyRebuilt, COMMIT* aCommit )
 {
     int progressDelta = 50;
     int ii = 0;
@@ -768,6 +800,10 @@ void CN_CONNECTIVITY_ALGO::FillIsolatedIslandsMap( std::map<ZONE*, std::map<PCB_
                 return;
         }
     }
+
+    // Search here so a via that takes a zone's net is recorded in the fill commit
+    if( m_itemList.IsDirty() )
+        searchConnections( aCommit );
 
     m_connClusters = SearchClusters( CSM_CONNECTIVITY_CHECK );
 

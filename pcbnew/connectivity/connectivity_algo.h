@@ -264,7 +264,8 @@ public:
     bool Remove( BOARD_ITEM* aItem );
     bool Add( BOARD_ITEM* aItem );
 
-    const CLUSTERS SearchClusters( CLUSTER_SEARCH_MODE aMode, bool aExcludeZones, int aSingleNet );
+    const CLUSTERS SearchClusters( CLUSTER_SEARCH_MODE aMode, bool aExcludeZones,
+                                   const BOARD_CONNECTED_ITEM* aSingleNetSource );
     const CLUSTERS SearchClusters( CLUSTER_SEARCH_MODE aMode );
 
     /**
@@ -277,7 +278,7 @@ public:
      * Fill in the isolated islands map with copper islands that are not connected to a net.
      */
     void FillIsolatedIslandsMap( std::map<ZONE*, std::map<PCB_LAYER_ID, ISOLATED_ISLANDS>>& aMap,
-                                 bool aConnectivityAlreadyRebuilt );
+                                 bool aConnectivityAlreadyRebuilt, COMMIT* aCommit = nullptr );
 
     const CLUSTERS& GetClusters();
 
@@ -309,7 +310,7 @@ public:
     void SetProgressReporter( PROGRESS_REPORTER* aReporter );
 
 private:
-    void searchConnections( BOARD_COMMIT* aCommit = nullptr );
+    void searchConnections( COMMIT* aCommit = nullptr );
 
     void propagateConnections( BOARD_COMMIT* aCommit = nullptr );
 

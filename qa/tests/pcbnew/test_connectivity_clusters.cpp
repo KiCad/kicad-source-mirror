@@ -27,11 +27,14 @@
 #include <connectivity/connectivity_algo.h>
 #include <connectivity/connectivity_data.h>
 #include <pcb_track.h>
+#include <progress_reporter.h>
 #include <ratsnest/ratsnest_data.h>
 #include <settings/settings_manager.h>
 #include <tool/tool_manager.h>
 #include <zone.h>
+#include <zone_filler.h>
 
+#include <algorithm>
 #include <deque>
 #include <map>
 #include <set>
@@ -60,6 +63,48 @@ const std::vector<wxString> c_boards = {
     "issue16182",
     "issue14559",
     "issue8909",
+};
+
+
+/// Cancels every search, at its first refresh or once its workers start
+class CANCELLING_REPORTER : public PROGRESS_REPORTER
+{
+public:
+    CANCELLING_REPORTER( bool aAtWorkers ) :
+            m_atWorkers( aAtWorkers )
+    {
+    }
+
+    void SetNumPhases( int ) override {}
+    void AddPhases( int ) override {}
+    void BeginPhase( int ) override {}
+    void AdvancePhase() override {}
+    void AdvancePhase( const wxString& ) override {}
+    void Report( const wxString& ) override {}
+    void SetCurrentProgress( double ) override {}
+    void SetMaxProgress( int ) override {}
+    void AdvanceProgress() override {}
+    void SetTitle( const wxString& ) override {}
+    bool IsCancelled() const override { return true; }
+    bool KeepRefreshing( bool ) override { return m_atWorkers; }
+
+private:
+    bool m_atWorkers;
+};
+
+
+/// Records the items each commit reports as changed
+class CHANGED_ITEMS_LISTENER : public BOARD_LISTENER
+{
+public:
+    void OnBoardCompositeUpdate( BOARD& aBoard, std::vector<BOARD_ITEM*>& aAddedItems,
+                                 std::vector<BOARD_ITEM*>& aRemovedItems,
+                                 std::vector<BOARD_ITEM*>& aChangedItems ) override
+    {
+        m_changed.insert( m_changed.end(), aChangedItems.begin(), aChangedItems.end() );
+    }
+
+    std::vector<BOARD_ITEM*> m_changed;
 };
 
 } // namespace
@@ -278,5 +323,154 @@ BOOST_AUTO_TEST_CASE( ZoneUpdateKeepsViaOnItsOwnZone )
     BOOST_CHECK_EQUAL( via->GetNetname(), wxS( "GND" ) );
 }
 
+
+// A via whose own zones leave it takes the net of a zone it still touches, as a full rebuild does
+BOOST_AUTO_TEST_CASE( ZoneMovedOffViaTakesRemainingZoneNet )
+{
+    KI_TEST::LoadBoard( m_settingsManager, "issue24312/issue24312", m_board );
+
+    TOOL_MANAGER toolMgr;
+    toolMgr.SetEnvironment( m_board.get(), nullptr, nullptr, nullptr, nullptr );
+    toolMgr.RegisterTool( new KI_TEST::DUMMY_TOOL() );
+
+    const VECTOR2I viaPos( pcbIUScale.mmToIU( 151.8 ), pcbIUScale.mmToIU( 105.1 ) );
+    PCB_VIA*       via = nullptr;
+    PCB_TRACK*     track = nullptr;
+
+    for( PCB_TRACK* item : m_board->Tracks() )
+    {
+        if( item->Type() == PCB_VIA_T && item->GetPosition() == viaPos )
+            via = static_cast<PCB_VIA*>( item );
+        else if( item->Type() == PCB_TRACE_T )
+            track = item;
+    }
+
+    BOOST_REQUIRE( via && track );
+
+    std::vector<ZONE*> gndZones;
+
+    {
+        BOARD_COMMIT commit( &toolMgr, true, false );
+
+        for( ZONE* zone : m_board->Zones() )
+        {
+            if( zone->GetNetname() == wxS( "+3V3" ) )
+            {
+                commit.Modify( zone );
+                zone->Move( VECTOR2I( pcbIUScale.mmToIU( 1 ), 0 ) );
+            }
+            else if( zone->GetNetname() == wxS( "GND" ) )
+            {
+                gndZones.push_back( zone );
+            }
+        }
+
+        commit.Push( wxS( "Move zone" ), SKIP_UNDO | SKIP_SET_DIRTY );
+    }
+
+    BOOST_REQUIRE_EQUAL( via->GetNetname(), wxS( "GND" ) );
+
+    const VECTOR2I away( pcbIUScale.mmToIU( 100 ), 0 );
+
+    {
+        BOARD_COMMIT commit( &toolMgr, true, false );
+
+        for( ZONE* zone : gndZones )
+        {
+            commit.Modify( zone );
+            zone->Move( away );
+        }
+
+        ZONE_FILLER filler( m_board.get(), &commit );
+        BOOST_REQUIRE( filler.Fill( gndZones ) );
+        BOOST_CHECK_EQUAL( via->GetNetname(), wxS( "+3V3" ) );
+
+        // Cancelling the fill must put the via back too
+        commit.Revert();
+        BOOST_CHECK_EQUAL( via->GetNetname(), wxS( "GND" ) );
+    }
+
+    std::shared_ptr<CONNECTIVITY_DATA> connectivity = m_board->GetConnectivity();
+
+    // A search cancelled by its workers must not resolve the via from the contacts found so far
+    CANCELLING_REPORTER cancelWorkers( true );
+    connectivity->SetProgressReporter( &cancelWorkers );
+
+    for( ZONE* zone : gndZones )
+        connectivity->Update( zone );
+
+    connectivity->RecalculateRatsnest();
+    connectivity->SetProgressReporter( nullptr );
+    connectivity->RecalculateRatsnest();
+    BOOST_CHECK_EQUAL( via->GetNetname(), wxS( "GND" ) );
+
+    // A move preview strips the board's dead connections before the board's own search runs
+    for( ZONE* zone : gndZones )
+    {
+        zone->Move( away );
+        connectivity->Update( zone );
+    }
+
+    CONNECTIVITY_DATA preview( connectivity, { track }, true );
+
+    // An interrupted search has already dropped the removed items, so the retry must still see the via
+    CANCELLING_REPORTER cancel( false );
+    connectivity->SetProgressReporter( &cancel );
+    connectivity->RecalculateRatsnest();
+    connectivity->SetProgressReporter( nullptr );
+    connectivity->RecalculateRatsnest();
+    BOOST_CHECK_EQUAL( via->GetNetname(), wxS( "+3V3" ) );
+
+    for( ZONE* zone : m_board->Zones() )
+    {
+        if( zone->GetNetname() == wxS( "+3V3" ) )
+        {
+            zone->Move( away );
+            connectivity->Update( zone );
+        }
+    }
+
+    for( ZONE* zone : gndZones )
+    {
+        zone->Move( -away );
+        connectivity->Update( zone );
+    }
+
+    // The query's own refresh moves the via back to GND, so it must not filter on the old net
+    std::vector<BOARD_CONNECTED_ITEM*> connected = connectivity->GetConnectedItems( via );
+
+    BOOST_CHECK_EQUAL( via->GetNetname(), wxS( "GND" ) );
+    BOOST_CHECK( std::ranges::any_of( connected,
+                                      []( const BOARD_CONNECTED_ITEM* aItem )
+                                      {
+                                          return aItem->Type() == PCB_ZONE_T;
+                                      } ) );
+
+    // Listeners must hear about a via that the commit's ratsnest update moved
+    BOARD_COMMIT           commit( &toolMgr, true, false );
+    CHANGED_ITEMS_LISTENER listener;
+
+    for( ZONE* zone : m_board->Zones() )
+    {
+        if( zone->GetNetname() == wxS( "+3V3" ) )
+        {
+            commit.Modify( zone );
+            zone->Move( -away );
+        }
+    }
+
+    for( ZONE* zone : gndZones )
+    {
+        commit.Modify( zone );
+        zone->Move( away );
+    }
+
+    m_board->AddListener( &listener );
+    commit.Push( wxS( "Move zones" ), SKIP_UNDO | SKIP_SET_DIRTY );
+    m_board->RemoveListener( &listener );
+
+    BOOST_CHECK_EQUAL( via->GetNetname(), wxS( "+3V3" ) );
+    BOOST_CHECK( std::ranges::find( listener.m_changed, via ) != listener.m_changed.end() );
+}
 
 BOOST_AUTO_TEST_SUITE_END()
