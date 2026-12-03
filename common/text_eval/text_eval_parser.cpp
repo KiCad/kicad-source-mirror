@@ -93,8 +93,14 @@ public:
         return { year, month, day };
     }
 
-    static auto YmdToDays( int aYear, int aMonth, int aDay ) -> int
+    static auto YmdToDays( int aYear, int aMonth, int aDay ) -> std::optional<int>
     {
+        if( aMonth < 1 || aMonth > 12 )
+            return std::nullopt;
+
+        if( aDay < 1 || aDay > daysInMonthForYear( aMonth, aYear ) )
+            return std::nullopt;
+
         int totalDays = 0;
 
         if( aYear >= epochYear )
@@ -195,20 +201,11 @@ public:
                 }
             }
         }
-        else if( !isCjkFormat && aDateStr.length() == 8 )
+        else if( !isCjkFormat && aDateStr.length() == 8
+                 && aDateStr.find_first_not_of( "0123456789" ) == std::string::npos )
         {
-            try
-            {
-                int dateNum = std::stoi( aDateStr );
-                int year = dateNum / 10000;
-                int month = ( dateNum / 100 ) % 100;
-                int day = dateNum % 100;
-                return YmdToDays( year, month, day );
-            }
-            catch( ... )
-            {
-                return std::nullopt;
-            }
+            int dateNum = std::stoi( aDateStr );
+            parts = { dateNum / 10000, ( dateNum / 100 ) % 100, dateNum % 100 };
         }
         else if( !isCjkFormat )
         {
@@ -260,11 +257,6 @@ public:
                 day = parts[2];
             }
         }
-
-        if( month < 1 || month > 12 )
-            return std::nullopt;
-        if( day < 1 || day > daysInMonthForYear( month, year ) )
-            return std::nullopt;
 
         return YmdToDays( year, month, day );
     }
