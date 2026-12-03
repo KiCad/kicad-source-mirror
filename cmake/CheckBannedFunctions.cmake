@@ -16,9 +16,6 @@ macro(check_banned_functions)
         message(FATAL_ERROR "BANNED_DIRS variable is not set or empty.")
     endif()
 
-    # Convert space-separated to semicolon-separated list
-    string(REPLACE " " ";" BANNED_DIRS "${BANNED_DIRS}")
-
     foreach(dir IN LISTS BANNED_DIRS)
         message(STATUS "Checking for banned functions in: ${dir}")
         file(GLOB_RECURSE found_files

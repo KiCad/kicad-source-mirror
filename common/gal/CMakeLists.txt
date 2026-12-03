@@ -134,15 +134,16 @@ function( add_shader outTarget inFile shaderName )
         OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/${outCppName}
                 ${CMAKE_BINARY_DIR}/include/gal/shaders/${outHeaderName}
         COMMAND ${CMAKE_COMMAND}
-            -DSOURCE_FILE="${CMAKE_CURRENT_SOURCE_DIR}/shaders/${inFile}"
-            -DOUT_CPP_DIR="${CMAKE_CURRENT_BINARY_DIR}/"
-            -DOUT_HEADER_DIR="${CMAKE_BINARY_DIR}/include/gal/shaders/"
-            -DOUT_CPP_FILENAME="${outCppName}"
-            -DOUT_HEADER_FILENAME="${outHeaderName}"
-            -DOUT_VAR_NAME="${shaderName}"
-            -P ${KICAD_CMAKE_MODULE_PATH}/BuildSteps/CreateShaderCpp.cmake
-        DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/shaders/${inFile}
-                ${KICAD_CMAKE_MODULE_PATH}/BuildSteps/CreateShaderCpp.cmake
+            "-DSOURCE_FILE=${CMAKE_CURRENT_SOURCE_DIR}/shaders/${inFile}"
+            "-DOUT_CPP_DIR=${CMAKE_CURRENT_BINARY_DIR}/"
+            "-DOUT_HEADER_DIR=${CMAKE_BINARY_DIR}/include/gal/shaders/"
+            "-DOUT_CPP_FILENAME=${outCppName}"
+            "-DOUT_HEADER_FILENAME=${outHeaderName}"
+            "-DOUT_VAR_NAME=${shaderName}"
+            -P "${KICAD_CMAKE_MODULE_PATH}/BuildSteps/CreateShaderCpp.cmake"
+        DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/shaders/${inFile}"
+                "${KICAD_CMAKE_MODULE_PATH}/BuildSteps/CreateShaderCpp.cmake"
+        VERBATIM
         )
 
     target_sources( ${outTarget} PRIVATE ${CMAKE_CURRENT_BINARY_DIR}/${outCppName} )

@@ -633,9 +633,10 @@ endif()
 function(callMrkdn2C inFile outFile)
     add_custom_command(
         OUTPUT "${outFile}"
-        COMMAND ${CMAKE_COMMAND} -DinputFile="${inFile}" -DoutputFile="${outFile}" -P "${KICAD_CMAKE_MODULE_PATH}/BuildSteps/markdown2C.cmake"
+        COMMAND ${CMAKE_COMMAND} "-DinputFile=${inFile}" "-DoutputFile=${outFile}" -P "${KICAD_CMAKE_MODULE_PATH}/BuildSteps/markdown2C.cmake"
         DEPENDS "${inFile}" "${KICAD_CMAKE_MODULE_PATH}/BuildSteps/markdown2C.cmake"
         COMMENT "Generating header: ${outFile}"
+        VERBATIM
     )
 endfunction()
 
