@@ -871,7 +871,7 @@ protected:
                 continue;
 
             wxString value;
-            getStoredFieldValue( aItem, col.m_fieldName, value );
+            getEffectiveFieldValue( aItem, col.m_fieldName, value );
 
             // We want to match on things like DNP and Excluded from BOM when the
             // checkbox is checked
@@ -1017,8 +1017,8 @@ protected:
 
             wxString lh;
             wxString rh;
-            getStoredFieldValue( lhItem, fieldName, lh );
-            getStoredFieldValue( rhItem, fieldName, rh );
+            getEffectiveFieldValue( lhItem, fieldName, lh );
+            getEffectiveFieldValue( rhItem, fieldName, rh );
 
             // Normalize attributes so absent and explicitly false values group together, while
             // still honoring edits in the data store and effective values inherited from sheets.

@@ -768,6 +768,22 @@ BOOST_AUTO_TEST_CASE( DerivedFieldsDisplayPendingInheritanceWithoutCreatingOverr
     childOnlyModel.RebuildRows();
     BOOST_CHECK_EQUAL( childOnlyModel.GetResolvedValue( 0, 0 ), wxS( "new parent keywords" ) );
 
+    model.SetFilterScope( BOM_FILTER_SCOPE::ALL );
+    model.SetFilter( wxS( "*parent keywords*" ) );
+    model.RebuildRows();
+    BOOST_REQUIRE_EQUAL( model.GetNumberRows(), 3 );
+
+    model.SetGroupingEnabled( true );
+    model.SetGroupColumn( 1, true );
+    model.RebuildRows();
+    BOOST_REQUIRE_EQUAL( model.GetNumberRows(), 1 );
+    BOOST_CHECK_EQUAL( model.GetRowReferences( 0 ).size(), 3 );
+
+    model.SetGroupingEnabled( false );
+    model.SetFilterScope( BOM_FILTER_SCOPE::REFERENCE );
+    model.SetFilter( wxEmptyString );
+    model.RebuildRows();
+
     // A grouped cell containing a root must not offer to clear its value.
     model.SetValue( childRow, 1, wxS( "new parent keywords" ) );
     model.SetValue( grandchildRow, 1, wxS( "new parent keywords" ) );
