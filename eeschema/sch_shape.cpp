@@ -278,10 +278,11 @@ void SCH_SHAPE::Plot( PLOTTER* aPlotter, bool aBackground, const SCH_PLOT_OPTS& 
         case FILL_T::HATCH:
         case FILL_T::REVERSE_HATCH:
         case FILL_T::CROSS_HATCH:
+            color = GetFillColor();
+
             if( !aPlotter->GetColorMode() || color == COLOR4D::UNSPECIFIED )
                 color = renderSettings->GetLayerColor( m_layer );
 
-            color.a = color.a * 0.4;
             break;
 
         case FILL_T::FILLED_WITH_COLOR:
