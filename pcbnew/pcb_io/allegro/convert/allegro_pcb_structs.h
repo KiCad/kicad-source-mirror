@@ -852,8 +852,33 @@ struct BLK_0x0A_DRC
 
 
 /**
- * Pin definition with shape type, drill character, coordinates, and size. Contains
- * version-dependent fields for the pad shape and drill character encoding.
+ * Decode a packed Allegro drill character field into a string.
+ *
+ * A four-byte buffer holding a NUL-terminated ASCII string of up to three
+ * characters.
+ *
+ * A zero first byte means the figure has no name.
+ */
+inline std::string UnpackDrillChars( uint32_t aPacked )
+{
+    std::string chars;
+
+    for( int ii = 0; ii < 4; ++ii )
+    {
+        const char ch = static_cast<char>( ( aPacked >> ( ii * 8 ) ) & 0xFF );
+
+        if( ch == '\0' || ch < ' ' || ch > '~' )
+            break;
+
+        chars.push_back( ch );
+    }
+
+    return chars;
+}
+
+
+/**
+ * Pin definition with marker shape, drill character string, coordinates and size.
  */
 struct BLK_0x0C_PIN_DEF
 {
@@ -884,15 +909,22 @@ struct BLK_0x0C_PIN_DEF
     uint32_t m_Unknown1;
     uint32_t m_Unknown2;
 
-    COND_LT<FMT_VER::V_172, uint8_t>  m_Shape;
-    COND_LT<FMT_VER::V_172, uint8_t>  m_DrillChar;
-    COND_LT<FMT_VER::V_172, uint16_t> m_UnknownPadding; // or drill char?
+    uint8_t m_Shape; ///< Marker shape, one of the values from MARKER_SHAPE enum
 
-    COND_GE<FMT_VER::V_172, uint32_t> m_Shape16x;
-    COND_GE<FMT_VER::V_172, uint32_t> m_DrillChars;
-    COND_GE<FMT_VER::V_172, uint32_t> m_Unknown_16x;
+    /**
+     * pre-V172: first drill character. Redundant with m_DrillChars.
+     * V172 and later: 0, or a 0x01 flag in a few figures (ABX00162 board)
+     */
+    uint8_t  m_DrillChar;
+    uint16_t m_UnknownPadding; ///< always 0
 
-    uint32_t m_Unknown4;
+    /**
+     * The drill character string, NUL terminated. Empty when the figure has no name.
+     */
+    uint32_t m_DrillChars;
+
+    COND_GE<FMT_VER::V_172, uint32_t> m_Unknown3;
+    COND_GE<FMT_VER::V_172, uint32_t> m_Unknown4;
 
     COND_GE<FMT_VER::V_180, uint32_t> m_Unknown5;
 
@@ -905,10 +937,10 @@ struct BLK_0x0C_PIN_DEF
 
     COND_GE_LT<FMT_VER::V_174, FMT_VER::V_180, uint32_t> m_Unknown8;
 
-    uint32_t GetShape() const
-    {
-        return m_Shape16x.value_or( m_Shape.value_or( 0 ) );
-    }
+    /**
+     * Return the drill characters as a string.
+     */
+    std::string GetDrillChars() const { return UnpackDrillChars( m_DrillChars ); }
 };
 
 
@@ -1305,11 +1337,11 @@ struct BLK_0x1C_PADSTACK
         uint32_t m_DrillOffsetX;
         uint32_t m_DrillOffsetY;
 
-        // Drill char presumably somewhere in here - can cross-match with 0x0C PIN_DEF to find
+        // Drill mark shape, the same enum as the 0x0C figures' shape byte
         uint8_t m_DrillMarkShape;
         // Mask or enum of pad flags, including plating
         uint8_t m_Flags;
-        // An ASCII char, or 0x00
+        // First drill character, or 0x00. Normally repeats the low byte of m_DrillChars.
         uint8_t m_DrillChar;
         uint8_t m_D;
 
@@ -1329,7 +1361,14 @@ struct BLK_0x1C_PADSTACK
 
         uint32_t m_TolerancePos;
         uint32_t m_ToleranceNeg;
-        uint32_t m_Unknown_2;
+
+        /**
+         * The drill character string, NUL terminated.
+         * Normally the first character repeats m_DrillChar, but a few
+         * padstacks leave m_DrillChar at 0.
+         */
+        uint32_t m_DrillChars;
+
         uint32_t m_SlotX;
         uint32_t m_SlotY;
         uint32_t m_Unknown_3;
@@ -1390,7 +1429,7 @@ struct BLK_0x1C_PADSTACK
         uint32_t m_DrillMarkSizeX;
         uint32_t m_DrillMarkSizeY;
         uint32_t m_DrillMarkShape;
-        uint32_t m_DrillChars; // Presumably 4 drill chars
+        uint32_t m_DrillChars; ///< NUL terminated within four bytes
 
         // Probably holds secondary drill parameters and other new V17.2 features
         std::array<uint32_t, 21> m_UnknownArr3;
@@ -1532,6 +1571,25 @@ struct BLK_0x1C_PADSTACK
             bool operator()( const HEADER_v17x& h ) const
             {
                 return ( h.m_Flags & HEADER_v17x::PAD_FLAGS::FLAG_PLATED ) != 0;
+            }
+        };
+        return std::visit( Visitor{}, m_Header );
+    }
+
+    /**
+     * Return the drill characters as a string.
+     */
+    std::string GetDrillChars() const
+    {
+        struct Visitor
+        {
+            std::string operator()( const HEADER_v16x& h ) const
+            {
+                return UnpackDrillChars( h.m_DrillChars );
+            }
+            std::string operator()( const HEADER_v17x& h ) const
+            {
+                return UnpackDrillChars( h.m_DrillChars );
             }
         };
         return std::visit( Visitor{}, m_Header );

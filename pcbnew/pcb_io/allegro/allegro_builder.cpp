@@ -2335,7 +2335,7 @@ std::vector<std::unique_ptr<BOARD_ITEM>> BOARD_BUILDER::buildDrillMarker( const 
     using MS = BLK_0x0C_PIN_DEF::MARKER_SHAPE;
     std::vector<std::unique_ptr<PCB_SHAPE>> shapes;
 
-    const uint32_t markerShape = aPinDef.GetShape();
+    const uint8_t markerShape = aPinDef.m_Shape;
 
     PCB_LAYER_ID   layer = getLayer( aPinDef.m_Layer );
     const VECTOR2I center = scale( VECTOR2I{ aPinDef.m_Coords[0], aPinDef.m_Coords[1] } );

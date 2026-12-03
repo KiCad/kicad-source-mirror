@@ -745,17 +745,15 @@ static std::unique_ptr<BLOCK_BASE> ParseBlock_0x0C( FILE_STREAM& aStream, FMT_VE
     data.m_Unknown1 = aStream.ReadU32();
     data.m_Unknown2 = aStream.ReadU32();
 
-    // Older packed format
-    ReadCond( aStream, aVer, data.m_Shape );
-    ReadCond( aStream, aVer, data.m_DrillChar );
-    ReadCond( aStream, aVer, data.m_UnknownPadding );
 
-    // V17.2+
-    ReadCond( aStream, aVer, data.m_Shape16x );
-    ReadCond( aStream, aVer, data.m_DrillChars );
-    ReadCond( aStream, aVer, data.m_Unknown_16x );
+    data.m_Shape = aStream.ReadU8();
+    data.m_DrillChar = aStream.ReadU8();
+    data.m_UnknownPadding = aStream.ReadU16();
 
-    data.m_Unknown4 = aStream.ReadU32();
+    data.m_DrillChars = aStream.ReadU32();
+
+    ReadCond( aStream, aVer, data.m_Unknown3 );
+    ReadCond( aStream, aVer, data.m_Unknown4 );
     ReadCond( aStream, aVer, data.m_Unknown5 );
 
     for( size_t i = 0; i < data.m_Coords.size(); ++i )
@@ -1117,7 +1115,7 @@ static std::unique_ptr<BLOCK_BASE> ParseBlock_0x1C_PADSTACK( FILE_STREAM& aStrea
         hdr.m_TolerancePos = aStream.ReadU32();
         hdr.m_ToleranceNeg = aStream.ReadU32();
 
-        hdr.m_Unknown_2 = aStream.ReadU32();
+        hdr.m_DrillChars = aStream.ReadU32();
         hdr.m_SlotX = aStream.ReadU32();
         hdr.m_SlotY = aStream.ReadU32();
         hdr.m_Unknown_3 = aStream.ReadU32();
