@@ -29,6 +29,7 @@
 #include <kicommon.h>
 #include "report_severity.h"      // enum SEVERITY
 #include <wx/string.h>
+#include <wx/colour.h>
 #include <wx/font.h>
 
 class wxBitmapBundle;
@@ -73,6 +74,8 @@ KICOMMON_API wxFont GetInfoFont( wxWindow* aWindow );
 KICOMMON_API wxFont GetSmallInfoFont( wxWindow* aWindow );
 KICOMMON_API wxFont GetDockedPaneFont( wxWindow* aWindow );
 KICOMMON_API wxFont GetStatusFont( wxWindow* aWindow );
+
+KICOMMON_API wxColour GetBackgroundColour( wxWindow* aWindow );
 
 /**
  * Set the minimum pixel width on a text control in order to make a text

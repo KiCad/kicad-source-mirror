@@ -446,7 +446,7 @@ APPEARANCE_CONTROLS::APPEARANCE_CONTROLS( PCB_BASE_FRAME* aParent, wxWindow* aFo
     int screenHeight   = wxSystemSettings::GetMetric( wxSYS_SCREEN_Y );
     m_iconProvider     = new ROW_ICON_PROVIDER( KIUI::c_IndicatorSizeDIP, this );
     m_pointSize        = wxSystemSettings::GetFont( wxSYS_DEFAULT_GUI_FONT ).GetPointSize();
-    m_layerPanelColour = m_panelLayers->GetBackgroundColour().ChangeLightness( 110 );
+    m_layerPanelColour = KIUI::GetBackgroundColour( m_panelLayers ).ChangeLightness( 110 );
     SetBorders( true, false, false, false );
 
     m_layersOuterSizer = new wxBoxSizer( wxVERTICAL );
@@ -565,13 +565,13 @@ APPEARANCE_CONTROLS::APPEARANCE_CONTROLS( PCB_BASE_FRAME* aParent, wxWindow* aFo
                                   new GRID_CELL_COLOR_RENDERER( m_frame, SWATCH_SMALL ),
                                   new GRID_CELL_COLOR_SELECTOR( m_frame, m_netsGrid ) );
 
-    m_netsTable = new NET_GRID_TABLE( m_frame, m_panelNets->GetBackgroundColour() );
+    m_netsTable = new NET_GRID_TABLE( m_frame, KIUI::GetBackgroundColour( m_panelNets ) );
     m_netsGrid->SetTable( m_netsTable, true );
     m_netsGrid->SetColLabelSize( 0 );
 
     m_netsGrid->SetSelectionMode( wxGrid::wxGridSelectRows );
     m_netsGrid->SetSelectionForeground( m_netsGrid->GetDefaultCellTextColour() );
-    m_netsGrid->SetSelectionBackground( m_panelNets->GetBackgroundColour() );
+    m_netsGrid->SetSelectionBackground( KIUI::GetBackgroundColour( m_panelNets ) );
 
     const int cellPadding      = 6;
 #ifdef __WXMAC__
@@ -1251,7 +1251,7 @@ void APPEARANCE_CONTROLS::OnDarkModeToggle()
     // overriding some virtual method or responding to some wxWidgets event so that the parent
     // doesn't have to know what it contains.  But, that's not where we are, so... :shrug:
 
-    m_layerPanelColour = m_panelLayers->GetBackgroundColour().ChangeLightness( 110 );
+    m_layerPanelColour = KIUI::GetBackgroundColour( m_panelLayers ).ChangeLightness( 110 );
 
     m_windowLayers->SetBackgroundColour( m_layerPanelColour );
 

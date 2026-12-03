@@ -173,6 +173,17 @@ wxFont KIUI::GetControlFont( wxWindow* aWindow )
 }
 
 
+wxColour KIUI::GetBackgroundColour( wxWindow* aWindow )
+{
+    wxColour bg = aWindow->GetBackgroundColour();
+
+    if( bg.IsOk() && bg.Alpha() != wxALPHA_TRANSPARENT )
+        return bg;
+
+    return wxSystemSettings::GetColour( wxSYS_COLOUR_BTNFACE );
+}
+
+
 bool KIUI::EnsureTextCtrlWidth( wxTextCtrl* aCtrl, const wxString* aString )
 {
     wxWindow* window = aCtrl->GetParent();
