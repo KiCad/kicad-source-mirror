@@ -635,6 +635,7 @@ bool shapeNeedsUpdate( const PCB_SHAPE& curr_shape, const PCB_SHAPE& ref_shape )
 
         TEST_PT( aRect.GetOrigin(), bRect.GetOrigin(), "" );
         TEST_PT( aRect.GetEnd(), bRect.GetEnd(), "" );
+        TEST( curr_shape.GetLibraryCornerRadius(), ref_shape.GetLibraryCornerRadius(), "" );
         break;
     }
 

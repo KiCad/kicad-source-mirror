@@ -20,7 +20,9 @@
 #include <qa_utils/wx_utils/unit_test_utils.h>
 #include <boost/test/unit_test.hpp>
 
+#include <board.h>
 #include <drc/drc_rtree.h>
+#include <footprint.h>
 #include <pcb_shape.h>
 #include <geometry/shape_segment.h>
 #include <properties/property_mgr.h>
@@ -58,6 +60,38 @@ BOOST_AUTO_TEST_CASE( PCBShapeCornerRadiusValidation )
 
     auto resultOK = prop->Validate( wxAny( 200 ), &shape );
     BOOST_CHECK( !resultOK.has_value() );
+}
+
+
+// The corner radius is part of a rectangle's shape, so the library parity check has to see it
+BOOST_AUTO_TEST_CASE( PCBShapeCornerRadiusBreaksLibraryParity )
+{
+    BOARD      board;
+    FOOTPRINT  reference( &board );
+    PCB_SHAPE* rectangle = new PCB_SHAPE( &reference, SHAPE_T::RECTANGLE );
+
+    rectangle->SetStart( VECTOR2I( 0, 0 ) );
+    rectangle->SetEnd( VECTOR2I( 4000000, 2000000 ) );
+    rectangle->SetLayer( F_SilkS );
+    rectangle->SetCornerRadius( 100000 );
+    reference.Add( rectangle );
+
+    FOOTPRINT candidate( reference );
+    BOOST_REQUIRE( !candidate.FootprintNeedsUpdate( &reference ) );
+
+    PCB_SHAPE* edited = static_cast<PCB_SHAPE*>( candidate.GraphicalItems().front() );
+    BOOST_REQUIRE_EQUAL( edited->GetCornerRadius(), 100000 );
+
+    edited->SetCornerRadius( 300000 );
+    BOOST_CHECK( candidate.FootprintNeedsUpdate( &reference ) );
+
+    edited->SetCornerRadius( 100000 );
+    BOOST_CHECK( !candidate.FootprintNeedsUpdate( &reference ) );
+
+    // Scaling the placement scales the radius with it, so only the library value can be compared
+    candidate.SetTransformScale( 2.0, 2.0 );
+    BOOST_REQUIRE_EQUAL( edited->GetCornerRadius(), 200000 );
+    BOOST_CHECK( !candidate.FootprintNeedsUpdate( &reference ) );
 }
 
 
