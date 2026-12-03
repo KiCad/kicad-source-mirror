@@ -112,7 +112,7 @@ void JOB_EXPORT_SCH_PLOT::FromJson( const nlohmann::json& aJson )
     JOB::FromJson( aJson );
 
     if( aJson.contains( "variant_name" ) )
-        m_varOverrides[wxString( "VARIANT" )] = wxString( aJson.at( "variant_name" ) );
+        m_varOverrides[wxString( "VARIANT" )] = aJson.at( "variant_name" ).get<wxString>();
 }
 
 
