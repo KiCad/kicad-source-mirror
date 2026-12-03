@@ -1609,7 +1609,9 @@ bool LIBGIT_BACKEND::SetupRemote( GIT_INIT_HANDLER* aHandler, const RemoteConfig
     common->SetRemote( parsed.url );
     common->SetUsername( parsed.username.IsEmpty() ? aConfig.username : parsed.username );
     common->SetPassword( aConfig.password.IsEmpty() ? parsed.password : aConfig.password );
-    common->SetSSHKey( aConfig.sshKey );
+
+    // Every caller takes the key from a remote dialog, where none means the box was left unticked
+    common->ReplaceSSHKey( aConfig.sshKey );
 
     wxLogTrace( KIGIT::traceKigit, "Successfully set up remote origin" );
     return true;

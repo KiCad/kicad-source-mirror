@@ -355,6 +355,9 @@ public:
     }
     void SetSSHKey( const wxString& aSSHKey );
 
+    /// Make aKey the project's own key, or forget it when empty, unlike SetSSHKey
+    void ReplaceSSHKey( const wxString& aKey );
+
     /// The key the project was set up with, even when its file is gone, otherwise the first key
     /// offered. Empty when none is known.
     wxString GetSSHKey() const;

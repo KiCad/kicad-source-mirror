@@ -401,8 +401,8 @@ void MDW_WORKSPACE_STRIP::ShowSettings()
     {
         local.m_GitSSHKey = *key;
 
-        if( !key->IsEmpty() && project.GetGitCommon() )
-            project.GetGitCommon()->SetSSHKey( *key );
+        if( std::shared_ptr<KIGIT_COMMON> git = project.GetGitCommon() )
+            git->ReplaceSSHKey( *key );
     }
 
     if( !ApplyWorkspaceBinding( project, m_projectPath, dlg.GetBinding() ) )

@@ -137,6 +137,24 @@ void DIALOG_GIT_REPOSITORY::setDefaultSSHKey( const wxString& aHost )
 }
 
 
+void DIALOG_GIT_REPOSITORY::SetRepoSSHPath( const wxString& aPath )
+{
+    m_cbCustom->SetValue( !aPath.IsEmpty() );
+    m_fpSSHKey->SetFileName( aPath );
+    updateAuthControls();
+}
+
+
+wxString DIALOG_GIT_REPOSITORY::GetRepoSSHPath() const
+{
+    // A greyed-out picker still holds the path it had
+    if( GetRepoType() != KIGIT_COMMON::GIT_CONN_TYPE::GIT_CONN_SSH || !m_cbCustom->IsChecked() )
+        return wxEmptyString;
+
+    return KIGIT::PrivateKeyPath( m_fpSSHKey->GetFileName().GetFullPath() );
+}
+
+
 void DIALOG_GIT_REPOSITORY::onCbCustom( wxCommandEvent& event )
 {
     updateAuthControls();
@@ -346,11 +364,8 @@ void DIALOG_GIT_REPOSITORY::OnFileUpdated( wxFileDirPickerEvent& aEvent )
 
 bool DIALOG_GIT_REPOSITORY::reportUnusableKey()
 {
-    if( GetRepoType() != KIGIT_COMMON::GIT_CONN_TYPE::GIT_CONN_SSH || !m_cbCustom->IsChecked()
-        || GetRepoSSHPath().IsEmpty() )
-    {
+    if( GetRepoSSHPath().IsEmpty() )
         return false;
-    }
 
     wxString error;
     wxString details;

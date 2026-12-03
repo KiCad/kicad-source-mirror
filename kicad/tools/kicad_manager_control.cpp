@@ -506,7 +506,7 @@ int KICAD_MANAGER_CONTROL::NewFromRepository( const TOOL_EVENT& aEvent )
     if( common )
     {
         common->SetUsername( dlg.GetUsername() );
-        common->SetSSHKey( dlg.GetRepoSSHPath() );
+        common->ReplaceSSHKey( dlg.GetRepoSSHPath() );
     }
 
     if( dlg.GetRepoType() == KIGIT_COMMON::GIT_CONN_TYPE::GIT_CONN_SSH )

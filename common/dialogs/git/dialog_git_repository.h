@@ -60,9 +60,9 @@ public:
     void     SetPassword( const wxString& aPassword ) { m_txtPassword->SetValue( aPassword ); }
     wxString GetPassword() const { return m_txtPassword->GetValue(); }
 
-    void SetRepoSSHPath( const wxString& aPath ) { m_fpSSHKey->SetFileName( aPath ); }
-    /// The private key, also when its .pub was picked.
-    wxString GetRepoSSHPath() const { return KIGIT::PrivateKeyPath( m_fpSSHKey->GetFileName().GetFullPath() ); }
+    void SetRepoSSHPath( const wxString& aPath );
+    /// The private key, also when its .pub was picked. Empty when the box is unticked or the remote is not SSH
+    wxString GetRepoSSHPath() const;
 
     void     SetEncrypted( bool aEncrypted = true );
 

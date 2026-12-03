@@ -2060,6 +2060,14 @@ void KIGIT_COMMON::SetSSHKey( const wxString& aKey )
 }
 
 
+void KIGIT_COMMON::ReplaceSSHKey( const wxString& aKey )
+{
+    std::lock_guard<std::mutex> lock( m_credentialsMutex );
+    m_projectSSHKey = aKey;
+    rebuildPublicKeysUnlocked();
+}
+
+
 wxString KIGIT_COMMON::GetSSHKey() const
 {
     std::lock_guard<std::mutex> lock( m_credentialsMutex );

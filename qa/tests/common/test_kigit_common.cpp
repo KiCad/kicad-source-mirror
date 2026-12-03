@@ -2941,6 +2941,23 @@ BOOST_AUTO_TEST_CASE( SetSSHKeyIgnoresEmptyKey )
 }
 
 
+// Unticking the project key in a settings dialog must stop the live session offering it
+BOOST_AUTO_TEST_CASE( ReplaceSSHKeyForgetsAnEmptyOne )
+{
+    KI_TEST::WriteGitFile( TempPath(), wxS( "keys/kicad" ), c_opensshPlain );
+    KI_TEST::WriteGitFile( TempPath(), wxS( "keys/kicad.pub" ), "ssh-ed25519 AAAA qa\n" );
+
+    const wxString key = wxFileName( TempPath() + wxS( "/keys/kicad" ) ).GetFullPath();
+    KIGIT_COMMON   common( nullptr );
+
+    common.SetSSHKey( key );
+    BOOST_REQUIRE_EQUAL( common.GetFirstOfferedSSHKey(), key );
+
+    common.ReplaceSSHKey( wxEmptyString );
+    BOOST_CHECK_NE( common.GetFirstOfferedSSHKey(), key );
+}
+
+
 // libgit2 reports forward slashes on every platform while the project path is native. On Windows
 // the raw prefix test rejected every file and the commit panel stayed empty. A backslash is an
 // ordinary file name character elsewhere, so only Windows folds the separators.
