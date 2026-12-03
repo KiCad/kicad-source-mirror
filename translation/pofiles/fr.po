@@ -3,15 +3,16 @@ msgstr ""
 "Project-Id-Version: kicad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:00-0700\n"
-"PO-Revision-Date: 2026-07-27 14:02+0000\n"
-"Last-Translator: Seth Hillbrand <seth@kipro-pcb.com>\n"
+"PO-Revision-Date: 2026-12-04 00:53+0000\n"
+"Last-Translator: Seth Hillbrand "
+"<sethhillbrand@users.noreply.hosted.weblate.org>\n"
 "Language-Team: French <https://hosted.weblate.org/projects/kicad/v10/fr/>\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 2026.8.dev0\n"
+"X-Generator: Weblate 2026.12.1.dev0\n"
 "X-Poedit-Basepath: ../../../git_dev\n"
 "X-Poedit-KeywordsList: _;_HKI\n"
 "X-Poedit-SourceCharset: UTF-8\n"
@@ -366,7 +367,7 @@ msgstr "Impossible de copier l'image dans le presse papier"
 
 #: 3d-viewer/3d_viewer/eda_3d_viewer_frame.cpp:1008
 msgid "Can't save file"
-msgstr "Impossible de sauver le  fichier"
+msgstr "Impossible de sauver le fichier"
 
 #: 3d-viewer/3d_viewer/tools/eda_3d_actions.cpp:48
 msgid "Reload board"
@@ -582,7 +583,7 @@ msgstr "Montrer modèles 3D ne figurant pas dans le fichier POS"
 
 #: 3d-viewer/3d_viewer/tools/eda_3d_actions.cpp:343
 msgid "Show 3D models even if not found in .pos file"
-msgstr "Montrer  les modèles 3D même s'ils ne sont pas dans le fichier .pos"
+msgstr "Montrer les modèles 3D même s'ils ne sont pas dans le fichier .pos"
 
 #: 3d-viewer/3d_viewer/tools/eda_3d_actions.cpp:351
 msgid "Show 3D Models marked DNP"
@@ -631,11 +632,11 @@ msgstr "Montrer le cuivre des trous de passage et des vias metallisés"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:60
 msgid "Show front copper / surface finish color"
-msgstr "Montrer couleur cuivre  / finition de la surface de dessus"
+msgstr "Montrer couleur cuivre / finition de la surface de dessus"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:61
 msgid "Show back copper / surface finish color"
-msgstr "Montrer couleur cuivre  / finition de la surface de dessous"
+msgstr "Montrer couleur cuivre / finition de la surface de dessous"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:62
 msgid "Adhesive"
@@ -1608,9 +1609,9 @@ msgid ""
 "Interactions number that a ray can travel through objects. (higher number of "
 "levels improve results, specially on very transparent boards)"
 msgstr ""
-"Nombre d'interactions qu’un rayon peut parcourir à travers des objets.\n"
-"(un nombre plus élevé de niveaux améliorent les résultats, en particulier "
-"sur des PCB très transparents)"
+"Nombre d'interactions qu’un rayon peut parcourir à travers des objets. (un "
+"nombre plus élevé de niveaux améliorent les résultats, en particulier sur "
+"des PCB très transparents)"
 
 #: 3d-viewer/dialogs/panel_3D_raytracing_options_base.cpp:101
 msgid "Refractions:"
@@ -2172,7 +2173,7 @@ msgid ""
 "Environment variables expansion failed: missing '%c' at position %u in '%s'."
 msgstr ""
 "Échec de l'expansion des variables d'environnement: '%c' manquant à la "
-"position %u dans' %s'."
+"position %u dans '%s'."
 
 #: common/common.cpp:659
 #, c-format
@@ -2316,7 +2317,7 @@ msgstr "Répertoires Blocs de Conception KiCad"
 #: pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.cpp:3584
 #, c-format
 msgid "Cannot overwrite library path '%s'."
-msgstr "Impossible de remplacer le chemin librairie  '%s'."
+msgstr "Impossible de remplacer le chemin librairie '%s'."
 
 #: common/design_block_io.cpp:212
 #, c-format
@@ -2489,7 +2490,7 @@ msgstr "Le site officiel de KiCad - "
 
 #: common/dialog_about/AboutDialog_main.cpp:134
 msgid "Developer website - "
-msgstr "Site des développeurs  - "
+msgstr "Site des développeurs - "
 
 #: common/dialog_about/AboutDialog_main.cpp:139
 msgid "Official KiCad library repositories - "
@@ -2513,11 +2514,11 @@ msgstr "Forum KiCad - "
 
 #: common/dialog_about/AboutDialog_main.cpp:177
 msgid "The complete KiCad EDA Suite is released under the"
-msgstr "La  Suite complète KiCad EDA est distribuée sous la"
+msgstr "La Suite complète KiCad EDA est distribuée sous la"
 
 #: common/dialog_about/AboutDialog_main.cpp:179
 msgid "GNU General Public License (GPL) version 3 or any later version"
-msgstr "GNU General Public License (GPL) version 3 or any later version"
+msgstr "GNU General Public License (GPL) version 3 ou toute version ultérieure"
 
 #: common/dialog_about/AboutDialog_main.cpp:199
 msgid "Lead Development Team"
@@ -2613,7 +2614,7 @@ msgstr "Traducteurs"
 
 #: common/dialog_about/dialog_about.cpp:154
 msgid "Packagers"
-msgstr "Packagers"
+msgstr "Empaqueteurs"
 
 #: common/dialog_about/dialog_about.cpp:157
 msgid "License"
@@ -3556,7 +3557,7 @@ msgstr ""
 #: common/dialogs/dialog_plugin_options.cpp:53
 #, c-format
 msgid "Options for Library '%s'"
-msgstr "Options pour la Librairie  '%s'"
+msgstr "Options pour la Librairie '%s'"
 
 #: common/dialogs/dialog_plugin_options_base.cpp:26
 msgid "Plugin Options"
@@ -3724,7 +3725,7 @@ msgstr "1:1"
 
 #: common/dialogs/dialog_print_generic_base.cpp:75
 msgid "Fit to page"
-msgstr "Ajustage à la  page"
+msgstr "Ajustage à la page"
 
 #: common/dialogs/dialog_print_generic_base.cpp:84
 #: pcbnew/dialogs/panel_assign_component_classes_base.cpp:425
@@ -4153,7 +4154,7 @@ msgstr "Local"
 
 #: common/dialogs/git/dialog_git_repository_base.cpp:91
 msgid "SSH private key:     "
-msgstr "Clé privée SSH:  "
+msgstr "Clé privée SSH:     "
 
 #: common/dialogs/git/dialog_git_repository_base.cpp:94
 msgid "Select SSH private key file"
@@ -4169,7 +4170,7 @@ msgstr "Dépôt Git"
 
 #: common/dialogs/git/dialog_git_switch.cpp:54
 msgid "Git Branch Switch"
-msgstr "Git Branch Switch"
+msgstr "Changement de Branche Git"
 
 #: common/dialogs/git/dialog_git_switch.cpp:62
 msgid "Select or enter a branch name:"
@@ -4316,9 +4317,9 @@ msgstr ""
 "Définissez l'échelle de la zone de dessin.\n"
 "\n"
 "Sur les affichages haute résolution sur certaines plateformes, KiCad ne peut "
-"pas déterminer le facteur de mise à l'échelle.\n"
-"Dans ce cas, vous devrez peut-être définir cette valeur pour correspondre à "
-"la mise à l'échelle DPI de votre système. 2,0 est une valeur commune. \n"
+"pas déterminer le facteur de mise à l'échelle. Dans ce cas, vous devrez peut-"
+"être définir cette valeur pour correspondre à la mise à l'échelle DPI de "
+"votre système. 2,0 est une valeur commune. \n"
 "\n"
 "Si cela ne correspond pas à la mise à l'échelle DPI du système, l'affichage "
 "ne correspondra pas à la taille de la fenêtre et à la position du curseur."
@@ -4828,7 +4829,7 @@ msgstr "Librairie '%s' non trouvée."
 msgid ""
 "Folder '%s' already exists. Do you want overwrite any existing design blocks?"
 msgstr ""
-"Le répertoire: '%s' existe déjà. Voulez-vous remplacer tous les blocs de "
+"Le répertoire '%s' existe déjà. Voulez-vous remplacer tous les blocs de "
 "conception existantes?"
 
 #: common/dialogs/panel_design_block_lib_table.cpp:670
@@ -4909,7 +4910,7 @@ msgstr ""
 #: pcbnew/dialogs/panel_fp_lib_table.cpp:917
 #: pcbnew/footprint_libraries_utils.cpp:556
 msgid "File Save Error"
-msgstr "Erreur Écriture  Fichier"
+msgstr "Erreur Écriture Fichier"
 
 #: common/dialogs/panel_design_block_lib_table.cpp:884
 #: eeschema/dialogs/panel_sym_lib_table.cpp:922
@@ -5348,7 +5349,7 @@ msgstr "L'échelle doit être un nombre positif."
 msgid ""
 "This scale results in an image which is too small (%.2f mm or %.1f mil)."
 msgstr ""
-"Cette échelle donne une taille d'image trop petite (%.2f mm ou %.1f mil)"
+"Cette échelle donne une taille d'image trop petite (%.2f mm ou %.1f mil)."
 
 #: common/dialogs/panel_image_editor.cpp:102
 #, c-format
@@ -6408,7 +6409,7 @@ msgstr "Personnaliser les barres d'outils"
 
 #: common/dialogs/panel_toolbar_customization_base.cpp:40
 msgid "Toolbar:"
-msgstr "Toolbar:"
+msgstr "Barre d'outils:"
 
 #: common/dialogs/panel_toolbar_customization_base.cpp:70
 msgid "Insert separator"
@@ -6665,8 +6666,7 @@ msgstr "Ligne délimitée non terminée"
 #: common/dsnlexer.cpp:755
 msgid "String delimiter must be a single character of ', \", or $"
 msgstr ""
-"Le caractère de délimitation de ligne doit être un seul caractère  ', \", or "
-"$"
+"Le caractère de délimitation de ligne doit être un seul caractère ', \", ou $"
 
 #: common/dsnlexer.cpp:794
 msgid "Un-terminated delimited string"
@@ -6781,7 +6781,7 @@ msgstr "Couleurs"
 #: common/eda_base_frame.cpp:1707 common/eda_base_frame.cpp:1728
 #: common/eda_base_frame.cpp:1750
 msgid "Toolbars"
-msgstr "Toolbars"
+msgstr "Barres d'outils"
 
 #: common/eda_base_frame.cpp:1655 common/hotkey_store.cpp:77
 #: common/tool/common_tools.cpp:623 eeschema/menubar.cpp:129
@@ -7181,7 +7181,7 @@ msgstr "Ecran SCH"
 
 #: common/eda_item.cpp:508
 msgid "Gerber Layout"
-msgstr "Gerber Layout"
+msgstr "Implantation Gerber"
 
 #: common/eda_item.cpp:509
 msgid "Draw Item"
@@ -7233,9 +7233,8 @@ msgid "Unrecognized"
 msgstr "Non reconnu"
 
 #: common/eda_shape.cpp:1268
-#, fuzzy
 msgid "Connected Lines"
-msgstr "Éléments connectés :"
+msgstr "Lignes Connectées"
 
 #: common/eda_shape.cpp:1276
 msgid "Curve"
@@ -7406,9 +7405,8 @@ msgid "Line Color"
 msgstr "Couleur de Ligne"
 
 #: common/eda_shape.cpp:3014
-#, fuzzy
 msgid "Arc angle must not be zero."
-msgstr "L'angle de l'arc doit être supérieur à 0"
+msgstr "L'angle de l'arc ne doit pas être nul."
 
 #: common/eda_shape.cpp:3049
 #: eeschema/dialogs/dialog_sheet_properties_base.cpp:217
@@ -7724,6 +7722,7 @@ msgid ""
 msgstr ""
 "KiCad n'a pas pu ouvrir ce fichier, car il a été créé avec une version plus "
 "récente que celle que vous exécutez.\n"
+"\n"
 "Pour l’ouvrir, vous devrez mettre à niveau KiCad vers la version %s ou plus "
 "récente."
 
@@ -7800,7 +7799,7 @@ msgstr "Problème en lançant le visualisateur PDF '%s'."
 #: pcbnew/pcbnew.cpp:749
 #, c-format
 msgid "Cannot copy file '%s'."
-msgstr "Impossible de copier le  fichier '%s'."
+msgstr "Impossible de copier le fichier '%s'."
 
 #: common/gestfich.cpp:452
 msgid "Invalid directory name, cannot remove root"
@@ -8350,7 +8349,7 @@ msgstr "Copie des éléments sauvegardés"
 #: common/grid_tricks.cpp:387
 msgid "Paste clipboard cells to matrix at current cell"
 msgstr ""
-"Copier les cellules sauvées dans le presse-papier dans  la cellule courante"
+"Copier les cellules sauvées dans le presse-papier dans la cellule courante"
 
 #: common/grid_tricks.cpp:388 common/tool/actions.cpp:408
 #: common/widgets/listbox_tricks.cpp:212 eeschema/tools/sch_edit_tool.cpp:2341
@@ -8424,9 +8423,8 @@ msgstr ""
 "cours ?): %s"
 
 #: common/history_lock.cpp:333
-#, fuzzy
 msgid "Cannot re-open history repository without the file lock"
-msgstr "Impossible de supprimer le fichier de sortie temporaire"
+msgstr "Impossible de rouvrir le dépôt d'historique sans le verrou de fichier"
 
 #: common/hotkey_store.cpp:44
 msgid "Accept Autocomplete"
@@ -8511,7 +8509,7 @@ msgstr "Réponse de l'API :  %s"
 #: common/http_lib/http_lib_connection.cpp:419
 #, c-format
 msgid "API Response: %s"
-msgstr "Réponse de l'API :  %s"
+msgstr "Réponse de l'API : %s"
 
 #: common/http_lib/http_lib_connection.cpp:449
 #, c-format
@@ -8621,7 +8619,7 @@ msgstr ""
 #: eeschema/sch_io/geda/sch_io_geda.cpp:4555
 #, c-format
 msgid "Cannot open file '%s'."
-msgstr "Impossible d'ouvrir le  fichier '%s'."
+msgstr "Impossible d'ouvrir le fichier '%s'."
 
 #: common/io/altium/altium_binary_parser.cpp:71
 msgid "Error reading file: cannot determine length."
@@ -8635,7 +8633,7 @@ msgstr "Erreur de lecture du fichier."
 #: common/io/cadstar/cadstar_archive_parser.cpp:2485
 #, c-format
 msgid "Cannot open file '%s'"
-msgstr "Impossible d'ouvrir le  fichier '%s'"
+msgstr "Impossible d'ouvrir le fichier '%s'"
 
 #: common/io/cadstar/cadstar_archive_parser.cpp:2508
 #: common/io/cadstar/cadstar_archive_parser.cpp:2832 eeschema/files-io.cpp:1617
@@ -8833,7 +8831,7 @@ msgstr "Exportation IPC-2581"
 
 #: common/jobs/job_export_pcb_ipc2581.cpp:81
 msgid "Export IPC-2581 Job Settings"
-msgstr "Paramètres Job Exportation  IPC-2581"
+msgstr "Paramètres Job Exportation IPC-2581"
 
 #: common/jobs/job_export_pcb_ipc2581.cpp:94
 msgid "PCB: Export IPC-2581"
@@ -8845,7 +8843,7 @@ msgstr "Exportation IPC-D-356"
 
 #: common/jobs/job_export_pcb_ipcd356.cpp:41
 msgid "Export IPC-D-356 Job Settings"
-msgstr "Paramètres Job Exportation  IPC-D-356"
+msgstr "Paramètres Job Exportation IPC-D-356"
 
 #: common/jobs/job_export_pcb_ipcd356.cpp:55
 msgid "PCB: Export IPC-D-356"
@@ -8885,7 +8883,7 @@ msgstr "Export données de position"
 
 #: common/jobs/job_export_pcb_pos.cpp:129
 msgid "Export Position Data Job Settings"
-msgstr "Paramètres  Exportation Données de Position"
+msgstr "Paramètres Exportation Données de Position"
 
 #: common/jobs/job_export_pcb_pos.cpp:147
 msgid "PCB: Export Position Data"
@@ -8956,11 +8954,11 @@ msgstr "Schématique: Export Netliste"
 
 #: common/jobs/job_export_sch_plot.cpp:194
 msgid "Schematic: Export SVG"
-msgstr "Schématique: Export  SVG"
+msgstr "Schématique: Export SVG"
 
 #: common/jobs/job_export_sch_plot.cpp:196
 msgid "Schematic: Export HPGL"
-msgstr "Schématique: Export  HPGL"
+msgstr "Schématique: Export HPGL"
 
 #: common/jobs/job_export_sch_plot.cpp:198
 msgid "Schematic: Export Postscript"
@@ -8968,11 +8966,11 @@ msgstr "Schématique: Export Postscript"
 
 #: common/jobs/job_export_sch_plot.cpp:200
 msgid "Schematic: Export DXF"
-msgstr "Schématique: Export  DXF"
+msgstr "Schématique: Export DXF"
 
 #: common/jobs/job_export_sch_plot.cpp:202
 msgid "Schematic: Export PDF"
-msgstr "Schématique: Export  PDF"
+msgstr "Schématique: Export PDF"
 
 #: common/jobs/job_export_sch_pythonbom.cpp:35
 msgid "Schematic PythonBOM export"
@@ -9236,7 +9234,7 @@ msgstr "Marqueurs type 'exclus de la simulation'"
 
 #: common/layer_id.cpp:103
 msgid "ERC warnings"
-msgstr "ERC warnings"
+msgstr "Avertissements ERC"
 
 #: common/layer_id.cpp:104
 msgid "ERC errors"
@@ -9400,11 +9398,11 @@ msgstr "Formes DRC"
 
 #: common/layer_id.cpp:144
 msgid "DRC exclusions"
-msgstr "DRC exclusions"
+msgstr "Exclusions DRC"
 
 #: common/layer_id.cpp:145
 msgid "DRC marker shadows"
-msgstr "DRC marker shadows"
+msgstr "Ombres des marqueurs DRC"
 
 #: common/layer_id.cpp:153
 msgid "Grid axes"
@@ -9441,12 +9439,12 @@ msgstr "Caractère illégal trouvé en nom logique de librairie"
 #: common/lib_table_grid_tricks.cpp:61
 #, c-format
 msgid "Error loading library table '%s'"
-msgstr "Erreur lors du chargement de la table des librairies '%s'."
+msgstr "Erreur lors du chargement de la table des librairies '%s'"
 
 #: common/lib_table_grid_tricks.cpp:62
 #, c-format
 msgid "Error loading library '%s'"
-msgstr "Erreur lors du chargement de la librairie %s."
+msgstr "Erreur lors du chargement de la librairie '%s'"
 
 #: common/lib_table_grid_tricks.cpp:112
 msgid "Edit Settings..."
@@ -9648,7 +9646,7 @@ msgstr "Librairie '%s' : %s"
 #: common/libraries/library_manager.cpp:1842
 #, c-format
 msgid "Library %s not found"
-msgstr "Librairie '%s' non trouvée."
+msgstr "Librairie '%s' non trouvée"
 
 #: common/libraries/library_table.cpp:75
 #, c-format
@@ -9938,6 +9936,7 @@ msgid ""
 "3. Make sure you have correct permissions set up"
 msgstr ""
 "KiCad n'a pas pu utiliser '%s'.\n"
+"\n"
 "1. Désactivez « Contrôle d'accès aux dossiers » dans les paramètres Windows "
 "ou la stratégie de groupe.\n"
 "2. Assurez-vous qu'aucun autre logiciel antivirus n'interfère avec KiCad.\n"
@@ -10028,6 +10027,8 @@ msgid ""
 "Refusing to extract file '%s': the archive entry points outside of the "
 "destination directory."
 msgstr ""
+"Refus d'extraire le fichier '%s': l'entrée de l'archive pointe en dehors du "
+"répertoire de destination."
 
 #: common/project/project_archiver.cpp:177 kicad/pcm/pcm_task_manager.cpp:252
 #: kicad/pcm/pcm_task_manager.cpp:313
@@ -10073,7 +10074,7 @@ msgstr "Erreur d'ouverture du répertoire : '%s'."
 #: common/project/project_archiver.cpp:345
 #, c-format
 msgid "Archived file '%s'."
-msgstr "Fichier archivé  '%s'."
+msgstr "Fichier archivé '%s'."
 
 #: common/project/project_archiver.cpp:354
 #, c-format
@@ -10081,15 +10082,14 @@ msgid "Failed to archive file '%s'."
 msgstr "Impossible d'archiver le fichier '%s'."
 
 #: common/project/project_archiver.cpp:356
-#, fuzzy, c-format
+#, c-format
 msgid "Failed to archive file '%s': %s"
-msgstr "Impossible d'archiver le fichier '%s'."
+msgstr "Impossible d'archiver le fichier '%s': %s"
 
 #: common/project/project_archiver.cpp:384
 #, c-format
 msgid "Zip archive '%s' created (%s uncompressed, %s compressed)."
-msgstr ""
-"Archive Zip '%s' créée (%s octets non compressé,  %s octets compressé)."
+msgstr "Archive Zip '%s' créée (%s octets non compressé, %s octets compressé)."
 
 #: common/properties/pg_editors.cpp:642
 #: common/widgets/grid_text_button_helpers.cpp:255
@@ -10282,9 +10282,9 @@ msgid "Cannot flush '%s' to disk: %s"
 msgstr "Impossible de déplacer '%s' dans la poubelle."
 
 #: common/richio.cpp:656
-#, fuzzy, c-format
+#, c-format
 msgid "Cannot close '%s': %s"
-msgstr "Impossible d'importer le symbole '%s' : %s"
+msgstr "Impossible de fermer '%s': %s"
 
 #: common/richio.cpp:728
 #, fuzzy, c-format
@@ -10520,7 +10520,7 @@ msgstr "Ouvrir..."
 
 #: common/tool/actions.cpp:71
 msgid "Open existing document"
-msgstr "Ouvrir un projet  existant"
+msgstr "Ouvrir un projet existant"
 
 #: common/tool/actions.cpp:77
 msgid "Edit in a Text Editor..."
@@ -10528,7 +10528,7 @@ msgstr "Éditer avec un Editeur de Texte..."
 
 #: common/tool/actions.cpp:78
 msgid "Open a library file with a text editor"
-msgstr "Ouvrir un fichier de librairie avec  l'éditeur de texte"
+msgstr "Ouvrir un fichier de librairie avec l'éditeur de texte"
 
 #: common/tool/actions.cpp:84
 msgid "Open in file explorer..."
@@ -10992,7 +10992,7 @@ msgstr "Chercher"
 
 #: common/tool/actions.cpp:639 eeschema/dialogs/dialog_sch_find.cpp:48
 msgid "Find and Replace"
-msgstr "Chercher et  Remplacer"
+msgstr "Chercher et Remplacer"
 
 #: common/tool/actions.cpp:647 pcbnew/dialogs/dialog_find_base.cpp:111
 msgid "Find Next"
@@ -11077,7 +11077,7 @@ msgstr "Zoom In"
 #: pcbnew/dialogs/panel_setup_rules.cpp:155
 #: pcbnew/drc/rule_editor/panel_drc_rule_editor.cpp:1009
 msgid "Zoom Out"
-msgstr "Zoom Out"
+msgstr "Zoom Arrière"
 
 #: common/tool/actions.cpp:784
 msgid "Zoom In Horizontally"
@@ -11185,7 +11185,7 @@ msgstr "Réalise l'action du bouton gauche de la souris"
 
 #: common/tool/actions.cpp:946
 msgid "Double-click"
-msgstr "Double-click"
+msgstr "Double-clic"
 
 #: common/tool/actions.cpp:947
 msgid "Performs left mouse button double-click"
@@ -11213,7 +11213,7 @@ msgstr "Arborescence de Librairies"
 
 #: common/tool/actions.cpp:979
 msgid "Hide Library Tree"
-msgstr "Cacher  Arborescence de Librairies"
+msgstr "Cacher Arborescence de Librairies"
 
 #: common/tool/actions.cpp:985
 msgid "Focus Library Tree Search Field"
@@ -11439,7 +11439,7 @@ msgstr "Afficher le document associé dans un visualisateur"
 
 #: common/tool/actions.cpp:1339
 msgid "Update PCB from Schematic..."
-msgstr "Mise à jour du PCB à partir du  Schéma..."
+msgstr "Mise à jour du PCB à partir du Schéma..."
 
 #: common/tool/actions.cpp:1340
 msgid "Update PCB with changes made to schematic"
@@ -11585,7 +11585,7 @@ msgstr "Extraire un fichier intégré"
 
 #: common/tool/common_control.cpp:288
 msgid "Can not switch to project manager in stand-alone mode."
-msgstr "Impossible de commuter  au gestionnaire de projet en mode autonome."
+msgstr "Impossible de commuter au gestionnaire de projet en mode autonome."
 
 #: common/tool/common_control.cpp:329
 #, c-format
@@ -11700,7 +11700,7 @@ msgstr "retour chariot"
 
 #: common/validators.cpp:318
 msgid "line feed"
-msgstr "line feed"
+msgstr "saut de ligne"
 
 #: common/validators.cpp:320
 msgid "tab"
@@ -12168,7 +12168,7 @@ msgstr "Ne peut pas écrire le rapport dans le fichier '%s'."
 
 #: common/widgets/wx_html_report_panel.cpp:333
 msgid "File save error"
-msgstr "Erreur écriture  fichier"
+msgstr "Erreur écriture fichier"
 
 #: common/widgets/wx_html_report_panel_base.cpp:16
 msgid "Output Messages"
@@ -12431,7 +12431,7 @@ msgstr "Fichier Specctra Session"
 
 #: common/wildcards_and_files_ext.cpp:561
 msgid "IPC-D-356 Test Files"
-msgstr "Fichier de tests  IPC-D-356"
+msgstr "Fichier de tests IPC-D-356"
 
 #: common/wildcards_and_files_ext.cpp:568
 msgid "Workbook file"
@@ -12632,7 +12632,7 @@ msgid ""
 "\n"
 "Please choose the assignment."
 msgstr ""
-"Empreinte dans netliset schématique et empreinte dans fichier d'association  "
+"Empreinte dans netliset schématique et empreinte dans fichier d'association "
 "(.cmp) sont contradictoires.\n"
 "\n"
 "SVP choisir l’affectation."
@@ -12929,7 +12929,7 @@ msgstr ""
 msgid ""
 "Both %s and %s are attached to the same items; %s will be used in the netlist"
 msgstr ""
-"%s et %s sont attachés aux mêmes éléments.  %s a été choisi comme label  en "
+"%s et %s sont attachés aux mêmes éléments. %s a été choisi comme label en "
 "netliste"
 
 #: eeschema/connection_graph.cpp:4028
@@ -12991,7 +12991,7 @@ msgstr "%s trouvé"
 #: eeschema/widgets/tuner_slider.cpp:67
 #, c-format
 msgid "%s not found"
-msgstr "%s  non trouvé"
+msgstr "%s non trouvé"
 
 #: eeschema/cross-probing.cpp:251
 msgid "Highlighted net:"
@@ -13114,6 +13114,7 @@ msgid ""
 "\t%s\n"
 "\t%s"
 msgstr ""
+"\n"
 "\n"
 "Cherché:\n"
 "\t%s\n"
@@ -13425,7 +13426,7 @@ msgstr "Mise à jour position des champs"
 
 #: eeschema/dialogs/dialog_change_symbols.cpp:71
 msgid "Update symbol attributes"
-msgstr "Mise à jour  attributs de symbole"
+msgstr "Mise à jour attributs de symbole"
 
 #: eeschema/dialogs/dialog_change_symbols.cpp:72
 msgid "Update pin name/number visibilities"
@@ -13596,7 +13597,7 @@ msgstr "Mise à jour/réinit visibilités noms/numéros de pin"
 
 #: eeschema/dialogs/dialog_change_symbols_base.cpp:184
 msgid "Update/reset symbol attributes"
-msgstr "Mise à jour/réinitialisation  attributs de symbole"
+msgstr "Mise à jour/réinitialisation attributs de symbole"
 
 #: eeschema/dialogs/dialog_change_symbols_base.cpp:190
 #: pcbnew/dialogs/dialog_exchange_footprints_base.cpp:148
@@ -14712,7 +14713,7 @@ msgstr "Le label ne peut pas être vide."
 #: eeschema/dialogs/dialog_sheet_properties.cpp:412
 #: eeschema/dialogs/dialog_symbol_properties.cpp:774 include/project.h:45
 msgid "untitled"
-msgstr "untitled"
+msgstr "sans titre"
 
 #: eeschema/dialogs/dialog_label_properties.cpp:641
 msgid "Edit Label Properties"
@@ -15460,7 +15461,7 @@ msgstr "Le symbole doit avoir un nom."
 #: eeschema/dialogs/dialog_lib_symbol_properties.cpp:601
 #, c-format
 msgid "Symbol name '%s' already in use in library '%s'."
-msgstr "Le nom de symbole '%s' existe déjà  en librairie '%s'."
+msgstr "Le nom de symbole '%s' existe déjà en librairie '%s'."
 
 #: eeschema/dialogs/dialog_lib_symbol_properties.cpp:618
 #: eeschema/dialogs/dialog_symbol_properties.cpp:860
@@ -15657,8 +15658,7 @@ msgstr "Nombre d'unités:"
 
 #: eeschema/dialogs/dialog_lib_symbol_properties_base.cpp:294
 msgid "Enter the number of units for a symbol that contains more than one unit"
-msgstr ""
-"Entrer le nombre d'unités pour un symbole  qui contient plus d'une unité"
+msgstr "Entrer le nombre d'unités pour un symbole qui contient plus d'une unité"
 
 #: eeschema/dialogs/dialog_lib_symbol_properties_base.cpp:308
 msgid ""
@@ -15969,13 +15969,12 @@ msgid "Plot Current Page"
 msgstr "Tracer Page Courante"
 
 #: eeschema/dialogs/dialog_plot_schematic.cpp:90
-#, fuzzy
 msgid ""
 "Target file for the plot. Can be absolute or relative to the schematic main "
 "file location."
 msgstr ""
-"Répertoire pour fichiers de traçage. Le chemin peut être relatif au "
-"répertoire du fichier schématique principal  ou absolu."
+"Fichier cible pour le tracé. Le chemin peut être relatif au répertoire du "
+"fichier schématique principal ou absolu."
 
 #: eeschema/dialogs/dialog_plot_schematic.cpp:211
 #: pcbnew/dialogs/dialog_gen_footprint_position.cpp:224
@@ -16023,7 +16022,7 @@ msgid ""
 "schematic main file location."
 msgstr ""
 "Répertoire pour fichiers de traçage. Le chemin peut être relatif au "
-"répertoire du fichier schématique principal  ou absolu."
+"répertoire du fichier schématique principal ou absolu."
 
 #: eeschema/dialogs/dialog_plot_schematic_base.cpp:40
 #: pcbnew/dialogs/dialog_gen_footprint_position_file_base.cpp:26
@@ -16239,7 +16238,7 @@ msgid ""
 "Directory where downloaded symbol, footprint, and 3D model data will be "
 "written."
 msgstr ""
-"Répertoire dans lequel seront enregistrées les  symboles,empreintes et "
+"Répertoire dans lequel seront enregistrées les symboles,empreintes et "
 "modèles 3D téléchargés ."
 
 #: eeschema/dialogs/dialog_remote_symbol_config.cpp:124
@@ -16491,7 +16490,7 @@ msgid ""
 "file location."
 msgstr ""
 "Répertoire pour fichiers de traçage. Le chemin peut être relatif au "
-"répertoire du projet  ou absolu."
+"répertoire du projet ou absolu."
 
 #: eeschema/dialogs/dialog_sch_import_settings_base.cpp:44
 #: pcbnew/dialogs/dialog_import_settings_base.cpp:47
@@ -16712,9 +16711,8 @@ msgid "%s Properties"
 msgstr "Propriétés %s"
 
 #: eeschema/dialogs/dialog_sheet_pin_properties.cpp:133
-#, fuzzy
 msgid "Sheet pin name can not be empty."
-msgstr "Le nom de pin ne peut pas être vide."
+msgstr "Le nom de pin de feuille ne peut pas être vide."
 
 #: eeschema/dialogs/dialog_sheet_pin_properties.cpp:166
 msgid "Edit Sheet Pin Properties"
@@ -16851,7 +16849,7 @@ msgstr "SP"
 #: eeschema/dialogs/dialog_sim_command_base.cpp:402
 #: eeschema/dialogs/dialog_sim_command_base.cpp:472
 msgid "Decade"
-msgstr "Decade"
+msgstr "Décade"
 
 #: eeschema/dialogs/dialog_sim_command_base.cpp:47
 #: eeschema/dialogs/dialog_sim_command_base.cpp:402
@@ -17078,7 +17076,7 @@ msgstr "Pôles et Zéros"
 
 #: eeschema/dialogs/dialog_sim_command_base.cpp:623
 msgid "Poles"
-msgstr "Poles"
+msgstr "Pôles"
 
 #: eeschema/dialogs/dialog_sim_command_base.cpp:623
 msgid "Zeros"
@@ -17208,7 +17206,7 @@ msgstr "Analyse de Simulation"
 #: eeschema/dialogs/dialog_sim_format_value.cpp:38
 #: eeschema/sim/sim_plot_tab.cpp:849
 msgid "Voltage"
-msgstr "Voltage"
+msgstr "Tension"
 
 #: eeschema/dialogs/dialog_sim_format_value.cpp:43
 #: eeschema/sim/sim_plot_tab.cpp:850 eeschema/sim/sim_plot_tab.cpp:986
@@ -17929,7 +17927,7 @@ msgstr ""
 
 #: eeschema/dialogs/dialog_symbol_remap.cpp:247
 msgid "Created project symbol library table.\n"
-msgstr "Créer une table  de librairies de symboles spécifique au projet.\n"
+msgstr "Créer une table de librairies de symboles spécifique au projet.\n"
 
 #: eeschema/dialogs/dialog_symbol_remap.cpp:270
 #, c-format
@@ -17948,8 +17946,7 @@ msgstr "Mappage de table dl librairie de symboles complet !"
 #: eeschema/dialogs/dialog_symbol_remap.cpp:353
 #, c-format
 msgid "Cannot create project remap back up folder '%s'."
-msgstr ""
-"Impossible de créer le  répertoire de sauvegarde de \"remappage\" '%s'."
+msgstr "Impossible de créer le répertoire de sauvegarde de \"remappage\" '%s'."
 
 #: eeschema/dialogs/dialog_symbol_remap.cpp:356
 #: eeschema/dialogs/dialog_symbol_remap.cpp:529
@@ -18161,8 +18158,7 @@ msgid ""
 "Select this option only if you want to reset the footprint linkages based on "
 "their reference designators."
 msgstr ""
-"Normalement, les empreintes sont liées à leurs symboles via leur ID "
-"uniques. \n"
+"Normalement, les empreintes sont liées à leurs symboles via leur ID uniques. "
 "Sélectionnez cette option uniquement si vous souhaitez réinitialiser les "
 "liens d’empreinte en fonction de leur référence schématique."
 
@@ -18370,7 +18366,7 @@ msgstr "/chemin/de/feuille"
 #: eeschema/dialogs/panel_eeschema_display_options_base.cpp:33
 #: pcbnew/dialogs/panel_display_options_base.cpp:158
 msgid "Cross-probing"
-msgstr "Cross-probing"
+msgstr "Sélection croisée"
 
 #: eeschema/dialogs/panel_eeschema_display_options_base.cpp:43
 msgid "Select/highlight objects corresponding to PCB selection"
@@ -19073,7 +19069,7 @@ msgstr "Mouvement vertical du Pavé Tactile ou de la Molette de Défilement"
 #: eeschema/dialogs/panel_simulator_preferences_base.cpp:46
 #: eeschema/dialogs/panel_simulator_preferences_base.cpp:109
 msgid "Modifier"
-msgstr "Modifier"
+msgstr "Modificateur"
 
 #: eeschema/dialogs/panel_simulator_preferences_base.cpp:54
 msgid "None:"
@@ -19141,7 +19137,7 @@ msgstr "Taille des numéros de pin par défaut:"
 
 #: eeschema/dialogs/panel_sym_editing_options_base.cpp:84
 msgid "Def&ault pin name size:"
-msgstr "Taille  par défaut &nom de pin:"
+msgstr "Taille par défaut &nom de pin:"
 
 #: eeschema/dialogs/panel_sym_editing_options_base.cpp:116
 msgid "&Pitch of repeated pins:"
@@ -19581,7 +19577,7 @@ msgstr "Les pins de type %s et %s sont connectées"
 #: eeschema/erc/erc.cpp:1320
 #, c-format
 msgid "Pin %s is connected to both %s and %s"
-msgstr "Pin %s est  connectée à la fois à %s et %s"
+msgstr "Pin %s est connectée à la fois à %s et %s"
 
 #: eeschema/erc/erc.cpp:1397
 #, c-format
@@ -19591,7 +19587,7 @@ msgstr "La pin %s du symbole « %s » est connectée à différents nets : %s et
 #: eeschema/erc/erc.cpp:1471
 #, c-format
 msgid "Pin %s not connected to ground net"
-msgstr "Pin %s not connectée à un net de \"GND\""
+msgstr "Pin %s non connectée à un net de \"GND\""
 
 #: eeschema/erc/erc.cpp:1797
 #, c-format
@@ -19774,7 +19770,7 @@ msgstr "Une pin avec un indicateur \"pas de connexion\" est connectée"
 
 #: eeschema/erc/erc_item.cpp:103
 msgid "Unconnected \"no connection\" flag"
-msgstr "Indicateur  \"Pas de connexion\" flottant"
+msgstr "Indicateur \"Pas de connexion\" flottant"
 
 #: eeschema/erc/erc_item.cpp:107
 msgid "Label not connected"
@@ -20237,9 +20233,8 @@ msgstr "Pas de fichier sélectionné!"
 
 #: eeschema/import_gfx/dialog_import_gfx_sch.cpp:181
 #: pcbnew/import_gfx/dialog_import_graphics.cpp:186
-#, fuzzy
 msgid "Import scale must be a positive number."
-msgstr "L'échelle doit être un nombre positif."
+msgstr "L'échelle d'importation doit être un nombre positif."
 
 #: eeschema/import_gfx/dialog_import_gfx_sch.cpp:217
 #: pcbnew/import_gfx/dialog_import_graphics.cpp:234
@@ -20504,7 +20499,7 @@ msgstr "Erreur lors du chargement de la librairie de symboles %s."
 
 #: eeschema/menubar.cpp:104
 msgid "Non-KiCad Schematic..."
-msgstr "Fichier Schématique Non  Kicad..."
+msgstr "Fichier Schématique Non Kicad..."
 
 #: eeschema/menubar.cpp:105
 msgid "Footprint Assignments..."
@@ -20598,7 +20593,7 @@ msgstr "Feuille '%s' pin '%s'"
 #: eeschema/net_navigator.cpp:121
 #, c-format
 msgid "Label '%s' at (%s, %s)"
-msgstr "Label  '%s' à (%s, %s)"
+msgstr "Label '%s' à (%s, %s)"
 
 #: eeschema/net_navigator.cpp:131
 #, c-format
@@ -21004,7 +20999,7 @@ msgstr "Impossible d'ouvrir '%s' pour écriture."
 #: eeschema/remote_symbol_import_utils.cpp:103
 #, c-format
 msgid "Failed to write '%s'."
-msgstr "Impossible d'écrire  '%s'."
+msgstr "Impossible d'écrire '%s'."
 
 #: eeschema/remote_symbol_import_utils.cpp:132
 msgid "Destination directory is not configured."
@@ -21222,17 +21217,13 @@ msgstr "Ajuster le Lien du bloc de Conception du Groupe"
 
 #: eeschema/sch_design_block_utils.cpp:518
 #: pcbnew/pcb_design_block_utils.cpp:544
-#, fuzzy
 msgid "The selection contains more than one group linked to this design block."
-msgstr ""
-"%d élément(s) sélectionné(s) ignoré(s) qui ne sont pas des groupes liés à un "
-"bloc de conception."
+msgstr "La sélection contient plus d'un groupe lié à ce bloc de conception."
 
 #: eeschema/sch_design_block_utils.cpp:659
 #: pcbnew/pcb_design_block_utils.cpp:634
-#, fuzzy
 msgid "Update Design Block Group"
-msgstr "Mettre à Jour le Bloc de Conception à partir du PCB"
+msgstr "Mettre à Jour le Groupe de Bloc de Conception"
 
 #: eeschema/sch_edit_frame.cpp:185
 #: resources/linux/metainfo/org.kicad.kicad.metainfo.xml.in:57
@@ -21775,7 +21766,7 @@ msgid ""
 "Net %s references unknown net element %s. The net was not properly loaded "
 "and may require manual fixing."
 msgstr ""
-"Net %s référence un élément  inconnu %s. Le net n’a pas été correctement "
+"Net %s référence un élément inconnu %s. Le net n’a pas été correctement "
 "chargé et peut nécessiter une correction manuelle."
 
 #: eeschema/sch_io/cadstar/cadstar_sch_archive_loader.cpp:2534
@@ -21890,7 +21881,7 @@ msgid ""
 "Error parsing Eagle file. Could not find '%s' instance but it is referenced "
 "in the schematic."
 msgstr ""
-"Erreur d’analyse du fichier Eagle.  Impossible de trouver l’instance '%s' "
+"Erreur d’analyse du fichier Eagle. Impossible de trouver l’instance '%s' "
 "mais elle est référencée dans le schéma."
 
 #: eeschema/sch_io/eagle/sch_io_eagle.cpp:1956
@@ -21904,7 +21895,7 @@ msgstr "Fichier schématique Eagle XML"
 
 #: eeschema/sch_io/eagle/sch_io_eagle.h:94
 msgid "Eagle XML library files"
-msgstr "Eagle fichiers librairie  XML"
+msgstr "Eagle fichiers librairie XML"
 
 #: eeschema/sch_io/easyeda/sch_io_easyeda.cpp:148
 #: eeschema/sch_io/easyeda/sch_io_easyeda.cpp:325
@@ -22008,9 +21999,9 @@ msgid "Error retrieving data from HTTP library %s: %s"
 msgstr "Erreur en récupération des données de la librairie HTTP %s : %s"
 
 #: eeschema/sch_io/http_lib/sch_io_http_lib.cpp:518
-#, fuzzy, c-format
+#, c-format
 msgid "Error retrieving part %s from HTTP library: %s"
-msgstr "Erreur en récupération des données de la librairie HTTP %s : %s"
+msgstr "Erreur en récupération du composant %s de la librairie HTTP: %s"
 
 #: eeschema/sch_io/http_lib/sch_io_http_lib.cpp:593
 #, c-format
@@ -22102,7 +22093,7 @@ msgstr "Fin de fichier inattendue"
 
 #: eeschema/sch_io/kicad_legacy/sch_io_kicad_legacy.cpp:1081
 msgid "expected 'Italics' or '~'"
-msgstr "attendu  'Italics' ou  '~'"
+msgstr "attendu 'Italics' ou '~'"
 
 #: eeschema/sch_io/kicad_legacy/sch_io_kicad_legacy.cpp:1347
 msgid "symbol field text attributes must be 3 characters wide"
@@ -22415,9 +22406,9 @@ msgid "Invalid library ID"
 msgstr "ID de librairie invalide"
 
 #: eeschema/sch_io/ltspice/ltspice_schematic.cpp:132
-#, fuzzy, c-format
+#, c-format
 msgid "Missing '%s' schematic file"
-msgstr "Fichiers schématiques Ltspice"
+msgstr "Fichier de schématique '%s' manquant"
 
 #: eeschema/sch_io/ltspice/ltspice_schematic.cpp:369
 #, c-format
@@ -22478,14 +22469,15 @@ msgid "Expecting CELL or BLOCK"
 msgstr "Attendu CELL or BLOCK"
 
 #: eeschema/sch_io/ltspice/ltspice_schematic.cpp:999
-#, fuzzy, c-format
+#, c-format
 msgid "Missing symbol file '%s.asy', referenced from '%s' at line %d"
-msgstr "Champ de symbole manquant '%s' dans l'empreinte"
+msgstr ""
+"Fichier de symbole '%s.asy' manquant, référencé depuis '%s' à la ligne %d"
 
 #: eeschema/sch_io/ltspice/ltspice_schematic.cpp:1004
-#, fuzzy, c-format
+#, c-format
 msgid "Unable to read '%s'"
-msgstr "Impossible de lire le fichier '%s'"
+msgstr "Impossible de lire '%s'"
 
 #: eeschema/sch_io/ltspice/sch_io_ltspice.cpp:129
 #, c-format
@@ -22831,7 +22823,7 @@ msgid ""
 "Schematic symbol reference '%s' library identifier is not valid. Unable to "
 "link library symbol."
 msgstr ""
-"L’identifiant de référence de librairie '%s' du symbole n’est pas valide.  "
+"L’identifiant de référence de librairie '%s' du symbole n’est pas valide. "
 "Impossible de lier le symbole de librairie."
 
 #: eeschema/sch_screen.cpp:785
@@ -22846,7 +22838,7 @@ msgstr ""
 #: eeschema/sch_screen.cpp:810
 #, c-format
 msgid "I/O error %s resolving library symbol %s"
-msgstr "Erreur I/O  %s en résolvant le symbole de librairie %s"
+msgstr "Erreur I/O %s en résolvant le symbole de librairie %s"
 
 #: eeschema/sch_screen.cpp:830
 #, c-format
@@ -23509,9 +23501,9 @@ msgid ""
 msgstr ""
 "<table>\n"
 "    <tr>\n"
-"        <th>Markup</th>\n"
+"        <th>Balisage</th>\n"
 "        <th></th>\n"
-"        <th>Result</th>\n"
+"        <th>Résultat</th>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>^{superscript}</samp></td>\n"
@@ -23543,9 +23535,9 @@ msgstr ""
 "        <td> &nbsp;<br><samp>~{overbar}</samp><br> &nbsp;<br><samp>~{CLK}</"
 "samp></td>\n"
 "        <td></td>\n"
-"        <td> <samp><u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u></"
-"samp><br> <samp>overbar</samp><br> <samp><u>&nbsp;&nbsp;&nbsp;</u></"
-"samp><br> <samp>CLK</samp></td>\n"
+"        <td> <samp><u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u></samp>"
+"<br> <samp>overbar</samp><br> <samp><u>&nbsp;&nbsp;&nbsp;</u></samp><br> "
+"<samp>CLK</samp></td>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td></td>\n"
@@ -23566,7 +23558,7 @@ msgstr ""
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>${refdes:field}</samp></td>\n"
 "        <td></td>\n"
-"        <td>&nbsp;<br><samp><i>field_value</i> of symbol <i>refdes</i></"
+"        <td>&nbsp;<br><samp><i>field_value</i> du symbole <i>refdes</i></"
 "samp></td>\n"
 "    </tr>\n"
 "    <tr>\n"
@@ -23578,19 +23570,19 @@ msgstr ""
 "        <td><br></td>\n"
 "    </tr>\n"
 "    <tr>\n"
-"        <td>&nbsp;<br><samp>${ROW}</samp> (in tables)</td>\n"
+"        <td>&nbsp;<br><samp>${ROW}</samp> (dans les tables)</td>\n"
 "        <td></td>\n"
-"        <td>&nbsp;<br><samp>0, 1, 2...</samp> (0-based)</td>\n"
+"        <td>&nbsp;<br><samp>0, 1, 2...</samp> (à partir de 0)</td>\n"
 "    </tr>\n"
 "    <tr>\n"
-"        <td>&nbsp;<br><samp>${COL}</samp> (in tables)</td>\n"
+"        <td>&nbsp;<br><samp>${COL}</samp> (dans les tables)</td>\n"
 "        <td></td>\n"
-"        <td>&nbsp;<br><samp>0, 1, 2...</samp> (0-based)</td>\n"
+"        <td>&nbsp;<br><samp>0, 1, 2...</samp> (à partir de 0)</td>\n"
 "    </tr>\n"
 "    <tr>\n"
-"        <td>&nbsp;<br><samp>${ADDR}</samp> (in tables)</td>\n"
+"        <td>&nbsp;<br><samp>${ADDR}</samp> (dans les tables)</td>\n"
 "        <td></td>\n"
-"        <td>&nbsp;<br><samp>A0, B1, C2...</samp> (0-based)</td>\n"
+"        <td>&nbsp;<br><samp>A0, B1, C2...</samp> (à partir de 0)</td>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td><br></td>\n"
@@ -23608,13 +23600,13 @@ msgstr ""
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>@{${ROW} + 1}</samp></td>\n"
 "        <td></td>\n"
-"        <td>&nbsp;<br><samp>4</samp> (when ROW=3)</td>\n"
+"        <td>&nbsp;<br><samp>4</samp> (si ROW=3)</td>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td><br></td>\n"
 "    </tr>\n"
 "    <tr>\n"
-"        <th>String Comparison & Conditional Text</th>\n"
+"        <th>Comparaison de chaînes et texte conditionnel</th>\n"
 "        <th></th>\n"
 "        <th></th>\n"
 "    </tr>\n"
@@ -23629,47 +23621,49 @@ msgstr ""
 "        <td>&nbsp;<br><samp>1</samp></td>\n"
 "    </tr>\n"
 "    <tr>\n"
-"        <td>&nbsp;<br><samp>@{if(condition, true_val, false_val)}</samp></"
-"td>\n"
+"        <td>&nbsp;<br><samp>@{if(condition, true_val, false_val)}</samp></td>"
+"\n"
 "        <td></td>\n"
-"        <td>&nbsp;<br><samp>Conditional text display</samp></td>\n"
+"        <td>&nbsp;<br><samp>Affichage de texte conditionnel</samp></td>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>@{if(\"${LAYER}\" == \"F.Cu\", \"TOP\", "
 "\"BOTTOM\")}</samp></td>\n"
 "        <td></td>\n"
-"        <td>&nbsp;<br><samp>TOP</samp> (on front layer) or <samp>BOTTOM</"
-"samp></td>\n"
+"        <td>&nbsp;<br><samp>TOP</samp> (sur la couche dessus) ou <samp>"
+"BOTTOM</samp></td>\n"
 "    </tr>\n"
 "    <tr>\n"
-"        <td>&nbsp;<br><samp>@{if(${ROW} > 5, \"High\", \"Low\")}</samp></"
-"td>\n"
+"        <td>&nbsp;<br><samp>@{if(${ROW} > 5, \"High\", \"Low\")}</samp></td>"
+"\n"
 "        <td></td>\n"
-"        <td>&nbsp;<br><samp>Numeric comparisons work too</samp></td>\n"
+"        <td>&nbsp;<br><samp>Les comparaisons numériques fonctionnent aussi</"
+"samp></td>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td><br></td>\n"
 "    </tr>\n"
 "    <tr>\n"
-"        <th>Symbol Pin Functions</th>\n"
+"        <th>Fonctions de pins de symbole</th>\n"
 "        <th></th>\n"
 "        <th></th>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>${refdes:REFERENCE(pin)}</samp></td>\n"
 "        <td></td>\n"
-"        <td>&nbsp;<br><samp>Full reference with unit for pin</samp></td>\n"
+"        <td>&nbsp;<br><samp>Référence complète avec l'unité de la pin</samp>"
+"</td>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>${J1:REFERENCE(3)}</samp></td>\n"
 "        <td></td>\n"
-"        <td>&nbsp;<br><samp>J1B</samp> (for multi-unit symbol)</td>\n"
+"        <td>&nbsp;<br><samp>J1B</samp> (pour un symbole multi-unités)</td>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>${refdes:SHORT_REFERENCE(pin)}</samp></td>\n"
 "        <td></td>\n"
-"        <td>&nbsp;<br><samp>Reference without unit letter for pin</samp></"
-"td>\n"
+"        <td>&nbsp;<br><samp>Référence sans la lettre d'unité de la pin</samp>"
+"</td>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>${J1:SHORT_REFERENCE(3)}</samp></td>\n"
@@ -23679,17 +23673,17 @@ msgstr ""
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>${refdes:UNIT(pin)}</samp></td>\n"
 "        <td></td>\n"
-"        <td>&nbsp;<br><samp>Unit letter only for pin</samp></td>\n"
+"        <td>&nbsp;<br><samp>Lettre d'unité seule de la pin</samp></td>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>${J1:UNIT(3)}</samp></td>\n"
 "        <td></td>\n"
-"        <td>&nbsp;<br><samp>B</samp> (unit letter for pin 3)</td>\n"
+"        <td>&nbsp;<br><samp>B</samp> (lettre d'unité de la pin 3)</td>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>${refdes:NET_NAME(pin)}</samp></td>\n"
 "        <td></td>\n"
-"        <td>&nbsp;<br><samp>Net name connected to pin</samp></td>\n"
+"        <td>&nbsp;<br><samp>Nom du net connecté à la pin</samp></td>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>${R1:NET_NAME(1)}</samp></td>\n"
@@ -23699,18 +23693,20 @@ msgstr ""
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>${refdes:PIN_NAME(pin)}</samp></td>\n"
 "        <td></td>\n"
-"        <td>&nbsp;<br><samp>Pin name or selected alternate</samp></td>\n"
+"        <td>&nbsp;<br><samp>Nom de la pin ou de l'alternative sélectionnée</"
+"samp></td>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>${U1:PIN_NAME(5)}</samp></td>\n"
 "        <td></td>\n"
-"        <td>&nbsp;<br><samp>USART1_TX</samp> (alternate) or <samp>PA9</samp> "
-"(base)</td>\n"
+"        <td>&nbsp;<br><samp>USART1_TX</samp> (alternative) ou <samp>PA9</"
+"samp> (base)</td>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>${refdes:PIN_BASE_NAME(pin)}</samp></td>\n"
 "        <td></td>\n"
-"        <td>&nbsp;<br><samp>Base pin name (ignoring alternates)</samp></td>\n"
+"        <td>&nbsp;<br><samp>Nom de base de la pin (alternatives ignorées)</"
+"samp></td>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>${U1:PIN_BASE_NAME(5)}</samp></td>\n"
@@ -23720,8 +23716,8 @@ msgstr ""
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>${refdes:PIN_ALT_LIST(pin)}</samp></td>\n"
 "        <td></td>\n"
-"        <td>&nbsp;<br><samp>All alternate pin functions (excludes base "
-"name)</samp></td>\n"
+"        <td>&nbsp;<br><samp>Toutes les fonctions de pin alternatives (nom de "
+"base exclu)</samp></td>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>${U1:PIN_ALT_LIST(5)}</samp></td>\n"
@@ -23731,17 +23727,18 @@ msgstr ""
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>${refdes:SHORT_NET_NAME(pin)}</samp></td>\n"
 "        <td></td>\n"
-"        <td>&nbsp;<br><samp>Short net name or NC if unconnected</samp></td>\n"
+"        <td>&nbsp;<br><samp>Nom court du net ou NC si non connectée</samp></"
+"td>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>${J1:SHORT_NET_NAME(3)}</samp></td>\n"
 "        <td></td>\n"
-"        <td>&nbsp;<br><samp>GND</samp> or <samp>NC</samp></td>\n"
+"        <td>&nbsp;<br><samp>GND</samp> ou <samp>NC</samp></td>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>${refdes:NET_CLASS(pin)}</samp></td>\n"
 "        <td></td>\n"
-"        <td>&nbsp;<br><samp>Net class for pin</samp></td>\n"
+"        <td>&nbsp;<br><samp>Netclasse de la pin</samp></td>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>${J1:NET_CLASS(1)}</samp></td>\n"
@@ -23752,14 +23749,14 @@ msgstr ""
 "        <td><br></td>\n"
 "    </tr>\n"
 "    <tr>\n"
-"        <th>Escape Sequences</th>\n"
+"        <th>Séquences d'échappement</th>\n"
 "        <th></th>\n"
 "        <th></th>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>\\${LITERAL}</samp></td>\n"
 "        <td></td>\n"
-"        <td>&nbsp;<br><samp>${LITERAL}</samp> (not expanded)</td>\n"
+"        <td>&nbsp;<br><samp>${LITERAL}</samp> (non développée)</td>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>Price: \\$25.00</samp></td>\n"
@@ -23769,53 +23766,56 @@ msgstr ""
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>\\@{x+y}</samp></td>\n"
 "        <td></td>\n"
-"        <td>&nbsp;<br><samp>@{x+y}</samp> (not evaluated)</td>\n"
+"        <td>&nbsp;<br><samp>@{x+y}</samp> (non évaluée)</td>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td><br></td>\n"
 "    </tr>\n"
 "    <tr>\n"
-"        <th>Nested Variables</th>\n"
+"        <th>Variables imbriquées</th>\n"
 "        <th></th>\n"
 "        <th></th>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>${J1:REFERENCE(@{${ROW}+2})}</samp></td>\n"
 "        <td></td>\n"
-"        <td>&nbsp;<br><samp>J1B</samp> (when ROW=0, pin 2 in unit B)</td>\n"
+"        <td>&nbsp;<br><samp>J1B</samp> (si ROW=0, pin 2 dans l'unité B)</td>"
+"\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>${J1:NET_NAME(${COL})}</samp></td>\n"
 "        <td></td>\n"
-"        <td>&nbsp;<br><samp>Dynamic net lookup in tables</samp></td>\n"
+"        <td>&nbsp;<br><samp>Recherche dynamique de net dans les tables</samp>"
+"</td>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td><br></td>\n"
 "    </tr>\n"
 "    <tr>\n"
-"        <th>Table Cell References</th>\n"
+"        <th>Références de cellules de table</th>\n"
 "        <th></th>\n"
 "        <th></th>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>${CELL(\"A0\")}</samp></td>\n"
 "        <td></td>\n"
-"        <td>&nbsp;<br><samp>Evaluated value from cell A0</samp></td>\n"
+"        <td>&nbsp;<br><samp>Valeur évaluée de la cellule A0</samp></td>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>${CELL(0, 1)}</samp></td>\n"
 "        <td></td>\n"
-"        <td>&nbsp;<br><samp>Value from row 0, column 1</samp></td>\n"
+"        <td>&nbsp;<br><samp>Valeur de la ligne 0, colonne 1</samp></td>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>${CELL(${ADDR})}</samp></td>\n"
 "        <td></td>\n"
-"        <td>&nbsp;<br><samp>Dynamic cell reference</samp></td>\n"
+"        <td>&nbsp;<br><samp>Référence de cellule dynamique</samp></td>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>${CELL(${ROW}-1, ${COL})}</samp></td>\n"
 "        <td></td>\n"
-"        <td>&nbsp;<br><samp>Value from cell above (if ROW > 0)</samp></td>\n"
+"        <td>&nbsp;<br><samp>Valeur de la cellule au-dessus (si ROW > 0)</"
+"samp></td>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td><br></td>\n"
@@ -23824,15 +23824,16 @@ msgstr ""
 "        <td><br></td>\n"
 "    </tr>\n"
 "    <tr>\n"
-"        <th>Bus Definition</th>\n"
-"        <th>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"
-"</th>\n"
-"        <th>Resultant Nets</th>\n"
+"        <th>Définition de bus</th>\n"
+"        <th>"
+"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</"
+"th>\n"
+"        <th>Nets résultants</th>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>prefix[m..n]</samp></td>\n"
 "        <td></td>\n"
-"        <td>&nbsp;<br><samp>prefixm to prefixn</samp></td>\n"
+"        <td>&nbsp;<br><samp>prefixm à prefixn</samp></td>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>D[0..7]</samp></td>\n"
@@ -23887,26 +23888,29 @@ msgstr ""
 "</table>\n"
 "<p></p>\n"
 "<p></p>\n"
-"<i>Note that markup has precedence over bus definitions.</i>\n"
+"<i>Notez que le balisage a priorité sur les définitions de bus.</i>\n"
 "<p></p>\n"
-"<p><b>Pin Functions:</b> Automatically find the correct unit placement. For "
-"multi-unit symbols, functions like <samp>NET_NAME(pin)</samp> work even if "
-"the pin is in a different unit than the one on the current sheet.</p>\n"
-"<p><b>Table Cell References:</b> The <samp>CELL()</samp> function works only "
-"in table cells. Use <samp>${CELL(\"A0\")}</samp> or <samp>${CELL(row, col)}</"
-"samp> to reference other cells in the same table. Row and column numbers are "
-"0-based (A0 is the first row, first column). CELL returns the evaluated/"
-"displayed value, not the raw cell text.</p>\n"
-"<p><b>Nested Variables:</b> Variables can contain other variables. Inner "
-"variables are expanded first. Maximum nesting depth: 6 levels.</p>\n"
-"<p><b>Error Messages:</b></p>\n"
+"<p><b>Fonctions de pins:</b> trouvent automatiquement l'unité placée "
+"correspondante. Pour les symboles multi-unités, les fonctions comme <samp>"
+"NET_NAME(pin)</samp> fonctionnent même si la pin se trouve dans une autre "
+"unité que celle de la feuille courante.</p>\n"
+"<p><b>Références de cellules de table:</b> la fonction <samp>CELL()</samp> "
+"ne fonctionne que dans les cellules de table. Utilisez <samp>${CELL(\"A0\")}"
+"</samp> ou <samp>${CELL(row, col)}</samp> pour faire référence à d'autres "
+"cellules de la même table. Les numéros de ligne et de colonne commencent à 0 "
+"(A0 est la première ligne, première colonne). CELL renvoie la valeur évaluée/"
+"affichée, et non le texte brut de la cellule.</p>\n"
+"<p><b>Variables imbriquées:</b> les variables peuvent contenir d'autres "
+"variables. Les variables internes sont développées en premier. Profondeur "
+"d'imbrication maximale: 6 niveaux.</p>\n"
+"<p><b>Messages d'erreur:</b></p>\n"
 "<ul>\n"
-"<li><samp>&lt;UNRESOLVED: token&gt;</samp> - Variable or function cannot be "
-"resolved</li>\n"
-"<li><samp>&lt;Unit X not placed&gt;</samp> - Pin is in a unit not placed on "
-"any sheet</li>\n"
-"<li><samp>&lt;Unresolved: Cell X not found&gt;</samp> - Cell address is out "
-"of table bounds</li>\n"
+"<li><samp>&lt;UNRESOLVED: token&gt;</samp> - La variable ou la fonction ne "
+"peut pas être résolue</li>\n"
+"<li><samp>&lt;Unit X not placed&gt;</samp> - La pin est dans une unité qui "
+"n'est placée sur aucune feuille</li>\n"
+"<li><samp>&lt;Unresolved: Cell X not found&gt;</samp> - L'adresse de la "
+"cellule est hors des limites de la table</li>\n"
 "</ul>\n"
 "\n"
 
@@ -23946,12 +23950,12 @@ msgstr "Marge en Base"
 #: eeschema/sch_validators.cpp:59
 msgid "Signal name contains '{' and '}' but is not a valid bus name"
 msgstr ""
-"Le nom du signal contient  '{' ou '}' mais n’est pas un nom de bus valide"
+"Le nom du signal contient '{' ou '}' mais n’est pas un nom de bus valide"
 
 #: eeschema/sch_validators.cpp:64
 msgid "Signal name contains '[' or ']' but is not a valid bus name."
 msgstr ""
-"Le nom du signal contient  '[' ou ']' mais n’est pas un nom de bus valide."
+"Le nom du signal contient '[' ou ']' mais n’est pas un nom de bus valide."
 
 #: eeschema/schematic.cpp:2035
 msgid "Schematic Cleanup"
@@ -23976,9 +23980,8 @@ msgid ""
 "remapped before it can be imported into the current project."
 msgstr ""
 "La schématique '%s' n'a pas été remappée à la table des librairies de "
-"symboles.\n"
-"Le projet auquel cette schématique appartient doit d'abord être remappé "
-"avant qu'il puisse être importé dans le projet en cours."
+"symboles. Le projet auquel cette schématique appartient doit d'abord être "
+"remappé avant qu'il puisse être importé dans le projet en cours."
 
 #: eeschema/sheet.cpp:197
 #, c-format
@@ -24141,9 +24144,9 @@ msgid ""
 "Do you wish to continue?"
 msgstr ""
 "Un nom de librairie dupliqué qui fait référence à une librairie différente "
-"existe dans la table de bibliothèque actuelle.\n"
-"Ce conflit ne peut pas être résolu et peut entraîner des liens  de symboles "
-"incorrects pour le schéma annexé. \n"
+"existe dans la table de bibliothèque actuelle. Ce conflit ne peut pas être "
+"résolu et peut entraîner des liens de symboles incorrects pour le schéma "
+"annexé.\n"
 "\n"
 "Voulez-vous continuer?"
 
@@ -24175,7 +24178,8 @@ msgstr ""
 "fichiers insensibles\n"
 "à la casse.  Cela posera des problèmes si vous copiez ce projet vers système "
 "d'exploitation\n"
-"qui utilise des noms de fichiers insensibles à la casse.\n"
+"qui utilise des noms de fichiers\n"
+"insensibles à la casse.\n"
 "\n"
 "Voulez-vous continuer?"
 
@@ -24961,7 +24965,7 @@ msgstr ""
 #: eeschema/sim/sim_library_ibis.cpp:39 eeschema/sim/sim_model_ibis.cpp:81
 #, c-format
 msgid "Invalid IBIS file '%s'"
-msgstr "Fichier  IBIS non valide '%s'"
+msgstr "Fichier IBIS non valide '%s'"
 
 #: eeschema/sim/sim_model.cpp:416
 #, c-format
@@ -25161,7 +25165,7 @@ msgid ""
 "You must run a TRAN simulation first; its results will be used for the fast "
 "Fourier transform."
 msgstr ""
-"Vous devez d'abord effectuer une simulation TRAN,; ses résultats seront "
+"Vous devez d'abord effectuer une simulation TRAN; ses résultats seront "
 "utilisés pour la transformée de Fourier rapide."
 
 #: eeschema/sim/simulator_frame.cpp:512
@@ -25529,7 +25533,7 @@ msgid ""
 "%s%s at location <b>(%s, %s)</b> in %s body style."
 msgstr ""
 "<b>Pin dupliquée %s</b> %s en position <b>(%s, %s)</b> en conflit avec pin "
-"%s%s en position <b>(%s, %s)</b>  dans corps alternatif %s."
+"%s%s en position <b>(%s, %s)</b> dans corps alternatif %s."
 
 #: eeschema/symbol_checker.cpp:138
 #, c-format
@@ -25604,7 +25608,7 @@ msgid ""
 "Info: <b>Hidden power pin %s</b> %s at location <b>(%s, %s)</b> in %s body "
 "style."
 msgstr ""
-"Info: <b>Pin power invisible '%s' </b>%s en position <b>(%s, %s)</b> dans "
+"Info: <b>Pin power invisible '%s'</b> %s en position <b>(%s, %s)</b> dans "
 "style de corps %s."
 
 #: eeschema/symbol_checker.cpp:318
@@ -25613,20 +25617,20 @@ msgid ""
 "Info: <b>Hidden power pin %s</b> %s at location <b>(%s, %s)</b> in unit %c "
 "of %s body style."
 msgstr ""
-"Info: <b>Pin power invisible '%s' </b>%s en position <b>(%s, %s)</b> dans "
+"Info: <b>Pin power invisible '%s'</b> %s en position <b>(%s, %s)</b> dans "
 "unité %c de style de corps %s."
 
 #: eeschema/symbol_checker.cpp:332
 #, c-format
 msgid "Info: <b>Hidden power pin %s</b> %s at location <b>(%s, %s)</b>."
-msgstr "Info: <b>Pin power invisible '%s' </b>%s en position <b>(%s, %s)</b>."
+msgstr "Info: <b>Pin power invisible '%s'</b> %s en position <b>(%s, %s)</b>."
 
 #: eeschema/symbol_checker.cpp:341
 #, c-format
 msgid ""
 "Info: <b>Hidden power pin %s</b> %s at location <b>(%s, %s)</b> in unit %c."
 msgstr ""
-"Info: <b>Pin power invisible '%s' </b>%s en position <b>(%s, %s)</b> dans "
+"Info: <b>Pin power invisible '%s'</b> %s en position <b>(%s, %s)</b> dans "
 "unité %c."
 
 #: eeschema/symbol_checker.cpp:352
@@ -25640,8 +25644,8 @@ msgstr ""
 #, c-format
 msgid "<b>Off grid pin %s</b> %s at location <b>(%s, %s)</b> of %s body style."
 msgstr ""
-"<b>Pin %s hors grille </b> (%s) en position <b>(%s, %s)</b> de style de "
-"corps %s."
+"<b>Pin %s hors grille</b> (%s) en position <b>(%s, %s)</b> de style de corps "
+"%s."
 
 #: eeschema/symbol_checker.cpp:377
 #, c-format
@@ -25649,19 +25653,19 @@ msgid ""
 "<b>Off grid pin %s</b> %s at location <b>(%s, %s)</b> in unit %c of %s body "
 "style."
 msgstr ""
-"<b>Pin %s hors grille </b> (%s) en position <b>(%s, %s)</b> dans unité %c du "
+"<b>Pin %s hors grille</b> (%s) en position <b>(%s, %s)</b> dans unité %c du "
 "style de corps %s."
 
 #: eeschema/symbol_checker.cpp:391
 #, c-format
 msgid "<b>Off grid pin %s</b> %s at location <b>(%s, %s)</b>."
-msgstr "<b>Pin %s hors grille </b> '%s' en position <b>(%s, %s)</b>."
+msgstr "<b>Pin %s hors grille</b> '%s' en position <b>(%s, %s)</b>."
 
 #: eeschema/symbol_checker.cpp:399
 #, c-format
 msgid "<b>Off grid pin %s</b> %s at location <b>(%s, %s)</b> in unit %c."
 msgstr ""
-"<b>Pin %s hors grille </b> '%s' en position <b>(%s, %s)</b> dans symbole %c."
+"<b>Pin %s hors grille</b> '%s' en position <b>(%s, %s)</b> dans symbole %c."
 
 #: eeschema/symbol_checker.cpp:441
 #, c-format
@@ -25685,8 +25689,8 @@ msgid ""
 "Not all symbol libraries could be loaded.  Use the Manage Symbol\n"
 "Libraries dialog to adjust paths and add or remove libraries."
 msgstr ""
-"Toutes les bibliothèques n'ont pas pu pas être chargées.\n"
-"Utilisez le dialogue Gérer les librairies de symboles \n"
+"Toutes les bibliothèques n'ont pas pu être chargées. Utilisez le dialogue "
+"Gérer les librairies de symboles\n"
 "pour ajuster les chemins et ajouter ou supprimer les bibliothèques."
 
 #: eeschema/symbol_editor/menubar_symbol_editor.cpp:70
@@ -25811,7 +25815,7 @@ msgstr "Le fichier librairie n'a pas pu être ouvert."
 #: eeschema/symbol_editor/symbol_edit_frame.cpp:1438
 #, c-format
 msgid "Loading library '%s'..."
-msgstr "Chargement librairie  '%s'..."
+msgstr "Chargement librairie '%s'..."
 
 #: eeschema/symbol_editor/symbol_edit_frame.cpp:1522
 #, c-format
@@ -25904,7 +25908,7 @@ msgstr "Créer symbole en librairie:"
 #: eeschema/tools/symbol_editor_control.cpp:584
 #, c-format
 msgid "Symbol '%s' already exists in library '%s'."
-msgstr "Le symbole '%s' existe déjà  en librairie '%s'."
+msgstr "Le symbole '%s' existe déjà en librairie '%s'."
 
 #: eeschema/symbol_editor/symbol_editor.cpp:785
 msgid "Save Symbol As"
@@ -25990,7 +25994,7 @@ msgstr ""
 #: eeschema/symbol_editor/symbol_editor.cpp:1162
 #, c-format
 msgid "Symbol %s already exists in library '%s'."
-msgstr "Le symbole %s existe déjà  en librairie '%s'."
+msgstr "Le symbole %s existe déjà en librairie '%s'."
 
 #: eeschema/symbol_editor/symbol_editor.cpp:1177
 #, c-format
@@ -26093,7 +26097,7 @@ msgstr "Importer Symbole"
 
 #: eeschema/symbol_editor/symbol_editor_import_export.cpp:47
 msgid "Import symbol to library:"
-msgstr "Importer  symbole dans librairie :"
+msgstr "Importer symbole dans librairie :"
 
 #: eeschema/symbol_editor/symbol_editor_import_export.cpp:95
 #: pcbnew/load_select_footprint.cpp:361
@@ -26243,7 +26247,7 @@ msgstr "Sélectionner la variante actuelle à afficher et à modifier."
 
 #: eeschema/toolbars_sch_editor.cpp:305
 msgid "Add New Design Variant..."
-msgstr "Ajout  Nouvelle Variante de Conception..."
+msgstr "Ajout Nouvelle Variante de Conception..."
 
 #: eeschema/toolbars_sch_editor.cpp:388
 msgid "New Design Variant"
@@ -26317,7 +26321,7 @@ msgstr "Les empreintes '%s' et '%s' sont liées au même symbole."
 #: eeschema/tools/backannotate.cpp:443
 #, c-format
 msgid "Cannot find symbol for footprint '%s'."
-msgstr "Impossible de trouver un symbole pour l'empreinte  '%s'."
+msgstr "Impossible de trouver un symbole pour l'empreinte '%s'."
 
 #: eeschema/tools/backannotate.cpp:472
 #, c-format
@@ -26573,7 +26577,7 @@ msgstr "Effacer Bloc de Conception"
 
 #: eeschema/tools/sch_actions.cpp:166 pcbnew/tools/pcb_actions.cpp:542
 msgid "Remove the selected design block from its library"
-msgstr "Supprimer le bloc de conception sélectionné de sa  librairie"
+msgstr "Supprimer le bloc de conception sélectionné de sa librairie"
 
 #: eeschema/tools/sch_actions.cpp:172 eeschema/tools/sch_actions.cpp:833
 #: pcbnew/tools/pcb_actions.cpp:548 pcbnew/tools/pcb_actions.cpp:852
@@ -26643,7 +26647,7 @@ msgstr "Supprimer Symbole"
 
 #: eeschema/tools/sch_actions.cpp:238
 msgid "Remove the selected symbol from its library"
-msgstr "Supprimer le symbole sélectionné de sa  librairie"
+msgstr "Supprimer le symbole sélectionné de sa librairie"
 
 #: eeschema/tools/sch_actions.cpp:256
 msgid "Paste Symbol"
@@ -26986,7 +26990,7 @@ msgstr "Tracer Courbe de Bezier"
 
 #: eeschema/tools/sch_actions.cpp:721
 msgid "Place Images"
-msgstr "Place Images"
+msgstr "Placer Images"
 
 #: eeschema/tools/sch_actions.cpp:730 pcbnew/tools/pcb_actions.cpp:346
 msgid "Draw Rule Areas"
@@ -27226,7 +27230,7 @@ msgstr "Table des Pins..."
 
 #: eeschema/tools/sch_actions.cpp:996
 msgid "Displays pin table for bulk editing of pins"
-msgstr "Affiche la table des pins  pour la modification en bloc des pins"
+msgstr "Affiche la table des pins pour la modification en bloc des pins"
 
 #: eeschema/tools/sch_actions.cpp:1002
 msgid "Convert Stacked Pins"
@@ -27353,7 +27357,7 @@ msgstr "Importer Attribution Empreintes..."
 msgid ""
 "Import symbol footprint assignments from .cmp file created by board editor"
 msgstr ""
-"Importation du fichier .cmp  d'association composants/empreinte créé par "
+"Importation du fichier .cmp d'association composants/empreinte créé par "
 "l'éditeur de PCB"
 
 #: eeschema/tools/sch_actions.cpp:1145
@@ -27453,7 +27457,7 @@ msgstr "Importer Schématique Non-KiCad..."
 msgid ""
 "Replace current schematic sheet with one imported from another application"
 msgstr ""
-"Remplacer le contenu de la feuille courante par une schématique  provenant "
+"Remplacer le contenu de la feuille courante par une schématique provenant "
 "d’autres applications"
 
 #: eeschema/tools/sch_actions.cpp:1225
@@ -27596,7 +27600,7 @@ msgstr "Afficher indicateurs pour pins avec modes alternatifs"
 #: eeschema/tools/sch_actions.cpp:1344 eeschema/tools/sch_actions.cpp:1353
 #: eeschema/tools/sch_actions.cpp:1362 eeschema/tools/sch_actions.cpp:1372
 msgid "Line Mode for Wires and Buses"
-msgstr "Mode de Ligne pour  Fils et Bus"
+msgstr "Mode de Ligne pour Fils et Bus"
 
 #: eeschema/tools/sch_actions.cpp:1345 pcbnew/tools/pcb_actions.cpp:1505
 msgid "Draw and drag at any angle"
@@ -27666,7 +27670,7 @@ msgstr "Quitter sous-feuille"
 
 #: eeschema/tools/sch_actions.cpp:1424
 msgid "Display the parent sheet in the schematic editor"
-msgstr "Afficher la feuille parente dans la fenêtre  de l'éditeur de schéma"
+msgstr "Afficher la feuille parente dans la fenêtre de l'éditeur de schéma"
 
 #: eeschema/tools/sch_actions.cpp:1431
 msgid "Navigate Up"
@@ -28077,7 +28081,7 @@ msgstr "Impossible de charger l’image depuis '%s'."
 
 #: eeschema/tools/sch_drawing_tools.cpp:1353 pcbnew/tools/drawing_tool.cpp:818
 msgid "Place Image"
-msgstr "Place Image"
+msgstr "Placer Image"
 
 #: eeschema/tools/sch_drawing_tools.cpp:1451
 #: eeschema/tools/symbol_editor_drawing_tools.cpp:708
@@ -28387,7 +28391,7 @@ msgstr ""
 #: eeschema/tools/sch_editor_control.cpp:1069
 msgid "Error: duplicate sub-sheet names found in current sheet."
 msgstr ""
-"Erreur :  noms de sous-feuilles dupliqués trouvés dans la feuille courante."
+"Erreur : noms de sous-feuilles dupliqués trouvés dans la feuille courante."
 
 #: eeschema/tools/sch_editor_control.cpp:1176
 msgid "No nets selected."
@@ -28498,7 +28502,7 @@ msgstr "Résumé"
 
 #: eeschema/tools/sch_inspection_tool.cpp:354
 msgid "Schematic vs library diff for:"
-msgstr "Schématique  / librairie diffère pour:"
+msgstr "Schématique / librairie diffère pour:"
 
 #: eeschema/tools/sch_inspection_tool.cpp:356
 #: pcbnew/dialogs/dialog_footprint_associations.cpp:48
@@ -28678,7 +28682,7 @@ msgstr "Exporter la Vue en PNG"
 #: eeschema/tools/symbol_editor_control.cpp:790
 #, c-format
 msgid "Can't save file '%s'."
-msgstr "Impossible de sauver le  fichier '%s'."
+msgstr "Impossible de sauver le fichier '%s'."
 
 #: eeschema/tools/symbol_editor_control.cpp:826
 msgid "SVG File Name"
@@ -29804,7 +29808,7 @@ msgstr "Chargement Fichiers"
 #: gerbview/files.cpp:328 gerbview/files.cpp:335
 #, c-format
 msgid "Loading %u/%zu %s..."
-msgstr "Chargement  %u/%zu %s..."
+msgstr "Chargement %u/%zu %s..."
 
 #: gerbview/files.cpp:461
 #, c-format
@@ -29812,9 +29816,9 @@ msgid "Zip file '%s' cannot be opened."
 msgstr "Le fichier Zip '%s' ne peut pas être ouvert."
 
 #: gerbview/files.cpp:481
-#, fuzzy, c-format
+#, c-format
 msgid "Unable to create a temporary file to unzip '%s'."
-msgstr "<b>Impossible de créer le fichier temporaire '%s'.</b>"
+msgstr "Impossible de créer un fichier temporaire pour décompresser '%s'."
 
 #: gerbview/files.cpp:510
 #, c-format
@@ -29827,9 +29831,9 @@ msgid "<b>Unable to create temporary file '%s'.</b>"
 msgstr "<b>Impossible de créer le fichier temporaire '%s'.</b>"
 
 #: gerbview/files.cpp:576
-#, fuzzy, c-format
+#, c-format
 msgid "<b>Unable to write temporary file '%s'.</b>"
-msgstr "<b>Impossible de créer le fichier temporaire '%s'.</b>"
+msgstr "<b>Impossible d'écrire le fichier temporaire '%s'.</b>"
 
 #: gerbview/files.cpp:603
 #, c-format
@@ -29839,7 +29843,7 @@ msgstr "Ignore fichier '%s' (type inconnu)."
 #: gerbview/files.cpp:637
 #, c-format
 msgid "<b>unzipped file %s read error</b>"
-msgstr "<b>fichier dézippé %s erreur de lecture </b>"
+msgstr "<b>fichier dézippé %s erreur de lecture</b>"
 
 #: gerbview/files.cpp:690
 msgid "Open Zip File"
@@ -30008,7 +30012,7 @@ msgstr "Ouvrir Fichier Job Récent"
 
 #: gerbview/menubar.cpp:139
 msgid "Open Recent Zip File"
-msgstr "Ouvrir Archive  Zip Récente"
+msgstr "Ouvrir Archive Zip Récente"
 
 #: gerbview/menubar.cpp:184
 msgid "&Units"
@@ -30046,7 +30050,7 @@ msgstr "Fichier Gerber invalide : commande d’arc G74 ou G75 manquante"
 #: gerbview/rs274x.cpp:232
 #, c-format
 msgid "RS274X: Invalid GERBER format command '%c' at line %d: '%s'"
-msgstr "RS274X:  format de commande GERBER '%c' invalide à la ligne %d: '%s'"
+msgstr "RS274X: format de commande GERBER '%c' invalide à la ligne %d: '%s'"
 
 #: gerbview/rs274x.cpp:235
 #, c-format
@@ -30055,7 +30059,7 @@ msgstr "Le fichier GERBER '%s' peut ne pas être affiché comme prévu."
 
 #: gerbview/rs274x.cpp:539
 msgid "RS274X: Command \"IR\" rotation value not allowed"
-msgstr "RS274X: Commande \"IR\"valeur pour rotation non autorisée"
+msgstr "RS274X: Commande \"IR\" valeur pour rotation non autorisée"
 
 #: gerbview/rs274x.cpp:660
 msgid "RS274X: Command KNOCKOUT ignored by GerbView"
@@ -30522,9 +30526,8 @@ msgid "Add new library to project library table"
 msgstr "Ajouter la nouvelle entrée à la table de librairies du projet"
 
 #: include/widgets/filedlg_hook_relative_path.h:65
-#, fuzzy
 msgid "Use relative path"
-msgstr "Utiliser un chemin relatif?"
+msgstr "Utiliser un chemin relatif"
 
 #: include/widgets/filedlg_import_non_kicad.h:38
 msgid "Show import issues"
@@ -30801,7 +30804,7 @@ msgstr "Générer uniquement un PCB sans composants"
 #: pcbnew/dialogs/dialog_export_step_base.cpp:78
 msgid "Cut via holes in board body even if conductor layers are not exported."
 msgstr ""
-"Générer  trous de via dans le corps du PCB même si les couches cuivre ne "
+"Générer les trous de via dans le corps du PCB même si les couches cuivre ne "
 "sont pas exportées."
 
 #: kicad/cli/command_pcb_export_3d.cpp:125
@@ -30916,7 +30919,7 @@ msgstr "Format spécifié non valide\n"
 msgid ""
 "Comma separated list of untranslated layer names to include such as F.Cu,B.Cu"
 msgstr ""
-"Liste séparée par des virgules des noms  non traduits de couches à inclure, "
+"Liste séparée par des virgules des noms non traduits de couches à inclure, "
 "tels que F.Cu,B.Cu"
 
 #: kicad/cli/command_pcb_export_base.cpp:48
@@ -31260,7 +31263,7 @@ msgstr "Options valides : ascii, csv, gerber"
 #: kicad/cli/command_pcb_export_pos.cpp:60
 msgid "Output units; ascii or csv format only; valid options: in, mm"
 msgstr ""
-"Unités de sortie; format ascii ou csv uniquement; options valides : in ,mm"
+"Unités de sortie; format ascii ou csv uniquement; options valides : in, mm"
 
 #: kicad/cli/command_pcb_export_pos.cpp:64
 msgid ""
@@ -32134,7 +32137,7 @@ msgstr "Editer la schématique du projet"
 
 #: kicad/dialogs/panel_kicad_launcher.cpp:151
 msgid "Edit global and/or project schematic symbol libraries"
-msgstr "Éditer  librairies de symboles schématiques globales et/ou du projet"
+msgstr "Éditer librairies de symboles schématiques globales et/ou du projet"
 
 #: kicad/dialogs/panel_kicad_launcher.cpp:154
 msgid "Edit the project PCB design"
@@ -32142,7 +32145,7 @@ msgstr "Éditer le circuit imprimé du projet"
 
 #: kicad/dialogs/panel_kicad_launcher.cpp:157
 msgid "Edit global and/or project PCB footprint libraries"
-msgstr "Éditer  librairies d'empreintes globales et/ou du projet"
+msgstr "Éditer librairies d'empreintes globales et/ou du projet"
 
 #: kicad/dialogs/panel_kicad_launcher.cpp:160
 msgid "Preview Gerber files"
@@ -32589,7 +32592,7 @@ msgstr "Projet Altium..."
 
 #: kicad/menubar.cpp:127
 msgid "Import Altium Schematic and PCB (*.PrjPcb)"
-msgstr "Importer schématique et PCB  Altium (*.PrjPcb)"
+msgstr "Importer schématique et PCB Altium (*.PrjPcb)"
 
 #: kicad/menubar.cpp:130
 msgid "CADSTAR Project..."
@@ -32597,7 +32600,7 @@ msgstr "Projet CADSTAR..."
 
 #: kicad/menubar.cpp:131
 msgid "Import CADSTAR Archive Schematic and PCB (*.csa, *.cpa)"
-msgstr "Importer archive schématique et PCB  CADSTAR (*.csa, *.cpa)"
+msgstr "Importer archive schématique et PCB CADSTAR (*.csa, *.cpa)"
 
 #: kicad/menubar.cpp:135
 msgid "EAGLE Project..."
@@ -32605,11 +32608,11 @@ msgstr "Projet EAGLE..."
 
 #: kicad/menubar.cpp:136
 msgid "Import EAGLE CAD XML schematic and board"
-msgstr "Importer  schematique et  C.I. Eagle CAD XML"
+msgstr "Importer schematique et C.I. Eagle CAD XML"
 
 #: kicad/menubar.cpp:140
 msgid "EasyEDA (JLCEDA) Std Backup..."
-msgstr "EasyEDA (JLCEDA) Std Backup..."
+msgstr "Sauvegarde EasyEDA (JLCEDA) Std..."
 
 #: kicad/menubar.cpp:141
 msgid "Import EasyEDA (JLCEDA) Standard schematic and board"
@@ -32639,7 +32642,7 @@ msgstr "Projet gEDA / Lepton EDA..."
 
 #: kicad/menubar.cpp:154
 msgid "Import gEDA or Lepton EDA schematic and PCB layout"
-msgstr "Importer schéma et PCB  gEDA ou Lepton EDA"
+msgstr "Importer schéma et PCB gEDA ou Lepton EDA"
 
 #: kicad/menubar.cpp:183
 msgid "Edit Advanced Config..."
@@ -32880,7 +32883,7 @@ msgstr "Mainteneur"
 
 #: kicad/pcm/dialogs/panel_packages_view.cpp:283
 msgid "Resources"
-msgstr "Resources"
+msgstr "Ressources"
 
 #: kicad/pcm/dialogs/panel_packages_view.cpp:508
 msgid "Package download url is not specified"
@@ -33107,6 +33110,8 @@ msgid ""
 "Package archive entry '%s' would be extracted outside of the package "
 "directory."
 msgstr ""
+"L'entrée '%s' de l'archive du paquet serait extraite en dehors du répertoire "
+"du paquet."
 
 #: kicad/pcm/pcm_task_manager.cpp:343
 msgid "Aborting package installation."
@@ -33191,7 +33196,7 @@ msgstr "Impossible de trouver le fichier méta HTML attendu à '%s'"
 #: kicad/project_template.cpp:351
 #, c-format
 msgid "Cannot create folder '%s'."
-msgstr "Impossible de créer le  répertoire '%s'."
+msgstr "Impossible de créer le répertoire '%s'."
 
 #: kicad/project_tree_item.cpp:137
 msgid ""
@@ -33704,7 +33709,7 @@ msgstr "Échec de la récupération."
 #: kicad/project_tree_traverser.cpp:217
 #, c-format
 msgid "Cannot copy folder '%s'."
-msgstr "Impossible de copier le  répertoire '%s'."
+msgstr "Impossible de copier le répertoire '%s'."
 
 #: kicad/tools/kicad_manager_actions.cpp:43
 msgid "New Project..."
@@ -33764,7 +33769,7 @@ msgstr "Editer cartouche et encadrement de feuille de dessin"
 
 #: kicad/tools/kicad_manager_actions.cpp:188
 msgid "Run Plugin and Content Manager"
-msgstr "Lancer le Gestionnaire de Plugin et  de Contenu"
+msgstr "Lancer le Gestionnaire de Plugin et de Contenu"
 
 #: kicad/tools/kicad_manager_actions.cpp:194
 msgid "Open Text Editor"
@@ -33876,7 +33881,7 @@ msgstr "Créer Nouvelle Tâche"
 
 #: kicad/tools/kicad_manager_control.cpp:496
 msgid "Open Existing Project"
-msgstr "Ouvrir un Projet  Existant"
+msgstr "Ouvrir un Projet Existant"
 
 #: kicad/tools/kicad_manager_control.cpp:540
 msgid "Open Jobset"
@@ -34223,8 +34228,7 @@ msgstr "Options Générales"
 #: pagelayout_editor/files.cpp:66 pagelayout_editor/files.cpp:110
 msgid "The current drawing sheet has been modified. Save changes?"
 msgstr ""
-"La feuille de dessin courante a été modifiée.  Enregistrer les "
-"modifications ?"
+"La feuille de dessin courante a été modifiée. Enregistrer les modifications ?"
 
 #: pagelayout_editor/files.cpp:82
 #, c-format
@@ -34313,7 +34317,7 @@ msgstr "Coin Bas Gauche de la Page"
 
 #: pagelayout_editor/pl_editor_frame.h:297
 msgid "Right Top page corner"
-msgstr "Coin Droit  Haut de la Page"
+msgstr "Coin Droit Haut de la Page"
 
 #: pagelayout_editor/pl_editor_frame.h:298
 msgid "Left Top page corner"
@@ -34419,8 +34423,8 @@ msgid ""
 msgstr ""
 "### Atténuateur en T ponté\n"
 "___a___ est l'atténuation en dB<br>\n"
-"___Z<sub>in</sub>___  est l’impédance d’entrée souhaitée en &#x2126;<br>\n"
-"___Z<sub>out</sub>___  est l’impédance de sortie souhaitée en &#x2126;<br>\n"
+"___Z<sub>in</sub>___ est l’impédance d’entrée souhaitée en &#x2126;<br>\n"
+"___Z<sub>out</sub>___ est l’impédance de sortie souhaitée en &#x2126;<br>\n"
 "___Z<sub>0</sub> = Z<sub>in</sub> = Z<sub>out</sub>___ \n"
 "\n"
 "___L = 10<sup>a/20</sup>___<br>\n"
@@ -34467,8 +34471,8 @@ msgid ""
 msgstr ""
 "### Séparateur résistif\n"
 "L'atténuation est 6dB<br>\n"
-"___Z<sub>in</sub>___  impédance d'entrée désirée en  &#x2126;<br>\n"
-"___Z<sub>out</sub>___ impédance de sortie désirée en  &#x2126;<br>\n"
+"___Z<sub>in</sub>___ impédance d'entrée désirée en &#x2126;<br>\n"
+"___Z<sub>out</sub>___ impédance de sortie désirée en &#x2126;<br>\n"
 "___Z<sub>0</sub> = Z<sub>in</sub> = Z<sub>out</sub>___\n"
 "\n"
 "___R1 = R2 = R3 = Z<sub>0</sub>/3___\n"
@@ -34494,8 +34498,8 @@ msgstr ""
 "___Z<sub>out</sub>___ impédance de sortie désirée en &#x2126;<br>\n"
 "\n"
 "___K = V<sub>I</sub>/V<sub>O</sub> = 10<sup>a/20</sup>___<br>\n"
-"___L =  K<sup>2</sup> = 10<sup>a/10</sup>___<br>\n"
-"___A = (L+1) / (L&minus;1)___  \n"
+"___L = K<sup>2</sup> = 10<sup>a/10</sup>___<br>\n"
+"___A = (L+1) / (L&minus;1)___<br><br>\n"
 "___R2 = 2&middot;&radic;(L &middot; Z<sub>in</sub> &middot; Z<sub>out</"
 "sub>) / (L&minus;1)___<br>\n"
 "___R1 = Z<sub>in</sub> &middot; A &minus; R2___<br>\n"
@@ -35489,7 +35493,7 @@ msgstr "Manganèse"
 
 #: pcb_calculator/calculator_panels/panel_galvanic_corrosion.cpp:237
 msgid "Magnesium"
-msgstr "Magnesium"
+msgstr "Magnésium"
 
 #: pcb_calculator/calculator_panels/panel_galvanic_corrosion_base.cpp:33
 #: pcb_calculator/calculator_panels/panel_galvanic_corrosion_base.cpp:38
@@ -35988,7 +35992,7 @@ msgstr "mu de l'isolant:"
 
 #: pcb_calculator/calculator_panels/panel_transline_base.cpp:178
 msgid "Conductor mu:"
-msgstr "mu  du conducteur:"
+msgstr "mu du conducteur:"
 
 #: pcb_calculator/calculator_panels/panel_transline_base.cpp:197
 msgid "Component Parameters"
@@ -36044,8 +36048,7 @@ msgstr "Longueur de via:"
 
 #: pcb_calculator/calculator_panels/panel_via_size_base.cpp:59
 msgid "Via length is the board thickness for through hole vias"
-msgstr ""
-"La longueur de la via est l’épaisseur bu PCB pour les vias traversantes"
+msgstr "La longueur de la via est l’épaisseur du PCB pour les vias traversantes"
 
 #: pcb_calculator/calculator_panels/panel_via_size_base.cpp:71
 msgid "Via pad diameter:"
@@ -36116,8 +36119,8 @@ msgid ""
 msgstr ""
 "Attention:\n"
 "Diamètre de la via >= diamètre zone d'isolation du trou.\n"
-"Certains paramètres ne peuvent pas être calculés pour une via\n"
-"à l'intérieur d'une zone de cuivre."
+"Certains paramètres ne peuvent pas être calculés pour une via à l'intérieur "
+"d'une zone de cuivre."
 
 #: pcb_calculator/calculator_panels/panel_via_size_base.cpp:262
 msgid "Thermal resistance:"
@@ -36168,7 +36171,7 @@ msgstr "ps"
 
 #: pcb_calculator/calculator_panels/panel_via_size_base.cpp:316
 msgid "picoseconds"
-msgstr "picoseconds"
+msgstr "picosecondes"
 
 #: pcb_calculator/calculator_panels/panel_via_size_base.cpp:320
 msgid "Inductance:"
@@ -36567,7 +36570,7 @@ msgid ""
 "Electrical resistivity or specific electrical resistance of conductor "
 "(ohm*meter)"
 msgstr ""
-"Résistivité électrique ou la résistance électrique  specifique du conducteur "
+"Résistivité électrique ou la résistance électrique specifique du conducteur "
 "(Ohm*metre)"
 
 #: pcb_calculator/transline_ident.cpp:113
@@ -36685,7 +36688,7 @@ msgstr "conducteur"
 #: pcb_calculator/transline_ident.cpp:406
 #: pcb_calculator/transline_ident.cpp:436
 msgid "Relative permeability (mu) of conductor"
-msgstr "Perméabilité relative (mu)  du conducteur"
+msgstr "Perméabilité relative (mu) du conducteur"
 
 #: pcb_calculator/transline_ident.cpp:149
 #: pcb_calculator/transline_ident.cpp:182
@@ -36952,9 +36955,8 @@ msgid "Deleted items via API"
 msgstr "Eléments supprimés via l'API"
 
 #: pcbnew/api/api_handler_pcb.cpp:1724
-#, fuzzy
 msgid "Flipped items via API"
-msgstr "Eléments supprimés via l'API"
+msgstr "Éléments retournés via l'API"
 
 #: pcbnew/autorouter/ar_autoplacer.cpp:813
 msgid "Autoplacing components..."
@@ -37328,7 +37330,7 @@ msgid ""
 "Loss tangent and EpsilonR will be added to constraints."
 msgstr ""
 "Si l'option Impedance Controllée est activée\n"
-"Tangente  de perte et EpsilonR seront ajoutés aux contraintes."
+"Tangente de perte et EpsilonR seront ajoutés aux contraintes."
 
 #: pcbnew/board_stackup_manager/panel_board_stackup_base.cpp:47
 msgid "Add Dielectric Layer..."
@@ -37365,7 +37367,7 @@ msgstr "HAL SnPb"
 
 #: pcbnew/board_stackup_manager/stackup_predefined_prms.cpp:41
 msgid "HAL lead-free"
-msgstr "HAL lead-free"
+msgstr "HAL sans plomb"
 
 #: pcbnew/board_stackup_manager/stackup_predefined_prms.cpp:42
 msgid "Hard gold"
@@ -37455,7 +37457,7 @@ msgstr "Phénolique naturel"
 
 #: pcbnew/board_stackup_manager/stackup_predefined_prms.cpp:82
 msgid "Aluminum"
-msgstr "Aluminum"
+msgstr "Aluminium"
 
 #: pcbnew/board_stackup_manager/stackup_predefined_prms.h:53
 #: pcbnew/exporters/exporter_vrml.cpp:278
@@ -37996,7 +37998,7 @@ msgstr "Erreur lors de la copie de la librairie d'empreintes '%s'."
 
 #: pcbnew/dialogs/dialog_barcode_properties.cpp:243
 msgid "Barcode Error"
-msgstr "Erreur de  Code-Barres"
+msgstr "Erreur de Code-Barres"
 
 #: pcbnew/dialogs/dialog_barcode_properties.cpp:255
 msgid "Modify barcode"
@@ -38042,9 +38044,7 @@ msgstr "Marge min X :"
 
 #: pcbnew/dialogs/dialog_barcode_properties_base.cpp:170
 msgid "Min margin Y:"
-msgstr ""
-"Marge min\n"
-" Y :"
+msgstr "Marge min Y:"
 
 #: pcbnew/dialogs/dialog_barcode_properties_base.cpp:181
 msgid "Code 39 (ISO 16388)"
@@ -38131,7 +38131,7 @@ msgstr "(Excluant %s de la renumérotation.)"
 
 #: pcbnew/dialogs/dialog_board_reannotate.cpp:343
 msgid "Change Log"
-msgstr "Change Log"
+msgstr "Journal des modifications"
 
 #: pcbnew/dialogs/dialog_board_reannotate.cpp:368
 msgid "Front Footprints"
@@ -38444,9 +38444,8 @@ msgstr ""
 "pas modifiables."
 
 #: pcbnew/dialogs/dialog_board_setup.cpp:302
-#, fuzzy
 msgid "Discard changes to custom rules?"
-msgstr "Passer outre les règles utilisateur"
+msgstr "Abandonner les changements apportés aux règles utilisateur?"
 
 #: pcbnew/dialogs/dialog_board_setup.cpp:303
 #, fuzzy
@@ -38654,11 +38653,11 @@ msgstr ""
 
 #: pcbnew/dialogs/dialog_cleanup_tracks_and_vias_base.cpp:41
 msgid "&Delete redundant vias"
-msgstr "&Supprimer  vias redondantes"
+msgstr "&Supprimer vias redondantes"
 
 #: pcbnew/dialogs/dialog_cleanup_tracks_and_vias_base.cpp:42
 msgid "remove vias on through hole pads and superimposed vias"
-msgstr "supprimer vias sur pads traversants et  vias superposées"
+msgstr "supprimer vias sur pads traversants et vias superposées"
 
 #: pcbnew/dialogs/dialog_cleanup_tracks_and_vias_base.cpp:46
 msgid "Delete vias connected on only one layer"
@@ -38746,7 +38745,7 @@ msgstr "Créer enveloppe convexe"
 #: pcbnew/dialogs/dialog_rule_area_properties.cpp:162
 #: pcbnew/tools/convert_tool.cpp:105
 msgid "Gap:"
-msgstr "Gap:"
+msgstr "Espacement:"
 
 #: pcbnew/dialogs/dialog_copper_zones.cpp:163
 #: pcbnew/dialogs/dialog_non_copper_zones_properties.cpp:142
@@ -38996,7 +38995,7 @@ msgstr "Méthode de Numérotation des Pads"
 
 #: pcbnew/dialogs/dialog_create_array_base.cpp:222
 msgid "Primary axis numbering:"
-msgstr "Axe principal  de numérotation:"
+msgstr "Axe principal de numérotation:"
 
 #: pcbnew/dialogs/dialog_create_array_base.cpp:231
 msgid "Secondary axis numbering:"
@@ -39133,7 +39132,7 @@ msgid ""
 "This can conflict with reference designators in the schematic that have not "
 "yet been synchronized with the board."
 msgstr ""
-"Cela peut entrer en conflit avec les  références schématiques dans la "
+"Cela peut entrer en conflit avec les références schématiques dans la "
 "schématique qui n'a pas encore été synchronisée avec le PCB."
 
 #: pcbnew/dialogs/dialog_create_array_base.cpp:516
@@ -39204,7 +39203,7 @@ msgid ""
 "Units of this dimension (\"automatic\" to follow the units selected in the "
 "editor)"
 msgstr ""
-"Unités de cette cote  (\"automatique\" pour suivre les unités sélectionnées "
+"Unités de cette cote (\"automatique\" pour suivre les unités sélectionnées "
 "dans l’éditeur)"
 
 #: pcbnew/dialogs/dialog_dimension_properties_base.cpp:132
@@ -39607,7 +39606,7 @@ msgstr "Controle des Règles de Conception"
 
 #: pcbnew/dialogs/dialog_enum_pads_base.cpp:19
 msgid "Pad names are restricted to 4 characters (including number)."
-msgstr "Les noms de pads sont limités à 4 caractères (chiffres compris)"
+msgstr "Les noms de pads sont limités à 4 caractères (chiffres compris)."
 
 #: pcbnew/dialogs/dialog_enum_pads_base.cpp:32
 msgid "Pad name prefix:"
@@ -39761,7 +39760,7 @@ msgstr "Mise à jour/réinitialisation contenu de texte"
 
 #: pcbnew/dialogs/dialog_exchange_footprints_base.cpp:136
 msgid "Update/reset fabrication attributes"
-msgstr "Mise à jour/réinitialisation  attributs de fabrication"
+msgstr "Mise à jour/réinitialisation attributs de fabrication"
 
 #: pcbnew/dialogs/dialog_exchange_footprints_base.cpp:139
 msgid "Update/reset clearance overrides"
@@ -39769,7 +39768,7 @@ msgstr "Mise à jour/réinitialisation des forçages d'isolation"
 
 #: pcbnew/dialogs/dialog_exchange_footprints_base.cpp:142
 msgid "Update/reset 3D models"
-msgstr "Mise à jour/réinitialisation  modèles 3D"
+msgstr "Mise à jour/réinitialisation modèles 3D"
 
 #: pcbnew/dialogs/dialog_exchange_footprints_base.h:93
 msgid "Update Footprints from Library"
@@ -40399,7 +40398,7 @@ msgstr "Tolérance de chaînage du contour du PCB :"
 
 #: pcbnew/dialogs/dialog_export_step_base.cpp:280
 msgid "Tight (0.001 mm)"
-msgstr "Serré  (0.001 mm)"
+msgstr "Serré (0.001 mm)"
 
 #: pcbnew/dialogs/dialog_export_step_base.cpp:280
 msgid "Standard (0.01 mm)"
@@ -40578,7 +40577,7 @@ msgstr "Caractères &joker"
 
 #: pcbnew/dialogs/dialog_find_base.cpp:61
 msgid "Wra&p"
-msgstr "Wra&p"
+msgstr "&Boucler"
 
 #: pcbnew/dialogs/dialog_find_base.cpp:76
 msgid "Search footprint reference &designators"
@@ -41042,7 +41041,7 @@ msgstr ""
 "Ceci est la valeur locale de la marge entre pads et le masque de soudure\n"
 "pour cette empreinte\n"
 "Si 0, la valeur globale sera utilisée.\n"
-"Cette valeur peut être remplacée pour chaque  pad par une valeur définie\n"
+"Cette valeur peut être remplacée pour chaque pad par une valeur définie\n"
 "dans les Propriétés du Pad, onglet Isolations et Options locales."
 
 #: pcbnew/dialogs/dialog_footprint_properties_fp_editor_base.cpp:383
@@ -41263,7 +41262,7 @@ msgstr "Utiliser un chemin relatif?"
 msgid ""
 "Cannot make path relative (target volume different from board file volume)!"
 msgstr ""
-"Ne peut générer un chemin relatif (disque cible différent du disque du C.I.)"
+"Ne peut générer un chemin relatif (disque cible différent du disque du C.I.)!"
 
 #: pcbnew/dialogs/dialog_gen_footprint_position.cpp:309
 #: pcbnew/dialogs/dialog_gen_footprint_position.cpp:426
@@ -41371,7 +41370,7 @@ msgstr ""
 #, c-format
 msgid "Could not write drill and/or map files to folder '%s'."
 msgstr ""
-"Impossible d'écrire les fichiers de perçage et/ou plans de perçage  dans le "
+"Impossible d'écrire les fichiers de perçage et/ou plans de perçage dans le "
 "répertoire '%s'."
 
 #: pcbnew/dialogs/dialog_gendrill.cpp:396
@@ -41400,8 +41399,8 @@ msgid ""
 "Only use it for board houses which do not accept fully featured headers."
 msgstr ""
 "Non recommandé.\n"
-"A utiliser uniquement pour les les fabricants qui n'acceptent pas les en-"
-"têtes complets."
+"A utiliser uniquement pour les fabricants qui n'acceptent pas les en-têtes "
+"complets."
 
 #: pcbnew/dialogs/dialog_gendrill_base.cpp:71
 msgid "PTH and NPTH in single file"
@@ -41415,7 +41414,7 @@ msgid ""
 msgstr ""
 "Non recommandé.\n"
 "A utiliser uniquement pour les fabricants qui demandent que les trous "
-"métallisés  et non métallisés soient fusionnés en un seul fichier."
+"métallisés et non métallisés soient fusionnés en un seul fichier."
 
 #: pcbnew/dialogs/dialog_gendrill_base.cpp:76
 msgid "Use alternate drill mode for oval holes"
@@ -42011,7 +42010,7 @@ msgstr "Filtrer vias par diamètre :"
 
 #: pcbnew/dialogs/dialog_global_edit_tracks_and_vias_base.cpp:175
 msgid "-- leave unchanged --  "
-msgstr "-- laisser inchangé -- "
+msgstr "-- laisser inchangé --  "
 
 #: pcbnew/dialogs/dialog_global_edit_tracks_and_vias_base.cpp:187
 msgid "Via size:"
@@ -42452,7 +42451,7 @@ msgstr "Générer Zones à Règles Multicanaux"
 #: pcbnew/dialogs/dialog_multichannel_repeat_layout.cpp:190
 #, c-format
 msgid "Rule area topologies do not match: %s"
-msgstr "Les topologies des zones  à règles ne correspondent pas : %s"
+msgstr "Les topologies des zones à règles ne correspondent pas : %s"
 
 #: pcbnew/dialogs/dialog_multichannel_repeat_layout_base.cpp:34
 msgid "Reference rule area:"
@@ -43241,7 +43240,7 @@ msgid ""
 "clearance)."
 msgstr ""
 "Une marge négative signifie une surface plus petite que le pad (usuel pour "
-"le masque de pate à souder)"
+"le masque de pate à souder)."
 
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:999
 msgid ""
@@ -43343,13 +43342,12 @@ msgid "Generate Drill Files..."
 msgstr "Créer Fichiers de Perçage..."
 
 #: pcbnew/dialogs/dialog_plot.cpp:478
-#, fuzzy
 msgid ""
 "Target file for the plot. Can be absolute or relative to the board file "
 "location."
 msgstr ""
-"Répertoire pour fichiers de traçage. Le chemin peut être relatif au "
-"répertoire du projet  ou absolu."
+"Fichier cible du tracé. Le chemin peut être relatif au répertoire du fichier "
+"PCB ou absolu."
 
 #: pcbnew/dialogs/dialog_plot.cpp:704
 #: pcbnew/dialogs/dialog_print_pcbnew.cpp:278
@@ -43390,8 +43388,8 @@ msgid ""
 "Width correction constrained.  The width correction value must be in the "
 "range of [%s; %s] for the current design rules."
 msgstr ""
-"Correction de largeur. La valeur de correction doit être dans la plage  [%s; "
-"%s]  pour les règles actuelles de conception."
+"Correction de largeur. La valeur de correction doit être dans la plage [%s; "
+"%s] pour les règles actuelles de conception."
 
 #: pcbnew/dialogs/dialog_plot.cpp:1261
 msgid "No layer selected, Nothing to plot"
@@ -43552,7 +43550,7 @@ msgid ""
 "Generate a Gerber job file that contains info about the board,\n"
 "and the list of generated Gerber plot files"
 msgstr ""
-"Générer un fichier Gerber \"job\" qui contient des informations sur le C.I. "
+"Générer un fichier Gerber \"job\" qui contient des informations sur le C.I.\n"
 "et la liste des fichiers de tracé Gerber générés"
 
 #: pcbnew/dialogs/dialog_plot_base.cpp:241
@@ -43643,7 +43641,7 @@ msgid ""
 "The reasonable width correction value must be in a range of [-"
 "(MinTrackWidth-1), +(MinClearanceValue-1)]."
 msgstr ""
-"Ajustage de la correction globale d'épaisseur  pour avoir une épaisseur "
+"Ajustage de la correction globale d'épaisseur pour avoir une épaisseur "
 "exacte en sortie postscript.\n"
 "Cette correction est prévue pour compenser les erreurs de largeur de piste "
 "et des dimensions de pads et vias.\n"
@@ -43803,7 +43801,7 @@ msgid ""
 "obstacles (e.g. pads) instead of \"reflecting\" back the collision"
 msgstr ""
 "Si activé, le routeur essaie de déplacer les pistes en collision derrière "
-"les obstacles solides (pads, par exemple) au lieu de \"renvoyer\"  la "
+"les obstacles solides (pads, par exemple) au lieu de \"renvoyer\" la "
 "collision"
 
 #: pcbnew/dialogs/dialog_pns_settings_base.cpp:67
@@ -44492,7 +44490,7 @@ msgstr "Changer le net mettra aussi à jour %lu pads connectés à %s."
 
 #: pcbnew/dialogs/dialog_track_via_properties.cpp:991
 msgid "Change Nets"
-msgstr "Change Nets"
+msgstr "Changer les Nets"
 
 #: pcbnew/dialogs/dialog_track_via_properties.cpp:991
 msgid "Leave Nets Unchanged"
@@ -44776,9 +44774,8 @@ msgid ""
 "want to change existing footprints on the board."
 msgstr ""
 "Normalement, les empreintes du CI doivent être modifiées pour correspondre "
-"aux modifications d'affectation d'empreinte du schéma.\n"
-"Décochez ceci seulement si vous ne voulez pas changer les empreintes "
-"existantes du CI."
+"aux modifications d'affectation d'empreinte du schéma. Décochez ceci "
+"seulement si vous ne voulez pas changer les empreintes existantes du CI."
 
 #: pcbnew/dialogs/dialog_update_pcb_base.cpp:55
 msgid "Delete footprints with no symbols"
@@ -44789,8 +44786,8 @@ msgid ""
 "Remove from the board unlocked footprints which are not linked to a "
 "schematic symbol."
 msgstr ""
-"Supprimer du circuit imprimé les empreintes non verrouillées, \n"
-"si elles ne sont pas attachées à un symbole schématique."
+"Supprimer du circuit imprimé les empreintes non verrouillées, si elles ne "
+"sont pas attachées à un symbole schématique."
 
 #: pcbnew/dialogs/dialog_update_pcb_base.cpp:72
 msgid "Update footprint fields from symbols"
@@ -44802,7 +44799,7 @@ msgstr "Supprimer les champs d'empreintes non trouvés dans les symboles"
 
 #: pcbnew/dialogs/dialog_update_pcb_base.h:58
 msgid "Update PCB from Schematic"
-msgstr "Mise à jour du PCB à partir du  Schéma"
+msgstr "Mise à jour du PCB à partir du Schéma"
 
 #: pcbnew/dialogs/panel_assign_component_classes.cpp:193
 #, c-format
@@ -45445,7 +45442,7 @@ msgid ""
 "net. If set, this can only be reduced by custom rules."
 msgstr ""
 "Isolation minimale entre les éléments cuivre qui n’appartiennent pas au même "
-"net.  S’il est défini, il ne peut être réduit que par des règles "
+"net. S’il est défini, il ne peut être réduit que par des règles "
 "personnalisées."
 
 #: pcbnew/dialogs/panel_setup_constraints_base.cpp:75
@@ -45456,7 +45453,7 @@ msgstr "Largeur minimum de piste:"
 msgid ""
 "The minimum track width. If set, this can only be reduced by custom rules."
 msgstr ""
-"Largeur minimale de la piste.  Si défini, elle ne peut être réduite que par "
+"Largeur minimale de la piste. Si défini, elle ne peut être réduite que par "
 "des règles personnalisées."
 
 #: pcbnew/dialogs/panel_setup_constraints_base.cpp:92
@@ -45476,8 +45473,8 @@ msgid ""
 "The minimum annular ring width. If set, this can only be reduced by custom "
 "rules."
 msgstr ""
-"Largeur minimale de l’anneau annulaire.  Si défini, elle ne peut pas être "
-"réduite que par des règles personnalisées."
+"Largeur minimale de l’anneau annulaire. Si défini, elle ne peut être réduite "
+"que par des règles personnalisées."
 
 #: pcbnew/dialogs/panel_setup_constraints_base.cpp:125
 msgid "Minimum via diameter:"
@@ -45487,8 +45484,8 @@ msgstr "Diamètre minimum pour via:"
 msgid ""
 "The minimum via diameter. If set, this can only be reduced by custom rules."
 msgstr ""
-"Diamètre minimum de via.  Si défini, Si défini il ne peut être réduit que "
-"par des règles personnalisées."
+"Diamètre minimum de via. Si défini, il ne peut être réduit que par des "
+"règles personnalisées."
 
 #: pcbnew/dialogs/panel_setup_constraints_base.cpp:141
 msgid "Copper to hole clearance:"
@@ -45499,8 +45496,8 @@ msgid ""
 "The minimum clearance between a hole and an unassociated copper item. If "
 "set, this can only be reduced by custom rules."
 msgstr ""
-"Isolation minimum entre un trou et un élément cuivre non associé.  Si "
-"défini, elle ne peut être réduite que par des règles personnalisées."
+"Isolation minimum entre un trou et un élément cuivre non associé. Si défini, "
+"elle ne peut être réduite que par des règles personnalisées."
 
 #: pcbnew/dialogs/panel_setup_constraints_base.cpp:157
 msgid "Copper to edge clearance:"
@@ -45511,8 +45508,8 @@ msgid ""
 "The minimum clearance between the board edge and any copper item. If set, "
 "this can only be reduced by custom rules."
 msgstr ""
-"L'isolation entre le bord du PCB et tout élément cuivre.  Si définie, elle "
-"ne peut être réduite que par des règles personnalisées."
+"L'isolation entre le bord du PCB et tout élément cuivre. Si définie, elle ne "
+"peut être réduite que par des règles personnalisées."
 
 #: pcbnew/dialogs/panel_setup_constraints_base.cpp:173
 msgid "Minimum groove for creepage:"
@@ -45534,8 +45531,8 @@ msgstr "Taille minimale de perçage:"
 msgid ""
 "The minimum drill size. If set, this can only be reduced by custom rules."
 msgstr ""
-"Diamètre minimum pour perçage.  Si défini, il ne peut être réduit que par "
-"des règles personnalisées."
+"Diamètre minimum pour perçage. Si défini, il ne peut être réduit que par des "
+"règles personnalisées."
 
 #: pcbnew/dialogs/panel_setup_constraints_base.cpp:230
 msgid "Hole to hole clearance:"
@@ -45546,8 +45543,8 @@ msgid ""
 "The minimum clearance between two drilled holes. If set, this can only be "
 "reduced by custom rules. (Note: does not apply to milled holes.)"
 msgstr ""
-"L'isolation minimum entre deux trous percés.   Si définie, elle ne peut être "
-"réduite que par des règles personnalisées. (Remarque : ne s’applique pas aux "
+"L'isolation minimum entre deux trous percés. Si définie, elle ne peut être "
+"réduite que par des règles personnalisées. (Remarque : ne s’applique pas aux "
 "trous fraisés.)"
 
 #: pcbnew/dialogs/panel_setup_constraints_base.cpp:243
@@ -45563,7 +45560,7 @@ msgid ""
 "The minimum diameter for micro-vias. If set, this can only be reduced by "
 "custom rules."
 msgstr ""
-"Diamètre minimum pour les micro-vias.  Si défini, il ne peut être réduit que "
+"Diamètre minimum pour les micro-vias. Si défini, il ne peut être réduit que "
 "par des règles personnalisées."
 
 #: pcbnew/dialogs/panel_setup_constraints_base.cpp:287
@@ -45575,7 +45572,7 @@ msgid ""
 "The minimum micro-via hole size. If set, this can only be reduced by custom "
 "rules."
 msgstr ""
-"Diamètre minimum pour trou micro-via.  Si défini, il ne peut être réduit que "
+"Diamètre minimum pour trou micro-via. Si défini, il ne peut être réduit que "
 "par des règles personnalisées."
 
 #: pcbnew/dialogs/panel_setup_constraints_base.cpp:300
@@ -46007,7 +46004,7 @@ msgstr ""
 "Distance minimale entre une ouverture de masque de soudure et un élément "
 "cuivre dont le net est différent de celui du parent de l'ouverture de masque "
 "de soudure.\n"
-"Les distances inférieures à ce minimum créeront une erreur  DRC."
+"Les distances inférieures à ce minimum créeront une erreur DRC."
 
 #: pcbnew/dialogs/panel_setup_mask_and_paste_base.cpp:105
 msgid "Allow bridged solder mask apertures between pads within footprints"
@@ -46718,7 +46715,7 @@ msgid ""
 "<br>\n"
 "\n"
 msgstr ""
-"### Severity Names\n"
+"### Noms des sévérités\n"
 "\n"
 " * warning\n"
 " * error\n"
@@ -47218,7 +47215,6 @@ msgstr ""
 "\n"
 
 #: pcbnew/dialogs/panel_setup_rules_help_9more_examples.h:2
-#, fuzzy
 msgid ""
 "### More Examples\n"
 "\n"
@@ -47380,7 +47376,7 @@ msgid ""
 "        (condition \"A.intersectsArea('guard_ring')\")\n"
 "        (severity ignore))\n"
 msgstr ""
-"### More Examples\n"
+"### Plus d'Exemples\n"
 "\n"
 "    (rule \"copper keepout\"\n"
 "       (constraint disallow track via zone)\n"
@@ -47393,7 +47389,7 @@ msgstr ""
 "       (condition \"A.intersectsCourtyard('U3')\"))\n"
 "\n"
 "\n"
-"    # prevent silk over tented vias\n"
+"    # empêcher la sérigraphie sur les vias couvertes\n"
 "    (rule silk_over_via\n"
 "       (constraint silk_clearance (min 0.2mm))\n"
 "       (condition \"A.Type == '*Text' && B.Type == 'Via'\"))\n"
@@ -47401,13 +47397,13 @@ msgstr ""
 "\n"
 "    (rule \"Distance between Vias of Different Nets\"\n"
 "        (constraint hole_to_hole (min 0.254mm))\n"
-"        (condition \"A.Type == 'Via' && B.Type == 'Via' && A.Net != "
-"B.Net\"))\n"
+"        (condition \"A.Type == 'Via' && B.Type == 'Via' && A.Net != B.Net\"))"
+"\n"
 "\n"
 "    (rule \"Clearance between Pads of Different Nets\"\n"
 "        (constraint clearance (min 3.0mm))\n"
-"        (condition \"A.Type == 'Pad' && B.Type == 'Pad' && A.Net != "
-"B.Net\"))\n"
+"        (condition \"A.Type == 'Pad' && B.Type == 'Pad' && A.Net != B.Net\"))"
+"\n"
 "\n"
 "\n"
 "    (rule \"Via Hole to Track Clearance\"\n"
@@ -47433,76 +47429,83 @@ msgstr ""
 "        (condition \"A.Pad_Type == 'Through-hole'\"))\n"
 "\n"
 "\n"
-"    # Specify an optimal gap for a particular diff-pair\n"
+"    # Spécifier un écart optimal pour une paire différentielle particulière\n"
 "    (rule \"dp clock gap\"\n"
 "        (constraint diff_pair_gap (opt \"0.8mm\"))\n"
 "        (condition \"A.inDiffPair('/CLK')\"))\n"
 "\n"
-"    # Specify a larger clearance around any diff-pair\n"
+"    # Spécifier une isolation plus grande autour de toute paire "
+"différentielle\n"
 "    (rule \"dp clearance\"\n"
 "        (constraint clearance (min \"1.5mm\"))\n"
 "        (condition \"A.inDiffPair('*') && !AB.isCoupledDiffPair()\"))\n"
 "\n"
 "\n"
-"    # Don't use thermal reliefs on heatsink pads\n"
+"    # Ne pas utiliser de freins thermiques sur les pads thermiques\n"
 "    (rule heat_sink_pad\n"
 "        (constraint zone_connection solid)\n"
 "        (condition \"A.Fabrication_Property == 'Heatsink pad'\"))\n"
 "\n"
-"    # Require all four thermal relief spokes to connect to parent zone\n"
+"    # Exiger que les quatre rayons du frein thermique soient connectés à la "
+"zone parente\n"
 "    (rule fully_spoked_pads\n"
 "        (constraint min_resolved_spokes 4))\n"
 "\n"
-"    # Set thermal relief gap & spoke width for all zones\n"
+"    # Définir l'écart du frein thermique & la largeur des rayons pour toutes "
+"les zones\n"
 "    (rule defined_relief\n"
 "        (constraint thermal_relief_gap (min 10mil))\n"
 "        (constraint thermal_spoke_width (min 12mil)))\n"
 "\n"
-"    # Override thermal relief gap & spoke width for GND and PWR zones\n"
+"    # Forcer l'écart du frein thermique & la largeur des rayons pour les "
+"zones GND et PWR\n"
 "    (rule defined_relief_pwr\n"
 "        (constraint thermal_relief_gap (min 10mil))\n"
 "        (constraint thermal_spoke_width (min 12mil))\n"
 "        (condition \"A.Name == 'zone_GND' || A.Name == 'zone_PWR'\"))\n"
 "\n"
-"    # Prevent copper fills under the courtyards of capacitors\n"
+"    # Empêcher les remplissages de cuivre sous les zones d'occupation des "
+"condensateurs\n"
 "    (rule no_copper_under_caps\n"
 "        (constraint physical_clearance (min 0mm))\n"
 "        (condition \"A.Type == 'Zone' && B.Reference == 'C*'\"))\n"
 "\n"
 "\n"
-"    # Prevent solder wicking from SMD pads\n"
+"    # Empêcher la fuite de la soudure par capillarité hors des pads CMS\n"
 "    (rule holes_in_pads\n"
 "        (constraint physical_hole_clearance (min 0.2mm))\n"
 "        (condition \"B.Pad_Type == 'SMD'\"))\n"
 "\n"
-"    # Disallow solder mask margin overrides\n"
+"    # Interdire les forçages de marge du masque de soudure\n"
 "    (rule \"disallow solder mask margin overrides\"\n"
 "        (constraint assertion \"A.Soldermask_Margin_Override == null\")\n"
 "        (condition \"A.Type == 'Pad'\"))\n"
 "\n"
 "\n"
-"    # Enforce a mechanical clearance between components and board edge\n"
+"    # Imposer une isolation mécanique entre les composants et le bord du "
+"PCB\n"
 "    (rule front_mechanical_board_edge_clearance\n"
 "        (layer \"F.Courtyard\")\n"
 "        (constraint physical_clearance (min 3mm))\n"
 "        (condition \"B.Layer == 'Edge.Cuts'\"))\n"
 "\n"
 "\n"
-"    # Allow silk intersection with board edge for connectors\n"
+"    # Autoriser l'intersection de la sérigraphie avec le bord du PCB pour "
+"les connecteurs\n"
 "    (rule silk_board_edge_clearance\n"
 "        (constraint silk_clearance)\n"
 "        (severity ignore)\n"
 "        (condition \"A.memberOfFootprint('J*') && B.Layer=='Edge.Cuts'\"))\n"
 "\n"
 "\n"
-"    # Check current-carrying capacity\n"
+"    # Vérifier la capacité de conduction du courant\n"
 "    (rule high-current\n"
 "        (constraint track_width (min 1.0mm))\n"
 "        (constraint connection_width (min 0.8mm))\n"
 "        (condition \"A.hasNetclass('Power')\"))\n"
 "\n"
 "\n"
-"    # Separate drill bit and milling cutter size constraints\n"
+"    # Séparer les contraintes de taille pour les forets et pour les fraises\n"
 "    (rule \"Plated through-hole size\"\n"
 "        (constraint hole_size (min 0.2mm) (max 6.35mm))\n"
 "        (condition \"A.isPlated() && A.Hole_Size_X == A.Hole_Size_Y\"))\n"
@@ -47511,31 +47514,31 @@ msgstr ""
 "        (condition \"A.isPlated() && A.Hole_Size_X != A.Hole_Size_Y\"))\n"
 "\n"
 "\n"
-"    # Allow blind/buried to micro-via hole-to-hole violations when it is "
-"known that\n"
-"    # the fab will mechanically drill blind/buried via holes -before- laser "
-"drilling \n"
-"    # micro-vias.\n"
+"    # Autoriser les violations trou à trou entre vias aveugles et microvias "
+"lorsque l'on sait que\n"
+"    # le fabricant percera mécaniquement les trous des vias aveugles -avant- "
+"le perçage laser\n"
+"    # des microvias.\n"
 "    (rule hole_to_hole_uvia_exclusion\n"
-"        (condition \"A.Via_Type == 'Blind/buried' && B.Via_Type == "
-"'Micro'\")\n"
+"        (condition \"A.Via_Type == 'Blind' && B.Via_Type == 'Micro'\")\n"
 "        (constraint hole_to_hole)\n"
 "        (severity ignore))\n"
 "\n"
 "\n"
-"    # No solder mask expansion for vias.\n"
+"    # Pas d'expansion du masque de soudure pour les vias.\n"
 "    (rule \"no mask expansion on vias\"\n"
 "        (constraint solder_mask_expansion (opt 0mm))\n"
 "        (condition \"A.type == via\"))\n"
 "\n"
 "\n"
-"    # Remove solder paste from DNP footprints.\n"
+"    # Supprimer la pâte à souder des empreintes DNP.\n"
 "    (rule remove_solder_paste_from_DNP\n"
 "        (constraint solder_paste_abs_margin (opt -50mm))\n"
 "        (condition \"A.Do_not_Populate\"))\n"
 "\n"
 "\n"
-"    # Allow solder mask bridging under guard ring mask apertures\n"
+"    # Autoriser les ponts de masque de soudure sous les ouvertures de masque "
+"des anneaux de garde\n"
 "    (rule guard_ring_bridging\n"
 "        (constraint bridged_mask)\n"
 "        (condition \"A.intersectsArea('guard_ring')\")\n"
@@ -47595,7 +47598,7 @@ msgstr "Paires Différentielles"
 
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:157
 msgid "Gap"
-msgstr "Gap"
+msgstr "Espacement"
 
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:158
 msgid "Via Gap"
@@ -47632,9 +47635,8 @@ msgid "Tuning profile must have a name"
 msgstr "Le profil de réglage doit avoir un nom"
 
 #: pcbnew/dialogs/panel_setup_tuning_profile_info.cpp:845
-#, fuzzy
 msgid "Tuning profile name already in use"
-msgstr "Le profil de réglage doit avoir un nom"
+msgstr "Nom de profil d'ajustage déjà utilisé"
 
 #: pcbnew/dialogs/panel_setup_tuning_profile_info.cpp:861
 msgid "Duplicated signal layer configuration in tuning profile"
@@ -48190,12 +48192,12 @@ msgstr "Vérification de la connexion de la zone %s : %s."
 #: pcbnew/drc/drc_engine.cpp:1484
 #, c-format
 msgid "Checking %s track width: opt %s."
-msgstr "Vérification  %s de largeur de piste : opt %s."
+msgstr "Vérification %s de largeur de piste : opt %s."
 
 #: pcbnew/drc/drc_engine.cpp:1490
 #, c-format
 msgid "Checking %s track width: min %s."
-msgstr "Vérification  %s de largeur de piste : min %s."
+msgstr "Vérification %s de largeur de piste : min %s."
 
 #: pcbnew/drc/drc_engine.cpp:1498
 #, c-format
@@ -48277,7 +48279,7 @@ msgstr "Rejet contrainte non respectée."
 
 #: pcbnew/drc/drc_engine.cpp:1743
 msgid "Keepout layer(s) not matched."
-msgstr "Couche(s) de zone interdite non appairée(s)"
+msgstr "Couche(s) de zone interdite non appairée(s)."
 
 #: pcbnew/drc/drc_engine.cpp:1747 pcbnew/drc/drc_engine.cpp:1768
 #: pcbnew/drc/drc_engine.cpp:2225
@@ -48349,7 +48351,7 @@ msgstr "options du CI"
 #: pcbnew/drc/drc_engine.cpp:2001 pcbnew/drc/drc_engine.cpp:2025
 #, c-format
 msgid "Local clearance on %s: %s."
-msgstr "Isolation locale sur: %s: %s."
+msgstr "Isolation locale sur %s: %s."
 
 #: pcbnew/drc/drc_engine.cpp:2084
 #, c-format
@@ -48551,7 +48553,7 @@ msgstr "Empreinte supplémentaire"
 
 #: pcbnew/drc/drc_item.cpp:197
 msgid "Pad net doesn't match schematic"
-msgstr "Le net du pad  n'a pas de correspondance schématique"
+msgstr "Le net du pad n'a pas de correspondance schématique"
 
 #: pcbnew/drc/drc_item.cpp:201
 msgid "Footprint attributes don't match symbol"
@@ -48834,9 +48836,9 @@ msgid "(%s min annular width %s; actual %s)"
 msgstr "(%s largeur d'anneau min %s; réelle %s)"
 
 #: pcbnew/drc/drc_test_provider_annular_width.cpp:346
-#, fuzzy, c-format
+#, c-format
 msgid "(%s min annular width %s; actual %s on %s)"
-msgstr "(%s largeur d'anneau min %s; réelle %s)"
+msgstr "(%s largeur d'anneau min %s; réelle %s sur %s)"
 
 #: pcbnew/drc/drc_test_provider_annular_width.cpp:356
 #, c-format
@@ -48898,7 +48900,7 @@ msgstr "Contrôle des isolations des teardrops..."
 #: pcbnew/drc/drc_test_provider_copper_clearance.cpp:858
 #, c-format
 msgid "(nets %s and %s)"
-msgstr "(nets %s et  %s)"
+msgstr "(nets %s et %s)"
 
 #: pcbnew/drc/drc_test_provider_copper_clearance.cpp:309
 #: pcbnew/drc/drc_test_provider_copper_clearance.cpp:365
@@ -49553,7 +49555,7 @@ msgstr "Champ de symbole manquant '%s' dans l'empreinte"
 #: pcbnew/drc/drc_test_provider_schematic_parity.cpp:256
 #, c-format
 msgid "Field '%s' differs (PCB: '%s', Schematic: '%s')"
-msgstr "Le champ '%s' diffère (PCB: '%s', Schématique '%s')"
+msgstr "Le champ '%s' diffère (PCB: '%s', Schématique: '%s')"
 
 #: pcbnew/drc/drc_test_provider_schematic_parity.cpp:286
 msgid "No corresponding pin found in schematic"
@@ -49577,7 +49579,7 @@ msgstr "Aucun pad trouvé pour la pin %s du schéma"
 
 #: pcbnew/drc/drc_test_provider_schematic_parity.cpp:380
 msgid "Checking PCB to schematic parity..."
-msgstr "Vérification  de la parité PCB/schématique..."
+msgstr "Vérification de la parité PCB/schématique..."
 
 #: pcbnew/drc/drc_test_provider_silk_clearance.cpp:92
 msgid "Checking silkscreen for overlapping items..."
@@ -49693,9 +49695,9 @@ msgid "(%s min diameter %s; actual %s)"
 msgstr "(%s diamètre min %s; réel %s)"
 
 #: pcbnew/drc/drc_test_provider_via_diameter.cpp:137
-#, fuzzy, c-format
+#, c-format
 msgid "(%s min diameter %s; actual %s on %s)"
-msgstr "(%s diamètre min %s; réel %s)"
+msgstr "(%s diamètre min %s; réel %s sur %s)"
 
 #: pcbnew/drc/drc_test_provider_via_diameter.cpp:148
 #, c-format
@@ -49703,9 +49705,9 @@ msgid "(%s max diameter %s; actual %s)"
 msgstr "(%s diamètre max %s; réel %s)"
 
 #: pcbnew/drc/drc_test_provider_via_diameter.cpp:155
-#, fuzzy, c-format
+#, c-format
 msgid "(%s max diameter %s; actual %s on %s)"
-msgstr "(%s diamètre max %s; réel %s)"
+msgstr "(%s diamètre max %s; réel %s sur %s)"
 
 #: pcbnew/drc/drc_test_provider_zone_connections.cpp:199
 #: pcbnew/drc/drc_test_provider_zone_connections.cpp:294
@@ -49785,11 +49787,9 @@ msgid "Tolerance must be greater than or equal to 0"
 msgstr "La tolérance doit être supérieure ou égale à 0"
 
 #: pcbnew/drc/rule_editor/drc_re_abs_length_two_constraint_data.h:96
-#, fuzzy
 msgid "Tolerance is too large: resulting minimum length is negative"
 msgstr ""
-"La tolérance est trop grande: la longueur minimale résultante n'est pas "
-"positive"
+"La tolérance est trop grande: la longueur minimale résultante est négative"
 
 #: pcbnew/drc/rule_editor/drc_re_abs_length_two_constraint_data.h:157
 msgid "Within diff pairs"
@@ -49804,9 +49804,8 @@ msgid "Maximum Skew must be greater than or equal to 0"
 msgstr "Le Skew Maximum doit être plus grand que 0"
 
 #: pcbnew/drc/rule_editor/drc_re_abs_length_two_overlay_panel.cpp:95
-#, fuzzy
 msgid "Time domain (ps)"
-msgstr "Paramètres domaine temporel"
+msgstr "Domaine temporel (ps)"
 
 #: pcbnew/drc/rule_editor/drc_re_allowed_orientation_constraint_data.h:64
 msgid "Allow 0°"
@@ -49969,14 +49968,12 @@ msgid "Width Tolerance must be less than Optimum Width"
 msgstr "La Tolérance de Largeur doit être inférieure à la Largeur Optimale"
 
 #: pcbnew/drc/rule_editor/drc_re_rtg_diff_pair_constraint_data.h:76
-#, fuzzy
 msgid "Optimum Width must be greater than or equal to 0"
-msgstr "La Largeur Optimale doit être supérieure à 0"
+msgstr "La Largeur Optimale doit être supérieure ou égale à 0"
 
 #: pcbnew/drc/rule_editor/drc_re_rtg_diff_pair_constraint_data.h:79
-#, fuzzy
 msgid "Optimum Gap must be greater than or equal to 0"
-msgstr "Le Skew Maximum doit être plus grand que 0"
+msgstr "L'Écart Optimal doit être supérieur ou égal à 0"
 
 #: pcbnew/drc/rule_editor/drc_re_rtg_diff_pair_constraint_data.h:97
 msgid "Gap Tolerance must be greater than or equal to 0"
@@ -50178,8 +50175,8 @@ msgid ""
 "(supported shapes are oval, rectangle, rounded rectangle, and circle)."
 msgstr ""
 "Le fichier contient des formes de pads non prises en charge par "
-"l’exportateur Hyperlynx\n"
-"(Formes supportées: ovale, Rectangle, cercle)."
+"l’exportateur Hyperlynx (Formes supportées: ovale, rectangle, rectangle "
+"arrondi, cercle)."
 
 #: pcbnew/exporters/export_hyperlynx.cpp:182
 msgid "They have been exported as oval pads."
@@ -50382,7 +50379,7 @@ msgstr "Erreurs:\n"
 #: pcbnew/exporters/step/step_pcb_model.cpp:743
 #: pcbnew/exporters/step/step_pcb_model.cpp:2716
 msgid "Warnings:\n"
-msgstr "Warnings:\n"
+msgstr "Avertissements:\n"
 
 #: pcbnew/exporters/step/step_pcb_model.cpp:767
 msgid "ShapeUpgrade_UnifySameDomain produced a null shape."
@@ -50429,6 +50426,8 @@ msgid ""
 "Board stackup does not define a board thickness; exporting a %.3f mm board "
 "body."
 msgstr ""
+"Le stackup du circuit ne définit pas d'épaisseur de circuit; exportation "
+"d'un corps de circuit de %.3f mm."
 
 #: pcbnew/exporters/step/step_pcb_model.cpp:1788
 #, c-format
@@ -50486,7 +50485,7 @@ msgstr "Échec de l'ajout d'un bord de segment (%d %d) -> (%d %d)"
 msgid ""
 "Failed to add arc curve from (%d %d), arc p0 (%d %d), mid (%d %d), p1 (%d %d)"
 msgstr ""
-"Échec de l'ajout d'arc  de (%d %d), arc p0 (%d %d), mid (%d %d), p1 (%d %d)"
+"Échec de l'ajout d'arc de (%d %d), arc p0 (%d %d), mid (%d %d), p1 (%d %d)"
 
 #: pcbnew/exporters/step/step_pcb_model.cpp:2257
 #, c-format
@@ -50527,7 +50526,7 @@ msgstr "Exception OCC en créant un contour %d : %s"
 
 #: pcbnew/exporters/step/step_pcb_model.cpp:2466
 msgid "** Face skipped **"
-msgstr "** Face skipped **"
+msgstr "** Face ignorée **"
 
 #: pcbnew/exporters/step/step_pcb_model.cpp:2556
 #: pcbnew/exporters/step/step_pcb_model.cpp:2573
@@ -50648,7 +50647,7 @@ msgstr "Ouvrir Fichier PCB"
 
 #: pcbnew/files.cpp:193
 msgid "Import Non KiCad Board File"
-msgstr "Importation Fichier C.I. Non  Kicad"
+msgstr "Importation Fichier C.I. Non Kicad"
 
 #: pcbnew/files.cpp:236
 msgid "Save Board File As"
@@ -50677,11 +50676,11 @@ msgid ""
 "the line thicknesses of the board boundary on the Edge Cuts layer."
 msgstr ""
 "Si les zones de cette carte sont reremplies, le réglage d'isolation entre "
-"cuivre et contours sera utilisé\n"
-"(voir Configuration du CI > règles de conception).  Cela peut entraîner des "
-"remplissages différents des\n"
-"versions précédentes de Kicad qui utilisaient l’épaisseur de ligne du "
-"contour de la carte sur la couche Contours du PCB."
+"cuivre et contours sera utilisé (voir Configuration du CI > règles de "
+"conception).\n"
+"Cela peut entraîner des remplissages différents des versions précédentes de "
+"KiCad qui utilisaient l’épaisseur de ligne du contour de la carte sur la "
+"couche Contours du PCB."
 
 #: pcbnew/files.cpp:516
 #, c-format
@@ -51037,7 +51036,7 @@ msgstr ""
 "autorisée\n"
 "SVP sauvez la librairie courante sous le nouveau format .pretty\n"
 "et mettez a jour votre table des librairies\n"
-"pour sauver votre empreinte (un fichier  .kicad_mod) dans le répertoire "
+"pour sauver votre empreinte (un fichier .kicad_mod) dans le répertoire "
 "librairie .pretty"
 
 #: pcbnew/footprint_libraries_utils.cpp:77
@@ -51050,7 +51049,8 @@ msgstr ""
 "La modification des librairies anciennes (fichiers .mod) n'est pas "
 "autorisée\n"
 "SVP sauvez la librairie courante sous le nouveau format .pretty\n"
-"et mettez à jour votre table des librairies avant de supprimer l'empreinte"
+"et mettez à jour votre table des librairies\n"
+"avant de supprimer l'empreinte"
 
 #: pcbnew/footprint_libraries_utils.cpp:131
 msgid "Import Footprint"
@@ -51744,7 +51744,7 @@ msgstr "Change la classe de composant %s de %s à %s."
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:285
 #, c-format
 msgid "Changed %s component class to '%s'."
-msgstr "Changement classe du composant %s  par %s."
+msgstr "Changement classe du composant %s par %s."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:291
 #, c-format
@@ -51838,7 +51838,7 @@ msgstr "Mise a Jour des Champs de %s."
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:643
 #, c-format
 msgid "Removed %s footprint fields not in symbol."
-msgstr "Suppression des champs d'empreinte %s  pas dans le symbole."
+msgstr "Suppression des champs d'empreinte %s pas dans le symbole."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:680
 #, c-format
@@ -51878,7 +51878,7 @@ msgstr "Ajout attribut de fabrication \"exclure de BOM\" pour %s ."
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:745
 #, c-format
 msgid "Remove %s 'exclude from BOM' fabrication attribute."
-msgstr "Suppression attribut de fabrication \"exclure de BOM\"  pour %s."
+msgstr "Suppression attribut de fabrication \"exclure de BOM\" pour %s."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:754
 #, c-format
@@ -51888,7 +51888,7 @@ msgstr "Ajouté attribut de fabrication \"exclure de BOM\" pour %s ."
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:759
 #, c-format
 msgid "Removed %s 'exclude from BOM' fabrication attribute."
-msgstr "Suppression attribut de fabrication \"exclure de BOM\"  pour %s."
+msgstr "Suppression attribut de fabrication \"exclure de BOM\" pour %s."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:779
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:1458
@@ -51899,7 +51899,7 @@ msgstr "Ajouté attribut de fabrication 'Ne pas placer' pour %s."
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:781
 #, c-format
 msgid "Remove %s 'Do not place' fabrication attribute."
-msgstr "Supprimé attribut de fabrication 'Ne pas placer' pour %s."
+msgstr "Suppression attribut de fabrication 'Ne pas placer' pour %s."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:790
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:1459
@@ -51910,7 +51910,7 @@ msgstr "Ajouté attribut de fabrication 'Ne pas placer' pour %s ."
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:795
 #, c-format
 msgid "Removed %s 'Do not place' fabrication attribute."
-msgstr "Supprimé attribut de fabrication 'Ne pas placer'  pour %s."
+msgstr "Supprimé attribut de fabrication 'Ne pas placer' pour %s."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:817
 #, c-format
@@ -51942,12 +51942,12 @@ msgstr "Ajout de l'attribut %s 'duplicate pad numbers are jumpers'."
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:867
 #, c-format
 msgid "Removed %s 'duplicate pad numbers are jumpers' attribute."
-msgstr "Suppression  %s attribut 'duplicate pad numbers are jumpers'."
+msgstr "Suppression %s attribut 'duplicate pad numbers are jumpers'."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:875
 #, c-format
 msgid "Add %s 'duplicate pad numbers are jumpers' attribute."
-msgstr "Ajout  %s attribut 'duplicate pad numbers are jumpers'."
+msgstr "Ajout %s attribut 'duplicate pad numbers are jumpers'."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:880
 #, c-format
@@ -52009,12 +52009,12 @@ msgstr "Ajout net %s."
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:1206
 #, c-format
 msgid "Reconnect %s pin %s from %s to %s."
-msgstr "Reconnexion '%s' pin '%s'  de '%s' en '%s'."
+msgstr "Reconnexion '%s' pin '%s' de '%s' en '%s'."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:1214
 #, c-format
 msgid "Reconnected %s pin %s from %s to %s."
-msgstr "Reconnexion '%s' pin '%s'  de '%s' en '%s'."
+msgstr "Reconnexion '%s' pin '%s' de '%s' en '%s'."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:1225
 #, c-format
@@ -52125,12 +52125,12 @@ msgstr "Variante supprimée %s : %s, n'est plus associée à l'empreinte %s."
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:1714
 #, c-format
 msgid "Reconnect via from %s to %s."
-msgstr "Reconnexion via  de '%s' en '%s'."
+msgstr "Reconnexion via de '%s' en '%s'."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:1734
 #, c-format
 msgid "Reconnected via from %s to %s."
-msgstr "Reconnexion via  de '%s' en '%s'."
+msgstr "Reconnexion via de '%s' en '%s'."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:1744
 #, c-format
@@ -52385,7 +52385,7 @@ msgstr "Rect_chanfrein"
 
 #: pcbnew/pad.cpp:2224
 msgid "CustomShape"
-msgstr "CustomShape"
+msgstr "Personnalisé"
 
 #: pcbnew/pad.cpp:2236
 msgid "Conn"
@@ -52582,7 +52582,7 @@ msgstr "Pad à Trou Non Métallisé, mécanique"
 
 #: pcbnew/pad.cpp:3372
 msgid "Castellated pad"
-msgstr "Castellated pad"
+msgstr "Pad castellated"
 
 #: pcbnew/pad.cpp:3373
 msgid "Mechanical pad"
@@ -52872,19 +52872,16 @@ msgid "Arrow Direction"
 msgstr "Direction de Flèche"
 
 #: pcbnew/pcb_dimension.cpp:1974
-#, fuzzy
 msgid "Arrow Length"
-msgstr "Longueur de flèche:"
+msgstr "Longueur de Flèche"
 
 #: pcbnew/pcb_dimension.cpp:1980
-#, fuzzy
 msgid "Extension Line Offset"
-msgstr "Offset de ligne d'extension:"
+msgstr "Offset de Ligne d'Extension"
 
 #: pcbnew/pcb_dimension.cpp:1988
-#, fuzzy
 msgid "Text Position"
-msgstr "Position du texte:"
+msgstr "Position du Texte"
 
 #: pcbnew/pcb_dimension.cpp:1999
 msgid "Keep Aligned with Dimension"
@@ -52950,13 +52947,12 @@ msgid ""
 "project manager and create a project."
 msgstr ""
 "Ne peut pas mettre à jour le PCB, car l'éditeur de PCB est ouvert en mode "
-"autonome.\n"
-"Afin de créer/mettre à jour le PCB à partir du schéma, vous devrez lancer "
-"Kicad manager et créer un projet."
+"autonome. Afin de créer/mettre à jour le PCB à partir du schéma, vous devrez "
+"lancer Kicad manager et créer un projet."
 
 #: pcbnew/pcb_edit_frame.cpp:2338 pcbnew/pcbnew_jobs_handler.cpp:2400
 msgid "Eeschema netlist"
-msgstr "Netliste EEschema"
+msgstr "Netliste Eeschema"
 
 #: pcbnew/pcb_edit_frame.cpp:2349
 msgid ""
@@ -53115,7 +53111,7 @@ msgstr "'%s' n’a pas été analysé correctement."
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:684
 #, c-format
 msgid "'%s' was not fully parsed."
-msgstr "'%s' n'a pas été complètement  lu."
+msgstr "'%s' n'a pas été complètement lu."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:705
 msgid ""
@@ -53163,6 +53159,8 @@ msgid ""
 "Board outline has %d vertices outside the coordinate range; they were "
 "dropped."
 msgstr ""
+"Le contour du PCB a %d sommets hors de la plage de coordonnées; ils ont été "
+"supprimés."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:1839
 #, c-format
@@ -53245,7 +53243,7 @@ msgstr "Chargement nets..."
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:2957
 #, c-format
 msgid "Altium net %zu has no name; imported as '%s'."
-msgstr ""
+msgstr "Le net Altium %zu n'a pas de nom; importé en tant que '%s'."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:2978
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:3284
@@ -53258,6 +53256,8 @@ msgid ""
 "Polygon on layer '%s' has %d vertices outside the coordinate range; they "
 "were dropped."
 msgstr ""
+"Le polygone sur la couche '%s' a %d sommets hors de la plage de coordonnées; "
+"ils ont été supprimés."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:3028
 #, c-format
@@ -53274,6 +53274,8 @@ msgid ""
 "Altium rule '%s' applies to netclass '%s', which this board does not define. "
 "Its constraint is not imported."
 msgstr ""
+"La règle Altium '%s' s'applique à la netclasse '%s', que ce PCB ne définit "
+"pas. Sa contrainte n'est pas importée."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:3264
 msgid "Loading board regions..."
@@ -53513,7 +53515,7 @@ msgstr "Chargement rectangles..."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:6542
 msgid "Ignored a keep-out area with no restrictions."
-msgstr ""
+msgstr "Zone interdite sans aucune restriction ignorée."
 
 #: pcbnew/pcb_io/altium/pcb_io_altium_circuit_maker.h:38
 msgid "Altium Circuit Maker PCB files"
@@ -53539,7 +53541,7 @@ msgstr "Altium Designer fichiers PCB"
 
 #: pcbnew/pcb_io/altium/pcb_io_altium_designer.h:71
 msgid "Altium PCB Library or Integrated Library"
-msgstr "Librairie  PCB Altium ou librairie  intégrée"
+msgstr "Librairie PCB Altium ou librairie intégrée"
 
 #: pcbnew/pcb_io/altium/pcb_io_solidworks.h:32
 msgid "Solidworks PCB files"
@@ -53553,10 +53555,9 @@ msgid ""
 "and the schematic. "
 msgstr ""
 "Le fichier sélectionné indique que les nets peuvent être hors "
-"synchronisation avec le schéma.\n"
-"Il est recommandé d’effectuer une procédure « d’alignement de nets » dans "
-"CADSTAR et de ré-importer,\n"
-"afin d’éviter les incohérences entre le PCB et le schéma. "
+"synchronisation avec le schéma. Il est recommandé d’effectuer une procédure "
+"« d’alignement de nets » dans CADSTAR et de ré-importer, afin d’éviter les "
+"incohérences entre le PCB et le schéma. "
 
 #: pcbnew/pcb_io/cadstar/cadstar_pcb_archive_loader.cpp:134
 #, c-format
@@ -53575,7 +53576,7 @@ msgid ""
 "equivalent. These elements were not loaded."
 msgstr ""
 "Le projet CADSTAR contient des éléments de routage \"Trunk\" qui n’ont pas "
-"d’équivalent KiCad.  Ces éléments n'ont pas été chargés."
+"d’équivalent KiCad. Ces éléments n'ont pas été chargés."
 
 #: pcbnew/pcb_io/cadstar/cadstar_pcb_archive_loader.cpp:155
 #, c-format
@@ -53652,9 +53653,9 @@ msgid ""
 "equivalent. The area is neither a via nor route keepout area. The area was "
 "not imported."
 msgstr ""
-"La zone CADSTAR '%s’dans le composant en librairie  '%s’n’a pas d’équivalent "
-"KiCad. La zone n’est pas une zone interdite pour via ou piste. La zone n’a "
-"pas été importée."
+"La zone CADSTAR '%s' dans le composant en librairie '%s' n’a pas "
+"d’équivalent KiCad. La zone n’est pas une zone interdite pour via ou piste. "
+"La zone n’a pas été importée."
 
 #: pcbnew/pcb_io/cadstar/cadstar_pcb_archive_loader.cpp:1075
 #, c-format
@@ -53741,7 +53742,7 @@ msgid ""
 "areas are not supported in KiCad. Only the supported elements for the area "
 "were imported."
 msgstr ""
-"La zone CADSTAR '%s’est définie comme une zone de placement  dans CADSTAR. "
+"La zone CADSTAR '%s' est définie comme une zone de placement dans CADSTAR. "
 "Les zones de placement ne sont pas prises en charge dans KiCad. Seuls les "
 "éléments pris en charge ont été importés."
 
@@ -53852,9 +53853,9 @@ msgid ""
 "with such name exists. The layer has been loaded but no copper zone was "
 "created."
 msgstr ""
-"La couche CADSTAR '%s’ est définie comme une couche de plan électrique. "
-"Toutefois, aucun net avec un tel nom n’existe.\n"
-"La couche a été chargée mais aucune zone de cuivre n’a été créée."
+"La couche CADSTAR '%s' est définie comme une couche de plan électrique. "
+"Toutefois, aucun net avec un tel nom n’existe. La couche a été chargée mais "
+"aucune zone de cuivre n’a été créée."
 
 #: pcbnew/pcb_io/cadstar/cadstar_pcb_archive_loader.cpp:2167
 msgid ""
@@ -53973,9 +53974,9 @@ msgid ""
 "imported. Note: KiCad's version of 'Net Class' is closer to CADSTAR's 'Net "
 "Route Code' (which has been imported for all nets)."
 msgstr ""
-"Le projet CADSTAR contient des nets  avec une \"netclasse\" attribuée. KiCad "
+"Le projet CADSTAR contient des nets avec une \"netclasse\" attribuée. KiCad "
 "n’a pas d’équivalent à la classe Net de CADSTAR, de sorte que ces éléments "
-"n’ont pas été importés. Remarque : La version \"NetClasse\" de KiCad est "
+"n’ont pas été importés. Remarque : La version \"NetClasse\" de KiCad est "
 "plus proche du \"Net Route Code\" de CADSTAR (qui a été importé pour tous "
 "les nets)."
 
@@ -54063,11 +54064,11 @@ msgstr ""
 #: pcbnew/pcb_io/eagle/pcb_io_eagle.h:145
 #: pcbnew/pcb_io/kicad_legacy/pcb_io_kicad_legacy.h:72
 msgid "Eagle ver. 6.x XML PCB files"
-msgstr "Eagle ver. 6.x fichiers  PCB  XML"
+msgstr "Eagle ver. 6.x fichiers PCB XML"
 
 #: pcbnew/pcb_io/eagle/pcb_io_eagle.h:150
 msgid "Eagle ver. 6.x XML library files"
-msgstr "Eagle ver. 6.x fichiers librairie  XML"
+msgstr "Eagle ver. 6.x fichiers librairie XML"
 
 #: pcbnew/pcb_io/easyeda/pcb_io_easyeda_parser.cpp:780
 #, c-format
@@ -54077,7 +54078,7 @@ msgstr "Type de nœud SVGNODE inconnu %d"
 #: pcbnew/pcb_io/easyeda/pcb_io_easyeda_plugin.cpp:172
 #, c-format
 msgid "Unable to find a valid board in '%s'"
-msgstr "Impossible de trouver un PCB valide en '%s'."
+msgstr "Impossible de trouver un PCB valide en '%s'"
 
 #: pcbnew/pcb_io/easyeda/pcb_io_easyeda_plugin.cpp:269
 #: pcbnew/pcb_io/easyeda/pcb_io_easyeda_plugin.cpp:273
@@ -54122,13 +54123,13 @@ msgstr "Projet EasyEDA (JLCEDA) Pro"
 #: pcbnew/pcb_io/fabmaster/import_fabmaster.cpp:269
 #, c-format
 msgid "Unknown FABMASTER section %s:%s at row %zu."
-msgstr "Section FABMASTER inconnue %s: %s ligne %zu."
+msgstr "Section FABMASTER inconnue %s:%s ligne %zu."
 
 #: pcbnew/pcb_io/fabmaster/import_fabmaster.cpp:287
 #, c-format
 msgid "Invalid row size in J row %zu. Expecting 11 elements but found %zu."
 msgstr ""
-"Taille de ligne invalide dans la ligne J %zu.  Attendu 11 éléments, mais %zu "
+"Taille de ligne invalide dans la ligne J %zu. Attendu 11 éléments, mais %zu "
 "trouvés."
 
 #: pcbnew/pcb_io/fabmaster/import_fabmaster.cpp:310
@@ -54153,7 +54154,7 @@ msgstr "Ne peut trouver l’étiquette de colonne %s."
 #, c-format
 msgid "Invalid row size in row %zu. Expecting %zu elements but found %zu."
 msgstr ""
-"Taille invalide de ligne dans la ligne %zu.  Attendu %zu éléments, mais %zu "
+"Taille invalide de ligne dans la ligne %zu. Attendu %zu éléments, mais %zu "
 "trouvés."
 
 #: pcbnew/pcb_io/fabmaster/import_fabmaster.cpp:490
@@ -54175,7 +54176,7 @@ msgstr "Taille de pad non valide en ligne %zu."
 #: pcbnew/pcb_io/fabmaster/import_fabmaster.cpp:601
 #, c-format
 msgid "Expecting pad offset values but found %s:%s in row %zu."
-msgstr "Attendu valeurs d'offset pad mais trouvé  %s:%s en ligne %zu."
+msgstr "Attendu valeurs d'offset pad mais trouvé %s:%s en ligne %zu."
 
 #: pcbnew/pcb_io/fabmaster/import_fabmaster.cpp:657
 #, c-format
@@ -54342,7 +54343,7 @@ msgstr "Mot clé '%s' inconnu"
 #: pcbnew/pcb_io/geda/pcb_io_geda.cpp:1337
 #, c-format
 msgid "Element token contains %d parameters."
-msgstr "Element token contains %d parameters."
+msgstr "Le jeton Element contient %d paramètres."
 
 #: pcbnew/pcb_io/geda/pcb_io_geda.cpp:998
 #: pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.cpp:3616
@@ -54360,7 +54361,7 @@ msgstr "Fichier inattendu '%s' trouvé en librairie '%s'."
 #: pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.cpp:3653
 #, c-format
 msgid "Footprint library '%s' cannot be deleted."
-msgstr "La librairie d'empreintes  '%s' ne peut pas être supprimée."
+msgstr "La librairie d'empreintes '%s' ne peut pas être supprimée."
 
 #: pcbnew/pcb_io/geda/pcb_io_geda.cpp:1305
 #, c-format
@@ -54479,12 +54480,12 @@ msgstr "Manque '$EndMODULE' pour le MODULE '%s'."
 #: pcbnew/pcb_io/kicad_legacy/pcb_io_kicad_legacy.cpp:1426
 #, c-format
 msgid "Unknown padshape '%c=0x%02x' on line: %d of footprint: '%s'."
-msgstr "Forme de pad '%c=0x%02x' inconnue ligne: %d, empreinte:'%s'."
+msgstr "Forme de pad '%c=0x%02x' inconnue ligne: %d, empreinte: '%s'."
 
 #: pcbnew/pcb_io/kicad_legacy/pcb_io_kicad_legacy.cpp:1617
 #, c-format
 msgid "Unknown PCB_SHAPE type:'%c=0x%02x' on line %d of footprint '%s'."
-msgstr "Type PCB_SHAPE inconnu: '%c=0x%02x'  ligne:%d de l'empreinte:'%s'."
+msgstr "Type PCB_SHAPE inconnu: '%c=0x%02x' ligne:%d de l'empreinte:'%s'."
 
 #: pcbnew/pcb_io/kicad_legacy/pcb_io_kicad_legacy.cpp:2435
 #, c-format
@@ -54525,7 +54526,7 @@ msgid ""
 "Invalid floating point number in file: '%s'\n"
 "line: %d, offset: %d"
 msgstr ""
-"Nombre flottant invalide dans le fichier: fichier '%s'\n"
+"Nombre flottant invalide dans le fichier: '%s'\n"
 "ligne: %d, offset: %d"
 
 #: pcbnew/pcb_io/kicad_legacy/pcb_io_kicad_legacy.cpp:2928
@@ -54541,7 +54542,7 @@ msgstr ""
 #: pcbnew/pcb_io/kicad_legacy/pcb_io_kicad_legacy.cpp:3114
 #, c-format
 msgid "File '%s' is not a legacy library."
-msgstr "Le fichier '%s'  n'est pas une librairie à l'ancien format."
+msgstr "Le fichier '%s' n'est pas une librairie à l'ancien format."
 
 #: pcbnew/pcb_io/kicad_legacy/pcb_io_kicad_legacy.h:77
 msgid "Legacy footprint library files"
@@ -54575,7 +54576,7 @@ msgstr "type via inconnu %d"
 #: pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.cpp:3018
 #, c-format
 msgid "unknown zone corner smoothing type %d"
-msgstr "unknown zone corner smoothing type %d"
+msgstr "type de lissage de coin de zone inconnu %d"
 
 #: pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.cpp:3262
 msgid "This file does not contain a PCB."
@@ -54778,8 +54779,7 @@ msgstr ""
 #, c-format
 msgid "Invalid padstack layer '%s' in file '%s' at line %d, offset %d."
 msgstr ""
-"Invalide couche de pile de pad '%s'  dans le fichier '%s' ligne %d, offset "
-"%d."
+"Invalide couche de pile de pad '%s' dans le fichier '%s' ligne %d, offset %d."
 
 #: pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr_parser.cpp:8604
 msgid ""
@@ -54970,7 +54970,7 @@ msgstr "Pas de couche sélectionnée pour le tracé."
 #, c-format
 msgid "Color theme '%s' not found, will use theme from PCB Editor.\n"
 msgstr ""
-"Thème de couleur '%s' introuvable,  le thème de l'éditeur PCB sera utilisé.\n"
+"Thème de couleur '%s' introuvable, le thème de l'éditeur PCB sera utilisé.\n"
 
 #: pcbnew/pcb_point.cpp:230
 msgid "PCB Point"
@@ -55347,19 +55347,19 @@ msgid ""
 msgstr ""
 "<table>\n"
 "    <tr>\n"
-"        <th>Markup</th>\n"
+"        <th>Balisage</th>\n"
 "        <th></th>\n"
-"        <th>Result</th>\n"
+"        <th>Résultat</th>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>^{superscript}</samp></td>\n"
 "        <td></td>\n"
-"        <td>&nbsp;<br><samp><sup>superscript</sup>&nbsp;</samp></td>\n"
+"        <td>&nbsp;<br><samp><sup>exposant</sup>&nbsp;</samp></td>\n"
 "    </tr>\n"
 "    <tr>\n"
-"        <td>&nbsp;<br><samp>Driver Board^{Rev A}</samp></td>\n"
+"        <td>&nbsp;<br><samp>Carte Pilote^{Rev A}</samp></td>\n"
 "        <td></td>\n"
-"        <td>&nbsp;<br><samp>Driver Board<sup>Rev A</sup></samp></td>\n"
+"        <td>&nbsp;<br><samp>Carte Pilote<sup>Rev A</sup></samp></td>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td><br></td>\n"
@@ -55367,7 +55367,7 @@ msgstr ""
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>_{subscript}</samp></td>\n"
 "        <td></td>\n"
-"        <td>&nbsp;<br><samp><sub>subscript</sub>&nbsp;</samp></td>\n"
+"        <td>&nbsp;<br><samp><sub>indice</sub>&nbsp;</samp></td>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>D_{0} - D_{15}</samp></td>\n"
@@ -55381,9 +55381,9 @@ msgstr ""
 "        <td> &nbsp;<br><samp>~{overbar}</samp><br> &nbsp;<br><samp>~{CLK}</"
 "samp></td>\n"
 "        <td></td>\n"
-"        <td> <samp><u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u></"
-"samp><br> <samp>overbar</samp><br> <samp><u>&nbsp;&nbsp;&nbsp;</u></"
-"samp><br> <samp>CLK</samp></td>\n"
+"        <td> <samp><u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u></"
+"samp><br> <samp>surligné</samp><br> <samp><u>&nbsp;&nbsp;&nbsp;</u></samp>"
+"<br> <samp>CLK</samp></td>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td></td>\n"
@@ -55391,33 +55391,33 @@ msgstr ""
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>${variable}</samp></td>\n"
 "        <td></td>\n"
-"        <td>&nbsp;<br><samp><i>variable_value</i></samp></td>\n"
+"        <td>&nbsp;<br><samp><i>valeur_variable</i></samp></td>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>${PROJECTNAME}</samp></td>\n"
 "        <td></td>\n"
-"        <td>&nbsp;<br><samp>MyBoard</samp></td>\n"
+"        <td>&nbsp;<br><samp>MonCircuit</samp></td>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td><br></td>\n"
 "    </tr>\n"
 "    <tr>\n"
-"        <th>PCB Variables</th>\n"
+"        <th>Variables PCB</th>\n"
 "        <th></th>\n"
 "        <th></th>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>${FILENAME}</samp></td>\n"
 "        <td></td>\n"
-"        <td>&nbsp;<br><samp>board.kicad_pcb</samp></td>\n"
+"        <td>&nbsp;<br><samp>circuit.kicad_pcb</samp></td>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>${FILEPATH}</samp></td>\n"
 "        <td></td>\n"
-"        <td>&nbsp;<br><samp>/path/to/board.kicad_pcb</samp></td>\n"
+"        <td>&nbsp;<br><samp>/chemin/vers/circuit.kicad_pcb</samp></td>\n"
 "    </tr>\n"
 "    <tr>\n"
-"        <td>&nbsp;<br><samp>${LAYER}</samp> (in text/tables)</td>\n"
+"        <td>&nbsp;<br><samp>${LAYER}</samp> (dans les textes/tables)</td>\n"
 "        <td></td>\n"
 "        <td>&nbsp;<br><samp>F.Cu, B.Cu, F.SilkS...</samp></td>\n"
 "    </tr>\n"
@@ -55425,15 +55425,15 @@ msgstr ""
 "        <td><br></td>\n"
 "    </tr>\n"
 "    <tr>\n"
-"        <th>Footprint Cross-References</th>\n"
+"        <th>Références Croisées d'Empreintes</th>\n"
 "        <th></th>\n"
 "        <th></th>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>${refdes:field}</samp></td>\n"
 "        <td></td>\n"
-"        <td>&nbsp;<br><samp><i>field_value</i> of footprint <i>refdes</i></"
-"samp></td>\n"
+"        <td>&nbsp;<br><samp><i>valeur_champ</i> de l'empreinte <i>refdes</i>"
+"</samp></td>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>${U1:REFERENCE}</samp></td>\n"
@@ -55459,14 +55459,14 @@ msgstr ""
 "        <td><br></td>\n"
 "    </tr>\n"
 "    <tr>\n"
-"        <th>Pad/Pin Functions</th>\n"
+"        <th>Fonctions de Pad/Pin</th>\n"
 "        <th></th>\n"
 "        <th></th>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>${refdes:NET_NAME(pad)}</samp></td>\n"
 "        <td></td>\n"
-"        <td>&nbsp;<br><samp>Net name connected to pad</samp></td>\n"
+"        <td>&nbsp;<br><samp>Nom du net connecté au pad</samp></td>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>${U1:NET_NAME(5)}</samp></td>\n"
@@ -55476,17 +55476,17 @@ msgstr ""
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>${refdes:SHORT_NET_NAME(pad)}</samp></td>\n"
 "        <td></td>\n"
-"        <td>&nbsp;<br><samp>Short net name or NC</samp></td>\n"
+"        <td>&nbsp;<br><samp>Nom court du net ou NC</samp></td>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>${J1:SHORT_NET_NAME(3)}</samp></td>\n"
 "        <td></td>\n"
-"        <td>&nbsp;<br><samp>GND</samp> or <samp>NC</samp></td>\n"
+"        <td>&nbsp;<br><samp>GND</samp> ou <samp>NC</samp></td>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>${refdes:NET_CLASS(pad)}</samp></td>\n"
 "        <td></td>\n"
-"        <td>&nbsp;<br><samp>Net class for pad</samp></td>\n"
+"        <td>&nbsp;<br><samp>Netclasse du pad</samp></td>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>${J1:NET_CLASS(1)}</samp></td>\n"
@@ -55496,7 +55496,7 @@ msgstr ""
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>${refdes:PIN_NAME(pad)}</samp></td>\n"
 "        <td></td>\n"
-"        <td>&nbsp;<br><samp>Pin function/name</samp></td>\n"
+"        <td>&nbsp;<br><samp>Fonction/nom de la pin</samp></td>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>${U1:PIN_NAME(5)}</samp></td>\n"
@@ -55507,22 +55507,22 @@ msgstr ""
 "        <td><br></td>\n"
 "    </tr>\n"
 "    <tr>\n"
-"        <th>Table Variables</th>\n"
+"        <th>Variables de Table</th>\n"
 "        <th></th>\n"
 "        <th></th>\n"
 "    </tr>\n"
 "    <tr>\n"
-"        <td>&nbsp;<br><samp>${ROW}</samp> (in tables)</td>\n"
+"        <td>&nbsp;<br><samp>${ROW}</samp> (dans les tables)</td>\n"
 "        <td></td>\n"
 "        <td>&nbsp;<br><samp>1, 2, 3...</samp></td>\n"
 "    </tr>\n"
 "    <tr>\n"
-"        <td>&nbsp;<br><samp>${COL}</samp> (in tables)</td>\n"
+"        <td>&nbsp;<br><samp>${COL}</samp> (dans les tables)</td>\n"
 "        <td></td>\n"
 "        <td>&nbsp;<br><samp>1, 2, 3...</samp></td>\n"
 "    </tr>\n"
 "    <tr>\n"
-"        <td>&nbsp;<br><samp>${ADDR}</samp> (in tables)</td>\n"
+"        <td>&nbsp;<br><samp>${ADDR}</samp> (dans les tables)</td>\n"
 "        <td></td>\n"
 "        <td>&nbsp;<br><samp>A1, B2, C3...</samp></td>\n"
 "    </tr>\n"
@@ -55530,14 +55530,14 @@ msgstr ""
 "        <td><br></td>\n"
 "    </tr>\n"
 "    <tr>\n"
-"        <th>Math Expressions</th>\n"
+"        <th>Expressions Mathématiques</th>\n"
 "        <th></th>\n"
 "        <th></th>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>@{expression}</samp></td>\n"
 "        <td></td>\n"
-"        <td>&nbsp;<br><samp><i>evaluated_result</i></samp></td>\n"
+"        <td>&nbsp;<br><samp><i>résultat_évalué</i></samp></td>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>@{2 + 3}</samp></td>\n"
@@ -55547,13 +55547,13 @@ msgstr ""
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>@{${ROW} - 1}</samp></td>\n"
 "        <td></td>\n"
-"        <td>&nbsp;<br><samp>3</samp> (when ROW=4)</td>\n"
+"        <td>&nbsp;<br><samp>3</samp> (quand ROW=4)</td>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td><br></td>\n"
 "    </tr>\n"
 "    <tr>\n"
-"        <th>String Comparison & Conditional Text</th>\n"
+"        <th>Comparaison de Chaînes & Texte Conditionnel</th>\n"
 "        <th></th>\n"
 "        <th></th>\n"
 "    </tr>\n"
@@ -55568,64 +55568,66 @@ msgstr ""
 "        <td>&nbsp;<br><samp>1</samp></td>\n"
 "    </tr>\n"
 "    <tr>\n"
-"        <td>&nbsp;<br><samp>@{if(condition, true_val, false_val)}</samp></"
-"td>\n"
+"        <td>&nbsp;<br><samp>@{if(condition, true_val, false_val)}</samp></td>"
+"\n"
 "        <td></td>\n"
-"        <td>&nbsp;<br><samp>Conditional text display</samp></td>\n"
+"        <td>&nbsp;<br><samp>Affichage de texte conditionnel</samp></td>\n"
 "    </tr>\n"
 "    <tr>\n"
-"        <td>&nbsp;<br><samp>@{if(\"${LAYER}\" == \"F.Cu\", \"TOP\", "
-"\"BOTTOM\")}</samp></td>\n"
+"        <td>&nbsp;<br><samp>@{if(\"${LAYER}\" == \"F.Cu\", \"DESSUS\", "
+"\"DESSOUS\")}</samp></td>\n"
 "        <td></td>\n"
-"        <td>&nbsp;<br><samp>TOP</samp> (on front layer) or <samp>BOTTOM</"
+"        <td>&nbsp;<br><samp>DESSUS</samp> (sur la couche dessus) ou <samp>"
+"DESSOUS</samp></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>@{if(${ROW} > 5, \"Haut\", \"Bas\")}</samp></td>"
+"\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp>Les comparaisons numériques fonctionnent aussi</"
 "samp></td>\n"
-"    </tr>\n"
-"    <tr>\n"
-"        <td>&nbsp;<br><samp>@{if(${ROW} > 5, \"High\", \"Low\")}</samp></"
-"td>\n"
-"        <td></td>\n"
-"        <td>&nbsp;<br><samp>Numeric comparisons work too</samp></td>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td><br></td>\n"
 "    </tr>\n"
 "    <tr>\n"
-"        <th>Escape Sequences</th>\n"
+"        <th>Séquences d'Échappement</th>\n"
 "        <th></th>\n"
 "        <th></th>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>\\${LITERAL}</samp></td>\n"
 "        <td></td>\n"
-"        <td>&nbsp;<br><samp>${LITERAL}</samp> (not expanded)</td>\n"
+"        <td>&nbsp;<br><samp>${LITERAL}</samp> (non développé)</td>\n"
 "    </tr>\n"
 "    <tr>\n"
-"        <td>&nbsp;<br><samp>Price: \\$25.00</samp></td>\n"
+"        <td>&nbsp;<br><samp>Prix: \\$25.00</samp></td>\n"
 "        <td></td>\n"
-"        <td>&nbsp;<br><samp>Price: $25.00</samp></td>\n"
+"        <td>&nbsp;<br><samp>Prix: $25.00</samp></td>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>\\@{x+y}</samp></td>\n"
 "        <td></td>\n"
-"        <td>&nbsp;<br><samp>@{x+y}</samp> (not evaluated)</td>\n"
+"        <td>&nbsp;<br><samp>@{x+y}</samp> (non évalué)</td>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td><br></td>\n"
 "    </tr>\n"
 "    <tr>\n"
-"        <th>Nested Variables</th>\n"
+"        <th>Variables Imbriquées</th>\n"
 "        <th></th>\n"
 "        <th></th>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>${U1:NET_NAME(@{${ROW}-2})}</samp></td>\n"
 "        <td></td>\n"
-"        <td>&nbsp;<br><samp>Dynamic net lookup in tables</samp></td>\n"
+"        <td>&nbsp;<br><samp>Recherche dynamique de net dans les tables</samp>"
+"</td>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>${U${ROW}:VALUE}</samp></td>\n"
 "        <td></td>\n"
-"        <td>&nbsp;<br><samp>Dynamic footprint reference</samp></td>\n"
+"        <td>&nbsp;<br><samp>Référence d'empreinte dynamique</samp></td>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td><br></td>\n"
@@ -55633,18 +55635,19 @@ msgstr ""
 "</table>\n"
 "<p></p>\n"
 "<p></p>\n"
-"<i>Note that markup has precedence over variable expansion.</i>\n"
+"<i>Notez que le balisage a priorité sur l'expansion des variables.</i>\n"
 "<p></p>\n"
-"<p><b>Footprint Cross-References:</b> Reference fields and pads on other "
-"footprints using <samp>${refdes:field}</samp> or <samp>$"
-"{refdes:function(pad)}</samp> syntax.</p>\n"
-"<p><b>Nested Variables:</b> Variables can contain other variables. Inner "
-"variables are expanded first. Maximum nesting depth: 10 levels.</p>\n"
-"<p><b>Error Messages:</b></p>\n"
+"<p><b>Références Croisées d'Empreintes:</b> Référencer les champs et les "
+"pads d'autres empreintes avec la syntaxe <samp>${refdes:field}</samp> ou "
+"<samp>${refdes:function(pad)}</samp>.</p>\n"
+"<p><b>Variables Imbriquées:</b> Les variables peuvent contenir d'autres "
+"variables. Les variables internes sont développées en premier. Profondeur "
+"d'imbrication maximale: 10 niveaux.</p>\n"
+"<p><b>Messages d'Erreur:</b></p>\n"
 "<ul>\n"
-"<li><samp>&lt;UNRESOLVED: token&gt;</samp> - Variable or function cannot be "
-"resolved</li>\n"
-"<li><samp>&lt;Unknown reference: U1&gt;</samp> - Footprint not found</li>\n"
+"<li><samp>&lt;UNRESOLVED: token&gt;</samp> - La variable ou la fonction ne "
+"peut pas être résolue</li>\n"
+"<li><samp>&lt;Unknown reference: U1&gt;</samp> - Empreinte non trouvée</li>\n"
 "</ul>\n"
 "\n"
 
@@ -55660,12 +55663,12 @@ msgstr "Propriétés de Bordure"
 #: pcbnew/pcb_track.cpp:177
 #, c-format
 msgid "Blind via %s on %s"
-msgstr "Via borgne  %s  sur %s"
+msgstr "Via borgne %s sur %s"
 
 #: pcbnew/pcb_track.cpp:178
 #, c-format
 msgid "Buried via %s on %s"
-msgstr "Via enterrée  %s  sur %s"
+msgstr "Via enterrée %s sur %s"
 
 #: pcbnew/pcb_track.cpp:179
 #, c-format
@@ -55829,9 +55832,8 @@ msgid "Post-machining"
 msgstr "Post-usinage"
 
 #: pcbnew/pcb_track.cpp:3280
-#, fuzzy
 msgid "Automatically Update Net"
-msgstr "Mise à jour automatique des nets de via"
+msgstr "Mise à Jour Automatique du Net"
 
 #: pcbnew/pcb_track.cpp:3290 pcbnew/widgets/pcb_properties_panel.cpp:669
 msgid "Layer Top"
@@ -55927,8 +55929,7 @@ msgstr "Couche non reconnue '%s'"
 #, c-format
 msgid "Missing footprint argument (A, B, or reference designator) to %s."
 msgstr ""
-"Identificateur d'empreinte manquant  (A, B, ou référence schématique) pour "
-"%s."
+"Identificateur d'empreinte manquant (A, B, ou référence schématique) pour %s."
 
 #: pcbnew/pcbexpr_functions.cpp:588
 msgid "Footprint's courtyard is not a single, closed shape."
@@ -56048,7 +56049,7 @@ msgstr "Erreur lors de l'écriture du fichier '%s'.\n"
 #: pcbnew/pcbnew_jobs_handler.cpp:1596
 #, c-format
 msgid "Wrote board statistics to '%s'.\n"
-msgstr "Écriture des statistiques du PCBe dans '%s'.\n"
+msgstr "Écriture des statistiques du PCB dans '%s'.\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:1936 pcbnew/pcbnew_jobs_handler.cpp:2014
 #, c-format
@@ -56143,7 +56144,7 @@ msgstr "Impossible de créer le fichier IPC-D-356\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:2691
 msgid "Successfully saved board file using the latest format\n"
-msgstr "Sauvegarde réussie du fichierPCB au format le plus récent\n"
+msgstr "Sauvegarde réussie du fichier PCB au format le plus récent\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:2695
 msgid "Board file was not updated\n"
@@ -56424,7 +56425,7 @@ msgstr "Ajouter une microvia à la fin de la piste en cours."
 
 #: pcbnew/router/router_tool.cpp:181
 msgid "Select Layer and Place Through Via..."
-msgstr "Sélection Couche  et Place Via Traversante..."
+msgstr "Sélection Couche et Place Via Traversante..."
 
 #: pcbnew/router/router_tool.cpp:182
 msgid ""
@@ -56436,7 +56437,7 @@ msgstr ""
 
 #: pcbnew/router/router_tool.cpp:192
 msgid "Select Layer and Place Blind/Buried Via..."
-msgstr "Sélection Couche  et Place Via Aveugle/Enterrée..."
+msgstr "Sélection Couche et Place Via Aveugle/Enterrée..."
 
 #: pcbnew/router/router_tool.cpp:193
 msgid ""
@@ -56448,7 +56449,7 @@ msgstr ""
 
 #: pcbnew/router/router_tool.cpp:201
 msgid "Select Layer and Place Micro Via..."
-msgstr "Sélection Couche  et Place MicroVia..."
+msgstr "Sélection Couche et Place MicroVia..."
 
 #: pcbnew/router/router_tool.cpp:202
 msgid ""
@@ -56769,7 +56770,7 @@ msgstr "Manque dans le Fichier Session file la section \"library_out\""
 #: pcbnew/specctra_import_export/specctra_import.cpp:574
 #, c-format
 msgid "A wire_via refers to missing padstack '%s'."
-msgstr "Une 'wire_via'  a une référence vers un padstack '%s' manquant."
+msgstr "Une 'wire_via' a une référence vers un padstack '%s' manquant."
 
 #: pcbnew/specctra_import_export/specctra_import.cpp:593
 #, c-format
@@ -56873,7 +56874,7 @@ msgstr "Exporter Netliste du PCB"
 
 #: pcbnew/tools/board_editor_control.cpp:667
 msgid "KiCad board netlist files"
-msgstr "Fichiers netlistes de PCB  KiCad"
+msgstr "Fichiers netlistes de PCB KiCad"
 
 #: pcbnew/tools/board_editor_control.cpp:729
 #, fuzzy, c-format
@@ -56912,7 +56913,7 @@ msgid ""
 "order to create or update PCBs from schematics, you must launch the KiCad "
 "project manager and create a project."
 msgstr ""
-"Ne peut pas mettre à jour le PCB, car Pcbnew est ouvert en mode autonome.\n"
+"Ne peut pas mettre à jour le PCB, car Pcbnew est ouvert en mode autonome. "
 "Afin de créer/mettre à jour le PCB à partir du schéma, vous devrez lancer "
 "Kicad manager et créez un projet."
 
@@ -57372,7 +57373,7 @@ msgstr ""
 #: pcbnew/tools/board_inspection_tool.cpp:1710
 #, c-format
 msgid "Resolved width constraints: min %s; opt %s; max %s."
-msgstr "Résolu contraintes d'écart: min %s; opt %s; max %s."
+msgstr "Résolu contraintes de largeur: min %s; opt %s; max %s."
 
 #: pcbnew/tools/board_inspection_tool.cpp:1730
 #, c-format
@@ -57427,7 +57428,7 @@ msgstr "Résolu, pâte à souder, marge relative : %s."
 #: pcbnew/tools/board_inspection_tool.cpp:1833
 #, c-format
 msgid "Resolved height constraints: min %s; opt %s; max %s."
-msgstr "Résolu contraintes d'écart: min %s; opt %s; max %s."
+msgstr "Résolu contraintes de hauteur: min %s; opt %s; max %s."
 
 #: pcbnew/tools/board_inspection_tool.cpp:1849
 #, c-format
@@ -57556,7 +57557,7 @@ msgstr "Tracer Courbe de Bezier"
 
 #: pcbnew/tools/drawing_tool.cpp:927
 msgid "Place point"
-msgstr "Place point"
+msgstr "Placer point"
 
 #: pcbnew/tools/drawing_tool.cpp:1556
 msgid "Draw Barcode"
@@ -57580,7 +57581,7 @@ msgstr "La position de la via viole le DRC."
 
 #: pcbnew/tools/drawing_tool.cpp:4421
 msgid "Place via"
-msgstr "Place via"
+msgstr "Placer via"
 
 #: pcbnew/tools/drc_tool.cpp:323
 msgid "Edit Footprint Properties..."
@@ -57828,7 +57829,7 @@ msgid ""
 "Press <esc> to cancel all; double-click to finish"
 msgstr ""
 "Cliquez pour placer %s (élément %zu de %zu)\n"
-"Appuyez sur <esc>pour tout annuler; double-cliquez pour terminer"
+"Appuyez sur <esc> pour tout annuler; double-cliquez pour terminer"
 
 #: pcbnew/tools/edit_tool_move_fct.cpp:902
 #, c-format
@@ -58014,7 +58015,7 @@ msgstr "Résolution de la topologie %d de %d (composants %d/%d)"
 #: pcbnew/tools/multichannel_tool.cpp:957
 #, c-format
 msgid "Rule Area topologies do not match: %s"
-msgstr "Les topologies des zones  à règles ne correspondent pas : %s"
+msgstr "Les topologies des zones à règles ne correspondent pas : %s"
 
 #: pcbnew/tools/multichannel_tool.cpp:983
 #: pcbnew/tools/multichannel_tool.cpp:1047
@@ -58087,7 +58088,9 @@ msgstr "Nombre total de composants dans la zone cible : %d"
 msgid ""
 "Target area components:\n"
 "%s"
-msgstr "Composants de la zone cible : %s"
+msgstr ""
+"Composants de la zone cible :\n"
+"%s"
 
 #: pcbnew/tools/multichannel_tool.cpp:2335
 msgid ""
@@ -58125,7 +58128,7 @@ msgstr "Renuméroter Pads"
 
 #: pcbnew/tools/pad_tool.cpp:673
 msgid "Place pad"
-msgstr "Place pad"
+msgstr "Placer pad"
 
 #: pcbnew/tools/pad_tool.cpp:703 pcbnew/tools/pad_tool.cpp:716
 msgid "Edit Pad"
@@ -58223,7 +58226,7 @@ msgstr "Ajouter une table du \"stackup\" du PCB sur une couche graphique"
 
 #: pcbnew/tools/pcb_actions.cpp:194
 msgid "Place Point"
-msgstr "Place Point"
+msgstr "Placer Point"
 
 #: pcbnew/tools/pcb_actions.cpp:195
 msgid "Add reference/snap points"
@@ -58263,7 +58266,7 @@ msgstr "Augmenter Amplitude"
 
 #: pcbnew/tools/pcb_actions.cpp:260
 msgid "Increase tuning pattern amplitude by one step."
-msgstr "Augmenter  l'amplitude du modèles d'ajustage d'un pas."
+msgstr "Augmenter l'amplitude du modèle d'ajustage d'un pas."
 
 #: pcbnew/tools/pcb_actions.cpp:268
 msgid "Decrease Amplitude"
@@ -58283,7 +58286,7 @@ msgstr "Tracer Cotations Centrées"
 
 #: pcbnew/tools/pcb_actions.cpp:293
 msgid "Draw Radial Dimensions"
-msgstr "Ajouter  Cotes Radiales"
+msgstr "Ajouter Cotes Radiales"
 
 #: pcbnew/tools/pcb_actions.cpp:302
 msgid "Draw Orthogonal Dimensions"
@@ -58460,7 +58463,7 @@ msgstr "Dupliquer et Incrémenter"
 
 #: pcbnew/tools/pcb_actions.cpp:634
 msgid "Duplicates the selected item(s), incrementing pad numbers"
-msgstr "Dupliquer la sélection, en incrémentant les numéros  de pastilles"
+msgstr "Dupliquer la sélection, en incrémentant les numéros de pastilles"
 
 #: pcbnew/tools/pcb_actions.cpp:642
 msgid "Move Exactly..."
@@ -58710,7 +58713,7 @@ msgstr "Insérer Empreinte dans le PCB"
 
 #: pcbnew/tools/pcb_actions.cpp:972
 msgid "Insert footprint into current board"
-msgstr "Insérer l'empreinte dans le circuit  imprimé"
+msgstr "Insérer l'empreinte dans le circuit imprimé"
 
 #: pcbnew/tools/pcb_actions.cpp:978
 msgid "Display previous footprint"
@@ -58757,7 +58760,7 @@ msgid ""
 "Remove or restore the unconnected inner layers on through hole pads and vias"
 msgstr ""
 "Supprimer ou réinitialiser les couches intérieures non connectées aux pads "
-"traversants et  vias"
+"traversants et vias"
 
 #: pcbnew/tools/pcb_actions.cpp:1023
 msgid "Assign a different footprint from the library"
@@ -58967,7 +58970,7 @@ msgstr "Importer Fichier de Circuit Imprimé Non-KiCad..."
 
 #: pcbnew/tools/pcb_actions.cpp:1228
 msgid "Import board file from other applications"
-msgstr "Charger un fichier circuit imprimé  provenant d’autres applications"
+msgstr "Charger un fichier circuit imprimé provenant d’autres applications"
 
 #: pcbnew/tools/pcb_actions.cpp:1234
 msgid "Export Footprints..."
@@ -59022,7 +59025,7 @@ msgstr "Gerbers (.gbr)..."
 
 #: pcbnew/tools/pcb_actions.cpp:1271
 msgid "Generate Gerbers for fabrication"
-msgstr "Générer les fichiers Gerber  pour la fabrication"
+msgstr "Générer les fichiers Gerber pour la fabrication"
 
 #: pcbnew/tools/pcb_actions.cpp:1277
 msgid "Drill Files (.drl)..."
@@ -59038,8 +59041,7 @@ msgstr "Placement des Composants (.pos, .gbr)..."
 
 #: pcbnew/tools/pcb_actions.cpp:1285
 msgid "Generate component placement file(s) for pick and place"
-msgstr ""
-"Générer le fichier de position des compoasnts  pour machine d'insertion"
+msgstr "Générer le fichier de position des compoasnts pour machine d'insertion"
 
 #: pcbnew/tools/pcb_actions.cpp:1291
 msgid "Footprint Report (.rpt)..."
@@ -59116,8 +59118,8 @@ msgstr "Exporter Fichier Association Empreintes (.cmp)..."
 #: pcbnew/tools/pcb_actions.cpp:1355
 msgid "Export footprint association file (*.cmp) for schematic back annotation"
 msgstr ""
-"Exporter le fichier d'association d'empreintes (*.cmp) pour  rétro-"
-"annotation des champs empreintes du schema"
+"Exporter le fichier d'association d'empreintes (*.cmp) pour rétro-annotation "
+"des champs empreintes du schema"
 
 #: pcbnew/tools/pcb_actions.cpp:1367
 msgid "Collect And Embed 3D Models"
@@ -59165,7 +59167,7 @@ msgid ""
 "width setting"
 msgstr ""
 "Largeur de piste automatique: si on démarre sur une piste existante, "
-"utiliser sa largeur au lieu d'utiliser la largeur  courante"
+"utiliser sa largeur au lieu d'utiliser la largeur courante"
 
 #: pcbnew/tools/pcb_actions.cpp:1434
 msgid "Duplicate Zone onto Layer..."
@@ -59899,7 +59901,7 @@ msgstr ""
 
 #: pcbnew/tools/pcb_actions.cpp:2533
 msgid "Generate Placement Rule Areas..."
-msgstr "Générer  Zones de Règles de Placement..."
+msgstr "Générer Zones de Règles de Placement..."
 
 #: pcbnew/tools/pcb_actions.cpp:2534
 msgid "Creates best-fit placement rule areas"
@@ -60199,7 +60201,7 @@ msgstr "Paire de Couches Prédéfinies"
 
 #: pcbnew/tools/pcb_control.cpp:847
 msgid "Item locked."
-msgstr "Elément  verrouillé."
+msgstr "Elément verrouillé."
 
 #: pcbnew/tools/pcb_control.cpp:1070
 msgid ""
@@ -60580,7 +60582,7 @@ msgstr "Vérification des pistes dans les pads..."
 
 #: pcbnew/tracks_cleaner.cpp:124
 msgid "Removing tracks in pads..."
-msgstr "Suppression des pistes  dans les pads..."
+msgstr "Suppression des pistes dans les pads..."
 
 #: pcbnew/tracks_cleaner.cpp:138
 msgid "Checking dangling tracks and vias..."
@@ -60920,7 +60922,7 @@ msgstr ""
 #: pcbnew/widgets/appearance_controls.cpp:745
 #: pcbnew/widgets/appearance_controls.cpp:2697
 msgid "Net and netclass colors are not shown"
-msgstr "Les couleurs de nets et et de netclasses ne sont pas affichées"
+msgstr "Les couleurs de nets et de netclasses ne sont pas affichées"
 
 #: pcbnew/widgets/appearance_controls.cpp:756
 #: pcbnew/widgets/appearance_controls.cpp:2702
@@ -61448,15 +61450,15 @@ msgstr "Surbrillance du Net Sélectionné"
 
 #: pcbnew/widgets/pcb_net_inspector_panel.cpp:1110
 msgid "Rename Selected Net..."
-msgstr "Renommer Net  Sélectionné..."
+msgstr "Renommer Net Sélectionné..."
 
 #: pcbnew/widgets/pcb_net_inspector_panel.cpp:1114
 msgid "Delete Selected Net"
-msgstr "Supprimer Net  Sélectionné"
+msgstr "Supprimer Net Sélectionné"
 
 #: pcbnew/widgets/pcb_net_inspector_panel.cpp:1120
 msgid "Add Net..."
-msgstr "Ajouter  Net..."
+msgstr "Ajouter Net..."
 
 #: pcbnew/widgets/pcb_net_inspector_panel.cpp:1133
 msgid "Highlight Selected Nets"
@@ -61747,7 +61749,7 @@ msgstr "Orientation des Hachures"
 
 #: pcbnew/zone.cpp:2169
 msgid "Cannot be less than zone minimum width"
-msgstr "Ne peut pas être plus petit que la largeur minimum de zone."
+msgstr "Ne peut pas être plus petit que la largeur minimum de zone"
 
 #: pcbnew/zone.cpp:2174
 msgid "Hatch Width"
@@ -61922,7 +61924,7 @@ msgstr ""
 
 #: resources/linux/launchers/org.kicad.eeschema.desktop.in:10
 msgid "KiCad Schematic Editor (Standalone)"
-msgstr "Editeur de Schématique KiCad (indépendant)."
+msgstr "Editeur de Schématique KiCad (indépendant)"
 
 #: resources/linux/launchers/org.kicad.eeschema.desktop.in:11
 msgid "Schematic Capture Tool"
@@ -61950,7 +61952,7 @@ msgstr "gerbview;PCB;Gerber ;"
 
 #: resources/linux/launchers/org.kicad.kicad.desktop.in:9
 msgid "Projectmanager;"
-msgstr "Projectmanager;"
+msgstr "Projectmanager;Gestionnaire de projets;"
 
 #: resources/linux/launchers/org.kicad.kicad.desktop.in:12
 msgid "EDA Suite"
@@ -61998,10 +62000,9 @@ msgstr "Suite d’outils pour la conception schématique et des circuits imprim�
 
 #: resources/linux/metainfo/org.kicad.kicad.metainfo.xml.in:35
 msgid "EDA"
-msgstr ""
+msgstr "EDA"
 
 #: resources/linux/metainfo/org.kicad.kicad.metainfo.xml.in:38
-#, fuzzy
 msgid "Circuit board"
 msgstr "Circuit imprimé"
 
