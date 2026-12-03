@@ -411,6 +411,24 @@ static bool layerIsZone( const LAYER_INFO& aLayerInfo )
          aLayerInfo.m_Class == LAYER_INFO::CLASS::VIA_KEEPOUT )
         return true;
 
+    // Some manufacturing subclasses work better as rule areas (zones) rather than
+    // shapes.
+    if( aLayerInfo.m_Class == LAYER_INFO::CLASS::MANUFACTURING
+        && ( aLayerInfo.m_Subclass == LAYER_INFO::SUBCLASS::MFR_NO_GLOSS_ALL
+             || aLayerInfo.m_Subclass == LAYER_INFO::SUBCLASS::MFR_NO_GLOSS_TOP
+             || aLayerInfo.m_Subclass == LAYER_INFO::SUBCLASS::MFR_NO_GLOSS_BOTTOM
+             || aLayerInfo.m_Subclass == LAYER_INFO::SUBCLASS::MFR_NO_GLOSS_INTERNAL
+             || aLayerInfo.m_Subclass == LAYER_INFO::SUBCLASS::MFR_NO_PROBE_BOTTOM
+             || aLayerInfo.m_Subclass == LAYER_INFO::SUBCLASS::MFR_NO_PROBE_TOP
+             || aLayerInfo.m_Subclass == LAYER_INFO::SUBCLASS::MFR_PROBE_BOTTOM
+             || aLayerInfo.m_Subclass == LAYER_INFO::SUBCLASS::MFR_PROBE_TOP ) )
+        return true;
+
+    if( aLayerInfo.m_Class == LAYER_INFO::CLASS::PACKAGE_GEOMETRY
+        && ( aLayerInfo.m_Subclass == LAYER_INFO::SUBCLASS::PGEOM_DFA_BOUND_BOTTOM
+             || aLayerInfo.m_Subclass == LAYER_INFO::SUBCLASS::PGEOM_DFA_BOUND_TOP ) )
+        return true;
+
     return false;
 }
 
