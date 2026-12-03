@@ -577,6 +577,13 @@ public:
     }
 
     /**
+     * Split a net-tie pad group into its pad numbers.
+     *
+     * Commas separate the numbers.  A comma that is part of a pad number is backslash-escaped.
+     */
+    static std::vector<wxString> ParseNetTiePadGroup( const wxString& aGroup );
+
+    /**
      * @return a map from pad numbers to net-tie group indices.  If a pad is not a member of
      *         a net-tie group its index will be -1.
      */

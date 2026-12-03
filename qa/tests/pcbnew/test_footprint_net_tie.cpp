@@ -84,6 +84,22 @@ struct FP_LEVEL_NET_TIE_FIXTURE
         m_footprint.Add( pad, ADD_MODE::APPEND );
     }
 
+    /**
+     * Add one non-component pad per number, spaced out along F.Cu.
+     *
+     * The pad group check only ever looks at pad numbers, so the positions are arbitrary.
+     */
+    void addPadsNumbered( const std::vector<wxString>& aNumbers )
+    {
+        double x = 90.0;
+
+        for( const wxString& number : aNumbers )
+        {
+            addNonComponentPad( number, VECTOR2I( pcbIUScale.mmToIU( x ), 0 ), F_Cu );
+            x += 10.0;
+        }
+    }
+
     void addCopperLine( const VECTOR2I& aStart, const VECTOR2I& aEnd, PCB_LAYER_ID aLayer )
     {
         PCB_SHAPE* line = new PCB_SHAPE( &m_footprint, SHAPE_T::SEGMENT );
@@ -139,6 +155,23 @@ struct FP_LEVEL_NET_TIE_FIXTURE
     size_t countShortedItems()
     {
         return getShortedItems().size();
+    }
+
+    /**
+     * @return the messages reported by the net-tie pad group check.
+     */
+    std::vector<wxString> getPadGroupErrors()
+    {
+        std::vector<wxString> errors;
+
+        const auto onError = [&]( const wxString& aMsg )
+        {
+            errors.push_back( aMsg );
+        };
+
+        FOOTPRINT_UTILS::CheckNetTiePadGroups( m_footprint, onError );
+
+        return errors;
     }
 
     const PAD& expectPadWithNumber( const wxString& aNumber )
@@ -271,6 +304,109 @@ BOOST_FIXTURE_TEST_CASE( PadOnOtherLayerIsNotPartOfConnection, FP_LEVEL_NET_TIE_
     addCopperLine( padAPos, padBPos, In2_Cu );
 
     BOOST_CHECK_EQUAL( countShortedItems(), 0 );
+}
+
+
+/**
+ * Disjoint groups naming real pads are the normal case and must stay quiet.
+ */
+BOOST_FIXTURE_TEST_CASE( DisjointGroupsAreNotReported, FP_LEVEL_NET_TIE_FIXTURE )
+{
+    addPadsNumbered( { wxS( "1" ), wxS( "2" ), wxS( "3" ), wxS( "4" ) } );
+
+    m_footprint.AddNetTiePadGroup( wxS( "1, 2" ) );
+    m_footprint.AddNetTiePadGroup( wxS( "3, 4" ) );
+
+    BOOST_CHECK_EQUAL( getPadGroupErrors().size(), 0 );
+}
+
+
+/**
+ * A pad listed in two groups is a contradiction, as each group claims the pad may short to a
+ * different set of pads.  Only one of the two can be honoured, so the checker has to say so.
+ */
+BOOST_FIXTURE_TEST_CASE( PadInTwoGroupsIsReported, FP_LEVEL_NET_TIE_FIXTURE )
+{
+    addPadsNumbered( { wxS( "1" ), wxS( "2" ), wxS( "3" ) } );
+
+    m_footprint.AddNetTiePadGroup( wxS( "1, 2" ) );
+    m_footprint.AddNetTiePadGroup( wxS( "2,3" ) );
+
+    const std::vector<wxString> errors = getPadGroupErrors();
+
+    BOOST_REQUIRE_EQUAL( errors.size(), 1 );
+    BOOST_CHECK( errors[0].Contains( wxS( "pad 2" ) ) );
+}
+
+
+/**
+ * A pad number may contain a comma when it is backslash-escaped, so the duplicate check has to
+ * split groups the same way the rest of the net-tie code does.
+ */
+BOOST_FIXTURE_TEST_CASE( PadWithEscapedCommaInTwoGroupsIsReported, FP_LEVEL_NET_TIE_FIXTURE )
+{
+    addPadsNumbered( { wxS( "A,1" ), wxS( "2" ), wxS( "3" ) } );
+
+    m_footprint.AddNetTiePadGroup( wxS( "A\\,1, 2" ) );
+    m_footprint.AddNetTiePadGroup( wxS( "3, A\\,1" ) );
+
+    const std::vector<wxString> errors = getPadGroupErrors();
+
+    BOOST_REQUIRE_EQUAL( errors.size(), 1 );
+    BOOST_CHECK( errors[0].Contains( wxS( "A,1" ) ) );
+}
+
+
+/**
+ * A pad spread over three groups is still one mistake about one pad, and the message does not name
+ * the groups, so repeating it would only add noise.
+ */
+BOOST_FIXTURE_TEST_CASE( PadInThreeGroupsIsReportedOnce, FP_LEVEL_NET_TIE_FIXTURE )
+{
+    addPadsNumbered( { wxS( "1" ), wxS( "2" ), wxS( "3" ) } );
+
+    m_footprint.AddNetTiePadGroup( wxS( "1, 2" ) );
+    m_footprint.AddNetTiePadGroup( wxS( "2, 3" ) );
+    m_footprint.AddNetTiePadGroup( wxS( "2" ) );
+
+    const std::vector<wxString> errors = getPadGroupErrors();
+
+    BOOST_REQUIRE_EQUAL( errors.size(), 1 );
+    BOOST_CHECK( errors[0].Contains( wxS( "pad 2" ) ) );
+}
+
+
+/**
+ * The same pad number twice inside one group is redundant but harmless, as the group still
+ * describes a single set of pads allowed to short.  An earlier version of this check reported it,
+ * and used the two-group message to do so, which sent people hunting for a group that did not
+ * exist.
+ */
+BOOST_FIXTURE_TEST_CASE( PadRepeatedInOneGroupIsNotReported, FP_LEVEL_NET_TIE_FIXTURE )
+{
+    addPadsNumbered( { wxS( "1" ), wxS( "2" ) } );
+
+    m_footprint.AddNetTiePadGroup( wxS( "1,1,2" ) );
+
+    BOOST_CHECK_EQUAL( getPadGroupErrors().size(), 0 );
+}
+
+
+/**
+ * An unknown pad number is one mistake however many groups repeat it, so it earns one message.
+ * Walking the groups rather than a map keyed by pad number makes this easy to lose.
+ */
+BOOST_FIXTURE_TEST_CASE( UnknownPadNumberIsReportedOnce, FP_LEVEL_NET_TIE_FIXTURE )
+{
+    addPadsNumbered( { wxS( "1" ) } );
+
+    m_footprint.AddNetTiePadGroup( wxS( "1, 99" ) );
+    m_footprint.AddNetTiePadGroup( wxS( "99" ) );
+
+    const std::vector<wxString> errors = getPadGroupErrors();
+
+    BOOST_REQUIRE_EQUAL( errors.size(), 1 );
+    BOOST_CHECK( errors[0].Contains( wxS( "99" ) ) );
 }
 
 BOOST_AUTO_TEST_SUITE_END()
