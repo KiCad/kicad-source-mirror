@@ -838,6 +838,28 @@ BOOST_DATA_TEST_CASE( CollideSeg, boost::unit_test::data::make( arc_seg_collide_
     }
 }
 
+
+// A wider clearance brings in candidate points farther from the arc, but the reported
+// distance is still the closest one
+BOOST_AUTO_TEST_CASE( CollideSegReportsClosestCandidate )
+{
+    SHAPE_ARC arc( VECTOR2I( -1000000, 0 ), VECTOR2I( 0, 1000000 ), VECTOR2I( 1000000, 0 ), 400000 );
+    SEG       seg( VECTOR2I( -1000000, 1800000 ), VECTOR2I( 1000000, 1800000 ) );
+
+    int      narrowDist = -1;
+    int      wideDist = -1;
+    VECTOR2I narrowPoint;
+    VECTOR2I widePoint;
+
+    BOOST_REQUIRE( arc.Collide( seg, 700000, &narrowDist, &narrowPoint ) );
+    BOOST_REQUIRE( arc.Collide( seg, 1400000, &wideDist, &widePoint ) );
+
+    BOOST_CHECK_EQUAL( narrowDist, 600000 );
+    BOOST_CHECK_EQUAL( wideDist, narrowDist );
+    BOOST_CHECK_EQUAL( widePoint, narrowPoint );
+}
+
+
 struct ARC_DATA_MM
 {
     // Coordinates and dimensions in millimeters

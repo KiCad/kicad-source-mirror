@@ -254,6 +254,48 @@ bool SHAPE_ARC::IsEffectiveLine() const
 }
 
 
+// Report the closest colliding candidate, not just the last one that collided
+static bool collideClosestCandidate( const SHAPE_ARC& aArc, const std::vector<VECTOR2I>& aCandidates, int aClearance,
+                                     int* aActual, VECTOR2I* aLocation )
+{
+    bool     collides = false;
+    int      closest = std::numeric_limits<int>::max();
+    VECTOR2I nearest;
+
+    for( const VECTOR2I& candidate : aCandidates )
+    {
+        int      actual = 0;
+        VECTOR2I location;
+
+        if( !aArc.Collide( candidate, aClearance, &actual, &location ) )
+            continue;
+
+        collides = true;
+
+        if( actual < closest )
+        {
+            closest = actual;
+            nearest = location;
+        }
+
+        // Zero cannot be beaten, and if we're not looking for aActual then any collision will do
+        if( closest == 0 || !aActual )
+            break;
+    }
+
+    if( collides )
+    {
+        if( aActual )
+            *aActual = closest;
+
+        if( aLocation )
+            *aLocation = nearest;
+    }
+
+    return collides;
+}
+
+
 bool SHAPE_ARC::Collide( const SEG& aSeg, int aClearance, int* aActual, VECTOR2I* aLocation ) const
 {
     VECTOR2I center = GetCenter();
@@ -277,18 +319,7 @@ bool SHAPE_ARC::Collide( const SEG& aSeg, int aClearance, int* aActual, VECTOR2I
         candidatePts.push_back( aSeg.A );
         candidatePts.push_back( aSeg.B );
 
-        bool any_collides = false;
-
-        for( const VECTOR2I& candidate : candidatePts )
-        {
-            bool collides = Collide( candidate, aClearance, aActual, aLocation );
-            any_collides |= collides;
-
-            if( collides && ( !aActual || *aActual == 0 ) )
-                return true;
-        }
-
-        return any_collides;
+        return collideClosestCandidate( *this, candidatePts, aClearance, aActual, aLocation );
     }
 
     SHAPE_CIRCLE circle( center, radius );
@@ -323,18 +354,7 @@ bool SHAPE_ARC::Collide( const SEG& aSeg, int aClearance, int* aActual, VECTOR2I
     candidatePts.push_back( aSeg.A );
     candidatePts.push_back( aSeg.B );
 
-    bool any_collides = false;
-
-    for( const VECTOR2I& candidate : candidatePts )
-    {
-        bool collides = Collide( candidate, aClearance, aActual, aLocation );
-        any_collides |= collides;
-
-        if( collides && ( !aActual || *aActual == 0 ) )
-            return true;
-    }
-
-    return any_collides;
+    return collideClosestCandidate( *this, candidatePts, aClearance, aActual, aLocation );
 }
 
 
