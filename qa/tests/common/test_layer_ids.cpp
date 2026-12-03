@@ -78,8 +78,14 @@ BOOST_AUTO_TEST_CASE( FlipLset )
 BOOST_AUTO_TEST_CASE( ToLayerId )
 {
     // Test the out of bounds cases which should trigger an assertion.
-    CHECK_WX_ASSERT( ToLAYER_ID( PCB_LAYER_ID::UNSELECTED_LAYER - 1 ) == PCB_LAYER_ID::UNDEFINED_LAYER );
-    CHECK_WX_ASSERT( ToLAYER_ID( GAL_LAYER_ID::GAL_LAYER_ID_END + 1 ) == PCB_LAYER_ID::UNDEFINED_LAYER );
+    CHECK_WX_ASSERT( ToLAYER_ID( PCB_LAYER_ID::UNSELECTED_LAYER - 1 ) );
+    CHECK_WX_ASSERT( ToLAYER_ID( GAL_LAYER_ID::GAL_LAYER_ID_END + 1 ) );
+
+    // The fallback value is only observable when wxCHECK does not throw
+#if wxDEBUG_LEVEL == 0
+    BOOST_TEST( ToLAYER_ID( PCB_LAYER_ID::UNSELECTED_LAYER - 1 ) == PCB_LAYER_ID::UNDEFINED_LAYER );
+    BOOST_TEST( ToLAYER_ID( GAL_LAYER_ID::GAL_LAYER_ID_END + 1 ) == PCB_LAYER_ID::UNDEFINED_LAYER );
+#endif
 
     // Test the first and last valid layers.
     BOOST_TEST( ToLAYER_ID( PCB_LAYER_ID::F_Cu ) == PCB_LAYER_ID::F_Cu );
