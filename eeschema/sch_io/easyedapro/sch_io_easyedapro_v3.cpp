@@ -129,7 +129,7 @@ const EASYEDAPRO::V3_DOC_PARSER& SCH_IO_EASYEDAPRO_V3::getCachedLibraryParser( c
     if( !m_cachedLibraryParser || m_cachedLibraryPath != aLibraryPath || m_cachedLibraryTimestamp != timestamp )
     {
         m_cachedLibraryParser = std::make_unique<EASYEDAPRO::V3_DOC_PARSER>( aLibraryPath );
-        m_cachedLibraryParser->LoadLibrary();
+        m_cachedLibraryParser->LoadArLibrary();
         m_cachedLibraryPath = aLibraryPath;
         m_cachedLibraryTimestamp = timestamp;
     }

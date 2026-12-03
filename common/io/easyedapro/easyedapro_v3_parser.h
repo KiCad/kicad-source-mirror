@@ -123,8 +123,9 @@ public:
      * Load all v3 docs from a library archive.
      *
      * @throw IO_ERROR on malformed v3 library archives or parse failures.
+     * Note: do not use name LoadLibrary, on MINGW it collides with a Windows define
      */
-    void LoadLibrary();
+    void LoadArLibrary();
 
     const nlohmann::json& GetProject2() const { return m_project2; }
 

@@ -179,7 +179,7 @@ BOOST_AUTO_TEST_CASE( LibraryIndexMergeKeepsSymbolAndFootprintNames )
     writeV3LibraryArchive( archivePath, symbolIndex, footprintIndex, elibu );
 
     EASYEDAPRO::V3_DOC_PARSER parser( archivePath );
-    BOOST_REQUIRE_NO_THROW( parser.LoadLibrary() );
+    BOOST_REQUIRE_NO_THROW( parser.LoadArLibrary() );
 
     std::map<wxString, wxString> symbols = EASYEDAPRO::BuildV3LibraryItemMap( parser, "symbols", wxS( "SYMBOL" ) );
     std::map<wxString, wxString> footprints =
@@ -214,7 +214,7 @@ BOOST_AUTO_TEST_CASE( LibraryItemDuplicateNamesGetNumericSuffix )
     writeV3LibraryArchive( archivePath, symbolIndex, std::string(), elibu );
 
     EASYEDAPRO::V3_DOC_PARSER parser( archivePath );
-    BOOST_REQUIRE_NO_THROW( parser.LoadLibrary() );
+    BOOST_REQUIRE_NO_THROW( parser.LoadArLibrary() );
 
     std::map<wxString, wxString> symbols = EASYEDAPRO::BuildV3LibraryItemMap( parser, "symbols", wxS( "SYMBOL" ) );
 
@@ -252,7 +252,7 @@ BOOST_AUTO_TEST_CASE( RawDocNullTombstonesRemovedAfterDeduplication )
     writeV3LibraryArchive( archivePath, std::string(), footprintIndex, elibu );
 
     EASYEDAPRO::V3_DOC_PARSER parser( archivePath );
-    BOOST_REQUIRE_NO_THROW( parser.LoadLibrary() );
+    BOOST_REQUIRE_NO_THROW( parser.LoadArLibrary() );
 
     const EASYEDAPRO::V3_DOC_RAW* doc = parser.FindRawDoc( wxS( "FOOTPRINT" ), wxS( "fp_tombstone" ) );
     BOOST_REQUIRE( doc );

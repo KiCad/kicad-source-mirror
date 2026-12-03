@@ -100,7 +100,7 @@ double V3GetDouble( const nlohmann::json& aObj, const char* aKey, double aDefaul
 {
     if( !aObj.is_object() )
         return aDefault;
-        
+
     auto it = aObj.find( aKey );
 
     if( it == aObj.end() )
@@ -156,7 +156,7 @@ bool V3GetBool( const nlohmann::json& aObj, const char* aKey, bool aDefault )
 {
     if( !aObj.is_object() )
         return aDefault;
-        
+
     auto it = aObj.find( aKey );
 
     if( it == aObj.end() )
@@ -717,7 +717,7 @@ void V3_DOC_PARSER::Load()
 }
 
 
-void V3_DOC_PARSER::LoadLibrary()
+void V3_DOC_PARSER::LoadArLibrary()
 {
     m_rawDocs.clear();
     m_project2 = nlohmann::json();
