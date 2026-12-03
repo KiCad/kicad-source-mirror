@@ -160,9 +160,21 @@ int PCB_TABLECELL::GetColumn() const
 }
 
 
+// Column names run A to Z, then AA, AB and so on.
+static wxString columnName( int aColumn )
+{
+    wxString name;
+
+    for( int index = aColumn; index >= 0; index = index / 26 - 1 )
+        name.Prepend( wxUniChar( 'A' + index % 26 ) );
+
+    return name;
+}
+
+
 wxString PCB_TABLECELL::GetAddr() const
 {
-    return wxString::Format( wxT( "%c%d" ), 'A' + GetColumn() % 26, GetRow() + 1 );
+    return columnName( GetColumn() ) + wxString::Format( wxT( "%d" ), GetRow() + 1 );
 }
 
 
