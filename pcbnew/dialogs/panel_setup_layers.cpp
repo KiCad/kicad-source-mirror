@@ -139,7 +139,6 @@ void PANEL_SETUP_LAYERS::initialize_front_tech_layers()
             new wxStaticText( m_LayersListPanel, wxID_ANY, _( "Off-board, testing" ),
                               wxDefaultPosition, wxDefaultSize, 0 );
     m_CrtYdFrontStaticText->Wrap( -1 );
-    m_CrtYdFrontStaticText->SetMinSize( wxSize( 150, -1 ) );
 
     m_LayersSizer->Add( m_CrtYdFrontStaticText, 0, wxALIGN_CENTER_VERTICAL | wxRIGHT | wxLEFT, 5 );
 
