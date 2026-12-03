@@ -19,6 +19,7 @@
 
 #include "dialog_downgrade_report.h"
 
+#include <widgets/ui_common.h>
 #include <confirm.h>
 #include <kiplatform/io.h>
 #include <kiplatform/ui.h>
@@ -27,6 +28,7 @@
 #include <wx/filedlg.h>
 #include <wx/filename.h>
 #include <wx/msgdlg.h>
+#include <wx/dirdlg.h>
 
 
 DIALOG_DOWNGRADE_REPORT::DIALOG_DOWNGRADE_REPORT( wxWindow* aParent, const wxString& aTargetName,

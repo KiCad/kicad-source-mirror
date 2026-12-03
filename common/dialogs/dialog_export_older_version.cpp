@@ -28,6 +28,7 @@
 #include <kiplatform/ui.h>
 #include <common.h>
 #include <wx/msgdlg.h>
+#include <wx/dirdlg.h>
 
 #include "dialog_downgrade_report.h"
 
