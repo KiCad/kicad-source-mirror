@@ -48,6 +48,7 @@
 #include <jobs/job_special_execute.h>
 #include <jobs/job_special_copyfiles.h>
 #include <jobs/job_special_archive.h>
+#include <jobs/job_pcb_drc.h>
 #include <dialogs/dialog_executecommand_job_settings.h>
 #include <common.h>
 
@@ -270,7 +271,9 @@ public:
                 [this]()
                 {
                     PROJECT& project = m_frame->Kiway().Prj();
-                    m_panelParent->EnsurePcbSchFramesOpen();
+
+                    if( JOBSET_DESTINATION* destination = GetDestination() )
+                        m_panelParent->EnsureFramesOpenForJobs( m_jobsFile->GetJobsForDestination( destination ) );
 
                     wxFileName fn = project.GetProjectFullName();
                     wxSetWorkingDirectory( fn.GetPath() );
@@ -669,7 +672,8 @@ bool PANEL_JOBSET::OpenJobOptionsForListItem( size_t aItemIndex )
 
     if( iface < KIWAY::KIWAY_FACE_COUNT )
     {
-        EnsurePcbSchFramesOpen();
+        ensureFrameOpenForFace( iface );
+        SetFocus();
         success = m_frame->Kiway().ProcessJobConfigDialog( iface, job.m_job.get(), m_frame );
     }
     else
@@ -892,53 +896,73 @@ bool PANEL_JOBSET::GetCanClose()
 }
 
 
-void PANEL_JOBSET::EnsurePcbSchFramesOpen()
+std::vector<JOBSET_JOB> PANEL_JOBSET::jobsForAllDestinations()
 {
-    PROJECT&      project = m_frame->Kiway().Prj();
-    KIWAY_PLAYER* frame = m_frame->Kiway().Player( FRAME_PCB_EDITOR, false );
+    std::vector<JOBSET_JOB> jobs;
 
-    if( !frame )
+    for( JOBSET_DESTINATION& destination : m_jobsFile->GetDestinations() )
     {
-        frame = m_frame->Kiway().Player( FRAME_PCB_EDITOR, true );
-
-        // frame can be null if Cvpcb cannot be run. No need to show a warning
-        // Kiway() generates the error messages
-        if( !frame )
-            return;
-
-        wxFileName boardfn = project.GetProjectFullName();
-        boardfn.SetExt( FILEEXT::PcbFileExtension );
-
-        // Prevent our window from being closed during the open process
-        wxEventBlocker blocker( this );
-
-        frame->OpenProjectFiles( std::vector<wxString>( 1, boardfn.GetFullPath() ) );
-
-        if( !frame->IsVisible() )
-            frame->Show( true );
+        std::vector<JOBSET_JOB> forDestination = m_jobsFile->GetJobsForDestination( &destination );
+        jobs.insert( jobs.end(), forDestination.begin(), forDestination.end() );
     }
 
-    frame = m_frame->Kiway().Player( FRAME_SCH, false );
+    return jobs;
+}
 
+
+void PANEL_JOBSET::ensureFrameOpenForFace( KIWAY::FACE_T aFace )
+{
+    if( aFace != KIWAY::FACE_PCB && aFace != KIWAY::FACE_SCH )
+        return;
+
+    bool     isPcb = aFace == KIWAY::FACE_PCB;
+    FRAME_T  frameType = isPcb ? FRAME_PCB_EDITOR : FRAME_SCH;
+    wxString extension = isPcb ? FILEEXT::PcbFileExtension : FILEEXT::KiCadSchematicFileExtension;
+
+    if( m_frame->Kiway().Player( frameType, false ) )
+        return;
+
+    KIWAY_PLAYER* frame = m_frame->Kiway().Player( frameType, true );
+
+    // Kiway() has already reported why the editor could not be run
     if( !frame )
+        return;
+
+    wxFileName fn = m_frame->Kiway().Prj().GetProjectFullName();
+    fn.SetExt( extension );
+
+    // Prevent our window from being closed during the open process
+    wxEventBlocker blocker( this );
+
+    frame->OpenProjectFiles( std::vector<wxString>( 1, fn.GetFullPath() ) );
+
+    if( !frame->IsVisible() )
+        frame->Show( true );
+}
+
+
+void PANEL_JOBSET::EnsureFramesOpenForJobs( const std::vector<JOBSET_JOB>& aJobs )
+{
+    bool needPcb = false;
+    bool needSch = false;
+
+    for( const JOBSET_JOB& job : aJobs )
     {
-        frame = m_frame->Kiway().Player( FRAME_SCH, true );
+        KIWAY::FACE_T face = JOB_REGISTRY::GetKifaceType( job.m_type );
 
-        // frame can be null if Cvpcb cannot be run. No need to show a warning
-        // Kiway() generates the error messages
-        if( !frame )
-            return;
+        needPcb |= ( face == KIWAY::FACE_PCB );
+        needSch |= ( face == KIWAY::FACE_SCH );
 
-        wxFileName schFn = project.GetProjectFullName();
-        schFn.SetExt( FILEEXT::KiCadSchematicFileExtension );
-
-        wxEventBlocker blocker( this );
-
-        frame->OpenProjectFiles( std::vector<wxString>( 1, schFn.GetFullPath() ) );
-
-        if( !frame->IsVisible() )
-            frame->Show( true );
+        // A parity check reads its netlist out of the schematic editor
+        if( JOB_PCB_DRC* drcJob = dynamic_cast<JOB_PCB_DRC*>( job.m_job.get() ) )
+            needSch |= drcJob->m_parity;
     }
+
+    if( needPcb )
+        ensureFrameOpenForFace( KIWAY::FACE_PCB );
+
+    if( needSch )
+        ensureFrameOpenForFace( KIWAY::FACE_SCH );
 
     SetFocus();
 }
@@ -1017,10 +1041,10 @@ void PANEL_JOBSET::OnGenerateAllDestinationsClick( wxCommandEvent& event )
 			[this]()
 			{
 				PROJECT& project = m_frame->Kiway().Prj();
-				EnsurePcbSchFramesOpen();
+                EnsureFramesOpenForJobs( jobsForAllDestinations() );
 
-				wxFileName fn = project.GetProjectFullName();
-				wxSetWorkingDirectory( fn.GetPath() );
+                wxFileName fn = project.GetProjectFullName();
+                wxSetWorkingDirectory( fn.GetPath() );
 
                 {
                     JOBS_PROGRESS_REPORTER progressReporter( m_frame, _( "Running Jobs" ) );

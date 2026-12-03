@@ -23,6 +23,8 @@
 #include "panel_jobset_base.h"
 #include <memory>
 #include <grid_tricks.h>
+#include <vector>
+#include <kiway.h>
 
 class wxAuiNotebook;
 class JOBSET;
@@ -30,6 +32,7 @@ class KICAD_MANAGER_FRAME;
 class PANEL_JOBSET;
 class PANEL_DESTINATION;
 struct JOBSET_DESTINATION;
+struct JOBSET_JOB;
 
 enum COL_ORDER
 {
@@ -76,7 +79,7 @@ public:
 
     void RemoveDestination( PANEL_DESTINATION* aPanel );
 
-    void EnsurePcbSchFramesOpen();
+    void EnsureFramesOpenForJobs( const std::vector<JOBSET_JOB>& aJobs );
 
     wxString GetFilePath() const;
     void     UpdateTitle();
@@ -101,9 +104,12 @@ protected:
     bool GetCanClose() override;
 
 private:
+    void ensureFrameOpenForFace( KIWAY::FACE_T aFace );
     void rebuildJobList();
     void buildDestinationList();
     void addDestinationPanel( JOBSET_DESTINATION* aDestination );
+
+    std::vector<JOBSET_JOB> jobsForAllDestinations();
 
 private:
     wxAuiNotebook*          m_parentBook;
