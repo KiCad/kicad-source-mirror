@@ -1289,7 +1289,8 @@ bool ZONE_FILLER::Fill( const std::vector<ZONE*>& aZones, bool aCheck, wxWindow*
                 if( !aOtherZone->GetLayerSet().test( aLayer ) )
                     return false;
 
-                if( aZone->HigherPriority( aOtherZone ) )
+                // Tied zones (legacy tstamp 0 UUIDs) never knock each other out, so neither waits
+                if( !aOtherZone->HigherPriority( aZone ) )
                     return false;
 
                 // Same-net zones always use outlines to produce determinate results

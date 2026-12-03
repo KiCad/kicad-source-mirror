@@ -49,6 +49,20 @@ def test_pcb_drc_rejects_unavailable_second_item(kitest: KiTestFixture, tmp_path
     assert not report.exists()
 
 
+def test_pcb_drc_refills_tied_legacy_zones(kitest: KiTestFixture, tmp_path: Path):
+    # Legacy (tstamp 0) zones share a UUID, so equal-priority zones tie both ways
+    source = kitest.get_data_file_path("cli/tied_legacy_zones/bb-tb6612fng.kicad_pcb")
+    board = tmp_path / source.name
+    board.write_bytes(source.read_bytes())
+    report = tmp_path / "drc.json"
+
+    _, _, exitcode = utils.run_and_capture([
+        utils.kicad_cli(), "pcb", "drc", "--refill-zones", "--format", "json", "-o", str(report), str(board)
+    ], timeout=60)
+
+    assert exitcode == 0
+
+
 def get_generated_path(kitest: KiTestFixture,
                        input_file: Path,
                        test_name: str,

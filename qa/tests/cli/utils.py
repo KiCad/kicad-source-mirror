@@ -69,7 +69,8 @@ def _get_cached_kicad_major_version() -> int:
     return _kicad_major_version
 
 
-def run_and_capture( command: list[str], cwd: Optional[Path] = None ) -> Tuple[ str, str, int ]:
+def run_and_capture( command: list[str], cwd: Optional[Path] = None,
+                     timeout: Optional[float] = None ) -> Tuple[ str, str, int ]:
     command = [str( c ) for c in command]
     logger.info("Executing command \"%s\"", " ".join( command ))
 
@@ -110,7 +111,12 @@ def run_and_capture( command: list[str], cwd: Optional[Path] = None ) -> Tuple[ 
         cwd = str( cwd ) if cwd is not None else None
     )
 
-    out,err = proc.communicate()
+    try:
+        out,err = proc.communicate( timeout=timeout )
+    except subprocess.TimeoutExpired:
+        proc.kill()
+        proc.communicate()
+        raise
 
     if proc.returncode != 0 or len(err) != 0:
         logger.info(f"command returned {proc.returncode}")
