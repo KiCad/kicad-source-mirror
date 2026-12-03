@@ -325,8 +325,9 @@ bool SHAPE_ARC::Collide( const SEG& aSeg, int aClearance, int* aActual, VECTOR2I
     SHAPE_CIRCLE circle( center, radius );
     ecoord   clearance_sq = SEG::Square( aClearance );
 
-    // Circle or at least an arc with less space remaining than the clearance
-    if( GetCentralAngle().AsDegrees() > 180.0
+    // Circle or at least an arc with less space remaining than the clearance. Zero width only,
+    // because the circle measures the centerline
+    if( m_width == 0 && GetCentralAngle().AsDegrees() > 180.0
         && ( m_start - m_end ).SquaredEuclideanNorm() < clearance_sq )
     {
         ecoord   a_dist_sq = ( aSeg.A - center ).SquaredEuclideanNorm();

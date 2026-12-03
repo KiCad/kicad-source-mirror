@@ -860,6 +860,28 @@ BOOST_AUTO_TEST_CASE( CollideSegReportsClosestCandidate )
 }
 
 
+// A closed or nearly closed arc is still a stroke of its own width, not just its centerline
+BOOST_AUTO_TEST_CASE( CollideSegAgainstStrokedFullCircle )
+{
+    // A full circle through three points, then an arc whose gap is smaller than the clearance
+    const SHAPE_ARC circle( VECTOR2I( 1000000, 0 ), VECTOR2I( -1000000, 0 ), VECTOR2I( 1000000, 0 ), 400000 );
+    const SHAPE_ARC nearlyClosed( VECTOR2I( 0, 0 ), VECTOR2I( 1000000, 0 ), EDA_ANGLE( 330.0, DEGREES_T ), 400000 );
+    const SEG       above( VECTOR2I( -1000000, 1800000 ), VECTOR2I( 1000000, 1800000 ) );
+
+    for( const SHAPE_ARC& arc : { circle, nearlyClosed } )
+    {
+        int dist = -1;
+
+        BOOST_REQUIRE( arc.Collide( above, 700000, &dist ) );
+        BOOST_CHECK_EQUAL( dist, 600000 );
+        BOOST_CHECK( !arc.Collide( above, 500000 ) );
+
+        // The middle stays hollow
+        BOOST_CHECK( !arc.Collide( SEG( VECTOR2I( -100000, 0 ), VECTOR2I( 100000, 0 ) ), 100000 ) );
+    }
+}
+
+
 struct ARC_DATA_MM
 {
     // Coordinates and dimensions in millimeters
