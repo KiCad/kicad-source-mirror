@@ -1082,17 +1082,15 @@ void SCH_SCREEN::Plot( PLOTTER* aPlotter, const SCH_PLOT_OPTS& aPlotOpts, const 
     auto* renderSettings = static_cast<SCH_RENDER_SETTINGS*>( aPlotter->RenderSettings() );
     constexpr bool background = true;
 
-    // Bitmaps are drawn first to ensure they are in the background
-    // This is particularly important for the wxPostscriptDC (used in *nix printers) as
-    // the bitmap PS command clears the screen
-    for( SCH_ITEM* item : bitmaps )
+    // Plot the background items
+    for( SCH_ITEM* item : other )
     {
         aPlotter->SetCurrentLineWidth( item->GetEffectivePenWidth( renderSettings ) );
         item->Plot( aPlotter, background, aPlotOpts, 0, 0, { 0, 0 }, false );
     }
 
-    // Plot the background items
-    for( SCH_ITEM* item : other )
+    // Images sit above every background fill, the same as on screen
+    for( SCH_ITEM* item : bitmaps )
     {
         aPlotter->SetCurrentLineWidth( item->GetEffectivePenWidth( renderSettings ) );
         item->Plot( aPlotter, background, aPlotOpts, 0, 0, { 0, 0 }, false );
