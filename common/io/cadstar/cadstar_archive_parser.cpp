@@ -2017,6 +2017,11 @@ void CADSTAR_ARCHIVE_PARSER::PART::DEFINITION::Parse( XNODE* aNode, PARSER_CONTE
         {
             GATE gate;
             gate.Parse( cNode, aContext );
+
+            // CADSTAR symbols are allowed to have blank gates.  Silently drop them when importing.
+            if( gate.Name.IsEmpty() && gate.PinCount <= 0 )
+                continue;
+
             GateSymbols.insert( std::make_pair( gate.ID, gate ) );
         }
         else if( cNodeName == wxT( "PARTDEFINITIONPIN" ) )
