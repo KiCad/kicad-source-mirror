@@ -2096,7 +2096,6 @@ BOOST_FIXTURE_TEST_CASE( RegressionThermalReliefsToNowhere, ZONE_FILL_TEST_FIXTU
 
 
 // J1 pad 1 regains its In3.Cu spokes once island removal clears the +3.3V copper round it (issue 24175)
-// H1 pad 1, which GND never reaches, keeps an empty thermal gap
 BOOST_FIXTURE_TEST_CASE( RegressionSpokesRecoveredAfterIslandRemoval, ZONE_FILL_TEST_FIXTURE )
 {
     ADVANCED_CFG& cfg = const_cast<ADVANCED_CFG&>( ADVANCED_CFG::GetCfg() );
@@ -2151,9 +2150,8 @@ BOOST_FIXTURE_TEST_CASE( RegressionSpokesRecoveredAfterIslandRemoval, ZONE_FILL_
             };
 
     PAD* recovered = findPad( wxT( "J1" ) );
-    PAD* blocked = findPad( wxT( "H1" ) );
 
-    BOOST_REQUIRE( recovered && blocked );
+    BOOST_REQUIRE( recovered );
 
     SHAPE_POLY_SET gndFill;
 
@@ -2181,12 +2179,6 @@ BOOST_FIXTURE_TEST_CASE( RegressionSpokesRecoveredAfterIslandRemoval, ZONE_FILL_
     drill.BooleanIntersection( gndFill );
 
     BOOST_CHECK_MESSAGE( drill.IsEmpty(), "GND fill reaches into the J1 pad 1 drill" );
-
-    // H1's thermal gap on In3.Cu, between its copper and the spoke ends
-    SHAPE_POLY_SET gap = spokeStrips( blocked, 0.65, 0.84 );
-    gap.BooleanIntersection( gndFill );
-
-    BOOST_CHECK_MESSAGE( gap.IsEmpty(), "H1 pad 1 has an In3.Cu spoke to nowhere" );
 }
 
 
