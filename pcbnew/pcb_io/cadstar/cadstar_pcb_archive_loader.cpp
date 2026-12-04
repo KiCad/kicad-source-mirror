@@ -50,6 +50,8 @@
 
 #include <limits> // std::numeric_limits
 
+using EDA_UNIT_UTILS::UI::MessageTextFromValue;
+
 
 void CADSTAR_PCB_ARCHIVE_LOADER::Load( BOARD* aBoard, PROJECT* aProject )
 {
@@ -77,12 +79,12 @@ void CADSTAR_PCB_ARCHIVE_LOADER::Load( BOARD* aBoard, PROJECT* aProject )
         THROW_IO_ERRORF( _( "The design is too large and cannot be imported into KiCad. \n"
                             "Please reduce the maximum design size in CADSTAR by navigating to: \n"
                             "Design Tab -> Properties -> Design Options -> Maximum Design Size. \n"
-                            "Current Design size: %.2f, %.2f millimeters. \n"                //format:allow
-                            "Maximum permitted design size: %.2f, %.2f millimeters.\n" ),    //format:allow
-                        (double) designSizeXkicad / PCB_IU_PER_MM,
-                        (double) designSizeYkicad / PCB_IU_PER_MM,
-                        (double) maxDesignSizekicad / PCB_IU_PER_MM,
-                        (double) maxDesignSizekicad / PCB_IU_PER_MM );
+                            "Current Design size: %s x %s. \n"
+                            "Maximum permitted design size: %s x %s.\n" ),
+                         MessageTextFromValue( pcbIUScale, EDA_UNITS::MM, designSizeXkicad, true ),
+                         MessageTextFromValue( pcbIUScale, EDA_UNITS::MM, designSizeYkicad, true ),
+                         MessageTextFromValue( pcbIUScale, EDA_UNITS::MM, maxDesignSizekicad, true ),
+                         MessageTextFromValue( pcbIUScale, EDA_UNITS::MM, maxDesignSizekicad, true ) );
     }
 
     m_designCenter =
@@ -2072,8 +2074,7 @@ void CADSTAR_PCB_ARCHIVE_LOADER::loadTemplates()
         }
 
         if( csTemplate.Pouring.ThermalReliefOnPads != csTemplate.Pouring.ThermalReliefOnVias
-            || csTemplate.Pouring.ThermalReliefPadsAngle
-                       != csTemplate.Pouring.ThermalReliefViasAngle )
+            || csTemplate.Pouring.ThermalReliefPadsAngle != csTemplate.Pouring.ThermalReliefViasAngle )
         {
             reportWarning( wxString::Format( _( "The CADSTAR template '%s' has different settings for thermal relief "
                                                 "in pads and vias. KiCad only supports one single setting for both. "
@@ -2092,14 +2093,16 @@ void CADSTAR_PCB_ARCHIVE_LOADER::loadTemplates()
             if( spokeWidth < minThickness )
             {
                 reportWarning( wxString::Format( _( "The CADSTAR template '%s' has thermal reliefs in the original "
-                                                    "design but the spoke width (%.2f mm) is thinner "    //format:allow
-                                                    "than the minimum thickness of the zone (%.2f mm). "  //format:allow
-                                                    "KiCad requires the minimum thickness of the zone to be preserved. "
-                                                    "Therefore the minimum thickness has been applied as the new "
-                                                    "spoke width and will be applied next time the zones are filled." ),
+                                                    "design but the spoke width (%s) is thinner than the minimum "
+                                                    "thickness of the zone (%s). KiCad requires the minimum thickness "
+                                                    "of the zone to be preserved.  Therefore the minimum thickness "
+                                                    "has been applied as the new spoke width and will be applied next "
+                                                    "time the zones are filled." ),
                                                  csTemplate.Name,
-                                                 (double) getKiCadLength( spokeWidth, 0.5 ) / 1E6,
-                                                 (double) getKiCadLength( minThickness, 0.25 ) / 1E6 ) );
+                                                 MessageTextFromValue( pcbIUScale, EDA_UNITS::MM,
+                                                                       getKiCadLength( spokeWidth, 0.5 ), true ),
+                                                 MessageTextFromValue( pcbIUScale, EDA_UNITS::MM,
+                                                                       getKiCadLength( minThickness, 0.25 ), true ) ) );
 
                 spokeWidth = minThickness;
             }
@@ -2649,9 +2652,10 @@ int CADSTAR_PCB_ARCHIVE_LOADER::loadNetVia( const NET_ID& aCadstarNetID, const N
     {
         reportError( wxString::Format( _( "The CADSTAR via code '%s' has different shape from a circle defined. "
                                           "KiCad only supports circular vias so this via type has been changed to "
-                                          "be a via with circular shape of %.2f mm diameter." ), //format:allow
+                                          "be a via with circular shape of %s diameter." ),
                                        csViaCode.Name,
-                                       (double) getKiCadLength( csViaCode.Shape.Size, 0.5 ) / 1E6 ) );
+                                       MessageTextFromValue( pcbIUScale, EDA_UNITS::MM,
+                                                             getKiCadLength( csViaCode.Shape.Size, 0.5 ) ), true ) );
     }
 
     via->SetWidth( PADSTACK::ALL_LAYERS, getKiCadLength( csViaCode.Shape.Size, 0.5 ) );
@@ -3662,55 +3666,60 @@ void CADSTAR_PCB_ARCHIVE_LOADER::checkAndLogHatchCode( const HATCHCODE_ID& aCads
     {
         return; //already checked
     }
+
+    HATCHCODE           hcode = getHatchCode( aCadstarHatchcodeID );
+    std::vector<HATCH>& hatches = hcode.Hatches;
+
+    if( hatches.size() != 2 )
+    {
+        reportWarning( wxString::Format( _( "The CADSTAR Hatching code '%s' has %d hatches defined. KiCad only "
+                                            "supports 2 hatches (crosshatching) 90 degrees apart.  The imported "
+                                            "hatching will be crosshatched." ),
+                                         hcode.Name,
+                                         (int) hatches.size() ) );
+    }
     else
     {
-        HATCHCODE hcode = getHatchCode( aCadstarHatchcodeID );
-
-        if( hcode.Hatches.size() != 2 )
+        if( hatches.at( 0 ).LineWidth != hatches.at( 1 ).LineWidth )
         {
-            reportWarning( wxString::Format( _( "The CADSTAR Hatching code '%s' has %d hatches defined. "
-                                                "KiCad only supports 2 hatches (crosshatching) 90 degrees apart. "
-                                                "The imported hatching is crosshatched." ),
+            reportWarning( wxString::Format( _( "The CADSTAR Hatching code '%s' has different line widths for "
+                                                "each hatch. KiCad only supports one width for the hatching. The "
+                                                "imported hatching will use the width defined in the first hatch "
+                                                "definition, i.e. %s." ),
                                              hcode.Name,
-                                             (int) hcode.Hatches.size() ) );
+                                             MessageTextFromValue( pcbIUScale, EDA_UNITS::MM,
+                                                                   getKiCadLength( hatches.at( 0 ).LineWidth, 1.0 ),
+                                                                   true ) ) );
         }
-        else
+
+        if( hatches.at( 0 ).Step != hatches.at( 1 ).Step )
         {
-            if( hcode.Hatches.at( 0 ).LineWidth != hcode.Hatches.at( 1 ).LineWidth )
-            {
-                reportWarning( wxString::Format( _( "The CADSTAR Hatching code '%s' has different line widths for "
-                                                    "each hatch. KiCad only supports one width for the hatching. The "
-                                                    "imported hatching uses the width defined in the first hatch "
-                                                    "definition, i.e. %.2f mm." ),    //format:allow
-                                                 hcode.Name,
-                                                 (double) getKiCadLength( hcode.Hatches.at( 0 ).LineWidth, 1.0 ) / 1E6 ) );
-            }
-
-            if( hcode.Hatches.at( 0 ).Step != hcode.Hatches.at( 1 ).Step )
-            {
-                reportWarning( wxString::Format( _( "The CADSTAR Hatching code '%s' has different step sizes for "
-                                                    "each hatch. KiCad only supports one step size for the hatching. "
-                                                    "The imported hatching uses the step size defined in the first "
-                                                    "hatching definition, i.e. %.2f mm." ), //format:allow
-                                                 hcode.Name,
-                                                 (double) getKiCadLength( hcode.Hatches.at( 0 ).Step, 1.5 ) / 1E6 ) );
-            }
-
-            if( abs( hcode.Hatches.at( 0 ).OrientAngle - hcode.Hatches.at( 1 ).OrientAngle ) != 90000 )
-            {
-                reportWarning( wxString::Format( _( "The hatches in CADSTAR Hatching code '%s' have an angle  "
-                                                    "difference of %.1f degrees. KiCad only supports hatching 90 "   //format:allow
-                                                    "degrees apart.  The imported hatching has two hatches 90 "
-                                                    "degrees apart, oriented %.1f degrees from horizontal." ),       //format:allow
-                                                 hcode.Name,
-                                                 getAngle( abs( hcode.Hatches.at( 0 ).OrientAngle
-                                                                - hcode.Hatches.at( 1 ).OrientAngle ) ).AsDegrees(),
-                                                 getAngle( hcode.Hatches.at( 0 ).OrientAngle ).AsDegrees() ) );
-            }
+            reportWarning( wxString::Format( _( "The CADSTAR Hatching code '%s' has different step sizes for "
+                                                "each hatch. KiCad only supports one step size for the hatching. "
+                                                "The imported hatching will use the step size defined in the first "
+                                                "hatching definition, i.e. %s." ),
+                                             hcode.Name,
+                                             MessageTextFromValue( pcbIUScale, EDA_UNITS::MM,
+                                                                   getKiCadLength( hatches.at( 0 ).Step, 1.5 ),
+                                                                   true ) ) );
         }
 
-        m_hatchcodesTested.insert( aCadstarHatchcodeID );
+        if( abs( hatches.at( 0 ).OrientAngle - hatches.at( 1 ).OrientAngle ) != 90000 )
+        {
+            reportWarning( wxString::Format( _( "The hatches in CADSTAR Hatching code '%s' have an angle "
+                                                "difference of %s. KiCad only supports hatching at 90 degree "
+                                                "angles.  The imported hatching will have two hatches 90 degrees "
+                                                "apart, oriented %s from horizontal." ),
+                                             hcode.Name,
+                                             MessageTextFromValue( getAngle( abs( hatches.at( 0 ).OrientAngle
+                                                                                  - hatches.at( 1 ).OrientAngle ) ),
+                                                                   true ),
+                                             MessageTextFromValue( getAngle( hatches.at( 0 ).OrientAngle ) ),
+                                                                   true ) );
+        }
     }
+
+    m_hatchcodesTested.insert( aCadstarHatchcodeID );
 }
 
 
