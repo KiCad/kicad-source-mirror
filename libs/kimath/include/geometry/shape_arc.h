@@ -145,7 +145,7 @@ public:
     /**
       * Compute closest points between this arc and \a aSeg.
       *
-      * @param aSeg is the segement to test against
+      * @param aSeg is the segment to test against
       * @param[out] aPtA point on this arc
       * @param[out] aPtB point on the segment
       * @param[out] aDistSq squared distance between points
@@ -157,7 +157,7 @@ public:
       * Compute closest points between this arc and \a aRect.
       *
       * @param aRect is the rectangle to test against
-      * @param[out] aPtA point on this arc)
+      * @param[out] aPtA point on this arc
       * @param[out] aPtB point on the rectangle
       * @param[out] aDistSq squared distance between points
       * @return true if the operation was successful

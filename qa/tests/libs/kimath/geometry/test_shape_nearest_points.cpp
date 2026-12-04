@@ -404,6 +404,23 @@ BOOST_AUTO_TEST_CASE( NearestPoints_ArcToSegment )
     BOOST_CHECK_MESSAGE( ptB == VECTOR2I( 15, 10 ), "Expected: " << VECTOR2I( 15, 10 ) << " Actual: " << ptB );
 }
 
+BOOST_AUTO_TEST_CASE( NearestPoints_ArcToSegment_OutsideStroke )
+{
+    // A segment clear of the stroke is reached by projecting the centre, which must still put the
+    // arc point in A so the stroke adjustment moves the right one
+    SHAPE_ARC arc( VECTOR2I( -1000000, 0 ), VECTOR2I( 0, 1000000 ), VECTOR2I( 1000000, 0 ), 400000 );
+    SEG       segment( VECTOR2I( -1000000, 1800000 ), VECTOR2I( 1000000, 1800000 ) );
+
+    VECTOR2I ptA, ptB;
+    int64_t  distSq;
+    bool     result = arc.NearestPoints( segment, ptA, ptB, distSq );
+
+    BOOST_CHECK( result );
+    BOOST_CHECK_MESSAGE( ptA == VECTOR2I( 0, 1200000 ), "Expected: " << VECTOR2I( 0, 1200000 ) << " Actual: " << ptA );
+    BOOST_CHECK_MESSAGE( ptB == VECTOR2I( 0, 1800000 ), "Expected: " << VECTOR2I( 0, 1800000 ) << " Actual: " << ptB );
+    BOOST_CHECK_EQUAL( distSq, SEG::Square( 600000 ) );
+}
+
 BOOST_AUTO_TEST_CASE( NearestPoints_ArcToLineChain )
 {
     SHAPE_ARC arc( VECTOR2I( 0, 0 ), VECTOR2I( 5, 5 ), VECTOR2I( 10, 0 ), 0 );
