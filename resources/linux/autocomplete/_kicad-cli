@@ -3,10 +3,14 @@
 _kicad_cli_commands() {
     local -a commands
     commands=(
+        'api-server:Run the KiCad IPC API server in headless mode'
         'fp:Footprint and Footprint Libraries'
-        'gerber:Gerber and Excellon file operations'
+        'gerber:View and compare existing Gerber/Excellon files. To export Gerbers from a PCB, use '\''pcb export gerbers'\'''
+        'import:Import non-KiCad board and/or schematic files into a new KiCad project'
         'jobset:Jobset'
+        'mergetool:Three-way merge driver for `git mergetool`. Detects PCB vs schematic vs library item from the output extension, opens the resolution dialog in the GUI kicad binary for any unresolved conflicts where available, and writes the merged file.'
         'pcb:PCB'
+        'project:Project'
         'sch:Schematics'
         'sym:Symbol and Symbol Libraries'
         'version:Reports the version info in various formats'
@@ -27,17 +31,29 @@ _kicad_cli() {
     case $state in
         (args)
             case $words[1] in
+                (api-server)
+                    _kicad_cli_api_server
+                    ;;
                 (fp)
                     _kicad_cli_fp
                     ;;
                 (gerber)
                     _kicad_cli_gerber
                     ;;
+                (import)
+                    _kicad_cli_import
+                    ;;
                 (jobset)
                     _kicad_cli_jobset
                     ;;
+                (mergetool)
+                    _kicad_cli_mergetool
+                    ;;
                 (pcb)
                     _kicad_cli_pcb
+                    ;;
+                (project)
+                    _kicad_cli_project
                     ;;
                 (sch)
                     _kicad_cli_sch
@@ -53,9 +69,21 @@ _kicad_cli() {
     esac
 }
 
+_kicad_cli_api_server() {
+    local context state state_descr line
+    typeset -A opt_args
+
+    _arguments -C \
+        '(--help -h)'{--help,-h}'[Shows help message and exits]' \
+        '--socket[Override API socket path \[nargs=0..1\] \[default: ""\]]' \
+        && return 0
+}
+
 _kicad_cli_fp_commands() {
     local -a commands
     commands=(
+        'diff:Diff two .pretty footprint library directories'
+        'downgrade:Export a copy of a footprint library readable by an older KiCad version. A new --output is required except for --dry-run.'
         'export:Export utilities (svg)'
         'upgrade:Upgrades the footprint library to the current kicad version format'
     )
@@ -74,6 +102,12 @@ _kicad_cli_fp() {
     case $state in
         (args)
             case $words[1] in
+                (diff)
+                    _kicad_cli_fp_diff
+                    ;;
+                (downgrade)
+                    _kicad_cli_fp_downgrade
+                    ;;
                 (export)
                     _kicad_cli_fp_export
                     ;;
@@ -83,6 +117,33 @@ _kicad_cli_fp() {
             esac
             ;;
     esac
+}
+
+_kicad_cli_fp_diff() {
+    local context state state_descr line
+    typeset -A opt_args
+
+    _arguments -C \
+        '--exit-code-only[Only set exit code (0=identical, 5=differences found, non-zero on error), no output]' \
+        '--format[Output format: json, text, png, or svg (default: json) \[nargs=0..1\] \[default: "json"\]]' \
+        '(--help -h)'{--help,-h}'[Shows help message and exits]' \
+        '(--output -o)'{--output,-o}'[Output file path; required for png/svg, otherwise prints to stdout if omitted \[nargs=0..1\] \[default: ""\]]' \
+        && return 0
+}
+
+_kicad_cli_fp_downgrade() {
+    local context state state_descr line
+    typeset -A opt_args
+
+    _arguments -C \
+        '--drop-approximations[Omit features instead of approximating them; may remove drawing or electrical data]' \
+        '--dry-run[Print the compatibility report without writing anything]' \
+        '--force[Export even if some features must be dropped or approximated]' \
+        '(--help -h)'{--help,-h}'[Shows help message and exits]' \
+        '(--output -o)'{--output,-o}'[Output directory \[nargs=0..1\] \[default: ""\]]' \
+        '--report[Also write the compatibility report as text to this file \[nargs=0..1\] \[default: ""\]]' \
+        '--target[Target version name or id, e.g. "KiCad 10.0" or "10.0". Defaults to the newest. \[nargs=0..1\] \[default: ""\]]' \
+        && return 0
 }
 
 _kicad_cli_fp_export_commands() {
@@ -120,14 +181,15 @@ _kicad_cli_fp_export_svg() {
     _arguments -C \
         '--black-and-white[Black and white only]' \
         '(--cdnp --crossout-DNP-footprints-on-fab-layers)'{--cdnp,--crossout-DNP-footprints-on-fab-layers}'[Plot an '\''X'\'' over the courtyard of DNP footprints on fab layers, and strikeout their reference designators]' \
-        '(--define-var -D)'{--define-var,-D}'[]' \
+        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
         '(--footprint --fp)'{--footprint,--fp}'[Specific footprint to export within the library \[nargs=0..1\] \[default: ""\]]' \
         '(--hdnp --hide-DNP-footprints-on-fab-layers)'{--hdnp,--hide-DNP-footprints-on-fab-layers}'[Don'\''t plot text & graphics of DNP footprints on fab layers]' \
         '(--help -h)'{--help,-h}'[Shows help message and exits]' \
         '(--layers -l)'{--layers,-l}'[Comma separated list of untranslated layer names to include such as F.Cu,B.Cu \[nargs=0..1\] \[default: ""\]]' \
         '(--output -o)'{--output,-o}'[Output directory \[nargs=0..1\] \[default: ""\]]' \
         '(--sdnp --sketch-DNP-footprints-on-fab-layers)'{--sdnp,--sketch-DNP-footprints-on-fab-layers}'[Plot graphics of DNP footprints in sketch mode on fab layers]' \
-        '(--sketch-pads-on-fab-layers --sp)'{--sketch-pads-on-fab-layers,--sp}'[Draw pad outlines and their numbers on front and back fab layers]' \
+        '(--sketch-pad-numbers --spn)'{--sketch-pad-numbers,--spn}'[Plot pad numbers on top of sketched pads on fab layers]' \
+        '(--sketch-pads-on-fab-layers --sp)'{--sketch-pads-on-fab-layers,--sp}'[Draw pad outlines on front and back fab layers]' \
         '(--theme -t)'{--theme,-t}'[Color theme to use (will default to footprint editor settings) \[nargs=0..1\] \[default: ""\]]' \
         && return 0
 }
@@ -146,8 +208,8 @@ _kicad_cli_fp_upgrade() {
 _kicad_cli_gerber_commands() {
     local -a commands
     commands=(
+        'convert:Convert Gerber/Excellon to other formats'
         'diff:Compare two Gerber or Excellon files and show differences'
-        'export:Export Gerber/Excellon to other formats'
         'info:Display information about a Gerber or Excellon file'
     )
     _describe -t commands 'command' commands
@@ -165,11 +227,11 @@ _kicad_cli_gerber() {
     case $state in
         (args)
             case $words[1] in
+                (convert)
+                    _kicad_cli_gerber_convert
+                    ;;
                 (diff)
                     _kicad_cli_gerber_diff
-                    ;;
-                (export)
-                    _kicad_cli_gerber_export
                     ;;
                 (info)
                     _kicad_cli_gerber_info
@@ -177,6 +239,57 @@ _kicad_cli_gerber() {
             esac
             ;;
     esac
+}
+
+_kicad_cli_gerber_convert_commands() {
+    local -a commands
+    commands=(
+        'png:Convert a Gerber or Excellon file to PNG image'
+    )
+    _describe -t commands 'command' commands
+}
+_kicad_cli_gerber_convert() {
+    local context state state_descr line
+    typeset -A opt_args
+
+    _arguments -C \
+        '(--help -h)'{--help,-h}'[Shows help message and exits]' \
+        '1: :_kicad_cli_gerber_convert_commands' \
+        '*:: :->args' \
+        && return 0
+
+    case $state in
+        (args)
+            case $words[1] in
+                (png)
+                    _kicad_cli_gerber_convert_png
+                    ;;
+            esac
+            ;;
+    esac
+}
+
+_kicad_cli_gerber_convert_png() {
+    local context state state_descr line
+    typeset -A opt_args
+
+    _arguments -C \
+        '--background[Background color as hex (e.g., '\''#000000'\'') \[nargs=0..1\] \[default: ""\]]' \
+        '--dpi[Resolution in DPI (default: 300) \[nargs=0..1\] \[default: 300\]]' \
+        '--foreground[Foreground color as hex (e.g., '\''#FFFFFF'\'') \[nargs=0..1\] \[default: ""\]]' \
+        '--height[Output height in pixels (overrides DPI) \[nargs=0..1\] \[default: 0\]]' \
+        '(--help -h)'{--help,-h}'[Shows help message and exits]' \
+        '--no-antialias[Disable anti-aliasing]' \
+        '--origin-x[Viewport origin X \[nargs=0..1\] \[default: 0\]]' \
+        '--origin-y[Viewport origin Y \[nargs=0..1\] \[default: 0\]]' \
+        '(--output -o)'{--output,-o}'[Output file \[nargs=0..1\] \[default: ""\]]' \
+        '--strict[Fail on any parse warnings or errors]' \
+        '--transparent[Use transparent background (default)]' \
+        '--units[Units for viewport parameters, options: mm, inch, mils (default: mm) \[nargs=0..1\] \[default: "mm"\]]' \
+        '--width[Output width in pixels (overrides DPI) \[nargs=0..1\] \[default: 0\]]' \
+        '--window-height[Viewport height (enables viewport mode) \[nargs=0..1\] \[default: 0\]]' \
+        '--window-width[Viewport width (enables viewport mode) \[nargs=0..1\] \[default: 0\]]' \
+        && return 0
 }
 
 _kicad_cli_gerber_diff() {
@@ -188,55 +301,12 @@ _kicad_cli_gerber_diff() {
         '--exit-code-only[Only set exit code (0=identical, 1=different), no output]' \
         '--format[Output format: png, text, or json (default: png) \[nargs=0..1\] \[default: "png"\]]' \
         '(--help -h)'{--help,-h}'[Shows help message and exits]' \
+        '--no-align[Skip bounding-box origin alignment; catches absolute-placement regressions]' \
         '--no-antialias[Disable anti-aliasing for PNG output]' \
         '(--output -o)'{--output,-o}'[Output file \[nargs=0..1\] \[default: ""\]]' \
         '--strict[Fail on any parse warnings or errors]' \
         '--tolerance[Tolerance in nm for floating point comparisons (default: 0) \[nargs=0..1\] \[default: 0\]]' \
-        '--transparent[Use transparent background for PNG output]' \
-        && return 0
-}
-
-_kicad_cli_gerber_export_commands() {
-    local -a commands
-    commands=(
-        'png:Export a Gerber or Excellon file to PNG image'
-    )
-    _describe -t commands 'command' commands
-}
-_kicad_cli_gerber_export() {
-    local context state state_descr line
-    typeset -A opt_args
-
-    _arguments -C \
-        '(--help -h)'{--help,-h}'[Shows help message and exits]' \
-        '1: :_kicad_cli_gerber_export_commands' \
-        '*:: :->args' \
-        && return 0
-
-    case $state in
-        (args)
-            case $words[1] in
-                (png)
-                    _kicad_cli_gerber_export_png
-                    ;;
-            esac
-            ;;
-    esac
-}
-
-_kicad_cli_gerber_export_png() {
-    local context state state_descr line
-    typeset -A opt_args
-
-    _arguments -C \
-        '--dpi[Resolution in DPI (default: 300) \[nargs=0..1\] \[default: 300\]]' \
-        '--height[Output height in pixels (overrides DPI) \[nargs=0..1\] \[default: 0\]]' \
-        '(--help -h)'{--help,-h}'[Shows help message and exits]' \
-        '--no-antialias[Disable anti-aliasing]' \
-        '(--output -o)'{--output,-o}'[Output file \[nargs=0..1\] \[default: ""\]]' \
-        '--strict[Fail on any parse warnings or errors]' \
-        '--transparent[Use transparent background (default)]' \
-        '--width[Output width in pixels (overrides DPI) \[nargs=0..1\] \[default: 0\]]' \
+        '--transparent[Use transparent background for PNG output (default)]' \
         && return 0
 }
 
@@ -250,6 +320,17 @@ _kicad_cli_gerber_info() {
         '(--help -h)'{--help,-h}'[Shows help message and exits]' \
         '--strict[Fail on any parse warnings or errors]' \
         '--units[Output units, options: mm, inch, mils (default: mm) \[nargs=0..1\] \[default: "mm"\]]' \
+        && return 0
+}
+
+_kicad_cli_import() {
+    local context state state_descr line
+    typeset -A opt_args
+
+    _arguments -C \
+        '(--help -h)'{--help,-h}'[Shows help message and exits]' \
+        '--layer-map[JSON file mapping source layer names to KiCad layer names for imported boards; unmapped layers use the automatic best-guess \[nargs=0..1\] \[default: ""\]]' \
+        '(--output -o)'{--output,-o}'[Output project path stem; produces <stem>.kicad_pro plus imported board and/or schematic files beside it. Defaults to the first input'\''s name in the current directory. \[nargs=0..1\] \[default: ""\]]' \
         && return 0
 }
 
@@ -293,11 +374,24 @@ _kicad_cli_jobset_run() {
         && return 0
 }
 
+_kicad_cli_mergetool() {
+    local context state state_descr line
+    typeset -A opt_args
+
+    _arguments -C \
+        '(--help -h)'{--help,-h}'[Shows help message and exits]' \
+        '(--output -o)'{--output,-o}'[Output path; extension picks the document type \[required\]]' \
+        && return 0
+}
+
 _kicad_cli_pcb_commands() {
     local -a commands
     commands=(
+        'diff:Diff two .kicad_pcb files and emit JSON, text, PNG, or SVG'
+        'downgrade:Export a copy of the board readable by an older KiCad version'
         'drc:Runs the Design Rules Check (DRC) on the PCB and creates a report'
         'export:Export utilities (Gerbers, drill, position files, etc)'
+        'import:Import a non-KiCad PCB file to KiCad format'
         'render:Renders the PCB in 3D view to PNG or JPEG image'
         'upgrade:Upgrade the board file'\''s format to the latest one'
     )
@@ -316,11 +410,20 @@ _kicad_cli_pcb() {
     case $state in
         (args)
             case $words[1] in
+                (diff)
+                    _kicad_cli_pcb_diff
+                    ;;
+                (downgrade)
+                    _kicad_cli_pcb_downgrade
+                    ;;
                 (drc)
                     _kicad_cli_pcb_drc
                     ;;
                 (export)
                     _kicad_cli_pcb_export
+                    ;;
+                (import)
+                    _kicad_cli_pcb_import
                     ;;
                 (render)
                     _kicad_cli_pcb_render
@@ -333,13 +436,42 @@ _kicad_cli_pcb() {
     esac
 }
 
+_kicad_cli_pcb_diff() {
+    local context state state_descr line
+    typeset -A opt_args
+
+    _arguments -C \
+        '--exit-code-only[Only set exit code (0=identical, 5=differences found, non-zero on error), no output]' \
+        '--format[Output format: json, text, png, or svg (default: json) \[nargs=0..1\] \[default: "json"\]]' \
+        '(--help -h)'{--help,-h}'[Shows help message and exits]' \
+        '(--output -o)'{--output,-o}'[Output file path; required for png/svg, otherwise prints to stdout if omitted \[nargs=0..1\] \[default: ""\]]' \
+        && return 0
+}
+
+_kicad_cli_pcb_downgrade() {
+    local context state state_descr line
+    typeset -A opt_args
+
+    _arguments -C \
+        '--drop-approximations[Omit features instead of approximating them; may remove drawing or electrical data]' \
+        '--dry-run[Print the compatibility report without writing anything]' \
+        '--force[Export even if some features must be dropped or approximated]' \
+        '(--help -h)'{--help,-h}'[Shows help message and exits]' \
+        '--libraries[Copy this library folder beside the output board and downgrade its footprints \[nargs=0..1\] \[default: ""\]]' \
+        '(--output -o)'{--output,-o}'[Output file \[nargs=0..1\] \[default: ""\]]' \
+        '--report[Also write the compatibility report as text to this file \[nargs=0..1\] \[default: ""\]]' \
+        '--target[Target version name or id, e.g. "KiCad 10.0" or "10.0". Defaults to the newest. \[nargs=0..1\] \[default: ""\]]' \
+        '--variant[Flatten this variant into the export. Default is the base design. \[nargs=0..1\] \[default: ""\]]' \
+        && return 0
+}
+
 _kicad_cli_pcb_drc() {
     local context state state_descr line
     typeset -A opt_args
 
     _arguments -C \
         '--all-track-errors[Report all errors for each track]' \
-        '(--define-var -D)'{--define-var,-D}'[]' \
+        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
         '--exit-code-violations[Return a nonzero exit code if DRC violations exist]' \
         '--format[Output file format, options: json, report \[nargs=0..1\] \[default: "report"\]]' \
         '(--help -h)'{--help,-h}'[Shows help message and exits]' \
@@ -352,6 +484,7 @@ _kicad_cli_pcb_drc() {
         '--severity-exclusions[Report all excluded DRC violations, this can be combined with the other severity arguments]' \
         '--severity-warning[Report all DRC warning level violations, this can be combined with the other severity arguments]' \
         '--units[Report units; valid options: in, mm, mils \[nargs=0..1\] \[default: "mm"\]]' \
+        '--variant[The variant name(s) to output, can be used multiple times to specify multiple variants. When specifying multiple variants, use ${VARIANT} in the output path to generate separate files for each variant. When no --variant argument is provided, the default variant is output. \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
         && return 0
 }
 
@@ -359,6 +492,7 @@ _kicad_cli_pcb_export_commands() {
     local -a commands
     commands=(
         '3dpdf:Export PDF'
+        'bom:Generate a Bill of Materials (BOM)'
         'brep:Export BREP'
         'drill:Generate Drill Files'
         'dxf:Generate a DXF from a list of layers'
@@ -367,13 +501,16 @@ _kicad_cli_pcb_export_commands() {
         'glb:Export GLB (binary GLTF)'
         'hpgl:No longer supported as of KiCad 10.0.'
         'hyperlynx:Export the PCB in Hyperlynx format'
+        'idf:Export the PCB in IDFv3 format'
         'ipc2581:Export the PCB in IPC-2581 format'
         'ipcd356:Generate IPC-D-356 netlist file'
         'odb:Export the PCB in ODB++ format'
         'pdf:Generate PDF from a list of layers'
         'ply:Export PLY'
+        'png:Generate PNG outputs of a given layer list'
         'pos:Generate Position File'
         'ps:Generate Postscript from a list of layers'
+        'specctra:Export the PCB as a Specctra DSN file (.dsn)'
         'stackup:Export a board stackup report'
         'stats:Generate a board statistics report'
         'step:Export STEP'
@@ -402,6 +539,9 @@ _kicad_cli_pcb_export() {
                 (3dpdf)
                     _kicad_cli_pcb_export_3dpdf
                     ;;
+                (bom)
+                    _kicad_cli_pcb_export_bom
+                    ;;
                 (brep)
                     _kicad_cli_pcb_export_brep
                     ;;
@@ -426,6 +566,9 @@ _kicad_cli_pcb_export() {
                 (hyperlynx)
                     _kicad_cli_pcb_export_hyperlynx
                     ;;
+                (idf)
+                    _kicad_cli_pcb_export_idf
+                    ;;
                 (ipc2581)
                     _kicad_cli_pcb_export_ipc2581
                     ;;
@@ -441,11 +584,17 @@ _kicad_cli_pcb_export() {
                 (ply)
                     _kicad_cli_pcb_export_ply
                     ;;
+                (png)
+                    _kicad_cli_pcb_export_png
+                    ;;
                 (pos)
                     _kicad_cli_pcb_export_pos
                     ;;
                 (ps)
                     _kicad_cli_pcb_export_ps
+                    ;;
+                (specctra)
+                    _kicad_cli_pcb_export_specctra
                     ;;
                 (stackup)
                     _kicad_cli_pcb_export_stackup
@@ -487,7 +636,7 @@ _kicad_cli_pcb_export_3dpdf() {
         '--board-only[Only generate a board with no components]' \
         '--component-filter[Only include component 3D models matching this list of reference designators (comma-separated, wildcards supported) \[nargs=0..1\] \[default: ""\]]' \
         '--cut-vias-in-body[Cut via holes in board body even if conductor layers are not exported.]' \
-        '(--define-var -D)'{--define-var,-D}'[]' \
+        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
         '--drill-origin[Use Drill Origin for output origin]' \
         '--fill-all-vias[Don'\''t cut via holes in conductor layers.]' \
         '(--force -f)'{--force,-f}'[Overwrite output file]' \
@@ -510,6 +659,36 @@ _kicad_cli_pcb_export_3dpdf() {
         '(--output -o)'{--output,-o}'[Output file \[nargs=0..1\] \[default: ""\]]' \
         '--subst-models[Substitute STEP or IGS models with the same name in place of VRML models]' \
         '--user-origin[User-specified output origin ex. 1x1in, 1x1inch, 25.4x25.4mm (default unit mm) \[nargs=0..1\] \[default: ""\]]' \
+        '--variant[The variant name(s) to output, can be used multiple times to specify multiple variants. When specifying multiple variants, use ${VARIANT} in the output path to generate separate files for each variant. When no --variant argument is provided, the default variant is output. \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
+        && return 0
+}
+
+_kicad_cli_pcb_export_bom() {
+    local context state state_descr line
+    typeset -A opt_args
+
+    _arguments -C \
+        '--exclude-dnp[Exclude components marked Do-Not-Populate.]' \
+        '--field-delimiter[Separator between output fields/columns. \[nargs=0..1\] \[default: ","\]]' \
+        '--fields[An ordered list of fields to export. Generated fields such as QUANTITY, ITEM_NUMBER, DNP, EXCLUDE_FROM_BOM, EXCLUDE_FROM_BOARD, and EXCLUDE_FROM_SIM can be specified with or without ${} delimiters. \[nargs=0..1\] \[default: "Reference,Value,Footprint,QUANTITY,DNP"\]]' \
+        '--filter[Filter string to remove output lines. \[nargs=0..1\] \[default: ""\]]' \
+        '--filter-scope[Fields to search when filtering: reference, visible, or all. \[nargs=0..1\] \[default: "reference"\]]' \
+        '--format-preset[Use a named BOM format preset setting from this editor, e.g. CSV. \[nargs=0..1\] \[default: ""\]]' \
+        '--group-by[Fields to group references by when field values match. \[nargs=0..1\] \[default: ""\]]' \
+        '(--help -h)'{--help,-h}'[Shows help message and exits]' \
+        '--include-byte-order-mark[Include a UTF-8 byte order mark at the start of the exported file.]' \
+        '--include-excluded-from-bom[Deprecated.  Has no effect.]' \
+        '--keep-line-breaks[Keep line break characters from input fields. Stripped by default.]' \
+        '--keep-tabs[Keep tab characters from input fields. Stripped by default.]' \
+        '--labels[An ordered list of labels to apply the exported fields. \[nargs=0..1\] \[default: "Refs,Value,Footprint,Qty,DNP"\]]' \
+        '(--output -o)'{--output,-o}'[Output file \[nargs=0..1\] \[default: ""\]]' \
+        '--preset[Use a named BOM preset setting from this editor, e.g. "Grouped By Value". \[nargs=0..1\] \[default: ""\]]' \
+        '--ref-delimiter[Character to place between individual references. \[nargs=0..1\] \[default: ","\]]' \
+        '--ref-range-delimiter[Character to place in ranges of references. Leave blank for no ranges. \[nargs=0..1\] \[default: "-"\]]' \
+        '--sort-asc[Sort ascending (true) or descending (false). \[nargs=0..1\] \[default: true\]]' \
+        '--sort-field[Field name to sort by. \[nargs=0..1\] \[default: "Reference"\]]' \
+        '--string-delimiter[Character to surround fields with. \[nargs=0..1\] \[default: """\]]' \
+        '--variant[The variant name(s) to output, can be used multiple times to specify multiple variants. When specifying multiple variants, use ${VARIANT} in the output path to generate separate files for each variant. When no --variant argument is provided, the default variant is output. \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
         && return 0
 }
 
@@ -521,7 +700,7 @@ _kicad_cli_pcb_export_brep() {
         '--board-only[Only generate a board with no components]' \
         '--component-filter[Only include component 3D models matching this list of reference designators (comma-separated, wildcards supported) \[nargs=0..1\] \[default: ""\]]' \
         '--cut-vias-in-body[Cut via holes in board body even if conductor layers are not exported.]' \
-        '(--define-var -D)'{--define-var,-D}'[]' \
+        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
         '--drill-origin[Use Drill Origin for output origin]' \
         '--fill-all-vias[Don'\''t cut via holes in conductor layers.]' \
         '(--force -f)'{--force,-f}'[Overwrite output file]' \
@@ -544,6 +723,7 @@ _kicad_cli_pcb_export_brep() {
         '(--output -o)'{--output,-o}'[Output file \[nargs=0..1\] \[default: ""\]]' \
         '--subst-models[Substitute STEP or IGS models with the same name in place of VRML models]' \
         '--user-origin[User-specified output origin ex. 1x1in, 1x1inch, 25.4x25.4mm (default unit mm) \[nargs=0..1\] \[default: ""\]]' \
+        '--variant[The variant name(s) to output, can be used multiple times to specify multiple variants. When specifying multiple variants, use ${VARIANT} in the output path to generate separate files for each variant. When no --variant argument is provided, the default variant is output. \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
         && return 0
 }
 
@@ -552,20 +732,20 @@ _kicad_cli_pcb_export_drill() {
     typeset -A opt_args
 
     _arguments -C \
-        '--drill-origin[Valid options are: absolute,plot \[nargs=0..1\] \[default: "absolute"\]]' \
+        '--drill-origin[Valid options are: absolute, plot \[nargs=0..1\] \[default: "absolute"\]]' \
         '--excellon-min-header[Minimal header]' \
         '--excellon-mirror-y[Mirror Y axis]' \
-        '--excellon-oval-format[Valid options are: route,alternate. \[nargs=0..1\] \[default: "alternate"\]]' \
+        '--excellon-oval-format[Valid options are: route, alternate. \[nargs=0..1\] \[default: "alternate"\]]' \
         '--excellon-separate-th[Generate independent files for NPTH and PTH holes]' \
-        '(--excellon-units -u)'{--excellon-units,-u}'[Output units, valid options:in,mm \[nargs=0..1\] \[default: "mm"\]]' \
-        '--excellon-zeros-format[Valid options are: decimal,suppressleading,suppresstrailing,keep. \[nargs=0..1\] \[default: "decimal"\]]' \
+        '(--excellon-units -u)'{--excellon-units,-u}'[Output units, valid options: in, mm \[nargs=0..1\] \[default: "mm"\]]' \
+        '--excellon-zeros-format[Valid options are: decimal, suppressleading, suppresstrailing, keep. \[nargs=0..1\] \[default: "decimal"\]]' \
         '--format[Valid options excellon, gerber. \[nargs=0..1\] \[default: "excellon"\]]' \
         '--generate-map[Generate map / summary of drill hits]' \
         '--generate-report[Generate report of drill hits]' \
         '--generate-tenting[Generate a file specifically for tenting]' \
         '--gerber-precision[Precision of Gerber coordinates (5 or 6) \[nargs=0..1\] \[default: 6\]]' \
         '(--help -h)'{--help,-h}'[Shows help message and exits]' \
-        '--map-format[Valid options: pdf,gerberx2,ps,dxf,svg \[nargs=0..1\] \[default: "pdf"\]]' \
+        '--map-format[Valid options: pdf, gerberx2, ps, dxf, svg \[nargs=0..1\] \[default: "pdf"\]]' \
         '(--output -o)'{--output,-o}'[Output directory \[nargs=0..1\] \[default: ""\]]' \
         '--report-path[Report output file path \[nargs=0..1\] \[default: ""\]]' \
         && return 0
@@ -579,7 +759,7 @@ _kicad_cli_pcb_export_dxf() {
         '(--cdnp --crossout-DNP-footprints-on-fab-layers)'{--cdnp,--crossout-DNP-footprints-on-fab-layers}'[Plot an '\''X'\'' over the courtyard of DNP footprints on fab layers, and strikeout their reference designators]' \
         '--check-zones[Check and refill zones if required]' \
         '(--cl --common-layers)'{--cl,--common-layers}'[Layers to include on each plot, comma separated list of untranslated layer names to include such as F.Cu,B.Cu \[nargs=0..1\] \[default: ""\]]' \
-        '(--define-var -D)'{--define-var,-D}'[]' \
+        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
         '--drawing-sheet[Path to drawing sheet, this overrides any existing project defined sheet when used \[nargs=0..1\] \[default: ""\]]' \
         '--drill-shape-opt[Set pad/via drill shape option (0 = no shape, 1 = small shape, 2 = actual shape) \[nargs=0..1\] \[default: 2\]]' \
         '(--erd --exclude-refdes)'{--erd,--exclude-refdes}'[Exclude the reference designator text]' \
@@ -594,10 +774,12 @@ _kicad_cli_pcb_export_dxf() {
         '(--output -o)'{--output,-o}'[Output directory \[nargs=0..1\] \[default: ""\]]' \
         '--scale[Scale for the PCB, not for the border and title. Use 0 for autoscale \[nargs=0..1\] \[default: 1\]]' \
         '(--sdnp --sketch-DNP-footprints-on-fab-layers)'{--sdnp,--sketch-DNP-footprints-on-fab-layers}'[Plot graphics of DNP footprints in sketch mode on fab layers]' \
-        '(--sketch-pads-on-fab-layers --sp)'{--sketch-pads-on-fab-layers,--sp}'[Draw pad outlines and their numbers on front and back fab layers]' \
+        '(--sketch-pad-numbers --spn)'{--sketch-pad-numbers,--spn}'[Plot pad numbers on top of sketched pads on fab layers]' \
+        '(--sketch-pads-on-fab-layers --sp)'{--sketch-pads-on-fab-layers,--sp}'[Draw pad outlines on front and back fab layers]' \
         '--subtract-soldermask[Subtract soldermask from silkscreen]' \
         '(--uc --use-contours)'{--uc,--use-contours}'[Plot graphic items using their contours]' \
         '(--udo --use-drill-origin)'{--udo,--use-drill-origin}'[Plot using the drill/place file origin]' \
+        '--variant[The variant name(s) to output, can be used multiple times to specify multiple variants. When specifying multiple variants, use ${VARIANT} in the output path to generate separate files for each variant. When no --variant argument is provided, the default variant is output. \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
         && return 0
 }
 
@@ -606,7 +788,7 @@ _kicad_cli_pcb_export_gencad() {
     typeset -A opt_args
 
     _arguments -C \
-        '(--define-var -D)'{--define-var,-D}'[]' \
+        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
         '(--flip-bottom-pads -f)'{--flip-bottom-pads,-f}'[Flip bottom footprint padstacks]' \
         '(--help -h)'{--help,-h}'[Shows help message and exits]' \
         '(--output -o)'{--output,-o}'[Output directory \[nargs=0..1\] \[default: ""\]]' \
@@ -626,7 +808,7 @@ _kicad_cli_pcb_export_gerbers() {
         '(--cdnp --crossout-DNP-footprints-on-fab-layers)'{--cdnp,--crossout-DNP-footprints-on-fab-layers}'[Plot an '\''X'\'' over the courtyard of DNP footprints on fab layers, and strikeout their reference designators]' \
         '--check-zones[Check and refill zones if required]' \
         '(--cl --common-layers)'{--cl,--common-layers}'[Layers to include on each plot, comma separated list of untranslated layer names to include such as F.Cu,B.Cu \[nargs=0..1\] \[default: ""\]]' \
-        '(--define-var -D)'{--define-var,-D}'[]' \
+        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
         '--disable-aperture-macros[Disable aperture macros]' \
         '--drawing-sheet[Path to drawing sheet, this overrides any existing project defined sheet when used \[nargs=0..1\] \[default: ""\]]' \
         '(--erd --exclude-refdes)'{--erd,--exclude-refdes}'[Exclude the reference designator text]' \
@@ -641,9 +823,11 @@ _kicad_cli_pcb_export_gerbers() {
         '(--output -o)'{--output,-o}'[Output directory \[nargs=0..1\] \[default: ""\]]' \
         '--precision[Precision of Gerber coordinates, valid options: 5 or 6 \[nargs=0..1\] \[default: 6\]]' \
         '(--sdnp --sketch-DNP-footprints-on-fab-layers)'{--sdnp,--sketch-DNP-footprints-on-fab-layers}'[Plot graphics of DNP footprints in sketch mode on fab layers]' \
-        '(--sketch-pads-on-fab-layers --sp)'{--sketch-pads-on-fab-layers,--sp}'[Draw pad outlines and their numbers on front and back fab layers]' \
+        '(--sketch-pad-numbers --spn)'{--sketch-pad-numbers,--spn}'[Plot pad numbers on top of sketched pads on fab layers]' \
+        '(--sketch-pads-on-fab-layers --sp)'{--sketch-pads-on-fab-layers,--sp}'[Draw pad outlines on front and back fab layers]' \
         '--subtract-soldermask[Subtract soldermask from silkscreen]' \
         '--use-drill-file-origin[Use drill/place file origin]' \
+        '--variant[The variant name(s) to output, can be used multiple times to specify multiple variants. When specifying multiple variants, use ${VARIANT} in the output path to generate separate files for each variant. When no --variant argument is provided, the default variant is output. \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
         && return 0
 }
 
@@ -655,7 +839,7 @@ _kicad_cli_pcb_export_glb() {
         '--board-only[Only generate a board with no components]' \
         '--component-filter[Only include component 3D models matching this list of reference designators (comma-separated, wildcards supported) \[nargs=0..1\] \[default: ""\]]' \
         '--cut-vias-in-body[Cut via holes in board body even if conductor layers are not exported.]' \
-        '(--define-var -D)'{--define-var,-D}'[]' \
+        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
         '--drill-origin[Use Drill Origin for output origin]' \
         '--fill-all-vias[Don'\''t cut via holes in conductor layers.]' \
         '(--force -f)'{--force,-f}'[Overwrite output file]' \
@@ -678,6 +862,7 @@ _kicad_cli_pcb_export_glb() {
         '(--output -o)'{--output,-o}'[Output file \[nargs=0..1\] \[default: ""\]]' \
         '--subst-models[Substitute STEP or IGS models with the same name in place of VRML models]' \
         '--user-origin[User-specified output origin ex. 1x1in, 1x1inch, 25.4x25.4mm (default unit mm) \[nargs=0..1\] \[default: ""\]]' \
+        '--variant[The variant name(s) to output, can be used multiple times to specify multiple variants. When specifying multiple variants, use ${VARIANT} in the output path to generate separate files for each variant. When no --variant argument is provided, the default variant is output. \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
         && return 0
 }
 
@@ -696,9 +881,28 @@ _kicad_cli_pcb_export_hyperlynx() {
     typeset -A opt_args
 
     _arguments -C \
-        '(--define-var -D)'{--define-var,-D}'[]' \
+        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
         '(--help -h)'{--help,-h}'[Shows help message and exits]' \
         '(--output -o)'{--output,-o}'[Output file \[nargs=0..1\] \[default: ""\]]' \
+        && return 0
+}
+
+_kicad_cli_pcb_export_idf() {
+    local context state state_descr line
+    typeset -A opt_args
+
+    _arguments -C \
+        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
+        '--explicit-height[Only use explicitly-set footprint heights to create IDFv3 shapes]' \
+        '(--help -h)'{--help,-h}'[Shows help message and exits]' \
+        '--no-dnp[Exclude components with '\''Do not populate'\'' attribute]' \
+        '--no-unspecified[Exclude components with '\''Unspecified'\'' footprint type]' \
+        '--origin[Coordinate system origin for the board \[nargs=0..1\] \[default: "center"\]]' \
+        '(--output -o)'{--output,-o}'[Output file \[nargs=0..1\] \[default: ""\]]' \
+        '--part-number-field[Footprint field to export as the part number to the IDF library \[nargs=0..1\] \[default: "Value"\]]' \
+        '--units[Output units \[nargs=0..1\] \[default: "mm"\]]' \
+        '--user-origin-x[User-specified board origin X \[nargs=0..1\] \[default: 0\]]' \
+        '--user-origin-y[User-specified board origin Y \[nargs=0..1\] \[default: 0\]]' \
         && return 0
 }
 
@@ -712,13 +916,20 @@ _kicad_cli_pcb_export_ipc2581() {
         '--bom-col-int-id[Name of the part field to use for the Bill of Material Internal Id Column \[nargs=0..1\] \[default: ""\]]' \
         '--bom-col-mfg[Name of the part field to use for the Bill of Material Manufacturer Column \[nargs=0..1\] \[default: ""\]]' \
         '--bom-col-mfg-pn[Name of the part field to use for the Bill of Material Manufacturer Part Number Column \[nargs=0..1\] \[default: ""\]]' \
+        '--bom-rev[BOM revision to use in the output file. Defaults to schematic revision from the project file \[nargs=0..1\] \[default: ""\]]' \
+        '--check-zones[Check and refill zones if required]' \
         '--compress[Compress the output]' \
-        '(--define-var -D)'{--define-var,-D}'[]' \
+        '(--data-set --mode)'{--data-set,--mode}'[Data set to export: userdef bom stackup fabrication assembly test stencil \[nargs=0..1\] \[default: "userdef"\]]' \
+        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
         '--drawing-sheet[Path to drawing sheet, this overrides any existing project defined sheet when used \[nargs=0..1\] \[default: ""\]]' \
         '(--help -h)'{--help,-h}'[Shows help message and exits]' \
+        '--net-names[Export net names as authored or as anonymous names that preserve connectivity \[nargs=0..1\] \[default: "include"\]]' \
         '(--output -o)'{--output,-o}'[Output file \[nargs=0..1\] \[default: ""\]]' \
         '--precision[Precision \[nargs=0..1\] \[default: 6\]]' \
+        '--ref-des[Whether reference designators are exported \[nargs=0..1\] \[default: "include"\]]' \
+        '--sections[Override the optional sections of the chosen data set, as IPC-2581 section key letters \[nargs=0..1\] \[default: ""\]]' \
         '--units[Units \[nargs=0..1\] \[default: "mm"\]]' \
+        '--variant[The variant name(s) to output, can be used multiple times to specify multiple variants. When specifying multiple variants, use ${VARIANT} in the output path to generate separate files for each variant. When no --variant argument is provided, the default variant is output. \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
         '--version[IPC-2581 standard version \[nargs=0..1\] \[default: "C"\]]' \
         && return 0
 }
@@ -738,13 +949,22 @@ _kicad_cli_pcb_export_odb() {
     typeset -A opt_args
 
     _arguments -C \
+        '--bom-col-mfg-pn[Name of the part field to use for the Bill of Material Manufacturer Part Number Column \[nargs=0..1\] \[default: ""\]]' \
+        '--check-zones[Check and refill zones if required]' \
         '--compression[Compression mode \[nargs=0..1\] \[default: "zip"\]]' \
-        '(--define-var -D)'{--define-var,-D}'[]' \
+        '--data-set[Data set to export: userdef stackup fabrication assembly test \[nargs=0..1\] \[default: "userdef"\]]' \
+        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
         '--drawing-sheet[Path to drawing sheet, this overrides any existing project defined sheet when used \[nargs=0..1\] \[default: ""\]]' \
         '(--help -h)'{--help,-h}'[Shows help message and exits]' \
+        '--net-names[Export net names as authored or as anonymous names that preserve connectivity \[nargs=0..1\] \[default: "include"\]]' \
+        '--origin[Coordinate origin \[nargs=0..1\] \[default: "absolute"\]]' \
         '(--output -o)'{--output,-o}'[Output file \[nargs=0..1\] \[default: ""\]]' \
-        '--precision[Precision \[nargs=0..1\] \[default: 2\]]' \
+        '--precision[Precision \[nargs=0..1\] \[default: 6\]]' \
+        '--product-name[ODB++ product model name \[nargs=0..1\] \[default: ""\]]' \
+        '--sections[Override the optional sections of the chosen data set, as IPC-2581 section key letters \[nargs=0..1\] \[default: ""\]]' \
         '--units[Units \[nargs=0..1\] \[default: "mm"\]]' \
+        '--variant[The variant name(s) to output, can be used multiple times to specify multiple variants. When specifying multiple variants, use ${VARIANT} in the output path to generate separate files for each variant. When no --variant argument is provided, the default variant is output. \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
+        '--variant-packaging[Package variants separately or together \[nargs=0..1\] \[default: "separate"\]]' \
         && return 0
 }
 
@@ -758,7 +978,7 @@ _kicad_cli_pcb_export_pdf() {
         '(--cdnp --crossout-DNP-footprints-on-fab-layers)'{--cdnp,--crossout-DNP-footprints-on-fab-layers}'[Plot an '\''X'\'' over the courtyard of DNP footprints on fab layers, and strikeout their reference designators]' \
         '--check-zones[Check and refill zones if required]' \
         '(--cl --common-layers)'{--cl,--common-layers}'[Layers to include on each plot, comma separated list of untranslated layer names to include such as F.Cu,B.Cu \[nargs=0..1\] \[default: ""\]]' \
-        '(--define-var -D)'{--define-var,-D}'[]' \
+        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
         '--drawing-sheet[Path to drawing sheet, this overrides any existing project defined sheet when used \[nargs=0..1\] \[default: ""\]]' \
         '--drill-shape-opt[Set pad/via drill shape option (0 = no shape, 1 = small shape, 2 = actual shape) \[nargs=0..1\] \[default: 2\]]' \
         '(--erd --exclude-refdes)'{--erd,--exclude-refdes}'[Exclude the reference designator text]' \
@@ -772,12 +992,15 @@ _kicad_cli_pcb_export_pdf() {
         '--mode-separate[Plot the layers to individual PDF files]' \
         '--mode-single[Generates a single file with the output arg path acting as the complete directory and filename path. COMMON_LAYER_LIST does not function in this mode. Instead LAYER_LIST controls all layers plotted.]' \
         '(--negative -n)'{--negative,-n}'[Plot as negative (useful for directly etching from the export)]' \
+        '--no-property-popups[Suppress footprint property popups]' \
         '(--output -o)'{--output,-o}'[Output directory \[nargs=0..1\] \[default: ""\]]' \
         '--scale[Scale for the PCB, not for the border and title. Use 0 for autoscale \[nargs=0..1\] \[default: 1\]]' \
         '(--sdnp --sketch-DNP-footprints-on-fab-layers)'{--sdnp,--sketch-DNP-footprints-on-fab-layers}'[Plot graphics of DNP footprints in sketch mode on fab layers]' \
-        '(--sketch-pads-on-fab-layers --sp)'{--sketch-pads-on-fab-layers,--sp}'[Draw pad outlines and their numbers on front and back fab layers]' \
+        '(--sketch-pad-numbers --spn)'{--sketch-pad-numbers,--spn}'[Plot pad numbers on top of sketched pads on fab layers]' \
+        '(--sketch-pads-on-fab-layers --sp)'{--sketch-pads-on-fab-layers,--sp}'[Draw pad outlines on front and back fab layers]' \
         '--subtract-soldermask[Subtract soldermask from silkscreen]' \
         '(--theme -t)'{--theme,-t}'[Color theme to use (will default to PCB Editor settings) \[nargs=0..1\] \[default: ""\]]' \
+        '--variant[The variant name(s) to output, can be used multiple times to specify multiple variants. When specifying multiple variants, use ${VARIANT} in the output path to generate separate files for each variant. When no --variant argument is provided, the default variant is output. \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
         && return 0
 }
 
@@ -789,7 +1012,7 @@ _kicad_cli_pcb_export_ply() {
         '--board-only[Only generate a board with no components]' \
         '--component-filter[Only include component 3D models matching this list of reference designators (comma-separated, wildcards supported) \[nargs=0..1\] \[default: ""\]]' \
         '--cut-vias-in-body[Cut via holes in board body even if conductor layers are not exported.]' \
-        '(--define-var -D)'{--define-var,-D}'[]' \
+        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
         '--drill-origin[Use Drill Origin for output origin]' \
         '--fill-all-vias[Don'\''t cut via holes in conductor layers.]' \
         '(--force -f)'{--force,-f}'[Overwrite output file]' \
@@ -812,6 +1035,39 @@ _kicad_cli_pcb_export_ply() {
         '(--output -o)'{--output,-o}'[Output file \[nargs=0..1\] \[default: ""\]]' \
         '--subst-models[Substitute STEP or IGS models with the same name in place of VRML models]' \
         '--user-origin[User-specified output origin ex. 1x1in, 1x1inch, 25.4x25.4mm (default unit mm) \[nargs=0..1\] \[default: ""\]]' \
+        '--variant[The variant name(s) to output, can be used multiple times to specify multiple variants. When specifying multiple variants, use ${VARIANT} in the output path to generate separate files for each variant. When no --variant argument is provided, the default variant is output. \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
+        && return 0
+}
+
+_kicad_cli_pcb_export_png() {
+    local context state state_descr line
+    typeset -A opt_args
+
+    _arguments -C \
+        '--black-and-white[Black and white only]' \
+        '(--cdnp --crossout-DNP-footprints-on-fab-layers)'{--cdnp,--crossout-DNP-footprints-on-fab-layers}'[Plot an '\''X'\'' over the courtyard of DNP footprints on fab layers, and strikeout their reference designators]' \
+        '--check-zones[Check and refill zones if required]' \
+        '(--cl --common-layers)'{--cl,--common-layers}'[Layers to include on each plot, comma separated list of untranslated layer names to include such as F.Cu,B.Cu \[nargs=0..1\] \[default: ""\]]' \
+        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
+        '--dpi[Resolution in dots per inch (default 300) \[nargs=0..1\] \[default: 300\]]' \
+        '--drawing-sheet[Path to drawing sheet, this overrides any existing project defined sheet when used \[nargs=0..1\] \[default: ""\]]' \
+        '--drill-shape-opt[Set pad/via drill shape option (0 = no shape, 1 = small shape, 2 = actual shape) \[nargs=0..1\] \[default: 2\]]' \
+        '(--hdnp --hide-DNP-footprints-on-fab-layers)'{--hdnp,--hide-DNP-footprints-on-fab-layers}'[Don'\''t plot text & graphics of DNP footprints on fab layers]' \
+        '(--help -h)'{--help,-h}'[Shows help message and exits]' \
+        '(--ibt --include-border-title)'{--ibt,--include-border-title}'[Include the border and title block]' \
+        '(--layers -l)'{--layers,-l}'[Comma separated list of untranslated layer names to include such as F.Cu,B.Cu \[nargs=0..1\] \[default: ""\]]' \
+        '(--mirror -m)'{--mirror,-m}'[Mirror the board (useful for trying to show bottom layers)]' \
+        '(--negative -n)'{--negative,-n}'[Plot as negative (useful for directly etching from the export)]' \
+        '--no-antialias[Disable anti-aliasing]' \
+        '(--output -o)'{--output,-o}'[Output directory \[nargs=0..1\] \[default: ""\]]' \
+        '--scale[Scale for the PCB, not for the border and title. Use 0 for autoscale \[nargs=0..1\] \[default: 1\]]' \
+        '(--sdnp --sketch-DNP-footprints-on-fab-layers)'{--sdnp,--sketch-DNP-footprints-on-fab-layers}'[Plot graphics of DNP footprints in sketch mode on fab layers]' \
+        '(--sketch-pad-numbers --spn)'{--sketch-pad-numbers,--spn}'[Plot pad numbers on top of sketched pads on fab layers]' \
+        '(--sketch-pads-on-fab-layers --sp)'{--sketch-pads-on-fab-layers,--sp}'[Draw pad outlines on front and back fab layers]' \
+        '--subtract-soldermask[Subtract soldermask from silkscreen]' \
+        '(--theme -t)'{--theme,-t}'[Color theme to use (will default to PCB editor settings) \[nargs=0..1\] \[default: ""\]]' \
+        '--use-theme-background[Use the color theme background color instead of a transparent background.]' \
+        '--variant[The variant name(s) to output, can be used multiple times to specify multiple variants. When specifying multiple variants, use ${VARIANT} in the output path to generate separate files for each variant. When no --variant argument is provided, the default variant is output. \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
         && return 0
 }
 
@@ -821,17 +1077,18 @@ _kicad_cli_pcb_export_pos() {
 
     _arguments -C \
         '--bottom-negate-x[Use negative X coordinates for footprints on bottom layer (ascii or csv formats only)]' \
+        '--exclude-bom[Exclude all footprints with the Exclude from BOM flag set]' \
         '--exclude-dnp[Exclude all footprints with the Do Not Populate flag set]' \
         '--exclude-fp-th[Exclude all footprints with through-hole pads (ascii or csv only)]' \
-        '--format[Valid options: ascii,csv,gerber \[nargs=0..1\] \[default: "ascii"\]]' \
+        '--format[Valid options: ascii, csv, gerber \[nargs=0..1\] \[default: "ascii"\]]' \
         '--gerber-board-edge[Include board edge layer (Gerber only)]' \
         '(--help -h)'{--help,-h}'[Shows help message and exits]' \
         '(--output -o)'{--output,-o}'[Output file \[nargs=0..1\] \[default: ""\]]' \
-        '--side[Valid options: front,back,both. Gerber format only supports "front" or "back". \[nargs=0..1\] \[default: "both"\]]' \
+        '--side[Valid options: front, back, both. Gerber format only supports "front" or "back". \[nargs=0..1\] \[default: "both"\]]' \
         '--smd-only[Include only SMD footprints (ascii or csv only)]' \
-        '--units[Output units; ascii or csv format only; valid options: in,mm \[nargs=0..1\] \[default: "in"\]]' \
+        '--units[Output units; ascii or csv format only; valid options: in, mm \[nargs=0..1\] \[default: "in"\]]' \
         '--use-drill-file-origin[Use drill/place file origin (ascii or csv only)]' \
-        '--variant[Board variant for variant-aware filtering (DNP, BOM, position file exclusions) \[nargs=0..1\] \[default: ""\]]' \
+        '--variant[The variant name(s) to output, can be used multiple times to specify multiple variants. When specifying multiple variants, use ${VARIANT} in the output path to generate separate files for each variant. When no --variant argument is provided, the default variant is output. \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
         && return 0
 }
 
@@ -844,7 +1101,7 @@ _kicad_cli_pcb_export_ps() {
         '(--cdnp --crossout-DNP-footprints-on-fab-layers)'{--cdnp,--crossout-DNP-footprints-on-fab-layers}'[Plot an '\''X'\'' over the courtyard of DNP footprints on fab layers, and strikeout their reference designators]' \
         '--check-zones[Check and refill zones if required]' \
         '(--cl --common-layers)'{--cl,--common-layers}'[Layers to include on each plot, comma separated list of untranslated layer names to include such as F.Cu,B.Cu \[nargs=0..1\] \[default: ""\]]' \
-        '(--define-var -D)'{--define-var,-D}'[]' \
+        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
         '--drawing-sheet[Path to drawing sheet, this overrides any existing project defined sheet when used \[nargs=0..1\] \[default: ""\]]' \
         '--drill-shape-opt[Set pad/via drill shape option (0 = no shape, 1 = small shape, 2 = actual shape) \[nargs=0..1\] \[default: 2\]]' \
         '(--erd --exclude-refdes)'{--erd,--exclude-refdes}'[Exclude the reference designator text]' \
@@ -861,12 +1118,25 @@ _kicad_cli_pcb_export_ps() {
         '(--output -o)'{--output,-o}'[Output directory \[nargs=0..1\] \[default: ""\]]' \
         '--scale[Scale for the PCB, not for the border and title. Use 0 for autoscale \[nargs=0..1\] \[default: 1\]]' \
         '(--sdnp --sketch-DNP-footprints-on-fab-layers)'{--sdnp,--sketch-DNP-footprints-on-fab-layers}'[Plot graphics of DNP footprints in sketch mode on fab layers]' \
-        '(--sketch-pads-on-fab-layers --sp)'{--sketch-pads-on-fab-layers,--sp}'[Draw pad outlines and their numbers on front and back fab layers]' \
+        '(--sketch-pad-numbers --spn)'{--sketch-pad-numbers,--spn}'[Plot pad numbers on top of sketched pads on fab layers]' \
+        '(--sketch-pads-on-fab-layers --sp)'{--sketch-pads-on-fab-layers,--sp}'[Draw pad outlines on front and back fab layers]' \
         '--subtract-soldermask[Subtract soldermask from silkscreen]' \
         '(--theme -t)'{--theme,-t}'[Color theme to use (will default to PCB Editor settings) \[nargs=0..1\] \[default: ""\]]' \
         '(--track-width-correction -C)'{--track-width-correction,-C}'[Track width correction \[mm\]. Used to compensate errors in track widths, pad and via sizes. \[nargs=0..1\] \[default: 0\]]' \
+        '--variant[The variant name(s) to output, can be used multiple times to specify multiple variants. When specifying multiple variants, use ${VARIANT} in the output path to generate separate files for each variant. When no --variant argument is provided, the default variant is output. \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
         '(--x-scale-factor -X)'{--x-scale-factor,-X}'[X scale adjust for exact scale. \[nargs=0..1\] \[default: 1\]]' \
         '(--y-scale-factor -Y)'{--y-scale-factor,-Y}'[Y scale adjust for exact scale. \[nargs=0..1\] \[default: 1\]]' \
+        && return 0
+}
+
+_kicad_cli_pcb_export_specctra() {
+    local context state state_descr line
+    typeset -A opt_args
+
+    _arguments -C \
+        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
+        '(--help -h)'{--help,-h}'[Shows help message and exits]' \
+        '(--output -o)'{--output,-o}'[Output file \[nargs=0..1\] \[default: ""\]]' \
         && return 0
 }
 
@@ -912,7 +1182,7 @@ _kicad_cli_pcb_export_step() {
         '--board-only[Only generate a board with no components]' \
         '--component-filter[Only include component 3D models matching this list of reference designators (comma-separated, wildcards supported) \[nargs=0..1\] \[default: ""\]]' \
         '--cut-vias-in-body[Cut via holes in board body even if conductor layers are not exported.]' \
-        '(--define-var -D)'{--define-var,-D}'[]' \
+        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
         '--drill-origin[Use Drill Origin for output origin]' \
         '--fill-all-vias[Don'\''t cut via holes in conductor layers.]' \
         '(--force -f)'{--force,-f}'[Overwrite output file]' \
@@ -936,6 +1206,7 @@ _kicad_cli_pcb_export_step() {
         '(--output -o)'{--output,-o}'[Output file \[nargs=0..1\] \[default: ""\]]' \
         '--subst-models[Substitute STEP or IGS models with the same name in place of VRML models]' \
         '--user-origin[User-specified output origin ex. 1x1in, 1x1inch, 25.4x25.4mm (default unit mm) \[nargs=0..1\] \[default: ""\]]' \
+        '--variant[The variant name(s) to output, can be used multiple times to specify multiple variants. When specifying multiple variants, use ${VARIANT} in the output path to generate separate files for each variant. When no --variant argument is provided, the default variant is output. \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
         && return 0
 }
 
@@ -947,7 +1218,7 @@ _kicad_cli_pcb_export_stl() {
         '--board-only[Only generate a board with no components]' \
         '--component-filter[Only include component 3D models matching this list of reference designators (comma-separated, wildcards supported) \[nargs=0..1\] \[default: ""\]]' \
         '--cut-vias-in-body[Cut via holes in board body even if conductor layers are not exported.]' \
-        '(--define-var -D)'{--define-var,-D}'[]' \
+        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
         '--drill-origin[Use Drill Origin for output origin]' \
         '--fill-all-vias[Don'\''t cut via holes in conductor layers.]' \
         '(--force -f)'{--force,-f}'[Overwrite output file]' \
@@ -970,6 +1241,7 @@ _kicad_cli_pcb_export_stl() {
         '(--output -o)'{--output,-o}'[Output file \[nargs=0..1\] \[default: ""\]]' \
         '--subst-models[Substitute STEP or IGS models with the same name in place of VRML models]' \
         '--user-origin[User-specified output origin ex. 1x1in, 1x1inch, 25.4x25.4mm (default unit mm) \[nargs=0..1\] \[default: ""\]]' \
+        '--variant[The variant name(s) to output, can be used multiple times to specify multiple variants. When specifying multiple variants, use ${VARIANT} in the output path to generate separate files for each variant. When no --variant argument is provided, the default variant is output. \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
         && return 0
 }
 
@@ -981,7 +1253,7 @@ _kicad_cli_pcb_export_stpz() {
         '--board-only[Only generate a board with no components]' \
         '--component-filter[Only include component 3D models matching this list of reference designators (comma-separated, wildcards supported) \[nargs=0..1\] \[default: ""\]]' \
         '--cut-vias-in-body[Cut via holes in board body even if conductor layers are not exported.]' \
-        '(--define-var -D)'{--define-var,-D}'[]' \
+        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
         '--drill-origin[Use Drill Origin for output origin]' \
         '--fill-all-vias[Don'\''t cut via holes in conductor layers.]' \
         '(--force -f)'{--force,-f}'[Overwrite output file]' \
@@ -1005,6 +1277,7 @@ _kicad_cli_pcb_export_stpz() {
         '(--output -o)'{--output,-o}'[Output file \[nargs=0..1\] \[default: ""\]]' \
         '--subst-models[Substitute STEP or IGS models with the same name in place of VRML models]' \
         '--user-origin[User-specified output origin ex. 1x1in, 1x1inch, 25.4x25.4mm (default unit mm) \[nargs=0..1\] \[default: ""\]]' \
+        '--variant[The variant name(s) to output, can be used multiple times to specify multiple variants. When specifying multiple variants, use ${VARIANT} in the output path to generate separate files for each variant. When no --variant argument is provided, the default variant is output. \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
         && return 0
 }
 
@@ -1017,7 +1290,7 @@ _kicad_cli_pcb_export_svg() {
         '(--cdnp --crossout-DNP-footprints-on-fab-layers)'{--cdnp,--crossout-DNP-footprints-on-fab-layers}'[Plot an '\''X'\'' over the courtyard of DNP footprints on fab layers, and strikeout their reference designators]' \
         '--check-zones[Check and refill zones if required]' \
         '(--cl --common-layers)'{--cl,--common-layers}'[Layers to include on each plot, comma separated list of untranslated layer names to include such as F.Cu,B.Cu \[nargs=0..1\] \[default: ""\]]' \
-        '(--define-var -D)'{--define-var,-D}'[]' \
+        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
         '--drawing-sheet[Path to drawing sheet, this overrides any existing project defined sheet when used \[nargs=0..1\] \[default: ""\]]' \
         '--drill-shape-opt[Set pad/via drill shape option (0 = no shape, 1 = small shape, 2 = actual shape) \[nargs=0..1\] \[default: 2\]]' \
         '--exclude-drawing-sheet[No drawing sheet]' \
@@ -1033,9 +1306,11 @@ _kicad_cli_pcb_export_svg() {
         '--page-size-mode[Set page sizing mode (0 = page with frame and title block, 1 = current page size, 2 = board area only) \[nargs=0..1\] \[default: 0\]]' \
         '--scale[Scale for the PCB, not for the border and title. Use 0 for autoscale \[nargs=0..1\] \[default: 1\]]' \
         '(--sdnp --sketch-DNP-footprints-on-fab-layers)'{--sdnp,--sketch-DNP-footprints-on-fab-layers}'[Plot graphics of DNP footprints in sketch mode on fab layers]' \
-        '(--sketch-pads-on-fab-layers --sp)'{--sketch-pads-on-fab-layers,--sp}'[Draw pad outlines and their numbers on front and back fab layers]' \
+        '(--sketch-pad-numbers --spn)'{--sketch-pad-numbers,--spn}'[Plot pad numbers on top of sketched pads on fab layers]' \
+        '(--sketch-pads-on-fab-layers --sp)'{--sketch-pads-on-fab-layers,--sp}'[Draw pad outlines on front and back fab layers]' \
         '--subtract-soldermask[Subtract soldermask from silkscreen]' \
         '(--theme -t)'{--theme,-t}'[Color theme to use (will default to PCB editor settings) \[nargs=0..1\] \[default: ""\]]' \
+        '--variant[The variant name(s) to output, can be used multiple times to specify multiple variants. When specifying multiple variants, use ${VARIANT} in the output path to generate separate files for each variant. When no --variant argument is provided, the default variant is output. \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
         && return 0
 }
 
@@ -1047,7 +1322,7 @@ _kicad_cli_pcb_export_u3d() {
         '--board-only[Only generate a board with no components]' \
         '--component-filter[Only include component 3D models matching this list of reference designators (comma-separated, wildcards supported) \[nargs=0..1\] \[default: ""\]]' \
         '--cut-vias-in-body[Cut via holes in board body even if conductor layers are not exported.]' \
-        '(--define-var -D)'{--define-var,-D}'[]' \
+        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
         '--drill-origin[Use Drill Origin for output origin]' \
         '--fill-all-vias[Don'\''t cut via holes in conductor layers.]' \
         '(--force -f)'{--force,-f}'[Overwrite output file]' \
@@ -1070,6 +1345,7 @@ _kicad_cli_pcb_export_u3d() {
         '(--output -o)'{--output,-o}'[Output file \[nargs=0..1\] \[default: ""\]]' \
         '--subst-models[Substitute STEP or IGS models with the same name in place of VRML models]' \
         '--user-origin[User-specified output origin ex. 1x1in, 1x1inch, 25.4x25.4mm (default unit mm) \[nargs=0..1\] \[default: ""\]]' \
+        '--variant[The variant name(s) to output, can be used multiple times to specify multiple variants. When specifying multiple variants, use ${VARIANT} in the output path to generate separate files for each variant. When no --variant argument is provided, the default variant is output. \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
         && return 0
 }
 
@@ -1078,7 +1354,7 @@ _kicad_cli_pcb_export_vrml() {
     typeset -A opt_args
 
     _arguments -C \
-        '(--define-var -D)'{--define-var,-D}'[]' \
+        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
         '(--force -f)'{--force,-f}'[Overwrite output file]' \
         '(--help -h)'{--help,-h}'[Shows help message and exits]' \
         '--models-dir[Name of folder to create and store 3d models in, if not specified or empty, the models will be embedded in main exported VRML file \[nargs=0..1\] \[default: ""\]]' \
@@ -1088,6 +1364,7 @@ _kicad_cli_pcb_export_vrml() {
         '(--output -o)'{--output,-o}'[Output file \[nargs=0..1\] \[default: ""\]]' \
         '--units[Output units; valid options: mm, m, in, tenths \[nargs=0..1\] \[default: "in"\]]' \
         '--user-origin[User-specified output origin ex. 1x1in, 1x1inch, 25.4x25.4mm (default unit mm) \[nargs=0..1\] \[default: ""\]]' \
+        '--variant[The variant name(s) to output, can be used multiple times to specify multiple variants. When specifying multiple variants, use ${VARIANT} in the output path to generate separate files for each variant. When no --variant argument is provided, the default variant is output. \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
         && return 0
 }
 
@@ -1099,7 +1376,7 @@ _kicad_cli_pcb_export_xao() {
         '--board-only[Only generate a board with no components]' \
         '--component-filter[Only include component 3D models matching this list of reference designators (comma-separated, wildcards supported) \[nargs=0..1\] \[default: ""\]]' \
         '--cut-vias-in-body[Cut via holes in board body even if conductor layers are not exported.]' \
-        '(--define-var -D)'{--define-var,-D}'[]' \
+        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
         '--drill-origin[Use Drill Origin for output origin]' \
         '--fill-all-vias[Don'\''t cut via holes in conductor layers.]' \
         '(--force -f)'{--force,-f}'[Overwrite output file]' \
@@ -1122,6 +1399,21 @@ _kicad_cli_pcb_export_xao() {
         '(--output -o)'{--output,-o}'[Output file \[nargs=0..1\] \[default: ""\]]' \
         '--subst-models[Substitute STEP or IGS models with the same name in place of VRML models]' \
         '--user-origin[User-specified output origin ex. 1x1in, 1x1inch, 25.4x25.4mm (default unit mm) \[nargs=0..1\] \[default: ""\]]' \
+        '--variant[The variant name(s) to output, can be used multiple times to specify multiple variants. When specifying multiple variants, use ${VARIANT} in the output path to generate separate files for each variant. When no --variant argument is provided, the default variant is output. \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
+        && return 0
+}
+
+_kicad_cli_pcb_import() {
+    local context state state_descr line
+    typeset -A opt_args
+
+    _arguments -C \
+        '--format[Input format hint: auto, pads, altium, eagle, cadstar, fabmaster, pcad, solidworks, easypc, target3001 (default: auto) \[nargs=0..1\] \[default: "auto"\]]' \
+        '(--help -h)'{--help,-h}'[Shows help message and exits]' \
+        '--layer-map[JSON file mapping source layer names to KiCad layer names; unmapped layers use the automatic best-guess \[nargs=0..1\] \[default: ""\]]' \
+        '(--output -o)'{--output,-o}'[Output file \[nargs=0..1\] \[default: ""\]]' \
+        '--report-file[File path for import report (default: stdout) \[nargs=0..1\] \[default: ""\]]' \
+        '--report-format[Import report format: none, json, text (default: none) \[nargs=0..1\] \[default: "none"\]]' \
         && return 0
 }
 
@@ -1131,7 +1423,7 @@ _kicad_cli_pcb_render() {
 
     _arguments -C \
         '--background[Image background. Options: default, transparent, opaque. Default: transparent for PNG, opaque for JPEG \[nargs=0..1\] \[default: ""\]]' \
-        '(--define-var -D)'{--define-var,-D}'[]' \
+        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
         '--floor[Enables floor, shadows and post-processing, even if disabled in quality setting]' \
         '(--height -h)'{--height,-h}'[Image height \[nargs=0..1\] \[default: 900\]]' \
         '--help[Shows help message and exits]' \
@@ -1148,7 +1440,8 @@ _kicad_cli_pcb_render() {
         '--quality[Render quality. Options: basic, high, user, job_settings \[nargs=0..1\] \[default: "basic"\]]' \
         '--rotate[Rotate board, format '\''X,Y,Z'\'' e.g.: '\''-45,0,45'\'' for isometric view \[nargs=0..1\] \[default: ""\]]' \
         '--side[Render from side. Options: top, bottom, left, right, front, back \[nargs=0..1\] \[default: "top"\]]' \
-        '--use-board-stackup-colors[Colors defined in board stackup override those in preset \[nargs=0..1\] \[default: true\]]' \
+        '--use-board-stackup-colors[Use colors defined in the board stackup instead of those in the preset]' \
+        '--variant[The variant name(s) to output, can be used multiple times to specify multiple variants. When specifying multiple variants, use ${VARIANT} in the output path to generate separate files for each variant. When no --variant argument is provided, the default variant is output. \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
         '(--width -w)'{--width,-w}'[Image width \[nargs=0..1\] \[default: 1600\]]' \
         '--zoom[Camera zoom \[nargs=0..1\] \[default: 1\]]' \
         && return 0
@@ -1164,11 +1457,59 @@ _kicad_cli_pcb_upgrade() {
         && return 0
 }
 
+_kicad_cli_project_commands() {
+    local -a commands
+    commands=(
+        'downgrade:Export a copy of the whole project readable by an older KiCad version'
+    )
+    _describe -t commands 'command' commands
+}
+_kicad_cli_project() {
+    local context state state_descr line
+    typeset -A opt_args
+
+    _arguments -C \
+        '(--help -h)'{--help,-h}'[Shows help message and exits]' \
+        '1: :_kicad_cli_project_commands' \
+        '*:: :->args' \
+        && return 0
+
+    case $state in
+        (args)
+            case $words[1] in
+                (downgrade)
+                    _kicad_cli_project_downgrade
+                    ;;
+            esac
+            ;;
+    esac
+}
+
+_kicad_cli_project_downgrade() {
+    local context state state_descr line
+    typeset -A opt_args
+
+    _arguments -C \
+        '--drop-approximations[Omit features instead of approximating them; may remove drawing or electrical data]' \
+        '--dry-run[Print the compatibility report without writing anything]' \
+        '--force[Export even if some features must be dropped or approximated]' \
+        '(--help -h)'{--help,-h}'[Shows help message and exits]' \
+        '(--output -o)'{--output,-o}'[Output directory \[nargs=0..1\] \[default: ""\]]' \
+        '--report[Also write the compatibility report as text to this file \[nargs=0..1\] \[default: ""\]]' \
+        '--report-json[Also write the compatibility report as JSON to this file \[nargs=0..1\] \[default: ""\]]' \
+        '--target[Target version name or id, e.g. "KiCad 10.0" or "10.0". Defaults to the newest. \[nargs=0..1\] \[default: ""\]]' \
+        '--variant[Flatten this variant into the export. Default is the base design. \[nargs=0..1\] \[default: ""\]]' \
+        && return 0
+}
+
 _kicad_cli_sch_commands() {
     local -a commands
     commands=(
+        'diff:Diff two .kicad_sch files and emit JSON, text, PNG, or SVG'
+        'downgrade:Export a copy of the schematic readable by an older KiCad version. A new --output folder is required except for --dry-run.'
         'erc:Runs the Electrical Rules Check (ERC) on the schematic and creates a report'
         'export:Export utilities (netlist, pdf, bom, etc)'
+        'import:Import a non-KiCad schematic file to KiCad format'
         'upgrade:Upgrade the schematic file'\''s format to the latest one'
     )
     _describe -t commands 'command' commands
@@ -1186,11 +1527,20 @@ _kicad_cli_sch() {
     case $state in
         (args)
             case $words[1] in
+                (diff)
+                    _kicad_cli_sch_diff
+                    ;;
+                (downgrade)
+                    _kicad_cli_sch_downgrade
+                    ;;
                 (erc)
                     _kicad_cli_sch_erc
                     ;;
                 (export)
                     _kicad_cli_sch_export
+                    ;;
+                (import)
+                    _kicad_cli_sch_import
                     ;;
                 (upgrade)
                     _kicad_cli_sch_upgrade
@@ -1200,12 +1550,41 @@ _kicad_cli_sch() {
     esac
 }
 
+_kicad_cli_sch_diff() {
+    local context state state_descr line
+    typeset -A opt_args
+
+    _arguments -C \
+        '--exit-code-only[Only set exit code (0=identical, 5=differences found, non-zero on error), no output]' \
+        '--format[Output format: json, text, png, or svg (default: json) \[nargs=0..1\] \[default: "json"\]]' \
+        '(--help -h)'{--help,-h}'[Shows help message and exits]' \
+        '(--output -o)'{--output,-o}'[Output file path; required for png/svg, otherwise prints to stdout if omitted \[nargs=0..1\] \[default: ""\]]' \
+        && return 0
+}
+
+_kicad_cli_sch_downgrade() {
+    local context state state_descr line
+    typeset -A opt_args
+
+    _arguments -C \
+        '--drop-approximations[Omit features instead of approximating them; may remove drawing or electrical data]' \
+        '--dry-run[Print the compatibility report without writing anything]' \
+        '--force[Export even if some features must be dropped or approximated]' \
+        '(--help -h)'{--help,-h}'[Shows help message and exits]' \
+        '--libraries[Copy this symbol-library folder into the output folder and downgrade the copies \[nargs=0..1\] \[default: ""\]]' \
+        '(--output -o)'{--output,-o}'[Output directory \[nargs=0..1\] \[default: ""\]]' \
+        '--report[Also write the compatibility report as text to this file \[nargs=0..1\] \[default: ""\]]' \
+        '--target[Target version name or id, e.g. "KiCad 10.0" or "10.0". Defaults to the newest. \[nargs=0..1\] \[default: ""\]]' \
+        '--variant[Flatten this variant into the export. Default is the base design. \[nargs=0..1\] \[default: ""\]]' \
+        && return 0
+}
+
 _kicad_cli_sch_erc() {
     local context state state_descr line
     typeset -A opt_args
 
     _arguments -C \
-        '(--define-var -D)'{--define-var,-D}'[]' \
+        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
         '--exit-code-violations[Return a nonzero exit code if ERC violations exist]' \
         '--format[Output file format, options: json, report \[nargs=0..1\] \[default: "report"\]]' \
         '(--help -h)'{--help,-h}'[Shows help message and exits]' \
@@ -1226,6 +1605,7 @@ _kicad_cli_sch_export_commands() {
         'hpgl:Export HPGL'
         'netlist:Export a netlist'
         'pdf:Export PDF'
+        'png:Export PNG'
         'ps:Export PS'
         'python-bom:Export the legacy BOM XML format used in the schematic editor with Python scripts'
         'svg:Export SVG'
@@ -1260,6 +1640,9 @@ _kicad_cli_sch_export() {
                 (pdf)
                     _kicad_cli_sch_export_pdf
                     ;;
+                (png)
+                    _kicad_cli_sch_export_png
+                    ;;
                 (ps)
                     _kicad_cli_sch_export_ps
                     ;;
@@ -1279,12 +1662,12 @@ _kicad_cli_sch_export_bom() {
     typeset -A opt_args
 
     _arguments -C \
-        '--exclude-dnp[Exclude symbols marked Do-Not-Populate.]' \
+        '--exclude-dnp[Exclude components marked Do-Not-Populate.]' \
         '--field-delimiter[Separator between output fields/columns. \[nargs=0..1\] \[default: ","\]]' \
-        '--fields[An ordered list of fields to export. See documentation for special substitutions. \[nargs=0..1\] \[default: "Reference,Value,Footprint,${QUANTITY},${DNP}"\]]' \
+        '--fields[An ordered list of fields to export. Generated fields such as QUANTITY, ITEM_NUMBER, DNP, EXCLUDE_FROM_BOM, EXCLUDE_FROM_BOARD, and EXCLUDE_FROM_SIM can be specified with or without ${} delimiters. \[nargs=0..1\] \[default: "Reference,Value,Footprint,QUANTITY,DNP"\]]' \
         '--filter[Filter string to remove output lines. \[nargs=0..1\] \[default: ""\]]' \
         '--filter-scope[Fields to search when filtering: reference, visible, or all. \[nargs=0..1\] \[default: "reference"\]]' \
-        '--format-preset[Use a named BOM format preset setting from the schematic, e.g. CSV. \[nargs=0..1\] \[default: ""\]]' \
+        '--format-preset[Use a named BOM format preset setting from this editor, e.g. CSV. \[nargs=0..1\] \[default: ""\]]' \
         '--group-by[Fields to group references by when field values match. \[nargs=0..1\] \[default: ""\]]' \
         '(--help -h)'{--help,-h}'[Shows help message and exits]' \
         '--include-byte-order-mark[Include a UTF-8 byte order mark at the start of the exported file.]' \
@@ -1293,13 +1676,13 @@ _kicad_cli_sch_export_bom() {
         '--keep-tabs[Keep tab characters from input fields. Stripped by default.]' \
         '--labels[An ordered list of labels to apply the exported fields. \[nargs=0..1\] \[default: "Refs,Value,Footprint,Qty,DNP"\]]' \
         '(--output -o)'{--output,-o}'[Output file \[nargs=0..1\] \[default: ""\]]' \
-        '--preset[Use a named BOM preset setting from the schematic, e.g. "Grouped By Value". \[nargs=0..1\] \[default: ""\]]' \
+        '--preset[Use a named BOM preset setting from this editor, e.g. "Grouped By Value". \[nargs=0..1\] \[default: ""\]]' \
         '--ref-delimiter[Character to place between individual references. \[nargs=0..1\] \[default: ","\]]' \
         '--ref-range-delimiter[Character to place in ranges of references. Leave blank for no ranges. \[nargs=0..1\] \[default: "-"\]]' \
         '--sort-asc[Sort ascending (true) or descending (false). \[nargs=0..1\] \[default: true\]]' \
         '--sort-field[Field name to sort by. \[nargs=0..1\] \[default: "Reference"\]]' \
         '--string-delimiter[Character to surround fields with. \[nargs=0..1\] \[default: """\]]' \
-        '--variant[]' \
+        '--variant[The variant name(s) to output, can be used multiple times to specify multiple variants. When specifying multiple variants, use ${VARIANT} in the output path to generate separate files for each variant. When no --variant argument is provided, the default variant is output. \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
         && return 0
 }
 
@@ -1310,7 +1693,7 @@ _kicad_cli_sch_export_dxf() {
     _arguments -C \
         '(--black-and-white -b)'{--black-and-white,-b}'[Black and white only]' \
         '--default-font[Default font name \[nargs=0..1\] \[default: ""\]]' \
-        '(--define-var --variant -D)'{--define-var,--variant,-D}'[]' \
+        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
         '--draw-hop-over[Draw hop over at wire crossings]' \
         '--drawing-sheet[Path to drawing sheet, this overrides any existing project defined sheet when used \[nargs=0..1\] \[default: ""\]]' \
         '(--exclude-drawing-sheet -e)'{--exclude-drawing-sheet,-e}'[No drawing sheet]' \
@@ -1318,6 +1701,7 @@ _kicad_cli_sch_export_dxf() {
         '(--output -o)'{--output,-o}'[Output directory \[nargs=0..1\] \[default: ""\]]' \
         '--pages[List of page numbers separated by comma to print, blank or unspecified is equivalent to all pages \[nargs=0..1\] \[default: ""\]]' \
         '(--theme -t)'{--theme,-t}'[Color theme to use (will default to schematic settings) \[nargs=0..1\] \[default: ""\]]' \
+        '--variant[The variant name(s) to output, can be used multiple times to specify multiple variants. When specifying multiple variants, use ${VARIANT} in the output path to generate separate files for each variant. When no --variant argument is provided, the default variant is output. \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
         && return 0
 }
 
@@ -1328,7 +1712,7 @@ _kicad_cli_sch_export_hpgl() {
     _arguments -C \
         '(--black-and-white -b)'{--black-and-white,-b}'[Black and white only]' \
         '--default-font[Default font name \[nargs=0..1\] \[default: ""\]]' \
-        '(--define-var --variant -D)'{--define-var,--variant,-D}'[]' \
+        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
         '--draw-hop-over[Draw hop over at wire crossings]' \
         '--drawing-sheet[Path to drawing sheet, this overrides any existing project defined sheet when used \[nargs=0..1\] \[default: ""\]]' \
         '(--exclude-drawing-sheet -e)'{--exclude-drawing-sheet,-e}'[No drawing sheet]' \
@@ -1338,6 +1722,7 @@ _kicad_cli_sch_export_hpgl() {
         '--pages[List of page numbers separated by comma to print, blank or unspecified is equivalent to all pages \[nargs=0..1\] \[default: ""\]]' \
         '(--pen-size -p)'{--pen-size,-p}'[Deprecated.  Has no effect. \[nargs=0..1\] \[default: 0.5\]]' \
         '(--theme -t)'{--theme,-t}'[Color theme to use (will default to schematic settings) \[nargs=0..1\] \[default: ""\]]' \
+        '--variant[The variant name(s) to output, can be used multiple times to specify multiple variants. When specifying multiple variants, use ${VARIANT} in the output path to generate separate files for each variant. When no --variant argument is provided, the default variant is output. \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
         && return 0
 }
 
@@ -1349,7 +1734,7 @@ _kicad_cli_sch_export_netlist() {
         '--format[Netlist output format, valid options: kicadsexpr, kicadxml, cadstar, orcadpcb2, spice, spicemodel, pads, allegro \[nargs=0..1\] \[default: "kicadsexpr"\]]' \
         '(--help -h)'{--help,-h}'[Shows help message and exits]' \
         '(--output -o)'{--output,-o}'[Output file \[nargs=0..1\] \[default: ""\]]' \
-        '--variant[]' \
+        '--variant[The variant name(s) to output, can be used multiple times to specify multiple variants. When specifying multiple variants, use ${VARIANT} in the output path to generate separate files for each variant. When no --variant argument is provided, the default variant is output. \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
         && return 0
 }
 
@@ -1360,7 +1745,7 @@ _kicad_cli_sch_export_pdf() {
     _arguments -C \
         '(--black-and-white -b)'{--black-and-white,-b}'[Black and white only]' \
         '--default-font[Default font name \[nargs=0..1\] \[default: ""\]]' \
-        '(--define-var --variant -D)'{--define-var,--variant,-D}'[]' \
+        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
         '--draw-hop-over[Draw hop over at wire crossings]' \
         '--drawing-sheet[Path to drawing sheet, this overrides any existing project defined sheet when used \[nargs=0..1\] \[default: ""\]]' \
         '(--exclude-drawing-sheet -e)'{--exclude-drawing-sheet,-e}'[No drawing sheet]' \
@@ -1372,6 +1757,29 @@ _kicad_cli_sch_export_pdf() {
         '(--output -o)'{--output,-o}'[Output file \[nargs=0..1\] \[default: ""\]]' \
         '--pages[List of page numbers separated by comma to print, blank or unspecified is equivalent to all pages \[nargs=0..1\] \[default: ""\]]' \
         '(--theme -t)'{--theme,-t}'[Color theme to use (will default to schematic settings) \[nargs=0..1\] \[default: ""\]]' \
+        '--variant[The variant name(s) to output, can be used multiple times to specify multiple variants. When specifying multiple variants, use ${VARIANT} in the output path to generate separate files for each variant. When no --variant argument is provided, the default variant is output. \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
+        && return 0
+}
+
+_kicad_cli_sch_export_png() {
+    local context state state_descr line
+    typeset -A opt_args
+
+    _arguments -C \
+        '(--black-and-white -b)'{--black-and-white,-b}'[Black and white only]' \
+        '--default-font[Default font name \[nargs=0..1\] \[default: ""\]]' \
+        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
+        '--dpi[Resolution in dots per inch (default 300) \[nargs=0..1\] \[default: 300\]]' \
+        '--draw-hop-over[Draw hop over at wire crossings]' \
+        '--drawing-sheet[Path to drawing sheet, this overrides any existing project defined sheet when used \[nargs=0..1\] \[default: ""\]]' \
+        '(--exclude-drawing-sheet -e)'{--exclude-drawing-sheet,-e}'[No drawing sheet]' \
+        '(--help -h)'{--help,-h}'[Shows help message and exits]' \
+        '--no-antialias[Disable anti-aliasing]' \
+        '(--no-background-color -n)'{--no-background-color,-n}'[Avoid setting a background color (regardless of theme)]' \
+        '(--output -o)'{--output,-o}'[Output directory \[nargs=0..1\] \[default: ""\]]' \
+        '--pages[List of page numbers separated by comma to print, blank or unspecified is equivalent to all pages \[nargs=0..1\] \[default: ""\]]' \
+        '(--theme -t)'{--theme,-t}'[Color theme to use (will default to schematic settings) \[nargs=0..1\] \[default: ""\]]' \
+        '--variant[The variant name(s) to output, can be used multiple times to specify multiple variants. When specifying multiple variants, use ${VARIANT} in the output path to generate separate files for each variant. When no --variant argument is provided, the default variant is output. \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
         && return 0
 }
 
@@ -1382,7 +1790,7 @@ _kicad_cli_sch_export_ps() {
     _arguments -C \
         '(--black-and-white -b)'{--black-and-white,-b}'[Black and white only]' \
         '--default-font[Default font name \[nargs=0..1\] \[default: ""\]]' \
-        '(--define-var --variant -D)'{--define-var,--variant,-D}'[]' \
+        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
         '--draw-hop-over[Draw hop over at wire crossings]' \
         '--drawing-sheet[Path to drawing sheet, this overrides any existing project defined sheet when used \[nargs=0..1\] \[default: ""\]]' \
         '(--exclude-drawing-sheet -e)'{--exclude-drawing-sheet,-e}'[No drawing sheet]' \
@@ -1391,6 +1799,7 @@ _kicad_cli_sch_export_ps() {
         '(--output -o)'{--output,-o}'[Output directory \[nargs=0..1\] \[default: ""\]]' \
         '--pages[List of page numbers separated by comma to print, blank or unspecified is equivalent to all pages \[nargs=0..1\] \[default: ""\]]' \
         '(--theme -t)'{--theme,-t}'[Color theme to use (will default to schematic settings) \[nargs=0..1\] \[default: ""\]]' \
+        '--variant[The variant name(s) to output, can be used multiple times to specify multiple variants. When specifying multiple variants, use ${VARIANT} in the output path to generate separate files for each variant. When no --variant argument is provided, the default variant is output. \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
         && return 0
 }
 
@@ -1411,7 +1820,7 @@ _kicad_cli_sch_export_svg() {
     _arguments -C \
         '(--black-and-white -b)'{--black-and-white,-b}'[Black and white only]' \
         '--default-font[Default font name \[nargs=0..1\] \[default: ""\]]' \
-        '(--define-var --variant -D)'{--define-var,--variant,-D}'[]' \
+        '(--define-var -D)'{--define-var,-D}'[Overrides or adds project variables, can be used multiple times to declare multiple variables. Use in the format of '\''--define-var key=value'\'' or '\''-D key=value'\'' \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
         '--draw-hop-over[Draw hop over at wire crossings]' \
         '--drawing-sheet[Path to drawing sheet, this overrides any existing project defined sheet when used \[nargs=0..1\] \[default: ""\]]' \
         '(--exclude-drawing-sheet -e)'{--exclude-drawing-sheet,-e}'[No drawing sheet]' \
@@ -1420,6 +1829,20 @@ _kicad_cli_sch_export_svg() {
         '(--output -o)'{--output,-o}'[Output directory \[nargs=0..1\] \[default: ""\]]' \
         '--pages[List of page numbers separated by comma to print, blank or unspecified is equivalent to all pages \[nargs=0..1\] \[default: ""\]]' \
         '(--theme -t)'{--theme,-t}'[Color theme to use (will default to schematic settings) \[nargs=0..1\] \[default: ""\]]' \
+        '--variant[The variant name(s) to output, can be used multiple times to specify multiple variants. When specifying multiple variants, use ${VARIANT} in the output path to generate separate files for each variant. When no --variant argument is provided, the default variant is output. \[nargs=0..1\] \[default: {}\] \[may be repeated\]]' \
+        && return 0
+}
+
+_kicad_cli_sch_import() {
+    local context state state_descr line
+    typeset -A opt_args
+
+    _arguments -C \
+        '--format[Input format hint: auto, altium, eagle, cadstar, easyeda, easyedapro, ltspice, pads, diptrace, pcad, orcad, easypc, target3001 (default: auto) \[nargs=0..1\] \[default: "auto"\]]' \
+        '(--help -h)'{--help,-h}'[Shows help message and exits]' \
+        '(--output -o)'{--output,-o}'[Output file \[nargs=0..1\] \[default: ""\]]' \
+        '--report-file[File path for import report (default: stdout) \[nargs=0..1\] \[default: ""\]]' \
+        '--report-format[Import report format: none, json, text (default: none) \[nargs=0..1\] \[default: "none"\]]' \
         && return 0
 }
 
@@ -1436,6 +1859,8 @@ _kicad_cli_sch_upgrade() {
 _kicad_cli_sym_commands() {
     local -a commands
     commands=(
+        'diff:Diff two .kicad_sym symbol libraries'
+        'downgrade:Export a copy of a symbol library readable by an older KiCad version. A new --output is required except for --dry-run.'
         'export:Export utilities (svg)'
         'upgrade:Upgrades the symbol library to the current kicad version format'
     )
@@ -1454,6 +1879,12 @@ _kicad_cli_sym() {
     case $state in
         (args)
             case $words[1] in
+                (diff)
+                    _kicad_cli_sym_diff
+                    ;;
+                (downgrade)
+                    _kicad_cli_sym_downgrade
+                    ;;
                 (export)
                     _kicad_cli_sym_export
                     ;;
@@ -1463,6 +1894,33 @@ _kicad_cli_sym() {
             esac
             ;;
     esac
+}
+
+_kicad_cli_sym_diff() {
+    local context state state_descr line
+    typeset -A opt_args
+
+    _arguments -C \
+        '--exit-code-only[Only set exit code (0=identical, 5=differences found, non-zero on error), no output]' \
+        '--format[Output format: json, text, png, or svg (default: json) \[nargs=0..1\] \[default: "json"\]]' \
+        '(--help -h)'{--help,-h}'[Shows help message and exits]' \
+        '(--output -o)'{--output,-o}'[Output file path; required for png/svg, otherwise prints to stdout if omitted \[nargs=0..1\] \[default: ""\]]' \
+        && return 0
+}
+
+_kicad_cli_sym_downgrade() {
+    local context state state_descr line
+    typeset -A opt_args
+
+    _arguments -C \
+        '--drop-approximations[Omit features instead of approximating them; may remove drawing or electrical data]' \
+        '--dry-run[Print the compatibility report without writing anything]' \
+        '--force[Export even if some features must be dropped or approximated]' \
+        '(--help -h)'{--help,-h}'[Shows help message and exits]' \
+        '(--output -o)'{--output,-o}'[Output file \[nargs=0..1\] \[default: ""\]]' \
+        '--report[Also write the compatibility report as text to this file \[nargs=0..1\] \[default: ""\]]' \
+        '--target[Target version name or id, e.g. "KiCad 10.0" or "10.0". Defaults to the newest. \[nargs=0..1\] \[default: ""\]]' \
+        && return 0
 }
 
 _kicad_cli_sym_export_commands() {
@@ -1515,7 +1973,7 @@ _kicad_cli_sym_upgrade() {
     _arguments -C \
         '--force[Forces the symbol library to be resaved regardless of versioning]' \
         '(--help -h)'{--help,-h}'[Shows help message and exits]' \
-        '(--output -o)'{--output,-o}'[Output file \[nargs=0..1\] \[default: ""\]]' \
+        '(--output -o)'{--output,-o}'[Output file or directory \[nargs=0..1\] \[default: ""\]]' \
         && return 0
 }
 
@@ -1530,6 +1988,8 @@ _kicad_cli_version() {
 }
 
 
-if type compdef >/dev/null 2>&1; then
+if [[ "$funcstack[1]" == "_kicad-cli" ]]; then
+    _kicad_cli "$@"
+elif type compdef >/dev/null 2>&1; then
     compdef _kicad_cli kicad-cli
 fi
