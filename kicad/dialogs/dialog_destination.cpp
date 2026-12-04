@@ -63,7 +63,7 @@ DIALOG_DESTINATION::DIALOG_DESTINATION( wxWindow* aParent, JOBSET* aJobsFile, JO
         m_outputPath->SetupPathHandlers(
                 [&]( const wxString& aRawPath )
                 {
-                    wxString current = ExpandTextVars( m_textCtrlOutputPath->GetValue(), &Prj(), INTERNAL );
+                    wxString current = ExpandTextVars( aRawPath, &Prj(), INTERNAL );
                     current = ExpandEnvVarSubstitutions( current, &Prj() );
 
                     wxFileName fn;
