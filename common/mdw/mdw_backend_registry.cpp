@@ -25,6 +25,7 @@
 #include <mdw/mdw_proto_convert.h>
 
 #include <env_vars.h>
+#include <common.h>
 #include <paths.h>
 #include <pgm_base.h>
 #include <trace_helpers.h>
@@ -173,7 +174,7 @@ wxString pcmPluginsPath()
     wxString           path = PATHS::GetDefault3rdPartyPath();
 
     if( std::optional<wxString> v = ENV_VAR::GetVersionedEnvVarValue( env, wxT( "3RD_PARTY" ) ) )
-        path = *v;
+        path = ExpandEnvVarSubstitutions( *v, nullptr );
 
     return wxFileName( path, wxT( "plugins" ) ).GetFullPath();
 }

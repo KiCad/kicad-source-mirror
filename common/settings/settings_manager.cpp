@@ -53,6 +53,7 @@
 #include <text_eval/text_eval_vcs.h>
 #include <wildcards_and_files_ext.h>
 #include <env_vars.h>
+#include <common.h>
 #include <libraries/library_manager.h>
 
 
@@ -429,7 +430,7 @@ void SETTINGS_MANAGER::loadAllColorSettings()
     auto               it = env.find( ENV_VAR::GetVersionedEnvVarName( wxS( "3RD_PARTY" ) ) );
 
     if( it != env.end() && !it->second.GetValue().IsEmpty() )
-        third_party_path.SetPath( it->second.GetValue() );
+        third_party_path.SetPath( ExpandEnvVarSubstitutions( it->second.GetValue(), nullptr ) );
     else
         third_party_path.SetPath( PATHS::GetDefault3rdPartyPath() );
 
