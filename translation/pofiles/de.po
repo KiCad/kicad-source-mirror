@@ -42,7 +42,7 @@ msgstr ""
 "Project-Id-Version: KiCad i18n Deutsch\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-12-02 13:53+0000\n"
+"PO-Revision-Date: 2026-12-04 17:05+0000\n"
 "Last-Translator: \"Pferd O.\" <pferdob@users.noreply.hosted.weblate.org>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/kicad/master-"
 "source/de/>\n"
@@ -18545,7 +18545,7 @@ msgid "Could not find component '%s' or '%s'."
 msgstr "Konnte Bauteil \"%s\" oder \"%s\" nicht finden."
 
 #: eeschema/dialogs/dialog_create_net_chain.cpp:384
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "No net chain path found between %s and %s through passthrough components.\n"
 "\n"
@@ -18553,25 +18553,24 @@ msgid ""
 msgstr ""
 "Kein Netzkettenpfad zwischen %s und %s über Durchgangsbauteile gefunden.\n"
 "\n"
-"Möchten Sie eine Erstellung der manuellen Kettenverbindung zwischen diesen "
+"Möchten Sie die Erstellung einer manuellen Kettenverbindung zwischen diesen "
 "Bauteilen erzwingen?"
 
 #: eeschema/dialogs/dialog_create_net_chain.cpp:425
-#, fuzzy
 msgid "Selected components have no connected pins to anchor a manual chain."
 msgstr ""
 "Ausgewählte Bauteile haben keine verbundenen Pins, um eine manuelle Kette zu "
 "verankern."
 
 #: eeschema/dialogs/dialog_create_net_chain.cpp:457
-#, fuzzy, c-format
+#, c-format
 msgid "Showing manual chain between %s and %s. Use Refresh to restore all."
 msgstr ""
-"Zeige manuelle Kette zwischen %s und %s an. Klicken Sie auf Aktualisieren, "
-"um alles zurückzusetzen."
+"Manuelle Kette zwischen %s und %s wird angezeigt. Verwenden Sie "
+"Aktualisieren, um alle wiederherzustellen."
 
 #: eeschema/dialogs/dialog_create_net_chain.cpp:497
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "All %zu net chain paths between %s and %s are already committed as net "
 "chains."
@@ -18580,11 +18579,11 @@ msgstr ""
 "committet."
 
 #: eeschema/dialogs/dialog_create_net_chain.cpp:533
-#, fuzzy, c-format
+#, c-format
 msgid "Showing %zu path(s) between %s and %s. Use Refresh to restore all."
 msgstr ""
-"Zeige %zu Pfad(e) zwischen %s und %s an. Klicken Sie auf Aktualisieren, um "
-"alles zurückzusetzen."
+"Zeige %zu Pfad(e) zwischen %s und %s an. Klicken Sie auf \"Aktualisieren\", "
+"um alle wiederherzustellen.."
 
 #: eeschema/dialogs/dialog_create_net_chain.cpp:751
 #: eeschema/dialogs/dialog_create_net_chain.cpp:768
@@ -18617,21 +18616,21 @@ msgid "component %s"
 msgstr "Bauteil %s"
 
 #: eeschema/dialogs/dialog_create_net_chain.cpp:1093
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "No uncommitted chains match the selected %s. Use Refresh to restore the full "
 "list."
 msgstr ""
-"Keine nicht-comittete Kette stimmt mit dem selektierten %s überein. Klicken "
-"Sie auf Aktualisieren, um alles zurückzusetzen."
+"Keine nicht committeten Ketten stimmen mit dem ausgewählten %s überein. "
+"Verwenden Sie \"Aktualisieren\", um die vollständige Liste "
+"wiederherzustellen."
 
 #: eeschema/dialogs/dialog_create_net_chain_base.cpp:22
-#, fuzzy
 msgid ""
 " Select a detected net chain path and assign a name to create a net chain."
 msgstr ""
-" Selektieren Sie einen erkannten Netzkettenpfad und weisen Sie ihm für die "
-"Erstellung einer Netzkette einen Namen zu."
+" Wählen Sie einen erkannten Netzkettenpfad aus und weisen Sie einen Namen "
+"zu, um eine Netzkette zu erstellen."
 
 #: eeschema/dialogs/dialog_create_net_chain_base.cpp:53
 msgid "Suggested Name"
@@ -18650,7 +18649,6 @@ msgid "Nets"
 msgstr "Netze"
 
 #: eeschema/dialogs/dialog_create_net_chain_base.cpp:97
-#, fuzzy
 msgid "Manual endpoint selection"
 msgstr "Manuelle Endpunktauswahl"
 
@@ -18664,23 +18662,20 @@ msgid "To:"
 msgstr "Zu:"
 
 #: eeschema/dialogs/dialog_create_net_chain_base.cpp:121
-#, fuzzy
 msgid "Find net chain path between the two components"
-msgstr "Netzkettenpfad zwischen den zwei Bauteilen finden"
+msgstr "Netzkettenpfad zwischen den beiden Bauteilen finden"
 
 #: eeschema/dialogs/dialog_create_net_chain_base.cpp:131
 msgid "Chain Name:"
 msgstr "Kettenname:"
 
 #: eeschema/dialogs/dialog_create_net_chain_base.cpp:145
-#, fuzzy
 msgid "Re-detect potential net chains from the schematic"
-msgstr "Potentielle Netzketten aus dem Schaltplan erneut erkennen"
+msgstr "Mögliche Netzketten aus dem Schaltplan erneut erkennen"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:142
-#, fuzzy
 msgid "(no nickname)"
-msgstr "Plugin Aliasname:"
+msgstr "(kein Aliasname)"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:154
 msgid "The database password is missing or wrong."
@@ -18735,32 +18730,29 @@ msgid "There is no ODBC data source named '%s'."
 msgstr "Es gibt keine ODBC-Datenquelle mit dem Namen \"%s\"."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:190
-#, fuzzy
 msgid "The ODBC driver for this data source is not installed."
-msgstr "Die KiCad-Sprachdatei für diese Sprache ist nicht installiert."
+msgstr "Der ODBC-Treiber für diese Datenquelle ist nicht installiert."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:192
-#, fuzzy
 msgid "The database file was not found."
-msgstr "Schaltplandatei \"%s\" nicht gefunden."
+msgstr "Die Datenbankdatei wurde nicht gefunden."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:194
 msgid "The database file is locked by another program."
 msgstr "Die Datenbankdatei ist durch ein anderes Programm gesperrt."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:196
-#, fuzzy
 msgid "The Microsoft Access Database Engine is not installed."
-msgstr "Die KiCad-Sprachdatei für diese Sprache ist nicht installiert."
+msgstr "Die Microsoft Access Database Engine ist nicht installiert."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:198
 msgid "Microsoft Access databases can only be read on Windows."
 msgstr "Microsoft-Access-Datenbanken können nur unter Windows gelesen werden."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:201
-#, fuzzy, c-format
+#, c-format
 msgid "This KiCad does not know the database type '%s'."
-msgstr "Diese KiCad-Version unterstützt den \"%s\"-Auftragstyp nicht."
+msgstr "Diese KiCad-Version kennt den Datenbanktyp \"%s\" nicht."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:205
 msgid ""
@@ -18771,9 +18763,8 @@ msgstr ""
 "Netzlaufwerk gelesen werden."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:210
-#, fuzzy
 msgid "Could not connect to the database."
-msgstr "Konnte nicht mit Remote verbinden: \"%s\""
+msgstr "Konnte keine Verbindung zur Datenbank herstellen."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:227
 #: eeschema/lib_symbol.cpp:3291 eeschema/symbol_editor/symbol_editor.cpp:1859
@@ -18782,39 +18773,33 @@ msgid "Datasheet"
 msgstr "Datenblatt"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:227
-#, fuzzy
 msgid "data sheet"
 msgstr "Datenblatt"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:303
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:304
-#, fuzzy
 msgid "key"
 msgstr "Schlüssel"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:304
-#, fuzzy
 msgid "id"
-msgstr "Mitte"
+msgstr "ID"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:306
-#, fuzzy
 msgid "symbols"
-msgstr "Bauteil"
+msgstr "Symbole"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:306
 msgid "symbol"
 msgstr "Symbol"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:306
-#, fuzzy
 msgid "sym"
-msgstr "Symbol"
+msgstr "Sym."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:308
-#, fuzzy
 msgid "footprints"
-msgstr "Footprint"
+msgstr "Footprints"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:308
 #: pcbnew/drc/drc_engine.cpp:2173
@@ -18822,22 +18807,19 @@ msgid "footprint"
 msgstr "Footprint"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:308
-#, fuzzy
 msgid "fp"
-msgstr "f"
+msgstr "FP"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:309
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:310
-#, fuzzy
 msgid "pin map"
-msgstr "Pin hinzufügen"
+msgstr "Pinzuordnung"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:310
 msgid "pins"
 msgstr "Pins"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:312
-#, fuzzy
 msgid "description"
 msgstr "Beschreibung"
 
@@ -18846,7 +18828,6 @@ msgid "desc"
 msgstr "Beschr."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:314
-#, fuzzy
 msgid "keywords"
 msgstr "Schlüsselwörter"
 
@@ -18856,27 +18837,23 @@ msgstr "Tags"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:316
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:317
-#, fuzzy
 msgid "footprint filters"
 msgstr "Footprintfilter"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:317
-#, fuzzy
 msgid "fp filters"
-msgstr "Zip-Dateien"
+msgstr "FP-Filter"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:319
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:320
 #: pcbnew/footprint.cpp:2716
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:1636
-#, fuzzy
 msgid "exclude from simulation"
-msgstr "Von der Simulation ausschließen"
+msgstr "von Simulation ausschließen"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:320
-#, fuzzy
 msgid "exclude from sim"
-msgstr "Von der Simulation ausschließen"
+msgstr "von Sim. ausschließen"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:322
 #: pcbnew/footprint.cpp:2713
@@ -18885,9 +18862,8 @@ msgid "exclude from BOM"
 msgstr "von Stückliste ausschließen"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:324
-#, fuzzy
 msgid "exclude from board"
-msgstr "Von Platine ausschließen"
+msgstr "von Platine ausschließen"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:401
 #, c-format
@@ -18907,12 +18883,11 @@ msgstr ""
 "Die Datei konnte nicht gelesen werden und wird schreibgeschützt angezeigt."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:415
-#, fuzzy
 msgid ""
 "This file was written by a newer version of KiCad and is shown read-only."
 msgstr ""
-"Diese Datei wurde mit einer älteren KiCad-Version erstellt. Beim Speichern "
-"wird sie automatisch in das neue Format umgewandelt."
+"Die Datei wurde mit einer neueren KiCad-Version erstellt und wird "
+"schreibgeschützt angezeigt."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:420
 msgid ""
@@ -18927,36 +18902,31 @@ msgid "Database column the field reads its value from"
 msgstr "Datenbankspalte, aus der das Feld seinen Wert liest"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:453
-#, fuzzy
 msgid "Name of the symbol field"
-msgstr "Weitere Symbolfelder"
+msgstr "Name des Symbolfelds"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:454
-#, fuzzy
 msgid "Show the field on the schematic when the symbol is placed"
-msgstr "Feldnamen zusätzlich zu seinem Wert anzeigen"
+msgstr "Feld im Schaltplan anzeigen, wenn das Symbol platziert wird"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:455
-#, fuzzy
 msgid "Show the field as a column in the symbol chooser"
-msgstr "Öffnet das ausgewählte Symbol im Symboleditor"
+msgstr "Feld als Spalte in der Symbolauswahl anzeigen"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:456
-#, fuzzy
 msgid "Show the field name before its value"
-msgstr "Feldnamen zusätzlich zu seinem Wert anzeigen"
+msgstr "Feldnamen vor seinem Wert anzeigen"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:457
 msgid "Take position and style from the symbol's own field of the same name"
 msgstr "Position und Stil vom gleichnamigen Feld des Symbols übernehmen"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:473
-#, fuzzy
 msgid "New Database Library"
-msgstr "Datenbank-Bibliothek-Einstellungen"
+msgstr "Neue Datenbank-Bibliothek"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:474
-#, fuzzy, c-format
+#, c-format
 msgid "Database Library Settings (%s)"
 msgstr "Datenbank-Bibliothek-Einstellungen (%s)"
 
@@ -18975,24 +18945,24 @@ msgstr ""
 "stattdessen dort abzulegen."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:676
-#, fuzzy, c-format
+#, c-format
 msgid "Could not save '%s'."
-msgstr "Konnte %s nicht speichern."
+msgstr "Konnte \"%s\" nicht speichern."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:713
-#, fuzzy, c-format
+#, c-format
 msgid "Library '%s' needs a table and a key column."
-msgstr "Bibliothek \"%s\" ist schreibgeschützt."
+msgstr "Bibliothek \"%s\" benötigt eine Tabelle und eine Schlüsselspalte."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:718
-#, fuzzy, c-format
+#, c-format
 msgid "Library '%s' needs a table."
-msgstr "Bibliothek \"%s\" ist schreibgeschützt."
+msgstr "Bibliothek \"%s\" benötigt eine Tabelle."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:723
-#, fuzzy, c-format
+#, c-format
 msgid "Library '%s' needs a key column."
-msgstr "Bibliothek \"%s\" wurde nicht gefunden."
+msgstr "Bibliothek \"%s\" benötigt eine Schlüsselspalte."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:728
 #, c-format
@@ -19023,9 +18993,8 @@ msgstr ""
 "speichern."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:840
-#, fuzzy
 msgid "Save the new database library before closing?"
-msgstr "Die Änderungen in \"%s\" vor dem Schließen speichern?"
+msgstr "Die neue Datenbank-Bibliothek vor dem Schließen speichern?"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:841
 #: eeschema/sch_edit_frame.cpp:1261
@@ -19041,24 +19010,21 @@ msgid "Save changes to '%s' before closing?"
 msgstr "Die Änderungen in \"%s\" vor dem Schließen speichern?"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:938
-#, fuzzy
 msgid "Not configured on this computer"
-msgstr "Nicht konfiguriert"
+msgstr "Auf diesem Computer nicht konfiguriert"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:943
-#, fuzzy, c-format
+#, c-format
 msgid "Driver: %s"
-msgstr "Fehler: %s"
+msgstr "Treiber: %s"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:967
-#, fuzzy
 msgid "Access (unavailable)"
-msgstr "Verfügbar:"
+msgstr "Access (nicht verfügbar)"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:967
-#, fuzzy
 msgid "Access"
-msgstr "Erfolg"
+msgstr "Access"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:977
 msgid "ODBC"
@@ -19078,9 +19044,8 @@ msgid "The file is tried when typing pauses."
 msgstr "Die Datei wird getestet, sobald die Eingabe pausiert."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:1130
-#, fuzzy
 msgid "Select the database file"
-msgstr "Daten-Datei auswählen"
+msgstr "Datenbankdatei auswählen"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:1131
 msgid ""
@@ -19095,24 +19060,21 @@ msgid "Data source changed; click Test Connection to apply it."
 msgstr "Datenquelle geändert; zum Übernehmen auf \"Verbindung testen\" klicken."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:1203
-#, fuzzy
 msgid "Connection attempt stopped."
-msgstr "Verbindungsname"
+msgstr "Verbindungsversuch abgebrochen."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:1285
 msgid "No data source configured."
 msgstr "Keine Datenquelle eingestellt."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:1286
-#, fuzzy
 msgid "No database file chosen."
-msgstr "Kein Datenblatt definiert."
+msgstr "Keine Datenbankdatei ausgewählt."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:1308
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2458
-#, fuzzy
 msgid "Connecting..."
-msgstr "Verbindung"
+msgstr "Verbinde ..."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:1309
 #, c-format
@@ -19146,14 +19108,12 @@ msgstr ""
 "anzuzeigen."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2121
-#, fuzzy
 msgid "No rows loaded."
-msgstr "Kein Footprint geladen."
+msgstr "Keine Zeilen geladen."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2121
-#, fuzzy
 msgid "Not connected."
-msgstr "Nicht verbunden"
+msgstr "Nicht verbunden."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2143
 #, c-format
@@ -19168,11 +19128,11 @@ msgstr[0] "%zu Zeile"
 msgstr[1] "%zu Zeilen"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2154
-#, fuzzy, c-format
+#, c-format
 msgid "first %zu row"
 msgid_plural "first %zu rows"
-msgstr[0] "die erste Zeile"
-msgstr[1] "die ersten %zu Zeilen"
+msgstr[0] "erste %zu Zeile"
+msgstr[1] "erste %zu Zeilen"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2156
 #, c-format
@@ -19182,14 +19142,12 @@ msgstr ""
 "zuzuordnen."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2178
-#, fuzzy
 msgid "Remove Field Mapping"
-msgstr "Feld entfernen"
+msgstr "Feldzuordnung entfernen"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2178
-#, fuzzy
 msgid "Map as Field"
-msgstr "Feld %s bearbeiten"
+msgstr "Als Feld zuordnen"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2187
 #, c-format
@@ -19198,15 +19156,13 @@ msgstr "Verwendung für %s"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2337
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2464
-#, fuzzy
 msgid "Choose a table."
-msgstr "Bild auswählen"
+msgstr "Tabelle auswählen."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2377
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2483
-#, fuzzy
 msgid "Choose a key column."
-msgstr "Paketdatei auswählen"
+msgstr "Schlüsselspalte auswählen."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2381
 #, c-format
@@ -19237,14 +19193,13 @@ msgstr ""
 "Vorschau anzuzeigen."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2461
-#, fuzzy
 msgid "Not connected to a database."
-msgstr "Keine Verbindung zur Datenbank"
+msgstr "Mit keiner Datenbank verbunden."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2468
-#, fuzzy, c-format
+#, c-format
 msgid "Could not read table '%s'."
-msgstr "Konnte Datei \"%s\" nicht lesen."
+msgstr "Konnte Tabelle \"%s\" nicht lesen."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:2485
 #, c-format
@@ -19284,14 +19239,12 @@ msgstr ""
 "angezeigte Aliasname wird in der Bibliothekstabelle festgelegt, nicht hier."
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:83
-#, fuzzy
 msgid "Data Source"
-msgstr "Datenquellen"
+msgstr "Datenquelle"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:92
-#, fuzzy
 msgid "Database type:"
-msgstr "Datensatz:"
+msgstr "Datenbanktyp:"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:99
 msgid "The kind of database this library reads. Every kind is read only."
@@ -19299,9 +19252,8 @@ msgstr ""
 "Datenbanktyp, den die diese Bibliothek liest. Jeder Typ ist schreibgeschützt."
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:103
-#, fuzzy
 msgid "Database file:"
-msgstr "Rebase fehlgeschlagen: %s"
+msgstr "Datenbankdatei:"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:111
 msgid ""
@@ -19317,19 +19269,18 @@ msgid "Browse"
 msgstr "Durchsuchen"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:128
-#, fuzzy
 msgid "The database password. It is saved in plain text in the library file."
-msgstr "Passwort in Bibliotheksdatei speichern"
+msgstr ""
+"Das Datenbankpasswort. Es wird als Klartext in der Bibliotheksdatei "
+"gespeichert."
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:135
-#, fuzzy
 msgid "ODBC data source name (DSN)"
-msgstr "Datenquellenname"
+msgstr "ODBC-Datenquellenname (DSN)"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:145
-#, fuzzy
 msgid "Data source:"
-msgstr "Datenquellen"
+msgstr "Datenquelle:"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:149
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:406
@@ -19373,23 +19324,20 @@ msgstr ""
 "aufbewahrt."
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:192
-#, fuzzy
 msgid "Connection string"
 msgstr "Verbindungszeichenkette"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:204
-#, fuzzy
 msgid "Insert driver:"
-msgstr "Platzhalter einfügen"
+msgstr "Treiber einfügen:"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:216
 msgid "${CWD}"
 msgstr "${CWD}"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:224
-#, fuzzy
 msgid "Connection timeout:"
-msgstr "Verbindungstyp:"
+msgstr "Verbindungszeitlimit:"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:226
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:231
@@ -19425,14 +19373,12 @@ msgstr ""
 "gelesenen Zeilen."
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:280
-#, fuzzy
 msgid "tables"
 msgstr "Tabellen"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:285
-#, fuzzy
 msgid "Cache lifetime:"
-msgstr "Cache-Verweildauer:"
+msgstr "Cache-Lebensdauer:"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:287
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:292
@@ -19466,48 +19412,40 @@ msgid "Add Library"
 msgstr "Bibliothek hinzufügen"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:344
-#, fuzzy
 msgid "Add library"
 msgstr "Bibliothek hinzufügen"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:349
-#, fuzzy
 msgid "Duplicate library"
-msgstr "Bibliothek wählen"
+msgstr "Bibliothek duplizieren"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:367
-#, fuzzy
 msgid "Remove library"
-msgstr "Bibliothek aus der Tabelle entfernen"
+msgstr "Bibliothek entfernen"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:387
-#, fuzzy
 msgid "Nickname:"
-msgstr "Aliasname"
+msgstr "Aliasname:"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:402
-#, fuzzy
 msgid "Table: *"
-msgstr "Tabelle"
+msgstr "Tabelle: *"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:410
 msgid "Key column: *"
 msgstr "Schlüsselspalte: *"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:418
-#, fuzzy
 msgid "Symbols column:"
-msgstr "Zu aktualisierende Symbole:"
+msgstr "Symbolspalte:"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:426
-#, fuzzy
 msgid "Footprints column:"
-msgstr "Footprints Vorderseite"
+msgstr "Footprintspalte:"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:434
-#, fuzzy
 msgid "Pin map column:"
-msgstr "Pinanzahl:"
+msgstr "Pinzuordnungsspalte:"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:436
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:441
@@ -19523,9 +19461,8 @@ msgid "* required"
 msgstr "* erforderlich"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:453
-#, fuzzy
 msgid "Symbol Properties (optional)"
-msgstr "Symboleigenschaften"
+msgstr "Symboleigenschaften (optional)"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:478
 #: eeschema/dialogs/dialog_lib_symbol_properties_base.cpp:637
@@ -19533,19 +19470,16 @@ msgid "Footprint filters:"
 msgstr "Footprintfilter:"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:486
-#, fuzzy
 msgid "Exclude from simulation:"
-msgstr "Von der Simulation ausschließen"
+msgstr "Von Simulation ausschließen:"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:494
-#, fuzzy
 msgid "Exclude from BOM:"
-msgstr "Von Bauteilliste ausgeschlossen"
+msgstr "Von Stückliste ausschließen:"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:502
-#, fuzzy
 msgid "Exclude from board:"
-msgstr "Von Platine ausschließen"
+msgstr "Von Platine ausschließen:"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:522
 #: eeschema/dialogs/dialog_label_properties_base.cpp:81
@@ -19569,9 +19503,8 @@ msgstr "Felder"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:539
 #: pcbnew/dialogs/dialog_generated_table_properties.cpp:95
-#, fuzzy
 msgid "Column"
-msgstr "Spalten"
+msgstr "Spalte"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:541
 msgid "On add"
@@ -19582,14 +19515,12 @@ msgid "In chooser"
 msgstr "In Auswahl"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:543
-#, fuzzy
 msgid "Show name"
 msgstr "Name anzeigen"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:544
-#, fuzzy
 msgid "Inherit"
-msgstr "Vererbt"
+msgstr "Erben"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:565
 #: eeschema/dialogs/dialog_label_properties_base.cpp:143
@@ -19602,19 +19533,16 @@ msgid "Add field"
 msgstr "Feld hinzufügen"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:580
-#, fuzzy
 msgid "Remove field"
 msgstr "Feld entfernen"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:587
-#, fuzzy
 msgid "Add Unmapped Columns"
-msgstr "%d Spalten"
+msgstr "Nicht zugeordnete Spalten hinzufügen"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:644
-#, fuzzy
 msgid "Data"
-msgstr "Datenblatt"
+msgstr "Daten"
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.h:156
 msgid "Database Library Settings"
@@ -22400,7 +22328,6 @@ msgid "Join values"
 msgstr "Werte zusammenführen"
 
 #: eeschema/dialogs/dialog_resolve_field_case_conflicts.cpp:227
-#, fuzzy
 msgid "Resolve Duplicate Field Names"
 msgstr "Doppelte Feldnamen auflösen"
 
@@ -22559,9 +22486,8 @@ msgid "BOM format presets"
 msgstr "Stücklistenformat-Voreinstellungen"
 
 #: eeschema/dialogs/dialog_sch_import_settings_base.cpp:63
-#, fuzzy
 msgid "Compare symbol with library settings"
-msgstr "Symbol mit Bibliothek vergleichen"
+msgstr "Einstellungen für \"Symbol mit Bibliothek vergleichen\""
 
 #: eeschema/dialogs/dialog_sch_import_settings_base.cpp:66
 #: pcbnew/dialogs/dialog_import_settings_base.cpp:93
@@ -23565,9 +23491,8 @@ msgstr "Variantensymbol festlegen ..."
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:159
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:274
 #: eeschema/tools/sch_actions.cpp:1072 eeschema/tools/sch_edit_tool.cpp:2904
-#, fuzzy
 msgid "Clear Variant Symbol"
-msgstr "Abgeleitetes Symbol erstellen"
+msgstr "Variantensymbol entfernen"
 
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:316
 msgid "Symbol Fields Table"
@@ -23741,9 +23666,8 @@ msgid "Show pin names"
 msgstr "Pinnamen anzeigen"
 
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:198
-#, fuzzy
 msgid "Local power"
-msgstr "Lokale Überschreibung"
+msgstr "Lokales Spannungssymbol"
 
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:235
 msgid ""
@@ -24498,18 +24422,16 @@ msgid "Automatically annotate symbols"
 msgstr "Symbole automatisch annotieren"
 
 #: eeschema/dialogs/panel_eeschema_editing_options_base.cpp:77
-#, fuzzy
 msgid "Automatically place sheet pins"
-msgstr "Textfelder a&utomatisch platzieren"
+msgstr "Schaltplanpins automatisch einfügen"
 
 #: eeschema/dialogs/panel_eeschema_editing_options_base.cpp:78
-#, fuzzy
 msgid ""
 "Place pins for hierarchical labels when placing sheets or design blocks as "
 "sheets."
 msgstr ""
-"Platzieren Sie Pins für hierarchische Bezeichner, wenn Sie Schaltplanblätter "
-"oder Designblöcke als Schaltplanblätter einfügen."
+"Pins für hierarchische Bezeichner platzieren, wenn Schaltplanblätter oder "
+"Designblöcke als Schaltplanblätter eingefügt werden."
 
 #: eeschema/dialogs/panel_eeschema_editing_options_base.cpp:82
 msgid "Allow unconstrained pin swaps"
@@ -25012,9 +24934,8 @@ msgid "Committed"
 msgstr "Committet"
 
 #: eeschema/dialogs/panel_setup_net_chains.cpp:49
-#, fuzzy
 msgid "Potential"
-msgstr "Exponentiell"
+msgstr "Potenziell"
 
 #: eeschema/dialogs/panel_setup_net_chains.cpp:87
 #, c-format
