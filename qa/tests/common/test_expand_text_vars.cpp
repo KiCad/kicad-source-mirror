@@ -228,6 +228,29 @@ BOOST_AUTO_TEST_CASE( ForwardSlashBeforeVariableExpands )
     BOOST_CHECK( result == wxT( "subdir/value_file.txt" ) );
 }
 
+
+// Issue 25808: a brace in a quoted string is string content, so it must not end the expression.
+// The quote that carries the inch unit is not a string at all and must stay with its number.
+BOOST_AUTO_TEST_CASE( QuotedBraceDoesNotEndMathExpression )
+{
+    const wxString unchanged[] = { wxT( "@{\"{\"}" ),
+                                   wxT( "@{\"}\"}" ),
+                                   wxT( "@{'{'}" ),
+                                   wxT( "Prefix @{\"{\"} suffix" ),
+                                   wxT( "@{\"\\\\\"} @{\"{\"}" ),
+                                   wxT( "@{upper(\"x{y\")}" ),
+                                   wxT( "@{1\"}" ),
+                                   wxT( "@{2\" + 1mm}" ),
+                                   wxT( "@{2\"} and @{3mm}" ),
+                                   wxT( "@{\"abc}" ) };
+
+    for( const wxString& text : unchanged )
+        BOOST_CHECK_EQUAL( ExpandTextVars( text, &resolver, INTERNAL ), text );
+
+    BOOST_CHECK_EQUAL( ExpandTextVars( wxT( "@{concat(\"{\", ${X})}" ), &resolver, INTERNAL ),
+                       wxString( wxT( "@{concat(\"{\", 5)}" ) ) );
+}
+
 BOOST_AUTO_TEST_SUITE_END()
 
 

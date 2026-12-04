@@ -248,6 +248,18 @@ wxString ExpandTextVars( const wxString& aSource, const std::function<bool( wxSt
                     continue;
                 }
 
+                if( isMathExpr )
+                {
+                    const size_t literalLen = ExpressionStringLiteralLength( aSource, i );
+
+                    if( literalLen > 0 )
+                    {
+                        token.append( aSource.Mid( i, literalLen ) );
+                        i += literalLen - 1;
+                        continue;
+                    }
+                }
+
                 if( aSource[i] == '{' )
                 {
                     braceDepth++;

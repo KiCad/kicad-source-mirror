@@ -1161,6 +1161,45 @@ private:
 };
 
 
+size_t ExpressionStringLiteralLength( const wxString& aText, size_t aPos )
+{
+    if( aPos >= aText.length() )
+        return 0;
+
+    const wxUniChar quote = aText[aPos];
+
+    if( quote != '"' && quote != '\'' )
+        return 0;
+
+    size_t runStart = aPos;
+
+    while( runStart > 0 )
+    {
+        const wxUniChar c = aText[runStart - 1];
+
+        if( wxIsalpha( c ) || c == '"' || c == '\'' )
+            runStart--;
+        else
+            break;
+    }
+
+    if( runStart > 0 && ( wxIsdigit( aText[runStart - 1] ) || aText[runStart - 1] == '.' ) )
+        return 0;
+
+    for( size_t i = aPos + 1; i < aText.length(); ++i )
+    {
+        if( aText[i] == '\\' && i + 1 < aText.length() )
+            ++i;
+        else if( aText[i] == quote )
+            return i - aPos + 1;
+        else if( aText[i] == '\n' )
+            break;
+    }
+
+    return 0;
+}
+
+
 EXPRESSION_EVALUATOR::EXPRESSION_EVALUATOR( bool aClearVariablesOnEvaluate ) :
         m_clearVariablesOnEvaluate( aClearVariablesOnEvaluate ),
         m_useCustomCallback( false ),
