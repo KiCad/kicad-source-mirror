@@ -45,6 +45,8 @@ public:
     void Flip( const VECTOR2I& aCentre, FLIP_DIRECTION aFlipDirection ) { flip( aCentre, aFlipDirection ); }
 
     BOX2I BBox() const { return getBoundingBox(); }
+
+    bool HitTest( const VECTOR2I& aPosition, int aAccuracy ) const { return hitTest( aPosition, aAccuracy ); }
 };
 
 
@@ -1256,6 +1258,137 @@ BOOST_AUTO_TEST_CASE( BodyPolyPointsShortenFirstOpenOutline )
     BOOST_REQUIRE_EQUAL( pts.size(), 3 );
     checkVectorEqual( pts.front(), { 0, 0 } );
     checkVectorEqual( pts.back(), { 1000, 1000 } );
+}
+
+
+/**
+ * Solid fill draws an arc as a pie wedge, and a curve or elliptical arc as the body closed
+ * by its chord.  Hatching drew nothing for any of them.
+ * See https://gitlab.com/kicad/code/kicad/-/issues/25862
+ */
+BOOST_AUTO_TEST_CASE( HatchedArcFillsItsWedge )
+{
+    const int radius = schIUScale.MilsToIU( 400 );
+    const int diagonal = KiROUND( radius / std::sqrt( 2.0 ) );
+
+    EDA_SHAPE_MOCK arc( SHAPE_T::ARC );
+    arc.SetWidth( schIUScale.MilsToIU( 4 ) );
+    arc.SetFillMode( FILL_T::HATCH );
+    arc.SetArcGeometry( VECTOR2I( radius, 0 ), VECTOR2I( diagonal, diagonal ), VECTOR2I( 0, radius ) );
+
+    BOOST_REQUIRE( arc.GetHatchLineSpacing() > 0 );
+    BOOST_REQUIRE_MESSAGE( !arc.GetHatchLines().empty(), "a hatched arc produced no hatch lines" );
+    BOOST_CHECK_MESSAGE( arc.GetHatching().OutlineCount() > 0, "a hatched arc produced no hatch polygons" );
+
+    const int tolerance = schIUScale.MilsToIU( 2 );
+    double    nearestToCenter = 2.0 * radius;
+
+    for( const SEG& seg : arc.GetHatchLines() )
+    {
+        for( const VECTOR2I& pt : { seg.A, seg.B } )
+        {
+            BOOST_CHECK_GE( pt.x, -tolerance );
+            BOOST_CHECK_GE( pt.y, -tolerance );
+            BOOST_CHECK_LE( pt.EuclideanNorm(), radius + tolerance );
+
+            if( pt.EuclideanNorm() < nearestToCenter )
+                nearestToCenter = pt.EuclideanNorm();
+        }
+    }
+
+    BOOST_CHECK_MESSAGE( nearestToCenter < radius / 2.0,
+                         "the hatch stops short of the center, so the filled region is the chord "
+                         "segment and not the wedge a solid fill draws" );
+}
+
+
+BOOST_AUTO_TEST_CASE( HatchedArcHitTestsInsideItsWedge )
+{
+    const int radius = schIUScale.MilsToIU( 400 );
+    const int diagonal = KiROUND( radius / std::sqrt( 2.0 ) );
+
+    EDA_SHAPE_MOCK arc( SHAPE_T::ARC );
+    arc.SetWidth( schIUScale.MilsToIU( 4 ) );
+    arc.SetFillMode( FILL_T::HATCH );
+    arc.SetArcGeometry( VECTOR2I( radius, 0 ), VECTOR2I( diagonal, diagonal ), VECTOR2I( 0, radius ) );
+
+    const int accuracy = arc.GetHatchLineSpacing();
+    const int offset = schIUScale.MilsToIU( 40 );
+
+    BOOST_CHECK_MESSAGE( arc.HitTest( VECTOR2I( offset, offset ), accuracy ),
+                         "a point inside the hatched wedge does not hit the arc" );
+    BOOST_CHECK_MESSAGE( !arc.HitTest( VECTOR2I( -offset, -offset ), accuracy ),
+                         "a point outside the hatched wedge hits the arc" );
+}
+
+
+BOOST_AUTO_TEST_CASE( HatchedBezierFillsItsChordedArea )
+{
+    EDA_SHAPE_MOCK curve( SHAPE_T::BEZIER );
+    curve.SetWidth( schIUScale.MilsToIU( 4 ) );
+    curve.SetFillMode( FILL_T::HATCH );
+    curve.SetStart( VECTOR2I( 0, 0 ) );
+    curve.SetBezierC1( VECTOR2I( schIUScale.MilsToIU( 200 ), schIUScale.MilsToIU( 400 ) ) );
+    curve.SetBezierC2( VECTOR2I( schIUScale.MilsToIU( 600 ), schIUScale.MilsToIU( 400 ) ) );
+    curve.SetEnd( VECTOR2I( schIUScale.MilsToIU( 800 ), 0 ) );
+
+    BOOST_REQUIRE_MESSAGE( !curve.GetHatchLines().empty(), "a hatched curve produced no hatch lines" );
+
+    for( const SEG& seg : curve.GetHatchLines() )
+    {
+        BOOST_CHECK_GE( seg.A.y, 0 );
+        BOOST_CHECK_GE( seg.B.y, 0 );
+    }
+}
+
+
+BOOST_AUTO_TEST_CASE( HatchedEllipticalArcFillsItsChordedArea )
+{
+    EDA_SHAPE_MOCK arc( SHAPE_T::ELLIPSE_ARC );
+    arc.SetWidth( schIUScale.MilsToIU( 4 ) );
+    arc.SetFillMode( FILL_T::HATCH );
+    arc.SetEllipseCenter( VECTOR2I( 0, 0 ) );
+    arc.SetEllipseMajorRadius( schIUScale.MilsToIU( 400 ) );
+    arc.SetEllipseMinorRadius( schIUScale.MilsToIU( 200 ) );
+    arc.SetEllipseRotation( EDA_ANGLE( 0.0, DEGREES_T ) );
+    arc.SetEllipseStartAngle( EDA_ANGLE( 0.0, DEGREES_T ) );
+    arc.SetEllipseEndAngle( EDA_ANGLE( 90.0, DEGREES_T ) );
+
+    BOOST_CHECK_MESSAGE( !arc.GetHatchLines().empty(), "a hatched elliptical arc produced no hatch lines" );
+}
+
+
+BOOST_AUTO_TEST_CASE( HatchedArcRehatchesWhenGeometryChanges )
+{
+    const int small = schIUScale.MilsToIU( 400 );
+    const int large = 2 * small;
+
+    EDA_SHAPE_MOCK arc( SHAPE_T::ARC );
+    arc.SetWidth( schIUScale.MilsToIU( 4 ) );
+    arc.SetFillMode( FILL_T::HATCH );
+    arc.SetArcGeometry( VECTOR2I( small, 0 ),
+                        VECTOR2I( KiROUND( small / std::sqrt( 2.0 ) ), KiROUND( small / std::sqrt( 2.0 ) ) ),
+                        VECTOR2I( 0, small ) );
+
+    BOOST_REQUIRE( !arc.GetHatchLines().empty() );
+
+    arc.SetArcGeometry( VECTOR2I( large, 0 ),
+                        VECTOR2I( KiROUND( large / std::sqrt( 2.0 ) ), KiROUND( large / std::sqrt( 2.0 ) ) ),
+                        VECTOR2I( 0, large ) );
+
+    double furthest = 0.0;
+
+    for( const SEG& seg : arc.GetHatchLines() )
+    {
+        for( const VECTOR2I& pt : { seg.A, seg.B } )
+        {
+            if( pt.EuclideanNorm() > furthest )
+                furthest = pt.EuclideanNorm();
+        }
+    }
+
+    BOOST_CHECK_MESSAGE( furthest > 1.5 * small,
+                         "the hatch still covers only the old radius, so SetArcGeometry left a stale cache" );
 }
 
 BOOST_AUTO_TEST_SUITE_END()

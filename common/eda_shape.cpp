@@ -808,11 +808,32 @@ void EDA_SHAPE::UpdateHatching() const
 
     switch( m_shape )
     {
+    case SHAPE_T::SEGMENT: return;
+
     case SHAPE_T::ARC:
-    case SHAPE_T::SEGMENT:
+    {
+        SHAPE_ARC        arc( GetStart(), GetArcMid(), GetEnd(), 0 );
+        SHAPE_LINE_CHAIN chain = arc.ConvertToPolyline( getMaxError() );
+        chain.Append( getCenter() );
+        chain.SetClosed( true );
+        shapeBuffer.AddOutline( chain );
+        break;
+    }
+
     case SHAPE_T::BEZIER:
-    case SHAPE_T::ELLIPSE_ARC:
-        return;
+    {
+        BEZIER_POLY           converter( GetStart(), GetBezierC1(), GetBezierC2(), GetEnd() );
+        std::vector<VECTOR2I> points;
+        converter.GetPoly( points, getMaxError() );
+
+        if( points.size() < 3 )
+            return;
+
+        SHAPE_LINE_CHAIN chain( points );
+        chain.SetClosed( true );
+        shapeBuffer.AddOutline( chain );
+        break;
+    }
 
     case SHAPE_T::RECTANGLE:
         {
@@ -847,8 +868,8 @@ void EDA_SHAPE::UpdateHatching() const
         break;
 
     case SHAPE_T::ELLIPSE:
+    case SHAPE_T::ELLIPSE_ARC:
     {
-        // Hatching only applies to closed, fillable shapes.
         SHAPE_ELLIPSE    e = buildShapeEllipse();
         SHAPE_LINE_CHAIN chain = e.ConvertToPolyline( getMaxError() );
         chain.SetClosed( true );
@@ -1541,6 +1562,8 @@ void EDA_SHAPE::SetArcGeometry( const VECTOR2I& aStart, const VECTOR2I& aMid, co
     // m_arcMidData structure in order to ensure we get the calculated variant, not the cached.
     // The cache is keyed on the stored ends, so it must follow any swap or GetArcMid never hits it
     SetCachedArcData( m_start, aMid, m_end, m_arcCenter );
+
+    m_hatchingDirty = true;
 }
 
 
@@ -1807,6 +1830,9 @@ bool EDA_SHAPE::hitTest( const VECTOR2I& aPosition, int aAccuracy ) const
             return true;
 
         if( aPosition.Distance( m_end ) <= maxdist )
+            return true;
+
+        if( IsHatchedFill() && GetHatching().Collide( aPosition, maxdist ) )
             return true;
 
         double   radius = GetRadius();
