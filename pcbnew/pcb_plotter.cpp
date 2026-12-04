@@ -492,9 +492,10 @@ void PCB_PLOTTER::PlotJobToPlotOpts( PCB_PLOT_PARAMS& aOpts, JOB_EXPORT_PCB_PLOT
             theme = pcbSettings->m_ColorTheme;
     }
 
-    COLOR_SETTINGS* colors = ::GetColorSettings( theme );
+    bool            themeFound = false;
+    COLOR_SETTINGS* colors = ::GetColorSettings( theme, &themeFound );
 
-    if( colors->GetFilename() != theme && !aOpts.GetBlackAndWhite() )
+    if( !theme.IsEmpty() && !themeFound && !aJob->m_blackAndWhite )
     {
         aReporter.Report( wxString::Format( _( "Color theme '%s' not found, will use theme from PCB Editor.\n" ),
                                             theme ),

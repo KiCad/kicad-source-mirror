@@ -270,8 +270,11 @@ void SETTINGS_MANAGER::FlushAndRelease( JSON_SETTINGS* aSettings, bool aSave )
 }
 
 
-COLOR_SETTINGS* SETTINGS_MANAGER::GetColorSettings( const wxString& aName )
+COLOR_SETTINGS* SETTINGS_MANAGER::GetColorSettings( const wxString& aName, bool* aFound )
 {
+    if( aFound )
+        *aFound = true;
+
     // Find settings the fast way
     if( m_color_settings.count( aName ) )
         return m_color_settings.at( aName );
@@ -295,6 +298,9 @@ COLOR_SETTINGS* SETTINGS_MANAGER::GetColorSettings( const wxString& aName )
 
         if( !ret )
         {
+            if( aFound )
+                *aFound = false;
+
             ret = registerColorSettings( aName );
             *ret = *m_color_settings.at( COLOR_SETTINGS::COLOR_BUILTIN_DEFAULT );
             ret->SetFilename( DEFAULT_THEME );
@@ -303,6 +309,9 @@ COLOR_SETTINGS* SETTINGS_MANAGER::GetColorSettings( const wxString& aName )
 
         return ret;
     }
+
+    if( aFound )
+        *aFound = false;
 
     // This had better work
     return m_color_settings.at( COLOR_SETTINGS::COLOR_BUILTIN_DEFAULT );

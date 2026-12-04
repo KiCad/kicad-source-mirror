@@ -216,9 +216,10 @@ public:
      * If the given settings file cannot be found, returns the default settings.
      *
      * @param aName is the name of the color scheme to load.
+     * @param aFound if given, reports whether a scheme of that name exists.
      * @return a loaded COLOR_SETTINGS object.
      */
-    COLOR_SETTINGS* GetColorSettings( const wxString& aName );
+    COLOR_SETTINGS* GetColorSettings( const wxString& aName, bool* aFound = nullptr );
 
     std::vector<COLOR_SETTINGS*> GetColorSettingsList();
 
@@ -631,9 +632,9 @@ T* GetToolbarSettings( const wxString& aFilename )
 }
 
 
-inline COLOR_SETTINGS* GetColorSettings( const wxString& aName )
+inline COLOR_SETTINGS* GetColorSettings( const wxString& aName, bool* aFound = nullptr )
 {
-    return Pgm().GetSettingsManager().GetColorSettings( aName );
+    return Pgm().GetSettingsManager().GetColorSettings( aName, aFound );
 }
 
 #endif
