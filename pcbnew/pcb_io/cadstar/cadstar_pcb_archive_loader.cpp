@@ -842,12 +842,43 @@ void CADSTAR_PCB_ARCHIVE_LOADER::loadComponentLibrary()
         footprint->SetValue( libID.GetLibItemName() );
         footprint->AutoPositionFields();
         m_libraryMap.insert( std::make_pair( key, footprint ) );
+
+        if( component.Type == SYMDEF_TYPE::STARPOINT )
+        {
+            wxString numbers;
+            bool     first = true;
+
+            for( PAD* pad : footprint->Pads() )
+            {
+                wxString escaped = pad->GetNumber();
+
+                escaped.Replace( wxS( "\\" ), wxS( "\\\\" ) );
+                escaped.Replace( wxS( "," ), wxS( "\\," ) );
+
+                if( !numbers.IsEmpty() )
+                    numbers += wxS( "," );
+
+                numbers += escaped;
+
+                if( first )
+                {
+                    // Keep a hole in the first pad; remove it in subsequent pads
+                    first = false;
+                }
+                else if( pad->GetAttribute() == PAD_ATTRIB::PTH || pad->GetAttribute() == PAD_ATTRIB::NPTH )
+                {
+                    pad->SetAttribute( PAD_ATTRIB::SMD );
+                    pad->SetDrillSize( { 0, 0 } );
+                }
+            }
+
+            footprint->AddNetTiePadGroup( numbers );
+        }
     }
 }
 
 
-void CADSTAR_PCB_ARCHIVE_LOADER::loadLibraryFigures( const SYMDEF_PCB& aComponent,
-                                                     FOOTPRINT* aFootprint )
+void CADSTAR_PCB_ARCHIVE_LOADER::loadLibraryFigures( const SYMDEF_PCB& aComponent, FOOTPRINT* aFootprint )
 {
     for( std::pair<FIGURE_ID, FIGURE> figPair : aComponent.Figures )
     {

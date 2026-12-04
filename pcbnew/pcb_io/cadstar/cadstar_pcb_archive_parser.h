@@ -542,23 +542,23 @@ public:
         long       OrientAngle = 0;
         PAD_EXITS  Exits; ///< See PAD_EXITS
 
-        wxString Identifier; ///< This is an identifier that is displayed to the user.
-                             ///< Internally, the pad is identified by sequential Pad ID
-                             ///< (see ID). From CADSTAR Help: "This is how the pin is
-                             ///< identified, and is used when creating a part and for reload
-                             ///< and replace. It  replaces the CADSTAR 13.0 pad sequence
-                             ///< number but is much less restrictive i.e. It need not be 1, 2,
-                             ///< 3 etc. and can contain alpha and / or numeric characters."
+        wxString   Identifier;           ///< This is an identifier that is displayed to the user.
+                                         ///< Internally, the pad is identified by sequential Pad ID
+                                         ///< (see ID). From CADSTAR Help: "This is how the pin is
+                                         ///< identified, and is used when creating a part and for reload
+                                         ///< and replace. It  replaces the CADSTAR 13.0 pad sequence
+                                         ///< number but is much less restrictive i.e. It need not be 1, 2,
+                                         ///< 3 etc. and can contain alpha and / or numeric characters."
 
-        bool FirstPad = false; ///< From CADSTAR Help: "Only one pad can have this property; if an
-                               ///< existing pad in the design already has this property it will be
-                               ///< removed from the existing pad when this new pad is added. The
-                               ///< property is used by the 'First Pad' highlight when in a PCB
-                               ///< design."
-        bool PCBonlyPad = false; ///< From CADSTAR Help: "The PCB Only Pad property can be used to
-                                 ///< stop ECO Update, Back Annotation, and Design Comparison
-                                 ///< incorrectly acting on mechanical pads / components that only
-                                 ///< appear in the PCB design."
+        bool       FirstPad = false;     ///< From CADSTAR Help: "Only one pad can have this property; if an
+                                         ///< existing pad in the design already has this property it will be
+                                         ///< removed from the existing pad when this new pad is added. The
+                                         ///< property is used by the 'First Pad' highlight when in a PCB
+                                         ///< design."
+        bool       PCBonlyPad = false;   ///< From CADSTAR Help: "The PCB Only Pad property can be used to
+                                         ///< stop ECO Update, Back Annotation, and Design Comparison
+                                         ///< incorrectly acting on mechanical pads / components that only
+                                         ///< appear in the PCB design."
 
         void Parse( XNODE* aNode, PARSER_CONTEXT* aContext ) override;
     };
