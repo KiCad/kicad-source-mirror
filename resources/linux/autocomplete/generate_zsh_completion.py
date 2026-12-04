@@ -15,12 +15,13 @@ def get_help(args):
     try:
         result = subprocess.run(cmd, capture_output=True, text=True, env=ENV)
         return result.stdout
-    except Exception as e:
-        return ""
+    except OSError as e:
+        sys.exit(f"Cannot run {KICAD_CLI}: {e}")
 
 def parse_help(help_text):
     subcommands = {}
-    options = {}
+    # [flags, description] per declaration, so only flags declared together are aliases
+    options = []
 
     lines = help_text.split('\n')
     section = None
@@ -43,15 +44,25 @@ def parse_help(help_text):
                 subcommands[match.group(1)] = match.group(2).strip()
 
         if section == "options":
+            # Wrapped description lines mention other flags but declare none
+            if not line.startswith("-"):
+                if options:
+                    options[-1][1] = (options[-1][1] + " " + line).strip()
+
+                continue
+
             parts = re.split(r'\s{2,}', line, maxsplit=1)
             flags_part = parts[0]
             description = parts[1] if len(parts) > 1 else ""
 
             flags = re.findall(r'(-[a-zA-Z0-9]|--[a-zA-Z0-9_-]+)', flags_part)
-            for flag in flags:
-                options[flag] = description
+            options.append([flags, description])
 
-    return subcommands, options
+    # argparse gives a flag declared twice (pcb render -h) to its last declaration
+    owner = {flag: i for i, (flags, desc) in enumerate(options) for flag in flags}
+    options = [[[flag for flag in flags if owner[flag] == i], desc] for i, (flags, desc) in enumerate(options)]
+
+    return subcommands, [entry for entry in options if entry[0]]
 
 def explore(path):
     sys.stderr.write(f"Exploring {' '.join(path)}\n")
@@ -100,27 +111,9 @@ def generate_zsh_completion(tree):
         args = []
 
         # Add options
-        opts = node.get("options", {})
-        processed_opts = set()
-        sorted_opts = sorted(opts.keys())
-
-        for opt in sorted_opts:
-            if opt in processed_opts:
-                continue
-
-            desc = opts[opt]
-            pair = []
-            pair.append(opt)
-            processed_opts.add(opt)
-
-            for other_opt in sorted_opts:
-                if other_opt == opt: continue
-                if other_opt in processed_opts: continue
-
-                if opts[other_opt] == desc:
-                    pair.append(other_opt)
-                    processed_opts.add(other_opt)
-
+        for flags, desc in sorted(node.get("options", []), key=lambda entry: sorted(entry[0])):
+            pair = sorted(flags)
+            opt = pair[0]
             desc_escaped = escape_desc(desc)
 
             if len(pair) > 1:
@@ -191,7 +184,10 @@ def generate_zsh_completion(tree):
     lines.extend(all_functions)
 
     lines.append("")
-    lines.append("if type compdef >/dev/null 2>&1; then")
+    # Autoloaded from fpath, this file runs on the first Tab and must complete then too
+    lines.append("if [[ \"$funcstack[1]\" == \"_kicad-cli\" ]]; then")
+    lines.append("    _kicad_cli \"$@\"")
+    lines.append("elif type compdef >/dev/null 2>&1; then")
     lines.append("    compdef _kicad_cli kicad-cli")
     lines.append("fi")
 
@@ -199,4 +195,9 @@ def generate_zsh_completion(tree):
 
 if __name__ == "__main__":
     tree = explore([])
+
+    # An empty tree would silently replace the committed completions
+    if not tree["subcommands"]:
+        sys.exit(f"{KICAD_CLI} -h listed no commands")
+
     print(generate_zsh_completion(tree))
