@@ -27,6 +27,7 @@
 class BOARD;
 class JOB_EXPORT_PCB_DRILL;
 class PCB_EDIT_FRAME;
+class BOARD;
 
 
 class DIALOG_GENDRILL : public DIALOG_GENDRILL_BASE
