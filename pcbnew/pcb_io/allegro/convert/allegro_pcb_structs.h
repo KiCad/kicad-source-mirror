@@ -1682,9 +1682,9 @@ struct BLK_0x1E_SI_MODEL
     uint32_t m_FieldPtr;
     uint32_t m_Size;
 
-    std::string m_String;
-
     COND_GE<FMT_VER::V_172, uint32_t> m_Unknown4;
+
+    std::string m_String;
 };
 
 

@@ -1297,9 +1297,9 @@ static std::unique_ptr<BLOCK_BASE> ParseBlock_0x1E( FILE_STREAM& aStream, FMT_VE
     data.m_FieldPtr = aStream.ReadU32();
     data.m_Size = aStream.ReadU32();
 
-    data.m_String = aStream.ReadStringFixed( data.m_Size, true );
-
     ReadCond( aStream, aVer, data.m_Unknown4 );
+
+    data.m_String = aStream.ReadStringFixed( data.m_Size, true );
 
     return block;
 }
