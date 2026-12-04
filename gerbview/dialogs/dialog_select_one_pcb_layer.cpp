@@ -98,24 +98,39 @@ SELECT_LAYER_DIALOG::SELECT_LAYER_DIALOG( GERBVIEW_FRAME* parent, int aDefaultLa
     ids.push_back( UNDEFINED_LAYER );
     ids.push_back( UNSELECTED_LAYER );
 
-    for( int layer : ids )
+    // wxMSW wxRA_SPECIFY_ROWS drops the empty cells of a short last column and shifts later items,
+    // so balance the columns ourselves and add them row by row
+    const int count = ids.size();
+    const int cols = ( count + 11 ) / 12;
+    const int rows = ( count + cols - 1 ) / cols;
+    const int fullCols = count - cols * ( rows - 1 );
+
+    for( int row = 0; row < rows; ++row )
     {
-        if( layer == UNDEFINED_LAYER )
-            layerList.Add( _( "Hole data" ) );
-        else if( layer == UNSELECTED_LAYER )
-            layerList.Add( _( "Do not export" ) );
-        else
-            layerList.Add( LSET::Name( ToLAYER_ID( layer ) ) );
+        for( int col = 0; col < cols; ++col )
+        {
+            if( row == rows - 1 && col >= fullCols )
+                break;
 
-        if( layer == aDefaultLayer )
-            selected = m_layerId.size();
+            // Columns from fullCols on hold one item less
+            int layer = ids[col * rows - std::max( 0, col - fullCols ) + row];
 
-        m_layerId.push_back( layer );
+            if( layer == UNDEFINED_LAYER )
+                layerList.Add( _( "Hole data" ) );
+            else if( layer == UNSELECTED_LAYER )
+                layerList.Add( _( "Do not export" ) );
+            else
+                layerList.Add( LSET::Name( ToLAYER_ID( layer ) ) );
+
+            if( layer == aDefaultLayer )
+                selected = m_layerId.size();
+
+            m_layerId.push_back( layer );
+        }
     }
 
     m_layerRadioBox = new wxRadioBox( this, ID_LAYER_SELECT, _( "Layer" ), wxDefaultPosition,
-                                      wxDefaultSize, layerList, std::min( int( m_layerId.size() ), 12 ),
-                                      wxRA_SPECIFY_ROWS );
+                                      wxDefaultSize, layerList, cols, wxRA_SPECIFY_COLS );
 
     if( selected >= 0 )
         m_layerRadioBox->SetSelection( selected );
