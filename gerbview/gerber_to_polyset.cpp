@@ -38,8 +38,11 @@ SHAPE_POLY_SET ConvertGerberToPolySet( GERBER_FILE_IMAGE* aImage, int aTolerance
 
     int maxError = static_cast<int>( gerbIUScale.IU_PER_MM * ARC_LOW_DEF_MM );
 
-    for( GERBER_DRAW_ITEM* item : aImage->GetItems() )
+    GERBER_DRAW_ITEMS& items_list = aImage->GetItems();
+
+    for( int ii = 0; ii < aImage->GetItemsCount(); ii++  )
     {
+        GERBER_DRAW_ITEM* item = items_list[ii];
         SHAPE_POLY_SET itemPoly;
         bool           needsFlashOffset = false;
 
@@ -119,10 +122,29 @@ SHAPE_POLY_SET ConvertGerberToPolySet( GERBER_FILE_IMAGE* aImage, int aTolerance
         }
 
         // Handle negative polygons: they are subtracted to previous polygons
+        // subtracting to previous polygons can be time consumming, so subtracting only if
+        // - the current item is the last item
+        // or
+        // - the next item is a positive item
+        // So consecutive negative items are grouped before substracting
         if( negativePolygons.OutlineCount() > 0 )
         {
-            positivePolygons.BooleanSubtract( negativePolygons );
-            negativePolygons.RemoveAllContours();
+            bool subtract_neg = ii >= aImage->GetItemsCount() - 1;
+
+            if( !subtract_neg )
+            {
+                GERBER_DRAW_ITEM* next_item = items_list[ii +1];
+
+                // If next item is a positive item, negative items must be handled **now**
+                if( !next_item->GetLayerPolarity() )
+                    subtract_neg = true;
+            }
+
+            if( subtract_neg )
+            {
+                positivePolygons.BooleanSubtract( negativePolygons );
+                negativePolygons.RemoveAllContours();
+            }
         }
     }
 
