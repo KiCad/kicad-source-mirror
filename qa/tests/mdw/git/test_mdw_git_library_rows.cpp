@@ -146,6 +146,14 @@ BOOST_AUTO_TEST_CASE( LocatorDropsEmbeddedCredentials )
 }
 
 
+// A setup that matched a saved source on another server would send its login there
+BOOST_AUTO_TEST_CASE( LocatorsOnOtherServersDiffer )
+{
+    BOOST_CHECK( !MDW_LIBRARY_SOURCES::SameLocator( wxS( "git@a:team@archive/board.git" ),
+                                                    wxS( "git@b:team@archive/board.git" ) ) );
+}
+
+
 // kicad-mdw-git stores the address a copy was cloned from, which a caller bypassing the client may hand it raw
 BOOST_AUTO_TEST_CASE( StoredUrlDropsUserAndSecretQuery )
 {

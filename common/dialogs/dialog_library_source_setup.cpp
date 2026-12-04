@@ -218,30 +218,32 @@ bool DIALOG_LIBRARY_SOURCE_SETUP::servesProject( const MDW_LIBRARY_SOURCE_CONFIG
 
 bool DIALOG_LIBRARY_SOURCE_SETUP::resolveSource( MDW_LIBRARY_SOURCE_CONFIG& aSource )
 {
-    MDW_LIBRARY_SOURCES&  sources = MDW_LIBRARY_SOURCES::Get();
-    MDW_REQUIREMENT_STATE state = sources.Match( { MDW_LIBRARY_SOURCES::RequirementFor( aSource ) } ).front();
+    // One read, so the source matched is the one used even when the store changes meanwhile
+    const std::vector<MDW_LIBRARY_SOURCE_CONFIG> known = MDW_LIBRARY_SOURCES::Get().Sources();
 
     // Another project already set this source up, and its copy serves this one too when the nicknames match
-    if( state.status != MDW_REQUIREMENT_STATUS::MISSING )
+    for( const MDW_LIBRARY_SOURCE_CONFIG& existing : known )
     {
-        if( std::optional<MDW_LIBRARY_SOURCE_CONFIG> existing = sources.Find( state.source_id ) )
+        if( existing.backend_id != aSource.backend_id
+            || !MDW_LIBRARY_SOURCES::SameLocator( existing.locator, aSource.locator ) )
         {
-            if( state.status == MDW_REQUIREMENT_STATUS::PREFIX_DIFFERS )
-            {
-                SetWrappedStatus( this, m_statusText,
-                                  wxString::Format( _( "'%s' is already set up with the nickname prefix "
-                                                       "'%s'." ),
-                                                    existing->name, existing->prefix ) );
-                return false;
-            }
-
-            aSource = *existing;
-            return servesProject( aSource );
+            continue;
         }
+
+        if( existing.prefix != aSource.prefix )
+        {
+            SetWrappedStatus( this, m_statusText,
+                              wxString::Format( _( "'%s' is already set up with the nickname prefix '%s'." ),
+                                                existing.name, existing.prefix ) );
+            return false;
+        }
+
+        aSource = existing;
+        return servesProject( aSource );
     }
 
     // The name keys the source's copy and session, so a taken one would serve another source
-    for( const MDW_LIBRARY_SOURCE_CONFIG& existing : sources.Sources() )
+    for( const MDW_LIBRARY_SOURCE_CONFIG& existing : known )
     {
         if( existing.name.IsSameAs( aSource.name, false ) )
         {

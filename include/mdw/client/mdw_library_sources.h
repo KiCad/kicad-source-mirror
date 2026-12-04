@@ -309,6 +309,9 @@ public:
     /// Whether two locators name one location, differing at most in credentials, scheme case or trailing slashes
     static bool SameLocator( const wxString& aA, const wxString& aB );
 
+    /// Whether two locators would share a pinned copy's folder and row marker, as some SameLocator tells apart do
+    static bool SharesKey( const wxString& aA, const wxString& aB );
+
     /**
      * The team source a part with no member came from, from aSources or else from the project's aNeeds; an
      * empty name for the user's own library. aRowMarker is the mdw marker of the nickname's row, nullopt when

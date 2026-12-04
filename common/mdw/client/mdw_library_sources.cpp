@@ -126,7 +126,7 @@ const MDW_LIBRARY_SOURCE_CONFIG* clash( const std::vector<MDW_LIBRARY_SOURCE_CON
         // Folded, since names differing only by case share a folder on Windows and macOS. A locator is a
         // source's identity everywhere events and lookups name it, so two backends cannot share one
         if( other.id == aSource.id || other.name.IsSameAs( aSource.name, false )
-            || MDW_LIBRARY_SOURCES::SameLocator( other.locator, aSource.locator ) )
+            || MDW_LIBRARY_SOURCES::SharesKey( other.locator, aSource.locator ) )
         {
             return &other;
         }
@@ -506,7 +506,7 @@ MDW_RESULT MDW_LIBRARY_SOURCES::Add( MDW_LIBRARY_SOURCE_CONFIG& aSource )
                         continue;
 
                     wxString reason =
-                            SameLocator( other->locator, aSource.locator )
+                            SharesKey( other->locator, aSource.locator )
                                     ? wxString::Format( _( "'%s' already uses this location." ), other->name )
                                     : wxString::Format( _( "A source named '%s' already exists." ), other->name );
 
@@ -766,6 +766,32 @@ bool MDW_LIBRARY_SOURCES::Record( std::vector<MDW_LIBRARY_REQUIREMENT>&       aR
 
 
 bool MDW_LIBRARY_SOURCES::SameLocator( const wxString& aA, const wxString& aB )
+{
+    // Keys name pinned rows teammates share, so they keep their user cut, which an '@' in an scp path fools
+    auto scpServer = []( const wxString& aLocator )
+    {
+        const wxString locator = StripCredentials( aLocator ).BeforeFirst( '#' ).BeforeFirst( '?' );
+        wxString       host = locator.BeforeFirst( '/' );
+        const wxString authority = host.BeforeFirst( ':' );
+
+        if( locator.Contains( wxS( "://" ) ) )
+            return wxString();
+
+        // A bracketed server keeps its bracket, as one written without a user does
+        if( authority.Contains( wxS( "@" ) ) )
+        {
+            const size_t start = authority.StartsWith( wxS( "[" ) ) ? 1 : 0;
+            host.erase( start, authority.Find( '@', true ) + 1 - start );
+        }
+
+        return host;
+    };
+
+    return SharesKey( aA, aB ) && scpServer( aA ) == scpServer( aB );
+}
+
+
+bool MDW_LIBRARY_SOURCES::SharesKey( const wxString& aA, const wxString& aB )
 {
     return SourceKey( wxEmptyString, aA ) == SourceKey( wxEmptyString, aB );
 }
