@@ -27,6 +27,7 @@
 #include <wx/mstream.h>
 #include <wx/wfstream.h>
 
+#include <algorithm>
 #include <array>
 #include <map>
 #include <memory>
@@ -239,6 +240,17 @@ void EMBEDDED_FILES::ClearEmbeddedFonts()
 void EMBEDDED_FILES::WriteEmbeddedFiles( OUTPUTFORMATTER& aOut, bool aWriteData ) const
 {
     ssize_t MIME_BASE64_LENGTH = 76;
+
+    // Files without data are skipped, and an empty block would vanish on the next save
+    if( std::all_of( m_files.begin(), m_files.end(),
+                     []( const auto& aEntry )
+                     {
+                         return aEntry.second->compressedEncodedData.empty();
+                     } ) )
+    {
+        return;
+    }
+
     aOut.Print( "(embedded_files " );
 
     for( const auto& [name, entry] : m_files )

@@ -93,7 +93,7 @@ static std::string readFile( const std::filesystem::path& aPath )
 }
 
 
-const std::vector<std::string> ResaveIsIdempotent_boards = { "issue5830", "issue22475/issue22475" };
+const std::vector<std::string> ResaveIsIdempotent_boards = { "issue5830", "issue22475/issue22475", "issue25265" };
 
 
 // A board saved and loaded again must save to the same bytes
