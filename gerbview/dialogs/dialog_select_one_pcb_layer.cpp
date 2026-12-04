@@ -132,6 +132,9 @@ SELECT_LAYER_DIALOG::SELECT_LAYER_DIALOG( GERBVIEW_FRAME* parent, int aDefaultLa
     m_layerRadioBox = new wxRadioBox( this, ID_LAYER_SELECT, _( "Layer" ), wxDefaultPosition,
                                       wxDefaultSize, layerList, cols, wxRA_SPECIFY_COLS );
 
+    // Preselect the row's current layer, not the choice saved from the last picker
+    OptOut( m_layerRadioBox );
+
     if( selected >= 0 )
         m_layerRadioBox->SetSelection( selected );
 
