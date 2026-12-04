@@ -62,6 +62,8 @@ private:
 };
 
 
+// The netlist carries field text with its text variables resolved, so the footprint side is
+// resolved here before anything is compared.
 void DRC_TEST_PROVIDER_SCHEMATIC_PARITY::testNetlist( NETLIST& aNetlist )
 {
     BOARD*          board = m_drcEngine->GetBoard();
@@ -114,7 +116,6 @@ void DRC_TEST_PROVIDER_SCHEMATIC_PARITY::testNetlist( NETLIST& aNetlist )
             }
         }
 
-        const wxString valueField = GetDefaultFieldName( FIELD_T::VALUE, UNTRANSLATED );
         const wxString componentValue = component->GetValue( variant );
 
         if( footprint == nullptr )
@@ -132,12 +133,12 @@ void DRC_TEST_PROVIDER_SCHEMATIC_PARITY::testNetlist( NETLIST& aNetlist )
         }
         else
         {
-            if( componentValue != footprint->GetFieldValueForVariant( variant, valueField )
-                && !m_drcEngine->IsErrorLimitExceeded( DRCE_SCHEMATIC_PARITY ) )
+            const wxString footprintValue = footprint->GetField( FIELD_T::VALUE )->GetShownText( variant, RESOLVED );
+
+            if( componentValue != footprintValue && !m_drcEngine->IsErrorLimitExceeded( DRCE_SCHEMATIC_PARITY ) )
             {
                 wxString msg;
-                msg.Printf( _( "Value (%s) doesn't match symbol value (%s)" ),
-                            footprint->GetFieldValueForVariant( variant, valueField ), componentValue );
+                msg.Printf( _( "Value (%s) doesn't match symbol value (%s)" ), footprintValue, componentValue );
 
                 std::shared_ptr<DRC_ITEM> drcItem = DRC_ITEM::Create( DRCE_SCHEMATIC_PARITY );
                 drcItem->SetErrorMessage( msg );
@@ -242,7 +243,7 @@ void DRC_TEST_PROVIDER_SCHEMATIC_PARITY::testNetlist( NETLIST& aNetlist )
                     if( field->IsReference() || field->IsValue() || field->IsComponentClass() )
                         continue;
 
-                    fpFieldsAsMap[field->GetName()] = field->GetText();
+                    fpFieldsAsMap[field->GetName()] = field->GetShownText( variant, RESOLVED );
                 }
 
                 if( const FOOTPRINT_VARIANT* fpVariant = footprint->GetVariant( variant ) )
