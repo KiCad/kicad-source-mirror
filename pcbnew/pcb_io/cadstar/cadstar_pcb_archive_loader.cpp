@@ -2134,32 +2134,23 @@ void CADSTAR_PCB_ARCHIVE_LOADER::loadTemplates()
             }
         }
 
-        if( netid.IsEmpty() )
+        for( std::pair<BOARD_ID, CADSTAR_BOARD> boardPair : Layout.Boards )
         {
-            wxLogError( _( "The CADSTAR layer '%s' is defined as a power plane layer. However no net with "
-                           "such name exists. The layer has been loaded but no copper zone was created." ),
-                        powerPlaneLayerName );
-        }
-        else
-        {
-            for( std::pair<BOARD_ID, CADSTAR_BOARD> boardPair : Layout.Boards )
-            {
-                //create a zone in each board shape
-                BOARD_DESIGN_SETTINGS& bds = m_board->GetDesignSettings();
-                CADSTAR_BOARD& board = boardPair.second;
-                int    defaultLineThicknesss = bds.GetLineThickness( PCB_LAYER_ID::Edge_Cuts );
-                ZONE*  zone = getZoneFromCadstarShape( board.Shape, defaultLineThicknesss, m_board );
+            //create a zone in each board shape
+            BOARD_DESIGN_SETTINGS& bds = m_board->GetDesignSettings();
+            CADSTAR_BOARD& board = boardPair.second;
+            int    defaultLineThicknesss = bds.GetLineThickness( PCB_LAYER_ID::Edge_Cuts );
+            ZONE*  zone = getZoneFromCadstarShape( board.Shape, defaultLineThicknesss, m_board );
 
-                m_board->Add( zone, ADD_MODE::APPEND );
+            m_board->Add( zone, ADD_MODE::APPEND );
 
-                zone->SetZoneName( powerPlaneLayerName );
-                zone->SetLayer( getKiCadLayer( layer ) );
-                zone->SetFillMode( ZONE_FILL_MODE::POLYGONS );
-                zone->SetPadConnection( ZONE_CONNECTION::FULL );
-                zone->SetMinIslandArea( -1 );
-                zone->SetAssignedPriority( 0 ); // Priority always 0 (lowest priority) for implied power planes.
-                zone->SetNet( getKiCadNet( netid ) );
-            }
+            zone->SetZoneName( powerPlaneLayerName );
+            zone->SetLayer( getKiCadLayer( layer ) );
+            zone->SetFillMode( ZONE_FILL_MODE::POLYGONS );
+            zone->SetPadConnection( ZONE_CONNECTION::FULL );
+            zone->SetMinIslandArea( -1 );
+            zone->SetAssignedPriority( 0 ); // Priority always 0 (lowest priority) for implied power planes.
+            zone->SetNet( netid.IsEmpty() ? NETINFO_LIST::OrphanedItem() : getKiCadNet( netid ) );
         }
     }
 }
