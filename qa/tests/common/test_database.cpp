@@ -20,6 +20,7 @@
 
 #include <cstdlib>
 #include <filesystem>
+#include <future>
 #include <random>
 
 #include <fmt/format.h>
@@ -33,14 +34,17 @@
 #include <sql.h>
 
 #include <database/database_connection.h>
-#include <database/odbc_backend.h>
+#include <database/database_lib_settings.h>
 
 BOOST_AUTO_TEST_SUITE( Database )
 
 
 static std::unique_ptr<DATABASE_BACKEND> odbcBackend( const std::string& aConnectionString )
 {
-    return std::make_unique<ODBC_BACKEND>( "", "", "", aConnectionString, 2 );
+    DATABASE_SOURCE source;
+    source.connection_string = aConnectionString;
+    source.timeout = 2;
+    return DATABASE_BACKEND::Create( source, wxString() ).backend;
 }
 
 
@@ -157,6 +161,44 @@ struct SCRATCH_DATABASE
 
     std::filesystem::path m_path;
 };
+
+
+// Hold the database past the caller's deadline, then release it so a regression also terminates
+BOOST_AUTO_TEST_CASE( StuckOdbcReadTimesOut )
+{
+    using namespace std::chrono_literals;
+
+    SCRATCH_DATABASE db;
+    db.Execute( "CREATE TABLE Parts (name TEXT)" );
+
+    std::string cs = db.ConnectionString() + ";Timeout=60000";
+    auto        backend = odbcBackend( cs );
+    BOOST_REQUIRE( backend && backend->Connect() );
+
+    nanodbc::connection locker( nanodbc::string( cs.begin(), cs.end() ) );
+    nanodbc::execute( locker, NANODBC_TEXT( "BEGIN EXCLUSIVE" ) );
+
+    auto read = std::async( std::launch::async,
+                            [backend = std::move( backend )]() mutable
+                            {
+                                DB_TABLE_INFO            table;
+                                std::vector<std::string> labels;
+                                table.name = "Parts";
+
+                                bool ok = backend->ReadTable( table, {}, DATABASE_BACKEND::ALL_ROWS, labels,
+                                                              []( auto&& )
+                                                              {
+                                                              } );
+                                bool timedOut = !ok && backend->GetLastFailure() == DB_FAILURE::TIMEOUT;
+                                backend.reset();
+                                return timedOut;
+                            } );
+
+    bool returned = read.wait_for( 20s ) == std::future_status::ready;
+    nanodbc::execute( locker, NANODBC_TEXT( "ROLLBACK" ) );
+    BOOST_CHECK( returned );
+    BOOST_CHECK( read.get() );
+}
 
 
 // Embedded quote characters in table and column names must be doubled in the generated SQL

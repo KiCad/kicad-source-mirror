@@ -1117,10 +1117,16 @@ SCH_IO_DATABASE::CONNECT_STATUS SCH_IO_DATABASE::connectOnce()
         if( newConn->CacheTableInfo( tableIter.table, requiredColumns, optionalColumns ) )
             continue;
 
+        // A backend that timed out drops its connection, which must not be published as a working one
+        if( !newConn->IsConnected() )
+            return { newConn->GetLastFailure(), newConn->GetLastError() };
+
         std::optional<DATABASE_CONNECTION::TABLE_FAILURE> failed = newConn->GetTableFailure( tableIter.table );
 
-        // A connection without a table that was only locked or out of reach would keep it missing until a reload
-        if( failed && ( failed->failure == DB_FAILURE::FILE_IN_USE || failed->failure == DB_FAILURE::UNREACHABLE ) )
+        // A connection without a table that was only locked, out of reach or busy would keep it missing until a reload
+        if( failed
+            && ( failed->failure == DB_FAILURE::FILE_IN_USE || failed->failure == DB_FAILURE::UNREACHABLE
+                 || failed->failure == DB_FAILURE::TIMEOUT ) )
         {
             return { failed->failure,
                      wxString::Format( _( "Error reading database table %s: %s" ),

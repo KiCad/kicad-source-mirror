@@ -1312,10 +1312,7 @@ void DIALOG_DATABASE_LIB_SETTINGS::connect()
             [job]()
             {
                 job->started = true;
-                job->connected = job->conn->Connect();
-
-                if( job->connected )
-                    job->conn->GetTables( job->tables );
+                job->connected = job->conn->Connect() && job->conn->GetTables( job->tables );
 
                 // A callback still pending at exit is destroyed after the pool, so it must not own the job
                 if( wxTheApp )

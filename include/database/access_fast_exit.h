@@ -23,14 +23,15 @@
 #include <kicommon.h>
 
 /**
- * Records that a worker inside the Access engine was abandoned.  The flag is process wide and never cleared.
+ * Records that a worker inside the Access engine or an ODBC driver was abandoned.  The flag is process wide and
+ * never cleared.
  */
 KICOMMON_API void MarkAccessWorkerAbandoned();
 
 /**
- * Ends the process without the normal teardown when an Access engine worker was abandoned, since the Office
- * libraries it is still inside crash when they unload at exit.  Call it after the application's own shutdown and
- * only from the main thread.  Returns at once if no worker was abandoned.
+ * Ends the process without the normal teardown when a database worker was abandoned, since the Office libraries
+ * or the driver it is still inside can crash when they unload at exit.  Call it after the application's own
+ * shutdown and only from the main thread.  Returns at once if no worker was abandoned.
  *
  * The abandoned session's lock file entry stays behind, and ending the process can wait on redirector I/O.
  *
