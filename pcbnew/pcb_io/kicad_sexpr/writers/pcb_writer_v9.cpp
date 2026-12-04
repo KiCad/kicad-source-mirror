@@ -573,7 +573,8 @@ void PCB_WRITER_V9::format( const BOARD* aBoard ) const
     std::set<BOARD_ITEM*, BOARD_ITEM::ptr_cmp>  sorted_footprints( aBoard->Footprints().begin(),
                                                                    aBoard->Footprints().end() );
     std::set<BOARD_ITEM*, BOARD_ITEM::ptr_cmp>  sorted_drawings( aBoard->Drawings().begin(), aBoard->Drawings().end() );
-    std::set<PCB_TRACK*, PCB_TRACK::cmp_tracks> sorted_tracks( aBoard->Tracks().begin(), aBoard->Tracks().end() );
+    std::set<PCB_TRACK*, KICAD_FORMAT::LEGACY::TRACK_ORDER> sorted_tracks( aBoard->Tracks().begin(),
+                                                                           aBoard->Tracks().end() );
     std::set<BOARD_ITEM*, BOARD_ITEM::ptr_cmp>  sorted_zones( aBoard->Zones().begin(), aBoard->Zones().end() );
     std::set<BOARD_ITEM*, BOARD_ITEM::ptr_cmp>  sorted_groups( aBoard->Groups().begin(), aBoard->Groups().end() );
     std::set<BOARD_ITEM*, BOARD_ITEM::ptr_cmp>  sorted_generators( aBoard->Generators().begin(),

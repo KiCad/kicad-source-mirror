@@ -3220,8 +3220,12 @@ bool PCB_ARC::IsDegenerated( int aThreshold ) const
 
 bool PCB_TRACK::cmp_tracks::operator() ( const PCB_TRACK* a, const PCB_TRACK* b ) const
 {
-    if( a->GetNetCode() != b->GetNetCode() )
-        return a->GetNetCode() < b->GetNetCode();
+    // Files name nets and a load numbers them in order of appearance, so codes don't survive a save
+    if( a->GetNet() != b->GetNet() )
+    {
+        if( int cmp = a->GetNetname().Cmp( b->GetNetname() ) )
+            return cmp < 0;
+    }
 
     if( a->GetLayer() != b->GetLayer() )
         return a->GetLayer() < b->GetLayer();

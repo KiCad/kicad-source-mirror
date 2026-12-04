@@ -18,9 +18,11 @@
  */
 
 #include <filesystem>
+#include <fstream>
 
 #include <qa_utils/wx_utils/unit_test_utils.h>
 #include <boost/test/data/test_case.hpp>
+#include <qa_utils/file_utils.h>
 
 #include <pcbnew_utils/board_test_utils.h>
 #include <pcbnew_utils/board_file_utils.h>
@@ -79,4 +81,36 @@ BOOST_FIXTURE_TEST_CASE( HiddenFootprintTextKeepsUuid, SAVE_LOAD_TEST_FIXTURE )
 
     BOOST_REQUIRE( item && item->Type() == PCB_FIELD_T );
     BOOST_CHECK( static_cast<PCB_FIELD*>( item )->GetText() == wxS( "FP:R1206" ) );
+}
+
+
+static std::string readFile( const std::filesystem::path& aPath )
+{
+    std::ifstream file( aPath, std::ios::binary );
+    return std::string( std::istreambuf_iterator<char>( file ), std::istreambuf_iterator<char>() );
+}
+
+
+const std::vector<std::string> ResaveIsIdempotent_boards = { "issue5830" };
+
+
+// A board saved and loaded again must save to the same bytes
+BOOST_DATA_TEST_CASE( ResaveIsIdempotent, boost::unit_test::data::make( ResaveIsIdempotent_boards ), boardName )
+{
+    KI_TEST::SCOPED_TEMP_DIR    dir( wxS( "resave" ) );
+    const std::filesystem::path firstPath = dir.Path() / "first.kicad_pcb";
+    const std::filesystem::path secondPath = dir.Path() / "second.kicad_pcb";
+
+    std::unique_ptr<BOARD> board =
+            KI_TEST::ReadBoardFromFileOrStream( KI_TEST::GetPcbnewTestDataDir() + boardName + ".kicad_pcb" );
+
+    BOOST_REQUIRE( board );
+    KI_TEST::DumpBoardToFile( *board, firstPath );
+
+    std::unique_ptr<BOARD> reloaded = KI_TEST::ReadBoardFromFile( firstPath );
+
+    BOOST_REQUIRE( reloaded );
+    KI_TEST::DumpBoardToFile( *reloaded, secondPath );
+
+    BOOST_CHECK( readFile( firstPath ) == readFile( secondPath ) );
 }

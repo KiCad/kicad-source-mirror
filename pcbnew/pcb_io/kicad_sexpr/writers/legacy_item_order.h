@@ -13,6 +13,7 @@
 #include <geometry/shape_poly_set.h>
 #include <pcb_shape.h>
 #include <pcb_text.h>
+#include <pcb_track.h>
 
 namespace KICAD_FORMAT::LEGACY
 {
@@ -155,5 +156,28 @@ struct FP_DRAWING_ORDER
 /// KiCad 9 ordered only shapes by geometry. KiCad 10 also ordered text by position.
 using FP_DRAWING_ORDER_V9 = FP_DRAWING_ORDER<false>;
 using FP_DRAWING_ORDER_V10 = FP_DRAWING_ORDER<true>;
+
+
+/// KiCad 9 and 10 ordered tracks by net code. The current comparator uses the net name, which the
+/// file keeps, so the frozen writers need the code to reproduce their target's output.
+struct TRACK_ORDER
+{
+    bool operator()( const PCB_TRACK* aFirst, const PCB_TRACK* aSecond ) const
+    {
+        if( aFirst->GetNetCode() != aSecond->GetNetCode() )
+            return aFirst->GetNetCode() < aSecond->GetNetCode();
+
+        if( aFirst->GetLayer() != aSecond->GetLayer() )
+            return aFirst->GetLayer() < aSecond->GetLayer();
+
+        if( aFirst->Type() != aSecond->Type() )
+            return aFirst->Type() < aSecond->Type();
+
+        if( aFirst->m_Uuid != aSecond->m_Uuid )
+            return aFirst->m_Uuid < aSecond->m_Uuid;
+
+        return aFirst < aSecond;
+    }
+};
 
 } // namespace KICAD_FORMAT::LEGACY
