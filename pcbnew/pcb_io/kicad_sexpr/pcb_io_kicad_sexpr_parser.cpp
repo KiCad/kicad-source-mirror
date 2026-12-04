@@ -7627,6 +7627,9 @@ PAD* PCB_IO_KICAD_SEXPR_PARSER::parsePAD( FOOTPRINT* aParent )
         case T_net:
             foundNet = true;
 
+            // A netcode read from an earlier net field says nothing about this one
+            foundNetcode = false;
+
             token = NextTok();
 
             // Legacy files (pre-10.0) will have a netcode written before the netname.  This netcode

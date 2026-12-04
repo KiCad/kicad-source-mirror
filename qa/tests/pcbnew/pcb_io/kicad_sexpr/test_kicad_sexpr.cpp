@@ -1108,4 +1108,46 @@ BOOST_AUTO_TEST_CASE( LegacyModuleFileImports )
 }
 
 
+/**
+ * A pad that carries more than one (net ...) field must resolve each one on its own. The parser
+ * kept the "netcode resolved" flag from the first field, so an unknown netcode in a later field
+ * went to a board lookup that is not null checked, and that crashed.
+ *
+ * Regression test for https://gitlab.com/kicad/code/kicad/-/issues/25820
+ */
+BOOST_AUTO_TEST_CASE( Issue25820_PadRepeatedNetAssignment )
+{
+    const wxString input = R"((kicad_pcb (version 20241229) (generator "pcbnew")
+        (general (thickness 1.6))
+        (layers (0 "F.Cu" signal) (2 "B.Cu" signal))
+        (setup (pad_to_mask_clearance 0))
+        (net 0 "") (net 1 "known")
+        (footprint "net-test" (layer "F.Cu") (at 10 10)
+            (pad "1" smd rect (at 0 0) (size 1 1) (layers "F.Cu")
+                (net 1 "known") (net 99 "new"))
+            (pad "2" smd rect (at 2 0) (size 1 1) (layers "F.Cu")
+                (net 99 "new")))))";
+
+    std::unique_ptr<BOARD_ITEM> item;
+
+    BOOST_REQUIRE_NO_THROW( item.reset( kicadPlugin.Parse( input ) ) );
+
+    BOARD* board = dynamic_cast<BOARD*>( item.get() );
+
+    BOOST_REQUIRE( board );
+    BOOST_REQUIRE_EQUAL( board->Footprints().size(), 1u );
+
+    FOOTPRINT* footprint = board->Footprints().front();
+    PAD*       first = footprint->FindPadByNumber( wxS( "1" ) );
+    PAD*       second = footprint->FindPadByNumber( wxS( "2" ) );
+
+    BOOST_REQUIRE( first );
+    BOOST_REQUIRE( second );
+
+    // The last field wins, and it names the same net as the pad that declares it alone
+    BOOST_CHECK_EQUAL( first->GetNetname(), wxS( "new" ) );
+    BOOST_CHECK_EQUAL( first->GetNetCode(), second->GetNetCode() );
+}
+
+
 BOOST_AUTO_TEST_SUITE_END()
