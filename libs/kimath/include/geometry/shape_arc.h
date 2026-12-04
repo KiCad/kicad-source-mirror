@@ -177,6 +177,15 @@ public:
     }
 
     /**
+     * A nearly closed arc is measured as its full circle, which reaches past the arc's own
+     * bounding box. A caller that rejects by that box has to test every candidate instead.
+     *
+     * @param aClearance is the clearance the collision will be tested at.
+     * @return true if a collision at aClearance measures the full circle.
+     */
+    bool CollisionUsesFullCircle( int aClearance ) const;
+
+    /**
      * Find intersection points between this arc and aSeg, treating aSeg as an infinite line.
      * Ignores arc width.
      *

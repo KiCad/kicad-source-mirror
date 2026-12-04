@@ -1012,14 +1012,13 @@ static inline bool Collide( const SHAPE_ARC& aA, const SHAPE_LINE_CHAIN_BASE& aB
     else
     {
         const BOX2I arc_bbox = aA.BBox( aClearance );
-        const bool near_full_circle = ( aA.GetP0() - aA.GetP1() ).SquaredEuclideanNorm() < SEG::Square( aClearance )
-                                      && aA.GetCentralAngle().AsDegrees() > 180.0;
+        const bool  near_full_circle = aA.CollisionUsesFullCircle( aClearance );
 
         for( size_t i = 0; i < aB.GetSegmentCount(); i++ )
         {
             const SEG segment = aB.GetSegment( i );
 
-            // SHAPE_ARC::Collide( SEG ) uses the full circle for near-full arcs
+            // The full circle reaches past the box, so nothing can be rejected by it
             if( !near_full_circle
                 && ( std::max( segment.A.x, segment.B.x ) < arc_bbox.GetLeft()
                      || std::min( segment.A.x, segment.B.x ) > arc_bbox.GetRight()

@@ -254,6 +254,14 @@ bool SHAPE_ARC::IsEffectiveLine() const
 }
 
 
+bool SHAPE_ARC::CollisionUsesFullCircle( int aClearance ) const
+{
+    // A stroked arc is measured against its stroke, and the circle only knows the centerline
+    return m_width == 0 && GetCentralAngle().AsDegrees() > 180.0
+           && ( m_start - m_end ).SquaredEuclideanNorm() < SEG::Square( aClearance );
+}
+
+
 // Report the closest colliding candidate, not just the last one that collided
 static bool collideClosestCandidate( const SHAPE_ARC& aArc, const std::vector<VECTOR2I>& aCandidates, int aClearance,
                                      int* aActual, VECTOR2I* aLocation )
@@ -323,12 +331,8 @@ bool SHAPE_ARC::Collide( const SEG& aSeg, int aClearance, int* aActual, VECTOR2I
     }
 
     SHAPE_CIRCLE circle( center, radius );
-    ecoord   clearance_sq = SEG::Square( aClearance );
 
-    // Circle or at least an arc with less space remaining than the clearance. Zero width only,
-    // because the circle measures the centerline
-    if( m_width == 0 && GetCentralAngle().AsDegrees() > 180.0
-        && ( m_start - m_end ).SquaredEuclideanNorm() < clearance_sq )
+    if( CollisionUsesFullCircle( aClearance ) )
     {
         ecoord   a_dist_sq = ( aSeg.A - center ).SquaredEuclideanNorm();
         ecoord   b_dist_sq = ( aSeg.B - center ).SquaredEuclideanNorm();
