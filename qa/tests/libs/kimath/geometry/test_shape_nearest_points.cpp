@@ -374,6 +374,21 @@ BOOST_AUTO_TEST_CASE( NearestPoints_ArcToRect )
 
 }
 
+BOOST_AUTO_TEST_CASE( NearestPoints_ArcToRect_InsideStroke )
+{
+    SHAPE_ARC  arc( VECTOR2I( -250, 0 ), VECTOR2I( 0, 250 ), VECTOR2I( 250, 0 ), 200 );
+    SHAPE_RECT rect( VECTOR2I( -10, 190 ), VECTOR2I( 10, 210 ) );
+
+    VECTOR2I ptA, ptB;
+    int64_t  distSq;
+    bool     result = arc.NearestPoints( rect, ptA, ptB, distSq );
+
+    BOOST_CHECK( result );
+    // Inside the stroke the points meet instead of passing each other
+    BOOST_CHECK_EQUAL( distSq, 0 );
+    BOOST_CHECK_MESSAGE( ptA == ptB, "Expected: " << ptB << " Actual: " << ptA );
+}
+
 BOOST_AUTO_TEST_CASE( NearestPoints_ArcToSegment )
 {
     SHAPE_ARC arc( VECTOR2I( 0, 0 ), VECTOR2I( 0, 10 ), VECTOR2I( 0, 20 ), 0 );  // Semicircle

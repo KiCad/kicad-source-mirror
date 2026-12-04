@@ -26,6 +26,7 @@
 #include <geometry/shape_arc.h>
 #include <geometry/shape_circle.h>
 #include <geometry/shape_line_chain.h>
+#include <geometry/shape_rect.h>
 #include <geometry/shape_segment.h>
 #include <geometry/shape_simple.h>
 #include <trigo.h>
@@ -1755,6 +1756,46 @@ BOOST_AUTO_TEST_CASE( GetClearanceBeyondCutoff )
     const SHAPE_SEGMENT b( VECTOR2I( 1500000000, 0 ), VECTOR2I( 1500000000, 0 ) );
 
     BOOST_CHECK_EQUAL( a.GetClearance( &b ), std::numeric_limits<int>::max() );
+}
+
+
+// A rectangle that swallows the arc collides, however far away its outline is
+BOOST_AUTO_TEST_CASE( CollideArcInsideSolidRectangle )
+{
+    SHAPE_RECT      rect( VECTOR2I( -1000000, -1000000 ), 2000000, 2000000 );
+    const SHAPE_ARC arc( VECTOR2I( -250000, 0 ), VECTOR2I( 0, 250000 ), VECTOR2I( 250000, 0 ), 200000 );
+
+    int      actual = -1;
+    VECTOR2I location;
+
+    BOOST_REQUIRE( arc.SHAPE::Collide( &rect, 200000, &actual, &location ) );
+    BOOST_CHECK_EQUAL( actual, 0 );
+    BOOST_CHECK( rect.SHAPE::Collide( &arc, 200000 ) );
+
+    // The pushout has to clear the whole arc
+    VECTOR2I mtv;
+    BOOST_REQUIRE( arc.SHAPE::Collide( &rect, 200000, &mtv ) );
+    rect.Move( mtv );
+    BOOST_CHECK( !arc.SHAPE::Collide( &rect, 200000 ) );
+}
+
+
+// A rectangle buried in the arc's stroke overlaps it, even where the centerline misses
+BOOST_AUTO_TEST_CASE( CollideRectangleInsideArcStroke )
+{
+    const SHAPE_ARC arc( VECTOR2I( -250000, 0 ), VECTOR2I( 0, 250000 ), VECTOR2I( 250000, 0 ), 200000 );
+
+    // Stroke runs from radius 150000 to radius 350000, so both rectangles sit inside it
+    for( int radius : { 200000, 300000 } )
+    {
+        const SHAPE_RECT rect( VECTOR2I( -10000, radius - 10000 ), VECTOR2I( 10000, radius + 10000 ) );
+
+        int actual = -1;
+
+        BOOST_REQUIRE( arc.SHAPE::Collide( &rect, 0, &actual ) );
+        BOOST_CHECK_EQUAL( actual, 0 );
+        BOOST_CHECK( rect.SHAPE::Collide( &arc, 0 ) );
+    }
 }
 
 BOOST_AUTO_TEST_SUITE_END()

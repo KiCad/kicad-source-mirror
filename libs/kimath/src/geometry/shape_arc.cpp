@@ -644,14 +644,18 @@ bool SHAPE_ARC::NearestPoints( const SEG& aSeg, VECTOR2I& aPtA, VECTOR2I& aPtB,
         }
     }
 
-    // Adjust point A by half the arc width towards point B
-    VECTOR2I dir = ( aPtB - aPtA ).Resize( GetWidth() / 2 );
-    aPtA += dir;
-
+    // A point inside the stroke touches the arc, so do not push point A past it
     if( aDistSq < SEG::Square( GetWidth() / 2 ) )
+    {
+        aPtA = aPtB;
         aDistSq = 0;
+    }
     else
+    {
+        // Adjust point A by half the arc width towards point B
+        aPtA += ( aPtB - aPtA ).Resize( GetWidth() / 2 );
         aDistSq = aPtA.SquaredDistance( aPtB );
+    }
 
     return true;
 }

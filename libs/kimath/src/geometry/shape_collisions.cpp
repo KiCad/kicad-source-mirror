@@ -922,6 +922,21 @@ static inline bool Collide( const SHAPE_ARC& aA, const SHAPE_LINE_CHAIN& aB, int
 }
 
 
+static inline VECTOR2I shortestEscape( const BOX2I& aMoving, const BOX2I& aFixed )
+{
+    const VECTOR2I escapes[] = { VECTOR2I( aFixed.GetRight() - aMoving.GetLeft(), 0 ),
+                                 VECTOR2I( aFixed.GetLeft() - aMoving.GetRight(), 0 ),
+                                 VECTOR2I( 0, aFixed.GetBottom() - aMoving.GetTop() ),
+                                 VECTOR2I( 0, aFixed.GetTop() - aMoving.GetBottom() ) };
+
+    return *std::min_element( std::begin( escapes ), std::end( escapes ),
+                              []( const VECTOR2I& aLhs, const VECTOR2I& aRhs )
+                              {
+                                  return aLhs.SquaredEuclideanNorm() < aRhs.SquaredEuclideanNorm();
+                              } );
+}
+
+
 static inline bool Collide( const SHAPE_ARC& aA, const SHAPE_RECT& aB, int aClearance,
                             int* aActual, VECTOR2I* aLocation, VECTOR2I* aMTV )
 {
@@ -937,6 +952,21 @@ static inline bool Collide( const SHAPE_ARC& aA, const SHAPE_RECT& aB, int aClea
             *aMTV = - *aMTV;
 
         return retval;
+    }
+
+    // The distance below is measured to the outline, which a contained arc never reaches
+    if( aB.BBox().Contains( aA.GetP0() ) )
+    {
+        if( aActual )
+            *aActual = 0;
+
+        if( aLocation )
+            *aLocation = aA.GetP0();
+
+        if( aMTV )
+            *aMTV = shortestEscape( aB.BBox(), aA.BBox( aClearance + 3 ) );
+
+        return true;
     }
 
     VECTOR2I ptA, ptB;
