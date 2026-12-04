@@ -113,6 +113,34 @@ static void transformPolyVertices( SHAPE_POLY_SET& aPoly, const TRANSFORM_TRS& a
 }
 
 
+static bool samePolyShape( const SHAPE_POLY_SET& aFirst, const SHAPE_POLY_SET& aSecond )
+{
+    if( aFirst.OutlineCount() != aSecond.OutlineCount() )
+        return false;
+
+    for( int ii = 0; ii < aFirst.OutlineCount(); ++ii )
+    {
+        const SHAPE_POLY_SET::POLYGON& first = aFirst.CPolygon( ii );
+        const SHAPE_POLY_SET::POLYGON& second = aSecond.CPolygon( ii );
+
+        if( first.size() != second.size() )
+            return false;
+
+        for( size_t jj = 0; jj < first.size(); ++jj )
+        {
+            // Points alone miss a flattened arc, whose sampled vertices stay put
+            if( first[jj].IsClosed() != second[jj].IsClosed() || first[jj] != second[jj]
+                || first[jj].CShapes() != second[jj].CShapes() || first[jj].CArcs() != second[jj].CArcs() )
+            {
+                return false;
+            }
+        }
+    }
+
+    return true;
+}
+
+
 namespace
 {
 struct BOARD_ELLIPSE
@@ -1394,6 +1422,20 @@ SHAPE_POLY_SET PCB_SHAPE::GetLibraryPolyShape() const
     }
 
     return poly;
+}
+
+
+bool PCB_SHAPE::LibraryPolyMatchesBoard() const
+{
+    const FOOTPRINT* fp = transformFp();
+
+    if( !fp )
+        return false;
+
+    SHAPE_POLY_SET rebaked = m_libPoly;
+
+    transformPolyVertices( rebaked, fp->GetTransform(), false );
+    return samePolyShape( rebaked, GetPolyShape() );
 }
 
 

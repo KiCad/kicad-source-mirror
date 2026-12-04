@@ -27,7 +27,9 @@
 #include <pcbnew_utils/board_test_utils.h>
 #include <pcbnew_utils/board_file_utils.h>
 #include <board.h>
+#include <footprint.h>
 #include <pcb_field.h>
+#include <pcb_shape.h>
 #include <settings/settings_manager.h>
 
 
@@ -91,7 +93,7 @@ static std::string readFile( const std::filesystem::path& aPath )
 }
 
 
-const std::vector<std::string> ResaveIsIdempotent_boards = { "issue5830" };
+const std::vector<std::string> ResaveIsIdempotent_boards = { "issue5830", "issue22475/issue22475" };
 
 
 // A board saved and loaded again must save to the same bytes
@@ -113,4 +115,71 @@ BOOST_DATA_TEST_CASE( ResaveIsIdempotent, boost::unit_test::data::make( ResaveIs
     KI_TEST::DumpBoardToFile( *reloaded, secondPath );
 
     BOOST_CHECK( readFile( firstPath ) == readFile( secondPath ) );
+}
+
+
+// The point editor rewrites every vertex, which flattens arcs without moving a point
+BOOST_AUTO_TEST_CASE( ResaveKeepsFlattenedPolyArcs )
+{
+    KI_TEST::SCOPED_TEMP_DIR    dir( wxS( "resave" ) );
+    const std::filesystem::path path = dir.Path() / "flattened.kicad_pcb";
+
+    std::unique_ptr<BOARD> board =
+            KI_TEST::ReadBoardFromFileOrStream( KI_TEST::GetPcbnewTestDataDir() + "issue23053/issue23053.kicad_pcb" );
+
+    BOOST_REQUIRE( board );
+
+    PCB_SHAPE* arcPoly = nullptr;
+
+    for( FOOTPRINT* fp : board->Footprints() )
+    {
+        for( BOARD_ITEM* item : fp->GraphicalItems() )
+        {
+            PCB_SHAPE* shape = dynamic_cast<PCB_SHAPE*>( item );
+
+            if( !arcPoly && shape && shape->GetShape() == SHAPE_T::POLY && shape->GetPolyShape().ArcCount() )
+                arcPoly = shape;
+        }
+    }
+
+    BOOST_REQUIRE( arcPoly );
+
+    SHAPE_POLY_SET& poly = arcPoly->GetPolyShape();
+
+    for( int ii = 0; ii < poly.TotalVertices(); ++ii )
+        poly.SetVertex( ii, poly.CVertex( ii ) );
+
+    BOOST_REQUIRE_EQUAL( poly.ArcCount(), 0 );
+
+    KI_TEST::DumpBoardToFile( *board, path );
+
+    std::unique_ptr<BOARD> reloaded = KI_TEST::ReadBoardFromFile( path );
+
+    BOOST_REQUIRE( reloaded );
+
+    PCB_SHAPE* saved = dynamic_cast<PCB_SHAPE*>( reloaded->ResolveItem( arcPoly->m_Uuid, true ) );
+
+    BOOST_REQUIRE( saved );
+    BOOST_CHECK_EQUAL( saved->GetPolyShape().ArcCount(), 0 );
+}
+
+
+// Boards saved before the loaded points were kept lack the closing vertex the library still has
+BOOST_AUTO_TEST_CASE( SavedPolyMatchesLibraryWithoutClosingVertex )
+{
+    std::unique_ptr<BOARD> board = KI_TEST::RequireBoardFromPcbnewQAData( "component_classes.kicad_pcb" );
+    PCB_SHAPE*             triangle =
+            dynamic_cast<PCB_SHAPE*>( board->ResolveItem( KIID( "f410c44d-8f16-44fd-a119-76d6c2be81cc" ), true ) );
+
+    BOOST_REQUIRE( triangle && triangle->GetParentFootprint() );
+    BOOST_REQUIRE_EQUAL( triangle->GetLibPoly().TotalVertices(), 4 );
+
+    FOOTPRINT*                 placed = triangle->GetParentFootprint();
+    std::unique_ptr<FOOTPRINT> library( static_cast<FOOTPRINT*>( placed->Duplicate( false ) ) );
+
+    // Resyncing from the board polygon gives the points the old writer saved
+    triangle->SetPolyShape( SHAPE_POLY_SET( triangle->GetPolyShape() ) );
+
+    BOOST_REQUIRE_EQUAL( triangle->GetLibPoly().TotalVertices(), 3 );
+    BOOST_CHECK( !placed->FootprintNeedsUpdate( library.get(), BOARD_ITEM::COMPARE_FLAGS::DRC ) );
 }

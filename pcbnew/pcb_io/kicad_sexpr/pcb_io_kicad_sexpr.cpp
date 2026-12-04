@@ -1243,11 +1243,13 @@ void PCB_IO_KICAD_SEXPR::format( const PCB_SHAPE* aShape ) const
     case SHAPE_T::POLY:
         if( aShape->IsPolyShapeValid() )
         {
-            const SHAPE_POLY_SET& poly = aShape->GetPolyShape();
-            const SHAPE_LINE_CHAIN& outline = poly.Outline( 0 );
-
             m_out->Print( "(%s_poly", prefix.c_str() );
-            formatPolyPts( outline, parentFP );
+
+            // Inverting the transform rounds each vertex and drifts on every save
+            if( aShape->LibraryPolyMatchesBoard() )
+                formatPolyPts( aShape->GetLibPoly().COutline( 0 ) );
+            else
+                formatPolyPts( aShape->GetPolyShape().COutline( 0 ), parentFP );
         }
         else
         {
