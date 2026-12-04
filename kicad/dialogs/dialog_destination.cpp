@@ -21,35 +21,28 @@
 #include "dialog_destination.h"
 #include "dialog_copyfiles_job_settings.h"
 #include <wx/aui/auibook.h>
+#include <wx/filedlg.h>
+#include <wx/menu.h>
 #include <jobs/jobset.h>
 #include <jobs/job_registry.h>
-#include <wx/checkbox.h>
-#include <wx/menu.h>
 #include <bitmaps.h>
 #include <jobs/jobs_output_archive.h>
 #include <kicad_manager_frame.h>
 #include <vector>
-
-#include <wx/dirdlg.h>
-#include <wx/filedlg.h>
 #include <kiplatform/ui.h>
 #include <wildcards_and_files_ext.h>
 #include <widgets/std_bitmap_button.h>
 #include <widgets/wx_grid.h>
 #include <widgets/grid_text_button_helpers.h>
 #include <widgets/filedlg_hook_relative_path.h>
+#include <widgets/wx_dirpickerctrl.h>
 #include <confirm.h>
 #include <env_paths.h>
 #include <common.h>
 #include <pgm_base.h>
 
 
-extern KICOMMON_API
-std::map<JOBSET_DESTINATION_T, JOBSET_DESTINATION_T_INFO> JobsetDestinationTypeInfos;
-
-
-DIALOG_DESTINATION::DIALOG_DESTINATION( wxWindow* aParent, JOBSET* aJobsFile,
-                                        JOBSET_DESTINATION* aDestination ) :
+DIALOG_DESTINATION::DIALOG_DESTINATION( wxWindow* aParent, JOBSET* aJobsFile, JOBSET_DESTINATION* aDestination ) :
         DIALOG_DESTINATION_BASE( aParent ),
         m_jobsFile( aJobsFile ),
         m_destination( aDestination )
@@ -57,8 +50,7 @@ DIALOG_DESTINATION::DIALOG_DESTINATION( wxWindow* aParent, JOBSET* aJobsFile,
     // prevent someone from failing to add the type info in the future
     wxASSERT( JobsetDestinationTypeInfos.contains( m_destination->m_type ) );
 
-    SetTitle( wxString::Format( _( "%s Destination" ),
-                                m_destination->m_outputHandler->GetDefaultDescription() ) );
+    SetTitle( wxString::Format( _( "%s Destination" ), m_destination->m_outputHandler->GetDefaultDescription() ) );
 
     if( m_destination->m_type != JOBSET_DESTINATION_T::ARCHIVE )
     {
@@ -66,27 +58,59 @@ DIALOG_DESTINATION::DIALOG_DESTINATION( wxWindow* aParent, JOBSET* aJobsFile,
         m_choiceArchiveformat->Hide();
     }
 
-    m_buttonOutputPath->SetBitmap( KiBitmapBundle( BITMAPS::small_folder ) );
+    if( JobsetDestinationTypeInfos[m_destination->m_type].outputPathIsFolder )
+    {
+        m_outputPath->SetupPathHandlers(
+                [&]( const wxString& aRawPath )
+                {
+                    wxString current = ExpandTextVars( m_textCtrlOutputPath->GetValue(), &Prj(), INTERNAL );
+                    current = ExpandEnvVarSubstitutions( current, &Prj() );
+
+                    wxFileName fn;
+                    fn.AssignDir( current );
+                    fn.Normalize( FN_NORMALIZE_FLAGS, Prj().GetProjectPath() );
+                    return fn.GetFullPath();
+                },
+                [&]( const wxString& aRawPath )
+                {
+                    wxString projectPath = Prj().GetProjectPath();
+                    wxString absPath = wxFileName::DirName( aRawPath ).GetFullPath();
+                    wxString shortPath = NormalizePathForProject( absPath, &Pgm().GetLocalEnvVariables(), projectPath,
+                                                                  false );
+                    wxString parentPath = MakeRelativePath( absPath, projectPath );
+
+                    // Ask before leaving the project with ".."
+                    if( shortPath == absPath && parentPath != absPath
+                        && IsOK( this, wxString::Format( _( "Do you want to use a path relative to\n'%s'?" ),
+                                                         projectPath ) ) )
+                    {
+                        return parentPath;
+                    }
+
+                    return shortPath;
+                } );
+
+        m_textCtrlOutputPath->Hide();
+        m_buttonOutputPath->Hide();
+    }
+    else
+    {
+        m_buttonOutputPath->SetBitmap( KiBitmapBundle( BITMAPS::small_folder ) );
+        m_outputPath->Hide();
+    }
 
     m_buttonDeselectAll->Connect( wxEVT_COMMAND_BUTTON_CLICKED,
-                                  wxCommandEventHandler( DIALOG_DESTINATION::onDeselectAllClicked ),
-                                  NULL, this );
+                                  wxCommandEventHandler( DIALOG_DESTINATION::onDeselectAllClicked ), nullptr, this );
 
     m_includeJobs->Connect( wxEVT_CHECKLISTBOX,
-                           wxCommandEventHandler( DIALOG_DESTINATION::onIncludeJobsCheck ),
-                           NULL, this );
+                           wxCommandEventHandler( DIALOG_DESTINATION::onIncludeJobsCheck ), nullptr, this );
 
     SetupStandardButtons();
 }
 
 
-void DIALOG_DESTINATION::onOutputPathBrowseClicked(wxCommandEvent& event)
+void DIALOG_DESTINATION::onOutputPathBrowseClicked( wxCommandEvent& event )
 {
-    bool isFolder = false;
-    wxString fileWildcard = "";
-    isFolder = JobsetDestinationTypeInfos[m_destination->m_type].outputPathIsFolder;
-    fileWildcard = JobsetDestinationTypeInfos[m_destination->m_type].fileWildcard;
-
     // The GUI runs jobs from the project directory, so that is where relative paths resolve
     wxString projectPath = Prj().GetProjectPath();
 
@@ -94,80 +118,45 @@ void DIALOG_DESTINATION::onOutputPathBrowseClicked(wxCommandEvent& event)
     wxString current = ExpandTextVars( m_textCtrlOutputPath->GetValue(), &Prj(), INTERNAL );
     current = ExpandEnvVarSubstitutions( current, &Prj() );
 
-    if( isFolder )
+    wxFileName fname( current );
+    fname.MakeAbsolute( projectPath );
+
+    FILEDLG_HOOK_RELATIVE_PATH customize( RELATIVE_PATH_CONTEXT::JOBSET_DESTINATION );
+    wxFileDialog dlg( this, _( "Select output path" ), fname.GetPath(), fname.GetFullName(),
+                      JobsetDestinationTypeInfos[m_destination->m_type].fileWildcard,
+                      wxFD_OVERWRITE_PROMPT | wxFD_SAVE );
+
+    if( !projectPath.IsEmpty() )
+        dlg.SetCustomizeHook( customize );
+
+    KIPLATFORM::UI::AllowNetworkFileSystems( &dlg );
+
+    if( dlg.ShowModal() != wxID_OK )
+        return;
+
+    wxString path = dlg.GetPath();
+
+    if( m_destination->m_type == JOBSET_DESTINATION_T::ARCHIVE )
     {
-        wxFileName fn;
-        fn.AssignDir( current );
-        fn.Normalize( FN_NORMALIZE_FLAGS, projectPath );
-        wxString currPath = fn.GetFullPath();
+        wxFileName fn( path );
 
-#ifdef __WXMAC__
-        wxDirDialog dirDialog( this, _( "Select Output Folder" ), currPath, wxDD_DEFAULT_STYLE );
-#else
-        wxDirDialog dirDialog( this, _( "Select Output Directory" ), currPath, wxDD_DEFAULT_STYLE );
-#endif
+        if( fn.GetExt().IsEmpty() )
+            fn.SetExt( FILEEXT::ArchiveFileExtension );
 
-        if( dirDialog.ShowModal() != wxID_OK )
-            return;
-
-        wxString path = wxFileName::DirName( dirDialog.GetPath() ).GetFullPath();
-        wxString shortPath = NormalizePathForProject( path, &Pgm().GetLocalEnvVariables(), projectPath, false );
-        wxString parentPath = MakeRelativePath( path, projectPath );
-
-        // wxDirDialog cannot host a customize hook, so ask before leaving the project with ".."
-        if( shortPath == path && parentPath != path
-            && IsOK( this, wxString::Format( _( "Do you want to use a path relative to\n'%s'?" ), projectPath ) ) )
-        {
-            shortPath = parentPath;
-        }
-
-        m_textCtrlOutputPath->SetValue( shortPath );
-    }
-    else
-    {
-        wxFileName fname( current );
-        fname.MakeAbsolute( projectPath );
-
-        FILEDLG_HOOK_RELATIVE_PATH customize( RELATIVE_PATH_CONTEXT::JOBSET_DESTINATION );
-        wxFileDialog dlg( this, _( "Select output path" ), fname.GetPath(), fname.GetFullName(),
-                          fileWildcard,
-                          wxFD_OVERWRITE_PROMPT | wxFD_SAVE );
-
-        if( !projectPath.IsEmpty() )
-            dlg.SetCustomizeHook( customize );
-
-        KIPLATFORM::UI::AllowNetworkFileSystems( &dlg );
-
-        if( dlg.ShowModal() != wxID_OK )
-            return;
-
-        wxString path = dlg.GetPath();
-
-        if( m_destination->m_type == JOBSET_DESTINATION_T::ARCHIVE )
-        {
-            wxFileName fn( path );
-
-            if( fn.GetExt().IsEmpty() )
-                fn.SetExt( FILEEXT::ArchiveFileExtension );
-
-            path = fn.GetFullPath();
-        }
-
-        path = NormalizePathForProject( path, &Pgm().GetLocalEnvVariables(), projectPath,
-                                        !projectPath.IsEmpty() && customize.GetUseRelativePath() );
-
-        m_textCtrlOutputPath->SetValue( path );
+        path = fn.GetFullPath();
     }
 
+    path = NormalizePathForProject( path, &Pgm().GetLocalEnvVariables(), projectPath,
+                                    !projectPath.IsEmpty() && customize.GetUseRelativePath() );
+
+    m_textCtrlOutputPath->SetValue( path );
 }
 
 
 void DIALOG_DESTINATION::onDeselectAllClicked(wxCommandEvent& event)
 {
     for( size_t idx = 0; idx < m_includeJobs->GetCount(); ++idx )
-    {
         m_includeJobs->Check( idx, false );
-    }
 
     event.Skip();
 }
@@ -183,9 +172,7 @@ void DIALOG_DESTINATION::onIncludeJobsCheck(wxCommandEvent& event)
     m_includeJobs->GetSelections( currentSelections );
 
     for( size_t i = 0; i < currentSelections.GetCount(); i++ )
-    {
         m_includeJobs->Check( currentSelections[i], newCheckedState );
-    }
 
     event.Skip();
 }
@@ -193,7 +180,10 @@ void DIALOG_DESTINATION::onIncludeJobsCheck(wxCommandEvent& event)
 
 bool DIALOG_DESTINATION::TransferDataFromWindow()
 {
-    wxString outputPath = m_textCtrlOutputPath->GetValue().Trim().Trim( false );
+    wxString outputPath = m_textCtrlOutputPath->IsShown() ? m_textCtrlOutputPath->GetValue()
+                                                          : m_outputPath->GetPath();
+
+    outputPath.Trim().Trim( false );
 
     if( outputPath.IsEmpty() )
     {
@@ -220,8 +210,7 @@ bool DIALOG_DESTINATION::TransferDataFromWindow()
 
     if( m_destination->m_type == JOBSET_DESTINATION_T::ARCHIVE )
     {
-        JOBS_OUTPUT_ARCHIVE* archive =
-                static_cast<JOBS_OUTPUT_ARCHIVE*>( m_destination->m_outputHandler.get() );
+        JOBS_OUTPUT_ARCHIVE* archive = static_cast<JOBS_OUTPUT_ARCHIVE*>( m_destination->m_outputHandler.get() );
 
         archive->SetFormat( JOBS_OUTPUT_ARCHIVE::FORMAT::ZIP );
     }
@@ -235,7 +224,11 @@ bool DIALOG_DESTINATION::TransferDataFromWindow()
 bool DIALOG_DESTINATION::TransferDataToWindow()
 {
     m_textCtrlDescription->SetValue( m_destination->GetDescription() );
-    m_textCtrlOutputPath->SetValue( m_destination->m_outputHandler->GetOutputPath() );
+
+    if( m_textCtrlOutputPath->IsShown() )
+        m_textCtrlOutputPath->SetValue( m_destination->m_outputHandler->GetOutputPath() );
+    else
+        m_outputPath->SetPath( m_destination->m_outputHandler->GetOutputPath() );
 
     wxArrayString    arrayStr;
     std::vector<int> selectedList;

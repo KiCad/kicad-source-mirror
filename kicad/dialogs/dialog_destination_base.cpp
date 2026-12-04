@@ -6,6 +6,7 @@
 ///////////////////////////////////////////////////////////////////////////
 
 #include "widgets/std_bitmap_button.h"
+#include "widgets/wx_dirpickerctrl.h"
 
 #include "dialog_destination_base.h"
 
@@ -58,6 +59,9 @@ DIALOG_DESTINATION_BASE::DIALOG_DESTINATION_BASE( wxWindow* parent, wxWindowID i
 	m_buttonOutputPath = new STD_BITMAP_BUTTON( this, wxID_ANY, wxNullBitmap, wxDefaultPosition, wxDefaultSize, wxBU_AUTODRAW|0 );
 	bSizer16->Add( m_buttonOutputPath, 0, wxALIGN_CENTER_VERTICAL, 5 );
 
+	m_outputPath = new WX_DIRPICKERCTRL( this, wxID_ANY, wxEmptyString, _("Select a folder"), wxDefaultPosition, wxDefaultSize, wxDIRP_SMALL|wxDIRP_USE_TEXTCTRL );
+	bSizer16->Add( m_outputPath, 1, wxALIGN_CENTER_VERTICAL, 5 );
+
 
 	fgSizer1->Add( bSizer16, 1, wxEXPAND|wxALIGN_CENTER_VERTICAL, 5 );
 
@@ -75,7 +79,7 @@ DIALOG_DESTINATION_BASE::DIALOG_DESTINATION_BASE( wxWindow* parent, wxWindowID i
 	bSizer3->Add( m_includeJobs, 1, wxEXPAND, 5 );
 
 	m_buttonDeselectAll = new wxButton( this, wxID_ANY, _("Deselect All"), wxDefaultPosition, wxDefaultSize, 0 );
-	bSizer3->Add( m_buttonDeselectAll, 0, wxALL, 5 );
+	bSizer3->Add( m_buttonDeselectAll, 0, wxTOP|wxBOTTOM|wxRIGHT, 5 );
 
 
 	fgSizer1->Add( bSizer3, 1, wxEXPAND, 5 );

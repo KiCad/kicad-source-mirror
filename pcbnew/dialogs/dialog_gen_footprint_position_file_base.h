@@ -10,7 +10,7 @@
 #include <wx/artprov.h>
 #include <wx/xrc/xmlres.h>
 #include <wx/intl.h>
-class STD_BITMAP_BUTTON;
+class WX_DIRPICKERCTRL;
 class WX_HTML_REPORT_PANEL;
 
 #include "dialog_shim.h"
@@ -21,15 +21,11 @@ class WX_HTML_REPORT_PANEL;
 #include <wx/colour.h>
 #include <wx/settings.h>
 #include <wx/choice.h>
-#include <wx/textctrl.h>
-#include <wx/bmpbuttn.h>
-#include <wx/bitmap.h>
-#include <wx/image.h>
-#include <wx/icon.h>
-#include <wx/button.h>
+#include <wx/filepicker.h>
 #include <wx/sizer.h>
 #include <wx/checkbox.h>
 #include <wx/panel.h>
+#include <wx/button.h>
 #include <wx/dialog.h>
 
 ///////////////////////////////////////////////////////////////////////////
@@ -46,8 +42,7 @@ class DIALOG_GEN_FOOTPRINT_POSITION_BASE : public DIALOG_SHIM
 		wxStaticText* m_variantLabel;
 		wxChoice* m_variantChoiceCtrl;
 		wxStaticText* m_staticTextDir;
-		wxTextCtrl* m_outputDirectoryName;
-		STD_BITMAP_BUTTON* m_browseButton;
+		WX_DIRPICKERCTRL* m_outputPath;
 		wxStaticText* m_formatLabel;
 		wxChoice* m_formatCtrl;
 		wxStaticText* m_unitsLabel;
@@ -66,7 +61,6 @@ class DIALOG_GEN_FOOTPRINT_POSITION_BASE : public DIALOG_SHIM
 		wxButton* m_sdbSizerCancel;
 
 		// Virtual event handlers, override them in your derived class
-		virtual void onOutputDirectoryBrowseClicked( wxCommandEvent& event ) { event.Skip(); }
 		virtual void onUpdateUIFileOpt( wxUpdateUIEvent& event ) { event.Skip(); }
 		virtual void onUpdateUIUnits( wxUpdateUIEvent& event ) { event.Skip(); }
 		virtual void onUpdateUIOnlySMD( wxUpdateUIEvent& event ) { event.Skip(); }

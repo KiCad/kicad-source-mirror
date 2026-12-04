@@ -31,14 +31,13 @@
 #include <confirm.h>
 #include <pcb_edit_frame.h>
 #include <project/project_file.h>
-#include <bitmaps.h>
 #include <reporter.h>
 #include <tools/board_editor_control.h>
 #include <wildcards_and_files_ext.h>
 #include <kiface_base.h>
 #include <string_utils.h>
 #include <widgets/wx_html_report_panel.h>
-#include <widgets/std_bitmap_button.h>
+#include <widgets/wx_dirpickerctrl.h>
 #include <exporters/place_file_exporter.h>
 #include "gerber_placefile_writer.h"
 #include <jobs/job_export_pcb_pos.h>
@@ -52,7 +51,18 @@ DIALOG_GEN_FOOTPRINT_POSITION::DIALOG_GEN_FOOTPRINT_POSITION( PCB_EDIT_FRAME* aE
     m_messagesPanel->SetFileName( Prj().GetProjectPath() + wxT( "report.txt" ) );
     m_messagesPanel->MsgPanelSetMinSize( wxSize( -1, 160 ) );
 
-    m_browseButton->SetBitmap( KiBitmapBundle( BITMAPS::small_folder ) );
+    m_outputPath->SetupPathHandlers(
+            [&]( const wxString& aRawPath )
+            {
+                std::function<bool( wxString* )> textResolver =
+                        [&]( wxString* token ) -> bool
+                        {
+                            return m_editFrame->GetBoard()->ResolveTextVar( token, 0 );
+                        };
+
+                return ExpandPathVariables( aRawPath, &Prj(), &textResolver );
+            },
+            Prj().GetProjectPath() );
 
     m_variantChoiceCtrl->Append( m_editFrame->GetBoard()->GetVariantNamesForUI() );
 
@@ -93,7 +103,7 @@ DIALOG_GEN_FOOTPRINT_POSITION::DIALOG_GEN_FOOTPRINT_POSITION( JOB_EXPORT_PCB_POS
 {
     SetTitle( m_job->GetSettingsDialogTitle() );
 
-    m_browseButton->Hide();
+    m_outputPath->HideBrowseButton();
     m_units = m_job->m_units == JOB_EXPORT_PCB_POS::UNITS::INCH ? EDA_UNITS::INCH : EDA_UNITS::MM;
     m_staticTextDir->SetLabel( _( "Output file:" ) );
 
@@ -117,7 +127,7 @@ bool DIALOG_GEN_FOOTPRINT_POSITION::TransferDataToWindow()
 {
     if( m_job )
     {
-        m_outputDirectoryName->SetValue( m_job->GetConfiguredOutputPath() );
+        m_outputPath->SetPath( m_job->GetConfiguredOutputPath() );
 
         m_unitsCtrl->SetSelection( static_cast<int>( m_job->m_units ) );
         m_singleFile->SetValue( m_job->m_singleFile );
@@ -212,44 +222,13 @@ void DIALOG_GEN_FOOTPRINT_POSITION::onUpdateUIincludeBoardEdge( wxUpdateUIEvent&
 }
 
 
-void DIALOG_GEN_FOOTPRINT_POSITION::onOutputDirectoryBrowseClicked( wxCommandEvent& event )
-{
-    // Build the absolute path of current output directory to preselect it in the file browser.
-    wxString path = ResolveProjectPath( m_outputDirectoryName->GetValue(), &Prj() );
-
-#ifdef __WXMAC__
-    wxDirDialog dirDialog( this, _( "Select Output Folder" ), path );
-#else
-    wxDirDialog dirDialog( this, _( "Select Output Directory" ), path );
-#endif
-
-    if( dirDialog.ShowModal() == wxID_CANCEL )
-        return;
-
-    wxFileName dirName = wxFileName::DirName( dirDialog.GetPath() );
-
-    if( IsOK( this, _( "Use a relative path?" ) ) )
-    {
-        wxString boardFilePath = ( (wxFileName) m_editFrame->GetBoard()->GetFileName() ).GetPath();
-
-        if( !dirName.MakeRelativeTo( boardFilePath ) )
-        {
-            DisplayErrorMessage( this, _( "Cannot make path relative (target volume different from board "
-                                          "file volume)!" ) );
-        }
-    }
-
-    m_outputDirectoryName->SetValue( dirName.GetFullPath() );
-}
-
-
 void DIALOG_GEN_FOOTPRINT_POSITION::onGenerate( wxCommandEvent& event )
 {
     if( !m_job )
     {
         m_units  = m_unitsCtrl->GetSelection() == 0 ? EDA_UNITS::INCH : EDA_UNITS::MM;
 
-        m_outputDirectory = m_outputDirectoryName->GetValue();
+        m_outputDirectory = m_outputPath->GetResolvedPath();
         // Keep unix directory format convention in cfg files
         m_outputDirectory.Replace( wxT( "\\" ), wxT( "/" ) );
 
@@ -260,7 +239,7 @@ void DIALOG_GEN_FOOTPRINT_POSITION::onGenerate( wxCommandEvent& event )
     }
     else
     {
-        m_job->SetConfiguredOutputPath( m_outputDirectoryName->GetValue() );
+        m_job->SetConfiguredOutputPath( m_outputPath->GetPath() );
         m_job->m_units = m_unitsCtrl->GetSelection() == 0 ? JOB_EXPORT_PCB_POS::UNITS::INCH
                                                           : JOB_EXPORT_PCB_POS::UNITS::MM;
         m_job->m_format = selectedFormat();

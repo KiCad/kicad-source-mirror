@@ -10,7 +10,7 @@
 #include <wx/artprov.h>
 #include <wx/xrc/xmlres.h>
 #include <wx/intl.h>
-class STD_BITMAP_BUTTON;
+class WX_DIRPICKERCTRL;
 
 #include "dialog_shim.h"
 #include <wx/string.h>
@@ -19,18 +19,18 @@ class STD_BITMAP_BUTTON;
 #include <wx/font.h>
 #include <wx/colour.h>
 #include <wx/settings.h>
-#include <wx/textctrl.h>
-#include <wx/bmpbuttn.h>
-#include <wx/bitmap.h>
-#include <wx/image.h>
-#include <wx/icon.h>
-#include <wx/button.h>
+#include <wx/filepicker.h>
 #include <wx/sizer.h>
 #include <wx/statline.h>
 #include <wx/radiobut.h>
 #include <wx/checkbox.h>
 #include <wx/choice.h>
+#include <wx/textctrl.h>
 #include <wx/statbox.h>
+#include <wx/button.h>
+#include <wx/bitmap.h>
+#include <wx/image.h>
+#include <wx/icon.h>
 #include <wx/dialog.h>
 
 ///////////////////////////////////////////////////////////////////////////
@@ -45,8 +45,7 @@ class DIALOG_GENDRILL_BASE : public DIALOG_SHIM
 	protected:
 		wxBoxSizer* bMainSizer;
 		wxStaticText* staticTextOutputDir;
-		wxTextCtrl* m_outputDirectoryName;
-		STD_BITMAP_BUTTON* m_browseButton;
+		WX_DIRPICKERCTRL* m_outputPath;
 		wxStaticText* m_formatLabel;
 		wxStaticLine* m_staticline1;
 		wxRadioButton* m_rbExcellon;
@@ -78,7 +77,6 @@ class DIALOG_GENDRILL_BASE : public DIALOG_SHIM
 
 		// Virtual event handlers, override them in your derived class
 		virtual void onCloseDlg( wxCloseEvent& event ) { event.Skip(); }
-		virtual void onOutputDirectoryBrowseClicked( wxCommandEvent& event ) { event.Skip(); }
 		virtual void onFileFormatSelection( wxCommandEvent& event ) { event.Skip(); }
 		virtual void onSelDrillUnitsSelected( wxCommandEvent& event ) { event.Skip(); }
 		virtual void onSelZerosFmtSelected( wxCommandEvent& event ) { event.Skip(); }

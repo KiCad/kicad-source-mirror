@@ -38,7 +38,6 @@ public:
     bool TransferDataToWindow() override;
 
 private:
-    void onOutputDirectoryBrowseClicked( wxCommandEvent& event ) override;
     void onGenerate( wxCommandEvent& event ) override;
 
     void onUpdateUIUnits( wxUpdateUIEvent& event ) override;

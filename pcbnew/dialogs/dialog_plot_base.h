@@ -12,6 +12,7 @@
 #include <wx/intl.h>
 class COLOR_SWATCH;
 class STD_BITMAP_BUTTON;
+class WX_DIRPICKERCTRL;
 class WX_HTML_REPORT_PANEL;
 
 #include "dialog_shim.h"
@@ -23,7 +24,7 @@ class WX_HTML_REPORT_PANEL;
 #include <wx/settings.h>
 #include <wx/sizer.h>
 #include <wx/choice.h>
-#include <wx/textctrl.h>
+#include <wx/filepicker.h>
 #include <wx/bmpbuttn.h>
 #include <wx/bitmap.h>
 #include <wx/image.h>
@@ -36,6 +37,7 @@ class WX_HTML_REPORT_PANEL;
 #include <wx/gbsizer.h>
 #include <wx/statbmp.h>
 #include <wx/hyperlink.h>
+#include <wx/textctrl.h>
 #include <wx/spinctrl.h>
 #include <wx/panel.h>
 #include <wx/dialog.h>
@@ -59,8 +61,7 @@ class DIALOG_PLOT_BASE : public DIALOG_SHIM
 		wxStaticText* m_variantLabel;
 		wxChoice* m_variantChoiceCtrl;
 		wxStaticText* m_staticTextDir;
-		wxTextCtrl* m_outputDirectoryName;
-		STD_BITMAP_BUTTON* m_browseButton;
+		WX_DIRPICKERCTRL* m_outputPath;
 		STD_BITMAP_BUTTON* m_openDirButton;
 		wxBoxSizer* bmiddleSizer;
 		wxStaticBoxSizer* m_LayersSizer;
@@ -145,7 +146,6 @@ class DIALOG_PLOT_BASE : public DIALOG_SHIM
 		// Virtual event handlers, override them in your derived class
 		virtual void OnInitDialog( wxInitDialogEvent& event ) { event.Skip(); }
 		virtual void SetPlotFormat( wxCommandEvent& event ) { event.Skip(); }
-		virtual void onOutputDirectoryBrowseClicked( wxCommandEvent& event ) { event.Skip(); }
 		virtual void onOpenOutputDirectory( wxCommandEvent& event ) { event.Skip(); }
 		virtual void onLayerToggled( wxCommandEvent& event ) { event.Skip(); }
 		virtual void onAllCopperLayers( wxCommandEvent& event ) { event.Skip(); }

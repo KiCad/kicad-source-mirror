@@ -11,6 +11,7 @@
 #include <wx/xrc/xmlres.h>
 #include <wx/intl.h>
 class STD_BITMAP_BUTTON;
+class WX_DIRPICKERCTRL;
 
 #include "dialog_shim.h"
 #include <wx/string.h>
@@ -26,6 +27,7 @@ class STD_BITMAP_BUTTON;
 #include <wx/image.h>
 #include <wx/icon.h>
 #include <wx/button.h>
+#include <wx/filepicker.h>
 #include <wx/sizer.h>
 #include <wx/checklst.h>
 #include <wx/dialog.h>
@@ -47,6 +49,7 @@ class DIALOG_DESTINATION_BASE : public DIALOG_SHIM
 		wxStaticText* m_textOutputPath;
 		wxTextCtrl* m_textCtrlOutputPath;
 		STD_BITMAP_BUTTON* m_buttonOutputPath;
+		WX_DIRPICKERCTRL* m_outputPath;
 		wxStaticText* m_staticText10;
 		wxCheckListBox* m_includeJobs;
 		wxButton* m_buttonDeselectAll;

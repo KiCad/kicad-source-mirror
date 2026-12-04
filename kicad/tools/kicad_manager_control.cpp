@@ -763,7 +763,7 @@ int KICAD_MANAGER_CONTROL::ExportForOlderVersion( const TOOL_EVENT& aEvent )
     for( const wxString& name : foundVariants )
         variantNames.Add( name );
 
-    DIALOG_EXPORT_OLDER_VERSION setupDlg( m_frame, names, variantNames, m_frame->GetMruPath() );
+    DIALOG_EXPORT_OLDER_VERSION setupDlg( m_frame, names, variantNames );
 
     if( setupDlg.ShowModal() != wxID_OK )
         return 0;

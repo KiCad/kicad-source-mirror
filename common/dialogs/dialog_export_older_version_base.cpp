@@ -5,7 +5,7 @@
 // PLEASE DO *NOT* EDIT THIS FILE!
 ///////////////////////////////////////////////////////////////////////////
 
-#include "widgets/std_bitmap_button.h"
+#include "widgets/wx_dirpickerctrl.h"
 
 #include "dialog_export_older_version_base.h"
 
@@ -45,21 +45,10 @@ DIALOG_EXPORT_OLDER_VERSION_BASE::DIALOG_EXPORT_OLDER_VERSION_BASE( wxWindow* pa
 	m_destLabel->Wrap( -1 );
 	gbSizer1->Add( m_destLabel, wxGBPosition( 2, 0 ), wxGBSpan( 1, 1 ), wxALIGN_CENTER_VERTICAL, 5 );
 
-	wxBoxSizer* bDestPicker;
-	bDestPicker = new wxBoxSizer( wxHORIZONTAL );
+	m_dirPicker = new WX_DIRPICKERCTRL( this, wxID_ANY, wxEmptyString, _("Select a folder"), wxDefaultPosition, wxDefaultSize, wxDIRP_SMALL|wxDIRP_USE_TEXTCTRL );
+	m_dirPicker->SetMinSize( wxSize( 380,-1 ) );
 
-	m_destFolder = new wxTextCtrl( this, wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize, 0 );
-	m_destFolder->SetMinSize( wxSize( 360,-1 ) );
-
-	bDestPicker->Add( m_destFolder, 1, wxALIGN_CENTER_VERTICAL, 5 );
-
-	m_browseButton = new STD_BITMAP_BUTTON( this, wxID_ANY, wxNullBitmap, wxDefaultPosition, wxDefaultSize, wxBU_AUTODRAW|0 );
-	m_browseButton->SetToolTip( _("Browse") );
-
-	bDestPicker->Add( m_browseButton, 0, wxALIGN_LEFT|wxALIGN_CENTER_VERTICAL|wxLEFT, 2 );
-
-
-	gbSizer1->Add( bDestPicker, wxGBPosition( 2, 1 ), wxGBSpan( 1, 2 ), wxEXPAND, 5 );
+	gbSizer1->Add( m_dirPicker, wxGBPosition( 2, 1 ), wxGBSpan( 1, 2 ), wxALL, 5 );
 
 
 	gbSizer1->AddGrowableCol( 2 );

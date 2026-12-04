@@ -17,6 +17,8 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+#pragma once
+
 #include <board.h>
 #include <dialog_plot_base.h>
 #include <pcb_plot_params.h>
@@ -47,7 +49,6 @@ public:
 private:
     // Event called functions
     void Plot( wxCommandEvent& event ) override;
-    void onOutputDirectoryBrowseClicked( wxCommandEvent& event ) override;
     void OnRightClickLayers( wxMouseEvent& event );
     void OnRightClickAllLayers( wxMouseEvent& event );
     void SetPlotFormat( wxCommandEvent& event ) override;

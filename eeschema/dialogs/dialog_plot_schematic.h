@@ -40,17 +40,17 @@ public:
     DIALOG_PLOT_SCHEMATIC( SCH_EDIT_FRAME* aEditFrame );
     DIALOG_PLOT_SCHEMATIC( SCH_EDIT_FRAME* aEditFrame, wxWindow* aParent, JOB_EXPORT_SCH_PLOT* aJob );
 
-private:
+    bool TransferDataToWindow() override;
+
+protected:
     void onColorMode( wxCommandEvent& aEvent ) override;
     void onPlotFormatSelection( wxCommandEvent& event ) override;
-    void onOutputDirectoryBrowseClicked( wxCommandEvent& event ) override;
     void onDrawingSheetBrowseClicked( wxCommandEvent& event ) override;
 
     void OnPlotCurrent( wxCommandEvent& event ) override;
     void OnPlotAll( wxCommandEvent& event ) override;
 
-    bool TransferDataToWindow() override;
-
+private:
     void getPlotOptions( RENDER_SETTINGS* aSettings );
 
     bool getModeColor() { return m_ModeColorOption->GetSelection() == 0; }

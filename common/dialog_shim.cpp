@@ -69,7 +69,9 @@
 #include <nlohmann/json.hpp>
 #include <utility>
 
-BEGIN_EVENT_TABLE( DIALOG_SHIM, wxDialog )
+#include "widgets/wx_dirpickerctrl.h"
+
+BEGIN_EVENT_TABLE(DIALOG_SHIM, wxDialog)
     EVT_CHAR_HOOK( DIALOG_SHIM::OnCharHook )
     EVT_ACTIVATE( DIALOG_SHIM::OnActivate )
 END_EVENT_TABLE()
@@ -837,6 +839,10 @@ void DIALOG_SHIM::SaveControlState( const std::optional<wxPoint>& aPosition )
                     {
                         dlgMap[ key ] = textEntry->GetValue();
                     }
+                    else if( WX_DIRPICKERCTRL* dirPicker = dynamic_cast<WX_DIRPICKERCTRL*>( win ) )
+                    {
+                        dlgMap[ key ] = dirPicker->GetPath();
+                    }
                     else if( wxChoice* choice = dynamic_cast<wxChoice*>( win ) )
                     {
                         dlgMap[ key ] = choice->GetSelection();
@@ -1002,6 +1008,11 @@ void DIALOG_SHIM::LoadControlState()
                         {
                             if( j.is_string() )
                                 textEntry->ChangeValue( wxString::FromUTF8( j.get<std::string>().c_str() ) );
+                        }
+                        else if( WX_DIRPICKERCTRL* dirPicker = dynamic_cast<WX_DIRPICKERCTRL*>( win ) )
+                        {
+                            if( j.is_string() )
+                                dirPicker->SetPath( wxString::FromUTF8( j.get<std::string>().c_str() ) );
                         }
                         else if( wxChoice* choice = dynamic_cast<wxChoice*>( win ) )
                         {

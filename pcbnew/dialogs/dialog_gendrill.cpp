@@ -21,19 +21,16 @@
 #include "dialog_gendrill.h"
 
 #include <common.h>
-#include <wx/msgdlg.h>
-#include <wx/dirdlg.h>
 #include <wx/filedlg.h>
 #include <kiplatform/ui.h>
 
 #include <confirm.h>
 #include <core/arraydim.h>
-#include <widgets/std_bitmap_button.h>
+#include <widgets/wx_dirpickerctrl.h>
 #include <pcb_edit_frame.h>
 #include <pcbplot.h>
 #include <gendrill_excellon_writer.h>
 #include <gendrill_gerber_writer.h>
-#include <bitmaps.h>
 #include <tools/board_editor_control.h>
 #include <footprint.h>
 #include <pad.h>
@@ -70,7 +67,18 @@ DIALOG_GENDRILL::DIALOG_GENDRILL( PCB_EDIT_FRAME* aPcbEditFrame, wxWindow* aPare
         m_plotOpts( aPcbEditFrame->GetPlotSettings() ),
         m_job( nullptr )
 {
-    m_browseButton->SetBitmap( KiBitmapBundle( BITMAPS::small_folder ) );
+    m_outputPath->SetupPathHandlers(
+            [&]( const wxString& aRawPath )
+            {
+                std::function<bool( wxString* )> textResolver =
+                        [&]( wxString* token ) -> bool
+                        {
+                            return m_pcbEditFrame->GetBoard()->ResolveTextVar( token, 0 );
+                        };
+
+                return ExpandPathVariables( aRawPath, &Prj(), &textResolver );
+            },
+            Prj().GetProjectPath() );
 
     SetupStandardButtons( { { wxID_OK,     _( "Generate" ) },
                             { wxID_CANCEL, _( "Close" ) } } );
@@ -83,16 +91,14 @@ DIALOG_GENDRILL::DIALOG_GENDRILL( PCB_EDIT_FRAME* aPcbEditFrame, wxWindow* aPare
 }
 
 
-DIALOG_GENDRILL::DIALOG_GENDRILL( PCB_EDIT_FRAME* aPcbEditFrame, JOB_EXPORT_PCB_DRILL* aJob,
-                                  wxWindow* aParent ) :
+DIALOG_GENDRILL::DIALOG_GENDRILL( PCB_EDIT_FRAME* aPcbEditFrame, JOB_EXPORT_PCB_DRILL* aJob, wxWindow* aParent ) :
         DIALOG_GENDRILL_BASE( aParent ),
         m_pcbEditFrame( aPcbEditFrame ),
         m_board( m_pcbEditFrame->GetBoard() ),
         m_job( aJob )
 {
-    m_browseButton->SetBitmap( KiBitmapBundle( BITMAPS::small_folder ) );
-
     // hide ui elements that dont belong for job config
+    m_outputPath->HideBrowseButton();
     m_buttonReport->Hide();
     bMainSizer->Remove( bMsgSizer );
     m_messagesBox->Hide();
@@ -120,12 +126,11 @@ bool DIALOG_GENDRILL::TransferDataToWindow()
         m_origin->SetSelection( m_plotOpts.GetUseAuxOrigin() ? 1 : 0 );
 
         // Output directory
-        m_outputDirectoryName->SetValue( m_plotOpts.GetOutputDirectory() );
+        m_outputPath->SetPath( m_plotOpts.GetOutputDirectory() );
     }
     else
     {
-        m_browseButton->Hide();
-        m_outputDirectoryName->SetValue( m_job->GetConfiguredOutputPath() );
+        m_outputPath->SetPath( m_job->GetConfiguredOutputPath() );
 
         m_rbExcellon->SetValue( m_job->m_format == JOB_EXPORT_PCB_DRILL::DRILL_FORMAT::EXCELLON );
         m_rbGerberX2->SetValue( m_job->m_format == JOB_EXPORT_PCB_DRILL::DRILL_FORMAT::GERBER );
@@ -160,7 +165,7 @@ bool DIALOG_GENDRILL::TransferDataFromWindow()
     }
     else
     {
-        m_job->SetConfiguredOutputPath( m_outputDirectoryName->GetValue() );
+        m_job->SetConfiguredOutputPath( m_outputPath->GetPath() );
         m_job->m_format = m_rbExcellon->GetValue() ? JOB_EXPORT_PCB_DRILL::DRILL_FORMAT::EXCELLON
 												   : JOB_EXPORT_PCB_DRILL::DRILL_FORMAT::GERBER;
         m_job->m_drillUnits = m_units->GetSelection() == 0 ? JOB_EXPORT_PCB_DRILL::DRILL_UNITS::MM
@@ -211,7 +216,7 @@ void DIALOG_GENDRILL::onFileFormatSelection( wxCommandEvent& event )
 void DIALOG_GENDRILL::updateConfig()
 {
     // Set output directory and replace backslashes with forward ones
-    wxString dirStr = m_outputDirectoryName->GetValue();
+    wxString dirStr = m_outputPath->GetPath();
     dirStr.Replace( wxT( "\\" ), wxT( "/" ) );
     m_plotOpts.SetOutputDirectory( dirStr );
     m_plotOpts.SetUseAuxOrigin( m_origin->GetSelection() == 1 );
@@ -259,33 +264,6 @@ void DIALOG_GENDRILL::updatePrecisionOptions()
         m_precisionLabel->Enable( true );
         m_staticTextPrecision->Enable( true );
     }
-}
-
-
-void DIALOG_GENDRILL::onOutputDirectoryBrowseClicked( wxCommandEvent& event )
-{
-    // Build the absolute path of current output directory to preselect it in the file browser.
-    wxString path = ResolveProjectPath( m_outputDirectoryName->GetValue(), &Prj() );
-
-    wxDirDialog dirDialog( this, _( "Select Output Directory" ), path );
-
-    if( dirDialog.ShowModal() == wxID_CANCEL )
-        return;
-
-    wxFileName dirName = wxFileName::DirName( dirDialog.GetPath() );
-    wxFileName fn( Prj().AbsolutePath( m_board->GetFileName() ) );
-    wxString   defaultPath = fn.GetPathWithSep();
-
-    if( IsOK( this, wxString::Format( _( "Do you want to use a path relative to\n'%s'?" ), defaultPath ) ) )
-    {
-        if( !dirName.MakeRelativeTo( defaultPath ) )
-        {
-            DisplayErrorMessage( this, _( "Cannot make path relative (target volume different from board "
-                                          "file volume)!" ) );
-        }
-    }
-
-    m_outputDirectoryName->SetValue( dirName.GetFullPath() );
 }
 
 

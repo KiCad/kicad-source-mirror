@@ -290,6 +290,7 @@ set( KICOMMON_SRCS
     widgets/up_down_tree.cpp
     widgets/wx_collapsible_pane.cpp
     widgets/wx_dataviewctrl.cpp
+    widgets/wx_dirpickerctrl.cpp
     widgets/wx_grid.cpp
     widgets/wx_data_view_hyperlink_renderer.cpp
     widgets/wx_html_report_panel.cpp
