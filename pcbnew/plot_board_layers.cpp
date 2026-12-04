@@ -946,12 +946,39 @@ void PlotLayerOutlines( BOARD* aBoard, PLOTTER* aPlotter, const LSET& aLayerMask
 
     int smallDrill = pcbIUScale.mmToIU( ADVANCED_CFG::GetCfg().m_SmallDrillMarkSize );
 
+    // Same footprint text rules as BRDITEMS_PLOTTER::PlotFootprintTextItems
+    auto plotFPText =
+            [&]( const PCB_TEXT& aText )
+            {
+                if( !aPlotParams.GetPlotFPText() )
+                    return false;
+
+                if( aText.Type() == PCB_FIELD_T )
+                {
+                    const PCB_FIELD& field = static_cast<const PCB_FIELD&>( aText );
+
+                    if( field.IsReference() )
+                        return aPlotParams.GetPlotReference();
+
+                    if( field.IsValue() )
+                        return aPlotParams.GetPlotValue();
+                }
+
+                if( aText.GetText() == wxT( "${REFERENCE}" ) )
+                    return aPlotParams.GetPlotReference();
+
+                if( aText.GetText() == wxT( "${VALUE}" ) )
+                    return aPlotParams.GetPlotValue();
+
+                return true;
+            };
+
     SHAPE_POLY_SET outlines;
 
     for( PCB_LAYER_ID layer : aLayerMask.Seq( aLayerMask.SeqStackupForPlotting() ) )
     {
         outlines.RemoveAllContours();
-        aBoard->ConvertBrdLayerToPolygonalContours( layer, outlines, aPlotter->RenderSettings() );
+        aBoard->ConvertBrdLayerToPolygonalContours( layer, outlines, aPlotter->RenderSettings(), plotFPText );
 
         outlines.Simplify();
 

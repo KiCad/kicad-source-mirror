@@ -341,13 +341,15 @@ def test_pcb_export_pos_exclude_bom(kitest: KiTestFixture, tmp_path: Path):
     assert re.search(r"^D1 ", excluded, re.M) and not re.search(r"^D2 ", excluded, re.M)
 
 
-def test_pcb_export_dxf_exclude_value(kitest: KiTestFixture, tmp_path: Path):
+@pytest.mark.parametrize("mode", [[], ["--use-contours"]])
+def test_pcb_export_dxf_exclude_value(kitest: KiTestFixture, tmp_path: Path, mode: List[str]):
     board = kitest.get_data_file_path("pcbnew/issue5830.kicad_pcb")
 
     def export(name: str, *options: str) -> int:
         out = tmp_path / name
         stdout, stderr, exitcode = utils.run_and_capture(
-            [utils.kicad_cli(), "pcb", "export", "dxf", "--layers", "F.Fab", *options, "-o", str(out), str(board)])
+            [utils.kicad_cli(), "pcb", "export", "dxf", "--layers", "F.Fab", *mode, *options, "-o", str(out),
+             str(board)])
         assert exitcode == 0, stdout + stderr
         return (out / "issue5830-F_Fab.dxf").stat().st_size
 

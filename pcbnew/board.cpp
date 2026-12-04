@@ -4194,7 +4194,8 @@ bool BOARD::cmp_drawings::operator()( const BOARD_ITEM* aFirst, const BOARD_ITEM
 
 
 void BOARD::ConvertBrdLayerToPolygonalContours( PCB_LAYER_ID aLayer, SHAPE_POLY_SET& aOutlines,
-                                                KIGFX::RENDER_SETTINGS* aRenderSettings ) const
+                                                KIGFX::RENDER_SETTINGS* aRenderSettings,
+                                                const std::function<bool( const PCB_TEXT& )>& aFPTextFilter ) const
 {
     int maxError = GetDesignSettings().m_MaxError;
 
@@ -4216,7 +4217,8 @@ void BOARD::ConvertBrdLayerToPolygonalContours( PCB_LAYER_ID aLayer, SHAPE_POLY_
 
         footprint->TransformFPShapesToPolySet( aOutlines, aLayer, 0, maxError, ERROR_INSIDE, true, /* include text */
                                                true,                                               /* include shapes */
-                                               false /* include private items */ );
+                                               false, /* include private items */
+                                               aFPTextFilter );
 
         for( const ZONE* zone : footprint->Zones() )
         {

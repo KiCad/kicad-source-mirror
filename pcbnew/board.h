@@ -60,6 +60,7 @@ class BOARD;
 class FOOTPRINT;
 class FOOTPRINT_COURTYARD_INDEX;
 class ZONE;
+class PCB_TEXT;
 class PCB_TRACK;
 class PCB_VIA;
 class PAD;
@@ -1092,9 +1093,11 @@ public:
      * @param aOutlines is the SHAPE_POLY_SET to fill in with items outline.
      * @param aRenderSettings is used to convert a SHAPE_SEGMENT when not a simple segment.
      * if not specified, a default setting will be used
+     * @param aFPTextFilter returns false for footprint texts and fields to leave out; ignored if empty.
      */
     void ConvertBrdLayerToPolygonalContours( PCB_LAYER_ID aLayer, SHAPE_POLY_SET& aOutlines,
-                                             KIGFX::RENDER_SETTINGS* aRenderSettings = nullptr ) const;
+                                             KIGFX::RENDER_SETTINGS* aRenderSettings = nullptr,
+                                             const std::function<bool( const PCB_TEXT& )>& aFPTextFilter = {} ) const;
 
     /**
      * Return the ID of a layer.
