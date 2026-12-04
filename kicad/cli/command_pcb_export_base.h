@@ -22,33 +22,37 @@
 #define COMMAND_EXPORT_PCB_BASE_H
 
 #include "command.h"
+#include <i18n_utility.h>
 
 class JOB_EXPORT_PCB_FAB;
 
 namespace CLI
 {
 #define ARG_BLACKANDWHITE "--black-and-white"
-#define ARG_BLACKANDWHITE_DESC "Black and white only"
+#define ARG_BLACKANDWHITE_DESC _HKI( "Black and white only" )
 
 #define ARG_SKETCH_PADS_ON_FAB_LAYERS "--sketch-pads-on-fab-layers"
-#define ARG_SKETCH_PADS_ON_FAB_LAYERS_DESC "Draw pad outlines on front and back fab layers"
+#define ARG_SKETCH_PADS_ON_FAB_LAYERS_DESC _HKI( "Draw pad outlines on front and back fab layers" )
 
 #define ARG_SKETCH_PAD_NUMBERS "--sketch-pad-numbers"
-#define ARG_SKETCH_PAD_NUMBERS_DESC "Plot pad numbers on top of sketched pads on fab layers"
+#define ARG_SKETCH_PAD_NUMBERS_DESC _HKI( "Plot pad numbers on top of sketched pads on fab layers" )
 
 #define ARG_HIDE_DNP_FPS_ON_FAB_LAYERS "--hide-DNP-footprints-on-fab-layers"
-#define ARG_HIDE_DNP_FPS_ON_FAB_LAYERS_DESC "Don't plot text & graphics of DNP footprints on fab layers"
+#define ARG_HIDE_DNP_FPS_ON_FAB_LAYERS_DESC _HKI( "Don't plot text & graphics of DNP footprints on fab layers" )
 #define ARG_SKETCH_DNP_FPS_ON_FAB_LAYERS "--sketch-DNP-footprints-on-fab-layers"
-#define ARG_SKETCH_DNP_FPS_ON_FAB_LAYERS_DESC "Plot graphics of DNP footprints in sketch mode on fab layers"
+#define ARG_SKETCH_DNP_FPS_ON_FAB_LAYERS_DESC _HKI( "Plot graphics of DNP footprints in sketch mode on fab layers" )
 #define ARG_CROSSOUT_DNP_FPS_ON_FAB_LAYERS "--crossout-DNP-footprints-on-fab-layers"
-#define ARG_CROSSOUT_DNP_FPS_ON_FAB_LAYERS_DESC "Plot an 'X' over the courtyard of DNP footprints on fab layers, and strikeout their reference designators"
+#define ARG_CROSSOUT_DNP_FPS_ON_FAB_LAYERS_DESC                                                                        \
+    _HKI( "Plot an 'X' over the courtyard of DNP footprints on fab layers, and strikeout their reference "             \
+          "designators" )
 
 #define ARG_DRILL_SHAPE_OPTION "--drill-shape-opt"
-#define ARG_DRILL_SHAPE_OPTION_DESC "Set pad/via drill shape option (0 = no shape, 1 = small shape, 2 = actual shape)"
+#define ARG_DRILL_SHAPE_OPTION_DESC                                                                                    \
+    _HKI( "Set pad/via drill shape option (0 = no shape, 1 = small shape, 2 = actual shape)" )
 
 #define ARG_NEGATIVE "--negative"
 #define ARG_NEGATIVE_SHORT "-n"
-#define ARG_NEGATIVE_DESC "Plot as negative (useful for directly etching from the export)"
+#define ARG_NEGATIVE_DESC _HKI( "Plot as negative (useful for directly etching from the export)" )
 
 #define ARG_LAYERS "--layers"
 #define ARG_EXCLUDE_REFDES "--exclude-refdes"
@@ -67,16 +71,18 @@ namespace CLI
 #define ARG_COMMON_LAYERS "--common-layers"
 
 #define ARG_SCALE "--scale"
-#define ARG_SCALE_DESC "Scale for the PCB, not for the border and title. Use 0 for autoscale"
+#define ARG_SCALE_DESC _HKI( "Scale for the PCB, not for the border and title. Use 0 for autoscale" )
 
 #define ARG_BACKGROUND_COLOR "--bg-color"
-#define ARG_BACKGROUND_COLOR_DESC "Background color, can be in hex #rrggbb, #rrggbbaa; or css rgb(r,g,b), rgba(r,g,b,a) format"
+#define ARG_BACKGROUND_COLOR_DESC                                                                                      \
+    _HKI( "Background color, can be in hex #rrggbb, #rrggbbaa; or css rgb(r,g,b), rgba(r,g,b,a) format" )
 
 #define ARG_USE_THEME_BACKGROUND "--use-theme-background"
-#define ARG_USE_THEME_BACKGROUND_DESC "Use the color theme background color instead of a transparent background."
+#define ARG_USE_THEME_BACKGROUND_DESC                                                                                  \
+    _HKI( "Use the color theme background color instead of a transparent background." )
 
 #define ARG_CHECK_ZONES "--check-zones"
-#define ARG_CHECK_ZONES_DESC "Check and refill zones if required"
+#define ARG_CHECK_ZONES_DESC _HKI( "Check and refill zones if required" )
 #define ARG_FAB_UNITS "--units"
 #define ARG_PRECISION "--precision"
 #define ARG_BOM_COL_MFG_PN "--bom-col-mfg-pn"
