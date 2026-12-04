@@ -420,6 +420,9 @@ void BOARD_ADAPTER::createPadWithMargin( const PAD* aPad, CONTAINER_2D_BASE* aCo
     {
         auto padShapes = std::static_pointer_cast<SHAPE_COMPOUND>( aPad->GetEffectiveShape( aLayer ) );
 
+        if( IsSolderMaskLayer( aLayer ) )
+            clearance = { 0, 0 };
+
         for( const SHAPE* shape : padShapes->Shapes() )
         {
             switch( shape->Type() )

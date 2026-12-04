@@ -2397,6 +2397,9 @@ void PCB_PAINTER::draw( const PAD* aPad, int aLayer )
 
             if( simpleShapes )
             {
+                if( IsSolderMaskLayer( aLayer ) )
+                    margin.x = margin.y = 0;
+
                 if( ( margin.x != margin.y && aPad->GetShape( pcbLayer ) != PAD_SHAPE::CUSTOM )
                     || ( aPad->GetShape( pcbLayer ) == PAD_SHAPE::ROUNDRECT
                          && ( margin.x < 0 || margin.y < 0 ) ) )

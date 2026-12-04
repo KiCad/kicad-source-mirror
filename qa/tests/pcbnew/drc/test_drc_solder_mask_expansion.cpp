@@ -32,6 +32,10 @@
 #include <drc/drc_item.h>
 #include <widgets/report_severity.h>
 #include <geometry/shape_poly_set.h>
+#include <convert_basic_shapes_to_polygon.h>
+#include <gal/gal_display_options.h>
+#include <gal/graphics_abstraction_layer.h>
+#include <pcb_painter.h>
 
 #include <fstream>
 
@@ -525,4 +529,170 @@ BOOST_FIXTURE_TEST_CASE( ViaMaskExpansionResolvesThroughATrackPointer, MASK_EXPA
     const PCB_TRACK* asTrack = m_via;
 
     BOOST_CHECK_EQUAL( asTrack->GetSolderMaskExpansion(), m_via->GetSolderMaskExpansion() );
+}
+
+
+// Collects everything the painter asks the canvas to fill, so the drawn aperture can be
+// measured the way the user measures it on screen.
+class MASK_RECORDING_GAL : public KIGFX::GAL
+{
+public:
+    MASK_RECORDING_GAL( KIGFX::GAL_DISPLAY_OPTIONS& aOptions ) :
+            KIGFX::GAL( aOptions )
+    {
+    }
+
+    void DrawPolygon( const SHAPE_POLY_SET& aPolySet, bool aStrokeTriangulation = false ) override
+    {
+        m_drawn.Append( aPolySet );
+    }
+
+    void DrawPolygon( const SHAPE_LINE_CHAIN& aChain ) override { m_drawn.AddOutline( aChain ); }
+
+    void DrawSegment( const VECTOR2D& aStart, const VECTOR2D& aEnd, double aWidth ) override
+    {
+        if( aWidth <= 0 )
+            return;
+
+        TransformOvalToPolygon( m_drawn, VECTOR2I( aStart ), VECTOR2I( aEnd ), KiROUND( aWidth ), ARC_HIGH_DEF,
+                                ERROR_OUTSIDE );
+    }
+
+    BOX2I Aperture()
+    {
+        m_drawn.Simplify();
+        return m_drawn.BBox();
+    }
+
+private:
+    SHAPE_POLY_SET m_drawn;
+};
+
+
+struct PAINTED_MASK_APERTURE_FIXTURE
+{
+    PAINTED_MASK_APERTURE_FIXTURE() :
+            m_footprint( new FOOTPRINT( &m_board ) )
+    {
+        m_board.Add( m_footprint );
+    }
+
+    PAD* AddPad( PAD_SHAPE aShape, const VECTOR2I& aSize )
+    {
+        PAD* pad = new PAD( m_footprint );
+
+        pad->SetAttribute( PAD_ATTRIB::SMD );
+        pad->SetLayerSet( LSET( { F_Cu, F_Mask, F_Paste } ) );
+        pad->SetShape( PADSTACK::ALL_LAYERS, aShape );
+        pad->SetSize( PADSTACK::ALL_LAYERS, aSize );
+        m_footprint->Add( pad );
+
+        return pad;
+    }
+
+    void SetExpansion( double aMillimetres )
+    {
+        m_board.GetDesignSettings().m_SolderMaskExpansion = pcbIUScale.mmToIU( aMillimetres );
+    }
+
+    // The plotted aperture is the one the fabricator gets.
+    BOX2I PlottedAperture( const PAD* aPad )
+    {
+        SHAPE_POLY_SET poly;
+
+        aPad->TransformShapeToPolygon( poly, F_Mask, aPad->GetSolderMaskExpansion( F_Mask ), ARC_HIGH_DEF,
+                                       ERROR_INSIDE );
+
+        return poly.BBox();
+    }
+
+    BOX2I PaintedAperture( const PAD* aPad )
+    {
+        KIGFX::GAL_DISPLAY_OPTIONS options;
+        MASK_RECORDING_GAL         gal( options );
+        KIGFX::PCB_PAINTER         painter( &gal, FRAME_PCB_EDITOR );
+
+        painter.Draw( aPad, F_Mask );
+
+        return gal.Aperture();
+    }
+
+    BOARD      m_board;
+    FOOTPRINT* m_footprint;
+};
+
+
+static void checkApertures( const wxString& aWhat, const BOX2I& aPainted, const BOX2I& aPlotted )
+{
+    // The painter rounds corners with segments, so the measurement needs a little slack.
+    const int tolerance = pcbIUScale.mmToIU( 0.02 );
+
+    BOOST_CHECK_MESSAGE( std::abs( aPainted.GetWidth() - aPlotted.GetWidth() ) <= tolerance
+                                 && std::abs( aPainted.GetHeight() - aPlotted.GetHeight() ) <= tolerance,
+                         aWhat << ": painted " << aPainted.GetWidth() / (double) pcbIUScale.IU_PER_MM << " x "
+                               << aPainted.GetHeight() / (double) pcbIUScale.IU_PER_MM << " mm, plotted "
+                               << aPlotted.GetWidth() / (double) pcbIUScale.IU_PER_MM << " x "
+                               << aPlotted.GetHeight() / (double) pcbIUScale.IU_PER_MM << " mm" );
+}
+
+
+BOOST_FIXTURE_TEST_CASE( PaintedPadMaskApertureMatchesThePlot, PAINTED_MASK_APERTURE_FIXTURE )
+{
+    SetExpansion( 0.5 );
+
+    struct CASE
+    {
+        const char* m_name;
+        PAD_SHAPE   m_shape;
+        double      m_w;
+        double      m_h;
+    };
+
+    const CASE cases[] = {
+        { "rectangle", PAD_SHAPE::RECTANGLE, 3.0, 3.0 },
+        { "circle", PAD_SHAPE::CIRCLE, 3.0, 3.0 },
+        { "oval", PAD_SHAPE::OVAL, 4.0, 2.0 },
+        { "roundrect", PAD_SHAPE::ROUNDRECT, 4.0, 2.5 },
+    };
+
+    for( const CASE& c : cases )
+    {
+        PAD* pad = AddPad( c.m_shape, VECTOR2I( pcbIUScale.mmToIU( c.m_w ), pcbIUScale.mmToIU( c.m_h ) ) );
+
+        if( c.m_shape == PAD_SHAPE::ROUNDRECT )
+            pad->SetRoundRectRadiusRatio( PADSTACK::ALL_LAYERS, 0.25 );
+
+        checkApertures( c.m_name, PaintedAperture( pad ), PlottedAperture( pad ) );
+    }
+}
+
+
+BOOST_FIXTURE_TEST_CASE( PaintedPadMaskApertureMatchesThePlotWhenNegative, PAINTED_MASK_APERTURE_FIXTURE )
+{
+    SetExpansion( -0.3 );
+
+    PAD* pad = AddPad( PAD_SHAPE::ROUNDRECT, VECTOR2I( pcbIUScale.mmToIU( 4.0 ), pcbIUScale.mmToIU( 2.0 ) ) );
+    pad->SetRoundRectRadiusRatio( PADSTACK::ALL_LAYERS, 0.25 );
+
+    checkApertures( "negative roundrect", PaintedAperture( pad ), PlottedAperture( pad ) );
+}
+
+
+BOOST_FIXTURE_TEST_CASE( PaintedPadMaskApertureMatchesThePlotForCustomPads, PAINTED_MASK_APERTURE_FIXTURE )
+{
+    SetExpansion( 0.5 );
+
+    PAD* pad = AddPad( PAD_SHAPE::CUSTOM, VECTOR2I( pcbIUScale.mmToIU( 2.0 ), pcbIUScale.mmToIU( 2.0 ) ) );
+    pad->SetAnchorPadShape( PADSTACK::ALL_LAYERS, PAD_SHAPE::RECTANGLE );
+
+    SHAPE_POLY_SET primitive;
+
+    primitive.NewOutline();
+    primitive.Append( pcbIUScale.mmToIU( -2.5 ), pcbIUScale.mmToIU( -1.5 ) );
+    primitive.Append( pcbIUScale.mmToIU( 2.5 ), pcbIUScale.mmToIU( -1.5 ) );
+    primitive.Append( pcbIUScale.mmToIU( 2.5 ), pcbIUScale.mmToIU( 1.5 ) );
+    primitive.Append( pcbIUScale.mmToIU( -2.5 ), pcbIUScale.mmToIU( 1.5 ) );
+    pad->AddPrimitivePoly( PADSTACK::ALL_LAYERS, primitive, 0, true );
+
+    checkApertures( "custom", PaintedAperture( pad ), PlottedAperture( pad ) );
 }
