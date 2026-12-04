@@ -24,6 +24,7 @@
 #include <pcb_plot_params.h>
 
 
+class BOARD;
 class JOB_EXPORT_PCB_DRILL;
 class PCB_EDIT_FRAME;
 
