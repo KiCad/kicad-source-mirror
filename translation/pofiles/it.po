@@ -119,7 +119,7 @@ msgstr ""
 "Project-Id-Version: KiCad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-12-02 13:53+0000\n"
+"PO-Revision-Date: 2026-12-04 11:58+0000\n"
 "Last-Translator: Marco Ciampa <ciampix@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Italian <https://hosted.weblate.org/projects/kicad/master-"
 "source/it/>\n"
@@ -7079,6 +7079,9 @@ msgid ""
 "Name and email apply to this project only. Preferences holds the default "
 "used when these are empty."
 msgstr ""
+"Il nome e l'indirizzo e-mail si riferiscono esclusivamente a questo "
+"progetto. Le preferenze contengono i valori predefiniti utilizzati qualora "
+"tali campi risultino vuoti."
 
 #: common/dialogs/git/panel_git_repository_base.cpp:55
 #: common/dialogs/rule_editor_dialog_base.cpp:185 common/tool/actions.cpp:89
@@ -7103,8 +7106,8 @@ msgstr ""
 #, c-format
 msgid "%d stash"
 msgid_plural "%d stashes"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d stash"
+msgstr[1] "%d stash"
 
 #: common/dialogs/git/panel_git_stashes.cpp:230
 #, c-format
@@ -7119,23 +7122,27 @@ msgstr "Commit: %s"
 
 #: common/dialogs/git/panel_git_stashes.cpp:279
 msgid "Apply this stash and remove it from the list?"
-msgstr ""
+msgstr "Applicare questo stash e rimuoverlo dall'elenco?"
 
 #: common/dialogs/git/panel_git_stashes.cpp:280
 msgid "Apply this stash to the working tree?"
-msgstr ""
+msgstr "Applicare questo stash all'albero di lavoro?"
 
 #: common/dialogs/git/panel_git_stashes.cpp:298
 msgid ""
 "Could not pop the stash. Another program may have changed the stash list, so "
 "nothing was applied."
 msgstr ""
+"Impossibile eseguire il pop dello stash. Un altro programma potrebbe aver "
+"modificato l'elenco degli stash, pertanto non è stato applicato nulla."
 
 #: common/dialogs/git/panel_git_stashes.cpp:300
 msgid ""
 "Could not apply the stash. Another program may have changed the stash list, "
 "so nothing was applied."
 msgstr ""
+"Impossibile applicare lo stash. È possibile che un altro programma abbia "
+"modificato l'elenco degli stash; pertanto, non è stato applicato nulla."
 
 #: common/dialogs/git/panel_git_stashes.cpp:331
 msgid "Drop this stash? This cannot be undone."
@@ -7146,6 +7153,8 @@ msgid ""
 "Could not drop the stash. Another program may have changed the stash list, "
 "so nothing was dropped."
 msgstr ""
+"Impossibile eliminare lo stash. Un altro programma potrebbe aver modificato "
+"l'elenco degli stash; di conseguenza, non è stato eliminato nulla."
 
 #: common/dialogs/git/panel_git_stashes.cpp:429
 msgid ""
@@ -7153,6 +7162,9 @@ msgid ""
 "that have been. Commit them from the Version Control panel first, or discard "
 "them there."
 msgstr ""
+"I file modificati non sono mai stati sottoposti a commit, e un'operazione di "
+"stash include solo i file che lo sono stati. Eseguire il commit di tali file "
+"dal pannello Controllo versione (Version Control), oppure eliminarli da lì."
 
 #: common/dialogs/git/panel_git_stashes.cpp:435
 msgid "There are no changes to stash."
@@ -7184,11 +7196,11 @@ msgstr "Applica stash"
 
 #: common/dialogs/git/panel_git_stashes_base.cpp:83
 msgid "Pop Stash"
-msgstr ""
+msgstr "Pop Stash"
 
 #: common/dialogs/git/panel_git_stashes_base.cpp:89
 msgid "Drop Stash"
-msgstr ""
+msgstr "Abbandono Stash"
 
 #: common/dialogs/git/panel_git_stashes_base.cpp:102
 msgid "Stash Changes..."
@@ -7202,8 +7214,8 @@ msgstr "Tag"
 #, c-format
 msgid "%d tag"
 msgid_plural "%d tags"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d tag"
+msgstr[1] "%d tag"
 
 #: common/dialogs/git/panel_git_tags.cpp:171
 #, c-format
@@ -7227,6 +7239,10 @@ msgid ""
 "commits you make here, create a new branch before committing. Switching away "
 "without one leaves those commits outside every branch."
 msgstr ""
+"Passare al tag '%s'? Il tag mostra un'istantanea (snapshot) precedente del "
+"progetto. Per conservare eventuali commit che si effettueranno qui, creare "
+"un nuovo ramo (branch) prima di eseguire il commit. Se si cambia puntamento "
+"senza crearne uno, tali commit rimarranno esclusi da qualsiasi ramo."
 
 #: common/dialogs/git/panel_git_tags.cpp:243
 #, c-format
@@ -7327,7 +7343,7 @@ msgstr "Grafica accelerata"
 
 #: common/dialogs/panel_common_settings.cpp:58
 msgid "RHI Metal (Experimental)"
-msgstr ""
+msgstr "RHI Metal (Sperimentale)"
 
 #: common/dialogs/panel_common_settings.cpp:60
 msgid "Fallback Graphics"
@@ -7335,7 +7351,7 @@ msgstr "Grafica di ripiego"
 
 #: common/dialogs/panel_common_settings.cpp:61
 msgid "RHI Vulkan (Experimental)"
-msgstr ""
+msgstr "RHI Vulkan (Sperimentale)"
 
 #: common/dialogs/panel_common_settings.cpp:114
 msgid ""
@@ -7410,6 +7426,10 @@ msgid ""
 "for computers that do not support hardware acceleration. RHI is a new "
 "experimental GPU rendering engine (Vulkan, or Metal on macOS)."
 msgstr ""
+"La modalità accelerata utilizza la GPU (consigliata). La modalità di ripiego "
+"ricorre al rendering software per i computer che non supportano "
+"l'accelerazione hardware. RHI è un nuovo motore di rendering su GPU di tipo "
+"sperimentale (basato su Vulkan, oppure su Metal nel caso di macOS)."
 
 #: common/dialogs/panel_common_settings_base.cpp:56
 msgid "Antialiasing:"
@@ -9619,6 +9639,12 @@ msgid ""
 "The merged file is written in the current file format, whichever side is "
 "kept. KiCad cannot write the older format back."
 msgstr ""
+"Uno dei file oggetto dell'unione (merge) è stato creato con una versione "
+"precedente di KiCad.\n"
+"\n"
+"Il file risultante dal merge viene salvato nel formato attuale, "
+"indipendentemente da quale delle due versioni venga mantenuta. KiCad non è "
+"in grado di salvare nuovamente il file nel formato precedente."
 
 #: common/draw_panel_gal.cpp:378
 msgid "Could not use Metal, switching to OpenGL"
@@ -11265,6 +11291,9 @@ msgid ""
 "KiCad could not read the key %s presented, so the connection was not made. "
 "Ask your administrator which host key the server uses."
 msgstr ""
+"KiCad non è riuscito a leggere la chiave %s fornita, pertanto la connessione "
+"non è stata stabilita. Chiedere al proprio amministratore quale chiave host "
+"utilizzi il server."
 
 #: common/git/kicad_git_common.cpp:2888
 #, c-format
@@ -11272,6 +11301,9 @@ msgid ""
 "The address of %s could not be matched to the remote, so its key was not "
 "checked. Check the remote URL."
 msgstr ""
+"L'indirizzo di %s non è stato possibile associarlo al repository remoto; "
+"pertanto, la sua chiave non è stata verificata. Controllare l'URL del "
+"repository remoto."
 
 #: common/git/kicad_git_common.cpp:3086
 msgid "Enter a name for the branch."
@@ -11283,7 +11315,7 @@ msgstr "Un nome branch non può contenere spazi."
 
 #: common/git/kicad_git_common.cpp:3094
 msgid "A branch name cannot start with a dash."
-msgstr ""
+msgstr "Il nome di un branch non può iniziare con un trattino."
 
 #: common/git/kicad_git_common.cpp:3097
 msgid "A branch name cannot contain two dots in a row."
@@ -11291,7 +11323,7 @@ msgstr "Un nome branch non può contenere due punti di seguito."
 
 #: common/git/kicad_git_common.cpp:3100
 msgid "A branch name cannot end with a slash."
-msgstr ""
+msgstr "Il nome di un branch non può finire con un trattino."
 
 #: common/git/kicad_git_common.cpp:3105
 #, c-format
@@ -11400,6 +11432,8 @@ msgid ""
 "%s did not accept the SSH key %s. Check the key's passphrase, and that "
 "%s.pub is added to your account on %s."
 msgstr ""
+"%s non ha accettato la chiave SSH %s. Verificare la passphrase della chiave "
+"e accertarsi che il file %s.pub sia stato aggiunto al proprio account su %s."
 
 #: common/git/kigit_failure.cpp:265
 #, c-format
@@ -11407,6 +11441,8 @@ msgid ""
 "%s did not accept the SSH key %s. Check that %s.pub is added to your account "
 "on %s, or choose another key."
 msgstr ""
+"%s non ha accettato la chiave SSH %s. Verificare che %s.pub sia stata "
+"aggiunta al proprio account su %s, oppure scegliere un'altra chiave."
 
 #: common/git/kigit_failure.cpp:270
 #, c-format
@@ -11415,6 +11451,10 @@ msgid ""
 "offered none that %s accepts. Create or choose a key, and add its .pub to "
 "your account on %s."
 msgstr ""
+"%s non ha accettato alcuna chiave SSH. KiCad non ha rilevato alcun file di "
+"chiave e il proprio agente SSH non ne ha proposta nessuna che %s accetti. "
+"Creare o selezionare una chiave e aggiungere il relativo file .pub al "
+"proprio account su %s."
 
 #: common/git/kigit_failure.cpp:276
 #, c-format
@@ -11422,6 +11462,8 @@ msgid ""
 "%s did not accept the username and password. Many servers require a personal "
 "access token in place of a password."
 msgstr ""
+"%s non ha accettato il nome utente e la password. Molti server richiedono un "
+"token di accesso personale al posto della password."
 
 #: common/git/kigit_failure.cpp:281
 #, c-format
@@ -11429,6 +11471,9 @@ msgid ""
 "The SSH key %s could not be opened. Check the passphrase, and that you chose "
 "the private key file rather than the .pub file."
 msgstr ""
+"Non è stato possibile aprire la chiave SSH %s. Verificare la passphrase e "
+"accertarsi di aver selezionato il file della chiave privata anziché il file "
+".pub."
 
 #: common/git/kigit_failure.cpp:286
 #, c-format
@@ -11436,6 +11481,8 @@ msgid ""
 "%s is not a known server yet. Use Get Changes to check its key and remember "
 "it."
 msgstr ""
+"%s non è ancora un server noto. Usare «Ottieni modifiche» per verificarne la "
+"chiave e memorizzarla."
 
 #: common/git/kigit_failure.cpp:294
 #, c-format
@@ -11443,6 +11490,8 @@ msgid ""
 "The known hosts file %s has a line that could not be read. Fix or remove "
 "that line, then try again."
 msgstr ""
+"Il file known hosts (host noti) %s contiene una riga che non è stato "
+"possibile leggere. Correggerla o rimuovere tale riga e riprovare."
 
 #: common/git/kigit_failure.cpp:299
 #, c-format
@@ -11450,12 +11499,16 @@ msgid ""
 "Could not find the server %s. Check the address, and that you are connected "
 "to the network or VPN that reaches it."
 msgstr ""
+"Impossibile trovare il server %s. Verificare l'indirizzo e accertarsi di "
+"essere connesso alla rete o alla VPN che consente di raggiungerlo."
 
 #: common/git/kigit_failure.cpp:304
 #, c-format
 msgid ""
 "%s did not answer. Check your network or VPN connection, then try again."
 msgstr ""
+"%s non ha risposto. Controllare la propria connessione di rete o VPN e "
+"riprovare."
 
 #: common/git/kigit_failure.cpp:308
 #, c-format
@@ -11463,6 +11516,9 @@ msgid ""
 "This computer does not trust the security certificate of %s. Ask your "
 "administrator to install your organization's certificate."
 msgstr ""
+"Questo computer non considera attendibile il certificato di sicurezza di %s. "
+"Chiedere al proprio amministratore di installare il certificato "
+"dell'organizzazione."
 
 #: common/git/kigit_failure.cpp:313
 #, c-format
@@ -11470,6 +11526,8 @@ msgid ""
 "The proxy refused the connection to %s. Check the proxy configured for Git "
 "(http.proxy) or in your system settings."
 msgstr ""
+"Il proxy ha rifiutato la connessione a %s. Controllare il proxy configurato "
+"per Git (http.proxy) o nelle impostazioni di sistema."
 
 #: common/git/kigit_failure.cpp:321
 #, c-format
