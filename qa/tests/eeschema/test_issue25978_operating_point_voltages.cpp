@@ -35,6 +35,8 @@
 
 #include <algorithm>
 #include <limits>
+#include <set>
+#include <vector>
 
 
 BOOST_AUTO_TEST_SUITE( OperatingPointVoltages )
@@ -122,6 +124,110 @@ BOOST_AUTO_TEST_CASE( BothEnginesAssignVoltageToLongestWire )
                                           } );
             BOOST_CHECK( longest->GetOperatingPoint().IsEmpty() );
             BOOST_CHECK( changed.empty() );
+        }
+    }
+}
+
+
+BOOST_AUTO_TEST_CASE( EachInstanceShowsItsOwnVoltages )
+{
+    auto&            enabled = const_cast<ADVANCED_CFG&>( ADVANCED_CFG::GetCfg() ).m_ConnectivityEngine;
+    SCOPED_SET_RESET restore( enabled, enabled );
+
+    for( bool published : { false, true } )
+    {
+        BOOST_TEST_CONTEXT( "published=" << published )
+        {
+            enabled = published;
+
+            wxString path =
+                    wxString::FromUTF8( KI_TEST::GetEeschemaTestDataDir() ) + wxS( "issue24044/issue24044.kicad_sch" );
+            std::unique_ptr<SCHEMATIC> schematic( EESCHEMA_HELPERS::LoadSchematic( path, true, false ) );
+            BOOST_REQUIRE( schematic );
+            schematic->RebuildConnectivity();
+
+            const SCH_SHEET_LIST        hierarchy = schematic->Hierarchy();
+            std::vector<SCH_SHEET_PATH> instances;
+
+            for( const SCH_SHEET_PATH& sheet : hierarchy )
+            {
+                if( sheet.LastScreen() != schematic->RootScreen() )
+                    instances.push_back( sheet );
+            }
+
+            BOOST_REQUIRE_EQUAL( instances.size(), 2u );
+            SCH_SCREEN* sharedScreen = instances[0].LastScreen();
+            BOOST_REQUIRE( sharedScreen == instances[1].LastScreen() );
+
+            const SCHEMATIC_SETTINGS& settings = schematic->Settings();
+            std::set<wxString>        seen;
+            double                    volts = 1.0;
+
+            for( const SCH_SHEET_PATH& sheet : instances )
+            {
+                for( SCH_ITEM* item : sharedScreen->Items().OfType( SCH_LINE_T ) )
+                {
+                    SCH_LINE* wire = static_cast<SCH_LINE*>( item );
+
+                    if( !wire->IsWire() )
+                        continue;
+
+                    const std::optional<wxString> name = wire->GetConnectionName( &sheet );
+
+                    if( !name )
+                        continue;
+
+                    wxString spiceName = *name;
+                    NETLIST_EXPORTER_SPICE::ConvertToSpiceMarkup( &spiceName );
+                    spiceName.MakeLower();
+
+                    if( !seen.insert( spiceName ).second )
+                        continue;
+
+                    schematic->SetOperatingPoint( spiceName, volts );
+                    volts += 1.0;
+                }
+            }
+
+            auto resolve = [&]( SCH_LINE* aWire, const SCH_SHEET_PATH& aSheet )
+            {
+                const std::optional<wxString> name = aWire->GetConnectionName( &aSheet );
+                BOOST_REQUIRE( name );
+
+                return schematic->GetOperatingPoint( *name, settings.m_OPO_VPrecision, settings.m_OPO_VRange );
+            };
+
+            auto checkInstance = [&]( const SCH_SHEET_PATH& aSheet, const SCH_SHEET_PATH& aOther )
+            {
+                for( SCH_ITEM* item : sharedScreen->Items().OfType( SCH_LINE_T ) )
+                    static_cast<SCH_LINE*>( item )->SetOperatingPoint( wxEmptyString );
+
+                schematic->SetCurrentSheet( aSheet );
+                UpdateOperatingPointVoltages( *schematic );
+
+                int distinguishing = 0;
+
+                for( SCH_ITEM* item : sharedScreen->Items().OfType( SCH_LINE_T ) )
+                {
+                    SCH_LINE* wire = static_cast<SCH_LINE*>( item );
+
+                    if( wire->GetOperatingPoint().IsEmpty() )
+                        continue;
+
+                    const wxString mine = resolve( wire, aSheet );
+                    const wxString other = resolve( wire, aOther );
+
+                    BOOST_CHECK_EQUAL( wire->GetOperatingPoint(), mine );
+
+                    if( mine != other )
+                        distinguishing++;
+                }
+
+                BOOST_CHECK_GT( distinguishing, 0 );
+            };
+
+            checkInstance( instances[0], instances[1] );
+            checkInstance( instances[1], instances[0] );
         }
     }
 }
