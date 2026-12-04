@@ -25,7 +25,9 @@
 #include <array>
 #include <cassert>
 #include <limits>
+#include <span>
 #include <stdexcept>
+#include <tuple>
 #include <unordered_map>
 
 namespace SCH_CONNECTIVITY
@@ -78,6 +80,7 @@ namespace
         KIID         item;
         CONTACT_KIND kind;
         uint8_t      bit;
+        bool         powerOut = false;
     };
 
     struct POINT
@@ -199,11 +202,12 @@ SCREEN_ISLANDS BuildScreenIslands( const SCREEN_GEOMETRY& aFacts, const std::vec
     std::unordered_map<KIID, uint8_t>      dangling;
     KIRTREE::PACKED_RTREE<size_t>::Builder lines;
 
-    auto addPort = [&]( size_t aVertex, const KIID& aId, VECTOR2I aPosition, CONTACT_KIND aKind, uint8_t aBit )
+    auto addPort = [&]( size_t aVertex, const KIID& aId, VECTOR2I aPosition, CONTACT_KIND aKind, uint8_t aBit,
+                        bool aPowerOut = false )
     {
         POINT& point = points[PointKey( aPosition )];
         point.position = aPosition;
-        point.ports.push_back( { aVertex, aId, aKind, aBit } );
+        point.ports.push_back( { aVertex, aId, aKind, aBit, aPowerOut } );
         dangling[aId] |= aBit;
     };
 
@@ -226,7 +230,8 @@ SCREEN_ISLANDS BuildScreenIslands( const SCREEN_GEOMETRY& aFacts, const std::vec
                     continue;
 
                 active.push_back( pin.id );
-                addPort( index, pin.id, pin.position, pin.type == ELECTRICAL_PINTYPE::PT_NC ? NC : ANCHOR, 1 );
+                addPort( index, pin.id, pin.position, pin.type == ELECTRICAL_PINTYPE::PT_NC ? NC : ANCHOR, 1,
+                         pin.type == ELECTRICAL_PINTYPE::PT_POWER_OUT );
 
                 if( pin.type == ELECTRICAL_PINTYPE::PT_NC || pin.type == ELECTRICAL_PINTYPE::PT_NIC )
                     dangling[pin.id] = 0;
@@ -269,8 +274,16 @@ SCREEN_ISLANDS BuildScreenIslands( const SCREEN_GEOMETRY& aFacts, const std::vec
     std::vector<std::array<bool, 2>>   entryWire( vertices.size() );
     std::vector<std::array<bool, 2>>   entryBus( vertices.size() );
     std::vector<std::pair<KIID, KIID>> adjacency;
+    std::vector<std::vector<KIID>>     cliques;
     std::vector<std::pair<KIID, KIID>> ncContacts;
     std::vector<std::pair<KIID, KIID>> busLinks;
+    std::vector<std::span<PORT>>       runs;
+
+    auto addPair = []( auto& aPairs, const KIID& aFirst, const KIID& aSecond )
+    {
+        auto pair = std::minmax( aFirst, aSecond );
+        aPairs.emplace_back( pair.first, pair.second );
+    };
 
     auto entryContact = [&]( const PORT& aEntry, const PORT& aOther )
     {
@@ -321,28 +334,77 @@ SCREEN_ISLANDS BuildScreenIslands( const SCREEN_GEOMETRY& aFacts, const std::vec
                 port.kind = BUS;
         }
 
-        for( size_t first = 0; first < point.ports.size(); ++first )
+        // Contact rules see only type, owner and kind, so a symbol's pins of one kind pair as one run
+        const auto runKey = [&]( const PORT& aPort )
         {
-            const PORT& a = point.ports[first];
+            const ITEM_GEOMETRY& fact = *vertices[aPort.vertex];
+            const bool           pin = fact.type == SCH_PIN_T;
+            return std::make_tuple( !pin, pin ? fact.owner : fact.id, aPort.kind, pin ? 0 : aPort.bit );
+        };
 
-            for( size_t second = first + 1; second < point.ports.size(); ++second )
+        // ERC drops power outputs from NC contacts, so one leads its run only when nothing else can
+        std::ranges::sort( point.ports, std::less<>(),
+                           [&]( const PORT& aPort )
+                           {
+                               return std::tuple( runKey( aPort ), aPort.powerOut, aPort.item );
+                           } );
+        runs.clear();
+
+        for( size_t start = 0, end; start < point.ports.size(); start = end )
+        {
+            const auto head = runKey( point.ports[start] );
+
+            for( end = start + 1; end < point.ports.size() && runKey( point.ports[end] ) == head; )
+                ++end;
+
+            runs.emplace_back( point.ports.data() + start, end - start );
+        }
+
+        const auto undangle = [&]( std::span<PORT> aRun )
+        {
+            for( const PORT& port : aRun )
+                dangling[port.item] &= ~port.bit;
+        };
+
+        for( size_t first = 0; first < runs.size(); ++first )
+        {
+            const std::span<PORT> runA = runs[first];
+            const PORT&           a = runA.front();
+            const auto            apart = [&]( const PORT& aPort )
             {
-                const PORT& b = point.ports[second];
+                return aPort.vertex != a.vertex;
+            };
+
+            // Members of one run touch each other too
+            if( ClosesDangling( *vertices[a.vertex], *vertices[a.vertex] ) && std::ranges::any_of( runA, apart ) )
+                undangle( runA );
+
+            for( size_t second = first + 1; second < runs.size(); ++second )
+            {
+                const std::span<PORT> runB = runs[second];
+                const PORT&           b = runB.front();
 
                 if( a.vertex == b.vertex )
                     continue;
 
-                auto pair = std::minmax( a.item, b.item );
-
                 if( ClosesDangling( *vertices[a.vertex], *vertices[b.vertex] ) )
-                    dangling[a.item] &= ~a.bit;
+                    undangle( runA );
 
                 if( ClosesDangling( *vertices[b.vertex], *vertices[a.vertex] ) )
-                    dangling[b.item] &= ~b.bit;
+                    undangle( runB );
 
                 if( a.kind == NC || b.kind == NC )
                 {
-                    ncContacts.emplace_back( pair.first, pair.second );
+                    // NC checks only need each member of a run to meet some member of the other
+                    if( a.kind != b.kind )
+                    {
+                        for( const PORT& port : runA )
+                            addPair( ncContacts, port.item, b.item );
+
+                        for( const PORT& port : runB )
+                            addPair( ncContacts, a.item, port.item );
+                    }
+
                     continue;
                 }
 
@@ -352,7 +414,23 @@ SCREEN_ISLANDS BuildScreenIslands( const SCREEN_GEOMETRY& aFacts, const std::vec
                 if( PROPAGATES[a.kind][b.kind] )
                 {
                     sets.Unite( a.vertex, b.vertex );
-                    adjacency.emplace_back( pair.first, pair.second );
+
+                    for( const PORT& portA : runA )
+                    {
+                        for( const PORT& portB : runB )
+                            addPair( adjacency, portA.item, portB.item );
+                    }
+                }
+            }
+
+            if( runA.size() > 1 && PROPAGATES[a.kind][a.kind] )
+            {
+                std::vector<KIID>& clique = cliques.emplace_back();
+
+                for( const PORT& port : runA )
+                {
+                    sets.Unite( a.vertex, port.vertex );
+                    clique.push_back( port.item );
                 }
             }
         }
@@ -364,11 +442,8 @@ SCREEN_ISLANDS BuildScreenIslands( const SCREEN_GEOMETRY& aFacts, const std::vec
         const std::vector<KIID>& merged = members[index];
 
         // Pins merged by number are stacked or jumpered, so each touches the others wherever they sit
-        for( size_t first = 0; first < merged.size(); ++first )
-        {
-            for( size_t second = first + 1; second < merged.size(); ++second )
-                adjacency.emplace_back( merged[first], merged[second] );
-        }
+        if( merged.size() > 1 )
+            cliques.push_back( merged );
 
         for( const KIID& other : fact.jumperedWith )
         {
@@ -458,6 +533,16 @@ SCREEN_ISLANDS BuildScreenIslands( const SCREEN_GEOMETRY& aFacts, const std::vec
         }
     };
     distribute( adjacency, &ISLAND::adjacency );
+
+    for( std::vector<KIID>& clique : cliques )
+        SortUnique( clique );
+
+    SortUnique( cliques );
+
+    // Every clique member was united, so the whole clique lies in one island
+    for( std::vector<KIID>& clique : cliques )
+        result.islands[islandOf.at( clique.front() )].cliques.push_back( std::move( clique ) );
+
     distribute( ncContacts, &ISLAND::ncContacts );
     distribute( busLinks, &ISLAND::busEntryLinks );
 

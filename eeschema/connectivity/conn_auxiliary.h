@@ -30,6 +30,7 @@ struct ISLAND_AUX
 {
     std::vector<KIID>                  items;
     std::vector<std::pair<KIID, KIID>> adjacency;
+    std::vector<std::vector<KIID>>     cliques;
     std::map<KIID, uint8_t>            dangling;
     std::vector<std::pair<KIID, KIID>> busEntryLinks;
     std::vector<std::pair<KIID, KIID>> ncContacts;
@@ -66,7 +67,12 @@ public:
     using ISLAND_INDEX = std::map<ITEM_KEY, RECORD_KEY, KEY_LESS>;
     using AREA_INDEX = std::map<ITEM_KEY, std::vector<KIID>, KEY_LESS>;
 
-    using NEIGHBOR_INDEX = std::map<ITEM_KEY, std::vector<KIID>, KEY_LESS>;
+    struct NEIGHBORS
+    {
+        std::vector<KIID>     items;   ///< Adjacency partners, sorted.
+        std::vector<uint32_t> cliques; ///< Indices into the island's cliques.
+    };
+    using NEIGHBOR_INDEX = std::map<ITEM_KEY, NEIGHBORS, KEY_LESS>;
 
     explicit AUXILIARY( SESSION_KEYS& aKeys );
 
@@ -82,9 +88,11 @@ public:
     const ISLANDS&                       Islands() const { return m_islands; }
     const AREAS&                         RuleAreas() const { return m_areas; }
     const ISLAND_INDEX&                  IslandOf() const { return m_islandOf; }
-    const NEIGHBOR_INDEX&                NeighborsOf() const { return m_neighborsOf; }
     const AREA_INDEX&                    RuleAreasOf() const { return m_ruleAreasOf; }
     const std::map<SCREEN_ID, uint64_t>& ScreenRevisions() const { return m_screenRevisions; }
+
+    /// The items that touch aItem directly, sorted and unique.
+    std::vector<KIID> Neighbors( const ITEM_KEY& aItem ) const;
 
 private:
     SESSION_KEYS&                 m_keys;

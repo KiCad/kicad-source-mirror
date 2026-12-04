@@ -764,9 +764,7 @@ std::vector<UNCONNECTED_PIN> ENGINE::UnconnectedPins() const
 
             if( island.value.dangling.at( pin.id ) == 0 )
             {
-                if( const auto found = auxiliary.NeighborsOf().find( { pin.id, key.inst } );
-                    found != auxiliary.NeighborsOf().end() )
-                    attached = std::ranges::any_of( found->second, contact );
+                attached = std::ranges::any_of( auxiliary.Neighbors( { pin.id, key.inst } ), contact );
 
                 for( const auto& [first, second] : island.value.ncContacts )
                 {
@@ -834,7 +832,9 @@ std::vector<LABEL_WIRE_CONFLICT> ENGINE::LabelWireConflicts() const
     wxASSERT( wxThread::IsMain() );
     std::map<std::pair<KIID_PATH, VECTOR2I>, LABEL_WIRE_CONFLICT, SHEET_POSITION_LESS> locations;
 
-    for( const auto& [key, neighbors] : m_published.Auxiliary().NeighborsOf() )
+    const auto& auxiliary = m_published.Auxiliary();
+
+    for( const auto& [key, island] : auxiliary.IslandOf() )
     {
         const auto& facts = m_inputs.InstanceScreenFacts( key.inst ).items;
         const ITEM_FACT* label = findFact( facts, key.item );
@@ -845,7 +845,7 @@ std::vector<LABEL_WIRE_CONFLICT> ENGINE::LabelWireConflicts() const
         const VECTOR2I position = label->ports.front().position;
         std::vector<KIID> wires;
 
-        for( const KIID& id : neighbors )
+        for( const KIID& id : auxiliary.Neighbors( key ) )
         {
             const ITEM_FACT* wire = findFact( facts, id );
 

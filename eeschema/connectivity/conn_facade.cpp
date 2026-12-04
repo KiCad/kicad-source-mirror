@@ -1189,15 +1189,10 @@ std::vector<SCH_ITEM*> ITEM_VIEW::ConnectedItems() const
     if( !state || !state->Row( m_item ) )
         return result;
 
-    const auto& neighbors = state->engine.Published().Auxiliary().NeighborsOf();
-    const auto found = neighbors.find( m_item );
+    const std::vector<KIID> neighbors = state->engine.Published().Auxiliary().Neighbors( m_item );
+    result.reserve( neighbors.size() );
 
-    if( found == neighbors.end() )
-        return result;
-
-    result.reserve( found->second.size() );
-
-    for( const KIID& id : found->second )
+    for( const KIID& id : neighbors )
     {
         if( SCH_ITEM* item = state->Resolve( { id, m_item.inst } ) )
             result.push_back( item );

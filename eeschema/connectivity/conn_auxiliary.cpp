@@ -169,13 +169,15 @@ void AUXILIARY::Update( std::span<const FRAME_INSTANCE> aFrame, const INPUT_STOR
                 const ISLAND_AUX& value = oldPosition->second.value;
 
                 if( value.items == island.items && value.adjacency == island.adjacency
-                    && value.dangling == island.dangling && value.busEntryLinks == island.busEntryLinks
-                    && value.ncContacts == island.ncContacts && value.atoms == record->value.atoms )
+                    && value.cliques == island.cliques && value.dangling == island.dangling
+                    && value.busEntryLinks == island.busEntryLinks && value.ncContacts == island.ncContacts
+                    && value.atoms == record->value.atoms )
                     continue;
             }
 
-            stage.value = std::make_unique<ISLAND_AUX>( island.items, island.adjacency, island.dangling,
-                                                        island.busEntryLinks, island.ncContacts, record->value.atoms );
+            stage.value = std::make_unique<ISLAND_AUX>( island.items, island.adjacency, island.cliques,
+                                                        island.dangling, island.busEntryLinks, island.ncContacts,
+                                                        record->value.atoms );
         }
 
         for( const auto& area : facts->value.ruleAreas )
@@ -242,23 +244,30 @@ void AUXILIARY::Update( std::span<const FRAME_INSTANCE> aFrame, const INPUT_STOR
         if( entry.value )
         {
             aChanges.changedIslands.push_back( key );
-            std::unordered_map<KIID, std::vector<KIID>*> neighborLists;
+            std::unordered_map<KIID, NEIGHBORS*> neighborLists;
 
             // An endpoint's map value remains stable while its island's adjacency is appended
-            const auto appendNeighbor = [&]( const KIID& item, const KIID& neighbor )
+            const auto neighborsOf = [&]( const KIID& item ) -> NEIGHBORS&
             {
                 auto [found, inserted] = neighborLists.try_emplace( item, nullptr );
 
                 if( inserted )
                     found->second = &m_neighborsOf[{ item, key.inst }];
 
-                found->second->push_back( neighbor );
+                return *found->second;
             };
 
             for( const auto& [first, second] : entry.value->adjacency )
             {
-                appendNeighbor( first, second );
-                appendNeighbor( second, first );
+                neighborsOf( first ).items.push_back( second );
+                neighborsOf( second ).items.push_back( first );
+            }
+
+            // Cliques stay shared so stacked pins cost memory linear in their count
+            for( uint32_t index = 0; index < entry.value->cliques.size(); ++index )
+            {
+                for( const KIID& id : entry.value->cliques[index] )
+                    neighborsOf( id ).cliques.push_back( index );
             }
 
             for( const KIID& id : entry.value->items )
@@ -268,7 +277,7 @@ void AUXILIARY::Update( std::span<const FRAME_INSTANCE> aFrame, const INPUT_STOR
 
                 if( neighbors != m_neighborsOf.end() )
                 {
-                    auto& values = neighbors->second;
+                    auto& values = neighbors->second.items;
                     std::sort( values.begin(), values.end() );
                     values.erase( std::unique( values.begin(), values.end() ), values.end() );
                 }
@@ -362,6 +371,30 @@ void AUXILIARY::Update( std::span<const FRAME_INSTANCE> aFrame, const INPUT_STOR
     m_screenRevisions = aInputs.ScreenRevisions();
     m_instances = std::move( instances );
     m_sourceVersion = sourceVersion;
+}
+
+std::vector<KIID> AUXILIARY::Neighbors( const ITEM_KEY& aItem ) const
+{
+    const auto found = m_neighborsOf.find( aItem );
+
+    if( found == m_neighborsOf.end() )
+        return {};
+
+    std::vector<KIID> result = found->second.items;
+
+    if( !found->second.cliques.empty() )
+    {
+        const ISLAND_AUX& island = m_islands.at( m_islandOf.at( aItem ) ).value;
+
+        for( uint32_t index : found->second.cliques )
+            result.insert( result.end(), island.cliques[index].begin(), island.cliques[index].end() );
+
+        std::sort( result.begin(), result.end() );
+        result.erase( std::unique( result.begin(), result.end() ), result.end() );
+        std::erase( result, aItem.item );
+    }
+
+    return result;
 }
 
 void AUXILIARY::Clear()

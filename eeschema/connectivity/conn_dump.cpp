@@ -389,10 +389,8 @@ SCH_CONNECTIVITY::DUMP_ROWS SCH_CONNECTIVITY::CaptureRows( SCHEMATIC& aSchematic
             row.value.type = CONNECTION_TYPE::NET;
         }
 
-        const auto neighbors = auxiliary.NeighborsOf().find( key );
-
-        if( neighbors != auxiliary.NeighborsOf().end() )
-            row.connected.insert( neighbors->second.begin(), neighbors->second.end() );
+        const std::vector<KIID> neighbors = auxiliary.Neighbors( key );
+        row.connected.insert( neighbors.begin(), neighbors.end() );
 
         rows.emplace( std::pair( path, key.item ), std::move( row ) );
     }

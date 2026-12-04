@@ -557,4 +557,34 @@ BOOST_AUTO_TEST_CASE( NativePassthroughCommitRebuildsNetChains )
     BOOST_CHECK_EQUAL( longestChain(), originalLength );
 }
 
+// Six pins meeting at one point must store linear contacts yet each still neighbors the rest
+BOOST_AUTO_TEST_CASE( StackedPinContactsAreLinear )
+{
+    SETTINGS_MANAGER           settings;
+    std::unique_ptr<SCHEMATIC> schematic;
+    KI_TEST::LoadSchematic( settings, "issue26215/stacked", schematic );
+    FACADE facade;
+    facade.Update( *schematic, true );
+
+    const auto& auxiliary = facade.Published().Auxiliary();
+    BOOST_REQUIRE_EQUAL( auxiliary.Islands().size(), 1 );
+
+    const auto& [key, island] = *auxiliary.Islands().begin();
+    const size_t pins = island.value.items.size();
+    size_t       stored = island.value.adjacency.size();
+
+    for( const std::vector<KIID>& clique : island.value.cliques )
+        stored += clique.size();
+
+    BOOST_REQUIRE_EQUAL( pins, 6 );
+    BOOST_CHECK_LE( stored, 2 * pins );
+
+    for( const KIID& pin : island.value.items )
+    {
+        std::vector<KIID> expected = island.value.items;
+        std::erase( expected, pin );
+        BOOST_CHECK( auxiliary.Neighbors( { pin, key.inst } ) == expected );
+    }
+}
+
 BOOST_AUTO_TEST_SUITE_END()

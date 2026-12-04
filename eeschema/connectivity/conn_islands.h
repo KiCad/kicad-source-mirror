@@ -65,6 +65,7 @@ struct ISLAND
     std::vector<KIID>                  vertices;
     std::vector<KIID>                  items;
     std::vector<std::pair<KIID, KIID>> adjacency;
+    std::vector<std::vector<KIID>>     cliques; ///< Groups whose items all touch one another.
     std::map<KIID, uint8_t>            dangling;
     std::vector<std::pair<KIID, KIID>> busEntryLinks;
     std::vector<std::pair<KIID, KIID>> ncContacts;
@@ -84,6 +85,8 @@ struct SCREEN_ISLANDS
  * entries. Unit zero selects every unit. Dangling bits follow port order
  * (start = 1, end = 2); pin members each have their own single-port state.
  * Adjacency and NC pairs are undirected and ordered; bus links are (entry, bus item).
+ * Cliques are sorted groups whose items all touch one another. NC pairs skip NC-to-NC contacts
+ * and pair each member of a stacked run with one member of each run it touches.
  */
 SCREEN_ISLANDS BuildScreenIslands( const SCREEN_GEOMETRY& aGeometry, const std::vector<std::pair<KIID, int>>& aUnits );
 } // namespace SCH_CONNECTIVITY
