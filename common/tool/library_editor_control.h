@@ -15,8 +15,7 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-#ifndef LIBRARY_EDITOR_CONTROL_H
-#define LIBRARY_EDITOR_CONTROL_H
+#pragma once
 
 #include <tool/conditional_menu.h>
 #include <tool/tool_interactive.h>
@@ -57,22 +56,23 @@ public:
     int TeamPartAction( const TOOL_EVENT& aEvent );
 
     bool RenameLibrary( const wxString& aTitle, const wxString& aName,
-                        std::function<bool( const wxString& aNewName )> aValidator );
+                        std::function<bool( const wxString& aNewName )> aNameValidator,
+                        wxValidator* aCharValidator = nullptr );
 
 private:
-    void changeSelectedPinStatus( const bool aPin );
+    void changeSelectedPinStatus( bool aPin );
 
     /// Set up handlers for various events.
     void setTransitions() override;
 
     void regenerateLibraryTree();
 
-    MDW_PART_EDITOR*    partEditor() const;
-    wxString            selectedLibraryName() const;
+    MDW_PART_EDITOR* partEditor() const;
+
+    wxString selectedLibraryName() const;
+
     std::vector<LIB_ID> selectedLibIds() const;
 
 private:
     EDA_DRAW_FRAME* m_frame;
 };
-
-#endif  // LIBRARY_EDITOR_CONTROL_H

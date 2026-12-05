@@ -20,6 +20,7 @@
 #include <tool/conditional_menu.h>
 #include <tool/tool_menu.h>
 #include <dialogs/dialog_mdw_library_checkin.h>
+#include <dialogs/dialog_text_entry.h>
 #include <eda_draw_frame.h>
 #include <widgets/lib_tree.h>
 #include <widgets/mdw_part_actions.h>
@@ -251,30 +252,33 @@ int LIBRARY_EDITOR_CONTROL::LibraryTreeSearch( const TOOL_EVENT& aEvent )
 }
 
 
-class RENAME_DIALOG : public wxTextEntryDialog
+class RENAME_DIALOG : public WX_TEXT_ENTRY_DIALOG
 {
 public:
     RENAME_DIALOG( wxWindow* aParent, const wxString& aTitle, const wxString& aName,
                    std::function<bool( const wxString& newName )> aValidator ) :
-            wxTextEntryDialog( aParent, _( "New name:" ), aTitle, aName ),
-            m_validator( std::move( aValidator ) )
+            WX_TEXT_ENTRY_DIALOG( aParent, _( "New name:" ), aTitle, aName ),
+            m_nameValidator( std::move( aValidator ) )
     { }
 
-protected:
     bool TransferDataFromWindow() override
     {
-        return m_validator( m_textctrl->GetValue().Trim( true ).Trim( false ) );
+        return m_nameValidator( m_textCtrl->GetValue().Trim( true ).Trim( false ) );
     }
 
 private:
-    std::function<bool( const wxString& aNewName )> m_validator;
+    std::function<bool( const wxString& aNewName )> m_nameValidator;
 };
 
 
 bool LIBRARY_EDITOR_CONTROL::RenameLibrary( const wxString& aTitle, const wxString& aName,
-                                            std::function<bool( const wxString& aNewName )> aValidator )
+                                            std::function<bool( const wxString& aNewName )> aNameValidator,
+                                            wxValidator* aCharValidator )
 {
-    RENAME_DIALOG dlg( m_frame, aTitle, aName, std::move( aValidator ) );
+    RENAME_DIALOG dlg( m_frame, aTitle, aName, std::move( aNameValidator ) );
+
+    if( aCharValidator )
+        dlg.SetTextValidator( *aCharValidator );
 
     return dlg.ShowModal() == wxID_OK;
 }
