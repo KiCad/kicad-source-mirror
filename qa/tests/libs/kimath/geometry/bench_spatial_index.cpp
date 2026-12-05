@@ -43,8 +43,7 @@ struct BBOX
 };
 
 
-std::vector<BBOX> generateRandomBoxes( int aCount, int aMaxCoord, int aMaxSize,
-                                        std::mt19937& aRng )
+std::vector<BBOX> generateRandomBoxes( int aCount, int aMaxCoord, int aMaxSize, std::mt19937& aRng )
 {
     std::uniform_int_distribution<int> coordDist( 0, aMaxCoord );
     std::uniform_int_distribution<int> sizeDist( 1, aMaxSize );
@@ -85,16 +84,16 @@ BOOST_AUTO_TEST_SUITE( SpatialIndexBenchmark )
 BOOST_AUTO_TEST_CASE( DRCWorkload )
 {
     // DRC pattern: bulk insert, then many range queries
-    const std::vector<int> scales = { 1000, 10000, 100000 };
+    const std::vector<int>    scales = { 1000, 10000, 100000 };
     std::vector<BENCH_RESULT> results;
 
     for( int N : scales )
     {
-        std::mt19937 rng( 42 );
-        auto boxes = generateRandomBoxes( N, 1000000, 10000, rng );
+        std::mt19937      rng( 42 );
+        std::vector<BBOX> boxes = generateRandomBoxes( N, 1000000, 10000, rng );
 
         // Generate query boxes (viewport-sized regions)
-        auto queries = generateRandomBoxes( 1000, 1000000, 50000, rng );
+        std::vector<BBOX> queries = generateRandomBoxes( 1000, 1000000, 50000, rng );
 
         // --- Old RTree ---
         {
@@ -119,11 +118,12 @@ BOOST_AUTO_TEST_CASE( DRCWorkload )
 
             for( const BBOX& q : queries )
             {
-                auto visitor = [&totalFound]( intptr_t )
-                {
-                    totalFound++;
-                    return true;
-                };
+                auto visitor =
+                        [&totalFound]( intptr_t )
+                        {
+                            totalFound++;
+                            return true;
+                        };
 
                 oldTree.Search( q.min, q.max, visitor );
             }
@@ -153,7 +153,7 @@ BOOST_AUTO_TEST_CASE( DRCWorkload )
             for( int i = 0; i < N; ++i )
                 builder.Add( boxes[i].min, boxes[i].max, static_cast<intptr_t>( i ) );
 
-            auto packedTree = builder.Build();
+            KIRTREE::PACKED_RTREE packedTree = builder.Build();
             result.buildMs = buildTimer.msecs();
             result.memoryBytes = packedTree.MemoryUsage();
 
@@ -163,11 +163,12 @@ BOOST_AUTO_TEST_CASE( DRCWorkload )
 
             for( const BBOX& q : queries )
             {
-                auto visitor = [&totalFound]( intptr_t )
-                {
-                    totalFound++;
-                    return true;
-                };
+                auto visitor =
+                        [&totalFound]( intptr_t )
+                        {
+                            totalFound++;
+                            return true;
+                        };
 
                 packedTree.Search( q.min, q.max, visitor );
             }
@@ -205,11 +206,12 @@ BOOST_AUTO_TEST_CASE( DRCWorkload )
 
             for( const BBOX& q : queries )
             {
-                auto visitor = [&totalFound]( intptr_t )
-                {
-                    totalFound++;
-                    return true;
-                };
+                auto visitor =
+                        [&totalFound]( intptr_t )
+                        {
+                            totalFound++;
+                            return true;
+                        };
 
                 dynTree.Search( q.min, q.max, visitor );
             }
@@ -242,8 +244,7 @@ BOOST_AUTO_TEST_CASE( DRCWorkload )
     }
 
     // Write to file if output directory exists
-    std::filesystem::path outputDir( std::filesystem::temp_directory_path()
-                                     / "kicad_bench" );
+    std::filesystem::path outputDir( std::filesystem::temp_directory_path() / "kicad_bench" );
     std::filesystem::create_directories( outputDir );
     std::ofstream out( outputDir / "spatial_index_drc.json" );
 
@@ -275,8 +276,8 @@ BOOST_AUTO_TEST_CASE( RouterWorkload )
     {
         // --- Old RTree baseline ---
         {
-            std::mt19937 rng( 123 );
-            auto boxes = generateRandomBoxes( N, 100000, 5000, rng );
+            std::mt19937      rng( 123 );
+            std::vector<BBOX> boxes = generateRandomBoxes( N, 100000, 5000, rng );
 
             RTree<intptr_t, int, 2, double, 8, 4> oldTree;
 
@@ -307,21 +308,20 @@ BOOST_AUTO_TEST_CASE( RouterWorkload )
                     std::uniform_int_distribution<int> idxDist( 0, boxes.size() - 1 );
                     int idx = idxDist( rng );
 
-                    oldTree.Remove( boxes[idx].min, boxes[idx].max,
-                                    static_cast<intptr_t>( idx ) );
+                    oldTree.Remove( boxes[idx].min, boxes[idx].max, static_cast<intptr_t>( idx ) );
                 }
                 else
                 {
                     int min[2] = { coordDist( rng ), coordDist( rng ) };
-                    int max[2] = { min[0] + sizeDist( rng ) * 5,
-                                   min[1] + sizeDist( rng ) * 5 };
+                    int max[2] = { min[0] + sizeDist( rng ) * 5, min[1] + sizeDist( rng ) * 5 };
                     int found = 0;
 
-                    auto visitor = [&found]( intptr_t )
-                    {
-                        found++;
-                        return true;
-                    };
+                    auto visitor =
+                            [&found]( intptr_t )
+                            {
+                                found++;
+                                return true;
+                            };
 
                     oldTree.Search( min, max, visitor );
                 }
@@ -335,8 +335,8 @@ BOOST_AUTO_TEST_CASE( RouterWorkload )
 
         // --- Dynamic RTree ---
         {
-            std::mt19937 rng( 123 );
-            auto boxes = generateRandomBoxes( N, 100000, 5000, rng );
+            std::mt19937      rng( 123 );
+            std::vector<BBOX> boxes = generateRandomBoxes( N, 100000, 5000, rng );
 
             KIRTREE::DYNAMIC_RTREE<intptr_t, int, 2> dynTree;
 
@@ -371,22 +371,21 @@ BOOST_AUTO_TEST_CASE( RouterWorkload )
                     std::uniform_int_distribution<int> idxDist( 0, boxes.size() - 1 );
                     int idx = idxDist( rng );
 
-                    dynTree.Remove( boxes[idx].min, boxes[idx].max,
-                                    static_cast<intptr_t>( idx ) );
+                    dynTree.Remove( boxes[idx].min, boxes[idx].max, static_cast<intptr_t>( idx ) );
                     removeCount++;
                 }
                 else
                 {
                     int min[2] = { coordDist( rng ), coordDist( rng ) };
-                    int max[2] = { min[0] + sizeDist( rng ) * 5,
-                                   min[1] + sizeDist( rng ) * 5 };
+                    int max[2] = { min[0] + sizeDist( rng ) * 5, min[1] + sizeDist( rng ) * 5 };
                     int found = 0;
 
-                    auto visitor = [&found]( intptr_t )
-                    {
-                        found++;
-                        return true;
-                    };
+                    auto visitor =
+                            [&found]( intptr_t )
+                            {
+                                found++;
+                                return true;
+                            };
 
                     dynTree.Search( min, max, visitor );
                     queryCount++;
@@ -417,10 +416,10 @@ BOOST_AUTO_TEST_CASE( ViewportWorkload )
         std::mt19937 rng( 77 );
 
         // Board items: spread across a 400mm x 300mm board in nanometers
-        auto boxes = generateRandomBoxes( N, 400000000, 2000000, rng );
+        std::vector<BBOX> boxes = generateRandomBoxes( N, 400000000, 2000000, rng );
 
         // Viewport queries: typical screen-sized regions (~50mm x 40mm window)
-        auto queries = generateRandomBoxes( 2000, 400000000, 50000000, rng );
+        std::vector<BBOX> queries = generateRandomBoxes( 2000, 400000000, 50000000, rng );
 
         // --- Old RTree ---
         {
@@ -444,7 +443,12 @@ BOOST_AUTO_TEST_CASE( ViewportWorkload )
 
             for( const BBOX& q : queries )
             {
-                auto visitor = []( intptr_t ) { return true; };
+                auto visitor =
+                        []( intptr_t )
+                        {
+                            return true;
+                        };
+
                 oldTree.Search( q.min, q.max, visitor );
             }
 
@@ -480,7 +484,12 @@ BOOST_AUTO_TEST_CASE( ViewportWorkload )
 
             for( const BBOX& q : queries )
             {
-                auto visitor = []( intptr_t ) { return true; };
+                auto visitor =
+                        []( intptr_t )
+                        {
+                            return true;
+                        };
+
                 dynTree.Search( q.min, q.max, visitor );
             }
 
@@ -540,8 +549,8 @@ BOOST_AUTO_TEST_CASE( RouterBranchWorkload )
 
     for( int N : scales )
     {
-        std::mt19937 rng( 555 );
-        auto boxes = generateRandomBoxes( N, 100000, 5000, rng );
+        std::mt19937      rng( 555 );
+        std::vector<BBOX> boxes = generateRandomBoxes( N, 100000, 5000, rng );
 
         // Old pattern: build tree, then copy all items into a new tree
         {
@@ -555,13 +564,14 @@ BOOST_AUTO_TEST_CASE( RouterBranchWorkload )
 
             RTree<intptr_t, int, 2, double, 8, 4> dstTree;
 
-            auto copyVisitor = [&dstTree, &boxes]( intptr_t val )
-            {
-                int idx = static_cast<int>( val );
+            auto copyVisitor =
+                    [&dstTree, &boxes]( intptr_t val )
+                    {
+                        int idx = static_cast<int>( val );
 
-                dstTree.Insert( boxes[idx].min, boxes[idx].max, val );
-                return true;
-            };
+                        dstTree.Insert( boxes[idx].min, boxes[idx].max, val );
+                        return true;
+                    };
 
             int allMin[2] = { INT_MIN, INT_MIN };
             int allMax[2] = { INT_MAX, INT_MAX };
@@ -582,7 +592,7 @@ BOOST_AUTO_TEST_CASE( RouterBranchWorkload )
             PROF_TIMER timer;
             timer.Start();
 
-            auto clone = srcTree.Clone();
+            KIRTREE::COW_RTREE<intptr_t, int, 2> clone = srcTree.Clone();
 
             double cloneMs = timer.msecs();
 
@@ -602,8 +612,8 @@ BOOST_AUTO_TEST_CASE( CowWorkload )
 
     for( int N : scales )
     {
-        std::mt19937 rng( 456 );
-        auto boxes = generateRandomBoxes( N, 100000, 5000, rng );
+        std::mt19937      rng( 456 );
+        std::vector<BBOX> boxes = generateRandomBoxes( N, 100000, 5000, rng );
 
         KIRTREE::COW_RTREE<intptr_t, int, 2> parent;
 
@@ -614,8 +624,8 @@ BOOST_AUTO_TEST_CASE( CowWorkload )
         PROF_TIMER timer;
         timer.Start();
 
-        auto clone = parent.Clone();
-        double cloneMs = timer.msecs();
+        KIRTREE::COW_RTREE<intptr_t, int, 2> clone = parent.Clone();
+        double                               cloneMs = timer.msecs();
 
         // Insert 100 items into clone
         std::uniform_int_distribution<int> coordDist( 0, 100000 );
@@ -629,7 +639,7 @@ BOOST_AUTO_TEST_CASE( CowWorkload )
         }
 
         // Run queries on both
-        auto queries = generateRandomBoxes( 500, 100000, 20000, rng );
+        std::vector<BBOX> queries = generateRandomBoxes( 500, 100000, 20000, rng );
 
         PROF_TIMER queryTimer;
         queryTimer.Start();
@@ -638,11 +648,12 @@ BOOST_AUTO_TEST_CASE( CowWorkload )
         {
             int found = 0;
 
-            auto visitor = [&found]( intptr_t )
-            {
-                found++;
-                return true;
-            };
+            auto visitor =
+                    [&found]( intptr_t )
+                    {
+                        found++;
+                        return true;
+                    };
 
             clone.Search( q.min, q.max, visitor );
         }
@@ -665,9 +676,9 @@ BOOST_AUTO_TEST_CASE( CowWorkload )
 BOOST_AUTO_TEST_CASE( CowDepthWorkload )
 {
     // Chain of clones at various depths
-    const int N = 1000;
-    std::mt19937 rng( 789 );
-    auto boxes = generateRandomBoxes( N, 100000, 5000, rng );
+    const             int N = 1000;
+    std::mt19937      rng( 789 );
+    std::vector<BBOX> boxes = generateRandomBoxes( N, 100000, 5000, rng );
 
     KIRTREE::COW_RTREE<intptr_t, int, 2> root;
 
@@ -690,7 +701,7 @@ BOOST_AUTO_TEST_CASE( CowDepthWorkload )
         double cloneMs = timer.msecs();
 
         // Query the deepest clone
-        auto queries = generateRandomBoxes( 200, 100000, 20000, rng );
+        std::vector<BBOX> queries = generateRandomBoxes( 200, 100000, 20000, rng );
         int totalFound = 0;
 
         PROF_TIMER queryTimer;
@@ -698,11 +709,12 @@ BOOST_AUTO_TEST_CASE( CowDepthWorkload )
 
         for( const BBOX& q : queries )
         {
-            auto visitor = [&totalFound]( intptr_t )
-            {
-                totalFound++;
-                return true;
-            };
+            auto visitor =
+                    [&totalFound]( intptr_t )
+                    {
+                        totalFound++;
+                        return true;
+                    };
 
             chain.back().Search( q.min, q.max, visitor );
         }
