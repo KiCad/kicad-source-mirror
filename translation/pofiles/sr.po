@@ -13,9 +13,8 @@ msgstr ""
 "Project-Id-Version: KiCad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-12-05 03:28+0000\n"
-"Last-Translator: Seth Hillbrand "
-"<sethhillbrand@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-06 09:41+0000\n"
+"Last-Translator: Damjan <damjan_prerad@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Serbian <https://hosted.weblate.org/projects/kicad/master-"
 "source/sr/>\n"
 "Language: sr\n"
@@ -1966,7 +1965,7 @@ msgstr "Није могуће покренути додатак"
 #: common/api/api_plugin_manager.cpp:1145
 #, c-format
 msgid "error code %d"
-msgstr "Код грешке: %d"
+msgstr "код грешке: %d"
 
 #: common/api/api_plugin_manager.cpp:937 common/api/api_plugin_manager.cpp:1035
 #: common/api/api_plugin_manager.cpp:1148
@@ -13346,12 +13345,12 @@ msgstr "Директоријум"
 #: common/json_schema_validator.cpp:42
 #, c-format
 msgid "schema file '%s' not found"
-msgstr "Датотека JSON шеме '%s' није пронађена"
+msgstr "датотека шеме '%s' није пронађена"
 
 #: common/json_schema_validator.cpp:47 common/json_schema_validator.cpp:61
 #, c-format
 msgid "Error loading schema: %s"
-msgstr "Грешка при учитавању JSON шеме: %s"
+msgstr "Грешка при учитавању шеме: %s"
 
 #: common/kidialog.cpp:53
 msgid "Do not show again"
