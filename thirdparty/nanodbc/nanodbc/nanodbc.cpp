@@ -1519,7 +1519,6 @@ public:
     {
         if (open() && connected())
         {
-            NANODBC_CALL(SQLCancel, stmt_);
             reset_parameters();
             deallocate_handle(stmt_, SQL_HANDLE_STMT);
         }
@@ -1555,11 +1554,6 @@ public:
     {
         if (open() && connected())
         {
-            RETCODE rc;
-            NANODBC_CALL_RC(SQLCancel, rc, stmt_);
-            if (!success(rc))
-                NANODBC_THROW_DATABASE_ERROR(stmt_, SQL_HANDLE_STMT);
-
             reset_parameters();
             deallocate_handle(stmt_, SQL_HANDLE_STMT);
         }

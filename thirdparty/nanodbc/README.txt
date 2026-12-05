@@ -23,3 +23,7 @@ does, instead of throwing null_access_error.
 Note: size() and list_datasources()/list_drivers() measure SQLCHAR strings without
 std::char_traits, backported from upstream nanodbc PR #434 (5ce9504ccfb6). libc++ deprecates
 char_traits for unsigned short, which is SQLWCHAR on macOS. Upstream 3.0.8 already has it.
+
+Note: The statement destructor and close() no longer call SQLCancel before freeing the handle.
+SQLFreeHandle already discards pending results. MariaDB Connector/ODBC 3.2.6 and 3.2.7 leave the connection
+locked after SQLCancel, so the next call on it hangs on Linux and aborts on Windows (KiCad issue 25476).
