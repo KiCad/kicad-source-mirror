@@ -11,7 +11,8 @@ msgstr ""
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:00-0700\n"
 "PO-Revision-Date: 2026-12-05 03:25+0000\n"
-"Last-Translator: Damjan <damjan_prerad@users.noreply.hosted.weblate.org>\n"
+"Last-Translator: Seth Hillbrand "
+"<sethhillbrand@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Serbian <https://hosted.weblate.org/projects/kicad/v10/sr/>\n"
 "Language: sr\n"
 "MIME-Version: 1.0\n"
@@ -2041,7 +2042,7 @@ msgstr "Извези у фајл..."
 #: bitmap2component/bitmap2cmp_panel_base.cpp:203
 #: pcbnew/board_stackup_manager/panel_board_stackup_base.cpp:147
 msgid "Export to Clipboard"
-msgstr "Извези у Clipboard"
+msgstr "Извези у привремену меморију"
 
 #: bitmap2component/bitmap2component.cpp:404
 msgid "No shape in black and white image to convert: no outline created."
@@ -34711,19 +34712,19 @@ msgstr "Напомена: Вредности су минималне (према
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_ipc2221_base.cpp:76
 msgid "B1"
-msgstr "Б1"
+msgstr "B1"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_ipc2221_base.cpp:77
 msgid "B2"
-msgstr "Б2"
+msgstr "B2"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_ipc2221_base.cpp:78
 msgid "B3"
-msgstr "Б3"
+msgstr "B3"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_ipc2221_base.cpp:79
 msgid "B4"
-msgstr "Б4"
+msgstr "B4"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_ipc2221_base.cpp:80
 msgid "A5"
@@ -34810,8 +34811,7 @@ msgstr "E1,E3,E6,E12"
 
 #: pcb_calculator/calculator_panels/panel_fusing_current.cpp:231
 msgid "Current calculation is underestimated due to long fusing time."
-msgstr ""
-"Тренутни прорачун је потцењен због предугог времена прегоревања осигурача."
+msgstr "Прорачун струје је потцењен због предугог времена прегоревања вода."
 
 #: pcb_calculator/calculator_panels/panel_fusing_current_base.cpp:31
 msgid "Ambient temperature:"
@@ -34834,7 +34834,7 @@ msgstr "Дебљина проводника:"
 
 #: pcb_calculator/calculator_panels/panel_fusing_current_base.cpp:106
 msgid "Time to fuse:"
-msgstr "Време прегоревања осигурача:"
+msgstr "Време прегоревања вода:"
 
 #: pcb_calculator/calculator_panels/panel_fusing_current_base.cpp:113
 msgid "s"
@@ -35145,7 +35145,7 @@ msgstr "Vref мора да испуњава услов VrefMin < VrefTyp < VrefM
 
 #: pcb_calculator/calculator_panels/panel_regulator.cpp:422
 msgid "Incorrect value for R1 R2"
-msgstr "Нетачна вриједност за R1 R2"
+msgstr "Нетачна вредност за R1 R2"
 
 #: pcb_calculator/calculator_panels/panel_regulator.cpp:437
 msgid "Iadj must IadjTyp < IadjMax"
@@ -35177,7 +35177,7 @@ msgstr "Стандардни тип"
 #: pcb_calculator/calculator_panels/panel_regulator_base.cpp:33
 #: pcb_calculator/dialogs/dialog_regulator_form_base.cpp:64
 msgid "3 Terminal Type"
-msgstr "3-о терминални тип"
+msgstr "Тип са 3 прикључка"
 
 #: pcb_calculator/calculator_panels/panel_regulator_base.cpp:55
 #: pcb_calculator/calculator_panels/panel_rf_attenuators_base.cpp:184
@@ -35261,7 +35261,7 @@ msgstr "Iadj:"
 
 #: pcb_calculator/calculator_panels/panel_regulator_base.cpp:258
 msgid "For 3 terminal regulators only, the  Adjust pin current."
-msgstr "Само за троприкључне регулаторе, подеси струју извода за подешавање."
+msgstr "Само за троприкључне регулаторе: струја извода ADJ."
 
 #: pcb_calculator/calculator_panels/panel_regulator_base.cpp:278
 msgid "Overall tolerance:"
@@ -35366,7 +35366,7 @@ msgstr "Дужина проводника:"
 
 #: pcb_calculator/calculator_panels/panel_track_width_base.cpp:66
 msgid "Copper resistivity:"
-msgstr "Oтпорност бакра:"
+msgstr "Отпорност бакра:"
 
 #: pcb_calculator/calculator_panels/panel_track_width_base.cpp:95
 msgid "External Layer Tracks"
@@ -35421,7 +35421,7 @@ msgstr "Микротракасти вод"
 
 #: pcb_calculator/calculator_panels/panel_transline_base.cpp:24
 msgid "Coupled Microstrip Line"
-msgstr "Спрeгнути микротракасти вод"
+msgstr "Спрегнути микротракасти вод"
 
 #: pcb_calculator/calculator_panels/panel_transline_base.cpp:25
 msgid "Stripline"
@@ -35429,7 +35429,7 @@ msgstr "Тракасти вод"
 
 #: pcb_calculator/calculator_panels/panel_transline_base.cpp:26
 msgid "Coupled Stripline"
-msgstr "Спрeгнути тракасти вод"
+msgstr "Спрегнути тракасти вод"
 
 #: pcb_calculator/calculator_panels/panel_transline_base.cpp:27
 msgid "Coplanar wave guide"
@@ -35550,15 +35550,15 @@ msgstr "Дебљина метализације (T):"
 
 #: pcb_calculator/calculator_panels/panel_via_size_base.cpp:57
 msgid "Via length:"
-msgstr "Дужина вие:"
+msgstr "Дужина вије:"
 
 #: pcb_calculator/calculator_panels/panel_via_size_base.cpp:59
 msgid "Via length is the board thickness for through hole vias"
-msgstr "За потпуне вије дужина вие једнака је дебљини плоче"
+msgstr "За потпуне вије дужина вије једнака је дебљини плоче"
 
 #: pcb_calculator/calculator_panels/panel_via_size_base.cpp:71
 msgid "Via pad diameter:"
-msgstr "Пречник пада вие:"
+msgstr "Пречник пада вије:"
 
 #: pcb_calculator/calculator_panels/panel_via_size_base.cpp:73
 msgid "Diameter of pad surrounding via (annular ring)"
@@ -35624,7 +35624,7 @@ msgid ""
 "Some parameters cannot be calculated for a via inside a copper zone."
 msgstr ""
 "Упозорење:\n"
-"Пречник пада вие >= пречник отвора растојања.\n"
+"Пречник пада вије >= пречник отвора растојања.\n"
 "Неки параметри се не могу израчунати за вију унутар бакарне зоне."
 
 #: pcb_calculator/calculator_panels/panel_via_size_base.cpp:262
@@ -35657,7 +35657,7 @@ msgstr "pF"
 
 #: pcb_calculator/calculator_panels/panel_via_size_base.cpp:300
 msgid "pico-Farad"
-msgstr "пико-Фарад"
+msgstr "пикофарад"
 
 #: pcb_calculator/calculator_panels/panel_via_size_base.cpp:304
 msgid "Rise time degradation:"
@@ -35687,7 +35687,7 @@ msgstr "nH"
 
 #: pcb_calculator/calculator_panels/panel_via_size_base.cpp:330
 msgid "nano-Henry"
-msgstr "нано-Хенри"
+msgstr "нанохенри"
 
 #: pcb_calculator/calculator_panels/panel_via_size_base.cpp:334
 msgid "Reactance:"
@@ -35699,7 +35699,7 @@ msgstr "Индуктивна реактанса за дато време усп�
 
 #: pcb_calculator/calculator_panels/panel_via_size_base.cpp:355
 msgid "Top view of via"
-msgstr "Виа, поглед одозго"
+msgstr "Вија, поглед одозго"
 
 #: pcb_calculator/calculator_panels/panel_wavelength_base.cpp:39
 msgid "Period:"
@@ -36292,13 +36292,13 @@ msgstr "Спољашњи пречник (изолатор)"
 #: pcb_calculator/transline_ident.cpp:356
 #, c-format
 msgid "Effective %s (even):"
-msgstr "Ефективно %s (парни режим):"
+msgstr "Ефективна диелектрична константа %s (парни режим):"
 
 #: pcb_calculator/transline_ident.cpp:310
 #: pcb_calculator/transline_ident.cpp:357
 #, c-format
 msgid "Effective %s (odd):"
-msgstr "Ефективно %s (непарни режим):"
+msgstr "Ефективна диелектрична константа %s (непарни режим):"
 
 #: pcb_calculator/transline_ident.cpp:311
 #: pcb_calculator/transline_ident.cpp:358
@@ -36394,7 +36394,7 @@ msgstr "mil"
 #: pcb_calculator/widgets/unit_selector.cpp:213
 #: pcbnew/dialogs/dialog_export_vrml_base.cpp:102
 msgid "inch"
-msgstr "inch"
+msgstr "инч"
 
 #: pcb_calculator/widgets/unit_selector.cpp:100
 msgid "GHz"
@@ -36459,7 +36459,7 @@ msgstr "Аутоматско постављање компонената..."
 #: pcbnew/autorouter/ar_autoplacer.cpp:829
 #, c-format
 msgid "Autoplacing %s"
-msgstr "Аутоматско постављање %s"
+msgstr "Аутоматско постављање отиска %s"
 
 #: pcbnew/autorouter/autoplace_tool.cpp:67
 #, c-format
@@ -36550,7 +36550,7 @@ msgstr "Закривљене сузе"
 
 #: pcbnew/board_connected_item.cpp:341
 msgid "Prefer Zone Connections"
-msgstr "Преферирај везе са зонама"
+msgstr "Дај предност везама са зонама"
 
 #: pcbnew/board_connected_item.cpp:347
 msgid "Allow Teardrops To Span Two Tracks"
@@ -36668,7 +36668,7 @@ msgstr "Језгро"
 
 #: pcbnew/board_stackup_manager/panel_board_stackup.cpp:122
 msgid "PrePreg"
-msgstr "PrePreg"
+msgstr "Препрег"
 
 #: pcbnew/board_stackup_manager/panel_board_stackup.cpp:218
 #, c-format
@@ -36926,7 +36926,7 @@ msgstr "Црна"
 #: pcbnew/board_stackup_manager/stackup_predefined_prms.cpp:67
 #: pcbnew/exporters/step/step_pcb_model.cpp:2482
 msgid "White"
-msgstr "Бијела"
+msgstr "Бела"
 
 #: pcbnew/board_stackup_manager/stackup_predefined_prms.cpp:68
 #: pcbnew/exporters/step/step_pcb_model.cpp:2483
@@ -37149,7 +37149,7 @@ msgstr "Крајњи слој"
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:441 pcbnew/pad.cpp:3378
 #: pcbnew/widgets/search_handlers.cpp:914
 msgid "Round"
-msgstr "Заобљеног облика"
+msgstr "Кружно"
 
 #: pcbnew/board_statistics_report.cpp:676
 #: pcbnew/board_statistics_report.cpp:848
@@ -37288,7 +37288,7 @@ msgstr "Количина"
 
 #: pcbnew/build_BOM_from_board.cpp:111
 msgid "Designation"
-msgstr "Ознака"
+msgstr "Назив"
 
 #: pcbnew/build_BOM_from_board.cpp:112
 msgid "Supplier and ref"
@@ -38215,7 +38215,7 @@ msgstr "Користи осне линије"
 #: pcbnew/dialogs/dialog_rule_area_properties.cpp:159
 #: pcbnew/tools/convert_tool.cpp:103
 msgid "Create bounding hull"
-msgstr "Направи обухватну опну"
+msgstr "Направи обухватни омотач"
 
 #: pcbnew/dialogs/dialog_copper_zones.cpp:149
 #: pcbnew/dialogs/dialog_non_copper_zones_properties.cpp:127
@@ -38297,11 +38297,11 @@ msgstr "вредност корака"
 
 #: pcbnew/dialogs/dialog_create_array.cpp:430
 msgid "horizontal count"
-msgstr "хоризонтално бројање"
+msgstr "број по хоризонтали"
 
 #: pcbnew/dialogs/dialog_create_array.cpp:431
 msgid "vertical count"
-msgstr "вертикално бројање"
+msgstr "број по вертикали"
 
 #: pcbnew/dialogs/dialog_create_array.cpp:443
 #, c-format
@@ -38336,7 +38336,7 @@ msgstr "Величина правоугаоног низа"
 
 #: pcbnew/dialogs/dialog_create_array_base.cpp:41
 msgid "Horizontal count:"
-msgstr "Хоризонтално бројање:"
+msgstr "Број по хоризонтали:"
 
 #: pcbnew/dialogs/dialog_create_array_base.cpp:43
 msgid "Number of columns"
@@ -38344,7 +38344,7 @@ msgstr "Број колона"
 
 #: pcbnew/dialogs/dialog_create_array_base.cpp:52
 msgid "Vertical count:"
-msgstr "Вертикално бројање:"
+msgstr "Број по вертикали:"
 
 #: pcbnew/dialogs/dialog_create_array_base.cpp:54
 #: pcbnew/dialogs/dialog_create_array_base.cpp:59
@@ -38378,7 +38378,7 @@ msgstr "Растојање између редова"
 
 #: pcbnew/dialogs/dialog_create_array_base.cpp:114
 msgid "Horizontal offset:"
-msgstr "Хоризонтални помак:"
+msgstr "Хоризонтални померај:"
 
 #: pcbnew/dialogs/dialog_create_array_base.cpp:116
 msgid "Offset added to the next row position."
@@ -38386,7 +38386,7 @@ msgstr "Померај који се додаје позицији следећ�
 
 #: pcbnew/dialogs/dialog_create_array_base.cpp:127
 msgid "Vertical offset:"
-msgstr "Вертикални помак:"
+msgstr "Вертикални померај:"
 
 #: pcbnew/dialogs/dialog_create_array_base.cpp:129
 msgid "Offset added to the next column position"
@@ -38414,7 +38414,7 @@ msgstr "Колоне"
 
 #: pcbnew/dialogs/dialog_create_array_base.cpp:175
 msgid "Grid Position"
-msgstr "Положај мреже"
+msgstr "Положај низа"
 
 #: pcbnew/dialogs/dialog_create_array_base.cpp:177
 msgid "Source items remain in place"
@@ -38507,7 +38507,7 @@ msgstr "Положај центра Y:"
 #: pcbnew/dialogs/dialog_create_array_base.cpp:342
 #: pcbnew/dialogs/dialog_position_relative_base.cpp:45
 msgid "Select Point..."
-msgstr "Изаберите тачку..."
+msgstr "Изабери тачку..."
 
 #: pcbnew/dialogs/dialog_create_array_base.cpp:345
 #: pcbnew/dialogs/dialog_position_relative_base.cpp:40
@@ -38943,7 +38943,7 @@ msgstr "Унутра"
 #: pcbnew/dialogs/dialog_dimension_properties_base.cpp:453
 #: pcbnew/pcb_dimension.cpp:1885
 msgid "Outward"
-msgstr "Споља"
+msgstr "Напоље"
 
 #: pcbnew/dialogs/dialog_dimension_properties_base.cpp:457
 msgid ""
@@ -38955,7 +38955,7 @@ msgstr ""
 "Изаберите смер стрелица димензије\n"
 "Аутоматски: одређује се на основу положаја текста.\n"
 "Унутра:    >-----<\n"
-"Споља: <----->"
+"Напоље: <----->"
 
 #: pcbnew/dialogs/dialog_dimension_properties_base.h:144
 #: pcbnew/pcb_dimension.cpp:1903 pcbnew/pcb_dimension.cpp:2035
@@ -39030,7 +39030,7 @@ msgstr "Уклони сва изузећа за кршења правила '%s'
 #: pcbnew/dialogs/dialog_drc.cpp:762
 #, c-format
 msgid "They will be placed back in the %s list"
-msgstr "Биће враћене на листу %s"
+msgstr "Биће враћена на листу %s"
 
 #: pcbnew/dialogs/dialog_drc.cpp:778
 #, c-format
@@ -39040,7 +39040,7 @@ msgstr "Изузми сва кршења правила '%s'..."
 #: pcbnew/dialogs/dialog_drc.cpp:780
 #, c-format
 msgid "They will be excluded from the %s list"
-msgstr "Биће изузете са листе %s"
+msgstr "Биће изузета са листе %s"
 
 #: pcbnew/dialogs/dialog_drc.cpp:805 pcbnew/dialogs/dialog_drc.cpp:812
 msgid "Violation severities can also be edited in Board Setup"
@@ -39192,7 +39192,7 @@ msgstr "Ажурирај изабране отиске"
 
 #: pcbnew/dialogs/dialog_exchange_footprints_base.cpp:31
 msgid "Update footprints matching reference designator:"
-msgstr "Ажурирај отиске који одговарају ознаци:"
+msgstr "Ажурирај отиске који одговарају референтној ознаци:"
 
 #: pcbnew/dialogs/dialog_exchange_footprints_base.cpp:39
 msgid "Update footprints matching value:"
@@ -39858,7 +39858,7 @@ msgstr "Стандардно (0.01 mm)"
 
 #: pcbnew/dialogs/dialog_export_step_base.cpp:280
 msgid "Loose (0.1 mm)"
-msgstr "Опуштено (0.1 mm)"
+msgstr "Широко (0.1 mm)"
 
 #: pcbnew/dialogs/dialog_export_step_base.cpp:284
 msgid ""
@@ -39924,7 +39924,7 @@ msgstr "метар"
 
 #: pcbnew/dialogs/dialog_export_vrml_base.cpp:102
 msgid "0.1 inch"
-msgstr "0.1 inch"
+msgstr "0.1 инч"
 
 #: pcbnew/dialogs/dialog_export_vrml_base.cpp:126
 msgid "Copy 3D model files to 3D model path"
@@ -40108,7 +40108,7 @@ msgid ""
 "If blank, the global value is used."
 msgstr ""
 "Локално растојање за пасту за лемљење за овај отисак.\n"
-"Унесите апсолутну вредност (на пример -0.1mm), процент (на пример -5%) или "
+"Унесите апсолутну вредност (на пример -0.1mm), проценат (на пример -5%) или "
 "оба (на пример -0.1mm - 5%).\n"
 "Ако је празно, користи се глобална вредност."
 
@@ -40316,7 +40316,7 @@ msgid ""
 "This value can be superseded by local values for a footprint or a pad."
 msgstr ""
 "Растојање за пасту за лемљење у односу на величину пада.\n"
-"Унесите апсолутну вредност (на пример -0.1mm), процент (на пример -5%) или "
+"Унесите апсолутну вредност (на пример -0.1mm), проценат (на пример -5%) или "
 "оба (на пример -0.1mm - 5%).\n"
 "Ову вредност могу заменити локалне вредности отиска или пада."
 
@@ -40611,7 +40611,7 @@ msgstr "Овално"
 #: pcbnew/dialogs/dialog_fp_edit_pad_table.cpp:47 pcbnew/pad.cpp:2199
 #: pcbnew/pad.cpp:3360
 msgid "Trapezoid"
-msgstr "Трапезно"
+msgstr "Трапез"
 
 #: pcbnew/dialogs/dialog_fp_edit_pad_table.cpp:48
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:127
@@ -40878,7 +40878,7 @@ msgstr "Исходиште:"
 
 #: pcbnew/dialogs/dialog_gendrill_base.cpp:148
 msgid "Absolute"
-msgstr "Апсолутна"
+msgstr "Апсолутно"
 
 #: pcbnew/dialogs/dialog_gendrill_base.cpp:164
 msgid "Zeros:"
@@ -41154,18 +41154,18 @@ msgid ""
 "Max pad/via size to track width ratio to create a teardrop.\n"
 "100 always creates a teardrop."
 msgstr ""
-"Максимални однос величине пада/вие и ширине вода за прављење сузе.\n"
+"Максимални однос величине пада/вије и ширине вода за прављење сузе.\n"
 "100 увек прави сузу."
 
 #: pcbnew/dialogs/dialog_global_edit_teardrops_base.cpp:178
 #: pcbnew/dialogs/panel_setup_teardrops_base.cpp:144
 msgid ""
 "Tracks which are similar in size to the pad or via do not need teardrops."
-msgstr "Водовима чија је величина слична паду или вии сузе нису потребне."
+msgstr "Водовима чија је величина слична паду или вији сузе нису потребне."
 
 #: pcbnew/dialogs/dialog_global_edit_teardrops_base.cpp:189
 msgid "(as a percentage of pad/via minor dimension)"
-msgstr "(као процент мање димензије пада/вие)"
+msgstr "(као проценат мање димензије пада/вије)"
 
 #: pcbnew/dialogs/dialog_global_edit_teardrops_base.cpp:232
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:764
@@ -41448,7 +41448,7 @@ msgstr "-- остави непромењено --  "
 
 #: pcbnew/dialogs/dialog_global_edit_tracks_and_vias_base.cpp:187
 msgid "Via size:"
-msgstr "Величина вие:"
+msgstr "Величина вије:"
 
 #: pcbnew/dialogs/dialog_global_edit_tracks_and_vias_base.cpp:196
 msgid "Via annular rings:"
@@ -41484,7 +41484,7 @@ msgstr "Заштита вија:"
 #: pcbnew/dialogs/dialog_track_via_properties_base.cpp:394
 msgid ""
 "Select which protection feature according to IPC-4761 the via should have."
-msgstr "Изаберите коју заштиту по стандарду IPC-4761 виа треба да има."
+msgstr "Изаберите коју заштиту по стандарду IPC-4761 вија треба да има."
 
 #: pcbnew/dialogs/dialog_global_edit_tracks_and_vias_base.cpp:220
 msgid "Set to net class / custom rule values"
@@ -41708,7 +41708,7 @@ msgstr "Изабери слој"
 
 #: pcbnew/dialogs/dialog_layer_selection_base.h:82
 msgid "Select Copper Layer Pair"
-msgstr "Изаберите пар бакарних слојева"
+msgstr "Изабери пар бакарних слојева"
 
 #: pcbnew/dialogs/dialog_map_layers.cpp:253
 #: pcbnew/dialogs/dialog_map_layers.cpp:261
@@ -41814,12 +41814,12 @@ msgstr "Удаљеност:"
 #: pcbnew/dialogs/dialog_move_exact.cpp:202
 #: pcbnew/dialogs/dialog_move_exact_base.cpp:24
 msgid "Move X:"
-msgstr "Помјери X:"
+msgstr "Помери X:"
 
 #: pcbnew/dialogs/dialog_move_exact.cpp:203
 #: pcbnew/dialogs/dialog_move_exact_base.cpp:38
 msgid "Move Y:"
-msgstr "Помјери Y:"
+msgstr "Помери Y:"
 
 #: pcbnew/dialogs/dialog_move_exact.cpp:282
 msgid ""
@@ -42358,7 +42358,7 @@ msgid ""
 "The max value is 50 percent."
 msgstr ""
 "Радијус угла у процентима  ширине пада.\n"
-"Ширина је мања од вредности X и Y.\n"
+"За ширину се узима мања од величина X и Y.\n"
 "Максимална вредност је 50 процената."
 
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:187
@@ -42375,7 +42375,7 @@ msgid ""
 msgstr ""
 "Радијус угла.\n"
 "Не може бити већи од половине ширине пада.\n"
-"Ширина је мања од вредности X и Y.\n"
+"За ширину се узима мања од величина X и Y.\n"
 "Напомена: по IPC стандарду максимална вредност је 0.25 mm."
 
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:212
@@ -42391,7 +42391,7 @@ msgid ""
 "The max value is 50 percent."
 msgstr ""
 "Величина закошења у процентима ширине пада.\n"
-"Ширина је мања од вредности X и Y.\n"
+"За ширину се узима мања од величина X и Y.\n"
 "Максимална вредност је 50 процената."
 
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:231
@@ -43310,11 +43310,11 @@ msgstr "Изаберите референтну тачку..."
 
 #: pcbnew/dialogs/dialog_position_relative.cpp:247
 msgid "Reference location: grid origin"
-msgstr "Референтна локација: исходиште мреже"
+msgstr "Референтни положај: исходиште мреже"
 
 #: pcbnew/dialogs/dialog_position_relative.cpp:251
 msgid "Reference location: local coordinates origin"
-msgstr "Референтна локација: исходиште локалних координата"
+msgstr "Референтни положај: исходиште локалних координата"
 
 #: pcbnew/dialogs/dialog_position_relative.cpp:257
 msgid "<none selected>"
@@ -43328,7 +43328,7 @@ msgstr "Референтна ставка: %s"
 #: pcbnew/dialogs/dialog_position_relative.cpp:267
 #, c-format
 msgid "Reference location: selected point (%s, %s)"
-msgstr "Референтна локација: изабрана тачка (%s, %s)"
+msgstr "Референтни положај: изабрана тачка (%s, %s)"
 
 #: pcbnew/dialogs/dialog_position_relative_base.cpp:22
 msgid "Reference item: <none selected>"
@@ -43513,7 +43513,7 @@ msgstr "Антиалијасинг"
 
 #: pcbnew/dialogs/dialog_render_job_base.cpp:112
 msgid "Screen space ambient occlusions and global illumination reflections"
-msgstr "Амбијенталне препреке екранског простора и одрази глобалног осветљења"
+msgstr "Амбијентална оклузија у екранском простору и одрази глобалног осветљења"
 
 #: pcbnew/dialogs/dialog_render_job_base.cpp:123
 msgid "View"
@@ -43662,7 +43662,7 @@ msgstr "Средишња тачка"
 
 #: pcbnew/dialogs/dialog_shape_properties.cpp:926
 msgid "Included Angle"
-msgstr "Укључени угао"
+msgstr "Централни угао"
 
 #: pcbnew/dialogs/dialog_shape_properties.cpp:943
 msgid "Point on Circle"
@@ -43703,7 +43703,7 @@ msgstr "Ширина линије мора бити већа од нуле за 
 
 #: pcbnew/dialogs/dialog_shape_properties.cpp:1284
 msgid "Line width must be greater than zero for an unfilled curve."
-msgstr "Ширина линије мора бити већа од нуле за непопуњену кривину."
+msgstr "Ширина линије мора бити већа од нуле за непопуњену криву."
 
 #: pcbnew/dialogs/dialog_shape_properties.cpp:1295
 msgid "Error List"
@@ -43751,7 +43751,7 @@ msgstr "По центру/тачки"
 
 #: pcbnew/dialogs/dialog_shape_properties_base.cpp:197
 msgid "Bezier Control Points"
-msgstr "Контролне тачке Безијеове криве"
+msgstr "Контролне тачке Безјеове криве"
 
 #: pcbnew/dialogs/dialog_shape_properties_base.cpp:306
 #: pcbnew/dialogs/dialog_track_via_properties_base.cpp:203
@@ -43777,7 +43777,7 @@ msgstr "Премести ставке са:"
 
 #: pcbnew/dialogs/dialog_swap_layers.cpp:49
 msgid "To layer:"
-msgstr "У слој:"
+msgstr "На слој:"
 
 #: pcbnew/dialogs/dialog_swap_layers_base.h:48
 #: pcbnew/tools/global_edit_tool.cpp:190
@@ -43889,7 +43889,7 @@ msgstr "Остави мреже непромењене"
 
 #: pcbnew/dialogs/dialog_track_via_properties.cpp:1681
 msgid "Edit Track/Via Properties"
-msgstr "Уреди својства вода/вие"
+msgstr "Уреди својства вода/вије"
 
 #: pcbnew/dialogs/dialog_track_via_properties_base.cpp:41
 msgid "Automatically update via nets"
@@ -43900,7 +43900,7 @@ msgid ""
 "Automatically change the net of this via when the pads or zones it touches "
 "are changed"
 msgstr ""
-"Аутоматски промени мрежу ове вие када се промене падови или зоне које она "
+"Аутоматски промени мрежу ове вије када се промене падови или зоне које она "
 "дотиче"
 
 #: pcbnew/dialogs/dialog_track_via_properties_base.cpp:76
@@ -43937,7 +43937,7 @@ msgstr "Отвор вие:"
 #: pcbnew/dialogs/dialog_track_via_properties_base.cpp:351
 #: pcbnew/drc/rule_editor/drc_re_via_style_constraint_data.h:77
 msgid "Via type:"
-msgstr "Тип вие:"
+msgstr "Тип вије:"
 
 #: pcbnew/dialogs/dialog_track_via_properties_base.cpp:355
 #: pcbnew/drc/rule_editor/drc_re_via_style_overlay_panel.cpp:61
@@ -43993,7 +43993,7 @@ msgstr "Накнадна обрада отвора"
 
 #: pcbnew/dialogs/dialog_track_via_properties_base.cpp:655
 msgid "Add teardrops on via's track connections"
-msgstr "Додај сузе на спојевима вие са водовима"
+msgstr "Додај сузе на спојевима вије са водовима"
 
 #: pcbnew/dialogs/dialog_track_via_properties_base.cpp:675
 msgid "Maximum track width:"
@@ -44001,11 +44001,11 @@ msgstr "Максимална ширина вода:"
 
 #: pcbnew/dialogs/dialog_track_via_properties_base.cpp:682
 msgid "Tracks which are similar in size to the via do not need teardrops."
-msgstr "Водовима чија је величина слична вии сузе нису потребне."
+msgstr "Водовима чија је величина слична вији сузе нису потребне."
 
 #: pcbnew/dialogs/dialog_track_via_properties_base.cpp:696
 msgid "(as a percentage of pad/via/track size)"
-msgstr "(као процент величине пада/вие/вода)"
+msgstr "(као проценат величине пада/вије/вода)"
 
 #: pcbnew/dialogs/dialog_track_via_properties_base.h:191
 msgid "Track & Via Properties"
@@ -44035,7 +44035,7 @@ msgstr "Циљно кашњење искривљења: "
 #: pcbnew/zone.cpp:1084
 #, c-format
 msgid "(from %s)"
-msgstr "(од %s)"
+msgstr "(из %s)"
 
 #: pcbnew/dialogs/dialog_tuning_pattern_properties_base.cpp:38
 msgid "Target Length:"
@@ -44109,7 +44109,7 @@ msgstr "Једнострано"
 
 #: pcbnew/dialogs/dialog_tuning_pattern_properties_base.h:81
 msgid "Tuning Pattern Properties"
-msgstr "Својства образца за подешавање дужине"
+msgstr "Својства обрасца за подешавање дужине"
 
 #: pcbnew/dialogs/dialog_unused_pad_layers.cpp:51
 msgid "Remove Unused Layers"
@@ -44300,7 +44300,7 @@ msgstr "Назив листа:"
 
 #: pcbnew/dialogs/panel_display_options_base.cpp:41
 msgid "Use via color for normal through hole padstacks"
-msgstr "Користи боју вие за обичне стекове падова са отвором"
+msgstr "Користи боју вије за обичне стекове падова са отвором"
 
 #: pcbnew/dialogs/panel_display_options_base.cpp:47
 msgid "Clearance Outlines"
@@ -44316,7 +44316,7 @@ msgstr "Прикажи при рутирању"
 
 #: pcbnew/dialogs/panel_display_options_base.cpp:63
 msgid "Show when routing w/ via clearance at end"
-msgstr "Прикажи при рутирању са растојањем вие на крају"
+msgstr "Прикажи при рутирању са растојањем вије на крају"
 
 #: pcbnew/dialogs/panel_display_options_base.cpp:63
 msgid "Show when routing and editing"
@@ -44324,7 +44324,7 @@ msgstr "Прикажи при рутирању и уређивању"
 
 #: pcbnew/dialogs/panel_display_options_base.cpp:63
 msgid "Show always"
-msgstr "Увијек прикажи"
+msgstr "Увек прикажи"
 
 #: pcbnew/dialogs/panel_display_options_base.cpp:69
 msgid "Show pad clearance"
@@ -44751,7 +44751,7 @@ msgstr "Забрани попуне зона"
 
 #: pcbnew/dialogs/panel_rule_area_properties_keepout_base.cpp:34
 msgid "Zones will not fill copper into this area"
-msgstr "Зоне неће попуњавати бакар у овој области"
+msgstr "Зоне неће попуњавати ову област бакром"
 
 #: pcbnew/dialogs/panel_rule_area_properties_keepout_base.cpp:38
 msgid "Keep out footprints"
@@ -44850,13 +44850,13 @@ msgstr ""
 
 #: pcbnew/dialogs/panel_setup_constraints_base.cpp:125
 msgid "Minimum via diameter:"
-msgstr "Минимални пречник вие:"
+msgstr "Минимални пречник вије:"
 
 #: pcbnew/dialogs/panel_setup_constraints_base.cpp:130
 msgid ""
 "The minimum via diameter. If set, this can only be reduced by custom rules."
 msgstr ""
-"Минимални пречник вие. Ако је постављен, може се смањити само прилагођеним "
+"Минимални пречник вије. Ако је постављен, може се смањити само прилагођеним "
 "правилима."
 
 #: pcbnew/dialogs/panel_setup_constraints_base.cpp:141
@@ -44925,7 +44925,7 @@ msgstr "Микровије"
 
 #: pcbnew/dialogs/panel_setup_constraints_base.cpp:271
 msgid "Minimum uVia diameter:"
-msgstr "Минимални пречник микровие:"
+msgstr "Минимални пречник микровије:"
 
 #: pcbnew/dialogs/panel_setup_constraints_base.cpp:276
 msgid ""
@@ -44937,7 +44937,7 @@ msgstr ""
 
 #: pcbnew/dialogs/panel_setup_constraints_base.cpp:287
 msgid "Minimum uVia hole:"
-msgstr "Минимални отвор микровие:"
+msgstr "Минимални отвор микровије:"
 
 #: pcbnew/dialogs/panel_setup_constraints_base.cpp:292
 msgid ""
@@ -45271,7 +45271,7 @@ msgstr "Слој мора имати назив."
 #: pcbnew/dialogs/panel_setup_layers.cpp:1009
 #, c-format
 msgid "%s are forbidden in layer names."
-msgstr "%s није дозвољено у називима слојева."
+msgstr "Знаци %s нису дозвољени у називима слојева."
 
 #: pcbnew/dialogs/panel_setup_layers.cpp:1016
 msgid "Layer name \"signal\" is reserved."
@@ -45375,15 +45375,16 @@ msgstr ""
 
 #: pcbnew/dialogs/panel_setup_mask_and_paste_base.cpp:105
 msgid "Allow bridged solder mask apertures between pads within footprints"
-msgstr "Дозволи повезане отворе у масци за лемљење између падова унутар отисака"
+msgstr ""
+"Дозволи премошћене отворе у масци за лемљење између падова унутар отисака"
 
 #: pcbnew/dialogs/panel_setup_mask_and_paste_base.cpp:106
 msgid ""
 "Disable DRC error checking for solder mask aperture bridging between pads in "
 "the same footprint."
 msgstr ""
-"Онемогући DRC проверу за повезивање отвора у масци за лемљење између падова "
-"истог отиска."
+"Онемогући DRC проверу за премошћавање отвора у масци за лемљење између "
+"падова истог отиска."
 
 #: pcbnew/dialogs/panel_setup_mask_and_paste_base.cpp:113
 msgid "Tent vias:"
@@ -45412,7 +45413,7 @@ msgid ""
 "Final clearance value is the sum of this value and the absolute clearance "
 "value."
 msgstr ""
-"Глобални однос растојања између падова и пасте за лемљење, као процент "
+"Глобални однос растојања између падова и пасте за лемљење, као проценат "
 "величине пада.\n"
 "Вредност 10 значи да је растојање 10 процената величине пада.\n"
 "Ову вредност могу заменити локалне вредности отиска или пада.\n"
@@ -45467,7 +45468,7 @@ msgstr "DRC механизам није доступан."
 #: pcbnew/dialogs/panel_setup_rules.cpp:415
 #, c-format
 msgid "Rule '%s': %zu matching item(s)."
-msgstr "Правило '%s': %zu одговарајућих ставки."
+msgstr "Правило '%s': број одговарајућих ставки: %zu."
 
 #: pcbnew/dialogs/panel_setup_rules.cpp:1005
 #, c-format
@@ -46795,7 +46796,7 @@ msgstr ""
 "        (condition \"A.isPlated() && A.Hole_Size_X != A.Hole_Size_Y\"))\n"
 "\n"
 "\n"
-"    # Дозволи кршења растојања између отвора слепе вие и микровие када се "
+"    # Дозволи кршења растојања између отвора слепе вије и микровије када се "
 "зна\n"
 "    # да ће произвођач механички бушити отворе слепих вија -пре- ласерског "
 "бушења\n"
@@ -47086,11 +47087,11 @@ msgstr "Сигнални слој до"
 
 #: pcbnew/dialogs/panel_setup_tuning_profile_info_base.cpp:206
 msgid "Via Layer From"
-msgstr "Слој вие од"
+msgstr "Слој вије од"
 
 #: pcbnew/dialogs/panel_setup_tuning_profile_info_base.cpp:207
 msgid "Via Layer To"
-msgstr "Слој вие до"
+msgstr "Слој вије до"
 
 #: pcbnew/dialogs/panel_setup_zone_hatch_offsets_base.cpp:19
 msgid "Zone Hatched Fill Offsets"
@@ -47476,12 +47477,12 @@ msgstr "Проверавање %s ширине прстена: мин %s."
 #: pcbnew/drc/drc_engine.cpp:1506
 #, c-format
 msgid "Checking %s via diameter: opt %s."
-msgstr "Проверавање %s пречника вие: опт %s."
+msgstr "Проверавање %s пречника вије: опт %s."
 
 #: pcbnew/drc/drc_engine.cpp:1512
 #, c-format
 msgid "Checking %s via diameter: min %s."
-msgstr "Проверавање %s пречника вие: мин %s."
+msgstr "Проверавање %s пречника вије: мин %s."
 
 #: pcbnew/drc/drc_engine.cpp:1521
 #, c-format
@@ -47517,7 +47518,7 @@ msgstr "Проверавање %s растојања између отвора: 
 #: pcbnew/drc/drc_engine.cpp:2221
 #, c-format
 msgid "Checking %s."
-msgstr "Провјеравање %s."
+msgstr "Проверавање %s."
 
 #: pcbnew/drc/drc_engine.cpp:1571
 #, c-format
@@ -47849,7 +47850,7 @@ msgstr "Тврдња није испуњена"
 
 #: pcbnew/drc/drc_item.cpp:237
 msgid "Copper sliver"
-msgstr "Бакарни исечак"
+msgstr "Уска бакарна трака"
 
 #: pcbnew/drc/drc_item.cpp:241
 msgid "Solder mask aperture bridges items with different nets"
@@ -47881,7 +47882,7 @@ msgstr "Дужина вода је изван опсега"
 
 #: pcbnew/drc/drc_item.cpp:269
 msgid "Skew between tracks out of range"
-msgstr "Искривљење између водова је изван опсега"
+msgstr "Одступање између водова је изван опсега"
 
 #: pcbnew/drc/drc_item.cpp:274
 msgid "Too many or too few vias on a connection"
@@ -48071,11 +48072,11 @@ msgstr "Опција within_diff_pairs није важећа за овај ти�
 
 #: pcbnew/drc/drc_rule_parser.cpp:732
 msgid "Missing min value."
-msgstr "Недостаје минимална вриједност."
+msgstr "Недостаје минимална вредност."
 
 #: pcbnew/drc/drc_rule_parser.cpp:753
 msgid "Missing max value."
-msgstr "Недостаје максимална вриједност."
+msgstr "Недостаје максимална вредност."
 
 #: pcbnew/drc/drc_rule_parser.cpp:774
 msgid "Missing opt value."
@@ -48853,7 +48854,7 @@ msgstr "Проверавање преклапања ставки на ситош
 
 #: pcbnew/drc/drc_test_provider_sliver_checker.cpp:73
 msgid "Running sliver detection on copper layers..."
-msgstr "Тражење бакарних исечака на бакарним слојевима..."
+msgstr "Тражење уских бакарних трака на бакарним слојевима..."
 
 #: pcbnew/drc/drc_test_provider_solder_mask.cpp:59
 msgid "board setup solder mask min width"
@@ -49002,7 +49003,7 @@ msgid ""
 "\n"
 "%s"
 msgstr ""
-"Чување није могуће због грешака у правилу '%s':\n"
+"Чување није могуће због грешака при провери исправности правила '%s':\n"
 "\n"
 "%s"
 
@@ -49129,7 +49130,7 @@ msgstr "Објекат A"
 
 #: pcbnew/drc/rule_editor/drc_re_condition_row_panel.cpp:60
 msgid "Object B"
-msgstr "Објекат Б"
+msgstr "Објекат B"
 
 #: pcbnew/drc/rule_editor/drc_re_condition_row_panel.cpp:71
 #: pcbnew/drc/rule_editor/drc_re_object_selector_panel.cpp:26
@@ -49254,40 +49255,40 @@ msgstr "Мора бити задато најмање једно огранич�
 
 #: pcbnew/drc/rule_editor/drc_re_via_style_constraint_data.h:91
 msgid "Minimum Via Diameter must be greater than 0"
-msgstr "Минимални пречник вие мора бити већи од 0"
+msgstr "Минимални пречник вије мора бити већи од 0"
 
 #: pcbnew/drc/rule_editor/drc_re_via_style_constraint_data.h:94
 msgid "Maximum Via Diameter must be greater than 0"
-msgstr "Максимални пречник вие мора бити већи од 0"
+msgstr "Максимални пречник вије мора бити већи од 0"
 
 #: pcbnew/drc/rule_editor/drc_re_via_style_constraint_data.h:97
 msgid "Minimum Via Diameter cannot be greater than Maximum Via Diameter"
-msgstr "Минимални пречник вие не може бити већи од максималног пречника вие"
+msgstr "Минимални пречник вије не може бити већи од максималног пречника вије"
 
 #: pcbnew/drc/rule_editor/drc_re_via_style_constraint_data.h:103
 msgid "Minimum Via Hole Size must be greater than 0"
-msgstr "Минимална величина отвора вие мора бити већа од 0"
+msgstr "Минимална величина отвора вије мора бити већа од 0"
 
 #: pcbnew/drc/rule_editor/drc_re_via_style_constraint_data.h:106
 msgid "Maximum Via Hole Size must be greater than 0"
-msgstr "Максимална величина отвора вие мора бити већа од 0"
+msgstr "Максимална величина отвора вије мора бити већа од 0"
 
 #: pcbnew/drc/rule_editor/drc_re_via_style_constraint_data.h:109
 msgid "Minimum Via Hole Size cannot be greater than Maximum Via Hole Size"
 msgstr ""
-"Минимална величина отвора вие не може бити већа од максималне величине "
-"отвора вие"
+"Минимална величина отвора вије не може бити већа од максималне величине "
+"отвора вије"
 
 #: pcbnew/drc/rule_editor/drc_re_vias_under_smd_constraint_data.h:73
 msgid "At least one via type must be selected"
-msgstr "Мора бити изабран најмање један тип вие"
+msgstr "Мора бити изабран најмање један тип вије"
 
 #: pcbnew/drc/rule_editor/drc_rule_editor_utils.cpp:338
 #: pcbnew/drc/rule_editor/drc_rule_editor_utils.cpp:380
 #: pcbnew/drc/rule_editor/drc_rule_editor_utils.cpp:575
 #, c-format
 msgid "%s should not be empty."
-msgstr "%s не треба да буде празно."
+msgstr "Поље %s не треба да буде празно."
 
 #: pcbnew/drc/rule_editor/drc_rule_editor_utils.cpp:345
 #: pcbnew/drc/rule_editor/drc_rule_editor_utils.cpp:607
@@ -49316,7 +49317,7 @@ msgstr "Вредност %s мора бити важећи цео број."
 #: pcbnew/drc/rule_editor/drc_rule_editor_utils.cpp:695
 #, c-format
 msgid "Please choose %s."
-msgstr "Изаберите %s."
+msgstr "Изаберите вредност поља %s."
 
 #: pcbnew/drc/rule_editor/drc_rule_editor_utils.cpp:451
 #: pcbnew/drc/rule_editor/drc_rule_editor_utils.cpp:488
@@ -49543,8 +49544,8 @@ msgid ""
 msgstr ""
 "\n"
 "** Нема довољно меморије при извозу %s датотеке. **\n"
-"Плоча можда има превише објеката (вија, водова, компонената) за обраду са "
-"доступном системском меморијом.\n"
+"Плоча можда има превише објеката (на пример вија, водова, компонената) за "
+"обраду са доступном системском меморијом.\n"
 "Покушајте да искључите опцију „Стопи облике“, смањите сложеност плоче или "
 "ослободите системску меморију.\n"
 
@@ -49562,9 +49563,9 @@ msgid ""
 "This error may indicate insufficient memory. Consider disabling 'Fuse "
 "Shapes', reducing the number of vias/components, or freeing system memory.\n"
 msgstr ""
-"Ова грешка може значити да нема довољно меморије. Размотрите да искључите „"
-"Стопи облике“, смањите број вија/компонената или ослободите системску "
-"меморију.\n"
+"Ова грешка може значити да нема довољно меморије. Размислите о томе да "
+"искључите „Стопи облике“, смањите број вија/компонената или ослободите "
+"системску меморију.\n"
 
 #: pcbnew/exporters/step/exporter_step.cpp:1403
 #, c-format
@@ -49602,9 +49603,9 @@ msgid ""
 "Out of memory while fusing shapes. Consider disabling shape fusing, reducing "
 "the number of objects (e.g., vias), or freeing system memory."
 msgstr ""
-"Нема довољно меморије при стапању облика. Размотрите да искључите стапање "
-"облика, смањите број објеката (на пример вија) или ослободите системску "
-"меморију."
+"Нема довољно меморије при стапању облика. Размислите о томе да искључите "
+"стапање облика, смањите број објеката (на пример вија) или ослободите "
+"системску меморију."
 
 #: pcbnew/exporters/step/step_pcb_model.cpp:717
 #, c-format
@@ -49614,8 +49615,8 @@ msgid ""
 "reducing board complexity."
 msgstr ""
 "OpenCASCADE грешка при стапању облика: %s\n"
-"Могући узрок је недовољно меморије. Размотрите да искључите стапање облика "
-"или смањите сложеност плоче."
+"Могући узрок је недовољно меморије. Размислите о томе да искључите стапање "
+"облика или смањите сложеност плоче."
 
 #: pcbnew/exporters/step/step_pcb_model.cpp:727
 msgid ""
@@ -49644,7 +49645,7 @@ msgid ""
 "Out of memory while unifying shape domains. Consider disabling shape fusing "
 "or reducing the number of objects."
 msgstr ""
-"Нема довољно меморије при обједињавању домена облика. Размотрите да "
+"Нема довољно меморије при обједињавању домена облика. Размислите о томе да "
 "искључите стапање облика или смањите број објеката."
 
 #: pcbnew/exporters/step/step_pcb_model.cpp:785
@@ -49654,7 +49655,7 @@ msgstr "OpenCASCADE грешка при обједињавању облика: %
 
 #: pcbnew/exporters/step/step_pcb_model.cpp:1041
 msgid "OCC error adding pad/via polygon."
-msgstr "OCC грешка при додавању полигона пада/вие."
+msgstr "OCC грешка при додавању полигона пада/вије."
 
 #: pcbnew/exporters/step/step_pcb_model.cpp:1289
 msgid "Failed to create counterbore cylinder shape"
@@ -49700,7 +49701,7 @@ msgstr "Нема модела за датотеку '%s'."
 #: pcbnew/exporters/step/step_pcb_model.cpp:1835
 #, c-format
 msgid "No location data for filename '%s'."
-msgstr "Нема података о локацији за датотеку '%s'."
+msgstr "Нема података о положају за датотеку '%s'."
 
 #: pcbnew/exporters/step/step_pcb_model.cpp:1846
 #, c-format
@@ -49793,12 +49794,12 @@ msgstr "OCC грешка при прављењу отвора у главној 
 #: pcbnew/exporters/step/step_pcb_model.cpp:2629
 #, c-format
 msgid "Subtracting holes for %s"
-msgstr "Одузимање отвора за %s"
+msgstr "Одузимање отвора: %s"
 
 #: pcbnew/exporters/step/step_pcb_model.cpp:2691
 #, c-format
 msgid "** Got problems while cutting %s net '%s' **"
-msgstr "** Проблеми при резању %s мреже '%s' **"
+msgstr "** Проблеми при резању (%s) мреже '%s' **"
 
 #: pcbnew/exporters/step/step_pcb_model.cpp:2781
 msgid "shapes"
@@ -49858,8 +49859,8 @@ msgstr "Није могуће преименовати привремену да
 #: pcbnew/exporters/step/step_pcb_model.cpp:3682
 msgid "Cannot use VRML models when exporting to non-mesh formats."
 msgstr ""
-"VRML модели се не могу користити при извозу у формате који нису мрежни (mesh)"
-"."
+"VRML модели се не могу користити при извозу у формате који нису засновани на "
+"полигонској мрежи."
 
 #: pcbnew/exporters/step/step_pcb_model.cpp:3692
 #, c-format
@@ -50004,12 +50005,12 @@ msgstr "Назив отиска"
 #: pcbnew/footprint.cpp:2193 pcbnew/footprint.cpp:2251
 #, c-format
 msgid "Doc: %s"
-msgstr "Документација: %s"
+msgstr "Опис: %s"
 
 #: pcbnew/footprint.cpp:2194 pcbnew/footprint.cpp:2252
 #, c-format
 msgid "Keywords: %s"
-msgstr "Кључне ријечи: %s"
+msgstr "Кључне речи: %s"
 
 #: pcbnew/footprint.cpp:2203 pcbnew/footprint.cpp:2204
 msgid "Board Side"
@@ -50065,7 +50066,7 @@ msgstr "Отисак %s"
 #: pcbnew/footprint.cpp:3957
 #, c-format
 msgid "(expected 'Through hole'; actual '%s')"
-msgstr "(очекивано 'Through hole'; стварно '%s')"
+msgstr "(очекивано 'Са отвором (THT)'; стварно '%s')"
 
 #: pcbnew/footprint.cpp:3960
 #, c-format
@@ -50509,7 +50510,7 @@ msgstr "Циљно искривљење: %s"
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2229
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2263
 msgid "(from tuning pattern properties)"
-msgstr "(из својстава образца за подешавање дужине)"
+msgstr "(из својстава обрасца за подешавање дужине)"
 
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2237
 #, c-format
@@ -50582,7 +50583,7 @@ msgstr "Замена маргине маске за лемљење"
 
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2699
 msgid "Pattern Properties"
-msgstr "Својства образца"
+msgstr "Својства обрасца"
 
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2711
 msgid "Tuning Mode"
@@ -50622,7 +50623,7 @@ msgstr "Циљно искривљење"
 
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2796
 msgid "Target Skew Delay"
-msgstr "Циљно кашњење искривљења"
+msgstr "Циљно одступање кашњења"
 
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2802
 msgid "Override Custom Rules"
@@ -50753,7 +50754,7 @@ msgstr "Отисак..."
 
 #: pcbnew/menubar_footprint_editor.cpp:78
 msgid "View as &PNG..."
-msgstr "Прикажи као &PNG..."
+msgstr "Приказ као &PNG..."
 
 #: pcbnew/menubar_footprint_editor.cpp:79
 msgid "Create a PNG file from the current view"
@@ -50837,7 +50838,7 @@ msgstr "Р&утирање"
 
 #: pcbnew/microwave/microwave_footprint.cpp:57
 msgid "Gap Size:"
-msgstr "Величина рупе:"
+msgstr "Величина размака:"
 
 #: pcbnew/microwave/microwave_footprint.cpp:63
 msgid "Stub Size:"
@@ -50860,7 +50861,7 @@ msgstr "Угао у степенима:"
 
 #: pcbnew/microwave/microwave_footprint.cpp:108
 msgid "Incorrect number, abort"
-msgstr "Нетачан број, прекини"
+msgstr "Нетачан број, операција је прекинута"
 
 #: pcbnew/microwave/microwave_inductor.cpp:317
 msgid "Add Microwave Inductor"
@@ -50912,7 +50913,7 @@ msgstr "Облик има нулту величину."
 
 #: pcbnew/microwave/microwave_polygon.cpp:319
 msgid "Shape has no points."
-msgstr "Облик нема тачке."
+msgstr "Облик нема тачака."
 
 #: pcbnew/microwave/microwave_tool.cpp:93
 msgid "Place microwave feature"
@@ -50936,7 +50937,7 @@ msgstr "На плочи"
 
 #: pcbnew/netinfo_item.cpp:147 pcbnew/netinfo_item.cpp:160
 msgid "In Package"
-msgstr "У пакету"
+msgstr "У кућишту"
 
 #: pcbnew/netinfo_item.cpp:152 pcbnew/widgets/pcb_net_inspector_panel.cpp:117
 msgid "Net Delay"
@@ -51042,7 +51043,7 @@ msgstr "Промени вредност %s са %s на %s."
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:468
 #, c-format
 msgid "Changed %s value from %s to %s."
-msgstr "Промијењена %s вриједност са %s у %s."
+msgstr "Вредност за %s је промењена са %s на %s."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:490
 #, c-format
@@ -51239,22 +51240,22 @@ msgstr "Додај мрежу %s."
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:1206
 #, c-format
 msgid "Reconnect %s pin %s from %s to %s."
-msgstr "Повежи %s, извод %s, са %s на %s."
+msgstr "Пребаци %s, извод %s, са %s на %s."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:1214
 #, c-format
 msgid "Reconnected %s pin %s from %s to %s."
-msgstr "%s, извод %s је пребачен са %s на %s."
+msgstr "%s, извод %s, је пребачен са %s на %s."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:1225
 #, c-format
 msgid "Connect %s pin %s to %s."
-msgstr "Повежи %s пин %s до %s."
+msgstr "Повежи %s, пин %s, на мрежу %s."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:1232
 #, c-format
 msgid "Connected %s pin %s to %s."
-msgstr "Повезан %s пин %s до %s."
+msgstr "Повезан је %s, пин %s, на мрежу %s."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:1298
 #, c-format
@@ -51354,7 +51355,7 @@ msgstr "Уклоњена је варијанта %s:%s која више ниј�
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:1714
 #, c-format
 msgid "Reconnect via from %s to %s."
-msgstr "Повежи вију са %s на %s."
+msgstr "Пребаци вију са %s на %s."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:1734
 #, c-format
@@ -51369,12 +51370,12 @@ msgstr "Виа је повезана на непознату мрежу (%s)."
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:1809
 #, c-format
 msgid "Reconnect copper zone '%s' from %s to %s."
-msgstr "Повежи бакарну зону '%s' са %s на %s."
+msgstr "Пребаци бакарну зону '%s' са %s на %s."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:1816
 #, c-format
 msgid "Reconnect copper zone from %s to %s."
-msgstr "Повежи бакарну зону са %s на %s."
+msgstr "Пребаци бакарну зону са %s на %s."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:1839
 #, c-format
@@ -52224,7 +52225,7 @@ msgstr "Поље „Отисак“ за %s (%s)"
 #: pcbnew/pcb_field.cpp:237
 #, c-format
 msgid "Datasheet field of %s (%s)"
-msgstr "Поље „Datasheet“ за %s (%s)"
+msgstr "Поље „Технички лист“ за %s (%s)"
 
 #: pcbnew/pcb_field.cpp:241
 #, c-format
@@ -52321,19 +52322,19 @@ msgstr "Pads6 ток има неочекивану дужину за подза�
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:670
 #, c-format
 msgid "'%s' was not parsed correctly."
-msgstr "'%s' није исправно рашчлањен."
+msgstr "Датотека '%s' није исправно рашчлањена."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:684
 #, c-format
 msgid "'%s' was not fully parsed."
-msgstr "'%s' није у потпуности рашчлањен."
+msgstr "Датотека '%s' није у потпуности рашчлањена."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:705
 msgid ""
 "This file does not appear to be in a valid PCB Binary Version 6.0 format. In "
 "Altium Designer, make sure to save as \"PCB Binary Files (*.PcbDoc)\"."
 msgstr ""
-"Ова датотека изгледа да није у важећем формату PCB Binary Version 6.0. У "
+"Изгледа да ова датотека није у важећем формату PCB Binary Version 6.0. У "
 "Altium Designer-у сачувајте је као „PCB Binary Files (*.PcbDoc)“."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:745
@@ -52560,12 +52561,12 @@ msgid ""
 "Footprint %s pad %s is not marked as multilayer, but is a TH pad."
 msgstr ""
 "Грешка при учитавању библиотеке '%s':\n"
-"Пад %s отиска %s није означен као вишеслојни, а јесте пад са отвором."
+"У отиску %s пад %s није означен као вишеслојни, а јесте пад са отвором."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:4369
 #, c-format
 msgid "Footprint %s pad %s is not marked as multilayer, but is a TH pad."
-msgstr "Пад %s отиска %s није означен као вишеслојни, а јесте пад са отвором."
+msgstr "У отиску %s пад %s није означен као вишеслојни, а јесте пад са отвором."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:4398
 #, c-format
@@ -52574,12 +52575,12 @@ msgid ""
 "Footprint %s pad %s has a square hole (not yet supported)."
 msgstr ""
 "Учитавање библиотеке '%s':\n"
-"Пад %s отиска %s има квадратни отвор (још није подржан)."
+"У отиску %s пад %s има квадратни отвор (још није подржан)."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:4411
 #, c-format
 msgid "Footprint %s pad %s has a square hole (not yet supported)."
-msgstr "Пад %s отиска %s има квадратни отвор (још није подржан)."
+msgstr "У отиску %s пад %s има квадратни отвор (још није подржан)."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:4441
 #, c-format
@@ -52589,7 +52590,7 @@ msgid ""
 "90 degree rotations."
 msgstr ""
 "Учитавање библиотеке '%s':\n"
-"Пад %s отиска %s има отвор ротиран за %d степени. KiCad подржава само "
+"У отиску %s пад %s има отвор ротиран за %d степени. KiCad подржава само "
 "ротације од 90 степени."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:4456
@@ -52598,7 +52599,7 @@ msgid ""
 "Footprint %s pad %s has a hole-rotation of %d degrees. KiCad only supports "
 "90 degree rotations."
 msgstr ""
-"Пад %s отиска %s има отвор ротиран за %d степени. KiCad подржава само "
+"У отиску %s пад %s има отвор ротиран за %d степени. KiCad подржава само "
 "ротације од 90 степени."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:4476
@@ -52608,12 +52609,12 @@ msgid ""
 "Footprint %s pad %s uses a hole of unknown kind %d."
 msgstr ""
 "Грешка при учитавању библиотеке '%s':\n"
-"Пад %s отиска %s користи отвор непознате врсте %d."
+"У отиску %s пад %s користи отвор непознате врсте %d."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:4490
 #, c-format
 msgid "Footprint %s pad %s uses a hole of unknown kind %d."
-msgstr "Пад %s отиска %s користи отвор непознате врсте %d."
+msgstr "У отиску %s пад %s користи отвор непознате врсте %d."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:4557
 #, c-format
@@ -52622,12 +52623,12 @@ msgid ""
 "Footprint %s pad %s uses an unknown pad shape."
 msgstr ""
 "Грешка при учитавању библиотеке '%s':\n"
-"Пад %s отиска %s користи непознат облик пада."
+"У отиску %s пад %s користи непознат облик пада."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:4570
 #, c-format
 msgid "Footprint %s pad %s uses an unknown pad shape."
-msgstr "Пад %s отиска %s користи непознат облик пада."
+msgstr "У отиску %s пад %s користи непознат облик пада."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:4684
 #, c-format
@@ -52646,7 +52647,7 @@ msgid ""
 "equivalent. It has been moved to KiCad layer Eco1_User."
 msgstr ""
 "Учитавање библиотеке '%s':\n"
-"Небакарни пад %s отиска %s нађен је на Altium слоју (%d) који нема KiCad "
+"У отиску %s небакарни пад %s нађен је на Altium слоју (%d) који нема KiCad "
 "еквивалент. Премештен је на KiCad слој Eco1_User."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:4727
@@ -52655,7 +52656,7 @@ msgid ""
 "Footprint %s non-copper pad %s found on an Altium layer (%d) with no KiCad "
 "equivalent. It has been moved to KiCad layer Eco1_User."
 msgstr ""
-"Небакарни пад %s отиска %s нађен је на Altium слоју (%d) који нема KiCad "
+"У отиску %s небакарни пад %s нађен је на Altium слоју (%d) који нема KiCad "
 "еквивалент. Премештен је на KiCad слој Eco1_User."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:4755
@@ -52742,7 +52743,7 @@ msgstr "Altium Designer PCB датотеке"
 
 #: pcbnew/pcb_io/altium/pcb_io_altium_designer.h:71
 msgid "Altium PCB Library or Integrated Library"
-msgstr "Altium библиотека плоча или интегрисана библиотека"
+msgstr "Altium PCB библиотека или интегрисана библиотека"
 
 #: pcbnew/pcb_io/altium/pcb_io_solidworks.h:32
 msgid "Solidworks PCB files"
@@ -53085,8 +53086,8 @@ msgid ""
 "The CADSTAR design contains teardrops. This importer does not yet support "
 "them, so the teardrops in the design have been ignored."
 msgstr ""
-"CADSTAR дизајн садржи сузе. Овај увоз их још не подржава, па су сузе у "
-"дизајну занемарене."
+"CADSTAR дизајн садржи сузе. Овај модул за увоз их још не подржава, па су "
+"сузе у дизајну занемарене."
 
 #: pcbnew/pcb_io/cadstar/cadstar_pcb_archive_loader.cpp:2588
 #, c-format
@@ -53095,9 +53096,9 @@ msgid ""
 "only supports circular vias so this via type has been changed to be a via "
 "with circular shape of %.2f mm diameter."
 msgstr ""
-"CADSTAR код вие '%s' има облик различит од кружног. KiCad подржава само "
-"кружне вије, па је овај тип вие промењен у вију кружног облика пречника %.2f "
-"mm."
+"CADSTAR код вије '%s' има облик различит од кружног. KiCad подржава само "
+"кружне вије, па је овај тип вије промењен у вију кружног облика пречника "
+"%.2f mm."
 
 #: pcbnew/pcb_io/cadstar/cadstar_pcb_archive_loader.cpp:3563
 #, c-format
@@ -53246,7 +53247,7 @@ msgstr "Eagle ver. 6.x XML PCB фајлови"
 
 #: pcbnew/pcb_io/eagle/pcb_io_eagle.h:150
 msgid "Eagle ver. 6.x XML library files"
-msgstr "Eagle ver. 6.x XML датотеке библиотека"
+msgstr "Eagle XML датотеке библиотека верзије 6.x"
 
 #: pcbnew/pcb_io/easyeda/pcb_io_easyeda_parser.cpp:780
 #, c-format
@@ -53312,7 +53313,7 @@ msgstr ""
 
 #: pcbnew/pcb_io/fabmaster/import_fabmaster.cpp:310
 msgid "Could not find units value, defaulting to mils."
-msgstr "Није могуће наћи вредност јединица; подразумевано се користе mils."
+msgstr "Није могуће наћи вредност јединица; подразумевано се користи мил."
 
 #: pcbnew/pcb_io/fabmaster/import_fabmaster.cpp:335
 #, c-format
@@ -53471,7 +53472,7 @@ msgid ""
 "Outline seems discontinuous: last point was %s, start point of next segment "
 "is %s"
 msgstr ""
-"Контура изгледа прекинуто: последња тачка је била %s, почетна тачка следећег "
+"Контура изгледа прекинута: последња тачка је била %s, почетна тачка следећег "
 "сегмента је %s"
 
 #: pcbnew/pcb_io/fabmaster/import_fabmaster.cpp:3742
@@ -53805,7 +53806,7 @@ msgid ""
 "Zones will need to be refilled."
 msgstr ""
 "Нађене су ставке на недефинисаним слојевима (%s).\n"
-"Желите ли да их спасите на слој %s?\n"
+"Желите ли да их спасете на слој %s?\n"
 "\n"
 "Зоне ће морати поново да се попуне."
 
@@ -53952,8 +53953,8 @@ msgid ""
 "Component '%s' has non-ASCII characters in its designator; converted to '%s' "
 "for ODB++ export."
 msgstr ""
-"Компонента '%s' има знакове који нису ASCII у својој ознаци; за ODB++ извоз "
-"је претворена у '%s'."
+"Компонента '%s' има знакове који нису ASCII у својој ознаци; ознака је за "
+"ODB++ извоз претворена у '%s'."
 
 #: pcbnew/pcb_io/odbpp/odb_component.cpp:89
 #, c-format
@@ -54073,7 +54074,9 @@ msgstr ""
 
 #: pcbnew/pcb_io/pcb_io.cpp:175
 msgid "Enable <b>debug</b> logging for Footprint*() functions in this PCB_IO."
-msgstr "Укључи <b>debug</b> записивање за Footprint*() функције у овом PCB_IO."
+msgstr ""
+"Укључи записивање <b>порука за отклањање грешака</b> за Footprint*() "
+"функције у овом PCB_IO."
 
 #: pcbnew/pcb_io/pcb_io.cpp:178
 msgid "Regular expression <b>footprint name</b> filter."
@@ -54107,7 +54110,7 @@ msgstr "НЕПОЗНАТО (%d)"
 
 #: pcbnew/pcb_layer_box_selector.cpp:74
 msgid "(not activated)"
-msgstr "(није активирано)"
+msgstr "(није активиран)"
 
 #: pcbnew/pcb_marker.cpp:315
 #, c-format
@@ -54175,11 +54178,11 @@ msgstr "Ћелија табеле %s"
 
 #: pcbnew/pcb_target.cpp:154
 msgid "PCB Target"
-msgstr "Циљна плоча"
+msgstr "Циљни крст"
 
 #: pcbnew/pcb_text.cpp:337
 msgid "PCB Text"
-msgstr "PCB Текст"
+msgstr "PCB текст"
 
 #: pcbnew/pcb_text.cpp:526
 #, c-format
@@ -54553,7 +54556,7 @@ msgstr ""
 "        <td><br></td>\n"
 "    </tr>\n"
 "    <tr>\n"
-"        <th>PCB променљиве</th>\n"
+"        <th>Променљиве плоче</th>\n"
 "        <th></th>\n"
 "        <th></th>\n"
 "    </tr>\n"
@@ -54741,7 +54744,7 @@ msgstr ""
 "        <td><br></td>\n"
 "    </tr>\n"
 "    <tr>\n"
-"        <th>Escape секвенце</th>\n"
+"        <th>Излазне секвенце</th>\n"
 "        <th></th>\n"
 "        <th></th>\n"
 "    </tr>\n"
@@ -55482,7 +55485,7 @@ msgstr "класа мреже 'Default'"
 #: pcbnew/router/pns_kicad_iface.cpp:1908
 #, c-format
 msgid "%s is malformed."
-msgstr "%s је погрешно обликован."
+msgstr "%s: погрешан облик."
 
 #: pcbnew/router/pns_kicad_iface.cpp:1911
 msgid ""
@@ -55557,7 +55560,7 @@ msgstr "Додаје слепу или закопану вију на крај �
 
 #: pcbnew/router/router_tool.cpp:170
 msgid "Place Microvia"
-msgstr "Стави Microvia"
+msgstr "Стави микровију"
 
 #: pcbnew/router/router_tool.cpp:171
 msgid "Adds a microvia at the end of currently routed track."
@@ -55599,11 +55602,11 @@ msgstr ""
 
 #: pcbnew/router/router_tool.cpp:212
 msgid "Custom Track/Via Size..."
-msgstr "Прилагођена величина вода/вие..."
+msgstr "Прилагођена величина вода/вије..."
 
 #: pcbnew/router/router_tool.cpp:213
 msgid "Shows a dialog for changing the track width and via size."
-msgstr "Приказује дијалог за промену ширине вода и величине вие."
+msgstr "Приказује дијалог за промену ширине вода и величине вије."
 
 #: pcbnew/router/router_tool.cpp:221
 msgid "Switch Track Posture"
@@ -55619,7 +55622,7 @@ msgstr "Промена режима углова вода"
 
 #: pcbnew/router/router_tool.cpp:231
 msgid "Switches between sharp/rounded and 45°/90° corners when routing tracks."
-msgstr "Мења између оштрих/заобљених и 45°/90° углова при рутирању водова."
+msgstr "Пребацује између оштрих/заобљених и 45°/90° углова при рутирању водова."
 
 #: pcbnew/router/router_tool.cpp:239
 msgid "Track Corner Mode 45"
@@ -55655,7 +55658,7 @@ msgstr "Пређи на лучни угао од 90° при рутирању в
 
 #: pcbnew/router/router_tool.cpp:286
 msgid "Select Track/Via Width"
-msgstr "Изаберите ширину вода/величину вие"
+msgstr "Изабери ширину вода/величину вије"
 
 #: pcbnew/router/router_tool.cpp:304
 msgid "Use Starting Track Width"
@@ -55671,7 +55674,7 @@ msgstr "Користи вредности класе мреже"
 
 #: pcbnew/router/router_tool.cpp:310
 msgid "Use track and via sizes from the net class"
-msgstr "Користи величине вода и вие из класе мреже"
+msgstr "Користи величине вода и вије из класе мреже"
 
 #: pcbnew/router/router_tool.cpp:314 pcbnew/router/router_tool.cpp:439
 #: pcbnew/tools/drawing_tool.cpp:122
@@ -55693,7 +55696,7 @@ msgstr "Вод %s"
 
 #: pcbnew/router/router_tool.cpp:342
 msgid "Via netclass values"
-msgstr "Вредности вие из класе мреже"
+msgstr "Вредности вије из класе мреже"
 
 #: pcbnew/router/router_tool.cpp:347 pcbnew/tools/drawing_tool.cpp:134
 #, c-format
@@ -55707,7 +55710,7 @@ msgstr "Виа %s"
 
 #: pcbnew/router/router_tool.cpp:419
 msgid "Select Differential Pair Dimensions"
-msgstr "Изаберите димензије диференцијалног пара"
+msgstr "Изабери димензије диференцијалног пара"
 
 #: pcbnew/router/router_tool.cpp:435
 msgid "Use differential pair dimensions from the net class"
@@ -55838,7 +55841,7 @@ msgstr "Размак диференцијалног пара: %s"
 #: pcbnew/router/router_tool.cpp:3031 pcbnew/tools/pcb_control.cpp:2478
 #, c-format
 msgid "DP Max Uncoupled-length: %s"
-msgstr "Максимална дужина неупареног диференцијалног пара: %s"
+msgstr "Максимална неспрегнута дужина диференцијалног пара: %s"
 
 #: pcbnew/sel_layer.cpp:786
 msgid "Warning: top and bottom layers are same."
@@ -55872,18 +55875,18 @@ msgstr "Датотека сесије користи неисправан ИД �
 
 #: pcbnew/specctra_import_export/specctra_import.cpp:246
 msgid "Session via padstack has no shapes"
-msgstr "Стек падова вие у сесији нема облике"
+msgstr "Стек падова вије у сесији нема облике"
 
 #: pcbnew/specctra_import_export/specctra_import.cpp:254
 #, c-format
 msgid "Unsupported via shape: %s."
-msgstr "Неподржан облик вие: %s."
+msgstr "Неподржан облик вије: %s."
 
 #: pcbnew/specctra_import_export/specctra_import.cpp:273
 #: pcbnew/specctra_import_export/specctra_import.cpp:299
 #, c-format
 msgid "Unsupported via shape: %s"
-msgstr "Неподржан облик вие: %s"
+msgstr "Неподржан облик вије: %s"
 
 #: pcbnew/specctra_import_export/specctra_import.cpp:308
 #, c-format
@@ -55930,11 +55933,11 @@ msgstr "Контрола за избор ширине вода"
 
 #: pcbnew/toolbars_pcb_editor.cpp:132
 msgid "Via diameter selector"
-msgstr "Бирач пречника вие"
+msgstr "Бирач пречника вије"
 
 #: pcbnew/toolbars_pcb_editor.cpp:133
 msgid "Control to select the via diameter"
-msgstr "Контрола за избор пречника вие"
+msgstr "Контрола за избор пречника вије"
 
 #: pcbnew/toolbars_pcb_editor.cpp:137
 msgid "Control to select the current variant"
@@ -55998,7 +56001,7 @@ msgstr "Закључавање"
 
 #: pcbnew/tools/board_editor_control.cpp:615
 msgid "Specctra Session File"
-msgstr "Specctra Session датотека"
+msgstr "Specctra датотека сесије"
 
 #: pcbnew/tools/board_editor_control.cpp:642
 msgid "Specctra DSN File"
@@ -56027,7 +56030,7 @@ msgstr "Замењено је %d дуплираних ИД-ова.\n"
 #: pcbnew/tools/board_editor_control.cpp:800
 #, c-format
 msgid "Orphaned net %s re-parented.\n"
-msgstr "Мрежа без матичне ставке %s је поново додељена.\n"
+msgstr "Мрежи %s без матичне ставке поново је додељена матична ставка.\n"
 
 #: pcbnew/tools/board_editor_control.cpp:819
 #: pcbnew/tools/footprint_editor_control.cpp:970
@@ -56235,12 +56238,12 @@ msgstr "Разрешена минимална ширина везе: %s."
 #: pcbnew/tools/board_inspection_tool.cpp:682
 #: pcbnew/tools/board_inspection_tool.cpp:1720
 msgid "Via Diameter"
-msgstr "Пречник вие"
+msgstr "Пречник вије"
 
 #: pcbnew/tools/board_inspection_tool.cpp:683
 #: pcbnew/tools/board_inspection_tool.cpp:1721
 msgid "Via diameter resolution for:"
-msgstr "Разрешавање пречника вие за:"
+msgstr "Разрешавање пречника вије за:"
 
 #: pcbnew/tools/board_inspection_tool.cpp:691
 #, c-format
@@ -56249,12 +56252,12 @@ msgstr "Разрешена ограничења пречника: мин %s; м�
 
 #: pcbnew/tools/board_inspection_tool.cpp:697
 msgid "Via Annulus"
-msgstr "Прстен вие"
+msgstr "Прстен вије"
 
 #: pcbnew/tools/board_inspection_tool.cpp:698
 #: pcbnew/tools/board_inspection_tool.cpp:1738
 msgid "Via annular width resolution for:"
-msgstr "Разрешавање ширине прстена вие за:"
+msgstr "Разрешавање ширине прстена вије за:"
 
 #: pcbnew/tools/board_inspection_tool.cpp:706
 #, c-format
@@ -56470,7 +56473,8 @@ msgstr "Нема дефинисаних ограничења 'diff_pair_uncouple
 #, c-format
 msgid "Note: %s is tented; clearance will only be applied to holes."
 msgstr ""
-"Напомена: %s је прекривена маском; растојање ће се применити само на отворе."
+"Напомена: ставка %s је прекривена маском; растојање ће се применити само на "
+"отворе."
 
 #: pcbnew/tools/board_inspection_tool.cpp:1385
 msgid "Silkscreen clearance resolution for:"
@@ -56517,7 +56521,7 @@ msgstr "Разрешена ограничења пречника: мин %s; о�
 
 #: pcbnew/tools/board_inspection_tool.cpp:1737
 msgid "Via Annular Width"
-msgstr "Ширина прстена вие"
+msgstr "Ширина прстена вије"
 
 #: pcbnew/tools/board_inspection_tool.cpp:1747
 #, c-format
@@ -56657,7 +56661,7 @@ msgstr "Направи лук"
 
 #: pcbnew/tools/drawing_tool.cpp:104
 msgid "Select Via Size"
-msgstr "Изаберите величину вие"
+msgstr "Изаберите величину вије"
 
 #: pcbnew/tools/drawing_tool.cpp:350
 msgid "Constrain to H, V"
@@ -56709,7 +56713,7 @@ msgstr "Изаберите мрежу:"
 
 #: pcbnew/tools/drawing_tool.cpp:4331
 msgid "Via location violates DRC."
-msgstr "Положај вие крши DRC."
+msgstr "Положај вије крши DRC."
 
 #: pcbnew/tools/drawing_tool.cpp:4421
 msgid "Place via"
@@ -56750,7 +56754,7 @@ msgstr "Замени са %s"
 
 #: pcbnew/tools/edit_tool.cpp:1199
 msgid "Edit Track Width/Via Size"
-msgstr "Уреди ширину вода/величину вие"
+msgstr "Уреди ширину вода/величину вије"
 
 #: pcbnew/tools/edit_tool.cpp:1265
 msgid "Edit Track Layer"
@@ -57087,7 +57091,7 @@ msgstr "Неки полигони нису могли да се одузму."
 #: pcbnew/tools/item_modification_routine.cpp:607
 #: pcbnew/tools/pcb_actions.cpp:832
 msgid "Intersect Polygons"
-msgstr "Пресек полигона"
+msgstr "Нађи пресек полигона"
 
 #: pcbnew/tools/item_modification_routine.cpp:614
 msgid "Unable to intersect the selected polygons."
@@ -57159,7 +57163,7 @@ msgstr "Копирано у %d области правила."
 
 #: pcbnew/tools/multichannel_tool.cpp:2134
 msgid "Target Rule Area shares components with the reference area"
-msgstr "Циљна област правила дели компоненте са референтном обласћу"
+msgstr "Циљна област правила дели компоненте са референтном облашћу"
 
 #: pcbnew/tools/multichannel_tool.cpp:2137
 msgid ""
@@ -57362,35 +57366,35 @@ msgstr ""
 
 #: pcbnew/tools/pcb_actions.cpp:241
 msgid "Increase Spacing"
-msgstr "Повећајте размак"
+msgstr "Повећај размак"
 
 #: pcbnew/tools/pcb_actions.cpp:242
 msgid "Increase tuning pattern spacing by one step."
-msgstr "Повећај размак образца за подешавање дужине за један корак."
+msgstr "Повећај размак обрасца за подешавање дужине за један корак."
 
 #: pcbnew/tools/pcb_actions.cpp:250
 msgid "Decrease Spacing"
-msgstr "Смањите размак"
+msgstr "Смањи размак"
 
 #: pcbnew/tools/pcb_actions.cpp:251
 msgid "Decrease tuning pattern spacing by one step."
-msgstr "Смањи размак образца за подешавање дужине за један корак."
+msgstr "Смањи размак обрасца за подешавање дужине за један корак."
 
 #: pcbnew/tools/pcb_actions.cpp:259
 msgid "Increase Amplitude"
-msgstr "Повећати амплитуду"
+msgstr "Повећај амплитуду"
 
 #: pcbnew/tools/pcb_actions.cpp:260
 msgid "Increase tuning pattern amplitude by one step."
-msgstr "Повећај амплитуду образца за подешавање дужине за један корак."
+msgstr "Повећај амплитуду обрасца за подешавање дужине за један корак."
 
 #: pcbnew/tools/pcb_actions.cpp:268
 msgid "Decrease Amplitude"
-msgstr "Смањити амплитуду"
+msgstr "Смањи амплитуду"
 
 #: pcbnew/tools/pcb_actions.cpp:269
 msgid "Decrease tuning pattern amplitude by one step."
-msgstr "Смањи амплитуду образца за подешавање дужине за један корак."
+msgstr "Смањи амплитуду обрасца за подешавање дужине за један корак."
 
 #: pcbnew/tools/pcb_actions.cpp:277
 msgid "Draw Aligned Dimensions"
@@ -57450,11 +57454,11 @@ msgstr "Постави тачку везивања отиска"
 
 #: pcbnew/tools/pcb_actions.cpp:401
 msgid "Increase Line Width"
-msgstr "Повећати ширину линије"
+msgstr "Повећај ширину линије"
 
 #: pcbnew/tools/pcb_actions.cpp:408
 msgid "Decrease Line Width"
-msgstr "Смањити ширину линије"
+msgstr "Смањи ширину линије"
 
 #: pcbnew/tools/pcb_actions.cpp:415
 msgid "Switch Arc Posture"
@@ -57519,11 +57523,11 @@ msgstr "Ажурирај блок дизајна са плоче"
 
 #: pcbnew/tools/pcb_actions.cpp:528
 msgid "Set design block layout to current board"
-msgstr "Постави размештај блока дизајна на тренутну плочу"
+msgstr "Постави размештај блока дизајна према тренутној плочи"
 
 #: pcbnew/tools/pcb_actions.cpp:535
 msgid "Set design block layout to current selection"
-msgstr "Постави размештај блока дизајна на тренутни избор"
+msgstr "Постави размештај блока дизајна према тренутном избору"
 
 #: pcbnew/tools/pcb_actions.cpp:559
 msgid "Open in Footprint Editor"
@@ -57589,7 +57593,7 @@ msgstr "Помери врх на..."
 
 #: pcbnew/tools/pcb_actions.cpp:650
 msgid "Move the active corner to an exact location"
-msgstr "Помери активни угао на тачно задату локацију"
+msgstr "Помери активни угао на тачно задати положај"
 
 #: pcbnew/tools/pcb_actions.cpp:656
 msgid "Move Midpoint To..."
@@ -57597,7 +57601,7 @@ msgstr "Помери средишњу тачку на..."
 
 #: pcbnew/tools/pcb_actions.cpp:657
 msgid "Move the active midpoint to an exact location"
-msgstr "Помери активну средишњу тачку на тачно задату локацију"
+msgstr "Помери активну средишњу тачку на тачно задати положај"
 
 #: pcbnew/tools/pcb_actions.cpp:687
 msgid "Flips selected item(s) to opposite side of board"
@@ -57850,7 +57854,7 @@ msgstr "Пренеси 3D моделе..."
 
 #: pcbnew/tools/pcb_actions.cpp:1009
 msgid "Replace obsolete WRL 3D model references with current STEP models"
-msgstr "Замени застареле упуте на WRL 3D моделе актуелним STEP моделима"
+msgstr "Замени застареле референце на WRL 3D моделе актуелним STEP моделима"
 
 #: pcbnew/tools/pcb_actions.cpp:1015
 msgid "Remove Unused Pads..."
@@ -57872,7 +57876,7 @@ msgstr "Промени отиске..."
 
 #: pcbnew/tools/pcb_actions.cpp:1030
 msgid "Assign different footprints from the library"
-msgstr "Додели различите отиске из библиотеке"
+msgstr "Додели друге отиске из библиотеке"
 
 #: pcbnew/tools/pcb_actions.cpp:1036
 msgid "Swap Layers..."
@@ -58057,7 +58061,7 @@ msgstr ""
 
 #: pcbnew/tools/pcb_actions.cpp:1227
 msgid "Import Non-KiCad Board File..."
-msgstr "Увези датотеку плоче која није KiCad..."
+msgstr "Увези датотеку плоче која није из KiCad-а..."
 
 #: pcbnew/tools/pcb_actions.cpp:1228
 msgid "Import board file from other applications"
@@ -58429,11 +58433,11 @@ msgid ""
 "and none"
 msgstr ""
 "Кружно мењај употребу боја мрежа и класа мрежа: све мреже, само ратснест, "
-"ниједно"
+"ништа"
 
 #: pcbnew/tools/pcb_actions.cpp:1728
 msgid "Sketch Tracks"
-msgstr "Скицирај водове"
+msgstr "Водови као скице"
 
 #: pcbnew/tools/pcb_actions.cpp:1729
 msgid "Show tracks in outline mode"
@@ -58441,7 +58445,7 @@ msgstr "Прикажи водове као контуре"
 
 #: pcbnew/tools/pcb_actions.cpp:1736
 msgid "Sketch Pads"
-msgstr "Скицирај падове"
+msgstr "Падови као скице"
 
 #: pcbnew/tools/pcb_actions.cpp:1737
 msgid "Show pads in outline mode"
@@ -58449,7 +58453,7 @@ msgstr "Прикажи падове као контуре"
 
 #: pcbnew/tools/pcb_actions.cpp:1744
 msgid "Sketch Vias"
-msgstr "Скицирај вије"
+msgstr "Вије као скице"
 
 #: pcbnew/tools/pcb_actions.cpp:1745
 msgid "Show vias in outline mode"
@@ -58457,7 +58461,7 @@ msgstr "Прикажи вије као контуре"
 
 #: pcbnew/tools/pcb_actions.cpp:1752
 msgid "Sketch Graphic Items"
-msgstr "Скицирај графичке елементе"
+msgstr "Графички елементи као скице"
 
 #: pcbnew/tools/pcb_actions.cpp:1753
 msgid "Show graphic items in outline mode"
@@ -58465,7 +58469,7 @@ msgstr "Прикажи графичке ставке као контуре"
 
 #: pcbnew/tools/pcb_actions.cpp:1760
 msgid "Sketch Text Items"
-msgstr "Скицирај текстуалне ставке"
+msgstr "Текстуалне ставке као скице"
 
 #: pcbnew/tools/pcb_actions.cpp:1761
 msgid "Show footprint texts in line mode"
@@ -58653,11 +58657,11 @@ msgstr "Пређи на претходни слој"
 
 #: pcbnew/tools/pcb_actions.cpp:2156
 msgid "Toggle Layer"
-msgstr "Укључи/искључи слој"
+msgstr "Замени активни слој"
 
 #: pcbnew/tools/pcb_actions.cpp:2157
 msgid "Switch between layers in active layer pair"
-msgstr "Пребацуј између слојева у активном пару слојева"
+msgstr "Пребаци између слојева у активном пару слојева"
 
 #: pcbnew/tools/pcb_actions.cpp:2166
 msgid "Increase Layer Opacity"
@@ -58735,7 +58739,7 @@ msgstr "Поправи плочу"
 
 #: pcbnew/tools/pcb_actions.cpp:2240
 msgid "Run various diagnostics and attempt to repair board"
-msgstr "Покрени разне дијагностике и пробај да поправиш плочу"
+msgstr "Покрени разне дијагностичке провере и покушај да поправиш плочу"
 
 #: pcbnew/tools/pcb_actions.cpp:2247
 msgid "Repair Footprint"
@@ -58743,7 +58747,7 @@ msgstr "Поправи отисак"
 
 #: pcbnew/tools/pcb_actions.cpp:2248
 msgid "Run various diagnostics and attempt to repair footprint"
-msgstr "Покрени разне дијагностике и пробај да поправиш отисак"
+msgstr "Покрени разне дијагностичке провере и покушај да поправиш отисак"
 
 #: pcbnew/tools/pcb_actions.cpp:2299
 msgid "Distribute Horizontally by Centers"
@@ -58754,8 +58758,8 @@ msgid ""
 "Distributes selected items between the left-most item and the right-most "
 "item so that the item centers are equally distributed"
 msgstr ""
-"Распоређује изабране ставке између најлевије и најдесније тако да су центри "
-"ставки равномерно распоређени"
+"Распоређује изабране ставке између крајње леве и крајње десне ставке тако да "
+"су центри ставки равномерно распоређени"
 
 #: pcbnew/tools/pcb_actions.cpp:2307
 msgid "Distribute Horizontally with Even Gaps"
@@ -58766,8 +58770,8 @@ msgid ""
 "Distributes selected items between the left-most item and the right-most "
 "item so that the gaps between items are equal"
 msgstr ""
-"Распоређује изабране ставке између најлевије и најдесније тако да су размаци "
-"између ставки једнаки"
+"Распоређује изабране ставке између крајње леве и крајње десне ставке тако да "
+"су размаци између ставки једнаки"
 
 #: pcbnew/tools/pcb_actions.cpp:2315
 msgid "Distribute Vertically with Even Gaps"
@@ -58795,7 +58799,7 @@ msgstr ""
 
 #: pcbnew/tools/pcb_actions.cpp:2339
 msgid "Create a corner"
-msgstr "Направити угао"
+msgstr "Направи угао"
 
 #: pcbnew/tools/pcb_actions.cpp:2346
 msgid "Remove corner"
@@ -58811,7 +58815,7 @@ msgstr "Закоси угао"
 
 #: pcbnew/tools/pcb_actions.cpp:2363
 msgid "Position Relative To..."
-msgstr "Положај у односу на..."
+msgstr "Постави у односу на..."
 
 #: pcbnew/tools/pcb_actions.cpp:2364
 msgid "Positions the selected item(s) by an exact amount relative to another"
@@ -58855,7 +58859,7 @@ msgstr "Изабери све водове у мрежи"
 
 #: pcbnew/tools/pcb_actions.cpp:2423
 msgid "Selects all tracks & vias belonging to the same net."
-msgstr "Бира све водове и вије које припадају истој мрежи."
+msgstr "Бира све водове и вије који припадају истој мрежи."
 
 #: pcbnew/tools/pcb_actions.cpp:2429
 msgid "Deselect All Tracks in Net"
@@ -58863,7 +58867,7 @@ msgstr "Укини избор свих водова у мрежи"
 
 #: pcbnew/tools/pcb_actions.cpp:2430
 msgid "Deselects all tracks & vias belonging to the same net."
-msgstr "Укида избор свих водова и вија које припадају истој мрежи."
+msgstr "Укида избор свих водова и вија који припадају истој мрежи."
 
 #: pcbnew/tools/pcb_actions.cpp:2437
 msgid "Select All Unconnected Footprints"
@@ -58875,7 +58879,7 @@ msgstr "Бира све неповезане отиске који припад�
 
 #: pcbnew/tools/pcb_actions.cpp:2444
 msgid "Grab Nearest Unconnected Footprints"
-msgstr "Прихвати најближе неповезане отиске"
+msgstr "Зграби најближе неповезане отиске"
 
 #: pcbnew/tools/pcb_actions.cpp:2445
 msgid ""
@@ -58928,7 +58932,7 @@ msgstr ""
 #: pcbnew/tools/pcb_actions.cpp:2491 pcbnew/tools/zone_filler_tool.cpp:169
 #: pcbnew/zone_manager/dialog_zone_manager.cpp:514
 msgid "Fill All Zones"
-msgstr "Попуњавање свих зона"
+msgstr "Попуни све зоне"
 
 #: pcbnew/tools/pcb_actions.cpp:2492
 msgid "Update copper fill of all zones"
@@ -59187,7 +59191,7 @@ msgstr "Поставке подешавања дужине..."
 
 #: pcbnew/tools/pcb_actions.cpp:2816
 msgid "Displays tuning pattern properties dialog"
-msgstr "Приказује дијалог својстава образца за подешавање дужине"
+msgstr "Приказује дијалог својстава обрасца за подешавање дужине"
 
 #: pcbnew/tools/pcb_actions.cpp:2836
 msgid "Show wizards selector"
@@ -59477,7 +59481,7 @@ msgstr "Промени величину ћелија табеле"
 
 #: pcbnew/tools/pcb_point_editor.cpp:2882
 msgid "Move Midpoint to Location"
-msgstr "Помери средишњу тачку на локацију"
+msgstr "Помери средишњу тачку на задати положај"
 
 #: pcbnew/tools/pcb_point_editor.cpp:2883
 msgid "Move Midpoint"
@@ -59485,11 +59489,11 @@ msgstr "Помери средишњу тачку"
 
 #: pcbnew/tools/pcb_point_editor.cpp:2887
 msgid "Move Corner to Location"
-msgstr "Помери угао на локацију"
+msgstr "Помери угао на задати положај"
 
 #: pcbnew/tools/pcb_point_editor.cpp:2888
 msgid "Move Corner"
-msgstr "Помјери угао"
+msgstr "Помери угао"
 
 #: pcbnew/tools/pcb_point_editor.cpp:3304
 msgid "Add Zone Corner"
@@ -59513,11 +59517,11 @@ msgstr "Уклони угао полигона"
 
 #: pcbnew/tools/pcb_point_editor.cpp:3523
 msgid "Break Zone Corner"
-msgstr "Прекини угао зоне"
+msgstr "Закоси угао зоне"
 
 #: pcbnew/tools/pcb_point_editor.cpp:3525
 msgid "Break Polygon Corner"
-msgstr "Прекини угао полигона"
+msgstr "Закоси угао полигона"
 
 #: pcbnew/tools/pcb_selection_tool.cpp:83
 msgid "Select"
@@ -59812,7 +59816,7 @@ msgstr "Прикажи исходишта отисака и текста као 
 
 #: pcbnew/widgets/appearance_controls.cpp:356
 msgid "Show explicit snap points as crosses"
-msgstr "Прикажи изричите тачке привлачења као крстиће"
+msgstr "Прикажи експлицитно задате тачке привлачења као крстиће"
 
 #: pcbnew/widgets/appearance_controls.cpp:357
 msgid "Locked Item Shadow"
@@ -60026,13 +60030,13 @@ msgstr "Истакни %s"
 #: pcbnew/widgets/appearance_controls.cpp:2546
 #, c-format
 msgid "Select Tracks and Vias in %s"
-msgstr "Изабери водове и вије у %s"
+msgstr "Изабери водове и вије у мрежи %s"
 
 #: pcbnew/widgets/appearance_controls.cpp:961
 #: pcbnew/widgets/appearance_controls.cpp:2549
 #, c-format
 msgid "Unselect Tracks and Vias in %s"
-msgstr "Укини избор водова и вија у %s"
+msgstr "Укини избор водова и вија у мрежи %s"
 
 #: pcbnew/widgets/appearance_controls.cpp:966
 msgid "Show All Nets"
@@ -60478,7 +60482,7 @@ msgstr "Кашњење до чипа"
 
 #: pcbnew/widgets/pcb_net_inspector_panel.cpp:139
 msgid "Via Length"
-msgstr "Дужина вие"
+msgstr "Дужина вије"
 
 #: pcbnew/widgets/pcb_net_inspector_panel.cpp:141
 msgid "Track Length"
@@ -60587,7 +60591,7 @@ msgstr "Сачувај датотеку извештаја инспектора 
 
 #: pcbnew/widgets/pcb_net_inspector_panel.cpp:1490
 msgid "Report file"
-msgstr "Report фајл"
+msgstr "Фајл извештаја"
 
 #: pcbnew/widgets/pcb_net_inspector_panel.cpp:1513
 #, c-format
@@ -60859,7 +60863,7 @@ msgstr ""
 "Попуне зона могу бити неисправне: итеративно попуњавање није конвергирало "
 "после %d пролаза.\n"
 "\n"
-"То се може десити са сложеним зонама које се преклапају.  Размотрите да "
+"То се може десити са сложеним зонама које се преклапају.  Покушајте да "
 "поједноставите зоне."
 
 #: pcbnew/zone_filler.cpp:1647
@@ -60981,7 +60985,7 @@ msgstr "Самостални уређивач шема за KiCad шеме"
 
 #: resources/linux/launchers/org.kicad.eeschema.desktop.in:13
 msgid "eeschema"
-msgstr "еeschema"
+msgstr "eeschema"
 
 #: resources/linux/launchers/org.kicad.gerbview.desktop.in:11
 msgid "Gerber File Viewer"
@@ -61061,12 +61065,12 @@ msgid ""
 "featuring thousands of symbols, footprints, and 3D models. KiCad has minimal "
 "system requirements and runs on Linux, Windows, and macOS."
 msgstr ""
-"KiCad је бесплатан EDA пакет отвореног кода за аутоматизацију пројектовања "
-"електронике. Нуди израду електричних шема, симулацију кола, размештај "
-"штампаних плоча (PCB), 3D приказ и исцртавање/извоз података у многе "
-"формате. KiCad такође садржи квалитетну библиотеку компонената са хиљадама "
-"симбола, отисака и 3D модела. KiCad има минималне системске захтеве и ради "
-"на Linux-у, Windows-у и macOS-у."
+"KiCad је слободан EDA пакет отвореног кода за аутоматизацију пројектовања "
+"електронике. Нуди израду електричних шема, интегрисану симулацију кола, "
+"размештај штампаних плоча (PCB), 3D приказ и исцртавање/извоз података у "
+"многе формате. KiCad такође садржи квалитетну библиотеку компонената са "
+"хиљадама симбола, отисака и 3D модела. KiCad има минималне системске захтеве "
+"и ради на Linux-у, Windows-у и macOS-у."
 
 #: resources/linux/metainfo/org.kicad.kicad.metainfo.xml.in:62
 msgid "KiCad PCB Layout Editor"
@@ -61086,7 +61090,7 @@ msgstr "Excellon датотека бушења"
 
 #: resources/linux/mime/kicad-kicad.xml.in:5
 msgid "KiCad Project"
-msgstr "KiCad пројект"
+msgstr "KiCad пројекат"
 
 #: resources/linux/mime/kicad-kicad.xml.in:12
 msgid "KiCad Schematic"
