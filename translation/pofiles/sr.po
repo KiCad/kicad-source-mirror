@@ -11,8 +11,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:00-0700\n"
 "PO-Revision-Date: 2026-12-05 03:25+0000\n"
-"Last-Translator: Seth Hillbrand "
-"<sethhillbrand@users.noreply.hosted.weblate.org>\n"
+"Last-Translator: Damjan <damjan_prerad@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Serbian <https://hosted.weblate.org/projects/kicad/v10/sr/>\n"
 "Language: sr\n"
 "MIME-Version: 1.0\n"
@@ -34653,7 +34652,7 @@ msgstr ""
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:221
 msgid "Max altitude:"
-msgstr "Максимална надморска висина:"
+msgstr "Максимална висина:"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:223
 msgid ""
