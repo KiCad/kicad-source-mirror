@@ -623,7 +623,7 @@ void TARGET3001_SCH_BUILDER::addComponent( const ELEMENT& aComponent )
         symName = reference;
 
     symName = wxString::Format( wxS( "%s_%d" ), symName, int( aComponent.base.component ) );
-    symName = LIB_ID::FixIllegalChars( symName, false ).wx_str();
+    symName = LIB_ID::FixIllegalLibItemChars( symName ).wx_str();
     symName.Replace( wxS( "/" ), wxS( "_" ) );
 
     LIB_SYMBOL* lib = new LIB_SYMBOL( symName );
@@ -1696,7 +1696,7 @@ void TARGET3001_SCH_BUILDER::addFreeSymbol( const ELEMENT& aSymbol )
 {
     // A symbol without a component draws its placeholder texts as stored and is not a part
     wxString reference = wxString::Format( wxS( "#SYM%d" ), ++m_freeSymbolCount );
-    wxString symName = LIB_ID::FixIllegalChars( reference.Mid( 1 ), false ).wx_str();
+    wxString symName = LIB_ID::FixIllegalLibItemChars( reference.Mid( 1 ) ).wx_str();
 
     LIB_SYMBOL lib( symName );
     lib.SetLibId( LIB_ID( LIB_NAME, symName ) );

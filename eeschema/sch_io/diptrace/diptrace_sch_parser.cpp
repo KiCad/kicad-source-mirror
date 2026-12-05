@@ -210,7 +210,7 @@ wxString SCH_PARSER::getLibName() const
         libName = wxT( "noname" );
 
     libName += wxT( "-diptrace-import" );
-    libName = LIB_ID::FixIllegalChars( libName, true ).wx_str();
+    libName = LIB_ID::FixIllegalLibNicknameChars( libName ).wx_str();
     return libName;
 }
 
@@ -2489,7 +2489,7 @@ wxString SCH_PARSER::componentSymbolName( const DCH_COMPONENT& aComp ) const
     if( !aComp.isMultiPart && aComp.rotationE4 != 0 )
         base += wxString::Format( wxT( "_r%d" ), aComp.rotationE4 );
 
-    return LIB_ID::FixIllegalChars( base, true ).wx_str();
+    return LIB_ID::FixIllegalLibItemChars( base ).wx_str();
 }
 
 

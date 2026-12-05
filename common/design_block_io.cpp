@@ -123,7 +123,7 @@ bool DESIGN_BLOCK_IO_MGR::ConvertLibrary( std::map<std::string, UTF8>* aOldFileP
 
     wxArrayString dbNames;
     wxFileName    newFileName( aNewFilePath );
-    wxString      newLibName = LIB_ID::FixIllegalChars( newFileName.GetName(), true ).wx_str();
+    wxString      newLibName = LIB_ID::FixIllegalLibNicknameChars( newFileName.GetName() ).wx_str();
 
     if( newFileName.HasExt() )
     {

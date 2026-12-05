@@ -83,7 +83,7 @@ static std::string normalizedPath( std::string aPath )
 static LIB_ID libIdFor( const std::string& aLibName )
 {
     return LIB_ID( wxString::FromUTF8( ORCAD_CONVERTER::LIB_NICK ),
-                   LIB_ID::FixIllegalChars( FromOrcadString( aLibName ), false ).wx_str() );
+                   LIB_ID::FixIllegalLibItemChars( FromOrcadString( aLibName ) ).wx_str() );
 }
 
 
@@ -2047,9 +2047,8 @@ LIB_SYMBOL* ORCAD_CONVERTER::kicadSymbolFor( const std::string& aLibName )
     if( entry.kicadSymbol )
         return entry.kicadSymbol.get();
 
-    // OrCAD cache names can contain LIB_ID-illegal chars (e.g. backslashes from
-    // library path prefixes).
-    wxString name = LIB_ID::FixIllegalChars( FromOrcadString( entry.name ), false ).wx_str();
+    // OrCAD cache names can contain LIB_ID-illegal chars (e.g. backslashes from library path prefixes).
+    wxString name = LIB_ID::FixIllegalLibItemChars( FromOrcadString( entry.name ) ).wx_str();
 
     std::unique_ptr<LIB_SYMBOL> symbol = std::make_unique<LIB_SYMBOL>( name );
     symbol->SetLibId( libIdFor( entry.name ) );

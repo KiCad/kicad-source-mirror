@@ -140,13 +140,13 @@ wxString EASYEDAPRO::ShortenLibName( wxString aProjectName )
     shortenedName.Replace( wxS( "ProDocument_" ), wxS( "" ) );
     shortenedName = shortenedName.substr( 0, 10 );
 
-    return LIB_ID::FixIllegalChars( shortenedName + wxS( "-easyedapro" ), true );
+    return LIB_ID::FixIllegalLibNicknameChars( shortenedName + wxS( "-easyedapro" ) );
 }
 
 
 LIB_ID EASYEDAPRO::ToKiCadLibID( const wxString& aLibName, const wxString& aLibReference )
 {
-    wxString libName = LIB_ID::FixIllegalChars( aLibName, true );
+    wxString libName = LIB_ID::FixIllegalLibNicknameChars( aLibName );
     wxString libReference = EscapeString( aLibReference, CTX_LIBID );
 
     wxString key = !libName.empty() ? ( libName + ':' + libReference ) : libReference;

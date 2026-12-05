@@ -98,7 +98,7 @@ wxString LTSPICE_SCHEMATIC::GetSymbolName( const wxString& aSymbolName ) const
 {
     wxString name = getShortestKey( m_asyNamesMap, aSymbolName );
 
-    return LIB_ID::FixIllegalChars( name, false ).wx_str();
+    return LIB_ID::FixIllegalLibItemChars( name ).wx_str();
 }
 
 

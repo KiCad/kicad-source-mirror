@@ -371,7 +371,7 @@ wxString SCH_IO_DATABASE::SymbolNameForRow( const DATABASE_LIB_TABLE& aTable, bo
         return wxEmptyString;
 
     std::string rawName = std::any_cast<std::string>( it->second );
-    UTF8        sanitizedName = LIB_ID::FixIllegalChars( rawName, false );
+    UTF8        sanitizedName = LIB_ID::FixIllegalLibItemChars( rawName );
     std::string prefix = ( aGloballyUniqueKeys || aTable.name.empty() ) ? "" : fmt::format( "{}/", aTable.name );
 
     if( aRawKey )

@@ -104,7 +104,7 @@ static LIB_SYMBOL* loadSymbol( nlohmann::json project, const wxString& aLibraryP
     SCH_EASYEDAPRO_PARSER parser( nullptr, nullptr );
     LIB_SYMBOL*           symbol = nullptr;
     wxFileName            libFname( aLibraryPath );
-    wxString              symLibName = LIB_ID::FixIllegalChars( libFname.GetName(), true );
+    wxString              symLibName = LIB_ID::FixIllegalLibNicknameChars( libFname.GetName() );
 
     /*if( libFname.GetExt() == wxS( "esym" ) )
     {

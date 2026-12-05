@@ -947,7 +947,7 @@ wxString SCH_IO_PCAD::getLibName( const ::SCHEMATIC* aSchematic, const wxString&
 
     libName += wxT( "-pcad-import" );
 
-    return LIB_ID::FixIllegalChars( libName, true ).wx_str();
+    return LIB_ID::FixIllegalLibNicknameChars( libName ).wx_str();
 }
 
 

@@ -72,7 +72,7 @@ wxString CADSTAR_SCH_ARCHIVE_LOADER::CreateLibName( const wxFileName& aFileName,
     if( libName.IsEmpty() )
         libName = "noname";
 
-    libName = LIB_ID::FixIllegalChars( libName, true ).wx_str();
+    libName = LIB_ID::FixIllegalLibNicknameChars( libName ).wx_str();
 
     return libName;
 }

@@ -629,7 +629,7 @@ void PANEL_SYM_LIB_TABLE::browseLibrariesHandler( wxCommandEvent& event )
     for( const wxString& filePath : files )
     {
         wxFileName fn( filePath );
-        wxString   nickname = LIB_ID::FixIllegalChars( fn.GetName(), true );
+        wxString   nickname = LIB_ID::FixIllegalLibNicknameChars( fn.GetName() );
         bool       doAdd    = true;
 
         if( cur_model()->ContainsNickname( nickname ) )
@@ -702,7 +702,7 @@ void PANEL_SYM_LIB_TABLE::newDatabaseLibraryHandler( wxCommandEvent& event )
     wxFileName fn( settingsDlg.GetSettingsPath() );
     *lastDir = fn.GetPath();
 
-    wxString nickname = LIB_ID::FixIllegalChars( fn.GetName(), true );
+    wxString nickname = LIB_ID::FixIllegalLibNicknameChars( fn.GetName() );
 
     if( cur_model()->ContainsNickname( nickname ) )
     {

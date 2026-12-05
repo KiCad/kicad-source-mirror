@@ -263,7 +263,7 @@ SYMBOL_IMPORT_RECONCILER::Reconcile( SCHEMATIC*                               aS
     auto uniqueName = [&takenNames]( const wxString& aName )
     {
         // importers pass names a library cannot hold, such as ones with '<'
-        wxString legalName = LIB_ID::FixIllegalChars( aName, false ).wx_str();
+        wxString legalName = LIB_ID::FixIllegalLibItemChars( aName ).wx_str();
         wxString candidate = legalName;
 
         for( int suffix = 1; !takenNames.insert( candidate ).second; ++suffix )

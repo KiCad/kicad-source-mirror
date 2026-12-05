@@ -30,6 +30,8 @@
 #include <name_validation.h>
 
 
+#define GRANDFATHER_LEGACY_SYMBOL_NAME_CHARS true
+
 const wxString& GetLibIdForbiddenChars()
 {
     static const wxString chars = wxS( "<>\"\\:\t\n\r" );
@@ -90,7 +92,7 @@ int LIB_ID::Parse( const UTF8& aId, bool aFix )
     // Be sure the item name is valid.
     // Some chars can be found in legacy files converted files from other EDA tools.
     if( aFix )
-        fpname = FixIllegalChars( fpname, false );
+        fpname = FixIllegalLibItemChars( fpname );
     else
         offset = HasIllegalChars( fpname );
 
@@ -192,7 +194,7 @@ int LIB_ID::HasIllegalChars( const UTF8& aLibItemName )
 
     for( auto& ch : aLibItemName )
     {
-        if( !isLegalChar( ch ) )
+        if( !isLegalLibraryItemChar( ch, GRANDFATHER_LEGACY_SYMBOL_NAME_CHARS ) )
             return offset;
         else
             ++offset;
@@ -202,26 +204,40 @@ int LIB_ID::HasIllegalChars( const UTF8& aLibItemName )
 }
 
 
-UTF8 LIB_ID::FixIllegalChars( const UTF8& aLibItemName, bool aLib )
+UTF8 LIB_ID::FixIllegalLibNicknameChars( const UTF8& aLibNickname )
 {
     UTF8 fixedName;
 
-    for( UTF8::uni_iter chIt = aLibItemName.ubegin(); chIt < aLibItemName.uend(); ++chIt )
+    for( UTF8::uni_iter chIt = aLibNickname.ubegin(); chIt < aLibNickname.uend(); ++chIt )
     {
         auto ch = *chIt;
-        if( aLib )
-            fixedName += isLegalLibraryNameChar( ch ) ? ch : '_';
-        else
-            fixedName += isLegalChar( ch ) ? ch : '_';
+        fixedName += isLegalLibraryNicknameChar( ch ) ? ch : '_';
     }
 
     return fixedName;
 }
 
 
-bool LIB_ID::isLegalChar( unsigned aUniChar )
+UTF8 LIB_ID::FixIllegalLibItemChars( const UTF8& aLibItemName )
 {
-    return GetLibIdForbiddenChars().Find( wxUniChar( aUniChar ) ) == wxNOT_FOUND;
+    UTF8 fixedName;
+
+    for( UTF8::uni_iter chIt = aLibItemName.ubegin(); chIt < aLibItemName.uend(); ++chIt )
+    {
+        auto ch = *chIt;
+        fixedName += isLegalLibraryItemChar( ch, !GRANDFATHER_LEGACY_SYMBOL_NAME_CHARS ) ? ch : '_';
+    }
+
+    return fixedName;
+}
+
+
+bool LIB_ID::isLegalLibraryItemChar( unsigned aUniChar, bool aGrandfatherLegacySybmolItemChars )
+{
+    const wxString& forbiddenChars = aGrandfatherLegacySybmolItemChars ? GetLibIdForbiddenChars()
+                                                                       : GetLibFilenameForbiddenChars();
+
+    return forbiddenChars.Find( wxUniChar( aUniChar ) ) == wxNOT_FOUND;
 }
 
 
@@ -229,7 +245,7 @@ unsigned LIB_ID::FindIllegalLibraryNameChar( const UTF8& aLibraryName )
 {
     for( unsigned ch : aLibraryName )
     {
-        if( !isLegalLibraryNameChar( ch ) )
+        if( !isLegalLibraryNicknameChar( ch ) )
             return ch;
     }
 
@@ -237,10 +253,8 @@ unsigned LIB_ID::FindIllegalLibraryNameChar( const UTF8& aLibraryName )
 }
 
 
-bool LIB_ID::isLegalLibraryNameChar( unsigned aUniChar )
+bool LIB_ID::isLegalLibraryNicknameChar( unsigned aUniChar )
 {
-    bool const space_allowed = true;
-
     if( aUniChar < ' ' )
         return false;
 
@@ -249,9 +263,6 @@ bool LIB_ID::isLegalLibraryNameChar( unsigned aUniChar )
     case '\\':
     case ':':
         return false;
-
-    case ' ':
-        return space_allowed;
 
     default:
         return true;

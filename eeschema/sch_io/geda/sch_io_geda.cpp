@@ -1766,7 +1766,7 @@ wxString SCH_IO_GEDA::getLibName() const
         libName = wxT( "noname" );
 
     libName += wxT( "-geda-import" );
-    libName = LIB_ID::FixIllegalChars( libName, true ).wx_str();
+    libName = LIB_ID::FixIllegalLibNicknameChars( libName ).wx_str();
     return libName;
 }
 

@@ -19,8 +19,7 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-#ifndef _LIB_ID_H_
-#define _LIB_ID_H_
+#pragma once
 
 #include <kicommon.h>
 #include <core/utf8.h>
@@ -214,13 +213,18 @@ public:
     static int HasIllegalChars( const UTF8& aLibItemName );
 
     /**
+     * Replace illegal #LIB_ID library nickname characters with underscores '_'.
+     *
+     * @return the corrected version of \a aLibNickname.
+     */
+    static UTF8 FixIllegalLibNicknameChars( const UTF8& aLibNickname );
+
+    /**
      * Replace illegal #LIB_ID item name characters with underscores '_'.
      *
-     * @param aLibItemName is the #LIB_ID item name to replace illegal characters.
-     * @param aLib True if we are checking library names, false if we are checking item names
      * @return the corrected version of \a aLibItemName.
      */
-    static UTF8 FixIllegalChars( const UTF8& aLibItemName, bool aLib );
+    static UTF8 FixIllegalLibItemChars( const UTF8& aLibItemName );
 
     /**
      * Looks for characters that are illegal in library nicknames.
@@ -233,28 +237,17 @@ public:
 protected:
     /**
      * Tests whether a Unicode character is a legal LIB_ID item name character.
+     * Since both symbols and footprints now support unpacked libraries (with a file per item),
+     * we now ban all forbidden filename characters (in addition to ':', which is used in the
+     * LIB_ID format).
      *
-     * The criteria for legal LIB_ID character is as follows:
-     * - For both symbol and footprint names, neither '/' or ':' are legal.  They are
-     *   reserved characters used by #LIB_ID::Parse.
-     * - Spaces are allowed in footprint names as they are a legal filename character
-     *   on all operating systems.
-     * - Spaces are not allowed in symbol names since symbol names are not quoted in the
-     *   schematic or symbol library file formats.
-     * - Spaces are allowed in footprint library nicknames as they are quoted in the
-     *   footprint library table file format.
-     * - Spaces are now also allowed in symbol library nicknames since they are quoted in
-     *   the new symbol library sexpr file format.
-     * - Illegal file name characters are not allowed in footprint names since the file
-     *   name is the footprint name.
-     * - Illegal file name characters except '/' are allowed in symbol names since the
-     *   name is not the file name.
-     *
+     * Passing true to @aGrandfatherLegacySymbolItemChars will allow forbidden filename chars
+     * so that we can parse old symbol names from packed libraries.
      *
      * @note @a aUniChar is expected to be a 32 bit Unicode character, not a UTF8 char, that use
      *                   a variable length coding value.
      */
-    static bool isLegalChar( unsigned aUniChar );
+    static bool isLegalLibraryItemChar( unsigned aUniChar, bool aGrandfatherLegacySybmolItemChars );
 
     /**
      * Tests whether a Unicode character is a legal LIB_ID library nickname character
@@ -262,12 +255,9 @@ protected:
      * @note @a aUniChar is expected to be a 32 bit Unicode character, not a UTF8 char, that use
      *                   a variable length coding value.
      */
-    static bool isLegalLibraryNameChar( unsigned aUniChar );
+    static bool isLegalLibraryNicknameChar( unsigned aUniChar );
 
     UTF8    m_libraryName;    ///< The nickname of the library or empty.
     UTF8    m_itemName;       ///< The name of the entry in the logical library.
     UTF8    m_subLibraryName; ///< Optional sub-library name used for grouping within a library
 };
-
-
-#endif // _LIB_ID_H_

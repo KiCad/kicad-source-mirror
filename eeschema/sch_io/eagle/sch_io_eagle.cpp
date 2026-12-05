@@ -144,7 +144,7 @@ wxString SCH_IO_EAGLE::getLibName()
             m_libName = wxT( "noname" );
 
         m_libName += wxT( "-eagle-import" );
-        m_libName = LIB_ID::FixIllegalChars( m_libName, true ).wx_str();
+        m_libName = LIB_ID::FixIllegalLibNicknameChars( m_libName ).wx_str();
     }
 
     return m_libName;

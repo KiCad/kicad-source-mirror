@@ -228,7 +228,7 @@ void setPartIdNameAndMetadata( const nlohmann::json& aPart_json, HTTP_LIB_PART& 
     else
         aPart.name = aPart.id;
 
-    aPart.name = LIB_ID::FixIllegalChars( aPart.name, false ).c_str();
+    aPart.name = LIB_ID::FixIllegalLibItemChars( aPart.name ).c_str();
 
     if( aPart_json.contains( "description" ) )
         aPart.desc = aPart_json.at( "description" );

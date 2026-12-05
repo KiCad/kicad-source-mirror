@@ -28,7 +28,7 @@
 
 LIB_ID AltiumToKiCadLibID( const wxString& aLibName, const wxString& aLibReference )
 {
-    wxString libName = LIB_ID::FixIllegalChars( aLibName, true );
+    wxString libName = LIB_ID::FixIllegalLibNicknameChars( aLibName );
     wxString libReference = EscapeString( aLibReference, CTX_LIBID );
 
     wxString key = !libName.empty() ? ( libName + ":" + libReference ) : libReference;

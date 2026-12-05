@@ -5559,7 +5559,7 @@ bool BOARD_BUILDER::BuildBoard()
         const std::optional<FP_3DMODEL> model3D = build3DModel( m_brdDb, fpBlock );
 
         LIB_ID fpId;
-        fpId.SetLibItemName( LIB_ID::FixIllegalChars( m_brdDb.GetString( fpBlock.m_FpStrRef ).utf8_string(), false ) );
+        fpId.SetLibItemName( LIB_ID::FixIllegalLibItemChars( m_brdDb.GetString( fpBlock.m_FpStrRef ).utf8_string() ) );
 
         for( const BLK_0x2D_FOOTPRINT_INST& inst : instWalker )
         {

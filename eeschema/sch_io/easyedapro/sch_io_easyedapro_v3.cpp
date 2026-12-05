@@ -189,7 +189,7 @@ void SCH_IO_EASYEDAPRO_V3::EnumerateSymbolLib( std::vector<LIB_SYMBOL*>& aSymbol
     std::map<wxString, EASYEDAPRO::V3_SYMBOL_LIB_ITEM> items = EASYEDAPRO::BuildV3SymbolLibraryMap( v3 );
     std::map<wxString, EASYEDAPRO::BLOB>      blobs = EASYEDAPRO::BuildV3BlobMap( v3 );
 
-    wxString libName = LIB_ID::FixIllegalChars( wxFileName( aLibraryPath ).GetName(), true );
+    wxString libName = LIB_ID::FixIllegalLibNicknameChars( wxFileName( aLibraryPath ).GetName() );
 
     SCH_EASYEDAPRO_V3_PARSER parser( nullptr, nullptr );
 
@@ -223,7 +223,7 @@ LIB_SYMBOL* SCH_IO_EASYEDAPRO_V3::LoadSymbol( const wxString& aLibraryPath, cons
     if( itemIt == items.end() )
         return nullptr;
 
-    wxString libName = LIB_ID::FixIllegalChars( wxFileName( aLibraryPath ).GetName(), true );
+    wxString libName = LIB_ID::FixIllegalLibNicknameChars( wxFileName( aLibraryPath ).GetName() );
 
     SCH_EASYEDAPRO_V3_PARSER parser( nullptr, nullptr );
 

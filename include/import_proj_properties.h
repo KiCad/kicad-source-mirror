@@ -161,13 +161,13 @@ inline void ReadSymbolProps( const std::map<std::string, UTF8>* aProps, wxString
 /// Derive the generated footprint-cache nickname from a project or file stem.
 inline wxString MakeCacheNickname( const wxString& aStem )
 {
-    return LIB_ID::FixIllegalChars( aStem + wxS( "-import-fps" ), true ).wx_str();
+    return LIB_ID::FixIllegalLibNicknameChars( aStem + wxS( "-import-fps" ) ).wx_str();
 }
 
 /// Derive the generated symbol-cache nickname from a project or file stem.
 inline wxString MakeSymbolCacheNickname( const wxString& aStem )
 {
-    return LIB_ID::FixIllegalChars( aStem + wxS( "-import-syms" ), true ).wx_str();
+    return LIB_ID::FixIllegalLibNicknameChars( aStem + wxS( "-import-syms" ) ).wx_str();
 }
 }
 

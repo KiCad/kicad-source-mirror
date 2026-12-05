@@ -707,13 +707,13 @@ void PANEL_FP_LIB_TABLE::browseLibrariesHandler( wxCommandEvent& event )
     for( const wxString& filePath : files )
     {
         wxFileName fn( filePath );
-        wxString   nickname = LIB_ID::FixIllegalChars( fn.GetName(), true );
+        wxString   nickname = LIB_ID::FixIllegalLibNicknameChars( fn.GetName() );
         bool       doAdd    = true;
 
         if( fileType == PCB_IO_MGR::KICAD_SEXP
             && fn.GetExt() != FILEEXT::KiCadFootprintLibPathExtension )
         {
-            nickname = LIB_ID::FixIllegalChars( fn.GetFullName(), true ).wx_str();
+            nickname = LIB_ID::FixIllegalLibNicknameChars( fn.GetFullName() ).wx_str();
         }
 
         if( cur_model()->ContainsNickname( nickname ) )
