@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: KiCad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:00-0700\n"
-"PO-Revision-Date: 2026-12-05 01:03+0000\n"
+"PO-Revision-Date: 2026-12-05 03:25+0000\n"
 "Last-Translator: Seth Hillbrand "
 "<sethhillbrand@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Serbian <https://hosted.weblate.org/projects/kicad/v10/sr/>\n"
@@ -11768,7 +11768,7 @@ msgstr "Поруке"
 #: common/widgets/kistatusbar.cpp:54 gerbview/gerber_draw_item.cpp:718
 #: kicad/dialogs/dialog_template_selector_base.cpp:78
 msgid "Clear"
-msgstr "Чисто"
+msgstr "Прозирно"
 
 #: common/widgets/kistatusbar.cpp:140
 msgid "View load messages"
@@ -21710,7 +21710,7 @@ msgstr "Није успело учитавање подређене електр
 #: pcbnew/pcb_io/kicad_legacy/pcb_io_kicad_legacy.cpp:3111
 #, c-format
 msgid "File '%s' is empty."
-msgstr "Датоетка '%s' је празна."
+msgstr "Датотека '%s' је празна."
 
 #: eeschema/sch_io/geda/sch_io_geda.cpp:4713
 #, c-format
@@ -21826,7 +21826,7 @@ msgstr "очекивано 'Italics' или '~'"
 
 #: eeschema/sch_io/kicad_legacy/sch_io_kicad_legacy.cpp:1347
 msgid "symbol field text attributes must be 3 characters wide"
-msgstr "Атрибути текстуалних поља симбола морају имати ширину од 3 знака"
+msgstr "Атрибути текста поља симбола морају имати ширину од 3 знака"
 
 #: eeschema/sch_io/kicad_legacy/sch_io_kicad_legacy.cpp:2194
 #, c-format
@@ -21899,7 +21899,7 @@ msgstr ""
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr.cpp:368
 #: pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.cpp:311
 msgid "Save Anyway"
-msgstr "Сачувај свакако"
+msgstr "Ипак сачувај"
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr.cpp:1840
 #, c-format
@@ -22029,7 +22029,7 @@ msgstr "Неважећи број јединице симбола %s"
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.cpp:528
 #, c-format
 msgid "Invalid symbol body style number %s"
-msgstr "Неважећи број стила симбола %s"
+msgstr "Неважећи број стила тела симбола %s"
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.cpp:880
 #, c-format
@@ -22136,8 +22136,8 @@ msgstr "Недостаје датотека електричне шеме „%s�
 #, c-format
 msgid "File at '%s' was ignored. Using previously found file at '%s' instead."
 msgstr ""
-"Датотека на локацији „%s“ је занемарена. Уместо ње користи се претходно "
-"пронађена датотека на локацији „%s“."
+"Датотека на путањи „%s“ је занемарена. Уместо ње користи се претходно "
+"пронађена датотека на путањи „%s“."
 
 #: eeschema/sch_io/ltspice/ltspice_schematic.cpp:491
 #, c-format
@@ -22273,7 +22273,7 @@ msgstr "Пречник"
 
 #: eeschema/sch_label.cpp:105
 msgid "Tri-State"
-msgstr "Тристабилно стање"
+msgstr "Са три стања"
 
 #: eeschema/sch_label.cpp:222
 msgid "Sheet References"
@@ -22433,7 +22433,7 @@ msgstr "Није повезано"
 
 #: eeschema/sch_pin.cpp:1448
 msgid "Pos X"
-msgstr "Позиција Х"
+msgstr "Позиција X"
 
 #: eeschema/sch_pin.cpp:1449
 msgid "Pos Y"
@@ -22502,7 +22502,7 @@ msgstr ""
 #: eeschema/sch_reference_list.cpp:704
 #, c-format
 msgid "Duplicate items %s%s%s\n"
-msgstr "Удуплати предмете %s%s%s\n"
+msgstr "Дуплиране ставке %s%s%s\n"
 
 #: eeschema/sch_reference_list.cpp:729
 #, c-format
@@ -22546,8 +22546,8 @@ msgid ""
 "Schematic symbol reference '%s' library identifier is not valid. Unable to "
 "link library symbol."
 msgstr ""
-"Идентификатор библиотеке референтног симбола „%s“ у електричној шеми није "
-"исправан. Није могуће повезати библиотечки симбол."
+"Идентификатор библиотеке „%s“ симбола у електричној шеми није исправан. Није "
+"могуће повезати библиотечки симбол."
 
 #: eeschema/sch_screen.cpp:785
 #, c-format
@@ -22567,7 +22567,7 @@ msgstr "Улазно-излазна грешка %s при разрешавањ�
 #, c-format
 msgid "Falling back to cache to set symbol '%s:%s' link '%s'."
 msgstr ""
-"Користи се кеш као резервни извор за постављање везе „%s“ симбола „%s:%s“."
+"Користи се кеш као резервни извор за постављање везе симбола „%s:%s“ на „%s“."
 
 #: eeschema/sch_screen.cpp:864
 #, c-format
@@ -22697,7 +22697,7 @@ msgstr "Недефинисано!!!"
 
 #: eeschema/sch_symbol.cpp:2781
 msgid "<Unknown>"
-msgstr "<Unknown>"
+msgstr "<Непознато>"
 
 #: eeschema/sch_symbol.cpp:2802
 msgid "No library defined!"
@@ -22706,7 +22706,7 @@ msgstr "Библиотека није дефинисана!"
 #: eeschema/sch_symbol.cpp:2804
 #, c-format
 msgid "Symbol not found in %s!"
-msgstr "Смибол није пронађен у %s!"
+msgstr "Симбол није пронађен у %s!"
 
 #: eeschema/sch_symbol.cpp:3081
 #, c-format
@@ -23229,9 +23229,9 @@ msgstr ""
 "<th>Резултат</th>\n"
 "</tr>\n"
 "<tr>\n"
-"<td> <br/><samp>^{superscript}</samp></td>\n"
+"<td> <br/><samp>^{експонент}</samp></td>\n"
 "<td></td>\n"
-"<td> <br/><samp><sup>суперскрипт</sup> </samp></td>\n"
+"<td> <br/><samp><sup>експонент</sup> </samp></td>\n"
 "</tr>\n"
 "<tr>\n"
 "<td> <br/><samp>Driver Board^{Rev A}</samp></td>\n"
@@ -23242,9 +23242,9 @@ msgstr ""
 "<td><br/></td>\n"
 "</tr>\n"
 "<tr>\n"
-"<td> <br/><samp>_{subscript}</samp></td>\n"
+"<td> <br/><samp>_{индекс}</samp></td>\n"
 "<td></td>\n"
-"<td> <br/><samp><sub>субскрипт</sub> </samp></td>\n"
+"<td> <br/><samp><sub>индекс</sub> </samp></td>\n"
 "</tr>\n"
 "<tr>\n"
 "<td> <br/><samp>D_{0} - D_{15}</samp></td>\n"
@@ -23255,10 +23255,10 @@ msgstr ""
 "<td></td>\n"
 "</tr>\n"
 "<tr>\n"
-"<td>  <br/><samp>~{overbar}</samp><br/>  <br/><samp>~{CLK}</samp></td>\n"
+"<td>  <br/><samp>~{надвлака}</samp><br/>  <br/><samp>~{CLK}</samp></td>\n"
 "<td></td>\n"
-"<td> <samp><u>       </u></samp><br/> <samp>надвучена_ознака</samp><br/> "
-"<samp><u>   </u></samp><br/> <samp>CLK</samp></td>\n"
+"<td> <samp><u>        </u></samp><br/> <samp>надвлака</samp><br/> <samp><u>  "
+" </u></samp><br/> <samp>CLK</samp></td>\n"
 "</tr>\n"
 "<tr>\n"
 "<td></td>\n"
@@ -23343,7 +23343,7 @@ msgstr ""
 "<tr>\n"
 "<td> <br/><samp>@{if(condition, true_val, false_val)}</samp></td>\n"
 "<td></td>\n"
-"<td> <br/><samp>Conditional text display</samp></td>\n"
+"<td> <br/><samp>Приказ условног текста</samp></td>\n"
 "</tr>\n"
 "<tr>\n"
 "<td> <br/><samp>@{if(\"${LAYER}\" == \"F.Cu\", \"TOP\", \"BOTTOM\")}</samp></"
@@ -23354,7 +23354,7 @@ msgstr ""
 "<tr>\n"
 "<td> <br/><samp>@{if(${ROW} &gt; 5, \"High\", \"Low\")}</samp></td>\n"
 "<td></td>\n"
-"<td> <br/><samp>Numeric comparisons work too</samp></td>\n"
+"<td> <br/><samp>Поређење бројева такође ради</samp></td>\n"
 "</tr>\n"
 "<tr>\n"
 "<td><br/></td>\n"
@@ -23495,7 +23495,7 @@ msgstr ""
 "<tr>\n"
 "<td> <br/><samp>${J1:NET_NAME(${COL})}</samp></td>\n"
 "<td></td>\n"
-"<td> <br/><samp>Dynamic net lookup in tables</samp></td>\n"
+"<td> <br/><samp>Динамичко проналажење мреже у табелама</samp></td>\n"
 "</tr>\n"
 "<tr>\n"
 "<td><br/></td>\n"
@@ -23534,12 +23534,12 @@ msgstr ""
 "<tr>\n"
 "<th>Дефиниција магистрале</th>\n"
 "<th>             </th>\n"
-"<th>Резултатant Nets</th>\n"
+"<th>Резултујуће мреже</th>\n"
 "</tr>\n"
 "<tr>\n"
 "<td> <br/><samp>prefix[m..n]</samp></td>\n"
 "<td></td>\n"
-"<td> <br/><samp>prefixm to prefixn</samp></td>\n"
+"<td> <br/><samp>од prefixm до prefixn</samp></td>\n"
 "</tr>\n"
 "<tr>\n"
 "<td> <br/><samp>D[0..7]</samp></td>\n"
@@ -23599,9 +23599,9 @@ msgstr ""
 "јединице. Код вишеделних симбола, функције као што је <samp>NET_NAME(pin)</"
 "samp> функционишу чак и када се пин налази у другој јединици од оне која је "
 "постављена на тренутном листу.</p>\n"
-"<p><b>Референце на ћелије табеле:</b> The <samp>CELL()</samp> функција ради "
-"само у ћелијама табеле. Користите <samp>${CELL(\"A0\")}</samp> или <samp>$"
-"{CELL(row, col)}</samp> за упућивање на друге ћелије у истој табели. Бројеви "
+"<p><b>Референце на ћелије табеле:</b> Функција <samp>CELL()</samp> ради само "
+"у ћелијама табеле. Користите <samp>${CELL(\"A0\")}</samp> или <samp>${CELL"
+"(row, col)}</samp> за упућивање на друге ћелије у истој табели. Бројеви "
 "редова и колона индексирају се од нуле (A0 је први ред, прва колона). CELL "
 "враћа израчунату/приказану вредност, а не изворни текст ћелије.</p>\n"
 "<p><b>Угнежђене променљиве:</b> Променљиве могу да садрже друге променљиве. "
@@ -23609,8 +23609,8 @@ msgstr ""
 "нивоа.</p>\n"
 "<p><b>Поруке о грешкама:</b></p>\n"
 "<ul>\n"
-"<li><samp>&lt;UNRESOLVED: token&gt;</samp> - Variable или function cannot be "
-"resolved</li>\n"
+"<li><samp>&lt;UNRESOLVED: token&gt;</samp> - Променљива или функција не може "
+"да се разреши</li>\n"
 "<li><samp>&lt;Unit X not placed&gt;</samp> - Пин се налази у јединици која "
 "није постављена ни на једном листу</li>\n"
 "<li><samp>&lt;Unresolved: Cell X not found&gt;</samp> - Адреса ћелије је "
@@ -23659,7 +23659,7 @@ msgstr ""
 #: eeschema/sch_validators.cpp:64
 msgid "Signal name contains '[' or ']' but is not a valid bus name."
 msgstr ""
-"Назив сигнала садржи знакове „[“ и „]“, али није исправан назив магистрале."
+"Назив сигнала садржи знакове „[“ или „]“, али није исправан назив магистрале."
 
 #: eeschema/schematic.cpp:2035
 msgid "Schematic Cleanup"
@@ -24143,8 +24143,8 @@ msgstr " подмодели још нису подржани."
 #: eeschema/sim/kibis/ibis_parser.cpp:801
 msgid "Triggered mode dynamic clamp submodels are not yet supported."
 msgstr ""
-"Динамички модели стезних кола (dynamic clamp) у режиму активирања још увек "
-"нису подржани."
+"Динамички подмодели стезних кола (dynamic clamp) у режиму активирања још "
+"увек нису подржани."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:813
 msgid "Checking Header..."
@@ -24278,11 +24278,11 @@ msgstr "Назив подмодела није јединствен: "
 
 #: eeschema/sim/kibis/ibis_parser.cpp:1585
 msgid "Unknown keyword in "
-msgstr "Непозната кључна ријеч у "
+msgstr "Непозната кључна реч у "
 
 #: eeschema/sim/kibis/ibis_parser.cpp:1585
 msgid " context: "
-msgstr " Контекст: "
+msgstr " контексту: "
 
 #: eeschema/sim/kibis/ibis_parser.cpp:1655
 msgid "Invalid ramp data"
@@ -24298,12 +24298,11 @@ msgstr "Недостаје режим рада подмодела."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:1760
 msgid " is not a recognised submodel mode."
-msgstr " није препознатљив режим рада подмодела."
+msgstr " није препознат режим рада подмодела."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:1856
 msgid " is not a recognised Submodel Spec subparameter."
-msgstr ""
-" није препознатљив потпараметар спецификације подмодела (Submodel Spec)."
+msgstr " није препознат потпараметар спецификације подмодела (Submodel Spec)."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:1915
 msgid "Missing pin name/number for matrix row."
@@ -24390,7 +24389,7 @@ msgstr "Недостаје вредност параметра Submodel_type."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:2456
 msgid " is not a recognised Submodel subparameter."
-msgstr " није препознатљив потпараметар подмодела."
+msgstr " није препознат потпараметар подмодела."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:2620
 msgid "A [Package] line requires exactly 4 elements."
@@ -24467,7 +24466,7 @@ msgid ""
 "Kibis does not support DUT values yet. https://ibis.org/summits/nov16a/"
 "chen.pdf"
 msgstr ""
-"Кибис још увек не подржава DUT вредности. https://ibis.org/summits/nov16a/"
+"Kibis још увек не подржава DUT вредности. https://ibis.org/summits/nov16a/"
 "chen.pdf"
 
 #: eeschema/sim/kibis/kibis.cpp:956
@@ -24476,7 +24475,7 @@ msgstr "Модел има само један пар таласних облик
 
 #: eeschema/sim/kibis/kibis.cpp:976 eeschema/sim/kibis/kibis.cpp:1182
 msgid "Driver needs at least a pullup or a pulldown"
-msgstr "Драјвер захтева барем један отпорник за подизање или спуштање"
+msgstr "Драјвер захтева барем pullup или pulldown"
 
 #: eeschema/sim/kibis/kibis.cpp:1165 eeschema/sim/kibis/kibis.cpp:1174
 msgid ""
@@ -24550,7 +24549,7 @@ msgstr "Битска брзина може бити превисока за ра
 #: eeschema/sim/legacy_workbook.cpp:118
 #, c-format
 msgid "Error loading workbook: line %d: %s."
-msgstr "Greška pri učitavanju radne knjige: red %d: %s."
+msgstr "Грешка при учитавању радне књиге: ред %d: %s."
 
 #: eeschema/sim/legacy_workbook.cpp:133
 msgid "expecting version"
@@ -24558,27 +24557,27 @@ msgstr "очекује се верзија"
 
 #: eeschema/sim/legacy_workbook.cpp:150
 msgid "expecting simulation tab count"
-msgstr "очекује се број симулационих табова"
+msgstr "очекује се број картица симулације"
 
 #: eeschema/sim/legacy_workbook.cpp:164
 msgid "expecting simulation tab type"
-msgstr "очекује се тип симулационог таба"
+msgstr "очекује се тип картице симулације"
 
 #: eeschema/sim/legacy_workbook.cpp:210
 msgid "expecting trace count"
-msgstr "очекује се број водова"
+msgstr "очекује се број кривих"
 
 #: eeschema/sim/legacy_workbook.cpp:226
 msgid "expecting trace type"
-msgstr "очекује се тип вода"
+msgstr "очекује се тип криве"
 
 #: eeschema/sim/legacy_workbook.cpp:236
 msgid "expecting trace name"
-msgstr "очекује се име вода"
+msgstr "очекује се име криве"
 
 #: eeschema/sim/legacy_workbook.cpp:246
 msgid "expecting trace color"
-msgstr "очекује се боја вода"
+msgstr "очекује се боја криве"
 
 #: eeschema/sim/legacy_workbook.cpp:262
 msgid "expecting measurement count"
@@ -24801,7 +24800,7 @@ msgstr "Температура (променљива током симулаци
 
 #: eeschema/sim/sim_plot_tab.cpp:985
 msgid "Voltage (measured)"
-msgstr "Напон (мерено)"
+msgstr "Напон (мерен)"
 
 #: eeschema/sim/sim_plot_tab.h:152 eeschema/sim/simulator_frame_ui.cpp:247
 #: eeschema/sim/simulator_frame_ui.cpp:915
@@ -25031,7 +25030,7 @@ msgstr "Није могуће применити подешене вреднос
 #: eeschema/sim/simulator_frame_ui.cpp:2356
 #, c-format
 msgid "%s is not tunable"
-msgstr "%s није подесив"
+msgstr "Симбол %s није подесив"
 
 #: eeschema/sim/simulator_frame_ui.cpp:1823
 msgid "Error: no current simulation.\n"
@@ -25090,7 +25089,7 @@ msgstr "Анализа малих сигнала"
 
 #: eeschema/sim/spice_simulator.cpp:59
 msgid "DC Sweep Analysis"
-msgstr "Анализа једносмерног претраживања (DC Sweep)"
+msgstr "DC анализа с променом параметра (DC Sweep)"
 
 #: eeschema/sim/spice_simulator.cpp:60
 msgid "Transient Analysis"
@@ -25122,7 +25121,7 @@ msgstr "Анализа S-параметара"
 
 #: eeschema/sim/spice_simulator.cpp:67
 msgid "Frequency Content Analysis"
-msgstr "Анализа садржаја учестаности"
+msgstr "Анализа фреквенцијског садржаја"
 
 #: eeschema/sim/spice_value.cpp:399
 msgid "Please, fill required fields"
@@ -25217,8 +25216,8 @@ msgid ""
 "<b>Duplicate pin %s</b> %s at location <b>(%s, %s)</b> conflicts with pin "
 "%s%s at location <b>(%s, %s)</b> in %s body style."
 msgstr ""
-"<b>Дуплирани пин %s</b> %s на локацији <b>(%s, %s)</b> конфликтује са пином "
-"%s%s на локацији <b>(%s, %s)</b> у стилу тела %s."
+"<b>Дуплирани пин %s</b> %s на положају <b>(%s, %s)</b> у сукобу је са пином "
+"%s%s на положају <b>(%s, %s)</b> у стилу тела %s."
 
 #: eeschema/symbol_checker.cpp:138
 #, c-format
@@ -25226,8 +25225,8 @@ msgid ""
 "<b>Duplicate pin %s</b> %s at location <b>(%s, %s)</b> conflicts with pin "
 "%s%s at location <b>(%s, %s)</b> in units %s and %s of %s body style."
 msgstr ""
-"<b>Дуплирани пин %s</b> %s на локацији <b>(%s, %s)</b> конфликтује са пином "
-"%s%s на локацији <b>(%s, %s)</b> у јединицама %s и %s стила тела %s."
+"<b>Дуплирани пин %s</b> %s на положају <b>(%s, %s)</b> у сукобу је са пином "
+"%s%s на положају <b>(%s, %s)</b> у јединицама %s и %s стила тела %s."
 
 #: eeschema/symbol_checker.cpp:158
 #, c-format
@@ -25235,8 +25234,8 @@ msgid ""
 "<b>Duplicate pin %s</b> %s at location <b>(%s, %s)</b> conflicts with pin "
 "%s%s at location <b>(%s, %s)</b>."
 msgstr ""
-"<b>Дуплирани пин %s</b> %s на локацији <b>(%s, %s)</b> конфликтује са пином "
-"%s%s на локацији <b>(%s, %s)</b>."
+"<b>Дуплирани пин %s</b> %s на положају <b>(%s, %s)</b> у сукобу је са пином "
+"%s%s на положају <b>(%s, %s)</b>."
 
 #: eeschema/symbol_checker.cpp:171
 #, c-format
@@ -25244,12 +25243,12 @@ msgid ""
 "<b>Duplicate pin %s</b> %s at location <b>(%s, %s)</b> conflicts with pin "
 "%s%s at location <b>(%s, %s)</b> in units %s and %s."
 msgstr ""
-"<b>Дуплирани пин %s</b> %s на локацији <b>(%s, %s)</b> конфликтује са пином "
-"%s%s на локацији <b>(%s, %s)</b> у јединицама %s и %s."
+"<b>Дуплирани пин %s</b> %s на положају <b>(%s, %s)</b> у сукобу је са пином "
+"%s%s на положају <b>(%s, %s)</b> у јединицама %s и %s."
 
 #: eeschema/symbol_checker.cpp:223
 msgid "<b>Warning: reference is empty</b><br><br>"
-msgstr "<b>Упозорење: референца је празна</b>"
+msgstr "<b>Упозорење: референца је празна</b><br><br>"
 
 #: eeschema/symbol_checker.cpp:232
 #, c-format
@@ -25290,7 +25289,7 @@ msgid ""
 "Info: <b>Hidden power pin %s</b> %s at location <b>(%s, %s)</b> in %s body "
 "style."
 msgstr ""
-"Инфо: <b>Сакривени пин напајања %s</b> %s на локацији <b>(%s, %s)</b> у "
+"Инфо: <b>Сакривени пин напајања %s</b> %s на положају <b>(%s, %s)</b> у "
 "стилу тела %s."
 
 #: eeschema/symbol_checker.cpp:318
@@ -25299,20 +25298,20 @@ msgid ""
 "Info: <b>Hidden power pin %s</b> %s at location <b>(%s, %s)</b> in unit %c "
 "of %s body style."
 msgstr ""
-"Инфо: <b>Сакривени пин напајања %s</b> %s на локацији <b>(%s, %s)</b> у "
+"Инфо: <b>Сакривени пин напајања %s</b> %s на положају <b>(%s, %s)</b> у "
 "јединици %c стила тела %s."
 
 #: eeschema/symbol_checker.cpp:332
 #, c-format
 msgid "Info: <b>Hidden power pin %s</b> %s at location <b>(%s, %s)</b>."
-msgstr "Инфо: <b>Сакривени пин напајања %s</b> %s на локацији <b>(%s, %s)</b>."
+msgstr "Инфо: <b>Сакривени пин напајања %s</b> %s на положају <b>(%s, %s)</b>."
 
 #: eeschema/symbol_checker.cpp:341
 #, c-format
 msgid ""
 "Info: <b>Hidden power pin %s</b> %s at location <b>(%s, %s)</b> in unit %c."
 msgstr ""
-"Инфо: <b>Сакривени пин напајања %s</b> %s на локацији <b>(%s, %s)</b> у "
+"Инфо: <b>Сакривени пин напајања %s</b> %s на положају <b>(%s, %s)</b> у "
 "јединици %c."
 
 #: eeschema/symbol_checker.cpp:352
@@ -25325,7 +25324,7 @@ msgstr ""
 #: eeschema/symbol_checker.cpp:367
 #, c-format
 msgid "<b>Off grid pin %s</b> %s at location <b>(%s, %s)</b> of %s body style."
-msgstr "<b>Пин ван мреже %s</b> %s на локацији <b>(%s, %s)</b> стила тела %s."
+msgstr "<b>Пин ван мреже %s</b> %s на положају <b>(%s, %s)</b> стила тела %s."
 
 #: eeschema/symbol_checker.cpp:377
 #, c-format
@@ -25333,29 +25332,29 @@ msgid ""
 "<b>Off grid pin %s</b> %s at location <b>(%s, %s)</b> in unit %c of %s body "
 "style."
 msgstr ""
-"<b>Пин ван мреже %s</b> %s на локацији <b>(%s, %s)</b> у јединици %c стила "
+"<b>Пин ван мреже %s</b> %s на положају <b>(%s, %s)</b> у јединици %c стила "
 "тела %s."
 
 #: eeschema/symbol_checker.cpp:391
 #, c-format
 msgid "<b>Off grid pin %s</b> %s at location <b>(%s, %s)</b>."
-msgstr "<b>Пин ван мреже %s</b> %s на локацији <b>(%s, %s)</b>."
+msgstr "<b>Пин ван мреже %s</b> %s на положају <b>(%s, %s)</b>."
 
 #: eeschema/symbol_checker.cpp:399
 #, c-format
 msgid "<b>Off grid pin %s</b> %s at location <b>(%s, %s)</b> in unit %c."
-msgstr "<b>Пин ван мреже %s</b> %s на локацији <b>(%s, %s)</b> у јединици %c."
+msgstr "<b>Пин ван мреже %s</b> %s на положају <b>(%s, %s)</b> у јединици %c."
 
 #: eeschema/symbol_checker.cpp:441
 #, c-format
 msgid "<b>Graphic circle has radius = 0</b> at location <b>(%s, %s)</b>."
-msgstr "<b>Графички круг има полупречник = 0</b> на локацији <b>(%s, %s)</b>."
+msgstr "<b>Графички круг има полупречник = 0</b> на положају <b>(%s, %s)</b>."
 
 #: eeschema/symbol_checker.cpp:453
 #, c-format
 msgid "<b>Graphic rectangle has size 0</b> at location <b>(%s, %s)</b>."
 msgstr ""
-"<b>Графички правоугаоник има величину 0</b> на локацији <b>(%s, %s)</b>."
+"<b>Графички правоугаоник има величину 0</b> на положају <b>(%s, %s)</b>."
 
 #: eeschema/symbol_chooser_frame.cpp:72
 msgid "Symbol Chooser"
@@ -25377,7 +25376,7 @@ msgstr "Симбол..."
 
 #: eeschema/symbol_editor/menubar_symbol_editor.cpp:80
 msgid "View as PNG..."
-msgstr "Прикажи као PNG..."
+msgstr "Приказ као PNG..."
 
 #: eeschema/symbol_editor/menubar_symbol_editor.cpp:81
 msgid "Symbol as SVG..."
@@ -25753,7 +25752,7 @@ msgstr "Симбол напајања (локални)"
 #: eeschema/symbol_editor/symbol_editor_import_export.cpp:47
 #: eeschema/symbol_editor/symbol_editor_import_export.cpp:79
 msgid "Import Symbol"
-msgstr "Унеси симбол"
+msgstr "Увези симбол"
 
 #: eeschema/symbol_editor/symbol_editor_import_export.cpp:47
 msgid "Import symbol to library:"
@@ -25941,7 +25940,7 @@ msgstr "Изаберите подешавање видљивости поља о
 
 #: eeschema/tools/assign_footprints.cpp:226
 msgid "Change Visibility"
-msgstr "Промјена видљивост"
+msgstr "Промена видљивости"
 
 #: eeschema/tools/assign_footprints.cpp:236
 #, c-format
@@ -26020,7 +26019,7 @@ msgstr "Промени доделу отиска за %s са '%s' на '%s'."
 #: eeschema/tools/backannotate.cpp:854
 #, c-format
 msgid "Change %s value from '%s' to '%s'."
-msgstr "Промијени %s вриједност '%s' у '%s'."
+msgstr "Промени %s вредност '%s' у '%s'."
 
 #: eeschema/tools/backannotate.cpp:868
 #, c-format
@@ -26063,7 +26062,7 @@ msgid ""
 "Would swap %s pins %s and %s to match PCB, but the symbol is shared across "
 "other projects."
 msgstr ""
-"Заменио би %s пинове %s и %s да се ускладе са ПЦБ-ом, али симбол је дељен са "
+"Заменио би %s пинове %s и %s да се ускладе са PCB-ом, али симбол је дељен са "
 "другим пројектима."
 
 #: eeschema/tools/backannotate.cpp:1288
@@ -26095,8 +26094,8 @@ msgid ""
 "Would swap %s pins %s and %s to match PCB, but unconstrained pin swaps are "
 "disabled in the schematic preferences."
 msgstr ""
-"Заменио би пинове %s и %s на %s да одговарају PCB-у, али су неограничене "
-"замене пинова онемогућене у подешавањима шеме."
+"Заменио би %s пинове %s и %s да одговарају PCB-у, али су неограничене замене "
+"пинова онемогућене у подешавањима шеме."
 
 #: eeschema/tools/backannotate.cpp:1349
 #, c-format
@@ -26116,7 +26115,7 @@ msgstr "Мрежа %s не може се променити у %s јер њом�
 #: eeschema/tools/backannotate.cpp:1488
 #, c-format
 msgid "Add label '%s' to %s pin %s net."
-msgstr "Додај ознаку '%s' на мрежу %s пина %s."
+msgstr "Додај ознаку '%s' на мрежу на коју је повезан %s пин %s."
 
 #: eeschema/tools/rule_area_create_helper.cpp:69
 msgid "Draw Rule Area"
@@ -26149,7 +26148,7 @@ msgstr "Прикажи прозор симулације за покретање
 
 #: eeschema/tools/sch_actions.cpp:87 pcbnew/tools/pcb_actions.cpp:2338
 msgid "Create Corner"
-msgstr "Креирање угла"
+msgstr "Креирај угао"
 
 #: eeschema/tools/sch_actions.cpp:93 eeschema/tools/sch_point_editor.cpp:1504
 #: pcbnew/tools/pcb_actions.cpp:2345
@@ -26359,7 +26358,7 @@ msgstr "Прикажи електричне типове пинова"
 
 #: eeschema/tools/sch_actions.cpp:311
 msgid "Annotate pins with their electrical types"
-msgstr "Анотирај пинове њиховим електричним типовима"
+msgstr "Означи пинове њиховим електричним типовима"
 
 #: eeschema/tools/sch_actions.cpp:318
 msgid "Show Pin Numbers"
@@ -26367,7 +26366,7 @@ msgstr "Прикажи бројеве пинова"
 
 #: eeschema/tools/sch_actions.cpp:319
 msgid "Annotate pins with their numbers"
-msgstr "Анотирај пинове њиховим бројевима"
+msgstr "Означи пинове њиховим бројевима"
 
 #: eeschema/tools/sch_actions.cpp:326
 msgid "Export View as PNG..."
@@ -26398,7 +26397,7 @@ msgstr ""
 "Синхронизовани режим пинова\n"
 "Када је омогућен, преноси све промене (осим бројева пинова) на друге "
 "јединице.\n"
-"Омогућено је подразумевано за вишејединичне делове са заменљивим јединицама."
+"Омогућен је подразумевано за вишејединичне делове са заменљивим јединицама."
 
 #: eeschema/tools/sch_actions.cpp:350 eeschema/tools/sch_actions.cpp:1276
 msgid "Show Hidden Pins"
@@ -26659,7 +26658,7 @@ msgstr "Дуплира последњу нацртану ставку"
 
 #: eeschema/tools/sch_actions.cpp:769 pcbnew/tools/pcb_actions.cpp:666
 msgid "Rotate Clockwise"
-msgstr "Ротирај у смјеру казаљке на сату"
+msgstr "Ротирај у смеру казаљке на сату"
 
 #: eeschema/tools/sch_actions.cpp:777 pcbnew/tools/pcb_actions.cpp:676
 msgid "Rotate Counterclockwise"
@@ -26679,7 +26678,7 @@ msgstr "Пресликај хоризонтално"
 
 #: eeschema/tools/sch_actions.cpp:795
 msgid "Flips selected item(s) from left to right"
-msgstr "Пресликава изабране ставке с лева на десно"
+msgstr "Пресликава изабране ставке слева надесно"
 
 #: eeschema/tools/sch_actions.cpp:802 eeschema/tools/sch_edit_tool.cpp:1771
 #: pcbnew/tools/edit_tool_move_fct.cpp:218 pcbnew/tools/pcb_actions.cpp:708
@@ -26720,7 +26719,7 @@ msgstr "Уреди референтну ознаку..."
 
 #: eeschema/tools/sch_actions.cpp:849
 msgid "Edit Value..."
-msgstr "Уреди вриједност..."
+msgstr "Уреди вредност..."
 
 #: eeschema/tools/sch_actions.cpp:857
 #: pcbnew/dialogs/dialog_footprint_properties_base.cpp:230
@@ -26742,7 +26741,7 @@ msgstr "Промени симболе..."
 
 #: eeschema/tools/sch_actions.cpp:873
 msgid "Assign different symbols from the library"
-msgstr "Додели различите симболе из библиотеке"
+msgstr "Додели друге симболе из библиотеке"
 
 #: eeschema/tools/sch_actions.cpp:879
 msgid "Update Symbols from Library..."
@@ -26774,7 +26773,7 @@ msgstr "Додели класу мреже мрежама које одгова�
 
 #: eeschema/tools/sch_actions.cpp:907
 msgid "Find in Net Navigator"
-msgstr "Пронађи у Навигатору мрежа"
+msgstr "Пронађи у навигатору мрежа"
 
 #: eeschema/tools/sch_actions.cpp:908
 msgid "Locate the selected net in the net navigator"
@@ -26786,7 +26785,7 @@ msgstr "Смени стил тела"
 
 #: eeschema/tools/sch_actions.cpp:914
 msgid "Switch between De Morgan (or other) representations"
-msgstr "Пребацује између De Morgan (или других) приказа"
+msgstr "Пребацује између Де Морганових (или других) приказа"
 
 #: eeschema/tools/sch_actions.cpp:920
 msgid "Change to Label"
@@ -26873,7 +26872,7 @@ msgid ""
 "Convert multiple pins at the same location to a single pin with stacked "
 "notation"
 msgstr ""
-"Претвара више пинова на истој локацији у један пин са ознаком наслаганих "
+"Претвара више пинова на истом положају у један пин са ознаком наслаганих "
 "пинова"
 
 #: eeschema/tools/sch_actions.cpp:1009
@@ -27062,7 +27061,7 @@ msgstr "Претходна ставка мреже"
 
 #: eeschema/tools/sch_actions.cpp:1196
 msgid "Select previous item on the current net"
-msgstr "Изаберите претходну ставку на тренутној мрежи"
+msgstr "Изабери претходну ставку на тренутној мрежи"
 
 #: eeschema/tools/sch_actions.cpp:1201
 msgid "Export Drawing to Clipboard"
@@ -27132,7 +27131,7 @@ msgid ""
 "Generate a bill of materials for the current schematic using external "
 "generator"
 msgstr ""
-"енериши списак материјала за тренутну шему коришћењем спољног генератора"
+"Генериши списак материјала за тренутну шему коришћењем спољног генератора"
 
 #: eeschema/tools/sch_actions.cpp:1261
 msgid "Export Symbols..."
@@ -27208,7 +27207,7 @@ msgstr "Прикажи податке о струјама у радној тач
 
 #: eeschema/tools/sch_actions.cpp:1337
 msgid "Show Pin Alternate Icons"
-msgstr "Прикажи алтернативне иконе пинова"
+msgstr "Прикажи иконе алтернативних функција пинова"
 
 #: eeschema/tools/sch_actions.cpp:1338
 msgid "Show indicator icons for pins with alternate modes"
@@ -27221,7 +27220,7 @@ msgstr "Линијски режим за жице и магистрале"
 
 #: eeschema/tools/sch_actions.cpp:1345 pcbnew/tools/pcb_actions.cpp:1505
 msgid "Draw and drag at any angle"
-msgstr "Цртај и превуци под било којим углом"
+msgstr "Цртање и превлачење под било којим углом"
 
 #: eeschema/tools/sch_actions.cpp:1354 pcbnew/tools/pcb_actions.cpp:1514
 msgid "Constrain drawing and dragging to horizontal or vertical motions"
@@ -27269,8 +27268,7 @@ msgstr "Промени лист"
 
 #: eeschema/tools/sch_actions.cpp:1408
 msgid "Change to provided sheet's contents in the schematic editor"
-msgstr ""
-"Замени садржај листа у уређивачу електричне шеме садржајем достављеног листа"
+msgstr "Пређи на садржај задатог листа у уређивачу електричне шеме"
 
 #: eeschema/tools/sch_actions.cpp:1414
 msgid "Enter Sheet"
@@ -27290,7 +27288,7 @@ msgstr "Прикажи родитељски лист у уређивачу ше�
 
 #: eeschema/tools/sch_actions.cpp:1431
 msgid "Navigate Up"
-msgstr "Навигирај горе"
+msgstr "Иди нагоре"
 
 #: eeschema/tools/sch_actions.cpp:1432
 msgid "Navigate up one sheet in the hierarchy"
@@ -27298,7 +27296,7 @@ msgstr "Пређите један ниво нагоре у хијерархиј�
 
 #: eeschema/tools/sch_actions.cpp:1439
 msgid "Navigate Back"
-msgstr "Навигирај назад"
+msgstr "Иди назад"
 
 #: eeschema/tools/sch_actions.cpp:1440
 msgid "Move backward in sheet navigation history"
@@ -27306,7 +27304,7 @@ msgstr "Врати се на претходни лист у историји н�
 
 #: eeschema/tools/sch_actions.cpp:1447
 msgid "Navigate Forward"
-msgstr "Навигирај напред"
+msgstr "Иди напред"
 
 #: eeschema/tools/sch_actions.cpp:1448
 msgid "Move forward in sheet navigation history"
@@ -27351,7 +27349,7 @@ msgstr "Нацртај магистрале"
 #: eeschema/tools/sch_line_wire_bus_tool.cpp:84
 #: eeschema/tools/sch_line_wire_bus_tool.cpp:128
 msgid "Unfold from Bus"
-msgstr "Разложи магистралу"
+msgstr "Издвој из магистрале"
 
 #: eeschema/tools/sch_actions.cpp:1509
 msgid "Break a wire out of a bus"
@@ -27379,7 +27377,7 @@ msgstr "Мења оријентацију тренутног сегмента."
 #: pcbnew/dialogs/panel_edit_options_base.cpp:87
 #: pcbnew/tools/edit_tool_move_fct.cpp:770 pcbnew/tools/pcb_actions.cpp:596
 msgid "Move"
-msgstr "Помјери"
+msgstr "Помери"
 
 #: eeschema/tools/sch_actions.cpp:1559 eeschema/tools/sch_move_tool.cpp:576
 msgid "Drag"
@@ -27397,7 +27395,7 @@ msgstr "Поравнај ставке на мрежу"
 #: eeschema/tools/sch_actions.cpp:1574 eeschema/tools/sch_align_tool.cpp:221
 #: pcbnew/tools/align_distribute_tool.cpp:258 pcbnew/tools/pcb_actions.cpp:2257
 msgid "Align to Top"
-msgstr "Поравнати ка врху"
+msgstr "Поравнај ка врху"
 
 #: eeschema/tools/sch_actions.cpp:1575 pcbnew/tools/pcb_actions.cpp:2258
 msgid "Aligns selected items to the top edge of the item under the cursor"
@@ -27406,7 +27404,7 @@ msgstr "Поравнава изабране ставке са горњом ив�
 #: eeschema/tools/sch_actions.cpp:1582 eeschema/tools/sch_align_tool.cpp:256
 #: pcbnew/tools/align_distribute_tool.cpp:297 pcbnew/tools/pcb_actions.cpp:2264
 msgid "Align to Bottom"
-msgstr "Поравнати ка дну"
+msgstr "Поравнај ка дну"
 
 #: eeschema/tools/sch_actions.cpp:1583 pcbnew/tools/pcb_actions.cpp:2265
 msgid "Aligns selected items to the bottom edge of the item under the cursor"
@@ -27415,7 +27413,7 @@ msgstr "Поравнава изабране ставке са доњом иви�
 #: eeschema/tools/sch_actions.cpp:1590 eeschema/tools/sch_align_tool.cpp:291
 #: pcbnew/tools/align_distribute_tool.cpp:347 pcbnew/tools/pcb_actions.cpp:2271
 msgid "Align to Left"
-msgstr "Поравнати улијево"
+msgstr "Поравнај улево"
 
 #: eeschema/tools/sch_actions.cpp:1591 pcbnew/tools/pcb_actions.cpp:2272
 msgid "Aligns selected items to the left edge of the item under the cursor"
@@ -27424,7 +27422,7 @@ msgstr "Поравнава изабране ставке са левом иви�
 #: eeschema/tools/sch_actions.cpp:1598 eeschema/tools/sch_align_tool.cpp:326
 #: pcbnew/tools/align_distribute_tool.cpp:397 pcbnew/tools/pcb_actions.cpp:2278
 msgid "Align to Right"
-msgstr "Поравнати удесно"
+msgstr "Поравнај удесно"
 
 #: eeschema/tools/sch_actions.cpp:1599 pcbnew/tools/pcb_actions.cpp:2279
 msgid "Aligns selected items to the right edge of the item under the cursor"
@@ -27523,7 +27521,7 @@ msgstr "Тачкаста струја/фаза"
 
 #: eeschema/tools/sch_actions.cpp:1721
 msgid "Draw secondary signal trace (current or phase) with a dotted line"
-msgstr "Прикажи секундарни сигнални траг (струју или фазу) испрекиданом линијом"
+msgstr "Прикажи секундарни сигнални траг (струју или фазу) тачкастом линијом"
 
 #: eeschema/tools/sch_actions.cpp:1726
 msgid "Dark Mode Plots"
@@ -27600,7 +27598,7 @@ msgstr "Уреди опис варијанте..."
 
 #: eeschema/tools/sch_actions.cpp:1794
 msgid "Edit the description of an existing design variant."
-msgstr "Уреди опис постојеће дизајна варијанте."
+msgstr "Уреди опис постојеће варијанте дизајна."
 
 #: eeschema/tools/sch_align_tool.cpp:64
 msgid "Align"
@@ -27609,7 +27607,7 @@ msgstr "Поравнај"
 #: eeschema/tools/sch_align_tool.cpp:361
 #: pcbnew/tools/align_distribute_tool.cpp:436
 msgid "Align to Middle"
-msgstr "Поравнати ка средини"
+msgstr "Поравнај ка средини"
 
 #: eeschema/tools/sch_align_tool.cpp:396
 #: pcbnew/tools/align_distribute_tool.cpp:475
@@ -27618,7 +27616,7 @@ msgstr "Поравнај по средини"
 
 #: eeschema/tools/sch_drawing_tools.cpp:326
 msgid "Press <ESC> to cancel symbol creation."
-msgstr "Притисни <ESC> да откажеш креирање симбола."
+msgstr "Притисните <ESC> да бисте отказали креирање симбола."
 
 #: eeschema/tools/sch_drawing_tools.cpp:481
 msgid "Place Symbol"
@@ -27666,7 +27664,7 @@ msgstr "Изабери шему"
 
 #: eeschema/tools/sch_drawing_tools.cpp:1268 pcbnew/tools/drawing_tool.cpp:736
 msgid "Press <ESC> to cancel image creation."
-msgstr "Притисни <ESC> да откажеш креирање слике."
+msgstr "Притисните <ESC> да бисте отказали креирање слике."
 
 #: eeschema/tools/sch_drawing_tools.cpp:1330
 #: eeschema/tools/sch_edit_tool.cpp:3541
@@ -27712,7 +27710,7 @@ msgstr "На месту спојне тачке нема жица и/или пи
 #: eeschema/tools/sch_drawing_tools.cpp:2230
 #: eeschema/tools/symbol_editor_drawing_tools.cpp:185
 msgid "Press <ESC> to cancel item creation."
-msgstr "Притисни <ESC> да откажеш креирање ставке."
+msgstr "Притисните <ESC> да бисте отказали креирање ставке."
 
 #: eeschema/tools/sch_drawing_tools.cpp:2263
 msgid "Add Text"
@@ -27730,13 +27728,13 @@ msgstr "Додај ознаку"
 
 #: eeschema/tools/sch_drawing_tools.cpp:2317
 msgid "Click over a sheet."
-msgstr "Кликни на лист."
+msgstr "Кликните на лист."
 
 #: eeschema/tools/sch_drawing_tools.cpp:2340
 #: eeschema/tools/sch_drawing_tools.cpp:2436
 #: eeschema/tools/sch_drawing_tools.cpp:3777
 msgid "No new hierarchical labels found."
-msgstr "Није пронађена ниједна нова хијерархијска ознака"
+msgstr "Није пронађена ниједна нова хијерархијска ознака."
 
 #: eeschema/tools/sch_drawing_tools.cpp:2353
 msgid "Add Sheet Pin"
@@ -27764,7 +27762,7 @@ msgstr "Нацртај табелу"
 
 #: eeschema/tools/sch_drawing_tools.cpp:3370
 msgid "Press <ESC> to cancel sheet creation."
-msgstr "Притисни <ESC> да откажеш креирање листа."
+msgstr "Притисните <ESC> да бисте отказали креирање листа."
 
 #: eeschema/tools/sch_drawing_tools.cpp:3678
 msgid "Modify sheet pin"
@@ -27785,7 +27783,7 @@ msgstr "Није пронађена ниједна подшема у трену�
 #: eeschema/tools/sch_edit_table_tool.cpp:122
 #: pcbnew/tools/pcb_edit_table_tool.cpp:163
 msgid "CSV files (*.csv)|*.csv"
-msgstr "CSV датотеке (.csv)|.csv"
+msgstr "CSV датотеке (*.csv)|*.csv"
 
 #: eeschema/tools/sch_edit_table_tool.cpp:145
 #: pcbnew/tools/pcb_edit_table_tool.cpp:186
@@ -27853,7 +27851,7 @@ msgid ""
 "the sheet to edit pins independently."
 msgstr ""
 "Замена пинова је онемогућена за симболе који се деле са другим пројектима. "
-"Дуплирај лист да би могао независно да мењаш пинове."
+"Дуплирајте лист да бисте могли независно да мењате пинове."
 
 #: eeschema/tools/sch_edit_tool.cpp:1839
 #, c-format
@@ -27862,7 +27860,7 @@ msgid ""
 "Duplicate the sheet to edit pins independently."
 msgstr ""
 "Замена пинова је онемогућена за симболе који се деле са другим пројектима "
-"(%s). Дуплирај лист да би могао независно да мењаш пинове."
+"(%s). Дуплирајте лист да бисте могли независно да мењате пинове."
 
 #: eeschema/tools/sch_edit_tool.cpp:1849
 #, c-format
@@ -27871,15 +27869,15 @@ msgid ""
 "Duplicate the sheet to edit pins independently."
 msgstr ""
 "Замена пинова је онемогућена за симболе који се користе на више инстанци "
-"листа (%s). Дуплирај лист да би могао независно да мењаш пинове."
+"листа (%s). Дуплирајте лист да бисте могли независно да мењате пинове."
 
 #: eeschema/tools/sch_edit_tool.cpp:1856
 msgid ""
 "Pin swaps are disabled for shared symbols. Duplicate the sheet to edit pins "
 "independently."
 msgstr ""
-"Замена пинова је онемогућена за дељене симболе. Дуплирај лист да би могао "
-"независно да мењаш пинове."
+"Замена пинова је онемогућена за дељене симболе. Дуплирајте лист да бисте "
+"могли независно да мењате пинове."
 
 #: eeschema/tools/sch_edit_tool.cpp:2000
 msgid ""
@@ -27909,13 +27907,13 @@ msgstr "Понови ставку"
 #: eeschema/tools/symbol_editor_edit_tool.cpp:1010
 #, c-format
 msgid "Edit %s Field"
-msgstr "Уреди %s поље"
+msgstr "Уреди поље %s"
 
 #: eeschema/tools/sch_edit_tool.cpp:2372
 #: eeschema/tools/symbol_editor_edit_tool.cpp:1012
 #, c-format
 msgid "Edit '%s' Field"
-msgstr "Уреди %s поље"
+msgstr "Уреди поље „%s“"
 
 #: eeschema/tools/sch_edit_tool.cpp:2818
 msgid "Edit Sheet Properties"
@@ -27932,12 +27930,12 @@ msgstr "<празно>"
 
 #: eeschema/tools/sch_edit_tool.cpp:3432
 msgid "Do you wish to delete the unreferenced pins from this sheet?"
-msgstr "Да ли желиш да обришеш нереференциране пинове са овог листа?"
+msgstr "Да ли желите да обришете нереференциране пинове са овог листа?"
 
 #: eeschema/tools/sch_edit_tool.cpp:3493
 #, c-format
 msgid "Enter page number for sheet path%s"
-msgstr "Унесите број странице за путању листа %s"
+msgstr "Унесите број странице за путању листа%s"
 
 #: eeschema/tools/sch_edit_tool.cpp:3496
 #: eeschema/widgets/hierarchy_pane.cpp:654
@@ -28000,8 +27998,8 @@ msgstr "Није изабрана ниједна повезана мрежа."
 msgid ""
 "Pasting a long text text string may be very slow.  Do you want to continue?"
 msgstr ""
-"Налепљивање дугачког текстуалног низа може бити веома споро. Да ли желиш да "
-"наставиш?"
+"Налепљивање дугачког текстуалног низа може бити веома споро. Да ли желите да "
+"наставите?"
 
 #: eeschema/tools/sch_editor_control.cpp:2179 pcbnew/tools/pcb_control.cpp:1157
 msgid "Paste Cells"
@@ -28019,8 +28017,8 @@ msgid ""
 "subsheets as a parent."
 msgstr ""
 "Налепљени лист „%s“\n"
-"одбачен је јер је одредишни лист већ родитељ тог листа или једног од његових "
-"подлистова."
+"одбачен је јер је тај лист или један од његових подлистова већ родитељ "
+"одредишног листа."
 
 #: eeschema/tools/sch_editor_control.cpp:2884
 msgid "Symbols with broken library symbol links cannot be edited."
@@ -28154,7 +28152,7 @@ msgstr "Магистрала нема чланове"
 
 #: eeschema/tools/sch_line_wire_bus_tool.cpp:813
 msgid "Press <ESC> to cancel drawing."
-msgstr "Притисни <ESC> да откажеш цртање."
+msgstr "Притисните <ESC> да бисте отказали цртање."
 
 #: eeschema/tools/sch_move_tool.cpp:577
 msgid "Break Wire"
@@ -28167,19 +28165,19 @@ msgstr "Пресеци жицу"
 #: eeschema/tools/sch_move_tool.cpp:968
 #: pagelayout_editor/tools/pl_edit_tool.cpp:237
 msgid "Press <ESC> to cancel move."
-msgstr "Притисни <ESC> да откажеш померање."
+msgstr "Притисните <ESC> да бисте отказали померање."
 
 #: eeschema/tools/sch_move_tool.cpp:969
 msgid "Press <ESC> to cancel drag."
-msgstr "Притисни <ESC> да откажеш превлачење."
+msgstr "Притисните <ESC> да бисте отказали превлачење."
 
 #: eeschema/tools/sch_move_tool.cpp:970
 msgid "Press <ESC> to cancel break."
-msgstr "Притисни <ESC> да откажеш прекидање."
+msgstr "Притисните <ESC> да бисте отказали прекидање."
 
 #: eeschema/tools/sch_move_tool.cpp:971
 msgid "Press <ESC> to cancel slice."
-msgstr "Притисни <ESC> да откажеш сечење."
+msgstr "Притисните <ESC> да бисте отказали сечење."
 
 #: eeschema/tools/sch_navigate_tool.cpp:99
 #, c-format
@@ -28246,7 +28244,7 @@ msgstr ""
 #: eeschema/tools/symbol_editor_control.cpp:448
 #: pcbnew/tools/footprint_editor_control.cpp:677
 msgid "No text editor selected in KiCad. Please choose one."
-msgstr "У програму KiCad није изабран ниједан уређивач текста. Изабери један."
+msgstr "У програму KiCad није изабран ниједан уређивач текста. Изаберите један."
 
 #: eeschema/tools/symbol_editor_control.cpp:526
 #: eeschema/widgets/panel_symbol_chooser.cpp:685
@@ -28304,7 +28302,7 @@ msgstr "Сакриј поља"
 
 #: eeschema/tools/symbol_editor_edit_tool.cpp:855
 msgid "Use the Symbol Properties dialog to remove fields."
-msgstr "Користи дијалог „Својства симбола“ за уклањање поља."
+msgstr "Користите дијалог „Својства симбола“ за уклањање поља."
 
 #: eeschema/tools/symbol_editor_edit_tool.cpp:1159
 msgid "Edit Pins"
@@ -28316,7 +28314,7 @@ msgstr "За претварање у наслагане пинове потре�
 
 #: eeschema/tools/symbol_editor_edit_tool.cpp:1216
 msgid "All pins must be at the same location"
-msgstr "Сви пинови морају бити на истој локацији"
+msgstr "Сви пинови морају бити на истом месту"
 
 #: eeschema/tools/symbol_editor_edit_tool.cpp:1401
 #, c-format
@@ -28325,7 +28323,7 @@ msgstr "Претвори %zu наслаганих извода у „%s“"
 
 #: eeschema/tools/symbol_editor_edit_tool.cpp:1423
 msgid "Select a single pin with stacked notation to explode"
-msgstr "Изабери један пин са ознаком наслаганих пинова за раздвајање"
+msgstr "Изаберите један пин са ознаком наслаганих пинова за раздвајање"
 
 #: eeschema/tools/symbol_editor_edit_tool.cpp:1435
 msgid "Selected pin does not have valid stacked notation"
@@ -28346,7 +28344,8 @@ msgstr "Ову позицију већ заузима други пин у је�
 
 #: eeschema/tools/symbol_editor_pin_tool.cpp:271
 msgid "Disable the 'Synchronized Pins Mode' option to avoid this message."
-msgstr "Искључи опцију „Режим синхронизованих пинова“ да би избегao ову поруку."
+msgstr ""
+"Искључите опцију „Режим синхронизованих пинова“ да бисте избегли ову поруку."
 
 #: eeschema/tools/symbol_editor_pin_tool.cpp:272
 msgid "Place Pin Anyway"
@@ -28405,7 +28404,7 @@ msgstr "Направи нови лист највишег нивоа"
 
 #: eeschema/widgets/hierarchy_pane.cpp:563
 msgid "Enter name for new top-level sheet:"
-msgstr "Унеси назив новог главног листа:"
+msgstr "Унесите назив новог главног листа:"
 
 #: eeschema/widgets/hierarchy_pane.cpp:565
 #: pcbnew/footprint_libraries_utils.cpp:1242
@@ -28419,7 +28418,7 @@ msgid ""
 "\n"
 "This cannot be undone."
 msgstr ""
-"Обриши главни лист „%s“?\n"
+"Желите ли да обришете главни лист „%s“?\n"
 "\n"
 "Ова радња се не може поништити."
 
@@ -28674,12 +28673,12 @@ msgstr "Задржи анотације"
 #: eeschema/widgets/sch_design_block_pane.cpp:106
 #: pcbnew/widgets/pcb_design_block_pane.cpp:100
 msgid "Place copies of the design block on subsequent clicks."
-msgstr "Постави копије дизајн блока при наредним кликовима."
+msgstr "Постави копије блока дизајна при наредним кликовима."
 
 #: eeschema/widgets/sch_design_block_pane.cpp:113
 #: pcbnew/widgets/pcb_design_block_pane.cpp:107
 msgid "Place the design block as a group."
-msgstr "Постави дизајн блок као групу."
+msgstr "Постави блок дизајна као групу."
 
 #: eeschema/widgets/sch_design_block_pane.cpp:119
 msgid "Place the design block as a new sheet."
@@ -28812,7 +28811,7 @@ msgstr "Назив активног слоја:"
 #: pcbnew/dialogs/dialog_position_relative_base.cpp:69
 #: pcbnew/dialogs/dialog_text_properties.cpp:120
 msgid "Offset X:"
-msgstr "Помак X:"
+msgstr "Померај X:"
 
 #: gerbview/dialogs/dialog_draw_layers_settings_base.cpp:49
 #: pcbnew/dialogs/dialog_offset_item.cpp:162
@@ -28821,7 +28820,7 @@ msgstr "Помак X:"
 #: pcbnew/dialogs/dialog_position_relative_base.cpp:86
 #: pcbnew/dialogs/dialog_text_properties.cpp:121
 msgid "Offset Y:"
-msgstr "Помак Y:"
+msgstr "Померај Y:"
 
 #: gerbview/dialogs/dialog_draw_layers_settings_base.cpp:60
 msgid "Rotate counterclockwise:"
@@ -29076,23 +29075,23 @@ msgstr "Режим цртања"
 
 #: gerbview/dialogs/panel_gerbview_display_options_base.cpp:60
 msgid "Sketch flashed items"
-msgstr "Скицирај блицоване ставке"
+msgstr "Блицоване ставке као скице"
 
 #: gerbview/dialogs/panel_gerbview_display_options_base.cpp:61
 msgid ""
 "Display flashed items (items drawn using standard or macro apertures) in "
 "outlines mode"
 msgstr ""
-"Прикажи исцртане елементе (елементе исцртане стандардним или "
+"Прикажи блицоване елементе (елементе исцртане стандардним или "
 "макроапертурама) у режиму приказа контура"
 
 #: gerbview/dialogs/panel_gerbview_display_options_base.cpp:65
 msgid "Sketch lines"
-msgstr "Скицирај линије"
+msgstr "Линије као скице"
 
 #: gerbview/dialogs/panel_gerbview_display_options_base.cpp:68
 msgid "Sketch polygons"
-msgstr "Скицирај полигоне"
+msgstr "Полигони као скице"
 
 #: gerbview/dialogs/panel_gerbview_display_options_base.cpp:70
 msgid "Display polygon items in outline mode"
@@ -29116,19 +29115,19 @@ msgstr "Пуна величина"
 
 #: gerbview/dialogs/panel_gerbview_display_options_base.cpp:112
 msgid "Size A4"
-msgstr "А4 величина"
+msgstr "A4 величина"
 
 #: gerbview/dialogs/panel_gerbview_display_options_base.cpp:115
 msgid "Size A3"
-msgstr "А3 величина"
+msgstr "A3 величина"
 
 #: gerbview/dialogs/panel_gerbview_display_options_base.cpp:118
 msgid "Size A2"
-msgstr "А2 величина"
+msgstr "A2 величина"
 
 #: gerbview/dialogs/panel_gerbview_display_options_base.cpp:121
 msgid "Size A"
-msgstr "А величина"
+msgstr "A величина"
 
 #: gerbview/dialogs/panel_gerbview_display_options_base.cpp:124
 msgid "Size B"
@@ -29406,7 +29405,7 @@ msgstr "Није могуће направити привремену датот
 #: gerbview/files.cpp:510
 #, c-format
 msgid "Skipped file '%s' (gerber job file)."
-msgstr "Прескочена датотека '%s' (Gerber job датотека)."
+msgstr "Прескочена датотека '%s' (Gerber датотека посла)."
 
 #: gerbview/files.cpp:554
 #, c-format
@@ -29482,17 +29481,17 @@ msgstr "Мрежа:"
 #: gerbview/gerber_draw_item.cpp:753
 #, c-format
 msgid "Cmp: %s  Pad: %s"
-msgstr "Комп.: %s Подлога: %s"
+msgstr "Комп.: %s  Подлога: %s"
 
 #: gerbview/gerber_draw_item.cpp:759
 #, c-format
 msgid "Cmp: %s  Pad: %s  Fct %s"
-msgstr "Комп.: %s Подлога: %s Функција: %s"
+msgstr "Комп.: %s  Подлога: %s  Функција: %s"
 
 #: gerbview/gerber_draw_item.cpp:768 gerbview/toolbars_gerber.cpp:185
 #: gerbview/toolbars_gerber.cpp:188
 msgid "Cmp:"
-msgstr "Упореди:"
+msgstr "Комп.:"
 
 #: gerbview/gerber_draw_item.cpp:1029
 #, c-format
@@ -29525,7 +29524,7 @@ msgstr "Поравнање по Y оси"
 
 #: gerbview/gerber_file_image.cpp:433
 msgid "Image Justify Offset"
-msgstr "Помак поравнања слике"
+msgstr "Померај поравнања слике"
 
 #: gerbview/gerber_file_image_list.cpp:197
 #, c-format
@@ -29535,17 +29534,17 @@ msgstr "Графички слој %d"
 #: gerbview/gerbview_frame.cpp:77 gerbview/menubar.cpp:134
 #: gerbview/menubar.cpp:140
 msgid "Clear Recent Zip Files"
-msgstr "Обриши недавне Zip датотеке"
+msgstr "Обриши листу недавних Zip датотека"
 
 #: gerbview/gerbview_frame.cpp:79 gerbview/menubar.cpp:92
 #: gerbview/menubar.cpp:98
 msgid "Clear Recent Drill Files"
-msgstr "Обриши недавне датотеке бушотина"
+msgstr "Обриши листу недавних датотека бушотина"
 
 #: gerbview/gerbview_frame.cpp:81 gerbview/menubar.cpp:112
 #: gerbview/menubar.cpp:119
 msgid "Clear Recent Job Files"
-msgstr "Обриши недавне job датотеке"
+msgstr "Обриши листу недавних датотека посла"
 
 #: gerbview/gerbview_frame.cpp:97
 #: resources/linux/launchers/org.kicad.gerbview.desktop.in:10
@@ -29650,7 +29649,7 @@ msgstr "RS274X: GerbView занемарује команду KNOCKOUT"
 
 #: gerbview/rs274x.cpp:691
 msgid "IPNEG Gerber command is deprecated since 2012. Skip it"
-msgstr "Gerber команда IPNEG је застарела од 2012. године. Занемари је"
+msgstr "Gerber команда IPNEG је застарела од 2012. године. Занемарује се"
 
 #: gerbview/toolbars_gerber.cpp:187 gerbview/toolbars_gerber.cpp:306
 msgid "Highlight items belonging to this component"
@@ -29735,7 +29734,7 @@ msgstr ""
 
 #: gerbview/tools/gerbview_actions.cpp:69
 msgid "Open Zip Archive File..."
-msgstr "Отвори Gerber датотеку задатка..."
+msgstr "Отвори Zip архиву..."
 
 #: gerbview/tools/gerbview_actions.cpp:70
 msgid "Open a zipped archive (Gerber and Drill) file"
@@ -29824,11 +29823,11 @@ msgstr "Прикажи линије у облику контура"
 
 #: gerbview/tools/gerbview_actions.cpp:197
 msgid "Sketch Flashed Items"
-msgstr "Прикажи исцртане елементе као контуре"
+msgstr "Приказ флешованих елемената у облику контура"
 
 #: gerbview/tools/gerbview_actions.cpp:198
 msgid "Show flashed items in outline mode"
-msgstr "Прикажи исцртане елементе у облику контура"
+msgstr "Прикажи флешоване елементе у облику контура"
 
 #: gerbview/tools/gerbview_actions.cpp:207
 msgid "Sketch Polygons"
@@ -29860,7 +29859,7 @@ msgstr "Прикажи у режиму принудне непрозирност
 
 #: gerbview/tools/gerbview_actions.cpp:235
 msgid "Show layers using opacity color forced mode"
-msgstr "Прикажи слојеве у режиму принудне боје и непрозирности"
+msgstr "Прикажи слојеве у режиму принудне непрозирности боја"
 
 #: gerbview/tools/gerbview_actions.cpp:242
 msgid "Show in XOR Mode"
@@ -29912,9 +29911,7 @@ msgstr "Истакни елементе компоненте „%s“"
 #: gerbview/tools/gerbview_selection_tool.cpp:76
 #, c-format
 msgid "Highlight Items of Net '%s'"
-msgstr ""
-"Алтернативно, ако у остатку превода користиш „означи“: Означи ставке мреже "
-"'%s'"
+msgstr "Истакни ставке мреже „%s“"
 
 #: gerbview/tools/gerbview_selection_tool.cpp:86
 #, c-format
@@ -30187,8 +30184,8 @@ msgid ""
 msgstr ""
 "Назив(и) варијанти за извоз. Може се користити више пута за навођење више "
 "варијанти.\n"
-"Приликом навођења више варијанти, користите $ у излазној путањи како би се "
-"генерисале засебне датотеке за сваку варијанту.\n"
+"Приликом навођења више варијанти, користите ${VARIANT} у излазној путањи "
+"како би се генерисале засебне датотеке за сваку варијанту.\n"
 "Ако аргумент --variant није наведен, извози се подразумевана варијанта."
 
 #: kicad/cli/command.h:32
@@ -30227,7 +30224,7 @@ msgstr "Ажурира библиотеку отисака на формат т�
 
 #: kicad/cli/command_fp_upgrade.cpp:41
 msgid "Forces the footprint library to be resaved regardless of versioning"
-msgstr "Приморава поновно чување библиотеке отисака без обзира на њену верзију"
+msgstr "Принудно поново чува библиотеку отисака без обзира на њену верзију"
 
 #: kicad/cli/command_jobset.h:32
 msgid "Jobset"
@@ -30242,8 +30239,8 @@ msgid ""
 "Stops processing jobs as they are executed sequentially on the first failure "
 "of a job"
 msgstr ""
-"Зауставља обраду послова, јер се извршавају секвенцијално, на првом неуспеху "
-"посла"
+"Зауставља обраду послова, који се извршавају секвенцијално, при првом "
+"неуспеху посла"
 
 #: kicad/cli/command_jobset_run.cpp:54
 msgid "Jobset file to be run"
@@ -30543,7 +30540,7 @@ msgstr "Путања излазне датотеке извештаја"
 
 #: kicad/cli/command_pcb_export_drill.cpp:105
 msgid "Generate a file specifically for tenting"
-msgstr "Генериши датотеку посебно за прекривање лемне маске"
+msgstr "Генериши датотеку посебно за покривање маском"
 
 #: kicad/cli/command_pcb_export_drill.cpp:110
 msgid "Valid options: pdf, gerberx2, ps, dxf, svg"
@@ -30859,7 +30856,7 @@ msgstr "Неважећи формат\n"
 
 #: kicad/cli/command_pcb_export_pos.cpp:160
 msgid "\"both\" not supported for Gerber format\n"
-msgstr "вредност „both“ није подржана за Gerber формат\n"
+msgstr "Вредност „both“ није подржана за Gerber формат\n"
 
 #: kicad/cli/command_pcb_export_pos.cpp:176
 msgid "Invalid side specified\n"
@@ -30887,7 +30884,7 @@ msgstr "Корекција размере по Y оси ради постиза�
 
 #: kicad/cli/command_pcb_export_ps.cpp:133
 msgid "Force A4 paper size."
-msgstr "Присили величину папира A4."
+msgstr "Принудно користи величину папира A4."
 
 #: kicad/cli/command_pcb_export_stats.cpp:36
 msgid "Generate a board statistics report"
@@ -31308,7 +31305,7 @@ msgstr "Одредиште:"
 
 #: kicad/dialogs/dialog_copyfiles_job_settings_base.cpp:48
 msgid "Generate error if no files copied"
-msgstr "Прикажи грешку ако ниједна датотека није копирана"
+msgstr "Пријави грешку ако ниједна датотека није копирана"
 
 #: kicad/dialogs/dialog_copyfiles_job_settings_base.cpp:51
 msgid "Overwrite files in destination"
@@ -31422,7 +31419,7 @@ msgstr "Унесите назив новог шаблона:"
 #: kicad/dialogs/dialog_template_selector.cpp:374
 #: pcbnew/tools/footprint_editor_control.cpp:419
 msgid "_copy"
-msgstr "_копирај"
+msgstr "_копија"
 
 #: kicad/dialogs/dialog_template_selector.cpp:383
 msgid "Template name cannot be empty."
@@ -31557,7 +31554,7 @@ msgstr "Одредиште: %s"
 
 #: kicad/dialogs/panel_jobset.cpp:74
 msgid "No."
-msgstr "Не."
+msgstr "Бр."
 
 #: kicad/dialogs/panel_jobset.cpp:75
 msgid "Job Description"
@@ -31638,15 +31635,15 @@ msgstr "Типови одредишта"
 
 #: kicad/dialogs/panel_jobset.cpp:829
 msgid "Add New Destination"
-msgstr "ОписДодај ново одредиште"
+msgstr "Додај ново одредиште"
 
 #: kicad/dialogs/panel_jobset.cpp:830
 msgid "Select destination type:"
-msgstr "ИзабериИзаберите тип одредишта:"
+msgstr "Изаберите тип одредишта:"
 
 #: kicad/dialogs/panel_jobset.cpp:995
 msgid "No destinations defined"
-msgstr "Нема конекцијеНису дефинисана одредишта"
+msgstr "Нису дефинисана одредишта"
 
 #: kicad/dialogs/panel_jobset_base.cpp:24
 msgid "Jobs"
@@ -31674,7 +31671,7 @@ msgstr "Уреди електричну шему пројекта"
 
 #: kicad/dialogs/panel_kicad_launcher.cpp:151
 msgid "Edit global and/or project schematic symbol libraries"
-msgstr "Уреди глобалне и/или библиотеке симбола електричне шеме пројекта"
+msgstr "Уреди глобалне и/или пројектне библиотеке симбола електричне шеме"
 
 #: kicad/dialogs/panel_kicad_launcher.cpp:154
 msgid "Edit the project PCB design"
@@ -31682,7 +31679,7 @@ msgstr "Уреди дизајн штампане плоче пројекта"
 
 #: kicad/dialogs/panel_kicad_launcher.cpp:157
 msgid "Edit global and/or project PCB footprint libraries"
-msgstr "Уреди глобалне и/или библиотеке отисака штампане плоче пројекта"
+msgstr "Уреди глобалне и/или пројектне библиотеке отисака штампане плоче"
 
 #: kicad/dialogs/panel_kicad_launcher.cpp:160
 msgid "Preview Gerber files"
@@ -31701,12 +31698,13 @@ msgid ""
 "Edit drawing sheet borders and title blocks for use in schematics and PCB "
 "designs"
 msgstr ""
-"Уреди оквире листа за цртање и блокове наслова за употребу у шемама и PCB "
-"дизајнима"
+"Уреди оквире листа за цртање и блокове наслова за употребу у шемама и "
+"дизајнима штампаних плоча"
 
 #: kicad/dialogs/panel_kicad_launcher.cpp:172
 msgid "Manage downloadable packages from KiCad and 3rd party repositories"
-msgstr "Управљај пакетима за преузимање са KiCad и репозиторијума трећих страна"
+msgstr ""
+"Управљај пакетима за преузимање са репозиторијума KiCad-а и трећих страна"
 
 #: kicad/dialogs/template_default_html.h:234
 msgid "Select a Template"
@@ -31762,7 +31760,7 @@ msgid ""
 "This template does not include a description. You can still use it to create "
 "a new project."
 msgstr ""
-"Овај шаблон не садржи опис. Ипак можете га користити за креирање новог "
+"Овај шаблон не садржи опис. Ипак га можете користити за креирање новог "
 "пројекта."
 
 #: kicad/dialogs/template_default_html.h:406
@@ -31829,7 +31827,7 @@ msgstr "Користите икону за освежавање да понов�
 
 #: kicad/dialogs/template_default_html.h:550
 msgid "Switch to a system templates tab"
-msgstr "Пређи на картицу системских шаблона"
+msgstr "Пређите на картицу системских шаблона"
 
 #: kicad/dialogs/template_default_html.h:556
 msgid "Each template needs a 'meta' folder containing configuration files."
@@ -32040,7 +32038,7 @@ msgstr "Грешка при отварању датотеке са послов�
 #: kicad/kicad_manager_frame.cpp:948 kicad/kicad_manager_frame.cpp:1269
 #, c-format
 msgid "Project '%s' is already open by '%s' at '%s'."
-msgstr "Пројекат „%s“ је већ отворио корисник „%s“ на локацији „%s“."
+msgstr "Пројекат „%s“ је већ отворио корисник „%s“ на рачунару „%s“."
 
 #: kicad/kicad_manager_frame.cpp:992
 msgid ""
@@ -32063,8 +32061,8 @@ msgid ""
 msgstr ""
 "Ово се може догодити ако се ваша претходна сесија неочекивано завршила.\n"
 "\n"
-"Изаберите „Врати“ да повратите те промене или „Одбаци“ да задржите тренутно "
-"сачуване датотеке."
+"Изаберите „Опорави“ да опоравите те промене или „Одбаци“ да задржите "
+"тренутно сачуване датотеке."
 
 #: kicad/kicad_manager_frame.cpp:1172
 msgid "Edit File in Text Editor"
@@ -32086,7 +32084,7 @@ msgstr "Враћање сесије"
 #: kicad/kicad_manager_frame.cpp:1394
 #, c-format
 msgid "Restoring '%s'"
-msgstr "Враћање сесије „%s“"
+msgstr "Враћање датотеке „%s“"
 
 #: kicad/local_history_pane.cpp:114
 msgid "Moments ago"
@@ -32104,7 +32102,7 @@ msgstr "пре %d сати"
 
 #: kicad/local_history_pane.cpp:183
 msgid "Restore Commit"
-msgstr "Врати потврђене измене (commit)"
+msgstr "Врати потврђене измене"
 
 #: kicad/menubar.cpp:64
 msgid "Clear Recent Projects"
@@ -32168,7 +32166,7 @@ msgstr ""
 
 #: kicad/menubar.cpp:153
 msgid "gEDA / Lepton EDA Project..."
-msgstr "gEDA / Lepton пројекат..."
+msgstr "gEDA / Lepton EDA пројекат..."
 
 #: kicad/menubar.cpp:154
 msgid "Import gEDA or Lepton EDA schematic and PCB layout"
@@ -32287,8 +32285,8 @@ msgid ""
 "Are you sure you want to close the package manager and discard pending "
 "changes?"
 msgstr ""
-"Да ли сте сигурни да желите да затворите менаџер пакета и одбаците "
-"несачуване измене?"
+"Да ли сте сигурни да желите да затворите менаџер пакета и одбаците измене на "
+"чекању?"
 
 #: kicad/pcm/dialogs/dialog_pcm.cpp:323
 msgid "Install Package"
@@ -32378,15 +32376,15 @@ msgstr ""
 
 #: kicad/pcm/dialogs/panel_package.cpp:144
 msgid "Install Pending"
-msgstr "Инсталирај пакет на чекању"
+msgstr "Инсталација на чекању"
 
 #: kicad/pcm/dialogs/panel_package.cpp:150
 msgid "Uninstall Pending"
-msgstr "Деинсталирај пакет на чекању"
+msgstr "Деинсталација на чекању"
 
 #: kicad/pcm/dialogs/panel_package.cpp:183
 msgid "Update Pending"
-msgstr "Ажурирај пакете на чекању"
+msgstr "Ажурирање на чекању"
 
 #: kicad/pcm/dialogs/panel_packages_view.cpp:227
 #: pcbnew/dialogs/dialog_footprint_properties_fp_editor_base.cpp:103
@@ -33243,7 +33241,7 @@ msgstr "Није могуће копирати фасциклу '%s'."
 
 #: kicad/tools/kicad_manager_actions.cpp:43
 msgid "New Project..."
-msgstr "Нови пројект..."
+msgstr "Нови пројекат..."
 
 #: kicad/tools/kicad_manager_actions.cpp:44
 msgid "Create a new project based on an existing project"
@@ -33263,7 +33261,7 @@ msgstr "Отвори демо пројекат..."
 
 #: kicad/tools/kicad_manager_actions.cpp:73
 msgid "Open Project..."
-msgstr "Отвори пројекaт..."
+msgstr "Отвори пројекат..."
 
 #: kicad/tools/kicad_manager_actions.cpp:80
 msgid "Open Jobset File..."
@@ -33315,11 +33313,11 @@ msgstr "Архивирај пројекат..."
 
 #: kicad/tools/kicad_manager_actions.cpp:213
 msgid "Archive all project files"
-msgstr "Архивирати све пројектне фајлове"
+msgstr "Архивирај све пројектне фајлове"
 
 #: kicad/tools/kicad_manager_actions.cpp:219
 msgid "Unarchive Project..."
-msgstr "Дерархивирај пројекат..."
+msgstr "Распакуј пројекат..."
 
 #: kicad/tools/kicad_manager_actions.cpp:220
 msgid "Unarchive project files from zip archive"
@@ -33562,7 +33560,7 @@ msgstr "Крај X:"
 
 #: pagelayout_editor/dialogs/dialog_new_dataitem_base.cpp:104
 msgid "Y end:"
-msgstr "Крај Y :"
+msgstr "Крај Y:"
 
 #: pagelayout_editor/dialogs/dialog_new_dataitem_base.h:69
 msgid "New Item"
@@ -33578,7 +33576,7 @@ msgstr "Дошло је до грешке при покушају штампањ
 
 #: pagelayout_editor/dialogs/dialogs_for_printing.cpp:242
 msgid "Printing"
-msgstr "Принтање"
+msgstr "Штампање"
 
 #: pagelayout_editor/dialogs/properties_frame.cpp:683
 msgid "Predefined Keywords"
@@ -33766,7 +33764,7 @@ msgstr "Додај постојећи лист за цртање"
 #: pagelayout_editor/files.cpp:145 pagelayout_editor/files.cpp:173
 #, c-format
 msgid "Unable to load %s file"
-msgstr "Није могуће учитати %s датотеку"
+msgstr "Није могуће учитати датотеку %s"
 
 #: pagelayout_editor/files.cpp:152
 #, c-format
@@ -33864,7 +33862,7 @@ msgid ""
 "Simulate page 1 or other pages to show how items\n"
 "which are not on all page are displayed"
 msgstr ""
-"Симулирај страницу 1 или друге странице да прикажеш како се приказују "
+"Симулирај страницу 1 или друге странице да би се видело како се приказују "
 "ставке\n"
 "које нису на свим страницама"
 
@@ -33988,7 +33986,7 @@ msgid ""
 "\n"
 "___R1 = R2 = R3 = Z<sub>0</sub>/3___\n"
 msgstr ""
-"### Раздвојни пригушивач\n"
+"### Отпорнички разделник\n"
 "Слабљење је 6 dB<br>\n"
 "___Z<sub>in</sub>___ је жељена улазна импеданса у &#x2126;<br>\n"
 "___Z<sub>out</sub>___ је жељена излазна импеданса у &#x2126;<br>\n"
@@ -34054,7 +34052,7 @@ msgstr "Класа 6"
 
 #: pcb_calculator/calculator_panels/panel_board_class_base.cpp:73
 msgid "Lines width"
-msgstr "Ширина линије"
+msgstr "Ширина водова"
 
 #: pcb_calculator/calculator_panels/panel_board_class_base.cpp:74
 msgid "Minimum clearance"
@@ -34070,7 +34068,7 @@ msgstr "Метализована контактна подлога: (пречн�
 
 #: pcb_calculator/calculator_panels/panel_board_class_base.cpp:77
 msgid "NP Pad: (diameter - drill)"
-msgstr "NP подлошка: (пречник − пречник бушења)"
+msgstr "NP пад: (пречник - пречник бушења)"
 
 #: pcb_calculator/calculator_panels/panel_cable_size.cpp:94
 msgid "AWG0000"
@@ -34326,7 +34324,7 @@ msgstr "Дужина укључује и повратну путању"
 
 #: pcb_calculator/calculator_panels/panel_cable_size_base.cpp:215
 msgid "Resistance DC:"
-msgstr "Отпорност на једносмерну струју:"
+msgstr "Једносмерна отпорност:"
 
 #: pcb_calculator/calculator_panels/panel_cable_size_base.cpp:217
 msgid "DC Resistance of the conductor"
@@ -34366,19 +34364,19 @@ msgstr "Толеранција"
 
 #: pcb_calculator/calculator_panels/panel_color_code_base.cpp:34
 msgid "1st Band"
-msgstr "први опсег"
+msgstr "Први прстен"
 
 #: pcb_calculator/calculator_panels/panel_color_code_base.cpp:38
 msgid "2nd Band"
-msgstr "други опсег"
+msgstr "Други прстен"
 
 #: pcb_calculator/calculator_panels/panel_color_code_base.cpp:42
 msgid "3rd Band"
-msgstr "трећи опсег"
+msgstr "Трећи прстен"
 
 #: pcb_calculator/calculator_panels/panel_color_code_base.cpp:46
 msgid "4th Band"
-msgstr "четврти опсег"
+msgstr "Четврти прстен"
 
 #: pcb_calculator/calculator_panels/panel_color_code_base.cpp:50
 msgid "Multiplier"
@@ -34557,11 +34555,11 @@ msgstr ""
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:170
 msgid "Functional"
-msgstr "Функционално"
+msgstr "Функционална"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:170
 msgid "Basic"
-msgstr "Основно"
+msgstr "Основна"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:170
 msgid "Reinforced"
@@ -34627,7 +34625,7 @@ msgstr ""
 "Група материјала I: 600 ≤ CTI\n"
 "Група материјала II: 400 ≤ CTI < 600\n"
 "Група материјала IIIa: 175 ≤ CTI < 400\n"
-"Група материјала IIIб: 100 ≤ CTI < 175"
+"Група материјала IIIb: 100 ≤ CTI < 175"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:200
 msgid "II"
@@ -34639,7 +34637,7 @@ msgstr "IIIa"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:200
 msgid "IIIb"
-msgstr "IIIб"
+msgstr "IIIb"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:209
 msgid "PCB material:"
@@ -34655,7 +34653,7 @@ msgstr ""
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:221
 msgid "Max altitude:"
-msgstr "Максимална висина:"
+msgstr "Максимална надморска висина:"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:223
 msgid ""
@@ -55997,7 +55995,7 @@ msgstr "Приоритет зоне"
 
 #: pcbnew/tools/board_editor_control.cpp:310
 msgid "Locking"
-msgstr "Закључавам"
+msgstr "Закључавање"
 
 #: pcbnew/tools/board_editor_control.cpp:615
 msgid "Specctra Session File"
