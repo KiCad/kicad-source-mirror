@@ -201,7 +201,7 @@ BOOST_AUTO_TEST_CASE( UnknownNodeInHeaderDoesNotThrow )
     CADSTAR_ARCHIVE_PARSER::PARSER_CONTEXT ctx;
 
     BOOST_CHECK_NO_THROW( header.Parse( &headerNode, &ctx ) );
-    BOOST_CHECK_EQUAL( header.Format.Type, wxT( "REGULAR" ) );
+    BOOST_CHECK_EQUAL( header.m_Format.m_Type, wxT( "REGULAR" ) );
 }
 
 
@@ -225,8 +225,8 @@ BOOST_AUTO_TEST_CASE( UnknownNodeInRouteCodeDoesNotThrow )
     CADSTAR_ARCHIVE_PARSER::PARSER_CONTEXT ctx;
 
     BOOST_CHECK_NO_THROW( routecode.Parse( &routeCodeNode, &ctx ) );
-    BOOST_CHECK_EQUAL( routecode.ID, wxT( "RC1" ) );
-    BOOST_CHECK_EQUAL( routecode.NeckedWidth, 500 );
+    BOOST_CHECK_EQUAL( routecode.m_ID, wxT( "RC1" ) );
+    BOOST_CHECK_EQUAL( routecode.m_NeckedWidth, 500 );
 }
 
 

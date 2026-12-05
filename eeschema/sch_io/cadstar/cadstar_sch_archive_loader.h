@@ -74,7 +74,7 @@ public:
         m_fileName = aFilename;
 
         // Assume that the PCB footprint library name will be the same as the schematic filename
-        wxFileName schFilename( Filename );
+        wxFileName schFilename( m_Filename );
         m_footprintLibName = schFilename.GetName();
     }
 
@@ -111,11 +111,11 @@ private:
 
     typedef std::map<wxString, TERMINAL_ID> PINNUM_TO_TERMINAL_MAP;
 
-    REPORTER*  m_reporter;
-    SCHEMATIC* m_schematic;
-    SCH_SHEET* m_rootSheet;
-    wxFileName m_fileName;
-    wxString   m_footprintLibName; ///< Name of the footprint library to prepend all footprints with
+    REPORTER*     m_reporter;
+    SCHEMATIC*    m_schematic;
+    SCH_SHEET*    m_rootSheet;
+    wxFileName    m_fileName;
+    wxString      m_footprintLibName; ///< Name of the footprint library to prepend all footprints with
 
     /**
      * Required for calculating the offset to apply to the Cadstar design so that it fits
@@ -123,25 +123,25 @@ private:
      */
     VECTOR2I m_designCenter;
 
-    std::map<LAYER_ID, SCH_SHEET*>         m_sheetMap;    ///< Cadstar->KiCad Sheets
-    std::map<BLOCK_PIN_ID, SCH_HIERLABEL*> m_sheetPinMap; ///< Cadstar->KiCad Sheet Pins
-    std::map<PART_ID, LIB_SYMBOL*>         m_partMap;     ///< Cadstar->KiCad Parts
-    std::map<SYMBOL_ID, SCH_SYMBOL*>       m_powerSymMap; ///< Cadstar->KiCad Power Symbols
-    std::map<wxString, LIB_SYMBOL*>        m_powerSymLibMap;  ///< NetName->KiCad Power Lib Symbol
-    std::map<SYMBOL_ID, SCH_GLOBALLABEL*>  m_globalLabelsMap; ///< Cadstar->KiCad Global Labels
-    std::map<BUS_ID, std::shared_ptr<BUS_ALIAS>> m_busesMap;  ///< Cadstar->KiCad Buses
-    std::map<PART_ID, TERMINAL_TO_PINNUM_MAP> m_pinNumsMap; ///< Cadstar Part->KiCad Pin number map
-    std::map<SYMDEF_ID, PINNUM_TO_TERMINAL_MAP> m_symDefTerminalsMap;
+    std::map<LAYER_ID, SCH_SHEET*>               m_sheetMap;           ///< Cadstar->KiCad Sheets
+    std::map<BLOCK_PIN_ID, SCH_HIERLABEL*>       m_sheetPinMap;        ///< Cadstar->KiCad Sheet Pins
+    std::map<PART_ID, LIB_SYMBOL*>               m_partMap;            ///< Cadstar->KiCad Parts
+    std::map<SYMBOL_ID, SCH_SYMBOL*>             m_powerSymMap;        ///< Cadstar->KiCad Power Symbols
+    std::map<wxString, LIB_SYMBOL*>              m_powerSymLibMap;     ///< NetName->KiCad Power Lib Symbol
+    std::map<SYMBOL_ID, SCH_GLOBALLABEL*>        m_globalLabelsMap;    ///< Cadstar->KiCad Global Labels
+    std::map<BUS_ID, std::shared_ptr<BUS_ALIAS>> m_busesMap;           ///< Cadstar->KiCad Buses
+    std::map<PART_ID, TERMINAL_TO_PINNUM_MAP>    m_pinNumsMap;         ///< Cadstar Part->KiCad Pin number map
+    std::map<SYMDEF_ID, PINNUM_TO_TERMINAL_MAP>  m_symDefTerminalsMap;
 
     /**
      * Cache storing symbol names and alternates to symdef IDs
      */
-    std::map<std::pair<wxString, wxString>, SYMDEF_ID> m_SymDefNamesCache;
+    std::map<std::pair<wxString, wxString>, SYMDEF_ID>     m_SymDefNamesCache;
 
     /**
      * Cache storing symbol names (default alternate) to symdef IDs
      */
-    std::map<wxString, SYMDEF_ID> m_DefaultSymDefNamesCache;
+    std::map<wxString, SYMDEF_ID>                          m_DefaultSymDefNamesCache;
 
     /**
      * Cadstar->KiCad Lib Symbols loaded so far. Note that in CADSTAR each symbol represents just a
@@ -156,9 +156,9 @@ private:
      */
     std::vector<std::unique_ptr<LIB_SYMBOL>> m_ownedSymbols;
 
-    std::vector<LIB_SYMBOL*> m_loadedSymbols; ///< Loaded symbols so far
-    std::map<PART_GATE_ID, SYMDEF_ID> m_partSymbolsMap; ///< Map holding the symbols loaded so far
-                                                        ///  for a particular PART_ID and GATE_ID
+    std::vector<LIB_SYMBOL*>                 m_loadedSymbols;  ///< Loaded symbols so far
+    std::map<PART_GATE_ID, SYMDEF_ID>        m_partSymbolsMap; ///< Map holding the symbols loaded so far
+                                                               ///  for a particular PART_ID and GATE_ID
 
     void loadSheets();
     void loadHierarchicalSheetPins();
@@ -173,8 +173,7 @@ private:
 
     std::unique_ptr<LIB_SYMBOL> loadLibPart( const CADSTAR_PART_ENTRY& aPart );
 
-    void copySymbolItems( LIB_SYMBOL* aSourceSym, LIB_SYMBOL* aDestSym, int aDestUnit,
-                          bool aOverrideFields = true );
+    void copySymbolItems( LIB_SYMBOL* aSourceSym, LIB_SYMBOL* aDestSym, int aDestUnit, bool aOverrideFields = true );
 
     //Helper Functions for loading sheets
     void loadSheetAndChildSheets( const LAYER_ID& aCadstarSheetID, const VECTOR2I& aPosition,
@@ -194,16 +193,15 @@ private:
     void loadSymbolGateAndPartFields( const SYMDEF_ID& aSymdefID, const PART& aCadstarPart,
                                       const GATE_ID& aGateID, LIB_SYMBOL* aSymbol );
 
-    void setFootprintOnSymbol( LIB_SYMBOL*                  aKiCadSymbol,
-                               const wxString&              aFootprintName,
-                               const wxString&              aFootprintAlternate );
+    void setFootprintOnSymbol( LIB_SYMBOL* aKiCadSymbol, const wxString& aFootprintName,
+                               const wxString& aFootprintAlternate );
 
-    void loadLibrarySymbolShapeVertices( const std::vector<VERTEX>& aCadstarVertices,
-                                         const VECTOR2I& aSymbolOrigin, LIB_SYMBOL* aSymbol,
-                                         int aGateNumber, int aLineThickness, LINE_STYLE aLineStyle );
+    void loadLibrarySymbolShapeVertices( const std::vector<VERTEX>& aCadstarVertices, const VECTOR2I& aSymbolOrigin,
+                                         LIB_SYMBOL* aSymbol, int aGateNumber, int aLineThickness,
+                                         LINE_STYLE aLineStyle );
 
-    void applyToLibraryFieldAttribute( const ATTRIBUTE_LOCATION& aCadstarAttrLoc,
-                                       const VECTOR2I& aSymbolOrigin, SCH_FIELD* aKiCadField );
+    void applyToLibraryFieldAttribute( const ATTRIBUTE_LOCATION& aCadstarAttrLoc, const VECTOR2I& aSymbolOrigin,
+                                       SCH_FIELD* aKiCadField );
 
     //Helper Functions for loading symbols in schematic
     SCH_SYMBOL* loadSchematicSymbol( const SYMBOL& aCadstarSymbol, const LIB_SYMBOL& aKiCadPart,
@@ -299,28 +297,28 @@ private:
         if( aCadstarLength == UNDEFINED_VALUE )
             return schIUScale.MilsToIU( aDefaultInMils );
 
-        int mod = aCadstarLength % KiCadUnitDivider;
+        int mod = aCadstarLength % m_KiCadUnitDivider;
         int absmod = sign( mod ) * mod;
         int offset = 0;
 
         // Round half-way cases away from zero
-        if( absmod >= KiCadUnitDivider / 2 )
+        if( absmod >= m_KiCadUnitDivider / 2 )
             offset = sign( aCadstarLength );
 
-        return ( aCadstarLength / KiCadUnitDivider ) + offset;
+        return ( aCadstarLength / m_KiCadUnitDivider ) + offset;
     }
 
     int getKiCadOffset( long long aCadstarOffset )
     {
-        int mod = aCadstarOffset % KiCadUnitDivider;
+        int mod = aCadstarOffset % m_KiCadUnitDivider;
         int absmod = sign( mod ) * mod;
         int offset = 0;
 
         // Round half-way cases away from zero
-        if( absmod >= KiCadUnitDivider / 2 )
+        if( absmod >= m_KiCadUnitDivider / 2 )
             offset = sign( aCadstarOffset );
 
-        return ( aCadstarOffset / KiCadUnitDivider ) + offset;
+        return ( aCadstarOffset / m_KiCadUnitDivider ) + offset;
     }
 
     EDA_ANGLE getAngle( const long long& aCadstarAngle )
@@ -328,14 +326,10 @@ private:
         // CADSTAR v6 (which outputted Schematic Format Version 8) and earlier used 1/10 degree
         // as the unit for angles/orientations. It is assumed that CADSTAR version 7 (i.e. Schematic
         // Format Version 9 and later) is the version that introduced 1/1000 degree for angles.
-        if( Header.Format.Version > 8 )
-        {
+        if( m_Header.m_Format.m_Version > 8 )
             return EDA_ANGLE( (double) aCadstarAngle / 1000.0, DEGREES_T );
-        }
         else
-        {
             return EDA_ANGLE( (double) aCadstarAngle, TENTHS_OF_A_DEGREE_T );
-        }
     }
 
     long long getCadstarAngle( const EDA_ANGLE& aAngle )
@@ -343,14 +337,10 @@ private:
         // CADSTAR v6 (which outputted Schematic Format Version 8) and earlier used 1/10 degree
         // as the unit for angles/orientations. It is assumed that CADSTAR version 7 (i.e. Schematic
         // Format Version 9 and later) is the version that introduced 1/1000 degree for angles.
-        if( Header.Format.Version > 8 )
-        {
+        if( m_Header.m_Format.m_Version > 8 )
             return KiROUND( aAngle.AsDegrees() * 1000.0 );
-        }
         else
-        {
             return aAngle.AsTenthsOfADegree();
-        }
     }
 
     /**
@@ -360,9 +350,7 @@ private:
      */
     double getPolarRadius( const VECTOR2I& aPoint );
 
-
-    static SCH_FIELD* addNewFieldToSymbol( const wxString& aFieldName,
-                                           LIB_SYMBOL*     aKiCadSymbol );
+    static SCH_FIELD* addNewFieldToSymbol( const wxString& aFieldName, LIB_SYMBOL* aKiCadSymbol );
 
 }; // CADSTAR_SCH_ARCHIVE_LOADER
 

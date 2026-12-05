@@ -130,7 +130,7 @@ CADSTAR_SCH_ARCHIVE_LOADER::loadLibPart( const CADSTAR_PART_ENTRY& aPart )
         wxString  alternateName = sym.m_SymbolAlternateName.value_or( "" );
         SYMDEF_ID symbolID = getSymDefFromName( sym.m_SymbolName, alternateName );
 
-        if( !Library.SymbolDefinitions.count( symbolID ) )
+        if( !m_Library.m_SymbolDefinitions.count( symbolID ) )
         {
             m_reporter->Report( wxString::Format( _( "Unable to find symbol %s, referenced by part "
                                                      "%s. The part was not loaded." ),
@@ -362,7 +362,7 @@ void CADSTAR_SCH_ARCHIVE_LOADER::Load( SCHEMATIC* aSchematic, SCH_SHEET* aRootSh
         long numSteps = 11; // one step for each of below functions + one at the end of import
 
         // Step 4 is by far the longest - add granularity in reporting
-        numSteps += Parts.PartDefinitions.size();
+        numSteps += m_Parts.m_PartDefinitions.size();
 
         m_progressReporter->SetMaxProgress( numSteps );
     }
@@ -389,16 +389,16 @@ void CADSTAR_SCH_ARCHIVE_LOADER::Load( SCHEMATIC* aSchematic, SCH_SHEET* aRootSh
     loadDocumentationSymbols();
     checkPoint(); // Step 10
 
-    if( Schematic.VariantHierarchy.Variants.size() > 0 )
+    if( m_Schematic.m_VariantHierarchy.m_Variants.size() > 0 )
     {
         // TODO: implement variant importing
         m_reporter->Report( wxString::Format( _( "The CADSTAR design contains variants are not currently "
                                                  "supported.  Only the master variant ('%s') was loaded." ),
-                                              Schematic.VariantHierarchy.Variants.at( "V0" ).Name ),
+                                              m_Schematic.m_VariantHierarchy.m_Variants.at( "V0" ).m_Name ),
                             RPT_SEVERITY_WARNING );
     }
 
-    if( Schematic.Groups.size() > 0 )
+    if( m_Schematic.m_Groups.size() > 0 )
     {
         // TODO: implement group importing
         m_reporter->Report( _( "The CADSTAR design contains grouped items which are not currently supported.  "
@@ -406,7 +406,7 @@ void CADSTAR_SCH_ARCHIVE_LOADER::Load( SCHEMATIC* aSchematic, SCH_SHEET* aRootSh
                             RPT_SEVERITY_WARNING );
     }
 
-    if( Schematic.ReuseBlocks.size() > 0 )
+    if( m_Schematic.m_ReuseBlocks.size() > 0 )
     {
         // TODO: implement design block importing
         m_reporter->Report( _( "The CADSTAR design contains re-use blocks which are not curretly supported.  "
@@ -461,15 +461,15 @@ void CADSTAR_SCH_ARCHIVE_LOADER::Load( SCHEMATIC* aSchematic, SCH_SHEET* aRootSh
         // Find the screen grid of the original CADSTAR design
         int grid = UNDEFINED_VALUE;
 
-        if( Assignments.Grids.ScreenGrid.Param1 != UNDEFINED_VALUE )
-            grid = Assignments.Grids.ScreenGrid.Param1;
+        if( m_Assignments.m_Grids.m_ScreenGrid.m_Param1 != UNDEFINED_VALUE )
+            grid = m_Assignments.m_Grids.m_ScreenGrid.m_Param1;
 
-        if( Assignments.Grids.ScreenGrid.Param2 != UNDEFINED_VALUE )
+        if( m_Assignments.m_Grids.m_ScreenGrid.m_Param2 != UNDEFINED_VALUE )
         {
-            if( Assignments.Grids.ScreenGrid.Type == GRID_TYPE::FRACTIONALGRID )
-                grid = grid / Assignments.Grids.ScreenGrid.Param2;
-            else if( Assignments.Grids.ScreenGrid.Param2 > grid )
-                grid = Assignments.Grids.ScreenGrid.Param2;
+            if( m_Assignments.m_Grids.m_ScreenGrid.m_Type == GRID_TYPE::FRACTIONALGRID )
+                grid = grid / m_Assignments.m_Grids.m_ScreenGrid.m_Param2;
+            else if( m_Assignments.m_Grids.m_ScreenGrid.m_Param2 > grid )
+                grid = m_Assignments.m_Grids.m_ScreenGrid.m_Param2;
         }
 
         grid = getKiCadLength( grid, 50.0 );
@@ -540,11 +540,11 @@ void CADSTAR_SCH_ARCHIVE_LOADER::Load( SCHEMATIC* aSchematic, SCH_SHEET* aRootSh
 
 void CADSTAR_SCH_ARCHIVE_LOADER::checkDesignLimits()
 {
-    LONGPOINT designLimit = Assignments.Settings.DesignLimit;
+    LONGPOINT designLimit = m_Assignments.m_Settings.m_DesignLimit;
 
     //Note: can't use getKiCadPoint() due VECTOR2I being int - need long long to make the check
-    long long designSizeXkicad = (long long) designLimit.x / KiCadUnitDivider;
-    long long designSizeYkicad = (long long) designLimit.y / KiCadUnitDivider;
+    long long designSizeXkicad = (long long) designLimit.x / m_KiCadUnitDivider;
+    long long designSizeYkicad = (long long) designLimit.y / m_KiCadUnitDivider;
 
     // Max size limited by the positive dimension of VECTOR2I (which is an int)
     constexpr long long maxDesignSizekicad = std::numeric_limits<int>::max();
@@ -596,7 +596,7 @@ void CADSTAR_SCH_ARCHIVE_LOADER::loadSheets()
     {
         LAYER_ID rootSheetID = orphanSheets.at( 0 );
 
-        wxFileName loadedFilePath = wxFileName( Filename );
+        wxFileName loadedFilePath = wxFileName( m_Filename );
 
         std::string filename = wxString::Format( "%s_%02d", loadedFilePath.GetName(),
                                                  getSheetNumber( rootSheetID ) )
@@ -610,7 +610,7 @@ void CADSTAR_SCH_ARCHIVE_LOADER::loadSheets()
         m_sheetMap.insert( { rootSheetID, m_rootSheet } );
         loadChildSheets( rootSheetID, rootPath );
     }
-    else if( Header.Format.Type == "SYMBOL" )
+    else if( m_Header.m_Format.m_Type == "SYMBOL" )
     {
         THROW_IO_ERROR( _( "The selected file is a CADSTAR symbol library. It does not contain a "
                            "schematic design so cannot be imported/opened in this way." ) );
@@ -624,15 +624,15 @@ void CADSTAR_SCH_ARCHIVE_LOADER::loadSheets()
 
 void CADSTAR_SCH_ARCHIVE_LOADER::loadHierarchicalSheetPins()
 {
-    for( std::pair<BLOCK_ID, BLOCK> blockPair : Schematic.Blocks )
+    for( std::pair<BLOCK_ID, BLOCK> blockPair : m_Schematic.m_Blocks )
     {
         BLOCK&   block   = blockPair.second;
         LAYER_ID sheetID = "";
 
-        if( block.Type == BLOCK::TYPE::PARENT )
-            sheetID = block.LayerID;
-        else if( block.Type == BLOCK::TYPE::CHILD )
-            sheetID = block.AssocLayerID;
+        if( block.m_Type == BLOCK::TYPE::PARENT )
+            sheetID = block.m_LayerID;
+        else if( block.m_Type == BLOCK::TYPE::CHILD )
+            sheetID = block.m_AssocLayerID;
         else
             continue;
 
@@ -640,29 +640,29 @@ void CADSTAR_SCH_ARCHIVE_LOADER::loadHierarchicalSheetPins()
         {
             SCH_SHEET* sheet = m_sheetMap.at( sheetID );
 
-            for( std::pair<TERMINAL_ID, TERMINAL> termPair : block.Terminals )
+            for( std::pair<TERMINAL_ID, TERMINAL> termPair : block.m_Terminals )
             {
                 TERMINAL term = termPair.second;
                 wxString name = "YOU SHOULDN'T SEE THIS TEXT. THIS IS A BUG.";
 
                 SCH_HIERLABEL* sheetPin = nullptr;
 
-                if( block.Type == BLOCK::TYPE::PARENT )
+                if( block.m_Type == BLOCK::TYPE::PARENT )
                     sheetPin = new SCH_HIERLABEL();
-                else if( block.Type == BLOCK::TYPE::CHILD )
+                else if( block.m_Type == BLOCK::TYPE::CHILD )
                     sheetPin = new SCH_SHEET_PIN( sheet );
 
                 sheetPin->SetText( name );
                 sheetPin->SetShape( LABEL_FLAG_SHAPE::L_UNSPECIFIED );
-                sheetPin->SetSpinStyle( getSpinStyle( term.OrientAngle, false ) );
-                sheetPin->SetPosition( getKiCadPoint( term.Position ) );
+                sheetPin->SetSpinStyle( getSpinStyle( term.m_OrientAngle, false ) );
+                sheetPin->SetPosition( getKiCadPoint( term.m_Position ) );
 
                 if( sheetPin->Type() == SCH_SHEET_PIN_T )
                     sheet->AddPin( (SCH_SHEET_PIN*) sheetPin );
                 else
                     sheet->GetScreen()->Append( sheetPin );
 
-                BLOCK_PIN_ID blockPinID = std::make_pair( block.ID, term.ID );
+                BLOCK_PIN_ID blockPinID = std::make_pair( block.m_ID, term.m_ID );
                 m_sheetPinMap.insert( { blockPinID, sheetPin } );
             }
         }
@@ -672,22 +672,22 @@ void CADSTAR_SCH_ARCHIVE_LOADER::loadHierarchicalSheetPins()
 
 void CADSTAR_SCH_ARCHIVE_LOADER::loadPartsLibrary()
 {
-    for( std::pair<PART_ID, PART> partPair : Parts.PartDefinitions )
+    for( std::pair<PART_ID, PART> partPair : m_Parts.m_PartDefinitions )
     {
         PART_ID partID = partPair.first;
         PART    part = partPair.second;
 
-        wxString                    escapedPartName = EscapeString( part.Name, CTX_LIBID );
+        wxString                    escapedPartName = EscapeString( part.m_Name, CTX_LIBID );
         std::unique_ptr<LIB_SYMBOL> kiSym = std::make_unique<LIB_SYMBOL>( escapedPartName );
 
-        kiSym->SetUnitCount( part.Definition.GateSymbols.size(), true );
+        kiSym->SetUnitCount( part.m_Definition.m_GateSymbols.size(), true );
         bool ok = true;
 
-        for( std::pair<GATE_ID, PART::DEFINITION::GATE> gatePair : part.Definition.GateSymbols )
+        for( std::pair<GATE_ID, PART::DEFINITION::GATE> gatePair : part.m_Definition.m_GateSymbols )
         {
             GATE_ID                gateID   = gatePair.first;
             PART::DEFINITION::GATE gate     = gatePair.second;
-            SYMDEF_ID              symbolID = getSymDefFromName( gate.Name, gate.Alternate );
+            SYMDEF_ID              symbolID = getSymDefFromName( gate.m_Name, gate.m_Alternate );
 
             if( symbolID.IsEmpty() )
             {
@@ -695,9 +695,9 @@ void CADSTAR_SCH_ARCHIVE_LOADER::loadPartsLibrary()
                                                          "'%s' (alternate '%s') which could not be "
                                                          "found in the symbol library. The part has "
                                                          "not been loaded into the KiCad library." ),
-                                                      part.Name,
-                                                      gate.Name,
-                                                      gate.Alternate ),
+                                                      part.m_Name,
+                                                      gate.m_Name,
+                                                      gate.m_Alternate ),
                                     RPT_SEVERITY_WARNING);
 
                 ok = false;
@@ -708,17 +708,17 @@ void CADSTAR_SCH_ARCHIVE_LOADER::loadPartsLibrary()
             loadSymbolGateAndPartFields( symbolID, part, gateID, kiSym.get() );
         }
 
-        bool saveInLibrary = ok && part.Definition.GateSymbols.size() != 0;
+        bool saveInLibrary = ok && part.m_Definition.m_GateSymbols.size() != 0;
 
         if( !saveInLibrary )
         {
-            if( part.Definition.GateSymbols.size() == 0 )
+            if( part.m_Definition.m_GateSymbols.size() == 0 )
             {
                 m_reporter->Report( wxString::Format( _( "Part definition '%s' has an incomplete "
                                                          "definition (no symbol definitions are "
                                                          "associated with it). The part has not "
                                                          "been loaded into the KiCad library." ),
-                                                      part.Name ),
+                                                      part.m_Name ),
                                     RPT_SEVERITY_WARNING );
             }
 
@@ -744,47 +744,47 @@ void CADSTAR_SCH_ARCHIVE_LOADER::loadPartsLibrary()
 
 void CADSTAR_SCH_ARCHIVE_LOADER::loadSchematicSymbolInstances()
 {
-    for( std::pair<SYMBOL_ID, SYMBOL> symPair : Schematic.Symbols )
+    for( std::pair<SYMBOL_ID, SYMBOL> symPair : m_Schematic.m_Symbols )
     {
         SYMBOL sym = symPair.second;
 
-        if( !sym.VariantID.empty() && sym.VariantParentSymbolID != sym.ID )
+        if( !sym.m_VariantID.empty() && sym.m_VariantParentSymbolID != sym.m_ID )
             continue; // Only load master Variant
 
-        if( sym.IsComponent )
+        if( sym.m_IsComponent )
         {
-            if( m_partMap.find( sym.PartRef.RefID ) == m_partMap.end() )
+            if( m_partMap.find( sym.m_PartRef.m_RefID ) == m_partMap.end() )
             {
                 m_reporter->Report( wxString::Format( _( "Symbol '%s' references part '%s' which could not be "
                                                          "found in the library. The symbol was not loaded." ),
-                                                      sym.ComponentRef.Designator,
-                                                      sym.PartRef.RefID ),
+                                                      sym.m_ComponentRef.m_Designator,
+                                                      sym.m_PartRef.m_RefID ),
                                     RPT_SEVERITY_ERROR );
 
                 continue;
             }
 
-            if( sym.GateID.IsEmpty() )
-                sym.GateID = wxT( "A" ); // Assume Gate "A" if unspecified
+            if( sym.m_GateID.IsEmpty() )
+                sym.m_GateID = wxT( "A" ); // Assume Gate "A" if unspecified
 
-            PART_GATE_ID partSymbolID = { sym.PartRef.RefID, sym.GateID };
-            LIB_SYMBOL*                 kiSym = m_partMap.at( sym.PartRef.RefID );
+            PART_GATE_ID partSymbolID = { sym.m_PartRef.m_RefID, sym.m_GateID };
+            LIB_SYMBOL*                 kiSym = m_partMap.at( sym.m_PartRef.m_RefID );
             std::unique_ptr<LIB_SYMBOL> kiSymCopy;
 
             // The symbol definition in the part either does not exist for this gate number
             // or is different to the symbol instance. We need to reload the gate for this
             // symbol
             if( m_partSymbolsMap.find( partSymbolID ) == m_partSymbolsMap.end()
-                || m_partSymbolsMap.at( partSymbolID ) != sym.SymdefID )
+                || m_partSymbolsMap.at( partSymbolID ) != sym.m_SymdefID )
             {
                 kiSymCopy = std::make_unique<LIB_SYMBOL>( *kiSym );
                 kiSym = kiSymCopy.get();
-                const PART& part = Parts.PartDefinitions.at( sym.PartRef.RefID );
-                loadSymbolGateAndPartFields( sym.SymdefID, part, sym.GateID, kiSym );
+                const PART& part = m_Parts.m_PartDefinitions.at( sym.m_PartRef.m_RefID );
+                loadSymbolGateAndPartFields( sym.m_SymdefID, part, sym.m_GateID, kiSym );
             }
 
-            std::unique_ptr<LIB_SYMBOL> scaledPart( getScaledLibPart( kiSym, sym.ScaleRatioNumerator,
-                                                                      sym.ScaleRatioDenominator ) );
+            std::unique_ptr<LIB_SYMBOL> scaledPart( getScaledLibPart( kiSym, sym.m_ScaleRatioNumerator,
+                                                                      sym.m_ScaleRatioDenominator ) );
 
             EDA_ANGLE   symOrient = ANGLE_0;
             SCH_SYMBOL* symbol = loadSchematicSymbol( sym, *scaledPart, symOrient );
@@ -794,15 +794,15 @@ void CADSTAR_SCH_ARCHIVE_LOADER::loadSchematicSymbolInstances()
 
             SCH_FIELD* refField = symbol->GetField( FIELD_T::REFERENCE );
 
-            sym.ComponentRef.Designator.Replace( wxT( "\n" ), wxT( "\\n" ) );
-            sym.ComponentRef.Designator.Replace( wxT( "\r" ), wxT( "\\r" ) );
-            sym.ComponentRef.Designator.Replace( wxT( "\t" ), wxT( "\\t" ) );
-            sym.ComponentRef.Designator.Replace( wxT( " " ), wxT( "_" ) );
+            sym.m_ComponentRef.m_Designator.Replace( wxT( "\n" ), wxT( "\\n" ) );
+            sym.m_ComponentRef.m_Designator.Replace( wxT( "\r" ), wxT( "\\r" ) );
+            sym.m_ComponentRef.m_Designator.Replace( wxT( "\t" ), wxT( "\\t" ) );
+            sym.m_ComponentRef.m_Designator.Replace( wxT( " " ), wxT( "_" ) );
 
-            refField->SetText( sym.ComponentRef.Designator );
-            loadSymbolFieldAttribute( sym.ComponentRef.AttrLoc, symOrient, sym.Mirror, refField );
+            refField->SetText( sym.m_ComponentRef.m_Designator );
+            loadSymbolFieldAttribute( sym.m_ComponentRef.m_AttrLoc, symOrient, sym.m_Mirror, refField );
 
-            if( sym.HasPartRef )
+            if( sym.m_HasPartRef )
             {
                 SCH_FIELD* partField = symbol->GetField( PartNameFieldName );
 
@@ -811,24 +811,24 @@ void CADSTAR_SCH_ARCHIVE_LOADER::loadSchematicSymbolInstances()
 
                 wxASSERT( partField->GetName() == PartNameFieldName );
 
-                wxString partname = getPart( sym.PartRef.RefID ).Name;
+                wxString partname = getPart( sym.m_PartRef.m_RefID ).m_Name;
                 partname.Replace( wxT( "\n" ), wxT( "\\n" ) );
                 partname.Replace( wxT( "\r" ), wxT( "\\r" ) );
                 partname.Replace( wxT( "\t" ), wxT( "\\t" ) );
                 partField->SetText( partname );
 
-                loadSymbolFieldAttribute( sym.PartRef.AttrLoc, symOrient, sym.Mirror, partField );
+                loadSymbolFieldAttribute( sym.m_PartRef.m_AttrLoc, symOrient, sym.m_Mirror, partField );
 
-                partField->SetVisible( SymbolPartNameColor.IsVisible );
+                partField->SetVisible( m_SymbolPartNameColor.m_IsVisible );
             }
 
-            for( auto& attr : sym.AttributeValues )
+            for( auto& attr : sym.m_AttributeValues )
             {
                 ATTRIBUTE_VALUE attrVal = attr.second;
 
-                if( attrVal.HasLocation )
+                if( attrVal.m_HasLocation )
                 {
-                    wxString attrName = getAttributeName( attrVal.AttributeID );
+                    wxString attrName = getAttributeName( attrVal.m_AttributeID );
                     SCH_FIELD* attrField = symbol->GetField( attrName );
 
                     if( !attrField )
@@ -836,49 +836,48 @@ void CADSTAR_SCH_ARCHIVE_LOADER::loadSchematicSymbolInstances()
 
                     wxASSERT( attrField->GetName() == attrName );
 
-                    attrVal.Value.Replace( wxT( "\n" ), wxT( "\\n" ) );
-                    attrVal.Value.Replace( wxT( "\r" ), wxT( "\\r" ) );
-                    attrVal.Value.Replace( wxT( "\t" ), wxT( "\\t" ) );
-                    attrField->SetText( attrVal.Value );
+                    attrVal.m_Value.Replace( wxT( "\n" ), wxT( "\\n" ) );
+                    attrVal.m_Value.Replace( wxT( "\r" ), wxT( "\\r" ) );
+                    attrVal.m_Value.Replace( wxT( "\t" ), wxT( "\\t" ) );
+                    attrField->SetText( attrVal.m_Value );
 
-                    loadSymbolFieldAttribute( attrVal.AttributeLocation, symOrient, sym.Mirror,
-                                              attrField );
-                    attrField->SetVisible( isAttributeVisible( attrVal.AttributeID ) );
+                    loadSymbolFieldAttribute( attrVal.m_AttributeLocation, symOrient, sym.m_Mirror, attrField );
+                    attrField->SetVisible( isAttributeVisible( attrVal.m_AttributeID ) );
                 }
             }
         }
-        else if( sym.IsSymbolVariant )
+        else if( sym.m_IsSymbolVariant )
         {
-            if( Library.SymbolDefinitions.find( sym.SymdefID ) == Library.SymbolDefinitions.end() )
+            if( m_Library.m_SymbolDefinitions.find( sym.m_SymdefID ) == m_Library.m_SymbolDefinitions.end() )
             {
                 THROW_IO_ERRORF( _( "Symbol ID '%s' references library symbol '%s' which could not be found "
                                     "in the library. Did you export all items of the design?" ),
-                                 sym.ID,
-                                 sym.PartRef.RefID );
+                                 sym.m_ID,
+                                 sym.m_PartRef.m_RefID );
             }
 
-            SYMDEF_SCM libSymDef = Library.SymbolDefinitions.at( sym.SymdefID );
+            SYMDEF_SCM libSymDef = m_Library.m_SymbolDefinitions.at( sym.m_SymdefID );
 
-            if( libSymDef.Terminals.size() != 1 )
+            if( libSymDef.m_Terminals.size() != 1 )
             {
                 THROW_IO_ERRORF( _( "Symbol ID '%s' is a signal reference or global signal but it has too "
                                     "many pins. The expected number of pins is 1 but %d were found." ),
-                                 sym.ID,
-                                 libSymDef.Terminals.size() );
+                                 sym.m_ID,
+                                 libSymDef.m_Terminals.size() );
             }
 
-            if( sym.SymbolVariant.Type == SYMBOLVARIANT::TYPE::GLOBALSIGNAL )
+            if( sym.m_SymbolVariant.m_Type == SYMBOLVARIANT::TYPE::GLOBALSIGNAL )
             {
-                SYMDEF_ID symID  = sym.SymdefID;
+                SYMDEF_ID symID  = sym.m_SymdefID;
                 LIB_SYMBOL* kiPart = nullptr;
 
                 // In CADSTAR "GlobalSignal" is a special type of symbol which defines
                 // a Power Symbol. The "Alternate" name defines the default net name of
                 // the power symbol but this can be overridden in the design itself.
-                wxString libraryNetName = Library.SymbolDefinitions.at( symID ).Alternate;
+                wxString libraryNetName = m_Library.m_SymbolDefinitions.at( symID ).m_Alternate;
 
                 // Name of the net that the symbol instance in CADSTAR refers to:
-                wxString symbolInstanceNetName = sym.SymbolVariant.Reference;
+                wxString symbolInstanceNetName = sym.m_SymbolVariant.m_Reference;
                 symbolInstanceNetName = EscapeString( symbolInstanceNetName, CTX_LIBID );
 
                 // Name of the symbol we will use for saving the part in KiCad
@@ -917,13 +916,13 @@ void CADSTAR_SCH_ARCHIVE_LOADER::loadSchematicSymbolInstances()
                     pins.at( 0 )->SetType( ELECTRICAL_PINTYPE::PT_POWER_IN );
                     pins.at( 0 )->SetName( symbolInstanceNetName );
 
-                    if( libSymDef.TextLocations.find( SIGNALNAME_ORIGIN_ATTRID )
-                        != libSymDef.TextLocations.end() )
+                    if( libSymDef.m_TextLocations.find( SIGNALNAME_ORIGIN_ATTRID )
+                        != libSymDef.m_TextLocations.end() )
                     {
                         TEXT_LOCATION& txtLoc =
-                                libSymDef.TextLocations.at( SIGNALNAME_ORIGIN_ATTRID );
+                                libSymDef.m_TextLocations.at( SIGNALNAME_ORIGIN_ATTRID );
 
-                        VECTOR2I valPos = getKiCadLibraryPoint( txtLoc.Position, libSymDef.Origin );
+                        VECTOR2I valPos = getKiCadLibraryPoint( txtLoc.m_Position, libSymDef.m_Origin );
 
                         kiPart->GetValueField().SetPosition( valPos );
                         kiPart->GetValueField().SetVisible( true );
@@ -944,58 +943,58 @@ void CADSTAR_SCH_ARCHIVE_LOADER::loadSchematicSymbolInstances()
                     wxASSERT( kiPart->GetValueField().GetText() == symbolInstanceNetName );
                 }
 
-                std::unique_ptr<LIB_SYMBOL> scaledPart( getScaledLibPart( kiPart, sym.ScaleRatioNumerator,
-                                                                          sym.ScaleRatioDenominator ) );
+                std::unique_ptr<LIB_SYMBOL> scaledPart( getScaledLibPart( kiPart, sym.m_ScaleRatioNumerator,
+                                                                          sym.m_ScaleRatioDenominator ) );
 
                 EDA_ANGLE returnedOrient = ANGLE_0;
 
                 if( SCH_SYMBOL* symbol = loadSchematicSymbol( sym, *scaledPart, returnedOrient ) )
-                    m_powerSymMap.insert( { sym.ID, symbol } );
+                    m_powerSymMap.insert( { sym.m_ID, symbol } );
             }
-            else if( sym.SymbolVariant.Type == SYMBOLVARIANT::TYPE::SIGNALREF )
+            else if( sym.m_SymbolVariant.m_Type == SYMBOLVARIANT::TYPE::SIGNALREF )
             {
                 // There should only be one pin and we'll use that to set the position
-                TERMINAL& symbolTerminal = libSymDef.Terminals.begin()->second;
-                VECTOR2I  terminalPosOffset = symbolTerminal.Position - libSymDef.Origin;
-                EDA_ANGLE rotate = getAngle( sym.OrientAngle );
+                TERMINAL& symbolTerminal = libSymDef.m_Terminals.begin()->second;
+                VECTOR2I  terminalPosOffset = symbolTerminal.m_Position - libSymDef.m_Origin;
+                EDA_ANGLE rotate = getAngle( sym.m_OrientAngle );
 
-                if( sym.Mirror )
+                if( sym.m_Mirror )
                     rotate += ANGLE_180;
 
                 RotatePoint( terminalPosOffset, -rotate );
 
                 SCH_GLOBALLABEL* netLabel = new SCH_GLOBALLABEL;
-                netLabel->SetPosition( getKiCadPoint( VECTOR2I( sym.Origin.x, sym.Origin.y ) + terminalPosOffset ) );
+                netLabel->SetPosition( getKiCadPoint( VECTOR2I( sym.m_Origin.x, sym.m_Origin.y ) + terminalPosOffset ) );
                 netLabel->SetText( "***UNKNOWN NET****" ); // This should be later updated when we load the netlist
                 netLabel->SetTextSize( VECTOR2I( schIUScale.MilsToIU( 50 ), schIUScale.MilsToIU( 50 ) ) );
 
-                SYMDEF_SCM symbolDef = Library.SymbolDefinitions.at( sym.SymdefID );
+                SYMDEF_SCM symbolDef = m_Library.m_SymbolDefinitions.at( sym.m_SymdefID );
 
-                if( symbolDef.TextLocations.count( LINK_ORIGIN_ATTRID ) )
+                if( symbolDef.m_TextLocations.count( LINK_ORIGIN_ATTRID ) )
                 {
-                    TEXT_LOCATION linkOrigin = symbolDef.TextLocations.at( LINK_ORIGIN_ATTRID );
-                    applyTextSettings( netLabel, linkOrigin.TextCodeID, linkOrigin.Alignment,
-                                       linkOrigin.Justification );
+                    TEXT_LOCATION linkOrigin = symbolDef.m_TextLocations.at( LINK_ORIGIN_ATTRID );
+                    applyTextSettings( netLabel, linkOrigin.m_TextCodeID, linkOrigin.m_Alignment,
+                                       linkOrigin.m_Justification );
                 }
 
-                netLabel->SetSpinStyle( getSpinStyle( sym.OrientAngle, sym.Mirror ) );
+                netLabel->SetSpinStyle( getSpinStyle( sym.m_OrientAngle, sym.m_Mirror ) );
 
-                if( libSymDef.Alternate.Lower().Contains( "in" ) )
+                if( libSymDef.m_Alternate.Lower().Contains( "in" ) )
                     netLabel->SetShape( LABEL_FLAG_SHAPE::L_INPUT );
-                else if( libSymDef.Alternate.Lower().Contains( "bi" ) )
+                else if( libSymDef.m_Alternate.Lower().Contains( "bi" ) )
                     netLabel->SetShape( LABEL_FLAG_SHAPE::L_BIDI );
-                else if( libSymDef.Alternate.Lower().Contains( "out" ) )
+                else if( libSymDef.m_Alternate.Lower().Contains( "out" ) )
                     netLabel->SetShape( LABEL_FLAG_SHAPE::L_OUTPUT );
                 else
                     netLabel->SetShape( LABEL_FLAG_SHAPE::L_UNSPECIFIED );
 
-                SCH_SCREEN* screen = m_sheetMap.at( sym.LayerID )->GetScreen();
+                SCH_SCREEN* screen = m_sheetMap.at( sym.m_LayerID )->GetScreen();
 
                 // autoplace intersheet refs
                 netLabel->AutoplaceFields( screen, AUTOPLACE_AUTO );
 
                 screen->Append( netLabel );
-                m_globalLabelsMap.insert( { sym.ID, netLabel } );
+                m_globalLabelsMap.insert( { sym.m_ID, netLabel } );
             }
             else
             {
@@ -1006,25 +1005,25 @@ void CADSTAR_SCH_ARCHIVE_LOADER::loadSchematicSymbolInstances()
         {
             m_reporter->Report( wxString::Format( _( "Symbol ID '%s' is of an unknown type. It is neither a "
                                                      "symbol or a net power / symbol. The symbol was not loaded." ),
-                                                  sym.ID ),
+                                                  sym.m_ID ),
                                 RPT_SEVERITY_ERROR );
         }
 
-        if( sym.ScaleRatioDenominator != 1 || sym.ScaleRatioNumerator != 1 )
+        if( sym.m_ScaleRatioDenominator != 1 || sym.m_ScaleRatioNumerator != 1 )
         {
-            wxString symbolName = sym.ComponentRef.Designator;
+            wxString symbolName = sym.m_ComponentRef.m_Designator;
 
             if( symbolName.empty() )
-                symbolName = wxString::Format( "ID: %s", sym.ID );
+                symbolName = wxString::Format( "ID: %s", sym.m_ID );
             else
-                symbolName += sym.GateID;
+                symbolName += sym.m_GateID;
 
             m_reporter->Report( wxString::Format( _( "Symbol '%s' is scaled in the original CADSTAR schematic "
                                                      "but this is not supported in KiCad. When the symbol is "
                                                      "reloaded from the library, it will revert to the original "
                                                      "1:1 scale." ),
                                                   symbolName,
-                                                  sym.PartRef.RefID ),
+                                                  sym.m_PartRef.m_RefID ),
                                 RPT_SEVERITY_ERROR );
         }
     }
@@ -1033,24 +1032,24 @@ void CADSTAR_SCH_ARCHIVE_LOADER::loadSchematicSymbolInstances()
 
 void CADSTAR_SCH_ARCHIVE_LOADER::loadBusses()
 {
-    for( std::pair<BUS_ID, BUS> busPair : Schematic.Buses )
+    for( std::pair<BUS_ID, BUS> busPair : m_Schematic.m_Buses )
     {
         BUS    bus     = busPair.second;
         bool   firstPt = true;
         VERTEX last;
 
-        if( bus.LayerID != wxT( "NO_SHEET" ) )
+        if( bus.m_LayerID != wxT( "NO_SHEET" ) )
         {
-            SCH_SCREEN*                screen     = m_sheetMap.at( bus.LayerID )->GetScreen();
+            SCH_SCREEN*                screen     = m_sheetMap.at( bus.m_LayerID )->GetScreen();
             std::shared_ptr<BUS_ALIAS> kiBusAlias = std::make_shared<BUS_ALIAS>();
 
-            kiBusAlias->SetName( bus.Name );
+            kiBusAlias->SetName( bus.m_Name );
             screen->AddBusAlias( kiBusAlias );
-            m_busesMap.insert( { bus.ID, kiBusAlias } );
+            m_busesMap.insert( { bus.m_ID, kiBusAlias } );
 
             SCH_LABEL* label = new SCH_LABEL();
 
-            wxString busname = HandleTextOverbar( bus.Name );
+            wxString busname = HandleTextOverbar( bus.m_Name );
 
             label->SetText( wxT( "{" ) + busname + wxT( "}" ) );
             label->SetVisible( true );
@@ -1058,20 +1057,20 @@ void CADSTAR_SCH_ARCHIVE_LOADER::loadBusses()
 
             SHAPE_LINE_CHAIN busLineChain; // to compute nearest segment to bus label
 
-            for( const VERTEX& cur : bus.Shape.Vertices )
+            for( const VERTEX& cur : bus.m_Shape.m_Vertices )
             {
-                busLineChain.Append( getKiCadPoint( cur.End ) );
+                busLineChain.Append( getKiCadPoint( cur.m_End ) );
 
                 if( firstPt )
                 {
                     last    = cur;
                     firstPt = false;
 
-                    if( !bus.HasBusLabel )
+                    if( !bus.m_HasBusLabel )
                     {
                         // Add a bus label on the starting point if the original CADSTAR design
                         // does not have an explicit label
-                        label->SetPosition( getKiCadPoint( last.End ) );
+                        label->SetPosition( getKiCadPoint( last.m_End ) );
                     }
 
                     continue;
@@ -1080,25 +1079,25 @@ void CADSTAR_SCH_ARCHIVE_LOADER::loadBusses()
 
                 SCH_LINE* kiBus = new SCH_LINE();
 
-                kiBus->SetStartPoint( getKiCadPoint( last.End ) );
-                kiBus->SetEndPoint( getKiCadPoint( cur.End ) );
+                kiBus->SetStartPoint( getKiCadPoint( last.m_End ) );
+                kiBus->SetEndPoint( getKiCadPoint( cur.m_End ) );
                 kiBus->SetLayer( LAYER_BUS );
-                kiBus->SetLineWidth( getLineThickness( bus.LineCodeID ) );
+                kiBus->SetLineWidth( getLineThickness( bus.m_LineCodeID ) );
                 screen->Append( kiBus );
 
                 last = cur;
             }
 
-            if( bus.HasBusLabel )
+            if( bus.m_HasBusLabel )
             {
                 //lets find the closest point in the busline to the label
-                VECTOR2I busLabelLoc = getKiCadPoint( bus.BusLabel.Position );
+                VECTOR2I busLabelLoc = getKiCadPoint( bus.m_BusLabel.m_Position );
                 VECTOR2I nearestPt = busLineChain.NearestPoint( busLabelLoc );
 
                 label->SetPosition( nearestPt );
 
-                applyTextSettings( label, bus.BusLabel.TextCodeID, bus.BusLabel.Alignment,
-                                   bus.BusLabel.Justification );
+                applyTextSettings( label, bus.m_BusLabel.m_TextCodeID, bus.m_BusLabel.m_Alignment,
+                                   bus.m_BusLabel.m_Justification );
 
                 // Re-set bus name as it might have been "double-escaped" after applyTextSettings
                 label->SetText( wxT( "{" ) + busname + wxT( "}" ) );
@@ -1118,22 +1117,22 @@ void CADSTAR_SCH_ARCHIVE_LOADER::loadNets()
     std::map<NET_ID, int>                  netIds;
     std::set<std::pair<LAYER_ID, VECTOR2I>> terminalPoints;
 
-    for( const auto& [netID, net] : Schematic.Nets )
+    for( const auto& [netID, net] : m_Schematic.m_Nets )
     {
         const int netIndex = netIds.try_emplace( netID, static_cast<int>( netIds.size() ) + 1 ).first->second;
 
-        for( const auto& [termID, term] : net.Terminals )
+        for( const auto& [termID, term] : net.m_Terminals )
         {
-            auto  symIt = Schematic.Symbols.find( term.SymbolID );
+            auto  symIt = m_Schematic.m_Symbols.find( term.m_SymbolID );
             POINT pos = getLocationOfNetElement( net, termID );
 
-            if( symIt == Schematic.Symbols.end() || pos.x == UNDEFINED_VALUE )
+            if( symIt == m_Schematic.m_Symbols.end() || pos.x == UNDEFINED_VALUE )
                 continue;
 
             const VECTOR2I kiPos = getKiCadPoint( pos );
 
-            detours[symIt->second.LayerID].AddContact( kiPos, netIndex );
-            terminalPoints.emplace( symIt->second.LayerID, kiPos );
+            detours[symIt->second.m_LayerID].AddContact( kiPos, netIndex );
+            terminalPoints.emplace( symIt->second.m_LayerID, kiPos );
         }
     }
 
@@ -1161,8 +1160,8 @@ void CADSTAR_SCH_ARCHIVE_LOADER::loadNets()
             {
                 if( aNode.Contains( "BLKT" ) )
                 {
-                    NET_SCH::BLOCK_TERM blockTerm = aNet.BlockTerminals.at( aNode );
-                    BLOCK_PIN_ID        blockPinID = std::make_pair( blockTerm.BlockID, blockTerm.TerminalID );
+                    NET_SCH::BLOCK_TERM blockTerm = aNet.m_BlockTerminals.at( aNode );
+                    BLOCK_PIN_ID        blockPinID = std::make_pair( blockTerm.m_BlockID, blockTerm.m_TerminalID );
 
                     if( m_sheetPinMap.find( blockPinID ) != m_sheetPinMap.end() )
                         return m_sheetPinMap.at( blockPinID );
@@ -1182,42 +1181,42 @@ void CADSTAR_SCH_ARCHIVE_LOADER::loadNets()
 
     std::vector<PENDING_CONNECTION> pending;
 
-    for( std::pair<NET_ID, NET_SCH> netPair : Schematic.Nets )
+    for( std::pair<NET_ID, NET_SCH> netPair : m_Schematic.m_Nets )
     {
         const int                           netIndex = netIds.at( netPair.first );
         NET_SCH                             net     = netPair.second;
-        wxString                            netName = net.Name;
+        wxString                            netName = net.m_Name;
         std::map<NETELEMENT_ID, SCH_LABEL_BASE*> netlabels;
 
         if( netName.IsEmpty() )
-            netName = wxString::Format( "$%ld", net.SignalNum );
+            netName = wxString::Format( "$%ld", net.m_SignalNum );
 
         netName = HandleTextOverbar( netName );
 
         // A CADSTAR signal name is design-wide, so a label on a named net spanning sheets must be global
         std::set<LAYER_ID> netSheets;
 
-        for( const auto& [id, term] : net.Terminals )
+        for( const auto& [id, term] : net.m_Terminals )
         {
-            if( Schematic.Symbols.count( term.SymbolID ) )
-                netSheets.insert( Schematic.Symbols.at( term.SymbolID ).LayerID );
+            if( m_Schematic.m_Symbols.count( term.m_SymbolID ) )
+                netSheets.insert( m_Schematic.m_Symbols.at( term.m_SymbolID ).m_LayerID );
         }
 
-        for( const auto& [id, dangler] : net.Danglers )
-            netSheets.insert( dangler.LayerID );
+        for( const auto& [id, dangler] : net.m_Danglers )
+            netSheets.insert( dangler.m_LayerID );
 
-        for( const auto& [id, junc] : net.Junctions )
-            netSheets.insert( junc.LayerID );
+        for( const auto& [id, junc] : net.m_Junctions )
+            netSheets.insert( junc.m_LayerID );
 
-        for( const auto& [id, busTerm] : net.BusTerminals )
-            netSheets.insert( Schematic.Buses.at( busTerm.BusID ).LayerID );
+        for( const auto& [id, busTerm] : net.m_BusTerminals )
+            netSheets.insert( m_Schematic.m_Buses.at( busTerm.m_BusID ).m_LayerID );
 
-        for( const NET_SCH::CONNECTION_SCH& conn : net.Connections )
-            netSheets.insert( conn.LayerID );
+        for( const NET_SCH::CONNECTION_SCH& conn : net.m_Connections )
+            netSheets.insert( conn.m_LayerID );
 
         netSheets.erase( wxT( "NO_SHEET" ) );
 
-        const bool globalNetLabels = !net.Name.IsEmpty() && netSheets.size() > 1;
+        const bool globalNetLabels = !net.m_Name.IsEmpty() && netSheets.size() > 1;
 
         auto newNetLabel =
                 [&]() -> SCH_LABEL_BASE*
@@ -1232,64 +1231,64 @@ void CADSTAR_SCH_ARCHIVE_LOADER::loadNets()
                     return new SCH_LABEL();
                 };
 
-        for( std::pair<NETELEMENT_ID, NET_SCH::SYM_TERM> terminalPair : net.Terminals )
+        for( std::pair<NETELEMENT_ID, NET_SCH::SYM_TERM> terminalPair : net.m_Terminals )
         {
             NET_SCH::SYM_TERM netTerm = terminalPair.second;
 
-            if( m_powerSymMap.find( netTerm.SymbolID ) != m_powerSymMap.end() )
+            if( m_powerSymMap.find( netTerm.m_SymbolID ) != m_powerSymMap.end() )
             {
-                SCH_FIELD* val = m_powerSymMap.at( netTerm.SymbolID )->GetField( FIELD_T::VALUE );
+                SCH_FIELD* val = m_powerSymMap.at( netTerm.m_SymbolID )->GetField( FIELD_T::VALUE );
                 val->SetText( netName );
                 val->SetBold( false );
                 val->SetVisible( false );
 
-                if( netTerm.HasNetLabel )
+                if( netTerm.m_HasNetLabel )
                 {
                     val->SetVisible( true );
-                    val->SetPosition( getKiCadPoint( netTerm.NetLabel.Position ) );
+                    val->SetPosition( getKiCadPoint( netTerm.m_NetLabel.m_Position ) );
 
-                    applyTextSettings( val, netTerm.NetLabel.TextCodeID, netTerm.NetLabel.Alignment,
-                                       netTerm.NetLabel.Justification, netTerm.NetLabel.OrientAngle,
-                                       netTerm.NetLabel.Mirror  );
+                    applyTextSettings( val, netTerm.m_NetLabel.m_TextCodeID, netTerm.m_NetLabel.m_Alignment,
+                                       netTerm.m_NetLabel.m_Justification, netTerm.m_NetLabel.m_OrientAngle,
+                                       netTerm.m_NetLabel.m_Mirror  );
                 }
             }
-            else if( m_globalLabelsMap.find( netTerm.SymbolID ) != m_globalLabelsMap.end() )
+            else if( m_globalLabelsMap.find( netTerm.m_SymbolID ) != m_globalLabelsMap.end() )
             {
-                m_globalLabelsMap.at( netTerm.SymbolID )->SetText( netName );
+                m_globalLabelsMap.at( netTerm.m_SymbolID )->SetText( netName );
 
-                LAYER_ID sheet = Schematic.Symbols.at( netTerm.SymbolID ).LayerID;
+                LAYER_ID sheet = m_Schematic.m_Symbols.at( netTerm.m_SymbolID ).m_LayerID;
 
                 if( m_sheetMap.count( sheet ) )
                 {
                     SCH_SCREEN* screen = m_sheetMap.at( sheet )->GetScreen();
 
                     // autoplace intersheet refs again since we've changed the name
-                    m_globalLabelsMap.at( netTerm.SymbolID )->AutoplaceFields( screen, AUTOPLACE_AUTO );
+                    m_globalLabelsMap.at( netTerm.m_SymbolID )->AutoplaceFields( screen, AUTOPLACE_AUTO );
                 }
             }
-            else if( !net.Name.IsEmpty() && Schematic.Symbols.count( netTerm.SymbolID )
-                     && netTerm.HasNetLabel )
+            else if( !net.m_Name.IsEmpty() && m_Schematic.m_Symbols.count( netTerm.m_SymbolID )
+                     && netTerm.m_HasNetLabel )
             {
                 // This is a named net that connects to a schematic symbol pin - we need to put a label
                 SCH_LABEL_BASE* label = newNetLabel();
                 label->SetText( netName );
 
-                POINT pinLocation = getLocationOfNetElement( net, netTerm.ID );
+                POINT pinLocation = getLocationOfNetElement( net, netTerm.m_ID );
                 label->SetPosition( getKiCadPoint( pinLocation ) );
                 label->SetVisible( true );
 
-                applyTextSettings( label, netTerm.NetLabel.TextCodeID, netTerm.NetLabel.Alignment,
-                                   netTerm.NetLabel.Justification );
+                applyTextSettings( label, netTerm.m_NetLabel.m_TextCodeID, netTerm.m_NetLabel.m_Alignment,
+                                   netTerm.m_NetLabel.m_Justification );
 
-                netlabels.insert( { netTerm.ID, label } );
+                netlabels.insert( { netTerm.m_ID, label } );
 
-                LAYER_ID sheet = Schematic.Symbols.at( netTerm.SymbolID ).LayerID;
+                LAYER_ID sheet = m_Schematic.m_Symbols.at( netTerm.m_SymbolID ).m_LayerID;
                 m_sheetMap.at( sheet )->GetScreen()->Append( label );
             }
         }
 
         //Add net name to all hierarchical pins (block terminals in CADSTAR)
-        for( std::pair<NETELEMENT_ID, NET_SCH::BLOCK_TERM> blockPair : net.BlockTerminals )
+        for( std::pair<NETELEMENT_ID, NET_SCH::BLOCK_TERM> blockPair : net.m_BlockTerminals )
         {
             SCH_HIERLABEL* label = getHierarchicalLabel( net, blockPair.first );
 
@@ -1297,36 +1296,36 @@ void CADSTAR_SCH_ARCHIVE_LOADER::loadNets()
                 label->SetText( netName );
 
             // Terminals a connection ends on are registered after their position is fixed up below
-            const bool connected = std::any_of( net.Connections.begin(), net.Connections.end(),
+            const bool connected = std::any_of( net.m_Connections.begin(), net.m_Connections.end(),
                                                 [&]( const NET_SCH::CONNECTION_SCH& aConn )
                                                 {
-                                                    return aConn.LayerID != wxT( "NO_SHEET" )
-                                                           && ( aConn.StartNode == blockPair.first
-                                                                || aConn.EndNode == blockPair.first );
+                                                    return aConn.m_LayerID != wxT( "NO_SHEET" )
+                                                           && ( aConn.m_StartNode == blockPair.first
+                                                                || aConn.m_EndNode == blockPair.first );
                                                 } );
 
             if( label && !connected )
             {
-                detours[Schematic.Blocks.at( blockPair.second.BlockID ).LayerID].AddContact( label->GetPosition(),
-                                                                                              netIndex );
+                detours[m_Schematic.m_Blocks.at( blockPair.second.m_BlockID ).m_LayerID]
+                        .AddContact( label->GetPosition(), netIndex );
             }
         }
 
         // Load all bus entries and add net label if required
-        for( std::pair<NETELEMENT_ID, NET_SCH::BUS_TERM> busPair : net.BusTerminals )
+        for( std::pair<NETELEMENT_ID, NET_SCH::BUS_TERM> busPair : net.m_BusTerminals )
         {
             NET_SCH::BUS_TERM busTerm = busPair.second;
-            BUS               bus     = Schematic.Buses.at( busTerm.BusID );
+            BUS               bus     = m_Schematic.m_Buses.at( busTerm.m_BusID );
 
-            if( !alg::contains( m_busesMap.at( bus.ID )->Members(), netName ) )
-                m_busesMap.at( bus.ID )->AddMember( netName );
+            if( !alg::contains( m_busesMap.at( bus.m_ID )->Members(), netName ) )
+                m_busesMap.at( bus.m_ID )->AddMember( netName );
 
-            SCH_BUS_WIRE_ENTRY* busEntry = new SCH_BUS_WIRE_ENTRY( getKiCadPoint( busTerm.FirstPoint ), false );
+            SCH_BUS_WIRE_ENTRY* busEntry = new SCH_BUS_WIRE_ENTRY( getKiCadPoint( busTerm.m_FirstPoint ), false );
 
-            VECTOR2I size = getKiCadPoint( busTerm.SecondPoint ) - getKiCadPoint( busTerm.FirstPoint );
+            VECTOR2I size = getKiCadPoint( busTerm.m_SecondPoint ) - getKiCadPoint( busTerm.m_FirstPoint );
             busEntry->SetSize( VECTOR2I( size.x, size.y ) );
 
-            m_sheetMap.at( bus.LayerID )->GetScreen()->Append( busEntry );
+            m_sheetMap.at( bus.m_LayerID )->GetScreen()->Append( busEntry );
 
             // Always add a label at bus terminals to ensure connectivity.
             // If the original design does not have a label, just make it very small
@@ -1334,63 +1333,63 @@ void CADSTAR_SCH_ARCHIVE_LOADER::loadNets()
             // the original.
             SCH_LABEL_BASE* label = newNetLabel();
             label->SetText( netName );
-            label->SetPosition( getKiCadPoint( busTerm.SecondPoint ) );
+            label->SetPosition( getKiCadPoint( busTerm.m_SecondPoint ) );
             label->SetVisible( true );
 
-            if( busTerm.HasNetLabel )
+            if( busTerm.m_HasNetLabel )
             {
-                applyTextSettings( label, busTerm.NetLabel.TextCodeID, busTerm.NetLabel.Alignment,
-                                   busTerm.NetLabel.Justification );
+                applyTextSettings( label, busTerm.m_NetLabel.m_TextCodeID, busTerm.m_NetLabel.m_Alignment,
+                                   busTerm.m_NetLabel.m_Justification );
             }
             else
             {
                 label->SetTextSize( VECTOR2I( SMALL_LABEL_SIZE, SMALL_LABEL_SIZE ) );
             }
 
-            netlabels.insert( { busTerm.ID, label } );
-            detours[bus.LayerID].AddContact( label->GetPosition(), netIndex );
-            m_sheetMap.at( bus.LayerID )->GetScreen()->Append( label );
+            netlabels.insert( { busTerm.m_ID, label } );
+            detours[bus.m_LayerID].AddContact( label->GetPosition(), netIndex );
+            m_sheetMap.at( bus.m_LayerID )->GetScreen()->Append( label );
         }
 
-        for( std::pair<NETELEMENT_ID, NET_SCH::DANGLER> danglerPair : net.Danglers )
+        for( std::pair<NETELEMENT_ID, NET_SCH::DANGLER> danglerPair : net.m_Danglers )
         {
             NET_SCH::DANGLER dangler = danglerPair.second;
 
             SCH_LABEL_BASE* label = newNetLabel();
-            label->SetPosition( getKiCadPoint( dangler.Position ) );
+            label->SetPosition( getKiCadPoint( dangler.m_Position ) );
             label->SetVisible( true );
 
-            if( dangler.HasNetLabel )
+            if( dangler.m_HasNetLabel )
             {
-                applyTextSettings( label, dangler.NetLabel.TextCodeID, dangler.NetLabel.Alignment,
-                                   dangler.NetLabel.Justification );
+                applyTextSettings( label, dangler.m_NetLabel.m_TextCodeID, dangler.m_NetLabel.m_Alignment,
+                                   dangler.m_NetLabel.m_Justification );
             }
 
             label->SetText( netName ); // set text after applying settings to avoid double-escaping
-            netlabels.insert( { dangler.ID, label } );
-            detours[dangler.LayerID].AddContact( label->GetPosition(), netIndex );
+            netlabels.insert( { dangler.m_ID, label } );
+            detours[dangler.m_LayerID].AddContact( label->GetPosition(), netIndex );
 
-            m_sheetMap.at( dangler.LayerID )->GetScreen()->Append( label );
+            m_sheetMap.at( dangler.m_LayerID )->GetScreen()->Append( label );
         }
 
-        for( NET_SCH::CONNECTION_SCH conn : net.Connections )
+        for( NET_SCH::CONNECTION_SCH conn : net.m_Connections )
         {
-            if( conn.LayerID == wxT( "NO_SHEET" ) )
+            if( conn.m_LayerID == wxT( "NO_SHEET" ) )
                 continue; // No point loading virtual connections. KiCad handles that internally
 
-            POINT start = getLocationOfNetElement( net, conn.StartNode );
-            POINT end = getLocationOfNetElement( net, conn.EndNode );
+            POINT start = getLocationOfNetElement( net, conn.m_StartNode );
+            POINT end = getLocationOfNetElement( net, conn.m_EndNode );
 
             if( start.x == UNDEFINED_VALUE || end.x == UNDEFINED_VALUE )
                 continue;
 
             // Connections in CADSTAR are always implied between symbols even if the route
             // doesn't start and end exactly at the connection points
-            if( conn.Path.size() < 1 || conn.Path.front().End != start )
-                conn.Path.insert( conn.Path.begin(), VERTEX( VERTEX_TYPE::VT_POINT, start ) );
+            if( conn.m_Path.size() < 1 || conn.m_Path.front().m_End != start )
+                conn.m_Path.insert( conn.m_Path.begin(), VERTEX( VERTEX_TYPE::VT_POINT, start ) );
 
-            if( conn.Path.size() < 2 || conn.Path.back().End != end )
-                conn.Path.push_back( VERTEX( VERTEX_TYPE::VT_POINT, end ) );
+            if( conn.m_Path.size() < 2 || conn.m_Path.back().m_End != end )
+                conn.m_Path.push_back( VERTEX( VERTEX_TYPE::VT_POINT, end ) );
 
             SHAPE_LINE_CHAIN wireChain; // Create a temp. line chain representing the connection
 
@@ -1399,7 +1398,7 @@ void CADSTAR_SCH_ARCHIVE_LOADER::loadNets()
                 return getKiCadPoint( aPoint );
             };
 
-            for( const VERTEX& vertex : conn.Path )
+            for( const VERTEX& vertex : conn.m_Path )
                 vertex.AppendToChain( &wireChain, cadstarToKicadPoint, ARC_ACCURACY );
 
             // AUTO-FIX SHEET PINS
@@ -1408,8 +1407,8 @@ void CADSTAR_SCH_ARCHIVE_LOADER::loadNets()
             // CADSTAR it can be anywhere. Let's find the intersection of the wires with the sheet
             // and place the hierarchical
             std::vector<NETELEMENT_ID> nodes;
-            nodes.push_back( conn.StartNode );
-            nodes.push_back( conn.EndNode );
+            nodes.push_back( conn.m_StartNode );
+            nodes.push_back( conn.m_EndNode );
 
             for( const NETELEMENT_ID& node : nodes )
             {
@@ -1444,12 +1443,12 @@ void CADSTAR_SCH_ARCHIVE_LOADER::loadNets()
                             // The block terminal is outside the block shape in the original
                             // CADSTAR design. Since KiCad's Sheet Pin will already be constrained
                             // on the edge, we will simply join to it with a straight line.
-                            if( node == conn.StartNode )
+                            if( node == conn.m_StartNode )
                                 wireChain = wireChain.Reverse();
 
                             wireChain.Append( sheetPin->GetPosition() );
 
-                            if( node == conn.StartNode )
+                            if( node == conn.m_StartNode )
                                 wireChain = wireChain.Reverse();
                         }
                         else
@@ -1460,7 +1459,7 @@ void CADSTAR_SCH_ARCHIVE_LOADER::loadNets()
                             int      intsctIndx = wireChain.FindSegment( intsctPt );
                             wxASSERT_MSG( intsctIndx != -1, "Can't find intersecting segment" );
 
-                            if( node == conn.StartNode )
+                            if( node == conn.m_StartNode )
                                 wireChain.Replace( 0, intsctIndx, intsctPt );
                             else
                                 wireChain.Replace( intsctIndx + 1, /*end index*/ -1, intsctPt );
@@ -1472,51 +1471,51 @@ void CADSTAR_SCH_ARCHIVE_LOADER::loadNets()
             }
 
             for( int i = 1; i < wireChain.PointCount(); i++ )
-                detours[conn.LayerID].AddWire( SEG( wireChain.CPoint( i - 1 ), wireChain.CPoint( i ) ), netIndex );
+                detours[conn.m_LayerID].AddWire( SEG( wireChain.CPoint( i - 1 ), wireChain.CPoint( i ) ), netIndex );
 
             for( const NETELEMENT_ID& node : nodes )
             {
                 if( SCH_HIERLABEL* sheetPin = getHierarchicalLabel( net, node ) )
-                    detours[conn.LayerID].AddContact( sheetPin->GetPosition(), netIndex );
+                    detours[conn.m_LayerID].AddContact( sheetPin->GetPosition(), netIndex );
             }
 
             pending.push_back( { netPair.first, conn, wireChain, netlabels } );
         }
 
-        for( std::pair<NETELEMENT_ID, NET_SCH::JUNCTION_SCH> juncPair : net.Junctions )
+        for( std::pair<NETELEMENT_ID, NET_SCH::JUNCTION_SCH> juncPair : net.m_Junctions )
         {
             NET_SCH::JUNCTION_SCH junc = juncPair.second;
 
             SCH_JUNCTION* kiJunc = new SCH_JUNCTION();
 
-            kiJunc->SetPosition( getKiCadPoint( junc.Location ) );
-            detours[junc.LayerID].AddContact( kiJunc->GetPosition(), netIndex );
-            m_sheetMap.at( junc.LayerID )->GetScreen()->Append( kiJunc );
+            kiJunc->SetPosition( getKiCadPoint( junc.m_Location ) );
+            detours[junc.m_LayerID].AddContact( kiJunc->GetPosition(), netIndex );
+            m_sheetMap.at( junc.m_LayerID )->GetScreen()->Append( kiJunc );
 
-            if( junc.HasNetLabel )
+            if( junc.m_HasNetLabel )
             {
                 // In CADSTAR the label can be placed anywhere, but in KiCad it has to be placed
                 // in the same location as the junction for it to be connected to it.
                 SCH_LABEL_BASE* label = newNetLabel();
                 label->SetText( netName );
-                label->SetPosition( getKiCadPoint( junc.Location ) );
+                label->SetPosition( getKiCadPoint( junc.m_Location ) );
                 label->SetVisible( true );
 
-                EDA_ANGLE  labelAngle = getAngle( junc.NetLabel.OrientAngle );
+                EDA_ANGLE  labelAngle = getAngle( junc.m_NetLabel.m_OrientAngle );
                 SPIN_STYLE spin = getSpinStyle( labelAngle );
 
                 label->SetSpinStyle( spin );
 
-                m_sheetMap.at( junc.LayerID )->GetScreen()->Append( label );
+                m_sheetMap.at( junc.m_LayerID )->GetScreen()->Append( label );
             }
         }
     }
 
     for( PENDING_CONNECTION& pend : pending )
     {
-        const NET_SCH&                  net = Schematic.Nets.at( pend.NetID );
+        const NET_SCH&                  net = m_Schematic.m_Nets.at( pend.NetID );
         const NET_SCH::CONNECTION_SCH&  conn = pend.Conn;
-        SCH_IO_WIRE_DETOUR&             detour = detours[conn.LayerID];
+        SCH_IO_WIRE_DETOUR&             detour = detours[conn.m_LayerID];
         const int                       netIndex = netIds.at( pend.NetID );
         SHAPE_LINE_CHAIN                wireChain;
         bool                            detourFailed = false;
@@ -1586,7 +1585,7 @@ void CADSTAR_SCH_ARCHIVE_LOADER::loadNets()
                 secondPt = false;
 
                 EDA_ANGLE wireAngle( last - pt );
-                fixNetLabelsAndSheetPins( wireAngle, conn.StartNode );
+                fixNetLabelsAndSheetPins( wireAngle, conn.m_StartNode );
             }
 
             wire = new SCH_LINE();
@@ -1595,19 +1594,19 @@ void CADSTAR_SCH_ARCHIVE_LOADER::loadNets()
             wire->SetEndPoint( pt );
             wire->SetLayer( LAYER_WIRE );
 
-            if( !conn.ConnectionLineCode.IsEmpty() )
-                wire->SetLineWidth( getLineThickness( conn.ConnectionLineCode ) );
+            if( !conn.m_ConnectionLineCode.IsEmpty() )
+                wire->SetLineWidth( getLineThickness( conn.m_ConnectionLineCode ) );
 
             last = pt;
 
-            m_sheetMap.at( conn.LayerID )->GetScreen()->Append( wire );
+            m_sheetMap.at( conn.m_LayerID )->GetScreen()->Append( wire );
         }
 
         //Fix labels on the end wire
         if( wire )
         {
             EDA_ANGLE wireAngle( wire->GetEndPoint() - wire->GetStartPoint() );
-            fixNetLabelsAndSheetPins( wireAngle, conn.EndNode );
+            fixNetLabelsAndSheetPins( wireAngle, conn.m_EndNode );
         }
     }
 }
@@ -1615,23 +1614,23 @@ void CADSTAR_SCH_ARCHIVE_LOADER::loadNets()
 
 void CADSTAR_SCH_ARCHIVE_LOADER::loadFigures()
 {
-    for( std::pair<FIGURE_ID, FIGURE> figPair : Schematic.Figures )
+    for( std::pair<FIGURE_ID, FIGURE> figPair : m_Schematic.m_Figures )
     {
         FIGURE fig = figPair.second;
 
-        loadFigure( fig, fig.LayerID, LAYER_NOTES );
+        loadFigure( fig, fig.m_LayerID, LAYER_NOTES );
     }
 }
 
 
 void CADSTAR_SCH_ARCHIVE_LOADER::loadTexts()
 {
-    for( std::pair<TEXT_ID, TEXT> textPair : Schematic.Texts )
+    for( std::pair<TEXT_ID, TEXT> textPair : m_Schematic.m_Texts )
     {
         TEXT txt = textPair.second;
 
         SCH_TEXT* kiTxt = getKiCadSchText( txt );
-        loadItemOntoKiCadSheet( txt.LayerID, kiTxt );
+        loadItemOntoKiCadSheet( txt.m_LayerID, kiTxt );
     }
 }
 
@@ -1639,43 +1638,43 @@ void CADSTAR_SCH_ARCHIVE_LOADER::loadTexts()
 void CADSTAR_SCH_ARCHIVE_LOADER::loadDocumentationSymbols()
 {
     for( std::pair<DOCUMENTATION_SYMBOL_ID, DOCUMENTATION_SYMBOL> docSymPair :
-         Schematic.DocumentationSymbols )
+         m_Schematic.m_DocumentationSymbols )
     {
         DOCUMENTATION_SYMBOL docSym = docSymPair.second;
 
-        if( Library.SymbolDefinitions.find( docSym.SymdefID ) == Library.SymbolDefinitions.end() )
+        if( m_Library.m_SymbolDefinitions.find( docSym.m_SymdefID ) == m_Library.m_SymbolDefinitions.end() )
         {
             m_reporter->Report( wxString::Format( _( "Documentation Symbol '%s' refers to symbol definition "
                                                      "ID '%s' which does not exist in the library. The symbol "
                                                      "was not loaded." ),
-                                                  docSym.ID,
-                                                  docSym.SymdefID ),
+                                                  docSym.m_ID,
+                                                  docSym.m_SymdefID ),
                                 RPT_SEVERITY_ERROR );
             continue;
         }
 
-        SYMDEF_SCM docSymDef  = Library.SymbolDefinitions.at( docSym.SymdefID );
-        VECTOR2I   moveVector = getKiCadPoint( docSym.Origin ) - getKiCadPoint( docSymDef.Origin );
-        EDA_ANGLE  rotationAngle     = getAngle( docSym.OrientAngle );
-        double     scalingFactor     = (double) docSym.ScaleRatioNumerator
-                                        / (double) docSym.ScaleRatioDenominator;
-        VECTOR2I   centreOfTransform = getKiCadPoint( docSymDef.Origin );
-        bool       mirrorInvert      = docSym.Mirror;
+        SYMDEF_SCM docSymDef  = m_Library.m_SymbolDefinitions.at( docSym.m_SymdefID );
+        VECTOR2I   moveVector = getKiCadPoint( docSym.m_Origin ) - getKiCadPoint( docSymDef.m_Origin );
+        EDA_ANGLE  rotationAngle     = getAngle( docSym.m_OrientAngle );
+        double     scalingFactor     = (double) docSym.m_ScaleRatioNumerator
+                                        / (double) docSym.m_ScaleRatioDenominator;
+        VECTOR2I   centreOfTransform = getKiCadPoint( docSymDef.m_Origin );
+        bool       mirrorInvert      = docSym.m_Mirror;
 
-        for( std::pair<FIGURE_ID, FIGURE> figPair : docSymDef.Figures )
+        for( std::pair<FIGURE_ID, FIGURE> figPair : docSymDef.m_Figures )
         {
             FIGURE fig = figPair.second;
 
-            loadFigure( fig, docSym.LayerID, LAYER_NOTES, moveVector, rotationAngle, scalingFactor,
+            loadFigure( fig, docSym.m_LayerID, LAYER_NOTES, moveVector, rotationAngle, scalingFactor,
                         centreOfTransform, mirrorInvert );
         }
 
-        for( std::pair<TEXT_ID, TEXT> textPair : docSymDef.Texts )
+        for( std::pair<TEXT_ID, TEXT> textPair : docSymDef.m_Texts )
         {
             TEXT txt = textPair.second;
 
-            txt.Mirror = ( txt.Mirror ) ? !mirrorInvert : mirrorInvert;
-            txt.OrientAngle = docSym.OrientAngle - txt.OrientAngle;
+            txt.m_Mirror = ( txt.m_Mirror ) ? !mirrorInvert : mirrorInvert;
+            txt.m_OrientAngle = docSym.m_OrientAngle - txt.m_OrientAngle;
 
             SCH_TEXT* kiTxt = getKiCadSchText( txt );
 
@@ -1691,7 +1690,7 @@ void CADSTAR_SCH_ARCHIVE_LOADER::loadDocumentationSymbols()
             kiTxt->SetTextHeight( newTxtHeight );
             kiTxt->SetTextThickness( newTxtThickness );
 
-            loadItemOntoKiCadSheet( docSym.LayerID, kiTxt );
+            loadItemOntoKiCadSheet( docSym.m_LayerID, kiTxt );
         }
     }
 }
@@ -1726,15 +1725,15 @@ void CADSTAR_SCH_ARCHIVE_LOADER::loadTextVariables()
         std::map<wxString, wxString>& txtVars = pj->GetTextVars();
 
         // Most of the design text fields can be derived from other elements
-        if( Schematic.VariantHierarchy.Variants.size() > 0 )
+        if( m_Schematic.m_VariantHierarchy.m_Variants.size() > 0 )
         {
-            VARIANT loadedVar = Schematic.VariantHierarchy.Variants.begin()->second;
+            VARIANT loadedVar = m_Schematic.m_VariantHierarchy.m_Variants.begin()->second;
 
-            findAndReplaceTextField( TEXT_FIELD_NAME::VARIANT_NAME, loadedVar.Name );
-            findAndReplaceTextField( TEXT_FIELD_NAME::VARIANT_DESCRIPTION, loadedVar.Description );
+            findAndReplaceTextField( TEXT_FIELD_NAME::VARIANT_NAME, loadedVar.m_Name );
+            findAndReplaceTextField( TEXT_FIELD_NAME::VARIANT_DESCRIPTION, loadedVar.m_Description );
         }
 
-        findAndReplaceTextField( TEXT_FIELD_NAME::DESIGN_TITLE, Header.JobTitle );
+        findAndReplaceTextField( TEXT_FIELD_NAME::DESIGN_TITLE, m_Header.m_JobTitle );
 
         for( std::pair<TEXT_FIELD_NAME, wxString> txtvalue : m_context.TextFieldToValuesMap )
         {
@@ -1782,46 +1781,46 @@ SCH_FIELD* CADSTAR_SCH_ARCHIVE_LOADER::addNewFieldToSymbol( const wxString& aFie
 
 const LIB_SYMBOL* CADSTAR_SCH_ARCHIVE_LOADER::loadSymdef( const SYMDEF_ID& aSymdefID )
 {
-    wxCHECK( Library.SymbolDefinitions.find( aSymdefID ) != Library.SymbolDefinitions.end(), nullptr );
+    wxCHECK( m_Library.m_SymbolDefinitions.find( aSymdefID ) != m_Library.m_SymbolDefinitions.end(), nullptr );
 
     if( m_symDefMap.count( aSymdefID ) )
         return m_symDefMap.at( aSymdefID ).get(); // return a non-owning ptr
 
-    SYMDEF_SCM csSym = Library.SymbolDefinitions.at( aSymdefID );
+    SYMDEF_SCM csSym = m_Library.m_SymbolDefinitions.at( aSymdefID );
     std::unique_ptr<LIB_SYMBOL> kiSym = std::make_unique<LIB_SYMBOL>( csSym.BuildLibName() );
     const int                   gateNumber = 1; // Always load to gate "A" - we will change the unit later
 
     // Load Graphical Figures
-    for( std::pair<FIGURE_ID, FIGURE> figPair : csSym.Figures )
+    for( std::pair<FIGURE_ID, FIGURE> figPair : csSym.m_Figures )
     {
         FIGURE         fig = figPair.second;
-        int            lineThickness = getLineThickness( fig.LineCodeID );
-        LINE_STYLE     linestyle = getLineStyle( fig.LineCodeID );
+        int            lineThickness = getLineThickness( fig.m_LineCodeID );
+        LINE_STYLE     linestyle = getLineStyle( fig.m_LineCodeID );
 
-        if( fig.Shape.Type == SHAPE_TYPE::OPENSHAPE )
+        if( fig.m_Shape.m_Type == SHAPE_TYPE::OPENSHAPE )
         {
-            loadLibrarySymbolShapeVertices( fig.Shape.Vertices, csSym.Origin, kiSym.get(), gateNumber,
+            loadLibrarySymbolShapeVertices( fig.m_Shape.m_Vertices, csSym.m_Origin, kiSym.get(), gateNumber,
                                             lineThickness, linestyle );
         }
         else
         {
             SCH_SHAPE* shape = new SCH_SHAPE( SHAPE_T::POLY, LAYER_DEVICE );
 
-            shape->SetPolyShape( fig.Shape.ConvertToPolySet( [&]( const VECTOR2I& aPt )
-                                                             {
-                                                                 return getKiCadLibraryPoint( aPt, csSym.Origin );
-                                                             },
-                                                             ARC_ACCURACY ) );
+            shape->SetPolyShape( fig.m_Shape.ConvertToPolySet( [&]( const VECTOR2I& aPt )
+                                                               {
+                                                                   return getKiCadLibraryPoint( aPt, csSym.m_Origin );
+                                                               },
+                                                               ARC_ACCURACY ) );
 
             shape->SetUnit( gateNumber );
 
             shape->SetStroke( STROKE_PARAMS( lineThickness, linestyle ) );
 
-            if( fig.Shape.Type == SHAPE_TYPE::SOLID )
+            if( fig.m_Shape.m_Type == SHAPE_TYPE::SOLID )
                 shape->SetFillMode( FILL_T::FILLED_SHAPE );
-            else if( fig.Shape.Type == SHAPE_TYPE::OUTLINE )
+            else if( fig.m_Shape.m_Type == SHAPE_TYPE::OUTLINE )
                 shape->SetFillMode( FILL_T::NO_FILL );
-            else if( fig.Shape.Type == SHAPE_TYPE::HATCHED ) // We don't have an equivalent
+            else if( fig.m_Shape.m_Type == SHAPE_TYPE::HATCHED ) // We don't have an equivalent
                 shape->SetFillMode( FILL_T::FILLED_WITH_BG_BODYCOLOR );
 
             kiSym->AddDrawItem( shape );
@@ -1831,17 +1830,17 @@ const LIB_SYMBOL* CADSTAR_SCH_ARCHIVE_LOADER::loadSymdef( const SYMDEF_ID& aSymd
     PINNUM_TO_TERMINAL_MAP pinNumToTerminals;
 
     // Load Pins
-    for( std::pair<TERMINAL_ID, TERMINAL> termPair : csSym.Terminals )
+    for( std::pair<TERMINAL_ID, TERMINAL> termPair : csSym.m_Terminals )
     {
         TERMINAL term = termPair.second;
-        wxString pinNum = wxString::Format( "%ld", term.ID );
+        wxString pinNum = wxString::Format( "%ld", term.m_ID );
         wxString pinName = wxEmptyString;
         std::unique_ptr<SCH_PIN> pin = std::make_unique<SCH_PIN>( kiSym.get() );
 
         // Assume passive pin for now (we will set it later once we load the parts)
         pin->SetType( ELECTRICAL_PINTYPE::PT_PASSIVE );
 
-        pin->SetPosition( getKiCadLibraryPoint( term.Position, csSym.Origin ) );
+        pin->SetPosition( getKiCadLibraryPoint( term.m_Position, csSym.m_Origin ) );
         pin->SetLength( 0 ); //CADSTAR Pins are just a point (have no length)
         pin->SetShape( GRAPHIC_PINSHAPE::LINE );
         pin->SetUnit( gateNumber );
@@ -1852,22 +1851,22 @@ const LIB_SYMBOL* CADSTAR_SCH_ARCHIVE_LOADER::loadSymdef( const SYMDEF_ID& aSymd
         int pinNumberHeight = getTextHeightFromTextCode( wxT( "TC0" ) );
         int pinNameHeight = getTextHeightFromTextCode( wxT( "TC0" ) );
 
-        if( csSym.PinNumberLocations.count( term.ID ) )
+        if( csSym.m_PinNumberLocations.count( term.m_ID ) )
         {
-            PIN_NUM_LABEL_LOC pinNumLocation = csSym.PinNumberLocations.at( term.ID );
-            pinNumberHeight = getTextHeightFromTextCode( pinNumLocation.TextCodeID );
+            PIN_NUM_LABEL_LOC pinNumLocation = csSym.m_PinNumberLocations.at( term.m_ID );
+            pinNumberHeight = getTextHeightFromTextCode( pinNumLocation.m_TextCodeID );
         }
 
-        if( csSym.PinLabelLocations.count( term.ID ) )
+        if( csSym.m_PinLabelLocations.count( term.m_ID ) )
         {
-            PIN_NUM_LABEL_LOC pinNameLocation = csSym.PinLabelLocations.at( term.ID );
-            pinNameHeight = getTextHeightFromTextCode( pinNameLocation.TextCodeID );
+            PIN_NUM_LABEL_LOC pinNameLocation = csSym.m_PinLabelLocations.at( term.m_ID );
+            pinNameHeight = getTextHeightFromTextCode( pinNameLocation.m_TextCodeID );
         }
 
         pin->SetNumberTextSize( pinNumberHeight );
         pin->SetNameTextSize( pinNameHeight );
 
-        pinNumToTerminals.insert( { pin->GetNumber(), term.ID } );
+        pinNumToTerminals.insert( { pin->GetNumber(), term.m_ID } );
         kiSym->AddDrawItem( pin.release() );
     }
 
@@ -1876,24 +1875,24 @@ const LIB_SYMBOL* CADSTAR_SCH_ARCHIVE_LOADER::loadSymdef( const SYMDEF_ID& aSymd
 
 
     // Load Text items
-    for( std::pair<TEXT_ID, TEXT> textPair : csSym.Texts )
+    for( std::pair<TEXT_ID, TEXT> textPair : csSym.m_Texts )
     {
         TEXT csText = textPair.second;
-        VECTOR2I pos = getKiCadLibraryPoint( csText.Position, csSym.Origin );
-        auto     libtext = std::make_unique<SCH_TEXT>( pos, csText.Text, LAYER_DEVICE );
+        VECTOR2I pos = getKiCadLibraryPoint( csText.m_Position, csSym.m_Origin );
+        auto     libtext = std::make_unique<SCH_TEXT>( pos, csText.m_Text, LAYER_DEVICE );
 
         libtext->SetUnit( gateNumber );
-        libtext->SetPosition( getKiCadLibraryPoint( csText.Position, csSym.Origin ) );
+        libtext->SetPosition( getKiCadLibraryPoint( csText.m_Position, csSym.m_Origin ) );
         libtext->SetMultilineAllowed( true ); // temporarily so that we calculate bbox correctly
 
-        applyTextSettings( libtext.get(), csText.TextCodeID, csText.Alignment, csText.Justification,
-                           csText.OrientAngle, csText.Mirror );
+        applyTextSettings( libtext.get(), csText.m_TextCodeID, csText.m_Alignment, csText.m_Justification,
+                           csText.m_OrientAngle, csText.m_Mirror );
 
         // Split out multi line text items into individual text elements
-        if( csText.Text.Contains( "\n" ) )
+        if( csText.m_Text.Contains( "\n" ) )
         {
             wxArrayString strings;
-            wxStringSplit( csText.Text, strings, '\n' );
+            wxStringSplit( csText.m_Text, strings, '\n' );
 
             for( size_t ii = 0; ii < strings.size(); ++ii )
             {
@@ -1927,10 +1926,10 @@ const LIB_SYMBOL* CADSTAR_SCH_ARCHIVE_LOADER::loadSymdef( const SYMDEF_ID& aSymd
     // Load field locations (Attributes in CADSTAR)
 
     // Symbol name (e.g. R1)
-    if( csSym.TextLocations.count( SYMBOL_NAME_ATTRID ) )
+    if( csSym.m_TextLocations.count( SYMBOL_NAME_ATTRID ) )
     {
-        TEXT_LOCATION& textLoc = csSym.TextLocations.at( SYMBOL_NAME_ATTRID );
-        applyToLibraryFieldAttribute( textLoc, csSym.Origin, &kiSym->GetReferenceField() );
+        TEXT_LOCATION& textLoc = csSym.m_TextLocations.at( SYMBOL_NAME_ATTRID );
+        applyToLibraryFieldAttribute( textLoc, csSym.m_Origin, &kiSym->GetReferenceField() );
     }
     else
     {
@@ -1942,20 +1941,20 @@ const LIB_SYMBOL* CADSTAR_SCH_ARCHIVE_LOADER::loadSymdef( const SYMDEF_ID& aSymd
     wxCHECK( partField, nullptr );
     wxASSERT( partField->GetName() == PartNameFieldName );
 
-    if( csSym.TextLocations.count( PART_NAME_ATTRID ) )
+    if( csSym.m_TextLocations.count( PART_NAME_ATTRID ) )
     {
-        TEXT_LOCATION& textLoc = csSym.TextLocations.at( PART_NAME_ATTRID );
-        applyToLibraryFieldAttribute( textLoc, csSym.Origin, partField );
+        TEXT_LOCATION& textLoc = csSym.m_TextLocations.at( PART_NAME_ATTRID );
+        applyToLibraryFieldAttribute( textLoc, csSym.m_Origin, partField );
     }
     else
     {
         applyTextCodeIfExists( partField, defaultTextCode );
     }
 
-    partField->SetVisible( SymbolPartNameColor.IsVisible );
+    partField->SetVisible( m_SymbolPartNameColor.m_IsVisible );
 
 
-    for( auto& [attributeId, textLocation] : csSym.TextLocations )
+    for( auto& [attributeId, textLocation] : csSym.m_TextLocations )
     {
         if( attributeId == PART_NAME_ATTRID || attributeId == SYMBOL_NAME_ATTRID
             || attributeId == SIGNALNAME_ORIGIN_ATTRID || attributeId == LINK_ORIGIN_ATTRID )
@@ -1965,11 +1964,11 @@ const LIB_SYMBOL* CADSTAR_SCH_ARCHIVE_LOADER::loadSymdef( const SYMDEF_ID& aSymd
 
         wxString attributeName = getAttributeName( attributeId );
         SCH_FIELD* field = addNewFieldToSymbol( attributeName, kiSym.get() );
-        applyToLibraryFieldAttribute( textLocation, csSym.Origin, field );
+        applyToLibraryFieldAttribute( textLocation, csSym.m_Origin, field );
     }
 
 
-    for( auto& [attributeId, attrValue] : csSym.AttributeValues )
+    for( auto& [attributeId, attrValue] : csSym.m_AttributeValues )
     {
         if( attributeId == PART_NAME_ATTRID || attributeId == SYMBOL_NAME_ATTRID
             || attributeId == SIGNALNAME_ORIGIN_ATTRID || attributeId == LINK_ORIGIN_ATTRID )
@@ -1980,8 +1979,8 @@ const LIB_SYMBOL* CADSTAR_SCH_ARCHIVE_LOADER::loadSymdef( const SYMDEF_ID& aSymd
         wxString   attributeName = getAttributeName( attributeId );
         SCH_FIELD* field = addNewFieldToSymbol( attributeName, kiSym.get() );
 
-        if( attrValue.HasLocation )
-            applyToLibraryFieldAttribute( attrValue.AttributeLocation, csSym.Origin, field );
+        if( attrValue.m_HasLocation )
+            applyToLibraryFieldAttribute( attrValue.m_AttributeLocation, csSym.m_Origin, field );
         else
             applyTextCodeIfExists( field, defaultTextCode );
     }
@@ -1993,12 +1992,10 @@ const LIB_SYMBOL* CADSTAR_SCH_ARCHIVE_LOADER::loadSymdef( const SYMDEF_ID& aSymd
 }
 
 
-void CADSTAR_SCH_ARCHIVE_LOADER::loadSymbolGateAndPartFields( const SYMDEF_ID& aSymdefID,
-                                                              const PART& aCadstarPart,
-                                                              const GATE_ID& aGateID,
-                                                              LIB_SYMBOL* aSymbol )
+void CADSTAR_SCH_ARCHIVE_LOADER::loadSymbolGateAndPartFields( const SYMDEF_ID& aSymdefID, const PART& aCadstarPart,
+                                                              const GATE_ID& aGateID, LIB_SYMBOL* aSymbol )
 {
-    wxCHECK( Library.SymbolDefinitions.find( aSymdefID ) != Library.SymbolDefinitions.end(), /*void*/ );
+    wxCHECK( m_Library.m_SymbolDefinitions.find( aSymdefID ) != m_Library.m_SymbolDefinitions.end(), /*void*/ );
 
     std::unique_ptr<LIB_SYMBOL> kiSymDef( loadSymdef( aSymdefID )->Duplicate() );
     wxCHECK( kiSymDef, /*void*/ );
@@ -2016,22 +2013,22 @@ void CADSTAR_SCH_ARCHIVE_LOADER::loadSymbolGateAndPartFields( const SYMDEF_ID& a
     {
         PART::DEFINITION::PIN     csPin = getPartDefinitionPin( aCadstarPart, aGateID, termID );
 
-        wxString pinName = HandleTextOverbar( csPin.Label );
-        wxString pinNum = HandleTextOverbar( csPin.Name );
+        wxString pinName = HandleTextOverbar( csPin.m_Label );
+        wxString pinNum = HandleTextOverbar( csPin.m_Name );
 
         if( pinNum.IsEmpty() )
         {
-            if( !csPin.Identifier.IsEmpty() )
-                pinNum = csPin.Identifier;
-            else if( csPin.ID == UNDEFINED_VALUE )
+            if( !csPin.m_Identifier.IsEmpty() )
+                pinNum = csPin.m_Identifier;
+            else if( csPin.m_ID == UNDEFINED_VALUE )
                 pinNum = wxString::Format( "%ld", termID );
             else
-                pinNum = wxString::Format( "%ld", csPin.ID );
+                pinNum = wxString::Format( "%ld", csPin.m_ID );
         }
 
         for( SCH_PIN* pin : pins )
         {
-            pin->SetType( getKiCadPinType( csPin.Type ) );
+            pin->SetType( getKiCadPinType( csPin.m_Type ) );
             pin->SetNumber( pinNum );
             pin->SetName( pinName );
         }
@@ -2039,7 +2036,7 @@ void CADSTAR_SCH_ARCHIVE_LOADER::loadSymbolGateAndPartFields( const SYMDEF_ID& a
         pinNumMap.insert( { termID, pinNum } );
     }
 
-    m_pinNumsMap.insert( { aCadstarPart.ID + aGateID, pinNumMap } );
+    m_pinNumsMap.insert( { aCadstarPart.m_ID + aGateID, pinNumMap } );
 
     // COPY ITEMS
     int gateNumber = getKiCadUnitNumberFromGate( aGateID );
@@ -2051,18 +2048,18 @@ void CADSTAR_SCH_ARCHIVE_LOADER::loadSymbolGateAndPartFields( const SYMDEF_ID& a
 
 
     if( SCH_FIELD* partNameField = aSymbol->GetField( PartNameFieldName ) )
-        partNameField->SetText( EscapeFieldText( aCadstarPart.Name ) );
+        partNameField->SetText( EscapeFieldText( aCadstarPart.m_Name ) );
 
-    const POINT& symDefOrigin = Library.SymbolDefinitions.at( aSymdefID ).Origin;
+    const POINT& symDefOrigin = m_Library.m_SymbolDefinitions.at( aSymdefID ).m_Origin;
     wxString     footprintRefName = wxEmptyString;
     wxString     footprintAlternateName = wxEmptyString;
 
     auto loadLibraryField = [&]( const ATTRIBUTE_VALUE& aAttributeVal )
     {
-        wxString attrName = getAttributeName( aAttributeVal.AttributeID );
+        wxString attrName = getAttributeName( aAttributeVal.m_AttributeID );
 
         // Remove invalid field characters
-        wxString attributeValue = aAttributeVal.Value;
+        wxString attributeValue = aAttributeVal.m_Value;
         attributeValue.Replace( wxT( "\n" ), wxT( "\\n" ) );
         attributeValue.Replace( wxT( "\r" ), wxT( "\\r" ) );
         attributeValue.Replace( wxT( "\t" ), wxT( "\\t" ) );
@@ -2101,13 +2098,13 @@ void CADSTAR_SCH_ARCHIVE_LOADER::loadSymbolGateAndPartFields( const SYMDEF_ID& a
         attrField->SetText( attributeValue );
         attrField->SetUnit( gateNumber );
 
-        const ATTRIBUTE_ID& attrid = aAttributeVal.AttributeID;
+        const ATTRIBUTE_ID& attrid = aAttributeVal.m_AttributeID;
         attrField->SetVisible( isAttributeVisible( attrid ) );
 
-        if( aAttributeVal.HasLocation )
+        if( aAttributeVal.m_HasLocation )
         {
             // Check if the part itself defined a location for the field
-            applyToLibraryFieldAttribute( aAttributeVal.AttributeLocation, symDefOrigin, attrField );
+            applyToLibraryFieldAttribute( aAttributeVal.m_AttributeLocation, symDefOrigin, attrField );
         }
         else if( attrIsNew )
         {
@@ -2117,16 +2114,16 @@ void CADSTAR_SCH_ARCHIVE_LOADER::loadSymbolGateAndPartFields( const SYMDEF_ID& a
     };
 
     // Load all attributes in the Part Definition
-    for( auto& [attrId, attrVal] : aCadstarPart.Definition.AttributeValues )
+    for( auto& [attrId, attrVal] : aCadstarPart.m_Definition.m_AttributeValues )
         loadLibraryField( attrVal );
 
     // Load all attributes in the Part itself.
-    for( auto& [attrId, attrVal] : aCadstarPart.AttributeValues )
+    for( auto& [attrId, attrVal] : aCadstarPart.m_AttributeValues )
         loadLibraryField( attrVal );
 
     setFootprintOnSymbol( aSymbol, footprintRefName, footprintAlternateName );
 
-    if( aCadstarPart.Definition.HidePinNames )
+    if( aCadstarPart.m_Definition.m_HidePinNames )
     {
         aSymbol->SetShowPinNames( false );
         aSymbol->SetShowPinNumbers( false );
@@ -2164,7 +2161,7 @@ void CADSTAR_SCH_ARCHIVE_LOADER::loadLibrarySymbolShapeVertices( const std::vect
     const VERTEX* prev = aCadstarVertices.empty() ? nullptr : &aCadstarVertices.at( 0 );
     const VERTEX* cur;
 
-    wxASSERT_MSG( prev && prev->Type == VERTEX_TYPE::VT_POINT, "First vertex should always be a point." );
+    wxASSERT_MSG( prev && prev->m_Type == VERTEX_TYPE::VT_POINT, "First vertex should always be a point." );
 
     for( size_t i = 1; i < aCadstarVertices.size(); i++ )
     {
@@ -2172,16 +2169,16 @@ void CADSTAR_SCH_ARCHIVE_LOADER::loadLibrarySymbolShapeVertices( const std::vect
 
         SCH_SHAPE* shape      = nullptr;
         bool       cw         = false;
-        VECTOR2I   startPoint = getKiCadLibraryPoint( prev->End, aSymbolOrigin );
-        VECTOR2I   endPoint   = getKiCadLibraryPoint( cur->End, aSymbolOrigin );
+        VECTOR2I   startPoint = getKiCadLibraryPoint( prev->m_End, aSymbolOrigin );
+        VECTOR2I   endPoint   = getKiCadLibraryPoint( cur->m_End, aSymbolOrigin );
         VECTOR2I   centerPoint;
 
-        if( cur->Type == VERTEX_TYPE::ANTICLOCKWISE_SEMICIRCLE || cur->Type == VERTEX_TYPE::CLOCKWISE_SEMICIRCLE )
+        if( cur->m_Type == VERTEX_TYPE::ANTICLOCKWISE_SEMICIRCLE || cur->m_Type == VERTEX_TYPE::CLOCKWISE_SEMICIRCLE )
             centerPoint = ( startPoint + endPoint ) / 2;
         else
-            centerPoint = getKiCadLibraryPoint( cur->Center, aSymbolOrigin );
+            centerPoint = getKiCadLibraryPoint( cur->m_Center, aSymbolOrigin );
 
-        switch( cur->Type )
+        switch( cur->m_Type )
         {
         case VERTEX_TYPE::VT_POINT:
             shape = new SCH_SHAPE( SHAPE_T::POLY, LAYER_DEVICE );
@@ -2229,11 +2226,11 @@ void CADSTAR_SCH_ARCHIVE_LOADER::applyToLibraryFieldAttribute( const ATTRIBUTE_L
                                                                const VECTOR2I& aSymbolOrigin,
                                                                SCH_FIELD* aKiCadField )
 {
-    aKiCadField->SetTextPos( getKiCadLibraryPoint( aCadstarAttrLoc.Position, aSymbolOrigin ) );
+    aKiCadField->SetTextPos( getKiCadLibraryPoint( aCadstarAttrLoc.m_Position, aSymbolOrigin ) );
 
-    applyTextSettings( aKiCadField, aCadstarAttrLoc.TextCodeID, aCadstarAttrLoc.Alignment,
-                       aCadstarAttrLoc.Justification, aCadstarAttrLoc.OrientAngle,
-                       aCadstarAttrLoc.Mirror );
+    applyTextSettings( aKiCadField, aCadstarAttrLoc.m_TextCodeID, aCadstarAttrLoc.m_Alignment,
+                       aCadstarAttrLoc.m_Justification, aCadstarAttrLoc.m_OrientAngle,
+                       aCadstarAttrLoc.m_Mirror );
 }
 
 
@@ -2247,34 +2244,34 @@ SCH_SYMBOL* CADSTAR_SCH_ARCHIVE_LOADER::loadSchematicSymbol( const SYMBOL& aCads
     libId.SetLibItemName( aKiCadPart.GetName() );
     libId.SetLibNickname( libName );
 
-    int unit = getKiCadUnitNumberFromGate( aCadstarSymbol.GateID );
+    int unit = getKiCadUnitNumberFromGate( aCadstarSymbol.m_GateID );
 
-    if( m_sheetMap.find( aCadstarSymbol.LayerID ) == m_sheetMap.end() )
+    if( m_sheetMap.find( aCadstarSymbol.m_LayerID ) == m_sheetMap.end() )
     {
         m_reporter->Report( wxString::Format( _( "Symbol '%s' references sheet ID '%s' which does not exist "
                                                  "in the design. The symbol was not loaded." ),
-                                              aCadstarSymbol.ComponentRef.Designator,
-                                              aCadstarSymbol.LayerID ),
+                                              aCadstarSymbol.m_ComponentRef.m_Designator,
+                                              aCadstarSymbol.m_LayerID ),
                             RPT_SEVERITY_ERROR );
 
         return nullptr;
     }
 
     SCH_SHEET_PATH sheetpath;
-    SCH_SHEET* kiSheet = m_sheetMap.at( aCadstarSymbol.LayerID );
+    SCH_SHEET* kiSheet = m_sheetMap.at( aCadstarSymbol.m_LayerID );
     m_rootSheet->LocatePathOfScreen( kiSheet->GetScreen(), &sheetpath );
 
     SCH_SYMBOL* symbol = new SCH_SYMBOL( aKiCadPart, libId, &sheetpath, unit );
 
-    if( aCadstarSymbol.IsComponent )
-        symbol->SetRef( &sheetpath, aCadstarSymbol.ComponentRef.Designator );
+    if( aCadstarSymbol.m_IsComponent )
+        symbol->SetRef( &sheetpath, aCadstarSymbol.m_ComponentRef.m_Designator );
 
-    symbol->SetPosition( getKiCadPoint( aCadstarSymbol.Origin ) );
+    symbol->SetPosition( getKiCadPoint( aCadstarSymbol.m_Origin ) );
 
-    EDA_ANGLE compAngle = getAngle( aCadstarSymbol.OrientAngle );
+    EDA_ANGLE compAngle = getAngle( aCadstarSymbol.m_OrientAngle );
     int       compOrientation = 0;
 
-    if( aCadstarSymbol.Mirror )
+    if( aCadstarSymbol.m_Mirror )
     {
         compAngle = -compAngle;
         compOrientation += SYMBOL_ORIENTATION_T::SYM_MIRROR_Y;
@@ -2291,15 +2288,15 @@ SCH_SYMBOL* CADSTAR_SCH_ARCHIVE_LOADER::loadSchematicSymbol( const SYMBOL& aCads
                                                  "KiCad only supports rotation angles multiples "
                                                  "of 90 degrees. The connecting wires will need "
                                                  "manual fixing." ),
-                                              aCadstarSymbol.ComponentRef.Designator,
+                                              aCadstarSymbol.m_ComponentRef.m_Designator,
                                               compAngle.AsDegrees() ),
                             RPT_SEVERITY_ERROR );
     }
 
     symbol->SetOrientation( compOrientation );
 
-    wxString gate = ( aCadstarSymbol.GateID.IsEmpty() ) ? wxString( wxT( "A" ) ) : aCadstarSymbol.GateID;
-    wxString partGateIndex = aCadstarSymbol.PartRef.RefID + gate;
+    wxString gate = ( aCadstarSymbol.m_GateID.IsEmpty() ) ? wxString( wxT( "A" ) ) : aCadstarSymbol.m_GateID;
+    wxString partGateIndex = aCadstarSymbol.m_PartRef.m_RefID + gate;
 
     //Handle pin swaps
     if( m_pinNumsMap.find( partGateIndex ) != m_pinNumsMap.end() )
@@ -2327,19 +2324,19 @@ SCH_SYMBOL* CADSTAR_SCH_ARCHIVE_LOADER::loadSchematicSymbol( const SYMBOL& aCads
                 };
 
         //Older versions of Cadstar used pin numbers
-        for( auto& pinPair : aCadstarSymbol.PinNumbers )
+        for( auto& pinPair : aCadstarSymbol.m_PinNumbers )
         {
             SYMBOL::PIN_NUM pin = pinPair.second;
 
-            replacePinNumber( termNumMap.at( pin.TerminalID ),
-                              wxString::Format( "%ld", pin.PinNum ) );
+            replacePinNumber( termNumMap.at( pin.m_TerminalID ),
+                              wxString::Format( "%ld", pin.m_PinNum ) );
         }
 
         //Newer versions of Cadstar use pin names
-        for( auto& pinPair : aCadstarSymbol.PinNames )
+        for( auto& pinPair : aCadstarSymbol.m_PinNames )
         {
             SYMPINNAME_LABEL pin = pinPair.second;
-            replacePinNumber( termNumMap.at( pin.TerminalID ), pin.NameOrLabel );
+            replacePinNumber( termNumMap.at( pin.m_TerminalID ), pin.m_NameOrLabel );
         }
 
         symbol->UpdatePins();
@@ -2353,14 +2350,13 @@ SCH_SYMBOL* CADSTAR_SCH_ARCHIVE_LOADER::loadSchematicSymbol( const SYMBOL& aCads
 
 void CADSTAR_SCH_ARCHIVE_LOADER::loadSymbolFieldAttribute( const ATTRIBUTE_LOCATION& aCadstarAttrLoc,
                                                            const EDA_ANGLE& aComponentOrientation,
-                                                           bool aIsMirrored,
-                                                           SCH_FIELD* aKiCadField )
+                                                           bool aIsMirrored, SCH_FIELD* aKiCadField )
 {
-    aKiCadField->SetPosition( getKiCadPoint( aCadstarAttrLoc.Position ) );
+    aKiCadField->SetPosition( getKiCadPoint( aCadstarAttrLoc.m_Position ) );
     aKiCadField->SetVisible( true );
 
-    ALIGNMENT alignment = aCadstarAttrLoc.Alignment;
-    EDA_ANGLE textAngle = getAngle( aCadstarAttrLoc.OrientAngle );
+    ALIGNMENT alignment = aCadstarAttrLoc.m_Alignment;
+    EDA_ANGLE textAngle = getAngle( aCadstarAttrLoc.m_OrientAngle );
 
     if( aIsMirrored )
     {
@@ -2375,10 +2371,8 @@ void CADSTAR_SCH_ARCHIVE_LOADER::loadSymbolFieldAttribute( const ATTRIBUTE_LOCAT
         alignment = mirrorX( alignment );
     }
 
-    applyTextSettings( aKiCadField, aCadstarAttrLoc.TextCodeID, alignment,
-                       aCadstarAttrLoc.Justification,
-                       getCadstarAngle( textAngle - aComponentOrientation ),
-                       aCadstarAttrLoc.Mirror );
+    applyTextSettings( aKiCadField, aCadstarAttrLoc.m_TextCodeID, alignment, aCadstarAttrLoc.m_Justification,
+                       getCadstarAngle( textAngle - aComponentOrientation ), aCadstarAttrLoc.m_Mirror );
 }
 
 
@@ -2432,33 +2426,33 @@ CADSTAR_SCH_ARCHIVE_LOADER::getLocationOfNetElement( const NET_SCH& aNet, const 
 
     if( aNetElementID.Contains( "J" ) ) // Junction
     {
-        if( aNet.Junctions.find( aNetElementID ) == aNet.Junctions.end() )
+        if( aNet.m_Junctions.find( aNetElementID ) == aNet.m_Junctions.end() )
             return logUnknownNetElementError();
 
-        return aNet.Junctions.at( aNetElementID ).Location;
+        return aNet.m_Junctions.at( aNetElementID ).m_Location;
     }
     else if( aNetElementID.Contains( "P" ) ) // Terminal/Pin of a symbol
     {
-        if( aNet.Terminals.find( aNetElementID ) == aNet.Terminals.end() )
+        if( aNet.m_Terminals.find( aNetElementID ) == aNet.m_Terminals.end() )
             return logUnknownNetElementError();
 
-        SYMBOL_ID   symid  = aNet.Terminals.at( aNetElementID ).SymbolID;
-        TERMINAL_ID termid = aNet.Terminals.at( aNetElementID ).TerminalID;
+        SYMBOL_ID   symid  = aNet.m_Terminals.at( aNetElementID ).m_SymbolID;
+        TERMINAL_ID termid = aNet.m_Terminals.at( aNetElementID ).m_TerminalID;
 
-        if( Schematic.Symbols.find( symid ) == Schematic.Symbols.end() )
+        if( m_Schematic.m_Symbols.find( symid ) == m_Schematic.m_Symbols.end() )
             return logUnknownNetElementError();
 
-        SYMBOL    sym      = Schematic.Symbols.at( symid );
-        SYMDEF_ID symdefid = sym.SymdefID;
-        VECTOR2I  symbolOrigin( sym.Origin.x, sym.Origin.y );
+        SYMBOL    sym      = m_Schematic.m_Symbols.at( symid );
+        SYMDEF_ID symdefid = sym.m_SymdefID;
+        VECTOR2I  symbolOrigin( sym.m_Origin.x, sym.m_Origin.y );
 
-        if( Library.SymbolDefinitions.find( symdefid ) == Library.SymbolDefinitions.end() )
+        if( m_Library.m_SymbolDefinitions.find( symdefid ) == m_Library.m_SymbolDefinitions.end() )
             return logUnknownNetElementError();
 
-        const SYMDEF_SCM symdef = Library.SymbolDefinitions.at( symdefid );
-        VECTOR2I         libOrigin( symdef.Origin.x, symdef.Origin.y );
+        const SYMDEF_SCM symdef = m_Library.m_SymbolDefinitions.at( symdefid );
+        VECTOR2I         libOrigin( symdef.m_Origin.x, symdef.m_Origin.y );
 
-        if( symdef.Terminals.find( termid ) == symdef.Terminals.end() )
+        if( symdef.m_Terminals.find( termid ) == symdef.m_Terminals.end() )
         {
             m_reporter->Report( wxString::Format( _( "Net %s references unknown terminal %s on symbol %s. "
                                                      "The net was not properly loaded and may require manual "
@@ -2471,17 +2465,17 @@ CADSTAR_SCH_ARCHIVE_LOADER::getLocationOfNetElement( const NET_SCH& aNet, const 
             return POINT();
         }
 
-        TERMINAL term = symdef.Terminals.at( termid );
-        VECTOR2I libpinPosition( term.Position.x, term.Position.y );
+        TERMINAL term = symdef.m_Terminals.at( termid );
+        VECTOR2I libpinPosition( term.m_Position.x, term.m_Position.y );
 
         VECTOR2I pinOffset = libpinPosition - libOrigin;
-        pinOffset.x = ( pinOffset.x * sym.ScaleRatioNumerator ) / sym.ScaleRatioDenominator;
-        pinOffset.y = ( pinOffset.y * sym.ScaleRatioNumerator ) / sym.ScaleRatioDenominator;
+        pinOffset.x = ( pinOffset.x * sym.m_ScaleRatioNumerator ) / sym.m_ScaleRatioDenominator;
+        pinOffset.y = ( pinOffset.y * sym.m_ScaleRatioNumerator ) / sym.m_ScaleRatioDenominator;
 
         VECTOR2I  pinPosition = symbolOrigin + pinOffset;
-        EDA_ANGLE compAngle = getAngle( sym.OrientAngle );
+        EDA_ANGLE compAngle = getAngle( sym.m_OrientAngle );
 
-        if( sym.Mirror )
+        if( sym.m_Mirror )
             pinPosition.x = ( 2 * symbolOrigin.x ) - pinPosition.x;
 
         EDA_ANGLE adjustedOrientation;
@@ -2497,25 +2491,25 @@ CADSTAR_SCH_ARCHIVE_LOADER::getLocationOfNetElement( const NET_SCH& aNet, const 
     }
     else if( aNetElementID.Contains( "BT" ) ) // Bus Terminal
     {
-        if( aNet.BusTerminals.find( aNetElementID ) == aNet.BusTerminals.end() )
+        if( aNet.m_BusTerminals.find( aNetElementID ) == aNet.m_BusTerminals.end() )
             return logUnknownNetElementError();
 
-        return aNet.BusTerminals.at( aNetElementID ).SecondPoint;
+        return aNet.m_BusTerminals.at( aNetElementID ).m_SecondPoint;
     }
     else if( aNetElementID.Contains( "BLKT" ) ) // Block Terminal (sheet hierarchy connection)
     {
-        if( aNet.BlockTerminals.find( aNetElementID ) == aNet.BlockTerminals.end() )
+        if( aNet.m_BlockTerminals.find( aNetElementID ) == aNet.m_BlockTerminals.end() )
             return logUnknownNetElementError();
 
-        BLOCK_ID    blockid = aNet.BlockTerminals.at( aNetElementID ).BlockID;
-        TERMINAL_ID termid  = aNet.BlockTerminals.at( aNetElementID ).TerminalID;
+        BLOCK_ID    blockid = aNet.m_BlockTerminals.at( aNetElementID ).m_BlockID;
+        TERMINAL_ID termid  = aNet.m_BlockTerminals.at( aNetElementID ).m_TerminalID;
 
-        if( Schematic.Blocks.find( blockid ) == Schematic.Blocks.end() )
+        if( m_Schematic.m_Blocks.find( blockid ) == m_Schematic.m_Blocks.end() )
             return logUnknownNetElementError();
 
-        BLOCK block = Schematic.Blocks.at( blockid );
+        BLOCK block = m_Schematic.m_Blocks.at( blockid );
 
-        if( block.Terminals.find( termid ) == block.Terminals.end() )
+        if( block.m_Terminals.find( termid ) == block.m_Terminals.end() )
         {
             m_reporter->Report( wxString::Format( _( "Net %s references unknown terminal %s on block %s. The net "
                                                      "was not properly loaded and may require manual fixing." ),
@@ -2527,14 +2521,14 @@ CADSTAR_SCH_ARCHIVE_LOADER::getLocationOfNetElement( const NET_SCH& aNet, const 
             return POINT();
         }
 
-        return block.Terminals.at( termid ).Position;
+        return block.m_Terminals.at( termid ).m_Position;
     }
     else if( aNetElementID.Contains( "D" ) ) // Dangler
     {
-        if( aNet.Danglers.find( aNetElementID ) == aNet.Danglers.end() )
+        if( aNet.m_Danglers.find( aNetElementID ) == aNet.m_Danglers.end() )
             return logUnknownNetElementError();
 
-        return aNet.Danglers.at( aNetElementID ).Position;
+        return aNet.m_Danglers.at( aNetElementID ).m_Position;
     }
     else
     {
@@ -2545,24 +2539,20 @@ CADSTAR_SCH_ARCHIVE_LOADER::getLocationOfNetElement( const NET_SCH& aNet, const 
 
 wxString CADSTAR_SCH_ARCHIVE_LOADER::getNetName( const NET_SCH& aNet )
 {
-    wxString netname = aNet.Name;
+    wxString netname = aNet.m_Name;
 
     if( netname.IsEmpty() )
-        netname = wxString::Format( "$%ld", aNet.SignalNum );
+        netname = wxString::Format( "$%ld", aNet.m_SignalNum );
 
     return netname;
 }
 
 
 void CADSTAR_SCH_ARCHIVE_LOADER::loadShapeVertices( const std::vector<VERTEX>& aCadstarVertices,
-                                                    LINECODE_ID aCadstarLineCodeID,
-                                                    LAYER_ID aCadstarSheetID,
-                                                    SCH_LAYER_ID aKiCadSchLayerID,
-                                                    const VECTOR2I& aMoveVector,
-                                                    const EDA_ANGLE& aRotation,
-                                                    const double& aScalingFactor,
-                                                    const VECTOR2I& aTransformCentre,
-                                                    const bool& aMirrorInvert )
+                                                    LINECODE_ID aCadstarLineCodeID, LAYER_ID aCadstarSheetID,
+                                                    SCH_LAYER_ID aKiCadSchLayerID, const VECTOR2I& aMoveVector,
+                                                    const EDA_ANGLE& aRotation, const double& aScalingFactor,
+                                                    const VECTOR2I& aTransformCentre, const bool& aMirrorInvert )
 {
     int lineWidth = KiROUND( getLineThickness( aCadstarLineCodeID ) * aScalingFactor );
     LINE_STYLE lineStyle = getLineStyle( aCadstarLineCodeID );
@@ -2570,7 +2560,7 @@ void CADSTAR_SCH_ARCHIVE_LOADER::loadShapeVertices( const std::vector<VERTEX>& a
     const VERTEX* prev = aCadstarVertices.empty() ? nullptr : &aCadstarVertices.at( 0 );
     const VERTEX* cur;
 
-    wxASSERT_MSG( prev && prev->Type == VERTEX_TYPE::VT_POINT, "First vertex should always be a point vertex" );
+    wxASSERT_MSG( prev && prev->m_Type == VERTEX_TYPE::VT_POINT, "First vertex should always be a point vertex" );
 
     auto pointTransform =
             [&]( const VECTOR2I& aV )
@@ -2583,10 +2573,10 @@ void CADSTAR_SCH_ARCHIVE_LOADER::loadShapeVertices( const std::vector<VERTEX>& a
     {
         cur = &aCadstarVertices.at( ii );
 
-        VECTOR2I transformedStartPoint = pointTransform( prev->End );
-        VECTOR2I transformedEndPoint = pointTransform( cur->End );
+        VECTOR2I transformedStartPoint = pointTransform( prev->m_End );
+        VECTOR2I transformedEndPoint = pointTransform( cur->m_End );
 
-        switch( cur->Type )
+        switch( cur->m_Type )
         {
         case VERTEX_TYPE::CLOCKWISE_SEMICIRCLE:
         case VERTEX_TYPE::CLOCKWISE_ARC:
@@ -2627,31 +2617,26 @@ void CADSTAR_SCH_ARCHIVE_LOADER::loadShapeVertices( const std::vector<VERTEX>& a
 }
 
 
-void CADSTAR_SCH_ARCHIVE_LOADER::loadFigure( const FIGURE& aCadstarFigure,
-                                             const LAYER_ID& aCadstarSheetIDOverride,
-                                             SCH_LAYER_ID aKiCadSchLayerID,
-                                             const VECTOR2I& aMoveVector,
-                                             const EDA_ANGLE& aRotation,
-                                             const double& aScalingFactor,
-                                             const VECTOR2I& aTransformCentre,
-                                             const bool& aMirrorInvert )
+void CADSTAR_SCH_ARCHIVE_LOADER::loadFigure( const FIGURE& aCadstarFigure, const LAYER_ID& aCadstarSheetIDOverride,
+                                             SCH_LAYER_ID aKiCadSchLayerID, const VECTOR2I& aMoveVector,
+                                             const EDA_ANGLE& aRotation, const double& aScalingFactor,
+                                             const VECTOR2I& aTransformCentre, const bool& aMirrorInvert )
 {
-    loadShapeVertices( aCadstarFigure.Shape.Vertices, aCadstarFigure.LineCodeID,
+    loadShapeVertices( aCadstarFigure.m_Shape.m_Vertices, aCadstarFigure.m_LineCodeID,
                        aCadstarSheetIDOverride, aKiCadSchLayerID, aMoveVector, aRotation,
                        aScalingFactor, aTransformCentre, aMirrorInvert );
 
-    for( const CUTOUT& cutout : aCadstarFigure.Shape.Cutouts )
+    for( const CUTOUT& cutout : aCadstarFigure.m_Shape.m_Cutouts )
     {
-        loadShapeVertices( cutout.Vertices, aCadstarFigure.LineCodeID, aCadstarSheetIDOverride,
+        loadShapeVertices( cutout.m_Vertices, aCadstarFigure.m_LineCodeID, aCadstarSheetIDOverride,
                            aKiCadSchLayerID, aMoveVector, aRotation, aScalingFactor,
                            aTransformCentre, aMirrorInvert );
     }
 }
 
 
-void CADSTAR_SCH_ARCHIVE_LOADER::loadSheetAndChildSheets( const LAYER_ID&       aCadstarSheetID,
-                                                          const VECTOR2I&       aPosition,
-                                                          const VECTOR2I&       aSheetSize,
+void CADSTAR_SCH_ARCHIVE_LOADER::loadSheetAndChildSheets( const LAYER_ID& aCadstarSheetID, const VECTOR2I& aPosition,
+                                                          const VECTOR2I& aSheetSize,
                                                           const SCH_SHEET_PATH& aParentSheet )
 {
     wxCHECK_MSG( m_sheetMap.find( aCadstarSheetID ) == m_sheetMap.end(), ,
@@ -2666,12 +2651,12 @@ void CADSTAR_SCH_ARCHIVE_LOADER::loadSheetAndChildSheets( const LAYER_ID&       
 
     sheet->SetScreen( screen );
 
-    wxString name = Sheets.SheetNames.at( aCadstarSheetID );
+    wxString name = m_Sheets.m_SheetNames.at( aCadstarSheetID );
 
     sheet->GetField( FIELD_T::SHEET_NAME )->SetText( name );
 
     int         sheetNum = getSheetNumber( aCadstarSheetID );
-    wxString    loadedFilename = wxFileName( Filename ).GetName();
+    wxString    loadedFilename = wxFileName( m_Filename ).GetName();
     std::string filename = wxString::Format( "%s_%02d", loadedFilename, sheetNum ).ToStdString();
 
     ReplaceIllegalFileNameChars( filename );
@@ -2695,19 +2680,18 @@ void CADSTAR_SCH_ARCHIVE_LOADER::loadSheetAndChildSheets( const LAYER_ID&       
 }
 
 
-void CADSTAR_SCH_ARCHIVE_LOADER::loadChildSheets( const LAYER_ID& aCadstarSheetID,
-                                                  const SCH_SHEET_PATH& aSheet )
+void CADSTAR_SCH_ARCHIVE_LOADER::loadChildSheets( const LAYER_ID& aCadstarSheetID, const SCH_SHEET_PATH& aSheet )
 {
     wxCHECK_MSG( m_sheetMap.find( aCadstarSheetID ) != m_sheetMap.end(), ,
                  "FIXME! Parent sheet should be loaded before attempting to load subsheets" );
 
-    for( std::pair<BLOCK_ID, BLOCK> blockPair : Schematic.Blocks )
+    for( std::pair<BLOCK_ID, BLOCK> blockPair : m_Schematic.m_Blocks )
     {
         BLOCK& block = blockPair.second;
 
-        if( block.LayerID == aCadstarSheetID && block.Type == BLOCK::TYPE::CHILD )
+        if( block.m_LayerID == aCadstarSheetID && block.m_Type == BLOCK::TYPE::CHILD )
         {
-            if( block.AssocLayerID == wxT( "NO_LINK" ) )
+            if( block.m_AssocLayerID == wxT( "NO_LINK" ) )
             {
                 if( block.Figures.size() > 0 )
                 {
@@ -2715,8 +2699,9 @@ void CADSTAR_SCH_ARCHIVE_LOADER::loadChildSheets( const LAYER_ID& aCadstarSheetI
                                                              "'%s' but is not linked to another sheet in the design. "
                                                              "KiCad requires all sheet symbols to be associated to a "
                                                              "sheet, so the block was not loaded." ),
-                                                          block.ID, block.Name,
-                                                          Sheets.SheetNames.at( aCadstarSheetID ) ),
+                                                          block.m_ID,
+                                                          block.m_Name,
+                                                          m_Sheets.m_SheetNames.at( aCadstarSheetID ) ),
                                         RPT_SEVERITY_ERROR );
                 }
 
@@ -2736,14 +2721,14 @@ void CADSTAR_SCH_ARCHIVE_LOADER::loadChildSheets( const LAYER_ID& aCadstarSheetI
             {
                 THROW_IO_ERROR( wxString::Format( _( "The CADSTAR schematic might be corrupt: Block %s references "
                                                      "a child sheet but has no Figure defined." ),
-                                                  block.ID ) );
+                                                  block.m_ID ) );
             }
 
-            loadSheetAndChildSheets( block.AssocLayerID, blockExtents.first, blockExtents.second,
+            loadSheetAndChildSheets( block.m_AssocLayerID, blockExtents.first, blockExtents.second,
                                      aSheet );
 
             // Hide all KiCad sheet properties (sheet name/filename is not applicable in CADSTAR)
-            SCH_SHEET*             loadedSheet = m_sheetMap.at( block.AssocLayerID );
+            SCH_SHEET*             loadedSheet = m_sheetMap.at( block.m_AssocLayerID );
             std::vector<SCH_FIELD> fields = loadedSheet->GetFields();
 
             for( SCH_FIELD& field : fields )
@@ -2751,7 +2736,7 @@ void CADSTAR_SCH_ARCHIVE_LOADER::loadChildSheets( const LAYER_ID& aCadstarSheetI
                 field.SetVisible( false );
             }
 
-            if( block.HasBlockLabel )
+            if( block.m_HasBlockLabel )
             {
                 //@todo use below code when KiCad supports multi-line fields
                 /*
@@ -2774,12 +2759,12 @@ void CADSTAR_SCH_ARCHIVE_LOADER::loadChildSheets( const LAYER_ID& aCadstarSheetI
                 SCH_TEXT* kiTxt = new SCH_TEXT();
 
                 kiTxt->SetParent( m_schematic );
-                kiTxt->SetPosition( getKiCadPoint( block.BlockLabel.Position ) );
-                kiTxt->SetText( block.Name );
+                kiTxt->SetPosition( getKiCadPoint( block.m_BlockLabel.m_Position ) );
+                kiTxt->SetText( block.m_Name );
 
-                applyTextSettings( kiTxt, block.BlockLabel.TextCodeID, block.BlockLabel.Alignment,
-                                   block.BlockLabel.Justification, block.BlockLabel.OrientAngle,
-                                   block.BlockLabel.Mirror );
+                applyTextSettings( kiTxt, block.m_BlockLabel.m_TextCodeID, block.m_BlockLabel.m_Alignment,
+                                   block.m_BlockLabel.m_Justification, block.m_BlockLabel.m_OrientAngle,
+                                   block.m_BlockLabel.m_Mirror );
 
                 loadItemOntoKiCadSheet( aCadstarSheetID, kiTxt );
             }
@@ -2795,17 +2780,17 @@ std::vector<CADSTAR_SCH_ARCHIVE_LOADER::LAYER_ID> CADSTAR_SCH_ARCHIVE_LOADER::fi
     std::vector<LAYER_ID> childSheets, orphanSheets;
 
     //Find all sheets that are child of another
-    for( std::pair<BLOCK_ID, BLOCK> blockPair : Schematic.Blocks )
+    for( std::pair<BLOCK_ID, BLOCK> blockPair : m_Schematic.m_Blocks )
     {
         BLOCK&    block        = blockPair.second;
-        LAYER_ID& assocSheetID = block.AssocLayerID;
+        LAYER_ID& assocSheetID = block.m_AssocLayerID;
 
-        if( block.Type == BLOCK::TYPE::CHILD )
+        if( block.m_Type == BLOCK::TYPE::CHILD )
             childSheets.push_back( assocSheetID );
     }
 
     //Add sheets that do not have a parent
-    for( const LAYER_ID& sheetID : Sheets.SheetOrder )
+    for( const LAYER_ID& sheetID : m_Sheets.m_SheetOrder )
     {
         if( std::find( childSheets.begin(), childSheets.end(), sheetID ) == childSheets.end() )
             orphanSheets.push_back( sheetID );
@@ -2819,7 +2804,7 @@ int CADSTAR_SCH_ARCHIVE_LOADER::getSheetNumber( const LAYER_ID& aCadstarSheetID 
 {
     int i = 1;
 
-    for( const LAYER_ID& sheetID : Sheets.SheetOrder )
+    for( const LAYER_ID& sheetID : m_Sheets.m_SheetOrder )
     {
         if( sheetID == aCadstarSheetID )
             return i;
@@ -2831,14 +2816,13 @@ int CADSTAR_SCH_ARCHIVE_LOADER::getSheetNumber( const LAYER_ID& aCadstarSheetID 
 }
 
 
-void CADSTAR_SCH_ARCHIVE_LOADER::loadItemOntoKiCadSheet( const LAYER_ID& aCadstarSheetID,
-                                                         SCH_ITEM* aItem )
+void CADSTAR_SCH_ARCHIVE_LOADER::loadItemOntoKiCadSheet( const LAYER_ID& aCadstarSheetID, SCH_ITEM* aItem )
 {
     wxCHECK_MSG( aItem, /*void*/, wxT( "aItem is null" ) );
 
     if( aCadstarSheetID == "ALL_SHEETS" )
     {
-        for( std::pair<LAYER_ID, SHEET_NAME> sheetPair : Sheets.SheetNames )
+        for( std::pair<LAYER_ID, SHEET_NAME> sheetPair : m_Sheets.m_SheetNames )
         {
             LAYER_ID sheetID = sheetPair.first;
             m_sheetMap.at( sheetID )->GetScreen()->Append( aItem->Duplicate( IGNORE_PARENT_GROUP ) );
@@ -2866,20 +2850,19 @@ void CADSTAR_SCH_ARCHIVE_LOADER::loadItemOntoKiCadSheet( const LAYER_ID& aCadsta
 
 
 CADSTAR_SCH_ARCHIVE_LOADER::SYMDEF_ID
-CADSTAR_SCH_ARCHIVE_LOADER::getSymDefFromName( const wxString& aSymdefName,
-                                               const wxString& aSymDefAlternate )
+CADSTAR_SCH_ARCHIVE_LOADER::getSymDefFromName( const wxString& aSymdefName, const wxString& aSymDefAlternate )
 {
-    if( m_SymDefNamesCache.size() != Library.SymbolDefinitions.size() )
+    if( m_SymDefNamesCache.size() != m_Library.m_SymbolDefinitions.size() )
     {
         // Re-initialise
         m_SymDefNamesCache.clear();
         m_DefaultSymDefNamesCache.clear();
 
         // Create a lower case cache to avoid searching each time
-        for( auto& [id, symdef] : Library.SymbolDefinitions )
+        for( auto& [id, symdef] : m_Library.m_SymbolDefinitions )
         {
-            wxString refKey = symdef.ReferenceName.Lower();
-            wxString altKey = symdef.Alternate.Lower();
+            wxString refKey = symdef.m_ReferenceName.Lower();
+            wxString altKey = symdef.m_Alternate.Lower();
 
             m_SymDefNamesCache[{ refKey, altKey }] = id;
 
@@ -2918,8 +2901,8 @@ CADSTAR_SCH_ARCHIVE_LOADER::getSymDefFromName( const wxString& aSymdefName,
 bool CADSTAR_SCH_ARCHIVE_LOADER::isAttributeVisible( const ATTRIBUTE_ID& aCadstarAttributeID )
 {
     // Use CADSTAR visibility settings to determine if an attribute is visible
-    if( AttrColors.AttributeColors.find( aCadstarAttributeID ) != AttrColors.AttributeColors.end() )
-        return AttrColors.AttributeColors.at( aCadstarAttributeID ).IsVisible;
+    if( m_AttrColors.m_AttributeColors.find( aCadstarAttributeID ) != m_AttrColors.m_AttributeColors.end() )
+        return m_AttrColors.m_AttributeColors.at( aCadstarAttributeID ).m_IsVisible;
 
     return false; // If there is no visibility setting, assume not displayed
 }
@@ -2927,19 +2910,19 @@ bool CADSTAR_SCH_ARCHIVE_LOADER::isAttributeVisible( const ATTRIBUTE_ID& aCadsta
 
 int CADSTAR_SCH_ARCHIVE_LOADER::getLineThickness( const LINECODE_ID& aCadstarLineCodeID )
 {
-    wxCHECK( Assignments.Codedefs.LineCodes.find( aCadstarLineCodeID ) != Assignments.Codedefs.LineCodes.end(),
+    wxCHECK( m_Assignments.m_Codedefs.m_LineCodes.find( aCadstarLineCodeID ) != m_Assignments.m_Codedefs.m_LineCodes.end(),
              schIUScale.MilsToIU( DEFAULT_WIRE_WIDTH_MILS ) );
 
-    return getKiCadLength( Assignments.Codedefs.LineCodes.at( aCadstarLineCodeID ).Width, 6.0 );
+    return getKiCadLength( m_Assignments.m_Codedefs.m_LineCodes.at( aCadstarLineCodeID ).m_Width, 6.0 );
 }
 
 
 LINE_STYLE CADSTAR_SCH_ARCHIVE_LOADER::getLineStyle( const LINECODE_ID& aCadstarLineCodeID )
 {
-    wxCHECK( Assignments.Codedefs.LineCodes.find( aCadstarLineCodeID ) != Assignments.Codedefs.LineCodes.end(),
+    wxCHECK( m_Assignments.m_Codedefs.m_LineCodes.find( aCadstarLineCodeID ) != m_Assignments.m_Codedefs.m_LineCodes.end(),
              LINE_STYLE::SOLID );
 
-    switch( Assignments.Codedefs.LineCodes.at( aCadstarLineCodeID ).Style )
+    switch( m_Assignments.m_Codedefs.m_LineCodes.at( aCadstarLineCodeID ).m_Style )
     {
     case LINESTYLE::DASH:       return LINE_STYLE::DASH;
     case LINESTYLE::DASHDOT:    return LINE_STYLE::DASHDOT;
@@ -2954,10 +2937,10 @@ LINE_STYLE CADSTAR_SCH_ARCHIVE_LOADER::getLineStyle( const LINECODE_ID& aCadstar
 CADSTAR_SCH_ARCHIVE_LOADER::TEXTCODE
 CADSTAR_SCH_ARCHIVE_LOADER::getTextCode( const TEXTCODE_ID& aCadstarTextCodeID )
 {
-    wxCHECK( Assignments.Codedefs.TextCodes.find( aCadstarTextCodeID ) != Assignments.Codedefs.TextCodes.end(),
+    wxCHECK( m_Assignments.m_Codedefs.m_TextCodes.find( aCadstarTextCodeID ) != m_Assignments.m_Codedefs.m_TextCodes.end(),
              TEXTCODE() );
 
-    return Assignments.Codedefs.TextCodes.at( aCadstarTextCodeID );
+    return m_Assignments.m_Codedefs.m_TextCodes.at( aCadstarTextCodeID );
 }
 
 
@@ -2965,36 +2948,36 @@ int CADSTAR_SCH_ARCHIVE_LOADER::getTextHeightFromTextCode( const TEXTCODE_ID& aC
 {
     TEXTCODE txtCode = getTextCode( aCadstarTextCodeID );
 
-    return KiROUND( (double) getKiCadLength( txtCode.Height, 50.0 ) * TXT_HEIGHT_RATIO );
+    return KiROUND( (double) getKiCadLength( txtCode.m_Height, 50.0 ) * TXT_HEIGHT_RATIO );
 }
 
 
 wxString CADSTAR_SCH_ARCHIVE_LOADER::getAttributeName( const ATTRIBUTE_ID& aCadstarAttributeID )
 {
-    wxCHECK( Assignments.Codedefs.AttributeNames.find( aCadstarAttributeID )
-                     != Assignments.Codedefs.AttributeNames.end(),
+    wxCHECK( m_Assignments.m_Codedefs.m_AttributeNames.find( aCadstarAttributeID )
+                     != m_Assignments.m_Codedefs.m_AttributeNames.end(),
              aCadstarAttributeID );
 
-    return Assignments.Codedefs.AttributeNames.at( aCadstarAttributeID ).Name;
+    return m_Assignments.m_Codedefs.m_AttributeNames.at( aCadstarAttributeID ).m_Name;
 }
 
 
 CADSTAR_SCH_ARCHIVE_LOADER::PART
 CADSTAR_SCH_ARCHIVE_LOADER::getPart( const PART_ID& aCadstarPartID )
 {
-    wxCHECK( Parts.PartDefinitions.find( aCadstarPartID ) != Parts.PartDefinitions.end(), PART() );
+    wxCHECK( m_Parts.m_PartDefinitions.find( aCadstarPartID ) != m_Parts.m_PartDefinitions.end(), PART() );
 
-    return Parts.PartDefinitions.at( aCadstarPartID );
+    return m_Parts.m_PartDefinitions.at( aCadstarPartID );
 }
 
 
 CADSTAR_SCH_ARCHIVE_LOADER::ROUTECODE
 CADSTAR_SCH_ARCHIVE_LOADER::getRouteCode( const ROUTECODE_ID& aCadstarRouteCodeID )
 {
-    wxCHECK( Assignments.Codedefs.RouteCodes.find( aCadstarRouteCodeID ) != Assignments.Codedefs.RouteCodes.end(),
+    wxCHECK( m_Assignments.m_Codedefs.m_RouteCodes.find( aCadstarRouteCodeID ) != m_Assignments.m_Codedefs.m_RouteCodes.end(),
              ROUTECODE() );
 
-    return Assignments.Codedefs.RouteCodes.at( aCadstarRouteCodeID );
+    return m_Assignments.m_Codedefs.m_RouteCodes.at( aCadstarRouteCodeID );
 }
 
 
@@ -3003,11 +2986,11 @@ CADSTAR_SCH_ARCHIVE_LOADER::getPartDefinitionPin( const PART& aCadstarPart, cons
                                                   const TERMINAL_ID& aTerminalID )
 {
     for( std::pair<PART_DEFINITION_PIN_ID, PART::DEFINITION::PIN> pinPair :
-         aCadstarPart.Definition.Pins )
+         aCadstarPart.m_Definition.m_Pins )
     {
         PART::DEFINITION::PIN partPin = pinPair.second;
 
-        if( partPin.TerminalGate == aGateID && partPin.TerminalPin == aTerminalID )
+        if( partPin.m_TerminalGate == aGateID && partPin.m_TerminalPin == aTerminalID )
             return partPin;
     }
 
@@ -3134,17 +3117,17 @@ void CADSTAR_SCH_ARCHIVE_LOADER::applyTextCodeIfExists( EDA_TEXT*          aKiCa
     wxString escapedText = HandleTextOverbar( aKiCadTextItem->GetText() );
     aKiCadTextItem->SetText( escapedText );
 
-    if( !Assignments.Codedefs.TextCodes.count( aCadstarTextCodeID ) )
+    if( !m_Assignments.m_Codedefs.m_TextCodes.count( aCadstarTextCodeID ) )
         return;
 
     TEXTCODE textCode = getTextCode( aCadstarTextCodeID );
-    int      textHeight = KiROUND( (double) getKiCadLength( textCode.Height, 50.0 ) * TXT_HEIGHT_RATIO );
-    int      textWidth = getKiCadLength( textCode.Width, 50.0 );
+    int      textHeight = KiROUND( (double) getKiCadLength( textCode.m_Height, 50.0 ) * TXT_HEIGHT_RATIO );
+    int      textWidth = getKiCadLength( textCode.m_Width, 50.0 );
 
     // The width is zero for all non-cadstar fonts. Using a width equal to 2/3 the height seems
     // to work well for most fonts.
     if( textWidth == 0 )
-        textWidth = getKiCadLength( 2LL * textCode.Height / 3LL, 50.0 );
+        textWidth = getKiCadLength( 2LL * textCode.m_Height / 3LL, 50.0 );
 
     aKiCadTextItem->SetTextWidth( textWidth );
     aKiCadTextItem->SetTextHeight( textHeight );
@@ -3155,8 +3138,8 @@ void CADSTAR_SCH_ARCHIVE_LOADER::applyTextCodeIfExists( EDA_TEXT*          aKiCa
 #endif
 
     // Must come after SetTextSize()
-    aKiCadTextItem->SetBold( textCode.Font.Modifier1 == FONT_BOLD );
-    aKiCadTextItem->SetItalic( textCode.Font.Italic );
+    aKiCadTextItem->SetBold( textCode.m_Font.m_Modifier1 == FONT_BOLD );
+    aKiCadTextItem->SetItalic( textCode.m_Font.m_Italic );
 }
 
 
@@ -3343,12 +3326,12 @@ SCH_TEXT* CADSTAR_SCH_ARCHIVE_LOADER::getKiCadSchText( const TEXT& aCadstarTextE
     SCH_TEXT* kiTxt = new SCH_TEXT();
 
     kiTxt->SetParent( m_schematic ); // set to the schematic for now to avoid asserts
-    kiTxt->SetPosition( getKiCadPoint( aCadstarTextElement.Position ) );
-    kiTxt->SetText( aCadstarTextElement.Text );
+    kiTxt->SetPosition( getKiCadPoint( aCadstarTextElement.m_Position ) );
+    kiTxt->SetText( aCadstarTextElement.m_Text );
 
-    applyTextSettings( kiTxt, aCadstarTextElement.TextCodeID, aCadstarTextElement.Alignment,
-                       aCadstarTextElement.Justification, aCadstarTextElement.OrientAngle,
-                       aCadstarTextElement.Mirror );
+    applyTextSettings( kiTxt, aCadstarTextElement.m_TextCodeID, aCadstarTextElement.m_Alignment,
+                       aCadstarTextElement.m_Justification, aCadstarTextElement.m_OrientAngle,
+                       aCadstarTextElement.m_Mirror );
 
     return kiTxt;
 }
@@ -3517,39 +3500,39 @@ void CADSTAR_SCH_ARCHIVE_LOADER::fixUpLibraryPins( LIB_SYMBOL* aSymbolToFix, int
 std::pair<VECTOR2I, VECTOR2I>
 CADSTAR_SCH_ARCHIVE_LOADER::getFigureExtentsKiCad( const FIGURE& aCadstarFigure )
 {
-    VECTOR2I upperLeft( Assignments.Settings.DesignLimit.x, 0 );
-    VECTOR2I lowerRight( 0, Assignments.Settings.DesignLimit.y );
+    VECTOR2I upperLeft( m_Assignments.m_Settings.m_DesignLimit.x, 0 );
+    VECTOR2I lowerRight( 0, m_Assignments.m_Settings.m_DesignLimit.y );
 
-    for( const VERTEX& v : aCadstarFigure.Shape.Vertices )
+    for( const VERTEX& v : aCadstarFigure.m_Shape.m_Vertices )
     {
-        if( upperLeft.x > v.End.x )
-            upperLeft.x = v.End.x;
+        if( upperLeft.x > v.m_End.x )
+            upperLeft.x = v.m_End.x;
 
-        if( upperLeft.y < v.End.y )
-            upperLeft.y = v.End.y;
+        if( upperLeft.y < v.m_End.y )
+            upperLeft.y = v.m_End.y;
 
-        if( lowerRight.x < v.End.x )
-            lowerRight.x = v.End.x;
+        if( lowerRight.x < v.m_End.x )
+            lowerRight.x = v.m_End.x;
 
-        if( lowerRight.y > v.End.y )
-            lowerRight.y = v.End.y;
+        if( lowerRight.y > v.m_End.y )
+            lowerRight.y = v.m_End.y;
     }
 
-    for( CUTOUT cutout : aCadstarFigure.Shape.Cutouts )
+    for( CUTOUT cutout : aCadstarFigure.m_Shape.m_Cutouts )
     {
-        for( const VERTEX& v : aCadstarFigure.Shape.Vertices )
+        for( const VERTEX& v : aCadstarFigure.m_Shape.m_Vertices )
         {
-            if( upperLeft.x > v.End.x )
-                upperLeft.x = v.End.x;
+            if( upperLeft.x > v.m_End.x )
+                upperLeft.x = v.m_End.x;
 
-            if( upperLeft.y < v.End.y )
-                upperLeft.y = v.End.y;
+            if( upperLeft.y < v.m_End.y )
+                upperLeft.y = v.m_End.y;
 
-            if( lowerRight.x < v.End.x )
-                lowerRight.x = v.End.x;
+            if( lowerRight.x < v.m_End.x )
+                lowerRight.x = v.m_End.x;
 
-            if( lowerRight.y > v.End.y )
-                lowerRight.y = v.End.y;
+            if( lowerRight.y > v.m_End.y )
+                lowerRight.y = v.m_End.y;
         }
     }
 

@@ -36,7 +36,7 @@ void CADSTAR_SCH_ARCHIVE_PARSER::Parse()
     if( m_progressReporter )
         m_progressReporter->BeginPhase( 0 ); // Read file
 
-    m_rootNode = LoadArchiveFile( Filename, wxT( "CADSTARSCM" ), m_progressReporter );
+    m_rootNode = LoadArchiveFile( m_Filename, wxT( "CADSTARSCM" ), m_progressReporter );
 
     if( m_progressReporter )
     {
@@ -60,12 +60,12 @@ void CADSTAR_SCH_ARCHIVE_PARSER::Parse()
     {
         if( cNode->GetName() == wxT( "HEADER" ) )
         {
-            Header.Parse( cNode, &m_context );
+            m_Header.Parse( cNode, &m_context );
 
-            switch( Header.Resolution )
+            switch( m_Header.m_Resolution )
             {
             case RESOLUTION::HUNDREDTH_MICRON:
-                KiCadUnitDivider = (long) 1e5 / (long) SCH_IU_PER_MM;
+                m_KiCadUnitDivider = (long) 1e5 / (long) SCH_IU_PER_MM;
                 break;
 
             default:
@@ -75,11 +75,11 @@ void CADSTAR_SCH_ARCHIVE_PARSER::Parse()
         }
         else if( cNode->GetName() == wxT( "ASSIGNMENTS" ) )
         {
-            Assignments.Parse( cNode, &m_context );
+            m_Assignments.Parse( cNode, &m_context );
         }
         else if( cNode->GetName() == wxT( "LIBRARY" ) )
         {
-            Library.Parse( cNode, &m_context );
+            m_Library.Parse( cNode, &m_context );
         }
         else if( cNode->GetName() == wxT( "DEFAULTS" ) )
         {
@@ -89,15 +89,15 @@ void CADSTAR_SCH_ARCHIVE_PARSER::Parse()
         }
         else if( cNode->GetName() == wxT( "PARTS" ) )
         {
-            Parts.Parse( cNode, &m_context );
+            m_Parts.Parse( cNode, &m_context );
         }
         else if( cNode->GetName() == wxT( "SHEETS" ) )
         {
-            Sheets.Parse( cNode, &m_context );
+            m_Sheets.Parse( cNode, &m_context );
         }
         else if( cNode->GetName() == wxT( "SCHEMATIC" ) )
         {
-            Schematic.Parse( cNode, &m_context );
+            m_Schematic.Parse( cNode, &m_context );
         }
         else if( cNode->GetName() == wxT( "DISPLAY" ) )
         {
@@ -109,7 +109,7 @@ void CADSTAR_SCH_ARCHIVE_PARSER::Parse()
             {
                 if( subNode->GetName() == wxT( "ATTRCOLORS" ) )
                 {
-                    AttrColors.Parse( subNode, &m_context );
+                    m_AttrColors.Parse( subNode, &m_context );
                 }
                 else if( subNode->GetName() == wxT( "SCMITEMCOLORS" ) )
                 {
@@ -124,7 +124,7 @@ void CADSTAR_SCH_ARCHIVE_PARSER::Parse()
                             for( ; sub3Node; sub3Node = sub3Node->GetNext() )
                             {
                                 if( sub3Node->GetName() == wxT( "PARTNAMECOL" ) )
-                                    SymbolPartNameColor.Parse( sub3Node, &m_context );
+                                    m_SymbolPartNameColor.Parse( sub3Node, &m_context );
                             }
                         }
                     }
@@ -316,24 +316,24 @@ void CADSTAR_SCH_ARCHIVE_PARSER::ASSIGNMENTS_SCM::Parse( XNODE* aNode, PARSER_CO
     {
         if( cNode->GetName() == wxT( "CODEDEFS" ) )
         {
-            Codedefs.Parse( cNode, aContext );
+            m_Codedefs.Parse( cNode, aContext );
         }
         else if( cNode->GetName() == wxT( "SETTINGS" ) )
         {
             settingsParsed = true;
-            Settings.Parse( cNode, aContext );
+            m_Settings.Parse( cNode, aContext );
         }
         else if( cNode->GetName() == wxT( "GRIDS" ) )
         {
-            Grids.Parse( cNode, aContext );
+            m_Grids.Parse( cNode, aContext );
         }
         else if( cNode->GetName() == wxT( "NETCLASSEDITATTRIBSETTINGS" ) )
         {
-            NetclassEditAttributeSettings = true;
+            m_NetclassEditAttributeSettings = true;
         }
         else if( cNode->GetName() == wxT( "SPCCLASSEDITATTRIBSETTINGS" ) )
         {
-            SpacingclassEditAttributeSettings = true;
+            m_SpacingclassEditAttributeSettings = true;
         }
         else
         {
@@ -350,11 +350,11 @@ void CADSTAR_SCH_ARCHIVE_PARSER::TERMINAL::Parse( XNODE* aNode, PARSER_CONTEXT* 
 {
     wxCHECK( aNode->GetName() == wxT( "TERMINAL" ), );
 
-    ID             = GetXmlAttributeIDLong( aNode, 0 );
-    TerminalCodeID = GetXmlAttributeIDString( aNode, 1 );
+    m_ID             = GetXmlAttributeIDLong( aNode, 0 );
+    m_TerminalCodeID = GetXmlAttributeIDString( aNode, 1 );
 
     XNODE*   cNode    = aNode->GetChildren();
-    wxString location = wxString::Format( "TERMINAL %ld", ID );
+    wxString location = wxString::Format( "TERMINAL %ld", m_ID );
 
     if( !cNode )
         THROW_MISSING_NODE_IO_ERROR( wxT( "PT" ), location );
@@ -364,9 +364,9 @@ void CADSTAR_SCH_ARCHIVE_PARSER::TERMINAL::Parse( XNODE* aNode, PARSER_CONTEXT* 
         wxString cNodeName = cNode->GetName();
 
         if( cNodeName == wxT( "ORIENT" ) )
-            OrientAngle = GetXmlAttributeIDLong( cNode, 0 );
+            m_OrientAngle = GetXmlAttributeIDLong( cNode, 0 );
         else if( cNodeName == wxT( "PT" ) )
-            Position.Parse( cNode, aContext );
+            m_Position.Parse( cNode, aContext );
         else
             WARN_UNKNOWN_NODE_IO_ERROR( cNodeName, location );
     }
@@ -378,8 +378,8 @@ void CADSTAR_SCH_ARCHIVE_PARSER::PIN_NUM_LABEL_LOC::Parse( XNODE* aNode, PARSER_
     wxCHECK( aNode->GetName() == wxT( "PINLABELLOC" )
                      || aNode->GetName() == wxT( "PINNUMNAMELOC" ), );
 
-    TerminalID = GetXmlAttributeIDLong( aNode, 0 );
-    TextCodeID = GetXmlAttributeIDString( aNode, 1 );
+    m_TerminalID = GetXmlAttributeIDLong( aNode, 0 );
+    m_TextCodeID = GetXmlAttributeIDString( aNode, 1 );
 
     //Parse child nodes
     XNODE* cNode = aNode->GetChildren();
@@ -392,7 +392,7 @@ void CADSTAR_SCH_ARCHIVE_PARSER::PIN_NUM_LABEL_LOC::Parse( XNODE* aNode, PARSER_
             WARN_UNKNOWN_NODE_IO_ERROR( cNode->GetName(), aNode->GetName() );
     }
 
-    if( Position.x == UNDEFINED_VALUE || Position.y == UNDEFINED_VALUE )
+    if( m_Position.x == UNDEFINED_VALUE || m_Position.y == UNDEFINED_VALUE )
         THROW_MISSING_NODE_IO_ERROR( wxT( "PT" ), aNode->GetName() );
 }
 
@@ -417,19 +417,19 @@ void CADSTAR_SCH_ARCHIVE_PARSER::SYMDEF_SCM::Parse( XNODE* aNode, PARSER_CONTEXT
         {
             TERMINAL term;
             term.Parse( cNode, aContext );
-            Terminals.insert( std::make_pair( term.ID, term ) );
+            m_Terminals.insert( std::make_pair( term.m_ID, term ) );
         }
         else if( cNodeName == wxT( "PINLABELLOC" ) )
         {
             PIN_NUM_LABEL_LOC loc;
             loc.Parse( cNode, aContext );
-            PinLabelLocations.insert( std::make_pair( loc.TerminalID, loc ) );
+            m_PinLabelLocations.insert( std::make_pair( loc.m_TerminalID, loc ) );
         }
         else if( cNodeName == wxT( "PINNUMNAMELOC" ) )
         {
             PIN_NUM_LABEL_LOC loc;
             loc.Parse( cNode, aContext );
-            PinNumberLocations.insert( std::make_pair( loc.TerminalID, loc ) );
+            m_PinNumberLocations.insert( std::make_pair( loc.m_TerminalID, loc ) );
         }
         else
         {
@@ -437,7 +437,7 @@ void CADSTAR_SCH_ARCHIVE_PARSER::SYMDEF_SCM::Parse( XNODE* aNode, PARSER_CONTEXT
         }
     }
 
-    if( !Stub && ( Origin.x == UNDEFINED_VALUE || Origin.y == UNDEFINED_VALUE ) )
+    if( !m_Stub && ( m_Origin.x == UNDEFINED_VALUE || m_Origin.y == UNDEFINED_VALUE ) )
         THROW_MISSING_PARAMETER_IO_ERROR( wxT( "PT" ), aNode->GetName() );
 }
 
@@ -456,7 +456,7 @@ void CADSTAR_SCH_ARCHIVE_PARSER::LIBRARY_SCM::Parse( XNODE* aNode, PARSER_CONTEX
         {
             SYMDEF_SCM symdef;
             symdef.Parse( cNode, aContext );
-            SymbolDefinitions.insert( std::make_pair( symdef.ID, symdef ) );
+            m_SymbolDefinitions.insert( std::make_pair( symdef.m_ID, symdef ) );
         }
         else if( cNodeName == wxT( "HIERARCHY" ) )
         {
@@ -488,8 +488,8 @@ void CADSTAR_SCH_ARCHIVE_PARSER::SHEETS::Parse( XNODE* aNode, PARSER_CONTEXT* aC
         {
             LAYER_ID   id   = GetXmlAttributeIDString( cNode, 0 );
             SHEET_NAME name = GetXmlAttributeIDString( cNode, 1 );
-            SheetNames.insert( std::make_pair( id, name ) );
-            SheetOrder.push_back( id );
+            m_SheetNames.insert( std::make_pair( id, name ) );
+            m_SheetOrder.push_back( id );
         }
         else
         {
@@ -503,7 +503,7 @@ void CADSTAR_SCH_ARCHIVE_PARSER::COMP::Parse( XNODE* aNode, PARSER_CONTEXT* aCon
 {
     wxCHECK( aNode->GetName() == wxT( "COMP" ), );
 
-    Designator = GetXmlAttributeIDString( aNode, 0 );
+    m_Designator = GetXmlAttributeIDString( aNode, 0 );
 
     XNODE* cNode = aNode->GetChildren();
 
@@ -511,12 +511,12 @@ void CADSTAR_SCH_ARCHIVE_PARSER::COMP::Parse( XNODE* aNode, PARSER_CONTEXT* aCon
     {
         if( cNode->GetName() == wxT( "READONLY" ) )
         {
-            ReadOnly = true;
+            m_ReadOnly = true;
         }
         else if( cNode->GetName() == wxT( "ATTRLOC" ) )
         {
-            AttrLoc.Parse( cNode, aContext );
-            HasLocation = true;
+            m_AttrLoc.Parse( cNode, aContext );
+            m_HasLocation = true;
         }
         else
         {
@@ -530,7 +530,7 @@ void CADSTAR_SCH_ARCHIVE_PARSER::PARTREF::Parse( XNODE* aNode, PARSER_CONTEXT* a
 {
     wxCHECK( aNode->GetName() == wxT( "PARTREF" ), );
 
-    RefID = GetXmlAttributeIDString( aNode, 0 );
+    m_RefID = GetXmlAttributeIDString( aNode, 0 );
 
     XNODE* cNode = aNode->GetChildren();
 
@@ -538,12 +538,12 @@ void CADSTAR_SCH_ARCHIVE_PARSER::PARTREF::Parse( XNODE* aNode, PARSER_CONTEXT* a
     {
         if( cNode->GetName() == wxT( "READONLY" ) )
         {
-            ReadOnly = true;
+            m_ReadOnly = true;
         }
         else if( cNode->GetName() == wxT( "ATTRLOC" ) )
         {
-            AttrLoc.Parse( cNode, aContext );
-            HasLocation = true;
+            m_AttrLoc.Parse( cNode, aContext );
+            m_HasLocation = true;
         }
         else
         {
@@ -557,7 +557,7 @@ void CADSTAR_SCH_ARCHIVE_PARSER::TERMATTR::Parse( XNODE* aNode, PARSER_CONTEXT* 
 {
     wxCHECK( aNode->GetName() == wxT( "TERMATTR" ), /* void */ );
 
-    TerminalID = GetXmlAttributeIDLong( aNode, 0 );
+    m_TerminalID = GetXmlAttributeIDLong( aNode, 0 );
 
     XNODE* cNode = aNode->GetChildren();
 
@@ -567,7 +567,7 @@ void CADSTAR_SCH_ARCHIVE_PARSER::TERMATTR::Parse( XNODE* aNode, PARSER_CONTEXT* 
         {
             ATTRIBUTE_VALUE val;
             val.Parse( cNode, aContext );
-            Attributes.push_back( val );
+            m_Attributes.push_back( val );
         }
         else
         {
@@ -581,8 +581,8 @@ void CADSTAR_SCH_ARCHIVE_PARSER::SYMPINNAME_LABEL::Parse( XNODE* aNode, PARSER_C
 {
     wxCHECK( aNode->GetName() == wxT( "SYMPINNAME" ) || aNode->GetName() == wxT( "SYMPINLABEL" ), );
 
-    TerminalID  = GetXmlAttributeIDLong( aNode, 0 );
-    NameOrLabel = GetXmlAttributeIDString( aNode, 1 );
+    m_TerminalID  = GetXmlAttributeIDLong( aNode, 0 );
+    m_NameOrLabel = GetXmlAttributeIDString( aNode, 1 );
 
     XNODE* cNode = aNode->GetChildren();
 
@@ -590,8 +590,8 @@ void CADSTAR_SCH_ARCHIVE_PARSER::SYMPINNAME_LABEL::Parse( XNODE* aNode, PARSER_C
     {
         if( cNode->GetName() == wxT( "ATTRLOC" ) )
         {
-            AttrLoc.Parse( cNode, aContext );
-            HasLocation = true;
+            m_AttrLoc.Parse( cNode, aContext );
+            m_HasLocation = true;
         }
         else
         {
@@ -605,8 +605,8 @@ void CADSTAR_SCH_ARCHIVE_PARSER::SYMBOL::PIN_NUM::Parse( XNODE* aNode, PARSER_CO
 {
     wxCHECK( aNode->GetName() == wxT( "PINNUM" ), );
 
-    TerminalID = GetXmlAttributeIDLong( aNode, 0 );
-    PinNum     = GetXmlAttributeIDLong( aNode, 1 );
+    m_TerminalID = GetXmlAttributeIDLong( aNode, 0 );
+    m_PinNum     = GetXmlAttributeIDLong( aNode, 1 );
 
     XNODE* cNode = aNode->GetChildren();
 
@@ -614,8 +614,8 @@ void CADSTAR_SCH_ARCHIVE_PARSER::SYMBOL::PIN_NUM::Parse( XNODE* aNode, PARSER_CO
     {
         if( cNode->GetName() == wxT( "ATTRLOC" ) )
         {
-            AttrLoc.Parse( cNode, aContext );
-            HasLocation = true;
+            m_AttrLoc.Parse( cNode, aContext );
+            m_HasLocation = true;
         }
         else
         {
@@ -637,17 +637,17 @@ void CADSTAR_SCH_ARCHIVE_PARSER::SYMBOLVARIANT::Parse( XNODE* aNode, PARSER_CONT
 
         if( cNodeName == wxT( "SIGNALREF" ) )
         {
-            Type = TYPE::SIGNALREF;
+            m_Type = TYPE::SIGNALREF;
             CheckNoNextNodes( cNode );
         }
         else if( cNodeName == wxT( "GLOBALSIGNAL" ) )
         {
-            Type      = TYPE::GLOBALSIGNAL;
-            Reference = GetXmlAttributeIDString( cNode, 0 );
+            m_Type      = TYPE::GLOBALSIGNAL;
+            m_Reference = GetXmlAttributeIDString( cNode, 0 );
         }
         else if( cNodeName == wxT( "TESTPOINT" ) )
         {
-            Type = TYPE::TESTPOINT;
+            m_Type = TYPE::TESTPOINT;
             CheckNoNextNodes( cNode );
         }
         else
@@ -662,8 +662,8 @@ void CADSTAR_SCH_ARCHIVE_PARSER::SIGNALREFERENCELINK::Parse( XNODE* aNode, PARSE
 {
     wxCHECK( aNode->GetName() == wxT( "SIGNALREFERENCELINK" ), );
 
-    TextCodeID = GetXmlAttributeIDString( aNode, 0 );
-    LayerID    = GetXmlAttributeIDString( aNode, 2 );
+    m_TextCodeID = GetXmlAttributeIDString( aNode, 0 );
+    m_LayerID    = GetXmlAttributeIDString( aNode, 2 );
 
     //Parse child nodes
     XNODE* cNode = aNode->GetChildren();
@@ -673,12 +673,12 @@ void CADSTAR_SCH_ARCHIVE_PARSER::SIGNALREFERENCELINK::Parse( XNODE* aNode, PARSE
         if( ParseSubNode( cNode, aContext ) )
             continue;
         else if( cNode->GetName() == wxT( "SIGREFTEXT" ) )
-            Text = GetXmlAttributeIDString( aNode, 0 );
+            m_Text = GetXmlAttributeIDString( aNode, 0 );
         else
             WARN_UNKNOWN_NODE_IO_ERROR( cNode->GetName(), aNode->GetName() );
     }
 
-    if( Position.x == UNDEFINED_VALUE || Position.y == UNDEFINED_VALUE )
+    if( m_Position.x == UNDEFINED_VALUE || m_Position.y == UNDEFINED_VALUE )
         THROW_MISSING_NODE_IO_ERROR( wxT( "PT" ), aNode->GetName() );
 }
 
@@ -687,13 +687,13 @@ void CADSTAR_SCH_ARCHIVE_PARSER::SYMBOL::Parse( XNODE* aNode, PARSER_CONTEXT* aC
 {
     wxCHECK( aNode->GetName() == wxT( "SYMBOL" ), );
 
-    ID       = GetXmlAttributeIDString( aNode, 0 );
-    SymdefID = GetXmlAttributeIDString( aNode, 1 );
-    LayerID  = GetXmlAttributeIDString( aNode, 2 );
+    m_ID       = GetXmlAttributeIDString( aNode, 0 );
+    m_SymdefID = GetXmlAttributeIDString( aNode, 1 );
+    m_LayerID  = GetXmlAttributeIDString( aNode, 2 );
 
     XNODE*   cNode        = aNode->GetChildren();
     bool     originParsed = false;
-    wxString location     = wxString::Format( "SYMBOL -> %s", ID );
+    wxString location     = wxString::Format( "SYMBOL -> %s", m_ID );
 
     for( ; cNode; cNode = cNode->GetNext() )
     {
@@ -701,99 +701,99 @@ void CADSTAR_SCH_ARCHIVE_PARSER::SYMBOL::Parse( XNODE* aNode, PARSER_CONTEXT* aC
 
         if( !originParsed && cNodeName == wxT( "PT" ) )
         {
-            Origin.Parse( cNode, aContext );
+            m_Origin.Parse( cNode, aContext );
             originParsed = true;
         }
         else if( cNodeName == wxT( "COMP" ) )
         {
-            ComponentRef.Parse( cNode, aContext );
-            IsComponent = true;
+            m_ComponentRef.Parse( cNode, aContext );
+            m_IsComponent = true;
         }
         else if( cNodeName == wxT( "PARTREF" ) )
         {
-            PartRef.Parse( cNode, aContext );
-            HasPartRef = true;
+            m_PartRef.Parse( cNode, aContext );
+            m_HasPartRef = true;
         }
         else if( cNodeName == wxT( "PARTNAMENOTVISIBLE" ) )
         {
-            PartNameVisible = false;
+            m_PartNameVisible = false;
         }
         else if( cNodeName == wxT( "VSYMMASTER" ) )
         {
-            VariantParentSymbolID = GetXmlAttributeIDString( cNode, 0 );
-            VariantID             = GetXmlAttributeIDString( cNode, 1 );
+            m_VariantParentSymbolID = GetXmlAttributeIDString( cNode, 0 );
+            m_VariantID             = GetXmlAttributeIDString( cNode, 1 );
         }
         else if( cNodeName == wxT( "GROUPREF" ) )
         {
-            GroupID = GetXmlAttributeIDString( cNode, 0 );
+            m_GroupID = GetXmlAttributeIDString( cNode, 0 );
         }
         else if( cNodeName == wxT( "REUSEBLOCKREF" ) )
         {
-            ReuseBlockRef.Parse( cNode, aContext );
+            m_ReuseBlockRef.Parse( cNode, aContext );
         }
         else if( cNodeName == wxT( "SIGNALREFERENCELINK" ) )
         {
-            SigRefLink.Parse( cNode, aContext );
+            m_SigRefLink.Parse( cNode, aContext );
         }
         else if( cNodeName == wxT( "ORIENT" ) )
         {
-            OrientAngle = GetXmlAttributeIDLong( cNode, 0 );
+            m_OrientAngle = GetXmlAttributeIDLong( cNode, 0 );
         }
         else if( cNodeName == wxT( "MIRROR" ) )
         {
-            Mirror = true;
+            m_Mirror = true;
         }
         else if( cNodeName == wxT( "FIX" ) )
         {
-            Fixed = true;
+            m_Fixed = true;
         }
         else if( cNodeName == wxT( "SCALE" ) )
         {
-            ScaleRatioNumerator   = GetXmlAttributeIDLong( cNode, 0 );
-            ScaleRatioDenominator = GetXmlAttributeIDLong( cNode, 1 );
+            m_ScaleRatioNumerator   = GetXmlAttributeIDLong( cNode, 0 );
+            m_ScaleRatioDenominator = GetXmlAttributeIDLong( cNode, 1 );
         }
         else if( cNodeName == wxT( "READABILITY" ) )
         {
-            Readability = ParseReadability( cNode );
+            m_Readability = ParseReadability( cNode );
         }
         else if( cNodeName == wxT( "GATE" ) )
         {
-            GateID = GetXmlAttributeIDString( cNode, 0 );
+            m_GateID = GetXmlAttributeIDString( cNode, 0 );
         }
         else if( cNodeName == wxT( "SYMBOLVARIANT" ) )
         {
-            IsSymbolVariant = true;
-            SymbolVariant.Parse( cNode, aContext );
+            m_IsSymbolVariant = true;
+            m_SymbolVariant.Parse( cNode, aContext );
         }
         else if( cNodeName == wxT( "TERMATTR" ) )
         {
             TERMATTR termattr;
             termattr.Parse( cNode, aContext );
-            TerminalAttributes.insert( std::make_pair( termattr.TerminalID, termattr ) );
+            m_TerminalAttributes.insert( std::make_pair( termattr.m_TerminalID, termattr ) );
         }
         else if( cNodeName == wxT( "SYMPINLABEL" ) )
         {
             SYMPINNAME_LABEL sympinname;
             sympinname.Parse( cNode, aContext );
-            PinLabels.insert( std::make_pair( sympinname.TerminalID, sympinname ) );
+            m_PinLabels.insert( std::make_pair( sympinname.m_TerminalID, sympinname ) );
         }
         else if( cNodeName == wxT( "SYMPINNAME" ) )
         {
             SYMPINNAME_LABEL sympinname;
             sympinname.Parse( cNode, aContext );
-            PinNames.insert( std::make_pair( sympinname.TerminalID, sympinname ) );
+            m_PinNames.insert( std::make_pair( sympinname.m_TerminalID, sympinname ) );
         }
         else if( cNodeName == wxT( "PINNUM" ) )
         {
             PIN_NUM pinNum;
             pinNum.Parse( cNode, aContext );
-            PinNumbers.insert( std::make_pair( pinNum.TerminalID, pinNum ) );
+            m_PinNumbers.insert( std::make_pair( pinNum.m_TerminalID, pinNum ) );
         }
         else if( cNodeName == wxT( "ATTR" ) )
         {
             ATTRIBUTE_VALUE attrVal;
             attrVal.Parse( cNode, aContext );
-            AttributeValues.insert( std::make_pair( attrVal.AttributeID, attrVal ) );
+            m_AttributeValues.insert( std::make_pair( attrVal.m_AttributeID, attrVal ) );
         }
         else
         {
@@ -810,7 +810,7 @@ void CADSTAR_SCH_ARCHIVE_PARSER::SIGLOC::Parse( XNODE* aNode, PARSER_CONTEXT* aC
 {
     wxCHECK( aNode->GetName() == wxT( "SIGLOC" ), );
 
-    TextCodeID = GetXmlAttributeIDString( aNode, 0 );
+    m_TextCodeID = GetXmlAttributeIDString( aNode, 0 );
 
     //Parse child nodes
     XNODE* cNode = aNode->GetChildren();
@@ -823,7 +823,7 @@ void CADSTAR_SCH_ARCHIVE_PARSER::SIGLOC::Parse( XNODE* aNode, PARSER_CONTEXT* aC
             WARN_UNKNOWN_NODE_IO_ERROR( cNode->GetName(), aNode->GetName() );
     }
 
-    if( Position.x == UNDEFINED_VALUE || Position.y == UNDEFINED_VALUE )
+    if( m_Position.x == UNDEFINED_VALUE || m_Position.y == UNDEFINED_VALUE )
         THROW_MISSING_NODE_IO_ERROR( wxT( "PT" ), aNode->GetName() );
 }
 
@@ -832,9 +832,9 @@ void CADSTAR_SCH_ARCHIVE_PARSER::BUS::Parse( XNODE* aNode, PARSER_CONTEXT* aCont
 {
     wxCHECK( aNode->GetName() == wxT( "BUS" ), );
 
-    ID         = GetXmlAttributeIDString( aNode, 0 );
-    LineCodeID = GetXmlAttributeIDString( aNode, 1 );
-    LayerID    = GetXmlAttributeIDString( aNode, 2 );
+    m_ID         = GetXmlAttributeIDString( aNode, 0 );
+    m_LineCodeID = GetXmlAttributeIDString( aNode, 1 );
+    m_LayerID    = GetXmlAttributeIDString( aNode, 2 );
 
     XNODE* cNode = aNode->GetChildren();
 
@@ -844,11 +844,11 @@ void CADSTAR_SCH_ARCHIVE_PARSER::BUS::Parse( XNODE* aNode, PARSER_CONTEXT* aCont
 
         if( SHAPE::IsShape( cNode ) )
         {
-            Shape.Parse( cNode, aContext );
+            m_Shape.Parse( cNode, aContext );
         }
         else if( cNodeName == wxT( "BUSNAME" ) )
         {
-            Name = GetXmlAttributeIDString( cNode, 0 );
+            m_Name = GetXmlAttributeIDString( cNode, 0 );
 
             XNODE* subNode = cNode->GetChildren();
 
@@ -856,8 +856,8 @@ void CADSTAR_SCH_ARCHIVE_PARSER::BUS::Parse( XNODE* aNode, PARSER_CONTEXT* aCont
             {
                 if( subNode->GetName() == wxT( "SIGLOC" ) )
                 {
-                    BusLabel.Parse( subNode, aContext );
-                    HasBusLabel = true;
+                    m_BusLabel.Parse( subNode, aContext );
+                    m_HasBusLabel = true;
                 }
                 else
                 {
@@ -877,8 +877,8 @@ void CADSTAR_SCH_ARCHIVE_PARSER::BLOCK::Parse( XNODE* aNode, PARSER_CONTEXT* aCo
 {
     wxCHECK( aNode->GetName() == wxT( "BLOCK" ), );
 
-    ID      = GetXmlAttributeIDString( aNode, 0 );
-    LayerID = GetXmlAttributeIDString( aNode, 2 );
+    m_ID      = GetXmlAttributeIDString( aNode, 0 );
+    m_LayerID = GetXmlAttributeIDString( aNode, 2 );
 
     XNODE* cNode = aNode->GetChildren();
 
@@ -888,29 +888,29 @@ void CADSTAR_SCH_ARCHIVE_PARSER::BLOCK::Parse( XNODE* aNode, PARSER_CONTEXT* aCo
 
         if( cNodeName == wxT( "CLONE" ) )
         {
-            Type = TYPE::CLONE;
+            m_Type = TYPE::CLONE;
         }
         else if( cNodeName == wxT( "PARENT" ) )
         {
-            Type         = TYPE::PARENT;
-            AssocLayerID = GetXmlAttributeIDString( cNode, 0 );
+            m_Type         = TYPE::PARENT;
+            m_AssocLayerID = GetXmlAttributeIDString( cNode, 0 );
         }
         else if( cNodeName == wxT( "CHILD" ) )
         {
-            Type         = TYPE::CHILD;
-            AssocLayerID = GetXmlAttributeIDString( cNode, 0 );
+            m_Type         = TYPE::CHILD;
+            m_AssocLayerID = GetXmlAttributeIDString( cNode, 0 );
         }
         else if( cNodeName == wxT( "BLOCKNAME" ) )
         {
-            Name           = GetXmlAttributeIDString( cNode, 0 );
+            m_Name         = GetXmlAttributeIDString( cNode, 0 );
             XNODE* subNode = cNode->GetChildren();
 
             if( subNode )
             {
                 if( subNode->GetName() == wxT( "ATTRLOC" ) )
                 {
-                    BlockLabel.Parse( subNode, aContext );
-                    HasBlockLabel = true;
+                    m_BlockLabel.Parse( subNode, aContext );
+                    m_HasBlockLabel = true;
                 }
                 else
                 {
@@ -922,13 +922,13 @@ void CADSTAR_SCH_ARCHIVE_PARSER::BLOCK::Parse( XNODE* aNode, PARSER_CONTEXT* aCo
         {
             TERMINAL term;
             term.Parse( cNode, aContext );
-            Terminals.insert( std::make_pair( term.ID, term ) );
+            m_Terminals.insert( std::make_pair( term.m_ID, term ) );
         }
         else if( cNodeName == wxT( "FIGURE" ) )
         {
             FIGURE figure;
             figure.Parse( cNode, aContext );
-            Figures.insert( std::make_pair( figure.ID, figure ) );
+            Figures.insert( std::make_pair( figure.m_ID, figure ) );
         }
         else
         {
@@ -942,10 +942,9 @@ void CADSTAR_SCH_ARCHIVE_PARSER::NET_SCH::SYM_TERM::Parse( XNODE* aNode, PARSER_
 {
     wxASSERT( aNode->GetName() == wxT( "TERM" ) );
 
-    ID         = GetXmlAttributeIDString( aNode, 0 );
-    SymbolID   = GetXmlAttributeIDString( aNode, 1 );
-    TerminalID = GetXmlAttributeIDLong( aNode, 2 );
-
+    m_ID         = GetXmlAttributeIDString( aNode, 0 );
+    m_SymbolID   = GetXmlAttributeIDString( aNode, 1 );
+    m_TerminalID = GetXmlAttributeIDLong( aNode, 2 );
 
     XNODE* cNode = aNode->GetChildren();
 
@@ -955,8 +954,8 @@ void CADSTAR_SCH_ARCHIVE_PARSER::NET_SCH::SYM_TERM::Parse( XNODE* aNode, PARSER_
 
         if( cNodeName == wxT( "SIGLOC" ) )
         {
-            NetLabel.Parse( cNode, aContext );
-            HasNetLabel = true;
+            m_NetLabel.Parse( cNode, aContext );
+            m_HasNetLabel = true;
         }
         else
         {
@@ -970,9 +969,8 @@ void CADSTAR_SCH_ARCHIVE_PARSER::NET_SCH::BUS_TERM::Parse( XNODE* aNode, PARSER_
 {
     wxASSERT( aNode->GetName() == wxT( "BUSTERM" ) );
 
-    ID    = GetXmlAttributeIDString( aNode, 0 );
-    BusID = GetXmlAttributeIDString( aNode, 1 );
-
+    m_ID    = GetXmlAttributeIDString( aNode, 0 );
+    m_BusID = GetXmlAttributeIDString( aNode, 1 );
 
     XNODE* cNode             = aNode->GetChildren();
     bool   firstPointParsed  = false;
@@ -984,19 +982,19 @@ void CADSTAR_SCH_ARCHIVE_PARSER::NET_SCH::BUS_TERM::Parse( XNODE* aNode, PARSER_
 
         if( cNodeName == wxT( "SIGLOC" ) )
         {
-            NetLabel.Parse( cNode, aContext );
-            HasNetLabel = true;
+            m_NetLabel.Parse( cNode, aContext );
+            m_HasNetLabel = true;
         }
         else if( cNodeName == wxT( "PT" ) )
         {
             if( !firstPointParsed )
             {
-                FirstPoint.Parse( cNode, aContext );
+                m_FirstPoint.Parse( cNode, aContext );
                 firstPointParsed = true;
             }
             else if( !secondPointParsed )
             {
-                SecondPoint.Parse( cNode, aContext );
+                m_SecondPoint.Parse( cNode, aContext );
                 secondPointParsed = true;
             }
             else
@@ -1019,9 +1017,9 @@ void CADSTAR_SCH_ARCHIVE_PARSER::NET_SCH::BLOCK_TERM::Parse( XNODE* aNode, PARSE
 {
     wxASSERT( aNode->GetName() == wxT( "BLOCKTERM" ) );
 
-    ID         = GetXmlAttributeIDString( aNode, 0 );
-    BlockID    = GetXmlAttributeIDString( aNode, 1 );
-    TerminalID = GetXmlAttributeIDLong( aNode, 2 );
+    m_ID         = GetXmlAttributeIDString( aNode, 0 );
+    m_BlockID    = GetXmlAttributeIDString( aNode, 1 );
+    m_TerminalID = GetXmlAttributeIDLong( aNode, 2 );
 
     XNODE* cNode = aNode->GetChildren();
 
@@ -1031,8 +1029,8 @@ void CADSTAR_SCH_ARCHIVE_PARSER::NET_SCH::BLOCK_TERM::Parse( XNODE* aNode, PARSE
 
         if( cNodeName == wxT( "SIGLOC" ) )
         {
-            NetLabel.Parse( cNode, aContext );
-            HasNetLabel = true;
+            m_NetLabel.Parse( cNode, aContext );
+            m_HasNetLabel = true;
         }
         else
         {
@@ -1045,7 +1043,7 @@ void CADSTAR_SCH_ARCHIVE_PARSER::NET_SCH::BLOCK_TERM::Parse( XNODE* aNode, PARSE
 void CADSTAR_SCH_ARCHIVE_PARSER::NET_SCH::CONNECTION_SCH::Parse( XNODE* aNode, PARSER_CONTEXT* aContext )
 {
     ParseIdentifiers( aNode, aContext );
-    LayerID = GetXmlAttributeIDString( aNode, 3 );
+    m_LayerID = GetXmlAttributeIDString( aNode, 3 );
 
     XNODE* cNode = aNode->GetChildren();
 
@@ -1059,19 +1057,19 @@ void CADSTAR_SCH_ARCHIVE_PARSER::NET_SCH::CONNECTION_SCH::Parse( XNODE* aNode, P
         }
         else if( cNodeName == wxT( "PATH" ) )
         {
-            Path = ParseAllChildVertices( cNode, aContext, true );
+            m_Path = ParseAllChildVertices( cNode, aContext, true );
         }
         else if( cNodeName == wxT( "GROUPREF" ) )
         {
-            GroupID = GetXmlAttributeIDString( cNode, 0 );
+            m_GroupID = GetXmlAttributeIDString( cNode, 0 );
         }
         else if( cNodeName == wxT( "REUSEBLOCKREF" ) )
         {
-            ReuseBlockRef.Parse( cNode, aContext );
+            m_ReuseBlockRef.Parse( cNode, aContext );
         }
         else if( cNodeName == wxT( "CONLINECODE" ) )
         {
-            ConnectionLineCode = GetXmlAttributeIDString( cNode, 0 );
+            m_ConnectionLineCode = GetXmlAttributeIDString( cNode, 0 );
         }
         else
         {
@@ -1096,7 +1094,7 @@ void CADSTAR_SCH_ARCHIVE_PARSER::NET_SCH::Parse( XNODE* aNode, PARSER_CONTEXT* a
         {
             JUNCTION_SCH jpt;
             jpt.Parse( cNode, aContext );
-            Junctions.insert( std::make_pair( jpt.ID, jpt ) );
+            m_Junctions.insert( std::make_pair( jpt.m_ID, jpt ) );
         }
         else if( ParseSubNode( cNode, aContext ) )
         {
@@ -1106,31 +1104,31 @@ void CADSTAR_SCH_ARCHIVE_PARSER::NET_SCH::Parse( XNODE* aNode, PARSER_CONTEXT* a
         {
             SYM_TERM pin;
             pin.Parse( cNode, aContext );
-            Terminals.insert( std::make_pair( pin.ID, pin ) );
+            m_Terminals.insert( std::make_pair( pin.m_ID, pin ) );
         }
         else if( cNodeName == wxT( "BUSTERM" ) )
         {
             BUS_TERM bt;
             bt.Parse( cNode, aContext );
-            BusTerminals.insert( std::make_pair( bt.ID, bt ) );
+            m_BusTerminals.insert( std::make_pair( bt.m_ID, bt ) );
         }
         else if( cNodeName == wxT( "BLOCKTERM" ) )
         {
             BLOCK_TERM bt;
             bt.Parse( cNode, aContext );
-            BlockTerminals.insert( std::make_pair( bt.ID, bt ) );
+            m_BlockTerminals.insert( std::make_pair( bt.m_ID, bt ) );
         }
         else if( cNodeName == wxT( "DANGLER" ) )
         {
             DANGLER dang;
             dang.Parse( cNode, aContext );
-            Danglers.insert( std::make_pair( dang.ID, dang ) );
+            m_Danglers.insert( std::make_pair( dang.m_ID, dang ) );
         }
         else if( cNodeName == wxT( "CONN" ) )
         {
             CONNECTION_SCH conn;
             conn.Parse( cNode, aContext );
-            Connections.push_back( conn );
+            m_Connections.push_back( conn );
         }
         else
         {
@@ -1154,59 +1152,59 @@ void CADSTAR_SCH_ARCHIVE_PARSER::CADSTAR_SCHEMATIC::Parse( XNODE* aNode, PARSER_
         {
             GROUP group;
             group.Parse( cNode, aContext );
-            Groups.insert( std::make_pair( group.ID, group ) );
+            m_Groups.insert( std::make_pair( group.m_ID, group ) );
         }
         else if( cNodeName == wxT( "REUSEBLOCK" ) )
         {
             REUSEBLOCK reuseblock;
             reuseblock.Parse( cNode, aContext );
-            ReuseBlocks.insert( std::make_pair( reuseblock.ID, reuseblock ) );
+            m_ReuseBlocks.insert( std::make_pair( reuseblock.m_ID, reuseblock ) );
         }
         else if( cNodeName == wxT( "FIGURE" ) )
         {
             FIGURE figure;
             figure.Parse( cNode, aContext );
-            Figures.insert( std::make_pair( figure.ID, figure ) );
+            m_Figures.insert( std::make_pair( figure.m_ID, figure ) );
         }
         else if( cNodeName == wxT( "SYMBOL" ) )
         {
             SYMBOL sym;
             sym.Parse( cNode, aContext );
-            Symbols.insert( std::make_pair( sym.ID, sym ) );
+            m_Symbols.insert( std::make_pair( sym.m_ID, sym ) );
         }
         else if( cNodeName == wxT( "BUS" ) )
         {
             BUS bus;
             bus.Parse( cNode, aContext );
-            Buses.insert( std::make_pair( bus.ID, bus ) );
+            m_Buses.insert( std::make_pair( bus.m_ID, bus ) );
         }
         else if( cNodeName == wxT( "BLOCK" ) )
         {
             BLOCK block;
             block.Parse( cNode, aContext );
-            Blocks.insert( std::make_pair( block.ID, block ) );
+            m_Blocks.insert( std::make_pair( block.m_ID, block ) );
         }
         else if( cNodeName == wxT( "NET" ) )
         {
             NET_SCH net;
             net.Parse( cNode, aContext );
-            Nets.insert( std::make_pair( net.ID, net ) );
+            m_Nets.insert( std::make_pair( net.m_ID, net ) );
         }
         else if( cNodeName == wxT( "TEXT" ) )
         {
             TEXT txt;
             txt.Parse( cNode, aContext );
-            Texts.insert( std::make_pair( txt.ID, txt ) );
+            m_Texts.insert( std::make_pair( txt.m_ID, txt ) );
         }
         else if( cNodeName == wxT( "DOCSYMBOL" ) )
         {
             DOCUMENTATION_SYMBOL docsym;
             docsym.Parse( cNode, aContext );
-            DocumentationSymbols.insert( std::make_pair( docsym.ID, docsym ) );
+            m_DocumentationSymbols.insert( std::make_pair( docsym.m_ID, docsym ) );
         }
         else if( cNodeName == wxT( "VHIERARCHY" ) )
         {
-            VariantHierarchy.Parse( cNode, aContext );
+            m_VariantHierarchy.Parse( cNode, aContext );
         }
         else
         {
@@ -1222,8 +1220,8 @@ void CADSTAR_SCH_ARCHIVE_PARSER::NET_SCH::JUNCTION_SCH::Parse( XNODE* aNode, PAR
 {
     ParseIdentifiers( aNode, aContext );
 
-    TerminalCodeID = GetXmlAttributeIDString( aNode, 1 );
-    LayerID        = GetXmlAttributeIDString( aNode, 2 );
+    m_TerminalCodeID = GetXmlAttributeIDString( aNode, 1 );
+    m_LayerID        = GetXmlAttributeIDString( aNode, 2 );
 
     XNODE* cNode = aNode->GetChildren();
 
@@ -1235,8 +1233,8 @@ void CADSTAR_SCH_ARCHIVE_PARSER::NET_SCH::JUNCTION_SCH::Parse( XNODE* aNode, PAR
         }
         else if( cNode->GetName() == wxT( "SIGLOC" ) )
         {
-            NetLabel.Parse( cNode, aContext );
-            HasNetLabel = true;
+            m_NetLabel.Parse( cNode, aContext );
+            m_HasNetLabel = true;
         }
         else
         {
@@ -1251,9 +1249,9 @@ void CADSTAR_SCH_ARCHIVE_PARSER::NET_SCH::DANGLER::Parse( XNODE* aNode, PARSER_C
 {
     wxASSERT( aNode->GetName() == wxT( "DANGLER" ) );
 
-    ID             = GetXmlAttributeIDString( aNode, 0 );
-    TerminalCodeID = GetXmlAttributeIDString( aNode, 1 );
-    LayerID        = GetXmlAttributeIDString( aNode, 2 );
+    m_ID             = GetXmlAttributeIDString( aNode, 0 );
+    m_TerminalCodeID = GetXmlAttributeIDString( aNode, 1 );
+    m_LayerID        = GetXmlAttributeIDString( aNode, 2 );
 
     XNODE* cNode          = aNode->GetChildren();
     bool   positionParsed = false;
@@ -1264,12 +1262,12 @@ void CADSTAR_SCH_ARCHIVE_PARSER::NET_SCH::DANGLER::Parse( XNODE* aNode, PARSER_C
 
         if( cNodeName == wxT( "SIGLOC" ) )
         {
-            NetLabel.Parse( cNode, aContext );
-            HasNetLabel = true;
+            m_NetLabel.Parse( cNode, aContext );
+            m_HasNetLabel = true;
         }
         else if( !positionParsed && cNodeName == wxT( "PT" ) )
         {
-            Position.Parse( cNode, aContext );
+            m_Position.Parse( cNode, aContext );
             positionParsed = true;
         }
         else

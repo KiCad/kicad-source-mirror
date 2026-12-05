@@ -494,7 +494,7 @@ private:
         if( aCadstarLength == UNDEFINED_VALUE )
             return pcbIUScale.mmToIU( aDefaultInMM );
 
-        return aCadstarLength * KiCadUnitMultiplier;
+        return aCadstarLength * m_KiCadUnitMultiplier;
     }
 
     /**
@@ -504,7 +504,7 @@ private:
      */
     int getKiCadOffset( long long aCadstarLength )
     {
-        return aCadstarLength * KiCadUnitMultiplier;
+        return aCadstarLength * m_KiCadUnitMultiplier;
     }
 
     /**
@@ -517,14 +517,10 @@ private:
         // CADSTAR v6 (which outputted Format Version 8) and earlier versions used 1/10 degree
         // as the unit for angles/orientations. It is assumed that CADSTAR version 7 (i.e. Format
         // Version 9 and later) is the version that introduced 1/1000 degree for angles.
-        if( Header.Format.Version > 8 )
-        {
+        if( m_Header.m_Format.m_Version > 8 )
             return (double) aCadstarAngle / 100.0;
-        }
         else
-        {
             return (double) aCadstarAngle;
-        }
     }
 
     /**
@@ -537,14 +533,10 @@ private:
         // CADSTAR v6 (which outputted Format Version 8) and earlier versions used 1/10 degree
         // as the unit for angles/orientations. It is assumed that CADSTAR version 7 (i.e. Format
         // Version 9 and later) is the version that introduced 1/1000 degree for angles.
-        if( Header.Format.Version > 8 )
-        {
+        if( m_Header.m_Format.m_Version > 8 )
             return EDA_ANGLE( aCadstarAngle / 1000.0, DEGREES_T );
-        }
         else
-        {
             return EDA_ANGLE( (int) aCadstarAngle, TENTHS_OF_A_DEGREE_T );
-        }
     }
 
     /**

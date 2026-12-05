@@ -36,14 +36,13 @@ void CADSTAR_PCB_ARCHIVE_PARSER::Parse( bool aLibrary )
     if( m_progressReporter )
         m_progressReporter->BeginPhase( 0 ); // Read file
 
-    m_rootNode = LoadArchiveFile( Filename, wxT( "CADSTARPCB" ), m_progressReporter );
+    m_rootNode = LoadArchiveFile( m_Filename, wxT( "CADSTARPCB" ), m_progressReporter );
 
     if( m_progressReporter )
     {
         m_progressReporter->BeginPhase( 1 ); // Parse File
 
-        std::vector<wxString> subNodeChildrenToCount = { wxT( "LIBRARY" ), wxT( "PARTS" ),
-                                                         wxT( "LAYOUT" ) };
+        std::vector<wxString> subNodeChildrenToCount = { wxT( "LIBRARY" ), wxT( "PARTS" ), wxT( "LAYOUT" ) };
 
         long numOfSteps = GetNumberOfStepsForReporting( m_rootNode, subNodeChildrenToCount );
         m_progressReporter->SetMaxProgress( numOfSteps );
@@ -60,12 +59,12 @@ void CADSTAR_PCB_ARCHIVE_PARSER::Parse( bool aLibrary )
     {
         if( cNode->GetName() == wxT( "HEADER" ) )
         {
-            Header.Parse( cNode, &m_context );
+            m_Header.Parse( cNode, &m_context );
 
-            switch( Header.Resolution )
+            switch( m_Header.m_Resolution )
             {
             case RESOLUTION::HUNDREDTH_MICRON:
-                KiCadUnitMultiplier = PCB_IU_PER_MM / 1e5;
+                m_KiCadUnitMultiplier = PCB_IU_PER_MM / 1e5;
                 break;
 
             default:
@@ -73,13 +72,13 @@ void CADSTAR_PCB_ARCHIVE_PARSER::Parse( bool aLibrary )
                 break;
             }
 
-            if( aLibrary && Header.Format.Type != wxT( "LIBRARY" ) )
+            if( aLibrary && m_Header.m_Format.m_Type != wxT( "LIBRARY" ) )
             {
                 THROW_IO_ERROR( wxT( "The selected file is not a valid CADSTAR library file." ) );
             }
-            else if( !aLibrary && Header.Format.Type != wxT( "LAYOUT" ) )
+            else if( !aLibrary && m_Header.m_Format.m_Type != wxT( "LAYOUT" ) )
             {
-                if( Header.Format.Type == wxT( "LIBRARY" ) )
+                if( m_Header.m_Format.m_Type == wxT( "LIBRARY" ) )
                 {
                     THROW_IO_ERROR( wxT( "The selected file is a CADSTAR library file (as opposed to a layout file). "
                                          "You can import this library by adding it to the library table." ) );
@@ -93,11 +92,11 @@ void CADSTAR_PCB_ARCHIVE_PARSER::Parse( bool aLibrary )
         }
         else if( cNode->GetName() == wxT( "ASSIGNMENTS" ) )
         {
-            Assignments.Parse( cNode, &m_context );
+            m_Assignments.Parse( cNode, &m_context );
         }
         else if( cNode->GetName() == wxT( "LIBRARY" ) )
         {
-            Library.Parse( cNode, &m_context );
+            m_Library.Parse( cNode, &m_context );
         }
         else if( cNode->GetName() == wxT( "DEFAULTS" ) )
         {
@@ -107,11 +106,11 @@ void CADSTAR_PCB_ARCHIVE_PARSER::Parse( bool aLibrary )
         }
         else if( cNode->GetName() == wxT( "PARTS" ) )
         {
-            Parts.Parse( cNode, &m_context );
+            m_Parts.Parse( cNode, &m_context );
         }
         else if( cNode->GetName() == wxT( "LAYOUT" ) )
         {
-            Layout.Parse( cNode, &m_context );
+            m_Layout.Parse( cNode, &m_context );
         }
         else if( cNode->GetName() == wxT( "DISPLAY" ) )
         {
@@ -144,17 +143,17 @@ void CADSTAR_PCB_ARCHIVE_PARSER::ASSIGNMENTS::Parse( XNODE* aNode, PARSER_CONTEX
     for( ; cNode; cNode = cNode->GetNext() )
     {
         if( cNode->GetName() == wxT( "LAYERDEFS" ) )
-            Layerdefs.Parse( cNode, aContext );
+            m_Layerdefs.Parse( cNode, aContext );
         else if( cNode->GetName() == wxT( "CODEDEFS" ) )
-            Codedefs.Parse( cNode, aContext );
+            m_Codedefs.Parse( cNode, aContext );
         else if( cNode->GetName() == wxT( "TECHNOLOGY" ) )
-            Technology.Parse( cNode, aContext );
+            m_Technology.Parse( cNode, aContext );
         else if( cNode->GetName() == wxT( "GRIDS" ) )
-            Grids.Parse( cNode, aContext );
+            m_Grids.Parse( cNode, aContext );
         else if( cNode->GetName() == wxT( "NETCLASSEDITATTRIBSETTINGS" ) )
-            NetclassEditAttributeSettings = true;
+            m_NetclassEditAttributeSettings = true;
         else if( cNode->GetName() == wxT( "SPCCLASSEDITATTRIBSETTINGS" ) )
-            SpacingclassEditAttributeSettings = true;
+            m_SpacingclassEditAttributeSettings = true;
         else
             WARN_UNKNOWN_NODE_IO_ERROR( cNode->GetName(), aNode->GetName() );
     }
@@ -185,7 +184,7 @@ void CADSTAR_PCB_ARCHIVE_PARSER::LAYERDEFS::Parse( XNODE* aNode, PARSER_CONTEXT*
                 if( !IsValidAttribute( xmlAttribute ) )
                     continue;
                 else
-                    LayerStack.push_back( (LAYER_ID) xmlAttribute->GetValue() );
+                    m_LayerStack.push_back( (LAYER_ID) xmlAttribute->GetValue() );
             }
 
             CheckNoChildNodes( cNode );
@@ -194,20 +193,20 @@ void CADSTAR_PCB_ARCHIVE_PARSER::LAYERDEFS::Parse( XNODE* aNode, PARSER_CONTEXT*
         {
             MATERIAL material;
             material.Parse( cNode, aContext );
-            Materials.insert( std::make_pair( material.ID, material ) );
+            m_Materials.insert( std::make_pair( material.m_ID, material ) );
         }
         else if( nodeName == wxT( "LAYER" ) )
         {
             LAYER layer;
             layer.Parse( cNode, aContext );
-            Layers.insert( std::make_pair( layer.ID, layer ) );
+            m_Layers.insert( std::make_pair( layer.m_ID, layer ) );
         }
         else if( nodeName == wxT( "SWAPPAIR" ) )
         {
             LAYER_ID layerId     = (LAYER_ID) GetXmlAttributeIDString( cNode, 0 );
             LAYER_ID swapLayerId = (LAYER_ID) GetXmlAttributeIDString( cNode, 1 );
 
-            Layers[layerId].SwapLayerID = swapLayerId;
+            m_Layers[layerId].m_SwapLayerID = swapLayerId;
         }
         else
         {
@@ -221,8 +220,8 @@ void CADSTAR_PCB_ARCHIVE_PARSER::RULESET::Parse( XNODE* aNode, PARSER_CONTEXT* a
 {
     wxASSERT( aNode->GetName() == wxT( "RULESET" ) );
 
-    ID   = GetXmlAttributeIDString( aNode, 0 );
-    Name = GetXmlAttributeIDString( aNode, 1 );
+    m_ID   = GetXmlAttributeIDString( aNode, 0 );
+    m_Name = GetXmlAttributeIDString( aNode, 1 );
 
     XNODE* cNode = aNode->GetChildren();
 
@@ -232,17 +231,17 @@ void CADSTAR_PCB_ARCHIVE_PARSER::RULESET::Parse( XNODE* aNode, PARSER_CONTEXT* a
 
         if( nodeName == wxT( "ROUCODEREF" ) )
         {
-            AreaRouteCodeID = GetXmlAttributeIDString( cNode, 0 );
+            m_AreaRouteCodeID = GetXmlAttributeIDString( cNode, 0 );
         }
         else if( nodeName == wxT( "VIACODEREF" ) )
         {
-            AreaViaCodeID = GetXmlAttributeIDString( cNode, 0 );
+            m_AreaViaCodeID = GetXmlAttributeIDString( cNode, 0 );
         }
         else if( nodeName == wxT( "SPACINGCODE" ) )
         {
             SPACINGCODE spacingcode;
             spacingcode.Parse( cNode, aContext );
-            SpacingCodes.insert( std::make_pair( spacingcode.ID, spacingcode ) );
+            m_SpacingCodes.insert( std::make_pair( spacingcode.m_ID, spacingcode ) );
         }
         else
         {
@@ -269,43 +268,43 @@ void CADSTAR_PCB_ARCHIVE_PARSER::CODEDEFS_PCB::Parse( XNODE* aNode, PARSER_CONTE
         {
             COPPERCODE coppercode;
             coppercode.Parse( cNode, aContext );
-            CopperCodes.insert( std::make_pair( coppercode.ID, coppercode ) );
+            m_CopperCodes.insert( std::make_pair( coppercode.m_ID, coppercode ) );
         }
         else if( nodeName == wxT( "SPACINGCODE" ) )
         {
             SPACINGCODE spacingcode;
             spacingcode.Parse( cNode, aContext );
-            SpacingCodes.insert( std::make_pair( spacingcode.ID, spacingcode ) );
+            m_SpacingCodes.insert( std::make_pair( spacingcode.m_ID, spacingcode ) );
         }
         else if( nodeName == wxT( "RULESET" ) )
         {
             RULESET ruleset;
             ruleset.Parse( cNode, aContext );
-            Rulesets.insert( std::make_pair( ruleset.ID, ruleset ) );
+            m_Rulesets.insert( std::make_pair( ruleset.m_ID, ruleset ) );
         }
         else if( nodeName == wxT( "PADCODE" ) )
         {
             PADCODE padcode;
             padcode.Parse( cNode, aContext );
-            PadCodes.insert( std::make_pair( padcode.ID, padcode ) );
+            m_PadCodes.insert( std::make_pair( padcode.m_ID, padcode ) );
         }
         else if( nodeName == wxT( "VIACODE" ) )
         {
             VIACODE viacode;
             viacode.Parse( cNode, aContext );
-            ViaCodes.insert( std::make_pair( viacode.ID, viacode ) );
+            m_ViaCodes.insert( std::make_pair( viacode.m_ID, viacode ) );
         }
         else if( nodeName == wxT( "LAYERPAIR" ) )
         {
             LAYERPAIR layerpair;
             layerpair.Parse( cNode, aContext );
-            LayerPairs.insert( std::make_pair( layerpair.ID, layerpair ) );
+            m_LayerPairs.insert( std::make_pair( layerpair.m_ID, layerpair ) );
         }
         else if( nodeName == wxT( "SPCCLASSSPACE" ) )
         {
             SPCCLASSSPACE spcclassspace;
             spcclassspace.Parse( cNode, aContext );
-            SpacingClasses.push_back( spcclassspace );
+            m_SpacingClasses.push_back( spcclassspace );
         }
         else
         {
@@ -319,26 +318,26 @@ void CADSTAR_PCB_ARCHIVE_PARSER::MATERIAL::Parse( XNODE* aNode, PARSER_CONTEXT* 
 {
     wxASSERT( aNode->GetName() == wxT( "MATERIAL" ) );
 
-    ID   = GetXmlAttributeIDString( aNode, 0 );
-    Name = GetXmlAttributeIDString( aNode, 1 );
+    m_ID   = GetXmlAttributeIDString( aNode, 0 );
+    m_Name = GetXmlAttributeIDString( aNode, 1 );
 
     wxString sType = GetXmlAttributeIDString( aNode, 2 );
 
     if( sType == wxT( "CONSTRUCTION" ) )
     {
-        Type = MATERIAL_LAYER_TYPE::CONSTRUCTION;
+        m_Type = MATERIAL_LAYER_TYPE::CONSTRUCTION;
     }
     else if( sType == wxT( "ELECTRICAL" ) )
     {
-        Type = MATERIAL_LAYER_TYPE::ELECTRICAL;
+        m_Type = MATERIAL_LAYER_TYPE::ELECTRICAL;
     }
     else if( sType == wxT( "NONELEC" ) )
     {
-        Type = MATERIAL_LAYER_TYPE::NON_ELECTRICAL;
+        m_Type = MATERIAL_LAYER_TYPE::NON_ELECTRICAL;
     }
     else
     {
-        WARN_UNKNOWN_PARAMETER_IO_ERROR( sType, wxString::Format( wxT( "MATERIAL %s" ), Name ) );
+        WARN_UNKNOWN_PARAMETER_IO_ERROR( sType, wxString::Format( wxT( "MATERIAL %s" ), m_Name ) );
     }
 
     XNODE* iNode = aNode->GetChildren();
@@ -346,7 +345,7 @@ void CADSTAR_PCB_ARCHIVE_PARSER::MATERIAL::Parse( XNODE* aNode, PARSER_CONTEXT* 
     if( !iNode )
     {
         THROW_MISSING_PARAMETER_IO_ERROR( wxT( "RESISTIVITY" ),
-                                          wxString::Format( wxT( "MATERIAL %s" ), Name ) );
+                                          wxString::Format( wxT( "MATERIAL %s" ), m_Name ) );
     }
 
     for( ; iNode; iNode = iNode->GetNext() )
@@ -355,19 +354,19 @@ void CADSTAR_PCB_ARCHIVE_PARSER::MATERIAL::Parse( XNODE* aNode, PARSER_CONTEXT* 
 
         if( nodeName == wxT( "RELPERMIT" ) )
         {
-            ParseChildEValue( iNode, aContext, Permittivity );
+            ParseChildEValue( iNode, aContext, m_Permittivity );
         }
         else if( nodeName == wxT( "LOSSTANGENT" ) )
         {
-            ParseChildEValue( iNode, aContext, LossTangent );
+            ParseChildEValue( iNode, aContext, m_LossTangent );
         }
         else if( nodeName == wxT( "RESISTIVITY" ) )
         {
-            ParseChildEValue( iNode, aContext, Resistivity );
+            ParseChildEValue( iNode, aContext, m_Resistivity );
         }
         else
         {
-            WARN_UNKNOWN_NODE_IO_ERROR( nodeName, wxString::Format( wxT( "MATERIAL %s" ), Name ) );
+            WARN_UNKNOWN_NODE_IO_ERROR( nodeName, wxString::Format( wxT( "MATERIAL %s" ), m_Name ) );
         }
     }
 }
@@ -377,8 +376,8 @@ void CADSTAR_PCB_ARCHIVE_PARSER::LAYER::Parse( XNODE* aNode, PARSER_CONTEXT* aCo
 {
     wxASSERT( aNode->GetName() == wxT( "LAYER" ) );
 
-    ID   = GetXmlAttributeIDString( aNode, 0 );
-    Name = GetXmlAttributeIDString( aNode, 1 );
+    m_ID   = GetXmlAttributeIDString( aNode, 0 );
+    m_Name = GetXmlAttributeIDString( aNode, 1 );
 
     XNODE* cNode                       = aNode->GetChildren();
     auto   processLayerMaterialDetails = [&]() {
@@ -391,12 +390,12 @@ void CADSTAR_PCB_ARCHIVE_PARSER::LAYER::Parse( XNODE* aNode, PARSER_CONTEXT* aCo
             {
                 if( tempNodeName == wxT( "LAYERHEIGHT" ) )
                 {
-                    Thickness = GetXmlAttributeIDLong( tempNode, 0 );
+                    m_Thickness = GetXmlAttributeIDLong( tempNode, 0 );
                 }
                 else
                 {
-                    MaterialId = GetXmlAttributeIDString( tempNode, 0 );
-                    Thickness  = GetXmlAttributeIDLong( tempNode, 1 );
+                    m_MaterialId = GetXmlAttributeIDString( tempNode, 0 );
+                    m_Thickness  = GetXmlAttributeIDLong( tempNode, 1 );
                 }
 
                 XNODE* childOfTempNode = tempNode->GetChildren();
@@ -409,24 +408,22 @@ void CADSTAR_PCB_ARCHIVE_PARSER::LAYER::Parse( XNODE* aNode, PARSER_CONTEXT* aCo
 
                         if( embedsValue == wxT( "UPWARDS" ) )
                         {
-                            Embedding = EMBEDDING::ABOVE;
+                            m_Embedding = EMBEDDING::ABOVE;
                         }
                         else if( embedsValue == wxT( "DOWNWARDS" ) )
                         {
-                            Embedding = EMBEDDING::BELOW;
+                            m_Embedding = EMBEDDING::BELOW;
                         }
                         else
                         {
                             WARN_UNKNOWN_PARAMETER_IO_ERROR( embedsValue,
-                                                              wxString::Format( wxT( "LAYER %s -> EMBEDS" ),
-                                                                                Name ) );
+                                                             wxString::Format( wxT( "LAYER %s -> EMBEDS" ), m_Name ) );
                         }
                     }
                     else
                     {
                         WARN_UNKNOWN_NODE_IO_ERROR( childOfTempNode->GetName(),
-                                                     wxString::Format( wxT( "LAYER %s->MAKE" ),
-                                                                       Name ) );
+                                                    wxString::Format( wxT( "LAYER %s->MAKE" ), m_Name ) );
                     }
                 }
             }
@@ -436,35 +433,32 @@ void CADSTAR_PCB_ARCHIVE_PARSER::LAYER::Parse( XNODE* aNode, PARSER_CONTEXT* aCo
 
                 if( bias == wxT( "X_BIASED" ) )
                 {
-                    RoutingBias = ROUTING_BIAS::X;
+                    m_RoutingBias = ROUTING_BIAS::X;
                 }
                 else if( bias == wxT( "Y_BIASED" ) )
                 {
-                    RoutingBias = ROUTING_BIAS::Y;
+                    m_RoutingBias = ROUTING_BIAS::Y;
                 }
                 else if( bias == wxT( "ANTITRACK" ) )
                 {
-                    RoutingBias = ROUTING_BIAS::ANTI_ROUTE;
+                    m_RoutingBias = ROUTING_BIAS::ANTI_ROUTE;
                 }
                 else if( bias == wxT( "OBSTACLE" ) )
                 {
-                    RoutingBias = ROUTING_BIAS::OBSTACLE;
+                    m_RoutingBias = ROUTING_BIAS::OBSTACLE;
                 }
                 else if( bias == wxT( "UNBIASED" ) )
                 {
-                    RoutingBias = ROUTING_BIAS::UNBIASED;
+                    m_RoutingBias = ROUTING_BIAS::UNBIASED;
                 }
                 else
                 {
-                    WARN_UNKNOWN_PARAMETER_IO_ERROR( bias,
-                                                      wxString::Format( wxT( "LAYER %s -> BIAS" ),
-                                                                        Name ) );
+                    WARN_UNKNOWN_PARAMETER_IO_ERROR( bias, wxString::Format( wxT( "LAYER %s -> BIAS" ), m_Name ) );
                 }
             }
             else
             {
-                WARN_UNKNOWN_NODE_IO_ERROR( tempNodeName, wxString::Format( wxT( "LAYER %s" ),
-                                                                             Name ) );
+                WARN_UNKNOWN_NODE_IO_ERROR( tempNodeName, wxString::Format( wxT( "LAYER %s" ), m_Name ) );
             }
         }
     };
@@ -475,66 +469,66 @@ void CADSTAR_PCB_ARCHIVE_PARSER::LAYER::Parse( XNODE* aNode, PARSER_CONTEXT* aCo
 
         if( cNodeName == wxT( "ALLDOC" ) )
         {
-            Type = LAYER_TYPE::ALLDOC;
+            m_Type = LAYER_TYPE::ALLDOC;
         }
         else if( cNodeName == wxT( "ALLELEC" ) )
         {
-            Type = LAYER_TYPE::ALLELEC;
+            m_Type = LAYER_TYPE::ALLELEC;
         }
         else if( cNodeName == wxT( "ALLLAYER" ) )
         {
-            Type = LAYER_TYPE::ALLLAYER;
+            m_Type = LAYER_TYPE::ALLLAYER;
         }
         else if( cNodeName == wxT( "ASSCOMPCOPP" ) )
         {
-            Type = LAYER_TYPE::ASSCOMPCOPP;
+            m_Type = LAYER_TYPE::ASSCOMPCOPP;
         }
         else if( cNodeName == wxT( "JUMPERLAYER" ) )
         {
-            Type = LAYER_TYPE::JUMPERLAYER;
+            m_Type = LAYER_TYPE::JUMPERLAYER;
         }
         else if( cNodeName == wxT( "NOLAYER" ) )
         {
-            Type = LAYER_TYPE::NOLAYER;
+            m_Type = LAYER_TYPE::NOLAYER;
         }
         else if( cNodeName == wxT( "POWER" ) )
         {
-            Type          = LAYER_TYPE::POWER;
-            PhysicalLayer = GetXmlAttributeIDLong( cNode, 0 );
+            m_Type          = LAYER_TYPE::POWER;
+            m_PhysicalLayer = GetXmlAttributeIDLong( cNode, 0 );
             processLayerMaterialDetails();
         }
         else if( cNodeName == wxT( "DOC" ) )
         {
-            Type = LAYER_TYPE::DOC;
+            m_Type = LAYER_TYPE::DOC;
         }
         else if( cNodeName == wxT( "CONSTRUCTION" ) )
         {
-            Type = LAYER_TYPE::CONSTRUCTION;
+            m_Type = LAYER_TYPE::CONSTRUCTION;
             processLayerMaterialDetails();
         }
         else if( cNodeName == wxT( "ELEC" ) )
         {
-            Type          = LAYER_TYPE::ELEC;
-            PhysicalLayer = GetXmlAttributeIDLong( cNode, 0 );
+            m_Type          = LAYER_TYPE::ELEC;
+            m_PhysicalLayer = GetXmlAttributeIDLong( cNode, 0 );
             processLayerMaterialDetails();
         }
         else if( cNodeName == wxT( "NONELEC" ) )
         {
-            Type          = LAYER_TYPE::NONELEC;
-            PhysicalLayer = GetXmlAttributeIDLong( cNode, 0 );
+            m_Type          = LAYER_TYPE::NONELEC;
+            m_PhysicalLayer = GetXmlAttributeIDLong( cNode, 0 );
             processLayerMaterialDetails();
         }
         else if( cNodeName == wxT( "DESCRIPTION" ) )
         {
-            Description = GetXmlAttributeIDString( cNode, 0 );
+            m_Description = GetXmlAttributeIDString( cNode, 0 );
         }
         else if( cNodeName == wxT( "REFPLANE" ) )
         {
-            ReferencePlane = true;
+            m_ReferencePlane = true;
         }
         else if( cNodeName == wxT( "VLAYER" ) )
         {
-            VariantLayer = true;
+            m_VariantLayer = true;
         }
         else if( cNodeName == wxT( "LASUBTYP" ) )
         {
@@ -543,41 +537,40 @@ void CADSTAR_PCB_ARCHIVE_PARSER::LAYER::Parse( XNODE* aNode, PARSER_CONTEXT* aCo
 
             if( sSubType == wxT( "LAYERSUBTYPE_ASSEMBLY" ) )
             {
-                this->SubType = LAYER_SUBTYPE::LAYERSUBTYPE_ASSEMBLY;
+                this->m_SubType = LAYER_SUBTYPE::LAYERSUBTYPE_ASSEMBLY;
             }
             else if( sSubType == wxT( "LAYERSUBTYPE_PASTE" ) )
             {
-                this->SubType = LAYER_SUBTYPE::LAYERSUBTYPE_PASTE;
+                this->m_SubType = LAYER_SUBTYPE::LAYERSUBTYPE_PASTE;
             }
             else if( sSubType == wxT( "LAYERSUBTYPE_PLACEMENT" ) )
             {
-                this->SubType = LAYER_SUBTYPE::LAYERSUBTYPE_PLACEMENT;
+                this->m_SubType = LAYER_SUBTYPE::LAYERSUBTYPE_PLACEMENT;
             }
             else if( sSubType == wxT( "LAYERSUBTYPE_SILKSCREEN" ) )
             {
-                this->SubType = LAYER_SUBTYPE::LAYERSUBTYPE_SILKSCREEN;
+                this->m_SubType = LAYER_SUBTYPE::LAYERSUBTYPE_SILKSCREEN;
             }
             else if( sSubType == wxT( "LAYERSUBTYPE_SOLDERRESIST" ) )
             {
-                this->SubType = LAYER_SUBTYPE::LAYERSUBTYPE_SOLDERRESIST;
+                this->m_SubType = LAYER_SUBTYPE::LAYERSUBTYPE_SOLDERRESIST;
             }
             else if( sSubType == wxT( "LAYERSUBTYPE_CLEARANCE" ) )
             {
-                this->SubType = LAYER_SUBTYPE::LAYERSUBTYPE_CLEARANCE;
+                this->m_SubType = LAYER_SUBTYPE::LAYERSUBTYPE_CLEARANCE;
             }
             else if( sSubType == wxT( "LAYERSUBTYPE_ROUT" ) )
             {
-                this->SubType = LAYER_SUBTYPE::LAYERSUBTYPE_ROUT;
+                this->m_SubType = LAYER_SUBTYPE::LAYERSUBTYPE_ROUT;
             }
             else
             {
-                WARN_UNKNOWN_PARAMETER_IO_ERROR( sSubType, wxString::Format( wxT( "LAYER %s %s" ),
-                                                                              Name, cNodeName ) );
+                WARN_UNKNOWN_PARAMETER_IO_ERROR( sSubType, wxString::Format( wxT( "LAYER %s %s" ), m_Name, cNodeName ) );
             }
         }
         else
         {
-            WARN_UNKNOWN_NODE_IO_ERROR( cNodeName, wxString::Format( wxT( "LAYER %s" ), Name ) );
+            WARN_UNKNOWN_NODE_IO_ERROR( cNodeName, wxString::Format( wxT( "LAYER %s" ), m_Name ) );
         }
     }
 }
@@ -587,9 +580,8 @@ void CADSTAR_PCB_ARCHIVE_PARSER::COPREASSIGN::Parse( XNODE* aNode, PARSER_CONTEX
 {
     wxASSERT( aNode->GetName() == wxT( "COPREASSIGN" ) );
 
-    LayerID = GetXmlAttributeIDString( aNode, 0 );
-
-    CopperWidth = GetXmlAttributeIDLong( aNode, 1 );
+    m_LayerID     = GetXmlAttributeIDString( aNode, 0 );
+    m_CopperWidth = GetXmlAttributeIDLong( aNode, 1 );
 }
 
 
@@ -597,10 +589,9 @@ void CADSTAR_PCB_ARCHIVE_PARSER::COPPERCODE::Parse( XNODE* aNode, PARSER_CONTEXT
 {
     wxASSERT( aNode->GetName() == wxT( "COPPERCODE" ) );
 
-    ID   = GetXmlAttributeIDString( aNode, 0 );
-    Name = GetXmlAttributeIDString( aNode, 1 );
-
-    CopperWidth = GetXmlAttributeIDLong( aNode, 2 );
+    m_ID          = GetXmlAttributeIDString( aNode, 0 );
+    m_Name        = GetXmlAttributeIDString( aNode, 1 );
+    m_CopperWidth = GetXmlAttributeIDLong( aNode, 2 );
 
     XNODE* cNode = aNode->GetChildren();
 
@@ -610,7 +601,7 @@ void CADSTAR_PCB_ARCHIVE_PARSER::COPPERCODE::Parse( XNODE* aNode, PARSER_CONTEXT
         {
             CADSTAR_PCB_ARCHIVE_PARSER::COPREASSIGN reassign;
             reassign.Parse( cNode, aContext );
-            Reassigns.push_back( reassign );
+            m_Reassigns.push_back( reassign );
         }
         else
         {
@@ -620,13 +611,12 @@ void CADSTAR_PCB_ARCHIVE_PARSER::COPPERCODE::Parse( XNODE* aNode, PARSER_CONTEXT
 }
 
 
-void CADSTAR_PCB_ARCHIVE_PARSER::SPACINGCODE::REASSIGN::Parse( XNODE* aNode,
-                                                               PARSER_CONTEXT* aContext )
+void CADSTAR_PCB_ARCHIVE_PARSER::SPACINGCODE::REASSIGN::Parse( XNODE* aNode, PARSER_CONTEXT* aContext )
 {
     wxASSERT( aNode->GetName() == wxT( "SPACEREASSIGN" ) );
 
-    LayerID = GetXmlAttributeIDString( aNode, 0 );
-    Spacing = GetXmlAttributeIDLong( aNode, 1 );
+    m_LayerID = GetXmlAttributeIDString( aNode, 0 );
+    m_Spacing = GetXmlAttributeIDLong( aNode, 1 );
 
     CheckNoChildNodes( aNode );
 }
@@ -636,8 +626,8 @@ void CADSTAR_PCB_ARCHIVE_PARSER::SPACINGCODE::Parse( XNODE* aNode, PARSER_CONTEX
 {
     wxASSERT( aNode->GetName() == wxT( "SPACINGCODE" ) );
 
-    ID      = GetXmlAttributeIDString( aNode, 0 );
-    Spacing = GetXmlAttributeIDLong( aNode, 1 );
+    m_ID      = GetXmlAttributeIDString( aNode, 0 );
+    m_Spacing = GetXmlAttributeIDLong( aNode, 1 );
 
     XNODE* cNode = aNode->GetChildren();
 
@@ -649,7 +639,7 @@ void CADSTAR_PCB_ARCHIVE_PARSER::SPACINGCODE::Parse( XNODE* aNode, PARSER_CONTEX
         {
             REASSIGN reassign;
             reassign.Parse( cNode, aContext );
-            Reassigns.push_back( reassign );
+            m_Reassigns.push_back( reassign );
         }
         else
         {
@@ -687,42 +677,42 @@ void CADSTAR_PCB_ARCHIVE_PARSER::CADSTAR_PAD_SHAPE::Parse( XNODE* aNode, PARSER_
     wxString aNodeName = aNode->GetName();
 
     if( aNodeName == wxT( "ANNULUS" ) )
-        ShapeType = PAD_SHAPE_TYPE::ANNULUS;
+        m_ShapeType = PAD_SHAPE_TYPE::ANNULUS;
     else if( aNodeName == wxT( "BULLET" ) )
-        ShapeType = PAD_SHAPE_TYPE::BULLET;
+        m_ShapeType = PAD_SHAPE_TYPE::BULLET;
     else if( aNodeName == wxT( "ROUND" ) )
-        ShapeType = PAD_SHAPE_TYPE::CIRCLE;
+        m_ShapeType = PAD_SHAPE_TYPE::CIRCLE;
     else if( aNodeName == wxT( "DIAMOND" ) )
-        ShapeType = PAD_SHAPE_TYPE::DIAMOND;
+        m_ShapeType = PAD_SHAPE_TYPE::DIAMOND;
     else if( aNodeName == wxT( "FINGER" ) )
-        ShapeType = PAD_SHAPE_TYPE::FINGER;
+        m_ShapeType = PAD_SHAPE_TYPE::FINGER;
     else if( aNodeName == wxT( "OCTAGON" ) )
-        ShapeType = PAD_SHAPE_TYPE::OCTAGON;
+        m_ShapeType = PAD_SHAPE_TYPE::OCTAGON;
     else if( aNodeName == wxT( "RECTANGLE" ) )
-        ShapeType = PAD_SHAPE_TYPE::RECTANGLE;
+        m_ShapeType = PAD_SHAPE_TYPE::RECTANGLE;
     else if( aNodeName == wxT( "ROUNDED" ) )
-        ShapeType = PAD_SHAPE_TYPE::ROUNDED_RECT;
+        m_ShapeType = PAD_SHAPE_TYPE::ROUNDED_RECT;
     else if( aNodeName == wxT( "SQUARE" ) )
-        ShapeType = PAD_SHAPE_TYPE::SQUARE;
+        m_ShapeType = PAD_SHAPE_TYPE::SQUARE;
     else
         wxASSERT( true );
 
-    switch( ShapeType )
+    switch( m_ShapeType )
     {
     case PAD_SHAPE_TYPE::ANNULUS:
-        Size            = GetXmlAttributeIDLong( aNode, 0 );
-        InternalFeature = GetXmlAttributeIDLong( aNode, 1 );
+        m_Size            = GetXmlAttributeIDLong( aNode, 0 );
+        m_InternalFeature = GetXmlAttributeIDLong( aNode, 1 );
         break;
 
     case PAD_SHAPE_TYPE::ROUNDED_RECT:
-        InternalFeature = GetXmlAttributeIDLong( aNode, 3 );
+        m_InternalFeature = GetXmlAttributeIDLong( aNode, 3 );
         KI_FALLTHROUGH;
 
     case PAD_SHAPE_TYPE::BULLET:
     case PAD_SHAPE_TYPE::FINGER:
     case PAD_SHAPE_TYPE::RECTANGLE:
-        RightLength = GetXmlAttributeIDLong( aNode, 2 );
-        LeftLength  = GetXmlAttributeIDLong( aNode, 1 );
+        m_RightLength = GetXmlAttributeIDLong( aNode, 2 );
+        m_LeftLength  = GetXmlAttributeIDLong( aNode, 1 );
         KI_FALLTHROUGH;
 
     case PAD_SHAPE_TYPE::DIAMOND:
@@ -732,7 +722,7 @@ void CADSTAR_PCB_ARCHIVE_PARSER::CADSTAR_PAD_SHAPE::Parse( XNODE* aNode, PARSER_
         {
             if( aNode->GetChildren()->GetName() == wxT( "ORIENT" ) )
             {
-                OrientAngle = GetXmlAttributeIDLong( aNode->GetChildren(), 0 );
+                m_OrientAngle = GetXmlAttributeIDLong( aNode->GetChildren(), 0 );
             }
             else
             {
@@ -744,7 +734,7 @@ void CADSTAR_PCB_ARCHIVE_PARSER::CADSTAR_PAD_SHAPE::Parse( XNODE* aNode, PARSER_
         KI_FALLTHROUGH;
 
     case PAD_SHAPE_TYPE::CIRCLE:
-        Size = GetXmlAttributeIDLong( aNode, 0 );
+        m_Size = GetXmlAttributeIDLong( aNode, 0 );
         break;
     }
 }
@@ -754,14 +744,14 @@ void CADSTAR_PCB_ARCHIVE_PARSER::PADREASSIGN::Parse( XNODE* aNode, PARSER_CONTEX
 {
     wxASSERT( aNode->GetName() == wxT( "PADREASSIGN" ) );
 
-    LayerID = GetXmlAttributeIDString( aNode, 0 );
+    m_LayerID = GetXmlAttributeIDString( aNode, 0 );
 
     XNODE* shapeNode = aNode->GetChildren();
 
     if( CADSTAR_PAD_SHAPE::IsPadShape( shapeNode ) )
     {
-        Shape.Parse( shapeNode, aContext );
-        HasShape = true;
+        m_Shape.Parse( shapeNode, aContext );
+        m_HasShape = true;
     }
     else
     {
@@ -777,11 +767,11 @@ void CADSTAR_PCB_ARCHIVE_PARSER::PADCODE::Parse( XNODE* aNode, PARSER_CONTEXT* a
 {
     wxASSERT( aNode->GetName() == wxT( "PADCODE" ) );
 
-    ID   = GetXmlAttributeIDString( aNode, 0 );
-    Name = GetXmlAttributeIDString( aNode, 1 );
+    m_ID   = GetXmlAttributeIDString( aNode, 0 );
+    m_Name = GetXmlAttributeIDString( aNode, 1 );
 
     XNODE*   cNode    = aNode->GetChildren();
-    wxString location = wxString::Format( wxT( "PADCODE -> %s" ), Name );
+    wxString location = wxString::Format( wxT( "PADCODE -> %s" ), m_Name );
 
     for( ; cNode; cNode = cNode->GetNext() )
     {
@@ -789,19 +779,19 @@ void CADSTAR_PCB_ARCHIVE_PARSER::PADCODE::Parse( XNODE* aNode, PARSER_CONTEXT* a
 
         if( CADSTAR_PAD_SHAPE::IsPadShape( cNode ) )
         {
-            Shape.Parse( cNode, aContext );
+            m_Shape.Parse( cNode, aContext );
         }
         else if( cNodeName == wxT( "CLEARANCE" ) )
         {
-            ReliefClearance = GetXmlAttributeIDLong( cNode, 0 );
+            m_ReliefClearance = GetXmlAttributeIDLong( cNode, 0 );
         }
         else if( cNodeName == wxT( "RELIEFWIDTH" ) )
         {
-            ReliefWidth = GetXmlAttributeIDLong( cNode, 0 );
+            m_ReliefWidth = GetXmlAttributeIDLong( cNode, 0 );
         }
         else if( cNodeName == wxT( "DRILL" ) )
         {
-            DrillDiameter  = GetXmlAttributeIDLong( cNode, 0 );
+            m_DrillDiameter  = GetXmlAttributeIDLong( cNode, 0 );
             XNODE* subNode = cNode->GetChildren();
 
             for( ; subNode; subNode = subNode->GetNext() )
@@ -809,36 +799,36 @@ void CADSTAR_PCB_ARCHIVE_PARSER::PADCODE::Parse( XNODE* aNode, PARSER_CONTEXT* a
                 wxString subNodeName = subNode->GetName();
 
                 if( subNodeName == wxT( "NONPLATED" ) )
-                    Plated = false;
+                    m_Plated = false;
                 else if( subNodeName == wxT( "OVERSIZE" ) )
-                    DrillOversize = GetXmlAttributeIDLong( subNode, 0 );
+                    m_DrillOversize = GetXmlAttributeIDLong( subNode, 0 );
                 else
                     WARN_UNKNOWN_NODE_IO_ERROR( subNode->GetName(), location );
             }
         }
         else if( cNodeName == wxT( "DRILLLENGTH" ) )
         {
-            SlotLength = GetXmlAttributeIDLong( cNode, 0 );
+            m_SlotLength = GetXmlAttributeIDLong( cNode, 0 );
         }
         else if( cNodeName == wxT( "DRILLORIENTATION" ) )
         {
-            SlotOrientation = GetXmlAttributeIDLong( cNode, 0 );
+            m_SlotOrientation = GetXmlAttributeIDLong( cNode, 0 );
         }
         else if( cNodeName == wxT( "DRILLXOFFSET" ) )
         {
-            DrillXoffset = GetXmlAttributeIDLong( cNode, 0 );
+            m_DrillXoffset = GetXmlAttributeIDLong( cNode, 0 );
         }
         else if( cNodeName == wxT( "DRILLYOFFSET" ) )
         {
-            DrillYoffset = GetXmlAttributeIDLong( cNode, 0 );
+            m_DrillYoffset = GetXmlAttributeIDLong( cNode, 0 );
         }
         else if( cNodeName == wxT( "PADREASSIGN" ) )
         {
             PADREASSIGN reassign;
             reassign.Parse( cNode, aContext );
 
-            if( reassign.HasShape )
-                Reassigns.insert( std::make_pair( reassign.LayerID, reassign.Shape ) );
+            if( reassign.m_HasShape )
+                m_Reassigns.insert( std::make_pair( reassign.m_LayerID, reassign.m_Shape ) );
         }
         else
         {
@@ -852,14 +842,14 @@ void CADSTAR_PCB_ARCHIVE_PARSER::VIAREASSIGN::Parse( XNODE* aNode, PARSER_CONTEX
 {
     wxASSERT( aNode->GetName() == wxT( "VIAREASSIGN" ) );
 
-    LayerID = GetXmlAttributeIDString( aNode, 0 );
+    m_LayerID = GetXmlAttributeIDString( aNode, 0 );
 
     XNODE* shapeNode = aNode->GetChildren();
 
     if( CADSTAR_PAD_SHAPE::IsPadShape( shapeNode ) )
     {
-        Shape.Parse( shapeNode, aContext );
-        HasShape = true;
+        m_Shape.Parse( shapeNode, aContext );
+        m_HasShape = true;
     }
     else
     {
@@ -875,11 +865,11 @@ void CADSTAR_PCB_ARCHIVE_PARSER::VIACODE::Parse( XNODE* aNode, PARSER_CONTEXT* a
 {
     wxASSERT( aNode->GetName() == wxT( "VIACODE" ) );
 
-    ID   = GetXmlAttributeIDString( aNode, 0 );
-    Name = GetXmlAttributeIDString( aNode, 1 );
+    m_ID   = GetXmlAttributeIDString( aNode, 0 );
+    m_Name = GetXmlAttributeIDString( aNode, 1 );
 
     XNODE*   cNode    = aNode->GetChildren();
-    wxString location = wxString::Format( wxT( "VIACODE -> %s" ), Name );
+    wxString location = wxString::Format( wxT( "VIACODE -> %s" ), m_Name );
 
     for( ; cNode; cNode = cNode->GetNext() )
     {
@@ -887,19 +877,19 @@ void CADSTAR_PCB_ARCHIVE_PARSER::VIACODE::Parse( XNODE* aNode, PARSER_CONTEXT* a
 
         if( CADSTAR_PAD_SHAPE::IsPadShape( cNode ) )
         {
-            Shape.Parse( cNode, aContext );
+            m_Shape.Parse( cNode, aContext );
         }
         else if( cNodeName == wxT( "CLEARANCE" ) )
         {
-            ReliefClearance = GetXmlAttributeIDLong( cNode, 0 );
+            m_ReliefClearance = GetXmlAttributeIDLong( cNode, 0 );
         }
         else if( cNodeName == wxT( "RELIEFWIDTH" ) )
         {
-            ReliefWidth = GetXmlAttributeIDLong( cNode, 0 );
+            m_ReliefWidth = GetXmlAttributeIDLong( cNode, 0 );
         }
         else if( cNodeName == wxT( "DRILL" ) )
         {
-            DrillDiameter  = GetXmlAttributeIDLong( cNode, 0 );
+            m_DrillDiameter  = GetXmlAttributeIDLong( cNode, 0 );
             XNODE* subNode = cNode->GetChildren();
 
             for( ; subNode; subNode = subNode->GetNext() )
@@ -907,7 +897,7 @@ void CADSTAR_PCB_ARCHIVE_PARSER::VIACODE::Parse( XNODE* aNode, PARSER_CONTEXT* a
                 wxString subNodeName = subNode->GetName();
 
                 if( subNodeName == wxT( "OVERSIZE" ) )
-                    DrillOversize = GetXmlAttributeIDLong( subNode, 0 );
+                    m_DrillOversize = GetXmlAttributeIDLong( subNode, 0 );
                 else
                     WARN_UNKNOWN_NODE_IO_ERROR( subNode->GetName(), location );
             }
@@ -917,8 +907,8 @@ void CADSTAR_PCB_ARCHIVE_PARSER::VIACODE::Parse( XNODE* aNode, PARSER_CONTEXT* a
             VIAREASSIGN reassign;
             reassign.Parse( cNode, aContext );
 
-            if( reassign.HasShape )
-                Reassigns.insert( std::make_pair( reassign.LayerID, reassign.Shape ) );
+            if( reassign.m_HasShape )
+                m_Reassigns.insert( std::make_pair( reassign.m_LayerID, reassign.m_Shape ) );
         }
         else
         {
@@ -932,19 +922,19 @@ void CADSTAR_PCB_ARCHIVE_PARSER::LAYERPAIR::Parse( XNODE* aNode, PARSER_CONTEXT*
 {
     wxASSERT( aNode->GetName() == wxT( "LAYERPAIR" ) );
 
-    ID   = GetXmlAttributeIDString( aNode, 0 );
-    Name = GetXmlAttributeIDString( aNode, 1 );
+    m_ID   = GetXmlAttributeIDString( aNode, 0 );
+    m_Name = GetXmlAttributeIDString( aNode, 1 );
 
-    PhysicalLayerStart = GetXmlAttributeIDLong( aNode, 2 );
-    PhysicalLayerEnd   = GetXmlAttributeIDLong( aNode, 3 );
+    m_PhysicalLayerStart = GetXmlAttributeIDLong( aNode, 2 );
+    m_PhysicalLayerEnd   = GetXmlAttributeIDLong( aNode, 3 );
 
-    wxString location = wxString::Format( wxT( "LAYERPAIR -> %s" ), Name );
+    wxString location = wxString::Format( wxT( "LAYERPAIR -> %s" ), m_Name );
 
     if( aNode->GetChildren() )
     {
         if( aNode->GetChildren()->GetName() == wxT( "VIACODEREF" ) )
         {
-            ViacodeID = GetXmlAttributeIDString( aNode->GetChildren(), 0 );
+            m_ViacodeID = GetXmlAttributeIDString( aNode->GetChildren(), 0 );
         }
         else
         {
@@ -960,10 +950,10 @@ void CADSTAR_PCB_ARCHIVE_PARSER::SPCCLASSSPACE::Parse( XNODE* aNode, PARSER_CONT
 {
     wxASSERT( aNode->GetName() == wxT( "SPCCLASSSPACE" ) );
 
-    SpacingClassID1 = GetXmlAttributeIDString( aNode, 0 );
-    SpacingClassID2 = GetXmlAttributeIDString( aNode, 1 );
-    LayerID         = GetXmlAttributeIDString( aNode, 2 );
-    Spacing         = GetXmlAttributeIDLong( aNode, 3 );
+    m_SpacingClassID1 = GetXmlAttributeIDString( aNode, 0 );
+    m_SpacingClassID2 = GetXmlAttributeIDString( aNode, 1 );
+    m_LayerID         = GetXmlAttributeIDString( aNode, 2 );
+    m_Spacing         = GetXmlAttributeIDLong( aNode, 3 );
 }
 
 
@@ -982,43 +972,43 @@ void CADSTAR_PCB_ARCHIVE_PARSER::TECHNOLOGY_SECTION::Parse( XNODE* aNode, PARSER
         }
         else if( cNodeName == wxT( "MINROUTEWIDTH" ) )
         {
-            MinRouteWidth = GetXmlAttributeIDLong( cNode, 0 );
+            m_MinRouteWidth = GetXmlAttributeIDLong( cNode, 0 );
         }
         else if( cNodeName == wxT( "MINNECKED" ) )
         {
-            MinNeckedLength = GetXmlAttributeIDLong( cNode, 0 );
+            m_MinNeckedLength = GetXmlAttributeIDLong( cNode, 0 );
         }
         else if( cNodeName == wxT( "MINUNNECKED" ) )
         {
-            MinUnneckedLength = GetXmlAttributeIDLong( cNode, 0 );
+            m_MinUnneckedLength = GetXmlAttributeIDLong( cNode, 0 );
         }
         else if( cNodeName == wxT( "MINMITER" ) )
         {
-            MinMitre = GetXmlAttributeIDLong( cNode, 0 );
+            m_MinMitre = GetXmlAttributeIDLong( cNode, 0 );
         }
         else if( cNodeName == wxT( "MAXMITER" ) )
         {
-            MaxMitre = GetXmlAttributeIDLong( cNode, 0 );
+            m_MaxMitre = GetXmlAttributeIDLong( cNode, 0 );
         }
         else if( cNodeName == wxT( "MAXPHYSLAYER" ) )
         {
-            MaxPhysicalLayer = GetXmlAttributeIDLong( cNode, 0 );
+            m_MaxPhysicalLayer = GetXmlAttributeIDLong( cNode, 0 );
         }
         else if( cNodeName == wxT( "TRACKGRID" ) )
         {
-            TrackGrid = GetXmlAttributeIDLong( cNode, 0 );
+            m_TrackGrid = GetXmlAttributeIDLong( cNode, 0 );
         }
         else if( cNodeName == wxT( "VIAGRID" ) )
         {
-            ViaGrid = GetXmlAttributeIDLong( cNode, 0 );
+            m_ViaGrid = GetXmlAttributeIDLong( cNode, 0 );
         }
         else if( cNodeName == wxT( "BACKOFFJCTS" ) )
         {
-            BackOffJunctions = true;
+            m_BackOffJunctions = true;
         }
         else if( cNodeName == wxT( "BCKOFFWIDCHANGE" ) )
         {
-            BackOffWidthChange = true;
+            m_BackOffWidthChange = true;
         }
         else
         {
@@ -1046,8 +1036,8 @@ void CADSTAR_PCB_ARCHIVE_PARSER::COMPONENT_COPPER::Parse( XNODE* aNode, PARSER_C
 {
     wxASSERT( aNode->GetName() == wxT( "COMPCOPPER" ) );
 
-    CopperCodeID = GetXmlAttributeIDString( aNode, 0 );
-    LayerID      = GetXmlAttributeIDString( aNode, 1 );
+    m_CopperCodeID = GetXmlAttributeIDString( aNode, 0 );
+    m_LayerID      = GetXmlAttributeIDString( aNode, 1 );
 
     XNODE*   cNode              = aNode->GetChildren();
     bool     shapeIsInitialised = false; // Stop more than one Shape Object
@@ -1060,14 +1050,14 @@ void CADSTAR_PCB_ARCHIVE_PARSER::COMPONENT_COPPER::Parse( XNODE* aNode, PARSER_C
     {
         wxString cNodeName = cNode->GetName();
 
-        if( !shapeIsInitialised && Shape.IsShape( cNode ) )
+        if( !shapeIsInitialised && m_Shape.IsShape( cNode ) )
         {
-            Shape.Parse( cNode, aContext );
+            m_Shape.Parse( cNode, aContext );
             shapeIsInitialised = true;
         }
         else if( cNodeName == wxT( "SWAPRULE" ) )
         {
-            SwapRule = ParseSwapRule( cNode );
+            m_SwapRule = ParseSwapRule( cNode );
         }
         else if( cNodeName == wxT( "ASSOCPIN" ) )
         {
@@ -1083,7 +1073,7 @@ void CADSTAR_PCB_ARCHIVE_PARSER::COMPONENT_COPPER::Parse( XNODE* aNode, PARSER_C
                 if( !xmlAttribute->GetValue().ToLong( &padId ) )
                     THROW_PARSING_IO_ERROR( wxT( "ASSOCPIN" ), location );
 
-                AssociatedPadIDs.push_back( (PAD_ID) padId );
+                m_AssociatedPadIDs.push_back( (PAD_ID) padId );
             }
 
             CheckNoChildNodes( cNode );
@@ -1100,13 +1090,13 @@ void CADSTAR_PCB_ARCHIVE_PARSER::COMPONENT_AREA::Parse( XNODE* aNode, PARSER_CON
 {
     wxASSERT( aNode->GetName() == wxT( "COMPAREA" ) );
 
-    ID         = GetXmlAttributeIDString( aNode, 0 );
-    LineCodeID = GetXmlAttributeIDString( aNode, 1 );
-    LayerID    = GetXmlAttributeIDString( aNode, 3 );
+    m_ID         = GetXmlAttributeIDString( aNode, 0 );
+    m_LineCodeID = GetXmlAttributeIDString( aNode, 1 );
+    m_LayerID    = GetXmlAttributeIDString( aNode, 3 );
 
     XNODE*   cNode              = aNode->GetChildren();
     bool     shapeIsInitialised = false; // Stop more than one Shape Object
-    wxString location           = wxString::Format( wxT( "COMPAREA %s" ), ID );
+    wxString location           = wxString::Format( wxT( "COMPAREA %s" ), m_ID );
 
     if( !cNode )
         THROW_MISSING_NODE_IO_ERROR( wxT( "Shape" ), location );
@@ -1117,12 +1107,12 @@ void CADSTAR_PCB_ARCHIVE_PARSER::COMPONENT_AREA::Parse( XNODE* aNode, PARSER_CON
 
         if( !shapeIsInitialised && SHAPE::IsShape( cNode ) )
         {
-            Shape.Parse( cNode, aContext );
+            m_Shape.Parse( cNode, aContext );
             shapeIsInitialised = true;
         }
         else if( cNodeName == wxT( "SWAPRULE" ) )
         {
-            SwapRule = ParseSwapRule( cNode );
+            m_SwapRule = ParseSwapRule( cNode );
         }
         else if( cNodeName == wxT( "USAGE" ) )
         {
@@ -1134,9 +1124,9 @@ void CADSTAR_PCB_ARCHIVE_PARSER::COMPONENT_AREA::Parse( XNODE* aNode, PARSER_CON
                     continue;
 
                 if( xmlAttribute->GetValue() == wxT( "NO_TRACKS" ) )
-                    NoTracks = true;
+                    m_NoTracks = true;
                 else if( xmlAttribute->GetValue() == wxT( "NO_VIAS" ) )
-                    NoVias = true;
+                    m_NoVias = true;
                 else
                     WARN_UNKNOWN_PARAMETER_IO_ERROR( xmlAttribute->GetValue(), location );
             }
@@ -1163,23 +1153,23 @@ void CADSTAR_PCB_ARCHIVE_PARSER::PAD_EXITS::Parse( XNODE* aNode, PARSER_CONTEXT*
             continue;
 
         if( xmlAttribute->GetValue() == wxT( "FREE" ) )
-            FreeAngle = true;
+            m_FreeAngle = true;
         else if( xmlAttribute->GetValue() == wxT( "N" ) )
-            North = true;
+            m_North = true;
         else if( xmlAttribute->GetValue() == wxT( "S" ) )
-            South = true;
+            m_South = true;
         else if( xmlAttribute->GetValue() == wxT( "E" ) )
-            East = true;
+            m_East = true;
         else if( xmlAttribute->GetValue() == wxT( "W" ) )
-            West = true;
+            m_West = true;
         else if( xmlAttribute->GetValue() == wxT( "NE" ) )
-            NorthEast = true;
+            m_NorthEast = true;
         else if( xmlAttribute->GetValue() == wxT( "NW" ) )
-            NorthWest = true;
+            m_NorthWest = true;
         else if( xmlAttribute->GetValue() == wxT( "SE" ) )
-            SouthEast = true;
+            m_SouthEast = true;
         else if( xmlAttribute->GetValue() == wxT( "SW" ) )
-            SouthWest = true;
+            m_SouthWest = true;
         else
             WARN_UNKNOWN_PARAMETER_IO_ERROR( xmlAttribute->GetValue(), wxT( "EXITS" ) );
     }
@@ -1192,12 +1182,12 @@ void CADSTAR_PCB_ARCHIVE_PARSER::COMPONENT_PAD::Parse( XNODE* aNode, PARSER_CONT
 {
     wxASSERT( aNode->GetName() == wxT( "PAD" ) );
 
-    ID        = GetXmlAttributeIDLong( aNode, 0 );
-    PadCodeID = GetXmlAttributeIDString( aNode, 2 );
-    Side      = GetPadSide( GetXmlAttributeIDString( aNode, 3 ) );
+    m_ID        = GetXmlAttributeIDLong( aNode, 0 );
+    m_PadCodeID = GetXmlAttributeIDString( aNode, 2 );
+    m_Side      = GetPadSide( GetXmlAttributeIDString( aNode, 3 ) );
 
     XNODE*   cNode    = aNode->GetChildren();
-    wxString location = wxString::Format( wxT( "PAD %ld" ), ID );
+    wxString location = wxString::Format( wxT( "PAD %ld" ), m_ID );
 
     if( !cNode )
         THROW_MISSING_NODE_IO_ERROR( wxT( "PT" ), location );
@@ -1207,17 +1197,17 @@ void CADSTAR_PCB_ARCHIVE_PARSER::COMPONENT_PAD::Parse( XNODE* aNode, PARSER_CONT
         wxString cNodeName = cNode->GetName();
 
         if( cNodeName == wxT( "ORIENT" ) )
-            OrientAngle = GetXmlAttributeIDLong( cNode, 0 );
+            m_OrientAngle = GetXmlAttributeIDLong( cNode, 0 );
         else if( cNodeName == wxT( "FIRSTPAD" ) )
-            FirstPad = true;
+            m_FirstPad = true;
         else if( cNodeName == wxT( "EXITS" ) )
-            Exits.Parse( cNode, aContext );
+            m_Exits.Parse( cNode, aContext );
         else if( cNodeName == wxT( "PADIDENTIFIER" ) )
-            Identifier = GetXmlAttributeIDString( cNode, 0 );
+            m_Identifier = GetXmlAttributeIDString( cNode, 0 );
         else if( cNodeName == wxT( "PCBONLYPAD" ) )
-            PCBonlyPad = true;
+            m_PCBonlyPad = true;
         else if( cNodeName == wxT( "PT" ) )
-            Position.Parse( cNode, aContext );
+            m_Position.Parse( cNode, aContext );
         else
             WARN_UNKNOWN_NODE_IO_ERROR( cNodeName, location );
     }
@@ -1231,7 +1221,7 @@ void CADSTAR_PCB_ARCHIVE_PARSER::DIMENSION::ARROW::Parse( XNODE* aNode, PARSER_C
     bool upperAngleInitialised = false;
     bool lowerAngleInitialised = false;
 
-    ArrowLength = GetXmlAttributeIDLong( aNode, 3 );
+    m_ArrowLength = GetXmlAttributeIDLong( aNode, 3 );
 
     XNODE* cNode = aNode->GetChildren();
 
@@ -1246,24 +1236,24 @@ void CADSTAR_PCB_ARCHIVE_PARSER::DIMENSION::ARROW::Parse( XNODE* aNode, PARSER_C
             arrowStyleInitialised  = true;
 
             if( arrowStyleStr == wxT( "DIMENSION_ARROWOPEN" ) )
-                ArrowStyle = STYLE::OPEN;
+                m_ArrowStyle = STYLE::OPEN;
             else if( arrowStyleStr == wxT( "DIMENSION_ARROWCLOSED" ) )
-                ArrowStyle = STYLE::CLOSED;
+                m_ArrowStyle = STYLE::CLOSED;
             else if( arrowStyleStr == wxT( "DIMENSION_ARROWCLEAR" ) )
-                ArrowStyle = STYLE::CLEAR;
+                m_ArrowStyle = STYLE::CLEAR;
             else if( arrowStyleStr == wxT( "DIMENSION_ARROWCLOSEDFILLED" ) )
-                ArrowStyle = STYLE::CLOSED_FILLED;
+                m_ArrowStyle = STYLE::CLOSED_FILLED;
             else
                 WARN_UNKNOWN_PARAMETER_IO_ERROR( arrowStyleStr, cNodeName );
         }
         else if( cNodeName == wxT( "ARROWANGLEA" ) )
         {
-            UpperAngle            = GetXmlAttributeIDLong( cNode, 0 );
+            m_UpperAngle          = GetXmlAttributeIDLong( cNode, 0 );
             upperAngleInitialised = true;
         }
         else if( cNodeName == wxT( "ARROWANGLEB" ) )
         {
-            LowerAngle            = GetXmlAttributeIDLong( cNode, 0 );
+            m_LowerAngle          = GetXmlAttributeIDLong( cNode, 0 );
             lowerAngleInitialised = true;
         }
         else
@@ -1288,8 +1278,8 @@ void CADSTAR_PCB_ARCHIVE_PARSER::DIMENSION::TEXTFORMAT::Parse( XNODE* aNode,
 {
     wxASSERT( aNode->GetName() == wxT( "DIMTEXT" ) );
 
-    TextGap    = GetXmlAttributeIDLong( aNode, 1 );
-    TextOffset = GetXmlAttributeIDLong( aNode, 2 );
+    m_TextGap    = GetXmlAttributeIDLong( aNode, 1 );
+    m_TextOffset = GetXmlAttributeIDLong( aNode, 2 );
 
     XNODE* cNode = aNode->GetChildren();
 
@@ -1308,9 +1298,9 @@ void CADSTAR_PCB_ARCHIVE_PARSER::DIMENSION::TEXTFORMAT::Parse( XNODE* aNode,
     wxString styleStr = GetXmlAttributeIDString( cNode, 0 );
 
     if( styleStr == wxT( "DIMENSION_INTERNAL" ) )
-        Style = STYLE::INSIDE;
+        m_Style = STYLE::INSIDE;
     else if( styleStr == wxT( "DIMENSION_EXTERNAL" ) )
-        Style = STYLE::OUTSIDE;
+        m_Style = STYLE::OUTSIDE;
     else
         WARN_UNKNOWN_PARAMETER_IO_ERROR( styleStr, wxT( "TXTSTYLE" ) );
 
@@ -1323,9 +1313,9 @@ void CADSTAR_PCB_ARCHIVE_PARSER::DIMENSION::EXTENSION_LINE::Parse( XNODE* aNode,
 {
     wxASSERT( aNode->GetName() == wxT( "EXTLINE" ) );
 
-    LineCodeID = GetXmlAttributeIDString( aNode, 0 );
-    Overshoot  = GetXmlAttributeIDLong( aNode, 3 );
-    Offset     = GetXmlAttributeIDLong( aNode, 4 );
+    m_LineCodeID = GetXmlAttributeIDString( aNode, 0 );
+    m_Overshoot  = GetXmlAttributeIDLong( aNode, 3 );
+    m_Offset     = GetXmlAttributeIDLong( aNode, 4 );
 
     XNODE* cNode      = aNode->GetChildren();
     int    noOfPoints = 0;
@@ -1339,13 +1329,13 @@ void CADSTAR_PCB_ARCHIVE_PARSER::DIMENSION::EXTENSION_LINE::Parse( XNODE* aNode,
             ++noOfPoints;
 
             if( noOfPoints == 1 )
-                Start.Parse( cNode, aContext );
+                m_Start.Parse( cNode, aContext );
             else
-                End.Parse( cNode, aContext );
+                m_End.Parse( cNode, aContext );
         }
         else if( cNodeName == wxT( "SUPPRESSFIRST" ) )
         {
-            SuppressFirst = true;
+            m_SuppressFirst = true;
         }
         else
         {
@@ -1377,27 +1367,27 @@ void CADSTAR_PCB_ARCHIVE_PARSER::DIMENSION::LINE::Parse( XNODE* aNode, PARSER_CO
     wxASSERT( IsLine( aNode ) );
 
     if( aNode->GetName() == wxT( "LINEARLINE" ) )
-        Type = TYPE::LINEARLINE;
+        m_Type = TYPE::LINEARLINE;
     else if( aNode->GetName() == wxT( "LEADERLINE" ) )
-        Type = TYPE::LEADERLINE;
+        m_Type = TYPE::LEADERLINE;
     else if( aNode->GetName() == wxT( "ANGULARLINE" ) )
-        Type = TYPE::ANGULARLINE;
+        m_Type = TYPE::ANGULARLINE;
     else
         wxASSERT_MSG( true, wxT( "Not a valid type. What happened to the node Name?" ) );
 
-    LineCodeID = GetXmlAttributeIDString( aNode, 0 );
+    m_LineCodeID = GetXmlAttributeIDString( aNode, 0 );
 
-    if( Type == TYPE::LEADERLINE )
+    if( m_Type == TYPE::LEADERLINE )
     {
-        LeaderLineLength          = GetXmlAttributeIDLong( aNode, 5 );
-        LeaderLineExtensionLength = GetXmlAttributeIDLong( aNode, 6 );
+        m_LeaderLineLength          = GetXmlAttributeIDLong( aNode, 5 );
+        m_LeaderLineExtensionLength = GetXmlAttributeIDLong( aNode, 6 );
     }
 
     XNODE* cNode              = aNode->GetChildren();
     int    noOfPoints         = 0;
     int    requiredNoOfPoints = 2;
 
-    if( Type == TYPE::ANGULARLINE )
+    if( m_Type == TYPE::ANGULARLINE )
         requiredNoOfPoints = 3;
 
     for( ; cNode; cNode = cNode->GetNext() )
@@ -1409,9 +1399,9 @@ void CADSTAR_PCB_ARCHIVE_PARSER::DIMENSION::LINE::Parse( XNODE* aNode, PARSER_CO
             wxString styleStr = GetXmlAttributeIDString( cNode, 0 );
 
             if( styleStr == wxT( "DIMENSION_INTERNAL" ) )
-                Style = STYLE::INTERNAL;
+                m_Style = STYLE::INTERNAL;
             else if( styleStr == wxT( "DIMENSION_EXTERNAL" ) )
-                Style = STYLE::EXTERNAL;
+                m_Style = STYLE::EXTERNAL;
             else
                 WARN_UNKNOWN_PARAMETER_IO_ERROR( styleStr, cNodeName );
         }
@@ -1420,15 +1410,15 @@ void CADSTAR_PCB_ARCHIVE_PARSER::DIMENSION::LINE::Parse( XNODE* aNode, PARSER_CO
             ++noOfPoints;
 
             if( noOfPoints == 1 )
-                Start.Parse( cNode, aContext );
+                m_Start.Parse( cNode, aContext );
             else if( noOfPoints == 2 )
-                End.Parse( cNode, aContext );
+                m_End.Parse( cNode, aContext );
             else
-                Centre.Parse( cNode, aContext );
+                m_Centre.Parse( cNode, aContext );
         }
-        else if( Type == TYPE::LEADERLINE && cNodeName == wxT( "LEADERANG" ) )
+        else if( m_Type == TYPE::LEADERLINE && cNodeName == wxT( "LEADERANG" ) )
         {
-            LeaderAngle = GetXmlAttributeIDLong( cNode, 0 );
+            m_LeaderAngle = GetXmlAttributeIDLong( cNode, 0 );
         }
         else
         {
@@ -1466,8 +1456,8 @@ void CADSTAR_PCB_ARCHIVE_PARSER::DIMENSION::Parse( XNODE* aNode, PARSER_CONTEXT*
     wxASSERT_MSG( typeMap.find( aNode->GetName() ) != typeMap.end(),
                   wxT( "Not a valid type. What happened to the node Name?" ) );
 
-    Type                = typeMap[aNode->GetName()];
-    LayerID             = GetXmlAttributeIDString( aNode, 1 );
+    m_Type              = typeMap[aNode->GetName()];
+    m_LayerID           = GetXmlAttributeIDString( aNode, 1 );
     wxString subTypeStr = GetXmlAttributeIDString( aNode, 2 );
 
     std::map<wxString, SUBTYPE> subTypeMap = {
@@ -1481,13 +1471,14 @@ void CADSTAR_PCB_ARCHIVE_PARSER::DIMENSION::Parse( XNODE* aNode, PARSER_CONTEXT*
     if( subTypeMap.find( subTypeStr ) == subTypeMap.end() )
     {
         WARN_UNKNOWN_PARAMETER_IO_ERROR( subTypeStr, aNode->GetName() );
-        Subtype = SUBTYPE::ORTHOGONAL;
+        m_Subtype = SUBTYPE::ORTHOGONAL;
     }
     else
     {
-        Subtype = subTypeMap[subTypeStr];
+        m_Subtype = subTypeMap[subTypeStr];
     }
-    Precision = GetXmlAttributeIDLong( aNode, 3 );
+
+    m_Precision = GetXmlAttributeIDLong( aNode, 3 );
 
     XNODE* cNode = aNode->GetChildren();
 
@@ -1505,56 +1496,56 @@ void CADSTAR_PCB_ARCHIVE_PARSER::DIMENSION::Parse( XNODE* aNode, PARSER_CONTEXT*
 
         if( !idParsed && cNodeName == wxT( "DIMREF" ) )
         {
-            ID       = GetXmlAttributeIDString( cNode, 0 );
+            m_ID     = GetXmlAttributeIDString( cNode, 0 );
             idParsed = true;
         }
         else if( !unitsParsed && cNodeName == wxT( "UNITS" ) )
         {
-            LinearUnits = ParseUnits( cNode );
+            m_LinearUnits = ParseUnits( cNode );
             unitsParsed = true;
         }
         else if( !unitsParsed && cNodeName == wxT( "ANGUNITS" ) )
         {
-            AngularUnits = ParseAngunits( cNode );
+            m_AngularUnits = ParseAngunits( cNode );
             unitsParsed  = true;
         }
         else if( !arrowParsed && cNodeName == wxT( "DIMARROW" ) )
         {
-            Arrow.Parse( cNode, aContext );
+            m_Arrow.Parse( cNode, aContext );
             arrowParsed = true;
         }
         else if( !textFormatParsed && cNodeName == wxT( "DIMTEXT" ) )
         {
-            TextParams.Parse( cNode, aContext );
+            m_TextParams.Parse( cNode, aContext );
             textFormatParsed = true;
         }
         else if( !extLineParsed && cNodeName == wxT( "EXTLINE" ) )
         {
-            ExtensionLineParams.Parse( cNode, aContext );
+            m_ExtensionLineParams.Parse( cNode, aContext );
             extLineParsed = true;
         }
         else if( !lineParsed && LINE::IsLine( cNode ) )
         {
-            Line.Parse( cNode, aContext );
+            m_Line.Parse( cNode, aContext );
             lineParsed = true;
         }
         else if( !textParsed && cNodeName == wxT( "TEXT" ) )
         {
             // Do not parse the fields in dimension text (will be done when loading, if required)
-            Text.Parse( cNode, aContext, false );
+            m_Text.Parse( cNode, aContext, false );
             textParsed = true;
         }
         else if( cNodeName == wxT( "FIX" ) )
         {
-            Fixed = true;
+            m_Fixed = true;
         }
         else if( cNodeName == wxT( "GROUPREF" ) )
         {
-            GroupID = GetXmlAttributeIDString( cNode, 0 );
+            m_GroupID = GetXmlAttributeIDString( cNode, 0 );
         }
         else if( cNodeName == wxT( "REUSEBLOCKREF" ) )
         {
-            ReuseBlockRef.Parse( cNode, aContext );
+            m_ReuseBlockRef.Parse( cNode, aContext );
         }
         else
         {
@@ -1572,14 +1563,14 @@ void CADSTAR_PCB_ARCHIVE_PARSER::SYMDEF_PCB::Parse( XNODE* aNode, PARSER_CONTEXT
 
     wxString rest;
 
-    if( ReferenceName.StartsWith( wxT( "JUMPERNF" ), &rest ) )
-        Type = SYMDEF_TYPE::JUMPER;
-    else if( ReferenceName.StartsWith( wxT( "STARPOINTNF" ), &rest ) )
-        Type = SYMDEF_TYPE::STARPOINT;
-    else if( ReferenceName == wxT( "TESTPOINT" ) )
-        Type = SYMDEF_TYPE::TESTPOINT;
+    if( m_ReferenceName.StartsWith( wxT( "JUMPERNF" ), &rest ) )
+        m_Type = SYMDEF_TYPE::JUMPER;
+    else if( m_ReferenceName.StartsWith( wxT( "STARPOINTNF" ), &rest ) )
+        m_Type = SYMDEF_TYPE::STARPOINT;
+    else if( m_ReferenceName == wxT( "TESTPOINT" ) )
+        m_Type = SYMDEF_TYPE::TESTPOINT;
     else
-        Type = SYMDEF_TYPE::COMPONENT;
+        m_Type = SYMDEF_TYPE::COMPONENT;
 
     XNODE* cNode = aNode->GetChildren();
 
@@ -1593,25 +1584,25 @@ void CADSTAR_PCB_ARCHIVE_PARSER::SYMDEF_PCB::Parse( XNODE* aNode, PARSER_CONTEXT
         }
         else if( cNodeName == wxT( "SYMHEIGHT" ) )
         {
-            SymHeight = GetXmlAttributeIDLong( cNode, 0 );
+            m_SymHeight = GetXmlAttributeIDLong( cNode, 0 );
         }
         else if( cNodeName == wxT( "COMPCOPPER" ) )
         {
             COMPONENT_COPPER compcopper;
             compcopper.Parse( cNode, aContext );
-            ComponentCoppers.push_back( compcopper );
+            m_ComponentCoppers.push_back( compcopper );
         }
         else if( cNodeName == wxT( "COMPAREA" ) )
         {
             COMPONENT_AREA area;
             area.Parse( cNode, aContext );
-            ComponentAreas.insert( std::make_pair( area.ID, area ) );
+            m_ComponentAreas.insert( std::make_pair( area.m_ID, area ) );
         }
         else if( cNodeName == wxT( "PAD" ) )
         {
             COMPONENT_PAD pad;
             pad.Parse( cNode, aContext );
-            ComponentPads.insert( std::make_pair( pad.ID, pad ) );
+            m_ComponentPads.insert( std::make_pair( pad.m_ID, pad ) );
         }
         else if( cNodeName == wxT( "DIMENSIONS" ) )
         {
@@ -1623,7 +1614,7 @@ void CADSTAR_PCB_ARCHIVE_PARSER::SYMDEF_PCB::Parse( XNODE* aNode, PARSER_CONTEXT
                 {
                     DIMENSION dim;
                     dim.Parse( dimensionNode, aContext );
-                    Dimensions.insert( std::make_pair( dim.ID, dim ) );
+                    m_Dimensions.insert( std::make_pair( dim.m_ID, dim ) );
                 }
                 else
                 {
@@ -1637,7 +1628,7 @@ void CADSTAR_PCB_ARCHIVE_PARSER::SYMDEF_PCB::Parse( XNODE* aNode, PARSER_CONTEXT
         }
     }
 
-    if( !Stub && ( Origin.x == UNDEFINED_VALUE || Origin.y == UNDEFINED_VALUE ) )
+    if( !m_Stub && ( m_Origin.x == UNDEFINED_VALUE || m_Origin.y == UNDEFINED_VALUE ) )
         THROW_MISSING_PARAMETER_IO_ERROR( wxT( "PT" ), aNode->GetName() );
 }
 
@@ -1656,7 +1647,7 @@ void CADSTAR_PCB_ARCHIVE_PARSER::LIBRARY::Parse( XNODE* aNode, PARSER_CONTEXT* a
         {
             SYMDEF_PCB symdef;
             symdef.Parse( cNode, aContext );
-            ComponentDefinitions.insert( std::make_pair( symdef.ID, symdef ) );
+            m_ComponentDefinitions.insert( std::make_pair( symdef.m_ID, symdef ) );
         }
         else if( cNodeName == wxT( "HIERARCHY" ) )
         {
@@ -1680,12 +1671,12 @@ void CADSTAR_PCB_ARCHIVE_PARSER::CADSTAR_BOARD::Parse( XNODE* aNode, PARSER_CONT
 {
     wxASSERT( aNode->GetName() == wxT( "BOARD" ) );
 
-    ID         = GetXmlAttributeIDString( aNode, 0 );
-    LineCodeID = GetXmlAttributeIDString( aNode, 1 );
+    m_ID         = GetXmlAttributeIDString( aNode, 0 );
+    m_LineCodeID = GetXmlAttributeIDString( aNode, 1 );
 
     XNODE*   cNode              = aNode->GetChildren();
     bool     shapeIsInitialised = false; // Stop more than one Shape Object
-    wxString location           = wxString::Format( wxT( "BOARD %s" ), ID );
+    wxString location           = wxString::Format( wxT( "BOARD %s" ), m_ID );
 
     if( !cNode )
         THROW_MISSING_NODE_IO_ERROR( wxT( "Shape" ), location );
@@ -1696,26 +1687,26 @@ void CADSTAR_PCB_ARCHIVE_PARSER::CADSTAR_BOARD::Parse( XNODE* aNode, PARSER_CONT
 
         if( !shapeIsInitialised && SHAPE::IsShape( cNode ) )
         {
-            Shape.Parse( cNode, aContext );
+            m_Shape.Parse( cNode, aContext );
             shapeIsInitialised = true;
         }
         else if( cNodeName == wxT( "ATTR" ) )
         {
             ATTRIBUTE_VALUE attr;
             attr.Parse( cNode, aContext );
-            AttributeValues.insert( std::make_pair( attr.AttributeID, attr ) );
+            m_AttributeValues.insert( std::make_pair( attr.m_AttributeID, attr ) );
         }
         else if( cNodeName == wxT( "FIX" ) )
         {
-            Fixed = true;
+            m_Fixed = true;
         }
         else if( cNodeName == wxT( "GROUPREF" ) )
         {
-            GroupID = GetXmlAttributeIDString( cNode, 0 );
+            m_GroupID = GetXmlAttributeIDString( cNode, 0 );
         }
         else if( cNodeName == wxT( "REUSEBLOCKREF" ) )
         {
-            ReuseBlockRef.Parse( cNode, aContext );
+            m_ReuseBlockRef.Parse( cNode, aContext );
         }
         else
         {
@@ -1729,14 +1720,14 @@ void CADSTAR_PCB_ARCHIVE_PARSER::AREA::Parse( XNODE* aNode, PARSER_CONTEXT* aCon
 {
     wxASSERT( aNode->GetName() == wxT( "AREA" ) );
 
-    ID         = GetXmlAttributeIDString( aNode, 0 );
-    LineCodeID = GetXmlAttributeIDString( aNode, 1 );
-    Name       = GetXmlAttributeIDString( aNode, 2 );
-    LayerID    = GetXmlAttributeIDString( aNode, 4 );
+    m_ID         = GetXmlAttributeIDString( aNode, 0 );
+    m_LineCodeID = GetXmlAttributeIDString( aNode, 1 );
+    m_Name       = GetXmlAttributeIDString( aNode, 2 );
+    m_LayerID    = GetXmlAttributeIDString( aNode, 4 );
 
     XNODE*   cNode              = aNode->GetChildren();
     bool     shapeIsInitialised = false; // Stop more than one Shape Object
-    wxString location           = wxString::Format( wxT( "AREA %s" ), ID );
+    wxString location           = wxString::Format( wxT( "AREA %s" ), m_ID );
 
     if( !cNode )
         THROW_MISSING_NODE_IO_ERROR( wxT( "Shape" ), location );
@@ -1747,12 +1738,12 @@ void CADSTAR_PCB_ARCHIVE_PARSER::AREA::Parse( XNODE* aNode, PARSER_CONTEXT* aCon
 
         if( !shapeIsInitialised && SHAPE::IsShape( cNode ) )
         {
-            Shape.Parse( cNode, aContext );
+            m_Shape.Parse( cNode, aContext );
             shapeIsInitialised = true;
         }
         else if( cNodeName == wxT( "FIX" ) )
         {
-            Fixed = true;
+            m_Fixed = true;
         }
         else if( cNodeName == wxT( "USAGE" ) )
         {
@@ -1764,15 +1755,15 @@ void CADSTAR_PCB_ARCHIVE_PARSER::AREA::Parse( XNODE* aNode, PARSER_CONTEXT* aCon
                     continue;
 
                 if( xmlAttribute->GetValue() == wxT( "PLACEMENT" ) )
-                    Placement = true;
+                    m_Placement = true;
                 else if( xmlAttribute->GetValue() == wxT( "ROUTING" ) )
-                    Routing = true;
+                    m_Routing = true;
                 else if( xmlAttribute->GetValue() == wxT( "KEEPOUT" ) )
-                    Keepout = true;
+                    m_Keepout = true;
                 else if( xmlAttribute->GetValue() == wxT( "NO_TRACKS" ) )
-                    NoTracks = true;
+                    m_NoTracks = true;
                 else if( xmlAttribute->GetValue() == wxT( "NO_VIAS" ) )
-                    NoVias = true;
+                    m_NoVias = true;
                 else
                     WARN_UNKNOWN_PARAMETER_IO_ERROR( xmlAttribute->GetValue(), location );
             }
@@ -1781,21 +1772,21 @@ void CADSTAR_PCB_ARCHIVE_PARSER::AREA::Parse( XNODE* aNode, PARSER_CONTEXT* aCon
         }
         else if( cNodeName == wxT( "AREAHEIGHT" ) )
         {
-            AreaHeight = GetXmlAttributeIDLong( cNode, 0 );
+            m_AreaHeight = GetXmlAttributeIDLong( cNode, 0 );
         }
         else if( cNodeName == wxT( "GROUPREF" ) )
         {
-            GroupID = GetXmlAttributeIDString( cNode, 0 );
+            m_GroupID = GetXmlAttributeIDString( cNode, 0 );
         }
         else if( cNodeName == wxT( "REUSEBLOCKREF" ) )
         {
-            ReuseBlockRef.Parse( cNode, aContext );
+            m_ReuseBlockRef.Parse( cNode, aContext );
         }
         else if( cNodeName == wxT( "ATTR" ) )
         {
             ATTRIBUTE_VALUE attr;
             attr.Parse( cNode, aContext );
-            AttributeValues.insert( std::make_pair( attr.AttributeID, attr ) );
+            m_AttributeValues.insert( std::make_pair( attr.m_AttributeID, attr ) );
         }
         else
         {
@@ -1809,7 +1800,7 @@ void CADSTAR_PCB_ARCHIVE_PARSER::PIN_ATTRIBUTE::Parse( XNODE* aNode, PARSER_CONT
 {
     wxASSERT( aNode->GetName() == wxT( "PINATTR" ) );
 
-    Pin = GetXmlAttributeIDLong( aNode, 0 );
+    m_Pin = GetXmlAttributeIDLong( aNode, 0 );
 
     XNODE* cNode = aNode->GetChildren();
 
@@ -1821,11 +1812,11 @@ void CADSTAR_PCB_ARCHIVE_PARSER::PIN_ATTRIBUTE::Parse( XNODE* aNode, PARSER_CONT
         {
             ATTRIBUTE_VALUE attrVal;
             attrVal.Parse( cNode, aContext );
-            AttributeValues.insert( std::make_pair( attrVal.AttributeID, attrVal ) );
+            m_AttributeValues.insert( std::make_pair( attrVal.m_AttributeID, attrVal ) );
         }
         else if( cNodeName == wxT( "TESTLAND" ) )
         {
-            TestlandSide = ParseTestlandSide( cNode );
+            m_TestlandSide = ParseTestlandSide( cNode );
         }
         else
         {
@@ -1839,7 +1830,7 @@ void CADSTAR_PCB_ARCHIVE_PARSER::PADEXCEPTION::Parse( XNODE* aNode, PARSER_CONTE
 {
     wxASSERT( aNode->GetName() == wxT( "PADEXCEPTION" ) );
 
-    ID = GetXmlAttributeIDLong( aNode, 0 );
+    m_ID = GetXmlAttributeIDLong( aNode, 0 );
 
     XNODE* cNode = aNode->GetChildren();
 
@@ -1849,22 +1840,22 @@ void CADSTAR_PCB_ARCHIVE_PARSER::PADEXCEPTION::Parse( XNODE* aNode, PARSER_CONTE
 
         if( cNodeName == wxT( "PADCODEREF" ) )
         {
-            PadCode = GetXmlAttributeIDString( cNode, 0 );
+            m_PadCode = GetXmlAttributeIDString( cNode, 0 );
         }
         else if( cNodeName == wxT( "EXITS" ) )
         {
-            OverrideExits = true;
-            Exits.Parse( cNode, aContext );
+            m_OverrideExits = true;
+            m_Exits.Parse( cNode, aContext );
         }
         else if( cNodeName == wxT( "SIDE" ) )
         {
-            OverrideSide = true;
-            Side         = GetPadSide( GetXmlAttributeIDString( cNode, 0 ) );
+            m_OverrideSide = true;
+            m_Side         = GetPadSide( GetXmlAttributeIDString( cNode, 0 ) );
         }
         else if( cNodeName == wxT( "ORIENT" ) )
         {
-            OverrideOrientation = true;
-            OrientAngle         = GetXmlAttributeIDLong( cNode, 0 );
+            m_OverrideOrientation = true;
+            m_OrientAngle         = GetXmlAttributeIDLong( cNode, 0 );
         }
         else
         {
@@ -1878,10 +1869,10 @@ void CADSTAR_PCB_ARCHIVE_PARSER::COMPONENT::Parse( XNODE* aNode, PARSER_CONTEXT*
 {
     wxASSERT( aNode->GetName() == wxT( "COMP" ) );
 
-    ID       = GetXmlAttributeIDString( aNode, 0 );
-    Name     = GetXmlAttributeIDString( aNode, 1 );
-    PartID   = GetXmlAttributeIDString( aNode, 2 );
-    SymdefID = GetXmlAttributeIDString( aNode, 3 );
+    m_ID       = GetXmlAttributeIDString( aNode, 0 );
+    m_Name     = GetXmlAttributeIDString( aNode, 1 );
+    m_PartID   = GetXmlAttributeIDString( aNode, 2 );
+    m_SymdefID = GetXmlAttributeIDString( aNode, 3 );
 
     XNODE* cNode        = aNode->GetChildren();
     bool   originParsed = false;
@@ -1892,71 +1883,71 @@ void CADSTAR_PCB_ARCHIVE_PARSER::COMPONENT::Parse( XNODE* aNode, PARSER_CONTEXT*
 
         if( !originParsed && cNodeName == wxT( "PT" ) )
         {
-            Origin.Parse( cNode, aContext );
+            m_Origin.Parse( cNode, aContext );
             originParsed = true;
         }
         else if( cNodeName == wxT( "GROUPREF" ) )
         {
-            GroupID = GetXmlAttributeIDString( cNode, 0 );
+            m_GroupID = GetXmlAttributeIDString( cNode, 0 );
         }
         else if( cNodeName == wxT( "REUSEBLOCKREF" ) )
         {
-            ReuseBlockRef.Parse( cNode, aContext );
+            m_ReuseBlockRef.Parse( cNode, aContext );
         }
         else if( cNodeName == wxT( "TESTPOINT" ) )
         {
-            TestPoint = true;
+            m_TestPoint = true;
         }
         else if( cNodeName == wxT( "FIX" ) )
         {
-            Fixed = true;
+            m_Fixed = true;
         }
         else if( cNodeName == wxT( "MIRROR" ) )
         {
-            Mirror = true;
+            m_Mirror = true;
         }
         else if( cNodeName == wxT( "READABILITY" ) )
         {
-            Readability = ParseReadability( cNode );
+            m_Readability = ParseReadability( cNode );
         }
         else if( cNodeName == wxT( "ORIENT" ) )
         {
-            OrientAngle = GetXmlAttributeIDLong( cNode, 0 );
+            m_OrientAngle = GetXmlAttributeIDLong( cNode, 0 );
         }
         else if( cNodeName == wxT( "VCOMPMASTER" ) )
         {
-            VariantParentComponentID = GetXmlAttributeIDString( cNode, 0 );
-            VariantID                = GetXmlAttributeIDString( cNode, 1 );
+            m_VariantParentComponentID = GetXmlAttributeIDString( cNode, 0 );
+            m_VariantID                = GetXmlAttributeIDString( cNode, 1 );
         }
         else if( cNodeName == wxT( "TEXTLOC" ) )
         {
             TEXT_LOCATION textloc;
             textloc.Parse( cNode, aContext );
-            TextLocations.insert( std::make_pair( textloc.AttributeID, textloc ) );
+            m_TextLocations.insert( std::make_pair( textloc.m_AttributeID, textloc ) );
         }
         else if( cNodeName == wxT( "ATTR" ) )
         {
             ATTRIBUTE_VALUE attrVal;
             attrVal.Parse( cNode, aContext );
-            AttributeValues.insert( std::make_pair( attrVal.AttributeID, attrVal ) );
+            m_AttributeValues.insert( std::make_pair( attrVal.m_AttributeID, attrVal ) );
         }
         else if( cNodeName == wxT( "PINATTR" ) )
         {
             PIN_ATTRIBUTE pinAttr;
             pinAttr.Parse( cNode, aContext );
-            PinAttributes.insert( std::make_pair( pinAttr.Pin, pinAttr ) );
+            m_PinAttributes.insert( std::make_pair( pinAttr.m_Pin, pinAttr ) );
         }
         else if( cNodeName == wxT( "COMPPINLABEL" ) )
         {
             PART_DEFINITION_PIN_ID pinID    = GetXmlAttributeIDLong( cNode, 0 );
             wxString               pinLabel = GetXmlAttributeIDString( cNode, 1 );
-            PinLabels.insert( std::make_pair( pinID, pinLabel ) );
+            m_PinLabels.insert( std::make_pair( pinID, pinLabel ) );
         }
         else if( cNodeName == wxT( "PADEXCEPTION" ) )
         {
             PADEXCEPTION padExcept;
             padExcept.Parse( cNode, aContext );
-            PadExceptions.insert( std::make_pair( padExcept.ID, padExcept ) );
+            m_PadExceptions.insert( std::make_pair( padExcept.m_ID, padExcept ) );
         }
         else
         {
@@ -1993,8 +1984,8 @@ void CADSTAR_PCB_ARCHIVE_PARSER::TRUNK::Parse( XNODE* aNode, PARSER_CONTEXT* aCo
 {
     wxASSERT( aNode->GetName() == wxT( "TRUNK" ) );
 
-    ID         = GetXmlAttributeIDString( aNode, 0 );
-    Definition = GetXmlAttributeIDString( aNode, 1 );
+    m_ID         = GetXmlAttributeIDString( aNode, 0 );
+    m_Definition = GetXmlAttributeIDString( aNode, 1 );
 }
 
 
@@ -2002,9 +1993,9 @@ void CADSTAR_PCB_ARCHIVE_PARSER::NET_PCB::PIN::Parse( XNODE* aNode, PARSER_CONTE
 {
     wxASSERT( aNode->GetName() == wxT( "PIN" ) );
 
-    ID          = GetXmlAttributeIDString( aNode, 0 );
-    ComponentID = GetXmlAttributeIDString( aNode, 1 );
-    PadID       = GetXmlAttributeIDLong( aNode, 2 );
+    m_ID          = GetXmlAttributeIDString( aNode, 0 );
+    m_ComponentID = GetXmlAttributeIDString( aNode, 1 );
+    m_PadID       = GetXmlAttributeIDLong( aNode, 2 );
     CheckNoChildNodes( aNode );
 }
 
@@ -2020,7 +2011,7 @@ void CADSTAR_PCB_ARCHIVE_PARSER::NET_PCB::JUNCTION_PCB::Parse( XNODE* aNode,
         if( ParseSubNode( cNode, aContext ) )
             continue;
         else if( cNode->GetName() == wxT( "TRUNKREF" ) )
-            TrunkID = GetXmlAttributeIDString( cNode, 0 );
+            m_TrunkID = GetXmlAttributeIDString( cNode, 0 );
         else
             WARN_UNKNOWN_NODE_IO_ERROR( cNode->GetName(), aNode->GetName() );
     }
@@ -2031,9 +2022,9 @@ void CADSTAR_PCB_ARCHIVE_PARSER::NET_PCB::VIA::Parse( XNODE* aNode, PARSER_CONTE
 {
     wxASSERT( aNode->GetName() == wxT( "VIA" ) );
 
-    ID          = GetXmlAttributeIDString( aNode, 0 );
-    ViaCodeID   = GetXmlAttributeIDString( aNode, 1 );
-    LayerPairID = GetXmlAttributeIDString( aNode, 2 );
+    m_ID          = GetXmlAttributeIDString( aNode, 0 );
+    m_ViaCodeID   = GetXmlAttributeIDString( aNode, 1 );
+    m_LayerPairID = GetXmlAttributeIDString( aNode, 2 );
 
     XNODE* cNode = aNode->GetChildren();
 
@@ -2042,17 +2033,17 @@ void CADSTAR_PCB_ARCHIVE_PARSER::NET_PCB::VIA::Parse( XNODE* aNode, PARSER_CONTE
         wxString cNodeName = cNode->GetName();
 
         if( cNodeName == wxT( "PT" ) )
-            Location.Parse( cNode, aContext );
+            m_Location.Parse( cNode, aContext );
         else if( cNodeName == wxT( "FIX" ) )
-            Fixed = true;
+            m_Fixed = true;
         else if( cNodeName == wxT( "GROUPREF" ) )
-            GroupID = GetXmlAttributeIDString( cNode, 0 );
+            m_GroupID = GetXmlAttributeIDString( cNode, 0 );
         else if( cNodeName == wxT( "REUSEBLOCKREF" ) )
-            ReuseBlockRef.Parse( cNode, aContext );
+            m_ReuseBlockRef.Parse( cNode, aContext );
         else if( cNodeName == wxT( "TESTLAND" ) )
-            TestlandSide = ParseTestlandSide( cNode );
+            m_TestlandSide = ParseTestlandSide( cNode );
         else if( cNode->GetName() == wxT( "TRUNKREF" ) )
-            TrunkID = GetXmlAttributeIDString( cNode, 0 );
+            m_TrunkID = GetXmlAttributeIDString( cNode, 0 );
         else
             WARN_UNKNOWN_NODE_IO_ERROR( cNodeName, aNode->GetName() );
     }
@@ -2064,9 +2055,9 @@ void CADSTAR_PCB_ARCHIVE_PARSER::NET_PCB::COPPER_TERMINAL::Parse( XNODE* aNode,
 {
     wxASSERT( aNode->GetName() == wxT( "COPTERM" ) );
 
-    ID            = GetXmlAttributeIDString( aNode, 0 );
-    CopperID      = GetXmlAttributeIDString( aNode, 1 );
-    CopperTermNum = GetXmlAttributeIDLong( aNode, 2 );
+    m_ID            = GetXmlAttributeIDString( aNode, 0 );
+    m_CopperID      = GetXmlAttributeIDString( aNode, 1 );
+    m_CopperTermNum = GetXmlAttributeIDLong( aNode, 2 );
 }
 
 
@@ -2079,15 +2070,15 @@ XNODE* CADSTAR_PCB_ARCHIVE_PARSER::NET_PCB::ROUTE_VERTEX::Parse( XNODE* aNode,
 
     if( aNode->GetName() == wxT( "ROUTEWIDTH" ) )
     {
-        RouteWidth = GetXmlAttributeIDLong( aNode, 0 );
+        m_RouteWidth = GetXmlAttributeIDLong( aNode, 0 );
     }
     else
     {
         // CADSTAR Revision 7 routes may omit ROUTEWIDTH and start directly with the vertex; the
         // width is derived later from the connection's route code.
         wxASSERT( VERTEX::IsVertex( aNode ) );
-        RouteWidthIsExplicit = false;
-        Vertex.Parse( aNode, aContext );
+        m_RouteWidthIsExplicit = false;
+        m_Vertex.Parse( aNode, aContext );
         vertexParsed = true;
     }
 
@@ -2095,17 +2086,17 @@ XNODE* CADSTAR_PCB_ARCHIVE_PARSER::NET_PCB::ROUTE_VERTEX::Parse( XNODE* aNode,
     {
         if( nextNode->GetName() == wxT( "FIX" ) )
         {
-            Fixed = true;
+            m_Fixed = true;
         }
         else if( nextNode->GetName() == wxT( "TDROPATSTART" ) )
         {
-            TeardropAtStart = true;
-            TeardropAtStartAngle = GetXmlAttributeIDLong( nextNode, 0 );
+            m_TeardropAtStart = true;
+            m_TeardropAtStartAngle = GetXmlAttributeIDLong( nextNode, 0 );
         }
         else if( nextNode->GetName() == wxT( "TDROPATEND" ) )
         {
-            TeardropAtEnd = true;
-            TeardropAtEndAngle = GetXmlAttributeIDLong( nextNode, 0 );
+            m_TeardropAtEnd = true;
+            m_TeardropAtEndAngle = GetXmlAttributeIDLong( nextNode, 0 );
         }
         else if( VERTEX::IsVertex( nextNode ) )
         {
@@ -2114,7 +2105,7 @@ XNODE* CADSTAR_PCB_ARCHIVE_PARSER::NET_PCB::ROUTE_VERTEX::Parse( XNODE* aNode,
             if( vertexParsed )
                 return prevNode;
 
-            Vertex.Parse( nextNode, aContext );
+            m_Vertex.Parse( nextNode, aContext );
             vertexParsed = true;
         }
         else if( nextNode->GetName() == wxT( "ROUTEWIDTH" ) )
@@ -2137,7 +2128,7 @@ void CADSTAR_PCB_ARCHIVE_PARSER::NET_PCB::ROUTE::Parse( XNODE* aNode, PARSER_CON
 {
     wxASSERT( aNode->GetName() == wxT( "ROUTE" ) );
 
-    LayerID = GetXmlAttributeIDString( aNode, 0 );
+    m_LayerID = GetXmlAttributeIDString( aNode, 0 );
 
     //Parse child nodes
     XNODE* cNode            = aNode->GetChildren();
@@ -2150,7 +2141,7 @@ void CADSTAR_PCB_ARCHIVE_PARSER::NET_PCB::ROUTE::Parse( XNODE* aNode, PARSER_CON
         if( !startPointParsed && cNodeName == wxT( "PT" ) )
         {
             startPointParsed = true;
-            StartPoint.Parse( cNode, aContext );
+            m_StartPoint.Parse( cNode, aContext );
         }
         else if( cNodeName == wxT( "ROUTEWIDTH" ) || VERTEX::IsVertex( cNode ) )
         {
@@ -2159,7 +2150,7 @@ void CADSTAR_PCB_ARCHIVE_PARSER::NET_PCB::ROUTE::Parse( XNODE* aNode, PARSER_CON
             // consumes any trailing FIX/teardrop metadata, returning the last node it consumed.
             ROUTE_VERTEX rtVert;
             cNode = rtVert.Parse( cNode, aContext );
-            RouteVertices.push_back( rtVert );
+            m_RouteVertices.push_back( rtVert );
 
             assert( cNode != nullptr );
         }
@@ -2188,19 +2179,19 @@ void CADSTAR_PCB_ARCHIVE_PARSER::NET_PCB::CONNECTION_PCB::Parse( XNODE* aNode,
         {
             continue;
         }
-        else if( !Unrouted && !routeParsed && cNodeName == wxT( "ROUTE" ) )
+        else if( !m_Unrouted && !routeParsed && cNodeName == wxT( "ROUTE" ) )
         {
-            Route.Parse( cNode, aContext );
+            m_Route.Parse( cNode, aContext );
             routeParsed = true;
         }
         else if( !routeParsed && cNodeName == wxT( "UNROUTE" ) )
         {
-            Unrouted       = true;
-            UnrouteLayerID = GetXmlAttributeIDString( cNode, 0 );
+            m_Unrouted       = true;
+            m_UnrouteLayerID = GetXmlAttributeIDString( cNode, 0 );
         }
         else if( cNode->GetName() == wxT( "TRUNKREF" ) )
         {
-            TrunkID = GetXmlAttributeIDString( cNode, 0 );
+            m_TrunkID = GetXmlAttributeIDString( cNode, 0 );
         }
         else
         {
@@ -2225,7 +2216,7 @@ void CADSTAR_PCB_ARCHIVE_PARSER::NET_PCB::Parse( XNODE* aNode, PARSER_CONTEXT* a
         {
             JUNCTION_PCB jpt;
             jpt.Parse( cNode, aContext );
-            Junctions.insert( std::make_pair( jpt.ID, jpt ) );
+            m_Junctions.insert( std::make_pair( jpt.m_ID, jpt ) );
         }
         else if( ParseSubNode( cNode, aContext ) )
         {
@@ -2235,25 +2226,25 @@ void CADSTAR_PCB_ARCHIVE_PARSER::NET_PCB::Parse( XNODE* aNode, PARSER_CONTEXT* a
         {
             PIN pin;
             pin.Parse( cNode, aContext );
-            Pins.insert( std::make_pair( pin.ID, pin ) );
+            m_Pins.insert( std::make_pair( pin.m_ID, pin ) );
         }
         else if( cNodeName == wxT( "VIA" ) )
         {
             VIA via;
             via.Parse( cNode, aContext );
-            Vias.insert( std::make_pair( via.ID, via ) );
+            m_Vias.insert( std::make_pair( via.m_ID, via ) );
         }
         else if( cNodeName == wxT( "COPTERM" ) )
         {
             COPPER_TERMINAL cterm;
             cterm.Parse( cNode, aContext );
-            CopperTerminals.insert( std::make_pair( cterm.ID, cterm ) );
+            m_CopperTerminals.insert( std::make_pair( cterm.m_ID, cterm ) );
         }
         else if( cNodeName == wxT( "CONN" ) )
         {
             CONNECTION_PCB conn;
             conn.Parse( cNode, aContext );
-            Connections.push_back( conn );
+            m_Connections.push_back( conn );
         }
         else
         {
@@ -2267,27 +2258,27 @@ void CADSTAR_PCB_ARCHIVE_PARSER::TEMPLATE::POURING::Parse( XNODE* aNode, PARSER_
 {
     wxASSERT( aNode->GetName() == wxT( "POURING" ) );
 
-    CopperCodeID           = GetXmlAttributeIDString( aNode, 0 );
-    ReliefCopperCodeID     = GetXmlAttributeIDString( aNode, 1 );
-    ClearanceWidth         = GetXmlAttributeIDLong( aNode, 2 );
-    SliverWidth            = GetXmlAttributeIDLong( aNode, 3 );
-    AdditionalIsolation    = GetXmlAttributeIDLong( aNode, 4 );
-    ThermalReliefPadsAngle = GetXmlAttributeIDLong( aNode, 5 );
-    ThermalReliefViasAngle = GetXmlAttributeIDLong( aNode, 6 );
+    m_CopperCodeID           = GetXmlAttributeIDString( aNode, 0 );
+    m_ReliefCopperCodeID     = GetXmlAttributeIDString( aNode, 1 );
+    m_ClearanceWidth         = GetXmlAttributeIDLong( aNode, 2 );
+    m_SliverWidth            = GetXmlAttributeIDLong( aNode, 3 );
+    m_AdditionalIsolation    = GetXmlAttributeIDLong( aNode, 4 );
+    m_ThermalReliefPadsAngle = GetXmlAttributeIDLong( aNode, 5 );
+    m_ThermalReliefViasAngle = GetXmlAttributeIDLong( aNode, 6 );
 
     wxString MinIsolCopStr = GetXmlAttributeIDString( aNode, 7 );
 
     if( MinIsolCopStr == wxT( "NONE" ) )
-        MinIsolatedCopper = UNDEFINED_VALUE;
+        m_MinIsolatedCopper = UNDEFINED_VALUE;
     else
-        MinIsolatedCopper = GetXmlAttributeIDLong( aNode, 7 );
+        m_MinIsolatedCopper = GetXmlAttributeIDLong( aNode, 7 );
 
     wxString MinDisjCopStr = GetXmlAttributeIDString( aNode, 8 );
 
     if( MinDisjCopStr == wxT( "NONE" ) )
-        MinDisjointCopper = UNDEFINED_VALUE;
+        m_MinDisjointCopper = UNDEFINED_VALUE;
     else
-        MinDisjointCopper = GetXmlAttributeIDLong( aNode, 8 );
+        m_MinDisjointCopper = GetXmlAttributeIDLong( aNode, 8 );
 
     XNODE* cNode = aNode->GetChildren();
 
@@ -2297,40 +2288,40 @@ void CADSTAR_PCB_ARCHIVE_PARSER::TEMPLATE::POURING::Parse( XNODE* aNode, PARSER_
 
         if( cNodeName == wxT( "NOPINRELIEF" ) )
         {
-            ThermalReliefOnPads = false;
+            m_ThermalReliefOnPads = false;
         }
         else if( cNodeName == wxT( "NOVIARELIEF" ) )
         {
-            ThermalReliefOnVias = false;
+            m_ThermalReliefOnVias = false;
         }
         else if( cNodeName == wxT( "IGNORETRN" ) )
         {
-            AllowInNoRouting = true;
+            m_AllowInNoRouting = true;
         }
         else if( cNodeName == wxT( "BOXPINS" ) )
         {
-            BoxIsolatedPins = true;
+            m_BoxIsolatedPins = true;
         }
         else if( cNodeName == wxT( "REGENERATE" ) )
         {
-            AutomaticRepour = true;
+            m_AutomaticRepour = true;
         }
         else if( cNodeName == wxT( "AUTOROUTETARGET" ) )
         {
-            TargetForAutorouting = true;
+            m_TargetForAutorouting = true;
         }
         else if( cNodeName == wxT( "THERMALCUTOUT" ) )
         {
-            ReliefType = RELIEF_TYPE::CUTOUTS;
+            m_ReliefType = RELIEF_TYPE::CUTOUTS;
         }
         else if( cNodeName == wxT( "FILLED" ) )
         {
-            FillType = COPPER_FILL_TYPE::FILLED;
+            m_FillType = COPPER_FILL_TYPE::FILLED;
         }
         else if( cNodeName == wxT( "HATCHCODEREF" ) )
         {
-            FillType    = COPPER_FILL_TYPE::HATCHED;
-            HatchCodeID = GetXmlAttributeIDString( cNode, 0 );
+            m_FillType    = COPPER_FILL_TYPE::HATCHED;
+            m_HatchCodeID = GetXmlAttributeIDString( cNode, 0 );
         }
         else
         {
@@ -2344,11 +2335,11 @@ void CADSTAR_PCB_ARCHIVE_PARSER::TEMPLATE::Parse( XNODE* aNode, PARSER_CONTEXT* 
 {
     wxASSERT( aNode->GetName() == wxT( "TEMPLATE" ) );
 
-    ID         = GetXmlAttributeIDString( aNode, 0 );
-    LineCodeID = GetXmlAttributeIDString( aNode, 1 );
-    Name       = GetXmlAttributeIDString( aNode, 2 );
-    NetID      = GetXmlAttributeIDString( aNode, 3 );
-    LayerID    = GetXmlAttributeIDString( aNode, 4 );
+    m_ID         = GetXmlAttributeIDString( aNode, 0 );
+    m_LineCodeID = GetXmlAttributeIDString( aNode, 1 );
+    m_Name       = GetXmlAttributeIDString( aNode, 2 );
+    m_NetID      = GetXmlAttributeIDString( aNode, 3 );
+    m_LayerID    = GetXmlAttributeIDString( aNode, 4 );
 
     XNODE* cNode         = aNode->GetChildren();
     bool   shapeParsed   = false;
@@ -2360,31 +2351,31 @@ void CADSTAR_PCB_ARCHIVE_PARSER::TEMPLATE::Parse( XNODE* aNode, PARSER_CONTEXT* 
 
         if( !shapeParsed && SHAPE::IsShape( cNode ) )
         {
-            Shape.Parse( cNode, aContext );
+            m_Shape.Parse( cNode, aContext );
             shapeParsed = true;
         }
         else if( !pouringParsed && cNodeName == wxT( "POURING" ) )
         {
-            Pouring.Parse( cNode, aContext );
+            m_Pouring.Parse( cNode, aContext );
             pouringParsed = true;
         }
         else if( cNodeName == wxT( "FIX" ) )
         {
-            Fixed = true;
+            m_Fixed = true;
         }
         else if( cNodeName == wxT( "GROUPREF" ) )
         {
-            GroupID = GetXmlAttributeIDString( cNode, 0 );
+            m_GroupID = GetXmlAttributeIDString( cNode, 0 );
         }
         else if( cNodeName == wxT( "REUSEBLOCKREF" ) )
         {
-            ReuseBlockRef.Parse( cNode, aContext );
+            m_ReuseBlockRef.Parse( cNode, aContext );
         }
         else if( cNodeName == wxT( "ATTR" ) )
         {
             ATTRIBUTE_VALUE attr;
             attr.Parse( cNode, aContext );
-            AttributeValues.insert( std::make_pair( attr.AttributeID, attr ) );
+            m_AttributeValues.insert( std::make_pair( attr.m_AttributeID, attr ) );
         }
         else
         {
@@ -2399,7 +2390,7 @@ void CADSTAR_PCB_ARCHIVE_PARSER::COPPER::NETREF::COPPER_TERM::Parse( XNODE* aNod
 {
     wxASSERT( aNode->GetName() == wxT( "TERM" ) );
 
-    ID = GetXmlAttributeIDLong( aNode, 0 );
+    m_ID = GetXmlAttributeIDLong( aNode, 0 );
 
     XNODE* cNode          = aNode->GetChildren();
     bool   locationParsed = false;
@@ -2410,12 +2401,12 @@ void CADSTAR_PCB_ARCHIVE_PARSER::COPPER::NETREF::COPPER_TERM::Parse( XNODE* aNod
 
         if( !locationParsed && cNodeName == wxT( "PT" ) )
         {
-            Location.Parse( cNode, aContext );
+            m_Location.Parse( cNode, aContext );
             locationParsed = true;
         }
         else if( cNodeName == wxT( "FIX" ) )
         {
-            Fixed = true;
+            m_Fixed = true;
         }
         else
         {
@@ -2429,7 +2420,7 @@ void CADSTAR_PCB_ARCHIVE_PARSER::COPPER::NETREF::Parse( XNODE* aNode, PARSER_CON
 {
     wxASSERT( aNode->GetName() == wxT( "NETREF" ) );
 
-    NetID = GetXmlAttributeIDString( aNode, 0 );
+    m_NetID = GetXmlAttributeIDString( aNode, 0 );
 
     XNODE* cNode = aNode->GetChildren();
 
@@ -2441,11 +2432,11 @@ void CADSTAR_PCB_ARCHIVE_PARSER::COPPER::NETREF::Parse( XNODE* aNode, PARSER_CON
         {
             COPPER_TERM term;
             term.Parse( cNode, aContext );
-            CopperTerminals.insert( std::make_pair( term.ID, term ) );
+            m_CopperTerminals.insert( std::make_pair( term.m_ID, term ) );
         }
         else if( cNodeName == wxT( "FIX" ) )
         {
-            Fixed = true;
+            m_Fixed = true;
         }
         else
         {
@@ -2459,9 +2450,9 @@ void CADSTAR_PCB_ARCHIVE_PARSER::COPPER::Parse( XNODE* aNode, PARSER_CONTEXT* aC
 {
     wxASSERT( aNode->GetName() == wxT( "COPPER" ) );
 
-    ID           = GetXmlAttributeIDString( aNode, 0 );
-    CopperCodeID = GetXmlAttributeIDString( aNode, 1 );
-    LayerID      = GetXmlAttributeIDString( aNode, 2 );
+    m_ID           = GetXmlAttributeIDString( aNode, 0 );
+    m_CopperCodeID = GetXmlAttributeIDString( aNode, 1 );
+    m_LayerID      = GetXmlAttributeIDString( aNode, 2 );
 
     XNODE* cNode        = aNode->GetChildren();
     bool   shapeParsed  = false;
@@ -2473,35 +2464,35 @@ void CADSTAR_PCB_ARCHIVE_PARSER::COPPER::Parse( XNODE* aNode, PARSER_CONTEXT* aC
 
         if( !shapeParsed && SHAPE::IsShape( cNode ) )
         {
-            Shape.Parse( cNode, aContext );
+            m_Shape.Parse( cNode, aContext );
             shapeParsed = true;
         }
         else if( !netRefParsed && cNodeName == wxT( "NETREF" ) )
         {
-            NetRef.Parse( cNode, aContext );
+            m_NetRef.Parse( cNode, aContext );
             netRefParsed = true;
         }
         else if( cNodeName == wxT( "FIX" ) )
         {
-            Fixed = true;
+            m_Fixed = true;
         }
         else if( cNodeName == wxT( "GROUPREF" ) )
         {
-            GroupID = GetXmlAttributeIDString( cNode, 0 );
+            m_GroupID = GetXmlAttributeIDString( cNode, 0 );
         }
         else if( cNodeName == wxT( "REUSEBLOCKREF" ) )
         {
-            ReuseBlockRef.Parse( cNode, aContext );
+            m_ReuseBlockRef.Parse( cNode, aContext );
         }
         else if( cNodeName == wxT( "POURED" ) )
         {
-            PouredTemplateID = GetXmlAttributeIDString( cNode, 0 );
+            m_PouredTemplateID = GetXmlAttributeIDString( cNode, 0 );
         }
         else if( cNodeName == wxT( "ATTR" ) )
         {
             ATTRIBUTE_VALUE attr;
             attr.Parse( cNode, aContext );
-            AttributeValues.insert( std::make_pair( attr.AttributeID, attr ) );
+            m_AttributeValues.insert( std::make_pair( attr.m_AttributeID, attr ) );
         }
         else
         {
@@ -2515,8 +2506,8 @@ void CADSTAR_PCB_ARCHIVE_PARSER::DRILL_TABLE::Parse( XNODE* aNode, PARSER_CONTEX
 {
     wxASSERT( aNode->GetName() == wxT( "DRILLTABLE" ) );
 
-    ID      = GetXmlAttributeIDString( aNode, 0 );
-    LayerID = GetXmlAttributeIDString( aNode, 1 );
+    m_ID      = GetXmlAttributeIDString( aNode, 0 );
+    m_LayerID = GetXmlAttributeIDString( aNode, 1 );
 
     XNODE* cNode          = aNode->GetChildren();
     bool   positionParsed = false;
@@ -2527,32 +2518,32 @@ void CADSTAR_PCB_ARCHIVE_PARSER::DRILL_TABLE::Parse( XNODE* aNode, PARSER_CONTEX
 
         if( !positionParsed && cNodeName == wxT( "PT" ) )
         {
-            Position.Parse( cNode, aContext );
+            m_Position.Parse( cNode, aContext );
             positionParsed = true;
         }
         else if( cNodeName == wxT( "ORIENT" ) )
         {
-            OrientAngle = GetXmlAttributeIDLong( cNode, 0 );
+            m_OrientAngle = GetXmlAttributeIDLong( cNode, 0 );
         }
         else if( cNodeName == wxT( "MIRROR" ) )
         {
-            Mirror = true;
+            m_Mirror = true;
         }
         else if( cNodeName == wxT( "FIX" ) )
         {
-            Fixed = true;
+            m_Fixed = true;
         }
         else if( cNodeName == wxT( "READABILITY" ) )
         {
-            Readability = ParseReadability( cNode );
+            m_Readability = ParseReadability( cNode );
         }
         else if( cNodeName == wxT( "GROUPREF" ) )
         {
-            GroupID = GetXmlAttributeIDString( cNode, 0 );
+            m_GroupID = GetXmlAttributeIDString( cNode, 0 );
         }
         else if( cNodeName == wxT( "REUSEBLOCKREF" ) )
         {
-            ReuseBlockRef.Parse( cNode, aContext );
+            m_ReuseBlockRef.Parse( cNode, aContext );
         }
         else
         {
@@ -2584,11 +2575,11 @@ void CADSTAR_PCB_ARCHIVE_PARSER::LAYOUT::Parse( XNODE* aNode, PARSER_CONTEXT* aC
             if( netSynchMap.find( nsString ) == netSynchMap.end() )
             {
                 WARN_UNKNOWN_PARAMETER_IO_ERROR( nsString, aNode->GetName() );
-                NetSynch = NETSYNCH::WARNING;
+                m_NetSynch = NETSYNCH::WARNING;
             }
             else
             {
-                NetSynch = netSynchMap[nsString];
+                m_NetSynch = netSynchMap[nsString];
             }
             netSynchParsed = true;
         }
@@ -2596,73 +2587,73 @@ void CADSTAR_PCB_ARCHIVE_PARSER::LAYOUT::Parse( XNODE* aNode, PARSER_CONTEXT* aC
         {
             GROUP group;
             group.Parse( cNode, aContext );
-            Groups.insert( std::make_pair( group.ID, group ) );
+            m_Groups.insert( std::make_pair( group.m_ID, group ) );
         }
         else if( cNodeName == wxT( "REUSEBLOCK" ) )
         {
             REUSEBLOCK reuseblock;
             reuseblock.Parse( cNode, aContext );
-            ReuseBlocks.insert( std::make_pair( reuseblock.ID, reuseblock ) );
+            m_ReuseBlocks.insert( std::make_pair( reuseblock.m_ID, reuseblock ) );
         }
         else if( cNodeName == wxT( "BOARD" ) )
         {
             CADSTAR_BOARD board;
             board.Parse( cNode, aContext );
-            Boards.insert( std::make_pair( board.ID, board ) );
+            m_Boards.insert( std::make_pair( board.m_ID, board ) );
         }
         else if( cNodeName == wxT( "FIGURE" ) )
         {
             FIGURE figure;
             figure.Parse( cNode, aContext );
-            Figures.insert( std::make_pair( figure.ID, figure ) );
+            m_Figures.insert( std::make_pair( figure.m_ID, figure ) );
         }
         else if( cNodeName == wxT( "AREA" ) )
         {
             AREA area;
             area.Parse( cNode, aContext );
-            Areas.insert( std::make_pair( area.ID, area ) );
+            m_Areas.insert( std::make_pair( area.m_ID, area ) );
         }
         else if( cNodeName == wxT( "COMP" ) )
         {
             COMPONENT comp;
             comp.Parse( cNode, aContext );
-            Components.insert( std::make_pair( comp.ID, comp ) );
+            m_Components.insert( std::make_pair( comp.m_ID, comp ) );
         }
         else if( cNodeName == wxT( "TRUNK" ) )
         {
             TRUNK trunk;
             trunk.Parse( cNode, aContext );
-            Trunks.insert( std::make_pair( trunk.ID, trunk ) );
+            m_Trunks.insert( std::make_pair( trunk.m_ID, trunk ) );
         }
         else if( cNodeName == wxT( "NET" ) )
         {
             NET_PCB net;
             net.Parse( cNode, aContext );
-            Nets.insert( std::make_pair( net.ID, net ) );
+            m_Nets.insert( std::make_pair( net.m_ID, net ) );
         }
         else if( cNodeName == wxT( "TEMPLATE" ) )
         {
             TEMPLATE temp;
             temp.Parse( cNode, aContext );
-            Templates.insert( std::make_pair( temp.ID, temp ) );
+            m_Templates.insert( std::make_pair( temp.m_ID, temp ) );
         }
         else if( cNodeName == wxT( "COPPER" ) )
         {
             COPPER copper;
             copper.Parse( cNode, aContext );
-            Coppers.insert( std::make_pair( copper.ID, copper ) );
+            m_Coppers.insert( std::make_pair( copper.m_ID, copper ) );
         }
         else if( cNodeName == wxT( "TEXT" ) )
         {
             TEXT txt;
             txt.Parse( cNode, aContext );
-            Texts.insert( std::make_pair( txt.ID, txt ) );
+            m_Texts.insert( std::make_pair( txt.m_ID, txt ) );
         }
         else if( cNodeName == wxT( "DOCSYMBOL" ) )
         {
             DOCUMENTATION_SYMBOL docsym;
             docsym.Parse( cNode, aContext );
-            DocumentationSymbols.insert( std::make_pair( docsym.ID, docsym ) );
+            m_DocumentationSymbols.insert( std::make_pair( docsym.m_ID, docsym ) );
         }
         else if( !dimensionsParsed && cNodeName == wxT( "DIMENSIONS" ) )
         {
@@ -2674,7 +2665,7 @@ void CADSTAR_PCB_ARCHIVE_PARSER::LAYOUT::Parse( XNODE* aNode, PARSER_CONTEXT* aC
                 {
                     DIMENSION dim;
                     dim.Parse( dimensionNode, aContext );
-                    Dimensions.insert( std::make_pair( dim.ID, dim ) );
+                    m_Dimensions.insert( std::make_pair( dim.m_ID, dim ) );
                 }
                 else
                 {
@@ -2688,11 +2679,11 @@ void CADSTAR_PCB_ARCHIVE_PARSER::LAYOUT::Parse( XNODE* aNode, PARSER_CONTEXT* aC
         {
             DRILL_TABLE drilltable;
             drilltable.Parse( cNode, aContext );
-            DrillTables.insert( std::make_pair( drilltable.ID, drilltable ) );
+            m_DrillTables.insert( std::make_pair( drilltable.m_ID, drilltable ) );
         }
         else if( cNodeName == wxT( "VHIERARCHY" ) )
         {
-            VariantHierarchy.Parse( cNode, aContext );
+            m_VariantHierarchy.Parse( cNode, aContext );
         }
         else if( cNodeName == wxT( "ERRORMARK" ) )
         {

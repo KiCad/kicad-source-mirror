@@ -37,10 +37,10 @@ class CADSTAR_SCH_ARCHIVE_PARSER : public CADSTAR_ARCHIVE_PARSER
 public:
     explicit CADSTAR_SCH_ARCHIVE_PARSER( const wxString& aFilename ) :
             CADSTAR_ARCHIVE_PARSER(),
-            Filename( aFilename ),
-            Header(),
-            Assignments(),
-            KiCadUnitDivider( 10 ),
+            m_Filename( aFilename ),
+            m_Header(),
+            m_Assignments(),
+            m_KiCadUnitDivider( 10 ),
             m_rootNode( nullptr )
     {
     }
@@ -127,11 +127,11 @@ public:
 
     struct ASSIGNMENTS_SCM : PARSER
     {
-        CODEDEFS_SCM Codedefs;
-        GRIDS        Grids;
-        SETTINGS     Settings;
-        bool         NetclassEditAttributeSettings     = false; //< Unclear what this does
-        bool         SpacingclassEditAttributeSettings = false; //< Unclear what this does
+        CODEDEFS_SCM m_Codedefs;
+        GRIDS        m_Grids;
+        SETTINGS     m_Settings;
+        bool         m_NetclassEditAttributeSettings     = false; //< Unclear what this does
+        bool         m_SpacingclassEditAttributeSettings = false; //< Unclear what this does
 
         void Parse( XNODE* aNode, PARSER_CONTEXT* aContext ) override;
     };
@@ -139,10 +139,10 @@ public:
 
     struct TERMINAL : PARSER
     {
-        TERMINAL_ID     ID;
-        TERMINALCODE_ID TerminalCodeID;
-        POINT           Position; ///< Pad position within the component's coordinate frame.
-        long            OrientAngle = 0;
+        TERMINAL_ID     m_ID;
+        TERMINALCODE_ID m_TerminalCodeID;
+        POINT           m_Position; ///< Pad position within the component's coordinate frame.
+        long            m_OrientAngle = 0;
 
         void Parse( XNODE* aNode, PARSER_CONTEXT* aContext ) override;
     };
@@ -150,7 +150,7 @@ public:
 
     struct PIN_NUM_LABEL_LOC : CADSTAR_ARCHIVE_PARSER::ATTRIBUTE_LOCATION
     {
-        TERMINAL_ID TerminalID;
+        TERMINAL_ID m_TerminalID;
 
         void Parse( XNODE* aNode, PARSER_CONTEXT* aContext ) override;
     };
@@ -158,9 +158,9 @@ public:
 
     struct SYMDEF_SCM : CADSTAR_ARCHIVE_PARSER::SYMDEF
     {
-        std::map<TERMINAL_ID, TERMINAL>          Terminals;
-        std::map<TERMINAL_ID, PIN_NUM_LABEL_LOC> PinLabelLocations;
-        std::map<TERMINAL_ID, PIN_NUM_LABEL_LOC> PinNumberLocations;
+        std::map<TERMINAL_ID, TERMINAL>          m_Terminals;
+        std::map<TERMINAL_ID, PIN_NUM_LABEL_LOC> m_PinLabelLocations;
+        std::map<TERMINAL_ID, PIN_NUM_LABEL_LOC> m_PinNumberLocations;
 
 
         void Parse( XNODE* aNode, PARSER_CONTEXT* aContext ) override;
@@ -169,7 +169,7 @@ public:
 
     struct LIBRARY_SCM : PARSER
     {
-        std::map<SYMDEF_ID, SYMDEF_SCM> SymbolDefinitions;
+        std::map<SYMDEF_ID, SYMDEF_SCM> m_SymbolDefinitions;
 
         void Parse( XNODE* aNode, PARSER_CONTEXT* aContext ) override;
     };
@@ -177,8 +177,8 @@ public:
 
     struct SHEETS : PARSER
     {
-        std::map<LAYER_ID, SHEET_NAME> SheetNames;
-        std::vector<LAYER_ID>          SheetOrder; ///< A vector to also store the order in which
+        std::map<LAYER_ID, SHEET_NAME> m_SheetNames;
+        std::vector<LAYER_ID>          m_SheetOrder; ///< A vector to also store the order in which
                                                    ///< sheets are to be displayed
 
         void Parse( XNODE* aNode, PARSER_CONTEXT* aContext ) override;
@@ -187,10 +187,10 @@ public:
 
     struct COMP : PARSER
     {
-        wxString           Designator  = wxEmptyString;
-        bool               ReadOnly    = false;
-        bool               HasLocation = false;
-        ATTRIBUTE_LOCATION AttrLoc;
+        wxString           m_Designator  = wxEmptyString;
+        bool               m_ReadOnly    = false;
+        bool               m_HasLocation = false;
+        ATTRIBUTE_LOCATION m_AttrLoc;
 
         void Parse( XNODE* aNode, PARSER_CONTEXT* aContext ) override;
     };
@@ -198,10 +198,10 @@ public:
 
     struct PARTREF : PARSER
     {
-        PART_ID            RefID       = wxEmptyString;
-        bool               ReadOnly    = false;
-        bool               HasLocation = false;
-        ATTRIBUTE_LOCATION AttrLoc;
+        PART_ID            m_RefID       = wxEmptyString;
+        bool               m_ReadOnly    = false;
+        bool               m_HasLocation = false;
+        ATTRIBUTE_LOCATION m_AttrLoc;
 
         void Parse( XNODE* aNode, PARSER_CONTEXT* aContext ) override;
     };
@@ -209,8 +209,8 @@ public:
 
     struct TERMATTR : PARSER
     {
-        TERMINAL_ID                  TerminalID;
-        std::vector<ATTRIBUTE_VALUE> Attributes;
+        TERMINAL_ID                  m_TerminalID;
+        std::vector<ATTRIBUTE_VALUE> m_Attributes;
 
         void Parse( XNODE* aNode, PARSER_CONTEXT* aContext ) override;
     };
@@ -218,10 +218,10 @@ public:
 
     struct SYMPINNAME_LABEL : PARSER
     {
-        TERMINAL_ID        TerminalID;
-        wxString           NameOrLabel;
-        bool               HasLocation = false;
-        ATTRIBUTE_LOCATION AttrLoc;
+        TERMINAL_ID        m_TerminalID;
+        wxString           m_NameOrLabel;
+        bool               m_HasLocation = false;
+        ATTRIBUTE_LOCATION m_AttrLoc;
 
         void Parse( XNODE* aNode, PARSER_CONTEXT* aContext ) override;
     };
@@ -237,8 +237,8 @@ public:
             //TODO: there might be others
         };
 
-        TYPE     Type;
-        wxString Reference = wxEmptyString;
+        TYPE     m_Type;
+        wxString m_Reference = wxEmptyString;
 
         void Parse( XNODE* aNode, PARSER_CONTEXT* aContext ) override;
     };
@@ -246,8 +246,8 @@ public:
 
     struct SIGNALREFERENCELINK : CADSTAR_ARCHIVE_PARSER::ATTRIBUTE_LOCATION
     {
-        wxString Text; ///< This contains the numbers of the other sheets where the
-                       ///< signal reference is present separated by commas
+        wxString m_Text;   ///< This contains the numbers of the other sheets where the
+                           ///< signal reference is present separated by commas
 
         void Parse( XNODE* aNode, PARSER_CONTEXT* aContext ) override;
     };
@@ -257,51 +257,51 @@ public:
     {
         struct PIN_NUM : PARSER
         {
-            TERMINAL_ID        TerminalID;
-            long               PinNum;
-            bool               HasLocation = false;
-            ATTRIBUTE_LOCATION AttrLoc;
+            TERMINAL_ID        m_TerminalID;
+            long               m_PinNum;
+            bool               m_HasLocation = false;
+            ATTRIBUTE_LOCATION m_AttrLoc;
 
             void Parse( XNODE* aNode, PARSER_CONTEXT* aContext ) override;
         };
 
-        SYMBOL_ID     ID;
-        SYMDEF_ID     SymdefID;
-        LAYER_ID      LayerID; ///< Sheet on which symbol is located
-        POINT         Origin;
-        GROUP_ID      GroupID = wxEmptyString; ///< If not empty, this symbol is part of a group
-        REUSEBLOCKREF ReuseBlockRef;
-        long          OrientAngle = 0;
-        bool          Mirror      = false;
-        bool          Fixed       = false;
-        long          ScaleRatioNumerator = 1; ///< Symbols can be arbitrarily scaled in CADSTAR
-        long          ScaleRatioDenominator = 1;
-        READABILITY   Readability = READABILITY::BOTTOM_TO_TOP;
+        SYMBOL_ID     m_ID;
+        SYMDEF_ID     m_SymdefID;
+        LAYER_ID      m_LayerID; ///< Sheet on which symbol is located
+        POINT         m_Origin;
+        GROUP_ID      m_GroupID = wxEmptyString; ///< If not empty, this symbol is part of a group
+        REUSEBLOCKREF m_ReuseBlockRef;
+        long          m_OrientAngle = 0;
+        bool          m_Mirror      = false;
+        bool          m_Fixed       = false;
+        long          m_ScaleRatioNumerator = 1; ///< Symbols can be arbitrarily scaled in CADSTAR
+        long          m_ScaleRatioDenominator = 1;
+        READABILITY   m_Readability = READABILITY::BOTTOM_TO_TOP;
 
-        bool    IsComponent = false;
-        COMP    ComponentRef;
-        bool    HasPartRef = false;
-        PARTREF PartRef;
-        bool    PartNameVisible = true;
-        GATE_ID GateID; ///< The gate this symbol represents within the associated Part
+        bool          m_IsComponent = false;
+        COMP          m_ComponentRef;
+        bool          m_HasPartRef = false;
+        PARTREF       m_PartRef;
+        bool          m_PartNameVisible = true;
+        GATE_ID       m_GateID; ///< The gate this symbol represents within the associated Part
 
-        bool                IsSymbolVariant = false;
-        SYMBOLVARIANT       SymbolVariant;
-        SIGNALREFERENCELINK SigRefLink; ///< Signal References (a special form of global signal)
-                                        ///< have annotations showing the location of all the
-                                        ///< other sheets where the signal is present
+        bool                m_IsSymbolVariant = false;
+        SYMBOLVARIANT       m_SymbolVariant;
+        SIGNALREFERENCELINK m_SigRefLink;     ///< Signal References (a special form of global signal)
+                                              ///< have annotations showing the location of all the
+                                              ///< other sheets where the signal is present
 
-        SYMBOL_ID  VariantParentSymbolID = wxEmptyString;
-        VARIANT_ID VariantID             = wxEmptyString;
+        SYMBOL_ID  m_VariantParentSymbolID = wxEmptyString;
+        VARIANT_ID m_VariantID             = wxEmptyString;
 
-        std::map<TERMINAL_ID, TERMATTR>         TerminalAttributes;
-        std::map<TERMINAL_ID, SYMPINNAME_LABEL> PinLabels;  ///< Equivalent to KiCad's Pin Name
-        std::map<TERMINAL_ID, SYMPINNAME_LABEL> PinNames;   ///< Identifier of the pin in the PCB
-                                                            ///< Equivalent to KiCad's Pin Number
-        std::map<TERMINAL_ID, PIN_NUM>          PinNumbers; ///< This seems to only appear in older
-                                                            ///< designs and is similar to PinNames
-                                                            ///< but only allowing numerical values
-        std::map<ATTRIBUTE_ID, ATTRIBUTE_VALUE> AttributeValues;
+        std::map<TERMINAL_ID, TERMATTR>         m_TerminalAttributes;
+        std::map<TERMINAL_ID, SYMPINNAME_LABEL> m_PinLabels;    ///< Equivalent to KiCad's Pin Name
+        std::map<TERMINAL_ID, SYMPINNAME_LABEL> m_PinNames;     ///< Identifier of the pin in the PCB
+                                                                ///< Equivalent to KiCad's Pin Number
+        std::map<TERMINAL_ID, PIN_NUM>          m_PinNumbers;   ///< This seems to only appear in older
+                                                                ///< designs and is similar to PinNames
+                                                                ///< but only allowing numerical values
+        std::map<ATTRIBUTE_ID, ATTRIBUTE_VALUE> m_AttributeValues;
 
         void Parse( XNODE* aNode, PARSER_CONTEXT* aContext ) override;
     };
@@ -318,13 +318,13 @@ public:
 
     struct BUS : PARSER
     {
-        BUS_ID      ID;
-        LINECODE_ID LineCodeID;
-        LAYER_ID    LayerID; ///< Sheet on which bus is located
-        SHAPE       Shape;
-        wxString    Name        = wxEmptyString;
-        bool        HasBusLabel = false;
-        SIGLOC      BusLabel;
+        BUS_ID      m_ID;
+        LINECODE_ID m_LineCodeID;
+        LAYER_ID    m_LayerID; ///< Sheet on which bus is located
+        SHAPE       m_Shape;
+        wxString    m_Name        = wxEmptyString;
+        bool        m_HasBusLabel = false;
+        SIGLOC      m_BusLabel;
 
         void Parse( XNODE* aNode, PARSER_CONTEXT* aContext ) override;
     };
@@ -339,15 +339,15 @@ public:
             CHILD
         };
 
-        BLOCK_ID ID;
-        TYPE     Type; ///< Determines what the associated layer is, whether parent, child or clone
-        LAYER_ID LayerID = wxEmptyString; ///< The sheet block is on (TODO: verify this is true)
-        LAYER_ID AssocLayerID  = wxEmptyString; ///< Parent or Child linked sheet
-        wxString Name          = wxEmptyString;
-        bool     HasBlockLabel = false;
-        ATTRIBUTE_LOCATION BlockLabel;
+        BLOCK_ID           m_ID;
+        TYPE               m_Type; ///< Determines what the associated layer is, whether parent, child or clone
+        LAYER_ID           m_LayerID = wxEmptyString; ///< The sheet block is on (TODO: verify this is true)
+        LAYER_ID           m_AssocLayerID  = wxEmptyString; ///< Parent or Child linked sheet
+        wxString           m_Name          = wxEmptyString;
+        bool               m_HasBlockLabel = false;
+        ATTRIBUTE_LOCATION m_BlockLabel;
 
-        std::map<TERMINAL_ID, TERMINAL> Terminals;
+        std::map<TERMINAL_ID, TERMINAL> m_Terminals;
         std::map<FIGURE_ID, FIGURE>     Figures;
 
         void Parse( XNODE* aNode, PARSER_CONTEXT* aContext ) override;
@@ -358,43 +358,43 @@ public:
     {
         struct JUNCTION_SCH : CADSTAR_ARCHIVE_PARSER::NET::JUNCTION ///< "JPT" nodename.
         {
-            TERMINALCODE_ID TerminalCodeID; ///< Usually a circle, but size can be varied
-            bool            HasNetLabel = false;
-            SIGLOC          NetLabel;
+            TERMINALCODE_ID m_TerminalCodeID; ///< Usually a circle, but size can be varied
+            bool            m_HasNetLabel = false;
+            SIGLOC          m_NetLabel;
 
             void Parse( XNODE* aNode, PARSER_CONTEXT* aContext ) override;
         };
 
         struct SYM_TERM : PARSER ///< "TERM" nodename (represents a pin in a SCH symbol)
         {
-            NETELEMENT_ID ID; ///< First character is "P"
-            SYMBOL_ID     SymbolID;
-            TERMINAL_ID   TerminalID;
-            bool          HasNetLabel = false;
-            SIGLOC        NetLabel;
+            NETELEMENT_ID m_ID; ///< First character is "P"
+            SYMBOL_ID     m_SymbolID;
+            TERMINAL_ID   m_TerminalID;
+            bool          m_HasNetLabel = false;
+            SIGLOC        m_NetLabel;
 
             void Parse( XNODE* aNode, PARSER_CONTEXT* aContext ) override;
         };
 
         struct BUS_TERM : PARSER ///< "BUSTERM" nodename (represents a connection to a bus)
         {
-            NETELEMENT_ID ID; ///< First two characters "BT"
-            BUS_ID        BusID;
-            POINT         FirstPoint;  ///< Point on the bus itself
-            POINT         SecondPoint; ///< Start point for any wires
-            bool          HasNetLabel = false;
-            SIGLOC        NetLabel;
+            NETELEMENT_ID m_ID; ///< First two characters "BT"
+            BUS_ID        m_BusID;
+            POINT         m_FirstPoint;  ///< Point on the bus itself
+            POINT         m_SecondPoint; ///< Start point for any wires
+            bool          m_HasNetLabel = false;
+            SIGLOC        m_NetLabel;
 
             void Parse( XNODE* aNode, PARSER_CONTEXT* aContext ) override;
         };
 
         struct BLOCK_TERM : PARSER ///< "BLOCKTERM" nodename (represents a connection to a block)
         {
-            NETELEMENT_ID ID; ///< First four characters "BLKT"
-            BLOCK_ID      BlockID;
-            TERMINAL_ID   TerminalID;
-            bool          HasNetLabel = false;
-            SIGLOC        NetLabel;
+            NETELEMENT_ID m_ID; ///< First four characters "BLKT"
+            BLOCK_ID      m_BlockID;
+            TERMINAL_ID   m_TerminalID;
+            bool          m_HasNetLabel = false;
+            SIGLOC        m_NetLabel;
 
             void Parse( XNODE* aNode, PARSER_CONTEXT* aContext ) override;
         };
@@ -402,33 +402,33 @@ public:
 
         struct DANGLER : PARSER ///< "DANGLER" nodename (represents a dangling wire)
         {
-            NETELEMENT_ID   ID; ///< First character "D"
-            TERMINALCODE_ID TerminalCodeID;
-            LAYER_ID        LayerID;
-            POINT           Position;
-            bool            HasNetLabel = false;
-            SIGLOC          NetLabel;
+            NETELEMENT_ID   m_ID; ///< First character "D"
+            TERMINALCODE_ID m_TerminalCodeID;
+            LAYER_ID        m_LayerID;
+            POINT           m_Position;
+            bool            m_HasNetLabel = false;
+            SIGLOC          m_NetLabel;
 
             void Parse( XNODE* aNode, PARSER_CONTEXT* aContext ) override;
         };
 
         struct CONNECTION_SCH : CADSTAR_ARCHIVE_PARSER::NET::CONNECTION ///< "CONN" nodename
         {
-            LAYER_ID            LayerID; ///< Sheet on which the connection is drawn
-            std::vector<VERTEX> Path;
-            GROUP_ID            GroupID = wxEmptyString;
-            REUSEBLOCKREF       ReuseBlockRef;
-            LINECODE_ID         ConnectionLineCode;
+            LAYER_ID            m_LayerID; ///< Sheet on which the connection is drawn
+            std::vector<VERTEX> m_Path;
+            GROUP_ID            m_GroupID = wxEmptyString;
+            REUSEBLOCKREF       m_ReuseBlockRef;
+            LINECODE_ID         m_ConnectionLineCode;
 
             void Parse( XNODE* aNode, PARSER_CONTEXT* aContext ) override;
         };
 
-        std::map<NETELEMENT_ID, JUNCTION_SCH> Junctions;
-        std::map<NETELEMENT_ID, SYM_TERM>     Terminals;
-        std::map<NETELEMENT_ID, BUS_TERM>     BusTerminals;
-        std::map<NETELEMENT_ID, BLOCK_TERM>   BlockTerminals;
-        std::map<NETELEMENT_ID, DANGLER>      Danglers;
-        std::vector<CONNECTION_SCH>           Connections;
+        std::map<NETELEMENT_ID, JUNCTION_SCH> m_Junctions;
+        std::map<NETELEMENT_ID, SYM_TERM>     m_Terminals;
+        std::map<NETELEMENT_ID, BUS_TERM>     m_BusTerminals;
+        std::map<NETELEMENT_ID, BLOCK_TERM>   m_BlockTerminals;
+        std::map<NETELEMENT_ID, DANGLER>      m_Danglers;
+        std::vector<CONNECTION_SCH>           m_Connections;
 
         void Parse( XNODE* aNode, PARSER_CONTEXT* aContext ) override;
     };
@@ -436,36 +436,35 @@ public:
 
     struct CADSTAR_SCHEMATIC : PARSER
     {
-        std::map<GROUP_ID, GROUP>                               Groups;
-        std::map<REUSEBLOCK_ID, REUSEBLOCK>                     ReuseBlocks;
-        std::map<FIGURE_ID, FIGURE>                             Figures;
-        std::map<SYMBOL_ID, SYMBOL>                             Symbols;
-        std::map<BUS_ID, BUS>                                   Buses;
-        std::map<BLOCK_ID, BLOCK>                               Blocks;
-        std::map<NET_ID, NET_SCH>                               Nets;
-        std::map<TEXT_ID, TEXT>                                 Texts;
-        std::map<DOCUMENTATION_SYMBOL_ID, DOCUMENTATION_SYMBOL> DocumentationSymbols;
-        VARIANT_HIERARCHY                                       VariantHierarchy;
-        std::map<ATTRIBUTE_ID, ATTRIBUTE_VALUE>                 AttributeValues;
+        std::map<GROUP_ID, GROUP>                               m_Groups;
+        std::map<REUSEBLOCK_ID, REUSEBLOCK>                     m_ReuseBlocks;
+        std::map<FIGURE_ID, FIGURE>                             m_Figures;
+        std::map<SYMBOL_ID, SYMBOL>                             m_Symbols;
+        std::map<BUS_ID, BUS>                                   m_Buses;
+        std::map<BLOCK_ID, BLOCK>                               m_Blocks;
+        std::map<NET_ID, NET_SCH>                               m_Nets;
+        std::map<TEXT_ID, TEXT>                                 m_Texts;
+        std::map<DOCUMENTATION_SYMBOL_ID, DOCUMENTATION_SYMBOL> m_DocumentationSymbols;
+        VARIANT_HIERARCHY                                       m_VariantHierarchy;
+        std::map<ATTRIBUTE_ID, ATTRIBUTE_VALUE>                 m_AttributeValues;
 
         void Parse( XNODE* aNode, PARSER_CONTEXT* aContext ) override;
     };
 
+    wxString          m_Filename;
+    HEADER            m_Header;
+    ASSIGNMENTS_SCM   m_Assignments;
+    LIBRARY_SCM       m_Library;
+    PARTS             m_Parts;
+    SHEETS            m_Sheets;
+    CADSTAR_SCHEMATIC m_Schematic;
+    ATTRCOLORS        m_AttrColors;
+    PARTNAMECOL       m_SymbolPartNameColor;
 
-    wxString          Filename;
-    HEADER            Header;
-    ASSIGNMENTS_SCM   Assignments;
-    LIBRARY_SCM       Library;
-    PARTS             Parts;
-    SHEETS            Sheets;
-    CADSTAR_SCHEMATIC Schematic;
-    ATTRCOLORS        AttrColors;
-    PARTNAMECOL       SymbolPartNameColor;
-
-    int KiCadUnitDivider; ///<Use this value to convert units in this CSA file to KiCad units
+    int               m_KiCadUnitDivider; ///<Use this value to convert units in this CSA file to KiCad units
 
 private:
-    XNODE* m_rootNode; // Currently parsed root node
+    XNODE*            m_rootNode; // Currently parsed root node
 
 }; //CADSTAR_SCH_ARCHIVE_PARSER
 

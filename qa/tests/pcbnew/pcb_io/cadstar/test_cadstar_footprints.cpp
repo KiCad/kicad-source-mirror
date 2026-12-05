@@ -198,7 +198,7 @@ BOOST_AUTO_TEST_CASE( UnknownReassignShapeIsSkipped )
     CADSTAR_PCB_ARCHIVE_PARSER::PARSER_CONTEXT       ctx;
 
     BOOST_CHECK_NO_THROW( padParser.Parse( &padReassign, &ctx ) );
-    BOOST_CHECK( !padParser.HasShape );
+    BOOST_CHECK( !padParser.m_HasShape );
 
     XNODE viaReassign( wxXML_ELEMENT_NODE, wxT( "VIAREASSIGN" ) );
     viaReassign.AddAttribute( wxT( "attr0" ), wxT( "TOP" ) );
@@ -207,7 +207,7 @@ BOOST_AUTO_TEST_CASE( UnknownReassignShapeIsSkipped )
     CADSTAR_PCB_ARCHIVE_PARSER::VIAREASSIGN viaParser;
 
     BOOST_CHECK_NO_THROW( viaParser.Parse( &viaReassign, &ctx ) );
-    BOOST_CHECK( !viaParser.HasShape );
+    BOOST_CHECK( !viaParser.m_HasShape );
 
     // An empty reassignment (no shape child at all) must not crash either
     XNODE emptyReassign( wxXML_ELEMENT_NODE, wxT( "PADREASSIGN" ) );
@@ -216,7 +216,7 @@ BOOST_AUTO_TEST_CASE( UnknownReassignShapeIsSkipped )
     CADSTAR_PCB_ARCHIVE_PARSER::PADREASSIGN emptyParser;
 
     BOOST_CHECK_NO_THROW( emptyParser.Parse( &emptyReassign, &ctx ) );
-    BOOST_CHECK( !emptyParser.HasShape );
+    BOOST_CHECK( !emptyParser.m_HasShape );
 }
 
 

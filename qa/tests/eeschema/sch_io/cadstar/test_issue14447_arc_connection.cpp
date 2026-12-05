@@ -91,22 +91,22 @@ BOOST_AUTO_TEST_CASE( ParseConnectionWithArc )
     BOOST_REQUIRE_NO_THROW( conn.Parse( connNode, &context ) );
 
     // Two straight points, the arc, and the closing straight point must all be retained.
-    BOOST_REQUIRE_EQUAL( conn.Path.size(), 4 );
+    BOOST_REQUIRE_EQUAL( conn.m_Path.size(), 4 );
 
-    const CADSTAR_ARCHIVE_PARSER::VERTEX& arc = conn.Path[2];
+    const CADSTAR_ARCHIVE_PARSER::VERTEX& arc = conn.m_Path[2];
 
-    BOOST_CHECK( arc.Type == CADSTAR_ARCHIVE_PARSER::VERTEX_TYPE::ANTICLOCKWISE_ARC );
+    BOOST_CHECK( arc.m_Type == CADSTAR_ARCHIVE_PARSER::VERTEX_TYPE::ANTICLOCKWISE_ARC );
 
     // CADSTAR emits (ACWARC (PT centre) (PT end)); the parser keeps the first as the arc centre
     // and the second as its end point.
-    BOOST_CHECK_EQUAL( arc.Center.x, 10033000 );
-    BOOST_CHECK_EQUAL( arc.Center.y, 8763000 );
-    BOOST_CHECK_EQUAL( arc.End.x, 11430000 );
-    BOOST_CHECK_EQUAL( arc.End.y, 8763000 );
+    BOOST_CHECK_EQUAL( arc.m_Center.x, 10033000 );
+    BOOST_CHECK_EQUAL( arc.m_Center.y, 8763000 );
+    BOOST_CHECK_EQUAL( arc.m_End.x, 11430000 );
+    BOOST_CHECK_EQUAL( arc.m_End.y, 8763000 );
 
     // The path must terminate at the final straight point of the connection.
-    BOOST_CHECK_EQUAL( conn.Path[3].End.x, 11430000 );
-    BOOST_CHECK_EQUAL( conn.Path[3].End.y, 10160000 );
+    BOOST_CHECK_EQUAL( conn.m_Path[3].m_End.x, 11430000 );
+    BOOST_CHECK_EQUAL( conn.m_Path[3].m_End.y, 10160000 );
 }
 
 
