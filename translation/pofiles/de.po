@@ -42,7 +42,7 @@ msgstr ""
 "Project-Id-Version: KiCad i18n Deutsch\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-12-06 09:40+0000\n"
+"PO-Revision-Date: 2026-12-06 11:32+0000\n"
 "Last-Translator: \"Pferd O.\" <pferdob@users.noreply.hosted.weblate.org>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/kicad/master-"
 "source/de/>\n"
@@ -28012,9 +28012,8 @@ msgid "Unable to load schematic settings."
 msgstr "Einstellungen für Schaltplan konnten nicht geladen werden."
 
 #: eeschema/remote_symbol_import_job.cpp:261
-#, fuzzy
 msgid "No symbol asset specified."
-msgstr "Kein Symbol gewählt"
+msgstr "Keine Symboldaten angegeben."
 
 #: eeschema/remote_symbol_import_job.cpp:294
 #: eeschema/widgets/panel_remote_symbol.cpp:1062
@@ -28965,14 +28964,16 @@ msgstr ""
 "der Vorschau angezeigt."
 
 #: eeschema/sch_io/database/sch_io_database.cpp:332
-#, fuzzy, c-format
+#, c-format
 msgid "Symbol '%s' was not found."
-msgstr "Symbol \"%s.asy\" nicht gefunden"
+msgstr "Symbol \"%s\" wurde nicht gefunden."
 
 #: eeschema/sch_io/database/sch_io_database.cpp:418
-#, fuzzy, c-format
+#, c-format
 msgid "Key '%s' appears in more than one row; only the last row is kept."
-msgstr "(Pad %s erscheint in mehr als einer Netzverbund-Padgruppe)"
+msgstr ""
+"Schlüssel \"%s\" erscheint in mehr als einer Zeile; nur die letzte Zeile "
+"wird beibehalten."
 
 #: eeschema/sch_io/database/sch_io_database.cpp:426
 #, c-format
@@ -28984,9 +28985,8 @@ msgstr ""
 #: eeschema/sch_io/database/sch_io_database.cpp:530
 #: eeschema/sch_io/database/sch_io_database.cpp:539
 #: eeschema/sch_io/database/sch_io_database.cpp:552
-#, fuzzy
 msgid "Database library load cancelled"
-msgstr "Laden der Symbolbibliothek durch den Benutzer abgebrochen."
+msgstr "Laden der Datenbankbibliothek abgebrochen"
 
 #: eeschema/sch_io/database/sch_io_database.cpp:542
 #: eeschema/sch_io/database/sch_io_database.cpp:1126
@@ -28997,9 +28997,9 @@ msgstr "Fehler beim Lesen der Datenbanktabelle %s: %s"
 #: eeschema/sch_io/database/sch_io_database.cpp:905
 #: eeschema/sch_io/database/sch_io_database.cpp:948
 #: eeschema/sch_io/database/sch_io_database.cpp:961
-#, fuzzy, c-format
+#, c-format
 msgid "Database library settings file %s could not be reached"
-msgstr "Designblock Metadatendatei \"%s\" konnte nicht gelesen werden."
+msgstr "Datenbankbibliothek-Einstellungsdatei %s konnte nicht erreicht werden"
 
 #: eeschema/sch_io/database/sch_io_database.cpp:972
 #, c-format
@@ -29009,19 +29009,17 @@ msgstr ""
 "oder ist ungültig"
 
 #: eeschema/sch_io/database/sch_io_database.cpp:997
-#, fuzzy, c-format
+#, c-format
 msgid "Could not load database library: %s"
-msgstr "Bibliothek \"%s\" konnte nicht hinzugefügt werden."
+msgstr "Datenbankbibliothek konnte nicht geladen werden: %s"
 
 #: eeschema/sch_io/database/sch_io_database.cpp:1005
-#, fuzzy
 msgid "connection string"
 msgstr "Verbindungszeichenkette"
 
 #: eeschema/sch_io/database/sch_io_database.cpp:1006
-#, fuzzy
 msgid "(not configured)"
-msgstr "Nicht konfiguriert"
+msgstr "(nicht konfiguriert)"
 
 #: eeschema/sch_io/database/sch_io_database.cpp:1008
 #, c-format
@@ -29036,71 +29034,67 @@ msgid "'%s' is not a symbol; expected Library:Symbol."
 msgstr "\"%s\" ist kein Symbol; Bibliothek:Symbol erwartet."
 
 #: eeschema/sch_io/database/sch_io_database.cpp:1474
-#, fuzzy, c-format
+#, c-format
 msgid "Error parsing pin map for database symbol '%s': %s"
-msgstr "Fehler beim Lesen der Datenbanktabelle %s: %s"
+msgstr "Fehler beim Einlesen der Pinzuordnung des Datenbanksymbols \"%s\": %s"
 
 #: eeschema/sch_io/diptrace/diptrace_sch_parser.cpp:237
-#, fuzzy, c-format
+#, c-format
 msgid "Unsupported DipTrace schematic format version %d."
-msgstr "Nicht unterstützte Formatversion des DipTrace-Schaltplans %d."
+msgstr "Nicht unterstützte Version %d des DipTrace-Schaltplanformats."
 
 #: eeschema/sch_io/diptrace/diptrace_sch_parser.cpp:280
-#, fuzzy, c-format
+#, c-format
 msgid "DipTrace import: unexpected error at offset 0x%06zX: %s"
 msgstr "DipTrace-Import: unerwarteter Fehler bei Offset 0x%06zX: %s"
 
 #: eeschema/sch_io/diptrace/diptrace_sch_parser.cpp:293
-#, fuzzy, c-format
+#, c-format
 msgid "Invalid DipTrace schematic magic length: %d (expected 7 or 11)."
-msgstr ""
-"Ungültige \"Magic\"-Länge im DipTrace-Schaltplan: %d (erwartet 7 oder 11)."
+msgstr "Ungültige Magic-Länge im DipTrace-Schaltplan: %d (7 oder 11 erwartet)."
 
 #: eeschema/sch_io/diptrace/diptrace_sch_parser.cpp:299
-#, fuzzy
 msgid "Invalid DipTrace schematic file: bad magic header."
-msgstr "Ungültige DipTrace-Schaltplandatei: fehlerhafter \"Magic\"-Header."
+msgstr "Ungültige DipTrace-Schaltplandatei: fehlerhafter Magic-Header."
 
 #: eeschema/sch_io/diptrace/diptrace_sch_parser.cpp:313
-#, fuzzy
 msgid "Invalid DipTrace schematic file: bad legacy version suffix."
 msgstr ""
-"Ungültige DipTrace-Schaltplandatei: fehlerhaftes Suffix in einer veralteten "
-"Version."
+"Ungültige DipTrace-Schaltplandatei: fehlerhaftes Versionssuffix im "
+"veralteten Format."
 
 #: eeschema/sch_io/diptrace/diptrace_sch_parser.cpp:327
-#, fuzzy, c-format
+#, c-format
 msgid "Invalid DipTrace schematic sheet count: %d."
-msgstr "Ungültige Blattanzahl im DipTrace-Schaltplan: %d."
+msgstr "Ungültige Anzahl von Schaltplanblättern im DipTrace-Schaltplan: %d."
 
 #: eeschema/sch_io/diptrace/diptrace_sch_parser.cpp:387
-#, fuzzy, c-format
+#, c-format
 msgid "Invalid text style count: %d."
-msgstr "Ungültige Anzahl an Textstilen: %d."
+msgstr "Ungültige Anzahl von Textstilen: %d."
 
 #: eeschema/sch_io/diptrace/diptrace_sch_parser.cpp:443
-#, fuzzy, c-format
+#, c-format
 msgid "DipTrace import: invalid component count %d."
 msgstr "DipTrace-Import: ungültige Bauteilanzahl %d."
 
 #: eeschema/sch_io/diptrace/diptrace_sch_parser.cpp:468
 #: eeschema/sch_io/diptrace/diptrace_sch_parser.cpp:2182
-#, fuzzy, c-format
+#, c-format
 msgid "DipTrace import: invalid bus count %d."
 msgstr "DipTrace-Import: ungültige Busanzahl %d."
 
 #: eeschema/sch_io/diptrace/diptrace_sch_parser.cpp:682
-#, fuzzy, c-format
+#, c-format
 msgid "DipTrace import: failed to parse component %zu at offset 0x%06zX: %s"
 msgstr ""
-"DipTrace-Import: Parsen des Bauteils %zu mit Offset 0x%06zX ist gescheitert: "
-"%s"
+"DipTrace-Import: Bauteil %zu bei Offset 0x%06zX konnte nicht eingelesen "
+"werden: %s"
 
 #: eeschema/sch_io/diptrace/diptrace_sch_parser.cpp:689
-#, fuzzy, c-format
+#, c-format
 msgid "DipTrace import: found %zu components, but the file header declares %d."
-msgstr ""
-"DipTrace-Import: %zu Bauteile gefunden, aber der Datei-Header gibt %d vor."
+msgstr "DipTrace-Import: %zu Bauteile gefunden, aber der Dateikopf gibt %d an."
 
 #: eeschema/sch_io/diptrace/diptrace_sch_parser.cpp:946
 #, fuzzy, c-format
@@ -29111,77 +29105,77 @@ msgstr ""
 "Offset 0x%06zX."
 
 #: eeschema/sch_io/diptrace/diptrace_sch_parser.cpp:1093
-#, fuzzy, c-format
+#, c-format
 msgid "Invalid pin count %d at component offset 0x%06zX."
-msgstr "Ungültige Pinanzahl %d im Bauteil mit Offset 0x%06zX."
+msgstr "Ungültige Pinanzahl %d bei Bauteiloffset 0x%06zX."
 
 #: eeschema/sch_io/diptrace/diptrace_sch_parser.cpp:1167
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "DipTrace import: failed to parse pin %d in component at 0x%06zX (offset "
 "0x%06zX): %s"
 msgstr ""
-"DipTrace-Import: Pinanalyse %d im Bauteil bei 0x%06zX ist gescheitert "
+"DipTrace-Import: Pin %d im Bauteil bei 0x%06zX konnte nicht geparst werden "
 "(Offset 0x%06zX): %s"
 
 #: eeschema/sch_io/diptrace/diptrace_sch_parser.cpp:1289
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "DipTrace import: invalid component shape point count %d at offset 0x%06zX."
 msgstr ""
-"DipTrace-Import: ungültige Punktanzahl in Bauteilformen %d mit Offset "
+"DipTrace-Import: ungültige Anzahl von Bauteilformpunkten %d bei Offset "
 "0x%06zX."
 
 #: eeschema/sch_io/diptrace/diptrace_sch_parser.cpp:1917
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "DipTrace import: invalid embedded pattern %s count %d at offset 0x%06zX."
 msgstr ""
-"DipTrace-Import: ungültiges, eingebettetes Muster %s, Anzahl %d mit Offset "
+"DipTrace-Import: ungültiges, eingebettetes Muster %s, Anzahl %d bei Offset "
 "0x%06zX."
 
 #: eeschema/sch_io/diptrace/diptrace_sch_parser.cpp:2204
-#, fuzzy, c-format
+#, c-format
 msgid "DipTrace import: bus entry %d has unexpected terminator %d."
-msgstr "DipTrace-Import: Buszugang %d hat unerwartete Terminierung %d."
+msgstr "DipTrace-Import: Buszugang %d hat unerwarteten Abschluss %d."
 
 #: eeschema/sch_io/diptrace/diptrace_sch_parser.cpp:2217
-#, fuzzy, c-format
+#, c-format
 msgid "DipTrace import: failed to parse bus entry %d: %s"
-msgstr "DipTrace-Import: Parsen des Buszugangs %d ist gescheitert: %s"
+msgstr "DipTrace-Import: Buszugang %d konnte nicht eingelesen werden: %s"
 
 #: eeschema/sch_io/diptrace/diptrace_sch_parser.cpp:3703
 #: eeschema/sch_io/diptrace/diptrace_sch_parser.cpp:3735
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "DipTrace import: invalid wire-net name for net index %d at offset 0x%06zX: "
 "%s."
 msgstr ""
-"DipTrace-Import: ungültiger Leitungsnetzname für Netindex %d mit Offset "
+"DipTrace-Import: ungültiger Verbindungsnetzname für Netzindex %d bei Offset "
 "0x%06zX: %s."
 
 #: eeschema/sch_io/diptrace/diptrace_sch_parser.cpp:3751
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "DipTrace import: invalid wire-net pin count %d for net '%s' at offset "
 "0x%06zX."
 msgstr ""
-"DipTrace-Import: ungültige Anzahl von Leitungsnetzpins %d für Netz \"%s\" "
-"mit Offset 0x%06zX."
+"DipTrace-Import: ungültige Pinanzahl %d des Verbindungsnetzes für Netz "
+"\"%s\" bei Offset 0x%06zX."
 
 #: eeschema/sch_io/diptrace/diptrace_sch_parser.cpp:3763
-#, fuzzy, c-format
+#, c-format
 msgid "DipTrace import: invalid wire count %d for net '%s' at offset 0x%06zX."
 msgstr ""
 "DipTrace-Import: ungültige Leitungsanzahl %d für Netz \"%s\" mit Offset "
 "0x%06zX."
 
 #: eeschema/sch_io/diptrace/diptrace_sch_parser.cpp:3795
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "DipTrace import: invalid wire point count %d for net '%s' at offset 0x%06zX."
 msgstr ""
-"DipTrace-Import: ungültige Anzahl an Leitungspunkten %d für Netz \"%s\" mit "
+"DipTrace-Import: ungültige Punktanzahl %d der Verbindung für Netz \"%s\" bei "
 "Offset 0x%06zX."
 
 #: eeschema/sch_io/diptrace/diptrace_sch_parser.cpp:4210
