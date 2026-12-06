@@ -33,7 +33,7 @@
 #include <mdw/client/mdw_client_types.h>
 #include <mdw/client/mdw_op.h>
 
-#include <api/mdw/backend_revisions.pb.h>
+#include <kicad/mdw/backend_revisions.pb.h>
 
 #include <memory>
 #include <optional>
@@ -60,7 +60,7 @@ enum class MDW_BASELINE_HOLD
 /// What the source owning a placed member knows about it
 struct MDW_PART_FACTS
 {
-    std::vector<kiapi::mdw::PlacedPartStatus> statuses; ///< Every condition that applies
+    std::vector<kicad::mdw::PlacedPartStatus> statuses; ///< Every condition that applies
     wxString                                  matched_revision_id;
     wxString                                  matched_revision_label;
     wxString                                  latest_revision_label;
@@ -109,7 +109,7 @@ struct MDW_BASELINE_VERDICT
 };
 
 /// Read a CheckBaseline reply for aCount request parts, false when it is malformed
-KICOMMON_API bool MdwReadBaselineVerdict( const kiapi::mdw::CheckBaselineReply& aReply, size_t aCount,
+KICOMMON_API bool MdwReadBaselineVerdict( const kicad::mdw::CheckBaselineReply& aReply, size_t aCount,
                                           MDW_BASELINE_VERDICT& aVerdict );
 
 struct MDW_BASELINE_REQUEST

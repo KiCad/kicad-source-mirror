@@ -105,14 +105,14 @@ inline MDW_ITEM_REF MdwStamped( MDW_ITEM_REF aItem, const wxString& aLocator )
 }
 
 
-inline void MdwStamp( kiapi::workspace::ItemRef& aItem, const wxString& aLocator )
+inline void MdwStamp( kicad::mdw::ItemRef& aItem, const wxString& aLocator )
 {
     if( aItem.source().empty() )
         aItem.set_source( MdwToUtf8( aLocator ) );
 }
 
 
-inline void MdwToProto( kiapi::mdw::PageRequest* aOut, const MDW_PAGE& aPage )
+inline void MdwToProto( kicad::mdw::PageRequest* aOut, const MDW_PAGE& aPage )
 {
     aOut->set_page_size( aPage.page_size );
     aOut->set_page_token( MdwToUtf8( aPage.page_token ) );

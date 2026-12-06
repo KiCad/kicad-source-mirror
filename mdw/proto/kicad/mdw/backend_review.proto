@@ -27,11 +27,11 @@
 
 syntax = "proto3";
 
-package kiapi.mdw;
+package kicad.mdw;
 
-import "mdw/backend_base.proto";
-import "mdw/mdw_envelope.proto";
-import "workspace/workspace_types.proto";
+import "kicad/mdw/backend_base.proto";
+import "kicad/mdw/mdw_envelope.proto";
+import "kicad/mdw/types.proto";
 
 enum ReviewState
 {
@@ -62,7 +62,7 @@ message Review
   repeated Reviewer       reviewers      = 7;
   string                  revision_id    = 8; // The revision under review
   string                  url            = 9;
-  kiapi.workspace.ItemRef item           = 10; // The reviewed item; an empty source is the answering one
+  kicad.mdw.ItemRef item           = 10; // The reviewed item; an empty source is the answering one
 }
 
 message GetReviewRequest { option (capability_group) = CG_REVIEW; string review_id = 1; }

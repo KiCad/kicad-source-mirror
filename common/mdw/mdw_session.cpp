@@ -29,7 +29,7 @@
 
 #include <kinng.h>
 
-#include <api/mdw/backend_base.pb.h>
+#include <kicad/mdw/backend_base.pb.h>
 
 #include <wx/filename.h>
 #include <wx/intl.h>
@@ -578,7 +578,7 @@ MDW_RESULT MDW_SESSION::authenticate( const MDW_TYPED_CREDENTIALS& aCredentials,
     if( !backend->AuthChallenge() || sent.fields.empty() )
         return backend->CheckConnection( aTimeoutMs, &aAccount, &aSent );
 
-    kiapi::mdw::AuthenticateRequest request;
+    kicad::mdw::AuthenticateRequest request;
 
     for( const auto& [field, value] : sent.fields )
     {
@@ -586,7 +586,7 @@ MDW_RESULT MDW_SESSION::authenticate( const MDW_TYPED_CREDENTIALS& aCredentials,
             ( *request.mutable_credentials()->mutable_fields() )[field.utf8_string()] = value.utf8_string();
     }
 
-    kiapi::mdw::AuthenticateReply reply;
+    kicad::mdw::AuthenticateReply reply;
     MDW_RESULT                    called = backend->CallSync( request, reply, aTimeoutMs, &aSent );
 
     if( !called.IsOk() )

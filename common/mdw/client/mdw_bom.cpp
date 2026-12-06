@@ -25,7 +25,7 @@
 
 #include "mdw_call.h"
 
-#include <api/mdw/backend_bom.pb.h>
+#include <kicad/mdw/backend_bom.pb.h>
 
 #include <utility>
 
@@ -33,7 +33,7 @@
 namespace
 {
 
-MDW_BOM_LINE toStruct( const kiapi::mdw::BomLine& aProto, const wxString& aLocator )
+MDW_BOM_LINE toStruct( const kicad::mdw::BomLine& aProto, const wxString& aLocator )
 {
     MDW_BOM_LINE line;
     line.part = MdwToStruct( aProto.part(), aLocator );
@@ -58,7 +58,7 @@ MDW_BOM::MDW_BOM( std::shared_ptr<MDW_SOURCE> aSource ) :
 
 MDW_OP MDW_BOM::Get( const MDW_ITEM_REF& aProject, const wxString& aRevisionId, MDW_DONE<MDW_BOM_DATA> aDone )
 {
-    kiapi::mdw::GetBomRequest request;
+    kicad::mdw::GetBomRequest request;
 
     if( m_source )
     {
@@ -72,11 +72,11 @@ MDW_OP MDW_BOM::Get( const MDW_ITEM_REF& aProject, const wxString& aRevisionId, 
 
     request.set_revision_id( MdwToUtf8( aRevisionId ) );
 
-    return MdwCall<kiapi::mdw::GetBomRequest, kiapi::mdw::GetBomReply, MDW_BOM_DATA>(
+    return MdwCall<kicad::mdw::GetBomRequest, kicad::mdw::GetBomReply, MDW_BOM_DATA>(
             m_source, MDW_CAPABILITY_GROUP::BOM, request,
-            [locator = m_source ? m_source->Info().locator : wxString()]( const kiapi::mdw::GetBomReply& aReply )
+            [locator = m_source ? m_source->Info().locator : wxString()]( const kicad::mdw::GetBomReply& aReply )
             {
-                const kiapi::mdw::Bom& proto = aReply.bom();
+                const kicad::mdw::Bom& proto = aReply.bom();
                 MDW_BOM_DATA           bom;
 
                 bom.bom_id = MdwFromUtf8( proto.bom_id() );
@@ -85,7 +85,7 @@ MDW_OP MDW_BOM::Get( const MDW_ITEM_REF& aProject, const wxString& aRevisionId, 
                 bom.updated = MdwFromUnixTime( proto.updated_unix() );
                 bom.updated_by = MdwFromUtf8( proto.updated_by() );
 
-                for( const kiapi::mdw::BomLine& line : proto.lines() )
+                for( const kicad::mdw::BomLine& line : proto.lines() )
                     bom.lines.push_back( toStruct( line, locator ) );
 
                 return bom;

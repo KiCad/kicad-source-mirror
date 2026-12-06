@@ -61,14 +61,14 @@ enum REVIEW_COLUMN
 };
 
 
-wxString verdictText( kiapi::mdw::ReviewState aVerdict )
+wxString verdictText( kicad::mdw::ReviewState aVerdict )
 {
     switch( aVerdict )
     {
-    case kiapi::mdw::RS_APPROVED: return _( "approved" );
-    case kiapi::mdw::RS_CHANGES_REQUESTED: return _( "changes requested" );
-    case kiapi::mdw::RS_REJECTED: return _( "rejected" );
-    case kiapi::mdw::RS_CANCELLED: return _( "withdrawn" );
+    case kicad::mdw::RS_APPROVED: return _( "approved" );
+    case kicad::mdw::RS_CHANGES_REQUESTED: return _( "changes requested" );
+    case kicad::mdw::RS_REJECTED: return _( "rejected" );
+    case kicad::mdw::RS_CANCELLED: return _( "withdrawn" );
     default: return _( "waiting" );
     }
 }
@@ -209,14 +209,14 @@ void DIALOG_MDW_CHANGE_ORDERS::loadEcos()
     m_ecoGrid->ClearRows();
     m_ecoDetails->Disable();
 
-    m_ecoOp = MdwReadAllPages<kiapi::mdw::Eco>(
+    m_ecoOp = MdwReadAllPages<kicad::mdw::Eco>(
             [this, closed = m_showClosed->GetValue()]( const MDW_PAGE&                      aPage,
-                                                       MDW_DONE<MDW_PAGED<kiapi::mdw::Eco>> aDone )
+                                                       MDW_DONE<MDW_PAGED<kicad::mdw::Eco>> aDone )
             {
                 return m_source->Ecos().List( m_subject.eco_items, closed, aPage, std::move( aDone ) );
             },
             0,
-            [this]( const MDW_RESULT& aResult, const MDW_PAGED<kiapi::mdw::Eco>& aRead )
+            [this]( const MDW_RESULT& aResult, const MDW_PAGED<kicad::mdw::Eco>& aRead )
             {
                 if( !aResult.IsOk() )
                 {
@@ -241,7 +241,7 @@ void DIALOG_MDW_CHANGE_ORDERS::fillEcos()
 
     // Backends list in their own order, which shifts as orders close
     std::stable_sort( m_shownEcos.begin(), m_shownEcos.end(),
-                      []( const kiapi::mdw::Eco& aLhs, const kiapi::mdw::Eco& aRhs )
+                      []( const kicad::mdw::Eco& aLhs, const kicad::mdw::Eco& aRhs )
                       {
                           wxString lhs = wxString::FromUTF8( aLhs.display_id() );
                           return StrNumCmp( lhs, wxString::FromUTF8( aRhs.display_id() ) ) < 0;
@@ -254,7 +254,7 @@ void DIALOG_MDW_CHANGE_ORDERS::fillEcos()
 
     for( size_t ii = 0; ii < m_shownEcos.size(); ++ii )
     {
-        const kiapi::mdw::Eco& eco = m_shownEcos[ii];
+        const kicad::mdw::Eco& eco = m_shownEcos[ii];
         int                    row = static_cast<int>( ii );
 
         m_ecoGrid->SetCellValue( row, ECO_COL_ID, wxString::FromUTF8( eco.display_id() ) );
@@ -390,11 +390,11 @@ void DIALOG_MDW_CHANGE_ORDERS::fillReviews()
 
     for( size_t ii = 0; ii < m_reviews.size(); ++ii )
     {
-        const kiapi::mdw::Review& review = m_reviews[ii];
+        const kicad::mdw::Review& review = m_reviews[ii];
         int                       row = static_cast<int>( ii );
         wxString                  reviewers;
 
-        for( const kiapi::mdw::Reviewer& reviewer : review.reviewers() )
+        for( const kicad::mdw::Reviewer& reviewer : review.reviewers() )
         {
             AccumulateDescription( reviewers, MdwReviewerName( reviewer ) + wxS( " (" )
                                                       + verdictText( reviewer.verdict() ) + wxS( ")" ) );
@@ -430,20 +430,20 @@ void DIALOG_MDW_CHANGE_ORDERS::showEco( int aRow )
     if( aRow < 0 || aRow >= static_cast<int>( m_shownEcos.size() ) )
         return;
 
-    kiapi::mdw::Eco listed = m_shownEcos[aRow];
+    kicad::mdw::Eco listed = m_shownEcos[aRow];
 
     // The list may be stale, so the box shows a fresh read and falls back to the listed row
     auto present = [this, listed]()
     {
         m_detailOp = m_source->Ecos().Get(
                 listed.eco_id(),
-                [this, listed]( const MDW_RESULT& aResult, const kiapi::mdw::Eco& aEco )
+                [this, listed]( const MDW_RESULT& aResult, const kicad::mdw::Eco& aEco )
                 {
-                    const kiapi::mdw::Eco& eco = aResult.IsOk() ? aEco : listed;
+                    const kicad::mdw::Eco& eco = aResult.IsOk() ? aEco : listed;
                     HTML_MESSAGE_BOX       box( this, wxString::FromUTF8( eco.display_id() ) );
 
                     box.SetDialogSizeInDU( 320, 240 );
-                    box.AddHTML_Text( MdwEcoDetailsHtml( eco, m_ecoSchema.value_or( kiapi::workspace::Schema() ) ) );
+                    box.AddHTML_Text( MdwEcoDetailsHtml( eco, m_ecoSchema.value_or( kicad::mdw::Schema() ) ) );
                     box.ShowModal();
                 } );
     };
@@ -455,7 +455,7 @@ void DIALOG_MDW_CHANGE_ORDERS::showEco( int aRow )
     }
 
     m_detailOp = m_source->Ecos().Schema(
-            [this, present]( const MDW_RESULT& aResult, const kiapi::workspace::Schema& aSchema )
+            [this, present]( const MDW_RESULT& aResult, const kicad::mdw::Schema& aSchema )
             {
                 if( aResult.IsOk() )
                     m_ecoSchema = aSchema;
@@ -470,12 +470,12 @@ void DIALOG_MDW_CHANGE_ORDERS::showReview( int aRow )
     if( aRow < 0 || aRow >= static_cast<int>( m_reviews.size() ) )
         return;
 
-    kiapi::mdw::Review listed = m_reviews[aRow];
+    kicad::mdw::Review listed = m_reviews[aRow];
 
     m_detailOp = m_source->Reviews().Get( listed.review_id(),
-                                          [this, listed]( const MDW_RESULT& aResult, const kiapi::mdw::Review& aReview )
+                                          [this, listed]( const MDW_RESULT& aResult, const kicad::mdw::Review& aReview )
                                           {
-                                              const kiapi::mdw::Review& review = aResult.IsOk() ? aReview : listed;
+                                              const kicad::mdw::Review& review = aResult.IsOk() ? aReview : listed;
                                               HTML_MESSAGE_BOX box( this, wxString::FromUTF8( review.display_id() ) );
 
                                               box.SetDialogSizeInDU( 320, 240 );

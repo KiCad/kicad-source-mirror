@@ -25,11 +25,11 @@
 #include <mdw/client/mdw_source.h>
 #include "mdw_call.h"
 
-#include <api/mdw/backend_search.pb.h>
+#include <kicad/mdw/backend_search.pb.h>
 
 #include <utility>
 
-namespace mdw = kiapi::mdw;
+namespace mdw = kicad::mdw;
 
 
 MDW_SEARCH::MDW_SEARCH( std::shared_ptr<MDW_SOURCE> aSource ) :
@@ -38,18 +38,18 @@ MDW_SEARCH::MDW_SEARCH( std::shared_ptr<MDW_SOURCE> aSource ) :
 }
 
 
-MDW_OP MDW_SEARCH::Fields( MDW_DONE<std::vector<kiapi::workspace::SearchField>> aDone )
+MDW_OP MDW_SEARCH::Fields( MDW_DONE<std::vector<kicad::mdw::SearchField>> aDone )
 {
-    return MdwCall<mdw::GetSearchSchemaRequest, mdw::GetSearchSchemaReply, std::vector<kiapi::workspace::SearchField>>(
+    return MdwCall<mdw::GetSearchSchemaRequest, mdw::GetSearchSchemaReply, std::vector<kicad::mdw::SearchField>>(
             m_source, MDW_CAPABILITY_GROUP::SEARCH, mdw::GetSearchSchemaRequest(),
             []( const mdw::GetSearchSchemaReply& aReply )
             {
-                std::vector<kiapi::workspace::SearchField> fields( aReply.fields().begin(), aReply.fields().end() );
+                std::vector<kicad::mdw::SearchField> fields( aReply.fields().begin(), aReply.fields().end() );
 
-                for( kiapi::workspace::SearchField& field : fields )
+                for( kicad::mdw::SearchField& field : fields )
                 {
-                    if( !kiapi::workspace::AttrType_IsValid( field.type() ) )
-                        field.set_type( kiapi::workspace::AT_STRING );
+                    if( !kicad::mdw::AttrType_IsValid( field.type() ) )
+                        field.set_type( kicad::mdw::AT_STRING );
                 }
 
                 return fields;
@@ -74,7 +74,7 @@ MDW_OP MDW_SEARCH::Run( const MDW_SEARCH_QUERY& aQuery, const MDW_PAGE& aPage,
             {
                 MDW_PAGED<MDW_ITEM_INFO> page;
 
-                for( const kiapi::workspace::ItemInfo& item : aReply.items() )
+                for( const kicad::mdw::ItemInfo& item : aReply.items() )
                     page.rows.push_back( MdwToStruct( item ) );
 
                 page.next_page_token = MdwFromUtf8( aReply.next_page_token() );

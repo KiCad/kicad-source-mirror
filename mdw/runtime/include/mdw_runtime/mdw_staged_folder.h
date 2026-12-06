@@ -28,13 +28,13 @@
 #ifndef MDW_STAGED_FOLDER_H
 #define MDW_STAGED_FOLDER_H
 
-#include <api/workspace/workspace_types.pb.h>
+#include <kicad/mdw/types.pb.h>
 
 #include <filesystem>
 #include <functional>
 
 /// Writes the new folder's content into aStaging, which exists and is empty
-using MDW_FOLDER_FILL = std::function<kiapi::workspace::WorkspaceError( const std::filesystem::path& aStaging )>;
+using MDW_FOLDER_FILL = std::function<kicad::mdw::WorkspaceError( const std::filesystem::path& aStaging )>;
 
 /**
  * Create aRoot through aFill, which writes into a new empty folder inside a sibling only this call owns. That
@@ -51,7 +51,7 @@ using MDW_FOLDER_FILL = std::function<kiapi::workspace::WorkspaceError( const st
  * aRoot, which is left in place. The holder first removes siblings a dead process left behind, known by their
  * marker files.
  */
-kiapi::workspace::WorkspaceError MdwFillStagedFolder( const std::filesystem::path& aRoot, MDW_FOLDER_FILL aFill );
+kicad::mdw::WorkspaceError MdwFillStagedFolder( const std::filesystem::path& aRoot, MDW_FOLDER_FILL aFill );
 
 /**
  * Remove the staging siblings in aFolder that fills of dead processes left behind, as the next fill of each

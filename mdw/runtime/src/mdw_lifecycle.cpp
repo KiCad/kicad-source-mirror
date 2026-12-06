@@ -23,8 +23,8 @@
 #include <algorithm>
 #include <set>
 
-namespace mdw = kiapi::mdw;
-namespace ws = kiapi::workspace;
+namespace mdw = kicad::mdw;
+namespace ws = kicad::mdw;
 
 
 namespace

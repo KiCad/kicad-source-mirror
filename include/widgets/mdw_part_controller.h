@@ -123,7 +123,7 @@ KICOMMON_API std::optional<wxString> MdwChooseTransition( wxWindow* aParent, con
  */
 KICOMMON_API std::optional<wxString>
 MdwTransitionComment( wxWindow* aParent, const wxString& aName,
-                      const std::vector<kiapi::workspace::LifecycleTransition>& aTransitions,
+                      const std::vector<kicad::mdw::LifecycleTransition>& aTransitions,
                       const wxString& aTargetStateId );
 
 
@@ -482,7 +482,7 @@ private:
     std::map<PART_KEY, PROVENANCE> m_provenance;
     std::map<PART_KEY, MDW_OP>     m_partOps; ///< Per part, so an answer still lands after the editor moves on
     std::shared_ptr<bool>          m_lifetime; ///< Expires with the controller, before the ops it lets finish
-    std::vector<kiapi::workspace::CustomState> m_states; ///< The item's lifecycle definition
+    std::vector<kicad::mdw::CustomState> m_states; ///< The item's lifecycle definition
     wxString                       m_readError;
     wxString                       m_outcome; ///< How the last Revise or Release went
     std::pair<wxString, bool>      m_outcomeWork; ///< work() when m_outcome was set

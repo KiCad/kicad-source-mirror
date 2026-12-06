@@ -20,7 +20,7 @@
 #include <mdw_runtime/mdw_event_publisher.h>
 #include <mdw_runtime/mdw_backend_server.h>
 
-#include <api/mdw/mdw_envelope.pb.h>
+#include <kicad/mdw/mdw_envelope.pb.h>
 
 #include <nng/nng.h>
 #include <nng/protocol/reqrep0/req.h>
@@ -140,15 +140,15 @@ void MDW_EVENT_PUBLISHER::Stop()
 }
 
 
-bool MDW_EVENT_PUBLISHER::Publish( const kiapi::workspace::EventEnvelope& aEvent, const std::string& aOperationId )
+bool MDW_EVENT_PUBLISHER::Publish( const kicad::mdw::EventEnvelope& aEvent, const std::string& aOperationId )
 {
-    if( aEvent.type() == kiapi::workspace::ET_PROGRESS )
+    if( aEvent.type() == kicad::mdw::ET_PROGRESS )
         return publishProgress( aEvent, aOperationId );
 
     if( !m_impl->running.load() )
         return false;
 
-    kiapi::mdw::PublishEvent publish;
+    kicad::mdw::PublishEvent publish;
     publish.set_channel_token( m_channelToken );
     *publish.mutable_event() = aEvent;
 
@@ -178,13 +178,13 @@ bool MDW_EVENT_PUBLISHER::Publish( const kiapi::workspace::EventEnvelope& aEvent
 }
 
 
-bool MDW_EVENT_PUBLISHER::publishProgress( const kiapi::workspace::EventEnvelope& aEvent,
+bool MDW_EVENT_PUBLISHER::publishProgress( const kicad::mdw::EventEnvelope& aEvent,
                                            const std::string&                     aOperationId )
 {
     if( !m_impl->running.load() || aOperationId.empty() )
         return false;
 
-    kiapi::mdw::PublishEvent publish;
+    kicad::mdw::PublishEvent publish;
     publish.set_channel_token( m_channelToken );
     *publish.mutable_event() = aEvent;
     publish.mutable_event()->set_operation_id( aOperationId );
@@ -277,7 +277,7 @@ void MDW_EVENT_PUBLISHER::publishLoop()
                 if( nng_aio_result( aio ) == 0 )
                 {
                     nng_msg*                    reply = nng_aio_get_msg( aio );
-                    kiapi::mdw::PublishEventAck ack;
+                    kicad::mdw::PublishEventAck ack;
 
                     // Any other reply, an empty one included, is not proof this event arrived
                     delivered = reply

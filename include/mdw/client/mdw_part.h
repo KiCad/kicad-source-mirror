@@ -69,11 +69,11 @@ public:
     MDW_PART( std::shared_ptr<MDW_SOURCE> aSource, const MDW_ITEM_REF& aItem );
 
     /// The states this item can be in; definitions can differ between items of one source
-    MDW_OP Definition( MDW_DONE<kiapi::workspace::LifecycleDefinition> aDone );
+    MDW_OP Definition( MDW_DONE<kicad::mdw::LifecycleDefinition> aDone );
 
     /// An empty aRevisionId means the latest revision
     MDW_OP Transitions( const wxString&                                              aRevisionId,
-                        MDW_DONE<std::vector<kiapi::workspace::LifecycleTransition>> aDone );
+                        MDW_DONE<std::vector<kicad::mdw::LifecycleTransition>> aDone );
     MDW_OP Transition( const wxString& aRevisionId, const wxString& aTargetStateId, const wxString& aComment,
                        MDW_DONE<MDW_TRANSITION> aDone );
     MDW_OP Release( const MDW_RELEASE_REQUEST& aRequest, MDW_DONE<MDW_CHANGE> aDone );

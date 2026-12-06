@@ -80,19 +80,19 @@ static wxString formatRevisionChange( const LIB_ID& aId, const FOOTPRINT& aPlace
     std::optional<MDW_PART_FACTS> library = MdwListedFacts( listing, name, KICAD_DIFF::FootprintDigest( aLibrary ) );
     std::optional<MDW_PART_FACTS> placed = MdwListedFacts( listing, name, KICAD_DIFF::FootprintDigest( aPlaced ) );
 
-    if( !library || !placed || library->statuses.front() == kiapi::mdw::PPS_UNKNOWN )
+    if( !library || !placed || library->statuses.front() == kicad::mdw::PPS_UNKNOWN )
         return wxEmptyString;
 
-    if( library->statuses.front() == kiapi::mdw::PPS_NEVER_RELEASED )
+    if( library->statuses.front() == kicad::mdw::PPS_NEVER_RELEASED )
         return _( "[library copy never released]" );
 
-    if( library->statuses.front() == kiapi::mdw::PPS_DIFFERS )
+    if( library->statuses.front() == kicad::mdw::PPS_DIFFERS )
         return wxString::Format( _( "[library copy differs from Rev %s]" ), library->latest_revision_label );
 
     const wxString& to = library->matched_revision_label;
     wxString        usable;
 
-    if( std::ranges::find( library->statuses, kiapi::mdw::PPS_NOT_USABLE ) != library->statuses.end() )
+    if( std::ranges::find( library->statuses, kicad::mdw::PPS_NOT_USABLE ) != library->statuses.end() )
         usable = wxS( ", " ) + MdwCategoryName( library->matched_state.category );
 
     // The old revision is known only when the placed content matches one of the releases

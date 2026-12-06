@@ -42,8 +42,8 @@ BOOST_AUTO_TEST_SUITE( MdwBackendServer )
 // once spend nearly all their time in nng, which is where the stop has to land
 BOOST_AUTO_TEST_CASE( StopDuringReplyIsSafe )
 {
-    kiapi::mdw::MdwRequest request;
-    BOOST_REQUIRE( request.mutable_payload()->PackFrom( kiapi::mdw::PingRequest() ) );
+    kicad::mdw::MdwRequest request;
+    BOOST_REQUIRE( request.mutable_payload()->PackFrom( kicad::mdw::PingRequest() ) );
 
     const std::string                  wire = request.SerializeAsString();
     std::mt19937                       random( 2026 );
@@ -55,8 +55,8 @@ BOOST_AUTO_TEST_CASE( StopDuringReplyIsSafe )
         const std::string  url = "inproc://mdw-stop-during-reply-" + std::to_string( i );
         MDW_BACKEND_SERVER server;
 
-        server.RegisterHandler<kiapi::mdw::PingRequest, kiapi::mdw::PingReply>(
-                []( const kiapi::mdw::PingRequest&, kiapi::mdw::PingReply& )
+        server.RegisterHandler<kicad::mdw::PingRequest, kicad::mdw::PingReply>(
+                []( const kicad::mdw::PingRequest&, kicad::mdw::PingReply& )
                 {
                     return MdwOk();
                 } );
@@ -138,6 +138,13 @@ BOOST_AUTO_TEST_CASE( ParseLaunchTakesTheTokenOutOfTheEnvironment )
 
     MDW_ParseLaunch( 3, argv );
     BOOST_CHECK( std::getenv( "KICAD_MDW_TOKEN" ) == nullptr );
+}
+
+
+// The package is part of every Any type URL on the wire, so it is fixed for protocol 1
+BOOST_AUTO_TEST_CASE( RequestsAreNamedInTheMdwPackage )
+{
+    BOOST_CHECK_EQUAL( std::string( kicad::mdw::Hello::descriptor()->full_name() ), "kicad.mdw.Hello" );
 }
 
 

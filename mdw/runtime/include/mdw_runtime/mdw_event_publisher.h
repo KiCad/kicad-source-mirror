@@ -29,7 +29,7 @@
 #ifndef MDW_EVENT_PUBLISHER_H
 #define MDW_EVENT_PUBLISHER_H
 
-#include <api/workspace/workspace_types.pb.h>
+#include <kicad/mdw/types.pb.h>
 
 #include <atomic>
 #include <condition_variable>
@@ -66,10 +66,10 @@ public:
      * operation's waiting report of the same phase, so a slow client's backlog is one report per phase. A failed
      * send is tried once more unless a newer one of its phase is waiting, so a report can arrive twice.
      */
-    bool Publish( const kiapi::workspace::EventEnvelope& aEvent, const std::string& aOperationId = std::string() );
+    bool Publish( const kicad::mdw::EventEnvelope& aEvent, const std::string& aOperationId = std::string() );
 
 private:
-    bool publishProgress( const kiapi::workspace::EventEnvelope& aEvent, const std::string& aOperationId );
+    bool publishProgress( const kicad::mdw::EventEnvelope& aEvent, const std::string& aOperationId );
 
     void publishLoop();
 

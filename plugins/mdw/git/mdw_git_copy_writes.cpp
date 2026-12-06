@@ -30,7 +30,7 @@
 #endif
 
 namespace fs = std::filesystem;
-namespace ws = kiapi::workspace;
+namespace ws = kicad::mdw;
 
 
 namespace

@@ -29,8 +29,8 @@
 #ifndef MDW_PAGING_H
 #define MDW_PAGING_H
 
-#include <api/mdw/backend_base.pb.h>
-#include <api/workspace/workspace_types.pb.h>
+#include <kicad/mdw/backend_base.pb.h>
+#include <kicad/mdw/types.pb.h>
 
 #include <cstddef>
 #include <string>
@@ -40,7 +40,7 @@
  * aNextToken the token for the page after, empty after the last. WE_INVALID_PARAMETER for a token of another
  * query, WE_VERSION_CONFLICT when the listing changed since the token was issued.
  */
-kiapi::workspace::WorkspaceError MdwPageRange( const kiapi::mdw::PageRequest& aPage, std::size_t aCount,
+kicad::mdw::WorkspaceError MdwPageRange( const kicad::mdw::PageRequest& aPage, std::size_t aCount,
                                                const std::string& aSnapshot, std::size_t& aBegin, std::size_t& aEnd,
                                                std::string& aNextToken );
 

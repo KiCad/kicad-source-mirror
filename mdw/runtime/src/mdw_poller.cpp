@@ -27,7 +27,7 @@
 #include <optional>
 #include <string>
 
-namespace ws = kiapi::workspace;
+namespace ws = kicad::mdw;
 
 
 MDW_POLL MdwPollOutcome( const ws::WorkspaceError& aError )

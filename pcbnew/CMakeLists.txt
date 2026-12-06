@@ -873,6 +873,7 @@ if( WIN32 )
         )
     add_custom_command( TARGET pcbnew POST_BUILD
         COMMAND ${CMAKE_COMMAND} -E copy_if_different "$<TARGET_FILE:kiapi>" "$<TARGET_FILE_DIR:pcbnew>"
+        COMMAND ${CMAKE_COMMAND} -E copy_if_different "$<TARGET_FILE:kimdwproto>" "$<TARGET_FILE_DIR:pcbnew>"
         )
 endif()
 

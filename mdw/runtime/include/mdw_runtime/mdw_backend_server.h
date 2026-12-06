@@ -24,18 +24,18 @@
  * The server checks the channel token of each MdwRequest and routes its payload to the handler registered for
  * that protobuf type. A request with no handler answers WE_NOT_SUPPORTED.
  *
- * The runtime links kiapi and nng only and never kicommon or wxWidgets, which keeps wxString out of the protocol.
+ * The runtime links kimdwproto and nng only and never kicommon or wxWidgets, which keeps wxString out of the protocol.
  */
 
 #ifndef MDW_BACKEND_SERVER_H
 #define MDW_BACKEND_SERVER_H
 
-#include <api/mdw/mdw_envelope.pb.h>
-#include <api/workspace/workspace_types.pb.h>
+#include <kicad/mdw/mdw_envelope.pb.h>
+#include <kicad/mdw/types.pb.h>
 
 #include <google/protobuf/any.pb.h>
 
-#include <api/mdw/backend_base.pb.h>
+#include <kicad/mdw/backend_base.pb.h>
 
 #include <atomic>
 #include <chrono>
@@ -71,24 +71,24 @@ enum class MDW_RECOVERY
 
 struct MDW_BACKEND_DESCRIPTOR
 {
-    kiapi::workspace::BackendInfo  info;
-    kiapi::workspace::Capabilities capabilities;
+    kicad::mdw::BackendInfo  info;
+    kicad::mdw::Capabilities capabilities;
 
     /**
      * The idempotency scope of the workspace a Hello binds, such as a repository. The journal opens under it at
      * the first Hello, and a session serves that one workspace. Hello fails WE_INTERNAL without a scope.
      */
-    std::function<std::string( const kiapi::mdw::Hello& aHello )> idempotency_scope;
+    std::function<std::string( const kicad::mdw::Hello& aHello )> idempotency_scope;
 
     /// The credential form answered as HelloReply.auth. Unset or empty, the workspace is never sent Authenticate
-    std::function<std::optional<kiapi::workspace::AuthChallenge>( const kiapi::mdw::Hello& aHello )> auth;
+    std::function<std::optional<kicad::mdw::AuthChallenge>( const kicad::mdw::Hello& aHello )> auth;
 
     /**
      * Checks the binding the first Hello names and fills the capabilities it gets, which start as capabilities.
      * Its error refuses the Hello. Unset, every binding gets capabilities as they are.
      */
-    std::function<kiapi::workspace::WorkspaceError( const kiapi::mdw::Hello&  aHello,
-                                                    kiapi::workspace::Capabilities& aCapabilities )>
+    std::function<kicad::mdw::WorkspaceError( const kicad::mdw::Hello&  aHello,
+                                                    kicad::mdw::Capabilities& aCapabilities )>
             capabilitiesFor;
 };
 
@@ -134,20 +134,20 @@ using MDW_PROGRESS_REPORTER =
 /// Empty outside a request, or for one that cannot report
 MDW_PROGRESS_REPORTER MdwCurrentRequestProgressReporter();
 
-inline kiapi::workspace::WorkspaceError MdwOk()
+inline kicad::mdw::WorkspaceError MdwOk()
 {
-    kiapi::workspace::WorkspaceError error;
-    error.set_code( kiapi::workspace::WE_OK );
+    kicad::mdw::WorkspaceError error;
+    error.set_code( kicad::mdw::WE_OK );
 
     return error;
 }
 
 
 /// A failure result carrying a message for the user
-inline kiapi::workspace::WorkspaceError MdwFail( kiapi::workspace::WorkspaceErrorCode aCode,
+inline kicad::mdw::WorkspaceError MdwFail( kicad::mdw::WorkspaceErrorCode aCode,
                                                  const std::string&                   aMessage )
 {
-    kiapi::workspace::WorkspaceError error;
+    kicad::mdw::WorkspaceError error;
     error.set_code( aCode );
     error.set_message( aMessage );
 
@@ -156,16 +156,16 @@ inline kiapi::workspace::WorkspaceError MdwFail( kiapi::workspace::WorkspaceErro
 
 
 /// The result a handler returns once MdwCurrentRequestCancelled() is true
-inline kiapi::workspace::WorkspaceError MdwCancelled()
+inline kicad::mdw::WorkspaceError MdwCancelled()
 {
-    return MdwFail( kiapi::workspace::WE_CANCELLED, "Cancelled" );
+    return MdwFail( kicad::mdw::WE_CANCELLED, "Cancelled" );
 }
 
 
 /// The document kind a file extension names. A footprint library folder counts as a footprint
-inline kiapi::workspace::DocumentKind MdwDocumentKind( const std::string& aPath )
+inline kicad::mdw::DocumentKind MdwDocumentKind( const std::string& aPath )
 {
-    using namespace kiapi::workspace;
+    using namespace kicad::mdw;
 
     static const std::pair<const char*, DocumentKind> kinds[] = {
         { ".kicad_pro", DK_PROJECT },        { ".kicad_sch", DK_SCHEMATIC }, { ".kicad_pcb", DK_BOARD },
@@ -194,7 +194,7 @@ public:
     MDW_BACKEND_DESCRIPTOR Descriptor() const;
 
     /// The last Hello accepted, with its workspace binding
-    kiapi::mdw::Hello HelloContext() const;
+    kicad::mdw::Hello HelloContext() const;
 
     /**
      * Register a handler for request Req answering Resp. On WE_OK the filled Resp is the payload, otherwise the
@@ -206,7 +206,7 @@ public:
      * the attempt for RegisterRecovery to judge.
      */
     template <typename Req, typename Resp>
-    void RegisterHandler( std::function<kiapi::workspace::WorkspaceError( const Req&, Resp& )> aFn )
+    void RegisterHandler( std::function<kicad::mdw::WorkspaceError( const Req&, Resp& )> aFn )
     {
         registerTokenHandler<Req, Resp>(
                 [aFn]( const Req& aRequest, const std::string&, Resp& aReply )
@@ -228,9 +228,9 @@ public:
      * FAIL with aError set when it cannot tell. Without recovery such a retry answers WE_VERSION_CONFLICT.
      */
     template <typename Req, typename Resp>
-    void RegisterRecovery( std::function<kiapi::workspace::WorkspaceError( const Req&, std::string& aToken )> aToken,
+    void RegisterRecovery( std::function<kicad::mdw::WorkspaceError( const Req&, std::string& aToken )> aToken,
                            std::function<MDW_RECOVERY( const Req&, const std::string& aToken, Resp&,
-                                                       kiapi::workspace::WorkspaceError& aError )>
+                                                       kicad::mdw::WorkspaceError& aError )>
                                    aRecover )
     {
         auto it = m_handlers.find( std::string( Req::descriptor()->full_name() ) );
@@ -239,31 +239,31 @@ public:
             return;
 
         it->second.token = [aToken]( const google::protobuf::Any& aRequest, std::string& aOut,
-                                     kiapi::mdw::MdwResponse& aResponse )
+                                     kicad::mdw::MdwResponse& aResponse )
         {
             Req req;
 
             if( !aRequest.UnpackTo( &req ) )
             {
-                aResponse.mutable_error()->set_code( kiapi::workspace::WE_PROTOCOL );
+                aResponse.mutable_error()->set_code( kicad::mdw::WE_PROTOCOL );
                 aResponse.mutable_error()->set_message( "Malformed request payload" );
                 return false;
             }
 
             *aResponse.mutable_error() = aToken( req, aOut );
-            return aResponse.error().code() == kiapi::workspace::WE_OK;
+            return aResponse.error().code() == kicad::mdw::WE_OK;
         };
 
         it->second.recover = [aRecover]( const google::protobuf::Any& aRequest, const std::string& aStored,
-                                         kiapi::mdw::MdwResponse& aResponse )
+                                         kicad::mdw::MdwResponse& aResponse )
         {
             Req                              req;
             Resp                             resp;
-            kiapi::workspace::WorkspaceError error;
+            kicad::mdw::WorkspaceError error;
 
             if( !aRequest.UnpackTo( &req ) )
             {
-                aResponse.mutable_error()->set_code( kiapi::workspace::WE_PROTOCOL );
+                aResponse.mutable_error()->set_code( kicad::mdw::WE_PROTOCOL );
                 aResponse.mutable_error()->set_message( "Malformed request payload" );
                 return MDW_RECOVERY::FAIL;
             }
@@ -272,7 +272,7 @@ public:
 
             if( found == MDW_RECOVERY::REPLAY )
             {
-                aResponse.mutable_error()->set_code( kiapi::workspace::WE_OK );
+                aResponse.mutable_error()->set_code( kicad::mdw::WE_OK );
 
                 if( !aResponse.mutable_payload()->PackFrom( resp ) )
                     throw std::runtime_error( "reply could not be serialized" );
@@ -314,7 +314,7 @@ private:
     /// Decodes the request payload and fills the response. aToken is what the RegisterRecovery token captured
     /// before this attempt, or empty
     using RAW_HANDLER = std::function<void( const google::protobuf::Any& aRequest, const std::string& aToken,
-                                            kiapi::mdw::MdwResponse& aResponse )>;
+                                            kicad::mdw::MdwResponse& aResponse )>;
 
     struct IMPL;
 
@@ -322,8 +322,8 @@ private:
     {
         RAW_HANDLER                                                run;
         std::function<std::string( const google::protobuf::Any& )> idempotencyId;
-        std::function<bool( const google::protobuf::Any&, std::string&, kiapi::mdw::MdwResponse& )> token;
-        std::function<MDW_RECOVERY( const google::protobuf::Any&, const std::string&, kiapi::mdw::MdwResponse& )>
+        std::function<bool( const google::protobuf::Any&, std::string&, kicad::mdw::MdwResponse& )> token;
+        std::function<MDW_RECOVERY( const google::protobuf::Any&, const std::string&, kicad::mdw::MdwResponse& )>
                 recover;
     };
 
@@ -333,26 +333,26 @@ private:
      */
     template <typename Req, typename Resp>
     void registerTokenHandler(
-            std::function<kiapi::workspace::WorkspaceError( const Req&, const std::string& aToken, Resp& )> aFn )
+            std::function<kicad::mdw::WorkspaceError( const Req&, const std::string& aToken, Resp& )> aFn )
     {
         RAW_HANDLER raw = [aFn]( const google::protobuf::Any& aRequest, const std::string& aToken,
-                                 kiapi::mdw::MdwResponse& aResponse )
+                                 kicad::mdw::MdwResponse& aResponse )
         {
             Req req;
 
             if( !aRequest.UnpackTo( &req ) )
             {
-                aResponse.mutable_error()->set_code( kiapi::workspace::WE_PROTOCOL );
+                aResponse.mutable_error()->set_code( kicad::mdw::WE_PROTOCOL );
                 aResponse.mutable_error()->set_message( "Malformed request payload" );
                 return;
             }
 
             Resp                             resp;
-            kiapi::workspace::WorkspaceError error = aFn( req, aToken, resp );
+            kicad::mdw::WorkspaceError error = aFn( req, aToken, resp );
             *aResponse.mutable_error() = error;
 
             // A returned failure frees the idempotency id, but the change already happened
-            if( error.code() == kiapi::workspace::WE_OK && !aResponse.mutable_payload()->PackFrom( resp ) )
+            if( error.code() == kicad::mdw::WE_OK && !aResponse.mutable_payload()->PackFrom( resp ) )
                 throw std::runtime_error( "reply could not be serialized" );
         };
 
@@ -382,7 +382,7 @@ private:
      * Bind the workspace aHello names, as the built-in Hello does. The first accepted Hello opens the journal,
      * and a later Hello must name the same binding. A refused Hello changes nothing.
      */
-    kiapi::workspace::WorkspaceError acceptHello( const kiapi::mdw::Hello& aHello );
+    kicad::mdw::WorkspaceError acceptHello( const kicad::mdw::Hello& aHello );
 
     /// Cancel a request a worker is serving; its handler sees MdwCurrentRequestCancelled()
     void cancelRequest( const std::string& aRequestId );
@@ -397,9 +397,9 @@ private:
     void workerLoop( size_t aContext );
 
     /// dispatch, with a throwing handler answered as WE_INTERNAL
-    void dispatchSafely( const kiapi::mdw::MdwRequest& aRequest, kiapi::mdw::MdwResponse& aResponse );
+    void dispatchSafely( const kicad::mdw::MdwRequest& aRequest, kicad::mdw::MdwResponse& aResponse );
 
-    void dispatch( const kiapi::mdw::MdwRequest& aRequest, kiapi::mdw::MdwResponse& aResponse );
+    void dispatch( const kicad::mdw::MdwRequest& aRequest, kicad::mdw::MdwResponse& aResponse );
 
     std::string                            m_channelToken;
     std::filesystem::path                  m_journalDir; ///< Empty unless Run serves, so nothing waits for Hello
@@ -407,7 +407,7 @@ private:
     std::atomic<bool>                      m_helloAccepted{ false };
     mutable std::mutex                     m_contextMutex;
     MDW_BACKEND_DESCRIPTOR                 m_descriptor;
-    kiapi::mdw::Hello                      m_hello;
+    kicad::mdw::Hello                      m_hello;
     std::map<std::string, HANDLER>         m_handlers;
     std::atomic<bool>                      m_bye{ false };
     MDW_EVENT_PUBLISHER*                   m_publisher = nullptr;

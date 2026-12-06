@@ -36,10 +36,10 @@ namespace
 const wxString SEPARATOR = wxS( " · " );
 
 
-MDW_PART_ACTION permitted( MDW_PART_ACTION::ID aId, const kiapi::workspace::Permission& aPermission )
+MDW_PART_ACTION permitted( MDW_PART_ACTION::ID aId, const kicad::mdw::Permission& aPermission )
 {
     return MDW_PART_ACTION( aId,
-                            aPermission.state() == kiapi::workspace::PS_DENIED ? MDW_PART_ACTION::STATE::DENIED
+                            aPermission.state() == kicad::mdw::PS_DENIED ? MDW_PART_ACTION::STATE::DENIED
                                                                                : MDW_PART_ACTION::STATE::ALLOWED,
                             wxString::FromUTF8( aPermission.reason() ) );
 }
@@ -73,12 +73,12 @@ bool MDW_PART_STATE::IsReadOnly() const
 }
 
 
-kiapi::workspace::Permission MDW_PART_STATE::Permission( const std::string& aName ) const
+kicad::mdw::Permission MDW_PART_STATE::Permission( const std::string& aName ) const
 {
-    for( const std::vector<kiapi::workspace::Permission>* list : { &permissions, &sourcePermissions } )
+    for( const std::vector<kicad::mdw::Permission>* list : { &permissions, &sourcePermissions } )
     {
         auto it = std::find_if( list->begin(), list->end(),
-                                [&]( const kiapi::workspace::Permission& aPermission )
+                                [&]( const kicad::mdw::Permission& aPermission )
                                 {
                                     return aPermission.name() == aName;
                                 } );
@@ -87,7 +87,7 @@ kiapi::workspace::Permission MDW_PART_STATE::Permission( const std::string& aNam
             return *it;
     }
 
-    kiapi::workspace::Permission unknown;
+    kicad::mdw::Permission unknown;
     unknown.set_name( aName );
     return unknown;
 }
@@ -122,16 +122,16 @@ std::vector<MDW_PART_ACTION> MDW_PART_STATE::Actions() const
         actions.push_back( releaseClaim );
     }
 
-    const kiapi::workspace::Permission mayRelease = Permission( "release" );
+    const kicad::mdw::Permission mayRelease = Permission( "release" );
 
     // The source's refusal holds whatever the state, so a released part still says why it cannot be released
-    if( mayRelease.state() == kiapi::workspace::PS_DENIED
+    if( mayRelease.state() == kicad::mdw::PS_DENIED
         || ( !IsReadOnly() && !pending && !IsHeldByOther() && !MatchesRelease() ) )
     {
         actions.push_back( permitted( ID::RELEASE, mayRelease ) );
     }
 
-    for( const kiapi::workspace::LifecycleTransition& transition : pending ? decltype( transitions )() : transitions )
+    for( const kicad::mdw::LifecycleTransition& transition : pending ? decltype( transitions )() : transitions )
     {
         MDW_PART_ACTION action = permitted( ID::TRANSITION, transition.permission() );
         action.target = wxString::FromUTF8( transition.target_state_id() );

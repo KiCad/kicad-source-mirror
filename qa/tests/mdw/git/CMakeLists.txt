@@ -55,7 +55,7 @@ target_link_libraries( qa_mdw_git
     qa_utils
     kicommon
     mdw_runtime
-    kiapi
+    kimdwproto
     ${LIBGIT2_LIBRARIES}
     ${wxWidgets_LIBRARIES}
     )

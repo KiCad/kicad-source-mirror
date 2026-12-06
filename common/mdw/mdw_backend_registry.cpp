@@ -43,7 +43,7 @@
 
 #include <nlohmann/json.hpp>
 
-#include <api/workspace/workspace_types.pb.h>
+#include <kicad/mdw/types.pb.h>
 #include <mdw_runtime/mdw_backend_server.h>
 
 #include <algorithm>
@@ -171,11 +171,11 @@ bool parseManifest( const nlohmann::json& aRoot, const wxString& aDir, MDW_BACKE
 
     for( const nlohmann::json& hint : aRoot.value( "capability_hints", nlohmann::json::array() ) )
     {
-        kiapi::workspace::CapabilityGroup group = kiapi::workspace::CG_UNKNOWN;
+        kicad::mdw::CapabilityGroup group = kicad::mdw::CG_UNKNOWN;
 
         // A group a newer protocol added is skipped like an unknown key
-        if( kiapi::workspace::CapabilityGroup_Parse( "CG_" + hint.get<std::string>(), &group )
-            && group != kiapi::workspace::CG_UNKNOWN )
+        if( kicad::mdw::CapabilityGroup_Parse( "CG_" + hint.get<std::string>(), &group )
+            && group != kicad::mdw::CG_UNKNOWN )
         {
             aManifest.capability_hints.insert( MdwFromProto( group ) );
         }
@@ -193,12 +193,12 @@ bool parseManifest( const nlohmann::json& aRoot, const wxString& aDir, MDW_BACKE
         if( fieldId.empty() || kindName.empty() )
             return fail( wxS( "auth field without an id and a kind" ) );
 
-        kiapi::workspace::AuthFieldKind kind = kiapi::workspace::AFK_UNKNOWN;
+        kicad::mdw::AuthFieldKind kind = kicad::mdw::AFK_UNKNOWN;
 
         // A kind a newer protocol added stays UNKNOWN, and is skipped like an unknown key
-        kiapi::workspace::AuthFieldKind_Parse( "AFK_" + kindName, &kind );
+        kicad::mdw::AuthFieldKind_Parse( "AFK_" + kindName, &kind );
 
-        if( kind != kiapi::workspace::AFK_UNKNOWN )
+        if( kind != kicad::mdw::AFK_UNKNOWN )
             aManifest.auth_fields.push_back( { wxString::FromUTF8( fieldId ), wxEmptyString, MdwFromProto( kind ) } );
     }
 

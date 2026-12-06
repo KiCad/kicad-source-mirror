@@ -27,7 +27,7 @@
 #include <git/kicad_git_common.h>
 #include <git/kigit_platform.h>
 
-#include <api/mdw/backend_base.pb.h>
+#include <kicad/mdw/backend_base.pb.h>
 
 #include <chrono>
 #include <future>
@@ -70,7 +70,7 @@ std::uint64_t MDW_FRAMEWORK::openEpoch( const wxString& aProjectPath ) const
 MDW_FRAMEWORK::SESSION_PTR MDW_FRAMEWORK::OpenSession( const wxString&            aProjectPath,
                                                        const MDW_PROJECT_BINDING& aBinding, int aTimeoutMs,
                                                        const wxString& aUsername, MDW_RESULT* aOutcome,
-                                                       kiapi::mdw::BindingRole aRole )
+                                                       kicad::mdw::BindingRole aRole )
 {
     auto [opened, session] =
             openSession( aProjectPath, aBinding, aRole, aTimeoutMs, openEpoch( aProjectPath ), aUsername );
@@ -83,7 +83,7 @@ MDW_FRAMEWORK::SESSION_PTR MDW_FRAMEWORK::OpenSession( const wxString&          
 
 
 MDW_FRAMEWORK::OPENED MDW_FRAMEWORK::openSession( const wxString& aProjectPath, const MDW_PROJECT_BINDING& aBinding,
-                                                  kiapi::mdw::BindingRole aRole, int aTimeoutMs, std::uint64_t aEpoch,
+                                                  kicad::mdw::BindingRole aRole, int aTimeoutMs, std::uint64_t aEpoch,
                                                   const wxString& aUsername, const wxString& aKeyFile,
                                                   const wxString& aLoginEndpoint )
 {
@@ -201,7 +201,7 @@ MDW_FRAMEWORK::OPENED MDW_FRAMEWORK::openSession( const wxString& aProjectPath, 
 
 void MDW_FRAMEWORK::EnsureSessionAsync( const wxString& aProjectPath, const MDW_PROJECT_BINDING& aBinding,
                                         int aTimeoutMs, const wxString& aUsername, const wxString& aKeyFile,
-                                        kiapi::mdw::BindingRole aRole, const wxString& aLoginEndpoint )
+                                        kicad::mdw::BindingRole aRole, const wxString& aLoginEndpoint )
 {
     if( !aBinding.IsBound() )
         return;
@@ -367,8 +367,8 @@ MDW_RESULT MDW_FRAMEWORK::Reconnect( const wxString& aProjectPath, const MDW_CON
     // Only the backend whose connection met the key may trust it
     if( aAnswer.trust )
     {
-        kiapi::mdw::TrustHostKeyRequest request;
-        kiapi::mdw::TrustHostKeyReply   reply;
+        kicad::mdw::TrustHostKeyRequest request;
+        kicad::mdw::TrustHostKeyReply   reply;
         MdwToProto( request.mutable_host_key(), *aAnswer.trust );
 
         if( MDW_RESULT trusted = backend->CallSync( request, reply, aTimeoutMs ); !trusted.IsOk() )

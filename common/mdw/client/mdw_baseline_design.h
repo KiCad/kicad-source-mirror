@@ -118,7 +118,7 @@ KICOMMON_API wxString MdwPlacedStatusText( const MDW_PART_FACTS& aFacts );
 struct MDW_SOURCED_ECO
 {
     wxString        source;
-    kiapi::mdw::Eco eco;
+    kicad::mdw::Eco eco;
 };
 
 /// Open change orders touching a design, matched to the project item and to each part
@@ -142,7 +142,7 @@ KICOMMON_API MDW_OP MdwListDesignEcos( const std::vector<std::shared_ptr<MDW_SOU
 /// What MdwReadReviews read
 struct MDW_REVIEW_READ
 {
-    std::vector<kiapi::mdw::Review> reviews;
+    std::vector<kicad::mdw::Review> reviews;
     bool                            approval_required = false;
     bool                            partial = false; ///< The page limit stopped a read that allowed it
     bool unattributed = false; ///< The revision filter was refused, so every revision is listed
@@ -163,7 +163,7 @@ KICOMMON_API MDW_OP MdwReadReviews( const std::shared_ptr<MDW_SOURCE>& aSource, 
  * the page cap stopped the read.
  */
 KICOMMON_API MDW_OP MdwListDesignReviews( const std::shared_ptr<MDW_SOURCE>& aSource, const MDW_ITEM_REF& aItem,
-                                          MDW_DONE<kiapi::mdw::ListReviewsReply> aDone );
+                                          MDW_DONE<kicad::mdw::ListReviewsReply> aDone );
 
 /**
  * The review state of the revision being released, as Release Design shows it. Advisory only, since the
@@ -176,17 +176,17 @@ struct MDW_REVIEW_GATE
 };
 
 /// True when aReview names aItem; a review without an item names nothing
-KICOMMON_API bool MdwReviewIsOf( const kiapi::mdw::Review& aReview, const MDW_ITEM_REF& aItem );
+KICOMMON_API bool MdwReviewIsOf( const kicad::mdw::Review& aReview, const MDW_ITEM_REF& aItem );
 
 /// The reviews in aList naming aItem, which are the only ones Release Design may show
-KICOMMON_API std::vector<kiapi::mdw::Review> MdwReviewsOf( const kiapi::mdw::ListReviewsReply& aList,
+KICOMMON_API std::vector<kicad::mdw::Review> MdwReviewsOf( const kicad::mdw::ListReviewsReply& aList,
                                                            const MDW_ITEM_REF&                 aItem );
 
 /**
  * Only an approved review naming aItem and aRevisionId satisfies the gate.  Which review to show is
  * MdwShownReview's choice among MdwReviewsOf.
  */
-KICOMMON_API MDW_REVIEW_GATE MdwReviewGate( const kiapi::mdw::ListReviewsReply& aList, const MDW_ITEM_REF& aItem,
+KICOMMON_API MDW_REVIEW_GATE MdwReviewGate( const kicad::mdw::ListReviewsReply& aList, const MDW_ITEM_REF& aItem,
                                             const wxString& aRevisionId );
 
 #endif // MDW_CLIENT_BASELINE_DESIGN_H

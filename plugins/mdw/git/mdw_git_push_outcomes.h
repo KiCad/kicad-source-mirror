@@ -30,7 +30,7 @@
 #ifndef MDW_GIT_PUSH_OUTCOMES_H
 #define MDW_GIT_PUSH_OUTCOMES_H
 
-#include <api/workspace/workspace_types.pb.h>
+#include <kicad/mdw/types.pb.h>
 
 #include <cstdint>
 #include <filesystem>
@@ -44,7 +44,7 @@ class MDW_GIT_PUSH_OUTCOMES
 public:
     struct OUTCOME
     {
-        kiapi::workspace::PermissionState state = kiapi::workspace::PS_UNKNOWN;
+        kicad::mdw::PermissionState state = kicad::mdw::PS_UNKNOWN;
         bool                              refusedBefore = false; ///< An earlier process saw a refusal
     };
 
@@ -56,13 +56,13 @@ public:
 
     /// Record that a push by aUser to aRemote under aGeneration was accepted or refused
     void Set( const std::string& aRemote, const std::string& aUser, std::uint64_t aGeneration,
-              kiapi::workspace::PermissionState aState );
+              kicad::mdw::PermissionState aState );
 
 private:
     std::filesystem::path m_file;
 
     mutable std::mutex                                                                          m_mutex;
-    std::map<std::string, std::pair<std::uint64_t, kiapi::workspace::PermissionState>> m_seen;
+    std::map<std::string, std::pair<std::uint64_t, kicad::mdw::PermissionState>> m_seen;
 };
 
 #endif // MDW_GIT_PUSH_OUTCOMES_H

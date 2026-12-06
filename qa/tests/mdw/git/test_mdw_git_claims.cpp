@@ -35,7 +35,7 @@
 #include <vector>
 
 namespace fs = std::filesystem;
-namespace ws = kiapi::workspace;
+namespace ws = kicad::mdw;
 
 using RESULT = MDW_GIT_CHECKOUTS::RESULT;
 

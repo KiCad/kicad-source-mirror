@@ -27,10 +27,10 @@
 
 syntax = "proto3";
 
-package kiapi.mdw;
+package kicad.mdw;
 
-import "mdw/mdw_envelope.proto";
-import "workspace/workspace_types.proto";
+import "kicad/mdw/mdw_envelope.proto";
+import "kicad/mdw/types.proto";
 
 // An empty item_id asks for workspace-level permissions, an empty revision_id for the latest revision
 message GetPermissionsRequest
@@ -40,4 +40,4 @@ message GetPermissionsRequest
   string item_id     = 1;
   string revision_id = 2;
 }
-message GetPermissionsReply { repeated kiapi.workspace.Permission permissions = 1; }
+message GetPermissionsReply { repeated kicad.mdw.Permission permissions = 1; }

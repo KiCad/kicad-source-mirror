@@ -580,7 +580,7 @@ std::vector<std::optional<size_t>> matchResults( const std::vector<MDW_LOCAL_CHA
 struct KNOWN_CHECKIN
 {
     std::mutex                                       mutex;
-    std::map<wxString, kiapi::workspace::Permission> permissions;
+    std::map<wxString, kicad::mdw::Permission> permissions;
 };
 
 
@@ -592,20 +592,20 @@ KNOWN_CHECKIN& knownCheckIn()
 
 
 /// Whether aSource lets this user check in at all, as far as it knows
-kiapi::workspace::Permission checkInPermission( MDW_SOURCE& aSource )
+kicad::mdw::Permission checkInPermission( MDW_SOURCE& aSource )
 {
-    kiapi::workspace::Permission written;
+    kicad::mdw::Permission written;
 
     if( !aSource.Has( MDW_CAPABILITY_GROUP::PERMISSIONS ) )
         return written;
 
-    auto [result, permissions] = MdwSync<std::vector<kiapi::workspace::Permission>>(
-            [&]( MDW_DONE<std::vector<kiapi::workspace::Permission>> aDone )
+    auto [result, permissions] = MdwSync<std::vector<kicad::mdw::Permission>>(
+            [&]( MDW_DONE<std::vector<kicad::mdw::Permission>> aDone )
             {
                 return aSource.Permissions( MDW_ITEM_REF(), wxEmptyString, std::move( aDone ) );
             } );
 
-    for( const kiapi::workspace::Permission& permission : permissions )
+    for( const kicad::mdw::Permission& permission : permissions )
     {
         if( result.IsOk() && permission.name() == "checkin" )
             written = permission;
@@ -732,7 +732,7 @@ MDW_LIBRARY_CHANGES_RESULT libraryChanges( const std::shared_ptr<MDW_SOURCE>& aS
     }
 
     // Asked each time, since a push since the last list may have taught the source more
-    const kiapi::workspace::Permission written = checkInPermission( *aSource );
+    const kicad::mdw::Permission written = checkInPermission( *aSource );
 
     MDW_LIBRARY library = aSource->Libraries();
 
@@ -862,7 +862,7 @@ MDW_LIBRARY_CHANGES_RESULT libraryChanges( const std::shared_ptr<MDW_SOURCE>& aS
             row.moved = false;
 
             // A released member's denial would hold back a file whose members only changed format
-            row.checkin = kiapi::workspace::Permission();
+            row.checkin = kicad::mdw::Permission();
             kept.push_back( std::move( row ) );
         }
 
@@ -873,9 +873,9 @@ MDW_LIBRARY_CHANGES_RESULT libraryChanges( const std::shared_ptr<MDW_SOURCE>& aS
     // refusal only warns
     for( MDW_LOCAL_CHANGE& change : listed.changes )
     {
-        if( written.state() == kiapi::workspace::PS_DENIED )
+        if( written.state() == kicad::mdw::PS_DENIED )
             change.checkin = written;
-        else if( change.checkin.state() != kiapi::workspace::PS_DENIED )
+        else if( change.checkin.state() != kicad::mdw::PS_DENIED )
             change.checkin.set_reason( written.reason() );
     }
 
@@ -1027,7 +1027,7 @@ MDW_LIBRARY_CHECKIN_RESULT checkInLibraryCopy( MDW_LIBRARY_SOURCES&             
     auto denied = std::find_if( aChanges.begin(), aChanges.end(),
                                 []( const MDW_LOCAL_CHANGE& aChange )
                                 {
-                                    return aChange.checkin.state() == kiapi::workspace::PS_DENIED;
+                                    return aChange.checkin.state() == kicad::mdw::PS_DENIED;
                                 } );
 
     if( denied != aChanges.end() )
@@ -1230,7 +1230,7 @@ openSession( const wxString& aKey, const MDW_PROJECT_BINDING& aBinding, const wx
             {
                 if( MDW_FRAMEWORK_LEASE fw = runningFramework() )
                     opened->second = fw->OpenSession( aKey, aBinding, CONNECT_TIMEOUT_MS, aAccount, &opened->first,
-                                                      kiapi::mdw::BR_LIBRARY_SOURCE );
+                                                      kicad::mdw::BR_LIBRARY_SOURCE );
 
                 return MDW_RESULT::Ok();
             },
@@ -1620,7 +1620,7 @@ MDW_SETUP::TestConnection( const wxString& aBackendId, const wxString& aWorkspac
     context.projectPath = aProjectPath;
     context.workspaceId = aWorkspaceId;
     context.locator = aLocator;
-    context.role = aProjectPath.IsEmpty() ? kiapi::mdw::BR_CONNECTION_TEST : kiapi::mdw::BR_PROJECT;
+    context.role = aProjectPath.IsEmpty() ? kicad::mdw::BR_CONNECTION_TEST : kicad::mdw::BR_PROJECT;
     context.loginEndpoint = aLoginEndpoint;
 
     auto       supervisor = std::make_unique<MDW_BACKEND_SUPERVISOR>( *manifest, context );
@@ -1674,8 +1674,8 @@ MDW_SETUP::TestConnection( const wxString& aBackendId, const wxString& aWorkspac
         // A fresh backend can only trust the key this connection met, so it must still be the one the user saw
         if( aTrust && tested.error == MDW_ERROR_CODE::UNTRUSTED_HOST && tested.host_key == aTrust )
         {
-            kiapi::mdw::TrustHostKeyRequest request;
-            kiapi::mdw::TrustHostKeyReply   reply;
+            kicad::mdw::TrustHostKeyRequest request;
+            kicad::mdw::TrustHostKeyReply   reply;
             MdwToProto( request.mutable_host_key(), *aTrust );
 
             std::shared_ptr<MDW_BACKEND> backend = session->Backend();
@@ -1729,15 +1729,15 @@ MDW_SETUP::FindBindingTargets( const std::shared_ptr<MDW_SESSION>& aSession, con
     if( !backend )
         return { MDW_RESULT::Fail( MDW_ERROR_CODE::BACKEND_LOST ), {} };
 
-    kiapi::mdw::FindBindingTargetsRequest request;
-    kiapi::mdw::FindBindingTargetsReply   reply;
+    kicad::mdw::FindBindingTargetsRequest request;
+    kicad::mdw::FindBindingTargetsReply   reply;
     request.set_text( MdwToUtf8( aText ) );
 
     MDW_RESULT result = backend->CallSync( request, reply, CONNECT_TIMEOUT_MS );
 
     std::vector<MDW_BINDING_TARGET> targets;
 
-    for( const kiapi::mdw::BindingTarget& target : reply.targets() )
+    for( const kicad::mdw::BindingTarget& target : reply.targets() )
     {
         targets.push_back( { MdwFromUtf8( target.display_name() ), MdwFromUtf8( target.code() ),
                              MdwFromUtf8( target.locator() ) } );
@@ -2386,7 +2386,7 @@ bool MDW_SETUP::CheckInKnownDenied( const wxString& aLocator )
     std::lock_guard<std::mutex> lock( knownCheckIn().mutex );
     auto                        known = knownCheckIn().permissions.find( aLocator );
 
-    return known != knownCheckIn().permissions.end() && known->second.state() == kiapi::workspace::PS_DENIED;
+    return known != knownCheckIn().permissions.end() && known->second.state() == kicad::mdw::PS_DENIED;
 }
 
 
@@ -2564,8 +2564,8 @@ MDW_LIBRARY_CHECKIN_RESULT MDW_SETUP::CheckInFormatUpgrade( MDW_LIBRARY_SOURCES&
     }
 
     // Refused up front, or the upgraded files would stay behind as an edit no one can check in
-    if( kiapi::workspace::Permission written = checkInPermission( *aSource );
-        written.state() == kiapi::workspace::PS_DENIED )
+    if( kicad::mdw::Permission written = checkInPermission( *aSource );
+        written.state() == kicad::mdw::PS_DENIED )
     {
         return fail( MDW_ERROR_CODE::PERMISSION_DENIED, wxString::FromUTF8( written.reason() ) );
     }

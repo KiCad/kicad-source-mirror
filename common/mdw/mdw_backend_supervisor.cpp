@@ -470,10 +470,10 @@ MDW_RESULT MDW_BACKEND_SUPERVISOR::Launch( int aHandshakeTimeoutMs )
         return notStarted;
 
     auto              backend = std::make_shared<MDW_BACKEND>( m_controlUrl.utf8_string(), m_channelToken );
-    kiapi::mdw::Hello hello = makeHello();
+    kicad::mdw::Hello hello = makeHello();
     backend->SetOutcomeHook( outcomeHook() );
     backend->SetBoundServer( m_manifest.server_scheme, m_manifest.binds_project_repository
-                                                               && m_context.role == kiapi::mdw::BR_PROJECT
+                                                               && m_context.role == kicad::mdw::BR_PROJECT
                                                                && !m_context.projectPath.IsEmpty() );
 
     if( !backend->Start() )
@@ -512,9 +512,9 @@ MDW_RESULT MDW_BACKEND_SUPERVISOR::Launch( int aHandshakeTimeoutMs )
 }
 
 
-kiapi::mdw::Hello MDW_BACKEND_SUPERVISOR::makeHello()
+kicad::mdw::Hello MDW_BACKEND_SUPERVISOR::makeHello()
 {
-    kiapi::mdw::Hello hello;
+    kicad::mdw::Hello hello;
     hello.mutable_workspace()->set_workspace_id( MdwToUtf8( m_context.workspaceId ) );
     hello.mutable_workspace()->set_locator( MdwToUtf8( m_context.locator ) );
     hello.mutable_workspace()->set_role( m_context.role );

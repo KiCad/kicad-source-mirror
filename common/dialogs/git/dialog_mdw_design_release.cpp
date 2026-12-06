@@ -272,7 +272,7 @@ void DIALOG_MDW_DESIGN_RELEASE::onConnectionChanged()
                                    []( const MDW_BASELINE_CHECK& aCheck )
                                    {
                                        return std::find( aCheck.facts.statuses.begin(), aCheck.facts.statuses.end(),
-                                                         kiapi::mdw::PPS_UNVERIFIED )
+                                                         kicad::mdw::PPS_UNVERIFIED )
                                               != aCheck.facts.statuses.end();
                                    } );
 
@@ -429,7 +429,7 @@ void DIALOG_MDW_DESIGN_RELEASE::startReviewCheck()
     setLine( m_reviewLine, _( "Review: checking..." ) );
     m_reviewLink->Hide();
     m_reviewOp = MdwListDesignReviews( m_source, m_projectRef,
-                                       [this]( const MDW_RESULT& aResult, const kiapi::mdw::ListReviewsReply& aList )
+                                       [this]( const MDW_RESULT& aResult, const kicad::mdw::ListReviewsReply& aList )
                                        {
                                            if( !aResult.IsOk() )
                                            {
@@ -473,7 +473,7 @@ void DIALOG_MDW_DESIGN_RELEASE::showReviewFailure( const MDW_RESULT& aResult )
 void DIALOG_MDW_DESIGN_RELEASE::showReviewGate()
 {
     // The line speaks for this design, so it names only reviews the gate could count
-    const std::vector<kiapi::mdw::Review> ofDesign = MdwReviewsOf( m_reviews, m_projectRef );
+    const std::vector<kicad::mdw::Review> ofDesign = MdwReviewsOf( m_reviews, m_projectRef );
 
     m_reviewGate = MdwReviewGate( m_reviews, m_projectRef, m_revisionId );
     wxString line = MdwReviewStatusLine( ofDesign, m_revisionId, m_source->Info().display_name );
@@ -516,7 +516,7 @@ void DIALOG_MDW_DESIGN_RELEASE::startEcoCheck()
                 }
                 else
                 {
-                    std::vector<kiapi::mdw::Eco> onDesign;
+                    std::vector<kicad::mdw::Eco> onDesign;
 
                     for( size_t index : m_ecos.design )
                         onDesign.push_back( m_ecos.ecos[index].eco );
@@ -893,7 +893,7 @@ void DIALOG_MDW_DESIGN_RELEASE::recordException( const std::vector<long>& aRows 
 
     for( size_t index : offered )
     {
-        const kiapi::mdw::Eco& eco = ecos.ecos[index].eco;
+        const kicad::mdw::Eco& eco = ecos.ecos[index].eco;
         labels.Add( wxString::FromUTF8( eco.display_id() + "  " + eco.title() ) );
     }
 

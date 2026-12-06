@@ -20,7 +20,7 @@
 /*
  * Shared Managed Design Workspace (MDW) vocabulary. These messages are the
  * public contract between KiCad and any backend, carried by the backend
- * channel messages in kiapi.mdw.
+ * channel messages in kicad.mdw.
  *
  * This file is an API commitment from KiCad 11. Fields are additive-only
  * within a protocol major version; renumbering or removing a field requires a
@@ -34,7 +34,7 @@
 
 syntax = "proto3";
 
-package kiapi.workspace;
+package kicad.mdw;
 
 /**
  * Semantic version triple used for backend and protocol versions.

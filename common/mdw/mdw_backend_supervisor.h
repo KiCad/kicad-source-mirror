@@ -56,7 +56,7 @@ struct MDW_BACKEND_CONTEXT
     wxString                projectPath;
     wxString                workspaceId; ///< What Hello.workspace tells the backend
     wxString                locator;
-    kiapi::mdw::BindingRole role = kiapi::mdw::BR_PROJECT;
+    kicad::mdw::BindingRole role = kicad::mdw::BR_PROJECT;
     wxString                loginEndpoint; ///< The server a project's login was entered for, empty for any
 };
 
@@ -152,7 +152,7 @@ private:
 
     std::shared_ptr<MDW_BACKEND> exchangeBackend( std::shared_ptr<MDW_BACKEND> aBackend );
 
-    kiapi::mdw::Hello makeHello();
+    kicad::mdw::Hello makeHello();
 
     MDW_BACKEND_MANIFEST          m_manifest;
     MDW_BACKEND_CONTEXT           m_context;

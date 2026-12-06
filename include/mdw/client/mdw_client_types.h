@@ -23,7 +23,7 @@
 
 /**
  * @file mdw_client_types.h
- * Records shared by the workspace facades. Each mirrors a kiapi.workspace message, and enum
+ * Records shared by the workspace facades. Each mirrors a kicad.mdw message, and enum
  * numbering matches the proto so conversion is a cast.
  */
 

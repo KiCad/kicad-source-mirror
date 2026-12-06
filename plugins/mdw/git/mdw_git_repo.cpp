@@ -35,7 +35,7 @@
 #include <git/project_git_utils.h>
 #include <mdw_runtime/mdw_paths.h>
 
-#include <api/workspace/workspace_types.pb.h>
+#include <kicad/mdw/types.pb.h>
 
 #include <git2.h>
 
@@ -401,7 +401,7 @@ std::string MDW_GIT_REPO::FilterDriver( const std::string& aPath ) const
 }
 
 
-GIT_IDENTITY MdwGitIdentity( git_repository* aRepo, const kiapi::workspace::Account& aHello,
+GIT_IDENTITY MdwGitIdentity( git_repository* aRepo, const kicad::mdw::Account& aHello,
                              const wxString& aSignedInUser )
 {
     GitUserConfig local;

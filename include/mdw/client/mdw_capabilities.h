@@ -31,7 +31,7 @@
 
 #include <mdw/client/mdw_types.h>
 
-#include <api/workspace/workspace_types.pb.h>
+#include <kicad/mdw/types.pb.h>
 
 #include <wx/string.h>
 #include <set>
@@ -39,7 +39,7 @@
 
 /**
  * Optional capability groups. Mandatory checkout is not a group. Numbering
- * matches kiapi.workspace.CapabilityGroup.
+ * matches kicad.mdw.CapabilityGroup.
  */
 enum class MDW_CAPABILITY_GROUP
 {
@@ -62,7 +62,7 @@ enum class MDW_CAPABILITY_GROUP
 struct MDW_CAPABILITIES
 {
     std::set<MDW_CAPABILITY_GROUP> groups;
-    std::vector<kiapi::workspace::CustomState> custom_states; ///< Display names layered on lifecycle categories
+    std::vector<kicad::mdw::CustomState> custom_states; ///< Display names layered on lifecycle categories
     bool                           adopts_whole_files = false; ///< A library check-in honours whole_files
 
     bool Has( MDW_CAPABILITY_GROUP aGroup ) const

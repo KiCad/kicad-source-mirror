@@ -49,7 +49,7 @@ class KIGIT_COMMON;
 class wxString;
 struct git_repository;
 
-namespace kiapi::workspace
+namespace kicad::mdw
 {
 class Account;
 }
@@ -76,7 +76,7 @@ struct GIT_IDENTITY
  * The author of new commits in aRepo, which may be null. The repository's own config wins, then the Hello
  * author, then the global git config, then aSignedInUser, as KIGIT::ResolveAuthor orders them.
  */
-GIT_IDENTITY MdwGitIdentity( git_repository* aRepo, const kiapi::workspace::Account& aHello,
+GIT_IDENTITY MdwGitIdentity( git_repository* aRepo, const kicad::mdw::Account& aHello,
                              const wxString& aSignedInUser );
 
 

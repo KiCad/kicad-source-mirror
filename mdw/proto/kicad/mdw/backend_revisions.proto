@@ -31,11 +31,11 @@
 
 syntax = "proto3";
 
-package kiapi.mdw;
+package kicad.mdw;
 
-import "mdw/backend_base.proto";
-import "mdw/mdw_envelope.proto";
-import "workspace/workspace_types.proto";
+import "kicad/mdw/backend_base.proto";
+import "kicad/mdw/mdw_envelope.proto";
+import "kicad/mdw/types.proto";
 
 // Newest first
 message GetRevisionHistoryRequest
@@ -48,7 +48,7 @@ message GetRevisionHistoryRequest
 
 message GetRevisionHistoryReply
 {
-  repeated kiapi.workspace.Revision revisions       = 1;
+  repeated kicad.mdw.Revision revisions       = 1;
   string                            next_page_token = 2;
 }
 
@@ -62,7 +62,7 @@ message DownloadRevisionRequest
 }
 
 // The revision written, which for an empty revision_id is the latest
-message DownloadRevisionReply { kiapi.workspace.Revision revision = 1; }
+message DownloadRevisionReply { kicad.mdw.Revision revision = 1; }
 
 enum PlacedPartStatus
 {
@@ -90,7 +90,7 @@ message PartFacts
   string                         matched_revision_label = 3;
   string                         latest_revision_label  = 4;
   string                         message                = 5;
-  kiapi.workspace.LifecycleState matched_state          = 6;
+  kicad.mdw.LifecycleState matched_state          = 6;
 }
 
 /*
@@ -103,10 +103,10 @@ message PartFacts
  */
 message PlacedPart
 {
-  kiapi.workspace.ItemRef item                = 1;
+  kicad.mdw.ItemRef item                = 1;
   string                  content_digest      = 2;
   repeated string         references          = 3; // Designators
-  kiapi.workspace.ItemRef part                = 4;
+  kicad.mdw.ItemRef part                = 4;
   string                  part_revision_id    = 5;
   PartFacts               owner_facts         = 6;
   string                  lib_id              = 7; // As placed, for display
@@ -165,7 +165,7 @@ message BaselineException
 {
   uint32                 part_index = 1;
   string                 note       = 2;
-  kiapi.workspace.EcoRef eco        = 3;
+  kicad.mdw.EcoRef eco        = 3;
 }
 
 message CreateBaselineRequest
@@ -183,7 +183,7 @@ message CreateBaselineRequest
 
 message CreateBaselineReply
 {
-  kiapi.workspace.ChangeOutcome outcome  = 1;
-  kiapi.workspace.Revision      baseline = 2; // Set when applied
-  kiapi.workspace.PendingChange pending  = 3; // Set when pending
+  kicad.mdw.ChangeOutcome outcome  = 1;
+  kicad.mdw.Revision      baseline = 2; // Set when applied
+  kicad.mdw.PendingChange pending  = 3; // Set when pending
 }

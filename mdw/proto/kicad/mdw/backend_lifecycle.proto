@@ -31,14 +31,14 @@
 
 syntax = "proto3";
 
-package kiapi.mdw;
+package kicad.mdw;
 
-import "mdw/backend_shared_libs.proto";
-import "mdw/mdw_envelope.proto";
-import "workspace/workspace_types.proto";
+import "kicad/mdw/backend_shared_libs.proto";
+import "kicad/mdw/mdw_envelope.proto";
+import "kicad/mdw/types.proto";
 
 message GetLifecycleDefinitionRequest { option (capability_group) = CG_LIFECYCLE; string item_id = 1; }
-message GetLifecycleDefinitionReply { kiapi.workspace.LifecycleDefinition definition = 1; }
+message GetLifecycleDefinitionReply { kicad.mdw.LifecycleDefinition definition = 1; }
 
 message GetAvailableTransitionsRequest
 {
@@ -48,7 +48,7 @@ message GetAvailableTransitionsRequest
   string revision_id = 2;
 }
 
-message GetAvailableTransitionsReply { repeated kiapi.workspace.LifecycleTransition transitions = 1; }
+message GetAvailableTransitionsReply { repeated kicad.mdw.LifecycleTransition transitions = 1; }
 
 message TransitionLifecycleRequest
 {
@@ -63,9 +63,9 @@ message TransitionLifecycleRequest
 
 message TransitionLifecycleReply
 {
-  kiapi.workspace.ChangeOutcome  outcome = 1;
-  kiapi.workspace.LifecycleState state   = 2; // Set when applied
-  kiapi.workspace.PendingChange  pending = 3; // Set when pending
+  kicad.mdw.ChangeOutcome  outcome = 1;
+  kicad.mdw.LifecycleState state   = 2; // Set when applied
+  kicad.mdw.PendingChange  pending = 3; // Set when pending
 }
 
 /*
@@ -93,9 +93,9 @@ message ReleaseRevisionRequest
 
 message ReleaseRevisionReply
 {
-  kiapi.workspace.ChangeOutcome outcome       = 1;
-  kiapi.workspace.Revision      revision      = 2; // Set when applied
-  kiapi.workspace.PendingChange pending       = 3; // Set when pending
+  kicad.mdw.ChangeOutcome outcome       = 1;
+  kicad.mdw.Revision      revision      = 2; // Set when applied
+  kicad.mdw.PendingChange pending       = 3; // Set when pending
   Snapshot                      snapshot      = 4; // The copy as this release left it; unset unless named exactly
   string                        base_snapshot = 5; // Token of the library copy this release built on; set with snapshot
 }

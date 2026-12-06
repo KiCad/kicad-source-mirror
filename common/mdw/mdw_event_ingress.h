@@ -44,7 +44,7 @@
 
 class KINNG_REQUEST_SERVER;
 
-namespace kiapi::workspace
+namespace kicad::mdw
 {
 class EventEnvelope;
 }
@@ -52,7 +52,7 @@ class EventEnvelope;
 
 /// The client event in aEnvelope. An unknown type keeps only its workspace and seq, so the bus tracks gaps,
 /// and an unnumbered one yields nothing
-KICOMMON_API std::optional<MDW_EVENT> MdwEventFromWire( const kiapi::workspace::EventEnvelope& aEnvelope );
+KICOMMON_API std::optional<MDW_EVENT> MdwEventFromWire( const kicad::mdw::EventEnvelope& aEnvelope );
 
 
 class KICOMMON_API MDW_EVENT_INGRESS

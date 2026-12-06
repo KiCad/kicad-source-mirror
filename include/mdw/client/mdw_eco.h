@@ -33,7 +33,7 @@
 #include <mdw/client/mdw_client_types.h>
 #include <mdw/client/mdw_op.h>
 
-#include <api/mdw/backend_eco.pb.h>
+#include <kicad/mdw/backend_eco.pb.h>
 
 #include <memory>
 #include <string>
@@ -46,12 +46,12 @@ class KICOMMON_API MDW_ECO
 public:
     explicit MDW_ECO( std::shared_ptr<MDW_SOURCE> aSource );
 
-    MDW_OP Schema( MDW_DONE<kiapi::workspace::Schema> aDone );
-    MDW_OP Get( const std::string& aEcoId, MDW_DONE<kiapi::mdw::Eco> aDone );
+    MDW_OP Schema( MDW_DONE<kicad::mdw::Schema> aDone );
+    MDW_OP Get( const std::string& aEcoId, MDW_DONE<kicad::mdw::Eco> aDone );
 
     /// The change orders affecting any of aItems; each affected item names its source
     MDW_OP List( const std::vector<MDW_ITEM_REF>& aItems, bool aIncludeClosed, const MDW_PAGE& aPage,
-                 MDW_DONE<MDW_PAGED<kiapi::mdw::Eco>> aDone );
+                 MDW_DONE<MDW_PAGED<kicad::mdw::Eco>> aDone );
 
 private:
     std::shared_ptr<MDW_SOURCE> m_source;

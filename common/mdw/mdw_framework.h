@@ -77,7 +77,7 @@ public:
      */
     SESSION_PTR OpenSession( const wxString& aProjectPath, const MDW_PROJECT_BINDING& aBinding, int aTimeoutMs,
                              const wxString& aUsername = wxEmptyString, MDW_RESULT* aOutcome = nullptr,
-                             kiapi::mdw::BindingRole aRole = kiapi::mdw::BR_PROJECT );
+                             kicad::mdw::BindingRole aRole = kicad::mdw::BR_PROJECT );
 
     /// How far opening a session has got, until there is one to ask
     enum class CONNECT_STATE
@@ -96,7 +96,7 @@ public:
      */
     void EnsureSessionAsync( const wxString& aProjectPath, const MDW_PROJECT_BINDING& aBinding, int aTimeoutMs,
                              const wxString& aUsername = wxEmptyString, const wxString& aKeyFile = wxEmptyString,
-                             kiapi::mdw::BindingRole aRole = kiapi::mdw::BR_PROJECT,
+                             kicad::mdw::BindingRole aRole = kicad::mdw::BR_PROJECT,
                              const wxString&         aLoginEndpoint = wxEmptyString );
 
     /// aFailure, when given, gets why the project is in BACKEND_STOPPED, the backend's own refusal included, and
@@ -198,7 +198,7 @@ private:
 
     /// OpenSession() that publishes only while aProjectPath is still at aEpoch.
     OPENED openSession( const wxString& aProjectPath, const MDW_PROJECT_BINDING& aBinding,
-                        kiapi::mdw::BindingRole aRole, int aTimeoutMs, std::uint64_t aEpoch, const wxString& aUsername,
+                        kicad::mdw::BindingRole aRole, int aTimeoutMs, std::uint64_t aEpoch, const wxString& aUsername,
                         const wxString& aKeyFile = wxEmptyString, const wxString& aLoginEndpoint = wxEmptyString );
 
     MDW_BACKEND_REGISTRY                                        m_registry;

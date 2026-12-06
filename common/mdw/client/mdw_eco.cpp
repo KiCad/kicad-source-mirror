@@ -33,12 +33,12 @@ namespace
 {
 
 /// A newer backend's category reads as UNKNOWN, and every affected item names its source
-kiapi::mdw::Eco normalized( kiapi::mdw::Eco aEco, const wxString& aLocator )
+kicad::mdw::Eco normalized( kicad::mdw::Eco aEco, const wxString& aLocator )
 {
-    if( !kiapi::mdw::EcoState_IsValid( aEco.state_category() ) )
-        aEco.set_state_category( kiapi::mdw::ECO_UNKNOWN );
+    if( !kicad::mdw::EcoState_IsValid( aEco.state_category() ) )
+        aEco.set_state_category( kicad::mdw::ECO_UNKNOWN );
 
-    for( kiapi::workspace::ItemRef& item : *aEco.mutable_affected_items() )
+    for( kicad::mdw::ItemRef& item : *aEco.mutable_affected_items() )
         MdwStamp( item, aLocator );
 
     return aEco;
@@ -53,11 +53,11 @@ MDW_ECO::MDW_ECO( std::shared_ptr<MDW_SOURCE> aSource ) :
 }
 
 
-MDW_OP MDW_ECO::Schema( MDW_DONE<kiapi::workspace::Schema> aDone )
+MDW_OP MDW_ECO::Schema( MDW_DONE<kicad::mdw::Schema> aDone )
 {
-    return MdwCall<kiapi::mdw::GetEcoSchemaRequest, kiapi::mdw::GetEcoSchemaReply, kiapi::workspace::Schema>(
-            m_source, MDW_CAPABILITY_GROUP::ECO, kiapi::mdw::GetEcoSchemaRequest(),
-            []( const kiapi::mdw::GetEcoSchemaReply& aReply )
+    return MdwCall<kicad::mdw::GetEcoSchemaRequest, kicad::mdw::GetEcoSchemaReply, kicad::mdw::Schema>(
+            m_source, MDW_CAPABILITY_GROUP::ECO, kicad::mdw::GetEcoSchemaRequest(),
+            []( const kicad::mdw::GetEcoSchemaReply& aReply )
             {
                 return aReply.schema();
             },
@@ -65,14 +65,14 @@ MDW_OP MDW_ECO::Schema( MDW_DONE<kiapi::workspace::Schema> aDone )
 }
 
 
-MDW_OP MDW_ECO::Get( const std::string& aEcoId, MDW_DONE<kiapi::mdw::Eco> aDone )
+MDW_OP MDW_ECO::Get( const std::string& aEcoId, MDW_DONE<kicad::mdw::Eco> aDone )
 {
-    kiapi::mdw::GetEcoRequest request;
+    kicad::mdw::GetEcoRequest request;
     request.set_eco_id( aEcoId );
 
-    return MdwCall<kiapi::mdw::GetEcoRequest, kiapi::mdw::GetEcoReply, kiapi::mdw::Eco>(
+    return MdwCall<kicad::mdw::GetEcoRequest, kicad::mdw::GetEcoReply, kicad::mdw::Eco>(
             m_source, MDW_CAPABILITY_GROUP::ECO, request,
-            [locator = m_source ? m_source->Info().locator : wxString()]( const kiapi::mdw::GetEcoReply& aReply )
+            [locator = m_source ? m_source->Info().locator : wxString()]( const kicad::mdw::GetEcoReply& aReply )
             {
                 return normalized( aReply.eco(), locator );
             },
@@ -81,9 +81,9 @@ MDW_OP MDW_ECO::Get( const std::string& aEcoId, MDW_DONE<kiapi::mdw::Eco> aDone 
 
 
 MDW_OP MDW_ECO::List( const std::vector<MDW_ITEM_REF>& aItems, bool aIncludeClosed, const MDW_PAGE& aPage,
-                      MDW_DONE<MDW_PAGED<kiapi::mdw::Eco>> aDone )
+                      MDW_DONE<MDW_PAGED<kicad::mdw::Eco>> aDone )
 {
-    kiapi::mdw::ListEcosRequest request;
+    kicad::mdw::ListEcosRequest request;
 
     for( MDW_ITEM_REF item : aItems )
     {
@@ -97,14 +97,14 @@ MDW_OP MDW_ECO::List( const std::vector<MDW_ITEM_REF>& aItems, bool aIncludeClos
     request.set_include_closed( aIncludeClosed );
     MdwToProto( request.mutable_page(), aPage );
 
-    return MdwCall<kiapi::mdw::ListEcosRequest, kiapi::mdw::ListEcosReply, MDW_PAGED<kiapi::mdw::Eco>>(
+    return MdwCall<kicad::mdw::ListEcosRequest, kicad::mdw::ListEcosReply, MDW_PAGED<kicad::mdw::Eco>>(
             m_source, MDW_CAPABILITY_GROUP::ECO, request,
-            [locator = m_source ? m_source->Info().locator : wxString()]( const kiapi::mdw::ListEcosReply& aReply )
+            [locator = m_source ? m_source->Info().locator : wxString()]( const kicad::mdw::ListEcosReply& aReply )
             {
-                MDW_PAGED<kiapi::mdw::Eco> page;
+                MDW_PAGED<kicad::mdw::Eco> page;
                 page.next_page_token = MdwFromUtf8( aReply.next_page_token() );
 
-                for( const kiapi::mdw::Eco& eco : aReply.ecos() )
+                for( const kicad::mdw::Eco& eco : aReply.ecos() )
                     page.rows.push_back( normalized( eco, locator ) );
 
                 return page;

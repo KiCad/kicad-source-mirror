@@ -143,10 +143,10 @@ FOOTPRINT_FACT footprintFact( const MDW_RELEASE_ITEM& aItem )
     std::optional<MDW_PART_FACTS> facts =
             MDW_MEMBER_INDEX::Get().LatestFacts( MDW_LIBRARY_TYPE::FOOTPRINT, footprintId );
 
-    if( !facts || facts->statuses.front() == kiapi::mdw::PPS_RELEASED )
+    if( !facts || facts->statuses.front() == kicad::mdw::PPS_RELEASED )
         return {};
 
-    const bool exists = facts->statuses.front() != kiapi::mdw::PPS_UNKNOWN || footprintFileExists( footprintId );
+    const bool exists = facts->statuses.front() != kicad::mdw::PPS_UNKNOWN || footprintFileExists( footprintId );
 
     return { wxString::Format( _( "%s uses the footprint %s." ), aItem.name, footprintId.GetUniStringLibId() )
                      + wxS( " " ) + MdwFootprintFactText( *facts, exists ),
@@ -158,15 +158,15 @@ FOOTPRINT_FACT footprintFact( const MDW_RELEASE_ITEM& aItem )
 
 wxString MdwFootprintFactText( const MDW_PART_FACTS& aFacts, bool aExists )
 {
-    const kiapi::mdw::PlacedPartStatus status = aFacts.statuses.front();
+    const kicad::mdw::PlacedPartStatus status = aFacts.statuses.front();
 
-    if( status == kiapi::mdw::PPS_UNKNOWN && !aExists )
+    if( status == kicad::mdw::PPS_UNKNOWN && !aExists )
         return _( "It does not exist." );
 
-    if( status == kiapi::mdw::PPS_UNVERIFIED )
+    if( status == kicad::mdw::PPS_UNVERIFIED )
         return wxString::Format( _( "Its release could not be checked (%s)." ), MdwPlacedStatusText( aFacts ) );
 
-    if( status == kiapi::mdw::PPS_NOT_FOR_NEW_DESIGNS )
+    if( status == kicad::mdw::PPS_NOT_FOR_NEW_DESIGNS )
         return wxString::Format( _( "Its revision %s is not for new designs." ), aFacts.matched_revision_label );
 
     return wxString::Format( _( "It is not released (%s)." ), MdwPlacedStatusText( aFacts ) );
@@ -568,7 +568,7 @@ void MDW_PART_CONTROLLER::read()
         {
             m_reads.push_back( source->Permissions(
                     MDW_ITEM_REF(), wxEmptyString,
-                    [this]( const MDW_RESULT& aResult, const std::vector<kiapi::workspace::Permission>& aPermissions )
+                    [this]( const MDW_RESULT& aResult, const std::vector<kicad::mdw::Permission>& aPermissions )
                     {
                         if( !aResult.IsOk() )
                             return;
@@ -611,7 +611,7 @@ void MDW_PART_CONTROLLER::read()
         // Read each time, so a new sign-in is seen without a restart
         m_reads.push_back( source->Permissions(
                 MDW_ITEM_REF(), wxEmptyString,
-                [this]( const MDW_RESULT& aResult, const std::vector<kiapi::workspace::Permission>& aPermissions )
+                [this]( const MDW_RESULT& aResult, const std::vector<kicad::mdw::Permission>& aPermissions )
                 {
                     if( !aResult.IsOk() )
                         return;
@@ -622,7 +622,7 @@ void MDW_PART_CONTROLLER::read()
 
         m_reads.push_back( source->Permissions(
                 m_target->item, wxEmptyString,
-                [this]( const MDW_RESULT& aResult, const std::vector<kiapi::workspace::Permission>& aPermissions )
+                [this]( const MDW_RESULT& aResult, const std::vector<kicad::mdw::Permission>& aPermissions )
                 {
                     if( !aResult.IsOk() )
                         return;
@@ -635,7 +635,7 @@ void MDW_PART_CONTROLLER::read()
     if( m_state.lifecycle )
     {
         m_reads.push_back( part.Definition(
-                [this]( const MDW_RESULT& aResult, const kiapi::workspace::LifecycleDefinition& aDefinition )
+                [this]( const MDW_RESULT& aResult, const kicad::mdw::LifecycleDefinition& aDefinition )
                 {
                     if( !aResult.IsOk() )
                         return;
@@ -648,7 +648,7 @@ void MDW_PART_CONTROLLER::read()
                 wxEmptyString,
                 [this, alive = std::weak_ptr<bool>( m_lifetime )](
                         const MDW_RESULT&                                         aResult,
-                        const std::vector<kiapi::workspace::LifecycleTransition>& aTransitions )
+                        const std::vector<kicad::mdw::LifecycleTransition>& aTransitions )
                 {
                     m_transitionsRead = true;
 
@@ -1011,7 +1011,7 @@ wxString MDW_PART_CONTROLLER::Message() const
     MDW_PART_STATE state = m_state;
 
     auto named = std::find_if( m_states.begin(), m_states.end(),
-                               [&]( const kiapi::workspace::CustomState& aState )
+                               [&]( const kicad::mdw::CustomState& aState )
                                {
                                    return aState.state_id() == state.state.state_id.utf8_string();
                                } );
@@ -1441,11 +1441,11 @@ void MDW_PART_CONTROLLER::Transition( const wxString& aTargetStateId )
 
 
 std::optional<wxString> MdwTransitionComment( wxWindow* aParent, const wxString& aName,
-                                              const std::vector<kiapi::workspace::LifecycleTransition>& aTransitions,
+                                              const std::vector<kicad::mdw::LifecycleTransition>& aTransitions,
                                               const wxString&                                           aTargetStateId )
 {
     auto chosen = std::ranges::find_if( aTransitions,
-                                        [&]( const kiapi::workspace::LifecycleTransition& aTransition )
+                                        [&]( const kicad::mdw::LifecycleTransition& aTransition )
                                         {
                                             return aTransition.target_state_id() == aTargetStateId.utf8_string();
                                         } );

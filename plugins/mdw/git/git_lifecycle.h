@@ -46,55 +46,55 @@ public:
     explicit MDW_GIT_LIFECYCLE( MDW_GIT_BACKEND& aBackend );
 
     /// The states Definition names, which a library source advertises as well
-    static std::vector<kiapi::workspace::CustomState> States();
+    static std::vector<kicad::mdw::CustomState> States();
 
     std::string Name() const override { return "Git"; }
 
-    kiapi::workspace::WorkspaceError Definition( const kiapi::mdw::GetLifecycleDefinitionRequest& aRequest,
-                                                 kiapi::mdw::GetLifecycleDefinitionReply&         aReply ) override;
+    kicad::mdw::WorkspaceError Definition( const kicad::mdw::GetLifecycleDefinitionRequest& aRequest,
+                                                 kicad::mdw::GetLifecycleDefinitionReply&         aReply ) override;
 
-    kiapi::workspace::WorkspaceError Transitions( const kiapi::mdw::GetAvailableTransitionsRequest& aRequest,
-                                                  kiapi::mdw::GetAvailableTransitionsReply&         aReply ) override;
+    kicad::mdw::WorkspaceError Transitions( const kicad::mdw::GetAvailableTransitionsRequest& aRequest,
+                                                  kicad::mdw::GetAvailableTransitionsReply&         aReply ) override;
 
-    kiapi::workspace::WorkspaceError Transition( const kiapi::mdw::TransitionLifecycleRequest& aRequest,
-                                                 kiapi::mdw::TransitionLifecycleReply&         aReply ) override;
+    kicad::mdw::WorkspaceError Transition( const kicad::mdw::TransitionLifecycleRequest& aRequest,
+                                                 kicad::mdw::TransitionLifecycleReply&         aReply ) override;
 
-    kiapi::workspace::WorkspaceError Release( const kiapi::mdw::ReleaseRevisionRequest& aRequest,
+    kicad::mdw::WorkspaceError Release( const kicad::mdw::ReleaseRevisionRequest& aRequest,
                                               const std::string&                        aToken,
-                                              kiapi::mdw::ReleaseRevisionReply&         aReply ) override;
+                                              kicad::mdw::ReleaseRevisionReply&         aReply ) override;
 
-    kiapi::workspace::WorkspaceError Baseline( const kiapi::mdw::CreateBaselineRequest& aRequest,
-                                               kiapi::mdw::CreateBaselineReply&         aReply ) override;
+    kicad::mdw::WorkspaceError Baseline( const kicad::mdw::CreateBaselineRequest& aRequest,
+                                               kicad::mdw::CreateBaselineReply&         aReply ) override;
 
     /// Transition finds the state tag an interrupted attempt left, so recovery replays its answer
-    MDW_RECOVERY RecoverTransition( const kiapi::mdw::TransitionLifecycleRequest& aRequest,
-                                    kiapi::mdw::TransitionLifecycleReply&         aReply,
-                                    kiapi::workspace::WorkspaceError&             aError ) override;
+    MDW_RECOVERY RecoverTransition( const kicad::mdw::TransitionLifecycleRequest& aRequest,
+                                    kicad::mdw::TransitionLifecycleReply&         aReply,
+                                    kicad::mdw::WorkspaceError&             aError ) override;
 
     /// The claim the release will give up, so neither the attempt nor a retry gives up one recorded after it began
-    kiapi::workspace::WorkspaceError ReleaseToken( const kiapi::mdw::ReleaseRevisionRequest& aRequest,
+    kicad::mdw::WorkspaceError ReleaseToken( const kicad::mdw::ReleaseRevisionRequest& aRequest,
                                                    std::string&                              aToken ) override;
 
     /// Release and Baseline find and finish what an interrupted attempt left, so recovery replays their answer
-    MDW_RECOVERY RecoverRelease( const kiapi::mdw::ReleaseRevisionRequest& aRequest, const std::string& aToken,
-                                 kiapi::mdw::ReleaseRevisionReply& aReply,
-                                 kiapi::workspace::WorkspaceError& aError ) override;
+    MDW_RECOVERY RecoverRelease( const kicad::mdw::ReleaseRevisionRequest& aRequest, const std::string& aToken,
+                                 kicad::mdw::ReleaseRevisionReply& aReply,
+                                 kicad::mdw::WorkspaceError& aError ) override;
 
-    MDW_RECOVERY RecoverBaseline( const kiapi::mdw::CreateBaselineRequest& aRequest,
-                                  kiapi::mdw::CreateBaselineReply&         aReply,
-                                  kiapi::workspace::WorkspaceError&        aError ) override;
+    MDW_RECOVERY RecoverBaseline( const kicad::mdw::CreateBaselineRequest& aRequest,
+                                  kicad::mdw::CreateBaselineReply&         aReply,
+                                  kicad::mdw::WorkspaceError&        aError ) override;
 
-    bool Owns( const kiapi::workspace::ItemRef& aRef ) const override;
+    bool Owns( const kicad::mdw::ItemRef& aRef ) const override;
 
-    kiapi::workspace::WorkspaceError Releases( const std::set<std::string>&                            aItemIds,
+    kicad::mdw::WorkspaceError Releases( const std::set<std::string>&                            aItemIds,
                                                std::map<std::string, std::vector<MDW_RELEASE_RECORD>>& aOut ) override;
 
-    kiapi::workspace::WorkspaceError BaselineSource( const std::string& aItemId, const std::string& aRevisionId,
+    kicad::mdw::WorkspaceError BaselineSource( const std::string& aItemId, const std::string& aRevisionId,
                                                      bool aCreating, MDW_BASELINE_SOURCE& aOut ) override;
 
     /// The newest published design release of project item aItemId tagging each commit, read from the local tags and
     /// their mirrors; call with the repository open
-    std::map<std::string, kiapi::workspace::Revision> Baselines( const std::string& aItemId ) const;
+    std::map<std::string, kicad::mdw::Revision> Baselines( const std::string& aItemId ) const;
 
     /// The fetch refspec that mirrors the remote's design releases, which tells a published one from a local one
     std::string MirrorRefspec() const;
@@ -104,8 +104,8 @@ private:
     bool librarySource() const;
 
     /// Release a part, then give up aClaim, the claim it was revised under, when there is one
-    kiapi::workspace::WorkspaceError releasePart( const kiapi::mdw::ReleaseRevisionRequest& aRequest,
-                                                  const std::string& aClaim, kiapi::mdw::ReleaseRevisionReply& aReply );
+    kicad::mdw::WorkspaceError releasePart( const kicad::mdw::ReleaseRevisionRequest& aRequest,
+                                                  const std::string& aClaim, kicad::mdw::ReleaseRevisionReply& aReply );
 
     MDW_GIT_BACKEND& m_backend;
 };

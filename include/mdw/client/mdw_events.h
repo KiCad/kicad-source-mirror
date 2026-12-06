@@ -40,7 +40,7 @@
 #include <optional>
 
 /// Workspace state transitions. The workspace, checked-out and locks-changed values are raised by the client alone
-/// and have no kiapi.workspace.EventType; the rest are read from it by name
+/// and have no kicad.mdw.EventType; the rest are read from it by name
 enum class MDW_EVENT_TYPE
 {
     UNKNOWN                    = 0,     ///< A backend event this client cannot read, holding only its sequence number

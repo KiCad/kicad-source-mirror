@@ -50,11 +50,11 @@
 
 syntax = "proto3";
 
-package kiapi.mdw;
+package kicad.mdw;
 
 import "google/protobuf/any.proto";
 import "google/protobuf/descriptor.proto";
-import "workspace/workspace_types.proto";
+import "kicad/mdw/types.proto";
 
 /*
  * The capability group a backend request belongs to, so a client can tell from the request type whether the backend
@@ -62,7 +62,7 @@ import "workspace/workspace_types.proto";
  */
 extend google.protobuf.MessageOptions
 {
-  kiapi.workspace.CapabilityGroup capability_group = 50001;
+  kicad.mdw.CapabilityGroup capability_group = 50001;
 }
 
 /*
@@ -85,7 +85,7 @@ message MdwResponse
 
   // The single error channel for the backend call, WE_OK on success. Reply
   // payloads carry no error field of their own and may be empty on error.
-  kiapi.workspace.WorkspaceError error         = 3;
+  kicad.mdw.WorkspaceError error         = 3;
 
   google.protobuf.Any            payload       = 4;
 }
@@ -98,7 +98,7 @@ message MdwResponse
 message PublishEvent
 {
   string                         channel_token = 1;
-  kiapi.workspace.EventEnvelope  event         = 2;
+  kicad.mdw.EventEnvelope  event         = 2;
 }
 
 message PublishEventAck

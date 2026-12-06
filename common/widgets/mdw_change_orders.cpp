@@ -44,11 +44,11 @@ wxString shownId( const std::string& aDisplayId, const std::string& aTitle )
 }
 
 
-wxString reviewersWith( const kiapi::mdw::Review& aReview, std::initializer_list<kiapi::mdw::ReviewState> aVerdicts )
+wxString reviewersWith( const kicad::mdw::Review& aReview, std::initializer_list<kicad::mdw::ReviewState> aVerdicts )
 {
     wxString names;
 
-    for( const kiapi::mdw::Reviewer& reviewer : aReview.reviewers() )
+    for( const kicad::mdw::Reviewer& reviewer : aReview.reviewers() )
     {
         if( std::find( aVerdicts.begin(), aVerdicts.end(), reviewer.verdict() ) == aVerdicts.end() )
             continue;
@@ -61,15 +61,15 @@ wxString reviewersWith( const kiapi::mdw::Review& aReview, std::initializer_list
 
 
 /// Lower ranks win; cancelled reviews never show
-int reviewRank( kiapi::mdw::ReviewState aState )
+int reviewRank( kicad::mdw::ReviewState aState )
 {
     switch( aState )
     {
-    case kiapi::mdw::RS_APPROVED: return 0;
-    case kiapi::mdw::RS_OPEN:
-    case kiapi::mdw::RS_UNKNOWN: return 1;
-    case kiapi::mdw::RS_CHANGES_REQUESTED:
-    case kiapi::mdw::RS_REJECTED: return 2;
+    case kicad::mdw::RS_APPROVED: return 0;
+    case kicad::mdw::RS_OPEN:
+    case kicad::mdw::RS_UNKNOWN: return 1;
+    case kicad::mdw::RS_CHANGES_REQUESTED:
+    case kicad::mdw::RS_REJECTED: return 2;
     default: break;
     }
 
@@ -77,21 +77,21 @@ int reviewRank( kiapi::mdw::ReviewState aState )
 }
 
 
-wxString attributeRows( const kiapi::workspace::AttributeSet& aValues, const kiapi::workspace::Schema& aSchema )
+wxString attributeRows( const kicad::mdw::AttributeSet& aValues, const kicad::mdw::Schema& aSchema )
 {
-    std::vector<kiapi::workspace::AttributeSchema> ordered( aSchema.attributes().begin(), aSchema.attributes().end() );
+    std::vector<kicad::mdw::AttributeSchema> ordered( aSchema.attributes().begin(), aSchema.attributes().end() );
 
     std::stable_sort( ordered.begin(), ordered.end(),
-                      []( const kiapi::workspace::AttributeSchema& aLhs, const kiapi::workspace::AttributeSchema& aRhs )
+                      []( const kicad::mdw::AttributeSchema& aLhs, const kicad::mdw::AttributeSchema& aRhs )
                       {
                           return aLhs.display_order() < aRhs.display_order();
                       } );
 
     wxString html;
 
-    for( const kiapi::workspace::AttributeSchema& attr : ordered )
+    for( const kicad::mdw::AttributeSchema& attr : ordered )
     {
-        for( const kiapi::workspace::AttributeValue& value : aValues.values() )
+        for( const kicad::mdw::AttributeValue& value : aValues.values() )
         {
             if( value.attr_id() == attr.attr_id() && !value.value().empty() )
             {
@@ -134,7 +134,7 @@ wxString browserLink( const std::string& aUrl )
 } // namespace
 
 
-wxString MdwReviewerName( const kiapi::mdw::Reviewer& aReviewer )
+wxString MdwReviewerName( const kicad::mdw::Reviewer& aReviewer )
 {
     return aReviewer.display_name().empty() ? wxString( _( "Unnamed reviewer" ) )
                                             : wxString::FromUTF8( aReviewer.display_name() );
@@ -154,19 +154,19 @@ MDW_CHANGE_ORDERS_SUBJECT MdwDesignSubject( const wxString& aProjectName, const 
 }
 
 
-bool MdwEcoIsOpen( kiapi::mdw::EcoState aState )
+bool MdwEcoIsOpen( kicad::mdw::EcoState aState )
 {
-    return aState != kiapi::mdw::ECO_APPLIED && aState != kiapi::mdw::ECO_REJECTED
-           && aState != kiapi::mdw::ECO_CANCELLED;
+    return aState != kicad::mdw::ECO_APPLIED && aState != kicad::mdw::ECO_REJECTED
+           && aState != kicad::mdw::ECO_CANCELLED;
 }
 
 
-std::vector<kiapi::mdw::Eco> MdwOpenEcos( const std::vector<kiapi::mdw::Eco>& aEcos )
+std::vector<kicad::mdw::Eco> MdwOpenEcos( const std::vector<kicad::mdw::Eco>& aEcos )
 {
-    std::vector<kiapi::mdw::Eco> open;
+    std::vector<kicad::mdw::Eco> open;
 
     std::copy_if( aEcos.begin(), aEcos.end(), std::back_inserter( open ),
-                  []( const kiapi::mdw::Eco& aEco )
+                  []( const kicad::mdw::Eco& aEco )
                   {
                       return MdwEcoIsOpen( aEco.state_category() );
                   } );
@@ -175,31 +175,31 @@ std::vector<kiapi::mdw::Eco> MdwOpenEcos( const std::vector<kiapi::mdw::Eco>& aE
 }
 
 
-wxString MdwEcoName( const kiapi::mdw::Eco& aEco )
+wxString MdwEcoName( const kicad::mdw::Eco& aEco )
 {
     return shownId( aEco.display_id(), aEco.title() );
 }
 
 
-wxString MdwDesignEcoNote( const std::vector<kiapi::mdw::Eco>& aOpenEcos )
+wxString MdwDesignEcoNote( const std::vector<kicad::mdw::Eco>& aOpenEcos )
 {
     if( aOpenEcos.empty() )
         return wxEmptyString;
 
     wxString ids;
 
-    for( const kiapi::mdw::Eco& eco : aOpenEcos )
+    for( const kicad::mdw::Eco& eco : aOpenEcos )
         AccumulateDescription( ids, MdwEcoName( eco ) );
 
     return wxString::Format( _( "Open change orders on this design: %s." ), ids );
 }
 
 
-const kiapi::mdw::Review* MdwPickReview( const std::vector<kiapi::mdw::Review>& aReviews, const wxString& aRevisionId )
+const kicad::mdw::Review* MdwPickReview( const std::vector<kicad::mdw::Review>& aReviews, const wxString& aRevisionId )
 {
-    const kiapi::mdw::Review* best = nullptr;
+    const kicad::mdw::Review* best = nullptr;
 
-    for( const kiapi::mdw::Review& review : aReviews )
+    for( const kicad::mdw::Review& review : aReviews )
     {
         int rank = reviewRank( review.state_category() );
 
@@ -214,13 +214,13 @@ const kiapi::mdw::Review* MdwPickReview( const std::vector<kiapi::mdw::Review>& 
 }
 
 
-std::vector<kiapi::mdw::Review> MdwReviewsOfRevision( const std::vector<kiapi::mdw::Review>& aReviews,
+std::vector<kicad::mdw::Review> MdwReviewsOfRevision( const std::vector<kicad::mdw::Review>& aReviews,
                                                       const wxString&                        aRevisionId )
 {
-    std::vector<kiapi::mdw::Review> kept;
+    std::vector<kicad::mdw::Review> kept;
 
     std::copy_if( aReviews.begin(), aReviews.end(), std::back_inserter( kept ),
-                  [&]( const kiapi::mdw::Review& aReview )
+                  [&]( const kicad::mdw::Review& aReview )
                   {
                       return aRevisionId.IsEmpty() || aReview.revision_id() == aRevisionId.utf8_string();
                   } );
@@ -229,24 +229,24 @@ std::vector<kiapi::mdw::Review> MdwReviewsOfRevision( const std::vector<kiapi::m
 }
 
 
-const kiapi::mdw::Review* MdwShownReview( const std::vector<kiapi::mdw::Review>& aReviews, const wxString& aRevisionId )
+const kicad::mdw::Review* MdwShownReview( const std::vector<kicad::mdw::Review>& aReviews, const wxString& aRevisionId )
 {
-    if( const kiapi::mdw::Review* review = MdwPickReview( aReviews, aRevisionId ) )
+    if( const kicad::mdw::Review* review = MdwPickReview( aReviews, aRevisionId ) )
         return review;
 
     if( aRevisionId.IsEmpty() )
         return nullptr;
 
     // An approval without a revision may cover this one, so it wins over another revision's
-    for( const kiapi::mdw::Review& review : aReviews )
+    for( const kicad::mdw::Review& review : aReviews )
     {
-        if( review.state_category() == kiapi::mdw::RS_APPROVED && review.revision_id().empty() )
+        if( review.state_category() == kicad::mdw::RS_APPROVED && review.revision_id().empty() )
             return &review;
     }
 
-    for( const kiapi::mdw::Review& review : aReviews )
+    for( const kicad::mdw::Review& review : aReviews )
     {
-        if( review.state_category() == kiapi::mdw::RS_APPROVED )
+        if( review.state_category() == kicad::mdw::RS_APPROVED )
             return &review;
     }
 
@@ -254,10 +254,10 @@ const kiapi::mdw::Review* MdwShownReview( const std::vector<kiapi::mdw::Review>&
 }
 
 
-wxString MdwReviewStatusLine( const std::vector<kiapi::mdw::Review>& aReviews, const wxString& aRevisionId,
+wxString MdwReviewStatusLine( const std::vector<kicad::mdw::Review>& aReviews, const wxString& aRevisionId,
                               const wxString& aSourceName )
 {
-    const kiapi::mdw::Review* review = MdwShownReview( aReviews, aRevisionId );
+    const kicad::mdw::Review* review = MdwShownReview( aReviews, aRevisionId );
 
     if( !review )
         return aRevisionId.IsEmpty() ? _( "No reviews." ) : _( "No review for this revision." );
@@ -279,26 +279,26 @@ wxString MdwReviewStatusLine( const std::vector<kiapi::mdw::Review>& aReviews, c
 
     switch( review->state_category() )
     {
-    case kiapi::mdw::RS_APPROVED:
-        names = reviewersWith( *review, { kiapi::mdw::RS_APPROVED } );
+    case kicad::mdw::RS_APPROVED:
+        names = reviewersWith( *review, { kicad::mdw::RS_APPROVED } );
 
         return names.IsEmpty() ? wxString::Format( _( "Review: Approved (%s)." ), id )
                                : wxString::Format( _( "Review: Approved by %s (%s)." ), names, id );
 
-    case kiapi::mdw::RS_CHANGES_REQUESTED:
-        names = reviewersWith( *review, { kiapi::mdw::RS_CHANGES_REQUESTED } );
+    case kicad::mdw::RS_CHANGES_REQUESTED:
+        names = reviewersWith( *review, { kicad::mdw::RS_CHANGES_REQUESTED } );
 
         return names.IsEmpty() ? wxString::Format( _( "Review: Changes requested (%s)." ), id )
                                : wxString::Format( _( "Review: Changes requested by %s (%s)." ), names, id );
 
-    case kiapi::mdw::RS_REJECTED:
-        names = reviewersWith( *review, { kiapi::mdw::RS_REJECTED } );
+    case kicad::mdw::RS_REJECTED:
+        names = reviewersWith( *review, { kicad::mdw::RS_REJECTED } );
 
         return names.IsEmpty() ? wxString::Format( _( "Review: Rejected (%s)." ), id )
                                : wxString::Format( _( "Review: Rejected by %s (%s)." ), names, id );
 
     default:
-        names = reviewersWith( *review, { kiapi::mdw::RS_OPEN, kiapi::mdw::RS_UNKNOWN } );
+        names = reviewersWith( *review, { kicad::mdw::RS_OPEN, kicad::mdw::RS_UNKNOWN } );
 
         return names.IsEmpty() ? wxString::Format( _( "Review: Open (%s)." ), id )
                                : wxString::Format( _( "Review: Waiting for %s (%s)." ), names, id );
@@ -306,11 +306,11 @@ wxString MdwReviewStatusLine( const std::vector<kiapi::mdw::Review>& aReviews, c
 }
 
 
-wxString MdwEcoDetailsHtml( const kiapi::mdw::Eco& aEco, const kiapi::workspace::Schema& aSchema )
+wxString MdwEcoDetailsHtml( const kicad::mdw::Eco& aEco, const kicad::mdw::Schema& aSchema )
 {
     wxString affected;
 
-    for( const kiapi::workspace::ItemRef& item : aEco.affected_items() )
+    for( const kicad::mdw::ItemRef& item : aEco.affected_items() )
     {
         if( !item.path_hint().empty() )
             AccumulateDescription( affected, wxString::FromUTF8( item.path_hint() ) );
@@ -327,23 +327,23 @@ wxString MdwEcoDetailsHtml( const kiapi::mdw::Eco& aEco, const kiapi::workspace:
 }
 
 
-wxString MdwReviewDetailsHtml( const kiapi::mdw::Review& aReview )
+wxString MdwReviewDetailsHtml( const kicad::mdw::Review& aReview )
 {
     wxString html = wxS( "<h3>" ) + EscapeHTML( wxString::FromUTF8( aReview.display_id() ) ) + wxS( " " )
                     + EscapeHTML( wxString::FromUTF8( aReview.title() ) ) + wxS( "</h3><table>" );
 
     html << row( _( "State" ), aReview.state() ) << row( _( "Author" ), aReview.author() );
 
-    for( const kiapi::mdw::Reviewer& reviewer : aReview.reviewers() )
+    for( const kicad::mdw::Reviewer& reviewer : aReview.reviewers() )
     {
         wxString verdict;
 
         switch( reviewer.verdict() )
         {
-        case kiapi::mdw::RS_APPROVED: verdict = _( "Approved" ); break;
-        case kiapi::mdw::RS_CHANGES_REQUESTED: verdict = _( "Changes requested" ); break;
-        case kiapi::mdw::RS_REJECTED: verdict = _( "Rejected" ); break;
-        case kiapi::mdw::RS_CANCELLED: verdict = _( "Withdrawn" ); break;
+        case kicad::mdw::RS_APPROVED: verdict = _( "Approved" ); break;
+        case kicad::mdw::RS_CHANGES_REQUESTED: verdict = _( "Changes requested" ); break;
+        case kicad::mdw::RS_REJECTED: verdict = _( "Rejected" ); break;
+        case kicad::mdw::RS_CANCELLED: verdict = _( "Withdrawn" ); break;
         default: verdict = _( "Waiting" ); break;
         }
 

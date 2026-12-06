@@ -28,7 +28,7 @@
 #ifndef MDW_MEMBER_FACTS_H
 #define MDW_MEMBER_FACTS_H
 
-#include <api/mdw/backend_revisions.pb.h>
+#include <kicad/mdw/backend_revisions.pb.h>
 
 #include <string>
 #include <vector>
@@ -46,7 +46,7 @@ struct MDW_RELEASE_VIEW
 
 struct MDW_MEMBER_VERDICT
 {
-    std::vector<kiapi::mdw::PlacedPartStatus> statuses;
+    std::vector<kicad::mdw::PlacedPartStatus> statuses;
     int                                       matched = -1; ///< The index of the release the part matches, or -1
 };
 
@@ -58,13 +58,13 @@ inline MDW_MEMBER_VERDICT MdwWeighMember( const std::vector<MDW_RELEASE_VIEW>& a
 
     if( aReleases.empty() )
     {
-        verdict.statuses.push_back( kiapi::mdw::PPS_NEVER_RELEASED );
+        verdict.statuses.push_back( kicad::mdw::PPS_NEVER_RELEASED );
         return verdict;
     }
 
     if( aDigest.empty() )
     {
-        verdict.statuses.push_back( kiapi::mdw::PPS_UNKNOWN );
+        verdict.statuses.push_back( kicad::mdw::PPS_UNKNOWN );
         return verdict;
     }
 
@@ -79,26 +79,26 @@ inline MDW_MEMBER_VERDICT MdwWeighMember( const std::vector<MDW_RELEASE_VIEW>& a
 
     if( verdict.matched < 0 )
     {
-        verdict.statuses.push_back( kiapi::mdw::PPS_DIFFERS );
+        verdict.statuses.push_back( kicad::mdw::PPS_DIFFERS );
         return verdict;
     }
 
     const MDW_RELEASE_VIEW& matched = aReleases[verdict.matched];
 
     if( verdict.matched != static_cast<int>( aReleases.size() ) - 1 )
-        verdict.statuses.push_back( kiapi::mdw::PPS_OUTDATED );
+        verdict.statuses.push_back( kicad::mdw::PPS_OUTDATED );
 
     if( !matched.usable )
-        verdict.statuses.push_back( kiapi::mdw::PPS_NOT_USABLE );
+        verdict.statuses.push_back( kicad::mdw::PPS_NOT_USABLE );
 
     if( !matched.published )
-        verdict.statuses.push_back( kiapi::mdw::PPS_UNPUBLISHED );
+        verdict.statuses.push_back( kicad::mdw::PPS_UNPUBLISHED );
 
     if( matched.usable && !matched.forNewDesigns )
-        verdict.statuses.push_back( kiapi::mdw::PPS_NOT_FOR_NEW_DESIGNS );
+        verdict.statuses.push_back( kicad::mdw::PPS_NOT_FOR_NEW_DESIGNS );
 
     if( verdict.statuses.empty() )
-        verdict.statuses.push_back( kiapi::mdw::PPS_RELEASED );
+        verdict.statuses.push_back( kicad::mdw::PPS_RELEASED );
 
     return verdict;
 }

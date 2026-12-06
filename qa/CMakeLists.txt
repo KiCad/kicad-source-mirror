@@ -43,7 +43,9 @@ macro(setup_qa_env target_name)
       "PATH=path_list_prepend:${CMAKE_BINARY_DIR}/common/gal/"
       "PATH=path_list_prepend:${CMAKE_BINARY_DIR}/pcbnew/"
       "PATH=path_list_prepend:${CMAKE_BINARY_DIR}/eeschema/"
-      "PATH=path_list_prepend:${CMAKE_BINARY_DIR}/cvpcb/" )
+      "PATH=path_list_prepend:${CMAKE_BINARY_DIR}/cvpcb/"
+      # Last, so the original wins over the copy beside pcbnew
+      "PATH=path_list_prepend:$<TARGET_FILE_DIR:kimdwproto>" )
 
     set_tests_properties( ${target_name}
         PROPERTIES
@@ -55,7 +57,7 @@ macro(setup_qa_env target_name)
     # We now add another variable that holds the same paths as above but explicitly so that python tests
     # can configure python using its os.add_dll_directory() function. because python wont read from PATH anymore.
     set( KICAD_BUILD_PATHS
-    "KICAD_BUILD_PATHS=${CMAKE_BINARY_DIR}/kicad:${CMAKE_BINARY_DIR}/common:${CMAKE_BINARY_DIR}/api:${CMAKE_BINARY_DIR}/common/gal:${CMAKE_BINARY_DIR}/pcbnew:${CMAKE_BINARY_DIR}/eeschema:${CMAKE_BINARY_DIR}/cvpcb"
+    "KICAD_BUILD_PATHS=${CMAKE_BINARY_DIR}/kicad:${CMAKE_BINARY_DIR}/common:${CMAKE_BINARY_DIR}/api:$<TARGET_FILE_DIR:kimdwproto>:${CMAKE_BINARY_DIR}/common/gal:${CMAKE_BINARY_DIR}/pcbnew:${CMAKE_BINARY_DIR}/eeschema:${CMAKE_BINARY_DIR}/cvpcb"
     )
 
     # We also set KICAD_RUN_FROM_BUILD_DIR as its the only way all unit tests will run from the build directory

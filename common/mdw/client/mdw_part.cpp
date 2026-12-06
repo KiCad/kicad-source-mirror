@@ -27,11 +27,11 @@
 #include "mdw_call.h"
 #include "mdw_pending_changes.h"
 
-#include <api/mdw/backend_lifecycle.pb.h>
+#include <kicad/mdw/backend_lifecycle.pb.h>
 
 #include <utility>
 
-namespace mdw = kiapi::mdw;
+namespace mdw = kicad::mdw;
 
 namespace
 {
@@ -49,7 +49,7 @@ MDW_PART::MDW_PART( std::shared_ptr<MDW_SOURCE> aSource, const MDW_ITEM_REF& aIt
 }
 
 
-MDW_OP MDW_PART::Definition( MDW_DONE<kiapi::workspace::LifecycleDefinition> aDone )
+MDW_OP MDW_PART::Definition( MDW_DONE<kicad::mdw::LifecycleDefinition> aDone )
 {
     if( m_source && !MdwOwnItem( *m_source, m_item ) )
         return MdwForeignItem( m_source, std::move( aDone ) );
@@ -58,13 +58,13 @@ MDW_OP MDW_PART::Definition( MDW_DONE<kiapi::workspace::LifecycleDefinition> aDo
     request.set_item_id( MdwToUtf8( m_item.item_id ) );
 
     return MdwCall<mdw::GetLifecycleDefinitionRequest, mdw::GetLifecycleDefinitionReply,
-                   kiapi::workspace::LifecycleDefinition>(
+                   kicad::mdw::LifecycleDefinition>(
             m_source, MDW_CAPABILITY_GROUP::LIFECYCLE, request,
             []( const mdw::GetLifecycleDefinitionReply& aReply )
             {
-                kiapi::workspace::LifecycleDefinition definition = aReply.definition();
+                kicad::mdw::LifecycleDefinition definition = aReply.definition();
 
-                for( kiapi::workspace::CustomState& state : *definition.mutable_states() )
+                for( kicad::mdw::CustomState& state : *definition.mutable_states() )
                     MdwSanitize( state );
 
                 return definition;
@@ -74,7 +74,7 @@ MDW_OP MDW_PART::Definition( MDW_DONE<kiapi::workspace::LifecycleDefinition> aDo
 
 
 MDW_OP MDW_PART::Transitions( const wxString&                                              aRevisionId,
-                              MDW_DONE<std::vector<kiapi::workspace::LifecycleTransition>> aDone )
+                              MDW_DONE<std::vector<kicad::mdw::LifecycleTransition>> aDone )
 {
     if( m_source && !MdwOwnItem( *m_source, m_item ) )
         return MdwForeignItem( m_source, std::move( aDone ) );
@@ -84,14 +84,14 @@ MDW_OP MDW_PART::Transitions( const wxString&                                   
     request.set_revision_id( MdwToUtf8( aRevisionId ) );
 
     return MdwCall<mdw::GetAvailableTransitionsRequest, mdw::GetAvailableTransitionsReply,
-                   std::vector<kiapi::workspace::LifecycleTransition>>(
+                   std::vector<kicad::mdw::LifecycleTransition>>(
             m_source, MDW_CAPABILITY_GROUP::LIFECYCLE, request,
             []( const mdw::GetAvailableTransitionsReply& aReply )
             {
-                std::vector<kiapi::workspace::LifecycleTransition> transitions( aReply.transitions().begin(),
+                std::vector<kicad::mdw::LifecycleTransition> transitions( aReply.transitions().begin(),
                                                                                 aReply.transitions().end() );
 
-                for( kiapi::workspace::LifecycleTransition& transition : transitions )
+                for( kicad::mdw::LifecycleTransition& transition : transitions )
                     MdwSanitize( transition );
 
                 return transitions;

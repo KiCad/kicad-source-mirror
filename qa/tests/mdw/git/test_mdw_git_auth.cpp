@@ -33,8 +33,8 @@
 
 #include <mdw_runtime/mdw_backend_server.h>
 
-#include <api/mdw/backend_base.pb.h>
-#include <api/mdw/backend_locking.pb.h>
+#include <kicad/mdw/backend_base.pb.h>
+#include <kicad/mdw/backend_locking.pb.h>
 
 #include <git2.h>
 
@@ -90,7 +90,7 @@ BOOST_AUTO_TEST_CASE( BackendErrorHidesQuotedRemotes )
 {
     // A formatting escape inside the scheme hides the URL from a scrub that keeps the escape
     const MDW_RESULT result = MdwToResult(
-            MdwFail( kiapi::workspace::WE_PROTOCOL,
+            MdwFail( kicad::mdw::WE_PROTOCOL,
                      "journal cannot be opened for https:\x1b[0m//carol:hunter2@git.example.com/parts.git or "
                      "https://git.example/parts?private_token=qa-secret&ref=main" ) );
 
@@ -103,7 +103,7 @@ BOOST_AUTO_TEST_CASE( HelloWithoutARoleIsRefused )
 {
     SCOPED_DATA_DIR     dataDir;
     MDW_BACKEND_CONTEXT context;
-    context.role = kiapi::mdw::BR_UNKNOWN;
+    context.role = kicad::mdw::BR_UNKNOWN;
 
     MDW_BACKEND_SUPERVISOR supervisor( gitManifest(), context );
     BOOST_CHECK( supervisor.Launch( 8000 ).message.Contains( wxS( "names no role" ) ) );
@@ -117,11 +117,11 @@ BOOST_AUTO_TEST_CASE( HandshakeRefusesAnotherMajor )
     MDW_BACKEND_SERVER server;
     const std::string  url = sockets.Url( "control" );
 
-    server.RegisterHandler<kiapi::mdw::Hello, kiapi::mdw::HelloReply>(
-            []( const kiapi::mdw::Hello&, kiapi::mdw::HelloReply& aReply )
+    server.RegisterHandler<kicad::mdw::Hello, kicad::mdw::HelloReply>(
+            []( const kicad::mdw::Hello&, kicad::mdw::HelloReply& aReply )
             {
                 aReply.mutable_protocol_version()->set_major( MDW_PROTOCOL_VERSION_MAJOR + 1 );
-                aReply.mutable_capabilities()->add_groups( kiapi::workspace::CG_LOCKING );
+                aReply.mutable_capabilities()->add_groups( kicad::mdw::CG_LOCKING );
                 return MdwOk();
             } );
 
@@ -130,7 +130,7 @@ BOOST_AUTO_TEST_CASE( HandshakeRefusesAnotherMajor )
     MDW_BACKEND backend( url, wxEmptyString );
     BOOST_REQUIRE( backend.Start() );
 
-    MDW_RESULT result = backend.Handshake( kiapi::mdw::Hello(), 8000 );
+    MDW_RESULT result = backend.Handshake( kicad::mdw::Hello(), 8000 );
 
     BOOST_CHECK( result.error == MDW_ERROR_CODE::PROTOCOL );
     BOOST_CHECK( !backend.Has( MDW_CAPABILITY_GROUP::LOCKING ) );
@@ -190,10 +190,10 @@ BOOST_AUTO_TEST_CASE( ReplyWithoutTheTokenShowsNoneOfItsText )
     MDW_BACKEND_SERVER server;
     const std::string  url = sockets.Url( "control" );
 
-    server.RegisterHandler<kiapi::mdw::Hello, kiapi::mdw::HelloReply>(
-            []( const kiapi::mdw::Hello&, kiapi::mdw::HelloReply& )
+    server.RegisterHandler<kicad::mdw::Hello, kicad::mdw::HelloReply>(
+            []( const kicad::mdw::Hello&, kicad::mdw::HelloReply& )
             {
-                return MdwFail( kiapi::workspace::WE_PROTOCOL, "forged refusal" );
+                return MdwFail( kicad::mdw::WE_PROTOCOL, "forged refusal" );
             } );
 
     BOOST_REQUIRE( server.Start( url, 1 ) );
@@ -201,7 +201,7 @@ BOOST_AUTO_TEST_CASE( ReplyWithoutTheTokenShowsNoneOfItsText )
     MDW_BACKEND backend( url, wxS( "token" ) );
     BOOST_REQUIRE( backend.Start() );
 
-    MDW_RESULT result = backend.Handshake( kiapi::mdw::Hello(), 8000 );
+    MDW_RESULT result = backend.Handshake( kicad::mdw::Hello(), 8000 );
 
     BOOST_CHECK( result.error == MDW_ERROR_CODE::PROTOCOL );
     BOOST_CHECK( !result.message.Contains( wxS( "forged" ) ) );
@@ -215,11 +215,11 @@ BOOST_AUTO_TEST_CASE( UnlistedLocksAreKnownFromEvents )
     MDW_BACKEND_SERVER server;
     const std::string  url = sockets.Url( "control" );
 
-    server.RegisterHandler<kiapi::mdw::Hello, kiapi::mdw::HelloReply>(
-            []( const kiapi::mdw::Hello&, kiapi::mdw::HelloReply& aReply )
+    server.RegisterHandler<kicad::mdw::Hello, kicad::mdw::HelloReply>(
+            []( const kicad::mdw::Hello&, kicad::mdw::HelloReply& aReply )
             {
                 aReply.mutable_protocol_version()->set_major( MDW_PROTOCOL_VERSION_MAJOR );
-                aReply.mutable_capabilities()->add_groups( kiapi::workspace::CG_LOCKING );
+                aReply.mutable_capabilities()->add_groups( kicad::mdw::CG_LOCKING );
                 return MdwOk();
             } );
 
@@ -227,7 +227,7 @@ BOOST_AUTO_TEST_CASE( UnlistedLocksAreKnownFromEvents )
 
     auto backend = std::make_shared<MDW_BACKEND>( url, wxEmptyString );
     BOOST_REQUIRE( backend->Start() );
-    BOOST_REQUIRE( backend->Handshake( kiapi::mdw::Hello(), 8000 ).IsOk() );
+    BOOST_REQUIRE( backend->Handshake( kicad::mdw::Hello(), 8000 ).IsOk() );
 
     auto                  locks = std::make_shared<MDW_LOCK_TRACKER>();
     MDW_WORKSPACE_SERVICE service( backend, std::make_shared<MDW_EVENT_BUS>(), locks,
@@ -275,16 +275,16 @@ BOOST_AUTO_TEST_CASE( EndlessLockPagesEndTheRefresh )
     MDW_BACKEND_SERVER server;
     const std::string  url = sockets.Url( "control" );
 
-    server.RegisterHandler<kiapi::mdw::Hello, kiapi::mdw::HelloReply>(
-            []( const kiapi::mdw::Hello&, kiapi::mdw::HelloReply& aReply )
+    server.RegisterHandler<kicad::mdw::Hello, kicad::mdw::HelloReply>(
+            []( const kicad::mdw::Hello&, kicad::mdw::HelloReply& aReply )
             {
                 aReply.mutable_protocol_version()->set_major( MDW_PROTOCOL_VERSION_MAJOR );
-                aReply.mutable_capabilities()->add_groups( kiapi::workspace::CG_LOCKING );
+                aReply.mutable_capabilities()->add_groups( kicad::mdw::CG_LOCKING );
                 return MdwOk();
             } );
 
-    server.RegisterHandler<kiapi::mdw::ListLocksRequest, kiapi::mdw::ListLocksReply>(
-            [&]( const kiapi::mdw::ListLocksRequest&, kiapi::mdw::ListLocksReply& aReply )
+    server.RegisterHandler<kicad::mdw::ListLocksRequest, kicad::mdw::ListLocksReply>(
+            [&]( const kicad::mdw::ListLocksRequest&, kicad::mdw::ListLocksReply& aReply )
             {
                 const int page = ++calls;
 
@@ -299,7 +299,7 @@ BOOST_AUTO_TEST_CASE( EndlessLockPagesEndTheRefresh )
 
     auto backend = std::make_shared<MDW_BACKEND>( url, wxEmptyString );
     BOOST_REQUIRE( backend->Start() );
-    BOOST_REQUIRE( backend->Handshake( kiapi::mdw::Hello(), 8000 ).IsOk() );
+    BOOST_REQUIRE( backend->Handshake( kicad::mdw::Hello(), 8000 ).IsOk() );
 
     MDW_WORKSPACE_SERVICE service( backend, std::make_shared<MDW_EVENT_BUS>(), std::make_shared<MDW_LOCK_TRACKER>(),
                                    std::make_shared<MDW_DIRTY_TRACKER>(), wxS( "project" ), wxS( "carol" ) );
@@ -380,7 +380,7 @@ BOOST_AUTO_TEST_CASE( MissingLocalSourceIsNotSignedIn )
     MDW_BACKEND_CONTEXT library;
     library.workspaceId = wxS( "library" );
     library.locator = wxString::FromUTF8( ( dataDir.Path() / "missing" ).string() );
-    library.role = kiapi::mdw::BR_CONNECTION_TEST;
+    library.role = kicad::mdw::BR_CONNECTION_TEST;
 
     auto supervisor = std::make_unique<MDW_BACKEND_SUPERVISOR>( gitManifest(), library );
     BOOST_REQUIRE( supervisor->Launch( 8000 ).IsOk() );
@@ -416,8 +416,8 @@ BOOST_AUTO_TEST_CASE( StaleBackendStaysStopped )
     BOOST_REQUIRE( session.Status().phase == MDW_CONNECTION::BACKEND_STOPPED );
     BOOST_CHECK( MdwErrorText( session.Status().reason ).Contains( wxS( "too old" ) ) );
 
-    kiapi::mdw::AuthenticateRequest request;
-    kiapi::mdw::AuthenticateReply   reply;
+    kicad::mdw::AuthenticateRequest request;
+    kicad::mdw::AuthenticateReply   reply;
     BOOST_REQUIRE( session.Backend()->CallSync( request, reply, 8000 ).error == MDW_ERROR_CODE::NETWORK );
 
     BOOST_CHECK( session.Status().phase == MDW_CONNECTION::BACKEND_STOPPED );
@@ -451,11 +451,11 @@ BOOST_AUTO_TEST_CASE( LateFailureOfEarlierCallLeavesCheckOnline )
     // Shared, so a failed assertion below cannot leave the reply a destroyed promise to answer
     auto                         failed = std::make_shared<std::promise<MDW_ERROR_CODE>>();
     std::future<MDW_ERROR_CODE>  failure = failed->get_future();
-    kiapi::mdw::ListLocksRequest request;
+    kicad::mdw::ListLocksRequest request;
 
-    session.Backend()->Call<kiapi::mdw::ListLocksRequest, kiapi::mdw::ListLocksReply>(
+    session.Backend()->Call<kicad::mdw::ListLocksRequest, kicad::mdw::ListLocksReply>(
             request, 30000,
-            [failed]( const MDW_RESULT& aResult, const kiapi::mdw::ListLocksReply& )
+            [failed]( const MDW_RESULT& aResult, const kicad::mdw::ListLocksReply& )
             {
                 failed->set_value( aResult.error );
             } );
@@ -503,11 +503,11 @@ BOOST_AUTO_TEST_CASE( LateRefusalOfEarlierCallLeavesCheckOnline )
 
     auto                         refused = std::make_shared<std::promise<MDW_ERROR_CODE>>();
     std::future<MDW_ERROR_CODE>  refusalCode = refused->get_future();
-    kiapi::mdw::ListLocksRequest request;
+    kicad::mdw::ListLocksRequest request;
 
-    session.Backend()->Call<kiapi::mdw::ListLocksRequest, kiapi::mdw::ListLocksReply>(
+    session.Backend()->Call<kicad::mdw::ListLocksRequest, kicad::mdw::ListLocksReply>(
             request, 30000,
-            [refused]( const MDW_RESULT& aResult, const kiapi::mdw::ListLocksReply& )
+            [refused]( const MDW_RESULT& aResult, const kicad::mdw::ListLocksReply& )
             {
                 refused->set_value( aResult.error );
             } );
@@ -574,11 +574,11 @@ BOOST_AUTO_TEST_CASE( LateSuccessOfEarlierCheckLeavesRefusalShown )
 
     auto                         refused = std::make_shared<std::promise<MDW_ERROR_CODE>>();
     std::future<MDW_ERROR_CODE>  refusalCode = refused->get_future();
-    kiapi::mdw::ListLocksRequest request;
+    kicad::mdw::ListLocksRequest request;
 
-    session.Backend()->Call<kiapi::mdw::ListLocksRequest, kiapi::mdw::ListLocksReply>(
+    session.Backend()->Call<kicad::mdw::ListLocksRequest, kicad::mdw::ListLocksReply>(
             request, 30000,
-            [refused]( const MDW_RESULT& aResult, const kiapi::mdw::ListLocksReply& )
+            [refused]( const MDW_RESULT& aResult, const kicad::mdw::ListLocksReply& )
             {
                 refused->set_value( aResult.error );
             } );
@@ -644,11 +644,11 @@ BOOST_AUTO_TEST_CASE( FailureSentBeforeProbeLoginLeavesLoginOnline )
 
     auto                         failed = std::make_shared<std::promise<MDW_ERROR_CODE>>();
     std::future<MDW_ERROR_CODE>  failure = failed->get_future();
-    kiapi::mdw::ListLocksRequest request;
+    kicad::mdw::ListLocksRequest request;
 
-    session.Backend()->Call<kiapi::mdw::ListLocksRequest, kiapi::mdw::ListLocksReply>(
+    session.Backend()->Call<kicad::mdw::ListLocksRequest, kicad::mdw::ListLocksReply>(
             request, 30000,
-            [failed]( const MDW_RESULT& aResult, const kiapi::mdw::ListLocksReply& )
+            [failed]( const MDW_RESULT& aResult, const kicad::mdw::ListLocksReply& )
             {
                 failed->set_value( aResult.error );
             } );

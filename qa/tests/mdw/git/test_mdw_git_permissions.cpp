@@ -26,10 +26,10 @@
 #include <widgets/mdw_part_controller.h>
 #include <widgets/mdw_part_state.h>
 
-#include <api/mdw/backend_base.pb.h>
-#include <api/mdw/backend_lifecycle.pb.h>
-#include <api/mdw/backend_revisions.pb.h>
-#include <api/mdw/backend_shared_libs.pb.h>
+#include <kicad/mdw/backend_base.pb.h>
+#include <kicad/mdw/backend_lifecycle.pb.h>
+#include <kicad/mdw/backend_revisions.pb.h>
+#include <kicad/mdw/backend_shared_libs.pb.h>
 
 #include <algorithm>
 #include <filesystem>
@@ -38,8 +38,8 @@
 #include <string>
 
 namespace fs = std::filesystem;
-namespace mdw = kiapi::mdw;
-namespace ws = kiapi::workspace;
+namespace mdw = kicad::mdw;
+namespace ws = kicad::mdw;
 
 
 namespace

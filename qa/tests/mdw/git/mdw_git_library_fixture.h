@@ -22,11 +22,11 @@
 
 #include <boost/test/unit_test.hpp>
 
-#include <api/mdw/backend_base.pb.h>
-#include <api/mdw/backend_lifecycle.pb.h>
-#include <api/mdw/backend_locking.pb.h>
-#include <api/mdw/backend_revisions.pb.h>
-#include <api/mdw/backend_shared_libs.pb.h>
+#include <kicad/mdw/backend_base.pb.h>
+#include <kicad/mdw/backend_lifecycle.pb.h>
+#include <kicad/mdw/backend_locking.pb.h>
+#include <kicad/mdw/backend_revisions.pb.h>
+#include <kicad/mdw/backend_shared_libs.pb.h>
 
 #include <mdw/client/mdw_library_sources.h>
 #include <mdw/client/mdw_source.h>
@@ -244,7 +244,7 @@ private:
         library.projectPath = aLibrarian.sources->SessionKey( config );
         library.workspaceId = config.name;
         library.locator = config.locator;
-        library.role = kiapi::mdw::BR_LIBRARY_SOURCE;
+        library.role = kicad::mdw::BR_LIBRARY_SOURCE;
 
         auto supervisor = std::make_unique<MDW_BACKEND_SUPERVISOR>( manifest, library );
         BOOST_REQUIRE( supervisor->Launch( 8000 ).IsOk() );
@@ -291,9 +291,9 @@ inline void edit( const std::filesystem::path& aFile, const std::string& aFrom, 
 /// Release aId as the copy's file holds it, from aBase as the editor takes it from the listing
 inline MDW_RESULT release( MDW_BACKEND& aBackend, const std::filesystem::path& aFile, const std::string& aId,
                            const std::string& aBase, const std::string& aDigest,
-                           kiapi::mdw::ReleaseRevisionReply& aReply )
+                           kicad::mdw::ReleaseRevisionReply& aReply )
 {
-    kiapi::mdw::ReleaseRevisionRequest request;
+    kicad::mdw::ReleaseRevisionRequest request;
     request.set_item_id( aId );
     request.set_base_revision_id( aBase );
     request.set_local_path( aFile.string() );
@@ -307,18 +307,18 @@ inline MDW_RESULT release( MDW_BACKEND& aBackend, const std::filesystem::path& a
 inline MDW_RESULT release( MDW_BACKEND& aBackend, const std::filesystem::path& aFile, const std::string& aId,
                            const std::string& aDigest )
 {
-    kiapi::mdw::ReleaseRevisionReply reply;
+    kicad::mdw::ReleaseRevisionReply reply;
 
     return release( aBackend, aFile, aId, "", aDigest, reply );
 }
 
 
 /// Check in aId alone, unreleased, as the library check-in dialog does, and answer its row's error
-inline kiapi::workspace::WorkspaceError tryCheckIn( const MDW_GIT_LIBRARIAN& aLibrarian, const std::string& aId,
+inline kicad::mdw::WorkspaceError tryCheckIn( const MDW_GIT_LIBRARIAN& aLibrarian, const std::string& aId,
                                                     const std::string& aIdempotency )
 {
-    kiapi::mdw::CheckInSharedLibraryRequest request;
-    kiapi::mdw::CheckInSharedLibraryReply   reply;
+    kicad::mdw::CheckInSharedLibraryRequest request;
+    kicad::mdw::CheckInSharedLibraryReply   reply;
     request.set_local_root( aLibrarian.Copy().string() );
     request.add_item_ids( aId );
     request.set_comment( "Check in " + aId );
@@ -336,8 +336,8 @@ inline kiapi::workspace::WorkspaceError tryCheckIn( const MDW_GIT_LIBRARIAN& aLi
 /// Claim aId, as revising a released member does before it is checked in again
 inline void claim( const MDW_GIT_LIBRARIAN& aLibrarian, const std::string& aId )
 {
-    kiapi::mdw::CheckoutRequest checkout;
-    kiapi::mdw::CheckoutReply   reply;
+    kicad::mdw::CheckoutRequest checkout;
+    kicad::mdw::CheckoutReply   reply;
     checkout.set_item_id( aId );
     checkout.set_lock( true );
     checkout.set_idempotency_id( "claim-" + aId );

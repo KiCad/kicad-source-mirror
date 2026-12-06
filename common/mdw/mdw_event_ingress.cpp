@@ -27,12 +27,12 @@
 #include <kinng.h>
 #include <mdw_runtime/mdw_backend_server.h>
 
-#include <api/mdw/mdw_envelope.pb.h>
-#include <api/workspace/workspace_types.pb.h>
+#include <kicad/mdw/mdw_envelope.pb.h>
+#include <kicad/mdw/types.pb.h>
 
 #include <wx/datetime.h>
 
-std::optional<MDW_EVENT> MdwEventFromWire( const kiapi::workspace::EventEnvelope& aEnvelope )
+std::optional<MDW_EVENT> MdwEventFromWire( const kicad::mdw::EventEnvelope& aEnvelope )
 {
     MDW_EVENT event;
     event.type = MdwFromProto( aEnvelope.type() );
@@ -111,7 +111,7 @@ void MDW_EVENT_INGRESS::Stop()
 
 void MDW_EVENT_INGRESS::onMessage( std::string* aMessage )
 {
-    kiapi::mdw::PublishEvent publish;
+    kicad::mdw::PublishEvent publish;
 
     // An empty reply never confirms delivery and never hands the token to a sender that lacks it
     if( !aMessage || !publish.ParseFromString( *aMessage ) || publish.channel_token() != m_channelToken )
@@ -124,7 +124,7 @@ void MDW_EVENT_INGRESS::onMessage( std::string* aMessage )
 
     // Acknowledged first, so a subscriber that throws or blocks cannot make the backend resend an accepted event
     // An unreadable event is acknowledged too, or the backend would resend it forever
-    kiapi::mdw::PublishEventAck ack;
+    kicad::mdw::PublishEventAck ack;
     ack.set_channel_token( m_channelToken );
     ack.set_seq( publish.event().seq() );
     m_server->Reply( ack.SerializeAsString() );

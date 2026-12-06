@@ -181,10 +181,10 @@ std::vector<WORKSPACE_ACTION> WorkspaceItemActions( const WORKSPACE_ACTION_FACTS
     }
     else if( !aFacts.transitions.empty() )
     {
-        using kiapi::workspace::PS_DENIED;
+        using kicad::mdw::PS_DENIED;
 
         auto open = std::ranges::find_if( aFacts.transitions,
-                                          []( const kiapi::workspace::LifecycleTransition& aTransition )
+                                          []( const kicad::mdw::LifecycleTransition& aTransition )
                                           {
                                               return aTransition.permission().state() != PS_DENIED;
                                           } );

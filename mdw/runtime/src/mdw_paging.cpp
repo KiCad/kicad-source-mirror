@@ -23,10 +23,10 @@
 #include <algorithm>
 #include <cstdlib>
 
-namespace ws = kiapi::workspace;
+namespace ws = kicad::mdw;
 
 
-ws::WorkspaceError MdwPageRange( const kiapi::mdw::PageRequest& aPage, std::size_t aCount, const std::string& aSnapshot,
+ws::WorkspaceError MdwPageRange( const kicad::mdw::PageRequest& aPage, std::size_t aCount, const std::string& aSnapshot,
                                  std::size_t& aBegin, std::size_t& aEnd, std::string& aNextToken )
 {
     const std::size_t  size = aPage.page_size() ? aPage.page_size() : 500;

@@ -28,14 +28,14 @@
 #include "mdw_call.h"
 #include "mdw_pending_changes.h"
 
-#include <api/mdw/backend_revisions.pb.h>
+#include <kicad/mdw/backend_revisions.pb.h>
 #include <kiid.h>
 
 #include <algorithm>
 #include <utility>
 
-namespace mdw = kiapi::mdw;
-namespace ws = kiapi::workspace;
+namespace mdw = kicad::mdw;
+namespace ws = kicad::mdw;
 
 
 namespace
@@ -142,7 +142,7 @@ bool showsNothing( wxUniChar aChar )
 } // namespace
 
 
-bool MdwReadBaselineVerdict( const kiapi::mdw::CheckBaselineReply& aReply, size_t aCount,
+bool MdwReadBaselineVerdict( const kicad::mdw::CheckBaselineReply& aReply, size_t aCount,
                              MDW_BASELINE_VERDICT& aVerdict )
 {
     if( !oneEach( aReply.parts(), aCount ) )

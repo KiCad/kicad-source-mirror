@@ -45,7 +45,7 @@
 namespace
 {
 
-MDW_PART_FACTS factsOf( kiapi::mdw::PlacedPartStatus aStatus, const wxString& aWhy )
+MDW_PART_FACTS factsOf( kicad::mdw::PlacedPartStatus aStatus, const wxString& aWhy )
 {
     MDW_PART_FACTS facts;
     facts.statuses.push_back( aStatus );
@@ -306,11 +306,11 @@ MDW_OP MdwCheckDesign( const std::shared_ptr<MDW_SOURCE>& aProject, const MDW_IT
                 why = wxString::Format( _( "'%s' never released this part" ), teamSource );
             }
 
-            part.owner_facts = factsOf( kiapi::mdw::PPS_UNVERIFIED, why );
+            part.owner_facts = factsOf( kicad::mdw::PPS_UNVERIFIED, why );
         }
         else if( part.item.item_id.IsEmpty() )
         {
-            part.owner_facts = factsOf( kiapi::mdw::PPS_UNKNOWN, _( "Not from a team library" ) );
+            part.owner_facts = factsOf( kicad::mdw::PPS_UNKNOWN, _( "Not from a team library" ) );
         }
         else if( part.item.source != projectLocator )
         {
@@ -335,16 +335,16 @@ MDW_OP MdwCheckDesign( const std::shared_ptr<MDW_SOURCE>& aProject, const MDW_IT
         // A member nobody could vouch for blocks, since it may never have been released
         if( !owner )
         {
-            facts = factsOf( kiapi::mdw::PPS_UNVERIFIED,
+            facts = factsOf( kicad::mdw::PPS_UNVERIFIED,
                              wxString::Format( _( "%s is not set up on this computer" ), locator ) );
         }
         else if( owner->Info().backend.backend_id.IsEmpty() )
         {
-            facts = factsOf( kiapi::mdw::PPS_UNVERIFIED, wxString::Format( _( "%s is not connected" ), locator ) );
+            facts = factsOf( kicad::mdw::PPS_UNVERIFIED, wxString::Format( _( "%s is not connected" ), locator ) );
         }
         else if( !owner->Has( MDW_CAPABILITY_GROUP::REVISIONS ) )
         {
-            facts = factsOf( kiapi::mdw::PPS_UNKNOWN,
+            facts = factsOf( kicad::mdw::PPS_UNKNOWN,
                              wxString::Format( _( "%s does not track releases" ), sourceName( owner, locator ) ) );
         }
 
@@ -387,7 +387,7 @@ MDW_OP MdwCheckDesign( const std::shared_ptr<MDW_SOURCE>& aProject, const MDW_IT
                         {
                             wxString why = MdwErrorText( aResult );
                             part.owner_facts =
-                                    factsOf( kiapi::mdw::PPS_UNVERIFIED,
+                                    factsOf( kicad::mdw::PPS_UNVERIFIED,
                                              wxString::Format( _( "%s could not be checked: %s" ), name, why ) );
                         }
                     }
@@ -409,36 +409,36 @@ wxString MdwPlacedStatusText( const MDW_PART_FACTS& aFacts )
     // Scrubbed only for display, since the stored message travels on to the project's backend
     const wxString message = aFacts.message.IsEmpty() ? _( "Not checked" ) : MdwScrubBackendText( aFacts.message );
 
-    for( kiapi::mdw::PlacedPartStatus status : aFacts.statuses )
+    for( kicad::mdw::PlacedPartStatus status : aFacts.statuses )
     {
         switch( status )
         {
-        case kiapi::mdw::PPS_UNKNOWN:
-        case kiapi::mdw::PPS_UNVERIFIED:
+        case kicad::mdw::PPS_UNKNOWN:
+        case kicad::mdw::PPS_UNVERIFIED:
         default: parts.Add( message ); break;
 
-        case kiapi::mdw::PPS_RELEASED: parts.Add( wxString::Format( _( "Released, revision %s" ), matched ) ); break;
+        case kicad::mdw::PPS_RELEASED: parts.Add( wxString::Format( _( "Released, revision %s" ), matched ) ); break;
 
-        case kiapi::mdw::PPS_NEVER_RELEASED: parts.Add( _( "Never released" ) ); break;
+        case kicad::mdw::PPS_NEVER_RELEASED: parts.Add( _( "Never released" ) ); break;
 
-        case kiapi::mdw::PPS_DIFFERS:
+        case kicad::mdw::PPS_DIFFERS:
             parts.Add( latest.IsEmpty() ? _( "Differs from every release" )
                                         : wxString::Format( _( "Differs from revision %s" ), latest ) );
             break;
 
-        case kiapi::mdw::PPS_OUTDATED:
+        case kicad::mdw::PPS_OUTDATED:
             parts.Add( wxString::Format( _( "Revision %s, newer revision %s exists" ), matched, latest ) );
             break;
 
-        case kiapi::mdw::PPS_NOT_USABLE:
+        case kicad::mdw::PPS_NOT_USABLE:
             parts.Add( wxString::Format( _( "Revision %s may not be used in designs" ), matched ) );
             break;
 
-        case kiapi::mdw::PPS_UNPUBLISHED:
+        case kicad::mdw::PPS_UNPUBLISHED:
             parts.Add( wxString::Format( _( "Revision %s not published yet" ), matched ) );
             break;
 
-        case kiapi::mdw::PPS_NOT_FOR_NEW_DESIGNS:
+        case kicad::mdw::PPS_NOT_FOR_NEW_DESIGNS:
             parts.Add( wxString::Format( _( "Revision %s is not for new designs" ), matched ) );
             break;
         }
@@ -456,9 +456,9 @@ wxString MdwPlacedStatusText( const MDW_PART_FACTS& aFacts )
 }
 
 
-bool MdwReviewIsOf( const kiapi::mdw::Review& aReview, const MDW_ITEM_REF& aItem )
+bool MdwReviewIsOf( const kicad::mdw::Review& aReview, const MDW_ITEM_REF& aItem )
 {
-    const kiapi::workspace::ItemRef& item = aReview.item();
+    const kicad::mdw::ItemRef& item = aReview.item();
 
     // An empty source is the answering source's own item
     return !item.item_id().empty() && item.item_id() == aItem.item_id.utf8_string()
@@ -466,12 +466,12 @@ bool MdwReviewIsOf( const kiapi::mdw::Review& aReview, const MDW_ITEM_REF& aItem
 }
 
 
-std::vector<kiapi::mdw::Review> MdwReviewsOf( const kiapi::mdw::ListReviewsReply& aList, const MDW_ITEM_REF& aItem )
+std::vector<kicad::mdw::Review> MdwReviewsOf( const kicad::mdw::ListReviewsReply& aList, const MDW_ITEM_REF& aItem )
 {
-    std::vector<kiapi::mdw::Review> reviews;
+    std::vector<kicad::mdw::Review> reviews;
 
     std::copy_if( aList.reviews().begin(), aList.reviews().end(), std::back_inserter( reviews ),
-                  [&]( const kiapi::mdw::Review& aReview )
+                  [&]( const kicad::mdw::Review& aReview )
                   {
                       return MdwReviewIsOf( aReview, aItem );
                   } );
@@ -480,7 +480,7 @@ std::vector<kiapi::mdw::Review> MdwReviewsOf( const kiapi::mdw::ListReviewsReply
 }
 
 
-MDW_REVIEW_GATE MdwReviewGate( const kiapi::mdw::ListReviewsReply& aList, const MDW_ITEM_REF& aItem,
+MDW_REVIEW_GATE MdwReviewGate( const kicad::mdw::ListReviewsReply& aList, const MDW_ITEM_REF& aItem,
                                const wxString& aRevisionId )
 {
     MDW_REVIEW_GATE gate;
@@ -488,9 +488,9 @@ MDW_REVIEW_GATE MdwReviewGate( const kiapi::mdw::ListReviewsReply& aList, const 
     // An unstated revision on either side never proves approval of the one being released
     gate.approved = !aRevisionId.IsEmpty()
                     && std::any_of( aList.reviews().begin(), aList.reviews().end(),
-                                    [&]( const kiapi::mdw::Review& aReview )
+                                    [&]( const kicad::mdw::Review& aReview )
                                     {
-                                        return aReview.state_category() == kiapi::mdw::RS_APPROVED
+                                        return aReview.state_category() == kicad::mdw::RS_APPROVED
                                                && aReview.revision_id() == aRevisionId.utf8_string()
                                                && MdwReviewIsOf( aReview, aItem );
                                     } );
@@ -509,7 +509,7 @@ bool sameItem( const MDW_ITEM_REF& aA, const MDW_ITEM_REF& aB )
 }
 
 
-bool sameItem( const kiapi::workspace::ItemRef& aA, const MDW_ITEM_REF& aB )
+bool sameItem( const kicad::mdw::ItemRef& aA, const MDW_ITEM_REF& aB )
 {
     return !aA.item_id().empty() && aA.item_id() == aB.item_id.utf8_string() && aA.source() == aB.source.utf8_string();
 }
@@ -529,21 +529,21 @@ struct ECO_RUN : OP_FAN, std::enable_shared_from_this<ECO_RUN>
     // Each source pages on its own, so a failing one leaves the others' answers standing
     void Ask( const std::shared_ptr<MDW_SOURCE>& aSource )
     {
-        Keep( MdwReadAllPages<kiapi::mdw::Eco>(
-                [aSource, ecoItems = items]( const MDW_PAGE& aPage, MDW_DONE<MDW_PAGED<kiapi::mdw::Eco>> aDone )
+        Keep( MdwReadAllPages<kicad::mdw::Eco>(
+                [aSource, ecoItems = items]( const MDW_PAGE& aPage, MDW_DONE<MDW_PAGED<kicad::mdw::Eco>> aDone )
                 {
                     return aSource->Ecos().List( ecoItems, false, aPage, std::move( aDone ) );
                 },
                 200,
                 [self = shared_from_this(), aSource]( const MDW_RESULT&                 aResult,
-                                                      const MDW_PAGED<kiapi::mdw::Eco>& aRead )
+                                                      const MDW_PAGED<kicad::mdw::Eco>& aRead )
                 {
                     self->Answered( aSource, aResult, aRead );
                 } ) );
     }
 
     void Answered( const std::shared_ptr<MDW_SOURCE>& aSource, const MDW_RESULT& aResult,
-                   const MDW_PAGED<kiapi::mdw::Eco>& aPage )
+                   const MDW_PAGED<kicad::mdw::Eco>& aPage )
     {
         const MDW_SOURCE_INFO info = aSource->Info();
 
@@ -557,7 +557,7 @@ struct ECO_RUN : OP_FAN, std::enable_shared_from_this<ECO_RUN>
         }
         else
         {
-            for( const kiapi::mdw::Eco& eco : aPage.rows )
+            for( const kicad::mdw::Eco& eco : aPage.rows )
                 add( info.locator, eco );
         }
 
@@ -565,7 +565,7 @@ struct ECO_RUN : OP_FAN, std::enable_shared_from_this<ECO_RUN>
             Finish();
     }
 
-    void add( const wxString& aSource, const kiapi::mdw::Eco& aEco )
+    void add( const wxString& aSource, const kicad::mdw::Eco& aEco )
     {
         for( const MDW_SOURCED_ECO& known : result.ecos )
         {
@@ -576,7 +576,7 @@ struct ECO_RUN : OP_FAN, std::enable_shared_from_this<ECO_RUN>
         const size_t index = result.ecos.size();
         bool         design = false;
 
-        for( const kiapi::workspace::ItemRef& affected : aEco.affected_items() )
+        for( const kicad::mdw::ItemRef& affected : aEco.affected_items() )
         {
             design |= sameItem( affected, projectRef );
 
@@ -620,14 +620,14 @@ struct REVIEW_RUN : OP_FAN, std::enable_shared_from_this<REVIEW_RUN>
     {
         auto approvalRequired = std::make_shared<bool>( false );
 
-        Keep( MdwReadAllPages<kiapi::mdw::Review>(
+        Keep( MdwReadAllPages<kicad::mdw::Review>(
                 [src = source, ref = item, aRevisionId,
-                 approvalRequired]( const MDW_PAGE& aPage, MDW_DONE<MDW_PAGED<kiapi::mdw::Review>> aPageDone )
+                 approvalRequired]( const MDW_PAGE& aPage, MDW_DONE<MDW_PAGED<kicad::mdw::Review>> aPageDone )
                 {
                     return src->Reviews().List(
                             ref, aRevisionId, aPage,
                             [approvalRequired, aPageDone = std::move( aPageDone )](
-                                    const MDW_RESULT& aResult, const kiapi::mdw::ListReviewsReply& aList )
+                                    const MDW_RESULT& aResult, const kicad::mdw::ListReviewsReply& aList )
                             {
                                 *approvalRequired |= aList.approval_required();
                                 aPageDone( aResult, { { aList.reviews().begin(), aList.reviews().end() },
@@ -637,14 +637,14 @@ struct REVIEW_RUN : OP_FAN, std::enable_shared_from_this<REVIEW_RUN>
                 },
                 50,
                 [self = shared_from_this(), approvalRequired]( const MDW_RESULT&                    aResult,
-                                                               const MDW_PAGED<kiapi::mdw::Review>& aRead )
+                                                               const MDW_PAGED<kicad::mdw::Review>& aRead )
                 {
                     self->Answered( aResult, aRead, *approvalRequired );
                 },
                 cap ) );
     }
 
-    void Answered( const MDW_RESULT& aResult, const MDW_PAGED<kiapi::mdw::Review>& aRead, bool aApprovalRequired )
+    void Answered( const MDW_RESULT& aResult, const MDW_PAGED<kicad::mdw::Review>& aRead, bool aApprovalRequired )
     {
         // A backend that cannot attribute reviews to revisions refuses the filter
         if( aResult.error == MDW_ERROR_CODE::NOT_SUPPORTED && !revisionId.IsEmpty() && !unattributed )
@@ -738,13 +738,13 @@ MDW_OP MdwReadReviews( const std::shared_ptr<MDW_SOURCE>& aSource, const MDW_ITE
 
 
 MDW_OP MdwListDesignReviews( const std::shared_ptr<MDW_SOURCE>& aSource, const MDW_ITEM_REF& aItem,
-                             MDW_DONE<kiapi::mdw::ListReviewsReply> aDone )
+                             MDW_DONE<kicad::mdw::ListReviewsReply> aDone )
 {
     // No revision filter, so an approval of another revision still reaches the status line
     return MdwReadReviews( aSource, aItem, wxEmptyString,
                            [aDone = std::move( aDone )]( const MDW_RESULT& aResult, const MDW_REVIEW_READ& aRead )
                            {
-                               kiapi::mdw::ListReviewsReply list;
+                               kicad::mdw::ListReviewsReply list;
 
                                if( aResult.IsOk() )
                                {

@@ -28,7 +28,7 @@
 #ifndef MDW_POLLER_H
 #define MDW_POLLER_H
 
-#include <api/workspace/workspace_types.pb.h>
+#include <kicad/mdw/types.pb.h>
 
 #include <atomic>
 #include <chrono>
@@ -49,7 +49,7 @@ enum class MDW_POLL
 
 
 /// The MDW_POLL a pass that ended in aError reports. A busy or cancelled pass says nothing of the server
-MDW_POLL MdwPollOutcome( const kiapi::workspace::WorkspaceError& aError );
+MDW_POLL MdwPollOutcome( const kicad::mdw::WorkspaceError& aError );
 
 
 /// aDefault, or the interval in milliseconds that KICAD_MDW_POLL_INTERVAL_MS sets for every backend's poller

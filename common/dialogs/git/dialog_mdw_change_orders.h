@@ -82,14 +82,14 @@ private:
     std::shared_ptr<MDW_SOURCE> m_source;
     MDW_CHANGE_ORDERS_SUBJECT   m_subject;
 
-    std::vector<kiapi::mdw::Eco>    m_ecos; ///< Every row read so far, open and closed
+    std::vector<kicad::mdw::Eco>    m_ecos; ///< Every row read so far, open and closed
     bool                            m_ecosPartial = false; ///< The page limit stopped the read
-    std::vector<kiapi::mdw::Eco>    m_shownEcos;
-    std::vector<kiapi::mdw::Review> m_reviews;
+    std::vector<kicad::mdw::Eco>    m_shownEcos;
+    std::vector<kicad::mdw::Review> m_reviews;
     bool                         m_approvalRequired = false;
     bool                         m_reviewsPartial = false;
 
-    std::optional<kiapi::workspace::Schema> m_ecoSchema;
+    std::optional<kicad::mdw::Schema> m_ecoSchema;
 
     MDW_OP m_ecoOp;
     MDW_OP m_reviewOp;

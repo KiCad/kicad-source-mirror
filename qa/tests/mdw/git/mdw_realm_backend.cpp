@@ -25,8 +25,8 @@
 #include <mdw_runtime/mdw_backend_server.h>
 #include <mdw_runtime/mdw_paths.h>
 
-#include <api/mdw/backend_base.pb.h>
-#include <api/mdw/backend_locking.pb.h>
+#include <kicad/mdw/backend_base.pb.h>
+#include <kicad/mdw/backend_locking.pb.h>
 
 #include <atomic>
 #include <chrono>
@@ -71,7 +71,7 @@ int main( int argc, char** argv )
     }
 
     descriptor.info.set_backend_id( "org.kicad.mdw.qa.realm" );
-    descriptor.idempotency_scope = []( const kiapi::mdw::Hello& )
+    descriptor.idempotency_scope = []( const kicad::mdw::Hello& )
     {
         return std::string( "qa" );
     };
@@ -80,9 +80,9 @@ int main( int argc, char** argv )
 
     if( !stale )
     {
-        descriptor.auth = []( const kiapi::mdw::Hello& ) -> std::optional<kiapi::workspace::AuthChallenge>
+        descriptor.auth = []( const kicad::mdw::Hello& ) -> std::optional<kicad::mdw::AuthChallenge>
         {
-            kiapi::workspace::AuthChallenge challenge;
+            kicad::mdw::AuthChallenge challenge;
             const char*                     realm = std::getenv( "QA_MDW_REALM" );
 
             challenge.set_realm( realm ? realm : "" );
@@ -90,9 +90,9 @@ int main( int argc, char** argv )
             // A name of its own, so the client finds the key field by its kind
             if( std::getenv( "QA_MDW_KEY_FILE" ) )
             {
-                kiapi::workspace::AuthField* key = challenge.add_fields();
+                kicad::mdw::AuthField* key = challenge.add_fields();
                 key->set_field_id( "identity_file" );
-                key->set_kind( kiapi::workspace::AFK_KEY_FILE );
+                key->set_kind( kicad::mdw::AFK_KEY_FILE );
             }
 
             return challenge;
@@ -110,8 +110,8 @@ int main( int argc, char** argv )
     // A list sent during the second check fails once that check's login is sent, so the login answers after it
     if( raceFile )
     {
-        server.RegisterHandler<kiapi::mdw::ListLocksRequest, kiapi::mdw::ListLocksReply>(
-                [&]( const kiapi::mdw::ListLocksRequest&, kiapi::mdw::ListLocksReply& )
+        server.RegisterHandler<kicad::mdw::ListLocksRequest, kicad::mdw::ListLocksReply>(
+                [&]( const kicad::mdw::ListLocksRequest&, kicad::mdw::ListLocksReply& )
                 {
                     std::unique_lock<std::mutex> lock( lateMutex );
                     listing = true;
@@ -123,15 +123,15 @@ int main( int argc, char** argv )
                                               return authenticating;
                                           } );
 
-                    return MdwFail( kiapi::workspace::WE_NETWORK, "Server unreachable" );
+                    return MdwFail( kicad::mdw::WE_NETWORK, "Server unreachable" );
                 } );
     }
 
     // The file tells a test the list is waiting, so the next check is the one it fails during
     if( const char* lateFile = std::getenv( "QA_MDW_LATE_FAILURE" ) )
     {
-        server.RegisterHandler<kiapi::mdw::ListLocksRequest, kiapi::mdw::ListLocksReply>(
-                [&, lateFile]( const kiapi::mdw::ListLocksRequest&, kiapi::mdw::ListLocksReply& )
+        server.RegisterHandler<kicad::mdw::ListLocksRequest, kicad::mdw::ListLocksReply>(
+                [&, lateFile]( const kicad::mdw::ListLocksRequest&, kicad::mdw::ListLocksReply& )
                 {
                     // Asks for a sign-in once the test creates the release file
                     if( const char* release = std::getenv( "QA_MDW_LATE_REFUSAL" ) )
@@ -143,7 +143,7 @@ int main( int argc, char** argv )
                         while( !std::ifstream( release ) && std::chrono::steady_clock::now() < until )
                             std::this_thread::sleep_for( std::chrono::milliseconds( 10 ) );
 
-                        return MdwFail( kiapi::workspace::WE_NOT_AUTHENTICATED, "Sign in" );
+                        return MdwFail( kicad::mdw::WE_NOT_AUTHENTICATED, "Sign in" );
                     }
 
                     std::unique_lock<std::mutex> lock( lateMutex );
@@ -156,12 +156,12 @@ int main( int argc, char** argv )
                                               return checking;
                                           } );
 
-                    return MdwFail( kiapi::workspace::WE_NETWORK, "Server unreachable" );
+                    return MdwFail( kicad::mdw::WE_NETWORK, "Server unreachable" );
                 } );
     }
 
-    server.RegisterHandler<kiapi::mdw::CheckConnectionRequest, kiapi::mdw::CheckConnectionReply>(
-            [&]( const kiapi::mdw::CheckConnectionRequest&, kiapi::mdw::CheckConnectionReply& aReply )
+    server.RegisterHandler<kicad::mdw::CheckConnectionRequest, kicad::mdw::CheckConnectionReply>(
+            [&]( const kicad::mdw::CheckConnectionRequest&, kicad::mdw::CheckConnectionReply& aReply )
             {
                 {
                     std::unique_lock<std::mutex> lock( lateMutex );
@@ -183,7 +183,7 @@ int main( int argc, char** argv )
 
                 // An old runtime answered NOT_SUPPORTED for a handler it lacked
                 if( stale )
-                    return MdwFail( kiapi::workspace::WE_NOT_SUPPORTED, "Not supported" );
+                    return MdwFail( kicad::mdw::WE_NOT_SUPPORTED, "Not supported" );
 
                 // A signed-in check holds its answer from writing the file until the test deletes it
                 if( const char* holdFile = std::getenv( "QA_MDW_CHECK_HOLD" ); holdFile && signedIn )
@@ -204,18 +204,18 @@ int main( int argc, char** argv )
                 }
 
                 if( !signedIn )
-                    return MdwFail( kiapi::workspace::WE_NOT_AUTHENTICATED, "Sign in" );
+                    return MdwFail( kicad::mdw::WE_NOT_AUTHENTICATED, "Sign in" );
 
                 aReply.mutable_account()->set_user_id( "carol" );
                 return MdwOk();
             } );
 
-    server.RegisterHandler<kiapi::mdw::AuthenticateRequest, kiapi::mdw::AuthenticateReply>(
-            [&]( const kiapi::mdw::AuthenticateRequest& aRequest, kiapi::mdw::AuthenticateReply& aReply )
+    server.RegisterHandler<kicad::mdw::AuthenticateRequest, kicad::mdw::AuthenticateReply>(
+            [&]( const kicad::mdw::AuthenticateRequest& aRequest, kicad::mdw::AuthenticateReply& aReply )
             {
                 // Any other call fails as an unreachable server would
                 if( stale )
-                    return MdwFail( kiapi::workspace::WE_NETWORK, "Server unreachable" );
+                    return MdwFail( kicad::mdw::WE_NETWORK, "Server unreachable" );
 
                 if( raceFile )
                 {
@@ -246,8 +246,8 @@ int main( int argc, char** argv )
             } );
 
     // Names the base it was sent as the new revision's label, so a test sees what the client sent
-    server.RegisterHandler<kiapi::mdw::CheckinRequest, kiapi::mdw::CheckinReply>(
-            []( const kiapi::mdw::CheckinRequest& aRequest, kiapi::mdw::CheckinReply& aReply )
+    server.RegisterHandler<kicad::mdw::CheckinRequest, kicad::mdw::CheckinReply>(
+            []( const kicad::mdw::CheckinRequest& aRequest, kicad::mdw::CheckinReply& aReply )
             {
                 aReply.mutable_revision()->set_revision_id( "7002" );
                 aReply.mutable_revision()->set_label( aRequest.base_revision_id() );
@@ -255,8 +255,8 @@ int main( int argc, char** argv )
             } );
 
     // Writes where it was asked and says nothing about it, as a backend without a working copy does
-    server.RegisterHandler<kiapi::mdw::CheckoutRequest, kiapi::mdw::CheckoutReply>(
-            []( const kiapi::mdw::CheckoutRequest& aRequest, kiapi::mdw::CheckoutReply& aReply )
+    server.RegisterHandler<kicad::mdw::CheckoutRequest, kicad::mdw::CheckoutReply>(
+            []( const kicad::mdw::CheckoutRequest& aRequest, kicad::mdw::CheckoutReply& aReply )
             {
                 aReply.mutable_item()->set_item_id( aRequest.item_id() );
                 return MdwOk();

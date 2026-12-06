@@ -32,13 +32,13 @@
 #include <mdw/client/mdw_search.h>
 #include "mdw_call.h"
 
-#include <api/mdw/backend_locking.pb.h>
-#include <api/mdw/backend_permissions.pb.h>
-#include <api/mdw/backend_revisions.pb.h>
+#include <kicad/mdw/backend_locking.pb.h>
+#include <kicad/mdw/backend_permissions.pb.h>
+#include <kicad/mdw/backend_revisions.pb.h>
 
 #include <utility>
 
-namespace mdw = kiapi::mdw;
+namespace mdw = kicad::mdw;
 
 
 MDW_SOURCE::MDW_SOURCE( std::weak_ptr<MDW_SESSION> aSession ) :
@@ -638,7 +638,7 @@ MDW_OP MDW_SOURCE::Download( const MDW_ITEM_REF& aItem, const wxString& aRevisio
 
 
 MDW_OP MDW_SOURCE::Permissions( const MDW_ITEM_REF& aItem, const wxString& aRevisionId,
-                                MDW_DONE<std::vector<kiapi::workspace::Permission>> aDone )
+                                MDW_DONE<std::vector<kicad::mdw::Permission>> aDone )
 {
     std::optional<std::string> id = MdwWireId( *this, aItem );
 
@@ -649,14 +649,14 @@ MDW_OP MDW_SOURCE::Permissions( const MDW_ITEM_REF& aItem, const wxString& aRevi
     request.set_item_id( *id );
     request.set_revision_id( MdwToUtf8( aRevisionId ) );
 
-    return MdwCall<mdw::GetPermissionsRequest, mdw::GetPermissionsReply, std::vector<kiapi::workspace::Permission>>(
+    return MdwCall<mdw::GetPermissionsRequest, mdw::GetPermissionsReply, std::vector<kicad::mdw::Permission>>(
             shared_from_this(), MDW_CAPABILITY_GROUP::PERMISSIONS, request,
             []( const mdw::GetPermissionsReply& aReply )
             {
-                std::vector<kiapi::workspace::Permission> permissions( aReply.permissions().begin(),
+                std::vector<kicad::mdw::Permission> permissions( aReply.permissions().begin(),
                                                                        aReply.permissions().end() );
 
-                for( kiapi::workspace::Permission& permission : permissions )
+                for( kicad::mdw::Permission& permission : permissions )
                     MdwSanitize( permission );
 
                 return permissions;

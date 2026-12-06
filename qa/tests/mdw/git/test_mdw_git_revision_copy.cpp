@@ -20,7 +20,7 @@
 #include "mdw_git_library_fixture.h"
 #include "mdw_git_test_utils.h"
 
-#include <api/mdw/backend_locking.pb.h>
+#include <kicad/mdw/backend_locking.pb.h>
 #include <mdw/client/mdw_op.h>
 #include <mdw/client/mdw_revision_copy.h>
 #include <mdw/client/mdw_source.h>
@@ -202,8 +202,8 @@ BOOST_FIXTURE_TEST_CASE( LockReplyCarriesTheClaimTaken, PROJECT_HISTORY_FIXTURE 
     holdTrackingRef( m_tree / ".git", "board.kicad_pcb" );
     BOOST_REQUIRE( m_session->StartEventIngress() );
 
-    kiapi::mdw::LockRequest request;
-    kiapi::mdw::LockReply   reply;
+    kicad::mdw::LockRequest request;
+    kicad::mdw::LockReply   reply;
     request.set_item_id( "board.kicad_pcb" );
     request.set_idempotency_id( "lock-echo" );
 

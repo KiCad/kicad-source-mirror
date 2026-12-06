@@ -33,7 +33,7 @@
 
 #include <condition_variable>
 
-namespace ws = kiapi::workspace;
+namespace ws = kicad::mdw;
 
 
 /// The application's transfer session, answering with the credentials Authenticate kept
@@ -708,9 +708,9 @@ std::string MdwGitError()
 }
 
 
-kiapi::workspace::WorkspaceError MdwGitLockActions( KIGIT::REPO_ACTION_LOCK* aLock )
+kicad::mdw::WorkspaceError MdwGitLockActions( KIGIT::REPO_ACTION_LOCK* aLock )
 {
-    namespace ws = kiapi::workspace;
+    namespace ws = kicad::mdw;
 
     if( !aLock )
         return MdwFail( ws::WE_INTERNAL, "The repository has no git directory" );

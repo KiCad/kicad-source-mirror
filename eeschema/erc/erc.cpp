@@ -1169,10 +1169,10 @@ int ERC_TESTER::TestLibPartNotReleased()
     ERC_MARKER_PLACER markers( *m_schematic );
 
     // The statuses that block a design at release, and a part never checked in
-    auto unreleased = []( kiapi::mdw::PlacedPartStatus aStatus )
+    auto unreleased = []( kicad::mdw::PlacedPartStatus aStatus )
     {
-        return aStatus != kiapi::mdw::PPS_RELEASED && aStatus != kiapi::mdw::PPS_OUTDATED
-               && aStatus != kiapi::mdw::PPS_NOT_FOR_NEW_DESIGNS;
+        return aStatus != kicad::mdw::PPS_RELEASED && aStatus != kicad::mdw::PPS_OUTDATED
+               && aStatus != kicad::mdw::PPS_NOT_FOR_NEW_DESIGNS;
     };
 
     struct UNCHECKED
@@ -1228,7 +1228,7 @@ int ERC_TESTER::TestLibPartNotReleased()
                 msg = wxString::Format( _( "Symbol '%s' is not released as placed: %s" ), name,
                                         MdwPlacedStatusText( facts ) );
             }
-            else if( std::ranges::find( facts.statuses, kiapi::mdw::PPS_NOT_FOR_NEW_DESIGNS ) != facts.statuses.end() )
+            else if( std::ranges::find( facts.statuses, kicad::mdw::PPS_NOT_FOR_NEW_DESIGNS ) != facts.statuses.end() )
             {
                 msg = wxString::Format( _( "Symbol '%s' is placed from revision %s, which is not for new designs" ),
                                         name, facts.matched_revision_label );

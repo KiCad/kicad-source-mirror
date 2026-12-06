@@ -25,11 +25,11 @@
 
 syntax = "proto3";
 
-package kiapi.mdw;
+package kicad.mdw;
 
-import "mdw/backend_base.proto";
-import "mdw/mdw_envelope.proto";
-import "workspace/workspace_types.proto";
+import "kicad/mdw/backend_base.proto";
+import "kicad/mdw/mdw_envelope.proto";
+import "kicad/mdw/types.proto";
 
 message LockRequest
 {
@@ -39,7 +39,7 @@ message LockRequest
   string idempotency_id = 2;
 }
 
-message LockReply { kiapi.workspace.LockInfo lock = 1; }
+message LockReply { kicad.mdw.LockInfo lock = 1; }
 
 message UnlockRequest
 {
@@ -53,7 +53,7 @@ message UnlockRequest
   // The claim the user confirmed releasing, as a lock read showed it: its owner_id and lock_timestamp_unix.
   // With force, a backend whose item is now held under another claim answers WE_BUSY and releases nothing.
   // Unset, a forced release removes whoever holds the item. Ignored without force
-  kiapi.workspace.LockInfo expected = 5;
+  kicad.mdw.LockInfo expected = 5;
 }
 
 message UnlockReply {}
@@ -70,7 +70,7 @@ message ListLocksRequest
 message ItemLock
 {
   string                   item_id = 1;
-  kiapi.workspace.LockInfo lock    = 2;
+  kicad.mdw.LockInfo lock    = 2;
 }
 
 message ListLocksReply

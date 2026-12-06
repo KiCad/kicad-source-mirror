@@ -33,7 +33,7 @@
 #include <mdw/client/mdw_client_types.h>
 #include <mdw/client/mdw_op.h>
 
-#include <api/mdw/backend_review.pb.h>
+#include <kicad/mdw/backend_review.pb.h>
 
 #include <memory>
 #include <string>
@@ -45,11 +45,11 @@ class KICOMMON_API MDW_REVIEW
 public:
     explicit MDW_REVIEW( std::shared_ptr<MDW_SOURCE> aSource );
 
-    MDW_OP Get( const std::string& aReviewId, MDW_DONE<kiapi::mdw::Review> aDone );
+    MDW_OP Get( const std::string& aReviewId, MDW_DONE<kicad::mdw::Review> aDone );
 
     /// An empty aRevisionId lists reviews of every revision. Reviews naming another item are dropped.
     MDW_OP List( const MDW_ITEM_REF& aItem, const wxString& aRevisionId, const MDW_PAGE& aPage,
-                 MDW_DONE<kiapi::mdw::ListReviewsReply> aDone );
+                 MDW_DONE<kicad::mdw::ListReviewsReply> aDone );
 
 private:
     std::shared_ptr<MDW_SOURCE> m_source;

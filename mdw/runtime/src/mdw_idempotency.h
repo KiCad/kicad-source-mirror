@@ -35,7 +35,7 @@
 
 #include <mdw_runtime/mdw_backend_server.h>
 
-#include <api/mdw/mdw_envelope.pb.h>
+#include <kicad/mdw/mdw_envelope.pb.h>
 
 #include <chrono>
 #include <cstdint>
@@ -50,10 +50,10 @@ public:
     struct RECOVERY
     {
         /// Capture the backend state the request is about to change. On false the response holds the error
-        std::function<bool( std::string& aToken, kiapi::mdw::MdwResponse& aResponse )> token;
+        std::function<bool( std::string& aToken, kicad::mdw::MdwResponse& aResponse )> token;
 
         /// Decide from the token whether an interrupted attempt took effect
-        std::function<MDW_RECOVERY( const std::string& aToken, kiapi::mdw::MdwResponse& aResponse )> recover;
+        std::function<MDW_RECOVERY( const std::string& aToken, kicad::mdw::MdwResponse& aResponse )> recover;
     };
 
     /// Open, creating if needed, the store in aDir
@@ -75,7 +75,7 @@ public:
      * An operation keeps its first attempt's creation time through every retry, so recovery never extends
      * RETENTION.
      */
-    void Run( const std::string& aKey, const std::string& aRequestBytes, kiapi::mdw::MdwResponse& aResponse,
+    void Run( const std::string& aKey, const std::string& aRequestBytes, kicad::mdw::MdwResponse& aResponse,
               const std::function<void( const std::string& aToken )>& aHandler, const RECOVERY& aRecovery );
 
 private:
@@ -113,7 +113,7 @@ private:
     /// False when the record could not be made durable
     bool save( const std::filesystem::path& aPath, const RECORD& aRecord ) const;
 
-    void runLocked( const std::string& aKey, const std::string& aRequestBytes, kiapi::mdw::MdwResponse& aResponse,
+    void runLocked( const std::string& aKey, const std::string& aRequestBytes, kicad::mdw::MdwResponse& aResponse,
                     const std::function<void( const std::string& aToken )>& aHandler, const RECOVERY& aRecovery );
 
     void prune();

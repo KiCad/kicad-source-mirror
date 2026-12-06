@@ -29,12 +29,12 @@
 #include <mdw/client/mdw_source.h>
 #include <mdw/mdw_proto_convert.h>
 
-#include <api/mdw/backend_shared_libs.pb.h>
+#include <kicad/mdw/backend_shared_libs.pb.h>
 
 #include <utility>
 
 
-namespace mdw = kiapi::mdw;
+namespace mdw = kicad::mdw;
 
 
 namespace
@@ -277,7 +277,7 @@ MDW_OP MDW_LIBRARY::CheckIn( const wxString& aLocalRoot, const std::vector<wxStr
                     result.name = MdwFromUtf8( proto.name() );
                     result.item_id = MdwFromUtf8( proto.item_id() );
 
-                    if( proto.has_error() && proto.error().code() != kiapi::workspace::WE_OK )
+                    if( proto.has_error() && proto.error().code() != kicad::mdw::WE_OK )
                     {
                         result.status = MdwToResult( proto.error() );
                         continue;

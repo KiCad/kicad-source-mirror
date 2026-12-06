@@ -557,6 +557,7 @@ set_target_properties(kicommon PROPERTIES CXX_VISIBILITY_PRESET hidden)
 target_link_libraries( kicommon
     core
     kiapi
+    kimdwproto
     mdw_runtime
     kimath
     kinng

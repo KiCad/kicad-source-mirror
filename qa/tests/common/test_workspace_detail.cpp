@@ -94,7 +94,7 @@ BOOST_AUTO_TEST_CASE( ReleasedCellNamesTheRevision )
 BOOST_AUTO_TEST_CASE( CustomStateUsesTheBackendName )
 {
     MDW_CAPABILITIES c = caps( { MDW_CAPABILITY_GROUP::LIFECYCLE } );
-    kiapi::workspace::CustomState& custom = c.custom_states.emplace_back();
+    kicad::mdw::CustomState& custom = c.custom_states.emplace_back();
     custom.set_state_id( "in_review" );
     custom.set_display_name( "In Review" );
 
@@ -183,7 +183,7 @@ BOOST_AUTO_TEST_CASE( FolderAndLastChangeRows )
 BOOST_AUTO_TEST_CASE( MemberStateCellUsesTheListedFacts )
 {
     MDW_CAPABILITIES               c = caps( { MDW_CAPABILITY_GROUP::LIFECYCLE, MDW_CAPABILITY_GROUP::LOCKING } );
-    kiapi::workspace::CustomState& production = c.custom_states.emplace_back();
+    kicad::mdw::CustomState& production = c.custom_states.emplace_back();
     production.set_state_id( "production" );
     production.set_display_name( "Production" );
 
@@ -213,7 +213,7 @@ BOOST_AUTO_TEST_CASE( MemberRowsNameTheNewestRelease )
     entry.member.state = state( MDW_LIFECYCLE_CATEGORY::RELEASED );
 
     MDW_PART_FACTS released;
-    released.statuses.push_back( kiapi::mdw::PPS_RELEASED );
+    released.statuses.push_back( kicad::mdw::PPS_RELEASED );
     released.matched_revision_label = wxS( "B" );
 
     wxDateTime now = wxDateTime::Now();
@@ -444,7 +444,7 @@ BOOST_AUTO_TEST_CASE( DeniedTransitionCarriesTheReason )
 {
     WORKSPACE_ACTION_FACTS facts = gitDesignFile();
     facts.transitions.emplace_back();
-    facts.transition.set_state( kiapi::workspace::PS_DENIED );
+    facts.transition.set_state( kicad::mdw::PS_DENIED );
     facts.transition.set_reason( "Only approvers may change state" );
 
     std::vector<WORKSPACE_ACTION> actions = WorkspaceItemActions( facts );
@@ -460,8 +460,8 @@ BOOST_AUTO_TEST_CASE( EveryTransitionDeniedLeavesNothingToChoose )
 {
     WORKSPACE_ACTION_FACTS facts = gitDesignFile();
 
-    kiapi::workspace::LifecycleTransition release;
-    release.mutable_permission()->set_state( kiapi::workspace::PS_DENIED );
+    kicad::mdw::LifecycleTransition release;
+    release.mutable_permission()->set_state( kicad::mdw::PS_DENIED );
     release.mutable_permission()->set_reason( "Needs a review" );
     facts.transitions.push_back( release );
 

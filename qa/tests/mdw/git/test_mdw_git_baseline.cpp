@@ -25,9 +25,9 @@
 #include <mdw/mdw_backend.h>
 #include <mdw/mdw_backend_supervisor.h>
 
-#include <api/mdw/backend_base.pb.h>
-#include <api/mdw/backend_locking.pb.h>
-#include <api/mdw/backend_revisions.pb.h>
+#include <kicad/mdw/backend_base.pb.h>
+#include <kicad/mdw/backend_locking.pb.h>
+#include <kicad/mdw/backend_revisions.pb.h>
 
 #include <git/kigit_platform.h>
 #include <qa_utils/env_var_utils.h>
@@ -47,8 +47,8 @@
 #include <vector>
 
 namespace fs = std::filesystem;
-namespace mdw = kiapi::mdw;
-namespace ws = kiapi::workspace;
+namespace mdw = kicad::mdw;
+namespace ws = kicad::mdw;
 
 
 namespace

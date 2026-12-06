@@ -183,6 +183,10 @@ option( KICAD_INSTALL_DEMOS
     "Install KiCad demos and examples (default ON)"
     ON )
 
+option( KICAD_INSTALL_DEV
+    "Install the headers and static runtime an out-of-tree workspace backend builds against (default OFF)"
+    OFF )
+
 option( KICAD_I18N_UNIX_STRICT_PATH
     "Use standard Unix locale lookup path (default OFF)."
     OFF )
@@ -1135,6 +1139,7 @@ endif()
 
 # Binaries ( CMake targets )
 add_subdirectory( api )
+add_subdirectory( mdw/proto )
 add_subdirectory( resources )
 add_subdirectory( thirdparty )
 add_subdirectory( libs )
@@ -1149,6 +1154,15 @@ add_subdirectory( pcb_calculator )
 add_subdirectory( plugins )             # 3D plugins must be built before kicad
 add_subdirectory( cvpcb )               # must be after pcbnew
 add_subdirectory( kicad )               # should follow pcbnew, eeschema, api
+
+# Install rules run in order (CMP0082), and the macOS install under kicad/ empties <prefix>/lib when Sentry is on
+if( KICAD_INSTALL_DEV )
+    install( TARGETS mdw_runtime
+        ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
+        COMPONENT dev
+        )
+endif()
+
 add_subdirectory( tools )
 add_subdirectory( utils )
 

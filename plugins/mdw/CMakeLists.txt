@@ -28,12 +28,13 @@ function( kicad_add_mdw_backend aTarget aSubdir aManifest )
     set_target_properties( ${aTarget} PROPERTIES RUNTIME_OUTPUT_DIRECTORY ${folder} )
     configure_file( ${manifest} ${folder}/${aManifest} COPYONLY )
 
-    # A copied folder must carry the DLLs it links, kiapi among them; with none, copy_if_different would fail
-    if( WIN32 AND NOT ARG_INSTALL )
+    # The backend must find the DLLs it links, kimdwproto among them, even when built alone; with none,
+    # copy_if_different would fail
+    if( WIN32 )
         set( dlls $<TARGET_RUNTIME_DLLS:${aTarget}> )
 
         add_custom_command( TARGET ${aTarget} POST_BUILD
-            COMMAND ${CMAKE_COMMAND} -E $<IF:$<BOOL:${dlls}>,copy_if_different,true> ${dlls} ${folder}
+            COMMAND ${CMAKE_COMMAND} -E $<IF:$<BOOL:${dlls}>,copy_if_different,true> ${dlls} $<TARGET_FILE_DIR:${aTarget}>
             COMMAND_EXPAND_LISTS
             )
     endif()

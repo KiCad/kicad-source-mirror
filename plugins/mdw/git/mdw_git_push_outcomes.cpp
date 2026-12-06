@@ -26,7 +26,7 @@
 #include <ctime>
 #include <optional>
 
-namespace ws = kiapi::workspace;
+namespace ws = kicad::mdw;
 
 
 namespace

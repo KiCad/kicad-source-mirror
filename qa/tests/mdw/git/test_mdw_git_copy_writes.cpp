@@ -41,7 +41,7 @@ BOOST_AUTO_TEST_CASE( SaveSinceReadIsKept )
     MDW_GIT_COPY_WRITES writes( root, { { "a.kicad_sym", "merged" }, { "b.kicad_sym", "merged" } },
                                 { { "a.kicad_sym", "read" }, { "b.kicad_sym", "read" } } );
 
-    BOOST_CHECK( writes.Apply().code() == kiapi::workspace::WE_VERSION_CONFLICT );
+    BOOST_CHECK( writes.Apply().code() == kicad::mdw::WE_VERSION_CONFLICT );
     BOOST_CHECK( writes.Undo().empty() );
     BOOST_CHECK( MDW_ReadFile( root / "a.kicad_sym" ) == std::string( "read" ) );
     BOOST_CHECK( MDW_ReadFile( root / "b.kicad_sym" ) == std::string( "saved since" ) );

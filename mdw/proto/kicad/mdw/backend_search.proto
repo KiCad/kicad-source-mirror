@@ -26,27 +26,27 @@
 
 syntax = "proto3";
 
-package kiapi.mdw;
+package kicad.mdw;
 
-import "mdw/backend_base.proto";
-import "mdw/mdw_envelope.proto";
-import "workspace/workspace_types.proto";
+import "kicad/mdw/backend_base.proto";
+import "kicad/mdw/mdw_envelope.proto";
+import "kicad/mdw/types.proto";
 
 message GetSearchSchemaRequest { option (capability_group) = CG_SEARCH; }
-message GetSearchSchemaReply { repeated kiapi.workspace.SearchField fields = 1; }
+message GetSearchSchemaReply { repeated kicad.mdw.SearchField fields = 1; }
 
 message SearchRequest
 {
   option (capability_group) = CG_SEARCH;
 
   string                                text    = 1;
-  repeated kiapi.workspace.SearchFilter filters = 2;
+  repeated kicad.mdw.SearchFilter filters = 2;
   PageRequest                           page    = 3;
 }
 
 message SearchReply
 {
-  repeated kiapi.workspace.ItemInfo items           = 1;
+  repeated kicad.mdw.ItemInfo items           = 1;
   string                            next_page_token = 2;
   optional uint64                   total_count     = 3; // Unset when the backend cannot count cheaply
 }

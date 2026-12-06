@@ -23,7 +23,7 @@
 #include "mdw_idempotency.h"
 #include "mdw_runtime_internal.h"
 
-#include <api/workspace/workspace_types.pb.h>
+#include <kicad/mdw/types.pb.h>
 
 #include <algorithm>
 #include <cstdint>
@@ -220,13 +220,13 @@ bool MDW_IDEMPOTENCY_STORE::save( const fs::path& aPath, const RECORD& aRecord )
 
 
 void MDW_IDEMPOTENCY_STORE::Run( const std::string& aKey, const std::string& aRequestBytes,
-                                 kiapi::mdw::MdwResponse&                                aResponse,
+                                 kicad::mdw::MdwResponse&                                aResponse,
                                  const std::function<void( const std::string& aToken )>& aHandler,
                                  const RECOVERY&                                         aRecovery )
 {
     if( aKey.size() > MAX_KEY_LENGTH )
     {
-        aResponse.mutable_error()->set_code( kiapi::workspace::WE_INVALID_PARAMETER );
+        aResponse.mutable_error()->set_code( kicad::mdw::WE_INVALID_PARAMETER );
         aResponse.mutable_error()->set_message( "idempotency_id is too long" );
         return;
     }
@@ -251,7 +251,7 @@ void MDW_IDEMPOTENCY_STORE::Run( const std::string& aKey, const std::string& aRe
 
     if( !stripe.Locked() )
     {
-        aResponse.mutable_error()->set_code( kiapi::workspace::WE_INTERNAL );
+        aResponse.mutable_error()->set_code( kicad::mdw::WE_INTERNAL );
         aResponse.mutable_error()->set_message( "Cannot lock the idempotency store" );
         return;
     }
@@ -261,7 +261,7 @@ void MDW_IDEMPOTENCY_STORE::Run( const std::string& aKey, const std::string& aRe
 
 
 void MDW_IDEMPOTENCY_STORE::runLocked( const std::string& aKey, const std::string& aRequestBytes,
-                                       kiapi::mdw::MdwResponse&                                aResponse,
+                                       kicad::mdw::MdwResponse&                                aResponse,
                                        const std::function<void( const std::string& aToken )>& aHandler,
                                        const RECOVERY&                                         aRecovery )
 {
@@ -272,7 +272,7 @@ void MDW_IDEMPOTENCY_STORE::runLocked( const std::string& aKey, const std::strin
         aResponse.clear_payload();
     };
 
-    auto fail = [&]( kiapi::workspace::WorkspaceErrorCode aCode, const std::string& aMessage )
+    auto fail = [&]( kicad::mdw::WorkspaceErrorCode aCode, const std::string& aMessage )
     {
         clearOutcome();
         aResponse.mutable_error()->set_code( aCode );
@@ -289,7 +289,7 @@ void MDW_IDEMPOTENCY_STORE::runLocked( const std::string& aKey, const std::strin
     // Guessing past a record that cannot be read could apply the operation twice
     if( intentState == LOAD::DAMAGED || resultState == LOAD::DAMAGED )
     {
-        fail( kiapi::workspace::WE_INTERNAL, "the idempotency record is unreadable" );
+        fail( kicad::mdw::WE_INTERNAL, "the idempotency record is unreadable" );
         return;
     }
 
@@ -306,17 +306,17 @@ void MDW_IDEMPOTENCY_STORE::runLocked( const std::string& aKey, const std::strin
 
     if( existing && existing->request != aRequestBytes )
     {
-        fail( kiapi::workspace::WE_INVALID_PARAMETER, "idempotency_id was already used for a different request" );
+        fail( kicad::mdw::WE_INVALID_PARAMETER, "idempotency_id was already used for a different request" );
         return;
     }
 
     if( resultState == LOAD::FOUND )
     {
-        kiapi::mdw::MdwResponse stored;
+        kicad::mdw::MdwResponse stored;
 
         if( !stored.ParseFromString( result.body ) )
         {
-            fail( kiapi::workspace::WE_INTERNAL, "the idempotency record is unreadable" );
+            fail( kicad::mdw::WE_INTERNAL, "the idempotency record is unreadable" );
             return;
         }
 
@@ -334,7 +334,7 @@ void MDW_IDEMPOTENCY_STORE::runLocked( const std::string& aKey, const std::strin
         // Only a crash or a throwing handler leaves an intent, and repeating that could undo later work
         if( !aRecovery.recover )
         {
-            fail( kiapi::workspace::WE_VERSION_CONFLICT, "interrupted request needs reconciliation" );
+            fail( kicad::mdw::WE_VERSION_CONFLICT, "interrupted request needs reconciliation" );
             return;
         }
 
@@ -342,8 +342,8 @@ void MDW_IDEMPOTENCY_STORE::runLocked( const std::string& aKey, const std::strin
 
         if( found == MDW_RECOVERY::FAIL )
         {
-            if( aResponse.error().code() == kiapi::workspace::WE_OK )
-                fail( kiapi::workspace::WE_INTERNAL, "cannot tell whether an earlier attempt took effect" );
+            if( aResponse.error().code() == kicad::mdw::WE_OK )
+                fail( kicad::mdw::WE_INTERNAL, "cannot tell whether an earlier attempt took effect" );
 
             return;
         }
@@ -364,8 +364,8 @@ void MDW_IDEMPOTENCY_STORE::runLocked( const std::string& aKey, const std::strin
 
         if( aRecovery.token && !aRecovery.token( token, aResponse ) )
         {
-            if( aResponse.error().code() == kiapi::workspace::WE_OK )
-                fail( kiapi::workspace::WE_INTERNAL, "cannot read the state the request would change" );
+            if( aResponse.error().code() == kicad::mdw::WE_OK )
+                fail( kicad::mdw::WE_INTERNAL, "cannot read the state the request would change" );
 
             return;
         }
@@ -374,7 +374,7 @@ void MDW_IDEMPOTENCY_STORE::runLocked( const std::string& aKey, const std::strin
 
         if( !save( intentPath, fresh ) )
         {
-            fail( kiapi::workspace::WE_INTERNAL, "cannot record the request before applying it" );
+            fail( kicad::mdw::WE_INTERNAL, "cannot record the request before applying it" );
             return;
         }
 
@@ -385,14 +385,14 @@ void MDW_IDEMPOTENCY_STORE::runLocked( const std::string& aKey, const std::strin
         aHandler( token );
 
     // A returned failure promises no effect, so the id is free to run again from scratch
-    if( aResponse.error().code() != kiapi::workspace::WE_OK )
+    if( aResponse.error().code() != kicad::mdw::WE_OK )
     {
         std::error_code ec;
         fs::remove( intentPath, ec );
 
         // A surviving intent would answer the retry as interrupted, so the client must not be told it may retry
         if( ec || !MDW_SyncDirectory( m_dir ) )
-            fail( kiapi::workspace::WE_INTERNAL, "cannot clear the failed request from the idempotency store" );
+            fail( kicad::mdw::WE_INTERNAL, "cannot clear the failed request from the idempotency store" );
 
         return;
     }
@@ -401,12 +401,12 @@ void MDW_IDEMPOTENCY_STORE::runLocked( const std::string& aKey, const std::strin
     done.createdAt = createdAt;
     done.request = aRequestBytes;
 
-    kiapi::mdw::MdwResponse stored;
+    kicad::mdw::MdwResponse stored;
     *stored.mutable_error() = aResponse.error();
     *stored.mutable_payload() = aResponse.payload();
     done.body = stored.SerializeAsString();
 
     // Acknowledging a change that a retry could not replay would invite a second application
     if( !save( resultPath, done ) )
-        fail( kiapi::workspace::WE_INTERNAL, "the change was applied but could not be recorded; retry to confirm it" );
+        fail( kicad::mdw::WE_INTERNAL, "the change was applied but could not be recorded; retry to confirm it" );
 }

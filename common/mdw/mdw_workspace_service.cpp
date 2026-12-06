@@ -24,8 +24,8 @@
 #include <mdw/mdw_workspace_service.h>
 #include <mdw/mdw_proto_convert.h>
 
-#include <api/mdw/backend_base.pb.h>
-#include <api/mdw/backend_locking.pb.h>
+#include <kicad/mdw/backend_base.pb.h>
+#include <kicad/mdw/backend_locking.pb.h>
 
 #include <kiid.h>
 
@@ -158,18 +158,18 @@ void MDW_WORKSPACE_SERVICE::ApplyLock( const wxString& aItemId, const MDW_LOCK_I
 MDW_RESULT MDW_WORKSPACE_SERVICE::ListLocks()
 {
     const std::uint64_t               since = m_locks->Clock();
-    kiapi::mdw::ListLocksRequest      request;
+    kicad::mdw::ListLocksRequest      request;
     std::map<wxString, MDW_LOCK_INFO> locks;
     MDW_RESULT                        result = MDW_RESULT::Fail( MDW_ERROR_CODE::NOT_SUPPORTED );
 
     // Every lock missing from the list is dropped, so the list must be whole
     if( Supports( MDW_CAPABILITY_GROUP::LOCKING ) )
     {
-        result = allPages<kiapi::mdw::ListLocksRequest, kiapi::mdw::ListLocksReply>(
+        result = allPages<kicad::mdw::ListLocksRequest, kicad::mdw::ListLocksReply>(
                 *m_backend, request,
-                [&]( const kiapi::mdw::ListLocksReply& aReply )
+                [&]( const kicad::mdw::ListLocksReply& aReply )
                 {
-                    for( const kiapi::mdw::ItemLock& entry : aReply.locks() )
+                    for( const kicad::mdw::ItemLock& entry : aReply.locks() )
                         locks[MdwFromUtf8( entry.item_id() )] = MdwToStruct( entry.lock() );
                 } );
     }

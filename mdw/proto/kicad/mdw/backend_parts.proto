@@ -26,11 +26,11 @@
 
 syntax = "proto3";
 
-package kiapi.mdw;
+package kicad.mdw;
 
-import "mdw/backend_base.proto";
-import "mdw/mdw_envelope.proto";
-import "workspace/workspace_types.proto";
+import "kicad/mdw/backend_base.proto";
+import "kicad/mdw/mdw_envelope.proto";
+import "kicad/mdw/types.proto";
 
 // An empty revision_id reads the latest revision
 message GetPartRequest
@@ -40,7 +40,7 @@ message GetPartRequest
   string part_id     = 1;
   string revision_id = 2;
 }
-message GetPartReply { kiapi.workspace.Part part = 1; }
+message GetPartReply { kicad.mdw.Part part = 1; }
 
 message SearchPartsRequest
 {
@@ -52,7 +52,7 @@ message SearchPartsRequest
 
 message SearchPartsReply
 {
-  repeated kiapi.workspace.Part parts           = 1;
+  repeated kicad.mdw.Part parts           = 1;
   string                        next_page_token = 2;
   optional uint64               total_count     = 3; // Unset when the backend cannot count cheaply
 }
@@ -63,12 +63,12 @@ message SearchPartsReply
  * symbol serves many parts, so the caller shows the candidates and never picks
  * one. At most 1000 members per request.
  */
-message ResolvePartsRequest { option (capability_group) = CG_PARTS; repeated kiapi.workspace.ItemRef members = 1; }
+message ResolvePartsRequest { option (capability_group) = CG_PARTS; repeated kicad.mdw.ItemRef members = 1; }
 
 message ResolvedPart
 {
-  kiapi.workspace.ItemRef       member     = 1;
-  repeated kiapi.workspace.Part candidates = 2;
+  kicad.mdw.ItemRef       member     = 1;
+  repeated kicad.mdw.Part candidates = 2;
 }
 
 // One entry per requested member, in request order

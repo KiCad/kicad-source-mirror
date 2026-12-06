@@ -21,10 +21,10 @@
 #include "mdw_git_repo.h"
 #include "mdw_git_test_utils.h"
 
-#include <api/mdw/backend_base.pb.h>
-#include <api/mdw/backend_shared_libs.pb.h>
-#include <api/mdw/mdw_envelope.pb.h>
-#include <api/workspace/workspace_types.pb.h>
+#include <kicad/mdw/backend_base.pb.h>
+#include <kicad/mdw/backend_shared_libs.pb.h>
+#include <kicad/mdw/mdw_envelope.pb.h>
+#include <kicad/mdw/types.pb.h>
 #include <git/kigit_failure.h>
 #include <kinng.h>
 #include <lib_id.h>
@@ -49,7 +49,7 @@
 #include <vector>
 
 namespace fs = std::filesystem;
-namespace mdw = kiapi::mdw;
+namespace mdw = kicad::mdw;
 
 
 namespace
@@ -1077,7 +1077,7 @@ BOOST_FIXTURE_TEST_CASE( BlankRepositoryAuthorFallsBackToHello, MDW_GIT_LIBRARY_
     KIGIT::GitRepositoryPtr                repo =
             KI_TEST::InitGitRepository( wxString::FromUTF8( Source().string() ), "main", " ", "  " );
 
-    kiapi::workspace::Account hello;
+    kicad::mdw::Account hello;
     hello.set_display_name( "Alice Librarian" );
     hello.set_email( "alice@acme.test" );
 
@@ -1147,7 +1147,7 @@ BOOST_FIXTURE_TEST_CASE( SyncSurvivesARespawnedBackend, ONE_LIBRARIAN )
     const MDW_LIBRARY_SOURCE_CONFIG& config = m_alice.config;
     std::shared_ptr<MDW_SESSION>     session = framework->OpenSession(
             m_alice.sources->SessionKey( config ), { config.backend_id, config.name, config.locator }, 8000,
-            wxEmptyString, nullptr, kiapi::mdw::BR_LIBRARY_SOURCE );
+            wxEmptyString, nullptr, kicad::mdw::BR_LIBRARY_SOURCE );
     BOOST_REQUIRE( session );
 
     auto source = std::make_shared<MDW_SOURCE>( session );
@@ -1171,14 +1171,14 @@ BOOST_FIXTURE_TEST_CASE( SyncSurvivesARespawnedBackend, ONE_LIBRARIAN )
     standIn.SetCallback(
             [&]( std::string* aMessage )
             {
-                kiapi::mdw::MdwRequest envelope;
+                kicad::mdw::MdwRequest envelope;
                 envelope.ParseFromString( *aMessage );
 
                 const google::protobuf::Any& payload = envelope.payload();
 
                 // The pings that found the backend gone leave cancels queued, and the sync must get past them
-                if( payload.Is<kiapi::mdw::PingRequest>() || payload.Is<kiapi::mdw::CancelRequestRequest>()
-                    || payload.Is<kiapi::mdw::ByeRequest>() )
+                if( payload.Is<kicad::mdw::PingRequest>() || payload.Is<kicad::mdw::CancelRequestRequest>()
+                    || payload.Is<kicad::mdw::ByeRequest>() )
                 {
                     standIn.Reply( std::string() );
                     return;

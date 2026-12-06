@@ -33,10 +33,10 @@
 #include <mdw_runtime/mdw_paths.h>
 #include <mdw_runtime/mdw_strings.h>
 
-#include <api/mdw/backend_base.pb.h>
-#include <api/mdw/backend_locking.pb.h>
-#include <api/mdw/backend_permissions.pb.h>
-#include <api/mdw/backend_revisions.pb.h>
+#include <kicad/mdw/backend_base.pb.h>
+#include <kicad/mdw/backend_locking.pb.h>
+#include <kicad/mdw/backend_permissions.pb.h>
+#include <kicad/mdw/backend_revisions.pb.h>
 
 #include <git2.h>
 
@@ -50,8 +50,8 @@
 #include <utility>
 
 namespace fs = std::filesystem;
-namespace mdw = kiapi::mdw;
-namespace ws = kiapi::workspace;
+namespace mdw = kicad::mdw;
+namespace ws = kicad::mdw;
 
 namespace
 {

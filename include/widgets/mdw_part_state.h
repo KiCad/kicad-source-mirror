@@ -96,10 +96,10 @@ struct KICOMMON_API MDW_PART_STATE
     wxString                          digest;               ///< The content as edited now
     wxString                          memberDigest;         ///< All of it, when the editor tells it apart
     MDW_LOCK_INFO                     lock;
-    std::vector<kiapi::workspace::Permission> permissions;
-    std::vector<kiapi::workspace::Permission> sourcePermissions; ///< The source's, which stand where the item has none
+    std::vector<kicad::mdw::Permission> permissions;
+    std::vector<kicad::mdw::Permission> sourcePermissions; ///< The source's, which stand where the item has none
     std::optional<MDW_PENDING_CHANGE> pending;              ///< A release awaiting approval
-    std::vector<kiapi::workspace::LifecycleTransition> transitions; ///< What the source offers for the latest revision
+    std::vector<kicad::mdw::LifecycleTransition> transitions; ///< What the source offers for the latest revision
     bool                              listed = true;        ///< False for a part its library does not list yet
 
     bool IsRevising() const { return lock.is_locked && lock.locked_by_me; }
@@ -117,7 +117,7 @@ struct KICOMMON_API MDW_PART_STATE
 
     /// The item's permission, else the source's, else UNKNOWN, which allows until the call itself refuses. An answer
     /// the item gives wins even when UNKNOWN.
-    kiapi::workspace::Permission Permission( const std::string& aName ) const;
+    kicad::mdw::Permission Permission( const std::string& aName ) const;
 
     /**
      * What the part offers now, in menu order. An action the part's state rules out is left out, and one the source

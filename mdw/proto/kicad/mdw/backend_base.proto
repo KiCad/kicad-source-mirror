@@ -27,9 +27,9 @@
 
 syntax = "proto3";
 
-package kiapi.mdw;
+package kicad.mdw;
 
-import "workspace/workspace_types.proto";
+import "kicad/mdw/types.proto";
 
 // What a binding is for, which decides the fields a backend may rely on and the capabilities it offers
 enum BindingRole
@@ -68,22 +68,22 @@ message WorkspaceBinding
  */
 message Hello
 {
-  kiapi.workspace.Version protocol_version = 1;
+  kicad.mdw.Version protocol_version = 1;
   WorkspaceBinding        workspace        = 2;
-  kiapi.workspace.Account author           = 3;
+  kicad.mdw.Account author           = 3;
 }
 
 // auth is the credential form the bound workspace needs. Absent, it needs none and never gets Authenticate
 message HelloReply
 {
-  kiapi.workspace.Version       protocol_version = 1;
-  kiapi.workspace.BackendInfo   backend_info     = 2;
-  kiapi.workspace.Capabilities  capabilities     = 3;
-  kiapi.workspace.AuthChallenge auth             = 4;
+  kicad.mdw.Version       protocol_version = 1;
+  kicad.mdw.BackendInfo   backend_info     = 2;
+  kicad.mdw.Capabilities  capabilities     = 3;
+  kicad.mdw.AuthChallenge auth             = 4;
 }
 
 message GetCapabilitiesRequest {}
-message GetCapabilitiesReply { kiapi.workspace.Capabilities capabilities = 1; }
+message GetCapabilitiesReply { kicad.mdw.Capabilities capabilities = 1; }
 
 /*
  * Credentials cross the local socket only inside Authenticate. Backends never
@@ -101,7 +101,7 @@ message AuthenticateRequest { Credentials credentials = 1; }
 message AuthenticateReply
 {
   bool                    authenticated = 1;
-  kiapi.workspace.Account account       = 2;
+  kicad.mdw.Account account       = 2;
 }
 
 /*
@@ -112,10 +112,10 @@ message AuthenticateReply
  * WE_UNTRUSTED_HOST the host key needs confirming.
  */
 message CheckConnectionRequest {}
-message CheckConnectionReply { kiapi.workspace.Account account = 1; }
+message CheckConnectionReply { kicad.mdw.Account account = 1; }
 
 // Accept a key a WE_UNTRUSTED_HOST error named. The backend records it where its transport reads trusted keys
-message TrustHostKeyRequest { kiapi.workspace.HostKey host_key = 1; }
+message TrustHostKeyRequest { kicad.mdw.HostKey host_key = 1; }
 message TrustHostKeyReply {}
 
 /*
@@ -137,7 +137,7 @@ message GetRootFoldersRequest { PageRequest page = 1; }
 
 message GetRootFoldersReply
 {
-  repeated kiapi.workspace.Folder folders         = 1;
+  repeated kicad.mdw.Folder folders         = 1;
   string                          next_page_token = 2;
 }
 
@@ -149,7 +149,7 @@ message GetChildFoldersRequest
 
 message GetChildFoldersReply
 {
-  repeated kiapi.workspace.Folder folders         = 1;
+  repeated kicad.mdw.Folder folders         = 1;
   string                          next_page_token = 2;
 }
 
@@ -164,7 +164,7 @@ message ListItemsRequest
 
 message ListItemsReply
 {
-  repeated kiapi.workspace.ItemInfo items           = 1;
+  repeated kicad.mdw.ItemInfo items           = 1;
   string                            next_page_token = 2;
 }
 
@@ -175,7 +175,7 @@ message GetItemInfoRequest
   string revision_id = 2;
 }
 
-message GetItemInfoReply { kiapi.workspace.ItemInfo item = 1; }
+message GetItemInfoReply { kicad.mdw.ItemInfo item = 1; }
 
 /*
  * The items at files under the binding's local_root (Hello.workspace), one ref
@@ -205,7 +205,7 @@ message LocateItemsRequest { repeated string relative_paths = 1; }
 
 message LocatedItem
 {
-  kiapi.workspace.ItemRef item                = 1;
+  kicad.mdw.ItemRef item                = 1;
   string                  base_revision_id    = 2;
   string                  base_revision_label = 3;
 }
@@ -261,11 +261,11 @@ enum ChangeType
  */
 message LocalChange
 {
-  kiapi.workspace.ItemRef      member             = 1;
+  kicad.mdw.ItemRef      member             = 1;
   string                       library_id         = 2;
   string                       name               = 3;  // The member's name inside the library, as in a LIB_ID
   ChangeType                   change             = 4;
-  kiapi.workspace.DocumentKind kind               = 5;
+  kicad.mdw.DocumentKind kind               = 5;
   string                       relative_path      = 6;  // The file under local_root, for Show Diff
   bool                         provisional        = 7;  // member.item_id is provisional; no item requests
   string                       base_revision_id   = 8;
@@ -276,7 +276,7 @@ message LocalChange
 
   // Whether this change may be checked in. PS_DENIED disables the row with its reason; PS_UNKNOWN leaves it to the
   // check-in call
-  kiapi.workspace.Permission   checkin            = 10;
+  kicad.mdw.Permission   checkin            = 10;
 
   // The format version the source holds the member's file in at the copy's snapshot, as that file's header names
   // it, read at base_relative_path or for CT_ADDED at relative_path. Empty when it holds no such file or cannot tell
@@ -312,10 +312,10 @@ message GetPendingChangeRequest { string change_id = 1; }
 
 message GetPendingChangeReply
 {
-  kiapi.workspace.PendingChangeStatus status   = 1;
-  kiapi.workspace.PendingChange       change   = 2;
-  kiapi.workspace.ItemRef             item     = 3;
-  kiapi.workspace.Revision            revision = 4; // What the change made, for PCS_APPLIED
+  kicad.mdw.PendingChangeStatus status   = 1;
+  kicad.mdw.PendingChange       change   = 2;
+  kicad.mdw.ItemRef             item     = 3;
+  kicad.mdw.Revision            revision = 4; // What the change made, for PCS_APPLIED
   string                              reason   = 5; // Why it was rejected or withdrawn
 }
 
@@ -335,7 +335,7 @@ message CheckoutRequest
 
 message CheckoutReply
 {
-  kiapi.workspace.ItemInfo item       = 1;
+  kicad.mdw.ItemInfo item       = 1;
   string                   local_path = 2;
 }
 
@@ -355,7 +355,7 @@ message CheckinRequest
   string base_revision_id = 5;
 }
 
-message CheckinReply { kiapi.workspace.Revision revision = 1; }
+message CheckinReply { kicad.mdw.Revision revision = 1; }
 
 /*
  * Make the file at local_path a new item, which a checkout places at
@@ -376,8 +376,8 @@ message AddItemRequest
 
 message AddItemReply
 {
-  kiapi.workspace.ItemInfo item     = 1;
-  kiapi.workspace.Revision revision = 2;
+  kicad.mdw.ItemInfo item     = 1;
+  kicad.mdw.Revision revision = 2;
 }
 
 message CancelCheckoutRequest

@@ -26,14 +26,14 @@
 
 syntax = "proto3";
 
-package kiapi.mdw;
+package kicad.mdw;
 
-import "mdw/mdw_envelope.proto";
-import "workspace/workspace_types.proto";
+import "kicad/mdw/mdw_envelope.proto";
+import "kicad/mdw/types.proto";
 
 message BomLine
 {
-  kiapi.workspace.ItemRef part        = 1; // A CG_PARTS part; may name another source
+  kicad.mdw.ItemRef part        = 1; // A CG_PARTS part; may name another source
   string                  part_number = 2;
   repeated string         references  = 3; // Designators; may be empty
   double                  quantity    = 4;

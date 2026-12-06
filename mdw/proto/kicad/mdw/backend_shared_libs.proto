@@ -43,11 +43,11 @@
 
 syntax = "proto3";
 
-package kiapi.mdw;
+package kicad.mdw;
 
-import "mdw/backend_base.proto";
-import "mdw/mdw_envelope.proto";
-import "workspace/workspace_types.proto";
+import "kicad/mdw/backend_base.proto";
+import "kicad/mdw/mdw_envelope.proto";
+import "kicad/mdw/types.proto";
 
 enum SharedLibType
 {
@@ -90,7 +90,7 @@ message MaterializeSharedLibrariesReply
 
 message MemberChange
 {
-  kiapi.workspace.ItemRef member             = 1;
+  kicad.mdw.ItemRef member             = 1;
   ChangeType              change             = 2;
   string                  old_revision_label = 3;
   string                  new_revision_label = 4;
@@ -107,8 +107,8 @@ message MemberChange
  */
 message UpdateConflict
 {
-  kiapi.workspace.ItemRef      item               = 1;
-  kiapi.workspace.DocumentKind kind               = 2;
+  kicad.mdw.ItemRef      item               = 1;
+  kicad.mdw.DocumentKind kind               = 2;
   string                       base_revision_id   = 3;
   string                       theirs_revision_id = 4;
   string                       relative_path      = 5; // The member's file under local_root
@@ -174,11 +174,11 @@ message LibraryMember
   string                         member_id      = 1;
   string                         library_id     = 2;
   string                         name           = 3; // The item name inside the library, as in a LIB_ID
-  kiapi.workspace.MemberKind     kind           = 4;
+  kicad.mdw.MemberKind     kind           = 4;
   string                         path_hint      = 5;
   string                         revision_id    = 6; // Latest release at the snapshot; empty when never released
   string                         revision_label = 7;
-  kiapi.workspace.LifecycleState state          = 8;
+  kicad.mdw.LifecycleState state          = 8;
   string                         version        = 9;  // The member's content at the snapshot, compared, never shown
   string                         release_digest = 10; // The content_digest revision_id was released with
   repeated MemberRelease         releases       = 11; // Every release at the snapshot, oldest first
@@ -190,7 +190,7 @@ message MemberRelease
   string                         revision_id    = 1;
   string                         label          = 2;
   string                         content_digest = 3; // Empty when no placed part may match it
-  kiapi.workspace.LifecycleState state          = 4;
+  kicad.mdw.LifecycleState state          = 4;
   bool                           published      = 5; // The shared store holds it
 }
 
@@ -219,10 +219,10 @@ message MemberResult
   string                         library_id = 1;
   string                         name       = 2;
   string                         item_id    = 3;
-  kiapi.workspace.ChangeOutcome  outcome    = 4;
-  kiapi.workspace.Revision       revision   = 5; // CO_APPLIED
-  kiapi.workspace.PendingChange  pending    = 6; // CO_PENDING
-  kiapi.workspace.WorkspaceError error      = 7;
+  kicad.mdw.ChangeOutcome  outcome    = 4;
+  kicad.mdw.Revision       revision   = 5; // CO_APPLIED
+  kicad.mdw.PendingChange  pending    = 6; // CO_PENDING
+  kicad.mdw.WorkspaceError error      = 7;
 }
 
 /*

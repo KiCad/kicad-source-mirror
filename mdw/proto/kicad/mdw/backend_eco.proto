@@ -27,11 +27,11 @@
 
 syntax = "proto3";
 
-package kiapi.mdw;
+package kicad.mdw;
 
-import "mdw/backend_base.proto";
-import "mdw/mdw_envelope.proto";
-import "workspace/workspace_types.proto";
+import "kicad/mdw/backend_base.proto";
+import "kicad/mdw/mdw_envelope.proto";
+import "kicad/mdw/types.proto";
 
 // APPLIED, REJECTED and CANCELLED are closed; the others are open
 enum EcoState
@@ -54,13 +54,13 @@ message Eco
   string                           state          = 5; // Backend display string
   EcoState                         state_category = 6;
   string                           author         = 7;
-  repeated kiapi.workspace.ItemRef affected_items = 8;
+  repeated kicad.mdw.ItemRef affected_items = 8;
   string                           url            = 9;
-  kiapi.workspace.AttributeSet     attributes     = 10;
+  kicad.mdw.AttributeSet     attributes     = 10;
 }
 
 message GetEcoSchemaRequest { option (capability_group) = CG_ECO; }
-message GetEcoSchemaReply { kiapi.workspace.Schema schema = 1; }
+message GetEcoSchemaReply { kicad.mdw.Schema schema = 1; }
 
 message GetEcoRequest { option (capability_group) = CG_ECO; string eco_id = 1; }
 message GetEcoReply { Eco eco = 1; }
@@ -71,7 +71,7 @@ message ListEcosRequest
 {
   option (capability_group) = CG_ECO;
 
-  repeated kiapi.workspace.ItemRef items          = 1;
+  repeated kicad.mdw.ItemRef items          = 1;
   bool                             include_closed = 2;
   PageRequest                      page           = 3;
 }

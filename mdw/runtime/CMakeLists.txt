@@ -15,7 +15,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-# The runtime links kiapi and nng only, never kicommon or wxWidgets, so wxString stays out of the protocol
+# The runtime links kimdwproto and nng only, never kicommon or wxWidgets, so wxString stays out of the protocol
 
 set( MDW_RUNTIME_SRCS
     src/mdw_backend_server.cpp
@@ -36,7 +36,7 @@ add_library( mdw_runtime STATIC
 
 target_link_libraries( mdw_runtime
     PUBLIC
-        kiapi
+        kimdwproto
         ${NNG_LIBRARY}
     PRIVATE
         picosha2
@@ -48,3 +48,12 @@ target_include_directories( mdw_runtime
     PRIVATE
         ${NNG_INCLUDE_DIR}
     )
+
+# The archive's own install rule is in the top-level CMakeLists.txt
+if( KICAD_INSTALL_DEV )
+    install( DIRECTORY include/mdw_runtime
+        DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/kicad
+        COMPONENT dev
+        FILES_MATCHING PATTERN "*.h"
+        )
+endif()

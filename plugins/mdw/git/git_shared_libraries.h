@@ -22,9 +22,9 @@
 
 #include "mdw_git_releases.h"
 
-#include <api/mdw/backend_base.pb.h>
-#include <api/mdw/backend_lifecycle.pb.h>
-#include <api/workspace/workspace_types.pb.h>
+#include <kicad/mdw/backend_base.pb.h>
+#include <kicad/mdw/backend_lifecycle.pb.h>
+#include <kicad/mdw/types.pb.h>
 
 #include <filesystem>
 #include <functional>
@@ -68,7 +68,7 @@ public:
     /// Put in aTip the tip of the bound copy's branch on the remote when the copy does not hold it, read without
     /// fetching, else empty. A pinned copy takes no updates. Takes the repository mutex only after the remote read,
     /// so a slow remote holds up no request. Answers how the remote read went.
-    kiapi::workspace::WorkspaceError UnheldTip( std::string& aTip );
+    kicad::mdw::WorkspaceError UnheldTip( std::string& aTip );
 
     /// Whether the user holds the claim on a member
     using CLAIM_TEST = std::function<bool( const std::string& aItemId )>;
@@ -81,8 +81,8 @@ public:
      * checked in only by whoever revises it, so its row is denied unless the user holds its claim, and
      * CheckInSharedLibrary refuses it the same way. Call with the repository mutex held.
      */
-    kiapi::workspace::WorkspaceError LocalChanges( const kiapi::mdw::ListLocalChangesRequest& aRequest,
-                                                   kiapi::mdw::ListLocalChangesReply&         aReply ) const;
+    kicad::mdw::WorkspaceError LocalChanges( const kicad::mdw::ListLocalChangesRequest& aRequest,
+                                                   kicad::mdw::ListLocalChangesReply&         aReply ) const;
 
     /**
      * The library file holding only member aItemId as it was at commit aRevision of aRepo, or nullopt with
@@ -90,14 +90,14 @@ public:
      * answers WE_NOT_SUPPORTED, since it cannot be flattened here.
      */
     static std::optional<std::string> MemberFile( git_repository* aRepo, const std::string& aItemId,
-                                                  std::string& aRevision, kiapi::workspace::WorkspaceError& aError );
+                                                  std::string& aRevision, kicad::mdw::WorkspaceError& aError );
 
     /// True when aItemId names a library member rather than a file
     static bool IsMemberId( const std::string& aItemId );
 
     /// MemberFile from the source's copy, or its cache before there is one. Call with the repository mutex held.
     std::optional<std::string> SourceMemberFile( const std::string& aItemId, std::string& aRevision,
-                                                 kiapi::workspace::WorkspaceError& aError ) const;
+                                                 kicad::mdw::WorkspaceError& aError ) const;
 
     /**
      * Release member aRequest.item_id() from the copy at the bound root. Its text from the snapshot is committed
@@ -105,15 +105,15 @@ public:
      * labels, is tagged and pushed. Content matching a release the team already holds answers that release. Call
      * with the repository mutex held.
      */
-    kiapi::workspace::WorkspaceError ReleaseMember( const MDW_LIFECYCLE_STORE&                aStore,
-                                                    const kiapi::mdw::ReleaseRevisionRequest& aRequest,
-                                                    kiapi::mdw::ReleaseRevisionReply&         aReply );
+    kicad::mdw::WorkspaceError ReleaseMember( const MDW_LIFECYCLE_STORE&                aStore,
+                                                    const kicad::mdw::ReleaseRevisionRequest& aRequest,
+                                                    kicad::mdw::ReleaseRevisionReply&         aReply );
 
     /**
      * Each of aItemIds' releases, oldest first, after mirroring the team's. A member with no release that the
      * library does not hold is left out. Call with the repository mutex held.
      */
-    kiapi::workspace::WorkspaceError MemberReleases( const std::set<std::string>&                         aItemIds,
+    kicad::mdw::WorkspaceError MemberReleases( const std::set<std::string>&                         aItemIds,
                                                      std::map<std::string, std::vector<MDW_GIT_RELEASE>>& aOut );
 
     /**
@@ -122,24 +122,24 @@ public:
      * that holds it, empty without a copy or when that is no regular file reached without links. Call with the
      * repository mutex held.
      */
-    kiapi::workspace::WorkspaceError MemberInfo( const std::string& aItemId, kiapi::workspace::ItemInfo& aOut,
+    kicad::mdw::WorkspaceError MemberInfo( const std::string& aItemId, kicad::mdw::ItemInfo& aOut,
                                                  std::string& aPath );
 
     /// The states the newest release of member aRequest.item_id() can move to. Call with the repository mutex held.
-    kiapi::workspace::WorkspaceError MemberTransitions( const kiapi::mdw::GetAvailableTransitionsRequest& aRequest,
-                                                        kiapi::mdw::GetAvailableTransitionsReply&         aReply );
+    kicad::mdw::WorkspaceError MemberTransitions( const kicad::mdw::GetAvailableTransitionsRequest& aRequest,
+                                                        kicad::mdw::GetAvailableTransitionsReply&         aReply );
 
     /**
      * Move the newest release of member aRequest.item_id() to the state aRequest names, by tagging its commit with the
      * next state tag and pushing that. A tag an earlier attempt with the same idempotency id left is finished
      * instead. Call with the repository mutex held.
      */
-    kiapi::workspace::WorkspaceError TransitionMember( const kiapi::mdw::TransitionLifecycleRequest& aRequest,
-                                                       kiapi::mdw::TransitionLifecycleReply&         aReply );
+    kicad::mdw::WorkspaceError TransitionMember( const kicad::mdw::TransitionLifecycleRequest& aRequest,
+                                                       kicad::mdw::TransitionLifecycleReply&         aReply );
 
     /// Member aItemId's published releases, newest first. Call with the repository mutex held.
-    kiapi::workspace::WorkspaceError MemberHistory( const std::string&                       aItemId,
-                                                    std::vector<kiapi::workspace::Revision>& aOut );
+    kicad::mdw::WorkspaceError MemberHistory( const std::string&                       aItemId,
+                                                    std::vector<kicad::mdw::Revision>& aOut );
 
     /// aLocator without credentials, a trailing slash or a remote's ".git", safe to show and stable as a key
     static std::string NormalisedLocator( const std::string& aLocator );
@@ -161,29 +161,29 @@ private:
     mutable FILE_REVISIONS m_revisions; ///< Guarded by m_repoMutex
     CLAIM_TEST             m_holdsClaim;
 
-    std::function<std::optional<std::string>( const std::string&, std::string&, kiapi::workspace::WorkspaceError& )>
+    std::function<std::optional<std::string>( const std::string&, std::string&, kicad::mdw::WorkspaceError& )>
             m_sourceMember;
 
-    std::function<kiapi::workspace::WorkspaceError(
-            const MDW_LIFECYCLE_STORE&, const kiapi::mdw::ReleaseRevisionRequest&, kiapi::mdw::ReleaseRevisionReply& )>
+    std::function<kicad::mdw::WorkspaceError(
+            const MDW_LIFECYCLE_STORE&, const kicad::mdw::ReleaseRevisionRequest&, kicad::mdw::ReleaseRevisionReply& )>
             m_releaseMember;
 
-    std::function<kiapi::workspace::WorkspaceError( const std::set<std::string>&,
+    std::function<kicad::mdw::WorkspaceError( const std::set<std::string>&,
                                                     std::map<std::string, std::vector<MDW_GIT_RELEASE>>& )>
             m_memberReleases;
 
-    std::function<kiapi::workspace::WorkspaceError( const std::string&, kiapi::workspace::ItemInfo&, std::string& )>
+    std::function<kicad::mdw::WorkspaceError( const std::string&, kicad::mdw::ItemInfo&, std::string& )>
             m_memberInfo;
 
-    std::function<kiapi::workspace::WorkspaceError( const std::string&, std::vector<kiapi::workspace::Revision>& )>
+    std::function<kicad::mdw::WorkspaceError( const std::string&, std::vector<kicad::mdw::Revision>& )>
             m_memberHistory;
 
-    std::function<kiapi::workspace::WorkspaceError( const kiapi::mdw::GetAvailableTransitionsRequest&,
-                                                    kiapi::mdw::GetAvailableTransitionsReply& )>
+    std::function<kicad::mdw::WorkspaceError( const kicad::mdw::GetAvailableTransitionsRequest&,
+                                                    kicad::mdw::GetAvailableTransitionsReply& )>
             m_memberTransitions;
 
-    std::function<kiapi::workspace::WorkspaceError( const kiapi::mdw::TransitionLifecycleRequest&,
-                                                    kiapi::mdw::TransitionLifecycleReply& )>
+    std::function<kicad::mdw::WorkspaceError( const kicad::mdw::TransitionLifecycleRequest&,
+                                                    kicad::mdw::TransitionLifecycleReply& )>
             m_transitionMember;
 };
 

@@ -27,11 +27,11 @@
 
 #include "mdw_call.h"
 
-#include <api/mdw/backend_review.pb.h>
+#include <kicad/mdw/backend_review.pb.h>
 
 #include <utility>
 
-namespace mdw = kiapi::mdw;
+namespace mdw = kicad::mdw;
 
 
 namespace
@@ -93,7 +93,7 @@ MDW_OP MDW_REVIEW::List( const MDW_ITEM_REF& aItem, const wxString& aRevisionId,
                 for( const mdw::Review& proto : aReply.reviews() )
                 {
                     mdw::Review                      review = stamped( proto, locator );
-                    const kiapi::workspace::ItemRef& item = review.item();
+                    const kicad::mdw::ItemRef& item = review.item();
 
                     // A review of another item must never vouch for this one
                     if( !item.item_id().empty()

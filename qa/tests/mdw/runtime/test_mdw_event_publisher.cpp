@@ -21,7 +21,7 @@
 
 #include <mdw_runtime/mdw_event_publisher.h>
 
-#include <api/mdw/mdw_envelope.pb.h>
+#include <kicad/mdw/mdw_envelope.pb.h>
 
 #include <nng/nng.h>
 #include <nng/protocol/reqrep0/rep.h>
@@ -38,8 +38,8 @@ const std::string TOKEN = "phases";
 
 void report( MDW_EVENT_PUBLISHER& aPublisher, std::uint64_t aDone, std::uint64_t aTotal, const std::string& aPhase )
 {
-    kiapi::workspace::EventEnvelope event;
-    event.set_type( kiapi::workspace::ET_PROGRESS );
+    kicad::mdw::EventEnvelope event;
+    event.set_type( kicad::mdw::ET_PROGRESS );
     event.mutable_progress()->set_done( aDone );
     event.mutable_progress()->set_total( aTotal );
     event.mutable_progress()->set_phase( aPhase );
@@ -66,13 +66,13 @@ std::string receive( nng_socket aClient, bool aAnswer = true )
 
     BOOST_REQUIRE_EQUAL( nng_recv( aClient, &message, &size, NNG_FLAG_ALLOC ), 0 );
 
-    kiapi::mdw::PublishEvent publish;
+    kicad::mdw::PublishEvent publish;
     BOOST_REQUIRE( publish.ParseFromArray( message, static_cast<int>( size ) ) );
     nng_free( message, size );
 
     if( aAnswer )
     {
-        kiapi::mdw::PublishEventAck ack;
+        kicad::mdw::PublishEventAck ack;
         ack.set_channel_token( TOKEN );
         ack.set_seq( publish.event().seq() );
 
@@ -80,7 +80,7 @@ std::string receive( nng_socket aClient, bool aAnswer = true )
         BOOST_REQUIRE_EQUAL( nng_send( aClient, reply.data(), reply.size(), 0 ), 0 );
     }
 
-    const kiapi::workspace::ProgressNotice& progress = publish.event().progress();
+    const kicad::mdw::ProgressNotice& progress = publish.event().progress();
     return progress.phase() + " " + std::to_string( progress.done() ) + "/" + std::to_string( progress.total() );
 }
 } // namespace

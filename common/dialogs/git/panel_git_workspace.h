@@ -378,12 +378,12 @@ private:
     std::optional<std::set<WORKSPACE_TREE_KEY>> m_expanded;       ///< Folders open in the full tree, once seen
     bool                                  m_treeFiltered = false; ///< The tree shows search results
 
-    std::vector<kiapi::workspace::LifecycleTransition> m_transitions; ///< The selected item's, empty until read
+    std::vector<kicad::mdw::LifecycleTransition> m_transitions; ///< The selected item's, empty until read
     MDW_OP                                             m_transitionsOp;
     bool                                               m_transitionsReading = false; ///< m_transitionsOp runs
     MDW_OP                                             m_transitionOp;
     bool                                               m_transitionPending = false; ///< m_transitionOp runs
-    kiapi::workspace::Permission                       m_transitionPermission; ///< The selection's, unknown until read
+    kicad::mdw::Permission                       m_transitionPermission; ///< The selection's, unknown until read
     MDW_OP                                             m_permissionsOp;
     bool                                               m_permissionsReading = false; ///< m_permissionsOp runs
 

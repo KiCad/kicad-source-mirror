@@ -62,7 +62,7 @@ struct LISTED_L
     std::map<wxString, MDW_MEMBER_ENTRY> members;
 };
 
-kiapi::mdw::PlacedPartStatus only( const std::optional<MDW_PART_FACTS>& aFacts )
+kicad::mdw::PlacedPartStatus only( const std::optional<MDW_PART_FACTS>& aFacts )
 {
     BOOST_REQUIRE( aFacts );
     BOOST_REQUIRE_EQUAL( aFacts->statuses.size(), 1 );
@@ -77,7 +77,7 @@ BOOST_AUTO_TEST_CASE( UnlistedFootprintIsUnverifiedNotReleased )
 {
     std::optional<MDW_PART_FACTS> facts = MdwListedFacts( { true, nullptr }, wxS( "L" ), REV1 );
 
-    BOOST_CHECK( only( facts ) == kiapi::mdw::PPS_UNVERIFIED );
+    BOOST_CHECK( only( facts ) == kicad::mdw::PPS_UNVERIFIED );
     BOOST_CHECK( !facts->message.IsEmpty() );
 }
 
@@ -95,7 +95,7 @@ BOOST_AUTO_TEST_CASE( MemberMissingFromListedLibraryIsNotCheckedIn )
 
     std::optional<MDW_PART_FACTS> facts = MdwListedFacts( library.Listing(), wxS( "C" ), REV1 );
 
-    BOOST_CHECK( only( facts ) == kiapi::mdw::PPS_UNKNOWN );
+    BOOST_CHECK( only( facts ) == kicad::mdw::PPS_UNKNOWN );
     BOOST_CHECK_EQUAL( facts->message, wxS( "Not checked in" ) );
 }
 
@@ -104,7 +104,7 @@ BOOST_AUTO_TEST_CASE( ListedWithoutReleaseIsNeverReleased )
 {
     LISTED_L library( {} );
 
-    BOOST_CHECK( only( MdwListedFacts( library.Listing(), wxS( "L" ), REV1 ) ) == kiapi::mdw::PPS_NEVER_RELEASED );
+    BOOST_CHECK( only( MdwListedFacts( library.Listing(), wxS( "L" ), REV1 ) ) == kicad::mdw::PPS_NEVER_RELEASED );
 }
 
 
@@ -115,13 +115,13 @@ BOOST_AUTO_TEST_CASE( OlderReleaseIsOutdatedAndKnowsItsRevision )
 
     std::optional<MDW_PART_FACTS> facts = MdwListedFacts( library.Listing(), wxS( "L" ), REV1 );
 
-    BOOST_CHECK( only( facts ) == kiapi::mdw::PPS_OUTDATED );
+    BOOST_CHECK( only( facts ) == kicad::mdw::PPS_OUTDATED );
     BOOST_CHECK_EQUAL( facts->matched_revision_label, wxS( "1" ) );
     BOOST_CHECK_EQUAL( facts->latest_revision_label, wxS( "2" ) );
 
-    BOOST_CHECK( only( MdwListedFacts( library.Listing(), wxS( "L" ), REV2 ) ) == kiapi::mdw::PPS_RELEASED );
+    BOOST_CHECK( only( MdwListedFacts( library.Listing(), wxS( "L" ), REV2 ) ) == kicad::mdw::PPS_RELEASED );
     BOOST_CHECK( only( MdwListedFacts( library.Listing(), wxS( "L" ), wxS( "v1:other" ) ) )
-                 == kiapi::mdw::PPS_DIFFERS );
+                 == kicad::mdw::PPS_DIFFERS );
 }
 
 
@@ -132,7 +132,7 @@ BOOST_AUTO_TEST_CASE( PlacedPartWithoutDigestIsUnknown )
 
     std::optional<MDW_PART_FACTS> facts = MdwListedFacts( library.Listing(), wxS( "L" ), wxEmptyString );
 
-    BOOST_CHECK( only( facts ) == kiapi::mdw::PPS_UNKNOWN );
+    BOOST_CHECK( only( facts ) == kicad::mdw::PPS_UNKNOWN );
     BOOST_CHECK_EQUAL( facts->message, wxS( "The placed part has no content fingerprint, so it cannot be compared" ) );
 }
 
@@ -144,7 +144,7 @@ BOOST_AUTO_TEST_CASE( TamperedNewestReleaseIsNotBlamedOnThePart )
 
     std::optional<MDW_PART_FACTS> facts = MdwListedLatestFacts( library.Listing(), wxS( "L" ) );
 
-    BOOST_CHECK( only( facts ) == kiapi::mdw::PPS_UNKNOWN );
+    BOOST_CHECK( only( facts ) == kicad::mdw::PPS_UNKNOWN );
     BOOST_CHECK_EQUAL( facts->message,
                        wxS( "The newest release has no content fingerprint, so it cannot be compared" ) );
 }
@@ -157,7 +157,7 @@ BOOST_AUTO_TEST_CASE( ChosenPartIsWeighedAsTheNewestRelease )
 
     std::optional<MDW_PART_FACTS> facts = MdwListedLatestFacts( library.Listing(), wxS( "L" ) );
 
-    BOOST_CHECK( only( facts ) == kiapi::mdw::PPS_RELEASED );
+    BOOST_CHECK( only( facts ) == kicad::mdw::PPS_RELEASED );
     BOOST_CHECK_EQUAL( facts->matched_revision_label, wxS( "2" ) );
 }
 
@@ -165,10 +165,10 @@ BOOST_AUTO_TEST_CASE( ChosenPartIsWeighedAsTheNewestRelease )
 BOOST_AUTO_TEST_CASE( StateAndPublicationOfTheMatchedReleaseCount )
 {
     LISTED_L obsolete( { release( wxS( "1" ), REV1, MDW_LIFECYCLE_CATEGORY::RESTRICTED ) } );
-    BOOST_CHECK( only( MdwListedFacts( obsolete.Listing(), wxS( "L" ), REV1 ) ) == kiapi::mdw::PPS_NOT_USABLE );
+    BOOST_CHECK( only( MdwListedFacts( obsolete.Listing(), wxS( "L" ), REV1 ) ) == kicad::mdw::PPS_NOT_USABLE );
 
     LISTED_L local( { release( wxS( "1" ), REV1, MDW_LIFECYCLE_CATEGORY::RELEASED, false ) } );
-    BOOST_CHECK( only( MdwListedFacts( local.Listing(), wxS( "L" ), REV1 ) ) == kiapi::mdw::PPS_UNPUBLISHED );
+    BOOST_CHECK( only( MdwListedFacts( local.Listing(), wxS( "L" ), REV1 ) ) == kicad::mdw::PPS_UNPUBLISHED );
 }
 
 

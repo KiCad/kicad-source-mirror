@@ -24,7 +24,7 @@
 #include <mdw/mdw_event_bus.h>
 #include <mdw/mdw_event_ingress.h>
 
-#include <api/workspace/workspace_types.pb.h>
+#include <kicad/mdw/types.pb.h>
 
 #include <condition_variable>
 #include <mutex>
@@ -196,9 +196,9 @@ BOOST_AUTO_TEST_CASE( UnreadableEventHoldsItsPlaceInTheSequence )
                 arrived.notify_all();
             } );
 
-    auto publish = [&]( const char* aWorkspace, uint64_t aSeq, kiapi::workspace::EventType aType )
+    auto publish = [&]( const char* aWorkspace, uint64_t aSeq, kicad::mdw::EventType aType )
     {
-        kiapi::workspace::EventEnvelope envelope;
+        kicad::mdw::EventEnvelope envelope;
         envelope.set_type( aType );
         envelope.set_workspace_id( aWorkspace );
         envelope.set_seq( aSeq );
@@ -209,13 +209,13 @@ BOOST_AUTO_TEST_CASE( UnreadableEventHoldsItsPlaceInTheSequence )
         bus.PublishFromBackend( *event );
     };
 
-    const auto unknown = static_cast<kiapi::workspace::EventType>( 99 );
+    const auto unknown = static_cast<kicad::mdw::EventType>( 99 );
 
-    publish( "a", 1, kiapi::workspace::ET_ITEM_LOCKED );
+    publish( "a", 1, kicad::mdw::ET_ITEM_LOCKED );
     publish( "a", 2, unknown );
-    publish( "a", 3, kiapi::workspace::ET_ITEM_UNLOCKED );
+    publish( "a", 3, kicad::mdw::ET_ITEM_UNLOCKED );
     publish( "b", 1, unknown );
-    publish( "b", 3, kiapi::workspace::ET_ITEM_LOCKED );
+    publish( "b", 3, kicad::mdw::ET_ITEM_LOCKED );
 
     MDW_EVENT end;
     end.item_id = wxS( "end" );

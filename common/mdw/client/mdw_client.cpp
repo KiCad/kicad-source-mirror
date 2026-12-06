@@ -353,7 +353,7 @@ std::vector<std::shared_ptr<MDW_SOURCE>> MDW_CLIENT::LibrarySources() const
 
     for( const IMPL::LIBRARY_SOURCE& entry : connect )
         fw->EnsureSessionAsync( entry.key, entry.binding, CONNECT_TIMEOUT_MS, entry.account, wxEmptyString,
-                                kiapi::mdw::BR_LIBRARY_SOURCE );
+                                kicad::mdw::BR_LIBRARY_SOURCE );
 
     return sources;
 }
@@ -471,7 +471,7 @@ void MDW_CLIENT::ConnectProject( PROJECT& aProject )
     fw->EnsureSessionAsync(
             path, binding, CONNECT_TIMEOUT_MS, MDW_SETUP::ProjectAccount( aProject, binding.backend_id ),
             repository ? KIGIT::PrivateKeyPath( aProject.GetLocalSettings().m_GitSSHKey ) : wxString(),
-            kiapi::mdw::BR_PROJECT, repository ? aProject.GetLocalSettings().m_WorkspaceLoginEndpoint : wxString() );
+            kicad::mdw::BR_PROJECT, repository ? aProject.GetLocalSettings().m_WorkspaceLoginEndpoint : wxString() );
 }
 
 

@@ -25,7 +25,7 @@
  * @file mdw_types.h
  * @brief Core enumerations and the shared result base for the Managed Design Workspace (MDW).
  *
- * Enum numbering matches workspace_types.proto so conversion is a plain cast.
+ * Enum numbering matches types.proto so conversion is a plain cast.
  */
 
 #ifndef MDW_TYPES_H
@@ -40,7 +40,7 @@
 /**
  * Every backend maps its native states onto one of these. PENDING_REVIEW and RESTRICTED block
  * writes, and RELEASED allows writes but warns on save. RESTRICTED is a policy-imposed read-only
- * state, independent of a per-user lock. Numbering matches kiapi.workspace.LifecycleCategory.
+ * state, independent of a per-user lock. Numbering matches kicad.mdw.LifecycleCategory.
  */
 enum class MDW_LIFECYCLE_CATEGORY
 {
@@ -59,7 +59,7 @@ struct MDW_LIFECYCLE_STATE
     bool                   not_for_new_designs = false; ///< Existing designs may keep it, new placements warn
 };
 
-/// What kind of document a file is. Numbering matches kiapi.workspace.DocumentKind.
+/// What kind of document a file is. Numbering matches kicad.mdw.DocumentKind.
 enum class MDW_DOCUMENT_KIND
 {
     UNKNOWN        = 0,
@@ -71,7 +71,7 @@ enum class MDW_DOCUMENT_KIND
     OTHER          = 6     ///< A file with no editor or differ
 };
 
-/// What kind of point in an item's history a revision is. Numbering matches kiapi.workspace.RevisionKind.
+/// What kind of point in an item's history a revision is. Numbering matches kicad.mdw.RevisionKind.
 enum class MDW_REVISION_KIND
 {
     UNKNOWN  = 0,
@@ -82,14 +82,14 @@ enum class MDW_REVISION_KIND
     RELEASE_REJECTED = 5   ///< Refused or withdrawn; it never released data
 };
 
-/// How a source's items reach the disk. Numbering matches kiapi.workspace.CheckinModel.
+/// How a source's items reach the disk. Numbering matches kicad.mdw.CheckinModel.
 enum class MDW_CHECKIN_MODEL
 {
     UPLOAD       = 0,      ///< Checkout downloads a copy and Checkin uploads it
     WORKING_COPY = 1       ///< Items are files in a working copy, committed in place by Checkin
 };
 
-/// Numbering matches kiapi.workspace.WorkspaceErrorCode
+/// Numbering matches kicad.mdw.WorkspaceErrorCode
 enum class MDW_ERROR_CODE
 {
     SUCCESS                   = 0,

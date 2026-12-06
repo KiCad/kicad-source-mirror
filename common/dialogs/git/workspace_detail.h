@@ -111,11 +111,11 @@ struct WORKSPACE_ACTION_FACTS
     bool          localFile = false; ///< The checkout or library copy exists on disk
     bool          openable = false;  ///< The host can open the file as the project tree does
     MDW_LOCK_INFO lock;
-    std::vector<kiapi::workspace::LifecycleTransition> transitions; ///< Empty when unread or not supported
+    std::vector<kicad::mdw::LifecycleTransition> transitions; ///< Empty when unread or not supported
     bool transitionsReading = false; ///< The transitions are being read and none are known yet
 
     /// The item's permission to transition, PS_UNKNOWN until read or where the source has no permissions
-    kiapi::workspace::Permission transition;
+    kicad::mdw::Permission transition;
 };
 
 

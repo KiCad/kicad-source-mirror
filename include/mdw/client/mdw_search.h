@@ -34,7 +34,7 @@
 #include <mdw/client/mdw_item.h>
 #include <mdw/client/mdw_op.h>
 
-#include <api/workspace/workspace_types.pb.h>
+#include <kicad/mdw/types.pb.h>
 
 #include <memory>
 #include <vector>
@@ -65,7 +65,7 @@ public:
     explicit MDW_SEARCH( std::shared_ptr<MDW_SOURCE> aSource );
 
     /// A field type this build does not know reads as AT_STRING
-    MDW_OP Fields( MDW_DONE<std::vector<kiapi::workspace::SearchField>> aDone );
+    MDW_OP Fields( MDW_DONE<std::vector<kicad::mdw::SearchField>> aDone );
     MDW_OP Run( const MDW_SEARCH_QUERY& aQuery, const MDW_PAGE& aPage, MDW_DONE<MDW_PAGED<MDW_ITEM_INFO>> aDone );
 
 private:

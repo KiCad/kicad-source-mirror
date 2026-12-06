@@ -523,13 +523,13 @@ void PANEL_SYMBOL_FIELDS_WORKSPACE::fetchActivity()
 void PANEL_SYMBOL_FIELDS_WORKSPACE::fetchEcoActivity()
 {
     // A missing sentence would read as no change orders, so a failed read says so
-    m_ecoOp = MdwReadAllPages<kiapi::mdw::Eco>(
-            [this]( const MDW_PAGE& aPage, MDW_DONE<MDW_PAGED<kiapi::mdw::Eco>> aDone )
+    m_ecoOp = MdwReadAllPages<kicad::mdw::Eco>(
+            [this]( const MDW_PAGE& aPage, MDW_DONE<MDW_PAGED<kicad::mdw::Eco>> aDone )
             {
                 return m_source->Ecos().List( { m_project }, false, aPage, std::move( aDone ) );
             },
             0,
-            [this]( const MDW_RESULT& aResult, const MDW_PAGED<kiapi::mdw::Eco>& aRead )
+            [this]( const MDW_RESULT& aResult, const MDW_PAGED<kicad::mdw::Eco>& aRead )
             {
                 if( !aResult.IsOk() )
                     m_ecoNote = readFailure( _( "Could not load change orders." ), aResult, m_source->Info().Name() );

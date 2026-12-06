@@ -23,7 +23,7 @@
 
 /**
  * @file mdw_proto_convert.h
- * @brief The one translation between kiapi.workspace protobufs and the
+ * @brief The one translation between kicad.mdw protobufs and the
  *        framework's wxString value structs.
  *
  * Keeping both directions of a type together stops one side gaining a field the other never learns about.
@@ -45,10 +45,10 @@
 #include <mdw/client/mdw_search.h>
 #include <mdw/client/mdw_types.h>
 
-#include <api/mdw/backend_base.pb.h>
-#include <api/mdw/backend_revisions.pb.h>
-#include <api/mdw/backend_shared_libs.pb.h>
-#include <api/workspace/workspace_types.pb.h>
+#include <kicad/mdw/backend_base.pb.h>
+#include <kicad/mdw/backend_revisions.pb.h>
+#include <kicad/mdw/backend_shared_libs.pb.h>
+#include <kicad/mdw/types.pb.h>
 
 #include <cstdint>
 #include <string>
@@ -60,247 +60,247 @@
 // Framework enums cross the wire only through these switches, so the proto alone carries the numbering
 
 /// An unset or unknown category may forbid editing, so it reads as the most guarded we know
-inline MDW_LIFECYCLE_CATEGORY MdwFromProto( kiapi::workspace::LifecycleCategory aCategory )
+inline MDW_LIFECYCLE_CATEGORY MdwFromProto( kicad::mdw::LifecycleCategory aCategory )
 {
     switch( aCategory )
     {
-    case kiapi::workspace::LC_EDITABLE:       return MDW_LIFECYCLE_CATEGORY::EDITABLE;
-    case kiapi::workspace::LC_PENDING_REVIEW: return MDW_LIFECYCLE_CATEGORY::PENDING_REVIEW;
-    case kiapi::workspace::LC_RELEASED:       return MDW_LIFECYCLE_CATEGORY::RELEASED;
-    case kiapi::workspace::LC_RESTRICTED:
-    case kiapi::workspace::LC_UNKNOWN:
+    case kicad::mdw::LC_EDITABLE:       return MDW_LIFECYCLE_CATEGORY::EDITABLE;
+    case kicad::mdw::LC_PENDING_REVIEW: return MDW_LIFECYCLE_CATEGORY::PENDING_REVIEW;
+    case kicad::mdw::LC_RELEASED:       return MDW_LIFECYCLE_CATEGORY::RELEASED;
+    case kicad::mdw::LC_RESTRICTED:
+    case kicad::mdw::LC_UNKNOWN:
     default:                                  return MDW_LIFECYCLE_CATEGORY::RESTRICTED;
     }
 }
 
 
-inline kiapi::workspace::LifecycleCategory MdwToProto( MDW_LIFECYCLE_CATEGORY aCategory )
+inline kicad::mdw::LifecycleCategory MdwToProto( MDW_LIFECYCLE_CATEGORY aCategory )
 {
     switch( aCategory )
     {
-    case MDW_LIFECYCLE_CATEGORY::EDITABLE:       return kiapi::workspace::LC_EDITABLE;
-    case MDW_LIFECYCLE_CATEGORY::PENDING_REVIEW: return kiapi::workspace::LC_PENDING_REVIEW;
-    case MDW_LIFECYCLE_CATEGORY::RESTRICTED:     return kiapi::workspace::LC_RESTRICTED;
-    case MDW_LIFECYCLE_CATEGORY::RELEASED:       return kiapi::workspace::LC_RELEASED;
+    case MDW_LIFECYCLE_CATEGORY::EDITABLE:       return kicad::mdw::LC_EDITABLE;
+    case MDW_LIFECYCLE_CATEGORY::PENDING_REVIEW: return kicad::mdw::LC_PENDING_REVIEW;
+    case MDW_LIFECYCLE_CATEGORY::RESTRICTED:     return kicad::mdw::LC_RESTRICTED;
+    case MDW_LIFECYCLE_CATEGORY::RELEASED:       return kicad::mdw::LC_RELEASED;
     }
 
-    return kiapi::workspace::LC_RESTRICTED;
+    return kicad::mdw::LC_RESTRICTED;
 }
 
 
 /// An unknown change outcome must not read as applied
-inline MDW_CHANGE_OUTCOME MdwFromProto( kiapi::workspace::ChangeOutcome aOutcome )
+inline MDW_CHANGE_OUTCOME MdwFromProto( kicad::mdw::ChangeOutcome aOutcome )
 {
     switch( aOutcome )
     {
-    case kiapi::workspace::CO_UNKNOWN: return MDW_CHANGE_OUTCOME::UNKNOWN;
-    case kiapi::workspace::CO_APPLIED: return MDW_CHANGE_OUTCOME::APPLIED;
-    case kiapi::workspace::CO_PENDING:
+    case kicad::mdw::CO_UNKNOWN: return MDW_CHANGE_OUTCOME::UNKNOWN;
+    case kicad::mdw::CO_APPLIED: return MDW_CHANGE_OUTCOME::APPLIED;
+    case kicad::mdw::CO_PENDING:
     default:                           return MDW_CHANGE_OUTCOME::PENDING;
     }
 }
 
 
 /// An absent code is no success, and one from a newer protocol reads as INTERNAL keeping its message
-inline MDW_ERROR_CODE MdwFromProto( kiapi::workspace::WorkspaceErrorCode aCode )
+inline MDW_ERROR_CODE MdwFromProto( kicad::mdw::WorkspaceErrorCode aCode )
 {
     switch( aCode )
     {
-    case kiapi::workspace::WE_OK:                       return MDW_ERROR_CODE::SUCCESS;
-    case kiapi::workspace::WE_NOT_SUPPORTED:            return MDW_ERROR_CODE::NOT_SUPPORTED;
-    case kiapi::workspace::WE_NOT_AUTHENTICATED:        return MDW_ERROR_CODE::NOT_AUTHENTICATED;
-    case kiapi::workspace::WE_AUTH_FAILED:              return MDW_ERROR_CODE::AUTH_FAILED;
-    case kiapi::workspace::WE_PERMISSION_DENIED:        return MDW_ERROR_CODE::PERMISSION_DENIED;
-    case kiapi::workspace::WE_NETWORK:                  return MDW_ERROR_CODE::NETWORK;
-    case kiapi::workspace::WE_TIMEOUT:                  return MDW_ERROR_CODE::TIMEOUT;
-    case kiapi::workspace::WE_LOCK_CONFLICT:            return MDW_ERROR_CODE::LOCK_CONFLICT;
-    case kiapi::workspace::WE_NOT_LOCK_OWNER:           return MDW_ERROR_CODE::NOT_LOCK_OWNER;
-    case kiapi::workspace::WE_ITEM_NOT_FOUND:           return MDW_ERROR_CODE::ITEM_NOT_FOUND;
-    case kiapi::workspace::WE_REVISION_NOT_FOUND:       return MDW_ERROR_CODE::REVISION_NOT_FOUND;
-    case kiapi::workspace::WE_VERSION_CONFLICT:         return MDW_ERROR_CODE::VERSION_CONFLICT;
-    case kiapi::workspace::WE_INVALID_STATE_TRANSITION: return MDW_ERROR_CODE::INVALID_STATE_TRANSITION;
-    case kiapi::workspace::WE_NO_CHANGES:               return MDW_ERROR_CODE::NO_CHANGES;
-    case kiapi::workspace::WE_CANCELLED:                return MDW_ERROR_CODE::CANCELLED;
-    case kiapi::workspace::WE_INVALID_PARAMETER:        return MDW_ERROR_CODE::INVALID_PARAMETER;
-    case kiapi::workspace::WE_BACKEND_LOST:             return MDW_ERROR_CODE::BACKEND_LOST;
-    case kiapi::workspace::WE_PROTOCOL:                 return MDW_ERROR_CODE::PROTOCOL;
-    case kiapi::workspace::WE_RATE_LIMITED:             return MDW_ERROR_CODE::RATE_LIMITED;
-    case kiapi::workspace::WE_BUSY:                     return MDW_ERROR_CODE::BUSY;
-    case kiapi::workspace::WE_UNTRUSTED_HOST:           return MDW_ERROR_CODE::UNTRUSTED_HOST;
-    case kiapi::workspace::WE_COPY_BEHIND:              return MDW_ERROR_CODE::COPY_BEHIND;
-    case kiapi::workspace::WE_INTERNAL:
-    case kiapi::workspace::WE_UNKNOWN:
+    case kicad::mdw::WE_OK:                       return MDW_ERROR_CODE::SUCCESS;
+    case kicad::mdw::WE_NOT_SUPPORTED:            return MDW_ERROR_CODE::NOT_SUPPORTED;
+    case kicad::mdw::WE_NOT_AUTHENTICATED:        return MDW_ERROR_CODE::NOT_AUTHENTICATED;
+    case kicad::mdw::WE_AUTH_FAILED:              return MDW_ERROR_CODE::AUTH_FAILED;
+    case kicad::mdw::WE_PERMISSION_DENIED:        return MDW_ERROR_CODE::PERMISSION_DENIED;
+    case kicad::mdw::WE_NETWORK:                  return MDW_ERROR_CODE::NETWORK;
+    case kicad::mdw::WE_TIMEOUT:                  return MDW_ERROR_CODE::TIMEOUT;
+    case kicad::mdw::WE_LOCK_CONFLICT:            return MDW_ERROR_CODE::LOCK_CONFLICT;
+    case kicad::mdw::WE_NOT_LOCK_OWNER:           return MDW_ERROR_CODE::NOT_LOCK_OWNER;
+    case kicad::mdw::WE_ITEM_NOT_FOUND:           return MDW_ERROR_CODE::ITEM_NOT_FOUND;
+    case kicad::mdw::WE_REVISION_NOT_FOUND:       return MDW_ERROR_CODE::REVISION_NOT_FOUND;
+    case kicad::mdw::WE_VERSION_CONFLICT:         return MDW_ERROR_CODE::VERSION_CONFLICT;
+    case kicad::mdw::WE_INVALID_STATE_TRANSITION: return MDW_ERROR_CODE::INVALID_STATE_TRANSITION;
+    case kicad::mdw::WE_NO_CHANGES:               return MDW_ERROR_CODE::NO_CHANGES;
+    case kicad::mdw::WE_CANCELLED:                return MDW_ERROR_CODE::CANCELLED;
+    case kicad::mdw::WE_INVALID_PARAMETER:        return MDW_ERROR_CODE::INVALID_PARAMETER;
+    case kicad::mdw::WE_BACKEND_LOST:             return MDW_ERROR_CODE::BACKEND_LOST;
+    case kicad::mdw::WE_PROTOCOL:                 return MDW_ERROR_CODE::PROTOCOL;
+    case kicad::mdw::WE_RATE_LIMITED:             return MDW_ERROR_CODE::RATE_LIMITED;
+    case kicad::mdw::WE_BUSY:                     return MDW_ERROR_CODE::BUSY;
+    case kicad::mdw::WE_UNTRUSTED_HOST:           return MDW_ERROR_CODE::UNTRUSTED_HOST;
+    case kicad::mdw::WE_COPY_BEHIND:              return MDW_ERROR_CODE::COPY_BEHIND;
+    case kicad::mdw::WE_INTERNAL:
+    case kicad::mdw::WE_UNKNOWN:
     default:                                            return MDW_ERROR_CODE::INTERNAL;
     }
 }
 
 
 /// An unset model reads as an upload, which assumes nothing of the disk
-inline MDW_CHECKIN_MODEL MdwFromProto( kiapi::workspace::CheckinModel aModel )
+inline MDW_CHECKIN_MODEL MdwFromProto( kicad::mdw::CheckinModel aModel )
 {
     switch( aModel )
     {
-    case kiapi::workspace::CM_WORKING_COPY: return MDW_CHECKIN_MODEL::WORKING_COPY;
-    case kiapi::workspace::CM_UPLOAD:
-    case kiapi::workspace::CM_UNKNOWN:
+    case kicad::mdw::CM_WORKING_COPY: return MDW_CHECKIN_MODEL::WORKING_COPY;
+    case kicad::mdw::CM_UPLOAD:
+    case kicad::mdw::CM_UNKNOWN:
     default:                                return MDW_CHECKIN_MODEL::UPLOAD;
     }
 }
 
 
 /// A group from a newer protocol reads as UNKNOWN, which no caller can use
-inline MDW_CAPABILITY_GROUP MdwFromProto( kiapi::workspace::CapabilityGroup aGroup )
+inline MDW_CAPABILITY_GROUP MdwFromProto( kicad::mdw::CapabilityGroup aGroup )
 {
     switch( aGroup )
     {
-    case kiapi::workspace::CG_LOCKING:          return MDW_CAPABILITY_GROUP::LOCKING;
-    case kiapi::workspace::CG_REVISIONS:        return MDW_CAPABILITY_GROUP::REVISIONS;
-    case kiapi::workspace::CG_LIFECYCLE:        return MDW_CAPABILITY_GROUP::LIFECYCLE;
-    case kiapi::workspace::CG_EVENTS:           return MDW_CAPABILITY_GROUP::EVENTS;
-    case kiapi::workspace::CG_SEARCH:           return MDW_CAPABILITY_GROUP::SEARCH;
-    case kiapi::workspace::CG_SHARED_LIBRARIES: return MDW_CAPABILITY_GROUP::SHARED_LIBRARIES;
-    case kiapi::workspace::CG_BOM:              return MDW_CAPABILITY_GROUP::BOM;
-    case kiapi::workspace::CG_ECO:              return MDW_CAPABILITY_GROUP::ECO;
-    case kiapi::workspace::CG_REVIEW:           return MDW_CAPABILITY_GROUP::REVIEW;
-    case kiapi::workspace::CG_PARTS:            return MDW_CAPABILITY_GROUP::PARTS;
-    case kiapi::workspace::CG_PERMISSIONS:      return MDW_CAPABILITY_GROUP::PERMISSIONS;
-    case kiapi::workspace::CG_UNKNOWN:
+    case kicad::mdw::CG_LOCKING:          return MDW_CAPABILITY_GROUP::LOCKING;
+    case kicad::mdw::CG_REVISIONS:        return MDW_CAPABILITY_GROUP::REVISIONS;
+    case kicad::mdw::CG_LIFECYCLE:        return MDW_CAPABILITY_GROUP::LIFECYCLE;
+    case kicad::mdw::CG_EVENTS:           return MDW_CAPABILITY_GROUP::EVENTS;
+    case kicad::mdw::CG_SEARCH:           return MDW_CAPABILITY_GROUP::SEARCH;
+    case kicad::mdw::CG_SHARED_LIBRARIES: return MDW_CAPABILITY_GROUP::SHARED_LIBRARIES;
+    case kicad::mdw::CG_BOM:              return MDW_CAPABILITY_GROUP::BOM;
+    case kicad::mdw::CG_ECO:              return MDW_CAPABILITY_GROUP::ECO;
+    case kicad::mdw::CG_REVIEW:           return MDW_CAPABILITY_GROUP::REVIEW;
+    case kicad::mdw::CG_PARTS:            return MDW_CAPABILITY_GROUP::PARTS;
+    case kicad::mdw::CG_PERMISSIONS:      return MDW_CAPABILITY_GROUP::PERMISSIONS;
+    case kicad::mdw::CG_UNKNOWN:
     default:                                    return MDW_CAPABILITY_GROUP::UNKNOWN;
     }
 }
 
 
-inline MDW_DOCUMENT_KIND MdwFromProto( kiapi::workspace::DocumentKind aKind )
+inline MDW_DOCUMENT_KIND MdwFromProto( kicad::mdw::DocumentKind aKind )
 {
     switch( aKind )
     {
-    case kiapi::workspace::DK_PROJECT:        return MDW_DOCUMENT_KIND::PROJECT;
-    case kiapi::workspace::DK_SCHEMATIC:      return MDW_DOCUMENT_KIND::SCHEMATIC;
-    case kiapi::workspace::DK_BOARD:          return MDW_DOCUMENT_KIND::BOARD;
-    case kiapi::workspace::DK_SYMBOL_LIBRARY: return MDW_DOCUMENT_KIND::SYMBOL_LIBRARY;
-    case kiapi::workspace::DK_FOOTPRINT:      return MDW_DOCUMENT_KIND::FOOTPRINT;
-    case kiapi::workspace::DK_OTHER:          return MDW_DOCUMENT_KIND::OTHER;
-    case kiapi::workspace::DK_UNKNOWN:
+    case kicad::mdw::DK_PROJECT:        return MDW_DOCUMENT_KIND::PROJECT;
+    case kicad::mdw::DK_SCHEMATIC:      return MDW_DOCUMENT_KIND::SCHEMATIC;
+    case kicad::mdw::DK_BOARD:          return MDW_DOCUMENT_KIND::BOARD;
+    case kicad::mdw::DK_SYMBOL_LIBRARY: return MDW_DOCUMENT_KIND::SYMBOL_LIBRARY;
+    case kicad::mdw::DK_FOOTPRINT:      return MDW_DOCUMENT_KIND::FOOTPRINT;
+    case kicad::mdw::DK_OTHER:          return MDW_DOCUMENT_KIND::OTHER;
+    case kicad::mdw::DK_UNKNOWN:
     default:                                  return MDW_DOCUMENT_KIND::UNKNOWN;
     }
 }
 
 
-inline MDW_REVISION_KIND MdwFromProto( kiapi::workspace::RevisionKind aKind )
+inline MDW_REVISION_KIND MdwFromProto( kicad::mdw::RevisionKind aKind )
 {
     switch( aKind )
     {
-    case kiapi::workspace::RK_CHECKIN:          return MDW_REVISION_KIND::CHECKIN;
-    case kiapi::workspace::RK_RELEASE:          return MDW_REVISION_KIND::RELEASE;
-    case kiapi::workspace::RK_BASELINE:         return MDW_REVISION_KIND::BASELINE;
-    case kiapi::workspace::RK_RELEASE_PENDING:  return MDW_REVISION_KIND::RELEASE_PENDING;
-    case kiapi::workspace::RK_RELEASE_REJECTED: return MDW_REVISION_KIND::RELEASE_REJECTED;
-    case kiapi::workspace::RK_UNKNOWN:
+    case kicad::mdw::RK_CHECKIN:          return MDW_REVISION_KIND::CHECKIN;
+    case kicad::mdw::RK_RELEASE:          return MDW_REVISION_KIND::RELEASE;
+    case kicad::mdw::RK_BASELINE:         return MDW_REVISION_KIND::BASELINE;
+    case kicad::mdw::RK_RELEASE_PENDING:  return MDW_REVISION_KIND::RELEASE_PENDING;
+    case kicad::mdw::RK_RELEASE_REJECTED: return MDW_REVISION_KIND::RELEASE_REJECTED;
+    case kicad::mdw::RK_UNKNOWN:
     default:                                    return MDW_REVISION_KIND::UNKNOWN;
     }
 }
 
 
-inline MDW_PENDING_STATUS MdwFromProto( kiapi::workspace::PendingChangeStatus aStatus )
+inline MDW_PENDING_STATUS MdwFromProto( kicad::mdw::PendingChangeStatus aStatus )
 {
     switch( aStatus )
     {
-    case kiapi::workspace::PCS_PENDING:   return MDW_PENDING_STATUS::PENDING;
-    case kiapi::workspace::PCS_APPLIED:   return MDW_PENDING_STATUS::APPLIED;
-    case kiapi::workspace::PCS_REJECTED:  return MDW_PENDING_STATUS::REJECTED;
-    case kiapi::workspace::PCS_WITHDRAWN: return MDW_PENDING_STATUS::WITHDRAWN;
-    case kiapi::workspace::PCS_UNKNOWN:
+    case kicad::mdw::PCS_PENDING:   return MDW_PENDING_STATUS::PENDING;
+    case kicad::mdw::PCS_APPLIED:   return MDW_PENDING_STATUS::APPLIED;
+    case kicad::mdw::PCS_REJECTED:  return MDW_PENDING_STATUS::REJECTED;
+    case kicad::mdw::PCS_WITHDRAWN: return MDW_PENDING_STATUS::WITHDRAWN;
+    case kicad::mdw::PCS_UNKNOWN:
     default:                              return MDW_PENDING_STATUS::UNKNOWN;
     }
 }
 
 
-inline MDW_CHANGE_TYPE MdwFromProto( kiapi::mdw::ChangeType aChange )
+inline MDW_CHANGE_TYPE MdwFromProto( kicad::mdw::ChangeType aChange )
 {
     switch( aChange )
     {
-    case kiapi::mdw::CT_ADDED:    return MDW_CHANGE_TYPE::ADDED;
-    case kiapi::mdw::CT_REMOVED:  return MDW_CHANGE_TYPE::REMOVED;
-    case kiapi::mdw::CT_MODIFIED: return MDW_CHANGE_TYPE::MODIFIED;
-    case kiapi::mdw::CT_UNKNOWN:
+    case kicad::mdw::CT_ADDED:    return MDW_CHANGE_TYPE::ADDED;
+    case kicad::mdw::CT_REMOVED:  return MDW_CHANGE_TYPE::REMOVED;
+    case kicad::mdw::CT_MODIFIED: return MDW_CHANGE_TYPE::MODIFIED;
+    case kicad::mdw::CT_UNKNOWN:
     default:                      return MDW_CHANGE_TYPE::UNKNOWN;
     }
 }
 
 
-inline MDW_EVENT_TYPE MdwFromProto( kiapi::workspace::EventType aType )
+inline MDW_EVENT_TYPE MdwFromProto( kicad::mdw::EventType aType )
 {
     switch( aType )
     {
-    case kiapi::workspace::ET_ITEM_LOCKED:                return MDW_EVENT_TYPE::ITEM_LOCKED;
-    case kiapi::workspace::ET_ITEM_UNLOCKED:              return MDW_EVENT_TYPE::ITEM_UNLOCKED;
-    case kiapi::workspace::ET_REVISION_CHECKED_IN:        return MDW_EVENT_TYPE::REVISION_CHECKED_IN;
-    case kiapi::workspace::ET_LIFECYCLE_CATEGORY_CHANGED: return MDW_EVENT_TYPE::LIFECYCLE_CATEGORY_CHANGED;
-    case kiapi::workspace::ET_REVISION_RELEASED:          return MDW_EVENT_TYPE::REVISION_RELEASED;
-    case kiapi::workspace::ET_PENDING_RESOLVED:           return MDW_EVENT_TYPE::PENDING_RESOLVED;
-    case kiapi::workspace::ET_CAPABILITIES_CHANGED:       return MDW_EVENT_TYPE::CAPABILITIES_CHANGED;
-    case kiapi::workspace::ET_LIBRARY_CHANGED:            return MDW_EVENT_TYPE::LIBRARY_CHANGED;
-    case kiapi::workspace::ET_PROGRESS:                   return MDW_EVENT_TYPE::PROGRESS;
-    case kiapi::workspace::ET_UNKNOWN:
+    case kicad::mdw::ET_ITEM_LOCKED:                return MDW_EVENT_TYPE::ITEM_LOCKED;
+    case kicad::mdw::ET_ITEM_UNLOCKED:              return MDW_EVENT_TYPE::ITEM_UNLOCKED;
+    case kicad::mdw::ET_REVISION_CHECKED_IN:        return MDW_EVENT_TYPE::REVISION_CHECKED_IN;
+    case kicad::mdw::ET_LIFECYCLE_CATEGORY_CHANGED: return MDW_EVENT_TYPE::LIFECYCLE_CATEGORY_CHANGED;
+    case kicad::mdw::ET_REVISION_RELEASED:          return MDW_EVENT_TYPE::REVISION_RELEASED;
+    case kicad::mdw::ET_PENDING_RESOLVED:           return MDW_EVENT_TYPE::PENDING_RESOLVED;
+    case kicad::mdw::ET_CAPABILITIES_CHANGED:       return MDW_EVENT_TYPE::CAPABILITIES_CHANGED;
+    case kicad::mdw::ET_LIBRARY_CHANGED:            return MDW_EVENT_TYPE::LIBRARY_CHANGED;
+    case kicad::mdw::ET_PROGRESS:                   return MDW_EVENT_TYPE::PROGRESS;
+    case kicad::mdw::ET_UNKNOWN:
     default:                                              return MDW_EVENT_TYPE::UNKNOWN;
     }
 }
 
 
-inline MDW_MEMBER_KIND MdwFromProto( kiapi::workspace::MemberKind aKind )
+inline MDW_MEMBER_KIND MdwFromProto( kicad::mdw::MemberKind aKind )
 {
     switch( aKind )
     {
-    case kiapi::workspace::MK_SYMBOL:    return MDW_MEMBER_KIND::SYMBOL;
-    case kiapi::workspace::MK_FOOTPRINT: return MDW_MEMBER_KIND::FOOTPRINT;
-    case kiapi::workspace::MK_UNKNOWN:
+    case kicad::mdw::MK_SYMBOL:    return MDW_MEMBER_KIND::SYMBOL;
+    case kicad::mdw::MK_FOOTPRINT: return MDW_MEMBER_KIND::FOOTPRINT;
+    case kicad::mdw::MK_UNKNOWN:
     default:                             return MDW_MEMBER_KIND::UNKNOWN;
     }
 }
 
 
-inline MDW_LIBRARY_TYPE MdwFromProto( kiapi::mdw::SharedLibType aType )
+inline MDW_LIBRARY_TYPE MdwFromProto( kicad::mdw::SharedLibType aType )
 {
     switch( aType )
     {
-    case kiapi::mdw::SLT_SYMBOL:    return MDW_LIBRARY_TYPE::SYMBOL;
-    case kiapi::mdw::SLT_FOOTPRINT: return MDW_LIBRARY_TYPE::FOOTPRINT;
-    case kiapi::mdw::SLT_UNKNOWN:
+    case kicad::mdw::SLT_SYMBOL:    return MDW_LIBRARY_TYPE::SYMBOL;
+    case kicad::mdw::SLT_FOOTPRINT: return MDW_LIBRARY_TYPE::FOOTPRINT;
+    case kicad::mdw::SLT_UNKNOWN:
     default:                        return MDW_LIBRARY_TYPE::UNKNOWN;
     }
 }
 
 
 /// A severity this build does not know blocks, since only an exception may release such a part
-inline MDW_SEVERITY MdwFromProto( kiapi::mdw::Severity aSeverity )
+inline MDW_SEVERITY MdwFromProto( kicad::mdw::Severity aSeverity )
 {
     switch( aSeverity )
     {
-    case kiapi::mdw::SEV_NONE:    return MDW_SEVERITY::NONE;
-    case kiapi::mdw::SEV_WARNING: return MDW_SEVERITY::WARNING;
-    case kiapi::mdw::SEV_ERROR:
-    case kiapi::mdw::SEV_UNKNOWN:
+    case kicad::mdw::SEV_NONE:    return MDW_SEVERITY::NONE;
+    case kicad::mdw::SEV_WARNING: return MDW_SEVERITY::WARNING;
+    case kicad::mdw::SEV_ERROR:
+    case kicad::mdw::SEV_UNKNOWN:
     default:                      return MDW_SEVERITY::BLOCKING;
     }
 }
 
 
 /// An unset or unknown hold reads as LOCKED, which no release step clears
-inline MDW_BASELINE_HOLD MdwFromProto( kiapi::mdw::BaselineHold aHold )
+inline MDW_BASELINE_HOLD MdwFromProto( kicad::mdw::BaselineHold aHold )
 {
     switch( aHold )
     {
-    case kiapi::mdw::HOLD_UNCOMMITTED: return MDW_BASELINE_HOLD::UNCOMMITTED;
-    case kiapi::mdw::HOLD_BACKEND:     return MDW_BASELINE_HOLD::BACKEND;
-    case kiapi::mdw::HOLD_NONE:        return MDW_BASELINE_HOLD::NONE;
-    case kiapi::mdw::HOLD_LOCKED:
-    case kiapi::mdw::HOLD_UNKNOWN:
+    case kicad::mdw::HOLD_UNCOMMITTED: return MDW_BASELINE_HOLD::UNCOMMITTED;
+    case kicad::mdw::HOLD_BACKEND:     return MDW_BASELINE_HOLD::BACKEND;
+    case kicad::mdw::HOLD_NONE:        return MDW_BASELINE_HOLD::NONE;
+    case kicad::mdw::HOLD_LOCKED:
+    case kicad::mdw::HOLD_UNKNOWN:
     default:                           return MDW_BASELINE_HOLD::LOCKED;
     }
 }
 
 
-inline void MdwSanitize( kiapi::workspace::CustomState& aState )
+inline void MdwSanitize( kicad::mdw::CustomState& aState )
 {
     aState.set_category( MdwToProto( MdwFromProto( aState.category() ) ) );
 }
@@ -308,16 +308,16 @@ inline void MdwSanitize( kiapi::workspace::CustomState& aState )
 
 /// A state from a newer protocol offers the action and lets its call decide, and its reason is scrubbed like any
 /// backend text
-inline void MdwSanitize( kiapi::workspace::Permission& aPermission )
+inline void MdwSanitize( kicad::mdw::Permission& aPermission )
 {
-    if( !kiapi::workspace::PermissionState_IsValid( aPermission.state() ) )
-        aPermission.set_state( kiapi::workspace::PS_UNKNOWN );
+    if( !kicad::mdw::PermissionState_IsValid( aPermission.state() ) )
+        aPermission.set_state( kicad::mdw::PS_UNKNOWN );
 
     aPermission.set_reason( MdwScrubBackendText( wxString::FromUTF8( aPermission.reason() ) ).utf8_string() );
 }
 
 
-inline void MdwSanitize( kiapi::workspace::LifecycleTransition& aTransition )
+inline void MdwSanitize( kicad::mdw::LifecycleTransition& aTransition )
 {
     aTransition.set_target_category( MdwToProto( MdwFromProto( aTransition.target_category() ) ) );
     MdwSanitize( *aTransition.mutable_permission() );
@@ -350,7 +350,7 @@ inline std::int64_t MdwToUnixTime( const wxDateTime& aTime )
 }
 
 
-inline MDW_VERSION MdwToStruct( const kiapi::workspace::Version& aProto )
+inline MDW_VERSION MdwToStruct( const kicad::mdw::Version& aProto )
 {
     MDW_VERSION version;
     version.major = aProto.major();
@@ -362,7 +362,7 @@ inline MDW_VERSION MdwToStruct( const kiapi::workspace::Version& aProto )
 }
 
 
-inline MDW_BACKEND_INFO MdwToStruct( const kiapi::workspace::BackendInfo& aProto )
+inline MDW_BACKEND_INFO MdwToStruct( const kicad::mdw::BackendInfo& aProto )
 {
     MDW_BACKEND_INFO info;
     info.backend_id = MdwFromUtf8( aProto.backend_id() );
@@ -376,19 +376,19 @@ inline MDW_BACKEND_INFO MdwToStruct( const kiapi::workspace::BackendInfo& aProto
 }
 
 
-inline MDW_CAPABILITIES MdwToStruct( const kiapi::workspace::Capabilities& aProto )
+inline MDW_CAPABILITIES MdwToStruct( const kicad::mdw::Capabilities& aProto )
 {
     MDW_CAPABILITIES caps;
 
     for( int group : aProto.groups() )
     {
-        MDW_CAPABILITY_GROUP known = MdwFromProto( static_cast<kiapi::workspace::CapabilityGroup>( group ) );
+        MDW_CAPABILITY_GROUP known = MdwFromProto( static_cast<kicad::mdw::CapabilityGroup>( group ) );
 
         if( known != MDW_CAPABILITY_GROUP::UNKNOWN )
             caps.groups.insert( known );
     }
 
-    for( kiapi::workspace::CustomState state : aProto.custom_states() )
+    for( kicad::mdw::CustomState state : aProto.custom_states() )
     {
         MdwSanitize( state );
         caps.custom_states.push_back( std::move( state ) );
@@ -399,14 +399,14 @@ inline MDW_CAPABILITIES MdwToStruct( const kiapi::workspace::Capabilities& aProt
 }
 
 
-inline void MdwToProto( kiapi::workspace::SearchFilter* aOut, const MDW_SEARCH_FILTER& aFilter )
+inline void MdwToProto( kicad::mdw::SearchFilter* aOut, const MDW_SEARCH_FILTER& aFilter )
 {
     aOut->set_field_id( MdwToUtf8( aFilter.field_id ) );
     aOut->set_value( MdwToUtf8( aFilter.value ) );
 }
 
 
-inline MDW_LIFECYCLE_STATE MdwToStruct( const kiapi::workspace::LifecycleState& aProto )
+inline MDW_LIFECYCLE_STATE MdwToStruct( const kicad::mdw::LifecycleState& aProto )
 {
     MDW_LIFECYCLE_STATE state;
     state.category = MdwFromProto( aProto.category() );
@@ -417,7 +417,7 @@ inline MDW_LIFECYCLE_STATE MdwToStruct( const kiapi::workspace::LifecycleState& 
 }
 
 
-inline void MdwToProto( kiapi::workspace::LifecycleState* aOut, const MDW_LIFECYCLE_STATE& aState )
+inline void MdwToProto( kicad::mdw::LifecycleState* aOut, const MDW_LIFECYCLE_STATE& aState )
 {
     aOut->set_category( MdwToProto( aState.category ) );
     aOut->set_state_id( MdwToUtf8( aState.state_id ) );
@@ -425,7 +425,7 @@ inline void MdwToProto( kiapi::workspace::LifecycleState* aOut, const MDW_LIFECY
 }
 
 
-inline MDW_PENDING_CHANGE MdwToStruct( const kiapi::workspace::PendingChange& aProto )
+inline MDW_PENDING_CHANGE MdwToStruct( const kicad::mdw::PendingChange& aProto )
 {
     MDW_PENDING_CHANGE pending;
     pending.change_id = MdwFromUtf8( aProto.change_id() );
@@ -439,7 +439,7 @@ inline MDW_PENDING_CHANGE MdwToStruct( const kiapi::workspace::PendingChange& aP
 
 
 /// The holder's display name is only ever shown, so it is scrubbed here, and owner_id is kept as sent
-inline MDW_LOCK_INFO MdwToStruct( const kiapi::workspace::LockInfo& aProto )
+inline MDW_LOCK_INFO MdwToStruct( const kicad::mdw::LockInfo& aProto )
 {
     MDW_LOCK_INFO info;
     info.is_locked = aProto.is_locked();
@@ -454,7 +454,7 @@ inline MDW_LOCK_INFO MdwToStruct( const kiapi::workspace::LockInfo& aProto )
 
 
 /// The release texts are only ever shown, so they are scrubbed here
-inline MDW_LOCK_RELEASE MdwToStruct( const kiapi::workspace::LockRelease& aProto )
+inline MDW_LOCK_RELEASE MdwToStruct( const kicad::mdw::LockRelease& aProto )
 {
     MDW_LOCK_RELEASE release;
     release.released_by = MdwScrubBackendText( MdwFromUtf8( aProto.released_by() ) );
@@ -465,7 +465,7 @@ inline MDW_LOCK_RELEASE MdwToStruct( const kiapi::workspace::LockRelease& aProto
 }
 
 
-inline void MdwToProto( kiapi::workspace::LockInfo* aOut, const MDW_LOCK_INFO& aLock )
+inline void MdwToProto( kicad::mdw::LockInfo* aOut, const MDW_LOCK_INFO& aLock )
 {
     aOut->set_is_locked( aLock.is_locked );
     aOut->set_owner_id( MdwToUtf8( aLock.owner_id ) );
@@ -476,7 +476,7 @@ inline void MdwToProto( kiapi::workspace::LockInfo* aOut, const MDW_LOCK_INFO& a
 }
 
 
-inline MDW_ITEM_INFO MdwToStruct( const kiapi::workspace::ItemInfo& aProto )
+inline MDW_ITEM_INFO MdwToStruct( const kicad::mdw::ItemInfo& aProto )
 {
     MDW_ITEM_INFO info;
     info.item_id = MdwFromUtf8( aProto.item_id() );
@@ -497,7 +497,7 @@ inline MDW_ITEM_INFO MdwToStruct( const kiapi::workspace::ItemInfo& aProto )
 }
 
 
-inline MDW_FOLDER MdwToStruct( const kiapi::workspace::Folder& aProto )
+inline MDW_FOLDER MdwToStruct( const kicad::mdw::Folder& aProto )
 {
     MDW_FOLDER folder;
     folder.folder_id = MdwFromUtf8( aProto.folder_id() );
@@ -509,7 +509,7 @@ inline MDW_FOLDER MdwToStruct( const kiapi::workspace::Folder& aProto )
 }
 
 
-inline MDW_REVISION MdwToStruct( const kiapi::workspace::Revision& aProto )
+inline MDW_REVISION MdwToStruct( const kicad::mdw::Revision& aProto )
 {
     MDW_REVISION revision;
     revision.revision_id = MdwFromUtf8( aProto.revision_id() );
@@ -530,7 +530,7 @@ inline MDW_REVISION MdwToStruct( const kiapi::workspace::Revision& aProto )
 }
 
 
-inline MDW_ITEM_REF MdwToStruct( const kiapi::workspace::ItemRef& aProto )
+inline MDW_ITEM_REF MdwToStruct( const kicad::mdw::ItemRef& aProto )
 {
     MDW_ITEM_REF ref;
     ref.item_id = MdwFromUtf8( aProto.item_id() );
@@ -542,7 +542,7 @@ inline MDW_ITEM_REF MdwToStruct( const kiapi::workspace::ItemRef& aProto )
 
 
 /// A reference we keep always names its source, aLocator when the reply left it empty
-inline MDW_ITEM_REF MdwToStruct( const kiapi::workspace::ItemRef& aProto, const wxString& aLocator )
+inline MDW_ITEM_REF MdwToStruct( const kicad::mdw::ItemRef& aProto, const wxString& aLocator )
 {
     MDW_ITEM_REF ref = MdwToStruct( aProto );
 
@@ -553,7 +553,7 @@ inline MDW_ITEM_REF MdwToStruct( const kiapi::workspace::ItemRef& aProto, const 
 }
 
 
-inline void MdwToProto( kiapi::workspace::ItemRef* aOut, const MDW_ITEM_REF& aRef )
+inline void MdwToProto( kicad::mdw::ItemRef* aOut, const MDW_ITEM_REF& aRef )
 {
     aOut->set_item_id( MdwToUtf8( aRef.item_id ) );
     aOut->set_path_hint( MdwToUtf8( aRef.path_hint ) );
@@ -561,7 +561,7 @@ inline void MdwToProto( kiapi::workspace::ItemRef* aOut, const MDW_ITEM_REF& aRe
 }
 
 
-inline MDW_HOST_KEY MdwToStruct( const kiapi::workspace::HostKey& aProto )
+inline MDW_HOST_KEY MdwToStruct( const kicad::mdw::HostKey& aProto )
 {
     MDW_HOST_KEY key;
     key.host = MdwFromUtf8( aProto.host() );
@@ -573,7 +573,7 @@ inline MDW_HOST_KEY MdwToStruct( const kiapi::workspace::HostKey& aProto )
 }
 
 
-inline void MdwToProto( kiapi::workspace::HostKey* aOut, const MDW_HOST_KEY& aKey )
+inline void MdwToProto( kicad::mdw::HostKey* aOut, const MDW_HOST_KEY& aKey )
 {
     aOut->set_host( MdwToUtf8( aKey.host ) );
     aOut->set_port( aKey.port );
@@ -582,47 +582,47 @@ inline void MdwToProto( kiapi::workspace::HostKey* aOut, const MDW_HOST_KEY& aKe
 }
 
 
-inline MDW_AUTH_FIELD_KIND MdwFromProto( kiapi::workspace::AuthFieldKind aKind )
+inline MDW_AUTH_FIELD_KIND MdwFromProto( kicad::mdw::AuthFieldKind aKind )
 {
     switch( aKind )
     {
-    case kiapi::workspace::AFK_TEXT:      return MDW_AUTH_FIELD_KIND::TEXT;
-    case kiapi::workspace::AFK_KEY_FILE:  return MDW_AUTH_FIELD_KIND::KEY_FILE;
+    case kicad::mdw::AFK_TEXT:      return MDW_AUTH_FIELD_KIND::TEXT;
+    case kicad::mdw::AFK_KEY_FILE:  return MDW_AUTH_FIELD_KIND::KEY_FILE;
     default:                              return MDW_AUTH_FIELD_KIND::SECRET;
     }
 }
 
 
-inline MDW_AUTH_FIELD MdwToStruct( const kiapi::workspace::AuthField& aProto )
+inline MDW_AUTH_FIELD MdwToStruct( const kicad::mdw::AuthField& aProto )
 {
     return { MdwFromUtf8( aProto.field_id() ), MdwScrubBackendText( MdwFromUtf8( aProto.display_name() ) ),
              MdwFromProto( aProto.kind() ), aProto.required() };
 }
 
 
-inline MDW_AUTH_CHALLENGE MdwToStruct( const kiapi::workspace::AuthChallenge& aProto )
+inline MDW_AUTH_CHALLENGE MdwToStruct( const kicad::mdw::AuthChallenge& aProto )
 {
     MDW_AUTH_CHALLENGE challenge;
     challenge.realm = MdwFromUtf8( aProto.realm() );
     challenge.username_hint = MdwFromUtf8( aProto.username_hint() );
 
-    for( const kiapi::workspace::AuthField& field : aProto.fields() )
+    for( const kicad::mdw::AuthField& field : aProto.fields() )
         challenge.fields.push_back( MdwToStruct( field ) );
 
     return challenge;
 }
 
 
-inline MDW_ACCOUNT MdwToStruct( const kiapi::workspace::Account& aProto )
+inline MDW_ACCOUNT MdwToStruct( const kicad::mdw::Account& aProto )
 {
     return { MdwFromUtf8( aProto.user_id() ), MdwFromUtf8( aProto.display_name() ), MdwFromUtf8( aProto.email() ) };
 }
 
 
 /// The whole envelope error, so a refusal keeps the backend's reason and any retry or auth detail
-inline MDW_RESULT MdwToResult( const kiapi::workspace::WorkspaceError& aError )
+inline MDW_RESULT MdwToResult( const kicad::mdw::WorkspaceError& aError )
 {
-    if( aError.code() == kiapi::workspace::WE_OK )
+    if( aError.code() == kicad::mdw::WE_OK )
         return MDW_RESULT::Ok();
 
     // A user reads this text, and a backend can quote its remote with a password or token

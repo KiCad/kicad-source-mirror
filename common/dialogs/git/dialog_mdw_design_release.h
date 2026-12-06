@@ -142,7 +142,7 @@ private:
     MDW_DESIGN_ECOS                          m_ecos;
     long                                     m_ecoColumn = -1;
     long                                     m_exceptionColumn = -1;
-    kiapi::mdw::ListReviewsReply             m_reviews;
+    kicad::mdw::ListReviewsReply             m_reviews;
     std::optional<MDW_REVIEW_GATE>           m_reviewGate;
     std::vector<int>                         m_contentWidths; ///< Each column's autosized width
     MDW_SUBSCRIPTION                         m_connections;

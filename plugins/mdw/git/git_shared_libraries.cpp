@@ -38,8 +38,8 @@
 #include <mdw_runtime/mdw_staged_folder.h>
 #include <mdw_runtime/mdw_strings.h>
 
-#include <api/mdw/backend_revisions.pb.h>
-#include <api/mdw/backend_shared_libs.pb.h>
+#include <kicad/mdw/backend_revisions.pb.h>
+#include <kicad/mdw/backend_shared_libs.pb.h>
 
 #include <git2.h>
 #include <wx/datetime.h>
@@ -55,8 +55,8 @@
 #include <vector>
 
 namespace fs = std::filesystem;
-namespace mdw = kiapi::mdw;
-namespace ws = kiapi::workspace;
+namespace mdw = kicad::mdw;
+namespace ws = kicad::mdw;
 
 namespace
 {

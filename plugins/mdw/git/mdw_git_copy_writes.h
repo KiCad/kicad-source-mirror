@@ -20,7 +20,7 @@
 #ifndef MDW_GIT_COPY_WRITES_H
 #define MDW_GIT_COPY_WRITES_H
 
-#include <api/workspace/workspace_types.pb.h>
+#include <kicad/mdw/types.pb.h>
 
 #include <filesystem>
 #include <map>
@@ -50,7 +50,7 @@ public:
     }
 
     /// Make every write, stopping at the first that fails or meets a file changed since the read
-    kiapi::workspace::WorkspaceError Apply();
+    kicad::mdw::WorkspaceError Apply();
 
     /// Put back each file Apply wrote that still holds what it wrote, answering those that could not be
     std::string Undo();

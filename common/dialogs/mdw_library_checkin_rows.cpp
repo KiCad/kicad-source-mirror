@@ -71,7 +71,7 @@ std::vector<MDW_CHECKIN_ROW> MdwCheckInRows( const std::vector<MDW_LOCAL_CHANGE>
             }
         }
 
-        row.allowed = change.checkin.state() != kiapi::workspace::PS_DENIED;
+        row.allowed = change.checkin.state() != kicad::mdw::PS_DENIED;
 
         row.ticked = row.allowed && change.library_id == aLibraryId;
     }
