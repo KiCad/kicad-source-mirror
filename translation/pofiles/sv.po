@@ -12,14 +12,15 @@
 # Johan Heikkilä <johan.heikkila@gmail.com>, 2025, 2026.
 # Stefan Bjornelund the Gnome <stefan.bjornelund.gnome@gmail.com>, 2025, 2026.
 # Integration <bot-kicad-integration@bots.noreply.weblate.org>, 2026.
+# Daniel Nylander <yeagersthlm2@users.noreply.hosted.weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-10-01 05:01+0000\n"
-"Last-Translator: Integration <bot-kicad-"
-"integration@bots.noreply.weblate.org>\n"
+"PO-Revision-Date: 2026-12-06 14:58+0000\n"
+"Last-Translator: Daniel Nylander "
+"<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/kicad/master-"
 "source/sv/>\n"
 "Language: sv\n"
@@ -27,7 +28,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.10.dev0\n"
+"X-Generator: Weblate 2026.12.2.dev0\n"
 "X-Poedit-KeywordsList: _\n"
 "X-Poedit-Basepath: J:\\kicad-winbuilder-3.4\\src\\kicad\n"
 "X-Poedit-SourceCharset: iso-8859-1\n"
@@ -1907,37 +1908,36 @@ msgstr "Ändring från API"
 #: common/api/api_plugin.cpp:58
 #, c-format
 msgid "invalid plugin configuration at '%s': %s"
-msgstr ""
+msgstr "Ogiltig konfiguration för insticksprogrammet '%s': %s"
 
 #: common/api/api_plugin.cpp:73
-#, fuzzy, c-format
+#, c-format
 msgid "invalid plugin runtime: %s"
-msgstr "Ogiltigt stiftnamn"
+msgstr "Ogiltig körmiljö för insticksprogrammet: %s"
 
 #: common/api/api_plugin.cpp:105
-#, fuzzy
 msgid "could not read plugin configuration file"
-msgstr "Kunde inte komma åt förvarets konfiguration"
+msgstr "Det gick inte att läsa insticksprogrammets konfigurationsfil"
 
 #: common/api/api_plugin.cpp:123
-#, fuzzy, c-format
+#, c-format
 msgid "plugin configuration file error: %s"
-msgstr "Inställningsfel"
+msgstr "Fel i insticksprogrammets konfigurationsfil: %s"
 
 #: common/api/api_plugin.cpp:159
-#, fuzzy, c-format
+#, c-format
 msgid "missing or invalid required keys: %s"
-msgstr "Saknat eller ogiltigt värde för temperaturområde."
+msgstr "Obligatoriska nycklar saknas eller är ogiltiga: %s"
 
 #: common/api/api_plugin.cpp:168
-#, fuzzy, c-format
+#, c-format
 msgid "identifier '%s' is invalid"
-msgstr "Symbolbibliotekets identifierare %s är inte giltig."
+msgstr "Identifieraren '%s' är ogiltig"
 
 #: common/api/api_plugin.cpp:195
-#, fuzzy, c-format
+#, c-format
 msgid "actions section is invalid: %s"
-msgstr "Databasanslutning misslyckades: %s"
+msgstr "Avsnittet actions är ogiltigt: %s"
 
 #: common/api/api_plugin_manager.cpp:102 common/api/api_plugin_manager.cpp:148
 #: pcbnew/footprint_wizard.cpp:118
@@ -1946,9 +1946,9 @@ msgid "Plugin action '%s'"
 msgstr "Alternativ för insticksprogram"
 
 #: common/api/api_plugin_manager.cpp:114
-#, fuzzy, c-format
+#, c-format
 msgid "Plugin '%s': %s"
-msgstr "Insticksprogram (%d)"
+msgstr "Insticksprogrammet '%s': %s"
 
 #: common/api/api_plugin_manager.cpp:126
 #, fuzzy, c-format
@@ -1956,9 +1956,9 @@ msgid "Error loading plugin '%s'"
 msgstr "Fel vid inläsning av bibliotek '%s'"
 
 #: common/api/api_plugin_manager.cpp:149
-#, fuzzy, c-format
+#, c-format
 msgid "exited with code %d"
-msgstr "Processen misslyckades med avslutningskod %d"
+msgstr "Avslutades med koden %d"
 
 #: common/api/api_plugin_manager.cpp:454
 #, fuzzy
@@ -1966,35 +1966,32 @@ msgid "action is not registered"
 msgstr "Ett urval av lager behövs."
 
 #: common/api/api_plugin_manager.cpp:488
-#, fuzzy
 msgid "missing plugin environment"
-msgstr "Återskapa insticksprogramsmiljön"
+msgstr "Miljön för insticksprogram saknas"
 
 #: common/api/api_plugin_manager.cpp:497
-#, fuzzy, c-format
+#, c-format
 msgid "entrypoint '%s' could not be read"
-msgstr "Filen '%s' kunde inte skapas."
+msgstr "Det gick inte att läsa startfilen '%s'"
 
 #: common/api/api_plugin_manager.cpp:566
-#, fuzzy
 msgid "process could not be created"
-msgstr "Process kunde inte skapas"
+msgstr "Det gick inte att skapa processen"
 
 #: common/api/api_plugin_manager.cpp:610
-#, fuzzy, c-format
+#, c-format
 msgid "entrypoint '%s' is not executable"
-msgstr "Mappen '%s' är inte skrivbar."
+msgstr "Startfilen '%s' är inte körbar"
 
 #: common/api/api_plugin_manager.cpp:697
-#, fuzzy
 msgid "could not launch plugin"
-msgstr "Det gick inte att ladda om fotavtrycksguiden"
+msgstr "Det gick inte att starta insticksprogrammet"
 
 #: common/api/api_plugin_manager.cpp:934 common/api/api_plugin_manager.cpp:1032
 #: common/api/api_plugin_manager.cpp:1145
-#, fuzzy, c-format
+#, c-format
 msgid "error code %d"
-msgstr "Felkod: %d"
+msgstr "Felkod %d"
 
 #: common/api/api_plugin_manager.cpp:937 common/api/api_plugin_manager.cpp:1035
 #: common/api/api_plugin_manager.cpp:1148
@@ -2008,9 +2005,8 @@ msgid "Missing plugin environment"
 msgstr "Återskapa insticksprogramsmiljön"
 
 #: common/api/api_plugin_manager.cpp:1081
-#, fuzzy
 msgid "requirements.txt could not be read"
-msgstr "Process kunde inte skapas"
+msgstr "Det gick inte att läsa requirements.txt"
 
 #: common/api/python_manager.cpp:158
 msgid "Process could not be created"
@@ -2118,7 +2114,7 @@ msgstr "&Avbryt"
 
 #: common/confirm.cpp:48 common/confirm.cpp:53
 msgid "&Open Anyway"
-msgstr "&Öppna ändå"
+msgstr "&&Öppna ändå"
 
 #: common/confirm.cpp:64 common/confirm.cpp:107
 #: pcbnew/drc/rule_editor/dialog_drc_rule_editor.cpp:1222
@@ -2147,7 +2143,7 @@ msgstr "Dina nuvarande ändringar kommer att förloras permanent."
 
 #: common/confirm.cpp:138
 msgid "&Revert"
-msgstr "&Återställ"
+msgstr "&&Återställ"
 
 #: common/confirm.cpp:172 common/dialog_about/dialog_about_base.cpp:90
 #: common/dialog_shim.cpp:2139
@@ -2414,9 +2410,9 @@ msgid "Board file '%s' could not be saved as design block at '%s'."
 msgstr "Mönsterkortsfil '%s' kunde inte sparas som designblock på '%s'."
 
 #: common/design_block_io.cpp:461
-#, fuzzy, c-format
+#, c-format
 msgid "Cannot save design block metadata '%s': %s"
-msgstr "Det gick inte att spara designblocksbiblioteksfil '%s'."
+msgstr "Det gick inte att spara metadata för designblocket '%s': %s"
 
 #: common/design_block_io.cpp:469
 #, c-format
@@ -2436,9 +2432,9 @@ msgstr "Designblocksmapp '%s' kunde inte raderas."
 #: common/design_block_library_adapter.cpp:79
 #: eeschema/libraries/symbol_library_adapter.cpp:178
 #: pcbnew/footprint_library_adapter.cpp:561
-#, fuzzy, c-format
+#, c-format
 msgid "Nested table '%s' not found."
-msgstr "Filen '%s' hittades inte."
+msgstr "Den nästlade tabellen '%s' hittades inte."
 
 #: common/design_block_library_adapter.cpp:86
 #: eeschema/libraries/symbol_library_adapter.cpp:185
@@ -2789,9 +2785,8 @@ msgstr "Lägg till nätklasstilldelning"
 
 #: common/dialogs/dialog_autosave_recovery.cpp:29
 #: pcbnew/constraints/pcb_constraint.cpp:419
-#, fuzzy
 msgid "(missing)"
-msgstr "(fil saknas)"
+msgstr "(saknas)"
 
 #: common/dialogs/dialog_autosave_recovery.cpp:41
 #: common/dialogs/git/panel_git_history.cpp:307
@@ -2801,69 +2796,70 @@ msgid "File"
 msgstr "Fil"
 
 #: common/dialogs/dialog_autosave_recovery.cpp:42
-#, fuzzy
 msgid "Saved version"
-msgstr "Visa alla versioner"
+msgstr "Sparad version"
 
 #: common/dialogs/dialog_autosave_recovery.cpp:43
-#, fuzzy
 msgid "Auto-saved copy"
-msgstr "&Autospara:"
+msgstr "Automatiskt sparad kopia"
 
 #: common/dialogs/dialog_autosave_recovery_base.cpp:18
-#, fuzzy
 msgid ""
 "KiCad found auto-saved changes from a previous session. This usually means "
 "KiCad closed unexpectedly while you had unsaved work."
 msgstr ""
-"KiCad hittade osparade ändringar från föregående session som är nyare än de "
-"sparade projektfilerna."
+"KiCad hittade automatiskt sparade ändringar från föregående session. Det "
+"betyder oftast att KiCad stängdes oväntat medan det fanns osparat arbete."
 
 #: common/dialogs/dialog_autosave_recovery_base.cpp:28
-#, fuzzy
 msgid "Restore Auto-saved"
-msgstr "Återställ standardvärden"
+msgstr "Återställ automatiskt sparad version"
 
 #: common/dialogs/dialog_autosave_recovery_base.cpp:29
 msgid ""
 "Replaces your saved file with the auto-saved version. The previous saved "
 "content is discarded."
 msgstr ""
+"Ersätter den sparade filen med den automatiskt sparade versionen. Det "
+"tidigare sparade innehållet tas bort."
 
 #: common/dialogs/dialog_autosave_recovery_base.cpp:33
-#, fuzzy
 msgid "Keep Current"
-msgstr "nuvarande"
+msgstr "Behåll aktuell version"
 
 #: common/dialogs/dialog_autosave_recovery_base.cpp:34
 msgid "Keeps your saved file as-is and discards the auto-saved changes."
 msgstr ""
+"Behåller den sparade filen som den är och tar bort de automatiskt sparade "
+"ändringarna."
 
 #: common/dialogs/dialog_autosave_recovery_base.cpp:38
-#, fuzzy
 msgid "Keep Both"
-msgstr "Spärrzon"
+msgstr "Behåll båda"
 
 #: common/dialogs/dialog_autosave_recovery_base.cpp:39
 msgid ""
 "Keeps your saved file and writes the auto-saved version alongside it as a "
 "separate timestamped file you can review later."
 msgstr ""
+"Behåller den sparade filen och sparar den automatiskt sparade versionen "
+"bredvid den i en separat fil med tidsstämpel, som du kan granska senare."
 
 #: common/dialogs/dialog_autosave_recovery_base.cpp:46
-#, fuzzy
 msgid "Cancel Open"
-msgstr "Avbryt belastning"
+msgstr "Avbryt öppning"
 
 #: common/dialogs/dialog_autosave_recovery_base.cpp:49
 msgid ""
 "Closes this dialog without making any changes. The auto-saved files stay on "
 "disk and will be offered again next time you open the project."
 msgstr ""
+"Stänger dialogrutan utan att göra några ändringar. De automatiskt sparade "
+"filerna ligger kvar på disken och erbjuds nästa gång du öppnar projektet."
 
 #: common/dialogs/dialog_autosave_recovery_base.h:54
 msgid "Auto-Save Recovery"
-msgstr ""
+msgstr "Återställning av automatiskt sparade filer"
 
 #: common/dialogs/dialog_color_picker.cpp:100
 msgid "Clear Color"
@@ -3929,11 +3925,13 @@ msgstr "Redigera gruppegenskaper"
 
 #: common/dialogs/dialog_group_properties.cpp:165
 msgid "A group cannot contain itself."
-msgstr ""
+msgstr "En grupp kan inte innehålla sig själv."
 
 #: common/dialogs/dialog_group_properties.cpp:173
 msgid "Cannot add this group because it already contains the current group."
 msgstr ""
+"Det går inte att lägga till gruppen eftersom den redan innehåller den "
+"aktuella gruppen."
 
 #: common/dialogs/dialog_group_properties_base.cpp:30
 msgid "Group name:"
@@ -4040,9 +4038,8 @@ msgstr "Ingen fil vald!"
 
 #: common/dialogs/dialog_import_gfx.cpp:401
 #: pcbnew/import_gfx/dialog_import_graphics.cpp:457
-#, fuzzy
 msgid "Import scale must be a positive number."
-msgstr "Skala måste vara ett positivt tal."
+msgstr "Importskalan måste vara ett positivt tal."
 
 #: common/dialogs/dialog_import_gfx.cpp:443
 #: common/dialogs/panel_setup_severities.cpp:41 common/kidialog.cpp:119
@@ -5060,7 +5057,7 @@ msgstr "Autentisering"
 
 #: common/dialogs/git/dialog_git_credentials.cpp:114
 msgid "Key passphrase:"
-msgstr ""
+msgstr "Nyckelns lösenfras:"
 
 #: common/dialogs/git/dialog_git_credentials.cpp:115
 msgid "Leave empty if the key has no passphrase."
@@ -5068,17 +5065,16 @@ msgstr ""
 
 #: common/dialogs/git/dialog_git_credentials.cpp:119
 #: common/dialogs/git/dialog_git_credentials_base.cpp:51
-#, fuzzy
 msgid "Password / token:"
-msgstr "Lösenord:"
+msgstr "Lösenord/token:"
 
 #: common/dialogs/git/dialog_git_credentials_base.cpp:29
 msgid "Username and password"
-msgstr ""
+msgstr "Användarnamn och lösenord"
 
 #: common/dialogs/git/dialog_git_credentials_base.cpp:29
 msgid "SSH key"
-msgstr ""
+msgstr "SSH-nyckel"
 
 #: common/dialogs/git/dialog_git_credentials_base.cpp:31
 #: common/dialogs/git/dialog_git_repository_base.cpp:79
@@ -5091,14 +5087,12 @@ msgid "Username:"
 msgstr "Användarnamn:"
 
 #: common/dialogs/git/dialog_git_credentials_base.cpp:61
-#, fuzzy
 msgid "SSH key:"
-msgstr "Lösenord för SSH-nyckel:"
+msgstr "SSH-nyckel:"
 
 #: common/dialogs/git/dialog_git_credentials_base.cpp:65
-#, fuzzy
 msgid "Select SSH private key"
-msgstr "Välj en fil med privat SSH-nyckel"
+msgstr "Välj privat SSH-nyckel"
 
 #: common/dialogs/git/dialog_git_credentials_base.cpp:65
 #: common/dialogs/git/dialog_git_repository_base.cpp:94
@@ -5106,14 +5100,12 @@ msgid "*"
 msgstr "*"
 
 #: common/dialogs/git/dialog_git_credentials_base.cpp:71
-#, fuzzy
 msgid "Save credentials"
-msgstr "Spara alla strömmar"
+msgstr "Spara inloggningsuppgifter"
 
 #: common/dialogs/git/dialog_git_credentials_base.h:58
-#, fuzzy
 msgid "Git Authentication Required"
-msgstr "Autentisering"
+msgstr "Git-autentisering krävs"
 
 #: common/dialogs/git/dialog_git_identity_base.cpp:19
 msgid "Commits record who made them. Enter the name and email to use."
@@ -5673,9 +5665,8 @@ msgstr "Visa eller dölj detta lager"
 #: eeschema/symbol_editor/symbol_edit_frame_tabs.cpp:579
 #: pcbnew/dialogs/dialog_board_setup.cpp:323
 #: pcbnew/footprint_edit_frame.cpp:1387
-#, fuzzy
 msgid "Discard Changes"
-msgstr "&Ignorera ändringar"
+msgstr "&Förkasta ändringar"
 
 #: common/dialogs/git/git_commit_pane.cpp:1197
 #: common/dialogs/git/git_commit_pane.cpp:1732
@@ -5878,9 +5869,8 @@ msgid "Could not start the push."
 msgstr "Kunde inte läsa fil: %s"
 
 #: common/dialogs/git/git_commit_pane.cpp:2099
-#, fuzzy
 msgid "Pushed to remote."
-msgstr "Kunde inte slå upp fjärrförvar"
+msgstr "Ändringarna har skickats till fjärrförvaret."
 
 #: common/dialogs/git/git_commit_pane.cpp:2157
 msgid ""
@@ -5890,9 +5880,8 @@ msgid ""
 msgstr ""
 
 #: common/dialogs/git/git_commit_pane.cpp:2170
-#, fuzzy
 msgid "Push failed."
-msgstr "Åtgärden misslyckades"
+msgstr "Inskickningen misslyckades."
 
 #: common/dialogs/git/git_commit_pane.cpp:2216
 #, fuzzy
@@ -6064,9 +6053,8 @@ msgid "Could not start getting changes."
 msgstr "Det gick inte att skriva plotfiler till mappen '%s'."
 
 #: common/dialogs/git/git_commit_pane.cpp:2671
-#, fuzzy
 msgid "Already up to date."
-msgstr "Redan placerad"
+msgstr "Inga nya ändringar."
 
 #: common/dialogs/git/git_commit_pane.cpp:2671
 #, fuzzy
@@ -6340,9 +6328,8 @@ msgstr ""
 "\n"
 
 #: common/dialogs/git/git_status_entries.cpp:813
-#, fuzzy
 msgid "Unsaved Changes"
-msgstr "Ångra ändringar"
+msgstr "Osparade ändringar"
 
 #: common/dialogs/git/git_status_entries.cpp:816
 #, fuzzy
@@ -6355,14 +6342,13 @@ msgid "&Save and Review"
 msgstr "Spara och avsluta"
 
 #: common/dialogs/git/git_status_entries.cpp:818
-#, fuzzy
 msgid "Commit &Anyway"
-msgstr "(%s för att tillämpa ändring ändå.)"
+msgstr "Checka in &&ändå"
 
 #: common/dialogs/git/git_status_entries.cpp:839
-#, fuzzy, c-format
+#, c-format
 msgid "Could not save %s."
-msgstr "Kunde inte läsa fil: %s"
+msgstr "Det gick inte att spara %s."
 
 #: common/dialogs/git/git_status_entries.cpp:980
 #, c-format
@@ -6703,9 +6689,8 @@ msgstr ""
 "åtgärder"
 
 #: common/dialogs/git/panel_git_history.cpp:414
-#, fuzzy
 msgid "Amend Last Commit..."
-msgstr "Senaste överlämning"
+msgstr "Ändra senaste incheckningen …"
 
 #: common/dialogs/git/panel_git_history.cpp:416
 #, fuzzy
@@ -6783,9 +6768,8 @@ msgid ""
 msgstr ""
 
 #: common/dialogs/git/panel_git_history.cpp:1035 common/local_history.cpp:2798
-#, fuzzy
 msgid "Restore Version"
-msgstr "Återställ session"
+msgstr "Återställ version"
 
 #: common/dialogs/git/panel_git_history.cpp:1036
 #, fuzzy
@@ -7510,9 +7494,8 @@ msgid "High-contrast mode dimming factor:"
 msgstr "Högkontrastlägets dämpningsfaktor:"
 
 #: common/dialogs/panel_common_settings_base.cpp:296
-#, fuzzy
 msgid "App theme:"
-msgstr "Använd tema:"
+msgstr "Appens tema:"
 
 #: common/dialogs/panel_common_settings_base.cpp:328
 msgid "Scaling"
@@ -7576,14 +7559,12 @@ msgstr ""
 "sparar filer"
 
 #: common/dialogs/panel_common_settings_base.cpp:435
-#, fuzzy
 msgid "Incremental"
-msgstr "Ökningssteg"
+msgstr "Inkrementell"
 
 #: common/dialogs/panel_common_settings_base.cpp:435
-#, fuzzy
 msgid "Zip archive"
-msgstr "Öppna arkiv"
+msgstr "ZIP-arkiv"
 
 #: common/dialogs/panel_common_settings_base.cpp:439
 msgid ""
@@ -7591,22 +7572,26 @@ msgid ""
 "changes.\n"
 "Zip: create timestamped zip archives on save; autosave uses recovery files."
 msgstr ""
+"Inkrementellt: underhåll ett dolt Git-arkiv i .history med fortlöpande "
+"ändringar.\n"
+"ZIP: skapa ZIP-arkiv med tidsstämpel vid varje sparning; autosparning "
+"använder återställningsfiler."
 
 #: common/dialogs/panel_common_settings_base.cpp:447
-#, fuzzy
 msgid "Project directory"
-msgstr "Skicka projekt direkt"
+msgstr "Projektmapp"
 
 #: common/dialogs/panel_common_settings_base.cpp:447
-#, fuzzy
 msgid "User data directory"
-msgstr "'%s' är inte en katalog"
+msgstr "Användardatamapp"
 
 #: common/dialogs/panel_common_settings_base.cpp:451
 msgid ""
 "Project: store backups and autosave files inside the project directory.\n"
 "User: store them in your KiCad user data directory."
 msgstr ""
+"Projekt: spara säkerhetskopior och autosparade filer i projektmappen.\n"
+"Användare: spara dem i Kicads användardatamapp."
 
 #: common/dialogs/panel_common_settings_base.cpp:455
 msgid "Maximum total backup size:"
@@ -7682,9 +7667,8 @@ msgstr " (%s)|%s"
 #: common/dialogs/panel_design_block_lib_table.cpp:255
 #: eeschema/dialogs/panel_sym_lib_table.cpp:207
 #: pcbnew/dialogs/panel_fp_lib_table.cpp:192
-#, fuzzy
 msgid "Unable to load library table."
-msgstr "Det gick inte att läsa in biblioteket\n"
+msgstr "Det gick inte att läsa in bibliotekstabellen."
 
 #: common/dialogs/panel_design_block_lib_table.cpp:407
 #: eeschema/dialogs/panel_sym_lib_table.cpp:371
@@ -9184,9 +9168,8 @@ msgid "How would you like KiCad to create them?"
 msgstr "Hur vill du att KiCad skapar dem?"
 
 #: common/dialogs/panel_startwizard_libraries_base.cpp:41
-#, fuzzy
 msgid "Start with the built-in KiCad libraries"
-msgstr "Starta med de inbyggda KiCad-biblioteken (rekommenderas)"
+msgstr "Använd Kicads inbyggda bibliotek"
 
 #: common/dialogs/panel_startwizard_libraries_base.cpp:45
 msgid "Import tables from the previous version"
@@ -9203,15 +9186,17 @@ msgstr ""
 "skapas med de förinställda KiCad-biblioteken."
 
 #: common/dialogs/panel_startwizard_libraries_base.cpp:53
-#, fuzzy
 msgid "Migrate built-in libraries to the latest version (recommended)"
-msgstr "Starta med de inbyggda KiCad-biblioteken (rekommenderas)"
+msgstr ""
+"Uppgradera de inbyggda biblioteken till den senaste versionen (rekommenderas)"
 
 #: common/dialogs/panel_startwizard_libraries_base.cpp:55
 msgid ""
 "When enabled, KiCad will replace any existing references to built-in "
 "libraries with references to the latest version"
 msgstr ""
+"När det här alternativet är aktiverat ersätter KiCad befintliga referenser "
+"till inbyggda bibliotek med referenser till den senaste versionen."
 
 #: common/dialogs/panel_startwizard_libraries_base.cpp:62
 msgid "Start with no libraries"
@@ -9377,9 +9362,8 @@ msgid "Insert Group"
 msgstr "Infoga grupp"
 
 #: common/dialogs/panel_toolbar_customization.cpp:171
-#, fuzzy
 msgid "Filter actions"
-msgstr "Filterinställningar"
+msgstr "Filtrera åtgärder"
 
 #: common/dialogs/panel_toolbar_customization.cpp:453
 #: common/dialogs/panel_toolbar_customization.cpp:777
@@ -9390,7 +9374,7 @@ msgstr "Avskiljare"
 #: common/dialogs/panel_toolbar_customization.cpp:462
 #, c-format
 msgid "Spacer: %i"
-msgstr ""
+msgstr "Utfyllnad: %i"
 
 #: common/dialogs/panel_toolbar_customization.cpp:675 common/eda_item.cpp:607
 #: common/eda_item.cpp:634 eeschema/sch_group.cpp:436 pcbnew/pcb_group.cpp:509
@@ -9536,14 +9520,12 @@ msgid "Graphics error"
 msgstr "Grafikfel"
 
 #: common/draw_panel_gal.cpp:491 common/draw_panel_gal.cpp:495
-#, fuzzy
 msgid "Graphics error during recovery"
-msgstr "Grafikfel"
+msgstr "Grafikfel vid återställning"
 
 #: common/draw_panel_gal.cpp:495
-#, fuzzy
 msgid "Unknown exception during backend switch"
-msgstr "OCC-undantag vid uppbyggnad av yta: %s"
+msgstr "Okänt undantag vid byte av grafikgränssnitt"
 
 #: common/draw_panel_gal.cpp:552
 #, fuzzy
@@ -9559,9 +9541,8 @@ msgstr ""
 "kunde inte tas bort."
 
 #: common/draw_panel_gal.cpp:1001
-#, fuzzy
 msgid "Unknown exception"
-msgstr "Okänd städåtgärd"
+msgstr "Okänt undantag"
 
 #: common/draw_panel_gal.cpp:1433
 msgid "Could not use OpenGL"
@@ -9776,14 +9757,14 @@ msgid "Invalid floating point number"
 msgstr "Ogiltigt flyttalsnummer"
 
 #: common/eda_base_frame.cpp:485
-#, fuzzy, c-format
+#, c-format
 msgid "Failed to recover auto-saved file '%s'."
-msgstr "Det gick inte att skapa filen '%s'."
+msgstr "Det gick inte att återställa den automatiskt sparade filen '%s'."
 
 #: common/eda_base_frame.cpp:512
-#, fuzzy, c-format
+#, c-format
 msgid "Failed to write recovered file '%s'."
-msgstr "Det gick inte att skriva filen '%s'."
+msgstr "Det gick inte att skriva den återställda filen '%s'."
 
 #: common/eda_base_frame.cpp:658 common/tool/actions.cpp:285
 #: pcbnew/dialogs/panel_setup_rules.cpp:134
@@ -10369,9 +10350,8 @@ msgid "Unrecognized"
 msgstr "Okänd"
 
 #: common/eda_shape.cpp:1527
-#, fuzzy
 msgid "Connected Lines"
-msgstr "Anslutna objekt:"
+msgstr "Anslutna ledare"
 
 #: common/eda_shape.cpp:1535
 msgid "Curve"
@@ -10595,9 +10575,8 @@ msgid "Line Color"
 msgstr "Linjefärg"
 
 #: common/eda_shape.cpp:4801
-#, fuzzy
 msgid "Arc angle must not be zero."
-msgstr "Bågvinkeln kan inte vara noll."
+msgstr "Bågens vinkel får inte vara noll."
 
 #: common/eda_shape.cpp:4836
 #: eeschema/dialogs/dialog_sheet_properties_base.cpp:217
@@ -11622,6 +11601,8 @@ msgstr "Vissa av projektfilerna kunde inte säkerhetskopieras."
 #: common/git/libgit_backend.cpp:757
 msgid "Cannot amend: the branch has no commits yet."
 msgstr ""
+"Det går inte att ändra den senaste incheckningen: grenen innehåller inga "
+"incheckningar ännu."
 
 #: common/git/libgit_backend.cpp:831
 #, fuzzy
@@ -11657,9 +11638,8 @@ msgstr ""
 #: common/git/libgit_backend.cpp:2735 common/git/libgit_backend.cpp:3056
 #: common/git/libgit_backend.cpp:3065 common/git/libgit_backend.cpp:3074
 #: common/git/libgit_backend.cpp:3746
-#, fuzzy
 msgid "Could not get the repository head."
-msgstr "Kunde inte hämta kodförrådets head"
+msgstr "Det gick inte att hämta förvarets HEAD."
 
 #: common/git/libgit_backend.cpp:985
 msgid ""
@@ -11778,6 +11758,8 @@ msgstr "Kan inte öppna mallsökväg '%s'"
 msgid ""
 "Nothing to pull: the remote has no branch matching the current local branch."
 msgstr ""
+"Inget att hämta: fjärrförvaret saknar en gren som motsvarar den aktuella "
+"lokala grenen."
 
 #: common/git/libgit_backend.cpp:1838
 #, c-format
@@ -11840,13 +11822,12 @@ msgid ""
 msgstr ""
 
 #: common/git/libgit_backend.cpp:2140
-#, fuzzy
 msgid ""
 "Cannot merge: you have unstaged changes. Please commit or stash them before "
 "pulling."
 msgstr ""
-"Sammanslagning kan inte utföras: Du har osparade ändringar. Vänligen "
-"överlämna eller göm undan dem före hämtning."
+"Det går inte att sammanfoga eftersom du har ändringar som inte har checkats "
+"in. Checka in eller lägg undan dem innan du hämtar ändringar."
 
 #: common/git/libgit_backend.cpp:2193
 #, fuzzy
@@ -11854,26 +11835,23 @@ msgid "Could not merge the fetched changes."
 msgstr "Kan inte öppna mallsökväg '%s'"
 
 #: common/git/libgit_backend.cpp:2201
-#, fuzzy
 msgid "Could not read repository index after merge."
-msgstr "Kunde inte hämta förvarets index"
+msgstr "Det gick inte att läsa förvarets index efter sammanfogningen."
 
 #: common/git/libgit_backend.cpp:2247 common/git/libgit_backend.cpp:3718
 #: common/git/libgit_backend.cpp:3726
-#, fuzzy
 msgid "Could not write the merge result."
-msgstr "Det gick inte att skriva plotfiler till mappen '%s'."
+msgstr "Det gick inte att skriva resultatet av sammanfogningen."
 
 #: common/git/libgit_backend.cpp:2267 common/git/libgit_backend.cpp:2768
 #: common/git/libgit_backend.cpp:2778
-#, fuzzy
 msgid "Could not look up the commits to merge."
-msgstr "Det gick inte att slå upp målversion"
+msgstr "Det gick inte att hitta incheckningarna som ska sammanfogas."
 
 #: common/git/libgit_backend.cpp:2286 common/git/libgit_backend.cpp:3754
-#, fuzzy, c-format
+#, c-format
 msgid "Merge remote-tracking branch into %s"
-msgstr "Slå samman överlappande grafik till lödytor"
+msgstr "Sammanfoga fjärrspårningsgrenen med %s"
 
 #: common/git/libgit_backend.cpp:2293
 #, fuzzy
@@ -11890,6 +11868,7 @@ msgid ""
 "The rebase ran into conflicts.  This is best resolved from a git command "
 "line."
 msgstr ""
+"Ombaseringen stötte på konflikter. Lös dem helst från kommandoraden med Git."
 
 #: common/git/libgit_backend.cpp:2350 common/git/libgit_backend.cpp:2359
 #, fuzzy
@@ -11902,13 +11881,12 @@ msgid "Could not finish the rebase."
 msgstr "Kunde inte läsa fil "
 
 #: common/git/libgit_backend.cpp:2381
-#, fuzzy
 msgid ""
 "Cannot pull with rebase: you have unstaged changes. Please commit or stash "
 "them before pulling."
 msgstr ""
-"Kan inte hämta med grenflytt: Du har osparade ändringar. Vänligen överlämna "
-"eller göm undan dem före hämtning."
+"Det går inte att hämta och ombasera eftersom du har ändringar som inte har "
+"checkats in. Checka in eller lägg undan dem innan du hämtar ändringar."
 
 #: common/git/libgit_backend.cpp:2523
 msgid ""
@@ -12074,9 +12052,9 @@ msgid "Not every conflict was resolved."
 msgstr "Inget anslutet nät valt."
 
 #: common/git/libgit_backend.cpp:3762
-#, fuzzy, c-format
+#, c-format
 msgid "Could not create merge commit: %s"
-msgstr "Kunde inte slå samman överlämningar"
+msgstr "Det gick inte att skapa en sammanfogningsincheckning: %s"
 
 #: common/git/libgit_backend.cpp:3786
 #, fuzzy, c-format
@@ -12197,9 +12175,8 @@ msgid "Failed to acquire git index lock (another operation in progress?): %s"
 msgstr "Lyckades inte få git-indexlås (pågår en annan process?): %s"
 
 #: common/history_lock.cpp:307
-#, fuzzy
 msgid "Cannot re-open history repository without the file lock"
-msgstr "Kan inte ta bort temporär utmatningsfil"
+msgstr "Det går inte att öppna historikförrådet igen utan fillåset."
 
 #: common/hotkey_store.cpp:39
 msgid "Accept Autocomplete"
@@ -13986,14 +13963,13 @@ msgid "The library table path '%s' does not exist"
 msgstr "Bibliotekstabellssökväg '%s' finns inte"
 
 #: common/libraries/library_table.cpp:96
-#, fuzzy
 msgid "The library table is of wrong type"
-msgstr "Bibliotekstabellssökväg '%s' finns inte"
+msgstr "Bibliotekstabellen har fel typ."
 
 #: common/libraries/library_table.cpp:307
-#, fuzzy, c-format
+#, c-format
 msgid "Library table '%s' is read-only"
-msgstr "Biblioteket '%s' är skrivskyddat."
+msgstr "Bibliotekstabellen '%s' är skrivskyddad."
 
 #: common/libraries/library_table_parser.cpp:194
 #, c-format
@@ -14012,15 +13988,15 @@ msgstr "Ett oväntat fel uppstod vid läsning av bibliotekstabell"
 
 #: common/local_history.cpp:1872
 msgid "Compacting local history..."
-msgstr ""
+msgstr "Komprimerar lokal historik …"
 
 #: common/local_history.cpp:2092
 msgid "Trimming local history..."
-msgstr ""
+msgstr "Beskär lokal historik …"
 
 #: common/local_history.cpp:2179
 msgid "Compacting trimmed history..."
-msgstr ""
+msgstr "Komprimerar beskuren historik …"
 
 #: common/local_history.cpp:2286
 #, c-format
@@ -14039,15 +14015,17 @@ msgid "Restore Failed"
 msgstr "Återställning misslyckades"
 
 #: common/local_history.cpp:2796
-#, fuzzy, c-format
+#, c-format
 msgid "Restore the project to the version from %s?"
-msgstr "Återställ till aktuell vinkel från referenspositionen."
+msgstr "Vill du återställa projektet till versionen från %s?"
 
 #: common/local_history.cpp:2801
 msgid ""
 "Your current files are backed up first so you can undo the restore. Files "
 "that are not part of this version are left untouched."
 msgstr ""
+"Dina aktuella filer säkerhetskopieras först, så att du kan ångra "
+"återställningen. Filer som inte ingår i den här versionen lämnas orörda."
 
 #: common/model_preview_manager.cpp:107
 msgid "3D model previews require setup for this KiCad version."
@@ -14186,27 +14164,27 @@ msgstr "Det finns inga meddelanden"
 
 #: common/oauth/oauth_loopback_server.cpp:126
 msgid "Missing HTTP method in callback request."
-msgstr ""
+msgstr "HTTP-metod saknas i återanropsbegäran."
 
 #: common/oauth/oauth_loopback_server.cpp:134
 msgid "Missing callback URL in request."
-msgstr ""
+msgstr "Återanrops-URL saknas i begäran."
 
 #: common/oauth/oauth_loopback_server.cpp:145
 msgid "Unexpected callback path."
-msgstr ""
+msgstr "Oväntad sökväg för återanrop."
 
 #: common/oauth/oauth_loopback_server.cpp:153
 msgid "OAuth callback state did not match."
-msgstr ""
+msgstr "OAuth-tillståndet i återanropet stämde inte."
 
 #: common/oauth/oauth_loopback_server.cpp:163
 msgid "Authorization server returned an OAuth error."
-msgstr ""
+msgstr "Auktoriseringsservern returnerade ett OAuth-fel."
 
 #: common/oauth/oauth_loopback_server.cpp:171
 msgid "Missing authorization code in callback."
-msgstr ""
+msgstr "Auktoriseringskod saknas i återanropet."
 
 #: common/page_info.cpp:44
 msgid "A5 148 x 210mm"
@@ -14375,7 +14353,7 @@ msgstr "Extraherar fil '%s'."
 msgid ""
 "Refusing to extract file '%s': the archive entry points outside of the "
 "destination directory."
-msgstr ""
+msgstr "Extraherar inte filen '%s': arkivposten pekar utanför målkatalogen."
 
 #: common/project/project_archiver.cpp:177 kicad/pcm/pcm_task_manager.cpp:252
 #: kicad/pcm/pcm_task_manager.cpp:313
@@ -14433,9 +14411,9 @@ msgstr "Kunde inte arkivera filen '%s'."
 
 #: common/project/project_archiver.cpp:356
 #: eeschema/symbol_editor/symbol_edit_frame.cpp:1769
-#, fuzzy, c-format
+#, c-format
 msgid "Failed to archive file '%s': %s"
-msgstr "Kunde inte arkivera filen '%s'."
+msgstr "Det gick inte att arkivera filen '%s': %s"
 
 #: common/project/project_archiver.cpp:384
 #, c-format
@@ -14641,107 +14619,105 @@ msgstr "Fel: "
 
 #: common/remote_provider_client.cpp:287
 msgid "Sign in required for this provider."
-msgstr ""
+msgstr "Du måste logga in för att använda den här leverantören."
 
 #: common/remote_provider_client.cpp:329
 msgid "Provider metadata does not include a session bootstrap URL."
-msgstr ""
+msgstr "Leverantörens metadata innehåller ingen URL för sessionsinitiering."
 
 #: common/remote_provider_client.cpp:352
 msgid "Bootstrap response did not include a nonce URL."
-msgstr ""
+msgstr "Initieringssvaret innehöll ingen nonce-URL."
 
 #: common/remote_provider_client.cpp:371
 msgid "Bootstrap nonce URL origin does not match the bootstrap endpoint."
-msgstr ""
+msgstr "Nonce-URL:ens ursprung stämmer inte överens med initieringsslutpunkten."
 
 #: common/remote_provider_client.cpp:407
 #, c-format
 msgid "Remote provider request failed with HTTP %d."
-msgstr ""
+msgstr "Begäran till fjärrleverantören misslyckades med HTTP %d."
 
 #: common/remote_provider_client.cpp:432
 #, c-format
 msgid "Remote provider returned invalid JSON: %s"
-msgstr ""
+msgstr "Fjärrleverantören returnerade ogiltig JSON: %s"
 
 #: common/remote_provider_client.cpp:453
 #, c-format
 msgid "Remote provider returned invalid token JSON: %s"
-msgstr ""
+msgstr "Fjärrleverantören returnerade ogiltig JSON för token: %s"
 
 #: common/remote_provider_client.cpp:485
 #, c-format
 msgid "Remote provider token response was incomplete: %s"
-msgstr ""
+msgstr "Fjärrleverantörens tokensvar var ofullständigt: %s"
 
 #: common/remote_provider_metadata.cpp:53
 #, c-format
 msgid "Remote provider metadata schema '%s' is not readable."
-msgstr ""
+msgstr "Fjärrleverantörens metadataschema '%s' kan inte läsas."
 
 #: common/remote_provider_metadata.cpp:64
 #, c-format
 msgid "Remote provider metadata failed schema validation: %s"
-msgstr ""
+msgstr "Fjärrleverantörens metadata klarade inte schemavalideringen: %s"
 
 #: common/remote_provider_metadata.cpp:124
-#, fuzzy, c-format
+#, c-format
 msgid "Unsupported provider capability '%s'."
-msgstr "Komponenttyp '%s' stöds ej."
+msgstr "Leverantören stöder inte funktionen '%s'."
 
 #: common/remote_provider_metadata.cpp:147
-#, fuzzy, c-format
+#, c-format
 msgid "Unable to parse remote provider metadata: %s"
-msgstr ""
-"Kan inte tolka metadata för paket:\n"
-"\n"
-"%s"
+msgstr "Det gick inte att tolka fjärrleverantörens metadata: %s"
 
 #: common/remote_provider_metadata.cpp:154
 msgid "Remote provider metadata must enable web_ui_v1."
-msgstr ""
+msgstr "Fjärrleverantörens metadata måste aktivera web_ui_v1."
 
 #: common/remote_provider_metadata.cpp:161
 msgid ""
 "Remote provider metadata must enable direct_downloads_v1, "
 "inline_payloads_v1, or both."
 msgstr ""
+"Fjärrleverantörens metadata måste aktivera direct_downloads_v1, "
+"inline_payloads_v1 eller båda."
 
 #: common/remote_provider_metadata.cpp:168
 msgid "Remote provider metadata must define session_bootstrap_url for oauth2."
 msgstr ""
+"Fjärrleverantörens metadata måste ange session_bootstrap_url för oauth2."
 
 #: common/remote_provider_metadata.cpp:191
 msgid "session_bootstrap_url must share the same origin as panel_url."
-msgstr ""
+msgstr "session_bootstrap_url måste ha samma ursprung som panel_url."
 
 #: common/remote_provider_models.cpp:44
-#, fuzzy, c-format
+#, c-format
 msgid "Unable to parse OAuth metadata: %s"
-msgstr ""
-"Kan inte tolka metadata för paket:\n"
-"\n"
-"%s"
+msgstr "Det gick inte att tolka OAuth-metadata: %s"
 
 #: common/remote_provider_models.cpp:50
 msgid "OAuth metadata must include authorization_endpoint and token_endpoint."
 msgstr ""
+"OAuth-metadata måste innehålla authorization_endpoint och token_endpoint."
 
 #: common/remote_provider_models.cpp:98
 #, c-format
 msgid "Remote provider manifest schema '%s' is not readable."
-msgstr ""
+msgstr "Fjärrleverantörens manifestschema '%s' kan inte läsas."
 
 #: common/remote_provider_models.cpp:109
 #, c-format
 msgid "Remote provider manifest failed schema validation: %s"
-msgstr ""
+msgstr "Fjärrleverantörens manifest klarade inte schemavalideringen: %s"
 
 #: common/remote_provider_models.cpp:147
-#, fuzzy, c-format
+#, c-format
 msgid "Unable to parse remote provider manifest: %s"
-msgstr "Kan inte tolka mjukvaruförråd: %s"
+msgstr "Det gick inte att tolka fjärrleverantörens manifest: %s"
 
 #: common/remote_provider_utils.cpp:94
 #, c-format
@@ -14749,6 +14725,8 @@ msgid ""
 "%s must use HTTPS unless allow_insecure_localhost is enabled for a loopback "
 "URL."
 msgstr ""
+"%s måste använda HTTPS, om inte allow_insecure_localhost är aktiverat för en "
+"loopback-URL."
 
 #: common/richio.cpp:57 eeschema/tools/sch_drawing_tools.cpp:2828
 #, c-format
@@ -14778,19 +14756,19 @@ msgid "Line length exceeded"
 msgstr "Radens längd överskriden"
 
 #: common/richio.cpp:645
-#, fuzzy, c-format
+#, c-format
 msgid "Cannot flush '%s' to disk: %s"
-msgstr "Kan inte flytta '%s' till papperskorgen."
+msgstr "Det gick inte att skriva '%s' till disk: %s"
 
 #: common/richio.cpp:652
-#, fuzzy, c-format
+#, c-format
 msgid "Cannot close '%s': %s"
-msgstr "Kan inte importera symbol '%s': %s"
+msgstr "Det gick inte att stänga '%s': %s"
 
 #: common/richio.cpp:724
-#, fuzzy, c-format
+#, c-format
 msgid "Write failed to '%s': %s"
-msgstr "Start av grenflytt misslyckades: %s"
+msgstr "Det gick inte att skriva till '%s': %s"
 
 #: common/settings/bom_settings.cpp:132
 msgid "Default Editing"
@@ -16493,14 +16471,13 @@ msgid "View load messages"
 msgstr "Visa inläsningsmeddelanden"
 
 #: common/widgets/kistatusbar.cpp:769
-#, fuzzy, c-format
+#, c-format
 msgid "View %zu message(s)"
-msgstr "Visa %zu inläsningsmeddelande(n)"
+msgstr "Visa %zu meddelande(n)"
 
 #: common/widgets/kistatusbar.cpp:782
-#, fuzzy
 msgid "View messages"
-msgstr "Visa inläsningsmeddelanden"
+msgstr "Visa meddelanden"
 
 #: common/widgets/lib_tree.cpp:103
 msgid "Sort by Best Match"
@@ -16692,9 +16669,8 @@ msgstr ""
 "ändra tilldelningen?"
 
 #: common/widgets/widget_hotkey_list.cpp:526
-#, fuzzy
 msgid "Hotkey conflict"
-msgstr "Snabbtangentslista"
+msgstr "Snabbtangentkonflikt"
 
 #: common/widgets/widget_hotkey_list.cpp:539
 msgid "Command"
@@ -17545,9 +17521,8 @@ msgid "Copy Variant"
 msgstr "Kopiera designvariant"
 
 #: eeschema/api/api_handler_sch.cpp:3109 eeschema/sch_edit_frame.cpp:3341
-#, fuzzy
 msgid "Edit Variant Description"
-msgstr "Redigera åtgärdsbeskrivning"
+msgstr "Redigera variantbeskrivning"
 
 #: eeschema/api/api_handler_sch.cpp:3283
 #, fuzzy
@@ -19571,11 +19546,8 @@ msgid "Change severity to Error for all '%s' violations"
 msgstr "Ändra allvarlighetsgraden till fel för alla överträdelser av '%s'"
 
 #: eeschema/dialogs/dialog_erc.cpp:810 eeschema/dialogs/dialog_erc.cpp:817
-#, fuzzy
 msgid "Violation severities can also be edited in Schematic Setup"
-msgstr ""
-"Överträdelsens allvarlighetsgrad kan också redigeras i dialogrutan "
-"\"Kretsschemainställningar...\""
+msgstr "Överträdelsenivåer kan också redigeras i kretsschemainställningarna."
 
 #: eeschema/dialogs/dialog_erc.cpp:815 pcbnew/dialogs/dialog_drc.cpp:900
 #, c-format
@@ -19597,9 +19569,8 @@ msgstr "Redigera konfliktkartan för stift till stift..."
 
 #: eeschema/dialogs/dialog_erc.cpp:831 eeschema/dialogs/dialog_erc.cpp:837
 #: eeschema/dialogs/dialog_erc.cpp:844
-#, fuzzy
 msgid "Open the Schematic Setup dialog"
-msgstr "Öppna dialogrutan \"Kretsschemainställningar...\""
+msgstr "Öppna dialogrutan för kretsschemainställningar."
 
 #: eeschema/dialogs/dialog_erc.cpp:836 pcbnew/dialogs/dialog_drc.cpp:912
 msgid "Edit violation severities..."
@@ -21105,18 +21076,17 @@ msgid "Derived symbol must have a parent selected"
 msgstr "Härledd symbol måste ha en vald överordnad symbol"
 
 #: eeschema/dialogs/dialog_lib_symbol_properties.cpp:589
-#, fuzzy, c-format
+#, c-format
 msgid "The unit name '%s' is already in use."
-msgstr "Namnet '%s' används redan."
+msgstr "Enhetsnamnet '%s' används redan."
 
 #: eeschema/dialogs/dialog_lib_symbol_properties.cpp:604
 msgid "Delete extra units from symbol?"
 msgstr "Radera extra enheter från symbolen?"
 
 #: eeschema/dialogs/dialog_lib_symbol_properties.cpp:632
-#, fuzzy
 msgid "Custom body styles must have at least 2 entries"
-msgstr "Symbolen måste ha minst en variant"
+msgstr "Anpassade symbolkroppsstilar måste ha minst två poster."
 
 #: eeschema/dialogs/dialog_lib_symbol_properties.cpp:638
 msgid "Delete extra body styles from symbol?"
@@ -21668,12 +21638,11 @@ msgid "Plot Current Page"
 msgstr "Plotta aktuell sida"
 
 #: eeschema/dialogs/dialog_plot_schematic.cpp:86
-#, fuzzy
 msgid ""
 "Target file for the plot. Can be absolute or relative to the schematic main "
 "file location."
 msgstr ""
-"Målkatalog för plotfiler. Kan vara absolut eller relativt platsen för "
+"Målfil för plottningen. Kan vara en absolut sökväg eller relativ till "
 "kretsschemats huvudfil."
 
 #: eeschema/dialogs/dialog_plot_schematic.cpp:214
@@ -21892,14 +21861,15 @@ msgid "Remote Symbol Settings"
 msgstr "Inställningar för fjärrsymboler"
 
 #: eeschema/dialogs/dialog_remote_symbol_config.cpp:66
-#, fuzzy
 msgid ""
 "Configure remote symbol providers and where downloaded libraries are stored."
-msgstr "Konfigurera var nedladdade fjärrbibliotek lagras och hur de benämns."
+msgstr ""
+"Konfigurera fjärrleverantörer av symboler och var nedladdade bibliotek ska "
+"lagras."
 
 #: eeschema/dialogs/dialog_remote_symbol_config.cpp:70
 msgid "Providers"
-msgstr ""
+msgstr "Leverantörer"
 
 #: eeschema/dialogs/dialog_remote_symbol_config.cpp:78
 msgid "Add / Update"
@@ -21914,14 +21884,12 @@ msgid "Sign Out"
 msgstr "Logga ut"
 
 #: eeschema/dialogs/dialog_remote_symbol_config.cpp:91
-#, fuzzy
 msgid "Metadata URL:"
-msgstr "Metadata"
+msgstr "Metadata-URL:"
 
 #: eeschema/dialogs/dialog_remote_symbol_config.cpp:95
-#, fuzzy
 msgid "Display name:"
-msgstr "Filnamn:"
+msgstr "Visningsnamn:"
 
 #: eeschema/dialogs/dialog_remote_symbol_config.cpp:99
 msgid "Last account:"
@@ -22007,11 +21975,11 @@ msgstr "Välj destinationskatalog"
 
 #: eeschema/dialogs/dialog_remote_symbol_config.cpp:313
 msgid "Enter a provider metadata URL first."
-msgstr ""
+msgstr "Ange först en metadata-URL för leverantören."
 
 #: eeschema/dialogs/dialog_remote_symbol_config.cpp:384
 msgid "Provider metadata refreshed."
-msgstr ""
+msgstr "Leverantörens metadata har uppdaterats."
 
 #: eeschema/dialogs/dialog_remote_symbol_config.cpp:474
 #: eeschema/generate_alias_info.cpp:139 kicad/pcm/pcm.cpp:874
@@ -22515,9 +22483,8 @@ msgid "%s Properties"
 msgstr "%s-egenskaper"
 
 #: eeschema/dialogs/dialog_sheet_pin_properties.cpp:130
-#, fuzzy
 msgid "Sheet pin name can not be empty."
-msgstr "Stiftnamnet kan inte utelämnas."
+msgstr "Arkstiftets namn får inte vara tomt."
 
 #: eeschema/dialogs/dialog_sheet_pin_properties.cpp:163
 msgid "Edit Sheet Pin Properties"
@@ -23392,15 +23359,14 @@ msgid "Variant '%s' already exists."
 msgstr "Variant '%s' finns redan."
 
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:1320
-#, fuzzy
 msgid "Cannot edit the default variant description."
-msgstr "Kan inte radera standardvarianten."
+msgstr "Det går inte att redigera standardvariantens beskrivning."
 
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:1328
 #: eeschema/sch_edit_frame.cpp:3354
-#, fuzzy, c-format
+#, c-format
 msgid "Edit Description for '%s'"
-msgstr "Redigera åtgärdsbeskrivning"
+msgstr "Redigera beskrivningen för '%s'"
 
 #: eeschema/dialogs/dialog_symbol_properties.cpp:153
 msgid "Base Name"
@@ -25658,9 +25624,9 @@ msgstr ""
 "rotarkets fil."
 
 #: eeschema/eeschema_config.cpp:235
-#, fuzzy, c-format
+#, c-format
 msgid "Failed to save drawing sheet '%s': %s"
-msgstr "Det gick inte att läsa in sida '%s': %s"
+msgstr "Det gick inte att spara ritningsramen '%s': %s"
 
 #: eeschema/eeschema_helpers.cpp:163
 #, fuzzy, c-format
@@ -26602,9 +26568,8 @@ msgid "Local and global labels have same name"
 msgstr "Lokal och global etikett har samma namn"
 
 #: eeschema/erc/erc_item.cpp:135
-#, fuzzy
 msgid "Local and global power symbols have same name"
-msgstr "Lokal och global etikett har samma namn"
+msgstr "Lokala och globala kraftsymboler har samma namn."
 
 #: eeschema/erc/erc_item.cpp:139
 msgid "Different footprint assigned in another unit of the symbol"
@@ -27371,6 +27336,8 @@ msgstr "Paneler"
 msgid ""
 "Search signed-in remote symbol providers and download verified libraries."
 msgstr ""
+"Sök bland inloggade fjärrleverantörer av symboler och hämta verifierade "
+"bibliotek."
 
 #: eeschema/menubar.cpp:345
 msgid "Variants"
@@ -27755,11 +27722,11 @@ msgstr "Följande bibliotek hittades inte:"
 
 #: eeschema/remote_symbol_download_manager.cpp:35
 msgid "Remote asset URL"
-msgstr ""
+msgstr "URL för fjärrresurs"
 
 #: eeschema/remote_symbol_download_manager.cpp:49
 msgid "Remote asset URL origin must match the selected provider."
-msgstr ""
+msgstr "Fjärrresursens URL måste ha samma ursprung som den valda leverantören."
 
 #: eeschema/remote_symbol_download_manager.cpp:66
 #, c-format
@@ -27768,36 +27735,36 @@ msgstr "Det gick inte att ställa in nedladdnings-URL '%s'."
 
 #: eeschema/remote_symbol_download_manager.cpp:124
 msgid "Remote asset manifest declared an invalid size."
-msgstr ""
+msgstr "Fjärrresursens manifest angav en ogiltig storlek."
 
 #: eeschema/remote_symbol_download_manager.cpp:130
 msgid "Remote asset manifest must declare sha256 for URL-based downloads."
-msgstr ""
+msgstr "Fjärrresursens manifest måste ange sha256 för URL-baserade hämtningar."
 
 #: eeschema/remote_symbol_download_manager.cpp:139
 msgid "Remote asset exceeds the provider download limit."
-msgstr ""
+msgstr "Fjärrresursen överskrider leverantörens hämtningsgräns."
 
 #: eeschema/remote_symbol_download_manager.cpp:150
 #, c-format
 msgid "Remote download failed with HTTP %d."
-msgstr ""
+msgstr "Hämtning från fjärrservern misslyckades med HTTP %d."
 
 #: eeschema/remote_symbol_download_manager.cpp:156
 msgid "Remote asset content type did not match the manifest."
-msgstr ""
+msgstr "Fjärrresursens innehållstyp stämde inte med manifestet."
 
 #: eeschema/remote_symbol_download_manager.cpp:162
 msgid "Remote asset size did not match the manifest."
-msgstr ""
+msgstr "Fjärrresursens storlek stämde inte med manifestet."
 
 #: eeschema/remote_symbol_download_manager.cpp:168
 msgid "Remote asset exceeds the remaining download limit."
-msgstr ""
+msgstr "Fjärrresursen överskrider den återstående hämtningsgränsen."
 
 #: eeschema/remote_symbol_download_manager.cpp:174
 msgid "Remote asset digest did not match the manifest."
-msgstr ""
+msgstr "Fjärrresursens kontrollsumma stämde inte med manifestet."
 
 #: eeschema/remote_symbol_import_job.cpp:52
 msgid "Downloaded symbol payload was empty."
@@ -27837,14 +27804,13 @@ msgid "Unable to access the KiCad symbol plugin."
 msgstr "Det går inte att komma åt KiCad symbolinsticksmodulen."
 
 #: eeschema/remote_symbol_import_job.cpp:327
-#, fuzzy, c-format
+#, c-format
 msgid "Unable to save the downloaded symbol: %s"
-msgstr "Kunde inte spara den nedladdade symbolen."
+msgstr "Det gick inte att spara den nedladdade symbolen: %s"
 
 #: eeschema/remote_symbol_import_job.cpp:342
-#, fuzzy
 msgid "No symbol asset was available to place."
-msgstr "Ingen kretsschemaredigerare finns tillgänglig för utplacering."
+msgstr "Det fanns ingen symbolresurs att placera ut."
 
 #: eeschema/remote_symbol_import_utils.cpp:79
 msgid "Payload was empty."
@@ -28014,9 +27980,8 @@ msgstr "Bussanslutningstyp"
 
 #: eeschema/sch_bus_entry.cpp:698 eeschema/sch_line.cpp:1441
 #: eeschema/widgets/sch_properties_panel.cpp:284
-#, fuzzy
 msgid "Wire Style"
-msgstr "Linjestil"
+msgstr "Ledningsstil"
 
 #: eeschema/sch_design_block_utils.cpp:60
 #, c-format
@@ -28066,15 +28031,15 @@ msgstr "Sätt grupplänk för designblock"
 
 #: eeschema/sch_design_block_utils.cpp:504
 #: pcbnew/pcb_design_block_utils.cpp:534
-#, fuzzy
 msgid "The selection contains more than one group linked to this design block."
-msgstr "Spara vald grupp till länkat designblock"
+msgstr ""
+"Markeringen innehåller mer än en grupp som är länkad till det här "
+"designblocket."
 
 #: eeschema/sch_design_block_utils.cpp:638
 #: pcbnew/pcb_design_block_utils.cpp:617
-#, fuzzy
 msgid "Update Design Block Group"
-msgstr "Uppdatera designblock från mönsterkort"
+msgstr "Uppdatera designblocksgrupp"
 
 #: eeschema/sch_edit_frame.cpp:183
 #: resources/linux/metainfo/org.kicad.kicad.metainfo.xml.in:56
@@ -28161,14 +28126,12 @@ msgid "Find in Net Inspector"
 msgstr "Hitta i nätinspektör"
 
 #: eeschema/sch_edit_frame.cpp:3336
-#, fuzzy
 msgid "No design variants to edit."
-msgstr "Lägg till ny designvariant till kretsschemat."
+msgstr "Det finns inga designvarianter att redigera."
 
 #: eeschema/sch_edit_frame.cpp:3340
-#, fuzzy
 msgid "Select variant to edit description:"
-msgstr "Välj en existerande projektbeskrivning"
+msgstr "Välj den variant vars beskrivning ska redigeras:"
 
 #: eeschema/sch_edit_frame.cpp:3401
 msgid "Select variant name to remove:"
@@ -28264,9 +28227,10 @@ msgid "Show Field Name"
 msgstr "Visa fältnamn"
 
 #: eeschema/sch_footprint_field_reconciler.cpp:91
-#, fuzzy, c-format
+#, c-format
 msgid "Re-linked %d imported footprint assignment(s) to library '%s'."
-msgstr "Ändra %s fotavtryckstilldelning från '%s' till '%s'."
+msgstr ""
+"Återlänkade %d importerade fotavtryckstilldelningar till biblioteket '%s'."
 
 #: eeschema/sch_group.cpp:422 pcbnew/pcb_group.cpp:495
 #, c-format
@@ -29313,9 +29277,9 @@ msgid "Error retrieving data from HTTP library %s: %s"
 msgstr "Fel vid inläsning av data från HTTP-bibliotek %s: %s"
 
 #: eeschema/sch_io/http_lib/sch_io_http_lib.cpp:473
-#, fuzzy, c-format
+#, c-format
 msgid "Error retrieving part %s from HTTP library: %s"
-msgstr "Fel vid inläsning av data från HTTP-bibliotek %s: %s"
+msgstr "Det gick inte att hämta komponenten %s från HTTP-biblioteket: %s"
 
 #: eeschema/sch_io/http_lib/sch_io_http_lib.cpp:545
 #, c-format
@@ -29687,14 +29651,12 @@ msgid "Invalid symbol library ID"
 msgstr "Ogiltigt ID på symbolbibliotek"
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.cpp:4553
-#, fuzzy
 msgid "Missing sheet name property"
-msgstr "Argumentet arknamn saknas för %s."
+msgstr "Egenskap för arknamn saknas."
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.cpp:4559
-#, fuzzy
 msgid "Missing sheet file property"
-msgstr "Argumentet arknamn saknas för %s."
+msgstr "Egenskap för arkfil saknas."
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.cpp:5977
 msgid "Invalid table: no cells defined"
@@ -29722,9 +29684,9 @@ msgid "Invalid library ID"
 msgstr "Ogiltigt ID för bibliotek"
 
 #: eeschema/sch_io/ltspice/ltspice_schematic.cpp:132
-#, fuzzy, c-format
+#, c-format
 msgid "Missing '%s' schematic file"
-msgstr "KiCad s-expression kretsschemafiler"
+msgstr "Kretsschemats fil '%s' saknas."
 
 #: eeschema/sch_io/ltspice/ltspice_schematic.cpp:372
 #, c-format
@@ -29784,14 +29746,14 @@ msgid "Expecting CELL or BLOCK"
 msgstr "Förväntar CELL eller BLOCK"
 
 #: eeschema/sch_io/ltspice/ltspice_schematic.cpp:987
-#, fuzzy, c-format
+#, c-format
 msgid "Missing symbol file '%s.asy', referenced from '%s' at line %d"
-msgstr "Saknat symbolfält '%s' i fotavtryck"
+msgstr "Symbolfilen '%s.asy' saknas; den refereras från '%s' på rad %d."
 
 #: eeschema/sch_io/ltspice/ltspice_schematic.cpp:992
-#, fuzzy, c-format
+#, c-format
 msgid "Unable to read '%s'"
-msgstr "Kunde inte läsa fil: '%s'"
+msgstr "Det gick inte att läsa '%s'."
 
 #: eeschema/sch_io/ltspice/sch_io_ltspice.cpp:129
 #, c-format
@@ -30078,14 +30040,14 @@ msgid " (%zu occurrences)"
 msgstr ""
 
 #: eeschema/sch_io/pads/sch_io_pads.cpp:1428
-#, fuzzy, c-format
+#, c-format
 msgid "'%s' is not a PADS Logic ASCII file."
-msgstr "'%s' är inte ett giltigt SPICE-värde."
+msgstr "'%s' är inte en PADS Logic ASCII-fil."
 
 #: eeschema/sch_io/pads/sch_io_pads.cpp:1436
-#, fuzzy, c-format
+#, c-format
 msgid "Failed to parse PADS Logic file '%s'."
-msgstr "Det gick inte att spara fotavtrycksbiblioteksfil '%s'."
+msgstr "Det gick inte att tolka PADS Logic-filen '%s'."
 
 #: eeschema/sch_io/pads/sch_io_pads.h:46
 msgid "PADS Logic schematic files"
@@ -31201,6 +31163,409 @@ msgid ""
 "</ul>\n"
 "\n"
 msgstr ""
+"<table>\n"
+"    <tr>\n"
+"        <th>Markup</th>\n"
+"        <th></th>\n"
+"        <th>Result</th>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>^{superscript}</samp></td>\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp><sup>superscript</sup>&nbsp;</samp></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>Driver Board^{Rev A}</samp></td>\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp>Driver Board<sup>Rev A</sup></samp></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td><br></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>_{subscript}</samp></td>\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp><sub>subscript</sub>&nbsp;</samp></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>D_{0} - D_{15}</samp></td>\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp>D<sub>0</sub> - D<sub>15</sub></samp></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td> &nbsp;<br><samp>~{overbar}</samp><br> &nbsp;<br><samp>~{CLK}</"
+"samp></td>\n"
+"        <td></td>\n"
+"        <td> <samp><u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u></samp>"
+"<br> <samp>overbar</samp><br> <samp><u>&nbsp;&nbsp;&nbsp;</u></samp><br> "
+"<samp>CLK</samp></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>${variable}</samp></td>\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp><i>variable_value</i></samp></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>${REVISION}</samp></td>\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp>2020.1</samp></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td><br></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>${refdes:field}</samp></td>\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp><i>field_value</i> of symbol <i>refdes</i></samp>"
+"</td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>${R3:VALUE}</samp></td>\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp>150K</samp></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td><br></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>${ROW}</samp> (in tables)</td>\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp>0, 1, 2...</samp> (0-based)</td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>${COL}</samp> (in tables)</td>\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp>0, 1, 2...</samp> (0-based)</td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>${ADDR}</samp> (in tables)</td>\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp>A0, B1, C2...</samp> (0-based)</td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td><br></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>@{expression}</samp></td>\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp><i>evaluated_result</i></samp></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>@{2 + 3}</samp></td>\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp>5</samp></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>@{${ROW} + 1}</samp></td>\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp>4</samp> (when ROW=3)</td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td><br></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <th>String Comparison & Conditional Text</th>\n"
+"        <th></th>\n"
+"        <th></th>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>@{\"text\" == \"text\"}</samp></td>\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp>1</samp></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>@{\"text\" != \"other\"}</samp></td>\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp>1</samp></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>@{if(condition, true_val, false_val)}</samp></td>"
+"\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp>Conditional text display</samp></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>@{if(\"${LAYER}\" == \"F.Cu\", \"TOP\", "
+"\"BOTTOM\")}</samp></td>\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp>TOP</samp> (on front layer) or <samp>BOTTOM</"
+"samp></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>@{if(${ROW} > 5, \"High\", \"Low\")}</samp></td>"
+"\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp>Numeric comparisons work too</samp></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td><br></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <th>Symbol Pin Functions</th>\n"
+"        <th></th>\n"
+"        <th></th>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>${refdes:REFERENCE(pin)}</samp></td>\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp>Full reference with unit for pin</samp></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>${J1:REFERENCE(3)}</samp></td>\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp>J1B</samp> (for multi-unit symbol)</td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>${refdes:SHORT_REFERENCE(pin)}</samp></td>\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp>Reference without unit letter for pin</samp></td>"
+"\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>${J1:SHORT_REFERENCE(3)}</samp></td>\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp>J1</samp></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>${refdes:UNIT(pin)}</samp></td>\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp>Unit letter only for pin</samp></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>${J1:UNIT(3)}</samp></td>\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp>B</samp> (unit letter for pin 3)</td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>${refdes:NET_NAME(pin)}</samp></td>\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp>Net name connected to pin</samp></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>${R1:NET_NAME(1)}</samp></td>\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp>VCC</samp></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>${refdes:PIN_NAME(pin)}</samp></td>\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp>Pin name or selected alternate</samp></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>${U1:PIN_NAME(5)}</samp></td>\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp>USART1_TX</samp> (alternate) or <samp>PA9</samp> "
+"(base)</td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>${refdes:PIN_BASE_NAME(pin)}</samp></td>\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp>Base pin name (ignoring alternates)</samp></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>${U1:PIN_BASE_NAME(5)}</samp></td>\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp>PA9</samp></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>${refdes:PIN_ALT_LIST(pin)}</samp></td>\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp>All alternate pin functions (excludes base name)"
+"</samp></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>${U1:PIN_ALT_LIST(5)}</samp></td>\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp>USART1_TX, TIM1_CH2, I2C1_SCL</samp></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>${refdes:SHORT_NET_NAME(pin)}</samp></td>\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp>Short net name or NC if unconnected</samp></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>${J1:SHORT_NET_NAME(3)}</samp></td>\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp>GND</samp> or <samp>NC</samp></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>${refdes:NET_CLASS(pin)}</samp></td>\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp>Net class for pin</samp></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>${J1:NET_CLASS(1)}</samp></td>\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp>Power</samp></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td><br></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <th>Escape Sequences</th>\n"
+"        <th></th>\n"
+"        <th></th>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>\\${LITERAL}</samp></td>\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp>${LITERAL}</samp> (not expanded)</td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>Price: \\$25.00</samp></td>\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp>Price: $25.00</samp></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>\\@{x+y}</samp></td>\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp>@{x+y}</samp> (not evaluated)</td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td><br></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <th>Nested Variables</th>\n"
+"        <th></th>\n"
+"        <th></th>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>${J1:REFERENCE(@{${ROW}+2})}</samp></td>\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp>J1B</samp> (when ROW=0, pin 2 in unit B)</td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>${J1:NET_NAME(${COL})}</samp></td>\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp>Dynamic net lookup in tables</samp></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td><br></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <th>Table Cell References</th>\n"
+"        <th></th>\n"
+"        <th></th>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>${CELL(\"A0\")}</samp></td>\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp>Evaluated value from cell A0</samp></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>${CELL(0, 1)}</samp></td>\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp>Value from row 0, column 1</samp></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>${CELL(${ADDR})}</samp></td>\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp>Dynamic cell reference</samp></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>${CELL(${ROW}-1, ${COL})}</samp></td>\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp>Value from cell above (if ROW > 0)</samp></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td><br></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td><br></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <th>Bus Definition</th>\n"
+"        <th>"
+"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</"
+"th>\n"
+"        <th>Resultant Nets</th>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>prefix[m..n]</samp></td>\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp>prefixm to prefixn</samp></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>D[0..7]</samp></td>\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp>D0, D1, D2, D3, D4, D5, D6, D7</samp></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td><br></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>{net1 net2 ...}</samp></td>\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp>net1, net2, ...</samp></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>{SCL SDA}</samp></td>\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp>SCL, SDA</samp></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td><br></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>prefix{net1 net2 ...}</samp></td>\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp>prefix.net1, prefix.net2, ...</samp></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>USB1{D+ D-}</samp></td>\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp>USB1.D+, USB1.D-</samp></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td><br></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>MEM{D[1..2] LATCH}</samp></td>\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br> <samp>MEM.D1, MEM.D2, MEM.LATCH</samp> </td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>MEM{D_{[1..2]} ~{LATCH}}</samp></td>\n"
+"        <td></td>\n"
+"        <td> <samp>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<sub>&nbsp;</sub>&nbsp; "
+"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<sub>&nbsp;</sub>&nbsp; "
+"&nbsp;&nbsp;&nbsp;&nbsp;<u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u></samp><br> "
+"<samp>MEM.D<sub>1</sub>, MEM.D<sub>2</sub>, MEM.LATCH</samp> </td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td><br></td>\n"
+"    </tr>\n"
+"</table>\n"
+"<p></p>\n"
+"<p></p>\n"
+"<i>Note that markup has precedence over bus definitions.</i>\n"
+"<p></p>\n"
+"<p><b>Pin Functions:</b> Automatically find the correct unit placement. For "
+"multi-unit symbols, functions like <samp>NET_NAME(pin)</samp> work even if "
+"the pin is in a different unit than the one on the current sheet.</p>\n"
+"<p><b>Table Cell References:</b> The <samp>CELL()</samp> function works only "
+"in table cells. Use <samp>${CELL(\"A0\")}</samp> or <samp>${CELL(row, col)}</"
+"samp> to reference other cells in the same table. Row and column numbers are "
+"0-based (A0 is the first row, first column). CELL returns the evaluated/"
+"displayed value, not the raw cell text.</p>\n"
+"<p><b>Nested Variables:</b> Variables can contain other variables. Inner "
+"variables are expanded first. Maximum nesting depth: 6 levels.</p>\n"
+"<p><b>Error Messages:</b></p>\n"
+"<ul>\n"
+"<li><samp>&lt;UNRESOLVED: token&gt;</samp> - Variable or function cannot be "
+"resolved</li>\n"
+"<li><samp>&lt;Unit X not placed&gt;</samp> - Pin is in a unit not placed on "
+"any sheet</li>\n"
+"<li><samp>&lt;Unresolved: Cell X not found&gt;</samp> - Cell address is out "
+"of table bounds</li>\n"
+"</ul>\n"
+"\n"
 
 #: eeschema/sch_textbox.cpp:535
 #, c-format
@@ -32058,9 +32423,8 @@ msgid "Incorrect inv_pin name"
 msgstr "Felaktigt namn på inv_pin"
 
 #: eeschema/sim/kibis/ibis_parser.cpp:2986
-#, fuzzy
 msgid "Wrong number of columns for series pin mapping."
-msgstr "Fel antal kolumner för stiftmappning."
+msgstr "Fel antal kolumner för mappning av seriestift."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:3098
 msgid "Internal error detected, a waveform should exist"
@@ -32247,13 +32611,12 @@ msgstr ""
 "installation."
 
 #: eeschema/sim/ngspice.cpp:799
-#, fuzzy
 msgid ""
 "Simulation terminated by ngspice. This may be caused by insufficient memory "
 "or an internal error. The simulator will be reset."
 msgstr ""
-"Simulation kraschade (%s). Detta orsakas vanligen av en bugg i ngspice eller "
-"en ogiltig nätlista. Simulatorn nollställs."
+"Simuleringen avslutades av ngspice. Det kan bero på otillräckligt minne "
+"eller ett internt fel. Simulatorn återställs."
 
 #: eeschema/sim/sim_lib_mgr.cpp:105 eeschema/sim/sim_lib_mgr.cpp:158
 #, c-format
@@ -33225,13 +33588,13 @@ msgid "Add Symbol Library"
 msgstr "Lägg till symbolbibliotek"
 
 #: eeschema/symbol_editor/symbol_edit_frame.cpp:1372
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "Could not overwrite the library file '%s'.\n"
 "Make sure you have write permissions and try again."
 msgstr ""
-"Det gick inte att skapa biblioteksfilen '%s'.\n"
-"Kontrollera att du har skrivbehörighet och försök igen."
+"Det gick inte att skriva över biblioteksfilen '%s'.\n"
+"Kontrollera att du har skrivrättigheter och försök igen."
 
 #: eeschema/symbol_editor/symbol_edit_frame.cpp:1380
 #, c-format
@@ -33877,9 +34240,9 @@ msgid "Change %s 'Exclude from simulation' from '%s' to '%s'."
 msgstr "Ändra 'utelämna %s från komponentlistan' från '%s' till '%s'."
 
 #: eeschema/tools/backannotate.cpp:966
-#, fuzzy, c-format
+#, c-format
 msgid "Change %s 'Exclude from position files' from '%s' to '%s'."
-msgstr "Ändra 'utelämna %s från komponentlistan' från '%s' till '%s'."
+msgstr "Ändra %s: 'Uteslut från positionsfiler' från '%s' till '%s'."
 
 #: eeschema/tools/backannotate.cpp:995
 #, c-format
@@ -34254,9 +34617,8 @@ msgstr ""
 "överordnade symbol"
 
 #: eeschema/tools/sch_actions.cpp:316
-#, fuzzy
 msgid "Flatten Symbol"
-msgstr "Platta till symbol"
+msgstr "Platta till symbolen"
 
 #: eeschema/tools/sch_actions.cpp:317
 msgid "Remove inheritance from symbol"
@@ -35077,9 +35439,8 @@ msgid "Set the exclude from board attribute"
 msgstr "Sätt attribut exkludera från mönsterkort"
 
 #: eeschema/tools/sch_actions.cpp:1320
-#, fuzzy
 msgid "Set the exclude from position files attribute"
-msgstr "Sätt attribut exkludera från simulering"
+msgstr "Ange attributet för att utesluta från positionsfiler"
 
 #: eeschema/tools/sch_actions.cpp:1326
 msgid "Set the do not populate attribute"
@@ -35212,9 +35573,8 @@ msgid "Import 2D drawing file"
 msgstr "Importera 2D-ritningsfil"
 
 #: eeschema/tools/sch_actions.cpp:1440
-#, fuzzy
 msgid "Import Non-KiCad Schematic..."
-msgstr "Icke-KiCad-kretsschema..."
+msgstr "Importera kretsschema från annat program …"
 
 #: eeschema/tools/sch_actions.cpp:1441
 msgid ""
@@ -35739,14 +36099,12 @@ msgid "Remove an existing design variant from the schematic."
 msgstr "Ta bort en befintlig designvariant från kretsschemat."
 
 #: eeschema/tools/sch_actions.cpp:2021
-#, fuzzy
 msgid "Edit Variant Description..."
-msgstr "Redigera åtgärdsbeskrivning"
+msgstr "Redigera variantbeskrivning …"
 
 #: eeschema/tools/sch_actions.cpp:2022
-#, fuzzy
 msgid "Edit the description of an existing design variant."
-msgstr "Redigera skriptfilen i textredigeraren"
+msgstr "Redigera beskrivningen för en befintlig designvariant."
 
 #: eeschema/tools/sch_actions.cpp:2027
 #, fuzzy
@@ -35929,9 +36287,8 @@ msgid "Modify Schematic Item"
 msgstr "Modifiera kretsschemaobjekt"
 
 #: eeschema/tools/sch_drawing_tools.cpp:3303
-#, fuzzy
 msgid "Auto-place Sheet Pins"
-msgstr "Autoplacera alla arkstift"
+msgstr "Placera arkstift automatiskt"
 
 #: eeschema/tools/sch_drawing_tools.cpp:3350
 msgid "No sub schematic found in the current project"
@@ -36314,19 +36671,18 @@ msgid "Reached end of sheet."
 msgstr "Nått slutet på arket."
 
 #: eeschema/tools/sch_find_replace_tool.cpp:398
-#, fuzzy
 msgid "No matches found."
-msgstr "Inga mallar hittades"
+msgstr "Inga träffar hittades."
 
 #: eeschema/tools/sch_group_tool.cpp:42 eeschema/tools/sch_group_tool.cpp:68
 #: pcbnew/tools/pcb_group_tool.cpp:45 pcbnew/tools/pcb_group_tool.cpp:60
-#, fuzzy
 msgid "Some selected items cannot be grouped."
-msgstr "Lägg till de valda objekten i en ny grupp"
+msgstr "Vissa markerade objekt kan inte grupperas."
 
 #: eeschema/tools/sch_group_tool.cpp:53 eeschema/tools/sch_group_tool.cpp:61
 msgid "Child items cannot be grouped separately from their parent item."
 msgstr ""
+"Underordnade objekt kan inte grupperas separat från sitt överordnade objekt."
 
 #: eeschema/tools/sch_group_tool.cpp:90 pcbnew/tools/pcb_group_tool.cpp:82
 msgid "Click on new member..."
@@ -36629,19 +36985,16 @@ msgid "SVG File Name"
 msgstr "SVG filnamn"
 
 #: eeschema/tools/symbol_editor_control.cpp:928
-#, fuzzy
 msgid "No symbol to flatten"
-msgstr "Ingen symbol att platta till"
+msgstr "Ingen symbol att platta till."
 
 #: eeschema/tools/symbol_editor_control.cpp:934
-#, fuzzy
 msgid "Failed to flatten symbol"
-msgstr "Lyckades inte platta till symbol"
+msgstr "Det gick inte att platta till symbolen."
 
 #: eeschema/tools/symbol_editor_control.cpp:938
-#, fuzzy
 msgid "Failed to update library with flattened symbol"
-msgstr "Lyckades inte uppdatera bibliotek med tillplattad symbol"
+msgstr "Det gick inte att uppdatera biblioteket med den tillplattade symbolen."
 
 #: eeschema/tools/symbol_editor_control.cpp:1092
 #, fuzzy
@@ -36906,41 +37259,35 @@ msgstr "ZSTD-dekomprimering misslyckades: %s"
 
 #: eeschema/widgets/panel_remote_symbol.cpp:180
 msgid "Reload current provider page"
-msgstr ""
+msgstr "Läs in den aktuella leverantörssidan igen."
 
 #: eeschema/widgets/panel_remote_symbol.cpp:185
-#, fuzzy
 msgid "Configure remote providers"
-msgstr "Konfigurera fjärrdatakällor."
+msgstr "Konfigurera fjärrleverantörer"
 
 #: eeschema/widgets/panel_remote_symbol.cpp:332
-#, fuzzy
 msgid "No remote providers configured."
-msgstr "Ingen uppströms gren konfigurerad."
+msgstr "Inga fjärrleverantörer har konfigurerats."
 
 #: eeschema/widgets/panel_remote_symbol.cpp:407
-#, fuzzy
 msgid "Unable to load remote provider metadata."
-msgstr "Kunde inte läsa in fjärrdata för '%s'."
+msgstr "Det gick inte att läsa in fjärrleverantörens metadata."
 
 #: eeschema/widgets/panel_remote_symbol.cpp:651
 msgid "A remote provider sign-in flow is already in progress."
-msgstr ""
+msgstr "En inloggning hos fjärrleverantören pågår redan."
 
 #: eeschema/widgets/panel_remote_symbol.cpp:683
-#, fuzzy
 msgid "Unable to start the local OAuth callback listener."
-msgstr "Det går inte att starta inloggningslyssnaren."
+msgstr "Det gick inte att starta den lokala OAuth-lyssnaren för återanrop."
 
 #: eeschema/widgets/panel_remote_symbol.cpp:693
-#, fuzzy
 msgid "Unable to open the system browser for sign-in."
-msgstr "Kunde inte öppna '%s' för läsning."
+msgstr "Det gick inte att öppna systemets webbläsare för inloggning."
 
 #: eeschema/widgets/panel_remote_symbol.cpp:723
-#, fuzzy
 msgid "Failed to delete stored remote provider tokens."
-msgstr "Kan inte tolka lokalt lagrad repository.json."
+msgstr "Det gick inte att ta bort sparade token för fjärrleverantören."
 
 #: eeschema/widgets/panel_remote_symbol.cpp:763
 #, c-format
@@ -36953,17 +37300,15 @@ msgstr "Sessionsidentifierare saknas."
 
 #: eeschema/widgets/panel_remote_symbol.cpp:778
 msgid "Session identifier did not match the active provider session."
-msgstr ""
+msgstr "Sessionsidentifieraren stämde inte med den aktiva leverantörssessionen."
 
 #: eeschema/widgets/panel_remote_symbol.cpp:865
-#, fuzzy
 msgid "No remote provider is currently selected."
-msgstr "Zooma till för närvarande valda objekt"
+msgstr "Ingen fjärrleverantör är vald."
 
 #: eeschema/widgets/panel_remote_symbol.cpp:989
-#, fuzzy
 msgid "Unable to process provider payload."
-msgstr "Kunde inte spara datainnehåll."
+msgstr "Det gick inte att behandla leverantörens data."
 
 #: eeschema/widgets/panel_remote_symbol.cpp:996
 #, c-format
@@ -37011,26 +37356,27 @@ msgstr "Fotavtrycks datainnehållstyp stöds ej."
 
 #: eeschema/widgets/panel_remote_symbol.cpp:1370
 msgid "Remote provider metadata is not loaded."
-msgstr ""
+msgstr "Fjärrleverantörens metadata har inte lästs in."
 
 #: eeschema/widgets/panel_remote_symbol.cpp:1400
 msgid ""
 "Manifest assets require asset_type, content_type, size_bytes, and "
 "download_url."
 msgstr ""
+"Manifestets resurser måste innehålla asset_type, content_type, size_bytes "
+"och download_url."
 
 #: eeschema/widgets/panel_remote_symbol.cpp:1436
 msgid "Remote provider sign-in was cancelled or failed."
-msgstr ""
+msgstr "Inloggningen hos fjärrleverantören avbröts eller misslyckades."
 
 #: eeschema/widgets/panel_remote_symbol.cpp:1447
 msgid "Remote provider sign-in failed."
-msgstr ""
+msgstr "Inloggningen hos fjärrleverantören misslyckades."
 
 #: eeschema/widgets/panel_remote_symbol.cpp:1463
-#, fuzzy
 msgid "Failed to store remote provider tokens securely."
-msgstr "Lyckades inte skicka ändringar till fjärrförvar."
+msgstr "Det gick inte att lagra fjärrleverantörens token säkert."
 
 #: eeschema/widgets/panel_sch_selection_filter.cpp:192
 #: pcbnew/widgets/panel_selection_filter.cpp:188
@@ -37173,23 +37519,20 @@ msgid "Remove Custom Property"
 msgstr "Ta bort alla användardefinierade grupper"
 
 #: eeschema/widgets/search_handlers.cpp:176
-#, fuzzy
 msgid "Excl. Sim"
-msgstr "Uteslut sim"
+msgstr "Uteslut simulering"
 
 #: eeschema/widgets/search_handlers.cpp:177
 msgid "Excl. BOM"
 msgstr "Uteslut fr. komp.lista"
 
 #: eeschema/widgets/search_handlers.cpp:178
-#, fuzzy
 msgid "Excl. Board"
-msgstr "Uteslut fr. mönsterkort"
+msgstr "Uteslut mönsterkort"
 
 #: eeschema/widgets/search_handlers.cpp:179
-#, fuzzy
 msgid "Excl. Pos Files"
-msgstr "Uteslut från positionsfiler"
+msgstr "Uteslut positionsfiler"
 
 #: eeschema/widgets/search_handlers.cpp:493
 msgid "Hierarchical"
@@ -37874,9 +38217,9 @@ msgid "Zip file '%s' cannot be opened."
 msgstr "Zip-filen '%s' kan inte öppnas."
 
 #: gerbview/files.cpp:506
-#, fuzzy, c-format
+#, c-format
 msgid "Unable to create a temporary file to unzip '%s'."
-msgstr "<b>Kunde inte skapa temporär fil '%s'.</b>"
+msgstr "Det gick inte att skapa en temporär fil för att packa upp '%s'."
 
 #: gerbview/files.cpp:539
 #, c-format
@@ -37889,9 +38232,9 @@ msgid "<b>Unable to create temporary file '%s'.</b>"
 msgstr "<b>Kunde inte skapa temporär fil '%s'.</b>"
 
 #: gerbview/files.cpp:605
-#, fuzzy, c-format
+#, c-format
 msgid "<b>Unable to write temporary file '%s'.</b>"
-msgstr "<b>Kunde inte skapa temporär fil '%s'.</b>"
+msgstr "<b>Det gick inte att skriva till den temporära filen '%s'.</b>"
 
 #: gerbview/files.cpp:630
 #, c-format
@@ -38761,9 +39104,8 @@ msgid "Add new library to project library table"
 msgstr "Lägg till nytt bibliotek i projektbibliotekstabellen"
 
 #: include/widgets/filedlg_hook_relative_path.h:66
-#, fuzzy
 msgid "Use relative path"
-msgstr "Använd en relativ väg?"
+msgstr "Använd relativ sökväg"
 
 #: include/widgets/filedlg_import_non_kicad.h:38
 msgid "Show import issues"
@@ -38833,7 +39175,6 @@ msgstr ""
 "variabelnamn=värde'"
 
 #: kicad/cli/command.cpp:237
-#, fuzzy
 msgid ""
 "The variant name(s) to output, can be used multiple times to specify "
 "multiple variants.\n"
@@ -38841,11 +39182,11 @@ msgid ""
 "generate separate files for each variant.\n"
 "When no --variant argument is provided, the default variant is output."
 msgstr ""
-"Variantnamn(en) för utmatning kan användas flera gånger för att specificera "
+"Variantnamnen som ska skrivas ut. Ange argumentet flera gånger för att ange "
 "flera varianter.\n"
-"När flera varianter specificeras, använd ${VARIANT} i utmatningssökvägen för "
-"att generera separata filer för respektive variant.\n"
-"När inget --variant-argument tillhandahålls, matas standardvarianten ut."
+"Om du anger flera varianter använder du ${VARIANT} i sökvägen för att skapa "
+"separata filer för varje variant.\n"
+"Om argumentet --variant utelämnas skrivs standardvarianten ut."
 
 #: kicad/cli/command.h:32
 msgid "Shows help message and exits"
@@ -39915,9 +40256,8 @@ msgid "Plot the layers to a single PDF file with multiple pages"
 msgstr "Plotta lagren till en enda PDF-fil med flera sidor"
 
 #: kicad/cli/command_pcb_export_pdf.cpp:132
-#, fuzzy
 msgid "Suppress footprint property popups"
-msgstr "Skapa popuprutor för egenskaper"
+msgstr "Visa inte popupfönster för fotavtrycksegenskaper"
 
 #: kicad/cli/command_pcb_export_pdf.cpp:195
 msgid "Cannot use more than one mode flag\n"
@@ -40209,11 +40549,10 @@ msgstr ""
 "förinställningsnamn"
 
 #: kicad/cli/command_pcb_render.cpp:266
-#, fuzzy
 msgid "Use colors defined in the board stackup instead of those in the preset"
 msgstr ""
-"Färger definierade i mönserkortets lageruppbyggnad åsidosätter förinställda "
-"färger"
+"Använd färgerna från mönsterkortets lageruppbyggnad i stället för de "
+"förinställda färgerna."
 
 #: kicad/cli/command_pcb_render.cpp:271
 msgid ""
@@ -40915,9 +41254,8 @@ msgid "Select Templates Directory"
 msgstr "Välj Mallkatalog"
 
 #: kicad/dialogs/dialog_template_selector.cpp:1411
-#, fuzzy
 msgid "(no other directory)"
-msgstr "Katalog för indata"
+msgstr "(ingen annan katalog)"
 
 #: kicad/dialogs/dialog_template_selector_base.cpp:28
 msgid "Recent project templates"
@@ -40936,18 +41274,16 @@ msgid "System Templates"
 msgstr "Systemmallar"
 
 #: kicad/dialogs/dialog_template_selector_base.cpp:64
-#, fuzzy
 msgid "Other Templates"
-msgstr "Egna mallar"
+msgstr "Andra mallar"
 
 #: kicad/dialogs/dialog_template_selector_base.cpp:74
-#, fuzzy
 msgid "Browse for templates in another directory"
-msgstr "i filsystemsmappen för denna mall."
+msgstr "Bläddra efter mallar i en annan katalog"
 
 #: kicad/dialogs/dialog_template_selector_base.cpp:79
 msgid "Stop showing templates from the browsed directory"
-msgstr ""
+msgstr "Sluta visa mallar från den bläddrade katalogen."
 
 #: kicad/dialogs/dialog_template_selector_base.cpp:125
 msgid "Go Back"
@@ -41074,9 +41410,9 @@ msgid "Select all jobs"
 msgstr "Välj alla åtgärder"
 
 #: kicad/dialogs/panel_jobset.cpp:706
-#, fuzzy, c-format
+#, c-format
 msgid "This version of KiCad does not support the '%s' job type."
-msgstr "Denna KiCad-installation har inte API-stöd aktiverat."
+msgstr "Den här versionen av KiCad stöder inte jobbtypen '%s'."
 
 #: kicad/dialogs/panel_jobset.cpp:753
 msgid "Job Types"
@@ -42217,7 +42553,7 @@ msgstr "Installerar paket '%s'."
 msgid ""
 "Package archive entry '%s' would be extracted outside of the package "
 "directory."
-msgstr ""
+msgstr "Arkivposten '%s' skulle packas upp utanför paketkatalogen."
 
 #: kicad/pcm/pcm_task_manager.cpp:343
 msgid "Aborting package installation."
@@ -42569,13 +42905,12 @@ msgid "Initialize a new repository"
 msgstr "Initialisera nytt förvar"
 
 #: kicad/project_tree_pane.cpp:998
-#, fuzzy
 msgid "Configure Default Remote..."
-msgstr "Konfigurera sökvägar..."
+msgstr "Konfigurera standardfjärrförvar …"
 
 #: kicad/project_tree_pane.cpp:999
 msgid "Set or change the default remote URL and credentials"
-msgstr ""
+msgstr "Ange eller ändra standardfjärrförvarets URL och inloggningsuppgifter."
 
 #: kicad/project_tree_pane.cpp:1035
 msgid "Switch to branch "
@@ -42623,30 +42958,28 @@ msgid "Please wait"
 msgstr "Vänligen vänta"
 
 #: kicad/project_tree_pane.cpp:1690
-#, fuzzy
 msgid "Closing project..."
-msgstr "Överlämna projekt..."
+msgstr "Stänger projektet …"
 
 #: kicad/project_tree_pane.cpp:1707
 msgid ""
 "A Git operation is still running.\n"
 "Keep waiting, or abandon?"
 msgstr ""
+"En Git-åtgärd pågår fortfarande.\n"
+"Vill du fortsätta vänta eller avbryta?"
 
 #: kicad/project_tree_pane.cpp:1709
-#, fuzzy
 msgid "Git Operation Delayed"
-msgstr "Enhetsutbredningsfördröjning:"
+msgstr "Git-åtgärden dröjer"
 
 #: kicad/project_tree_pane.cpp:1711
-#, fuzzy
 msgid "Keep Waiting"
-msgstr "Behåll numreringar"
+msgstr "Fortsätt vänta"
 
 #: kicad/project_tree_pane.cpp:1711
-#, fuzzy
 msgid "Abandon"
-msgstr "Slumpmässig"
+msgstr "Avbryt"
 
 #: kicad/project_tree_pane.cpp:1856
 msgid "The selected directory is already a Git project."
@@ -42661,9 +42994,8 @@ msgid "Fetch Remote"
 msgstr "Hämta fjärrförvar"
 
 #: kicad/project_tree_pane.cpp:1982
-#, fuzzy
 msgid "Configure Default Remote"
-msgstr "Ställ in standardfjärrförvar"
+msgstr "Konfigurera standardfjärrförvar"
 
 #: kicad/project_tree_pane.cpp:2142
 #, fuzzy
@@ -43374,9 +43706,8 @@ msgstr ""
 "som inte finns på hela sidan visas"
 
 #: pagelayout_editor/toolbars_pl_editor.cpp:177
-#, fuzzy
 msgid "Origin selector"
-msgstr "Origoväljare"
+msgstr "Välj ursprung"
 
 #: pagelayout_editor/toolbars_pl_editor.cpp:178
 msgid "Select the origin of the status bar coordinates"
@@ -43486,17 +43817,17 @@ msgid ""
 "___R3 = 1 / (A/Z<sub>out</sub> &minus; 1/R2)___\n"
 msgstr ""
 "### Pi-dämpare\n"
-"___a___ är dämpning i dB<br>\n"
+"___a___ är dämpningen i dB<br>\n"
 "___Z<sub>in</sub>___ är önskad ingångsimpedans i &#x2126;<br>\n"
-"___Z<sub>ut</sub>___ är önskad utgångsimpedans i &#x2126;<br>\n"
+"___Z<sub>out</sub>___ är önskad utgångsimpedans i &#x2126;<br>\n"
 "\n"
 "___K = V<sub>I</sub>/V<sub>O</sub> = 10<sup>a/20</sup>___<br>\n"
-"___L = 10<sup>a/20</sup>___<br>\n"
+"___L = K<sup>2</sup> = 10<sup>a/10</sup>___<br>\n"
 "___A = (L+1) / (L&minus;1)___<br><br>\n"
-"___R2 = (L&minus;1) / 2&middot;&radic;(Z<sub>in</sub> &middot; Z<sub>ut</"
+"___R2 = (L&minus;1) / 2&middot;&radic;(Z<sub>in</sub> &middot; Z<sub>out</"
 "sub> / L)___<br>\n"
 "___R1 = 1 / (A/Z<sub>in</sub> &minus; 1/R2)___<br>\n"
-"___R3 = 1 / (A/Z<sub>ut</sub> &minus; 1/R2)___\n"
+"___R3 = 1 / (A/Z<sub>out</sub> &minus; 1/R2)___\n"
 
 #: pcb_calculator/attenuators/splitter_formula.h:2
 msgid ""
@@ -43509,10 +43840,10 @@ msgid ""
 "___R1 = R2 = R3 = Z<sub>0</sub>/3___\n"
 msgstr ""
 "### Fördelningsdämpare\n"
-"Dämpning är 6 dB \n"
-"___Z<sub>in</sub>___ är önskad ingångsimpedans i &#x2126; \n"
-"___Z<sub>ut</sub>___ är önskad utgångsimpedans i &#x2126; \n"
-"___Z<sub>0</sub> = Z<sub>in</sub> = Z<sub>ut</sub>___\n"
+"Dämpningen är 6 dB<br>\n"
+"___Z<sub>in</sub>___ är önskad ingångsimpedans i &#x2126;<br>\n"
+"___Z<sub>out</sub>___ är önskad utgångsimpedans i &#x2126;<br>\n"
+"___Z<sub>0</sub> = Z<sub>in</sub> = Z<sub>out</sub>___\n"
 "\n"
 "___R1 = R2 = R3 = Z<sub>0</sub>/3___\n"
 
@@ -43532,17 +43863,17 @@ msgid ""
 "___R3 = Z<sub>out</sub> &middot; A &minus; R2___\n"
 msgstr ""
 "### Tee-dämpare\n"
-"___a___ är dämpning i dB<br>\n"
+"___a___ är dämpningen i dB<br>\n"
 "___Z<sub>in</sub>___ är önskad ingångsimpedans i &#x2126;<br>\n"
-"___Z<sub>ut</sub>___ är önskad utgångsimpedans i &#x2126;<br>\n"
+"___Z<sub>out</sub>___ är önskad utgångsimpedans i &#x2126;<br>\n"
 "\n"
 "___K = V<sub>I</sub>/V<sub>O</sub> = 10<sup>a/20</sup>___<br>\n"
-"___L = 10<sup>a/20</sup>___<br>\n"
+"___L = K<sup>2</sup> = 10<sup>a/10</sup>___<br>\n"
 "___A = (L+1) / (L&minus;1)___<br><br>\n"
-"___R2 = 2&middot;&radic;(L &middot; Z<sub>in</sub> &middot; Z<sub>ut</"
+"___R2 = 2&middot;&radic;(L &middot; Z<sub>in</sub> &middot; Z<sub>out</"
 "sub>) / (L&minus;1)___<br>\n"
 "___R1 = Z<sub>in</sub> &middot; A &minus; R2___<br>\n"
-"___R3 = Z<sub>ut</sub> &middot; A &minus; R2___\n"
+"___R3 = Z<sub>out</sub> &middot; A &minus; R2___\n"
 
 #: pcb_calculator/calculator_panels/panel_board_class_base.cpp:33
 msgid "Note: Values are minimal values"
@@ -45218,9 +45549,8 @@ msgid "Stripline"
 msgstr "Stripline"
 
 #: pcb_calculator/calculator_panels/panel_transline_base.cpp:22
-#, fuzzy
 msgid "Coupled Stripline"
-msgstr "Kopplad Microstrip Line"
+msgstr "Kopplad bandledning"
 
 #: pcb_calculator/calculator_panels/panel_transline_base.cpp:22
 msgid "Coplanar wave guide"
@@ -46350,9 +46680,8 @@ msgid "mi/h"
 msgstr "miles/h"
 
 #: pcbnew/api/api_handler_board.cpp:1412
-#, fuzzy
 msgid "Flipped items via API"
-msgstr "Ta bort objekt via API"
+msgstr "Objekt vända via API"
 
 #: pcbnew/api/api_handler_pcb.cpp:1840 pcbnew/tools/zone_filler_tool.cpp:158
 #: pcbnew/tools/zone_filler_tool.cpp:239 pcbnew/tools/zone_filler_tool.cpp:431
@@ -46545,14 +46874,14 @@ msgid "Could not load component class assignment rules"
 msgstr "Kunde inte läsa in regler för komponentklasstilldelning"
 
 #: pcbnew/board_loader.cpp:193
-#, fuzzy, c-format
+#, c-format
 msgid "Cannot save board '%s': %s"
-msgstr "Kan inte importera symbol '%s': %s"
+msgstr "Det gick inte att spara mönsterkortet '%s': %s"
 
 #: pcbnew/board_loader.cpp:199
-#, fuzzy, c-format
+#, c-format
 msgid "Unexpected error saving board '%s': %s"
-msgstr "Fel vid inläsning av mönsterkort '%s':%s"
+msgstr "Oväntat fel när mönsterkortet '%s' skulle sparas: %s"
 
 #: pcbnew/board_stackup_manager/board_stackup.cpp:390
 #, c-format
@@ -47173,7 +47502,6 @@ msgstr "???"
 #: pcbnew/board_statistics_report.cpp:700
 #: pcbnew/dialogs/dialog_board_statistics.cpp:396 pcbnew/pad.cpp:2669
 #: pcbnew/widgets/search_handlers.cpp:917
-#, fuzzy
 msgid "PTH"
 msgstr "PTH"
 
@@ -47255,7 +47583,7 @@ msgstr "Dielektrikum"
 #: pcbnew/board_tables/board_stackup_table.cpp:115
 #, c-format
 msgid " %d (%d/%d)"
-msgstr ""
+msgstr " %d (%d/%d)"
 
 #: pcbnew/build_BOM_from_board.cpp:73
 msgid "Cannot export BOM: there are no footprints on the PCB."
@@ -48194,9 +48522,8 @@ msgstr ""
 "kunna ändras."
 
 #: pcbnew/dialogs/dialog_board_setup.cpp:322
-#, fuzzy
 msgid "Discard changes to custom rules?"
-msgstr "Förkasta Ändringar"
+msgstr "Förkasta ändringar i anpassade regler?"
 
 #: pcbnew/dialogs/dialog_board_setup.cpp:466
 #, c-format
@@ -49299,9 +49626,9 @@ msgid "Run DRC"
 msgstr "Kör DRC"
 
 #: pcbnew/dialogs/dialog_drc.cpp:348
-#, fuzzy, c-format
+#, c-format
 msgid "Elapsed: %s"
-msgstr "Regel: %s"
+msgstr "Förfluten tid: %s"
 
 #: pcbnew/dialogs/dialog_drc.cpp:399
 msgid "Report All Errors for Each Track"
@@ -49329,31 +49656,31 @@ msgstr "Visa designregler."
 
 #: pcbnew/dialogs/dialog_drc.cpp:543
 msgid "Elapsed: 0 s"
-msgstr ""
+msgstr "Förfluten tid: 0 s"
 
 #: pcbnew/dialogs/dialog_drc.cpp:559
 #, c-format
 msgid "%1$d min %2$d s"
-msgstr ""
+msgstr "%1$d min %2$d s"
 
 #: pcbnew/dialogs/dialog_drc.cpp:561
-#, fuzzy, c-format
+#, c-format
 msgid "%.2f s"
-msgstr "Zooma %.2f"
+msgstr "%.2f s"
 
 #: pcbnew/dialogs/dialog_drc.cpp:566
 msgid "-------- DRC canceled by user.<br><br>"
 msgstr "-------- Designregelkontroll avbröts av användaren.<br><br>"
 
 #: pcbnew/dialogs/dialog_drc.cpp:569
-#, fuzzy, c-format
+#, c-format
 msgid "Canceled after %s"
-msgstr "Förkasta ändringarna"
+msgstr "Avbröts efter %s"
 
 #: pcbnew/dialogs/dialog_drc.cpp:576
-#, fuzzy, c-format
+#, c-format
 msgid "Completed in %s"
-msgstr "Komponenten %s sparades i %s"
+msgstr "Klar på %s"
 
 #: pcbnew/dialogs/dialog_drc.cpp:850
 #, c-format
@@ -49376,16 +49703,12 @@ msgid "They will be excluded from the %s list"
 msgstr "De kommer att utelämnas från %s -listan"
 
 #: pcbnew/dialogs/dialog_drc.cpp:895 pcbnew/dialogs/dialog_drc.cpp:902
-#, fuzzy
 msgid "Violation severities can also be edited in Board Setup"
-msgstr ""
-"Överträdelsens allvarlighetsgrad kan också redigeras i dialogrutan "
-"\"Mönsterkortsinställningar...\""
+msgstr "Överträdelsenivåer kan också redigeras i mönsterkortsinställningarna."
 
 #: pcbnew/dialogs/dialog_drc.cpp:913
-#, fuzzy
 msgid "Open the Board Setup dialog"
-msgstr "Öppna dialogrutan \"Mönsterkortsinställningar...\""
+msgstr "Öppna dialogrutan för mönsterkortsinställningar."
 
 #: pcbnew/dialogs/dialog_drc.cpp:1235
 #, c-format
@@ -50104,34 +50427,35 @@ msgstr "Utmatningsfil för 3D-modell"
 
 #: pcbnew/dialogs/dialog_export_step.cpp:453
 msgid "Please save the board before exporting STEP."
-msgstr ""
+msgstr "Spara mönsterkortet innan du exporterar till STEP."
 
 #: pcbnew/dialogs/dialog_export_step.cpp:460
 msgid ""
 "Board file not found on disk.\n"
 "Save the board before exporting STEP."
 msgstr ""
+"Mönsterkortets fil hittades inte på disken.\n"
+"Spara mönsterkortet innan du exporterar till STEP."
 
 #: pcbnew/dialogs/dialog_export_step.cpp:472
 msgid ""
 "The board directory no longer exists.\n"
 "Save the board to a valid location before exporting STEP."
 msgstr ""
+"Mönsterkortets katalog finns inte längre.\n"
+"Spara mönsterkortet på en giltig plats innan du exporterar till STEP."
 
 #: pcbnew/dialogs/dialog_export_step.cpp:482
-#, fuzzy
 msgid "Failed to reserve a temporary filename for STEP export."
-msgstr "Det gick inte att byta namn på temporär fil '%s'."
+msgstr "Det gick inte att reservera ett tillfälligt filnamn för STEP-exporten."
 
 #: pcbnew/dialogs/dialog_export_step.cpp:501
-#, fuzzy
 msgid "Failed to save the current board state for export."
-msgstr "Det gick inte att spara fotavtrycksbibliotekstabellen."
+msgstr "Det gick inte att spara mönsterkortets aktuella tillstånd för export."
 
 #: pcbnew/dialogs/dialog_export_step.cpp:514
-#, fuzzy
 msgid "Failed to stage the project file for STEP export."
-msgstr "Lyckades inte skicka ändringar till fjärrförvar."
+msgstr "Det gick inte att förbereda projektfilen för STEP-export."
 
 #: pcbnew/dialogs/dialog_export_step.cpp:551
 msgid "No filename for output file"
@@ -50179,7 +50503,6 @@ msgid "STPZ"
 msgstr "STPZ"
 
 #: pcbnew/dialogs/dialog_export_step_base.cpp:27
-#, fuzzy
 msgid "U3D"
 msgstr "U3D"
 
@@ -50411,7 +50734,6 @@ msgid "Footprint 3D model path:"
 msgstr "Sökväg för fotavtryckets 3D-modell:"
 
 #: pcbnew/dialogs/dialog_export_vrml_base.cpp:35
-#, fuzzy
 msgid "shapes3D"
 msgstr "shapes3D"
 
@@ -52145,7 +52467,7 @@ msgstr "Använd standardvärden för lager:"
 
 #: pcbnew/dialogs/dialog_global_edit_text_and_graphics.cpp:332
 msgid "(auto)"
-msgstr ""
+msgstr "(automatiskt)"
 
 #: pcbnew/dialogs/dialog_global_edit_text_and_graphics_base.cpp:37
 msgid "PCB graphic items"
@@ -52587,15 +52909,16 @@ msgstr ""
 "Matcha automatiskt alla oöverträffade lager till deras KiCad-motsvarighet."
 
 #: pcbnew/dialogs/dialog_imported_layers_base.cpp:102
-#, fuzzy
 msgid "Keep KiCad layer names"
-msgstr "&Behåll yttre lager"
+msgstr "Behåll KiCad-lagernamnen"
 
 #: pcbnew/dialogs/dialog_imported_layers_base.cpp:103
 msgid ""
 "If checked, layers will keep their standard KiCad names instead of being "
 "renamed to the imported layer names."
 msgstr ""
+"Om markerat behåller lagren sina standardnamn i KiCad i stället för att "
+"döpas om till de importerade lagernamnen."
 
 #: pcbnew/dialogs/dialog_imported_layers_base.h:67
 msgid "Edit Mapping of Imported Layers"
@@ -52759,9 +53082,8 @@ msgid "Microvia Stack"
 msgstr "Mikrovior"
 
 #: pcbnew/dialogs/dialog_migrate_3d_models.cpp:239
-#, fuzzy
 msgid "Replace Models"
-msgstr "Ersätt alla"
+msgstr "Ersätt modeller"
 
 #: pcbnew/dialogs/dialog_migrate_3d_models.cpp:371
 #, fuzzy
@@ -52769,23 +53091,20 @@ msgid "Auto-migrate 3D Model References"
 msgstr "Skriv ut Ramreferenser."
 
 #: pcbnew/dialogs/dialog_migrate_3d_models.cpp:583
-#, fuzzy
 msgid "(keep existing reference)"
-msgstr "Behåll befintliga referensbeteckningar"
+msgstr "(behåll befintlig referens)"
 
 #: pcbnew/dialogs/dialog_migrate_3d_models.cpp:785
 msgid "Add 3D Model Search Directory"
-msgstr ""
+msgstr "Lägg till sökkatalog för 3D-modeller"
 
 #: pcbnew/dialogs/dialog_migrate_3d_models.cpp:917
-#, fuzzy
 msgid "Select 3D Model File"
-msgstr "Välj 3D-modell"
+msgstr "Välj 3D-modellfil"
 
 #: pcbnew/dialogs/dialog_migrate_3d_models.cpp:933
-#, fuzzy
 msgid "user-selected"
-msgstr "Ingen buss vald"
+msgstr "användarvald"
 
 #: pcbnew/dialogs/dialog_migrate_3d_models.cpp:1021
 #, fuzzy
@@ -52812,9 +53131,8 @@ msgid ""
 msgstr ""
 
 #: pcbnew/dialogs/dialog_migrate_3d_models_base.cpp:59
-#, fuzzy
 msgid "Missing 3D model references:"
-msgstr "Skriv ut Ramreferenser."
+msgstr "Saknade 3D-modellreferenser:"
 
 #: pcbnew/dialogs/dialog_migrate_3d_models_base.cpp:66
 msgid "References with no match (auto or override) are shown in bold."
@@ -52846,9 +53164,8 @@ msgid ""
 msgstr ""
 
 #: pcbnew/dialogs/dialog_migrate_3d_models_base.h:81
-#, fuzzy
 msgid "Migrate 3D Models"
-msgstr "Uppdatera 3D-modeller"
+msgstr "Migrera 3D-modeller"
 
 #: pcbnew/dialogs/dialog_move_exact.cpp:91
 msgid "Rotate around item anchor"
@@ -53189,9 +53506,8 @@ msgid "Reset to the current Y offset from the reference position."
 msgstr "Återställ till aktuell Y-förskjutning från referenspositionen."
 
 #: pcbnew/dialogs/dialog_offset_item_base.h:62
-#, fuzzy
 msgid "Offset Item"
-msgstr "Skapa kontur"
+msgstr "Förskjut objekt"
 
 #: pcbnew/dialogs/dialog_outset_items.cpp:173
 msgid "Line width must be a positive value."
@@ -53303,13 +53619,12 @@ msgid "Inner Layers"
 msgstr "Inre lager"
 
 #: pcbnew/dialogs/dialog_pad_properties.cpp:1218
-#, fuzzy
 msgid ""
 "Switching to non-circular hole will disable backdrills and post-machining. "
 "Continue?"
 msgstr ""
-"Byte till icke-cirkulärt hål kommer att deaktivera \"backdrill\" och "
-"efterföljande maskinbearbetning. Fortsätt?"
+"Om du byter till ett icke-cirkulärt hål inaktiveras bakborrning och "
+"efterbearbetning. Fortsätta?"
 
 #: pcbnew/dialogs/dialog_pad_properties.cpp:1254
 #, c-format
@@ -53812,21 +54127,19 @@ msgstr "Startlager:"
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:1266
 #: pcbnew/dialogs/dialog_track_via_properties_base.cpp:498
 msgid "The backdrill must pass through this layer"
-msgstr ""
+msgstr "Bakborrningen måste passera genom det här lagret"
 
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:1235
-#, fuzzy
 msgid "Top backdrill size:"
-msgstr "Ingen urfräsning på baksidan"
+msgstr "Bakborrningens diameter på ovansidan:"
 
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:1270
-#, fuzzy
 msgid "Bottom backdrill size:"
-msgstr "Nedersta silkskärmen"
+msgstr "Bakborrningens diameter på undersidan:"
 
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:1296 pcbnew/pcb_track.cpp:3635
 msgid "Backdrill"
-msgstr ""
+msgstr "Bakborrning"
 
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:1433
 msgid "Preview pad in sketch mode"
@@ -53853,13 +54166,12 @@ msgid "Generate Drill Files..."
 msgstr "Skapa borrfiler ..."
 
 #: pcbnew/dialogs/dialog_plot.cpp:480
-#, fuzzy
 msgid ""
 "Target file for the plot. Can be absolute or relative to the board file "
 "location."
 msgstr ""
-"Målkatalog för plottfiler. Kan vara absolut eller relativt till "
-"mönsterkortsfilens sökväg."
+"Målfil för plottningen. Kan vara en absolut sökväg eller relativ till "
+"mönsterkortsfilens plats."
 
 #: pcbnew/dialogs/dialog_plot.cpp:714
 #: pcbnew/dialogs/dialog_print_pcbnew.cpp:274
@@ -55140,9 +55452,8 @@ msgid "Protection features:"
 msgstr "Skyddsegenskaper:"
 
 #: pcbnew/dialogs/dialog_track_via_properties_base.cpp:426
-#, fuzzy
 msgid "Backdrill:"
-msgstr "Ifyllnadsläge"
+msgstr "Bakborrning:"
 
 #: pcbnew/dialogs/dialog_track_via_properties_base.cpp:430
 msgid "Both"
@@ -55318,15 +55629,16 @@ msgid "Unused Pads"
 msgstr "Oanvända hålkragar"
 
 #: pcbnew/dialogs/dialog_update_pcb_base.cpp:35
-#, fuzzy
 msgid "Apply design block layouts to new groups"
-msgstr "Tillämpa länkad designblockslayout på vald grupp"
+msgstr "Tillämpa designblockslayouter på nya grupper"
 
 #: pcbnew/dialogs/dialog_update_pcb_base.cpp:36
 msgid ""
 "For each new group created from a design block, apply the block's saved "
 "footprint placement and routing automatically."
 msgstr ""
+"Tillämpa automatiskt designblockets sparade placering av fotavtryck och "
+"ledningsdragning på varje ny grupp som skapas från blocket."
 
 #: pcbnew/dialogs/dialog_update_pcb_base.cpp:47
 msgid "Update Footprints"
@@ -55516,9 +55828,8 @@ msgid "Match all"
 msgstr "Matcha alla"
 
 #: pcbnew/dialogs/panel_assign_component_classes_base.cpp:120
-#, fuzzy
 msgid "Match any"
-msgstr "Matcha någon"
+msgstr "Matcha valfritt"
 
 #: pcbnew/dialogs/panel_assign_component_classes_base.cpp:167
 msgid "Import references"
@@ -55718,9 +56029,8 @@ msgstr "Projektion"
 
 #: pcbnew/dialogs/panel_drill_chart_options_base.cpp:65
 #: pcbnew/dialogs/panel_setup_drill_chart_base.cpp:27 pcbnew/pcb_track.cpp:3636
-#, fuzzy
 msgid "Post-machining"
-msgstr "Placering"
+msgstr "Efterbearbetning"
 
 #: pcbnew/dialogs/panel_drill_chart_options_base.cpp:68
 msgid "Grouping is shared by every drill chart and drill map on the board"
@@ -57184,13 +57494,12 @@ msgstr ""
 "Slutlig marginal är summan av detta värde och det absoluta marginalvärdet."
 
 #: pcbnew/dialogs/panel_setup_rules.cpp:155
-#, fuzzy
 msgid "Show Matching Items"
-msgstr "Visa matchningar"
+msgstr "Visa matchande objekt"
 
 #: pcbnew/dialogs/panel_setup_rules.cpp:208
 msgid "Cannot show matching items without an open project."
-msgstr ""
+msgstr "Det går inte att visa matchande objekt utan ett öppet projekt."
 
 #: pcbnew/dialogs/panel_setup_rules.cpp:234
 #: pcbnew/dialogs/panel_setup_rules.cpp:252
@@ -57206,32 +57515,34 @@ msgid "ERROR:"
 msgstr "FEL:"
 
 #: pcbnew/dialogs/panel_setup_rules.cpp:332
-#, fuzzy, c-format
+#, c-format
 msgid "Could not scan rules text: %s"
-msgstr "Kunde inte skicka till fjärrförvar: %s"
+msgstr "Det gick inte att genomsöka regeltexten: %s"
 
 #: pcbnew/dialogs/panel_setup_rules.cpp:340
 msgid "Place the cursor inside a (rule ...) block to show matching items."
 msgstr ""
+"Placera markören inuti ett (rule …)-block för att visa matchande objekt."
 
 #: pcbnew/dialogs/panel_setup_rules.cpp:349
 msgid "The rule under the cursor has no name; add a name to identify it."
 msgstr ""
+"Regeln under markören saknar namn. Lägg till ett namn för att identifiera "
+"den."
 
 #: pcbnew/dialogs/panel_setup_rules.cpp:369
-#, fuzzy, c-format
+#, c-format
 msgid "Rule '%s' could not be located after parsing."
-msgstr "Filen '%s' kunde inte skapas."
+msgstr "Det gick inte att hitta regeln '%s' efter tolkningen."
 
 #: pcbnew/dialogs/panel_setup_rules.cpp:388
-#, fuzzy
 msgid "DRC engine not available."
-msgstr "Schematisk netlista inte tillgänglig"
+msgstr "DRC-motorn är inte tillgänglig."
 
 #: pcbnew/dialogs/panel_setup_rules.cpp:411
 #, c-format
 msgid "Rule '%s': %zu matching item(s)."
-msgstr ""
+msgstr "Regeln '%s': %zu matchande objekt."
 
 #: pcbnew/dialogs/panel_setup_rules.cpp:999
 #, c-format
@@ -57253,12 +57564,9 @@ msgid "Design rules cannot be added without a project"
 msgstr "Designregler kan inte läggas till utan ett projekt"
 
 #: pcbnew/dialogs/panel_setup_rules.cpp:1133
-#, fuzzy, c-format
+#, c-format
 msgid "Cannot save design rules to '%s': %s"
-msgstr ""
-"Kan inte spara på grund av valideringsfel i regel '%s':\n"
-"\n"
-"%s"
+msgstr "Det går inte att spara konstruktionsreglerna till '%s': %s"
 
 #: pcbnew/dialogs/panel_setup_rules_base.cpp:23
 msgid "DRC Rules"
@@ -58334,7 +58642,6 @@ msgstr ""
 "\n"
 
 #: pcbnew/dialogs/panel_setup_rules_help_9more_examples.h:2
-#, fuzzy
 msgid ""
 "### More Examples\n"
 "\n"
@@ -58498,15 +58805,20 @@ msgid ""
 msgstr ""
 "### Fler exempel\n"
 "\n"
+"\n"
 "    (rule \"copper keepout\"\n"
 "       (constraint disallow track via zone)\n"
 "       (condition \"A.intersectsArea('zone3')\"))\n"
 "\n"
 "\n"
-"    (rule \"BGA neckdown\"\n"
+"\n"
+"\n"
+"    (rule \"BGA neckning\"\n"
 "       (constraint track_width (min 0.2mm) (opt 0.25mm))\n"
 "       (constraint clearance (min 0.05mm) (opt 0.08mm))\n"
 "       (condition \"A.intersectsCourtyard('U3')\"))\n"
+"\n"
+"\n"
 "\n"
 "\n"
 "    # förhindra anvisningstryck över täckta vior\n"
@@ -58515,24 +58827,32 @@ msgstr ""
 "       (condition \"A.Type == '*Text' && B.Type == 'Via'\"))\n"
 "\n"
 "\n"
+"\n"
+"\n"
 "    (rule \"Avstånd mellan vior i olika nät\"\n"
 "        (constraint hole_to_hole (min 0.254mm))\n"
-"        (condition \"A.Type == 'Via' && B.Type == 'Via' && A.Net != "
-"B.Net\"))\n"
+"        (condition \"A.Type == 'Via' && B.Type == 'Via' && A.Net != B.Net\"))"
+"\n"
+"\n"
 "\n"
 "    (rule \"Frigång mellan lödytor i olika nät\"\n"
 "        (constraint clearance (min 3.0mm))\n"
-"        (condition \"A.Type == 'Pad' && B.Type == 'Pad' && A.Net != "
-"B.Net\"))\n"
+"        (condition \"A.Type == 'Pad' && B.Type == 'Pad' && A.Net != B.Net\"))"
+"\n"
+"\n"
+"\n"
 "\n"
 "\n"
 "    (rule \"Frigång mellan viahål och ledare\"\n"
 "        (constraint hole_clearance (min 0.254mm))\n"
 "        (condition \"A.Type == 'Via' && B.Type == 'Track'\"))\n"
 "\n"
+"\n"
 "    (rule \"Frigång mellan lödyta och ledare\"\n"
 "        (constraint clearance (min 0.2mm))\n"
 "        (condition \"A.Type == 'Pad' && B.Type == 'Track'\"))\n"
+"\n"
+"\n"
 "\n"
 "\n"
 "    (rule \"frigång till 1mm urfräsning\"\n"
@@ -58540,13 +58860,18 @@ msgstr ""
 "        (condition \"A.Layer == 'Edge.Cuts' && A.Line_Width == 1.0mm\"))\n"
 "\n"
 "\n"
+"\n"
+"\n"
 "    (rule \"Maximal storlek på borrade mekaniska hål\"\n"
 "        (constraint hole_size (max 6.3mm))\n"
 "        (condition \"A.Pad_Type == 'NPTH, mechanical'\"))\n"
 "\n"
+"\n"
 "    (rule \"Maximal storlek på borrade genompläterade hål\"\n"
 "        (constraint hole_size (max 6.35mm))\n"
 "        (condition \"A.Pad_Type == 'Through-hole'\"))\n"
+"\n"
+"\n"
 "\n"
 "\n"
 "    # Specificera ett optimalt ledaravstånd för ett specifikt differentiellt "
@@ -58554,6 +58879,7 @@ msgstr ""
 "    (rule \"dp clock gap\"\n"
 "        (constraint diff_pair_gap (opt \"0.8mm\"))\n"
 "        (condition \"A.inDiffPair('/CLK')\"))\n"
+"\n"
 "\n"
 "    # Specificera en större frigång runt alla differentiella par\n"
 "    (rule \"dp clearance\"\n"
@@ -58622,25 +58948,22 @@ msgstr ""
 "\n"
 "\n"
 "    # Separata diameterbegränsningar för borrar och fräsar\n"
-"    (rule \"Plated through-hole size\"\n"
+"    (rule \"Storlek på genompläterat hål\"\n"
 "        (constraint hole_size (min 0.2mm) (max 6.35mm))\n"
 "        (condition \"A.isPlated() && A.Hole_Size_X == A.Hole_Size_Y\"))\n"
-"    (rule \"Plated slot size\"\n"
+"    (rule \"Storlek på genompläterat spår\"\n"
 "        (constraint hole_size (min 0.5mm))\n"
 "        (condition \"A.isPlated() && A.Hole_Size_X != A.Hole_Size_Y\"))\n"
 "\n"
 "\n"
-"    # Tillåt konflikter mellan blinda/begravda vior och mikroviahål, när det "
-"är känt att\n"
-"    # tillverkaren kommer att mekaniskt borra blinda/begravda viahål före "
-"laserborrning \n"
-"    # av mikrovior.\n"
+"    # Tillåt överträdelser för avstånd mellan blinda och begravda vior och "
+"mikrovior när det är känt att\n"
+"    # tillverkaren borrar blinda viahål mekaniskt före laserborrning av\n"
+"    # mikrovior.\n"
 "    (rule hole_to_hole_uvia_exclusion\n"
-"        (condition \"A.Via_Type == 'Blind/buried' && B.Via_Type == "
-"'Micro'\")\n"
+"        (condition \"A.Via_Type == 'Blind' && B.Via_Type == 'Micro'\")\n"
 "        (constraint hole_to_hole)\n"
 "        (severity ignore))\n"
-"\n"
 
 #: pcbnew/dialogs/panel_setup_teardrops_base.cpp:19
 msgid "Default Properties for Round Shapes"
@@ -58729,9 +59052,8 @@ msgid "Tuning profile must have a name"
 msgstr "Längdjusteringsprofilen måste ha ett namn"
 
 #: pcbnew/dialogs/panel_setup_tuning_profile_info.cpp:934
-#, fuzzy
 msgid "Tuning profile name already in use"
-msgstr "Längdjusteringsprofilen måste ha ett namn"
+msgstr "Längdjusteringsprofilens namn används redan."
 
 #: pcbnew/dialogs/panel_setup_tuning_profile_info.cpp:950
 msgid "Duplicated signal layer configuration in tuning profile"
@@ -58864,7 +59186,6 @@ msgstr "Vias signalutbredning"
 
 #: pcbnew/dialogs/panel_setup_tuning_profile_info_base.cpp:158
 #: pcbnew/dialogs/panel_setup_tuning_profile_info_base.cpp:252
-#, fuzzy
 msgid "Global unit delay:"
 msgstr "Global enhetsfördröjning:"
 
@@ -59004,9 +59325,9 @@ msgstr "Zonnamn:"
 
 #: pcbnew/dialogs/panel_zone_properties_base.cpp:39
 #: pcbnew/dialogs/panel_zone_properties_base.cpp:44
-#, fuzzy
 msgid "A unique name for this zone, used to identify it in DRC rules"
-msgstr "Ett unikt namn för den här zonen för att identifiera den för DRC"
+msgstr ""
+"Ett unikt namn på zonen som används för att identifiera den i DRC-regler."
 
 #: pcbnew/dialogs/panel_zone_properties_base.cpp:76
 msgid "Copper clearance for this zone (set to 0 to use the netclass clearance)"
@@ -59076,9 +59397,8 @@ msgid "Hatched fill"
 msgstr "Skrafferad fyllning"
 
 #: pcbnew/dialogs/panel_zone_properties_base.cpp:264
-#, fuzzy
 msgid "Hatch offset overrides:"
-msgstr "Undantag för den skrafferade fyllningens förskjutning:"
+msgstr "Åsidosättningar av skrafferingens förskjutning:"
 
 #: pcbnew/dialogs/panel_zone_properties_base.cpp:325
 msgid "Hatched Fill"
@@ -59902,13 +60222,13 @@ msgid "Netclass clearances apply only between copper items."
 msgstr "Isolationsavstånd för nätklasser gäller endast mellan kopparobjekt."
 
 #: pcbnew/drc/drc_engine.cpp:1701 pcbnew/drc/drc_engine.cpp:1707
-#, fuzzy, c-format
+#, c-format
 msgid "%s contains no copper.  Constraint ignored."
-msgstr "%s innehåller ingen koppar.  Regel ignorerad."
+msgstr "%s innehåller ingen koppar. Begränsningen ignoreras."
 
 #: pcbnew/drc/drc_engine.cpp:1718
 msgid "Keepout belongs to the footprint under test; constraint ignored."
-msgstr ""
+msgstr "Spärrzonen tillhör fotavtrycket som testas; begränsningen ignoreras."
 
 #: pcbnew/drc/drc_engine.cpp:1774
 msgid "Keepout constraint not met."
@@ -60061,9 +60381,8 @@ msgid "Items not allowed"
 msgstr "Objekt är inte tillåtna"
 
 #: pcbnew/drc/drc_item.cpp:104
-#, fuzzy
 msgid "Text or graphic on Edge.Cuts layer"
-msgstr "Text (eller måttsättning) på Edge.Cuts lager"
+msgstr "Text eller grafik på lagret Edge.Cuts"
 
 #: pcbnew/drc/drc_item.cpp:108
 msgid "Clearance violation"
@@ -60345,9 +60664,8 @@ msgid "Tuning profile track geometries"
 msgstr "Längdjusteringsprofilens ledargeometrier"
 
 #: pcbnew/drc/drc_item.cpp:389
-#, fuzzy
 msgid "Track connected to post-machined or backdrilled layer"
-msgstr "Ledare ansluten till efterbearbetat eller \"backdrill\" lager"
+msgstr "Ledare ansluten till ett efterbearbetat eller bakborrat lager."
 
 #: pcbnew/drc/drc_item.cpp:393
 msgid "Track endpoint not centered on via"
@@ -60536,9 +60854,9 @@ msgid "(%s min annular width %s; actual %s)"
 msgstr "(%s min kragbredd %s; faktisk %s)"
 
 #: pcbnew/drc/drc_test_provider_annular_width.cpp:346
-#, fuzzy, c-format
+#, c-format
 msgid "(%s min annular width %s; actual %s on %s)"
-msgstr "(%s min kragbredd %s; faktisk %s)"
+msgstr "(%s minsta ringbredd %s; faktiskt värde %s på %s)"
 
 #: pcbnew/drc/drc_test_provider_annular_width.cpp:356
 #, c-format
@@ -60591,9 +60909,8 @@ msgid "Checking copper zone clearances..."
 msgstr "Kontroll av kopparzonavstånd ..."
 
 #: pcbnew/drc/drc_test_provider_copper_clearance.cpp:191
-#, fuzzy
 msgid "Checking teardrop clearances..."
-msgstr "Kontrollera vadderingsavstånd ..."
+msgstr "Kontrollerar frigång för droppformade förtjockningar …"
 
 #: pcbnew/drc/drc_test_provider_copper_clearance.cpp:316
 #: pcbnew/drc/drc_test_provider_copper_clearance.cpp:611
@@ -61427,9 +61744,9 @@ msgid "(%s min diameter %s; actual %s)"
 msgstr "(%s min diameter %s; faktisk %s)"
 
 #: pcbnew/drc/drc_test_provider_via_diameter.cpp:136
-#, fuzzy, c-format
+#, c-format
 msgid "(%s min diameter %s; actual %s on %s)"
-msgstr "(%s min diameter %s; faktisk %s)"
+msgstr "(%s minsta diameter %s; faktiskt värde %s på %s)"
 
 #: pcbnew/drc/drc_test_provider_via_diameter.cpp:147
 #, c-format
@@ -61437,9 +61754,9 @@ msgid "(%s max diameter %s; actual %s)"
 msgstr "(%s max diameter %s; faktisk %s)"
 
 #: pcbnew/drc/drc_test_provider_via_diameter.cpp:154
-#, fuzzy, c-format
+#, c-format
 msgid "(%s max diameter %s; actual %s on %s)"
-msgstr "(%s max diameter %s; faktisk %s)"
+msgstr "(%s största diameter %s; faktiskt värde %s på %s)"
 
 #: pcbnew/drc/drc_test_provider_via_stack.cpp:171
 #, c-format
@@ -61555,9 +61872,8 @@ msgid "Tolerance must be greater than or equal to 0"
 msgstr "Tolerans måste vara större än eller lika med noll"
 
 #: pcbnew/drc/rule_editor/drc_re_abs_length_two_constraint_data.h:93
-#, fuzzy
 msgid "Tolerance is too large: resulting minimum length is negative"
-msgstr "Toleransen är för stor: resulterande minimilängd är inte positiv"
+msgstr "Toleransen är för stor: den beräknade minimilängden blir negativ."
 
 #: pcbnew/drc/rule_editor/drc_re_abs_length_two_constraint_data.h:155
 msgid "Maximum length difference between matched tracks"
@@ -61581,9 +61897,8 @@ msgid "Maximum Skew must be greater than or equal to 0"
 msgstr "Maximal skevning måste vara större än eller lika med noll"
 
 #: pcbnew/drc/rule_editor/drc_re_abs_length_two_overlay_panel.cpp:91
-#, fuzzy
 msgid "Time domain (ps)"
-msgstr "Parametrar för tidsdomän"
+msgstr "Tidsdomän (ps)"
 
 #: pcbnew/drc/rule_editor/drc_re_abs_length_two_overlay_panel.cpp:92
 msgid "The values are picoseconds instead of a length"
@@ -61690,9 +62005,8 @@ msgstr ""
 #: pcbnew/drc/rule_editor/drc_re_object_selector_panel.cpp:26
 #: pcbnew/drc/rule_editor/drc_re_via_style_overlay_panel.cpp:56
 #: pcbnew/drc/rule_editor/panel_drc_rule_editor.cpp:1079
-#, fuzzy
 msgid "Any"
-msgstr "Godtycklig:"
+msgstr "Valfri"
 
 #: pcbnew/drc/rule_editor/drc_re_condition_row_panel.cpp:70
 #: pcbnew/drc/rule_editor/drc_re_object_selector_panel.cpp:28
@@ -61708,9 +62022,8 @@ msgstr "Inom område"
 
 #: pcbnew/drc/rule_editor/drc_re_condition_row_panel.cpp:72
 #: pcbnew/drc/rule_editor/drc_re_object_selector_panel.cpp:30
-#, fuzzy
 msgid "Custom Query"
-msgstr "Användardefinierade regler"
+msgstr "Anpassad fråga"
 
 #: pcbnew/drc/rule_editor/drc_re_condition_row_panel.cpp:76
 #, fuzzy
@@ -61965,14 +62278,12 @@ msgid "Maximum length over which the pair may run uncoupled"
 msgstr ""
 
 #: pcbnew/drc/rule_editor/drc_re_rtg_diff_pair_constraint_data.h:77
-#, fuzzy
 msgid "Optimum Width must be greater than or equal to 0"
-msgstr "Optimal bredd måste vara större än noll"
+msgstr "Optimal bredd måste vara minst 0."
 
 #: pcbnew/drc/rule_editor/drc_re_rtg_diff_pair_constraint_data.h:80
-#, fuzzy
 msgid "Optimum Gap must be greater than or equal to 0"
-msgstr "Maximal skevning måste vara större än eller lika med noll"
+msgstr "Optimalt mellanrum måste vara minst 0."
 
 #: pcbnew/drc/rule_editor/drc_re_rtg_diff_pair_constraint_data.h:98
 msgid "Gap Tolerance must be greater than or equal to 0"
@@ -62630,14 +62941,13 @@ msgid "OCC error adding pad/via polygon."
 msgstr "OCC-fel vid tillägg av polygon för lödyta/via."
 
 #: pcbnew/exporters/step/step_pcb_model.cpp:1287
-#, fuzzy
 msgid "Failed to create counterbore cylinder shape"
-msgstr "Lyckades inte skapa upphovssignatur: %s"
+msgstr "Det gick inte att skapa formen för försänkningens cylinder."
 
 #: pcbnew/exporters/step/step_pcb_model.cpp:1302
-#, fuzzy, c-format
+#, c-format
 msgid "OCC exception creating counterbore: %s"
-msgstr "OCC-undantag vid skapande av kontur: %s"
+msgstr "OCC-undantag när försänkningen skapades: %s"
 
 #: pcbnew/exporters/step/step_pcb_model.cpp:1442
 msgid "Failed to create countersink cone shape"
@@ -62654,6 +62964,8 @@ msgid ""
 "Board stackup does not define a board thickness; exporting a %.3f mm board "
 "body."
 msgstr ""
+"Mönsterkortets lageruppbyggnad anger ingen tjocklek. Exporterar därför "
+"mönsterkortskroppen med tjockleken %.3f mm."
 
 #: pcbnew/exporters/step/step_pcb_model.cpp:1877
 #, c-format
@@ -62847,6 +63159,8 @@ msgid ""
 "Could not post-process GLB line primitives; the exported model may not "
 "import in strict glTF viewers."
 msgstr ""
+"Det gick inte att efterbehandla linjeprimitiver i GLB-filen. Den exporterade "
+"modellen kanske inte kan importeras i strikta glTF-visare."
 
 #: pcbnew/exporters/step/step_pcb_model.cpp:4318
 #: pcbnew/exporters/step/step_pcb_model.cpp:4365
@@ -63189,29 +63503,35 @@ msgid ""
 msgstr ""
 
 #: pcbnew/footprint_import_reconciler.cpp:535
-#, fuzzy
 msgid "Cannot reconcile imported footprints: no KiCad footprint writer."
-msgstr "Det går inte att ta bort oanvänt fotavtryck %s (fotavtrycket är låst)."
+msgstr ""
+"Det går inte att stämma av importerade fotavtryck: det finns ingen skrivare "
+"för KiCad-fotavtryck."
 
 #: pcbnew/footprint_import_reconciler.cpp:580
-#, fuzzy, c-format
+#, c-format
 msgid "Error writing imported footprint cache '%s': %s"
-msgstr "Fel uppstod vid försök att skriva borr-rapportfil '%s'"
+msgstr "Fel när cache för importerade fotavtryck skulle skrivas till '%s': %s"
 
 #: pcbnew/footprint_import_reconciler.cpp:602
 #, c-format
 msgid ""
 "A library already exists at '%s'; leaving imported footprints unresolved."
 msgstr ""
+"Det finns redan ett bibliotek på '%s'. De importerade fotavtrycken lämnas "
+"olösta."
 
 #: pcbnew/footprint_import_reconciler.cpp:613
-#, fuzzy, c-format
+#, c-format
 msgid "Could not publish imported footprint cache to '%s'."
-msgstr "Det gick inte att ladda om fotavtrycksguiden"
+msgstr ""
+"Det gick inte att publicera cachen för importerade fotavtryck till '%s'."
 
 #: pcbnew/footprint_import_reconciler.cpp:635
 msgid "Cannot register imported footprint cache: no project library table."
 msgstr ""
+"Det går inte att registrera cachen för importerade fotavtryck: projekttabell "
+"för bibliotek saknas."
 
 #: pcbnew/footprint_import_reconciler.cpp:660
 #, fuzzy
@@ -63221,9 +63541,9 @@ msgid ""
 msgstr "Fel vid inläsning av bibliotekstabellen för projektets fotavtryck."
 
 #: pcbnew/footprint_import_reconciler.cpp:701
-#, fuzzy, c-format
+#, c-format
 msgid "Could not reconcile imported footprint libraries: %s"
-msgstr "Det gick inte att spara fotavtrycksbiblioteksfil '%s'."
+msgstr "Det gick inte att stämma av de importerade fotavtrycksbiblioteken: %s"
 
 #: pcbnew/footprint_info_impl.cpp:193
 msgid "Loading footprints..."
@@ -63319,9 +63639,9 @@ msgstr ""
 "fotavtryck"
 
 #: pcbnew/footprint_libraries_utils.cpp:898
-#, fuzzy, c-format
+#, c-format
 msgid "Footprint '%s' could not be saved to library '%s'."
-msgstr "Fotavtryck '%s' hittades inte i bibliotek '%s'"
+msgstr "Det gick inte att spara fotavtrycket '%s' i biblioteket '%s'."
 
 #: pcbnew/footprint_libraries_utils.cpp:929
 #: pcbnew/footprint_viewer_frame.cpp:748
@@ -63865,9 +64185,9 @@ msgstr ""
 "spetsar att sammanfalla"
 
 #: pcbnew/import_local_footprint_libs.cpp:93
-#, fuzzy, c-format
+#, c-format
 msgid "Error copying footprint library '%s'."
-msgstr "Fel vid inläsning av fotavtryck %s från bibliotek '%s'."
+msgstr "Det gick inte att kopiera fotavtrycksbiblioteket '%s'."
 
 #: pcbnew/import_net_reconciler.cpp:199
 #, fuzzy, c-format
@@ -64654,14 +64974,14 @@ msgid "Changed group library link from '%s' to '%s'."
 msgstr "Ändrade gruppbibliotekslänk från '%s' till '%s'."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:2139
-#, fuzzy, c-format
+#, c-format
 msgid "Add group '%s' to group '%s'."
-msgstr "Lägg till %s till grupp '%s'."
+msgstr "Lägg till gruppen '%s' i gruppen '%s'."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:2144
-#, fuzzy, c-format
+#, c-format
 msgid "Added group '%s' to group '%s'."
-msgstr "Lade till %s till grupp '%s'."
+msgstr "Gruppen '%s' lades till i gruppen '%s'."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:2184
 #, c-format
@@ -64922,36 +65242,32 @@ msgid "Not post-machined"
 msgstr "Inte efterbearbetad"
 
 #: pcbnew/pad.cpp:3675 pcbnew/pcb_track.cpp:3365
-#, fuzzy
 msgid "No backdrill"
-msgstr "Ingen urfräsning på baksidan"
+msgstr "Ingen bakborrning"
 
 #: pcbnew/pad.cpp:3676 pcbnew/pcb_track.cpp:3366
-#, fuzzy
 msgid "Backdrill bottom"
-msgstr "Bakgrunds Färg, Botten"
+msgstr "Bakborrning underifrån"
 
 #: pcbnew/pad.cpp:3677 pcbnew/pcb_track.cpp:3367
 msgid "Backdrill top"
-msgstr ""
+msgstr "Bakborrning ovanifrån"
 
 #: pcbnew/pad.cpp:3678 pcbnew/pcb_track.cpp:3368
 msgid "Backdrill both"
-msgstr ""
+msgstr "Bakborrning från båda sidorna"
 
 #: pcbnew/pad.cpp:3697
 msgid "Front, back and connected layers"
 msgstr "Framsida, baksida och anslutna lager"
 
 #: pcbnew/pad.cpp:3746
-#, fuzzy
 msgid "Post-machining Properties"
-msgstr "Egenskaper för efterföljande maskinbearbetning"
+msgstr "Egenskaper för efterbearbetning"
 
 #: pcbnew/pad.cpp:3747
-#, fuzzy
 msgid "Backdrill Properties"
-msgstr "Streckkodsegenskaper"
+msgstr "Egenskaper för bakborrning"
 
 #: pcbnew/pad.cpp:3749
 msgid "Pad Type"
@@ -64991,14 +65307,12 @@ msgid "Hole Size Y"
 msgstr "Hålstorlek Y"
 
 #: pcbnew/pad.cpp:3857
-#, fuzzy
 msgid "Top Post-machining"
-msgstr "Placering"
+msgstr "Efterbearbetning ovanifrån"
 
 #: pcbnew/pad.cpp:3869
-#, fuzzy
 msgid "Top Post-machining Size"
-msgstr "Storlek för ovansidans efterföljande maskinbearbetning"
+msgstr "Storlek för efterbearbetning på ovansidan"
 
 #: pcbnew/pad.cpp:3890
 msgid "Top Counterbore Depth"
@@ -65010,11 +65324,11 @@ msgstr "Vinkel för ovansidans försänkning"
 
 #: pcbnew/pad.cpp:3928
 msgid "Bottom Post-machining"
-msgstr ""
+msgstr "Efterbearbetning underifrån"
 
 #: pcbnew/pad.cpp:3940
 msgid "Bottom Post-machining Size"
-msgstr ""
+msgstr "Efterbearbetningens mått på undersidan"
 
 #: pcbnew/pad.cpp:3961
 msgid "Bottom Counterbore Depth"
@@ -65025,31 +65339,28 @@ msgid "Bottom Countersink Angle"
 msgstr "Vinkel för undersidans försänkning"
 
 #: pcbnew/pad.cpp:3999 pcbnew/pcb_track.cpp:3688
-#, fuzzy
 msgid "Backdrill Mode"
-msgstr "Ifyllnadsläge"
+msgstr "Bakborrningsläge"
 
 #: pcbnew/pad.cpp:4003 pcbnew/pcb_track.cpp:3705
-#, fuzzy
 msgid "Bottom Backdrill Size"
-msgstr "Nedersta silkskärmen"
+msgstr "Bakborrningens diameter på undersidan"
 
 #: pcbnew/pad.cpp:4022 pcbnew/pcb_track.cpp:3720
 #: pcbnew/widgets/pcb_properties_panel.cpp:1365
 #: pcbnew/widgets/pcb_properties_panel.cpp:1369
-#, fuzzy
 msgid "Bottom Backdrill Must-Cut"
-msgstr "Lödyte-master undersida"
+msgstr "Bakborrningens slutlager på undersidan"
 
 #: pcbnew/pad.cpp:4041 pcbnew/pcb_track.cpp:3734
 msgid "Top Backdrill Size"
-msgstr ""
+msgstr "Bakborrningens diameter på ovansidan"
 
 #: pcbnew/pad.cpp:4059 pcbnew/pcb_track.cpp:3749
 #: pcbnew/widgets/pcb_properties_panel.cpp:1366
 #: pcbnew/widgets/pcb_properties_panel.cpp:1370
 msgid "Top Backdrill Must-Cut"
-msgstr ""
+msgstr "Bakborrningens slutlager på ovansidan"
 
 #: pcbnew/pad.cpp:4078
 msgid "Fabrication Property"
@@ -65389,19 +65700,16 @@ msgid "Arrow Direction"
 msgstr "Pilens riktning"
 
 #: pcbnew/pcb_dimension.cpp:2287
-#, fuzzy
 msgid "Arrow Length"
-msgstr "Pillängd:"
+msgstr "Pilens längd"
 
 #: pcbnew/pcb_dimension.cpp:2293
-#, fuzzy
 msgid "Extension Line Offset"
-msgstr "Förlängningslinje offset:"
+msgstr "Förskjutning av förlängningslinje"
 
 #: pcbnew/pcb_dimension.cpp:2301
-#, fuzzy
 msgid "Text Position"
-msgstr "Textposition:"
+msgstr "Textposition"
 
 #: pcbnew/pcb_dimension.cpp:2312
 msgid "Keep Aligned with Dimension"
@@ -65503,9 +65811,8 @@ msgid "%d WRL 3D models could not be matched to equivalent STEP models."
 msgstr ""
 
 #: pcbnew/pcb_edit_frame.cpp:2248
-#, fuzzy
 msgid "Show options"
-msgstr "Övriga alternativ"
+msgstr "Visa alternativ"
 
 #: pcbnew/pcb_edit_frame.cpp:2271
 msgid "Board file is read only."
@@ -65690,9 +65997,8 @@ msgid ""
 msgstr ""
 
 #: pcbnew/pcb_io/allegro/allegro_builder.cpp:4938
-#, fuzzy
 msgid "Constructing caches"
-msgstr "Motstridiga etiketter"
+msgstr "Skapar cache"
 
 #: pcbnew/pcb_io/allegro/allegro_builder.cpp:4953
 msgid "Creating nets"
@@ -65805,6 +66111,8 @@ msgid ""
 "Board outline has %d vertices outside the coordinate range; they were "
 "dropped."
 msgstr ""
+"Mönsterkortets kontur har %d hörn utanför koordinatområdet. De har tagits "
+"bort."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:1988
 #, c-format
@@ -65894,7 +66202,7 @@ msgstr "Läser in nät..."
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:3520
 #, c-format
 msgid "Altium net %zu has no name; imported as '%s'."
-msgstr ""
+msgstr "Altium-nät %zu saknar namn och importerades som '%s'."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:3541
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:3847
@@ -65907,6 +66215,8 @@ msgid ""
 "Polygon on layer '%s' has %d vertices outside the coordinate range; they "
 "were dropped."
 msgstr ""
+"Polygonen på lagret '%s' har %d hörn utanför koordinatområdet. De har tagits "
+"bort."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:3591
 #, c-format
@@ -65923,6 +66233,8 @@ msgid ""
 "Altium rule '%s' applies to netclass '%s', which this board does not define. "
 "Its constraint is not imported."
 msgstr ""
+"Altium-regeln '%s' gäller nätklassen '%s', som inte finns definierad på det "
+"här mönsterkortet. Begränsningen importeras inte."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:3827
 msgid "Loading board regions..."
@@ -66136,9 +66448,9 @@ msgid "Loading unicode strings..."
 msgstr "Läser in Unicode-strängar..."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:6058
-#, fuzzy, c-format
+#, c-format
 msgid "Imported %d length-tuning pattern(s)."
-msgstr "Längdjusteringsmönster"
+msgstr "Importerade %d längdjusteringsmönster."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:6392
 msgid "Loading text..."
@@ -66155,7 +66467,7 @@ msgstr "Läser in rektanglar..."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:7147
 msgid "Ignored a keep-out area with no restrictions."
-msgstr ""
+msgstr "Ignorerade ett spärrat område utan begränsningar."
 
 #: pcbnew/pcb_io/altium/pcb_io_altium_circuit_maker.h:34
 msgid "Altium Circuit Maker PCB files"
@@ -66856,9 +67168,9 @@ msgstr "Ignorera en polygon eftersom Eagle-lagret '%s' (%d) inte var kartlagt"
 
 #: pcbnew/pcb_io/eagle/pcb_io_eagle.cpp:1614
 #: pcbnew/pcb_io/eagle/pcb_io_eagle.cpp:2316
-#, fuzzy, c-format
+#, c-format
 msgid "Skipping a polygon on layer '%s' (%d): less than 3 vertices"
-msgstr "Ignorerar en polygon på lager '%s' (%d): antal konturer är inte 1"
+msgstr "Hoppar över polygon på lagret '%s' (%d): färre än 3 hörn."
 
 #: pcbnew/pcb_io/eagle/pcb_io_eagle.cpp:1661
 #, c-format
@@ -67171,6 +67483,8 @@ msgid ""
 "Pad '%s' has custom shape with per-layer geometry; custom primitives not "
 "supported in padstack mode."
 msgstr ""
+"Lödyta '%s' har en anpassad form med geometri per lager. Anpassade "
+"primitiver stöds inte i lödytepaketläget."
 
 #: pcbnew/pcb_io/fabmaster/import_fabmaster.cpp:2871
 #: pcbnew/pcb_io/fabmaster/import_fabmaster.cpp:2900
@@ -67670,6 +67984,8 @@ msgid ""
 "One or more items were found on undefined layers (%s). Open the board in the "
 "PCB Editor to resolve."
 msgstr ""
+"Ett eller flera objekt hittades på odefinierade lager (%s). Öppna "
+"mönsterkortet i mönsterkortsredigeraren för att lösa problemet."
 
 #: pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr_parser.cpp:1724
 #, c-format
@@ -68696,6 +69012,308 @@ msgid ""
 "</ul>\n"
 "\n"
 msgstr ""
+"<table>\n"
+"    <tr>\n"
+"        <th>Markup</th>\n"
+"        <th></th>\n"
+"        <th>Result</th>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>^{superscript}</samp></td>\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp><sup>superscript</sup>&nbsp;</samp></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>Driver Board^{Rev A}</samp></td>\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp>Driver Board<sup>Rev A</sup></samp></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td><br></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>_{subscript}</samp></td>\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp><sub>subscript</sub>&nbsp;</samp></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>D_{0} - D_{15}</samp></td>\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp>D<sub>0</sub> - D<sub>15</sub></samp></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td> &nbsp;<br><samp>~{overbar}</samp><br> &nbsp;<br><samp>~{CLK}</"
+"samp></td>\n"
+"        <td></td>\n"
+"        <td> <samp><u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u></samp>"
+"<br> <samp>overbar</samp><br> <samp><u>&nbsp;&nbsp;&nbsp;</u></samp><br> "
+"<samp>CLK</samp></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>${variable}</samp></td>\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp><i>variable_value</i></samp></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>${PROJECTNAME}</samp></td>\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp>MyBoard</samp></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td><br></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <th>PCB Variables</th>\n"
+"        <th></th>\n"
+"        <th></th>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>${FILENAME}</samp></td>\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp>board.kicad_pcb</samp></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>${FILEPATH}</samp></td>\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp>/path/to/board.kicad_pcb</samp></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>${LAYER}</samp> (in text/tables)</td>\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp>F.Cu, B.Cu, F.SilkS...</samp></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td><br></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <th>Footprint Cross-References</th>\n"
+"        <th></th>\n"
+"        <th></th>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>${refdes:field}</samp></td>\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp><i>field_value</i> of footprint <i>refdes</i></"
+"samp></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>${U1:REFERENCE}</samp></td>\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp>U1</samp></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>${U1:VALUE}</samp></td>\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp>STM32F407VGT6</samp></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>${U1:FOOTPRINT_LIBRARY}</samp></td>\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp>Package_QFP</samp></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>${U1:FOOTPRINT_NAME}</samp></td>\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp>LQFP-100_14x14mm_P0.5mm</samp></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td><br></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <th>Pad/Pin Functions</th>\n"
+"        <th></th>\n"
+"        <th></th>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>${refdes:NET_NAME(pad)}</samp></td>\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp>Net name connected to pad</samp></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>${U1:NET_NAME(5)}</samp></td>\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp>VCC</samp></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>${refdes:SHORT_NET_NAME(pad)}</samp></td>\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp>Short net name or NC</samp></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>${J1:SHORT_NET_NAME(3)}</samp></td>\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp>GND</samp> or <samp>NC</samp></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>${refdes:NET_CLASS(pad)}</samp></td>\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp>Net class for pad</samp></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>${J1:NET_CLASS(1)}</samp></td>\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp>Power</samp></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>${refdes:PIN_NAME(pad)}</samp></td>\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp>Pin function/name</samp></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>${U1:PIN_NAME(5)}</samp></td>\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp>USART1_TX</samp></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td><br></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <th>Table Variables</th>\n"
+"        <th></th>\n"
+"        <th></th>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>${ROW}</samp> (in tables)</td>\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp>1, 2, 3...</samp></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>${COL}</samp> (in tables)</td>\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp>1, 2, 3...</samp></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>${ADDR}</samp> (in tables)</td>\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp>A1, B2, C3...</samp></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td><br></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <th>Math Expressions</th>\n"
+"        <th></th>\n"
+"        <th></th>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>@{expression}</samp></td>\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp><i>evaluated_result</i></samp></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>@{2 + 3}</samp></td>\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp>5</samp></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>@{${ROW} - 1}</samp></td>\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp>3</samp> (when ROW=4)</td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td><br></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <th>String Comparison & Conditional Text</th>\n"
+"        <th></th>\n"
+"        <th></th>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>@{\"text\" == \"text\"}</samp></td>\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp>1</samp></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>@{\"text\" != \"other\"}</samp></td>\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp>1</samp></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>@{if(condition, true_val, false_val)}</samp></td>"
+"\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp>Conditional text display</samp></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>@{if(\"${LAYER}\" == \"F.Cu\", \"TOP\", "
+"\"BOTTOM\")}</samp></td>\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp>TOP</samp> (on front layer) or <samp>BOTTOM</"
+"samp></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>@{if(${ROW} > 5, \"High\", \"Low\")}</samp></td>"
+"\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp>Numeric comparisons work too</samp></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td><br></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <th>Escape Sequences</th>\n"
+"        <th></th>\n"
+"        <th></th>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>\\${LITERAL}</samp></td>\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp>${LITERAL}</samp> (not expanded)</td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>Price: \\$25.00</samp></td>\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp>Price: $25.00</samp></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>\\@{x+y}</samp></td>\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp>@{x+y}</samp> (not evaluated)</td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td><br></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <th>Nested Variables</th>\n"
+"        <th></th>\n"
+"        <th></th>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>${U1:NET_NAME(@{${ROW}-2})}</samp></td>\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp>Dynamic net lookup in tables</samp></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td>&nbsp;<br><samp>${U${ROW}:VALUE}</samp></td>\n"
+"        <td></td>\n"
+"        <td>&nbsp;<br><samp>Dynamic footprint reference</samp></td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td><br></td>\n"
+"    </tr>\n"
+"</table>\n"
+"<p></p>\n"
+"<p></p>\n"
+"<i>Note that markup has precedence over variable expansion.</i>\n"
+"<p></p>\n"
+"<p><b>Footprint Cross-References:</b> Reference fields and pads on other "
+"footprints using <samp>${refdes:field}</samp> or <samp>${refdes:function"
+"(pad)}</samp> syntax.</p>\n"
+"<p><b>Nested Variables:</b> Variables can contain other variables. Inner "
+"variables are expanded first. Maximum nesting depth: 10 levels.</p>\n"
+"<p><b>Error Messages:</b></p>\n"
+"<ul>\n"
+"<li><samp>&lt;UNRESOLVED: token&gt;</samp> - Variable or function cannot be "
+"resolved</li>\n"
+"<li><samp>&lt;Unknown reference: U1&gt;</samp> - Footprint not found</li>\n"
+"</ul>\n"
+"\n"
 
 #: pcbnew/pcb_textbox.cpp:800
 #, c-format
@@ -68763,14 +69381,12 @@ msgid "Via start layer and end layer cannot be the same"
 msgstr "Via startlager och slutlager kan inte vara desamma"
 
 #: pcbnew/pcb_track.cpp:2191
-#, fuzzy
 msgid "Backdrill diameter is too small."
-msgstr "Viadiameter är för liten."
+msgstr "Bakborrningsdiametern är för liten."
 
 #: pcbnew/pcb_track.cpp:2207
-#, fuzzy
 msgid "Tertiary backdrill diameter is too small."
-msgstr "Viadiameter är för liten."
+msgstr "Den tredje bakborrningsdiametern är för liten."
 
 #: pcbnew/pcb_track.cpp:2734
 msgid "Track (arc)"
@@ -68871,9 +69487,8 @@ msgid "Via Properties"
 msgstr "Viaegenskaper"
 
 #: pcbnew/pcb_track.cpp:3640
-#, fuzzy
 msgid "Automatically Update Net"
-msgstr "Uppdatera automatiskt nät för via"
+msgstr "Uppdatera nät automatiskt"
 
 #: pcbnew/pcb_track.cpp:3652 pcbnew/widgets/pcb_properties_panel.cpp:1367
 msgid "Layer Top"
@@ -68926,38 +69541,36 @@ msgid "Filling"
 msgstr "Fyllning"
 
 #: pcbnew/pcb_track.cpp:3763
-#, fuzzy
 msgid "Front Post-machining"
-msgstr "Efterföljande maskinbearbetning på framsida"
+msgstr "Efterbearbetning på ovansidan"
 
 #: pcbnew/pcb_track.cpp:3767
 msgid "Front Post-machining Size"
-msgstr ""
+msgstr "Efterbearbetningens mått på ovansidan"
 
 #: pcbnew/pcb_track.cpp:3788
 msgid "Front Post-machining Depth"
-msgstr ""
+msgstr "Efterbearbetningens djup på ovansidan"
 
 #: pcbnew/pcb_track.cpp:3806
 msgid "Front Post-machining Angle"
-msgstr ""
+msgstr "Efterbearbetningens vinkel på ovansidan"
 
 #: pcbnew/pcb_track.cpp:3824
-#, fuzzy
 msgid "Back Post-machining"
-msgstr "Efterföljande maskinbearbetning på baksida"
+msgstr "Efterbearbetning på undersidan"
 
 #: pcbnew/pcb_track.cpp:3827
 msgid "Back Post-machining Size"
-msgstr ""
+msgstr "Efterbearbetningens mått på undersidan"
 
 #: pcbnew/pcb_track.cpp:3847
 msgid "Back Post-machining Depth"
-msgstr ""
+msgstr "Efterbearbetningens djup på undersidan"
 
 #: pcbnew/pcb_track.cpp:3864
 msgid "Back Post-machining Angle"
-msgstr ""
+msgstr "Efterbearbetningens vinkel på undersidan"
 
 #: pcbnew/pcbexpr_evaluator.cpp:872
 msgid "must be mm, in, mil, deg, fs, or ps"
@@ -69065,9 +69678,8 @@ msgid "Loading Footprint Libraries"
 msgstr "Läser in fotavtrycksbibliotek"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:620
-#, fuzzy
 msgid "Failed to load board"
-msgstr "Det gick inte att läsa in mönsterkortet\n"
+msgstr "Det gick inte att läsa in mönsterkortet."
 
 #: pcbnew/pcbnew_jobs_handler.cpp:691
 #, c-format
@@ -69479,9 +70091,11 @@ msgstr ""
 "antingen _N / _P eller +/-."
 
 #: pcbnew/router/pns_dragger.cpp:166
-#, fuzzy, c-format
+#, c-format
 msgid "Unable to drag arc tracks of %.1f degrees or greater."
-msgstr "Kunde inte skala om bågformade ledare på %s eller mer."
+msgstr ""
+"Det går inte att dra bågformade ledare med en vinkel på %.1f grader eller "
+"mer."
 
 #: pcbnew/router/pns_kicad_iface.cpp:1173
 #: pcbnew/router/pns_kicad_iface.cpp:1289 pcbnew/router/router_tool.cpp:1069
@@ -70015,6 +70629,8 @@ msgid ""
 "%d session item(s) were skipped due to unresolved reference, layer, or "
 "padstack."
 msgstr ""
+"%d sessionsobjekt hoppades över eftersom deras referens, lager eller "
+"lödytepaket inte kunde lösas."
 
 #: pcbnew/toolbars_footprint_editor.cpp:164 pcbnew/toolbars_pcb_editor.cpp:313
 msgid "Dimension objects"
@@ -70123,9 +70739,8 @@ msgid "Align/Distribute"
 msgstr "Justera / fördela"
 
 #: pcbnew/tools/board_editor_control.cpp:212
-#, fuzzy
 msgid "Zone Priority"
-msgstr "Prioritet"
+msgstr "Zonprioritet"
 
 #: pcbnew/tools/board_editor_control.cpp:660
 msgid "Specctra Session File"
@@ -70144,9 +70759,9 @@ msgid "KiCad board netlist files"
 msgstr "KiCad nätlistefiler för kort"
 
 #: pcbnew/tools/board_editor_control.cpp:774
-#, fuzzy, c-format
+#, c-format
 msgid "Failed to export netlist to '%s': %s"
-msgstr "Det gick inte att läsa in sida '%s': %s"
+msgstr "Det gick inte att exportera nätlistan till '%s': %s"
 
 #: pcbnew/tools/board_editor_control.cpp:808
 #: pcbnew/tools/footprint_editor_control.cpp:1136
@@ -70241,24 +70856,20 @@ msgid "Duplicate Zone"
 msgstr "Dubblett-zon"
 
 #: pcbnew/tools/board_editor_control.cpp:1962
-#, fuzzy
 msgid "Move Zone to Top Priority"
-msgstr "Flytta hörn till position"
+msgstr "Flytta zonen till högsta prioritet"
 
 #: pcbnew/tools/board_editor_control.cpp:2016
-#, fuzzy
 msgid "Raise Zone Priority"
-msgstr "Zonprioritetsnivå:"
+msgstr "Höj zonens prioritet"
 
 #: pcbnew/tools/board_editor_control.cpp:2070
-#, fuzzy
 msgid "Lower Zone Priority"
-msgstr "Egenskaper för kopparzon"
+msgstr "Sänk zonens prioritet"
 
 #: pcbnew/tools/board_editor_control.cpp:2151
-#, fuzzy
 msgid "Move Zone to Bottom Priority"
-msgstr "Flytta hörn till position"
+msgstr "Flytta zonen till lägsta prioritet"
 
 #: pcbnew/tools/board_editor_control.cpp:2228
 msgid "Selection contains no items with labeled nets."
@@ -70490,11 +71101,8 @@ msgid "Assertions for:"
 msgstr "Villkor för:"
 
 #: pcbnew/tools/board_inspection_tool.cpp:958
-#, fuzzy
 msgid "Select first item for clearance resolution..."
-msgstr ""
-"Välj det första objektet för vilket isolationsavstånd och frigång skall "
-"fastställas..."
+msgstr "Välj det första objektet för att lösa frigången …"
 
 #: pcbnew/tools/board_inspection_tool.cpp:969
 msgid "Select second item for clearance resolution..."
@@ -70632,9 +71240,8 @@ msgstr ""
 "kommer att appliceras."
 
 #: pcbnew/tools/board_inspection_tool.cpp:1696
-#, fuzzy
 msgid "Select item for constraints resolution..."
-msgstr "Välj ett objekt för en rapport över fastställda begränsningsar."
+msgstr "Välj ett objekt för att lösa begränsningar …"
 
 #: pcbnew/tools/board_inspection_tool.cpp:1704
 msgid "Select a single item for a constraints resolution report."
@@ -71137,12 +71744,16 @@ msgid ""
 "Footprints cannot be mirrored. Use Flip to move them to the other side of "
 "the board."
 msgstr ""
+"Fotavtryck kan inte spegelvändas. Använd Vänd för att flytta dem till "
+"mönsterkortets andra sida."
 
 #: pcbnew/tools/edit_tool.cpp:2852
 msgid ""
 "Groups containing footprints or other items that cannot be mirrored were "
 "skipped."
 msgstr ""
+"Grupper med fotavtryck eller andra objekt som inte kan spegelvändas hoppades "
+"över."
 
 #: pcbnew/tools/edit_tool.cpp:3027 pcbnew/tools/pcb_actions.cpp:1057
 msgid "Change Side / Flip"
@@ -71736,9 +72347,8 @@ msgid "Update Linked Layouts"
 msgstr "Uppdatera fältplacering"
 
 #: pcbnew/tools/multichannel_tool.cpp:3977
-#, fuzzy
 msgid "Target Rule Area shares components with the reference area"
-msgstr "Gruppera komponenter med deras placeringsregelytor"
+msgstr "Målregelområdet delar komponenter med referensområdet."
 
 #: pcbnew/tools/multichannel_tool.cpp:3980
 msgid ""
@@ -71746,14 +72356,18 @@ msgid ""
 "Repeat layout cannot copy a Rule Area onto itself. Give each placement Rule "
 "Area a distinct sheet, component class or group."
 msgstr ""
+"Det här målregelområdet väljer samma komponenter som referensområdet. "
+"Upprepad layout kan inte kopiera ett regelområde till sig självt. Ge varje "
+"placeringsregelområde ett eget ark, en egen komponentklass eller en egen "
+"grupp."
 
 #: pcbnew/tools/multichannel_tool.cpp:3983
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "Shared components:\n"
 "%s"
 msgstr ""
-"Målområdets komponenter: \n"
+"Delade komponenter:\n"
 "%s"
 
 #: pcbnew/tools/multichannel_tool.cpp:4110
@@ -72358,9 +72972,8 @@ msgid "Toggle the exclude from simulation attribute"
 msgstr "Rensa attribut exkludera från simulering"
 
 #: pcbnew/tools/pcb_actions.cpp:943
-#, fuzzy
 msgid "Toggle the exclude from position files attribute"
-msgstr "Växla status för attribut exkludera från simulering"
+msgstr "Växla attributet för att utesluta från positionsfiler"
 
 #: pcbnew/tools/pcb_actions.cpp:948
 #, fuzzy
@@ -72740,13 +73353,13 @@ msgid "Update footprints to include any changes from the library"
 msgstr "Uppdatera fotavtryck så att alla ändringar från biblioteket inkluderas"
 
 #: pcbnew/tools/pcb_actions.cpp:1436
-#, fuzzy
 msgid "Migrate 3D Models..."
-msgstr "Laddar 3D-modeller..."
+msgstr "Migrera 3D-modeller …"
 
 #: pcbnew/tools/pcb_actions.cpp:1437
 msgid "Replace obsolete WRL 3D model references with current STEP models"
 msgstr ""
+"Ersätt föråldrade WRL-referenser till 3D-modeller med aktuella STEP-modeller."
 
 #: pcbnew/tools/pcb_actions.cpp:1443
 msgid "Remove Unused Pads..."
@@ -72977,9 +73590,8 @@ msgstr ""
 "sparade återhämtningsfil"
 
 #: pcbnew/tools/pcb_actions.cpp:1668
-#, fuzzy
 msgid "Import Non-KiCad Board File..."
-msgstr "Importera icke KiCad Board-fil"
+msgstr "Importera mönsterkort från annat program …"
 
 #: pcbnew/tools/pcb_actions.cpp:1669
 msgid "Import board file from other applications"
@@ -73206,23 +73818,20 @@ msgid "Duplicate Zone onto Layer..."
 msgstr "Duplicera zon till lager ..."
 
 #: pcbnew/tools/pcb_actions.cpp:1895
-#, fuzzy
 msgid "Move to Top"
-msgstr "Flytta till papperskorgen"
+msgstr "Flytta längst upp"
 
 #: pcbnew/tools/pcb_actions.cpp:1901
 msgid "Raise"
-msgstr ""
+msgstr "Flytta upp"
 
 #: pcbnew/tools/pcb_actions.cpp:1907
-#, fuzzy
 msgid "Lower"
-msgstr "Effekt"
+msgstr "Sänk"
 
 #: pcbnew/tools/pcb_actions.cpp:1913
-#, fuzzy
 msgid "Move to Bottom"
-msgstr "Rikta in mot botten"
+msgstr "Flytta längst ned"
 
 #: pcbnew/tools/pcb_actions.cpp:1921
 msgid "Place Footprints"
@@ -74233,9 +74842,8 @@ msgid ""
 msgstr ""
 
 #: pcbnew/tools/pcb_actions.cpp:3367
-#, fuzzy
 msgid "Length Tuning Settings"
-msgstr "Inställningar för ledarlängdsjustering..."
+msgstr "Inställningar för längdjustering"
 
 #: pcbnew/tools/pcb_actions.cpp:3368
 msgid "Length Tuning Settings..."
@@ -74334,19 +74942,19 @@ msgid "Design block has no layout to place."
 msgstr "Designblocket har ingen layout att placera ut."
 
 #: pcbnew/tools/pcb_control.cpp:1518
-#, fuzzy
 msgid "No groups with a linked design block are selected."
-msgstr "Tillämpa länkad designblockslayout på vald grupp"
+msgstr "Inga grupper med länkat designblock har valts."
 
 #: pcbnew/tools/pcb_control.cpp:1544 pcbnew/tools/pcb_selection_tool.cpp:5138
 msgid ""
 "Selection contains locked items. Enable 'Override locks' to operate on them."
 msgstr ""
+"Markeringen innehåller låsta objekt. Aktivera ”Åsidosätt låsningar” för att "
+"arbeta med dem."
 
 #: pcbnew/tools/pcb_control.cpp:1568
-#, fuzzy
 msgid "Applying Design Block Layouts"
-msgstr "Tillämpa designblockslayout"
+msgstr "Tillämpa designblockslayouter"
 
 #: pcbnew/tools/pcb_control.cpp:1603
 #, fuzzy
@@ -74369,9 +74977,8 @@ msgid "the group has no items"
 msgstr "Bläddra efter fotavtryck"
 
 #: pcbnew/tools/pcb_control.cpp:1717 pcbnew/tools/pcb_control.cpp:1840
-#, fuzzy
 msgid "(unnamed group)"
-msgstr "Byglingsgrupper:"
+msgstr "(namnlös grupp)"
 
 #: pcbnew/tools/pcb_control.cpp:1759
 msgid "the layout could not be copied onto the group"
@@ -74380,32 +74987,34 @@ msgstr ""
 #: pcbnew/tools/pcb_control.cpp:1777
 #, c-format
 msgid "Applying layout to group %zu of %zu..."
-msgstr ""
+msgstr "Tillämpar layout på grupp %zu av %zu …"
 
 #: pcbnew/tools/pcb_control.cpp:1800
-#, fuzzy
 msgid "Apply design block layout cancelled."
-msgstr "Tillämpa designblockslayout"
+msgstr "Tillämpningen av designblockslayouten avbröts."
 
 #: pcbnew/tools/pcb_control.cpp:1809
 msgid "Copied copper has no net assigned. Assign nets to connect it."
 msgstr ""
+"Den kopierade kopparytan har inget tilldelat nät. Tilldela nät för att "
+"ansluta den."
 
 #: pcbnew/tools/pcb_control.cpp:1821
-#, fuzzy, c-format
+#, c-format
 msgid "Applied design block layout to %d of %d group(s)."
-msgstr "Tillämpa länkad designblockslayout på vald grupp"
+msgstr "Designblockslayouten tillämpades på %d av %d grupper."
 
 #: pcbnew/tools/pcb_control.cpp:1828
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "Skipped %d selected item(s) that are not groups linked to a design block."
-msgstr "Spara vald grupp till länkat designblock"
+msgstr ""
+"Hoppade över %d markerade objekt som inte är grupper länkade till ett "
+"designblock."
 
 #: pcbnew/tools/pcb_control.cpp:1836
-#, fuzzy
 msgid "The following groups could not be processed:"
-msgstr "Följande kataloger kunde inte öppnas: \n"
+msgstr "Följande grupper kunde inte behandlas:"
 
 #: pcbnew/tools/pcb_control.cpp:1889
 #, c-format
@@ -74420,6 +75029,8 @@ msgstr "Fel vid inläsning av mönsterkort."
 #, c-format
 msgid "Board changed from %d to %d copper layers, stackup updated."
 msgstr ""
+"Antalet kopparlager på mönsterkortet ändrades från %d till %d. "
+"Lageruppbyggnaden har uppdaterats."
 
 #: pcbnew/tools/pcb_control.cpp:2366
 msgid "Append Board"
@@ -74532,6 +75143,7 @@ msgstr "%d 3D-modell(er) bäddades in med lyckat resultat."
 msgid ""
 "Footprint items cannot be grouped separately from their parent footprint."
 msgstr ""
+"Objekt i en lödyta kan inte grupperas separat från den överordnade lödytan."
 
 #: pcbnew/tools/pcb_point_editor.cpp:3112
 msgid "Resize Table Cells"
@@ -76045,9 +76657,8 @@ msgid "Removing isolated copper islands..."
 msgstr "Ta bort isolerade kopparöar ..."
 
 #: pcbnew/zone_filler.cpp:1477
-#, fuzzy
 msgid "Refilling overlapping zones..."
-msgstr "Gör om fyllning av alla zoner ..."
+msgstr "Fyller på nytt överlappande zoner …"
 
 #: pcbnew/zone_filler.cpp:1642
 #, c-format
@@ -76058,6 +76669,10 @@ msgid ""
 "This can happen with complex overlapping zones.  Consider simplifying your "
 "zones."
 msgstr ""
+"Zonfyllningarna kan vara felaktiga: den iterativa påfyllningen konvergerade "
+"inte efter %d omgångar.\n"
+"\n"
+"Detta kan hända vid komplexa, överlappande zoner. Försök förenkla zonerna."
 
 #: pcbnew/zone_filler.cpp:1938
 msgid "Prototype zone fill enabled. Disable setting and refill?"
@@ -76100,6 +76715,8 @@ msgid ""
 "Automatically assign zone priorities based on connectivity analysis of "
 "overlapping regions."
 msgstr ""
+"Tilldela zonprioriteter automatiskt baserat på anslutningsanalys av "
+"överlappande områden."
 
 #: pcbnew/zone_manager/dialog_zone_manager_base.cpp:105
 #, fuzzy
