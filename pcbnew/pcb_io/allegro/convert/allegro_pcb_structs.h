@@ -2725,6 +2725,21 @@ struct BLK_0x3A_FILM_LIST_NODE
 /**
  * Named property with type and value strings. Carries board-level metadata such as
  * component attributes and design parameters.
+ *
+ * Mostly seems to be internal caches, UI settings, and so on, not primary design data.
+ *
+ * Some names/types encountered:
+ *
+ *  * SISMODEL
+ *    * CDSDefaultIO_2p5v, lots more CDSDefault* values
+ *    * Per-part: CAP_0.1UF_X7R_16V_10%_0402__402_0.1uf_16V, etc
+ *  * _QUICKVIEWS -> _QuickViewText, _QuickViewGraph, m_QuickViewJson
+ *  * _MARKUP -> MARKUP_DB_JSON
+ *  * _LIVEDOC -> LIVEDOC_DB_JSON
+ *  * IDA ->IDAFlowManagerSettings
+ *
+ * The type can be empty: example names: DBAttachFile, DFACSET_DBAttachFile,
+ * THREEDCSET_DBAttachFile, DBDOCTOR_ATTACHMENT, vseAutoRouteParams, etc
  */
 struct BLK_0x3B_PROPERTY
 {
