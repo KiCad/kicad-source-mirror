@@ -26,6 +26,7 @@
 #include <git/git_config_handler.h>
 #include <git/kicad_git_common.h>
 #include <git/kicad_git_memory.h>
+#include <git/kigit_remote_url.h>
 #include <git/kigit_ssh_keys.h>
 #include <git/project_git_utils.h>
 #include <git/git_branch_handler.h>
@@ -2777,6 +2778,16 @@ BOOST_AUTO_TEST_CASE( SetRemoteStripsUserinfoContainingAtSign )
     // An '@' that belongs to the path is not userinfo.
     common.SetRemote( wxS( "https://gitlab.com/x/y@z.git" ) );
     BOOST_CHECK_EQUAL( common.GetRemote().ToStdString(), "https://gitlab.com/x/y@z.git" );
+}
+
+
+// A login is tied to the server, so every spelling of one reaches it and a path never stands in for the host
+BOOST_AUTO_TEST_CASE( RemoteEndpointNamesTheServer )
+{
+    BOOST_CHECK_EQUAL( KIGIT::RemoteEndpoint( wxS( "git@Host.example:team/board.git" ) ).ToStdString(),
+                       "ssh://host.example" );
+    BOOST_CHECK_EQUAL( KIGIT::RemoteEndpoint( wxS( "https://u:p@host.example:8443/team@x/board.git" ) ).ToStdString(),
+                       "https://host.example:8443" );
 }
 
 

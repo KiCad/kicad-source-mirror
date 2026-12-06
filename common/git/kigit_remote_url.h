@@ -66,6 +66,10 @@ APIEXPORT wxString CredentialServer( const wxString& aUrl );
  */
 APIEXPORT wxString CredentialRealm( const wxString& aUrl );
 
+/// The server aUrl connects to, as `scheme://host[:port]` without the scheme's default port and with every
+/// spelling of SSH as `ssh`. Empty for a local path or an address naming no usable host.
+APIEXPORT wxString RemoteEndpoint( const wxString& aUrl );
+
 /// Remove the user and password from every URL quoted in a message, since the remote's can carry a password.
 APIEXPORT wxString StripEmbeddedUserinfo( const wxString& aText );
 

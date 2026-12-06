@@ -63,6 +63,9 @@ public:
     /// The private key the project's git remote signs in with, empty for the default keys, or none when not asked
     std::optional<wxString> GetSSHKey() const;
 
+    /// The server the project repository's login was entered for, empty for a backend that reads no remote
+    wxString GetLoginEndpoint() const { return m_remoteEndpoint; }
+
 private:
     bool TransferDataToWindow() override;
     bool TransferDataFromWindow() override;
@@ -109,6 +112,7 @@ private:
     /// The transport of the project's git remote when the backend signs in through it, else none
     std::optional<KIGIT::GIT_CONN_TYPE> m_remoteType;
     wxString                            m_remoteUsername; ///< The SSH username the remote's address names
+    wxString                            m_remoteEndpoint; ///< The server the remote's address reaches
     bool                                m_asksKeyFile = false; ///< The backend's sign-in form takes the key
 
     /// The session of the last passing test, which lists products without a second login

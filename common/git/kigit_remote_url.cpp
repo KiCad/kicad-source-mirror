@@ -439,6 +439,17 @@ wxString CredentialServer( const wxString& aUrl )
 }
 
 
+wxString RemoteEndpoint( const wxString& aUrl )
+{
+    const wxString server = CredentialServer( aUrl );
+
+    if( !server.IsEmpty() && ParseRemoteURL( aUrl ).connType == GIT_CONN_TYPE::GIT_CONN_SSH )
+        return wxS( "ssh://" ) + server;
+
+    return CredentialRealm( aUrl );
+}
+
+
 wxString CredentialRealm( const wxString& aUrl )
 {
     const wxString server = CredentialServer( aUrl );

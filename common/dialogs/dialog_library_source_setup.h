@@ -210,14 +210,15 @@ MDW_HELD_LOGIN::DESTINATION LoginDestination( const wxString& aProjectPath, cons
  *
  * @param aKeep receives a passing test's running session, for the caller to shut down.
  * @param aKeyFile is the private key to sign in with, empty for the backend's default.
+ * @param aLoginEndpoint is the only server the login may go to, empty for any.
  * @return CANCELLED when aDialog closed meanwhile.
  */
 MDW_RESULT ShowConnectionTest( DIALOG_SHIM* aDialog, wxStaticText* aStatus, const wxString& aBackendId,
                                const wxString& aWorkspaceId, const wxString& aLocator, const wxString& aProjectPath,
                                wxTextCtrl* aUsername, wxTextCtrl* aPassword, MDW_HELD_LOGIN& aHeld,
                                const MDW_HELD_LOGIN::DESTINATION& aDestination,
-                               std::shared_ptr<MDW_SESSION>*      aKeep = nullptr,
-                               const wxString&                    aKeyFile = wxEmptyString );
+                               std::shared_ptr<MDW_SESSION>* aKeep = nullptr, const wxString& aKeyFile = wxEmptyString,
+                               const wxString& aLoginEndpoint = wxEmptyString );
 
 /**
  * ShowConnectionTest() for OK when aPassword holds a password, so it is saved only once the server accepts it.
@@ -229,7 +230,8 @@ MDW_RESULT ShowConnectionTest( DIALOG_SHIM* aDialog, wxStaticText* aStatus, cons
 bool VerifyTypedLogin( DIALOG_SHIM* aDialog, wxStaticText* aStatus, const wxString& aBackendId,
                        const wxString& aWorkspaceId, const wxString& aLocator, const wxString& aProjectPath,
                        wxTextCtrl* aUsername, wxTextCtrl* aPassword, MDW_HELD_LOGIN& aHeld,
-                       const MDW_HELD_LOGIN::DESTINATION& aDestination, const wxString& aKeyFile = wxEmptyString );
+                       const MDW_HELD_LOGIN::DESTINATION& aDestination, const wxString& aKeyFile = wxEmptyString,
+                       const wxString& aLoginEndpoint = wxEmptyString );
 
 /// Fill an empty aUsername with the one the binding signs in to aRealm as, and hint at a saved password
 void PrefillCredentials( const wxString& aRealm, const wxString& aBindingAccount, wxTextCtrl* aUsername,

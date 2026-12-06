@@ -63,6 +63,7 @@
 #include <kiplatform/environment.h>
 #include <core/kicad_algo.h>
 #include <paths.h>
+#include <project/project_file.h>
 #include <project/project_local_settings.h>
 #include <scoped_set_reset.h>
 #include <string_utils.h>
@@ -77,6 +78,8 @@
 #include <git/kicad_git_common.h>
 #include <git/kicad_git_memory.h>
 #include <git/kigit_platform.h>
+#include <git/kigit_remote_url.h>
+#include <mdw/client/mdw_library_sources.h>
 #include <git/kigit_ignore.h>
 #include <git/project_git_utils.h>
 
@@ -2093,6 +2096,21 @@ static void saveAcceptedRemoteSettings( PROJECT& aProject, KIGIT_COMMON& aCommon
             } );
     aProject.GetLocalSettings().m_GitRepoUsername = aConfig.username;
     aProject.GetLocalSettings().m_GitSSHKey = aConfig.sshKey;
+
+    // The login entered with this remote is for its server, so a workspace session sends it nowhere else
+    const wxString endpoint = KIGIT::RemoteEndpoint( aConfig.url );
+
+    if( endpoint != aProject.GetLocalSettings().m_WorkspaceLoginEndpoint )
+    {
+        aProject.GetLocalSettings().m_WorkspaceLoginEndpoint = endpoint;
+
+        const std::optional<MDW_BACKEND_CHOICE> backend =
+                MDW_SETUP::Backend( aProject.GetProjectFile().WorkspaceBinding().backend_id );
+
+        // An open session on the repository keeps the server its Hello named until it reopens
+        if( backend && backend->binds_project_repository )
+            MDW_SETUP::CloseProjectSession( aProject.GetProjectFullName(), false );
+    }
 
     if( aConfig.connType == KIGIT_COMMON::GIT_CONN_TYPE::GIT_CONN_SSH )
         aProject.GetLocalSettings().m_GitRepoType = "ssh";

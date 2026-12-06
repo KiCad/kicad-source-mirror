@@ -1608,7 +1608,7 @@ std::pair<MDW_RESULT, MDW_SOURCE_INFO>
 MDW_SETUP::TestConnection( const wxString& aBackendId, const wxString& aWorkspaceId, const wxString& aLocator,
                            const wxString& aProjectPath, const MDW_TYPED_CREDENTIALS& aTyped,
                            const std::optional<MDW_HOST_KEY>& aTrust, std::shared_ptr<MDW_SESSION>* aKeep,
-                           const wxString& aKeyFile )
+                           const wxString& aKeyFile, const wxString& aLoginEndpoint )
 {
     MDW_FRAMEWORK_LEASE         fw = framework();
     const MDW_BACKEND_MANIFEST* manifest = fw ? fw->Registry().Find( aBackendId ) : nullptr;
@@ -1621,6 +1621,7 @@ MDW_SETUP::TestConnection( const wxString& aBackendId, const wxString& aWorkspac
     context.workspaceId = aWorkspaceId;
     context.locator = aLocator;
     context.role = aProjectPath.IsEmpty() ? kiapi::mdw::BR_CONNECTION_TEST : kiapi::mdw::BR_PROJECT;
+    context.loginEndpoint = aLoginEndpoint;
 
     auto       supervisor = std::make_unique<MDW_BACKEND_SUPERVISOR>( *manifest, context );
     MDW_RESULT launched = supervisor->Launch( CONNECT_TIMEOUT_MS );

@@ -272,6 +272,7 @@ PROJECT_LOCAL_SETTINGS::PROJECT_LOCAL_SETTINGS( PROJECT* aProject, const wxStrin
 
     m_params.emplace_back( new PARAM_WXSTRING_MAP( "workspace.items", &m_workspaceItems, {}, false, true ) );
     m_params.emplace_back( new PARAM_WXSTRING_MAP( "workspace.accounts", &m_WorkspaceAccounts, {}, false, true ) );
+    m_params.emplace_back( new PARAM<wxString>( "workspace.login_endpoint", &m_WorkspaceLoginEndpoint, wxS( "" ) ) );
     m_params.emplace_back( new PARAM<wxString>( "workspace.items_binding.backend",
                                                 &m_workspaceItemsBinding.backend_id, wxS( "" ) ) );
     m_params.emplace_back( new PARAM<wxString>( "workspace.items_binding.workspace_id",

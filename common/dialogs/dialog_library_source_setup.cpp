@@ -374,7 +374,7 @@ MDW_RESULT ShowConnectionTest( DIALOG_SHIM* aDialog, wxStaticText* aStatus, cons
                                const wxString& aWorkspaceId, const wxString& aLocator, const wxString& aProjectPath,
                                wxTextCtrl* aUsername, wxTextCtrl* aPassword, MDW_HELD_LOGIN& aHeld,
                                const MDW_HELD_LOGIN::DESTINATION& aDestination, std::shared_ptr<MDW_SESSION>* aKeep,
-                               const wxString& aKeyFile )
+                               const wxString& aKeyFile, const wxString& aLoginEndpoint )
 {
     using TESTED = std::pair<MDW_RESULT, MDW_SOURCE_INFO>;
 
@@ -397,7 +397,7 @@ MDW_RESULT ShowConnectionTest( DIALOG_SHIM* aDialog, wxStaticText* aStatus, cons
                                         {
                                             return MDW_SETUP::TestConnection( aBackendId, aWorkspaceId, aLocator,
                                                                               aProjectPath, typed, aTrust, keep,
-                                                                              aKeyFile );
+                                                                              aKeyFile, aLoginEndpoint );
                                         } );
     };
 
@@ -465,7 +465,8 @@ MDW_RESULT ShowConnectionTest( DIALOG_SHIM* aDialog, wxStaticText* aStatus, cons
 bool VerifyTypedLogin( DIALOG_SHIM* aDialog, wxStaticText* aStatus, const wxString& aBackendId,
                        const wxString& aWorkspaceId, const wxString& aLocator, const wxString& aProjectPath,
                        wxTextCtrl* aUsername, wxTextCtrl* aPassword, MDW_HELD_LOGIN& aHeld,
-                       const MDW_HELD_LOGIN::DESTINATION& aDestination, const wxString& aKeyFile )
+                       const MDW_HELD_LOGIN::DESTINATION& aDestination, const wxString& aKeyFile,
+                       const wxString& aLoginEndpoint )
 {
     if( !loginHeldFor( aDialog, aStatus, aHeld, aDestination, aUsername, aPassword ) )
         return false;
@@ -473,12 +474,13 @@ bool VerifyTypedLogin( DIALOG_SHIM* aDialog, wxStaticText* aStatus, const wxStri
     if( aPassword->IsEmpty() )
         return true;
 
-    MDW_ERROR_CODE error = ShowConnectionTest( aDialog, aStatus, aBackendId, aWorkspaceId, aLocator, aProjectPath,
-                                               aUsername, aPassword, aHeld, aDestination, nullptr, aKeyFile )
-                                   .error;
+    MDW_ERROR_CODE error =
+            ShowConnectionTest( aDialog, aStatus, aBackendId, aWorkspaceId, aLocator, aProjectPath, aUsername,
+                                aPassword, aHeld, aDestination, nullptr, aKeyFile, aLoginEndpoint )
+                    .error;
 
     return error != MDW_ERROR_CODE::CANCELLED && error != MDW_ERROR_CODE::AUTH_FAILED
-           && error != MDW_ERROR_CODE::NOT_AUTHENTICATED;
+           && error != MDW_ERROR_CODE::NOT_AUTHENTICATED && error != MDW_ERROR_CODE::PERMISSION_DENIED;
 }
 
 

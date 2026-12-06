@@ -84,7 +84,8 @@ MDW_FRAMEWORK::SESSION_PTR MDW_FRAMEWORK::OpenSession( const wxString&          
 
 MDW_FRAMEWORK::OPENED MDW_FRAMEWORK::openSession( const wxString& aProjectPath, const MDW_PROJECT_BINDING& aBinding,
                                                   kiapi::mdw::BindingRole aRole, int aTimeoutMs, std::uint64_t aEpoch,
-                                                  const wxString& aUsername, const wxString& aKeyFile )
+                                                  const wxString& aUsername, const wxString& aKeyFile,
+                                                  const wxString& aLoginEndpoint )
 {
     if( !aBinding.IsBound() )
         return { MDW_RESULT::Fail( MDW_ERROR_CODE::INVALID_PARAMETER ), nullptr };
@@ -111,6 +112,7 @@ MDW_FRAMEWORK::OPENED MDW_FRAMEWORK::openSession( const wxString& aProjectPath, 
     context.workspaceId = aBinding.workspace_id;
     context.locator = aBinding.binding;
     context.role = aRole;
+    context.loginEndpoint = aLoginEndpoint;
 
     auto       supervisor = std::make_unique<MDW_BACKEND_SUPERVISOR>( *manifest, context );
     MDW_RESULT launched = supervisor->Launch( aTimeoutMs );
@@ -199,7 +201,7 @@ MDW_FRAMEWORK::OPENED MDW_FRAMEWORK::openSession( const wxString& aProjectPath, 
 
 void MDW_FRAMEWORK::EnsureSessionAsync( const wxString& aProjectPath, const MDW_PROJECT_BINDING& aBinding,
                                         int aTimeoutMs, const wxString& aUsername, const wxString& aKeyFile,
-                                        kiapi::mdw::BindingRole aRole )
+                                        kiapi::mdw::BindingRole aRole, const wxString& aLoginEndpoint )
 {
     if( !aBinding.IsBound() )
         return;
@@ -237,15 +239,15 @@ void MDW_FRAMEWORK::EnsureSessionAsync( const wxString& aProjectPath, const MDW_
         return;
 
     m_worker->Post(
-            [this, aProjectPath, aBinding, aRole, aTimeoutMs, epoch, aUsername, aKeyFile]()
+            [this, aProjectPath, aBinding, aRole, aTimeoutMs, epoch, aUsername, aKeyFile, aLoginEndpoint]()
             {
                 SESSION_PTR existing = Session( aProjectPath );
 
                 // A synchronous open may have won the race since this was queued
-                const auto [opened, session] =
-                        existing && existing->Binding() == aBinding
-                                ? OPENED( MDW_RESULT::Ok(), existing )
-                                : openSession( aProjectPath, aBinding, aRole, aTimeoutMs, epoch, aUsername, aKeyFile );
+                const auto [opened, session] = existing && existing->Binding() == aBinding
+                                                       ? OPENED( MDW_RESULT::Ok(), existing )
+                                                       : openSession( aProjectPath, aBinding, aRole, aTimeoutMs, epoch,
+                                                                      aUsername, aKeyFile, aLoginEndpoint );
 
                 {
                     std::lock_guard<std::mutex> guard( m_mutex );

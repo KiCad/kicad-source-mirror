@@ -1950,6 +1950,20 @@ wxString KIGIT_COMMON::GetPushUrl( const wxString& aRemoteName ) const
 }
 
 
+wxString KIGIT_COMMON::GetRemoteEndpoint( const wxString& aRemoteName ) const
+{
+    git_remote* remote = nullptr;
+
+    if( !m_repo || git_remote_lookup( &remote, m_repo, aRemoteName.utf8_string().c_str() ) != GIT_OK )
+        return wxEmptyString;
+
+    KIGIT::GitRemotePtr remotePtr( remote );
+    const char*         url = git_remote_url( remote );
+
+    return url ? KIGIT::RemoteEndpoint( wxString::FromUTF8( url ) ) : wxString();
+}
+
+
 wxString KIGIT_COMMON::remoteNameWithoutUpstream() const
 {
     wxString     retval;

@@ -57,6 +57,7 @@ struct MDW_BACKEND_CONTEXT
     wxString                workspaceId; ///< What Hello.workspace tells the backend
     wxString                locator;
     kiapi::mdw::BindingRole role = kiapi::mdw::BR_PROJECT;
+    wxString                loginEndpoint; ///< The server a project's login was entered for, empty for any
 };
 
 class KICOMMON_API MDW_BACKEND_SUPERVISOR

@@ -579,6 +579,9 @@ public:
     /// The address a push to aRemoteName connects to, its push URL or else its URL. Empty without one
     wxString GetPushUrl( const wxString& aRemoteName ) const;
 
+    /// The server a fetch from aRemoteName connects to, as KIGIT::RemoteEndpoint names it. Empty without one
+    wxString GetRemoteEndpoint( const wxString& aRemoteName ) const;
+
     /**
      * Keep symlinks in the repository path so Git status paths match the project tree.
      */

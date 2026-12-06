@@ -519,6 +519,63 @@ BOOST_AUTO_TEST_CASE( SshWorkspaceSignInSavesNothing )
 }
 
 
+// A remote moved off the server its login was entered for gets neither the login nor a save of it
+BOOST_AUTO_TEST_CASE( PinnedLoginStaysOffAMovedRemote )
+{
+    SCOPED_DATA_DIR     dataDir;
+    FAKE_VAULT          vault;
+    SCOPED_PGM          program( false );
+    MDW_FRAMEWORK       framework;
+    MDW_BACKEND_CONTEXT context;
+
+    context.workspaceId = wxS( "project" );
+    context.projectPath = FromFsPath( makeProject( dataDir.Path() / "board", "http://127.0.0.1:9/acme/board.git" ) );
+    context.loginEndpoint = wxS( "http://127.0.0.1:8" );
+
+    std::unique_ptr<MDW_SESSION> session = gitSession( context );
+    MDW_RESULT                   reconnected = session->Reconnect( 8000 );
+    MDW_RESULT                   signedIn = framework.Credentials().SignIn( *session, carol(), 8000 );
+
+    // The stored login looked up is the pinned server's
+    BOOST_CHECK( session->Status().realm == context.loginEndpoint );
+    BOOST_CHECK_MESSAGE( reconnected.error == MDW_ERROR_CODE::PERMISSION_DENIED, reconnected.message );
+    BOOST_CHECK_MESSAGE( signedIn.error == MDW_ERROR_CODE::PERMISSION_DENIED, signedIn.message );
+
+    // Reading claims is refused alike, rather than answered by the moved server's own failure
+    MDW_RESULT locks = session->ListLocks();
+
+    BOOST_CHECK_MESSAGE( locks.error == MDW_ERROR_CODE::PERMISSION_DENIED, locks.message );
+    BOOST_CHECK( vault.secrets.empty() );
+}
+
+
+// A push address on another server is refused like a moved fetch address, as claims are pushed there
+BOOST_AUTO_TEST_CASE( PushAddressKeepsToThePin )
+{
+    SCOPED_DATA_DIR     dataDir;
+    SCOPED_PGM          program( false );
+    MDW_BACKEND_CONTEXT context;
+
+    context.workspaceId = wxS( "project" );
+    context.projectPath = FromFsPath( makeProject( dataDir.Path() / "board", "http://127.0.0.1:9/acme/board.git" ) );
+    context.loginEndpoint = wxS( "http://127.0.0.1:9" );
+
+    git_libgit2_init();
+    git_repository* repo = nullptr;
+    BOOST_REQUIRE_EQUAL( git_repository_open( &repo, ( dataDir.Path() / "board" ).string().c_str() ), 0 );
+    BOOST_REQUIRE_EQUAL( git_remote_set_pushurl( repo, "origin", "http://127.0.0.1:8/acme/board.git" ), 0 );
+    git_repository_free( repo );
+    git_libgit2_shutdown();
+
+    std::unique_ptr<MDW_SESSION> session = gitSession( context );
+    MDW_RESULT                   reconnected = session->Reconnect( 8000 );
+    MDW_RESULT                   locks = session->ListLocks();
+
+    BOOST_CHECK_MESSAGE( reconnected.error == MDW_ERROR_CODE::PERMISSION_DENIED, reconnected.message );
+    BOOST_CHECK_MESSAGE( locks.error == MDW_ERROR_CODE::PERMISSION_DENIED, locks.message );
+}
+
+
 // The key a project picked goes with every login its backend's form has room for, even one with nothing stored
 BOOST_AUTO_TEST_CASE( KeyFileGoesWithEveryLogin )
 {

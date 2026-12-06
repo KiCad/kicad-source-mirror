@@ -99,7 +99,10 @@ private:
     std::string remoteUrl();
 
     /// Connect to this workspace's remote with the kept credentials, or find it when it is a local path
-    kiapi::workspace::WorkspaceError checkConnection();
+    kiapi::workspace::WorkspaceError checkConnection() { return checkConnection( remoteUrl() ); }
+
+    /// checkConnection() for the remote at aUrl, read once by a caller that checked it already
+    kiapi::workspace::WorkspaceError checkConnection( const std::string& aUrl );
 
     /// Who the backend acts as, signed in as aUser
     kiapi::workspace::Account account( const std::string& aUser ) const;
@@ -165,6 +168,12 @@ private:
     /// failed one was followed by a good connection check; call with m_repoMutex held and claims set up
     kiapi::workspace::WorkspaceError readClaims();
 
+    /// Refusal when aUrl reaches a server other than the one the project's login was entered for
+    kiapi::workspace::WorkspaceError movedRemote( const std::string& aUrl );
+
+    /// movedRemote() for the fetch and push addresses of the current branch's remote and of the claims' remote
+    kiapi::workspace::WorkspaceError movedAddresses();
+
     /// Claim aItemId for this repository's git identity; call with m_repoMutex held and claims set up
     MDW_GIT_CHECKOUTS::RESULT takeClaim( const std::string& aItemId, std::string* aCreated = nullptr,
                                          std::optional<MDW_GIT_CLAIM>* aTaken = nullptr );
@@ -189,6 +198,10 @@ private:
     MDW_GIT_REPO m_repo;
     bool         m_open = false;
     std::string  m_prefix; ///< The bound root relative to the repository root, empty at the top
+
+    /// The remote the claims travel to, kept apart from m_claims so a connection check reads it without m_repoMutex
+    std::mutex  m_claimsRemoteMutex;
+    std::string m_claimsRemote;
 
     /// Credentials from Authenticate, kept in memory only and never written anywhere
     MDW_GIT_REMOTE                     m_remote;

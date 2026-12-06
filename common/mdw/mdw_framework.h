@@ -92,11 +92,12 @@ public:
      * is open or opening, so every frame of a project can ask without starting duplicates.
      * Listeners are told when the attempt starts and when it ends. aUsername is who the session
      * signs in as, empty for the server's default account, and aKeyFile the private key it signs in
-     * with, empty for the backend's default.
+     * with, empty for the backend's default. aLoginEndpoint is the only server the login may go to, empty for any.
      */
     void EnsureSessionAsync( const wxString& aProjectPath, const MDW_PROJECT_BINDING& aBinding, int aTimeoutMs,
                              const wxString& aUsername = wxEmptyString, const wxString& aKeyFile = wxEmptyString,
-                             kiapi::mdw::BindingRole aRole = kiapi::mdw::BR_PROJECT );
+                             kiapi::mdw::BindingRole aRole = kiapi::mdw::BR_PROJECT,
+                             const wxString&         aLoginEndpoint = wxEmptyString );
 
     /// aFailure, when given, gets why the project is in BACKEND_STOPPED, the backend's own refusal included, and
     /// Ok() in any other state. Read under the same lock as the state, so a retry between them cannot clear it
@@ -197,8 +198,8 @@ private:
 
     /// OpenSession() that publishes only while aProjectPath is still at aEpoch.
     OPENED openSession( const wxString& aProjectPath, const MDW_PROJECT_BINDING& aBinding,
-                        kiapi::mdw::BindingRole aRole, int aTimeoutMs, std::uint64_t aEpoch,
-                        const wxString& aUsername, const wxString& aKeyFile = wxEmptyString );
+                        kiapi::mdw::BindingRole aRole, int aTimeoutMs, std::uint64_t aEpoch, const wxString& aUsername,
+                        const wxString& aKeyFile = wxEmptyString, const wxString& aLoginEndpoint = wxEmptyString );
 
     MDW_BACKEND_REGISTRY                                        m_registry;
     MDW_CREDENTIALS                                             m_credentials;

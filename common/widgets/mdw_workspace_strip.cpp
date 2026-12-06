@@ -393,8 +393,12 @@ void MDW_WORKSPACE_STRIP::ShowSettings()
     if( dlg.ShowModal() != wxID_OK )
         return;
 
-    // The session reopens on apply and signs in as whoever was typed here
+    // The session reopens on apply and signs in as whoever was typed here, to the server it was typed for
     MDW_SETUP::RememberProjectAccount( project, dlg.GetBinding(), dlg.GetUsername() );
+
+    // Kept when the dialog read no remote, so a binding that fails to apply and reverts keeps its pin
+    if( !dlg.GetLoginEndpoint().IsEmpty() )
+        local.m_WorkspaceLoginEndpoint = dlg.GetLoginEndpoint();
 
     // The key is the git remote's, so the project's own git operations take it too
     if( std::optional<wxString> key = dlg.GetSSHKey() )

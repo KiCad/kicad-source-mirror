@@ -470,7 +470,8 @@ void MDW_CLIENT::ConnectProject( PROJECT& aProject )
     // The framework skips a binding that is already open or opening, so every frame may ask
     fw->EnsureSessionAsync(
             path, binding, CONNECT_TIMEOUT_MS, MDW_SETUP::ProjectAccount( aProject, binding.backend_id ),
-            repository ? KIGIT::PrivateKeyPath( aProject.GetLocalSettings().m_GitSSHKey ) : wxString() );
+            repository ? KIGIT::PrivateKeyPath( aProject.GetLocalSettings().m_GitSSHKey ) : wxString(),
+            kiapi::mdw::BR_PROJECT, repository ? aProject.GetLocalSettings().m_WorkspaceLoginEndpoint : wxString() );
 }
 
 

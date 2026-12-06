@@ -30,6 +30,7 @@
 #define MDW_GIT_REMOTE_H
 
 #include <git/kigit_failure.h>
+#include <git/kigit_remote_url.h>
 #include <git/kigit_transport.h>
 
 #include <api/workspace/workspace_types.pb.h>
@@ -77,6 +78,7 @@ struct MDW_GIT_CREDENTIALS
     std::string password;   ///< An HTTPS password or token
     std::string sshKeyPath; ///< Offered before the default keys when set
     std::string sshPassphrase;
+    std::string endpoint; ///< The server they were entered for, from RemoteEndpoint, or empty for any
 };
 
 
@@ -89,6 +91,8 @@ struct MDW_GIT_FAILURE_FACTS
     wxString                               hostKeyRefusal;     ///< Why a key that cannot be trusted was refused
     bool                                   ssh = false;
     bool                                   urlLogin = false; ///< The HTTP(S) address carried a login of its own
+    wxString                               withheldFor; ///< The server a login held back from this one was entered for
+    wxString                               withheldAt;  ///< The server it was held back from
 };
 
 
@@ -120,9 +124,29 @@ public:
     /// Waits for the checks given up on, which must end before libgit2 shuts down
     ~MDW_GIT_REMOTE();
 
-    /// Keep the fields of an Authenticate request, replacing any kept before. Credentials the server refused are
-    /// offered to no transfer until this is called again, even with the same fields
-    void SetCredentials( const std::map<std::string, std::string>& aFields );
+    /// Whether a login entered for aEndpoint may go to aUrl. One entered for no particular server goes anywhere
+    static bool LoginReaches( const std::string& aEndpoint, const wxString& aUrl )
+    {
+        return aEndpoint.empty() || KIGIT::RemoteEndpoint( aUrl ).utf8_string() == aEndpoint;
+    }
+
+    /// Why a login entered for aEndpoint is not sent to aServer, which only the workspace settings can change
+    static wxString MovedLoginMessage( const wxString& aEndpoint, const wxString& aServer )
+    {
+        if( aServer.IsEmpty() )
+        {
+            return wxString::Format( wxS( "The saved login was entered for %s, which the project's remote no longer "
+                                          "names. Open Workspace Settings to sign in again." ),
+                                     aEndpoint );
+        }
+
+        return wxString::Format( wxS( "The saved login was entered for %s. Open Workspace Settings to sign in to %s." ),
+                                 aEndpoint, aServer );
+    }
+
+    /// Keep the fields of an Authenticate request, entered for aEndpoint, replacing any kept before. Credentials
+    /// the server refused are offered to no transfer until this is called again, even with the same fields
+    void SetCredentials( const std::map<std::string, std::string>& aFields, const std::string& aEndpoint = {} );
 
     /// Counts the credential changes seen, so what was learned under older credentials can be told from the rest
     std::uint64_t CredentialGeneration() const;
@@ -161,6 +185,15 @@ public:
 
     void SetPushObserver( PUSH_OBSERVER aObserver ) { m_pushObserver = std::move( aObserver ); }
 
+    /// Asked before a transfer contacts the remote of aRepo at aUrl, and its refusal is the transfer's answer
+    using ADMISSION = std::function<kiapi::workspace::WorkspaceError( git_repository* aRepo, const char* aUrl )>;
+
+    /// Set before the first transfer, as transfers read it unlocked
+    void SetAdmission( ADMISSION aAdmission ) { m_admission = std::move( aAdmission ); }
+
+    /// What the admission answers for the fetch and push addresses of aRemoteName, as a transfer to it would ask
+    kiapi::workspace::WorkspaceError Admit( git_repository* aRepo, const std::string& aRemoteName ) const;
+
     /// Add aKey to known_hosts when it is the key the last refusal named. False when it is not
     bool Trust( const kiapi::workspace::HostKey& aKey );
 
@@ -173,6 +206,8 @@ private:
     struct CHECK_OUTCOME;
 
     kiapi::workspace::WorkspaceError check( const std::string& aUrl, const CANCEL& aCancel );
+
+    kiapi::workspace::WorkspaceError admit( git_repository* aRepo, git_remote* aRemote ) const;
 
     /// Transfer, setting aForbidden when a push failed because the server forbids writing
     kiapi::workspace::WorkspaceError transfer( git_repository* aRepo, const std::string& aRemoteName,
@@ -191,6 +226,7 @@ private:
     std::optional<std::uint64_t>           m_refused;     ///< The sign-in the server refused
     std::optional<KIGIT::HOST_KEY_FAILURE> m_pendingHostKey;
     PUSH_OBSERVER                          m_pushObserver;
+    ADMISSION                              m_admission;
 
     std::mutex                                                          m_abandonedMutex;
     std::vector<std::pair<std::thread, std::shared_ptr<CHECK_OUTCOME>>> m_abandoned;

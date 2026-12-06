@@ -87,6 +87,24 @@ BOOST_AUTO_TEST_CASE( OnlyForbiddenPushesAreRecorded )
 }
 
 
+// A login held back from a redirect names its server, as asking to sign in again would loop
+BOOST_AUTO_TEST_CASE( LoginStaysWithItsServer )
+{
+    MDW_GIT_REMOTE        remote;
+    MDW_GIT_FAILURE_FACTS facts;
+    KIGIT_ERROR_INFO      error;
+
+    facts.withheldFor = wxS( "ssh://a.example" );
+    facts.withheldAt = wxS( "https://b.example" );
+    error.code = GIT_EAUTH;
+
+    ws::WorkspaceError refused = remote.Describe( error, facts, "https://c.example/team/board.git" );
+
+    BOOST_CHECK_EQUAL( refused.code(), ws::WE_PERMISSION_DENIED );
+    BOOST_CHECK_MESSAGE( refused.message().find( "https://b.example" ) != std::string::npos, refused.message() );
+}
+
+
 // An SSH sign-in has no realm for the host to word it from, so the classifier's advice is the headline
 BOOST_AUTO_TEST_CASE( SshSignInKeepsTheClassifiersAdvice )
 {

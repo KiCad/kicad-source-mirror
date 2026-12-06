@@ -178,6 +178,9 @@ public:
     /// project's own repository uses m_GitRepoUsername instead, which the project's git operations share
     std::map<wxString, wxString> m_WorkspaceAccounts;
 
+    /// The server the project repository's login was entered for, which a workspace session sends it to alone
+    wxString m_WorkspaceLoginEndpoint;
+
     /// Which workspace item each checked-out file came from, keyed by project-relative path, or none when
     /// they were recorded under another binding than the project file now holds.
     const std::map<wxString, wxString>& WorkspaceItems() const;

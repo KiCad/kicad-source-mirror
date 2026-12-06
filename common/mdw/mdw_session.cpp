@@ -209,6 +209,7 @@ void MDW_SESSION::apply( MDW_CONNECTION aPhase, const MDW_RESULT& aReason, MDW_S
                          bool aChecked, const std::optional<MDW_ACCOUNT>& aAccount )
 {
     bool tell = false;
+    bool reached = false;
 
     {
         std::lock_guard<std::mutex> lock( m_statusMutex );
@@ -264,18 +265,22 @@ void MDW_SESSION::apply( MDW_CONNECTION aPhase, const MDW_RESULT& aReason, MDW_S
                 m_status.account = *aAccount;
         }
 
-        m_status.phase = aPhase;
-        m_status.reason = aPhase == MDW_CONNECTION::ONLINE ? MDW_RESULT::Ok() : aReason;
+        const MDW_RESULT shown = aPhase == MDW_CONNECTION::ONLINE ? MDW_RESULT::Ok() : aReason;
 
-        // A due probe waits for the next poll, so only a new phase wakes the listener and the UI it refreshes
-        tell = aPhase != was;
+        // A due probe waits for the next poll, so only a new phase or reason wakes the listener and its UI
+        tell = aPhase != was || shown.error != m_status.reason.error || shown.message != m_status.reason.message
+               || shown.detail != m_status.reason.detail;
+        reached = aPhase == MDW_CONNECTION::ONLINE && was != MDW_CONNECTION::ONLINE;
+
+        m_status.phase = aPhase;
+        m_status.reason = shown;
     }
 
     if( tell && m_onStatus )
         m_onStatus();
 
     // Events missed while away leave the tracker stale
-    if( tell && aPhase == MDW_CONNECTION::ONLINE && m_ingressRunning )
+    if( reached && m_ingressRunning )
         seedLocks();
 }
 

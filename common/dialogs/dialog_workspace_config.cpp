@@ -97,6 +97,10 @@ MDW_HELD_LOGIN::DESTINATION DIALOG_WORKSPACE_CONFIG::loginDestination() const
 {
     const MDW_PROJECT_BINDING binding = collectBinding();
 
+    // The repository's login is pinned to the remote shown, so another remote, even a local one, is another destination
+    if( m_remoteType )
+        return MDW_HELD_LOGIN::For( binding.backend_id, m_remoteEndpoint, binding.binding );
+
     return LoginDestination( m_projectPath, binding.backend_id, binding.binding );
 }
 
@@ -310,6 +314,7 @@ void DIALOG_WORKSPACE_CONFIG::updateFields()
     git_repository* repo = nullptr;
     wxString        name;
     wxString        url;
+    wxString        endpoint;
 
     if( project && project->AttachGitRepository() )
     {
@@ -317,6 +322,7 @@ void DIALOG_WORKSPACE_CONFIG::updateFields()
 
         repo = git->GetRepo();
         name = git->GetRemoteNameOrDefault();
+        endpoint = git->GetRemoteEndpoint( name );
 
         for( const auto& [remoteName, remoteUrl] : git->GetRemotes() )
         {
@@ -329,8 +335,9 @@ void DIALOG_WORKSPACE_CONFIG::updateFields()
 
     if( repository && backend->binding_fields && backend->binding_fields->empty() )
     {
+        // Named by its server alone, as an '@' in the path can pass for a login and hide the host
         note = url.IsEmpty() ? _( "This project has no git remote yet." )
-                             : wxString::Format( _( "Remote: %s (%s)" ), name, url );
+                             : wxString::Format( _( "Remote: %s (%s)" ), name, endpoint.IsEmpty() ? url : endpoint );
     }
 
     SetWrappedStatus( this, m_noFieldsNote, note );
@@ -339,6 +346,7 @@ void DIALOG_WORKSPACE_CONFIG::updateFields()
 
     m_remoteType.reset();
     m_remoteUsername = parsed.username;
+    m_remoteEndpoint = endpoint;
 
     if( repository )
         m_remoteType = url.IsEmpty() ? KIGIT::GIT_CONN_TYPE::GIT_CONN_LOCAL : parsed.connType;
@@ -406,8 +414,8 @@ bool DIALOG_WORKSPACE_CONFIG::TransferDataFromWindow()
     wxWeakRef<wxWindow> alive( this );
 
     if( VerifyTypedLogin( this, m_statusText, m_result.backend_id, m_result.workspace_id, m_result.binding,
-                          m_projectPath, m_usernameCtrl, m_passwordCtrl, m_heldLogin, loginDestination(),
-                          sshKeyFile() ) )
+                          m_projectPath, m_usernameCtrl, m_passwordCtrl, m_heldLogin, loginDestination(), sshKeyFile(),
+                          m_remoteEndpoint ) )
     {
         return true;
     }
@@ -438,7 +446,7 @@ void DIALOG_WORKSPACE_CONFIG::OnTestConnection( wxCommandEvent& aEvent )
 
     if( ShowConnectionTest( this, m_statusText, binding.backend_id, binding.workspace_id, binding.binding,
                             m_projectPath, m_usernameCtrl, m_passwordCtrl, m_heldLogin, loginDestination(), &m_tested,
-                            sshKeyFile() )
+                            sshKeyFile(), m_remoteEndpoint )
                 .IsOk() )
     {
         m_findProduct->Enable( m_findProduct->IsShown() );

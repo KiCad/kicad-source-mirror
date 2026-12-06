@@ -583,13 +583,15 @@ public:
      * server presenting aTrust is trusted and tried again. A passing test hands its running session to aKeep, when
      * given, for the caller to shut down, instead of stopping it. Gives up as TIMEOUT at its own deadline and as
      * CANCELLED when an MDW_CANCEL_SCOPE on the calling thread asks. aKeyFile is the private key to sign in with,
-     * empty for the backend's default. Blocks, so never call it on the UI thread.
+     * empty for the backend's default. aLoginEndpoint is the only server the login may go to, empty for any. Blocks,
+     * so never call it on the UI thread.
      */
     static std::pair<MDW_RESULT, MDW_SOURCE_INFO>
     TestConnection( const wxString& aBackendId, const wxString& aWorkspaceId, const wxString& aLocator,
                     const wxString& aProjectPath, const MDW_TYPED_CREDENTIALS& aTyped,
                     const std::optional<MDW_HOST_KEY>& aTrust = std::nullopt,
-                    std::shared_ptr<MDW_SESSION>* aKeep = nullptr, const wxString& aKeyFile = wxEmptyString );
+                    std::shared_ptr<MDW_SESSION>* aKeep = nullptr, const wxString& aKeyFile = wxEmptyString,
+                    const wxString& aLoginEndpoint = wxEmptyString );
 
     /**
      * What aSession's backend lists to bind to for aText. NOT_SUPPORTED when it lists none, as every backend

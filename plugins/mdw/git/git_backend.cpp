@@ -69,6 +69,20 @@ bool remoteAsksCredentials( const std::string& aUrl )
 }
 
 
+/// Refused when a login entered for aPin would go to aUrl, as only the workspace settings can tie it to another
+ws::WorkspaceError movedLogin( const std::string& aPin, const std::string& aUrl )
+{
+    const wxString url = wxString::FromUTF8( aUrl );
+
+    if( MDW_GIT_REMOTE::LoginReaches( aPin, url ) )
+        return MdwOk();
+
+    return MdwFail( ws::WE_PERMISSION_DENIED,
+                    MDW_GIT_REMOTE::MovedLoginMessage( wxString::FromUTF8( aPin ), KIGIT::RemoteEndpoint( url ) )
+                            .utf8_string() );
+}
+
+
 std::string parentDir( const std::string& aPath )
 {
     std::size_t slash = aPath.find_last_of( '/' );
@@ -338,6 +352,16 @@ MDW_GIT_BACKEND::MDW_GIT_BACKEND( MDW_BACKEND_SERVER& aServer, MDW_EVENT_PUBLISH
                 return ensureOpen() && m_claims && m_claims->Holds( aId );
             } );
 
+    // A project session transfers only its own repository, as library copies belong to library source sessions
+    m_remote.SetAdmission(
+            [this]( git_repository*, const char* aUrl )
+            {
+                if( !aUrl || !m_server.HelloContext().workspace().locator().empty() )
+                    return MdwOk();
+
+                return movedRemote( aUrl );
+            } );
+
     // Claims travel by refs of their own, whose refusal says nothing about writing the library
     m_remote.SetPushObserver(
             [this]( const std::vector<GIT_REF_UPDATE>& aUpdates, ws::PermissionState aState )
@@ -420,7 +444,10 @@ MDW_BACKEND_DESCRIPTOR MDW_GIT_BACKEND::Descriptor() const
         KIGIT::REMOTE_URL parsed = KIGIT::ParseRemoteURL( wxString::FromUTF8( url ) );
         ws::AuthChallenge challenge = MdwGitAuthChallenge( parsed.username.utf8_string(),
                                                            parsed.connType == KIGIT::GIT_CONN_TYPE::GIT_CONN_SSH );
-        challenge.set_realm( KIGIT::CredentialRealm( wxString::FromUTF8( url ) ).utf8_string() );
+        const std::string& pin = aHello.workspace().login_endpoint();
+
+        // The stored login looked up is the pinned server's, never one for wherever the remote points now
+        challenge.set_realm( KIGIT::CredentialRealm( wxString::FromUTF8( pin.empty() ? url : pin ) ).utf8_string() );
         return challenge;
     };
 
@@ -532,30 +559,36 @@ bool MDW_GIT_BACKEND::openBoundTree( MDW_GIT_REPO& aRepo ) const
 }
 
 
-ws::WorkspaceError MDW_GIT_BACKEND::checkConnection()
+ws::WorkspaceError MDW_GIT_BACKEND::checkConnection( const std::string& aUrl )
 {
-    const std::string url = remoteUrl();
+    // Claims go out by the push address too, and by the remote they were first read from after a branch switch
+    if( ws::WorkspaceError moved = movedAddresses(); moved.code() != ws::WE_OK )
+        return moved;
 
-    if( url.empty() )
+    if( aUrl.empty() )
         return MdwOk();
 
     // libgit2 calls a missing local path an unsupported protocol, which points the user the wrong way
-    if( url.find( "://" ) == std::string::npos && !remoteAsksCredentials( url ) )
+    if( aUrl.find( "://" ) == std::string::npos && !remoteAsksCredentials( aUrl ) )
     {
         std::error_code ec;
-        const bool      exists = fs::exists( MdwFsPath( url ), ec );
+        const bool      exists = fs::exists( MdwFsPath( aUrl ), ec );
 
         if( ec )
-            return MdwFail( ws::WE_NETWORK, url + ": " + ec.message() );
+            return MdwFail( ws::WE_NETWORK, aUrl + ": " + ec.message() );
 
         if( !exists )
-            return MdwFail( ws::WE_NETWORK, KIGIT::NoRepositoryAt( wxString::FromUTF8( url ) ).utf8_string() );
+            return MdwFail( ws::WE_NETWORK, KIGIT::NoRepositoryAt( wxString::FromUTF8( aUrl ) ).utf8_string() );
 
         return MdwOk();
     }
 
+    // Refused before reaching the server, so a reconnect is sent to the settings rather than asked to sign in
+    if( ws::WorkspaceError moved = movedRemote( aUrl ); moved.code() != ws::WE_OK )
+        return moved;
+
     // Well under the client's call timeout, so a silent remote reads as unreachable rather than as a refusal
-    return m_remote.Check( url, std::chrono::seconds( 5 ) );
+    return m_remote.Check( aUrl, std::chrono::seconds( 5 ) );
 }
 
 
@@ -616,7 +649,14 @@ bool MDW_GIT_BACKEND::ensureOpen()
 
     if( m_repo.HasRemote() )
     {
-        m_claims = std::make_unique<MDW_GIT_CHECKOUTS>( m_repo.Handle(), m_remote, m_repo.RemoteName() );
+        const std::string remoteName = m_repo.RemoteName();
+
+        m_claims = std::make_unique<MDW_GIT_CHECKOUTS>( m_repo.Handle(), m_remote, remoteName );
+
+        {
+            std::lock_guard<std::mutex> lock( m_claimsRemoteMutex );
+            m_claimsRemote = remoteName;
+        }
 
         // Every fetch announces the claim changes it finds, the poll's and a claim call's alike
         if( m_publisher )
@@ -858,11 +898,17 @@ void MDW_GIT_BACKEND::registerAuthHandlers()
                 std::map<std::string, std::string> fields( aRequest.credentials().fields().begin(),
                                                            aRequest.credentials().fields().end() );
                 std::string                        user = fields["username"];
+                const std::string                  pin = m_server.HelloContext().workspace().login_endpoint();
+                const std::string                  url = remoteUrl();
 
-                m_remote.SetCredentials( fields );
+                // Checked before keeping it, so a login for another server is neither held for later nor saved
+                if( ws::WorkspaceError moved = movedLogin( pin, url ); moved.code() != ws::WE_OK )
+                    return moved;
+
+                m_remote.SetCredentials( fields, pin );
 
                 // Kept even when unverified, so a remote that comes back takes them without another prompt
-                if( ws::WorkspaceError checked = answered( checkConnection(), true ); checked.code() != ws::WE_OK )
+                if( ws::WorkspaceError checked = answered( checkConnection( url ), true ); checked.code() != ws::WE_OK )
                     return checked;
 
                 aReply.set_authenticated( true );
@@ -910,8 +956,9 @@ ws::WorkspaceError MDW_GIT_BACKEND::settleClaims( MDW_GIT_CHECKOUTS::RESULT aRes
     ws::WorkspaceError outcome = aResult == MDW_GIT_CHECKOUTS::RESULT::OK ? MdwOk() : claimFailure( aResult );
 
     // A busy repository or a cancelled call says nothing of the remote, so the next read asks again
+    // A refusal is asked again too, so one the pin gave goes as soon as the address is back
     if( aResult == MDW_GIT_CHECKOUTS::RESULT::OK || aResult == MDW_GIT_CHECKOUTS::RESULT::NETWORK )
-        m_polled = outcome;
+        m_polled = outcome.code() == ws::WE_PERMISSION_DENIED ? std::nullopt : std::optional( outcome );
 
     return outcome;
 }
@@ -987,13 +1034,56 @@ ws::WorkspaceError MDW_GIT_BACKEND::answered( const ws::WorkspaceError& aChecked
 }
 
 
+ws::WorkspaceError MDW_GIT_BACKEND::movedAddresses()
+{
+    MDW_GIT_REPO repo;
+
+    if( !openBoundTree( repo ) )
+        return MdwOk();
+
+    std::string claimsRemote;
+
+    {
+        std::lock_guard<std::mutex> lock( m_claimsRemoteMutex );
+        claimsRemote = m_claimsRemote;
+    }
+
+    for( const std::string& name : { repo.HasRemote() ? repo.RemoteName() : std::string(), claimsRemote } )
+    {
+        if( name.empty() )
+            continue;
+
+        if( ws::WorkspaceError moved = m_remote.Admit( repo.Handle(), name ); moved.code() != ws::WE_OK )
+            return moved;
+    }
+
+    return MdwOk();
+}
+
+
+ws::WorkspaceError MDW_GIT_BACKEND::movedRemote( const std::string& aUrl )
+{
+    if( !remoteAsksCredentials( aUrl ) )
+        return MdwOk();
+
+    return movedLogin( m_server.HelloContext().workspace().login_endpoint(), aUrl );
+}
+
+
 ws::WorkspaceError MDW_GIT_BACKEND::readClaims()
 {
     // An unreachable remote is asked once per poll, yet a reconnect reads it again at once
     if( m_answered.exchange( false ) && m_polled && m_polled->code() != ws::WE_OK )
         m_polled.reset();
 
-    return m_polled ? *m_polled : settleClaims( m_claims->Refresh( { m_lifecycle.MirrorRefspec() } ) );
+    if( !m_polled )
+        return settleClaims( m_claims->Refresh( { m_lifecycle.MirrorRefspec() } ) );
+
+    // A poll kept from before the remote moved would hide the refusal a fetch now gets
+    if( ws::WorkspaceError moved = m_claims->Admitted(); moved.code() != ws::WE_OK )
+        return moved;
+
+    return *m_polled;
 }
 
 

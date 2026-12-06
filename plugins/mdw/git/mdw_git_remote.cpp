@@ -61,6 +61,23 @@ public:
         // The credential callback syncs again with the address a withheld login left
         m_urlLogin |= parsed.connType == KIGIT::GIT_CONN_TYPE::GIT_CONN_HTTPS && parsed.url != aUrl;
 
+        // A remote changed since the login was entered never receives it
+        // Swapped only on a change of server, as the callback syncs on every try and a rebuilt key list starts over
+        if( !MDW_GIT_REMOTE::LoginReaches( m_credentials.endpoint, aUrl ) )
+        {
+            if( !m_withheldAt )
+                GetCommon()->ReplaceSSHKey( wxEmptyString );
+
+            m_withheldAt = KIGIT::RemoteEndpoint( aUrl );
+            return;
+        }
+
+        if( m_withheldAt )
+        {
+            m_withheldAt.reset();
+            GetCommon()->SetSSHKey( wxString::FromUTF8( m_credentials.sshKeyPath ) );
+        }
+
         const bool ssh = GetConnType() == KIGIT::GIT_CONN_TYPE::GIT_CONN_SSH;
 
         // The sign-in form has one secret field, so over SSH its password is the key's passphrase
@@ -93,16 +110,23 @@ public:
 
     bool HasOwnCredentials() const override
     {
-        return !m_credentials.username.empty() && !m_credentials.password.empty();
+        return !m_withheldAt && !m_credentials.username.empty() && !m_credentials.password.empty();
     }
 
     /// The HTTP(S) address carries a login, which libgit2 sends before asking for one
     bool UrlLogin() const { return m_urlLogin; }
 
+    /// The server a login kept from this transfer was entered for, empty when none was
+    wxString WithheldFor() const { return m_withheldAt ? wxString::FromUTF8( m_credentials.endpoint ) : wxString(); }
+
+    /// The server it was kept from, empty for an address naming none
+    wxString WithheldAt() const { return m_withheldAt.value_or( wxString() ); }
+
 private:
     MDW_GIT_CREDENTIALS                      m_credentials;
     bool                                     m_mayAuthenticate;
     bool                                     m_urlLogin = false;
+    std::optional<wxString>                  m_withheldAt; ///< Set while the login is held back, even from no server
     std::shared_ptr<const std::atomic<bool>> m_request;
     MDW_PROGRESS_REPORTER                    m_progress; ///< Taken here, as libgit2's threads serve no request
 };
@@ -144,7 +168,7 @@ MDW_GIT_REMOTE::~MDW_GIT_REMOTE()
 }
 
 
-void MDW_GIT_REMOTE::SetCredentials( const std::map<std::string, std::string>& aFields )
+void MDW_GIT_REMOTE::SetCredentials( const std::map<std::string, std::string>& aFields, const std::string& aEndpoint )
 {
     auto field = [&aFields]( const char* aName )
     {
@@ -158,6 +182,7 @@ void MDW_GIT_REMOTE::SetCredentials( const std::map<std::string, std::string>& a
     fresh.password = field( "password" );
     fresh.sshKeyPath = field( "ssh_key_path" );
     fresh.sshPassphrase = field( "ssh_passphrase" );
+    fresh.endpoint = aEndpoint;
 
     std::lock_guard<std::mutex> lock( m_mutex );
 
@@ -165,7 +190,8 @@ void MDW_GIT_REMOTE::SetCredentials( const std::map<std::string, std::string>& a
     ++m_signIns;
 
     if( fresh.username != m_credentials.username || fresh.password != m_credentials.password
-        || fresh.sshKeyPath != m_credentials.sshKeyPath || fresh.sshPassphrase != m_credentials.sshPassphrase )
+        || fresh.sshKeyPath != m_credentials.sshKeyPath || fresh.sshPassphrase != m_credentials.sshPassphrase
+        || fresh.endpoint != m_credentials.endpoint )
     {
         ++m_generation;
     }
@@ -243,7 +269,49 @@ ws::WorkspaceError MDW_GIT_REMOTE::transfer( git_repository* aRepo, const std::s
     }
 
     KIGIT::GitRemotePtr remotePtr( remote );
+
+    // Asked of the remote this transfer reaches, so an address changed since any earlier check is still caught
+    if( ws::WorkspaceError admitted = admit( aRepo, remote ); admitted.code() != ws::WE_OK )
+        return admitted;
+
     return run( aRepo, remote, aCall, MdwCurrentRequestCancelToken(), aForbidden );
+}
+
+
+ws::WorkspaceError MDW_GIT_REMOTE::Admit( git_repository* aRepo, const std::string& aRemoteName ) const
+{
+    if( !m_admission || !aRepo )
+        return MdwOk();
+
+    git_remote* remote = nullptr;
+
+    // Answered as a transfer would be, so a remote gone since the last poll does not pass for one still there
+    if( const int lookup = git_remote_lookup( &remote, aRepo, aRemoteName.c_str() ); lookup != GIT_OK )
+    {
+        return setUpFailure( lookup, KIGIT_OPERATION::SET_UP_REMOTE, wxString::FromUTF8( aRemoteName ), wxString() );
+    }
+
+    KIGIT::GitRemotePtr remotePtr( remote );
+    return admit( aRepo, remote );
+}
+
+
+ws::WorkspaceError MDW_GIT_REMOTE::admit( git_repository* aRepo, git_remote* aRemote ) const
+{
+    if( !m_admission || !aRemote )
+        return MdwOk();
+
+    // A push goes to pushurl, so both addresses must keep to the server
+    for( const char* url : { git_remote_url( aRemote ), git_remote_pushurl( aRemote ) } )
+    {
+        if( !url )
+            continue;
+
+        if( ws::WorkspaceError admitted = m_admission( aRepo, url ); admitted.code() != ws::WE_OK )
+            return admitted;
+    }
+
+    return MdwOk();
 }
 
 
@@ -510,6 +578,8 @@ ws::WorkspaceError MDW_GIT_REMOTE::fail( MDW_GIT_SESSION& aSession, const KIGIT_
     facts.hostKeyRefusal = aSession.GetHostKeyRefusal();
     facts.ssh = aSession.GetConnType() == KIGIT::GIT_CONN_TYPE::GIT_CONN_SSH;
     facts.urlLogin = aSession.UrlLogin();
+    facts.withheldFor = aSession.WithheldFor();
+    facts.withheldAt = aSession.WithheldAt();
 
     return Describe( aError, facts, aUrl, aForbidden );
 }
@@ -539,6 +609,18 @@ ws::WorkspaceError MDW_GIT_REMOTE::Describe( const KIGIT_ERROR_INFO& aError, con
         return error;
     };
 
+    // The server took this key's public half, so only its passphrase is missing, whatever the disconnect answered
+    const bool needsPassphrase = !attempt.acceptedKey.IsEmpty() && !attempt.passphraseGiven;
+
+    // A server that never got the login is no sign-in or permission problem, so the user is told where to enter it
+    if( !aFacts.withheldFor.IsEmpty() && !refused
+        && ( KIGIT::IsCredentialFailure( report.kind ) || aFacts.authFailed || aError.code == GIT_EAUTH
+             || needsPassphrase || report.kind == KIGIT_FAILURE::PUSH_FORBIDDEN
+             || report.kind == KIGIT_FAILURE::SERVER_REFUSED ) )
+    {
+        return refusal( ws::WE_PERMISSION_DENIED, MovedLoginMessage( aFacts.withheldFor, aFacts.withheldAt ) );
+    }
+
     // A forge answers a read-only user's push with a 403 or an SSH refusal, which is no sign-in problem
     if( aForbidden && ( report.kind == KIGIT_FAILURE::PUSH_FORBIDDEN || report.kind == KIGIT_FAILURE::SERVER_REFUSED ) )
     {
@@ -546,9 +628,6 @@ ws::WorkspaceError MDW_GIT_REMOTE::Describe( const KIGIT_ERROR_INFO& aError, con
 
         return refusal( ws::WE_PERMISSION_DENIED, report.summary );
     }
-
-    // The server took this key's public half, so only its passphrase is missing, whatever the disconnect answered
-    const bool needsPassphrase = !attempt.acceptedKey.IsEmpty() && !attempt.passphraseGiven;
 
     if( !refused
         && ( KIGIT::IsCredentialFailure( report.kind ) || aFacts.authFailed || aError.code == GIT_EAUTH

@@ -45,13 +45,17 @@ enum BindingRole
  * process, so this is the only place a backend learns its server, repository
  * or database. locator is opaque to the client and free of credentials.
  * local_root is the directory the client chose for the workspace's files.
+ * login_endpoint is, for a project binding, the scheme://host[:port] the
+ * user's login was entered for. A backend that reads its own remote sends
+ * that login to no other server. Empty, the login is not tied to one.
  */
 message WorkspaceBinding
 {
-  string      workspace_id = 1;
-  string      locator      = 2;
-  string      local_root   = 3;
-  BindingRole role         = 4;
+  string      workspace_id   = 1;
+  string      locator        = 2;
+  string      local_root     = 3;
+  BindingRole role           = 4;
+  string      login_endpoint = 5;
 }
 
 /*

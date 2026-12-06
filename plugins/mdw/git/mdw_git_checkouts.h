@@ -119,6 +119,9 @@ public:
     /// fetch and its push cannot split them across two remotes.
     MDW_GIT_CHECKOUTS( git_repository* aRepo, MDW_GIT_REMOTE& aRemote, const std::string& aRemoteName );
 
+    /// Whether a fetch or push of the claims would be let through to their remote as it is now configured
+    kiapi::workspace::WorkspaceError Admitted() const { return m_remote.Admit( m_repo, m_remoteName ); }
+
     /// Mirror the remote's claims into the tracking namespace, and in the same transfer each of aMirrors' refspecs.
     RESULT Refresh( const std::vector<std::string>& aMirrors = {} );
 
