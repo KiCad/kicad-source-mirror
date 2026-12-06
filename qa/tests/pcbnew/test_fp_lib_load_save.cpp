@@ -23,9 +23,14 @@
 #include <board.h>
 #include <kiid.h>
 #include <footprint.h>
+#include <pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.h>
 #include <pcbnew_utils/board_file_utils.h>
 #include <pcbnew_utils/board_test_utils.h>
+#include <qa_utils/file_utils.h>
 #include <settings/settings_manager.h>
+
+#include <filesystem>
+#include <fstream>
 
 namespace
 {
@@ -97,4 +102,23 @@ BOOST_DATA_TEST_CASE( FpLibLoadSave, boost::unit_test::data::make( FpLibLoadSave
 
     KI_TEST::LoadAndTestFootprintFile( testCase.m_libraryPath, testCase.m_fpName, true,
                                         doFootprintTest, testCase.m_expectedFootprintVersion );
+}
+
+
+BOOST_AUTO_TEST_CASE( FpLibIsWritableWithUnreadableFootprint )
+{
+    KI_TEST::SCOPED_TEMP_DIR    tmp( "kicad_qa_fp_lib_writable" );
+    const std::filesystem::path lib = tmp.CreateChildDir( "Broken.pretty" );
+
+    std::ofstream( lib / "Bad.kicad_mod" ) << "(footprint \"Bad\"\n";
+
+    // Priming the cache first would hide the bug, as the editor's plugin has none
+    PCB_IO_KICAD_SEXPR plugin;
+    bool               writable = false;
+
+    BOOST_CHECK_NO_THROW( writable = plugin.IsLibraryWritable( tmp.ChildPathStr( "Broken.pretty" ) ) );
+    BOOST_CHECK_MESSAGE( writable, "a writable library directory reported as read-only" );
+
+    // createNewLibrary() takes this throw as "no such library"
+    BOOST_CHECK_THROW( plugin.IsLibraryWritable( tmp.ChildPathStr( "Absent.pretty" ) ), IO_ERROR );
 }

@@ -473,12 +473,15 @@ FOOTPRINT_EDIT_FRAME::~FOOTPRINT_EDIT_FRAME()
     m_teamDigest.Stop();
     m_staleTabsTimer.Stop();
 
-    Pgm().GetApiServer().DeregisterHandler( m_apiHandler.get() );
-
-    if( Kiface().IsSingle() )
+    if( Pgm().ApiServerOrNull() )
     {
-        Pgm().GetApiServer().DeregisterHandler( m_apiHandlerCommon.get() );
-        Pgm().GetApiServer().DeregisterHandler( m_apiHandlerFpLibs.get() );
+        Pgm().GetApiServer().DeregisterHandler( m_apiHandler.get() );
+
+        if( Kiface().IsSingle() )
+        {
+            Pgm().GetApiServer().DeregisterHandler( m_apiHandlerCommon.get() );
+            Pgm().GetApiServer().DeregisterHandler( m_apiHandlerFpLibs.get() );
+        }
     }
 
     // Hand the borrowed canvas back before the base destructor deletes it, or the later-destroyed
