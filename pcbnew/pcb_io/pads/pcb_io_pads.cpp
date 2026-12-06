@@ -1777,6 +1777,9 @@ void PCB_IO_PADS::loadCopperShapes()
             if( net )
                 zone->SetNet( net );
 
+            // PADS copper is solid, spokes cannot reach a pad in a narrow shape
+            zone->SetPadConnection( ZONE_CONNECTION::FULL );
+
             SHAPE_LINE_CHAIN outline;
             m_converter->AppendArcPoints( outline, copper.outline );
             outline.SetClosed( true );

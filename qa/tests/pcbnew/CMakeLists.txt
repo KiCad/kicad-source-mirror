@@ -98,6 +98,7 @@ set( QA_PCBNEW_SRCS
     test_issue25880.cpp
     test_issue26111.cpp
     test_issue25110_bezier_line_style.cpp
+    test_issue25474.cpp
     test_issue25521.cpp
     test_issue25621_via_flashing_contact_layer.cpp
     test_issue25650_collinear_arc.cpp
