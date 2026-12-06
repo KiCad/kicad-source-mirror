@@ -576,7 +576,7 @@ static std::unique_ptr<BLOCK_BASE> ParseBlock_0x05_TRACK( FILE_STREAM& aStream, 
     ReadCond( aStream, aVer, data.m_Unknown5b );
 
     data.m_FirstSegPtr = aStream.ReadU32();
-    data.m_UnknownPtr5 = aStream.ReadU32();
+    data.m_FieldPtr = aStream.ReadU32();
     data.m_Unknown6 = aStream.ReadU32();
 
     return block;
@@ -600,7 +600,7 @@ static std::unique_ptr<BLOCK_BASE> ParseBlock_0x06( FILE_STREAM& stream, FMT_VER
     data.m_FirstInstPtr = stream.ReadU32();
     data.m_PtrFunctionSlot = stream.ReadU32();
     data.m_PtrPinNumber = stream.ReadU32();
-    data.m_Fields = stream.ReadU32();
+    data.m_FieldPtr = stream.ReadU32();
 
     ReadCond( stream, aVer, data.m_Unknown1 );
 
@@ -631,7 +631,7 @@ static std::unique_ptr<BLOCK_BASE> ParseBlock_0x07( FILE_STREAM& stream, FMT_VER
 
     data.m_RefDesStrPtr = stream.ReadU32();
     data.m_FunctionInstPtr = stream.ReadU32();
-    data.m_X03Ptr = stream.ReadU32();
+    data.m_FieldPtr = stream.ReadU32();
     data.m_Unknown5 = stream.ReadU32();
     data.m_FirstPadPtr = stream.ReadU32();
 
@@ -660,7 +660,7 @@ static std::unique_ptr<BLOCK_BASE> ParseBlock_0x08( FILE_STREAM& aStream, FMT_VE
 
     data.m_PinNamePtr = aStream.ReadU32();
 
-    ReadCond( aStream, aVer, data.m_Unknown1 );
+    ReadCond( aStream, aVer, data.m_FieldPtr );
 
     data.m_Ptr4 = aStream.ReadU32();
 
@@ -833,10 +833,9 @@ static std::unique_ptr<BLOCK_BASE> ParseBlock_0x0E( FILE_STREAM& aStream, FMT_VE
         data.m_Coords[i] = aStream.ReadS32();
     }
 
-    for( size_t i = 0; i < data.m_UnknownArr.size(); ++i )
-    {
-        data.m_UnknownArr[i] = aStream.ReadU32();
-    }
+    data.m_FieldPtr = aStream.ReadU32();
+    data.m_Unknown7 = aStream.ReadU32();
+    data.m_Unknown8 = aStream.ReadU32();
 
     data.m_Rotation = aStream.ReadU32();
 
@@ -895,7 +894,7 @@ static std::unique_ptr<BLOCK_BASE> ParseBlock_0x10( FILE_STREAM& stream, FMT_VER
 
     data.m_FunctionName = stream.ReadU32();
     data.m_Slots = stream.ReadU32();
-    data.m_Fields = stream.ReadU32();
+    data.m_FieldPtr = stream.ReadU32();
 
     return block;
 }
@@ -964,7 +963,7 @@ static std::unique_ptr<BLOCK_BASE> ParseBlock_0x14( FILE_STREAM& aStream, FMT_VE
     ReadCond( aStream, aVer, data.m_Unknown2 );
 
     data.m_SegmentPtr = aStream.ReadU32();
-    data.m_Ptr0x03 = aStream.ReadU32();
+    data.m_FieldPtr = aStream.ReadU32();
     data.m_Ptr0x26 = aStream.ReadU32();
 
     return block;
@@ -1036,7 +1035,7 @@ static std::unique_ptr<BLOCK_BASE> ParseBlock_0x1B_NET( FILE_STREAM& stream, FMT
     data.m_Type = stream.ReadU32();
     data.m_Assignment = stream.ReadU32();
     data.m_Ratline = stream.ReadU32();
-    data.m_FieldsPtr = stream.ReadU32();
+    data.m_FieldPtr = stream.ReadU32();
     data.m_MatchGroupPtr = stream.ReadU32();
     data.m_ModelPtr = stream.ReadU32();
     data.m_UnknownPtr4 = stream.ReadU32();
@@ -1294,7 +1293,7 @@ static std::unique_ptr<BLOCK_BASE> ParseBlock_0x1E( FILE_STREAM& aStream, FMT_VE
     ReadCond( aStream, aVer, data.m_Unknown2 );
     ReadCond( aStream, aVer, data.m_Unknown3 );
 
-    data.m_StrPtr = aStream.ReadU32();
+    data.m_FieldPtr = aStream.ReadU32();
     data.m_Size = aStream.ReadU32();
 
     data.m_String = aStream.ReadStringFixed( data.m_Size, true );
@@ -1320,7 +1319,7 @@ static std::unique_ptr<BLOCK_BASE> ParseBlock_0x1F( FILE_STREAM& aStream, FMT_VE
     block->SetNext( data.m_Next );
     data.m_Unknown2 = aStream.ReadU32();
     data.m_Unknown3 = aStream.ReadU32();
-    data.m_Unknown4 = aStream.ReadU32();
+    data.m_FieldPtr = aStream.ReadU32();
     data.m_Unknown5 = aStream.ReadU16();
 
     data.m_Size = aStream.ReadU16();
@@ -1471,7 +1470,7 @@ static std::unique_ptr<BLOCK_BASE> ParseBlock_0x24_RECT( FILE_STREAM& aStream, F
         data.m_Coords[i] = aStream.ReadS32();
     }
 
-    data.m_Ptr2 = aStream.ReadU32();
+    data.m_FieldPtr = aStream.ReadU32();
 
     data.m_Unknown3 = aStream.ReadU32();
     data.m_Unknown4 = aStream.ReadU32();
@@ -1496,7 +1495,7 @@ static std::unique_ptr<BLOCK_BASE> ParseBlock_0x26( FILE_STREAM& aStream, FMT_VE
     ReadCond( aStream, aVer, data.m_Unknown1 );
 
     data.m_GroupPtr = aStream.ReadU32();
-    data.m_ConstPtr = aStream.ReadU32();
+    data.m_FieldPtr = aStream.ReadU32();
 
     ReadCond( aStream, aVer, data.m_Unknown2 );
 
@@ -1706,7 +1705,7 @@ static std::unique_ptr<BLOCK_BASE> ParseBlock_0x2B( FILE_STREAM& stream, FMT_VER
     data.m_UnknownPtr3 = stream.ReadU32();
     data.m_UnknownPtr4 = stream.ReadU32();
     data.m_UnknownPtr5 = stream.ReadU32();
-    data.m_FieldsPtr = stream.ReadU32();
+    data.m_FieldPtr = stream.ReadU32();
     data.m_UnknownPtr6 = stream.ReadU32();
     data.m_UnknownPtr7 = stream.ReadU32();
     data.m_UnknownPtr8 = stream.ReadU32();
@@ -1740,7 +1739,7 @@ static std::unique_ptr<BLOCK_BASE> ParseBlock_0x2C_TABLE( FILE_STREAM& aStream, 
     ReadCond( aStream, aVer, data.m_Unknown4 );
 
     data.m_Ptr1 = aStream.ReadU32();
-    data.m_Ptr2 = aStream.ReadU32();
+    data.m_FieldPtr = aStream.ReadU32();
     data.m_Ptr3 = aStream.ReadU32();
 
     data.m_Flags = aStream.ReadU32();
@@ -2028,7 +2027,7 @@ static std::unique_ptr<BLOCK_BASE> ParseBlock_0x33_VIA( FILE_STREAM& aStream, FM
 
     data.m_Connection = aStream.ReadU32();
     data.m_Padstack = aStream.ReadU32();
-    data.m_UnknownPtr5 = aStream.ReadU32();
+    data.m_FieldPtr = aStream.ReadU32();
     data.m_UnknownPtr6 = aStream.ReadU32();
 
     data.m_Unknown4 = aStream.ReadU32();
@@ -2061,7 +2060,7 @@ static std::unique_ptr<BLOCK_BASE> ParseBlock_0x34_KEEPOUT( FILE_STREAM& aStream
 
     data.m_Flags = aStream.ReadU32();
     data.m_FirstSegmentPtr = aStream.ReadU32();
-    data.m_Ptr3 = aStream.ReadU32();
+    data.m_FieldPtr = aStream.ReadU32();
     data.m_Unknown2 = aStream.ReadU32();
 
     return block;

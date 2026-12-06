@@ -1748,16 +1748,16 @@ void BOARD_BUILDER::applyConstraintSets()
             return wxEmptyString;
         };
 
-        wxString assignedSetName = resolveSetName( GetFirstFieldOfType( m_brdDb, netBlk.m_FieldsPtr, netBlk.m_Key,
-                                                                         FIELD_KEYS::PHYS_CONSTRAINT_SET ) );
+        wxString assignedSetName = resolveSetName(
+                GetFirstFieldOfType( m_brdDb, netBlk.m_FieldPtr, netBlk.m_Key, FIELD_KEYS::PHYS_CONSTRAINT_SET ) );
 
         // Differential pairs carry the set on their match group table instead of on the net
         if( assignedSetName.IsEmpty() )
         {
             if( const BLK_0x2C_TABLE* table = resolveMatchGroupTable( netBlk ) )
             {
-                assignedSetName = resolveSetName( GetFirstFieldOfType( m_brdDb, table->m_Ptr2, table->m_Key,
-                                                                        FIELD_KEYS::PHYS_CONSTRAINT_SET ) );
+                assignedSetName = resolveSetName( GetFirstFieldOfType( m_brdDb, table->m_FieldPtr, table->m_Key,
+                                                                       FIELD_KEYS::PHYS_CONSTRAINT_SET ) );
             }
         }
 
@@ -1806,7 +1806,7 @@ void BOARD_BUILDER::applyNetConstraints()
     for( const BLK_0x1B_NET& netBlk : widthNetWalker )
     {
         std::optional<int> minWidth =
-                GetFirstFieldOfTypeInt( m_brdDb, netBlk.m_FieldsPtr, netBlk.m_Key, FIELD_KEYS::MIN_LINE_WIDTH );
+                GetFirstFieldOfTypeInt( m_brdDb, netBlk.m_FieldPtr, netBlk.m_Key, FIELD_KEYS::MIN_LINE_WIDTH );
 
         if( !minWidth.has_value() || minWidth.value() <= 0 )
             continue;
@@ -3550,7 +3550,7 @@ static std::optional<double> modelUnitToMm( const wxString& aUnits )
 static std::optional<FP_3DMODEL> build3DModel( const BRD_DB& aDb, const BLK_0x2B_FOOTPRINT_DEF& aFpDef )
 {
     std::optional<FIELD_VALUE> fileField =
-            GetFirstFieldOfType( aDb, aFpDef.m_FieldsPtr, aFpDef.m_Key, FIELD_KEYS::MODEL_3D_FILE );
+            GetFirstFieldOfType( aDb, aFpDef.m_FieldPtr, aFpDef.m_Key, FIELD_KEYS::MODEL_3D_FILE );
 
     const wxString* fileValue = fileField.has_value() ? std::get_if<wxString>( &fileField.value() ) : nullptr;
 
@@ -3566,7 +3566,7 @@ static std::optional<FP_3DMODEL> build3DModel( const BRD_DB& aDb, const BLK_0x2B
     model.m_Filename = fileName;
 
     std::optional<FIELD_VALUE> placementField =
-            GetFirstFieldOfType( aDb, aFpDef.m_FieldsPtr, aFpDef.m_Key, FIELD_KEYS::MODEL_3D_PLACEMENT );
+            GetFirstFieldOfType( aDb, aFpDef.m_FieldPtr, aFpDef.m_Key, FIELD_KEYS::MODEL_3D_PLACEMENT );
 
     const wxString* placementValue =
             placementField.has_value() ? std::get_if<wxString>( &placementField.value() ) : nullptr;

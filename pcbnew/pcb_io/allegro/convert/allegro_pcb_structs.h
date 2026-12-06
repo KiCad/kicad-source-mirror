@@ -706,7 +706,8 @@ struct BLK_0x05_TRACK
     COND_GE<FMT_VER::V_172, uint32_t> m_Unknown5b;
 
     uint32_t m_FirstSegPtr;
-    uint32_t m_UnknownPtr5;
+    /// Pointer to first 0x03 FIELD object or null
+    uint32_t m_FieldPtr;
     uint32_t m_Unknown6;
 };
 
@@ -735,7 +736,7 @@ struct BLK_0x06_COMPONENT
     uint32_t m_PtrPinNumber;
 
     // Points to 0x03, first 'field'
-    uint32_t m_Fields;
+    uint32_t m_FieldPtr;
 
     COND_GE<FMT_VER::V_172, uint32_t> m_Unknown1;
 };
@@ -764,7 +765,8 @@ struct BLK_0x07_COMPONENT_INST
 
     uint32_t m_RefDesStrPtr;
     uint32_t m_FunctionInstPtr;
-    uint32_t m_X03Ptr; // 0x03 or null
+    /// Pointer to first 0x03 FIELD object or null
+    uint32_t m_FieldPtr;
     uint32_t m_Unknown5;
     uint32_t m_FirstPadPtr; // 0x32 or null
 };
@@ -793,7 +795,8 @@ struct BLK_0x08_PIN_NUMBER
     /// Pointer to 0x11 PIN_NAME object
     uint32_t m_PinNamePtr;
 
-    COND_GE<FMT_VER::V_172, uint32_t> m_Unknown1;
+    /// Pointer to first 0x03 FIELD object or null
+    COND_GE<FMT_VER::V_172, uint32_t> m_FieldPtr;
 
     uint32_t m_Ptr4;
 
@@ -973,7 +976,7 @@ struct BLK_0x0D_PAD
 
 
 /**
- * Rectangular shape.
+ * Rectangular areas. Filled by definition.
  */
 struct BLK_0x0E_RECT
 {
@@ -994,7 +997,11 @@ struct BLK_0x0E_RECT
 
     std::array<int32_t, 4> m_Coords;
 
-    std::array<uint32_t, 3> m_UnknownArr;
+    uint32_t m_FieldPtr; ///< Pointer to 0x03 chain or 0
+
+    uint32_t m_Unknown7;
+    uint32_t m_Unknown8;
+
     /// Rotation in millidegrees
     uint32_t m_Rotation;
 };
@@ -1075,7 +1082,8 @@ struct BLK_0x10_FUNCTION_INST
 
     uint32_t m_FunctionName;
     uint32_t m_Slots; // 0x0F?
-    uint32_t m_Fields;     // Presumably a pointer to a string
+    /// Pointer to first 0x03 FIELD object or null
+    uint32_t m_FieldPtr;
 };
 
 
@@ -1150,7 +1158,8 @@ struct BLK_0x14_GRAPHIC
     COND_GE<FMT_VER::V_172, uint32_t> m_Unknown2;
 
     uint32_t m_SegmentPtr;
-    uint32_t m_Ptr0x03;
+    /// Pointer to first 0x03 FIELD object or null
+    uint32_t m_FieldPtr;
     uint32_t m_Ptr0x26;
 };
 
@@ -1219,7 +1228,7 @@ struct BLK_0x1B_NET
     uint32_t m_Assignment;
     uint32_t m_Ratline;
     /// Pointer to first 0x03 FIELD object or null
-    uint32_t m_FieldsPtr;
+    uint32_t m_FieldPtr;
     uint32_t m_MatchGroupPtr; ///< Diff pair / match group pointer (0x26 or 0x2C)
     uint32_t m_ModelPtr;
     uint32_t m_UnknownPtr4;
@@ -1644,7 +1653,8 @@ struct BLK_0x1E_SI_MODEL
     COND_GE<FMT_VER::V_161, uint16_t> m_Unknown2;
     COND_GE<FMT_VER::V_161, uint16_t> m_Unknown3;
 
-    uint32_t m_StrPtr;
+    /// Pointer to first 0x03 FIELD object or null.
+    uint32_t m_FieldPtr;
     uint32_t m_Size;
 
     std::string m_String;
@@ -1664,7 +1674,8 @@ struct BLK_0x1F_PADSTACK_DIM
     uint32_t m_Next;         ///< Linked list next pointer (used by LL_WALKER)
     uint32_t m_Unknown2;
     uint32_t m_Unknown3;
-    uint32_t m_Unknown4;
+    /// Pointer to first 0x03 FIELD object or null
+    uint32_t m_FieldPtr;
     uint16_t m_Unknown5;
     uint16_t m_Size;
 
@@ -1780,7 +1791,7 @@ struct BLK_0x23_RATLINE
  * Rectangle defined by four coordinates. Appears on the m_LL_0x24_0x28 header linked
  * list for keepout areas and other rectangular regions. Has a layer and parent pointer.
  *
- * Not entirely clear how this differs from 0x0E yet.
+ * This appears to always be an unfilled rectangle.
  */
 struct BLK_0x24_RECT
 {
@@ -1797,10 +1808,11 @@ struct BLK_0x24_RECT
 
     std::array<int32_t, 4> m_Coords;
 
-    uint32_t m_Ptr2;
+    uint32_t m_FieldPtr; ///< Pointer to 0x03 chain or 0
 
     uint32_t m_Unknown3;
     uint32_t m_Unknown4;
+
     /// Rotation in millidegrees
     uint32_t m_Rotation;
 };
@@ -1829,7 +1841,9 @@ struct BLK_0x26_MATCH_GROUP
     COND_GE<FMT_VER::V_172, uint32_t> m_Unknown1;
 
     uint32_t m_GroupPtr;
-    uint32_t m_ConstPtr;  ///< Points to timing/delay constraints (field type 0x63), not physical constraints
+    /// Pointer to first 0x03 FIELD object or null.
+    //  These are timing/delay constraints (field type 0x63), not physical constraints.
+    uint32_t m_FieldPtr;
 
     COND_GE<FMT_VER::V_174, uint32_t> m_Unknown2;
 };
@@ -2036,7 +2050,7 @@ struct BLK_0x2A_LAYER_LIST
 
 /**
  * Footprint definition (template) shared by multiple placed instances. Contains a
- * chain of 0x03 FIELD blocks (m_FieldsPtr) holding the library symbol path and the
+ * chain of 0x03 FIELD blocks (m_FieldPtr) holding the library symbol path and the
  * 3D model assignment, a bounding box, and a linked list of placed instances
  * starting at m_FirstInstPtr (0x2D blocks).
  */
@@ -2059,7 +2073,7 @@ struct BLK_0x2B_FOOTPRINT_DEF
     uint32_t m_UnknownPtr5;
 
     /// Pointer to first 0x03 FIELD object or null
-    uint32_t m_FieldsPtr;
+    uint32_t m_FieldPtr;
 
     uint32_t m_UnknownPtr6;
     uint32_t m_UnknownPtr7;
@@ -2122,7 +2136,8 @@ struct BLK_0x2C_TABLE
     COND_LT<FMT_VER::V_172, uint32_t> m_Unknown4;
 
     uint32_t m_Ptr1;
-    uint32_t m_Ptr2;
+    /// Pointer to first 0x03 FIELD object or null
+    uint32_t m_FieldPtr;
     uint32_t m_Ptr3;
 
     uint32_t m_Flags;
@@ -2406,7 +2421,8 @@ struct BLK_0x33_VIA
 
     uint32_t m_Connection;
     uint32_t m_Padstack;
-    uint32_t m_UnknownPtr5;
+    /// Pointer to first 0x03 FIELD object or null
+    uint32_t m_FieldPtr;
     uint32_t m_UnknownPtr6;
 
     uint32_t m_Unknown4;
@@ -2433,7 +2449,8 @@ struct BLK_0x34_KEEPOUT
 
     uint32_t m_Flags;
     uint32_t m_FirstSegmentPtr;
-    uint32_t m_Ptr3;
+    /// Pointer to first 0x03 FIELD object or null
+    uint32_t m_FieldPtr;
     uint32_t m_Unknown2;
 };
 
