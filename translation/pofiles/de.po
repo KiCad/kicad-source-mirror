@@ -42,7 +42,7 @@ msgstr ""
 "Project-Id-Version: KiCad i18n Deutsch\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-12-04 17:05+0000\n"
+"PO-Revision-Date: 2026-12-06 09:40+0000\n"
 "Last-Translator: \"Pferd O.\" <pferdob@users.noreply.hosted.weblate.org>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/kicad/master-"
 "source/de/>\n"
@@ -51,7 +51,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.12.1.dev0\n"
+"X-Generator: Weblate 2026.12.2.dev0\n"
 "X-Poedit-Basepath: ../../../../../../mnt/kicad\n"
 "X-Poedit-KeywordsList: _;_HKI\n"
 "X-Poedit-SourceCharset: UTF-8\n"
@@ -25021,12 +25021,12 @@ msgid "Rename Class"
 msgstr "Klasse umbenennen"
 
 #: eeschema/dialogs/panel_setup_net_chains.cpp:717
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "Delete net chain class '%s'?  Chains assigned to it will become unclassified."
 msgstr ""
-"Netzkettenklasse \"%s\" löschen?  Die ihr zugeordneten Ketten werden als "
-"nicht klassifiziert eingestuft."
+"Netzkettenklasse \"%s\" löschen?  Die ihr zugewiesenen Ketten sind danach "
+"nicht mehr klassifiziert."
 
 #: eeschema/dialogs/panel_setup_net_chains.cpp:720
 msgid "Delete Class"
@@ -25085,10 +25085,8 @@ msgstr ""
 "verwendet)"
 
 #: eeschema/dialogs/panel_setup_net_chains_base.cpp:191
-#, fuzzy
 msgid "Delete the selected class (chains revert to no class)"
-msgstr ""
-"Die ausgewählte Klasse löschen (Ketten fallen auf \"keine Klasse\" zurück)"
+msgstr "Die ausgewählte Klasse löschen (Ketten sind danach wieder ohne Klasse)"
 
 #: eeschema/dialogs/panel_setup_pinmap.cpp:218
 msgid "No error or warning"
@@ -25111,9 +25109,8 @@ msgid "Check for extra fields"
 msgstr "Auf zusätzliche Felder prüfen"
 
 #: eeschema/dialogs/panel_setup_symbol_parity_base.cpp:39
-#, fuzzy
 msgid "Compare non-reference field text"
-msgstr "Nicht referenzierten Feldtext vergleichen"
+msgstr "Text der Nicht-Referenz-Felder vergleichen"
 
 #: eeschema/dialogs/panel_setup_symbol_parity_base.cpp:42
 msgid "Compare field visibilities"
@@ -25128,19 +25125,16 @@ msgid "Compare field positions"
 msgstr "Feld-Positionen vergleichen"
 
 #: eeschema/dialogs/panel_setup_symbol_parity_base.cpp:69
-#, fuzzy
 msgid "Compare pin name/number visibilities"
-msgstr "Pinnamen-/Nummern-Sichtbarkeiten vergleichen"
+msgstr "Pinnamen/-nummern-Sichtbarkeiten vergleichen"
 
 #: eeschema/dialogs/panel_setup_symbol_parity_base.cpp:72
-#, fuzzy
 msgid "Compare alternate pin functions"
 msgstr "Alternative Pinfunktionen vergleichen"
 
 #: eeschema/dialogs/panel_setup_symbol_parity_base.cpp:94
-#, fuzzy
 msgid "Compare exclude from board flags"
-msgstr "\"Von Platine ausschließen\"-Attribute vergleichen"
+msgstr "\"Von Platine ausschließen\"-Kennzeichnungen vergleichen"
 
 #: eeschema/dialogs/panel_setup_symbol_parity_base.cpp:98
 msgid "Compare do not populate flags"
@@ -25151,9 +25145,8 @@ msgid "Compare exlucde from bill of materials flags"
 msgstr "\"Von Stückliste ausschließen\"-Attribute vergleichen"
 
 #: eeschema/dialogs/panel_setup_symbol_parity_base.cpp:104
-#, fuzzy
 msgid "Compare exclude from position file flags"
-msgstr "\"Von Positionsdateien ausschließen\"-Attribute vergleichen"
+msgstr "\"Von Positionsdateien ausschließen\"-Kennzeichnungen vergleichen"
 
 #: eeschema/dialogs/panel_simulator_preferences.cpp:41
 #: eeschema/dialogs/panel_simulator_preferences.cpp:62
@@ -25283,9 +25276,8 @@ msgid "folder with .kicad_sym files"
 msgstr "Ordner mit .kicad_sym-Dateien"
 
 #: eeschema/dialogs/panel_sym_lib_table.cpp:444
-#, fuzzy
 msgid "New Database Library..."
-msgstr "Neue Bibliothek ..."
+msgstr "Neue Datenbankbibliothek ..."
 
 #: eeschema/dialogs/panel_sym_lib_table.cpp:495
 #: pcbnew/dialogs/panel_fp_lib_table.cpp:466
@@ -25293,11 +25285,13 @@ msgid "Table (nested library table)"
 msgstr "Tabelle (verschachtelte Bibliothekstabelle)"
 
 #: eeschema/dialogs/panel_sym_lib_table.cpp:708
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "An item nicknamed '%s' already exists; the new library was added with a "
 "blank nickname."
-msgstr "Eine Element mit Aliasname \"%s\" existiert bereits."
+msgstr ""
+"Ein Element mit Aliasname \"%s\" existiert bereits; die neue Bibliothek "
+"wurde mit leerem Aliasnamen hinzugefügt."
 
 #: eeschema/dialogs/panel_sym_lib_table.cpp:753
 #: pcbnew/dialogs/panel_fp_lib_table.cpp:804
@@ -25357,9 +25351,8 @@ msgid "Reset Libraries"
 msgstr "Bibliotheken zurücksetzen"
 
 #: eeschema/dialogs/panel_symbol_pin_map.cpp:77
-#, fuzzy
 msgid "Rename Map..."
-msgstr "Datei umbenennen ..."
+msgstr "Zuordnung umbenennen ..."
 
 #: eeschema/dialogs/panel_symbol_pin_map.cpp:79
 #, c-format
@@ -25371,30 +25364,26 @@ msgid "Copy From..."
 msgstr "Kopieren von ..."
 
 #: eeschema/dialogs/panel_symbol_pin_map.cpp:479
-#, fuzzy
 msgid "Map name:"
-msgstr "Bereichsname:"
+msgstr "Zuordnungsname:"
 
 #: eeschema/dialogs/panel_symbol_pin_map.cpp:479
 #: eeschema/dialogs/panel_symbol_pin_map.cpp:491
-#, fuzzy
 msgid "Rename Map"
-msgstr "Umbenennen"
+msgstr "Zuordnung umbenennen"
 
 #: eeschema/dialogs/panel_symbol_pin_map.cpp:491
-#, fuzzy, c-format
+#, c-format
 msgid "A pin map named '%s' already exists."
-msgstr "Eine Netzkette namens \"%s\" existiert bereits."
+msgstr "Eine Pinzuordnung namens \"%s\" existiert bereits."
 
 #: eeschema/dialogs/panel_symbol_pin_map.cpp:538
 msgid "Invalid footprint identifier."
 msgstr "Ungültige Footprint-ID."
 
 #: eeschema/dialogs/panel_symbol_pin_map.cpp:547
-#, fuzzy
 msgid "That footprint is already assigned to another pin map."
-msgstr ""
-"Diese Position wird bereits von einem anderen Pin in Einheit %d benutzt."
+msgstr "Dieser Footprint ist bereits einer anderen Pinzuordnung zugewiesen."
 
 #: eeschema/dialogs/panel_symbol_pin_map.cpp:705
 msgid "Click a pin map column to choose which map to remove."
@@ -25403,9 +25392,8 @@ msgstr ""
 "werden soll."
 
 #: eeschema/dialogs/panel_symbol_pin_map.cpp:705
-#, fuzzy
 msgid "Remove Pin Map"
-msgstr "Signal entfernen"
+msgstr "Pinzuordnung entfernen"
 
 #: eeschema/dialogs/panel_symbol_pin_map.cpp:727
 #, c-format
@@ -25413,14 +25401,12 @@ msgid "Remove pin map '%s' and its footprint association?"
 msgstr "Pinzuordnung \"%s\" und zugehörige Footprintzuordnung entfernen?"
 
 #: eeschema/dialogs/panel_symbol_pin_map_base.cpp:52
-#, fuzzy
 msgid "Add pin map"
-msgstr "Pin hinzufügen"
+msgstr "Pinzuordnung hinzufügen"
 
 #: eeschema/dialogs/panel_symbol_pin_map_base.cpp:57
-#, fuzzy
 msgid "Remove pin map"
-msgstr "Signal entfernen"
+msgstr "Pinzuordnung entfernen"
 
 #: eeschema/dialogs/panel_template_fieldnames.cpp:42
 msgid "Project Field Name Templates"
@@ -25454,10 +25440,9 @@ msgid "Keep White Space"
 msgstr "Leerzeichen beibehalten"
 
 #: eeschema/dialogs/panel_template_fieldnames.cpp:245
-#, fuzzy, c-format
+#, c-format
 msgid "Field name template '%s' already exists as a mandatory field."
-msgstr ""
-"Feldnamenvorlage \"%s\" ist bereits als obligatorisches Feld vorhanden."
+msgstr "Feldnamenvorlage \"%s\" ist bereits als Pflichtfeld vorhanden."
 
 #: eeschema/dialogs/panel_template_fieldnames.cpp:257
 #, c-format
@@ -25466,9 +25451,8 @@ msgstr "Feldnamenvorlage \"%s\" ist bereits vorhanden."
 
 #: eeschema/downgrade/sch_downgrade.cpp:1386
 #: pcbnew/downgrade/board_downgrade.cpp:2857
-#, fuzzy
 msgid "Post-target text variables"
-msgstr "Verfügbare Textvariablen:"
+msgstr "Nach der Zielversion eingeführte Textvariablen"
 
 #: eeschema/downgrade/sch_downgrade.cpp:1387
 msgid ""
@@ -25479,9 +25463,8 @@ msgstr ""
 "entfernt. Aufgelöste literale Werte bleiben erhalten."
 
 #: eeschema/downgrade/sch_downgrade.cpp:1394
-#, fuzzy
 msgid "Unresolved post-target text variables"
-msgstr "Nicht-aufgelöste Textvariable"
+msgstr "Nicht-aufgelöste, nach der Zielversion eingeführte Textvariablen"
 
 #: eeschema/downgrade/sch_downgrade.cpp:1395
 msgid ""
@@ -25517,19 +25500,16 @@ msgstr ""
 "überlaufen."
 
 #: eeschema/downgrade/sch_downgrade.cpp:2061
-#, fuzzy
 msgid "Custom user properties"
-msgstr "Anwenderdefinierte Eigenschaften"
+msgstr "Benutzerdefinierte Eigenschaften"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2062
-#, fuzzy
 msgid "Custom user-property metadata is removed."
-msgstr "Metadaten des Remote-Anbieters sind nicht geladen."
+msgstr "Metadaten benutzerdefinierter Eigenschaften werden entfernt."
 
 #: eeschema/downgrade/sch_downgrade.cpp:2064
-#, fuzzy
 msgid "Alternate variant symbols"
-msgstr "Abgeleitetes Symbol erstellen"
+msgstr "Alternative Variantensymbole"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2065
 msgid ""
@@ -25540,9 +25520,8 @@ msgstr ""
 "entfernt. Das Basissymbol bleibt unverändert."
 
 #: eeschema/downgrade/sch_downgrade.cpp:2070
-#, fuzzy
 msgid "Selected custom body styles"
-msgstr "Benutzerdefinierte Symbolformen:"
+msgstr "Ausgewählte benutzerdefinierte Symbolformen"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2071
 msgid ""
@@ -25560,9 +25539,8 @@ msgstr ""
 "einschließlich ihrer Pins weggelassen. Verbindungen können sich ändern."
 
 #: eeschema/downgrade/sch_downgrade.cpp:2079
-#, fuzzy
 msgid "Unresolved custom body styles"
-msgstr "Benutzerdefinierte Symbolformen:"
+msgstr "Nicht aufgelöste benutzerdefinierte Symbolformen"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2080
 msgid "The selected drawing cannot be preserved without its library symbol."
@@ -25579,9 +25557,8 @@ msgid "Locked items"
 msgstr "Gesperrte Elemente"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2083
-#, fuzzy
 msgid "The lock is not kept."
-msgstr "Die Netzlistendatei existiert nicht."
+msgstr "Die Sperre bleibt nicht erhalten."
 
 #: eeschema/downgrade/sch_downgrade.cpp:2090
 msgid "Lock metadata is removed; the supported items are kept."
@@ -25589,9 +25566,8 @@ msgstr ""
 "Sperrmetadaten werden entfernt; die unterstützten Elemente bleiben erhalten."
 
 #: eeschema/downgrade/sch_downgrade.cpp:2091
-#, fuzzy
 msgid "Line endings"
-msgstr "Leiterlänge"
+msgstr "Linienenden"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2092
 msgid "Solid line bodies and endings are approximated by filled polygons."
@@ -25608,17 +25584,15 @@ msgstr ""
 
 #: eeschema/downgrade/sch_downgrade.cpp:2096
 #: pcbnew/downgrade/board_downgrade.cpp:2676
-#, fuzzy
 msgid "Ellipse graphics"
-msgstr "Entsperrte Grafiken"
+msgstr "Ellipsengrafiken"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2097
 #: eeschema/downgrade/sch_downgrade.cpp:2127
 #: pcbnew/downgrade/board_downgrade.cpp:2677
 #: pcbnew/downgrade/board_downgrade.cpp:2796
-#, fuzzy
 msgid "Approximated by a polygon."
-msgstr "Näherung:"
+msgstr "Durch ein Polygon angenähert."
 
 #: eeschema/downgrade/sch_downgrade.cpp:2099
 #: pcbnew/downgrade/board_downgrade.cpp:2679
@@ -25627,9 +25601,8 @@ msgstr "Ellipsengrafiken werden weggelassen statt angenähert."
 
 #: eeschema/downgrade/sch_downgrade.cpp:2100
 #: pcbnew/downgrade/board_downgrade.cpp:2737
-#, fuzzy
 msgid "Hatched shape fills"
-msgstr "Schraffierte Füllung"
+msgstr "Schraffierte Formfüllungen"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2101
 #: pcbnew/downgrade/board_downgrade.cpp:2738
@@ -25643,9 +25616,8 @@ msgstr ""
 "erhalten."
 
 #: eeschema/downgrade/sch_downgrade.cpp:2105
-#, fuzzy
 msgid "Pin-to-pad maps"
-msgstr "Pad-Formen bearbeiten"
+msgstr "Pin-zu-Pad-Zuordnungen"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2106
 msgid "No equivalent in the target. The map is removed."
@@ -25669,19 +25641,16 @@ msgstr ""
 "erhalten."
 
 #: eeschema/downgrade/sch_downgrade.cpp:2117
-#, fuzzy
 msgid "Jumper pin groups"
 msgstr "Jumperpingruppen"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2118
-#, fuzzy
 msgid "Jumper pin groupings are removed."
-msgstr "Jumperpingruppen"
+msgstr "Jumperpingruppen werden entfernt."
 
 #: eeschema/downgrade/sch_downgrade.cpp:2120
-#, fuzzy
 msgid "Named body styles"
-msgstr "Alle Symbolformen"
+msgstr "Benannte Darstellungsformen"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2121
 msgid ""
@@ -25692,32 +25661,26 @@ msgstr ""
 "den De-Morgan-Stil auswählen."
 
 #: eeschema/downgrade/sch_downgrade.cpp:2123
-#, fuzzy
 msgid "Position file exclusions"
-msgstr "Ausschlüsse löschen"
+msgstr "Ausschlüsse aus Positionsdateien"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2124
-#, fuzzy
 msgid "The target cannot exclude schematic symbols from position files."
 msgstr ""
-"Speichert die Footprintzuordnungen in den Footprintfeldern der "
-"Schaltplansymbole"
+"Das Ziel kann Schaltplansymbole nicht von Positionsdateien ausschließen."
 
 #: eeschema/downgrade/sch_downgrade.cpp:2126
 #: pcbnew/downgrade/board_downgrade.cpp:2795
-#, fuzzy
 msgid "Rounded rectangles"
-msgstr "Abgerundetes Rechteck"
+msgstr "Abgerundete Rechtecke"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2130
-#, fuzzy
 msgid "Rounded rectangles are omitted instead of approximated."
-msgstr "Abgerundetes Rechteck hat nicht existierenden ownerindex %d."
+msgstr "Abgerundete Rechtecke werden weggelassen statt angenähert."
 
 #: eeschema/downgrade/sch_downgrade.cpp:2131
-#, fuzzy
 msgid "Local power symbols"
-msgstr "Lokales Spannungssymbol"
+msgstr "Lokale Spannungssymbole"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2132
 msgid "The target would treat it as global power and merge nets across sheets."
@@ -25726,18 +25689,16 @@ msgstr ""
 "Schaltplanblätter hinweg zusammenführen."
 
 #: eeschema/downgrade/sch_downgrade.cpp:2134
-#, fuzzy
 msgid "Rule area flags"
-msgstr "Regelbereiche"
+msgstr "Kennzeichnungen an Regelbereichen"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2135
 msgid "DNP and exclusion flags on rule areas are removed."
 msgstr "DNP- und Ausschlusskennzeichnungen an Regelbereichen werden entfernt."
 
 #: eeschema/downgrade/sch_downgrade.cpp:2137
-#, fuzzy
 msgid "Escaped stacked pin numbers"
-msgstr "Leere Pin-Nummer"
+msgstr "Maskierte gestapelte Pinnummern"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2138
 msgid "The target misreads the escaping and would rename the pins."
@@ -25745,9 +25706,8 @@ msgstr ""
 "Das Ziel interpretiert die Maskierung falsch und würde die Pins umbenennen."
 
 #: eeschema/downgrade/sch_downgrade.cpp:2140
-#, fuzzy
 msgid "Stacked pin numbers"
-msgstr "Pinnummern anzeigen"
+msgstr "Gestapelte Pinnummern"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2141
 msgid ""
@@ -25759,21 +25719,18 @@ msgstr ""
 
 #: eeschema/downgrade/sch_downgrade.cpp:2143
 #: pcbnew/downgrade/board_downgrade.cpp:2667
-#, fuzzy
 msgid "Rotated reference images"
-msgstr "Referenzbilder"
+msgstr "Gedrehte Referenzbilder"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2144
 #: pcbnew/downgrade/board_downgrade.cpp:2668
-#, fuzzy
 msgid "The target cannot store an image rotation."
-msgstr "Der Zielbereich enthält keine übereinstimmenden Footprints."
+msgstr "Das Ziel kann keine Drehung von Bildern speichern."
 
 #: eeschema/downgrade/sch_downgrade.cpp:2146
 #: pcbnew/downgrade/board_downgrade.cpp:2670
-#, fuzzy
 msgid "Reference image opacity"
-msgstr "Referenzbild"
+msgstr "Referenzbild-Deckkraft"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2147
 #: pcbnew/downgrade/board_downgrade.cpp:2671
@@ -25798,9 +25755,8 @@ msgstr ""
 "Näherungen bleibt der unterstützte Hauptteil erhalten."
 
 #: eeschema/downgrade/sch_downgrade.cpp:2232
-#, fuzzy
 msgid "Multiple top-level sheets"
-msgstr "Top-Level Schaltplanblatt löschen"
+msgstr "Mehrere Top-Level Schaltplanblätter"
 
 #: eeschema/downgrade/sch_downgrade.cpp:2233
 msgid "The target can only open a single root sheet."
@@ -25873,7 +25829,7 @@ msgid "Failed to save drawing sheet '%s': %s"
 msgstr "Fehler beim Speichern des Zeichnungsblattes \"%s\": %s"
 
 #: eeschema/eeschema_helpers.cpp:163
-#, fuzzy, c-format
+#, c-format
 msgid "Schematic '%s' has a malformed root sheet instance path."
 msgstr ""
 "Schaltplan \"%s\" hat einen fehlerhaften Instanzpfad zum "
@@ -26192,12 +26148,11 @@ msgid "The schematic output path is not accessible.\n"
 msgstr "Auf den Schaltplanausgabepfad kann nicht zugegriffen werden.\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:2107
-#, fuzzy
 msgid ""
 "The copied library folder overlaps a schematic or project output path. "
 "Choose a different library folder.\n"
 msgstr ""
-"Der kopierte Bibliotheksordner überschneidet sich mit einem Schaltplan oder "
+"Der kopierte Bibliotheksordner überschneidet sich mit einem Schaltplan- oder "
 "Projektausgabepfad. Wählen Sie einen anderen Bibliotheksordner.\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:2180
@@ -26246,9 +26201,8 @@ msgid "Could not replace '%s'.\n"
 msgstr "Konnte \"%s\" nicht ersetzen.\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:2343
-#, fuzzy
 msgid "Saved downgraded schematic\n"
-msgstr "Konnte Schaltplan nicht laden\n"
+msgstr "Schaltplan im älteren Format gespeichert\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:2360 pcbnew/pcbnew_jobs_handler.cpp:3788
 #, c-format
@@ -26331,7 +26285,6 @@ msgid "Failed to load one or more input schematics\n"
 msgstr "Laden eines oder mehrerer Eingabe-Schaltpläne ist gescheitert\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:3233
-#, fuzzy
 msgid "sch merge requires each input to have a single top-level sheet\n"
 msgstr ""
 "sch-Zusammenführungen erfordern, dass jeder Eingabe-Schaltplan ein einziges "
@@ -26346,9 +26299,8 @@ msgstr ""
 "keine Dialoge öffnen.\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:3368
-#, fuzzy
 msgid "Merge applier failed to produce a schematic\n"
-msgstr "Zusammenführungsanwendung scheiterte bei der Schaltplanerstellung\n"
+msgstr "Anwendung der Zusammenführung konnte keinen Schaltplan erzeugen\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:3377
 msgid ""
@@ -26360,10 +26312,10 @@ msgstr ""
 "werden können\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:3419
-#, fuzzy, c-format
+#, c-format
 msgid "Cannot flatten sub-sheets with duplicate basename '%s'\n"
 msgstr ""
-"Unter-Schaltplanblätter mit doppelten Basisnamen \"%s\" können nicht "
+"Unter-Schaltplanblätter mit doppeltem Basisnamen \"%s\" können nicht "
 "verflacht werden\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:3476
@@ -26393,11 +26345,11 @@ msgid "Failed to save merged symbol library: %s\n"
 msgstr "Konnte zusammengeführte Symbolbibliothek nicht speichern: %s\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:3666
-#, fuzzy, c-format
+#, c-format
 msgid "Symbol library merge completed with %zu unresolved conflict(s) in %s\n"
 msgstr ""
-"Zusammenführung der Symbolbibliothek mit %zu nicht aufgelösten Konflikt(en) "
-"in %s abgeschlossen\n"
+"Zusammenführung der Symbolbibliothek mit %zu ungelösten Konflikt(en) in %s "
+"abgeschlossen\n"
 
 #: eeschema/eeschema_settings.cpp:69 eeschema/tools/sch_actions.cpp:1286
 msgid "Net Navigator"
@@ -26696,9 +26648,8 @@ msgid "Checking field names..."
 msgstr "Prüfe Feldnamen ..."
 
 #: eeschema/erc/erc.cpp:3545
-#, fuzzy
 msgid "Checking for empty power symbol values..."
-msgstr "Prüfe auf leere Bezeichnernamen ..."
+msgstr "Prüfe auf leere Spannungssymbolwerte ..."
 
 #: eeschema/erc/erc.cpp:3553
 msgid "Checking for empty label names..."
@@ -26888,9 +26839,8 @@ msgid "Label has an empty name"
 msgstr "Bezeichner hat keinen Namen"
 
 #: eeschema/erc/erc_item.cpp:181
-#, fuzzy
 msgid "Power symbol has an empty value"
-msgstr "Bezeichner hat keinen Namen"
+msgstr "Spannungssymbol hat keinen Wert"
 
 #: eeschema/erc/erc_item.cpp:185
 msgid "Pin map references a pad that does not exist on the footprint"
@@ -27288,9 +27238,9 @@ msgid "Error loading symbol %s from library '%s'."
 msgstr "Fehler beim Laden von Symbol %s aus Bibliothek \"%s\"."
 
 #: eeschema/import_local_symbol_libs.cpp:91
-#, fuzzy, c-format
+#, c-format
 msgid "Error copying symbol library '%s'."
-msgstr "Fehler beim Laden der Symbolbibliothek \"%s\"."
+msgstr "Fehler beim Kopieren der Symbolbibliothek \"%s\"."
 
 #: eeschema/import_net_map.cpp:65
 #, c-format
@@ -27374,24 +27324,24 @@ msgid "Field '%s' fonts differ."
 msgstr "Schriftart des Feldes \"%s\" weicht ab."
 
 #: eeschema/lib_symbol.cpp:2823
-#, fuzzy, c-format
+#, c-format
 msgid "Field '%s' text sizes differ."
-msgstr "Textgrößen des Feldes \"%s\" weichen ab."
+msgstr "Textgröße des Feldes \"%s\" weicht ab."
 
 #: eeschema/lib_symbol.cpp:2832
-#, fuzzy, c-format
+#, c-format
 msgid "Field '%s' text styles differ."
-msgstr "Textstile des Feldes \"%s\" weichen ab."
+msgstr "Textstil des Feldes \"%s\" weicht ab."
 
 #: eeschema/lib_symbol.cpp:2844
-#, fuzzy, c-format
+#, c-format
 msgid "Field '%s' visibility flags differ."
-msgstr "Sichtbarkeitsmarkierungen des Feldes \"%s\" weichen ab."
+msgstr "Sichtbarkeitskennzeichnung des Feldes \"%s\" weicht ab."
 
 #: eeschema/lib_symbol.cpp:2853
-#, fuzzy, c-format
+#, c-format
 msgid "Field '%s' name shown flags differ."
-msgstr "Namensanzeigemarkierungen des Feldes \"%s\" weichen ab."
+msgstr "Kennzeichnung „Name anzeigen“ des Feldes \"%s\" weicht ab."
 
 #: eeschema/lib_symbol.cpp:2863
 #, c-format
@@ -27399,9 +27349,9 @@ msgid "Field '%s' privacy flags differ."
 msgstr "Sichtbarkeit des Feldes \"%s\" weicht ab."
 
 #: eeschema/lib_symbol.cpp:2878
-#, fuzzy, c-format
+#, c-format
 msgid "Field '%s' positions differ."
-msgstr "Positionen des Feldes \"%s\" weichen ab."
+msgstr "Position des Feldes \"%s\" weicht ab."
 
 #: eeschema/lib_symbol.cpp:2901
 #, c-format
@@ -27417,14 +27367,12 @@ msgid "Footprint filters differ."
 msgstr "Footprint-Filter weichen ab."
 
 #: eeschema/lib_symbol.cpp:2935
-#, fuzzy
 msgid "Pin map count differs."
-msgstr "Pinanzahl weicht ab."
+msgstr "Anzahl der Pinzuordnungen weicht ab."
 
 #: eeschema/lib_symbol.cpp:2943
-#, fuzzy
 msgid "Pin maps differ."
-msgstr "%s weicht ab."
+msgstr "Pinzuordnungen weichen ab."
 
 #: eeschema/lib_symbol.cpp:2952
 msgid "Associated footprint count differs."
@@ -28431,18 +28379,16 @@ msgid "'%s' is a reserved variant name."
 msgstr "\"%s\" ist ein reservierter Variantenname."
 
 #: eeschema/sch_edit_frame.cpp:3480
-#, fuzzy
 msgid "No variants to rename."
-msgstr "Keine Designvarianten zum Bearbeiten vorhanden."
+msgstr "Keine Varianten zum Umbenennen vorhanden."
 
 #: eeschema/sch_edit_frame.cpp:3484
 msgid "Select variant to rename:"
 msgstr "Umzubenennende Variante wählen:"
 
 #: eeschema/sch_edit_frame.cpp:3553
-#, fuzzy
 msgid "No variants to copy."
-msgstr "Keine Designvarianten zum Bearbeiten vorhanden."
+msgstr "Keine Varianten zum Kopieren vorhanden."
 
 #: eeschema/sch_edit_frame.cpp:3557
 msgid "Select variant to copy:"
@@ -28744,25 +28690,24 @@ msgstr ""
 "definierten. Das Teil wurde nicht geladen."
 
 #: eeschema/sch_io/cadstar/cadstar_sch_archive_loader.cpp:388
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "The CADSTAR design contains variants are not currently supported.  Only the "
 "master variant ('%s') was loaded."
 msgstr ""
-"Das CADSTAR-Design enthält Varianten, die kein KiCad-Äquivalent haben. Es "
-"wurde nur die Master-Variante (\"%s\") geladen."
+"Das CADSTAR-Design enthält Varianten, die derzeit nicht unterstützt werden. "
+"Es wurde nur die Hauptvariante (\"%s\") geladen."
 
 #: eeschema/sch_io/cadstar/cadstar_sch_archive_loader.cpp:397
-#, fuzzy
 msgid ""
 "The CADSTAR design contains grouped items which are not currently "
 "supported.  Any grouped items have been ungrouped."
 msgstr ""
-"Das CADSTAR-Design enthält gruppierte Elemente, die kein KiCad-Äquivalent "
-"haben. Alle gruppierten Elemente wurden nicht gruppiert."
+"Das CADSTAR-Design enthält gruppierte Elemente, die derzeit nicht "
+"unterstützt werden. Die Gruppierung aller gruppierten Elemente wurde "
+"aufgehoben."
 
 #: eeschema/sch_io/cadstar/cadstar_sch_archive_loader.cpp:405
-#, fuzzy
 msgid ""
 "The CADSTAR design contains re-use blocks which are not curretly supported.  "
 "The re-use block information has been discarded during the import."
