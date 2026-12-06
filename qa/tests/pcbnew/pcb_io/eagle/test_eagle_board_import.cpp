@@ -35,7 +35,12 @@
 #include <pcb_text.h>
 #include <pcb_track.h>
 
+#include <filesystem>
+#include <fstream>
 #include <map>
+#include <set>
+#include <sstream>
+#include <tuple>
 #include <vector>
 #include <wx/filename.h>
 
@@ -331,6 +336,102 @@ BOOST_AUTO_TEST_CASE( UserLayerMapping )
                                          + " but got " + std::to_string( it->second ) );
         }
     }
+}
+
+
+/**
+ * Verify that Auto-Match Layers maps Eagle copper layers by layer number rather than by the order
+ * of the <layer> elements in the file.
+ *
+ * Regression test for https://gitlab.com/kicad/code/kicad/-/issues/25768
+ *
+ * The board is loaded once as shipped and once with the Bottom layer definition moved ahead of
+ * Top.  Every track must land on the same KiCad copper layer in both loads.
+ */
+BOOST_AUTO_TEST_CASE( CopperLayerOrderIndependent )
+{
+    std::string dataPath = KI_TEST::GetPcbnewTestDataDir()
+                           + "plugins/eagle/test_eagle_23016/test_eagle.brd";
+
+    std::ifstream in( dataPath );
+    BOOST_REQUIRE_MESSAGE( in, "Test board file not found: " + dataPath );
+
+    std::stringstream buffer;
+    buffer << in.rdbuf();
+    std::string content = buffer.str();
+
+    const std::string topDef = "<layer number=\"1\" name=\"Top\" color=\"4\" fill=\"1\" visible=\"no\" "
+                               "active=\"yes\"/>\n";
+    const std::string botDef = "<layer number=\"16\" name=\"Bottom\" color=\"1\" fill=\"1\" visible=\"yes\" "
+                               "active=\"yes\"/>\n";
+
+    size_t pos = content.find( topDef + botDef );
+    BOOST_REQUIRE( pos != std::string::npos );
+    content.replace( pos, topDef.size() + botDef.size(), botDef + topDef );
+
+    std::filesystem::path shuffledPath = std::filesystem::temp_directory_path() / "eagle_issue25768_shuffled.brd";
+
+    {
+        std::ofstream out( shuffledPath, std::ios::binary );
+        out << content;
+    }
+
+    // Mirrors DIALOG_MAP_LAYERS::AutoMatchLayers
+    auto autoMatch =
+            []( const std::vector<INPUT_LAYER_DESC>& aDescs )
+            {
+                std::map<wxString, PCB_LAYER_ID> map;
+
+                for( const INPUT_LAYER_DESC& desc : aDescs )
+                    map.emplace( desc.Name, desc.AutoMapLayer );
+
+                return map;
+            };
+
+    // Endpoints and layer of every trace, kept as plain ints since VECTOR2I orders by length
+    using TRACE = std::tuple<int, int, int, int, int>;
+
+    auto loadTraces =
+            [&]( const std::string& aPath )
+            {
+                PCB_IO_EAGLE eaglePlugin;
+                eaglePlugin.RegisterCallback( autoMatch );
+
+                std::unique_ptr<BOARD> board = eaglePlugin.LoadBoard( aPath );
+                BOOST_REQUIRE( board );
+
+                std::multiset<TRACE> traces;
+
+                for( PCB_TRACK* track : board->Tracks() )
+                {
+                    if( track->Type() != PCB_TRACE_T )
+                        continue;
+
+                    traces.emplace( track->GetStart().x, track->GetStart().y, track->GetEnd().x,
+                                    track->GetEnd().y, track->GetLayer() );
+                }
+
+                return traces;
+            };
+
+    std::multiset<TRACE> expected = loadTraces( dataPath );
+    std::multiset<TRACE> shuffled = loadTraces( shuffledPath.string() );
+
+    std::filesystem::remove( shuffledPath );
+
+    auto countOn =
+            [&]( PCB_LAYER_ID aLayer )
+            {
+                return std::count_if( expected.begin(), expected.end(),
+                                      [&]( const TRACE& t )
+                                      {
+                                          return std::get<4>( t ) == aLayer;
+                                      } );
+            };
+
+    BOOST_REQUIRE_GT( countOn( F_Cu ), 0 );
+    BOOST_REQUIRE_GT( countOn( B_Cu ), 0 );
+    BOOST_CHECK( shuffled == expected );
 }
 
 
