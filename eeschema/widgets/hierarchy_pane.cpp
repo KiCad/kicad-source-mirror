@@ -19,6 +19,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+#include <optional>
+
+#include <wx/object.h>
+#include <wx/generic/textdlgg.h>
+#include <wx/menu.h>
+#include <wx/wupdlock.h>
+#include <wx/msgdlg.h>
+
 #include <sch_render_settings.h>
 #include <bitmaps.h>
 #include <sch_edit_frame.h>
@@ -30,13 +38,10 @@
 #include <tool/tool_manager.h>
 #include <tools/sch_actions.h>
 #include <hierarchy_pane.h>
+#include <dialogs/dialog_sheet_name_entry.h>
 #include <project/project_local_settings.h>
 #include <kiface_base.h>
-#include <wx/object.h>
-#include <wx/generic/textdlgg.h>
-#include <wx/menu.h>
-#include <wx/wupdlock.h>
-#include <wx/msgdlg.h>
+
 
 /**
  * Store an SCH_SHEET_PATH of each sheet in hierarchy.
@@ -495,6 +500,34 @@ void HIERARCHY_PANE::resyncAfterTopLevelSheetChange( const SCH_SHEET_PATH& aPrev
 }
 
 
+/**
+ * A sheet name and the file name that backs it.
+ */
+struct NEW_SHEET
+{
+    wxString m_Name;
+    wxString m_Filename;
+};
+
+
+/**
+ * Prompt the user for a new top-level sheet name and file name, reporting problems as they
+ * type.
+ *
+ * @return the accepted name and file, or std::nullopt if the user cancels.
+ */
+static std::optional<NEW_SHEET> getSafeNameForNewSheet( SCH_EDIT_FRAME& aFrame, const wxString& aProjectPath )
+{
+    DIALOG_SHEET_NAME_ENTRY dlg( &aFrame, _( "New Top-Level Sheet" ), aFrame.Schematic(), aProjectPath,
+                                 _( "Untitled" ) );
+
+    if( dlg.ShowModal() != wxID_OK )
+        return std::nullopt;
+
+    return NEW_SHEET{ dlg.GetSheetName(), dlg.GetSheetFileName() };
+}
+
+
 void HIERARCHY_PANE::onRightClick( wxTreeItemId aItem )
 {
     wxMenu          ctxMenu;
@@ -543,55 +576,40 @@ void HIERARCHY_PANE::onRightClick( wxTreeItemId aItem )
     {
     case NEW_TOP_LEVEL_SHEET:
     {
-        // Create a new top-level sheet
-        wxTextEntryDialog dlg( m_frame, _( "Enter name for new top-level sheet:" ),
-                                        _( "New Top-Level Sheet" ),
-                                        _( "Untitled" ) );
+        const std::optional<NEW_SHEET> accepted =
+                getSafeNameForNewSheet( *m_frame, m_frame->Prj().GetProjectDirectory() );
 
-        if( dlg.ShowModal() == wxID_OK )
+        if( accepted )
         {
-            wxString newName = dlg.GetValue();
+            SCH_SHEET_PATH previousSheet = m_frame->GetCurrentSheet();
 
-            if( !newName.IsEmpty() )
+            // Create new sheet and screen
+            SCH_SHEET*  newSheet = new SCH_SHEET( &m_frame->Schematic() );
+            SCH_SCREEN* newScreen = new SCH_SCREEN( &m_frame->Schematic() );
+
+            newSheet->SetScreen( newScreen );
+            newSheet->GetField( FIELD_T::SHEET_NAME )->SetText( accepted->m_Name );
+
+            newSheet->SetFileName( accepted->m_Filename );
+            newScreen->SetFileName( accepted->m_Filename );
+
+            // Find the lowest unused page number
+            SCH_SHEET_LIST hierarchy = m_frame->Schematic().Hierarchy();
+            int            nextPage = 1;
+            wxString       pageStr;
+
+            do
             {
-                SCH_SHEET_PATH previousSheet = m_frame->GetCurrentSheet();
+                pageStr = wxString::Format( "%d", nextPage++ );
+            } while( hierarchy.PageNumberExists( pageStr ) );
 
-                // Create new sheet and screen
-                SCH_SHEET* newSheet = new SCH_SHEET( &m_frame->Schematic() );
-                SCH_SCREEN* newScreen = new SCH_SCREEN( &m_frame->Schematic() );
+            m_frame->Schematic().AddTopLevelSheet( newSheet );
 
-                newSheet->SetScreen( newScreen );
-                newSheet->GetField( FIELD_T::SHEET_NAME )->SetText( newName );
+            SCH_SHEET_PATH newSheetPath;
+            newSheetPath.push_back( newSheet );
+            newSheetPath.SetPageNumber( pageStr );
 
-                // Generate a unique filename
-                wxString filename = newName;
-                filename.Replace( " ", "_" );
-                filename = filename.Lower();
-
-                if( !filename.EndsWith( ".kicad_sch" ) )
-                    filename += ".kicad_sch";
-
-                newSheet->SetFileName( filename );
-                newScreen->SetFileName( filename );
-
-                // Find the lowest unused page number
-                SCH_SHEET_LIST hierarchy = m_frame->Schematic().Hierarchy();
-                int            nextPage = 1;
-                wxString       pageStr;
-
-                do
-                {
-                    pageStr = wxString::Format( "%d", nextPage++ );
-                } while( hierarchy.PageNumberExists( pageStr ) );
-
-                m_frame->Schematic().AddTopLevelSheet( newSheet );
-
-                SCH_SHEET_PATH newSheetPath;
-                newSheetPath.push_back( newSheet );
-                newSheetPath.SetPageNumber( pageStr );
-
-                resyncAfterTopLevelSheetChange( previousSheet );
-            }
+            resyncAfterTopLevelSheetChange( previousSheet );
         }
         break;
     }
