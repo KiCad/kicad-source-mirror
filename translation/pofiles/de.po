@@ -42,7 +42,7 @@ msgstr ""
 "Project-Id-Version: KiCad i18n Deutsch\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-12-06 11:32+0000\n"
+"PO-Revision-Date: 2026-12-06 14:58+0000\n"
 "Last-Translator: \"Pferd O.\" <pferdob@users.noreply.hosted.weblate.org>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/kicad/master-"
 "source/de/>\n"
@@ -5478,6 +5478,10 @@ msgid ""
 "be committed or pushed from here. In the Advanced Git window, choose "
 "Branches and double click a branch to go back to it."
 msgstr ""
+"Dieses Projekt zeigt einen alten Stand (Snapshot) statt eines Zweigs an, "
+"daher kann es von hier aus nicht committet oder übertragen (push) werden. Im "
+"Fenster \"Erweitertes Git\" die Seite \"Zweige\" wählen und auf einen Zweig "
+"doppelklicken, um zu ihm zurückzukehren."
 
 #: common/dialogs/git/git_commit_pane.cpp:597
 #: common/dialogs/git/git_commit_pane.cpp:661
@@ -5498,6 +5502,8 @@ msgid ""
 "The tracked branch has changes this project does not. Get Changes brings "
 "them in."
 msgstr ""
+"Der verfolgte Zweig enthält Änderungen, die dieses Projekt nicht hat. "
+"\"Änderungen abrufen\" übernimmt sie."
 
 #: common/dialogs/git/git_commit_pane.cpp:609
 msgid "Committed changes are waiting to be pushed."
@@ -29097,12 +29103,12 @@ msgid "DipTrace import: found %zu components, but the file header declares %d."
 msgstr "DipTrace-Import: %zu Bauteile gefunden, aber der Dateikopf gibt %d an."
 
 #: eeschema/sch_io/diptrace/diptrace_sch_parser.cpp:946
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "DipTrace import: invalid component extra-tail length %u at offset 0x%06zX."
 msgstr ""
-"DipTrace-Import: ungültige, zusätzliche Anhangslänge %u im Bauteil mit "
-"Offset 0x%06zX."
+"DipTrace-Import: ungültige zusätzliche Anhangslänge %u im Bauteil bei Offset "
+"0x%06zX."
 
 #: eeschema/sch_io/diptrace/diptrace_sch_parser.cpp:1093
 #, c-format
@@ -29179,18 +29185,18 @@ msgstr ""
 "Offset 0x%06zX."
 
 #: eeschema/sch_io/diptrace/diptrace_sch_parser.cpp:4210
-#, fuzzy, c-format
+#, c-format
 msgid "DipTrace import: failed to create symbol for %s (%s): %s"
-msgstr "DipTrace-Import: Symbolerstellung ist gescheitert für %s (%s): %s"
+msgstr "DipTrace-Import: Symbol für %s (%s) konnte nicht erstellt werden: %s"
 
 #: eeschema/sch_io/diptrace/diptrace_sch_parser.cpp:4230
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "DipTrace import: loaded %zu components, %zu buses, %zu net-port labels from "
 "version %d file with %d sheets."
 msgstr ""
-"DipTrace-Import: %zu Bauteile, %zu Busse, %zu Netzbezeichner aus Version %d "
-"mit %d Blättern geladen."
+"DipTrace-Import: %zu Bauteile, %zu Busse, %zu Netzport-Bezeichner aus Datei "
+"der Version %d mit %d Schaltplanblättern geladen."
 
 #: eeschema/sch_io/diptrace/sch_io_diptrace.h:54
 msgid "DipTrace schematic files"
@@ -29376,9 +29382,9 @@ msgid "Easy-PC symbol %s has a point outside the design"
 msgstr "Easy-PC-Symbol %s hat einen Punkt außerhalb des Designs"
 
 #: eeschema/sch_io/easypc/easypc_sch_builder.cpp:550
-#, fuzzy, c-format
+#, c-format
 msgid "Component instance %s has no schematic component"
-msgstr "Bitmap-Grafik in Schaltplansymbole oder Bauteil-Footprints umwandeln"
+msgstr "Bauteilinstanz %s hat kein Schaltplansymbol"
 
 #: eeschema/sch_io/easypc/easypc_sch_builder.cpp:648
 #, c-format
@@ -29427,14 +29433,14 @@ msgid "Easy-PC component has no schematic part"
 msgstr "Easy-PC-Bauteil hat kein Schaltplansymbol"
 
 #: eeschema/sch_io/easypc/easypc_sch_items.cpp:643
-#, fuzzy, c-format
+#, c-format
 msgid "Easy-PC component '%s' gate %zu is empty"
-msgstr "Bauteilliste war leer."
+msgstr "Easy-PC-Bauteil \"%s\" Gatter %zu ist leer"
 
 #: eeschema/sch_io/easypc/easypc_sch_items.cpp:651
-#, fuzzy, c-format
+#, c-format
 msgid "Easy-PC component '%s' has %zu gates but %zu gate symbols"
-msgstr "Bauteil %s hat %d Pads, aber das in Frage kommende Bauteil %s hat %d."
+msgstr "Easy-PC-Bauteil \"%s\" hat %zu Gatter, aber %zu Gattersymbole"
 
 #: eeschema/sch_io/easypc/sch_io_easypc.cpp:160
 #, c-format
@@ -29456,20 +29462,23 @@ msgid "Easy-PC component '%s' in '%s' has an empty gate slot"
 msgstr "Easy-PC-Bauteil \"%s\" in \"%s\" hat einen leeren Gatterslot"
 
 #: eeschema/sch_io/easypc/sch_io_easypc.cpp:226
-#, fuzzy, c-format
+#, c-format
 msgid "Component '%s': gate %d symbol library '%s' not found beside '%s'."
-msgstr "Die Symbolbibliothek \"%s\" wurde nicht unter \"%s\" gefunden"
+msgstr ""
+"Bauteil \"%s\": Gatter %d: Symbolbibliothek \"%s\" nicht neben \"%s\" "
+"gefunden."
 
 #: eeschema/sch_io/easypc/sch_io_easypc.cpp:240
-#, fuzzy, c-format
+#, c-format
 msgid "Component '%s': gate %d item '%s' in '%s' is not a symbol."
-msgstr "Footprints \"%s\" und \"%s\" sind mit demselben Symbol verknüpft."
+msgstr "Bauteil \"%s\": Gatter %d: Element \"%s\" in \"%s\" ist kein Symbol."
 
 #: eeschema/sch_io/easypc/sch_io_easypc.cpp:246
-#, fuzzy, c-format
+#, c-format
 msgid "Component '%s': gate %d symbol '%s' could not be loaded from '%s' (%s)."
 msgstr ""
-"Es konnten keine zugehörigen Symbole aus der Bibliothek geladen werden."
+"Bauteil \"%s\": Gatter %d: Symbol \"%s\" konnte nicht aus \"%s\" geladen "
+"werden (%s)."
 
 #: eeschema/sch_io/easypc/sch_io_easypc.cpp:297
 #: pcbnew/pcb_io/easypc/pcb_io_easypc.cpp:142
@@ -29478,29 +29487,29 @@ msgid "Easy-PC library item '%s' in '%s' is not a symbol"
 msgstr "Easy-PC-Bibliothekselement \"%s\" in \"%s\" ist kein Symbol"
 
 #: eeschema/sch_io/easypc/sch_io_easypc.cpp:305
-#, fuzzy, c-format
+#, c-format
 msgid "'%s' is not an Easy-PC symbol or component library"
-msgstr "Datei \"%s\" ist keine gültige Footprint-Bibliothekstabelle."
+msgstr "\"%s\" ist keine Easy-PC-Symbol- oder Bauteilbibliothek"
 
 #: eeschema/sch_io/easypc/sch_io_easypc.cpp:322
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "'%s' is a complete Easy-PC schematic and cannot be loaded as a hierarchical "
 "sheet. Use File > Import > Non-KiCad Schematic... instead."
 msgstr ""
-"\"%s\" enthält einen vollständigen PADS Logic-Schaltplan und kann nicht als "
+"\"%s\" ist ein vollständiger Easy-PC-Schaltplan und kann nicht als "
 "hierarchisches Schaltplanblatt geladen werden. Verwenden Sie stattdessen "
 "Datei -> Importieren -> Nicht-KiCad Schaltplan ..."
 
 #: eeschema/sch_io/easypc/sch_io_easypc.cpp:345
-#, fuzzy, c-format
+#, c-format
 msgid "Project '%s' contains no schematics"
-msgstr "Das Design enthält keinen Schaltplanordner."
+msgstr "Projekt \"%s\" enthält keine Schaltpläne"
 
 #: eeschema/sch_io/easypc/sch_io_easypc.cpp:362
-#, fuzzy, c-format
+#, c-format
 msgid "'%s' is not a schematic design"
-msgstr "\"%s\" ist kein bekanntes Schaltplanformat."
+msgstr "\"%s\" ist kein Schaltplandesign"
 
 #: eeschema/sch_io/easypc/sch_io_easypc.cpp:373
 #, c-format
@@ -29510,9 +29519,8 @@ msgstr ""
 "angehängt werden"
 
 #: eeschema/sch_io/easypc/sch_io_easypc.h:52
-#, fuzzy
 msgid "Easy-PC / DesignSpark schematic and project files"
-msgstr "P-CAD-Schaltplan- und Bibliotheksdateien"
+msgstr "Easy-PC-/DesignSpark-Schaltplan- und Projektdateien"
 
 #: eeschema/sch_io/easypc/sch_io_easypc.h:57
 msgid "Easy-PC / DesignSpark symbol and component libraries"
@@ -29893,9 +29901,8 @@ msgid "Variant symbol override contains invalid character '%c'"
 msgstr "Varianten Symbolüberschreibung enthält ungültiges Zeichen \"%c\""
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.cpp:1394
-#, fuzzy
 msgid "Invalid variant symbol override LIB_ID"
-msgstr "Ungültiger übergeordneter Symbolname"
+msgstr "Ungültige LIB_ID für Varianten-Symbolüberschreibung"
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.cpp:1424
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.cpp:2753
@@ -30094,9 +30101,8 @@ msgstr ""
 "Platzierung eines Bezeichners."
 
 #: eeschema/sch_io/orcad/orcad_converter_sheet.cpp:3009
-#, fuzzy
 msgid "OrCAD native connectivity joins distinct source nets."
-msgstr "OrCADs native Verbindungen verbinden unterschiedliche Quellnetze."
+msgstr "Native OrCAD-Verbindungen verbinden unterschiedliche Quellnetze."
 
 #: eeschema/sch_io/orcad/orcad_converter_sheet.cpp:3199
 #, c-format
@@ -30242,9 +30248,9 @@ msgid "OrCAD stream size exceeds the compound file"
 msgstr "Die OrCAD-Streamgröße überschreitet die Größe der Verbunddatei"
 
 #: eeschema/sch_io/orcad/sch_io_orcad.cpp:315
-#, fuzzy, c-format
+#, c-format
 msgid "The OrCAD CIS variant '%s' has no definition stream."
-msgstr "Die OrCAD CIS-Variante \"%s\" hat keinen Definitionsstream."
+msgstr "Die OrCAD CIS-Variante \"%s\" hat keinen Definitionsdatenstrom."
 
 #: eeschema/sch_io/orcad/sch_io_orcad.cpp:328
 #, c-format
@@ -30879,12 +30885,10 @@ msgid "Fill color"
 msgstr "Füllfarbe"
 
 #: eeschema/sch_shape.cpp:772
-#, fuzzy
 msgid "Reverse hatch"
 msgstr "Umgekehrte Schraffierung"
 
 #: eeschema/sch_shape.cpp:773
-#, fuzzy
 msgid "Cross hatch"
 msgstr "Kreuzschraffierung"
 
@@ -30961,14 +30965,12 @@ msgid "Effective Pin Map"
 msgstr "Tatsächliche Pinzuordnung"
 
 #: eeschema/sch_symbol.cpp:346
-#, fuzzy
 msgid "Library default"
-msgstr "Bibliothekspfad"
+msgstr "Bibliotheksstandard"
 
 #: eeschema/sch_symbol.cpp:347
-#, fuzzy
 msgid "Named map"
-msgstr "Name"
+msgstr "Benannte Zuordnung"
 
 #: eeschema/sch_symbol.cpp:348
 msgid "Identity"
@@ -31033,7 +31035,6 @@ msgid "Library Description"
 msgstr "Bibliotheksbeschreibung"
 
 #: eeschema/sch_symbol.cpp:5512
-#, fuzzy
 msgid "Local Power"
 msgstr "Lokales Spannungssymbol"
 
@@ -32664,14 +32665,12 @@ msgid "Invalid ramp data"
 msgstr "Ungültige Rampen-Daten"
 
 #: eeschema/sim/kibis/ibis_parser.cpp:1757
-#, fuzzy
 msgid "[Series MOSFET] outside of [Model] context."
-msgstr "[Series MOSFET] außerhalb vom [Model] Kontext."
+msgstr "[Series MOSFET] außerhalb des [Model]-Kontexts."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:1770
-#, fuzzy
 msgid "Internal error: no current [Series MOSFET] entry."
-msgstr "Interner Fehler: kein Strom [Series MOSFET] zugang."
+msgstr "Interner Fehler: Kein aktueller [Series MOSFET]-Eintrag."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:1850
 msgid "The submodel name is missing."
@@ -32890,9 +32889,8 @@ msgid "Invalid model type for a driver."
 msgstr "Ungültiger Modelltyp für einen Treiber."
 
 #: eeschema/sim/kibis/kibis.cpp:1554
-#, fuzzy
 msgid "Series model has no [Series Pin Mapping] partner pin."
-msgstr "\"Series\"-Modell hat keinen [Series Pin Mapping] Partner-Pin."
+msgstr "Reihenschaltungsmodell hat keinen Partner-Pin in [Series Pin Mapping]."
 
 #: eeschema/sim/kibis/kibis.cpp:1606
 msgid "Invalid model type for a device"
@@ -33117,7 +33115,6 @@ msgid "Could not open file '%s' to write IBIS model"
 msgstr "Konnte Datei \"%s\" nicht öffnen, um IBIS-Modell zu schreiben"
 
 #: eeschema/sim/sim_model_ibis.cpp:315
-#, fuzzy
 msgid "Switch state (1 = on, 0 = off)"
 msgstr "Schaltzustand (1 = an, 0 = aus)"
 
@@ -33177,31 +33174,31 @@ msgid "Symbol '%s' maps pin '%s' to both '%s' and '%s'."
 msgstr "Das Symbol \"%s\" ordnet Pin \"%s\" sowohl \"%s\" als auch \"%s\" zu."
 
 #: eeschema/sim/sim_model_multiunit.cpp:193
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "Repeat-per-unit decomposition does not support model '%s' because it has "
 "subcircuit parameters."
 msgstr ""
-"\"Wiederholung pro Einheit\"-Aufteilung unterstützt das Modell \"%s\" nicht, "
-"weil es Teilschaltungsparameter hat."
+"Eine \"Wiederholung pro Einheit\"-Zerlegung wird durch das Modell \"%s\" "
+"nicht unterstützt, weil es Teilschaltungsparameter hat."
 
 #: eeschema/sim/sim_model_multiunit.cpp:213
-#, fuzzy, c-format
+#, c-format
 msgid "Shared pin '%s' is not a pin of model '%s'."
-msgstr "Gemeinsamer Pin \"%s\" ist kein Pin des Modells \"%s\"."
+msgstr "Mehrfach genutzter Pin \"%s\" ist kein Pin des Modells \"%s\"."
 
 #: eeschema/sim/sim_model_multiunit.cpp:238
-#, fuzzy, c-format
+#, c-format
 msgid "Unit %d maps to unknown pin '%s' of model '%s'."
 msgstr ""
 "Einheit %d wird dem unbekannten Pin \"%s\" des Modells \"%s\" zugeordnet."
 
 #: eeschema/sim/sim_model_multiunit.cpp:248
-#, fuzzy, c-format
+#, c-format
 msgid "Unit %d maps model pin '%s' to both symbol pins '%s' and '%s'."
 msgstr ""
-"Einheit %d ordnet den Modell-Pin \"%s\" sowohl dem Symbol-Pin \"%s\" als "
-"auch Symbol-Pin \"%s\" zu."
+"Einheit %d ordnet den Modellpin \"%s\" sowohl Symbolpin \"%s\" als auch "
+"\"%s\" zu."
 
 #: eeschema/sim/sim_model_multiunit.cpp:285
 #, c-format
@@ -33214,21 +33211,19 @@ msgid "Shared pin '%s' resolves to more than one net."
 msgstr "Mehrfach genutzter Pin \"%s\" ist mit mehr als einem Netz verbunden."
 
 #: eeschema/sim/sim_model_multiunit.cpp:310
-#, fuzzy, c-format
+#, c-format
 msgid "Model '%s' pin '%s' is neither shared nor assigned to any unit."
 msgstr ""
-"Modell \"%s\" Pin \"%s\" ist weder Teil einer Einheit, noch irgendeiner "
-"Einheit zugewiesen."
+"Modell \"%s\": Pin \"%s\" ist weder mehrfach genutzt noch einer Einheit "
+"zugewiesen."
 
 #: eeschema/sim/sim_model_multiunit.cpp:349
-#, fuzzy
 msgid "Repeat-per-unit decomposition produced no instances."
-msgstr "\"Wiederholung pro Einheit\"-Aufteilung erzeugte keine Instanzen."
+msgstr "Die \"Wiederholung pro Einheit\"-Zerlegung erzeugte keine Instanzen."
 
 #: eeschema/sim/sim_plot_tab.cpp:552
-#, fuzzy
 msgid "Normalized Z/Z0 (ports differ)"
-msgstr "Normalisiertes Z/Z0 (unterschiedliche Ports)"
+msgstr "Normalisiertes Z/Z0 (Ports weichen ab)"
 
 #: eeschema/sim/sim_plot_tab.cpp:554
 msgid "Normalized Z/Z0"
@@ -33286,14 +33281,12 @@ msgid "Voltage (measured)"
 msgstr "Spannung (gemessen)"
 
 #: eeschema/sim/sim_plot_tab.cpp:2197
-#, fuzzy
 msgid "Add a new signal view"
-msgstr "Feld hinzufügen"
+msgstr "Signalansicht hinzufügen"
 
 #: eeschema/sim/sim_plot_tab.cpp:2201
-#, fuzzy
 msgid "Remove the last signal view"
-msgstr "Zuordnungsdatei löschen"
+msgstr "Letzte Signalansicht entfernen"
 
 #: eeschema/sim/sim_plot_tab.h:161 eeschema/sim/simulator_frame_ui.cpp:268
 #: eeschema/sim/simulator_frame_ui.cpp:954
@@ -34034,9 +34027,9 @@ msgstr "Lade Bibliothek \"%s\" ..."
 
 #: eeschema/symbol_editor/symbol_edit_frame.cpp:1677
 #: eeschema/symbol_editor/symbol_edit_frame.cpp:1703
-#, fuzzy, c-format
+#, c-format
 msgid "Failed to remove existing library backup file '%s'."
-msgstr "Fehler beim Speichern der Symbolbibliotheksdatei \"%s\"."
+msgstr "Entfernen der vorhandenen Bibliothekssicherung \"%s\" schlug fehl."
 
 #: eeschema/symbol_editor/symbol_edit_frame.cpp:1685
 #, c-format
@@ -34044,9 +34037,9 @@ msgid "Failed to save backup to '%s'."
 msgstr "Das Schreiben der Sicherungskopie in \"%s\" ist fehlgeschlagen."
 
 #: eeschema/symbol_editor/symbol_edit_frame.cpp:1711
-#, fuzzy, c-format
+#, c-format
 msgid "Error opening unpacked library directory: '%s'."
-msgstr "Fehler beim Öffnen von Verzeichnis: \"%s\"."
+msgstr "Fehler beim Öffnen des entpackten Bibliotheksverzeichnisses: \"%s\"."
 
 #: eeschema/symbol_editor/symbol_edit_frame.cpp:1721
 #, c-format
@@ -34271,14 +34264,14 @@ msgid "Save Library '%s' As..."
 msgstr "Bibliothek \"%s\" speichern als ..."
 
 #: eeschema/symbol_editor/symbol_editor.cpp:1590
-#, fuzzy, c-format
+#, c-format
 msgid "Save Library '%s' As Packed Library..."
-msgstr "Bibliothek \"%s\" speichern als ..."
+msgstr "Bibliothek \"%s\" als gepackte Bibliothek speichern ..."
 
 #: eeschema/symbol_editor/symbol_editor.cpp:1627
-#, fuzzy, c-format
+#, c-format
 msgid "Save Library '%s' As Unpacked Library..."
-msgstr "Bibliothek \"%s\" speichern als ..."
+msgstr "Bibliothek \"%s\" als ungepackte Bibliothek speichern ..."
 
 #: eeschema/symbol_editor/symbol_editor.cpp:1680
 #, c-format
@@ -34351,12 +34344,11 @@ msgstr ""
 "Platzierungsdefinitionen; das Erste wird beibehalten."
 
 #: eeschema/symbol_import_reconciler.cpp:335
-#, fuzzy, c-format
+#, c-format
 msgid "Imported symbol '%s' from '%s' was renamed to '%s' in the import cache."
 msgstr ""
-"Importiertes Symbol \"%s\" von \"%s\" wurde zu \"%s\" umbenannt, weil eine "
-"andere Bibliothek ein anderes Symbol mit demselben Namen zur Verfügung "
-"stellt."
+"Importiertes Symbol \"%s\" aus \"%s\" wurde im Importcache in \"%s\" "
+"umbenannt."
 
 #: eeschema/symbol_import_reconciler.cpp:434
 #, c-format
@@ -34368,10 +34360,8 @@ msgstr ""
 "Symbole bleiben unaufgelöst."
 
 #: eeschema/symbol_import_reconciler.cpp:445
-#, fuzzy
 msgid "Cannot reconcile imported symbols: no KiCad symbol writer."
-msgstr ""
-"Unbenutzter Footprint %s kann nicht entfernt werden (Footprint ist gesperrt)."
+msgstr "Kann importierte Symbole nicht abgleichen: Kein KiCad-Symbol-Writer."
 
 #: eeschema/symbol_import_reconciler.cpp:494
 #, c-format
@@ -34670,9 +34660,9 @@ msgid "Change %s 'Exclude from bill of materials' from '%s' to '%s'."
 msgstr "Ändere %s \"Von Stückliste ausschließen\" von \"%s\" zu \"%s\"."
 
 #: eeschema/tools/backannotate.cpp:952
-#, fuzzy, c-format
+#, c-format
 msgid "Change %s 'Exclude from simulation' from '%s' to '%s'."
-msgstr "Ändere %s \"Von Positionsdateien ausschließen\" von \"%s\" zu \"%s\"."
+msgstr "Ändere %s \"Von Simulation ausschließen\" von \"%s\" zu \"%s\"."
 
 #: eeschema/tools/backannotate.cpp:966
 #, c-format
@@ -34939,7 +34929,6 @@ msgid "Save the current library to a new file"
 msgstr "Aktuelle Bibliothek in einer neuen Datei speichern"
 
 #: eeschema/tools/sch_actions.cpp:202
-#, fuzzy
 msgid "Save Library As Packed..."
 msgstr "Bibliothek gepackt speichern ..."
 
@@ -34950,7 +34939,6 @@ msgstr ""
 "speichern"
 
 #: eeschema/tools/sch_actions.cpp:209
-#, fuzzy
 msgid "Save Library As Unpacked..."
 msgstr "Bibliothek ungepackt speichern ..."
 
@@ -35064,14 +35052,12 @@ msgid "Remove inheritance from symbol"
 msgstr "Vererbung aus dem Symbol entfernen"
 
 #: eeschema/tools/sch_actions.cpp:323
-#, fuzzy
 msgid "Next Symbol Tab"
 msgstr "Nächster Symbolreiter"
 
 #: eeschema/tools/sch_actions.cpp:324
-#, fuzzy
 msgid "Switch to the next open symbol tab"
-msgstr "Zum nächsten offenen Symbolreiter wechseln"
+msgstr "Zu nächstem offenen Symbolreiter wechseln"
 
 #: eeschema/tools/sch_actions.cpp:329
 msgid "Previous Symbol Tab"
@@ -35432,13 +35418,12 @@ msgid "Draw Arc: Tangent"
 msgstr "Bogen zeichnen: Tangente"
 
 #: eeschema/tools/sch_actions.cpp:813 pcbnew/tools/pcb_actions.cpp:440
-#, fuzzy
 msgid ""
 "Draw arcs tangent to the previous arc or to the line or arc ending at the "
 "start point"
 msgstr ""
-"Bögen zeichnen: tangential zum vorherigen Bogen oder zur Gerade bzw. einem "
-"Bogen, der am Startpunkt endet"
+"Bögen zeichnen, die tangential zum vorherigen Bogen oder zur am Startpunkt "
+"endenden Linie bzw. zum dort endenden Bogen verlaufen"
 
 #: eeschema/tools/sch_actions.cpp:822 pcbnew/tools/pcb_actions.cpp:449
 msgid "Draw Arc: Start, Direction, End"
@@ -35465,9 +35450,8 @@ msgid "Convert to Outlines..."
 msgstr "In Umrisse umwandeln..."
 
 #: eeschema/tools/sch_actions.cpp:875
-#, fuzzy
 msgid "Trace the image into schematic graphics"
-msgstr "Einfügen des Inhalts aus der Zwischenablage in den Schaltplan"
+msgstr "Bild zu Schaltplangrafik vektorisieren"
 
 #: eeschema/tools/sch_actions.cpp:881 pcbnew/tools/pcb_actions.cpp:718
 msgid "Draw Rule Areas"
@@ -35807,63 +35791,52 @@ msgid "Highlight wires and pins of a net"
 msgstr "Hebt alle Verbindungen und Pins hervor, die zu einem Netz gehören"
 
 #: eeschema/tools/sch_actions.cpp:1250 pcbnew/tools/pcb_actions.cpp:2053
-#, fuzzy
 msgid "Highlight Net Chain"
 msgstr "Netzkette hervorheben"
 
 #: eeschema/tools/sch_actions.cpp:1251
-#, fuzzy
 msgid "Highlight the net chain under the cursor"
 msgstr "Netzkette unter dem Zeiger hervorheben"
 
 #: eeschema/tools/sch_actions.cpp:1257
 #: eeschema/tools/sch_editor_control.cpp:1218
-#, fuzzy
 msgid "Remove from Net Chain"
-msgstr "Von Netzkette entfernen"
+msgstr "Aus Netzkette entfernen"
 
 #: eeschema/tools/sch_actions.cpp:1258
-#, fuzzy
 msgid ""
 "Remove the selected net from its net chain by disabling propagation on the "
 "bridging component(s)"
 msgstr ""
-"Entfernen Sie das ausgewählte Netz aus seiner Netzkette, indem Sie die "
-"Weiterleitung an der/den Brückenkomponente(n) deaktivieren."
+"Ausgewähltes Netz aus seiner Netzkette entfernen, indem die Ausbreitung an "
+"dem/den überbrückenden Bauteil(en) deaktiviert wird"
 
 #: eeschema/tools/sch_actions.cpp:1263
-#, fuzzy
 msgid "Replace Terminal Pin"
 msgstr "Terminalpin ersetzen"
 
 #: eeschema/tools/sch_actions.cpp:1268
 #: eeschema/tools/sch_editor_control.cpp:1583
-#, fuzzy
 msgid "Name Net Chain"
 msgstr "Netzkette benennen"
 
 #: eeschema/tools/sch_actions.cpp:1269
-#, fuzzy
 msgid "Assign a name to the net chain"
 msgstr "Der Netzkette einen Namen zuweisen"
 
 #: eeschema/tools/sch_actions.cpp:1274
-#, fuzzy
 msgid "Create Net Chain Between Pins"
 msgstr "Netzkette zwischen Pins erstellen"
 
 #: eeschema/tools/sch_actions.cpp:1275
-#, fuzzy
 msgid "Create a new net chain connecting the two selected pins"
-msgstr "Eine neue Netzkette erstellen, die zwei ausgewählte Pins verbindet"
+msgstr "Neue Netzkette erstellen, die die beiden ausgewählten Pins verbindet"
 
 #: eeschema/tools/sch_actions.cpp:1280
-#, fuzzy
 msgid "Create Net Chain..."
 msgstr "Netzkette erstellen ..."
 
 #: eeschema/tools/sch_actions.cpp:1281
-#, fuzzy
 msgid "Detect net chain paths through passives and create a named net chain"
 msgstr ""
 "Netzkettenpfade durch passive Bauteile erkennen und eine benannte Netzkette "
@@ -36745,12 +36718,10 @@ msgid "Press <ESC> to cancel sheet creation."
 msgstr "Drücken Sie <ESC>, um die Erzeugung des Schaltplanblatts abzubrechen."
 
 #: eeschema/tools/sch_drawing_tools.cpp:3187
-#, fuzzy
 msgid "Modify Sheet Pin"
-msgstr "Schaltplanpins ändern"
+msgstr "Schaltplanpin ändern"
 
 #: eeschema/tools/sch_drawing_tools.cpp:3193
-#, fuzzy
 msgid "Modify Schematic Item"
 msgstr "Schaltplanelement ändern"
 
@@ -36987,9 +36958,8 @@ msgid "No shapes to trace at this threshold."
 msgstr "Keine nachzuzeichnenden Formen bei diesem Schwellwert."
 
 #: eeschema/tools/sch_edit_tool.cpp:4008 pcbnew/tools/drawing_tool.cpp:2398
-#, fuzzy
 msgid "Convert Image to Outlines"
-msgstr "Polygone in Linien umwandeln"
+msgstr "Bild in Umrisse umwandeln"
 
 #: eeschema/tools/sch_edit_tool.cpp:4010 pcbnew/tools/drawing_tool.cpp:2400
 #, c-format
@@ -37011,9 +36981,8 @@ msgid "Edit Netclasses..."
 msgstr "Netzklassen bearbeiten ..."
 
 #: eeschema/tools/sch_edit_tool.cpp:4162 eeschema/tools/sch_edit_tool.cpp:4216
-#, fuzzy
 msgid "Remove Empty Label"
-msgstr "Exporter entfernen"
+msgstr "Leeren Bezeichner entfernen"
 
 #: eeschema/tools/sch_editor_control.cpp:426
 #, c-format
