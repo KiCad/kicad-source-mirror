@@ -18,7 +18,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-12-06 14:58+0000\n"
+"PO-Revision-Date: 2026-12-06 15:02+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/kicad/master-"
@@ -2114,7 +2114,7 @@ msgstr "&Avbryt"
 
 #: common/confirm.cpp:48 common/confirm.cpp:53
 msgid "&Open Anyway"
-msgstr "&&Öppna ändå"
+msgstr "Ö&ppna ändå"
 
 #: common/confirm.cpp:64 common/confirm.cpp:107
 #: pcbnew/drc/rule_editor/dialog_drc_rule_editor.cpp:1222
@@ -2143,7 +2143,7 @@ msgstr "Dina nuvarande ändringar kommer att förloras permanent."
 
 #: common/confirm.cpp:138
 msgid "&Revert"
-msgstr "&&Återställ"
+msgstr "Å&terställ"
 
 #: common/confirm.cpp:172 common/dialog_about/dialog_about_base.cpp:90
 #: common/dialog_shim.cpp:2139
@@ -6343,7 +6343,7 @@ msgstr "Spara och avsluta"
 
 #: common/dialogs/git/git_status_entries.cpp:818
 msgid "Commit &Anyway"
-msgstr "Checka in &&ändå"
+msgstr "Checka &in ändå"
 
 #: common/dialogs/git/git_status_entries.cpp:839
 #, c-format
@@ -8668,7 +8668,7 @@ msgstr "Hittade %s"
 
 #: common/dialogs/panel_plugin_settings.cpp:156
 msgid "Not a valid Python 3 interpreter"
-msgstr "Otiltig Python 3-tolk"
+msgstr "Ogiltig Python 3-tolk"
 
 #: common/dialogs/panel_plugin_settings_base.cpp:17
 msgid "KiCad API"
@@ -12826,7 +12826,7 @@ msgstr "Export av 3D-modell"
 
 #: common/jobs/job_export_pcb_3d.cpp:191
 msgid "Export 3D Model Job Settings"
-msgstr "Iställningar för åtgärden exportera 3D-modell"
+msgstr "Inställningar för åtgärden exportera 3D-modell"
 
 #: common/jobs/job_export_pcb_3d.cpp:213
 msgid "PCB: Export 3D Model"
@@ -21392,7 +21392,7 @@ msgstr ""
 
 #: eeschema/dialogs/dialog_lib_symbol_properties_base.h:138
 msgid "Library Symbol Properties"
-msgstr "Bibliotekssybolens egenskaper"
+msgstr "Bibliotekssymbolens egenskaper"
 
 #: eeschema/dialogs/dialog_line_properties.cpp:45
 #: eeschema/dialogs/dialog_shape_properties.cpp:47
@@ -23238,7 +23238,7 @@ msgstr "Stifttilldelningar"
 
 #: eeschema/dialogs/dialog_sim_model_base.h:136
 msgid "Simulation Model Editor"
-msgstr "Simualtionsmodellredigerare"
+msgstr "Simulationsmodellredigerare"
 
 #: eeschema/dialogs/dialog_symbol_chooser.cpp:43
 msgid "Choose Symbol"
@@ -26761,7 +26761,7 @@ msgstr "Kretsschema '%s' är redan öppnat av '%s' på '%s'."
 #: eeschema/files-io.cpp:186
 #, c-format
 msgid "Schematic '%s' does not exist.  Do you wish to create it?"
-msgstr "Krestsschema '%s' finns inte. Vill du skapa det?"
+msgstr "Kretsschema '%s' finns inte. Vill du skapa det?"
 
 #: eeschema/files-io.cpp:209
 msgid "Create Schematic"
@@ -28930,7 +28930,7 @@ msgid ""
 "'%s' is an Eagle binary-format file; only Eagle XML-format files can be "
 "imported."
 msgstr ""
-"'%s' är en fil i Eagle binärformat; endast filer i Eagel XML-format kan "
+"'%s' är en fil i Eagle binärformat; endast filer i Eagle XML-format kan "
 "importeras."
 
 #: eeschema/sch_io/eagle/sch_io_eagle.cpp:669
@@ -53633,7 +53633,7 @@ msgstr "%s, %s och anslutna lager"
 
 #: pcbnew/dialogs/dialog_pad_properties.cpp:1630
 msgid "Error: Through hole pad has no hole."
-msgstr "Fel: Hålmonteringslödö har inget hål."
+msgstr "Fel: Hålmonteringslödyta har inget hål."
 
 #: pcbnew/dialogs/dialog_pad_properties.cpp:1636
 msgid "Pad Properties Errors"
@@ -55006,7 +55006,7 @@ msgstr "°"
 
 #: pcbnew/dialogs/dialog_render_job_base.cpp:258
 msgid "Lights Intensity"
-msgstr "Belysingsintensitet"
+msgstr "Belysningsintensitet"
 
 #: pcbnew/dialogs/dialog_render_job_base.cpp:289
 msgid "Camera:"
@@ -64156,7 +64156,7 @@ msgstr "Placera vid:"
 
 #: pcbnew/import_gfx/dialog_import_graphics_base.cpp:160
 msgid "If not checked: use interactive placement."
-msgstr "Om ej markerad: Avnänd interaktiv placering."
+msgstr "Om ej markerad: Använd interaktiv placering."
 
 #: pcbnew/import_gfx/dialog_import_graphics_base.cpp:218
 #, fuzzy
