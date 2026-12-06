@@ -475,4 +475,86 @@ BOOST_AUTO_TEST_CASE( TemporaryFileKeepsCompressedModelExtension )
 }
 
 
+BOOST_AUTO_TEST_CASE( AddFile_OverwriteWithSameName )
+{
+    // Create first temp file
+    wxFileName tempFile = wxFileName::CreateTempFileName( wxS( "kicad_embed_test" ) );
+    std::string data1 = "Original content";
+
+    {
+        wxFFileOutputStream out( tempFile.GetFullPath() );
+        BOOST_REQUIRE( out.IsOk() );
+        out.Write( data1.data(), data1.size() );
+    }
+
+    EMBEDDED_FILES files;
+    EMBEDDED_FILES::EMBEDDED_FILE* original = files.AddFile( tempFile, false );
+    BOOST_REQUIRE( original != nullptr );
+    std::string originalHash = original->data_hash;
+
+    // Modify the file content
+    std::string data2 = "Modified content - different data";
+
+    {
+        wxFFileOutputStream out( tempFile.GetFullPath() );
+        BOOST_REQUIRE( out.IsOk() );
+        out.Write( data2.data(), data2.size() );
+    }
+
+    // Re-add with overwrite enabled
+    EMBEDDED_FILES::EMBEDDED_FILE* replaced = files.AddFile( tempFile, true );
+    BOOST_REQUIRE( replaced != nullptr );
+
+    // Hash should be different after replacement
+    BOOST_CHECK_NE( originalHash, replaced->data_hash );
+
+    // Should only be one file in the collection
+    BOOST_CHECK_EQUAL( files.EmbeddedFileMap().size(), 1 );
+
+    // Content should match modified version
+    std::string embeddedContent( replaced->decompressedData.begin(),
+                                  replaced->decompressedData.end() );
+    BOOST_CHECK_EQUAL( embeddedContent, data2 );
+
+    wxRemoveFile( tempFile.GetFullPath() );
+}
+
+
+BOOST_AUTO_TEST_CASE( AddFile_OverwritePreservesOnFailure )
+{
+    // Create first temp file
+    wxFileName tempFile = wxFileName::CreateTempFileName( wxS( "kicad_embed_test" ) );
+    std::string data1 = "Original content that should be preserved";
+
+    {
+        wxFFileOutputStream out( tempFile.GetFullPath() );
+        BOOST_REQUIRE( out.IsOk() );
+        out.Write( data1.data(), data1.size() );
+    }
+
+    EMBEDDED_FILES files;
+    EMBEDDED_FILES::EMBEDDED_FILE* original = files.AddFile( tempFile, false );
+    BOOST_REQUIRE( original != nullptr );
+    std::string originalHash = original->data_hash;
+
+    // Try to overwrite with non-existent file
+    wxFileName nonExistent( wxS( "/nonexistent/path/file.txt" ) );
+    nonExistent.SetFullName( tempFile.GetFullName() );
+
+    EMBEDDED_FILES::EMBEDDED_FILE* result = files.AddFile( nonExistent, true );
+    BOOST_CHECK( result == nullptr );
+
+    // Original file should still be present
+    BOOST_CHECK( files.HasFile( tempFile.GetFullName() ) );
+    BOOST_CHECK_EQUAL( files.EmbeddedFileMap().size(), 1 );
+
+    // Original content should be preserved
+    EMBEDDED_FILES::EMBEDDED_FILE* preserved = files.GetEmbeddedFile( tempFile.GetFullName() );
+    BOOST_REQUIRE( preserved != nullptr );
+    BOOST_CHECK_EQUAL( preserved->data_hash, originalHash );
+
+    wxRemoveFile( tempFile.GetFullPath() );
+}
+
+
 BOOST_AUTO_TEST_SUITE_END()

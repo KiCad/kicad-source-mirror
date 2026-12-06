@@ -69,13 +69,8 @@ wxString EMBEDDED_FILES::EMBEDDED_FILE::GetLink() const
 
 EMBEDDED_FILES::EMBEDDED_FILE* EMBEDDED_FILES::AddFile( const wxFileName& aName, bool aOverwrite )
 {
-    if( HasFile( aName.GetFullName() ) )
-    {
-        if( !aOverwrite )
-            return m_files[aName.GetFullName()].get();
-
-        m_files.erase( aName.GetFullName() );
-    }
+    if( HasFile( aName.GetFullName() ) && !aOverwrite )
+        return m_files[aName.GetFullName()].get();
 
     wxFFileInputStream file( aName.GetFullPath() );
     wxMemoryBuffer     buffer;
@@ -84,6 +79,9 @@ EMBEDDED_FILES::EMBEDDED_FILE* EMBEDDED_FILES::AddFile( const wxFileName& aName,
         return nullptr;
 
     wxFileOffset length = file.GetLength();
+
+    if( length < 0 )
+        return nullptr;
 
     std::shared_ptr<EMBEDDED_FILE> efile = std::make_shared<EMBEDDED_FILE>();
     efile->name = aName.GetFullName();
@@ -120,15 +118,23 @@ EMBEDDED_FILES::EMBEDDED_FILE* EMBEDDED_FILES::AddFile( const wxFileName& aName,
         file.Read( data, length - total_read );
 
         size_t read = file.LastRead();
+
+        if( read == 0 )
+            break;
+
         data += read;
         total_read += read;
     }
+
+    if( total_read != length )
+        return nullptr;
 
     if( CompressAndEncode( *efile ) != RETURN_CODE::OK )
         return nullptr;
 
     efile->is_valid = true;
 
+    // Swap in only after the new file is complete so a failed read keeps the old one
     EMBEDDED_FILE* result = efile.get();
     m_files[aName.GetFullName()] = std::move( efile );
 
