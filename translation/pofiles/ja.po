@@ -18,7 +18,7 @@ msgstr ""
 "Project-Id-Version: kicad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-12-06 09:41+0000\n"
+"PO-Revision-Date: 2026-12-07 08:15+0000\n"
 "Last-Translator: 2tama3 <2tama3@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/kicad/master-"
 "source/ja/>\n"
@@ -3714,7 +3714,7 @@ msgstr "比較するBASEとHEAD refsを選択してください。"
 #: common/dialogs/dialog_git_mr_review.cpp:129
 #, c-format
 msgid "Could not resolve ref '%s' to a commit or tree."
-msgstr "リファレンス '%s' からツリーを検索できませんでした。"
+msgstr "リファレンス '%s' からコミットまたはツリーを解決できませんでした。"
 
 #: common/dialogs/dialog_git_mr_review.cpp:147
 msgid "No changes between selected refs."
@@ -6227,7 +6227,7 @@ msgid ""
 "\n"
 "Commit or discard them from that project first, then try again."
 msgstr ""
-"このリポジトリの他の場所にコミットしていない変更があります:%s\n"
+"このリポジトリの他の場所にコミットされていない変更があります:%s\n"
 "\n"
 "そのプロジェクトをまずコミットするか破棄してから、もう一度試してください。"
 
@@ -32709,7 +32709,7 @@ msgstr "共有されたピン '%s' はどこにも接続されていません。
 #: eeschema/sim/sim_model_multiunit.cpp:288
 #, c-format
 msgid "Shared pin '%s' resolves to more than one net."
-msgstr "共有されたピン ’%s’ は複数のネットで決定されます。"
+msgstr "共有されたピン ’%s’ は複数のネットで解決されます。"
 
 #: eeschema/sim/sim_model_multiunit.cpp:310
 #, c-format
