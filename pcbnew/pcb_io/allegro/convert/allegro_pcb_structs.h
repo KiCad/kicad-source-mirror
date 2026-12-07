@@ -645,11 +645,33 @@ struct BLK_0x03_FIELD
  */
 enum FIELD_KEYS
 {
+    /**
+     * Value field, which is often also found as a physical text field on the board.
+     * Sub type 0x68 (string). Found on 0x06 COMPONENT. Examples:
+     * "47uF", "B3B-ZR(LF)(SN)".
+     */
+    VALUE = 0x02,
     LOGICAL_PATH = 0x37,
+    /**
+     * Library path (subtype 0x68). Exports as SYM_LIBRARY_PATH in .alg files.
+     * Found on 0x2B FOOTPRINT_DEF. Examples:
+     * PSM: Z:/005_PCB_Lib/001_Embest_pcb_lib/hdmis19_4p4.psm
+     * BSM: Z:/005_PCB_LIB/001_EMBEST_PCB_LIB/logo_silk_esd.bsm
+     */
+    LIBRARY_PATH = 0x4d,
     MIN_LINE_WIDTH = 0x55,
     NET_SCHEDULE = 0x77,          ///< Net class/schedule assignment
     CLIP_N = 0x87,                ///< Next CLIP_n value
     CLIP_DRAWING = 0x88,          ///< Items pasted from a clipboard, holds CLIP_<n> or FALSE
+    /**
+     * Device type of the component. Subtype 0x68 (string).
+     * Found on 0x06 COMPONENT. This is first segment of the exported COMP_DEVICE_TYPE
+     * (the second is the package name and third is the value).
+     * Examples from BeagleBone-AI:
+     *  * J92 "SIP3" -> "SIP3_CON3B35X60_B3B-ZR(LF)(SN)"
+     *  * C326 "C" -> "C_C1210_47UF"
+     */
+    DEVICE_TYPE = 0xc4,
     MAX_LINE_WIDTH = 0x173,
     MIN_NECK_WIDTH = 0x5c,
     MAX_NECK_LENGTH = 0x1fb,
