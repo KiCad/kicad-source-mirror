@@ -45,8 +45,6 @@
 
 #include <background_jobs_monitor.h>
 
-#include <thread_pool.h>
-
 #include <build_version.h>
 
 
@@ -84,14 +82,11 @@ UPDATE_MANAGER::UPDATE_MANAGER() : m_working( false )
 
 UPDATE_MANAGER::~UPDATE_MANAGER()
 {
-    if( m_updateBackgroundJob )
-    {
-        if( m_updateBackgroundJob->m_reporter )
-            m_updateBackgroundJob->m_reporter->Cancel();
+    if( m_updateBackgroundJob && m_updateBackgroundJob->m_reporter )
+        m_updateBackgroundJob->m_reporter->Cancel();
 
-        if( m_updateTask.valid() )
-            m_updateTask.wait();
-    }
+    if( m_updateTask.valid() )
+        m_updateTask.wait();
 }
 
 
@@ -266,11 +261,13 @@ void UPDATE_MANAGER::CheckForUpdate( wxWindow* aNoticeParent )
 
         settings->m_lastUpdateCheckTime = wxDateTime::Now().FormatISOCombined();
 
+        // Leave the handle set.  The destructor reads it to cancel the reporter, and clearing
+        // it here races that read
         Pgm().GetBackgroundJobMonitor().Remove( m_updateBackgroundJob );
-        m_updateBackgroundJob = nullptr;
         m_working = false;
     };
 
-    thread_pool& tp = GetKiCadThreadPool();
-    m_updateTask = tp.submit_task( update_check );
+    // Never the shared compute pool.  A firewall that drops packets parks this in connect() for
+    // the full curl timeout, and everything waiting on a pool worker stalls with it
+    m_updateTask = std::async( std::launch::async, update_check );
 }
