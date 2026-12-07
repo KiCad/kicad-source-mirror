@@ -57,8 +57,6 @@ public:
     /// Replace the displayed state and repaint, hiding the pill when not bound.
     void SetState( const STATE& aState );
 
-    const STATE& GetState() const { return m_state; }
-
     /// The label shown for a state, aging a claim against aNow.
     static wxString LabelFor( const STATE& aState, const wxDateTime& aNow );
 

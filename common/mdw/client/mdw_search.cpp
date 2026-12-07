@@ -38,26 +38,6 @@ MDW_SEARCH::MDW_SEARCH( std::shared_ptr<MDW_SOURCE> aSource ) :
 }
 
 
-MDW_OP MDW_SEARCH::Fields( MDW_DONE<std::vector<kicad::mdw::SearchField>> aDone )
-{
-    return MdwCall<mdw::GetSearchSchemaRequest, mdw::GetSearchSchemaReply, std::vector<kicad::mdw::SearchField>>(
-            m_source, MDW_CAPABILITY_GROUP::SEARCH, mdw::GetSearchSchemaRequest(),
-            []( const mdw::GetSearchSchemaReply& aReply )
-            {
-                std::vector<kicad::mdw::SearchField> fields( aReply.fields().begin(), aReply.fields().end() );
-
-                for( kicad::mdw::SearchField& field : fields )
-                {
-                    if( !kicad::mdw::AttrType_IsValid( field.type() ) )
-                        field.set_type( kicad::mdw::AT_STRING );
-                }
-
-                return fields;
-            },
-            std::move( aDone ) );
-}
-
-
 MDW_OP MDW_SEARCH::Run( const MDW_SEARCH_QUERY& aQuery, const MDW_PAGE& aPage,
                         MDW_DONE<MDW_PAGED<MDW_ITEM_INFO>> aDone )
 {

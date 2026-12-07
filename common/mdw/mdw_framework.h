@@ -142,8 +142,6 @@ public:
      */
     void AddSessionListener( const void* aOwner, std::function<void( const wxString& )> aListener );
 
-    void RemoveSessionListener( const void* aOwner );
-
     /**
      * Look for out-of-process backends that exited on their own every aIntervalMs and restart them
      * on the worker under the supervisor's policy. Each outcome reaches the session listeners as a

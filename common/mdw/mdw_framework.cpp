@@ -520,13 +520,6 @@ void MDW_FRAMEWORK::AddSessionListener( const void* aOwner,
 }
 
 
-void MDW_FRAMEWORK::RemoveSessionListener( const void* aOwner )
-{
-    std::lock_guard<std::mutex> lock( m_listenerMutex );
-    m_listeners.erase( aOwner );
-}
-
-
 std::weak_ptr<int> MDW_FRAMEWORK::lifetimeToken()
 {
     std::lock_guard<std::mutex> lock( m_listenerMutex );
@@ -539,7 +532,7 @@ void MDW_FRAMEWORK::notify( const wxString& aProjectPath )
     if( !wxTheApp )
         return;
 
-    // Listeners are looked up when the call runs, so one removed in the meantime is skipped
+    // Listeners are looked up when the call runs, so one replaced in the meantime is skipped
     std::weak_ptr<int> lifetime = lifetimeToken();
 
     wxTheApp->CallAfter(
