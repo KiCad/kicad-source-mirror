@@ -71,6 +71,7 @@ public:
     virtual std::unique_ptr<LIBEVAL::VAR_REF> CreateVarRef( const wxString& aVar,
                                                             const wxString& aField ) override;
     virtual LIBEVAL::FUNC_CALL_REF CreateFuncCall( const wxString& aName ) override;
+    virtual std::optional<size_t>             GetFuncArgCount( const wxString& aName ) const override;
 
     bool HasGeometryDependentFunctions() const { return m_hasGeometryDependentFunctions; }
     bool ReadsItemGeometry() const { return m_readsItemGeometry; }
@@ -261,12 +262,24 @@ public:
         return m_funcSigs;
     }
 
+    std::optional<size_t> GetArgCount( const wxString& aName ) const
+    {
+        auto it = m_funcArgCounts.find( aName );
+
+        if( it == m_funcArgCounts.end() )
+            return std::nullopt;
+
+        return it->second;
+    }
+
     void RegisterFunc( const wxString& funcSignature, LIBEVAL::FUNC_CALL_REF funcPtr,
                        bool aIsGeometryDependent = false )
     {
         wxString funcName = funcSignature.BeforeFirst( '(' );
         wxString lower = funcName.Lower();
+        wxString params = funcSignature.AfterFirst( '(' ).BeforeFirst( ')' );
         m_funcs[std::string( lower )] = std::move( funcPtr );
+        m_funcArgCounts[lower] = params.IsEmpty() ? 0 : 1 + params.Freq( ',' );
         m_funcSigs.Add( funcSignature );
 
         if( aIsGeometryDependent )
@@ -277,6 +290,7 @@ public:
 
 private:
     std::map<wxString, LIBEVAL::FUNC_CALL_REF> m_funcs;
+    std::map<wxString, size_t>                 m_funcArgCounts;
     std::set<wxString>                         m_geometryDependentFuncs;
 
     wxArrayString m_funcSigs;

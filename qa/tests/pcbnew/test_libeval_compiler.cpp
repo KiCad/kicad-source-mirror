@@ -121,9 +121,10 @@ static void expectCompileError( const wxString& aExpr )
     PCBEXPR_UCODE    ucode;
     PCBEXPR_CONTEXT  preflight( NULL_CONSTRAINT, UNDEFINED_LAYER );
 
-    compiler.Compile( aExpr, &ucode, &preflight );
+    bool ok = compiler.Compile( aExpr, &ucode, &preflight );
 
     BOOST_CHECK_MESSAGE( compiler.IsErrorPending(), "Expected a compile error for: " << aExpr.mb_str() );
+    BOOST_CHECK_MESSAGE( !ok, "Expected compilation to fail for: " << aExpr.mb_str() );
 }
 
 
@@ -133,9 +134,10 @@ static void expectCompileSuccess( const wxString& aExpr )
     PCBEXPR_UCODE    ucode;
     PCBEXPR_CONTEXT  preflight( NULL_CONSTRAINT, UNDEFINED_LAYER );
 
-    compiler.Compile( aExpr, &ucode, &preflight );
+    bool ok = compiler.Compile( aExpr, &ucode, &preflight );
 
     BOOST_CHECK_MESSAGE( !compiler.IsErrorPending(), "Expected expression to compile: " << aExpr.mb_str() );
+    BOOST_CHECK_MESSAGE( ok, "Expected expression to compile: " << aExpr.mb_str() );
 }
 
 
@@ -742,6 +744,14 @@ BOOST_AUTO_TEST_CASE( FunctionArgumentValidation )
     expectCompileError( wxS( "A.fromTo('U1-1')" ) );
     expectCompileError( wxS( "A.intersectsFrontCourtyard(B.UnknownProperty)" ) );
     expectCompileError( wxS( "A.intersectsFrontCourtyard(B.Parent.unknownFunction())" ) );
+
+    // Counts come from the function table, so arguments only known at run time are checked too.
+    expectCompileError( wxS( "A.isPlated(1mm)" ) );
+    expectCompileError( wxS( "A.existsOnLayer('F.Cu','B.Cu')" ) );
+    expectCompileError( wxS( "A.fromTo('U1-1','U1-2','U1-3')" ) );
+    expectCompileError( wxS( "A.existsOnLayer(A.Width, A.Width)" ) );
+    expectCompileSuccess( wxS( "A.isPlated()" ) );
+    expectCompileSuccess( wxS( "A.existsOnLayer(A.Layer)" ) );
 }
 
 
@@ -763,6 +773,23 @@ BOOST_AUTO_TEST_CASE( ExpressionStackCapacity )
     BOOST_CHECK_EQUAL( code.Run( &context )->AsDouble(), LIBEVAL::CONTEXT::STACK_CAPACITY );
     BOOST_CHECK( error.IsEmpty() );
     BOOST_CHECK_EQUAL( context.SP(), 0 );
+
+    LIBEVAL::UCODE   overflowCode;
+    LIBEVAL::CONTEXT overflowContext;
+
+    for( int i = 0; i <= LIBEVAL::CONTEXT::STACK_CAPACITY; ++i )
+        overflowCode.AddOp( new LIBEVAL::UOP( TR_UOP_PUSH_VALUE, std::make_unique<VAL>( 1.0 ) ) );
+
+    wxString overflowError;
+    overflowContext.SetErrorCallback(
+            [&]( const wxString& aMessage, int )
+            {
+                overflowError = aMessage;
+            } );
+
+    BOOST_CHECK_EQUAL( overflowCode.Run( &overflowContext )->AsDouble(), 0.0 );
+    BOOST_CHECK_EQUAL( overflowError, wxS( "Expression evaluation stack overflow" ) );
+    BOOST_CHECK_EQUAL( overflowContext.SP(), 0 );
 }
 
 
@@ -779,23 +806,16 @@ BOOST_AUTO_TEST_CASE( ExpressionStackOverflow )
     PCBEXPR_CONTEXT  preflight( NULL_CONSTRAINT, F_Cu );
     PCBEXPR_UCODE    literalCode;
 
-    BOOST_CHECK( !literalCompiler.Compile( wxS( "A.existsOnLayer(" ) + args + wxS( ")" ),
-                                           &literalCode, &preflight ) );
-    BOOST_CHECK_EQUAL( literalCompiler.GetError().message,
-                       wxS( "Expression evaluation stack overflow" ) );
+    BOOST_CHECK( !literalCompiler.Compile( wxS( "A.existsOnLayer(" ) + args + wxS( ")" ), &literalCode, &preflight ) );
     BOOST_CHECK_EQUAL( preflight.SP(), 0 );
     BOOST_CHECK( !preflight.HasErrorCallback() );
 
-    // A dynamic argument skips literal preflight. Exercise the runtime limit and the
-    // short-circuit loop with a condition like the one read from a custom rule file.
     PCBEXPR_COMPILER compiler( new PCBEXPR_UNIT_RESOLVER() );
     PCBEXPR_UCODE    dynamicCode;
     wxString         expression = wxS( "A.Layer == 'F.Cu' && A.existsOnLayer(B.Layer, " )
                                    + args + wxS( ")" );
 
-    BOOST_REQUIRE_MESSAGE( compiler.Compile( expression, &dynamicCode, &preflight ),
-                           compiler.GetError().message );
-    BOOST_REQUIRE_MESSAGE( !compiler.IsErrorPending(), compiler.GetError().message );
+    BOOST_CHECK( !compiler.Compile( expression, &dynamicCode, &preflight ) );
 
     BOARD     board;
     PCB_TRACK track( &board );
@@ -804,13 +824,7 @@ BOOST_AUTO_TEST_CASE( ExpressionStackOverflow )
     PCBEXPR_CONTEXT context( NULL_CONSTRAINT, F_Cu );
     context.SetItems( &track, &track );
 
-    wxString error;
-    context.SetErrorCallback( [&]( const wxString& aMessage, int ) { error = aMessage; } );
-
-    BOOST_CHECK_EQUAL( dynamicCode.Run( &context )->AsDouble(), 0.0 );
-    BOOST_CHECK_EQUAL( error, wxS( "Expression evaluation stack overflow" ) );
-    BOOST_CHECK_EQUAL( context.SP(), 0 );
-
+    // The same compiler after a failed compilation.
     PCBEXPR_UCODE validCode;
     BOOST_REQUIRE( compiler.Compile( wxS( "A.existsOnLayer('F.Cu')" ), &validCode, &preflight ) );
     BOOST_CHECK_EQUAL( validCode.Run( &context )->AsDouble(), 1.0 );
@@ -827,48 +841,26 @@ BOOST_AUTO_TEST_CASE( MalformedConditionSwappedItemRetry )
     trackA.SetLayer( F_Cu );
     trackB.SetLayer( B_Cu );
 
-    // The first run leaves unused arguments plus the function result on the stack.
-    // Without cleanup, the swapped-item retry exceeds the capacity at twice argumentCount.
-    for( int argumentCount : { LIBEVAL::CONTEXT::STACK_CAPACITY / 2,
-                              LIBEVAL::CONTEXT::STACK_CAPACITY / 2 + 1 } )
-    {
-        BOOST_TEST_CONTEXT( argumentCount )
-        {
-            wxString args = wxS( "'F.Cu'" );
+    // A call that would leave its unused arguments on the stack is rejected when the rule is
+    // read, so no evaluation starts from an unbalanced stack.
+    wxString args = wxS( "'F.Cu'" );
 
-            for( int i = 1; i < argumentCount; ++i )
-                args += wxS( ", 'F.Cu'" );
+    for( int i = 1; i < LIBEVAL::CONTEXT::STACK_CAPACITY / 2; ++i )
+        args += wxS( ", 'F.Cu'" );
 
-            wxString source = wxS( "(version 1)(rule test (condition \"A.existsOnLayer(" )
-                              + args + wxS( ")\")(constraint clearance (min 0.2mm)))" );
-            std::vector<std::shared_ptr<DRC_RULE>> rules;
-            DRC_RULES_PARSER parser( source, wxS( "stack cleanup regression" ) );
-            WX_STRING_REPORTER reporter;
+    wxString                               source = wxS( "(version 1)(rule test (condition \"A.existsOnLayer(" ) + args
+                                                    + wxS( ")\")(constraint clearance (min 0.2mm)))" );
+    std::vector<std::shared_ptr<DRC_RULE>> rules;
+    DRC_RULES_PARSER                       parser( source, wxS( "stack cleanup regression" ) );
+    WX_STRING_REPORTER                     reporter;
 
-            parser.Parse( rules, &reporter );
-            BOOST_REQUIRE_MESSAGE( !reporter.GetMessages().Contains( wxS( "ERROR:" ) ),
-                                   reporter.GetMessages() );
-            BOOST_REQUIRE_EQUAL( rules.size(), 1 );
-            BOOST_REQUIRE( rules.front()->m_Condition );
-            reporter.Clear();
+    parser.Parse( rules, &reporter );
+    BOOST_CHECK( reporter.GetMessages().Contains( wxS( "ERROR:" ) ) );
 
-            BOOST_CHECK( !rules.front()->m_Condition->EvaluateFor(
-                    &trackA, &trackB, CLEARANCE_CONSTRAINT, F_Cu, &reporter ) );
-
-            wxString messages = reporter.GetMessages();
-            BOOST_CHECK( !messages.Contains( wxS( "stack overflow" ) ) );
-            BOOST_CHECK_EQUAL( messages.Replace( wxS( "Malformed expression" ), wxEmptyString ), 2 );
-
-            // Also exercise the reused thread-local context used by DRC without a reporter.
-            BOOST_CHECK( !rules.front()->m_Condition->EvaluateFor(
-                    &trackA, &trackB, CLEARANCE_CONSTRAINT, F_Cu ) );
-
-            DRC_RULE_CONDITION validCondition( wxS( "A.Layer == 'B.Cu' && B.Layer == 'F.Cu'" ) );
-            BOOST_REQUIRE( validCondition.Compile( nullptr ) );
-            BOOST_CHECK( validCondition.EvaluateFor(
-                    &trackA, &trackB, CLEARANCE_CONSTRAINT, F_Cu ) );
-        }
-    }
+    // Conditions are commutative, so one that is false for (A,B) must be retried as (B,A).
+    DRC_RULE_CONDITION validCondition( wxS( "A.Layer == 'B.Cu' && B.Layer == 'F.Cu'" ) );
+    BOOST_REQUIRE( validCondition.Compile( nullptr ) );
+    BOOST_CHECK( validCondition.EvaluateFor( &trackA, &trackB, CLEARANCE_CONSTRAINT, F_Cu ) );
 }
 
 
@@ -983,6 +975,30 @@ BOOST_AUTO_TEST_CASE( PairConditionsInSingleItemRules )
             DRC_RULES_PARSER parser( wxS( "(version 1)(rule test " ) + body + wxS( ")" ), wxS( "preflight" ) );
             parser.Parse( rules, &reporter );
             BOOST_CHECK_MESSAGE( !reporter.GetMessages().Contains( wxS( "ERROR:" ) ), reporter.GetMessages() );
+        }
+    }
+}
+
+
+BOOST_AUTO_TEST_CASE( AssertionExpressionFailsRuleFile )
+{
+    PROPERTY_MANAGER::Instance().Rebuild();
+
+    for( const wxString& expression :
+         { wxString( "A.unknownMethod(1mm)" ), wxString( "A.existsOnLayer('F.Cu','B.Cu')" ),
+           wxString( "A.Track_Width > 0.1mm" ) } )
+    {
+        BOOST_TEST_CONTEXT( expression )
+        {
+            wxString source = wxS( "(version 1)(rule test (constraint assertion \"" ) + expression + wxS( "\"))" );
+            std::vector<std::shared_ptr<DRC_RULE>> rules;
+            DRC_RULES_PARSER                       parser( source, wxS( "assertion expression" ) );
+
+            BOOST_CHECK_EXCEPTION( parser.Parse( rules, nullptr ), PARSE_ERROR,
+                                   []( const PARSE_ERROR& error )
+                                   {
+                                       return error.What().Contains( wxS( "Could not parse expression" ) );
+                                   } );
         }
     }
 }

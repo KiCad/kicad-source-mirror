@@ -725,6 +725,12 @@ LIBEVAL::FUNC_CALL_REF PCBEXPR_UCODE::CreateFuncCall( const wxString& aName )
 }
 
 
+std::optional<size_t> PCBEXPR_UCODE::GetFuncArgCount( const wxString& aName ) const
+{
+    return PCBEXPR_BUILTIN_FUNCTIONS::Instance().GetArgCount( aName.Lower() );
+}
+
+
 std::unique_ptr<LIBEVAL::VAR_REF> PCBEXPR_UCODE::CreateVarRef( const wxString& aVar,
                                                                const wxString& aField )
 {

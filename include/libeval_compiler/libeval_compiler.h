@@ -536,6 +536,9 @@ public:
         return nullptr;
     }
 
+    /// Empty when the function table does not declare argument counts.
+    virtual std::optional<size_t> GetFuncArgCount( const wxString& aName ) const { return std::nullopt; }
+
 protected:
     std::vector<UOP*> m_ucode;
     bool              m_hasJumps = false;   // any short-circuit jumps? lets Run() skip the jump loop

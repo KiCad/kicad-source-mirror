@@ -770,7 +770,9 @@ void DRC_RULES_PARSER::parseConstraint( DRC_RULE* aRule )
         if( IsSymbol( token ) )
         {
             c.m_Test = new DRC_RULE_CONDITION( FromUTF8() );
-            c.m_Test->Compile( m_reporter, CurLineNumber(), CurOffset() );
+
+            if( !c.m_Test->Compile( m_reporter, CurLineNumber(), CurOffset() ) )
+                reportError( wxString::Format( _( "Could not parse expression '%s'." ), FromUTF8() ) );
 
             if( c.m_Test->RequiresPairItems() )
                 reportError( _( "Item 'B' is not available in assertion expressions." ) );

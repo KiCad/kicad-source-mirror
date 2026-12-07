@@ -346,6 +346,7 @@ bool COMPILER::Compile( const wxString& aString, UCODE* aCode, CONTEXT* aPreflig
 
     m_tree = nullptr;
     m_parseFinished = false;
+    m_errorStatus.pendingError = false;
     T_TOKEN tok( defaultToken );
 
     libeval_dbg(0, "str: '%s' empty: %d\n", aString.c_str(), !!aString.empty() );
@@ -1001,12 +1002,21 @@ bool COMPILER::generateUCode( UCODE* aCode, CONTEXT* aPreflightContext )
                     wxString functionName = formatNode( node->leaf[1]->leaf[0] );
                     auto  func = aCode->CreateFuncCall( functionName );
                     std::vector<TREE_NODE*> params = squashParamList( node->leaf[1]->leaf[1] );
+                    std::optional<size_t>   argCount = aCode->GetFuncArgCount( functionName );
+                    bool                    argCountOk = !argCount || params.size() == *argCount;
 
                     libeval_dbg( 10, "emit func call: %s\n", functionName );
 
                     if( !func )
                     {
                         msg.Printf( _( "Unrecognized function '%s'" ), functionName );
+                        reportError( CST_CODEGEN, msg, node->leaf[0]->srcPos + 1 );
+                    }
+                    else if( !argCountOk )
+                    {
+                        msg.Printf( wxPLURAL( "Function '%s' takes %d argument", "Function '%s' takes %d arguments",
+                                              (int) *argCount ),
+                                    functionName, (int) *argCount );
                         reportError( CST_CODEGEN, msg, node->leaf[0]->srcPos + 1 );
                     }
 
@@ -1018,7 +1028,7 @@ bool COMPILER::generateUCode( UCODE* aCode, CONTEXT* aPreflightContext )
                                 return param->op == TR_STRING || param->op == TR_NUMBER;
                             } );
 
-                    if( func && literalArgs )
+                    if( func && argCountOk && literalArgs )
                     {
                         bool overflow = false;
 
@@ -1231,6 +1241,8 @@ bool COMPILER::generateUCode( UCODE* aCode, CONTEXT* aPreflightContext )
         stack.pop_back();
     }
 
+    bool ok = !m_errorStatus.pendingError;
+
     // Report the common error condition of a single numeric value with no units (which will result in
     // nanometers, and rarely leads to anything useful).
     // Reporting missing units with multiple numeric values is far more complicated as we have to
@@ -1244,7 +1256,7 @@ bool COMPILER::generateUCode( UCODE* aCode, CONTEXT* aPreflightContext )
 
     libeval_dbg(2,"dump: \n%s\n", aCode->Dump().c_str() );
 
-    return true;
+    return ok;
 }
 
 
