@@ -6363,6 +6363,7 @@ SCH_IO_ALTIUM::ParseLibFile( const ALTIUM_COMPOUND_FILE& aAltiumLibFile )
             valField.SetText( name );
 
         symbol->SetName( name );
+        symbol->SetLibId( AltiumToKiCadLibID( getLibName(), name ) );
         ret[name] = symbol;
     }
 

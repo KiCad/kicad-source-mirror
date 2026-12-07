@@ -25,6 +25,7 @@
 #include <confirm.h>
 #include <kidialog.h>
 #include <macros.h>
+#include <name_validation.h>
 #include <string_utils.h>
 #include <pcb_edit_frame.h>
 #include <eda_list_dialog.h>
@@ -499,6 +500,19 @@ wxString PCB_BASE_EDIT_FRAME::SelectLibrary( const wxString& aDialogTitle, const
 
         case wxID_OK:
             libraryName = dlg.GetTextSelection();
+
+            if( libraryName.IsEmpty() )
+            {
+                DisplayError( this, _( "A library must be specified." ) );
+                break;
+            }
+            else if( LIB_ID::FixIllegalLibNicknameChars( libraryName ) != UTF8( libraryName ) )
+            {
+                DisplayError( this, wxString::Format( _( "Library name may not contain '%s'." ),
+                                                      GetLibNicknameForbiddenCharsForDisplay() ) );
+                break;
+            }
+
             Prj().SetRString( PROJECT::PCB_LIB_NICKNAME, libraryName );
             dlg.GetExtraCheckboxValues();
             return libraryName;
@@ -508,11 +522,22 @@ wxString PCB_BASE_EDIT_FRAME::SelectLibrary( const wxString& aDialogTitle, const
             wxFileName fn = CreateNewLibrary( _( "New Footprint Library" ),
                                               Prj().GetRString( PROJECT::PCB_LIB_PATH ) );
 
-            if( !fn.GetFullPath().IsEmpty() )
+            libraryName = fn.GetName();
+
+            if( fn.GetFullPath().IsEmpty() )
             {
-                Prj().SetRString( PROJECT::PCB_LIB_PATH, fn.GetPath() );
-                Prj().SetRString( PROJECT::PCB_LIB_NICKNAME, fn.GetName() );
+                // Error message here would just be nagging....
+                break;
             }
+            else if( LIB_ID::FixIllegalLibNicknameChars( libraryName ) != UTF8( libraryName ) )
+            {
+                DisplayError( this, wxString::Format( _( "Library name may not contain '%s'." ),
+                                                      GetLibNicknameForbiddenCharsForDisplay() ) );
+                break;
+            }
+
+            Prj().SetRString( PROJECT::PCB_LIB_PATH, fn.GetPath() );
+            Prj().SetRString( PROJECT::PCB_LIB_NICKNAME, fn.GetName() );
             break;
         }
 
@@ -571,6 +596,8 @@ bool PCB_BASE_EDIT_FRAME::AddLibrary( const wxString& aDialogTitle, const wxStri
     // In this case, the extension is part of the library name
     if( lib_type == PCB_IO_MGR::KICAD_SEXP && fn.GetExt() != FILEEXT::KiCadFootprintLibPathExtension )
         libName = fn.GetFullName();
+
+    libName = LIB_ID::FixIllegalLibNicknameChars( libName );
 
     // try to use path normalized to an environmental variable or project path
     wxString normalizedPath = NormalizePath( libPath, &Pgm().GetLocalEnvVariables(), &Prj() );
@@ -703,9 +730,19 @@ void PCB_EDIT_FRAME::ExportFootprintsToLibrary( bool aStoreInNewLib )
     if( aStoreInNewLib )
     {
         wxFileName fn = CreateNewLibrary( _( "New Footprint Library" ), Prj().GetRString( PROJECT::PCB_LIB_PATH ) );
+        wxString   libName = fn.GetPath();
 
-        if( fn.GetFullPath().IsEmpty() )
+        if( libName.IsEmpty() )
+        {
+            DisplayError( this, _( "A library must be specified." ) );
             return;
+        }
+        else if( LIB_ID::FixIllegalLibNicknameChars( libName ) != UTF8( libName ) )
+        {
+            DisplayError( this, wxString::Format( _( "Library name may not contain '%s'." ),
+                                                  GetLibNicknameForbiddenCharsForDisplay() ) );
+            return;
+        }
 
         Prj().SetRString( PROJECT::PCB_LIB_PATH, fn.GetPath() );
         nickname = fn.GetName();
@@ -956,8 +993,7 @@ bool FOOTPRINT_EDIT_FRAME::DuplicateFootprint( FOOTPRINT* aFootprint )
 }
 
 
-bool FOOTPRINT_EDIT_FRAME::SaveFootprintInLibrary( FOOTPRINT* aFootprint,
-                                                   const wxString& aLibraryName )
+bool FOOTPRINT_EDIT_FRAME::SaveFootprintInLibrary( FOOTPRINT* aFootprint, const wxString& aLibraryName )
 {
     // Every way of writing a footprint into a library comes through here, so a released one is refused here
     if( RefuseReleasedChange( LIB_ID( aLibraryName, aFootprint->GetFPID().GetLibItemName() ) ) )
@@ -1178,9 +1214,7 @@ public:
         m_fpNameCtrl = new wxTextCtrl( this, wxID_ANY, aFootprintName );
         bNameSizer->Add( m_fpNameCtrl, 1, wxALIGN_CENTER_VERTICAL|wxALL, 5 );
 
-        wxTextValidator nameValidator( wxFILTER_EXCLUDE_CHAR_LIST );
-        nameValidator.SetCharExcludes( FOOTPRINT::StringLibNameInvalidChars( false ) );
-        m_fpNameCtrl->SetValidator( nameValidator );
+        m_fpNameCtrl->SetValidator( LIB_ITEM_NAME_VALIDATOR() );
 
         wxButton* newLibraryButton = new wxButton( this, ID_MAKE_NEW_LIBRARY, _( "New Library..." ) );
         m_ButtonsSizer->Prepend( 80, 20 );
@@ -1267,10 +1301,22 @@ bool FOOTPRINT_EDIT_FRAME::SaveFootprintAs( FOOTPRINT* aFootprint )
                         wxMessageBox( _( "A library must be specified." ) );
                         return false;
                     }
+                    else if( LIB_ID::FixIllegalLibNicknameChars( newLib ) != UTF8( newLib ) )
+                    {
+                        wxMessageBox( wxString::Format( _( "Library name may not contain '%s'." ),
+                                                        GetLibNicknameForbiddenCharsForDisplay() ) );
+                        return false;
+                    }
 
                     if( newName.IsEmpty() )
                     {
                         wxMessageBox( _( "Footprint must have a name." ) );
+                        return false;
+                    }
+                    else if( LIB_ID::FixIllegalLibItemChars( newName ) != UTF8( newName ) )
+                    {
+                        wxMessageBox( wxString::Format( _( "Footprint name may not contain '%s'." ),
+                                                        GetLibFilenameForbiddenCharsForDisplay() ) );
                         return false;
                     }
 
@@ -1323,8 +1369,7 @@ bool FOOTPRINT_EDIT_FRAME::SaveFootprintAs( FOOTPRINT* aFootprint )
         }
         else if( ret == ID_MAKE_NEW_LIBRARY )
         {
-            wxFileName fn = CreateNewLibrary( _( "New Footprint Library" ),
-                                              Prj().GetRString( PROJECT::PCB_LIB_PATH ) );
+            wxFileName fn = CreateNewLibrary( _( "New Footprint Library" ), Prj().GetRString( PROJECT::PCB_LIB_PATH ) );
 
             if( fn.GetFullPath().IsEmpty() )
                 continue;
@@ -1486,7 +1531,7 @@ FOOTPRINT* PCB_BASE_FRAME::CreateNewFootprint( wxString aFootprintName, const wx
     {
         PCB_TEXT* textItem = new PCB_TEXT( footprint );
         textItem->SetText( settings.m_DefaultFPTextItems[i].m_Text );
-        txt_layer = (PCB_LAYER_ID) settings.m_DefaultFPTextItems[i].m_Layer;
+        txt_layer = settings.m_DefaultFPTextItems[i].m_Layer;
         textItem->SetLayer( txt_layer );
         default_pos.y += settings.GetTextSize( txt_layer ).y / 2;
         textItem->SetPosition( default_pos );

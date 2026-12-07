@@ -3536,31 +3536,6 @@ const BOX2I FOOTPRINT::ViewBBox() const
 }
 
 
-bool FOOTPRINT::IsLibNameValid( const wxString & aName )
-{
-    const wxChar * invalids = StringLibNameInvalidChars( false );
-
-    if( aName.find_first_of( invalids ) != std::string::npos )
-        return false;
-
-    return true;
-}
-
-
-const wxChar* FOOTPRINT::StringLibNameInvalidChars( bool aUserReadable )
-{
-    // Filename rules are a superset of LIB_ID rules; the machine-readable list is the shared
-    // source of truth, while the human-readable spelling stays local.
-    static const wxString invalidChars = GetLibFilenameForbiddenChars();
-    static const wxChar invalidCharsReadable[] = wxT("% $ < > 'tab' 'return' 'line feed' \\ \" / :");
-
-    if( aUserReadable )
-        return invalidCharsReadable;
-    else
-        return invalidChars.wc_str();
-}
-
-
 void FOOTPRINT::Move( const VECTOR2I& aMoveVector )
 {
     if( aMoveVector.x == 0 && aMoveVector.y == 0 )

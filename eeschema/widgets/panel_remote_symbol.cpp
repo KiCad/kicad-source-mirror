@@ -243,10 +243,11 @@ void PANEL_REMOTE_SYMBOL::BindWebViewLoaded()
 
 wxFileName PANEL_REMOTE_SYMBOL::cookieFilePath( const wxString& aProviderId ) const
 {
+    wxString   filename = SanitizeRemoteFileComponent( aProviderId, wxS( "provider" ), true ) + wxS( ".json" );
     wxFileName cookieFile( wxStandardPaths::Get().GetUserDataDir(), wxEmptyString );
     cookieFile.AppendDir( wxS( "remote-provider-cookies" ) );
     cookieFile.Mkdir( wxS_DIR_DEFAULT, wxPATH_MKDIR_FULL );
-    cookieFile.SetFullName( SanitizeRemoteFileComponent( aProviderId, wxS( "provider" ), true ) + wxS( ".json" ) );
+    cookieFile.SetFullName( LIB_ID::FixIllegalLibItemChars( filename ) );
     return cookieFile;
 }
 
@@ -1000,6 +1001,26 @@ void PANEL_REMOTE_SYMBOL::handleRpcMessage( const nlohmann::json& aMessage )
 bool PANEL_REMOTE_SYMBOL::receiveSymbol( const nlohmann::json& aParams, const std::vector<uint8_t>& aPayload,
                                          wxString& aError, const std::vector<LIB_ID>& aFootprintLinks )
 {
+    if( !m_frame )
+    {
+        aError = _( "No schematic editor is available to store symbols." );
+        return false;
+    }
+
+    SYMBOL_LIBRARY_ADAPTER* adapter = PROJECT_SCH::SymbolLibAdapter( &m_frame->Prj() );
+    EESCHEMA_SETTINGS*      settings = GetAppSettings<EESCHEMA_SETTINGS>( "eeschema" );
+
+    if( !adapter )
+    {
+        aError = _( "Unable to access the symbol library manager." );
+        return false;
+    }
+    else if( !settings )
+    {
+        aError = _( "Unable to load schematic settings." );
+        return false;
+    }
+
     const wxString mode = RemoteProviderJsonString( aParams, "mode" );
     const bool placeAfterDownload = mode.IsSameAs( wxS( "PLACE" ), false );
 
@@ -1015,20 +1036,6 @@ bool PANEL_REMOTE_SYMBOL::receiveSymbol( const nlohmann::json& aParams, const st
         return false;
     }
 
-    if( !m_frame )
-    {
-        aError = _( "No schematic editor is available to store symbols." );
-        return false;
-    }
-
-    EESCHEMA_SETTINGS* settings = GetAppSettings<EESCHEMA_SETTINGS>( "eeschema" );
-
-    if( !settings )
-    {
-        aError = _( "Unable to load schematic settings." );
-        return false;
-    }
-
     wxFileName baseDir;
 
     if( !EnsureRemoteDestinationRoot( baseDir, aError ) )
@@ -1036,12 +1043,19 @@ bool PANEL_REMOTE_SYMBOL::receiveSymbol( const nlohmann::json& aParams, const st
 
     wxFileName symDir = baseDir;
     symDir.AppendDir( wxS( "symbols" ) );
-    symDir.Mkdir( wxS_DIR_DEFAULT, wxPATH_MKDIR_FULL );
+
+    if( !symDir.Mkdir( wxS_DIR_DEFAULT, wxPATH_MKDIR_FULL ) )
+        return false;
 
     wxString libItemName = RemoteProviderJsonString( aParams, "name" );
 
     if( libItemName.IsEmpty() )
         libItemName = wxS( "symbol" );
+
+    std::unique_ptr<LIB_SYMBOL> downloadedSymbol = LoadRemoteSymbolFromPayload( aPayload, libItemName, aError );
+
+    if( !downloadedSymbol )
+        return false;
 
     wxString libraryName = RemoteProviderJsonString( aParams, "library" );
 
@@ -1053,37 +1067,24 @@ bool PANEL_REMOTE_SYMBOL::receiveSymbol( const nlohmann::json& aParams, const st
                                 + SanitizeRemoteFileComponent( libraryName, wxS( "symbols" ), true );
 
     wxFileName outFile( symDir );
-    outFile.SetFullName( nickname + wxS( ".kicad_sym" ) );
-
-    SYMBOL_LIBRARY_ADAPTER* adapter = PROJECT_SCH::SymbolLibAdapter( &m_frame->Prj() );
-
-    if( !adapter )
-    {
-        aError = _( "Unable to access the symbol library manager." );
-        return false;
-    }
-
-    std::unique_ptr<LIB_SYMBOL> downloadedSymbol = LoadRemoteSymbolFromPayload( aPayload, libItemName, aError );
-
-    if( !downloadedSymbol )
-        return false;
+    outFile.SetFullName( LIB_ID::FixIllegalLibNicknameChars( nickname ) + wxS( ".kicad_sym" ) );
 
     downloadedSymbol->SetName( libItemName );
     LIB_ID savedId;
-    savedId.SetLibNickname( nickname );
-    savedId.SetLibItemName( libItemName );
+    savedId.SetLibNickname( LIB_ID::FixIllegalLibNicknameChars( nickname ) );
+    savedId.SetLibItemName( LIB_ID::FixIllegalLibItemChars( libItemName ) );
     downloadedSymbol->SetLibId( savedId );
 
     ApplyFootprintLinks( *downloadedSymbol, aFootprintLinks );
 
-    if( !SaveRemoteSymbolToLibrary( *adapter, outFile, nickname, settings->m_RemoteSymbol.add_to_global_table,
+    if( !SaveRemoteSymbolToLibrary( *adapter, outFile, savedId.GetLibNickname(), settings->m_RemoteSymbol.add_to_global_table,
                                     std::move( downloadedSymbol ), aError ) )
     {
         return false;
     }
 
     if( placeAfterDownload )
-        return PlaceRemoteDownloadedSymbol( m_frame, nickname, libItemName, aError );
+        return PlaceRemoteDownloadedSymbol( m_frame, savedId.GetLibNickname(), savedId.GetLibItemName(), aError );
 
     return true;
 }
@@ -1319,7 +1320,9 @@ bool PANEL_REMOTE_SYMBOL::receive3DModel( const nlohmann::json& aParams, const s
 
     wxFileName modelDir = baseDir;
     modelDir.AppendDir( RemoteLibraryPrefix() + wxS( "_3d" ) );
-    modelDir.Mkdir( wxS_DIR_DEFAULT, wxPATH_MKDIR_FULL );
+
+    if( !modelDir.Mkdir( wxS_DIR_DEFAULT, wxPATH_MKDIR_FULL ) )
+        return false;
 
     wxString fileName = RemoteProviderJsonString( aParams, "name" );
 
@@ -1327,6 +1330,7 @@ bool PANEL_REMOTE_SYMBOL::receive3DModel( const nlohmann::json& aParams, const s
         fileName = RemoteLibraryPrefix() + wxS( "_model.step" );
 
     fileName = SanitizeRemoteFileComponent( fileName, RemoteLibraryPrefix() + wxS( "_model.step" ) );
+    fileName = LIB_ID::FixIllegalLibItemChars( fileName );
 
     wxFileName outFile( modelDir );
     outFile.SetFullName( fileName );
@@ -1344,7 +1348,9 @@ bool PANEL_REMOTE_SYMBOL::receiveSPICEModel( const nlohmann::json& aParams, cons
 
     wxFileName spiceDir = baseDir;
     spiceDir.AppendDir( RemoteLibraryPrefix() + wxS( "_spice" ) );
-    spiceDir.Mkdir( wxS_DIR_DEFAULT, wxPATH_MKDIR_FULL );
+
+    if( !spiceDir.Mkdir( wxS_DIR_DEFAULT, wxPATH_MKDIR_FULL ) )
+        return false;
 
     wxString fileName = RemoteProviderJsonString( aParams, "name" );
 
@@ -1352,6 +1358,7 @@ bool PANEL_REMOTE_SYMBOL::receiveSPICEModel( const nlohmann::json& aParams, cons
         fileName = RemoteLibraryPrefix() + wxS( "_model.cir" );
 
     fileName = SanitizeRemoteFileComponent( fileName, RemoteLibraryPrefix() + wxS( "_model.cir" ) );
+    fileName = LIB_ID::FixIllegalLibItemChars( fileName );
 
     if( !fileName.Lower().EndsWith( wxS( ".cir" ) ) )
         fileName += wxS( ".cir" );

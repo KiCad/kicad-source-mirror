@@ -45,10 +45,10 @@
  * any characters that would prevent file creation on any platform.  The characters \/:*?|"<>
  * are illegal and filtered by the validator.
  */
-class FOOTPRINT_NAME_VALIDATOR : public wxTextValidator
+class LIB_ITEM_NAME_VALIDATOR : public wxTextValidator
 {
 public:
-    FOOTPRINT_NAME_VALIDATOR( wxString* aValue = nullptr );
+    LIB_ITEM_NAME_VALIDATOR( wxString* aValue = nullptr );
 };
 
 

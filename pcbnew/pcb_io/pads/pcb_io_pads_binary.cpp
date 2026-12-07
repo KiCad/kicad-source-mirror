@@ -303,10 +303,10 @@ void PCB_IO_PADS_BINARY::loadNets()
 
 void PCB_IO_PADS_BINARY::loadFootprints()
 {
-    const auto& decals = m_parser->GetPartDecals();
-    const auto& parts = m_parser->GetParts();
+    const std::map<std::string, PADS_IO::PART_DECAL>& decals = m_parser->GetPartDecals();
+    const std::vector<PADS_IO::PART>&                 parts = m_parser->GetParts();
 
-    for( const auto& padsPart : parts )
+    for( const PADS_IO::PART& padsPart : parts )
     {
         FOOTPRINT* footprint = new FOOTPRINT( m_loadBoard );
         footprint->SetReference( PADS_COMMON::ConvertText( padsPart.name ) );
@@ -317,14 +317,10 @@ void PCB_IO_PADS_BINARY::loadFootprints()
         footprint->SetPath( path );
 
         std::string decalName = padsPart.decal;
+        wxString    partName = PADS_COMMON::ConvertText( !decalName.empty() ?  decalName : padsPart.name );
 
         LIB_ID fpid;
-
-        if( !decalName.empty() )
-            fpid.SetLibItemName( PADS_COMMON::ConvertText( decalName ) );
-        else
-            fpid.SetLibItemName( PADS_COMMON::ConvertText( padsPart.name ) );
-
+        fpid.SetLibItemName( LIB_ID::FixIllegalLibItemChars( partName ) );
         footprint->SetFPID( fpid );
 
         // A part referencing a *PARTTYPE alias (often a manufacturer part number) shows that
@@ -347,7 +343,8 @@ void PCB_IO_PADS_BINARY::loadFootprints()
             if( m_reporter )
             {
                 m_reporter->Report( wxString::Format( _( "Part '%s': decal '%s' not found, no pads created" ),
-                                                      padsPart.name, decalName ),
+                                                      padsPart.name,
+                                                      decalName ),
                                     RPT_SEVERITY_WARNING );
             }
         }

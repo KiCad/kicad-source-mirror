@@ -632,8 +632,8 @@ SCH_SHEET* SCH_IO_PADS::LoadSchematicFile( const wxString& aFileName, SCHEMATIC*
 
                     const PADS_SCH::SYMBOL_DEF* symDef = parser.GetSymbolDef( decalName );
 
-                    connectorPinNumber =
-                            ptDef.is_connector ? extractConnectorPinNumber( part.reference ) : std::string();
+                    connectorPinNumber = ptDef.is_connector ? extractConnectorPinNumber( part.reference )
+                                                            : std::string();
 
                     if( symDef && !connectorPinNumber.empty() )
                     {
@@ -756,8 +756,8 @@ SCH_SHEET* SCH_IO_PADS::LoadSchematicFile( const wxString& aFileName, SCHEMATIC*
             else
             {
                 LIB_ID libId;
-                libId.SetLibNickname( wxT( "pads_import" ) );
-                libId.SetLibItemName( wxString::FromUTF8( libItemName ) );
+                libId.SetLibNickname( LIB_ID::FixIllegalLibNicknameChars( wxT( "pads_import" ) ) );
+                libId.SetLibItemName( LIB_ID::FixIllegalLibItemChars( libItemName ) );
                 symbol->SetLibId( libId );
 
                 instanceSymbol = new LIB_SYMBOL( *libSymbol );

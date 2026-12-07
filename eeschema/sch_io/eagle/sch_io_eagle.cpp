@@ -2552,7 +2552,6 @@ EAGLE_LIBRARY* SCH_IO_EAGLE::loadLibrary( const ELIBRARY* aLibrary, EAGLE_LIBRAR
                     if( m_pi->LoadSymbol( getLibFileName().GetFullPath(), libName ) )
                     {
                         libName = aEagleLibrary->name + wxT( "_" ) + libName;
-                        libName = EscapeString( libName, CTX_LIBID );
                         libSymbol->SetName( libName );
                     }
 
@@ -2563,8 +2562,7 @@ EAGLE_LIBRARY* SCH_IO_EAGLE::loadLibrary( const ELIBRARY* aLibrary, EAGLE_LIBRAR
 
                     std::unique_ptr<LIB_SYMBOL> parentSymbol = std::make_unique<LIB_SYMBOL>( *libSymbol );
 
-                    m_pi->SaveSymbol( getLibFileName().GetFullPath(), std::move( parentSymbol ),
-                                      &properties );
+                    m_pi->SaveSymbol( getLibFileName().GetFullPath(), std::move( parentSymbol ), &properties );
 
                     // The plugin cache owns the parent symbol after the save, we cannot use it
                     // safely after handing it to the plugin.
@@ -2582,11 +2580,7 @@ EAGLE_LIBRARY* SCH_IO_EAGLE::loadLibrary( const ELIBRARY* aLibrary, EAGLE_LIBRAR
                         for( std::unique_ptr<LIB_SYMBOL>& symbol : derivedSymbols )
                         {
                             if( m_pi->LoadSymbol( getLibFileName().GetFullPath(), symbol->GetName() ) )
-                            {
-                                wxString tmp = aEagleLibrary->name + wxT( "_" ) + symbol->GetName();
-                                tmp = EscapeString( tmp, CTX_LIBID );
-                                symbol->SetName( tmp );
-                            }
+                                symbol->SetName( aEagleLibrary->name + wxT( "_" ) + symbol->GetName() );
 
                             std::unique_ptr<LIB_SYMBOL> derivedSymbol = std::make_unique<LIB_SYMBOL>( *symbol );
 

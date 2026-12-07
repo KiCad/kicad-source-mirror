@@ -79,8 +79,8 @@ static LIB_SYMBOL* LoadV3LibrarySymbolItem( const EASYEDAPRO::V3_DOC_PARSER&    
 
     LIB_SYMBOL& symbol = *symInfo.libSymbol;
 
-    symbol.SetLibId( EASYEDAPRO::ToKiCadLibID( aLibName, aSymbolName ) );
     symbol.SetName( aSymbolName );
+    symbol.SetLibId( EASYEDAPRO::ToKiCadLibID( aLibName, aSymbolName ) );
 
     if( device )
     {
@@ -377,9 +377,10 @@ SCH_SHEET* SCH_IO_EASYEDAPRO_V3::LoadSchematicFile( const wxString& aFileName, S
         if( !symInfo.libSymbol )
             continue;
 
+        symInfo.libSymbol->SetName( symMetaIt->second.title );
+
         LIB_ID libID = EASYEDAPRO::ToKiCadLibID( libName, symMetaIt->second.title );
         symInfo.libSymbol->SetLibId( libID );
-        symInfo.libSymbol->SetName( symMetaIt->second.title );
 
         symInfo.libSymbol->SetDescription( EASYEDAPRO::NormalizeEasyEDAText( symMetaIt->second.desc ) );
 
@@ -516,12 +517,12 @@ SCH_SHEET* SCH_IO_EASYEDAPRO_V3::LoadSchematicFile( const wxString& aFileName, S
         if( !deviceSymInfo.libSymbol )
             continue;
 
-        auto nameIt = deviceLibNames.find( devUuid );
+        auto     nameIt = deviceLibNames.find( devUuid );
         wxString itemName = ( nameIt != deviceLibNames.end() ) ? nameIt->second : device.title;
+        deviceSymInfo.libSymbol->SetName( itemName );
 
         LIB_ID libID = EASYEDAPRO::ToKiCadLibID( libName, itemName );
         deviceSymInfo.libSymbol->SetLibId( libID );
-        deviceSymInfo.libSymbol->SetName( itemName );
 
         if( auto fpUuid = get_opt( device.attributes, "Footprint" ) )
         {
@@ -555,11 +556,11 @@ SCH_SHEET* SCH_IO_EASYEDAPRO_V3::LoadSchematicFile( const wxString& aFileName, S
         if( !symInfo.libSymbol || symbolsFromDevices.contains( symbolUuid ) )
             continue;
 
-        wxString itemName = EASYEDAPRO::MakeUniqueLibName( usedLibNames, symInfo.libSymbol->GetName(),
-                                                           symbolUuid );
+        wxString itemName = EASYEDAPRO::MakeUniqueLibName( usedLibNames, symInfo.libSymbol->GetName(), symbolUuid );
+        symInfo.libSymbol->SetName( itemName );
+
         LIB_ID   libID = EASYEDAPRO::ToKiCadLibID( libName, itemName );
         symInfo.libSymbol->SetLibId( libID );
-        symInfo.libSymbol->SetName( itemName );
 
         m_importedLibSymbols.emplace_back( std::move( symInfo.libSymbol ) );
     }

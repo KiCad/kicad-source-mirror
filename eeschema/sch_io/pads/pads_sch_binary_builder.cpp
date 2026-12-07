@@ -640,8 +640,8 @@ namespace
 
         auto   symbol = std::make_unique<SCH_SYMBOL>();
         LIB_ID libId;
-        libId.SetLibNickname( wxS( "pads_import" ) );
-        libId.SetLibItemName( library->GetName() );
+        libId.SetLibNickname( LIB_ID::FixIllegalLibNicknameChars( wxS( "pads_import" ) ) );
+        libId.SetLibItemName( LIB_ID::FixIllegalLibItemChars( library->GetName() ) );
         symbol->SetLibId( libId );
         symbol->SetLibSymbol( library.release() );
         symbol->SetPosition( pagePoint( aLabel.position, aPageHeight ) );
@@ -1057,8 +1057,8 @@ namespace
 
         auto   symbol = std::make_unique<SCH_SYMBOL>();
         LIB_ID libId;
-        libId.SetLibNickname( wxS( "pads_import" ) );
-        libId.SetLibItemName( libraryName );
+        libId.SetLibNickname( LIB_ID::FixIllegalLibNicknameChars( wxS( "pads_import" ) ) );
+        libId.SetLibItemName( LIB_ID::FixIllegalLibItemChars( libraryName ) );
         symbol->SetLibId( libId );
         symbol->SetExcludedFromBoard( library->GetGraphicalPins( ALL_UNITS, ALL_BODY_STYLES ).empty() );
         symbol->SetLibSymbol( library.release() );

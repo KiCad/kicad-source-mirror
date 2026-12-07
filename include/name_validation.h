@@ -42,4 +42,7 @@ KICOMMON_API const wxString& GetLibIdForbiddenChars();
  */
 KICOMMON_API const wxString& GetLibFilenameForbiddenChars();
 
+KICOMMON_API const wxString& GetLibFilenameForbiddenCharsForDisplay();
+KICOMMON_API const wxString& GetLibNicknameForbiddenCharsForDisplay();
+
 #endif // NAME_VALIDATION_H

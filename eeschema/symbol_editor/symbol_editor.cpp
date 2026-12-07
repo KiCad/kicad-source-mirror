@@ -24,6 +24,7 @@
 #include <confirm.h>
 #include <kidialog.h>
 #include <kiway.h>
+#include <name_validation.h>
 #include <tool/tool_manager.h>
 #include <tool/actions.h>
 #include <widgets/wx_infobar.h>
@@ -875,7 +876,7 @@ protected:
         symbolName.Trim( true );
         symbolName.Trim( false );
         symbolName.Replace( " ", "_" );
-        return EscapeString( symbolName, CTX_LIBID );
+        return symbolName;
     }
 
     bool TransferDataToWindow() override
@@ -940,17 +941,29 @@ void SYMBOL_EDIT_FRAME::saveSymbolCopyAs( bool aOpenCopy )
                     wxMessageBox( _( "A library must be specified." ) );
                     return wxID_CANCEL;
                 }
+                else if( LIB_ID::FixIllegalLibNicknameChars( newLib ) != UTF8( newLib ) )
+                {
+                    wxMessageBox( wxString::Format( _( "Library name may not contain '%s'." ),
+                                                    GetLibNicknameForbiddenCharsForDisplay() ) );
+                    return wxID_CANCEL;
+                }
 
                 if( newName.IsEmpty() )
                 {
                     wxMessageBox( _( "Symbol must have a name." ) );
                     return wxID_CANCEL;
                 }
+                else if( LIB_ID::FixIllegalLibItemChars( newName ) != UTF8( newName ) )
+                {
+                    wxMessageBox( wxString::Format( _( "Symbol name may not contain '%s'." ),
+                                                    GetLibFilenameForbiddenCharsForDisplay() ) );
+                    return wxID_CANCEL;
+                }
 
                 if( m_libMgr->IsLibraryReadOnly( newLib ) )
                 {
-                    msg = wxString::Format( _( "Library '%s' is read-only. Choose a "
-                                               "different library to save the symbol '%s' to." ),
+                    msg = wxString::Format( _( "Library '%s' is read-only. Choose a different library to save "
+                                               "the symbol '%s' to." ),
                                             newLib,
                                             UnescapeString( newName ) );
                     wxMessageBox( msg );
@@ -966,8 +979,8 @@ void SYMBOL_EDIT_FRAME::saveSymbolCopyAs( bool aOpenCopy )
 
                 if( inAncestry )
                 {
-                    msg = wxString::Format( _( "Symbol '%s' cannot replace another symbol '%s' "
-                                               "that it descends from" ),
+                    msg = wxString::Format( _( "Symbol '%s' cannot replace another symbol '%s' that it descends "
+                                               "from." ),
                                             symbolName,
                                             UnescapeString( newName ) );
                     wxMessageBox( msg );
@@ -976,16 +989,17 @@ void SYMBOL_EDIT_FRAME::saveSymbolCopyAs( bool aOpenCopy )
 
                 if( inDescendents )
                 {
-                    msg = wxString::Format( _( "Symbol '%s' cannot replace another symbol '%s' "
-                                               "that is a descendent of it." ),
+                    msg = wxString::Format( _( "Symbol '%s' cannot replace another symbol '%s' that is a "
+                                               "descendent of it." ),
                                             symbolName,
                                             UnescapeString( newName ) );
                     wxMessageBox( msg );
                     return wxID_CANCEL;
                 }
 
-                const std::vector<wxString> conflicts =
-                        CheckForParentalChainConflicts( *m_libMgr, *symbol, flattenSymbol, newName, newLib );
+                const std::vector<wxString> conflicts = CheckForParentalChainConflicts( *m_libMgr, *symbol,
+                                                                                        flattenSymbol, newName,
+                                                                                        newLib );
 
                 for( const wxString& conflict : conflicts )
                 {
@@ -996,8 +1010,8 @@ void SYMBOL_EDIT_FRAME::saveSymbolCopyAs( bool aOpenCopy )
                 if( conflicts.size() == 1 && conflicts.front() == newName )
                 {
                     // The simplest case is when the symbol itself has a conflict
-                    msg = wxString::Format( _( "Symbol '%s' already exists in library '%s'. "
-                                               "Do you want to overwrite it?" ),
+                    msg = wxString::Format( _( "Symbol '%s' already exists in library '%s'. Do you want to "
+                                               "overwrite it?" ),
                                             UnescapeString( newName ),
                                             newLib );
 
@@ -1012,8 +1026,8 @@ void SYMBOL_EDIT_FRAME::saveSymbolCopyAs( bool aOpenCopy )
                     // if they want to overwrite all of them.
                     // A more complex UI might allow the user to re-parent the symbol to an
                     // existing symbol in the target lib, or rename all the parents somehow.
-                    msg = wxString::Format( _( "The following symbols in the inheritance chain of "
-                                               "'%s' already exist in library '%s':\n" ),
+                    msg = wxString::Format( _( "The following symbols in the inheritance chain of '%s' already "
+                                               "exist in library '%s':\n" ),
                                             UnescapeString( symbolName ),
                                             newLib );
 
@@ -1076,6 +1090,7 @@ void SYMBOL_EDIT_FRAME::saveSymbolCopyAs( bool aOpenCopy )
             done = true;
             break;
         }
+
         case ID_MAKE_NEW_LIBRARY:
         {
             wxFileName newLibrary( AddLibraryFile( true ) );
@@ -1672,73 +1687,110 @@ bool SYMBOL_EDIT_FRAME::saveLibrary( const wxString& aLibrary, SAVE_LIBRARY_AS a
 
     if( newPackedLibrary )
     {
-        SEARCH_STACK* search = PROJECT_SCH::SchSearchS( &prj );
+        bool done = false;
 
-        // Get a new name for the library
-        wxString default_path = prj.GetRString( PROJECT::SCH_LIB_PATH );
+        while( !done )
+        {
+            SEARCH_STACK* search = PROJECT_SCH::SchSearchS( &prj );
 
-        if( !default_path )
-            default_path = search->LastVisitedPath();
+            // Get a new name for the library
+            wxString default_path = prj.GetRString( PROJECT::SCH_LIB_PATH );
 
-        fn.SetName( aLibrary );
-        fn.SetExt( FILEEXT::KiCadSymbolLibFileExtension );
+            if( !default_path )
+                default_path = search->LastVisitedPath();
 
-        wxString wildcards = FILEEXT::KiCadSymbolLibFileWildcard();
-        wxString dlgPrompt;
-
-        if( aSaveType == SAVE_LIBRARY_AS::NEW )
-            dlgPrompt.Printf( _( "Save Library '%s' As..." ), aLibrary );
-        else
-            dlgPrompt.Printf( _( "Save Library '%s' As Packed Library..." ), aLibrary );
-
-        wxFileDialog dlg( this, dlgPrompt, default_path, fn.GetFullName(), wildcards,
-                          wxFD_SAVE | wxFD_OVERWRITE_PROMPT );
-
-        SYMBOL_LIBRARY_SAVE_AS_FILEDLG_HOOK saveAsHook( type );
-        dlg.SetCustomizeHook( saveAsHook );
-
-        KIPLATFORM::UI::AllowNetworkFileSystems( &dlg );
-
-        if( dlg.ShowModal() == wxID_CANCEL )
-            return false;
-
-        fn = dlg.GetPath();
-
-        prj.SetRString( PROJECT::SCH_LIB_PATH, fn.GetPath() );
-
-        if( fn.GetExt().IsEmpty() )
+            fn.SetName( aLibrary );
             fn.SetExt( FILEEXT::KiCadSymbolLibFileExtension );
 
-        if( !ConfirmAddedExtensionOverwrite( this, dlg.GetPath(), fn.GetFullPath() ) )
-            return false;
+            wxString wildcards = FILEEXT::KiCadSymbolLibFileWildcard();
+            wxString dlgPrompt;
 
-        type = saveAsHook.GetOption();
+            if( aSaveType == SAVE_LIBRARY_AS::NEW )
+                dlgPrompt.Printf( _( "Save Library '%s' As..." ), aLibrary );
+            else
+                dlgPrompt.Printf( _( "Save Library '%s' As Packed Library..." ), aLibrary );
+
+            wxFileDialog dlg( this, dlgPrompt, default_path, fn.GetFullName(), wildcards,
+                              wxFD_SAVE | wxFD_OVERWRITE_PROMPT );
+
+            SYMBOL_LIBRARY_SAVE_AS_FILEDLG_HOOK saveAsHook( type );
+            dlg.SetCustomizeHook( saveAsHook );
+
+            KIPLATFORM::UI::AllowNetworkFileSystems( &dlg );
+
+            if( dlg.ShowModal() == wxID_CANCEL )
+                return false;
+
+            fn = dlg.GetPath();
+
+            if( fn.GetFullPath().IsEmpty() )
+            {
+                wxMessageBox( _( "A library must be specified." ) );
+                continue;
+            }
+            else if( LIB_ID::FixIllegalLibNicknameChars( fn.GetName() ) != UTF8( fn.GetName() ) )
+            {
+                wxMessageBox( wxString::Format( _( "Library name may not contain '%s'." ),
+                                                GetLibNicknameForbiddenCharsForDisplay() ) );
+                continue;
+            }
+
+            prj.SetRString( PROJECT::SCH_LIB_PATH, fn.GetPath() );
+
+            if( fn.GetExt().IsEmpty() )
+                fn.SetExt( FILEEXT::KiCadSymbolLibFileExtension );
+
+            if( !ConfirmAddedExtensionOverwrite( this, dlg.GetPath(), fn.GetFullPath() ) )
+                return false;
+
+            type = saveAsHook.GetOption();
+            done = true;
+        }
     }
     else if( newUnpackedLibrary )
     {
-        SEARCH_STACK* search = PROJECT_SCH::SchSearchS( &prj );
+        bool done = false;
 
-        // Get a new name for the library
-        wxString default_path = prj.GetRString( PROJECT::SCH_LIB_PATH );
+        while( !done )
+        {
+            SEARCH_STACK* search = PROJECT_SCH::SchSearchS( &prj );
 
-        if( !default_path )
-            default_path = search->LastVisitedPath();
+            // Get a new name for the library
+            wxString default_path = prj.GetRString( PROJECT::SCH_LIB_PATH );
 
-        wxString dlgPrompt;
+            if( !default_path )
+                default_path = search->LastVisitedPath();
 
-        if( aSaveType == SAVE_LIBRARY_AS::NEW )
-            dlgPrompt.Printf( _( "Save Library '%s' As..." ), aLibrary );
-        else
-            dlgPrompt.Printf( _( "Save Library '%s' As Unpacked Library..." ), aLibrary );
+            wxString dlgPrompt;
 
-        wxDirDialog dlg( this, dlgPrompt, default_path );
+            if( aSaveType == SAVE_LIBRARY_AS::NEW )
+                dlgPrompt.Printf( _( "Save Library '%s' As..." ), aLibrary );
+            else
+                dlgPrompt.Printf( _( "Save Library '%s' As Unpacked Library..." ), aLibrary );
 
-        KIPLATFORM::UI::AllowNetworkFileSystems( &dlg );
+            wxDirDialog dlg( this, dlgPrompt, default_path );
 
-        if( dlg.ShowModal() == wxID_CANCEL )
-            return false;
+            KIPLATFORM::UI::AllowNetworkFileSystems( &dlg );
 
-        fn.SetPath( dlg.GetPath() );
+            if( dlg.ShowModal() == wxID_CANCEL || dlg.GetPath().IsEmpty() )
+                return false;
+
+            fn.SetPath( dlg.GetPath() );
+
+            if( fn.GetFullPath().IsEmpty() )
+            {
+                wxMessageBox( _( "A library must be specified." ) );
+                continue;
+            }
+            else if( LIB_ID::FixIllegalLibNicknameChars( fn.GetName() ) != UTF8( fn.GetName() ) )
+            {
+                wxMessageBox( wxString::Format( _( "Library name may not contain '%s'." ),
+                                                GetLibNicknameForbiddenCharsForDisplay() ) );
+                continue;
+            }
+
+            done = true;
+        }
     }
     else
     {

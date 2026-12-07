@@ -209,37 +209,36 @@ ALTIUM_COMPOUND_FILE::GetLibSymbols( const CFB::COMPOUND_FILE_ENTRY* aStart ) co
 
     std::map<wxString, ALTIUM_SYMBOL_DATA> folders;
 
-    m_reader->EnumFiles( root, 1, [&]( const CFB::COMPOUND_FILE_ENTRY* tentry,
-                                       const CFB::utf16string&, int ) -> int
-    {
-        wxString dirName = UTF16ToWstring( tentry->name, tentry->nameLen / 2 - 1 );
+    m_reader->EnumFiles( root, 1,
+            [&]( const CFB::COMPOUND_FILE_ENTRY* tentry, const CFB::utf16string&, int ) -> int
+            {
+                wxString dirName = UTF16ToWstring( tentry->name, tentry->nameLen / 2 - 1 );
 
-        if( m_reader->IsStream( tentry ) )
-            return 0;
+                if( m_reader->IsStream( tentry ) )
+                    return 0;
 
-        m_reader->EnumFiles( tentry, 1,
-                    [&]( const CFB::COMPOUND_FILE_ENTRY* entry,
-                         const CFB::utf16string&, int ) -> int
-                    {
-                        std::wstring fileName = UTF16ToWstring( entry->name, entry->nameLen / 2 - 1 );
+                m_reader->EnumFiles( tentry, 1,
+                            [&]( const CFB::COMPOUND_FILE_ENTRY* entry, const CFB::utf16string&, int ) -> int
+                            {
+                                std::wstring fileName = UTF16ToWstring( entry->name, entry->nameLen / 2 - 1 );
 
-                        if( m_reader->IsStream( entry ) && fileName == L"Data" )
-                            folders[dirName].m_symbol = entry;
+                                if( m_reader->IsStream( entry ) && fileName == L"Data" )
+                                    folders[dirName].m_symbol = entry;
 
-                        if( m_reader->IsStream( entry ) && fileName == L"PinFrac" )
-                            folders[dirName].m_pinsFrac = entry;
+                                if( m_reader->IsStream( entry ) && fileName == L"PinFrac" )
+                                    folders[dirName].m_pinsFrac = entry;
 
-                        if( m_reader->IsStream( entry ) && fileName == L"PinWideText" )
-                            folders[dirName].m_pinsWideText = entry;
+                                if( m_reader->IsStream( entry ) && fileName == L"PinWideText" )
+                                    folders[dirName].m_pinsWideText = entry;
 
-                        if( m_reader->IsStream( entry ) && fileName == L"PinTextData" )
-                            folders[dirName].m_pinsTextData = entry;
+                                if( m_reader->IsStream( entry ) && fileName == L"PinTextData" )
+                                    folders[dirName].m_pinsTextData = entry;
 
-                        return 0;
-                    } );
+                                return 0;
+                            } );
 
-        return 0;
-    } );
+                return 0;
+            } );
 
     return folders;
 }

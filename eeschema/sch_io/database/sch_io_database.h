@@ -79,7 +79,7 @@ public:
     void CheckLibrary( const wxString& aLibraryPath,
                        const std::map<std::string, UTF8>* aProperties = nullptr ) override;
 
-    LIB_SYMBOL* LoadSymbol( const wxString& aLibraryPath, const wxString& aAliasName,
+    LIB_SYMBOL* LoadSymbol( const wxString& aLibraryPath, const wxString& aSymbolName,
                             const std::map<std::string, UTF8>* aProperties = nullptr ) override;
 
     bool SupportsSubLibraries() const override { return true; }

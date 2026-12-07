@@ -1450,7 +1450,7 @@ wxString SYMBOL_EDIT_FRAME::AddLibraryFile( bool aCreateNew )
     wxCHECK( optTable.has_value(), wxEmptyString );
     LIBRARY_TABLE* table = optTable.value();
 
-    wxString libName = fn.GetName();
+    wxString libName = LIB_ID::FixIllegalLibNicknameChars( fn.GetName() );
 
     if( libName.IsEmpty() )
         return wxEmptyString;

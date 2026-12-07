@@ -25,6 +25,7 @@
 
 #include <memory>
 
+#include <name_validation.h>
 #include <advanced_config.h>
 #include <string_utils.h>
 #include <pgm_base.h>
@@ -487,7 +488,7 @@ int FOOTPRINT_EDITOR_CONTROL::DuplicateFootprint( const TOOL_EVENT& aEvent )
 
 int FOOTPRINT_EDITOR_CONTROL::RenameFootprint( const TOOL_EVENT& aEvent )
 {
-    FOOTPRINT_NAME_VALIDATOR   charValidator;
+    LIB_ITEM_NAME_VALIDATOR    charValidator;
     LIBRARY_EDITOR_CONTROL*    libTool   = m_toolMgr->GetTool<LIBRARY_EDITOR_CONTROL>();
     FOOTPRINT_LIBRARY_ADAPTER* adapter = PROJECT_PCB::FootprintLibAdapter( &m_frame->Prj() );
 
@@ -505,6 +506,12 @@ int FOOTPRINT_EDITOR_CONTROL::RenameFootprint( const TOOL_EVENT& aEvent )
                 if( newName.IsEmpty() )
                 {
                     wxMessageBox( _( "Footprint must have a name." ) );
+                    return false;
+                }
+                else if( LIB_ID::FixIllegalLibItemChars( newName ) != UTF8( newName ) )
+                {
+                    wxMessageBox( wxString::Format( _( "Footprint name may not contain '%s'." ),
+                                                    GetLibFilenameForbiddenCharsForDisplay() ) );
                     return false;
                 }
 

@@ -398,15 +398,14 @@ FOOTPRINT* MICROWAVE_TOOL::createMicrowaveInductor( MICROWAVE_INDUCTOR_PATTERN& 
     }
 
     // Generate footprint. the value is also used as footprint name.
-    msg = wxT( "L" );
-    WX_TEXT_ENTRY_DIALOG cmpdlg( editFrame, _( "Component value:" ), _( "Create Microwave Footprint" ), msg );
-    cmpdlg.SetTextValidator( FOOTPRINT_NAME_VALIDATOR( &msg ) );
+    WX_TEXT_ENTRY_DIALOG cmpdlg( editFrame, _( "Component value:" ), _( "Create Microwave Footprint" ), wxT( "L" ) );
+    cmpdlg.SetTextValidator( LIB_ITEM_NAME_VALIDATOR() );
 
-    // TODO: why is this QuasiModal?
-    if( ( cmpdlg.ShowQuasiModal() != wxID_OK ) || msg.IsEmpty() )
+    if( ( cmpdlg.ShowModal() != wxID_OK ) || cmpdlg.GetValue().IsEmpty() )
         return nullptr;    //  Aborted by user
 
-    FOOTPRINT* footprint = editFrame->CreateNewFootprint( msg, wxEmptyString );
+    FOOTPRINT* footprint = editFrame->CreateNewFootprint( LIB_ID::FixIllegalLibItemChars( cmpdlg.GetValue() ),
+                                                          wxEmptyString );
 
     footprint->SetFPID( LIB_ID( wxEmptyString, wxT( "mw_inductor" ) ) );
     footprint->SetAttributes( FP_EXCLUDE_FROM_POS_FILES | FP_EXCLUDE_FROM_BOM );

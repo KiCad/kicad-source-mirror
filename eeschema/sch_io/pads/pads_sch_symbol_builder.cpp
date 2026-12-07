@@ -1116,8 +1116,8 @@ std::optional<LIB_ID> PADS_SCH_SYMBOL_BUILDER::GetKiCadPowerSymbolId( const std:
         if( upper == mapping.padsName )
         {
             LIB_ID libId;
-            libId.SetLibNickname( "power" );
-            libId.SetLibItemName( mapping.kicadSymbol );
+            libId.SetLibNickname( LIB_ID::FixIllegalLibNicknameChars( "power" ) );
+            libId.SetLibItemName( LIB_ID::FixIllegalLibItemChars( mapping.kicadSymbol ) );
             return libId;
         }
     }
@@ -1126,16 +1126,16 @@ std::optional<LIB_ID> PADS_SCH_SYMBOL_BUILDER::GetKiCadPowerSymbolId( const std:
     if( upper.length() >= 2 && upper[0] == '+' )
     {
         LIB_ID libId;
-        libId.SetLibNickname( "power" );
-        libId.SetLibItemName( "VCC" );
+        libId.SetLibNickname( LIB_ID::FixIllegalLibNicknameChars( "power" ) );
+        libId.SetLibItemName( LIB_ID::FixIllegalLibItemChars( "VCC" ) );
         return libId;
     }
 
     if( upper.length() >= 2 && upper[0] == '-' )
     {
         LIB_ID libId;
-        libId.SetLibNickname( "power" );
-        libId.SetLibItemName( "VEE" );
+        libId.SetLibNickname( LIB_ID::FixIllegalLibNicknameChars( "power" ) );
+        libId.SetLibItemName( LIB_ID::FixIllegalLibItemChars( "VEE" ) );
         return libId;
     }
 

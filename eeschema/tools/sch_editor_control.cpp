@@ -42,6 +42,7 @@
 
 #include <api/api_plugin_manager.h>
 #include <core/base64.h>
+#include <name_validation.h>
 #include <clipboard.h>
 #include <confirm.h>
 #include <connection_graph.h>
@@ -683,8 +684,17 @@ int SCH_EDITOR_CONTROL::ExportSymbolsToLibrary( const TOOL_EVENT& aEvent )
                                           { _( "Update schematic symbols to link to exported symbols" ), &map }
                                         } );
 
-    if( targetLib.empty() )
+    if( targetLib.IsEmpty() )
+    {
+        DisplayError( m_frame, _( "A library must be specified." ) );
         return 0;
+    }
+    else if( LIB_ID::FixIllegalLibNicknameChars( targetLib ) != UTF8( targetLib ) )
+    {
+        DisplayError( m_frame, wxString::Format( _( "Library name may not contain '%s'." ),
+                                                 GetLibNicknameForbiddenCharsForDisplay() ) );
+        return 0;
+    }
 
     SCH_SHEET_LIST     sheets = m_frame->Schematic().BuildSheetListSortedByPageNumbers();
     SCH_REFERENCE_LIST symbols;

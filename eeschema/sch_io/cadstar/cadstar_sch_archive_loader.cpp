@@ -58,8 +58,7 @@ const wxString PartVersionFieldName = "Part Version";
 const wxString PartAcceptanceFieldName = "Part Acceptance";
 
 
-wxString CADSTAR_SCH_ARCHIVE_LOADER::CreateLibName( const wxFileName& aFileName,
-                                                    const SCH_SHEET* aRootSheet )
+wxString CADSTAR_SCH_ARCHIVE_LOADER::CreateLibName( const wxFileName& aFileName, const SCH_SHEET* aRootSheet )
 {
     wxString libName = aFileName.GetName();
 
@@ -71,8 +70,6 @@ wxString CADSTAR_SCH_ARCHIVE_LOADER::CreateLibName( const wxFileName& aFileName,
 
     if( libName.IsEmpty() )
         libName = "noname";
-
-    libName = LIB_ID::FixIllegalLibNicknameChars( libName ).wx_str();
 
     return libName;
 }
@@ -119,7 +116,6 @@ std::vector<LIB_SYMBOL*> CADSTAR_SCH_ARCHIVE_LOADER::LoadPartsLib( const wxStrin
 std::unique_ptr<LIB_SYMBOL>
 CADSTAR_SCH_ARCHIVE_LOADER::loadLibPart( const CADSTAR_PART_ENTRY& aPart )
 {
-    wxString                    escapedPartName = EscapeString( aPart.m_Name, CTX_LIBID );
     std::unique_ptr<LIB_SYMBOL> retSym;
 
     int unit = 0;
@@ -203,7 +199,7 @@ CADSTAR_SCH_ARCHIVE_LOADER::loadLibPart( const CADSTAR_PART_ENTRY& aPart )
 
             retSym->SetUnitCount( aPart.m_Symbols.size(), true );
 
-            retSym->SetName( escapedPartName );
+            retSym->SetName( LIB_ID::FixIllegalLibItemChars( aPart.m_Name ) );
             retSym->GetReferenceField().SetText( aPart.m_ComponentStem );
             retSym->GetValueField().SetText( aPart.m_Value.value_or( "" ) );
             addNewFieldToSymbol( PartNameFieldName, retSym.get() )->SetText( aPart.m_Name );
@@ -891,9 +887,9 @@ void CADSTAR_SCH_ARCHIVE_LOADER::loadSchematicSymbolInstances()
                 // the user decides to update all symbols from library. We handle this by creating
                 // individual versions of the power symbol for each net name.
                 if( libPartName != symbolInstanceNetName )
-                {
                     libPartName += wxT( " (" ) + symbolInstanceNetName + wxT( ")" );
-                }
+
+                libPartName = LIB_ID::FixIllegalLibItemChars( libPartName );
 
                 if( m_powerSymLibMap.find( libPartName ) == m_powerSymLibMap.end() )
                 {
@@ -2241,8 +2237,8 @@ SCH_SYMBOL* CADSTAR_SCH_ARCHIVE_LOADER::loadSchematicSymbol( const SYMBOL& aCads
     wxString libName = CreateLibName( m_footprintLibName, m_rootSheet );
 
     LIB_ID libId;
-    libId.SetLibItemName( aKiCadPart.GetName() );
-    libId.SetLibNickname( libName );
+    libId.SetLibItemName( LIB_ID::FixIllegalLibItemChars( aKiCadPart.GetName() ) );
+    libId.SetLibNickname( LIB_ID::FixIllegalLibNicknameChars( libName ) );
 
     int unit = getKiCadUnitNumberFromGate( aCadstarSymbol.m_GateID );
 

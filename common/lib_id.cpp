@@ -25,9 +25,9 @@
 #include <fmt/format.h>
 
 #include <ki_exception.h>
-#include <macros.h>     // TO_UTF8()
 #include <lib_id.h>
 #include <name_validation.h>
+#include <string_utils.h>
 
 
 #define GRANDFATHER_LEGACY_SYMBOL_NAME_CHARS true
@@ -39,12 +39,29 @@ const wxString& GetLibIdForbiddenChars()
 }
 
 
-const wxString& GetLibFilenameForbiddenChars()
+const wxString& getLibFilenameForbiddenChars( bool aUserReadable )
 {
     // Filenames additionally forbid these path and format characters, which a LIB_ID name
     // is allowed to contain.
     static const wxString chars = GetLibIdForbiddenChars() + wxS( "%$/" );
-    return chars;
+    static const wxString invalidCharsReadable = wxT( "< > \" \\ : tab return linefeed % $ /" );
+
+    if( aUserReadable )
+        return invalidCharsReadable;
+    else
+        return chars;
+}
+
+
+const wxString& GetLibFilenameForbiddenChars()
+{
+    return getLibFilenameForbiddenChars( false );
+}
+
+
+const wxString& GetLibFilenameForbiddenCharsForDisplay()
+{
+    return getLibFilenameForbiddenChars( true );
 }
 
 
@@ -72,7 +89,7 @@ int LIB_ID::Parse( const UTF8& aId, bool aFix )
     int    offset = -1;
 
     //=====<library nickname>=============================
-    if( ( partNdx = aId.find( ':' ) ) != aId.npos )
+    if( ( partNdx = aId.find( ':' ) ) != UTF8::npos )
     {
         offset = SetLibNickname( aId.substr( 0, partNdx ) );
 
@@ -267,6 +284,14 @@ bool LIB_ID::isLegalLibraryNicknameChar( unsigned aUniChar )
     default:
         return true;
     }
+}
+
+
+const wxString& GetLibNicknameForbiddenCharsForDisplay()
+{
+    static const wxString invalidCharsReadable = wxT( "\\ : tab return linefeed" );
+
+    return invalidCharsReadable;
 }
 
 

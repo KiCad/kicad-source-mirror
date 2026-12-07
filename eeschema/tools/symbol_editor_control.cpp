@@ -27,6 +27,7 @@
 
 #include <advanced_config.h>
 #include <bitmaps/bitmap_types.h>
+#include <name_validation.h>
 #include <confirm.h>
 #include <dialogs/dialog_lib_fields_table.h>
 #include <dialogs/dialog_mdw_library_checkin.h>
@@ -658,11 +659,17 @@ int SYMBOL_EDITOR_CONTROL::RenameSymbol( const TOOL_EVENT& aEvent )
     if( !libTool->RenameLibrary( _( "Change Symbol Name" ), oldName,
             [&]( const wxString& aNewName )
             {
-                newName = EscapeString( aNewName, CTX_LIBID );
+                newName = aNewName;
 
                 if( newName.IsEmpty() )
                 {
                     wxMessageBox( _( "Symbol must have a name." ) );
+                    return false;
+                }
+                else if( LIB_ID::FixIllegalLibItemChars( newName ) != UTF8( newName ) )
+                {
+                    wxMessageBox( wxString::Format( _( "Symbol name may not contain '%s'." ),
+                                                    GetLibFilenameForbiddenCharsForDisplay() ) );
                     return false;
                 }
 
@@ -670,11 +677,10 @@ int SYMBOL_EDITOR_CONTROL::RenameSymbol( const TOOL_EVENT& aEvent )
                 if( newName != oldName && libMgr.SymbolNameInUse( newName, libName ) )
                 {
                     msg.Printf( _( "Symbol '%s' already exists in library '%s'." ),
-                                UnescapeString( newName ),
+                                newName,
                                 libName );
 
-                    KIDIALOG errorDlg( m_frame, msg, _( "Confirmation" ),
-                                       wxOK | wxCANCEL | wxICON_WARNING );
+                    KIDIALOG errorDlg( m_frame, msg, _( "Confirmation" ), wxOK | wxCANCEL | wxICON_WARNING );
 
                     errorDlg.SetOKLabel( _( "Overwrite" ) );
 

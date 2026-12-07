@@ -139,7 +139,7 @@ void SCH_IO_DATABASE::CheckLibrary( const wxString& aLibraryPath,
 
 
 LIB_SYMBOL* SCH_IO_DATABASE::LoadSymbol( const wxString&   aLibraryPath,
-                                         const wxString&   aAliasName,
+                                         const wxString&   aSymbolName,
                                          const std::map<std::string, UTF8>* aProperties )
 {
     wxCHECK_MSG( m_adapter, nullptr, "Database plugin missing library manager adapter handle!" );
@@ -149,18 +149,18 @@ LIB_SYMBOL* SCH_IO_DATABASE::LoadSymbol( const wxString&   aLibraryPath,
     cacheLib( conn );
 
     std::string tableName;
-    std::string symbolName( aAliasName.ToUTF8() );
+    std::string symbolName( aSymbolName.ToUTF8() );
 
     {
         std::shared_lock lock( m_cacheMutex );
 
-        if( auto cacheIt = m_nameToSymbolcache.find( aAliasName ); cacheIt != m_nameToSymbolcache.end() )
+        if( auto cacheIt = m_nameToSymbolcache.find( aSymbolName ); cacheIt != m_nameToSymbolcache.end() )
         {
             LIB_SYMBOL* cached = cacheIt->second.get();
             return cached->Duplicate();
         }
 
-        auto sanitizedIt = m_sanitizedNameMap.find( aAliasName );
+        auto sanitizedIt = m_sanitizedNameMap.find( aSymbolName );
 
         if( sanitizedIt != m_sanitizedNameMap.end() )
         {
@@ -178,10 +178,10 @@ LIB_SYMBOL* SCH_IO_DATABASE::LoadSymbol( const wxString&   aLibraryPath,
      * name is blank if our config has an entry for the null table.
      */
 
-    if( tableName.empty() && aAliasName.Contains( '/' ) )
+    if( tableName.empty() && aSymbolName.Contains( '/' ) )
     {
-        tableName = std::string( aAliasName.BeforeFirst( '/' ).ToUTF8() );
-        symbolName = std::string( aAliasName.AfterFirst( '/' ).ToUTF8() );
+        tableName = std::string( aSymbolName.BeforeFirst( '/' ).ToUTF8() );
+        symbolName = std::string( aSymbolName.AfterFirst( '/' ).ToUTF8() );
     }
 
     std::vector<const DATABASE_LIB_TABLE*> tablesToTry;
@@ -220,7 +220,7 @@ LIB_SYMBOL* SCH_IO_DATABASE::LoadSymbol( const wxString&   aLibraryPath,
     if( !foundTable )
         return nullptr;
 
-    return loadSymbolFromRow( aAliasName, *foundTable, result ).release();
+    return loadSymbolFromRow( aSymbolName, *foundTable, result ).release();
 }
 
 
@@ -1193,8 +1193,8 @@ std::optional<bool> SCH_IO_DATABASE::boolFromAny( const std::any& aVal )
 
 
 std::unique_ptr<LIB_SYMBOL>  SCH_IO_DATABASE::loadSymbolFromRow( const wxString& aSymbolName,
-                                                const DATABASE_LIB_TABLE& aTable,
-                                                const DATABASE_CONNECTION::ROW& aRow )
+                                                                 const DATABASE_LIB_TABLE& aTable,
+                                                                 const DATABASE_CONNECTION::ROW& aRow )
 {
     std::unique_ptr<LIB_SYMBOL> symbol = nullptr;
 

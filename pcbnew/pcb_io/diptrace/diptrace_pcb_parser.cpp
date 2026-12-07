@@ -4983,7 +4983,7 @@ void PCB_PARSER::CreateFootprint( const DT_COMPONENT& aComp )
             if( chain.netIndex < 0 )
                 continue;
 
-            auto& anchors = m_routingAnchorsByNet[chain.netIndex];
+            std::vector<VECTOR2I>& anchors = m_routingAnchorsByNet[chain.netIndex];
             anchors.reserve( anchors.size() + chain.nodes.size() );
 
             for( const DT_TRACK_NODE& node : chain.nodes )
@@ -4999,7 +4999,7 @@ void PCB_PARSER::CreateFootprint( const DT_COMPONENT& aComp )
     if( !aComp.patternName.empty() )
     {
         LIB_ID libId;
-        libId.SetLibItemName( aComp.patternName );
+        libId.SetLibItemName( LIB_ID::FixIllegalLibItemChars( aComp.patternName ) );
         footprint->SetFPID( libId );
     }
 

@@ -47,6 +47,7 @@
 #include <grid_layer_box_helpers.h>
 #include <layer_utils.h>
 #include <kiplatform/ui.h>
+#include <name_validation.h>
 #include <panel_embedded_files.h>
 #include <panel_fp_properties_3d_model.h>
 #include <pgm_base.h>
@@ -245,7 +246,7 @@ DIALOG_FOOTPRINT_PROPERTIES_FP_EDITOR::DIALOG_FOOTPRINT_PROPERTIES_FP_EDITOR( FO
 
     m_itemsGrid->ShowHideColumns( "0 1 2 3 4 5 7" );
 
-    m_FootprintNameCtrl->SetValidator( FOOTPRINT_NAME_VALIDATOR() );
+    m_FootprintNameCtrl->SetValidator( LIB_ITEM_NAME_VALIDATOR() );
 
     // Set font sizes
     wxFont infoFont = KIUI::GetInfoFont( this ).Italic();
@@ -510,18 +511,17 @@ bool DIALOG_FOOTPRINT_PROPERTIES_FP_EDITOR::TransferDataToWindow()
 }
 
 
-bool DIALOG_FOOTPRINT_PROPERTIES_FP_EDITOR::checkFootprintName( const wxString& aFootprintName,
-                                                                LIB_ID* doOverwrite )
+bool DIALOG_FOOTPRINT_PROPERTIES_FP_EDITOR::checkFootprintName( const wxString& aFootprintName, LIB_ID* doOverwrite )
 {
     if( aFootprintName.IsEmpty() )
     {
         m_delayedErrorMessage = _( "Footprint must have a name." );
         return false;
     }
-    else if( !FOOTPRINT::IsLibNameValid( aFootprintName ) )
+    else if( LIB_ID::FixIllegalLibItemChars( aFootprintName ) != UTF8( aFootprintName ) )
     {
         m_delayedErrorMessage.Printf( _( "Footprint name may not contain '%s'." ),
-                                      FOOTPRINT::StringLibNameInvalidChars( true ) );
+                                      GetLibFilenameForbiddenCharsForDisplay() );
         return false;
     }
 
@@ -534,7 +534,8 @@ bool DIALOG_FOOTPRINT_PROPERTIES_FP_EDITOR::checkFootprintName( const wxString& 
     if( aFootprintName != originalFPName && adapter->FootprintExists( libraryName, aFootprintName ) )
     {
         wxString msg = wxString::Format( _( "Footprint '%s' already exists in library '%s'." ),
-                                         aFootprintName, libraryName );
+                                         aFootprintName,
+                                         libraryName );
 
         KIDIALOG errorDlg( m_frame, msg, _( "Confirmation" ), wxOK | wxCANCEL | wxICON_WARNING );
         errorDlg.SetOKLabel( _( "Overwrite" ) );

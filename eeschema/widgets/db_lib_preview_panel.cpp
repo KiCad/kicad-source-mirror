@@ -167,8 +167,8 @@ void DB_LIB_PREVIEW_PANEL::SetSymbols( const wxString& aLibNickname,
     for( std::unique_ptr<LIB_SYMBOL>& symbol : aSymbols )
     {
         LIB_ID id = symbol->GetLibId();
-        id.SetLibNickname( aLibNickname );
-        id.SetLibItemName( symbol->GetName() );
+        id.SetLibNickname( LIB_ID::FixIllegalLibNicknameChars( aLibNickname ) );
+        id.SetLibItemName( LIB_ID::FixIllegalLibItemChars( symbol->GetName() ) );
         symbol->SetLibId( id );
 
         symbols[symbol->GetName()] = std::move( symbol );

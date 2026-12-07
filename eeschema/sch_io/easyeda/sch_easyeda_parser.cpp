@@ -975,10 +975,10 @@ LIB_SYMBOL* SCH_EASYEDA_PARSER::ParseSymbol( const VECTOR2D&              aOrigi
     else if( ( valOpt = get_opt( aParams, wxS( "spicePre" ) ) ) )
         symbolPrefix = *valOpt;
 
-    LIB_ID libId = EasyEdaToKiCadLibID( wxEmptyString, symbolName );
-
-    ksymbol->SetLibId( libId );
     ksymbol->SetName( symbolName );
+
+    LIB_ID libId = EasyEdaToKiCadLibID( wxEmptyString, symbolName );
+    ksymbol->SetLibId( libId );
 
     ksymbol->GetReferenceField().SetText( symbolPrefix );
     ksymbol->GetValueField().SetText( symbolName );
@@ -990,7 +990,7 @@ LIB_SYMBOL* SCH_EASYEDA_PARSER::ParseSymbol( const VECTOR2D&              aOrigi
         ksymbol->SetExcludedFromBOM( true );
     }
 
-    for( wxString attrName : c_attributesWhitelist )
+    for( const wxString& attrName : c_attributesWhitelist )
     {
         wxString srcName = attrName;
 
@@ -1029,9 +1029,9 @@ std::pair<LIB_SYMBOL*, bool> SCH_EASYEDA_PARSER::MakePowerSymbol( const wxString
 
     LIB_ID libId = EasyEdaToKiCadLibID( wxEmptyString, aNetname );
 
+    ksymbol->SetName( aNetname );
     ksymbol->SetGlobalPower();
     ksymbol->SetLibId( libId );
-    ksymbol->SetName( aNetname );
     ksymbol->GetReferenceField().SetText( wxS( "#PWR" ) );
     ksymbol->GetReferenceField().SetVisible( false );
     ksymbol->GetValueField().SetText( aNetname );

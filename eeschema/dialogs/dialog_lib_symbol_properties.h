@@ -72,7 +72,6 @@ private:
     void OnBodyStyleMoveUp( wxCommandEvent& event ) override;
     void OnBodyStyleMoveDown( wxCommandEvent& event ) override;
     void OnDeleteBodyStyle( wxCommandEvent& event ) override;
-    void OnSymbolNameKillFocus( wxFocusEvent& event ) override;
     void OnSymbolNameText( wxCommandEvent& event ) override;
     void OnGridCellChanging( wxGridEvent& event );
     void OnGridCellChanged( wxGridEvent& event );

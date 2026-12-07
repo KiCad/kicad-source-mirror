@@ -208,14 +208,15 @@ static LIB_SYMBOL* loadSymbol( nlohmann::json project, const wxString& aLibraryP
             if( !symInfo.libSymbol )
                 EASY_IT_CONTINUE;
 
+            symInfo.libSymbol->SetName( aAliasName );
+
             LIB_ID libID = EASYEDAPRO::ToKiCadLibID( symLibName, aAliasName );
             symInfo.libSymbol->SetLibId( libID );
-            symInfo.libSymbol->SetName( aAliasName );
+
             symInfo.libSymbol->GetFootprintField().SetText( symLibName + wxS( ":" ) + fpTitle );
 
             wxString keywords = customTags;
             keywords.Replace( wxS( ":" ), wxS( " " ), true );
-
             symInfo.libSymbol->SetKeyWords( keywords );
 
             symInfo.libSymbol->SetDescription( EASYEDAPRO::NormalizeEasyEDAText( description ) );
@@ -379,14 +380,14 @@ void SCH_IO_EASYEDAPRO::LoadAllDataFromProject( const wxString& aProjectPath )
             if( !symInfo.libSymbol )
                 EASY_IT_CONTINUE;
 
+            symInfo.libSymbol->SetName( symData.title );
+
             LIB_ID libID = EASYEDAPRO::ToKiCadLibID( symLibName, symData.title );
             symInfo.libSymbol->SetLibId( libID );
-            symInfo.libSymbol->SetName( symData.title );
             symInfo.libSymbol->GetFootprintField().SetText( symLibName + wxS( ":" ) + fpTitle );
 
             wxString keywords = customTags;
             keywords.Replace( wxS( ":" ), wxS( " " ), true );
-
             symInfo.libSymbol->SetKeyWords( keywords );
 
             symInfo.libSymbol->SetDescription( EASYEDAPRO::NormalizeEasyEDAText( description ) );

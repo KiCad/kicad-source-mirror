@@ -39,7 +39,7 @@
 #include <refdes_utils.h>
 
 
-FOOTPRINT_NAME_VALIDATOR::FOOTPRINT_NAME_VALIDATOR( wxString* aValue ) :
+LIB_ITEM_NAME_VALIDATOR::LIB_ITEM_NAME_VALIDATOR( wxString* aValue ) :
     wxTextValidator( wxFILTER_EXCLUDE_CHAR_LIST, aValue )
 {
     SetCharExcludes( GetLibFilenameForbiddenChars() );

@@ -303,7 +303,7 @@ bool SCH_IO_MGR::ConvertLibrary( std::map<std::string, UTF8>* aOldFileProps, con
             if( symbol->IsDerived() )
                 continue;
 
-            symbol->SetName( EscapeString( symbol->GetName(), CTX_LIBID ) );
+            symbol->SetName( symbol->GetName() );
 
             newSymbols.push_back( std::make_unique<LIB_SYMBOL>( *symbol ) );
             symbolMap[symbol] = newSymbols.back().get();
@@ -315,7 +315,7 @@ bool SCH_IO_MGR::ConvertLibrary( std::map<std::string, UTF8>* aOldFileProps, con
             if( !symbol->IsDerived() )
                 continue;
 
-            symbol->SetName( EscapeString( symbol->GetName(), CTX_LIBID ) );
+            symbol->SetName( symbol->GetName() );
 
             newSymbols.push_back( std::make_unique<LIB_SYMBOL>( *symbol ) );
             newSymbols.back()->SetParent( symbolMap[ symbol->GetParent().lock().get() ] );

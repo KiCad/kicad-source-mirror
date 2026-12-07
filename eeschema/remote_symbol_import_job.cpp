@@ -215,7 +215,7 @@ bool REMOTE_SYMBOL_IMPORT_JOB::Import( const REMOTE_PROVIDER_METADATA& aProvider
                                                              prefix + wxS( "_model" ) );
 
             wxFileName outFile( modelDir );
-            outFile.SetFullName( fileName );
+            outFile.SetFullName( LIB_ID::FixIllegalLibItemChars( fileName ) );
 
             if( !WriteRemoteBinaryFile( outFile, fetched.payload, aError ) )
                 return false;
@@ -233,7 +233,7 @@ bool REMOTE_SYMBOL_IMPORT_JOB::Import( const REMOTE_PROVIDER_METADATA& aProvider
                 fileName += wxS( ".cir" );
 
             wxFileName outFile( spiceDir );
-            outFile.SetFullName( fileName );
+            outFile.SetFullName( LIB_ID::FixIllegalLibItemChars( fileName ) );
 
             if( !WriteRemoteBinaryFile( outFile, fetched.payload, aError ) )
                 return false;
@@ -260,7 +260,7 @@ bool REMOTE_SYMBOL_IMPORT_JOB::Import( const REMOTE_PROVIDER_METADATA& aProvider
         const wxString nickname = prefix + wxS( "_" ) + libraryName;
 
         wxFileName outFile( symbolDir );
-        outFile.SetFullName( nickname + wxS( ".kicad_sym" ) );
+        outFile.SetFullName( LIB_ID::FixIllegalLibNicknameChars( nickname ) + wxS( ".kicad_sym" ) );
 
         if( strictLibraryTables && symbolName.IsEmpty() )
         {
@@ -281,11 +281,14 @@ bool REMOTE_SYMBOL_IMPORT_JOB::Import( const REMOTE_PROVIDER_METADATA& aProvider
 
             loadedSymbol->SetName( symbolName );
             LIB_ID savedId;
-            savedId.SetLibNickname( nickname );
-            savedId.SetLibItemName( symbolName );
+            savedId.SetLibNickname( LIB_ID::FixIllegalLibNicknameChars( nickname ) );
+            savedId.SetLibItemName( LIB_ID::FixIllegalLibItemChars( symbolName ) );
             loadedSymbol->SetLibId( savedId );
 
             ApplyFootprintLinks( *loadedSymbol, footprintLinks );
+
+            toPlaceNickname = loadedSymbol->GetLIB_ID().GetLibNickname();
+            toPlaceSymbolName = loadedSymbol->GetLIB_ID().GetLibItemName();
         }
 
         // Note: use wxPATH_MKDIR_FULL to create all intermediate directories and also to suppress any
@@ -309,7 +312,9 @@ bool REMOTE_SYMBOL_IMPORT_JOB::Import( const REMOTE_PROVIDER_METADATA& aProvider
                 return false;
             }
 
-            if( !SaveRemoteSymbolToLibrary( *adapter, outFile, nickname, addToGlobal, std::move( loadedSymbol ),
+            wxString libName = loadedSymbol->GetLibNickname();
+
+            if( !SaveRemoteSymbolToLibrary( *adapter, outFile, libName, addToGlobal, std::move( loadedSymbol ),
                                             aError ) )
             {
                 return false;
@@ -346,11 +351,6 @@ bool REMOTE_SYMBOL_IMPORT_JOB::Import( const REMOTE_PROVIDER_METADATA& aProvider
                 }
             }
         }
-
-        // TODO: the payload is expected to contain a single symbol.  But if it contains more, should we
-        // be placing all of them?  (And if so, as a block or singly?)
-        toPlaceNickname = nickname;
-        toPlaceSymbolName = symbolName;
     }
 
     if( doPlaceSymbol )

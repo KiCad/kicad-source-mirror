@@ -28,6 +28,8 @@
 #include <lib_symbol_library_manager.h>
 #include <math/util.h> // for KiROUND
 #include <sch_symbol.h>
+#include <name_validation.h>
+#include <pin_numbers.h>
 #include <kiplatform/ui.h>
 #include <widgets/grid_text_button_helpers.h>
 #include <widgets/wx_grid.h>
@@ -49,8 +51,6 @@
 #include <vector>
 
 #include <wx/msgdlg.h>
-
-#include "pin_numbers.h"
 
 
 /// Reports whether a symbol sets its own value for some inheritable property.
@@ -153,7 +153,7 @@ DIALOG_LIB_SYMBOL_PROPERTIES::DIALOG_LIB_SYMBOL_PROPERTIES( SYMBOL_EDIT_FRAME* a
 
     m_grid->ShowHideColumns( "0 1 2 3 4 5 6 7" );
 
-    m_SymbolNameCtrl->SetValidator( FIELD_VALIDATOR( FIELD_T::VALUE ) );
+    m_SymbolNameCtrl->SetValidator( LIB_ITEM_NAME_VALIDATOR() );
 
     m_unitNamesGrid->PushEventHandler( new GRID_TRICKS( m_unitNamesGrid ) );
     m_unitNamesGrid->SetSelectionMode( wxGrid::wxGridSelectRows );
@@ -693,12 +693,18 @@ bool DIALOG_LIB_SYMBOL_PROPERTIES::TransferDataFromWindow()
         return true;
     }
 
-    wxString   newName = EscapeString( m_SymbolNameCtrl->GetValue(), CTX_LIBID );
+    wxString   newName = m_SymbolNameCtrl->GetValue();
     wxString   oldName = m_libEntry->GetName();
 
     if( newName.IsEmpty() )
     {
         wxMessageBox( _( "Symbol must have a name." ) );
+        return false;
+    }
+    else if( LIB_ID::FixIllegalLibItemChars( newName ) != UTF8( newName ) )
+    {
+        wxMessageBox( wxString::Format( _( "Symbol name may not contain '%s'." ),
+                                        GetLibFilenameForbiddenCharsForDisplay() ) );
         return false;
     }
 
@@ -711,7 +717,7 @@ bool DIALOG_LIB_SYMBOL_PROPERTIES::TransferDataFromWindow()
         if( !libName.empty() && m_Parent->GetLibManager().SymbolNameInUse( newName, libName ) )
         {
             DisplayErrorMessage( this, wxString::Format( _( "Symbol name '%s' already in use in library '%s'." ),
-                                                         UnescapeString( newName ),
+                                                         newName,
                                                          libName ) );
             return false;
         }
@@ -1007,27 +1013,6 @@ void DIALOG_LIB_SYMBOL_PROPERTIES::OnGridCellChanged( wxGridEvent& event )
 void DIALOG_LIB_SYMBOL_PROPERTIES::OnSymbolNameText( wxCommandEvent& event )
 {
     OnModify();
-}
-
-
-void DIALOG_LIB_SYMBOL_PROPERTIES::OnSymbolNameKillFocus( wxFocusEvent& event )
-{
-    if( !m_delayedFocusCtrl )
-    {
-        // If the validation fails and we throw up a dialog then GTK will give us another
-        // KillFocus event and we end up in infinite recursion.  So we use m_delayedFocusCtrl
-        // as a re-entrancy block and then clear it again if validation passes.
-        m_delayedFocusCtrl = m_SymbolNameCtrl;
-        m_delayedFocusPage = 0;
-
-        if( m_SymbolNameCtrl->GetValidator()->Validate( m_SymbolNameCtrl ) )
-        {
-            m_delayedFocusCtrl = nullptr;
-            m_delayedFocusPage = -1;
-        }
-    }
-
-    event.Skip();
 }
 
 

@@ -48,14 +48,6 @@ wxString SanitizeRemoteFileComponent( const wxString& aValue, const wxString& aD
     if( result.IsEmpty() )
         result = aDefault;
 
-    for( size_t i = 0; i < result.length(); ++i )
-    {
-        const wxUniChar ch = result[i];
-
-        if( !( wxIsalnum( ch ) || ch == '_' || ch == '-' || ch == '.' ) )
-            result[i] = '_';
-    }
-
     return aLower ? result.Lower() : result;
 }
 
@@ -68,7 +60,7 @@ wxString RemoteLibraryPrefix()
     if( prefix.IsEmpty() )
         prefix = REMOTE_PROVIDER_SETTINGS::DefaultLibraryPrefix();
 
-    return SanitizeRemoteFileComponent( prefix, wxS( "remote" ), true );
+    return LIB_ID::FixIllegalLibItemChars( SanitizeRemoteFileComponent( prefix, wxS( "remote" ), true ) );
 }
 
 
@@ -360,8 +352,8 @@ LIB_ID BuildRemoteLibId( const wxString& aResolvedLibrary, const wxString& aReso
         itemName = itemName.BeforeLast( '.' );
 
     LIB_ID id;
-    id.SetLibNickname( nickname );
-    id.SetLibItemName( itemName );
+    id.SetLibNickname( LIB_ID::FixIllegalLibNicknameChars( nickname ) );
+    id.SetLibItemName( LIB_ID::FixIllegalLibItemChars( itemName ) );
     return id;
 }
 
