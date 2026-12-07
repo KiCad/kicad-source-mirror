@@ -1019,7 +1019,6 @@ IMAGE* SPECCTRA_DB::makeIMAGE( BOARD* aBoard, FOOTPRINT* aFootprint )
 PADSTACK* SPECCTRA_DB::makeVia( int aCopperDiameter, int aDrillDiameter,
                                 int aTopLayer, int aBotLayer )
 {
-    char        name[48];
     PADSTACK*   padstack = new PADSTACK();
     double      dsnDiameter = scale( aCopperDiameter );
 
@@ -1037,13 +1036,11 @@ PADSTACK* SPECCTRA_DB::makeVia( int aCopperDiameter, int aDrillDiameter,
         circle->SetLayerId( m_layerIds[layer] );
     }
 
-    snprintf( name, sizeof( name ), "Via[%d-%d]_%.6g:%.6g_um",
-              aTopLayer, aBotLayer, dsnDiameter,
-              // encode the drill value into the name for later import
-              IU2um( aDrillDiameter ) );
+    // the drill value is encoded in the name for later import
+    std::string name = fmt::format( "Via[{}-{}]_{}:{}_um", aTopLayer, aBotLayer, FormatDouble2Str( dsnDiameter ),
+                                    FormatDouble2Str( IU2um( aDrillDiameter ) ) );
 
-    name[ sizeof(name) - 1 ] = 0;
-    padstack->SetPadstackId( name );
+    padstack->SetPadstackId( name.c_str() );
 
     return padstack;
 }

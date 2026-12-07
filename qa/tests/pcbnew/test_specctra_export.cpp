@@ -396,3 +396,24 @@ BOOST_AUTO_TEST_CASE( SpecctraExportReporterCapturesOutlineWarning )
 
     BOOST_CHECK( reporter.GetMessages().Contains( wxT( "Board outline is malformed" ) ) );
 }
+
+
+// Track and via coordinates keep the sub-micron precision used for footprint placement
+BOOST_AUTO_TEST_CASE( SpecctraExportKeepsTrackPrecision )
+{
+    LOCALE_IO toggle;
+
+    const std::filesystem::path boardPath =
+            std::filesystem::path( KI_TEST::GetPcbnewTestDataDir() ) / "issue25850" / "issue25850.kicad_pcb";
+
+    std::unique_ptr<BOARD> board = KI_TEST::ReadBoardFromFileOrStream( boardPath.string() );
+    BOOST_REQUIRE( board );
+
+    TEMP_FILE out( wxT( "kicad_specctra_25850_" ) );
+    BOOST_REQUIRE_NO_THROW( ExportBoardToSpecctraFile( board.get(), out.Str() ) );
+
+    const std::string dsn = slurp( out.Path() );
+
+    BOOST_CHECK( dsn.find( "(path F.Cu 150  165647.545 -100123.456  167647.545 -100123.456)" ) != std::string::npos );
+    BOOST_CHECK( dsn.find( "167647.545 -100123.456 (net TEST)" ) != std::string::npos );
+}

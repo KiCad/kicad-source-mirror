@@ -1,0 +1,13 @@
+{
+  "meta": {
+    "filename": "issue25850.kicad_pro",
+    "version": 1
+  },
+  "board": {
+    "design_settings": {
+      "rules": {
+        "min_track_width": 0.1
+      }
+    }
+  }
+}
