@@ -128,9 +128,28 @@ bool KIWAY_PLAYER::ShowModal( wxString* aResult, wxWindow* aResultantFocusWindow
 
         WINDOW_DISABLER raii_parent_disabler( parent );
 
+        // When the disabled parent gets activated by alt-tab, redirect focus to this
+        // modal frame so the user doesn't get stuck behind a disabled window.
+        auto onParentActivate = [this]( wxActivateEvent& evt )
+        {
+            if( evt.GetActive() && IsShown() )
+            {
+                Raise();
+                SetFocus();
+            }
+
+            evt.Skip();
+        };
+
+        if( parent )
+            parent->Bind( wxEVT_ACTIVATE, onParentActivate );
+
         wxGUIEventLoop event_loop;
         m_modal_loop = &event_loop;
         event_loop.Run();
+
+        if( parent )
+            parent->Unbind( wxEVT_ACTIVATE, onParentActivate );
     }
 
     if( aResult )
