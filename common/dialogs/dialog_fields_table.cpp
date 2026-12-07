@@ -242,7 +242,7 @@ void FIELDS_TABLE_GRID_TRICKS::doPopupSelection( wxCommandEvent& aEvent )
         else
             m_dialog->ClearModify();
 
-        m_grid->ForceRefresh();
+        m_dialog->refreshAfterCellEdit();
     }
     else if( aEvent.GetId() == MYID_CLEAR_CELL )
     {
@@ -254,7 +254,7 @@ void FIELDS_TABLE_GRID_TRICKS::doPopupSelection( wxCommandEvent& aEvent )
         else
             m_dialog->ClearModify();
 
-        m_grid->ForceRefresh();
+        m_dialog->refreshAfterCellEdit();
     }
     else
     {
@@ -925,6 +925,28 @@ void DIALOG_FIELDS_TABLE::OnSidebarToggle( wxCommandEvent& event )
 
 void DIALOG_FIELDS_TABLE::OnTableValueChanged( wxGridEvent& aEvent )
 {
+    refreshAfterCellEdit();
+}
+
+
+void DIALOG_FIELDS_TABLE::refreshAfterCellEdit()
+{
+    if( !m_filterRefreshPending && !getDataModel()->GetFilter().IsEmpty()
+        && getDataModel()->GetFilterScope() != BOM_FILTER_SCOPE::REFERENCE )
+    {
+        // Clipboard and grouped edits can change several cells by row number in one event.
+        // Keep those rows stable until the entire edit has completed.
+        m_filterRefreshPending = true;
+        CallAfter(
+                [this]()
+                {
+                    std::set<KIID_PATH> selection = SaveGridSelection();
+                    getDataModel()->RebuildRows();
+                    RestoreGridSelection( selection );
+                    m_filterRefreshPending = false;
+                } );
+    }
+
     m_grid->ForceRefresh();
 }
 
