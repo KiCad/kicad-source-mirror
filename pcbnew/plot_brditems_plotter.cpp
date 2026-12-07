@@ -682,6 +682,10 @@ void BRDITEMS_PLOTTER::PlotFootprintGraphicItems( const FOOTPRINT* aFootprint ) 
 
     for( const BOARD_ITEM* item : aFootprint->GraphicalItems() )
     {
+        // Text is plotted and marked in PlotFootprintTextItems() only when shown, images never plot
+        if( item->Type() == PCB_TEXT_T || item->Type() == PCB_REFERENCE_IMAGE_T )
+            continue;
+
         PCB_LAYER_ID itemLayer = item->GetLayer();
 
         if( aFootprint->GetPrivateLayers().test( itemLayer ) )
@@ -749,14 +753,6 @@ void BRDITEMS_PLOTTER::PlotFootprintGraphicItems( const FOOTPRINT* aFootprint ) 
         case PCB_DIM_ORTHOGONAL_T:
         case PCB_DIM_LEADER_T:
             PlotDimension( static_cast<const PCB_DIMENSION_BASE*>( item ) );
-            break;
-
-        case PCB_TEXT_T:
-            // Plotted in PlotFootprintTextItems()
-            break;
-
-        case PCB_REFERENCE_IMAGE_T:
-            // Not plotted at all
             break;
 
         default:

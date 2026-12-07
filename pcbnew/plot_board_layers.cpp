@@ -1116,22 +1116,24 @@ void GenerateLayerPoly( SHAPE_POLY_SET* aResult, BOARD *aBoard, PLOTTER* aPlotte
                 }
             };
 
+    // Returns false when the plot options hide the text
     auto handleFPTextItem =
-            [&]( const PCB_TEXT& aText )
+            [&]( const PCB_TEXT& aText ) -> bool
             {
                 if( !aPlotFPText )
-                    return;
+                    return false;
 
                 if( aText.GetText() == wxT( "${REFERENCE}" ) && !aPlotReferences )
-                    return;
+                    return false;
 
                 if( aText.GetText() == wxT( "${VALUE}" ) && !aPlotValues )
-                    return;
+                    return false;
 
                 if( inflate != 0 )
                     aText.TransformTextToPolySet( exactPolys, 0, maxError, ERROR_OUTSIDE );
 
                 aText.TransformTextToPolySet( *aResult, inflate, maxError, ERROR_OUTSIDE );
+                return true;
             };
 
     auto handleTextBoxItem =
@@ -1177,10 +1179,10 @@ void GenerateLayerPoly( SHAPE_POLY_SET* aResult, BOARD *aBoard, PLOTTER* aPlotte
                 if( field->IsValue() && !aPlotValues )
                     continue;
 
-                if( field->IsVisible() && field->IsOnLayer( aLayer ) )
+                if( field->IsVisible() && field->IsOnLayer( aLayer )
+                        && handleFPTextItem( static_cast<const PCB_TEXT&>( *field ) ) )
                 {
                     aPlotter->MarkFootprintPlotted( footprint );
-                    handleFPTextItem( static_cast<const PCB_TEXT&>( *field ) );
                 }
             }
 
@@ -1188,13 +1190,20 @@ void GenerateLayerPoly( SHAPE_POLY_SET* aResult, BOARD *aBoard, PLOTTER* aPlotte
             {
                 if( item->IsOnLayer( aLayer ) )
                 {
-                    aPlotter->MarkFootprintPlotted( footprint );
+                    if( item->Type() == PCB_REFERENCE_IMAGE_T )
+                        continue;
 
                     if( item->Type() == PCB_TEXT_T )
                     {
-                        handleFPTextItem( static_cast<const PCB_TEXT&>( *item ) );
+                        if( handleFPTextItem( static_cast<const PCB_TEXT&>( *item ) ) )
+                            aPlotter->MarkFootprintPlotted( footprint );
+
+                        continue;
                     }
-                    else if( item->Type() == PCB_TEXTBOX_T )
+
+                    aPlotter->MarkFootprintPlotted( footprint );
+
+                    if( item->Type() == PCB_TEXTBOX_T )
                     {
                         handleTextBoxItem( static_cast<const PCB_TEXTBOX&>( *item ) );
                     }
