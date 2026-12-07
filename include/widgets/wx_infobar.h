@@ -289,6 +289,11 @@ protected:
      */
     void refreshParent();
 
+    /**
+     * Grow the hosting dialog, which fitted itself before this infobar had any height.
+     */
+    void refitHostDialog();
+
 protected:
     int           m_showTime;       ///< The time to show the infobar. 0 = don't auto hide
     bool          m_updateLock;     ///< True if this infobar requested the UI update

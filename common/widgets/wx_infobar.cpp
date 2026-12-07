@@ -25,6 +25,8 @@
 #include "wx/artprov.h"
 #include <wx/bmpbuttn.h>
 #include <wx/debug.h>
+#include <wx/dialog.h>
+#include <wx/display.h>
 #include <wx/hyperlink.h>
 #include <wx/infobar.h>
 #include <wx/menu.h>
@@ -230,6 +232,7 @@ void WX_INFOBAR::ShowMessage( const wxString& aMessage, int aFlags )
     // Force infoBar to full-width.  Yes, this should happen automatically, and it does -- sometimes.
     FixSize();
     stackOverlays();
+    refitHostDialog();
 
     if( m_showTime > 0 )
         m_showTimer->StartOnce( m_showTime );
@@ -267,6 +270,7 @@ void WX_INFOBAR::Dismiss()
 
     stackOverlays();
     refreshParent();
+    refitHostDialog();
 
     if( m_callback )
         (*m_callback)();
@@ -519,6 +523,34 @@ void WX_INFOBAR::refreshParent()
     {
         m_anchor->Refresh();
     }
+}
+
+
+void WX_INFOBAR::refitHostDialog()
+{
+    if( m_overlay )
+        return;
+
+    wxDialog* dlg = dynamic_cast<wxDialog*>( wxGetTopLevelParent( this ) );
+
+    if( !dlg || !dlg->GetSizer() )
+        return;
+
+    int    displayIdx = wxDisplay::GetFromWindow( dlg );
+    wxRect workArea = wxDisplay( displayIdx == wxNOT_FOUND ? 0 : displayIdx ).GetClientArea();
+    wxSize current = dlg->GetSize();
+    wxSize fitted = dlg->GetSizer()->ComputeFittingWindowSize( dlg );
+
+    fitted.x = std::min( fitted.x, workArea.width );
+    fitted.y = std::min( fitted.y, workArea.height );
+
+    dlg->SetMinSize( fitted );
+
+    // Never shrink. That throws away the size the user chose.
+    if( current.x < fitted.x || current.y < fitted.y )
+        dlg->SetSize( std::max( current.x, fitted.x ), std::max( current.y, fitted.y ) );
+
+    dlg->Layout();
 }
 
 
