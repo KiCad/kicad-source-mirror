@@ -27,6 +27,7 @@
 #include <sch_item.h>
 #include <sch_selection.h>
 #include <sch_selection_tool.h>
+#include <sch_symbol.h>
 #include <tool/conditional_menu.h>
 #include <tool/selection_conditions.h>
 #include <tool/tool_event.h>
@@ -148,6 +149,12 @@ void SCH_ALIGN_TOOL::moveItem( SCH_ITEM* aItem, const VECTOR2I& aDelta, SCH_COMM
 
     if( delta == VECTOR2I( 0, 0 ) )
         return;
+
+    if( aItem->Type() == SCH_FIELD_T && aItem->GetParent() && aItem->GetParent()->Type() == SCH_SYMBOL_T )
+    {
+        SCH_SYMBOL* symbol = static_cast<SCH_SYMBOL*>( aItem->GetParent() );
+        delta = symbol->GetTransform().InverseTransform().TransformCoordinate( delta );
+    }
 
     aCommit.Modify( aItem, m_frame->GetScreen(), RECURSE_MODE::RECURSE );
     aItem->Move( delta );
