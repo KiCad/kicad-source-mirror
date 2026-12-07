@@ -28,6 +28,7 @@
 #include <footprint.h>
 #include <drc/drc_engine.h>
 #include <drc/drc_item.h>
+#include <drc/drc_rule.h>
 #include <settings/settings_manager.h>
 
 
@@ -100,5 +101,33 @@ BOOST_FIXTURE_TEST_CASE( DRCStarvedThermal, DRC_REGRESSION_TEST_FIXTURE )
                                            test.second,
                                            report ) );
         }
+    }
+}
+
+
+BOOST_FIXTURE_TEST_CASE( DRCStarvedThermalRuleAttribution, DRC_REGRESSION_TEST_FIXTURE )
+{
+    KI_TEST::LoadBoard( m_settingsManager, "test_starved_thermal", m_board );
+    KI_TEST::FillZones( m_board.get() );
+
+    BOARD_DESIGN_SETTINGS& bds = m_board->GetDesignSettings();
+    std::vector<DRC_RULE*> rules;
+
+    bds.m_DRCEngine->SetViolationHandler(
+            [&]( const std::shared_ptr<DRC_ITEM>& aItem, const VECTOR2I&, int,
+                 const std::function<void( PCB_MARKER* )>& )
+            {
+                if( aItem->GetErrorCode() == DRCE_STARVED_THERMAL )
+                    rules.push_back( aItem->GetViolatingRule() );
+            } );
+
+    bds.m_DRCEngine->RunTests( EDA_UNITS::MM, true, false );
+
+    BOOST_REQUIRE_EQUAL( rules.size(), 2 );
+
+    for( DRC_RULE* rule : rules )
+    {
+        BOOST_REQUIRE_MESSAGE( rule, "starved thermal violation carries no violating rule" );
+        BOOST_CHECK_EQUAL( rule->m_Name, "board setup constraints zone fill strategy" );
     }
 }
