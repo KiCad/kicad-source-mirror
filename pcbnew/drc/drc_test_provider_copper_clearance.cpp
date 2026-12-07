@@ -739,7 +739,7 @@ void DRC_TEST_PROVIDER_COPPER_CLEARANCE::testTrackClearances()
                                         {
                                             LSET sharedInnerLayers = sharedLayers & LSET::InternalCuMask();
 
-                                            if( layer != *sharedLayers.begin() )
+                                            if( layer != *sharedInnerLayers.begin() )
                                                 return false;
                                         }
                                     }
