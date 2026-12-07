@@ -83,19 +83,22 @@ private:
 };
 
 
-static GRID_CELL_URL_EDITOR_CONTEXT getDatasheetContext( const std::vector<LIB_SYMBOL*>& aSymbols )
+static GRID_CELL_URL_EDITOR_CONTEXT getDatasheetContext( LIB_FIELDS_EDITOR_GRID_DATA_MODEL* aModel, int aRow )
 {
     std::vector<EMBEDDED_FILES*> embedTargets;
     std::vector<EMBEDDED_FILES*> inheritedFiles;
 
-    for( LIB_SYMBOL* symbol : aSymbols )
+    for( LIB_SYMBOL* symbol : aModel->GetRowReferences( aRow ) )
     {
         if( !symbol )
             continue;
 
-        embedTargets.push_back( symbol->GetEmbeddedFiles() );
+        embedTargets.push_back( aModel->GetEmbeddedFilesForEdit( symbol->GetEmbeddedFiles() ) );
         symbol->AppendParentEmbeddedFiles( inheritedFiles );
     }
+
+    for( EMBEDDED_FILES*& parentFiles : inheritedFiles )
+        parentFiles = aModel->GetEmbeddedFilesForEdit( parentFiles );
 
     return MakeGridCellUrlEditorContext( embedTargets, inheritedFiles );
 }
@@ -211,7 +214,7 @@ protected:
         else if( aEvent.GetId() == MYID_SHOW_DATASHEET )
         {
             wxString datasheetUri = m_grid->GetCellValue( row, col );
-            GRID_CELL_URL_EDITOR_CONTEXT context = getDatasheetContext( m_dataModel->GetRowReferences( row ) );
+            GRID_CELL_URL_EDITOR_CONTEXT context = getDatasheetContext( m_dataModel, row );
 
             GetAssociatedDocument( m_dlg, datasheetUri, &m_dlg->Prj(), PROJECT_SCH::SchSearchS( &m_dlg->Prj() ),
                                    context.m_filesStack );
@@ -489,12 +492,11 @@ wxGridCellEditor* DIALOG_LIB_FIELDS_TABLE::createReferenceEditor()
 
 wxGridCellEditor* DIALOG_LIB_FIELDS_TABLE::createDatasheetEditor()
 {
-    return new GRID_CELL_URL_EDITOR(
-            this, PROJECT_SCH::SchSearchS( &Prj() ),
-            [this]( int aRow )
-            {
-                return getDatasheetContext( m_dataModel->GetRowReferences( aRow ) );
-            } );
+    return new GRID_CELL_URL_EDITOR( this, PROJECT_SCH::SchSearchS( &Prj() ),
+                                     [this]( int aRow )
+                                     {
+                                         return getDatasheetContext( m_dataModel, aRow );
+                                     } );
 }
 
 

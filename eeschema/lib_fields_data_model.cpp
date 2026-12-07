@@ -292,6 +292,17 @@ bool LIB_FIELDS_EDITOR_GRID_DATA_MODEL::IsCellReadOnly( int aRow, int aCol )
 }
 
 
+EMBEDDED_FILES* LIB_FIELDS_EDITOR_GRID_DATA_MODEL::GetEmbeddedFilesForEdit( EMBEDDED_FILES* aFiles )
+{
+    auto [it, inserted] = m_embeddedFilesForEdit.try_emplace( aFiles );
+
+    if( inserted )
+        it->second.AssignSharedFrom( *aFiles );
+
+    return &it->second;
+}
+
+
 wxGridCellAttr* LIB_FIELDS_EDITOR_GRID_DATA_MODEL::GetAttr( int aRow, int aCol, wxGridCellAttr::wxAttrKind aKind )
 {
     wxGridCellAttr* attr = wxGridTableBase::GetAttr( aRow, aCol, aKind );
@@ -982,9 +993,26 @@ void LIB_FIELDS_EDITOR_GRID_DATA_MODEL::ApplyData( std::function<void( LIB_SYMBO
             }
         }
 
+        EMBEDDED_FILES* files = symbol->GetEmbeddedFiles();
+        auto            it = m_embeddedFilesForEdit.find( files );
+
+        if( it != m_embeddedFilesForEdit.end() )
+        {
+            for( const auto& [name, file] : it->second.EmbeddedFileMap() )
+            {
+                if( !files->HasFile( name ) && file->GetLink() == symbol->GetDatasheetProp() )
+                {
+                    files->AddFile( file );
+                    symbolModified = true;
+                }
+            }
+        }
+
         if( symbolModified )
             modifiedSymbols.insert( symbol );
     }
+
+    m_embeddedFilesForEdit.clear();
 
     // Apply all field edits before rebuilding metadata. Publish parents first so children
     // also see edits made to a separate copy of their parent on the editing canvas.
