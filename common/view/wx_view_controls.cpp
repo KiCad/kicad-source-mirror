@@ -1201,6 +1201,12 @@ void WX_VIEW_CONTROLS::handleCursorCapture( int x, int y )
 {
     if( m_settings.m_cursorCaptured )
     {
+#if !defined USE_MOUSE_CAPTURE
+        // Warping has no focus-loss release like CaptureMouse, so stop once another window has focus
+        if( !m_parentPanel->HasFocus() && !m_parentPanel->StatusPopupHasFocus() )
+            return;
+#endif
+
         bool   warp = false;
         wxSize parentSize = m_parentPanel->GetClientSize();
 

@@ -818,6 +818,20 @@ int PCB_SELECTION_TOOL::Main( const TOOL_EVENT& aEvent )
         {
             evt->SetPassEvent();
         }
+
+        if( m_frame->ToolStackIsEmpty() )
+        {
+            // With no tool running, capture or auto-pan here leaked from a tool that skipped cleanup
+            // Point editor drags arm auto-pan without pushing a tool, so leave theirs alone
+            PCB_POINT_EDITOR* ptEditor = m_toolMgr->GetTool<PCB_POINT_EDITOR>();
+
+            if( getViewControls()->GetSettings().m_cursorCaptured )
+                getViewControls()->CaptureCursor( false );
+
+            if( ( !ptEditor || ( !ptEditor->HasPoint() && !ptEditor->HasBlockHandle() ) )
+                    && getViewControls()->GetSettings().m_autoPanEnabled )
+                getViewControls()->SetAutoPan( false );
+        }
     }
 
     // Shutting down; clear the selection
