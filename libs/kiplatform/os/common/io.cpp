@@ -160,7 +160,7 @@ bool KIPLATFORM::IO::FlushDirectory( const wxString& aDirPath )
     int err = errno;
     close( fd );
 
-    return rc == 0 || err == EINVAL;
+    return rc == 0 || err == EINVAL || err == ENOTSUP;
 }
 
 

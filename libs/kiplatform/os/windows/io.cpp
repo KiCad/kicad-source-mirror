@@ -23,6 +23,7 @@
 #include <wx/wxcrt.h>
 #include <wx/filename.h>
 
+#include <cerrno>
 #include <cstdio>
 #include <fcntl.h>
 #include <io.h>
@@ -475,7 +476,21 @@ bool KIPLATFORM::IO::FlushToDisk( FILE* aFp )
     if( h == INVALID_HANDLE_VALUE )
         return false;
 
-    return FlushFileBuffers( h ) != 0;
+    if( FlushFileBuffers( h ) != 0 )
+        return true;
+
+    DWORD lastError = GetLastError();
+
+    // Network redirectors reject the flush request itself, fflush already handed over the data
+    if( lastError == ERROR_INVALID_FUNCTION || lastError == ERROR_NOT_SUPPORTED
+        || lastError == ERROR_INVALID_PARAMETER )
+    {
+        return true;
+    }
+
+    // FlushFileBuffers leaves errno unset and callers report it
+    errno = EIO;
+    return false;
 }
 
 

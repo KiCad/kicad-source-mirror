@@ -223,7 +223,10 @@ bool KIPLATFORM::IO::FlushToDisk( FILE* aFp )
     if( fcntl( fd, F_FULLFSYNC ) == 0 )
         return true;
 
-    return fsync( fd ) == 0;
+    if( fsync( fd ) == 0 )
+        return true;
+
+    return errno == EINVAL || errno == ENOTSUP;
 }
 
 
