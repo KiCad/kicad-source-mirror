@@ -1102,11 +1102,14 @@ struct BLK_0x11_PIN_NAME
     uint32_t m_PinNameStrPtr;
     /// Pointer to next 0x11 PIN_NAME object or 0x0F SLOT
     uint32_t m_Next;
+
+    /// Always zero so far.
+    COND_GE<FMT_VER::V_174, uint32_t> m_Unknown1;
+
     /// Pointer to 0x08 PIN_NUMBER object
     uint32_t m_PinNumberPtr;
-    uint32_t m_Unknown1;
 
-    COND_GE<FMT_VER::V_174, uint32_t> m_Unknown2;
+    uint32_t m_Unknown2;
 };
 
 
@@ -1810,7 +1813,9 @@ struct BLK_0x24_RECT
 
     uint32_t m_FieldPtr; ///< Pointer to 0x03 chain or 0
 
-    uint32_t m_Unknown3;
+    /// Pointer to a 0x26 match group object
+    uint32_t m_MatchGroupPtr;
+
     uint32_t m_Unknown4;
 
     /// Rotation in millidegrees
@@ -2163,7 +2168,8 @@ struct BLK_0x2D_FOOTPRINT_INST
 
     uint32_t m_Next;
 
-    COND_GE<FMT_VER::V_172, uint32_t> m_Unknown1;
+    /// Back-pointer to the 0x2B FOOTPRINT_DEF for this instance
+    COND_GE<FMT_VER::V_172, uint32_t> m_FpDefPtr;
 
     // Unsure what 16x means
     COND_LT<FMT_VER::V_172, uint32_t> m_InstRef16x;
@@ -2189,7 +2195,9 @@ struct BLK_0x2D_FOOTPRINT_INST
     uint32_t m_AssemblyPtr;
     uint32_t m_AreasPtr;
     uint32_t m_UnknownPtr1;
-    uint32_t m_UnknownPtr2;
+
+    /// 0x26 match group. Leads to a 0x2C TABLE, or a 0x2C TABLE directly.
+    uint32_t m_TablePtr;
 
     uint32_t GetInstRef() const
     {
@@ -2215,7 +2223,8 @@ struct BLK_0x2E_CONNECTION
     int32_t m_CoordX;
     int32_t m_CoordY;
     uint32_t m_Connection;
-    uint32_t m_Unknown2;
+    /// Pointer to a 0x05 TRACK object
+    uint32_t m_TrackPtr;
 
     COND_GE<FMT_VER::V_172, uint32_t> m_Unknown3;
 };
@@ -2389,7 +2398,9 @@ struct BLK_0x32_PLACED_PAD
     COND_GE<FMT_VER::V_172, uint32_t> m_ComponentInst;
 
     uint32_t m_NameText;
-    uint32_t m_Ptr11;
+
+    /// 0x26 match group. Leads to a 0x2C TABLE, or a 0x2C TABLE directly.
+    uint32_t m_TablePtr;
 
     std::array<int32_t, 4> m_Coords;
 };
@@ -2414,7 +2425,8 @@ struct BLK_0x33_VIA
 
     uint32_t m_UnknownPtr1;
 
-    COND_GE<FMT_VER::V_172, uint32_t> m_UnknownPtr2;
+    /// Pointer to the 0x2D FOOTPRINT_INST that placed this via, or null
+    COND_GE<FMT_VER::V_172, uint32_t> m_FpInstPtr;
 
     int32_t m_CoordsX;
     int32_t m_CoordsY;
@@ -2443,7 +2455,8 @@ struct BLK_0x34_KEEPOUT
     LAYER_INFO m_Layer;
     uint32_t   m_Key;
     uint32_t   m_Next;
-    uint32_t   m_Ptr1;
+    /// Pointer to the 0x28 SHAPE that owns this keepout
+    uint32_t m_ShapePtr;
 
     COND_GE<FMT_VER::V_172, uint32_t> m_Unknown1;
 
