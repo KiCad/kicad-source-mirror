@@ -799,6 +799,8 @@ struct ACOMPONENTBODY6
     int                  modelSource     = 0;
     int                  modelSnapCount  = 0;
 
+    /// Shape of a body that carries its own, in KiCad units. The two Z values are measured
+    /// from the board, and a cylinder stands on its base at the body position.
     int modelExtrudedMinZ = 0;
     int modelExtrudedMaxZ = 0;
     int modelCylinderRadius = 0;

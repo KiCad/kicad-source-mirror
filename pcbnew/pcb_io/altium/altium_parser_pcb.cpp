@@ -30,6 +30,8 @@
 #include <wx/translation.h>
 
 #include "altium_parser_pcb.h"
+
+#include <magic_enum.hpp>
 #include "io/altium/altium_binary_parser.h"
 #include "io/altium/altium_props_utils.h"
 #include <trace_helpers.h>
@@ -1152,8 +1154,12 @@ ACOMPONENTBODY6::ACOMPONENTBODY6( ALTIUM_BINARY_PARSER& aReader )
     modelId         = ALTIUM_PROPS_UTILS::ReadString( properties, wxT( "MODELID" ), wxT( "" ) );
     modelIsEmbedded = ALTIUM_PROPS_UTILS::ReadBool( properties, wxT( "MODEL.EMBED" ), false );
 
-    modelType = static_cast<ALTIUM_MODEL_TYPE>( ALTIUM_PROPS_UTILS::ReadInt(
-            properties, wxT( "MODEL.MODELTYPE" ), static_cast<int>( ALTIUM_MODEL_TYPE::GENERIC ) ) );
+    // A kind this build does not know is read as a model reference, which is what the import
+    // did with every body before it knew any of the kinds apart
+    modelType = magic_enum::enum_cast<ALTIUM_MODEL_TYPE>(
+                        ALTIUM_PROPS_UTILS::ReadInt( properties, wxT( "MODEL.MODELTYPE" ),
+                                                     static_cast<int>( ALTIUM_MODEL_TYPE::GENERIC ) ) )
+                        .value_or( ALTIUM_MODEL_TYPE::GENERIC );
 
     modelPosition.x = ALTIUM_PROPS_UTILS::ReadKicadUnit( properties, wxT( "MODEL.2D.X" ), wxT( "0mil" ) );
     modelPosition.y = -ALTIUM_PROPS_UTILS::ReadKicadUnit( properties, wxT( "MODEL.2D.Y" ), wxT( "0mil" ) );
@@ -1172,18 +1178,38 @@ ACOMPONENTBODY6::ACOMPONENTBODY6( ALTIUM_BINARY_PARSER& aReader )
     body_opacity_3d = ALTIUM_PROPS_UTILS::ReadDouble( properties, wxT( "BODYOPACITY3D" ), 1. );
     body_projection = ALTIUM_PROPS_UTILS::ReadInt( properties, wxT( "BODYPROJECTION" ), 0 );
 
-    standoff_height = ALTIUM_PROPS_UTILS::ReadKicadUnit( properties, wxT( "STANDOFFHEIGHT" ), wxT( "0mil" ) );
-    overall_height = ALTIUM_PROPS_UTILS::ReadKicadUnit( properties, wxT( "OVERALLHEIGHT" ), wxT( "0mil" ) );
+    bool clamped = false;
+    bool anyClamped = false;
 
-    modelExtrudedMinZ = ALTIUM_PROPS_UTILS::ReadKicadUnit( properties, wxT( "MODEL.EXTRUDED.MINZ" ), wxT( "0mil" ) );
-    modelExtrudedMaxZ = ALTIUM_PROPS_UTILS::ReadKicadUnit( properties, wxT( "MODEL.EXTRUDED.MAXZ" ), wxT( "0mil" ) );
+    auto readUnit = [&]( const wxString& aKey ) -> int32_t
+    {
+        int32_t value = ALTIUM_PROPS_UTILS::ReadKicadUnit( properties, aKey, wxT( "0mil" ), &clamped );
+        anyClamped |= clamped;
 
-    modelCylinderRadius =
-            ALTIUM_PROPS_UTILS::ReadKicadUnit( properties, wxT( "MODEL.CYLINDER.RADIUS" ), wxT( "0mil" ) );
-    modelCylinderHeight =
-            ALTIUM_PROPS_UTILS::ReadKicadUnit( properties, wxT( "MODEL.CYLINDER.HEIGHT" ), wxT( "0mil" ) );
+        return value;
+    };
 
-    modelSphereRadius = ALTIUM_PROPS_UTILS::ReadKicadUnit( properties, wxT( "MODEL.SPHERE.RADIUS" ), wxT( "0mil" ) );
+    standoff_height = readUnit( wxT( "STANDOFFHEIGHT" ) );
+
+    modelExtrudedMinZ = readUnit( wxT( "MODEL.EXTRUDED.MINZ" ) );
+    modelExtrudedMaxZ = readUnit( wxT( "MODEL.EXTRUDED.MAXZ" ) );
+
+    modelCylinderRadius = readUnit( wxT( "MODEL.CYLINDER.RADIUS" ) );
+    modelCylinderHeight = readUnit( wxT( "MODEL.CYLINDER.HEIGHT" ) );
+
+    modelSphereRadius = readUnit( wxT( "MODEL.SPHERE.RADIUS" ) );
+
+    // A clamped length names the edge of the int range instead of a height, and the sums the
+    // import makes of these would overflow, so a record carrying one keeps no dimensions
+    if( anyClamped )
+    {
+        standoff_height = 0;
+        modelExtrudedMinZ = 0;
+        modelExtrudedMaxZ = 0;
+        modelCylinderRadius = 0;
+        modelCylinderHeight = 0;
+        modelSphereRadius = 0;
+    }
 
     modelOutline = readComponentBodyOutline( aReader );
 
