@@ -2839,6 +2839,17 @@ bool ALTIUM_PCB::HelperConvertBody6ToExtrusion( FOOTPRINT* aFootprint, const ACO
 
     const bool isFirstBody = !aFootprint->HasBody();
 
+    // KiCad carries one extruded body per footprint, so the bodies of a component that has
+    // several of them come out as one shape and the user has to be told which components that
+    // happened to
+    if( !isFirstBody && m_reporter )
+    {
+        m_reporter->Report( wxString::Format( _( "Several 3D bodies of footprint %s were merged "
+                                                 "into one." ),
+                                              aFootprint->GetReference() ),
+                            RPT_SEVERITY_WARNING );
+    }
+
     EXTRUDED_3D_BODY& body = *aFootprint->EnsureBody().MutableExtruded();
 
     body.m_layer = outlineLayer;

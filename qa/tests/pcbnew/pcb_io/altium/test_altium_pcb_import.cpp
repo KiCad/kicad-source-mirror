@@ -430,6 +430,10 @@ BOOST_AUTO_TEST_CASE( CylinderBodiesExtrudeAndSiblingBodiesMerge )
 {
     std::string dataPath = KI_TEST::GetPcbnewTestDataDir() + "plugins/altium/issue24456/Fastino_Ground_Isolator.PcbDoc";
 
+    WX_STRING_REPORTER reporter;
+
+    m_altiumPlugin.SetReporter( &reporter );
+
     std::unique_ptr<BOARD> board = m_altiumPlugin.LoadBoard( dataPath, nullptr );
     BOOST_REQUIRE( board );
 
@@ -455,6 +459,10 @@ BOOST_AUTO_TEST_CASE( CylinderBodiesExtrudeAndSiblingBodiesMerge )
     BOOST_REQUIRE( fid200 );
     BOOST_REQUIRE( fid200->HasBody() );
     BOOST_CHECK_EQUAL( fid200->Bodies().size(), 1 );
+
+    // Merging is lossy, so the import says which components it happened to rather than do it
+    // quietly
+    BOOST_CHECK( reporter.GetMessages().Contains( wxT( "Fid200" ) ) );
 
     int outlineShapes = 0;
 
