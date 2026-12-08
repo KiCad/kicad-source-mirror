@@ -1067,7 +1067,7 @@ bool PANEL_REMOTE_SYMBOL::receiveSymbol( const nlohmann::json& aParams, const st
                                 + SanitizeRemoteFileComponent( libraryName, wxS( "symbols" ), true );
 
     wxFileName outFile( symDir );
-    outFile.SetFullName( LIB_ID::FixIllegalLibNicknameChars( nickname ) + wxS( ".kicad_sym" ) );
+    outFile.SetFullName( LIB_ID::FixIllegalLibNicknameChars( nickname ).wx_str() + wxS( ".kicad_sym" ) );
 
     downloadedSymbol->SetName( libItemName );
     LIB_ID savedId;
@@ -1330,7 +1330,7 @@ bool PANEL_REMOTE_SYMBOL::receive3DModel( const nlohmann::json& aParams, const s
         fileName = RemoteLibraryPrefix() + wxS( "_model.step" );
 
     fileName = SanitizeRemoteFileComponent( fileName, RemoteLibraryPrefix() + wxS( "_model.step" ) );
-    fileName = LIB_ID::FixIllegalLibItemChars( fileName );
+    fileName = LIB_ID::FixIllegalLibItemChars( fileName ).wx_str();
 
     wxFileName outFile( modelDir );
     outFile.SetFullName( fileName );
@@ -1358,7 +1358,7 @@ bool PANEL_REMOTE_SYMBOL::receiveSPICEModel( const nlohmann::json& aParams, cons
         fileName = RemoteLibraryPrefix() + wxS( "_model.cir" );
 
     fileName = SanitizeRemoteFileComponent( fileName, RemoteLibraryPrefix() + wxS( "_model.cir" ) );
-    fileName = LIB_ID::FixIllegalLibItemChars( fileName );
+    fileName = LIB_ID::FixIllegalLibItemChars( fileName ).wx_str();
 
     if( !fileName.Lower().EndsWith( wxS( ".cir" ) ) )
         fileName += wxS( ".cir" );

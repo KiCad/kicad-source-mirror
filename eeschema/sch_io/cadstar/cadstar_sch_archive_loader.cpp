@@ -889,7 +889,7 @@ void CADSTAR_SCH_ARCHIVE_LOADER::loadSchematicSymbolInstances()
                 if( libPartName != symbolInstanceNetName )
                     libPartName += wxT( " (" ) + symbolInstanceNetName + wxT( ")" );
 
-                libPartName = LIB_ID::FixIllegalLibItemChars( libPartName );
+                libPartName = LIB_ID::FixIllegalLibItemChars( libPartName ).wx_str();
 
                 if( m_powerSymLibMap.find( libPartName ) == m_powerSymLibMap.end() )
                 {
