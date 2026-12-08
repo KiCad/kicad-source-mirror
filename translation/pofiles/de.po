@@ -43,7 +43,8 @@ msgstr ""
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
 "PO-Revision-Date: 2026-12-08 17:51+0000\n"
-"Last-Translator: \"Pferd O.\" <pferdob@users.noreply.hosted.weblate.org>\n"
+"Last-Translator: Frank Sonnenberg "
+"<audiofrank@users.noreply.hosted.weblate.org>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/kicad/master-"
 "source/de/>\n"
 "Language: de\n"
@@ -37771,7 +37772,7 @@ msgstr "Symbol-Nutzdatentyp wird nicht unterstützt."
 
 #: eeschema/widgets/panel_remote_symbol.cpp:1020
 msgid "No schematic editor is available to store symbols."
-msgstr "Es ist kein Schaltplaneditor verfügbar um Symbole zu speichern."
+msgstr "Es ist kein Schaltplaneditor verfügbar, um Symbole zu speichern."
 
 #: eeschema/widgets/panel_remote_symbol.cpp:1103
 #, c-format
