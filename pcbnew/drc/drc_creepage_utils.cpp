@@ -22,6 +22,7 @@
 #include "drc/drc_creepage_utils.h"
 
 #include <geometry/intersection.h>
+#include <geometry/shape_ellipse.h>
 #include <geometry/shape_simple.h>
 #include <pcb_track.h>
 #include <thread_pool.h>
@@ -47,8 +48,9 @@ void BuildCreepageBoardEdges( BOARD& aBoard, std::vector<BOARD_ITEM*>& aVector,
                 return parent && aExclude->count( parent );
             };
 
-    // The creepage graph only handles SEGMENT/ARC/CIRCLE/RECTANGLE/POLY, so Bezier curves must be
-    // flattened to segments or they are silently ignored and creepage paths pass through them
+    // The creepage graph only handles SEGMENT/ARC/CIRCLE/RECTANGLE/POLY, so the curves it cannot
+    // represent must be flattened to segments or they are silently ignored and creepage paths
+    // pass through them
     auto addEdgeDrawing =
             [&]( BOARD_ITEM* aDrawing )
             {
@@ -65,14 +67,39 @@ void BuildCreepageBoardEdges( BOARD& aBoard, std::vector<BOARD_ITEM*>& aVector,
                 if( !shape )
                     return;
 
-                if( shape->GetShape() != SHAPE_T::BEZIER )
+                std::vector<VECTOR2I> pts;
+
+                switch( shape->GetShape() )
                 {
-                    aVector.push_back( shape );
-                    return;
+                case SHAPE_T::BEZIER:
+                    shape->RebuildBezierToSegmentsPointsList( errorMax );
+                    pts = shape->GetBezierPoints();
+                    break;
+
+                case SHAPE_T::ELLIPSE:
+                case SHAPE_T::ELLIPSE_ARC:
+                {
+                    const ELLIPSE<int>& e = shape->GetEllipse();
+
+                    // A full ellipse has no start and end angle, and handing it the unset ones
+                    // collapses the sweep to a point
+                    SHAPE_ELLIPSE se = shape->GetShape() == SHAPE_T::ELLIPSE_ARC
+                                               ? SHAPE_ELLIPSE( e.Center, e.MajorRadius, e.MinorRadius, e.Rotation,
+                                                                e.StartAngle, e.EndAngle )
+                                               : SHAPE_ELLIPSE( e.Center, e.MajorRadius, e.MinorRadius, e.Rotation );
+
+                    SHAPE_LINE_CHAIN chain = se.ConvertToPolyline( errorMax );
+                    pts = chain.CPoints();
+
+                    // ConvertToPolyline leaves a closed chain open
+                    if( chain.IsClosed() && !pts.empty() )
+                        pts.push_back( pts.front() );
+
+                    break;
                 }
 
-                shape->RebuildBezierToSegmentsPointsList( errorMax );
-                const std::vector<VECTOR2I>& pts = shape->GetBezierPoints();
+                default: aVector.push_back( shape ); return;
+                }
 
                 for( size_t i = 1; i < pts.size(); ++i )
                 {

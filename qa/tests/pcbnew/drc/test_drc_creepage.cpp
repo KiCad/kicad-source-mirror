@@ -33,6 +33,7 @@
 #include <board_design_settings.h>
 #include <drc/drc_item.h>
 #include <drc/drc_engine.h>
+#include <drc/drc_creepage_engine.h>
 #include <settings/settings_manager.h>
 #include <widgets/report_severity.h>
 #include <base_units.h>
@@ -273,4 +274,71 @@ BOOST_FIXTURE_TEST_CASE( CreepageIgnoresRuleAreas, DRC_CREEPAGE_TEST_FIXTURE )
 
     BOOST_CHECK_MESSAGE( violations.empty(),
                          wxString::Format( "Expected no creepage violations, got %d.", (int) violations.size() ) );
+}
+
+
+/**
+ * Regression test for https://gitlab.com/kicad/code/kicad/-/issues/26222
+ *
+ * An elliptical arc closed by a chord cuts a slot overlapping a rectangular slot. The graph
+ * models no ellipse, so the arc used to be dropped and the path ran between the two slots at
+ * 3.4mm instead of around the end of the ellipse at 4.4mm.
+ */
+BOOST_FIXTURE_TEST_CASE( CreepageRoutesAroundEllipticalSlot, DRC_CREEPAGE_TEST_FIXTURE )
+{
+    m_board = std::make_unique<BOARD>();
+
+    auto addShape = [&]( SHAPE_T aType ) -> PCB_SHAPE*
+    {
+        PCB_SHAPE* shape = new PCB_SHAPE( m_board.get(), aType );
+        shape->SetLayer( Edge_Cuts );
+        m_board->Add( shape );
+        return shape;
+    };
+
+    PCB_SHAPE* outline = addShape( SHAPE_T::RECTANGLE );
+    outline->SetStart( VECTOR2I( pcbIUScale.mmToIU( 110 ), pcbIUScale.mmToIU( 55 ) ) );
+    outline->SetEnd( VECTOR2I( pcbIUScale.mmToIU( 145 ), pcbIUScale.mmToIU( 75 ) ) );
+
+    PCB_SHAPE* ellipse = addShape( SHAPE_T::ELLIPSE_ARC );
+    ellipse->SetEllipseCenter( VECTOR2I( pcbIUScale.mmToIU( 121.087612 ), pcbIUScale.mmToIU( 63.891353 ) ) );
+    ellipse->SetEllipseMajorRadius( pcbIUScale.mmToIU( 1.19 ) );
+    ellipse->SetEllipseMinorRadius( pcbIUScale.mmToIU( 0.325 ) );
+    ellipse->SetEllipseStartAngle( EDA_ANGLE( 93.638, DEGREES_T ) );
+    ellipse->SetEllipseEndAngle( EDA_ANGLE( 399.940, DEGREES_T ) );
+
+    // Closes the ellipse over the top right
+    PCB_SHAPE* chord = addShape( SHAPE_T::SEGMENT );
+    chord->SetStart( VECTOR2I( pcbIUScale.mmToIU( 121.012103 ), pcbIUScale.mmToIU( 64.215698 ) ) );
+    chord->SetEnd( VECTOR2I( pcbIUScale.mmToIU( 122 ), pcbIUScale.mmToIU( 64.1 ) ) );
+
+    PCB_SHAPE* slot = addShape( SHAPE_T::RECTANGLE );
+    slot->SetStart( VECTOR2I( pcbIUScale.mmToIU( 121.68 ), pcbIUScale.mmToIU( 63.4 ) ) );
+    slot->SetEnd( VECTOR2I( pcbIUScale.mmToIU( 139.25 ), pcbIUScale.mmToIU( 64.4 ) ) );
+
+    // Straddle the slot, just left of where the rectangle starts
+    int netCode = 0;
+
+    for( double y : { 62.137349, 65.637349 } )
+    {
+        wxString      name = wxString::Format( wxT( "N%d" ), ++netCode );
+        NETINFO_ITEM* net = new NETINFO_ITEM( m_board.get(), name, netCode );
+        m_board->Add( net );
+
+        PCB_TRACK* track = new PCB_TRACK( m_board.get() );
+        track->SetLayer( F_Cu );
+        track->SetWidth( pcbIUScale.mmToIU( 0.2 ) );
+        track->SetStart( VECTOR2I( pcbIUScale.mmToIU( 121.42 ), pcbIUScale.mmToIU( y ) ) );
+        track->SetEnd( VECTOR2I( pcbIUScale.mmToIU( 121.62 ), pcbIUScale.mmToIU( y ) ) );
+        track->SetNet( net );
+        m_board->Add( track );
+    }
+
+    m_board->BuildConnectivity();
+
+    CREEPAGE_ENGINE                engine( *m_board );
+    std::optional<CREEPAGE_RESULT> result = engine.SolveNetPairWholeBoard( 1, 2, F_Cu, pcbIUScale.mmToIU( 20 ) );
+
+    BOOST_REQUIRE( result );
+    BOOST_CHECK_GT( result->m_distance, pcbIUScale.mmToIU( 4 ) );
 }
