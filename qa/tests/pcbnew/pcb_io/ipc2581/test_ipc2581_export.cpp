@@ -2580,4 +2580,30 @@ BOOST_AUTO_TEST_CASE( Ipc2581ComponentAndPartNamesStayInTheirOwnNamespaces )
 }
 
 
+/**
+ * A control character in a footprint field must not make the XML ill-formed (Issue #26218).
+ */
+BOOST_AUTO_TEST_CASE( ControlCharacterInFieldKeepsXmlWellFormed_Issue26218 )
+{
+    std::unique_ptr<BOARD> board = LoadBoard( "ipc2581/control-char-field.kicad_pcb" );
+    BOOST_REQUIRE( board );
+
+    wxString tempPath = CreateTempFile();
+
+    std::map<std::string, UTF8> props;
+    props["units"] = "mm";
+    props["version"] = "C";
+
+    m_ipc2581Plugin.SaveBoard( tempPath, *board, &props );
+
+    wxXmlDocument doc;
+    BOOST_REQUIRE_MESSAGE( doc.Load( tempPath ), "Exported IPC-2581 XML is not well-formed" );
+
+    std::vector<wxXmlNode*> boms;
+    CollectXmlElements( doc.GetRoot(), wxS( "BomItem" ), boms );
+    BOOST_REQUIRE( !boms.empty() );
+    BOOST_CHECK_EQUAL( boms.front()->GetAttribute( wxS( "description" ) ), wxS( "RES 10K OHM 1%0603" ) );
+}
+
+
 BOOST_AUTO_TEST_SUITE_END()

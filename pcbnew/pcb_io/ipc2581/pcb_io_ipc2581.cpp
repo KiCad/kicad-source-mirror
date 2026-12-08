@@ -150,6 +150,43 @@ static size_t ipcPadstackHash( const PAD* aPad )
 }
 
 
+// XML 1.0 cannot carry C0 controls other than tab, LF and CR, even as character references
+// Surrogates pass through because UTF-16 builds iterate them as separate units
+static wxString stripInvalidXmlChars( const wxString& aText )
+{
+    wxString out;
+    out.reserve( aText.length() );
+
+    for( wxUniChar c : aText )
+    {
+        const wxUint32 v = c.GetValue();
+
+        if( v == 0x9 || v == 0xA || v == 0xD || ( v >= 0x20 && v <= 0xFFFD )
+            || ( v >= 0x10000 && v <= 0x10FFFF ) )
+        {
+            out += c;
+        }
+    }
+
+    return out;
+}
+
+
+static void sanitizeXmlTree( wxXmlNode* aNode )
+{
+    for( ; aNode; aNode = aNode->GetNext() )
+    {
+        for( wxXmlAttribute* attr = aNode->GetAttributes(); attr; attr = attr->GetNext() )
+            attr->SetValue( stripInvalidXmlChars( attr->GetValue() ) );
+
+        if( aNode->GetType() == wxXML_TEXT_NODE || aNode->GetType() == wxXML_CDATA_SECTION_NODE )
+            aNode->SetContent( stripInvalidXmlChars( aNode->GetContent() ) );
+
+        sanitizeXmlTree( aNode->GetChildren() );
+    }
+}
+
+
 /**
  * Map KiCad surface finish strings to IPC-6012 surfaceFinishType enum.
  */
@@ -331,7 +368,7 @@ wxString PCB_IO_IPC2581::sanitizeId( const wxString& aStr ) const
 
     if( m_revision == IPC2581::REVISION::C )
     {
-        str = aStr;
+        str = stripInvalidXmlChars( aStr );
         str.Replace( wxT( ":" ), wxT( "_" ) );
     }
     else
@@ -4902,6 +4939,8 @@ void PCB_IO_IPC2581::SaveBoard( const wxString& aFileName, BOARD& aBoard,
     // wxXmlDocument writes a small number of bytes at a time
     // An unbuffered stream then makes millions of small writes
     wxBufferedOutputStream buffered_stream( out_stream, 1 << 20 );
+
+    sanitizeXmlTree( m_xml_doc->GetRoot() );
 
     if( !m_xml_doc->Save( buffered_stream ) )
         THROW_IO_ERROR( _( "Failed to save IPC-2581 data to buffer." ) );
