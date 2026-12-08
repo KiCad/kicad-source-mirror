@@ -291,21 +291,12 @@ bool GetExtrusionOutline( const FOOTPRINT* aFootprint, SHAPE_POLY_SET& aOutline,
                 return true;
             }
         }
-        else if( extLayer == F_Fab || extLayer == B_Fab )
+        // Everything else is built from the shapes the footprint has there. A numbered user
+        // layer holds geometry of its own, while the drawing and comment layers are left out:
+        // extruding somebody's notes is not what they are for.
+        else if( extLayer == F_Fab || extLayer == B_Fab || extLayer == F_SilkS || extLayer == B_SilkS
+                 || IsUserDefinedLayer( extLayer ) )
         {
-            if( buildFilledPolygonFromShapes( aFootprint, extLayer, aOutline ) )
-                return true;
-        }
-        else if( extLayer == F_SilkS || extLayer == B_SilkS )
-        {
-            if( buildFilledPolygonFromShapes( aFootprint, extLayer, aOutline ) )
-                return true;
-        }
-        else if( IsUserDefinedLayer( extLayer ) )
-        {
-            // A numbered user layer holds geometry of its own and has no front/back pair, so
-            // the shapes are taken as they are.  The drawing and comment layers are left out:
-            // extruding somebody's notes is not what they are for.
             if( buildFilledPolygonFromShapes( aFootprint, extLayer, aOutline ) )
                 return true;
         }

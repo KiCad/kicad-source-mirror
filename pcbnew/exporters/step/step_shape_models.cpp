@@ -75,7 +75,8 @@ static bool writeShapeToStepModel( const TopoDS_Shape& aShape, const KIGFX::COLO
         Handle( XCAFApp_Application ) app = XCAFApp_Application::GetApplication();
         Handle( TDocStd_Document ) doc;
 
-        app->NewDocument( "XCAFDoc", doc );
+        // The format name the STEP exporter uses, which is the one XCAFApp_Application publishes
+        app->NewDocument( "MDTV-XCAF", doc );
 
         if( doc.IsNull() )
             return false;

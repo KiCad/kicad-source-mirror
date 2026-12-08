@@ -229,21 +229,18 @@ bool PANEL_FP_PROPERTIES_3D_MODEL::TransferDataToWindow()
     // enabled. The body's own layer is offered too, in case the board no longer has it.
     if( BOARD* board = m_frame->GetBoard() )
     {
-        LSET userLayers;
-
-        for( PCB_LAYER_ID userLayer : board->GetEnabledLayers() )
-        {
-            if( IsUserDefinedLayer( userLayer ) )
-                userLayers.set( userLayer );
-        }
+        LSET candidates = board->GetEnabledLayers();
 
         if( IsUserDefinedLayer( layer ) )
-            userLayers.set( layer );
+            candidates.set( layer );
 
-        for( PCB_LAYER_ID userLayer : userLayers )
+        for( PCB_LAYER_ID candidate : candidates )
         {
-            m_extrusionLayers.push_back( userLayer );
-            m_extrusionLayerChoice->Append( board->GetLayerName( userLayer ) );
+            if( !IsUserDefinedLayer( candidate ) )
+                continue;
+
+            m_extrusionLayers.push_back( candidate );
+            m_extrusionLayerChoice->Append( board->GetLayerName( candidate ) );
         }
     }
 
