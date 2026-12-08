@@ -24,13 +24,14 @@
 # EdizonTN <edizontn@gmail.com>, 2026.
 # Roman Ondráček <mail@romanondracek.cz>, 2026.
 # Tomas0015 <tomas0015@users.noreply.hosted.weblate.org>, 2026.
+# Jan Straka <bach@users.noreply.hosted.weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: kicad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-11-19 07:51+0000\n"
-"Last-Translator: Tomas0015 <tomas0015@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-08 21:17+0000\n"
+"Last-Translator: Jan Straka <bach@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Czech <https://hosted.weblate.org/projects/kicad/master-"
 "source/cs/>\n"
 "Language: cs\n"
@@ -38,7 +39,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=((n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2);\n"
-"X-Generator: Weblate 2026.12.dev0\n"
+"X-Generator: Weblate 2026.12.2.dev0\n"
 "X-Poedit-SourceCharset: UTF-8\n"
 "X-Poedit-Basepath: .\n"
 
@@ -180,9 +181,8 @@ msgid "Load completed in %.3f s"
 msgstr "Načítání dokončeno za %.3f s"
 
 #: 3d-viewer/3d_rendering/opengl/create_scene.cpp:1229
-#, fuzzy
 msgid "Stopping background load..."
-msgstr "Tisknout barvu pozadí"
+msgstr "Zastavování načítání na pozadí..."
 
 #: 3d-viewer/3d_rendering/opengl/create_scene.cpp:1931
 #: eeschema/libraries/legacy_symbol_library.cpp:515
