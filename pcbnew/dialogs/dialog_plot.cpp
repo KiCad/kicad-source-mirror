@@ -1031,14 +1031,12 @@ void DIALOG_PLOT::CreateDrillFile( wxCommandEvent& event )
     applyPlotSettings();
 
     // The drill dialog resolves its output path from the board, so it must see the variant chosen here
-    BOARD*   board = m_editFrame->GetBoard();
-    wxString oldVariant = board->GetCurrentVariant();
-    board->SetCurrentVariant( getSelectedVariant() );
+    {
+        SCOPED_BOARD_VARIANT variantScope( *m_editFrame->GetBoard(), getSelectedVariant() );
 
-    DIALOG_GENDRILL dlg( m_editFrame, this );
-    dlg.ShowModal();
-
-    board->SetCurrentVariant( oldVariant );
+        DIALOG_GENDRILL dlg( m_editFrame, this );
+        dlg.ShowModal();
+    }
 
     // a few plot settings can be modified: take them in account
     m_plotOpts = m_editFrame->GetPlotSettings();
@@ -1528,8 +1526,7 @@ void DIALOG_PLOT::Plot( wxCommandEvent& event )
         // Save the current plot options in the board
         m_editFrame->SetPlotSettings( m_plotOpts );
 
-        wxString oldVariant = board->GetCurrentVariant();
-        board->SetCurrentVariant( getSelectedVariant() );
+        SCOPED_BOARD_VARIANT variantScope( *board, getSelectedVariant() );
 
         PCB_PLOTTER pcbPlotter( m_editFrame->GetBoard(), &reporter, m_plotOpts );
 
@@ -1556,8 +1553,6 @@ void DIALOG_PLOT::Plot( wxCommandEvent& event )
 
         pcbPlotter.Plot( outputDir.GetPath(), layersToPlot, commonLayers, m_plotOpts.GetUseGerberProtelExtensions(),
                          plotAllLayersToOneFile, forceAllLayersToOnePage );
-
-        board->SetCurrentVariant( oldVariant );
     }
 }
 
