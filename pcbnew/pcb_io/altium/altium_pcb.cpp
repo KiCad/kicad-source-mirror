@@ -2700,7 +2700,9 @@ double normalizeAngleDegrees( double Angle, double aMin, double aMax )
  */
 static bool bodyFitsExtrusion( const ACOMPONENTBODY6& aElem, const FOOTPRINT* aFootprint )
 {
-    // An extruded body only knows a rotation around Z, which its outline already carries
+    // An extruded body only knows a rotation around Z, which its outline already carries.
+    // TODO: that the outline arrives already rotated is an assumption. No file we have holds
+    // a rotated extruded body, so a board with one is what it would take to settle it.
     if( aElem.modelRotation.x != 0.0 || aElem.modelRotation.y != 0.0 )
         return false;
 
@@ -2832,6 +2834,10 @@ bool ALTIUM_PCB::HelperConvertBody6ToExtrusion( FOOTPRINT* aFootprint, const ACO
 
     aFootprint->Add( shape.release(), ADD_MODE::APPEND );
 
+    // Both heights are measured from the board, so MODEL.3D.DZ is left out of them here, while
+    // a generated model is placed by that offset in makeBody6ModelSettings().
+    // TODO: every record we have sets DZ to zero, so for a body that sets both a Z range and
+    // an offset, one of the two paths puts it in the wrong place and we cannot tell which.
     const bool isExtruded = aElem.modelType == ALTIUM_MODEL_TYPE::EXTRUDED;
     const int  standoff = isExtruded ? aElem.modelExtrudedMinZ : aElem.standoff_height;
     const int  height = isExtruded ? aElem.modelExtrudedMaxZ : aElem.standoff_height + aElem.modelCylinderHeight;
