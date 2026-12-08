@@ -109,11 +109,15 @@ protected:
     /// Return the explicitly selected grid rows, or the cursor row if the selection is empty.
     std::set<int> GetSelectedGridRows() const;
 
-    /// Save the grid selection by stable item identity so it can survive a row rebuild.
-    std::set<KIID_PATH> SaveGridSelection();
+    struct GRID_STATE
+    {
+        std::set<KIID_PATH> selectedItems;
+        std::set<KIID_PATH> expandedItems;
+    };
 
-    /// Restore a selection previously returned by SaveGridSelection().
-    void                RestoreGridSelection( const std::set<KIID_PATH>& aItemKeys );
+    /// Remember selections and expanded groups by item identity across a row rebuild.
+    GRID_STATE SaveGridState();
+    void       RestoreGridState( const GRID_STATE& aState );
 
     void AddField( const wxString& aFieldName, const wxString& aLabelValue, bool aShow, bool aGroupBy,
                    bool aAddedByUser = false );

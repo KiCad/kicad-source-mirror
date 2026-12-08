@@ -339,8 +339,8 @@ bool DIALOG_LIB_FOOTPRINT_FIELDS_TABLE::TransferDataFromWindow()
     if( !wxDialog::TransferDataFromWindow() )
         return false;
 
-    std::set<KIID_PATH> savedSelection = SaveGridSelection();
-    bool                libraryChanged = false;
+    GRID_STATE gridState = SaveGridState();
+    bool       libraryChanged = false;
 
     bool allChangesApplied = m_dataModel->ApplyData(
             [&]( FOOTPRINT& aFootprint )
@@ -357,7 +357,7 @@ bool DIALOG_LIB_FOOTPRINT_FIELDS_TABLE::TransferDataFromWindow()
             } );
 
     m_dataModel->RebuildRows();
-    RestoreGridSelection( savedSelection );
+    RestoreGridState( gridState );
 
     if( libraryChanged )
         m_parent->SyncLibraryTree( true );

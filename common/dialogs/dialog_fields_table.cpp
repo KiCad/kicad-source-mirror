@@ -640,44 +640,63 @@ std::set<int> DIALOG_FIELDS_TABLE::GetSelectedGridRows() const
 }
 
 
-std::set<KIID_PATH> DIALOG_FIELDS_TABLE::SaveGridSelection()
+DIALOG_FIELDS_TABLE::GRID_STATE DIALOG_FIELDS_TABLE::SaveGridState()
 {
-    std::set<KIID_PATH> selectedItemKeys;
+    GRID_STATE state;
 
     for( int row : GetSelectedGridRows() )
     {
         for( const KIID_PATH& key : getDataModel()->GetRowItemKeys( row ) )
-            selectedItemKeys.insert( key );
+            state.selectedItems.insert( key );
     }
 
-    return selectedItemKeys;
+    for( int row = 0; row < getDataModel()->GetNumberRows(); ++row )
+    {
+        if( IsRowExpanded( getDataModel()->GetRowState( row ) ) )
+        {
+            for( const KIID_PATH& key : getDataModel()->GetRowItemKeys( row ) )
+                state.expandedItems.insert( key );
+        }
+    }
+
+    return state;
 }
 
 
-void DIALOG_FIELDS_TABLE::RestoreGridSelection( const std::set<KIID_PATH>& aItemKeys )
+void DIALOG_FIELDS_TABLE::RestoreGridState( const GRID_STATE& aState )
 {
-    if( aItemKeys.empty() )
+    if( aState.selectedItems.empty() && aState.expandedItems.empty() )
         return;
 
     m_grid->ClearSelection();
 
     bool firstSelection = true;
+    auto isSelected = [&]( const KIID_PATH& aKey ) { return aState.selectedItems.contains( aKey ); };
+    auto wasExpanded = [&]( const KIID_PATH& aKey ) { return aState.expandedItems.contains( aKey ); };
 
     for( int row = 0; row < getDataModel()->GetNumberRows(); ++row )
     {
-        for( const KIID_PATH& key : getDataModel()->GetRowItemKeys( row ) )
+        const std::vector<KIID_PATH> keys = getDataModel()->GetRowItemKeys( row );
+
+        // Keep the children visible even when an edit moves one into a different group.
+        if( IsRowCollapsed( getDataModel()->GetRowState( row ) ) && std::ranges::any_of( keys, wasExpanded ) )
         {
-            if( aItemKeys.count( key ) )
+            getDataModel()->ExpandCollapseRow( row );
+        }
+
+        // A selected child shouldn't also select its expanded group and all its siblings.
+        bool selectRow = getDataModel()->GetRowState( row ) == ROW_STATE::GROUP_EXPANDED
+                                 ? std::ranges::all_of( keys, isSelected )
+                                 : std::ranges::any_of( keys, isSelected );
+
+        if( selectRow )
+        {
+            m_grid->SelectRow( row, true );
+
+            if( firstSelection )
             {
-                m_grid->SelectRow( row, true );
-
-                if( firstSelection )
-                {
-                    m_grid->SetGridCursor( row, m_grid->GetGridCursorCol() );
-                    firstSelection = false;
-                }
-
-                break;
+                m_grid->SetGridCursor( row, m_grid->GetGridCursorCol() );
+                firstSelection = false;
             }
         }
     }
@@ -957,9 +976,9 @@ void DIALOG_FIELDS_TABLE::refreshAfterCellEdit()
         CallAfter(
                 [this]()
                 {
-                    std::set<KIID_PATH> selection = SaveGridSelection();
+                    GRID_STATE gridState = SaveGridState();
                     getDataModel()->RebuildRows();
-                    RestoreGridSelection( selection );
+                    RestoreGridState( gridState );
                     m_filterRefreshPending = false;
                 } );
     }

@@ -103,8 +103,8 @@ private:
 
     void crossProbe( const std::set<SCH_REFERENCE>& aRefs );
 
-    void rebuildRowsPreservingSelection();
-    void rebuildRowsPreservingSelection( const std::set<KIID_PATH>& aSavedSelection );
+    void rebuildRowsPreservingGridState();
+    void rebuildRowsPreservingGridState( const GRID_STATE& aGridState );
 
     FIELDS_TABLE_DATA_MODEL_BASE* getDataModel() const override { return m_dataModel; }
 

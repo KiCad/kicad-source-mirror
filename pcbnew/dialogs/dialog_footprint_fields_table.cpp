@@ -774,7 +774,7 @@ void DIALOG_FOOTPRINT_FIELDS_TABLE::OnBoardCompositeUpdate( BOARD& aPcb, std::ve
     if( added.empty() && removed.empty() && changed.empty() && m_dataModel->GetScope() != SCOPE::SCOPE_SELECTION )
         return;
 
-    std::set<KIID_PATH> savedSelection = SaveGridSelection();
+    GRID_STATE gridState = SaveGridState();
 
     // An exchanged footprint retains its UUID. Drop the old pointer before adding its replacement.
     m_dataModel->RemoveReferences( removed );
@@ -793,7 +793,7 @@ void DIALOG_FOOTPRINT_FIELDS_TABLE::OnBoardCompositeUpdate( BOARD& aPcb, std::ve
 
     m_dataModel->AddReferences( added );
     m_dataModel->UpdateReferences( changed );
-    rebuildRowsPreservingSelection( savedSelection );
+    rebuildRowsPreservingGridState( gridState );
 }
 
 
@@ -804,24 +804,24 @@ void DIALOG_FOOTPRINT_FIELDS_TABLE::OnCurrentSchematicSheetChanged( wxCommandEve
     m_dataModel->SetPath( m_parent->GetLastSchematicSheetPath() );
 
     if( m_dataModel->GetScope() != SCOPE::SCOPE_ALL )
-        rebuildRowsPreservingSelection();
+        rebuildRowsPreservingGridState();
 }
 
 
 void DIALOG_FOOTPRINT_FIELDS_TABLE::OnBoardSelectionChanged( BOARD& aPcb )
 {
     if( m_dataModel->GetScope() == SCOPE::SCOPE_SELECTION )
-        rebuildRowsPreservingSelection();
+        rebuildRowsPreservingGridState();
 }
 
 
-void DIALOG_FOOTPRINT_FIELDS_TABLE::rebuildRowsPreservingSelection()
+void DIALOG_FOOTPRINT_FIELDS_TABLE::rebuildRowsPreservingGridState()
 {
-    rebuildRowsPreservingSelection( SaveGridSelection() );
+    rebuildRowsPreservingGridState( SaveGridState() );
 }
 
 
-void DIALOG_FOOTPRINT_FIELDS_TABLE::rebuildRowsPreservingSelection( const std::set<KIID_PATH>& aSavedSelection )
+void DIALOG_FOOTPRINT_FIELDS_TABLE::rebuildRowsPreservingGridState( const GRID_STATE& aGridState )
 {
     DisableSelectionEvents();
 
@@ -829,7 +829,7 @@ void DIALOG_FOOTPRINT_FIELDS_TABLE::rebuildRowsPreservingSelection( const std::s
         updateSelectionItems();
 
     m_dataModel->RebuildRows();
-    RestoreGridSelection( aSavedSelection );
+    RestoreGridState( aGridState );
 
     EnableSelectionEvents();
 }

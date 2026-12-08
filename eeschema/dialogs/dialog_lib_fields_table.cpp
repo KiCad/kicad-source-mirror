@@ -558,8 +558,8 @@ bool DIALOG_LIB_FIELDS_TABLE::TransferDataFromWindow()
     if( !wxDialog::TransferDataFromWindow() )
         return false;
 
-    std::set<KIID_PATH> savedSelection = SaveGridSelection();
-    bool                updateCanvas = false;
+    GRID_STATE gridState = SaveGridState();
+    bool       updateCanvas = false;
 
     m_dataModel->ApplyData(
             [&]( LIB_SYMBOL* aSymbol )
@@ -621,7 +621,7 @@ bool DIALOG_LIB_FIELDS_TABLE::TransferDataFromWindow()
 
     ClearModify();
     m_dataModel->RebuildRows();
-    RestoreGridSelection( savedSelection );
+    RestoreGridState( gridState );
     m_parent->RefreshLibraryTree();
 
     if( updateCanvas )
