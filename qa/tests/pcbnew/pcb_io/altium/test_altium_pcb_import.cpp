@@ -50,6 +50,8 @@
 #include <pad.h>
 #include <pcb_track.h>
 #include <pcb_shape.h>
+#include <pcb_3d_body.h>
+#include <3d_rendering/3d_placeholder_utils.h>
 #include <pcb_generator.h>
 #include <generators/pcb_tuning_pattern.h>
 #include <geometry/shape_line_chain.h>
@@ -116,6 +118,16 @@ struct ALTIUM_PCB_IMPORT_FIXTURE
     {
         aImporter.m_altiumToKicadNetcodes = aNetcodes;
         return aImporter.GetNetCode( aId );
+    }
+
+    static bool convertBodyToExtrusion( ALTIUM_PCB& aImporter, FOOTPRINT* aFootprint, const ACOMPONENTBODY6& aElem )
+    {
+        return aImporter.HelperConvertBody6ToExtrusion( aFootprint, aElem );
+    }
+
+    static bool createBodyStep( ALTIUM_PCB& aImporter, const ACOMPONENTBODY6& aElem, std::vector<char>& aStepData )
+    {
+        return aImporter.HelperCreateBody6Step( aElem, aStepData );
     }
 
     PCB_IO_ALTIUM_DESIGNER m_altiumPlugin;
@@ -200,6 +212,182 @@ BOOST_AUTO_TEST_CASE( FootprintMountingStyleDerivedFromPads )
     // Guard against the loop above passing because nothing was classified at all
     BOOST_CHECK_GT( smd, 0 );
     BOOST_CHECK_GT( throughHole, 0 );
+}
+
+
+/**
+ * An Altium component body that is a plain extrusion or an upright cylinder carries its own
+ * outline, which KiCad can extrude. Before this, every one of them was dropped: the body is
+ * not an embedded model, so the import had nothing to attach to the footprint.
+ *
+ * HiFive1.B01.PcbDoc holds 112 extruded bodies, one per component.
+ */
+BOOST_AUTO_TEST_CASE( ExtrudedComponentBodiesBecomeExtrudedBodies )
+{
+    std::string dataPath = KI_TEST::GetPcbnewTestDataDir() + "plugins/altium/HiFive/HiFive1.B01.PcbDoc";
+
+    std::unique_ptr<BOARD> board = m_altiumPlugin.LoadBoard( dataPath, nullptr );
+    BOOST_REQUIRE( board );
+
+    int          bodies = 0;
+    PCB_LAYER_ID outlineLayer = UNDEFINED_LAYER;
+
+    for( FOOTPRINT* footprint : board->Footprints() )
+    {
+        if( !footprint->HasBody() )
+            continue;
+
+        bodies++;
+
+        const EXTRUDED_3D_BODY* body = footprint->GetBody()->GetExtruded();
+
+        // The outlines are drawn on a layer of the import's own choosing, and every body uses
+        // the same one
+        BOOST_REQUIRE( IsUserLayer( body->m_layer ) );
+
+        if( outlineLayer == UNDEFINED_LAYER )
+            outlineLayer = body->m_layer;
+
+        BOOST_CHECK_EQUAL( body->m_layer, outlineLayer );
+        BOOST_CHECK_GT( body->m_height, body->m_standoff );
+
+        // A body naming a layer that holds no outline would render as nothing at all
+        SHAPE_POLY_SET outline;
+        BOOST_CHECK_MESSAGE(
+                GetExtrusionOutline( footprint, outline ) && outline.OutlineCount() > 0,
+                wxString::Format( wxT( "Footprint %s has a body with no outline" ), footprint->GetReference() ) );
+    }
+
+    BOOST_CHECK_EQUAL( bodies, 112 );
+    BOOST_REQUIRE( outlineLayer != UNDEFINED_LAYER );
+
+    // Items on a disabled layer are invisible and the layer cannot be renamed
+    BOOST_CHECK( board->IsLayerEnabled( outlineLayer ) );
+    BOOST_CHECK_EQUAL( board->GetLayerName( outlineLayer ), wxT( "3D Body Outlines" ) );
+
+    // U3 is an LQFP-64 sitting on the board, 13.45 mm across and 1.6 mm tall
+    FOOTPRINT* u3 = board->FindFootprintByReference( wxT( "U3" ) );
+
+    BOOST_REQUIRE( u3 );
+    BOOST_REQUIRE( u3->HasBody() );
+    BOOST_CHECK_EQUAL( u3->GetBody()->GetExtruded()->m_height, pcbIUScale.mmToIU( 1.6 ) );
+    BOOST_CHECK_EQUAL( u3->GetBody()->GetExtruded()->m_standoff, 0 );
+
+    SHAPE_POLY_SET u3Outline;
+
+    BOOST_REQUIRE( GetExtrusionOutline( u3, u3Outline ) );
+    BOOST_CHECK_EQUAL( u3Outline.OutlineCount(), 1 );
+    BOOST_CHECK_CLOSE( pcbIUScale.IUTomm( u3Outline.BBox().GetWidth() ), 13.45, 1.0 );
+    BOOST_CHECK_CLOSE( pcbIUScale.IUTomm( u3Outline.BBox().GetHeight() ), 13.45, 1.0 );
+}
+
+
+/**
+ * KiCad has no body shape that can hold a sphere, so a spherical body becomes a model of its
+ * own and is embedded in the footprint. None of our test boards holds one, so the record is
+ * built here.
+ */
+BOOST_AUTO_TEST_CASE( SphereBodyBecomesAnEmbeddedModel )
+{
+    const std::string properties = "|MODEL.MODELTYPE=3|MODEL.SPHERE.RADIUS=19.685mil"
+                                   "|STANDOFFHEIGHT=0mil|OVERALLHEIGHT=39.37mil"
+                                   "|BODYCOLOR3D=255|BODYOPACITY3D=1.000";
+
+    const uint32_t propertiesSize = static_cast<uint32_t>( properties.size() + 1 );
+    const uint32_t subrecordSize = 7 + 2 + 9 + sizeof( propertiesSize ) + propertiesSize + 4;
+    const size_t   recordSize = 1 + sizeof( subrecordSize ) + subrecordSize;
+
+    std::unique_ptr<char[]> content = std::make_unique<char[]>( recordSize );
+    size_t                  offset = 0;
+
+    auto append = [&]( auto aValue )
+    {
+        std::memcpy( content.get() + offset, &aValue, sizeof( aValue ) );
+        offset += sizeof( aValue );
+    };
+
+    append( static_cast<uint8_t>( ALTIUM_RECORD::MODEL ) );
+    append( subrecordSize );
+    offset += 7;
+    append( uint16_t{ 0 } ); // component
+    offset += 9;
+    append( propertiesSize );
+    std::memcpy( content.get() + offset, properties.c_str(), propertiesSize );
+    offset += propertiesSize;
+    append( uint32_t{ 0 } ); // no outline points
+
+    BOOST_REQUIRE_EQUAL( offset, recordSize );
+
+    ALTIUM_BINARY_PARSER reader( content, recordSize );
+    ACOMPONENTBODY6      sphere( reader );
+
+    BOOST_REQUIRE( !reader.HasParsingError() );
+    BOOST_CHECK( sphere.modelType == ALTIUM_MODEL_TYPE::SPHERE );
+    BOOST_CHECK_EQUAL( sphere.modelSphereRadius, pcbIUScale.mmToIU( 0.5 ) );
+
+    BOARD                 board;
+    LAYER_MAPPING_HANDLER layerMappingHandler;
+    ALTIUM_PCB            importer( &board, nullptr, layerMappingHandler );
+    FOOTPRINT             footprint( &board );
+
+    // Extruding a sphere would make it a cylinder, so the import must not try
+    BOOST_CHECK( !convertBodyToExtrusion( importer, &footprint, sphere ) );
+    BOOST_CHECK( !footprint.HasBody() );
+
+    std::vector<char> stepData;
+
+    BOOST_REQUIRE( createBodyStep( importer, sphere, stepData ) );
+    BOOST_REQUIRE_GT( stepData.size(), 13 );
+    BOOST_CHECK_EQUAL( std::string( stepData.begin(), stepData.begin() + 13 ), "ISO-10303-21;" );
+}
+
+
+/**
+ * A cylinder standing on its base is the extrusion of its own circle, and a component holding
+ * several bodies extrudes them all from the one outline layer.
+ *
+ * Fastino_Ground_Isolator.PcbDoc has 8 cylinders among its bodies, and 39 of its components
+ * carry two bodies each.
+ */
+BOOST_AUTO_TEST_CASE( CylinderBodiesExtrudeAndSiblingBodiesMerge )
+{
+    std::string dataPath = KI_TEST::GetPcbnewTestDataDir() + "plugins/altium/issue24456/Fastino_Ground_Isolator.PcbDoc";
+
+    std::unique_ptr<BOARD> board = m_altiumPlugin.LoadBoard( dataPath, nullptr );
+    BOOST_REQUIRE( board );
+
+    // TP200 is a 1 mm test point pad, imported from a cylinder of that diameter
+    FOOTPRINT* tp200 = board->FindFootprintByReference( wxT( "TP200" ) );
+
+    BOOST_REQUIRE( tp200 );
+    BOOST_REQUIRE( tp200->HasBody() );
+
+    SHAPE_POLY_SET tp200Outline;
+
+    BOOST_REQUIRE( GetExtrusionOutline( tp200, tp200Outline ) );
+    BOOST_REQUIRE_EQUAL( tp200Outline.OutlineCount(), 1 );
+
+    // The circle is approximated from the inside, so it comes out a little under 1 mm
+    BOOST_CHECK_CLOSE( pcbIUScale.IUTomm( tp200Outline.BBox().GetWidth() ), 1.0, 2.0 );
+    BOOST_CHECK_GT( tp200Outline.COutline( 0 ).PointCount(), 8 );
+
+    // Fid200 carries two bodies, a cylinder inside an extruded outline, which merge into one
+    // body because they extrude the same layer
+    FOOTPRINT* fid200 = board->FindFootprintByReference( wxT( "Fid200" ) );
+
+    BOOST_REQUIRE( fid200 );
+    BOOST_REQUIRE( fid200->HasBody() );
+    BOOST_CHECK_EQUAL( fid200->Bodies().size(), 1 );
+
+    int outlineShapes = 0;
+
+    for( const BOARD_ITEM* item : fid200->GraphicalItems() )
+    {
+        if( item->Type() == PCB_SHAPE_T && item->GetLayer() == fid200->GetBody()->GetExtruded()->m_layer )
+            outlineShapes++;
+    }
+
+    BOOST_CHECK_EQUAL( outlineShapes, 2 );
 }
 
 

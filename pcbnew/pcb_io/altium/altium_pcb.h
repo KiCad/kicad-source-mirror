@@ -388,12 +388,42 @@ private:
                       const std::vector<char>& aCompressedData, bool& aIsNew );
 
     /**
+     * Return the layer the outlines of extruded component bodies are drawn on, picking and
+     * naming one on the first call.
+     *
+     * @return the layer, or UNDEFINED_LAYER when the import left no user layer free.
+     */
+    PCB_LAYER_ID HelperGetBodyOutlineLayer();
+
+    /**
+     * Import a component body that carries its own shape as a KiCad extruded 3D body.
+     *
+     * The outline is drawn on the body outline layer and the footprint gains a body extruding
+     * that layer. Several bodies of one component merge, since they all extrude the one layer.
+     *
+     * @return true when the body was imported, false when KiCad cannot extrude this shape and
+     *         the caller has to fall back to a model.
+     */
+    bool HelperConvertBody6ToExtrusion( FOOTPRINT* aFootprint, const ACOMPONENTBODY6& aElem );
+
+    /**
      * Build a STEP model of the shape a component body carries.
      *
      * @param aStepData receives the STEP file contents.
      * @return true on success.
      */
     bool HelperCreateBody6Step( const ACOMPONENTBODY6& aElem, std::vector<char>& aStepData );
+
+    /**
+     * Return the generated model of @p aElem embedded in @p aFootprint, building and embedding
+     * it first if it is not there yet.
+     *
+     * @param aIsNew is set when the model was embedded by this call and so still owes a
+     *               CompressAndEncode(), which the caller may run inline or on the pool.
+     * @return the model, or nullptr when it could not be built.
+     */
+    std::shared_ptr<EMBEDDED_FILES::EMBEDDED_FILE> HelperEmbedBody6Model( FOOTPRINT*             aFootprint,
+                                                                          const ACOMPONENTBODY6& aElem, bool& aIsNew );
 
     void remapUnsureLayers( std::vector<ABOARD6_LAYER_STACKUP>& aStackup );
 
@@ -411,6 +441,9 @@ private:
     std::vector<int>                     m_altiumToKicadNetcodes;
     std::map<wxString, wxString>         m_schematicNetNames; // upper cased name to schematic casing
     std::map<ALTIUM_LAYER, PCB_LAYER_ID> m_layermap; // used to correctly map layers
+
+    /// Layer holding the outlines the extruded 3D bodies are built from
+    PCB_LAYER_ID                         m_bodyOutlineLayer = UNDEFINED_LAYER;
     std::map<ALTIUM_LAYER, wxString>     m_layerNames;
     std::map<PCB_LAYER_ID, int>          m_padstackLayerIndex;
 

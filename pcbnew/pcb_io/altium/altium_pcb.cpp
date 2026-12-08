@@ -2706,6 +2706,147 @@ double normalizeAngleDegrees( double Angle, double aMin, double aMax )
 }
 
 
+/**
+ * Decide whether a component body can be imported as a KiCad extruded 3D body.
+ *
+ * An extruded body stands upright on its footprint's own side and takes its outline from a layer,
+ * so a body that is tilted, that is projected onto the other side of the board, or that has no
+ * usable shape has to be imported as a model instead.
+ */
+static bool bodyFitsExtrusion( const ACOMPONENTBODY6& aElem, const FOOTPRINT* aFootprint )
+{
+    // An extruded body only knows a rotation around Z, which its outline already carries
+    if( aElem.modelRotation.x != 0.0 || aElem.modelRotation.y != 0.0 )
+        return false;
+
+    if( ( aElem.body_projection == 1 ) != aFootprint->IsFlipped() )
+        return false;
+
+    switch( aElem.modelType )
+    {
+    case ALTIUM_MODEL_TYPE::EXTRUDED:
+        return aElem.modelOutline.size() >= 3 && aElem.modelExtrudedMaxZ > aElem.modelExtrudedMinZ;
+
+    case ALTIUM_MODEL_TYPE::CYLINDER: return aElem.modelCylinderRadius > 0 && aElem.modelCylinderHeight > 0;
+
+    default: return false;
+    }
+}
+
+
+PCB_LAYER_ID ALTIUM_PCB::HelperGetBodyOutlineLayer()
+{
+    if( m_bodyOutlineLayer != UNDEFINED_LAYER )
+        return m_bodyOutlineLayer;
+
+    // An extruded body extrudes everything its footprint has on one layer, so the outlines go on
+    // a layer of their own instead of merging with the artwork the rest of the import places
+    LSET taken;
+
+    for( const auto& [altiumLayer, kicadLayer] : m_layermap )
+    {
+        if( kicadLayer != UNDEFINED_LAYER )
+            taken.set( kicadLayer );
+    }
+
+    if( m_board )
+        taken |= m_board->GetEnabledLayers();
+
+    for( PCB_LAYER_ID layer : LSET::UserDefinedLayersMask().Seq() )
+    {
+        if( !taken.Contains( layer ) )
+        {
+            m_bodyOutlineLayer = layer;
+            break;
+        }
+    }
+
+    if( m_bodyOutlineLayer == UNDEFINED_LAYER )
+        return UNDEFINED_LAYER; // every user layer is taken, so the bodies become models
+
+    // Loading a single footprint from a library is handed a board that belongs to someone else,
+    // and enabling or renaming a layer on it is not this import's business
+    if( m_board && m_footprintName.IsEmpty() )
+    {
+        m_board->SetEnabledLayers( m_board->GetEnabledLayers() | LSET( { m_bodyOutlineLayer } ) );
+        m_board->SetVisibleLayers( m_board->GetVisibleLayers() | LSET( { m_bodyOutlineLayer } ) );
+        m_board->SetLayerName( m_bodyOutlineLayer, wxT( "3D Body Outlines" ) );
+    }
+
+    return m_bodyOutlineLayer;
+}
+
+
+bool ALTIUM_PCB::HelperConvertBody6ToExtrusion( FOOTPRINT* aFootprint, const ACOMPONENTBODY6& aElem )
+{
+    if( !bodyFitsExtrusion( aElem, aFootprint ) )
+        return false;
+
+    const PCB_LAYER_ID outlineLayer = HelperGetBodyOutlineLayer();
+
+    if( outlineLayer == UNDEFINED_LAYER )
+        return false;
+
+    SHAPE_POLY_SET outline;
+
+    if( aElem.modelType == ALTIUM_MODEL_TYPE::CYLINDER )
+    {
+        // A cylinder standing on its base is the extrusion of its own circle
+        VECTOR2I center( KiROUND( aElem.modelPosition.x ), KiROUND( aElem.modelPosition.y ) );
+
+        TransformCircleToPolygon( outline, center, aElem.modelCylinderRadius, ARC_HIGH_DEF, ERROR_INSIDE );
+    }
+    else
+    {
+        SHAPE_LINE_CHAIN chain( aElem.modelOutline, true );
+
+        chain.Simplify();
+
+        if( chain.PointCount() < 3 )
+            return false;
+
+        outline.AddOutline( chain );
+    }
+
+    if( outline.OutlineCount() == 0 )
+        return false;
+
+    std::unique_ptr<PCB_SHAPE> shape = std::make_unique<PCB_SHAPE>( aFootprint, SHAPE_T::POLY );
+
+    shape->SetPolyShape( outline );
+    shape->SetFilled( true );
+    shape->SetLayer( outlineLayer );
+    shape->SetStroke( STROKE_PARAMS( 0 ) );
+
+    aFootprint->Add( shape.release(), ADD_MODE::APPEND );
+
+    const bool isExtruded = aElem.modelType == ALTIUM_MODEL_TYPE::EXTRUDED;
+    const int  standoff = isExtruded ? aElem.modelExtrudedMinZ : aElem.standoff_height;
+    const int  height = isExtruded ? aElem.modelExtrudedMaxZ : aElem.standoff_height + aElem.modelCylinderHeight;
+
+    const bool isFirstBody = !aFootprint->HasBody();
+
+    EXTRUDED_3D_BODY& body = *aFootprint->EnsureBody().MutableExtruded();
+
+    body.m_layer = outlineLayer;
+
+    // Every body of a component extrudes the same outline layer, so the bodies of a component
+    // merge into the tallest of them standing on the lowest standoff
+    body.m_height = isFirstBody ? height : std::max( body.m_height, height );
+    body.m_standoff = isFirstBody ? standoff : std::min( body.m_standoff, standoff );
+
+    if( isFirstBody )
+    {
+        // Altium keeps the colour the Delphi way round, with red in the low byte
+        body.m_color =
+                KIGFX::COLOR4D( ( aElem.body_color_3d & 0xFF ) / 255.0, ( ( aElem.body_color_3d >> 8 ) & 0xFF ) / 255.0,
+                                ( ( aElem.body_color_3d >> 16 ) & 0xFF ) / 255.0, aElem.body_opacity_3d );
+    }
+
+    return true;
+}
+
+
 bool ALTIUM_PCB::HelperCreateBody6Step( const ACOMPONENTBODY6& aElem, std::vector<char>& aStepData )
 {
     TopoDS_Shape shape;
@@ -2834,6 +2975,68 @@ bool ALTIUM_PCB::HelperCreateBody6Step( const ACOMPONENTBODY6& aElem, std::vecto
 }
 
 
+std::shared_ptr<EMBEDDED_FILES::EMBEDDED_FILE>
+ALTIUM_PCB::HelperEmbedBody6Model( FOOTPRINT* aFootprint, const ACOMPONENTBODY6& aElem, bool& aIsNew )
+{
+    aIsNew = false;
+
+    // The model is generated from the shape the body carries, so bodies of one component that
+    // share a shape share the model. The name has to end in .step for the model to load.
+    MMH3_HASH hash;
+
+    hash.add( static_cast<int32_t>( aElem.modelType ) );
+    hash.add( aElem.modelExtrudedMinZ );
+    hash.add( aElem.modelExtrudedMaxZ );
+    hash.add( aElem.modelCylinderRadius );
+    hash.add( aElem.modelCylinderHeight );
+    hash.add( aElem.modelSphereRadius );
+    hash.add( aElem.body_color_3d );
+
+    for( const VECTOR2I& point : aElem.modelOutline )
+    {
+        hash.add( point.x - KiROUND( aElem.modelPosition.x ) );
+        hash.add( point.y - KiROUND( aElem.modelPosition.y ) );
+    }
+
+    const wxString modelName = hash.digest().ToString() + wxT( ".step" );
+
+    EMBEDDED_FILES* embeddedFiles = aFootprint->GetEmbeddedFiles();
+    const auto&     files = embeddedFiles->EmbeddedFileMap();
+    auto            it = files.find( modelName );
+
+    if( it != files.end() )
+        return it->second;
+
+    std::vector<char> stepData;
+
+    if( !HelperCreateBody6Step( aElem, stepData ) )
+    {
+        if( m_reporter )
+        {
+            m_reporter->Report( wxString::Format( wxT( "Could not build a model for the %s body of "
+                                                       "footprint %s" ),
+                                                  magic_enum::enum_name( aElem.modelType ),
+                                                  aFootprint->GetReference() ),
+                                RPT_SEVERITY_ERROR );
+        }
+
+        return nullptr;
+    }
+
+    auto file = std::make_shared<EMBEDDED_FILES::EMBEDDED_FILE>();
+
+    file->name = modelName;
+    file->type = EMBEDDED_FILES::EMBEDDED_FILE::FILE_TYPE::MODEL;
+    file->decompressedData = std::move( stepData );
+
+    embeddedFiles->AddFile( file );
+
+    aIsNew = true;
+
+    return file;
+}
+
+
 void ALTIUM_PCB::ConvertComponentBody6ToFootprintItem( const ALTIUM_PCB_COMPOUND_FILE& aAltiumPcbFile,
                                                        FOOTPRINT* aFootprint,
                                                        const ACOMPONENTBODY6& aElem )
@@ -2841,28 +3044,44 @@ void ALTIUM_PCB::ConvertComponentBody6ToFootprintItem( const ALTIUM_PCB_COMPOUND
     if( m_progressReporter )
         m_progressReporter->Report( _( "Loading component 3D models..." ) );
 
-    if( !aElem.modelIsEmbedded )
-        return;
+    std::shared_ptr<EMBEDDED_FILES::EMBEDDED_FILE> file;
+    bool                                           isNew = false;
 
-    auto model = aAltiumPcbFile.GetLibModel( aElem.modelId );
-
-    if( !model )
+    if( aElem.modelType == ALTIUM_MODEL_TYPE::GENERIC )
     {
-        if( m_reporter )
+        if( !aElem.modelIsEmbedded )
+            return;
+
+        auto model = aAltiumPcbFile.GetLibModel( aElem.modelId );
+
+        if( !model )
         {
-            m_reporter->Report( wxString::Format( wxT( "Model %s not found for footprint %s" ),
-                                                  aElem.modelId, aFootprint->GetReference() ),
-                                RPT_SEVERITY_ERROR );
+            if( m_reporter )
+            {
+                m_reporter->Report( wxString::Format( wxT( "Model %s not found for footprint %s" ), aElem.modelId,
+                                                      aFootprint->GetReference() ),
+                                    RPT_SEVERITY_ERROR );
+            }
+
+            return;
         }
 
-        return;
+        wxString modelName = aElem.modelName.IsEmpty() ? model->first.name : aElem.modelName;
+
+        file = HelperEmbedModel( aFootprint, modelName, model->second, isNew );
     }
+    else
+    {
+        // A body that carries its own shape is extruded where KiCad can extrude it, and becomes
+        // a model of its own where it cannot
+        if( HelperConvertBody6ToExtrusion( aFootprint, aElem ) )
+            return;
 
-    wxString modelName = aElem.modelName.IsEmpty() ? model->first.name : aElem.modelName;
-    bool     isNew = false;
+        file = HelperEmbedBody6Model( aFootprint, aElem, isNew );
 
-    std::shared_ptr<EMBEDDED_FILES::EMBEDDED_FILE> file =
-            HelperEmbedModel( aFootprint, modelName, model->second, isNew );
+        if( !file )
+            return;
+    }
 
     if( isNew )
         EMBEDDED_FILES::CompressAndEncode( *file );
@@ -2938,30 +3157,47 @@ void ALTIUM_PCB::ParseComponentsBodies6Data( const ALTIUM_PCB_COMPOUND_FILE&    
                              m_components.size() );
         }
 
-        if( !elem.modelIsEmbedded )
-            continue;
+        FOOTPRINT*                                     footprint = m_components.at( elem.component );
+        std::shared_ptr<EMBEDDED_FILES::EMBEDDED_FILE> file;
+        bool                                           isNew = false;
 
-        auto modelTuple = m_EmbeddedModels.find( elem.modelId );
-
-        if( modelTuple == m_EmbeddedModels.end() )
+        if( elem.modelType == ALTIUM_MODEL_TYPE::GENERIC )
         {
-            if( m_reporter )
+            if( !elem.modelIsEmbedded )
+                continue;
+
+            auto modelTuple = m_EmbeddedModels.find( elem.modelId );
+
+            if( modelTuple == m_EmbeddedModels.end() )
             {
-                wxString msg;
-                msg.Printf( wxT( "ComponentsBodies6 stream tries to access model id %s which does "
-                                 "not exist" ), elem.modelId );
-                m_reporter->Report( msg, RPT_SEVERITY_ERROR );
+                if( m_reporter )
+                {
+                    wxString msg;
+                    msg.Printf( wxT( "ComponentsBodies6 stream tries to access model id %s which does "
+                                     "not exist" ),
+                                elem.modelId );
+                    m_reporter->Report( msg, RPT_SEVERITY_ERROR );
+                }
+
+                continue;
             }
 
-            continue;
+            const ALTIUM_EMBEDDED_MODEL_DATA& modelData = modelTuple->second;
+
+            file = HelperEmbedModel( footprint, modelData.m_modelname, modelData.m_data, isNew );
         }
+        else
+        {
+            // A body that carries its own shape is extruded where KiCad can extrude it, and
+            // becomes a model of its own where it cannot
+            if( HelperConvertBody6ToExtrusion( footprint, elem ) )
+                continue;
 
-        const ALTIUM_EMBEDDED_MODEL_DATA& modelData = modelTuple->second;
-        FOOTPRINT*                        footprint = m_components.at( elem.component );
-        bool                              isNew = false;
+            file = HelperEmbedBody6Model( footprint, elem, isNew );
 
-        std::shared_ptr<EMBEDDED_FILES::EMBEDDED_FILE> file =
-                HelperEmbedModel( footprint, modelData.m_modelname, modelData.m_data, isNew );
+            if( !file )
+                continue;
+        }
 
         if( isNew )
         {
