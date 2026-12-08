@@ -2707,12 +2707,17 @@ static bool bodyFitsExtrusion( const ACOMPONENTBODY6& aElem, const FOOTPRINT* aF
     if( ( aElem.body_projection == 1 ) != aFootprint->IsFlipped() )
         return false;
 
+    // A body is kept by its overall height, which a footprint drops on save when it is not
+    // above the board, so one that sits entirely below it has to become a model instead
     switch( aElem.modelType )
     {
     case ALTIUM_MODEL_TYPE::EXTRUDED:
-        return aElem.modelOutline.size() >= 3 && aElem.modelExtrudedMaxZ > aElem.modelExtrudedMinZ;
+        return aElem.modelOutline.size() >= 3 && aElem.modelExtrudedMaxZ > aElem.modelExtrudedMinZ
+               && aElem.modelExtrudedMaxZ > 0;
 
-    case ALTIUM_MODEL_TYPE::CYLINDER: return aElem.modelCylinderRadius > 0 && aElem.modelCylinderHeight > 0;
+    case ALTIUM_MODEL_TYPE::CYLINDER:
+        return aElem.modelCylinderRadius > 0 && aElem.modelCylinderHeight > 0
+               && aElem.standoff_height + aElem.modelCylinderHeight > 0;
 
     default: return false;
     }

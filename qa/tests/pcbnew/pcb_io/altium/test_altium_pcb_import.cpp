@@ -79,12 +79,15 @@
  *                   several records does.
  */
 static std::unique_ptr<char[]> makeComponentBodyRecord( const std::string& aProperties, bool aWithOutlineBlock,
-                                                        size_t& aTotalSize )
+                                                        size_t&                                       aTotalSize,
+                                                        const std::vector<std::pair<double, double>>& aOutline = {} )
 {
     const uint32_t propertiesSize = static_cast<uint32_t>( aProperties.size() + 1 );
-    const uint32_t subrecordSize =
-            7 + 2 + 9 + sizeof( propertiesSize ) + propertiesSize + ( aWithOutlineBlock ? sizeof( uint32_t ) : 0 );
-    const size_t recordSize = 1 + sizeof( subrecordSize ) + subrecordSize;
+    const uint32_t outlineSize =
+            aWithOutlineBlock ? static_cast<uint32_t>( sizeof( uint32_t ) + aOutline.size() * 2 * sizeof( double ) )
+                              : 0;
+    const uint32_t subrecordSize = 7 + 2 + 9 + sizeof( propertiesSize ) + propertiesSize + outlineSize;
+    const size_t   recordSize = 1 + sizeof( subrecordSize ) + subrecordSize;
 
     aTotalSize = recordSize + sizeof( uint64_t );
 
@@ -107,7 +110,15 @@ static std::unique_ptr<char[]> makeComponentBodyRecord( const std::string& aProp
     offset += propertiesSize;
 
     if( aWithOutlineBlock )
-        append( uint32_t{ 0 } );
+    {
+        append( static_cast<uint32_t>( aOutline.size() ) );
+
+        for( const auto& [x, y] : aOutline )
+        {
+            append( x );
+            append( y );
+        }
+    }
 
     BOOST_REQUIRE_EQUAL( offset, recordSize );
 
@@ -394,6 +405,46 @@ BOOST_AUTO_TEST_CASE( BodyRecordWithoutOutlineBlockStillLoads )
     // The record parsed as a whole, not just as far as the missing block
     BOOST_CHECK( body->modelType == ALTIUM_MODEL_TYPE::CYLINDER );
     BOOST_CHECK_EQUAL( body->modelCylinderRadius, pcbIUScale.mmToIU( 0.5 ) );
+}
+
+
+/**
+ * A footprint keeps an extruded body by its overall height and drops it on save when that is
+ * not above the board, so a body sitting entirely below the board cannot be kept as one: it
+ * would show in the 3D viewer and in both exporters and then be gone on reload.
+ */
+BOOST_AUTO_TEST_CASE( BodyBelowTheBoardBecomesAModel )
+{
+    // A square, half a millimetre under the board and a quarter of one thick
+    const std::vector<std::pair<double, double>> outline = {
+        { 0.0, 0.0 }, { 393700.0, 0.0 }, { 393700.0, 393700.0 }, { 0.0, 393700.0 }
+    };
+
+    size_t                  totalSize = 0;
+    std::unique_ptr<char[]> content = makeComponentBodyRecord( "|MODEL.MODELTYPE=0|MODEL.EXTRUDED.MINZ=-19.685mil"
+                                                               "|MODEL.EXTRUDED.MAXZ=-9.8425mil|BODYCOLOR3D=8421504",
+                                                               true, totalSize, outline );
+
+    ALTIUM_BINARY_PARSER reader( content, totalSize );
+    ACOMPONENTBODY6      body( reader );
+
+    BOOST_REQUIRE( !reader.HasParsingError() );
+    BOOST_REQUIRE_EQUAL( body.modelOutline.size(), 4 );
+    BOOST_REQUIRE_LT( body.modelExtrudedMaxZ, 0 );
+    BOOST_REQUIRE_GT( body.modelExtrudedMaxZ, body.modelExtrudedMinZ );
+
+    BOARD                 board;
+    LAYER_MAPPING_HANDLER layerMappingHandler;
+    ALTIUM_PCB            importer( &board, nullptr, layerMappingHandler );
+    FOOTPRINT             footprint( &board );
+
+    BOOST_CHECK( !convertBodyToExtrusion( importer, &footprint, body ) );
+    BOOST_CHECK( !footprint.HasBody() );
+
+    // It is not dropped either: the shape still reaches a model
+    std::vector<char> stepData;
+
+    BOOST_CHECK( createBodyStep( importer, body, stepData ) );
 }
 
 
