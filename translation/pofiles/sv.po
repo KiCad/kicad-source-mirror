@@ -16,7 +16,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:00-0700\n"
-"PO-Revision-Date: 2026-12-06 16:52+0000\n"
+"PO-Revision-Date: 2026-12-08 21:18+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/kicad/v10/sv/>\n"
@@ -2201,7 +2201,7 @@ msgid ""
 "bugtracker."
 msgstr ""
 "Problem med KiCad på det här systemet kan inte rapporteras till den "
-"officiella felspåraren."
+"officiella felrapporteringstjänsten."
 
 #: common/confirm.cpp:48 common/confirm.cpp:54
 msgid "File Open Warning"
@@ -2487,7 +2487,7 @@ msgstr "Officiella mjukvaruförråd för KiCad-bibliotek - "
 
 #: common/dialog_about/AboutDialog_main.cpp:146
 msgid "Bug tracker"
-msgstr "Felhanterare"
+msgstr "Felrapporteringssystem"
 
 #: common/dialog_about/AboutDialog_main.cpp:152
 msgid "Report or examine bugs - "
@@ -3091,7 +3091,7 @@ msgstr "Databasfel"
 
 #: common/dialogs/dialog_grid_settings.cpp:85
 msgid "Grid size X out of range."
-msgstr "Rutnäntsstorlek X utanför tillåtet intervall."
+msgstr "Rutnätsstorlek X är utanför tillåtet intervall."
 
 #: common/dialogs/dialog_grid_settings.cpp:91
 msgid "Grid size Y out of range."
@@ -4091,7 +4091,7 @@ msgstr "Saknad information"
 
 #: common/dialogs/git/dialog_git_repository.cpp:425
 msgid "Please enter a URL for the repository"
-msgstr "Vänligen ange en URL-adress till förvaret"
+msgstr "Ange en URL till förvaret"
 
 #: common/dialogs/git/dialog_git_repository.cpp:449
 #: common/dialogs/git/dialog_git_repository_base.cpp:106
@@ -4886,7 +4886,7 @@ msgid ""
 "Error saving project library table:\n"
 "\n"
 msgstr ""
-"Fel uppstod vid försök att spara projektspecifik bibliotektabell.\n"
+"Det gick inte att spara projektspecifik bibliotekstabell:\n"
 "\n"
 
 #: common/dialogs/panel_design_block_lib_table.cpp:974
@@ -5399,15 +5399,15 @@ msgstr "Alla dialoger återställda till standardvärden."
 
 #: common/dialogs/panel_maintenance_base.cpp:23
 msgid "3D cache file duration:"
-msgstr "Varaktighet för 3D-cachefiler :"
+msgstr "Varaktighet för 3D-cachefiler:"
 
 #: common/dialogs/panel_maintenance_base.cpp:28
 msgid ""
 "3D cache files older than this are deleted.\n"
 "If set to 0, cache clearing is disabled"
 msgstr ""
-"3D-cachefiler som är äldre än detta raderas.\n"
-"Om den är inställd på 0 är cache-rensning inaktiverad"
+"3D-cachefiler som är äldre än den angivna tiden raderas.\n"
+"Om värdet är 0 inaktiveras rensningen av cacheminnet"
 
 #: common/dialogs/panel_maintenance_base.cpp:32
 msgid "days"
@@ -5985,7 +5985,7 @@ msgstr "Diff.pars bredd"
 
 #: common/dialogs/panel_setup_netclasses_base.cpp:59
 msgid "DP Gap"
-msgstr "Diff.pars gap"
+msgstr "Differentialparavstånd"
 
 #: common/dialogs/panel_setup_netclasses_base.cpp:60
 msgid "Tuning Profile"
@@ -8149,8 +8149,8 @@ msgid ""
 "Cannot merge: you have unstaged changes. Please commit or stash them before "
 "pulling."
 msgstr ""
-"Det går inte att sammanfoga eftersom du har ändringar som inte har checkats "
-"in. Checka in eller lägg undan dem innan du hämtar ändringar."
+"Det går inte att sammanfoga: du har ändringar som inte har checkats in. "
+"Checka in eller lägg undan dem innan du hämtar ändringar."
 
 #: common/git/libgit_backend.cpp:1481
 #, c-format
@@ -8223,8 +8223,8 @@ msgid ""
 "Cannot pull with rebase: you have unstaged changes. Please commit or stash "
 "them before pulling."
 msgstr ""
-"Det går inte att hämta och ombasera eftersom du har ändringar som inte har "
-"checkats in. Checka in eller lägg undan dem innan du hämtar ändringar."
+"Det går inte att hämta och ombasera: du har ändringar som inte har checkats "
+"in. Checka in eller lägg undan dem innan du hämtar ändringar."
 
 #: common/git/libgit_backend.cpp:1691 common/git/libgit_backend.cpp:1737
 msgid "Another git operation is in progress."
@@ -8247,8 +8247,8 @@ msgstr "Det gick inte att återställa till fjärrgrenen: %s"
 msgid ""
 "Cannot rebase: you have unstaged changes.  Please commit or stash them first."
 msgstr ""
-"Det går inte att ombasera eftersom du har ändringar som inte har checkats "
-"in. Checka in eller lägg undan dem först."
+"Det går inte att ombasera: du har ändringar som inte har checkats in. Checka "
+"in eller lägg undan dem först."
 
 #: common/grid_tricks.cpp:379 common/tool/actions.cpp:313
 #: common/widgets/listbox_tricks.cpp:209 eeschema/tools/sch_actions.cpp:244
@@ -8480,7 +8480,7 @@ msgstr "Millimeter"
 
 #: common/import_gfx/dxf_import_plugin.cpp:1047
 msgid "Centimeter"
-msgstr "centimeter"
+msgstr "Centimeter"
 
 #: common/import_gfx/dxf_import_plugin.cpp:1048 common/tool/actions.cpp:1120
 #: pcbnew/dialogs/dialog_dimension_properties_base.cpp:122
@@ -10281,7 +10281,7 @@ msgstr ""
 
 #: common/startwizard/startwizard.cpp:113
 msgid "For help, please visit "
-msgstr "För hjälp, vänligen besök "
+msgstr "För hjälp, besök "
 
 #: common/startwizard/startwizard.cpp:187
 msgid "KiCad Setup"
@@ -11687,7 +11687,7 @@ msgstr ""
 
 #: common/widgets/design_block_pane.cpp:294
 msgid "Please select a library to delete."
-msgstr "Vänligen välj ett bibliotek som ska raderas."
+msgstr "Välj ett bibliotek att radera."
 
 #: common/widgets/design_block_pane.cpp:300
 #: common/widgets/design_block_pane.cpp:342
@@ -12172,7 +12172,7 @@ msgstr "PADS nätlistefiler"
 
 #: common/wildcards_and_files_ext.cpp:346
 msgid "EasyEDA (JLCEDA) Std backup archive"
-msgstr "EasyEDA (JLCEDA) standard backup-arkiv"
+msgstr "Säkerhetskopieringsarkiv för EasyEDA (JLCEDA) Std"
 
 #: common/wildcards_and_files_ext.cpp:352
 #: eeschema/sch_io/easyedapro/sch_io_easyedapro.h:46
@@ -12469,7 +12469,7 @@ msgstr "Projektfil: '%s'"
 #: gerbview/tools/gerbview_inspection_tool.cpp:183
 #: kicad/project_tree_pane.cpp:1127
 msgid "No text editor selected in KiCad.  Please choose one."
-msgstr "Ingen textredigerare vald i KiCad. Vänligen välj en."
+msgstr "Ingen textredigerare vald i KiCad. Välj en."
 
 #: cvpcb/dialogs/dialog_config_equfiles.cpp:215
 msgid "Footprint Association File"
@@ -12515,10 +12515,10 @@ msgid ""
 "\n"
 "Please choose the assignment."
 msgstr ""
-"Fotavtryckstilldelningar från kretsschemats nätlista och symbol-fotavtrycks "
-"associationsfil (.cmp) är motstridiga.\n"
+"Fotavtryckstilldelningarna i kretsschemats nätlista och i symbolernas "
+"fotavtryckstilldelningsfil (.cmp) står i konflikt.\n"
 "\n"
-"Vänligen välj tilldelning."
+"Välj vilken tilldelning som ska användas."
 
 #: cvpcb/dialogs/fp_conflict_assignment_selector_base.h:53
 msgid "Footprint Assignment Conflicts"
@@ -13178,17 +13178,17 @@ msgstr ""
 "några ytterligare skript installeras med KiCad och kan läggas till i listan "
 "med knappen **+**.\n"
 "\n"
-"**Notera:** I Windows finns en ytterligare alternativ: **Visa "
-"konsolfönster**. När alternativet är avmarkerat körs skriptet i ett dolt "
-"konsolfönster och alla utskrifter visas i dialogrutan. När alternativet är "
-"markerat körs skriptet i ett synligt konsolfönster.\n"
+"**Obs!** I Windows finns ytterligare ett alternativ: **Visa konsolfönster**. "
+"När alternativet är avmarkerat körs skriptet i ett dolt konsolfönster och "
+"alla utskrifter visas i dialogrutan. När alternativet är markerat körs "
+"skriptet i ett synligt konsolfönster.\n"
 "\n"
 "# 3. Anpassade genereringsskript och kommandorader\n"
 "\n"
 "KiCad skapar internt en mellanliggande nätlistefil i XML-format, som "
 "innehåller information om alla konstruktionens komponenter. Ett skript för "
-"generering av komponentlista konverterar den intermediära nätlistefilen till "
-"det önskade utdataformatet. KiCad kör skriptet för generering av "
+"generering av komponentlista konverterar den mellanliggande nätlistefilen "
+"till det önskade utdataformatet. KiCad kör skriptet för generering av "
 "komponentlistan enligt den kommandorad som matats in i nedre delen av "
 "dialogrutan för komponentlista.\n"
 "\n"
@@ -13196,8 +13196,8 @@ msgstr ""
 "formatteringsparameter ersätts med en projektspecifik sökväg eller filnamn. "
 "Formatteringsparametrarna som stöds är:\n"
 "\n"
-" * `%I`: absolut sökväg och filnamn för den intermediära nätlistefilen, som "
-"utgör indata till komponentlistegeneratorn\n"
+" * `%I`: absolut sökväg och filnamn för den mellanliggande nätlistefilen, "
+"som utgör indata till komponentlistegeneratorn\n"
 " * `%O`: absolut sökväg och filnamn för den utmatade komponentlistefilen "
 "(utan filnamnstillägg)\n"
 " * `%B`: grundfilnamn för den utmatade komponentlistefilen (utan "
@@ -13216,7 +13216,7 @@ msgstr ""
 "Kommandoradsformatet för ett Python-skript har formen:\n"
 "\n"
 "```\n"
-"python <script file name> <input filename> <output filename>\n"
+"python <skriptfilens namn> <indatafilnamn> <utdatafilnamn>\n"
 "```\n"
 "\n"
 "Om det önskade skriptet för att generera en CSV-komponentlista i Windows är: "
@@ -15650,8 +15650,8 @@ msgid ""
 "Please select a new name for each of the buses below.\n"
 "A name has been suggested for you based on the labels attached to the bus."
 msgstr ""
-"Vänligen välj ett nytt namn för var och en av bussarna nedan.\n"
-"Ett namn har föreslagits baserat på etiketterna som är fästa vid bussen."
+"Välj ett nytt namn för varje buss nedan.\n"
+"Ett namn har föreslagits utifrån bussens etiketter."
 
 #: eeschema/dialogs/dialog_migrate_buses_base.cpp:32
 msgid "Proposed new name:"
@@ -15750,7 +15750,7 @@ msgstr "&Y-position:"
 
 #: eeschema/dialogs/dialog_pin_properties_base.cpp:76
 msgid "&Pin length:"
-msgstr "S&tiftlängd:"
+msgstr "&Stiftlängd:"
 
 #: eeschema/dialogs/dialog_pin_properties_base.cpp:83
 msgid "N&ame text size:"
@@ -16121,11 +16121,11 @@ msgstr "Återställ de förinställda destinationerna och prefixen."
 
 #: eeschema/dialogs/dialog_remote_symbol_config.cpp:208
 msgid "Please choose a destination directory."
-msgstr "Vänligen välj en destinationskatalog."
+msgstr "Välj en målkatalog."
 
 #: eeschema/dialogs/dialog_remote_symbol_config.cpp:216
 msgid "Please enter a library prefix."
-msgstr "Vänligen ange ett prefix för bibliotek."
+msgstr "Ange ett biblioteksprefix."
 
 #: eeschema/dialogs/dialog_remote_symbol_config.cpp:252
 msgid "Select Destination Directory"
@@ -17435,8 +17435,8 @@ msgid ""
 "Default presets cannot be modified.\n"
 "Please use a different name."
 msgstr ""
-"Förinställningar kan inte modifieras.\n"
-"Vänligen använd ett annat namn."
+"Standardförinställningar kan inte ändras.\n"
+"Använd ett annat namn."
 
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:2824
 msgid "Cannot delete the default variant."
@@ -17934,9 +17934,9 @@ msgid ""
 "or http(s)://) or \"#<page number>\" to create a hyperlink to a page in this "
 "schematic."
 msgstr ""
-"Ogiltig destination för hyperlänk. Vänligen mata in endera en giltig URL "
-"(t.ex. file:// eller http(s)://) eller \"#<sidnummer>\" för att skapa en "
-"hyperlänk till en sida i detta kretsschema."
+"Ogiltig destination för hyperlänk. Ange en giltig URL (t.ex. file:// eller "
+"http(s)://) eller \"#<sidnummer>\" för att skapa en hyperlänk till en sida i "
+"det här kretsschemat."
 
 #: eeschema/dialogs/dialog_text_properties.cpp:600
 #: pcbnew/dialogs/dialog_text_properties.cpp:596
@@ -19130,8 +19130,8 @@ msgid ""
 "Warning: schematic has annotation errors, please use the schematic editor to "
 "fix them\n"
 msgstr ""
-"Varning: Kretsschemat har fel i numreringen, vänligen använd "
-"kretsschemaredigeraren för att rätta dem\n"
+"Varning: kretsschemat har fel i numreringen. Rätta dem i "
+"kretsschemaredigeraren.\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:455
 #: eeschema/eeschema_jobs_handler.cpp:582
@@ -19850,7 +19850,7 @@ msgstr "Äldre projekts cachebibliotek"
 #: eeschema/files-io.cpp:640
 #, c-format
 msgid "The project symbol library cache file '%s' was not found."
-msgstr "Projektets symbolbibliotekscachefil '%s' kunde inte hittas."
+msgstr "Cachefilen för projektets symbolbibliotek '%s' kunde inte hittas."
 
 #: eeschema/files-io.cpp:642
 msgid ""
@@ -19869,7 +19869,7 @@ msgstr ""
 
 #: eeschema/files-io.cpp:652
 msgid "Load Without Cache File"
-msgstr "Läs in utan cache-fil"
+msgstr "Läs in utan cachefil"
 
 #: eeschema/files-io.cpp:653
 msgid "Abort"
@@ -20963,7 +20963,7 @@ msgstr "Skriv över befintligt kretsschema?"
 #: pcbnew/pcb_design_block_utils.cpp:129 pcbnew/pcb_design_block_utils.cpp:190
 #: pcbnew/pcb_design_block_utils.cpp:384 pcbnew/pcb_design_block_utils.cpp:507
 msgid "Please select a library to save the design block to."
-msgstr "Vänligen välj ett bibliotek där designblocket skall sparas."
+msgstr "Välj ett bibliotek att spara designblocket i."
 
 #: eeschema/sch_design_block_utils.cpp:92
 #: eeschema/sch_design_block_utils.cpp:170
@@ -20982,13 +20982,13 @@ msgstr "Kunde inte spara temporär kretsschemafil för att skapa designblock."
 #: eeschema/sch_design_block_utils.cpp:160
 #: eeschema/sch_design_block_utils.cpp:471
 msgid "Please select a design block to save the schematic to."
-msgstr "Vänligen välj ett designblock att spara kretsschemat till."
+msgstr "Välj ett designblock att spara kretsschemat i."
 
 #: eeschema/sch_design_block_utils.cpp:253
 #: eeschema/sch_design_block_utils.cpp:464
 #: pcbnew/pcb_design_block_utils.cpp:393 pcbnew/pcb_design_block_utils.cpp:516
 msgid "Please select some items to save as a design block."
-msgstr "Vänligen välj några objekt att spara som ett designblock."
+msgstr "Välj objekt att spara som ett designblock."
 
 #: eeschema/sch_design_block_utils.cpp:442
 #: pcbnew/pcb_design_block_utils.cpp:495
@@ -21392,9 +21392,9 @@ msgid ""
 "alignment issues. Please review the imported text elements carefully and "
 "correct manually if required."
 msgstr ""
-"CADSTAR-fonter skiljer sig från KiCads fonter. Detta kommer troligen att "
-"orsaka justeringsproblem. Vänligen kontrollera de importerade textelementen "
-"noggrant och korrigera manuellt om nödvändigt."
+"CADSTAR-teckensnitten skiljer sig från KiCads. Det kan orsaka "
+"justeringsproblem. Granska de importerade textelementen noggrant och "
+"korrigera dem manuellt vid behov."
 
 #: eeschema/sch_io/cadstar/cadstar_sch_archive_loader.cpp:523
 #: pcbnew/pcb_io/cadstar/cadstar_pcb_archive_loader.cpp:172
@@ -21486,8 +21486,8 @@ msgid ""
 "Symbol ID '%s' is of an unknown type. It is neither a symbol or a net "
 "power / symbol. The symbol was not loaded."
 msgstr ""
-"Symbol-ID '%s' är av okänd typ. Det är varken en symbol eller en "
-"nätströmförsörjings / symbol. Symbolen laddades inte."
+"Symbol-ID '%s' har en okänd typ. Det är varken en vanlig symbol eller en "
+"strömförsörjningssymbol. Symbolen lästes inte in."
 
 #: eeschema/sch_io/cadstar/cadstar_sch_archive_loader.cpp:1010
 #, c-format
@@ -21996,12 +21996,11 @@ msgid ""
 "Saving would permanently lose symbols that could not be loaded.\n"
 "Please fix the library file manually before saving."
 msgstr ""
-"Kan inte spara bibliotek '%s' eftersom det hade tolkningsfel vid "
-"inläsning. \n"
-" \n"
-"Att spara skulle orsaka att symboler som inte kunde laddas skulle förloras "
-"permanent. \n"
-"Vänligen rätta biblioteksfilen manuellt innan den sparas."
+"Det går inte att spara biblioteket '%s' eftersom ett tolkningsfel uppstod "
+"vid inläsningen.\n"
+"\n"
+"Om du sparar går symboler som inte kunde läsas in förlorade permanent.\n"
+"Rätta biblioteksfilen manuellt innan du sparar."
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_lib_cache.cpp:273
 #, c-format
@@ -24639,8 +24638,8 @@ msgstr ""
 #: eeschema/sim/ngspice.cpp:558
 msgid "Unable to load ngspice shared library. Please check your install."
 msgstr ""
-"Kan inte läsa in delat ngspice-bibliotek. Vänligen kontrollera din "
-"installation."
+"Det går inte att läsa in det delade ngspice-biblioteket. Kontrollera "
+"installationen."
 
 #: eeschema/sim/ngspice.cpp:786
 msgid ""
@@ -24863,8 +24862,7 @@ msgstr " (fas)"
 #: eeschema/sim/sim_tab.cpp:91 eeschema/sim/sim_tab.cpp:108
 msgid ""
 "Simulation provided no plots. Please refer to console window for results."
-msgstr ""
-"Denna simulering gav inga diagram. Vänligen se konsolfönstret för resultat."
+msgstr "Simuleringen gav inga diagram. Se konsolfönstret för resultat."
 
 #: eeschema/sim/simulator_frame.cpp:356
 msgid "SPICE Simulator"
@@ -25163,7 +25161,7 @@ msgstr "Frekvensinnehållsanalys"
 
 #: eeschema/sim/spice_value.cpp:399
 msgid "Please, fill required fields"
-msgstr "Vänligen fyll i obligatoriska fält"
+msgstr "Fyll i obligatoriska fält"
 
 #: eeschema/sim/spice_value.cpp:417
 #, c-format
@@ -25534,7 +25532,7 @@ msgstr "Laddar bibliotek '%s'..."
 #: eeschema/symbol_editor/symbol_edit_frame.cpp:1522
 #, c-format
 msgid "Failed to save backup to '%s'."
-msgstr "Det gick inte att spara backup till '%s'."
+msgstr "Det gick inte att spara säkerhetskopian i '%s'."
 
 #: eeschema/symbol_editor/symbol_edit_frame.cpp:1774
 #, c-format
@@ -26250,7 +26248,7 @@ msgstr "Spara val som designblock..."
 
 #: eeschema/tools/sch_actions.cpp:145 pcbnew/tools/pcb_actions.cpp:521
 msgid "Create a new design block from the current selection"
-msgstr "Skapa ett nytt desigblock från det aktuella urvalet"
+msgstr "Skapa ett nytt designblock från det aktuella urvalet"
 
 #: eeschema/tools/sch_actions.cpp:151
 msgid "Update Design Block from Current Sheet"
@@ -26266,7 +26264,7 @@ msgstr "Uppdatera designblock från urval"
 
 #: eeschema/tools/sch_actions.cpp:159
 msgid "Set design block schematic to current selection"
-msgstr "Använd aktuellt urval som desigblockets kretsschema"
+msgstr "Använd aktuellt urval som designblockets kretsschema"
 
 #: eeschema/tools/sch_actions.cpp:165 pcbnew/tools/pcb_actions.cpp:541
 msgid "Delete Design Block"
@@ -27079,7 +27077,7 @@ msgstr "Kretsschemainställningar..."
 #: eeschema/tools/sch_actions.cpp:1161
 msgid "Edit schematic setup including annotation styles and electrical rules"
 msgstr ""
-"Redigera inställningar för kretsschemat inklusive numreringsstilar och "
+"Redigera inställningar för kretsschemat, inklusive numreringsstilar och "
 "elektriska regler"
 
 #: eeschema/tools/sch_actions.cpp:1167
@@ -28069,8 +28067,8 @@ msgstr "Inget anslutet nät valt."
 msgid ""
 "Pasting a long text text string may be very slow.  Do you want to continue?"
 msgstr ""
-"Det kan gå väldigt långsamt att klistra in en lång textsträng.  Vill du "
-"fortsätta ?"
+"Det kan gå väldigt långsamt att klistra in en lång textsträng. Vill du "
+"fortsätta?"
 
 #: eeschema/tools/sch_editor_control.cpp:2179 pcbnew/tools/pcb_control.cpp:1157
 msgid "Paste Cells"
@@ -28308,12 +28306,14 @@ msgstr "Symbolbibliotek '%s' hittades inte."
 #: pcbnew/tools/footprint_editor_control.cpp:652
 #, c-format
 msgid "Missing/malformed file explorer argument '%F' in common settings."
-msgstr "Saknat/felaktigt filutforskarargument '%F' i almänna inställningar."
+msgstr ""
+"Argumentet '%F' för filhanteraren saknas eller är felaktigt i de allmänna "
+"inställningarna."
 
 #: eeschema/tools/symbol_editor_control.cpp:448
 #: pcbnew/tools/footprint_editor_control.cpp:677
 msgid "No text editor selected in KiCad. Please choose one."
-msgstr "Ingen textredigerare vald i KiCad. Vänligen välj en."
+msgstr "Ingen textredigerare vald i KiCad. Välj en."
 
 #: eeschema/tools/symbol_editor_control.cpp:526
 #: eeschema/widgets/panel_symbol_chooser.cpp:685
@@ -30339,32 +30339,32 @@ msgid ""
 "Report all DRC violations, this is equivalent to including all the other "
 "severity arguments"
 msgstr ""
-"Rapportera alla designregelbrott; detta motsvarar att inkludera alla andra "
-"allvarlighetsgradsargument"
+"Rapportera alla designregelbrott. Detta motsvarar att ange alla övriga "
+"argument för allvarlighetsgrad"
 
 #: kicad/cli/command_pcb_drc.cpp:76
 msgid ""
 "Report all DRC error level violations, this can be combined with the other "
 "severity arguments"
 msgstr ""
-"Rapportera designregelbrott av alla nivåer; detta kan kombineras med de "
-"andra argumenten för allvarlighetsgrad"
+"Rapportera alla designregelbrott med allvarlighetsgraden Fel. Detta kan "
+"kombineras med övriga argument för allvarlighetsgrad"
 
 #: kicad/cli/command_pcb_drc.cpp:81
 msgid ""
 "Report all DRC warning level violations, this can be combined with the other "
 "severity arguments"
 msgstr ""
-"Rapportera designregelvarningar av alla nivåer; detta kan kombineras med de "
-"andra argumenten för allvarlighetsgrad"
+"Rapportera alla designregelbrott med allvarlighetsgraden Varning. Detta kan "
+"kombineras med övriga argument för allvarlighetsgrad"
 
 #: kicad/cli/command_pcb_drc.cpp:86
 msgid ""
 "Report all excluded DRC violations, this can be combined with the other "
 "severity arguments"
 msgstr ""
-"Rapportera alla exkluderade designregelbrott; detta kan kombineras med de "
-"andra argumenten för allvarlighetsgrad"
+"Rapportera alla undantagna designregelbrott. Detta kan kombineras med övriga "
+"argument för allvarlighetsgrad"
 
 #: kicad/cli/command_pcb_drc.cpp:91
 msgid "Return a nonzero exit code if DRC violations exist"
@@ -31204,32 +31204,32 @@ msgid ""
 "Report all ERC violations, this is equivalent to including all the other "
 "severity arguments"
 msgstr ""
-"Rapportera alla brott mot elektriska regler; detta motsvarar att inkludera "
-"alla andra alternativ för allvarlighetsgrad"
+"Rapportera alla brott mot elektriska regler. Detta motsvarar att ange alla "
+"övriga argument för allvarlighetsgrad"
 
 #: kicad/cli/command_sch_erc.cpp:63
 msgid ""
 "Report all ERC error level violations, this can be combined with the other "
 "severity arguments"
 msgstr ""
-"Rapportera alla nivåer av brott mot elektriska regler; detta kan kombineras "
-"med de andra argumenten för allvarlighetsgrad"
+"Rapportera alla brott mot elektriska regler med allvarlighetsgraden Fel. "
+"Detta kan kombineras med övriga argument för allvarlighetsgrad"
 
 #: kicad/cli/command_sch_erc.cpp:68
 msgid ""
 "Report all ERC warning level violations, this can be combined with the other "
 "severity arguments"
 msgstr ""
-"Rapportera alla nivåer av varningar gällande elektriska regler; detta kan "
-"kombineras med de andra argumenten för allvarlighetsgrad"
+"Rapportera alla brott mot elektriska regler med allvarlighetsgraden Varning. "
+"Detta kan kombineras med övriga argument för allvarlighetsgrad"
 
 #: kicad/cli/command_sch_erc.cpp:73
 msgid ""
 "Report all excluded ERC violations, this can be combined with the other "
 "severity arguments"
 msgstr ""
-"Rapportera alla utelämnade brott mot elektriska regler; detta kan kombineras "
-"med de andra argumenten för allvarlighetsgrad"
+"Rapportera alla undantagna brott mot elektriska regler. Detta kan kombineras "
+"med övriga argument för allvarlighetsgrad"
 
 #: kicad/cli/command_sch_erc.cpp:78
 msgid "Return a nonzero exit code if ERC violations exist"
@@ -31983,8 +31983,8 @@ msgid ""
 "Error creating new directory. Please try a different path. The project "
 "cannot be imported."
 msgstr ""
-"Fel vid skapande av ny katalog. Vänligen, försök med en annan sökväg. "
-"Projektet kan inte importeras."
+"Det gick inte att skapa katalogen. Försök med en annan sökväg. Projektet kan "
+"inte importeras."
 
 #: kicad/import_project.cpp:180
 msgid "Import Altium Project Files"
@@ -32000,7 +32000,7 @@ msgstr "Importera Eagle Project-filer"
 
 #: kicad/import_project.cpp:204
 msgid "Import EasyEDA Std Backup"
-msgstr "Importera EasyEDA standard backup"
+msgstr "Importera säkerhetskopia från EasyEDA Std"
 
 #: kicad/import_project.cpp:211
 msgid "Import EasyEDA Pro Project"
@@ -32217,7 +32217,7 @@ msgstr "Importera EAGLE CAD XML-schemat och kort"
 
 #: kicad/menubar.cpp:140
 msgid "EasyEDA (JLCEDA) Std Backup..."
-msgstr "EasyEDA (JLCEDA) standard backup..."
+msgstr "EasyEDA (JLCEDA) Std-säkerhetskopia…"
 
 #: kicad/menubar.cpp:141
 msgid "Import EasyEDA (JLCEDA) Standard schematic and board"
@@ -32586,8 +32586,8 @@ msgid ""
 "The given repository URL does not look like a valid KiCad package "
 "repository. Please double check the URL."
 msgstr ""
-"Mjukvaruförrådet på den angivna URL-adressen ser inte ut som ett giltigt "
-"KiCad paketförråd. Vänligen kontrollera adressen."
+"Den angivna URL:en verkar inte vara ett giltigt KiCad-paketförråd. "
+"Kontrollera URL:en igen."
 
 #: kicad/pcm/pcm.cpp:349
 msgid "Fetching repository packages"
@@ -32804,8 +32804,8 @@ msgid ""
 "Changing file extension will change file type.\n"
 "Do you want to continue ?"
 msgstr ""
-"Ändring av filändelsen medför ändrad filtyp.\n"
-"Vill du fortsätta ?"
+"Om du ändrar filändelsen ändras filtypen.\n"
+"Vill du fortsätta?"
 
 #: kicad/project_tree_item.cpp:139
 msgid "Rename File"
@@ -33030,7 +33030,7 @@ msgstr "Ändra filnamn"
 
 #: kicad/project_tree_pane.cpp:1728
 msgid "Please wait"
-msgstr "Vänligen vänta"
+msgstr "Vänta"
 
 #: kicad/project_tree_pane.cpp:1729
 msgid "Closing project..."
@@ -38359,7 +38359,7 @@ msgstr "Hexadecimal (0,1, ..., F, 10, ...)"
 
 #: pcbnew/dialogs/dialog_create_array.cpp:120
 msgid "Alphabet, minus IOSQXZ"
-msgstr "Alfabetet, utan IOSQXZ"
+msgstr "Alfabetet utan IOSQXZ"
 
 #: pcbnew/dialogs/dialog_create_array.cpp:124
 msgid "Alphabet, full 26 characters"
@@ -40518,8 +40518,8 @@ msgid ""
 "You are trying to remove layers that are used by the footprint: %s.\n"
 "Please remove the objects that use these layers first."
 msgstr ""
-"Du försöker ta bort lager som används av fotavtrycket: %s. \n"
-"Vänligen ta bort de objekt som använder dessa lager först."
+"Du försöker ta bort lager som används av fotavtrycket: %s.\n"
+"Ta först bort objekten som använder dessa lager."
 
 #: pcbnew/dialogs/dialog_footprint_properties_fp_editor.cpp:873
 #, c-format
@@ -41614,7 +41614,7 @@ msgstr "Importera Netlist"
 
 #: pcbnew/dialogs/dialog_import_netlist.cpp:139
 msgid "Please choose a valid netlist file."
-msgstr "Vänligen välj en giltig nätliste-fil."
+msgstr "Välj en giltig nätlistefil."
 
 #: pcbnew/dialogs/dialog_import_netlist.cpp:145
 #: pcbnew/dialogs/dialog_import_netlist.cpp:182
@@ -42142,7 +42142,7 @@ msgstr "Rutnäts linjebredd:"
 #: pcbnew/dialogs/dialog_non_copper_zones_properties_base.cpp:163
 #: pcbnew/dialogs/panel_zone_properties_base.cpp:226
 msgid "Hatch gap:"
-msgstr "Rutnäts gap:"
+msgstr "Rutnätsavstånd:"
 
 #: pcbnew/dialogs/dialog_non_copper_zones_properties_base.cpp:174
 #: pcbnew/dialogs/panel_zone_properties_base.cpp:237
@@ -42176,9 +42176,10 @@ msgid ""
 "0 = no smoothing\n"
 "1.0 = max radius/chamfer size (half gap value)"
 msgstr ""
-"Storleksförhållandet mellan hörnavrundningen och rutnätsöppningen:\n"
+"Förhållandet mellan hörnens avrundningsstorlek och avståndet mellan "
+"linjerna.\n"
 "0 = ingen utjämning\n"
-"1,0 = max radie / fasstorlek (halva gapets värde)"
+"1,0 = största radie/fasstorlek (halva avståndet mellan linjerna)"
 
 #: pcbnew/dialogs/dialog_non_copper_zones_properties_base.h:84
 msgid "Non Copper Zone Properties"
@@ -42737,7 +42738,7 @@ msgstr "Undantag för termisk avlastning"
 
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:918
 msgid "Relief gap:"
-msgstr "Termiskt avlastningsgap:"
+msgstr "Värmeavlastningsavstånd:"
 
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:929
 msgid "Spoke width:"
@@ -44897,7 +44898,7 @@ msgid ""
 msgstr ""
 "### Regel\n"
 "\n"
-"    (villkor \"<expression>\")\n"
+"    (villkor \"<uttryck>\")\n"
 "\n"
 "<br>\n"
 
@@ -45000,7 +45001,7 @@ msgstr "Minsta spaltöppning för krypavstånd:"
 
 #: pcbnew/dialogs/panel_setup_constraints_base.cpp:178
 msgid "The minimum slot width from DRC creepage checks"
-msgstr "Minsta spaltöppningsbredd från designregelkonstroll för krypavstånd"
+msgstr "Minsta spaltbredd enligt DRC-kontroll av krypavstånd"
 
 #: pcbnew/dialogs/panel_setup_constraints_base.cpp:186
 msgid "Holes"
@@ -46493,154 +46494,173 @@ msgid ""
 msgstr ""
 "### Uttrycksfunktioner\n"
 "\n"
-"\n"
-"Alla funktionsparametrar stödjer enkla jokertecken (`*` och `?`).\n"
-"<br><br>\n"
+"Alla funktionsparametrar kan innehålla enkla jokertecken (`*` och `?`).\n"
 "\n"
 "\n"
-"    A.enclosedByArea('<zonnamn>')\n"
-"Sant om hela `A` ligger inom den givna zonens kontur.\n"
+"```\n"
+"    A.enclosedByArea('<zone_name>')\n"
+"```\n"
+"> Sant om hela `A` ligger inom den angivna zonens kontur.\n"
+"\n"
+"> OBS: Det här anropet kan vara mer beräkningskrävande än `intersectsArea()"
+"`.\n"
+"Använd `intersectsArea()` när det går.\n"
 "\n"
 "\n"
-"OBS: Det här anropet kan vara mer beräkningskrävande än `intersectsArea()`. "
-"Använd `intersectsArea()`\n"
-"där det är möjligt.\n"
-"<br><br>\n"
+"```\n"
+"    A.existsOnLayer('<layer_name>')\n"
+"```\n"
+"> Sant om `A` finns på det angivna lagret. Lagrets namn kan vara\n"
+"antingen namnet i Mönsterkortsinställningar > Lager i "
+"mönsterkortsredigeraren eller\n"
+"det kanoniska namnet (till exempel `F.Cu`).\n"
 "\n"
-"\n"
-"    A.existsOnLayer('<lagernamn>')\n"
-"Sant om `A` finns på det givna lagret.  Lagernamnet kan vara antingen\n"
-"namnet som tilldelats i Mönsterkortsinställningar > Lager i "
-"mönsterkortsredigeraren\n"
-"eller det kanoniska namnet (till exempel `F.Cu`).\n"
-"\n"
-"\n"
-"OBS: Funktionen returnerar sant om `A` finns på det angivna lagret, oavsett\n"
+"> OBS: Funktionen returnerar sant om `A` finns på det angivna lagret, "
+"oberoende\n"
 "av om regeln utvärderas för det lagret eller inte.\n"
-"För det sistnämnda använd en sats `(layer \"lagernamn\")` i regeln.\n"
-"<br><br>\n"
+"För det senare använder du en sats `(layer \"layer_name\")` i regeln.\n"
 "\n"
 "\n"
+"```\n"
 "    A.fromTo('x', 'y')\n"
-"Sant om objektet finns på kopparledaren mellan de givna\n"
-"lödytorna. `x` och `y` är de fullständiga lödytornas namn, såsom  \n"
+"```\n"
+"> Sant om objektet finns på kopparbanan mellan de angivna\n"
+"lödytorna. `x` och `y` är lödytornas fullständiga namn i konstruktionen, "
+"till exempel\n"
 "`R1-Pad1`.\n"
-"<br><br>\n"
 "\n"
 "\n"
-"    A.getField('<fältnamn>')\n"
-"Värdet för det angivna fältet. Bara fotavtryck har fält, så ett fält "
+"```\n"
+"    A.getField('<field_name>')\n"
+"```\n"
+"> Värdet för det angivna fältet. Endast fotavtryck har fält, så ett fält "
 "returneras bara om\n"
 "`A` är ett fotavtryck.\n"
-"<br><br>\n"
 "\n"
 "\n"
-"    A.hasComponentClass('<komponentklassnamn>')\n"
-"Sant om uppsättningen av komponentklasser tilldelade till `A` innehåller den "
-"namngivna\n"
+"```\n"
+"    A.hasComponentClass('<component_class_name>')\n"
+"```\n"
+"> Sant om mängden komponentklasser som tilldelats `A` innehåller den "
+"angivna\n"
 "komponentklassen.\n"
-"<br><br>\n"
 "\n"
 "\n"
-"    A.hasNetclass('<nätklassnamn>')\n"
-"Sant om `A` har tilldelats den angivna nätklassen, antingen via en "
+"```\n"
+"    A.hasNetclass('<netclass_name>')\n"
+"```\n"
+"> Sant om `A` har tilldelats den angivna nätklassen, antingen via en "
 "uttrycklig nätklassetikett\n"
-"eller via en tilldelning som gjorts med ett mönster.\n"
-"<br><br>\n"
+"eller via en tilldelning genom mönstermatchning.\n"
 "\n"
 "\n"
-"    A.inDiffPair('<nätnamn>')\n"
-"Sant om `A` har ett nät som tillhör det angivna differentialparet.\n"
-"`<nätnamn>` är grundnamnet för det differentialparet.  Till exempel matchar\n"
-"`inDiffPair('/CLK')` objekt i näten `/CLK_P` och `/CLK_N`.\n"
-"<br><br>\n"
+"```\n"
+"    A.inDiffPair('<net_name>')\n"
+"```\n"
+"> Sant om `A` har ett nät som ingår i det angivna differentialparet.\n"
+"`<net_name>` är differentialparets basnamn.\n"
+"Till exempel matchar `inDiffPair('/CLK')` objekt i näten `/CLK_P` och `/"
+"CLK_N`.\n"
 "\n"
 "\n"
-"    A.intersectsArea('<zonnamn>')\n"
-"Sant om någon del av `A` ligger inom den givna zonens kontur.\n"
-"<br><br>\n"
+"\n"
+"```\n"
+"    A.intersectsArea('<zone_name>')\n"
+"```\n"
+"> Sant om någon del av `A` ligger inom den angivna zonens kontur.\n"
 "\n"
 "\n"
-"    A.intersectsCourtyard('<fotavtrycksidentifierare>')\n"
-"Sant om någon del av `A` ligger inom det givna fotavtryckets "
-"huvudgårdsplan.\n"
-"<br><br>\n"
+"```\n"
+"    A.intersectsCourtyard('<footprint_identifier>')\n"
+"```\n"
+"> Sant om någon del av `A` ligger inom fotavtryckets huvudsakliga "
+"gårdsplan.\n"
 "\n"
 "\n"
-"    A.intersectsFrontCourtyard('<fotavtrycksidentifierare>')\n"
-"Sant om någon del av `A` ligger inom det givna fotavtryckets gårdsplan på "
-"mönsterkorets framsida.\n"
-"<br><br>\n"
+"```\n"
+"    A.intersectsFrontCourtyard('<footprint_identifier>')\n"
+"```\n"
+"> Sant om någon del av `A` ligger inom fotavtryckets främre gårdsplan.\n"
 "\n"
 "\n"
-"    A.intersectsBackCourtyard('<fotavtrycksidentifierare>')\n"
-"Sant om någon del av `A` ligger inom det givna fotavtryckets gårdsplan på "
-"mönsterkorets baksida.\n"
-"<br><br>\n"
+"```\n"
+"    A.intersectsBackCourtyard('<footprint_identifier>')\n"
+"```\n"
+"> Sant om någon del av `A` ligger inom fotavtryckets bakre gårdsplan.\n"
 "\n"
 "\n"
-"`fotavtrycksidentifierare` ovan kan vara något av följande:\n"
+"> `footprint_identifier` ovan kan vara något av följande:\n"
+"\n"
+"> 1. En referensbeteckning som kan innehålla jokertecknen `*` och `?`\n"
+"> 2. En biblioteksidentifierare för fotavtryck, till exempel "
+"`LibName:FootprintName`. I så fall\n"
+"   måste biblioteksidentifieraren innehålla tecknet `:` som skiljer "
+"biblioteksnamnet\n"
+"   från fotavtrycksnamnet. Båda namnen kan innehålla jokertecken.\n"
+"> 3. En komponentklass på formen `${Class:ClassName}`. Nyckelordet `Class` "
+"är inte\n"
+"   skiftlägeskänsligt, men komponentklassernas namn är det.\n"
 "\n"
 "\n"
-"1. En referensbeteckning, möjligen innehållande jokertecken `*` och `?`\n"
-"2. En biblioteksidentifierare för fotavtryck, till exempel "
-"`LibName:FootprintName`. Då\n"
-"   måste identifieraren innehålla tecknet `:` som skiljer biblioteksnamnet "
-"från fotavtrycksnamnet. Båda namnen kan innehålla jokertecken.\n"
-"   från fotavtrycksnamnet, och endera namnet kan innehålla jokertecken.\n"
-"3. En komponentklass på formen `${Class:ClassName}`. Nyckelordet `Class` är "
-"inte skiftlägeskänsligt,\n"
-"   men komponentklassernas namn är skiftlägeskänsliga.\n"
-"\n"
-"\n"
-"<br>\n"
-"\n"
-"\n"
-"    A.isBlindBuriedVia()\n"
-"Sant om `A` är en blind eller begravd via.\n"
-"<br><br>\n"
-"\n"
-"\n"
+"```\n"
 "    AB.isCoupledDiffPair()\n"
-"Sant om `A` och `B` ingår i samma differentialpar.\n"
-"<br><br>\n"
+"```\n"
+"> Sant om `A` och `B` ingår i samma differentialpar.\n"
 "\n"
 "\n"
+"```\n"
 "    A.isMicroVia()\n"
-"Sant om `A` är enmikrovia.\n"
-"<br><br>\n"
+"```\n"
+"> Sant om `A` är en mikrovia.\n"
 "\n"
 "\n"
+"```\n"
+"    A.isBlindVia()\n"
+"```\n"
+"> Sant om `A` är en blind via.\n"
+"\n"
+"\n"
+"```\n"
+"    A.isBuriedVia()\n"
+"```\n"
+"> Sant om `A` är en begravd via.\n"
+"\n"
+"\n"
+"```\n"
 "    A.isPlated()\n"
-"Sant om `A` har ett genompläterat hål.\n"
-"<br><br>\n"
+"```\n"
+"> Sant om hålet i `A` är pläterat.\n"
 "\n"
 "\n"
-"    A.memberOfGroup('<gruppnamn>')\n"
-"Sant om `A` ingår i den angivna gruppen. Gruppnamnet kan innehålla "
-"jokertecken.\n"
-"Inkluderar nästlade tillhörigheter.\n"
-"<br><br>\n"
+"```\n"
+"    A.memberOfGroup('<group_name>')\n"
+"```\n"
+"> Sant om `A` ingår i den angivna gruppen.\n"
+"Gruppnamnet kan innehålla jokertecken.\n"
+"Omfattar även nästlade grupper.\n"
 "\n"
 "\n"
-"    A.memberOfFootprint('<fotavtrycksidentifierare>')\n"
-"Sant om `A` ingår i ett fotavtryck, till exempel en lödyta eller grafisk "
-"form som definieras där.\n"
-"Olika sätt att ange `fotavtrycksidentifierare` beskrivs ovan.\n"
-"<br><br>\n"
+"```\n"
+"    A.memberOfFootprint('<footprint_identifier>')\n"
+"```\n"
+"> Sant om `A` ingår i ett fotavtryck\n"
+"(till exempel en lödyta eller grafisk form som definieras i fotavtrycket).\n"
+"Olika sätt att ange `footprint_identifier` beskrivs ovan.\n"
 "\n"
 "\n"
-"    A.memberOfSheet('<arksökväg>')\n"
-"Sant om `A` ingår i det angivna kretsschemaarket. Arksökvägen kan innehålla "
-"jokertecken.\n"
-"<br><br>\n"
+"```\n"
+"    A.memberOfSheet('<sheet_path>')\n"
+"```\n"
+"> Sant om `A` ingår i det angivna kretsschemaarket.\n"
+"Arksökvägen kan innehålla jokertecken.\n"
 "\n"
 "\n"
-"    A.memberOfSheetOrChildren('<arksökväg>')\n"
-"Sant om `A` ingår i det angivna kretsschemaarket eller i något av dess "
+"```\n"
+"    A.memberOfSheetOrChildren('<sheet_path>')\n"
+"```\n"
+"> Sant om `A` ingår i det angivna kretsschemaarket eller i något av dess "
 "hierarkiska underark.\n"
 "Arksökvägen kan innehålla jokertecken.\n"
-"<br><br>\n"
 "\n"
 "\n"
 
@@ -46900,12 +46920,12 @@ msgstr ""
 "    (rule fully_spoked_pads\n"
 "        (constraint min_resolved_spokes 4))\n"
 "\n"
-"    # Sätt termisk avlastnings gap och ekerbredd för alla zoner\n"
+"    # Ange värmeavlastningsavstånd och ekerbredd för alla zoner\n"
 "    (rule defined_relief\n"
 "        (constraint thermal_relief_gap (min 10mil))\n"
 "        (constraint thermal_spoke_width (min 12mil)))\n"
 "\n"
-"    # Åsidosätt termisk avlastnings gap och ekerbredd för zonerna GND och "
+"    # Åsidosätt värmeavlastningsavstånd och ekerbredd för zonerna GND och "
 "PWR\n"
 "    (rule defined_relief_pwr\n"
 "        (constraint thermal_relief_gap (min 10mil))\n"
@@ -48111,7 +48131,7 @@ msgstr "FEL: %s %s"
 #: pcbnew/drc/drc_rule_parser.cpp:76
 #, c-format
 msgid "The '%s' keyword has been deprecated.  Please use '%s' instead."
-msgstr "Nyckelordet '%s' är föråldrat. Vänligen använd '%s' istället."
+msgstr "Nyckelordet '%s' är föråldrat. Använd '%s' i stället."
 
 #: pcbnew/drc/drc_rule_parser.cpp:134
 msgid "Unresolved text variable."
@@ -49462,7 +49482,7 @@ msgstr "Värdet för %s måste vara ett giltigt heltal."
 #: pcbnew/drc/rule_editor/drc_rule_editor_utils.cpp:695
 #, c-format
 msgid "Please choose %s."
-msgstr "Vänligen välj %s."
+msgstr "Välj %s."
 
 #: pcbnew/drc/rule_editor/drc_rule_editor_utils.cpp:451
 #: pcbnew/drc/rule_editor/drc_rule_editor_utils.cpp:488
@@ -49480,7 +49500,7 @@ msgstr "Värdet för %s kan inte vara större än värdet för %s."
 #: pcbnew/drc/rule_editor/drc_rule_editor_utils.cpp:685
 #, c-format
 msgid "Please select at least one option from %s list."
-msgstr "Vänligen välj minst ett alternativ från listan över %s."
+msgstr "Välj minst ett alternativ i listan %s."
 
 #: pcbnew/drc/rule_editor/panel_drc_group_header.cpp:42
 msgid "Rule type"
@@ -49570,9 +49590,7 @@ msgstr "Exportera till GenCAD"
 #: pcbnew/exporters/step/exporter_step.cpp:1155
 #: pcbnew/specctra_import_export/specctra_export.cpp:123
 msgid "Board outline is malformed. Run DRC for a full analysis."
-msgstr ""
-"Mönsterkortets kontur är felaktig. Utför desingregelkontroll för en "
-"fullständig analys."
+msgstr "Mönsterkortets kontur är felaktig. Kör DRC för en fullständig analys."
 
 #: pcbnew/exporters/export_hyperlynx.cpp:178
 msgid ""
@@ -50223,7 +50241,7 @@ msgstr "('SMD' förväntas; faktisk %s)"
 #: pcbnew/footprint.cpp:4179
 #, c-format
 msgid "(net-tie pad group contains unknown pad number %s)"
-msgstr "(lödytegruppen med nätbryggor innehåller okändt lödytenummer %s)"
+msgstr "(lödytegruppen med nätbryggor innehåller okänt lödytenummer %s)"
 
 #: pcbnew/footprint.cpp:4184
 #, c-format
@@ -50795,7 +50813,7 @@ msgstr "Längdjustering"
 
 #: pcbnew/import_gfx/dialog_import_graphics.cpp:170
 msgid "Please select a file to import."
-msgstr "Vänligen välj en fil att importera."
+msgstr "Välj en fil att importera."
 
 #: pcbnew/import_gfx/dialog_import_graphics.cpp:176
 msgid "Please select a valid layer."
@@ -50990,7 +51008,7 @@ msgstr "&Dra ledare"
 
 #: pcbnew/microwave/microwave_footprint.cpp:57
 msgid "Gap Size:"
-msgstr "Gap Storlek:"
+msgstr "Spaltstorlek:"
 
 #: pcbnew/microwave/microwave_footprint.cpp:63
 msgid "Stub Size:"
@@ -52116,7 +52134,7 @@ msgstr "Ekerriktning för termisk avlastning"
 
 #: pcbnew/pad.cpp:3845 pcbnew/zone.cpp:2237
 msgid "Thermal Relief Gap"
-msgstr "Gap i termisk avlastning"
+msgstr "Värmeavlastningsavstånd"
 
 #: pcbnew/pcb_barcode.cpp:475
 msgid ""
@@ -52343,8 +52361,8 @@ msgid ""
 "Received an error while reading netlist.  Please report this issue to the "
 "KiCad team using the menu Help->Report Bug."
 msgstr ""
-"Stötte på ett fel under inläsning av nätlistan. Vänligen rapportera detta "
-"problem till KiCad-teamet genom menyn Hjälp -> Rapportera fel."
+"Ett fel uppstod när nätlistan lästes in. Rapportera problemet till KiCad-"
+"teamet via Hjälp → Rapportera fel."
 
 #: pcbnew/pcb_edit_frame.cpp:3098
 msgid "Edit design rules"
@@ -52968,9 +52986,9 @@ msgid ""
 "alignment issues that may cause DRC errors. Please review the imported text "
 "elements carefully and correct manually if required."
 msgstr ""
-"CADSTAR-fonter skiljer sig från KiCads fonter. Detta orsakar troligen "
-"justeringsproblem som kan skapa DRC-fel. Vänligen kontrollera de importerade "
-"textelementen noggrant och korrigera manuellt om nödvändigt."
+"CADSTAR-teckensnitten skiljer sig från KiCads. Det kan orsaka "
+"justeringsproblem och DRC-fel. Granska de importerade textelementen noggrant "
+"och korrigera dem manuellt vid behov."
 
 #: pcbnew/pcb_io/cadstar/cadstar_pcb_archive_loader.cpp:243
 #, c-format
@@ -53038,9 +53056,9 @@ msgid ""
 "supported in KiCad. Please review the imported pads as they may require "
 "manual correction."
 msgstr ""
-"CADSTAR:s lödyte-definition '%s' är en komplex kragstapel, vilket inte stöds "
-"i KiCad. Vänligen kontrollera de importerade lödytorna då de kan behöva "
-"manuell rättning."
+"CADSTAR-definitionen för lödytan '%s' är en komplex kragstapel som inte "
+"stöds i KiCad. Granska de importerade lödytorna; de kan behöva korrigeras "
+"manuellt."
 
 #: pcbnew/pcb_io/cadstar/cadstar_pcb_archive_loader.cpp:1295
 #, c-format
@@ -53356,10 +53374,9 @@ msgid ""
 "imported. Please review the design rules as copper pours may be affected by "
 "this."
 msgstr ""
-"CADSTAR-designen innehåller nät med en 'Avståndsklass' tilldelad. KiCad har "
-"ingen motsvarighet till CADSTAR:s avståndsklass varför dessa element inte "
-"importerades. Vänligen granska designreglerna eftersom kopparzoner kan "
-"påverkas av detta."
+"CADSTAR-designen innehåller nät med tilldelad 'Avståndsklass'. KiCad saknar "
+"motsvarighet till CADSTAR:s avståndsklass, så dessa objekt importerades "
+"inte. Granska designreglerna eftersom kopparzoner kan påverkas."
 
 #: pcbnew/pcb_io/cadstar/pcb_io_cadstar_archive.h:37
 msgid "CADSTAR PCB Archive files"
@@ -53770,9 +53787,7 @@ msgstr "Genererar CAD-data"
 
 #: pcbnew/pcb_io/ipc2581/pcb_io_ipc2581.cpp:2888
 msgid "Board outline is invalid or missing.  Please run DRC."
-msgstr ""
-"Mönsterkortets kontur är felaktig eller saknas.  Vänligen kör "
-"designregelkontroll."
+msgstr "Mönsterkortets kontur är ogiltig eller saknas. Kör DRC."
 
 #: pcbnew/pcb_io/ipc2581/pcb_io_ipc2581.cpp:3345
 msgid ""
@@ -55407,8 +55422,7 @@ msgstr "Skrev placeringsdata till '%s'.\n"
 #: pcbnew/pcbnew_jobs_handler.cpp:2085
 msgid "Footprint library path does not exist or is not accessible\n"
 msgstr ""
-"Sölvägen till fotavtrycksbiblioteket existerar inte eller är inte "
-"tillgänglig\n"
+"Sökvägen till fotavtrycksbiblioteket finns inte eller är inte tillgänglig\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:2125
 msgid "Unable to save library\n"
@@ -55579,7 +55593,7 @@ msgstr "Det går inte att skapa katalogen för insticksprogram '%s'."
 
 #: pcbnew/python/scripting/pcbnew_action_plugins.cpp:83
 msgid "Exception on python action plugin code"
-msgstr "Undantag för plugin-kod för python-åtgärd"
+msgstr "Undantag i koden för Python-åtgärdens insticksprogram"
 
 #: pcbnew/python/scripting/pcbnew_action_plugins.cpp:139
 #: pcbnew/python/scripting/pcbnew_footprint_wizards.cpp:83
@@ -55640,7 +55654,7 @@ msgstr "Det går inte att hitta en lämplig startpunkt för kopplat nät \"%s\".
 #: pcbnew/router/pns_dp_meander_placer.cpp:91
 #: pcbnew/router/pns_meander_placer.cpp:70
 msgid "Please select a track whose length you want to tune."
-msgstr "Vänligen välj en ledare vars längd du vill anpassa."
+msgstr "Välj en ledare vars längd ska justeras."
 
 #: pcbnew/router/pns_dp_meander_placer.cpp:105
 msgid ""
@@ -55934,17 +55948,17 @@ msgstr "Bredd %s"
 #: pcbnew/router/router_tool.cpp:462
 #, c-format
 msgid "Width %s, via gap %s"
-msgstr "Bredd %s, via gap %s"
+msgstr "Bredd %s, isolationsavstånd till via %s"
 
 #: pcbnew/router/router_tool.cpp:471
 #, c-format
 msgid "Width %s, gap %s"
-msgstr "Bredd %s, gap %s"
+msgstr "Bredd %s, isolationsavstånd %s"
 
 #: pcbnew/router/router_tool.cpp:477
 #, c-format
 msgid "Width %s, gap %s, via gap %s"
-msgstr "Bredd %s, gap %s, via gap %s"
+msgstr "Bredd %s, isolationsavstånd %s, isolationsavstånd för via %s"
 
 #: pcbnew/router/router_tool.cpp:538
 msgid "Interactive Router"
@@ -56528,7 +56542,7 @@ msgstr "Tar reda på frigång mellan hål för:"
 #: pcbnew/tools/board_inspection_tool.cpp:761
 #: pcbnew/tools/board_inspection_tool.cpp:1622
 msgid "No 'physical_hole_clearance' constraints defined."
-msgstr "Ingen 'physical_hole_clearance'-begräsning definierad."
+msgstr "Inga begränsningar av typen 'physical_hole_clearance' har definierats."
 
 #: pcbnew/tools/board_inspection_tool.cpp:772
 msgid "Hole to Hole"
@@ -56601,12 +56615,12 @@ msgstr "Tar reda på zonanslutning för:"
 
 #: pcbnew/tools/board_inspection_tool.cpp:1081
 msgid "Thermal-relief gap resolution for:"
-msgstr "Tar reda på termisk avlastnings gap för:"
+msgstr "Beräknar värmeavlastningsavstånd för:"
 
 #: pcbnew/tools/board_inspection_tool.cpp:1090
 #, c-format
 msgid "Resolved thermal relief gap: %s."
-msgstr "Gap för termisk avlastning: %s."
+msgstr "Beräknat värmeavlastningsavstånd: %s."
 
 #: pcbnew/tools/board_inspection_tool.cpp:1095
 msgid "Thermal-relief spoke width resolution for:"
@@ -57738,7 +57752,7 @@ msgstr "Sätt designblockets layout till aktuellt mönsterkort"
 
 #: pcbnew/tools/pcb_actions.cpp:535
 msgid "Set design block layout to current selection"
-msgstr "Sätt desigblockets layout till det aktuella urvalet"
+msgstr "Sätt designblockets layout till det aktuella urvalet"
 
 #: pcbnew/tools/pcb_actions.cpp:559
 msgid "Open in Footprint Editor"
@@ -61041,7 +61055,7 @@ msgstr "Rutnäts linjebredd"
 
 #: pcbnew/zone.cpp:2181
 msgid "Hatch Gap"
-msgstr "Rutnäts gap"
+msgstr "Rutnätsavstånd"
 
 #: pcbnew/zone.cpp:2188
 msgid "Hatch Minimum Hole Ratio"
