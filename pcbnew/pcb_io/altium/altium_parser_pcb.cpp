@@ -1097,9 +1097,12 @@ static std::vector<VECTOR2I> readComponentBodyOutline( ALTIUM_BINARY_PARSER& aRe
     const uint32_t pointCount = aReader.Read<uint32_t>();
 
     // Every record we have seen ends with the block, so a count that does not fill the record
-    // exactly means this is something else and the outline is left empty
-    if( pointCount * 2 * sizeof( double ) != aReader.GetRemainingSubrecordBytes() )
+    // exactly means this is something else and the outline is left empty. The count comes
+    // from the file, so it is widened before it is multiplied.
+    if( static_cast<uint64_t>( pointCount ) * 2 * sizeof( double ) != aReader.GetRemainingSubrecordBytes() )
+    {
         return outline;
+    }
 
     bool clamped = false;
     bool anyClamped = false;
