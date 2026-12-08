@@ -444,6 +444,9 @@ private:
 
     /// Layer holding the outlines the extruded 3D bodies are built from
     PCB_LAYER_ID                         m_bodyOutlineLayer = UNDEFINED_LAYER;
+
+    /// Mechanical layers the file declares, which that outline layer has to stay clear of
+    std::vector<ALTIUM_LAYER>            m_mechanicalLayers;
     std::map<ALTIUM_LAYER, wxString>     m_layerNames;
     std::map<PCB_LAYER_ID, int>          m_padstackLayerIndex;
 

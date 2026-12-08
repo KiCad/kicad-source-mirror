@@ -175,6 +175,13 @@ struct ALTIUM_PCB_IMPORT_FIXTURE
         return aImporter.HelperCreateBody6Step( aElem, aStepData );
     }
 
+    static void fillMechanicalLayers( ALTIUM_PCB& aImporter, const std::vector<ABOARD6_LAYER_STACKUP>& aStackup )
+    {
+        aImporter.HelperFillMechanicalLayerAssignments( aStackup );
+    }
+
+    static PCB_LAYER_ID bodyOutlineLayer( ALTIUM_PCB& aImporter ) { return aImporter.HelperGetBodyOutlineLayer(); }
+
     PCB_IO_ALTIUM_DESIGNER m_altiumPlugin;
 };
 
@@ -324,6 +331,36 @@ BOOST_AUTO_TEST_CASE( ExtrudedComponentBodiesBecomeExtrudedBodies )
     BOOST_CHECK_EQUAL( u3Outline.OutlineCount(), 1 );
     BOOST_CHECK_CLOSE( pcbIUScale.IUTomm( u3Outline.BBox().GetWidth() ), 13.45, 1.0 );
     BOOST_CHECK_CLOSE( pcbIUScale.IUTomm( u3Outline.BBox().GetHeight() ), 13.45, 1.0 );
+}
+
+
+/**
+ * The outlines of extruded bodies are drawn on a user layer the import keeps for them, so it
+ * has to pick one the file is not using. Loading a single footprint from a library has no
+ * board to ask, and a mechanical layer whose kind the stackup does not name reaches its user
+ * layer through GetKicadLayer() alone, with nothing in the layer map to show for it.
+ */
+BOOST_AUTO_TEST_CASE( BodyOutlineLayerAvoidsTheMechanicalLayers )
+{
+    // Mechanical 1 maps to User.1, and this stackup gives it no kind, which is what keeps it
+    // out of the layer map
+    const std::map<wxString, wxString> noProperties;
+    std::vector<ABOARD6_LAYER_STACKUP> stackup;
+
+    stackup.emplace_back( noProperties, wxT( "LAYER1" ), static_cast<uint32_t>( ALTIUM_LAYER::MECHANICAL_1 ) );
+
+    BOOST_REQUIRE( stackup.front().mechenabled );
+    BOOST_REQUIRE( stackup.front().mechkind == ALTIUM_MECHKIND::UNKNOWN );
+
+    LAYER_MAPPING_HANDLER layerMappingHandler;
+    ALTIUM_PCB            importer( nullptr, nullptr, layerMappingHandler, nullptr, wxT( "lib" ), wxT( "fp" ) );
+
+    fillMechanicalLayers( importer, stackup );
+
+    const PCB_LAYER_ID outlineLayer = bodyOutlineLayer( importer );
+
+    BOOST_CHECK( IsUserLayer( outlineLayer ) );
+    BOOST_CHECK( outlineLayer != User_1 );
 }
 
 

@@ -2051,6 +2051,8 @@ void ALTIUM_PCB::HelperFillMechanicalLayerAssignments( const std::vector<ABOARD6
                 continue;
             }
 
+            m_mechanicalLayers.push_back( alayer );
+
             PCB_LAYER_ID target = UNDEFINED_LAYER;
 
             switch( layer.mechkind )
@@ -2745,6 +2747,17 @@ PCB_LAYER_ID ALTIUM_PCB::HelperGetBodyOutlineLayer()
 
     for( const auto& [altiumLayer, kicadLayer] : m_layermap )
     {
+        if( kicadLayer != UNDEFINED_LAYER )
+            taken.set( kicadLayer );
+    }
+
+    // A mechanical layer the stackup does not name a kind for is mapped by GetKicadLayer()
+    // alone, which lands it on a user layer without an entry in the map. Loading a single
+    // footprint has no board to ask either, so the file's own layers are the only guide.
+    for( ALTIUM_LAYER mechanicalLayer : m_mechanicalLayers )
+    {
+        PCB_LAYER_ID kicadLayer = GetKicadLayer( mechanicalLayer );
+
         if( kicadLayer != UNDEFINED_LAYER )
             taken.set( kicadLayer );
     }
