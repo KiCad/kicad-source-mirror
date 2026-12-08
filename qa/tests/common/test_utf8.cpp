@@ -135,4 +135,55 @@ BOOST_AUTO_TEST_CASE( UniIterIncrement )
 }
 
 
+BOOST_AUTO_TEST_CASE( UniIterStepsOverInvalidByte )
+{
+    // Release builds store this Latin-1 é unchecked, so mute the debug check
+    wxAssertHandler_t prevHandler = wxSetAssertHandler( nullptr );
+    UTF8              u0 { "R\xE9s" };
+    wxSetAssertHandler( prevHandler );
+
+    UTF8::uni_iter it = u0.ubegin();
+
+    ++it;
+    prevHandler = wxSetAssertHandler( nullptr );
+    unsigned invalid = *it;
+    wxSetAssertHandler( prevHandler );
+    BOOST_CHECK_EQUAL( invalid, 0xFFFDu );
+
+    ++it;
+    BOOST_REQUIRE( it < u0.uend() );
+    BOOST_CHECK_EQUAL( *it, 's' );
+
+    ++it;
+    BOOST_CHECK( it == u0.uend() );
+}
+
+
+BOOST_AUTO_TEST_CASE( RejectEncodedSurrogate )
+{
+    // U+D800 encoded as three bytes, which RFC 3629 forbids
+    BOOST_CHECK( !IsUTF8( "\xED\xA0\x80" ) );
+}
+
+
+BOOST_AUTO_TEST_CASE( AppendCodePoint )
+{
+    UTF8 u0;
+
+    u0 += 0x41u;
+    u0 += 0xE9u;
+    u0 += 0x20ACu;
+    u0 += 0x1F615u;
+    u0 += 0xD800u;
+    u0 += 0x110000u;
+
+    BOOST_CHECK_EQUAL( std::string( u0 ), std::string( "A"
+                                                       "\xC3\xA9"
+                                                       "\xE2\x82\xAC"
+                                                       "\xF0\x9F\x98\x95"
+                                                       "\xEF\xBF\xBD"
+                                                       "\xEF\xBF\xBD" ) );
+}
+
+
 BOOST_AUTO_TEST_SUITE_END()

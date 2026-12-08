@@ -21,7 +21,6 @@
 #include <core/utf8.h>
 #include <wx/strconv.h>
 #include <wx/buffer.h>
-#include <vector>
 
 #include <cassert>
 
@@ -126,9 +125,8 @@ int UTF8::uni_forward( const unsigned char* aSequence, unsigned* aResult )
     case 3:
         if( (s[1] & 0xc0) != 0x80 ||
             (s[2] & 0xc0) != 0x80 ||
-            (s[0] == 0xE0 && s[1] < 0xA0)
-            // || (s[0] == 0xED && s[1] > 0x9F)
-        )
+            (s[0] == 0xE0 && s[1] < 0xA0) ||
+            (s[0] == 0xED && s[1] > 0x9F) )
         {
             if( aResult )
                 wxFAIL_MSG( wxS( "uni_forward: invalid continuation byte" ) );
@@ -200,39 +198,43 @@ bool IsUTF8( const char* aString )
 }
 
 
-UTF8::UTF8( const wchar_t* txt )
-{
-    try
-    {
-        std::vector< char > temp( wcslen( txt ) * 4 + 1 );
-        wxConvUTF8.WC2MB( temp.data(), txt, temp.size() );
-        m_s.assign( temp.data() );
-    }
-    catch(...)
-    {
-        auto string = wxSafeConvertWX2MB( txt );
-        m_s.assign( string );
-    }
-
-    m_s.shrink_to_fit();
-}
-
-
 UTF8& UTF8::operator+=( unsigned w_ch )
 {
-    if( w_ch <= 0x7F )
+    if( ( w_ch >= 0xD800 && w_ch <= 0xDFFF ) || w_ch > 0x10FFFF )
+        w_ch = 0xFFFD;
+
+    char bytes[4];
+    int  len;
+
+    if( w_ch < 0x80 )
     {
-        m_s.operator+=( char( w_ch ) );
+        bytes[0] = char( w_ch );
+        len = 1;
+    }
+    else if( w_ch < 0x800 )
+    {
+        bytes[0] = char( 0xC0 | ( w_ch >> 6 ) );
+        bytes[1] = char( 0x80 | ( w_ch & 0x3F ) );
+        len = 2;
+    }
+    else if( w_ch < 0x10000 )
+    {
+        bytes[0] = char( 0xE0 | ( w_ch >> 12 ) );
+        bytes[1] = char( 0x80 | ( ( w_ch >> 6 ) & 0x3F ) );
+        bytes[2] = char( 0x80 | ( w_ch & 0x3F ) );
+        len = 3;
     }
     else
     {
-        wchar_t wide_chr[2];    // buffer to store wide chars (UTF16) read from aText
-        wide_chr[1] = 0;
-        wide_chr[0] = w_ch;
-        UTF8 substr( wide_chr );
-        m_s += substr.m_s;
+        bytes[0] = char( 0xF0 | ( w_ch >> 18 ) );
+        bytes[1] = char( 0x80 | ( ( w_ch >> 12 ) & 0x3F ) );
+        bytes[2] = char( 0x80 | ( ( w_ch >> 6 ) & 0x3F ) );
+        bytes[3] = char( 0x80 | ( w_ch & 0x3F ) );
+        len = 4;
     }
 
+    // One append so a failed allocation cannot leave half a sequence
+    m_s.append( bytes, len );
     return *this;
 }
 

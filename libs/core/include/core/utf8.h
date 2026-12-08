@@ -57,11 +57,6 @@ bool IsUTF8( const char* aString );
  * a std::string without the need of too many member functions:
  *
  *  - std::ostringstream.
- *
- * Because this class uses no virtuals, it should be possible to cast any std::string
- * into a UTF8 using this kind of cast: (UTF8 &) without construction or copying being
- * the effect of the cast.  Be sure the source std::string holds UTF8 encoded text before
- * you do that.
  */
 class UTF8
 {
@@ -76,9 +71,11 @@ public:
         MAYBE_VERIFY_UTF8( c_str() );
     }
 
-    /// For use with _() function on wx 2.8.
-    /// BTW _() on wx >= 2.9 returns wxString, not wchar_t* like on 2.8.
-    UTF8( const wchar_t* txt );
+    /// For wide literals such as wxT() and wxEmptyString.
+    UTF8( const wchar_t* txt ) :
+        UTF8( wxString( txt ) )
+    {
+    }
 
     UTF8( const std::string& o ) :
         m_s( o )
@@ -86,18 +83,18 @@ public:
         MAYBE_VERIFY_UTF8( c_str() );
     }
 
-    UTF8( const UTF8& o ) :
-        m_s( o.m_s )
-    {
-        MAYBE_VERIFY_UTF8( c_str() );
-    }
+    UTF8() = default;
+    UTF8( const UTF8& ) = default;
+    UTF8( UTF8&& ) noexcept = default;
+    UTF8& operator=( const UTF8& ) = default;
 
-    UTF8()
+    UTF8& operator=( UTF8&& aOther ) noexcept
     {
-    }
+        // std::string leaves a self-moved string unspecified
+        if( this != &aOther )
+            m_s = std::move( aOther.m_s );
 
-    ~UTF8()     // Needed mainly to build python wrapper
-    {
+        return *this;
     }
 
     // expose some std::string functions publicly, since base class must be private.
@@ -147,9 +144,8 @@ public:
         return *this;
     }
 
-    /// Append a wide (unicode) char to the UTF8 string.
-    /// if this wide char is not a ASCII7 char, it will be added as a UTF8 multibyte sequence
-    /// @param w_ch is a UTF-16 value (can be a UTF-32 on Linux)
+    /// Append a Unicode code point to the UTF8 string, encoded as 1 to 4 bytes.
+    /// Surrogates and values above U+10FFFF are appended as U+FFFD.
     UTF8& operator+=( unsigned w_ch );
 
     // std::string::npos is not constexpr, so we can't use it in an
@@ -179,23 +175,6 @@ public:
         return *this;
     }
 
-    UTF8& operator=( const UTF8& aOther )
-    {
-        m_s = aOther.m_s;
-        MAYBE_VERIFY_UTF8( c_str() );
-        return *this;
-    }
-
-    // Move assignment operator
-    UTF8& operator=( UTF8&& aOther ) noexcept
-    {
-        if (this != &aOther)
-            m_s = std::move( aOther.m_s );
-
-        MAYBE_VERIFY_UTF8( c_str() );
-        return *this;
-    }
-
     // a substring of a UTF8 is not necessarily a UTF8 if a multibyte character
     // was split, so return std::string not UTF8
     std::string substr( size_t pos = 0, size_t len = npos ) const
@@ -218,27 +197,20 @@ public:
     /**
      * uni_iter
      * is a non-mutating iterator that walks through unicode code points in the UTF8 encoded
-     * string.  The normal ++(), ++(int), ->(), and *() operators are all supported
-     * for read only access and some return an unsigned holding the unicode character
-     * appropriate for the respective operator.
+     * string.  The normal ++(), ++(int) and *() operators are all supported for read only
+     * access, and *() returns an unsigned holding the unicode character.
+     *
+     * An invalid byte is stepped over alone and reads as U+FFFD.
      */
     class uni_iter
     {
     public:
-        uni_iter()  // Needed only to build python wrapper, not used outside the wrapper
-        {
-            it = nullptr;
-        }
-
-        uni_iter( const uni_iter& o )
-        {
-            it = o.it;
-        }
+        uni_iter() = default;
 
         /// pre-increment and return uni_iter at new position
         const uni_iter& operator++()
         {
-            it += uni_forward( it );
+            advance();
             return *this;
         }
 
@@ -247,24 +219,14 @@ public:
         {
             uni_iter ret = *this;
 
-            it += uni_forward( it );
+            advance();
             return ret;
-        }
-
-        /// return unicode at current position
-        unsigned operator->() const
-        {
-            unsigned    result;
-
-            // grab the result, do not advance
-            uni_forward( it, &result );
-            return result;
         }
 
         /// return unicode at current position
         unsigned operator*() const
         {
-            unsigned    result;
+            unsigned result = 0xFFFD;
 
             // grab the result, do not advance
             uni_forward( it, &result );
@@ -286,7 +248,15 @@ public:
     private:
         friend class UTF8;
 
-        const unsigned char* it;
+        void advance()
+        {
+            int len = uni_forward( it );
+
+            // uni_forward() consumes nothing on an invalid byte
+            it += len > 0 ? len : 1;
+        }
+
+        const unsigned char* it = nullptr;
 
         // private constructor
         uni_iter( const char* start ) :
