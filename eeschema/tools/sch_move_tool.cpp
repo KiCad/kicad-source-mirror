@@ -2366,12 +2366,11 @@ void SCH_MOVE_TOOL::moveSelectionToSheet( SCH_SELECTION& aSelection, SCH_SHEET* 
         // Moving a group moves its members
         relocated->Move( offset );
 
+        // Undo re-inserts these items as they are, so put them back the way they started
         for( SCH_ITEM* original : originals )
         {
             m_frame->RemoveFromScreen( original, srcScreen );
-
-            // Record in commit with CHT_DONE flag to bypass automatic screen/view operations
-            aCommit->Stage( original, CHT_REMOVE | CHT_DONE, srcScreen );
+            aCommit->RemovedForCleanup( original, srcScreen );
         }
 
         for( SCH_ITEM* copy : copies )
