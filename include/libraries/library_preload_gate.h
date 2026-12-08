@@ -19,6 +19,7 @@
 
 #pragma once
 
+#include <atomic>
 #include <functional>
 #include <mutex>
 #include <utility>
@@ -60,6 +61,17 @@ public:
         aExit();
         m_running = false;
         return false;
+    }
+
+    /// Set the abort flag while the preload is still running. Return true if it was running.
+    bool RequestCancel( std::atomic_bool& aAbort )
+    {
+        std::lock_guard lock( m_mutex );
+
+        if( m_running )
+            aAbort.store( true );
+
+        return m_running;
     }
 
     bool IsRunning() const

@@ -1472,25 +1472,14 @@ void IFACE::PreloadLibraries( KIWAY* aKiway )
 
 void IFACE::ProjectChanged()
 {
-    if( m_libraryPreloadGate.IsRunning() )
-        m_libraryPreloadAbort.store( true );
+    CancelPreload( false );
 }
 
 
 void IFACE::CancelPreload( bool aBlock )
 {
-    if( m_libraryPreloadGate.IsRunning() )
-    {
-        m_libraryPreloadAbort.store( true );
-
-        if( aBlock )
-        {
-            m_libraryPreloadReturn.wait();
-
-            // The preload has ended, so a flag it never read can only stop the next one
-            m_libraryPreloadAbort.store( false );
-        }
-    }
+    if( m_libraryPreloadGate.RequestCancel( m_libraryPreloadAbort ) && aBlock )
+        m_libraryPreloadReturn.wait();
 }
 
 
