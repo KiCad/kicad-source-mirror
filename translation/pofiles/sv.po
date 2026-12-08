@@ -18,7 +18,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-12-08 21:21+0000\n"
+"PO-Revision-Date: 2026-12-08 21:22+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/kicad/master-"
@@ -7778,7 +7778,7 @@ msgid ""
 "Error saving project library table:\n"
 "\n"
 msgstr ""
-"Det gick inte att spara projektspecifik bibliotekstabell:\n"
+"Fel när projektspecifik bibliotekstabell skulle sparas:\n"
 "\n"
 
 #: common/dialogs/panel_design_block_lib_table.cpp:981
@@ -11881,8 +11881,8 @@ msgid ""
 "Cannot pull with rebase: you have unstaged changes. Please commit or stash "
 "them before pulling."
 msgstr ""
-"Det går inte att hämta och ombasera: du har ändringar som inte har checkats "
-"in. Checka in eller lägg undan dem innan du hämtar ändringar."
+"Det går inte att hämta och ombasera eftersom du har ändringar som inte har "
+"checkats in. Checka in eller lägg undan dem innan du hämtar ändringar."
 
 #: common/git/libgit_backend.cpp:2523
 msgid ""
@@ -13926,12 +13926,12 @@ msgstr "Bibliotekstabellssökväg '%s' finns inte"
 
 #: common/libraries/library_table.cpp:96
 msgid "The library table is of wrong type"
-msgstr "Bibliotekstabellen har fel typ."
+msgstr "Bibliotekstabellen har fel typ"
 
 #: common/libraries/library_table.cpp:307
 #, c-format
 msgid "Library table '%s' is read-only"
-msgstr "Bibliotekstabellen '%s' är skrivskyddad."
+msgstr "Bibliotekstabellen '%s' är skrivskyddad"
 
 #: common/libraries/library_table_parser.cpp:194
 #, c-format
@@ -44997,7 +44997,7 @@ msgstr "R1:"
 #: pcb_calculator/calculator_panels/panel_regulator_base.cpp:178
 #: pcb_calculator/calculator_panels/panel_regulator_base.cpp:203
 msgid "kΩ"
-msgstr "kΩ"
+msgstr "kΩ"
 
 #: pcb_calculator/calculator_panels/panel_regulator_base.cpp:186
 #: pcb_calculator/calculator_panels/panel_rf_attenuators_base.cpp:130
@@ -45914,14 +45914,14 @@ msgid ""
 "\tR1 | R2 |...| Rn\tresistors in parallel\n"
 "\tR1 + (R2|R3)...\t\tany combination of the above\n"
 msgstr ""
-"- Denna kalkylator hittar kombinationer av standard E-serievärden (mellan "
-"10Ω och 1MΩ) för att skapa godtyckliga värden.'\n"
-"- Du kan ange önskad resistans från 0.0025 till 4000kΩ.\n"
-"- Lösningar som använder upp till 4 komponenter tillhandahålls.\n"
+"- Denna kalkylator hittar kombinationer av standard E-serievärden (mellan 10 "
+"Ω och 1 MΩ) för att skapa godtyckliga värden.\n"
+"- Du kan ange önskad resistans från 0,0025 till 4 000 kΩ.\n"
+"- Lösningar med upp till 4 komponenter ges.\n"
 "\n"
-"Det önskade värdet utesluts alltid ur lösningen.<br>\n"
-"Upp till två ytterligare värden kan exkluderas om så önskas t.ex. om dessa "
-"värden inte är tillgängliga.\n"
+"Det önskade värdet utesluts alltid ur lösningsmängden.<br>\n"
+"Vid behov kan upp till två ytterligare värden uteslutas om motsvarande "
+"komponenter inte finns tillgängliga.\n"
 "\n"
 "Lösningar ges i följande format:\n"
 "\n"
@@ -47256,7 +47256,7 @@ msgstr "MÖNSTERKORTSEGENSKAPER"
 
 #: pcbnew/board_tables/board_characteristics_table.cpp:75
 msgid "Copper layer count: "
-msgstr "Antal kopparlager : "
+msgstr "Antal kopparlager: "
 
 #: pcbnew/board_tables/board_characteristics_table.cpp:79
 msgid "Board thickness: "
@@ -56365,7 +56365,7 @@ msgid ""
 msgstr ""
 "### Regel\n"
 "\n"
-"    (villkor \"<uttryck>\")\n"
+"    (villkor \"<expression>\")\n"
 "\n"
 "<br>\n"
 
