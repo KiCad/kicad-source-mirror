@@ -260,7 +260,7 @@ bool REMOTE_SYMBOL_IMPORT_JOB::Import( const REMOTE_PROVIDER_METADATA& aProvider
         const wxString nickname = prefix + wxS( "_" ) + libraryName;
 
         wxFileName outFile( symbolDir );
-        outFile.SetFullName( LIB_ID::FixIllegalLibNicknameChars( nickname ) + wxS( ".kicad_sym" ) );
+        outFile.SetFullName( LIB_ID::FixIllegalLibNicknameChars( nickname ).wx_str() + wxS( ".kicad_sym" ) );
 
         if( strictLibraryTables && symbolName.IsEmpty() )
         {
@@ -287,8 +287,8 @@ bool REMOTE_SYMBOL_IMPORT_JOB::Import( const REMOTE_PROVIDER_METADATA& aProvider
 
             ApplyFootprintLinks( *loadedSymbol, footprintLinks );
 
-            toPlaceNickname = loadedSymbol->GetLIB_ID().GetLibNickname();
-            toPlaceSymbolName = loadedSymbol->GetLIB_ID().GetLibItemName();
+            toPlaceNickname = loadedSymbol->GetLIB_ID().GetLibNickname().wx_str();
+            toPlaceSymbolName = loadedSymbol->GetLIB_ID().GetLibItemName().wx_str();
         }
 
         // Note: use wxPATH_MKDIR_FULL to create all intermediate directories and also to suppress any
