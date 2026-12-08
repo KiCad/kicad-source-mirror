@@ -45,6 +45,16 @@ int32_t ALTIUM_PROPS_UTILS::ConvertToKicadUnit( const double aValue, bool* aOutO
 }
 
 
+KIGFX::COLOR4D ALTIUM_PROPS_UTILS::ConvertColor( int aColor, double aOpacity )
+{
+    const int red = aColor & 0x0000FF;
+    const int green = ( aColor & 0x00FF00 ) >> 8;
+    const int blue = ( aColor & 0xFF0000 ) >> 16;
+
+    return KIGFX::COLOR4D().FromCSSRGBA( red, green, blue, aOpacity );
+}
+
+
 int ALTIUM_PROPS_UTILS::ReadInt( const std::map<wxString, wxString>& aProps, const wxString& aKey,
                             int aDefault )
 {

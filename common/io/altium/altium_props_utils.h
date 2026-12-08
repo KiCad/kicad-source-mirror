@@ -24,6 +24,7 @@
 #include <stdint.h>
 #include <map>
 
+#include <gal/color4d.h>
 #include <wx/string.h>
 
 
@@ -41,6 +42,14 @@ public:
      *                    geometry must reject it instead of using it.
      */
     static int32_t ConvertToKicadUnit( const double aValue, bool* aOutOfRange = nullptr );
+
+    /**
+     * Convert a colour as Altium stores it, the Delphi way round with red in the low byte.
+     *
+     * @param aColor packed colour.
+     * @param aOpacity alpha of the result, which Altium keeps apart from the colour.
+     */
+    static KIGFX::COLOR4D ConvertColor( int aColor, double aOpacity = 1.0 );
 
     static int ReadInt( const std::map<wxString, wxString>& aProps, const wxString& aKey,
                         int aDefault );

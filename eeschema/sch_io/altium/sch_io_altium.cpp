@@ -29,6 +29,7 @@
 #include <io/altium/altium_binary_parser.h>
 #include <io/altium/altium_ascii_parser.h>
 #include <io/altium/altium_parser_utils.h>
+#include <io/altium/altium_props_utils.h>
 #include <io/altium/altium_project_variants.h>
 #include <sch_io/altium/sch_io_altium.h>
 
@@ -145,11 +146,7 @@ static const VECTOR2I GetRelativePosition( const VECTOR2I& aPosition, const SCH_
 
 static COLOR4D GetColorFromInt( int color )
 {
-    int red   = color & 0x0000FF;
-    int green = ( color & 0x00FF00 ) >> 8;
-    int blue  = ( color & 0xFF0000 ) >> 16;
-
-    return COLOR4D().FromCSSRGBA( red, green, blue, 1.0 );
+    return ALTIUM_PROPS_UTILS::ConvertColor( color );
 }
 
 

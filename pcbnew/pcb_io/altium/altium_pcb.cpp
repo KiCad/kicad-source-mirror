@@ -2844,10 +2844,7 @@ bool ALTIUM_PCB::HelperConvertBody6ToExtrusion( FOOTPRINT* aFootprint, const ACO
 
     if( isFirstBody )
     {
-        // Altium keeps the colour the Delphi way round, with red in the low byte
-        body.m_color =
-                KIGFX::COLOR4D( ( aElem.body_color_3d & 0xFF ) / 255.0, ( ( aElem.body_color_3d >> 8 ) & 0xFF ) / 255.0,
-                                ( ( aElem.body_color_3d >> 16 ) & 0xFF ) / 255.0, aElem.body_opacity_3d );
+        body.m_color = ALTIUM_PROPS_UTILS::ConvertColor( aElem.body_color_3d, aElem.body_opacity_3d );
     }
 
     return true;
@@ -2856,9 +2853,7 @@ bool ALTIUM_PCB::HelperConvertBody6ToExtrusion( FOOTPRINT* aFootprint, const ACO
 
 bool ALTIUM_PCB::HelperCreateBody6Step( const ACOMPONENTBODY6& aElem, std::vector<char>& aStepData )
 {
-    // Altium keeps the colour the Delphi way round, with red in the low byte
-    const KIGFX::COLOR4D color( ( aElem.body_color_3d & 0xFF ) / 255.0, ( ( aElem.body_color_3d >> 8 ) & 0xFF ) / 255.0,
-                                ( ( aElem.body_color_3d >> 16 ) & 0xFF ) / 255.0, 1.0 );
+    const KIGFX::COLOR4D color = ALTIUM_PROPS_UTILS::ConvertColor( aElem.body_color_3d );
 
     wxString error;
     bool     ok = false;
