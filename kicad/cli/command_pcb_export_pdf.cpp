@@ -147,7 +147,11 @@ int CLI::PCB_EXPORT_PDF_COMMAND::doPerform( KIWAY& aKiway )
     if( !m_argVariantNames.empty() )
         pdfJob->m_variant = m_argVariantNames.front();
 
-    pdfJob->SetVarOverrides( m_argDefineVars );
+    std::map<wxString, wxString> varOverrides = pdfJob->GetVarOverrides();
+
+    varOverrides[wxString( "VARIANT" )] = pdfJob->m_variant;
+
+    pdfJob->SetVarOverrides( varOverrides );
 
     if( !wxFile::Exists( pdfJob->m_filename ) )
     {

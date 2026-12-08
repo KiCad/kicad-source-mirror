@@ -88,6 +88,11 @@ BOOST_AUTO_TEST_CASE( OutputPathFollowsTheJobVariant )
     BOOST_CHECK_EQUAL( pos.ResolveOutputPath( wxS( "pos-${VARIANT}.pos" ), false, nullptr ),
                        wxString( wxS( "pos-Variant A.pos" ) ) );
 
+    JOB_EXPORT_PCB_POS legacy;
+    legacy.SetVarOverrides( { { wxS( "VARIANT" ), wxS( "release" ) } } );
+    BOOST_CHECK_EQUAL( legacy.ResolveOutputPath( wxS( "pos-${VARIANT}.pos" ), false, nullptr ),
+                       wxString( wxS( "pos-release.pos" ) ) );
+
     JOB_EXPORT_PCB_IPC2581 ipc;
     ipc.m_variantNames = { wxS( "Variant A" ) };
     BOOST_CHECK_EQUAL( ipc.ResolveOutputPath( wxS( "fab-${VARIANT}.xml" ), false, nullptr ),

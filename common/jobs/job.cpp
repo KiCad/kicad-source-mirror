@@ -198,7 +198,7 @@ std::map<wxString, wxString> JOB::GetVarOverrides() const
     std::map<wxString, wxString> overrides = m_varOverrides;
 
     // Read live, so a job edited after loading expands to the variant it now holds
-    if( std::optional<wxString> variant = GetVariantName() )
+    if( std::optional<wxString> variant = GetVariantName(); variant && !variant->IsEmpty() )
         overrides[wxS( "VARIANT" )] = *variant;
 
     return overrides;
