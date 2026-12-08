@@ -74,6 +74,7 @@
 #include <progress_reporter.h>
 #include <magic_enum.hpp>
 #include <mmh3_hash.h>
+#include <occ_failure_message.h>
 #include <pcb_3d_body.h>
 
 #include <fstream>
@@ -2871,7 +2872,12 @@ bool ALTIUM_PCB::HelperConvertBody6ToExtrusion( FOOTPRINT* aFootprint, const ACO
 }
 
 
-bool ALTIUM_PCB::HelperCreateBody6Step( const ACOMPONENTBODY6& aElem, std::vector<char>& aStepData )
+/**
+ * Build the shape a component body carries.
+ *
+ * @return the shape, or a null shape when the record does not describe one.
+ */
+static TopoDS_Shape buildBody6Shape( const ACOMPONENTBODY6& aElem )
 {
     TopoDS_Shape shape;
 
@@ -2880,7 +2886,7 @@ bool ALTIUM_PCB::HelperCreateBody6Step( const ACOMPONENTBODY6& aElem, std::vecto
     case ALTIUM_MODEL_TYPE::EXTRUDED:
     {
         if( aElem.modelOutline.size() < 3 || aElem.modelExtrudedMaxZ <= aElem.modelExtrudedMinZ )
-            return false;
+            return shape;
 
         BRepBuilderAPI_MakePolygon polygon;
 
@@ -2896,19 +2902,19 @@ bool ALTIUM_PCB::HelperCreateBody6Step( const ACOMPONENTBODY6& aElem, std::vecto
         polygon.Close();
 
         if( !polygon.IsDone() )
-            return false;
+            return shape;
 
         BRepBuilderAPI_MakeFace face( polygon.Wire() );
 
         if( !face.IsDone() )
-            return false;
+            return shape;
 
         const double height = pcbIUScale.IUTomm( aElem.modelExtrudedMaxZ - aElem.modelExtrudedMinZ );
 
         BRepPrimAPI_MakePrism prism( face, gp_Vec( 0, 0, height ) );
 
         if( !prism.IsDone() )
-            return false;
+            return shape;
 
         shape = prism;
         break;
@@ -2916,7 +2922,7 @@ bool ALTIUM_PCB::HelperCreateBody6Step( const ACOMPONENTBODY6& aElem, std::vecto
 
     case ALTIUM_MODEL_TYPE::CYLINDER:
         if( aElem.modelCylinderRadius <= 0 || aElem.modelCylinderHeight <= 0 )
-            return false;
+            return shape;
 
         shape = BRepPrimAPI_MakeCylinder( pcbIUScale.IUTomm( aElem.modelCylinderRadius ),
                                           pcbIUScale.IUTomm( aElem.modelCylinderHeight ) );
@@ -2924,76 +2930,109 @@ bool ALTIUM_PCB::HelperCreateBody6Step( const ACOMPONENTBODY6& aElem, std::vecto
 
     case ALTIUM_MODEL_TYPE::SPHERE:
         if( aElem.modelSphereRadius <= 0 )
-            return false;
+            return shape;
 
         shape = BRepPrimAPI_MakeSphere( pcbIUScale.IUTomm( aElem.modelSphereRadius ) );
         break;
 
-    default: return false;
+    default: break;
     }
 
-    Handle( XCAFApp_Application ) app = XCAFApp_Application::GetApplication();
-    Handle( TDocStd_Document ) doc;
+    return shape;
+}
 
-    app->NewDocument( "XCAFDoc", doc );
 
-    if( doc.IsNull() )
-        return false;
+bool ALTIUM_PCB::HelperCreateBody6Step( const ACOMPONENTBODY6& aElem, std::vector<char>& aStepData )
+{
+    // OpenCASCADE raises Standard_Failure, which is not a std::exception, and the Altium plugin
+    // catches only its own file exceptions.  One body of one footprint must not take the board
+    // down with it, so everything the kernel touches runs in here.
+    wxString tmpPath;
+    bool     ok = false;
 
-    Handle( XCAFDoc_ShapeTool ) shapeTool = XCAFDoc_DocumentTool::ShapeTool( doc->Main() );
-    Handle( XCAFDoc_ColorTool ) colorTool = XCAFDoc_DocumentTool::ColorTool( doc->Main() );
-
-    if( shapeTool.IsNull() || colorTool.IsNull() )
-        return false;
-
-    TDF_Label solidLabel = shapeTool->AddShape( shape );
-
-    // Altium keeps the colour the Delphi way round, with red in the low byte
-    Quantity_Color color( ( aElem.body_color_3d & 0xFF ) / 255.0, ( ( aElem.body_color_3d >> 8 ) & 0xFF ) / 255.0,
-                          ( ( aElem.body_color_3d >> 16 ) & 0xFF ) / 255.0, Quantity_TOC_RGB );
-
-    colorTool->SetColor( solidLabel, color, XCAFDoc_ColorSurf );
-
-    const wxString tmpPath = wxFileName::CreateTempFileName( wxT( "kicad_altium_body" ) );
-
-    if( tmpPath.IsEmpty() )
-        return false;
-
-    bool ok = false;
-
+    try
     {
-        // STEPCAFControl_Writer is not safe to run on several threads, and the component bodies
-        // of a board are converted in parallel
-        static std::mutex stepWriterMutex;
+        TopoDS_Shape shape = buildBody6Shape( aElem );
 
-        std::lock_guard<std::mutex> lock( stepWriterMutex );
+        if( shape.IsNull() )
+            return false;
 
-        // OpenCASCADE reports through a messenger of its own, which has no business writing to
-        // the console of the application embedding it
-        Message::DefaultMessenger()->RemovePrinters( STANDARD_TYPE( Message_PrinterOStream ) );
+        Handle( XCAFApp_Application ) app = XCAFApp_Application::GetApplication();
+        Handle( TDocStd_Document ) doc;
 
-        STEPCAFControl_Writer writer;
+        app->NewDocument( "XCAFDoc", doc );
 
-        writer.SetColorMode( true );
+        if( doc.IsNull() )
+            return false;
 
-        if( writer.Transfer( doc ) )
+        Handle( XCAFDoc_ShapeTool ) shapeTool = XCAFDoc_DocumentTool::ShapeTool( doc->Main() );
+        Handle( XCAFDoc_ColorTool ) colorTool = XCAFDoc_DocumentTool::ColorTool( doc->Main() );
+
+        if( shapeTool.IsNull() || colorTool.IsNull() )
+            return false;
+
+        TDF_Label solidLabel = shapeTool->AddShape( shape );
+
+        if( solidLabel.IsNull() )
+            return false;
+
+        // Altium keeps the colour the Delphi way round, with red in the low byte
+        Quantity_Color color( ( aElem.body_color_3d & 0xFF ) / 255.0, ( ( aElem.body_color_3d >> 8 ) & 0xFF ) / 255.0,
+                              ( ( aElem.body_color_3d >> 16 ) & 0xFF ) / 255.0, Quantity_TOC_RGB );
+
+        colorTool->SetColor( solidLabel, color, XCAFDoc_ColorSurf );
+
+        tmpPath = wxFileName::CreateTempFileName( wxT( "kicad_altium_body" ) );
+
+        if( tmpPath.IsEmpty() )
+            return false;
+
         {
-            // OpenCASCADE cannot write STEP to a stream, so the model takes a trip through a
-            // temporary file
-            ok = writer.Write( tmpPath.utf8_str() ) == IFSelect_RetDone;
+            // STEPCAFControl_Writer is not safe to run on several threads, and the component bodies
+            // of a board are converted in parallel
+            static std::mutex stepWriterMutex;
+
+            std::lock_guard<std::mutex> lock( stepWriterMutex );
+
+            // OpenCASCADE reports through a messenger of its own, which has no business writing to
+            // the console of the application embedding it
+            Message::DefaultMessenger()->RemovePrinters( STANDARD_TYPE( Message_PrinterOStream ) );
+
+            STEPCAFControl_Writer writer;
+
+            writer.SetColorMode( true );
+
+            if( writer.Transfer( doc ) )
+            {
+                // OpenCASCADE cannot write STEP to a stream, so the model takes a trip through a
+                // temporary file
+                ok = writer.Write( tmpPath.utf8_str() ) == IFSelect_RetDone;
+            }
+        }
+
+        if( ok )
+        {
+            std::ifstream stepFile( tmpPath.fn_str(), std::ios::binary );
+
+            aStepData.assign( std::istreambuf_iterator<char>( stepFile ), std::istreambuf_iterator<char>() );
+
+            ok = !aStepData.empty();
         }
     }
-
-    if( ok )
+    catch( const Standard_Failure& e )
     {
-        std::ifstream stepFile( tmpPath.fn_str(), std::ios::binary );
+        if( m_reporter )
+        {
+            m_reporter->Report( wxString::Format( _( "Building a 3D body failed: %s" ),
+                                                  wxString::FromUTF8( OccFailureMessage( e ) ) ),
+                                RPT_SEVERITY_ERROR );
+        }
 
-        aStepData.assign( std::istreambuf_iterator<char>( stepFile ), std::istreambuf_iterator<char>() );
-
-        ok = !aStepData.empty();
+        ok = false;
     }
 
-    wxRemoveFile( tmpPath );
+    if( !tmpPath.IsEmpty() )
+        wxRemoveFile( tmpPath );
 
     return ok;
 }
