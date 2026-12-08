@@ -1076,6 +1076,57 @@ AARC6::AARC6( ALTIUM_BINARY_PARSER& aReader )
     }
 }
 
+/**
+ * Read the outline a component body record carries after its properties: a point count and that
+ * many coordinate pairs, holding the outline of an extruded body or the bounding box of any
+ * other kind.
+ *
+ * Read<>() is bounded by the stream rather than by the record, so a record that ends at its
+ * properties must not be read at all. The parser would land past its own subrecord end, and
+ * the board would fail to load over four bytes of the record behind it.
+ *
+ * @return the outline in board coordinates, empty when the record holds none.
+ */
+static std::vector<VECTOR2I> readComponentBodyOutline( ALTIUM_BINARY_PARSER& aReader )
+{
+    std::vector<VECTOR2I> outline;
+
+    if( aReader.GetRemainingSubrecordBytes() < sizeof( uint32_t ) )
+        return outline;
+
+    const uint32_t pointCount = aReader.Read<uint32_t>();
+
+    // Every record we have seen ends with the block, so a count that does not fill the record
+    // exactly means this is something else and the outline is left empty
+    if( pointCount * 2 * sizeof( double ) != aReader.GetRemainingSubrecordBytes() )
+        return outline;
+
+    bool clamped = false;
+    bool anyClamped = false;
+
+    outline.reserve( pointCount );
+
+    for( uint32_t i = 0; i < pointCount; i++ )
+    {
+        int32_t x = ALTIUM_PROPS_UTILS::ConvertToKicadUnit( aReader.Read<double>(), &clamped );
+        anyClamped |= clamped;
+
+        // The y axis points the other way in Altium
+        int32_t y = ALTIUM_PROPS_UTILS::ConvertToKicadUnit( -aReader.Read<double>(), &clamped );
+        anyClamped |= clamped;
+
+        outline.emplace_back( x, y );
+    }
+
+    // A clamped coordinate names the edge of the int range instead of a place on the board, and
+    // an outline missing a point is a different shape, so the whole outline goes
+    if( anyClamped )
+        outline.clear();
+
+    return outline;
+}
+
+
 ACOMPONENTBODY6::ACOMPONENTBODY6( ALTIUM_BINARY_PARSER& aReader )
 {
     ALTIUM_RECORD recordtype = static_cast<ALTIUM_RECORD>( aReader.Read<uint8_t>() );
@@ -1128,36 +1179,7 @@ ACOMPONENTBODY6::ACOMPONENTBODY6( ALTIUM_BINARY_PARSER& aReader )
 
     modelSphereRadius = ALTIUM_PROPS_UTILS::ReadKicadUnit( properties, wxT( "MODEL.SPHERE.RADIUS" ), wxT( "0mil" ) );
 
-    // The properties are followed by a point count and that many coordinate pairs, holding the
-    // outline of an extruded body or the bounding box of any other kind.  Every record we have
-    // seen ends with that block, so a size that does not fill the record exactly means we are
-    // looking at something else and the outline is left empty.
-    const uint32_t outlineSize = aReader.Read<uint32_t>();
-
-    if( outlineSize * 2 * sizeof( double ) == aReader.GetRemainingSubrecordBytes() )
-    {
-        bool clamped = false;
-        bool anyClamped = false;
-
-        modelOutline.reserve( outlineSize );
-
-        for( uint32_t i = 0; i < outlineSize; i++ )
-        {
-            int32_t x = ALTIUM_PROPS_UTILS::ConvertToKicadUnit( aReader.Read<double>(), &clamped );
-            anyClamped |= clamped;
-
-            // The y axis points the other way in Altium
-            int32_t y = ALTIUM_PROPS_UTILS::ConvertToKicadUnit( -aReader.Read<double>(), &clamped );
-            anyClamped |= clamped;
-
-            modelOutline.emplace_back( x, y );
-        }
-
-        // A clamped coordinate names the edge of the int range instead of a place on the board,
-        // and an outline missing a point is a different shape, so the whole outline goes
-        if( anyClamped )
-            modelOutline.clear();
-    }
+    modelOutline = readComponentBodyOutline( aReader );
 
     aReader.SkipSubrecord();
 

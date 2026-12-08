@@ -70,6 +70,51 @@
 #include <vector>
 
 
+/**
+ * Build a ComponentBodies6 record carrying @p aProperties, for the body kinds no test file
+ * holds.
+ *
+ * @param aWithOutlineBlock appends the trailing point count, which a record may also do without.
+ * @param aTotalSize receives the buffer size, which runs past the record the way a stream of
+ *                   several records does.
+ */
+static std::unique_ptr<char[]> makeComponentBodyRecord( const std::string& aProperties, bool aWithOutlineBlock,
+                                                        size_t& aTotalSize )
+{
+    const uint32_t propertiesSize = static_cast<uint32_t>( aProperties.size() + 1 );
+    const uint32_t subrecordSize =
+            7 + 2 + 9 + sizeof( propertiesSize ) + propertiesSize + ( aWithOutlineBlock ? sizeof( uint32_t ) : 0 );
+    const size_t recordSize = 1 + sizeof( subrecordSize ) + subrecordSize;
+
+    aTotalSize = recordSize + sizeof( uint64_t );
+
+    std::unique_ptr<char[]> content = std::make_unique<char[]>( aTotalSize );
+    size_t                  offset = 0;
+
+    auto append = [&]( auto aValue )
+    {
+        std::memcpy( content.get() + offset, &aValue, sizeof( aValue ) );
+        offset += sizeof( aValue );
+    };
+
+    append( static_cast<uint8_t>( ALTIUM_RECORD::MODEL ) );
+    append( subrecordSize );
+    offset += 7;
+    append( uint16_t{ 0 } ); // component
+    offset += 9;
+    append( propertiesSize );
+    std::memcpy( content.get() + offset, aProperties.c_str(), propertiesSize );
+    offset += propertiesSize;
+
+    if( aWithOutlineBlock )
+        append( uint32_t{ 0 } );
+
+    BOOST_REQUIRE_EQUAL( offset, recordSize );
+
+    return content;
+}
+
+
 struct ALTIUM_PCB_IMPORT_FIXTURE
 {
     ALTIUM_PCB_IMPORT_FIXTURE() = default;
@@ -283,42 +328,44 @@ BOOST_AUTO_TEST_CASE( ExtrudedComponentBodiesBecomeExtrudedBodies )
 
 
 /**
+ * A ComponentBodies6 record that ends at its properties, with no outline block behind them.
+ * Reading the point count regardless walks past the end of the subrecord, which the parser
+ * reports as a broken stream, and the whole board fails to load.
+ */
+BOOST_AUTO_TEST_CASE( BodyRecordWithoutOutlineBlockStillLoads )
+{
+    size_t                  totalSize = 0;
+    std::unique_ptr<char[]> content =
+            makeComponentBodyRecord( "|MODEL.MODELTYPE=2|MODEL.CYLINDER.RADIUS=19.685mil", false, totalSize );
+
+    ALTIUM_BINARY_PARSER             reader( content, totalSize );
+    std::unique_ptr<ACOMPONENTBODY6> body;
+
+    BOOST_CHECK_NO_THROW( body = std::make_unique<ACOMPONENTBODY6>( reader ) );
+    BOOST_REQUIRE( body );
+    BOOST_CHECK( !reader.HasParsingError() );
+    BOOST_CHECK( body->modelOutline.empty() );
+
+    // The record parsed as a whole, not just as far as the missing block
+    BOOST_CHECK( body->modelType == ALTIUM_MODEL_TYPE::CYLINDER );
+    BOOST_CHECK_EQUAL( body->modelCylinderRadius, pcbIUScale.mmToIU( 0.5 ) );
+}
+
+
+/**
  * KiCad has no body shape that can hold a sphere, so a spherical body becomes a model of its
  * own and is embedded in the footprint. None of our test boards holds one, so the record is
  * built here.
  */
 BOOST_AUTO_TEST_CASE( SphereBodyBecomesAnEmbeddedModel )
 {
-    const std::string properties = "|MODEL.MODELTYPE=3|MODEL.SPHERE.RADIUS=19.685mil"
-                                   "|STANDOFFHEIGHT=0mil|OVERALLHEIGHT=39.37mil"
-                                   "|BODYCOLOR3D=255|BODYOPACITY3D=1.000";
+    size_t                  totalSize = 0;
+    std::unique_ptr<char[]> content = makeComponentBodyRecord( "|MODEL.MODELTYPE=3|MODEL.SPHERE.RADIUS=19.685mil"
+                                                               "|STANDOFFHEIGHT=0mil|OVERALLHEIGHT=39.37mil"
+                                                               "|BODYCOLOR3D=255|BODYOPACITY3D=1.000",
+                                                               true, totalSize );
 
-    const uint32_t propertiesSize = static_cast<uint32_t>( properties.size() + 1 );
-    const uint32_t subrecordSize = 7 + 2 + 9 + sizeof( propertiesSize ) + propertiesSize + 4;
-    const size_t   recordSize = 1 + sizeof( subrecordSize ) + subrecordSize;
-
-    std::unique_ptr<char[]> content = std::make_unique<char[]>( recordSize );
-    size_t                  offset = 0;
-
-    auto append = [&]( auto aValue )
-    {
-        std::memcpy( content.get() + offset, &aValue, sizeof( aValue ) );
-        offset += sizeof( aValue );
-    };
-
-    append( static_cast<uint8_t>( ALTIUM_RECORD::MODEL ) );
-    append( subrecordSize );
-    offset += 7;
-    append( uint16_t{ 0 } ); // component
-    offset += 9;
-    append( propertiesSize );
-    std::memcpy( content.get() + offset, properties.c_str(), propertiesSize );
-    offset += propertiesSize;
-    append( uint32_t{ 0 } ); // no outline points
-
-    BOOST_REQUIRE_EQUAL( offset, recordSize );
-
-    ALTIUM_BINARY_PARSER reader( content, recordSize );
+    ALTIUM_BINARY_PARSER reader( content, totalSize );
     ACOMPONENTBODY6      sphere( reader );
 
     BOOST_REQUIRE( !reader.HasParsingError() );
@@ -342,13 +389,6 @@ BOOST_AUTO_TEST_CASE( SphereBodyBecomesAnEmbeddedModel )
 }
 
 
-/**
- * A cylinder standing on its base is the extrusion of its own circle, and a component holding
- * several bodies extrudes them all from the one outline layer.
- *
- * Fastino_Ground_Isolator.PcbDoc has 8 cylinders among its bodies, and 39 of its components
- * carry two bodies each.
- */
 BOOST_AUTO_TEST_CASE( CylinderBodiesExtrudeAndSiblingBodiesMerge )
 {
     std::string dataPath = KI_TEST::GetPcbnewTestDataDir() + "plugins/altium/issue24456/Fastino_Ground_Isolator.PcbDoc";
