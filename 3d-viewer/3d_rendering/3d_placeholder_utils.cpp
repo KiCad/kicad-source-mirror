@@ -301,9 +301,11 @@ bool GetExtrusionOutline( const FOOTPRINT* aFootprint, SHAPE_POLY_SET& aOutline,
             if( buildFilledPolygonFromShapes( aFootprint, extLayer, aOutline ) )
                 return true;
         }
-        else if( IsUserLayer( extLayer ) )
+        else if( IsUserDefinedLayer( extLayer ) )
         {
-            // User layers have no front/back pair, so the shapes are taken as they are.
+            // A numbered user layer holds geometry of its own and has no front/back pair, so
+            // the shapes are taken as they are.  The drawing and comment layers are left out:
+            // extruding somebody's notes is not what they are for.
             if( buildFilledPolygonFromShapes( aFootprint, extLayer, aOutline ) )
                 return true;
         }

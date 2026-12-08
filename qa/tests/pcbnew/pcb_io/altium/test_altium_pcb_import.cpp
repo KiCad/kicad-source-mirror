@@ -310,7 +310,7 @@ BOOST_AUTO_TEST_CASE( ExtrudedComponentBodiesBecomeExtrudedBodies )
 
         // The outlines are drawn on a layer of the import's own choosing, and every body uses
         // the same one
-        BOOST_REQUIRE( IsUserLayer( body->m_layer ) );
+        BOOST_REQUIRE( IsUserDefinedLayer( body->m_layer ) );
 
         if( outlineLayer == UNDEFINED_LAYER )
             outlineLayer = body->m_layer;
@@ -378,7 +378,7 @@ BOOST_AUTO_TEST_CASE( BodyOutlineLayerAvoidsTheMechanicalLayers )
 
     const PCB_LAYER_ID outlineLayer = bodyOutlineLayer( importer );
 
-    BOOST_CHECK( IsUserLayer( outlineLayer ) );
+    BOOST_CHECK( IsUserDefinedLayer( outlineLayer ) );
     BOOST_CHECK( outlineLayer != User_1 );
 }
 

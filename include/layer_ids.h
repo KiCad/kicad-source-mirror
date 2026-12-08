@@ -850,6 +850,19 @@ inline bool IsUserLayer( PCB_LAYER_ID aLayerId )
 }
 
 
+/**
+ * Test whether a layer is one of the numbered user layers, User.1 to User.45.
+ *
+ * @param aLayerId = Layer to test
+ * @return true if aLayer is a numbered user layer. Unlike IsUserLayer() this leaves out the
+ *         drawing, comment and ECO layers, which carry documentation of their own.
+ */
+inline bool IsUserDefinedLayer( PCB_LAYER_ID aLayerId )
+{
+    return aLayerId >= User_1 && aLayerId <= User_45 && !IsCopperLayer( aLayerId );
+}
+
+
 /*
  * IMPORTANT: If a layer is not a front layer that doesn't necessarily mean it's a back layer.
  *
