@@ -25,6 +25,7 @@
 #include <json_common.h>
 #include <kicommon.h>
 #include <map>
+#include <optional>
 #include <settings/json_settings.h>
 #include <lseq.h>
 #include <lset.h>
@@ -194,7 +195,8 @@ public:
 
     const std::string& GetType() const { return m_type; };
 
-    const std::map<wxString, wxString>& GetVarOverrides() const { return m_varOverrides; }
+    /// The text variable overrides, including the live variant name when the job has one
+    std::map<wxString, wxString> GetVarOverrides() const;
 
     void SetVarOverrides( const std::map<wxString, wxString>& aVarOverrides )
     {
@@ -266,6 +268,9 @@ public:
     bool GetOutputPathIsDirectory() const { return m_outputPathIsDirectory; }
 
     bool TextVarOverrideResolver( wxString* aToken ) const;
+
+    /// The variant this job exports, or nothing when the job has no variant setting
+    virtual std::optional<wxString> GetVariantName() const { return std::nullopt; }
 
 protected:
     std::string                  m_type;

@@ -87,6 +87,8 @@ public:
     bool     m_gerberBoardEdge;
 
     wxString m_variant;         ///< Variant name for variant-aware filtering
+
+    std::optional<wxString> GetVariantName() const override { return m_variant; }
 };
 
 #endif

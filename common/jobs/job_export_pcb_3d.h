@@ -147,6 +147,8 @@ public:
     wxString                  m_filename;
     wxString                  m_variant;
 
+    std::optional<wxString> GetVariantName() const override { return m_variant; }
+
     JOB_EXPORT_PCB_3D::FORMAT m_format;
 
     /// Despite the name; also used for other formats

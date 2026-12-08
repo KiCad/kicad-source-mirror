@@ -121,9 +121,6 @@ void JOB_EXPORT_PCB_PLOT::FromJson( const nlohmann::json& aJson )
     // them meant every copper layer
     if( !aJson.contains( "all_copper_layers" ) )
         m_plotAllCopperLayers = LSET( m_plotLayerSequence ).ContainsAll( LSET::AllCuMask() );
-
-    if( aJson.contains( "variant" ) )
-        m_varOverrides[wxString( "VARIANT" )] = aJson.at( "variant" ).get<wxString>();
 }
 
 

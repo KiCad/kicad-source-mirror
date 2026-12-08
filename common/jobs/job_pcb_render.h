@@ -55,6 +55,8 @@ public:
     wxString m_filename;
     wxString m_variant;
 
+    std::optional<wxString> GetVariantName() const override { return m_variant; }
+
     // Do not rename enum values as they are used for CLI args
     enum class QUALITY
     {

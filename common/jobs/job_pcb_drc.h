@@ -36,4 +36,6 @@ public:
     bool m_saveBoard;
 
     wxString m_variant;
+
+    std::optional<wxString> GetVariantName() const override { return m_variant; }
 };

@@ -193,13 +193,27 @@ void JOB::SetConfiguredOutputPath( const wxString& aPath )
 }
 
 
+std::map<wxString, wxString> JOB::GetVarOverrides() const
+{
+    std::map<wxString, wxString> overrides = m_varOverrides;
+
+    // Read live, so a job edited after loading expands to the variant it now holds
+    if( std::optional<wxString> variant = GetVariantName() )
+        overrides[wxS( "VARIANT" )] = *variant;
+
+    return overrides;
+}
+
+
 bool JOB::TextVarOverrideResolver( wxString* aToken ) const
 {
     wxCHECK( aToken, false );
 
-    if( m_varOverrides.count( *aToken ) )
+    const std::map<wxString, wxString> overrides = GetVarOverrides();
+
+    if( auto it = overrides.find( *aToken ); it != overrides.end() )
     {
-        *aToken = m_varOverrides.at( *aToken );
+        *aToken = it->second;
         return true;
     }
 

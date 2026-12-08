@@ -36,6 +36,11 @@ public:
     void FromJson( const nlohmann::json& aJson ) override;
     bool SupportsDataSet( DATA_SET aDataSet ) const override;
 
+    std::optional<wxString> GetVariantName() const override
+    {
+        return m_variantNames.empty() ? std::nullopt : std::optional<wxString>( m_variantNames.front() );
+    }
+
     enum class IPC2581_VERSION
     {
         B,

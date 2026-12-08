@@ -63,6 +63,8 @@ public:
     wxString m_drawingSheet;
     wxString m_variant;
 
+    std::optional<wxString> GetVariantName() const override { return m_variant; }
+
     /**
      * Common Options
      */
