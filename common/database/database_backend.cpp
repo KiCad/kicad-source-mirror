@@ -154,17 +154,17 @@ public:
 
                     auto emit = [&]( std::vector<DB_VALUE>&& aRow )
                     {
-                        bool ok = aContext.Emit( std::move( aRow ) );
+                        bool accepted = aContext.Emit( std::move( aRow ) );
 
                         // A server that sends rows slowly would otherwise look stuck before a batch fills
-                        if( ok && std::chrono::steady_clock::now() >= flushBy )
+                        if( accepted && std::chrono::steady_clock::now() >= flushBy )
                         {
-                            ok = aContext.Flush();
+                            accepted = aContext.Flush();
                             flushBy = std::chrono::steady_clock::now() + bound / 2;
                         }
 
                         // Throwing ends the driver's row loop once the caller gave up
-                        if( !ok )
+                        if( !accepted )
                             throw std::runtime_error( "the rows were not accepted" );
                     };
 
