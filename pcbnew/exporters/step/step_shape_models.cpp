@@ -20,6 +20,7 @@
 #include "step_shape_models.h"
 
 #include <base_units.h>
+#include <geometry/shape_poly_set.h>
 #include <occ_failure_message.h>
 
 #include <fstream>
@@ -39,6 +40,8 @@
 #include <STEPCAFControl_Writer.hxx>
 #include <Standard_Version.hxx>
 #include <TDocStd_Document.hxx>
+#include <TopoDS.hxx>
+#include <TopoDS_Wire.hxx>
 #include <XCAFApp_Application.hxx>
 #include <XCAFDoc_ColorTool.hxx>
 #include <XCAFDoc_DocumentTool.hxx>
@@ -150,31 +153,61 @@ static bool writeShapeToStepModel( const TopoDS_Shape& aShape, const KIGFX::COLO
 }
 
 
-bool BuildExtrudedStepModel( const std::vector<VECTOR2I>& aOutline, int aBottomZ, int aTopZ,
-                             const KIGFX::COLOR4D& aColor, std::vector<char>& aStepData, wxString* aError )
+static bool wireFromChain( const SHAPE_LINE_CHAIN& aChain, int aZ, TopoDS_Wire& aWire )
 {
-    if( aOutline.size() < 3 || aTopZ <= aBottomZ )
+    if( aChain.PointCount() < 3 )
+        return false;
+
+    BRepBuilderAPI_MakePolygon polygon;
+
+    for( int ii = 0; ii < aChain.PointCount(); ii++ )
+    {
+        const VECTOR2I& point = aChain.CPoint( ii );
+
+        // The y axis points the other way in a model than it does on the board
+        polygon.Add( gp_Pnt( pcbIUScale.IUTomm( point.x ), pcbIUScale.IUTomm( -point.y ), pcbIUScale.IUTomm( aZ ) ) );
+    }
+
+    polygon.Close();
+
+    if( !polygon.IsDone() )
+        return false;
+
+    aWire = polygon.Wire();
+
+    return true;
+}
+
+
+bool BuildExtrudedStepModel( const SHAPE_POLY_SET& aOutline, int aBottomZ, int aTopZ, const KIGFX::COLOR4D& aColor,
+                             std::vector<char>& aStepData, wxString* aError )
+{
+    if( aOutline.OutlineCount() != 1 || aTopZ <= aBottomZ )
         return false;
 
     TopoDS_Shape shape;
 
     try
     {
-        BRepBuilderAPI_MakePolygon polygon;
+        TopoDS_Wire outer;
 
-        for( const VECTOR2I& point : aOutline )
-        {
-            // The y axis points the other way in a model than it does on the board
-            polygon.Add( gp_Pnt( pcbIUScale.IUTomm( point.x ), pcbIUScale.IUTomm( -point.y ),
-                                 pcbIUScale.IUTomm( aBottomZ ) ) );
-        }
-
-        polygon.Close();
-
-        if( !polygon.IsDone() )
+        if( !wireFromChain( aOutline.COutline( 0 ), aBottomZ, outer ) )
             return false;
 
-        BRepBuilderAPI_MakeFace face( polygon.Wire() );
+        BRepBuilderAPI_MakeFace face( outer );
+
+        if( !face.IsDone() )
+            return false;
+
+        for( int ii = 0; ii < aOutline.HoleCount( 0 ); ii++ )
+        {
+            TopoDS_Wire hole;
+
+            if( !wireFromChain( aOutline.CHole( 0, ii ), aBottomZ, hole ) )
+                return false;
+
+            face.Add( TopoDS::Wire( hole.Reversed() ) );
+        }
 
         if( !face.IsDone() )
             return false;

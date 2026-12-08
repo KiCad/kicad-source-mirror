@@ -22,7 +22,7 @@
 #include <vector>
 
 #include <gal/color4d.h>
-#include <math/vector2d.h>
+#include <geometry/shape_poly_set.h>
 #include <wx/string.h>
 
 /**
@@ -37,7 +37,7 @@
 /**
  * Build a model of an outline pushed straight up.
  *
- * @param aOutline closed outline of the body, around the body's own origin.
+ * @param aOutline outline of the body with any holes it has, around the body's own origin.
  * @param aBottomZ where the body starts, measured from the board.
  * @param aTopZ where the body ends.
  * @param aColor surface colour of the body.
@@ -45,8 +45,8 @@
  * @param aError receives what the geometry kernel said, when it is the kernel that refused.
  * @return true when a model was built.
  */
-bool BuildExtrudedStepModel( const std::vector<VECTOR2I>& aOutline, int aBottomZ, int aTopZ,
-                             const KIGFX::COLOR4D& aColor, std::vector<char>& aStepData, wxString* aError = nullptr );
+bool BuildExtrudedStepModel( const SHAPE_POLY_SET& aOutline, int aBottomZ, int aTopZ, const KIGFX::COLOR4D& aColor,
+                             std::vector<char>& aStepData, wxString* aError = nullptr );
 
 /**
  * Build a model of a cylinder standing on its base.

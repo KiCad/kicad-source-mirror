@@ -2903,13 +2903,11 @@ bool ALTIUM_PCB::HelperCreateBody6Step( const ACOMPONENTBODY6& aElem, std::vecto
     case ALTIUM_MODEL_TYPE::EXTRUDED:
     {
         // The model is placed by the body position, so it is built around that position
-        const VECTOR2I        origin( KiROUND( aElem.modelPosition.x ), KiROUND( aElem.modelPosition.y ) );
-        std::vector<VECTOR2I> outline;
+        const VECTOR2I origin( KiROUND( aElem.modelPosition.x ), KiROUND( aElem.modelPosition.y ) );
+        SHAPE_POLY_SET outline;
 
-        outline.reserve( aElem.modelOutline.size() );
-
-        for( const VECTOR2I& point : aElem.modelOutline )
-            outline.emplace_back( point - origin );
+        outline.AddOutline( SHAPE_LINE_CHAIN( aElem.modelOutline, true ) );
+        outline.Move( -origin );
 
         ok = BuildExtrudedStepModel( outline, aElem.modelExtrudedMinZ, aElem.modelExtrudedMaxZ, color, aStepData,
                                      &error );

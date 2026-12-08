@@ -10,7 +10,3 @@ target_link_libraries( step_shape_models
         kicommon
     PRIVATE
         ${OCC_LIBRARIES} )
-
-target_include_directories( step_shape_models
-    PUBLIC
-        ${CMAKE_CURRENT_SOURCE_DIR} )
