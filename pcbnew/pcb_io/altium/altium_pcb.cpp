@@ -79,6 +79,7 @@
 
 #include <fstream>
 #include <mutex>
+#include <sstream>
 #include <wx/filename.h>
 
 #include <BRepBuilderAPI_MakeFace.hxx>
@@ -90,6 +91,7 @@
 #include <Message_PrinterOStream.hxx>
 #include <Quantity_Color.hxx>
 #include <STEPCAFControl_Writer.hxx>
+#include <Standard_Version.hxx>
 #include <TDocStd_Document.hxx>
 #include <XCAFApp_Application.hxx>
 #include <XCAFDoc_ColorTool.hxx>
@@ -2982,11 +2984,6 @@ bool ALTIUM_PCB::HelperCreateBody6Step( const ACOMPONENTBODY6& aElem, std::vecto
 
         colorTool->SetColor( solidLabel, color, XCAFDoc_ColorSurf );
 
-        tmpPath = wxFileName::CreateTempFileName( wxT( "kicad_altium_body" ) );
-
-        if( tmpPath.IsEmpty() )
-            return false;
-
         {
             // STEPCAFControl_Writer is not safe to run on several threads, and the component bodies
             // of a board are converted in parallel
@@ -3004,19 +3001,32 @@ bool ALTIUM_PCB::HelperCreateBody6Step( const ACOMPONENTBODY6& aElem, std::vecto
 
             if( writer.Transfer( doc ) )
             {
-                // OpenCASCADE cannot write STEP to a stream, so the model takes a trip through a
-                // temporary file
-                ok = writer.Write( tmpPath.utf8_str() ) == IFSelect_RetDone;
+#if OCC_VERSION_HEX >= 0x070700
+                std::ostringstream stepStream;
+
+                if( writer.WriteStream( stepStream ) == IFSelect_RetDone )
+                {
+                    const std::string step = stepStream.str();
+
+                    aStepData.assign( step.begin(), step.end() );
+                    ok = !aStepData.empty();
+                }
+#else
+                // Writing to a stream arrived in OpenCASCADE 7.7, so the model takes a trip
+                // through a temporary file here.  The writer names the file through the narrow
+                // API, which is why a temporary directory that is not ASCII fails.
+                tmpPath = wxFileName::CreateTempFileName( wxT( "kicad_altium_body" ) );
+
+                if( !tmpPath.IsEmpty() && writer.Write( tmpPath.utf8_str() ) == IFSelect_RetDone )
+                {
+                    std::ifstream stepFile( tmpPath.fn_str(), std::ios::binary );
+
+                    aStepData.assign( std::istreambuf_iterator<char>( stepFile ), std::istreambuf_iterator<char>() );
+
+                    ok = !aStepData.empty();
+                }
+#endif
             }
-        }
-
-        if( ok )
-        {
-            std::ifstream stepFile( tmpPath.fn_str(), std::ios::binary );
-
-            aStepData.assign( std::istreambuf_iterator<char>( stepFile ), std::istreambuf_iterator<char>() );
-
-            ok = !aStepData.empty();
         }
     }
     catch( const Standard_Failure& e )
