@@ -2777,7 +2777,15 @@ PCB_LAYER_ID ALTIUM_PCB::HelperGetBodyOutlineLayer()
     {
         m_board->SetEnabledLayers( m_board->GetEnabledLayers() | LSET( { m_bodyOutlineLayer } ) );
         m_board->SetVisibleLayers( m_board->GetVisibleLayers() | LSET( { m_bodyOutlineLayer } ) );
-        m_board->SetLayerName( m_bodyOutlineLayer, wxT( "3D Body Outlines" ) );
+
+        const wxString wanted = wxT( "3D Body Outlines" );
+        bool           nameInUse = false;
+
+        for( PCB_LAYER_ID layer : m_board->GetEnabledLayers() )
+            nameInUse |= layer != m_bodyOutlineLayer && m_board->GetLayerName( layer ) == wanted;
+
+        if( !nameInUse )
+            m_board->SetLayerName( m_bodyOutlineLayer, wanted );
 
         layerName = m_board->GetLayerName( m_bodyOutlineLayer );
     }
