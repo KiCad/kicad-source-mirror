@@ -1098,6 +1098,9 @@ ACOMPONENTBODY6::ACOMPONENTBODY6( ALTIUM_BINARY_PARSER& aReader )
     modelId         = ALTIUM_PROPS_UTILS::ReadString( properties, wxT( "MODELID" ), wxT( "" ) );
     modelIsEmbedded = ALTIUM_PROPS_UTILS::ReadBool( properties, wxT( "MODEL.EMBED" ), false );
 
+    modelType = static_cast<ALTIUM_MODEL_TYPE>( ALTIUM_PROPS_UTILS::ReadInt(
+            properties, wxT( "MODEL.MODELTYPE" ), static_cast<int>( ALTIUM_MODEL_TYPE::GENERIC ) ) );
+
     modelPosition.x = ALTIUM_PROPS_UTILS::ReadKicadUnit( properties, wxT( "MODEL.2D.X" ), wxT( "0mil" ) );
     modelPosition.y = -ALTIUM_PROPS_UTILS::ReadKicadUnit( properties, wxT( "MODEL.2D.Y" ), wxT( "0mil" ) );
     modelPosition.z = ALTIUM_PROPS_UTILS::ReadKicadUnit( properties, wxT( "MODEL.3D.DZ" ), wxT( "0mil" ) );
@@ -1108,8 +1111,53 @@ ACOMPONENTBODY6::ACOMPONENTBODY6( ALTIUM_BINARY_PARSER& aReader )
 
     rotation = ALTIUM_PROPS_UTILS::ReadDouble( properties, wxT( "MODEL.2D.ROTATION" ), 0. );
 
+    body_color_3d = ALTIUM_PROPS_UTILS::ReadInt( properties, wxT( "BODYCOLOR3D" ), 0 );
     body_opacity_3d = ALTIUM_PROPS_UTILS::ReadDouble( properties, wxT( "BODYOPACITY3D" ), 1. );
     body_projection = ALTIUM_PROPS_UTILS::ReadInt( properties, wxT( "BODYPROJECTION" ), 0 );
+
+    standoff_height = ALTIUM_PROPS_UTILS::ReadKicadUnit( properties, wxT( "STANDOFFHEIGHT" ), wxT( "0mil" ) );
+    overall_height = ALTIUM_PROPS_UTILS::ReadKicadUnit( properties, wxT( "OVERALLHEIGHT" ), wxT( "0mil" ) );
+
+    modelExtrudedMinZ = ALTIUM_PROPS_UTILS::ReadKicadUnit( properties, wxT( "MODEL.EXTRUDED.MINZ" ), wxT( "0mil" ) );
+    modelExtrudedMaxZ = ALTIUM_PROPS_UTILS::ReadKicadUnit( properties, wxT( "MODEL.EXTRUDED.MAXZ" ), wxT( "0mil" ) );
+
+    modelCylinderRadius =
+            ALTIUM_PROPS_UTILS::ReadKicadUnit( properties, wxT( "MODEL.CYLINDER.RADIUS" ), wxT( "0mil" ) );
+    modelCylinderHeight =
+            ALTIUM_PROPS_UTILS::ReadKicadUnit( properties, wxT( "MODEL.CYLINDER.HEIGHT" ), wxT( "0mil" ) );
+
+    modelSphereRadius = ALTIUM_PROPS_UTILS::ReadKicadUnit( properties, wxT( "MODEL.SPHERE.RADIUS" ), wxT( "0mil" ) );
+
+    // The properties are followed by a point count and that many coordinate pairs, holding the
+    // outline of an extruded body or the bounding box of any other kind.  Every record we have
+    // seen ends with that block, so a size that does not fill the record exactly means we are
+    // looking at something else and the outline is left empty.
+    const uint32_t outlineSize = aReader.Read<uint32_t>();
+
+    if( outlineSize * 2 * sizeof( double ) == aReader.GetRemainingSubrecordBytes() )
+    {
+        bool clamped = false;
+        bool anyClamped = false;
+
+        modelOutline.reserve( outlineSize );
+
+        for( uint32_t i = 0; i < outlineSize; i++ )
+        {
+            int32_t x = ALTIUM_PROPS_UTILS::ConvertToKicadUnit( aReader.Read<double>(), &clamped );
+            anyClamped |= clamped;
+
+            // The y axis points the other way in Altium
+            int32_t y = ALTIUM_PROPS_UTILS::ConvertToKicadUnit( -aReader.Read<double>(), &clamped );
+            anyClamped |= clamped;
+
+            modelOutline.emplace_back( x, y );
+        }
+
+        // A clamped coordinate names the edge of the int range instead of a place on the board,
+        // and an outline missing a point is a different shape, so the whole outline goes
+        if( anyClamped )
+            modelOutline.clear();
+    }
 
     aReader.SkipSubrecord();
 

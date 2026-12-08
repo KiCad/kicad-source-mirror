@@ -73,6 +73,29 @@
 #include <wx/zstream.h>
 #include <progress_reporter.h>
 #include <magic_enum.hpp>
+#include <mmh3_hash.h>
+#include <pcb_3d_body.h>
+
+#include <fstream>
+#include <mutex>
+#include <wx/filename.h>
+
+#include <BRepBuilderAPI_MakeFace.hxx>
+#include <BRepBuilderAPI_MakePolygon.hxx>
+#include <BRepPrimAPI_MakeCylinder.hxx>
+#include <BRepPrimAPI_MakePrism.hxx>
+#include <BRepPrimAPI_MakeSphere.hxx>
+#include <Message.hxx>
+#include <Message_PrinterOStream.hxx>
+#include <Quantity_Color.hxx>
+#include <STEPCAFControl_Writer.hxx>
+#include <TDocStd_Document.hxx>
+#include <XCAFApp_Application.hxx>
+#include <XCAFDoc_ColorTool.hxx>
+#include <XCAFDoc_DocumentTool.hxx>
+#include <XCAFDoc_ShapeTool.hxx>
+#include <gp_Pnt.hxx>
+#include <gp_Vec.hxx>
 #include <thread_pool.h>
 
 #include <limits>
@@ -2680,6 +2703,134 @@ double normalizeAngleDegrees( double Angle, double aMin, double aMax )
         Angle -= 360.0;
 
     return Angle;
+}
+
+
+bool ALTIUM_PCB::HelperCreateBody6Step( const ACOMPONENTBODY6& aElem, std::vector<char>& aStepData )
+{
+    TopoDS_Shape shape;
+
+    switch( aElem.modelType )
+    {
+    case ALTIUM_MODEL_TYPE::EXTRUDED:
+    {
+        if( aElem.modelOutline.size() < 3 || aElem.modelExtrudedMaxZ <= aElem.modelExtrudedMinZ )
+            return false;
+
+        BRepBuilderAPI_MakePolygon polygon;
+
+        for( const VECTOR2I& point : aElem.modelOutline )
+        {
+            // The model is placed by the body position, so it is built around that position.  The
+            // y axis points the other way in a model than it does on the board.
+            polygon.Add( gp_Pnt( pcbIUScale.IUTomm( point.x - KiROUND( aElem.modelPosition.x ) ),
+                                 pcbIUScale.IUTomm( -( point.y - KiROUND( aElem.modelPosition.y ) ) ),
+                                 pcbIUScale.IUTomm( aElem.modelExtrudedMinZ ) ) );
+        }
+
+        polygon.Close();
+
+        if( !polygon.IsDone() )
+            return false;
+
+        BRepBuilderAPI_MakeFace face( polygon.Wire() );
+
+        if( !face.IsDone() )
+            return false;
+
+        const double height = pcbIUScale.IUTomm( aElem.modelExtrudedMaxZ - aElem.modelExtrudedMinZ );
+
+        BRepPrimAPI_MakePrism prism( face, gp_Vec( 0, 0, height ) );
+
+        if( !prism.IsDone() )
+            return false;
+
+        shape = prism;
+        break;
+    }
+
+    case ALTIUM_MODEL_TYPE::CYLINDER:
+        if( aElem.modelCylinderRadius <= 0 || aElem.modelCylinderHeight <= 0 )
+            return false;
+
+        shape = BRepPrimAPI_MakeCylinder( pcbIUScale.IUTomm( aElem.modelCylinderRadius ),
+                                          pcbIUScale.IUTomm( aElem.modelCylinderHeight ) );
+        break;
+
+    case ALTIUM_MODEL_TYPE::SPHERE:
+        if( aElem.modelSphereRadius <= 0 )
+            return false;
+
+        shape = BRepPrimAPI_MakeSphere( pcbIUScale.IUTomm( aElem.modelSphereRadius ) );
+        break;
+
+    default: return false;
+    }
+
+    Handle( XCAFApp_Application ) app = XCAFApp_Application::GetApplication();
+    Handle( TDocStd_Document ) doc;
+
+    app->NewDocument( "XCAFDoc", doc );
+
+    if( doc.IsNull() )
+        return false;
+
+    Handle( XCAFDoc_ShapeTool ) shapeTool = XCAFDoc_DocumentTool::ShapeTool( doc->Main() );
+    Handle( XCAFDoc_ColorTool ) colorTool = XCAFDoc_DocumentTool::ColorTool( doc->Main() );
+
+    if( shapeTool.IsNull() || colorTool.IsNull() )
+        return false;
+
+    TDF_Label solidLabel = shapeTool->AddShape( shape );
+
+    // Altium keeps the colour the Delphi way round, with red in the low byte
+    Quantity_Color color( ( aElem.body_color_3d & 0xFF ) / 255.0, ( ( aElem.body_color_3d >> 8 ) & 0xFF ) / 255.0,
+                          ( ( aElem.body_color_3d >> 16 ) & 0xFF ) / 255.0, Quantity_TOC_RGB );
+
+    colorTool->SetColor( solidLabel, color, XCAFDoc_ColorSurf );
+
+    const wxString tmpPath = wxFileName::CreateTempFileName( wxT( "kicad_altium_body" ) );
+
+    if( tmpPath.IsEmpty() )
+        return false;
+
+    bool ok = false;
+
+    {
+        // STEPCAFControl_Writer is not safe to run on several threads, and the component bodies
+        // of a board are converted in parallel
+        static std::mutex stepWriterMutex;
+
+        std::lock_guard<std::mutex> lock( stepWriterMutex );
+
+        // OpenCASCADE reports through a messenger of its own, which has no business writing to
+        // the console of the application embedding it
+        Message::DefaultMessenger()->RemovePrinters( STANDARD_TYPE( Message_PrinterOStream ) );
+
+        STEPCAFControl_Writer writer;
+
+        writer.SetColorMode( true );
+
+        if( writer.Transfer( doc ) )
+        {
+            // OpenCASCADE cannot write STEP to a stream, so the model takes a trip through a
+            // temporary file
+            ok = writer.Write( tmpPath.utf8_str() ) == IFSelect_RetDone;
+        }
+    }
+
+    if( ok )
+    {
+        std::ifstream stepFile( tmpPath.fn_str(), std::ios::binary );
+
+        aStepData.assign( std::istreambuf_iterator<char>( stepFile ), std::istreambuf_iterator<char>() );
+
+        ok = !aStepData.empty();
+    }
+
+    wxRemoveFile( tmpPath );
+
+    return ok;
 }
 
 

@@ -387,6 +387,14 @@ private:
     HelperEmbedModel( FOOTPRINT* aFootprint, const wxString& aModelName,
                       const std::vector<char>& aCompressedData, bool& aIsNew );
 
+    /**
+     * Build a STEP model of the shape a component body carries.
+     *
+     * @param aStepData receives the STEP file contents.
+     * @return true on success.
+     */
+    bool HelperCreateBody6Step( const ACOMPONENTBODY6& aElem, std::vector<char>& aStepData );
+
     void remapUnsureLayers( std::vector<ABOARD6_LAYER_STACKUP>& aStackup );
 
     BOARD*                               m_board;
