@@ -91,6 +91,10 @@ std::vector<std::unique_ptr<ZONE>> MergeZonesWithSameOutline( std::vector<std::u
             // We could also check clearances and so on
             if( a.GetNetCode() != b.GetNetCode() )
                 return false;
+
+            // A merged zone has one fill state
+            if( a.IsFilled() != b.IsFilled() )
+                return false;
         }
 
         const SHAPE_POLY_SET* polySetA = a.Outline();
@@ -126,6 +130,8 @@ std::vector<std::unique_ptr<ZONE>> MergeZonesWithSameOutline( std::vector<std::u
             continue;
 
         ZONE&                                            primary = *aZones[i];
+        const bool                                       primaryFilled = primary.IsFilled();
+        const bool                                       primaryNeedsRefill = primary.NeedRefill();
         LSET                                             layers = primary.GetLayerSet();
         std::unordered_map<PCB_LAYER_ID, SHAPE_POLY_SET> mergedFills;
 
@@ -165,8 +171,11 @@ std::vector<std::unique_ptr<ZONE>> MergeZonesWithSameOutline( std::vector<std::u
             for( const auto& [layer, fill] : mergedFills )
                 primary.SetFilledPolysList( layer, fill );
 
-            primary.SetNeedRefill( false );
-            primary.SetIsFilled( true );
+            // Keep an unfilled plane marked for refill
+            const bool keepState = !primary.GetIsRuleArea();
+
+            primary.SetNeedRefill( keepState ? primaryNeedsRefill : false );
+            primary.SetIsFilled( keepState ? primaryFilled : true );
         }
 
         // Keep this zone - it's a primary (may or may not have had other zones merged into it)

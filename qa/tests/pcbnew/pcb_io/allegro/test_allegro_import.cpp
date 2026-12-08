@@ -516,10 +516,9 @@ BOOST_AUTO_TEST_CASE( PlaneCopperIsAZone )
         {
             planeZones++;
 
-            // The board's rules set the clearance, and thin fill is not dropped
+            // The board's rules set the clearance
             BOOST_CHECK( zone->GetLocalClearance().has_value() );
             BOOST_CHECK_EQUAL( zone->GetLocalClearance().value_or( -1 ), 0 );
-            BOOST_CHECK_EQUAL( zone->GetMinThickness(), 0 );
         }
     }
 

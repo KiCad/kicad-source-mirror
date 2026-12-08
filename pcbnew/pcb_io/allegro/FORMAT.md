@@ -569,6 +569,16 @@ Multiple classes can share the same list. The subclass byte indexes
 into this list for low-valued subclass codes. Each entry provides a
 layer name string.
 
+Each entry also carries a property word. In the ETCH list, bit 0x100 marks
+a plane layer and bit 0x800 marks negative artwork. Signal layers have
+neither and are seen as 0x8000, 0x8003 and 0x8600.
+
+A negative plane (seen as 0x900 and 0x903) stores only the outline of its
+shapes, and the antipads and thermals are applied when the film is plotted.
+A positive plane (seen as 0x100, 0x103 and 0x700) stores its shapes with the
+clearances already cut out. This matches the layer polarity in the ODB++ and
+`.alg` exports of the boards that have one.
+
 The map is indexed by class number and has 28 entries, covering
 class 0x00 up to class 0x1b. This appears to be a constant value.
 

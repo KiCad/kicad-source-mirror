@@ -60,6 +60,7 @@
 #include <widgets/report_severity.h>
 #include <zone.h>
 #include <zone_utils.h>
+#include <zones.h>
 
 
 using namespace ALLEGRO;
@@ -517,8 +518,11 @@ static PCB_LAYER_ID nthCopperLayerId( int aIndex, int aTotal )
 }
 
 
-/// Layer list property bit of a negative plane layer
+/// Layer list property bit of a plane layer, whose artwork can be positive or negative
 static constexpr uint32_t LAYER_PROP_PLANE = 0x100;
+
+/// Layer list property bit of a layer with negative artwork
+static constexpr uint32_t LAYER_PROP_NEGATIVE = 0x800;
 
 /**
  * Class to handle the mapping for Allegro CLASS/SUBCLASS idiom to KiCad layers.
@@ -900,7 +904,14 @@ public:
             if( etchIt != m_ClassCustomLayerLists.end() && cLayerList == etchIt->second
                 && IsEtchSubclass( aLayerInfo.m_Subclass ) )
             {
-                const PCB_LAYER_ID cuLayer = getNthCopperLayer( aLayerInfo.m_Subclass, cLayerList->size() );
+                PCB_LAYER_ID cuLayer = getNthCopperLayer( aLayerInfo.m_Subclass, cLayerList->size() );
+
+                // Follow the copper layer if the user mapped it elsewhere
+                const auto mappedIt = m_customLayerToKiMap.find( { LAYER_INFO::CLASS::ETCH, aLayerInfo.m_Subclass } );
+
+                if( mappedIt != m_customLayerToKiMap.end() )
+                    cuLayer = mappedIt->second;
+
                 // Remember this mapping
                 m_customLayerToKiMap[aLayerInfo] = cuLayer;
                 return cuLayer;
@@ -943,23 +954,21 @@ public:
     }
 
     /**
-     * Plane layers are drawn as negatives, so a line on one is a void and not copper. This is a property of the
-     * source layer, as several source layers can share one KiCad layer.
+     * A line on a plane layer is a void and not copper. This is a property of the source layer, as several
+     * source layers can share one KiCad layer.
      */
     bool IsPlaneLayer( const LAYER_INFO& aLayerInfo ) const
     {
-        const auto etchIt = m_ClassCustomLayerLists.find( LAYER_INFO::CLASS::ETCH );
-        const auto classIt = m_ClassCustomLayerLists.find( aLayerInfo.m_Class );
+        return ( etchLayerProperties( aLayerInfo ) & LAYER_PROP_PLANE ) != 0;
+    }
 
-        // Other classes can draw on the copper layers through the same list
-        if( etchIt == m_ClassCustomLayerLists.end() || classIt == m_ClassCustomLayerLists.end()
-            || classIt->second != etchIt->second || !etchIt->second
-            || aLayerInfo.m_Subclass >= etchIt->second->size() )
-        {
-            return false;
-        }
-
-        return ( etchIt->second->at( aLayerInfo.m_Subclass ).m_Properties & LAYER_PROP_PLANE ) != 0;
+    /**
+     * Return whether this is a plane with negative artwork. Its shapes are stored without antipads or thermals,
+     * while the shapes of a positive plane have them cut out already.
+     */
+    bool IsNegativePlaneLayer( const LAYER_INFO& aLayerInfo ) const
+    {
+        return IsPlaneLayer( aLayerInfo ) && ( etchLayerProperties( aLayerInfo ) & LAYER_PROP_NEGATIVE ) != 0;
     }
 
     /**
@@ -1093,6 +1102,25 @@ public:
     }
 
 private:
+    /**
+     * Return the property word of the ETCH list entry a layer draws on, or 0 when it is not on that list.
+     */
+    uint32_t etchLayerProperties( const LAYER_INFO& aLayerInfo ) const
+    {
+        const auto etchIt = m_ClassCustomLayerLists.find( LAYER_INFO::CLASS::ETCH );
+        const auto classIt = m_ClassCustomLayerLists.find( aLayerInfo.m_Class );
+
+        // Other classes can draw on the copper layers through the same list
+        if( etchIt == m_ClassCustomLayerLists.end() || classIt == m_ClassCustomLayerLists.end()
+            || classIt->second != etchIt->second || !etchIt->second
+            || aLayerInfo.m_Subclass >= etchIt->second->size() )
+        {
+            return 0;
+        }
+
+        return etchIt->second->at( aLayerInfo.m_Subclass ).m_Properties;
+    }
+
     static PCB_LAYER_ID getNthCopperLayer( int aNum, int aTotal )
     {
         return nthCopperLayerId( aNum, aTotal );
@@ -2707,6 +2735,18 @@ std::vector<std::unique_ptr<PCB_SHAPE>> BOARD_BUILDER::buildShapes( const BLK_0x
 }
 
 
+bool BOARD_BUILDER::addAntiEtchVoid( const LAYER_INFO& aLayerInfo, const PCB_SHAPE& aShape )
+{
+    const PCB_LAYER_ID layer = aShape.GetLayer();
+
+    if( aLayerInfo.m_Class != LAYER_INFO::CLASS::ANTI_ETCH || !IsCopperLayer( layer ) )
+        return false;
+
+    aShape.TransformShapeToPolygon( m_planeVoids[layer], layer, 0, ARC_HIGH_DEF, ERROR_INSIDE );
+    return true;
+}
+
+
 std::unique_ptr<PCB_SHAPE> BOARD_BUILDER::buildRect( const BLK_0x24_RECT& aRect, BOARD_ITEM_CONTAINER& aParent )
 {
     std::unique_ptr<PCB_SHAPE> shape = std::make_unique<PCB_SHAPE>( &aParent );
@@ -2726,6 +2766,9 @@ std::unique_ptr<PCB_SHAPE> BOARD_BUILDER::buildRect( const BLK_0x24_RECT& aRect,
     shape->Rotate( cornerA, angle );
 
     shape->SetWidth( shapeWidth( 0, layer ) );
+
+    if( addAntiEtchVoid( aRect.m_Layer, *shape ) )
+        return nullptr;
 
     return shape;
 }
@@ -2754,6 +2797,9 @@ std::unique_ptr<PCB_SHAPE> BOARD_BUILDER::buildRect( const BLK_0x0E_RECT& aRect,
     shape->SetFilled( isFilled );
 
     shape->SetWidth( isFilled ? 0 : shapeWidth( 0, layer ) );
+
+    if( addAntiEtchVoid( aRect.m_Layer, *shape ) )
+        return nullptr;
 
     return shape;
 }
@@ -2911,7 +2957,8 @@ std::vector<std::unique_ptr<PCB_SHAPE>> BOARD_BUILDER::buildShape( const BLK_0x2
     shape->SetPolyShape( polySet );
     shape->SetFilled( isFilled );
 
-    shapes.push_back( std::move( shape ) );
+    if( !addAntiEtchVoid( aShape.m_Layer, *shape ) )
+        shapes.push_back( std::move( shape ) );
 
     return shapes;
 }
@@ -4299,8 +4346,13 @@ void BOARD_BUILDER::createBoardShapes()
                 continue;
 
             std::unique_ptr<PCB_SHAPE> rectShape = buildRect( rectData, m_board );
-            stampIds( *rectShape, rectData.m_Key );
-            newItems.push_back( std::move( rectShape ) );
+
+            if( rectShape )
+            {
+                stampIds( *rectShape, rectData.m_Key );
+                newItems.push_back( std::move( rectShape ) );
+            }
+
             break;
         }
         case 0x28:
@@ -4347,8 +4399,13 @@ void BOARD_BUILDER::createBoardShapes()
                 continue;
 
             std::unique_ptr<PCB_SHAPE> rectShape = buildRect( rectData, m_board );
-            stampIds( *rectShape, rectData.m_Key );
-            newItems.push_back( std::move( rectShape ) );
+
+            if( rectShape )
+            {
+                stampIds( *rectShape, rectData.m_Key );
+                newItems.push_back( std::move( rectShape ) );
+            }
+
             break;
         }
         case 0x24:
@@ -4359,8 +4416,13 @@ void BOARD_BUILDER::createBoardShapes()
                 continue;
 
             std::unique_ptr<PCB_SHAPE> rectShape = buildRect( rectData, m_board );
-            stampIds( *rectShape, rectData.m_Key );
-            newItems.push_back( std::move( rectShape ) );
+
+            if( rectShape )
+            {
+                stampIds( *rectShape, rectData.m_Key );
+                newItems.push_back( std::move( rectShape ) );
+            }
+
             break;
         }
         case 0x28:
@@ -4683,6 +4745,14 @@ SHAPE_POLY_SET ALLEGRO::BOARD_BUILDER::tryBuildZoneShape( const BLOCK_BASE& aBlo
 }
 
 
+// Negative planes store no antipads or thermals, so they are refilled. The zone dialog rejects zero width
+static void markNegativePlane( ZONE& aZone )
+{
+    aZone.SetMinThickness( pcbIUScale.mmToIU( ZONE_THICKNESS_MIN_VALUE_MM ) );
+    aZone.SetNeedRefill( true );
+}
+
+
 std::unique_ptr<ZONE> BOARD_BUILDER::buildZone( const BLOCK_BASE&                     aBoundaryBlock,
                                                 const std::vector<const BLOCK_BASE*>& aRelatedBlocks,
                                                 ZONE_FILL_HANDLER& aZoneFillHandler, BOARD_ITEM_CONTAINER& aParent )
@@ -4778,6 +4848,7 @@ std::unique_ptr<ZONE> BOARD_BUILDER::buildZone( const BLOCK_BASE&               
     SHAPE_POLY_SET combinedFill;
     int            linkedFillNet = NETINFO_LIST::UNCONNECTED;
     bool           conflictingFillNets = false;
+    bool           isNegativePlane = false;
 
     for( const BLOCK_BASE* block : aRelatedBlocks )
     {
@@ -4822,9 +4893,17 @@ std::unique_ptr<ZONE> BOARD_BUILDER::buildZone( const BLOCK_BASE&               
                 }
             }
 
+            m_usedZoneFillShapes.emplace( block->GetKey() );
+
+            // Negative planes are refilled, see markNegativePlane
+            if( m_layerMapper->IsNegativePlaneLayer( shapeData.m_Layer ) )
+            {
+                isNegativePlane = true;
+                break;
+            }
+
             SHAPE_POLY_SET fillPolySet = shapeToPolySet( shapeData, xform );
             combinedFill.Append( fillPolySet );
-            m_usedZoneFillShapes.emplace( block->GetKey() );
             break;
         }
         default: break;
@@ -4842,8 +4921,11 @@ std::unique_ptr<ZONE> BOARD_BUILDER::buildZone( const BLOCK_BASE&               
     for( const SHAPE_LINE_CHAIN& chain : zoneShape.CPolygon( 0 ) )
         zone->AddPolygon( chain );
 
-    // Add zone fills
-    if( isCopperZone && !combinedFill.IsEmpty() )
+    if( isCopperZone && isNegativePlane )
+    {
+        markNegativePlane( *zone );
+    }
+    else if( isCopperZone && !combinedFill.IsEmpty() )
     {
         // We don't do this here, though it feels like we should. We collect the
         // information for batch processing later on (which is conceptually
@@ -5148,13 +5230,20 @@ void BOARD_BUILDER::createZones()
         if( zone->GetIsRuleArea() || zone->GetNetCode() != fill.netCode || !zone->IsOnLayer( fill.layer ) )
             continue;
 
+        m_usedZoneFillShapes.insert( fillKey );
+
+        if( m_layerMapper->IsNegativePlaneLayer( fill.shape->m_Layer ) )
+        {
+            markNegativePlane( *zone );
+            continue;
+        }
+
         SHAPE_POLY_SET fillPolys = shapeToPolySet( *fill.shape );
         fillPolys.Simplify();
 
         zoneFillHandler.AppendPolygonForZone( *zone, std::move( fillPolys ), fill.layer );
         zone->SetIsFilled( true );
         zone->SetNeedRefill( false );
-        m_usedZoneFillShapes.insert( fillKey );
     }
 
     // Deal with all the collected zone fill polygons now, all at once
@@ -5189,7 +5278,7 @@ void BOARD_BUILDER::createZones()
 }
 
 
-void BOARD_BUILDER::createPlaneVoidAreas()
+void BOARD_BUILDER::createPlaneVoidAreas( BOARD_ITEM_CONTAINER& aParent )
 {
     for( auto& [layer, voids] : m_planeVoids )
     {
@@ -5201,7 +5290,7 @@ void BOARD_BUILDER::createPlaneVoidAreas()
         // A zone saves only its first polygon, so every separate void gets an area of its own
         for( const SHAPE_POLY_SET::POLYGON& polygon : voids.CPolygons() )
         {
-            std::unique_ptr<ZONE> area = std::make_unique<ZONE>( &m_board );
+            std::unique_ptr<ZONE> area = std::make_unique<ZONE>( &aParent );
 
             area->SetIsRuleArea( true );
             area->SetLayerSet( LSET( { layer } ) );
@@ -5214,7 +5303,7 @@ void BOARD_BUILDER::createPlaneVoidAreas()
             area->SetHatchStyle( ZONE_BORDER_DISPLAY_STYLE::NO_HATCH );
             *area->Outline() = SHAPE_POLY_SET( polygon );
 
-            m_board.Add( area.release() );
+            aParent.Add( area.release() );
         }
     }
 
@@ -5389,8 +5478,6 @@ void BOARD_BUILDER::applyZoneFills()
             }
             else if( m_layerMapper->IsPlaneLayer( fill.shape->m_Layer ) )
             {
-                // A negative plane has no clearance around other nets in its shape, so the copper has
-                // to be a zone that KiCad fills
                 std::unique_ptr<ZONE> zone = std::make_unique<ZONE>( &m_board );
 
                 zone->SetLayer( fill.layer );
@@ -5398,9 +5485,21 @@ void BOARD_BUILDER::applyZoneFills()
                 zone->SetHatchStyle( ZONE_BORDER_DISPLAY_STYLE::NO_HATCH );
                 zone->SetFillMode( ZONE_FILL_MODE::POLYGONS );
                 zone->SetLocalClearance( 0 );
-                zone->SetMinThickness( 0 );
                 zone->Outline()->AddPolygon( poly );
-                zone->SetNeedRefill( true );
+
+                if( m_layerMapper->IsNegativePlaneLayer( fill.shape->m_Layer ) )
+                {
+                    markNegativePlane( *zone );
+                }
+                else
+                {
+                    // A positive plane has its clearances cut out already
+                    zone->SetMinThickness( pcbIUScale.mmToIU( ZONE_THICKNESS_MIN_VALUE_MM ) );
+                    zone->SetFilledPolysList( fill.layer, fractured );
+                    zone->SetIsFilled( true );
+                    zone->SetNeedRefill( false );
+                    zone->CalculateFilledArea();
+                }
 
                 stampIds( *zone, fillKey, idSeq );
                 m_board.Add( zone.release(), ADD_MODE::APPEND );
@@ -5638,7 +5737,7 @@ bool BOARD_BUILDER::BuildBoard()
     wxLogTrace( traceAllegroBuilder, "Converted %zu footprints", bulkAddedItems.size() );
 
     // the footprints have added their voids by now
-    createPlaneVoidAreas();
+    createPlaneVoidAreas( m_board );
 
     enablePadTeardrops();
     wxLogTrace( traceAllegroPerf, wxT( "  enablePadTeardrops: %.3f ms" ), buildTimer.msecs( true ) ); //format:allow
@@ -5892,6 +5991,8 @@ std::unique_ptr<FOOTPRINT> BOARD_BUILDER::BuildFootprint()
         m_reporter.Report( _( "The drawing file contains no footprint items" ), RPT_SEVERITY_ERROR );
         return nullptr;
     }
+
+    createPlaneVoidAreas( *fp );
 
     wxLogTrace( traceAllegroBuilder, "Footprint built with %zu pads and %zu graphical items", fp->Pads().size(),
                 fp->GraphicalItems().size() );

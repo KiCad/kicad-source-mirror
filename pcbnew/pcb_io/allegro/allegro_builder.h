@@ -224,12 +224,23 @@ private:
     std::unordered_set<uint32_t> buildPadsFromPins( FOOTPRINT& aFp );
 
     /**
+     * Keep an anti-etch area on a copper layer as a void in the planes.
+     *
+     * @return true if the shape was such an area, and so is not to be added as copper.
+     */
+    bool addAntiEtchVoid( const LAYER_INFO& aLayerInfo, const PCB_SHAPE& aShape );
+
+    /**
      * Build a rectangular shape from a 0x24 RECT block.
+     *
+     * @return nullptr if the rectangle is a void, see addAntiEtchVoid().
      */
     std::unique_ptr<PCB_SHAPE> buildRect( const BLK_0x24_RECT& aRect, BOARD_ITEM_CONTAINER& aParent );
 
     /**
      * Build a graphic polygon from a 0x0E RECT block.
+     *
+     * @return nullptr if the rectangle is a void, see addAntiEtchVoid().
      */
     std::unique_ptr<PCB_SHAPE> buildRect( const BLK_0x0E_RECT& aShape, BOARD_ITEM_CONTAINER& aParent );
 
@@ -386,7 +397,7 @@ private:
     void createBoardText();
     void createZones();
     void createTables();
-    void createPlaneVoidAreas();
+    void createPlaneVoidAreas( BOARD_ITEM_CONTAINER& aParent );
     void applyZoneFills();
     void enablePadTeardrops();
     void applyConstraintSets();
