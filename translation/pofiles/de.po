@@ -42,7 +42,7 @@ msgstr ""
 "Project-Id-Version: KiCad i18n Deutsch\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-12-06 14:58+0000\n"
+"PO-Revision-Date: 2026-12-08 17:51+0000\n"
 "Last-Translator: \"Pferd O.\" <pferdob@users.noreply.hosted.weblate.org>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/kicad/master-"
 "source/de/>\n"
@@ -37027,9 +37027,8 @@ msgid "No connected net selected."
 msgstr "Keine verbundenen Netze ausgewählt."
 
 #: eeschema/tools/sch_editor_control.cpp:1557
-#, fuzzy
 msgid "Unable to replace the net chain terminal pin."
-msgstr "Netzkette konnte nicht erstellt werden."
+msgstr "Konnte den Terminalpin der Netzkette nicht ersetzen."
 
 #: eeschema/tools/sch_editor_control.cpp:1583
 msgid "Net chain name:"
@@ -37041,9 +37040,8 @@ msgid "Unable to rename net chain '%s' to '%s'."
 msgstr "Konnte Netzkette \"%s\" nicht in \"%s\" umbenennen."
 
 #: eeschema/tools/sch_editor_control.cpp:1632
-#, fuzzy
 msgid "No potential net chain connects the selected pins."
-msgstr "Keine potenzielle Netzkette verbindet die ausgewählten Pins."
+msgstr "Keine mögliche Netzkette verbindet die ausgewählten Pins."
 
 #: eeschema/tools/sch_editor_control.cpp:1641
 #, c-format
@@ -37259,15 +37257,13 @@ msgstr ""
 #: eeschema/tools/sch_inspection_tool.cpp:1265
 #: pcbnew/tools/board_inspection_tool.cpp:2370
 #: pcbnew/tools/board_inspection_tool.cpp:2414
-#, fuzzy
 msgid "Could not compare against the selected snapshot."
-msgstr "Konnte den Remote-Zweig nicht lesen."
+msgstr "Konnte nicht mit dem ausgewählten Verlaufsstand (Snapshot) vergleichen."
 
 #: eeschema/tools/sch_inspection_tool.cpp:1220
 #: eeschema/tools/sch_inspection_tool.cpp:1241
-#, fuzzy
 msgid "Could not open this sheet for comparison."
-msgstr "Konnte die Bibliotheksdatei nicht öffnen."
+msgstr "Konnte dieses Schaltplanblatt nicht zum Vergleich öffnen."
 
 #: eeschema/tools/sch_inspection_tool.cpp:1363
 msgid "No datasheet defined."
@@ -37331,29 +37327,24 @@ msgid "Add Corner"
 msgstr "Ecke hinzufügen"
 
 #: eeschema/tools/sch_selection_tool.cpp:168
-#, fuzzy
 msgid "Replace terminal pin"
 msgstr "Terminalpin ersetzen"
 
 #: eeschema/tools/sch_selection_tool.cpp:205
 #: pcbnew/tools/pcb_selection_tool.cpp:159
-#, fuzzy
 msgid "Terminal A"
 msgstr "Terminal A"
 
 #: eeschema/tools/sch_selection_tool.cpp:206
 #: pcbnew/tools/pcb_selection_tool.cpp:160
-#, fuzzy
 msgid "Terminal B"
 msgstr "Terminal B"
 
 #: eeschema/tools/sch_selection_tool.cpp:248
-#, fuzzy
 msgid "Net Chain..."
 msgstr "Netzkette ..."
 
 #: eeschema/tools/sch_selection_tool.cpp:407
-#, fuzzy
 msgid "(No net chain actions)"
 msgstr "(Keine Netzkettenaktionen)"
 
@@ -37453,7 +37444,6 @@ msgid "Failed to update library with flattened symbol"
 msgstr "Aktualisierung der Bibliothek mit verflachtem Symbol fehlgeschlagen"
 
 #: eeschema/tools/symbol_editor_control.cpp:1092
-#, fuzzy
 msgid "Switch to Tab"
 msgstr "Zum Reiter wechseln"
 
@@ -37580,14 +37570,12 @@ msgid "Unit %d, body style %d: candidate has extra pin '%s'"
 msgstr "Einheit %d, Symbolform %d: Kandidat hat extra Pin \"%s\""
 
 #: eeschema/widgets/db_lib_preview_panel.cpp:118
-#, fuzzy
 msgid "Footprints offered by the selected row"
-msgstr "Footprint %s gefunden, dieser ist jedoch gesperrt"
+msgstr "Von der ausgewählten Zeile angebotene Footprints"
 
 #: eeschema/widgets/db_lib_preview_panel.cpp:257
-#, fuzzy
 msgid "Symbol not found; check the symbols column"
-msgstr "Symbol \"%s\" nicht in Bibliothek \"%s\" gefunden"
+msgstr "Symbol nicht gefunden; die Symbolspalte prüfen"
 
 #: eeschema/widgets/db_lib_preview_panel.cpp:308
 #: eeschema/widgets/panel_symbol_chooser.cpp:647
@@ -37595,9 +37583,8 @@ msgid "No footprint specified"
 msgstr "Kein Footprint angegeben"
 
 #: eeschema/widgets/db_lib_preview_panel.cpp:312
-#, fuzzy
 msgid "Loading footprint libraries..."
-msgstr "Lade Footprintbibliotheken (%d%%) ..."
+msgstr "Lade Footprintbibliotheken ..."
 
 #: eeschema/widgets/db_lib_preview_panel.cpp:322
 #: eeschema/widgets/panel_symbol_chooser.cpp:660
@@ -37893,9 +37880,8 @@ msgid "Graphical shapes"
 msgstr "Grafikformen"
 
 #: eeschema/widgets/panel_symbol_chooser.cpp:769
-#, fuzzy
 msgid "Compatibility Warnings:"
-msgstr "Kompatibilitätsmodus:"
+msgstr "Kompatibilitätswarnungen:"
 
 #: eeschema/widgets/sch_design_block_pane.cpp:38
 msgid "Place as sheet"
@@ -38861,7 +38847,7 @@ msgid "X2 attr"
 msgstr "X2 Attribut"
 
 #: gerbview/gerbview_jobs_handler.cpp:318
-#, fuzzy, c-format
+#, c-format
 msgid "Failed to open output file: %s"
 msgstr "Konnte Ausgabedatei nicht öffnen: %s"
 
@@ -38871,9 +38857,9 @@ msgid "Error writing output file: %s"
 msgstr "Fehler beim Schreiben der Ausgabedatei: %s"
 
 #: gerbview/gerbview_jobs_handler.cpp:338
-#, fuzzy, c-format
+#, c-format
 msgid "Output written to: %s"
-msgstr "Ausgabe: %s"
+msgstr "Ausgabe geschrieben nach: %s"
 
 #: gerbview/job_file_reader.cpp:150
 msgid "This job file uses an outdated format. Please recreate it."
@@ -39188,9 +39174,8 @@ msgid "Show as mirror image"
 msgstr "Als Spiegelbild anzeigen"
 
 #: gerbview/tools/gerbview_actions.cpp:258
-#, fuzzy
 msgid "Show Inactive Layers Normally"
-msgstr "Anzeige zu inaktiven Lagen"
+msgstr "Inaktive Lagen normal anzeigen"
 
 #: gerbview/tools/gerbview_actions.cpp:264
 msgid "Dim Inactive Layers"
@@ -39357,14 +39342,13 @@ msgid "Left double click or middle click for color change"
 msgstr "Doppelklick Links oder Mittelklick für Farbwechsel"
 
 #: include/compatibility_report.h:105
-#, fuzzy
 msgid "KiCad Compatibility Report"
-msgstr "Kompatibilitätsmodus:"
+msgstr "KiCad-Kompatibilitätsprotokoll"
 
 #: include/compatibility_report.h:106
-#, fuzzy, c-format
+#, c-format
 msgid "Target: %s"
-msgstr "Ziele"
+msgstr "Ziel: %s"
 
 #: include/compatibility_report.h:107
 msgid "Compatibility preview. This report describes planned changes."
@@ -39384,15 +39368,13 @@ msgid "No compatibility changes were reported."
 msgstr "Es wurden keine Kompatibilitätsänderungen gemeldet."
 
 #: include/compatibility_report.h:116
-#, fuzzy
 msgid "Counts cover reported items only."
-msgstr "Nur ausgewählte Elemente"
+msgstr "Anzahlen beziehen sich nur auf gemeldete Elemente."
 
 #: include/compatibility_report.h:136
 #: kicad/dialogs/dialog_downgrade_report.cpp:62
-#, fuzzy
 msgid "Approximate"
-msgstr "Näherung:"
+msgstr "Annähern"
 
 #: include/compatibility_report.h:137
 #: kicad/dialogs/dialog_downgrade_report.cpp:63
@@ -39401,28 +39383,24 @@ msgstr "Verwerfen"
 
 #: include/compatibility_report.h:138
 #: kicad/dialogs/dialog_downgrade_report.cpp:64
-#, fuzzy
 msgid "Cannot export"
-msgstr "Nicht exportieren"
+msgstr "Nicht exportierbar"
 
 #: include/compatibility_report.h:151
 msgid "keep"
 msgstr "behalten"
 
 #: include/compatibility_report.h:152
-#, fuzzy
 msgid "approximate"
-msgstr "Passend"
+msgstr "annähern"
 
 #: include/compatibility_report.h:153
-#, fuzzy
 msgid "drop"
-msgstr "Teardrops"
+msgstr "verwerfen"
 
 #: include/compatibility_report.h:154
-#, fuzzy
 msgid "block"
-msgstr "Blockieren"
+msgstr "blockieren"
 
 #: include/dialogs/panel_color_settings.h:50
 msgid "Reset all colors in this theme to the KiCad defaults"
@@ -39435,9 +39413,8 @@ msgid "An output path is required. Use --output."
 msgstr "Ausgabepfad erforderlich. Verwenden Sie --output."
 
 #: include/downgrade_copy.h:47 include/downgrade_copy.h:132
-#, fuzzy
 msgid "The output path is not accessible."
-msgstr "Ausgabedatei oder -verzeichnis"
+msgstr "Auf den Ausgabepfad kann nicht zugegriffen werden."
 
 #: include/downgrade_copy.h:57
 msgid ""
@@ -39463,9 +39440,8 @@ msgstr ""
 "unterstützte Datei."
 
 #: include/downgrade_copy.h:112
-#, fuzzy
 msgid "The library folder could not be read completely."
-msgstr "Designblockbibliothek-Verzeichnis \"%s\" konnte nicht geöffnet werden."
+msgstr "Das Bibliotheksverzeichnis konnte nicht vollständig gelesen werden."
 
 #: include/downgrade_copy.h:140
 msgid "The library output must be outside the source library folder."
@@ -39474,45 +39450,41 @@ msgstr ""
 "liegen."
 
 #: include/downgrade_copy.h:228
-#, fuzzy
 msgid "Could not create the library output folder."
-msgstr "Konnte die Bibliotheksdatei nicht öffnen."
+msgstr "Konnte das Bibliotheksausgabeverzeichnis nicht erstellen."
 
 #: include/downgrade_copy.h:261
-#, fuzzy
 msgid "Could not copy the library folder."
-msgstr "Konnte die Bibliotheksdatei nicht öffnen."
+msgstr "Konnte das Bibliotheksverzeichnis nicht kopieren."
 
 #: include/downgrade_scan.h:480
-#, fuzzy, c-format
+#, c-format
 msgid "Could not restore '%s'. The original is saved at '%s'."
 msgstr ""
-"Konnte lokalen Verlauf \"%s\" nicht wiederherstellen. Der vorige Verlauf "
-"wird unter \"%s\" gespeichert."
+"Konnte \"%s\" nicht wiederherstellen. Das Original ist unter \"%s\" "
+"gespeichert."
 
 #: include/downgrade_scan.h:488
-#, fuzzy, c-format
+#, c-format
 msgid "Could not remove incomplete output '%s'."
-msgstr "Konnte Stückliste-Ausgabe \"%s\" nicht schreiben."
+msgstr "Konnte unvollständige Ausgabe \"%s\" nicht entfernen."
 
 #: include/drc_rules_downgrade.h:146
 msgid "Design rule comments must start on a separate line."
 msgstr "Kommentare in Designregeln müssen in einer eigenen Zeile beginnen."
 
 #: include/drc_rules_downgrade.h:157
-#, fuzzy
 msgid "Design rules contain text outside a rule."
-msgstr "Designregelvorgaben"
+msgstr "Designregeln enthalten Text außerhalb einer Regel."
 
 #: include/drc_rules_downgrade.h:207
-#, fuzzy
 msgid "Unbalanced parentheses in design rules."
-msgstr "Unvollständige Klammern in \"%s\"."
+msgstr "Unvollständige Klammern in Designregeln."
 
 #: include/drc_rules_downgrade.h:484
-#, fuzzy, c-format
+#, c-format
 msgid "No design rule vocabulary is recorded for %s."
-msgstr "Es sind keine Designblockbibliotheken konfiguriert."
+msgstr "Für %s ist kein Designregel-Vokabular hinterlegt."
 
 #: include/libeval_compiler/libeval_compiler.h:419
 #: include/libeval_compiler/libeval_compiler.h:431
@@ -39699,9 +39671,8 @@ msgstr ""
 "bei Fehler), keine Ausgabe"
 
 #: kicad/cli/command_diff_base.h:108
-#, fuzzy
 msgid "--output is required for png/svg formats\n"
-msgstr "--output erforderlich für png/svg-Formate\n"
+msgstr "--output ist für png/svg-Formate erforderlich\n"
 
 #: kicad/cli/command_export_bom.cpp:38
 msgid "Generate a Bill of Materials (BOM)"
@@ -39862,9 +39833,8 @@ msgid "Disable anti-aliasing for PNG output"
 msgstr "Kantenglättung für PNG-Ausgabe deaktivieren"
 
 #: kicad/cli/command_gerber_diff.cpp:74
-#, fuzzy
 msgid "Use transparent background for PNG output (default)"
-msgstr "Transparenten Hintergrund für PNG-Ausgabe verwenden"
+msgstr "Transparenten Hintergrund für PNG-Ausgabe verwenden (Standard)"
 
 #: kicad/cli/command_gerber_diff.cpp:78
 msgid "Only set exit code (0=identical, 1=different), no output"
@@ -40035,25 +40005,23 @@ msgstr ""
 "definiert sind, frei lassen"
 
 #: kicad/cli/command_mergetool.cpp:83
-#, fuzzy
 msgid ""
 "Three-way merge driver for `git mergetool`. Detects PCB vs schematic vs "
 "library item from the output extension, opens the resolution dialog in the "
 "GUI kicad binary for any unresolved conflicts where available, and writes "
 "the merged file."
 msgstr ""
-"Dreiwege-Zusammenführungstreiber für \"git_mergetool\". Erkennt PCB vs. "
-"Schaltplan vs. Bibliothekelement anhand der Ausgabeerweiterung, öffnet wo "
-"immer möglich den Auflösungsdialog in der GUI-kicad-binär für jeden "
-"ungelösten Konflikt und schreibt die zusammengeführte Datei."
+"Dreiwege-Zusammenführungstreiber für `git mergetool`. Erkennt anhand der "
+"Ausgabeerweiterung, ob es sich um eine Leiterplatte, einen Schaltplan oder "
+"ein Bibliothekselement handelt, öffnet für ungelöste Konflikte, sofern "
+"verfügbar, den Auflösungsdialog im grafischen kicad-Programm und schreibt "
+"die zusammengeführte Datei."
 
 #: kicad/cli/command_mergetool.cpp:90
-#, fuzzy
 msgid ""
 "Common-ancestor file (.kicad_pcb, .kicad_sch, .kicad_sym, or .kicad_mod)"
 msgstr ""
-"\"Gemeinsame Vorfahren\"-Datei (.kicad_pcb, .kicad_sch, .kicad_sym "
-"oder .kicad_mod)"
+"Gemeinsame Basisdatei (.kicad_pcb, .kicad_sch, .kicad_sym oder .kicad_mod)"
 
 #: kicad/cli/command_mergetool.cpp:95
 msgid "'Ours' file"
@@ -40064,9 +40032,8 @@ msgid "'Theirs' file"
 msgstr "\"Deren\" Datei"
 
 #: kicad/cli/command_mergetool.cpp:104
-#, fuzzy
 msgid "Output path; extension picks the document type"
-msgstr "Ausgabepfad; Dateierweiterung bestimmt den Dokumenttyp"
+msgstr "Ausgabepfad; die Dateierweiterung bestimmt den Dokumenttyp"
 
 #: kicad/cli/command_mergetool.cpp:127
 #, c-format
@@ -40174,9 +40141,8 @@ msgid "Board file does not exist or is not accessible\n"
 msgstr "Platinendatei existiert nicht oder ist nicht zugänglich\n"
 
 #: kicad/cli/command_pcb_downgrade.cpp:92
-#, fuzzy
 msgid "An output file is required. Use --output.\n"
-msgstr "Es wird mindestens eine Eingabedatei benötigt\n"
+msgstr "Eine Ausgabedatei ist erforderlich. Verwenden Sie --output.\n"
 
 #: kicad/cli/command_pcb_drc.cpp:49
 msgid "Runs the Design Rules Check (DRC) on the PCB and creates a report"
@@ -40684,50 +40650,43 @@ msgid "No longer supported as of KiCad 10.0."
 msgstr "Seit KiCad 10.0 nicht mehr unterstützt."
 
 #: kicad/cli/command_pcb_export_idf.cpp:45
-#, fuzzy
 msgid "Export the PCB in IDFv3 format"
-msgstr "PCB in Gencad-Format exportieren"
+msgstr "PCB im IDFv3-Format exportieren"
 
 #: kicad/cli/command_pcb_export_idf.cpp:49
 msgid "Output units"
 msgstr "Ausgabeeinheiten"
 
 #: kicad/cli/command_pcb_export_idf.cpp:54
-#, fuzzy
 msgid "Coordinate system origin for the board"
-msgstr "Koordinatensursprung-Optionen"
+msgstr "Koordinatensystemursprung für Platine"
 
 #: kicad/cli/command_pcb_export_idf.cpp:60
-#, fuzzy
 msgid "User-specified board origin X"
-msgstr "Benutzerdefinierter Ursprungspunkt"
+msgstr "Benutzerdefinierter Platinenursprung X"
 
 #: kicad/cli/command_pcb_export_idf.cpp:66
-#, fuzzy
 msgid "User-specified board origin Y"
-msgstr "Benutzerdefinierter Ursprungspunkt"
+msgstr "Benutzerdefinierter Platinenursprung Y"
 
 #: kicad/cli/command_pcb_export_idf.cpp:70
-#, fuzzy
 msgid "Exclude components with 'Unspecified' footprint type"
-msgstr "3D-Modelle für Bauteile mit unbestimmtem Footprinttyp ausschließen"
+msgstr "Bauteile mit unbestimmtem Footprinttyp ausschließen"
 
 #: kicad/cli/command_pcb_export_idf.cpp:74
-#, fuzzy
 msgid "Exclude components with 'Do not populate' attribute"
-msgstr "3D-Modelle von Bauteilen mit Attribut \"Nicht bestücken\" ausschließen"
+msgstr "Bauteile mit Attribut \"Nicht bestücken\" ausschließen"
 
 #: kicad/cli/command_pcb_export_idf.cpp:78
-#, fuzzy
 msgid "Only use explicitly-set footprint heights to create IDFv3 shapes"
 msgstr ""
-"Verwenden Sie zum Erstellen von IDFv3-Formen ausschließlich explizit "
-"festgelegte Footprint-Höhen"
+"Nur explizit festgelegte Footprint-Höhen zum Erstellen von IDFv3-Formen "
+"verwenden"
 
 #: kicad/cli/command_pcb_export_idf.cpp:83
-#, fuzzy
 msgid "Footprint field to export as the part number to the IDF library"
-msgstr "Spezifischer Footprint für den Export innerhalb der Bibliothek"
+msgstr ""
+"Footprintfeld, das als Teilenummer in die IDF-Bibliothek exportiert wird"
 
 #: kicad/cli/command_pcb_export_pdf.cpp:36
 msgid "Generate PDF from a list of layers"
@@ -40763,9 +40722,8 @@ msgid "Cannot use more than one mode flag\n"
 msgstr "Kann nicht mehr als eine \"mode\"-Kennzeichnung nutzen\n"
 
 #: kicad/cli/command_pcb_export_png.cpp:37
-#, fuzzy
 msgid "Generate PNG outputs of a given layer list"
-msgstr "PNG-Ausgaben aus einer Liste von Lagen erstellen"
+msgstr "PNG-Ausgaben von einer Liste von Lagen erstellen"
 
 #: kicad/cli/command_pcb_export_png.cpp:54
 #: kicad/cli/command_pcb_export_svg.cpp:58
@@ -40780,12 +40738,10 @@ msgid "Resolution in dots per inch (default %d)"
 msgstr "Auflösung in DPI (Standard: %d)"
 
 #: kicad/cli/command_pcb_export_png.cpp:109
-#, fuzzy
 msgid ""
 "Use the color theme background color instead of a transparent background"
 msgstr ""
-"Verwenden Sie anstatt eines transparenten Hintergrunds die Hintergrundfarbe "
-"aus dem Farbthema"
+"Hintergrundfarbe des Farbthemas statt transparentem Hintergrund verwenden"
 
 #: kicad/cli/command_pcb_export_png.cpp:147
 #: kicad/cli/command_sch_export_plot.cpp:222
@@ -40883,14 +40839,12 @@ msgid "Force A4 paper size."
 msgstr "A4 Papiergröße erzwingen."
 
 #: kicad/cli/command_pcb_export_specctra.cpp:31
-#, fuzzy
 msgid "Export the PCB as a Specctra DSN file (.dsn)"
-msgstr "Die aktuelle Platine in eine \"Specctra DSN\" Datei exportieren"
+msgstr "PCB als Specctra DSN-Datei (.dsn) exportieren"
 
 #: kicad/cli/command_pcb_export_stackup.cpp:41
-#, fuzzy
 msgid "Export a board stackup report"
-msgstr "Bericht für Lagenaufbau exportieren"
+msgstr "Lagenaufbaubericht der Platine exportieren"
 
 #: kicad/cli/command_pcb_export_stackup.cpp:45
 msgid "Output file format; valid options: csv, json"
@@ -40976,13 +40930,12 @@ msgid "Import a non-KiCad PCB file to KiCad format"
 msgstr "Nicht-KiCad-PCB-Datei in KiCad-Format importieren"
 
 #: kicad/cli/command_pcb_import.cpp:46
-#, fuzzy
 msgid ""
 "Input format hint: auto, pads, altium, eagle, cadstar, fabmaster, pcad, "
 "solidworks, easypc, target3001 (default: auto)"
 msgstr ""
 "Hinweis zum Eingabeformat: auto, pads, altium, eagle, cadstar, fabmaster, "
-"pcad, solidworks (Standard: auto)"
+"pcad, solidworks, easypc, target3001 (Standard: auto)"
 
 #: kicad/cli/command_pcb_import.cpp:52 kicad/cli/command_sch_import.cpp:51
 msgid "Import report format: none, json, text (default: none)"
@@ -40993,13 +40946,12 @@ msgid "File path for import report (default: stdout)"
 msgstr "Dateipfad für Importbericht (Standard: stdout)"
 
 #: kicad/cli/command_pcb_import.cpp:62
-#, fuzzy
 msgid ""
 "JSON file mapping source layer names to KiCad layer names; unmapped layers "
 "use the automatic best-guess"
 msgstr ""
-"JSON-Datei, die die Namen der Quelllagen den KiCad-Lagen zuordnet; für nicht "
-"zugeordnete Lagen wird automatisch die bestmögliche Schätzung verwendet"
+"JSON-Datei, die die Quelllagennamen den KiCad-Lagennamen zuordnet; für nicht "
+"zugeordnete Lagen wird die automatische bestmögliche Schätzung verwendet"
 
 #: kicad/cli/command_pcb_import.cpp:119 kicad/cli/command_sch_import.cpp:98
 #, c-format
@@ -41170,14 +41122,12 @@ msgstr ""
 "exportieren"
 
 #: kicad/cli/command_project_downgrade.cpp:70
-#, fuzzy
 msgid "Also write the compatibility report as JSON to this file"
-msgstr "Schreiben des Protokolls in diese Datei ermöglichen"
+msgstr "Kompatibilitätsprotokoll zusätzlich als JSON in diese Datei schreiben"
 
 #: kicad/cli/command_project_downgrade.cpp:96
-#, fuzzy
 msgid "Project file does not exist or is not accessible\n"
-msgstr "Eingabedatei existiert nicht oder ist nicht zugänglich\n"
+msgstr "Projektdatei existiert nicht oder ist nicht zugänglich\n"
 
 #: kicad/cli/command_project_downgrade.cpp:123
 #: kicad/cli/command_sch_downgrade.cpp:90
@@ -41190,9 +41140,9 @@ msgstr ""
 "Die Protokolldatei muss sich von den Quellprojektdateien unterscheiden.\n"
 
 #: kicad/cli/command_project_downgrade.cpp:189
-#, fuzzy, c-format
+#, c-format
 msgid "Could not write the JSON report to '%s'\n"
-msgstr "Konnte den JSON-Bericht nicht nach \"%s\" schreiben\n"
+msgstr "Konnte JSON-Bericht nicht in \"%s\" schreiben\n"
 
 #: kicad/cli/command_project_downgrade.cpp:199
 msgid "Cannot export: the project uses features the target cannot represent.\n"
@@ -41365,13 +41315,13 @@ msgid "Import a non-KiCad schematic file to KiCad format"
 msgstr "Nicht-KiCad-Schaltplandatei in KiCad-Format importieren"
 
 #: kicad/cli/command_sch_import.cpp:44
-#, fuzzy
 msgid ""
 "Input format hint: auto, altium, eagle, cadstar, easyeda, easyedapro, "
 "ltspice, pads, diptrace, pcad, orcad, easypc, target3001 (default: auto)"
 msgstr ""
 "Hinweis zum Eingabeformat: auto, altium, eagle, cadstar, easyeda, "
-"easyedapro, ltspice, pads, diptrace, pcad, orcad (Standard: auto)"
+"easyedapro, ltspice, pads, diptrace, pcad, orcad, easypc, target3001 "
+"(Standard: auto)"
 
 #: kicad/cli/command_sch_upgrade.cpp:31
 msgid "Upgrade the schematic file's format to the latest one"
@@ -41457,23 +41407,20 @@ msgid "Archive file:"
 msgstr "Archivdatei:"
 
 #: kicad/dialogs/dialog_archive_job_settings_base.cpp:29
-#, fuzzy
 msgid ""
 "Text variables such as ${PROJECTNAME} are expanded. A relative path is "
 "resolved against the working directory."
 msgstr ""
-"Textvariablen wie z.B. ${PROJECTNAME} werden erweitert. Ein relativer Pfad "
-"wird mit Bezug auf das Arbeitsverzeichnis aufgelöst."
+"Textvariablen wie ${PROJECTNAME} werden ersetzt. Ein relativer Pfad wird mit "
+"Bezug auf das Arbeitsverzeichnis aufgelöst."
 
 #: kicad/dialogs/dialog_archive_job_settings_base.cpp:40
-#, fuzzy
 msgid "Include extra files (legacy and output files)"
-msgstr "Zusätzliche Dateien einbeziehen (Veraltete und Ausgabedateien)"
+msgstr "Zusätzliche Dateien einbeziehen (veraltete Dateien und Ausgabedateien)"
 
 #: kicad/dialogs/dialog_archive_job_settings_base.h:45
-#, fuzzy
 msgid "Archive Project Job Settings"
-msgstr "Projektauftragseinstellungen archivieren"
+msgstr "Projektarchivierungs-Auftragseinstellungen"
 
 #: kicad/dialogs/dialog_copyfiles_job_settings_base.cpp:33
 msgid "Destination:"
@@ -41528,19 +41475,17 @@ msgid "Deselect All"
 msgstr "Alles abwählen"
 
 #: kicad/dialogs/dialog_downgrade_report.cpp:39
-#, fuzzy
 msgid "Feature"
-msgstr "Gesten"
+msgstr "Funktion"
 
 #: kicad/dialogs/dialog_downgrade_report.cpp:40
-#, fuzzy
 msgid "Detail"
-msgstr "Details"
+msgstr "Detail"
 
 #: kicad/dialogs/dialog_downgrade_report.cpp:68
-#, fuzzy, c-format
+#, c-format
 msgid "This project uses features %s cannot represent."
-msgstr "In diesem Projekt gibt es keine Daten, die gerettet werden können."
+msgstr "Dieses Projekt verwendet Funktionen, die %s nicht darstellen kann."
 
 #: kicad/dialogs/dialog_downgrade_report.cpp:75
 #, c-format
@@ -41549,39 +41494,33 @@ msgstr "Der Export nach %s ändert einige Funktionen:"
 
 #: kicad/dialogs/dialog_downgrade_report.cpp:86
 #: kicad/dialogs/dialog_downgrade_report.cpp:103
-#, fuzzy
 msgid "Save Compatibility Report"
-msgstr "Kompatibilitätsmodus:"
+msgstr "Kompatibilitätsbericht speichern"
 
 #: kicad/dialogs/dialog_downgrade_report.cpp:102
-#, fuzzy, c-format
+#, c-format
 msgid "The file '%s' already exists. Overwrite it?"
-msgstr ""
-"Die Ausgabedatei \"%s\" existiert bereits. Möchten Sie diese überschreiben?"
+msgstr "Die Datei \"%s\" existiert bereits. Überschreiben?"
 
 #: kicad/dialogs/dialog_downgrade_report_base.cpp:19
-#, fuzzy
 msgid "Exporting will change some features:"
-msgstr "Exportiere Lage %s, Netz %s"
+msgstr "Der Export ändert einige Funktionen:"
 
 #: kicad/dialogs/dialog_downgrade_report_base.cpp:28
 msgid "Your current project is not modified."
 msgstr "Das aktuelle Projekt wird nicht geändert."
 
 #: kicad/dialogs/dialog_downgrade_report_base.cpp:35
-#, fuzzy
 msgid "Save Report..."
-msgstr "Ansicht speichern ..."
+msgstr "Bericht speichern ..."
 
 #: kicad/dialogs/dialog_downgrade_report_base.cpp:36
-#, fuzzy
 msgid "Save the compatibility report as a text file."
-msgstr "Ursprungskoordinaten in der Datei speichern"
+msgstr "Kompatibilitätsbericht als Textdatei speichern."
 
 #: kicad/dialogs/dialog_downgrade_report_base.h:52
-#, fuzzy
 msgid "Compatibility Report"
-msgstr "Kompatibilitätsmodus:"
+msgstr "Kompatibilitätsbericht"
 
 #: kicad/dialogs/dialog_edit_cfg.cpp:160
 msgid "Edit Advanced Configuration"
@@ -41604,9 +41543,8 @@ msgid "<value set at runtime>"
 msgstr "<Wert zur Laufzeit gesetzt>"
 
 #: kicad/dialogs/dialog_executecommand_job_settings_base.cpp:64
-#, fuzzy
 msgid "Expanded command:"
-msgstr "Erweiterter Befehl:"
+msgstr "Aufgelöster Befehl:"
 
 #: kicad/dialogs/dialog_executecommand_job_settings_base.cpp:88
 msgid "Record output messages"
@@ -41625,9 +41563,8 @@ msgid "Execute Command Job Settings"
 msgstr "Kommando \"Auftragseinstellungen\" ausführen"
 
 #: kicad/dialogs/dialog_export_older_version.cpp:34
-#, fuzzy
 msgid "Base design"
-msgstr "Allgemeines Systemdesign"
+msgstr "Basisdesign"
 
 #: kicad/dialogs/dialog_export_older_version.cpp:47
 msgid "Continue"
@@ -41638,19 +41575,17 @@ msgid "The target supports variants. All variants are exported."
 msgstr "Das Ziel unterstützt Varianten. Alle Varianten werden exportiert."
 
 #: kicad/dialogs/dialog_export_older_version.cpp:77
-#, fuzzy
 msgid "Choose the variant to flatten into the exported design."
-msgstr "Varianten für den Export auswählen"
+msgstr ""
+"Variante wählen, die fest in das exportierte Design übernommen werden soll."
 
 #: kicad/dialogs/dialog_export_older_version.cpp:97
-#, fuzzy
 msgid "Choose a destination folder."
-msgstr "Bitte wählen Sie ein Zielverzeichnis."
+msgstr "Zielordner auswählen."
 
 #: kicad/dialogs/dialog_export_older_version_base.cpp:25
-#, fuzzy
 msgid "Target version:"
-msgstr "Gespeicherte Version"
+msgstr "Zielversion:"
 
 #: kicad/dialogs/dialog_export_older_version_base.cpp:34
 #: pcbnew/dialogs/dialog_export_step_base.cpp:33
@@ -41659,14 +41594,12 @@ msgid "Variant:"
 msgstr "Variante:"
 
 #: kicad/dialogs/dialog_export_older_version_base.cpp:43
-#, fuzzy
 msgid "Destination folder:"
-msgstr "Zielverzeichnis:"
+msgstr "Zielordner:"
 
 #: kicad/dialogs/dialog_export_older_version_base.cpp:47
-#, fuzzy
 msgid "Select a folder"
-msgstr "Datei auswählen"
+msgstr "Ordner auswählen"
 
 #: kicad/dialogs/dialog_export_older_version_base.cpp:55
 msgid "Drop features instead of approximating them"
@@ -41691,9 +41624,8 @@ msgstr ""
 #: kicad/tools/kicad_manager_control.cpp:832
 #: kicad/tools/kicad_manager_control.cpp:847
 #: kicad/tools/kicad_manager_control.cpp:851
-#, fuzzy
 msgid "Export for Older KiCad Version"
-msgstr "Lötstoppmaske exportieren"
+msgstr "Für ältere KiCad-Version exportieren"
 
 #: kicad/dialogs/dialog_template_selector.cpp:317
 msgid "Edit Template"
@@ -42218,9 +42150,8 @@ msgid "Locate Allegro Board"
 msgstr "Allegro-Platine finden"
 
 #: kicad/import_proj.cpp:804
-#, fuzzy
 msgid "Cannot read the Easy-PC project."
-msgstr "Ein Projekt erstellen"
+msgstr "Easy-PC-Projekt kann nicht gelesen werden."
 
 #: kicad/import_proj.cpp:829
 #, c-format
@@ -42294,14 +42225,12 @@ msgid "Import DipTrace Project Files"
 msgstr "DipTrace-Projektdateien importieren"
 
 #: kicad/import_project.cpp:248
-#, fuzzy
 msgid "Import Easy-PC / DesignSpark PCB Project Files"
-msgstr "PADS-Projektdateien importieren"
+msgstr "Easy-PC-/DesignSpark-PCB-Projektdateien importieren"
 
 #: kicad/import_project.cpp:257
-#, fuzzy
 msgid "Import TARGET 3001! Project"
-msgstr "EasyEDA Pro-Projekt importieren"
+msgstr "TARGET 3001!-Projekt importieren"
 
 #: kicad/import_project.cpp:266
 msgid "Import OrCAD Project Files"
@@ -42557,21 +42486,20 @@ msgid "Easy-PC / DesignSpark PCB Project..."
 msgstr "Easy-PC-/DesignSpark-PCB-Projekt ..."
 
 #: kicad/menubar.cpp:165
-#, fuzzy
 msgid ""
 "Import Easy-PC or DesignSpark PCB project, schematic and PCB (*.prj, *.sch, "
 "*.pcb)"
-msgstr "DipTrace-Schaltplan und -PCB importieren (*.dch, *.dip)"
+msgstr ""
+"Easy-PC- oder DesignSpark-PCB-Projekt, -Schaltplan und -PCB importieren "
+"(*.prj, *.sch, *.pcb)"
 
 #: kicad/menubar.cpp:169
-#, fuzzy
 msgid "TARGET 3001! Project..."
-msgstr "EAGLE-Projekt ..."
+msgstr "TARGET 3001!-Projekt ..."
 
 #: kicad/menubar.cpp:170
-#, fuzzy
 msgid "Import TARGET 3001! project schematic and PCB (*.T3001)"
-msgstr "DipTrace-Schaltplan und -PCB importieren (*.dch, *.dip)"
+msgstr "TARGET 3001!-Projektschaltplan und -PCB importieren (*.T3001)"
 
 #: kicad/menubar.cpp:174
 msgid "OrCAD Project..."
@@ -42595,10 +42523,9 @@ msgid "Compare Project Branches..."
 msgstr "Projektzweige vergleichen ..."
 
 #: kicad/menubar.cpp:256
-#, fuzzy
 msgid "Review the file changes between two git refs in the current project"
 msgstr ""
-"Die Dateiänderungen zweier git-Referenzen im aktuellen Projekt überprüfen"
+"Dateiänderungen zwischen zwei git-Referenzen im aktuellen Projekt überprüfen"
 
 #: kicad/menubar.cpp:261
 msgid "Edit Local File..."
@@ -42609,7 +42536,6 @@ msgid "Edit local file in text editor"
 msgstr "Lokale Datei in einem Texteditor bearbeiten"
 
 #: kicad/mergetool_frame.cpp:61 kicad/mergetool_frame.cpp:90
-#, fuzzy
 msgid "KiCad Merge Tool"
 msgstr "KiCad-Zusammenführungswerkzeug"
 
@@ -42721,9 +42647,8 @@ msgstr ""
 "Änderungen verwerfen möchten?"
 
 #: kicad/pcm/dialogs/dialog_pcm.cpp:290
-#, fuzzy
 msgid "-- All repositories --"
-msgstr "Git-Repositorys"
+msgstr "-- Alle Repositorys --"
 
 #: kicad/pcm/dialogs/dialog_pcm.cpp:353
 msgid "Install Package"
@@ -43150,14 +43075,14 @@ msgstr ""
 "%d von %d Operationen wurden initialisiert, waren jedoch nicht erfolgreich."
 
 #: kicad/project_downgrade.cpp:142
-#, fuzzy, c-format
+#, c-format
 msgid "Could not read library table '%s'."
-msgstr "Bibliothek \"%s\" konnte nicht hinzugefügt werden."
+msgstr "Konnte Bibliothekstabelle \"%s\" nicht lesen."
 
 #: kicad/project_downgrade.cpp:154
-#, fuzzy, c-format
+#, c-format
 msgid "Library table '%s' is invalid: %s"
-msgstr "Bibliothekstabelle \"%s\" ist schreibgeschützt"
+msgstr "Bibliothekstabelle \"%s\" ist ungültig: %s"
 
 #: kicad/project_downgrade.cpp:165
 #, c-format
@@ -43175,39 +43100,33 @@ msgstr ""
 "den %s nicht exakt darstellen kann."
 
 #: kicad/project_downgrade.cpp:317
-#, fuzzy
 msgid "This project has no board or schematic to export."
-msgstr "In diesem Projekt gibt es keine Daten, die gerettet werden können."
+msgstr "Dieses Projekt enthält weder Platine noch Schaltplan zum Exportieren."
 
 #: kicad/project_downgrade.cpp:359
-#, fuzzy
 msgid "Could not read the board to check compatibility."
-msgstr "Temporäres Verzeichnis kann nicht erstellt werden."
+msgstr "Konnte die Platine nicht lesen, um die Kompatibilität zu prüfen."
 
 #: kicad/project_downgrade.cpp:378
-#, fuzzy
 msgid "Could not read the schematic to check compatibility."
-msgstr "Konnte die Bibliotheksdatei nicht öffnen."
+msgstr "Konnte den Schaltplan nicht lesen, um die Kompatibilität zu prüfen."
 
 #: kicad/project_downgrade.cpp:396
-#, fuzzy
 msgid "Project library tables"
-msgstr "Projekt-Bibliothekstabelle"
+msgstr "Projekt-Bibliothekstabellen"
 
 #: kicad/project_downgrade.cpp:409
-#, fuzzy
 msgid "Invalid custom DRC rules"
-msgstr "Benutzerdefinierte Regeln"
+msgstr "Ungültige benutzerdefinierte Designregeln"
 
 #: kicad/project_downgrade.cpp:413
-#, fuzzy
 msgid "unnamed"
-msgstr "<unbenannt>"
+msgstr "unbenannt"
 
 #: kicad/project_downgrade.cpp:415
-#, fuzzy, c-format
+#, c-format
 msgid "Custom DRC rule '%s'"
-msgstr "Benutzerdefinierte Regeln"
+msgstr "Benutzerdefinierte DRC-Regel \"%s\""
 
 #: kicad/project_downgrade.cpp:416
 msgid ""
@@ -43223,9 +43142,8 @@ msgid "Unknown target version '%s'. Valid targets: %s"
 msgstr "Unbekannte Zielversion \"%s\". Gültige Ziele: %s"
 
 #: kicad/project_downgrade.cpp:458
-#, fuzzy
 msgid "Choose a destination outside the current project."
-msgstr "Im aktuellen Projekt wurde kein Teilschaltplan gefunden"
+msgstr "Ziel außerhalb des aktuellen Projekts auswählen."
 
 #: kicad/project_downgrade.cpp:467
 #, c-format
@@ -43239,9 +43157,9 @@ msgstr ""
 "Der Ordner \"%s\" ist nicht leer. Wählen Sie einen neuen oder leeren Ordner."
 
 #: kicad/project_downgrade.cpp:504
-#, fuzzy, c-format
+#, c-format
 msgid "Some files could not be removed from '%s'."
-msgstr "Manche Linien können nicht bis zum Treffpunkt verlängert werden."
+msgstr "Manche Dateien konnten nicht aus \"%s\" entfernt werden."
 
 #: kicad/project_downgrade.cpp:526 kicad/project_downgrade.cpp:529
 msgid "Could not copy the project."
@@ -43265,28 +43183,21 @@ msgid "Export failed: could not migrate the project file."
 msgstr "Export fehlgeschlagen: Konnte Projektdatei nicht übernehmen."
 
 #: kicad/project_downgrade.cpp:599
-#, fuzzy
 msgid "Export failed: could not read the design rules file."
-msgstr ""
-"Bericht unvollständig: Benutzerdefinierte Designregeln konnten nicht "
-"kompiliert werden."
+msgstr "Export fehlgeschlagen: Designregeldatei konnte nicht gelesen werden."
 
 #: kicad/project_downgrade.cpp:605
-#, fuzzy, c-format
+#, c-format
 msgid "Export failed: %s"
-msgstr "Zusammenführung fehlgeschlagen: %s"
+msgstr "Export fehlgeschlagen: %s"
 
 #: kicad/project_downgrade.cpp:610
-#, fuzzy
 msgid "Export failed: could not write the design rules file."
-msgstr ""
-"Bericht unvollständig: Benutzerdefinierte Designregeln konnten nicht "
-"kompiliert werden."
+msgstr "Export fehlgeschlagen: Konnte Designregeldatei nicht schreiben."
 
 #: kicad/project_downgrade.cpp:622
-#, fuzzy
 msgid "Export failed: could not write the library table."
-msgstr "Aktualisierung der Bibliothekstabelle fehlgeschlagen."
+msgstr "Export fehlgeschlagen: Konnte Bibliothekstabelle nicht schreiben."
 
 #: kicad/project_downgrade.cpp:635
 #, c-format
@@ -43538,9 +43449,8 @@ msgid "Configure Default Remote"
 msgstr "Standard-Remote konfigurieren"
 
 #: kicad/project_tree_pane.cpp:2142
-#, fuzzy
 msgid "Could not create the branch."
-msgstr "Konnte den Remote-Zweig nicht lesen."
+msgstr "Konnte Zweig nicht erstellen."
 
 #: kicad/project_tree_traverser.cpp:213
 #, c-format
@@ -44031,9 +43941,8 @@ msgid "Left Top page corner"
 msgstr "Links oben"
 
 #: pagelayout_editor/pl_properties.cpp:95
-#, fuzzy
 msgid "Enter an integer value."
-msgstr "Neuen Variantennamen eingeben"
+msgstr "Ganzzahligen Wert eingeben."
 
 #: pagelayout_editor/pl_properties.cpp:119
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:240
@@ -44060,7 +43969,6 @@ msgid "Bottom right"
 msgstr "Unten rechts"
 
 #: pagelayout_editor/pl_properties.cpp:125
-#, fuzzy
 msgid "All pages"
 msgstr "Alle Seiten"
 
@@ -44069,17 +43977,14 @@ msgid "First page only"
 msgstr "Nur auf erster Seite"
 
 #: pagelayout_editor/pl_properties.cpp:127
-#, fuzzy
 msgid "Subsequent pages"
 msgstr "Nachfolgende Seiten"
 
 #: pagelayout_editor/pl_properties.cpp:178
-#, fuzzy
 msgid "Page Option"
-msgstr "Grafikeigenschaften"
+msgstr "Seitenoption"
 
 #: pagelayout_editor/pl_properties.cpp:188
-#, fuzzy
 msgid "Anchor"
 msgstr "Anker"
 
@@ -44090,26 +43995,22 @@ msgid "End Position"
 msgstr "Endposition"
 
 #: pagelayout_editor/pl_properties.cpp:203
-#, fuzzy
 msgid "End Anchor"
-msgstr "Anker"
+msgstr "Endanker"
 
 #: pagelayout_editor/pl_properties.cpp:217
 #: pagelayout_editor/pl_properties.cpp:268
 #: pagelayout_editor/pl_properties.cpp:276
-#, fuzzy
 msgid "Set to 0 to use the drawing sheet default."
-msgstr "Auf 0 setzen, um Vorgabe zu benutzen"
+msgstr "Auf 0 setzen, um den Standardwert des Zeichnungsblattes zu verwenden."
 
 #: pagelayout_editor/pl_properties.cpp:228
-#, fuzzy
 msgid "Enter a finite angle."
-msgstr "Neuen Variantennamen eingeben"
+msgstr "Endlichen Winkel eingeben."
 
 #: pagelayout_editor/pl_properties.cpp:233
-#, fuzzy
 msgid "Image PPI"
-msgstr "Bild PPI:"
+msgstr "Bild-PPI"
 
 #: pagelayout_editor/pl_properties.cpp:243
 msgid ""
@@ -44139,27 +44040,22 @@ msgid "Text Height"
 msgstr "Texthöhe"
 
 #: pagelayout_editor/pl_properties.cpp:288
-#, fuzzy
 msgid "Horizontal Alignment"
 msgstr "Horizontale Ausrichtung"
 
 #: pagelayout_editor/pl_properties.cpp:294
-#, fuzzy
 msgid "Vertical Alignment"
 msgstr "Vertikale Ausrichtung"
 
 #: pagelayout_editor/pl_properties.cpp:300
-#, fuzzy
 msgid "Text Color"
-msgstr "Textfarbe:"
+msgstr "Textfarbe"
 
 #: pagelayout_editor/pl_properties.cpp:306
-#, fuzzy
 msgid "Maximum Text Width"
-msgstr "Maximale Leiterbahnbreite"
+msgstr "Maximale Textbreite"
 
 #: pagelayout_editor/pl_properties.cpp:313
-#, fuzzy
 msgid "Maximum Text Height"
 msgstr "Minimale Texthöhe"
 
@@ -44167,29 +44063,24 @@ msgstr "Minimale Texthöhe"
 #: pagelayout_editor/pl_properties.cpp:328
 #: pagelayout_editor/pl_properties.cpp:332
 #: pagelayout_editor/pl_properties.cpp:337
-#, fuzzy
 msgid "Repeat"
-msgstr "Pin wiederholen"
+msgstr "Wiederholung"
 
 #: pagelayout_editor/pl_properties.cpp:326
-#, fuzzy
 msgid "Step X"
-msgstr "X-Schritt:"
+msgstr "Schrittweite X"
 
 #: pagelayout_editor/pl_properties.cpp:330
-#, fuzzy
 msgid "Step Y"
-msgstr "Y-Schritt:"
+msgstr "Schrittweite Y"
 
 #: pagelayout_editor/pl_properties.cpp:334
-#, fuzzy
 msgid "Label Increment"
-msgstr "Bezeichner-Schrittweite:"
+msgstr "Bezeichner-Schrittweite"
 
 #: pagelayout_editor/pl_properties.cpp:340
-#, fuzzy
 msgid "Default Text Width"
-msgstr "Voreinstellung für Linienbreite:"
+msgstr "Standard-Textbreite"
 
 #: pagelayout_editor/pl_properties.cpp:343
 #: pagelayout_editor/pl_properties.cpp:350
@@ -44201,44 +44092,36 @@ msgid "Defaults"
 msgstr "Voreinstellungen"
 
 #: pagelayout_editor/pl_properties.cpp:347
-#, fuzzy
 msgid "Default Text Height"
-msgstr "Texthöhe"
+msgstr "Standard-Texthöhe"
 
 #: pagelayout_editor/pl_properties.cpp:354
-#, fuzzy
 msgid "Default Line Width"
-msgstr "Voreinstellung für Linienbreite:"
+msgstr "Standard-Linienbreite"
 
 #: pagelayout_editor/pl_properties.cpp:360
-#, fuzzy
 msgid "Default Text Thickness"
-msgstr "Schriftstärke"
+msgstr "Standard-Schriftstärke"
 
 #: pagelayout_editor/pl_properties.cpp:366
-#, fuzzy
 msgid "Left Margin"
-msgstr "Seitenränder"
+msgstr "Rand links"
 
 #: pagelayout_editor/pl_properties.cpp:371
-#, fuzzy
 msgid "Right Margin"
-msgstr "Seitenränder"
+msgstr "Rand rechts"
 
 #: pagelayout_editor/pl_properties.cpp:376
-#, fuzzy
 msgid "Top Margin"
-msgstr "Oben (Haupt)"
+msgstr "Rand oben"
 
 #: pagelayout_editor/pl_properties.cpp:380
-#, fuzzy
 msgid "Bottom Margin"
-msgstr "Unterste Lage"
+msgstr "Rand unten"
 
 #: pagelayout_editor/pl_properties.h:140
-#, fuzzy
 msgid "Drawing Sheet Defaults"
-msgstr "Zeichnungsblattdateien"
+msgstr "Zeichnungsblatt-Standardeinstellungen"
 
 #: pagelayout_editor/toolbars_pl_editor.cpp:129
 msgid "Origin of coordinates displayed to the status bar"
@@ -44322,18 +44205,16 @@ msgid "Error writing objects to clipboard"
 msgstr "Fehler beim Schreiben der Objekte in die Zwischenablage"
 
 #: pagelayout_editor/widgets/pl_properties_panel.cpp:60
-#, fuzzy
 msgid "Edit Text"
-msgstr "Tabelle bearbeiten"
+msgstr "Text bearbeiten"
 
 #: pagelayout_editor/widgets/pl_properties_panel.cpp:103
 msgid "Predefined Keywords"
 msgstr "Vordefinierte Schlüsselwörter"
 
 #: pagelayout_editor/widgets/pl_properties_panel.cpp:104
-#, fuzzy
 msgid "Text can include variables using ${keyword} notation."
-msgstr "Text-Platzhalter werden als ${keyword}-Tokens dargestellt"
+msgstr "Text kann Variablen in der Notation ${keyword} enthalten."
 
 #: pcb_calculator/attenuators/bridget_tee_formula.h:2
 msgid ""
@@ -45214,7 +45095,6 @@ msgid " > 500 V"
 msgstr " > 500V"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_ipc2221_base.cpp:119
-#, fuzzy
 msgid ""
 "*  B1 - Internal Conductors\n"
 "*  B2 - External Conductors, uncoated, sea level to 3050 m \n"
@@ -45228,16 +45108,16 @@ msgid ""
 "vacuum"
 msgstr ""
 "*  B1 - Innenleiter\n"
-"*  B2 - Außenleiter, unisoliert, bis 3050 m über Meereshöhe\n"
-"*  B3 - Außenleiter, unisoliert, über 3050 m oder im Vakuum\n"
-"*  B4 - Außenleiter, mit Schutzschicht (jede Höhe)\n"
-"*  B5 - Außenleiter, mit Schutzlack über Montage (jede Höhe oder im Vakuum)\n"
-"*  A6 - externe Komponente Leitungsanschluss, mit Schutzlack (jede Höhe oder "
-"im Vakuum)\n"
-"*  A7 - externe Komponente Leitungsanschluss, unisoliert, bis 3050 m über "
-"Meereshöhe\n"
-"*  A8 - externe Komponente Leitungsanschluss, unisoliert, über 3050 m oder "
-"im Vakuum"
+"*  B2 - Außenleiter, unbeschichtet, bis 3050 m über Meereshöhe \n"
+"*  B3 - Außenleiter, unbeschichtet, über 3050 m oder im Vakuum\n"
+"*  B4 - Außenleiter, mit dauerhafter Polymerbeschichtung (beliebige Höhe)\n"
+"*  B5 - Außenleiter, mit Schutzlack (beliebige Höhe oder im Vakuum)\n"
+"*  A6 - Externer Bauteilanschluss, mit Schutzlack (beliebige Höhe oder im "
+"Vakuum)\n"
+"*  A7 - Externer Bauteilanschlussdraht/-anschluss, unbeschichtet, bis 3050 m "
+"über Meereshöhe \n"
+"*  A8 - Externer Bauteilanschlussdraht/-anschluss, unbeschichtet, über 3050 "
+"m oder im Vakuum"
 
 #: pcb_calculator/calculator_panels/panel_eseries_display_base.cpp:21
 msgid "E24,E48,E96"
@@ -45500,25 +45380,21 @@ msgid "Standard:"
 msgstr "Standard:"
 
 #: pcb_calculator/calculator_panels/panel_pth_size.cpp:267
-#, fuzzy
 msgid "Production level:"
-msgstr "Produktionsebene:"
+msgstr "Fertigungsstufe:"
 
 #: pcb_calculator/calculator_panels/panel_pth_size.cpp:268
 #: pcb_calculator/calculator_panels/panel_pth_size_base.cpp:34
-#, fuzzy
 msgid "Lead shape:"
-msgstr "Drahtform:"
+msgstr "Anschlussform:"
 
 #: pcb_calculator/calculator_panels/panel_pth_size.cpp:269
-#, fuzzy
 msgid "Lead size:"
-msgstr "Drahtgröße:"
+msgstr "Anschlussgröße:"
 
 #: pcb_calculator/calculator_panels/panel_pth_size.cpp:271
-#, fuzzy
 msgid "Effective lead size:"
-msgstr "Effektive Drahtgröße:"
+msgstr "Effektive Anschlussgröße:"
 
 #: pcb_calculator/calculator_panels/panel_pth_size.cpp:276
 msgid "Minimum hole size:"
@@ -45544,9 +45420,8 @@ msgid "Recommended hole size:"
 msgstr "Empfohlene Lochgröße:"
 
 #: pcb_calculator/calculator_panels/panel_pth_size.cpp:279
-#, fuzzy
 msgid "Hole clearance over max. lead:"
-msgstr "Loch-Freiraum-Verstoß"
+msgstr "Loch-Freiraum über max. Anschluss:"
 
 #: pcb_calculator/calculator_panels/panel_pth_size.cpp:281
 #: pcb_calculator/calculator_panels/panel_pth_size_base.cpp:173
@@ -45604,9 +45479,8 @@ msgid "Hole size standard"
 msgstr "Lochgrößenstandard"
 
 #: pcb_calculator/calculator_panels/panel_pth_size_base.cpp:122
-#, fuzzy
 msgid "Level:"
-msgstr "Ebene:"
+msgstr "Stufe:"
 
 #: pcb_calculator/calculator_panels/panel_pth_size_base.cpp:134
 msgid "Round to:"
@@ -45629,9 +45503,8 @@ msgid "Result"
 msgstr "Ergebnis"
 
 #: pcb_calculator/calculator_panels/panel_pth_size_base.cpp:211
-#, fuzzy
 msgid "Show minimum lead size"
-msgstr "Mindestdrahtgröße anzeigen"
+msgstr "Min. Anschlussgröße anzeigen"
 
 #: pcb_calculator/calculator_panels/panel_pth_size_base.cpp:214
 msgid "Show minimum hole size"
@@ -46151,18 +46024,16 @@ msgid "Djordjevic-Sarkar causal"
 msgstr "Djordjevic-Sarkar-Kausal"
 
 #: pcb_calculator/calculator_panels/panel_transline_base.cpp:62
-#, fuzzy
 msgid "Soldermask present"
-msgstr "Lötstoppmaske"
+msgstr "Lötstoppmaske vorhanden"
 
 #: pcb_calculator/calculator_panels/panel_transline_base.cpp:65
 msgid "Mask fills gaps"
 msgstr "Lötstopp füllt Spalt"
 
 #: pcb_calculator/calculator_panels/panel_transline_base.cpp:78
-#, fuzzy
 msgid "Mask thickness:"
-msgstr "Lötstopplackdicke:"
+msgstr "Lötstoppdicke:"
 
 #: pcb_calculator/calculator_panels/panel_transline_base.cpp:85
 msgid "µm"
@@ -46228,7 +46099,6 @@ msgid "Frequency:"
 msgstr "Frequenz:"
 
 #: pcb_calculator/calculator_panels/panel_transline_base.cpp:277
-#, fuzzy
 msgid "Spec frequency:"
 msgstr "Spez. Frequenz:"
 
@@ -47201,7 +47071,6 @@ msgid "Coupling coefficient (kc):"
 msgstr "Koppelkoeffizient (kc):"
 
 #: pcb_calculator/transline_ident.cpp:375
-#, fuzzy
 msgid "Distance from track to closest ground plane (default: centered)"
 msgstr ""
 "Abstand zwischen Leiterbahn und nächstliegender Massefläche (Standard: "
@@ -47311,14 +47180,12 @@ msgid "Fill Zone(s)"
 msgstr "Zone(n) ausfüllen"
 
 #: pcbnew/api/api_handler_pcb.cpp:1957
-#, fuzzy
 msgid "Imported Specctra session via API"
-msgstr "Specctra-Session importieren"
+msgstr "Specctra-Session mittels API importiert"
 
 #: pcbnew/api/api_handler_pcb.cpp:2160
-#, fuzzy
 msgid "API injected DRC marker"
-msgstr "API gespeiste DRC-Marker"
+msgstr "Mittels API eingefügter DRC-Marker"
 
 #: pcbnew/api/api_handler_pcb.cpp:3447
 msgid "Placed footprint via API"
@@ -47599,14 +47466,12 @@ msgid "Options for edge card connectors."
 msgstr "Optionen für Randsteckverbinder."
 
 #: pcbnew/board_stackup_manager/panel_board_stackup.cpp:76
-#, fuzzy
 msgid "Constant"
-msgstr "Konstant"
+msgstr "Konstante"
 
 #: pcbnew/board_stackup_manager/panel_board_stackup.cpp:76
-#, fuzzy
 msgid "Djordjevic-Sarkar"
-msgstr "Djordjevic-Sarkar-Kausal"
+msgstr "Djordjevic-Sarkar"
 
 #: pcbnew/board_stackup_manager/panel_board_stackup.cpp:134
 msgid "Core"
@@ -47682,12 +47547,11 @@ msgstr ""
 "nicht benutzt)"
 
 #: pcbnew/board_stackup_manager/panel_board_stackup.cpp:1306
-#, fuzzy
 msgid ""
 "Incorrect value for specified frequency (must be positive or null if not "
 "used)"
 msgstr ""
-"Ungültiger Wert für spezifizierte Frequenz (Wert muss positiv sein oder Null "
+"Ungültiger Wert für angegebene Frequenz (Wert muss positiv sein oder Null "
 "wenn nicht benutzt)"
 
 #: pcbnew/board_stackup_manager/panel_board_stackup.cpp:1351
@@ -48354,7 +48218,7 @@ msgstr ""
 "\"%s\"."
 
 #: pcbnew/connectivity/topo_match.cpp:711
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "Footprint '%s' in the reference area (%s) appears as '%s' in the target area "
 "(%s)."
@@ -48363,42 +48227,39 @@ msgstr ""
 "(%s)."
 
 #: pcbnew/connectivity/topo_match.cpp:738
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "Footprint '%s' is used by %s in the target area but by nothing in the "
 "reference area."
 msgstr ""
 "Footprint \"%s\" wird im Zielbereich von %s verwendet, im Referenzbereich "
-"jedoch von nichts."
+"jedoch nicht."
 
 #: pcbnew/connectivity/topo_match.cpp:744
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "Footprint '%s' is used by %s in the reference area but by nothing in the "
 "target area."
 msgstr ""
 "Footprint \"%s\" wird im Referenzbereich von %s verwendet, im Zielbereich "
-"jedoch von nichts."
+"jedoch nicht."
 
 #: pcbnew/connectivity/topo_match.cpp:754
-#, fuzzy, c-format
+#, c-format
 msgid "Footprint '%s': %d in the reference area, %d in the target area."
 msgstr "Footprint \"%s\": %d im Referenzbereich, %d im Zielbereich."
 
 #: pcbnew/connectivity/topo_match.cpp:804
-#, fuzzy
 msgid "Neither area has any footprints to match."
-msgstr "Keiner der zwei Bereiche enthält übereinstimmende Footprints."
+msgstr "Keiner der beiden Bereiche enthält Footprints für einen Abgleich."
 
 #: pcbnew/connectivity/topo_match.cpp:806
-#, fuzzy
 msgid "The reference area has no footprints to match."
-msgstr "Der Referenzbereich enthält keine übereinstimmenden Footprints."
+msgstr "Der Referenzbereich enthält keine Footprints für einen Abgleich."
 
 #: pcbnew/connectivity/topo_match.cpp:808
-#, fuzzy
 msgid "The target area has no footprints to match."
-msgstr "Der Zielbereich enthält keine übereinstimmenden Footprints."
+msgstr "Der Zielbereich enthält keine Footprints für einen Abgleich."
 
 #: pcbnew/connectivity/topo_match.cpp:817
 #, c-format
@@ -48406,14 +48267,14 @@ msgid "The reference area has %d components and the target area has %d."
 msgstr "Der Referenzbereich enthält %d Komponenten, der Zielbereich %d."
 
 #: pcbnew/connectivity/topo_match.cpp:933
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "Gave up after %d attempts to pair up the two areas. Either their connections "
 "differ, or too many components are interchangeable to tell apart."
 msgstr ""
-"Nach %d Versuchen aufgegeben, die zwei Bereiche anzugleichen. Entweder "
-"unterscheiden sich ihre Anschlüsse oder es gibt zu viele austauschbare "
-"Bauteile, um sie voneinander unterscheiden zu können."
+"Nach %d Versuchen aufgegeben, die beiden Bereiche einander zuzuordnen. "
+"Entweder unterscheiden sich ihre Verbindungen oder zu viele Komponenten sind "
+"zu austauschbar, um sie voneinander zu unterscheiden."
 
 #: pcbnew/connectivity/topo_match.cpp:1332
 #, c-format
@@ -48441,9 +48302,10 @@ msgid "Component pads differ between %s and %s."
 msgstr "Pads der Bauteile %s und %s unterscheiden sich."
 
 #: pcbnew/constraints/constraint_builder.cpp:288
-#, fuzzy, c-format
+#, c-format
 msgid "%s needs two line segments.  Click them to constrain."
-msgstr "%s benötigt zwei Liniensegmente.  Zum Einschränken auf sie klicken."
+msgstr ""
+"%s benötigt zwei Liniensegmente.  Klicken Sie sie an, um sie zu beschränken."
 
 #: pcbnew/constraints/constraint_builder.cpp:293
 #, fuzzy, c-format
