@@ -1992,3 +1992,27 @@ private:
     // destructor order ensures it outlives no listener calls.
     std::unique_ptr<BOARD_TEXT_VAR_ADAPTER>   m_textVarAdapter;
 };
+
+
+/**
+ * Makes a board show a variant for the lifetime of the object, then restores the one it had.
+ */
+class SCOPED_BOARD_VARIANT
+{
+public:
+    SCOPED_BOARD_VARIANT( BOARD& aBoard, const wxString& aVariant ) :
+            m_board( aBoard ),
+            m_previous( aBoard.GetCurrentVariant() )
+    {
+        m_board.SetCurrentVariant( aVariant );
+    }
+
+    ~SCOPED_BOARD_VARIANT() { m_board.SetCurrentVariant( m_previous ); }
+
+    SCOPED_BOARD_VARIANT( const SCOPED_BOARD_VARIANT& ) = delete;
+    SCOPED_BOARD_VARIANT& operator=( const SCOPED_BOARD_VARIANT& ) = delete;
+
+private:
+    BOARD&   m_board;
+    wxString m_previous;
+};

@@ -153,6 +153,9 @@ bool PCB_IO_ODBPP::GenerateFiles( ODB_TREE_WRITER& writer )
 
 bool PCB_IO_ODBPP::ExportODB( const wxString& aFileName )
 {
+    // Text and field resolution reads the board's current variant, so make it the exported one
+    SCOPED_BOARD_VARIANT variantScope( *m_board, m_format.m_variantName );
+
     try
     {
         std::shared_ptr<ODB_TREE_WRITER> writer =

@@ -4744,6 +4744,9 @@ void PCB_IO_IPC2581::SaveBoard( const wxString& aFileName, BOARD& aBoard,
     if( auto it = aProperties->find( "variant" ); it != aProperties->end() )
         m_variantName = it->second.wx_str();
 
+    // Field and text resolution reads the board's current variant, so make it the exported one
+    SCOPED_BOARD_VARIANT variantScope( aBoard, m_variantName );
+
     if( auto it = aProperties->find( "units" ); it != aProperties->end() )
     {
         if( it->second == "inch" )

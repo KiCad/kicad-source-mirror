@@ -476,6 +476,9 @@ static ODB_EXPORT_RESULT generateOneODBPackage( const JOB_EXPORT_PCB_ODB& aJob, 
 
     ODB_EXPORT_OPTIONS options = odbJobOptions( aJob, aVariant, named ? product : wxString() );
 
+    // The board is shared with the editor, so its variant must change here and not on the worker thread
+    SCOPED_BOARD_VARIANT variantScope( *aBoard, aVariant );
+
     auto saveFile = [&]() -> bool
     {
         try
