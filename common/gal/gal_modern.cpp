@@ -2123,7 +2123,8 @@ RHI_INSTANCE& GAL_MODERN::addPadInstance( const VECTOR2D& aCenter, double aHalfW
 
     RHI_INSTANCE inst = makeInstance( aColor );
     inst.SetPosition( static_cast<float>( center.x ), static_cast<float>( center.y ) );
-    inst.SetRotation( static_cast<float>( aRotation + xformAngle() ) );
+    // The shader turns counterclockwise in world space, so the pad angle takes the opposite sign
+    inst.SetRotation( static_cast<float>( xformAngle() - aRotation ) );
     inst.SetParam( 0, static_cast<float>( aHalfWidth * scale ) );
     inst.SetParam( 1, static_cast<float>( aHalfHeight * scale ) );
     inst.SetParam( 2, static_cast<float>( aCornerRadius * scale ) );
