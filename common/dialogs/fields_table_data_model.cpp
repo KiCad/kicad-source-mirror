@@ -707,12 +707,13 @@ wxString FIELDS_TABLE_DATA_MODEL_BASE::Export( const BOM_FMT_PRESET& aSettings )
     {
         if( !aSettings.keepLineBreaks )
         {
-            aField.Replace( wxS( "\r" ), wxS( "" ) );
-            aField.Replace( wxS( "\n" ), wxS( "" ) );
+            aField.Replace( wxS( "\r\n" ), wxS( " " ) );
+            aField.Replace( wxS( "\r" ), wxS( " " ) );
+            aField.Replace( wxS( "\n" ), wxS( " " ) );
         }
 
         if( !aSettings.keepTabs )
-            aField.Replace( wxS( "\t" ), wxS( "" ) );
+            aField.Replace( wxS( "\t" ), wxS( " " ) );
 
         if( !aSettings.stringDelimiter.IsEmpty() )
         {
