@@ -875,7 +875,8 @@ void DIALOG_FOOTPRINT_FIELDS_TABLE::onVariantSelectionChange( wxCommandEvent& aE
     // Activating a variant only selects its staged values. Apply writes all edited variants.
     m_dataModel->SetCurrentVariant( selectedVariant );
 
-    if( m_parent )
+    // A job being edited must not switch the variant shown in the editor
+    if( m_parent && !m_job )
         m_parent->SetCurrentVariant( selectedVariant );
 
     m_dataModel->RebuildRows();
