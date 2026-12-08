@@ -722,6 +722,7 @@ if( APPLE )
 endif()
 
 
+add_subdirectory( exporters/step )
 add_subdirectory( pcb_io/pcad )
 add_subdirectory( pcb_io/allegro )
 add_subdirectory( pcb_io/altium )

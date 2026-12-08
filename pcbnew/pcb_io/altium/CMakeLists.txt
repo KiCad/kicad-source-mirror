@@ -17,7 +17,7 @@ add_library( altium2pcbnew STATIC ${ALTIUM2PCBNEW_SRCS} )
 target_link_libraries( altium2pcbnew
     pcbcommon
     compoundfilereader
-    ${OCC_LIBRARIES} )
+    step_shape_models )
 
 target_include_directories( altium2pcbnew
     PUBLIC

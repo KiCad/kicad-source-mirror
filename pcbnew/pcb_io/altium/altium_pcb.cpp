@@ -74,31 +74,11 @@
 #include <progress_reporter.h>
 #include <magic_enum.hpp>
 #include <mmh3_hash.h>
-#include <occ_failure_message.h>
 #include <pcb_3d_body.h>
 
-#include <fstream>
-#include <mutex>
-#include <sstream>
-#include <wx/filename.h>
+#include <exporters/step/step_shape_models.h>
 
-#include <BRepBuilderAPI_MakeFace.hxx>
-#include <BRepBuilderAPI_MakePolygon.hxx>
-#include <BRepPrimAPI_MakeCylinder.hxx>
-#include <BRepPrimAPI_MakePrism.hxx>
-#include <BRepPrimAPI_MakeSphere.hxx>
-#include <Message.hxx>
-#include <Message_PrinterOStream.hxx>
-#include <Quantity_Color.hxx>
-#include <STEPCAFControl_Writer.hxx>
-#include <Standard_Version.hxx>
-#include <TDocStd_Document.hxx>
-#include <XCAFApp_Application.hxx>
-#include <XCAFDoc_ColorTool.hxx>
-#include <XCAFDoc_DocumentTool.hxx>
-#include <XCAFDoc_ShapeTool.hxx>
-#include <gp_Pnt.hxx>
-#include <gp_Vec.hxx>
+#include <wx/filename.h>
 #include <thread_pool.h>
 
 #include <limits>
@@ -2874,176 +2854,46 @@ bool ALTIUM_PCB::HelperConvertBody6ToExtrusion( FOOTPRINT* aFootprint, const ACO
 }
 
 
-/**
- * Build the shape a component body carries.
- *
- * @return the shape, or a null shape when the record does not describe one.
- */
-static TopoDS_Shape buildBody6Shape( const ACOMPONENTBODY6& aElem )
+bool ALTIUM_PCB::HelperCreateBody6Step( const ACOMPONENTBODY6& aElem, std::vector<char>& aStepData )
 {
-    TopoDS_Shape shape;
+    // Altium keeps the colour the Delphi way round, with red in the low byte
+    const KIGFX::COLOR4D color( ( aElem.body_color_3d & 0xFF ) / 255.0, ( ( aElem.body_color_3d >> 8 ) & 0xFF ) / 255.0,
+                                ( ( aElem.body_color_3d >> 16 ) & 0xFF ) / 255.0, 1.0 );
+
+    wxString error;
+    bool     ok = false;
 
     switch( aElem.modelType )
     {
     case ALTIUM_MODEL_TYPE::EXTRUDED:
     {
-        if( aElem.modelOutline.size() < 3 || aElem.modelExtrudedMaxZ <= aElem.modelExtrudedMinZ )
-            return shape;
+        // The model is placed by the body position, so it is built around that position
+        const VECTOR2I        origin( KiROUND( aElem.modelPosition.x ), KiROUND( aElem.modelPosition.y ) );
+        std::vector<VECTOR2I> outline;
 
-        BRepBuilderAPI_MakePolygon polygon;
+        outline.reserve( aElem.modelOutline.size() );
 
         for( const VECTOR2I& point : aElem.modelOutline )
-        {
-            // The model is placed by the body position, so it is built around that position.  The
-            // y axis points the other way in a model than it does on the board.
-            polygon.Add( gp_Pnt( pcbIUScale.IUTomm( point.x - KiROUND( aElem.modelPosition.x ) ),
-                                 pcbIUScale.IUTomm( -( point.y - KiROUND( aElem.modelPosition.y ) ) ),
-                                 pcbIUScale.IUTomm( aElem.modelExtrudedMinZ ) ) );
-        }
+            outline.emplace_back( point - origin );
 
-        polygon.Close();
-
-        if( !polygon.IsDone() )
-            return shape;
-
-        BRepBuilderAPI_MakeFace face( polygon.Wire() );
-
-        if( !face.IsDone() )
-            return shape;
-
-        const double height = pcbIUScale.IUTomm( aElem.modelExtrudedMaxZ - aElem.modelExtrudedMinZ );
-
-        BRepPrimAPI_MakePrism prism( face, gp_Vec( 0, 0, height ) );
-
-        if( !prism.IsDone() )
-            return shape;
-
-        shape = prism;
+        ok = BuildExtrudedStepModel( outline, aElem.modelExtrudedMinZ, aElem.modelExtrudedMaxZ, color, aStepData,
+                                     &error );
         break;
     }
 
     case ALTIUM_MODEL_TYPE::CYLINDER:
-        if( aElem.modelCylinderRadius <= 0 || aElem.modelCylinderHeight <= 0 )
-            return shape;
-
-        shape = BRepPrimAPI_MakeCylinder( pcbIUScale.IUTomm( aElem.modelCylinderRadius ),
-                                          pcbIUScale.IUTomm( aElem.modelCylinderHeight ) );
+        ok = BuildCylinderStepModel( aElem.modelCylinderRadius, aElem.modelCylinderHeight, color, aStepData, &error );
         break;
 
     case ALTIUM_MODEL_TYPE::SPHERE:
-        if( aElem.modelSphereRadius <= 0 )
-            return shape;
-
-        shape = BRepPrimAPI_MakeSphere( pcbIUScale.IUTomm( aElem.modelSphereRadius ) );
+        ok = BuildSphereStepModel( aElem.modelSphereRadius, color, aStepData, &error );
         break;
 
     default: break;
     }
 
-    return shape;
-}
-
-
-bool ALTIUM_PCB::HelperCreateBody6Step( const ACOMPONENTBODY6& aElem, std::vector<char>& aStepData )
-{
-    // OpenCASCADE raises Standard_Failure, which is not a std::exception, and the Altium plugin
-    // catches only its own file exceptions.  One body of one footprint must not take the board
-    // down with it, so everything the kernel touches runs in here.
-    wxString tmpPath;
-    bool     ok = false;
-
-    try
-    {
-        TopoDS_Shape shape = buildBody6Shape( aElem );
-
-        if( shape.IsNull() )
-            return false;
-
-        // Footprint libraries are read on several threads, and none of what follows may be
-        // entered twice at once: the OCAF application is a singleton whose document list this
-        // adds to, and the STEP writer is not safe to run in parallel either
-        static std::mutex occMutex;
-
-        std::lock_guard<std::mutex> lock( occMutex );
-
-        Handle( XCAFApp_Application ) app = XCAFApp_Application::GetApplication();
-        Handle( TDocStd_Document ) doc;
-
-        app->NewDocument( "XCAFDoc", doc );
-
-        if( doc.IsNull() )
-            return false;
-
-        Handle( XCAFDoc_ShapeTool ) shapeTool = XCAFDoc_DocumentTool::ShapeTool( doc->Main() );
-        Handle( XCAFDoc_ColorTool ) colorTool = XCAFDoc_DocumentTool::ColorTool( doc->Main() );
-
-        if( shapeTool.IsNull() || colorTool.IsNull() )
-            return false;
-
-        TDF_Label solidLabel = shapeTool->AddShape( shape );
-
-        if( solidLabel.IsNull() )
-            return false;
-
-        // Altium keeps the colour the Delphi way round, with red in the low byte
-        Quantity_Color color( ( aElem.body_color_3d & 0xFF ) / 255.0, ( ( aElem.body_color_3d >> 8 ) & 0xFF ) / 255.0,
-                              ( ( aElem.body_color_3d >> 16 ) & 0xFF ) / 255.0, Quantity_TOC_RGB );
-
-        colorTool->SetColor( solidLabel, color, XCAFDoc_ColorSurf );
-
-        {
-            // OpenCASCADE reports through a messenger of its own, which has no business writing to
-            // the console of the application embedding it
-            Message::DefaultMessenger()->RemovePrinters( STANDARD_TYPE( Message_PrinterOStream ) );
-
-            STEPCAFControl_Writer writer;
-
-            writer.SetColorMode( true );
-
-            if( writer.Transfer( doc ) )
-            {
-#if OCC_VERSION_HEX >= 0x070700
-                std::ostringstream stepStream;
-
-                if( writer.WriteStream( stepStream ) == IFSelect_RetDone )
-                {
-                    const std::string step = stepStream.str();
-
-                    aStepData.assign( step.begin(), step.end() );
-                    ok = !aStepData.empty();
-                }
-#else
-                // Writing to a stream arrived in OpenCASCADE 7.7, so the model takes a trip
-                // through a temporary file here.  The writer names the file through the narrow
-                // API, which is why a temporary directory that is not ASCII fails.
-                tmpPath = wxFileName::CreateTempFileName( wxT( "kicad_altium_body" ) );
-
-                if( !tmpPath.IsEmpty() && writer.Write( tmpPath.utf8_str() ) == IFSelect_RetDone )
-                {
-                    std::ifstream stepFile( tmpPath.fn_str(), std::ios::binary );
-
-                    aStepData.assign( std::istreambuf_iterator<char>( stepFile ), std::istreambuf_iterator<char>() );
-
-                    ok = !aStepData.empty();
-                }
-#endif
-            }
-        }
-    }
-    catch( const Standard_Failure& e )
-    {
-        if( m_reporter )
-        {
-            m_reporter->Report( wxString::Format( _( "Building a 3D body failed: %s" ),
-                                                  wxString::FromUTF8( OccFailureMessage( e ) ) ),
-                                RPT_SEVERITY_ERROR );
-        }
-
-        ok = false;
-    }
-
-    if( !tmpPath.IsEmpty() )
-        wxRemoveFile( tmpPath );
+    if( !error.IsEmpty() && m_reporter )
+        m_reporter->Report( wxString::Format( _( "Building a 3D body failed: %s" ), error ), RPT_SEVERITY_ERROR );
 
     return ok;
 }
