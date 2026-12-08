@@ -301,6 +301,12 @@ bool GetExtrusionOutline( const FOOTPRINT* aFootprint, SHAPE_POLY_SET& aOutline,
             if( buildFilledPolygonFromShapes( aFootprint, extLayer, aOutline ) )
                 return true;
         }
+        else if( IsUserLayer( extLayer ) )
+        {
+            // User layers have no front/back pair, so the shapes are taken as they are.
+            if( buildFilledPolygonFromShapes( aFootprint, extLayer, aOutline ) )
+                return true;
+        }
 
         wxLogTrace( wxT( "KI_TRACE_3D_RENDER" ), wxT( "Extrusion: no shapes found on explicit layer for '%s'" ),
                     aFootprint->GetReference() );

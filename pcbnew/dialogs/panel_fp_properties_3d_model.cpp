@@ -225,6 +225,28 @@ bool PANEL_FP_PROPERTIES_3D_MODEL::TransferDataToWindow()
     PCB_LAYER_ID layer = body ? body->m_layer : UNDEFINED_LAYER;
     int          selection = 0; // Auto
 
+    // A user layer can hold an outline of its own, so offer the ones this board has enabled.
+    // The body's own layer is offered too, in case the board no longer has it enabled.
+    if( BOARD* board = m_frame->GetBoard() )
+    {
+        LSET userLayers;
+
+        for( PCB_LAYER_ID userLayer : board->GetEnabledLayers() )
+        {
+            if( IsUserLayer( userLayer ) )
+                userLayers.set( userLayer );
+        }
+
+        if( IsUserLayer( layer ) )
+            userLayers.set( layer );
+
+        for( PCB_LAYER_ID userLayer : userLayers )
+        {
+            m_extrusionLayers.push_back( userLayer );
+            m_extrusionLayerChoice->Append( board->GetLayerName( userLayer ) );
+        }
+    }
+
     for( size_t i = 0; i < m_extrusionLayers.size(); i++ )
     {
         if( m_extrusionLayers[i] == layer )
