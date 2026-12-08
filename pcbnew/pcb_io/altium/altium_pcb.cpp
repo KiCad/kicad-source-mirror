@@ -2971,6 +2971,56 @@ ALTIUM_PCB::HelperEmbedBody6Model( FOOTPRINT* aFootprint, const ACOMPONENTBODY6&
 }
 
 
+/**
+ * Settings that put a component body's model on its footprint.
+ *
+ * @param aOrigin what the body position is measured from: the footprint's own position on a
+ *                board, and the origin in a library, where the footprint is built there.
+ * @param aBoardThickness how far down a body projected onto the other side goes, in mm.
+ * @param aLink the embedded file the model is read from.
+ */
+static FP_3DMODEL makeBody6ModelSettings( const ACOMPONENTBODY6& aElem, const FOOTPRINT& aFootprint,
+                                          const VECTOR2I& aOrigin, double aBoardThickness, const wxString& aLink )
+{
+    FP_3DMODEL modelSettings;
+
+    modelSettings.m_Filename = aLink;
+
+    modelSettings.m_Offset.x = pcbIUScale.IUTomm( KiROUND( aElem.modelPosition.x - aOrigin.x ) );
+    modelSettings.m_Offset.y = -pcbIUScale.IUTomm( KiROUND( aElem.modelPosition.y - aOrigin.y ) );
+    modelSettings.m_Offset.z = pcbIUScale.IUTomm( KiROUND( aElem.modelPosition.z ) );
+
+    EDA_ANGLE orientation = aFootprint.GetOrientation();
+
+    if( aFootprint.IsFlipped() )
+    {
+        modelSettings.m_Offset.y = -modelSettings.m_Offset.y;
+        orientation = -orientation;
+    }
+
+    VECTOR3D modelRotation( aElem.modelRotation );
+
+    if( ( aElem.body_projection == 1 ) != aFootprint.IsFlipped() )
+    {
+        modelRotation.x += 180;
+        modelRotation.z = -modelRotation.z;
+
+        modelSettings.m_Offset.z = -aBoardThickness - modelSettings.m_Offset.z;
+    }
+
+    RotatePoint( &modelSettings.m_Offset.x, &modelSettings.m_Offset.y, orientation );
+
+    modelSettings.m_Rotation.x = normalizeAngleDegrees( -modelRotation.x, -180, 180 );
+    modelSettings.m_Rotation.y = normalizeAngleDegrees( -modelRotation.y, -180, 180 );
+    modelSettings.m_Rotation.z =
+            normalizeAngleDegrees( -modelRotation.z + aElem.rotation + orientation.AsDegrees(), -180, 180 );
+
+    modelSettings.m_Opacity = aElem.body_opacity_3d;
+
+    return modelSettings;
+}
+
+
 void ALTIUM_PCB::ConvertComponentBody6ToFootprintItem( const ALTIUM_PCB_COMPOUND_FILE& aAltiumPcbFile,
                                                        FOOTPRINT* aFootprint,
                                                        const ACOMPONENTBODY6& aElem )
@@ -3020,42 +3070,9 @@ void ALTIUM_PCB::ConvertComponentBody6ToFootprintItem( const ALTIUM_PCB_COMPOUND
     if( isNew )
         EMBEDDED_FILES::CompressAndEncode( *file );
 
-    FP_3DMODEL modelSettings;
-
-    modelSettings.m_Filename = file->GetLink();
-
-    modelSettings.m_Offset.x = pcbIUScale.IUTomm( (int) aElem.modelPosition.x );
-    modelSettings.m_Offset.y = -pcbIUScale.IUTomm( (int) aElem.modelPosition.y );
-    modelSettings.m_Offset.z = pcbIUScale.IUTomm( (int) aElem.modelPosition.z );
-
-    EDA_ANGLE orientation = aFootprint->GetOrientation();
-
-    if( aFootprint->IsFlipped() )
-    {
-        modelSettings.m_Offset.y = -modelSettings.m_Offset.y;
-        orientation              = -orientation;
-    }
-
-    VECTOR3D modelRotation( aElem.modelRotation );
-
-    if( ( aElem.body_projection == 1 ) != aFootprint->IsFlipped() )
-    {
-        modelRotation.x += 180;
-        modelRotation.z = -modelRotation.z;
-
-        modelSettings.m_Offset.z = -DEFAULT_BOARD_THICKNESS_MM - modelSettings.m_Offset.z;
-    }
-
-    RotatePoint( &modelSettings.m_Offset.x, &modelSettings.m_Offset.y, orientation );
-
-    modelSettings.m_Rotation.x = normalizeAngleDegrees( -modelRotation.x, -180, 180 );
-    modelSettings.m_Rotation.y = normalizeAngleDegrees( -modelRotation.y, -180, 180 );
-    modelSettings.m_Rotation.z = normalizeAngleDegrees( -modelRotation.z + aElem.rotation
-                                                                         + orientation.AsDegrees(),
-                                                                           -180, 180 );
-    modelSettings.m_Opacity = aElem.body_opacity_3d;
-
-    aFootprint->Models().push_back( modelSettings );
+    // A library footprint is built around the origin, and has no board to take a thickness from
+    aFootprint->Models().push_back( makeBody6ModelSettings( aElem, *aFootprint, VECTOR2I( 0, 0 ),
+                                                            DEFAULT_BOARD_THICKNESS_MM, file->GetLink() ) );
 }
 
 
@@ -3144,46 +3161,9 @@ void ALTIUM_PCB::ParseComponentsBodies6Data( const ALTIUM_PCB_COMPOUND_FILE&    
                     } ) );
         }
 
-        FP_3DMODEL modelSettings;
-
-        modelSettings.m_Filename = file->GetLink();
-        VECTOR2I fpPosition = footprint->GetPosition();
-
-        modelSettings.m_Offset.x =
-                pcbIUScale.IUTomm( KiROUND( elem.modelPosition.x - fpPosition.x ) );
-        modelSettings.m_Offset.y =
-                -pcbIUScale.IUTomm( KiROUND( elem.modelPosition.y - fpPosition.y ) );
-        modelSettings.m_Offset.z = pcbIUScale.IUTomm( KiROUND( elem.modelPosition.z ) );
-
-        EDA_ANGLE orientation = footprint->GetOrientation();
-
-        if( footprint->IsFlipped() )
-        {
-            modelSettings.m_Offset.y = -modelSettings.m_Offset.y;
-            orientation              = -orientation;
-        }
-
-        if( ( elem.body_projection == 1 ) != footprint->IsFlipped() )
-        {
-            elem.modelRotation.x += 180;
-            elem.modelRotation.z = -elem.modelRotation.z;
-
-            modelSettings.m_Offset.z =
-                    -pcbIUScale.IUTomm( m_board->GetDesignSettings().GetBoardThickness() )
-                    - modelSettings.m_Offset.z;
-        }
-
-        RotatePoint( &modelSettings.m_Offset.x, &modelSettings.m_Offset.y, orientation );
-
-        modelSettings.m_Rotation.x = normalizeAngleDegrees( -elem.modelRotation.x, -180, 180 );
-        modelSettings.m_Rotation.y = normalizeAngleDegrees( -elem.modelRotation.y, -180, 180 );
-        modelSettings.m_Rotation.z = normalizeAngleDegrees( -elem.modelRotation.z + elem.rotation
-                                                                                  + orientation.AsDegrees(),
-                                                                                   -180, 180 );
-
-        modelSettings.m_Opacity = elem.body_opacity_3d;
-
-        footprint->Models().push_back( modelSettings );
+        footprint->Models().push_back( makeBody6ModelSettings(
+                elem, *footprint, footprint->GetPosition(),
+                pcbIUScale.IUTomm( m_board->GetDesignSettings().GetBoardThickness() ), file->GetLink() ) );
     }
 
     embeddedFutures.wait();
