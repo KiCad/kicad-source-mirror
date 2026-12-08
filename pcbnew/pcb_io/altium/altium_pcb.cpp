@@ -2877,7 +2877,7 @@ bool ALTIUM_PCB::HelperCreateBody6Step( const ACOMPONENTBODY6& aElem, std::vecto
 {
     // A generated model carries its colour inside the file, so one has to be chosen even where
     // the record leaves it open
-    const KIGFX::COLOR4D color = aElem.body_color_3d >= 0
+    const KIGFX::COLOR4D color = aElem.body_color_override && aElem.body_color_3d >= 0
                                          ? ALTIUM_PROPS_UTILS::ConvertColor( aElem.body_color_3d )
                                          : EXTRUDED_3D_BODY::GetDefaultColor( EXTRUSION_MATERIAL::PLASTIC );
 
