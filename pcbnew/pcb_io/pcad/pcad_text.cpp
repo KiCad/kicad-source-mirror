@@ -23,6 +23,7 @@
 
 #include <common.h>
 #include <board.h>
+#include <footprint.h>
 #include <pcb_text.h>
 #include <xnode.h>
 
@@ -108,14 +109,21 @@ void PCAD_TEXT::AddToBoard( FOOTPRINT* aFootprint )
     pcbtxt->SetTextThickness( m_Name.textstrokeWidth );
 
     SetTextJustify( pcbtxt, m_Name.justify );
-    pcbtxt->SetTextPos( VECTOR2I( m_Name.textPositionX, m_Name.textPositionY ) );
 
+    VECTOR2I  pos( m_Name.textPositionX, m_Name.textPositionY );
+    EDA_ANGLE angle = m_Name.mirror ? ANGLE_360 - m_Name.textRotation : m_Name.textRotation;
+
+    // Footprint texts are in pattern coordinates, like the pads and lines
+    if( aFootprint )
+    {
+        RotatePoint( pos, aFootprint->GetOrientation() );
+        pos += aFootprint->GetPosition();
+        angle += aFootprint->GetOrientation();
+    }
+
+    pcbtxt->SetTextPos( pos );
     pcbtxt->SetMirrored( m_Name.mirror );
-
-    if( pcbtxt->IsMirrored() )
-        pcbtxt->SetTextAngle( ANGLE_360 - m_Name.textRotation );
-    else
-        pcbtxt->SetTextAngle( m_Name.textRotation );
+    pcbtxt->SetTextAngle( angle );
 
     pcbtxt->SetLayer( m_KiCadLayer );
 }

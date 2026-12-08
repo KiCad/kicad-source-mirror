@@ -301,6 +301,7 @@ set( QA_PCBNEW_SRCS
     pcb_io/altium/test_altium_pcb_import.cpp
     pcb_io/altium/test_altium_custom_pad_issue23933.cpp
     pcb_io/cadstar/test_cadstar_footprints.cpp
+    pcb_io/pcad/test_pcad_text_position.cpp
     pcb_io/eagle/test_eagle_board_import.cpp
     pcb_io/eagle/test_eagle_binary_import.cpp
     pcb_io/eagle/test_eagle_lbr_import.cpp

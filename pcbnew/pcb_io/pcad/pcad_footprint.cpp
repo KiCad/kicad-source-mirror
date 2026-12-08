@@ -571,8 +571,6 @@ void PCAD_FOOTPRINT::AddToBoard( FOOTPRINT* aFootprint )
     // No nested footprints....
     wxCHECK( aFootprint == nullptr, /* void */ );
 
-    EDA_ANGLE r;
-
     // transform text positions
     CorrectTextPosition( &m_Name );
     RotatePoint( &m_Name.correctedPositionX, &m_Name.correctedPositionY, -m_Rotation );
@@ -604,8 +602,7 @@ void PCAD_FOOTPRINT::AddToBoard( FOOTPRINT* aFootprint )
     else
         SetTextSizeFromStrokeFontHeight( ref_text, m_Name.textHeight );
 
-    r = m_Name.textRotation - m_Rotation;
-    ref_text->SetTextAngle( r );
+    ref_text->SetTextAngle( m_Name.textRotation );
     ref_text->SetKeepUpright( false );
 
     ref_text->SetItalic( m_Name.isItalic );
@@ -629,8 +626,7 @@ void PCAD_FOOTPRINT::AddToBoard( FOOTPRINT* aFootprint )
     else
         SetTextSizeFromStrokeFontHeight( val_text, m_Value.textHeight );
 
-    r = m_Value.textRotation - m_Rotation;
-    val_text->SetTextAngle( r );
+    val_text->SetTextAngle( m_Value.textRotation );
     val_text->SetKeepUpright( false );
 
     val_text->SetItalic( m_Value.isItalic );

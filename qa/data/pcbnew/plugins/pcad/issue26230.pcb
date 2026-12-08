@@ -1,0 +1,73 @@
+ACCEL_ASCII "minimal_pcad_refdes.pcb"
+
+(asciiHeader 
+  (asciiVersion 3 0)
+  (timeStamp 2026 1 1 0 0 0)
+  (program "P-CAD 2006 PCB" "19.02.9589")
+  (fileAuthor "")
+  (headerString "")
+  (fileUnits mm)
+)
+(library "Library_1"
+  (padStyleDef "(Default)"
+    (holeDiam 0.8)
+    (StartRange 1)
+    (EndRange 2)
+    (padShape (layerNumRef 1) (padShapeType Ellipse) (shapeWidth 1.2) (shapeHeight 1.2) )
+    (padShape (layerNumRef 2) (padShapeType Ellipse) (shapeWidth 1.2) (shapeHeight 1.2) )
+  )
+  (textStyleDef "(Default)"
+    (font 
+      (fontType Stroke)
+      (fontFamily SanSerif)
+      (fontFace "QUALITY")
+      (fontHeight 1.27)
+      (strokeWidth 0.15)
+    )
+    (textStyleAllowTType False)
+    (textStyleDisplayTType False)
+  )
+  (patternDefExtended "TESTPAT_1"
+    (originalName "TESTPAT")
+    (patternGraphicsNameRef "Primary")
+    (patternGraphicsDef 
+      (patternGraphicsNameDef "Primary")
+      (multiLayer 
+        (pad (padNum 1) (padStyleRef "(Default)") (pt 0 0) )
+        (pad (padNum 2) (padStyleRef "(Default)") (pt 2.54 0) )
+      )
+      (layerContents 
+        (layerNumRef 6)
+        (text (pt 1.27 2.0) "PIN1" (textStyleRef "(Default)") (rotation 30.0) )
+        (line (pt -1.0 -1.0) (pt 3.54 -1.0) (width 0.15) )
+        (line (pt 3.54 -1.0) (pt 3.54 3.0) (width 0.15) )
+      )
+    )
+  )
+)
+(netlist 
+)
+(pcbDesign "PcbDesign_1"
+  (layerDef "TOP" (layerNum 1) (layerType Signal) )
+  (layerDef "BOTTOM" (layerNum 2) (layerType Signal) )
+  (layerDef "BOARD" (layerNum 3) (layerType NonSignal) )
+  (layerDef "TOP MASK" (layerNum 4) (layerType NonSignal) )
+  (layerDef "BOT MASK" (layerNum 5) (layerType NonSignal) )
+  (layerDef "TOP SILK" (layerNum 6) (layerType NonSignal) )
+  (layerDef "BOT SILK" (layerNum 7) (layerType NonSignal) )
+  (multiLayer 
+    (pattern (patternRef "TESTPAT_1") (refDesRef "U1") (pt 20 20) (rotation 90.0) (patternGraphicsNameRef "Primary")
+      (patternGraphicsRef 
+        (patternGraphicsNameRef "Primary")
+        (attr "RefDes" "U1" (pt 5.0 0.0) (rotation 0.0) (isVisible True) (justify Center) (textStyleRef "(Default)") )
+      )
+    )
+  )
+  (layerContents 
+    (layerNumRef 3)
+    (line (pt 0 0) (pt 40 0) (width 0.2) )
+    (line (pt 40 0) (pt 40 40) (width 0.2) )
+    (line (pt 40 40) (pt 0 40) (width 0.2) )
+    (line (pt 0 40) (pt 0 0) (width 0.2) )
+  )
+)
