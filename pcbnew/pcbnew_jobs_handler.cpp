@@ -789,8 +789,10 @@ int PCBNEW_JOBS_HANDLER::JobExportBom( JOB* aJob )
 
     wxString currentVariant = aBomJob->GetSelectedVariant();
 
-    if( !currentVariant.IsEmpty() && currentVariant != wxS( "all" ) )
-        board->SetCurrentVariant( currentVariant );
+    SCOPED_BOARD_VARIANT variantScope( *board );
+
+    if( currentVariant != wxS( "all" ) )
+        variantScope.Select( currentVariant );
 
     FOOTPRINT_REFERENCE_LIST referenceList;
 
@@ -1153,8 +1155,8 @@ int PCBNEW_JOBS_HANDLER::JobExportStep( JOB* aJob )
     if( !brd )
         return CLI::EXIT_CODES::ERR_INVALID_INPUT_FILE;
 
-    if( !aStepJob->m_variant.IsEmpty() )
-        brd->SetCurrentVariant( aStepJob->m_variant );
+    SCOPED_BOARD_VARIANT variantScope( *brd );
+    variantScope.Select( aStepJob->m_variant );
 
     if( aStepJob->GetConfiguredOutputPath().IsEmpty() )
     {
@@ -1279,8 +1281,8 @@ int PCBNEW_JOBS_HANDLER::JobExportRender( JOB* aJob )
     if( !brd )
         return CLI::EXIT_CODES::ERR_INVALID_INPUT_FILE;
 
-    if( !aRenderJob->m_variant.IsEmpty() )
-        brd->SetCurrentVariant( aRenderJob->m_variant );
+    SCOPED_BOARD_VARIANT variantScope( *brd );
+    variantScope.Select( aRenderJob->m_variant );
 
     if( aRenderJob->GetConfiguredOutputPath().IsEmpty() )
     {
@@ -1631,8 +1633,8 @@ int PCBNEW_JOBS_HANDLER::JobExportSvg( JOB* aJob )
     if( !brd )
         return CLI::EXIT_CODES::ERR_INVALID_INPUT_FILE;
 
-    if( !aSvgJob->m_variant.IsEmpty() )
-        brd->SetCurrentVariant( aSvgJob->m_variant );
+    SCOPED_BOARD_VARIANT variantScope( *brd );
+    variantScope.Select( aSvgJob->m_variant );
 
     const bool isSingle = aSvgJob->m_genMode == JOB_EXPORT_PCB_SVG::GEN_MODE::SINGLE;
     const bool useVarOverrides = isSingle;
@@ -1671,8 +1673,8 @@ int PCBNEW_JOBS_HANDLER::JobExportDxf( JOB* aJob )
     if( !brd )
         return CLI::EXIT_CODES::ERR_INVALID_INPUT_FILE;
 
-    if( !aDxfJob->m_variant.IsEmpty() )
-        brd->SetCurrentVariant( aDxfJob->m_variant );
+    SCOPED_BOARD_VARIANT variantScope( *brd );
+    variantScope.Select( aDxfJob->m_variant );
 
     TOOL_MANAGER* toolManager = getToolManager( brd );
 
@@ -1713,8 +1715,8 @@ int PCBNEW_JOBS_HANDLER::JobExportPdf( JOB* aJob )
     if( !brd )
         return CLI::EXIT_CODES::ERR_INVALID_INPUT_FILE;
 
-    if( !pdfJob->m_variant.IsEmpty() )
-        brd->SetCurrentVariant( pdfJob->m_variant );
+    SCOPED_BOARD_VARIANT variantScope( *brd );
+    variantScope.Select( pdfJob->m_variant );
 
     TOOL_MANAGER* toolManager = getToolManager( brd );
 
@@ -1766,8 +1768,8 @@ int PCBNEW_JOBS_HANDLER::JobExportPng( JOB* aJob )
     if( !brd )
         return CLI::EXIT_CODES::ERR_INVALID_INPUT_FILE;
 
-    if( !pngJob->m_variant.IsEmpty() )
-        brd->SetCurrentVariant( pngJob->m_variant );
+    SCOPED_BOARD_VARIANT variantScope( *brd );
+    variantScope.Select( pngJob->m_variant );
 
     TOOL_MANAGER* toolManager = getToolManager( brd );
 
@@ -1808,8 +1810,8 @@ int PCBNEW_JOBS_HANDLER::JobExportPs( JOB* aJob )
     if( !brd )
         return CLI::EXIT_CODES::ERR_INVALID_INPUT_FILE;
 
-    if( !psJob->m_variant.IsEmpty() )
-        brd->SetCurrentVariant( psJob->m_variant );
+    SCOPED_BOARD_VARIANT variantScope( *brd );
+    variantScope.Select( psJob->m_variant );
 
     TOOL_MANAGER* toolManager = getToolManager( brd );
 
@@ -1851,8 +1853,8 @@ int PCBNEW_JOBS_HANDLER::JobExportGerbers( JOB* aJob )
     if( !brd )
         return CLI::EXIT_CODES::ERR_INVALID_INPUT_FILE;
 
-    if( !aGerberJob->m_variant.IsEmpty() )
-        brd->SetCurrentVariant( aGerberJob->m_variant );
+    SCOPED_BOARD_VARIANT variantScope( *brd );
+    variantScope.Select( aGerberJob->m_variant );
 
     wxString outPath = resolveJobOutputPath( aJob, brd, &aGerberJob->m_drawingSheet );
 
@@ -2315,8 +2317,8 @@ int PCBNEW_JOBS_HANDLER::JobExportGerber( JOB* aJob )
     if( !brd )
         return CLI::EXIT_CODES::ERR_INVALID_INPUT_FILE;
 
-    if( !aGerberJob->m_variant.IsEmpty() )
-        brd->SetCurrentVariant( aGerberJob->m_variant );
+    SCOPED_BOARD_VARIANT variantScope( *brd );
+    variantScope.Select( aGerberJob->m_variant );
 
     TOOL_MANAGER* toolManager = getToolManager( brd );
 
@@ -3272,16 +3274,10 @@ int PCBNEW_JOBS_HANDLER::JobExportIpc2581( JOB* aJob )
     if( !brd )
         return CLI::EXIT_CODES::ERR_INVALID_INPUT_FILE;
 
-    struct VARIANT_RESTORE
-    {
-        BOARD*   m_board;
-        wxString m_variant;
-
-        ~VARIANT_RESTORE() { m_board->SetCurrentVariant( m_variant ); }
-    } restore{ brd, brd->GetCurrentVariant() };
+    SCOPED_BOARD_VARIANT variantScope( *brd );
 
     if( !job->m_variantNames.empty() )
-        brd->SetCurrentVariant( job->m_variantNames.front() );
+        variantScope.Select( job->m_variantNames.front() );
 
     if( job->GetConfiguredOutputPath().IsEmpty() )
     {

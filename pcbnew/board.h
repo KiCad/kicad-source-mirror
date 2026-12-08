@@ -2007,7 +2007,21 @@ public:
         m_board.SetCurrentVariant( aVariant );
     }
 
+    /// Leaves the board's variant as it is until Select is called
+    explicit SCOPED_BOARD_VARIANT( BOARD& aBoard ) :
+            m_board( aBoard ),
+            m_previous( aBoard.GetCurrentVariant() )
+    {
+    }
+
     ~SCOPED_BOARD_VARIANT() { m_board.SetCurrentVariant( m_previous ); }
+
+    /// An empty name keeps the variant the board shows
+    void Select( const wxString& aVariant )
+    {
+        if( !aVariant.IsEmpty() )
+            m_board.SetCurrentVariant( aVariant );
+    }
 
     SCOPED_BOARD_VARIANT( const SCOPED_BOARD_VARIANT& ) = delete;
     SCOPED_BOARD_VARIANT& operator=( const SCOPED_BOARD_VARIANT& ) = delete;
