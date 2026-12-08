@@ -43,6 +43,8 @@
 #include <XCAFDoc_ColorTool.hxx>
 #include <XCAFDoc_DocumentTool.hxx>
 #include <XCAFDoc_ShapeTool.hxx>
+#include <gp_Ax2.hxx>
+#include <gp_Dir.hxx>
 #include <gp_Pnt.hxx>
 #include <gp_Vec.hxx>
 
@@ -196,17 +198,19 @@ bool BuildExtrudedStepModel( const std::vector<VECTOR2I>& aOutline, int aBottomZ
 }
 
 
-bool BuildCylinderStepModel( int aRadius, int aHeight, const KIGFX::COLOR4D& aColor, std::vector<char>& aStepData,
-                             wxString* aError )
+bool BuildCylinderStepModel( int aRadius, int aBottomZ, int aTopZ, const KIGFX::COLOR4D& aColor,
+                             std::vector<char>& aStepData, wxString* aError )
 {
-    if( aRadius <= 0 || aHeight <= 0 )
+    if( aRadius <= 0 || aTopZ <= aBottomZ )
         return false;
 
     TopoDS_Shape shape;
 
     try
     {
-        shape = BRepPrimAPI_MakeCylinder( pcbIUScale.IUTomm( aRadius ), pcbIUScale.IUTomm( aHeight ) );
+        gp_Ax2 base( gp_Pnt( 0, 0, pcbIUScale.IUTomm( aBottomZ ) ), gp_Dir( 0, 0, 1 ) );
+
+        shape = BRepPrimAPI_MakeCylinder( base, pcbIUScale.IUTomm( aRadius ), pcbIUScale.IUTomm( aTopZ - aBottomZ ) );
     }
     catch( const Standard_Failure& e )
     {
@@ -220,7 +224,8 @@ bool BuildCylinderStepModel( int aRadius, int aHeight, const KIGFX::COLOR4D& aCo
 }
 
 
-bool BuildSphereStepModel( int aRadius, const KIGFX::COLOR4D& aColor, std::vector<char>& aStepData, wxString* aError )
+bool BuildSphereStepModel( int aRadius, int aCentreZ, const KIGFX::COLOR4D& aColor, std::vector<char>& aStepData,
+                           wxString* aError )
 {
     if( aRadius <= 0 )
         return false;
@@ -229,7 +234,7 @@ bool BuildSphereStepModel( int aRadius, const KIGFX::COLOR4D& aColor, std::vecto
 
     try
     {
-        shape = BRepPrimAPI_MakeSphere( pcbIUScale.IUTomm( aRadius ) );
+        shape = BRepPrimAPI_MakeSphere( gp_Pnt( 0, 0, pcbIUScale.IUTomm( aCentreZ ) ), pcbIUScale.IUTomm( aRadius ) );
     }
     catch( const Standard_Failure& e )
     {

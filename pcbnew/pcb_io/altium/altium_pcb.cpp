@@ -2903,11 +2903,13 @@ bool ALTIUM_PCB::HelperCreateBody6Step( const ACOMPONENTBODY6& aElem, std::vecto
     }
 
     case ALTIUM_MODEL_TYPE::CYLINDER:
-        ok = BuildCylinderStepModel( aElem.modelCylinderRadius, aElem.modelCylinderHeight, color, aStepData, &error );
+        ok = BuildCylinderStepModel( aElem.modelCylinderRadius, aElem.standoff_height,
+                                     aElem.standoff_height + aElem.modelCylinderHeight, color, aStepData, &error );
         break;
 
     case ALTIUM_MODEL_TYPE::SPHERE:
-        ok = BuildSphereStepModel( aElem.modelSphereRadius, color, aStepData, &error );
+        ok = BuildSphereStepModel( aElem.modelSphereRadius, aElem.standoff_height + aElem.modelSphereRadius, color,
+                                   aStepData, &error );
         break;
 
     default: break;

@@ -53,13 +53,13 @@ bool BuildExtrudedStepModel( const std::vector<VECTOR2I>& aOutline, int aBottomZ
  *
  * @see BuildExtrudedStepModel for the shared parameters.
  */
-bool BuildCylinderStepModel( int aRadius, int aHeight, const KIGFX::COLOR4D& aColor, std::vector<char>& aStepData,
-                             wxString* aError = nullptr );
+bool BuildCylinderStepModel( int aRadius, int aBottomZ, int aTopZ, const KIGFX::COLOR4D& aColor,
+                             std::vector<char>& aStepData, wxString* aError = nullptr );
 
 /**
- * Build a model of a sphere centred on the body's own origin.
+ * Build a model of a sphere, centred @p aCentreZ above the board.
  *
  * @see BuildExtrudedStepModel for the shared parameters.
  */
-bool BuildSphereStepModel( int aRadius, const KIGFX::COLOR4D& aColor, std::vector<char>& aStepData,
+bool BuildSphereStepModel( int aRadius, int aCentreZ, const KIGFX::COLOR4D& aColor, std::vector<char>& aStepData,
                            wxString* aError = nullptr );

@@ -383,6 +383,35 @@ BOOST_AUTO_TEST_CASE( BodyOutlineLayerAvoidsTheMechanicalLayers )
 }
 
 
+BOOST_AUTO_TEST_CASE( GeneratedBodyModelSitsOnItsStandoff )
+{
+    BOARD                 board;
+    LAYER_MAPPING_HANDLER layerMappingHandler;
+    ALTIUM_PCB            importer( &board, nullptr, layerMappingHandler );
+
+    auto sphereAt = [&]( const std::string& aStandoff, std::vector<char>& aStepData )
+    {
+        size_t                  totalSize = 0;
+        std::unique_ptr<char[]> content = makeComponentBodyRecord(
+                "|MODEL.MODELTYPE=3|MODEL.SPHERE.RADIUS=19.685mil|STANDOFFHEIGHT=" + aStandoff, true, totalSize );
+
+        ALTIUM_BINARY_PARSER reader( content, totalSize );
+        ACOMPONENTBODY6      sphere( reader );
+
+        BOOST_REQUIRE( !reader.HasParsingError() );
+        BOOST_REQUIRE( createBodyStep( importer, sphere, aStepData ) );
+    };
+
+    std::vector<char> onTheBoard;
+    std::vector<char> raised;
+
+    sphereAt( "0mil", onTheBoard );
+    sphereAt( "39.37mil", raised );
+
+    BOOST_CHECK( onTheBoard != raised );
+}
+
+
 /**
  * A ComponentBodies6 record that ends at its properties, with no outline block behind them.
  * Reading the point count regardless walks past the end of the subrecord, which the parser
