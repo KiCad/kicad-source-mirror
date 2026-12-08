@@ -20,17 +20,13 @@
 
 #pragma once
 
-#include "string_any_map.h"
-
-
 #include <array>
 #include <concepts>
 #include <cstdint>
+#include <cstring>
 #include <optional>
-#include <memory>
-#include <stdexcept>
 #include <string>
-#include <unordered_map>
+#include <utility>
 #include <variant>
 #include <vector>
 
@@ -1644,6 +1640,29 @@ struct BLK_0x1C_PADSTACK
             }
         };
         return std::visit( Visitor{}, m_Header );
+    }
+
+    /**
+     * Fetch a component of the padstack's component table.
+     *
+     * If an invalid layer or slot is specified, a null component is returned.
+     *
+     * @param aLayer is the copper layer index within the stack (not a PCB_LAYER_ID)
+     * @param aSlot is the component's role within the layer's group.
+     */
+    const PADSTACK_COMPONENT& GetLayerComponent( size_t aLayer, LAYER_COMP_SLOT aSlot ) const
+    {
+        static const PADSTACK_COMPONENT nullComponent{};
+
+        if( static_cast<size_t>( aSlot ) >= m_NumCompsPerLayer )
+            return nullComponent;
+
+        const size_t index = m_NumFixedCompEntries + aLayer * m_NumCompsPerLayer + static_cast<size_t>( aSlot );
+
+        if( index >= m_Components.size() )
+            return nullComponent;
+
+        return m_Components[index];
     }
 };
 

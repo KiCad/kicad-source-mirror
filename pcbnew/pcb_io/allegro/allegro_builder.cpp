@@ -2918,6 +2918,169 @@ const BLK_0x07_COMPONENT_INST* BOARD_BUILDER::getFpInstRef( const BLK_0x2D_FOOTP
 }
 
 
+std::unique_ptr<PADSTACK::COPPER_LAYER_PROPS> BOARD_BUILDER::propsFromComponent( const PADSTACK_COMPONENT& aComp,
+                                                                                 const wxString&           aContext )
+{
+    std::unique_ptr<PADSTACK::COPPER_LAYER_PROPS> props = std::make_unique<PADSTACK::COPPER_LAYER_PROPS>();
+
+    switch( aComp.m_Type )
+    {
+    case PADSTACK_COMPONENT::TYPE_RECTANGLE:
+        props->shape.shape = PAD_SHAPE::RECTANGLE;
+        props->shape.size = scaleSize( VECTOR2I{ aComp.m_W, aComp.m_H } );
+        props->shape.offset = scale( VECTOR2I{ aComp.m_OffsetX, aComp.m_OffsetY } );
+        break;
+    case PADSTACK_COMPONENT::TYPE_SQUARE:
+        props->shape.shape = PAD_SHAPE::RECTANGLE;
+        props->shape.size = scaleSize( VECTOR2I{ aComp.m_W, aComp.m_W } );
+        props->shape.offset = scale( VECTOR2I{ aComp.m_OffsetX, aComp.m_OffsetY } );
+        break;
+    case PADSTACK_COMPONENT::TYPE_CIRCLE:
+        props->shape.shape = PAD_SHAPE::CIRCLE;
+        props->shape.size = scaleSize( VECTOR2I{ aComp.m_W, aComp.m_H } );
+        props->shape.offset = scale( VECTOR2I{ aComp.m_OffsetX, aComp.m_OffsetY } );
+        break;
+    case PADSTACK_COMPONENT::TYPE_OBLONG_X:
+    case PADSTACK_COMPONENT::TYPE_OBLONG_Y:
+        props->shape.shape = PAD_SHAPE::OVAL;
+        props->shape.size = scaleSize( VECTOR2I{ aComp.m_W, aComp.m_H } );
+        props->shape.offset = scale( VECTOR2I{ aComp.m_OffsetX, aComp.m_OffsetY } );
+        break;
+    case PADSTACK_COMPONENT::TYPE_ROUNDED_RECTANGLE:
+    {
+        props->shape.shape = PAD_SHAPE::ROUNDRECT;
+        props->shape.size = scaleSize( VECTOR2I{ aComp.m_W, aComp.m_H } );
+        props->shape.offset = scale( VECTOR2I{ aComp.m_OffsetX, aComp.m_OffsetY } );
+
+        int minDim = std::min( std::abs( aComp.m_W ), std::abs( aComp.m_H ) );
+
+        if( aComp.m_Z1.has_value() && aComp.m_Z1.value() > 0 && minDim > 0 )
+            props->shape.round_rect_radius_ratio = aComp.m_Z1.value() / (double) minDim;
+        else
+            props->shape.round_rect_radius_ratio = 0.25;
+
+        break;
+    }
+    case PADSTACK_COMPONENT::TYPE_CHAMFERED_RECTANGLE:
+    {
+        props->shape.shape = PAD_SHAPE::CHAMFERED_RECT;
+        props->shape.size = scaleSize( VECTOR2I{ aComp.m_W, aComp.m_H } );
+        props->shape.offset = scale( VECTOR2I{ aComp.m_OffsetX, aComp.m_OffsetY } );
+
+        int minDim = std::min( std::abs( aComp.m_W ), std::abs( aComp.m_H ) );
+
+        if( aComp.m_Z1.has_value() && aComp.m_Z1.value() > 0 && minDim > 0 )
+            props->shape.chamfered_rect_ratio = aComp.m_Z1.value() / (double) minDim;
+        else
+            props->shape.chamfered_rect_ratio = 0.25;
+
+        props->shape.chamfered_rect_positions = RECT_CHAMFER_ALL;
+        break;
+    }
+    case PADSTACK_COMPONENT::TYPE_OCTAGON:
+    {
+        // Approximate octagon as a round rectangle with ~29.3% corner radius
+        // (tan(22.5°) ≈ 0.414, half of that as ratio ≈ 0.207, but visually 0.293 is closer)
+        props->shape.shape = PAD_SHAPE::CHAMFERED_RECT;
+        props->shape.size = scaleSize( VECTOR2I{ aComp.m_W, aComp.m_H } );
+        props->shape.offset = scale( VECTOR2I{ aComp.m_OffsetX, aComp.m_OffsetY } );
+        props->shape.chamfered_rect_ratio = 1.0 - 1.0 / sqrt( 2.0 );
+        props->shape.chamfered_rect_positions = RECT_CHAMFER_ALL;
+        break;
+    }
+    case PADSTACK_COMPONENT::TYPE_SHAPE_SYMBOL:
+    {
+        // Custom shape defined by a 0x28 polygon. Walk the shape's segments and build
+        // a polygon primitive for this pad.
+        const BLK_0x28_SHAPE* shapeData = expectBlockByKey<BLK_0x28_SHAPE>( aComp.m_ShapePtr );
+
+        if( !shapeData )
+        {
+            wxLogTrace( traceAllegroBuilder, wxT( "SHAPE_SYMBOL in %s has no 0x28 shape at %#010x" ), aContext,
+                        aComp.m_ShapePtr );
+            break;
+        }
+
+        SHAPE_LINE_CHAIN outline = buildSegmentChain( shapeData->m_FirstSegmentPtr );
+
+        if( outline.PointCount() >= 3 )
+        {
+            outline.SetClosed( true );
+
+            // A custom pad ignores the shape offset, so it moves the outline instead
+            outline.Move( scale( VECTOR2I{ aComp.m_OffsetX, aComp.m_OffsetY } ) );
+
+            props->shape.shape = PAD_SHAPE::CUSTOM;
+            props->shape.anchor_shape = PAD_SHAPE::CIRCLE;
+
+            // Anchor size based on the shape's bounding box center
+            BOX2I bbox = outline.BBox();
+            int   anchorSize = static_cast<int>( std::min( bbox.GetWidth(), bbox.GetHeight() ) / 4 );
+
+            if( anchorSize < 1 )
+                anchorSize = 1;
+
+            props->shape.size = VECTOR2I( anchorSize, anchorSize );
+
+            std::shared_ptr<PCB_SHAPE> poly = std::make_shared<PCB_SHAPE>( nullptr, SHAPE_T::POLY );
+            poly->SetPolyShape( SHAPE_POLY_SET( outline ) );
+            poly->SetFilled( true );
+            poly->SetWidth( 0 );
+            props->custom_shapes.push_back( poly );
+        }
+        else
+        {
+            wxLogTrace( traceAllegroBuilder, wxT( "SHAPE_SYMBOL in %s produced only %d points" ), aContext,
+                        outline.PointCount() );
+        }
+
+        break;
+    }
+    case PADSTACK_COMPONENT::TYPE_PENTAGON:
+    {
+        props->shape.shape = PAD_SHAPE::CUSTOM;
+        props->shape.anchor_shape = PAD_SHAPE::CIRCLE;
+
+        const int w = std::max( aComp.m_W, 300 );
+        const int h = std::max( aComp.m_H, 220 );
+
+        SHAPE_LINE_CHAIN outline;
+        auto             S = [&]( int x, int y )
+        {
+            return scale( VECTOR2I{ x, y } );
+        };
+
+        // Regular pentagon with flat bottom edge
+        outline.Append( S( 0, -h / 2 ) );
+        outline.Append( S( w / 2, -h / 6 ) );
+        outline.Append( S( w / 3, h / 2 ) );
+        outline.Append( S( -w / 3, h / 2 ) );
+        outline.Append( S( -w / 2, -h / 6 ) );
+        outline.SetClosed( true );
+        outline.Move( S( aComp.m_OffsetX, aComp.m_OffsetY ) );
+
+        BOX2I bbox = outline.BBox();
+        int   anchorSize = static_cast<int>( std::min( bbox.GetWidth(), bbox.GetHeight() ) / 7 );
+
+        if( anchorSize < 1 )
+            anchorSize = 1;
+
+        props->shape.size = VECTOR2I( anchorSize, anchorSize );
+
+        std::shared_ptr<PCB_SHAPE> poly = std::make_shared<PCB_SHAPE>( nullptr, SHAPE_T::POLY );
+        poly->SetPolyShape( SHAPE_POLY_SET( outline ) );
+        poly->SetFilled( true );
+        poly->SetWidth( 0 );
+        props->custom_shapes.push_back( poly );
+        break;
+    }
+    default: return nullptr;
+    }
+
+    return props;
+}
+
+
 // Opening shape and size in Allegro units, or nothing when W and H do not describe the outline
 static std::optional<std::pair<PAD_SHAPE, VECTOR2I>> techOpening( const PADSTACK_COMPONENT& aComp )
 {
@@ -2961,13 +3124,12 @@ std::vector<std::unique_ptr<BOARD_ITEM>> BOARD_BUILDER::buildPadItems( const BLK
     // First, gather all the copper layers into a set of shape props, which we can then use to decide on the padstack mode
     for( size_t i = 0; i < aPadstack.GetLayerCount(); ++i )
     {
-        const size_t layerBaseIndex = aPadstack.m_NumFixedCompEntries + i * aPadstack.m_NumCompsPerLayer;
-        const ALLEGRO::PADSTACK_COMPONENT& padComp = aPadstack.m_Components[layerBaseIndex
-                                                            + BLK_0x1C_PADSTACK::LAYER_COMP_SLOT::PAD];
-        const ALLEGRO::PADSTACK_COMPONENT& antiPadComp = aPadstack.m_Components[layerBaseIndex
-                                                            + BLK_0x1C_PADSTACK::LAYER_COMP_SLOT::ANTIPAD];
-        const ALLEGRO::PADSTACK_COMPONENT& thermalComp = aPadstack.m_Components[layerBaseIndex
-                                                            + BLK_0x1C_PADSTACK::LAYER_COMP_SLOT::THERMAL_RELIEF];
+        const ALLEGRO::PADSTACK_COMPONENT& padComp =
+                aPadstack.GetLayerComponent( i, BLK_0x1C_PADSTACK::LAYER_COMP_SLOT::PAD );
+        const ALLEGRO::PADSTACK_COMPONENT& antiPadComp =
+                aPadstack.GetLayerComponent( i, BLK_0x1C_PADSTACK::LAYER_COMP_SLOT::ANTIPAD );
+        const ALLEGRO::PADSTACK_COMPONENT& thermalComp =
+                aPadstack.GetLayerComponent( i, BLK_0x1C_PADSTACK::LAYER_COMP_SLOT::THERMAL_RELIEF );
 
         // If this is zero just skip entirely - I don't think we can usefully make pads with just thermal relief
         // Flag up if that happens.
@@ -2995,169 +3157,16 @@ std::vector<std::unique_ptr<BOARD_ITEM>> BOARD_BUILDER::buildPadItems( const BLK
 
         std::unique_ptr<PADSTACK::COPPER_LAYER_PROPS>& layerCuProps = copperLayers[i];
         wxLogTrace( traceAllegroBuilder, wxT( "  Adding copper layer %zu with pad type %d" ), i, (int) padComp.m_Type );
-        layerCuProps = std::make_unique<PADSTACK::COPPER_LAYER_PROPS>();
+        layerCuProps =
+                propsFromComponent( padComp, wxString::Format( wxT( "padstack %s layer %zu" ), padStackName, i ) );
 
-        switch( padComp.m_Type )
+        if( !layerCuProps )
         {
-        case PADSTACK_COMPONENT::TYPE_RECTANGLE:
-            layerCuProps->shape.shape = PAD_SHAPE::RECTANGLE;
-            layerCuProps->shape.size = scaleSize( VECTOR2I{ padComp.m_W, padComp.m_H } );
-            layerCuProps->shape.offset = scale( VECTOR2I{ padComp.m_OffsetX, padComp.m_OffsetY } );
-            break;
-        case PADSTACK_COMPONENT::TYPE_SQUARE:
-            layerCuProps->shape.shape = PAD_SHAPE::RECTANGLE;
-            layerCuProps->shape.size = scaleSize( VECTOR2I{ padComp.m_W, padComp.m_W } );
-            layerCuProps->shape.offset = scale( VECTOR2I{ padComp.m_OffsetX, padComp.m_OffsetY } );
-            break;
-        case PADSTACK_COMPONENT::TYPE_CIRCLE:
-            layerCuProps->shape.shape = PAD_SHAPE::CIRCLE;
-            layerCuProps->shape.size = scaleSize( VECTOR2I{ padComp.m_W, padComp.m_H } );
-            layerCuProps->shape.offset = scale( VECTOR2I{ padComp.m_OffsetX, padComp.m_OffsetY } );
-            break;
-        case PADSTACK_COMPONENT::TYPE_OBLONG_X:
-        case PADSTACK_COMPONENT::TYPE_OBLONG_Y:
-            layerCuProps->shape.shape = PAD_SHAPE::OVAL;
-            layerCuProps->shape.size = scaleSize( VECTOR2I{ padComp.m_W, padComp.m_H } );
-            layerCuProps->shape.offset = scale( VECTOR2I{ padComp.m_OffsetX, padComp.m_OffsetY } );
-            break;
-        case PADSTACK_COMPONENT::TYPE_ROUNDED_RECTANGLE:
-        {
-            layerCuProps->shape.shape = PAD_SHAPE::ROUNDRECT;
-            layerCuProps->shape.size = scaleSize( VECTOR2I{ padComp.m_W, padComp.m_H } );
-            layerCuProps->shape.offset = scale( VECTOR2I{ padComp.m_OffsetX, padComp.m_OffsetY } );
-
-            int minDim = std::min( std::abs( padComp.m_W ), std::abs( padComp.m_H ) );
-
-            if( padComp.m_Z1.has_value() && padComp.m_Z1.value() > 0 && minDim > 0 )
-                layerCuProps->shape.round_rect_radius_ratio = padComp.m_Z1.value() / (double) minDim;
-            else
-                layerCuProps->shape.round_rect_radius_ratio = 0.25;
-
-            break;
-        }
-        case PADSTACK_COMPONENT::TYPE_CHAMFERED_RECTANGLE:
-        {
-            layerCuProps->shape.shape = PAD_SHAPE::CHAMFERED_RECT;
-            layerCuProps->shape.size = scaleSize( VECTOR2I{ padComp.m_W, padComp.m_H } );
-            layerCuProps->shape.offset = scale( VECTOR2I{ padComp.m_OffsetX, padComp.m_OffsetY } );
-
-            int minDim = std::min( std::abs( padComp.m_W ), std::abs( padComp.m_H ) );
-
-            if( padComp.m_Z1.has_value() && padComp.m_Z1.value() > 0 && minDim > 0 )
-                layerCuProps->shape.chamfered_rect_ratio = padComp.m_Z1.value() / (double) minDim;
-            else
-                layerCuProps->shape.chamfered_rect_ratio = 0.25;
-
-            layerCuProps->shape.chamfered_rect_positions = RECT_CHAMFER_ALL;
-            break;
-        }
-        case PADSTACK_COMPONENT::TYPE_OCTAGON:
-        {
-            // Approximate octagon as a round rectangle with ~29.3% corner radius
-            // (tan(22.5°) ≈ 0.414, half of that as ratio ≈ 0.207, but visually 0.293 is closer)
-            layerCuProps->shape.shape = PAD_SHAPE::CHAMFERED_RECT;
-            layerCuProps->shape.size = scaleSize( VECTOR2I{ padComp.m_W, padComp.m_H } );
-            layerCuProps->shape.offset = scale( VECTOR2I{ padComp.m_OffsetX, padComp.m_OffsetY } );
-            layerCuProps->shape.chamfered_rect_ratio = 1.0 - 1.0 / sqrt( 2.0 );
-            layerCuProps->shape.chamfered_rect_positions = RECT_CHAMFER_ALL;
-            break;
-        }
-        case PADSTACK_COMPONENT::TYPE_SHAPE_SYMBOL:
-        {
-            // Custom shape defined by a 0x28 polygon. Walk the shape's segments and build
-            // a polygon primitive for this pad.
-            const BLK_0x28_SHAPE* shapeData = expectBlockByKey<BLK_0x28_SHAPE>( padComp.m_ShapePtr );
-
-            if( !shapeData )
-            {
-                wxLogTrace( traceAllegroBuilder,
-                            wxT( "Padstack %s: SHAPE_SYMBOL on layer %zu has no 0x28 shape at %#010x" ),
-                            padStackName, i, padComp.m_ShapePtr );
-                break;
-            }
-
-            SHAPE_LINE_CHAIN outline = buildSegmentChain( shapeData->m_FirstSegmentPtr );
-
-            if( outline.PointCount() >= 3 )
-            {
-                outline.SetClosed( true );
-
-                // A custom pad ignores the shape offset, so it moves the outline instead
-                outline.Move( scale( VECTOR2I{ padComp.m_OffsetX, padComp.m_OffsetY } ) );
-
-                layerCuProps->shape.shape = PAD_SHAPE::CUSTOM;
-                layerCuProps->shape.anchor_shape = PAD_SHAPE::CIRCLE;
-
-                // Anchor size based on the shape's bounding box center
-                BOX2I bbox = outline.BBox();
-                int anchorSize = static_cast<int>(
-                        std::min( bbox.GetWidth(), bbox.GetHeight() ) / 4 );
-
-                if( anchorSize < 1 )
-                    anchorSize = 1;
-
-                layerCuProps->shape.size = VECTOR2I( anchorSize, anchorSize );
-
-                std::shared_ptr<PCB_SHAPE> poly = std::make_shared<PCB_SHAPE>( nullptr, SHAPE_T::POLY );
-                poly->SetPolyShape( SHAPE_POLY_SET( outline ) );
-                poly->SetFilled( true );
-                poly->SetWidth( 0 );
-                layerCuProps->custom_shapes.push_back( poly );
-            }
-            else
-            {
-                wxLogTrace( traceAllegroBuilder,
-                            wxT( "Padstack %s: SHAPE_SYMBOL on layer %zu produced only %d points" ),
-                            padStackName, i, outline.PointCount() );
-            }
-
-            break;
-        }
-        case PADSTACK_COMPONENT::TYPE_PENTAGON:
-        {
-            layerCuProps->shape.shape = PAD_SHAPE::CUSTOM;
-            layerCuProps->shape.anchor_shape = PAD_SHAPE::CIRCLE;
-
-            const int w = std::max( padComp.m_W, 300 );
-            const int h = std::max( padComp.m_H, 220 );
-
-            SHAPE_LINE_CHAIN outline;
-            auto S = [&]( int x, int y )
-                     {
-                         return scale( VECTOR2I{ x, y } );
-                     };
-
-            // Regular pentagon with flat bottom edge
-            outline.Append( S( 0, -h / 2 ) );
-            outline.Append( S( w / 2, -h / 6 ) );
-            outline.Append( S( w / 3, h / 2 ) );
-            outline.Append( S( -w / 3, h / 2 ) );
-            outline.Append( S( -w / 2, -h / 6 ) );
-            outline.SetClosed( true );
-            outline.Move( S( padComp.m_OffsetX, padComp.m_OffsetY ) );
-
-            BOX2I bbox = outline.BBox();
-            int   anchorSize = static_cast<int>( std::min( bbox.GetWidth(), bbox.GetHeight() ) / 7 );
-
-            if( anchorSize < 1 )
-                anchorSize = 1;
-
-            layerCuProps->shape.size = VECTOR2I( anchorSize, anchorSize );
-
-            std::shared_ptr<PCB_SHAPE> poly = std::make_shared<PCB_SHAPE>( nullptr, SHAPE_T::POLY );
-            poly->SetPolyShape( SHAPE_POLY_SET( outline ) );
-            poly->SetFilled( true );
-            poly->SetWidth( 0 );
-            layerCuProps->custom_shapes.push_back( poly );
-            break;
-        }
-        default:
             m_reporter.Report( wxString::Format( wxT( "Padstack %s: unhandled copper pad shape type %d on layer %zu" ),
-                                                 padStackName,
-                                                 static_cast<int>( padComp.m_Type ),
-                                                 i ),
+                                                 padStackName, static_cast<int>( padComp.m_Type ), i ),
                                RPT_SEVERITY_WARNING );
-            break;
+
+            layerCuProps = std::make_unique<PADSTACK::COPPER_LAYER_PROPS>();
         }
 
         if( antiPadComp.m_Type != PADSTACK_COMPONENT::TYPE_NULL)
@@ -3332,9 +3341,8 @@ std::vector<std::unique_ptr<BOARD_ITEM>> BOARD_BUILDER::buildPadItems( const BLK
     // the drill needs to be rotated 90 degrees.
     if( drillW != drillH && aPadstack.GetLayerCount() > 0 )
     {
-        size_t firstCopperIdx = aPadstack.m_NumFixedCompEntries;
         const ALLEGRO::PADSTACK_COMPONENT& firstPadComp =
-                aPadstack.m_Components[firstCopperIdx + BLK_0x1C_PADSTACK::LAYER_COMP_SLOT::PAD];
+                aPadstack.GetLayerComponent( 0, BLK_0x1C_PADSTACK::LAYER_COMP_SLOT::PAD );
 
         bool padIsTaller = ( std::abs( firstPadComp.m_H ) > std::abs( firstPadComp.m_W ) );
         bool drillIsTaller = ( drillH > drillW );
@@ -4160,7 +4168,7 @@ std::unique_ptr<BOARD_ITEM> BOARD_BUILDER::buildVia( const BLK_0x33_VIA& aViaDat
     if( viaPadstack->GetLayerCount() > 0 )
     {
         const ALLEGRO::PADSTACK_COMPONENT& padComp =
-                viaPadstack->m_Components[viaPadstack->m_NumFixedCompEntries + BLK_0x1C_PADSTACK::LAYER_COMP_SLOT::PAD];
+                viaPadstack->GetLayerComponent( 0, BLK_0x1C_PADSTACK::LAYER_COMP_SLOT::PAD );
 
         if( padComp.m_Type != PADSTACK_COMPONENT::TYPE_NULL )
             viaWidth = scale( padComp.m_W );

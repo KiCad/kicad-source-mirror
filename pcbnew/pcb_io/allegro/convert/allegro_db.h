@@ -24,6 +24,8 @@
 #include <memory>
 #include <unordered_map>
 
+#include <wx/string.h>
+
 #include <convert/allegro_pcb_structs.h>
 
 

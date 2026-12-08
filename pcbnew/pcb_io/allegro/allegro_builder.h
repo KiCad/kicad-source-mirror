@@ -261,6 +261,16 @@ private:
                                                                 BOARD_ITEM_CONTAINER& aParent );
 
     /**
+     * Get the KiCad shape properties from a 0x1C padstack component.
+     *
+     * @param aComp the component to convert
+     * @param aContext names the padstack and the component within it, for trace output
+     * @return the properties, or null when the component carries no shape KiCad can draw
+     */
+    std::unique_ptr<PADSTACK::COPPER_LAYER_PROPS> propsFromComponent( const PADSTACK_COMPONENT& aComp,
+                                                                      const wxString&           aContext );
+
+    /**
      * Construct "pad" items for a given 0x1C PADSTACK block.
      *
      * @param aBackSide is true when the footprint is flipped to the bottom after its pads are built.
