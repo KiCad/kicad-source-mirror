@@ -2767,6 +2767,16 @@ PCB_LAYER_ID ALTIUM_PCB::HelperGetBodyOutlineLayer()
         m_board->SetEnabledLayers( m_board->GetEnabledLayers() | LSET( { m_bodyOutlineLayer } ) );
         m_board->SetVisibleLayers( m_board->GetVisibleLayers() | LSET( { m_bodyOutlineLayer } ) );
         m_board->SetLayerName( m_bodyOutlineLayer, wxT( "3D Body Outlines" ) );
+
+        // The outlines are drawing the user did not have in Altium, and editing one changes the
+        // body it belongs to, so say where they went
+        if( m_reporter )
+        {
+            m_reporter->Report( wxString::Format( _( "3D bodies are extruded from outlines drawn "
+                                                     "on layer %s." ),
+                                                  m_board->GetLayerName( m_bodyOutlineLayer ) ),
+                                RPT_SEVERITY_INFO );
+        }
     }
 
     return m_bodyOutlineLayer;

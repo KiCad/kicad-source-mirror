@@ -278,6 +278,10 @@ BOOST_AUTO_TEST_CASE( ExtrudedComponentBodiesBecomeExtrudedBodies )
 {
     std::string dataPath = KI_TEST::GetPcbnewTestDataDir() + "plugins/altium/HiFive/HiFive1.B01.PcbDoc";
 
+    WX_STRING_REPORTER reporter;
+
+    m_altiumPlugin.SetReporter( &reporter );
+
     std::unique_ptr<BOARD> board = m_altiumPlugin.LoadBoard( dataPath, nullptr );
     BOOST_REQUIRE( board );
 
@@ -316,6 +320,10 @@ BOOST_AUTO_TEST_CASE( ExtrudedComponentBodiesBecomeExtrudedBodies )
     // Items on a disabled layer are invisible and the layer cannot be renamed
     BOOST_CHECK( board->IsLayerEnabled( outlineLayer ) );
     BOOST_CHECK_EQUAL( board->GetLayerName( outlineLayer ), wxT( "3D Body Outlines" ) );
+
+    // The outlines are drawing that was not in the Altium file, so the import says where it put
+    // them
+    BOOST_CHECK( reporter.GetMessages().Contains( board->GetLayerName( outlineLayer ) ) );
 
     // U3 is an LQFP-64 sitting on the board, 13.45 mm across and 1.6 mm tall
     FOOTPRINT* u3 = board->FindFootprintByReference( wxT( "U3" ) );
