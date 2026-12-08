@@ -442,8 +442,10 @@ private:
     std::map<wxString, wxString>         m_schematicNetNames; // upper cased name to schematic casing
     std::map<ALTIUM_LAYER, PCB_LAYER_ID> m_layermap; // used to correctly map layers
 
-    /// Layer holding the outlines the extruded 3D bodies are built from
+    /// Layer holding the outlines the extruded 3D bodies are built from, and whether one has
+    /// been looked for: there may be none free, and the search is worth making once
     PCB_LAYER_ID                         m_bodyOutlineLayer = UNDEFINED_LAYER;
+    bool                                 m_bodyOutlineLayerSearched = false;
 
     /// Mechanical layers the file declares, which that outline layer has to stay clear of
     std::vector<ALTIUM_LAYER>            m_mechanicalLayers;

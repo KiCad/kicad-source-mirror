@@ -2726,8 +2726,10 @@ static bool bodyFitsExtrusion( const ACOMPONENTBODY6& aElem, const FOOTPRINT* aF
 
 PCB_LAYER_ID ALTIUM_PCB::HelperGetBodyOutlineLayer()
 {
-    if( m_bodyOutlineLayer != UNDEFINED_LAYER )
+    if( m_bodyOutlineLayerSearched )
         return m_bodyOutlineLayer;
+
+    m_bodyOutlineLayerSearched = true;
 
     // An extruded body extrudes everything its footprint has on one layer, so the outlines go on
     // a layer of their own instead of merging with the artwork the rest of the import places
@@ -2753,7 +2755,7 @@ PCB_LAYER_ID ALTIUM_PCB::HelperGetBodyOutlineLayer()
     if( m_board )
         taken |= m_board->GetEnabledLayers();
 
-    for( PCB_LAYER_ID layer : LSET::UserDefinedLayersMask().Seq() )
+    for( PCB_LAYER_ID layer : LSET::UserDefinedLayersMask() )
     {
         if( !taken.Contains( layer ) )
         {
@@ -2805,7 +2807,9 @@ bool ALTIUM_PCB::HelperConvertBody6ToExtrusion( FOOTPRINT* aFootprint, const ACO
         // A cylinder standing on its base is the extrusion of its own circle
         VECTOR2I center( KiROUND( aElem.modelPosition.x ), KiROUND( aElem.modelPosition.y ) );
 
-        TransformCircleToPolygon( outline, center, aElem.modelCylinderRadius, ARC_HIGH_DEF, ERROR_INSIDE );
+        const int maxError = m_board ? m_board->GetDesignSettings().m_MaxError : ARC_HIGH_DEF;
+
+        TransformCircleToPolygon( outline, center, aElem.modelCylinderRadius, maxError, ERROR_INSIDE );
     }
     else
     {
@@ -2818,9 +2822,6 @@ bool ALTIUM_PCB::HelperConvertBody6ToExtrusion( FOOTPRINT* aFootprint, const ACO
 
         outline.AddOutline( chain );
     }
-
-    if( outline.OutlineCount() == 0 )
-        return false;
 
     std::unique_ptr<PCB_SHAPE> shape = std::make_unique<PCB_SHAPE>( aFootprint, SHAPE_T::POLY );
 
@@ -2930,13 +2931,19 @@ ALTIUM_PCB::HelperEmbedBody6Model( FOOTPRINT* aFootprint, const ACOMPONENTBODY6&
     hash.add( aElem.modelSphereRadius );
     hash.add( aElem.body_color_3d );
 
-    for( const VECTOR2I& point : aElem.modelOutline )
+    // Only an extruded body is shaped by its outline; the other kinds keep their bounding box
+    // there, and two of the same sphere would otherwise be built twice over a stray corner
+    if( aElem.modelType == ALTIUM_MODEL_TYPE::EXTRUDED )
     {
-        hash.add( point.x - KiROUND( aElem.modelPosition.x ) );
-        hash.add( point.y - KiROUND( aElem.modelPosition.y ) );
+        for( const VECTOR2I& point : aElem.modelOutline )
+        {
+            hash.add( point.x - KiROUND( aElem.modelPosition.x ) );
+            hash.add( point.y - KiROUND( aElem.modelPosition.y ) );
+        }
     }
 
-    const wxString modelName = hash.digest().ToString() + wxT( ".step" );
+    // The name tells a generated body apart from a model that came with the design
+    const wxString modelName = wxT( "altium_body_" ) + hash.digest().ToString() + wxT( ".step" );
 
     EMBEDDED_FILES* embeddedFiles = aFootprint->GetEmbeddedFiles();
     const auto&     files = embeddedFiles->EmbeddedFileMap();
