@@ -387,12 +387,13 @@ public:
      * @param aFormatCSV true to use a comma separated file (CSV) format; default = false
      * @param aUseAuxOrigin true to use auxiliary axis as an origin for the position data
      * @param aNegateBottomX true to negate X coordinates for bottom side of the placement file
+     * @param aVariant the design variant to export, empty for the default variant
      * @return the number of footprints found on aSide side or -1 if the file could not be created.
      */
     int DoGenFootprintsPositionFile( const wxString& aFullFileName, bool aUnitsMM, bool aOnlySMD,
                                      bool aNoTHItems, bool aExcludeDNP, bool aExcludeBOM, bool aTopSide,
                                      bool aBottomSide, bool aFormatCSV, bool aUseAuxOrigin,
-                                     bool aNegateBottomX );
+                                     bool aNegateBottomX, const wxString& aVariant );
 
     void OnFileHistory( wxCommandEvent& event );
     void OnClearFileHistory( wxCommandEvent& aEvent );

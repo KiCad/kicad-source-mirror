@@ -74,6 +74,7 @@ protected:
     void OnFmtChoiceOptionChanged();
 
     wxString getSelectedVariant() const;
+    wxString resolveOutputPath( const wxString& aPath ) const;
 
     /**
      * Return the component filter implied by the component mode radio buttons.

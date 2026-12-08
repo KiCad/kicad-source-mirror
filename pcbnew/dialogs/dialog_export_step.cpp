@@ -115,7 +115,7 @@ DIALOG_EXPORT_STEP::DIALOG_EXPORT_STEP( PCB_EDIT_FRAME* aEditFrame, wxWindow* aP
                     std::function<bool( wxString* )> textResolver =
                             [&]( wxString* token ) -> bool
                             {
-                                return m_editFrame->GetBoard()->ResolveTextVar( token, 0 );
+                                return m_editFrame->GetBoard()->ResolveTextVar( token, getSelectedVariant(), 0 );
                             };
 
                     return ExpandPathVariables( aRawPath, &Prj(), &textResolver );
@@ -306,6 +306,19 @@ bool DIALOG_EXPORT_STEP::TransferDataToWindow()
     DIALOG_EXPORT_STEP::onCbExportComponents( dummy );
 
     return true;
+}
+
+
+wxString DIALOG_EXPORT_STEP::resolveOutputPath( const wxString& aPath ) const
+{
+    // The path must follow the variant chosen here, not the one active in the editor
+    std::function<bool( wxString* )> textResolver =
+            [&]( wxString* token ) -> bool
+            {
+                return m_editFrame->GetBoard()->ResolveTextVar( token, getSelectedVariant(), 0 );
+            };
+
+    return ResolveProjectPath( aPath, &Prj(), &textResolver );
 }
 
 
@@ -523,13 +536,7 @@ void DIALOG_EXPORT_STEP::onExportButton( wxCommandEvent& aEvent )
     if( !m_job )
     {
         // Build the absolute path of current output directory to preselect it in the file browser.
-        std::function<bool( wxString* )> textResolver =
-                [&]( wxString* token ) -> bool
-                {
-                    return m_editFrame->GetBoard()->ResolveTextVar( token, 0 );
-                };
-
-        path = ResolveProjectPath( path, &Prj(), &textResolver );
+        path = resolveOutputPath( path );
 
         if( path.IsEmpty() )
         {
@@ -566,7 +573,8 @@ void DIALOG_EXPORT_STEP::onExportButton( wxCommandEvent& aEvent )
                 return;
         }
 
-        m_editFrame->SetLastPath( LAST_PATH_STEP, fn.GetFullPath() );
+        // Keep the unexpanded template so a later variant choice can still resolve it
+        m_editFrame->SetLastPath( LAST_PATH_STEP, m_outputFilePicker->GetPath() );
 
         wxFileName appK2S( wxStandardPaths::Get().GetExecutablePath() );
     #ifdef __WXMAC__

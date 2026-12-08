@@ -57,7 +57,7 @@ DIALOG_GEN_FOOTPRINT_POSITION::DIALOG_GEN_FOOTPRINT_POSITION( PCB_EDIT_FRAME* aE
                 std::function<bool( wxString* )> textResolver =
                         [&]( wxString* token ) -> bool
                         {
-                            return m_editFrame->GetBoard()->ResolveTextVar( token, 0 );
+                            return resolveTextVar( token );
                         };
 
                 return ExpandPathVariables( aRawPath, &Prj(), &textResolver );
@@ -272,7 +272,7 @@ bool DIALOG_GEN_FOOTPRINT_POSITION::CreateGerberFiles()
             [&]( wxString* token ) -> bool
             {
                 // Handles board->GetTitleBlock() *and* board->GetProject()
-                return m_editFrame->GetBoard()->ResolveTextVar( token, 0 );
+                return resolveTextVar( token );
             };
 
     wxString path = m_outputDirectory;
@@ -389,7 +389,7 @@ bool DIALOG_GEN_FOOTPRINT_POSITION::CreateAsciiFiles()
             [&]( wxString* token ) -> bool
             {
                 // Handles board->GetTitleBlock() *and* board->GetProject()
-                return m_editFrame->GetBoard()->ResolveTextVar( token, 0 );
+                return resolveTextVar( token );
             };
 
     wxString path = m_outputDirectory;
@@ -425,7 +425,8 @@ bool DIALOG_GEN_FOOTPRINT_POSITION::CreateAsciiFiles()
 
     int fpcount = m_editFrame->DoGenFootprintsPositionFile( fn.GetFullPath(), UnitsMM(), OnlySMD(),
                                                             ExcludeAllTH(), ExcludeDNP(), ExcludeBOM(), topSide,
-                                                            bottomSide, useCSVfmt, useAuxOrigin, negateBottomX );
+                                                            bottomSide, useCSVfmt, useAuxOrigin, negateBottomX,
+                                                            getSelectedVariant() );
     if( fpcount < 0 )
     {
         msg.Printf( _( "Failed to create file '%s'." ), fn.GetFullPath() );
@@ -467,7 +468,8 @@ bool DIALOG_GEN_FOOTPRINT_POSITION::CreateAsciiFiles()
 
     fpcount = m_editFrame->DoGenFootprintsPositionFile( fn.GetFullPath(), UnitsMM(), OnlySMD(),
                                                         ExcludeAllTH(), ExcludeDNP(), ExcludeBOM(), topSide,
-                                                        bottomSide, useCSVfmt, useAuxOrigin, negateBottomX );
+                                                        bottomSide, useCSVfmt, useAuxOrigin, negateBottomX,
+                                                        getSelectedVariant() );
 
     if( fpcount < 0 )
     {
@@ -499,6 +501,13 @@ bool DIALOG_GEN_FOOTPRINT_POSITION::CreateAsciiFiles()
 }
 
 
+bool DIALOG_GEN_FOOTPRINT_POSITION::resolveTextVar( wxString* aToken ) const
+{
+    // The output path must follow the variant chosen here, not the one active in the editor
+    return m_editFrame->GetBoard()->ResolveTextVar( aToken, getSelectedVariant(), 0 );
+}
+
+
 wxString DIALOG_GEN_FOOTPRINT_POSITION::getSelectedVariant() const
 {
     wxString variant;
@@ -523,7 +532,8 @@ int BOARD_EDITOR_CONTROL::GeneratePosFile( const TOOL_EVENT& aEvent )
 int PCB_EDIT_FRAME::DoGenFootprintsPositionFile( const wxString& aFullFileName, bool aUnitsMM,
                                                  bool aOnlySMD, bool aNoTHItems, bool aExcludeDNP,
                                                  bool aExcludeBOM, bool aTopSide, bool aBottomSide,
-                                                 bool aFormatCSV, bool aUseAuxOrigin, bool aNegateBottomX )
+                                                 bool aFormatCSV, bool aUseAuxOrigin, bool aNegateBottomX,
+                                                 const wxString& aVariant )
 {
     FILE * file = nullptr;
 
@@ -540,8 +550,7 @@ int PCB_EDIT_FRAME::DoGenFootprintsPositionFile( const wxString& aFullFileName, 
                                   aExcludeBOM, aTopSide, aBottomSide, aFormatCSV, aUseAuxOrigin,
                                   aNegateBottomX );
 
-    // Set the current variant for variant-aware DNP/BOM/position file filtering
-    exporter.SetVariant( GetBoard()->GetCurrentVariant() );
+    exporter.SetVariant( aVariant );
 
     data = exporter.GenPositionData();
 

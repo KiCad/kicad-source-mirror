@@ -74,6 +74,7 @@ private:
     void applyPlotSettings();
     PLOT_FORMAT getPlotFormat();
     wxString    getSelectedVariant() const;
+    bool        resolveTextVar( wxString* aToken ) const;
     COLOR_SETTINGS* getColorSettings() const;
     COLOR_SETTINGS* getEditorColorSettings() const;
 
