@@ -778,7 +778,10 @@ struct ACOMPONENTBODY6
     int                  standoff_height  = 0;
     int                  overall_height   = 0;
     int                  body_projection  = 0;
-    int                  body_color_3d    = 0;
+    /// Packed colour, or -1 when the record carries none
+    int body_color_3d = -1;
+    /// False when Altium says the body does not override the default colour
+    bool                 body_color_override = true;
     double               body_opacity_3d  = 0.0;
     wxString             identifier;
     wxString             texture;

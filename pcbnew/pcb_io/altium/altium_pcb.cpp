@@ -2857,10 +2857,10 @@ bool ALTIUM_PCB::HelperConvertBody6ToExtrusion( FOOTPRINT* aFootprint, const ACO
     body.m_height = isFirstBody ? height : std::max( body.m_height, height );
     body.m_standoff = isFirstBody ? standoff : std::min( body.m_standoff, standoff );
 
-    if( isFirstBody )
-    {
+    // A body with no colour of its own is left unspecified, which is how the feature asks the
+    // material for one
+    if( isFirstBody && aElem.body_color_override && aElem.body_color_3d >= 0 )
         body.m_color = ALTIUM_PROPS_UTILS::ConvertColor( aElem.body_color_3d, aElem.body_opacity_3d );
-    }
 
     return true;
 }
@@ -2868,7 +2868,11 @@ bool ALTIUM_PCB::HelperConvertBody6ToExtrusion( FOOTPRINT* aFootprint, const ACO
 
 bool ALTIUM_PCB::HelperCreateBody6Step( const ACOMPONENTBODY6& aElem, std::vector<char>& aStepData )
 {
-    const KIGFX::COLOR4D color = ALTIUM_PROPS_UTILS::ConvertColor( aElem.body_color_3d );
+    // A generated model carries its colour inside the file, so one has to be chosen even where
+    // the record leaves it open
+    const KIGFX::COLOR4D color = aElem.body_color_3d >= 0
+                                         ? ALTIUM_PROPS_UTILS::ConvertColor( aElem.body_color_3d )
+                                         : EXTRUDED_3D_BODY::GetDefaultColor( EXTRUSION_MATERIAL::PLASTIC );
 
     wxString error;
     bool     ok = false;

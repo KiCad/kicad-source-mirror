@@ -511,6 +511,11 @@ BOOST_AUTO_TEST_CASE( CylinderBodiesExtrudeAndSiblingBodiesMerge )
     BOOST_CHECK_CLOSE( pcbIUScale.IUTomm( tp200Outline.BBox().GetWidth() ), 1.0, 2.0 );
     BOOST_CHECK_GT( tp200Outline.COutline( 0 ).PointCount(), 8 );
 
+    // Altium packs a colour with red in the low byte. TP200 is 0x0099FF, which is orange that
+    // way round and a blue nobody chose the other way.
+    BOOST_CHECK_CLOSE( tp200->GetBody()->GetExtruded()->m_color.r, 1.0, 1.0 );
+    BOOST_CHECK_SMALL( tp200->GetBody()->GetExtruded()->m_color.b, 0.01 );
+
     // Fid200 carries two bodies, a cylinder inside an extruded outline, which merge into one
     // body because they extrude the same layer
     FOOTPRINT* fid200 = board->FindFootprintByReference( wxT( "Fid200" ) );
