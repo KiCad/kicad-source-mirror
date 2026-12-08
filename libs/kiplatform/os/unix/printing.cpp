@@ -100,8 +100,8 @@ void draw_page( GtkPrintOperation* operation, GtkPrintContext* context, gint pag
     cairo_set_source_rgb( cr, 1.0, 1.0, 1.0 );
     cairo_paint( cr );
 
-    // Render the page
-    poppler_page_render( page, cr );
+    // The printing variant keeps Type 3 glyph outlines unsnapped when the target is a vector surface
+    poppler_page_render_for_printing( page, cr );
 }
 
 void begin_print_callback( GtkPrintOperation* operation, GtkPrintContext* context, gpointer user_data )
