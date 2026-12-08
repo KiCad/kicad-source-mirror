@@ -456,7 +456,8 @@ wxString MdwPlacedStatusText( const MDW_PART_FACTS& aFacts )
 }
 
 
-bool MdwReviewIsOf( const kicad::mdw::Review& aReview, const MDW_ITEM_REF& aItem )
+/// True when aReview names aItem; a review without an item names nothing
+static bool MdwReviewIsOf( const kicad::mdw::Review& aReview, const MDW_ITEM_REF& aItem )
 {
     const kicad::mdw::ItemRef& item = aReview.item();
 

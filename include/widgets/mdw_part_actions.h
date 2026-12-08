@@ -42,9 +42,6 @@ class WX_INFOBAR;
 /// The library tree's Lifecycle menu, each tool action with the part action it runs
 const std::vector<std::pair<const TOOL_ACTION*, MDW_PART_ACTION::ID>>& MdwPartToolActions();
 
-/// The part action aEvent runs, if it is one of MdwPartToolActions()
-std::optional<MDW_PART_ACTION::ID> MdwPartActionOf( const TOOL_EVENT& aEvent );
-
 
 /// Bring the source copy of library aNickname, which aEditor's library table holds, up to date
 void MdwUpdatePartLibrary( MDW_PART_EDITOR& aEditor, const wxString& aNickname );
@@ -59,10 +56,6 @@ void MdwCheckInPartLibrary( MDW_PART_EDITOR& aEditor, const wxString& aNickname,
 /// Run aLoad unless aIsOpen already holds, and say whether the part is open then
 bool MdwOpenPartOnce( const std::function<bool()>& aIsOpen, const std::function<void()>& aLoad );
 
-
-/// aId as one of aParts offers it, preferring one that allows it; nothing when none does
-std::optional<MDW_PART_ACTION> MdwOfferedPartAction( MDW_PART_EDITOR& aEditor, const std::vector<LIB_ID>& aParts,
-                                                     MDW_PART_ACTION::ID aId );
 
 /**
  * Run aId on aParts. Release and Check In take every part; the other actions open the first part and act on it.

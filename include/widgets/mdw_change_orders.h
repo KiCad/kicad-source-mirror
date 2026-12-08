@@ -68,9 +68,6 @@ KICOMMON_API MDW_CHANGE_ORDERS_SUBJECT MdwDesignSubject( const wxString& aProjec
                                                          MDW_CHANGE_ORDERS_PAGE aPage );
 
 
-/// Draft, open, approved and unknown categories are open; the rest are closed
-KICOMMON_API bool MdwEcoIsOpen( kicad::mdw::EcoState aState );
-
 KICOMMON_API std::vector<kicad::mdw::Eco> MdwOpenEcos( const std::vector<kicad::mdw::Eco>& aEcos );
 
 /// "Open change orders on this design: ECO-0007, ECO-0009.", or empty when there are none
@@ -78,13 +75,6 @@ KICOMMON_API wxString MdwDesignEcoNote( const std::vector<kicad::mdw::Eco>& aOpe
 
 /// The display id, or the title for a change order without one; opaque ids are never shown
 KICOMMON_API wxString MdwEcoName( const kicad::mdw::Eco& aEco );
-
-/**
- * The review to show for aRevisionId: an approved one wins, then an open one, then one that
- * asks for changes or rejects. An empty aRevisionId considers every revision. Null when none fits.
- */
-KICOMMON_API const kicad::mdw::Review* MdwPickReview( const std::vector<kicad::mdw::Review>& aReviews,
-                                                      const wxString&                        aRevisionId );
 
 /**
  * The reviews of exactly aRevisionId, in order.  A review stating no revision is dropped.  An empty

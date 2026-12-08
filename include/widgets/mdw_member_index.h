@@ -87,11 +87,6 @@ MdwTeamLibrary( bool aEnabled, const MDW_LIBRARY_SOURCES& aSources,
                 MDW_LIBRARY_TYPE aType, const wxString& aRowOptions, const wxString& aRowPath );
 
 
-/// True when a save into a team library copy from aSource, null without a session, stays on this machine until it
-/// is checked in. Only a logged-in source that takes no check-ins or has a lifecycle to release through says no.
-KICOMMON_API bool MdwSaveNeedsCheckIn( const std::shared_ptr<MDW_SOURCE>& aSource );
-
-
 /// Warn over aParent that a save into the aType library table row aRow stays on this machine until it is checked
 /// in, when MdwSaveNeedsCheckIn holds. Shown once per session for each library. UI thread only.
 KICOMMON_API void MdwWarnLocalSave( wxWindow* aParent, MDW_LIBRARY_TYPE aType, const LIBRARY_TABLE_ROW& aRow );

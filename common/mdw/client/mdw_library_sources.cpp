@@ -66,6 +66,14 @@ wxString currentOrLegacy( const nlohmann::json& aJson, const char* aKey, const c
 }
 
 
+/// An id that cannot be mistaken for another source's pinned marker
+bool IsSafeId( const wxString& aId )
+{
+    // '@' separates a source id from the pin in a row's marker
+    return !aId.IsEmpty() && aId.Find( '@' ) == wxNOT_FOUND;
+}
+
+
 /// The well-formed entries of one file, every other entry in aKept and its unread top-level keys in aKeys. A missing
 /// file has none; false when it exists but cannot be read or parsed, so an edit never replaces sources it could not see
 bool readSources( const wxString& aFile, bool aSite, std::vector<MDW_LIBRARY_SOURCE_CONFIG>& aSources,
@@ -103,7 +111,7 @@ bool readSources( const wxString& aFile, bool aSite, std::vector<MDW_LIBRARY_SOU
         source.extra =
                 MdwUnknownKeys( entry, { "id", "backend_id", "backend", "locator", "name", "prefix", "account" } );
 
-        if( !MDW_LIBRARY_SOURCES::IsSafeId( source.id ) || source.backend_id.IsEmpty() || source.locator.IsEmpty()
+        if( !IsSafeId( source.id ) || source.backend_id.IsEmpty() || source.locator.IsEmpty()
             || !MDW_LIBRARY_SOURCES::IsSafeName( source.name ) )
         {
             aKept.push_back( MDW_LIBRARY_SOURCES::WithoutCredentials( entry ) );
@@ -272,13 +280,6 @@ nlohmann::json MDW_LIBRARY_SOURCES::WithoutCredentials( const nlohmann::json& aE
 wxString MDW_LIBRARY_SOURCES::StripCredentials( const wxString& aLocator )
 {
     return wxString::FromUTF8( MdwUrlWithoutSecrets( aLocator.utf8_string() ) );
-}
-
-
-bool MDW_LIBRARY_SOURCES::IsSafeId( const wxString& aId )
-{
-    // '@' separates a source id from the pin in a row's marker
-    return !aId.IsEmpty() && aId.Find( '@' ) == wxNOT_FOUND;
 }
 
 

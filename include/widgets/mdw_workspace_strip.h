@@ -56,10 +56,10 @@ public:
     /// Follow the preference, the project binding and its session.
     void Sync();
 
+private:
     /// Open the workspace Set Up dialog for the project and apply what the user chose.
     void ShowSettings();
 
-private:
     enum class ACTION
     {
         NONE,

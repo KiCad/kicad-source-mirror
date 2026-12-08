@@ -266,9 +266,6 @@ public:
     /// same way
     static nlohmann::json WithoutCredentials( const nlohmann::json& aEntry );
 
-    /// An id that cannot be mistaken for another source's pinned marker
-    static bool IsSafeId( const wxString& aId );
-
     /// A folder name under team-libraries that no other source and no pinned copy can share
     static bool IsSafeName( const wxString& aName );
 

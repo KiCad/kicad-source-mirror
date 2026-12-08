@@ -154,7 +154,8 @@ MDW_CHANGE_ORDERS_SUBJECT MdwDesignSubject( const wxString& aProjectName, const 
 }
 
 
-bool MdwEcoIsOpen( kicad::mdw::EcoState aState )
+/// Draft, open, approved and unknown categories are open; the rest are closed
+static bool MdwEcoIsOpen( kicad::mdw::EcoState aState )
 {
     return aState != kicad::mdw::ECO_APPLIED && aState != kicad::mdw::ECO_REJECTED
            && aState != kicad::mdw::ECO_CANCELLED;
@@ -195,7 +196,10 @@ wxString MdwDesignEcoNote( const std::vector<kicad::mdw::Eco>& aOpenEcos )
 }
 
 
-const kicad::mdw::Review* MdwPickReview( const std::vector<kicad::mdw::Review>& aReviews, const wxString& aRevisionId )
+/// The review to show for aRevisionId: an approved one wins, then an open one, then one that asks for changes or
+/// rejects. An empty aRevisionId considers every revision. Null when none fits.
+static const kicad::mdw::Review* MdwPickReview( const std::vector<kicad::mdw::Review>& aReviews,
+                                                const wxString&                        aRevisionId )
 {
     const kicad::mdw::Review* best = nullptr;
 

@@ -301,9 +301,6 @@ public:
 
     bool IsTeamPart() const { return m_target.has_value(); }
 
-    /// True when the part's locator now has another source, as after a reconnect, so the part must be resolved anew
-    bool SourceReplaced() const;
-
     /// True while a new listing could resolve the part better: none yet, not listed, or its source replaced
     bool NeedsResolving() const { return !m_target || !m_target->listed || SourceReplaced(); }
 
@@ -317,12 +314,6 @@ public:
 
     /// True when Actions() offers aId and allows it
     bool Allows( MDW_PART_ACTION::ID aId ) const;
-
-    /**
-     * Actions() for the open part, else MDW_PART_TARGET::ListedActions(). A released part not open offers a state
-     * change whose choices are read once it is open.
-     */
-    std::vector<MDW_PART_ACTION> ActionsOf( const MDW_PART_TARGET& aTarget ) const;
 
     /// aId as one of aTargets offers it, preferring one that allows it
     std::optional<MDW_PART_ACTION> Offered( const std::vector<MDW_PART_TARGET>& aTargets,
@@ -389,12 +380,12 @@ public:
      */
     void Settle();
 
+private:
     /// True while the editor still shows content that settling replaced on disk
     bool SettlePending() const;
 
     void ReloadSettled();
 
-private:
     /// What this editor knows of a part's file beyond the library listing
     struct PROVENANCE
     {
@@ -411,6 +402,15 @@ private:
     PART_KEY          partKey() const;
     PROVENANCE*       provenance();
     const PROVENANCE* provenance() const;
+
+    /// True when the part's locator now has another source, as after a reconnect, so the part must be resolved anew
+    bool SourceReplaced() const;
+
+    /**
+     * Actions() for the open part, else MDW_PART_TARGET::ListedActions(). A released part not open offers a state
+     * change whose choices are read once it is open.
+     */
+    std::vector<MDW_PART_ACTION> ActionsOf( const MDW_PART_TARGET& aTarget ) const;
 
     /// A checkout or release of aKey is still running
     bool busy( const PART_KEY& aKey ) const;

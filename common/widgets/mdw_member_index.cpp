@@ -103,7 +103,9 @@ MdwTeamLibrary( bool aEnabled, const MDW_LIBRARY_SOURCES& aSources,
 }
 
 
-bool MdwSaveNeedsCheckIn( const std::shared_ptr<MDW_SOURCE>& aSource )
+/// True when a save into a team library copy from aSource, null without a session, stays on this machine until it
+/// is checked in. Only a logged-in source that takes no check-ins or has a lifecycle to release through says no.
+static bool MdwSaveNeedsCheckIn( const std::shared_ptr<MDW_SOURCE>& aSource )
 {
     // Capabilities are known only once logged in, and an offline edit is the one most in need of the warning
     if( !aSource || aSource->Info().connection.phase != MDW_CONNECTION::ONLINE )

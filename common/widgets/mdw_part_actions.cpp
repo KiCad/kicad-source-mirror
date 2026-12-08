@@ -61,6 +61,22 @@ std::vector<LIB_ID> partsOf( const std::vector<LIB_ID>& aSelected )
 }
 
 
+/// aId as one of aParts offers it, preferring one that allows it; nothing when none does
+std::optional<MDW_PART_ACTION> MdwOfferedPartAction( MDW_PART_EDITOR& aEditor, const std::vector<LIB_ID>& aParts,
+                                                     MDW_PART_ACTION::ID aId )
+{
+    std::vector<MDW_PART_TARGET> targets;
+
+    for( const LIB_ID& id : aParts )
+    {
+        if( std::optional<MDW_PART_TARGET> target = aEditor.ResolvePart( id ) )
+            targets.push_back( std::move( *target ) );
+    }
+
+    return aEditor.TeamPart().Offered( targets, aId );
+}
+
+
 void releaseParts( MDW_PART_EDITOR& aEditor, const std::vector<LIB_ID>& aParts )
 {
     aEditor.RefreshPart();
@@ -185,7 +201,8 @@ const std::vector<std::pair<const TOOL_ACTION*, MDW_PART_ACTION::ID>>& MdwPartTo
 }
 
 
-std::optional<MDW_PART_ACTION::ID> MdwPartActionOf( const TOOL_EVENT& aEvent )
+/// The part action aEvent runs, if it is one of MdwPartToolActions()
+static std::optional<MDW_PART_ACTION::ID> MdwPartActionOf( const TOOL_EVENT& aEvent )
 {
     for( const auto& [action, id] : MdwPartToolActions() )
     {
@@ -194,21 +211,6 @@ std::optional<MDW_PART_ACTION::ID> MdwPartActionOf( const TOOL_EVENT& aEvent )
     }
 
     return std::nullopt;
-}
-
-
-std::optional<MDW_PART_ACTION> MdwOfferedPartAction( MDW_PART_EDITOR& aEditor, const std::vector<LIB_ID>& aParts,
-                                                     MDW_PART_ACTION::ID aId )
-{
-    std::vector<MDW_PART_TARGET> targets;
-
-    for( const LIB_ID& id : aParts )
-    {
-        if( std::optional<MDW_PART_TARGET> target = aEditor.ResolvePart( id ) )
-            targets.push_back( std::move( *target ) );
-    }
-
-    return aEditor.TeamPart().Offered( targets, aId );
 }
 
 

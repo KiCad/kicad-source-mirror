@@ -107,9 +107,6 @@ struct KICOMMON_API MDW_PART_STATE
     /// Someone else's claim, which this user cannot write past
     bool IsHeldByOther() const { return lock.is_locked && !lock.locked_by_me && !lock.advisory; }
 
-    /// Someone else's claim of either kind, which blocks taking one of our own
-    bool IsClaimedByOther() const { return lock.is_locked && !lock.locked_by_me; }
-
     /// The content is what the latest release stored; false when either digest is unknown
     bool MatchesRelease() const;
 
@@ -144,6 +141,10 @@ struct KICOMMON_API MDW_PART_STATE
     /// A library tree's Lifecycle cell for the listed state aState, the claim aLock and whether the part has
     /// unsaved edits
     static wxString TreeCell( const wxString& aState, const MDW_LOCK_INFO& aLock, bool aModified );
+
+private:
+    /// Someone else's claim of either kind, which blocks taking one of our own
+    bool IsClaimedByOther() const { return lock.is_locked && !lock.locked_by_me; }
 };
 
 #endif // MDW_PART_STATE_H

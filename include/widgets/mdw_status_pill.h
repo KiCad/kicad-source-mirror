@@ -57,12 +57,6 @@ public:
     /// Replace the displayed state and repaint, hiding the pill when not bound.
     void SetState( const STATE& aState );
 
-    /// The label shown for a state, aging a claim against aNow.
-    static wxString LabelFor( const STATE& aState, const wxDateTime& aNow );
-
-    /// The claim actions the menu offers, in menu order.
-    static std::vector<MDW_CLAIM_ACTION> ActionsFor( const STATE& aState );
-
     /**
      * Point the pill at the project at aProjectPath and the document aDocument resolves, rereading it
      * whenever the project's connection changes, a source reports an event or the frame is activated.
@@ -83,6 +77,12 @@ public:
     bool AcceptsFocusFromKeyboard() const override { return AcceptsFocus(); }
 
 private:
+    /// The label shown for a state, aging a claim against aNow.
+    static wxString LabelFor( const STATE& aState, const wxDateTime& aNow );
+
+    /// The claim actions the menu offers, in menu order.
+    static std::vector<MDW_CLAIM_ACTION> ActionsFor( const STATE& aState );
+
     /// The status bar field width that fits the pill's longest fixed label in aBar's font.
     static int FieldWidth( wxWindow* aBar );
 

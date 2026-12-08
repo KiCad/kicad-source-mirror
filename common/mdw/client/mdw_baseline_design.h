@@ -175,9 +175,6 @@ struct MDW_REVIEW_GATE
     bool blocks = false;   ///< Approval is required and missing
 };
 
-/// True when aReview names aItem; a review without an item names nothing
-KICOMMON_API bool MdwReviewIsOf( const kicad::mdw::Review& aReview, const MDW_ITEM_REF& aItem );
-
 /// The reviews in aList naming aItem, which are the only ones Release Design may show
 KICOMMON_API std::vector<kicad::mdw::Review> MdwReviewsOf( const kicad::mdw::ListReviewsReply& aList,
                                                            const MDW_ITEM_REF&                 aItem );
