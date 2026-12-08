@@ -2959,6 +2959,13 @@ bool ALTIUM_PCB::HelperCreateBody6Step( const ACOMPONENTBODY6& aElem, std::vecto
         if( shape.IsNull() )
             return false;
 
+        // Footprint libraries are read on several threads, and none of what follows may be
+        // entered twice at once: the OCAF application is a singleton whose document list this
+        // adds to, and the STEP writer is not safe to run in parallel either
+        static std::mutex occMutex;
+
+        std::lock_guard<std::mutex> lock( occMutex );
+
         Handle( XCAFApp_Application ) app = XCAFApp_Application::GetApplication();
         Handle( TDocStd_Document ) doc;
 
@@ -2985,12 +2992,6 @@ bool ALTIUM_PCB::HelperCreateBody6Step( const ACOMPONENTBODY6& aElem, std::vecto
         colorTool->SetColor( solidLabel, color, XCAFDoc_ColorSurf );
 
         {
-            // STEPCAFControl_Writer is not safe to run on several threads, and the component bodies
-            // of a board are converted in parallel
-            static std::mutex stepWriterMutex;
-
-            std::lock_guard<std::mutex> lock( stepWriterMutex );
-
             // OpenCASCADE reports through a messenger of its own, which has no business writing to
             // the console of the application embedding it
             Message::DefaultMessenger()->RemovePrinters( STANDARD_TYPE( Message_PrinterOStream ) );
