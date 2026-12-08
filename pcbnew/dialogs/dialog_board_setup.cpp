@@ -705,15 +705,14 @@ void DIALOG_BOARD_SETUP::refreshRulePage( size_t aPage )
 
 void DIALOG_BOARD_SETUP::onAuxiliaryAction( wxCommandEvent& aEvent )
 {
-    DIALOG_IMPORT_SETTINGS importDlg( this, m_frame );
+    DIALOG_IMPORT_SETTINGS importDlg( this );
 
     if( importDlg.ShowModal() == wxID_CANCEL )
         return;
 
     wxFileName boardFn( importDlg.GetFilePath() );
 
-    SCRATCH_PROJECT scratch( *m_frame->GetSettingsManager(), boardFn.GetFullPath(),
-                             /*aRequireProjectFile=*/true );
+    SCRATCH_PROJECT scratch( *m_frame->GetSettingsManager(), boardFn.GetFullPath(), /*aRequireProjectFile=*/true );
 
     if( !scratch.IsValid() )
     {

@@ -173,7 +173,6 @@ protected:
 
     void OnPageChanged( wxNotebookEvent& aEvent ) override;
     void OnPreviewRefresh( wxCommandEvent& aEvent ) override;
-    void OnOutputFileBrowseClicked( wxCommandEvent& aEvent ) override;
     void OnExport( wxCommandEvent& aEvent ) override;
     void OnSidebarToggle( wxCommandEvent& event ) override;
 

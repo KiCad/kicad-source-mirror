@@ -261,7 +261,7 @@ void DIALOG_SCHEMATIC_SETUP::onPageChanged( wxBookCtrlEvent& aEvent )
 void DIALOG_SCHEMATIC_SETUP::onAuxiliaryAction( wxCommandEvent& event )
 {
     SETTINGS_MANAGER*          mgr = m_frame->GetSettingsManager();
-    DIALOG_SCH_IMPORT_SETTINGS importDlg( this, m_frame );
+    DIALOG_SCH_IMPORT_SETTINGS importDlg( this );
 
     if( importDlg.ShowModal() == wxID_CANCEL )
         return;

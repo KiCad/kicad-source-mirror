@@ -62,7 +62,7 @@ public:
                                          wxString& aErrorDetail );
 
 protected:
-    void onBrowseClicked( wxCommandEvent& aEvent ) override;
+    void onFilenameChanged( wxFileDirPickerEvent& event ) override;
     void onUpdateXPos( wxUpdateUIEvent& aEvent ) override;
     void onUpdateYPos( wxUpdateUIEvent& aEvent ) override;
     void onExportButton( wxCommandEvent& aEvent ) override;

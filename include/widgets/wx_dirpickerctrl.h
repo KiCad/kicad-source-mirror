@@ -36,8 +36,7 @@ public:
 
     /**
      * Sets up the picker control with Resolve and Normalize functions.
-     * @param aResolveFn takes a relative path potentially with variable references and returns an absolute,
-     *                   fully-resolved path.
+     * @param aResolveFn resolves any text and/or env variables in the given path.
      * @param aNormalizeFn takes what the user typed (or what the wxDirDlg returned, which will be absolute),
      *                     and normalizes it.  Normally this means making it relative to the project.
      */

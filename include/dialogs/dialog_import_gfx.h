@@ -18,8 +18,7 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-#ifndef __DIALOG_IMPORT_GFX_H__
-#define __DIALOG_IMPORT_GFX_H__
+#pragma once
 
 #include <dialog_import_gfx_base.h>
 
@@ -73,17 +72,20 @@ public:
     bool TransferDataToWindow() override;
     bool TransferDataFromWindow() override;
 
-private:
-    // Virtual event handlers
-    void onBrowseFiles( wxCommandEvent& event ) override;
-    void onFilenameChanged( wxCommandEvent& event ) override;
+protected:
+    void onFilenameChanged( wxFileDirPickerEvent& event ) override;
     void onThresholdChanged( wxScrollEvent& event ) override;
     void onInvertChanged( wxCommandEvent& event ) override;
     void onScaleChanged( wxCommandEvent& event ) override;
     void onWidthChanged( wxCommandEvent& event ) override;
     void onHeightChanged( wxCommandEvent& event ) override;
     void onLockAspectChanged( wxCommandEvent& event ) override;
+    void originOptionOnUpdateUI( wxUpdateUIEvent& event ) override;
 
+    void onInteractivePlacement( wxCommandEvent& event ) override { m_placementInteractive = true; }
+    void onAbsolutePlacement( wxCommandEvent& event ) override { m_placementInteractive = false; }
+
+private:
     /// Read the chosen file, which is where the preview and the source size come from.
     void loadSourceFile();
 
@@ -100,11 +102,6 @@ private:
 
     /// Work the scale out from a size the user typed.
     void scaleFromSize( bool aFromWidth );
-    void originOptionOnUpdateUI( wxUpdateUIEvent& event ) override;
-
-    void onInteractivePlacement( wxCommandEvent& event ) override { m_placementInteractive = true; }
-
-    void onAbsolutePlacement( wxCommandEvent& event ) override { m_placementInteractive = false; }
 
 private:
     EDA_DRAW_FRAME*                      m_parent;
@@ -133,5 +130,3 @@ private:
 
     wxString m_filenameOverride;
 };
-
-#endif //  __DIALOG_IMPORT_GFX_H__

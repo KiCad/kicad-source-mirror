@@ -19,24 +19,36 @@
 
 #pragma once
 
+#include <widgets/wx_filepickerctrl.h>
 #include "dialog_sch_import_settings_base.h"
-
-class SCH_EDIT_FRAME;
 
 
 class DIALOG_SCH_IMPORT_SETTINGS : public DIALOG_SCH_IMPORT_SETTINGS_BASE
 {
 public:
-    DIALOG_SCH_IMPORT_SETTINGS( wxWindow* aParent, SCH_EDIT_FRAME* aFrame );
+    DIALOG_SCH_IMPORT_SETTINGS( wxWindow* aParent );
 
-    void OnBrowseClicked( wxCommandEvent& event ) override;
-    void OnSelectAll( wxCommandEvent& event ) override;
-
+    bool TransferDataToWindow() override;
     bool TransferDataFromWindow() override;
 
-    wxString GetFilePath() { return m_filePathCtrl->GetValue(); }
+    wxString GetFilePath() { return m_filePickerCtrl->GetPath(); }
 
 protected:
-    SCH_EDIT_FRAME*  m_frame;
+    void OnSelectAll( wxCommandEvent& event ) override;
+    void OnCheckboxClicked( wxCommandEvent& event ) override;
+
+    bool anyOptionSelected() const;
+
+    /**
+     * Label the toggle for what it will actually do to the current selection.
+     */
+    void updateSelectAllButton();
+
+private:
+    /**
+     * Every import selection checkbox, so that the enable, select-all and deselect-all paths
+     * cannot drift apart as options are added.
+     */
+    std::vector<wxCheckBox*> m_options;
 };
 

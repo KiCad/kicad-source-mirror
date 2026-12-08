@@ -11,6 +11,7 @@
 #include <wx/xrc/xmlres.h>
 #include <wx/intl.h>
 class STD_BITMAP_BUTTON;
+class WX_FILEPICKERCTRL;
 class WX_GRID;
 
 #include "dialog_shim.h"
@@ -36,6 +37,7 @@ class WX_GRID;
 #include <wx/checkbox.h>
 #include <wx/textctrl.h>
 #include <wx/gbsizer.h>
+#include <wx/filepicker.h>
 #include <wx/notebook.h>
 #include <wx/dialog.h>
 
@@ -101,8 +103,7 @@ class KICOMMON_API DIALOG_FIELDS_TABLE_BASE : public DIALOG_SHIM
 		wxStaticText* m_labelBomExportPresets;
 		wxChoice* m_cbBomFmtPresets;
 		wxStaticText* m_labelOutputDirectory;
-		wxTextCtrl* m_outputFileName;
-		STD_BITMAP_BUTTON* m_browseButton;
+		WX_FILEPICKERCTRL* m_outputFileName;
 		wxStaticText* m_labelPreview;
 		STD_BITMAP_BUTTON* m_bRefreshPreview;
 		wxTextCtrl* m_textOutput;
@@ -138,7 +139,6 @@ class KICOMMON_API DIALOG_FIELDS_TABLE_BASE : public DIALOG_SHIM
 		virtual void OnTableColSize( wxGridSizeEvent& event ) { event.Skip(); }
 		virtual void OnTableLabelClick( wxGridEvent& event ) { event.Skip(); }
 		virtual void OnPreviewRefresh( wxCommandEvent& event ) { event.Skip(); }
-		virtual void OnOutputFileBrowseClicked( wxCommandEvent& event ) { event.Skip(); }
 		virtual void OnSidebarToggle( wxCommandEvent& event ) { event.Skip(); }
 		virtual void OnExport( wxCommandEvent& event ) { event.Skip(); }
 		virtual void OnSaveAndContinue( wxCommandEvent& event ) { event.Skip(); }

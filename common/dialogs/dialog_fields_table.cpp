@@ -43,6 +43,7 @@
 #include <widgets/grid_text_button_helpers.h>
 #include <widgets/grid_text_helpers.h>
 #include <widgets/std_bitmap_button.h>
+#include <widgets/wx_filepickerctrl.h>
 #include <widgets/ui_common.h>
 #include <wx/ffile.h>
 #include <wx/filedlg.h>
@@ -286,7 +287,6 @@ DIALOG_FIELDS_TABLE::DIALOG_FIELDS_TABLE( wxWindow* aParent, FIELDS_TABLE_SETTIN
     m_bRefresh->SetBitmap( KiBitmapBundle( BITMAPS::small_refresh ) );
     m_bMenu->SetBitmap( KiBitmapBundle( BITMAPS::config ) );
     m_bRefreshPreview->SetBitmap( KiBitmapBundle( BITMAPS::small_refresh ) );
-    m_browseButton->SetBitmap( KiBitmapBundle( BITMAPS::small_folder ) );
 
     m_addFieldButton->SetBitmap( KiBitmapBundle( BITMAPS::small_plus ) );
     m_removeFieldButton->SetBitmap( KiBitmapBundle( BITMAPS::small_trash ) );
@@ -299,6 +299,23 @@ DIALOG_FIELDS_TABLE::DIALOG_FIELDS_TABLE( wxWindow* aParent, FIELDS_TABLE_SETTIN
     m_editVariantDescButton->SetBitmap( KiBitmapBundle( BITMAPS::text ) );
 
     m_sidebarButton->SetBitmap( KiBitmapBundle( BITMAPS::left ) );
+
+    OptOut( m_outputFileName );     // Don't use stored state for output path
+
+    m_outputFileName->SetupPathHandlers(
+            [&]( const wxString& aRawPath )
+            {
+                std::function<bool( wxString* )> textResolver =
+                        [&]( wxString* token ) -> bool
+                        {
+                            return resolveTextVar( token );
+                        };
+
+                return ExpandPathVariables( aRawPath, &Prj(), &textResolver );
+            },
+            Prj().GetProjectPath() );
+
+    m_outputFileName->SetWildcard( FILEEXT::CsvFileWildcard() );
 
     // Don't save scope, we don't want users opening up the table for the first
     // on program launch stuck with Selection scope and seeing a blank table
@@ -473,7 +490,7 @@ void DIALOG_FIELDS_TABLE::loadJobBomFmtPreset( const JOB_EXPORT_BOM& aJob, BOM_F
 
 void DIALOG_FIELDS_TABLE::saveJobSettings( JOB_EXPORT_BOM& aJob )
 {
-    aJob.SetConfiguredOutputPath( m_outputFileName->GetValue() );
+    aJob.SetConfiguredOutputPath( m_outputFileName->GetPath() );
     aJob.m_bomFmtPresetName = wxEmptyString;
     aJob.m_bomPresetName = wxEmptyString;
 
@@ -1463,39 +1480,6 @@ void DIALOG_FIELDS_TABLE::OnPreviewRefresh( wxCommandEvent& aEvent )
 }
 
 
-void DIALOG_FIELDS_TABLE::OnOutputFileBrowseClicked( wxCommandEvent& aEvent )
-{
-    // Build the absolute path of current output directory to preselect it in the file browser.
-    wxString path = ResolveProjectPath( m_outputFileName->GetValue(), &Prj() );
-
-    // Calculate the export filename
-    wxFileName fn( Prj().AbsolutePath( m_parentFrame->GetCurrentFileName() ) );
-    fn.SetExt( FILEEXT::CsvFileExtension );
-
-    wxFileDialog saveDlg( this, _( "Bill of Materials Output File" ), path, fn.GetFullName(),
-                          FILEEXT::CsvFileWildcard(), wxFD_SAVE | wxFD_OVERWRITE_PROMPT );
-
-    KIPLATFORM::UI::AllowNetworkFileSystems( &saveDlg );
-
-    if( saveDlg.ShowModal() == wxID_CANCEL )
-        return;
-
-    wxFileName file = wxFileName( saveDlg.GetPath() );
-    wxString   defaultPath = fn.GetPathWithSep();
-
-    if( IsOK( this, wxString::Format( _( "Do you want to use a path relative to\n'%s'?" ), defaultPath ) ) )
-    {
-        if( !file.MakeRelativeTo( defaultPath ) )
-        {
-            DisplayErrorMessage( this, _( "Cannot make path relative (target volume different from file "
-                                          "volume)!" ) );
-        }
-    }
-
-    m_outputFileName->SetValue( file.GetFullPath() );
-}
-
-
 void DIALOG_FIELDS_TABLE::OnExport( wxCommandEvent& aEvent )
 {
     if( getDataModel()->IsEdited() )
@@ -1509,23 +1493,11 @@ void DIALOG_FIELDS_TABLE::OnExport( wxCommandEvent& aEvent )
         }
     }
 
-    // Create output directory if it does not exist (also transform it in absolute form).
-    // Bail if it fails.
-
-    std::function<bool( wxString* )> textResolver =
-            [&]( wxString* token ) -> bool
-            {
-                return resolveTextVar( token );
-            };
-
-    wxString sourceFileName = m_parentFrame->GetCurrentFileName();
-    wxString path = m_outputFileName->GetValue();
-
-    if( path.IsEmpty() )
+    // Match the behaviour of other exporters and default to the source filename with a CSV
+    // extension in the project directory when the user leaves the field blank.
+    if( m_outputFileName->GetPath().IsEmpty() )
     {
-        // Match the behaviour of other exporters and default to the source filename with a CSV
-        // extension in the project directory when the user leaves the field blank.
-        path = GetDefaultBomFileName( sourceFileName );
+        wxString path = GetDefaultBomFileName( m_parentFrame->GetCurrentFileName() );
 
         if( path.IsEmpty() )
         {
@@ -1533,11 +1505,13 @@ void DIALOG_FIELDS_TABLE::OnExport( wxCommandEvent& aEvent )
             return;
         }
 
-        m_outputFileName->SetValue( path );
+        m_outputFileName->SetPath( path );
     }
 
-    path = ExpandTextVars( NormalizeFilePathForTextVars( path ), &textResolver, INTERNAL );
-    path = ExpandEnvVarSubstitutions( path, &Prj() );
+    // Create output directory if it does not exist (also transform it in absolute form).
+    // Bail if it fails.
+    wxString sourceFileName = m_parentFrame->GetCurrentFileName();
+    wxString path = m_outputFileName->GetResolvedPath();
 
     wxFileName outputFile = wxFileName::FileName( path );
     wxString   msg;
@@ -1570,9 +1544,9 @@ void DIALOG_FIELDS_TABLE::OnExport( wxCommandEvent& aEvent )
     // close the file before we tell the user it's done with the info modal :workflow meme:
     out.Close();
 
-    if( m_cfgBomSettings.m_BomExportFileName != m_outputFileName->GetValue() )
+    if( m_cfgBomSettings.m_BomExportFileName != m_outputFileName->GetPath() )
     {
-        m_cfgBomSettings.m_BomExportFileName = m_outputFileName->GetValue();
+        m_cfgBomSettings.m_BomExportFileName = m_outputFileName->GetPath();
         onBomSettingsChanged();
     }
 

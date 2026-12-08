@@ -17,51 +17,91 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-#include <bitmaps.h>
 #include <sch_edit_frame.h>
 #include <wildcards_and_files_ext.h>
 #include <confirm.h>
-#include <widgets/std_bitmap_button.h>
-#include <wx/filedlg.h>
+#include <widgets/wx_filepickerctrl.h>
 #include <kiplatform/ui.h>
 
 #include <dialog_sch_import_settings.h>
 
 
 
-DIALOG_SCH_IMPORT_SETTINGS::DIALOG_SCH_IMPORT_SETTINGS( wxWindow* aParent, SCH_EDIT_FRAME* aFrame ) :
-        DIALOG_SCH_IMPORT_SETTINGS_BASE( aParent ),
-        m_frame( aFrame )
+DIALOG_SCH_IMPORT_SETTINGS::DIALOG_SCH_IMPORT_SETTINGS( wxWindow* aParent ) :
+        DIALOG_SCH_IMPORT_SETTINGS_BASE( aParent )
 {
-    m_browseButton->SetBitmap( KiBitmapBundle( BITMAPS::small_folder ) );
+    m_filePickerCtrl->SetupPathHandlers(
+            [&]( const wxString& aRawPath )
+            {
+                wxString current = ExpandTextVars( aRawPath, &Prj(), INTERNAL );
+                return ExpandEnvVarSubstitutions( current, &Prj() );
+            },
+            []( const wxString& aRawPath )
+            {
+                return aRawPath;
+            } );
+
+    m_filePickerCtrl->SetWildcard( FILEEXT::ProjectFileWildcard() );
+
+    // Make sure "Select All" button is big enough to hold "Deselect All"
+    wxSize sizeNeeded;
+    m_selectAllButton->SetLabel( _( "Deselect All" ) ); // Change the text temporarily
+    sizeNeeded = m_selectAllButton->GetBestSize();      // Get control to tell us the width required
+    m_selectAllButton->SetLabel( _( "Select All" ) );   // Restore "Select All" as default text
+    sizeNeeded.y = m_selectAllButton->GetSize().y;      // Keep the height unchanged
+    m_selectAllButton->SetMinSize( sizeNeeded );        // Set control to the required size
 
     SetupStandardButtons( { { wxID_OK, _( "Import Settings" ) } } );
+
+    m_options = { m_FormattingOpt, m_annotationOpt, m_FieldNameTemplatesOpt, m_PinMapOpt, m_SeveritiesOpt,
+                  m_NetClassesOpt, m_BomPresetsOpt, m_BomFmtPresetsOpt, m_SymbolParityOpt, m_BusAliasesOpt,
+                  m_TextVarsOpt };
 
     finishDialogSettings();
 }
 
 
-void DIALOG_SCH_IMPORT_SETTINGS::OnBrowseClicked( wxCommandEvent& event )
+bool DIALOG_SCH_IMPORT_SETTINGS::anyOptionSelected() const
 {
-    wxFileName fn = m_frame->Schematic().Root().GetFileName();
-    fn.SetExt( FILEEXT::ProjectFileExtension );
+    return std::any_of( m_options.begin(), m_options.end(),
+                        []( const wxCheckBox* aOpt )
+                        {
+                            return aOpt->IsChecked();
+                        } );
+}
 
-    wxFileDialog dlg( this, _( "Import Settings From" ), fn.GetPath(), fn.GetFullName(),
-                      FILEEXT::ProjectFileWildcard(), wxFD_OPEN | wxFD_FILE_MUST_EXIST );
 
-    KIPLATFORM::UI::AllowNetworkFileSystems( &dlg );
+void DIALOG_SCH_IMPORT_SETTINGS::OnCheckboxClicked( wxCommandEvent& event )
+{
+    updateSelectAllButton();
+}
 
-    if( dlg.ShowModal() == wxID_OK )
-        m_filePathCtrl->SetValue( dlg.GetPath() );
+
+void DIALOG_SCH_IMPORT_SETTINGS::updateSelectAllButton()
+{
+    if( anyOptionSelected() )
+        m_selectAllButton->SetLabel( _( "Deselect All" ) );
+    else
+        m_selectAllButton->SetLabel( _( "Select All" ) );
+}
+
+
+bool DIALOG_SCH_IMPORT_SETTINGS::TransferDataToWindow()
+{
+    // DIALOG_SHIM has restored the checkboxes by now and wxCheckBox::SetValue() emits no
+    // event, so SelectAll button is stale until synced here
+    updateSelectAllButton();
+
+    return true;
 }
 
 
 bool DIALOG_SCH_IMPORT_SETTINGS::TransferDataFromWindow()
 {
-    if( !wxFileExists( m_filePathCtrl->GetValue() ) )
+    if( !wxFileExists( m_filePickerCtrl->GetResolvedPath() ) )
     {
         DisplayError( this, wxString::Format( _( "File not found." )  ) );
-        m_filePathCtrl->SetFocus();
+        m_filePickerCtrl->SetFocus();
         return false;
     }
 
@@ -71,15 +111,10 @@ bool DIALOG_SCH_IMPORT_SETTINGS::TransferDataFromWindow()
 
 void DIALOG_SCH_IMPORT_SETTINGS::OnSelectAll( wxCommandEvent& event )
 {
-    m_FormattingOpt->SetValue( true );
-    m_annotationOpt->SetValue( true );
-    m_FieldNameTemplatesOpt->SetValue( true );
-    m_PinMapOpt->SetValue( true );
-    m_SeveritiesOpt->SetValue( true );
-    m_NetClassesOpt->SetValue( true );
-    m_BomPresetsOpt->SetValue( true );
-    m_BomFmtPresetsOpt->SetValue( true );
-    m_SymbolParityOpt->SetValue( true );
-    m_BusAliasesOpt->SetValue( true );
-    m_TextVarsOpt->SetValue( true );
+    bool select = !anyOptionSelected();
+
+    for( wxCheckBox* opt : m_options )
+        opt->SetValue( select );
+
+    updateSelectAllButton();
 }

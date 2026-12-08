@@ -1,5 +1,5 @@
 ///////////////////////////////////////////////////////////////////////////
-// C++ code generated with wxFormBuilder (version 4.2.1-0-g80c4cb6a-dirty)
+// C++ code generated with wxFormBuilder (version 4.2.1-0-g80c4cb6)
 // http://www.wxformbuilder.org/
 //
 // PLEASE DO *NOT* EDIT THIS FILE!
@@ -10,8 +10,8 @@
 #include <wx/artprov.h>
 #include <wx/xrc/xmlres.h>
 #include <wx/intl.h>
-class STD_BITMAP_BUTTON;
 class TEXT_CTRL_EVAL;
+class WX_FILEPICKERCTRL;
 
 #include "dialog_shim.h"
 #include <wx/string.h>
@@ -21,17 +21,14 @@ class TEXT_CTRL_EVAL;
 #include <wx/colour.h>
 #include <wx/settings.h>
 #include <wx/choice.h>
-#include <wx/textctrl.h>
-#include <wx/bmpbuttn.h>
-#include <wx/bitmap.h>
-#include <wx/image.h>
-#include <wx/icon.h>
-#include <wx/button.h>
+#include <wx/filepicker.h>
 #include <wx/sizer.h>
 #include <wx/checkbox.h>
 #include <wx/radiobut.h>
+#include <wx/textctrl.h>
 #include <wx/statbox.h>
 #include <wx/valtext.h>
+#include <wx/button.h>
 #include <wx/dialog.h>
 
 ///////////////////////////////////////////////////////////////////////////
@@ -51,8 +48,7 @@ class DIALOG_EXPORT_STEP_BASE : public DIALOG_SHIM
 		wxStaticText* m_txtVariant;
 		wxChoice* m_choiceVariant;
 		wxStaticText* m_txtBrdFile;
-		wxTextCtrl* m_outputFileName;
-		STD_BITMAP_BUTTON* m_browseButton;
+		WX_FILEPICKERCTRL* m_outputFilePicker;
 		wxCheckBox* m_cbExportCompound_hidden;
 		wxCheckBox* m_cbExportBody;
 		wxCheckBox* m_cbCutViasInBody;
@@ -95,7 +91,7 @@ class DIALOG_EXPORT_STEP_BASE : public DIALOG_SHIM
 
 		// Virtual event handlers, override them in your derived class
 		virtual void onFormatChoice( wxCommandEvent& event ) { event.Skip(); }
-		virtual void onBrowseClicked( wxCommandEvent& event ) { event.Skip(); }
+		virtual void onFilenameChanged( wxFileDirPickerEvent& event ) { event.Skip(); }
 		virtual void onCbExportComponents( wxCommandEvent& event ) { event.Skip(); }
 		virtual void OnComponentModeChange( wxCommandEvent& event ) { event.Skip(); }
 		virtual void onUpdateXPos( wxUpdateUIEvent& event ) { event.Skip(); }

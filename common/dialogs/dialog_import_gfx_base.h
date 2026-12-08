@@ -10,7 +10,8 @@
 #include <wx/artprov.h>
 #include <wx/xrc/xmlres.h>
 #include <wx/intl.h>
-class STD_BITMAP_BUTTON;
+class BITMAP_BUTTON;
+class WX_FILEPICKERCTRL;
 
 #include "dialog_shim.h"
 #include <wx/string.h>
@@ -19,16 +20,18 @@ class STD_BITMAP_BUTTON;
 #include <wx/font.h>
 #include <wx/colour.h>
 #include <wx/settings.h>
+#include <wx/filepicker.h>
+#include <wx/sizer.h>
+#include <wx/radiobut.h>
 #include <wx/textctrl.h>
+#include <wx/valtext.h>
+#include <wx/statbox.h>
 #include <wx/bmpbuttn.h>
 #include <wx/bitmap.h>
 #include <wx/image.h>
 #include <wx/icon.h>
 #include <wx/button.h>
-#include <wx/sizer.h>
-#include <wx/radiobut.h>
-#include <wx/valtext.h>
-#include <wx/statbox.h>
+#include <wx/gbsizer.h>
 #include <wx/checkbox.h>
 #include <wx/choice.h>
 #include <wx/slider.h>
@@ -47,8 +50,7 @@ class DIALOG_IMPORT_GFX_BASE : public DIALOG_SHIM
 
 	protected:
 		wxStaticText* m_staticTextFile;
-		wxTextCtrl* m_textCtrlFileName;
-		STD_BITMAP_BUTTON* m_browseButton;
+		WX_FILEPICKERCTRL* m_filePickerCtrl;
 		wxRadioButton* m_rbInteractivePlacement;
 		wxRadioButton* m_rbAbsolutePlacement;
 		wxStaticText* m_xLabel;
@@ -65,7 +67,7 @@ class DIALOG_IMPORT_GFX_BASE : public DIALOG_SHIM
 		wxStaticText* m_importHeightLabel;
 		wxTextCtrl* m_importHeightCtrl;
 		wxStaticText* m_importHeightUnits;
-		wxCheckBox* m_aspectRatioCheckbox;
+		BITMAP_BUTTON* m_lockAspectRatio;
 		wxCheckBox* m_cbGroupItems;
 		wxStaticText* m_lineWidthLabel;
 		wxTextCtrl* m_lineWidthCtrl;
@@ -82,8 +84,7 @@ class DIALOG_IMPORT_GFX_BASE : public DIALOG_SHIM
 		wxButton* m_sdbSizerCancel;
 
 		// Virtual event handlers, override them in your derived class
-		virtual void onFilenameChanged( wxCommandEvent& event ) { event.Skip(); }
-		virtual void onBrowseFiles( wxCommandEvent& event ) { event.Skip(); }
+		virtual void onFilenameChanged( wxFileDirPickerEvent& event ) { event.Skip(); }
 		virtual void onInteractivePlacement( wxCommandEvent& event ) { event.Skip(); }
 		virtual void originOptionOnUpdateUI( wxUpdateUIEvent& event ) { event.Skip(); }
 		virtual void onAbsolutePlacement( wxCommandEvent& event ) { event.Skip(); }

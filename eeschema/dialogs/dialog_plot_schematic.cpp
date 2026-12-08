@@ -20,11 +20,10 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-#include <bitmaps.h>
 #include <common.h>     // For ExpandEnvVarSubstitutions
-#include "string_utils.h"
+#include <string_utils.h>
+#include <widgets/wx_filepickerctrl.h>
 #include <widgets/wx_html_report_panel.h>
-#include <widgets/std_bitmap_button.h>
 #include <widgets/wx_dirpickerctrl.h>
 #include <dialog_plot_schematic.h>
 #include <eeschema_settings.h>
@@ -41,7 +40,6 @@
 #include <pgm_base.h>
 #include <sch_edit_frame.h>
 #include <sch_painter.h>
-#include <wx/filedlg.h>
 #include <kiplatform/environment.h>
 #include <kiplatform/ui.h>
 
@@ -88,6 +86,7 @@ DIALOG_PLOT_SCHEMATIC::DIALOG_PLOT_SCHEMATIC( SCH_EDIT_FRAME* aEditFrame, wxWind
     }
     else
     {
+        OptOut( this );
         SetTitle( m_job->GetSettingsDialogTitle() );
 
         m_outputPath->HideBrowseButton();
@@ -103,7 +102,21 @@ DIALOG_PLOT_SCHEMATIC::DIALOG_PLOT_SCHEMATIC( SCH_EDIT_FRAME* aEditFrame, wxWind
                                          "main file location." ) );
         }
 
-        m_browseDrawingSheetButton->SetBitmap( KiBitmapBundle( BITMAPS::small_folder ) );
+        m_drawingSheetPicker->SetupPathHandlers(
+                [&]( const wxString& aRawPath )
+                {
+                    std::function<bool( wxString* )> textResolver =
+                            [&]( wxString* token ) -> bool
+                            {
+                                SCHEMATIC& schematic = m_editFrame->Schematic();
+                                return schematic.ResolveTextVar( &schematic.CurrentSheet(), token, 0 );
+                            };
+
+                    return ExpandPathVariables( aRawPath, &Prj(), &textResolver );
+                },
+                Prj().GetProjectPath() );
+
+        m_drawingSheetPicker->SetWildcard( FILEEXT::DrawingSheetFileWildcard() );
 
         SetupStandardButtons();
     }
@@ -145,6 +158,9 @@ bool DIALOG_PLOT_SCHEMATIC::TransferDataToWindow()
             // The default line width is stored in mils in config
             m_defaultLineWidth.SetValue( schIUScale.MilsToIU( cfg->m_Drawing.default_line_thickness ) );
         }
+
+        wxCommandEvent dummy;
+        onPlotFormatSelection( dummy );
     }
     else
     {
@@ -177,14 +193,17 @@ bool DIALOG_PLOT_SCHEMATIC::TransferDataToWindow()
         case SCH_PLOT_FORMAT::HPGL: /* no longer supported */           break;
         }
 
+        wxCommandEvent dummy;
+        onPlotFormatSelection( dummy );
+
+        // And then hide it
+        m_plotFormatOpt->Hide();
+
         if( JOB_EXPORT_SCH_PLOT_PNG* pngJob = dynamic_cast<JOB_EXPORT_SCH_PLOT_PNG*>( m_job ) )
         {
             m_pngDPI->SetValue( pngJob->m_dpi );
             m_pngAntialias->SetValue( pngJob->m_antialias );
         }
-
-        // And then hide it
-        m_plotFormatOpt->Hide();
 
         m_outputPath->SetPath( m_job->GetConfiguredOutputPath() );
 
@@ -203,34 +222,14 @@ bool DIALOG_PLOT_SCHEMATIC::TransferDataToWindow()
                 m_variantChoiceCtrl->SetSelection( idx );
         }
 
-        m_drawingSheet->SetValue( m_job->m_drawingSheet );
+        m_drawingSheetPicker->SetPath( m_job->m_drawingSheet );
 
         // Must readjust dialog sizing after hiding plot format
         Layout();
         GetSizer()->SetSizeHints( this );
     }
 
-    wxCommandEvent dummy;
-    onPlotFormatSelection( dummy );
-
     return true;
-}
-
-
-void DIALOG_PLOT_SCHEMATIC::onDrawingSheetBrowseClicked( wxCommandEvent& event )
-{
-    wxString     projectPath = Prj().GetProjectPath();
-    wxFileDialog openFileDialog( this, _( "Open Drawing Sheet" ), projectPath, wxEmptyString,
-                                 FILEEXT::DrawingSheetFileWildcard(), wxFD_OPEN );
-
-    KIPLATFORM::UI::AllowNetworkFileSystems( &openFileDialog );
-
-    if( openFileDialog.ShowModal() == wxID_CANCEL )
-        return;
-
-    wxString filePath = MakeRelativePathWithPrompt( this, openFileDialog.GetPath(), projectPath );
-
-    m_drawingSheet->SetValue( filePath );
 }
 
 
@@ -360,7 +359,7 @@ void DIALOG_PLOT_SCHEMATIC::OnPlotAll( wxCommandEvent& event )
             pngJob->m_antialias = m_pngAntialias->GetValue();
         }
 
-        m_job->m_drawingSheet = m_drawingSheet->GetValue();
+        m_job->m_drawingSheet = m_drawingSheetPicker->GetPath();
 
         event.Skip(); // Allow normal close action
     }

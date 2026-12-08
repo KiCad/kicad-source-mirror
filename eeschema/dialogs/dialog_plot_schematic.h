@@ -45,7 +45,6 @@ public:
 protected:
     void onColorMode( wxCommandEvent& aEvent ) override;
     void onPlotFormatSelection( wxCommandEvent& event ) override;
-    void onDrawingSheetBrowseClicked( wxCommandEvent& event ) override;
 
     void OnPlotCurrent( wxCommandEvent& event ) override;
     void OnPlotAll( wxCommandEvent& event ) override;

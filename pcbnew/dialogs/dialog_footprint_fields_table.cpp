@@ -37,6 +37,7 @@
 #include <widgets/grid_text_button_helpers.h>
 #include <widgets/std_bitmap_button.h>
 #include <widgets/wx_grid.h>
+#include <widgets/wx_filepickerctrl.h>
 #include <wx/debug.h>
 #include <wx/grid.h>
 #include <wx/textdlg.h>
@@ -237,16 +238,7 @@ DIALOG_FOOTPRINT_FIELDS_TABLE::DIALOG_FOOTPRINT_FIELDS_TABLE( PCB_EDIT_FRAME* aP
     finishDialogSettings();
 
     SetSize( GetDefaultDialogSize() );
-
     RestorePanelLayout();
-
-    OptOut( m_outputFileName );
-
-    if( m_job )
-        m_outputFileName->SetValue( m_job->GetConfiguredOutputPath() );
-    else
-        m_outputFileName->SetValue( m_cfgBomSettings.m_BomExportFileName );
-
     Center();
 
     // Connect Events
@@ -335,8 +327,10 @@ bool DIALOG_FOOTPRINT_FIELDS_TABLE::TransferDataToWindow()
     ApplyBomFmtPreset( fmtPreset );
     syncBomFmtPresetSelection();
 
-    if( !m_job )
-        m_outputFileName->SetValue( m_cfgBomSettings.m_BomExportFileName );
+    if( m_job )
+        m_outputFileName->SetPath( m_job->GetConfiguredOutputPath() );
+    else
+        m_outputFileName->SetPath( m_cfgBomSettings.m_BomExportFileName );
 
     TOOL_MANAGER*       toolManager = m_parent->GetToolManager();
     PCB_SELECTION_TOOL* selectionTool = toolManager->GetTool<PCB_SELECTION_TOOL>();
@@ -653,7 +647,7 @@ void DIALOG_FOOTPRINT_FIELDS_TABLE::OnSaveAndContinue( wxCommandEvent& aEvent )
 {
     if( TransferDataFromWindow() )
     {
-        m_cfgBomSettings.m_BomExportFileName = m_outputFileName->GetValue();
+        m_cfgBomSettings.m_BomExportFileName = m_outputFileName->GetPath();
         m_parent->SaveBoard();
         ClearModify();
     }
@@ -669,7 +663,7 @@ void DIALOG_FOOTPRINT_FIELDS_TABLE::OnCancel( wxCommandEvent& aEvent )
     else
     {
         // Discard any unsaved edit in the output filename field
-        m_outputFileName->SetValue( m_cfgBomSettings.m_BomExportFileName );
+        m_outputFileName->SetPath( m_cfgBomSettings.m_BomExportFileName );
         Close();
     }
 }
@@ -687,9 +681,9 @@ void DIALOG_FOOTPRINT_FIELDS_TABLE::OnOk( wxCommandEvent& aEvent )
     }
     else
     {
-        if( m_cfgBomSettings.m_BomExportFileName != m_outputFileName->GetValue() )
+        if( m_cfgBomSettings.m_BomExportFileName != m_outputFileName->GetPath() )
         {
-            m_cfgBomSettings.m_BomExportFileName = m_outputFileName->GetValue();
+            m_cfgBomSettings.m_BomExportFileName = m_outputFileName->GetPath();
             m_parent->OnModify();
         }
 

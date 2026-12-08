@@ -18,8 +18,7 @@
  */
 
 #include <wx/dirdlg.h>
-#include <wx/gbsizer.h>
-#include <wx/anybutton.h>
+#include <wx/sizer.h>
 #include <bitmaps/bitmaps_list.h>
 #include <bitmaps/bitmap_types.h>
 #include <widgets/std_bitmap_button.h>
@@ -67,24 +66,25 @@ WX_DIRPICKERCTRL::WX_DIRPICKERCTRL( wxWindow *parent, wxWindowID id, const wxStr
 WX_DIRPICKERCTRL::~WX_DIRPICKERCTRL()
 {
     // Disconnect Events
-    m_browseButton->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( WX_DIRPICKERCTRL::onBrowseClicked ),
-                                nullptr, this );
+    m_browseButton->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED,
+                                wxCommandEventHandler( WX_DIRPICKERCTRL::onBrowseClicked ), nullptr, this );
 }
 
 
 void WX_DIRPICKERCTRL::SetupPathHandlers( const std::function<wxString( const wxString& aRawPath )>& aResolveFn,
-                                      const wxString& aDefaultPath )
+                                          const wxString& aDefaultPath )
 {
     m_resolveFn = aResolveFn;
 
     m_normalizeFn =
             [aDefaultPath]( const wxString& aAbsolutePath )
             {
-                // Historically we used to ask the user if they wanted a relative path, but having an absolute path
-                // into the project is of exceedingly limited value, so we now just silently convert.
+                // Our default behavior is to use a relative path for things in the project, and an absolute path
+                // for things outside the project.
+
                 wxFileName dirName = wxFileName::DirName( aAbsolutePath );
 
-                if( dirName.MakeRelativeTo( aDefaultPath ) )
+                if( dirName.MakeRelativeTo( aDefaultPath ) && !dirName.GetFullPath().StartsWith( "../" ) )
                     return dirName.GetFullPath();
                 else
                     return aAbsolutePath;

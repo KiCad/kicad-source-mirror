@@ -23,18 +23,15 @@
 
 #include <wx/log.h>
 #include <wx/stdpaths.h>
-#include <wx/process.h>
+#include <wx/filefn.h>
 #include <wx/string.h>
-#include <wx/filedlg.h>
 #include <kiplatform/ui.h>
-
-#include <bitmaps.h>
 #include <pgm_base.h>
 #include <settings/common_settings.h>
 #include <board.h>
 #include <confirm.h>
 #include <kidialog.h>
-#include <widgets/std_bitmap_button.h>
+#include <widgets/wx_filepickerctrl.h>
 #include <footprint.h>
 #include <kiface_base.h>
 #include <locale_io.h>
@@ -48,13 +45,10 @@
 #include <trace_helpers.h>
 #include <widgets/text_ctrl_eval.h>
 #include <wildcards_and_files_ext.h>
-#include <filename_resolver.h>
 #include <core/map_helpers.h>
 #include <settings/settings_manager.h>
 #include <jobs/job_export_pcb_3d.h>
 #include <paths.h>
-
-#include <wx/filefn.h>
 
 
 // Maps m_choiceFormat selection to extension (and kicad-cli command)
@@ -112,17 +106,46 @@ DIALOG_EXPORT_STEP::DIALOG_EXPORT_STEP( PCB_EDIT_FRAME* aEditFrame, wxWindow* aP
 {
     if( !m_job )
     {
-        m_browseButton->SetBitmap( KiBitmapBundle( BITMAPS::small_folder ) );
         SetupStandardButtons( { { wxID_OK,     _( "Export" ) },
                                 { wxID_CANCEL, _( "Close" )  } } );
 
-        OptOut( m_outputFileName );
+        m_outputFilePicker->SetupPathHandlers(
+                [&]( const wxString& aRawPath )
+                {
+                    std::function<bool( wxString* )> textResolver =
+                            [&]( wxString* token ) -> bool
+                            {
+                                return m_editFrame->GetBoard()->ResolveTextVar( token, 0 );
+                            };
+
+                    return ExpandPathVariables( aRawPath, &Prj(), &textResolver );
+                },
+                Prj().GetProjectPath() );
+
+        wxString filter = _( "STEP files" )
+                          + AddFileExtListToFilter( { FILEEXT::StepFileExtension, FILEEXT::StepFileAbrvExtension } )
+                          + "|" + _( "Binary glTF files" )
+                          + AddFileExtListToFilter( { FILEEXT::GltfBinaryFileExtension } )
+                          + "|" + _( "XAO files" )
+                          + AddFileExtListToFilter( { FILEEXT::XaoFileExtension} )
+                          + "|" + _( "BREP (OCCT) files" )
+                          + AddFileExtListToFilter( { FILEEXT::BrepFileExtension } )
+                          + "|" + _( "PLY files" )
+                          + AddFileExtListToFilter( { FILEEXT::PlyFileExtension} )
+                          + "|" + _( "STL files" )
+                          + AddFileExtListToFilter( { FILEEXT::StlFileExtension} )
+                          + "|" + _( "Universal 3D files" )
+                          + AddFileExtListToFilter( { FILEEXT::U3DFileExtension} )
+                          + "|" + _( "PDF files" )
+                          + AddFileExtListToFilter( { FILEEXT::PdfFileExtension} );
+
+        m_outputFilePicker->SetWildcard( filter );
     }
     else
     {
         SetTitle( m_job->GetSettingsDialogTitle() );
 
-        m_browseButton->Hide();
+        m_outputFilePicker->HideBrowseButton();
         SetupStandardButtons();
 
         // Every control here belongs to the job, so the global control-state cache must not
@@ -197,7 +220,7 @@ bool DIALOG_EXPORT_STEP::TransferDataToWindow()
             lastPath = brdFile.GetFullPath();
         }
 
-        m_outputFileName->SetValue( lastPath );
+        m_outputFilePicker->SetPath( lastPath );
 
         wxString currentVariant = m_editFrame->GetBoard()->GetCurrentVariant();
 
@@ -208,11 +231,6 @@ bool DIALOG_EXPORT_STEP::TransferDataToWindow()
             if( idx != wxNOT_FOUND )
                 m_choiceVariant->SetSelection( idx );
         }
-
-        wxFileName fn = m_outputFileName->GetValue();
-
-        if( auto formatChoice = get_opt( c_formatExtToChoice, fn.GetExt().Lower() ) )
-           m_choiceFormat->SetSelection( *formatChoice );
     }
     else
     {
@@ -262,7 +280,7 @@ bool DIALOG_EXPORT_STEP::TransferDataToWindow()
             m_rbFilteredComponents->SetValue( true );
 
         m_txtComponentFilter->SetValue( m_job->m_3dparams.m_ComponentFilter );
-        m_outputFileName->SetValue( m_job->GetConfiguredOutputPath() );
+        m_outputFilePicker->SetPath( m_job->GetConfiguredOutputPath() );
 
         if( !m_job->m_variant.IsEmpty() )
         {
@@ -350,42 +368,9 @@ void DIALOG_EXPORT_STEP::onUpdateYPos( wxUpdateUIEvent& aEvent )
 }
 
 
-void DIALOG_EXPORT_STEP::onBrowseClicked( wxCommandEvent& aEvent )
+void DIALOG_EXPORT_STEP::onFilenameChanged( wxFileDirPickerEvent& event )
 {
-    // clang-format off
-    wxString filter = _( "STEP files" )
-                      + AddFileExtListToFilter( { FILEEXT::StepFileExtension, FILEEXT::StepFileAbrvExtension } ) + "|"
-                      + _( "Binary glTF files" )
-                      + AddFileExtListToFilter( { FILEEXT::GltfBinaryFileExtension } ) + "|"
-                      + _( "XAO files" )
-                      + AddFileExtListToFilter( { FILEEXT::XaoFileExtension} ) + "|"
-                      + _( "BREP (OCCT) files" )
-                      + AddFileExtListToFilter( { FILEEXT::BrepFileExtension } )  + "|"
-                      + _( "PLY files" )
-                      + AddFileExtListToFilter( { FILEEXT::PlyFileExtension} ) + "|"
-                      + _( "STL files" )
-                      + AddFileExtListToFilter( { FILEEXT::StlFileExtension} ) + "|"
-                      + _( "Universal 3D files" )
-                      + AddFileExtListToFilter( { FILEEXT::U3DFileExtension} )+ "|"
-                      + _( "PDF files" )
-                      + AddFileExtListToFilter( { FILEEXT::PdfFileExtension} );
-    // clang-format on
-
-    // Build the absolute path of current output directory to preselect it in the file browser.
-    wxString   path;
-    wxFileName fn( ResolveProjectPath( m_outputFileName->GetValue(), &Prj() ) );
-
-    wxFileDialog dlg( this, _( "3D Model Output File" ), fn.GetPath(), fn.GetFullName(), filter, wxFD_SAVE );
-
-    KIPLATFORM::UI::AllowNetworkFileSystems( &dlg );
-
-    if( dlg.ShowModal() == wxID_CANCEL )
-        return;
-
-    path = dlg.GetPath();
-    m_outputFileName->SetValue( path );
-
-    fn = wxFileName( path );
+    wxFileName fn( m_outputFilePicker->GetResolvedPath() );
 
     if( auto formatChoice = get_opt( c_formatExtToChoice, fn.GetExt().Lower() ) )
         m_choiceFormat->SetSelection( *formatChoice );
@@ -412,7 +397,7 @@ void DIALOG_EXPORT_STEP::OnFmtChoiceOptionChanged()
         }
     }
 
-    wxString        path = m_outputFileName->GetValue();
+    wxString        path = m_outputFilePicker->GetPath();
 
     int sepIdx = std::max( path.Find( '/', true ), path.Find( '\\', true ) );
     int dotIdx = path.Find( '.', true );
@@ -422,7 +407,7 @@ void DIALOG_EXPORT_STEP::OnFmtChoiceOptionChanged()
     else
         path = path.Mid( 0, dotIdx ) << '.' << newExt;
 
-    m_outputFileName->SetValue( path );
+    m_outputFilePicker->SetPath( path );
 }
 
 
@@ -524,7 +509,7 @@ wxString DIALOG_EXPORT_STEP::StageBoardForExport( const wxString& aBoardPath, bo
 
 void DIALOG_EXPORT_STEP::onExportButton( wxCommandEvent& aEvent )
 {
-    wxString path = m_outputFileName->GetValue();
+    wxString path = m_outputFilePicker->GetPath();
     double   tolerance;   // default value in mm
 
     switch( m_choiceTolerance->GetSelection() )

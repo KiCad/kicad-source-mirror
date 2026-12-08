@@ -10,8 +10,8 @@
 #include <wx/artprov.h>
 #include <wx/xrc/xmlres.h>
 #include <wx/intl.h>
-class STD_BITMAP_BUTTON;
 class WX_DIRPICKERCTRL;
+class WX_FILEPICKERCTRL;
 class WX_HTML_REPORT_PANEL;
 
 #include "dialog_shim.h"
@@ -30,12 +30,8 @@ class WX_HTML_REPORT_PANEL;
 #include <wx/gbsizer.h>
 #include <wx/statbox.h>
 #include <wx/spinctrl.h>
-#include <wx/bmpbuttn.h>
-#include <wx/bitmap.h>
-#include <wx/image.h>
-#include <wx/icon.h>
-#include <wx/button.h>
 #include <wx/panel.h>
+#include <wx/button.h>
 #include <wx/dialog.h>
 
 ///////////////////////////////////////////////////////////////////////////
@@ -77,8 +73,7 @@ class DIALOG_PLOT_SCHEMATIC_BASE : public DIALOG_SHIM
 		wxStaticBoxSizer* m_otherOptions;
 		wxCheckBox* m_openFileAfterPlot;
 		wxStaticBoxSizer* m_sheetSizer;
-		wxTextCtrl* m_drawingSheet;
-		STD_BITMAP_BUTTON* m_browseDrawingSheetButton;
+		WX_FILEPICKERCTRL* m_drawingSheetPicker;
 		WX_HTML_REPORT_PANEL* m_MessagesBox;
 		wxStdDialogButtonSizer* m_sdbSizer1;
 		wxButton* m_sdbSizer1OK;
@@ -89,7 +84,6 @@ class DIALOG_PLOT_SCHEMATIC_BASE : public DIALOG_SHIM
 		virtual void OnCloseWindow( wxCloseEvent& event ) { event.Skip(); }
 		virtual void onPlotFormatSelection( wxCommandEvent& event ) { event.Skip(); }
 		virtual void onColorMode( wxCommandEvent& event ) { event.Skip(); }
-		virtual void onDrawingSheetBrowseClicked( wxCommandEvent& event ) { event.Skip(); }
 		virtual void OnPlotCurrent( wxCommandEvent& event ) { event.Skip(); }
 		virtual void OnPlotAll( wxCommandEvent& event ) { event.Skip(); }
 
