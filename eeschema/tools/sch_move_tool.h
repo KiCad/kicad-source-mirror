@@ -149,6 +149,9 @@ private:
     /// True when dropping the selection into aTargetSheet would make a sheet its own descendant
     bool dropWouldRecurse( const SCH_SELECTION& aSelection, const SCH_SHEET* aTargetSheet );
 
+    /// True when the edit may relocate the selection onto another sheet's screen
+    bool dropCanRelocateSelection( const SCH_SELECTION& aSelection ) const;
+
     /// Perform the actual move of items by delta, handling split moves and orthogonal dragging
     void performItemMove( SCH_SELECTION& aSelection, const VECTOR2I& aDelta,
                           SCH_COMMIT* aCommit, int& aXBendCount, int& aYBendCount,

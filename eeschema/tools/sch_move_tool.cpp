@@ -925,14 +925,14 @@ bool SCH_MOVE_TOOL::doMoveSelection( const TOOL_EVENT& aEvent, SCH_COMMIT* aComm
             else if( axisLock == AXIS_LOCK::VERTICAL )
                 m_cursor.x = prevPos.x;
 
-            // Find potential target sheet for dropping.  This relocation is only meaningful for a
-            // plain move; drag/break/slice reshape existing connections in place and must never
-            // pull items onto a sub-sheet's screen.
+            // Find potential target sheet for dropping
             SCH_SHEET* sheet = nullptr;
 
-            if( m_mode == MOVE )
+            if( dropCanRelocateSelection( selection ) )
+            {
                 sheet = findTargetSheet( selection, m_cursor, selectionHasSheetPins, selectionIsGraphicsOnly,
                                          ctrlDown );
+            }
 
             if( sheet != hoverSheet )
             {
@@ -1131,6 +1131,10 @@ bool SCH_MOVE_TOOL::doMoveSelection( const TOOL_EVENT& aEvent, SCH_COMMIT* aComm
     SCH_SHEET* targetSheet = hoverSheet;
 
     if( selectionHasSheetPins || ( selectionIsGraphicsOnly && !lastCtrlDown ) )
+        targetSheet = nullptr;
+
+    // Re-test the mode, which can change mid-operation
+    if( !dropCanRelocateSelection( selection ) )
         targetSheet = nullptr;
 
     if( hoverSheet )
@@ -1652,6 +1656,30 @@ bool SCH_MOVE_TOOL::dropWouldRecurse( const SCH_SELECTION& aSelection, const SCH
     }
 
     return false;
+}
+
+
+bool SCH_MOVE_TOOL::dropCanRelocateSelection( const SCH_SELECTION& aSelection ) const
+{
+    if( m_mode == MOVE )
+        return true;
+
+    if( m_mode != DRAG )
+        return false;
+
+    if( !m_dragAdditions.empty() || !m_newDragLines.empty() || !m_changedDragLines.empty() )
+        return false;
+
+    if( !m_specialCaseLabels.empty() || !m_specialCaseSheetPins.empty() )
+        return false;
+
+    for( EDA_ITEM* item : aSelection )
+    {
+        if( item->Type() == SCH_LINE_T && item->HasFlag( STARTPOINT ) != item->HasFlag( ENDPOINT ) )
+            return false;
+    }
+
+    return true;
 }
 
 
