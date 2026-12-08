@@ -20,6 +20,7 @@
 #pragma once
 
 #include <board.h>
+#include <eda_units.h>
 #include <id.h>
 #include <project/project_local_settings.h>
 #include <widgets/net_inspector_panel.h>
@@ -280,11 +281,14 @@ private:
     /// Column metadata
     struct COLUMN_DESC
     {
-        COLUMN_DESC( unsigned aNum, PCB_LAYER_ID aLayer, const wxString& aDisp,
-                     const wxString& aCsv, CSV_COLUMN_DESC aFlags, bool aHasUnits ) :
+        COLUMN_DESC( unsigned aNum, PCB_LAYER_ID aLayer, const wxString& aDisp, const wxString& aCsv,
+                     CSV_COLUMN_DESC aFlags, std::optional<EDA_DATA_TYPE> aUnitType ) :
                 num( aNum ),
-                layer( aLayer ), display_name( aDisp ), csv_name( aCsv ), csv_flags( aFlags ),
-                has_units( aHasUnits )
+                layer( aLayer ),
+                display_name( aDisp ),
+                csv_name( aCsv ),
+                csv_flags( aFlags ),
+                unit_type( aUnitType )
         {
         }
 
@@ -293,7 +297,8 @@ private:
         wxString        display_name;
         wxString        csv_name;
         CSV_COLUMN_DESC csv_flags;
-        bool            has_units;
+
+        std::optional<EDA_DATA_TYPE> unit_type;
 
         operator unsigned int() const { return num; }
     };
