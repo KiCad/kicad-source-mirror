@@ -50,7 +50,6 @@
 #include <dialogs/dialog_paste_special.h>
 #include <dialogs/html_message_box.h>
 #include <pcb_dimension.h>
-#include <geometry/convex_hull.h>
 #include <geometry/shape_utils.h>
 #include <gal/graphics_abstraction_layer.h>
 #include <footprint.h>
@@ -1594,20 +1593,12 @@ int PCB_CONTROL::ApplyDesignBlockLayout( const TOOL_EVENT& aEvent )
 
     auto generateBoundingBox = []( const std::unordered_set<EDA_ITEM*>& aItems )
     {
-        std::vector<VECTOR2I> bbCorners;
-        bbCorners.reserve( aItems.size() * 4 );
+        std::vector<BOX2I> boxes;
 
         for( EDA_ITEM* item : aItems )
-        {
-            const BOX2I bb = item->GetBoundingBox().GetInflated( 100000 );
-            KIGEOM::CollectBoxCorners( bb, bbCorners );
-        }
+            boxes.push_back( item->GetBoundingBox().GetInflated( 100000 ) );
 
-        std::vector<VECTOR2I> hullVertices;
-        BuildConvexHull( hullVertices, bbCorners );
-
-        SHAPE_LINE_CHAIN hull( hullVertices );
-        return KIGEOM::RectifyPolygon( hull );
+        return KIGEOM::OrthogonalHull( boxes, 100000 );
     };
 
     // Apply the linked design block's layout to a single group. Returns with a

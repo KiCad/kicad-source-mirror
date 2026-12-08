@@ -778,11 +778,8 @@ std::set<BOARD_ITEM*> MULTICHANNEL_TOOL::queryBoardItemsInGroup( const wxString&
         if( !group->GetName().Matches( aGroupName ) )
             continue;
 
-        for( EDA_ITEM* item : group->GetItems() )
-        {
-            if( item->IsBOARD_ITEM() )
-                rv.insert( static_cast<BOARD_ITEM*>( item ) );
-        }
+        // A subgroup's box would cover any old placement area nested in it
+        collectGroupBoardItems( group, rv );
     }
 
     return rv;
@@ -791,28 +788,14 @@ std::set<BOARD_ITEM*> MULTICHANNEL_TOOL::queryBoardItemsInGroup( const wxString&
 
 const SHAPE_LINE_CHAIN MULTICHANNEL_TOOL::buildRAOutline( std::set<FOOTPRINT*>& aFootprints, int aMargin )
 {
-    std::vector<VECTOR2I> bbCorners;
-    bbCorners.reserve( aFootprints.size() * 4 );
-
-    for( FOOTPRINT* fp : aFootprints )
-    {
-        const BOX2I bb = fp->GetBoundingBox( false ).GetInflated( aMargin );
-        KIGEOM::CollectBoxCorners( bb, bbCorners );
-    }
-
-    std::vector<VECTOR2I> hullVertices;
-    BuildConvexHull( hullVertices, bbCorners );
-
-    SHAPE_LINE_CHAIN hull( hullVertices );
-
-    // Make the newly computed convex hull use only 90 degree segments
-    return KIGEOM::RectifyPolygon( hull );
+    return buildRAOutline( std::set<BOARD_ITEM*>( aFootprints.begin(), aFootprints.end() ), aMargin );
 }
 
-const SHAPE_LINE_CHAIN MULTICHANNEL_TOOL::buildRAOutline( const std::set<BOARD_ITEM*>& aItems, int aMargin )
+
+static std::vector<BOX2I> outlineBoxes( const std::set<BOARD_ITEM*>& aItems, int aMargin )
 {
-    std::vector<VECTOR2I> bbCorners;
-    bbCorners.reserve( aItems.size() * 4 );
+    std::vector<BOX2I> boxes;
+    boxes.reserve( aItems.size() );
 
     for( BOARD_ITEM* item : aItems )
     {
@@ -821,16 +804,16 @@ const SHAPE_LINE_CHAIN MULTICHANNEL_TOOL::buildRAOutline( const std::set<BOARD_I
         if( item->Type() == PCB_FOOTPRINT_T )
             bb = static_cast<FOOTPRINT*>( item )->GetBoundingBox( false );
 
-        KIGEOM::CollectBoxCorners( bb.GetInflated( aMargin ), bbCorners );
+        boxes.push_back( bb.GetInflated( aMargin ) );
     }
 
-    std::vector<VECTOR2I> hullVertices;
-    BuildConvexHull( hullVertices, bbCorners );
+    return boxes;
+}
 
-    SHAPE_LINE_CHAIN hull( hullVertices );
 
-    // Make the newly computed convex hull use only 90 degree segments
-    return KIGEOM::RectifyPolygon( hull );
+const SHAPE_LINE_CHAIN MULTICHANNEL_TOOL::buildRAOutline( const std::set<BOARD_ITEM*>& aItems, int aMargin )
+{
+    return KIGEOM::OrthogonalHull( outlineBoxes( aItems, aMargin ), aMargin );
 }
 
 
@@ -4320,6 +4303,9 @@ int MULTICHANNEL_TOOL::AutogenerateRuleAreas( const TOOL_EVENT& aEvent )
         {
             std::set<BOARD_ITEM*> groupItems = queryBoardItemsInGroup( ra.m_groupName );
 
+            for( ZONE* oldZone : oldZones )
+                groupItems.erase( oldZone );
+
             if( groupItems.empty() )
             {
                 wxLogTrace( traceMultichannelTool,
@@ -4353,6 +4339,10 @@ int MULTICHANNEL_TOOL::AutogenerateRuleAreas( const TOOL_EVENT& aEvent )
             for( EDA_GROUP* g : groups )
                 collectGroupBoardItems( g, outlineItems );
 
+            // The area being replaced would fill every notch of the new one
+            for( ZONE* oldZone : oldZones )
+                outlineItems.erase( oldZone );
+
             // Also include tracks and vias on nets local to this channel (all pads on the net
             // belong to the channel), so loose connections between blocks land in the outline.
             std::set<int> foreignNets;
@@ -4372,6 +4362,40 @@ int MULTICHANNEL_TOOL::AutogenerateRuleAreas( const TOOL_EVENT& aEvent )
 
                 if( net > 0 && channelNets.count( net ) && !foreignNets.count( net ) )
                     outlineItems.insert( track );
+            }
+
+            // Shared-net copper inside the channel, such as a stitching via, belongs to it too
+            std::vector<VECTOR2I> corners;
+
+            for( const BOX2I& box : outlineBoxes( outlineItems, 100000 ) )
+                KIGEOM::CollectBoxCorners( box, corners );
+
+            std::vector<VECTOR2I> hullVertices;
+            BuildConvexHull( hullVertices, corners );
+
+            SHAPE_LINE_CHAIN hull( hullVertices, true );
+
+            for( PCB_TRACK* track : board()->Tracks() )
+            {
+                int net = track->GetNetCode();
+
+                // Copper grouped elsewhere belongs to that group
+                if( net <= 0 || !channelNets.count( net ) || outlineItems.count( track ) || track->GetParentGroup() )
+                    continue;
+
+                // Test the padded box so the copper cannot push the area past the channel's hull
+                std::vector<VECTOR2I> trackCorners;
+                KIGEOM::CollectBoxCorners( track->GetBoundingBox().GetInflated( 100000 ), trackCorners );
+
+                // Accuracy above 1 counts points on the edge as inside
+                if( std::ranges::all_of( trackCorners,
+                                         [&]( const VECTOR2I& aPt )
+                                         {
+                                             return hull.PointInside( aPt, 2 );
+                                         } ) )
+                {
+                    outlineItems.insert( track );
+                }
             }
 
             raOutline = buildRAOutline( outlineItems, 100000 );

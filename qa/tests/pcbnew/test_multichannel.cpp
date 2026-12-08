@@ -4646,4 +4646,88 @@ BOOST_FIXTURE_TEST_CASE( ApplyDesignBlockLayoutPrunesOrphanNets, MULTICHANNEL_TE
 }
 
 
+// A generated sheet rule area holds its channel routing but not the empty hull corners (issue 26109)
+BOOST_FIXTURE_TEST_CASE( GeneratedAreaEnclosesChannelRouting, MULTICHANNEL_TEST_FIXTURE )
+{
+    KI_TEST::LoadBoard( m_settingsManager, "issue26109/issue26109", m_board );
+
+    MOCK_TOOLS_HOLDER toolsHolder;
+    TOOL_MANAGER      toolMgr;
+    toolMgr.SetEnvironment( m_board.get(), nullptr, nullptr, nullptr, &toolsHolder );
+
+    MULTICHANNEL_TOOL* mtTool = new MULTICHANNEL_TOOL;
+    toolMgr.RegisterTool( mtTool );
+
+    mtTool->GeneratePotentialRuleAreas();
+
+    RULE_AREA* sheetArea = findSheetRuleAreaByPath( mtTool, wxT( "/Channel 1/" ) );
+    BOOST_REQUIRE( sheetArea );
+    sheetArea->m_generateEnabled = true;
+
+    mtTool->AutogenerateRuleAreas( TOOL_EVENT() );
+    mtTool->FindExistingRuleAreas();
+
+    RULE_AREA* area = findRuleAreaByPlacementGroup( mtTool, wxT( "/Channel 1/" ) );
+    BOOST_REQUIRE( area && area->m_zone );
+
+    const SHAPE_POLY_SET* outline = area->m_zone->Outline();
+
+    // Empty hull corners stay outside
+    BOOST_CHECK( !outline->Contains( VECTOR2I( pcbIUScale.mmToIU( 116.5 ), pcbIUScale.mmToIU( 99.3 ) ) ) );
+    BOOST_CHECK( !outline->Contains( VECTOR2I( pcbIUScale.mmToIU( 109.3 ), pcbIUScale.mmToIU( 105.2 ) ) ) );
+
+    const VECTOR2I stitch( pcbIUScale.mmToIU( 114.4 ), pcbIUScale.mmToIU( 101 ) );
+    int            checked = 0;
+    bool           stitchChecked = false;
+
+    for( PCB_TRACK* track : m_board->Tracks() )
+    {
+        // Shared-net stitching via inside the channel
+        const bool isStitch = track->Type() == PCB_VIA_T && track->GetPosition() == stitch;
+
+        if( track->GetNetname() != wxT( "/Channel 1/MID" ) && !isStitch )
+            continue;
+
+        checked++;
+        stitchChecked |= isStitch;
+
+        // The arc bulges past its end points, so check the whole box
+        const BOX2I    bb = track->GetBoundingBox();
+        SHAPE_POLY_SET uncovered( BOX2D( bb.GetOrigin(), bb.GetSize() ) );
+        uncovered.BooleanSubtract( *outline );
+        BOOST_CHECK( uncovered.IsEmpty() );
+    }
+
+    BOOST_CHECK_GT( checked, 1 );
+    BOOST_CHECK( stitchChecked );
+
+    // A group's area follows its subgroups' members, not their padded boxes
+    mtTool->GeneratePotentialRuleAreas();
+
+    RULE_AREA* groupArea = findGroupRuleAreaByName( mtTool, wxT( "R4 outer" ) );
+    sheetArea = findSheetRuleAreaByPath( mtTool, wxT( "/Channel 1/" ) );
+    BOOST_REQUIRE( groupArea && sheetArea );
+
+    groupArea->m_generateEnabled = true;
+    mtTool->AutogenerateRuleAreas( TOOL_EVENT() );
+
+    BOOST_REQUIRE( groupArea->m_zone );
+    BOOST_CHECK( !groupArea->m_zone->Outline()->Contains( VECTOR2I( pcbIUScale.mmToIU( 116.9 ),
+                                                                    pcbIUScale.mmToIU( 103 ) ) ) );
+
+    // Once its footprints are regrouped, a regenerated area must not grow around the one it replaces
+    groupArea->m_generateEnabled = false;
+    sheetArea->m_generateEnabled = true;
+    mtTool->GetData()->m_options.m_groupItems = true;
+    mtTool->GetData()->m_replaceExisting = true;
+    mtTool->AutogenerateRuleAreas( TOOL_EVENT() );
+    mtTool->AutogenerateRuleAreas( TOOL_EVENT() );
+
+    const double settled = sheetArea->m_zone->Outline()->Area();
+
+    mtTool->AutogenerateRuleAreas( TOOL_EVENT() );
+    BOOST_CHECK_CLOSE( sheetArea->m_zone->Outline()->Area(), settled, 1e-6 );
+}
+
+
 BOOST_AUTO_TEST_SUITE_END()

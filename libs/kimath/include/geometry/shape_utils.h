@@ -165,18 +165,13 @@ std::vector<TYPED_POINT2I> GetCircleKeyPoints( const CIRCLE& aCircle, bool aIncl
 
 
 /**
- * Take a polygon and 'rectify' it, so that all sides are H/V.
+ * Build the orthogonal convex hull of a set of boxes.
  *
- * The entire original polygon is contained within the new one.
- * The new polygon will pass though each original corner,
- * but it can have additional corners, or corners can be simplified away.
- *
- * E.g.:
- *     ____           _______
- *    /    \___    -> |     |___
- *    |________\      |_________|
+ * The result has only H/V sides, holds every box, and keeps the empty corners between them out.
+ * Boxes that share no column or row with the rest are joined by a corridor \a aBridgeWidth wide,
+ * so the result is always a single simple outline.
  */
-SHAPE_LINE_CHAIN RectifyPolygon( const SHAPE_LINE_CHAIN& aPoly );
+SHAPE_LINE_CHAIN OrthogonalHull( const std::vector<BOX2I>& aBoxes, int aBridgeWidth );
 
 
 /**

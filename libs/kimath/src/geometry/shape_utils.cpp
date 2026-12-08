@@ -19,6 +19,10 @@
 
 #include "geometry/shape_utils.h"
 
+#include <algorithm>
+
+#include <clipper2/clipper.h>
+
 #include <geometry/circle.h>
 #include <geometry/seg.h>
 #include <geometry/half_line.h>
@@ -366,37 +370,135 @@ std::vector<TYPED_POINT2I> KIGEOM::GetCircleKeyPoints( const CIRCLE& aCircle, bo
 }
 
 
-SHAPE_LINE_CHAIN KIGEOM::RectifyPolygon( const SHAPE_LINE_CHAIN& aPoly )
+SHAPE_LINE_CHAIN KIGEOM::OrthogonalHull( const std::vector<BOX2I>& aBoxes, int aBridgeWidth )
 {
-    SHAPE_LINE_CHAIN raOutline;
-
-    const auto handleSegment = [&]( const SEG& aSeg )
+    struct SPAN
     {
-        const VECTOR2I p0( aSeg.A.x, aSeg.B.y );
-        const VECTOR2I p1( aSeg.B.x, aSeg.A.y );
+        int top;
+        int bottom;
 
-        raOutline.Append( aSeg.A );
-        if( !aPoly.PointInside( p0 ) )
-            raOutline.Append( p0 );
-        else
-            raOutline.Append( p1 );
+        int64_t Height() const { return int64_t( bottom ) - top; }
+
+        void Merge( const SPAN& aOther )
+        {
+            top = std::min( top, aOther.top );
+            bottom = std::max( bottom, aOther.bottom );
+        }
     };
 
-    for( int i = 0; i < aPoly.SegmentCount(); i++ )
+    std::vector<std::pair<int, SPAN>> edges;
+
+    for( const BOX2I& box : aBoxes )
     {
-        handleSegment( aPoly.CSegment( i ) );
+        edges.push_back( { box.GetLeft(), { box.GetTop(), box.GetBottom() } } );
+        edges.push_back( { box.GetRight(), { box.GetTop(), box.GetBottom() } } );
     }
 
-    // Manually handle the last segment if not closed
-    if( !aPoly.IsClosed() && aPoly.PointCount() >= 2 )
+    std::sort( edges.begin(), edges.end(),
+               []( const auto& aA, const auto& aB )
+               {
+                   return aA.first < aB.first;
+               } );
+
+    std::vector<int>  xs;
+    std::vector<SPAN> left;
+
+    for( const auto& [x, span] : edges )
     {
-        handleSegment( SEG( aPoly.CLastPoint(), aPoly.CPoint( 0 ) ) );
+        if( xs.empty() || xs.back() != x )
+        {
+            xs.push_back( x );
+            left.push_back( span );
+        }
+        else
+        {
+            left.back().Merge( span );
+        }
     }
 
-    raOutline.SetClosed( true );
-    raOutline.Simplify();
+    const size_t n = xs.size();
 
-    return raOutline;
+    if( n < 2 )
+        return SHAPE_LINE_CHAIN();
+
+    std::vector<SPAN> right( left );
+
+    for( size_t i = 1; i < n; i++ )
+        left[i].Merge( left[i - 1] );
+
+    for( size_t i = n - 1; i > 0; i-- )
+        right[i - 1].Merge( right[i] );
+
+    // Clipper skips joins shorter than two units, so scale every length well past that
+    constexpr int64_t    SCALE = 4;
+    const int64_t        w = std::max( 1, aBridgeWidth );
+    Clipper2Lib::Paths64 rects;
+
+    auto addRect =
+            [&]( int64_t aX0, int64_t aY0, int64_t aX1, int64_t aY1 )
+            {
+                rects.push_back( { { aX0 * SCALE, aY0 * SCALE }, { aX1 * SCALE, aY0 * SCALE },
+                                   { aX1 * SCALE, aY1 * SCALE }, { aX0 * SCALE, aY1 * SCALE } } );
+            };
+
+    std::optional<SPAN> prev;
+    size_t              prevEnd = 0;
+
+    for( size_t i = 0; i + 1 < n; i++ )
+    {
+        // A point is in the hull when box edges lie above and below it on both sides
+        const SPAN s{ std::max( left[i].top, right[i + 1].top ), std::min( left[i].bottom, right[i + 1].bottom ) };
+
+        if( s.Height() <= 0 )
+            continue;
+
+        addRect( xs[i], s.top, xs[i + 1], s.bottom );
+
+        if( prev )
+        {
+            const SPAN shared{ std::max( prev->top, s.top ), std::min( prev->bottom, s.bottom ) };
+
+            // Diagonal or barely touching neighbours get an L-shaped corridor through the gap
+            if( prevEnd < i || shared.Height() < w )
+            {
+                const bool    below = int64_t( s.top ) + s.bottom > int64_t( prev->top ) + prev->bottom;
+                const int64_t band = below ? prev->bottom - w : prev->top;
+                const int64_t leg = below ? s.top : s.bottom - w;
+
+                addRect( xs[prevEnd] - w, band, xs[i] + w, band + w );
+                addRect( xs[i], std::min( band, leg ), xs[i] + w, std::max( band, leg ) + w );
+            }
+        }
+
+        prev = s;
+        prevEnd = i + 1;
+    }
+
+    Clipper2Lib::Clipper64 clipper;
+    Clipper2Lib::Paths64   hull;
+
+    clipper.PreserveCollinear( false );
+    clipper.AddSubject( rects );
+    clipper.Execute( Clipper2Lib::ClipType::Union, Clipper2Lib::FillRule::NonZero, hull );
+
+    SHAPE_LINE_CHAIN outline;
+
+    if( hull.empty() )
+        return outline;
+
+    // Holes come back too, the outline is the largest path
+    auto smaller =
+            []( const auto& aA, const auto& aB )
+            {
+                return std::abs( Clipper2Lib::Area( aA ) ) < std::abs( Clipper2Lib::Area( aB ) );
+            };
+
+    for( const Clipper2Lib::Point64& pt : *std::max_element( hull.begin(), hull.end(), smaller ) )
+        outline.Append( VECTOR2I( int( pt.x / SCALE ), int( pt.y / SCALE ) ) );
+
+    outline.SetClosed( true );
+
+    return outline;
 }
 
 
