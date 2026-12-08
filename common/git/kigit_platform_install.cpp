@@ -53,9 +53,7 @@ COMMON_SETTINGS* commonSettings()
     services.deleteSecret = &KIPLATFORM::SECRETS::DeleteSecret;
     services.forgetRealm = []( const wxString& aRealm )
     {
-        PGM_BASE* pgm = PgmOrNull();
-
-        if( MDW_FRAMEWORK_LEASE lease = pgm ? pgm->LeaseMdwFramework( false ) : MDW_FRAMEWORK_LEASE() )
+        if( MDW_FRAMEWORK_LEASE lease = MdwFramework( false ) )
             lease->Credentials().Forget( aRealm );
     };
     services.getAccount = []( const wxString& aRealm )

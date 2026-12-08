@@ -40,6 +40,7 @@
 #include <sch_io/sch_io_mgr.h>
 #include <cli/exit_codes.h>
 #include <eeschema_jobs_handler.h>
+#include <gestfich.h>
 #include <mdw/client/mdw_library_sources.h>
 #include <reporter.h>
 #include <ki_exception.h>
@@ -50,6 +51,7 @@
 #include <wx/filename.h>
 
 #include <cstring>
+#include <filesystem>
 #include <fstream>
 #include <functional>
 #include <map>
@@ -272,6 +274,26 @@ BOOST_AUTO_TEST_CASE( DerivedAnswerIsItsWholeFile )
     BOOST_REQUIRE( placed && placed->size() == 1 );
     BOOST_CHECK( !placed->front().whole_file_of.IsEmpty() );
     BOOST_CHECK( placed->front().merged == library );
+}
+
+
+// A library that is here but cannot be read must not take an answer as if it were not written yet
+BOOST_AUTO_TEST_CASE( UnreadableLibraryRefusesAnswers )
+{
+    KI_TEST::SCOPED_TEMP_DIR dir( wxS( "sym_lib_unreadable" ) );
+
+    BOOST_REQUIRE( std::filesystem::create_directory( dir.Path() / "Device.kicad_sym" ) );
+
+    MDW_UPDATE_CONFLICT conflict;
+    conflict.item.item_id = wxS( "Device.kicad_sym#Filter_EMI_C" );
+    conflict.relative_path = wxS( "Device.kicad_sym" );
+    conflict.name = wxS( "Filter_EMI_C" );
+
+    MDW_CONFLICT_RESOLUTION resolution;
+    resolution.item_id = conflict.item.item_id;
+    resolution.merged = readLibrary( wxFileName( getFixturePath() ) );
+
+    BOOST_CHECK( !MDW_SETUP::PlacedAnswers( FromFsPath( dir.Path() ), { conflict }, { resolution }, nullptr ) );
 }
 
 

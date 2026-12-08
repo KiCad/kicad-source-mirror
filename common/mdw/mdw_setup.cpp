@@ -58,7 +58,6 @@
 #include <filesystem>
 #include <fstream>
 #include <functional>
-#include <iterator>
 #include <map>
 #include <mutex>
 #include <optional>
@@ -73,8 +72,6 @@
 namespace
 {
 
-constexpr int CONNECT_TIMEOUT_MS = 8000;
-
 // Spans the login and a retry after trusting a host, so a test never outlasts what a person will wait
 constexpr int TEST_DEADLINE_MS = 20000;
 
@@ -84,8 +81,8 @@ constexpr int TEST_STOP_GRACE_MS = 6000;
 // A library's changes are listed in full, so only a backend that never ends its pages reaches this
 constexpr int CHANGE_PAGES = 1000;
 
-// The launch and the login each give up within CONNECT_TIMEOUT_MS, so only a hung open reaches this
-constexpr int OPEN_DEADLINE_MS = 3 * CONNECT_TIMEOUT_MS;
+// The launch and the login each give up within MDW_CONNECT_TIMEOUT_MS, so only a hung open reaches this
+constexpr int OPEN_DEADLINE_MS = 3 * MDW_CONNECT_TIMEOUT_MS;
 
 // Spans the longest respawn backoff and the new backend's handshake and login
 constexpr int RESPAWN_WAIT_MS = 30000;
@@ -104,15 +101,6 @@ MDW_FRAMEWORK_LEASE framework()
 }
 
 
-/// The framework already running, for calls on a session it holds, which none started now would
-MDW_FRAMEWORK_LEASE runningFramework()
-{
-    PGM_BASE* pgm = PgmOrNull();
-
-    return pgm ? pgm->LeaseMdwFramework( false ) : MDW_FRAMEWORK_LEASE();
-}
-
-
 /// Where a library sits inside its copy, or empty when the backend named a place outside it
 wxString libraryPath( const wxString& aLocalRoot, const wxString& aRelativePath )
 {
@@ -126,6 +114,12 @@ wxString libraryPath( const wxString& aLocalRoot, const wxString& aRelativePath 
     }
 
     return path.GetFullPath();
+}
+
+
+std::optional<std::string> readText( const wxString& aFile )
+{
+    return MDW_ReadFile( ToFsPath( aFile ) );
 }
 
 
@@ -512,7 +506,7 @@ bool online( const MDW_SOURCE& aSource )
     std::shared_ptr<MDW_SESSION> session = aSource.Session();
 
     if( session && session->Status().phase == MDW_CONNECTION::OFFLINE )
-        session->Probe( CONNECT_TIMEOUT_MS );
+        session->Probe( MDW_CONNECT_TIMEOUT_MS );
 
     return aSource.Info().connection.phase == MDW_CONNECTION::ONLINE;
 }
@@ -632,12 +626,9 @@ struct SYMBOL_FILES
     {
         if( !split.contains( aLocal ) )
         {
-            std::ifstream in( ToFsPath( aLocal ), std::ios::binary );
-
-            if( in.is_open() )
+            if( std::optional<std::string> text = readText( aLocal ) )
             {
-                texts[aLocal] =
-                        std::string( ( std::istreambuf_iterator<char>( in ) ), std::istreambuf_iterator<char>() );
+                texts[aLocal] = std::move( *text );
                 split[aLocal] = KIGIT::SplitSymbols( texts[aLocal] );
             }
             else
@@ -665,16 +656,6 @@ MDW_RESULT rewriteOnly( MDW_SOURCE& aSource, const MDW_LIBRARY_COPY& aCopy, cons
     {
         return MDW_RESULT::Ok();
     }
-
-    auto readText = []( const wxString& aPath ) -> std::optional<std::string>
-    {
-        std::ifstream in( ToFsPath( aPath ), std::ios::binary );
-
-        if( !in.is_open() )
-            return std::nullopt;
-
-        return std::string( ( std::istreambuf_iterator<char>( in ) ), std::istreambuf_iterator<char>() );
-    };
 
     const std::optional<KIGIT::SYMBOL_FILE>& file = aFiles.Split( local );
 
@@ -1228,8 +1209,8 @@ openSession( const wxString& aKey, const MDW_PROJECT_BINDING& aBinding, const wx
     MDW_RESULT waited = MdwRunUntilStopped(
             [opened, aKey, aBinding, aAccount]()
             {
-                if( MDW_FRAMEWORK_LEASE fw = runningFramework() )
-                    opened->second = fw->OpenSession( aKey, aBinding, CONNECT_TIMEOUT_MS, aAccount, &opened->first,
+                if( MDW_FRAMEWORK_LEASE fw = MdwFramework( false ) )
+                    opened->second = fw->OpenSession( aKey, aBinding, MDW_CONNECT_TIMEOUT_MS, aAccount, &opened->first,
                                                       kicad::mdw::BR_LIBRARY_SOURCE );
 
                 return MDW_RESULT::Ok();
@@ -1275,7 +1256,7 @@ std::pair<MDW_RESULT, std::shared_ptr<MDW_SOURCE>> librarySource( const MDW_LIBR
         session->SetUsername( aSource.account );
 
         if( fw->HasUnrefusedStoredLogin( *session ) )
-            session->Reconnect( CONNECT_TIMEOUT_MS );
+            session->Reconnect( MDW_CONNECT_TIMEOUT_MS );
 
         if( session->Status().phase == MDW_CONNECTION::SIGN_IN_NEEDED )
             return { session->Status().reason, nullptr };
@@ -1296,17 +1277,6 @@ std::pair<MDW_RESULT, std::shared_ptr<MDW_SOURCE>> librarySource( const MDW_LIBR
         return { opened, nullptr };
 
     return { MDW_RESULT::Ok(), std::make_shared<MDW_SOURCE>( session ) };
-}
-
-
-std::optional<std::string> readText( const wxString& aFile )
-{
-    std::ifstream in( ToFsPath( aFile ), std::ios::binary );
-
-    if( !in.is_open() )
-        return std::nullopt;
-
-    return std::string( ( std::istreambuf_iterator<char>( in ) ), std::istreambuf_iterator<char>() );
 }
 
 
@@ -1624,7 +1594,7 @@ MDW_SETUP::TestConnection( const wxString& aBackendId, const wxString& aWorkspac
     context.loginEndpoint = aLoginEndpoint;
 
     auto       supervisor = std::make_unique<MDW_BACKEND_SUPERVISOR>( *manifest, context );
-    MDW_RESULT launched = supervisor->Launch( CONNECT_TIMEOUT_MS );
+    MDW_RESULT launched = supervisor->Launch( MDW_CONNECT_TIMEOUT_MS );
 
     if( !launched.IsOk() )
     {
@@ -1646,8 +1616,7 @@ MDW_SETUP::TestConnection( const wxString& aBackendId, const wxString& aWorkspac
     session->SetCredentialSource(
             [held = session.get()]()
             {
-                PGM_BASE*           pgm = PgmOrNull();
-                MDW_FRAMEWORK_LEASE lease = pgm ? pgm->LeaseMdwFramework( false ) : MDW_FRAMEWORK_LEASE();
+                MDW_FRAMEWORK_LEASE lease = MdwFramework( false );
 
                 return lease ? lease->StoredCredentials( *held ) : MDW_TYPED_CREDENTIALS();
             } );
@@ -1665,8 +1634,8 @@ MDW_SETUP::TestConnection( const wxString& aBackendId, const wxString& aWorkspac
     {
         auto connect = [&]()
         {
-            return typed ? session->Authenticate( aTyped, CONNECT_TIMEOUT_MS )
-                         : session->Reconnect( CONNECT_TIMEOUT_MS );
+            return typed ? session->Authenticate( aTyped, MDW_CONNECT_TIMEOUT_MS )
+                         : session->Reconnect( MDW_CONNECT_TIMEOUT_MS );
         };
 
         MDW_RESULT tested = connect();
@@ -1679,7 +1648,7 @@ MDW_SETUP::TestConnection( const wxString& aBackendId, const wxString& aWorkspac
             MdwToProto( request.mutable_host_key(), *aTrust );
 
             std::shared_ptr<MDW_BACKEND> backend = session->Backend();
-            tested = backend ? backend->CallSync( request, reply, CONNECT_TIMEOUT_MS )
+            tested = backend ? backend->CallSync( request, reply, MDW_CONNECT_TIMEOUT_MS )
                              : MDW_RESULT::Fail( MDW_ERROR_CODE::BACKEND_LOST );
 
             if( tested.IsOk() )
@@ -1733,7 +1702,7 @@ MDW_SETUP::FindBindingTargets( const std::shared_ptr<MDW_SESSION>& aSession, con
     kicad::mdw::FindBindingTargetsReply   reply;
     request.set_text( MdwToUtf8( aText ) );
 
-    MDW_RESULT result = backend->CallSync( request, reply, CONNECT_TIMEOUT_MS );
+    MDW_RESULT result = backend->CallSync( request, reply, MDW_CONNECT_TIMEOUT_MS );
 
     std::vector<MDW_BINDING_TARGET> targets;
 
@@ -1807,20 +1776,18 @@ wxString MDW_SETUP::LocatorWithoutItem( const wxString& aLocator, const wxString
 MDW_RESULT MDW_SETUP::ReconnectLibrarySource( const MDW_LIBRARY_SOURCE_CONFIG& aSource,
                                               const MDW_CONNECTION_ANSWER&     aAnswer )
 {
-    MDW_FRAMEWORK_LEASE fw = runningFramework();
+    MDW_FRAMEWORK_LEASE fw = MdwFramework( false );
 
     if( !fw )
         return MDW_RESULT::Fail( MDW_ERROR_CODE::NOT_SUPPORTED );
 
-    // Keyed as librarySource() keys the session
-    return fw->Reconnect( MDW_LIBRARY_SOURCES::Get().LocalRoot( aSource ) + wxFILE_SEP_PATH, aAnswer,
-                          CONNECT_TIMEOUT_MS );
+    return fw->Reconnect( MDW_LIBRARY_SOURCES::Get().SessionKey( aSource ), aAnswer, MDW_CONNECT_TIMEOUT_MS );
 }
 
 
 void MDW_SETUP::CloseProjectSession( const wxString& aProjectPath, bool aWaitForExit )
 {
-    if( MDW_FRAMEWORK_LEASE fw = runningFramework() )
+    if( MDW_FRAMEWORK_LEASE fw = MdwFramework( false ) )
         fw->CloseSession( aProjectPath, aWaitForExit );
 }
 
@@ -2098,16 +2065,16 @@ MDW_CONFLICT_SIDES_RESULT MDW_SETUP::ConflictSides( const MDW_LIBRARY_SOURCE_CON
         if( !wxFileExists( local ) )
             continue;
 
-        std::ifstream in( ToFsPath( local ), std::ios::binary );
+        std::optional<std::string> ours = readText( local );
 
         // Reporting an unreadable local copy as deleted would let the update overwrite it unsaved
-        if( !in.is_open() )
+        if( !ours )
         {
             sides.result = MDW_RESULT::Fail( MDW_ERROR_CODE::PERMISSION_DENIED, local );
             return sides;
         }
 
-        std::string text( ( std::istreambuf_iterator<char>( in ) ), std::istreambuf_iterator<char>() );
+        std::string text = std::move( *ours );
 
         if( ext == wxS( "." ) + wxString( FILEEXT::KiCadSymbolLibFileExtension ) )
         {
@@ -2266,8 +2233,13 @@ MDW_SETUP::PlacedAnswers( const wxString& aLocalRoot, const std::vector<MDW_UPDA
 
         const wxString             local = libraryPath( aLocalRoot, conflict->relative_path );
         std::optional<std::string> text = local.IsEmpty() ? std::nullopt : readText( local );
-        const KIGIT::SYMBOL_FILE   answer = KIGIT::SplitSymbols( *resolution.merged );
-        auto                       span = answer.spans.find( conflict->name.utf8_string() );
+
+        // A file here that cannot be read must not pass for one not written yet
+        if( !text && !local.IsEmpty() && !MDW_FileHolds( ToFsPath( local ), std::nullopt ) )
+            return std::nullopt;
+
+        const KIGIT::SYMBOL_FILE answer = KIGIT::SplitSymbols( *resolution.merged );
+        auto                     span = answer.spans.find( conflict->name.utf8_string() );
 
         // A derived symbol does not read without its parent, so the backend takes it only inside its whole file
         const bool derived = span != answer.spans.end() && span->second.derived;

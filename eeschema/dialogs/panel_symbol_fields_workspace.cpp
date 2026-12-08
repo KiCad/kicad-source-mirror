@@ -61,10 +61,6 @@ enum COLUMN
     COL_COUNT
 };
 
-/// Members per Resolve request, as the contract allows; the rest follow in later requests
-constexpr size_t MAX_RESOLVE = 1000;
-
-
 /// One sentence for a failed read; the backend's reason may lack its own full stop
 wxString readFailure( const wxString& aWhat, const MDW_RESULT& aResult, const wxString& aSourceName )
 {
@@ -283,8 +279,9 @@ void PANEL_SYMBOL_FIELDS_WORKSPACE::resolveParts()
         }
     }
 
-    if( unresolved.size() > MAX_RESOLVE )
-        unresolved.resize( MAX_RESOLVE );
+    // The rest follow in later requests
+    if( unresolved.size() > MDW_MAX_RESOLVE_MEMBERS )
+        unresolved.resize( MDW_MAX_RESOLVE_MEMBERS );
 
     if( unresolved.empty() || !m_source->Has( MDW_CAPABILITY_GROUP::PARTS ) )
     {

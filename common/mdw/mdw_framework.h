@@ -242,4 +242,11 @@ private:
     std::unique_ptr<MDW_SERIAL_WORKER>                          m_worker;
 };
 
+class MDW_FRAMEWORK_LEASE;
+
+constexpr int MDW_CONNECT_TIMEOUT_MS = 8000;
+
+/// Leased, since a worker may still ask after shutdown has begun
+MDW_FRAMEWORK_LEASE MdwFramework( bool aGated );
+
 #endif // MDW_FRAMEWORK_H

@@ -24,7 +24,7 @@
 #include <picosha2.h>
 
 #include <algorithm>
-#include <fstream>
+#include <cstdio>
 #include <random>
 
 #if defined( _WIN32 )
@@ -224,14 +224,23 @@ std::error_code replaceFile( const fs::path& aPath, const std::string& aData, co
 
 std::optional<std::string> MDW_ReadFile( const fs::path& aPath )
 {
-    std::ifstream in( aPath, std::ios::binary );
+#if defined( _WIN32 )
+    std::unique_ptr<FILE, int ( * )( FILE* )> file( _wfopen( aPath.c_str(), L"rb" ), &std::fclose );
+#else
+    std::unique_ptr<FILE, int ( * )( FILE* )> file( std::fopen( aPath.c_str(), "rb" ), &std::fclose );
+#endif
 
-    if( !in )
+    if( !file )
         return std::nullopt;
 
-    std::string bytes( ( std::istreambuf_iterator<char>( in ) ), std::istreambuf_iterator<char>() );
+    std::string bytes;
+    char        buffer[64 * 1024];
 
-    if( in.bad() )
+    // Not a stream iterator, which throws or ends quietly on a read error such as a folder's
+    while( std::size_t count = std::fread( buffer, 1, sizeof( buffer ), file.get() ) )
+        bytes.append( buffer, count );
+
+    if( std::ferror( file.get() ) )
         return std::nullopt;
 
     return bytes;

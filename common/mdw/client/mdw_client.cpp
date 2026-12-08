@@ -71,14 +71,7 @@ struct MDW_CLIENT::IMPL
 };
 
 
-namespace
-{
-
-constexpr int CONNECT_TIMEOUT_MS = 8000;
-
-
-// Leased, since a worker may still ask after shutdown has begun
-MDW_FRAMEWORK_LEASE framework( bool aGated = true )
+MDW_FRAMEWORK_LEASE MdwFramework( bool aGated )
 {
     PGM_BASE* pgm = PgmOrNull();
 
@@ -88,6 +81,9 @@ MDW_FRAMEWORK_LEASE framework( bool aGated = true )
     return pgm->LeaseMdwFramework( aGated );
 }
 
+
+namespace
+{
 
 std::shared_ptr<MDW_SESSION> openProjectSession( MDW_FRAMEWORK* aFramework )
 {
@@ -196,7 +192,7 @@ void MDW_CLIENT::Listen( MDW_FRAMEWORK& aFramework )
 
 std::shared_ptr<MDW_SOURCE> MDW_CLIENT::ProjectSource() const
 {
-    MDW_FRAMEWORK_LEASE fw = framework();
+    MDW_FRAMEWORK_LEASE fw = MdwFramework( true );
 
     return m_impl->project.Follow( openProjectSession( fw.Get() ) );
 }
@@ -204,7 +200,7 @@ std::shared_ptr<MDW_SOURCE> MDW_CLIENT::ProjectSource() const
 
 std::vector<std::shared_ptr<MDW_SOURCE>> MDW_CLIENT::LibrarySources() const
 {
-    MDW_FRAMEWORK_LEASE                    fw = framework();
+    MDW_FRAMEWORK_LEASE                    fw = MdwFramework( true );
     std::vector<MDW_LIBRARY_SOURCE_CONFIG> configs;
 
     if( fw && MDW_LIBRARY_SOURCES::TeamLibrariesEnabled() )
@@ -291,7 +287,7 @@ std::vector<std::shared_ptr<MDW_SOURCE>> MDW_CLIENT::LibrarySources() const
                 entry.source = std::make_shared<MDW_SOURCE>(
                         [key, binding]() -> std::shared_ptr<MDW_SESSION>
                         {
-                            MDW_FRAMEWORK_LEASE          current = framework();
+                            MDW_FRAMEWORK_LEASE          current = MdwFramework( true );
                             std::shared_ptr<MDW_SESSION> live = current ? current->Session( key ) : nullptr;
 
                             // A source set up later in the same folder is not this one
@@ -352,7 +348,7 @@ std::vector<std::shared_ptr<MDW_SOURCE>> MDW_CLIENT::LibrarySources() const
         return sources;
 
     for( const IMPL::LIBRARY_SOURCE& entry : connect )
-        fw->EnsureSessionAsync( entry.key, entry.binding, CONNECT_TIMEOUT_MS, entry.account, wxEmptyString,
+        fw->EnsureSessionAsync( entry.key, entry.binding, MDW_CONNECT_TIMEOUT_MS, entry.account, wxEmptyString,
                                 kicad::mdw::BR_LIBRARY_SOURCE );
 
     return sources;
@@ -361,7 +357,7 @@ std::vector<std::shared_ptr<MDW_SOURCE>> MDW_CLIENT::LibrarySources() const
 
 void MDW_CLIENT::CloseProject( const wxString& aProjectPath )
 {
-    if( MDW_FRAMEWORK_LEASE fw = framework( false ) )
+    if( MDW_FRAMEWORK_LEASE fw = MdwFramework( false ) )
         fw->CloseSession( aProjectPath );
 }
 
@@ -384,7 +380,7 @@ wxString MdwConnectionName( MDW_CONNECTION aPhase )
 
 MDW_PROJECT_CONNECTION MDW_CLIENT::ProjectConnection( const PROJECT& aProject ) const
 {
-    MDW_FRAMEWORK_LEASE    fw = framework();
+    MDW_FRAMEWORK_LEASE    fw = MdwFramework( true );
     MDW_PROJECT_CONNECTION connection;
     const wxString         path = aProject.GetProjectFullName();
 
@@ -434,7 +430,7 @@ MDW_PROJECT_CONNECTION MDW_CLIENT::ProjectConnection( const PROJECT& aProject ) 
 
 void MDW_CLIENT::ReconnectProject( const PROJECT& aProject, const MDW_CONNECTION_ANSWER& aAnswer )
 {
-    MDW_FRAMEWORK_LEASE fw = framework();
+    MDW_FRAMEWORK_LEASE fw = MdwFramework( true );
     const wxString      path = aProject.GetProjectFullName();
 
     if( !fw || path.IsEmpty() )
@@ -447,13 +443,13 @@ void MDW_CLIENT::ReconnectProject( const PROJECT& aProject, const MDW_CONNECTION
     if( !session || session->Status().phase == MDW_CONNECTION::BACKEND_STOPPED )
         fw->CloseSession( path );
     else
-        fw->ReconnectAsync( path, aAnswer, CONNECT_TIMEOUT_MS );
+        fw->ReconnectAsync( path, aAnswer, MDW_CONNECT_TIMEOUT_MS );
 }
 
 
 void MDW_CLIENT::ConnectProject( PROJECT& aProject )
 {
-    MDW_FRAMEWORK_LEASE fw = framework();
+    MDW_FRAMEWORK_LEASE fw = MdwFramework( true );
     const wxString      path = aProject.GetProjectFullName();
 
     if( !fw || path.IsEmpty() )
@@ -469,7 +465,7 @@ void MDW_CLIENT::ConnectProject( PROJECT& aProject )
 
     // The framework skips a binding that is already open or opening, so every frame may ask
     fw->EnsureSessionAsync(
-            path, binding, CONNECT_TIMEOUT_MS, MDW_SETUP::ProjectAccount( aProject, binding.backend_id ),
+            path, binding, MDW_CONNECT_TIMEOUT_MS, MDW_SETUP::ProjectAccount( aProject, binding.backend_id ),
             repository ? KIGIT::PrivateKeyPath( aProject.GetLocalSettings().m_GitSSHKey ) : wxString(),
             kicad::mdw::BR_PROJECT, repository ? aProject.GetLocalSettings().m_WorkspaceLoginEndpoint : wxString() );
 }

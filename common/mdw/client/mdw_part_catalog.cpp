@@ -35,10 +35,6 @@ namespace mdw = kicad::mdw;
 namespace
 {
 
-/// The contract's bound on one ResolveParts batch
-constexpr size_t MAX_RESOLVE_MEMBERS = 1000;
-
-
 /// Members may live in another source, so only the part itself takes this source's locator
 MDW_PART_INFO toPart( const kicad::mdw::Part& aProto, const wxString& aLocator )
 {
@@ -128,7 +124,7 @@ MDW_OP MDW_PART_CATALOG::Search( const wxString& aText, const MDW_PAGE& aPage,
 MDW_OP MDW_PART_CATALOG::Resolve( const std::vector<MDW_ITEM_REF>& aMembers,
                                   MDW_DONE<std::vector<MDW_PART_CANDIDATES>> aDone )
 {
-    if( aMembers.size() > MAX_RESOLVE_MEMBERS )
+    if( aMembers.size() > MDW_MAX_RESOLVE_MEMBERS )
     {
         return MdwFailNow<std::vector<MDW_PART_CANDIDATES>>(
                 MDW_RESULT::Fail( MDW_ERROR_CODE::INVALID_PARAMETER ), std::move( aDone ) );

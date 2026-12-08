@@ -83,6 +83,9 @@ struct MDW_PART_CANDIDATES
     std::vector<MDW_PART_INFO> candidates;
 };
 
+/// The contract's bound on one ResolveParts batch
+constexpr size_t MDW_MAX_RESOLVE_MEMBERS = 1000;
+
 class KICOMMON_API MDW_PART_CATALOG
 {
 public:
