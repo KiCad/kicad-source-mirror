@@ -20,13 +20,17 @@
 #pragma once
 
 #include <functional>
+#include <memory>
+#include <optional>
+#include <vector>
 
 #include <wx/string.h>
 
 #include <layer_ids.h>
+#include <padstack.h>
 
+class FOOTPRINT;
 class PAD;
-class PADSTACK;
 class UNITS_PROVIDER;
 
 enum class PAD_ATTRIB;
@@ -65,6 +69,63 @@ void RemoveAllDrillsFromPadstack( PADSTACK& aPadstack );
  * Note: you have to handle 'aperture' outside this function.
  */
 wxString GetPadAttributeString( PAD_ATTRIB aAttrib );
+
+
+/**
+ * A mask or paste opening that an importer wants drawn on a pad. This can be any shape.
+ * whether or not KiCad can represent it as a simple margin is determined by
+ * #CombineAperturesIntoPad().
+ */
+struct APERTURE_DEF
+{
+    PCB_LAYER_ID                 m_Layer; ///< F_Mask, B_Mask, F_Paste or B_Paste
+    PADSTACK::COPPER_LAYER_PROPS m_Props; ///< the shape the layer is flashed at
+};
+
+
+/**
+ * Work out the margin that draws an opening on a pad's copper, if there is
+ * such a scalar value.
+ *
+ * This only exists when the opening can be described as a uniform growth of the copper outline
+ * on the corresponding layer (i.e. F_Cu or B_Cu) of the pad.
+ *
+ * @param aPad is the copper pad the opening belongs to.
+ * @param aLayer is the mask or paste layer the opening is on.
+ * @param aOpening is the shape of the opening.
+ *
+ * @return the margin, or nullopt when no scalar margin can describe the opening.
+ */
+std::optional<int> FindScalarMargin( const PAD& aPad, PCB_LAYER_ID aLayer,
+                                     const PADSTACK::COPPER_LAYER_PROPS& aOpening );
+
+
+/**
+ * Build a pad that draws an opening on one technical layer.
+ *
+ * This can be used for a "manual" aperture when KiCad's margin setting cannot
+ * describe the opening natively.
+ *
+ * @param aParent is the footprint the pad belongs to, or null for a pad outside one.
+ * @param aLayer is the mask or paste layer to draw on.
+ * @param aOpening is the shape of the opening.
+ */
+std::unique_ptr<PAD> MakeAperturePad( FOOTPRINT* aParent, PCB_LAYER_ID aLayer,
+                                      const PADSTACK::COPPER_LAYER_PROPS& aOpening );
+
+
+/**
+ * Apply a set of mask and paste apertures to a copper pad.
+ *
+ * Openings that a native margin can describe are folded into the pad's margins,
+ * more complex openings are handled by creating (and returning) separate aperture pads.
+ *
+ * @param aPad is the pad to add the openings to.
+ * @param aApertures are the mask and paste apertures, at most one per layer.
+ * @return a new pad for each opening that could not become a margin.
+ */
+std::vector<std::unique_ptr<PAD>> CombineAperturesIntoPad( PAD& aPad, const std::vector<APERTURE_DEF>& aApertures );
+
 
 /**
  * A specific pad check finding reason.

@@ -23,6 +23,7 @@
  */
 
 #include "allegro_test_utils.h"
+#include <boost/test/tools/old/interface.hpp>
 #include <pcbnew_utils/board_test_utils.h>
 #include <pcbnew_utils/board_file_utils.h>
 #include <qa_utils/wx_utils/unit_test_utils.h>
@@ -1333,6 +1334,64 @@ BOOST_AUTO_TEST_CASE( PadstackMaskAndPasteMargins )
         BOOST_REQUIRE( pad->IsOnLayer( B_Paste ) );
         BOOST_CHECK_EQUAL( pad->GetSolderPasteMargin( B_Paste ), VECTOR2I( -63500, -63500 ) );
     }
+}
+
+
+/**
+ * CutiePi J13 signal pads have anisotropic mask apertures.
+ *
+ * So the import must correctly add a separate mask aperture for each SMD pad.
+ */
+BOOST_AUTO_TEST_CASE( PadstackAperturePads )
+{
+    std::unique_ptr<BOARD> board = LoadAllegroBoard( "CutiePi_V2_3_v166/CutiePi_V2_3.brd" );
+
+    BOOST_REQUIRE( board != nullptr );
+
+    FOOTPRINT* hdmi = board->FindFootprintByReference( wxS( "J13" ) );
+
+    BOOST_REQUIRE( hdmi != nullptr );
+
+    int apertureCount = 0;
+
+    for( PAD* copper : hdmi->Pads() )
+    {
+        // The SMD pins are the ones with paste.
+        if( !copper->IsOnLayer( F_Paste ) )
+            continue;
+
+        // Should not have a mask opening on the copper pad itself.
+        BOOST_CHECK( !copper->IsOnLayer( F_Mask ) );
+
+        const PAD* aperture = nullptr;
+
+        for( PAD* candidate : hdmi->Pads() )
+        {
+            // Find the corresponding mask aperture pad for this copper pad.
+            if( candidate != copper && candidate->GetLayerSet() == LSET( { F_Mask } )
+                && candidate->GetPosition() == copper->GetPosition() )
+            {
+                aperture = candidate;
+                break;
+            }
+        }
+
+        BOOST_REQUIRE( aperture != nullptr );
+
+        BOOST_CHECK( aperture->GetOrientation() == copper->GetOrientation() );
+        BOOST_CHECK( aperture->GetShape( F_Mask ) == copper->GetShape( F_Cu ) );
+
+        // Mask opens 0.100 mm wider and 0.150 mm taller than the copper
+        const VECTOR2I marginsXY = aperture->GetSize( F_Mask ) - copper->GetSize( F_Cu );
+
+        BOOST_CHECK_SMALL( marginsXY.x - pcbIUScale.mmToIU( 0.100 ), 1000 );
+        BOOST_CHECK_SMALL( marginsXY.y - pcbIUScale.mmToIU( 0.150 ), 1000 );
+
+        apertureCount++;
+    }
+
+    // All 19 signal pads are this way.
+    BOOST_CHECK_EQUAL( apertureCount, 19 );
 }
 
 

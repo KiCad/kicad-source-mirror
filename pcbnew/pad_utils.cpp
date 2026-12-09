@@ -20,6 +20,10 @@
 #include "pad_utils.h"
 
 #include <algorithm>
+#include <cmath>
+#include <memory>
+#include <optional>
+#include <vector>
 
 #include <wx/debug.h>
 #include <wx/intl.h>
@@ -78,6 +82,219 @@ wxString PAD_UTILS::GetPadAttributeString( PAD_ATTRIB aAttrib )
 
     wxFAIL_MSG( wxT( "Invalid pad attribute" ) );
     return _( "Unknown" );
+}
+
+
+namespace
+{
+
+/**
+ * The copper layer a mask or paste layer is drawn against, or UNDEFINED_LAYER for a layer that
+ * is neither.
+ */
+static PCB_LAYER_ID copperLayerForTech( PCB_LAYER_ID aLayer )
+{
+    switch( aLayer )
+    {
+    case F_Mask:
+    case F_Paste: return F_Cu;
+    case B_Mask:
+    case B_Paste: return B_Cu;
+    default: return UNDEFINED_LAYER;
+    }
+}
+
+
+/**
+ * True if both props draw the same outline, ignoring the fields the shape does not use.
+ *
+ * A padstack can carry "junk" values for fields that its shape does not use. This function ignores
+ * those fields, for example a rectangular pad still has a roundrect corner ratio.
+ */
+static bool shapePropAreSameOutline( const PADSTACK::SHAPE_PROPS& aCopper, const PADSTACK::SHAPE_PROPS& aAperture )
+{
+    if( aCopper.shape != aAperture.shape || aCopper.size != aAperture.size || aCopper.offset != aAperture.offset )
+    {
+        return false;
+    }
+
+    switch( aCopper.shape )
+    {
+    case PAD_SHAPE::CIRCLE:
+    case PAD_SHAPE::RECTANGLE:
+    case PAD_SHAPE::OVAL:
+        return true;
+
+    case PAD_SHAPE::ROUNDRECT:
+        return aCopper.round_rect_radius_ratio == aAperture.round_rect_radius_ratio;
+
+    case PAD_SHAPE::CHAMFERED_RECT:
+        return aCopper.chamfered_rect_ratio == aAperture.chamfered_rect_ratio
+               && aCopper.chamfered_rect_positions == aAperture.chamfered_rect_positions;
+
+    case PAD_SHAPE::TRAPEZOID:
+        return aCopper.trapezoid_delta_size == aAperture.trapezoid_delta_size;
+
+    case PAD_SHAPE::CUSTOM:
+        return false;
+    }
+
+    return false;
+}
+
+} // namespace
+
+std::optional<int> PAD_UTILS::FindScalarMargin( const PAD& aPad, PCB_LAYER_ID aLayer,
+                                                const PADSTACK::COPPER_LAYER_PROPS& aOpening )
+{
+    const PCB_LAYER_ID cuLayer = copperLayerForTech( aLayer );
+
+    if( cuLayer == UNDEFINED_LAYER || !aPad.IsOnLayer( cuLayer ) )
+        return std::nullopt;
+
+    const PADSTACK& padstack = aPad.Padstack();
+
+    // A custom padstack that stores no layer has no shape to grow, and reading one asserts
+    if( padstack.Mode() == PADSTACK::MODE::CUSTOM && padstack.UniqueLayers().empty() )
+        return std::nullopt;
+
+    const PADSTACK::COPPER_LAYER_PROPS& copper = padstack.CopperLayer( cuLayer );
+
+    // Everything but the size has to match or the opening is not considered a margin of this
+    // copper layer shape.
+    PADSTACK::SHAPE_PROPS openingShape = aOpening.shape;
+    openingShape.size = copper.shape.size;
+
+    if( !shapePropAreSameOutline( copper.shape, openingShape ) )
+        return std::nullopt;
+
+    const VECTOR2I expansion = aOpening.shape.size - copper.shape.size;
+
+    // A margin is one value for both axes. Allow a little slack for integer rounding.
+    static constexpr int kTolerance = pcbIUScale.mmToIU( 0.001 );
+    if( std::abs( expansion.x - expansion.y ) > kTolerance )
+        return std::nullopt;
+
+    const int margin = expansion.x / 2;
+
+    // KiCad clamps a margin that would erase the opening, so the result would not be the
+    // opening the caller asked for
+    if( 2 * margin <= -std::min( copper.shape.size.x, copper.shape.size.y ) )
+        return std::nullopt;
+
+    return margin;
+}
+
+
+std::unique_ptr<PAD> PAD_UTILS::MakeAperturePad( FOOTPRINT* aParent, PCB_LAYER_ID aLayer,
+                                                 const PADSTACK::COPPER_LAYER_PROPS& aOpening )
+{
+    PADSTACK padStack( aParent );
+    padStack.SetLayerSet( LSET( { aLayer } ) );
+
+    padStack.CopperLayer( aLayer ) = aOpening;
+
+    std::unique_ptr<PAD> pad = std::make_unique<PAD>( aParent );
+    pad->SetPadstack( padStack );
+
+    // SMD apertures are always marked with the SMD attribute
+    pad->SetAttribute( PAD_ATTRIB::SMD );
+
+    return pad;
+}
+
+
+std::vector<std::unique_ptr<PAD>> PAD_UTILS::CombineAperturesIntoPad( PAD&                             aPad,
+                                                                      const std::vector<APERTURE_DEF>& aApertures )
+{
+    std::vector<std::unique_ptr<PAD>> aperturePads;
+
+    // First, clear out any existing aperture pads for this pad.
+    aPad.SetLocalSolderMaskMargin( std::nullopt );
+    aPad.SetLocalSolderPasteMargin( std::nullopt );
+
+    // Find the aperture for a given layer, if it exists, in the list of apertures
+    // Return null when not found.
+    const auto findApertureDef = [&]( PCB_LAYER_ID aLayer ) -> const APERTURE_DEF*
+    {
+        if( !aPad.IsOnLayer( aLayer ) )
+            return nullptr;
+
+        for( const APERTURE_DEF& opening : aApertures )
+        {
+            if( opening.m_Layer == aLayer )
+                return &opening;
+        }
+
+        return nullptr;
+    };
+
+    // The mask and paste families are independently applied. So a pad can
+    // get a scalar margin for, say, mask and not for paste.
+    for( PCB_LAYER_ID frontLayer : { F_Mask, F_Paste } )
+    {
+        const PCB_LAYER_ID backLayer = frontLayer == F_Mask ? B_Mask : B_Paste;
+
+        const APERTURE_DEF* frontDef = findApertureDef( frontLayer );
+        const APERTURE_DEF* backDef = findApertureDef( backLayer );
+
+        // Don't have a defined aperture for either side of this type of aperture
+        // So nothing to do.
+        if( !frontDef && !backDef )
+            continue;
+
+        std::optional<int> frontMargin;
+        std::optional<int> backMargin;
+
+        if( frontDef )
+            frontMargin = FindScalarMargin( aPad, frontLayer, frontDef->m_Props );
+        if( backDef )
+            backMargin = FindScalarMargin( aPad, backLayer, backDef->m_Props );
+
+        // Pads only keep one margin for the family, so we can only do this if both sides agree.
+        std::optional<int> stored;
+        bool               sidesDiffer = false;
+
+        for( const std::optional<int>& margin : { frontMargin, backMargin } )
+        {
+            if( !margin )
+                continue;
+
+            if( !stored )
+                stored = margin;
+            else if( *stored != *margin )
+                sidesDiffer = true;
+        }
+
+        if( sidesDiffer )
+            stored.reset();
+
+        if( stored && *stored != 0 )
+        {
+            if( frontLayer == F_Mask )
+                aPad.SetLocalSolderMaskMargin( stored );
+            else if( frontLayer == F_Paste )
+                aPad.SetLocalSolderPasteMargin( stored );
+        }
+
+        // A side is already handled when its own margin is the value that got stored
+        const auto makeAperturePadIfNeeded = [&]( const APERTURE_DEF* aAperture, const std::optional<int>& aMargin )
+        {
+            if( !aAperture || ( aMargin && stored && *aMargin == *stored ) )
+                return;
+
+            aperturePads.push_back(
+                    MakeAperturePad( aPad.GetParentFootprint(), aAperture->m_Layer, aAperture->m_Props ) );
+
+            // The dedicated aperture pad draws this layer now. Strip it from the "main" pad.
+            aPad.SetLayerSet( aPad.GetLayerSet().reset( aAperture->m_Layer ) );
+        };
+
+        makeAperturePadIfNeeded( frontDef, frontMargin );
+        makeAperturePadIfNeeded( backDef, backMargin );
+    }
+
+    return aperturePads;
 }
 
 

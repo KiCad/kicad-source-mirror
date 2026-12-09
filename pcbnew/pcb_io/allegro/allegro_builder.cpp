@@ -51,6 +51,7 @@
 #include <lib_id.h>
 #include <netclass.h>
 #include <pad.h>
+#include <pad_utils.h>
 #include <pcb_group.h>
 #include <pcb_text.h>
 #include <pcb_shape.h>
@@ -3081,26 +3082,6 @@ std::unique_ptr<PADSTACK::COPPER_LAYER_PROPS> BOARD_BUILDER::propsFromComponent(
 }
 
 
-// Opening shape and size in Allegro units, or nothing when W and H do not describe the outline
-static std::optional<std::pair<PAD_SHAPE, VECTOR2I>> techOpening( const PADSTACK_COMPONENT& aComp )
-{
-    const VECTOR2I size{ aComp.m_W, aComp.m_H };
-
-    switch( aComp.m_Type )
-    {
-    case PADSTACK_COMPONENT::TYPE_SQUARE: return std::pair( PAD_SHAPE::RECTANGLE, VECTOR2I{ aComp.m_W, aComp.m_W } );
-    case PADSTACK_COMPONENT::TYPE_RECTANGLE: return std::pair( PAD_SHAPE::RECTANGLE, size );
-    case PADSTACK_COMPONENT::TYPE_CIRCLE: return std::pair( PAD_SHAPE::CIRCLE, size );
-    case PADSTACK_COMPONENT::TYPE_OBLONG_X:
-    case PADSTACK_COMPONENT::TYPE_OBLONG_Y: return std::pair( PAD_SHAPE::OVAL, size );
-    case PADSTACK_COMPONENT::TYPE_ROUNDED_RECTANGLE: return std::pair( PAD_SHAPE::ROUNDRECT, size );
-    case PADSTACK_COMPONENT::TYPE_CHAMFERED_RECTANGLE:
-    case PADSTACK_COMPONENT::TYPE_OCTAGON: return std::pair( PAD_SHAPE::CHAMFERED_RECT, size );
-    default: return std::nullopt;
-    }
-}
-
-
 std::vector<std::unique_ptr<BOARD_ITEM>> BOARD_BUILDER::buildPadItems( const BLK_0x1C_PADSTACK& aPadstack,
                                                                        FOOTPRINT& aFp, const wxString& aPadName,
                                                                        int aNetcode, bool aBackSide )
@@ -3417,62 +3398,48 @@ std::vector<std::unique_ptr<BOARD_ITEM>> BOARD_BUILDER::buildPadItems( const BLK
                 }
             };
 
-    std::optional<int> maskMargin;
-    std::optional<int> pasteMargin;
-    bool               maskKnown = true;
-    bool               pasteKnown = true;
+    std::vector<PAD_UTILS::APERTURE_DEF> apertureDefs;
 
-    // Now, for each technical layer, we see if we can include it into the existing padstack, or if we need to add
-    // it as a standalone pad
+    // Now, for each technical layer, we collect the aperture Allegro gives. The pad
+    // utilities fold in the ones a margin can describe and give back a pad for each of the rest.
     for( size_t i = 0; i < aPadstack.m_NumFixedCompEntries; ++i )
     {
         const ALLEGRO::PADSTACK_COMPONENT& psComp = aPadstack.m_Components[i];
         const PCB_LAYER_ID                 techLayer = techLayerForSlot( i );
 
+        if( techLayer == UNDEFINED_LAYER )
+            continue;
+
         // Knock off known layers that are clearly null
         if( psComp.m_Type == PADSTACK_COMPONENT::TYPE_NULL )
         {
-            if( techLayer != UNDEFINED_LAYER )
-                pad->SetLayerSet( pad->GetLayerSet().reset( techLayer ) );
-
+            pad->SetLayerSet( pad->GetLayerSet().reset( techLayer ) );
             continue;
         }
 
         wxLogTrace( traceAllegroBuilder, wxT( "Fixed padstack slot %zu: type=%d, W=%d, H=%d" ),
                     i, static_cast<int>( psComp.m_Type ), psComp.m_W, psComp.m_H );
 
-        if( techLayer == UNDEFINED_LAYER || !pad->GetLayerSet().Contains( techLayer ) )
+        if( !pad->GetLayerSet().Contains( techLayer ) )
             continue;
 
-        const PCB_LAYER_ID cuLayer = IsFrontLayer( techLayer ) ? F_Cu : B_Cu;
-        const bool         isMask = IsSolderMaskLayer( techLayer );
-        const auto         opening = techOpening( psComp );
+        std::unique_ptr<PADSTACK::COPPER_LAYER_PROPS> props =
+                propsFromComponent( psComp, wxString::Format( wxT( "padstack %s slot %zu" ), padStackName, i ) );
 
-        // A margin can only grow or shrink the copper outline in place
-        if( !opening || opening->first != pad->GetShape( cuLayer )
-            || scale( VECTOR2I{ psComp.m_OffsetX, psComp.m_OffsetY } ) != pad->GetOffset( cuLayer ) )
+        if( !props )
         {
-            wxLogTrace( traceAllegroBuilder, wxT( "Padstack %s: slot %zu opening is not a margin of the copper" ),
-                        padStackName, i );
-            ( isMask ? maskKnown : pasteKnown ) = false;
+            // Not really sure how to handle this? Keep the copper shape for now.
+            wxLogTrace( traceAllegroBuilder, wxT( "Padstack %s: aperture on %s is not a shape KiCad can draw" ),
+                        padStackName, LSET::Name( techLayer ) );
             continue;
         }
 
-        const VECTOR2I cuSize = pad->GetSize( cuLayer );
-        const VECTOR2I size = scaleSize( opening->second );
-
-        // One margin covers both axes, so the smaller keeps the opening inside Allegro's
-        const int margin = std::min( size.x - cuSize.x, size.y - cuSize.y ) / 2;
-
-        std::optional<int>& slotMargin = isMask ? maskMargin : pasteMargin;
-        slotMargin = std::min( slotMargin.value_or( margin ), margin );
+        apertureDefs.push_back( { techLayer, std::move( *props ) } );
     }
 
-    if( maskKnown && maskMargin.value_or( 0 ) != 0 )
-        pad->SetLocalSolderMaskMargin( maskMargin );
-
-    if( pasteKnown && pasteMargin.value_or( 0 ) != 0 )
-        pad->SetLocalSolderPasteMargin( pasteMargin );
+    // If any standalone apertures were made, add them to the pad items here
+    for( std::unique_ptr<PAD>& aperturePad : PAD_UTILS::CombineAperturesIntoPad( *pad, apertureDefs ) )
+        padItems.push_back( std::move( aperturePad ) );
 
     padItems.push_back( std::move( pad ) );
 
