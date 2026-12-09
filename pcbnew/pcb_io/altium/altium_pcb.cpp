@@ -3118,6 +3118,14 @@ void ALTIUM_PCB::HelperConvertShapedBodies( FOOTPRINT* aFootprint, const std::ve
             solid.kind = STEP_SOLID::KIND::EXTRUSION;
             solid.outline.AddOutline( SHAPE_LINE_CHAIN( elem.modelOutline, true ) );
             solid.outline.Move( -origin );
+
+            // Altium writes the several contours of a shape as one point list stitched
+            // together, which no face can be built from until it is split back up
+            solid.outline.Simplify();
+
+            if( solid.outline.OutlineCount() == 0 )
+                continue;
+
             solid.bottomZ = elem.modelExtrudedMinZ;
             solid.topZ = elem.modelExtrudedMaxZ;
             break;
