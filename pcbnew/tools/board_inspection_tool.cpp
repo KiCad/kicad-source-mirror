@@ -3286,7 +3286,7 @@ void BOARD_INSPECTION_TOOL::doHideRatsnestNet( int aNetCode, bool aHide )
     else
         rs->GetHiddenNets().erase( aNetCode );
 
-    if( !m_frame->GetAppearancePanel()->IsTogglingNetclassRatsnestVisibility() )
+    if( !m_frame->GetAppearancePanel()->IsBatchingNetVisibility() )
     {
         m_frame->GetCanvas()->RedrawRatsnest();
         m_frame->GetCanvas()->Refresh();
