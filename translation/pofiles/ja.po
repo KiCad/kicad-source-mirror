@@ -16,7 +16,7 @@ msgstr ""
 "Project-Id-Version: kicad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:00-0700\n"
-"PO-Revision-Date: 2026-11-30 00:51+0000\n"
+"PO-Revision-Date: 2026-12-09 21:51+0000\n"
 "Last-Translator: 2tama3 <2tama3@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/kicad/v10/ja/>\n"
 "Language: ja\n"
@@ -24,7 +24,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.12.dev0\n"
+"X-Generator: Weblate 2026.12.2.dev0\n"
 "X-Poedit-KeywordsList: _;_HKI\n"
 "X-Poedit-Basepath: Source/kicad-master\n"
 "X-Poedit-SourceCharset: UTF-8\n"
@@ -16851,7 +16851,7 @@ msgstr "入力:"
 #: eeschema/dialogs/dialog_sim_command_base.cpp:586
 #: eeschema/dialogs/dialog_sim_command_base.cpp:604
 msgid "Ref:"
-msgstr "Ref:"
+msgstr "参照:"
 
 #: eeschema/dialogs/dialog_sim_command_base.cpp:595
 msgid "Output:"
@@ -31323,7 +31323,7 @@ msgstr "キー"
 
 #: kicad/dialogs/dialog_edit_cfg.cpp:175
 msgid "Extant"
-msgstr "Extant"
+msgstr "存在"
 
 #: kicad/dialogs/dialog_edit_cfg.cpp:311
 msgid "Reset to default"
@@ -36804,7 +36804,7 @@ msgstr "ENEPIG (無電解ニッケルパラジウム金フラッシュ)"
 
 #: pcbnew/board_stackup_manager/stackup_predefined_prms.cpp:40
 msgid "HAL SnPb"
-msgstr "HAL SnPb"
+msgstr "HAL 錫(Sn)-鉛(Pb)"
 
 #: pcbnew/board_stackup_manager/stackup_predefined_prms.cpp:41
 msgid "HAL lead-free"
@@ -42869,7 +42869,7 @@ msgstr "基板の設定"
 
 #: pcbnew/dialogs/dialog_plot_base.cpp:209
 msgid "File > Board Setup..."
-msgstr "[ファイル] > [基板の設定...]"
+msgstr "ファイル > 基板の設定..."
 
 #: pcbnew/dialogs/dialog_plot_base.cpp:222
 msgid "Gerber Options"
