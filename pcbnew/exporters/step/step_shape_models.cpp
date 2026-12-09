@@ -57,12 +57,14 @@
 #include <gp_Vec.hxx>
 
 
+// Footprint libraries are read on several threads, and none of the kernel work may be entered
+// twice at once: the OCAF application is a singleton whose document list this adds to, and the
+// STEP writer is not safe to run in parallel either
+static std::mutex g_occMutex;
+
+
 /**
- * Write one shape to a STEP model held in memory.
- *
- * OpenCASCADE raises Standard_Failure, which does not derive from std::exception, so a caller
- * that catches the usual exceptions would not catch this. Everything the kernel touches is
- * therefore guarded here, and the caller is handed a message instead.
+ * Write the shapes to a STEP model held in memory, with g_occMutex already held.
  */
 static bool writeShapesToStepModel( const std::vector<std::pair<TopoDS_Shape, KIGFX::COLOR4D>>& aShapes,
                                     std::vector<char>& aStepData, wxString* aError )
@@ -75,13 +77,6 @@ static bool writeShapesToStepModel( const std::vector<std::pair<TopoDS_Shape, KI
 
     try
     {
-        // Footprint libraries are read on several threads, and none of what follows may be
-        // entered twice at once: the OCAF application is a singleton whose document list this
-        // adds to, and the STEP writer is not safe to run in parallel either
-        static std::mutex occMutex;
-
-        std::lock_guard<std::mutex> lock( occMutex );
-
         Handle( XCAFApp_Application ) app = XCAFApp_Application::GetApplication();
         Handle( TDocStd_Document ) doc;
 
@@ -293,6 +288,8 @@ static bool boxesTouch( const Bnd_Box& aFirst, const Bnd_Box& aSecond )
 bool BuildStepModel( const std::vector<STEP_SOLID>& aSolids, std::vector<char>& aStepData, wxString* aError )
 {
     std::vector<std::pair<TopoDS_Shape, KIGFX::COLOR4D>> shapes;
+
+    std::lock_guard<std::mutex> lock( g_occMutex );
 
     try
     {
