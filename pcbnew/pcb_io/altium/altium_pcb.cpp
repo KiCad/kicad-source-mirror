@@ -2936,7 +2936,11 @@ ALTIUM_PCB::HelperEmbedBody6Model( FOOTPRINT* aFootprint, const std::vector<STEP
     std::vector<char> stepData;
     wxString          error;
 
-    if( !BuildStepModel( aSolids, stepData, &error ) )
+    auto cached = m_generatedModels.find( modelName );
+
+    if( cached != m_generatedModels.end() )
+        stepData = cached->second;
+    else if( !BuildStepModel( aSolids, stepData, &error ) )
     {
         if( m_reporter )
         {
@@ -2953,6 +2957,9 @@ ALTIUM_PCB::HelperEmbedBody6Model( FOOTPRINT* aFootprint, const std::vector<STEP
 
         return nullptr;
     }
+
+    if( cached == m_generatedModels.end() )
+        m_generatedModels[modelName] = stepData;
 
     auto file = std::make_shared<EMBEDDED_FILES::EMBEDDED_FILE>();
 

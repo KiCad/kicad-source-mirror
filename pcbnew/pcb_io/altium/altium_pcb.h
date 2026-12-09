@@ -454,6 +454,7 @@ private:
 
     /// Layer holding the outlines the extruded 3D bodies are built from, and whether one has
     /// been looked for: there may be none free, and the search is worth making once
+    std::map<wxString, std::vector<char>> m_generatedModels;
     PCB_LAYER_ID                         m_bodyOutlineLayer = UNDEFINED_LAYER;
     bool                                 m_bodyOutlineLayerSearched = false;
 
