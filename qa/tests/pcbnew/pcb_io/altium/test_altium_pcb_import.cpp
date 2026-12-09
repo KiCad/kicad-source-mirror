@@ -580,6 +580,37 @@ BOOST_AUTO_TEST_CASE( CylinderBodyExtrudesAndSeveralBodiesBecomeOneModel )
 }
 
 
+/**
+ * A component often carries a marker standing on its package: a cathode band, a pin-1 dot. Such
+ * a body adds nothing to the extrusion of the one below it, so the component is still extruded.
+ */
+BOOST_AUTO_TEST_CASE( MarkerBodiesDoNotCostAComponentItsExtrusion )
+{
+    std::string dataPath = KI_TEST::GetPcbnewTestDataDir() + "plugins/altium/issue24456/Fastino_Ground_Isolator.PcbDoc";
+
+    std::unique_ptr<BOARD> board = m_altiumPlugin.LoadBoard( dataPath, nullptr );
+    BOOST_REQUIRE( board );
+
+    // D100 is a diode 0.45 mm tall with a 1 um cathode band on top of it
+    FOOTPRINT* d100 = board->FindFootprintByReference( wxT( "D100" ) );
+
+    BOOST_REQUIRE( d100 );
+    BOOST_REQUIRE( d100->HasBody() );
+    BOOST_CHECK_EQUAL( d100->GetBody()->GetExtruded()->m_height, pcbIUScale.mmToIU( 0.45 ) );
+    BOOST_CHECK_EQUAL( d100->GetBody()->GetExtruded()->m_standoff, 0 );
+
+    // The package is what is extruded, not the band, and the band costs nothing
+    SHAPE_POLY_SET outline;
+
+    BOOST_REQUIRE( GetExtrusionOutline( d100, outline ) );
+    BOOST_REQUIRE_EQUAL( outline.OutlineCount(), 1 );
+    BOOST_CHECK_CLOSE( pcbIUScale.IUTomm( outline.BBox().GetWidth() ), 1.1, 2.0 );
+
+    for( const FP_3DMODEL& model : d100->Models() )
+        BOOST_CHECK( !model.m_Filename.Contains( wxT( "altium_body_" ) ) );
+}
+
+
 BOOST_AUTO_TEST_CASE( ArcMaskExpansionUsesArcMetadata )
 {
     std::string dataPath = KI_TEST::GetPcbnewTestDataDir() + "plugins/altium/issue24456/Fastino_Ground_Isolator.PcbDoc";

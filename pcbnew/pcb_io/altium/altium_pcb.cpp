@@ -3023,14 +3023,77 @@ static FP_3DMODEL makeBody6ModelSettings( const ACOMPONENTBODY6& aElem, const FO
 }
 
 
+/**
+ * Return the solid every other solid stands inside, if there is one.
+ *
+ * Such a pile is one shape: extruding the solid that covers the rest loses nothing but the
+ * hair they stand proud of it, which is how Altium draws a marker on top of a package.
+ *
+ * @return the index of the covering solid, or -1 when the solids are a genuine assembly.
+ */
+static int solidCoveringTheRest( const std::vector<STEP_SOLID>& aSolids )
+{
+    if( aSolids.size() == 1 )
+        return 0;
+
+    // What a solid may stand proud of the one covering it and still count as hidden in it
+    const int slack = pcbIUScale.mmToIU( 0.05 );
+
+    int  covering = -1;
+    long largest = 0;
+
+    for( size_t ii = 0; ii < aSolids.size(); ii++ )
+    {
+        if( aSolids[ii].kind != STEP_SOLID::KIND::EXTRUSION )
+            continue;
+
+        const BOX2I box = aSolids[ii].outline.BBox();
+        const long  area = static_cast<long>( box.GetWidth() ) * box.GetHeight();
+
+        if( area > largest )
+        {
+            largest = area;
+            covering = static_cast<int>( ii );
+        }
+    }
+
+    if( covering < 0 )
+        return -1;
+
+    const STEP_SOLID& main = aSolids[covering];
+
+    for( size_t ii = 0; ii < aSolids.size(); ii++ )
+    {
+        if( static_cast<int>( ii ) == covering )
+            continue;
+
+        const STEP_SOLID& solid = aSolids[ii];
+
+        if( solid.bottomZ < main.bottomZ - slack || solid.topZ > main.topZ + slack )
+            return -1;
+
+        BOX2I box = solid.kind == STEP_SOLID::KIND::EXTRUSION
+                            ? solid.outline.BBox()
+                            : BOX2I( solid.centre - VECTOR2I( solid.radius, solid.radius ),
+                                     VECTOR2I( 2 * solid.radius, 2 * solid.radius ) );
+
+        for( const VECTOR2I& corner : { box.GetPosition(), VECTOR2I( box.GetRight(), box.GetTop() ), box.GetEnd(),
+                                        VECTOR2I( box.GetLeft(), box.GetBottom() ) } )
+        {
+            if( !main.outline.Contains( corner ) )
+                return -1;
+        }
+    }
+
+    return covering;
+}
+
+
 void ALTIUM_PCB::HelperConvertShapedBodies( FOOTPRINT* aFootprint, const std::vector<ACOMPONENTBODY6>& aBodies,
                                             const VECTOR2I& aOrigin, double aBoardThickness,
                                             std::shared_ptr<EMBEDDED_FILES::EMBEDDED_FILE>& aNewFile )
 {
     if( aBodies.empty() )
-        return;
-
-    if( aBodies.size() == 1 && HelperConvertBody6ToExtrusion( aFootprint, aBodies.front() ) )
         return;
 
     // Everything is built around the first body, which is also what places the model, so the
@@ -3039,6 +3102,7 @@ void ALTIUM_PCB::HelperConvertShapedBodies( FOOTPRINT* aFootprint, const std::ve
     const VECTOR2I         origin( KiROUND( reference.modelPosition.x ), KiROUND( reference.modelPosition.y ) );
 
     std::vector<STEP_SOLID> solids;
+    std::vector<size_t>     sources;
 
     for( const ACOMPONENTBODY6& elem : aBodies )
     {
@@ -3090,9 +3154,15 @@ void ALTIUM_PCB::HelperConvertShapedBodies( FOOTPRINT* aFootprint, const std::ve
                               : EXTRUDED_3D_BODY::GetDefaultColor( EXTRUSION_MATERIAL::PLASTIC );
 
         solids.push_back( std::move( solid ) );
+        sources.push_back( &elem - aBodies.data() );
     }
 
     if( solids.empty() )
+        return;
+
+    const int covering = solidCoveringTheRest( solids );
+
+    if( covering >= 0 && HelperConvertBody6ToExtrusion( aFootprint, aBodies[sources[covering]] ) )
         return;
 
     bool                                           isNew = false;
