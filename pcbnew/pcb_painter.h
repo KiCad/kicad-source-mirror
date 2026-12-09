@@ -130,6 +130,27 @@ public:
     bool HasCanvasFadedLayers() const { return m_canvasFadedLayers.any(); }
 
     /**
+     * Let the canvas apply only the net highlight fade to these VIEW layers. High contrast still
+     * recolors their items, as it depends on the item there.
+     */
+    void SetHighlightFadedLayers( const std::bitset<MAX_LAYERS_FOR_VIEW>& aLayers )
+    {
+        m_highlightFadedLayers = aLayers;
+    }
+
+    /**
+     * @return true if the canvas applies the net highlight fade to \a aLayer, either alone or with
+     *         the high contrast fade.
+     */
+    bool IsHighlightFadedLayer( int aLayer ) const;
+
+    /**
+     * @return the color of a mark drawn in the color of \a aCopperLayer inside a group on hole layer
+     *         \a aHoleLayer, such as a blind via layer pair half or a backdrill dash.
+     */
+    COLOR4D GetHoleMarkColor( const BOARD_ITEM* aItem, int aCopperLayer, int aHoleLayer ) const;
+
+    /**
      * @copydoc RENDER_SETTINGS::GetLayerDim()
      */
     bool GetLayerDim( int aLayer, COLOR4D& aToward, double& aKeep ) const override;
@@ -244,6 +265,9 @@ protected:
 
     bool isInEnteredGroup( const BOARD_ITEM* aItem ) const;
 
+    /// True if the canvas fades \a aLayer towards the background share dimmed high contrast mixes into holes
+    bool holeFadesTowardsBackground( int aLayer ) const;
+
     wxString m_highlightedNetChain;  ///< Active highlighted chain name (if any)
 
     /// Gates the constraint-shadow draw
@@ -254,6 +278,9 @@ protected:
 
     /** Layers the canvas fades for high contrast, see SetCanvasFadedLayers() */
     std::bitset<MAX_LAYERS_FOR_VIEW> m_canvasFadedLayers;
+
+    /** Layers the canvas fades for net highlight only, see SetHighlightFadedLayers() */
+    std::bitset<MAX_LAYERS_FOR_VIEW> m_highlightFadedLayers;
 };
 
 
@@ -362,9 +389,10 @@ protected:
      * @param aBackdrillSize diameter of the backdrill
      * @param aMustCutLayer layer the backdrill must cut
      * @param aOffset dash offset (so that top and bottom backdrills at the same radius will alternate colors)
+     * @param aHoleLayer hole layer the indicator is drawn on
      */
     void drawBackdrillIndicator( const BOARD_ITEM* aItem, const VECTOR2D& aCenter, int aBackdrillSize,
-                                 PCB_LAYER_ID aMustCutLayer, int aOffset );
+                                 PCB_LAYER_ID aMustCutLayer, int aOffset, int aHoleLayer );
 
     /**
      * Draw post-machining indicator (dashed circle) at the given center point.

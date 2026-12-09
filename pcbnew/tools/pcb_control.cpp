@@ -638,13 +638,7 @@ int PCB_CONTROL::LayerAlphaInc( const TOOL_EVENT& aEvent )
         settings->SetColor( currentLayer, currentColor );
         m_frame->GetCanvas()->UpdateColors();
 
-        KIGFX::VIEW* view = m_frame->GetCanvas()->GetView();
-        view->UpdateLayerColor( currentLayer );
-        view->UpdateLayerColor( GetNetnameLayer( currentLayer ) );
-
-        if( IsCopperLayer( currentLayer ) )
-            view->UpdateLayerColor( ZONE_LAYER_FOR( currentLayer ) );
-
+        m_frame->GetCanvas()->GetView()->UpdateBoardLayerColor( currentLayer );
         m_frame->GetCanvas()->ForceRefresh();
     }
     else
@@ -668,13 +662,7 @@ int PCB_CONTROL::LayerAlphaDec( const TOOL_EVENT& aEvent )
         settings->SetColor( currentLayer, currentColor );
         m_frame->GetCanvas()->UpdateColors();
 
-        KIGFX::VIEW* view = m_frame->GetCanvas()->GetView();
-        view->UpdateLayerColor( currentLayer );
-        view->UpdateLayerColor( GetNetnameLayer( currentLayer ) );
-
-        if( IsCopperLayer( currentLayer ) )
-            view->UpdateLayerColor( ZONE_LAYER_FOR( currentLayer ) );
-
+        m_frame->GetCanvas()->GetView()->UpdateBoardLayerColor( currentLayer );
         m_frame->GetCanvas()->ForceRefresh();
     }
     else

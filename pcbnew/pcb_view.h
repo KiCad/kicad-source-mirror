@@ -56,6 +56,11 @@ public:
     void UpdateDisplayOptions( const PCB_DISPLAY_OPTIONS& aOptions );
 
     /**
+     * Recolor \a aLayer and every view layer whose items take their color from it.
+     */
+    void UpdateBoardLayerColor( int aLayer );
+
+    /**
      * Recolor items after the net highlight in the render settings changed. A canvas that fades
      * layers dims the items a highlight leaves out by itself, so only the nets entering or leaving
      * the highlight and the layers the canvas does not fade need new colors. Nothing is recolored

@@ -2484,6 +2484,10 @@ void VIEW::UpdateAllItems( int aUpdateFlags )
     if( aUpdateFlags == NONE )
         return;
 
+    // The layer fades follow the same settings as the colours
+    if( aUpdateFlags & COLOR )
+        m_sceneLayersStale = true;
+
     for( VIEW_ITEM* item : *m_allItems )
     {
         if( item && item->viewPrivData() )

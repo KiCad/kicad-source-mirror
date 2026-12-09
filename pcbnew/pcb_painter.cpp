@@ -231,9 +231,54 @@ bool PCB_RENDER_SETTINGS::IsCanvasFadedLayer( int aLayer ) const
 }
 
 
+bool PCB_RENDER_SETTINGS::IsHighlightFadedLayer( int aLayer ) const
+{
+    if( IsCanvasFadedLayer( aLayer ) )
+        return true;
+
+    return aLayer >= 0 && aLayer < MAX_LAYERS_FOR_VIEW && m_highlightFadedLayers.test( aLayer );
+}
+
+
+bool PCB_RENDER_SETTINGS::holeFadesTowardsBackground( int aLayer ) const
+{
+    if( !IsHighlightFadedLayer( aLayer ) || IsCanvasFadedLayer( aLayer ) || !IsHoleLayer( aLayer ) )
+        return false;
+
+    if( !m_hiContrastEnabled || m_highContrastLayers.empty() || m_ContrastModeDisplay != HIGH_CONTRAST_MODE::DIMMED )
+        return false;
+
+    const int contrastLayer = aLayer == LAYER_PAD_HOLEWALLS ? LAYER_VIA_HOLES : aLayer;
+
+    return !m_highContrastLayers.count( contrastLayer )
+           || !LSET::PhysicalLayersMask().test( GetPrimaryHighContrastLayer() );
+}
+
+
+COLOR4D PCB_RENDER_SETTINGS::GetHoleMarkColor( const BOARD_ITEM* aItem, int aCopperLayer, int aHoleLayer ) const
+{
+    COLOR4D color = GetColor( aItem, aCopperLayer );
+
+    // GetColor leaves the dimmed high contrast mix of copper to the copper layer's canvas fade, which
+    // never reaches a mark drawn on a hole layer
+    const bool copperDimmed = m_hiContrastEnabled && !m_highContrastLayers.empty()
+                              && m_ContrastModeDisplay == HIGH_CONTRAST_MODE::DIMMED
+                              && !m_highContrastLayers.count( aCopperLayer );
+
+    if( IsCanvasFadedLayer( aCopperLayer ) && ( copperDimmed || holeFadesTowardsBackground( aHoleLayer ) )
+        && !IsDimExempt( aItem ) )
+    {
+        auto it = m_layerColors.find( LAYER_PCB_BACKGROUND );
+        color = color.Mix( it == m_layerColors.end() ? COLOR4D::BLACK : it->second, m_hiContrastFactor );
+    }
+
+    return color;
+}
+
+
 bool PCB_RENDER_SETTINGS::GetLayerDim( int aLayer, COLOR4D& aToward, double& aKeep ) const
 {
-    if( !IsCanvasFadedLayer( aLayer ) )
+    if( !IsHighlightFadedLayer( aLayer ) )
         return false;
 
     auto          it = m_layerColors.find( LAYER_PCB_BACKGROUND );
@@ -242,6 +287,19 @@ bool PCB_RENDER_SETTINGS::GetLayerDim( int aLayer, COLOR4D& aToward, double& aKe
     // Net highlight fades every item it does not highlight towards black
     aToward = COLOR4D::BLACK;
     aKeep = m_highlightEnabled ? m_highlightFactor : 1.0;
+
+    if( !IsCanvasFadedLayer( aLayer ) )
+    {
+        // GetColor mixed the background into dimmed holes already, and fading towards that share keeps it
+        // Blind via holes off the primary layer are dimmed per item and still fade towards black
+        if( holeFadesTowardsBackground( aLayer ) )
+        {
+            const double share = 1.0 - m_hiContrastFactor;
+            aToward = COLOR4D( background.r * share, background.g * share, background.b * share, 1.0 );
+        }
+
+        return true;
+    }
 
     // Mirrors GetColor in dimmed high contrast, where zones, pad and via copper and clearance
     // outlines follow their copper layer
@@ -288,7 +346,8 @@ bool PCB_RENDER_SETTINGS::IsDimExempt( const VIEW_ITEM* aItem ) const
     if( m_highlightEnabled && item->IsConnected() && item->IsOnCopperLayer() )
         return m_highlightNetcodes.count( static_cast<const BOARD_CONNECTED_ITEM*>( item )->GetNetCode() ) > 0;
 
-    return false;
+    // GetColor gives every other item net -1
+    return m_highlightEnabled && m_highlightNetcodes.contains( -1 );
 }
 
 
@@ -528,7 +587,7 @@ COLOR4D PCB_RENDER_SETTINGS::GetColor( const BOARD_ITEM* aItem, int aLayer ) con
             // darkens layers it fades itself, see GetLayerDim.
             if( highlighted )
                 netColor.Brighten( m_highlightFactor );
-            else if( !IsCanvasFadedLayer( originalLayer ) )
+            else if( !IsHighlightFadedLayer( originalLayer ) )
                 netColor.Darken( 1.0 - m_highlightFactor );
         }
 
@@ -542,7 +601,7 @@ COLOR4D PCB_RENDER_SETTINGS::GetColor( const BOARD_ITEM* aItem, int aLayer ) con
             auto it_hi = m_layerColorsHi.find( aLayer );
             color = it_hi == m_layerColorsHi.end() ? color.Brightened( m_highlightFactor ) : it_hi->second;
         }
-        else if( !IsCanvasFadedLayer( originalLayer ) )
+        else if( !IsHighlightFadedLayer( originalLayer ) )
         {
             auto it_dark = m_layerColorsDark.find( aLayer );
             color = it_dark == m_layerColorsDark.end() ? color.Darkened( 1.0 - m_highlightFactor ) : it_dark->second;
@@ -1344,6 +1403,17 @@ bool PCB_PAINTER::HasUniformColor( const VIEW_ITEM* aItem, int aLayer ) const
         if( net && ( net->GetTerminalPad( 0 ) == pad || net->GetTerminalPad( 1 ) == pad ) )
             return false;
 
+        // draw() outlines NPTH clearances in the non-plated hole color
+        if( IsClearanceLayer( aLayer ) && pad->GetAttribute() == PAD_ATTRIB::NPTH )
+            return false;
+
+        // Post-machining dashes take the physical layer color, not the via color of through hole pads
+        if( IsPadCopperLayer( aLayer )
+            && pad->GetPostMachiningKnockout( ToLAYER_ID( aLayer - LAYER_PAD_COPPER_START ) ) > 0 )
+        {
+            return false;
+        }
+
         if( aLayer != LAYER_PAD_HOLEWALLS )
             return true;
 
@@ -1617,10 +1687,10 @@ void PCB_PAINTER::draw( const PCB_VIA* aVia, int aLayer )
             std::optional<int> terDrill = aVia->GetTertiaryDrillSize();
 
             if( secDrill.value_or( 0 ) > 0 )
-                drawBackdrillIndicator( aVia, center, *secDrill, aVia->GetSecondaryDrillEndLayer(), 0 );
+                drawBackdrillIndicator( aVia, center, *secDrill, aVia->GetSecondaryDrillEndLayer(), 0, aLayer );
 
             if( terDrill.value_or( 0 ) > 0 )
-                drawBackdrillIndicator( aVia, center, *terDrill, aVia->GetTertiaryDrillEndLayer(), 1 );
+                drawBackdrillIndicator( aVia, center, *terDrill, aVia->GetTertiaryDrillEndLayer(), 1, aLayer );
         }
     }
     else if( aLayer == LAYER_VIA_HOLES )
@@ -1635,10 +1705,10 @@ void PCB_PAINTER::draw( const PCB_VIA* aVia, int aLayer )
             m_gal->SetIsStroke( false );
             m_gal->SetIsFill( true );
 
-            m_gal->SetFillColor( m_pcbSettings.GetColor( aVia, layerTop ) );
+            m_gal->SetFillColor( m_pcbSettings.GetHoleMarkColor( aVia, layerTop, aLayer ) );
             m_gal->DrawArc( center, radius, EDA_ANGLE( 180, DEGREES_T ), EDA_ANGLE( 180, DEGREES_T ) );
 
-            m_gal->SetFillColor( m_pcbSettings.GetColor( aVia, layerBottom ) );
+            m_gal->SetFillColor( m_pcbSettings.GetHoleMarkColor( aVia, layerBottom, aLayer ) );
             m_gal->DrawArc( center, radius, EDA_ANGLE( 0, DEGREES_T ), EDA_ANGLE( 180, DEGREES_T ) );
         }
         else
@@ -2244,10 +2314,10 @@ void PCB_PAINTER::draw( const PAD* aPad, int aLayer )
             const VECTOR2I& tertiaryDrill = aPad->GetTertiaryDrillSize();
 
             if( secondaryDrill.x > 0 )
-                drawBackdrillIndicator( aPad, holePos, secondaryDrill.x, aPad->GetSecondaryDrillEndLayer(), 0 );
+                drawBackdrillIndicator( aPad, holePos, secondaryDrill.x, aPad->GetSecondaryDrillEndLayer(), 0, aLayer );
 
             if( tertiaryDrill.x > 0 )
-                drawBackdrillIndicator( aPad, holePos, tertiaryDrill.x, aPad->GetTertiaryDrillEndLayer(), 1 );
+                drawBackdrillIndicator( aPad, holePos, tertiaryDrill.x, aPad->GetTertiaryDrillEndLayer(), 1, aLayer );
         }
 
         return;
@@ -2622,8 +2692,17 @@ void PCB_PAINTER::draw( const PAD* aPad, int aLayer )
     {
         const PCB_LAYER_ID copperLayerForClearance = ToLAYER_ID( aLayer - LAYER_CLEARANCE_START );
 
+        // Keep the opacity and hiding GetColor gave the clearance outline
+        // Without a canvas fade the hole color must carry the highlight and high contrast dimming itself
         if( aPad->GetAttribute() == PAD_ATTRIB::NPTH )
-            color = m_pcbSettings.GetLayerColor( LAYER_NON_PLATEDHOLES );
+        {
+            const COLOR4D holeColor = m_pcbSettings.GetLayerColor( LAYER_NON_PLATEDHOLES );
+            const COLOR4D outlineColor = m_pcbSettings.IsCanvasFadedLayer( aLayer )
+                                                 ? holeColor
+                                                 : m_pcbSettings.GetColor( aPad, LAYER_NON_PLATEDHOLES );
+
+            color = outlineColor.WithAlpha( holeColor.a * color.a );
+        }
 
         m_gal->SetLineWidth( m_pcbSettings.m_outlineWidth );
         m_gal->SetIsStroke( true );
@@ -4351,8 +4430,8 @@ void PCB_PAINTER::draw( const PCB_BOARD_OUTLINE* aBoardOutline, int aLayer )
 }
 
 
-void PCB_PAINTER::drawBackdrillIndicator( const BOARD_ITEM* aItem, const VECTOR2D& aCenter,
-                                          int aBackdrillSize, PCB_LAYER_ID aMustCutLayer, int aOffset )
+void PCB_PAINTER::drawBackdrillIndicator( const BOARD_ITEM* aItem, const VECTOR2D& aCenter, int aBackdrillSize,
+                                          PCB_LAYER_ID aMustCutLayer, int aOffset, int aHoleLayer )
 {
     double backdrillRadius = aBackdrillSize / 2.0;
     double lineWidth = std::max( backdrillRadius / 16.0, m_pcbSettings.m_outlineWidth * 2.0 );
@@ -4373,7 +4452,7 @@ void PCB_PAINTER::drawBackdrillIndicator( const BOARD_ITEM* aItem, const VECTOR2
     for( int i = aOffset; i < NUM_DASHES; i += 2 )
     {
         EDA_ANGLE startAngle = dashAngle * ( i * 2 );
-        m_gal->SetStrokeColor( m_pcbSettings.GetColor( aItem, aMustCutLayer ) );
+        m_gal->SetStrokeColor( m_pcbSettings.GetHoleMarkColor( aItem, aMustCutLayer, aHoleLayer ) );
         m_gal->DrawArc( aCenter, backdrillRadius, startAngle, dashAngle );
     }
 }
@@ -4403,6 +4482,15 @@ void PCB_PAINTER::drawPostMachiningIndicator( const BOARD_ITEM* aItem, const VEC
     pmRadius -= lineWidth / 2;
 
     COLOR4D layerColor = m_pcbSettings.GetColor( aItem, aLayer );
+    COLOR4D toward;
+    double  keep = 1.0;
+
+    // Through hole pads in via color sit on a pad layer the canvas does not fade
+    if( aItem->Type() == PCB_PAD_T && !m_pcbSettings.IsCanvasFadedLayer( PAD_COPPER_LAYER_FOR( aLayer ) )
+        && !m_pcbSettings.IsDimExempt( aItem ) && m_pcbSettings.GetLayerDim( aLayer, toward, keep ) )
+    {
+        layerColor = layerColor.Mix( toward, keep );
+    }
 
     m_gal->SetIsFill( false );
     m_gal->SetIsStroke( true );

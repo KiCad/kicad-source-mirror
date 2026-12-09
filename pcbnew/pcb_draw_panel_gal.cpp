@@ -1003,6 +1003,7 @@ void PCB_DRAW_PANEL_GAL::updateCanvasFadedLayers()
 {
     auto* settings = static_cast<KIGFX::PCB_RENDER_SETTINGS*>( m_view->GetPainter()->GetSettings() );
     std::bitset<MAX_LAYERS_FOR_VIEW> layers;
+    std::bitset<MAX_LAYERS_FOR_VIEW> highlightLayers;
 
     if( m_gal && m_gal->HasRetainedScene() )
     {
@@ -1017,9 +1018,18 @@ void PCB_DRAW_PANEL_GAL::updateCanvasFadedLayers()
                     layers.set( viewLayer );
             }
         }
+
+        // High contrast hides net names and dims holes per item, which a layer fade cannot do, but the
+        // net highlight dims them as a whole
+        for( int viewLayer = 0; viewLayer < MAX_LAYERS_FOR_VIEW; ++viewLayer )
+        {
+            if( ( IsNetnameLayer( viewLayer ) || IsHoleLayer( viewLayer ) ) && m_view->IsCached( viewLayer ) )
+                highlightLayers.set( viewLayer );
+        }
     }
 
     settings->SetCanvasFadedLayers( layers );
+    settings->SetHighlightFadedLayers( highlightLayers );
 }
 
 

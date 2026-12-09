@@ -155,6 +155,44 @@ void PCB_VIEW::UpdateDisplayOptions( const PCB_DISPLAY_OPTIONS& aOptions )
 }
 
 
+void PCB_VIEW::UpdateBoardLayerColor( int aLayer )
+{
+    UpdateLayerColor( aLayer );
+    UpdateLayerColor( GetNetnameLayer( aLayer ) );
+
+    // SMD pad net names take the color of their side's copper net names
+    if( aLayer == F_Cu )
+        UpdateLayerColor( LAYER_PAD_FR_NETNAMES );
+    else if( aLayer == B_Cu )
+        UpdateLayerColor( LAYER_PAD_BK_NETNAMES );
+
+    if( IsPcbLayer( aLayer ) )
+    {
+        UpdateLayerColor( ZONE_LAYER_FOR( aLayer ) );
+        UpdateLayerColor( POINT_LAYER_FOR( aLayer ) );
+    }
+
+    // Point crosses are cached on the point layer of their board layer
+    if( aLayer == LAYER_POINTS )
+    {
+        for( int layer = 0; layer < PCB_LAYER_ID_COUNT; ++layer )
+            UpdateLayerColor( POINT_LAYER_FOR( layer ) );
+    }
+
+    if( IsCopperLayer( aLayer ) )
+    {
+        UpdateLayerColor( VIA_COPPER_LAYER_FOR( aLayer ) );
+        UpdateLayerColor( PAD_COPPER_LAYER_FOR( aLayer ) );
+        UpdateLayerColor( CLEARANCE_LAYER_FOR( aLayer ) );
+
+        // Blind via layer pairs and backdrill marks in holes take copper layer colors
+        UpdateLayerColor( LAYER_VIA_HOLES );
+        UpdateLayerColor( LAYER_VIA_HOLEWALLS );
+        UpdateLayerColor( LAYER_PAD_HOLEWALLS );
+    }
+}
+
+
 bool PCB_VIEW::UpdateNetHighlightColors( bool aWasEnabled, const std::set<int>& aWasNetcodes )
 {
     auto*                settings = static_cast<PCB_RENDER_SETTINGS*>( GetPainter()->GetSettings() );
@@ -187,7 +225,7 @@ bool PCB_VIEW::UpdateNetHighlightColors( bool aWasEnabled, const std::set<int>& 
         UpdateLayersColor( false,
                            [settings]( int aLayer )
                            {
-                               return !settings->IsCanvasFadedLayer( aLayer )
+                               return !settings->IsHighlightFadedLayer( aLayer )
                                       && !settings->IgnoresNetHighlight( aLayer );
                            } );
     }
