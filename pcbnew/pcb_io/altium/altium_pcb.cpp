@@ -2726,6 +2726,30 @@ static bool bodyFitsExtrusion( const ACOMPONENTBODY6& aElem, const FOOTPRINT* aF
 }
 
 
+/**
+ * Keep a layer for the outlines of extruded bodies: enable it, show it, and name it where the
+ * name is free.
+ *
+ * @return the name the layer ended up with.
+ */
+static wxString reserveOutlineLayer( BOARD* aBoard, PCB_LAYER_ID aLayer )
+{
+    aBoard->SetEnabledLayers( aBoard->GetEnabledLayers() | LSET( { aLayer } ) );
+    aBoard->SetVisibleLayers( aBoard->GetVisibleLayers() | LSET( { aLayer } ) );
+
+    const wxString wanted = wxT( "3D Body Outlines" );
+    bool           nameInUse = false;
+
+    for( PCB_LAYER_ID layer : aBoard->GetEnabledLayers() )
+        nameInUse |= layer != aLayer && aBoard->GetLayerName( layer ) == wanted;
+
+    if( !nameInUse )
+        aBoard->SetLayerName( aLayer, wanted );
+
+    return aBoard->GetLayerName( aLayer );
+}
+
+
 PCB_LAYER_ID ALTIUM_PCB::HelperGetBodyOutlineLayer()
 {
     if( m_bodyOutlineLayerSearched )
@@ -2771,27 +2795,11 @@ PCB_LAYER_ID ALTIUM_PCB::HelperGetBodyOutlineLayer()
 
     // Loading a single footprint from a library is handed a board that belongs to someone else,
     // and enabling or renaming a layer on it is not this import's business
-    wxString layerName = LSET::Name( m_bodyOutlineLayer );
+    const wxString layerName = m_board && m_footprintName.IsEmpty() ? reserveOutlineLayer( m_board, m_bodyOutlineLayer )
+                                                                    : LSET::Name( m_bodyOutlineLayer );
 
-    if( m_board && m_footprintName.IsEmpty() )
-    {
-        m_board->SetEnabledLayers( m_board->GetEnabledLayers() | LSET( { m_bodyOutlineLayer } ) );
-        m_board->SetVisibleLayers( m_board->GetVisibleLayers() | LSET( { m_bodyOutlineLayer } ) );
-
-        const wxString wanted = wxT( "3D Body Outlines" );
-        bool           nameInUse = false;
-
-        for( PCB_LAYER_ID layer : m_board->GetEnabledLayers() )
-            nameInUse |= layer != m_bodyOutlineLayer && m_board->GetLayerName( layer ) == wanted;
-
-        if( !nameInUse )
-            m_board->SetLayerName( m_bodyOutlineLayer, wanted );
-
-        layerName = m_board->GetLayerName( m_bodyOutlineLayer );
-    }
-
-    // The outlines are drawing the user did not have in Altium, and editing one changes the
-    // body it belongs to, so say where they went
+    // The outlines are drawing like any other, and editing one changes the body built from it,
+    // so say where they went
     if( m_reporter )
     {
         m_reporter->Report( wxString::Format( _( "3D bodies are extruded from outlines drawn on "
