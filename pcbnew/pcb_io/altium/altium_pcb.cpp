@@ -3080,7 +3080,7 @@ static int solidCoveringTheRest( const std::vector<STEP_SOLID>& aSolids )
         for( const VECTOR2I& corner : { box.GetPosition(), VECTOR2I( box.GetRight(), box.GetTop() ), box.GetEnd(),
                                         VECTOR2I( box.GetLeft(), box.GetBottom() ) } )
         {
-            if( !main.outline.Contains( corner ) )
+            if( !main.outline.Contains( corner, -1, pcbIUScale.mmToIU( 0.001 ) ) )
                 return -1;
         }
     }
