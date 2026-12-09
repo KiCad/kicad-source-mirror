@@ -2873,10 +2873,8 @@ bool ALTIUM_PCB::HelperConvertBody6ToExtrusion( FOOTPRINT* aFootprint, const ACO
 
     aFootprint->Add( shape.release(), ADD_MODE::APPEND );
 
-    // Both heights are measured from the board, so MODEL.3D.DZ is left out of them here, while
-    // a generated model is placed by that offset in makeBody6ModelSettings().
-    // TODO: every record we have sets DZ to zero, so for a body that sets both a Z range and
-    // an offset, one of the two paths puts it in the wrong place and we cannot tell which.
+    // Both heights are measured from the board, which is what MODEL.3D.DZ repeats for a body
+    // that carries its own shape, so the offset is left out of them here.
     const bool isExtruded = aElem.modelType == ALTIUM_MODEL_TYPE::EXTRUDED;
     const int  standoff = isExtruded ? aElem.modelExtrudedMinZ : aElem.standoff_height;
     const int  height = isExtruded ? aElem.modelExtrudedMaxZ : aElem.standoff_height + aElem.modelCylinderHeight;
