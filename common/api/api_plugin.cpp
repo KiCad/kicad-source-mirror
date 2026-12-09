@@ -317,6 +317,44 @@ std::optional<PLUGIN_ACTION> API_PLUGIN::createActionFromJson( const nlohmann::j
                                                 f.GetFullPath() ) );
     }
 
+    if( aJson.contains( "entrypoints" ) )
+    {
+        const nlohmann::json& entrypointsJs = aJson.at( "entrypoints" );
+
+        if( !entrypointsJs.is_object() )
+        {
+            wxLogTrace( traceApi, "Plugin: action entrypoints is not an object" );
+            return std::nullopt;
+        }
+
+        for( auto it = entrypointsJs.begin(); it != entrypointsJs.end(); ++it )
+        {
+            wxString platform = wxString::FromUTF8( it.key() );
+            wxString entrypoint;
+
+            try
+            {
+                entrypoint = it.value().get<wxString>();
+            }
+            catch( ... )
+            {
+                wxLogTrace( traceApi, "Plugin: invalid entrypoint for platform %s", platform );
+                return std::nullopt;
+            }
+
+            wxFileName platformFile( entrypoint );
+
+            if( entrypoint.IsEmpty() || !platformFile.IsRelative() )
+            {
+                wxLogTrace( traceApi, wxString::Format( "Plugin: action contains invalid %s entrypoint %s", platform,
+                                                        entrypoint ) );
+                return std::nullopt;
+            }
+
+            action.platform_entrypoints[platform] = entrypoint;
+        }
+    }
+
     if( aJson.contains( "args" ) && aJson.at( "args" ).is_array() )
     {
         for( const nlohmann::json& argJs : aJson.at( "args" ) )

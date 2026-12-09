@@ -185,6 +185,18 @@ static void reportPluginActionResult( REPORTER* aReporter, const wxString& aActi
 }
 
 
+static wxString getPluginPlatformName()
+{
+#if defined( _WIN32 )
+    return wxS( "windows" );
+#elif defined( __APPLE__ )
+    return wxS( "macos" );
+#else
+    return wxS( "linux" );
+#endif
+}
+
+
 API_PLUGIN_MANAGER::API_PLUGIN_MANAGER( wxEvtHandler* aEvtHandler ) :
         wxEvtHandler(),
         m_parent( aEvtHandler ),
@@ -502,7 +514,24 @@ int API_PLUGIN_MANAGER::doInvokeAction( const wxString& aIdentifier,
         return -1;
     }
 
-    wxFileName pluginFile( action->entrypoint );
+    wxString entrypoint = action->entrypoint;
+
+    if( !action->platform_entrypoints.empty() )
+    {
+        const wxString platform = getPluginPlatformName();
+        auto it = action->platform_entrypoints.find( platform );
+
+        if( it == action->platform_entrypoints.end() )
+        {
+            reportPluginActionMessage( aReporter.get(), action->name,
+                                       _( "no entrypoint for this platform" ) );
+            return -1;
+        }
+
+        entrypoint = it->second;
+    }
+
+    wxFileName pluginFile( entrypoint );
     pluginFile.MakeAbsolute( plugin.BasePath() );
     pluginFile.Normalize( wxPATH_NORM_ABSOLUTE | wxPATH_NORM_SHORTCUT | wxPATH_NORM_DOTS
                           | wxPATH_NORM_TILDE, plugin.BasePath() );

@@ -85,7 +85,27 @@
               },
               "entrypoint": {
                 "type": "string",
-                "description": "The way KiCad should launch this action (for example, the name of a Python script)"
+                "description": "The default way KiCad should launch this action (for example, the name of a Python script). Used when no platform-specific entrypoint matches."
+              },
+              "entrypoints": {
+                "type": "object",
+                "description": "Optional platform-specific entrypoints. When present, KiCad uses the entry for the current platform; 'entrypoint' remains the fallback.",
+                "properties": {
+                  "windows": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "macos": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "linux": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "additionalProperties": false,
+                "minProperties": 1
               },
               "args": {
                 "type": "array",

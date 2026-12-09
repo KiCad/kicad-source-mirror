@@ -21,6 +21,7 @@
 #ifndef KICAD_API_PLUGIN_H
 #define KICAD_API_PLUGIN_H
 
+#include <map>
 #include <memory>
 #include <optional>
 #include <set>
@@ -81,6 +82,7 @@ struct PLUGIN_ACTION
     wxString description;
     bool show_button = false;
     wxString entrypoint;
+    std::map<wxString, wxString> platform_entrypoints;
     std::set<PLUGIN_ACTION_SCOPE> scopes;
     std::vector<wxString> args;
     std::vector<wxImage> icon_light;
