@@ -12,6 +12,7 @@
 #include <wx/intl.h>
 class WX_GRID;
 
+#include "widgets/wx_dataviewctrl.h"
 #include <wx/string.h>
 #include <wx/srchctrl.h>
 #include <wx/gdicmn.h>
@@ -46,7 +47,7 @@ class SIMULATOR_FRAME_UI_BASE : public wxPanel
 		wxSplitterWindow* m_splitterSignals;
 		wxPanel* m_panelSignals;
 		wxSearchCtrl* m_filter;
-		wxDataViewCtrl* m_signalsTree;
+		WX_DATAVIEWCTRL* m_signalsTree;
 		wxPanel* m_panelTuners;
 		wxBoxSizer* m_sizerTuners;
 		wxPanel* m_panelCenterRight;
@@ -69,7 +70,7 @@ class SIMULATOR_FRAME_UI_BASE : public wxPanel
 		wxPanel* m_panelCursors;
 		WX_GRID* m_cursorsGrid;
 		wxPanel* m_panelMeasurements;
-		wxDataViewCtrl* m_measurementsTree;
+		WX_DATAVIEWCTRL* m_measurementsTree;
 
 		// Virtual event handlers, override them in your derived class
 		virtual void OnUpdateUI( wxUpdateUIEvent& event ) { event.Skip(); }

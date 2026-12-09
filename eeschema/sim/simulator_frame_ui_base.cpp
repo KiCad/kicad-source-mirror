@@ -43,7 +43,7 @@ SIMULATOR_FRAME_UI_BASE::SIMULATOR_FRAME_UI_BASE( wxWindow* parent, wxWindowID i
 	m_filter->ShowCancelButton( true );
 	bSizerSignals->Add( m_filter, 0, wxEXPAND, 5 );
 
-	m_signalsTree = new wxDataViewCtrl( m_panelSignals, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxDV_ROW_LINES|wxDV_MULTIPLE|wxBORDER_NONE );
+	m_signalsTree = new WX_DATAVIEWCTRL( m_panelSignals, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxDV_ROW_LINES|wxDV_MULTIPLE|wxBORDER_NONE );
 	bSizerSignals->Add( m_signalsTree, 1, wxEXPAND, 5 );
 
 
@@ -198,7 +198,7 @@ SIMULATOR_FRAME_UI_BASE::SIMULATOR_FRAME_UI_BASE( wxWindow* parent, wxWindowID i
 	wxBoxSizer* bSizerMeasurements;
 	bSizerMeasurements = new wxBoxSizer( wxVERTICAL );
 
-	m_measurementsTree = new wxDataViewCtrl( m_panelMeasurements, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxDV_ROW_LINES|wxDV_MULTIPLE|wxBORDER_NONE );
+	m_measurementsTree = new WX_DATAVIEWCTRL( m_panelMeasurements, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxDV_ROW_LINES|wxDV_MULTIPLE|wxBORDER_NONE );
 	bSizerMeasurements->Add( m_measurementsTree, 1, wxEXPAND, 5 );
 
 
