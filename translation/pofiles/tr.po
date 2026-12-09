@@ -40,7 +40,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-11-05 06:18+0000\n"
+"PO-Revision-Date: 2026-12-09 21:51+0000\n"
 "Last-Translator: YÜKSEL AÇIKGÖZ <yuksel@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Turkish <https://hosted.weblate.org/projects/kicad/master-"
 "source/tr/>\n"
@@ -49,7 +49,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.11.1.dev0\n"
+"X-Generator: Weblate 2026.12.2.dev0\n"
 
 #: 3d-viewer/3d_cache/3d_plugin_manager.cpp:54
 #: common/dialogs/panel_embedded_files.cpp:379
@@ -18491,7 +18491,7 @@ msgstr "Veri Sayfası"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:227
 msgid "data sheet"
-msgstr "data sheet"
+msgstr "veri sayfası"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:303
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:304
@@ -18516,7 +18516,7 @@ msgstr "sym"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:308
 msgid "footprints"
-msgstr "footprints"
+msgstr "ayak izleri"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:308
 #: pcbnew/drc/drc_engine.cpp:2173
@@ -18530,7 +18530,7 @@ msgstr "fp"
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:309
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:310
 msgid "pin map"
-msgstr "pin map"
+msgstr "pin haritası"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:310
 msgid "pins"
@@ -18542,11 +18542,11 @@ msgstr "description"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:312
 msgid "desc"
-msgstr "desc"
+msgstr "açıklama"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:314
 msgid "keywords"
-msgstr "keywords"
+msgstr "etiketler"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:314
 msgid "tags"
@@ -18555,7 +18555,7 @@ msgstr "tags"
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:316
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:317
 msgid "footprint filters"
-msgstr "footprint filters"
+msgstr "ayak izi filtreleri"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:317
 msgid "fp filters"
@@ -18570,7 +18570,7 @@ msgstr "simülasyondan hariç tut"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:320
 msgid "exclude from sim"
-msgstr "exclude from sim"
+msgstr "simülasyon dışı bırak"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:322
 #: pcbnew/footprint.cpp:2713
@@ -18580,7 +18580,7 @@ msgstr "malzeme listesinden hariç tut"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:324
 msgid "exclude from board"
-msgstr "exclude from board"
+msgstr "kart dışı bırak"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:401
 #, c-format
@@ -18737,7 +18737,7 @@ msgstr "Access (kullanılamıyor)"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:967
 msgid "Access"
-msgstr "Access"
+msgstr "Erişim"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:977
 msgid "ODBC"
@@ -38518,7 +38518,7 @@ msgstr "XOR Modunda Göster"
 
 #: gerbview/tools/gerbview_actions.cpp:243
 msgid "Show layers in exclusive-or compare mode"
-msgstr "Katmanları dışlayıcı veya (XOR) karşılaştırma modunda göster"
+msgstr "Katmanları dışlayıcı veya (xor) karşılaştırma modunda göster"
 
 #: gerbview/tools/gerbview_actions.cpp:250
 msgid "Flip Gerber View"
