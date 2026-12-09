@@ -195,38 +195,53 @@ static TopoDS_Shape makeSolid( const STEP_SOLID& aSolid )
     {
     case STEP_SOLID::KIND::EXTRUSION:
     {
-        if( aSolid.outline.OutlineCount() != 1 || aSolid.topZ <= aSolid.bottomZ )
+        if( aSolid.topZ <= aSolid.bottomZ )
             return shape;
 
-        TopoDS_Wire outer;
+        // A shape may be made of several contours, a logo or a marking for instance, and each
+        // of them is extruded on its own
+        TopoDS_Compound extrusions;
+        BRep_Builder    builder;
+        int             built = 0;
 
-        if( !wireFromChain( aSolid.outline.COutline( 0 ), aSolid.bottomZ, outer ) )
-            return shape;
+        builder.MakeCompound( extrusions );
 
-        BRepBuilderAPI_MakeFace face( outer );
-
-        if( !face.IsDone() )
-            return shape;
-
-        for( int ii = 0; ii < aSolid.outline.HoleCount( 0 ); ii++ )
+        for( int ii = 0; ii < aSolid.outline.OutlineCount(); ii++ )
         {
-            TopoDS_Wire hole;
+            TopoDS_Wire outer;
 
-            if( !wireFromChain( aSolid.outline.CHole( 0, ii ), aSolid.bottomZ, hole ) )
-                return shape;
+            if( !wireFromChain( aSolid.outline.COutline( ii ), aSolid.bottomZ, outer ) )
+                continue;
 
-            face.Add( TopoDS::Wire( hole.Reversed() ) );
+            BRepBuilderAPI_MakeFace face( outer );
+
+            if( !face.IsDone() )
+                continue;
+
+            for( int jj = 0; jj < aSolid.outline.HoleCount( ii ); jj++ )
+            {
+                TopoDS_Wire hole;
+
+                if( wireFromChain( aSolid.outline.CHole( ii, jj ), aSolid.bottomZ, hole ) )
+                    face.Add( TopoDS::Wire( hole.Reversed() ) );
+            }
+
+            if( !face.IsDone() )
+                continue;
+
+            BRepPrimAPI_MakePrism prism( face, gp_Vec( 0, 0, pcbIUScale.IUTomm( aSolid.topZ - aSolid.bottomZ ) ) );
+
+            if( !prism.IsDone() )
+                continue;
+
+            builder.Add( extrusions, prism.Shape() );
+            built++;
         }
 
-        if( !face.IsDone() )
+        if( built == 0 )
             return shape;
 
-        BRepPrimAPI_MakePrism prism( face, gp_Vec( 0, 0, pcbIUScale.IUTomm( aSolid.topZ - aSolid.bottomZ ) ) );
-
-        if( !prism.IsDone() )
-            return shape;
-
-        shape = prism;
+        shape = extrusions;
         break;
     }
 

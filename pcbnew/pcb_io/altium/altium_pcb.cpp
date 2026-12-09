@@ -3168,7 +3168,15 @@ void ALTIUM_PCB::HelperConvertShapedBodies( FOOTPRINT* aFootprint, const std::ve
     if( solids.empty() )
         return;
 
-    const int covering = solidCoveringTheRest( solids );
+    // A body can be projected onto the other side of the board, where dropping it as hidden
+    // would lose a marking the design shows there
+    const bool oneSide = std::all_of( aBodies.begin(), aBodies.end(),
+                                      [&]( const ACOMPONENTBODY6& elem )
+                                      {
+                                          return elem.body_projection == reference.body_projection;
+                                      } );
+
+    const int covering = oneSide ? solidCoveringTheRest( solids ) : -1;
 
     if( covering >= 0 && HelperConvertBody6ToExtrusion( aFootprint, aBodies[sources[covering]] ) )
         return;
