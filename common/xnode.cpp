@@ -85,6 +85,32 @@ void XNODE::AddBool( const wxString& aKey, bool aValue )
 }
 
 
+void XNODE::AddChild( wxXmlNode* aChild )
+{
+    if( m_lastChild && m_lastChild->GetParent() == this && !m_lastChild->GetNext() )
+    {
+        m_lastChild->SetNext( aChild );
+        aChild->SetNext( nullptr );
+        aChild->SetParent( this );
+    }
+    else
+    {
+        wxXmlNode::AddChild( aChild );
+    }
+
+    m_lastChild = aChild;
+}
+
+
+bool XNODE::RemoveChild( wxXmlNode* aChild )
+{
+    if( m_lastChild == aChild )
+        m_lastChild = nullptr;
+
+    return wxXmlNode::RemoveChild( aChild );
+}
+
+
 void XNODE::AddAttribute( const wxString& aName, const wxString& aValue )
 {
     XATTR* attr = new XATTR( aName, aValue );
