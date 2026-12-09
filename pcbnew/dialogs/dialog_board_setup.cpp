@@ -221,8 +221,9 @@ DIALOG_BOARD_SETUP::DIALOG_BOARD_SETUP( PCB_EDIT_FRAME* aFrame, wxWindow* aParen
     m_treebook->AddLazySubPage(
             [this]( wxWindow* aParent ) -> wxWindow*
             {
-                return new PANEL_SETUP_TRACKS_AND_VIAS( aParent, m_frame );
-            },  _( "Pre-defined Sizes" ) );
+                return new PANEL_SETUP_TRACKS_AND_VIAS( aParent, m_frame, *m_stagedSettings );
+            },
+            _( "Pre-defined Sizes" ) );
 
     m_viaStacksPage = m_treebook->GetPageCount();
     m_treebook->AddLazySubPage(
@@ -441,6 +442,7 @@ bool DIALOG_BOARD_SETUP::TransferDataFromWindow()
 
     PANEL_SETUP_CONSTRAINTS::CopySettings( *m_stagedSettings, boardSettings );
     PANEL_SETUP_MASK_AND_PASTE::CopySettings( *m_stagedSettings, boardSettings );
+    PANEL_SETUP_TRACKS_AND_VIAS::CopySettings( *m_stagedSettings, boardSettings );
 
     // References to renamed profiles can only be fixed up after all pages have saved
     auto* tuningProfiles =

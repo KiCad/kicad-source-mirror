@@ -49,12 +49,13 @@ enum DIFF_VAR_GRID_COLUMNS
 };
 
 
-PANEL_SETUP_TRACKS_AND_VIAS::PANEL_SETUP_TRACKS_AND_VIAS( wxWindow* aParentWindow, PCB_EDIT_FRAME* aFrame ) :
+PANEL_SETUP_TRACKS_AND_VIAS::PANEL_SETUP_TRACKS_AND_VIAS( wxWindow* aParentWindow, PCB_EDIT_FRAME* aFrame,
+                                                          BOARD_DESIGN_SETTINGS& aSettings ) :
         PANEL_SETUP_TRACKS_AND_VIAS_BASE( aParentWindow )
 {
     m_Frame = aFrame;
     m_Pcb = m_Frame->GetBoard();
-    m_BrdSettings = &m_Pcb->GetDesignSettings();
+    m_BrdSettings = &aSettings;
 
     m_trackWidthsAddButton->SetBitmap( KiBitmapBundle( BITMAPS::small_plus ) );
     m_trackWidthsSortButton->SetBitmap( KiBitmapBundle( BITMAPS::small_sort_desc ) );
@@ -352,6 +353,14 @@ bool PANEL_SETUP_TRACKS_AND_VIAS::TransferDataFromWindow()
     m_BrdSettings->m_DiffPairDimensionsList = diffPairs;
 
     return true;
+}
+
+
+void PANEL_SETUP_TRACKS_AND_VIAS::CopySettings( const BOARD_DESIGN_SETTINGS& aFrom, BOARD_DESIGN_SETTINGS& aTo )
+{
+    aTo.m_TrackWidthList = aFrom.m_TrackWidthList;
+    aTo.m_ViasDimensionsList = aFrom.m_ViasDimensionsList;
+    aTo.m_DiffPairDimensionsList = aFrom.m_DiffPairDimensionsList;
 }
 
 
