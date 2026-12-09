@@ -27,39 +27,50 @@
 
 /**
  * @file
- * STEP models for the simple solids a board file can describe in place of a model of its own.
+ * STEP models for the solids a board file can describe in place of a model of its own.
  *
- * Importers meet bodies that KiCad cannot draw any other way, a sphere for instance. Lengths
- * and outlines arrive in KiCad internal units and board coordinates; the conversion to
- * millimetres and the flip of the y axis that model space wants happen here.
+ * Importers meet bodies KiCad cannot draw any other way, a sphere for instance, and components
+ * built from several solids at once. Lengths and outlines arrive in KiCad internal units and
+ * board coordinates; the conversion to millimetres and the flip of the y axis that model space
+ * wants happen here.
  */
+struct STEP_SOLID
+{
+    enum class KIND
+    {
+        EXTRUSION,
+        CYLINDER,
+        SPHERE
+    };
+
+    KIND kind = KIND::EXTRUSION;
+
+    /// Outline of an extrusion with any holes it has, around the model's own origin.
+    SHAPE_POLY_SET outline;
+
+    /// Centre of a cylinder or a sphere, around the model's own origin.
+    VECTOR2I centre;
+
+    /// Radius of a cylinder or a sphere.
+    int radius = 0;
+
+    /// Where the solid starts and ends above the board. A sphere is centred between them.
+    int bottomZ = 0;
+    int topZ = 0;
+
+    KIGFX::COLOR4D color = KIGFX::COLOR4D::UNSPECIFIED;
+};
+
 
 /**
- * Build a model of an outline pushed straight up.
+ * Build a model of the solids a component is made of.
  *
- * @param aOutline outline of the body with any holes it has, around the body's own origin.
- * @param aBottomZ where the body starts, measured from the board.
- * @param aTopZ where the body ends.
- * @param aColor surface colour of the body.
+ * Solids that touch are fused, so a component arrives as one body rather than as a pile of
+ * parts, and each fused group keeps the colour of its largest member.
+ *
+ * @param aSolids the solids, in the coordinates the model is placed by.
  * @param aStepData receives the STEP file contents.
  * @param aError receives what the geometry kernel said, when it is the kernel that refused.
  * @return true when a model was built.
  */
-bool BuildExtrudedStepModel( const SHAPE_POLY_SET& aOutline, int aBottomZ, int aTopZ, const KIGFX::COLOR4D& aColor,
-                             std::vector<char>& aStepData, wxString* aError = nullptr );
-
-/**
- * Build a model of a cylinder standing on its base.
- *
- * @see BuildExtrudedStepModel for the shared parameters.
- */
-bool BuildCylinderStepModel( int aRadius, int aBottomZ, int aTopZ, const KIGFX::COLOR4D& aColor,
-                             std::vector<char>& aStepData, wxString* aError = nullptr );
-
-/**
- * Build a model of a sphere, centred @p aCentreZ above the board.
- *
- * @see BuildExtrudedStepModel for the shared parameters.
- */
-bool BuildSphereStepModel( int aRadius, int aCentreZ, const KIGFX::COLOR4D& aColor, std::vector<char>& aStepData,
-                           wxString* aError = nullptr );
+bool BuildStepModel( const std::vector<STEP_SOLID>& aSolids, std::vector<char>& aStepData, wxString* aError = nullptr );

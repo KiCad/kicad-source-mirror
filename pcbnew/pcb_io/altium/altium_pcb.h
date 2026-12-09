@@ -98,6 +98,7 @@ class ZONE;
 class PCB_DIM_RADIAL;
 class PROGRESS_REPORTER;
 class NET_SETTINGS;
+struct STEP_SOLID;
 
 namespace CFB
 {
@@ -399,7 +400,7 @@ private:
      * Import a component body that carries its own shape as a KiCad extruded 3D body.
      *
      * The outline is drawn on the body outline layer and the footprint gains a body extruding
-     * that layer. A component's further bodies keep their own shape by becoming models.
+     * that layer.
      *
      * @return true when the body was imported, false when KiCad cannot extrude this shape and
      *         the caller has to fall back to a model.
@@ -407,23 +408,32 @@ private:
     bool HelperConvertBody6ToExtrusion( FOOTPRINT* aFootprint, const ACOMPONENTBODY6& aElem );
 
     /**
-     * Build a STEP model of the shape a component body carries.
+     * Import the bodies of one component that carry their own shape.
      *
-     * @param aStepData receives the STEP file contents.
-     * @return true on success.
+     * A single body is extruded where KiCad can extrude it. A component made of several arrives
+     * as one model instead, with the bodies that touch fused together.
+     *
+     * @param aBodies the component's bodies, none of which names a model file.
+     * @param aOrigin what the body positions are measured from: the footprint's own position on
+     *                a board, and the origin in a library, where the footprint is built there.
+     * @param aBoardThickness how far down a body projected onto the other side goes, in mm.
+     * @param aNewFile is set to the model when this call embedded one, which then still owes a
+     *                 CompressAndEncode(), to be run inline or on the pool.
      */
-    bool HelperCreateBody6Step( const ACOMPONENTBODY6& aElem, std::vector<char>& aStepData );
+    void HelperConvertShapedBodies( FOOTPRINT* aFootprint, const std::vector<ACOMPONENTBODY6>& aBodies,
+                                    const VECTOR2I& aOrigin, double aBoardThickness,
+                                    std::shared_ptr<EMBEDDED_FILES::EMBEDDED_FILE>& aNewFile );
 
     /**
-     * Return the generated model of @p aElem embedded in @p aFootprint, building and embedding
-     * it first if it is not there yet.
+     * Return the model of @p aSolids embedded in @p aFootprint, building and embedding it first
+     * if it is not there yet.
      *
      * @param aIsNew is set when the model was embedded by this call and so still owes a
      *               CompressAndEncode(), which the caller may run inline or on the pool.
      * @return the model, or nullptr when it could not be built.
      */
-    std::shared_ptr<EMBEDDED_FILES::EMBEDDED_FILE> HelperEmbedBody6Model( FOOTPRINT*             aFootprint,
-                                                                          const ACOMPONENTBODY6& aElem, bool& aIsNew );
+    std::shared_ptr<EMBEDDED_FILES::EMBEDDED_FILE>
+    HelperEmbedBody6Model( FOOTPRINT* aFootprint, const std::vector<STEP_SOLID>& aSolids, bool& aIsNew );
 
     void remapUnsureLayers( std::vector<ABOARD6_LAYER_STACKUP>& aStackup );
 

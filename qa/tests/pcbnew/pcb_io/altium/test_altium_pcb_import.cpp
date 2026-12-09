@@ -38,6 +38,7 @@
 #include <board.h>
 #include <convert_shape_list_to_polygon.h>
 #include <board_design_settings.h>
+#include <board_design_settings_defaults.h>
 #include <footprint.h>
 #include <board_stackup_manager/board_stackup.h>
 #include <common.h>
@@ -181,9 +182,24 @@ struct ALTIUM_PCB_IMPORT_FIXTURE
         return aImporter.HelperConvertBody6ToExtrusion( aFootprint, aElem );
     }
 
-    static bool createBodyStep( ALTIUM_PCB& aImporter, const ACOMPONENTBODY6& aElem, std::vector<char>& aStepData )
+    static void convertShapedBodies( ALTIUM_PCB& aImporter, FOOTPRINT* aFootprint,
+                                     const std::vector<ACOMPONENTBODY6>& aBodies )
     {
-        return aImporter.HelperCreateBody6Step( aElem, aStepData );
+        std::shared_ptr<EMBEDDED_FILES::EMBEDDED_FILE> file;
+
+        aImporter.HelperConvertShapedBodies( aFootprint, aBodies, VECTOR2I( 0, 0 ), DEFAULT_BOARD_THICKNESS_MM, file );
+    }
+
+    /// Return the contents of the model a conversion generated, which is not compressed yet.
+    static std::vector<char> generatedModelData( FOOTPRINT& aFootprint )
+    {
+        for( const auto& [name, file] : aFootprint.GetEmbeddedFiles()->EmbeddedFileMap() )
+        {
+            if( name.StartsWith( wxT( "altium_body_" ) ) )
+                return file->decompressedData;
+        }
+
+        return {};
     }
 
     static void fillMechanicalLayers( ALTIUM_PCB& aImporter, const std::vector<ABOARD6_LAYER_STACKUP>& aStackup )
@@ -389,7 +405,7 @@ BOOST_AUTO_TEST_CASE( GeneratedBodyModelSitsOnItsStandoff )
     LAYER_MAPPING_HANDLER layerMappingHandler;
     ALTIUM_PCB            importer( &board, nullptr, layerMappingHandler );
 
-    auto sphereAt = [&]( const std::string& aStandoff, std::vector<char>& aStepData )
+    auto sphereAt = [&]( const std::string& aStandoff )
     {
         size_t                  totalSize = 0;
         std::unique_ptr<char[]> content = makeComponentBodyRecord(
@@ -399,16 +415,19 @@ BOOST_AUTO_TEST_CASE( GeneratedBodyModelSitsOnItsStandoff )
         ACOMPONENTBODY6      sphere( reader );
 
         BOOST_REQUIRE( !reader.HasParsingError() );
-        BOOST_REQUIRE( createBodyStep( importer, sphere, aStepData ) );
+
+        FOOTPRINT footprint( &board );
+
+        convertShapedBodies( importer, &footprint, { sphere } );
+
+        std::vector<char> stepData = generatedModelData( footprint );
+
+        BOOST_REQUIRE( !stepData.empty() );
+
+        return stepData;
     };
 
-    std::vector<char> onTheBoard;
-    std::vector<char> raised;
-
-    sphereAt( "0mil", onTheBoard );
-    sphereAt( "39.37mil", raised );
-
-    BOOST_CHECK( onTheBoard != raised );
+    BOOST_CHECK( sphereAt( "0mil" ) != sphereAt( "39.37mil" ) );
 }
 
 
@@ -471,9 +490,9 @@ BOOST_AUTO_TEST_CASE( BodyBelowTheBoardBecomesAModel )
     BOOST_CHECK( !footprint.HasBody() );
 
     // It is not dropped either: the shape still reaches a model
-    std::vector<char> stepData;
+    convertShapedBodies( importer, &footprint, { body } );
 
-    BOOST_CHECK( createBodyStep( importer, body, stepData ) );
+    BOOST_CHECK( !generatedModelData( footprint ).empty() );
 }
 
 
@@ -506,15 +525,16 @@ BOOST_AUTO_TEST_CASE( SphereBodyBecomesAnEmbeddedModel )
     BOOST_CHECK( !convertBodyToExtrusion( importer, &footprint, sphere ) );
     BOOST_CHECK( !footprint.HasBody() );
 
-    std::vector<char> stepData;
+    convertShapedBodies( importer, &footprint, { sphere } );
 
-    BOOST_REQUIRE( createBodyStep( importer, sphere, stepData ) );
+    std::vector<char> stepData = generatedModelData( footprint );
+
     BOOST_REQUIRE_GT( stepData.size(), 13 );
     BOOST_CHECK_EQUAL( std::string( stepData.begin(), stepData.begin() + 13 ), "ISO-10303-21;" );
 }
 
 
-BOOST_AUTO_TEST_CASE( CylinderBodiesExtrudeAndExtraBodiesBecomeModels )
+BOOST_AUTO_TEST_CASE( CylinderBodyExtrudesAndSeveralBodiesBecomeOneModel )
 {
     std::string dataPath = KI_TEST::GetPcbnewTestDataDir() + "plugins/altium/issue24456/Fastino_Ground_Isolator.PcbDoc";
 
@@ -541,24 +561,12 @@ BOOST_AUTO_TEST_CASE( CylinderBodiesExtrudeAndExtraBodiesBecomeModels )
     BOOST_CHECK_CLOSE( tp200->GetBody()->GetExtruded()->m_color.r, 1.0, 1.0 );
     BOOST_CHECK_SMALL( tp200->GetBody()->GetExtruded()->m_color.b, 0.01 );
 
-    // Fid200 carries two bodies, a cylinder inside an extruded outline. A body extrudes a
-    // whole layer, so the first becomes the footprint's body and the second keeps its shape by
-    // becoming a model of its own.
+    // Fid200 carries two bodies, a cylinder inside an extruded outline. A component of several
+    // bodies arrives as one model, so it gets no extruded body and no outline of its own.
     FOOTPRINT* fid200 = board->FindFootprintByReference( wxT( "Fid200" ) );
 
     BOOST_REQUIRE( fid200 );
-    BOOST_REQUIRE( fid200->HasBody() );
-    BOOST_CHECK_EQUAL( fid200->Bodies().size(), 1 );
-
-    int outlineShapes = 0;
-
-    for( const BOARD_ITEM* item : fid200->GraphicalItems() )
-    {
-        if( item->Type() == PCB_SHAPE_T && item->GetLayer() == fid200->GetBody()->GetExtruded()->m_layer )
-            outlineShapes++;
-    }
-
-    BOOST_CHECK_EQUAL( outlineShapes, 1 );
+    BOOST_CHECK( !fid200->HasBody() );
 
     int generatedModels = 0;
 

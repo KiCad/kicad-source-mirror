@@ -33,7 +33,12 @@
 #include <BRepBuilderAPI_MakePolygon.hxx>
 #include <BRepPrimAPI_MakeCylinder.hxx>
 #include <BRepPrimAPI_MakePrism.hxx>
+#include <BRepAlgoAPI_Fuse.hxx>
+#include <BRepBndLib.hxx>
 #include <BRepPrimAPI_MakeSphere.hxx>
+#include <Bnd_Box.hxx>
+#include <BRep_Builder.hxx>
+#include <TopoDS_Compound.hxx>
 #include <Message.hxx>
 #include <Message_PrinterOStream.hxx>
 #include <Quantity_Color.hxx>
@@ -59,10 +64,10 @@
  * that catches the usual exceptions would not catch this. Everything the kernel touches is
  * therefore guarded here, and the caller is handed a message instead.
  */
-static bool writeShapeToStepModel( const TopoDS_Shape& aShape, const KIGFX::COLOR4D& aColor,
-                                   std::vector<char>& aStepData, wxString* aError )
+static bool writeShapesToStepModel( const std::vector<std::pair<TopoDS_Shape, KIGFX::COLOR4D>>& aShapes,
+                                    std::vector<char>& aStepData, wxString* aError )
 {
-    if( aShape.IsNull() )
+    if( aShapes.empty() )
         return false;
 
     wxString tmpPath;
@@ -92,14 +97,17 @@ static bool writeShapeToStepModel( const TopoDS_Shape& aShape, const KIGFX::COLO
         if( shapeTool.IsNull() || colorTool.IsNull() )
             return false;
 
-        TDF_Label solidLabel = shapeTool->AddShape( aShape );
+        for( const auto& [shape, shapeColor] : aShapes )
+        {
+            TDF_Label solidLabel = shapeTool->AddShape( shape );
 
-        if( solidLabel.IsNull() )
-            return false;
+            if( solidLabel.IsNull() )
+                return false;
 
-        Quantity_Color color( aColor.r, aColor.g, aColor.b, Quantity_TOC_RGB );
+            Quantity_Color color( shapeColor.r, shapeColor.g, shapeColor.b, Quantity_TOC_RGB );
 
-        colorTool->SetColor( solidLabel, color, XCAFDoc_ColorSurf );
+            colorTool->SetColor( solidLabel, color, XCAFDoc_ColorSurf );
+        }
 
         // OpenCASCADE reports through a messenger of its own, which has no business writing to
         // the console of the application embedding it
@@ -179,95 +187,184 @@ static bool wireFromChain( const SHAPE_LINE_CHAIN& aChain, int aZ, TopoDS_Wire& 
 }
 
 
-bool BuildExtrudedStepModel( const SHAPE_POLY_SET& aOutline, int aBottomZ, int aTopZ, const KIGFX::COLOR4D& aColor,
-                             std::vector<char>& aStepData, wxString* aError )
+static TopoDS_Shape makeSolid( const STEP_SOLID& aSolid )
 {
-    if( aOutline.OutlineCount() != 1 || aTopZ <= aBottomZ )
-        return false;
-
     TopoDS_Shape shape;
 
-    try
+    switch( aSolid.kind )
     {
+    case STEP_SOLID::KIND::EXTRUSION:
+    {
+        if( aSolid.outline.OutlineCount() != 1 || aSolid.topZ <= aSolid.bottomZ )
+            return shape;
+
         TopoDS_Wire outer;
 
-        if( !wireFromChain( aOutline.COutline( 0 ), aBottomZ, outer ) )
-            return false;
+        if( !wireFromChain( aSolid.outline.COutline( 0 ), aSolid.bottomZ, outer ) )
+            return shape;
 
         BRepBuilderAPI_MakeFace face( outer );
 
         if( !face.IsDone() )
-            return false;
+            return shape;
 
-        for( int ii = 0; ii < aOutline.HoleCount( 0 ); ii++ )
+        for( int ii = 0; ii < aSolid.outline.HoleCount( 0 ); ii++ )
         {
             TopoDS_Wire hole;
 
-            if( !wireFromChain( aOutline.CHole( 0, ii ), aBottomZ, hole ) )
-                return false;
+            if( !wireFromChain( aSolid.outline.CHole( 0, ii ), aSolid.bottomZ, hole ) )
+                return shape;
 
             face.Add( TopoDS::Wire( hole.Reversed() ) );
         }
 
         if( !face.IsDone() )
-            return false;
+            return shape;
 
-        BRepPrimAPI_MakePrism prism( face, gp_Vec( 0, 0, pcbIUScale.IUTomm( aTopZ - aBottomZ ) ) );
+        BRepPrimAPI_MakePrism prism( face, gp_Vec( 0, 0, pcbIUScale.IUTomm( aSolid.topZ - aSolid.bottomZ ) ) );
 
         if( !prism.IsDone() )
-            return false;
+            return shape;
 
         shape = prism;
+        break;
     }
-    catch( const Standard_Failure& e )
+
+    case STEP_SOLID::KIND::CYLINDER:
     {
-        if( aError )
-            *aError = wxString::FromUTF8( OccFailureMessage( e ) );
+        if( aSolid.radius <= 0 || aSolid.topZ <= aSolid.bottomZ )
+            return shape;
 
-        return false;
+        gp_Ax2 base( gp_Pnt( pcbIUScale.IUTomm( aSolid.centre.x ), pcbIUScale.IUTomm( -aSolid.centre.y ),
+                             pcbIUScale.IUTomm( aSolid.bottomZ ) ),
+                     gp_Dir( 0, 0, 1 ) );
+
+        shape = BRepPrimAPI_MakeCylinder( base, pcbIUScale.IUTomm( aSolid.radius ),
+                                          pcbIUScale.IUTomm( aSolid.topZ - aSolid.bottomZ ) );
+        break;
     }
 
-    return writeShapeToStepModel( shape, aColor, aStepData, aError );
+    case STEP_SOLID::KIND::SPHERE:
+    {
+        if( aSolid.radius <= 0 )
+            return shape;
+
+        gp_Pnt centre( pcbIUScale.IUTomm( aSolid.centre.x ), pcbIUScale.IUTomm( -aSolid.centre.y ),
+                       pcbIUScale.IUTomm( ( aSolid.bottomZ + aSolid.topZ ) / 2 ) );
+
+        shape = BRepPrimAPI_MakeSphere( centre, pcbIUScale.IUTomm( aSolid.radius ) );
+        break;
+    }
+    }
+
+    return shape;
 }
 
 
-bool BuildCylinderStepModel( int aRadius, int aBottomZ, int aTopZ, const KIGFX::COLOR4D& aColor,
-                             std::vector<char>& aStepData, wxString* aError )
+static bool boxesTouch( const Bnd_Box& aFirst, const Bnd_Box& aSecond )
 {
-    if( aRadius <= 0 || aTopZ <= aBottomZ )
+    if( aFirst.IsVoid() || aSecond.IsVoid() )
         return false;
 
-    TopoDS_Shape shape;
+    // A hair of slack, so solids that only share a face count as touching
+    Bnd_Box grown = aFirst;
 
-    try
-    {
-        gp_Ax2 base( gp_Pnt( 0, 0, pcbIUScale.IUTomm( aBottomZ ) ), gp_Dir( 0, 0, 1 ) );
+    grown.Enlarge( 1e-4 );
 
-        shape = BRepPrimAPI_MakeCylinder( base, pcbIUScale.IUTomm( aRadius ), pcbIUScale.IUTomm( aTopZ - aBottomZ ) );
-    }
-    catch( const Standard_Failure& e )
-    {
-        if( aError )
-            *aError = wxString::FromUTF8( OccFailureMessage( e ) );
-
-        return false;
-    }
-
-    return writeShapeToStepModel( shape, aColor, aStepData, aError );
+    return !grown.IsOut( aSecond );
 }
 
 
-bool BuildSphereStepModel( int aRadius, int aCentreZ, const KIGFX::COLOR4D& aColor, std::vector<char>& aStepData,
-                           wxString* aError )
+bool BuildStepModel( const std::vector<STEP_SOLID>& aSolids, std::vector<char>& aStepData, wxString* aError )
 {
-    if( aRadius <= 0 )
-        return false;
-
-    TopoDS_Shape shape;
+    std::vector<std::pair<TopoDS_Shape, KIGFX::COLOR4D>> shapes;
 
     try
     {
-        shape = BRepPrimAPI_MakeSphere( gp_Pnt( 0, 0, pcbIUScale.IUTomm( aCentreZ ) ), pcbIUScale.IUTomm( aRadius ) );
+        std::vector<TopoDS_Shape>   solids;
+        std::vector<Bnd_Box>        boxes;
+        std::vector<KIGFX::COLOR4D> colors;
+        std::vector<double>         volumes;
+
+        for( const STEP_SOLID& solid : aSolids )
+        {
+            TopoDS_Shape shape = makeSolid( solid );
+
+            if( shape.IsNull() )
+                continue;
+
+            Bnd_Box box;
+
+            BRepBndLib::Add( shape, box );
+
+            double xMin, yMin, zMin, xMax, yMax, zMax;
+
+            box.Get( xMin, yMin, zMin, xMax, yMax, zMax );
+
+            solids.push_back( shape );
+            boxes.push_back( box );
+            colors.push_back( solid.color );
+            volumes.push_back( ( xMax - xMin ) * ( yMax - yMin ) * ( zMax - zMin ) );
+        }
+
+        if( solids.empty() )
+            return false;
+
+        // Gather the solids that touch, directly or through another, so a component comes out
+        // as one body instead of a pile of parts
+        std::vector<int> group( solids.size(), -1 );
+        int              groupCount = 0;
+
+        for( size_t ii = 0; ii < solids.size(); ii++ )
+        {
+            if( group[ii] < 0 )
+                group[ii] = groupCount++;
+
+            for( size_t jj = ii + 1; jj < solids.size(); jj++ )
+            {
+                if( group[jj] == group[ii] || !boxesTouch( boxes[ii], boxes[jj] ) )
+                    continue;
+
+                const int merged = group[jj];
+
+                if( merged < 0 )
+                {
+                    group[jj] = group[ii];
+                }
+                else
+                {
+                    for( size_t kk = 0; kk < solids.size(); kk++ )
+                    {
+                        if( group[kk] == merged )
+                            group[kk] = group[ii];
+                    }
+                }
+            }
+        }
+
+        for( int id = 0; id < groupCount; id++ )
+        {
+            TopoDS_Shape   fused;
+            KIGFX::COLOR4D color = KIGFX::COLOR4D::UNSPECIFIED;
+            double         largest = -1.0;
+
+            for( size_t ii = 0; ii < solids.size(); ii++ )
+            {
+                if( group[ii] != id )
+                    continue;
+
+                fused = fused.IsNull() ? solids[ii] : TopoDS_Shape( BRepAlgoAPI_Fuse( fused, solids[ii] ) );
+
+                if( volumes[ii] > largest )
+                {
+                    largest = volumes[ii];
+                    color = colors[ii];
+                }
+            }
+
+            if( !fused.IsNull() )
+                shapes.emplace_back( fused, color );
+        }
     }
     catch( const Standard_Failure& e )
     {
@@ -277,5 +374,5 @@ bool BuildSphereStepModel( int aRadius, int aCentreZ, const KIGFX::COLOR4D& aCol
         return false;
     }
 
-    return writeShapeToStepModel( shape, aColor, aStepData, aError );
+    return writeShapesToStepModel( shapes, aStepData, aError );
 }
