@@ -94,7 +94,10 @@ static bool writeShapesToStepModel( const std::vector<std::pair<TopoDS_Shape, KI
 
         for( const auto& [shape, shapeColor] : aShapes )
         {
-            TDF_Label solidLabel = shapeTool->AddShape( shape );
+            // A shape made of several solids, a marking of separate contours for instance, is
+            // added whole: as an assembly its colour would be set on a label that carries no
+            // geometry of its own and nothing would come out coloured
+            TDF_Label solidLabel = shapeTool->AddShape( shape, Standard_False );
 
             if( solidLabel.IsNull() )
                 return false;
