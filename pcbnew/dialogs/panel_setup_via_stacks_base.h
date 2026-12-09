@@ -10,6 +10,7 @@
 #include <wx/artprov.h>
 #include <wx/xrc/xmlres.h>
 #include <wx/intl.h>
+class STD_BITMAP_BUTTON;
 class WX_GRID;
 
 #include <wx/colour.h>
@@ -18,10 +19,11 @@ class WX_GRID;
 #include <wx/font.h>
 #include <wx/grid.h>
 #include <wx/gdicmn.h>
-#include <wx/button.h>
+#include <wx/bmpbuttn.h>
 #include <wx/bitmap.h>
 #include <wx/image.h>
 #include <wx/icon.h>
+#include <wx/button.h>
 #include <wx/sizer.h>
 #include <wx/panel.h>
 
@@ -36,9 +38,9 @@ class PANEL_SETUP_VIA_STACKS_BASE : public wxPanel
 
 	protected:
 		WX_GRID* m_grid;
-		wxButton* m_addButton;
-		wxButton* m_editButton;
-		wxButton* m_removeButton;
+		STD_BITMAP_BUTTON* m_addButton;
+		STD_BITMAP_BUTTON* m_editButton;
+		STD_BITMAP_BUTTON* m_removeButton;
 
 	public:
 

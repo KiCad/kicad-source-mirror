@@ -21,9 +21,11 @@
 
 #include <wx/textdlg.h>
 
+#include <bitmaps.h>
 #include <confirm.h>
 #include <board.h>
 #include <pcb_edit_frame.h>
+#include <widgets/std_bitmap_button.h>
 #include <widgets/wx_grid.h>
 
 #include <dialogs/panel_setup_via_stacks.h>
@@ -44,6 +46,10 @@ PANEL_SETUP_VIA_STACKS::PANEL_SETUP_VIA_STACKS( wxWindow* aParentWindow, PCB_EDI
     m_grid->SetColLabelValue( 5, _( "Pitch" ) );
     // Only the name is editable in place, the rest needs the dialog.
     m_grid->EnableEditing( true );
+
+    m_addButton->SetBitmap( KiBitmapBundle( BITMAPS::small_plus ) );
+    m_editButton->SetBitmap( KiBitmapBundle( BITMAPS::small_edit ) );
+    m_removeButton->SetBitmap( KiBitmapBundle( BITMAPS::small_trash ) );
 
     m_grid->Bind( wxEVT_GRID_CELL_CHANGED, &PANEL_SETUP_VIA_STACKS::onCellChanged, this );
     m_addButton->Bind( wxEVT_BUTTON, &PANEL_SETUP_VIA_STACKS::onAdd, this );

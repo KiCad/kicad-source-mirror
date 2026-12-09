@@ -5,6 +5,7 @@
 // PLEASE DO *NOT* EDIT THIS FILE!
 ///////////////////////////////////////////////////////////////////////////
 
+#include "widgets/std_bitmap_button.h"
 #include "widgets/wx_grid.h"
 
 #include "panel_setup_via_stacks_base.h"
@@ -43,16 +44,22 @@ PANEL_SETUP_VIA_STACKS_BASE::PANEL_SETUP_VIA_STACKS_BASE( wxWindow* parent, wxWi
 	wxBoxSizer* bButtonSizer;
 	bButtonSizer = new wxBoxSizer( wxHORIZONTAL );
 
+	m_addButton = new STD_BITMAP_BUTTON( this, wxID_ANY, wxNullBitmap, wxDefaultPosition, wxDefaultSize, wxBU_AUTODRAW|0 );
+	m_addButton->SetToolTip( _("Add a microvia stack preset") );
 
-	bButtonSizer->Add( 0, 0, 1, wxEXPAND, 5 );
-
-	m_addButton = new wxButton( this, wxID_ANY, _("Add..."), wxDefaultPosition, wxDefaultSize, 0 );
 	bButtonSizer->Add( m_addButton, 0, wxALL, 5 );
 
-	m_editButton = new wxButton( this, wxID_ANY, _("Edit..."), wxDefaultPosition, wxDefaultSize, 0 );
+	m_editButton = new STD_BITMAP_BUTTON( this, wxID_ANY, wxNullBitmap, wxDefaultPosition, wxDefaultSize, wxBU_AUTODRAW|0 );
+	m_editButton->SetToolTip( _("Edit the selected preset") );
+
 	bButtonSizer->Add( m_editButton, 0, wxALL, 5 );
 
-	m_removeButton = new wxButton( this, wxID_ANY, _("Remove"), wxDefaultPosition, wxDefaultSize, 0 );
+
+	bButtonSizer->Add( 20, 0, 0, wxEXPAND, 5 );
+
+	m_removeButton = new STD_BITMAP_BUTTON( this, wxID_ANY, wxNullBitmap, wxDefaultPosition, wxDefaultSize, wxBU_AUTODRAW|0 );
+	m_removeButton->SetToolTip( _("Delete the selected preset") );
+
 	bButtonSizer->Add( m_removeButton, 0, wxALL, 5 );
 
 
