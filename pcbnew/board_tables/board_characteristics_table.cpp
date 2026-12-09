@@ -91,15 +91,15 @@ PCB_TABLE* Build_Board_Characteristics_Table( BOARD* aBoard, EDA_UNITS aDisplayU
     addDataCell( wxEmptyString );
     addDataCell( wxEmptyString );
 
-    addDataCell( _( "Min track/spacing: " ) );
-    addDataCell( wxString::Format( wxT( "%s / %s" ),
-                                   units_provider.MessageTextFromValue( brd_stat_data.minTrackWidth, true ),
-                                   units_provider.MessageTextFromValue( brd_stat_data.minClearanceTrackToTrack, true ) ) );
+    // A board with nothing to measure leaves these unset, which the formatter prints as text.
+    wxString minWidth = FormatBoardStatisticsMinimum( brd_stat_data.minTrackWidth, units_provider );
+    wxString minSpacing = FormatBoardStatisticsMinimum( brd_stat_data.minClearanceTrackToTrack, units_provider );
 
-    double min_holeSize = brd_stat_data.minDrillSize;
+    addDataCell( _( "Min track/spacing: " ) );
+    addDataCell( wxString::Format( wxT( "%s / %s" ), minWidth, minSpacing ) );
 
     addDataCell( _( "Min hole diameter: " ) );
-    addDataCell( units_provider.MessageTextFromValue( min_holeSize, true ) );
+    addDataCell( FormatBoardStatisticsMinimum( brd_stat_data.minDrillSize, units_provider ) );
 
     addDataCell( _( "Copper finish: " ) );
     addDataCell( stackup.m_FinishType );
