@@ -410,8 +410,9 @@ private:
     /**
      * Import the bodies of one component that carry their own shape.
      *
-     * A single body is extruded where KiCad can extrude it. A component made of several arrives
-     * as one model instead, with the bodies that touch fused together.
+     * A component is extruded where KiCad can extrude it, which it can where the component is
+     * a single body, or several of which one covers the rest. Anything else arrives as one
+     * model, with the bodies that touch fused together.
      *
      * @param aBodies the component's bodies, none of which names a model file.
      * @param aOrigin what the body positions are measured from: the footprint's own position on
@@ -452,9 +453,12 @@ private:
     std::map<wxString, wxString>         m_schematicNetNames; // upper cased name to schematic casing
     std::map<ALTIUM_LAYER, PCB_LAYER_ID> m_layermap; // used to correctly map layers
 
+    /// Models generated from component bodies, by name, so components built the same way do
+    /// not each build one of their own
+    std::map<wxString, std::vector<char>> m_generatedModels;
+
     /// Layer holding the outlines the extruded 3D bodies are built from, and whether one has
     /// been looked for: there may be none free, and the search is worth making once
-    std::map<wxString, std::vector<char>> m_generatedModels;
     PCB_LAYER_ID                         m_bodyOutlineLayer = UNDEFINED_LAYER;
     bool                                 m_bodyOutlineLayerSearched = false;
 

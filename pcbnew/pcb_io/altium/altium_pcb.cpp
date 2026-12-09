@@ -2831,8 +2831,8 @@ PCB_LAYER_ID ALTIUM_PCB::HelperGetBodyOutlineLayer()
 
 bool ALTIUM_PCB::HelperConvertBody6ToExtrusion( FOOTPRINT* aFootprint, const ACOMPONENTBODY6& aElem )
 {
-    // A body extrudes a whole layer, so a footprint can hold one of them. Anything beyond the
-    // first keeps its own shape by becoming a model instead.
+    // A body extrudes a whole layer, so a footprint can hold one of them, and a component that
+    // needs more than one becomes a model instead
     if( aFootprint->HasBody() || !bodyFitsExtrusion( aElem, aFootprint ) )
         return false;
 
@@ -2983,8 +2983,8 @@ ALTIUM_PCB::HelperEmbedBody6Model( FOOTPRINT* aFootprint, const std::vector<STEP
  * @param aBoardThickness how far down a body projected onto the other side goes, in mm.
  * @param aLink the embedded file the model is read from.
  * @param aModelInBoardCoordinates says the model was built around the body's own position, at
- *                                  the height and in the direction the body already has, so the
- *                                  placement adds neither the body's offset nor its rotation.
+ *                                 the height and in the direction the body already has, so the
+ *                                 placement adds neither the body's offset nor its rotation.
  */
 static FP_3DMODEL makeBody6ModelSettings( const ACOMPONENTBODY6& aElem, const FOOTPRINT& aFootprint,
                                           const VECTOR2I& aOrigin, double aBoardThickness, const wxString& aLink,

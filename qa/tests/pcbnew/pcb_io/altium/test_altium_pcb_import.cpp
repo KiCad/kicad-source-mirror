@@ -334,7 +334,8 @@ BOOST_AUTO_TEST_CASE( ExtrudedComponentBodiesBecomeExtrudedBodies )
         BOOST_CHECK_EQUAL( body->m_layer, outlineLayer );
         BOOST_CHECK_GT( body->m_height, body->m_standoff );
 
-        // A body naming a layer that holds no outline would render as nothing at all
+        // A body naming a layer that holds no outline falls back to the placeholder, so the
+        // import has to put the shape where the body says it is
         SHAPE_POLY_SET outline;
         BOOST_CHECK_MESSAGE(
                 GetExtrusionOutline( footprint, outline ) && outline.OutlineCount() > 0,
