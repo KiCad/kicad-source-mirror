@@ -368,7 +368,32 @@ bool BuildStepModel( const std::vector<STEP_SOLID>& aSolids, std::vector<char>& 
                 if( group[ii] != id )
                     continue;
 
-                fused = fused.IsNull() ? solids[ii] : TopoDS_Shape( BRepAlgoAPI_Fuse( fused, solids[ii] ) );
+                if( fused.IsNull() )
+                {
+                    fused = solids[ii];
+                }
+                else
+                {
+                    BRepAlgoAPI_Fuse fuse( fused, solids[ii] );
+
+                    // A fuse that fails must not take the solids with it, so they are kept
+                    // beside one another instead
+                    if( fuse.IsDone() && !fuse.Shape().IsNull() )
+                    {
+                        fused = fuse.Shape();
+                    }
+                    else
+                    {
+                        TopoDS_Compound unfused;
+                        BRep_Builder    builder;
+
+                        builder.MakeCompound( unfused );
+                        builder.Add( unfused, fused );
+                        builder.Add( unfused, solids[ii] );
+
+                        fused = unfused;
+                    }
+                }
 
                 if( volumes[ii] > largest )
                 {
