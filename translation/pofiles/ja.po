@@ -18,7 +18,7 @@ msgstr ""
 "Project-Id-Version: kicad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-12-07 08:15+0000\n"
+"PO-Revision-Date: 2026-12-09 21:51+0000\n"
 "Last-Translator: 2tama3 <2tama3@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/kicad/master-"
 "source/ja/>\n"
@@ -3709,7 +3709,7 @@ msgstr "ブランチを比較"
 
 #: common/dialogs/dialog_git_mr_review.cpp:108
 msgid "Select base and head refs to compare."
-msgstr "比較するBASEとHEAD refsを選択してください。"
+msgstr "比較するBASEとHEAD の参照を選択してください。"
 
 #: common/dialogs/dialog_git_mr_review.cpp:129
 #, c-format
@@ -3750,11 +3750,11 @@ msgstr "%s を %s から抽出できませんでした。"
 
 #: common/dialogs/dialog_git_mr_review_base.cpp:25
 msgid "Base ref:"
-msgstr "Base ref:"
+msgstr "BASE 参照:"
 
 #: common/dialogs/dialog_git_mr_review_base.cpp:32
 msgid "Head ref:"
-msgstr "Head ref:"
+msgstr "HEAD 参照:"
 
 #: common/dialogs/dialog_git_mr_review_base.cpp:42
 msgid "Compare"
@@ -11489,7 +11489,7 @@ msgstr ""
 
 #: common/git/libgit_backend.cpp:477
 msgid "bisect"
-msgstr "bisect"
+msgstr "二等分"
 
 #: common/git/libgit_backend.cpp:481
 #, c-format
@@ -18757,8 +18757,8 @@ msgid ""
 "SQLite databases (*.sqlite;*.sqlite3;*.db)|*.sqlite;*.sqlite3;*.db|Access "
 "databases (*.accdb;*.mdb)|*.accdb;*.mdb|All files|*"
 msgstr ""
-"SQLite databases (*.sqlite;*.sqlite3;*.db)|*.sqlite;*.sqlite3;*.db|Access "
-"databases (*.accdb;*.mdb)|*.accdb;*.mdb|All files|*"
+"SQLite データベース (*.sqlite;*.sqlite3;*.db)|*.sqlite;*.sqlite3;*.db|Access "
+"データベース (*.accdb;*.mdb)|*.accdb;*.mdb|All files|*"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:1175
 msgid "Data source changed; click Test Connection to apply it."
@@ -22690,7 +22690,7 @@ msgstr "入力:"
 #: eeschema/dialogs/dialog_sim_command_base.cpp:586
 #: eeschema/dialogs/dialog_sim_command_base.cpp:604
 msgid "Ref:"
-msgstr "Ref:"
+msgstr "参照:"
 
 #: eeschema/dialogs/dialog_sim_command_base.cpp:595
 msgid "Output:"
@@ -29840,8 +29840,8 @@ msgstr "デザインから回路図のページを読み込むことができま
 #: eeschema/sch_io/orcad/sch_io_orcad.cpp:888
 msgid "The file is not an OrCAD Capture library (no 'Library' stream)."
 msgstr ""
-"このファイルは OrCAD Capture ライブラリ('ライブラリ' ストリーム)がありませ"
-"ん。"
+"このファイルは OrCAD Capture ライブラリではありません('ライブラリ' ストリーム"
+"がありません)。"
 
 #: eeschema/sch_io/orcad/sch_io_orcad.cpp:929
 #, c-format
@@ -40812,7 +40812,7 @@ msgstr "キー"
 
 #: kicad/dialogs/dialog_edit_cfg.cpp:175
 msgid "Extant"
-msgstr "Extant"
+msgstr "存在"
 
 #: kicad/dialogs/dialog_edit_cfg.cpp:311
 msgid "Reset to default"
@@ -46887,7 +46887,7 @@ msgstr "ENEPIG (無電解ニッケルパラジウム金フラッシュ)"
 
 #: pcbnew/board_stackup_manager/stackup_predefined_prms.cpp:36
 msgid "HAL SnPb"
-msgstr "HAL SnPb"
+msgstr "HAL 錫(Sn)-鉛(Pb)"
 
 #: pcbnew/board_stackup_manager/stackup_predefined_prms.cpp:37
 msgid "HAL lead-free"
@@ -53903,7 +53903,7 @@ msgstr "基板の設定"
 
 #: pcbnew/dialogs/dialog_plot_base.cpp:209
 msgid "File > Board Setup..."
-msgstr "[ファイル] > [基板の設定...]"
+msgstr "ファイル > 基板の設定..."
 
 #: pcbnew/dialogs/dialog_plot_base.cpp:222
 msgid "Gerber Options"
