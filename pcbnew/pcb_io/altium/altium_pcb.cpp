@@ -3039,16 +3039,16 @@ static int solidCoveringTheRest( const std::vector<STEP_SOLID>& aSolids )
     // What a solid may stand proud of the one covering it and still count as hidden in it
     const int slack = pcbIUScale.mmToIU( 0.05 );
 
-    int  covering = -1;
-    long largest = 0;
+    int     covering = -1;
+    int64_t largest = 0;
 
     for( size_t ii = 0; ii < aSolids.size(); ii++ )
     {
         if( aSolids[ii].kind != STEP_SOLID::KIND::EXTRUSION )
             continue;
 
-        const BOX2I box = aSolids[ii].outline.BBox();
-        const long  area = static_cast<long>( box.GetWidth() ) * box.GetHeight();
+        const BOX2I   box = aSolids[ii].outline.BBox();
+        const int64_t area = static_cast<int64_t>( box.GetWidth() ) * box.GetHeight();
 
         if( area > largest )
         {
