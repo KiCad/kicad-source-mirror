@@ -182,7 +182,7 @@ SYMBOL_IMPORT_RECONCILER::Reconcile( SCHEMATIC*                               aS
     std::set<wxString> provenance( aSourceLibNicknames.begin(), aSourceLibNicknames.end() );
 
     // resolve one source lib, empty if none or ambiguous
-    auto resolveSource = [&]( const SCH_SYMBOL* aSymbol, const wxString& aName ) -> wxString
+    auto resolveSource = [&]( const SCH_SYMBOL* aSymbol, const wxString& aName, bool& aShadowed ) -> wxString
     {
         std::vector<wxString> candidates;
         wxString              ownNick = aSymbol->GetLibId().GetUniStringLibNickname();
@@ -213,6 +213,8 @@ SYMBOL_IMPORT_RECONCILER::Reconcile( SCHEMATIC*                               aS
             // link only when it holds the same part.
             if( !provenance.count( nick ) )
             {
+                aShadowed = true;
+
                 LIB_SYMBOL* def = findDef( ownNick, aName );
 
                 // importers that retain no definitions leave the placed copy to match against
@@ -234,6 +236,7 @@ SYMBOL_IMPORT_RECONCILER::Reconcile( SCHEMATIC*                               aS
     // per-instance target, empty target = cache-bound
     std::map<SOURCE_KEY, wxString>                 targetByKey;
     std::set<SOURCE_KEY>                           cacheKeys;
+    std::set<SOURCE_KEY>                           shadowedKeys;
     std::map<SOURCE_KEY, std::vector<SCH_SYMBOL*>> instancesByKey;
 
     for( SCH_SYMBOL* symbol : symbols )
@@ -250,8 +253,12 @@ SYMBOL_IMPORT_RECONCILER::Reconcile( SCHEMATIC*                               aS
         if( targetByKey.count( key ) )
             continue;
 
-        wxString sourceNick = resolveSource( symbol, name );
+        bool     shadowed = false;
+        wxString sourceNick = resolveSource( symbol, name, shadowed );
         targetByKey[key] = sourceNick;
+
+        if( shadowed )
+            shadowedKeys.insert( key );
 
         if( sourceNick.IsEmpty() )
             cacheKeys.insert( key );
@@ -403,6 +410,14 @@ SYMBOL_IMPORT_RECONCILER::Reconcile( SCHEMATIC*                               aS
 
             libId.SetLibNickname( aCacheNickname );
             libId.SetLibItemName( cacheName->second );
+
+            // a same-named library part may have replaced the placed copy during import
+            const LIB_SYMBOL* cacheDef = cacheDefs.at( cacheName->second );
+            const auto&       placed = symbol->GetLibSymbolRef();
+
+            if( placed && shadowedKeys.count( key ) && cacheDef->IsRoot() && !sameInterface( *placed, *cacheDef ) )
+                symbol->SetLibSymbol( new LIB_SYMBOL( *cacheDef ) );
+
             setLibId( symbol, libId );
             result.m_linkedToCache++;
         }

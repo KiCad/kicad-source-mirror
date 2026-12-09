@@ -99,6 +99,8 @@ public:
     SCH_SHEET* LoadSchematicProject( SCHEMATIC*                         aSchematic,
                                      const std::map<std::string, UTF8>* aProperties );
 
+    std::vector<LIB_SYMBOL*> GetImportedCachedLibrarySymbols() override;
+
     // unimplemented functions. Will trigger a not_implemented IO error.
     //void SaveLibrary( const wxString& aFileName, const PROPERTIES* aProperties = NULL ) override;
 
@@ -239,6 +241,8 @@ private:
 
     void fixupSymbolPinNameNumbers( SYMBOL* aSymbol );
 
+    void retainSourceLibrarySymbol( int aIndex, const LIB_SYMBOL& aSymbol );
+
     // Symbol caching
     void ensureLoadedLibrary( const wxString& aLibraryPath, const std::map<std::string, UTF8>* aProperties );
     long long getLibraryTimestamp( const wxString& aLibraryPath ) const;
@@ -264,6 +268,9 @@ private:
     std::map<int, SCH_SYMBOL*>         m_symbols;
     std::map<int, SCH_SHEET*>          m_sheets;
     std::map<int, LIB_SYMBOL*>         m_libSymbols;        // every symbol has its unique lib_symbol
+
+    // Source library definitions, since a same-named library part can replace the placed copy
+    std::map<wxString, std::unique_ptr<LIB_SYMBOL>> m_importedLibSymbols;
 
     std::map<wxString, LIB_SYMBOL*>    m_powerSymbols;
     std::set<wxString>                 m_powerPortNames;

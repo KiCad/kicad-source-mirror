@@ -397,6 +397,36 @@ void SCH_IO_ALTIUM::fixupSymbolPinNameNumbers( SYMBOL* aSymbol )
 }
 
 
+void SCH_IO_ALTIUM::retainSourceLibrarySymbol( int aIndex, const LIB_SYMBOL& aSymbol )
+{
+    auto component = m_altiumComponents.find( aIndex );
+
+    if( component == m_altiumComponents.end() || component->second.sourcelibraryname.IsEmpty()
+        || component->second.libreference.IsEmpty() )
+    {
+        return;
+    }
+
+    wxString key = aSymbol.GetLibId().Format().wx_str();
+
+    if( !m_importedLibSymbols.contains( key ) )
+        m_importedLibSymbols.emplace( key, std::make_unique<LIB_SYMBOL>( aSymbol ) );
+}
+
+
+std::vector<LIB_SYMBOL*> SCH_IO_ALTIUM::GetImportedCachedLibrarySymbols()
+{
+    std::vector<LIB_SYMBOL*> result;
+
+    result.reserve( m_importedLibSymbols.size() );
+
+    for( const auto& [id, symbol] : m_importedLibSymbols )
+        result.push_back( new LIB_SYMBOL( *symbol ) );
+
+    return result;
+}
+
+
 wxString SCH_IO_ALTIUM::getLibName()
 {
     if( m_libName.IsEmpty() )
@@ -553,6 +583,7 @@ SCH_SHEET* SCH_IO_ALTIUM::LoadSchematicFile( const wxString& aFileName, SCHEMATI
 
     // Importer may be reused so reset per-import state or freed pointers leak into the new hierarchy
     m_parsingFiles.clear();
+    m_importedLibSymbols.clear();
     m_loadedScreens.clear();
     m_missingScreens.clear();
     m_projectDocuments.clear();
@@ -2246,6 +2277,7 @@ void SCH_IO_ALTIUM::ParseFileHeader( const ALTIUM_COMPOUND_FILE& aAltiumSchFile 
 
         fixupSymbolPinNameNumbers( symbol.second );
         fixupSymbolPinNameNumbers( libSymbolIt->second );
+        retainSourceLibrarySymbol( symbol.first, *libSymbolIt->second );
 
         symbol.second->SetLibSymbol( libSymbolIt->second );
     }
@@ -2359,6 +2391,7 @@ void SCH_IO_ALTIUM::ParseASCIISchematic( const wxString& aFileName )
 
         fixupSymbolPinNameNumbers( symbol.second );
         fixupSymbolPinNameNumbers( libSymbolIt->second );
+        retainSourceLibrarySymbol( symbol.first, *libSymbolIt->second );
 
         symbol.second->SetLibSymbol( libSymbolIt->second );
     }
