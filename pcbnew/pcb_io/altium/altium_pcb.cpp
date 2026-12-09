@@ -3076,8 +3076,11 @@ static int solidCoveringTheRest( const std::vector<STEP_SOLID>& aSolids )
 
         const STEP_SOLID& solid = aSolids[ii];
 
-        if( solid.bottomZ < main.bottomZ - slack || solid.topZ > main.topZ + slack )
+        if( solid.bottomZ < static_cast<int64_t>( main.bottomZ ) - slack
+            || solid.topZ > static_cast<int64_t>( main.topZ ) + slack )
+        {
             return -1;
+        }
 
         BOX2I box = solid.kind == STEP_SOLID::KIND::EXTRUSION
                             ? solid.outline.BBox()

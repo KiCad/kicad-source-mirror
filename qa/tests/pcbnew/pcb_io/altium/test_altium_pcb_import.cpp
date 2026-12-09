@@ -457,6 +457,29 @@ BOOST_AUTO_TEST_CASE( BodyRecordWithoutOutlineBlockStillLoads )
 
 
 /**
+ * Two lengths that each fit a coordinate can still overflow one when added, and the import adds
+ * a standoff to a height. A record carrying such a pair keeps no dimensions at all.
+ */
+BOOST_AUTO_TEST_CASE( BodyHeightsThatOverflowTogetherAreDropped )
+{
+    // 59055 mil is 1.5 m, which fits a coordinate on its own and not twice over
+    size_t                  totalSize = 0;
+    std::unique_ptr<char[]> content = makeComponentBodyRecord( "|MODEL.MODELTYPE=2|MODEL.CYLINDER.RADIUS=19.685mil"
+                                                               "|MODEL.CYLINDER.HEIGHT=59055mil"
+                                                               "|STANDOFFHEIGHT=59055mil",
+                                                               true, totalSize );
+
+    ALTIUM_BINARY_PARSER reader( content, totalSize );
+    ACOMPONENTBODY6      body( reader );
+
+    BOOST_REQUIRE( !reader.HasParsingError() );
+    BOOST_CHECK_EQUAL( body.standoff_height, 0 );
+    BOOST_CHECK_EQUAL( body.modelCylinderHeight, 0 );
+    BOOST_CHECK_EQUAL( body.modelCylinderRadius, 0 );
+}
+
+
+/**
  * A footprint keeps an extruded body by its overall height and drops it on save when that is
  * not above the board, so a body sitting entirely below the board cannot be kept as one: it
  * would show in the 3D viewer and in both exporters and then be gone on reload.

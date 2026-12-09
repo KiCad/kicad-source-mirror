@@ -19,6 +19,7 @@
  */
 
 #include <cmath>
+#include <limits>
 #include <map>
 #include <set>
 #include <unordered_map>
@@ -1199,9 +1200,17 @@ ACOMPONENTBODY6::ACOMPONENTBODY6( ALTIUM_BINARY_PARSER& aReader )
 
     modelSphereRadius = readUnit( wxT( "MODEL.SPHERE.RADIUS" ) );
 
+    // The import adds a standoff to a height, so a pair whose sum no longer fits a coordinate
+    // is no more usable than a length the reader had to clamp
+    const int64_t standoff = standoff_height;
+    const int64_t cylinderTop = standoff + modelCylinderHeight;
+    const int64_t sphereTop = standoff + 2 * static_cast<int64_t>( modelSphereRadius );
+    const int64_t limit = std::numeric_limits<int32_t>::max();
+    const bool    sumsOverflow = cylinderTop > limit || cylinderTop < -limit || sphereTop > limit || sphereTop < -limit;
+
     // A clamped length names the edge of the int range instead of a height, and the sums the
     // import makes of these would overflow, so a record carrying one keeps no dimensions
-    if( anyClamped )
+    if( anyClamped || sumsOverflow )
     {
         standoff_height = 0;
         modelExtrudedMinZ = 0;
