@@ -292,6 +292,13 @@ bool PCB_RENDER_SETTINGS::IsDimExempt( const VIEW_ITEM* aItem ) const
 }
 
 
+bool PCB_RENDER_SETTINGS::IgnoresNetHighlight( int aLayer ) const
+{
+    // Must match the layers GetColor returns before it applies the highlight
+    return aLayer == LAYER_MARKER_SHADOWS || aLayer == LAYER_LOCKED_ITEM_SHADOW || aLayer == LAYER_CONSTRAINT_SHADOW;
+}
+
+
 bool PCB_RENDER_SETTINGS::isInEnteredGroup( const BOARD_ITEM* aItem ) const
 {
     if( aItem->IsEntered() )
@@ -329,6 +336,10 @@ COLOR4D PCB_RENDER_SETTINGS::GetColor( const BOARD_ITEM* aItem, int aLayer ) con
         // Dim shadows of items outside the currently-entered group
         if( m_groupEditModeActive && m_outsideGroupOpacity < 1.0 && aItem && !isInEnteredGroup( aItem ) )
             color.a *= m_outsideGroupOpacity;
+
+        // Here rather than in draw() so a recolor keeps it
+        if( aLayer == LAYER_CONSTRAINT_SHADOW && aItem && m_highlightedConstraintMembers.contains( aItem->m_Uuid ) )
+            color = color.Brightened( 0.5 );
 
         return color;
     }
@@ -913,7 +924,7 @@ bool PCB_PAINTER::Draw( const VIEW_ITEM* aItem, int aLayer )
         break;
 
     case PCB_TARGET_T:
-        draw( static_cast<const PCB_TARGET*>( item ) );
+        draw( static_cast<const PCB_TARGET*>( item ), aLayer );
         break;
 
     case PCB_POINT_T:
@@ -1316,8 +1327,9 @@ static bool viaHoleShowsLayerPair( const PCB_VIA* aVia )
 
 bool PCB_PAINTER::HasUniformColor( const VIEW_ITEM* aItem, int aLayer ) const
 {
+    // The cached board ratsnest strokes each net in its own colour
     if( !aItem->IsBOARD_ITEM() )
-        return true;
+        return aLayer != LAYER_RATSNEST;
 
     const bool holeLayer = aLayer == LAYER_VIA_HOLES || aLayer == LAYER_VIA_HOLEWALLS;
 
@@ -1350,6 +1362,10 @@ bool PCB_PAINTER::HasUniformColor( const VIEW_ITEM* aItem, int aLayer ) const
 
         return via->GetSecondaryDrillSize().value_or( 0 ) <= 0 && via->GetTertiaryDrillSize().value_or( 0 ) <= 0;
     }
+
+    // The cross takes the points colour and the ring its board layer's
+    case PCB_POINT_T:
+        return aLayer == LAYER_LOCKED_ITEM_SHADOW;
 
     // A cached image takes its opacity from the settings, which only a repaint can apply
     case PCB_REFERENCE_IMAGE_T:
@@ -2779,12 +2795,9 @@ void PCB_PAINTER::draw( const PCB_SHAPE* aShape, int aLayer )
         color = m_pcbSettings.GetColor( aShape, aLayer );
         int margin = m_lockedShadowMargin;
 
-        // Selected constraint members drawn brighter and thicker
+        // Selected constraint members drawn thicker, GetColor brightens them
         if( m_pcbSettings.GetHighlightedConstraintMembers().count( aShape->m_Uuid ) )
-        {
-            color = color.Brightened( 0.5 );
             margin *= 2;
-        }
 
         thickness = thickness + margin;
         lineStyle = LINE_STYLE::SOLID;
@@ -3938,7 +3951,6 @@ void PCB_PAINTER::draw( const PCB_DIMENSION_BASE* aDimension, int aLayer )
         if( aLayer == LAYER_CONSTRAINT_SHADOW
             && m_pcbSettings.GetHighlightedConstraintMembers().count( aDimension->m_Uuid ) )
         {
-            color = color.Brightened( 0.5 );
             margin *= 2;
         }
 
@@ -4122,9 +4134,9 @@ void PCB_PAINTER::draw( const PCB_GRID_ITEM* aGridItem, int aLayer )
 }
 
 
-void PCB_PAINTER::draw( const PCB_TARGET* aTarget )
+void PCB_PAINTER::draw( const PCB_TARGET* aTarget, int aLayer )
 {
-    const COLOR4D strokeColor = m_pcbSettings.GetColor( aTarget, aTarget->GetLayer() );
+    const COLOR4D strokeColor = m_pcbSettings.GetColor( aTarget, aLayer );
     VECTOR2D position( aTarget->GetPosition() );
     double   size, radius;
 
@@ -4175,6 +4187,16 @@ void PCB_PAINTER::draw( const PCB_POINT* aPoint, int aLayer )
     COLOR4D crossColor = m_pcbSettings.GetColor( aPoint, LAYER_POINTS );
     // The colour for the ring around the point follows the "real" layer of the point
     COLOR4D ringColor = m_pcbSettings.GetColor( aPoint, aPoint->GetLayer() );
+
+    // GetColor leaves the board layer's fade to the canvas, which does not fade the point layer
+    COLOR4D toward;
+    double  keep = 1.0;
+
+    if( IsPointsLayer( aLayer ) && !m_pcbSettings.IsDimExempt( aPoint )
+        && m_pcbSettings.GetLayerDim( aPoint->GetLayer(), toward, keep ) )
+    {
+        ringColor = ringColor.Mix( toward, keep );
+    }
 
     if( aLayer == LAYER_LOCKED_ITEM_SHADOW )
     {

@@ -20,6 +20,8 @@
 
 #pragma once
 
+#include <set>
+
 #include <layer_ids.h>
 #include <view/view.h>
 #include <board_item.h>
@@ -52,6 +54,18 @@ public:
                                std::initializer_list<KICAD_T> aTypes );
 
     void UpdateDisplayOptions( const PCB_DISPLAY_OPTIONS& aOptions );
+
+    /**
+     * Recolor items after the net highlight in the render settings changed. A canvas that fades
+     * layers dims the items a highlight leaves out by itself, so only the nets entering or leaving
+     * the highlight and the layers the canvas does not fade need new colors. Nothing is recolored
+     * when the highlight did not change.
+     *
+     * @param aWasEnabled is whether the highlight was on before the change.
+     * @param aWasNetcodes are the nets highlighted before the change.
+     * @return true if every item was recolored.
+     */
+    bool UpdateNetHighlightColors( bool aWasEnabled, const std::set<int>& aWasNetcodes );
 };
 
 }

@@ -107,8 +107,12 @@ void PCB_EDIT_FRAME::ExecuteRemoteCommand( const char* cmdline )
 
     CROSS_PROBING_SETTINGS& crossProbingSettings = GetPcbNewSettings()->m_CrossProbing;
 
-    KIGFX::VIEW*            view = m_toolManager->GetView();
+    KIGFX::PCB_VIEW*        view = GetCanvas()->GetView();
     KIGFX::RENDER_SETTINGS* renderSettings = view->GetPainter()->GetSettings();
+    auto*                   pcbRender = dynamic_cast<KIGFX::PCB_RENDER_SETTINGS*>( renderSettings );
+    const bool              wasEnabled = renderSettings->IsHighlightEnabled();
+    const std::set<int>     wasNetcodes = renderSettings->GetHighlightNetCodes();
+    const wxString          wasChain = pcbRender ? pcbRender->GetHighlightedNetChain() : wxString();
 
     strncpy( line, cmdline, sizeof(line) - 1 );
     line[sizeof(line) - 1] = 0;
@@ -136,19 +140,18 @@ void PCB_EDIT_FRAME::ExecuteRemoteCommand( const char* cmdline )
     }
     else if( strcmp( idcmd, "$CLEAR" ) == 0 )
     {
-        auto* pcbRender = dynamic_cast<KIGFX::PCB_RENDER_SETTINGS*>( renderSettings );
-
-        bool hadHighlight = renderSettings->IsHighlightEnabled();
-        bool hadChain = pcbRender && !pcbRender->GetHighlightedNetChain().IsEmpty();
-
-        if( hadHighlight )
+        if( wasEnabled )
             renderSettings->SetHighlight( false );
 
-        if( hadChain )
+        if( !wasChain.IsEmpty() )
+        {
             pcbRender->SetHighlightedNetChain( wxString() );
-
-        if( hadHighlight || hadChain )
             view->UpdateAllLayersColor();
+        }
+        else if( wasEnabled )
+        {
+            view->UpdateNetHighlightColors( wasEnabled, wasNetcodes );
+        }
 
         if( pcb->IsHighLightNetON() )
         {
@@ -199,7 +202,7 @@ void PCB_EDIT_FRAME::ExecuteRemoteCommand( const char* cmdline )
                     }
                 }
 
-                if( auto* pcbRender = dynamic_cast<KIGFX::PCB_RENDER_SETTINGS*>( renderSettings ) )
+                if( pcbRender )
                     pcbRender->SetHighlightedNetChain( chainName );
 
                 netcode = -1;
@@ -299,7 +302,11 @@ void PCB_EDIT_FRAME::ExecuteRemoteCommand( const char* cmdline )
         FocusOnLocation( bbox.Centre() );
     }
 
-    view->UpdateAllLayersColor();
+    // A chain colour can sit on nets the highlight change leaves alone
+    if( pcbRender && pcbRender->GetHighlightedNetChain() != wasChain )
+        view->UpdateAllLayersColor();
+    else
+        view->UpdateNetHighlightColors( wasEnabled, wasNetcodes );
 
     // Ensure the display is refreshed, because in some installs the refresh is done only
     // when the gal canvas has the focus, and that is not the case when crossprobing from
@@ -316,24 +323,27 @@ void PCB_EDIT_FRAME::HandleRemoteNetHighlight( const std::vector<wxString>& aNet
     BOARD* pcb = GetBoard();
 
     CROSS_PROBING_SETTINGS& crossProbingSettings = GetPcbNewSettings()->m_CrossProbing;
-    KIGFX::VIEW*            view = m_toolManager->GetView();
+    KIGFX::PCB_VIEW*        view = GetCanvas()->GetView();
     KIGFX::RENDER_SETTINGS* renderSettings = view->GetPainter()->GetSettings();
+    auto*                   pcbRender = dynamic_cast<KIGFX::PCB_RENDER_SETTINGS*>( renderSettings );
+    const bool              wasEnabled = renderSettings->IsHighlightEnabled();
+    const std::set<int>     wasNetcodes = renderSettings->GetHighlightNetCodes();
+    const wxString          wasChain = pcbRender ? pcbRender->GetHighlightedNetChain() : wxString();
 
     if( aNetNames.empty() || ( aNetNames.size() == 1 && aNetNames[0].empty() ) )
     {
-        auto* pcbRender = dynamic_cast<KIGFX::PCB_RENDER_SETTINGS*>( renderSettings );
-
-        bool hadHighlight = renderSettings->IsHighlightEnabled();
-        bool hadChain = pcbRender && !pcbRender->GetHighlightedNetChain().IsEmpty();
-
-        if( hadHighlight )
+        if( wasEnabled )
             renderSettings->SetHighlight( false );
 
-        if( hadChain )
+        if( !wasChain.IsEmpty() )
+        {
             pcbRender->SetHighlightedNetChain( wxString() );
-
-        if( hadHighlight || hadChain )
             view->UpdateAllLayersColor();
+        }
+        else if( wasEnabled )
+        {
+            view->UpdateNetHighlightColors( wasEnabled, wasNetcodes );
+        }
 
         if( pcb->IsHighLightNetON() )
         {
@@ -376,7 +386,7 @@ void PCB_EDIT_FRAME::HandleRemoteNetHighlight( const std::vector<wxString>& aNet
                 }
             }
 
-            if( auto* pcbRender = dynamic_cast<KIGFX::PCB_RENDER_SETTINGS*>( renderSettings ) )
+            if( pcbRender )
                 pcbRender->SetHighlightedNetChain( chainName );
 
             netcode = -1;
@@ -467,7 +477,11 @@ void PCB_EDIT_FRAME::HandleRemoteNetHighlight( const std::vector<wxString>& aNet
         FocusOnLocation( bbox.Centre() );
     }
 
-    view->UpdateAllLayersColor();
+    // A chain colour can sit on nets the highlight change leaves alone
+    if( pcbRender && pcbRender->GetHighlightedNetChain() != wasChain )
+        view->UpdateAllLayersColor();
+    else
+        view->UpdateNetHighlightColors( wasEnabled, wasNetcodes );
 
     // Ensure the display is refreshed, because in some installs the refresh is done only
     // when the gal canvas has the focus, and that is not the case when crossprobing from

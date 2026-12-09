@@ -506,7 +506,10 @@ wxString NETS_SEARCH_HANDLER::getResultCell( BOARD_ITEM* aItem, int aCol )
 
 void NETS_SEARCH_HANDLER::SelectItems( std::vector<long>& aItemRows )
 {
-    RENDER_SETTINGS* ps = m_frame->GetCanvas()->GetView()->GetPainter()->GetSettings();
+    RENDER_SETTINGS*    ps = m_frame->GetCanvas()->GetView()->GetPainter()->GetSettings();
+    const bool          wasEnabled = ps->IsHighlightEnabled();
+    const std::set<int> wasNetcodes = ps->GetHighlightNetCodes();
+
     ps->SetHighlight( false );
 
     std::vector<NETINFO_ITEM*> selectedItems;
@@ -521,7 +524,7 @@ void NETS_SEARCH_HANDLER::SelectItems( std::vector<long>& aItemRows )
         }
     }
 
-    m_frame->GetCanvas()->GetView()->UpdateAllLayersColor();
+    m_frame->GetCanvas()->GetView()->UpdateNetHighlightColors( wasEnabled, wasNetcodes );
     m_frame->GetCanvas()->Refresh();
 }
 
@@ -597,7 +600,10 @@ wxString RATSNEST_SEARCH_HANDLER::getResultCell( BOARD_ITEM* aItem, int aCol )
 
 void RATSNEST_SEARCH_HANDLER::SelectItems( std::vector<long>& aItemRows )
 {
-    RENDER_SETTINGS* ps = m_frame->GetCanvas()->GetView()->GetPainter()->GetSettings();
+    RENDER_SETTINGS*    ps = m_frame->GetCanvas()->GetView()->GetPainter()->GetSettings();
+    const bool          wasEnabled = ps->IsHighlightEnabled();
+    const std::set<int> wasNetcodes = ps->GetHighlightNetCodes();
+
     ps->SetHighlight( false );
 
     std::vector<NETINFO_ITEM*> selectedItems;
@@ -612,7 +618,7 @@ void RATSNEST_SEARCH_HANDLER::SelectItems( std::vector<long>& aItemRows )
         }
     }
 
-    m_frame->GetCanvas()->GetView()->UpdateAllLayersColor();
+    m_frame->GetCanvas()->GetView()->UpdateNetHighlightColors( wasEnabled, wasNetcodes );
     m_frame->GetCanvas()->Refresh();
 }
 

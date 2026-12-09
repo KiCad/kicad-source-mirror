@@ -3594,6 +3594,9 @@ void APPEARANCE_CONTROLS::onNetclassContextMenu( wxCommandEvent& aEvent )
         {
             if( !m_contextMenuNetclass.IsEmpty() )
             {
+                const bool          wasEnabled = rs->IsHighlightEnabled();
+                const std::set<int> wasNetcodes = rs->GetHighlightNetCodes();
+
                 board->ResetNetHighLight();
                 rs->SetHighlight( false );
 
@@ -3606,7 +3609,7 @@ void APPEARANCE_CONTROLS::onNetclassContextMenu( wxCommandEvent& aEvent )
                             rs->SetHighlight( true, code, true );
                         } );
 
-                view->UpdateAllLayersColor();
+                m_frame->GetCanvas()->GetView()->UpdateNetHighlightColors( wasEnabled, wasNetcodes );
                 board->HighLightON();
             }
 

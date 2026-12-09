@@ -20,13 +20,17 @@
  */
 
 
+#include <algorithm>
 #include <functional>
+#include <iterator>
 using namespace std::placeholders;
 
 #include <pcb_view.h>
 #include <pcb_display_options.h>
+#include <gal/graphics_abstraction_layer.h>
 #include <pcb_painter.h>
 #include <footprint.h>
+#include <board_connected_item.h>
 
 namespace KIGFX {
 PCB_VIEW::PCB_VIEW() :
@@ -148,5 +152,60 @@ void PCB_VIEW::UpdateDisplayOptions( const PCB_DISPLAY_OPTIONS& aOptions )
     KIGFX::PCB_RENDER_SETTINGS* settings = painter->GetSettings();
 
     settings->LoadDisplayOptions( aOptions );
+}
+
+
+bool PCB_VIEW::UpdateNetHighlightColors( bool aWasEnabled, const std::set<int>& aWasNetcodes )
+{
+    auto*                settings = static_cast<PCB_RENDER_SETTINGS*>( GetPainter()->GetSettings() );
+    const bool           isEnabled = settings->IsHighlightEnabled();
+    const std::set<int>& isNetcodes = settings->GetHighlightNetCodes();
+
+    if( aWasEnabled == isEnabled && ( !isEnabled || aWasNetcodes == isNetcodes ) )
+        return false;
+
+    const std::set<int>  none;
+    const std::set<int>& before = aWasEnabled ? aWasNetcodes : none;
+    const std::set<int>& after = isEnabled ? isNetcodes : none;
+    std::set<int>        changed;
+
+    std::set_symmetric_difference( before.begin(), before.end(), after.begin(), after.end(),
+                                   std::inserter( changed, changed.end() ) );
+
+    const bool switchedNets = aWasEnabled && isEnabled;
+
+    // GetColor gives every unconnected item net -1, so only a full recolor reaches them all
+    if( changed.contains( -1 )
+        || ( !switchedNets && !( GetGAL()->HasRetainedScene() && settings->HasCanvasFadedLayers() ) ) )
+    {
+        UpdateAllLayersColor();
+        return true;
+    }
+
+    if( !switchedNets )
+    {
+        UpdateLayersColor( false,
+                           [settings]( int aLayer )
+                           {
+                               return !settings->IsCanvasFadedLayer( aLayer )
+                                      && !settings->IgnoresNetHighlight( aLayer );
+                           } );
+    }
+
+    // Queued one by one, as flagging through UpdateAllItemsConditionally makes the next update scan every item
+    // GetColor reads the net only of items that report IsConnected(), so no dynamic_cast is needed
+    for( VIEW_ITEM* item : *m_allItems )
+    {
+        if( !item || !item->IsBOARD_ITEM() || !static_cast<BOARD_ITEM*>( item )->IsConnected() )
+            continue;
+
+        if( changed.contains( static_cast<BOARD_CONNECTED_ITEM*>( item )->GetNetCode() ) )
+            Update( item, COLOR );
+    }
+
+    // Selected items, such as a terminal pad with its emphasis box, redraw on the overlay only when it is dirty
+    MarkTargetDirty( TARGET_OVERLAY );
+
+    return false;
 }
 }

@@ -38,6 +38,7 @@
 #include <geometry/shape_poly_set.h>
 #include <algorithm>
 #include <array>
+#include <bitset>
 #include <chrono>
 #include <cinttypes>
 #include <cmath>
@@ -1205,6 +1206,11 @@ void VIEW::recolorAllLayers( bool aReplace, const std::function<bool( int )>& aL
 
         if( ctx.IsUpdating() )
         {
+            std::bitset<VIEW_MAX_LAYERS> recolored;
+
+            for( int layer = 0; layer < VIEW_MAX_LAYERS; ++layer )
+                recolored[layer] = !aLayers || aLayers( layer );
+
             for( VIEW_ITEM* item : *m_allItems )
             {
                 if( !item )
@@ -1217,7 +1223,8 @@ void VIEW::recolorAllLayers( bool aReplace, const std::function<bool( int )>& aL
 
                 for( int layer : viewData->m_layers )
                 {
-                    if( aLayers && !aLayers( layer ) )
+                    // Only layers in range hold groups
+                    if( layer < 0 || layer >= VIEW_MAX_LAYERS || !recolored[layer] )
                         continue;
 
                     int group = viewData->getGroup( layer );

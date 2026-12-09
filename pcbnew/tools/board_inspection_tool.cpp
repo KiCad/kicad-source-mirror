@@ -2625,6 +2625,9 @@ int BOARD_INSPECTION_TOOL::HighlightItem( const TOOL_EVENT& aEvent )
 
         if( enableHighlight && netcodes.size() > 1 )
         {
+            const bool          wasEnabled = settings->IsHighlightEnabled();
+            const std::set<int> before = settings->GetHighlightNetCodes();
+
             // If we are doing a multi-highlight, cross-probing back and other stuff is not
             // yet supported
             settings->SetHighlight( netcodes );
@@ -2634,7 +2637,7 @@ int BOARD_INSPECTION_TOOL::HighlightItem( const TOOL_EVENT& aEvent )
                 board->SetHighLightNet( multiNet, true );
 
             board->HighLightON();
-            m_toolMgr->GetView()->UpdateAllLayersColor();
+            view()->UpdateNetHighlightColors( wasEnabled, before );
             m_currentlyHighlighted = netcodes;
             return true;
         }
@@ -2735,12 +2738,13 @@ int BOARD_INSPECTION_TOOL::HighlightItem( const TOOL_EVENT& aEvent )
                         }
 
                         settings->SetHighlight( sigCodes, true );
-                        m_toolMgr->GetView()->UpdateAllLayersColor();
                         m_currentlyHighlighted = sigCodes;
                         m_highlightedNetChain  = sig;
 
                         if( auto pcbSettings = dynamic_cast<KIGFX::PCB_RENDER_SETTINGS*>( settings ) )
                             pcbSettings->SetHighlightedNetChain( sig );
+
+                        m_toolMgr->GetView()->UpdateAllLayersColor();
 
                         board2->ResetNetHighLight();
 
@@ -2762,56 +2766,34 @@ int BOARD_INSPECTION_TOOL::HighlightItem( const TOOL_EVENT& aEvent )
         enableHighlight = !settings->IsHighlightEnabled();
     }
 
+    auto*      pcbSettings = dynamic_cast<KIGFX::PCB_RENDER_SETTINGS*>( settings );
+    const bool hadChain = pcbSettings && !pcbSettings->GetHighlightedNetChain().IsEmpty();
+
+    m_highlightedNetChain.clear();
+
+    if( pcbSettings )
+        pcbSettings->SetHighlightedNetChain( wxEmptyString );
+
     if( enableHighlight != settings->IsHighlightEnabled() || !netcodes.count( net ) )
     {
         if( !netcodes.empty() )
             m_lastHighlighted = netcodes;
 
-        KIGFX::VIEW*        view = m_toolMgr->GetView();
         const bool          wasEnabled = settings->IsHighlightEnabled();
         const std::set<int> before = settings->GetHighlightNetCodes();
 
         settings->SetHighlight( enableHighlight, net );
 
-        auto*      pcbSettings = static_cast<KIGFX::PCB_RENDER_SETTINGS*>( settings );
-        const bool retained = view->GetGAL()->HasRetainedScene();
-
-        auto onChangedNet =
-                [&]( KIGFX::VIEW_ITEM* aItem ) -> bool
-                {
-                    BOARD_CONNECTED_ITEM* connected = dynamic_cast<BOARD_CONNECTED_ITEM*>( aItem );
-
-                    return connected
-                            && ( connected->GetNetCode() == net || before.contains( connected->GetNetCode() ) );
-                };
-
-        // Switching between highlighted nets recolours only those two nets. Toggling highlight
-        // dims or restores everything else, which a canvas that fades layers does itself.
-        const bool switchedNet = wasEnabled && enableHighlight;
-
-        if( retained && ( switchedNet || pcbSettings->HasCanvasFadedLayers() ) )
-        {
-            if( !switchedNet )
-            {
-                view->UpdateLayersColor( false,
-                                         [pcbSettings]( int aLayer )
-                                         {
-                                             return !pcbSettings->IsCanvasFadedLayer( aLayer );
-                                         } );
-            }
-
-            view->UpdateAllItemsConditionally( KIGFX::COLOR, onChangedNet );
-        }
+        // A dropped chain colour can sit on nets the highlight change leaves alone
+        if( hadChain )
+            m_toolMgr->GetView()->UpdateAllLayersColor();
         else
-        {
-            view->UpdateAllLayersColor();
-        }
+            view()->UpdateNetHighlightColors( wasEnabled, before );
     }
-
-    m_highlightedNetChain.clear();
-
-    if( auto pcbSettings = dynamic_cast<KIGFX::PCB_RENDER_SETTINGS*>( settings ) )
-        pcbSettings->SetHighlightedNetChain( wxEmptyString );
+    else if( hadChain )
+    {
+        m_toolMgr->GetView()->UpdateAllLayersColor();
+    }
 
     // Store the highlighted netcode in the current board (for dialogs for instance)
     if( enableHighlight && net >= 0 )
@@ -2850,9 +2832,12 @@ int BOARD_INSPECTION_TOOL::HighlightNet( const TOOL_EVENT& aEvent )
 
     if( netcode > 0 )
     {
-        m_lastHighlighted = highlighted;
+        const bool          wasEnabled = settings->IsHighlightEnabled();
+        const std::set<int> before = highlighted;
+
+        m_lastHighlighted = before;
         settings->SetHighlight( true, netcode );
-        m_toolMgr->GetView()->UpdateAllLayersColor();
+        view()->UpdateNetHighlightColors( wasEnabled, before );
         m_currentlyHighlighted.clear();
         m_currentlyHighlighted.insert( netcode );
 
@@ -2888,17 +2873,20 @@ int BOARD_INSPECTION_TOOL::HighlightNet( const TOOL_EVENT& aEvent )
     }
     else if( aEvent.IsAction( &PCB_ACTIONS::toggleLastNetHighlight ) )
     {
+        const bool    wasEnabled = settings->IsHighlightEnabled();
         std::set<int> temp = highlighted;
         settings->SetHighlight( m_lastHighlighted );
-        m_toolMgr->GetView()->UpdateAllLayersColor();
+        view()->UpdateNetHighlightColors( wasEnabled, temp );
         m_currentlyHighlighted = m_lastHighlighted;
         m_lastHighlighted      = std::move( temp );
     }
     else if( aEvent.IsAction( &PCB_ACTIONS::toggleNetHighlight ) )
     {
-        bool turnOn = highlighted.empty() && !m_currentlyHighlighted.empty();
+        const bool          wasEnabled = settings->IsHighlightEnabled();
+        const std::set<int> before = highlighted;
+        bool                turnOn = highlighted.empty() && !m_currentlyHighlighted.empty();
         settings->SetHighlight( m_currentlyHighlighted, turnOn );
-        m_toolMgr->GetView()->UpdateAllLayersColor();
+        view()->UpdateNetHighlightColors( wasEnabled, before );
     }
     else    // Highlight the net belonging to the item under the cursor
     {
@@ -3036,6 +3024,11 @@ int BOARD_INSPECTION_TOOL::ClearHighlight( const TOOL_EVENT& aEvent )
     BOARD*                  board = static_cast<BOARD*>( m_toolMgr->GetModel() );
     KIGFX::RENDER_SETTINGS* settings = m_toolMgr->GetView()->GetPainter()->GetSettings();
 
+    auto*               pcbSettings = dynamic_cast<KIGFX::PCB_RENDER_SETTINGS*>( settings );
+    const bool          hadChain = pcbSettings && !pcbSettings->GetHighlightedNetChain().IsEmpty();
+    const bool          wasEnabled = settings->IsHighlightEnabled();
+    const std::set<int> before = settings->GetHighlightNetCodes();
+
     m_currentlyHighlighted.clear();
     m_lastHighlighted.clear();
 
@@ -3043,10 +3036,14 @@ int BOARD_INSPECTION_TOOL::ClearHighlight( const TOOL_EVENT& aEvent )
     settings->SetHighlight( false );
 
     // Also clear any chain-specific state
-    if( KIGFX::PCB_RENDER_SETTINGS* pcbSettings = dynamic_cast<KIGFX::PCB_RENDER_SETTINGS*>( settings ) )
+    if( pcbSettings )
         pcbSettings->SetHighlightedNetChain( wxString() );
 
-    m_toolMgr->GetView()->UpdateAllLayersColor();
+    if( hadChain )
+        m_toolMgr->GetView()->UpdateAllLayersColor();
+    else
+        view()->UpdateNetHighlightColors( wasEnabled, before );
+
     m_frame->SetMsgPanel( board );
     m_frame->SendCrossProbeNetName( "" );
     return 0;

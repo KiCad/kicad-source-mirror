@@ -139,6 +139,11 @@ public:
      */
     bool IsDimExempt( const VIEW_ITEM* aItem ) const override;
 
+    /**
+     * @return true if items on \a aLayer keep their color whatever nets are highlighted.
+     */
+    bool IgnoresNetHighlight( int aLayer ) const;
+
     bool GetShowPageLimits() const override;
 
     inline bool IsBackgroundDark() const override
@@ -316,7 +321,7 @@ protected:
     void draw( const PCB_BARCODE* aBarcode, int aLayer );
     void draw( const PCB_DIMENSION_BASE* aDimension, int aLayer );
     void draw( const PCB_POINT* aPoint, int aLayer );
-    void draw( const PCB_TARGET* aTarget );
+    void draw( const PCB_TARGET* aTarget, int aLayer );
     void draw( const PCB_MARKER* aMarker, int aLayer );
     void draw( const PCB_BOARD_OUTLINE* aBoardOutline, int aLayer );
     void draw( const PCB_GRID_ITEM* aGridItem, int aLayer );

@@ -1405,8 +1405,12 @@ void PCB_NET_INSPECTOR_PANEL::onClearHighlighting()
 {
     m_highlightingNets = true;
 
-    m_frame->GetCanvas()->GetView()->GetPainter()->GetSettings()->SetHighlight( false );
-    m_frame->GetCanvas()->GetView()->UpdateAllLayersColor();
+    RENDER_SETTINGS*    renderSettings = m_frame->GetCanvas()->GetView()->GetPainter()->GetSettings();
+    const bool          wasEnabled = renderSettings->IsHighlightEnabled();
+    const std::set<int> wasNetcodes = renderSettings->GetHighlightNetCodes();
+
+    renderSettings->SetHighlight( false );
+    m_frame->GetCanvas()->GetView()->UpdateNetHighlightColors( wasEnabled, wasNetcodes );
     m_frame->GetCanvas()->Refresh();
 
     m_highlightingNets = false;
@@ -1784,7 +1788,9 @@ void PCB_NET_INSPECTOR_PANEL::highlightSelectedNets()
 
     m_highlightingNets = true;
 
-    RENDER_SETTINGS* renderSettings = m_frame->GetCanvas()->GetView()->GetPainter()->GetSettings();
+    RENDER_SETTINGS*    renderSettings = m_frame->GetCanvas()->GetView()->GetPainter()->GetSettings();
+    const bool          wasEnabled = renderSettings->IsHighlightEnabled();
+    const std::set<int> wasNetcodes = renderSettings->GetHighlightNetCodes();
 
     if( m_netsList->HasSelection() )
     {
@@ -1813,7 +1819,7 @@ void PCB_NET_INSPECTOR_PANEL::highlightSelectedNets()
         renderSettings->SetHighlight( false );
     }
 
-    m_frame->GetCanvas()->GetView()->UpdateAllLayersColor();
+    m_frame->GetCanvas()->GetView()->UpdateNetHighlightColors( wasEnabled, wasNetcodes );
     m_frame->GetCanvas()->Refresh();
 
     m_highlightingNets = false;
