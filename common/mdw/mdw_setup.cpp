@@ -2014,8 +2014,17 @@ MDW_CONFLICT_SIDES_RESULT MDW_SETUP::ConflictSides( const MDW_LIBRARY_SOURCE_CON
 
     std::tie( sides.result, source ) = librarySource( aSource );
 
-    if( !source )
-        return sides;
+    return source ? ConflictSides( source, aLocalRoot, aConflicts, aFolder ) : sides;
+}
+
+
+MDW_CONFLICT_SIDES_RESULT MDW_SETUP::ConflictSides( const std::shared_ptr<MDW_SOURCE>&      aSource,
+                                                    const wxString&                         aLocalRoot,
+                                                    const std::vector<MDW_UPDATE_CONFLICT>& aConflicts,
+                                                    const wxString&                         aFolder )
+{
+    MDW_CONFLICT_SIDES_RESULT sides;
+    sides.result = MDW_RESULT::Ok();
 
     for( size_t ii = 0; ii < aConflicts.size(); ++ii )
     {
@@ -2036,7 +2045,7 @@ MDW_CONFLICT_SIDES_RESULT MDW_SETUP::ConflictSides( const MDW_LIBRARY_SOURCE_CON
             auto [downloaded, revision] = MdwSync<MDW_REVISION>(
                     [&]( MDW_DONE<MDW_REVISION> aDone )
                     {
-                        return source->Download( conflict.item, aRevision, file, std::move( aDone ) );
+                        return aSource->Download( conflict.item, aRevision, file, std::move( aDone ) );
                     } );
 
             // A side the backend cannot write, such as a derived symbol, is only left out of the merge
@@ -2062,10 +2071,15 @@ MDW_CONFLICT_SIDES_RESULT MDW_SETUP::ConflictSides( const MDW_LIBRARY_SOURCE_CON
             return sides;
         }
 
-        if( !wxFileExists( local ) )
+        // wxFileExists says no when the folder cannot be searched, so only a missing entry is a deletion
+        if( MDW_FileHolds( ToFsPath( local ), std::nullopt ) )
             continue;
 
-        std::optional<std::string> ours = readText( local );
+        std::error_code ec;
+
+        // Only a regular file is opened, since opening a FIFO would wait for a writer
+        std::optional<std::string> ours =
+                std::filesystem::is_regular_file( ToFsPath( local ), ec ) ? readText( local ) : std::nullopt;
 
         // Reporting an unreadable local copy as deleted would let the update overwrite it unsaved
         if( !ours )

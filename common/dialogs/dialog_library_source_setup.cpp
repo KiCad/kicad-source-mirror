@@ -38,6 +38,7 @@
 #include <mdw/client/mdw_overwritten_parts.h>
 #include <mdw/mdw_backend_supervisor.h>
 #include <mdw/mdw_session.h>
+#include <mdw_runtime/mdw_file_io.h>
 #include <pgm_base.h>
 #include <project.h>
 #include <project/project_file.h>
@@ -51,7 +52,6 @@
 #include <widgets/ui_common.h>
 
 #include <algorithm>
-#include <fstream>
 #include <map>
 #include <optional>
 #include <set>
@@ -772,12 +772,7 @@ namespace
 
 std::optional<std::string> readFile( const wxString& aFile )
 {
-    std::ifstream in( ToFsPath( aFile ), std::ios::binary );
-
-    if( !in.is_open() )
-        return std::nullopt;
-
-    return std::string( ( std::istreambuf_iterator<char>( in ) ), std::istreambuf_iterator<char>() );
+    return MDW_ReadFile( ToFsPath( aFile ) );
 }
 
 
@@ -1068,7 +1063,7 @@ MDW_LIBRARY_SYNC_RESULT syncWithMerge( wxWindow* aParent, KIWAY& aKiway, const M
         else if( std::all_of( answered.begin(), answered.end(),
                               []( const auto& aFile )
                               {
-                                  return readFile( aFile.first ) == aFile.second;
+                                  return MDW_FileHolds( ToFsPath( aFile.first ), aFile.second );
                               } ) )
         {
             // A failure that left the answered files alone replaced nothing, so their saved versions go too

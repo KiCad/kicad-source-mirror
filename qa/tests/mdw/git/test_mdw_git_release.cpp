@@ -36,6 +36,8 @@
 
 #include <json_common.h>
 
+#include <wx/scopeguard.h>
+
 #include <algorithm>
 #include <condition_variable>
 #include <filesystem>
@@ -46,6 +48,8 @@
 #include <set>
 #include <string>
 #include <thread>
+
+#include <sys/stat.h>
 
 namespace fs = std::filesystem;
 namespace mdw = kicad::mdw;
@@ -2093,6 +2097,45 @@ BOOST_FIXTURE_TEST_CASE( SavedBackPartMatchesAcrossLineEndings, MDW_GIT_LIBRARY_
 
     BOOST_CHECK( MDW_SETUP::SidesMatch( side ) );
 }
+
+
+#ifndef _WIN32
+// A copy folder that cannot be searched hides the member's file, which must not read as deleted here
+BOOST_FIXTURE_TEST_CASE( UnsearchableCopyIsNotADeletion, ONE_LIBRARIAN )
+{
+    const mdw::LibraryMember member = listMembers( *m_alice.backend ).at( L );
+    const fs::path           locked = m_temp.Path() / "locked";
+    const wxString           folder = m_temp.CreateChildDirStr( wxS( "sides" ) );
+    MDW_UPDATE_CONFLICT      conflict;
+
+    conflict.item.item_id = wxString::FromUTF8( L );
+    conflict.theirs_revision_id = wxString::FromUTF8( member.version() );
+    conflict.relative_path = wxString::FromUTF8( LIBRARY );
+    conflict.name = wxString::FromUTF8( member.name() );
+
+    fs::create_directory( locked );
+    fs::copy_file( m_alice.Copy() / LIBRARY, locked / LIBRARY );
+    fs::permissions( locked, fs::perms::none );
+
+    // Restored however the call ends, or the fixture could not remove the folder
+    wxON_BLOCK_EXIT2( chmod, locked.c_str(), 0700 );
+
+    std::error_code                 ec;
+    const bool                      searchable = fs::exists( locked / LIBRARY, ec ) || !ec;
+    const MDW_CONFLICT_SIDES_RESULT sides =
+            MDW_SETUP::ConflictSides( m_alice.source, FromFsPath( locked ), { conflict }, folder );
+
+    // Root searches any folder, so nothing is hidden
+    if( searchable )
+    {
+        BOOST_TEST_MESSAGE( "Folder still searchable, skipped" );
+        return;
+    }
+
+    BOOST_CHECK( sides.result.error == MDW_ERROR_CODE::PERMISSION_DENIED );
+    BOOST_CHECK_EQUAL( sides.result.message, FromFsPath( locked / LIBRARY ) );
+}
+#endif
 
 
 // Cancelling an edited revision puts the release back over the saved edit, keeping the file's other parts as saved.

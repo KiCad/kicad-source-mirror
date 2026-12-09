@@ -675,6 +675,12 @@ public:
                                                     const std::vector<MDW_UPDATE_CONFLICT>& aConflicts,
                                                     const wxString&                         aFolder );
 
+    /// ConflictSides() through aSource, as a caller that holds it has it
+    static MDW_CONFLICT_SIDES_RESULT ConflictSides( const std::shared_ptr<MDW_SOURCE>&      aSource,
+                                                    const wxString&                         aLocalRoot,
+                                                    const std::vector<MDW_UPDATE_CONFLICT>& aConflicts,
+                                                    const wxString&                         aFolder );
+
     /// True when the ours and theirs files of aSide hold the same text of its member
     static bool SidesMatch( const MDW_CONFLICT_SIDES& aSide );
 
