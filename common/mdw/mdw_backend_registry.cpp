@@ -45,11 +45,11 @@
 
 #include <kicad/mdw/types.pb.h>
 #include <mdw_runtime/mdw_backend_server.h>
+#include <mdw_runtime/mdw_file_io.h>
 
 #include <algorithm>
 #include <cmath>
 #include <filesystem>
-#include <fstream>
 #include <limits>
 #include <optional>
 
@@ -255,12 +255,12 @@ bool readManifest( const wxString& aFile, MDW_BACKEND_MANIFEST& aManifest, wxStr
     // The backend starts in the manifest's folder, so a relative one would be read twice
     file.MakeAbsolute();
 
-    std::ifstream stream( file.GetFullPath().fn_str() );
+    std::optional<std::string> text = MDW_ReadFile( ToFsPath( file.GetFullPath() ) );
 
-    // A stream that did not open fails to parse
+    // A file that cannot be read fails to parse
     try
     {
-        if( !parseManifest( nlohmann::json::parse( stream ), file.GetPath(), aManifest, aReason ) )
+        if( !parseManifest( nlohmann::json::parse( text.value_or( "" ) ), file.GetPath(), aManifest, aReason ) )
             return false;
     }
     catch( const nlohmann::json::exception& e )

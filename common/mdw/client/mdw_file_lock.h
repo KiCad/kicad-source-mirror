@@ -62,4 +62,8 @@ KICOMMON_API nlohmann::json MdwUnknownKeys( const nlohmann::json& aObject, std::
  */
 KICOMMON_API bool MdwReadJsonRows( const wxString& aFile, const char* aKey, std::vector<nlohmann::json>& aRows );
 
+/// Read aFile's top-level JSON object into aRoot, null when the file is missing. False when it exists, or cannot
+/// be shown missing, but cannot be read or holds no object
+KICOMMON_API bool MdwReadJsonObject( const wxString& aFile, nlohmann::json& aRoot );
+
 #endif // MDW_FILE_LOCK_H

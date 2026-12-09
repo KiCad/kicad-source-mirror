@@ -46,6 +46,7 @@
 #include <string_utils.h>
 #include <wildcards_and_files_ext.h>
 #include <mdw/mdw_claim_text.h>
+#include <mdw_runtime/mdw_file_io.h>
 #include <widgets/mdw_editing.h>
 
 #include <wx/choicdlg.h>
@@ -55,8 +56,7 @@
 #include <wx/textdlg.h>
 
 #include <algorithm>
-#include <fstream>
-#include <iterator>
+#include <optional>
 
 
 namespace
@@ -432,11 +432,10 @@ MDW_OP MdwRestorePart( const MDW_PART_TARGET& aTarget, const wxString& aRevision
                     return;
                 }
 
-                std::ifstream in( ToFsPath( released ), std::ios::binary );
-                std::string   text( ( std::istreambuf_iterator<char>( in ) ), std::istreambuf_iterator<char>() );
+                std::optional<std::string> text = MDW_ReadFile( ToFsPath( released ) );
 
                 // The source sends a file holding only this part, which takes the edited one's place
-                if( !in.is_open() || !MDW_SETUP::WriteMember( member.relative_path, member, text, upgrade ) )
+                if( !text || !MDW_SETUP::WriteMember( member.relative_path, member, *text, upgrade ) )
                 {
                     done( MDW_RESULT::Fail( MDW_ERROR_CODE::INTERNAL, member.relative_path ), MDW_NONE() );
                     return;

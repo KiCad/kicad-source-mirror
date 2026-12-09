@@ -26,6 +26,7 @@
 
 #include <gestfich.h>
 #include <kiplatform/io.h>
+#include <mdw_runtime/mdw_file_io.h>
 #include <nlohmann/json.hpp>
 #include <project.h>
 #include <project/project_file.h>
@@ -34,8 +35,7 @@
 
 #include <wx/filename.h>
 
-#include <fstream>
-#include <sstream>
+#include <filesystem>
 
 
 namespace
@@ -60,12 +60,8 @@ bool writeWorkspaceSection( PROJECT& aProject )
     file.Store();
 
     std::optional<nlohmann::json> workspace = file.GetJson( "workspace" );
-    nlohmann::json                root;
-
-    {
-        std::ifstream in( ToFsPath( aProject.GetProjectFullName() ), std::ios::binary );
-        root = nlohmann::json::parse( in, nullptr, false, true );
-    }
+    nlohmann::json                root = nlohmann::json::parse(
+            MDW_ReadFile( ToFsPath( aProject.GetProjectFullName() ) ).value_or( "" ), nullptr, false, true );
 
     if( root.is_discarded() || !root.is_object() )
         return false;
@@ -112,7 +108,12 @@ bool writeWorkspaceSection( PROJECT& aProject )
 /// Keep the binding in a project file the backend just wrote, then take its settings into memory
 bool recordInReplacedProjectFile( SETTINGS_MANAGER& aManager, PROJECT& aProject )
 {
-    bool written = writeWorkspaceSection( aProject );
+    bool                        written = writeWorkspaceSection( aProject );
+    const std::filesystem::path file = ToFsPath( aProject.GetProjectFullName() );
+
+    // Reloading a file that is there but cannot be read would leave defaults in memory
+    if( !written && !MDW_FileHolds( file, std::nullopt ) && !MDW_ReadFile( file ) )
+        return false;
 
     // Reloaded even after a failed write, so memory never stays behind the file on disk
     bool reloaded = aManager.ProjectFileReplaced( aProject );
@@ -166,13 +167,7 @@ MDW_SAVE_GUARD::SAVE_ACTION MDW_SAVE_GUARD::SaveAction( bool aCachedForeignLock,
 
 std::string MDW_SAVE_GUARD::ProjectFileSnapshot( const PROJECT& aProject )
 {
-    std::ifstream      in( ToFsPath( aProject.GetProjectFullName() ), std::ios::binary );
-    std::ostringstream bytes;
-
-    if( in )
-        bytes << in.rdbuf();
-
-    return bytes.str();
+    return MDW_ReadFile( ToFsPath( aProject.GetProjectFullName() ) ).value_or( "" );
 }
 
 

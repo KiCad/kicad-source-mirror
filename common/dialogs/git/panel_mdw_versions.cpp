@@ -30,12 +30,13 @@
 #include <mdw/client/mdw_paged_read.h>
 #include <mdw/client/mdw_revision_copy.h>
 #include <mdw/client/mdw_source.h>
+#include <mdw_runtime/mdw_file_io.h>
 #include <reporter.h>
 #include <wildcards_and_files_ext.h>
 
 #include <algorithm>
 #include <fstream>
-#include <sstream>
+#include <optional>
 
 #include <wx/button.h>
 #include <wx/filefn.h>
@@ -604,12 +605,12 @@ bool PANEL_MDW_VERSIONS::saveWorkingCopy( const wxString& aPath ) const
     if( m_memberName.IsEmpty() || compareDocument().kind != KICAD_DIFF::DOC_KIND::SYM_LIB )
         return wxCopyFile( m_workingCopy, aPath );
 
-    std::ifstream     in( m_workingCopy.fn_str(), std::ios::binary );
-    std::stringstream text;
+    std::optional<std::string> text = MDW_ReadFile( ToFsPath( m_workingCopy ) );
 
-    text << in.rdbuf();
+    if( !text )
+        return false;
 
-    const std::string member = MdwSymbolMemberText( text.str(), m_memberName );
+    const std::string member = MdwSymbolMemberText( *text, m_memberName );
 
     if( member.empty() )
         return false;
@@ -617,6 +618,7 @@ bool PANEL_MDW_VERSIONS::saveWorkingCopy( const wxString& aPath ) const
     std::ofstream out( aPath.fn_str(), std::ios::binary );
 
     out << member;
+    out.close();
     return out.good();
 }
 

@@ -327,7 +327,14 @@ MDW_LIBRARY_SYNC_RESULT syncLibraryCopy( MDW_LIBRARY_SOURCES& aSources, const st
     }
 
     // A set-up rolled back while this one waited may have removed the source, and its copy must not come back
-    std::optional<MDW_LIBRARY_SOURCE_CONFIG> current = aSources.Find( aConfig.id );
+    MDW_RESULT                               read = MDW_RESULT::Ok();
+    std::optional<MDW_LIBRARY_SOURCE_CONFIG> current = aSources.Find( aConfig.id, &read );
+
+    if( !read.IsOk() )
+    {
+        sync.result = read;
+        return sync;
+    }
 
     if( !current || current->backend_id != aConfig.backend_id || current->locator != aConfig.locator
         || current->name != aConfig.name || current->prefix != aConfig.prefix )
@@ -338,10 +345,18 @@ MDW_LIBRARY_SYNC_RESULT syncLibraryCopy( MDW_LIBRARY_SOURCES& aSources, const st
         return sync;
     }
 
-    std::optional<MDW_LIBRARY_COPY> existing = aSources.Copy( MDW_LIBRARY_SOURCES::Marker( aConfig, aPin ) );
-    MDW_LIBRARY                     library = aSource->Libraries();
-    MDW_LIBRARY_LIST                list;
-    std::set<wxString>              changedIds;
+    std::optional<MDW_LIBRARY_COPY> existing = aSources.Copy( MDW_LIBRARY_SOURCES::Marker( aConfig, aPin ), &read );
+
+    // An index that cannot be read would be written over, and its folder taken for one no index vouches for
+    if( !read.IsOk() )
+    {
+        sync.result = read;
+        return sync;
+    }
+
+    MDW_LIBRARY        library = aSource->Libraries();
+    MDW_LIBRARY_LIST   list;
+    std::set<wxString> changedIds;
 
     if( existing )
     {
@@ -891,9 +906,17 @@ MDW_LIBRARY_CHECKIN_RESULT commitLocked( MDW_LIBRARY_SOURCES& aSources, const st
     MDW_LIBRARY_CHECKIN_RESULT checkIn;
     checkIn.copy = aCopy;
 
-    // A sync since aCopy was read may have rewritten the copy, and its changes would no longer apply
-    std::optional<MDW_LIBRARY_COPY> current = aSources.Copy( markerOf( aCopy ) );
+    MDW_RESULT                      read = MDW_RESULT::Ok();
+    std::optional<MDW_LIBRARY_COPY> current = aSources.Copy( markerOf( aCopy ), &read );
 
+    // The copy read may be another source's while the sources cannot all be read
+    if( !read.IsOk() )
+    {
+        checkIn.result = read;
+        return checkIn;
+    }
+
+    // A sync since aCopy was read may have rewritten the copy, and its changes would no longer apply
     if( !current || current->snapshot.token != aCopy.snapshot.token )
     {
         checkIn.result = MDW_RESULT::Fail( MDW_ERROR_CODE::VERSION_CONFLICT,
@@ -1922,12 +1945,16 @@ MDW_RESULT MDW_SETUP::DiscardLibrarySource( const MDW_LIBRARY_SOURCE_CONFIG&    
                                      wxString::Format( _( "Could not lock '%s'." ), lockPath ) );
         }
 
+        MDW_RESULT                      read = MDW_RESULT::Ok();
+        std::optional<MDW_LIBRARY_COPY> current = sources.Copy( marker, &read );
+
+        // A copy whose index cannot be read may be another process's, so nothing is removed
+        if( !read.IsOk() )
+            return read;
+
         // Another process may have taken the copy up between the set-up's sync and now, even at the same snapshot
-        if( std::optional<MDW_LIBRARY_COPY> current = sources.Copy( marker );
-            current && current->generation != created.indexed )
-        {
+        if( current && current->generation != created.indexed )
             continue;
-        }
 
         drop.push_back( ii );
     }
@@ -1963,9 +1990,14 @@ MDW_RESULT MDW_SETUP::DiscardLibrarySource( const MDW_LIBRARY_SOURCE_CONFIG&    
             return MDW_RESULT::Fail( MDW_ERROR_CODE::INTERNAL, why );
     }
 
+    MDW_RESULT read = MDW_RESULT::Ok();
+
     // A copy left in place still needs its source
-    if( taken || sources.HasCopy( aSource ) )
+    if( taken || sources.HasCopy( aSource, &read ) )
         return MDW_RESULT::Ok();
+
+    if( !read.IsOk() )
+        return read;
 
     return sources.Remove( aSource.id );
 }
@@ -2706,9 +2738,10 @@ void MDW_SETUP::AdvanceLibraryCopy( const wxString& aMarker, const wxString& aBa
     if( !lockCopy( indexed->local_root, guard ) )
         return;
 
-    std::optional<MDW_LIBRARY_COPY> copy = sources.Copy( aMarker );
+    MDW_RESULT                      read = MDW_RESULT::Ok();
+    std::optional<MDW_LIBRARY_COPY> copy = sources.Copy( aMarker, &read );
 
-    if( !copy )
+    if( !copy || !read.IsOk() )
         return;
 
     const wxString& at = copy->snapshot.token;
@@ -2767,21 +2800,41 @@ MDW_LIBRARY_CHANGES_RESULT MDW_SETUP::LibraryChangesFor( const std::shared_ptr<M
 bool MDW_SETUP::SyncLibraryRows( LIBRARY_TABLE& aTable, MDW_LIBRARY_TYPE aType,
                                  const std::vector<MDW_LIBRARY_SOURCE_CONFIG>& aSources,
                                  std::vector<wxString>& aConflicts, const std::set<wxString>& aTaken,
-                                 const MDW_LIBRARY_SOURCES& aStore )
+                                 const MDW_LIBRARY_SOURCES& aStore, MDW_RESULT* aRead )
 {
     const MDW_LIBRARY_SOURCES&                           sources = aStore;
     std::vector<std::shared_ptr<const MDW_LIBRARY_COPY>> copies;
     std::set<wxString>                                   markers;
     std::set<wxString>                                   ids;
+    std::set<wxString>                                   configured;
+    MDW_RESULT                                           sourcesRead = MDW_RESULT::Ok();
+
+    for( const MDW_LIBRARY_SOURCE_CONFIG& source : sources.Sources( &sourcesRead ) )
+        configured.insert( source.id );
+
+    if( aRead )
+        *aRead = sourcesRead;
 
     for( const MDW_LIBRARY_SOURCE_CONFIG& source : aSources )
     {
-        const wxString marker = MDW_LIBRARY_SOURCES::Marker( source );
+        const wxString                          marker = MDW_LIBRARY_SOURCES::Marker( source );
+        MDW_RESULT                              read = MDW_RESULT::Ok();
+        std::shared_ptr<const MDW_LIBRARY_COPY> copy = sources.SharedCopy( marker, &read );
 
-        markers.insert( marker );
         ids.insert( source.id );
 
-        if( std::shared_ptr<const MDW_LIBRARY_COPY> copy = sources.SharedCopy( marker ) )
+        // A copy whose index cannot be read keeps the rows it has
+        if( !read.IsOk() )
+        {
+            if( aRead )
+                *aRead = read;
+
+            continue;
+        }
+
+        markers.insert( marker );
+
+        if( copy )
             copies.push_back( std::move( copy ) );
     }
 
@@ -2790,8 +2843,10 @@ bool MDW_SETUP::SyncLibraryRows( LIBRARY_TABLE& aTable, MDW_LIBRARY_TYPE aType,
             aTable, aType, copies, aConflicts, aTaken,
             [&]( const wxString& aMarker )
             {
+                // A source missing only because its file cannot be read is still set up, and so is one asked for
                 return markers.contains( aMarker )
-                       || ( !MDW_LIBRARY_SOURCES::IsPinned( aMarker ) && !sources.Find( aMarker ) );
+                       || ( sourcesRead.IsOk() && !MDW_LIBRARY_SOURCES::IsPinned( aMarker )
+                            && !configured.contains( aMarker ) && !ids.contains( aMarker ) );
             },
             ids, sources );
 }
@@ -2800,25 +2855,37 @@ bool MDW_SETUP::SyncLibraryRows( LIBRARY_TABLE& aTable, MDW_LIBRARY_TYPE aType,
 bool MDW_SETUP::SyncPinnedRows( LIBRARY_TABLE& aTable, MDW_LIBRARY_TYPE aType,
                                 const std::vector<MDW_LIBRARY_REQUIREMENT>& aNeeds,
                                 const std::set<wxString>& aReportSources, std::vector<wxString>& aConflicts,
-                                const std::set<wxString>& aTaken, const MDW_LIBRARY_SOURCES& aStore )
+                                const std::set<wxString>& aTaken, const MDW_LIBRARY_SOURCES& aStore, MDW_RESULT* aRead )
 {
     const MDW_LIBRARY_SOURCES&                           sources = aStore;
     std::vector<std::shared_ptr<const MDW_LIBRARY_COPY>> copies;
+    MDW_RESULT                                           read = MDW_RESULT::Ok();
+    std::vector<MDW_REQUIREMENT_STATE>                   states = sources.Match( aNeeds, &read );
 
-    for( const MDW_REQUIREMENT_STATE& state : sources.Match( aNeeds ) )
+    for( const MDW_REQUIREMENT_STATE& state : states )
     {
+        if( !read.IsOk() )
+            break;
+
         if( state.status != MDW_REQUIREMENT_STATUS::SATISFIED || state.requirement.pin.token.IsEmpty() )
             continue;
 
-        std::optional<MDW_LIBRARY_SOURCE_CONFIG> source = sources.Find( state.source_id );
+        std::optional<MDW_LIBRARY_SOURCE_CONFIG> source = sources.Find( state.source_id, &read );
         std::shared_ptr<const MDW_LIBRARY_COPY>  copy;
 
-        if( source )
-            copy = sources.SharedCopy( MDW_LIBRARY_SOURCES::Marker( *source, state.requirement.pin ) );
+        if( source && read.IsOk() )
+            copy = sources.SharedCopy( MDW_LIBRARY_SOURCES::Marker( *source, state.requirement.pin ), &read );
 
         if( copy )
             copies.push_back( std::move( copy ) );
     }
+
+    if( aRead )
+        *aRead = read;
+
+    // Every pinned row is this sync's, and which pins an unread file's sources satisfy is unknown
+    if( !read.IsOk() )
+        return false;
 
     // Only pinned copies register project rows, so no other marked row is this sync's to remove
     return syncRows( aTable, aType, copies, aConflicts, aTaken, &MDW_LIBRARY_SOURCES::IsPinned, aReportSources,

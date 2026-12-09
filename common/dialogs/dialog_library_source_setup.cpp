@@ -219,7 +219,15 @@ bool DIALOG_LIBRARY_SOURCE_SETUP::servesProject( const MDW_LIBRARY_SOURCE_CONFIG
 bool DIALOG_LIBRARY_SOURCE_SETUP::resolveSource( MDW_LIBRARY_SOURCE_CONFIG& aSource )
 {
     // One read, so the source matched is the one used even when the store changes meanwhile
-    const std::vector<MDW_LIBRARY_SOURCE_CONFIG> known = MDW_LIBRARY_SOURCES::Get().Sources();
+    MDW_RESULT                                   read = MDW_RESULT::Ok();
+    const std::vector<MDW_LIBRARY_SOURCE_CONFIG> known = MDW_LIBRARY_SOURCES::Get().Sources( &read );
+
+    // A source the unread file holds may be the one meant, or shadow the one found
+    if( !read.IsOk() )
+    {
+        SetWrappedStatus( this, m_statusText, MdwErrorText( read ) );
+        return false;
+    }
 
     // Another project already set this source up, and its copy serves this one too when the nicknames match
     for( const MDW_LIBRARY_SOURCE_CONFIG& existing : known )
@@ -596,8 +604,14 @@ MDW_ROWS_REGISTERED RegisterLibrarySourceRows( wxWindow* aParent, KIWAY& aKiway,
         changed |= SyncLibraryTable( tableType, LIBRARY_TABLE_SCOPE::GLOBAL, failed,
                                      [&]( LIBRARY_TABLE& aTable, const std::set<wxString>& aNested )
                                      {
-                                         bool synced = MDW_SETUP::SyncLibraryRows( aTable, libraryType, aSources,
-                                                                                   registered.conflicts, aNested );
+                                         MDW_RESULT read = MDW_RESULT::Ok();
+                                         bool       synced = MDW_SETUP::SyncLibraryRows(
+                                                 aTable, libraryType, aSources, registered.conflicts, aNested,
+                                                 MDW_LIBRARY_SOURCES::Get(), &read );
+
+                                         if( !read.IsOk() )
+                                             registered.read = read;
+
                                          countRows( aTable );
                                          return synced;
                                      } );
@@ -609,8 +623,14 @@ MDW_ROWS_REGISTERED RegisterLibrarySourceRows( wxWindow* aParent, KIWAY& aKiway,
                 SyncLibraryTable( tableType, LIBRARY_TABLE_SCOPE::PROJECT, projectFailed,
                                   [&]( LIBRARY_TABLE& aTable, const std::set<wxString>& aNested )
                                   {
-                                      bool synced = MDW_SETUP::SyncPinnedRows( aTable, libraryType, needs, ids,
-                                                                               registered.projectConflicts, aNested );
+                                      MDW_RESULT read = MDW_RESULT::Ok();
+                                      bool       synced = MDW_SETUP::SyncPinnedRows(
+                                              aTable, libraryType, needs, ids, registered.projectConflicts, aNested,
+                                              MDW_LIBRARY_SOURCES::Get(), &read );
+
+                                      if( !read.IsOk() )
+                                          registered.read = read;
+
                                       countRows( aTable );
                                       return synced;
                                   } );
@@ -1228,6 +1248,18 @@ MDW_RESULT updateLibrarySources( wxWindow* aParent, KIWAY& aKiway, PROJECT* aPro
                                  const std::vector<MDW_LIBRARY_SOURCE_CONFIG>& aSources,
                                  const std::vector<MDW_CONFLICT_RESOLUTION>&   aAnswered )
 {
+    MDW_RESULT read = MDW_RESULT::Ok();
+
+    // A source the unread file holds may be one asked for, and would be left out without a word
+    if( MDW_LIBRARY_SOURCES::TeamLibrariesEnabled() )
+        MDW_LIBRARY_SOURCES::Get().Sources( &read );
+
+    if( !read.IsOk() )
+    {
+        DisplayErrorMessage( aParent, MdwErrorText( read ) );
+        return read;
+    }
+
     if( aSources.empty() )
         return MDW_RESULT::Ok();
 
@@ -1287,7 +1319,16 @@ MDW_RESULT updateLibrarySources( wxWindow* aParent, KIWAY& aKiway, PROJECT* aPro
     }
 
     // A failed update may already have rewritten the index, so every source tried has its rows reconciled
-    reportConflicts( aParent, RegisterLibrarySourceRows( aParent, aKiway, aProject, aSources, filesChanged ), told );
+    MDW_ROWS_REGISTERED registered = RegisterLibrarySourceRows( aParent, aKiway, aProject, aSources, filesChanged );
+
+    reportConflicts( aParent, registered, told );
+
+    // Rows left as they were for a file that cannot be read are not up to date
+    if( !registered.read.IsOk() && updated.IsOk() )
+    {
+        DisplayErrorMessage( aParent, MdwErrorText( registered.read ) );
+        updated = registered.read;
+    }
 
     if( partsChanged )
         offerPlacedPartReview( aParent, aKiway );
@@ -1423,6 +1464,10 @@ std::optional<SET_UP_FAILURE> fetchSource( wxWindow* aParent, KIWAY& aKiway, PRO
     aReport.registered = RegisterLibrarySourceRows( aParent, aKiway, aProject, { aSource }, filesChanged );
 
     const MDW_ROWS_REGISTERED& registered = aReport.registered;
+
+    // Its rows wait for the unread file, and the source and copy stay for them
+    if( !registered.read.IsOk() )
+        return SET_UP_FAILURE{ MdwErrorText( registered.read ), false };
 
     // Every library name was taken, so the source would add nothing but its copy and a backend
     if( aAdded && registered.rows == 0 && !( registered.conflicts.empty() && registered.projectConflicts.empty() ) )
@@ -1654,7 +1699,8 @@ MDW_OVERWRITE_ANSWER SettleOverwrittenPart( wxWindow* aParent, KIWAY& aKiway, PR
     SCOPED_SET_RESET running( MDW_LIBRARY_SOURCES::Get().LibrarySyncRunning(), true );
 
     MDW_LIBRARY_SOURCES&                     sources = MDW_LIBRARY_SOURCES::Get();
-    std::shared_ptr<const MDW_LIBRARY_COPY>  copy = sources.SharedCopy( aTarget.marker );
+    MDW_RESULT                               read = MDW_RESULT::Ok();
+    std::shared_ptr<const MDW_LIBRARY_COPY>  copy = sources.SharedCopy( aTarget.marker, &read );
     std::optional<MDW_LIBRARY_SOURCE_CONFIG> source = copy ? sources.Find( copy->source_id ) : std::nullopt;
     wxFileName                               file( aTarget.localPath );
     SCOPED_TEMP_PATH                         folder;
@@ -1668,6 +1714,10 @@ MDW_OVERWRITE_ANSWER SettleOverwrittenPart( wxWindow* aParent, KIWAY& aKiway, PR
                              aWhy );
         return MDW_OVERWRITE_ANSWER::CANCELLED;
     };
+
+    // The copy and source found may be another's while a source file cannot be read
+    if( !read.IsOk() )
+        return fail( MdwErrorText( read ) );
 
     if( !source || !file.MakeRelativeTo( copy->local_root ) || !folder.MakeDirectory( wxS( "kicad_libmerge_" ), 0700 ) )
         return fail( wxEmptyString );

@@ -31,6 +31,7 @@
 #include <libraries/library_manager.h>
 #include <libraries/library_table.h>
 #include <mdw/client/mdw_file_lock.h>
+#include <mdw_runtime/mdw_file_io.h>
 #include <mdw_runtime/mdw_strings.h>
 #include <paths.h>
 #include <pgm_base.h>
@@ -42,9 +43,8 @@
 #include <picosha2.h>
 
 #include <algorithm>
-#include <fstream>
 
-#include <wx/dir.h>
+#include <wx/filefn.h>
 #include <wx/filename.h>
 #include <wx/ffile.h>
 #include <wx/intl.h>
@@ -56,6 +56,13 @@ namespace
 
 const char* const USER_FILE = "team_library_sources.json";
 const char* const SITE_FILE = "team-library-sources.json";
+
+
+MDW_RESULT unreadable( const wxString& aFile )
+{
+    return MDW_RESULT::Fail( MDW_ERROR_CODE::INTERNAL,
+                             wxString::Format( _( "'%s' cannot be read. Fix or remove it first." ), aFile ) );
+}
 
 
 /// aKey, or aLegacyKey that earlier builds wrote it as
@@ -83,17 +90,15 @@ bool readSources( const wxString& aFile, bool aSite, std::vector<MDW_LIBRARY_SOU
     aKept.clear();
     aKeys = nlohmann::json();
 
-    if( !wxFileName::FileExists( aFile ) )
-        return true;
+    nlohmann::json json;
 
-    std::ifstream in( aFile.fn_str(), std::ios::binary );
-
-    if( !in.is_open() )
+    if( !MdwReadJsonObject( aFile, json ) )
         return false;
 
-    nlohmann::json json = nlohmann::json::parse( in, nullptr, false );
+    if( json.is_null() )
+        return true;
 
-    if( !json.is_object() || !json.contains( "sources" ) || !json["sources"].is_array() )
+    if( !json.contains( "sources" ) || !json["sources"].is_array() )
         return false;
 
     aKeys = MdwUnknownKeys( json, { "version", "sources" } );
@@ -371,8 +376,22 @@ void MDW_LIBRARY_SOURCES::refresh() const
     std::vector<nlohmann::json>            unread;
     nlohmann::json                         unreadKeys;
 
-    readSources( m_siteFile, true, candidates, unread, unreadKeys );
-    readSources( m_userFile, false, userSources, unread, unreadKeys );
+    m_unreadSources.Clear();
+
+    // A file that could not be read is read again next time, as fixing its permissions leaves its stamp
+    if( !readSources( m_siteFile, true, candidates, unread, unreadKeys ) )
+        m_siteStamp.reset();
+
+    // An entry this cannot read may be the source a lookup asks for
+    if( !m_siteStamp || !unread.empty() )
+        m_unreadSources = m_siteFile;
+
+    if( !readSources( m_userFile, false, userSources, unread, unreadKeys ) )
+        m_userStamp.reset();
+
+    if( !m_userStamp || !unread.empty() )
+        m_unreadSources = m_userFile;
+
     candidates.insert( candidates.end(), userSources.begin(), userSources.end() );
 
     // Site entries come first, so a site source wins every clash with a user source
@@ -398,18 +417,21 @@ void MDW_LIBRARY_SOURCES::refresh() const
 }
 
 
-std::vector<MDW_LIBRARY_SOURCE_CONFIG> MDW_LIBRARY_SOURCES::Sources() const
+std::vector<MDW_LIBRARY_SOURCE_CONFIG> MDW_LIBRARY_SOURCES::Sources( MDW_RESULT* aRead ) const
 {
     std::lock_guard<std::mutex> lock( m_mutex );
     refresh();
+
+    if( aRead )
+        *aRead = m_unreadSources.IsEmpty() ? MDW_RESULT::Ok() : unreadable( m_unreadSources );
 
     return m_sources;
 }
 
 
-std::optional<MDW_LIBRARY_SOURCE_CONFIG> MDW_LIBRARY_SOURCES::Find( const wxString& aId ) const
+std::optional<MDW_LIBRARY_SOURCE_CONFIG> MDW_LIBRARY_SOURCES::Find( const wxString& aId, MDW_RESULT* aRead ) const
 {
-    for( const MDW_LIBRARY_SOURCE_CONFIG& source : Sources() )
+    for( const MDW_LIBRARY_SOURCE_CONFIG& source : Sources( aRead ) )
     {
         if( source.id == aId )
             return source;
@@ -453,9 +475,7 @@ MDW_RESULT MDW_LIBRARY_SOURCES::editUserFile(
 
                 if( !readSources( userFile, false, user, kept, keys ) )
                 {
-                    result = MDW_RESULT::Fail( MDW_ERROR_CODE::INTERNAL,
-                                               wxString::Format( _( "'%s' cannot be read. Fix or remove it first." ),
-                                                                 userFile ) );
+                    result = unreadable( userFile );
                     return;
                 }
 
@@ -499,6 +519,10 @@ MDW_RESULT MDW_LIBRARY_SOURCES::Add( MDW_LIBRARY_SOURCE_CONFIG& aSource )
     return editUserFile(
             [&]( std::vector<MDW_LIBRARY_SOURCE_CONFIG>& aUser )
             {
+                // A source the unread file holds may already claim this id, name or location
+                if( !m_unreadSources.IsEmpty() )
+                    return unreadable( m_unreadSources );
+
                 for( const std::vector<MDW_LIBRARY_SOURCE_CONFIG>* list : { &m_sources, &aUser } )
                 {
                     const MDW_LIBRARY_SOURCE_CONFIG* other = clash( *list, aSource );
@@ -527,6 +551,10 @@ MDW_RESULT MDW_LIBRARY_SOURCES::Remove( const wxString& aId )
     return editUserFile(
             [&]( std::vector<MDW_LIBRARY_SOURCE_CONFIG>& aUser )
             {
+                // Whether the source is still needed, or set up by the site, cannot be told
+                if( !m_unreadSources.IsEmpty() )
+                    return unreadable( m_unreadSources );
+
                 if( std::erase_if( aUser,
                                    [&]( const MDW_LIBRARY_SOURCE_CONFIG& aSource )
                                    {
@@ -589,9 +617,9 @@ wxString MDW_LIBRARY_SOURCES::SessionKey( const MDW_LIBRARY_SOURCE_CONFIG& aSour
 
 
 std::vector<MDW_REQUIREMENT_STATE>
-MDW_LIBRARY_SOURCES::Match( const std::vector<MDW_LIBRARY_REQUIREMENT>& aRequirements ) const
+MDW_LIBRARY_SOURCES::Match( const std::vector<MDW_LIBRARY_REQUIREMENT>& aRequirements, MDW_RESULT* aRead ) const
 {
-    std::vector<MDW_LIBRARY_SOURCE_CONFIG> sources = Sources();
+    std::vector<MDW_LIBRARY_SOURCE_CONFIG> sources = Sources( aRead );
     std::vector<MDW_REQUIREMENT_STATE>     states;
 
     for( const MDW_LIBRARY_REQUIREMENT& requirement : aRequirements )
@@ -1018,6 +1046,10 @@ MDW_RESULT MDW_LIBRARY_SOURCES::WriteCopy( const MDW_LIBRARY_COPY& aCopy, wxStri
     std::lock_guard<std::mutex> lock( m_mutex );
     refresh();
 
+    // The owner found may be shadowed by one in the file that could not be read
+    if( !m_unreadSources.IsEmpty() )
+        return unreadable( m_unreadSources );
+
     wxFileName copyRoot( aCopy.local_root );
     wxString   folder = copyRoot.GetFullName();
 
@@ -1098,9 +1130,9 @@ MDW_RESULT MDW_LIBRARY_SOURCES::WriteCopy( const MDW_LIBRARY_COPY& aCopy, wxStri
 }
 
 
-std::optional<MDW_LIBRARY_COPY> MDW_LIBRARY_SOURCES::Copy( const wxString& aMarker ) const
+std::optional<MDW_LIBRARY_COPY> MDW_LIBRARY_SOURCES::Copy( const wxString& aMarker, MDW_RESULT* aRead ) const
 {
-    std::shared_ptr<const INDEXED_COPY> indexed = cachedCopy( aMarker );
+    std::shared_ptr<const INDEXED_COPY> indexed = cachedCopy( aMarker, aRead );
 
     if( !indexed )
         return std::nullopt;
@@ -1114,6 +1146,10 @@ MDW_RESULT MDW_LIBRARY_SOURCES::DropCopy( const wxString& aMarker )
     std::lock_guard<std::mutex> lock( m_mutex );
 
     std::optional<std::pair<MDW_LIBRARY_SOURCE_CONFIG, wxString>> resolved = resolveMarker( aMarker );
+
+    // An unread file may hold a source that shadows the one found, and the index found would be another's
+    if( !m_unreadSources.IsEmpty() )
+        return unreadable( m_unreadSources );
 
     if( !resolved )
         return MDW_RESULT::Fail( MDW_ERROR_CODE::ITEM_NOT_FOUND );
@@ -1131,24 +1167,36 @@ MDW_RESULT MDW_LIBRARY_SOURCES::DropCopy( const wxString& aMarker )
 }
 
 
-bool MDW_LIBRARY_SOURCES::HasCopy( const MDW_LIBRARY_SOURCE_CONFIG& aSource ) const
+bool MDW_LIBRARY_SOURCES::HasCopy( const MDW_LIBRARY_SOURCE_CONFIG& aSource, MDW_RESULT* aRead ) const
 {
     // The folder named for the source may hold another location's copy, which this source does not need
-    if( cachedCopy( Marker( aSource ) ) )
+    if( cachedCopy( Marker( aSource ), aRead ) )
         return true;
 
     // A pinned copy's folder, and so its index, is named for the location and the snapshot
-    wxDir    dir( wxFileName::DirName( root() ).GetPath() + wxFILE_SEP_PATH + wxS( ".kicad" ) );
-    wxString name;
+    const wxString  indexes = wxFileName::DirName( root() ).GetPath() + wxFILE_SEP_PATH + wxS( ".kicad" );
+    const wxString  pattern = SourceKey( aSource.backend_id, aSource.locator ) + wxS( "@*.json" );
+    std::error_code ec;
 
-    return dir.IsOpened()
-           && dir.GetFirst( &name, SourceKey( aSource.backend_id, aSource.locator ) + wxS( "@*.json" ), wxDIR_FILES );
+    // Unlike wxDir, this tells a listing that failed from one that found nothing
+    for( std::filesystem::directory_iterator it( ToFsPath( indexes ), ec );
+         !ec && it != std::filesystem::directory_iterator(); it.increment( ec ) )
+    {
+        if( wxMatchWild( pattern, FromFsPath( it->path().filename() ) ) )
+            return true;
+    }
+
+    if( ec && aRead && !MDW_FileHolds( ToFsPath( indexes ), std::nullopt ) )
+        *aRead = unreadable( indexes );
+
+    return false;
 }
 
 
-std::shared_ptr<const MDW_LIBRARY_COPY> MDW_LIBRARY_SOURCES::SharedCopy( const wxString& aMarker ) const
+std::shared_ptr<const MDW_LIBRARY_COPY> MDW_LIBRARY_SOURCES::SharedCopy( const wxString& aMarker,
+                                                                         MDW_RESULT*     aRead ) const
 {
-    std::shared_ptr<const INDEXED_COPY> indexed = cachedCopy( aMarker );
+    std::shared_ptr<const INDEXED_COPY> indexed = cachedCopy( aMarker, aRead );
 
     if( !indexed )
         return nullptr;
@@ -1157,12 +1205,16 @@ std::shared_ptr<const MDW_LIBRARY_COPY> MDW_LIBRARY_SOURCES::SharedCopy( const w
 }
 
 
-std::shared_ptr<const MDW_LIBRARY_SOURCES::INDEXED_COPY>
-MDW_LIBRARY_SOURCES::cachedCopy( const wxString& aMarker ) const
+std::shared_ptr<const MDW_LIBRARY_SOURCES::INDEXED_COPY> MDW_LIBRARY_SOURCES::cachedCopy( const wxString& aMarker,
+                                                                                          MDW_RESULT*     aRead ) const
 {
     std::lock_guard<std::mutex> lock( m_mutex );
 
     std::optional<std::pair<MDW_LIBRARY_SOURCE_CONFIG, wxString>> resolved = resolveMarker( aMarker );
+
+    // An unread file may hold the source, or one that shadows the source found
+    if( aRead )
+        *aRead = m_unreadSources.IsEmpty() ? MDW_RESULT::Ok() : unreadable( m_unreadSources );
 
     if( !resolved )
         return nullptr;
@@ -1172,7 +1224,12 @@ MDW_LIBRARY_SOURCES::cachedCopy( const wxString& aMarker ) const
     STAMP    current = stamp( file );
 
     if( !current.exists )
+    {
+        if( aRead && !MDW_FileHolds( ToFsPath( file ), std::nullopt ) )
+            *aRead = unreadable( file );
+
         return nullptr;
+    }
 
     // Keyed by the index path, since the same folder under another root is another copy
     auto cached = m_copies.find( file );
@@ -1189,8 +1246,16 @@ MDW_LIBRARY_SOURCES::cachedCopy( const wxString& aMarker ) const
         }
     }
 
-    std::ifstream  in( file.fn_str(), std::ios::binary );
-    nlohmann::json json = nlohmann::json::parse( in, nullptr, false );
+    nlohmann::json json;
+
+    // Taken for no copy, an index cut short would have its rows removed and its folder written over
+    if( !MdwReadJsonObject( file, json ) )
+    {
+        if( aRead )
+            *aRead = unreadable( file );
+
+        return nullptr;
+    }
 
     // An index written for another source, or for this one before it moved, names members it no longer has
     if( !json.is_object() || currentOrLegacy( json, "backend_id", "backend" ) != source.backend_id

@@ -184,6 +184,7 @@ struct MDW_ROWS_REGISTERED
     int                   rows = 0;         ///< The sources' rows in the global and project tables
     std::vector<wxString> conflicts;        ///< Their nicknames another global row holds
     std::vector<wxString> projectConflicts; ///< Their pinned nicknames another project row holds
+    MDW_RESULT            read = MDW_RESULT::Ok(); ///< Why rows were left as they were, when a file cannot be read
 };
 
 /**

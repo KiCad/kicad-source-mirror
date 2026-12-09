@@ -1825,7 +1825,8 @@ bool SYMBOL_EDIT_FRAME::saveLibrary( const wxString& aLibrary, SAVE_LIBRARY_AS a
             // A packed save onto the library's own file is just a save
             bool self = !newUnpackedLibrary && row->Nickname() == aLibrary;
 
-            if( self || !MdwTeamLibrary( MDW_LIBRARY_TYPE::SYMBOL, *row ) )
+            // By its marker, since its copy may be unreadable or its source offline
+            if( self || MDW_LIBRARY_SOURCES::MarkerOf( row->Options() ).IsEmpty() )
                 continue;
 
             wxString uri = LIBRARY_MANAGER::GetFullURI( row, true );

@@ -23,12 +23,11 @@
 
 #include <mdw/client/mdw_file_lock.h>
 
+#include <gestfich.h>
 #include <kiplatform/io.h>
+#include <mdw_runtime/mdw_file_io.h>
 
 #include <nlohmann/json.hpp>
-
-#include <wx/ffile.h>
-#include <wx/filename.h>
 
 #include <chrono>
 #include <thread>
@@ -76,22 +75,30 @@ nlohmann::json MdwUnknownKeys( const nlohmann::json& aObject, std::initializer_l
 }
 
 
+bool MdwReadJsonObject( const wxString& aFile, nlohmann::json& aRoot )
+{
+    std::optional<std::string> text = MDW_ReadFile( ToFsPath( aFile ) );
+
+    aRoot = nlohmann::json::parse( text.value_or( "" ), nullptr, false );
+
+    if( !aRoot.is_object() )
+        aRoot = nlohmann::json();
+
+    // A file that cannot be read may hold anything, so only one confirmed missing has no object
+    return text ? aRoot.is_object() : MDW_FileHolds( ToFsPath( aFile ), std::nullopt );
+}
+
+
 bool MdwReadJsonRows( const wxString& aFile, const char* aKey, std::vector<nlohmann::json>& aRows )
 {
-    wxFFile  file;
-    wxString content;
+    nlohmann::json root;
 
     aRows.clear();
 
-    if( !wxFileName::FileExists( aFile ) )
-        return true;
-
-    if( !file.Open( aFile, wxS( "rb" ) ) || !file.ReadAll( &content, wxConvUTF8 ) )
+    if( !MdwReadJsonObject( aFile, root ) )
         return false;
 
-    nlohmann::json root = nlohmann::json::parse( content.utf8_string(), nullptr, false );
-
-    if( root.is_object() && root.empty() )
+    if( root.empty() )
         return true;
 
     auto rows = root.find( aKey );

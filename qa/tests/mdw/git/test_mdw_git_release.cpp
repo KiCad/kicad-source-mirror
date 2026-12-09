@@ -2196,6 +2196,60 @@ BOOST_FIXTURE_TEST_CASE( RestoredPartIsItsReleaseAmongSavedEdits, ONE_LIBRARIAN 
 }
 
 
+// A release that downloads but cannot be read must not be written over the edited part
+BOOST_FIXTURE_TEST_CASE( UnreadableReleaseIsNotRestored, ONE_LIBRARIAN )
+{
+    const fs::path            file = m_alice.Copy() / LIBRARY;
+    mdw::ReleaseRevisionReply released;
+
+    edit( file, "Inductor", "Inductor, 10uH" );
+    MDW_RESULT result = release( *m_alice.backend, file, L, "", "v1:inductor-10u", released );
+    BOOST_REQUIRE_MESSAGE( result.IsOk(), result.message );
+
+    edit( file, "Inductor, 10uH", "Inductor, 22uH" );
+
+    const std::string before = ReadFile( file );
+    MDW_PART_TARGET   target;
+    target.source = m_alice.source;
+    target.item = MDW_ITEM_REF{ wxString::FromUTF8( L ), wxString(), m_alice.source->Info().locator };
+    target.localPath = FromFsPath( file );
+    target.listed = MDW_MEMBER_ENTRY();
+    target.listed->member.name = wxS( "L" );
+
+    // The download lands in a temporary folder, kept here so the test can find it
+    const wxString                  temp = m_temp.CreateChildDirStr( wxS( "tmp" ) );
+    KI_TEST::SCOPED_PROCESS_ENV_VAR tmpdir( wxS( "TMPDIR" ), temp );
+    KI_TEST::SCOPED_PROCESS_ENV_VAR tmp( wxS( "TMP" ), temp );
+    KI_TEST::SCOPED_PROCESS_ENV_VAR tempVar( wxS( "TEMP" ), temp );
+
+    bool injected = false;
+
+    auto unreadable = [&]()
+    {
+        for( const fs::directory_entry& folder : fs::directory_iterator( ToFsPath( temp ) ) )
+        {
+            if( folder.is_directory() && fs::remove( folder.path() / LIBRARY ) )
+                injected = fs::create_directory( folder.path() / LIBRARY );
+        }
+
+        return true;
+    };
+
+    MDW_RESULT restored =
+            MdwSync<MDW_NONE>(
+                    [&]( MDW_DONE<MDW_NONE> aDone )
+                    {
+                        return MdwRestorePart( target, wxString::FromUTF8( released.revision().revision_id() ),
+                                               unreadable, nullptr, std::move( aDone ) );
+                    } )
+                    .first;
+
+    BOOST_REQUIRE( injected );
+    BOOST_CHECK( restored.error == MDW_ERROR_CODE::INTERNAL );
+    BOOST_CHECK( ReadFile( file ) == before );
+}
+
+
 // An LF answer written into a part saved on Windows keeps the whole file CRLF
 BOOST_FIXTURE_TEST_CASE( AnsweredPartKeepsLineEndings, MDW_GIT_LIBRARY_FIXTURE )
 {

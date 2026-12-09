@@ -275,9 +275,14 @@ public:
     /// The name a set-up of aRequirement offers, which is the one the project recorded unless that is unsafe
     static wxString NameFor( const MDW_LIBRARY_REQUIREMENT& aRequirement );
 
-    std::vector<MDW_LIBRARY_SOURCE_CONFIG> Sources() const;
+    /**
+     * aRead, when given, fails when a source file exists but could not be read. The answer then lacks that file's
+     * sources, so a caller about to remove something must not take a source for gone.
+     */
+    std::vector<MDW_LIBRARY_SOURCE_CONFIG> Sources( MDW_RESULT* aRead = nullptr ) const;
 
-    std::optional<MDW_LIBRARY_SOURCE_CONFIG> Find( const wxString& aId ) const;
+    /// aRead works as for Sources()
+    std::optional<MDW_LIBRARY_SOURCE_CONFIG> Find( const wxString& aId, MDW_RESULT* aRead = nullptr ) const;
 
     /**
      * Add a user source, minting its id when empty and stripping credentials from its locator. Fails when
@@ -301,7 +306,9 @@ public:
     wxString SessionKey( const MDW_LIBRARY_SOURCE_CONFIG& aSource ) const;
 
     /// Which configured source serves each requirement
-    std::vector<MDW_REQUIREMENT_STATE> Match( const std::vector<MDW_LIBRARY_REQUIREMENT>& aRequirements ) const;
+    /// aRead works as for Sources()
+    std::vector<MDW_REQUIREMENT_STATE> Match( const std::vector<MDW_LIBRARY_REQUIREMENT>& aRequirements,
+                                              MDW_RESULT*                                 aRead = nullptr ) const;
 
     /// Whether two locators name one location, differing at most in credentials, scheme case or trailing slashes
     static bool SameLocator( const wxString& aA, const wxString& aB );
@@ -343,18 +350,19 @@ public:
 
     /**
      * The index of the copy whose rows carry aMarker; nullopt when the copy was never written. An index another
-     * configuration wrote for the same backend, location and prefix serves this source too.
+     * configuration wrote for the same backend, location and prefix serves this source too. aRead, when given,
+     * fails when the index or a source file could not be read, and the answer then says nothing about the copy.
      */
-    std::optional<MDW_LIBRARY_COPY> Copy( const wxString& aMarker ) const;
+    std::optional<MDW_LIBRARY_COPY> Copy( const wxString& aMarker, MDW_RESULT* aRead = nullptr ) const;
 
     /// Forget the index of the copy whose rows carry aMarker, leaving its files. Its source must still be set up.
     MDW_RESULT DropCopy( const wxString& aMarker );
 
-    /// True when any copy of aSource, pinned or not, has an index written for it
-    bool HasCopy( const MDW_LIBRARY_SOURCE_CONFIG& aSource ) const;
+    /// True when any copy of aSource, pinned or not, has an index written for it. aRead works as for Copy()
+    bool HasCopy( const MDW_LIBRARY_SOURCE_CONFIG& aSource, MDW_RESULT* aRead = nullptr ) const;
 
     /// The same index shared rather than copied, for readers that keep no copy of their own
-    std::shared_ptr<const MDW_LIBRARY_COPY> SharedCopy( const wxString& aMarker ) const;
+    std::shared_ptr<const MDW_LIBRARY_COPY> SharedCopy( const wxString& aMarker, MDW_RESULT* aRead = nullptr ) const;
 
     /**
      * The copy and library behind a table row. The row's mdw marker names the copy and aRowPath, the row's fully
@@ -448,7 +456,7 @@ private:
     };
 
     /// The cached copy aMarker names, shared so a lookup does not copy its members. Holds m_mutex.
-    std::shared_ptr<const INDEXED_COPY> cachedCopy( const wxString& aMarker ) const;
+    std::shared_ptr<const INDEXED_COPY> cachedCopy( const wxString& aMarker, MDW_RESULT* aRead = nullptr ) const;
 
     std::shared_ptr<const INDEXED_COPY> copyForRow( const wxString& aRowOptions ) const;
 
@@ -464,6 +472,7 @@ private:
     mutable std::vector<MDW_LIBRARY_SOURCE_CONFIG> m_sources;
     mutable std::optional<STAMP>                   m_userStamp;
     mutable std::optional<STAMP>                   m_siteStamp;
+    mutable wxString                               m_unreadSources; ///< A source file the last refresh could not read
 
     /// Copy indexes by index path, each with the stamp it was read at
     mutable std::map<wxString, std::pair<STAMP, std::shared_ptr<const INDEXED_COPY>>> m_copies;
@@ -811,21 +820,27 @@ public:
     /**
      * Make the rows aTable holds for aSources match their unpinned copies, removing the rows of one with no
      * copy. Other sources' rows and rows the user added are never touched, and a nickname of aSources that
-     * one of those holds, or one in aTaken, is returned in aConflicts.
+     * one of those holds, or one in aTaken, is returned in aConflicts. A source whose files cannot be read keeps
+     * its rows, and aRead, when given, is set to that failure.
      *
      * @return true when the table changed and needs saving.
      */
     static bool SyncLibraryRows( LIBRARY_TABLE& aTable, MDW_LIBRARY_TYPE aType,
                                  const std::vector<MDW_LIBRARY_SOURCE_CONFIG>& aSources,
                                  std::vector<wxString>& aConflicts, const std::set<wxString>& aTaken = {},
-                                 const MDW_LIBRARY_SOURCES& aStore = MDW_LIBRARY_SOURCES::Get() );
+                                 const MDW_LIBRARY_SOURCES& aStore = MDW_LIBRARY_SOURCES::Get(),
+                                 MDW_RESULT*                aRead = nullptr );
 
-    /// SyncLibraryRows() for a project table and the pinned copies of aNeeds, reporting conflicts of aReportSources
+    /**
+     * SyncLibraryRows() for a project table and the pinned copies of aNeeds, reporting conflicts of aReportSources.
+     * Any file that cannot be read leaves the table as it is.
+     */
     static bool SyncPinnedRows( LIBRARY_TABLE& aTable, MDW_LIBRARY_TYPE aType,
                                 const std::vector<MDW_LIBRARY_REQUIREMENT>& aNeeds,
                                 const std::set<wxString>& aReportSources, std::vector<wxString>& aConflicts,
                                 const std::set<wxString>&  aTaken = {},
-                                const MDW_LIBRARY_SOURCES& aStore = MDW_LIBRARY_SOURCES::Get() );
+                                const MDW_LIBRARY_SOURCES& aStore = MDW_LIBRARY_SOURCES::Get(),
+                                MDW_RESULT*                aRead = nullptr );
 
     /// MDW_LIBRARY_SOURCES::Status() against the rows of the loaded library tables
     static MDW_LIBRARY_STATUS LibraryStatus( const std::vector<MDW_LIBRARY_REQUIREMENT>& aNeeds, bool aEnabled );

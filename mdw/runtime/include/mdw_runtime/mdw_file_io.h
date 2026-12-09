@@ -42,7 +42,8 @@ std::optional<std::string> MDW_ReadFile( const std::filesystem::path& aPath );
 /// "sha256:" and the lowercase hex SHA-256 of aBytes, the file digest every backend reads and writes
 std::string MdwFileDigest( std::string_view aBytes );
 
-/// True when aPath holds exactly aBytes, or is absent when aBytes is nullopt
+/// True when aPath holds exactly aBytes, or for nullopt when nothing is there. A path this cannot search, on a
+/// missing drive or under a link to a missing folder may hide a file, so it is not absent
 bool MDW_FileHolds( const std::filesystem::path& aPath, const std::optional<std::string>& aBytes );
 
 /**
