@@ -2806,7 +2806,9 @@ PCB_LAYER_ID ALTIUM_PCB::HelperGetBodyOutlineLayer()
 
 bool ALTIUM_PCB::HelperConvertBody6ToExtrusion( FOOTPRINT* aFootprint, const ACOMPONENTBODY6& aElem )
 {
-    if( !bodyFitsExtrusion( aElem, aFootprint ) )
+    // A body extrudes a whole layer, so a footprint can hold one of them. Anything beyond the
+    // first keeps its own shape by becoming a model instead.
+    if( aFootprint->HasBody() || !bodyFitsExtrusion( aElem, aFootprint ) )
         return false;
 
     const PCB_LAYER_ID outlineLayer = HelperGetBodyOutlineLayer();
@@ -2854,33 +2856,15 @@ bool ALTIUM_PCB::HelperConvertBody6ToExtrusion( FOOTPRINT* aFootprint, const ACO
     const int  standoff = isExtruded ? aElem.modelExtrudedMinZ : aElem.standoff_height;
     const int  height = isExtruded ? aElem.modelExtrudedMaxZ : aElem.standoff_height + aElem.modelCylinderHeight;
 
-    const bool isFirstBody = !aFootprint->HasBody();
-
-    // KiCad carries one extruded body per footprint, so the bodies of a component that has
-    // several of them come out as one shape and the user has to be told which components that
-    // happened to
-    if( !isFirstBody && m_reporter )
-    {
-        const wxString& name = m_footprintName.IsEmpty() ? aFootprint->GetReference() : m_footprintName;
-
-        m_reporter->Report( wxString::Format( _( "Several 3D bodies of footprint %s were merged "
-                                                 "into one." ),
-                                              name ),
-                            RPT_SEVERITY_WARNING );
-    }
-
     EXTRUDED_3D_BODY& body = *aFootprint->EnsureBody().MutableExtruded();
 
     body.m_layer = outlineLayer;
-
-    // Every body of a component extrudes the same outline layer, so the bodies of a component
-    // merge into the tallest of them standing on the lowest standoff
-    body.m_height = isFirstBody ? height : std::max( body.m_height, height );
-    body.m_standoff = isFirstBody ? standoff : std::min( body.m_standoff, standoff );
+    body.m_height = height;
+    body.m_standoff = standoff;
 
     // A body with no colour of its own is left unspecified, which is how the feature asks the
     // material for one
-    if( isFirstBody && aElem.body_color_override && aElem.body_color_3d >= 0 )
+    if( aElem.body_color_override && aElem.body_color_3d >= 0 )
         body.m_color = ALTIUM_PROPS_UTILS::ConvertColor( aElem.body_color_3d, aElem.body_opacity_3d );
 
     return true;

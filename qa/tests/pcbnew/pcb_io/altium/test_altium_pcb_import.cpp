@@ -514,13 +514,9 @@ BOOST_AUTO_TEST_CASE( SphereBodyBecomesAnEmbeddedModel )
 }
 
 
-BOOST_AUTO_TEST_CASE( CylinderBodiesExtrudeAndSiblingBodiesMerge )
+BOOST_AUTO_TEST_CASE( CylinderBodiesExtrudeAndExtraBodiesBecomeModels )
 {
     std::string dataPath = KI_TEST::GetPcbnewTestDataDir() + "plugins/altium/issue24456/Fastino_Ground_Isolator.PcbDoc";
-
-    WX_STRING_REPORTER reporter;
-
-    m_altiumPlugin.SetReporter( &reporter );
 
     std::unique_ptr<BOARD> board = m_altiumPlugin.LoadBoard( dataPath, nullptr );
     BOOST_REQUIRE( board );
@@ -545,17 +541,14 @@ BOOST_AUTO_TEST_CASE( CylinderBodiesExtrudeAndSiblingBodiesMerge )
     BOOST_CHECK_CLOSE( tp200->GetBody()->GetExtruded()->m_color.r, 1.0, 1.0 );
     BOOST_CHECK_SMALL( tp200->GetBody()->GetExtruded()->m_color.b, 0.01 );
 
-    // Fid200 carries two bodies, a cylinder inside an extruded outline, which merge into one
-    // body because they extrude the same layer
+    // Fid200 carries two bodies, a cylinder inside an extruded outline. A body extrudes a
+    // whole layer, so the first becomes the footprint's body and the second keeps its shape by
+    // becoming a model of its own.
     FOOTPRINT* fid200 = board->FindFootprintByReference( wxT( "Fid200" ) );
 
     BOOST_REQUIRE( fid200 );
     BOOST_REQUIRE( fid200->HasBody() );
     BOOST_CHECK_EQUAL( fid200->Bodies().size(), 1 );
-
-    // Merging is lossy, so the import says which components it happened to rather than do it
-    // quietly
-    BOOST_CHECK( reporter.GetMessages().Contains( wxT( "Fid200" ) ) );
 
     int outlineShapes = 0;
 
@@ -565,7 +558,17 @@ BOOST_AUTO_TEST_CASE( CylinderBodiesExtrudeAndSiblingBodiesMerge )
             outlineShapes++;
     }
 
-    BOOST_CHECK_EQUAL( outlineShapes, 2 );
+    BOOST_CHECK_EQUAL( outlineShapes, 1 );
+
+    int generatedModels = 0;
+
+    for( const FP_3DMODEL& model : fid200->Models() )
+    {
+        if( model.m_Filename.Contains( wxT( "altium_body_" ) ) )
+            generatedModels++;
+    }
+
+    BOOST_CHECK_EQUAL( generatedModels, 1 );
 }
 
 

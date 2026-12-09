@@ -399,7 +399,7 @@ private:
      * Import a component body that carries its own shape as a KiCad extruded 3D body.
      *
      * The outline is drawn on the body outline layer and the footprint gains a body extruding
-     * that layer. Several bodies of one component merge, since they all extrude the one layer.
+     * that layer. A component's further bodies keep their own shape by becoming models.
      *
      * @return true when the body was imported, false when KiCad cannot extrude this shape and
      *         the caller has to fall back to a model.
