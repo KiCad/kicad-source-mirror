@@ -412,11 +412,12 @@ bool DIALOG_IMPORT_GFX::TransferDataFromWindow()
     VECTOR2D origin( m_xOrigin.GetValue() / xscale, m_yOrigin.GetValue() / yscale );
 
     // The origin is passed on as whole IU, so it must fit in an int
-    auto fitsInt = []( double aValue )
-    {
-        return std::trunc( aValue ) >= std::numeric_limits<int>::min()
-               && std::trunc( aValue ) <= std::numeric_limits<int>::max();
-    };
+    auto fitsInt =
+            []( double aValue )
+            {
+                return std::trunc( aValue ) >= std::numeric_limits<int>::min()
+                       && std::trunc( aValue ) <= std::numeric_limits<int>::max();
+            };
 
     if( !fitsInt( origin.x ) || !fitsInt( origin.y ) )
     {

@@ -69,10 +69,9 @@ public:
     bool TransferDataToWindow() override;
     bool TransferDataFromWindow() override;
 
-private:
+protected:
     // Virtual event handlers
-    void onBrowseFiles( wxCommandEvent& event ) override;
-    void onFilenameChanged( wxCommandEvent& event ) override;
+    void onFilenameChanged( wxFileDirPickerEvent& event ) override;
     void onThresholdChanged( wxScrollEvent& event ) override;
     void onInvertChanged( wxCommandEvent& event ) override;
     void onScaleChanged( wxCommandEvent& event ) override;
@@ -81,6 +80,7 @@ private:
     void onLockAspectChanged( wxCommandEvent& event ) override;
     void onUpdateUI( wxUpdateUIEvent& event ) override;
 
+private:
     /// Read the chosen file, which is where the preview and the source size come from.
     void loadSourceFile();
 

@@ -87,7 +87,7 @@ void WX_FILEPICKERCTRL::SetupPathHandlers( const std::function<wxString( const w
                 // Our default behavior is to use a relative path for things in the project, and an absolute path
                 // for things outside the project.
 
-                wxFileName fileName = wxFileName::DirName( aAbsolutePath );
+                wxFileName fileName( aAbsolutePath );
 
                 if( fileName.MakeRelativeTo( aDefaultPath ) && !fileName.GetFullPath().StartsWith( "../" ) )
                     return fileName.GetFullPath();

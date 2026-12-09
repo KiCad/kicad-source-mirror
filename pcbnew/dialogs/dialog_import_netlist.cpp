@@ -22,13 +22,12 @@
 #include <pcb_edit_frame.h>
 #include <pcbnew_settings.h>
 #include <reporter.h>
-#include <bitmaps.h>
 #include <tool/tool_manager.h>
 #include <tools/pcb_actions.h>
 #include <tools/pcb_selection_tool.h>
 #include <connectivity/connectivity_data.h>
 #include <wildcards_and_files_ext.h>
-#include <widgets/std_bitmap_button.h>
+#include <widgets/wx_filepickerctrl.h>
 #include <netlist_reader/pcb_netlist.h>
 #include <netlist_reader/board_netlist_updater.h>
 #include <project/project_file.h>  // LAST_PATH_TYPE
@@ -36,7 +35,6 @@
 #include <widgets/wx_html_report_panel.h>
 #include <kiplatform/ui.h>
 #include <view/view_controls.h>
-#include <wx/filedlg.h>
 #include <wx/msgdlg.h>
 
 
@@ -56,13 +54,24 @@ DIALOG_IMPORT_NETLIST::DIALOG_IMPORT_NETLIST( PCB_EDIT_FRAME* aParent, wxString&
         DIALOG_IMPORT_NETLIST_BASE( aParent ),
         m_parent( aParent ),
         m_netlistPath( aNetlistFullFilename ),
-        m_initialized( false ),
         m_runDragCommand( false )
 {
-    m_NetlistFilenameCtrl->SetValue( m_netlistPath );
-    m_browseButton->SetBitmap( KiBitmapBundle( BITMAPS::small_folder ) );
+    m_filePickerCtrl->SetupPathHandlers(
+            [&]( const wxString& aRawPath )
+            {
+                std::function<bool( wxString* )> textResolver =
+                        [&]( wxString* token ) -> bool
+                        {
+                            return m_parent->GetBoard()->ResolveTextVar( token, 0 );
+                        };
 
-    m_MessageWindow->SetLabel( _("Changes to Be Applied") );
+                return ExpandPathVariables( aRawPath, &Prj(), &textResolver );
+            },
+            Prj().GetProjectPath() );
+
+    m_filePickerCtrl->SetWildcard( FILEEXT::NetlistFileWildcard() );
+
+    m_MessageWindow->SetLabel( _( "Changes to Be Applied" ) );
     m_MessageWindow->SetFileName( Prj().GetProjectPath() + wxT( "report.txt" ) );
 
     SetupStandardButtons( { { wxID_OK,     _( "Load and Test Netlist" ) },
@@ -70,9 +79,17 @@ DIALOG_IMPORT_NETLIST::DIALOG_IMPORT_NETLIST( PCB_EDIT_FRAME* aParent, wxString&
                             { wxID_APPLY,  _( "Update PCB" ) } } );
 
     finishDialogSettings();
-
-    m_initialized = true;
 }
+
+
+bool DIALOG_IMPORT_NETLIST::TransferDataToWindow()
+{
+    m_filePickerCtrl->SetPath( m_netlistPath );
+    loadNetlist( true );
+
+    return true;
+}
+
 
 DIALOG_IMPORT_NETLIST::~DIALOG_IMPORT_NETLIST()
 {
@@ -94,41 +111,29 @@ DIALOG_IMPORT_NETLIST::~DIALOG_IMPORT_NETLIST()
 }
 
 
-void DIALOG_IMPORT_NETLIST::onBrowseNetlistFiles( wxCommandEvent& event )
-{
-    wxString dirPath = wxFileName( Prj().GetProjectFullName() ).GetPath();
-    wxString filename = m_parent->GetLastPath( LAST_PATH_NETLIST );
-
-    if( !filename.IsEmpty() )
-    {
-        wxFileName fn = filename;
-        dirPath = fn.GetPath();
-        filename = fn.GetFullName();
-    }
-
-    wxFileDialog FilesDialog( this, _( "Import Netlist" ), dirPath, filename, FILEEXT::NetlistFileWildcard(),
-                              wxFD_DEFAULT_STYLE | wxFD_FILE_MUST_EXIST );
-
-    KIPLATFORM::UI::AllowNetworkFileSystems( &FilesDialog );
-
-    if( FilesDialog.ShowModal() != wxID_OK )
-        return;
-
-    m_NetlistFilenameCtrl->SetValue( FilesDialog.GetPath() );
-    onFilenameChanged( false );
-}
-
-
-
 void DIALOG_IMPORT_NETLIST::onImportNetlist( wxCommandEvent& event )
 {
-    onFilenameChanged( true );
+    wxFileName fn = m_filePickerCtrl->GetResolvedPath();
+
+    if( fn.IsOk() )
+    {
+        if( fn.FileExists() )
+        {
+            loadNetlist( true );
+        }
+        else
+        {
+            m_MessageWindow->Clear();
+            REPORTER& reporter = m_MessageWindow->Reporter();
+            reporter.Report( _( "The netlist file does not exist." ), RPT_SEVERITY_ERROR );
+        }
+    }
 }
 
 
 void DIALOG_IMPORT_NETLIST::onUpdatePCB( wxCommandEvent& event )
 {
-    wxFileName fn = m_NetlistFilenameCtrl->GetValue();
+    wxFileName fn = m_filePickerCtrl->GetResolvedPath();
 
     if( !fn.IsOk() )
     {
@@ -150,55 +155,21 @@ void DIALOG_IMPORT_NETLIST::onUpdatePCB( wxCommandEvent& event )
 }
 
 
-void DIALOG_IMPORT_NETLIST::OnFilenameKillFocus( wxFocusEvent& event )
-{
-    event.Skip();
-}
-
-
-void DIALOG_IMPORT_NETLIST::onFilenameChanged( bool aLoadNetlist )
-{
-    if( m_initialized )
-    {
-        wxFileName fn = m_NetlistFilenameCtrl->GetValue();
-
-        if( fn.IsOk() )
-        {
-            if( fn.FileExists() )
-            {
-                m_netlistPath = m_NetlistFilenameCtrl->GetValue();
-
-                if( aLoadNetlist )
-                    loadNetlist( true );
-            }
-            else
-            {
-                m_MessageWindow->Clear();
-                REPORTER& reporter = m_MessageWindow->Reporter();
-                reporter.Report( _( "The netlist file does not exist." ), RPT_SEVERITY_ERROR );
-            }
-        }
-    }
-}
-
-
 void DIALOG_IMPORT_NETLIST::OnMatchChanged( wxCommandEvent& event )
 {
-    if( m_initialized )
-        loadNetlist( true );
+    loadNetlist( true );
 }
 
 
 void DIALOG_IMPORT_NETLIST::OnOptionChanged( wxCommandEvent& event )
 {
-    if( m_initialized )
-        loadNetlist( true );
+    loadNetlist( true );
 }
 
 
 void DIALOG_IMPORT_NETLIST::loadNetlist( bool aDryRun )
 {
-    wxString netlistFileName = m_NetlistFilenameCtrl->GetValue();
+    wxString netlistFileName = m_filePickerCtrl->GetResolvedPath();
     wxFileName fn = netlistFileName;
 
     if( !fn.IsOk() || !fn.FileExists() )

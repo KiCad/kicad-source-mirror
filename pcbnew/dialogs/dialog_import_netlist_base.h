@@ -10,7 +10,7 @@
 #include <wx/artprov.h>
 #include <wx/xrc/xmlres.h>
 #include <wx/intl.h>
-class STD_BITMAP_BUTTON;
+class WX_FILEPICKERCTRL;
 class WX_HTML_REPORT_PANEL;
 
 #include "dialog_shim.h"
@@ -20,17 +20,13 @@ class WX_HTML_REPORT_PANEL;
 #include <wx/font.h>
 #include <wx/colour.h>
 #include <wx/settings.h>
-#include <wx/textctrl.h>
-#include <wx/bmpbuttn.h>
-#include <wx/bitmap.h>
-#include <wx/image.h>
-#include <wx/icon.h>
-#include <wx/button.h>
+#include <wx/filepicker.h>
 #include <wx/sizer.h>
 #include <wx/radiobox.h>
 #include <wx/checkbox.h>
 #include <wx/statbox.h>
 #include <wx/panel.h>
+#include <wx/button.h>
 #include <wx/dialog.h>
 
 ///////////////////////////////////////////////////////////////////////////
@@ -43,8 +39,7 @@ class DIALOG_IMPORT_NETLIST_BASE : public DIALOG_SHIM
 	private:
 
 	protected:
-		wxTextCtrl* m_NetlistFilenameCtrl;
-		STD_BITMAP_BUTTON* m_browseButton;
+		WX_FILEPICKERCTRL* m_filePickerCtrl;
 		wxRadioBox* m_matchByTimestamp;
 		wxCheckBox* m_cbDeleteExtraFootprints;
 		wxCheckBox* m_cbUpdateFootprints;
@@ -58,8 +53,6 @@ class DIALOG_IMPORT_NETLIST_BASE : public DIALOG_SHIM
 		wxButton* m_sdbSizerCancel;
 
 		// Virtual event handlers, override them in your derived class
-		virtual void OnFilenameKillFocus( wxFocusEvent& event ) { event.Skip(); }
-		virtual void onBrowseNetlistFiles( wxCommandEvent& event ) { event.Skip(); }
 		virtual void OnMatchChanged( wxCommandEvent& event ) { event.Skip(); }
 		virtual void OnOptionChanged( wxCommandEvent& event ) { event.Skip(); }
 		virtual void onUpdatePCB( wxCommandEvent& event ) { event.Skip(); }

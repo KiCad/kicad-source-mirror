@@ -32,23 +32,21 @@ public:
     DIALOG_IMPORT_NETLIST( PCB_EDIT_FRAME* aParent, wxString& aNetlistFullFilename );
     ~DIALOG_IMPORT_NETLIST();
 
-private:
-    void onFilenameChanged( bool aLoadNetlist );
+    bool TransferDataToWindow() override;
 
-    void loadNetlist( bool aDryRun );
-
+protected:
     // Virtual event handlers:
-    void onBrowseNetlistFiles( wxCommandEvent& event ) override;
     void onImportNetlist( wxCommandEvent& event ) override;
     void onUpdatePCB( wxCommandEvent& event ) override;
-    void OnFilenameKillFocus( wxFocusEvent& event ) override;
     void OnMatchChanged( wxCommandEvent& event ) override;
     void OnOptionChanged( wxCommandEvent& event ) override;
 
 private:
+    void loadNetlist( bool aDryRun );
+
+private:
     PCB_EDIT_FRAME* m_parent;
     wxString&       m_netlistPath;
-    bool            m_initialized;
     bool            m_runDragCommand;
 };
 
