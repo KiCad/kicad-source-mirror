@@ -33,6 +33,7 @@ class PANEL_SETUP_VIA_STACKS : public PANEL_SETUP_VIA_STACKS_BASE
 {
 public:
     PANEL_SETUP_VIA_STACKS( wxWindow* aParentWindow, PCB_EDIT_FRAME* aFrame );
+    ~PANEL_SETUP_VIA_STACKS() override;
 
     bool TransferDataToWindow() override;
     bool TransferDataFromWindow() override;
