@@ -20,6 +20,8 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+#include <set>
+
 #include <tool/actions.h>
 #include <tool/action_menu.h>
 #include <footprint_edit_frame.h>
@@ -42,6 +44,33 @@
 #include <wx/log.h>
 
 #include <toolbars_footprint_editor.h>
+
+void FOOTPRINT_EDIT_TOOLBAR_SETTINGS::Load()
+{
+    TOOLBAR_SETTINGS::Load();
+
+    // Older custom toolbars can still reference these retired actions.
+    static const std::set<std::string> retiredActions = {
+        "pcbnew.PadTool.defaultPadProperties",
+    };
+
+    auto isRetiredAction = []( const TOOLBAR_ITEM& aItem )
+    {
+        return aItem.m_Type == TOOLBAR_ITEM_TYPE::TOOL && retiredActions.contains( aItem.m_ActionName );
+    };
+
+    for( auto& [loc, config] : m_toolbars )
+    {
+        std::erase_if( config.m_toolbarItems, isRetiredAction );
+
+        for( TOOLBAR_ITEM& item : config.m_toolbarItems )
+        {
+            if( item.m_Type == TOOLBAR_ITEM_TYPE::TB_GROUP )
+                std::erase_if( item.m_GroupItems, isRetiredAction );
+        }
+    }
+}
+
 
 std::optional<TOOLBAR_CONFIGURATION> FOOTPRINT_EDIT_TOOLBAR_SETTINGS::DefaultToolbarConfig( TOOLBAR_LOC aToolbar )
 {

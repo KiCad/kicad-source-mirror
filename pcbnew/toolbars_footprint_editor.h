@@ -34,6 +34,8 @@ public:
 
     ~FOOTPRINT_EDIT_TOOLBAR_SETTINGS() {}
 
+    void Load() override;
+
     std::optional<TOOLBAR_CONFIGURATION> DefaultToolbarConfig( TOOLBAR_LOC aToolbar ) override;
 };
 
