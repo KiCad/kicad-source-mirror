@@ -36,6 +36,9 @@ void DRC_INTERACTIVE_COURTYARD_CLEARANCE::testCourtyardClearances()
     {
         FOOTPRINT* fpB = m_FpInMove[i];
 
+        fpB->GetCourtyard( F_CrtYd ).BuildBBoxCaches();
+        fpB->GetCourtyard( B_CrtYd ).BuildBBoxCaches();
+
         BOX2I bbox = fpB->GetBoundingBox( true );
         movingBBox.Merge( bbox );
         fpBBBoxes[i] = bbox;
@@ -226,6 +229,8 @@ void DRC_INTERACTIVE_COURTYARD_CLEARANCE::Init( BOARD* aBoard )
     {
         fp->ClearFlags( COURTYARD_CONFLICT );
         fp->BuildCourtyardCaches();
+        fp->GetCourtyard( F_CrtYd ).BuildBBoxCaches();
+        fp->GetCourtyard( B_CrtYd ).BuildBBoxCaches();
     }
 }
 

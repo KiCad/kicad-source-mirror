@@ -24,8 +24,12 @@
 #include <board_design_settings.h>
 #include <footprint.h>
 #include <pcb_marker.h>
+#include <pcb_shape.h>
+#include <base_units.h>
 #include <drc/drc_item.h>
 #include <drc/drc_engine.h>
+#include <drc/drc_interactive_courtyard_clearance.h>
+#include <view/view.h>
 #include <widgets/ui_common.h>
 
 #include "drc_test_utils.h"
@@ -213,6 +217,67 @@ BOOST_AUTO_TEST_CASE( OverlapCases )
             DoCourtyardOverlapTest( c );
         }
     }
+}
+
+
+static FOOTPRINT* AddCourtyardFootprint( BOARD& aBoard, const wxString& aReference, const VECTOR2D& aCentreMM,
+                                         const VECTOR2D& aSizeMM )
+{
+    FOOTPRINT* footprint = new FOOTPRINT( &aBoard );
+
+    const VECTOR2I half( pcbIUScale.mmToIU( aSizeMM.x / 2 ), pcbIUScale.mmToIU( aSizeMM.y / 2 ) );
+
+    PCB_SHAPE* courtyard = new PCB_SHAPE( footprint, SHAPE_T::RECTANGLE );
+    courtyard->SetLayer( F_CrtYd );
+    courtyard->SetStart( -half );
+    courtyard->SetEnd( half );
+    footprint->Add( courtyard );
+
+    footprint->SetReference( aReference );
+    footprint->SetPosition( VECTOR2I( pcbIUScale.mmToIU( aCentreMM.x ), pcbIUScale.mmToIU( aCentreMM.y ) ) );
+    aBoard.Add( footprint );
+
+    return footprint;
+}
+
+
+/**
+ * Rotating a footprint under the move tool must re-test its courtyard in the orientation it is
+ * actually in (issue 26257).
+ */
+BOOST_AUTO_TEST_CASE( InteractiveOverlapFollowsRotation )
+{
+    BOARD board;
+
+    std::shared_ptr<DRC_ENGINE> drcEngine = std::make_shared<DRC_ENGINE>( &board, &board.GetDesignSettings() );
+
+    drcEngine->InitEngine( wxFileName() );
+    board.GetDesignSettings().m_DRCEngine = drcEngine;
+
+    // Two 2.0 x 0.5mm courtyards stacked 0.6mm apart: side by side they clear each other, but a
+    // quarter turn swings the moving one straight through the stationary one
+    FOOTPRINT* stationary = AddCourtyardFootprint( board, wxT( "C1" ), { 0.0, 0.0 }, { 2.0, 0.5 } );
+    FOOTPRINT* moving = AddCourtyardFootprint( board, wxT( "C2" ), { 0.0, 0.6 }, { 2.0, 0.5 } );
+
+    moving->SetSelected();
+
+    KIGFX::VIEW                         view;
+    DRC_INTERACTIVE_COURTYARD_CLEARANCE drc( drcEngine );
+
+    drc.Init( &board );
+    drc.m_FpInMove.push_back( moving );
+
+    const auto conflictsReported = [&]()
+    {
+        drc.Run();
+        drc.UpdateConflicts( &view, true );
+        return stationary->HasFlag( COURTYARD_CONFLICT ) && moving->HasFlag( COURTYARD_CONFLICT );
+    };
+
+    BOOST_CHECK( !conflictsReported() );
+
+    moving->Rotate( moving->GetPosition(), ANGLE_90 );
+    BOOST_CHECK( conflictsReported() );
 }
 
 BOOST_AUTO_TEST_SUITE_END()
