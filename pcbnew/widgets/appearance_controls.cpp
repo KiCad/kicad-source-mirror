@@ -37,6 +37,7 @@
 #include <footprint_editor_settings.h>
 #include <project.h>
 #include <project/project_local_settings.h>
+#include <scoped_set_reset.h>
 #include <settings/color_settings.h>
 #include <settings/settings_manager.h>
 #include <tool/tool_manager.h>
@@ -417,7 +418,7 @@ APPEARANCE_CONTROLS::APPEARANCE_CONTROLS( PCB_BASE_FRAME* aParent, wxWindow* aFo
         m_currentPreset( nullptr ),
         m_lastSelectedUserPreset( nullptr ),
         m_layerContextMenu( nullptr ),
-        m_togglingNetclassRatsnestVisibility( false )
+        m_batchingNetVisibility( false )
 {
     // Correct the min size from wxformbuilder not using fromdip
     SetMinSize( FromDIP( GetMinSize() ) );
@@ -1119,7 +1120,7 @@ void APPEARANCE_CONTROLS::OnBoardNetSettingsChanged( BOARD& aBoard )
 
 void APPEARANCE_CONTROLS::OnNetVisibilityChanged( int aNetCode, bool aVisibility )
 {
-    if( m_togglingNetclassRatsnestVisibility )
+    if( m_batchingNetVisibility )
         return;
 
     int row = m_netsTable->GetRowByNetcode( aNetCode );
@@ -3303,12 +3304,19 @@ void APPEARANCE_CONTROLS::onNetContextMenu( wxCommandEvent& aEvent )
         break;
 
     case ID_SHOW_ALL_NETS:
-        m_netsTable->ShowAllNets();
-        break;
-
     case ID_HIDE_OTHER_NETS:
-        m_netsTable->HideOtherNets( net );
+    {
+        SCOPED_SET_RESET<bool> batch( m_batchingNetVisibility, true );
+
+        if( aEvent.GetId() == ID_SHOW_ALL_NETS )
+            m_netsTable->ShowAllNets();
+        else
+            m_netsTable->HideOtherNets( net );
+
+        m_frame->GetCanvas()->RedrawRatsnest();
+        m_frame->GetCanvas()->Refresh();
         break;
+    }
 
     default:
         break;
@@ -3334,7 +3342,7 @@ void APPEARANCE_CONTROLS::showNetclass( const wxString& aClassName, bool aShow )
     if( !board )
         return;
 
-    m_togglingNetclassRatsnestVisibility = true;
+    SCOPED_SET_RESET<bool> batch( m_batchingNetVisibility, true );
 
     for( NETINFO_ITEM* net : board->GetNetInfo() )
     {
@@ -3361,7 +3369,6 @@ void APPEARANCE_CONTROLS::showNetclass( const wxString& aClassName, bool aShow )
     m_netsGrid->ForceRefresh();
     m_frame->GetCanvas()->RedrawRatsnest();
     m_frame->GetCanvas()->Refresh();
-    m_togglingNetclassRatsnestVisibility = false;
 }
 
 
@@ -3663,7 +3670,7 @@ void APPEARANCE_CONTROLS::RefreshCollapsiblePanes()
 }
 
 
-bool APPEARANCE_CONTROLS::IsTogglingNetclassRatsnestVisibility()
+bool APPEARANCE_CONTROLS::IsBatchingNetVisibility() const
 {
-    return m_togglingNetclassRatsnestVisibility;
+    return m_batchingNetVisibility;
 }

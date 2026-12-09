@@ -292,8 +292,11 @@ public:
     bool IsLayerOptionsExpanded();
     bool IsNetOptionsExpanded();
 
-    bool IsTogglingNetclassRatsnestVisibility();
-    bool IsTogglingNetRatsnestVisibility();
+    /**
+     * @return true while a batch of net visibility changes is being applied, in which case the
+     *         ratsnest and the net grid are refreshed once by the caller instead of per net.
+     */
+    bool IsBatchingNetVisibility() const;
 
     void CommonSettingsChanged( int aFlag );
 
@@ -510,7 +513,7 @@ private:
         ID_LAST_VALUE
     };
 
-    bool m_togglingNetclassRatsnestVisibility;
+    bool m_batchingNetVisibility;
 };
 
 #endif
