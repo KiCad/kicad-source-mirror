@@ -23,6 +23,7 @@
 #pragma once
 
 #include <bitset>
+#include <cstdint>
 #include <vector>
 #include <limits>
 
@@ -153,6 +154,12 @@ public:
         // By default always show the item
         return LOD_SHOW;
     }
+
+    /**
+     * Return a number that stays with the item for its lifetime, to order it among items that draw the
+     * same shapes in the same place.
+     */
+    virtual uint64_t ViewOrderTiebreak() const { return 0; }
 
     VIEW_ITEM_DATA* viewPrivData() const
     {

@@ -548,6 +548,8 @@ public:
 
     virtual std::vector<int> ViewGetLayers() const override;
 
+    uint64_t ViewOrderTiebreak() const override { return m_Uuid.Hash(); }
+
     virtual EMBEDDED_FILES* GetEmbeddedFiles() { return nullptr; }
     virtual const std::vector<wxString>* GetEmbeddedFonts() { return nullptr; }
 

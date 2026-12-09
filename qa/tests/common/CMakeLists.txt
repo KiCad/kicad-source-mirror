@@ -205,6 +205,7 @@ set( QA_COMMON_SRCS
     test_throttle.cpp
     view/test_zoom_controller.cpp
     view/test_view_null_safety.cpp
+    view/test_gal_modern_draw_order.cpp
     widgets/test_file_checklist_ctrl.cpp
 
     test_netclass.cpp

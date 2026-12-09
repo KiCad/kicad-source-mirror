@@ -248,6 +248,7 @@ static RETAINED_GROUP_ORDER retainedOrderKey( VIEW_ITEM* aItem, int aPriority, c
     key.bbox = { aBBox.GetLeft(), aBBox.GetTop(), aBBox.GetRight(), aBBox.GetBottom() };
     key.className = aItem->GetClass();
     key.lodScale = std::isnan( aLodScale ) ? std::numeric_limits<double>::infinity() : aLodScale;
+    key.tiebreak = aItem->ViewOrderTiebreak();
 
     return key;
 }

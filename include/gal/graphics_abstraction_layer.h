@@ -58,6 +58,7 @@ struct RETAINED_GROUP_ORDER
     wxString                 className;
     double                   lodScale = 0.0;
     std::array<uint64_t, 2>  contentHash{};
+    uint64_t                 tiebreak = 0;
     bool                     contentTie = false;
 
     bool SamePrefix( const RETAINED_GROUP_ORDER& aOther ) const
@@ -68,8 +69,9 @@ struct RETAINED_GROUP_ORDER
 
     bool operator<( const RETAINED_GROUP_ORDER& aOther ) const
     {
-        return std::tie( priority, bbox, className, lodScale, contentHash )
-               < std::tie( aOther.priority, aOther.bbox, aOther.className, aOther.lodScale, aOther.contentHash );
+        return std::tie( priority, bbox, className, lodScale, contentHash, tiebreak )
+               < std::tie( aOther.priority, aOther.bbox, aOther.className, aOther.lodScale, aOther.contentHash,
+                           aOther.tiebreak );
     }
 };
 
@@ -793,6 +795,10 @@ public:
     /// End the group.
     virtual void EndGroup() {};
 
+    /**
+     * Hash the geometry a group draws, for ordering groups that tie on everything else. Colour and
+     * dim exemption are left out so repainting a group never reorders it.
+     */
     virtual std::array<uint64_t, 2> GroupContentFingerprint( int aGroupNumber ) const { return {}; }
 
     /**

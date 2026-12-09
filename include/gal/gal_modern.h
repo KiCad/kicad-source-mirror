@@ -659,6 +659,12 @@ private:
     void rewriteResidentGroup( int aGroupNumber, GAL_GROUP& aGroup );
 
     /**
+     * Write a resident group back after a change to its colour or dim exemption only, which never moves it
+     * in the draw order, see computeGroupFingerprint().
+     */
+    void repaintResidentGroup( GAL_GROUP& aGroup );
+
+    /**
      * Retained scene arena holding one slot per placed group, patched in place so changing one item
      * uploads only that item. Freed slots hold elements that rasterize nothing until a group of the same
      * size reuses them.
