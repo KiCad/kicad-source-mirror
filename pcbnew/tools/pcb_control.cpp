@@ -2703,7 +2703,8 @@ int PCB_CONTROL::UpdateMessagePanel( const TOOL_EVENT& aEvent )
             }
         }
 
-        if( a && b )
+        // A group has no layer of its own for an edge clearance check.
+        if( a && b && !selection.HasType( PCB_GROUP_T ) )
         {
             for( PCB_LAYER_ID edgeLayer : { Edge_Cuts, Margin } )
             {
