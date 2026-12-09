@@ -2975,12 +2975,13 @@ ALTIUM_PCB::HelperEmbedBody6Model( FOOTPRINT* aFootprint, const std::vector<STEP
  *                board, and the origin in a library, where the footprint is built there.
  * @param aBoardThickness how far down a body projected onto the other side goes, in mm.
  * @param aLink the embedded file the model is read from.
- * @param aModelCarriesHeight leaves the body's own offset out of the placement, for a generated
- *                            model that was built standing at the height the body sits at.
+ * @param aModelInBoardCoordinates says the model was built around the body's own position, at
+ *                                  the height and in the direction the body already has, so the
+ *                                  placement adds neither the body's offset nor its rotation.
  */
 static FP_3DMODEL makeBody6ModelSettings( const ACOMPONENTBODY6& aElem, const FOOTPRINT& aFootprint,
                                           const VECTOR2I& aOrigin, double aBoardThickness, const wxString& aLink,
-                                          bool aModelCarriesHeight )
+                                          bool aModelInBoardCoordinates )
 {
     FP_3DMODEL modelSettings;
 
@@ -2988,7 +2989,7 @@ static FP_3DMODEL makeBody6ModelSettings( const ACOMPONENTBODY6& aElem, const FO
 
     modelSettings.m_Offset.x = pcbIUScale.IUTomm( KiROUND( aElem.modelPosition.x - aOrigin.x ) );
     modelSettings.m_Offset.y = -pcbIUScale.IUTomm( KiROUND( aElem.modelPosition.y - aOrigin.y ) );
-    modelSettings.m_Offset.z = aModelCarriesHeight ? 0.0 : pcbIUScale.IUTomm( KiROUND( aElem.modelPosition.z ) );
+    modelSettings.m_Offset.z = aModelInBoardCoordinates ? 0.0 : pcbIUScale.IUTomm( KiROUND( aElem.modelPosition.z ) );
 
     EDA_ANGLE orientation = aFootprint.GetOrientation();
 
@@ -2998,7 +2999,8 @@ static FP_3DMODEL makeBody6ModelSettings( const ACOMPONENTBODY6& aElem, const FO
         orientation = -orientation;
     }
 
-    VECTOR3D modelRotation( aElem.modelRotation );
+    VECTOR3D     modelRotation = aModelInBoardCoordinates ? VECTOR3D() : aElem.modelRotation;
+    const double bodyRotation = aModelInBoardCoordinates ? 0.0 : aElem.rotation;
 
     if( ( aElem.body_projection == 1 ) != aFootprint.IsFlipped() )
     {
@@ -3013,7 +3015,7 @@ static FP_3DMODEL makeBody6ModelSettings( const ACOMPONENTBODY6& aElem, const FO
     modelSettings.m_Rotation.x = normalizeAngleDegrees( -modelRotation.x, -180, 180 );
     modelSettings.m_Rotation.y = normalizeAngleDegrees( -modelRotation.y, -180, 180 );
     modelSettings.m_Rotation.z =
-            normalizeAngleDegrees( -modelRotation.z + aElem.rotation + orientation.AsDegrees(), -180, 180 );
+            normalizeAngleDegrees( -modelRotation.z + bodyRotation + orientation.AsDegrees(), -180, 180 );
 
     modelSettings.m_Opacity = aElem.body_opacity_3d;
 
