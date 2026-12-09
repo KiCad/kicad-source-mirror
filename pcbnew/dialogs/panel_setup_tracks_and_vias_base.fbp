@@ -293,7 +293,7 @@
                     <property name="style"></property>
                     <property name="subclass">STD_BITMAP_BUTTON; widgets/std_bitmap_button.h; forward_declare</property>
                     <property name="toolbar_pane">0</property>
-                    <property name="tooltip"></property>
+                    <property name="tooltip">Add a track width</property>
                     <property name="validator_data_type"></property>
                     <property name="validator_style">wxFILTER_NONE</property>
                     <property name="validator_type">wxDefaultValidator</property>
@@ -368,7 +368,7 @@
                     <property name="style"></property>
                     <property name="subclass">STD_BITMAP_BUTTON; widgets/std_bitmap_button.h; forward_declare</property>
                     <property name="toolbar_pane">0</property>
-                    <property name="tooltip"></property>
+                    <property name="tooltip">Sort track widths by increasing width</property>
                     <property name="validator_data_type"></property>
                     <property name="validator_style">wxFILTER_NONE</property>
                     <property name="validator_type">wxDefaultValidator</property>
@@ -443,7 +443,7 @@
                     <property name="style"></property>
                     <property name="subclass">STD_BITMAP_BUTTON; widgets/std_bitmap_button.h; forward_declare</property>
                     <property name="toolbar_pane">0</property>
-                    <property name="tooltip"></property>
+                    <property name="tooltip">Delete the selected track widths</property>
                     <property name="validator_data_type"></property>
                     <property name="validator_style">wxFILTER_NONE</property>
                     <property name="validator_type">wxDefaultValidator</property>
@@ -691,7 +691,7 @@
                     <property name="style"></property>
                     <property name="subclass">STD_BITMAP_BUTTON; widgets/std_bitmap_button.h; forward_declare</property>
                     <property name="toolbar_pane">0</property>
-                    <property name="tooltip"></property>
+                    <property name="tooltip">Add a via size</property>
                     <property name="validator_data_type"></property>
                     <property name="validator_style">wxFILTER_NONE</property>
                     <property name="validator_type">wxDefaultValidator</property>
@@ -766,7 +766,7 @@
                     <property name="style"></property>
                     <property name="subclass">STD_BITMAP_BUTTON; widgets/std_bitmap_button.h; forward_declare</property>
                     <property name="toolbar_pane">0</property>
-                    <property name="tooltip"></property>
+                    <property name="tooltip">Sort via sizes by increasing diameter, then hole</property>
                     <property name="validator_data_type"></property>
                     <property name="validator_style">wxFILTER_NONE</property>
                     <property name="validator_type">wxDefaultValidator</property>
@@ -851,7 +851,7 @@
                     <property name="style"></property>
                     <property name="subclass">STD_BITMAP_BUTTON; widgets/std_bitmap_button.h; forward_declare</property>
                     <property name="toolbar_pane">0</property>
-                    <property name="tooltip"></property>
+                    <property name="tooltip">Delete the selected via sizes</property>
                     <property name="validator_data_type"></property>
                     <property name="validator_style">wxFILTER_NONE</property>
                     <property name="validator_type">wxDefaultValidator</property>
@@ -1099,7 +1099,7 @@
                     <property name="style"></property>
                     <property name="subclass">STD_BITMAP_BUTTON; widgets/std_bitmap_button.h; forward_declare</property>
                     <property name="toolbar_pane">0</property>
-                    <property name="tooltip"></property>
+                    <property name="tooltip">Add a differential pair dimension</property>
                     <property name="validator_data_type"></property>
                     <property name="validator_style">wxFILTER_NONE</property>
                     <property name="validator_type">wxDefaultValidator</property>
@@ -1174,7 +1174,7 @@
                     <property name="style"></property>
                     <property name="subclass">STD_BITMAP_BUTTON; widgets/std_bitmap_button.h; forward_declare</property>
                     <property name="toolbar_pane">0</property>
-                    <property name="tooltip"></property>
+                    <property name="tooltip">Sort differential pairs by increasing width, then gap</property>
                     <property name="validator_data_type"></property>
                     <property name="validator_style">wxFILTER_NONE</property>
                     <property name="validator_type">wxDefaultValidator</property>
@@ -1259,7 +1259,7 @@
                     <property name="style"></property>
                     <property name="subclass">STD_BITMAP_BUTTON; widgets/std_bitmap_button.h; forward_declare</property>
                     <property name="toolbar_pane">0</property>
-                    <property name="tooltip"></property>
+                    <property name="tooltip">Delete the selected differential pair dimensions</property>
                     <property name="validator_data_type"></property>
                     <property name="validator_style">wxFILTER_NONE</property>
                     <property name="validator_type">wxDefaultValidator</property>
