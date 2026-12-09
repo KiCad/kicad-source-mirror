@@ -589,15 +589,7 @@ int PCB_SELECTION_TOOL::Main( const TOOL_EVENT& aEvent )
             // Double click? Display the properties window
             m_frame->ClearFocus();
 
-            if( m_selection.Empty() )
-                selectPoint( evt->Position() );
-
-            if( m_selection.GetSize() == 1 && m_selection[0]->Type() == PCB_GROUP_T )
-            {
-                EnterGroup();
-                selectPoint( evt->Position() );
-            }
-            else if( !selectGeneratedTableRow( evt->Position() ) )
+            if( !selectOnDoubleClick( *evt ) )
                 m_toolMgr->RunAction( PCB_ACTIONS::properties );
         }
         else if( evt->IsDblClick( BUT_MIDDLE ) )
@@ -4008,6 +4000,26 @@ void PCB_SELECTION_TOOL::ClearSelection( bool aQuietMode )
         m_toolMgr->ProcessEvent( EVENTS::ClearedEvent );
         m_toolMgr->RunAction( PCB_ACTIONS::hideLocalRatsnest );
     }
+}
+
+
+bool PCB_SELECTION_TOOL::selectOnDoubleClick( const TOOL_EVENT& aEvent )
+{
+    // The selection menu's Wait() called indirectly be selectPoint below will replace aEvent
+    // with a positionless menu-close event. Save our position for later.
+    const VECTOR2I position = aEvent.Position();
+
+    if( m_selection.Empty() )
+        selectPoint( position );
+
+    if( m_selection.GetSize() == 1 && m_selection[0]->Type() == PCB_GROUP_T )
+    {
+        EnterGroup();
+        selectPoint( position );
+        return true;
+    }
+
+    return selectGeneratedTableRow( position );
 }
 
 
