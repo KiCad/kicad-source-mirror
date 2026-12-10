@@ -38,7 +38,7 @@ struct HELPERS
                                      const SHAPE_LINE_CHAIN& aBaseline = SHAPE_LINE_CHAIN() );
 
     static VECTOR2I SnapToNearestTrack( const VECTOR2I& aP, BOARD* aBoard, NETINFO_ITEM* aNet,
-                                        PCB_TRACK** aNearestTrack );
+                                        PCB_TRACK** aNearestTrack, PCB_LAYER_ID aLayer = UNDEFINED_LAYER );
 
     static VECTOR2I GetSnappedStartPoint( LINKED_ITEM* aStartItem, VECTOR2I aStartPoint );
 };

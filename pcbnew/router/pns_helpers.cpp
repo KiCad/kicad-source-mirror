@@ -143,7 +143,7 @@ PNS::LINKED_ITEM* PNS::HELPERS::PickSegment( PNS::ROUTER* aRouter, const VECTOR2
 
 
 VECTOR2I PNS::HELPERS::SnapToNearestTrack( const VECTOR2I& aP, BOARD* aBoard, NETINFO_ITEM* aNet,
-                                           PCB_TRACK** aNearestTrack )
+                                           PCB_TRACK** aNearestTrack, PCB_LAYER_ID aLayer )
 {
     SEG::ecoord minDist_sq = VECTOR2I::ECOORD_MAX;
     VECTOR2I    closestPt = aP;
@@ -151,6 +151,9 @@ VECTOR2I PNS::HELPERS::SnapToNearestTrack( const VECTOR2I& aP, BOARD* aBoard, NE
     for( PCB_TRACK* track : aBoard->Tracks() )
     {
         if( aNet && track->GetNet() != aNet )
+            continue;
+
+        if( aLayer != UNDEFINED_LAYER && !track->IsOnLayer( aLayer ) )
             continue;
 
         VECTOR2I nearest;
