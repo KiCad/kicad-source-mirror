@@ -1592,7 +1592,7 @@ BOOST_AUTO_TEST_CASE( SlotCavityUsesDrillPosition )
     const PAD* pad = dynamic_cast<const PAD*>(
             board->ResolveItem( KIID( wxS( "3fad97f9-a9d0-4388-8119-c4cdfce21fd9" ) ), true ) );
     BOOST_REQUIRE( pad );
-    BOOST_REQUIRE( IsDrillSlot( *pad ) );
+    BOOST_REQUIRE( pad->HasHole() && ! pad->IsRoundDrill() );
     VECTOR2I offset = pad->GetOffset( pad->Padstack().EffectiveLayerFor( pad->GetLayer() ) );
     BOOST_REQUIRE( offset.x != 0 || offset.y != 0 );
 
@@ -2257,7 +2257,7 @@ BOOST_AUTO_TEST_CASE( SlotPostMachiningSpecRefs )
     const PAD* machinedSlot = dynamic_cast<const PAD*>(
             board->ResolveItem( KIID( wxS( "34428461-7652-43ea-869c-ef8abe86da6c" ) ), true ) );
     BOOST_REQUIRE( machinedSlot );
-    BOOST_REQUIRE( IsDrillSlot( *machinedSlot ) );
+    BOOST_REQUIRE( machinedSlot->HasHole() && !machinedSlot->IsRoundDrill() );
     BOOST_REQUIRE( machinedSlot->GetFrontPostMachiningMode() == PAD_DRILL_POST_MACHINING_MODE::COUNTERSINK );
     BOOST_REQUIRE( machinedSlot->GetBackPostMachiningMode() == PAD_DRILL_POST_MACHINING_MODE::COUNTERBORE );
 

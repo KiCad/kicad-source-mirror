@@ -240,7 +240,7 @@ void enumeratePad( PAD* aPad, const DRILL_QUERY& aQuery, std::vector<DRILL_OPERA
     op.m_Orientation = aPad->GetOrientation();
     op.m_Diameter = std::min( aPad->GetDrillSize().x, aPad->GetDrillSize().y );
 
-    op.m_IsSlot = IsDrillSlot( *aPad );
+    op.m_IsSlot = aPad->HasHole() && !aPad->IsRoundDrill();
 
     op.m_SizeXY = aPad->GetDrillSize();
     op.m_Position = aPad->GetPosition();
@@ -257,14 +257,6 @@ void enumeratePad( PAD* aPad, const DRILL_QUERY& aQuery, std::vector<DRILL_OPERA
 }
 
 } // namespace
-
-
-bool IsDrillSlot( const PAD& aPad )
-{
-    return aPad.HasHole()
-            && aPad.GetDrillShape() != PAD_DRILL_SHAPE::CIRCLE
-            && aPad.GetDrillSize().x != aPad.GetDrillSize().y;
-}
 
 
 std::vector<DRILL_OPERATION> EnumerateDrillOperations( const BOARD& aBoard, const DRILL_QUERY& aQuery )

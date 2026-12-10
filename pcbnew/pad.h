@@ -276,6 +276,17 @@ public:
     void     SetSize( PCB_LAYER_ID aLayer, const VECTOR2I& aSize );
     VECTOR2I GetSize( PCB_LAYER_ID aLayer ) const;
 
+    /*
+     * @param aLayer is the layer on which the test should be performed.
+     * @return true if shape is CIRCLE, or if it is OVAL and X and Y are equal.
+     */
+    bool IsRound( PCB_LAYER_ID aLayer ) const;
+
+    /*
+     * @return true if the drill shape is CIRCLE, or if it is OBLONG but X and Y are equal.
+     */
+    bool IsRoundDrill() const;
+
     // Lib-frame setters used by the parser. These store the value as-is in the
     // padstack without inverse-scaling against the parent FP transform.
     void SetLibSize( PCB_LAYER_ID aLayer, const VECTOR2I& aSize );

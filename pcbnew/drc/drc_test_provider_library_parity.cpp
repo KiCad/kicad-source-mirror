@@ -378,14 +378,7 @@ bool padOrientationDiffers( const PAD* a, const PAD* bLib )
     }
 
     // a slot turns with the pad even when the copper does not
-    auto roundDrill =
-            []( const PAD* aPad )
-            {
-                return aPad->GetDrillShape() == PAD_DRILL_SHAPE::CIRCLE
-                       || aPad->GetDrillSize().x == aPad->GetDrillSize().y;
-            };
-
-    bool circular = roundDrill( a ) && roundDrill( bLib );
+    bool circular = a->IsRoundDrill() && bLib->IsRoundDrill();
     bool halfTurnSymmetric = true;
 
     for( PCB_LAYER_ID layer : a->Padstack().UniqueLayers() )
@@ -395,7 +388,7 @@ bool padOrientationDiffers( const PAD* a, const PAD* bLib )
         if( shape != bLib->GetShape( layer ) )
             return true;
 
-        circular &= shape == PAD_SHAPE::CIRCLE;
+        circular &= a->IsRound( layer );
         halfTurnSymmetric &= shape == PAD_SHAPE::CIRCLE || shape == PAD_SHAPE::RECTANGLE
                              || shape == PAD_SHAPE::OVAL || shape == PAD_SHAPE::ROUNDRECT;
 

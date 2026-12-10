@@ -56,12 +56,13 @@ void CollectDrillLineItems( BOARD* board, std::vector<DRILL_LINE_ITEM>& out )
             if( !pad->HasHole() )
                 continue;
 
-            int xs = pad->GetDrillSize().x;
-            int ys = pad->GetDrillSize().y;
+            int x = pad->GetDrillSize().x;
+            int y = pad->GetDrillSize().y;
 
-            if( xs <= 0 || ys <= 0 )
+            if( x <= 0 || y <= 0 )
                 continue;
 
+            bool         isPlated = pad->GetAttribute() != PAD_ATTRIB::NPTH;
             PCB_LAYER_ID top, bottom;
             LSEQ         cuStack = pad->GetLayerSet().CuStack();
 
@@ -76,10 +77,12 @@ void CollectDrillLineItems( BOARD* board, std::vector<DRILL_LINE_ITEM>& out )
                 bottom = cuStack.back();
             }
 
-            DRILL_LINE_ITEM d( xs, ys, pad->GetDrillShape(), pad->GetAttribute() != PAD_ATTRIB::NPTH, true, top,
-                               bottom );
-
-            addOrIncrement( d );
+            // DRILL_ENUMERATOR treats slots with equal dimensions as round; we probably want to have
+            // this match.
+            if( pad->IsRoundDrill() )
+                addOrIncrement( DRILL_LINE_ITEM( x, x, PAD_DRILL_SHAPE::CIRCLE, isPlated, true, top, bottom ) );
+            else
+                addOrIncrement( DRILL_LINE_ITEM( x, y, pad->GetDrillShape(), isPlated, true, top, bottom ) );
         }
     }
 
@@ -90,13 +93,13 @@ void CollectDrillLineItems( BOARD* board, std::vector<DRILL_LINE_ITEM>& out )
             continue;
 
         PCB_VIA* via = static_cast<PCB_VIA*>( t );
-        int      dmm = via->GetDrillValue();
+        int      drill = via->GetDrillValue();
 
-        if( dmm <= 0 )
+        if( drill <= 0 )
             continue;
 
-        DRILL_LINE_ITEM d( dmm, dmm, PAD_DRILL_SHAPE::CIRCLE, true, false, via->TopLayer(), via->BottomLayer() );
-        addOrIncrement( d );
+        addOrIncrement( DRILL_LINE_ITEM( drill, drill, PAD_DRILL_SHAPE::CIRCLE, true, false, via->TopLayer(),
+                                         via->BottomLayer() ) );
     }
 }
 

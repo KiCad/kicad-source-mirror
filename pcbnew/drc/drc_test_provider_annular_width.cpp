@@ -211,7 +211,7 @@ bool DRC_TEST_PROVIDER_ANNULAR_WIDTH::Run()
                     // Circle: same annular width all around, so the fast value is exact whenever any direction
                     // is uncovered. Non-circle has a narrow side an SMD can rescue by itself, so trust the fast
                     // value here only when it already passes.
-                    if( pad->GetShape( aLayer ) == PAD_SHAPE::CIRCLE )
+                    if( pad->IsRound( aLayer ) )
                     {
                         return;
                     }

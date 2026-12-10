@@ -1875,24 +1875,28 @@ void PCB_GRID_HELPER::computeAnchors( BOARD_ITEM* aItem, const VECTOR2I& aRefPos
                 switch( aPad->GetShape( aLayer ) )
                 {
                 case PAD_SHAPE::CIRCLE:
-                {
-                    const CIRCLE circle( aPad->ShapePos( aLayer ), aPad->GetSize( aLayer ).x / 2 );
-
-                    for( const TYPED_POINT2I& pt : KIGEOM::GetCircleKeyPoints( circle, false ) )
-                        addAnchor( pt.m_point, OUTLINE | SNAPPABLE, aPad, pt.m_types );
-
-                    break;
-                }
                 case PAD_SHAPE::OVAL:
                 {
-                    const SHAPE_SEGMENT oval = SHAPE_SEGMENT::BySizeAndCenter(
-                            aPad->GetSize( aLayer ), aPad->GetPosition(), aPad->GetOrientation() );
+                    if( aPad->IsRound( aLayer ) )
+                    {
+                        const CIRCLE circle( aPad->ShapePos( aLayer ), aPad->GetSize( aLayer ).x / 2 );
 
-                    for( const TYPED_POINT2I& pt : KIGEOM::GetOvalKeyPoints( oval, ovalKeyPointFlags ) )
-                        addAnchor( pt.m_point, OUTLINE | SNAPPABLE, aPad, pt.m_types );
+                        for( const TYPED_POINT2I& pt : KIGEOM::GetCircleKeyPoints( circle, false ) )
+                            addAnchor( pt.m_point, OUTLINE | SNAPPABLE, aPad, pt.m_types );
+                    }
+                    else
+                    {
+                        const SHAPE_SEGMENT oval = SHAPE_SEGMENT::BySizeAndCenter( aPad->GetSize( aLayer ),
+                                                                                   aPad->GetPosition(),
+                                                                                   aPad->GetOrientation() );
+
+                        for( const TYPED_POINT2I& pt : KIGEOM::GetOvalKeyPoints( oval, ovalKeyPointFlags ) )
+                            addAnchor( pt.m_point, OUTLINE | SNAPPABLE, aPad, pt.m_types );
+                    }
 
                     break;
                 }
+
                 case PAD_SHAPE::RECTANGLE:
                 case PAD_SHAPE::TRAPEZOID:
                 case PAD_SHAPE::ROUNDRECT:
@@ -1930,7 +1934,7 @@ void PCB_GRID_HELPER::computeAnchors( BOARD_ITEM* aItem, const VECTOR2I& aRefPos
 
                 default:
                 {
-                    const auto& outline = aPad->GetEffectivePolygon( aLayer, ERROR_INSIDE );
+                    const std::shared_ptr<SHAPE_POLY_SET>& outline = aPad->GetEffectivePolygon( aLayer, ERROR_INSIDE );
 
                     if( !outline->IsEmpty() )
                     {
@@ -1950,7 +1954,7 @@ void PCB_GRID_HELPER::computeAnchors( BOARD_ITEM* aItem, const VECTOR2I& aRefPos
 
                     std::vector<TYPED_POINT2I> snap_pts;
 
-                    if( hole_size.x == hole_size.y )
+                    if( aPad->IsRoundDrill() )
                     {
                         // Circle
                         const CIRCLE circle( hole_pos, hole_size.x / 2 );
@@ -1963,8 +1967,8 @@ void PCB_GRID_HELPER::computeAnchors( BOARD_ITEM* aItem, const VECTOR2I& aRefPos
                         // For now there's no way to have an off-angle hole, so this is the
                         // same as the pad. In future, this may not be true:
                         // https://gitlab.com/kicad/code/kicad/-/issues/4124
-                        const SHAPE_SEGMENT oval =
-                                SHAPE_SEGMENT::BySizeAndCenter( hole_size, hole_pos, aPad->GetOrientation() );
+                        const SHAPE_SEGMENT oval = SHAPE_SEGMENT::BySizeAndCenter( hole_size, hole_pos,
+                                                                                   aPad->GetOrientation() );
                         snap_pts = KIGEOM::GetOvalKeyPoints( oval, ovalKeyPointFlags );
                     }
 

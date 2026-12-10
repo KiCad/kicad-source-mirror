@@ -3820,13 +3820,7 @@ void ZONE_FILLER::buildThermalSpokes( const ZONE* aZone, PCB_LAYER_ID aLayer,
         if( item->Type() == PCB_PAD_T )
         {
             pad = static_cast<PAD*>( item );
-            VECTOR2I padSize = pad->GetSize( aLayer );
-
-            if( pad->GetShape( aLayer) == PAD_SHAPE::CIRCLE
-                    || ( pad->GetShape( aLayer ) == PAD_SHAPE::OVAL && padSize.x == padSize.y ) )
-            {
-                circular = true;
-            }
+            circular = pad->IsRound( aLayer );
         }
         else if( item->Type() == PCB_VIA_T )
         {
@@ -3841,12 +3835,10 @@ void ZONE_FILLER::buildThermalSpokes( const ZONE* aZone, PCB_LAYER_ID aLayer,
         {
             if( pad )
             {
-                constraint = bds.m_DRCEngine->EvalRules( THERMAL_RELIEF_GAP_CONSTRAINT, pad,
-                                                        aZone, aLayer );
+                constraint = bds.m_DRCEngine->EvalRules( THERMAL_RELIEF_GAP_CONSTRAINT, pad, aZone, aLayer );
                 thermalReliefGap = constraint.GetValue().Min();
 
-                constraint = bds.m_DRCEngine->EvalRules( THERMAL_SPOKE_WIDTH_CONSTRAINT, pad,
-                                                        aZone, aLayer );
+                constraint = bds.m_DRCEngine->EvalRules( THERMAL_SPOKE_WIDTH_CONSTRAINT, pad, aZone, aLayer );
                 spoke_w = constraint.GetValue().Opt();
 
                 int spoke_max_allowed_w = std::min( pad->GetSize( aLayer ).x, pad->GetSize( aLayer ).y );
@@ -3858,12 +3850,10 @@ void ZONE_FILLER::buildThermalSpokes( const ZONE* aZone, PCB_LAYER_ID aLayer,
             }
             else if( via )
             {
-                constraint = bds.m_DRCEngine->EvalRules( THERMAL_RELIEF_GAP_CONSTRAINT, via,
-                                                        aZone, aLayer );
+                constraint = bds.m_DRCEngine->EvalRules( THERMAL_RELIEF_GAP_CONSTRAINT, via, aZone, aLayer );
                 thermalReliefGap = constraint.GetValue().Min();
 
-                constraint = bds.m_DRCEngine->EvalRules( THERMAL_SPOKE_WIDTH_CONSTRAINT, via,
-                                                        aZone, aLayer );
+                constraint = bds.m_DRCEngine->EvalRules( THERMAL_SPOKE_WIDTH_CONSTRAINT, via, aZone, aLayer );
                 spoke_w = constraint.GetValue().Opt();
 
                 spoke_w = std::min( spoke_w, via->GetWidth( aLayer ) );
@@ -4190,9 +4180,7 @@ void ZONE_FILLER::buildHatchZoneThermalRings( const ZONE* aZone, PCB_LAYER_ID aL
             pad = static_cast<PAD*>( item );
             VECTOR2I padSize = pad->GetSize( aLayer );
             position = pad->ShapePos( aLayer );
-
-            isCircular = ( pad->GetShape( aLayer ) == PAD_SHAPE::CIRCLE
-                           || ( pad->GetShape( aLayer ) == PAD_SHAPE::OVAL && padSize.x == padSize.y ) );
+            isCircular = pad->IsRound( aLayer );
 
             if( isCircular )
                 padRadius = std::max( padSize.x, padSize.y ) / 2;

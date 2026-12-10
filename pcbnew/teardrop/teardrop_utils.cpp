@@ -83,13 +83,7 @@ bool TEARDROP_MANAGER::IsRound( BOARD_ITEM* aItem, PCB_LAYER_ID aLayer )
         return true;
 
     if( aItem->Type() == PCB_PAD_T )
-    {
-        PAD*     pad = static_cast<PAD*>( aItem );
-        VECTOR2I size = pad->GetSize( aLayer );
-
-        return pad->GetShape( aLayer ) == PAD_SHAPE::CIRCLE
-               || ( pad->GetShape( aLayer ) == PAD_SHAPE::OVAL && size.x == size.y );
-    }
+        return static_cast<PAD*>( aItem )->IsRound( aLayer );
 
     return true;
 }

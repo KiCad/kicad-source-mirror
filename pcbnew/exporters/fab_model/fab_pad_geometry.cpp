@@ -81,7 +81,8 @@ PAD_LAYER_GEOMETRY ResolvePadLayer( const PAD& aPad, PCB_LAYER_ID aLayer, int aM
     switch( shape )
     {
     case PAD_SHAPE::CIRCLE:
-    case PAD_SHAPE::OVAL: resolved.SetSize( aLayer, adjustedSize ); break;
+    case PAD_SHAPE::OVAL:
+        resolved.SetSize( aLayer, adjustedSize ); break;
 
     case PAD_SHAPE::RECTANGLE:
         resolved.SetSize( aLayer, adjustedSize );

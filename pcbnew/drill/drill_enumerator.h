@@ -45,14 +45,5 @@ std::vector<DRILL_OPERATION> EnumerateDrillOperations( const BOARD& aBoard,
  */
 std::vector<DRILL_SPAN> EnumerateDrillSpans( const BOARD& aBoard, bool aPadBackdrills = false );
 
-/**
- * Whether a pad's hole is a slot rather than a round drill.
- *
- * One definition, because the drill writers, the chart and the IPC-2581 and ODB++ exporters
- * each used to decide this for themselves and did not agree. A pad whose drill shape is
- * circular but whose X and Y differ was a round hole to the drill files and a slot to the
- * exporters.
- */
-bool IsDrillSlot( const PAD& aPad );
 
 #endif // DRILL_ENUMERATOR_H

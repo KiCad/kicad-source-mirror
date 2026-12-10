@@ -214,17 +214,14 @@ static bool isRoundKeepout( PAD* aPad )
 
     for( PCB_LAYER_ID layer : layers )
     {
-        if( aPad->GetShape( layer ) != PAD_SHAPE::CIRCLE
-            || aPad->GetDrillSize().x < aPad->GetSize( layer ).x )
-        {
+        if( !aPad->IsRound( layer )|| aPad->GetDrillSize().x < aPad->GetSize( layer ).x )
             swallowedByHole = false;
-        }
     }
 
     if( swallowedByHole )
         return true;
 
-    return aPad->GetShape( aPad->Padstack().EffectiveLayerFor( F_Cu ) ) == PAD_SHAPE::CIRCLE
+    return aPad->IsRound( aPad->Padstack().EffectiveLayerFor( F_Cu ) )
            && !( aPad->GetLayerSet() & LSET::AllCuMask() ).any();
 }
 

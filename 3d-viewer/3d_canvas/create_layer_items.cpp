@@ -53,7 +53,7 @@
 void buildPadOutlineAsPolygon( const PAD* aPad, PCB_LAYER_ID aLayer, SHAPE_POLY_SET& aBuffer,
                                int aWidth, int aMaxError, ERROR_LOC aErrorLoc )
 {
-    if( aPad->GetShape( aLayer ) == PAD_SHAPE::CIRCLE )    // Draw a ring
+    if( aPad->IsRound( aLayer ) )    // Draw a ring
     {
         TransformRingToPolygon( aBuffer, aPad->ShapePos( aLayer ), aPad->GetSize( aLayer ).x / 2,
                                 aWidth, aMaxError, aErrorLoc );

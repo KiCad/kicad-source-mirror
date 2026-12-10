@@ -737,7 +737,7 @@ void AR_MATRIX::PlacePad( PAD* aPad, int color, int margin, AR_MATRIX::CELL_OP o
                 int      x = ( aPad->GetSize( effectivePadLayer ).x / 2 ) + margin;
                 int      y = ( aPad->GetSize( effectivePadLayer ).y / 2 ) + margin;
 
-                if( aPad->GetShape( effectivePadLayer ) == PAD_SHAPE::CIRCLE )
+                if( aPad->IsRound( effectivePadLayer ) )
                 {
                     traceFilledCircle( shape_pos.x, shape_pos.y, x, { aOutputLayer }, color, op_logic );
                 }

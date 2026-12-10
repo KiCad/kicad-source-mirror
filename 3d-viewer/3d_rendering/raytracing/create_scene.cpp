@@ -1499,10 +1499,7 @@ void RENDER_3D_RAYTRACE_BASE::backfillPostMachine()
             if( pad->GetAttribute() == PAD_ATTRIB::NPTH )
                 continue;
 
-            if( !pad->HasHole() )
-                continue;
-
-            if( pad->GetDrillShape() != PAD_DRILL_SHAPE::CIRCLE )
+            if( !pad->HasHole() || !pad->IsRoundDrill() )
                 continue;
 
             const SFVEC2F padCenter( pad->GetPosition().x * unitScale,
