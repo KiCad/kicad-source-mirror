@@ -37,7 +37,8 @@ enum
     ID_TAB_CLOSE = wxID_HIGHEST + 1,
     ID_TAB_CLOSE_OTHERS,
     ID_TAB_CLOSE_TO_RIGHT,
-    ID_TAB_CLOSE_ALL
+    ID_TAB_CLOSE_ALL,
+    ID_TAB_PIN
 };
 
 
@@ -641,6 +642,13 @@ void EDITOR_TABS_PANEL::onTabRightDown( wxAuiNotebookEvent& aEvent )
     menu.Append( ID_TAB_CLOSE_OTHERS, _( "Close Other Tabs" ) );
     menu.Append( ID_TAB_CLOSE_TO_RIGHT, _( "Close Tabs to the Right" ) );
     menu.Append( ID_TAB_CLOSE_ALL, _( "Close All Tabs" ) );
+    menu.AppendSeparator();
+    menu.Append( ID_TAB_PIN, _( "Pin Tab" ) );
+
+    const std::vector<EDITOR_TABS_MODEL::ENTRY>& entries = m_model.Entries();
+
+    menu.Enable( ID_TAB_PIN,
+                 m_contextMenuIdx < static_cast<int>( entries.size() ) && entries[m_contextMenuIdx].preview );
 
     menu.Bind( wxEVT_COMMAND_MENU_SELECTED, &EDITOR_TABS_PANEL::onContextMenu, this );
 
@@ -679,6 +687,7 @@ void EDITOR_TABS_PANEL::onContextMenu( wxCommandEvent& aEvent )
     case ID_TAB_CLOSE_OTHERS:   CloseOthers( idx );                             break;
     case ID_TAB_CLOSE_TO_RIGHT: CloseToRight( idx );                            break;
     case ID_TAB_CLOSE_ALL:      CloseAll();                                     break;
+    case ID_TAB_PIN: PromoteTab( idx ); break;
     default:                                                                    break;
     }
 }
