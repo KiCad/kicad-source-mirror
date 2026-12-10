@@ -42,7 +42,7 @@ msgstr ""
 "Project-Id-Version: KiCad i18n Deutsch\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-12-09 21:51+0000\n"
+"PO-Revision-Date: 2026-12-11 09:51+0000\n"
 "Last-Translator: \"Pferd O.\" <pferdob@users.noreply.hosted.weblate.org>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/kicad/master-"
 "source/de/>\n"
@@ -64219,31 +64219,30 @@ msgid "Footprint library not enabled."
 msgstr "Footprintbibliothek nicht aktiviert."
 
 #: pcbnew/footprint_import_reconciler.cpp:418
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "Imported footprint '%s' has %zu differing placed versions; each is kept as "
 "its own library item."
 msgstr ""
-"Importiertes Footprint \"%s\" enthält widersprüchliche "
-"Platzierungsdefinitionen; behalte die Erste."
+"Importierter Footprint \"%s\" enthält %zu abweichende platzierte Versionen; "
+"jede wird als eigenes Bibliothekselement beibehalten."
 
 #: pcbnew/footprint_import_reconciler.cpp:441
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "Imported footprint '%s' from '%s' was renamed to '%s' in the import cache."
 msgstr ""
-"Importiertes Footprint \"%s\" von \"%s\" wurde zu \"%s\" umbenannt, weil "
-"eine andere Bibliothek ein anderes Footprint mit diesem Namen zur Verfügung "
-"stellt."
+"Importierter Footprint \"%s\" aus \"%s\" wurde im Importcache in \"%s\" "
+"umbenannt."
 
 #: pcbnew/footprint_import_reconciler.cpp:524
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "A footprint library named '%s' is already registered; leaving imported "
 "footprints unresolved."
 msgstr ""
-"Eine Footprint-Bibliothek namens \"%s\" ist bereits registriert; importierte "
-"Footprints bleiben ungeklärt."
+"Eine Footprintbibliothek namens \"%s\" ist bereits registriert; importierte "
+"Footprints bleiben unaufgelöst."
 
 #: pcbnew/footprint_import_reconciler.cpp:535
 msgid "Cannot reconcile imported footprints: no KiCad footprint writer."
@@ -64276,11 +64275,12 @@ msgstr ""
 "Bibliothekstabelle."
 
 #: pcbnew/footprint_import_reconciler.cpp:660
-#, fuzzy
 msgid ""
 "Error saving project footprint library table; imported footprints left "
 "unresolved."
-msgstr "Fehler beim Laden der Footprint-Bibliothekstabelle des Projekts."
+msgstr ""
+"Fehler beim Speichern der projektspezifischen Footprint-Bibliothekstabelle; "
+"importierte Footprints bleiben unaufgelöst."
 
 #: pcbnew/footprint_import_reconciler.cpp:701
 #, c-format
@@ -64469,9 +64469,8 @@ msgstr ""
 "Ein Suchbegriff, der eine Zahl ist, wird mit der Pad-Anzahl verglichen."
 
 #: pcbnew/footprint_wizard.cpp:119
-#, fuzzy
 msgid "could not parse wizard info"
-msgstr "konnte Assistenteninfo nicht parsen"
+msgstr "Konnte Assistenteninformationen nicht verarbeiten"
 
 #: pcbnew/footprint_wizard.cpp:133 pcbnew/footprint_wizard.cpp:153
 msgid "Unexpected error with footprint wizard"
@@ -64549,9 +64548,9 @@ msgid "current length"
 msgstr "Aktuelle Länge"
 
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2555
-#, fuzzy, c-format
+#, c-format
 msgid "Skew: %s"
-msgstr "Zielversatz: %s"
+msgstr "Versatz: %s"
 
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2555
 #, c-format
@@ -64598,7 +64597,6 @@ msgid "Full Delay"
 msgstr "Gesamtverzögerung"
 
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2813
-#, fuzzy
 msgid "Net Chain Full Length"
 msgstr "Gesamtlänge der Netzkette"
 
@@ -64753,42 +64751,36 @@ msgid "Tuning"
 msgstr "Abstimmung"
 
 #: pcbnew/generators/pcb_via_stack.cpp:680
-#, fuzzy
 msgid ""
 "The selected microvias have different diameters or hole sizes. A microvia "
 "stack uses one size for every hop."
 msgstr ""
 "Die ausgewählten Microvias haben unterschiedliche Durchmesser oder "
-"Lochgrößen. Ein Microviastapel verwendet eine Größe für jede Stufe."
+"Lochgrößen. Ein Microviastack verwendet für jede Stufe dieselbe Größe."
 
 #: pcbnew/generators/pcb_via_stack.cpp:1192
-#, fuzzy
 msgid "The microvia stack layers are not present on this board."
-msgstr "Die Lagen des Microviastapels sind in dieser Platine nicht vorhanden."
+msgstr "Die Lagen des Microviastacks sind auf dieser Platine nicht vorhanden."
 
 #: pcbnew/generators/pcb_via_stack.cpp:1351
-#, fuzzy
 msgid "Microvia stack location violates DRC."
-msgstr "Via-Position verstößt gegen DRC."
+msgstr "Microviastack-Position verstößt gegen DRC."
 
 #: pcbnew/generators/pcb_via_stack.cpp:1375 pcbnew/tools/pcb_actions.cpp:700
-#, fuzzy
 msgid "Place Microvia Stack"
-msgstr "Mikro-Via platzieren"
+msgstr "Microviastack platzieren"
 
 #: pcbnew/generators/pcb_via_stack.cpp:1633
-#, fuzzy
 msgid "Microvia Stack Properties"
-msgstr "Via-Eigenschaften"
+msgstr "Microviastack-Eigenschaften"
 
 #: pcbnew/generators/pcb_via_stack.cpp:1641
 msgid "End Layer"
 msgstr "Endlage"
 
 #: pcbnew/generators/pcb_via_stack.cpp:1653
-#, fuzzy
 msgid "Use Netclass Values"
-msgstr "Verwende Werte der Netzklasse"
+msgstr "Netzklassenwerte verwenden"
 
 #: pcbnew/generators/pcb_via_stack.cpp:1658
 #: pcbnew/tools/board_inspection_tool.cpp:726
@@ -64816,18 +64808,16 @@ msgid "Drill"
 msgstr "Bohrung"
 
 #: pcbnew/generators/pcb_via_stitch.cpp:1721
-#, fuzzy
 msgid "Plain grid"
-msgstr "Klartext"
+msgstr "Einfaches Raster"
 
 #: pcbnew/generators/pcb_via_stitch.cpp:1722
 msgid "Staggered grid"
 msgstr "Versetztes Raster"
 
 #: pcbnew/generators/pcb_via_stitch.cpp:1723
-#, fuzzy
 msgid "Poisson disk"
-msgstr "Poisson"
+msgstr "Poisson-Disk"
 
 #: pcbnew/generators/pcb_via_stitch.cpp:1743
 msgid "Seed"
@@ -64835,9 +64825,8 @@ msgstr "Startwert"
 
 #: pcbnew/generators/pcb_via_stitch.cpp:1758
 #: pcbnew/widgets/pcb_properties_panel.cpp:1399
-#, fuzzy
 msgid "Guarded Net"
-msgstr "Netz verbergen"
+msgstr "Geschütztes Netz"
 
 #: pcbnew/generators/pcb_via_stitch.h:124
 msgid "Stitching Update"
@@ -65204,11 +65193,11 @@ msgstr ""
 "denselben Namen."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:93
-#, fuzzy, c-format
+#, c-format
 msgid "Net chain assignment '%s' on net '%s' cleared by netlist update."
 msgstr ""
 "Netzkettenzuweisung \"%s\" auf Netz \"%s\" durch Netzlistenaktualisierung "
-"gelöscht."
+"aufgehoben."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:209
 #, c-format
@@ -65632,24 +65621,26 @@ msgid "Changed %s field '%s' to '%s' on variant %s."
 msgstr "%s Feld \"%s\" zu \"%s\" in Variante %s geändert."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:1752
-#, fuzzy, c-format
+#, c-format
 msgid "Remove %s field '%s' override on variant %s (footprint %s)."
-msgstr "Attribut %s \"%s\" von Variante %s (Footprint %s) entfernen."
+msgstr ""
+"Überschreibung von %s Feld \"%s\" in Variante %s (Footprint %s) entfernen."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:1760
-#, fuzzy, c-format
+#, c-format
 msgid "Remove %s field '%s' override on variant %s."
-msgstr "Attribut %s \"%s\" zu Variante %s entfernen."
+msgstr "Überschreibung von %s Feld \"%s\" in Variante %s entfernen."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:1770
-#, fuzzy, c-format
+#, c-format
 msgid "Removed %s field '%s' override on variant %s (footprint %s)."
-msgstr "Attribut %s \"%s\" von Variante %s (Footprint %s) entfernt."
+msgstr ""
+"Überschreibung von %s Feld \"%s\" in Variante %s (Footprint %s) entfernt."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:1778
-#, fuzzy, c-format
+#, c-format
 msgid "Removed %s field '%s' override on variant %s."
-msgstr "Attribut %s \"%s\" von Variante %s entfernt."
+msgstr "Überschreibung von %s Feld \"%s\" in Variante %s entfernt."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:1795
 #, c-format
@@ -66043,9 +66034,8 @@ msgid "Pad Number"
 msgstr "Padnummer"
 
 #: pcbnew/pad.cpp:3782
-#, fuzzy
 msgid "Simulation Electrical Type"
-msgstr "Elektrischen Anschlusstyp anzeigen"
+msgstr "Simulation Elektrischer Typ"
 
 #: pcbnew/pad.cpp:3823
 msgid "Corner Radius Ratio"
@@ -66140,171 +66130,140 @@ msgid "Thermal Relief Gap"
 msgstr "Wärmefallenspalt"
 
 #: pcbnew/pad_utils.cpp:77
-#, fuzzy
 msgid "Pad must have a positive size"
-msgstr "(Pad muss eine positive Größe haben.)"
+msgstr "Pad muss eine positive Größe haben"
 
 #: pcbnew/pad_utils.cpp:89
-#, fuzzy, c-format
+#, c-format
 msgid "PTH pad hole size must be larger than %s"
-msgstr "(Durchsteckpad-Lochgröße muss größer als %s sein)"
+msgstr "Durchsteckpad-Lochgröße muss größer als %s sein"
 
 #: pcbnew/pad_utils.cpp:112
-#, fuzzy
 msgid "PTH pad hole leaves no copper"
-msgstr "(Loch des Durchsteckpads lässt kein Kupfer zurück)"
+msgstr "Loch des Durchsteckpads lässt kein Kupfer übrig"
 
 #: pcbnew/pad_utils.cpp:124
-#, fuzzy
 msgid "PTH pad hole not fully inside copper"
-msgstr "(Durchsteckpadloch nicht vollständig innerhalb von Kupfer)"
+msgstr "Loch des Durchsteckpads nicht vollständig innerhalb des Kupfers"
 
 #: pcbnew/pad_utils.cpp:134
-#, fuzzy
 msgid "pad hole not inside pad shape"
-msgstr "(Pad-Bohrloch nicht innerhalb der Padform)"
+msgstr "Padloch nicht innerhalb der Padform"
 
 #: pcbnew/pad_utils.cpp:142
-#, fuzzy
 msgid "negative local clearance values have no effect"
-msgstr "(Negative lokale Freiraumwerte haben keine Auswirkungen.)"
+msgstr "Negative lokale Freiraumwerte haben keine Auswirkung"
 
 #: pcbnew/pad_utils.cpp:163
-#, fuzzy
 msgid ""
 "negative solder mask clearance is larger than some shape primitives; results "
 "may be surprising"
 msgstr ""
-"(Negativer Lötmaskenfreiraum ist größer als einige Formen; Dies kann zu "
-"unerwarteten Ergebnissen führen)"
+"Negativer Lötstoppmaskenfreiraum ist größer als einige Grundformen; "
+"Ergebnisse können unerwartet sein"
 
 #: pcbnew/pad_utils.cpp:173
-#, fuzzy
 msgid ""
 "negative solder mask clearance is larger than pad; no solder mask will be "
 "generated"
 msgstr ""
-"(Negativer Lötmaskenfreiraum ist größer als das Pad. Es wird keine Lötmaske "
-"erzeugt)"
+"Negativer Lötstoppmaskenfreiraum ist größer als das Pad; es wird keine "
+"Lötstoppmaske erzeugt"
 
 #: pcbnew/pad_utils.cpp:193
-#, fuzzy
 msgid ""
 "negative solder paste margin is larger than pad; no solder paste mask will "
 "be generated"
 msgstr ""
-"(Negativer Lötpastenabstand ist größer als Pad. Es wird keine Lötstoppmaske "
-"erzeugt.)"
+"Negativer Lötpastenabstand ist größer als das Pad; es wird keine "
+"Lötpastenmaske erzeugt"
 
 #: pcbnew/pad_utils.cpp:202
-#, fuzzy
 msgid "negative corner radius is not allowed"
-msgstr "(Negativer Eckradius ist nicht erlaubt.)"
+msgstr "Negativer Eckradius ist nicht erlaubt"
 
 #: pcbnew/pad_utils.cpp:207
-#, fuzzy
 msgid "corner size will make pad circular"
-msgstr "(Eckgröße wird das Pad kreisförmig machen.)"
+msgstr "Eckgröße macht das Pad kreisförmig"
 
 #: pcbnew/pad_utils.cpp:215
-#, fuzzy
 msgid "negative corner chamfer is not allowed"
-msgstr "(Negative Eckfase ist nicht erlaubt.)"
+msgstr "Negative Eckfase ist nicht erlaubt"
 
 #: pcbnew/pad_utils.cpp:220
-#, fuzzy
 msgid "corner chamfer is too large"
-msgstr "(Eckfase ist zu groß.)"
+msgstr "Eckfase ist zu groß"
 
 #: pcbnew/pad_utils.cpp:231
-#, fuzzy
 msgid "trapezoid delta is too large"
-msgstr "(Trapez-Delta ist zu groß)"
+msgstr "Trapez-Delta ist zu groß"
 
 #: pcbnew/pad_utils.cpp:243
-#, fuzzy
 msgid "custom pad shape must resolve to a single polygon"
-msgstr ""
-"(Benutzerdefinierte Padform muss in einzelnes Polygon aufgelöst werden.)"
+msgstr "Benutzerdefinierte Padform muss ein einzelnes Polygon ergeben"
 
 #: pcbnew/pad_utils.cpp:268
-#, fuzzy
 msgid ""
 "plated through holes normally have a copper pad on at least one outer layer"
 msgstr ""
-"(Durchgehende Bohrungen haben normalerweise ein Kupferpad auf mindestens "
-"einer Außenlage.)"
+"Metallisierte Durchgangslöcher haben normalerweise ein Kupferpad auf "
+"mindestens einer Außenlage"
 
 #: pcbnew/pad_utils.cpp:275
-#, fuzzy
 msgid "'fiducial' pads are normally plated"
-msgstr "(\"Passermarken\" haben normalerweise ein Kupferpad)"
+msgstr "\"Passermarken\"-Pads sind normalerweise metallisiert"
 
 #: pcbnew/pad_utils.cpp:280
-#, fuzzy
 msgid "'testpoint' pads are normally plated"
-msgstr "(\"Testpunkt\"-Pads sind normalerweise metallisiert)"
+msgstr "\"Testpunkt\"-Pads sind normalerweise metallisiert"
 
 #: pcbnew/pad_utils.cpp:285
-#, fuzzy
 msgid "'heatsink' pads are normally plated"
-msgstr "(\"Kühlkörper\"-Pads sind normalerweise metallisiert)"
+msgstr "\"Wärmeabführungs\"-Pads sind normalerweise metallisiert"
 
 #: pcbnew/pad_utils.cpp:290
-#, fuzzy
 msgid "'castellated' pads are normally PTH"
-msgstr "(\"Halbloch\"-Pads sind normalerweise Durchkontaktierungen (PTH))"
+msgstr "\"Halbloch\"-Pads sind normalerweise PTH"
 
 #: pcbnew/pad_utils.cpp:295
-#, fuzzy
 msgid "'BGA' property is for SMD pads"
-msgstr "(BGA-Eigenschaft kann nur für SMD-Pads gesetzt werden.)"
+msgstr "Die Eigenschaft \"BGA\" ist für SMD-Pads vorgesehen"
 
 #: pcbnew/pad_utils.cpp:300
-#, fuzzy
 msgid "'mechanical' pads are normally PTH"
-msgstr "(\"Mechanische\" Pads sind normalerweise PTH)"
+msgstr "\"Mechanische\" Pads sind normalerweise PTH"
 
 #: pcbnew/pad_utils.cpp:307
-#, fuzzy
 msgid "'press-fit' pads are normally PTH with round holes"
-msgstr ""
-"(\"Einpress\"-Pads sind normalerweise Durchkontaktierungen (PTH) mit runden "
-"Löchern)"
+msgstr "\"Einpress\"-Pads sind normalerweise PTH mit runden Löchern"
 
 #: pcbnew/pad_utils.cpp:325
-#, fuzzy
 msgid "connector pads normally have no solder paste; use a SMD pad instead"
 msgstr ""
-"(Pads für Steckverbinder haben normalerweise keine Lötpaste; Verwenden Sie "
-"stattdessen ein SMD-Pad.)"
+"Steckverbinderpads haben normalerweise keine Lötpaste; verwenden Sie "
+"stattdessen ein SMD-Pad"
 
 #: pcbnew/pad_utils.cpp:333
-#, fuzzy
 msgid "SMD pad has a hole"
-msgstr "(SMD-Pad hat ein Loch)"
+msgstr "SMD-Pad hat ein Loch"
 
 #: pcbnew/pad_utils.cpp:341
-#, fuzzy
 msgid "SMD pad has copper on both sides of the board"
-msgstr "(SMD-Pad hat auf beiden Platinenseiten Kupfer.)"
+msgstr "SMD-Pad hat Kupfer auf beiden Platinenseiten"
 
 #: pcbnew/pad_utils.cpp:348 pcbnew/pad_utils.cpp:361
-#, fuzzy
 msgid "SMD pad has copper and mask layers on different sides of the board"
 msgstr ""
-"(SMD-Pad hat Kupfer- und Maskenlagen auf unterschiedlichen Platinenseiten.)"
+"SMD-Pad hat Kupfer- und Maskenlagen auf unterschiedlichen Platinenseiten"
 
 #: pcbnew/pad_utils.cpp:353 pcbnew/pad_utils.cpp:366
-#, fuzzy
 msgid "SMD pad has copper and paste layers on different sides of the board"
 msgstr ""
-"(SMD-Pad hat Kupfer- und Pastenlagen auf unterschiedlichen Platinenseiten.)"
+"SMD-Pad hat Kupfer- und Pastenlagen auf unterschiedlichen Platinenseiten"
 
 #: pcbnew/pad_utils.cpp:371
-#, fuzzy
 msgid "SMD pad has no outer layers"
-msgstr "(SMD-Pad hat keine Außenlagen.)"
+msgstr "SMD-Pad hat keine Außenlagen"
 
 #: pcbnew/pcb_barcode.cpp:575
 msgid ""
@@ -66443,7 +66402,6 @@ msgid "Enter a positive length for a driving dimension"
 msgstr "Eine positive Länge für eine steuernde Bemaßung eingeben"
 
 #: pcbnew/pcb_dimension.cpp:2235 pcbnew/widgets/pcb_properties_panel.cpp:1230
-#, fuzzy
 msgid "Value Mode"
 msgstr "Wertmodus"
 
@@ -66510,9 +66468,8 @@ msgid "Drill Map on %s"
 msgstr "Bohrplan auf %s"
 
 #: pcbnew/pcb_drill_map.cpp:219
-#, fuzzy
 msgid "Spans"
-msgstr "Spanisch"
+msgstr "Bereiche"
 
 #: pcbnew/pcb_drill_map.cpp:383
 msgid "Drill Map Properties"
@@ -66527,24 +66484,20 @@ msgid "Offset Y"
 msgstr "Versatz Y"
 
 #: pcbnew/pcb_drill_map.cpp:397
-#, fuzzy
 msgid "Symbol Size"
-msgstr "Symbolfeld"
+msgstr "Symbolgröße"
 
 #: pcbnew/pcb_drill_map.cpp:406 pcbnew/widgets/pcb_properties_panel.cpp:1421
-#, fuzzy
 msgid "Hole Span"
-msgstr "Lochform"
+msgstr "Lochbereich"
 
 #: pcbnew/pcb_drill_map.cpp:410
-#, fuzzy
 msgid "Outline Slots"
-msgstr "Glätte Umriss:"
+msgstr "Schlitze als Umriss"
 
 #: pcbnew/pcb_drill_map.cpp:414
-#, fuzzy
 msgid "Guide Cross"
-msgstr "Cursor verbergen"
+msgstr "Hilfskreuz"
 
 #: pcbnew/pcb_edit_frame.cpp:252
 msgid "KiCad PCB Editor"
@@ -66559,17 +66512,15 @@ msgid "New PCB file is unsaved"
 msgstr "Neue Platinendatei ist nicht gespeichert"
 
 #: pcbnew/pcb_edit_frame.cpp:2239
-#, fuzzy
 msgid "WRL 3D model could not be matched to equivalent STEP model."
 msgstr ""
-"Das %d WRL-3D-Modell konnte keinem entsprechenden STEP-Modell zugeordnet "
-"werden."
+"WRL-3D-Modell konnte keinem entsprechenden STEP-Modell zugeordnet werden."
 
 #: pcbnew/pcb_edit_frame.cpp:2243
-#, fuzzy, c-format
+#, c-format
 msgid "%d WRL 3D models could not be matched to equivalent STEP models."
 msgstr ""
-"Das %d WRL-3D-Modell konnte keinem entsprechenden STEP-Modell zugeordnet "
+"%d WRL-3D-Modelle konnten keinen entsprechenden STEP-Modellen zugeordnet "
 "werden."
 
 #: pcbnew/pcb_edit_frame.cpp:2248
@@ -66666,9 +66617,8 @@ msgid "%s field of %s (%s)"
 msgstr "%s Feld von %s (%s)"
 
 #: pcbnew/pcb_generated_table.cpp:445
-#, fuzzy
 msgid "Table Generator"
-msgstr "Generator"
+msgstr "Tabellengenerator"
 
 #: pcbnew/pcb_generated_table.cpp:451
 msgid "Decimal Places"
@@ -67271,32 +67221,27 @@ msgid "Solidworks PCB files"
 msgstr "Solidworks PCB-Datei"
 
 #: pcbnew/pcb_io/autotrax/autotrax_parser.cpp:75
-#, fuzzy, c-format
+#, c-format
 msgid "Autotrax import, line %d: %s"
 msgstr "Autotrax-Import, Zeile %d: %s"
 
 #: pcbnew/pcb_io/autotrax/autotrax_parser.cpp:112
-#, fuzzy
 msgid "insufficient track fields"
 msgstr "zu wenige Leiterbahnfelder"
 
 #: pcbnew/pcb_io/autotrax/autotrax_parser.cpp:137
-#, fuzzy
 msgid "insufficient arc fields"
 msgstr "zu wenige Bogenfelder"
 
 #: pcbnew/pcb_io/autotrax/autotrax_parser.cpp:162
-#, fuzzy
 msgid "insufficient via fields"
 msgstr "zu wenige Viafelder"
 
 #: pcbnew/pcb_io/autotrax/autotrax_parser.cpp:187
-#, fuzzy
 msgid "insufficient pad fields"
 msgstr "zu wenige Padfelder"
 
 #: pcbnew/pcb_io/autotrax/autotrax_parser.cpp:219
-#, fuzzy
 msgid "insufficient fill fields"
 msgstr "zu wenige Füllfelder"
 
@@ -67305,22 +67250,21 @@ msgid "insufficient text fields"
 msgstr "zu wenige Textfelder"
 
 #: pcbnew/pcb_io/autotrax/autotrax_parser.cpp:316
-#, fuzzy
 msgid "insufficient component fields"
 msgstr "zu wenige Bauteilfelder"
 
 #: pcbnew/pcb_io/autotrax/pcb_io_autotrax.cpp:149
-#, fuzzy, c-format
+#, c-format
 msgid "Could not read file '%s'."
 msgstr "Konnte Datei \"%s\" nicht lesen."
 
 #: pcbnew/pcb_io/autotrax/pcb_io_autotrax.cpp:156
-#, fuzzy, c-format
+#, c-format
 msgid "'%s' is not a valid Protel Autotrax file."
 msgstr "\"%s\" ist keine gültige Protel-Autotrax-Datei."
 
 #: pcbnew/pcb_io/autotrax/pcb_io_autotrax.cpp:198
-#, fuzzy, c-format
+#, c-format
 msgid "Autotrax import: %d pad(s) with a target shape were skipped."
 msgstr "Autotrax-Import: %d Pad(s) mit einer Zielfrom wurden übersprungen."
 
@@ -67340,29 +67284,29 @@ msgstr ""
 "Versorgungslagenverbindung, die nicht importiert wird."
 
 #: pcbnew/pcb_io/autotrax/pcb_io_autotrax.cpp:220
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "Autotrax import: %d item(s) on a layer with no KiCad equivalent were skipped."
 msgstr ""
-"Autotrax-Import: %d Element(e) auf einer Lage ohne KiCad-Equivalent wurden "
+"Autotrax-Import: %d Element(e) auf einer Lage ohne KiCad-Äquivalent wurden "
 "übersprungen."
 
 #: pcbnew/pcb_io/autotrax/pcb_io_autotrax.cpp:722
-#, fuzzy, c-format
+#, c-format
 msgid "Autotrax import: net '%s' node '%s' matches no pad."
-msgstr "Autotrax-Import: Netz \"%s\" Knoten \"%s\" passt zu keinem Pad."
+msgstr ""
+"Autotrax-Import: Netz \"%s\", Knoten \"%s\" stimmt mit keinem Pad überein."
 
 #: pcbnew/pcb_io/autotrax/pcb_io_autotrax.cpp:729
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "Autotrax import: net '%s' node '%s' matches pads in more than one footprint "
 "and was not connected."
 msgstr ""
-"Autotrax-Import: Netz \"%s\" Knoten \"%s\" stimmt mit mehr als einem "
-"Footprint überein und wurde nicht verbunden."
+"Autotrax-Import: Netz \"%s\", Knoten \"%s\" stimmt mit Pads in mehr als "
+"einem Footprint überein und wurde nicht verbunden."
 
 #: pcbnew/pcb_io/autotrax/pcb_io_autotrax.cpp:873
-#, fuzzy
 msgid "Autotrax import: keepout layer used as the board outline."
 msgstr "Autotrax-Import: Sperrflächenlage als Platinenumriss verwendet."
 
@@ -67823,24 +67767,22 @@ msgid "CADSTAR PCB Archive files"
 msgstr "CADSTAR PCB Archivdateien"
 
 #: pcbnew/pcb_io/diptrace/diptrace_pcb_parser.cpp:1069
-#, fuzzy, c-format
+#, c-format
 msgid "DipTrace parse error at offset 0x%06zX: %s"
 msgstr "DipTrace-Analysefehler bei Offset 0x%06zX: %s"
 
 #: pcbnew/pcb_io/diptrace/diptrace_pcb_parser.cpp:1153
-#, fuzzy, c-format
+#, c-format
 msgid "DipTrace: invalid magic length %u (expected 7 or 11)"
-msgstr "DipTrace: ungültige \"Magic\"-Länge %u (erwartet 7 oder 11)"
+msgstr "DipTrace: ungültige Magic-Länge %u (7 oder 11 erwartet)"
 
 #: pcbnew/pcb_io/diptrace/diptrace_pcb_parser.cpp:1159
-#, fuzzy
 msgid "DipTrace: not a valid .dip board file (bad magic)"
-msgstr "DipTrace: keine gültige .dip Platinendatei (fehlerhaftes \"Magic\")"
+msgstr "DipTrace: keine gültige .dip-Platinendatei (fehlerhafte Magic-Kennung)"
 
 #: pcbnew/pcb_io/diptrace/diptrace_pcb_parser.cpp:1175
-#, fuzzy
 msgid "DipTrace: invalid legacy board version suffix"
-msgstr "DipTrace: ungültiges Suffix einer veralteten Platinenversion"
+msgstr "DipTrace: ungültiges Versionssuffix im veralteten Platinenformat"
 
 #: pcbnew/pcb_io/diptrace/diptrace_pcb_parser.cpp:1218
 #, c-format
@@ -67853,52 +67795,51 @@ msgid "DipTrace import: invalid layer count %d."
 msgstr "DipTrace-Import: ungültige Lagenanzahl %d."
 
 #: pcbnew/pcb_io/diptrace/diptrace_pcb_parser.cpp:1354
-#, fuzzy, c-format
+#, c-format
 msgid "DipTrace: invalid pattern-name group count %d at offset 0x%06zX"
-msgstr ""
-"DipTrace: ungültige Gruppenanzahl von Musternamen %d bei Offset 0x%06zX"
+msgstr "DipTrace: ungültige Gruppenanzahl von Musternamen %d bei Offset 0x%06zX"
 
 #: pcbnew/pcb_io/diptrace/diptrace_pcb_parser.cpp:1365
-#, fuzzy, c-format
+#, c-format
 msgid "DipTrace: invalid pattern-name block count %d"
 msgstr "DipTrace: ungültige Blockanzahl von Musternamen %d"
 
 #: pcbnew/pcb_io/diptrace/diptrace_pcb_parser.cpp:1380
-#, fuzzy, c-format
+#, c-format
 msgid "DipTrace: invalid pattern-style group count %d at offset 0x%06zX"
 msgstr ""
 "DipTrace: ungültige Gruppenanzahl von Musterstilen %d bei Offset 0x%06zX"
 
 #: pcbnew/pcb_io/diptrace/diptrace_pcb_parser.cpp:1400
-#, fuzzy, c-format
+#, c-format
 msgid "DipTrace: invalid pattern-style entry count %d"
-msgstr "DipTrace: ungültige Anzahl an Einträgen von Musterstilen %d"
+msgstr "DipTrace: ungültige Anzahl von Musterstileinträgen %d"
 
 #: pcbnew/pcb_io/diptrace/diptrace_pcb_parser.cpp:1417
-#, fuzzy, c-format
+#, c-format
 msgid "DipTrace: invalid implicit pattern-style entry count %d"
-msgstr "DipTrace: ungültige implizite Anzahl an Einträgen von Musterstilen %d"
+msgstr "DipTrace: ungültige Anzahl impliziter Musterstileinträge %d"
 
 #: pcbnew/pcb_io/diptrace/diptrace_pcb_parser.cpp:1496
-#, fuzzy, c-format
+#, c-format
 msgid "DipTrace: invalid design-rule extra count %d"
-msgstr "DipTrace: ungültige zusätzliche Anzahl von Designregeln %d"
+msgstr "DipTrace: ungültige Anzahl zusätzlicher Designregeln %d"
 
 #: pcbnew/pcb_io/diptrace/diptrace_pcb_parser.cpp:1521
-#, fuzzy, c-format
+#, c-format
 msgid "DipTrace: invalid ruleset transition marker at 0x%06zX"
-msgstr "DipTrace: ungültige Übergangsmarkierung von Regelsätzen bei 0x%06zX"
+msgstr "DipTrace: ungültiger Marker für Regelsatzübergang bei 0x%06zX"
 
 #: pcbnew/pcb_io/diptrace/diptrace_pcb_parser.cpp:2085
-#, fuzzy, c-format
+#, c-format
 msgid "DipTrace: invalid component flag byte %u at boundary 0x%06zX"
 msgstr ""
-"DipTrace: ungültiges Byte einer Bauteilkennzeichnung %u bei Grenze 0x%06zX"
+"DipTrace: ungültiges Kennzeichnungsbyte %u des Bauteils bei Grenze 0x%06zX"
 
 #: pcbnew/pcb_io/diptrace/diptrace_pcb_parser.cpp:3314
-#, fuzzy, c-format
+#, c-format
 msgid "DipTrace: text object [%d] parse error: %s"
-msgstr "DipTrace: Textobjekt [%d] Analysefehler: %s"
+msgstr "DipTrace: Analysefehler bei Textobjekt [%d]: %s"
 
 #: pcbnew/pcb_io/diptrace/diptrace_pcb_parser.cpp:3393
 #, fuzzy, c-format
