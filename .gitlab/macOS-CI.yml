@@ -13,15 +13,11 @@ macos_build:
   script:
     - mkdir -p build/macos
     - cd build/macos
-    # The shared toolchain file follows kicad-mac-builder master, which no longer bundles Python
-    - export PY_FW=/Users/$USER/kicad-mac-builder/build/python-dest/Library/Frameworks/Python.framework
+    # kicad-mac-builder master no longer builds Python or wxPython, so 10.0 keeps its own
+    # Python 3.9 / wxPython / wx 3.2.4 stack and toolchain outside the builder tree
     - cmake
       -G Ninja
-      -DCMAKE_TOOLCHAIN_FILE=/Users/$USER/kicad-mac-builder/toolchain/kicad-mac-builder.cmake
-      -DPYTHON_EXECUTABLE=$PY_FW/Versions/Current/bin/python3
-      -DPYTHON_INCLUDE_DIR=$PY_FW/Versions/Current/include/python3.9
-      -DPYTHON_LIBRARY=$PY_FW/Versions/Current/lib/libpython3.9.dylib
-      -DPYTHON_FRAMEWORK=$PY_FW
+      -DCMAKE_TOOLCHAIN_FILE=/Users/$USER/kicad-10-deps/kicad-10.cmake
       ../../
     - cmake --build . 2>&1 | tee compilation_log.txt
     - cd ../../
