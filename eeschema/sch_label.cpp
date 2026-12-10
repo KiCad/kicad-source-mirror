@@ -1826,8 +1826,7 @@ SCH_DIRECTIVE_LABEL::SCH_DIRECTIVE_LABEL( const SCH_DIRECTIVE_LABEL& aClassLabel
 
 SCH_DIRECTIVE_LABEL::~SCH_DIRECTIVE_LABEL()
 {
-    for( SCH_RULE_AREA* ruleArea : m_connected_rule_areas )
-        ruleArea->RemoveDirective( this );
+    ClearConnectedRuleAreas();
 }
 
 
@@ -2124,6 +2123,9 @@ void SCH_DIRECTIVE_LABEL::AddConnectedRuleArea( SCH_RULE_AREA* aRuleArea )
 
 void SCH_DIRECTIVE_LABEL::ClearConnectedRuleAreas()
 {
+    for( SCH_RULE_AREA* area : m_connected_rule_areas )
+        area->RemoveDirective( this );
+
     m_connected_rule_areas.clear();
 }
 

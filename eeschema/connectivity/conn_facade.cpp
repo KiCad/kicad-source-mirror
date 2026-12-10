@@ -735,7 +735,7 @@ void FACADE::Recalculate( SCHEMATIC& aSchematic, bool aRebuild,
                         directive->ClearConnectedRuleAreas();
 
                         for( SCH_RULE_AREA* area : areas )
-                            directive->AddConnectedRuleArea( area );
+                            area->AddDirective( directive );
 
                         differs = true;
                     }

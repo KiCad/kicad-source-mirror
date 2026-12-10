@@ -139,4 +139,60 @@ BOOST_AUTO_TEST_CASE( CacheRefreshClearsReciprocalLinks )
 }
 
 
+BOOST_AUTO_TEST_CASE( RuleAreaMembershipAcrossScreenRemoval )
+{
+    SCHEMATIC  schematic( nullptr );
+    SCH_SCREEN screen( &schematic );
+    auto*      area = new SCH_RULE_AREA();
+    auto*      wire = new SCH_LINE( VECTOR2I( 2000000, 2000000 ), LAYER_WIRE );
+    auto*      directive = new SCH_DIRECTIVE_LABEL( VECTOR2I( 0, 2000000 ) );
+
+    area->SetPolyPoints( { { 0, 0 }, { 10000000, 0 }, { 10000000, 10000000 }, { 0, 10000000 } } );
+    wire->SetEndPoint( VECTOR2I( 4000000, 2000000 ) );
+    screen.Append( area );
+    screen.Append( wire );
+    screen.Append( directive );
+
+    std::unordered_set<SCH_SCREEN*> screens = { &screen };
+    SCH_RULE_AREA::UpdateRuleAreasInScreens( screens, nullptr );
+    // A property edit can temporarily take an item out of the spatial index.
+    BOOST_REQUIRE( screen.Remove( wire ) );
+    screen.Append( wire );
+    BOOST_REQUIRE( area->GetContainedItems().contains( wire ) );
+    BOOST_REQUIRE( area->GetDirectives().contains( directive ) );
+    BOOST_REQUIRE( wire->GetRuleAreaCache().contains( area ) );
+    BOOST_REQUIRE( directive->GetConnectedRuleAreas().contains( area ) );
+
+    // Removed items remain alive while held by undo history.
+    BOOST_REQUIRE( screen.Remove( wire ) );
+    BOOST_REQUIRE( screen.Remove( directive ) );
+    SCH_RULE_AREA::UpdateRuleAreasInScreens( screens, nullptr );
+    BOOST_CHECK( area->GetContainedItems().empty() );
+    BOOST_CHECK( area->GetDirectives().empty() );
+    BOOST_CHECK( wire->GetRuleAreaCache().empty() );
+    BOOST_CHECK( directive->GetConnectedRuleAreas().empty() );
+
+    screen.Append( wire );
+    screen.Append( directive );
+    SCH_RULE_AREA::UpdateRuleAreasInScreens( screens, nullptr );
+    BOOST_REQUIRE( area->GetContainedItems().contains( wire ) );
+    BOOST_REQUIRE( area->GetDirectives().contains( directive ) );
+
+    BOOST_REQUIRE( screen.Remove( area ) );
+    SCH_RULE_AREA::UpdateRuleAreasInScreens( screens, nullptr );
+    BOOST_CHECK( wire->GetRuleAreaCache().empty() );
+    BOOST_CHECK( directive->GetConnectedRuleAreas().empty() );
+    BOOST_CHECK( area->GetContainedItems().empty() );
+    BOOST_CHECK( area->GetDirectives().empty() );
+    BOOST_CHECK( area->GetPastContainedItems().contains( wire->m_Uuid ) );
+
+    area->Move( VECTOR2I( 20000000, 0 ) );
+    screen.Append( area );
+    auto changedAreas = SCH_RULE_AREA::UpdateRuleAreasInScreens( screens, nullptr );
+    BOOST_CHECK_EQUAL( changedAreas.size(), 1u );
+    BOOST_CHECK( area->GetPastContainedItems().contains( wire->m_Uuid ) );
+    BOOST_CHECK( area->GetContainedItems().empty() );
+}
+
+
 BOOST_AUTO_TEST_SUITE_END()

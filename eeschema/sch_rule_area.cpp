@@ -47,11 +47,7 @@ SCH_RULE_AREA::~SCH_RULE_AREA()
 {
     // Break bidirectional references so that items destroyed after this rule area
     // don't try to call RemoveItem() on freed memory.
-    for( SCH_ITEM* item : m_items )
-        item->RemoveRuleAreaFromCache( this );
-
-    for( SCH_DIRECTIVE_LABEL* label : m_directives )
-        label->RemoveConnectedRuleArea( this );
+    removeReciprocalLinks();
 }
 
 
@@ -525,6 +521,16 @@ void SCH_RULE_AREA::resetCaches()
 }
 
 
+void SCH_RULE_AREA::removeReciprocalLinks()
+{
+    for( SCH_ITEM* item : m_items )
+        item->RemoveRuleAreaFromCache( this );
+
+    for( SCH_DIRECTIVE_LABEL* label : m_directives )
+        label->RemoveConnectedRuleArea( this );
+}
+
+
 void SCH_RULE_AREA::RefreshContainedItemsAndDirectives( SCH_SCREEN* screen )
 {
     EE_RTREE&   items = screen->Items();
@@ -541,7 +547,10 @@ void SCH_RULE_AREA::RefreshContainedItemsAndDirectives( SCH_SCREEN* screen )
         assert( labelConnectionPoints.size() == 1 );
 
         if( GetPolyShape().CollideEdge( labelConnectionPoints[0], nullptr, 5 ) )
-            addDirective( label );
+        {
+            AddDirective( label );
+            m_directiveIDs.insert( label->m_Uuid );
+        }
     }
 
     // Next find any connectable items which lie within the rule area
@@ -603,16 +612,35 @@ SCH_RULE_AREA::UpdateRuleAreasInScreens( std::unordered_set<SCH_SCREEN*>& screen
 {
     std::vector<std::pair<SCH_RULE_AREA*, SCH_SCREEN*>> forceUpdateRuleAreas;
 
+    auto clearItem = []( SCH_ITEM* item )
+    {
+        // Any remaining area is outside the screen being refreshed. Preserve the item's
+        // ID so incremental connectivity can still find former members of a removed area.
+        for( SCH_RULE_AREA* area : item->GetRuleAreaCache() )
+        {
+            area->m_items.erase( item );
+            area->m_prev_items.insert( item->m_Uuid );
+        }
+
+        item->ClearRuleAreasCache();
+    };
+
     for( SCH_SCREEN* screen : screens )
     {
         // First reset all item caches - must be done first to ensure two rule areas
         // on the same item don't overwrite each other's caches.  Pins are owned by
         // symbols and are not in the screen's item tree, so clear them through their parent.
+        for( SCH_ITEM* item : screen->Items().OfType( SCH_RULE_AREA_T ) )
+        {
+            SCH_RULE_AREA* area = static_cast<SCH_RULE_AREA*>( item );
+
+            // An area can still have members held by undo history, outside the screen's item tree.
+            area->removeReciprocalLinks();
+            area->resetCaches();
+        }
+
         for( SCH_ITEM* item : screen->Items() )
         {
-            if( item->Type() == SCH_RULE_AREA_T )
-                static_cast<SCH_RULE_AREA*>( item )->resetCaches();
-
             if( item->Type() == SCH_DIRECTIVE_LABEL_T )
             {
                 static_cast<SCH_DIRECTIVE_LABEL*>( item )->ClearConnectedRuleAreas();
@@ -621,17 +649,10 @@ SCH_RULE_AREA::UpdateRuleAreasInScreens( std::unordered_set<SCH_SCREEN*>& screen
                     view->Update( item, KIGFX::REPAINT );
             }
 
-            item->ClearRuleAreasCache();
+            clearItem( item );
 
             if( item->Type() == SCH_SYMBOL_T )
-            {
-                item->RunOnChildren(
-                        []( SCH_ITEM* aChild )
-                        {
-                            aChild->ClearRuleAreasCache();
-                        },
-                        RECURSE_MODE::NO_RECURSE );
-            }
+                item->RunOnChildren( clearItem, RECURSE_MODE::NO_RECURSE );
         }
 
         // Secondly refresh the contained items
@@ -720,11 +741,10 @@ void SCH_RULE_AREA::GetMsgPanelInfo( EDA_DRAW_FRAME* aFrame, std::vector<MSG_PAN
 }
 
 
-void SCH_RULE_AREA::addDirective( SCH_DIRECTIVE_LABEL* label )
+void SCH_RULE_AREA::AddDirective( SCH_DIRECTIVE_LABEL* aLabel )
 {
-    label->AddConnectedRuleArea( this );
-    m_directives.insert( label );
-    m_directiveIDs.insert( label->m_Uuid );
+    aLabel->AddConnectedRuleArea( this );
+    m_directives.insert( aLabel );
 }
 
 

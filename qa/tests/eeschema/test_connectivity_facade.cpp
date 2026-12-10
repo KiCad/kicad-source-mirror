@@ -375,6 +375,9 @@ BOOST_AUTO_TEST_CASE( RecalculationRestoresNativeDirectiveAttachments )
         {
             expected.emplace( directive, areas );
             directive->ClearConnectedRuleAreas();
+
+            for( SCH_RULE_AREA* area : areas )
+                BOOST_CHECK( !area->GetDirectives().contains( directive ) );
         }
     }
 
@@ -388,6 +391,9 @@ BOOST_AUTO_TEST_CASE( RecalculationRestoresNativeDirectiveAttachments )
     {
         BOOST_CHECK( directive->GetConnectedRuleAreas() == areas );
         BOOST_CHECK( !directive->IsDangling() );
+
+        for( SCH_RULE_AREA* area : areas )
+            BOOST_CHECK( area->GetDirectives().contains( directive ) );
     }
 }
 
