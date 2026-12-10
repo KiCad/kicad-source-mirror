@@ -2924,7 +2924,7 @@ ALTIUM_PCB::HelperEmbedBody6Model( FOOTPRINT* aFootprint, const std::vector<STEP
     }
 
     // The name tells a generated body apart from a model that came with the design
-    const wxString modelName = wxT( "altium_body_" ) + hash.digest().ToString() + wxT( ".step" );
+    const wxString modelName = wxString::Format( wxT( "altium_body_%d.step" ), hash.digest().ToString() );
 
     EMBEDDED_FILES* embeddedFiles = aFootprint->GetEmbeddedFiles();
     const auto&     files = embeddedFiles->EmbeddedFileMap();
