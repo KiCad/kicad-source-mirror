@@ -16,7 +16,7 @@ msgstr ""
 "Project-Id-Version: kicad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:00-0700\n"
-"PO-Revision-Date: 2026-12-09 21:51+0000\n"
+"PO-Revision-Date: 2026-12-11 09:51+0000\n"
 "Last-Translator: 2tama3 <2tama3@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/kicad/v10/ja/>\n"
 "Language: ja\n"
@@ -2346,7 +2346,7 @@ msgstr "デザイン ブロックに有効なライブラリ ID がありませ�
 
 #: common/design_block_io.cpp:402
 msgid "Design block does not have a schematic or board file."
-msgstr "デザイン ブロックには回路図またはPCB ファイルがありません。"
+msgstr "デザイン ブロックには回路図または基板ファイルがありません。"
 
 #: common/design_block_io.cpp:411
 #, c-format
