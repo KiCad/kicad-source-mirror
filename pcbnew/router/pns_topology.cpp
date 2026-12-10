@@ -1236,7 +1236,7 @@ bool clusterOrderTieLess( const ITEM* aA, const ITEM* aB )
 
 const TOPOLOGY::CLUSTER TOPOLOGY::AssembleCluster( ITEM* aStart, int aLayer, double aAreaExpansionLimit,
                                                   NET_HANDLE aExcludedNet, int aOverrideClearance,
-                                                  size_t aMaxItems )
+                                                  size_t aMaxItems, bool aOverrideExemptPairs )
 {
     CLUSTER cluster;
     std::deque<ITEM*> pending;
@@ -1245,6 +1245,7 @@ const TOPOLOGY::CLUSTER TOPOLOGY::AssembleCluster( ITEM* aStart, int aLayer, dou
 
     opts.m_differentNetsOnly = false;
     opts.SetFixedClearanceOverride( aOverrideClearance );
+    opts.m_overrideExemptPairs = aOverrideExemptPairs;
 
     pending.push_back( aStart );
 
@@ -1264,6 +1265,10 @@ const TOPOLOGY::CLUSTER TOPOLOGY::AssembleCluster( ITEM* aStart, int aLayer, dou
 
     RULE_RESOLVER* resolver = m_world->GetRuleResolver();
     std::vector<std::pair<CLUSTER_ORDER_KEY, const OBSTACLE*>> sortedObstacles;
+
+    // Members that only collide through an exempt pair join but never expand, so a same-net run
+    // cannot pull in its whole neighbourhood
+    std::unordered_set<ITEM*> leaves;
 
     while( !pending.empty() )
     {
@@ -1286,8 +1291,8 @@ const TOPOLOGY::CLUSTER TOPOLOGY::AssembleCluster( ITEM* aStart, int aLayer, dou
 
         for( const OBSTACLE& obs : obstacles )
         {
-            // Uncapped clusters ignore known items, so only new ones need ordering
-            if( aAreaExpansionLimit <= 0.0 && processed.count( obs.m_item ) )
+            // Uncapped clusters ignore known items other than leaves, so only those need ordering
+            if( aAreaExpansionLimit <= 0.0 && processed.count( obs.m_item ) && !leaves.count( obs.m_item ) )
                 continue;
 
             sortedObstacles.emplace_back( clusterOrderKey( obs.m_item, aLayer, resolver ), &obs );
@@ -1333,18 +1338,31 @@ const TOPOLOGY::CLUSTER TOPOLOGY::AssembleCluster( ITEM* aStart, int aLayer, dou
                     break;
             }
 
-            if( processed.find( obs.m_item ) == processed.end() &&
-                obs.m_item->Layers().Overlaps( aLayer ) && !( obs.m_item->Marker() & MK_HEAD ) )
+            if( !obs.m_item->Layers().Overlaps( aLayer ) || ( obs.m_item->Marker() & MK_HEAD ) )
+                continue;
+
+            const bool exemptLink =
+                    aOverrideExemptPairs && resolver->Clearance( top, obs.m_item, opts.m_useClearanceEpsilon ) <= 0;
+
+            if( processed.find( obs.m_item ) == processed.end() )
             {
                 processed.insert( obs.m_item );
                 cluster.m_items.push_back( obs.m_item );
-                pending.push_back( obs.m_item );
+
+                if( exemptLink )
+                    leaves.insert( obs.m_item );
+                else
+                    pending.push_back( obs.m_item );
 
                 if( aMaxItems && cluster.m_items.size() > aMaxItems )
                 {
                     cluster.m_truncated = true;
                     return cluster;
                 }
+            }
+            else if( !exemptLink && leaves.erase( obs.m_item ) )
+            {
+                pending.push_back( obs.m_item );
             }
         }
     }

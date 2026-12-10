@@ -171,7 +171,7 @@ bool WALKAROUND::singleStep()
             if( !overflows )
             {
                 pendingClusters[ i ] = topo.AssembleCluster( obstacle->m_item, line.Layer(), 0.0, line.Net(),
-                                                             clusterMargin, MaxMarginClusterItems );
+                                                             clusterMargin, MaxMarginClusterItems, m_clusterSameNet );
 
                 if( pendingClusters[ i ].m_truncated )
                 {
@@ -194,7 +194,7 @@ bool WALKAROUND::singleStep()
             if( overflows )
             {
                 pendingClusters[ i ] = topo.AssembleCluster( obstacle->m_item, line.Layer(), 0.0, line.Net(),
-                                                             RuleClearanceOverride );
+                                                             RuleClearanceOverride, 0, m_clusterSameNet );
             }
         }
         else

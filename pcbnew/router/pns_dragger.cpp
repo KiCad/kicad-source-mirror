@@ -713,6 +713,7 @@ bool DRAGGER::tryWalkaround( NODE* aNode, LINE& aOrig, LINE& aWalk )
     walkaround.SetIterationLimit( Settings().WalkaroundIterationLimit() );
     walkaround.SetLengthLimit( true, 30.0 );
     walkaround.SetAllowedPolicies( { WALKAROUND::WP_SHORTEST } );
+    walkaround.SetClusterSameNet( true );
 
     aWalk = aOrig;
 
