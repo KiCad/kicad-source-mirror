@@ -176,6 +176,28 @@ BOOST_AUTO_TEST_CASE( CreateProjectRenamesDirectories )
 }
 
 
+// Regression test for https://gitlab.com/kicad/code/kicad/-/issues/25250
+BOOST_AUTO_TEST_CASE( DestinationPathComponentMatchingTemplateIsKept )
+{
+    CreateTemplateStructure( "probe", {}, { "probe.kicad_pro" } );
+
+    fs::path destPath = m_tempDir / "out" / "probe" / "test";
+
+    PROJECT_TEMPLATE tmpl( FromFsPath( m_tempDir / "probe" ) );
+
+    wxFileName newProjectPath;
+    newProjectPath.SetPath( FromFsPath( destPath ) );
+    newProjectPath.SetName( wxS( "test" ) );
+    newProjectPath.SetExt( wxS( "kicad_pro" ) );
+
+    std::vector<wxFileName> destFiles;
+    tmpl.GetDestinationFiles( newProjectPath, destFiles );
+
+    BOOST_REQUIRE_EQUAL( destFiles.size(), 1u );
+    BOOST_CHECK_EQUAL( destFiles[0].GetFullPath(), FromFsPath( destPath / "test.kicad_pro" ) );
+}
+
+
 BOOST_AUTO_TEST_CASE( ExactMatchDirectoryRenamed )
 {
     // Test that a directory exactly matching the template name is renamed

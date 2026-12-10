@@ -147,6 +147,11 @@ protected:
     wxString   m_title;
     wxString   m_error;
 
+private:
+    /// Renames only the subdirectories that came from the template. The destination path is not changed.
+    wxString mapToProjectPath( const wxFileName& aSrcFile, const wxString& aBasename,
+                               const wxFileName& aNewProjectPath ) const;
+
 public:
 
     /**
