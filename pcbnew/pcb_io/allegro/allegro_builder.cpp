@@ -1407,8 +1407,8 @@ int BOARD_BUILDER::scale( int aValue ) const
 VECTOR2I BOARD_BUILDER::scaleSize( const VECTOR2I& aSize ) const
 {
     return VECTOR2I{
-        clampForScale( std::abs( aSize.x ) * m_scale ),
-        clampForScale( std::abs( aSize.y ) * m_scale ),
+        clampForScale( std::abs( static_cast<double>( aSize.x ) ) * m_scale ),
+        clampForScale( std::abs( static_cast<double>( aSize.y ) ) * m_scale ),
     };
 }
 
@@ -2918,6 +2918,26 @@ const BLK_0x07_COMPONENT_INST* BOARD_BUILDER::getFpInstRef( const BLK_0x2D_FOOTP
 }
 
 
+// Opening shape and size in Allegro units, or nothing when W and H do not describe the outline
+static std::optional<std::pair<PAD_SHAPE, VECTOR2I>> techOpening( const PADSTACK_COMPONENT& aComp )
+{
+    const VECTOR2I size{ aComp.m_W, aComp.m_H };
+
+    switch( aComp.m_Type )
+    {
+    case PADSTACK_COMPONENT::TYPE_SQUARE: return std::pair( PAD_SHAPE::RECTANGLE, VECTOR2I{ aComp.m_W, aComp.m_W } );
+    case PADSTACK_COMPONENT::TYPE_RECTANGLE: return std::pair( PAD_SHAPE::RECTANGLE, size );
+    case PADSTACK_COMPONENT::TYPE_CIRCLE: return std::pair( PAD_SHAPE::CIRCLE, size );
+    case PADSTACK_COMPONENT::TYPE_OBLONG_X:
+    case PADSTACK_COMPONENT::TYPE_OBLONG_Y: return std::pair( PAD_SHAPE::OVAL, size );
+    case PADSTACK_COMPONENT::TYPE_ROUNDED_RECTANGLE: return std::pair( PAD_SHAPE::ROUNDRECT, size );
+    case PADSTACK_COMPONENT::TYPE_CHAMFERED_RECTANGLE:
+    case PADSTACK_COMPONENT::TYPE_OCTAGON: return std::pair( PAD_SHAPE::CHAMFERED_RECT, size );
+    default: return std::nullopt;
+    }
+}
+
+
 std::vector<std::unique_ptr<BOARD_ITEM>> BOARD_BUILDER::buildPadItems( const BLK_0x1C_PADSTACK& aPadstack,
                                                                        FOOTPRINT& aFp, const wxString& aPadName,
                                                                        int aNetcode, bool aBackSide )
@@ -3419,45 +3439,88 @@ std::vector<std::unique_ptr<BOARD_ITEM>> BOARD_BUILDER::buildPadItems( const BLK
                 } );
     }
 
+    const auto techLayerForSlot =
+            [&]( size_t aSlot ) -> PCB_LAYER_ID
+            {
+                using SLOTS = BLK_0x1C_PADSTACK::SLOTS;
+
+                if( m_brdDb.m_FmtVer < FMT_VER::V_172 )
+                {
+                    switch( aSlot )
+                    {
+                    case SLOTS::SOLDERMASK_TOP_V16X: return F_Mask;
+                    case SLOTS::SOLDERMASK_BOT_V16X: return B_Mask;
+                    case SLOTS::PASTEMASK_TOP_V16X: return F_Paste;
+                    default: return UNDEFINED_LAYER;
+                    }
+                }
+
+                switch( aSlot )
+                {
+                case SLOTS::SOLDERMASK_TOP_V17X: return F_Mask;
+                case SLOTS::SOLDERMASK_BOT_V17X: return B_Mask;
+                case SLOTS::PASTEMASK_TOP_V17X: return F_Paste;
+                case SLOTS::PASTEMASK_BOT_V17X: return B_Paste;
+                default: return UNDEFINED_LAYER;
+                }
+            };
+
+    std::optional<int> maskMargin;
+    std::optional<int> pasteMargin;
+    bool               maskKnown = true;
+    bool               pasteKnown = true;
+
     // Now, for each technical layer, we see if we can include it into the existing padstack, or if we need to add
     // it as a standalone pad
     for( size_t i = 0; i < aPadstack.m_NumFixedCompEntries; ++i )
     {
         const ALLEGRO::PADSTACK_COMPONENT& psComp = aPadstack.m_Components[i];
+        const PCB_LAYER_ID                 techLayer = techLayerForSlot( i );
 
         // Knock off known layers that are clearly null
-        if( psComp.m_Type == PADSTACK_COMPONENT::TYPE_NULL)
+        if( psComp.m_Type == PADSTACK_COMPONENT::TYPE_NULL )
         {
-            if( m_brdDb.m_FmtVer < FMT_VER::V_172 )
-            {
-                if( i == BLK_0x1C_PADSTACK::SLOTS::SOLDERMASK_TOP_V16X )
-                    pad->SetLayerSet( pad->GetLayerSet().reset( F_Mask ) );
-                else if( i == BLK_0x1C_PADSTACK::SLOTS::SOLDERMASK_BOT_V16X )
-                    pad->SetLayerSet( pad->GetLayerSet().reset( B_Mask ) );
-                else if( i == BLK_0x1C_PADSTACK::SLOTS::PASTEMASK_TOP_V16X )
-                    pad->SetLayerSet( pad->GetLayerSet().reset( F_Paste ) );
-            }
-            else
-            {
-                if( i == BLK_0x1C_PADSTACK::SLOTS::SOLDERMASK_TOP_V17X )
-                    pad->SetLayerSet( pad->GetLayerSet().reset( F_Mask ) );
-                else if( i == BLK_0x1C_PADSTACK::SLOTS::SOLDERMASK_BOT_V17X )
-                    pad->SetLayerSet( pad->GetLayerSet().reset( B_Mask ) );
-                else if( i == BLK_0x1C_PADSTACK::SLOTS::PASTEMASK_TOP_V17X )
-                    pad->SetLayerSet( pad->GetLayerSet().reset( F_Paste ) );
-                else if( i == BLK_0x1C_PADSTACK::SLOTS::PASTEMASK_BOT_V17X )
-                    pad->SetLayerSet( pad->GetLayerSet().reset( B_Paste ) );
-            }
+            if( techLayer != UNDEFINED_LAYER )
+                pad->SetLayerSet( pad->GetLayerSet().reset( techLayer ) );
 
             continue;
         }
 
-        // All fixed slots are technical layers (solder mask, paste mask, film mask,
-        // assembly variant, etc). Custom mask expansion extraction is not yet implemented;
-        // KiCad's default pad-matches-mask behavior applies.
         wxLogTrace( traceAllegroBuilder, wxT( "Fixed padstack slot %zu: type=%d, W=%d, H=%d" ),
                     i, static_cast<int>( psComp.m_Type ), psComp.m_W, psComp.m_H );
+
+        if( techLayer == UNDEFINED_LAYER || !pad->GetLayerSet().Contains( techLayer ) )
+            continue;
+
+        const PCB_LAYER_ID cuLayer = IsFrontLayer( techLayer ) ? F_Cu : B_Cu;
+        const bool         isMask = IsSolderMaskLayer( techLayer );
+        const auto         opening = techOpening( psComp );
+
+        // A margin can only grow or shrink the copper outline in place
+        if( !opening || opening->first != pad->GetShape( cuLayer )
+            || scale( VECTOR2I{ psComp.m_OffsetX, psComp.m_OffsetY } ) != pad->GetOffset( cuLayer ) )
+        {
+            wxLogTrace( traceAllegroBuilder, wxT( "Padstack %s: slot %zu opening is not a margin of the copper" ),
+                        padStackName, i );
+            ( isMask ? maskKnown : pasteKnown ) = false;
+            continue;
+        }
+
+        const VECTOR2I cuSize = pad->GetSize( cuLayer );
+        const VECTOR2I size = scaleSize( opening->second );
+
+        // One margin covers both axes, so the smaller keeps the opening inside Allegro's
+        const int margin = std::min( size.x - cuSize.x, size.y - cuSize.y ) / 2;
+
+        std::optional<int>& slotMargin = isMask ? maskMargin : pasteMargin;
+        slotMargin = std::min( slotMargin.value_or( margin ), margin );
     }
+
+    if( maskKnown && maskMargin.value_or( 0 ) != 0 )
+        pad->SetLocalSolderMaskMargin( maskMargin );
+
+    if( pasteKnown && pasteMargin.value_or( 0 ) != 0 )
+        pad->SetLocalSolderPasteMargin( pasteMargin );
 
     padItems.push_back( std::move( pad ) );
 

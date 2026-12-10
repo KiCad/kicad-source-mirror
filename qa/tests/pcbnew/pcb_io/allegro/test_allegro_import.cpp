@@ -1303,6 +1303,39 @@ BOOST_AUTO_TEST_CASE( ConstraintSetsAreAssigned )
 }
 
 
+/**
+ * Test that pad mask and paste openings match the films Allegro plotted from the same boards
+ */
+BOOST_AUTO_TEST_CASE( PadstackMaskAndPasteMargins )
+{
+    std::unique_ptr<BOARD> beagle = LoadAllegroBoard( "BeagleBone-AI/BeagleBone-AI.brd" );
+
+    BOOST_REQUIRE( beagle != nullptr );
+
+    FOOTPRINT* fiducial = beagle->FindFootprintByReference( wxS( "ID3" ) );
+
+    BOOST_REQUIRE( fiducial && fiducial->Pads().size() == 1 );
+
+    // MASK_TOP.art opens 3.048 mm over the 1.016 mm pad
+    BOOST_CHECK_EQUAL( fiducial->Pads().front()->GetSolderMaskExpansion( F_Mask ), pcbIUScale.mmToIU( 1.016 ) );
+
+    std::unique_ptr<BOARD> encoder = LoadAllegroBoard( "OpenBreath_encoder_v174/motor_encoder_brd.brd" );
+
+    BOOST_REQUIRE( encoder != nullptr );
+
+    FOOTPRINT* resistor = encoder->FindFootprintByReference( wxS( "BR1" ) );
+
+    BOOST_REQUIRE( resistor && resistor->Pads().size() == 2 );
+
+    // BOT_PASTE.art flashes 0.508 x 0.381 mm on 0.635 x 0.508 mm copper
+    for( PAD* pad : resistor->Pads() )
+    {
+        BOOST_REQUIRE( pad->IsOnLayer( B_Paste ) );
+        BOOST_CHECK_EQUAL( pad->GetSolderPasteMargin( B_Paste ), VECTOR2I( -63500, -63500 ) );
+    }
+}
+
+
 BOOST_AUTO_TEST_SUITE_END()
 
 
