@@ -162,7 +162,8 @@ int OrcadDisplayFontId( const ORCAD_DISPLAY_PROP& aProp )
 }
 
 
-wxString OrcadPinNameMarkup( const wxString& aName )
+// Names opening with a backslash put the marker before each overbarred character
+static wxString orcadPrefixPinNameMarkup( const wxString& aName )
 {
     wxString result;
     wxString overbar;
@@ -198,6 +199,63 @@ wxString OrcadPinNameMarkup( const wxString& aName )
         marked = false;
     }
 
+    flushOverbar();
+    return result;
+}
+
+
+wxString OrcadPinNameMarkup( const wxString& aName )
+{
+    if( aName.StartsWith( wxS( "\\" ) ) )
+        return orcadPrefixPinNameMarkup( aName );
+
+    wxString result;
+    wxString overbar;
+    wxUniChar pending = 0;
+
+    auto flushOverbar = [&]()
+    {
+        if( !overbar.IsEmpty() )
+        {
+            result += wxS( "~{" ) + overbar + wxS( "}" );
+            overbar.clear();
+        }
+    };
+
+    auto commitPending = [&]()
+    {
+        if( pending )
+        {
+            flushOverbar();
+            result += pending;
+            pending = 0;
+        }
+    };
+
+    // Otherwise the marker follows each overbarred character
+    for( wxUniChar character : aName )
+    {
+        if( character == '\\' && pending )
+        {
+            overbar += pending;
+            pending = 0;
+            continue;
+        }
+
+        commitPending();
+
+        if( character == '\\' || character == ' ' || character == '\t' || character == '\r' || character == '\n' )
+        {
+            flushOverbar();
+            result += character;
+        }
+        else
+        {
+            pending = character;
+        }
+    }
+
+    commitPending();
     flushOverbar();
     return result;
 }

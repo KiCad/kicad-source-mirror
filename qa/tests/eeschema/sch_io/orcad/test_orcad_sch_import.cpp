@@ -4835,7 +4835,30 @@ BOOST_AUTO_TEST_CASE( LogicalPowerPinNameDoesNotOverrideConnectedWire )
 
 BOOST_AUTO_TEST_CASE( PinNameOverbarsUseKiCadMarkup )
 {
+    wxFileName dsn( KI_TEST::GetEeschemaTestDataDir(), wxS( "SIGGEN.DSN" ) );
+    dsn.AppendDir( wxS( "issue25466" ) );
+
+    m_plugin.LoadSchematicFile( dsn.GetFullPath(), m_schematic.get() );
+
+    std::set<wxString> names;
+
+    SCH_SCREENS screens( m_schematic->Root() );
+
+    for( SCH_SCREEN* screen = screens.GetFirst(); screen; screen = screens.GetNext() )
+    {
+        for( const auto& [name, libSymbol] : screen->GetLibSymbols() )
+        {
+            for( SCH_PIN* pin : libSymbol->GetGraphicalPins() )
+                names.insert( pin->GetName() );
+        }
+    }
+
+    BOOST_CHECK( names.count( wxS( "~{LE}/HYST" ) ) );
+    BOOST_CHECK( names.count( wxS( "~{SHDN}" ) ) );
+    BOOST_CHECK( !names.count( wxS( "L~{E/}HYST" ) ) );
+
     BOOST_CHECK_EQUAL( OrcadPinNameMarkup( wxS( "\\\\C\\S\\ ADD1" ) ), wxS( "~{CS} ADD1" ) );
+    BOOST_CHECK_EQUAL( OrcadPinNameMarkup( wxS( "\\M\\C\\L\\R/Vpp" ) ), wxS( "~{MCLR}/Vpp" ) );
     BOOST_CHECK_EQUAL( OrcadPinNameMarkup( wxS( "\\\\I\\N\\T\\" ) ), wxS( "~{INT}" ) );
     BOOST_CHECK_EQUAL( OrcadPinNameMarkup( wxS( "READY" ) ), wxS( "READY" ) );
 }
