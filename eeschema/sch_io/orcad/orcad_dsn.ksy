@@ -1034,7 +1034,10 @@ types:
         doc: The child's occurrences under this instantiation path.
 
   occ_pin:
-    doc: type_id is 0x44 for a scalar pin occurrence and 0x45 for a bus pin occurrence.
+    doc: |
+      type_id is 0x44 for a scalar pin occurrence and 0x45 for a bus pin occurrence.  Interface
+      signal occurrences (for example differential-pair names) carry an lzt name where the
+      u2 pin index would be; OrcadReadOccurrenceTree() tells the two apart by lookahead.
     seq:
       - id: header
         type: occ_header

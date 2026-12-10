@@ -250,6 +250,55 @@ static uint8_t readOccHeader( ORCAD_STRUCT_READER& aReader, int aExpectType,
 static ORCAD_OCC_SCOPE readOccScope( ORCAD_STRUCT_READER& aReader );
 
 
+// Interface-signal occurrences store a name instead of a pin index
+static bool isOccRecordStart( const ORCAD_STREAM& aStream, size_t aAhead )
+{
+    int type = aStream.PeekU8( aAhead );
+
+    if( type != 0x43 && type != 0x44 && type != 0x45 )
+        return false;
+
+    // Long prefix is the type byte, a u32 body length, then a zero u32
+    for( size_t i = 5; i < 9; ++i )
+    {
+        if( aStream.PeekU8( aAhead + i ) != 0 )
+            return false;
+    }
+
+    return true;
+}
+
+
+static bool isNamedPinOccurrence( const ORCAD_STREAM& aStream )
+{
+    int lo = aStream.PeekU8( 0 );
+    int hi = aStream.PeekU8( 1 );
+
+    if( lo < 0 || hi < 0 )
+        return false;
+
+    // A pin index is followed by the next pin or, for the last pin, by the u16 net count and its first net
+    if( isOccRecordStart( aStream, 2 ) || isOccRecordStart( aStream, 4 ) )
+        return false;
+
+    size_t len = static_cast<size_t>( lo ) | ( static_cast<size_t>( hi ) << 8 );
+
+    if( len == 0 || len + 3 > aStream.Remaining() || aStream.PeekU8( 2 + len ) != 0 )
+        return false;
+
+    // Names are CP-1252 text, so only control bytes rule a candidate out
+    for( size_t i = 0; i < len; ++i )
+    {
+        int c = aStream.PeekU8( 2 + i );
+
+        if( c < 0x20 || c == 0x7f )
+            return false;
+    }
+
+    return true;
+}
+
+
 static void readOccurrence( ORCAD_STRUCT_READER& aReader, ORCAD_OCC_SCOPE& aScope )
 {
     ORCAD_STREAM&                      stream = aReader.Stream();
@@ -278,7 +327,11 @@ static void readOccurrence( ORCAD_STRUCT_READER& aReader, ORCAD_OCC_SCOPE& aScop
     {
         readOccHeader( aReader, -1 ); // 0x44 scalar / 0x45 bus pin occurrence
         stream.ReadU32();             // pin occurrence db id
-        stream.ReadU16();             // pin index
+
+        if( isNamedPinOccurrence( stream ) )
+            stream.ReadLzt();         // interface signal name
+        else
+            stream.ReadU16();         // pin index
     }
 
     ORCAD_OCC_SCOPE nested = readOccScope( aReader );

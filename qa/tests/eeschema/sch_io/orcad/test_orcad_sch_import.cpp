@@ -1633,6 +1633,43 @@ BOOST_AUTO_TEST_CASE( HierarchicalSheetLoadIsRefused )
 }
 
 
+BOOST_AUTO_TEST_CASE( Issue25502InterfaceSignalPinsKeepOccurrenceTreeAligned )
+{
+    std::string dsn = KI_TEST::GetEeschemaTestDataDir() + "/plugins/orcad/issue25502/RR_MR3610_TRANSMITTER.DSN";
+
+    m_plugin.LoadSchematicFile( dsn, m_schematic.get() );
+    m_schematic->RefreshHierarchy();
+
+    int sheets = 0;
+
+    for( const SCH_SHEET_PATH& path : m_schematic->Hierarchy() )
+    {
+        for( SCH_ITEM* item : path.LastScreen()->Items().OfType( SCH_SHEET_T ) )
+        {
+            SCH_SHEET* sheet = static_cast<SCH_SHEET*>( item );
+            size_t     labels = 0;
+
+            for( SCH_ITEM* label : sheet->GetScreen()->Items().OfType( SCH_HIER_LABEL_T ) )
+            {
+                wxUnusedVar( label );
+                labels++;
+            }
+
+            BOOST_CHECK_EQUAL( sheet->GetPins().size(), labels );
+            sheets++;
+        }
+    }
+
+    BOOST_CHECK_EQUAL( sheets, 19 );
+
+    // Root pages that no block references stay as top-level sheets
+    std::vector<SCH_SHEET*> top = m_schematic->GetTopLevelSheets();
+    BOOST_REQUIRE_EQUAL( top.size(), 3 );
+    BOOST_CHECK_EQUAL( top[0]->GetName(), wxString( "g_Block Diagram" ) );
+    BOOST_CHECK( top[0]->GetScreen()->Items().size() > 100 );
+}
+
+
 BOOST_AUTO_TEST_CASE( PowerSymbolAttachesAtPlacedVariantPin )
 {
     const char* corpusEnv = std::getenv( "KICAD_ORCAD_CORPUS" );
