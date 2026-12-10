@@ -3091,63 +3091,48 @@ void SetTextPositioning( EDA_TEXT* text, ASCH_LABEL_JUSTIFICATION justification,
 }
 
 
-// Altium text orientation and justification are in absolute (page) coordinates. KiCad stores
-// field text properties relative to the parent symbol and applies the symbol's transform at
-// render time. This function adjusts the field's stored text angle and justification to
-// compensate for the symbol's orientation so that the final rendered appearance matches the
-// original Altium layout.
-//
-// The compensation follows the same logic as SCH_FIELD::Rotate() but applied in the
-// inverse direction to undo the symbol's rotation effect on text properties.
-void AdjustFieldForSymbolOrientation( SCH_FIELD* aField, const ASCH_SYMBOL& aSymbol )
+// Altium field justification is in page coordinates and ours is in the symbol frame
+// Store the values whose transformed text box lands on the same side of the anchor
+void AdjustFieldForSymbolOrientation( SCH_FIELD* aField, const TRANSFORM& aTransform )
 {
-    bool isHorizontal = aField->GetTextAngle().IsHorizontal();
+    const bool pageVertical = aField->GetTextAngle().IsVertical();
 
-    // Altium orientation 0 (RIGHTWARDS) maps to KiCad SYM_ORIENT_0 (identity). No rotation
-    // compensation needed.
+    // Vertical text is rotated 90 degrees CCW, so its box axes are swapped
+    const int hSign = aField->GetHorizJustify() == GR_TEXT_H_ALIGN_LEFT ? 1
+                      : aField->GetHorizJustify() == GR_TEXT_H_ALIGN_RIGHT ? -1 : 0;
+    const int vSign = aField->GetVertJustify() == GR_TEXT_V_ALIGN_TOP ? 1
+                      : aField->GetVertJustify() == GR_TEXT_V_ALIGN_BOTTOM ? -1 : 0;
 
-    // Altium orientation 1 (UPWARDS) maps to KiCad SYM_ORIENT_90 (CCW). To compensate,
-    // apply CW 90-degree rotation to text properties. Per SCH_FIELD::Rotate(), CW rotation
-    // of horizontal text flips justification; CW rotation of vertical text does not.
-    if( aSymbol.orientation == 1 )
-    {
-        if( isHorizontal )
-        {
-            aField->SetHorizJustify(
-                    static_cast<GR_TEXT_H_ALIGN_T>( -aField->GetHorizJustify() ) );
-        }
+    const VECTOR2I pageOffset = pageVertical ? VECTOR2I( vSign, -hSign ) : VECTOR2I( hSign, vSign );
 
-        aField->SetTextAngle( isHorizontal ? ANGLE_VERTICAL : ANGLE_HORIZONTAL );
-    }
-    // Altium orientation 2 (LEFTWARDS) maps to KiCad SYM_ORIENT_180 (two CCW rotations). The
-    // transform [-1,0,0,-1] negates both X and Y, flipping horizontal justification. Apply
-    // one correction for the full 180 degrees regardless of text angle.
-    else if( aSymbol.orientation == 2 )
-    {
-        aField->SetHorizJustify(
-                static_cast<GR_TEXT_H_ALIGN_T>( -aField->GetHorizJustify() ) );
-    }
-    // Altium orientation 3 (DOWNWARDS) maps to KiCad SYM_ORIENT_270 (CW). To compensate,
-    // apply CCW 90-degree rotation to text properties. Per SCH_FIELD::Rotate(), CCW rotation
-    // of vertical text flips justification; CCW rotation of horizontal text does not.
-    else if( aSymbol.orientation == 3 )
-    {
-        if( !isHorizontal )
-        {
-            aField->SetHorizJustify(
-                    static_cast<GR_TEXT_H_ALIGN_T>( -aField->GetHorizJustify() ) );
-        }
+    // The transform is a signed permutation so its inverse is its transpose
+    const TRANSFORM& t = aTransform;
+    const VECTOR2I   local( t.x1 * pageOffset.x + t.x2 * pageOffset.y, t.y1 * pageOffset.x + t.y2 * pageOffset.y );
 
-        aField->SetTextAngle( isHorizontal ? ANGLE_VERTICAL : ANGLE_HORIZONTAL );
-    }
+    // Axis swapping transforms turn horizontal text vertical and back
+    const bool localVertical = ( t.y1 != 0 ) ? !pageVertical : pageVertical;
 
-    // Mirror-Y in KiCad negates the X component of the bounding box, which effectively
-    // flips horizontal justification. Compensate so the rendered text matches Altium.
-    if( aSymbol.isMirrored )
-    {
-        aField->SetHorizJustify(
-                static_cast<GR_TEXT_H_ALIGN_T>( -aField->GetHorizJustify() ) );
-    }
+    const int localH = localVertical ? -local.y : local.x;
+    const int localV = localVertical ? local.x : local.y;
+
+    aField->SetTextAngle( localVertical ? ANGLE_VERTICAL : ANGLE_HORIZONTAL );
+    aField->SetHorizJustify( localH > 0 ? GR_TEXT_H_ALIGN_LEFT
+                             : localH < 0 ? GR_TEXT_H_ALIGN_RIGHT : GR_TEXT_H_ALIGN_CENTER );
+    aField->SetVertJustify( localV > 0 ? GR_TEXT_V_ALIGN_TOP
+                            : localV < 0 ? GR_TEXT_V_ALIGN_BOTTOM : GR_TEXT_V_ALIGN_CENTER );
+}
+
+
+// Upside down and downward Altium text extends to the opposite side vertically as well
+void PlaceFieldText( SCH_FIELD* aField, ASCH_LABEL_JUSTIFICATION aJustification, ASCH_RECORD_ORIENTATION aOrientation,
+                     const TRANSFORM& aTransform )
+{
+    SetTextPositioning( aField, aJustification, aOrientation );
+
+    if( aOrientation == ASCH_RECORD_ORIENTATION::LEFTWARDS || aOrientation == ASCH_RECORD_ORIENTATION::DOWNWARDS )
+        aField->SetVertJustify( static_cast<GR_TEXT_V_ALIGN_T>( -aField->GetVertJustify() ) );
+
+    AdjustFieldForSymbolOrientation( aField, aTransform );
 }
 
 
@@ -5841,12 +5826,7 @@ void SCH_IO_ALTIUM::ParseDesignator( const std::map<wxString, wxString>& aProper
     SCH_FIELD* field = symbol->GetField( FIELD_T::REFERENCE );
     field->SetVisible( visible );
     field->SetPosition( elem.location + m_sheetOffset );
-    SetTextPositioning( field, elem.justification, elem.orientation );
-
-    const auto& altiumSymIt = m_altiumComponents.find( elem.ownerindex );
-
-    if( altiumSymIt != m_altiumComponents.end() )
-        AdjustFieldForSymbolOrientation( field, altiumSymIt->second );
+    PlaceFieldText( field, elem.justification, elem.orientation, symbol->GetTransform() );
 }
 
 
@@ -6001,12 +5981,7 @@ void SCH_IO_ALTIUM::ParseParameter( const std::map<wxString, wxString>& aPropert
         field->SetPosition( elem.location + m_sheetOffset );
         field->SetVisible( !elem.isHidden );
         field->SetNameShown( elem.isShowName );
-        SetTextPositioning( field, elem.justification, elem.orientation );
-
-        const auto& altiumSymIt = m_altiumComponents.find( elem.ownerindex );
-
-        if( altiumSymIt != m_altiumComponents.end() )
-            AdjustFieldForSymbolOrientation( field, altiumSymIt->second );
+        PlaceFieldText( field, elem.justification, elem.orientation, symbol->GetTransform() );
     }
 }
 

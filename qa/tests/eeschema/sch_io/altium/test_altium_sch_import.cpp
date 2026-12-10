@@ -27,6 +27,7 @@
 #include <reporter.h>
 #include <schematic.h>
 #include <sch_io/altium/sch_io_altium.h>
+#include <sch_field.h>
 #include <sch_label.h>
 #include <sch_no_connect.h>
 #include <sch_line.h>
@@ -485,6 +486,80 @@ BOOST_AUTO_TEST_CASE( Issue24843_SymbolOrientationMatchesAltium )
                              "Symbol '" << ref << "' imported with orientation " << actual.at( ref )
                                         << ", expected " << angle );
     }
+}
+
+
+// https://gitlab.com/kicad/code/kicad/-/issues/26126
+// Bottom left designators must sit above and right of their anchor on every symbol orientation
+BOOST_AUTO_TEST_CASE( Issue26126_FieldJustificationSurvivesSymbolOrientation )
+{
+    SCH_IO_ALTIUM plugin;
+
+    plugin.SetReporter( &NULL_REPORTER::GetInstance() );
+
+    SCH_SHEET* rootSheet = plugin.LoadSchematicFile( eDPAdapterDataFile( "power.SchDoc" ), &m_schematic );
+    BOOST_REQUIRE( rootSheet );
+
+    m_schematic.RefreshHierarchy();
+
+    // Altium ORIENTATION 0, 1, 2 and 3 in turn
+    std::set<wxString> refs = { wxT( "L10P" ), wxT( "C10P" ), wxT( "R10P" ), wxT( "C13P" ) };
+    std::set<wxString> seen;
+
+    for( const SCH_SHEET_PATH& sheetPath : m_schematic.Hierarchy() )
+    {
+        for( SCH_ITEM* item : sheetPath.LastScreen()->Items().OfType( SCH_SYMBOL_T ) )
+        {
+            SCH_SYMBOL* symbol = static_cast<SCH_SYMBOL*>( item );
+            wxString    ref = symbol->GetRef( &sheetPath );
+
+            if( !refs.count( ref ) )
+                continue;
+
+            seen.insert( ref );
+
+            SCH_FIELD* field = symbol->GetField( FIELD_T::REFERENCE );
+            VECTOR2I   centre = field->GetBoundingBox().Centre();
+
+            BOOST_CHECK_MESSAGE( centre.x > field->GetPosition().x,
+                                 ref << " designator is not right of its anchor" );
+            BOOST_CHECK_MESSAGE( centre.y < field->GetPosition().y,
+                                 ref << " designator is not above its anchor" );
+        }
+    }
+
+    BOOST_CHECK_EQUAL( seen.size(), refs.size() );
+
+    // The downward comment of C44C is bottom left justified and extends right and down
+    m_schematic.Reset();
+
+    SCH_IO_ALTIUM corePlugin;
+
+    corePlugin.SetReporter( &NULL_REPORTER::GetInstance() );
+    BOOST_REQUIRE( corePlugin.LoadSchematicFile( eDPAdapterDataFile( "it6251_core.SchDoc" ), &m_schematic ) );
+
+    m_schematic.RefreshHierarchy();
+
+    SCH_FIELD* comment = nullptr;
+
+    for( const SCH_SHEET_PATH& sheetPath : m_schematic.Hierarchy() )
+    {
+        for( SCH_ITEM* item : sheetPath.LastScreen()->Items().OfType( SCH_SYMBOL_T ) )
+        {
+            SCH_SYMBOL* symbol = static_cast<SCH_SYMBOL*>( item );
+
+            if( symbol->GetRef( &sheetPath ) == wxT( "C44C" ) )
+                comment = symbol->GetField( FIELD_T::VALUE );
+        }
+    }
+
+    BOOST_REQUIRE( comment );
+
+    VECTOR2I offset = comment->GetBoundingBox().Centre() - comment->GetPosition();
+
+    BOOST_CHECK( comment->GetDrawRotation().IsVertical() );
+    BOOST_CHECK_GT( offset.x, 0 );
+    BOOST_CHECK_GT( offset.y, 0 );
 }
 
 
