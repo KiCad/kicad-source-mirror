@@ -374,6 +374,32 @@ int DRAWING_TOOL::PlaceTuningPattern( const TOOL_EVENT& aEvent )
 }
 
 
+// Rules files may test tuning patterns, and without these properties they fail to compile
+static struct MOCK_PCB_TUNING_PATTERN_DESC
+{
+    MOCK_PCB_TUNING_PATTERN_DESC()
+    {
+        ENUM_MAP<LENGTH_TUNING_MODE>::Instance()
+                .Map( LENGTH_TUNING_MODE::SINGLE, _HKI( "Single track" ) )
+                .Map( LENGTH_TUNING_MODE::DIFF_PAIR, _HKI( "Differential pair" ) )
+                .Map( LENGTH_TUNING_MODE::DIFF_PAIR_SKEW, _HKI( "Diff pair skew" ) );
+
+        PROPERTY_MANAGER& propMgr = PROPERTY_MANAGER::Instance();
+        REGISTER_TYPE( PCB_TUNING_PATTERN );
+        propMgr.AddTypeCast( new TYPE_CAST<PCB_TUNING_PATTERN, PCB_GENERATOR> );
+        propMgr.AddTypeCast( new TYPE_CAST<PCB_TUNING_PATTERN, BOARD_ITEM> );
+        propMgr.InheritsAfter( TYPE_HASH( PCB_TUNING_PATTERN ), TYPE_HASH( PCB_GENERATOR ) );
+        propMgr.InheritsAfter( TYPE_HASH( PCB_TUNING_PATTERN ), TYPE_HASH( BOARD_ITEM ) );
+
+        propMgr.AddProperty( new PROPERTY_ENUM<PCB_TUNING_PATTERN, LENGTH_TUNING_MODE>(
+                _HKI( "Tuning Mode" ), NO_SETTER( PCB_TUNING_PATTERN, LENGTH_TUNING_MODE ),
+                &PCB_TUNING_PATTERN::GetTuningMode ) );
+    }
+} _MOCK_PCB_TUNING_PATTERN_DESC;
+
+ENUM_TO_WXANY( LENGTH_TUNING_MODE )
+
+
 static GENERATORS_MGR::REGISTER<PCB_TUNING_PATTERN> registerMe;
 
 // Also register under the 7.99 name
