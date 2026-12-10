@@ -226,16 +226,20 @@ wxString OleLibWmfFontDirectory()
     wxFileName buildDir;
     buildDir.AssignDir( PATHS::GetExecutablePath() );
 
-    for( int depth = 0; depth < 4; ++depth )
+    // An executable near the root has fewer than three parents to search
+    const size_t parents = std::min<size_t>( 3, buildDir.GetDirCount() );
+
+    for( size_t up = 0; up <= parents; ++up )
     {
+        if( up > 0 )
+            buildDir.RemoveLastDir();
+
         wxFileName candidate = buildDir;
         candidate.AppendDir( wxS( "libwmf" ) );
         candidate.AppendDir( wxS( "fonts" ) );
 
         if( candidate.DirExists() )
             return candidate.GetPath();
-
-        buildDir.RemoveLastDir();
     }
 
     wxLogTrace( traceSchPlugin, wxS( "libwmf fonts missing (looked for %s); WMF rendering will fail" ),
