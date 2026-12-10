@@ -212,6 +212,13 @@ bool PCB_VIEW::UpdateNetHighlightColors( bool aWasEnabled, const std::set<int>& 
 
     const bool switchedNets = aWasEnabled && isEnabled;
 
+    // Chain members gain or lose the chain color as the highlight starts or stops matching the chain
+    if( const std::set<int>& chainNets = settings->GetHighlightedNetChainNets();
+        !chainNets.empty() && ( before == chainNets ) != ( after == chainNets ) )
+    {
+        changed.insert( chainNets.begin(), chainNets.end() );
+    }
+
     // GetColor gives every unconnected item net -1, so only a full recolor reaches them all
     if( changed.contains( -1 )
         || ( !switchedNets && !( GetGAL()->HasRetainedScene() && settings->HasCanvasFadedLayers() ) ) )

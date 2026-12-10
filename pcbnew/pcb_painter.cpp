@@ -358,6 +358,21 @@ bool PCB_RENDER_SETTINGS::IgnoresNetHighlight( int aLayer ) const
 }
 
 
+wxString PCB_RENDER_SETTINGS::GetHighlightedNetChain() const
+{
+    // Other highlighters change the nets without clearing the chain name
+    return m_highlightEnabled && m_highlightNetcodes == m_highlightedNetChainNets ? m_highlightedNetChain : wxString();
+}
+
+
+bool PCB_RENDER_SETTINGS::IsInHighlightedNetChain( const BOARD_CONNECTED_ITEM* aItem ) const
+{
+    // Membership is the chain's nets when it was highlighted, as later netlist updates do not rehighlight it
+    return !m_highlightedNetChain.IsEmpty() && m_highlightEnabled && m_highlightNetcodes.contains( aItem->GetNetCode() )
+           && m_highlightNetcodes == m_highlightedNetChainNets;
+}
+
+
 bool PCB_RENDER_SETTINGS::isInEnteredGroup( const BOARD_ITEM* aItem ) const
 {
     if( aItem->IsEntered() )
@@ -793,6 +808,20 @@ COLOR4D PCB_RENDER_SETTINGS::GetColor( const BOARD_ITEM* aItem, int aLayer ) con
     if( aItem->GetForcedTransparency() > 0.0 )
         color = color.WithAlpha( color.a * ( 1.0 - aItem->GetForcedTransparency() ) );
 
+    const bool chainCopper =
+            aItem->Type() == PCB_VIA_T
+                    ? IsViaCopperLayer( originalLayer ) || originalLayer == LAYER_VIA_HOLES
+                    : ( aItem->Type() == PCB_TRACE_T || aItem->Type() == PCB_ARC_T ) && IsCopperLayer( originalLayer );
+
+    // Here rather than in draw() so a recolor keeps it
+    if( chainCopper && aItem->GetBoard() && IsInHighlightedNetChain( static_cast<const PCB_TRACK*>( aItem ) ) )
+    {
+        const COLOR4D chainColor = aItem->GetBoard()->GetNetChainColor( m_highlightedNetChain );
+
+        if( chainColor != COLOR4D::UNSPECIFIED )
+            color = chainColor.WithAlpha( color.a );
+    }
+
     // No special modifiers enabled
     return color;
 }
@@ -1050,26 +1079,6 @@ void PCB_PAINTER::draw( const PCB_TRACK* aTrack, int aLayer )
     int             track_width = aTrack->GetWidth();
     COLOR4D         color       = m_pcbSettings.GetColor( aTrack, aLayer );
 
-    // If a chain highlight is active and the track belongs to the highlighted chain, and the chain
-    // has a colour override configured on the board, prefer that colour.  Only do this when we're
-    // drawing the actual copper (not netname labels, clearance outlines, etc.).
-    if( IsCopperLayer( aLayer ) && !m_pcbSettings.m_highlightedNetChain.IsEmpty() )
-    {
-        if( NETINFO_ITEM* netinfo = aTrack->GetNet() )
-        {
-            if( netinfo->GetNetChain() == m_pcbSettings.m_highlightedNetChain )
-            {
-                if( const BOARD* board = aTrack->GetBoard() )
-                {
-                    COLOR4D chainColor = board->GetNetChainColor( m_pcbSettings.m_highlightedNetChain );
-
-                    if( chainColor != COLOR4D::UNSPECIFIED )
-                        color = chainColor.WithAlpha( color.a );
-                }
-            }
-        }
-    }
-
     if( IsNetnameLayer( aLayer ) )
     {
         if( !pcbconfig() || pcbconfig()->m_Display.m_NetNames < 2 )
@@ -1202,26 +1211,6 @@ void PCB_PAINTER::renderNetNameForSegment( const SHAPE_SEGMENT& aSeg, const COLO
 void PCB_PAINTER::draw( const PCB_ARC* aArc, int aLayer )
 {
     COLOR4D color = m_pcbSettings.GetColor( aArc, aLayer );
-
-    // If a chain highlight is active and the track belongs to the highlighted chain, and the chain
-    // has a colour override configured on the board, prefer that colour.  Only do this when we're
-    // drawing the actual copper (not netname labels, clearance outlines, etc.).
-    if( IsCopperLayer( aLayer ) && !m_pcbSettings.m_highlightedNetChain.IsEmpty() )
-    {
-        if( NETINFO_ITEM* netinfo = aArc->GetNet() )
-        {
-            if( netinfo->GetNetChain() == m_pcbSettings.m_highlightedNetChain )
-            {
-                if( const BOARD* board = aArc->GetBoard() )
-                {
-                    COLOR4D chainColor = board->GetNetChainColor( m_pcbSettings.m_highlightedNetChain );
-
-                    if( chainColor != COLOR4D::UNSPECIFIED )
-                        color = chainColor.WithAlpha( color.a );
-                }
-            }
-        }
-    }
 
     VECTOR2D  center( aArc->GetCenter() );
     int       width = aArc->GetWidth();
@@ -1510,23 +1499,6 @@ void PCB_PAINTER::draw( const PCB_VIA* aVia, int aLayer )
     VECTOR2D     center( aVia->GetStart() );
 
     // draw hidden vias transparent not skipped so a recolour restores them without re-tessellating
-
-    // Chain highlight colour override for copper/hole layers.
-    if( board && !m_pcbSettings.m_highlightedNetChain.IsEmpty()
-        && ( IsCopperLayer( aLayer ) || IsViaCopperLayer( aLayer )
-             || aLayer == LAYER_VIA_HOLES ) )
-    {
-        if( NETINFO_ITEM* netinfo = aVia->GetNet() )
-        {
-            if( netinfo->GetNetChain() == m_pcbSettings.m_highlightedNetChain )
-            {
-                COLOR4D chainColor = board->GetNetChainColor( m_pcbSettings.m_highlightedNetChain );
-
-                if( chainColor != COLOR4D::UNSPECIFIED )
-                    color = chainColor.WithAlpha( color.a );
-            }
-        }
-    }
 
     const int copperLayer = IsViaCopperLayer( aLayer ) ? aLayer - LAYER_VIA_COPPER_START : aLayer;
 
@@ -2759,8 +2731,7 @@ void PCB_PAINTER::draw( const PAD* aPad, int aLayer )
 
             // If a grouped chain highlight is active and this pad belongs to that chain,
             // make the emphasis stronger (brighter + thicker + inset second rectangle).
-            if( !m_pcbSettings.m_highlightedNetChain.IsEmpty()
-                    && net && net->GetNetChain() == m_pcbSettings.m_highlightedNetChain )
+            if( m_pcbSettings.IsInHighlightedNetChain( aPad ) )
             {
                 // Prefer the chain's own colour override if the board has one.
                 if( const BOARD* board = aPad->GetBoard() )
@@ -2785,8 +2756,7 @@ void PCB_PAINTER::draw( const PAD* aPad, int aLayer )
             m_gal->SetLineWidth( baseWidth );
             m_gal->DrawRectangle( box.GetOrigin(), box.GetEnd() );
 
-            if( !m_pcbSettings.m_highlightedNetChain.IsEmpty()
-                    && net && net->GetNetChain() == m_pcbSettings.m_highlightedNetChain )
+            if( m_pcbSettings.IsInHighlightedNetChain( aPad ) )
             {
                 // Draw an inner rectangle for additional visual distinction.
                 // Shrink by one outline width equivalent to avoid excessive size.

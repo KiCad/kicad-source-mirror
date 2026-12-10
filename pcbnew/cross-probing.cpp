@@ -103,6 +103,7 @@ void PCB_EDIT_FRAME::ExecuteRemoteCommand( const char* cmdline )
     char*       text;
     int         netcode = -1;
     bool        multiHighlight = false;
+    wxString    chain;
     BOARD*      pcb = GetBoard();
 
     CROSS_PROBING_SETTINGS& crossProbingSettings = GetPcbNewSettings()->m_CrossProbing;
@@ -140,16 +141,13 @@ void PCB_EDIT_FRAME::ExecuteRemoteCommand( const char* cmdline )
     }
     else if( strcmp( idcmd, "$CLEAR" ) == 0 )
     {
-        if( wasEnabled )
-            renderSettings->SetHighlight( false );
-
-        if( !wasChain.IsEmpty() )
-        {
+        if( pcbRender )
             pcbRender->SetHighlightedNetChain( wxString() );
-            view->UpdateAllLayersColor();
-        }
-        else if( wasEnabled )
+
+        // The chain colour shows only on highlighted nets, so it leaves with them
+        if( wasEnabled )
         {
+            renderSettings->SetHighlight( false );
             view->UpdateNetHighlightColors( wasEnabled, wasNetcodes );
         }
 
@@ -202,9 +200,7 @@ void PCB_EDIT_FRAME::ExecuteRemoteCommand( const char* cmdline )
                     }
                 }
 
-                if( pcbRender )
-                    pcbRender->SetHighlightedNetChain( chainName );
-
+                chain = chainName;
                 netcode = -1;
             }
         }
@@ -302,8 +298,11 @@ void PCB_EDIT_FRAME::ExecuteRemoteCommand( const char* cmdline )
         FocusOnLocation( bbox.Centre() );
     }
 
+    if( pcbRender )
+        pcbRender->SetHighlightedNetChain( chain, renderSettings->GetHighlightNetCodes() );
+
     // A chain colour can sit on nets the highlight change leaves alone
-    if( pcbRender && pcbRender->GetHighlightedNetChain() != wasChain )
+    if( chain != wasChain )
         view->UpdateAllLayersColor();
     else
         view->UpdateNetHighlightColors( wasEnabled, wasNetcodes );
@@ -318,9 +317,10 @@ void PCB_EDIT_FRAME::ExecuteRemoteCommand( const char* cmdline )
 void PCB_EDIT_FRAME::HandleRemoteNetHighlight( const std::vector<wxString>& aNetNames )
 {
     NETINFO_ITEM* netinfo;
-    int    netcode = -1;
-    bool   multiHighlight = false;
-    BOARD* pcb = GetBoard();
+    int           netcode = -1;
+    bool          multiHighlight = false;
+    wxString      chain;
+    BOARD*        pcb = GetBoard();
 
     CROSS_PROBING_SETTINGS& crossProbingSettings = GetPcbNewSettings()->m_CrossProbing;
     KIGFX::PCB_VIEW*        view = GetCanvas()->GetView();
@@ -332,16 +332,13 @@ void PCB_EDIT_FRAME::HandleRemoteNetHighlight( const std::vector<wxString>& aNet
 
     if( aNetNames.empty() || ( aNetNames.size() == 1 && aNetNames[0].empty() ) )
     {
-        if( wasEnabled )
-            renderSettings->SetHighlight( false );
-
-        if( !wasChain.IsEmpty() )
-        {
+        if( pcbRender )
             pcbRender->SetHighlightedNetChain( wxString() );
-            view->UpdateAllLayersColor();
-        }
-        else if( wasEnabled )
+
+        // The chain colour shows only on highlighted nets, so it leaves with them
+        if( wasEnabled )
         {
+            renderSettings->SetHighlight( false );
             view->UpdateNetHighlightColors( wasEnabled, wasNetcodes );
         }
 
@@ -386,9 +383,7 @@ void PCB_EDIT_FRAME::HandleRemoteNetHighlight( const std::vector<wxString>& aNet
                 }
             }
 
-            if( pcbRender )
-                pcbRender->SetHighlightedNetChain( chainName );
-
+            chain = chainName;
             netcode = -1;
         }
     }
@@ -477,8 +472,11 @@ void PCB_EDIT_FRAME::HandleRemoteNetHighlight( const std::vector<wxString>& aNet
         FocusOnLocation( bbox.Centre() );
     }
 
+    if( pcbRender )
+        pcbRender->SetHighlightedNetChain( chain, renderSettings->GetHighlightNetCodes() );
+
     // A chain colour can sit on nets the highlight change leaves alone
-    if( pcbRender && pcbRender->GetHighlightedNetChain() != wasChain )
+    if( chain != wasChain )
         view->UpdateAllLayersColor();
     else
         view->UpdateNetHighlightColors( wasEnabled, wasNetcodes );

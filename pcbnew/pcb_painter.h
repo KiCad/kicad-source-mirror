@@ -43,6 +43,7 @@ class PCB_DISPLAY_OPTIONS;
 class PCBNEW_SETTINGS;
 class PCB_VIEWERS_SETTINGS_BASE;
 class BOARD_ITEM;
+class BOARD_CONNECTED_ITEM;
 class PCB_ARC;
 class BOARD;
 class PCB_VIA;
@@ -205,9 +206,26 @@ public:
     std::set<int>& GetHiddenNets() { return m_hiddenNets; }
     const std::set<int>& GetHiddenNets() const { return m_hiddenNets; }
 
-    // Net chain highlight support (grouped nets).  Empty when no chain highlight active.
-    const wxString& GetHighlightedNetChain() const { return m_highlightedNetChain; }
-    void SetHighlightedNetChain( const wxString& aNetChain ) { m_highlightedNetChain = aNetChain; }
+    // Net chain highlight support (grouped nets).  Empty unless exactly the chain's nets are highlighted.
+    wxString GetHighlightedNetChain() const;
+
+    /**
+     * @param aChainNets the net codes of \a aNetChain. The chain shows only while exactly these
+     *                   nets are highlighted.
+     */
+    void SetHighlightedNetChain( const wxString& aNetChain, const std::set<int>& aChainNets = {} )
+    {
+        m_highlightedNetChain = aNetChain;
+        m_highlightedNetChainNets = aNetChain.IsEmpty() ? std::set<int>() : aChainNets;
+    }
+
+    const std::set<int>& GetHighlightedNetChainNets() const { return m_highlightedNetChainNets; }
+
+    /**
+     * @return true if \a aItem draws in the chain color, i.e. exactly the highlighted chain's nets
+     *         are highlighted and the item is on one of them.
+     */
+    bool IsInHighlightedNetChain( const BOARD_CONNECTED_ITEM* aItem ) const;
 
     // Items referenced by geometric constraint shadow layer draws only for these
     // refreshed each board-wide diagnosis
@@ -269,6 +287,7 @@ protected:
     bool holeFadesTowardsBackground( int aLayer ) const;
 
     wxString m_highlightedNetChain;  ///< Active highlighted chain name (if any)
+    std::set<int> m_highlightedNetChainNets;
 
     /// Gates the constraint-shadow draw
     std::unordered_set<KIID> m_constrainedItems;

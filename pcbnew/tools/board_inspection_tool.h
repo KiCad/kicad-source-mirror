@@ -123,6 +123,8 @@ private:
      */
     bool highlightNet( const VECTOR2D& aPosition, bool aUseSelection );
 
+    void highlightNetChain( const wxString& aChain );
+
     void doHideRatsnestNet( int aNetCode, bool aHide );
 
     std::unique_ptr<DRC_ENGINE> makeDRCEngine( bool* aCompileError, bool* aCourtyardError );
@@ -149,7 +151,6 @@ private:
 
     std::set<int>       m_currentlyHighlighted; // Active net being highlighted, or -1 when off
     std::set<int>       m_lastHighlighted;      // For toggling between last two highlighted nets
-    wxString            m_highlightedNetChain;
 
     CONNECTIVITY_DATA*  m_dynamicData;          // Cached connectivity data from the selection
 };

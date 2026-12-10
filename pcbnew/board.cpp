@@ -3973,14 +3973,17 @@ void BOARD::ResetNetHighLight()
 
 void BOARD::SetHighLightNet( int aNetCode, bool aMulti )
 {
-    bool already = m_highLight.m_netCodes.count( aNetCode );
+    std::set<int>& codes = m_highLight.m_netCodes;
 
-    if( !already )
+    // A single net replaces a multi-net highlight even when it is one of its nets
+    const bool unchanged = aMulti ? codes.contains( aNetCode ) : codes.size() == 1 && codes.contains( aNetCode );
+
+    if( !unchanged )
     {
         if( !aMulti )
-            m_highLight.m_netCodes.clear();
+            codes.clear();
 
-        m_highLight.m_netCodes.insert( aNetCode );
+        codes.insert( aNetCode );
         InvokeListeners( &BOARD_LISTENER::OnBoardHighlightNetChanged, *this );
     }
 }
