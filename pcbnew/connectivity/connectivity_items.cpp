@@ -237,17 +237,18 @@ const std::vector<CN_ITEM*> CN_LIST::Add( ZONE* zone, PCB_LAYER_ID aLayer )
 {
     const std::shared_ptr<SHAPE_POLY_SET>& polys = zone->GetFilledPolysList( aLayer );
 
+    // A fill that arrives untriangulated, as a pasted zone's does, would otherwise connect nothing
+    if( !zone->IsTeardropArea() && polys->OutlineCount() > 0 && !polys->IsTriangulationUpToDate() )
+        zone->CacheTriangulation( aLayer );
+
     std::vector<CN_ITEM*> rv;
 
     for( int j = 0; j < polys->OutlineCount(); j++ )
     {
         CN_ZONE_LAYER* zitem = new CN_ZONE_LAYER( zone, aLayer, j );
 
+        // No outline anchors, as in CN_CONNECTIVITY_ALGO::Build(), or a re-added zone joins the ratsnest
         zitem->BuildIndexes();
-
-        for( const VECTOR2I& pt : zone->GetFilledPolysList( aLayer )->COutline( j ).CPoints() )
-            zitem->AddAnchor( pt );
-
         rv.push_back( Add( zitem ) );
     }
 

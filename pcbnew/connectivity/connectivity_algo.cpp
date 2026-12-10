@@ -82,6 +82,11 @@ bool CN_CONNECTIVITY_ALGO::Remove( BOARD_ITEM* aItem )
         }
         break;
 
+    // Removal moves its items to no net unseen, so search the net again to drop its airlines
+    case PCB_NETINFO_T:
+        MarkNetAsDirty( static_cast<NETINFO_ITEM*>( aItem )->GetNetCode() );
+        break;
+
     default:
         return false;
     }

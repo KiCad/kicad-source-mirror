@@ -24,6 +24,7 @@
 #include <cmath>
 #include <functional>
 #include <stack>
+#include <unordered_map>
 using namespace std::placeholders;
 
 #include <advanced_config.h>
@@ -2992,19 +2993,8 @@ int PCB_SELECTION_TOOL::grabUnconnected( const TOOL_EVENT& aEvent )
         if( !net || net->GetEdges().empty() || !connAlgo->ItemExists( sourceItem ) )
             continue;
 
-        std::vector<std::shared_ptr<CN_CLUSTER>> sourceClusters;
-
-        for( CN_ITEM* cnItem : connAlgo->ItemEntry( sourceItem ).GetItems() )
-        {
-            for( const std::shared_ptr<CN_ANCHOR>& anchor : cnItem->Anchors() )
-            {
-                if( anchor->GetCluster() )
-                    sourceClusters.push_back( anchor->GetCluster() );
-            }
-        }
-
-        if( sourceClusters.empty() )
-            continue;
+        // A zone island has no anchor of its own to carry its cluster, so ask each cluster once
+        std::unordered_map<const CN_CLUSTER*, bool> holdsSource;
 
         auto isSourceAnchor =
                 [&]( const std::shared_ptr<const CN_ANCHOR>& aAnchor )
@@ -3012,8 +3002,17 @@ int PCB_SELECTION_TOOL::grabUnconnected( const TOOL_EVENT& aEvent )
                     if( aAnchor->Parent() == sourceItem )
                         return true;
 
-                    return std::find( sourceClusters.begin(), sourceClusters.end(),
-                                      aAnchor->GetCluster() ) != sourceClusters.end();
+                    CN_CLUSTER* cluster = aAnchor->GetCluster().get();
+
+                    if( !cluster )
+                        return false;
+
+                    auto [it, inserted] = holdsSource.try_emplace( cluster, false );
+
+                    if( inserted )
+                        it->second = cluster->Contains( sourceItem );
+
+                    return it->second;
                 };
 
         double     currentDistance = DBL_MAX;

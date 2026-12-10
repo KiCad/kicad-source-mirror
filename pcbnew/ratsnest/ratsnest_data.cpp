@@ -354,6 +354,17 @@ void RN_NET::compute()
 
 void RN_NET::OptimizeRNEdges()
 {
+    // The moved end stays in the replaced end's cluster, which tools such as Shift+O match on
+    auto makeOptimizedAnchor =
+            []( const VECTOR2I& aPos, CN_ITEM* aItem, const std::shared_ptr<const CN_ANCHOR>& aReplaced )
+            {
+                auto                        anchor = std::make_shared<CN_ANCHOR>( aPos, aItem );
+                std::shared_ptr<CN_CLUSTER> cluster = aReplaced->GetCluster();
+
+                anchor->SetCluster( cluster );
+                return anchor;
+            };
+
     auto optimizeZoneAnchor =
             [&]( const VECTOR2I& aPos, const LSET& aLayerSet,
                  const std::shared_ptr<const CN_ANCHOR>& aAnchor,
@@ -392,7 +403,7 @@ void RN_NET::OptimizeRNEdges()
                 }
 
                 if( closest_item )
-                    setOptimizedTo( std::make_shared<CN_ANCHOR>( closest_pt, closest_item ) );
+                    setOptimizedTo( makeOptimizedAnchor( closest_pt, closest_item, aAnchor ) );
             };
 
     auto optimizeZoneToZoneAnchors =
@@ -535,8 +546,8 @@ void RN_NET::OptimizeRNEdges()
 
         if( bestZoneLayerA )
         {
-            setOptimizedATo( std::make_shared<CN_ANCHOR>( bestPtA, bestZoneLayerA ) );
-            setOptimizedBTo( std::make_shared<CN_ANCHOR>( bestPtB, bestZoneLayerB ) );
+            setOptimizedATo( makeOptimizedAnchor( bestPtA, bestZoneLayerA, a ) );
+            setOptimizedBTo( makeOptimizedAnchor( bestPtB, bestZoneLayerB, b ) );
         }
     };
 
@@ -610,6 +621,9 @@ void RN_NET::Clear()
     m_rnEdges.clear();
     m_boardEdges.clear();
     m_nodes.clear();
+
+    // Nets of two or fewer nodes skip triangulation, so its anchors would outlive the net's items
+    m_triangulator->Clear();
 
     m_dirty = true;
 }

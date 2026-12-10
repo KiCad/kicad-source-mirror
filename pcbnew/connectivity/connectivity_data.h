@@ -98,6 +98,12 @@ public:
     bool Build( BOARD* aBoard, PROGRESS_REPORTER* aReporter = nullptr );
 
     /**
+     * @return true if the last board build was cancelled, leaving zone islands unindexed and
+     *         connections unsearched until the next build.
+     */
+    bool IsBuildCancelled() const { return m_buildCancelled; }
+
+    /**
      * Build the connectivity database for a set of items aItems.
      */
     void Build( std::shared_ptr<CONNECTIVITY_DATA>& aGlobalConnectivity,
@@ -302,6 +308,8 @@ private:
 
     /// Used to suppress ratsnest calculations on dynamic ratsnests
     bool                            m_skipRatsnestUpdate;
+
+    bool                            m_buildCancelled = false;
 
     KISPINLOCK                      m_lock;
 
