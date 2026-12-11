@@ -1392,6 +1392,8 @@ bool EXPORTER_STEP::buildBoard3DShapes()
                 // Clip to board outline
                 poly.BooleanIntersection( pcbOutlinesNoArcs );
 
+                poly.SimplifyOutlines( pcbIUScale.mmToIU( 0.00005 ) );
+
                 m_pcbModel->AddPolygonShapes( &poly, pcblayer, origin, netname );
             }
         }
