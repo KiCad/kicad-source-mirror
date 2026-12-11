@@ -36,6 +36,7 @@
 #include <wx/string.h>
 #include <widgets/unit_binder.h>
 #include <widgets/std_bitmap_button.h>
+#include <widgets/ui_common.h>
 #include <widgets/wx_grid.h>
 #include <pad.h>
 #include <grid_layer_box_helpers.h>
@@ -62,6 +63,14 @@ PANEL_ZONE_PROPERTIES::PANEL_ZONE_PROPERTIES( wxWindow* aParent, PCB_BASE_FRAME*
         m_islandThreshold( aFrame, m_islandThresholdLabel, m_tcIslandThreshold, m_islandThresholdUnits )
 {
     m_netSelector->SetNetInfo( &m_frame->GetBoard()->GetNetInfo() );
+
+    int widestConnection = 0;
+
+    for( const wxString& choice : m_PadInZoneOpt->GetStrings() )
+        widestConnection = std::max( widestConnection, KIUI::GetTextSize( choice, m_PadInZoneOpt ).x );
+
+    widestConnection += m_PadInZoneOpt->FromDIP( 34 );
+    m_PadInZoneOpt->SetMinSize( wxSize( std::max( widestConnection, m_PadInZoneOpt->GetBestSize().x ), -1 ) );
 
     if( !allowNetSpec )
     {
