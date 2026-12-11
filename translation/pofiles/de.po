@@ -42,7 +42,7 @@ msgstr ""
 "Project-Id-Version: KiCad i18n Deutsch\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-12-11 09:51+0000\n"
+"PO-Revision-Date: 2026-12-12 16:51+0000\n"
 "Last-Translator: \"Pferd O.\" <pferdob@users.noreply.hosted.weblate.org>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/kicad/master-"
 "source/de/>\n"
@@ -51,7 +51,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.12.2.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 "X-Poedit-Basepath: ../../../../../../mnt/kicad\n"
 "X-Poedit-KeywordsList: _;_HKI\n"
 "X-Poedit-SourceCharset: UTF-8\n"
@@ -312,7 +312,7 @@ msgstr "Platine verschieben"
 
 #: 3d-viewer/3d_viewer/3d_menubar.cpp:133
 msgid "Reset to Default Settings"
-msgstr "Standardeinstellungen wiederherstellen"
+msgstr "Auf Standardeinstellungen zurücksetzen"
 
 #: 3d-viewer/3d_viewer/3d_menubar.cpp:140 cvpcb/menubar.cpp:75
 #: eeschema/menubar.cpp:381 eeschema/sim/toolbars_simulator_frame.cpp:175
@@ -2715,7 +2715,7 @@ msgstr "Entwickler"
 
 #: common/dialog_about/dialog_about.cpp:140
 msgid "Doc Writers"
-msgstr "Dokumentation"
+msgstr "Dokumentationsautoren"
 
 #: common/dialog_about/dialog_about.cpp:143
 msgid "Librarians"
@@ -5590,7 +5590,7 @@ msgstr "Nachbessern"
 
 #: common/dialogs/git/git_commit_pane.cpp:881
 msgid "Amend and Push"
-msgstr "Nachbessern und übertragen (push)."
+msgstr "Nachbessern und übertragen (push)"
 
 #: common/dialogs/git/git_commit_pane.cpp:886
 msgid ""
@@ -7212,7 +7212,7 @@ msgstr "Tag \"%s\" löschen?"
 #: common/dialogs/git/panel_git_tags.cpp:267
 #, c-format
 msgid "Could not delete tag '%s'."
-msgstr "Konnte Datei \"%s\" nicht lesen."
+msgstr "Konnte Tag \"%s\" nicht löschen."
 
 #: common/dialogs/git/panel_git_tags_base.cpp:74
 msgid "Check Out"
@@ -10462,7 +10462,7 @@ msgstr "Bogen"
 
 #: common/eda_shape.cpp:1538 common/eda_shape.cpp:4570
 msgid "Segment"
-msgstr "Abschnitt"
+msgstr "Segment"
 
 #: common/eda_shape.cpp:1551 common/eda_shape.cpp:4656
 #: eeschema/dialogs/dialog_label_properties_base.cpp:174
@@ -13904,7 +13904,7 @@ msgstr "Schatten kollidierender Abstandsflächen"
 
 #: common/layer_id.cpp:160
 msgid "Constrained item shadow"
-msgstr "Eingeschränkter Elementschatten"
+msgstr "Schatten eingeschränkter Elemente"
 
 #: common/layer_id.cpp:161
 msgid "Under-constrained tint"
@@ -17197,7 +17197,7 @@ msgstr "Symbol-Footprint-Zuordnungsdateien"
 
 #: common/wildcards_and_files_ext.cpp:563
 msgid "Zip file"
-msgstr "ZIP-Datei"
+msgstr "Zip-Datei"
 
 #: common/wildcards_and_files_ext.cpp:569
 msgid "GenCAD 1.4 board files"
@@ -18765,7 +18765,7 @@ msgid ""
 "A database in write-ahead log mode cannot be read safely from a network "
 "drive."
 msgstr ""
-"Eine Datenbank im Write-Ahead-Log-Modus (WAL) kann nicht sicher von einem "
+"Eine Datenbank im Write-Ahead-Log-Modus kann nicht sicher von einem "
 "Netzlaufwerk gelesen werden."
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:210
@@ -31680,8 +31680,8 @@ msgstr ""
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>${refdes:REFERENCE(pin)}</samp></td>\n"
 "        <td></td>\n"
-"        <td>&nbsp;<br><samp>Vollständiger Pinbezeichner mit Einheit</samp></"
-"td>\n"
+"        <td>&nbsp;<br><samp>Vollständiger Referenzbezeichner mit Einheit für "
+"Pin</samp></td>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>${J1:REFERENCE(3)}</samp></td>\n"
@@ -31692,8 +31692,8 @@ msgstr ""
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>${refdes:SHORT_REFERENCE(pin)}</samp></td>\n"
 "        <td></td>\n"
-"        <td>&nbsp;<br><samp>Pinbezeichner ohne Einheitenbuchstabe</samp></td>"
-"\n"
+"        <td>&nbsp;<br><samp>Referenzbezeichner ohne Einheitenbuchstaben für "
+"Pin</samp></td>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>${J1:SHORT_REFERENCE(3)}</samp></td>\n"
@@ -31821,7 +31821,7 @@ msgstr ""
 "        <td><br></td>\n"
 "    </tr>\n"
 "    <tr>\n"
-"        <th>Tabellenzellenreferenzen</th>\n"
+"        <th>Tabellenzellreferenzen</th>\n"
 "        <th></th>\n"
 "        <th></th>\n"
 "    </tr>\n"
@@ -31930,8 +31930,8 @@ msgstr ""
 "entspricht der ersten Zeile, erste Spalte). CELL gibt den ausgewerteten/"
 "angezeigten Wert zurück, nicht den ursprünglichen Text der Zelle.</p>\n"
 "<p><b>Verschachtelte Variablen:</b> Variablen können andere Variablen "
-"enthalten. Innere Variablen werden zuerst aufgelöst. Tiefst mögliche "
-"Verschachtelung: 6 Ebenen.</p>\n"
+"enthalten. Innere Variablen werden zuerst aufgelöst. Maximale "
+"Verschachtelungstiefe: 6 Ebenen.</p>\n"
 "<p><b>Fehlermeldungen:</b></p>\n"
 "<ul>\n"
 "<li><samp>&lt;NICHT AUFGELÖST: Symbol&gt;</samp> – Variable oder Funktion "
@@ -35830,7 +35830,7 @@ msgstr "Netzkette zwischen Pins erstellen"
 
 #: eeschema/tools/sch_actions.cpp:1275
 msgid "Create a new net chain connecting the two selected pins"
-msgstr "Neue Netzkette erstellen, die die beiden ausgewählten Pins verbindet"
+msgstr "Neue Netzkette zwischen den beiden ausgewählten Pins erstellen"
 
 #: eeschema/tools/sch_actions.cpp:1280
 msgid "Create Net Chain..."
@@ -38294,7 +38294,7 @@ msgstr "Wähle Lage: %s"
 #: pcbnew/zone.cpp:2458 pcbnew/zone.cpp:2459
 #: pcbnew/zone_layer_properties_grid.h:48
 msgid "Layer"
-msgstr "Lagen"
+msgstr "Lage"
 
 #: gerbview/dialogs/panel_gerbview_color_settings.cpp:93
 #: gerbview/widgets/gerbview_layer_widget.cpp:127
@@ -43148,7 +43148,7 @@ msgstr "Ziel außerhalb des aktuellen Projekts auswählen."
 #: kicad/project_downgrade.cpp:467
 #, c-format
 msgid "Could not create the folder '%s'."
-msgstr "Konnte Verzeichnis \"%s\" nicht erstellen."
+msgstr "Konnte den Ordner \"%s\" nicht erstellen."
 
 #: kicad/project_downgrade.cpp:473
 #, c-format
@@ -46444,7 +46444,6 @@ msgstr ""
 "Standardfarbe des Systems angezeigt.\n"
 
 #: pcb_calculator/iec60664_help.h:2
-#, fuzzy
 msgid ""
 "The goal of the IEC60664-1 is to provide guidance on designing insulation "
 "for products that have a connection to mains supply.\n"
@@ -46521,7 +46520,7 @@ msgstr ""
 "installierte industrielle Betriebsmittel\n"
 "- OVC IV: Betriebsmittel am Ursprung der elektrischen Installation "
 "installiert, wie Stromzähler, primäre Überstromschutzelemente oder direkt "
-"mit dem Spannungsnetz verbundenen Betriebsmitteln\n"
+"mit dem Spannungsnetz verbundene Betriebsmittel\n"
 "\n"
 "Die Verschmutzungskategorie (PD) kann wie folgt bestimmt werden:\n"
 "\n"
@@ -46529,15 +46528,15 @@ msgstr ""
 "Verschmutzung).\n"
 "- PD2: Allgemeine kommerzielle Innenanwendung (nicht leitfähige "
 "Verschmutzung, aber gelegentlich zu erwartende vorübergehende Leitfähigkeit "
-"verursacht durch Kondensation\n"
+"verursacht durch Kondensation)\n"
 "- PD3: Industrielle Umgebungen oder Feuchträume (leitfähige Verschmutzung "
 "oder nicht leitfähige Verschmutzung wird durch zu erwartende Kondensation "
 "leitfähig)\n"
-"- PD4: Aussenbereich oder exponierte Betriebsmittel (anhaltende leitfähige "
+"- PD4: Außenbereich oder exponierte Betriebsmittel (anhaltende leitfähige "
 "Verschmutzung)\n"
 "\n"
 "Materialisolationsgruppen (Nur zur Referenz, verifizieren Sie die "
-"abschließende Berechnung mit Ihrem Versorger):\n"
+"abschließende Berechnung mit Ihrem Lieferanten):\n"
 "\n"
 "- I: PTFE, PE, PA, PP, PVC, ABS (CTI >= 600V)\n"
 "- II: PBT, PS, nicht bromiertes Epoxid (400V <= CTI < 600V)\n"
@@ -46675,7 +46674,6 @@ msgstr ""
 "\tR1 + (R2 | R3) ...\teine beliebige Kombination der oben genannten\n"
 
 #: pcb_calculator/tracks_width_versus_current_formula.h:2
-#, fuzzy
 msgid ""
 "If you specify the maximum current, then the track widths will be calculated "
 "to suit.\n"
@@ -46712,7 +46710,7 @@ msgid ""
 "as well as external ones, so internal tracks are no longer derated by a "
 "fixed factor.\n"
 msgstr ""
-"Wenn Sie den maximal zulässigen Strom angeben, wird die Leiterbahnbreite "
+"Wenn Sie den maximal zulässigen Strom angeben, werden die Leiterbahnbreiten "
 "entsprechend berechnet.\n"
 "\n"
 "Wenn Sie eine der Leiterbahnbreiten angeben, wird der maximal zulässige "
@@ -46721,9 +46719,9 @@ msgstr ""
 "\n"
 "Der bestimmende Wert ist fett dargestellt.\n"
 "\n"
-"Die Berechnungen basieren auf den von Douglas Brooks und Johannes Adam an "
-"die IPC-2152-Daten angepassten geschlossenen Gleichungen, die seit 2009 die "
-"älteren IPC-2221-Diagramme abgelöst haben.\n"
+"Die Berechnungen basieren auf den geschlossenen Gleichungen, die Douglas "
+"Brooks und Johannes Adam an die Daten der IPC-2152 angepasst haben. Die IPC-"
+"2152 löste 2009 die älteren IPC-2221-Diagramme ab.\n"
 "\n"
 "Die Formel lautet\n"
 "<center>___&Delta;T = K &middot; I<sup>a</sup> &middot; W<sup>b</sup> "
@@ -46731,21 +46729,22 @@ msgstr ""
 "wobei:<br>\n"
 "___I___ = Maximaler Strom in A<br>\n"
 "___&Delta;T___ = Temperaturanstieg über Umgebungstemperatur in &deg;C<br>\n"
-"___W___ = Breite in mil<br>\n"
-"___Th___ = Dicke (Höhe) in mil<br>\n"
+"___W___ = Breite in mils<br>\n"
+"___Th___ = Dicke (Höhe) in mils<br>\n"
 "und die Koeffizienten ___K___, ___a___, ___b___ und ___c___ sind<br>\n"
 "___K___ = 215.3, ___a___ = 2, ___b___ = -1.15, ___c___ = -1.0 für "
 "außenliegende Leiterbahnen (alle Kupferdicken)<br>\n"
-"und bei innenliegenden Leiterbahnen hängt dies von der Kupferdicke ab, "
-"ausgewählt aus den nächstliegenden von:<br>\n"
+"und bei innenliegenden Leiterbahnen hängen sie von der Kupferdicke ab, wobei "
+"der nächstliegende der folgenden Werte gewählt wird:<br>\n"
 "0.5 oz: ___K___ = 120, ___a___ = 2, ___b___ = -1.10, ___c___ = -1.52<br>\n"
 "1 oz: ___K___ = 200, ___a___ = 1.9, ___b___ = -1.10, ___c___ = -1.52<br>\n"
 "2 oz: ___K___ = 300, ___a___ = 2, ___b___ = -1.15, ___c___ = -1.52<br>\n"
 "3 oz: ___K___ = 262.5, ___a___ = 1.9, ___b___ = -1.15, ___c___ = -1.52\n"
 "\n"
 "Im Gegensatz zu den IPC-2221-Diagrammen ergab die Norm IPC-2152, dass "
-"interne Leiterbahnen etwa genauso gut kühlen wie externe, sodass interne "
-"Leiterbahnen nicht mehr um einen festen Faktor heruntergerechnet werden.\n"
+"innenliegende Leiterbahnen etwa genauso gut kühlen wie außenliegende, sodass "
+"innenliegende Leiterbahnen nicht mehr um einen festen Faktor "
+"heruntergerechnet werden.\n"
 
 #: pcb_calculator/transline_dlg_funct.cpp:63
 msgid "Dielectric Loss Factor"
@@ -46898,7 +46897,7 @@ msgstr "Relative Permeabilität (mu) des Leiters"
 #: pcb_calculator/transline_ident.cpp:383
 #: pcb_calculator/transline_ident.cpp:423
 msgid "Line width"
-msgstr "Linienbreite"
+msgstr "Leiterbreite"
 
 #: pcb_calculator/transline_ident.cpp:157
 #: pcb_calculator/transline_ident.cpp:192
@@ -48059,7 +48058,7 @@ msgstr "Lagenname"
 
 #: pcbnew/board_tables/board_stackup_table.cpp:88
 msgid "Loss Tangent"
-msgstr "Tangens des Verlustwinkels"
+msgstr "Verlusttangens"
 
 #: pcbnew/board_tables/board_stackup_table.cpp:110
 msgid "Dielectric"
@@ -49401,7 +49400,7 @@ msgstr "Staffelung"
 
 #: pcbnew/dialogs/dialog_create_array.cpp:530
 msgid "point count"
-msgstr "Anzahl Löcher"
+msgstr "Anzahl Punkte"
 
 #: pcbnew/dialogs/dialog_create_array.cpp:567
 #, c-format
@@ -54361,13 +54360,12 @@ msgstr ""
 "Optionale Eigenschaft zum Angeben eines speziellen Zwecks oder einer "
 "Einschränkung in Fertigungsdateien:\n"
 "Das BGA-Attribut gilt für Pads in BGA-Footprints\n"
-"Passermarke lokal ist eine Referenz für den übergeordneten Footprint\n"
-"Passermarke global ist eine Referenz für die gesamte Platine\n"
-"Testpad spezifiziert einen elektrischen Testpunkt\n"
+"Passermarke lokal ist eine Passermarke für den übergeordneten Footprint\n"
+"Passermarke global ist eine Passermarke für die gesamte Platine\n"
+"Testpunkt-Pad spezifiziert einen elektrischen Testpunkt\n"
 "Kühlkörperpad gibt ein Thermopad an\n"
-"Halbloch-Pad spezifiziert ein Durchkontaktierungspad an einer Platinenkante\n"
-"Mechanisch spezifiziert ein Durchkontaktierungspad zur mechanischen "
-"Befestigung"
+"Halbloch-Pad spezifiziert ein Durchsteckpad an einer Platinenkante\n"
+"Mechanisch spezifiziert ein Durchsteckpad zur mechanischen Befestigung"
 
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:626 pcbnew/pad.cpp:3635
 msgid "BGA pad"
@@ -58427,8 +58425,8 @@ msgstr ""
 "|\n"
 "| `net_chain_length`        | min/max"
 "                                                                                                               "
-"| Mist die Hauptstranglänge zwischen den beiden Terminalpads der Ketten (die "
-"im Schaltplan gesetzt sind) und prüft sie gegen \"min\"/\"max\".  "
+"| Misst die Hauptstranglänge zwischen den beiden Terminalpads der Ketten "
+"(die im Schaltplan gesetzt sind) und prüft sie gegen \"min\"/\"max\".  "
 "Stichleitungen, die vom Hauptstrang abzweigen, werden separat über "
 "\"stub_length\" zusammengefasst und sind hier nicht berücksichtigt.  Falls "
 "die Kette keine Terminalpads hat oder das geroutete Kupfer eine Schleife "
@@ -58475,14 +58473,16 @@ msgstr ""
 "spezifizierte Anzahl ist, wird ein Fehler ausgegeben.<br>"
 "                                                                                                                                                                                                                                              "
 "|\n"
-"| `microvia_aspect_ratio`   | max"
+"| `hole_aspect_ratio`      | max"
 "                                                                                                                   "
-"| Prüft die Bohrtiefe eines Microvias gegen seinen Lochdurchmesser. Die "
-"Tiefe entspricht der Dicke des Dielektrikums zuzüglich der Kupferfolie die "
-"vom Laser durchdrungen werden. Ein Verhältnis über dem Maximum erzeugt einen "
-"Fehler. IPC-2226 legt den üblichen Grenzwert zwischen 0.75 und 1.0 fest.<br>"
-"                                                                                                                                              "
-"|\n"
+"| Prüft die Tiefe eines durchkontaktierten Lochs gegen den Durchmesser "
+"seiner Bohrung. Die Tiefe reicht von der Oberfläche, an welcher der Bohrer "
+"eintritt, bis zum Kupfer, auf dem er endet, sodass das durchbohrte Kupfer "
+"mitzählt. Gilt für Vias, durchkontaktierte Padlöcher und Microvias. Ein "
+"Verhältnis über dem Maximum erzeugt einen Fehler. Hersteller erlauben bei "
+"mechanisch gebohrten Löchern üblicherweise 6 bis 10. IPC-2226 legt den "
+"üblichen Grenzwert für Microvias zwischen 0.75 und 1.0 fest, eingegrenzt mit "
+"`A.Via_Type == 'Micro'`.<br> |\n"
 "| `microvia_stack_depth`    | max"
 "                                                                                                                   "
 "| Prüft, wieviele Microvias aufeinander gestapelt sind. Ein Stapel tiefer "
@@ -58539,8 +58539,8 @@ msgstr ""
 "aller Längen der übereinstimmenden Netze.  Wenn der Absolutwert dieser "
 "Differenz den `max`-Wert der Einschränkung übersteigt, wird ein Fehler "
 "erzeugt.<br>Diese Einschränkung legt zudem einen Zielversatz fest, der vom "
-"Versatz-Tuning-Tool für alle Netze verwendet wird, die die Regelbedingung "
-"erfüllen.  Der Zielversatz entspricht dem \"opt\"-Wert, sofern dieser "
+"Versatz-Tuning-Tool für alle Netze verwendet wird, die der Regelbedingung "
+"entsprechen.  Der Zielversatz entspricht dem \"opt\"-Wert, sofern dieser "
 "angegeben wurde, andernfalls dem \"min\"-Wert.  Wenn weder der \"opt\"- noch "
 "der \"min\"-Wert angegeben sind, dann ist der Zielversatz \"0\".<br>Wenn die "
 "Option \"within_diff_pairs\" angegeben ist, wird der Versatz für jedes "
@@ -58571,7 +58571,7 @@ msgstr ""
 "                                                                                                               "
 "| Prüft die Schrifthöhe von Text, einschließlich Textfeldern.  Für jedes "
 "Textelement, dessen Schrifthöhe unter dem \"min\"-Wert (falls angegeben) "
-"oder über dem \"max\"-Wert (falls angegeben) liegt, wird eine Fehler "
+"oder über dem \"max\"-Wert (falls angegeben) liegt, wird ein Fehler "
 "erzeugt.<br>"
 "                                                                                                                                                                                                                           "
 "|\n"
@@ -58579,7 +58579,7 @@ msgstr ""
 "                                                                                                               "
 "| Prüft die Schriftdicke von Text, einschließlich Textfeldern.  Für jedes "
 "Textelement, dessen Schriftdicke unter dem \"min\"-Wert (falls angegeben) "
-"oder über dem \"max\"-Wert (falls angegeben) liegt, wird eine Fehler "
+"oder über dem \"max\"-Wert (falls angegeben) liegt, wird ein Fehler "
 "erzeugt.<br>"
 "                                                                                                                                                                                                                         "
 "|\n"
@@ -58839,7 +58839,6 @@ msgstr ""
 "\n"
 
 #: pcbnew/dialogs/panel_setup_rules_help_6notes.h:2
-#, fuzzy
 msgid ""
 "### Notes\n"
 "\n"
@@ -58907,22 +58906,22 @@ msgstr ""
 "\n"
 "Mit Strg+/ können Zeilen aus- und einkommentiert werden.\n"
 "\n"
-"### Graphischer Regeleditor\n"
+"### Grafischer Regeleditor\n"
 "\n"
-"Beim Laden von Regeln in den grafischen Editor werden Bedingungen "
+"Beim Laden von Regeln in den grafischen Editor werden Einschränkungen "
 "automatisch\n"
-"den passenden Bearbeitungsfeldern zugeordnet. Regeln mit mehreren "
-"Bedingungen können\n"
-"auf mehrere Felder aufgeteilt werden, wobei jedes Feld einen Teil der "
-"Regelbedingungen enthält.\n"
+"den passenden Bearbeitungspanels zugeordnet. Regeln mit mehreren "
+"Einschränkungen können\n"
+"auf mehrere Panels aufgeteilt werden, wobei jedes Panel einen Teil der "
+"Einschränkungen der Regel enthält.\n"
 "\n"
-"Felder mit mehreren Bedingungen wie Via-Stil (`via_diameter` + `hole_size`) "
-"und\n"
-"Differential Pair Routing (`track_width` + `diff_pair_gap`) werden zuerst "
+"Panels mit mehreren Einschränkungen wie Via-Stil (`via_diameter` + "
+"`hole_size`) und\n"
+"Differenzialpaar-Routing (`track_width` + `diff_pair_gap`) werden zuerst "
 "abgeglichen.\n"
-"Felder mit einer einzigen Beschränkung übernehmen den Rest. Nicht "
-"zugeordnete Beschränkungen werden\n"
-"im Feld \"Benutzerdefinierte Regel\" angezeigt.\n"
+"Panels mit einer einzigen Einschränkung übernehmen den Rest. Nicht "
+"zugeordnete Einschränkungen werden\n"
+"im Panel \"Benutzerdefinierte Regel\" angezeigt.\n"
 "\n"
 "Regeln, die im grafischen Editor nicht verändert wurden, behalten beim "
 "Speichern ihre\n"
@@ -58931,24 +58930,24 @@ msgstr ""
 "\n"
 "`net_chain_length` vs `length`:\n"
 "\n"
-"Wenn ein Netz einer Kette angehört und beide Einschränkungen zutreffen, dann "
-"wird `net_chain_length` mit dem Hauptstrang verglichen (der eindeutige Pfad "
-"zwischen zwei Terminalpads) und `length` wird ignoriert.  Stichleitungen, "
-"die vom Haupstrang abzweigen, zählen als Verlängerung des Hauptstranges; "
-"verwenden Sie `stub_length`, um diese zusammenzufassen.  Wenn die Kette "
-"keine Terminalpads hat oder das geroutete Kupfer eine Schleife enthält, "
-"fällt `net_chain_length` auf die Summe jedes Netzmitglieds zuzüglich "
-"passiver Reihenschaltung zurück.  Für Netze, die keiner Kette angehören, "
-"gilt immer noch `length`.\n"
+"Wenn ein Netz einer Kette angehört und beide Einschränkungen zutreffen, wird "
+"`net_chain_length` mit dem Hauptstrang verglichen (dem eindeutigen Pfad "
+"zwischen den beiden Terminalpads) und `length` wird ignoriert.  "
+"Stichleitungen, die vom Hauptstrang abzweigen, zählen nicht zur Länge des "
+"Hauptstrangs; verwenden Sie `stub_length`, um diese zu begrenzen.  Wenn die "
+"Kette keine Terminalpads hat oder das geroutete Kupfer eine Schleife "
+"enthält, greift `net_chain_length` auf die Summe aller Mitgliedsnetze "
+"zuzüglich der Überbrückung durch passive Reihenbauteile zurück.  Für Netze, "
+"die keiner Kette angehören, gilt weiterhin `length`.\n"
 "\n"
-"Time-domain targets:\n"
+"Ziele in der Zeitdomäne:\n"
 "\n"
 "Beide Einschränkungen akzeptieren `(time_domain yes)`, um die "
-"Verzögerungszeit anstatt der physikalischen Länge zusammenzufassen.  Für "
-"`net_chain_length` im Modus \"Zeitdomäne\" wird das Verzögerungsfenster für "
-"die Kette als Ganzes angewendet; Beim Abstimmvorgang wird die geroutete "
-"Verzögerung von anderen Mitgliedsnetzen abgezogen, um zu ermitteln, was für "
-"das abzustimmende Netz übrig bleibt.\n"
+"Ausbreitungsverzögerung anstelle der physikalischen Länge zu begrenzen.  Für "
+"`net_chain_length` im Modus \"Zeitdomäne\" gilt das Verzögerungsfenster für "
+"die Kette als Ganzes; beim Abstimmen wird die geroutete Verzögerung der "
+"anderen Mitgliedsnetze abgezogen, um zu ermitteln, was für das abzustimmende "
+"Netz übrig bleibt.\n"
 "\n"
 "\n"
 "<br><br><br>"
@@ -65880,7 +65879,7 @@ msgstr "Kühlkörper"
 
 #: pcbnew/pad.cpp:2342
 msgid "Press-fit"
-msgstr "Einpresspad"
+msgstr "Einpressen"
 
 #: pcbnew/pad.cpp:2362
 msgid "(mixed shapes)"
@@ -67842,37 +67841,37 @@ msgid "DipTrace: text object [%d] parse error: %s"
 msgstr "DipTrace: Analysefehler bei Textobjekt [%d]: %s"
 
 #: pcbnew/pcb_io/diptrace/diptrace_pcb_parser.cpp:3393
-#, fuzzy, c-format
+#, c-format
 msgid "DipTrace import: invalid net name for net index %d at offset 0x%06zX."
 msgstr ""
 "DipTrace-Import: ungültiger Netzname für Netzindex %d bei Offset 0x%06zX."
 
 #: pcbnew/pcb_io/diptrace/diptrace_pcb_parser.cpp:3678
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "DipTrace import: invalid route-chain node count %d for net '%s' at offset "
 "0x%06zX."
 msgstr ""
-"DipTrace-Import: ungültige Knotenanzahl in der Leiterbahnkette %d für Netz "
+"DipTrace-Import: ungültige Knotenanzahl %d der Leiterbahnkette für Netz "
 "\"%s\" bei Offset 0x%06zX."
 
 #: pcbnew/pcb_io/diptrace/diptrace_pcb_parser.cpp:3696
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "DipTrace import: route-chain node count %d for net '%s' overruns record at "
 "offset 0x%06zX."
 msgstr ""
-"DipTrace-Import: Knotenanzahl der Leiterbahnkette %d für Netz \"%s\" "
-"überschreitet Aufzeichnung bei Offset 0x%06zX."
+"DipTrace-Import: Knotenanzahl %d der Leiterbahnkette für Netz \"%s\" "
+"überschreitet den Datensatz bei Offset 0x%06zX."
 
 #: pcbnew/pcb_io/diptrace/diptrace_pcb_parser.cpp:4422
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "DipTrace import: invalid copper-pour zone header after font preamble at "
 "offset 0x%06zX."
 msgstr ""
-"DipTrace-Import: ungültiger Header für kupfergefüllte Zone nach der "
-"Schriftart-Präambel bei Offset 0x%06zX."
+"DipTrace-Import: ungültiger Header der Kupferfüllzone nach der Schriftart-"
+"Präambel bei Offset 0x%06zX."
 
 #: pcbnew/pcb_io/diptrace/pcb_io_diptrace.cpp:110
 #, c-format
@@ -67961,9 +67960,8 @@ msgstr ""
 "wurde"
 
 #: pcbnew/pcb_io/eagle/pcb_io_eagle.h:141
-#, fuzzy
 msgid "Eagle PCB files (6.x XML and pre-v6 binary)"
-msgstr "Eagle PCB-Dateien (6.x XML und pre-v6 binär)"
+msgstr "Eagle-PCB-Dateien (6.x XML und Binärformat vor v6)"
 
 #: pcbnew/pcb_io/eagle/pcb_io_eagle.h:147
 msgid "Eagle ver. 6.x XML library files"
@@ -68056,8 +68054,8 @@ msgid ""
 "KiCad cannot refill them the same way: a refill makes via thermals solid and "
 "clears foreign through-hole lands only around their holes."
 msgstr ""
-"Easy-PC-Versorgungslagen (%s) wurden mit dem Kupfer importiert, das das "
-"Programm plottet. KiCad kann sie nicht auf dieselbe Weise neu füllen: Beim "
+"Easy-PC-Versorgungslagen (%s) wurden mit dem vom Programm geplotteten Kupfer "
+"importiert. KiCad kann sie nicht auf dieselbe Weise neu füllen: Beim "
 "Neufüllen werden die Wärmefallen von Vias massiv, und netzfremde THT-"
 "Lötflächen werden nur um ihre Löcher herum freigestellt."
 
@@ -68077,9 +68075,9 @@ msgid "Easy-PC length %lld is outside KiCad's range"
 msgstr "Easy-PC-Länge %lld liegt außerhalb des Längenbereichs von KiCad"
 
 #: pcbnew/pcb_io/easypc/easypc_pcb_items.cpp:279
-#, fuzzy, c-format
+#, c-format
 msgid "Unsupported Easy-PC pad shape %d."
-msgstr "Nicht unterstützte Via-Form: %s."
+msgstr "Nicht unterstützte Easy-PC-Padform %d."
 
 #: pcbnew/pcb_io/easypc/easypc_pcb_items.cpp:468
 #, c-format
@@ -68089,9 +68087,9 @@ msgstr ""
 "KiCad"
 
 #: pcbnew/pcb_io/easypc/easypc_pcb_items.cpp:577
-#, fuzzy, c-format
+#, c-format
 msgid "Unsupported Easy-PC pad on layer span '%s'."
-msgstr "Bauteiltyp \"%s\" wird nicht unterstützt."
+msgstr "Easy-PC-Pad mit Lagenbereich \"%s\" wird nicht unterstützt."
 
 #: pcbnew/pcb_io/easypc/easypc_pcb_items.cpp:1040
 #, c-format
@@ -68099,19 +68097,17 @@ msgid "Easy-PC symbol '%s' pad %d has no pad style"
 msgstr "Easy-PC-Symbol \"%s\": Pad %d hat keinen Padstil"
 
 #: pcbnew/pcb_io/easypc/pcb_io_easypc.cpp:83
-#, fuzzy, c-format
+#, c-format
 msgid "'%s' is not an Easy-PC PCB symbol library"
-msgstr "\"%s\" ist keine Easy-PC PCB-Symbolbibliothek"
+msgstr "\"%s\" ist keine Easy-PC-PCB-Symbolbibliothek"
 
 #: pcbnew/pcb_io/easypc/pcb_io_easypc.h:49
-#, fuzzy
 msgid "Easy-PC and DesignSpark PCB files"
-msgstr "Altium Designer PCB Dateien"
+msgstr "Easy-PC- und DesignSpark-PCB-Dateien"
 
 #: pcbnew/pcb_io/easypc/pcb_io_easypc.h:54
-#, fuzzy
 msgid "Easy-PC and DesignSpark PCB symbol libraries"
-msgstr "KiCad Symbolbibliothekdateien (ältere Versionen)"
+msgstr "Easy-PC- und DesignSpark-PCB-Symbolbibliotheken"
 
 #: pcbnew/pcb_io/fabmaster/import_fabmaster.cpp:260
 #, c-format
@@ -68286,9 +68282,9 @@ msgid "Invalid shape type %d in zone outline"
 msgstr "Ungültiger Formtyp %d in Zonenumrandung"
 
 #: pcbnew/pcb_io/fabmaster/pcb_io_fabmaster.cpp:116
-#, fuzzy, c-format
+#, c-format
 msgid "Could not read file %s."
-msgstr "Konnte Datei \"%s\" nicht lesen."
+msgstr "Konnte Datei %s nicht lesen."
 
 #: pcbnew/pcb_io/fabmaster/pcb_io_fabmaster.h:34
 msgid "Fabmaster PCB files"
@@ -68363,12 +68359,10 @@ msgid "gEDA / Lepton EDA PCB footprint library directory"
 msgstr "gEDA / Lepton EDA PCB Footprint-Bibliotheksverzeichnis"
 
 #: pcbnew/pcb_io/ipc2581/ipc2581_export_job.cpp:70
-#, fuzzy
 msgid "Unsupported IPC-2581 data set."
-msgstr "Nicht unterstützter IPC-2581 Datensatz."
+msgstr "Nicht unterstützter IPC-2581-Datensatz."
 
 #: pcbnew/pcb_io/ipc2581/ipc2581_export_job.cpp:120
-#, fuzzy
 msgid "Cannot create temporary IPC-2581 output."
 msgstr "Kann temporäre IPC-2581-Ausgabe nicht erstellen."
 
@@ -68391,43 +68385,37 @@ msgstr ""
 "%s"
 
 #: pcbnew/pcb_io/ipc2581/ipc2581_export_job.cpp:169
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "Error generating IPC-2581 file '%s'.\n"
 "Failed to rename temporary file '%s'."
 msgstr ""
 "Fehler beim Erzeugen der IPC-2581-Datei \"%s\".\n"
-"Konnte temporäre Datei \"%s\" nicht umbenennen."
+"Temporäre Datei \"%s\" konnte nicht umbenannt werden."
 
 #: pcbnew/pcb_io/ipc2581/ipc2581_function_mode.cpp:168
-#, fuzzy
 msgid "Cannot produce this IPC-2581 data set."
-msgstr "Kann diesen IPC-2581 Datensatz nicht erstellen."
+msgstr "Dieser IPC-2581-Datensatz kann nicht erzeugt werden."
 
 #: pcbnew/pcb_io/ipc2581/ipc2581_function_mode.cpp:178
-#, fuzzy
 msgid "No IPC-2581 content selected."
-msgstr "Kein IPC-2581 Inhalt ausgewählt."
+msgstr "Kein IPC-2581-Inhalt ausgewählt."
 
 #: pcbnew/pcb_io/ipc2581/ipc2581_function_mode.cpp:194
-#, fuzzy
 msgid "Cannot export assembly data without outer copper layers."
-msgstr ""
-"Bestückungsdaten können ohne Kupferaussenlagen nicht exportiert werden."
+msgstr "Bestückungsdaten können ohne Außenlagen nicht exportiert werden."
 
 #: pcbnew/pcb_io/ipc2581/ipc2581_function_mode.cpp:202
-#, fuzzy
 msgid "Cannot export physical netlist without outer copper layers."
 msgstr ""
-"Physikalische Netzliste kann ohne Kupferaussenlagen nicht exportiert werden."
+"Physikalische Netzliste kann ohne Außenlagen lagen nicht exportiert werden."
 
 #: pcbnew/pcb_io/ipc2581/ipc2581_function_mode.cpp:235
-#, fuzzy
 msgid ""
 "Component assembly data cannot be exported without component packages in "
 "IPC-2581B."
 msgstr ""
-"Bestückungsdaten für Bauteile können in IPC-2581B nicht ohne Bauteilgehäuse "
+"Bestückungsdaten für Bauteile können in IPC-2581B ohne Gehäuse nicht "
 "exportiert werden."
 
 #: pcbnew/pcb_io/ipc2581/pcb_io_ipc2581.cpp:548
@@ -68470,9 +68458,8 @@ msgstr ""
 "ausführen."
 
 #: pcbnew/pcb_io/ipc2581/pcb_io_ipc2581.cpp:3679
-#, fuzzy
 msgid "Generating components"
-msgstr "Erzeuge Inhalts-Abschnitt"
+msgstr "Erzeuge Bauteile"
 
 #: pcbnew/pcb_io/ipc2581/pcb_io_ipc2581.cpp:3717
 msgid ""
@@ -68481,7 +68468,6 @@ msgstr ""
 "Doppelte Footprint-Zeiger gefunden; IPC-2581-Ausgabe könnte fehlerhaft sein."
 
 #: pcbnew/pcb_io/ipc2581/pcb_io_ipc2581.cpp:3788
-#, fuzzy
 msgid "Generating logical netlist"
 msgstr "Erzeuge logische Netzliste"
 
@@ -68490,7 +68476,7 @@ msgid "Generating physical netlist"
 msgstr "Erzeuge physische Netzliste"
 
 #: pcbnew/pcb_io/ipc2581/pcb_io_ipc2581.cpp:3968
-#, fuzzy, c-format
+#, c-format
 msgid "Exporting layer %s, net %s"
 msgstr "Exportiere Lage %s, Netz %s"
 
@@ -68515,14 +68501,13 @@ msgstr ""
 "Zonen exportiert."
 
 #: pcbnew/pcb_io/ipc2581/pcb_io_ipc2581.cpp:4524
-#, fuzzy
 msgid "Generating vendor list"
 msgstr "Erzeuge Anbieterliste"
 
 #: pcbnew/pcb_io/ipc2581/pcb_io_ipc2581.cpp:4744
-#, fuzzy, c-format
+#, c-format
 msgid "Unknown IPC-2581 data set '%s'."
-msgstr "Unbekannter IPC-2581 Datensatz \"%s\"."
+msgstr "Unbekannter IPC-2581-Datensatz \"%s\"."
 
 #: pcbnew/pcb_io/ipc2581/pcb_io_ipc2581.cpp:4755
 #, c-format
@@ -68534,9 +68519,8 @@ msgid "Generating logistic section"
 msgstr "Erzeuge Logistik-Abschnitt"
 
 #: pcbnew/pcb_io/ipc2581/pcb_io_ipc2581.cpp:4862
-#, fuzzy
 msgid "Resolving references"
-msgstr "Einstellungen öffnen"
+msgstr "Löse Referenzen auf"
 
 #: pcbnew/pcb_io/ipc2581/pcb_io_ipc2581.cpp:4870
 msgid "Saving file"
@@ -68547,9 +68531,8 @@ msgid "Failed to save IPC-2581 data to buffer."
 msgstr "Konnte IPC-2581-Daten nicht im Puffer speichern."
 
 #: pcbnew/pcb_io/ipc2581/pcb_io_ipc2581.cpp:4912
-#, fuzzy
 msgid "Finishing"
-msgstr "Abschließen"
+msgstr "Wird abgeschlossen"
 
 #: pcbnew/pcb_io/kicad_legacy/pcb_io_kicad_legacy.cpp:632
 #, c-format
@@ -68663,9 +68646,9 @@ msgid "unknown pad attribute: %d"
 msgstr "unbekanntes Pad-Attribut: %d"
 
 #: pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.cpp:1998
-#, fuzzy, c-format
+#, c-format
 msgid "unknown pad property: %d"
-msgstr "unbekannter Pad-Typ: %d"
+msgstr "Unbekannte Padeigenschaft: %d"
 
 #: pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.cpp:3244
 #: pcbnew/pcb_io/kicad_sexpr/writers/pcb_writer_v10.cpp:2275
@@ -68798,14 +68781,14 @@ msgid "Invalid drill map: not on a documentation layer"
 msgstr "Ungültiger Bohrplan: Nicht auf einer Dokumentationslage"
 
 #: pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr_parser.cpp:5509
-#, fuzzy, c-format
+#, c-format
 msgid "Invalid %s: bad column set"
-msgstr "Ungültig %s: falscher Spaltenbereich"
+msgstr "%s ungültig: Fehlerhafter Spaltensatz"
 
 #: pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr_parser.cpp:5516
-#, fuzzy, c-format
+#, c-format
 msgid "Invalid %s: not on a documentation layer"
-msgstr "Ungültig %s: Nicht auf einer Dokumentationslage"
+msgstr "%s ungültig: Nicht auf einer Dokumentationslage"
 
 #: pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr_parser.cpp:6121
 #, c-format
@@ -68921,22 +68904,20 @@ msgstr ""
 "mehr; für den ODB++-Export in \"%s\" umbenannt."
 
 #: pcbnew/pcb_io/odbpp/odb_entity.cpp:409
-#, fuzzy
 msgid "Failed to generate ODB++ metadata."
-msgstr "Fehler beim Lesen von Bilddaten."
+msgstr "ODB++-Metadaten konnten nicht erzeugt werden."
 
 #: pcbnew/pcb_io/odbpp/odb_entity.cpp:623
-#, fuzzy
 msgid "ODB++ layer name override is empty or collides; using automatic name."
 msgstr ""
-"ODB++-Lagennamenüberschreibung ist leer oder kollidiert; verwende "
-"automatische Namensvergabe."
+"Überschriebener ODB++-Lagenname ist leer oder kollidiert; automatischer Name "
+"wird verwendet."
 
 #: pcbnew/pcb_io/odbpp/odb_entity.cpp:647
-#, fuzzy
 msgid "Invalid ODB++ layer type override; using automatic type."
 msgstr ""
-"Ungültige ODB++-Lagentypüberschreibung; verwende automatische Typvergabe."
+"Ungültige Überschreibung des ODB++-Lagentyps; automatischer Typ wird "
+"verwendet."
 
 #: pcbnew/pcb_io/odbpp/odb_entity.cpp:704
 msgid "ODB++ partial drill layer omitted because a span layer is excluded."
@@ -68945,36 +68926,31 @@ msgstr ""
 "ausgeschlossen ist."
 
 #: pcbnew/pcb_io/odbpp/odb_entity.cpp:1385
-#, fuzzy
 msgid "Failed to generate ODB++ stackup."
-msgstr "Erstellung des ODB++-Lagenaufbaus ist fehlgeschlagen."
+msgstr "ODB++-Lagenaufbau konnte nicht erzeugt werden."
 
 #: pcbnew/pcb_io/odbpp/odb_entity.cpp:1458
-#, fuzzy
 msgid "Board outline is not closed; ODB++ rout layer has no board contour."
 msgstr ""
-"Platinenumriss ist nicht geschlossen; ODB++-Routelage hat keine "
+"Platinenumriss ist nicht geschlossen; ODB++-Fräslage hat keine "
 "Platinenkontur."
 
 #: pcbnew/pcb_io/odbpp/odb_export_job.cpp:148
-#, fuzzy
 msgid "Output path is not a directory"
-msgstr "Ausgabedatei oder -verzeichnis"
+msgstr "Ausgabepfad ist kein Verzeichnis"
 
 #: pcbnew/pcb_io/odbpp/odb_export_job.cpp:165
-#, fuzzy
 msgid "Output directory is not an ODB++ product"
 msgstr "Ausgabeverzeichnis ist kein ODB++-Produkt"
 
 #: pcbnew/pcb_io/odbpp/odb_export_job.cpp:187
-#, fuzzy, c-format
+#, c-format
 msgid "Output directory contains unrelated entry '%s'"
-msgstr "Ausgabeverzeichnis enthält den unabhängigen Eintrag \"%s\""
+msgstr "Ausgabeverzeichnis enthält den fremden Eintrag \"%s\""
 
 #: pcbnew/pcb_io/odbpp/odb_export_job.cpp:202
-#, fuzzy
 msgid "Output directory contains the source board"
-msgstr "Ausgabeverzeichnis enthält die Ursprungsplatine"
+msgstr "Ausgabeverzeichnis enthält die Quellplatine"
 
 #: pcbnew/pcb_io/odbpp/odb_export_job.cpp:226
 #, c-format
@@ -68982,32 +68958,31 @@ msgid "Output directory contains project file '%s'"
 msgstr "Ausgabeverzeichnis enthält die Projektdatei \"%s\""
 
 #: pcbnew/pcb_io/odbpp/odb_export_job.cpp:274
-#, fuzzy
 msgid "Cannot create temporary backup path"
-msgstr "Kann temporären Sicherungspfad nicht erstellen"
+msgstr "Temporärer Sicherungspfad kann nicht erstellt werden"
 
 #: pcbnew/pcb_io/odbpp/odb_export_job.cpp:305
-#, fuzzy, c-format
+#, c-format
 msgid "Cannot remove previous ODB++ directory '%s': %s"
-msgstr "Kann vorheriges ODB++-Verzeichnis \"%s\" nicht entfernen: %s"
+msgstr "Vorheriges ODB++-Verzeichnis \"%s\" kann nicht entfernt werden: %s"
 
 #: pcbnew/pcb_io/odbpp/odb_export_job.cpp:357
 msgid "No board for ODB++ export."
 msgstr "Keine Platine für ODB++-Export."
 
 #: pcbnew/pcb_io/odbpp/odb_export_job.cpp:420
-#, fuzzy, c-format
+#, c-format
 msgid "Output file '%s' already exists. Do you want to overwrite it?"
 msgstr ""
-"Die Ausgabedatei \"%s\" existiert bereits. Möchten Sie diese überschreiben?"
+"Die Ausgabedatei \"%s\" existiert bereits. Möchten Sie sie überschreiben?"
 
 #: pcbnew/pcb_io/odbpp/odb_export_job.cpp:438
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "Cannot use ODB++ directory '%s'.\n"
 "%s"
 msgstr ""
-"Kann ODB++-Verzeichnis \"%s\" nicht verwenden.\n"
+"ODB++-Verzeichnis \"%s\" kann nicht verwendet werden.\n"
 "%s"
 
 #: pcbnew/pcb_io/odbpp/odb_export_job.cpp:449
@@ -69033,16 +69008,16 @@ msgstr ""
 "%s"
 
 #: pcbnew/pcb_io/odbpp/odb_export_job.cpp:522
-#, fuzzy, c-format
+#, c-format
 msgid "Exception in ODB++ generation: %s"
-msgstr "Ausnahme in ODB++-Erstellung: %s"
+msgstr "Ausnahme bei der ODB++-Erzeugung: %s"
 
 #: pcbnew/pcb_io/odbpp/odb_export_job.cpp:532
 msgid "Compressing output"
 msgstr "Komprimiere Ausgabe"
 
 #: pcbnew/pcb_io/odbpp/odb_export_job.cpp:542
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "Cannot write ODB++ archive '%s'.\n"
 "%s"
@@ -69051,7 +69026,7 @@ msgstr ""
 "%s"
 
 #: pcbnew/pcb_io/odbpp/odb_export_job.cpp:559
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "Cannot replace ODB++ directory '%s'.\n"
 "%s"
@@ -69064,20 +69039,18 @@ msgid "Unsupported ODB++ data set."
 msgstr "Nicht unterstützter ODB++-Datensatz."
 
 #: pcbnew/pcb_io/odbpp/odb_export_job.cpp:598
-#, fuzzy
 msgid "Unknown ODB++ section key."
 msgstr "Unbekannter ODB++-Abschnittsschlüssel."
 
 #: pcbnew/pcb_io/odbpp/odb_export_job.cpp:622
-#, fuzzy, c-format
+#, c-format
 msgid "ODB++ variant names adjusted after conversion:%s"
-msgstr "Nach der Konvertierung angepasste ODB++-Variantennamen: %s"
+msgstr "ODB++-Variantennamen nach der Umwandlung angepasst:%s"
 
 #: pcbnew/pcb_io/odbpp/odb_export_job.cpp:627
-#, fuzzy
 msgid "ODB++ variant list exceeds 1000 characters; list attributes omitted."
 msgstr ""
-"ODB++-Variantenliste ist länger als 1000 Zeichen; Listenattribute wurden "
+"ODB++-Variantenliste überschreitet 1000 Zeichen; Listenattribute wurden "
 "weggelassen."
 
 #: pcbnew/pcb_io/odbpp/odb_export_job.cpp:638
@@ -69086,9 +69059,8 @@ msgid "Unknown board variant '%s'."
 msgstr "Unbekannte Platinenvariante \"%s\"."
 
 #: pcbnew/pcb_io/odbpp/odb_export_job.cpp:691
-#, fuzzy
 msgid "ODB++ variant output names collide after conversion."
-msgstr "Namen der ODB++-Varianten kollidieren nach der Konvertierung."
+msgstr "Ausgabenamen der ODB++-Varianten kollidieren nach der Umwandlung."
 
 #: pcbnew/pcb_io/odbpp/pcb_io_odbpp.cpp:166
 msgid "Creating ODB++ Structure"
@@ -69103,23 +69075,21 @@ msgid "ODB++ package section added because components reference packages."
 msgstr "ODB++-Gehäuseabschnitt hinzugefügt, da Bauteile auf Gehäuse verweisen."
 
 #: pcbnew/pcb_io/odbpp/pcb_io_odbpp.cpp:268
-#, fuzzy
 msgid "Ignoring invalid ODB++ layer override."
-msgstr "Ungültige ODB++-Lagenüberschreibung ignoriert."
+msgstr "Ungültige ODB++-Lagenüberschreibung wird ignoriert."
 
 #: pcbnew/pcb_io/odbpp/pcb_io_odbpp.cpp:287
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "ODB++ precision %d is below the minimum of %d for these units; using %d."
 msgstr ""
-"ODB++-Genauigkeit %d befindet sich für diese Einheiten unter dem Minimum von "
-"%d; verwende %d."
+"ODB++-Genauigkeit %d liegt für diese Einheiten unter dem Minimum von %d; %d "
+"wird verwendet."
 
 #: pcbnew/pcb_io/odbpp/pcb_io_odbpp.cpp:293
-#, fuzzy, c-format
+#, c-format
 msgid "ODB++ precision %d is above the maximum of %d; using %d."
-msgstr ""
-"ODB++-Genauigkeit %d befindet sich über dem Maximum von %d; verwende %d."
+msgstr "ODB++-Genauigkeit %d liegt über dem Maximum von %d; %d wird verwendet."
 
 #: pcbnew/pcb_io/odbpp/pcb_io_odbpp.cpp:304
 msgid "ODB++ fabrication data includes EDA nets for intentional shorts."
@@ -69135,13 +69105,13 @@ msgid "ODB++ Production File"
 msgstr "ODB++ Produktionsdatei"
 
 #: pcbnew/pcb_io/pads/pads_pcb_converter.cpp:220
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "The PADS file declares %d copper layers; KiCad supports %d, so the layers "
 "past that share the last inner layer."
 msgstr ""
-"Die PADS-Datei gibt %d Kupferlagen vor; KiCad unterstützt %d, daher nutzen "
-"die darüber liegenden Lagen die letzte innere Lage gemeinsam."
+"Die PADS-Datei deklariert %d Kupferlagen; KiCad unterstützt %d, daher teilen "
+"sich die darüber hinausgehenden Lagen die letzte Innenlage."
 
 #: pcbnew/pcb_io/pads/pads_pcb_converter.cpp:448
 #, c-format
@@ -69158,28 +69128,28 @@ msgid "Skipping keepout with no valid layers"
 msgstr "Überspringe Sperrfläche ohne gültige Lage"
 
 #: pcbnew/pcb_io/pads/pads_pcb_converter.cpp:768
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "Skipped design rule for differential pair '%s'; a net name ends with a "
 "backslash."
 msgstr ""
-"Designregel für Differentialpaar \"%s\" übersprungen; ein Netzname endet mit "
+"Designregel für Differenzialpaar \"%s\" übersprungen; ein Netzname endet mit "
 "einem Backslash."
 
 #: pcbnew/pcb_io/pads/pads_pcb_converter.cpp:809
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "Design rules for the imported differential pairs were not written; '%s' "
 "already exists."
 msgstr ""
-"Es wurden keine Designregeln für die importierten Differentialpaare "
+"Designregeln für die importierten Differenzialpaare wurden nicht "
 "geschrieben; \"%s\" existiert bereits."
 
 #: pcbnew/pcb_io/pads/pads_pcb_converter.cpp:811
 #: pcbnew/pcb_io/pads/pads_pcb_converter.cpp:832
-#, fuzzy, c-format
+#, c-format
 msgid "Could not write design rules to '%s'."
-msgstr "Konnte Verzeichnis \"%s\" nicht erstellen."
+msgstr "Designregeln konnten nicht nach \"%s\" geschrieben werden."
 
 #: pcbnew/pcb_io/pads/pads_pcb_converter.cpp:856
 #, c-format
@@ -69222,9 +69192,9 @@ msgid "Starting PADS binary PCB import"
 msgstr "Starte PADS Binär-PCB-Import"
 
 #: pcbnew/pcb_io/pads/pcb_io_pads_binary.cpp:346
-#, fuzzy, c-format
+#, c-format
 msgid "Part '%s': decal '%s' not found, no pads created"
-msgstr "Variante \"%s\": Symbol \"%s\" nicht in Bibliotheken gefunden"
+msgstr "Bauteil \"%s\": decal \"%s\" nicht gefunden, keine Pads erstellt"
 
 #: pcbnew/pcb_io/pads/pcb_io_pads_binary.cpp:948
 #, c-format
@@ -69252,14 +69222,14 @@ msgstr ""
 "übersprungen."
 
 #: pcbnew/pcb_io/pads/pcb_io_pads_binary.cpp:1129
-#, fuzzy, c-format
+#, c-format
 msgid "COPPER item on unmapped layer %d"
-msgstr "KUPFER-Element auf nicht zugeordneter Lage %d, nutze Standardwert F.Cu"
+msgstr "KUPFER-Element auf nicht zugeordneter Lage %d"
 
 #: pcbnew/pcb_io/pcad/pcad_pcb.cpp:91
-#, fuzzy, c-format
+#, c-format
 msgid "Undefined P-CAD layer %u substituted with the drawings layer."
-msgstr "Undefinierte P-CAD Lage %u durch Zeichnungslage ersetzt."
+msgstr "Undefinierte P-CAD-Lage %u durch Zeichnungslage ersetzt."
 
 #: pcbnew/pcb_io/pcad/pcad_pcb.cpp:885
 msgid "KiCad only supports 32 signal layers."
@@ -69344,14 +69314,12 @@ msgid "Sprint Layout board file"
 msgstr "Sprint Layout-Platinendatei"
 
 #: pcbnew/pcb_io/sprint_layout/pcb_io_sprint_layout.h:50
-#, fuzzy
 msgid "Sprint Layout macro file"
-msgstr "Sprint Layout-Platinendatei"
+msgstr "Sprint Layout-Makrodatei"
 
 #: pcbnew/pcb_io/sprint_layout/pcb_io_sprint_layout.h:55
-#, fuzzy
 msgid "Sprint Layout macro library"
-msgstr "Sprint Layout-Platinendatei"
+msgstr "Sprint Layout-Makrobibliothek"
 
 #: pcbnew/pcb_io/sprint_layout/sprint_layout_parser.cpp:76
 #: pcbnew/pcb_io/sprint_layout/sprint_layout_parser.cpp:85
@@ -69368,9 +69336,8 @@ msgid "Invalid string length in Sprint Layout file"
 msgstr "Ungültige Zeichenkettenlänge in Sprint Layout-Datei"
 
 #: pcbnew/pcb_io/sprint_layout/sprint_layout_parser.cpp:223
-#, fuzzy
 msgid "Unexpected seek in Sprint Layout file"
-msgstr "Unerwartetes Ende der Sprint Layout-Datei"
+msgstr "Unerwartete Positionierung in Sprint Layout-Datei"
 
 #: pcbnew/pcb_io/sprint_layout/sprint_layout_parser.cpp:244
 msgid "Invalid board count in Sprint Layout file"
@@ -69395,9 +69362,8 @@ msgid "Invalid Sprint Layout file header"
 msgstr "Ungültiger Sprint Layout-Dateiheader"
 
 #: pcbnew/pcb_io/sprint_layout/sprint_layout_parser.cpp:426
-#, fuzzy
 msgid "Too many objects in Sprint Layout file"
-msgstr "Zu viele Objekte in Sprint Layout-Platine"
+msgstr "Zu viele Objekte in Sprint Layout-Datei"
 
 #: pcbnew/pcb_io/sprint_layout/sprint_layout_parser.cpp:440
 msgid "Too many groups in Sprint Layout object"
@@ -69902,7 +69868,7 @@ msgstr ""
 "        <td><br></td>\n"
 "    </tr>\n"
 "    <tr>\n"
-"        <th>Footprint Bezeichner und Referenzen</th>\n"
+"        <th>Querverweise zu Footprints</th>\n"
 "        <th></th>\n"
 "        <th></th>\n"
 "    </tr>\n"
@@ -70120,7 +70086,7 @@ msgstr ""
 "{refdes:function(pad)}</samp> verweisen.</p>\n"
 "<p><b>Verschachtelte Variablen:</b> Variablen können andere Variablen "
 "enthalten. Innere Variablen werden zuerst aufgelöst. Tiefst mögliche "
-"Verschachtelung: 10 Ebenen.\n"
+"Verschachtelung: 10 Ebenen.</p>\n"
 "<p><b>Fehlermeldungen:</b></p>\n"
 "<ul>\n"
 "<li><samp>&lt;NICHT AUFGELÖST: Symbol&gt;</samp> – Variable oder Funktion "
@@ -70318,34 +70284,28 @@ msgid "Via Type"
 msgstr "Via-Typ"
 
 #: pcbnew/pcb_track.cpp:3663
-#, fuzzy
 msgid "Front Tenting"
-msgstr "Vorders. Abdeckung"
+msgstr "Vorders. Tenting"
 
 #: pcbnew/pcb_track.cpp:3666
-#, fuzzy
 msgid "Back Tenting"
-msgstr "Rücks. Abdeckung"
+msgstr "Rücks. Tenting"
 
 #: pcbnew/pcb_track.cpp:3669
-#, fuzzy
 msgid "Front Covering"
 msgstr "Vorders. Abdeckung"
 
 #: pcbnew/pcb_track.cpp:3672
-#, fuzzy
 msgid "Back Covering"
 msgstr "Rücks. Abdeckung"
 
 #: pcbnew/pcb_track.cpp:3675
-#, fuzzy
 msgid "Front Plugging"
-msgstr "Vorders. Plugging"
+msgstr "Vorders. Verschließen"
 
 #: pcbnew/pcb_track.cpp:3678
-#, fuzzy
 msgid "Back Plugging"
-msgstr "Rücks. Plugging"
+msgstr "Rücks. Verschließen"
 
 #: pcbnew/pcb_track.cpp:3681
 msgid "Capping"
@@ -70392,18 +70352,22 @@ msgid "must be mm, in, mil, deg, fs, or ps"
 msgstr "muss mm, in, mil, deg, fs, oder ps sein"
 
 #: pcbnew/pcbexpr_functions.cpp:67
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "Missing 'from' pad argument (footprint reference designator followed by "
 "hyphen and pad number) to %s."
-msgstr "Fehlendes Footprint-Argument (A, B oder Referenzbezeichner) für %s."
+msgstr ""
+"Fehlendes Pad-Argument \"von\" (Footprint-Referenzbezeichner gefolgt von "
+"Bindestrich und Padnummer) für %s."
 
 #: pcbnew/pcbexpr_functions.cpp:79
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "Missing 'to' pad argument (footprint reference designator followed by hyphen "
 "and pad number) to %s."
-msgstr "Fehlendes Footprint-Argument (A, B oder Referenzbezeichner) für %s."
+msgstr ""
+"Fehlendes Pad-Argument \"nach\" (Footprint-Referenzbezeichner gefolgt von "
+"Bindestrich und Padnummer) für %s."
 
 #: pcbnew/pcbexpr_functions.cpp:119
 #, c-format
@@ -70554,9 +70518,8 @@ msgid "Export failed: %s\n"
 msgstr "Export ist fehlgeschlagen: %s\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:2013
-#, fuzzy
 msgid "Successfully created Specctra DSN file\n"
-msgstr "genCAD-Datei erfolgreich erstellt\n"
+msgstr "Specctra DSN-Datei erfolgreich erstellt\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:2083 pcbnew/pcbnew_jobs_handler.cpp:2193
 #, c-format
@@ -70569,14 +70532,13 @@ msgid "Wrote board statistics to '%s'.\n"
 msgstr "Platinenstatistik nach \"%s\" geschrieben.\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:2130
-#, fuzzy
 msgid "Failed to serialize board stackup\n"
-msgstr "Serialisierung des Lagenaufbaus der Platine fehlgeschlagen\n"
+msgstr "Serialisieren des Lagenaufbaus der Platine ist fehlgeschlagen\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:2197
-#, fuzzy, c-format
+#, c-format
 msgid "Wrote board stackup to '%s'.\n"
-msgstr "Platinenstatistik nach \"%s\" geschrieben.\n"
+msgstr "Platinenlagenaufbau nach \"%s\" geschrieben.\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:2538 pcbnew/pcbnew_jobs_handler.cpp:2613
 #, c-format
@@ -70684,7 +70646,7 @@ msgid "Board file was not updated\n"
 msgstr "Platinendatei wurde nicht aktualisiert\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:3405
-#, fuzzy, c-format
+#, c-format
 msgid "Cannot export: footprint '%s' uses a feature %s cannot open.\n"
 msgstr ""
 "Export gescheitert: Footprint \"%s\" verwendet ein Feature, das %s nicht "
@@ -70707,19 +70669,17 @@ msgstr ""
 "darstellen kann.\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:3550
-#, fuzzy
 msgid "Could not create the output folder.\n"
-msgstr "Konnte Ausgabeverzeichnis nicht erstellen: %s\n"
+msgstr "Konnte den Ausgabeordner nicht erstellen.\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:3571 pcbnew/pcbnew_jobs_handler.cpp:3587
-#, fuzzy
 msgid "Could not export the downgraded board.\n"
-msgstr "Konnte die herabgestufte Platine nicht exportieren.\n"
+msgstr "Konnte die Platine im älteren Format nicht exportieren.\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:3618
-#, fuzzy, c-format
+#, c-format
 msgid "Saved downgraded board to '%s'\n"
-msgstr "Importierte Platine erfolgreich als \"%s\" gespeichert\n"
+msgstr "Platine im älteren Format als \"%s\" gespeichert\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:3626
 msgid "A board input is required for a library copy export.\n"
@@ -70727,14 +70687,12 @@ msgstr ""
 "Für einen Bibliothekskopie-Export wird eine Platine als Eingabe benötigt.\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:3672
-#, fuzzy
 msgid "Downgraded footprint libraries\n"
-msgstr "Herabgestufte Footprintbibliotheken\n"
+msgstr "Footprintbibliotheken in älteres Format umgewandelt\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:3677
-#, fuzzy
 msgid "the footprint libraries"
-msgstr "Footprintbibliotheken verwalten"
+msgstr "die Footprintbibliotheken"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:3679
 #, c-format
@@ -70746,14 +70704,15 @@ msgstr ""
 "%s"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:3832
-#, fuzzy, c-format
+#, c-format
 msgid "No PCB importer recognizes the file format of '%s'\n"
-msgstr "Kein PCB-Import erkennt das Dateiformat von \"%s\"\n"
+msgstr ""
+"Das Dateiformat von \"%s\" wird von keinem Leiterplattenimport erkannt.\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:3857
-#, fuzzy, c-format
+#, c-format
 msgid "Failed to inspect board project: %s\n"
-msgstr "Konnte zusammengeführte Projektdatei nicht speichern: %s\n"
+msgstr "Konnte Platinenprojekt nicht untersuchen: %s\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:3989
 #, c-format
@@ -70796,9 +70755,9 @@ msgid "Unexpected cancellation: %s\n"
 msgstr "Unerwarteter Abbruch: %s\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:4065
-#, fuzzy, c-format
+#, c-format
 msgid "Failed to load board: %s\n"
-msgstr "Laden der Platine ist fehlgeschlagen: %s\n"
+msgstr "Fehler beim Laden der Platine: %s\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:4094
 #, c-format
@@ -70815,14 +70774,12 @@ msgid "Successfully saved imported board to '%s'\n"
 msgstr "Importierte Platine erfolgreich als \"%s\" gespeichert\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:4367
-#, fuzzy
 msgid "Failed to load one or more input boards\n"
-msgstr "Fehler beim Laden der Platine.\n"
+msgstr "Laden einer oder mehrerer Eingabe-Platinen ist gescheitert\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:4471
-#, fuzzy
 msgid "Merge applier failed to produce a board\n"
-msgstr "Zusammenführungsanwendung konnte keine Platine erstellen\n"
+msgstr "Anwendung der Zusammenführung konnte keine Platine erzeugen\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:4484
 #, c-format
@@ -70835,17 +70792,14 @@ msgid "Failed to save merged %s: %s\n"
 msgstr "Konnte zusammengeführte/-s/-n %s nicht speichern: %s\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:4596
-#, fuzzy
 msgid "custom DRC rules"
-msgstr "Benutzerdefinierte Regeln"
+msgstr "benutzerdefinierte Designregeln"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:4609
-#, fuzzy
 msgid "footprint library table"
 msgstr "Footprintbibliothek-Tabelle"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:4620
-#, fuzzy
 msgid "symbol library table"
 msgstr "Symbolbibliothek-Tabelle"
 
@@ -71035,13 +70989,12 @@ msgid "Place Microvia Stack at Track End"
 msgstr "Microviastack am Leiterbahnende platzieren"
 
 #: pcbnew/router/router_tool.cpp:240
-#, fuzzy
 msgid ""
 "Drops the active microvia stack preset at the end of the currently routed "
 "track and continues on the target layer."
 msgstr ""
-"Setzt den aktiven Microviastapel am Ende der momentan gerouteten Leiterbahn "
-"ab und fährt auf der Ziellage fort."
+"Setzt die aktive Microviastack-Vorgabe am Ende der aktuell gerouteten "
+"Leiterbahn und fährt auf der Ziellage fort."
 
 #: pcbnew/router/router_tool.cpp:250
 msgid "Select Layer and Place Through Via..."
@@ -71260,9 +71213,8 @@ msgstr ""
 "Lagen, um ihn zu platzieren."
 
 #: pcbnew/router/router_tool.cpp:1269
-#, fuzzy
 msgid "Could not end the track here for a microvia stack."
-msgstr "Konnte die Bibliotheksdatei nicht öffnen."
+msgstr "Konnte die Leiterbahn hier nicht für einen Mikroviastack beenden."
 
 #: pcbnew/router/router_tool.cpp:1659
 msgid "Via needs 2 different layers."
@@ -71277,9 +71229,8 @@ msgid "Expand Microvia Stacks"
 msgstr "Microvia Stacks erweitern"
 
 #: pcbnew/router/router_tool.cpp:2368
-#, fuzzy
 msgid "Differential pair members cannot be optimized."
-msgstr "Abstand Differentialpaar DuKo kann nicht negativ sein."
+msgstr "Elemente von Differenzialpaaren können nicht optimiert werden."
 
 #: pcbnew/router/router_tool.cpp:2588 pcbnew/router/router_tool.cpp:3490
 msgid "The selected item is locked."
@@ -71299,14 +71250,12 @@ msgid "Track violates DRC."
 msgstr "Leiterbahn verstößt gegen DRC."
 
 #: pcbnew/router/router_tool.cpp:2926
-#, fuzzy
 msgid "The selection contains items that cannot be dragged."
-msgstr "Auswahl enthält keine Elemente mit bezeichneten Netzen."
+msgstr "Die Auswahl enthält Elemente, die nicht gezogen werden können."
 
 #: pcbnew/router/router_tool.cpp:3163
-#, fuzzy
 msgid "Nothing in the selection can be dragged."
-msgstr "Auf durch gezogene Maus erstellten Auswahlbereich zoomen"
+msgstr "Nichts in der Auswahl kann gezogen werden."
 
 #: pcbnew/router/router_tool.cpp:3192
 #, c-format
@@ -71491,14 +71440,12 @@ msgid "Control to select the via diameter"
 msgstr "Steuerelement zum Wählen des Viadurchmessers"
 
 #: pcbnew/toolbars_pcb_editor.cpp:128
-#, fuzzy
 msgid "Microvia stack selector"
-msgstr "µVia-Paddurchmesser"
+msgstr "Microviastack-Auswahl"
 
 #: pcbnew/toolbars_pcb_editor.cpp:129
-#, fuzzy
 msgid "Control to select the microvia stack preset"
-msgstr "Steuerelement zum Wählen des Viadurchmessers"
+msgstr "Steuerelement zum Wählen der Microviastack-Voreinstellung"
 
 #: pcbnew/toolbars_pcb_editor.cpp:133
 msgid "Control to select the current variant"
@@ -71513,9 +71460,8 @@ msgid "Track tuning tools"
 msgstr "Leiterbahnabstimmungswerkzeuge"
 
 #: pcbnew/toolbars_pcb_editor.cpp:240
-#, fuzzy
 msgid "Via tools"
-msgstr "Via-Löcher"
+msgstr "Via-Werkzeuge"
 
 #: pcbnew/toolbars_pcb_editor.cpp:323
 msgid "PCB origins and points"
@@ -71559,19 +71505,17 @@ msgid "Via: %s (%s)"
 msgstr "Via: %s (%s)"
 
 #: pcbnew/toolbars_pcb_editor.cpp:786
-#, fuzzy
 msgid "Microvia stack: none defined"
-msgstr "Ungültige Tabelle: keine Zellen definiert"
+msgstr "Microviastack: keiner definiert"
 
 #: pcbnew/toolbars_pcb_editor.cpp:789
-#, fuzzy, c-format
+#, c-format
 msgid "Microvia stack: %s"
-msgstr "Mikrovia-Stapel: %s"
+msgstr "Microviastack: %s"
 
 #: pcbnew/toolbars_pcb_editor.cpp:792
-#, fuzzy
 msgid "Edit Pre-defined Microvia Stacks..."
-msgstr "Vordefinierte Größen bearbeiten ..."
+msgstr "Vordefinierte Microviastacks bearbeiten ..."
 
 #: pcbnew/tools/align_distribute_tool.cpp:62
 msgid "Align/Distribute"
@@ -72190,14 +72134,12 @@ msgid "Choose Board to Compare With"
 msgstr "Platine für Vergleich auswählen"
 
 #: pcbnew/tools/board_inspection_tool.cpp:1989
-#, fuzzy
 msgid "Select a board file from another project to compare."
-msgstr "Alle Versionskontrolle-Dateien aus dem Projektverzeichnis löschen."
+msgstr "Eine Platinendatei aus anderem Projekt zum Vergleichen wählen."
 
 #: pcbnew/tools/board_inspection_tool.cpp:2187
-#, fuzzy
 msgid "Save the board before comparing against local history."
-msgstr "Prüfe Platinen-Footprints gegen Bibliothek ..."
+msgstr "Platine vor Vergleich mit lokalem Verlauf speichern."
 
 #: pcbnew/tools/board_inspection_tool.cpp:2230
 msgid "No local history snapshots change this board."
@@ -72247,16 +72189,14 @@ msgid "Add Geometric Constraint"
 msgstr "Geometrische Einschränkung hinzufügen"
 
 #: pcbnew/tools/constraint_edit_tool.cpp:652
-#, fuzzy
 msgid ""
 "All items referenced by this constraint are locked, so the constraint cannot "
 "move any geometry."
 msgstr ""
-"Alle von dieser Einschränkung betroffenen Elemente sind gesperrt, weswegen "
-"keine der Geometrien bewegt werden kann."
+"Alle Elemente, auf die sich diese Einschränkung bezieht, sind gesperrt, "
+"daher kann die Einschränkung keine Geometrie bewegen."
 
 #: pcbnew/tools/constraint_edit_tool.cpp:667
-#, fuzzy
 msgid ""
 "The new geometric constraint conflicts with existing constraints and could "
 "not be satisfied."
@@ -72265,12 +72205,11 @@ msgstr ""
 "Konflikt und konnte nicht erfüllt werden."
 
 #: pcbnew/tools/constraint_edit_tool.cpp:675
-#, fuzzy
 msgid ""
 "The new geometric constraint could not be applied to the referenced items."
 msgstr ""
-"Die neue geometrische Einschränkung konnte nicht auf die Referenzelemente "
-"angewendet werden."
+"Die neue geometrische Einschränkung konnte nicht auf die referenzierten "
+"Elemente angewendet werden."
 
 #: pcbnew/tools/constraint_edit_tool.cpp:750
 #: pcbnew/tools/constraint_edit_tool.cpp:769
@@ -72279,7 +72218,6 @@ msgid "Apply Geometric Constraint"
 msgstr "Geometrische Einschränkung anwenden"
 
 #: pcbnew/tools/constraint_edit_tool.cpp:817
-#, fuzzy
 msgid "A geometric constraint could not be satisfied by this edit."
 msgstr ""
 "Eine geometrische Einschränkung konnte durch diese Bearbeitung nicht erfüllt "
@@ -72360,35 +72298,32 @@ msgid "Net N Name"
 msgstr "Name Netz-N"
 
 #: pcbnew/tools/diff_phase_skew_tool.cpp:869
-#, fuzzy
 msgid "Max Skew"
-msgstr "Max. Versatz"
+msgstr "Maximalversatz"
 
 #: pcbnew/tools/diff_phase_skew_tool.cpp:890
-#, fuzzy
 msgid "Local Skew"
 msgstr "Lokaler Versatz"
 
 #: pcbnew/tools/diff_phase_skew_tool.cpp:1342
 #: pcbnew/tools/diff_phase_skew_tool.cpp:1346
-#, fuzzy, c-format
+#, c-format
 msgid "Net %s has multiple simulation electrical source pads"
 msgstr "Netz %s hat mehrere elektrische Quellpads für die Simulation"
 
 #: pcbnew/tools/diff_phase_skew_tool.cpp:1350
-#, fuzzy, c-format
+#, c-format
 msgid "Differential pair %s / %s is missing start and / or end pads"
-msgstr "Dem Differenzpaar %s / %s fehlen Start- und/oder Endpads"
+msgstr "Dem Differenzialpaar %s / %s fehlen Start- und/oder Endpads"
 
 #: pcbnew/tools/diff_phase_skew_tool.cpp:1354
 #: pcbnew/tools/diff_phase_skew_tool.cpp:1358
-#, fuzzy, c-format
+#, c-format
 msgid "Net %s is missing electrical simulation source pad"
-msgstr "Dem Netz %s fehlt elektrisches Quellpad für die Simulation"
+msgstr "Dem Netz %s fehlt ein elektrisches Quellpad für die Simulation"
 
 #: pcbnew/tools/diff_phase_skew_tool.cpp:1395
 #: pcbnew/tools/diff_phase_skew_tool.cpp:1462
-#, fuzzy
 msgid "Phase skew initial selection failed"
 msgstr "Anfängliche Auswahl des Phasenversatzes ist gescheitert"
 
@@ -72441,9 +72376,8 @@ msgid "Move Footprint Anchor"
 msgstr "Footprint-Anker verschieben"
 
 #: pcbnew/tools/drawing_tool.cpp:2799 pcbnew/tools/pcb_actions.cpp:3425
-#, fuzzy
 msgid "Place Sub-grid"
-msgstr "Klartext"
+msgstr "Unterraster hinzufügen"
 
 #: pcbnew/tools/drawing_tool.cpp:4563
 msgid "Select Net:"
@@ -72495,9 +72429,8 @@ msgid "Swap with %s"
 msgstr "Mit %s tauschen"
 
 #: pcbnew/tools/edit_tool.cpp:1054
-#, fuzzy
 msgid "This selection cannot be dragged in this mode."
-msgstr "Diese Änderung kann nicht rückgängig gemacht werden."
+msgstr "Diese Auswahl kann in diesem Modus nicht gezogen werden."
 
 #: pcbnew/tools/edit_tool.cpp:1343
 msgid "Edit Track Width/Via Size"
@@ -72664,13 +72597,12 @@ msgstr ""
 "stehenden Netzen verbunden."
 
 #: pcbnew/tools/edit_tool_move_fct.cpp:144
-#, fuzzy
 msgid ""
 "Cannot swap nets of locked pads or connected copper unless Override Locks is "
 "enabled."
 msgstr ""
-"Kann Netze von gesperrten Pads oder verbundenem Kupfer nicht tauschen, es "
-"sei denn \"Sperren ignorieren\" ist aktiv."
+"Netze von gesperrten Pads oder verbundenem Kupfer können nicht getauscht "
+"werden, sofern \"Sperren ignorieren\" nicht aktiviert ist."
 
 #: pcbnew/tools/edit_tool_move_fct.cpp:387
 #: pcbnew/tools/edit_tool_move_fct.cpp:429 pcbnew/tools/pcb_actions.cpp:1086
@@ -72806,18 +72738,16 @@ msgstr ""
 "jeweils eine Lage ohne Zwischenraum überbrücken."
 
 #: pcbnew/tools/generator_tool.cpp:262
-#, fuzzy
 msgid "Create Microvia Stack"
-msgstr "Microviastapel erstellen"
+msgstr "Microviastack erstellen"
 
 #: pcbnew/tools/generator_tool.cpp:314
 msgid "Regenerate Selected"
 msgstr "Ausgewählte erneuern"
 
 #: pcbnew/tools/generator_tool.cpp:411
-#, fuzzy
 msgid "Remove Empty Tuning Pattern"
-msgstr "Abstimmungsmuster bearbeiten"
+msgstr "Leeres Abstimmungsmuster entfernen"
 
 #: pcbnew/tools/global_edit_tool.cpp:291
 #: pcbnew/zone_manager/dialog_zone_manager_base.h:99
@@ -72825,9 +72755,8 @@ msgid "Zone Manager"
 msgstr "Zonenmanager"
 
 #: pcbnew/tools/graphic_edit_tool.cpp:128
-#, fuzzy
 msgid "More than one shape meets this one here."
-msgstr "Mehr als eine Form trifft hier auf diese."
+msgstr "Hier trifft mehr als eine Form auf diese Form."
 
 #: pcbnew/tools/graphic_edit_tool.cpp:130
 msgid "That shape is too small or too near a full circle to work with."
@@ -72965,9 +72894,8 @@ msgid "Tracks and Arcs"
 msgstr "Leiterbahnen und Bögen"
 
 #: pcbnew/tools/match_properties.cpp:63
-#, fuzzy
 msgid "Text Boxes"
-msgstr "Textfeld"
+msgstr "Textfelder"
 
 #: pcbnew/tools/match_properties.cpp:68
 msgid "Tables"
@@ -73066,9 +72994,8 @@ msgid "Topology mismatch"
 msgstr "Topologie stimmt nicht überein"
 
 #: pcbnew/tools/multichannel_tool.cpp:1038
-#, fuzzy
 msgid "Select the footprints of the circuit to repeat."
-msgstr "Einstellung zur Sichtbarkeit der Footprint-Felder auswählen."
+msgstr "Footprints der zu wiederholenden Schaltung auswählen."
 
 #: pcbnew/tools/multichannel_tool.cpp:1047
 msgid "Select a reference Rule Area to copy from..."
@@ -73080,9 +73007,8 @@ msgstr ""
 "Keinen Regelbereich gefunden, zu dem das Layout übertragen werden kann."
 
 #: pcbnew/tools/multichannel_tool.cpp:1715
-#, fuzzy
 msgid "Select a footprint to expand from."
-msgstr "Footprint zum Durchsuchen auswählen"
+msgstr "Footprint wählen, von dem aus erweitert werden soll."
 
 #: pcbnew/tools/multichannel_tool.cpp:1723
 msgid "No larger topology repeats elsewhere on the board."
@@ -73099,14 +73025,12 @@ msgid "The ticked channels share no selected part"
 msgstr "Die ausgewählten Kanäle haben kein ausgewähltes Bauteil gemeinsam"
 
 #: pcbnew/tools/multichannel_tool.cpp:1810
-#, fuzzy
 msgid "Search limit reached"
-msgstr "&Suchbaum"
+msgstr "Suchgrenze erreicht"
 
 #: pcbnew/tools/multichannel_tool.cpp:1817
-#, fuzzy
 msgid "Matching channels..."
-msgstr "Aktualisiere Netze ..."
+msgstr "Gleiche Kanäle ab ..."
 
 #: pcbnew/tools/multichannel_tool.cpp:1828
 #, c-format
@@ -73130,9 +73054,9 @@ msgid "Created %d linked channels."
 msgstr "%d verknüpfte Kanäle erstellt."
 
 #: pcbnew/tools/multichannel_tool.cpp:1962
-#, fuzzy, c-format
+#, c-format
 msgid "Created %d channels."
-msgstr "Importierte Form"
+msgstr "%d Kanäle erstellt."
 
 #: pcbnew/tools/multichannel_tool.cpp:2341
 msgid "Checking Rule Area compatibility..."
@@ -73178,9 +73102,8 @@ msgstr ""
 "Verknüpfung auswählen."
 
 #: pcbnew/tools/multichannel_tool.cpp:2767 pcbnew/tools/pcb_actions.cpp:3071
-#, fuzzy
 msgid "Unlink Layout"
-msgstr "Layout"
+msgstr "Layoutverknüpfung aufheben"
 
 #: pcbnew/tools/multichannel_tool.cpp:2827
 #: pcbnew/tools/multichannel_tool.cpp:2889
@@ -73189,19 +73112,17 @@ msgid "'%s' overlaps another linked Rule Area."
 msgstr "\"%s\" überlappt einen anderen verknüpften Regelbereich."
 
 #: pcbnew/tools/multichannel_tool.cpp:2853
-#, fuzzy
 msgid "Updating linked layouts..."
-msgstr "Aktualisiere Netze ..."
+msgstr "Aktualisiere verknüpfte Layouts ..."
 
 #: pcbnew/tools/multichannel_tool.cpp:2902
-#, fuzzy, c-format
+#, c-format
 msgid "Some linked Rule Areas were not updated. %s"
-msgstr "Einige Zonen waren Regelbereiche und wurden nicht vereint."
+msgstr "Einige verknüpfte Regelbereiche wurden nicht aktualisiert. %s"
 
 #: pcbnew/tools/multichannel_tool.cpp:2909 pcbnew/tools/pcb_actions.cpp:3050
-#, fuzzy
 msgid "Update Linked Layouts"
-msgstr "Feld-Positionen aktualisieren"
+msgstr "Verknüpfte Layouts aktualisieren"
 
 #: pcbnew/tools/multichannel_tool.cpp:3977
 msgid "Target Rule Area shares components with the reference area"
@@ -73398,14 +73319,12 @@ msgid "Arc Angle"
 msgstr "Bogenwinkel"
 
 #: pcbnew/tools/pcb_actions.cpp:189
-#, fuzzy
 msgid "Drive the selected arc's swept angle"
-msgstr "Schwenkwinkel des ausgewählten Bogens steuern"
+msgstr "Den Öffnungswinkel des ausgewählten Bogens vorgeben"
 
 #: pcbnew/tools/pcb_actions.cpp:198
-#, fuzzy
 msgid "Fix in Place..."
-msgstr "An Ort und Stelle festlegen ..."
+msgstr "An aktueller Position fixieren ..."
 
 #: pcbnew/tools/pcb_actions.cpp:199
 msgid ""
@@ -73457,21 +73376,18 @@ msgid "Always Show Geometric Constraints"
 msgstr "Geometrische Einschränkungen immer anzeigen"
 
 #: pcbnew/tools/pcb_actions.cpp:249
-#, fuzzy
 msgid "Always show the geometric-constraint diagnostics overlay"
 msgstr ""
-"Die Überlagerung mit der Diagnose zu geometrischen Einschränkungen immer "
-"anzeigen"
+"Die Diagnoseüberlagerung für geometrische Einschränkungen immer anzeigen"
 
 #: pcbnew/tools/pcb_actions.cpp:256
 msgid "Show Geometric Constraints on Hover Only"
 msgstr "Geometrische Einschränkungen nur bei Mausberührung anzeigen"
 
 #: pcbnew/tools/pcb_actions.cpp:257
-#, fuzzy
 msgid "Reveal a shape's geometric constraints only while hovering it"
 msgstr ""
-"Geometrische Einschränkungen einer Form nur während der Mauszeiger-Überfahrt "
+"Geometrische Einschränkungen einer Form nur beim Überfahren mit der Maus "
 "anzeigen"
 
 #: pcbnew/tools/pcb_actions.cpp:264
@@ -73484,7 +73400,6 @@ msgstr ""
 "Geometrische Einschränkungen der Platine auflisten, lokalisieren und löschen"
 
 #: pcbnew/tools/pcb_actions.cpp:272
-#, fuzzy
 msgid "Remove geometric constraints referencing the selected items"
 msgstr ""
 "Geometrische Einschränkungen entfernen, die auf die ausgewählten Elemente "
@@ -73689,16 +73604,14 @@ msgid "Draw Filled Zones"
 msgstr "Gefüllte Zonen zeichnen"
 
 #: pcbnew/tools/pcb_actions.cpp:679
-#, fuzzy
 msgid "Draw Copper Thieving Zone"
-msgstr "Kupferentnahmezone zeichnen"
+msgstr "Copper-Thieving-Zone zeichnen"
 
 #: pcbnew/tools/pcb_actions.cpp:680
-#, fuzzy
 msgid "Add a non-electrical thieving zone for plating-balance copper"
 msgstr ""
-"Eine nicht-elektrische Entnahmezone für eine ausbalancierte "
-"Kupferbeschichtung hinzufügen"
+"Nicht-elektrische Thieving-Zone mit Kupfer für den Galvanikausgleich "
+"hinzufügen"
 
 #: pcbnew/tools/pcb_actions.cpp:691
 msgid "Place Vias"
@@ -73709,21 +73622,17 @@ msgid "Place free-standing vias"
 msgstr "Freistehende Vias platzieren"
 
 #: pcbnew/tools/pcb_actions.cpp:701
-#, fuzzy
 msgid "Place a stacked or staggered microvia stack"
-msgstr "Einen gestapelten oder versetzten Microviastapel platzieren"
+msgstr "Gestapelten oder versetzten Microviastack platzieren"
 
 #: pcbnew/tools/pcb_actions.cpp:709
-#, fuzzy
 msgid "Create Stack from Selection"
-msgstr "Stapel aus Auswahl erstellen"
+msgstr "Stack aus Auswahl erzeugen"
 
 #: pcbnew/tools/pcb_actions.cpp:710
-#, fuzzy
 msgid "Wrap the selected microvias and traces into a microvia stack"
 msgstr ""
-"Fast die ausgewählten Microvias zusammen und überführt sie in einen "
-"Microviastapel"
+"Ausgewählte Microvias und Leiterbahnen zu einem Microviastack zusammenfassen"
 
 #: pcbnew/tools/pcb_actions.cpp:729
 msgid "Add a Zone Cutout"
@@ -73834,9 +73743,8 @@ msgid "Toggle the exclude from bill of materials attribute"
 msgstr "Schaltet das Attribut \"Von Stückliste ausschließen\" um"
 
 #: pcbnew/tools/pcb_actions.cpp:937
-#, fuzzy
 msgid "Toggle the exclude from simulation attribute"
-msgstr "Entfernt Attribut \"Von Simulation ausschließen\""
+msgstr "Schaltet das Attribut \"Von Simulation ausschließen\" um"
 
 #: pcbnew/tools/pcb_actions.cpp:943
 msgid "Toggle the exclude from position files attribute"
@@ -74026,19 +73934,17 @@ msgid "Extend lines to meet each other"
 msgstr "Linien verlängern bis sie sich treffen"
 
 #: pcbnew/tools/pcb_actions.cpp:1190
-#, fuzzy
 msgid "Hover a graphical line or arc to extend it until it meets another"
 msgstr ""
-"Bewegen Sie den Mauszeiger über eine graphische Linie oder Bogen, um die "
-"Grafik so weit zu verlängern, bis sie auf eine andere trifft"
+"Mauszeiger über eine grafische Linie oder einen Bogen bewegen, um das "
+"Element zu verlängern, bis es auf ein anderes trifft"
 
 #: pcbnew/tools/pcb_actions.cpp:1197
-#, fuzzy
 msgid ""
 "Hover the part of a graphical shape to remove between the nearest crossings"
 msgstr ""
-"Bewegen Sie den Mauszeiger über den Teil einer grafischen Form (zwischen den "
-"nächstgelegenen Schnittpunkten) den Sie entfernen möchten"
+"Mauszeiger über den zu entfernenden Teil einer grafischen Form zwischen den "
+"nächstgelegenen Schnittpunkten bewegen"
 
 #: pcbnew/tools/pcb_actions.cpp:1204
 msgid "Merge selected polygons into a single polygon"
@@ -74153,9 +74059,10 @@ msgid "Export the current footprint to an SVG file"
 msgstr "Den aktuellen Footprint in eine SVG-Datei exportieren"
 
 #: pcbnew/tools/pcb_actions.cpp:1352
-#, fuzzy
 msgid "Diff the current footprint library against another .pretty directory"
-msgstr "Öffnet den ausgewählten Footprint in der Footprint-Anzeige"
+msgstr ""
+"Unterschiede zwischen der aktuellen Footprintbibliothek und einem anderen "
+".pretty-Verzeichnis finden"
 
 #: pcbnew/tools/pcb_actions.cpp:1358 pcbnew/tools/pcb_actions.cpp:1711
 msgid "Bulk Edit Footprint Fields..."
@@ -74182,14 +74089,12 @@ msgid "Show the footprint checker window"
 msgstr "Zeigt das Footprint-Checker-Fenster an"
 
 #: pcbnew/tools/pcb_actions.cpp:1385
-#, fuzzy
 msgid "Footprint Users"
-msgstr "Footprint %s"
+msgstr "Footprintverwendung"
 
 #: pcbnew/tools/pcb_actions.cpp:1386
-#, fuzzy
 msgid "Show the symbols that use this footprint"
-msgstr "3D-Modelle für unbestimmte Footprinttypen anzeigen"
+msgstr "Symbole anzeigen, die diesen Footprint verwenden"
 
 #: pcbnew/tools/pcb_actions.cpp:1392
 msgid "Load footprint from current PCB"
@@ -74588,12 +74493,11 @@ msgid "Create bill of materials from board"
 msgstr "Erstellt eine Stückliste (BoM) aus der Platine"
 
 #: pcbnew/tools/pcb_actions.cpp:1775
-#, fuzzy
 msgid ""
 "Generate a bill of materials for the current board using the legacy exporter"
 msgstr ""
-"Erstellt eine Stückliste (BoM) für den aktuellen Schaltplan (klassischer "
-"Generator)"
+"Erstellt eine Stückliste für die aktuelle Platine mit dem klassischen "
+"Exporter"
 
 #: pcbnew/tools/pcb_actions.cpp:1781
 msgid "Export GenCAD..."
@@ -74751,7 +74655,6 @@ msgid "Highlight every net in the net chain"
 msgstr "Jedes Netz in der Netzkette hervorheben"
 
 #: pcbnew/tools/pcb_actions.cpp:2061
-#, fuzzy
 msgid "Set Terminal Pad"
 msgstr "Terminalpad setzen"
 
@@ -75188,34 +75091,28 @@ msgstr ""
 "Verschiedene Diagnosen durchführen und versuchen, den Footprint zu reparieren"
 
 #: pcbnew/tools/pcb_actions.cpp:2730
-#, fuzzy
 msgid "Next Footprint Tab"
-msgstr "Neuer Footprint"
+msgstr "Nächster Footprintreiter"
 
 #: pcbnew/tools/pcb_actions.cpp:2731
-#, fuzzy
 msgid "Switch to the next open footprint tab"
-msgstr "Leiterbahn auf nächste aktive Kupferlage verschieben"
+msgstr "Zum nächsten offenen Footprintreiter wechseln"
 
 #: pcbnew/tools/pcb_actions.cpp:2736
-#, fuzzy
 msgid "Previous Footprint Tab"
-msgstr "Vorherigen Footprint anzeigen"
+msgstr "Vorheriger Footprintreiter"
 
 #: pcbnew/tools/pcb_actions.cpp:2737
-#, fuzzy
 msgid "Switch to the previous open footprint tab"
-msgstr "Leiterbahn auf vorherige aktive Kupferlage verschieben"
+msgstr "Zum vorherigen offenen Footprintreiter wechseln"
 
 #: pcbnew/tools/pcb_actions.cpp:2742
-#, fuzzy
 msgid "Close Footprint Tab"
-msgstr "Footprint wählen"
+msgstr "Footprintreiter schließen"
 
 #: pcbnew/tools/pcb_actions.cpp:2743
-#, fuzzy
 msgid "Close the active footprint tab"
-msgstr "Anker vom Footprint setzen"
+msgstr "Den aktiven Footprintreiter schließen"
 
 #: pcbnew/tools/pcb_actions.cpp:2793
 msgid "Distribute Horizontally by Centers"
@@ -75345,13 +75242,13 @@ msgid "Select All Tracks in Net Chain"
 msgstr "Alle Leiterbahnen der Netzkette auswählen"
 
 #: pcbnew/tools/pcb_actions.cpp:2931
-#, fuzzy
 msgid ""
 "Selects all tracks & vias belonging to every net in the same net chain (nets "
 "joined through series passives)."
 msgstr ""
-"Wählt alle Leiterbahnen und Vias aus, die zu jedem Netz derselben Netzkette "
-"gehören (Netze, die über passive Reihenschaltungen verbunden sind)."
+"Wählt alle Leiterbahnen und Vias aus, die zu einem beliebigen Netz derselben "
+"Netzkette gehören (Netze, die über in Reihe geschaltete passive Bauteile "
+"verbunden sind)."
 
 #: pcbnew/tools/pcb_actions.cpp:2938
 msgid "Select All Unconnected Footprints"
@@ -75479,9 +75376,8 @@ msgstr ""
 "Kopiert den ausgewählten Regelbereich in die damit verknüpften Regelbereiche"
 
 #: pcbnew/tools/pcb_actions.cpp:3057
-#, fuzzy
 msgid "Expand Selection by One Step"
-msgstr "Auswahl &erweitern\tE"
+msgstr "Auswahl um einen Schritt erweitern"
 
 #: pcbnew/tools/pcb_actions.cpp:3058
 msgid ""
@@ -75502,9 +75398,9 @@ msgstr ""
 "der Platine wiederholt"
 
 #: pcbnew/tools/pcb_actions.cpp:3072
-#, fuzzy
 msgid "Removes the selected Rule Areas from the set of linked layouts"
-msgstr "Entfernt das ausgewählte Symbol aus seiner Bibliothek"
+msgstr ""
+"Entfernt die ausgewählten Regelbereiche aus der Gruppe verknüpfter Layouts"
 
 #: pcbnew/tools/pcb_actions.cpp:3082
 msgid "Route Single Track"
@@ -75671,13 +75567,12 @@ msgid "Drag 45 Degree Mode"
 msgstr "Ziehen (45°-Modus)"
 
 #: pcbnew/tools/pcb_actions.cpp:3274
-#, fuzzy
 msgid ""
 "Drags a track segment, or a mixed selection as one block, keeping connected "
 "tracks at 45 degrees."
 msgstr ""
-"Zieht das Leiterbahnelement und erhält 45°-Winkel bei verbundenen "
-"Leiterbahnelementen bei."
+"Verschiebt ein Leiterbahnsegment oder eine gemischte Auswahl als einen "
+"Block, wobei verbundene Leiterbahnen im 45°-Winkel bleiben."
 
 #: pcbnew/tools/pcb_actions.cpp:3283
 msgid "Drag Free Angle"
@@ -75776,14 +75671,12 @@ msgid "Export footprint to editor"
 msgstr "Footprint an den Editor exportieren"
 
 #: pcbnew/tools/pcb_actions.cpp:3416 pcbnew/tools/pcb_actions.cpp:3417
-#, fuzzy
 msgid "Show relative skew of diff pair tracks"
-msgstr "Relativen Versatz von Differenzleitungen anzeigen"
+msgstr "Relativen Versatz der Differenzialpaar-Leiterbahnen anzeigen"
 
 #: pcbnew/tools/pcb_actions.cpp:3426
-#, fuzzy
 msgid "Adds a subgrid to the board"
-msgstr "Seite an Platine anpassen"
+msgstr "Fügt der Platine ein Unterraster hinzu"
 
 #: pcbnew/tools/pcb_control.cpp:164 pcbnew/tools/pcb_control.cpp:194
 msgid "Add Footprint Library"
@@ -76398,9 +76291,8 @@ msgid "Show explicit snap points as crosses"
 msgstr "Explizite Fangpunkte als Kreuze anzeigen"
 
 #: pcbnew/widgets/appearance_controls.cpp:366
-#, fuzzy
 msgid "Show custom routing/placement grids"
-msgstr "Automatische Platzierung erlauben"
+msgstr "Benutzerdefinierte Routing-/Platzierungsraster anzeigen"
 
 #: pcbnew/widgets/appearance_controls.cpp:367
 msgid "Show via stitching generator outlines"
@@ -76423,14 +76315,12 @@ msgid "Show colliding footprint courtyards"
 msgstr "Zeige kollidierende Footprint-Abstandsflächen"
 
 #: pcbnew/widgets/appearance_controls.cpp:370
-#, fuzzy
 msgid "Constrained Item Shadow"
-msgstr "Schatten gesperrter Elemente"
+msgstr "Schatten eingeschränkter Elemente"
 
 #: pcbnew/widgets/appearance_controls.cpp:370
-#, fuzzy
 msgid "Show a shadow on constrained items"
-msgstr "Schatten auf gesperrten Elementen anzeigen"
+msgstr "Schatten auf eingeschränkten Elementen anzeigen"
 
 #: pcbnew/widgets/appearance_controls.cpp:371
 msgid "Board Area Shadow"
@@ -77280,9 +77170,8 @@ msgid "Scale footprint with pads?"
 msgstr "Footprints inkl. Pads skalieren?"
 
 #: pcbnew/widgets/pcb_properties_panel.cpp:1407
-#, fuzzy
 msgid "All spans"
-msgstr "Alle Seiten"
+msgstr "Alle Bereiche"
 
 #: pcbnew/widgets/pcb_properties_panel.cpp:1416
 msgid " (backdrill)"
@@ -77347,9 +77236,8 @@ msgid "Placement source"
 msgstr "Platzierungsquelle"
 
 #: pcbnew/zone.cpp:1194
-#, fuzzy
 msgid "Layout link"
-msgstr "Layout"
+msgstr "Layoutverknüpfung"
 
 #: pcbnew/zone.cpp:1221
 #, c-format
@@ -77366,7 +77254,7 @@ msgstr "Umrissfläche"
 
 #: pcbnew/zone.cpp:1285
 msgid "Corner Count"
-msgstr "Anzahl Löcher"
+msgstr "Eckenanzahl"
 
 #: pcbnew/zone.cpp:1339
 msgid "Teardrop Area"
@@ -77494,34 +77382,28 @@ msgid "Smoothing Amount"
 msgstr "Glättungsstärke"
 
 #: pcbnew/zone.cpp:2581
-#, fuzzy
 msgid "Thieving Pattern"
-msgstr "Entnahme-Muster"
+msgstr "Thieving-Muster"
 
 #: pcbnew/zone.cpp:2586
-#, fuzzy
 msgid "Thieving Element Size"
-msgstr "Entnahme-Elementgröße"
+msgstr "Thieving-Elementgröße"
 
 #: pcbnew/zone.cpp:2596
-#, fuzzy
 msgid "Thieving Gap"
-msgstr "Entnahme-Spalt"
+msgstr "Thieving-Spalt"
 
 #: pcbnew/zone.cpp:2602
-#, fuzzy
 msgid "Thieving Line Width"
-msgstr "Entnahme-Linienbreite"
+msgstr "Thieving-Linienbreite"
 
 #: pcbnew/zone.cpp:2610
-#, fuzzy
 msgid "Thieving Stagger"
-msgstr "Entnahme-Staffelung"
+msgstr "Thieving-Staffelung"
 
 #: pcbnew/zone.cpp:2615
-#, fuzzy
 msgid "Thieving Orientation"
-msgstr "Entnahme-Ausrichtung"
+msgstr "Thieving-Ausrichtung"
 
 #: pcbnew/zone.cpp:2621
 msgid "Remove Islands"
@@ -77625,9 +77507,8 @@ msgid "Refill zones after changes made on board"
 msgstr "Zonen nach Änderungen an Platine neu füllen"
 
 #: pcbnew/zone_manager/dialog_zone_manager_base.cpp:159
-#, fuzzy
 msgid "Select on canvas"
-msgstr "Auf Leiterplatte auswählen"
+msgstr "Auf Zeichenfläche auswählen"
 
 #: pcbnew/zone_manager/dialog_zone_manager_base.cpp:161
 msgid "Select and focus the highlighted zone on the board canvas"
