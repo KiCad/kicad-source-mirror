@@ -2311,7 +2311,7 @@ void SCHEMATIC::RecomputeIntersheetRefs()
             if( fields.size() == 1 && fields[0].GetTextPos() == globalLabel->GetPosition() )
                 globalLabel->AutoplaceFields( CurrentSheet().LastScreen(), AUTOPLACE_AUTO );
 
-            CurrentSheet().LastScreen()->Update( globalLabel );
+            CurrentSheet().LastScreen()->UpdateDisplayBounds( globalLabel );
 
             for( SCH_FIELD& field : globalLabel->GetFields() )
                 field.ClearBoundingBoxCache();
