@@ -448,6 +448,11 @@ bool DIALOG_PRINT::printViaPdf()
     plotOpts.m_useBackgroundColor = cfg->m_Printing.background;
     plotOpts.m_theme = themeName;
 
+#ifdef __WXMSW__
+    // The Windows PDF renderer rasterises font glyphs, so printed text has to go out as paths
+    plotOpts.m_PDFTextAsPaths = true;
+#endif
+
     // The platform names the print job and any print-to-file output after the PDF
     SCOPED_TEMP_PATH tmpDir;
     wxString         jobName = wxFileName( m_parent->Schematic().GetFileName() ).GetName();

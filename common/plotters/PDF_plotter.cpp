@@ -20,6 +20,7 @@
 
 #include <algorithm>
 #include <iterator>
+#include <optional>
 #include <cstdio> // snprintf
 #include <stack>
 #include <ranges>
@@ -52,6 +53,8 @@
 #include <plotters/pdf_outline_font.h>
 #include <plotters/pdf_unicode.h>
 #include <plotters/plotters_pslike.h>
+#include <geometry/geometry_predicates.h>
+#include <geometry/seg.h>
 #include <geometry/shape_rect.h>
 #include <text_eval/text_eval_wrapper.h>
 
@@ -63,6 +66,54 @@ PDF_PLOTTER::~PDF_PLOTTER() = default;
 #define GLM_ENABLE_EXPERIMENTAL //for older glm to enable euler angles
 #include <glm/glm.hpp>
 #include <glm/gtx/euler_angles.hpp>
+
+
+namespace
+{
+
+// The segment covered by @a aCorners when they all lie on one line, else nothing
+std::optional<SEG> collinearExtent( const std::vector<VECTOR2I>& aCorners )
+{
+    const VECTOR2I& origin = aCorners.front();
+    auto other = std::find_if( aCorners.begin(), aCorners.end(),
+                               [&]( const VECTOR2I& aPt )
+                               {
+                                   return aPt != origin;
+                               } );
+
+    if( other == aCorners.end() )
+        return std::nullopt;
+
+    // On a line that is not vertical, x alone orders the points
+    bool     alongX = other->x != origin.x;
+    VECTOR2I lo = origin;
+    VECTOR2I hi = origin;
+    int64_t  loT = 0;
+    int64_t  hiT = 0;
+
+    for( const VECTOR2I& pt : aCorners )
+    {
+        if( KIGEOM::OrientationSign( origin, *other, pt ) != 0 )
+            return std::nullopt;
+
+        int64_t t = alongX ? int64_t( pt.x ) - origin.x : int64_t( pt.y ) - origin.y;
+
+        if( t < loT )
+        {
+            loT = t;
+            lo = pt;
+        }
+        else if( t > hiT )
+        {
+            hiT = t;
+            hi = pt;
+        }
+    }
+
+    return SEG( lo, hi );
+}
+
+} // namespace
 
 
 std::string PDF_PLOTTER::encodeStringForPlotter( const wxString& aText )
@@ -310,7 +361,9 @@ void PDF_PLOTTER::SetDash( int aLineWidth, LINE_STYLE aLineStyle )
     // whose stroke is dotted. Fall back to a solid line in that case.
     bool allZero = std::all_of( pattern.begin(), pattern.end(), []( int v ) { return v == 0; } );
 
-    if( pattern.empty() || allZero )
+    m_solidStroke = pattern.empty() || allZero;
+
+    if( m_solidStroke )
     {
         fmt::println( m_workFile, "[] 0 d" );
         return;
@@ -536,6 +589,22 @@ void PDF_PLOTTER::PlotPoly( const std::vector<VECTOR2I>& aCornerList, FILL_T aFi
         return;
 
     SetCurrentLineWidth( aWidth );
+
+    // A stroke that doubles back on itself reaches Windows printers as a bitmap, and a polygon with no
+    // area fills nothing, so collinear corners are drawn as the segment they cover, which looks the same
+    std::optional<SEG> extent = m_solidStroke ? collinearExtent( aCornerList ) : std::nullopt;
+
+    if( extent )
+    {
+        if( aWidth != 0 )
+        {
+            VECTOR2D start = userToDeviceCoordinates( extent->A );
+            VECTOR2D end = userToDeviceCoordinates( extent->B );
+            fmt::println( m_workFile, "{:f} {:f} m {:f} {:f} l S", start.x, start.y, end.x, end.y );
+        }
+
+        return;
+    }
 
     VECTOR2D pos = userToDeviceCoordinates( aCornerList[0] );
     fmt::print( m_workFile, "{:f} {:f} m ", pos.x, pos.y );
@@ -888,6 +957,7 @@ void PDF_PLOTTER::StartPage( const wxString& aPageNumber, const wxString& aPageN
 
     // Each page content stream starts with a default graphics state
     m_currentAlpha = 1.0;
+    m_solidStroke = true;
 
     if( !m_3dExportMode )
     {
@@ -2207,6 +2277,13 @@ void PDF_PLOTTER::Text( const VECTOR2I& aPos, const COLOR4D& aColor, const wxStr
     // PDF files do not like 0 sized texts which create broken files.
     if( aSize.x == 0 || aSize.y == 0 )
         return;
+
+    if( m_textAsPaths )
+    {
+        PLOTTER::Text( aPos, aColor, aText, aOrient, aSize, aH_justify, aV_justify, aWidth, aItalic, aBold,
+                       aMultilineAllowed, aFont, aFontMetrics, aData );
+        return;
+    }
 
     wxString text( aText );
 

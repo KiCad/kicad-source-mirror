@@ -264,6 +264,8 @@ public:
             m_3dModelHandle( -1 ),
             m_3dExportMode( false ),
             m_usedBase14Fonts( false ),
+            m_textAsPaths( false ),
+            m_solidStroke( true ),
             m_currentAlpha( 1.0 ),
             m_strokeFontManager( nullptr ),
             m_outlineFontManager( nullptr )
@@ -438,6 +440,14 @@ public:
     void Plot3DModel( const wxString& aSourcePath, const std::vector<PDF_3D_VIEW>& a3DViews );
 
     void Set3DExport( bool aYes ) { m_3dExportMode = aYes; }
+
+    /**
+     * Draw text as paths instead of fonts.
+     *
+     * The text is then no longer searchable, but it reaches PDF renderers that rasterise font
+     * glyphs as vector graphics.
+     */
+    void SetTextAsPaths( bool aYes ) { m_textAsPaths = aYes; }
 
     /*
      * PDF images are handles as inline, not XObject streams...
@@ -697,6 +707,11 @@ protected:
 
     /// Set when the non-embeddable font fallback references the base-14 /KicadFont* resources.
     bool                          m_usedBase14Fonts;
+
+    bool                          m_textAsPaths;
+
+    /// False while a dash pattern is set in the page graphics state.
+    bool                          m_solidStroke;
 
     /// Alpha currently set in the page graphics state (PDF starts each page with 1.0).
     double m_currentAlpha = 1.0;

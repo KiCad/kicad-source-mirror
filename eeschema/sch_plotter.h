@@ -66,6 +66,7 @@ struct SCH_PLOT_OPTS
     bool           m_PDFPropertyPopups;
     bool           m_PDFHierarchicalLinks;
     bool           m_PDFMetadata;
+    bool           m_PDFTextAsPaths;
     wxString       m_theme;
 
     wxString       m_outputDirectory;
@@ -88,6 +89,7 @@ struct SCH_PLOT_OPTS
         m_PDFPropertyPopups( false ),
         m_PDFHierarchicalLinks( false ),
         m_PDFMetadata( false ),
+        m_PDFTextAsPaths( false ),
         m_theme(),
         m_outputDirectory(),
         m_outputFile(),
