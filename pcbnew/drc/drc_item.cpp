@@ -192,9 +192,8 @@ DRC_ITEM DRC_ITEM::padstackInvalid( DRCE_PADSTACK_INVALID,
         _HKI( "Padstack is not valid" ),
         wxT( "padstack_invalid" ) );
 
-DRC_ITEM DRC_ITEM::microviaDrillTooSmall( DRCE_MICROVIA_DRILL_OUT_OF_RANGE,
-        _HKI( "Micro via hole size out of range" ),
-        wxT( "microvia_drill_out_of_range" ) );
+DRC_ITEM DRC_ITEM::microviaDrillTooSmall( DRCE_MICROVIA_DRILL_OUT_OF_RANGE, _HKI( "Microvia hole size out of range" ),
+                                          wxT( "microvia_drill_out_of_range" ) );
 
 DRC_ITEM DRC_ITEM::malformedMicroviaStackSpan( DRCE_MALFORMED_MICROVIA_STACK_SPAN,
         _HKI( "Microvia stack has malformed span" ),

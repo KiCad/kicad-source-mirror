@@ -3317,7 +3317,7 @@
                           <property name="gripper">0</property>
                           <property name="hidden">0</property>
                           <property name="id">wxID_ANY</property>
-                          <property name="label">uVias</property>
+                          <property name="label">Microvias</property>
                           <property name="markup">0</property>
                           <property name="max_size"></property>
                           <property name="maximize_button">0</property>
@@ -3704,7 +3704,7 @@
                           <property name="gripper">0</property>
                           <property name="hidden">0</property>
                           <property name="id">wxID_ANY</property>
-                          <property name="label">Minimum uVia diameter:</property>
+                          <property name="label">Minimum microvia diameter:</property>
                           <property name="markup">0</property>
                           <property name="max_size"></property>
                           <property name="maximize_button">0</property>
@@ -3787,7 +3787,7 @@
                           <property name="style"></property>
                           <property name="subclass"></property>
                           <property name="toolbar_pane">0</property>
-                          <property name="tooltip">The minimum diameter for micro-vias. If set, this can only be reduced by custom rules.</property>
+                          <property name="tooltip">The minimum diameter for microvias. If set, this can only be reduced by custom rules.</property>
                           <property name="validator_data_type"></property>
                           <property name="validator_style">wxFILTER_NUMERIC</property>
                           <property name="validator_type">wxTextValidator</property>
@@ -3952,7 +3952,7 @@
                           <property name="gripper">0</property>
                           <property name="hidden">0</property>
                           <property name="id">wxID_ANY</property>
-                          <property name="label">Minimum uVia hole:</property>
+                          <property name="label">Minimum microvia hole:</property>
                           <property name="markup">0</property>
                           <property name="max_size"></property>
                           <property name="maximize_button">0</property>
@@ -4035,7 +4035,7 @@
                           <property name="style"></property>
                           <property name="subclass"></property>
                           <property name="toolbar_pane">0</property>
-                          <property name="tooltip">The minimum micro-via hole size. If set, this can only be reduced by custom rules.</property>
+                          <property name="tooltip">The minimum microvia hole size. If set, this can only be reduced by custom rules.</property>
                           <property name="validator_data_type"></property>
                           <property name="validator_style">wxFILTER_NUMERIC</property>
                           <property name="validator_type">wxTextValidator</property>
