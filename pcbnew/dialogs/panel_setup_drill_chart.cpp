@@ -27,22 +27,6 @@
 #include <widgets/paged_dialog.h>
 
 
-namespace
-{
-
-/// Checklist row order. Explicit rather than positional so reordering either list cannot
-/// silently rebind a checkbox to a different grouping key
-const DRILL_GROUP_KEY g_groupKeyRows[] = {
-    DRILL_GROUP_KEY::SIZE_GRP,      DRILL_GROUP_KEY::SLOT,
-    DRILL_GROUP_KEY::PLATING,       DRILL_GROUP_KEY::SPAN,
-    DRILL_GROUP_KEY::OPERATION,     DRILL_GROUP_KEY::HOLE_FUNCTION,
-    DRILL_GROUP_KEY::PROTECTION,
-    DRILL_GROUP_KEY::POST_MACHINING
-};
-
-} // namespace
-
-
 PANEL_SETUP_DRILL_CHART::PANEL_SETUP_DRILL_CHART( wxWindow* aParentWindow, PCB_EDIT_FRAME* aFrame ) :
         PANEL_SETUP_DRILL_CHART_BASE( aParentWindow ),
         m_frame( aFrame ),
@@ -52,12 +36,25 @@ PANEL_SETUP_DRILL_CHART::PANEL_SETUP_DRILL_CHART( wxWindow* aParentWindow, PCB_E
 }
 
 
+std::array<std::pair<DRILL_GROUP_KEY, wxCheckBox*>, 8> PANEL_SETUP_DRILL_CHART::groupByBoxes()
+{
+    return { { { DRILL_GROUP_KEY::SIZE_GRP, m_groupBySize },
+               { DRILL_GROUP_KEY::SLOT, m_groupBySlot },
+               { DRILL_GROUP_KEY::PLATING, m_groupByPlating },
+               { DRILL_GROUP_KEY::SPAN, m_groupBySpan },
+               { DRILL_GROUP_KEY::OPERATION, m_groupByOperation },
+               { DRILL_GROUP_KEY::HOLE_FUNCTION, m_groupByHoleFunction },
+               { DRILL_GROUP_KEY::PROTECTION, m_groupByProtection },
+               { DRILL_GROUP_KEY::POST_MACHINING, m_groupByPostMachining } } };
+}
+
+
 void PANEL_SETUP_DRILL_CHART::loadSettings( const BOARD_DESIGN_SETTINGS& aSettings )
 {
     const DRILL_SYMBOL_PROFILE& profile = aSettings.GetDrillSymbolProfile();
 
-    for( size_t row = 0; row < std::size( g_groupKeyRows ); ++row )
-        m_groupByList->Check( row, profile.IsGroupedBy( g_groupKeyRows[row] ) );
+    for( const auto& [key, box] : groupByBoxes() )
+        box->SetValue( profile.IsGroupedBy( key ) );
 
     m_markPolicyCtrl->SetSelection( static_cast<int>( profile.GetMarkPolicy() ) );
     m_symbolSize.SetValue( profile.GetSymbolSize() );
@@ -79,8 +76,8 @@ bool PANEL_SETUP_DRILL_CHART::TransferDataFromWindow()
     BOARD_DESIGN_SETTINGS& bds = m_frame->GetBoard()->GetDesignSettings();
     DRILL_SYMBOL_PROFILE&  profile = bds.GetDrillSymbolProfile();
 
-    for( size_t row = 0; row < std::size( g_groupKeyRows ); ++row )
-        profile.SetGroupedBy( g_groupKeyRows[row], m_groupByList->IsChecked( row ) );
+    for( const auto& [key, box] : groupByBoxes() )
+        profile.SetGroupedBy( key, box->GetValue() );
 
     profile.SetMarkPolicy( static_cast<DRILL_MARK_POLICY>( m_markPolicyCtrl->GetSelection() ) );
     profile.SetSymbolSize( m_symbolSize.GetIntValue() );
