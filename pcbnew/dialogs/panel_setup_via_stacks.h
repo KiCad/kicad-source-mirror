@@ -53,6 +53,8 @@ private:
     void rebuildGrid();
     bool editPreset( VIA_STACK_PRESET& aPreset );
 
+    void sizeColumns();
+
     PCB_EDIT_FRAME*               m_frame;
     std::vector<VIA_STACK_PRESET> m_presets;
     wxString                      m_activePreset;

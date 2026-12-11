@@ -60,6 +60,18 @@ PANEL_SETUP_VIA_STACKS::PANEL_SETUP_VIA_STACKS( wxWindow* aParentWindow, PCB_EDI
     m_addButton->Bind( wxEVT_BUTTON, &PANEL_SETUP_VIA_STACKS::onAdd, this );
     m_editButton->Bind( wxEVT_BUTTON, &PANEL_SETUP_VIA_STACKS::onEdit, this );
     m_removeButton->Bind( wxEVT_BUTTON, &PANEL_SETUP_VIA_STACKS::onRemove, this );
+
+    sizeColumns();
+}
+
+
+void PANEL_SETUP_VIA_STACKS::sizeColumns()
+{
+    for( int col = 0; col < m_grid->GetNumberCols(); ++col )
+    {
+        m_grid->SetColMinimalWidth( col, m_grid->GetVisibleWidth( col, true, false ) );
+        m_grid->SetColSize( col, m_grid->GetVisibleWidth( col, true, true, true ) );
+    }
 }
 
 
@@ -105,6 +117,8 @@ void PANEL_SETUP_VIA_STACKS::rebuildGrid()
 
     if( !m_presets.empty() && cursor >= 0 )
         m_grid->SetGridCursor( std::min( cursor, (int) m_presets.size() - 1 ), 0 );
+
+    sizeColumns();
 }
 
 
