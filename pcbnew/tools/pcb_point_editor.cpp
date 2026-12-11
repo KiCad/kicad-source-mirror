@@ -4737,7 +4737,7 @@ int PCB_POINT_EDITOR::OnSelectionChange( const TOOL_EVENT& aEvent )
     setEditedPoint( nullptr );
     updateEditedPoint( aEvent );
     bool inDrag = false;
-    bool isConstrained = false;
+    std::optional<LEADER_MODE> appliedMode;
     bool haveSnapLineDirections = false;
 
     auto updateSnapLineDirections = [&]()
@@ -4962,19 +4962,21 @@ int PCB_POINT_EDITOR::OnSelectionChange( const TOOL_EVENT& aEvent )
 
                 clones.emplace_back( clone );
                 grid.AddConstructionItems( { clone }, false, true );
-
-                updateSnapLineDirections();
+                appliedMode.reset();
             }
 
             EDIT_LINE* line = dynamic_cast<EDIT_LINE*>( m_editedPoint );
             bool       ctrlHeld = evt->Modifier( MD_CTRL );
 
-            bool need_constraint = ( Is45Limited() || Is90Limited() ) && !ctrlHeld;
+            LEADER_MODE effectiveMode = ctrlHeld ? LEADER_MODE::DIRECT : GetAngleSnapMode();
+            bool        need_constraint = effectiveMode != LEADER_MODE::DIRECT;
+            double      snapStep = effectiveMode == LEADER_MODE::DEG90 ? 90.0 : 45.0;
 
-            if( isConstrained != need_constraint )
+            if( appliedMode != effectiveMode )
             {
                 setAltConstraint( need_constraint );
-                isConstrained = need_constraint;
+                appliedMode = effectiveMode;
+                m_angleSnapActive = false;
                 updateSnapLineDirections();
             }
 
@@ -4982,7 +4984,7 @@ int PCB_POINT_EDITOR::OnSelectionChange( const TOOL_EVENT& aEvent )
             {
                 VECTOR2I origin = m_altConstraint ? m_altConstrainer.GetPosition()
                                                   : m_original.GetPosition();
-                grid.SetAngleRestriction( origin, Is45Limited() ? 45.0 : 90.0 );
+                grid.SetAngleRestriction( origin, snapStep );
             }
             else
             {
@@ -5123,7 +5125,8 @@ int PCB_POINT_EDITOR::OnSelectionChange( const TOOL_EVENT& aEvent )
                     item->Type() == PCB_ZONE_T
                     || ( item->Type() == PCB_SHAPE_T && static_cast<PCB_SHAPE*>( item )->GetShape() == SHAPE_T::POLY );
 
-            if( isFreePolygon && !m_angleSnapActive && m_editPoints->PointsSize() > 2 && !evt->Modifier( MD_SHIFT ) )
+            if( need_constraint && isFreePolygon && !m_angleSnapActive && m_editPoints->PointsSize() > 2
+                && !evt->Modifier( MD_SHIFT ) )
             {
                 int idx = getEditedPointIndex();
 
@@ -5136,7 +5139,7 @@ int PCB_POINT_EDITOR::OnSelectionChange( const TOOL_EVENT& aEvent )
                     SEG      segA( pos, prev );
                     SEG      segB( pos, next );
                     double   ang = segA.Angle( segB ).AsDegrees();
-                    double   snapAng = 45.0 * std::round( ang / 45.0 );
+                    double   snapAng = snapStep * std::round( ang / snapStep );
 
                     if( std::abs( ang - snapAng ) < 2.0 )
                     {
