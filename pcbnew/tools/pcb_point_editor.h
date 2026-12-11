@@ -211,7 +211,6 @@ private:
     bool                          m_inPointEditorTool; // Re-entrancy guard
 
     VECTOR2I                      m_angleSnapPos;
-    VECTOR2I                      m_stickyDisplacement;
     bool                          m_angleSnapActive;
 
     // This handles the edit process for a specific tpye of item (not

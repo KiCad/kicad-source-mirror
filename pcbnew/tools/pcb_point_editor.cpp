@@ -2097,7 +2097,6 @@ PCB_POINT_EDITOR::PCB_POINT_EDITOR() :
         m_altConstrainer( VECTOR2I( 0, 0 ) ),
         m_inPointEditorTool( false ),
         m_angleSnapPos( VECTOR2I( 0, 0 ) ),
-        m_stickyDisplacement( VECTOR2I( 0, 0 ) ),
         m_angleSnapActive( false ),
         m_blockHoveredPoint( nullptr ),
         m_blockHoveredOwner( nullptr )
@@ -2139,7 +2138,6 @@ void PCB_POINT_EDITOR::Reset( RESET_REASON aReason )
     m_altConstraint.reset();
     getViewControls()->SetAutoPan( false );
     m_angleSnapActive = false;
-    m_stickyDisplacement = VECTOR2I( 0, 0 );
 }
 
 
@@ -4714,6 +4712,8 @@ int PCB_POINT_EDITOR::OnSelectionChange( const TOOL_EVENT& aEvent )
         return 0;
 
     PCB_SHAPE* graphicItem = dynamic_cast<PCB_SHAPE*>( item );
+    bool       isPoly = item->Type() == PCB_ZONE_T
+                        || ( item->Type() == PCB_SHAPE_T && graphicItem->GetShape() == SHAPE_T::POLY );
 
     // Only add the angle_item if we are editing a polygon or zone
     if( m_editPoints && ( item->Type() == PCB_ZONE_T || ( graphicItem && graphicItem->GetShape() == SHAPE_T::POLY ) ) )
@@ -4993,37 +4993,10 @@ int PCB_POINT_EDITOR::OnSelectionChange( const TOOL_EVENT& aEvent )
 
             // For polygon lines, Ctrl temporarily toggles between CONVERGING and FIXED_LENGTH modes
 
-            if( line )
+            if( line && isPoly )
             {
-                bool isPoly = false;
-
-                switch( item->Type() )
-                {
-                case PCB_ZONE_T:
-                    isPoly = true;
-                    break;
-
-                case PCB_SHAPE_T:
-                    isPoly = static_cast<PCB_SHAPE*>( item )->GetShape() == SHAPE_T::POLY;
-                    break;
-
-                default:
-                    break;
-                }
-
-                if( isPoly )
-                {
-                    POLYGON_EDGE_DRAG_POLICY* policy = line->GetDragPolicy();
-
-                    if( policy )
-                    {
-                        POLYGON_LINE_MODE targetMode = ctrlHeld ? POLYGON_LINE_MODE::FIXED_LENGTH
-                                                                : POLYGON_LINE_MODE::CONVERGING;
-
-                        if( policy->GetMode() != targetMode )
-                            policy->SetMode( targetMode );
-                    }
-                }
+                if( POLYGON_EDGE_DRAG_POLICY* policy = line->GetDragPolicy() )
+                    policy->SetMode( ctrlHeld ? POLYGON_LINE_MODE::FIXED_LENGTH : POLYGON_LINE_MODE::CONVERGING );
             }
 
             // Keep point inside of limits with some padding
@@ -5108,10 +5081,9 @@ int PCB_POINT_EDITOR::OnSelectionChange( const TOOL_EVENT& aEvent )
 
             if( m_angleSnapActive )
             {
-                m_stickyDisplacement = evt->Position() - m_angleSnapPos;
                 int stickyLimit = KiROUND( getView()->ToWorld( 5 ) );
 
-                if( m_stickyDisplacement.EuclideanNorm() > stickyLimit || evt->Modifier( MD_SHIFT ) )
+                if( ( evt->Position() - m_angleSnapPos ).EuclideanNorm() > stickyLimit || evt->Modifier( MD_SHIFT ) )
                 {
                     m_angleSnapActive = false;
                 }
@@ -5121,11 +5093,7 @@ int PCB_POINT_EDITOR::OnSelectionChange( const TOOL_EVENT& aEvent )
                 }
             }
 
-            bool isFreePolygon =
-                    item->Type() == PCB_ZONE_T
-                    || ( item->Type() == PCB_SHAPE_T && static_cast<PCB_SHAPE*>( item )->GetShape() == SHAPE_T::POLY );
-
-            if( need_constraint && isFreePolygon && !m_angleSnapActive && m_editPoints->PointsSize() > 2
+            if( need_constraint && isPoly && !m_angleSnapActive && m_editPoints->PointsSize() > 2
                 && !evt->Modifier( MD_SHIFT ) )
             {
                 int idx = getEditedPointIndex();
@@ -5159,7 +5127,6 @@ int PCB_POINT_EDITOR::OnSelectionChange( const TOOL_EVENT& aEvent )
                         {
                             m_angleSnapPos = snapped;
                             m_angleSnapActive = true;
-                            m_stickyDisplacement = evt->Position() - m_angleSnapPos;
                             pos = m_angleSnapPos;
                         }
                     }
@@ -5170,9 +5137,7 @@ int PCB_POINT_EDITOR::OnSelectionChange( const TOOL_EVENT& aEvent )
             std::vector<VECTOR2I> stationarySelfPoints;
             std::vector<SEG>      stationarySelfSegments;
 
-            if( item->Type() == PCB_ZONE_T
-                || ( item->Type() == PCB_SHAPE_T
-                     && static_cast<PCB_SHAPE*>( item )->GetShape() == SHAPE_T::POLY ) )
+            if( isPoly )
             {
                 const EDIT_LINE* editedLine = dynamic_cast<const EDIT_LINE*>( m_editedPoint );
 
@@ -5966,64 +5931,25 @@ void PCB_POINT_EDITOR::setEditedPoint( EDIT_POINT* aPoint )
 
 void PCB_POINT_EDITOR::setAltConstraint( bool aEnabled )
 {
-    EDA_ITEM*  parent = m_editPoints ? m_editPoints->GetParent() : nullptr;
-    EDIT_LINE* line = dynamic_cast<EDIT_LINE*>( m_editedPoint );
-    bool       isPoly = false;
+    EDA_ITEM* parent = m_editPoints ? m_editPoints->GetParent() : nullptr;
+    bool      polyEdge = dynamic_cast<EDIT_LINE*>( m_editedPoint ) && parent
+                         && ( parent->Type() == PCB_ZONE_T
+                              || ( parent->Type() == PCB_SHAPE_T
+                                   && static_cast<PCB_SHAPE*>( parent )->GetShape() == SHAPE_T::POLY ) );
 
-    if( parent )
-    {
-        switch( parent->Type() )
-        {
-        case PCB_ZONE_T:
-            isPoly = true;
-            break;
+    m_altConstraint.reset();
 
-        case PCB_SHAPE_T:
-            isPoly = static_cast<PCB_SHAPE*>( parent )->GetShape() == SHAPE_T::POLY;
-            break;
+    // Polygon edges switch their own drag policy in the drag loop
+    if( !aEnabled || polyEdge )
+        return;
 
-        default:
-            break;
-        }
-    }
+    // Find a proper constraining point for angle snapping mode
+    m_altConstrainer = get45DegConstrainer();
 
-    if( aEnabled )
-    {
-        if( line && isPoly )
-        {
-            // For polygon lines, toggle the mode on the existing constraint rather than
-            // creating a new one. This preserves the original reference positions.
-            POLYGON_EDGE_DRAG_POLICY* policy = line->GetDragPolicy();
-
-            if( policy )
-                policy->SetMode( POLYGON_LINE_MODE::FIXED_LENGTH );
-
-            // Don't set m_altConstraint - we're modifying the line's own constraint
-        }
-        else
-        {
-            // Find a proper constraining point for angle snapping mode
-            m_altConstrainer = get45DegConstrainer();
-
-            if( Is90Limited() )
-                m_altConstraint = EDIT_RELATION::Angle90( m_altConstrainer );
-            else
-                m_altConstraint = EDIT_RELATION::Angle45( m_altConstrainer );
-        }
-    }
+    if( Is90Limited() )
+        m_altConstraint = EDIT_RELATION::Angle90( m_altConstrainer );
     else
-    {
-        if( line && isPoly )
-        {
-            // Restore the line's constraint to CONVERGING mode
-            POLYGON_EDGE_DRAG_POLICY* policy = line->GetDragPolicy();
-
-            if( policy )
-                policy->SetMode( POLYGON_LINE_MODE::CONVERGING );
-        }
-
-        m_altConstraint.reset();
-    }
+        m_altConstraint = EDIT_RELATION::Angle45( m_altConstrainer );
 }
 
 
