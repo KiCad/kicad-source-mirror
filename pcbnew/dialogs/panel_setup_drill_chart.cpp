@@ -25,6 +25,7 @@
 #include <tool/tool_manager.h>
 #include <tools/pcb_actions.h>
 #include <widgets/paged_dialog.h>
+#include <widgets/ui_common.h>
 
 
 PANEL_SETUP_DRILL_CHART::PANEL_SETUP_DRILL_CHART( wxWindow* aParentWindow, PCB_EDIT_FRAME* aFrame ) :
@@ -33,6 +34,13 @@ PANEL_SETUP_DRILL_CHART::PANEL_SETUP_DRILL_CHART( wxWindow* aParentWindow, PCB_E
         m_symbolSize( aFrame, m_symbolSizeLabel, m_symbolSizeCtrl, m_symbolSizeUnits ),
         m_symbolWidth( aFrame, m_symbolWidthLabel, m_symbolWidthCtrl, m_symbolWidthUnits )
 {
+    int widestMark = 0;
+
+    for( const wxString& choice : m_markPolicyCtrl->GetStrings() )
+        widestMark = std::max( widestMark, KIUI::GetTextSize( choice, m_markPolicyCtrl ).x );
+
+    widestMark += m_markPolicyCtrl->FromDIP( 34 );
+    m_markPolicyCtrl->SetMinSize( wxSize( std::max( widestMark, m_markPolicyCtrl->GetBestSize().x ), -1 ) );
 }
 
 
