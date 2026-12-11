@@ -204,11 +204,3 @@ KICOMMON_API wxString ExpandPathVariables( const wxString& aPath, const PROJECT*
  */
 KICOMMON_API wxString ResolveProjectPath( const wxString& aPath, const PROJECT* aProject,
                                           const std::function<bool( wxString* )>* aTextResolver = nullptr );
-
-
-/**
- * Checks if the operating system is explicitly unsupported and displays a disclaimer message box
- *
- * @return true if the operating system is unsupported
- */
-KICOMMON_API bool WarnUserIfOperatingSystemUnsupported();

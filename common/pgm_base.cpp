@@ -677,9 +677,6 @@ bool PGM_BASE::InitPgm( bool aHeadless, bool aIsUnitTest )
     // (if the value contains some non ASCII7 chars, the env var is not initialized)
     SetLanguage( tmp, true );
 
-    // Now that translations are available, inform the user if the OS is unsupported
-    WarnUserIfOperatingSystemUnsupported();
-
     loadCommonSettings();
 
     ReadPdfBrowserInfos();      // needs GetCommonSettings()

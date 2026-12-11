@@ -79,18 +79,10 @@
 /// The install prefix defined during CMake configuration or fall back to CMAKE_INSTALL_PREFIX.
 #define DEFAULT_INSTALL_PATH            "@DEFAULT_INSTALL_PATH@"
 
-#define PYTHON_VERSION_MAJOR             @PYTHON_VERSION_MAJOR@
-#define PYTHON_VERSION_MINOR             @PYTHON_VERSION_MINOR@
-
 /// A file extension with a leading '.' is a suffix, and this one is used on
 /// top level program modules which implement the KIFACE.
 #define KIFACE_SUFFIX                   "@KIFACE_SUFFIX@"
 #define KIFACE_PREFIX                   "@KIFACE_PREFIX@"
-
-/// Allows scripts install directory to be referenced by the program code.
-#define PYTHON_DEST                     "@PYTHON_DEST@"
-
-#define PYTHON_SITE_PACKAGE_PATH        "@PYTHON_SITE_PACKAGE_PATH@"
 
 /// Allows scripts install directory to be referenced by the program code.
 #define KICAD_DATA                      "@KICAD_DATA@"

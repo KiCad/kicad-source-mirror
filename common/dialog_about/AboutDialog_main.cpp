@@ -32,7 +32,6 @@
 #include <bitmaps.h>
 #include <build_version.h>
 #include <common.h>
-#include <kiplatform/app.h>
 #include <pgm_base.h>
 #include <eda_base_frame.h>
 
@@ -1020,8 +1019,7 @@ static void buildKicadAboutBanner( EDA_BASE_FRAME* aParent, ABOUT_APP_INFO& aInf
 
     /* KiCad build version */
     wxString version;
-    version << ( KIPLATFORM::APP::IsOperatingSystemUnsupported() ? wxString( wxS( "(UNSUPPORTED)" ) )
-                                                                 : GetBuildVersion() )
+    version << GetBuildVersion()
 #ifdef DEBUG
             << wxT( ", debug" )
 #else
