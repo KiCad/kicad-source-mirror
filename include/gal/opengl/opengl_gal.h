@@ -369,6 +369,7 @@ private:
     int                     m_ownContextGroupId; ///< Group this canvas' contexts were created in
     wxEvtHandler*           m_mouseListener;
     wxEvtHandler*           m_paintListener;
+    bool                    m_paintPending;     ///< A posted paint has not reached the listener yet
 
     static GLuint           g_fontTexture;      ///< Bitmap font texture handle (shared)
 

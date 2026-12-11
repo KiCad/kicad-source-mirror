@@ -554,6 +554,12 @@ void KIPLATFORM::UI::SetWMClass( wxWindow* aWindow, const wxString& aClass )
 }
 
 
+void KIPLATFORM::UI::MakeProgressDialogModal( wxDialog* aDialog )
+{
+    gtk_window_set_modal( GTK_WINDOW( aDialog->GetHandle() ), TRUE );
+}
+
+
 void KIPLATFORM::UI::ReparentModal( wxNonOwnedWindow* aWindow )
 {
     // Not needed on this platform

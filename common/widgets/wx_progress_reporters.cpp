@@ -20,10 +20,11 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-#include <thread>
+#include <kiplatform/ui.h>
 #include <widgets/wx_event_utils.h>
 #include <widgets/wx_progress_reporters.h>
 #include <wx/dcclient.h>
+#include <wx/utils.h>
 
 
 static wxString getPlaceholderText()
@@ -52,6 +53,11 @@ WX_PROGRESS_REPORTER::WX_PROGRESS_REPORTER( wxWindow* aParent, const wxString& a
         m_indeterminate( false ),
         m_shownPhase( -1 )
 {
+#ifdef __WXGTK__
+    // Disabling unrelated frames makes GTK repaint even covered GL canvases, where a buffer swap can block.
+    KIPLATFORM::UI::MakeProgressDialogModal( this );
+#endif
+
     // wxAppProgressIndicator doesn't like value > max, ever. However there are some risks
     // with multithreaded setting of those values making a mess
     // the cop out is just to set the progress to "indeterminate"
@@ -135,8 +141,10 @@ bool WX_PROGRESS_REPORTER::updateUI()
         message = wxControl::Ellipsize( message, dc, wxELLIPSIZE_MIDDLE, maxSize.x );
     }
 
-    // Allowing interaction with other windows has unintended consequences
-    wxWindowDisabler ed( this );
+#ifndef __WXGTK__
+    // Block input to other windows only while processing events. A pulse at the maximum can leave the dialog open.
+    wxWindowDisabler disabler( this );
+#endif
 
     // Past the declared phases the gauge maximum would finish the dialog early and hide its Cancel button
     bool pulse = m_indeterminate.load() || phase >= m_numPhases.load();

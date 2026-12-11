@@ -98,6 +98,14 @@ namespace KIPLATFORM
          */
         bool ActivateWithoutPresenting( wxWindow* aWindow );
 
+#ifdef __WXGTK__
+        /**
+         * Grab input while a modeless progress dialog is shown, without starting a nested event loop.
+         * GTK releases the grab on hide and restores it when the dialog is shown again.
+         */
+        void MakeProgressDialogModal( wxDialog* aDialog );
+#endif
+
         /**
          * Move a window's parent to be the top-level window and force the window to be on top.
          *
