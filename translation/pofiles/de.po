@@ -35,16 +35,15 @@ msgstr ""
 "Project-Id-Version: KiCad i18n Deutsch\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:00-0700\n"
-"PO-Revision-Date: 2026-12-08 21:18+0000\n"
-"Last-Translator: Frank Sonnenberg "
-"<audiofrank@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-12 19:57+0000\n"
+"Last-Translator: \"Pferd O.\" <pferdob@users.noreply.hosted.weblate.org>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/kicad/v10/de/>\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.12.2.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 "X-Poedit-Basepath: ../../../../../../mnt/kicad\n"
 "X-Poedit-KeywordsList: _;_HKI\n"
 "X-Poedit-SourceCharset: UTF-8\n"
@@ -272,7 +271,7 @@ msgstr "Platine verschieben"
 
 #: 3d-viewer/3d_viewer/3d_menubar.cpp:135
 msgid "Reset to Default Settings"
-msgstr "Standardeinstellungen wiederherstellen"
+msgstr "Auf Standardeinstellungen zurücksetzen"
 
 #: 3d-viewer/3d_viewer/3d_menubar.cpp:142
 #: bitmap2component/bitmap2cmp_frame.cpp:313 cvpcb/menubar.cpp:79
@@ -1729,7 +1728,7 @@ msgstr "3D-Vorschau-Einstellungen"
 
 #: 3d-viewer/dialogs/panel_preview_3d_model.cpp:468
 msgid "Board thickness:"
-msgstr "Platinen-Dicke:"
+msgstr "Platinendicke:"
 
 #: 3d-viewer/dialogs/panel_preview_3d_model_base.cpp:24
 #: common/dialogs/dialog_print_generic_base.cpp:67 eeschema/sch_bitmap.cpp:197
@@ -2635,7 +2634,7 @@ msgstr "Entwickler"
 
 #: common/dialog_about/dialog_about.cpp:144
 msgid "Doc Writers"
-msgstr "Dokumentation"
+msgstr "Dokumentationsautoren"
 
 #: common/dialog_about/dialog_about.cpp:147
 msgid "Librarians"
@@ -2882,7 +2881,7 @@ msgstr "Vorschau (alt/neu):"
 
 #: common/dialogs/dialog_color_picker_base.cpp:207
 msgid "Reset to Default"
-msgstr "Rücksetzen auf Standardeinstellung"
+msgstr "Auf Standardeinstellung zurücksetzen"
 
 #: common/dialogs/dialog_configure_paths.cpp:259
 #: common/dialogs/dialog_configure_paths.cpp:326
@@ -3393,7 +3392,7 @@ msgstr "Querformat"
 
 #: common/dialogs/dialog_page_settings.cpp:724 pagelayout_editor/files.cpp:60
 msgid "Drawing Sheet File"
-msgstr "Zeichnungsblatt-Datei"
+msgstr "Zeichnungsblattdatei"
 
 #: common/dialogs/dialog_page_settings.cpp:763
 #, c-format
@@ -3457,7 +3456,7 @@ msgstr "In andere Blätter übernehmen"
 #: gerbview/widgets/gerbview_layer_widget.cpp:138 pcbnew/pcb_marker.cpp:264
 #: pcbnew/widgets/appearance_controls.cpp:360
 msgid "Drawing Sheet"
-msgstr "Zeichenblatt"
+msgstr "Zeichnungsblatt"
 
 #: common/dialogs/dialog_page_settings_base.cpp:164
 #: eeschema/dialogs/dialog_sim_model_base.cpp:49
@@ -4383,7 +4382,7 @@ msgid ""
 "File explorer command.\n"
 "example:"
 msgstr ""
-"Datei-Explorer Kommando.\n"
+"Dateiexplorer-Befehl.\n"
 "Beispiel:"
 
 #: common/dialogs/panel_common_settings.cpp:403
@@ -6822,7 +6821,7 @@ msgstr "Schaltplaneditor"
 #: eeschema/dialogs/dialog_schematic_setup.cpp:80
 #: eeschema/dialogs/panel_template_fieldnames_base.cpp:20
 msgid "Field Name Templates"
-msgstr "Feldnamen-Vorlagen"
+msgstr "Feldnamenvorlagen"
 
 #: common/eda_base_frame.cpp:1662
 msgid "Data Sources"
@@ -7270,7 +7269,7 @@ msgstr "Bogen"
 
 #: common/eda_shape.cpp:1279 common/eda_shape.cpp:2833
 msgid "Segment"
-msgstr "Abschnitt"
+msgstr "Segment"
 
 #: common/eda_shape.cpp:1290 common/eda_shape.cpp:2897
 #: eeschema/dialogs/dialog_label_properties_base.cpp:174
@@ -7373,7 +7372,7 @@ msgstr "Kreuzschraffierung"
 
 #: common/eda_shape.cpp:2895 eeschema/sch_shape.cpp:620
 msgid "Shape Properties"
-msgstr "Form-Eigenschaften"
+msgstr "Formeigenschaften"
 
 #: common/eda_shape.cpp:2901 eeschema/sch_line.cpp:1263
 #: eeschema/sch_table.cpp:542 eeschema/sch_tablecell.cpp:429
@@ -7509,7 +7508,7 @@ msgstr "Fett+Kursiv"
 #: eeschema/fields_grid_table.cpp:60
 #: pagelayout_editor/dialogs/properties_frame_base.cpp:155
 msgid "Default Font"
-msgstr "Standard-Schriftart"
+msgstr "Standardschriftart"
 
 #: common/eda_text.cpp:1310 common/eda_text.cpp:1319
 #: eeschema/dialogs/dialog_global_edit_text_and_graphics_base.cpp:279
@@ -8827,7 +8826,7 @@ msgstr "PCB: GenCAD exportieren"
 
 #: common/jobs/job_export_pcb_gerber.cpp:59
 msgid "Export single Gerber"
-msgstr "Einzelne Gerberdatei exportieren"
+msgstr "Einzelne Gerber-Datei exportieren"
 
 #: common/jobs/job_export_pcb_gerber.cpp:65
 msgid "Export Single Gerber Job Settings"
@@ -8835,7 +8834,7 @@ msgstr "Gerber-Einzelexport-Auftragseinstellungen"
 
 #: common/jobs/job_export_pcb_gerbers.cpp:37
 msgid "Export Gerbers"
-msgstr "Gerberdateien exportieren"
+msgstr "Gerber-Dateien exportieren"
 
 #: common/jobs/job_export_pcb_gerbers.cpp:43
 msgid "Export Gerbers Job Settings"
@@ -9355,7 +9354,7 @@ msgstr "Referenzbezeichner"
 
 #: common/layer_id.cpp:129
 msgid "Footprint text"
-msgstr "Footprint-Text"
+msgstr "Footprinttext"
 
 #: common/layer_id.cpp:130
 #: pcbnew/dialogs/dialog_global_edit_tracks_and_vias_base.cpp:27
@@ -9666,7 +9665,7 @@ msgstr "Hinzugefügt durch Plugin- und Content-Verwaltung"
 #: common/startwizard/startwizard_provider_libraries.cpp:288
 #: common/startwizard/startwizard_provider_libraries.cpp:313
 msgid "KiCad Default Libraries"
-msgstr "KiCad Standard-Bibliotheken"
+msgstr "KiCad-Standardbibliotheken"
 
 #: common/libraries/library_manager.cpp:1579
 #, c-format
@@ -9701,7 +9700,7 @@ msgstr "Unerwarteter Fehler beim Lesen der Bibliothekstabelle %s "
 #: common/libraries/library_table_parser.cpp:233
 #, c-format
 msgid "Syntax error at line %zu, column %zu"
-msgstr "Syntax-Fehler in Zeile %zu, Spalte %zu"
+msgstr "Syntaxfehler in Zeile %zu, Spalte %zu"
 
 #: common/libraries/library_table_parser.cpp:219
 msgid "An unexpected error occurred while reading library table"
@@ -10086,7 +10085,7 @@ msgstr "Fehler beim Extrahieren!"
 #: pcbnew/exporters/gerber_jobfile_writer.cpp:134 pcbnew/pcb_plotter.cpp:299
 #, c-format
 msgid "Failed to create file '%s'."
-msgstr "Konnte Datei \"%s\" nicht erstellen."
+msgstr "Datei \"%s\" konnte nicht erstellt werden."
 
 #: common/project/project_archiver.cpp:279
 #, c-format
@@ -12186,7 +12185,7 @@ msgstr "Ausgabemeldungen"
 #: pcbnew/dialogs/dialog_drc_base.cpp:186
 #: pcbnew/dialogs/dialog_footprint_checker_base.cpp:32
 msgid "Show:"
-msgstr "Zeige:"
+msgstr "Zeigen:"
 
 #: common/widgets/wx_html_report_panel_base.cpp:34
 #: eeschema/dialogs/dialog_erc_base.cpp:146
@@ -12418,7 +12417,7 @@ msgstr "Symbol-Footprint-Zuordnungsdateien"
 
 #: common/wildcards_and_files_ext.cpp:523
 msgid "Zip file"
-msgstr "ZIP-Datei"
+msgstr "Zip-Datei"
 
 #: common/wildcards_and_files_ext.cpp:529
 msgid "GenCAD 1.4 board files"
@@ -12536,7 +12535,7 @@ msgstr "\"%s\" ist kein gültiger Footprint."
 
 #: cvpcb/cvpcb_mainframe.cpp:814
 msgid "Pin Count"
-msgstr "Pin-Anzahl"
+msgstr "Pinanzahl"
 
 #: cvpcb/cvpcb_mainframe.cpp:840
 msgid "Search Text"
@@ -12601,7 +12600,7 @@ msgstr "Projektdatei: \"%s\""
 #: kicad/project_tree_pane.cpp:1127
 msgid "No text editor selected in KiCad.  Please choose one."
 msgstr ""
-"Es wurde kein Texteditor für KiCad ausgewählt. Bitte wählen Sie einen aus."
+"Es wurde kein Texteditor in KiCad ausgewählt. Bitte wählen Sie einen aus."
 
 #: cvpcb/dialogs/dialog_config_equfiles.cpp:215
 msgid "Footprint Association File"
@@ -12634,7 +12633,7 @@ msgstr "Ref"
 
 #: cvpcb/dialogs/fp_conflict_assignment_selector.cpp:39
 msgid "Schematic assignment"
-msgstr "Schaltplan-Zuordnung"
+msgstr "Schaltplanzuordnung"
 
 #: cvpcb/dialogs/fp_conflict_assignment_selector.cpp:42
 msgid "Cmp file assignment"
@@ -12732,7 +12731,7 @@ msgid ""
 "assignments:\n"
 "\n"
 msgstr ""
-"Bei der Umwandlung der Footprint-Zuweisungen sind folgende Fehler "
+"Bei der Umwandlung der Footprintzuweisungen sind folgende Fehler "
 "aufgetreten:\n"
 "\n"
 
@@ -12813,7 +12812,7 @@ msgstr "Nächstes nicht zugeordnetes Symbol auswählen"
 
 #: cvpcb/tools/cvpcb_actions.cpp:99
 msgid "Select next symbol with no footprint assignment"
-msgstr "Nächstes Symbol ohne Footprint-Zuordnung auswählen"
+msgstr "Nächstes Symbol ohne Footprintzuordnung auswählen"
 
 #: cvpcb/tools/cvpcb_actions.cpp:107
 msgid "Select Previous Unassigned Symbol"
@@ -12821,7 +12820,7 @@ msgstr "Vorheriges nicht zugeordnetes Symbol auswählen"
 
 #: cvpcb/tools/cvpcb_actions.cpp:108
 msgid "Select previous symbol with no footprint assignment"
-msgstr "Vorheriges Symbol ohne Footprint-Zuordnung auswählen"
+msgstr "Vorheriges Symbol ohne Footprintzuordnung auswählen"
 
 #: cvpcb/tools/cvpcb_actions.cpp:119
 msgid "Assign Footprint"
@@ -12841,7 +12840,7 @@ msgstr "Footprint-Zuweisung löschen"
 
 #: cvpcb/tools/cvpcb_actions.cpp:139
 msgid "Delete All Footprint Assignments"
-msgstr "Lösche alle Footprint-Zuordnungen"
+msgstr "Alle Footprintzuordnungen löschen"
 
 #: cvpcb/tools/cvpcb_actions.cpp:146
 msgid "Use symbol footprint filters"
@@ -13553,8 +13552,7 @@ msgstr "Felder entfernen, welche nicht im Bibliothekssymbol enthalten sind"
 #: pcbnew/dialogs/dialog_exchange_footprints_base.cpp:108
 msgid "Removes fields that do not occur in the original library symbols"
 msgstr ""
-"Entfernt Felder, welche nicht in den originalen Bibliotheks-Symbolen "
-"vorkommen"
+"Entfernt Felder, welche nicht in den originalen Bibliothekssymbolen vorkommen"
 
 #: eeschema/dialogs/dialog_change_symbols_base.cpp:131
 msgid "Reset fields if empty in library symbol"
@@ -13607,7 +13605,7 @@ msgstr "Alle Aktualisierungsoptionen deaktivieren"
 
 #: eeschema/dialogs/dialog_change_symbols_base.h:107
 msgid "Update Symbols from Library"
-msgstr "Aktualisiere Symbole aus der Bibliothek"
+msgstr "Symbole aus Bibliothek aktualisieren"
 
 #: eeschema/dialogs/dialog_database_lib_settings.cpp:98
 msgid "Connected to database successfully"
@@ -23635,8 +23633,8 @@ msgstr ""
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>${refdes:REFERENCE(pin)}</samp></td>\n"
 "        <td></td>\n"
-"        <td>&nbsp;<br><samp>Vollständiger Pinbezeichner mit Einheit</samp></"
-"td>\n"
+"        <td>&nbsp;<br><samp>Vollständiger Referenzbezeichner mit Einheit für "
+"Pin</samp></td>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>${J1:REFERENCE(3)}</samp></td>\n"
@@ -23647,8 +23645,8 @@ msgstr ""
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>${refdes:SHORT_REFERENCE(pin)}</samp></td>\n"
 "        <td></td>\n"
-"        <td>&nbsp;<br><samp>Pinbezeichner ohne Einheitenbuchstabe</samp></td>"
-"\n"
+"        <td>&nbsp;<br><samp>Referenzbezeichner ohne Einheitenbuchstaben für "
+"Pin</samp></td>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td>&nbsp;<br><samp>${J1:SHORT_REFERENCE(3)}</samp></td>\n"
@@ -23776,7 +23774,7 @@ msgstr ""
 "        <td><br></td>\n"
 "    </tr>\n"
 "    <tr>\n"
-"        <th>Tabellenzellenreferenzen</th>\n"
+"        <th>Tabellenzellreferenzen</th>\n"
 "        <th></th>\n"
 "        <th></th>\n"
 "    </tr>\n"
@@ -23885,8 +23883,8 @@ msgstr ""
 "entspricht der ersten Zeile, erste Spalte). CELL gibt den ausgewerteten/"
 "angezeigten Wert zurück, nicht den ursprünglichen Text der Zelle.</p>\n"
 "<p><b>Verschachtelte Variablen:</b> Variablen können andere Variablen "
-"enthalten. Innere Variablen werden zuerst aufgelöst. Tiefst mögliche "
-"Verschachtelung: 6 Ebenen.</p>\n"
+"enthalten. Innere Variablen werden zuerst aufgelöst. Maximale "
+"Verschachtelungstiefe: 6 Ebenen.</p>\n"
 "<p><b>Fehlermeldungen:</b></p>\n"
 "<ul>\n"
 "<li><samp>&lt;NICHT AUFGELÖST: Symbol&gt;</samp> – Variable oder Funktion "
@@ -29417,7 +29415,7 @@ msgstr "Wähle Lage: %s"
 #: pcbnew/zone.cpp:2084 pcbnew/zone.cpp:2085
 #: pcbnew/zone_layer_properties_grid.h:52
 msgid "Layer"
-msgstr "Lagen"
+msgstr "Lage"
 
 #: gerbview/dialogs/panel_gerbview_color_settings.cpp:93
 #: gerbview/widgets/gerbview_layer_widget.cpp:131
@@ -36626,7 +36624,7 @@ msgstr "Relative Permeabilität (mu) des Leiters"
 #: pcb_calculator/transline_ident.cpp:369
 #: pcb_calculator/transline_ident.cpp:409
 msgid "Line width"
-msgstr "Linienbreite"
+msgstr "Leiterbreite"
 
 #: pcb_calculator/transline_ident.cpp:151
 #: pcb_calculator/transline_ident.cpp:186
@@ -37695,7 +37693,7 @@ msgstr "Lagenname"
 
 #: pcbnew/board_tables/board_stackup_table.cpp:91
 msgid "Loss Tangent"
-msgstr "Tangens des Verlustwinkels"
+msgstr "Verlusttangens"
 
 #: pcbnew/board_tables/board_stackup_table.cpp:113
 msgid "Dielectric"
@@ -38768,7 +38766,7 @@ msgstr "Staffelung"
 
 #: pcbnew/dialogs/dialog_create_array.cpp:512
 msgid "point count"
-msgstr "Anzahl Löcher"
+msgstr "Anzahl Punkte"
 
 #: pcbnew/dialogs/dialog_create_array.cpp:519
 #, c-format
@@ -43026,13 +43024,12 @@ msgstr ""
 "Optionale Eigenschaft zum Angeben eines speziellen Zwecks oder einer "
 "Einschränkung in Fertigungsdateien:\n"
 "Das BGA-Attribut gilt für Pads in BGA-Footprints\n"
-"Passermarke lokal ist eine Referenz für den übergeordneten Footprint\n"
-"Passermarke global ist eine Referenz für die gesamte Platine\n"
-"Testpad spezifiziert einen elektrischen Testpunkt\n"
+"Passermarke lokal ist eine Passermarke für den übergeordneten Footprint\n"
+"Passermarke global ist eine Passermarke für die gesamte Platine\n"
+"Testpunkt-Pad spezifiziert einen elektrischen Testpunkt\n"
 "Kühlkörperpad gibt ein Thermopad an\n"
-"Halbloch-Pad spezifiziert ein Durchkontaktierungspad an einer Platinenkante\n"
-"Mechanisch spezifiziert ein Durchkontaktierungspad zur mechanischen "
-"Befestigung"
+"Halbloch-Pad spezifiziert ein Durchsteckpad an einer Platinenkante\n"
+"Mechanisch spezifiziert ein Durchsteckpad zur mechanischen Befestigung"
 
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:616 pcbnew/pad.cpp:3367
 msgid "BGA pad"
@@ -52277,7 +52274,7 @@ msgstr "Castellated (Halbloch)"
 
 #: pcbnew/pad.cpp:1975
 msgid "Press-fit"
-msgstr "Einpresspad"
+msgstr "Einpressen"
 
 #: pcbnew/pad.cpp:2008
 msgid "Length in Package"
@@ -55355,7 +55352,7 @@ msgstr ""
 "        <td><br></td>\n"
 "    </tr>\n"
 "    <tr>\n"
-"        <th>Footprint Bezeichner und Referenzen</th>\n"
+"        <th>Querverweise zu Footprints</th>\n"
 "        <th></th>\n"
 "        <th></th>\n"
 "    </tr>\n"
@@ -55573,7 +55570,7 @@ msgstr ""
 "{refdes:function(pad)}</samp> verweisen.</p>\n"
 "<p><b>Verschachtelte Variablen:</b> Variablen können andere Variablen "
 "enthalten. Innere Variablen werden zuerst aufgelöst. Tiefst mögliche "
-"Verschachtelung: 10 Ebenen.\n"
+"Verschachtelung: 10 Ebenen.</p>\n"
 "<p><b>Fehlermeldungen:</b></p>\n"
 "<ul>\n"
 "<li><samp>&lt;NICHT AUFGELÖST: Symbol&gt;</samp> – Variable oder Funktion "
@@ -61586,7 +61583,7 @@ msgstr "Umrissfläche"
 
 #: pcbnew/zone.cpp:1105
 msgid "Corner Count"
-msgstr "Anzahl Löcher"
+msgstr "Eckenanzahl"
 
 #: pcbnew/zone.cpp:1152
 msgid "Teardrop Area"
