@@ -989,10 +989,11 @@ bool LIB_BUFFER::UpdateBuffer( SYMBOL_BUFFER& aSymbolBuf, const LIB_SYMBOL& aCop
 
 bool LIB_BUFFER::DeleteBuffer( const SYMBOL_BUFFER& aSymbolBuf )
 {
-    const auto sameBufferPredicate = [&]( const std::shared_ptr<SYMBOL_BUFFER>& aBuf )
-    {
-        return aBuf.get() == &aSymbolBuf;
-    };
+    const auto sameBufferPredicate =
+            [&]( const std::shared_ptr<SYMBOL_BUFFER>& aBuf )
+            {
+                return aBuf.get() == &aSymbolBuf;
+            };
 
     wxCHECK( std::any_of( m_symbols.begin(), m_symbols.end(), sameBufferPredicate ), false );
 
@@ -1207,22 +1208,13 @@ std::shared_ptr<SYMBOL_BUFFER> LIB_BUFFER::GetBuffer( const wxString& aSymbolNam
 }
 
 
-/// Name of the parent a buffered symbol inherits from, or empty if it is a root symbol.
-static wxString getParentName( const SYMBOL_BUFFER& aSymbolBuf )
-{
-    std::shared_ptr<LIB_SYMBOL> parent = aSymbolBuf.GetSymbol().GetParent().lock();
-
-    return parent ? parent->GetName() : wxString();
-}
-
-
 bool LIB_BUFFER::HasDerivedSymbols( const wxString& aParentName ) const
 {
     wxCHECK( !aParentName.IsEmpty(), false );
 
     for( const std::shared_ptr<SYMBOL_BUFFER>& entry : m_symbols )
     {
-        if( getParentName( *entry ) == aParentName )
+        if( entry->GetSymbol().GetParentName() == aParentName )
             return true;
     }
 
@@ -1256,7 +1248,7 @@ size_t LIB_BUFFER::GetDerivedSymbolNames( const wxString& aSymbolName, wxArraySt
     // Resolve every parent link up front so the walk below is only map lookups
     for( const std::shared_ptr<SYMBOL_BUFFER>& entry : m_symbols )
     {
-        const wxString parentName = getParentName( *entry );
+        const wxString parentName = entry->GetSymbol().GetParentName();
 
         if( !parentName.IsEmpty() )
             derivedMap[parentName].emplace_back( entry->GetSymbol().GetName() );
