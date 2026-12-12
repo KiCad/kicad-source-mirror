@@ -39,11 +39,26 @@ DIALOG_MULTICHANNEL_REPEAT_LAYOUT::DIALOG_MULTICHANNEL_REPEAT_LAYOUT( PCB_BASE_F
 {
     m_detailsIcon = KiBitmapBundleDef( BITMAPS::help, 16 );
 
-    m_raGrid->PushEventHandler( new GRID_TRICKS( static_cast<WX_GRID*>( m_raGrid ) ) );
-    m_raGrid->ClearGrid();
-    m_raGrid->EnableEditing( false );
-    m_raGrid->AutoSizeColumn( 1 );
-    m_raGrid->SetupColumnAutosizer( 1 );
+    m_raGrid->PushEventHandler( new GRID_TRICKS( m_raGrid ) );
+    m_raGrid->SetSelectionMode( wxGrid::wxGridSelectionModes::wxGridSelectRows );
+
+    wxGridCellAttr* attr = new wxGridCellAttr;
+    attr->SetRenderer( new wxGridCellBoolRenderer() );
+    attr->SetReadOnly(); // not really; we delegate interactivity to GRID_TRICKS
+    attr->SetAlignment( wxALIGN_CENTER, wxALIGN_CENTER );
+    m_raGrid->SetColAttr( 0, attr );
+
+    attr = new wxGridCellAttr;
+    attr->SetReadOnly();
+    m_raGrid->SetColAttr( 1, attr );
+
+    attr = new wxGridCellAttr;
+    attr->SetReadOnly();
+    m_raGrid->SetColAttr( 2, attr );
+
+    attr = new wxGridCellAttr;
+    attr->SetReadOnly();
+    m_raGrid->SetColAttr( 3, attr );
 
     m_raGrid->Bind( wxEVT_GRID_CELL_LEFT_CLICK, &DIALOG_MULTICHANNEL_REPEAT_LAYOUT::OnGridCellLeftClick, this );
 
@@ -192,12 +207,10 @@ bool DIALOG_MULTICHANNEL_REPEAT_LAYOUT::TransferDataToWindow()
 
     for( TABLE_ENTRY& entry : m_targetRAs )
     {
+        m_raGrid->SetCellValue( i, 0, entry.m_doCopy ? wxT( "1" ) : wxT( "" ) );
         m_raGrid->SetCellValue( i, 1, entry.m_raName );
         m_raGrid->SetCellValue( i, 2, entry.m_errMsg );
         m_raGrid->SetCellValue( i, 3, wxString() );
-        m_raGrid->SetCellRenderer( i, 0, new wxGridCellBoolRenderer);
-        m_raGrid->SetCellEditor( i, 0, new wxGridCellBoolEditor);
-        m_raGrid->SetCellValue( i, 0, entry.m_doCopy ? wxT( "1" ) : wxT( "" ) );
 
         if( !entry.m_isOK && !entry.m_mismatchReasons.empty() )
         {
@@ -211,10 +224,9 @@ bool DIALOG_MULTICHANNEL_REPEAT_LAYOUT::TransferDataToWindow()
         i++;
     }
 
-    m_refRAName->SetLabelText( data->FromSelection()
-                                       ? wxString::Format( _( "%d selected footprints" ),
-                                                           (int) data->m_selectedFootprints.size() )
-                                       : data->m_refRA->m_zone->GetZoneName() );
+    m_refRAName->SetLabelText( data->FromSelection() ? wxString::Format( _( "%d selected footprints" ),
+                                                                         (int) data->m_selectedFootprints.size() )
+                                                     : data->m_refRA->m_zone->GetZoneName() );
 
     wxArrayString refFpNames;
     refFpNames.push_back( "" );
