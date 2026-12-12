@@ -3412,8 +3412,6 @@ std::vector<std::unique_ptr<BOARD_ITEM>> BOARD_BUILDER::buildPadItems( const BLK
 
         if( padLayer == F_Cu )
             pad->SetLayerSet( PAD::SMDMask() );
-        else if( padLayer == B_Cu && m_brdDb.m_FmtVer < FMT_VER::V_172 )
-            pad->SetLayerSet( LSET( { B_Cu, B_Mask } ) ); // no 16.x bottom paste slot is known
         else if( padLayer == B_Cu )
             pad->SetLayerSet( LSET( { B_Cu, B_Paste, B_Mask } ) );
         else
@@ -3451,6 +3449,7 @@ std::vector<std::unique_ptr<BOARD_ITEM>> BOARD_BUILDER::buildPadItems( const BLK
                     case SLOTS::SOLDERMASK_TOP_V16X: return F_Mask;
                     case SLOTS::SOLDERMASK_BOT_V16X: return B_Mask;
                     case SLOTS::PASTEMASK_TOP_V16X: return F_Paste;
+                    case SLOTS::PASTEMASK_BOT_V16X: return B_Paste;
                     default: return UNDEFINED_LAYER;
                     }
                 }

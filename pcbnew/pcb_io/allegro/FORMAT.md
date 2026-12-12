@@ -295,23 +295,21 @@ The fixed slots are technical layers, the variable slots are stack-up layers.
 
 #### Fixed Slots (Technical Layers)
 
-The number of fixed slots varies by version: 10 for pre-V165, 10 for
-pre-V172, 21 for 172+. Verified slot assignments:
+The number of fixed slots varies by version: 10 for pre-V165, 11 for
+V165+, 21 for V172+.
 
-V165+, pre-V172 (11 fixed):
+There are a set of "fixed" slots that correspond to:'
 
-| Slot | Layer                    |
-|------|--------------------------|
-| 1    | Top solder mask (~TSM)   |
-| 6    | Top paste mask (~TPM)    |
-| 8    | Top film mask (~TFM)     |
+* Bounding box of the padstack (union of all components)
+* Solder mask layers
+* Paste mask layers
+* Film mask layer
+* Antipads for the whole padstack
+* Thermal relief for the whole padstack
+* A single component representing the padstack itself (simple pads?)
+* Route keepout for the whole padstack (V172+ only)
 
-V172+ (21 fixed):
-
-| Slot | Layer                    |
-|------|--------------------------|
-| 14   | Top solder mask (~TSM)   |
-| 15   | Bottom solder mask       |
+The slot indexes can vary by version, refer to the `SLOTS` enum.
 
 #### Per-Layer Components
 
@@ -319,6 +317,7 @@ Per-layer component order (`m_NumCompsPerLayer` entries per layer):
 - Index 0: Antipad (clearance)
 - Index 1: Thermal relief
 - Index 2: Pad shape
+- Index 3: Route keepout (V172+ only)
 
 #### Thermal Relief
 

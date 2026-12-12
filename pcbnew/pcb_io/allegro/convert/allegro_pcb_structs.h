@@ -1503,34 +1503,43 @@ struct BLK_0x1C_PADSTACK
      * The fixed slots come before the per-layer copper entries.
      * V<172 has 10 fixed slots, V>=172 has 21.
      *
-     * All fixed slots are technical layers (solder mask, paste mask, film mask,
-     * assembly variant, etc). The exact slot-to-layer mapping is version-dependent
-     * and not fully contiguous.
+     * Fixed slots can be:
+     *  * The bounding box of the padstack (union of all components)
+     *  * Solder mask layers (top and bottom)
+     *  * Paste mask layers (top and bottom)
+     *  * Film mask layers (top)
+     *  * Antipads for the whole padstack
+     *  * Thermal relief for the whole padstack
+     *  * A single component representing the padstack itself (simple pads?)
      *
-     * V<172 (10 fixed before 16.5, 11 after), the same layout in every 16.x file seen:
-     *   Slot 0  = ??? (present on every pad, NOSM_* pads included)
-     *   Slot 1  = ~TSM (top solder mask)
-     *   Slot 5  = ~BSM (bottom solder mask)
-     *   Slot 6  = ~TPM (top paste mask)
-     *   Slot 8  = ~TFM (top film mask)
-     *
-     * V>=172 (21 fixed):
-     *   Slot 14 = ~TSM (top solder mask)
-     *   Slot 15 = ~BSM (bottom solder mask)
+     * After the fixed slots, the remaining components correspond to per-layer
+     * sets of copper, antipad, thermal relief.
      */
     enum SLOTS
     {
+        /// Bounding box of the padstack (union of all components)
+        /// usually(?) a rectangle or circle
+        BOUNDING_BOX = 0,
+
         // V<172 verified slots
         SOLDERMASK_TOP_V16X = 1,
+        PADSTACK_ANTIPAD_V16X = 2,
+        PADSTACK_THERMAL_RELIEF_V16X = 3,
+        PADSTACK_PAD_V16X = 4,
         SOLDERMASK_BOT_V16X = 5,
-        PASTEMASK_TOP_V16X  = 6,
-        FILMMASK_TOP_V16X   = 8,
+        PASTEMASK_TOP_V16X = 6,
+        PASTEMASK_BOT_V16X = 7,
+        FILMMASK_TOP_V16X = 8,
 
         // V>=172 verified slots
+        PADSTACK_ANTIPAD_V17X = 1,
+        PADSTACK_THERMAL_RELIEF_V17X = 2,
+        PADSTACK_PAD_V17X = 3,
+        PADSTACK_ROUTE_KEEPOUT_V17X = 4,
         SOLDERMASK_TOP_V17X = 14,
         SOLDERMASK_BOT_V17X = 15,
         PASTEMASK_TOP_V17X  = 16,
-        PASTEMASK_BOT_V17X  = 17
+        PASTEMASK_BOT_V17X = 17,
     };
 
     /**
