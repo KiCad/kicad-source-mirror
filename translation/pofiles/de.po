@@ -37,13 +37,15 @@
 # Karl SCHUH <karls0@users.noreply.hosted.weblate.org>, 2026.
 # "Pferd O." <pferdob@users.noreply.hosted.weblate.org>, 2026.
 # Ettore Atalan <atalanttore@users.noreply.hosted.weblate.org>, 2026.
+# Alexander Leuser <aleuser@users.noreply.hosted.weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: KiCad i18n Deutsch\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
 "PO-Revision-Date: 2026-12-12 16:51+0000\n"
-"Last-Translator: \"Pferd O.\" <pferdob@users.noreply.hosted.weblate.org>\n"
+"Last-Translator: Alexander Leuser <aleuser@users.noreply.hosted.weblate.org>"
+"\n"
 "Language-Team: German <https://hosted.weblate.org/projects/kicad/master-"
 "source/de/>\n"
 "Language: de\n"
@@ -2245,8 +2247,8 @@ msgid ""
 "the Microsoft Access Database Engine (64-bit) is not installed; download it "
 "from https://www.microsoft.com/en-us/download/details.aspx?id=54920"
 msgstr ""
-"Die Microsoft Access Database Engine (64-bit) ist nicht installiert; "
-"downloaden Sie sie von https://www.microsoft.com/en-us/download/"
+"Die Microsoft Access Database Engine (64-bit) ist nicht installiert; lade "
+"sie herunter von https://www.microsoft.com/en-us/download/"
 "details.aspx?id=54920"
 
 #: common/database/ace_backend.cpp:1677 common/database/sqlite_backend.cpp:991
