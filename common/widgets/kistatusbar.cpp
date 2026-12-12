@@ -322,6 +322,10 @@ KISTATUSBAR::KISTATUSBAR( int aNumberFields, wxWindow* parent, wxWindowID id, ST
 
     m_fieldWidths.assign( aNumberFields + extraFields, -1 );
 
+    // Make the first pane wider.
+    if( aNumberFields )
+        m_fieldWidths[0] = -2;
+
 #ifdef __WXOSX__
     // offset from the right edge
     int padding = KIUI::GetTextSize( wxT( "M" ), this ).x;
