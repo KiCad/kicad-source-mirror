@@ -3611,28 +3611,21 @@ bool SCH_SYMBOL::ResolveTextVar( const SCH_SHEET_PATH* aPath, wxString* token, c
     // The great property resolver: ${PROPERTY.My_Property}
     else if( token->StartsWith( wxS( "PROPERTY." ) ) )
     {
-        // Get the second half, convert _ to ' '
         wxString propertyName = token->AfterFirst( '.' );
-        propertyName.Replace( wxS( "_" ), wxS( " " ) );
 
-        // Check if the property manager knows this property
-        PROPERTY_MANAGER& propMgr = PROPERTY_MANAGER::Instance();
-        PROPERTY_BASE*    property = propMgr.GetProperty( TYPE_HASH( *this ), propertyName );
+        std::vector<PROPERTY_BASE*> dynamicProperties = GetDynamicProperties( aPath );
+        PROPERTY_BASE* property = FindPropertyForTextVar( TYPE_HASH( *this ), dynamicProperties, propertyName );
 
-        if( !property )
+        if( !property && propertyName.Contains( wxS( "_" ) ) )
         {
-            for( PROPERTY_BASE* candidate : GetDynamicProperties( aPath ) )
-            {
-                if( propertyName.CmpNoCase( candidate->Name() ) == 0 )
-                {
-                    property = candidate;
-                    break;
-                }
-            }
+            propertyName.Replace( wxS( "_" ), wxS( " " ) );
+            property = FindPropertyForTextVar( TYPE_HASH( *this ), dynamicProperties, propertyName );
         }
 
         if( !property || property->IsHiddenFromPropertiesManager() )
             return false;
+
+        PROPERTY_MANAGER& propMgr = PROPERTY_MANAGER::Instance();
 
         if( !propMgr.IsAvailableFor( TYPE_HASH( *this ), property, const_cast<SCH_SYMBOL*>( this ) ) )
             return false;

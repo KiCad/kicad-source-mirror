@@ -355,6 +355,64 @@ BOOST_AUTO_TEST_CASE( SheetUserFieldResolvesAsPropertyTextVariable )
 }
 
 
+BOOST_AUTO_TEST_CASE( SymbolPropertyTextVarPrefersLiteralUnderscoreName )
+{
+    SCH_SYMBOL* symbol = makeSymbol( std::nullopt );
+
+    SCH_SHEET_PATH path;
+    BOOST_REQUIRE( findSheetPath( m_sheet, *m_schematic, path ) );
+
+    symbol->SetCustomProperty( wxS( "My_Property" ), wxS( "literal" ) );
+    symbol->SetCustomProperty( wxS( "My Property" ), wxS( "spaced" ) );
+
+    wxString token = wxS( "PROPERTY.My_Property" );
+    BOOST_REQUIRE( symbol->ResolveTextVar( &path, &token, 0 ) );
+    BOOST_CHECK_EQUAL( token, wxS( "literal" ) );
+
+    symbol->ClearCustomProperties();
+    symbol->SetCustomProperty( wxS( "My_Property" ), wxS( "literal-only" ) );
+
+    token = wxS( "PROPERTY.My_Property" );
+    BOOST_REQUIRE( symbol->ResolveTextVar( &path, &token, 0 ) );
+    BOOST_CHECK_EQUAL( token, wxS( "literal-only" ) );
+
+    symbol->ClearCustomProperties();
+    symbol->SetCustomProperty( wxS( "My Property" ), wxS( "spaced-only" ) );
+
+    token = wxS( "PROPERTY.My_Property" );
+    BOOST_REQUIRE( symbol->ResolveTextVar( &path, &token, 0 ) );
+    BOOST_CHECK_EQUAL( token, wxS( "spaced-only" ) );
+}
+
+
+BOOST_AUTO_TEST_CASE( SheetPropertyTextVarPrefersLiteralUnderscoreName )
+{
+    SCH_SHEET_PATH path;
+    BOOST_REQUIRE( findSheetPath( m_sheet, *m_schematic, path ) );
+
+    m_sheet->SetCustomProperty( wxS( "My_Property" ), wxS( "literal" ) );
+    m_sheet->SetCustomProperty( wxS( "My Property" ), wxS( "spaced" ) );
+
+    wxString token = wxS( "PROPERTY.My_Property" );
+    BOOST_REQUIRE( m_sheet->ResolveTextVar( &path, &token, 0 ) );
+    BOOST_CHECK_EQUAL( token, wxS( "literal" ) );
+
+    m_sheet->ClearCustomProperties();
+    m_sheet->SetCustomProperty( wxS( "My_Property" ), wxS( "literal-only" ) );
+
+    token = wxS( "PROPERTY.My_Property" );
+    BOOST_REQUIRE( m_sheet->ResolveTextVar( &path, &token, 0 ) );
+    BOOST_CHECK_EQUAL( token, wxS( "literal-only" ) );
+
+    m_sheet->ClearCustomProperties();
+    m_sheet->SetCustomProperty( wxS( "My Property" ), wxS( "spaced-only" ) );
+
+    token = wxS( "PROPERTY.My_Property" );
+    BOOST_REQUIRE( m_sheet->ResolveTextVar( &path, &token, 0 ) );
+    BOOST_CHECK_EQUAL( token, wxS( "spaced-only" ) );
+}
+
+
 BOOST_AUTO_TEST_CASE( SymbolAutocompleteIncludesCustomProperties )
 {
     SCH_SYMBOL symbol;

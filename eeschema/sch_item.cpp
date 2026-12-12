@@ -568,6 +568,26 @@ void SCH_ITEM::AppendCustomPropertyTextVars( wxArrayString* aVars ) const
 }
 
 
+PROPERTY_BASE* SCH_ITEM::FindPropertyForTextVar( size_t aType,
+                                                 const std::vector<PROPERTY_BASE*>& aDynamicProperties,
+                                                 const wxString& aName )
+{
+    PROPERTY_MANAGER& propMgr = PROPERTY_MANAGER::Instance();
+    PROPERTY_BASE*    property = propMgr.GetProperty( aType, aName );
+
+    if( property )
+        return property;
+
+    for( PROPERTY_BASE* candidate : aDynamicProperties )
+    {
+        if( aName.CmpNoCase( candidate->Name() ) == 0 )
+            return candidate;
+    }
+
+    return nullptr;
+}
+
+
 const BOX2I SCH_ITEM::ViewBBox() const
 {
     SCH_CONNECTIVITY::RENDER_SCOPE renderScope;

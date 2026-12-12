@@ -26,6 +26,7 @@
 #include <unordered_set>
 #include <map>
 #include <set>
+#include <vector>
 #include <wx/arrstr.h>
 
 #include <eda_item.h>
@@ -307,6 +308,16 @@ public:
      * Property names are referenced as ${PROPERTY.<name>}; spaces are encoded as underscores.
      */
     void AppendCustomPropertyTextVars( wxArrayString* aVars ) const;
+
+    /**
+     * Find a property for ${PROPERTY.<name>} resolution.
+     *
+     * Registered properties are checked first, then the supplied dynamic properties.
+     * The name is matched case-insensitively.
+     */
+    static PROPERTY_BASE* FindPropertyForTextVar( size_t aType,
+                                                  const std::vector<PROPERTY_BASE*>& aDynamicProperties,
+                                                  const wxString& aName );
 
     /**
      * Check if object is movable from the anchor point.
