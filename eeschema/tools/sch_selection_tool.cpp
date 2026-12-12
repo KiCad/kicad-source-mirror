@@ -1699,6 +1699,10 @@ OPT_TOOL_EVENT SCH_SELECTION_TOOL::autostartEvent( TOOL_EVENT* aEvent, EE_GRID_H
         {
             SCH_LINE* line = static_cast<SCH_LINE*>( aItem );
 
+            // Snapping alone sends every click on a one-grid line to an end
+            if( ( aEvent->Position() - pos ).EuclideanNorm() > line->GetLength() / 4 )
+                return OPT_TOOL_EVENT();
+
             if( line->IsBus() )
                 newEvt = SCH_ACTIONS::drawBus.MakeEvent();
             else if( line->IsGraphicLine() )
