@@ -1839,11 +1839,11 @@ void RENDER_3D_OPENGL::generateSimplePlatedHoleShells( int aPlatingThickness, fl
         }
     }
 
-    tht_outer_holes_poly.BooleanSubtract( tht_inner_holes_poly );
-    tht_outer_holes_poly.BooleanSubtract( m_antiBoardPolys );
-
     tht_outer_holes_poly.BooleanAdd( capped_outer_vias_poly );
     tht_inner_holes_poly.BooleanAdd( capped_inner_vias_poly );
+
+    tht_outer_holes_poly.BooleanSubtract( tht_inner_holes_poly );
+    tht_outer_holes_poly.BooleanSubtract( m_antiBoardPolys );
 
     CONTAINER_2D holesContainer;
 
