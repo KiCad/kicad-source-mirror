@@ -1483,6 +1483,49 @@ BOOST_AUTO_TEST_CASE( ExactMembershipAvoidsTextGeometryAndTracksTreeLifetime )
     BOOST_CHECK( tree.contains( &item, true ) );
 }
 
+
+BOOST_AUTO_TEST_CASE( FieldCustomPropertyWinsOverSymbolProperty )
+{
+    LoadSchematic( SchematicQAPath( wxS( "component_classes" ) ) );
+
+    SCH_SHEET_PATH path = m_schematic->Hierarchy().front();
+    SCH_SYMBOL*    symbol = nullptr;
+
+    for( SCH_ITEM* item : m_schematic->RootScreen()->Items().OfType( SCH_SYMBOL_T ) )
+    {
+        SCH_SYMBOL* candidate = static_cast<SCH_SYMBOL*>( item );
+        wxString    ref = candidate->GetRef( &path, false );
+
+        if( !ref.IsEmpty() && !ref.StartsWith( wxS( "#" ) ) )
+        {
+            symbol = candidate;
+            break;
+        }
+    }
+
+    BOOST_REQUIRE( symbol );
+
+    const wxString ref = symbol->GetRef( &path, false );
+    BOOST_REQUIRE( !ref.IsEmpty() );
+
+    symbol->SetCustomProperty( wxS( "Vendor" ), wxS( "parent" ) );
+
+    SCH_FIELD* field = symbol->AddField( SCH_FIELD( symbol, FIELD_T::USER, wxS( "Note" ) ) );
+    field->SetCustomProperty( wxS( "Vendor" ), wxS( "field" ) );
+    field->SetText( wxS( "${PROPERTY.Vendor}" ) );
+
+    BOOST_CHECK_EQUAL( field->GetShownText( &path, INTERNAL ), wxS( "field" ) );
+
+    // If you really want the parent's value, you can disambiguate with its reference
+    field->SetText( wxS( "${" ) + ref + wxS( ":PROPERTY.Vendor}" ) );
+    BOOST_CHECK_EQUAL( field->GetShownText( &path, INTERNAL ), wxS( "parent" ) );
+
+    SCH_FIELD* other = symbol->AddField( SCH_FIELD( symbol, FIELD_T::USER, wxS( "Other" ) ) );
+    other->SetText( wxS( "${PROPERTY.Vendor}" ) );
+    BOOST_CHECK_EQUAL( other->GetShownText( &path, INTERNAL ), wxS( "parent" ) );
+}
+
+
 BOOST_AUTO_TEST_CASE( SymbolPropertyReferencesUseTheExplicitPath )
 {
     LOCALE_IO                  locale;

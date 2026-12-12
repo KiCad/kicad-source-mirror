@@ -526,13 +526,44 @@ wxString SCH_ITEM::ResolveText( const wxString& aText, const SCH_SHEET_PATH* aPa
                 return label->ResolveTextVar( aPath, token, depth + 1 );
             };
 
+    std::function<bool( wxString* )> fieldPropertyResolver =
+            [&]( wxString* token ) -> bool
+            {
+                if( Type() != SCH_FIELD_T || !token->StartsWith( wxS( "PROPERTY." ) ) )
+                    return false;
+
+                wxString propertyName = token->AfterFirst( '.' );
+                wxString value;
+
+                if( GetCustomProperty( propertyName, value ) )
+                {
+                    *token = value;
+                    return true;
+                }
+
+                if( propertyName.Contains( wxS( "_" ) ) )
+                {
+                    propertyName.Replace( wxS( "_" ), wxS( " " ) );
+
+                    if( GetCustomProperty( propertyName, value ) )
+                    {
+                        *token = value;
+                        return true;
+                    }
+                }
+
+                return false;
+            };
+
     // Create a unified resolver that delegates to the appropriate resolver based on parent type
     std::function<bool( wxString* )> fieldResolver =
             [&]( wxString* token ) -> bool
             {
                 bool resolved = false;
 
-                if( m_parent && m_parent->Type() == LIB_SYMBOL_T )
+                if( fieldPropertyResolver( token ) )
+                    resolved = true;
+                else if( m_parent && m_parent->Type() == LIB_SYMBOL_T )
                     resolved = libSymbolResolver( token );
                 else if( m_parent && m_parent->Type() == SCH_SYMBOL_T )
                     resolved = symbolResolver( token );
