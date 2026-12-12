@@ -1344,8 +1344,7 @@ HANDLER_RESULT<Empty> API_HANDLER_BOARD::handleInteractiveMoveItems(
     {
         ApiResponseStatus e;
         e.set_status( ApiStatusCode::AS_BAD_REQUEST );
-        e.set_error_message( fmt::format( "None of the given items exist on the board",
-                                          aCtx.Request.board().board_filename() ) );
+        e.set_error_message( "None of the given items exist on the board" );
         return tl::unexpected( e );
     }
 
@@ -1362,8 +1361,7 @@ HANDLER_RESULT<Empty> API_HANDLER_BOARD::handleInteractiveMoveItems(
 }
 
 
-HANDLER_RESULT<FlipItemsResponse> API_HANDLER_BOARD::handleFlipItems(
-        const HANDLER_CONTEXT<FlipItems>& aCtx )
+HANDLER_RESULT<FlipItemsResponse> API_HANDLER_BOARD::handleFlipItems( const HANDLER_CONTEXT<FlipItems>& aCtx )
 {
     auto containerResult = validateItemHeaderDocument( aCtx.Request.header() );
 
@@ -1382,31 +1380,54 @@ HANDLER_RESULT<FlipItemsResponse> API_HANDLER_BOARD::handleFlipItems(
     if( std::optional<ApiResponseStatus> busy = checkForBusy() )
         return tl::unexpected( *busy );
 
-    FLIP_DIRECTION flipDirection = FromProtoEnum<FLIP_DIRECTION, BoardFlipDirection>(
-            aCtx.Request.direction() );
+    FLIP_DIRECTION flipDirection = FromProtoEnum<FLIP_DIRECTION, BoardFlipDirection>( aCtx.Request.direction() );
 
     FlipItemsResponse response;
     response.mutable_header()->CopyFrom( aCtx.Request.header() );
 
     BOARD_COMMIT* commit = static_cast<BOARD_COMMIT*>( getCurrentCommit( aCtx.ClientName ) );
 
-    bool anyModified = false;
+    std::vector<KIID> itemIds;
+    bool              anyModified = false;
 
     for( const types::KIID& id : aCtx.Request.items() )
+        itemIds.push_back( KIID( id.value() ) );
+
+    for( const KIID id : itemIds )
     {
         ItemFlipResult* result = response.add_flipped_items();
 
-        std::optional<BOARD_ITEM*> optItem = getItemById( KIID( id.value() ) );
+        std::optional<BOARD_ITEM*> optItem = getItemById( id );
 
         if( !optItem )
         {
             result->mutable_status()->set_code( ItemStatusCode::ISC_NONEXISTENT );
-            result->mutable_status()->set_error_message(
-                    fmt::format( "an item with UUID {} does not exist", id.value() ) );
+            result->mutable_status()->set_error_message( fmt::format( "an item with UUID {} does not exist",
+                                                                      id.AsStdString() ) );
             continue;
         }
 
         BOARD_ITEM* boardItem = *optItem;
+        PCB_GROUP*  parentGroup = static_cast<PCB_GROUP*>( boardItem->GetParentGroup() );
+        bool        skipGroupChild = false;
+
+        while( parentGroup )
+        {
+            if( alg::contains( itemIds, parentGroup->m_Uuid ) )
+            {
+                skipGroupChild = true;
+                break;
+            }
+
+            parentGroup = static_cast<PCB_GROUP*>( parentGroup->GetParentGroup() );
+        }
+
+        if( skipGroupChild )
+        {
+            result->mutable_status()->set_code( ItemStatusCode::ISC_INVALID_DATA );
+            result->mutable_status()->set_error_message( "Cannot flip both an item and its parent group" );
+            continue;
+        }
 
         static const std::set<KICAD_T> flippableTypes = {
             PCB_FOOTPRINT_T,
@@ -1443,9 +1464,8 @@ HANDLER_RESULT<FlipItemsResponse> API_HANDLER_BOARD::handleFlipItems(
         if( !flippableTypes.contains( itemType ) )
         {
             result->mutable_status()->set_code( ItemStatusCode::ISC_INVALID_TYPE );
-            result->mutable_status()->set_error_message(
-                    fmt::format( "items of type {} cannot be flipped",
-                                 magic_enum::enum_name( itemType ) ) );
+            result->mutable_status()->set_error_message( fmt::format( "items of type {} cannot be flipped",
+                                                                      magic_enum::enum_name( itemType ) ) );
             continue;
         }
 
