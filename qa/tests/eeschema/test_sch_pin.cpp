@@ -245,6 +245,37 @@ BOOST_AUTO_TEST_CASE( AlternatePinTypeReturnsCorrectType )
 }
 
 
+// Pins sharing a number keep their own alternates through a symbol copy
+// fails on revert, since the copy gave every pin of that number the same alternate
+BOOST_AUTO_TEST_CASE( SharedNumberAlternatesSurviveCopy )
+{
+    SCH_PIN::ALT alt;
+    alt.m_Name = wxS( "ALT" );
+    alt.m_Shape = GRAPHIC_PINSHAPE::LINE;
+    alt.m_Type = ELECTRICAL_PINTYPE::PT_POWER_IN;
+
+    SCH_PIN* stacked = new SCH_PIN( m_parent_part );
+    stacked->SetNumber( m_lib_pin->GetNumber() );
+    stacked->SetPosition( VECTOR2I( 3, 4 ) );
+    m_parent_part->AddDrawItem( stacked );
+
+    m_lib_pin->GetAlternates()[alt.m_Name] = alt;
+    stacked->GetAlternates()[alt.m_Name] = alt;
+
+    m_parent_symbol->SetLibSymbol( m_parent_part->Flatten().release() );
+
+    std::vector<SCH_PIN*> pins = m_parent_symbol->GetGraphicalPins( ALL_UNITS, ALL_BODY_STYLES );
+    BOOST_REQUIRE_EQUAL( pins.size(), 2 );
+
+    pins[1]->SetAlt( alt.m_Name );
+
+    std::unique_ptr<SCH_SYMBOL> copy( static_cast<SCH_SYMBOL*>( m_parent_symbol->Clone() ) );
+
+    for( SCH_PIN* pin : copy->GetGraphicalPins( ALL_UNITS, ALL_BODY_STYLES ) )
+        BOOST_CHECK_EQUAL( pin->GetAlt(), pin->m_Uuid == pins[1]->m_Uuid ? alt.m_Name : wxString() );
+}
+
+
 /**
  * Test for issue #22286 - simulate schematic loading scenario
  * When a schematic is loaded, the pin's alternate is set BEFORE SetLibSymbol is called.

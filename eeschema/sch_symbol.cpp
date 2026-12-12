@@ -1209,6 +1209,8 @@ void SCH_SYMBOL::updatePins()
 {
     std::map<wxString, wxString>           altPinMap;
     std::map<wxString, SCH_PIN::ALT>       altPinDefs;
+    std::map<SCH_PIN*, wxString>           ownAlt;
+    std::map<SCH_PIN*, SCH_PIN::ALT>       ownAltDef;
     std::map<wxString, std::vector<SCH_PIN*>> pinUuidMap;
     std::set<SCH_PIN*>                     unassignedSchPins;
     std::vector<SCH_PIN*>                  unassignedLibPins;
@@ -1223,10 +1225,14 @@ void SCH_SYMBOL::updatePins()
         if( !pin->GetAlt().IsEmpty() )
         {
             altPinMap[pin->GetNumber()] = pin->GetAlt();
+            ownAlt[pin.get()] = pin->GetAlt();
             auto altDefIt = pin->GetAlternates().find( pin->GetAlt() );
 
             if( altDefIt != pin->GetAlternates().end() )
+            {
                 altPinDefs[pin->GetNumber()] = altDefIt->second;
+                ownAltDef[pin.get()] = altDefIt->second;
+            }
         }
 
         pin->SetLibPin( nullptr );
@@ -1236,6 +1242,27 @@ void SCH_SYMBOL::updatePins()
 
     if( !m_part )
         return;
+
+    // A renamed alternate is found again by its shape and type
+    auto applyAlt =
+            [&]( SCH_PIN* aPin, const wxString& aAlt, const SCH_PIN::ALT* aDef )
+            {
+                wxString altName = aAlt;
+
+                if( aDef && aPin->GetAlternates().find( altName ) == aPin->GetAlternates().end() )
+                {
+                    for( const auto& [name, alt] : aPin->GetAlternates() )
+                    {
+                        if( alt.m_Shape == aDef->m_Shape && alt.m_Type == aDef->m_Type )
+                        {
+                            altName = name;
+                            break;
+                        }
+                    }
+                }
+
+                aPin->SetAlt( altName );
+            };
 
     // NB: Don't filter by unit: this data-structure is used for all instances,
     // some of which might have different units.
@@ -1263,30 +1290,11 @@ void SCH_SYMBOL::updatePins()
 
         unassignedSchPins.erase( pin );
 
-        auto iii = altPinMap.find( libPin->GetNumber() );
-
-        if( iii != altPinMap.end() )
+        // Pins sharing a number each keep their own alternate
+        if( auto own = ownAlt.find( pin ); own != ownAlt.end() )
         {
-            wxString altName = iii->second;
-
-            if( pin->GetAlternates().find( altName ) == pin->GetAlternates().end() )
-            {
-                auto defIt = altPinDefs.find( libPin->GetNumber() );
-
-                if( defIt != altPinDefs.end() )
-                {
-                    for( const auto& [name, alt] : pin->GetAlternates() )
-                    {
-                        if( alt.m_Shape == defIt->second.m_Shape && alt.m_Type == defIt->second.m_Type )
-                        {
-                            altName = name;
-                            break;
-                        }
-                    }
-                }
-            }
-
-            pin->SetAlt( altName );
+            auto def = ownAltDef.find( pin );
+            applyAlt( pin, own->second, def != ownAltDef.end() ? &def->second : nullptr );
         }
 
         m_pinMap[libPin] = pin;
@@ -1325,30 +1333,10 @@ void SCH_SYMBOL::updatePins()
         pin->SetBodyStyle( libPin->GetBodyStyle() );
         pin->SetNumber( libPin->GetNumber() );
 
-        auto iii = altPinMap.find( libPin->GetNumber() );
-
-        if( iii != altPinMap.end() )
+        if( auto iii = altPinMap.find( libPin->GetNumber() ); iii != altPinMap.end() )
         {
-            wxString altName = iii->second;
-
-            if( pin->GetAlternates().find( altName ) == pin->GetAlternates().end() )
-            {
-                auto defIt = altPinDefs.find( libPin->GetNumber() );
-
-                if( defIt != altPinDefs.end() )
-                {
-                    for( const auto& [name, alt] : pin->GetAlternates() )
-                    {
-                        if( alt.m_Shape == defIt->second.m_Shape && alt.m_Type == defIt->second.m_Type )
-                        {
-                            altName = name;
-                            break;
-                        }
-                    }
-                }
-            }
-
-            pin->SetAlt( altName );
+            auto def = altPinDefs.find( libPin->GetNumber() );
+            applyAlt( pin, iii->second, def != altPinDefs.end() ? &def->second : nullptr );
         }
     }
 
