@@ -80,61 +80,53 @@ bool DIALOG_MICROVIA_STACK::TransferDataFromWindow()
     PCB_LAYER_ID startLayer = ToLAYER_ID( m_startLayer->GetLayerSelection() );
     PCB_LAYER_ID endLayer = ToLAYER_ID( m_endLayer->GetLayerSelection() );
     bool         staggered = m_typeChoice->GetSelection() == 1;
+    int          maxPitch = pcbIUScale.mmToIU( MAX_MICROVIA_STACK_PITCH_MM );
 
-    if( startLayer == endLayer )
+    std::optional<PCB_VIA::VIA_PARAMETER_ERROR> error;
+
+    if( m_useNetclass->GetValue() )
     {
-        DisplayErrorMessage( this, _( "The start and end layers must be different." ) );
+        error  = PCB_VIA::ValidateViaParameters( std::nullopt, std::nullopt, startLayer, endLayer );
+    }
+    else
+    {
+        error = PCB_VIA::ValidateViaParameters( m_viaSize.GetIntValue(), m_viaDrill.GetIntValue(),
+                                                startLayer, endLayer );
+    }
+
+    if( error )
+    {
+        DisplayErrorMessage( this, error->m_Message );
         return false;
     }
 
-    if( !PCB_VIA_STACK::IsSpanValid( m_stack->GetBoard(), startLayer, endLayer ) )
+    if( staggered )
     {
-        DisplayErrorMessage( this, _( "Select a start and an end layer present on this board." ) );
-        return false;
-    }
-
-    if( staggered && m_pitch.GetIntValue() <= 0 )
-    {
-        DisplayErrorMessage( this, _( "Staggered stacks need a pitch greater than zero." ) );
-        return false;
-    }
-
-    if( m_pitch.GetIntValue() > pcbIUScale.mmToIU( MAX_MICROVIA_STACK_PITCH_MM ) )
-    {
-        wxString limit = EDA_UNIT_UTILS::UI::MessageTextFromValue(
-                pcbIUScale, GetUserUnits(), pcbIUScale.mmToIU( MAX_MICROVIA_STACK_PITCH_MM ) );
-
-        DisplayErrorMessage( this, wxString::Format( _( "The pitch must be %s or less." ), limit ) );
-        return false;
+        if( m_pitch.GetIntValue() <= 0 )
+        {
+            DisplayErrorMessage( this, _( "Staggered stacks need a pitch greater than zero." ) );
+            return false;
+        }
+        else if( m_pitch.GetIntValue() > maxPitch )
+        {
+            wxString limit = EDA_UNIT_UTILS::UI::MessageTextFromValue( pcbIUScale, GetUserUnits(), maxPitch );
+            DisplayErrorMessage( this, wxString::Format( _( "The pitch must be %s or less." ), limit ) );
+            return false;
+        }
     }
 
     m_stack->SetStartLayer( startLayer );
     m_stack->SetEndLayer( endLayer );
-    m_stack->SetStyle( staggered ? VIA_STACK_STYLE::STAGGERED : VIA_STACK_STYLE::STACKED );
 
     m_stack->SetUseNetclass( m_useNetclass->GetValue() );
+    m_stack->SetViaSize( m_useNetclass->GetValue() ? 0 : m_viaSize.GetIntValue() );
+    m_stack->SetViaDrill( m_useNetclass->GetValue() ? 0 : m_viaDrill.GetIntValue() );
+
+    m_stack->SetStyle( staggered ? VIA_STACK_STYLE::STAGGERED : VIA_STACK_STYLE::STACKED );
 
     // Stacked stacks land on filled copper, so fill is forced on.
     m_stack->SetFilled( staggered ? m_filled->GetValue() : true );
     m_stack->SetCapped( m_capped->GetValue() );
-
-    if( m_useNetclass->GetValue() )
-    {
-        m_stack->SetViaSize( 0 );
-        m_stack->SetViaDrill( 0 );
-    }
-    else
-    {
-        if( std::optional<PCB_VIA::VIA_PARAMETER_ERROR> error = PCB_VIA::ValidateViaParameters(
-                    m_viaSize.GetIntValue(), m_viaDrill.GetIntValue(), startLayer, endLayer ) )
-        {
-            DisplayErrorMessage( this, error->m_Message );
-            return false;
-        }
-
-        m_stack->SetViaSize( m_viaSize.GetIntValue() );
-        m_stack->SetViaDrill( m_viaDrill.GetIntValue() );
-    }
 
     m_stack->SetPitch( m_pitch.GetIntValue() );
     return true;
@@ -147,7 +139,7 @@ void DIALOG_MICROVIA_STACK::updateEnableState()
     bool useNetclass = m_useNetclass->GetValue();
 
     // Pitch only applies to staggered stacks.
-    m_pitch.Enable( staggered );
+    m_pitch.Show( staggered );
 
     // Size and drill come from the netclass when requested.
     m_viaSize.Enable( !useNetclass );

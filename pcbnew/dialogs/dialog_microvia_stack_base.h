@@ -19,10 +19,11 @@ class PCB_LAYER_BOX_SELECTOR;
 #include <wx/font.h>
 #include <wx/colour.h>
 #include <wx/settings.h>
-#include <wx/bmpcbox.h>
-#include <wx/choice.h>
 #include <wx/textctrl.h>
 #include <wx/checkbox.h>
+#include <wx/bmpcbox.h>
+#include <wx/gbsizer.h>
+#include <wx/choice.h>
 #include <wx/sizer.h>
 #include <wx/button.h>
 #include <wx/dialog.h>
@@ -37,12 +38,6 @@ class DIALOG_MICROVIA_STACK_BASE : public DIALOG_SHIM
 	private:
 
 	protected:
-		wxStaticText* m_startLayerLabel;
-		PCB_LAYER_BOX_SELECTOR* m_startLayer;
-		wxStaticText* m_endLayerLabel;
-		PCB_LAYER_BOX_SELECTOR* m_endLayer;
-		wxStaticText* m_typeLabel;
-		wxChoice* m_typeChoice;
 		wxStaticText* m_viaSizeLabel;
 		wxTextCtrl* m_viaSizeCtrl;
 		wxStaticText* m_viaSizeUnit;
@@ -50,11 +45,17 @@ class DIALOG_MICROVIA_STACK_BASE : public DIALOG_SHIM
 		wxTextCtrl* m_viaDrillCtrl;
 		wxStaticText* m_viaDrillUnit;
 		wxCheckBox* m_useNetclass;
-		wxCheckBox* m_filled;
-		wxCheckBox* m_capped;
+		wxStaticText* m_startLayerLabel;
+		PCB_LAYER_BOX_SELECTOR* m_startLayer;
+		wxStaticText* m_endLayerLabel;
+		PCB_LAYER_BOX_SELECTOR* m_endLayer;
+		wxStaticText* m_typeLabel;
+		wxChoice* m_typeChoice;
 		wxStaticText* m_pitchLabel;
 		wxTextCtrl* m_pitchCtrl;
 		wxStaticText* m_pitchUnit;
+		wxCheckBox* m_filled;
+		wxCheckBox* m_capped;
 		wxStdDialogButtonSizer* m_stdButtons;
 		wxButton* m_stdButtonsOK;
 		wxButton* m_stdButtonsCancel;
