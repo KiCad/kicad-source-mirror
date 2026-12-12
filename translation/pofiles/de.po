@@ -43,9 +43,8 @@ msgstr ""
 "Project-Id-Version: KiCad i18n Deutsch\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-12-12 16:51+0000\n"
-"Last-Translator: Alexander Leuser <aleuser@users.noreply.hosted.weblate.org>"
-"\n"
+"PO-Revision-Date: 2026-12-12 19:56+0000\n"
+"Last-Translator: \"Pferd O.\" <pferdob@users.noreply.hosted.weblate.org>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/kicad/master-"
 "source/de/>\n"
 "Language: de\n"
@@ -1839,7 +1838,7 @@ msgstr "3D-Vorschau-Einstellungen"
 
 #: 3d-viewer/dialogs/panel_preview_3d_model.cpp:1170
 msgid "Board thickness:"
-msgstr "Platinen-Dicke:"
+msgstr "Platinendicke:"
 
 #: 3d-viewer/dialogs/panel_preview_3d_model_base.cpp:24
 #: common/dialogs/dialog_print_generic_base.cpp:67 eeschema/sch_bitmap.cpp:241
@@ -2973,7 +2972,7 @@ msgstr "Vorschau (alt/neu):"
 #: common/dialogs/dialog_color_picker_base.cpp:207
 #: pcbnew/dialogs/dialog_generated_table_properties_base.cpp:120
 msgid "Reset to Default"
-msgstr "Rücksetzen auf Standardeinstellung"
+msgstr "Auf Standardeinstellung zurücksetzen"
 
 #: common/dialogs/dialog_configure_paths.cpp:255
 #: common/dialogs/dialog_configure_paths.cpp:322
@@ -4479,7 +4478,7 @@ msgstr "Querformat"
 
 #: common/dialogs/dialog_page_settings.cpp:766 pagelayout_editor/files.cpp:55
 msgid "Drawing Sheet File"
-msgstr "Zeichnungsblatt-Datei"
+msgstr "Zeichnungsblattdatei"
 
 #: common/dialogs/dialog_page_settings.cpp:805
 #, c-format
@@ -4493,7 +4492,7 @@ msgstr ""
 #: common/dialogs/dialog_page_settings.cpp:818
 #, c-format
 msgid "Remove the previously embedded drawing sheet file '%s'?"
-msgstr "Zuvor eingebettetes Zeichnungsblatt-Datei \"%s\" entfernen?"
+msgstr "Zuvor eingebettete Zeichnungsblattdatei \"%s\" entfernen?"
 
 #: common/dialogs/dialog_page_settings_base.cpp:37
 #: eeschema/dialogs/dialog_tablecell_properties_base.cpp:197
@@ -4559,7 +4558,7 @@ msgstr "In andere Blätter übernehmen"
 #: gerbview/widgets/gerbview_layer_widget.cpp:134 pcbnew/pcb_marker.cpp:320
 #: pcbnew/widgets/appearance_controls.cpp:372
 msgid "Drawing Sheet"
-msgstr "Zeichenblatt"
+msgstr "Zeichnungsblatt"
 
 #: common/dialogs/dialog_page_settings_base.cpp:183
 msgid "Title Block Parameters"
@@ -6669,7 +6668,7 @@ msgstr "Zweig löschen"
 
 #: common/dialogs/git/panel_git_branches.cpp:393
 msgid "&Delete"
-msgstr "&Entfernen"
+msgstr "&Löschen"
 
 #: common/dialogs/git/panel_git_branches.cpp:403
 #, c-format
@@ -7354,7 +7353,7 @@ msgid ""
 "File explorer command.\n"
 "example:"
 msgstr ""
-"Datei-Explorer Kommando.\n"
+"Dateiexplorer-Befehl.\n"
 "Beispiel:"
 
 #: common/dialogs/panel_common_settings.cpp:429
@@ -9981,7 +9980,7 @@ msgstr "Werkzeugleisten"
 #: eeschema/dialogs/dialog_schematic_setup.cpp:86
 #: eeschema/dialogs/panel_template_fieldnames_base.cpp:20
 msgid "Field Name Templates"
-msgstr "Feldnamen-Vorlagen"
+msgstr "Feldnamenvorlagen"
 
 #: common/eda_base_frame.cpp:1648
 msgid "Data Sources"
@@ -10597,7 +10596,7 @@ msgstr "Kreuzschraffierung"
 #: common/eda_shape.cpp:4654 eeschema/sch_shape.cpp:844
 #: eeschema/sch_shape.cpp:878
 msgid "Shape Properties"
-msgstr "Form-Eigenschaften"
+msgstr "Formeigenschaften"
 
 #: common/eda_shape.cpp:4660 eeschema/sch_line.cpp:1418
 #: eeschema/sch_shape.cpp:858 eeschema/sch_table.cpp:697
@@ -10802,7 +10801,7 @@ msgstr "Fett+Kursiv"
 #: eeschema/dialogs/dialog_text_properties_base.cpp:93
 #: eeschema/fields_grid_table.cpp:56
 msgid "Default Font"
-msgstr "Standard-Schriftart"
+msgstr "Standardschriftart"
 
 #: common/eda_text.cpp:1360 common/eda_text.cpp:1369
 #: eeschema/dialogs/dialog_global_edit_text_and_graphics_base.cpp:279
@@ -13116,7 +13115,7 @@ msgstr "PCB: GenCAD exportieren"
 
 #: common/jobs/job_export_pcb_gerber.cpp:59
 msgid "Export single Gerber"
-msgstr "Einzelne Gerberdatei exportieren"
+msgstr "Einzelne Gerber-Datei exportieren"
 
 #: common/jobs/job_export_pcb_gerber.cpp:65
 msgid "Export Single Gerber Job Settings"
@@ -13124,7 +13123,7 @@ msgstr "Gerber-Einzelexport-Auftragseinstellungen"
 
 #: common/jobs/job_export_pcb_gerbers.cpp:37
 msgid "Export Gerbers"
-msgstr "Gerberdateien exportieren"
+msgstr "Gerber-Dateien exportieren"
 
 #: common/jobs/job_export_pcb_gerbers.cpp:43
 msgid "Export Gerbers Job Settings"
@@ -13807,7 +13806,7 @@ msgstr "Referenzbezeichner"
 
 #: common/layer_id.cpp:129
 msgid "Footprint text"
-msgstr "Footprint-Text"
+msgstr "Footprinttext"
 
 #: common/layer_id.cpp:130
 #: pcbnew/dialogs/dialog_global_edit_tracks_and_vias_base.cpp:27
@@ -14154,7 +14153,7 @@ msgstr "Hinzugefügt durch Plugin- und Content-Verwaltung"
 #: common/startwizard/startwizard_provider_libraries.cpp:288
 #: common/startwizard/startwizard_provider_libraries.cpp:313
 msgid "KiCad Default Libraries"
-msgstr "KiCad Standard-Bibliotheken"
+msgstr "KiCad-Standardbibliotheken"
 
 #: common/libraries/library_manager.cpp:1996
 #, c-format
@@ -14184,7 +14183,7 @@ msgstr "Unerwarteter Fehler beim Lesen der Bibliothekstabelle %s "
 #: common/libraries/library_table_parser.cpp:256
 #, c-format
 msgid "Syntax error at line %zu, column %zu"
-msgstr "Syntax-Fehler in Zeile %zu, Spalte %zu"
+msgstr "Syntaxfehler in Zeile %zu, Spalte %zu"
 
 #: common/libraries/library_table_parser.cpp:242
 msgid "An unexpected error occurred while reading library table"
@@ -14608,7 +14607,7 @@ msgstr "Fehler beim Extrahieren!"
 #: pcbnew/exporters/gerber_jobfile_writer.cpp:130 pcbnew/pcb_plotter.cpp:324
 #, c-format
 msgid "Failed to create file '%s'."
-msgstr "Konnte Datei \"%s\" nicht erstellen."
+msgstr "Datei \"%s\" konnte nicht erstellt werden."
 
 #: common/project/project_archiver.cpp:279
 #, c-format
@@ -15117,7 +15116,7 @@ msgstr "Konfiguration"
 
 #: common/table_io.cpp:40
 msgid "Select data file"
-msgstr "Daten-Datei auswählen"
+msgstr "Datendatei auswählen"
 
 #: common/tool/action_menu.cpp:220 common/tool/action_menu.cpp:225
 #, c-format
@@ -16947,7 +16946,7 @@ msgstr "Ausgabemeldungen"
 #: pcbnew/dialogs/dialog_drc_base.cpp:186
 #: pcbnew/dialogs/dialog_footprint_checker_base.cpp:32
 msgid "Show:"
-msgstr "Zeige:"
+msgstr "Zeigen:"
 
 #: common/widgets/wx_html_report_panel_base.cpp:65
 #: pcbnew/dialogs/dialog_cleanup_tracks_and_vias_base.cpp:25
@@ -17316,7 +17315,7 @@ msgstr "\"%s\" ist kein gültiger Footprint."
 
 #: cvpcb/cvpcb_mainframe.cpp:812
 msgid "Pin Count"
-msgstr "Pin-Anzahl"
+msgstr "Pinanzahl"
 
 #: cvpcb/cvpcb_mainframe.cpp:838
 msgid "Search Text"
@@ -17381,7 +17380,7 @@ msgstr "Projektdatei: \"%s\""
 #: kicad/project_tree_pane.cpp:1077
 msgid "No text editor selected in KiCad.  Please choose one."
 msgstr ""
-"Es wurde kein Texteditor für KiCad ausgewählt. Bitte wählen Sie einen aus."
+"Es wurde kein Texteditor in KiCad ausgewählt. Bitte wählen Sie einen aus."
 
 #: cvpcb/dialogs/dialog_config_equfiles.cpp:211
 msgid "Footprint Association File"
@@ -17414,7 +17413,7 @@ msgstr "Ref"
 
 #: cvpcb/dialogs/fp_conflict_assignment_selector.cpp:35
 msgid "Schematic assignment"
-msgstr "Schaltplan-Zuordnung"
+msgstr "Schaltplanzuordnung"
 
 #: cvpcb/dialogs/fp_conflict_assignment_selector.cpp:38
 msgid "Cmp file assignment"
@@ -17513,7 +17512,7 @@ msgid ""
 "assignments:\n"
 "\n"
 msgstr ""
-"Bei der Umwandlung der Footprint-Zuweisungen sind folgende Fehler "
+"Bei der Umwandlung der Footprintzuweisungen sind folgende Fehler "
 "aufgetreten:\n"
 "\n"
 
@@ -17594,7 +17593,7 @@ msgstr "Nächstes nicht zugeordnetes Symbol auswählen"
 
 #: cvpcb/tools/cvpcb_actions.cpp:99
 msgid "Select next symbol with no footprint assignment"
-msgstr "Nächstes Symbol ohne Footprint-Zuordnung auswählen"
+msgstr "Nächstes Symbol ohne Footprintzuordnung auswählen"
 
 #: cvpcb/tools/cvpcb_actions.cpp:107
 msgid "Select Previous Unassigned Symbol"
@@ -17602,7 +17601,7 @@ msgstr "Vorheriges nicht zugeordnetes Symbol auswählen"
 
 #: cvpcb/tools/cvpcb_actions.cpp:108
 msgid "Select previous symbol with no footprint assignment"
-msgstr "Vorheriges Symbol ohne Footprint-Zuordnung auswählen"
+msgstr "Vorheriges Symbol ohne Footprintzuordnung auswählen"
 
 #: cvpcb/tools/cvpcb_actions.cpp:119
 #: eeschema/dialogs/panel_symbol_pin_map.cpp:538
@@ -17624,7 +17623,7 @@ msgstr "Footprint-Zuweisung löschen"
 
 #: cvpcb/tools/cvpcb_actions.cpp:139
 msgid "Delete All Footprint Assignments"
-msgstr "Lösche alle Footprint-Zuordnungen"
+msgstr "Alle Footprintzuordnungen löschen"
 
 #: cvpcb/tools/cvpcb_actions.cpp:146
 msgid "Use symbol footprint filters"
@@ -18415,8 +18414,7 @@ msgstr "Felder entfernen, welche nicht im Bibliothekssymbol enthalten sind"
 #: pcbnew/dialogs/dialog_exchange_footprints_base.cpp:108
 msgid "Removes fields that do not occur in the original library symbols"
 msgstr ""
-"Entfernt Felder, welche nicht in den originalen Bibliotheks-Symbolen "
-"vorkommen"
+"Entfernt Felder, welche nicht in den originalen Bibliothekssymbolen vorkommen"
 
 #: eeschema/dialogs/dialog_change_symbols_base.cpp:131
 msgid "Reset fields if empty in library symbol"
@@ -18473,7 +18471,7 @@ msgstr "Alle Aktualisierungsoptionen deaktivieren"
 
 #: eeschema/dialogs/dialog_change_symbols_base.h:108
 msgid "Update Symbols from Library"
-msgstr "Aktualisiere Symbole aus der Bibliothek"
+msgstr "Symbole aus Bibliothek aktualisieren"
 
 #: eeschema/dialogs/dialog_create_net_chain.cpp:63
 msgid "Filter chains by name or net..."
