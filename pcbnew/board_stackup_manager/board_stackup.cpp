@@ -486,10 +486,7 @@ void BOARD_STACKUP::Serialize( kiapi::board::BoardStackup& stackup ) const
             wxString colorStr = item->GetColor( 0 );
 
             if( IsPrmSpecified( colorStr ) )
-            {
-                KIGFX::COLOR4D color( colorStr );
-                kiapi::common::PackColor( *layer->mutable_color(), color );
-            }
+                layer->set_layer_color( colorStr );
         }
 
         switch( item->GetType() )
