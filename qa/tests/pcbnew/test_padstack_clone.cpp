@@ -50,6 +50,29 @@ BOOST_AUTO_TEST_CASE( InnerLayerKeepsInheritedSize )
 }
 
 
+// Each side keeps its own mask and paste margins
+// fails on revert, since the copy overwrote the back margins with the front ones
+BOOST_AUTO_TEST_CASE( BackMarginsSurviveClone )
+{
+    BOARD     board;
+    FOOTPRINT footprint( &board );
+    PAD       pad( &footprint );
+
+    pad.Padstack().SolderMaskMargin( F_Mask ) = 50000;
+    pad.Padstack().SolderMaskMargin( B_Mask ) = 100000;
+    pad.Padstack().SolderPasteMargin( F_Paste ) = -10000;
+    pad.Padstack().SolderPasteMargin( B_Paste ) = -20000;
+    pad.Padstack().SolderPasteMarginRatio( F_Paste ) = -0.1;
+    pad.Padstack().SolderPasteMarginRatio( B_Paste ) = -0.2;
+
+    std::unique_ptr<PAD> clone( static_cast<PAD*>( pad.Clone() ) );
+
+    BOOST_CHECK( clone->Padstack().SolderMaskMargin( B_Mask ) == 100000 );
+    BOOST_CHECK( clone->Padstack().SolderPasteMargin( B_Paste ) == -20000 );
+    BOOST_CHECK( clone->Padstack().SolderPasteMarginRatio( B_Paste ) == -0.2 );
+}
+
+
 // A layer that starts from the base entry owns its primitives, or flipping one layer would flip the other too
 BOOST_AUTO_TEST_CASE( NewLayerOwnsItsPrimitives )
 {
