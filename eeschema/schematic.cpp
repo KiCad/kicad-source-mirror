@@ -1949,7 +1949,51 @@ bool SCHEMATIC::resolveCrossReference( wxString* token, int aDepth ) const
             return true;    // Stop looking
         }
 
-        // Symbol not found - set unresolved error
+        // Allow referencing sheet names as well.
+        SCH_SHEET*     foundSheet = nullptr;
+        SCH_SHEET_PATH foundSheetPath;
+
+        auto findSheetByName =
+                [&]( bool aCaseSensitive )
+                {
+                    for( const SCH_SHEET_PATH& sheet : Hierarchy() )
+                    {
+                        SCH_SHEET* candidate = sheet.Last();
+
+                        if( !candidate )
+                            continue;
+
+                        if( wxString name = candidate->GetName();
+                            aCaseSensitive ? name == ref : name.CmpNoCase( ref ) == 0 )
+                        {
+                            foundSheet = candidate;
+                            foundSheetPath = sheet;
+                            return true;
+                        }
+                    }
+
+                    return false;
+                };
+
+        if( !findSheetByName( true ) )
+            findSheetByName( false );
+
+        if( foundSheet )
+        {
+            if( foundSheet->ResolveTextVar( &foundSheetPath, &fieldName, aDepth + 1 ) )
+            {
+                *token = std::move( fieldName );
+            }
+            else
+            {
+                *token = wxString::Format( wxT( "<Unresolved: %s:%s>" ), foundSheet->GetName(),
+                                           fieldName );
+            }
+
+            return true;
+        }
+
+        // Symbol and sheet not found - set unresolved error
         *token = wxString::Format( wxT( "<Unresolved: %s>" ), ref );
         return true;
     }

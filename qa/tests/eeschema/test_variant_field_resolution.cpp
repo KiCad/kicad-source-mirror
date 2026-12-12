@@ -27,6 +27,8 @@
 #include <sch_symbol.h>
 #include <sch_sheet.h>
 #include <sch_sheet_path.h>
+#include <sch_screen.h>
+#include <sch_text.h>
 #include <lib_id.h>
 #include <wildcards_and_files_ext.h>
 
@@ -324,6 +326,30 @@ BOOST_FIXTURE_TEST_CASE( VariantOverrideResolvesTextVars, TEST_VARIANT_FIELD_RES
             }
         }
     }
+}
+
+
+BOOST_FIXTURE_TEST_CASE( SheetNameCrossReferenceResolvesCustomProperty, KI_TEST::SCHEMATIC_TEST_FIXTURE )
+{
+    LoadSchematic( wxFileName( KI_TEST::GetEeschemaTestDataDir(), wxS( "issue13212" ),
+                               FILEEXT::KiCadSchematicFileExtension ) );
+
+    SCH_SHEET_PATH rootPath = m_schematic->Hierarchy()[0];
+    SCH_SHEET_PATH childPath = m_schematic->Hierarchy()[1];
+    SCH_SHEET*     child = childPath.Last();
+    BOOST_REQUIRE( child );
+
+    child->SetName( wxS( "ChildSheet" ) );
+    child->SetCustomProperty( wxS( "Vendor" ), wxS( "Acme" ) );
+
+    wxString token = wxS( "ChildSheet:PROPERTY.Vendor" );
+    BOOST_REQUIRE( m_schematic->ResolveCrossReference( &token, 0 ) );
+    BOOST_CHECK_EQUAL( token, wxS( "Acme" ) );
+
+    SCH_TEXT* text = new SCH_TEXT();
+    text->SetText( wxS( "${ChildSheet:PROPERTY.Vendor}" ) );
+    m_schematic->RootScreen()->Append( text );
+    BOOST_CHECK_EQUAL( text->GetShownText( &rootPath, INTERNAL ), wxS( "Acme" ) );
 }
 
 
