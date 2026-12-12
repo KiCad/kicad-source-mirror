@@ -1342,15 +1342,6 @@ bool LIB_BUFFER::RemoveDeletedSymbols( const wxString& aFileName, SCH_IO* aPlugi
 }
 
 
-/// Name of the parent a buffered symbol inherits from, or empty if it is a root symbol.
-static wxString getParentName( const SYMBOL_BUFFER& aSymbolBuf )
-{
-    std::shared_ptr<LIB_SYMBOL> parent = aSymbolBuf.GetSymbol().GetParent().lock();
-
-    return parent ? parent->GetName() : wxString();
-}
-
-
 bool LIB_BUFFER::SaveModifiedBuffers( const wxString& aFileName, SCH_IO* aPlugin )
 {
     // Skipped symbols rely on the plugin cache holding the file, and an empty cache would be saved over it
@@ -1720,7 +1711,7 @@ bool LIB_BUFFER::SaveBuffer( SYMBOL_BUFFER& aSymbolBuf, const wxString& aFileNam
 
     for( const std::shared_ptr<SYMBOL_BUFFER>& buf : m_symbols )
     {
-        if( getParentName( *buf ) == libSymbol.GetName() )
+        if( buf->GetSymbol().GetParentName() == libSymbol.GetName() )
             derivedSymbols.push_back( buf->GetSymbol().GetName() );
     }
 
@@ -1990,7 +1981,7 @@ bool LIB_BUFFER::HasDerivedSymbols( const wxString& aParentName ) const
 
     for( const std::shared_ptr<SYMBOL_BUFFER>& entry : m_symbols )
     {
-        if( getParentName( *entry ) == aParentName )
+        if( entry->GetSymbol().GetParentName() == aParentName )
             return true;
     }
 
@@ -2026,7 +2017,7 @@ size_t LIB_BUFFER::GetDerivedSymbolNames( const wxString& aSymbolName, wxArraySt
     // Resolve every parent link up front so the walk below is only map lookups
     for( const std::shared_ptr<SYMBOL_BUFFER>& entry : m_symbols )
     {
-        const wxString parentName = getParentName( *entry );
+        const wxString parentName = entry->GetSymbol().GetParentName();
 
         if( !parentName.IsEmpty() )
             derivedMap[parentName].emplace_back( entry->GetSymbol().GetName() );
