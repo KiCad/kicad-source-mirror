@@ -2325,6 +2325,7 @@ HANDLER_RESULT<Empty> API_HANDLER_PCB::handleSetBoardPlotSettings( const HANDLER
     plotOpts.SetBlackAndWhite( settings.black_and_white() );
     plotOpts.SetNegative( settings.negative() );
     plotOpts.SetScale( settings.scale() );
+    plotOpts.SetAutoScale( !settings.scale() );
 
     plotOpts.SetSketchPadsOnFabLayers( settings.sketch_pads_on_fab_layers() );
     plotOpts.SetHideDNPFPsOnFabLayers( settings.hide_dnp_footprints_on_fab_layers() );
