@@ -512,6 +512,8 @@ void SCH_SHEET::GetContextualTextVars( wxArrayString* aVars ) const
     add( wxT( "ERC_ERROR <message_text>" ) );
     add( wxT( "ERC_WARNING <message_text>" ) );
 
+    AppendCustomPropertyTextVars( aVars );
+
     m_screen->GetTitleBlock().GetContextualTextVars( aVars );
 }
 

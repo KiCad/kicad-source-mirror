@@ -3087,6 +3087,8 @@ void SCH_SYMBOL::GetContextualTextVars( wxArrayString* aVars ) const
     aVars->push_back( wxT( "REFERENCE(<pin_number>)" ) );
     aVars->push_back( wxT( "SHORT_REFERENCE(<pin_number>)" ) );
     aVars->push_back( wxT( "UNIT(<pin_number>)" ) );
+
+    AppendCustomPropertyTextVars( aVars );
 }
 
 

@@ -554,6 +554,20 @@ wxString SCH_ITEM::ResolveText( const wxString& aText, const SCH_SHEET_PATH* aPa
 }
 
 
+void SCH_ITEM::AppendCustomPropertyTextVars( wxArrayString* aVars ) const
+{
+    for( const auto& entry : GetCustomProperties() )
+    {
+        wxString token = entry.first;
+        token.Replace( wxS( " " ), wxS( "_" ) );
+        token = wxS( "PROPERTY." ) + token;
+
+        if( aVars->Index( token ) == wxNOT_FOUND )
+            aVars->push_back( token );
+    }
+}
+
+
 const BOX2I SCH_ITEM::ViewBBox() const
 {
     SCH_CONNECTIVITY::RENDER_SCOPE renderScope;

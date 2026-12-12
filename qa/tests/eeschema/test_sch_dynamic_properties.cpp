@@ -355,6 +355,33 @@ BOOST_AUTO_TEST_CASE( SheetUserFieldResolvesAsPropertyTextVariable )
 }
 
 
+BOOST_AUTO_TEST_CASE( SymbolAutocompleteIncludesCustomProperties )
+{
+    SCH_SYMBOL symbol;
+    symbol.SetCustomProperty( wxS( "Vendor" ), wxS( "Acme" ) );
+    symbol.SetCustomProperty( wxS( "My Property" ), wxS( "value" ) );
+
+    wxArrayString vars;
+    symbol.GetContextualTextVars( &vars );
+
+    BOOST_CHECK( vars.Index( wxS( "PROPERTY.Vendor" ) ) != wxNOT_FOUND );
+    BOOST_CHECK( vars.Index( wxS( "PROPERTY.My_Property" ) ) != wxNOT_FOUND );
+}
+
+
+BOOST_AUTO_TEST_CASE( SheetAutocompleteIncludesCustomProperties )
+{
+    m_sheet->SetCustomProperty( wxS( "Vendor" ), wxS( "Acme" ) );
+    m_sheet->SetCustomProperty( wxS( "My Property" ), wxS( "value" ) );
+
+    wxArrayString vars;
+    m_sheet->GetContextualTextVars( &vars );
+
+    BOOST_CHECK( vars.Index( wxS( "PROPERTY.Vendor" ) ) != wxNOT_FOUND );
+    BOOST_CHECK( vars.Index( wxS( "PROPERTY.My_Property" ) ) != wxNOT_FOUND );
+}
+
+
 BOOST_AUTO_TEST_CASE( CustomPropertiesExposedAsDynamic )
 {
     SCH_SYMBOL symbol;

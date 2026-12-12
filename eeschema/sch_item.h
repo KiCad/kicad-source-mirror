@@ -26,6 +26,7 @@
 #include <unordered_set>
 #include <map>
 #include <set>
+#include <wx/arrstr.h>
 
 #include <eda_item.h>
 #include <properties/property.h>
@@ -299,6 +300,13 @@ public:
     wxString ResolveText( const wxString& aText, const SCH_SHEET_PATH* aPath, int aDepth = 0 ) const;
     wxString ResolveText( const wxString& aText, const SCH_SHEET_PATH* aPath, int aDepth,
                           const wxString& aVariantName ) const;
+
+    /**
+     * Append autocomplete tokens for this item's custom properties.
+     *
+     * Property names are referenced as ${PROPERTY.<name>}; spaces are encoded as underscores.
+     */
+    void AppendCustomPropertyTextVars( wxArrayString* aVars ) const;
 
     /**
      * Check if object is movable from the anchor point.
