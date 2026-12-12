@@ -19,6 +19,7 @@
 
 #include <boost/test/unit_test.hpp>
 
+#include <convert_basic_shapes_to_polygon.h>
 #include <geometry/corner_operations.h>
 
 #include "geom_test_utils.h"
@@ -166,6 +167,37 @@ BOOST_AUTO_TEST_CASE( ChamferOverFullLength )
     };
 
     DoChamferTestChecks( testcase );
+}
+
+
+BOOST_AUTO_TEST_CASE( FullSideChamferedRectKeepsItsInflation )
+{
+    const VECTOR2I size( pcbIUScale.mmToIU( 0.75 ), pcbIUScale.mmToIU( 0.35 ) );
+    const int      clearance = pcbIUScale.mmToIU( 0.5 );
+    const int      maxError = pcbIUScale.mmToIU( 0.005 );
+
+    for( int corner :
+         { RECT_CHAMFER_TOP_LEFT, RECT_CHAMFER_TOP_RIGHT, RECT_CHAMFER_BOTTOM_RIGHT, RECT_CHAMFER_BOTTOM_LEFT } )
+    {
+        SHAPE_POLY_SET pad;
+        TransformRoundChamferedRectToPolygon( pad, VECTOR2I( 0, 0 ), size, ANGLE_0, 0, 1.0, corner, 0, maxError,
+                                              ERROR_INSIDE );
+
+        SHAPE_POLY_SET inflated;
+        TransformRoundChamferedRectToPolygon( inflated, VECTOR2I( 0, 0 ), size, ANGLE_0, 0, 1.0, corner, clearance,
+                                              maxError, ERROR_INSIDE );
+
+        int closest = std::numeric_limits<int>::max();
+
+        for( const VECTOR2I& pt : inflated.COutline( 0 ).CPoints() )
+        {
+            closest = std::min( closest, KiROUND( std::sqrt( (double) pad.COutline( 0 ).SquaredDistance( pt ) ) ) );
+        }
+
+        BOOST_CHECK_MESSAGE( closest >= clearance - maxError,
+                             "Chamfered corner " << corner << ": inflated outline comes within " << closest
+                                                 << " of the pad, expected " << clearance - maxError );
+    }
 }
 
 BOOST_AUTO_TEST_SUITE_END()

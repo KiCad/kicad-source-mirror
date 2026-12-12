@@ -505,8 +505,7 @@ void TransformRoundChamferedRectToPolygon( SHAPE_POLY_SET& aBuffer, const VECTOR
             pos++;
         }
 
-        if( chamferCnt > 1 && 2 * chamfer >= shorterSide )
-            CornerListRemoveDuplicates( corners );
+        CornerListRemoveDuplicates( corners );
     }
 
     CornerListToPolygon( outline, corners, aInflate, aError, aErrorLoc );
