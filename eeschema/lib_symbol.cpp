@@ -324,6 +324,7 @@ LIB_SYMBOL::LIB_SYMBOL( const LIB_SYMBOL& aSymbol, LEGACY_SYMBOL_LIB* aLibrary, 
     m_lastModDate = aSymbol.m_lastModDate;
     m_options = aSymbol.m_options;
     m_libId = aSymbol.m_libId;
+    m_sourceLibId = aSymbol.m_sourceLibId;
     m_keyWords = aSymbol.m_keyWords;
 
     m_jumperPinGroups = aSymbol.m_jumperPinGroups;
@@ -661,6 +662,7 @@ const LIB_SYMBOL& LIB_SYMBOL::operator=( const LIB_SYMBOL& aSymbol )
     m_lastModDate = aSymbol.m_lastModDate;
     m_options = aSymbol.m_options;
     m_libId = aSymbol.m_libId;
+    m_sourceLibId = aSymbol.m_sourceLibId;
     m_keyWords = aSymbol.m_keyWords;
 
     m_jumperPinGroups = aSymbol.m_jumperPinGroups;
@@ -1006,6 +1008,7 @@ std::unique_ptr<LIB_SYMBOL> LIB_SYMBOL::Flatten() const
         // Now apply this symbol's overrides (the original "this" symbol)
         retv->m_name = m_name;
         retv->SetLibId( m_libId );
+        retv->SetSourceLibId( m_sourceLibId );
 
         // Overwrite parent's mandatory fields for fields which are defined in this.
         for( FIELD_T fieldId : MANDATORY_FIELDS )
