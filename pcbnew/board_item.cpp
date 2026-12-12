@@ -405,8 +405,7 @@ void BOARD_ITEM::TransformShapeToPolygon( SHAPE_POLY_SET& aBuffer, PCB_LAYER_ID 
                                           int aClearance, int aError, ERROR_LOC aErrorLoc,
                                           bool ignoreLineWidth ) const
 {
-    wxCHECK_MSG( false, /* void */,
-                 wxString::Format( wxT( "%s doesn't implement TransformShapeToPolygon()" ), GetClass() ) );
+    UNIMPLEMENTED_FOR( GetClass() );
 }
 
 
@@ -502,25 +501,25 @@ void BOARD_ITEM::SetFPRelativePosition( const VECTOR2I& aPos )
 
 void BOARD_ITEM::Rotate( const VECTOR2I& aRotCentre, const EDA_ANGLE& aAngle )
 {
-    wxMessageBox( wxT( "virtual BOARD_ITEM::Rotate used, should not occur" ), GetClass() );
+    UNIMPLEMENTED_FOR( GetClass() );
 }
 
 
 void BOARD_ITEM::Flip( const VECTOR2I& aCentre, FLIP_DIRECTION aFlipDirection )
 {
-    wxMessageBox( wxT( "virtual BOARD_ITEM::Flip used, should not occur" ), GetClass() );
+    UNIMPLEMENTED_FOR( GetClass() );
 }
 
 
 void BOARD_ITEM::Mirror( const VECTOR2I& aCentre, FLIP_DIRECTION aFlipDirection )
 {
-    wxMessageBox( wxT( "virtual BOARD_ITEM::Mirror used, should not occur" ), GetClass() );
+    UNIMPLEMENTED_FOR( GetClass() );
 }
 
 
 void BOARD_ITEM::Mirror( const SEG& aAxis )
 {
-    wxMessageBox( wxT( "virtual BOARD_ITEM::Mirror used, should not occur" ), GetClass() );
+    UNIMPLEMENTED_FOR( GetClass() );
 }
 
 
