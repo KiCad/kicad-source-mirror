@@ -659,6 +659,9 @@ protected:
 
     virtual void configureToolbars();
 
+    /// Set the toolbar groups that show a mode from the state that owns that mode.
+    virtual void syncToolbarSelections() {}
+
     /**
      * Handle the auto save timer event.
      */

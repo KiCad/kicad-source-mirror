@@ -291,6 +291,9 @@ APP_SETTINGS_BASE::APP_SETTINGS_BASE( const std::string& aFilename, int aSchemaV
     m_params.emplace_back( new PARAM<bool>( "appearance.custom_toolbars",
                 &m_CustomToolbars, false ) );
 
+    m_params.emplace_back(
+            new PARAM_WXSTRING_MAP( "appearance.toolbar_group_selections", &m_ToolbarGroupSelections, {} ) );
+
     addParamsForWindow( &m_Window, "window" );
 
     m_params.emplace_back( new PARAM<bool>( "cross_probing.on_selection",

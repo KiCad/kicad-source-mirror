@@ -24,6 +24,7 @@
 
 #include <qa_utils/wx_utils/unit_test_utils.h>
 
+#include <settings/app_settings.h>
 #include <settings/color_settings.h>
 #include <settings/common_settings.h>
 #include <settings/json_settings.h>
@@ -278,6 +279,33 @@ BOOST_AUTO_TEST_CASE( GrantedOverrideTakesForeignProjectLockOnLoad )
     std::ifstream in( lockFn.GetFullPath().ToStdString() );
     BOOST_CHECK_EQUAL( nlohmann::json::parse( in ).value( "username", std::string() ),
                        std::string( wxGetUserId().mb_str() ) );
+}
+
+
+BOOST_AUTO_TEST_SUITE_END()
+
+
+BOOST_AUTO_TEST_SUITE( AppSettings )
+
+
+// The JSON path is a compatibility contract: renaming it silently drops every toolbar group
+// selection already remembered in a user's config.  Both halves are action names, never the
+// group's translated display name, so the keys survive a UI language change.
+BOOST_AUTO_TEST_CASE( ToolbarGroupSelectionsRoundTrip )
+{
+    APP_SETTINGS_BASE cfg( "test_app_settings", 0 );
+
+    cfg.m_ToolbarGroupSelections[wxS( "eeschema.InteractiveDrawing.placeLabel" )] =
+            wxS( "eeschema.InteractiveDrawing.placeGlobalLabel" );
+    cfg.Store();
+
+    BOOST_CHECK( cfg.Contains( "appearance.toolbar_group_selections" ) );
+
+    cfg.m_ToolbarGroupSelections.clear();
+    cfg.Load();
+
+    BOOST_CHECK_EQUAL( cfg.m_ToolbarGroupSelections[wxS( "eeschema.InteractiveDrawing.placeLabel" )],
+                       wxS( "eeschema.InteractiveDrawing.placeGlobalLabel" ) );
 }
 
 

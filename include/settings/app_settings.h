@@ -251,6 +251,9 @@ public:
     /// Use custom toolbars
     bool m_CustomToolbars;
 
+    /// Action last shown by each toolbar group, keyed by the group's first action.
+    std::map<wxString, wxString> m_ToolbarGroupSelections;
+
 
     ///! Local schema version for common app settings.
     int m_appSettingsSchemaVersion;

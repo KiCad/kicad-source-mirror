@@ -587,8 +587,6 @@ private:
                                                      // members of this group
     KIGFX::VIEW_GROUP        m_enteredGroupOverlay;  // Overlay for the entered group's frame.
 
-    SELECTION_MODE           m_selectionMode;        // Current selection mode
-
     bool                     m_lockedItemsFiltered;
 
     // Anchor cell for shift+click range selection in a PCB_TABLE

@@ -382,6 +382,8 @@ public:
     void LoadSettings( APP_SETTINGS_BASE* aCfg ) override;
     void SaveSettings( APP_SETTINGS_BASE* aCfg ) override;
 
+    void syncToolbarSelections() override;
+
     /**
      * Append a message to the message panel.
      *
