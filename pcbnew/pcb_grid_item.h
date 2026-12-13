@@ -206,6 +206,7 @@ public:
     wxString  GetItemDescription( UNITS_PROVIDER* aUnitsProvider, bool aFull ) const override;
     BITMAPS   GetMenuImage() const override;
     EDA_ITEM* Clone() const override;
+    void      CopyFrom( const BOARD_ITEM* aOther ) override;
     void      GetMsgPanelInfo( EDA_DRAW_FRAME* aFrame, std::vector<MSG_PANEL_ITEM>& aList ) override;
     double    Similarity( const BOARD_ITEM& aOther ) const override;
 
