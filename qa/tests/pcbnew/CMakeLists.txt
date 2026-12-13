@@ -361,6 +361,7 @@ set( QA_PCBNEW_SRCS
     constraints/test_constraint_ownership.cpp
     constraints/test_constraint_commit.cpp
     constraints/test_constraint_exclusions.cpp
+    constraints/test_constraint_mirror.cpp
     constraints/test_constraint_adapter.cpp
     constraints/test_constraint_serialization.cpp
     constraints/test_constraint_drag.cpp

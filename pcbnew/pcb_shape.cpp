@@ -958,6 +958,7 @@ void PCB_SHAPE::Flip( const VECTOR2I& aCentre, FLIP_DIRECTION aFlipDirection )
              || m_libShape == SHAPE_T::RECTANGLE || m_libShape == SHAPE_T::BEZIER || m_libShape == SHAPE_T::POLY ) )
     {
         const VECTOR2I libCenter = xform.InverseApply( aCentre );
+        bool           swappedLibEnds = false;
 
         auto mirrorPt =
                 [&]( VECTOR2I& p )
@@ -974,6 +975,7 @@ void PCB_SHAPE::Flip( const VECTOR2I& aCentre, FLIP_DIRECTION aFlipDirection )
             mirrorPt( m_libEnd );
             mirrorPt( m_libArcMid );
             std::swap( m_libStart, m_libEnd );
+            swappedLibEnds = true;
         }
         else
         {
@@ -993,6 +995,11 @@ void PCB_SHAPE::Flip( const VECTOR2I& aCentre, FLIP_DIRECTION aFlipDirection )
 
         SetLayer( GetFlippedLayer( GetLayer() ) );
         rebakeFromTransform( xform );
+
+        // Rebaking bypasses SetArcGeometry so the swap is flagged here
+        if( swappedLibEnds )
+            m_endsSwapped = true;
+
         return;
     }
 

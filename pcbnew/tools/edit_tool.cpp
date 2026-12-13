@@ -2767,6 +2767,31 @@ static std::vector<BOARD_ITEM*> mirrorTargets( const SELECTION& aSelection )
 }
 
 
+static void collectShapes( BOARD_ITEM* aItem, std::vector<PCB_SHAPE*>& aShapes )
+{
+    if( aItem->Type() == PCB_SHAPE_T )
+        aShapes.push_back( static_cast<PCB_SHAPE*>( aItem ) );
+
+    aItem->RunOnChildren( [&]( BOARD_ITEM* aChild )
+                          {
+                              if( aChild->Type() == PCB_SHAPE_T )
+                                  aShapes.push_back( static_cast<PCB_SHAPE*>( aChild ) );
+                          },
+                          RECURSE_MODE::RECURSE );
+}
+
+
+// Anchor rebinding goes in the transform commit so undo restores it
+static void followReversedArcs( BOARD_COMMIT& aCommit, const std::vector<PCB_SHAPE*>& aShapes )
+{
+    SwapReversedArcAnchors( aCommit.GetBoard(), aShapes,
+                            [&]( BOARD_ITEM* aConstraint )
+                            {
+                                aCommit.Modify( aConstraint );
+                            } );
+}
+
+
 /**
  * What a mirror operation could not move, so the caller can say why.
  */
@@ -2784,11 +2809,14 @@ struct MIRROR_SKIPS
  * Items without an arbitrary-axis mirror, are skipped for an oblique axis and mirrored
  * the axis-aligned way otherwise.
  */
-static MIRROR_SKIPS mirrorSelection( BOARD_COMMIT& aCommit, const SELECTION& aSelection, const SEG& aAxis )
+static MIRROR_SKIPS mirrorSelection( BOARD_COMMIT& aCommit, BOARD_COMMIT& aAnchorCommit, const SELECTION& aSelection,
+                                     const SEG& aAxis )
 {
     MIRROR_SKIPS skips;
 
     const bool axisAligned = ( aAxis.A.x == aAxis.B.x ) || ( aAxis.A.y == aAxis.B.y );
+
+    std::vector<PCB_SHAPE*> mirrored;
 
     for( BOARD_ITEM* item : mirrorTargets( aSelection ) )
     {
@@ -2832,10 +2860,20 @@ static MIRROR_SKIPS mirrorSelection( BOARD_COMMIT& aCommit, const SELECTION& aSe
         else
         {
             item->Mirror( aAxis );
+            collectShapes( item, mirrored );
         }
     }
 
+    followReversedArcs( aAnchorCommit, mirrored );
+
     return skips;
+}
+
+
+BOARD_COMMIT& EDIT_TOOL::anchorCommit( BOARD_COMMIT& aFallback )
+{
+    // A transform during a move is undone with the move, so its anchor changes must join the move commit
+    return m_dragging && m_moveCommit ? *m_moveCommit : aFallback;
 }
 
 
@@ -2874,7 +2912,7 @@ int EDIT_TOOL::Mirror( const TOOL_EVENT& aEvent )
             aEvent.IsAction( &PCB_ACTIONS::mirrorV ) ? FLIP_DIRECTION::TOP_BOTTOM : FLIP_DIRECTION::LEFT_RIGHT;
 
     const SEG          mirrorAxis = MIRROR_AXIS( mirrorPoint, flipDirection );
-    const MIRROR_SKIPS skips = mirrorSelection( *commit, selection, mirrorAxis );
+    const MIRROR_SKIPS skips = mirrorSelection( *commit, anchorCommit( *commit ), selection, mirrorAxis );
 
     // Don't push a separate undo entry when we're in the middle of a move operation.
     // The parent move will handle the commit.
@@ -2973,7 +3011,7 @@ int EDIT_TOOL::MirrorInteractive( const TOOL_EVENT& aEvent )
     {
         BOARD_COMMIT commit( this );
 
-        const MIRROR_SKIPS skips = mirrorSelection( commit, selection, aAxis );
+        const MIRROR_SKIPS skips = mirrorSelection( commit, commit, selection, aAxis );
 
         if( !commit.Empty() )
         {
@@ -3256,6 +3294,8 @@ int EDIT_TOOL::Flip( const TOOL_EVENT& aEvent )
 
     const FLIP_DIRECTION flipDirection = frame()->GetPcbNewSettings()->m_FlipDirection;
 
+    std::vector<PCB_SHAPE*> flipped;
+
     for( EDA_ITEM* item : selection )
     {
         if( !item->IsBOARD_ITEM() )
@@ -3267,10 +3307,13 @@ int EDIT_TOOL::Flip( const TOOL_EVENT& aEvent )
 
         boardItem->Flip( refPt, flipDirection );
         boardItem->Normalize();
+        collectShapes( boardItem, flipped );
 
         if( boardItem->Type() == PCB_FOOTPRINT_T )
             static_cast<FOOTPRINT*>( boardItem )->InvalidateComponentClassCache();
     }
+
+    followReversedArcs( anchorCommit( *commit ), flipped );
 
     // Don't push a separate undo entry when we're in the middle of a move operation.
     // The parent move will handle the commit.

@@ -1507,6 +1507,7 @@ bool EDIT_TOOL::doMoveSelection( const TOOL_EVENT& aEvent, BOARD_COMMIT* aCommit
                 editFrame->HideSolderMask();
 
                 m_dragging = true;
+                m_moveCommit = aCommit;
 
                 for( BOARD_ITEM* item : sel_items )
                 {
@@ -1813,6 +1814,7 @@ bool EDIT_TOOL::doMoveSelection( const TOOL_EVENT& aEvent, BOARD_COMMIT* aCommit
     controls->SetAutoPan( false );
 
     m_dragging = false;
+    m_moveCommit = nullptr;
 
     // Discard reference point when selection is "dropped" onto the board
     selection.ClearReferencePoint();

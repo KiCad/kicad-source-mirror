@@ -1204,6 +1204,7 @@ void EDA_SHAPE::flip( const VECTOR2I& aCentre, FLIP_DIRECTION aFlipDirection )
         // Keep the arc direction.  The line endings stay with their points.
         std::swap( m_start, m_end );
         std::swap( m_startEnding, m_endEnding );
+        m_endsSwapped = true;
         break;
 
     case SHAPE_T::POLY:

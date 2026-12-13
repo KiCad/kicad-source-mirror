@@ -695,6 +695,14 @@ void ReSolveShapeClusters( BOARD* aBoard, const std::vector<PCB_SHAPE*>& aShapes
                            const std::function<void( BOARD_ITEM* )>& aBeforeModify = {} );
 
 
+/// Follow arcs whose start and end were exchanged by a mirror or flip: that reverses winding and
+/// KiCad arcs are always counter-clockwise, so the endpoint a START or END member named is now the
+/// other one. Swaps those anchors on every constraint naming a shape in @p aShapes, staging each
+/// constraint through @p aBeforeModify first. Call right after the transform, before re-solving.
+void SwapReversedArcAnchors( BOARD* aBoard, const std::vector<PCB_SHAPE*>& aShapes,
+                             const std::function<void( BOARD_ITEM* )>& aBeforeModify = {} );
+
+
 /// Re-solve clusters whose new geometry is authoritative holding every edited shape fully fixed
 /// so only constrained neighbors move a failed solve leaves that cluster untouched
 bool ReSolveShapeClustersHoldingEdited( BOARD* aBoard, const std::vector<PCB_SHAPE*>& aEditedShapes,

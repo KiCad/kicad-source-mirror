@@ -3956,6 +3956,53 @@ void ReSolveShapeClusters( BOARD* aBoard, const std::vector<PCB_SHAPE*>& aShapes
 }
 
 
+void SwapReversedArcAnchors( BOARD* aBoard, const std::vector<PCB_SHAPE*>& aShapes,
+                             const std::function<void( BOARD_ITEM* )>& aBeforeModify )
+{
+    if( !aBoard )
+        return;
+
+    std::set<KIID> swapped;
+
+    for( const PCB_SHAPE* shape : aShapes )
+    {
+        if( !shape )
+            continue;
+
+        // Mirroring always reverses an elliptical arc but only sometimes a circular one
+        if( shape->GetShape() == SHAPE_T::ELLIPSE_ARC || ( shape->GetShape() == SHAPE_T::ARC && shape->EndsSwapped() ) )
+            swapped.insert( shape->m_Uuid );
+    }
+
+    if( swapped.empty() )
+        return;
+
+    for( PCB_CONSTRAINT* constraint : CollectResolvedConstraints( aBoard ) )
+    {
+        const auto isSwappedEnd = [&]( const CONSTRAINT_MEMBER& aMember )
+        {
+            return swapped.contains( aMember.m_item )
+                   && ( aMember.m_anchor == CONSTRAINT_ANCHOR::START || aMember.m_anchor == CONSTRAINT_ANCHOR::END );
+        };
+
+        if( !std::ranges::any_of( constraint->GetMembers(), isSwappedEnd ) )
+            continue;
+
+        if( aBeforeModify )
+            aBeforeModify( constraint );
+
+        for( CONSTRAINT_MEMBER& member : constraint->Members() )
+        {
+            if( isSwappedEnd( member ) )
+            {
+                member.m_anchor = member.m_anchor == CONSTRAINT_ANCHOR::START ? CONSTRAINT_ANCHOR::END
+                                                                               : CONSTRAINT_ANCHOR::START;
+            }
+        }
+    }
+}
+
+
 bool ReSolveShapeClustersHoldingEdited( BOARD* aBoard, const std::vector<PCB_SHAPE*>& aEditedShapes,
                                         std::vector<PCB_SHAPE*>*                  aModified,
                                         const std::function<void( BOARD_ITEM* )>& aBeforeModify )

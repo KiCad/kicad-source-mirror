@@ -254,6 +254,9 @@ public:
 private:
     PCB_SELECTION_TOOL*   m_selectionTool;
     bool                  m_dragging;         // Indicates objects are currently being dragged
+    BOARD_COMMIT& anchorCommit( BOARD_COMMIT& aFallback );
+
+    BOARD_COMMIT*         m_moveCommit = nullptr; // Commit of the move in progress, valid while m_dragging
     bool                  m_inMoveWithReference; // True while doMoveSelection runs a Move with Reference
     VECTOR2I              m_cursor;           // Last cursor position (so getModificationPoint()
                                               // can avoid changes of edit reference point).
