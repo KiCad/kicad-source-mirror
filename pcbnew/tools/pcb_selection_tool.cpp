@@ -231,7 +231,6 @@ PCB_SELECTION_TOOL::PCB_SELECTION_TOOL() :
         m_frame( nullptr ),
         m_isFootprintEditor( false ),
         m_enteredGroup( nullptr ),
-        m_selectionMode( SELECTION_MODE::INSIDE_RECTANGLE ),
         m_lockedItemsFiltered( false ),
         m_previousFirstCell( nullptr ),
         m_priv( std::make_unique<PRIV>() )

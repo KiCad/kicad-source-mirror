@@ -493,7 +493,6 @@ SCH_SELECTION_TOOL::SCH_SELECTION_TOOL() :
         m_unit( 0 ),
         m_bodyStyle( 0 ),
         m_enteredGroup( nullptr ),
-        m_selectionMode( SELECTION_MODE::INSIDE_RECTANGLE ),
         m_previous_first_cell( nullptr )
 {
     m_filter.SetDefaults();

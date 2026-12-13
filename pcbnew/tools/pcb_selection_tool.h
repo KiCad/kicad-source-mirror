@@ -383,8 +383,6 @@ public:
      */
     bool SelectionContains( const VECTOR2I& aPoint ) const;
 
-    SELECTION_MODE GetSelectionMode() const { return m_selectionMode; }
-
 protected:
     KIGFX::PCB_VIEW* view() const
     {
@@ -674,8 +672,6 @@ private:
 
     PCB_GROUP*               m_enteredGroup;         ///< If non-null, selections are limited to members of this group
     KIGFX::VIEW_GROUP        m_enteredGroupOverlay;  ///< Overlay for the entered group's frame.
-
-    SELECTION_MODE           m_selectionMode;        ///< Current selection mode
 
     bool                     m_lockedItemsFiltered;
 

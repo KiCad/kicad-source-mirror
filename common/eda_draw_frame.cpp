@@ -54,6 +54,7 @@
 #include <tool/grid_helper.h>
 #include <tool/grid_menu.h>
 #include <tool/selection_conditions.h>
+#include <tool/selection_tool.h>
 #include <tool/tool_dispatcher.h>
 #include <tool/tool_manager.h>
 #include <tool/tool_menu.h>
@@ -855,6 +856,10 @@ void EDA_DRAW_FRAME::LoadSettings( APP_SETTINGS_BASE* aCfg )
         m_replaceStringHistoryList.Add( s );
 
     m_lastToolbarIconSize = cmnCfg->m_Appearance.toolbar_icon_size;
+
+    // Frames that build their toolbars before loading settings would otherwise keep the groups
+    // that mirror this state on their construction-time defaults
+    syncToolbarSelections();
 }
 
 
@@ -1398,11 +1403,35 @@ void EDA_DRAW_FRAME::setArcModeConditions( const TOOL_ACTION&                   
 
 void EDA_DRAW_FRAME::syncToolbarSelections()
 {
+    // LoadSettings() runs before the tools exist in some frames
+    if( !m_toolManager )
+        return;
+
     APP_SETTINGS_BASE* cfg = config();
 
     // The arc group would otherwise start on its first entry and overwrite the saved mode
     if( const TOOL_ACTION* action = cfg ? drawArcAction( cfg->m_ArcDrawMode ) : nullptr )
         SelectToolbarAction( *action );
+
+    // The cursor and selection modes are owned elsewhere, so their groups follow that state
+    switch( GetGalDisplayOptions().GetCursorMode() )
+    {
+    case KIGFX::CROSS_HAIR_MODE::FULLSCREEN_CROSS: SelectToolbarAction( ACTIONS::cursorFullCrosshairs ); break;
+    case KIGFX::CROSS_HAIR_MODE::FULLSCREEN_DIAGONAL: SelectToolbarAction( ACTIONS::cursor45Crosshairs ); break;
+    case KIGFX::CROSS_HAIR_MODE::SMALL_CROSS:
+    default: SelectToolbarAction( ACTIONS::cursorSmallCrosshairs ); break;
+    }
+
+    if( SELECTION_TOOL* selTool =
+                dynamic_cast<SELECTION_TOOL*>( m_toolManager->FindTool( "common.InteractiveSelection" ) ) )
+    {
+        SELECTION_MODE mode = selTool->GetSelectionMode();
+
+        if( mode == SELECTION_MODE::INSIDE_LASSO || mode == SELECTION_MODE::TOUCHING_LASSO )
+            SelectToolbarAction( ACTIONS::selectSetLasso );
+        else
+            SelectToolbarAction( ACTIONS::selectSetRect );
+    }
 }
 
 

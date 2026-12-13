@@ -408,8 +408,6 @@ private:
 
     SCH_SELECTION_FILTER_OPTIONS m_filter;
 
-    SELECTION_MODE m_selectionMode; // Current selection mode
-
     SCH_TABLECELL* m_previous_first_cell; // First selected cell for shift+click selection range
 
     /// Snap helper kept across #Main runs; Reset() clears it on every reset except REDRAW.

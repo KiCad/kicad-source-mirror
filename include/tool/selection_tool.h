@@ -92,6 +92,8 @@ public:
     virtual void EnterGroup() {}
     virtual void ExitGroup( bool aSelectGroup = false ) {}
 
+    SELECTION_MODE GetSelectionMode() const { return m_selectionMode; }
+
 protected:
     /**
      * Return a reference to the selection.
@@ -169,4 +171,6 @@ protected:
     wxTimer         m_disambiguateTimer; ///< Timer to show the disambiguate menu.
 
     VECTOR2I        m_originalCursor;    ///< Location of original cursor when starting click.
+
+    SELECTION_MODE m_selectionMode; ///< Shape the selection box is dragged out as.
 };

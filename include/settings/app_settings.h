@@ -272,6 +272,9 @@ public:
     /// Use custom toolbars
     bool m_CustomToolbars;
 
+    /// Action last shown by each toolbar group, keyed by the group's first action.
+    std::map<wxString, wxString> m_ToolbarGroupSelections;
+
     /// Construction sequence last used by the arc drawing tool in this application.
     ARC_DRAW_MODE m_ArcDrawMode;
 

@@ -28,6 +28,7 @@
 #include <math/util.h>
 #include <memory>
 #include <pgm_base.h>
+#include <settings/app_settings.h>
 #include <settings/common_settings.h>
 #include <trace_helpers.h>
 #include <tool/action_toolbar.h>
@@ -336,12 +337,19 @@ std::list<ACTION_TOOLBAR_CONTROL*> ACTION_TOOLBAR::GetCustomControlList( FRAME_T
 }
 
 
+// A group's remembered selection is keyed on its first action, which is stable across UI
+// languages and config files, unlike the translated name the group is displayed under.
+static const std::string& groupSelectionKey( const std::vector<const TOOL_ACTION*>& aActions )
+{
+    return aActions.front()->GetName();
+}
+
+
 void ACTION_TOOLBAR::ApplyConfiguration( const TOOLBAR_CONFIGURATION& aConfig )
 {
     wxCHECK2( GetParent(), return );
 
-    // Keep each group's selection across the rebuild.
-    std::map<std::string, std::string> currentGroupItems = m_groupSelections;
+    APP_SETTINGS_BASE* cfg = m_parent->config();
 
     // Remove existing tools
     ClearToolbar();
@@ -389,15 +397,29 @@ void ACTION_TOOLBAR::ApplyConfiguration( const TOOLBAR_CONFIGURATION& aConfig )
                     }
 
                     tools.push_back( grpAction );
-
-                    if( currentGroupItems[groupName] == groupItem.m_ActionName )
-                        defaultTool = grpAction;
                 }
             }
 
             // A group needs at least one action
             if( tools.empty() )
                 continue;
+
+            if( cfg )
+            {
+                auto savedIt = cfg->m_ToolbarGroupSelections.find( groupSelectionKey( tools ) );
+
+                if( savedIt != cfg->m_ToolbarGroupSelections.end() )
+                {
+                    for( const TOOL_ACTION* tool : tools )
+                    {
+                        if( savedIt->second == tool->GetName() )
+                        {
+                            defaultTool = tool;
+                            break;
+                        }
+                    }
+                }
+            }
 
             std::unique_ptr<ACTION_GROUP> group = std::make_unique<ACTION_GROUP>( groupName, tools );
 
@@ -658,7 +680,11 @@ void ACTION_TOOLBAR::doSelectAction( ACTION_GROUP* aGroup, const TOOL_ACTION& aA
 
     // Update the currently selected action
     m_toolActions[ groupId ] = &aAction;
-    m_groupSelections[aGroup->GetName()] = aAction.GetName();
+
+    APP_SETTINGS_BASE* cfg = m_parent->config();
+
+    if( cfg && !aGroup->GetActions().empty() )
+        cfg->m_ToolbarGroupSelections[groupSelectionKey( aGroup->GetActions() )] = aAction.GetName();
 
     Refresh();
 }
