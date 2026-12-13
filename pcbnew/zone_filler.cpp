@@ -2460,8 +2460,9 @@ void ZONE_FILLER::buildCopperItemClearances( const ZONE* aZone, PCB_LAYER_ID aLa
     for( FOOTPRINT* footprint : m_board->Footprints() )
     {
         knockoutCourtyardClearance( footprint );
-        knockoutGraphicClearance( &footprint->Reference() );
-        knockoutGraphicClearance( &footprint->Value() );
+
+        for( PCB_FIELD* field : footprint->GetFields() )
+            knockoutGraphicClearance( field );
 
         std::set<PAD*> allowedNetTiePads;
 
@@ -3247,8 +3248,8 @@ bool ZONE_FILLER::fillNonCopperZone( const ZONE* aZone, PCB_LAYER_ID aLayer,
         if( checkForCancel( m_progressReporter ) )
             return false;
 
-        knockoutGraphicItem( &footprint->Reference() );
-        knockoutGraphicItem( &footprint->Value() );
+        for( PCB_FIELD* field : footprint->GetFields() )
+            knockoutGraphicItem( field );
 
         for( BOARD_ITEM* item : footprint->GraphicalItems() )
             knockoutGraphicItem( item );
