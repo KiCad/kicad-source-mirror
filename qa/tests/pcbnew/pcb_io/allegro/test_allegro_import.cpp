@@ -3469,9 +3469,8 @@ BOOST_AUTO_TEST_CASE( SmdFootprintTechLayers )
 
 /**
  * Verify that oblong drill slots on BeagleBone connectors align with their copper pad orientation.
- * P6 pads 20/21, P3 pad 6, and P1 pads 1-3 have vertical oblong pads that require vertical slots.
- * Previously the slot dimensions were imported as (primary, secondary) instead of matching the
- * pad aspect ratio, producing horizontal slots on vertical pads.
+ * P6 pads 20/21, P3 pad 6, and P1 pads 1-3 have vertical oblong pads, so their slots must be
+ * taller than wide.
  */
 BOOST_AUTO_TEST_CASE( BeagleBone_DrillSlotOrientation )
 {

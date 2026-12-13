@@ -275,16 +275,20 @@ Importer rules:
 - `count == 1` or `count >= totalCu`: import as a through via
   (F_Cu to B_Cu)
 
-#### Drill Diameter
+#### Drill and Slot Dimensions
 
-The drill field location is version-dependent:
+Both header variants hold `m_DrillSize`, `m_SlotX` and `m_SlotY`, in
+internal coordinate units.
 
-- Pre-V172: `m_Drill` field directly in the padstack header, in
-  internal coordinate units (mils * divisor).
-- V172+: `m_DrillArr[4]` holds the drill width, `m_DrillArr[7]`
-  holds the drill height. For round drills, height is 0 (treated as
-  equal to width). The old `m_Drill` field still exists in V172+ but
-  does NOT contain the drill diameter.
+`m_DrillSize` is the width of the tool that makes the hole. When
+`m_SlotY` is zero, the hole is round. When it is nonzero, the hole is
+slot-shaped, and `m_DrillSize` is the slot's smaller dimension.
+
+`m_SlotX` and `m_SlotY` are the slot outline's (X, Y) in the padstack
+frame, the same frame as the copper pad component's `m_W`/`m_H`.
+
+`m_DrillMarkSizeX/Y` is the size of the drill map marker, not the size
+of any physical feature.
 
 ### Component list
 
@@ -656,19 +660,6 @@ The 0x0D block holds per-pad geometry:
 Use `SetFPRelativePosition` / `SetFPRelativeOrientation` so KiCad
 applies the parent footprint's Flip/Rotate to bring pads into
 board space.
-
-## Drill Slot Orientation
-
-Allegro stores slot drill dimensions as (primary, secondary) rather
-than (X, Y). The primary dimension is always the larger value
-regardless of pad orientation. For OBLONG_X pads this works naturally
-(slot width > height), but for OBLONG_Y pads the raw dimensions
-produce a horizontal slot instead of the intended vertical slot.
-
-The importer corrects this by comparing the first copper layer's pad
-aspect ratio (m_W vs m_H) with the drill aspect ratio (drillW vs
-drillH). If they disagree on orientation, the drill dimensions are
-swapped. Round drills (equal W and H) skip the check.
 
 ## Field blocks (0x03)
 

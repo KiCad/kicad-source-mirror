@@ -1346,9 +1346,12 @@ struct PADSTACK_COMPONENT
 /**
  * Padstack definition containing drill dimensions and a table of per-layer pad/antipad/thermal
  * components. The component table has fixed technical layer slots (solder mask, paste mask, etc.)
- * followed by per-copper-layer groups. Drill location is version-dependent (m_Drill for pre-V172,
- * m_DrillArr for V172+). Slot dimensions for oblong drills are stored as (primary, secondary)
- * not (X, Y), requiring orientation correction based on the copper pad aspect ratio.
+ * followed by per-copper-layer groups.
+ *
+ * The header layout was reworked in V172, so HEADER_v16x and HEADER_v17x are separate wire
+ * layouts, not a common layout with optional fields. Both hold the drill size in m_DrillSize
+ * (the width of the tool that makes the hole) and, for a slotted padstack, the slot outline in
+ * m_SlotX/m_SlotY, which is (X, Y) in the padstack frame.
  */
 struct BLK_0x1C_PADSTACK
 {
@@ -1386,7 +1389,7 @@ struct BLK_0x1C_PADSTACK
         // Probably some kind of type:
         // 0x0000 for through-hole
         // 0x0002 for SMD
-        // 0x0400 for slots
+        // 0x0400 or 0x0800 for slots
         uint16_t m_Unknown_1;
 
         uint16_t m_ArrayNX;
@@ -1594,6 +1597,39 @@ struct BLK_0x1C_PADSTACK
             uint32_t operator()( const HEADER_v16x& h ) const { return h.m_DrillSize; }
             uint32_t operator()( const HEADER_v17x& h ) const { return h.m_DrillSize; }
         };
+        return std::visit( Visitor{}, m_Header );
+    }
+
+    /**
+     * The full hole dimensions in internal coordinate units.
+     *
+     * A slotted padstack stores the slot in m_SlotX and m_SlotY, where m_DrillSize is then the
+     * width of the tool (i.e. the minor dimension of the slot).
+     * For a round hole, m_SlotY is zero.
+     *
+     * The pair is (X, Y) in the padstack frame, corresponding to W/H of the component.
+     */
+    std::pair<uint32_t, uint32_t> GetHoleSize() const
+    {
+        struct Visitor
+        {
+            std::pair<uint32_t, uint32_t> operator()( const HEADER_v16x& h ) const
+            {
+                if( h.m_SlotY > 0 )
+                    return { h.m_SlotX, h.m_SlotY };
+
+                return { h.m_DrillSize, h.m_DrillSize };
+            }
+
+            std::pair<uint32_t, uint32_t> operator()( const HEADER_v17x& h ) const
+            {
+                if( h.m_SlotY > 0 )
+                    return { h.m_SlotX, h.m_SlotY };
+
+                return { h.m_DrillSize, h.m_DrillSize };
+            }
+        };
+
         return std::visit( Visitor{}, m_Header );
     }
 

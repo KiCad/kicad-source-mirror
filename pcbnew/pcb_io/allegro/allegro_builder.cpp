@@ -3290,68 +3290,13 @@ std::vector<std::unique_ptr<BOARD_ITEM>> BOARD_BUILDER::buildPadItems( const BLK
         }
     }
 
-    // The drill/slot dimensions are extracted in priority order:
-    //
-    // 1. V172+ m_SlotAndUnknownArr[0] and [3] hold the true slot outline dimensions (X and Y).
-    //    For routed slots (round drill bit + routing path), m_DrillArr only has the bit diameter,
-    //    while m_SlotAndUnknownArr has the full slot envelope.
-    //
-    // 2. V172+ m_DrillArr[4] (width) and m_DrillArr[7] (height, 0 for round).
-    //    These match m_SlotAndUnknownArr for punched oblong drills but only have the bit
-    //    diameter for routed slots.
-    //
-    // 3. Pre-V172 m_Drill field (drill diameter, always round).
-    int drillW = 0;
-    int drillH = 0;
+    // The raw hole dimensions in the padstack W/H frame.
+    const auto [holeW, holeH] = aPadstack.GetHoleSize();
 
-    if( std::holds_alternative<BLK_0x1C_PADSTACK::HEADER_v16x>( aPadstack.m_Header ) )
-    {
-        const auto& hdr16x = std::get<BLK_0x1C_PADSTACK::HEADER_v16x>( aPadstack.m_Header );
+    const int drillW = scale( static_cast<int>( holeW ) );
+    const int drillH = scale( static_cast<int>( holeH ) );
 
-        if( hdr16x.m_SlotY > 0 )
-        {
-            drillW = scale( static_cast<int>( hdr16x.m_SlotX ) );
-            drillH = scale( static_cast<int>( hdr16x.m_SlotY ) );
-        }
-        else
-        {
-            drillW = scale( static_cast<int>( aPadstack.GetDrillSize() ) );
-        }
-    }
-    else
-    {
-        const auto& hdr17x = std::get<BLK_0x1C_PADSTACK::HEADER_v17x>( aPadstack.m_Header );
-
-        if( hdr17x.m_SlotY > 0 )
-        {
-            drillW = scale( static_cast<int>( hdr17x.m_SlotX ) );
-            drillH = scale( static_cast<int>( hdr17x.m_SlotY ) );
-        }
-        else
-        {
-            drillW = scale( static_cast<int>( hdr17x.m_DrillSize ) );
-        }
-    }
-
-    if( drillH == 0 )
-        drillH = drillW;
-
-    // Allegro stores slot dimensions as (primary, secondary) regardless of orientation,
-    // not as (X, Y). Compare the first copper layer pad's aspect ratio to determine if
-    // the drill needs to be rotated 90 degrees.
-    if( drillW != drillH && aPadstack.GetLayerCount() > 0 )
-    {
-        const ALLEGRO::PADSTACK_COMPONENT& firstPadComp =
-                aPadstack.GetLayerComponent( 0, BLK_0x1C_PADSTACK::LAYER_COMP_SLOT::PAD );
-
-        bool padIsTaller = ( std::abs( firstPadComp.m_H ) > std::abs( firstPadComp.m_W ) );
-        bool drillIsTaller = ( drillH > drillW );
-
-        if( padIsTaller != drillIsTaller )
-            std::swap( drillW, drillH );
-    }
-
-    bool isSmd = ( drillW == 0 ) || ( aPadstack.GetLayerCount() == 1 );
+    const bool isSmd = ( drillW == 0 ) || ( aPadstack.GetLayerCount() == 1 );
 
     if( isSmd )
     {
@@ -4196,7 +4141,7 @@ std::unique_ptr<BOARD_ITEM> BOARD_BUILDER::buildVia( const BLK_0x33_VIA& aViaDat
         via->SetBottomLayer( B_Cu );
     }
 
-    int viaDrill = scale( viaPadstack->GetDrillSize() );
+    int viaDrill = scale( static_cast<int>( viaPadstack->GetDrillSize() ) );
 
     if( viaDrill == 0 )
     {
