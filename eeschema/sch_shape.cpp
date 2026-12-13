@@ -433,6 +433,9 @@ void SCH_SHAPE::Plot( PLOTTER* aPlotter, bool aBackground, const SCH_PLOT_OPTS& 
             for( const VECTOR2I& pt : GetPolyShape().Outline( 0 ).CPoints() )
                 ptList.push_back( renderSettings->TransformCoordinate( pt ) + aOffset );
 
+            if( GetPolyShape().COutline( 0 ).IsClosed() && !ptList.empty() )
+                ptList.push_back( ptList.front() );
+
             if( ShortenBodyPolyPoints( ptList, 0, pen_size ) )
                 aPlotter->PlotPoly( ptList, fill, pen_size, nullptr );
         }
