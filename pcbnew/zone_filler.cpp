@@ -580,8 +580,9 @@ void ZONE_FILLER::buildItemIndexes()
     for( FOOTPRINT* footprint : m_board->Footprints() )
     {
         add( footprints, footprint, footprint, seq );
-        add( graphics, &footprint->Reference(), footprint, seq++ );
-        add( graphics, &footprint->Value(), footprint, seq++ );
+
+        for( PCB_FIELD* field : footprint->GetFields() )
+            add( graphics, field, footprint, seq++ );
 
         for( BOARD_ITEM* item : footprint->GraphicalItems() )
             add( graphics, item, footprint, seq++ );
@@ -2879,8 +2880,7 @@ void ZONE_FILLER::buildCopperItemClearances( const ZONE* aZone, PCB_LAYER_ID aLa
         bool                skipItem = false;
 
         // Only a footprint's own graphics can form the net tie.
-        if( owner && item != &owner->Reference() && item != &owner->Value()
-                && item->IsOnLayer( aLayer ) )
+        if( owner && item->Type() != PCB_FIELD_T && item->IsOnLayer( aLayer ) )
         {
             const std::set<PAD*>& allowed = allowedNetTiePads( owner );
 
@@ -3661,8 +3661,8 @@ bool ZONE_FILLER::fillNonCopperZone( const ZONE* aZone, PCB_LAYER_ID aLayer,
         if( checkForCancel( m_progressReporter ) )
             return false;
 
-        knockoutGraphicItem( &footprint->Reference() );
-        knockoutGraphicItem( &footprint->Value() );
+        for( PCB_FIELD* field : footprint->GetFields() )
+            knockoutGraphicItem( field );
 
         for( BOARD_ITEM* item : footprint->GraphicalItems() )
             knockoutGraphicItem( item );
