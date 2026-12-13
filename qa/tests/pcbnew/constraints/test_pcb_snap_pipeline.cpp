@@ -348,6 +348,25 @@ BOOST_FIXTURE_TEST_CASE( DisabledSnapUsesCursorWhenGridDisabled, PCB_SNAP_FIXTUR
 }
 
 
+BOOST_FIXTURE_TEST_CASE( DiagonalAngleBranchGridsTheProjectedPoint, PCB_SNAP_FIXTURE )
+{
+    // Shift in the point editor drops object snaps, which leaves the angle branch and the grid
+    helper->SetSnap( false );
+    helper->SetUseGrid( true );
+    helper->SetAngleRestriction( VECTOR2I( 0, 0 ), 45.0 );
+
+    SNAP_RESULT result = helper->ResolveSnap( { 7 * MM, 3 * MM }, LSET::AllLayersMask() );
+
+    BOOST_CHECK_EQUAL( result.position, VECTOR2I( 5 * MM, 5 * MM ) );
+
+    // Grid snapping Never leaves the helper's grid flag set
+    options.m_gridSnapping = KIGFX::GRID_SNAPPING::NEVER;
+    result = helper->ResolveSnap( { 7 * MM, 3200000 }, LSET::AllLayersMask() );
+
+    BOOST_CHECK_EQUAL( result.position, VECTOR2I( 5100000, 5100000 ) );
+}
+
+
 BOOST_FIXTURE_TEST_CASE( TrackEndpointWinsOverGrid, PCB_SNAP_FIXTURE )
 {
     PCB_TRACK*                                track = AddTrack( { 1410000, 1590000 }, { 4 * MM, 1590000 } );

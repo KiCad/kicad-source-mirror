@@ -1077,7 +1077,8 @@ SNAP_RESULT PCB_GRID_HELPER::ResolveSnap( const VECTOR2I& aOrigin, const LSET& a
     frame.rankingHysteresis = ranges.rankingHysteresis;
     frame.feasibility = m_feasibilityCallback;
     frame.trace = snapTraceCallback( context );
-    emitAngleBranchCandidates( frame.candidates, aOrigin, snapScale );
+    emitAngleBranchCandidates( frame.candidates, aOrigin, snapScale,
+                               canUseGrid() ? std::optional( aGrid ) : std::nullopt );
 
     if( m_enableSnap && inferenceSettings.objectGeometry )
     {
@@ -1106,7 +1107,7 @@ SNAP_RESULT PCB_GRID_HELPER::ResolveSnap( const VECTOR2I& aOrigin, const LSET& a
             frame.candidates.push_back( std::move( candidate ) );
     }
 
-    emitSelfAndGridCandidates( frame.candidates, context, aOrigin, nearestGrid, snapScale, snapRange, m_enableGrid );
+    emitSelfAndGridCandidates( frame.candidates, context, aOrigin, nearestGrid, snapScale, snapRange, canUseGrid() );
 
     const int snapIn = ranges.in;
     const int snapOut = ranges.out;

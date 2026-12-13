@@ -493,7 +493,8 @@ SNAP_RESULT EE_GRID_HELPER::ResolveSnap( const VECTOR2I& aOrigin, GRID_HELPER_GR
         }
     }
 
-    emitAngleBranchCandidates( frame.candidates, aOrigin, snapScale );
+    emitAngleBranchCandidates( frame.candidates, aOrigin, snapScale,
+                               canUseGrid() ? std::optional( aGrid ) : std::nullopt );
 
     if( inferenceEnabled )
     {

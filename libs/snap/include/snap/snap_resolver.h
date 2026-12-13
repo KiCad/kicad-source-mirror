@@ -135,7 +135,8 @@ enum class SNAP_ID_KIND
     COPY_GAP_X,
     COPY_GAP_Y,
     GRID_X,
-    GRID_Y
+    GRID_Y,
+    ANGLE_GRID
 };
 
 

@@ -312,9 +312,12 @@ protected:
      * Emit the angle-restriction snap candidates (the two branches bracketing the cursor angle)
      * into the current frame. Shared by the derived helpers so the stringly-typed "angle" protocol
      * lives in one place.
+     *
+     * With \a aGrid set, each branch also gets the grid crossing nearest the cursor's projection
+     * onto it.
      */
     void emitAngleBranchCandidates( std::vector<SNAP_CANDIDATE>& aCandidates, const VECTOR2I& aOrigin,
-                                    double aSnapScale ) const;
+                                    double aSnapScale, std::optional<GRID_HELPER_GRIDS> aGrid ) const;
 
     /**
      * Emit the point editor's unchanged self-geometry and the independent grid axes.
