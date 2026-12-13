@@ -721,7 +721,21 @@ LIBEVAL::FUNC_CALL_REF PCBEXPR_UCODE::CreateFuncCall( const wxString& aName )
     if( registry.IsGeometryDependent( nameLower ) )
         m_hasGeometryDependentFunctions = true;
 
+    static const std::set<wxString> netFunctions = { wxS( "hasnetclass" ), wxS( "hasexactnetclass" ),
+                                                     wxS( "indiffpair" ),  wxS( "innetchain" ),
+                                                     wxS( "hasnetchain" ), wxS( "innetchainclass" ) };
+
+    if( !netFunctions.contains( nameLower ) )
+        m_readsNonNetData = true;
+
     return registry.Get( nameLower );
+}
+
+
+// Only the dedicated refs qualify; introspected net properties are hidden on NPTH pads and thieving zones
+static bool isNetField( const wxString& aField )
+{
+    return aField.CmpNoCase( wxT( "NetClass" ) ) == 0 || aField.CmpNoCase( wxT( "NetName" ) ) == 0;
 }
 
 
@@ -780,6 +794,9 @@ std::unique_ptr<LIBEVAL::VAR_REF> PCBEXPR_UCODE::CreateVarRef( const wxString& a
 
     if( baseVar == wxT( "B" ) )
         m_referencesItemB = true;
+
+    if( !navigation.empty() || baseVar == wxT( "AB" ) || ( !aField.IsEmpty() && !isNetField( aField ) ) )
+        m_readsNonNetData = true;
 
     auto withNav =
             [&navigation]( std::unique_ptr<PCBEXPR_VAR_REF> aRef ) -> std::unique_ptr<PCBEXPR_VAR_REF>

@@ -1,0 +1,4 @@
+(version 1)
+(rule "mains_8mm"
+	(condition "A.NetClass == 'MAINS' && B.NetClass != 'MAINS'")
+	(constraint creepage (min 8mm)))

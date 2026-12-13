@@ -2675,7 +2675,7 @@ bool DRC_ENGINE::QueryWorstConstraint( DRC_CONSTRAINT_T aConstraintId, DRC_CONST
 }
 
 
-bool DRC_ENGINE::HasConditionalConstraint( DRC_CONSTRAINT_T aConstraintId )
+bool DRC_ENGINE::HasItemDependentCondition( DRC_CONSTRAINT_T aConstraintId )
 {
     auto it = m_constraintMap.find( aConstraintId );
 
@@ -2683,7 +2683,7 @@ bool DRC_ENGINE::HasConditionalConstraint( DRC_CONSTRAINT_T aConstraintId )
     {
         for( DRC_ENGINE_CONSTRAINT* c : *it->second )
         {
-            if( c->condition && c->parentRule && !c->parentRule->IsImplicit() )
+            if( c->condition && !c->condition->DependsOnlyOnNets() && c->parentRule && !c->parentRule->IsImplicit() )
                 return true;
         }
     }

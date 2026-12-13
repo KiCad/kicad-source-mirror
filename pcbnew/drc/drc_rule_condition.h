@@ -50,6 +50,9 @@ public:
      */
     bool DependsOnItemGeometry() const;
 
+    /// @return true if placeholder items on the same nets and layer evaluate the condition exactly.
+    bool DependsOnlyOnNets() const;
+
     bool RequiresPairItems() const;
     bool ReferencesItemB() const;
 

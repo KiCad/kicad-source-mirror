@@ -77,12 +77,14 @@ public:
     bool ReadsItemGeometry() const { return m_readsItemGeometry; }
     bool RequiresPairItems() const { return m_requiresPairItems; }
     bool ReferencesItemB() const { return m_referencesItemB; }
+    bool DependsOnlyOnNets() const { return !m_readsNonNetData; }
 
 private:
     bool m_hasGeometryDependentFunctions = false;
     bool m_readsItemGeometry = false;
     bool m_requiresPairItems = false;
     bool m_referencesItemB = false;
+    bool m_readsNonNetData = false;
 };
 
 

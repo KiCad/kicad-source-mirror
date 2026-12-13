@@ -16,8 +16,11 @@
     * along with this program.  If not, see <https://www.gnu.org/licenses/>.
     */
 
+#include <optional>
+
 #include <common.h>
 #include <macros.h>
+#include <netinfo.h>
 #include <board_design_settings.h>
 #include <footprint.h>
 #include <pad.h>
@@ -67,8 +70,12 @@ private:
     /// Realtime (V2) batch path, gated by the RealtimeCreepage advanced config flag.
     int  testCreepageV2( const std::vector<int>& aNetcodes, double aMaxCreepage, bool aHasConditional );
 
-    /// Constraint from geometry-less net/layer placeholders; exact only when no rule is conditional.
+    /// Constraint from geometry-less net/layer placeholders; exact only when every condition reads nets alone.
     DRC_CONSTRAINT placeholderConstraint( int aNetCodeA, int aNetCodeB, PCB_LAYER_ID aLayer );
+
+    /// Placeholder constraint when it is exact for every item on the two nets, otherwise none.
+    std::optional<DRC_CONSTRAINT> netPairConstraint( int aNetCodeA, int aNetCodeB, PCB_LAYER_ID aLayer );
+
     void reportCreepageViolation( const CREEPAGE_RESULT& aResult, const DRC_CONSTRAINT& aConstraint,
                                   PCB_LAYER_ID aLayer );
 
@@ -109,6 +116,10 @@ DRC_CONSTRAINT DRC_TEST_PROVIDER_CREEPAGE::placeholderConstraint( int aNetCodeA,
 {
     PCB_TRACK bci1( m_board );
     PCB_TRACK bci2( m_board );
+
+    // Placeholders are never cached, so they must not flush the clearance cache either
+    bci1.SetFlags( ROUTER_TRANSIENT );
+    bci2.SetFlags( ROUTER_TRANSIENT );
     bci1.SetNetCode( aNetCodeA );
     bci2.SetNetCode( aNetCodeB );
     bci1.SetLayer( aLayer );
@@ -118,24 +129,37 @@ DRC_CONSTRAINT DRC_TEST_PROVIDER_CREEPAGE::placeholderConstraint( int aNetCodeA,
 }
 
 
+std::optional<DRC_CONSTRAINT> DRC_TEST_PROVIDER_CREEPAGE::netPairConstraint( int aNetCodeA, int aNetCodeB,
+                                                                             PCB_LAYER_ID aLayer )
+{
+    DRC_CONSTRAINT constraint = placeholderConstraint( aNetCodeA, aNetCodeB, aLayer );
+
+    // Unnetted copper may hold the orphaned net rather than net 0, and netclass comparisons tell them apart
+    if( aNetCodeA == NETINFO_LIST::UNCONNECTED || aNetCodeB == NETINFO_LIST::UNCONNECTED )
+    {
+        auto orphan = []( int aNet ) { return aNet == NETINFO_LIST::UNCONNECTED ? NETINFO_LIST::ORPHANED : aNet; };
+        DRC_CONSTRAINT orphaned = placeholderConstraint( orphan( aNetCodeA ), orphan( aNetCodeB ), aLayer );
+
+        if( orphaned.GetParentRule() != constraint.GetParentRule()
+            || orphaned.Value().Min() != constraint.Value().Min() )
+        {
+            return std::nullopt;
+        }
+    }
+
+    return constraint;
+}
+
+
 int DRC_TEST_PROVIDER_CREEPAGE::testCreepage( CREEPAGE_GRAPH& aGraph, int aNetCodeA, int aNetCodeB,
                                               PCB_LAYER_ID aLayer, double aMaxCreepage,
                                               bool aHasConditional )
 {
     // Placeholders at the origin never satisfy intersectsArea(), so conditional rules need a
     // worst-case target and a per-path resolve below. Path cost scales with target, hence the split
-    DRC_CONSTRAINT netConstraint;
-    double         target;
-
-    if( aHasConditional )
-    {
-        target = aMaxCreepage;
-    }
-    else
-    {
-        netConstraint = placeholderConstraint( aNetCodeA, aNetCodeB, aLayer );
-        target = netConstraint.Value().Min();
-    }
+    std::optional<DRC_CONSTRAINT> netConstraint =
+            aHasConditional ? std::nullopt : netPairConstraint( aNetCodeA, aNetCodeB, aLayer );
+    double target = netConstraint ? netConstraint->Value().Min() : aMaxCreepage;
 
     aGraph.SetTarget( target );
 
@@ -196,8 +220,8 @@ int DRC_TEST_PROVIDER_CREEPAGE::testCreepage( CREEPAGE_GRAPH& aGraph, int aNetCo
 
     DRC_CONSTRAINT constraint;
 
-    if( !aHasConditional )
-        constraint = netConstraint;
+    if( netConstraint )
+        constraint = *netConstraint;
     else if( item1 && item2 )
         constraint = m_drcEngine->EvalRules( CREEPAGE_CONSTRAINT, item1, item2, aLayer );
     else
@@ -287,8 +311,8 @@ int DRC_TEST_PROVIDER_CREEPAGE::testCreepage()
     if( maxConstraint <= 0 )
         return 0;
 
-    // No conditional rule means the per-pair placeholder target is exact and the graph stays tight
-    bool hasConditional = m_drcEngine->HasConditionalConstraint( CREEPAGE_CONSTRAINT );
+    // Conditions that read only nets resolve exactly on the per-pair placeholder, so the graph stays tight
+    bool hasConditional = m_drcEngine->HasItemDependentCondition( CREEPAGE_CONSTRAINT );
 
     if( ADVANCED_CFG::GetCfg().m_RealtimeCreepage )
         return testCreepageV2( netcodes, maxConstraint, hasConditional );
@@ -406,18 +430,9 @@ int DRC_TEST_PROVIDER_CREEPAGE::testCreepageV2( const std::vector<int>& aNetcode
 
                     // Conditional rules solve at worst-case so no path is pruned, then resolve
                     // from the conductors the engine returns; otherwise the placeholder is exact
-                    DRC_CONSTRAINT netConstraint;
-                    double         target;
-
-                    if( aHasConditional )
-                    {
-                        target = aMaxCreepage;
-                    }
-                    else
-                    {
-                        netConstraint = placeholderConstraint( aNet1, aNet2, layer );
-                        target = netConstraint.Value().Min();
-                    }
+                    std::optional<DRC_CONSTRAINT> netConstraint =
+                            aHasConditional ? std::nullopt : netPairConstraint( aNet1, aNet2, layer );
+                    double target = netConstraint ? netConstraint->Value().Min() : aMaxCreepage;
 
                     std::optional<CREEPAGE_RESULT> result =
                             engine.SolveNetPairWholeBoard( aNet1, aNet2, layer, target );
@@ -426,10 +441,9 @@ int DRC_TEST_PROVIDER_CREEPAGE::testCreepageV2( const std::vector<int>& aNetcode
                         continue;
 
                     DRC_CONSTRAINT constraint =
-                            aHasConditional
-                                    ? m_drcEngine->EvalRules( CREEPAGE_CONSTRAINT, result->m_itemA,
-                                                              result->m_itemB, layer )
-                                    : netConstraint;
+                            netConstraint ? *netConstraint
+                                          : m_drcEngine->EvalRules( CREEPAGE_CONSTRAINT, result->m_itemA,
+                                                                    result->m_itemB, layer );
                     double creepageValue = constraint.Value().Min();
 
                     if( creepageValue > 0 && result->m_distance - creepageValue < 0 )

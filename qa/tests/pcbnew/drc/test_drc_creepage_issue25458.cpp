@@ -17,10 +17,11 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-// Issue #25458: the creepage sweep's cheap bounding-box rejection walked the board's whole
-// connectivity list once per net pair per layer, costing O(nets^2 * layers * items)
+// Pins the creepage sweep's work counters so bbox rejection stays cached and net-only rule conditions
+// keep the tight per-pair target
 
 #include <algorithm>
+#include <array>
 #include <regex>
 
 #include <qa_utils/wx_utils/unit_test_utils.h>
@@ -53,57 +54,65 @@ struct DRC_CREEPAGE_ISSUE25458_FIXTURE
         }
     }
 
-    SETTINGS_MANAGER       m_settingsManager;
-    std::unique_ptr<BOARD> m_board;
+    // Runs creepage alone and returns its net/layer pair, bbox request and bbox computed counts
+    std::array<int, 3> runCreepage( const std::string& aBoard )
+    {
+        KI_TEST::LoadBoard( m_settingsManager, aBoard, m_board );
+
+        BOOST_REQUIRE_MESSAGE( m_board, "Failed to load board " << aBoard );
+
+        BOARD_DESIGN_SETTINGS& bds = m_board->GetDesignSettings();
+
+        BOOST_REQUIRE_MESSAGE( bds.m_DRCEngine, "DRC engine not initialized" );
+
+        for( int ii = DRCE_FIRST; ii <= DRCE_LAST; ++ii )
+            bds.m_DRCSeverities[ii] = SEVERITY::RPT_SEVERITY_IGNORE;
+
+        bds.m_DRCSeverities[DRCE_CREEPAGE] = SEVERITY::RPT_SEVERITY_ERROR;
+
+        WX_STRING_REPORTER log;
+        bds.m_DRCEngine->SetLogReporter( &log );
+
+        bds.m_DRCEngine->SetViolationHandler(
+                [&]( const std::shared_ptr<DRC_ITEM>& aItem, const VECTOR2I&, int,
+                     const std::function<void( PCB_MARKER* )>& )
+                {
+                    if( bds.GetSeverity( aItem->GetErrorCode() ) == SEVERITY::RPT_SEVERITY_ERROR )
+                        m_violations.push_back( aItem );
+                } );
+
+        bds.m_DRCEngine->RunTests( EDA_UNITS::MM, true, false );
+        bds.m_DRCEngine->ClearViolationHandler();
+        bds.m_DRCEngine->SetLogReporter( nullptr );
+
+        std::string logText = log.GetMessages().ToStdString();
+        std::smatch match;
+        std::regex  workRe( R"(Tested (\d+) creepage net/layer pairs; )"
+                            R"((\d+) net bounding box requests, (\d+) computed)" );
+
+        BOOST_REQUIRE_MESSAGE( std::regex_search( logText, match, workRe ),
+                               "Creepage sweep did not report its work counters:\n" << logText );
+
+        std::array<int, 3> counts = { std::stoi( match[1].str() ), std::stoi( match[2].str() ),
+                                      std::stoi( match[3].str() ) };
+
+        BOOST_TEST_MESSAGE( wxString::Format( "%d net/layer pairs, %d requests, %d computed, %d nets",
+                                              counts[0], counts[1], counts[2],
+                                              (int) m_board->GetNetInfo().GetNetCount() ) );
+
+        return counts;
+    }
+
+    SETTINGS_MANAGER                       m_settingsManager;
+    std::unique_ptr<BOARD>                 m_board;
+    std::vector<std::shared_ptr<DRC_ITEM>> m_violations;
 };
 
 
 BOOST_FIXTURE_TEST_CASE( CreepageNetBBoxWorkIssue25458, DRC_CREEPAGE_ISSUE25458_FIXTURE )
 {
-    KI_TEST::LoadBoard( m_settingsManager, "issue25458/issue25458", m_board );
-
-    BOOST_REQUIRE_MESSAGE( m_board, "Failed to load board issue25458" );
-
-    std::vector<std::shared_ptr<DRC_ITEM>> violations;
-    BOARD_DESIGN_SETTINGS&                 bds = m_board->GetDesignSettings();
-
-    BOOST_REQUIRE_MESSAGE( bds.m_DRCEngine, "DRC engine not initialized" );
-
-    for( int ii = DRCE_FIRST; ii <= DRCE_LAST; ++ii )
-        bds.m_DRCSeverities[ii] = SEVERITY::RPT_SEVERITY_IGNORE;
-
-    bds.m_DRCSeverities[DRCE_CREEPAGE] = SEVERITY::RPT_SEVERITY_ERROR;
-
-    WX_STRING_REPORTER log;
-    bds.m_DRCEngine->SetLogReporter( &log );
-
-    bds.m_DRCEngine->SetViolationHandler(
-            [&]( const std::shared_ptr<DRC_ITEM>& aItem, const VECTOR2I&, int,
-                 const std::function<void( PCB_MARKER* )>& )
-            {
-                if( bds.GetSeverity( aItem->GetErrorCode() ) == SEVERITY::RPT_SEVERITY_ERROR )
-                    violations.push_back( aItem );
-            } );
-
-    bds.m_DRCEngine->RunTests( EDA_UNITS::MM, true, false );
-    bds.m_DRCEngine->ClearViolationHandler();
-    bds.m_DRCEngine->SetLogReporter( nullptr );
-
-    std::string logText = log.GetMessages().ToStdString();
-    std::smatch match;
-    std::regex  workRe( R"(Tested (\d+) creepage net/layer pairs; )"
-                        R"((\d+) net bounding box requests, (\d+) computed)" );
-
-    BOOST_REQUIRE_MESSAGE( std::regex_search( logText, match, workRe ),
-                           "Creepage sweep did not report its work counters:\n" << logText );
-
-    int pairs = std::stoi( match[1].str() );
-    int requests = std::stoi( match[2].str() );
-    int computed = std::stoi( match[3].str() );
+    auto [pairs, requests, computed] = runCreepage( "issue25458/issue25458" );
     int nets = (int) m_board->GetNetInfo().GetNetCount();
-
-    BOOST_TEST_MESSAGE( wxString::Format( "%d net/layer pairs, %d requests, %d computed, %d nets",
-                                          pairs, requests, computed, nets ) );
 
     // Every rejection must still go through the cache, or the counters below measure nothing
     BOOST_REQUIRE_MESSAGE( requests > nets, "Creepage bypassed the net bounding box cache: only "
@@ -121,7 +130,7 @@ BOOST_FIXTURE_TEST_CASE( CreepageNetBBoxWorkIssue25458, DRC_CREEPAGE_ISSUE25458_
     std::vector<std::string> firedRules;
     std::regex               actualRe( R"(actual\s+([0-9]+\.[0-9]+)\s*mm)" );
 
-    for( const std::shared_ptr<DRC_ITEM>& v : violations )
+    for( const std::shared_ptr<DRC_ITEM>& v : m_violations )
     {
         BOOST_REQUIRE( v->GetViolatingRule() );
         firedRules.push_back( v->GetViolatingRule()->m_Name.ToStdString() );
@@ -147,4 +156,18 @@ BOOST_FIXTURE_TEST_CASE( CreepageNetBBoxWorkIssue25458, DRC_CREEPAGE_ISSUE25458_
 
     BOOST_CHECK_EQUAL_COLLECTIONS( firedRules.begin(), firedRules.end(), expectedRules.begin(),
                                    expectedRules.end() );
+}
+
+
+BOOST_FIXTURE_TEST_CASE( CreepageNetClassPairsIssue25458, DRC_CREEPAGE_ISSUE25458_FIXTURE )
+{
+    auto [pairs, requests, computed] = runCreepage( "issue25458_garland/issue25458_garland" );
+    int nets = (int) m_board->GetNetInfo().GetNetCount();
+
+    BOOST_REQUIRE_MESSAGE( requests > 0, "No creepage net pair reached the bbox check" );
+
+    // The rule is A.NetClass == 'MAINS' && B.NetClass != 'MAINS', so only the 7 MAINS nets against
+    // every other net on the 4 copper layers can have a positive target
+    BOOST_CHECK_MESSAGE( requests <= 2 * 7 * ( nets - 7 ) * 4,
+                         "Creepage tested " << requests / 2 << " of " << pairs << " net/layer pairs" );
 }

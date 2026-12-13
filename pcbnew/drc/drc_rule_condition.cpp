@@ -166,6 +166,12 @@ bool DRC_RULE_CONDITION::DependsOnItemGeometry() const
 }
 
 
+bool DRC_RULE_CONDITION::DependsOnlyOnNets() const
+{
+    return m_ucode && m_ucode->DependsOnlyOnNets();
+}
+
+
 bool DRC_RULE_CONDITION::RequiresPairItems() const
 {
     return m_ucode && m_ucode->RequiresPairItems();
