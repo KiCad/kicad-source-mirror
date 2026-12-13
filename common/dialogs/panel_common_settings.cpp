@@ -32,6 +32,7 @@
 #include <settings/common_settings.h>
 #include <settings/settings_manager.h>
 #include <widgets/std_bitmap_button.h>
+#include <widgets/ui_common.h>
 #include <wx/filedlg.h>
 
 #include <algorithm>
@@ -69,10 +70,26 @@ PANEL_COMMON_SETTINGS::PANEL_COMMON_SETTINGS( wxWindow* aParent ) :
 {
     m_canvasType->Clear();
 
+    int widestCanvas = 0;
+
     for( const CANVAS_CHOICE& choice : canvasChoices() )
+    {
         m_canvasType->Append( choice.label );
+        widestCanvas = std::max( widestCanvas, KIUI::GetTextSize( choice.label, m_canvasType ).x );
+    }
+
+    widestCanvas += m_canvasType->FromDIP( 34 );
+    m_canvasType->SetMinSize( wxSize( std::max( widestCanvas, m_canvasType->GetBestSize().x ), -1 ) );
 
     m_canvasType->SetSelection( 0 );
+
+    int widestAntialiasing = 0;
+
+    for( const wxString& choice : m_antialiasing->GetStrings() )
+        widestAntialiasing = std::max( widestAntialiasing, KIUI::GetTextSize( choice, m_antialiasing ).x );
+
+    widestAntialiasing += m_antialiasing->FromDIP( 34 );
+    m_antialiasing->SetMinSize( wxSize( std::max( widestAntialiasing, m_antialiasing->GetBestSize().x ), -1 ) );
 
     ShowFileManagerWidgets( ADVANCED_CFG::GetCfg().m_EnableLibDir );
 
