@@ -2159,7 +2159,7 @@ void SCH_IO_ALTIUM::ParseStorage( const ALTIUM_COMPOUND_FILE& aAltiumSchFile )
     if( reader.GetRemainingBytes() != 0 )
     {
         m_errorMessages.emplace( wxString::Format( _( "Storage file not fully parsed (%d bytes remaining)." ),
-                                                   reader.GetRemainingBytes() ),
+                                                   static_cast<int>( reader.GetRemainingBytes() ) ),
                                  RPT_SEVERITY_ERROR );
     }
 }

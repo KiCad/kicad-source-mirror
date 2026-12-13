@@ -952,8 +952,10 @@ bool footprintVsBoardStackup( const FOOTPRINT& aFp, const BOARD& aBoard, REPORTE
     {
         mismatch = true;
 
+        // size_t is wider than %lu on MSW
         if( aReporter )
-            aReporter->Report( wxString::Format( _( "Footprint has %lu layers not on board: %s" ), onlyInFp.count(),
+            aReporter->Report( wxString::Format( _( "Footprint has %lu layers not on board: %s" ),
+                                                 static_cast<unsigned long>( onlyInFp.count() ),
                                                  LAYER_UTILS::AccumulateNames( onlyInFp, &aBoard ) ) );
     }
 
@@ -966,7 +968,7 @@ bool footprintVsBoardStackup( const FOOTPRINT& aFp, const BOARD& aBoard, REPORTE
 
         if( aReporter )
             aReporter->Report( wxString::Format( _( "Board has %lu copper layers not in footprint: %s" ),
-                                                 cuOnlyInBoard.count(),
+                                                 static_cast<unsigned long>( cuOnlyInBoard.count() ),
                                                  LAYER_UTILS::AccumulateNames( cuOnlyInBoard, &aBoard ) ) );
     }
 
