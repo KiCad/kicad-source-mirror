@@ -292,6 +292,7 @@ DIALOG_PAD_PROPERTIES::DIALOG_PAD_PROPERTIES( PCB_BASE_FRAME* aParent, PAD& aPad
     // Update widgets
     wxUpdateUIEvent dummyUI;
     OnUpdateUI( dummyUI );
+    updateAllowedPadChamferCorners();
 
     // Post a dummy size event to force the pad preview panel to update the
     // view: actual size, best zoom ... after the frame is shown
@@ -566,6 +567,7 @@ void DIALOG_PAD_PROPERTIES::updateAllowedPadChamferCorners()
 {
     auto updateCheckBoxes = []( const std::vector<wxCheckBox*>& aCheckBoxes )
     {
+        // Only 2 diagonal corners are allowed
         for( size_t ii : { 0, 1, 2, 3 } )
         {
             bool disable = aCheckBoxes[( ii + 1 ) % 4]->IsChecked()
@@ -575,14 +577,46 @@ void DIALOG_PAD_PROPERTIES::updateAllowedPadChamferCorners()
 
             if( disable )
                 aCheckBoxes[ii]->SetValue( false );
+       }
+    };
+
+    auto updateCheckBoxesSingle = []( const std::vector<wxCheckBox*>& aCheckBoxes )
+    {
+        // Only one corner is allowed
+        for( size_t ii : { 0, 1, 2, 3 } )
+        {
+            bool disable = aCheckBoxes[( ii + 1 ) % 4]->IsChecked()
+                        || aCheckBoxes[( ii + 2 ) % 4]->IsChecked()
+                        || aCheckBoxes[( ii + 3 ) % 4]->IsChecked();
+
+            aCheckBoxes[ii]->Enable( !disable );
+
+            if( disable )
+                aCheckBoxes[ii]->SetValue( false );
+       }
+    };
+
+    auto enableCheckBoxes = []( const std::vector<wxCheckBox*>& aCheckBoxes )
+    {
+        for( size_t ii : { 0, 1, 2, 3 } )
+        {
+            aCheckBoxes[ii]->Enable( true );
         }
     };
 
     if( m_mixedChamferRatio.GetDoubleValue() > 50.0 )
         updateCheckBoxes( { m_cbTopLeft1, m_cbTopRight1, m_cbBottomRight1, m_cbBottomLeft1 } );
+    else
+        enableCheckBoxes( { m_cbTopLeft1, m_cbTopRight1, m_cbBottomRight1, m_cbBottomLeft1 } );
 
-    if( m_chamferRatio.GetDoubleValue() > 50.0 )
+    // For 100%,and square pad, only one corner is allowed, otherwise the pad has a null area
+    if( m_chamferRatio.GetDoubleValue() > 99.0 &&
+        m_previewPad->GetSize( m_editLayer ).x ==  m_previewPad->GetSize( m_editLayer ).y )
+        updateCheckBoxesSingle( { m_cbTopLeft, m_cbTopRight, m_cbBottomRight, m_cbBottomLeft } );
+    else if( m_chamferRatio.GetDoubleValue() > 50.0 )
         updateCheckBoxes( { m_cbTopLeft, m_cbTopRight, m_cbBottomRight, m_cbBottomLeft } );
+    else
+        enableCheckBoxes( { m_cbTopLeft, m_cbTopRight, m_cbBottomRight, m_cbBottomLeft } );
 }
 
 
@@ -609,13 +643,13 @@ void DIALOG_PAD_PROPERTIES::onCornerSizePercentChange( wxCommandEvent& event )
 
             if( ratioPercent < 0.0 )
             {
-                m_cornerRatio.SetDoubleValue( 0.0 );
-                m_mixedCornerRatio.SetDoubleValue( 0.0 );
+                m_cornerRatio.ChangeDoubleValue( 0.0 );
+                m_mixedCornerRatio.ChangeDoubleValue( 0.0 );
             }
             else if( ratioPercent > maxRatio * 100.0 )
             {
-                m_cornerRatio.SetDoubleValue( maxRatio * 100.0 );
-                m_mixedCornerRatio.SetDoubleValue( maxRatio * 100.0 );
+                m_cornerRatio.ChangeDoubleValue( maxRatio * 100.0 );
+                m_mixedCornerRatio.ChangeDoubleValue( maxRatio * 100.0 );
             }
 
             if( ctrl == m_cornerRatioCtrl )
@@ -636,13 +670,13 @@ void DIALOG_PAD_PROPERTIES::onCornerSizePercentChange( wxCommandEvent& event )
             // Clamp ratioPercent to acceptable value (0.0 to maxRatio)
             if( ratioPercent < 0.0 )
             {
-                m_chamferRatio.SetDoubleValue( 0.0 );
-                m_mixedChamferRatio.SetDoubleValue( 0.0 );
+                m_chamferRatio.ChangeDoubleValue( 0.0 );
+                m_mixedChamferRatio.ChangeDoubleValue( 0.0 );
             }
             else if( ratioPercent > maxRatio * 100.0 )
             {
-                m_chamferRatio.SetDoubleValue( maxRatio * 100.0 );
-                m_mixedChamferRatio.SetDoubleValue( maxRatio * 100.0 );
+                m_chamferRatio.ChangeDoubleValue( maxRatio * 100.0 );
+                m_mixedChamferRatio.ChangeDoubleValue( maxRatio * 100.0 );
             }
 
             if( ctrl == m_chamferRatioCtrl )
