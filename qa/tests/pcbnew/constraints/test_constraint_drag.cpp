@@ -25,6 +25,7 @@
 #include <qa_utils/wx_utils/unit_test_utils.h>
 #include <tool/tool_manager.h>
 #include <pcbnew_utils/board_test_utils.h>
+#include <settings/settings_manager.h>
 
 #include <board.h>
 #include <board_commit.h>
@@ -34,6 +35,8 @@
 #include <constraints/pcb_constraint.h>
 #include <constraints/board_constraint_adapter.h>
 #include <constraints/constraint_builder.h>
+
+#include "constraint_test_utils.h"
 
 
 BOOST_AUTO_TEST_SUITE( ConstraintSolverDrag )
@@ -2181,5 +2184,136 @@ BOOST_AUTO_TEST_CASE( BlockEditHonoursEveryEnumeratedAnchor )
     }
 }
 
+
+// Issue 25680 outline with one dimension endpoint off its bound corner, so the base is stale rather
+// than contradictory
+struct STALE_DIMENSION_FIXTURE
+{
+    static constexpr int CORNER = 3;
+
+    SETTINGS_MANAGER       settingsManager;
+    std::unique_ptr<BOARD> board;
+    PCB_SHAPE*             poly = nullptr;
+
+    STALE_DIMENSION_FIXTURE()
+    {
+        KI_TEST::LoadBoard( settingsManager, "issue25680", board );
+        BOOST_REQUIRE( board );
+
+        for( BOARD_ITEM* item : board->Drawings() )
+        {
+            if( item->Type() == PCB_SHAPE_T && static_cast<PCB_SHAPE*>( item )->GetShape() == SHAPE_T::POLY )
+                poly = static_cast<PCB_SHAPE*>( item );
+        }
+
+        BOOST_REQUIRE( poly );
+    }
+
+    PCB_DIMENSION_BASE* dimension( const char* aUuid )
+    {
+        PCB_DIMENSION_BASE* dim = dynamic_cast<PCB_DIMENSION_BASE*>( board->ResolveItem( KIID( aUuid ) ) );
+
+        BOOST_REQUIRE( dim );
+        return dim;
+    }
+
+    const SHAPE_LINE_CHAIN& outline() const { return poly->GetPolyShape().COutline( 0 ); }
+
+    std::vector<VECTOR2I> outlinePoints() const
+    {
+        std::vector<VECTOR2I> points;
+
+        for( int i = 0; i < outline().PointCount(); ++i )
+            points.push_back( outline().CPoint( i ) );
+
+        return points;
+    }
+
+    // Mirrors the point editor, which moves the grabbed corner before the session solves
+    CONSTRAINT_DIAGNOSIS drag( BOARD_CONSTRAINT_DRAG_SESSION& aSession, const VECTOR2I& aCursor )
+    {
+        BOOST_REQUIRE( aSession.Build( board.get(), { poly->m_Uuid, CONSTRAINT_ANCHOR::VERTEX, CORNER } ) );
+
+        poly->GetPolyShape().Outline( 0 ).SetPoint( CORNER, aCursor );
+
+        return aSession.Solve( aCursor, nullptr, {}, false, false );
+    }
+};
+
+
+BOOST_FIXTURE_TEST_CASE( DragPolyCornerBoundToDimensions, STALE_DIMENSION_FIXTURE )
+{
+    const VECTOR2I        cursor( 165 * MM, 20 * MM );
+    std::vector<VECTOR2I> before = outlinePoints();
+
+    BOARD_CONSTRAINT_DRAG_SESSION session;
+    CONSTRAINT_DIAGNOSIS          diag = drag( session, cursor );
+
+    BOOST_CHECK( diag.solved );
+    BOOST_CHECK_LE( ( outline().CPoint( CORNER ) - cursor ).EuclideanNorm(), 5000.0 );
+    BOOST_CHECK_LE( ( dimension( "37334b8d-f6c9-422f-b150-7d2c7641e1a9" )->GetStart() - cursor ).EuclideanNorm(),
+                    5000.0 );
+
+    for( int i = 0; i < outline().PointCount(); ++i )
+    {
+        if( i != CORNER )
+            BOOST_CHECK_LE( ( outline().CPoint( i ) - before[i] ).EuclideanNorm(), 5000.0 );
+    }
+}
+
+
+// A fixed dimension endpoint is held by the solver, so it must not be seeded onto its vertex
+BOOST_FIXTURE_TEST_CASE( StaleFixedDimensionEndpointIsNotSeeded, STALE_DIMENSION_FIXTURE )
+{
+    PCB_DIMENSION_BASE* dim = dimension( "d8437a11-edee-4a26-a3a5-35014325f241" );
+    const VECTOR2I      staleEnd = dim->GetEnd();
+
+    KI_TEST::addConstraint( *board, PCB_CONSTRAINT_TYPE::FIXED_POSITION, { { dim->m_Uuid, CONSTRAINT_ANCHOR::END } } );
+
+    std::vector<PCB_DIMENSION_BASE*> dimensions;
+
+    for( BOARD_ITEM* item : board->Drawings() )
+    {
+        if( PCB_DIMENSION_BASE* d = dynamic_cast<PCB_DIMENSION_BASE*>( item ) )
+            dimensions.push_back( d );
+    }
+
+    std::vector<PCB_CONSTRAINT*> constraints( board->Constraints().begin(), board->Constraints().end() );
+
+    BOARD_CONSTRAINT_ADAPTER adapter;
+    BOOST_REQUIRE( adapter.Build( { poly }, constraints, nullptr, dimensions ) );
+
+    adapter.SeedBoundDimensions( constraints );
+    adapter.Apply();
+
+    BOOST_CHECK_EQUAL( dim->GetEnd(), staleEnd );
+}
+
+
+// A refused drag leaves every item, the stale dimension included, where the board had it
+BOOST_FIXTURE_TEST_CASE( RefusedDragRestoresPreSeedGeometry, STALE_DIMENSION_FIXTURE )
+{
+    PCB_DIMENSION_BASE* stale = dimension( "d8437a11-edee-4a26-a3a5-35014325f241" );
+    PCB_DIMENSION_BASE* measured = dimension( "8bf6df9a-61c8-4942-b606-8c13ea6560a4" );
+
+    PCB_CONSTRAINT* length = KI_TEST::addConstraint( *board, PCB_CONSTRAINT_TYPE::FIXED_LENGTH,
+                                            { { measured->m_Uuid, CONSTRAINT_ANCHOR::START },
+                                              { measured->m_Uuid, CONSTRAINT_ANCHOR::END } },
+                                            100.0 * MM );
+    length->SetDriving( true );
+
+    const std::vector<VECTOR2I> before = outlinePoints();
+    const VECTOR2I              staleStart = stale->GetStart();
+    const VECTOR2I              staleEnd = stale->GetEnd();
+
+    BOARD_CONSTRAINT_DRAG_SESSION session;
+    CONSTRAINT_DIAGNOSIS          diag = drag( session, { 165 * MM, 20 * MM } );
+
+    BOOST_CHECK( session.HasBaseConflict() );
+    BOOST_CHECK( !diag.solved );
+    BOOST_CHECK( outlinePoints() == before );
+    BOOST_CHECK_EQUAL( stale->GetStart(), staleStart );
+    BOOST_CHECK_EQUAL( stale->GetEnd(), staleEnd );
+}
 
 BOOST_AUTO_TEST_SUITE_END()

@@ -2434,6 +2434,107 @@ int BOARD_CONSTRAINT_ADAPTER::DropStaleRelations()
 }
 
 
+void BOARD_CONSTRAINT_ADAPTER::SeedBoundDimensions( const std::vector<PCB_CONSTRAINT*>& aConstraints )
+{
+    struct BINDING
+    {
+        ANCHOR_PARAMS a;
+        ANCHOR_PARAMS b;
+        bool          aIsDimension;
+        bool          bIsDimension;
+    };
+
+    const std::set<KIID> unmapped( m_unmapped.begin(), m_unmapped.end() );
+
+    // A fixed point is held by dropping its params from the unknowns, so no residual would catch a move
+    std::set<int> fixedPoints;
+
+    for( const PCB_CONSTRAINT* constraint : aConstraints )
+    {
+        if( constraint->GetConstraintType() != PCB_CONSTRAINT_TYPE::FIXED_POSITION )
+            continue;
+
+        for( const CONSTRAINT_MEMBER& member : constraint->GetMembers() )
+        {
+            if( ANCHOR_PARAMS params = anchorParams( member ); params.IsValid() )
+                fixedPoints.insert( params.x );
+        }
+    }
+
+    auto isMovableDimension = [&]( const CONSTRAINT_MEMBER& aMember )
+    {
+        auto it = m_shapeVars.find( aMember.m_item );
+
+        if( it == m_shapeVars.end() || it->second.kind != SHAPE_KIND::POINT_PAIR
+            || ConstraintItemIsLocked( it->second.dimension ) )
+        {
+            return false;
+        }
+
+        ANCHOR_PARAMS params = anchorParams( aMember );
+
+        return params.IsValid() && !fixedPoints.contains( params.x );
+    };
+
+    std::vector<BINDING> bindings;
+
+    for( const PCB_CONSTRAINT* constraint : aConstraints )
+    {
+        const std::vector<CONSTRAINT_MEMBER>& members = constraint->GetMembers();
+
+        if( constraint->GetConstraintType() != PCB_CONSTRAINT_TYPE::COINCIDENT || members.size() != 2
+            || unmapped.contains( constraint->m_Uuid ) )
+        {
+            continue;
+        }
+
+        BINDING binding{ anchorParams( members[0] ), anchorParams( members[1] ), isMovableDimension( members[0] ),
+                         isMovableDimension( members[1] ) };
+
+        if( binding.a.IsValid() && binding.b.IsValid() && ( binding.aIsDimension || binding.bIsDimension ) )
+            bindings.push_back( binding );
+    }
+
+    // A dimension param is a source once it holds a shape position, which is true from the start
+    // for anything that is not a movable dimension
+    std::set<int> seeded;
+
+    auto isSource = [&]( const ANCHOR_PARAMS& aParams, bool aIsDimension )
+    {
+        return !aIsDimension || seeded.contains( aParams.x );
+    };
+
+    auto copyPoint = [&]( const ANCHOR_PARAMS& aFrom, const ANCHOR_PARAMS& aTo )
+    {
+        m_params[aTo.x] = m_params[aFrom.x];
+        m_params[aTo.y] = m_params[aFrom.y];
+        seeded.insert( aTo.x );
+    };
+
+    bool changed = true;
+
+    while( changed )
+    {
+        changed = false;
+
+        for( const BINDING& binding : bindings )
+        {
+            if( binding.bIsDimension && !seeded.contains( binding.b.x ) && isSource( binding.a, binding.aIsDimension ) )
+            {
+                copyPoint( binding.a, binding.b );
+                changed = true;
+            }
+            else if( binding.aIsDimension && !seeded.contains( binding.a.x )
+                     && isSource( binding.b, binding.bIsDimension ) )
+            {
+                copyPoint( binding.b, binding.a );
+                changed = true;
+            }
+        }
+    }
+}
+
+
 bool BOARD_CONSTRAINT_ADAPTER::QuantizedRelationsSatisfied()
 {
     SNAPSHOT snapshot = Snapshot();
@@ -3254,7 +3355,16 @@ void BOARD_CONSTRAINT_SESSION::reset()
 {
     m_adapter.reset();
     m_baseline.clear();
+    m_boardBaseline.clear();
     m_baseConflict = false;
+}
+
+
+void BOARD_CONSTRAINT_SESSION::applyBoardBaseline( const std::function<void( BOARD_ITEM* )>& aBeforeModify )
+{
+    m_adapter->Restore( m_boardBaseline );
+    m_adapter->Apply( aBeforeModify );
+    rewind();
 }
 
 
@@ -3278,6 +3388,8 @@ bool BOARD_CONSTRAINT_SESSION::buildCluster( BOARD* aBoard,
         return false;
 
     m_adapter = std::move( adapter );
+    m_boardBaseline = m_adapter->Snapshot();
+    m_adapter->SeedBoundDimensions( aConstraints );
     m_baseline = m_adapter->Snapshot();
     m_baseConflict = !m_adapter->CurrentRelationsSatisfied();
     return true;
@@ -3738,14 +3850,13 @@ CONSTRAINT_DIAGNOSIS BOARD_CONSTRAINT_DRAG_SESSION::Solve(
 
     if( m_baseConflict )
     {
-        m_adapter->Apply( notifyModify );
+        applyBoardBaseline( notifyModify );
         return m_adapter->Diagnose();
     }
 
     if( !m_adapter->Solve( m_dragged, aCursor, aStabilize, aEdited, aCoDragged ) )
     {
-        rewind();
-        m_adapter->Apply( notifyModify );
+        applyBoardBaseline( notifyModify );
         return diag;
     }
 
@@ -3753,6 +3864,7 @@ CONSTRAINT_DIAGNOSIS BOARD_CONSTRAINT_DRAG_SESSION::Solve(
 
     m_adapter->ApplyReferenceValues( aBeforeModify );
     m_baseline = m_adapter->Snapshot();
+    m_boardBaseline = m_baseline;
     diag = m_adapter->Diagnose();
     diag.solved = true;
 

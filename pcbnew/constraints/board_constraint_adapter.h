@@ -261,6 +261,16 @@ public:
      */
     int DropStaleRelations();
 
+    /**
+     * Move each unlocked dimension endpoint bound by a coincident to a shape point onto that point.
+     *
+     * A dimension only measures, so an endpoint a little off its binding is stale rather than a
+     * contradiction.  Dimension to dimension bindings inherit the position through the chain.
+     *
+     * @param aConstraints the constraints the adapter was built from.
+     */
+    void SeedBoundDimensions( const std::vector<PCB_CONSTRAINT*>& aConstraints );
+
 private:
     enum class SHAPE_KIND
     {
@@ -506,6 +516,10 @@ protected:
     /// Rewind to the state the next speculative solve starts from.
     bool rewind() { return m_adapter && m_adapter->Restore( m_baseline ); }
 
+    /// Write the geometry as the board held it before seeding, then rewind, so a refused solve
+    /// leaves every item as the user had it
+    void applyBoardBaseline( const std::function<void( BOARD_ITEM* )>& aBeforeModify );
+
     /// Seed a snap result at the cursor, rejecting a cluster that was already broken.
     SNAP_RESULT startResult( const SNAP_SOURCE_CONTEXT& aContext ) const;
 
@@ -521,6 +535,7 @@ protected:
     BOARD*                                    m_board = nullptr;
     std::unique_ptr<BOARD_CONSTRAINT_ADAPTER> m_adapter;
     BOARD_CONSTRAINT_ADAPTER::SNAPSHOT        m_baseline;
+    BOARD_CONSTRAINT_ADAPTER::SNAPSHOT        m_boardBaseline;
     bool                                      m_baseConflict = false;
 };
 
