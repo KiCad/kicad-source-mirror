@@ -331,6 +331,64 @@ BOOST_AUTO_TEST_CASE( HighlightedBBoxUnionsMultipleMatches )
 
 // CollectChangeBBoxes -------------------------------------------------------
 
+BOOST_AUTO_TEST_CASE( BuildChangeColorsSidesEachKind )
+{
+    DOCUMENT_DIFF diff;
+
+    ITEM_CHANGE added;
+    added.id = KIID_PATH( wxS( "/11111111-1111-1111-1111-111111111111" ) );
+    added.kind = CHANGE_KIND::ADDED;
+
+    ITEM_CHANGE removed;
+    removed.id = KIID_PATH( wxS( "/22222222-2222-2222-2222-222222222222" ) );
+    removed.kind = CHANGE_KIND::REMOVED;
+
+    ITEM_CHANGE modified;
+    modified.id = KIID_PATH( wxS( "/33333333-3333-3333-3333-333333333333" ) );
+    modified.kind = CHANGE_KIND::MODIFIED;
+
+    diff.changes = { added, removed, modified };
+
+    const DIFF_COLOR_THEME theme;
+    const CHANGE_COLORS    colors = BuildChangeColors( diff, theme );
+
+    // Added lands on the newer side only.
+    BOOST_CHECK_EQUAL( colors.reference.count( added.id.back() ), 0 );
+    BOOST_CHECK_EQUAL( colors.comparison.at( added.id.back() ), theme.added );
+
+    BOOST_CHECK_EQUAL( colors.reference.at( removed.id.back() ), theme.removed );
+    BOOST_CHECK_EQUAL( colors.comparison.at( removed.id.back() ), theme.removed );
+
+    BOOST_CHECK_EQUAL( colors.reference.at( modified.id.back() ), theme.modified );
+    BOOST_CHECK_EQUAL( colors.comparison.at( modified.id.back() ), theme.modified );
+
+    BOOST_CHECK_EQUAL( colors.categories.size(), 3 );
+}
+
+
+BOOST_AUTO_TEST_CASE( BuildChangeColorsRecursesIntoChildren )
+{
+    DOCUMENT_DIFF diff;
+
+    ITEM_CHANGE footprint;
+    footprint.id = KIID_PATH( wxS( "/aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa" ) );
+    footprint.kind = CHANGE_KIND::MODIFIED;
+
+    ITEM_CHANGE pad;
+    pad.id = KIID_PATH( wxS( "/bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb" ) );
+    pad.kind = CHANGE_KIND::ADDED;
+
+    footprint.children = { pad };
+    diff.changes = { footprint };
+
+    const DIFF_COLOR_THEME theme;
+    const CHANGE_COLORS    colors = BuildChangeColors( diff, theme );
+
+    BOOST_CHECK_EQUAL( colors.comparison.at( footprint.id.back() ), theme.modified );
+    BOOST_CHECK_EQUAL( colors.comparison.at( pad.id.back() ), theme.added );
+}
+
+
 BOOST_AUTO_TEST_CASE( CollectChangeBBoxesFlatList )
 {
     DOCUMENT_DIFF diff;

@@ -31,6 +31,7 @@
 #include <wx/log.h>
 
 #include <algorithm>
+#include <functional>
 #include <iterator>
 #include <map>
 
@@ -64,6 +65,46 @@ KIGFX::COLOR4D ThemeColorFor( const DIFF_COLOR_THEME& aTheme, CATEGORY aCategory
 
     wxFAIL_MSG( wxS( "Unknown CATEGORY" ) );
     return KIGFX::COLOR4D();
+}
+
+
+CHANGE_COLORS BuildChangeColors( const DOCUMENT_DIFF& aDiff, const DIFF_COLOR_THEME& aTheme )
+{
+    CHANGE_COLORS colors;
+
+    std::function<void( const ITEM_CHANGE& )> visit = [&]( const ITEM_CHANGE& aChange )
+    {
+        if( !aChange.id.empty() )
+        {
+            const KIID& kiid = aChange.id.back();
+            colors.categories[kiid] = CategoryFor( aChange.kind );
+
+            switch( aChange.kind )
+            {
+            case CHANGE_KIND::ADDED: colors.comparison[kiid] = aTheme.added; break;
+            case CHANGE_KIND::REMOVED:
+                colors.reference[kiid] = aTheme.removed;
+                colors.comparison[kiid] = aTheme.removed;
+                break;
+            case CHANGE_KIND::MODIFIED:
+                colors.reference[kiid] = aTheme.modified;
+                colors.comparison[kiid] = aTheme.modified;
+                break;
+            default:
+                colors.reference[kiid] = aTheme.conflict;
+                colors.comparison[kiid] = aTheme.conflict;
+                break;
+            }
+        }
+
+        for( const ITEM_CHANGE& child : aChange.children )
+            visit( child );
+    };
+
+    for( const ITEM_CHANGE& change : aDiff.changes )
+        visit( change );
+
+    return colors;
 }
 
 

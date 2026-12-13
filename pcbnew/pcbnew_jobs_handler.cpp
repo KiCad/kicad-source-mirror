@@ -5219,12 +5219,15 @@ int PCBNEW_JOBS_HANDLER::OpenDiffDialog( KICAD_DIFF::DOC_KIND aKind, const wxStr
         // beneath the change rectangles.
         const KICAD_DIFF::DIFF_COLOR_THEME theme;
 
+        const KICAD_DIFF::CHANGE_COLORS colors = KICAD_DIFF::BuildChangeColors( sides.diff, theme );
+
         DIALOG_KICAD_DIFF dlg(
                 parent, labelA, labelB, sides.diff, KICAD_DIFF::ExtractBoardGeometry( *boardA, theme.reference ),
                 KICAD_DIFF::ExtractBoardGeometry( *boardB, theme.comparison ),
-                [boardA, boardB, color = theme.reference]( WIDGET_DIFF_CANVAS& aCanvas, const KIID_PATH& )
+                [boardA, boardB, color = theme.reference, colors]( WIDGET_DIFF_CANVAS& aCanvas, const KIID_PATH& )
                 {
-                    KICAD_DIFF::ConfigurePcbDiffCanvasContext( aCanvas, boardA, boardB, color );
+                    KICAD_DIFF::ConfigurePcbDiffCanvasContext( aCanvas, boardA, boardB, color, colors.comparison, {},
+                                                               colors.categories );
                 } );
 
         progress.reset();

@@ -2056,46 +2056,11 @@ PCB_DIFF_VIEW buildPcbDiffView( BOARD* aLive, BOARD* aOther, const wxString& aOt
     view.referenceGeometry = KICAD_DIFF::ExtractBoardGeometry( *aLive, theme.reference );
     view.comparisonGeometry = KICAD_DIFF::ExtractBoardGeometry( *aOther, theme.comparison );
 
-    std::map<KIID, KIGFX::COLOR4D>       refOverrides;
-    std::map<KIID, KIGFX::COLOR4D>       compOverrides;
-    std::map<KIID, KICAD_DIFF::CATEGORY> kiidCategories;
-
-    std::function<void( const KICAD_DIFF::ITEM_CHANGE& )> collect =
-            [&]( const KICAD_DIFF::ITEM_CHANGE& aChange )
-            {
-                if( !aChange.id.empty() )
-                {
-                    const KIID& kiid = aChange.id.back();
-                    kiidCategories[kiid] = KICAD_DIFF::CategoryFor( aChange.kind );
-
-                    switch( aChange.kind )
-                    {
-                    case KICAD_DIFF::CHANGE_KIND::ADDED: compOverrides[kiid] = theme.added; break;
-                    case KICAD_DIFF::CHANGE_KIND::REMOVED:
-                        refOverrides[kiid] = theme.removed;
-                        compOverrides[kiid] = theme.removed;
-                        break;
-                    case KICAD_DIFF::CHANGE_KIND::MODIFIED:
-                        refOverrides[kiid] = theme.modified;
-                        compOverrides[kiid] = theme.modified;
-                        break;
-                    default:
-                        refOverrides[kiid] = theme.conflict;
-                        compOverrides[kiid] = theme.conflict;
-                        break;
-                    }
-                }
-
-                for( const KICAD_DIFF::ITEM_CHANGE& child : aChange.children )
-                    collect( child );
-            };
-
-    for( const KICAD_DIFF::ITEM_CHANGE& change : view.result.changes )
-        collect( change );
+    const KICAD_DIFF::CHANGE_COLORS colors = KICAD_DIFF::BuildChangeColors( view.result, theme );
 
     // Clone removed items from the live board because their originals are
     // pinned to the editor's VIEW.
-    for( const auto& [kiid, color] : refOverrides )
+    for( const auto& [kiid, color] : colors.reference )
     {
         if( color != theme.removed )
             continue;
@@ -2124,13 +2089,12 @@ PCB_DIFF_VIEW buildPcbDiffView( BOARD* aLive, BOARD* aOther, const wxString& aOt
         }
     }
 
-    view.switcher =
-            [other = aOther, color = theme.modified, overrides = compOverrides, extras = std::move( extraItems ),
-             categories = kiidCategories] ( WIDGET_DIFF_CANVAS& aCanvas, const KIID_PATH& )
-            {
-                KICAD_DIFF::ConfigurePcbDiffCanvasContext( aCanvas, nullptr, other, color, overrides, extras,
-                                                           categories );
-            };
+    view.switcher = [other = aOther, color = theme.modified, colors,
+                     extras = std::move( extraItems )]( WIDGET_DIFF_CANVAS& aCanvas, const KIID_PATH& )
+    {
+        KICAD_DIFF::ConfigurePcbDiffCanvasContext( aCanvas, nullptr, other, color, colors.comparison, extras,
+                                                   colors.categories );
+    };
 
     return view;
 }

@@ -441,6 +441,29 @@ KICOMMON_API KIGFX::COLOR4D ThemeColorFor( const DIFF_COLOR_THEME& aTheme, CATEG
 
 
 /**
+ * The colour each changed item draws in, and the category it belongs to.
+ *
+ * A removed item lives only in the older document and an added one only in the newer, so the
+ * two colour maps are not the same. The categories drive the canvas category filters.
+ */
+struct KICOMMON_API CHANGE_COLORS
+{
+    std::map<KIID, KIGFX::COLOR4D> reference;
+    std::map<KIID, KIGFX::COLOR4D> comparison;
+    std::map<KIID, CATEGORY>       categories;
+};
+
+
+/**
+ * Collect the colour of every changed item in aDiff, nested children included.
+ *
+ * A canvas given no colours draws every item in the neutral context grey, leaving only the
+ * overlay boxes to mark a change.
+ */
+KICOMMON_API CHANGE_COLORS BuildChangeColors( const DOCUMENT_DIFF& aDiff, const DIFF_COLOR_THEME& aTheme );
+
+
+/**
  * Build a DOCUMENT_POLYGON outlining a bounding box. Convenience for
  * extractors that want to emit an item's bbox as background context.
  * Returns an empty polygon (no points) when the box is degenerate so

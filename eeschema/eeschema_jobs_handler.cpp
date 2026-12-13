@@ -3222,6 +3222,8 @@ int EESCHEMA_JOBS_HANDLER::OpenDiffDialog( KICAD_DIFF::DOC_KIND aKind, const wxS
         const KICAD_DIFF::DOCUMENT_DIFF&   result = sides.diff;
         const KICAD_DIFF::DIFF_COLOR_THEME theme;
 
+        const KICAD_DIFF::CHANGE_COLORS colors = KICAD_DIFF::BuildChangeColors( result, theme );
+
         // A deleted item exists only in the reference schematic, so the comparison-side context cannot
         // draw it. Keyed by sheet path, or removing one instance of a shared sheet ghosts the others.
         std::map<KIID_PATH, std::set<KIID>> removedBySheet;
@@ -3236,54 +3238,54 @@ int EESCHEMA_JOBS_HANDLER::OpenDiffDialog( KICAD_DIFF::DOC_KIND aKind, const wxS
             }
         }
 
-        DIALOG_KICAD_DIFF dlg( parent, labelA, labelB, result,
-                               KICAD_DIFF::ExtractSchematicGeometry( *schA, theme.reference ),
-                               KICAD_DIFF::ExtractSchematicGeometry( *schB, theme.comparison ),
-                               [schA, schB, removedBySheet, color = theme.reference]( WIDGET_DIFF_CANVAS& aCanvas,
-                                                                                      const KIID_PATH&    aSheetPath )
-                               {
-                                   SCH_SCREEN* compScreen = schB ? schB->RootScreen() : nullptr;
+        DIALOG_KICAD_DIFF dlg(
+                parent, labelA, labelB, result, KICAD_DIFF::ExtractSchematicGeometry( *schA, theme.reference ),
+                KICAD_DIFF::ExtractSchematicGeometry( *schB, theme.comparison ),
+                [schA, schB, removedBySheet, color = theme.reference, colors]( WIDGET_DIFF_CANVAS& aCanvas,
+                                                                               const KIID_PATH&    aSheetPath )
+                {
+                    SCH_SCREEN* compScreen = schB ? schB->RootScreen() : nullptr;
 
-                                   if( !aSheetPath.empty() && schB )
-                                   {
-                                       if( auto sp = schB->Hierarchy().GetSheetPathByKIIDPath( aSheetPath, true ) )
-                                           compScreen = sp->LastScreen();
-                                   }
+                    if( !aSheetPath.empty() && schB )
+                    {
+                        if( auto sp = schB->Hierarchy().GetSheetPathByKIIDPath( aSheetPath, true ) )
+                            compScreen = sp->LastScreen();
+                    }
 
-                                   SCH_SCREEN* refScreen = schA ? schA->RootScreen() : nullptr;
+                    SCH_SCREEN* refScreen = schA ? schA->RootScreen() : nullptr;
 
-                                   if( !aSheetPath.empty() && schA )
-                                   {
-                                       if( auto sp = schA->Hierarchy().GetSheetPathByKIIDPath( aSheetPath, true ) )
-                                           refScreen = sp->LastScreen();
-                                   }
+                    if( !aSheetPath.empty() && schA )
+                    {
+                        if( auto sp = schA->Hierarchy().GetSheetPathByKIIDPath( aSheetPath, true ) )
+                            refScreen = sp->LastScreen();
+                    }
 
-                                   std::vector<KIGFX::VIEW_ITEM*> deletedItems;
-                                   auto                           removedHere = removedBySheet.find( aSheetPath );
+                    std::vector<KIGFX::VIEW_ITEM*> deletedItems;
+                    auto                           removedHere = removedBySheet.find( aSheetPath );
 
-                                   // The initial display passes an empty path for the root
-                                   // sheet, which the change ids name by uuid.
-                                   if( removedHere == removedBySheet.end() && aSheetPath.empty() && schA )
-                                   {
-                                       KIID_PATH rootPath;
-                                       rootPath.push_back( schA->Root().m_Uuid );
-                                       removedHere = removedBySheet.find( rootPath );
-                                   }
+                    // The initial display passes an empty path for the root
+                    // sheet, which the change ids name by uuid.
+                    if( removedHere == removedBySheet.end() && aSheetPath.empty() && schA )
+                    {
+                        KIID_PATH rootPath;
+                        rootPath.push_back( schA->Root().m_Uuid );
+                        removedHere = removedBySheet.find( rootPath );
+                    }
 
-                                   if( refScreen && removedHere != removedBySheet.end() )
-                                   {
-                                       for( SCH_ITEM* item : refScreen->Items() )
-                                       {
-                                           if( removedHere->second.count( item->m_Uuid ) )
-                                               deletedItems.push_back( item );
-                                       }
-                                   }
+                    if( refScreen && removedHere != removedBySheet.end() )
+                    {
+                        for( SCH_ITEM* item : refScreen->Items() )
+                        {
+                            if( removedHere->second.count( item->m_Uuid ) )
+                                deletedItems.push_back( item );
+                        }
+                    }
 
-                                   // Drawing the reference too would overlay the old and new
-                                   // versions of a moved item, so only its deleted items are used.
-                                   KICAD_DIFF::ConfigureSchDiffCanvasContext( aCanvas, nullptr, schB, color, {},
-                                                                              deletedItems, {}, nullptr, compScreen );
-                               } );
+                    // Drawing the reference too would overlay the old and new
+                    // versions of a moved item, so only its deleted items are used.
+                    KICAD_DIFF::ConfigureSchDiffCanvasContext( aCanvas, nullptr, schB, color, colors.comparison,
+                                                               deletedItems, colors.categories, nullptr, compScreen );
+                } );
 
         progress.reset();
         dlg.ShowModal();
