@@ -195,6 +195,44 @@ BOOST_AUTO_TEST_CASE( RemovingModifiedWireKeepsItsOriginalGeometry )
     }
 }
 
+// Cleanup leaves a wire alone while its deletion is pending
+// fails on revert, since cleanup merged the doomed wire into its neighbour and the drop lost it
+BOOST_AUTO_TEST_CASE( CleanupSkipsPendingRemoval )
+{
+    SETTINGS_MANAGER           settings;
+    std::unique_ptr<SCHEMATIC> schematic;
+    KI_TEST::LoadSchematic( settings, "issue26004/pic_programmer", schematic );
+    SCH_SCREEN* screen = schematic->GetCurrentScreen();
+
+    auto at =
+            []( int aX )
+            {
+                return VECTOR2I( schIUScale.MilsToIU( aX ), schIUScale.MilsToIU( -10000 ) );
+            };
+
+    SCH_LINE* doomed = new SCH_LINE( at( 0 ), LAYER_WIRE );
+    doomed->SetEndPoint( at( 100 ) );
+    screen->Append( doomed );
+
+    SCH_LINE* kept = new SCH_LINE( at( 200 ), LAYER_WIRE );
+    kept->SetEndPoint( at( 300 ) );
+    screen->Append( kept );
+
+    TOOL_MANAGER manager;
+    manager.SetEnvironment( schematic.get(), nullptr, nullptr, nullptr, nullptr );
+    SCH_COMMIT commit( &manager );
+
+    commit.Remove( doomed, screen );
+    commit.Modify( kept, screen );
+    kept->SetStartPoint( at( 80 ) );
+    screen->Update( kept );
+
+    schematic->CleanUp( &commit, screen );
+    commit.Revert();
+
+    BOOST_CHECK( screen->CheckIfOnDrawList( doomed ) );
+}
+
 // Removing a wire first edited into a graphic line still cleans up the wires it joined
 // fails on revert, since the push judged connectivity by the graphic line and skipped cleanup
 BOOST_AUTO_TEST_CASE( RemovedBranchKeepsItsConnectivity )

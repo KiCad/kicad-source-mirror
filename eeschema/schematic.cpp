@@ -2823,8 +2823,12 @@ void SCHEMATIC::CleanUp( SCH_COMMIT* aCommit, SCH_SCREEN* aScreen )
                 }
             };
 
+    // An item whose deletion is still pending in the commit is already gone as far as cleanup goes
     for( SCH_ITEM* item : aScreen->Items().OfType( SCH_JUNCTION_T ) )
     {
+        if( aCommit->IsRemoved( item, aScreen ) )
+            continue;
+
         if( !aScreen->IsExplicitJunctionAllowed( item->GetPosition() ) )
         {
             if( item->IsSelected() || item->HasFlag( SELECTED_BY_DRAG ) )
@@ -2840,7 +2844,10 @@ void SCHEMATIC::CleanUp( SCH_COMMIT* aCommit, SCH_SCREEN* aScreen )
         remove_item( item );
 
     for( SCH_ITEM* item : aScreen->Items().OfType( SCH_NO_CONNECT_T ) )
-        ncs.push_back( static_cast<SCH_NO_CONNECT*>( item ) );
+    {
+        if( !aCommit->IsRemoved( item, aScreen ) )
+            ncs.push_back( static_cast<SCH_NO_CONNECT*>( item ) );
+    }
 
     alg::for_all_pairs( junctions.begin(), junctions.end(),
                         [&]( SCH_JUNCTION* aFirst, SCH_JUNCTION* aSecond )
@@ -2902,6 +2909,9 @@ void SCHEMATIC::CleanUp( SCH_COMMIT* aCommit, SCH_SCREEN* aScreen )
 
         for( SCH_ITEM* item : aScreen->Items().OfType( SCH_LINE_T ) )
         {
+            if( aCommit->IsRemoved( item, aScreen ) )
+                continue;
+
             if( item->GetLayer() == LAYER_WIRE || item->GetLayer() == LAYER_BUS )
                 lines.push_back( static_cast<SCH_LINE*>( item ) );
         }

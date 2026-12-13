@@ -163,6 +163,12 @@ public:
     /// Returns status of an item.
     int GetStatus( EDA_ITEM* aItem, BASE_SCREEN *aScreen = nullptr );
 
+    /// True when \a aItem is staged for removal from \a aScreen, applied or not
+    bool IsRemoved( EDA_ITEM* aItem, BASE_SCREEN* aScreen = nullptr ) const
+    {
+        return m_deletedItems.contains( { aItem, aScreen } );
+    }
+
     EDA_ITEM* GetFirst() const { return m_entries.empty() ? nullptr : m_entries[0].m_item; }
 
     std::vector<std::pair<EDA_ITEM*, int>> StagedItems() const
