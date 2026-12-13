@@ -363,13 +363,12 @@ wxString SYMBOL_FIELDS_EDITOR_GRID_DATA_MODEL::getFieldResolvedLiveValue( const 
     // the symbol by giving them the correct value by resolving against the symbol
     if( IsGeneratedField( aFieldName ) )
     {
-        int                   depth = 0;
-        const SCH_SHEET_PATH& path = aRef.GetSheetPath();
+        int depth = 0;
 
         std::function<bool( wxString* )> symbolResolver =
                 [&]( wxString* token ) -> bool
                 {
-                    return aRef.GetSymbol()->ResolveTextVar( &path, token, m_currentVariant, depth + 1 );
+                    return aRef.GetSymbol()->ResolveTextVar( &aRef.GetSheetPath(), token, m_currentVariant, depth );
                 };
 
         return ResolveTextVars( aFieldName, &symbolResolver, depth );
@@ -392,7 +391,10 @@ wxString SYMBOL_FIELDS_EDITOR_GRID_DATA_MODEL::resolveTextVars( const SCH_REFERE
                 return aRef.GetSymbol()->ResolveTextVar( &aRef.GetSheetPath(), token, m_currentVariant, depth );
             };
 
-    return ResolveTextVars( aText, &symbolResolver, depth );
+    wxString result = ResolveTextVars( aText, &symbolResolver, depth );
+    FinalizeTextVarExpansion( result, FOR_GUI );
+
+    return result;
 }
 
 

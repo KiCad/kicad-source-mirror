@@ -795,7 +795,7 @@ wxString LIB_FIELDS_EDITOR_GRID_DATA_MODEL::getFieldResolvedLiveValue( LIB_SYMBO
         std::function<bool( wxString* )> libSymbolResolver =
                 [&]( wxString* token ) -> bool
                 {
-                    return aRef->ResolveTextVar( token, depth + 1 );
+                    return aRef->ResolveTextVar( token, depth );
                 };
 
         return ResolveTextVars( aFieldName, &libSymbolResolver, depth );
@@ -818,7 +818,9 @@ wxString LIB_FIELDS_EDITOR_GRID_DATA_MODEL::resolveTextVars( LIB_SYMBOL* const& 
                 return aLibSymbol->ResolveTextVar( token, depth );
             };
 
-    return ResolveTextVars( aText, &libSymbolResolver, depth );
+    wxString result = ResolveTextVars( aText, &libSymbolResolver, depth );
+    FinalizeTextVarExpansion( result, FOR_GUI );
+    return result;
 }
 
 

@@ -232,10 +232,11 @@ wxString LIB_SYMBOL::GetShownKeyWords( RESOLUTION_CONTEXT aContext, int aDepth )
     std::function<bool( wxString* )> libSymbolResolver =
             [&]( wxString* token ) -> bool
             {
-                return ResolveTextVar( token, aDepth + 1 );
+                return ResolveTextVar( token, aDepth );
             };
 
     text = ResolveTextVars( text, &libSymbolResolver, aDepth );
+    FinalizeTextVarExpansion( text, aContext );
 
     return text;
 }

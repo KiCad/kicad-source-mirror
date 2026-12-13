@@ -221,7 +221,10 @@ wxString PCB_TABLECELL::GetUnwrappedShownText( RESOLUTION_CONTEXT aContext, int 
     if( HasTextVars() && aContext != RAW_VALUE )
     {
         text = ResolveTextVars( text, &tableCellResolver, aDepth );
-        FinalizeTextVarExpansion( text, aContext );
+
+        // Only do this at the top level (aDepth == 0) to avoid premature unescaping in nested CELL() calls
+        if( aDepth == 0 )
+            FinalizeTextVarExpansion( text, aContext );
     }
 
     return text;

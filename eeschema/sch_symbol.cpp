@@ -2384,13 +2384,18 @@ const wxString SCH_SYMBOL::GetValue( const SCH_SHEET_PATH* aInstance, RESOLUTION
         auto resolve =
                 [&]( const wxString& aText ) -> wxString
                 {
+                    int depth = 0;
+
                     std::function<bool( wxString* )> resolver =
                             [&]( wxString* token ) -> bool
                             {
-                                return ResolveTextVar( aInstance, token, aVariantName, 1 );
+                                return ResolveTextVar( aInstance, token, aVariantName, depth );
                             };
 
-                    return ExpandTextVars( aText, &resolver, aContext );
+                    wxString result = ResolveTextVars( aText, &resolver, depth );
+                    FinalizeTextVarExpansion( result, aContext );
+
+                    return result;
                 };
 
         if( variant->m_Fields.contains( fieldName ) )
