@@ -1310,7 +1310,10 @@ void PLUGIN_CONTENT_MANAGER::RunBackgroundUpdate()
                 UPDATE_CANCELLER canceller( m_updateBackgroundJob );
 
                 if( m_installed.size() == 0 )
+                {
+                    m_availableUpdateCallback( 0 );
                     return;
+                }
 
                 int maxProgress = m_repository_list.size() + m_installed.size();
                 m_updateBackgroundJob->m_reporter->SetNumPhases( maxProgress );
