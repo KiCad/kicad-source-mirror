@@ -323,6 +323,10 @@ public:
     virtual ~CREEP_SHAPE() {}
 
     virtual int       GetRadius() const { return 0; };
+
+    /// Radius around GetPos() that encloses all of the shape's copper.
+    virtual int       GetBoundingRadius() const { return GetRadius(); };
+
     virtual EDA_ANGLE GetStartAngle() const { return EDA_ANGLE( 0 ); };
     virtual EDA_ANGLE GetEndAngle() const { return EDA_ANGLE( 0 ); };
     virtual VECTOR2I  GetStartPoint() const { return VECTOR2I( 0, 0 ); };
@@ -582,6 +586,7 @@ public:
         return angle;
     }
 
+    int    GetBoundingRadius() const override { return GetRadius() + m_width / 2; }
     double GetWidth() const { return m_width; };
     void   SetWidth( double aW ) { m_width = aW; };
 
