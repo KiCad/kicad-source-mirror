@@ -112,6 +112,12 @@ public:
     void AddPoint( const VECTOR2I& aPosition );
 
     /**
+     * Turn a polygon stored with its first point repeated at the end into a closed outline
+     * without that duplicate.
+     */
+    void NormalizeClosedPolygon();
+
+    /**
      * Set the arc from three points, or a two-point polyline when they are collinear.  The schematic
      * painter and writer handle polylines but not SEGMENT shapes.
      */
@@ -125,7 +131,7 @@ public:
     */
     std::vector<SHAPE*> MakeEffectiveShapes( bool aEdgeOnly = false ) const override
     {
-        return makeEffectiveShapes( aEdgeOnly, true );
+        return makeEffectiveShapes( aEdgeOnly );
     }
 
     void Plot( PLOTTER* aPlotter, bool aBackground, const SCH_PLOT_OPTS& aPlotOpts,

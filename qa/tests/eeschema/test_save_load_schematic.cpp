@@ -265,9 +265,8 @@ BOOST_AUTO_TEST_CASE( TestSaveLoadHatchedPolygonPreservesClosingEdge )
     polygon->AddPoint( VECTOR2I( schIUScale.MilsToIU( 1000 ), schIUScale.MilsToIU( 0 ) ) );
     polygon->AddPoint( VECTOR2I( schIUScale.MilsToIU( 500 ), schIUScale.MilsToIU( 1000 ) ) );
 
-    // Emulate the polygon tool's double-click closure artifact: the final point duplicates the
-    // previous one rather than the first.  Reload should normalize that back into an explicit
-    // closing segment while keeping the stored outline open.
+    // The old polygon tool left the final point duplicating the previous one rather than
+    // the first. Reload should turn that back into a closed outline.
     polygon->AddPoint( VECTOR2I( schIUScale.MilsToIU( 500 ), schIUScale.MilsToIU( 1000 ) ) );
 
     screen->Append( polygon.release() );
@@ -302,10 +301,9 @@ BOOST_AUTO_TEST_CASE( TestSaveLoadHatchedPolygonPreservesClosingEdge )
     BOOST_REQUIRE( loadedPolygon != nullptr );
 
     const SHAPE_LINE_CHAIN& outline = loadedPolygon->GetPolyShape().COutline( 0 );
-    BOOST_REQUIRE_EQUAL( outline.PointCount(), 4 );
-    BOOST_CHECK_EQUAL( outline.CLastPoint(), outline.CPoint( 0 ) );
-    BOOST_CHECK_NE( outline.CLastPoint(), outline.CPoint( outline.PointCount() - 2 ) );
-    BOOST_CHECK( !outline.IsClosed() );
+    BOOST_REQUIRE_EQUAL( outline.PointCount(), 3 );
+    BOOST_CHECK_NE( outline.CLastPoint(), outline.CPoint( 0 ) );
+    BOOST_CHECK( outline.IsClosed() );
 
     loadedPolygon->UpdateHatching();
     BOOST_CHECK( !loadedPolygon->GetHatchLines().empty() );
@@ -320,7 +318,7 @@ BOOST_AUTO_TEST_CASE( TestSaveLoadHatchedPolygonPreservesClosingEdge )
     BOOST_REQUIRE_EQUAL( segments.size(), 3 );
 
     const SEG& closingSeg = static_cast<SHAPE_SEGMENT*>( segments.back() )->GetSeg();
-    BOOST_CHECK_EQUAL( closingSeg.A, outline.CPoint( outline.PointCount() - 2 ) );
+    BOOST_CHECK_EQUAL( closingSeg.A, outline.CLastPoint() );
     BOOST_CHECK_EQUAL( closingSeg.B, outline.CPoint( 0 ) );
 
     for( SHAPE* segment : segments )

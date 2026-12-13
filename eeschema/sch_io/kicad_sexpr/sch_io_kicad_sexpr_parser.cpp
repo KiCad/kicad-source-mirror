@@ -2364,6 +2364,8 @@ SCH_SHAPE* SCH_IO_KICAD_SEXPR_PARSER::parseSymbolPolyLine()
         }
     }
 
+    poly->NormalizeClosedPolygon();
+
     return poly.release();
 }
 
@@ -4923,6 +4925,8 @@ SCH_SHAPE* SCH_IO_KICAD_SEXPR_PARSER::parseSchPolyLine()
             outline.SetPoint( outline.PointCount() - 1, outline.CPoint( 0 ) );
         }
     }
+
+    polyline->NormalizeClosedPolygon();
 
     return polyline.release();
 }

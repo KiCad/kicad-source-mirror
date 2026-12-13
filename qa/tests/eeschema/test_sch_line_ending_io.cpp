@@ -88,6 +88,22 @@ void checkEnding( const LINE_ENDING& aEnding, LINE_ENDING_STYLE aStyle, int aLen
 }
 
 
+std::unique_ptr<LIB_SYMBOL> roundTripSymbol( const wxString& aPath, const LIB_SYMBOL& aSymbol )
+{
+    SCH_IO_KICAD_SEXPR writer;
+
+    writer.CreateLibrary( aPath );
+    writer.SaveSymbol( aPath, std::make_unique<LIB_SYMBOL>( aSymbol ) );
+    writer.SaveLibrary( aPath );
+
+    SCH_IO_KICAD_SEXPR reader;
+    LIB_SYMBOL*        loaded = reader.LoadSymbol( aPath, aSymbol.GetName() );
+
+    // LoadSymbol hands back a symbol owned by the reader's cache, so copy it out.
+    return loaded ? std::make_unique<LIB_SYMBOL>( *loaded ) : nullptr;
+}
+
+
 SCH_SHAPE* findSymbolShape( LIB_SYMBOL* aSymbol, SHAPE_T aShape )
 {
     for( SCH_ITEM& item : aSymbol->GetDrawItems() )
@@ -158,6 +174,105 @@ BOOST_AUTO_TEST_CASE( SymbolLibraryLineEndingsRoundTrip )
     }
 }
 
+
+BOOST_AUTO_TEST_CASE( SymbolLibraryClosedPolygonRoundTrip )
+{
+    TEMP_SYMBOL_LIBRARY tempLib;
+
+    LIB_SYMBOL symbol( wxS( "ClosedPolygonSymbol" ) );
+    symbol.GetReferenceField().SetText( wxS( "U" ) );
+    symbol.GetValueField().SetText( symbol.GetName() );
+
+    auto* poly = new SCH_SHAPE( SHAPE_T::POLY, LAYER_DEVICE );
+    poly->SetStroke( STROKE_PARAMS( 254, LINE_STYLE::SOLID ) );
+
+    // What the polygon tool does: a click per vertex, then a double-click to close.
+    poly->BeginEdit( VECTOR2I( 0, 0 ) );
+    poly->CalcEdit( VECTOR2I( 2540, 0 ) );
+    poly->ContinueEdit( VECTOR2I( 2540, 0 ) );
+    poly->CalcEdit( VECTOR2I( 1270, 2540 ) );
+    poly->ContinueEdit( VECTOR2I( 1270, 2540 ) );
+    poly->EndEdit( true );
+
+    BOOST_REQUIRE_EQUAL( poly->GetPolyShape().COutline( 0 ).PointCount(), 3 );
+    BOOST_REQUIRE_MESSAGE( poly->IsClosed(), "Polygon tool did not produce a closed outline" );
+
+    symbol.AddDrawItem( poly, false );
+
+    std::unique_ptr<LIB_SYMBOL> loaded = roundTripSymbol( tempLib.Path(), symbol );
+    BOOST_REQUIRE( loaded );
+
+    SCH_SHAPE* reloaded = findSymbolShape( loaded.get(), SHAPE_T::POLY );
+    BOOST_REQUIRE_MESSAGE( reloaded, "Polygon was not reloaded from the library" );
+
+    const SHAPE_LINE_CHAIN& outline = reloaded->GetPolyShape().COutline( 0 );
+
+    BOOST_CHECK_MESSAGE( outline.IsClosed(), "Reloaded polygon no longer closes: the last edge is lost" );
+    BOOST_CHECK_EQUAL( outline.PointCount(), 3 );
+}
+
+
+BOOST_AUTO_TEST_CASE( SymbolLibraryOpenPolylineRoundTrip )
+{
+    TEMP_SYMBOL_LIBRARY tempLib;
+
+    LIB_SYMBOL symbol( wxS( "OpenPolylineSymbol" ) );
+    symbol.GetReferenceField().SetText( wxS( "U" ) );
+    symbol.GetValueField().SetText( symbol.GetName() );
+
+    auto* poly = new SCH_SHAPE( SHAPE_T::POLY, LAYER_DEVICE );
+    poly->SetStroke( STROKE_PARAMS( 254, LINE_STYLE::SOLID ) );
+    poly->AddPoint( VECTOR2I( 0, 0 ) );
+    poly->AddPoint( VECTOR2I( 2540, 0 ) );
+    poly->AddPoint( VECTOR2I( 1270, 2540 ) );
+
+    BOOST_REQUIRE( !poly->IsClosed() );
+
+    symbol.AddDrawItem( poly, false );
+
+    std::unique_ptr<LIB_SYMBOL> loaded = roundTripSymbol( tempLib.Path(), symbol );
+    BOOST_REQUIRE( loaded );
+
+    SCH_SHAPE* reloaded = findSymbolShape( loaded.get(), SHAPE_T::POLY );
+    BOOST_REQUIRE( reloaded );
+
+    const SHAPE_LINE_CHAIN& outline = reloaded->GetPolyShape().COutline( 0 );
+
+    BOOST_CHECK( !outline.IsClosed() );
+    BOOST_CHECK_EQUAL( outline.PointCount(), 3 );
+    BOOST_CHECK( outline.CLastPoint() != outline.CPoint( 0 ) );
+}
+
+
+BOOST_AUTO_TEST_CASE( SymbolLibraryPolylineWithEndingsStaysOpenWhenItReturnsToItsStart )
+{
+    TEMP_SYMBOL_LIBRARY tempLib;
+
+    LIB_SYMBOL symbol( wxS( "ReturningPolylineSymbol" ) );
+    symbol.GetReferenceField().SetText( wxS( "U" ) );
+    symbol.GetValueField().SetText( symbol.GetName() );
+
+    auto* poly = new SCH_SHAPE( SHAPE_T::POLY, LAYER_DEVICE );
+    poly->SetStroke( STROKE_PARAMS( 254, LINE_STYLE::SOLID ) );
+    poly->AddPoint( VECTOR2I( 0, 0 ) );
+    poly->AddPoint( VECTOR2I( 2540, 0 ) );
+    poly->AddPoint( VECTOR2I( 1270, 2540 ) );
+    poly->AddPoint( VECTOR2I( 0, 0 ) );
+    setEndings( poly );
+
+    symbol.AddDrawItem( poly, false );
+
+    std::unique_ptr<LIB_SYMBOL> loaded = roundTripSymbol( tempLib.Path(), symbol );
+    BOOST_REQUIRE( loaded );
+
+    SCH_SHAPE* reloaded = findSymbolShape( loaded.get(), SHAPE_T::POLY );
+    BOOST_REQUIRE( reloaded );
+
+    BOOST_CHECK( !reloaded->IsClosed() );
+    BOOST_CHECK_EQUAL( reloaded->GetPolyShape().COutline( 0 ).PointCount(), 4 );
+    checkEnding( reloaded->GetStartEnding(), LINE_ENDING_STYLE::ARROW, 508, 254, 76 );
+    checkEnding( reloaded->GetEndEnding(), LINE_ENDING_STYLE::ARROW_OPEN, 762, 508, 102 );
+}
 
 BOOST_AUTO_TEST_CASE( GraphicLineBoundingBoxIncludesLineEndings )
 {

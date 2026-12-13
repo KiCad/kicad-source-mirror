@@ -3290,6 +3290,10 @@ BOOST_AUTO_TEST_CASE( BinaryConnectivityAndGraphics )
                 for( const SOURCE_POINT& point : aGraphic.points )
                     expectedPoints.push_back( pagePoint( point, graphicsPageHeight ) );
 
+                // A polygon that returns to its start is stored closed, without the repeat.
+                if( expectedPoints.size() >= 4 && expectedPoints.back() == expectedPoints.front() )
+                    expectedPoints.pop_back();
+
                 if( shape->GetPolyPoints() != expectedPoints )
                     continue;
             }

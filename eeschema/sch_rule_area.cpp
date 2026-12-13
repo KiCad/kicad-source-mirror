@@ -26,7 +26,6 @@
 #include <erc/erc_item.h>
 #include <erc/erc_settings.h>
 #include <geometry/shape_segment.h>
-#include <geometry/shape_simple.h>
 #include <sch_line.h>
 #include <sch_marker.h>
 #include <sch_rtree.h>
@@ -122,43 +121,6 @@ bool SCH_RULE_AREA::Deserialize( const google::protobuf::Any& aContainer )
 std::vector<int> SCH_RULE_AREA::ViewGetLayers() const
 {
     return { LAYER_RULE_AREAS, LAYER_NOTES_BACKGROUND, LAYER_SELECTION_SHADOWS };
-}
-
-
-std::vector<SHAPE*> SCH_RULE_AREA::MakeEffectiveShapes( bool aEdgeOnly ) const
-{
-    std::vector<SHAPE*> effectiveShapes;
-    int                 width = GetEffectiveWidth();
-
-    switch( m_shape )
-    {
-    case SHAPE_T::POLY:
-        if( GetPolyShape().OutlineCount() == 0 ) // malformed/empty polygon
-            break;
-
-        for( int ii = 0; ii < GetPolyShape().OutlineCount(); ++ii )
-        {
-            const SHAPE_LINE_CHAIN& l = GetPolyShape().COutline( ii );
-
-            if( IsSolidFill() && !aEdgeOnly )
-                effectiveShapes.emplace_back( new SHAPE_SIMPLE( l ) );
-
-            if( width > 0 || !IsSolidFill() || aEdgeOnly )
-            {
-                int segCount = l.SegmentCount();
-
-                for( int jj = 0; jj < segCount; jj++ )
-                    effectiveShapes.emplace_back( new SHAPE_SEGMENT( l.CSegment( jj ), width ) );
-            }
-        }
-
-        break;
-
-    default:
-        return SCH_SHAPE::MakeEffectiveShapes( aEdgeOnly );
-    }
-
-    return effectiveShapes;
 }
 
 
