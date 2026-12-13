@@ -514,7 +514,7 @@ int DRAWING_TOOL::DrawLine( const TOOL_EVENT& aEvent )
     line->SetFlags( IS_NEW );
 
     if( aEvent.HasPosition() )
-        startingPoint = getViewControls()->GetCursorPosition( !aEvent.DisableGridSnapping() );
+        startingPoint = snapEventPosition( aEvent );
 
     TOOL_EVENT         originalEvent = aEvent;      // This can change out from under us when the event loop runs
     SCOPED_TOOL_PUSHER raii( m_frame, aEvent );
@@ -577,7 +577,7 @@ int DRAWING_TOOL::DrawRectangle( const TOOL_EVENT& aEvent )
     rect->SetFlags( IS_NEW );
 
     if( aEvent.HasPosition() )
-        startingPoint = getViewControls()->GetCursorPosition( !aEvent.DisableGridSnapping() );
+        startingPoint = snapEventPosition( aEvent );
 
     TOOL_EVENT         originalEvent = aEvent;      // This can change out from under us when the event loop runs
     SCOPED_TOOL_PUSHER raii( m_frame, aEvent );
@@ -3432,7 +3432,7 @@ bool DRAWING_TOOL::drawShape( const TOOL_EVENT& aTool, PCB_SHAPE** aGraphic, std
 VECTOR2I DRAWING_TOOL::snapEventPosition( const TOOL_EVENT& aEvent )
 {
     PCB_GRID_HELPER grid( m_toolMgr, m_frame->GetMagneticItemsSettings() );
-    grid.SetUseGrid( getView()->GetGAL()->GetGridSnapping() );
+    grid.SetUseGrid( getView()->GetGAL()->GetGridSnapping() && !aEvent.DisableGridSnapping() );
 
     SNAP_RESULT snap = grid.ResolveSnap( aEvent.Position(), LSET{ m_frame->GetActiveLayer() }, GRID_GRAPHICS );
 
@@ -4985,7 +4985,7 @@ int DRAWING_TOOL::runSimpleShapeDraw( const TOOL_EVENT& aEvent, SHAPE_T aShapeTy
     PCB_SHAPE* shape = makeShape();
 
     if( aEvent.HasPosition() )
-        startingPoint = getViewControls()->GetCursorPosition( !aEvent.DisableGridSnapping() );
+        startingPoint = snapEventPosition( aEvent );
 
     TOOL_EVENT         originalEvent = aEvent;     // This can change out from under us when the event loop runs
     SCOPED_TOOL_PUSHER raii( m_frame, originalEvent );

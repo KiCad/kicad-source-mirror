@@ -303,7 +303,7 @@ private:
     /**
      * Snap a tool event's position the way a click is snapped.
      *
-     * A hotkey start carries the raw mouse position, which becomes the first point of a managed shape.
+     * A hotkey start carries the raw mouse position, which becomes the first point of the new shape.
      */
     VECTOR2I snapEventPosition( const TOOL_EVENT& aEvent );
 
