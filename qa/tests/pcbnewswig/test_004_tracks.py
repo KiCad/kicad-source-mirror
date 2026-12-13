@@ -32,12 +32,14 @@ class TestTracks:
         dup_arc = arc.Duplicate()
         assert dup_arc.m_Uuid != arc.m_Uuid 
 
-    def test_vias(self):
+    def test_vias(self, capfd):
         vias = [t.Cast() for t in self.pcb.Tracks() if t.GetClass() == 'PCB_VIA']
         assert 2 == len(vias)
         via = sorted(vias, key=lambda t: [t.GetStart()[0], t.GetStart()[1]])[0]
         assert [29000000, 41000000] == [via.GetStart()[0], via.GetStart()[1]]
         assert 400000 == via.GetDrillValue()
+        assert 800000 == via.GetWidth()
+        assert 'called without a layer' not in capfd.readouterr().err
 
         dup_via = via.Duplicate()
         assert dup_via.m_Uuid != via.m_Uuid

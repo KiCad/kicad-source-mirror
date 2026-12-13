@@ -17,10 +17,21 @@
  */
 
 
-%include pcb_track_types.h
-%include pcb_track.h
-%rename(Get) operator   PCB_TRACK*;
 %{
 #include <pcb_track_types.h>
 #include <pcb_track.h>
 %}
+
+%include pcb_track_types.h
+
+// The layerless C++ overload asserts but pre-padstack scripts still call it
+%ignore PCB_VIA::GetWidth() const;
+%rename(GetWidth) PCB_VIA::GetLayerlessWidth;
+
+%include pcb_track.h
+%rename(Get) operator   PCB_TRACK*;
+
+%extend PCB_VIA
+{
+    int GetLayerlessWidth() const { return $self->GetWidth( PADSTACK::ALL_LAYERS ); }
+}
