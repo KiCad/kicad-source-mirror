@@ -2605,6 +2605,8 @@ void VIEW::Hide( VIEW_ITEM* aItem, bool aHide, bool aHideOverlay )
     else
         viewData->m_flags &= ~( HIDDEN | OVERLAY_HIDDEN );
 
+    MarkTargetDirty( TARGET_OVERLAY );
+
     Update( aItem, APPEARANCE );
 }
 
