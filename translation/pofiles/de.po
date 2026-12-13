@@ -43,9 +43,8 @@ msgstr ""
 "Project-Id-Version: KiCad i18n Deutsch\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-12-12 19:57+0000\n"
-"Last-Translator: Frank Sonnenberg "
-"<audiofrank@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-13 20:51+0000\n"
+"Last-Translator: \"Pferd O.\" <pferdob@users.noreply.hosted.weblate.org>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/kicad/master-"
 "source/de/>\n"
 "Language: de\n"
@@ -107,7 +106,7 @@ msgstr ""
 
 #: 3d-viewer/3d_canvas/create_layer_items.cpp:382
 msgid "Create tracks and vias"
-msgstr "Leiterbahnen und Durchkontaktierungen erstellen"
+msgstr "Leiterbahnen und Vias erstellen"
 
 #: 3d-viewer/3d_canvas/create_layer_items.cpp:1324
 msgid "Create zones"
@@ -128,7 +127,7 @@ msgstr "Polygone auf Kupferlagen vereinfachen"
 
 #: 3d-viewer/3d_canvas/create_layer_items.cpp:1837
 msgid "Calculating plated copper"
-msgstr "Kupferbeschichtung berechnen"
+msgstr "Beschichtetes Kupfer berechnen"
 
 #: 3d-viewer/3d_canvas/create_layer_items.cpp:1890
 #, c-format
@@ -248,7 +247,7 @@ msgstr "Lade ..."
 
 #: 3d-viewer/3d_rendering/raytracing/create_scene.cpp:443
 msgid "Building hit-test scene..."
-msgstr "Erstelle Hit-Test-Szene..."
+msgstr "Erstelle Hit-Test-Szene ..."
 
 #: 3d-viewer/3d_rendering/raytracing/create_scene.cpp:445
 msgid "Load Raytracing: board"
@@ -256,7 +255,7 @@ msgstr "Lade Raytracing: Platine"
 
 #: 3d-viewer/3d_rendering/raytracing/create_scene.cpp:679
 msgid "Building hit-test scene: layers..."
-msgstr "Erstelle Hit-Test-Szene: Lagen..."
+msgstr "Erstelle Hit-Test-Szene: Lagen ..."
 
 #: 3d-viewer/3d_rendering/raytracing/create_scene.cpp:681
 msgid "Load Raytracing: layers"
@@ -264,7 +263,7 @@ msgstr "Lade Raytracing: Lagen"
 
 #: 3d-viewer/3d_rendering/raytracing/create_scene.cpp:927
 msgid "Building hit-test scene: 3D models..."
-msgstr "Erstelle Hit-Test-Szene: 3D-Modelle..."
+msgstr "Erstelle Hit-Test-Szene: 3D-Modelle ..."
 
 #: 3d-viewer/3d_rendering/raytracing/create_scene.cpp:1124
 #, c-format
@@ -464,15 +463,15 @@ msgstr "Bauteile ohne 3D-Modelle anzeigen"
 
 #: 3d-viewer/3d_viewer/tools/eda_3d_actions.cpp:64
 msgid "Display a placeholder for footprints with missing 3D models"
-msgstr "Ein Platzhalter für Footprints ohne 3D-Modell anzeigen"
+msgstr "Einen Platzhalter für Footprints ohne 3D-Modell anzeigen"
 
 #: 3d-viewer/3d_viewer/tools/eda_3d_actions.cpp:70
 msgid "Copy 3D image to clipboard"
-msgstr "Kopiere 3D-Grafik in Zwischenablage"
+msgstr "3D-Grafik in Zwischenablage kopieren"
 
 #: 3d-viewer/3d_viewer/tools/eda_3d_actions.cpp:71
 msgid "Copy the current 3D image to the clipboard"
-msgstr "Kopiere aktuelle 3D-Ansicht in Zwischenablage"
+msgstr "Aktuelle 3D-Ansicht in die Zwischenablage kopieren"
 
 #: 3d-viewer/3d_viewer/tools/eda_3d_actions.cpp:78
 msgid "Export Image..."
@@ -611,7 +610,7 @@ msgstr "Realistische Materialien rendern"
 
 #: 3d-viewer/3d_viewer/tools/eda_3d_actions.cpp:298
 msgid "Use all material properties from each 3D model file"
-msgstr "Benutzt alle Materialeigenschaften der jeweiligen 3D-Modell-Datei"
+msgstr "Alle Materialeigenschaften der jeweiligen 3D-Modelldatei verwenden"
 
 #: 3d-viewer/3d_viewer/tools/eda_3d_actions.cpp:305
 msgid "Render Solid Colors"
@@ -985,7 +984,7 @@ msgstr "Von Positionsdatei ausgeschlossene Modelle"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:133
 msgid "Models marked DNP"
-msgstr "Nicht zu bestückende Bauteile"
+msgstr "Modelle nicht zu bestückender Bauteile"
 
 # Einen Bereich (gezeichnete Elemente) umgebendes Rechteck.
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:134
@@ -1069,7 +1068,7 @@ msgstr "Kupferfarben des Leiterplatteneditors verwenden"
 msgid ""
 "Use the board editor layer colors for copper layers (realtime renderer only)"
 msgstr ""
-"Lagenfarben des Platineneditors für Kupferlagen verwenden (nur Echtzeit-"
+"Lagenfarben des Leiterplatteneditors für Kupferlagen verwenden (nur Echtzeit-"
 "Renderer)"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:234
@@ -1110,11 +1109,11 @@ msgstr "Alle Kupferlagen verbergen"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:281
 msgid "Show All Inner Layers"
-msgstr "Alle inneren Lagen anzeigen"
+msgstr "Alle Innenlagen anzeigen"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:282
 msgid "Hide All Inner Layers"
-msgstr "Alle inneren Lagen verbergen"
+msgstr "Alle Innenlagen verbergen"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:668
 msgid "Left double click or middle click to change color"
@@ -1547,8 +1546,8 @@ msgstr "Blanke Kupferfarbe für unbeschichtetes Kupfer verwenden (langsam)"
 #: 3d-viewer/dialogs/panel_3D_display_options_base.cpp:45
 msgid "Use different colors for plated and unplated copper. (Slow)"
 msgstr ""
-"Verwende unterschiedliche Farben für unbeschichtetes und beschichtetes "
-"Kupfer. (Langsam)"
+"Unterschiedliche Farben für beschichtetes und unbeschichtetes Kupfer "
+"verwenden. (Langsam)"
 
 #: 3d-viewer/dialogs/panel_3D_display_options_base.cpp:52
 msgid "Material properties:"
@@ -1666,7 +1665,7 @@ msgstr "Kantenglättung deaktivieren"
 
 #: 3d-viewer/dialogs/panel_3D_opengl_options_base.cpp:88
 msgid "Disable thickness"
-msgstr "Linienstärke ausschalten"
+msgstr "Lagendicke ausschalten"
 
 #: 3d-viewer/dialogs/panel_3D_opengl_options_base.cpp:91
 msgid "Disable uVia holes"
@@ -1696,7 +1695,7 @@ msgstr ""
 
 #: 3d-viewer/dialogs/panel_3D_raytracing_options_base.cpp:57
 msgid "Number of Samples"
-msgstr "Anzahl der Punkte"
+msgstr "Anzahl der Samples"
 
 #: 3d-viewer/dialogs/panel_3D_raytracing_options_base.cpp:61
 msgid "Spread Factor %"
@@ -1741,7 +1740,7 @@ msgstr "Brechungen:"
 
 #: 3d-viewer/dialogs/panel_3D_raytracing_options_base.cpp:106
 msgid "Number of rays that will be cast to evaluate a refraction point"
-msgstr "Anzahl der Lichtstrahlen zur Auswertung des Reflexionspunkts"
+msgstr "Anzahl der Lichtstrahlen zur Auswertung des Brechungspunkts"
 
 #: 3d-viewer/dialogs/panel_3D_raytracing_options_base.cpp:114
 msgid "Number of bounces that a ray can hit reflective objects"
@@ -1754,7 +1753,7 @@ msgstr "Beleuchtungseinstellungen"
 
 #: 3d-viewer/dialogs/panel_3D_raytracing_options_base.cpp:137
 msgid "Ambient camera light:"
-msgstr "Umgebungslicht:"
+msgstr "Kamera-Umgebungslicht:"
 
 #: 3d-viewer/dialogs/panel_3D_raytracing_options_base.cpp:149
 msgid "Top light:"
@@ -1938,7 +1937,7 @@ msgstr "Platine und 3D-Modelle neu laden"
 
 #: common/api/api_handler.cpp:27
 msgid "Modification from API"
-msgstr "Änderung von API"
+msgstr "Änderung mittels API"
 
 #: common/api/api_plugin.cpp:58
 #, c-format
@@ -1948,11 +1947,11 @@ msgstr "Ungültige Plugin-Konfiguration unter \"%s\": %s"
 #: common/api/api_plugin.cpp:73
 #, c-format
 msgid "invalid plugin runtime: %s"
-msgstr "Ungültige ausführbare Datei: %s"
+msgstr "Ungültige Plugin-Laufzeitumgebung: %s"
 
 #: common/api/api_plugin.cpp:105
 msgid "could not read plugin configuration file"
-msgstr "Konnte Plugin-Konfigurationsdatei nicht laden"
+msgstr "Konnte Plugin-Konfigurationsdatei nicht lesen"
 
 #: common/api/api_plugin.cpp:123
 #, c-format
@@ -2046,7 +2045,7 @@ msgstr "Prozess konnte nicht erstellt werden"
 
 #: common/background_jobs_monitor.cpp:95
 msgid "Background Jobs"
-msgstr "Hintergrund-Jobs"
+msgstr "Hintergrundaufträge"
 
 #: common/bitmap_tracing.cpp:161
 msgid "Error allocating memory for potrace bitmap"
@@ -2084,11 +2083,11 @@ msgid ""
 "interpreted as 'False'"
 msgstr ""
 "Der Wert \"%s\" konnte nicht korrekt in einen Wahrheitswert gewandelt "
-"werden; er wurde als \"falsch\" interpretiert"
+"werden; er wurde als \"Falsch\" interpretiert"
 
 #: common/common.cpp:511 pcbnew/dialogs/dialog_board_reannotate.cpp:286
 msgid "unannotated footprint"
-msgstr "Nicht annotierte Footprints"
+msgstr "nicht annotierter Footprint"
 
 #: common/common.cpp:730
 #, c-format
@@ -2232,62 +2231,62 @@ msgstr "&Nein"
 
 #: common/database/access_engine_mutex.cpp:42
 msgid "The Access database engine is busy with another library"
-msgstr "Die Access Datenbank ist mit einer anderen Bibliothek beschäftigt"
+msgstr "Die Access Database Engine ist mit einer anderen Bibliothek beschäftigt"
 
 #: common/database/ace_backend.cpp:1633
 msgid ""
 "still checking for the Microsoft Access Database Engine; try again in a "
 "moment"
 msgstr ""
-"suche noch immer die Microsoft Access Datenbank; versuchen sie es etwas "
-"später nochmals"
+"Suche nach der Microsoft Access Database Engine läuft noch; versuchen Sie es "
+"gleich noch einmal"
 
 #: common/database/ace_backend.cpp:1639
 msgid ""
 "the Microsoft Access Database Engine (64-bit) is not installed; download it "
 "from https://www.microsoft.com/en-us/download/details.aspx?id=54920"
 msgstr ""
-"Die Microsoft Access Database Engine (64-bit) ist nicht installiert; lade "
-"sie herunter von https://www.microsoft.com/en-us/download/"
-"details.aspx?id=54920"
+"Die Microsoft Access Database Engine (64-bit) ist nicht installiert; laden "
+"Sie sie von https://www.microsoft.com/en-us/download/details.aspx?id=54920 "
+"herunter"
 
 #: common/database/ace_backend.cpp:1677 common/database/sqlite_backend.cpp:991
 #, c-format
 msgid "database file %s was not found"
-msgstr "Datenbank-Datei %s wurde nicht gefunden"
+msgstr "Datenbankdatei %s wurde nicht gefunden"
 
 #: common/database/ace_backend.cpp:1681
 #, c-format
 msgid "database file %s is locked by another user"
-msgstr "Datenbank-Datei %s ist von einem anderen Benutzer gesperrt"
+msgstr "Datenbankdatei %s ist von einem anderen Benutzer gesperrt"
 
 #: common/database/ace_backend.cpp:1685
 #, c-format
 msgid "the password for database file %s is missing or wrong"
-msgstr "Das Passwort der Datenbank-Datei %s ist falsch oder es fehlt"
+msgstr "Das Passwort der Datenbankdatei %s ist falsch oder es fehlt"
 
 #: common/database/ace_backend.cpp:1689
 #, c-format
 msgid "database file %s could not be reached"
-msgstr "Datenbank \"%s\" konnte nicht erreicht werden"
+msgstr "Datenbankdatei %s konnte nicht erreicht werden"
 
 #: common/database/ace_backend.cpp:1692
 #, c-format
 msgid "database file %s could not be read"
-msgstr "Datenbank \"%s\" konnte nicht gelesen werden"
+msgstr "Datenbankdatei %s konnte nicht gelesen werden"
 
 #: common/database/ace_backend.cpp:1720 common/database/sqlite_backend.cpp:1062
 msgid "not connected to a database"
-msgstr "nicht mit einer Datenbank verbunden"
+msgstr "Mit keiner Datenbank verbunden"
 
 #: common/database/ace_backend.cpp:1829 common/database/sqlite_backend.cpp:1096
 msgid "no database file is set"
-msgstr "Es ist keine Datenbank-Datei gewählt"
+msgstr "Es ist keine Datenbankdatei gewählt"
 
 #: common/database/ace_backend.cpp:2084
 #, c-format
 msgid "the read of table %s was stopped"
-msgstr "lesen der Tabelle %s wurde gestoppt"
+msgstr "Lesen der Tabelle %s wurde gestoppt"
 
 #: common/database/ace_backend.cpp:2265
 #, c-format
@@ -2299,12 +2298,12 @@ msgstr ""
 #: common/database/database_backend.cpp:59
 #, c-format
 msgid "source type '%s' is only available on Windows"
-msgstr "Quelltyp ‚%s‘ ist nur unter Windows verfügbar"
+msgstr "Quelltyp \"%s\" ist nur unter Windows verfügbar"
 
 #: common/database/database_backend.cpp:67
 #, c-format
 msgid "unknown source type '%s'"
-msgstr "unbekannter Quelltyp \"%s\""
+msgstr "Unbekannter Quelltyp \"%s\""
 
 #: common/database/db_backend_support.cpp:38
 #, c-format
@@ -2319,7 +2318,7 @@ msgstr "%s ist mit einer früheren Anfrage beschäftigt"
 #: common/database/db_backend_support.cpp:46
 #, c-format
 msgid "could not start a thread to read %s"
-msgstr "konnte keinen Thread zum Lesen von %s starten"
+msgstr "Konnte keinen Thread zum Lesen von %s starten"
 
 #: common/database/db_backend_support.cpp:50
 #, c-format
@@ -2500,7 +2499,7 @@ msgstr "Interner Fehler"
 #, c-format
 msgid "Design block library '%s' is not in the design block library table."
 msgstr ""
-"Designblockbibliothek \"%s\" ist nicht in der Designblockbibliothek-Tabelle."
+"Designblockbibliothek \"%s\" ist nicht in der Designblock-Bibliothekstabelle."
 
 #: common/design_block_library_adapter.cpp:225
 #: eeschema/sch_io/geda/sch_io_geda.cpp:3647
@@ -2534,7 +2533,7 @@ msgstr "Global"
 #: common/design_block_library_adapter.cpp:262
 #, c-format
 msgid "Design block library '%s' is disabled in the library table."
-msgstr "Designblockbibliothek \"%s\" ist in Bibliothekstabelle deaktiviert."
+msgstr "Designblockbibliothek \"%s\" ist in der Bibliothekstabelle deaktiviert."
 
 #: common/design_block_library_adapter.cpp:268
 #, c-format
@@ -2620,7 +2619,7 @@ msgstr "Bugtracker"
 
 #: common/dialog_about/AboutDialog_main.cpp:1107
 msgid "Report or examine bugs - "
-msgstr "Melde oder prüfe Fehler - "
+msgstr "Fehler melden oder einsehen - "
 
 #: common/dialog_about/AboutDialog_main.cpp:1113
 msgid "KiCad users group and community"
@@ -2640,11 +2639,11 @@ msgstr "GNU General Public License (GPL) Version 3 oder neuer"
 
 #: common/dialog_about/AboutDialog_main.cpp:1153
 msgid "Lead Development Team"
-msgstr "Entwicklungsleitung Team"
+msgstr "Kern-Entwicklungsteam"
 
 #: common/dialog_about/AboutDialog_main.cpp:1154
 msgid "Lead Development Alumni"
-msgstr "Entwicklungsleitung Ehemalige"
+msgstr "Ehemalige Hauptentwickler"
 
 #: common/dialog_about/AboutDialog_main.cpp:1155
 msgid "Additional Contributions By"
@@ -2742,8 +2741,8 @@ msgstr "Lizenz"
 #: common/dialog_about/dialog_about.cpp:254
 msgid "Could not open clipboard to write version information."
 msgstr ""
-"Konnte nicht auf die Zwischenablage zugreifen, um die Versionsbezeichnung "
-"einzufügen."
+"Konnte die Zwischenablage nicht öffnen, um die Versionsinformationen zu "
+"schreiben."
 
 #: common/dialog_about/dialog_about.cpp:255
 msgid "Clipboard Error"
@@ -2824,8 +2823,8 @@ msgid ""
 "Note: complete netclass assignments can be edited in Schematic Setup > "
 "Project."
 msgstr ""
-"Hinweis: Vollständige Netzklassenzuordnungen können in Schaltplan einrichten "
-"> Projekt bearbeitet werden."
+"Hinweis: Vollständige Netzklassenzuweisungen können in Schaltplan "
+"einrichten > Projekt bearbeitet werden."
 
 #: common/dialogs/dialog_assign_netclass_base.h:55
 msgid "Add Netclass Assignment"
@@ -2998,8 +2997,8 @@ msgid ""
 "This path was defined  externally to the running process and\n"
 "will only be temporarily overwritten."
 msgstr ""
-"Dieser Pfad wurde bereits extern durch einen laufenden Prozess\n"
-"definiert und wird nur temporär überschrieben."
+"Dieser Pfad wurde außerhalb des laufenden Prozesses definiert und\n"
+"wird nur temporär überschrieben."
 
 #: common/dialogs/dialog_configure_paths.cpp:348
 msgid ""
@@ -3011,7 +3010,8 @@ msgid ""
 msgstr ""
 "Beim nächsten Start von KiCad werden alle schon definierten Pfade\n"
 "berücksichtigt und alle Einstellungen aus der Pfadkonfiguration werden\n"
-"ignoriert. Wenn Sie dieses Verhalten nicht möchten benennen Sie in Konflikt\n"
+"ignoriert. Wenn Sie dieses Verhalten nicht möchten, benennen Sie in "
+"Konflikt\n"
 "stehende Einträge um oder entfernen Sie Definitionen von externen\n"
 "Umgebungsvariablen in Ihrem System."
 
@@ -3028,11 +3028,11 @@ msgid ""
 "over the ones defined in this table.  This means the values in this table "
 "are ignored."
 msgstr ""
-"Geben Sie den Namen und den Pfad für jede Umgebungsvariable ein.  Graue "
-"Einträge sind Namen die extern durch das System oder durch den Benutzer "
-"definiert wurden.  Extern oder durch den Benutzer definierte "
-"Umgebungsvariablen haben Vorrang vor den in dieser Tabelle definierten "
-"Werten.  D.h., die Werte in dieser Tabelle werden ignoriert."
+"Geben Sie den Namen und den Wert für jede Umgebungsvariable ein.  Graue "
+"Einträge sind Namen, die extern auf System- oder Benutzerebene definiert "
+"wurden.  Auf System- oder Benutzerebene definierte Umgebungsvariablen haben "
+"Vorrang vor denen, die in dieser Tabelle definiert sind.  D.h., die Werte in "
+"dieser Tabelle werden ignoriert."
 
 #: common/dialogs/dialog_configure_paths.cpp:448
 msgid ""
@@ -3040,8 +3040,8 @@ msgid ""
 "field will only accept upper case letters, digits, and the underscore "
 "characters."
 msgstr ""
-"Um sicher zu stellen, dass Namen von Variablen auf allen Plattformen gültig "
-"sind, werden für das Namensfeld nur Großbuchstaben, Zahlen und der "
+"Um sicherzustellen, dass Namen von Umgebungsvariablen auf allen Plattformen "
+"gültig sind, werden für das Namensfeld nur Großbuchstaben, Ziffern und der "
 "Unterstrich akzeptiert."
 
 #: common/dialogs/dialog_configure_paths_base.cpp:23
@@ -3233,7 +3233,7 @@ msgstr "Schlüsselwörter:"
 #: pcbnew/dialogs/dialog_drill_groups_base.cpp:97
 #: pcbnew/dialogs/dialog_footprint_properties_fp_editor_base.cpp:120
 msgid "Description:"
-msgstr "Bezeichnung:"
+msgstr "Beschreibung:"
 
 #: common/dialogs/dialog_design_block_properties_base.h:69
 msgid "Design Block Properties"
@@ -3366,7 +3366,7 @@ msgstr "Feldname %s ist bereits vorhanden."
 
 #: common/dialogs/dialog_fields_table.cpp:1411
 msgid "Bill of Materials Output File"
-msgstr "Stückliste-Ausgabedatei"
+msgstr "Stücklisten-Ausgabedatei"
 
 #: common/dialogs/dialog_fields_table.cpp:1422
 #: eeschema/dialogs/dialog_plot_schematic.cpp:230
@@ -3377,8 +3377,8 @@ msgid ""
 "Do you want to use a path relative to\n"
 "'%s'?"
 msgstr ""
-"Soll ein Pfad relativ zu \"%s\" verwendet\n"
-"werden?"
+"Soll ein Pfad relativ zu\n"
+"\"%s\" verwendet werden?"
 
 #: common/dialogs/dialog_fields_table.cpp:1426
 msgid "Cannot make path relative (target volume different from file volume)!"
@@ -3446,12 +3446,12 @@ msgstr "Konnte Pfad \"%s\" nicht öffnen/erstellen."
 #: common/dialogs/dialog_fields_table.cpp:1492
 #, c-format
 msgid "Could not create BOM output '%s'."
-msgstr "Konnte Stückliste-Ausgabe \"%s\" nicht erstellen."
+msgstr "Konnte Stücklistenausgabe \"%s\" nicht erstellen."
 
 #: common/dialogs/dialog_fields_table.cpp:1501
 #, c-format
 msgid "Could not write BOM output '%s'."
-msgstr "Konnte Stückliste-Ausgabe \"%s\" nicht schreiben."
+msgstr "Konnte Stücklistenausgabe \"%s\" nicht schreiben."
 
 #: common/dialogs/dialog_fields_table.cpp:1515
 #, c-format
@@ -3461,12 +3461,12 @@ msgstr "Stückliste wurde in \"%s\" geschrieben"
 #: common/dialogs/dialog_fields_table.cpp:1889
 #: common/dialogs/dialog_fields_table.cpp:2237
 msgid "BOM preset name:"
-msgstr "Name der Stückliste-Voreinstellung:"
+msgstr "Name der Stücklisten-Voreinstellung:"
 
 #: common/dialogs/dialog_fields_table.cpp:1889
 #: common/dialogs/dialog_fields_table.cpp:2237
 msgid "Save BOM Preset"
-msgstr "Stückliste-Voreinstellung speichern"
+msgstr "Stücklisten-Voreinstellung speichern"
 
 #: common/dialogs/dialog_fields_table.cpp:1915
 #: common/dialogs/dialog_fields_table.cpp:2263
@@ -3491,7 +3491,7 @@ msgstr "Feld"
 #: common/dialogs/dialog_fields_table_base.cpp:56
 #: common/dialogs/fields_view_controls_grid_data_model.cpp:29
 msgid "BOM Name"
-msgstr "BOM-Name"
+msgstr "Stücklistenname"
 
 #: common/dialogs/dialog_fields_table_base.cpp:57
 #: common/dialogs/fields_view_controls_grid_data_model.cpp:30
@@ -3512,7 +3512,7 @@ msgstr "Feld hinzufügen"
 
 #: common/dialogs/dialog_fields_table_base.cpp:84
 msgid "Rename selected field"
-msgstr "Ausgewähltes Netz umbenennen"
+msgstr "Ausgewähltes Feld umbenennen"
 
 #: common/dialogs/dialog_fields_table_base.cpp:92
 msgid "Remove selected field"
@@ -3520,7 +3520,7 @@ msgstr "Gewähltes Feld entfernen"
 
 #: common/dialogs/dialog_fields_table_base.cpp:105
 msgid "View presets:"
-msgstr "Voreinstellungen anzeigen:"
+msgstr "Ansichts-Voreinstellungen:"
 
 #: common/dialogs/dialog_fields_table_base.cpp:112
 #: common/dialogs/dialog_fields_table_base.cpp:342
@@ -3629,7 +3629,7 @@ msgstr "Referenz-Trennzeichen:"
 
 #: common/dialogs/dialog_fields_table_base.cpp:314
 msgid "Range delimiter:"
-msgstr "Bereich-Trennzeichen:"
+msgstr "Bereichstrennzeichen:"
 
 #: common/dialogs/dialog_fields_table_base.cpp:318
 #: pagelayout_editor/dialogs/dialog_design_inspector_base.cpp:35
@@ -3643,11 +3643,11 @@ msgstr "Leer lassen, um Bereiche zu deaktivieren."
 
 #: common/dialogs/dialog_fields_table_base.cpp:324
 msgid "Keep tabs"
-msgstr "Tabulatoren erhalten"
+msgstr "Tabulatoren beibehalten"
 
 #: common/dialogs/dialog_fields_table_base.cpp:327
 msgid "Keep line breaks"
-msgstr "Zeilenumbrüche erhalten"
+msgstr "Zeilenumbrüche beibehalten"
 
 #: common/dialogs/dialog_fields_table_base.cpp:330
 msgid "Include byte order mark"
@@ -3773,7 +3773,7 @@ msgstr "Schließen"
 
 #: common/dialogs/dialog_git_mr_review.cpp:98
 msgid "No git repository available."
-msgstr "Kein git-Repository verfügbar."
+msgstr "Kein Git-Repository verfügbar."
 
 #: common/dialogs/dialog_git_mr_review.cpp:98
 #: common/dialogs/dialog_git_mr_review.cpp:109
@@ -3785,7 +3785,7 @@ msgstr "Zweige vergleichen"
 
 #: common/dialogs/dialog_git_mr_review.cpp:108
 msgid "Select base and head refs to compare."
-msgstr "Zu vergleichende Basis und Kopf auswählen."
+msgstr "Zu vergleichende Basis- und Kopf-Referenzen auswählen."
 
 #: common/dialogs/dialog_git_mr_review.cpp:129
 #, c-format
@@ -3842,11 +3842,11 @@ msgstr "Geänderte Dateien (zum Öffnen doppelklicken):"
 
 #: common/dialogs/dialog_grid_settings.cpp:79
 msgid "Grid size X out of range."
-msgstr "Gitter X-Größe außerhalb des gültigen Bereichs."
+msgstr "Rastergröße X außerhalb des gültigen Bereichs."
 
 #: common/dialogs/dialog_grid_settings.cpp:85
 msgid "Grid size Y out of range."
-msgstr "Gitter Y-Größe außerhalb des gültigen Bereichs."
+msgstr "Rastergröße Y außerhalb des gültigen Bereichs."
 
 #: common/dialogs/dialog_grid_settings_base.cpp:32
 msgid "(optional)"
@@ -3945,7 +3945,7 @@ msgstr "Einheit"
 
 #: common/dialogs/dialog_grid_settings_base.cpp:50 pcbnew/zone.cpp:1194
 msgid "Linked"
-msgstr "Verbunden"
+msgstr "Verknüpft"
 
 #: common/dialogs/dialog_grid_settings_base.h:57
 msgid "Grid Settings"
@@ -4048,7 +4048,8 @@ msgid ""
 "This project file contains multiple PCB+Schematic combinations.\n"
 "Choose which one should be imported to KiCad."
 msgstr ""
-"Dieses Projekt enthält mehrere Platinen- und Schaltplan-Kombinationen.\n"
+"Diese Projektdatei enthält mehrere Leiterplatten- und Schaltplan-"
+"Kombinationen.\n"
 "Auswählen, welche davon in KiCad importiert werden soll."
 
 #: common/dialogs/dialog_import_choose_project_base.h:48
@@ -4135,12 +4136,12 @@ msgstr "An"
 #: common/dialogs/dialog_import_gfx_base.cpp:71
 #: pcbnew/import_gfx/dialog_import_graphics_base.cpp:177
 msgid "DXF origin on PCB Grid, X Coordinate"
-msgstr "DXF-Rasterursprung auf Platinenraster, X-Koordinate"
+msgstr "DXF-Ursprung auf Platinenraster, X-Koordinate"
 
 #: common/dialogs/dialog_import_gfx_base.cpp:92
 #: pcbnew/import_gfx/dialog_import_graphics_base.cpp:194
 msgid "DXF origin on PCB Grid, Y Coordinate"
-msgstr "DXF-Rasterursprung auf Platinenraster, Y-Koordinate"
+msgstr "DXF-Ursprung auf Platinenraster, Y-Koordinate"
 
 #: common/dialogs/dialog_import_gfx_base.cpp:113
 msgid "Import Parameters"
@@ -4149,7 +4150,7 @@ msgstr "Importparameter"
 #: common/dialogs/dialog_import_gfx_base.cpp:124
 #: pcbnew/import_gfx/dialog_import_graphics_base.cpp:46
 msgid "Import scale:"
-msgstr "Import Skalierung:"
+msgstr "Importskalierung:"
 
 #: common/dialogs/dialog_import_gfx_base.cpp:128
 #: pcbnew/import_gfx/dialog_import_graphics_base.cpp:50
@@ -4282,7 +4283,7 @@ msgstr "Änderung ausblenden"
 
 #: common/dialogs/dialog_kicad_diff.cpp:363
 msgid "Show All Hidden"
-msgstr "Alle Ausgeblendete anzeigen"
+msgstr "Alle ausgeblendeten anzeigen"
 
 #: common/dialogs/dialog_kicad_diff.cpp:439
 #: common/dialogs/dialog_page_settings_base.cpp:240
@@ -4299,12 +4300,12 @@ msgstr "Neuer"
 
 #: common/dialogs/dialog_kicad_diff.cpp:497 eeschema/tools/sch_actions.cpp:1654
 msgid "Navigate up one sheet in the hierarchy"
-msgstr "Navigiert in der Hierarchie ein Blatt nach oben"
+msgstr "In der Hierarchie ein Blatt nach oben navigieren"
 
 #: common/dialogs/dialog_kicad_diff.cpp:606
 #: common/dialogs/dialog_kicad_diff_base.cpp:68
 msgid "Select a change in the tree to view details"
-msgstr "Um Details anzuzeigen eine Änderung im Baum auswählen"
+msgstr "Eine Änderung im Baum auswählen, um Details anzuzeigen"
 
 #: common/dialogs/dialog_kicad_diff_base.cpp:25
 #: pcbnew/dialogs/dialog_text_properties.cpp:127
@@ -4339,11 +4340,11 @@ msgid_plural ""
 "%zu conflicts still need a resolution. Pick Ours, Theirs, or Ancestor for "
 "each one."
 msgstr[0] ""
-"%zu Konflikt muss zuvor gelöst werden. Für jeden Unseres, Deren oder "
-"Vorfahre wählen."
+"%zu Konflikt muss noch gelöst werden. Für jeden Unseres, Deren oder "
+"Vorfahren wählen."
 msgstr[1] ""
-"%zu Konflikte müssen zuvor gelöst werden. Für jeden Unseres, Deren oder "
-"Vorfahre wählen."
+"%zu Konflikte müssen noch gelöst werden. Für jeden Unseres, Deren oder "
+"Vorfahren wählen."
 
 #: common/dialogs/dialog_kicad_merge_3way.cpp:228
 #: common/dialogs/dialog_kicad_merge_3way_base.h:66
@@ -4365,15 +4366,15 @@ msgstr "Noch nicht entschieden"
 
 #: common/dialogs/dialog_kicad_merge_3way.cpp:429
 msgid "showing your version"
-msgstr "Ihre Version anzeigen"
+msgstr "Ihre Version wird angezeigt"
 
 #: common/dialogs/dialog_kicad_merge_3way.cpp:430
 msgid "showing their version"
-msgstr "Deren Version anzeigen"
+msgstr "deren Version wird angezeigt"
 
 #: common/dialogs/dialog_kicad_merge_3way.cpp:431
 msgid "showing the common version"
-msgstr "Gemeinsame Version anzeigen"
+msgstr "gemeinsame Version wird angezeigt"
 
 #: common/dialogs/dialog_kicad_merge_3way.cpp:435
 #, c-format
@@ -4390,8 +4391,9 @@ msgid ""
 msgstr ""
 "\n"
 "\n"
-"Beide Seiten veränderten dieses Element und deren Bearbeitung wird vereint.\n"
-"Dort, wo Beide dasselbe verändert haben, bleibt ihre Version erhalten.\n"
+"Beide Seiten haben dieses Element verändert und deren Bearbeitungen werden "
+"zusammengeführt.\n"
+"Dort, wo beide dasselbe verändert haben, bleibt Ihre Version erhalten.\n"
 "Wählen Sie eine Seite, um stattdessen diese Version komplett zu übernehmen."
 
 #: common/dialogs/dialog_kicad_merge_3way.cpp:447
@@ -4403,8 +4405,8 @@ msgstr ""
 #: common/dialogs/dialog_kicad_merge_3way_base.cpp:19
 msgid "Resolve each conflict by picking which side to keep, then click Apply."
 msgstr ""
-"Jeden Konflikt durch Auswahl, welche Seite Sie beibehalten werden soll, "
-"lösen und anschließend auf \"Übernehmen\" klicken."
+"Jeden Konflikt durch Auswahl der beizubehaltenden Seite lösen und "
+"anschließend auf \"Übernehmen\" klicken."
 
 #: common/dialogs/dialog_kicad_merge_3way_base.cpp:31
 #: eeschema/erc/erc_item.cpp:38
@@ -4437,11 +4439,11 @@ msgstr "Vorschau-Einstellungen"
 
 #: common/dialogs/dialog_page_settings.cpp:87
 msgid "Preview Paper"
-msgstr "Vorschau Papier"
+msgstr "Vorschau-Papier"
 
 #: common/dialogs/dialog_page_settings.cpp:88
 msgid "Preview Title Block Data"
-msgstr "Vorschau Schriftfeld-Daten"
+msgstr "Schriftfelddaten (Vorschau)"
 
 #: common/dialogs/dialog_page_settings.cpp:92
 #: common/dialogs/dialog_page_settings_base.h:146
@@ -4465,7 +4467,7 @@ msgstr "Schriftfeld"
 #: pcbnew/pcbnew_jobs_handler.cpp:3747
 #, c-format
 msgid "Error loading drawing sheet '%s'."
-msgstr "Fehler beim Laden der Zeichnung \"%s\"."
+msgstr "Fehler beim Laden des Zeichnungsblatts \"%s\"."
 
 #: common/dialogs/dialog_page_settings.cpp:669
 #: common/dialogs/dialog_page_settings_base.cpp:54
@@ -4534,7 +4536,7 @@ msgstr "Benutzerdefinierte Seitenhöhe."
 
 #: common/dialogs/dialog_page_settings_base.cpp:106
 msgid "Custom paper width."
-msgstr "Benutzerdefinierte Papierbreite."
+msgstr "Benutzerdefinierte Seitenbreite."
 
 #: common/dialogs/dialog_page_settings_base.cpp:117
 #: common/dialogs/dialog_page_settings_base.cpp:237
@@ -4639,7 +4641,7 @@ msgstr ""
 #: common/dialogs/dialog_paste_special.cpp:35
 #, c-format
 msgid "Replaces reference designators with '%s'."
-msgstr "Ersetzt Referenzbezeichner mit \"%s\"."
+msgstr "Ersetzt Referenzbezeichner durch \"%s\"."
 
 #: common/dialogs/dialog_paste_special_base.cpp:22
 msgid "Assign unique reference designators to pasted symbols"
@@ -4648,7 +4650,7 @@ msgstr "Eingefügten Symbolen eindeutige Referenzbezeichner zuweisen"
 #: common/dialogs/dialog_paste_special_base.cpp:22
 msgid "Keep existing reference designators, even if they are duplicated"
 msgstr ""
-"Behalte vorhandene Referenzbezeichner, auch wenn diese dupliziert werden"
+"Vorhandene Referenzbezeichner beibehalten, auch wenn diese doppelt vorkommen"
 
 #: common/dialogs/dialog_paste_special_base.cpp:22
 msgid "Clear reference designators on all pasted symbols"
@@ -4665,7 +4667,7 @@ msgstr "Netzzuordnungen zurücksetzen"
 
 #: common/dialogs/dialog_paste_special_base.cpp:29
 msgid "Remove the net information from all connected items before pasting"
-msgstr "Entferne Netzinformation aller verbundener Elemente vor dem Einfügen"
+msgstr "Netzinformation aller verbundenen Elemente vor dem Einfügen entfernen"
 
 #: common/dialogs/dialog_paste_special_base.h:47
 msgid "Paste Special"
@@ -4723,7 +4725,7 @@ msgstr "Druckvorschau"
 
 #: common/dialogs/dialog_print_generic.cpp:144
 msgid "Warning: custom scale is not a number."
-msgstr "Warnung: Benutzerdefinierte Skala ist keine Zahl."
+msgstr "Warnung: Benutzerdefinierte Skalierung ist keine Zahl."
 
 #: common/dialogs/dialog_print_generic.cpp:153
 #, c-format
@@ -4731,7 +4733,7 @@ msgid ""
 "Warning: custom scale is too large.\n"
 "It will be clamped to %f."
 msgstr ""
-"Warnung: Benutzerdefinierte Skala ist zu groß.\n"
+"Warnung: Benutzerdefinierte Skalierung ist zu groß.\n"
 "Sie wird auf %f begrenzt."
 
 #: common/dialogs/dialog_print_generic.cpp:160
@@ -4740,7 +4742,7 @@ msgid ""
 "Warning: custom scale is too small.\n"
 "It will be clamped to %f."
 msgstr ""
-"Warnung: Benutzerdefinierte Skala ist zu klein.\n"
+"Warnung: Benutzerdefinierte Skalierung ist zu klein.\n"
 "Sie wird auf %f begrenzt."
 
 #: common/dialogs/dialog_print_generic.cpp:228
@@ -4860,7 +4862,7 @@ msgstr "Format:"
 
 #: common/dialogs/dialog_rc_job_base.cpp:43
 msgid "Include:"
-msgstr "Enthalten:"
+msgstr "Einbeziehen:"
 
 #: common/dialogs/dialog_rc_job_base.cpp:50
 #: common/widgets/wx_html_report_panel_base.cpp:41
@@ -4884,7 +4886,7 @@ msgstr "Warnungen"
 
 #: common/dialogs/dialog_rc_job_base.cpp:68
 msgid "Report job failure when violations present"
-msgstr "Wenn Verstöße vorhanden sind Jobfehlschlag melden"
+msgstr "Wenn Verstöße vorhanden sind, Auftrag als fehlgeschlagen melden"
 
 #: common/dialogs/dialog_rc_job_base.cpp:74 kicad/cli/command_pcb_drc.cpp:58
 msgid "Report all errors for each track"
@@ -5034,7 +5036,7 @@ msgstr "Nach unten schieben"
 #: common/dialogs/eda_view_switcher_base.cpp:19
 #: common/dialogs/eda_view_switcher_base.h:39
 msgid "View Preset Switcher"
-msgstr "Preset Switcher anzeigen"
+msgstr "Umschalter für Ansichtsvoreinstellungen"
 
 #: common/dialogs/fields_view_controls_grid_data_model.cpp:29
 #: eeschema/sch_label.cpp:1431 eeschema/sch_label.h:401
@@ -5055,7 +5057,7 @@ msgstr "Zweig:"
 #: common/dialogs/git/git_advanced_dialog.cpp:632
 #: common/dialogs/git/git_advanced_dialog.cpp:668
 msgid "Fetch"
-msgstr "Anfordern"
+msgstr "Abrufen"
 
 #: common/dialogs/git/dialog_git_advanced_base.cpp:48
 msgid "Pull"
@@ -5226,7 +5228,7 @@ msgstr "Die ausgewählte Datei ist kein gültiger privater SSH-Schlüssel"
 #: common/dialogs/git/dialog_git_repository.cpp:368
 #, c-format
 msgid "Could not open public key '%s'"
-msgstr "Konnte den öffentlichen Schlüssel \"%s\" nicht öffnen"
+msgstr "Konnte öffentlichen Schlüssel \"%s\" nicht öffnen"
 
 #: common/dialogs/git/dialog_git_repository.cpp:387
 msgid "Missing information"
@@ -5355,7 +5357,7 @@ msgstr "Repository"
 #: common/dialogs/git/git_advanced_dialog.cpp:460
 #: common/dialogs/git/git_status_entries.cpp:1015
 msgid "BASE (HEAD)"
-msgstr "BASIS (KOPF)"
+msgstr "BASIS (HEAD)"
 
 #: common/dialogs/git/git_advanced_dialog.cpp:460
 #: common/dialogs/git/panel_git_history.cpp:698
@@ -5453,7 +5455,7 @@ msgstr ""
 
 #: common/dialogs/git/git_commit_pane.cpp:331
 msgid "Commit Message"
-msgstr "Commit-Eintrag"
+msgstr "Commit-Nachricht"
 
 #: common/dialogs/git/git_commit_pane.cpp:336
 #: eeschema/tools/sch_inspection_tool.cpp:361
@@ -5468,10 +5470,10 @@ msgid ""
 "interrupted. Abandon it to go back to the last commit, or finish it with the "
 "program that started it."
 msgstr ""
-"Dieses Projekt befindet sich mitten in einem %s, das außerhalb von KiCad "
-"gestartet oder unterbrochen wurde. Verlassen Sie es, um zum letzten Commit "
-"zurückzukehren oder beenden es mit dem Programm, von dem aus es gestartet "
-"wurde."
+"Dieses Projekt befindet sich mitten im Vorgang \"%s\", der außerhalb von "
+"KiCad gestartet oder unterbrochen wurde. Verlassen Sie ihn, um zum letzten "
+"Commit zurückzukehren, oder schließen Sie ihn mit dem Programm ab, das ihn "
+"gestartet hat."
 
 #: common/dialogs/git/git_commit_pane.cpp:585
 #: common/dialogs/git/git_commit_pane.cpp:1385
@@ -5530,7 +5532,7 @@ msgstr "Lese Autor ..."
 
 #: common/dialogs/git/git_commit_pane.cpp:804 common/git/libgit_backend.cpp:472
 msgid "merge"
-msgstr "zusammenführen"
+msgstr "Zusammenführen"
 
 #: common/dialogs/git/git_commit_pane.cpp:805 common/git/libgit_backend.cpp:478
 msgid "rebase"
@@ -5558,7 +5560,7 @@ msgstr "Rebase verlassen"
 
 #: common/dialogs/git/git_commit_pane.cpp:819
 msgid "Abandon Cherry-pick"
-msgstr "Nicht herauspicken"
+msgstr "Herauspicken verlassen"
 
 #: common/dialogs/git/git_commit_pane.cpp:820
 msgid "Abandon Revert"
@@ -5622,17 +5624,17 @@ msgstr "Datei anwählen, um sie zu committen."
 msgid ""
 "The open editors have unsaved changes. Committing offers to save them first."
 msgstr ""
-"In geöffneten Editoren gibt es ungespeicherte Änderungen. Beim Committen "
-"werden Sie aufgefordert, diese vorher zu speichern."
+"Die geöffneten Editoren enthalten ungespeicherte Änderungen. Beim Committen "
+"wird angeboten, diese zuerst zu speichern."
 
 #: common/dialogs/git/git_commit_pane.cpp:931
 msgid ""
 "This project has no remote, so there is nothing to get changes from or push "
 "to. Add one from the Remotes page of the Advanced Git window."
 msgstr ""
-"Dieses Projekt hat kein Remote-Repository, daher gibt es nichts, wovon "
-"Änderungen abgerufen oder wohin sie übertragen werden könnten (push). Fügen "
-"Sie eines auf der Seite \"Remotes\" im Fenster \"Erweitertes Git\" hinzu."
+"Dieses Projekt hat kein Remote, daher gibt es nichts, wovon Änderungen "
+"abgerufen oder wohin sie übertragen werden könnten (push). Fügen Sie eines "
+"auf der Seite \"Remotes\" im Fenster \"Erweitertes Git\" hinzu."
 
 #: common/dialogs/git/git_commit_pane.cpp:1037
 msgid "Not on a branch"
@@ -5823,8 +5825,8 @@ msgid ""
 msgstr ""
 "\n"
 "\n"
-"Dadurch werden auch nicht committete Änderungen anderswo im Repository "
-"verworfen:%s"
+"Dadurch werden auch nicht committete Änderungen anderswo in diesem "
+"Repository verworfen:%s"
 
 #: common/dialogs/git/git_commit_pane.cpp:1528
 #, c-format
@@ -5833,7 +5835,7 @@ msgstr "Konnte laufenden Vorgang %s nicht verwerfen."
 
 #: common/dialogs/git/git_commit_pane.cpp:1534
 msgid "Back at the last commit."
-msgstr "Wieder Stand des letzten Commits."
+msgstr "Wieder auf dem Stand des letzten Commits."
 
 #: common/dialogs/git/git_commit_pane.cpp:1573
 msgid "The selected commit is no longer the last commit on this branch."
@@ -5942,8 +5944,9 @@ msgid ""
 msgstr ""
 "Dieses Projekt ist so eingestellt, dass beim Abrufen von Änderungen ein "
 "Rebase durchgeführt wird. Ein Konflikt kann hier jedoch nur durch "
-"Zusammenführen gelöst werden. Fortfahren und einen Merge-Commit erstellen "
-"oder abbrechen und den Rebase mittels Git-Kommandozeile durchführen?"
+"Zusammenführen gelöst werden. Fortfahren und einen Zusammenführungs-Commit "
+"erstellen oder abbrechen und den Rebase mittels Git-Kommandozeile "
+"durchführen?"
 
 #: common/dialogs/git/git_commit_pane.cpp:2266
 #: common/dialogs/git/git_commit_pane.cpp:2277
@@ -6052,8 +6055,8 @@ msgstr ""
 msgid ""
 "Stop resolving? The %d files you merged by hand are discarded with the rest."
 msgstr ""
-"Auflösen beenden? Die %d händisch zusammengeführten Dateien werden mit dem "
-"Rest verworfen."
+"Auflösen abbrechen? Die %d von Ihnen händisch zusammengeführten Dateien "
+"werden mit dem Rest verworfen."
 
 #: common/dialogs/git/git_commit_pane.cpp:2396
 msgid "The merge tool did not produce a result."
@@ -6089,11 +6092,11 @@ msgstr ""
 
 #: common/dialogs/git/git_commit_pane.cpp:2575
 msgid "Getting changes..."
-msgstr "Änderungen annehmen ..."
+msgstr "Rufe Änderungen ab ..."
 
 #: common/dialogs/git/git_commit_pane.cpp:2646
 msgid "Could not start getting changes."
-msgstr "Konnte die Annahme von Änderungen nicht starten."
+msgstr "Konnte das Abrufen von Änderungen nicht starten."
 
 #: common/dialogs/git/git_commit_pane.cpp:2671
 msgid "Already up to date."
@@ -6140,7 +6143,7 @@ msgstr "Letzten Commit nachbessern"
 
 #: common/dialogs/git/git_commit_pane_base.cpp:60
 msgid "Sign off (add Signed-off-by)"
-msgstr "Abzeichnen ( \"Signed-off-by\" hinzufügen)"
+msgstr "Abzeichnen (\"Signed-off-by\" hinzufügen)"
 
 #: common/dialogs/git/git_commit_pane_base.cpp:66
 msgid "Create a new branch"
@@ -6268,7 +6271,7 @@ msgstr ""
 #: common/dialogs/git/git_status_entries.cpp:547
 #, c-format
 msgid "Could not switch to branch '%s'."
-msgstr "Konnte nicht zum Zweig wechseln \"%s\"."
+msgstr "Konnte nicht zum Zweig \"%s\" wechseln."
 
 #: common/dialogs/git/git_status_entries.cpp:585 common/eda_base_frame.cpp:1640
 #: common/hotkey_store.cpp:72 common/tool/common_tools.cpp:590
@@ -6367,9 +6370,8 @@ msgid ""
 msgstr ""
 "Die folgenden Editoren enthalten ungespeicherte Bibliotheksänderungen: %s\n"
 "\n"
-"Dies wiederholt die Speicherung der Dateien auf der Festplatte. Speichern "
-"oder verwerfen Sie zuerst diese Änderungen, dann versuchen Sie es noch "
-"einmal."
+"Dies schreibt Dateien auf der Festplatte erneut. Speichern oder verwerfen "
+"Sie zuerst diese Änderungen und versuchen Sie es dann noch einmal."
 
 #: common/dialogs/git/git_status_entries.cpp:798
 #, c-format
@@ -6410,7 +6412,7 @@ msgstr "&Speichern und überprüfen"
 
 #: common/dialogs/git/git_status_entries.cpp:818
 msgid "Commit &Anyway"
-msgstr "Trotzdem committen"
+msgstr "&Trotzdem committen"
 
 #: common/dialogs/git/git_status_entries.cpp:839
 #, c-format
@@ -6480,7 +6482,7 @@ msgstr "Konnte Git-Repository nicht lesen."
 
 #: common/dialogs/git/git_ui_utils.cpp:107
 msgid "just now"
-msgstr "gerade eben"
+msgstr "Gerade eben"
 
 #: common/dialogs/git/git_ui_utils.cpp:110 kicad/local_history_pane.cpp:115
 #, c-format
@@ -6500,8 +6502,8 @@ msgstr[1] "Vor %d Stunden"
 #, c-format
 msgid "%d day ago"
 msgid_plural "%d days ago"
-msgstr[0] "Vor %d Stunde"
-msgstr[1] "Vor %d Stunden"
+msgstr[0] "Vor %d Tag"
+msgstr[1] "Vor %d Tagen"
 
 #: common/dialogs/git/git_ui_utils.cpp:175
 msgid "Enter your name. It is recorded as the author of your commits."
@@ -6720,7 +6722,7 @@ msgstr "hinzugefügt"
 
 #: common/dialogs/git/panel_git_history.cpp:262
 msgid "removed"
-msgstr "Entfernt"
+msgstr "entfernt"
 
 #: common/dialogs/git/panel_git_history.cpp:263
 msgid "renamed"
@@ -6843,7 +6845,7 @@ msgid ""
 msgstr ""
 "Die Dateien dieses Projekts auf den Stand von Version %s wiederherstellen?\n"
 "\n"
-"Sie werden durch diese Version ersetzt und als neuer Commit übertragen, "
+"Sie werden durch diese Version ersetzt und als neuer Commit gespeichert, "
 "sodass im Verlauf nichts verloren geht. Dateien außerhalb des "
 "Projektordners, einschließlich solcher, die mit anderen Projekten geteilt "
 "werden, behalten ihren aktuellen Stand."
@@ -6892,7 +6894,7 @@ msgstr "Refs anzeigen"
 
 #: common/dialogs/git/panel_git_history_base.cpp:42
 msgid "Showing commits that changed"
-msgstr "Zeige Commits mit Änderungen"
+msgstr "Zeige Commits mit Änderungen an"
 
 #: common/dialogs/git/panel_git_history_base.cpp:52
 msgid "Show All Commits"
@@ -6963,7 +6965,7 @@ msgstr "Git-Nachverfolgung aktivieren"
 
 #: common/dialogs/git/panel_git_repos_base.cpp:28
 msgid "Remote Tracking"
-msgstr "Entfernte Nachverfolgung"
+msgstr "Remote-Nachverfolgung"
 
 #: common/dialogs/git/panel_git_repos_base.cpp:41
 msgid "Update interval:"
@@ -6974,8 +6976,8 @@ msgid ""
 "Number of minutes between remote update checks.  Zero disables automatic "
 "checks."
 msgstr ""
-"Anzahl der Minuten zwischen Überprüfungen auf Aktualisierungen.  \"Null\" "
-"deaktiviert die Überprüfungen."
+"Anzahl der Minuten zwischen Überprüfungen auf Remote-Aktualisierungen.  Null "
+"deaktiviert automatische Überprüfungen."
 
 #: common/dialogs/git/panel_git_repos_base.cpp:50
 msgid "minutes"
@@ -6983,7 +6985,7 @@ msgstr "Minuten"
 
 #: common/dialogs/git/panel_git_repos_base.cpp:65
 msgid "Git Commit Data"
-msgstr "Git Daten committen"
+msgstr "Git-Commit-Daten"
 
 #: common/dialogs/git/panel_git_repos_base.cpp:78
 msgid "Use default values"
@@ -6995,7 +6997,7 @@ msgstr "Autorname:"
 
 #: common/dialogs/git/panel_git_repos_base.cpp:97
 msgid "Author e-mail:"
-msgstr "Autor E-Mail:"
+msgstr "Autor-E-Mail:"
 
 #: common/dialogs/git/panel_git_repos_base.cpp:112
 msgid ""
@@ -7051,7 +7053,8 @@ msgstr "Speichern"
 #: common/dialogs/git/panel_git_stashes.cpp:71
 msgid "Double click a file to see what the stash changes in it."
 msgstr ""
-"Auf Datei doppelklicken, um zu sehen, was der Zwischenspeicher darin ändert."
+"Auf Datei doppelklicken, um zu sehen, was die Zwischenspeicherung darin "
+"ändert."
 
 #: common/dialogs/git/panel_git_stashes.cpp:176
 #, c-format
@@ -7198,8 +7201,8 @@ msgid ""
 msgstr ""
 "Tag \"%s\" auschecken? Dies zeigt einen alten Stand des Projekts. Um "
 "Commits, die Sie hier erstellen, zu behalten, erstellen Sie vor dem "
-"Committen einen neuen Branch. Wenn Sie ohne neuen Branch zu einem anderen "
-"Stand wechseln, gehören diese Commits zu keinem Branch."
+"Committen einen neuen Zweig. Wenn Sie ohne neuen Zweig zu einem anderen "
+"Stand wechseln, gehören diese Commits zu keinem Zweig."
 
 #: common/dialogs/git/panel_git_tags.cpp:243
 #, c-format
@@ -7255,11 +7258,11 @@ msgstr "Farbe kopieren"
 
 #: common/dialogs/panel_color_settings.cpp:306
 msgid "Paste color"
-msgstr "Farbe zuweisen"
+msgstr "Farbe einfügen"
 
 #: common/dialogs/panel_color_settings.cpp:309
 msgid "Revert to saved color"
-msgstr "Zurücksetzen auf gespeicherte Farbe"
+msgstr "Auf gespeicherte Farbe zurücksetzen"
 
 #: common/dialogs/panel_color_settings.cpp:397
 #: common/dialogs/panel_design_block_lib_table.cpp:285
@@ -7304,7 +7307,7 @@ msgstr "RHI Metal (experimentell)"
 
 #: common/dialogs/panel_common_settings.cpp:60
 msgid "Fallback Graphics"
-msgstr "Langsame Grafik"
+msgstr "Fallback-Grafik"
 
 #: common/dialogs/panel_common_settings.cpp:61
 msgid "RHI Vulkan (Experimental)"
@@ -7418,7 +7421,7 @@ msgstr "Dateimanager:"
 
 #: common/dialogs/panel_common_settings_base.cpp:128
 msgid "System default PDF viewer"
-msgstr "Standard PDF-Betrachter"
+msgstr "Standard-PDF-Betrachter des Systems"
 
 #: common/dialogs/panel_common_settings_base.cpp:137
 msgid "Other:"
@@ -7450,12 +7453,13 @@ msgid ""
 "window, that window is raised."
 msgstr ""
 "Wenn der Mauszeiger über die Zeichenfläche eines Schaltplan- oder "
-"Leiterplatteneditor-Fensters bewegt wird, wird jenes Fenster geöffnet."
+"Leiterplatteneditor-Fensters bewegt wird, wird dieses Fenster in den "
+"Vordergrund geholt."
 
 #: common/dialogs/panel_common_settings_base.cpp:182
 msgid "Show popup indicator when toggling settings with hotkeys"
 msgstr ""
-"Popup-Hinweis anzeigen, wenn Einstellungen per Tastendruck umgeschaltet "
+"Popup-Hinweis anzeigen, wenn Einstellungen per Tastaturbefehl umgeschaltet "
 "werden"
 
 #: common/dialogs/panel_common_settings_base.cpp:183
@@ -7463,8 +7467,9 @@ msgid ""
 "When enabled, certain hotkeys that cycle between settings will show a popup "
 "indicator briefly to indicate the change in settings."
 msgstr ""
-"Wenn aktiviert, wird eine kurze Popup-Benachrichtigung angezeigt, wenn per "
-"Tastenkombination zwischen Einstellungsmöglichkeiten umgeschaltet wird."
+"Wenn aktiviert, zeigen bestimmte Tastaturbefehle, die zwischen Einstellungen "
+"wechseln, kurz einen Popup-Hinweis an, um auf die geänderte Einstellung "
+"hinzuweisen."
 
 #: common/dialogs/panel_common_settings_base.cpp:187
 msgid "Use alternating row colors in tables"
@@ -7543,7 +7548,7 @@ msgstr "Klein"
 
 #: common/dialogs/panel_common_settings_base.cpp:234
 msgid "Use compact icons in the toolbars"
-msgstr "Kompakte Icons in der Toolbar verwenden"
+msgstr "Kompakte Icons in den Toolbars verwenden"
 
 #: common/dialogs/panel_common_settings_base.cpp:238 common/eda_text.cpp:1027
 #: eeschema/sch_label.cpp:1448 eeschema/sch_tablecell.cpp:416
@@ -7579,8 +7584,8 @@ msgstr "Symbolskalierung auf Schriftarten anwenden"
 #: common/dialogs/panel_common_settings_base.cpp:254
 msgid "(This workaround will improve some GTK HiDPI font scaling issues.)"
 msgstr ""
-"(Dies verbessert einige GTK-Schriftskalierungsprobleme bei Anzeigen mit "
-"hoher Auflösung.)"
+"(Dieser Workaround verbessert einige GTK-Schriftskalierungsprobleme bei "
+"Anzeigen mit hoher Auflösung.)"
 
 #: common/dialogs/panel_common_settings_base.cpp:262
 msgid "Canvas scale:"
@@ -7588,7 +7593,7 @@ msgstr "Zeichenflächen-Skalierung:"
 
 #: common/dialogs/panel_common_settings_base.cpp:279
 msgid "High-contrast mode dimming factor:"
-msgstr "Potenzieller Abblendfaktor für inaktive Lagen:"
+msgstr "Abblendfaktor im Hochkontrastmodus:"
 
 #: common/dialogs/panel_common_settings_base.cpp:296
 msgid "App theme:"
@@ -7634,7 +7639,8 @@ msgid ""
 "and board editors with previously open files"
 msgstr ""
 "Wenn diese Option aktiviert ist, werden beim Öffnen eines Projekts auch "
-"Tools wie eeschema und pcbnew mit zuvor offenen Dateien gestartet"
+"Werkzeuge wie der Schaltplan- und Leiterplatteneditor mit zuvor offenen "
+"Dateien gestartet"
 
 #: common/dialogs/panel_common_settings_base.cpp:393
 msgid "File history size:"
@@ -7693,7 +7699,7 @@ msgstr ""
 
 #: common/dialogs/panel_common_settings_base.cpp:455
 msgid "Maximum total backup size:"
-msgstr "Maximale Größe der Sicherungskopien:"
+msgstr "Maximale Gesamtgröße der Sicherungskopien:"
 
 #: common/dialogs/panel_common_settings_base.cpp:457
 msgid ""
@@ -7726,7 +7732,7 @@ msgid ""
 msgstr ""
 "KiCad kann Entwicklern Abstürze und Daten zu besonderen Ereignissen anonym "
 "melden, um die Identifizierung kritischer Fehler in der gesamten "
-"Benutzerbasis effektiver zu unterstützen und dabei helfen, die "
+"Benutzerbasis effektiver zu unterstützen und dabei zu helfen, die "
 "Funktionalität zu untersuchen, um Verbesserungen zu steuern.\n"
 "\n"
 "Um zu erkennen, dass automatische Berichte von derselben KiCad-Installation "
@@ -7809,8 +7815,8 @@ msgstr ""
 #, c-format
 msgid "Save %d libraries as current KiCad format and replace entries in table?"
 msgstr ""
-"%d Bibliotheken in aktuellem KiCad-Format speichern und Tabelleneinträge "
-"ersetzen?"
+"%d Bibliotheken im aktuellen KiCad-Format speichern und Einträge in der "
+"Tabelle ersetzen?"
 
 #: common/dialogs/panel_design_block_lib_table.cpp:659
 #: eeschema/dialogs/dialog_symbol_remap.cpp:230
@@ -7847,7 +7853,7 @@ msgstr "Fehler beim Speichern der Designblock-Bibliotheksdatei \"%s\"."
 #: pcbnew/dialogs/panel_fp_lib_table.cpp:657
 #, c-format
 msgid "Select %s Library"
-msgstr "Wähle Bibliothek %s"
+msgstr "%s-Bibliothek auswählen"
 
 #: common/dialogs/panel_design_block_lib_table.cpp:775
 #: eeschema/dialogs/panel_sym_lib_table.cpp:624
@@ -7860,7 +7866,7 @@ msgstr "Warnung: Doppelte Aliasnamen"
 #: pcbnew/dialogs/panel_fp_lib_table.cpp:703
 #, c-format
 msgid "An item nicknamed '%s' already exists."
-msgstr "Eine Element mit Aliasname \"%s\" existiert bereits."
+msgstr "Ein Element mit Aliasname \"%s\" existiert bereits."
 
 #: common/dialogs/panel_design_block_lib_table.cpp:777
 #: eeschema/dialogs/panel_sym_lib_table.cpp:626
@@ -7969,7 +7975,7 @@ msgstr "Verfügbare Pfadersetzungen:"
 #: pcbnew/dialogs/panel_fp_lib_table_base.cpp:105
 msgid "This is a read-only table which shows pertinent environment variables."
 msgstr ""
-"Dies ist eine nicht veränderbare Tabelle, welche die entsprechenden "
+"Dies ist eine schreibgeschützte Tabelle, welche die entsprechenden "
 "Umgebungsvariablen anzeigt."
 
 #: common/dialogs/panel_embedded_files.cpp:54
@@ -8222,7 +8228,7 @@ msgstr "%s%s (%s)"
 #: common/dialogs/panel_grid_settings.cpp:313
 #, c-format
 msgid "Grid size '%s' already exists."
-msgstr "Rasterweite \"%s\" existiert bereits."
+msgstr "Rastergröße \"%s\" existiert bereits."
 
 #: common/dialogs/panel_grid_settings_base.cpp:25
 #: common/eda_base_frame.cpp:1631 common/eda_base_frame.cpp:1642
@@ -8289,7 +8295,7 @@ msgstr "Text zum Filtern eingeben"
 
 #: common/dialogs/panel_hotkeys_editor.cpp:125
 msgid "Undo All Changes"
-msgstr "Alle Änderungen verwerfen"
+msgstr "Alle Änderungen rückgängig machen"
 
 #: common/dialogs/panel_hotkeys_editor.cpp:126
 msgid "Undo all changes made so far in this dialog"
@@ -8316,8 +8322,8 @@ msgid ""
 "The imported file assigned reserved hotkeys (%s). These assignments were "
 "ignored."
 msgstr ""
-"Die importierte Datei wies reservierte Hotkeys (%s) zu. Diese Zuweisungen "
-"wurden ignoriert."
+"Die importierte Datei hat reservierte Tastaturbefehle (%s) zugewiesen. Diese "
+"Zuweisungen wurden ignoriert."
 
 #: common/dialogs/panel_hotkeys_editor.cpp:283
 msgid "| Action | Default Hotkey | Description"
@@ -8326,7 +8332,7 @@ msgstr "| Aktion | Standard-Tastaturbefehl | Beschreibung"
 #: common/dialogs/panel_image_editor.cpp:102
 #: pcbnew/widgets/pcb_properties_panel.cpp:998
 msgid "Scale must be a positive number."
-msgstr "Die Skala muss eine positive Zahl sein."
+msgstr "Die Skalierung muss eine positive Zahl sein."
 
 #: common/dialogs/panel_image_editor.cpp:112
 #, c-format
@@ -8420,11 +8426,11 @@ msgstr "Dateiverlauf gelöscht."
 
 #: common/dialogs/panel_maintenance.cpp:109
 msgid "\"Don't show again\" dialogs reset."
-msgstr "Dialoge „Nicht wieder anzeigen“ zurückgesetzt."
+msgstr "\"Nicht wieder anzeigen\"-Dialoge zurückgesetzt."
 
 #: common/dialogs/panel_maintenance.cpp:130
 msgid "All dialogs reset to defaults."
-msgstr "Zurücksetzen aller Dialoge auf Standardeinstellungen."
+msgstr "Alle Dialoge auf Standardeinstellungen zurückgesetzt."
 
 #: common/dialogs/panel_maintenance_base.cpp:23
 msgid "3D cache file duration:"
@@ -8461,7 +8467,7 @@ msgstr "Alle Programmeinstellungen auf Standardwerte zurücksetzen"
 #: common/dialogs/panel_mouse_settings.cpp:49
 #: eeschema/dialogs/panel_simulator_preferences.cpp:32
 msgid "Cmd"
-msgstr "Befehl"
+msgstr "Cmd"
 
 #: common/dialogs/panel_mouse_settings.cpp:95
 msgid "Only one action can be assigned to each vertical scroll setting"
@@ -8613,7 +8619,7 @@ msgstr "Ziehen mit rechter Taste:"
 
 #: common/dialogs/panel_mouse_settings_base.cpp:161
 msgid "Pan on mouse movement with key:"
-msgstr "Schwenken bei Mausbewegung über Pfeil-Taste:"
+msgstr "Schwenken bei Mausbewegung mit Taste:"
 
 #: common/dialogs/panel_mouse_settings_base.cpp:165
 #: common/dialogs/panel_mouse_settings_base.cpp:251
@@ -19233,7 +19239,7 @@ msgid ""
 "Names the contents of this file. The nickname shown in the symbol library "
 "table is set in the library table, not here."
 msgstr ""
-"Benennt den Inhalt dieser Datei. Der in der Symbolbibliothekstabelle "
+"Benennt den Inhalt dieser Datei. Der in der Symbol-Bibliothekstabelle "
 "angezeigte Aliasname wird in der Bibliothekstabelle festgelegt, nicht hier."
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:67
@@ -19242,7 +19248,7 @@ msgid ""
 "Describes the contents of this file. The nickname shown in the symbol "
 "library table is set in the library table, not here."
 msgstr ""
-"Beschreibt den Inhalt dieser Datei. Der in der Symbolbibliothekstabelle "
+"Beschreibt den Inhalt dieser Datei. Der in der Symbol-Bibliothekstabelle "
 "angezeigte Aliasname wird in der Bibliothekstabelle festgelegt, nicht hier."
 
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:83
@@ -20549,7 +20555,7 @@ msgstr "Knotenpunkt bearbeiten"
 
 #: eeschema/dialogs/dialog_junction_props.cpp:115
 msgid "Edit Junctions"
-msgstr "Verbindungspunkte bearbeiten"
+msgstr "Knotenpunkte bearbeiten"
 
 #: eeschema/dialogs/dialog_junction_props_base.cpp:27
 #: pcb_calculator/calculator_panels/panel_cable_size_base.cpp:46
@@ -22482,7 +22488,7 @@ msgstr "Annotationseinstellungen"
 
 #: eeschema/dialogs/dialog_sch_import_settings_base.cpp:54
 msgid "Field name templates"
-msgstr "Feldnamen-Vorlagen"
+msgstr "Feldnamenvorlagen"
 
 #: eeschema/dialogs/dialog_sch_import_settings_base.cpp:57
 msgid "BOM presets"
@@ -22533,7 +22539,7 @@ msgstr "Annotation"
 
 #: eeschema/dialogs/dialog_schematic_setup.cpp:94
 msgid "BOM Presets"
-msgstr "Stückliste-Voreinstellungen"
+msgstr "Stücklistenvoreinstellungen"
 
 #: eeschema/dialogs/dialog_schematic_setup.cpp:97
 msgid "Electrical Rules"
@@ -22562,7 +22568,7 @@ msgstr "Netzklassen"
 
 #: eeschema/dialogs/dialog_schematic_setup.cpp:138
 msgid "Bus Alias Definitions"
-msgstr "Bus-Aliase"
+msgstr "Bus-Alias-Definitionen"
 
 #: eeschema/dialogs/dialog_schematic_setup.cpp:145
 #: eeschema/dialogs/panel_setup_net_chains.cpp:88
@@ -23757,14 +23763,14 @@ msgid ""
 "to skip this step, you will be responsible for manually remapping the "
 "symbols."
 msgstr ""
-"Dieser Schaltplan benutzt derzeit die alte Form der Symbolbibliotheksliste, "
-"um Bibliothekssymbole zu laden. KiCad wird versuchen, die verwendeten "
-"Schaltzeichen über die neue Symbolbibliothekstabelle neu zuzuordnen. Diese "
-"Änderung der Projekt- und Schaltplandateien macht diese eventuell "
-"inkompatibel mit alten Versionen von KiCad. Unveränderte Kopien aller "
-"veränderten Dateien werden im \"rescue-backup\"-Ordner erstellt, falls Sie "
-"Änderungen zurücknehmen wollen. Sollten Sie die automatische Neuzuordnung "
-"überspringen, müssen Sie die Schaltzeichen manuell neu zuordnen."
+"Dieser Schaltplan verwendet derzeit das Nachschlageverfahren über die "
+"Symbolbibliotheksliste des Projekts, um Bibliothekssymbole zu laden.  KiCad "
+"wird versuchen, die vorhandenen Symbole der neuen Symbol-Bibliothekstabelle "
+"zuzuordnen.  Die Neuzuordnung ändert einige Projektdateien, und Schaltpläne "
+"sind eventuell nicht mit älteren Versionen von KiCad kompatibel.  Alle "
+"geänderten Dateien werden im Ordner \"rescue-backup\" im Projektordner "
+"gesichert, falls Sie Änderungen rückgängig machen müssen.  Wenn Sie diesen "
+"Schritt überspringen, müssen Sie die Symbole manuell neu zuordnen."
 
 #: eeschema/dialogs/dialog_symbol_remap.cpp:217
 #, c-format
@@ -23945,7 +23951,7 @@ msgstr "Tabellenzelleinschaften"
 #: eeschema/dialogs/dialog_text_properties.cpp:58
 #: pcbnew/dialogs/dialog_textbox_properties_base.h:107
 msgid "Text Box Properties"
-msgstr "Textfeld-Eigenschaften"
+msgstr "Textfeldeigenschaften"
 
 #: eeschema/dialogs/dialog_text_properties.cpp:178 eeschema/schematic.cpp:1588
 msgid "<root sheet>"
@@ -24024,7 +24030,7 @@ msgstr ""
 
 #: eeschema/dialogs/dialog_update_from_pcb_base.cpp:59
 msgid "Footprint assignments"
-msgstr "Footprint-Zuweisungen"
+msgstr "Footprintzuweisungen"
 
 #: eeschema/dialogs/dialog_update_from_pcb_base.cpp:61
 msgid ""
@@ -24121,7 +24127,7 @@ msgstr "Textgrößen und -stile aktualisieren/zurücksetzen"
 #: eeschema/sch_label.cpp:2616 pcbnew/dialogs/panel_setup_rules.cpp:1212
 #: pcbnew/drc/rule_editor/panel_drc_rule_editor.cpp:917 pcbnew/pcb_text.cpp:905
 msgid "Syntax Help"
-msgstr "Syntax-Hilfe"
+msgstr "Syntaxhilfe"
 
 #: eeschema/dialogs/dialog_user_defined_signals_base.h:63
 msgid "User-defined Signals"
@@ -24261,7 +24267,7 @@ msgstr "Neue kreuzreferenzierte Auswahl blinkt vorübergehend 3-mal"
 
 #: eeschema/dialogs/panel_eeschema_display_options_base.cpp:98
 msgid "Default font:"
-msgstr "Standard-Schriftart:"
+msgstr "Standardschriftart:"
 
 #: eeschema/dialogs/panel_eeschema_display_options_base.cpp:111
 #: eeschema/dialogs/panel_sym_display_options_base.cpp:35
@@ -24311,7 +24317,7 @@ msgstr "Alternativmodus-Indikatoricons für Pins anzeigen"
 
 #: eeschema/dialogs/panel_eeschema_display_options_base.cpp:151
 msgid "Show page limi&ts"
-msgstr "Seiten&ränder anzeigen"
+msgstr "Seiten&begrenzungen anzeigen"
 
 #: eeschema/dialogs/panel_eeschema_display_options_base.cpp:161
 #: pcbnew/dialogs/panel_display_options_base.cpp:138
@@ -24569,7 +24575,7 @@ msgstr "Symbolfelder automatisch platzieren"
 
 #: eeschema/dialogs/panel_eeschema_editing_options_base.cpp:321
 msgid "A&utomatically place symbol fields"
-msgstr "Textfelder a&utomatisch platzieren"
+msgstr "Symbolfelder a&utomatisch platzieren"
 
 #: eeschema/dialogs/panel_eeschema_editing_options_base.cpp:324
 msgid "A&llow field autoplace to change justification"
@@ -25256,11 +25262,11 @@ msgstr "V&oreinstellung für Pinlänge:"
 
 #: eeschema/dialogs/panel_sym_editing_options_base.cpp:73
 msgid "De&fault pin number size:"
-msgstr "Vo&reinstellung für Pinnummern-Größe:"
+msgstr "Vo&reinstellung für Pinnummerngröße:"
 
 #: eeschema/dialogs/panel_sym_editing_options_base.cpp:84
 msgid "Def&ault pin name size:"
-msgstr "Vor&einstellung für Pinnamen-Größe:"
+msgstr "Vor&einstellung für Pinnamengröße:"
 
 #: eeschema/dialogs/panel_sym_editing_options_base.cpp:116
 msgid "&Pitch of repeated pins:"
@@ -25864,7 +25870,7 @@ msgstr "Schaltplan bereinigen"
 
 #: eeschema/eeschema_jobs_handler.cpp:163 pcbnew/pcbnew_jobs_handler.cpp:396
 msgid "Plotting to HPGL is no longer supported as of KiCad 10.0."
-msgstr "Das Plotten zu HPGL wird ab KiCad 10.0 nicht mehr unterstützt."
+msgstr "Das Plotten in HPGL wird ab KiCad 10.0 nicht mehr unterstützt."
 
 #: eeschema/eeschema_jobs_handler.cpp:272
 #: eeschema/eeschema_jobs_handler.cpp:1864
@@ -26688,7 +26694,7 @@ msgstr "Prüfe auf Pins und Verbindungen außerhalb des Rasters ..."
 
 #: eeschema/erc/erc.cpp:3610
 msgid "Checking for four way junctions..."
-msgstr "Prüfe auf Vierfach-Verbindungspunkte ..."
+msgstr "Prüfe auf Vierfach-Knotenpunkte ..."
 
 #: eeschema/erc/erc.cpp:3618
 msgid "Checking for labels on more than one wire..."
@@ -26870,7 +26876,7 @@ msgstr ""
 #: eeschema/erc/erc_item.cpp:201 pcbnew/drc/drc_item.cpp:280
 #: pcbnew/drc/drc_rule_parser.cpp:104
 msgid "Unresolved text variable"
-msgstr "Nicht-aufgelöste Textvariable"
+msgstr "Unaufgelöste Textvariable"
 
 #: eeschema/erc/erc_item.cpp:205
 msgid "Undefined netclass"
@@ -26914,7 +26920,7 @@ msgstr "Symbol hat Einheiten, die nicht platziert sind"
 
 #: eeschema/erc/erc_item.cpp:245
 msgid "Symbol has input pins that are not placed"
-msgstr "Symbol hat Eingangs-Pins, die nicht platziert sind"
+msgstr "Symbol hat Eingangspins, die nicht platziert sind"
 
 #: eeschema/erc/erc_item.cpp:249
 msgid "Symbol has bidirectional pins that are not placed"
@@ -26952,7 +26958,7 @@ msgstr "(Gelöschtes Element)"
 #: eeschema/fields_grid_table.cpp:291 eeschema/files-io.cpp:1207
 #: eeschema/tools/sch_editor_control.cpp:408
 msgid "Schematic Files"
-msgstr "Schaltplan-Dateien"
+msgstr "Schaltplandateien"
 
 #: eeschema/fields_grid_table.cpp:322 eeschema/fields_grid_table.cpp:797
 #: eeschema/fields_grid_table.cpp:961 pcbnew/constraints/pcb_constraint.cpp:209
@@ -27064,10 +27070,10 @@ msgid ""
 "\n"
 "This may cause broken symbol library links under certain conditions."
 msgstr ""
-"Symbolbibliotheken, die in der Symbol-Bibliotheksliste der Projektdatei "
-"definiert sind, werden nicht mehr unterstützt und daher entfernt.\n"
+"Symbolbibliotheken, die in der Symbolbibliotheksliste der Projektdatei "
+"definiert sind, werden nicht mehr unterstützt und entfernt.\n"
 "\n"
-"Dies kann unter bestimmten Umständen zu fehlerhaften "
+"Dies kann unter bestimmten Bedingungen zu fehlerhaften "
 "Symbolbibliotheksverknüpfungen führen."
 
 #: eeschema/files-io.cpp:571
@@ -27534,7 +27540,7 @@ msgstr "Nicht-KiCad-Schaltplan ..."
 
 #: eeschema/menubar.cpp:103
 msgid "Footprint Assignments..."
-msgstr "Footprint-Zuweisungen ..."
+msgstr "Footprintzuweisungen ..."
 
 #: eeschema/menubar.cpp:104 eeschema/symbol_editor/menubar_symbol_editor.cpp:70
 #: pcbnew/menubar_footprint_editor.cpp:68 pcbnew/menubar_pcb_editor.cpp:122
@@ -28109,11 +28115,11 @@ msgstr "Symbolnutzdaten waren leer."
 #: eeschema/remote_symbol_import_utils.cpp:294
 #: eeschema/remote_symbol_import_utils.cpp:303
 msgid "Unable to create a temporary file for the symbol payload."
-msgstr "Konnte temporäre Datei für Symbol-Nutzdaten nicht erstellen."
+msgstr "Konnte temporäre Datei für Symbolnutzdaten nicht erstellen."
 
 #: eeschema/remote_symbol_import_utils.cpp:310
 msgid "Failed to write the temporary symbol payload."
-msgstr "Konnte temporäre Symbol-Nutzdaten nicht schreiben."
+msgstr "Konnte temporäre Symbolnutzdaten nicht schreiben."
 
 #: eeschema/remote_symbol_import_utils.cpp:336
 msgid "Symbol payload did not include the expected symbol."
@@ -28122,7 +28128,7 @@ msgstr "Symbolnutzdaten enthielten nicht das erwartete Symbol."
 #: eeschema/remote_symbol_import_utils.cpp:340
 #, c-format
 msgid "Unable to decode the symbol payload: %s"
-msgstr "Konnte Symbol-Nutzdaten nicht dekodieren: %s"
+msgstr "Konnte Symbolnutzdaten nicht dekodieren: %s"
 
 #: eeschema/sch_base_frame.cpp:769
 msgid "Create New Library"
@@ -28464,7 +28470,7 @@ msgstr "Feldname anzeigen"
 #, c-format
 msgid "Re-linked %d imported footprint assignment(s) to library '%s'."
 msgstr ""
-"%d importierte Footprint-Zuordnungen erneut mit Bibliothek \"%s\" verknüpft."
+"%d importierte Footprintzuordnung(en) erneut mit Bibliothek \"%s\" verknüpft."
 
 #: eeschema/sch_group.cpp:422 pcbnew/pcb_group.cpp:495
 #, c-format
@@ -31051,11 +31057,11 @@ msgstr "%d Spalten"
 
 #: eeschema/sch_table.cpp:706 pcbnew/pcb_table.cpp:1104
 msgid "External Border"
-msgstr "Außenrand"
+msgstr "Äußere Umrandung"
 
 #: eeschema/sch_table.cpp:710 pcbnew/pcb_table.cpp:1108
 msgid "Header Border"
-msgstr "Kopfzeilenrand"
+msgstr "Kopfzeilen-Umrandung"
 
 #: eeschema/sch_table.cpp:719 pcbnew/pcb_table.cpp:1117
 #: pcbnew/pcb_tablecell.cpp:359 pcbnew/pcb_textbox.cpp:1096
@@ -32249,11 +32255,11 @@ msgstr "Der Pin-Name darf nicht leer sein."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:180
 msgid "Signal name cannot be empty."
-msgstr "Der Signal-Name darf nicht leer sein."
+msgstr "Der Signalname darf nicht leer sein."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:189
 msgid "Model name cannot be empty."
-msgstr "Der Modell-Name darf nicht leer sein."
+msgstr "Der Modellname darf nicht leer sein."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:198
 msgid "Rpin is not valid."
@@ -32703,7 +32709,7 @@ msgstr "Der Matrixtyp fehlt."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:2107
 msgid " is not a recognised matrix type."
-msgstr " wird nicht als Matrix-Typ erkannt."
+msgstr " wird nicht als Matrixtyp erkannt."
 
 #: eeschema/sim/kibis/ibis_parser.cpp:2129
 msgid "Unexpected [Bandwidth] keyword."
@@ -33834,7 +33840,7 @@ msgstr ""
 msgid ""
 "(Hidden power pins will drive their pin names on to any connected nets.)"
 msgstr ""
-"(Verborgene Stromversorgungs-Pins leiten ihre Pin-Namen an alle "
+"(Verborgene Stromversorgungs-Pins leiten ihre Pinnamen an alle "
 "angeschlossenen Netze.)"
 
 #: eeschema/symbol_checker.cpp:370
@@ -34643,7 +34649,7 @@ msgstr "Referenzbezeichner \"%s\" in \"%s\" ändern."
 #: eeschema/tools/backannotate.cpp:895
 #, c-format
 msgid "Change %s footprint assignment from '%s' to '%s'."
-msgstr "Ändere %s Footprint-Zuordnung von \"%s\" in \"%s\"."
+msgstr "Ändere %s Footprintzuordnung von \"%s\" in \"%s\"."
 
 #: eeschema/tools/backannotate.cpp:910
 #, c-format
@@ -35120,7 +35126,7 @@ msgstr "Zeigt die Pinnummer an Pins an"
 
 #: eeschema/tools/sch_actions.cpp:378
 msgid "Export View as PNG..."
-msgstr "Ansicht als PNG-Bild exportieren ..."
+msgstr "Ansicht als PNG exportieren ..."
 
 #: eeschema/tools/sch_actions.cpp:379
 msgid "Create PNG file from the current view"
@@ -35740,8 +35746,8 @@ msgid ""
 "Convert multiple pins at the same location to a single pin with stacked "
 "notation"
 msgstr ""
-"Wandelt mehrere Pins an derselben Stelle in einen einzelnen Pin, mit "
-"\"gestapelter\"-Notation in der Pin-Nummer, um."
+"Wandelt mehrere Pins an derselben Stelle in einen einzelnen Pin mit "
+"\"gestapelter\" Notation in der Pinnummer um."
 
 #: eeschema/tools/sch_actions.cpp:1195
 #: eeschema/tools/symbol_editor_edit_tool.cpp:1453
@@ -35751,8 +35757,8 @@ msgstr "Gestapelten Pin aufteilen"
 #: eeschema/tools/sch_actions.cpp:1196
 msgid "Convert a pin with stacked notation to multiple individual pins"
 msgstr ""
-"Wandelt einen Pin, mit \"gestapelter\" Notation in der Pin-Nummer, in "
-"mehrere eigenständige Pins um."
+"Wandelt einen Pin mit \"gestapelter\" Notation in der Pinnummer in mehrere "
+"eigenständige Pins um."
 
 #: eeschema/tools/sch_actions.cpp:1202
 msgid "Break"
@@ -35777,11 +35783,11 @@ msgstr "Netz unter dem Zeiger hervorheben"
 #: eeschema/tools/sch_actions.cpp:1231 pcbnew/tools/pcb_actions.cpp:2031
 #: pcbnew/widgets/pcb_net_inspector_panel.cpp:1277
 msgid "Clear Net Highlighting"
-msgstr "Netz-Hervorhebung aufheben"
+msgstr "Netzhervorhebung aufheben"
 
 #: eeschema/tools/sch_actions.cpp:1232
 msgid "Clear any existing net highlighting"
-msgstr "Jede bestehende Netz-Hervorhebung aufheben"
+msgstr "Jede bestehende Netzhervorhebung aufheben"
 
 #: eeschema/tools/sch_actions.cpp:1241
 msgid "Highlight Nets"
@@ -36016,7 +36022,7 @@ msgstr ""
 
 #: eeschema/tools/sch_actions.cpp:1447
 msgid "Switch to PCB Editor"
-msgstr "Zum Platineneditor wechseln"
+msgstr "Zum Leiterplatteneditor wechseln"
 
 #: eeschema/tools/sch_actions.cpp:1448
 msgid "Open PCB in board editor"
@@ -36457,7 +36463,7 @@ msgstr "Legende anzeigen"
 
 #: eeschema/tools/sch_actions.cpp:1942
 msgid "Dotted Current/Phase"
-msgstr "Gepunkteter Strom/Phase"
+msgstr "Strom/Phase gepunktet"
 
 #: eeschema/tools/sch_actions.cpp:1943
 msgid "Draw secondary signal trace (current or phase) with a dotted line"
@@ -36952,7 +36958,7 @@ msgstr "Seitennummer für Blattpfad eingeben%s"
 #: eeschema/tools/sch_edit_tool.cpp:3883
 #: eeschema/widgets/hierarchy_pane.cpp:661
 msgid "Edit Sheet Page Number"
-msgstr "Schaltplanblatt-Seitennummer bearbeiten"
+msgstr "Seitennummer des Schaltplanblatts bearbeiten"
 
 #: eeschema/tools/sch_edit_tool.cpp:3972 pcbnew/tools/drawing_tool.cpp:2362
 msgid "No shapes to trace at this threshold."
@@ -37503,8 +37509,8 @@ msgstr "Alle Pins müssen an derselben Position sein"
 #: eeschema/tools/symbol_editor_edit_tool.cpp:1387
 msgid "Select a single pin with stacked notation to explode"
 msgstr ""
-"Einzelnen Pin, mit \"gestapelter\" Notation in der Pin-Nummer, zur "
-"Aufteilung auswählen"
+"Einzelnen Pin mit \"gestapelter\" Notation in der Pinnummer zur Aufteilung "
+"auswählen"
 
 #: eeschema/tools/symbol_editor_edit_tool.cpp:1399
 msgid "Selected pin does not have valid stacked notation"
@@ -38243,7 +38249,7 @@ msgstr "Alles auswählen"
 
 #: gerbview/dialogs/dialog_print_gerbview.cpp:181
 msgid "Deselect all"
-msgstr "Alle abwählen"
+msgstr "Alles abwählen"
 
 #: gerbview/dialogs/dialog_select_one_pcb_layer.cpp:83
 #, c-format
@@ -38337,7 +38343,7 @@ msgstr "Zeichnungsmodus"
 
 #: gerbview/dialogs/panel_gerbview_display_options_base.cpp:60
 msgid "Sketch flashed items"
-msgstr "Skizzieren der ausgefüllten Elemente"
+msgstr "Ausgefüllte Elemente skizzieren"
 
 #: gerbview/dialogs/panel_gerbview_display_options_base.cpp:61
 msgid ""
@@ -38349,11 +38355,11 @@ msgstr ""
 
 #: gerbview/dialogs/panel_gerbview_display_options_base.cpp:65
 msgid "Sketch lines"
-msgstr "Skizzieren der Linien"
+msgstr "Linien skizzieren"
 
 #: gerbview/dialogs/panel_gerbview_display_options_base.cpp:68
 msgid "Sketch polygons"
-msgstr "Skizzieren der Polygone"
+msgstr "Polygone skizzieren"
 
 #: gerbview/dialogs/panel_gerbview_display_options_base.cpp:70
 msgid "Display polygon items in outline mode"
@@ -38630,7 +38636,7 @@ msgstr "Pad-Master unten"
 
 #: gerbview/files.cpp:262
 msgid "Open Gerber File(s)"
-msgstr "Gerberdatei(en) öffnen"
+msgstr "Gerber-Datei(en) öffnen"
 
 #: gerbview/files.cpp:273
 msgid "Open NC (Excellon) Drill File(s)"
@@ -38874,11 +38880,11 @@ msgstr "Gerber-Auftragsdatei öffnen"
 
 #: gerbview/menubar.cpp:64 gerbview/menubar.cpp:71
 msgid "Clear Recent Gerber Files"
-msgstr "Liste der zuletzt verwendeten Gerberdateien leeren"
+msgstr "Liste der zuletzt verwendeten Gerber-Dateien leeren"
 
 #: gerbview/menubar.cpp:70
 msgid "Open Recent Gerber File"
-msgstr "Zuletzt verwendete Gerberdatei öffnen"
+msgstr "Zuletzt verwendete Gerber-Datei öffnen"
 
 #: gerbview/menubar.cpp:84 gerbview/menubar.cpp:93
 msgid "Open Recent Drill File"
@@ -39543,7 +39549,7 @@ msgstr "Neue Bibliothek in globale Bibliothekstabelle aufnehmen"
 
 #: include/widgets/filedlg_hook_new_library.h:43
 msgid "Add new library to project library table"
-msgstr "Neue Bibliothek zur Projektbibliothekstabelle hinzufügen"
+msgstr "Neue Bibliothek zur Projekt-Bibliothekstabelle hinzufügen"
 
 #: include/widgets/filedlg_hook_relative_path.h:66
 msgid "Use relative path"
@@ -40374,8 +40380,8 @@ msgstr "Ungültiges Format angegeben\n"
 msgid ""
 "Comma separated list of untranslated layer names to include such as F.Cu,B.Cu"
 msgstr ""
-"Komma-getrennte Liste unveränderter Lagennamen, die einbezogen werden "
-"sollen, z.B. F.Cu, B.Cu"
+"Kommagetrennte Liste unveränderter Lagennamen, die einbezogen werden sollen, "
+"z.B. F.Cu,B.Cu"
 
 #: kicad/cli/command_pcb_export_base.cpp:51
 msgid ""
@@ -40716,7 +40722,7 @@ msgstr "Lagen in gemeinsame PDF-Datei mit mehreren Seiten plotten"
 
 #: kicad/cli/command_pcb_export_pdf.cpp:132
 msgid "Suppress footprint property popups"
-msgstr "Popups für Footprinteigenschaften unterdrücken"
+msgstr "Popups für Footprint-Eigenschaften unterdrücken"
 
 #: kicad/cli/command_pcb_export_pdf.cpp:195
 msgid "Cannot use more than one mode flag\n"
@@ -40769,8 +40775,7 @@ msgstr "Gültige Optionen: ascii, csv, gerber"
 
 #: kicad/cli/command_pcb_export_pos.cpp:60
 msgid "Output units; ascii or csv format only; valid options: in, mm"
-msgstr ""
-"Ausgabe-Einheiten; nur ascii- oder csv-Format; gültige Optionen: in, mm"
+msgstr "Ausgabeeinheiten; nur ascii- oder csv-Format; gültige Optionen: in, mm"
 
 #: kicad/cli/command_pcb_export_pos.cpp:64
 msgid ""
@@ -41238,13 +41243,13 @@ msgid ""
 "Report all excluded ERC violations, this can be combined with the other "
 "severity arguments"
 msgstr ""
-"Alle ausgenommenen ERC-Fehler melden, dies kann mit den anderen "
+"Alle ausgenommenen ERC-Verstöße melden, dies kann mit den anderen "
 "Schweregraden kombiniert werden"
 
 #: kicad/cli/command_sch_erc.cpp:78
 msgid "Return a nonzero exit code if ERC violations exist"
 msgstr ""
-"Einen Rückgabewert ungleich Null zurückgeben, wenn ERC-Verletzungen vorliegen"
+"Einen Rückgabewert ungleich Null zurückgeben, wenn ERC-Verstöße vorliegen"
 
 #: kicad/cli/command_sch_export.h:33
 msgid "Export utilities (netlist, pdf, bom, etc)"
@@ -41368,7 +41373,7 @@ msgstr "Verborgene Pins darstellen"
 
 #: kicad/cli/command_sym_export_svg.cpp:67
 msgid "Include hidden fields"
-msgstr "Verborgene Felder darstellen"
+msgstr "Verborgene Felder einbeziehen"
 
 #: kicad/cli/command_sym_export_svg.cpp:86
 msgid "Symbol file does not exist or is not accessible\n"
@@ -41702,7 +41707,7 @@ msgstr "Projektvorlagenauswahl"
 
 #: kicad/dialogs/dialog_template_selector.cpp:1363
 msgid "Select Templates Directory"
-msgstr "Vorlagen-Verzeichnis auswählen"
+msgstr "Vorlagenverzeichnis auswählen"
 
 #: kicad/dialogs/dialog_template_selector.cpp:1411
 msgid "(no other directory)"
@@ -41786,7 +41791,7 @@ msgstr "Die Seite mit den Versionsankündigungen in einem Webbrowser aufrufen."
 
 #: kicad/dialogs/dialog_update_notice_base.cpp:70
 msgid "Open &Downloads Page"
-msgstr "&Download-Seite öffnen"
+msgstr "&Downloadseite öffnen"
 
 #: kicad/dialogs/dialog_update_notice_base.cpp:71
 msgid "Go to the platform appropriate downloads page."
@@ -42942,7 +42947,7 @@ msgstr "Bereite Abruf von Repositorys vor (fetch)"
 
 #: kicad/pcm/pcm.cpp:1334
 msgid "Fetching repository..."
-msgstr "Rufe Repository ab ..."
+msgstr "Repository wird abgerufen ..."
 
 #: kicad/pcm/pcm.cpp:1347
 msgid "Reviewing packages..."
@@ -43907,7 +43912,7 @@ msgstr "Koordinatenbezug: %s"
 
 #: pagelayout_editor/pl_editor_frame.cpp:926
 msgid "New drawing sheet file is unsaved"
-msgstr "Neue Zeichnungsblatt-Datei ist nicht gespeichert"
+msgstr "Neue Zeichnungsblattdatei ist nicht gespeichert"
 
 #: pagelayout_editor/pl_editor_frame.cpp:930
 msgid "Drawing sheet changes are unsaved"
@@ -45970,7 +45975,7 @@ msgstr ""
 
 #: pcb_calculator/calculator_panels/panel_transline_base.cpp:22
 msgid "Microstrip Line"
-msgstr "Microstrip Leiter"
+msgstr "Microstrip-Leiter"
 
 #: pcb_calculator/calculator_panels/panel_transline_base.cpp:22
 msgid "Coupled Microstrip Line"
@@ -46152,7 +46157,7 @@ msgstr "Via-Länge ist die Dicke der Platine für durchgehende Vias"
 
 #: pcb_calculator/calculator_panels/panel_via_size_base.cpp:71
 msgid "Via pad diameter:"
-msgstr "Via-Pad Durchmesser:"
+msgstr "Via-Paddurchmesser:"
 
 #: pcb_calculator/calculator_panels/panel_via_size_base.cpp:73
 msgid "Diameter of pad surrounding via (annular ring)"
@@ -46164,7 +46169,7 @@ msgstr "Antipad-Durchmesser:"
 
 #: pcb_calculator/calculator_panels/panel_via_size_base.cpp:87
 msgid "Diameter of clearance hole in ground plane(s)"
-msgstr "Durchmesser der Aussparung in Massefläche(n)"
+msgstr "Antipad-Durchmesser in Massefläche(n)"
 
 #: pcb_calculator/calculator_panels/panel_via_size_base.cpp:99
 msgid "Z0:"
@@ -47454,7 +47459,7 @@ msgstr "Kupferoberfläche:"
 
 #: pcbnew/board_stackup_manager/panel_board_finish_base.cpp:37
 msgid "Edge card connectors:"
-msgstr "Randsteckverbinder am Platinenrand:"
+msgstr "Randsteckverbinder:"
 
 #: pcbnew/board_stackup_manager/panel_board_finish_base.cpp:41
 msgid "Yes, bevelled"
@@ -47510,7 +47515,7 @@ msgstr "Lage \"%s\" (Sub-Lage %d/%d)"
 
 #: pcbnew/board_stackup_manager/panel_board_stackup.cpp:340
 msgid "Add Dielectric Layer"
-msgstr "Lage Dielektrikum hinzufügen"
+msgstr "Dielektrische Lage hinzufügen"
 
 #: pcbnew/board_stackup_manager/panel_board_stackup.cpp:343
 #: pcbnew/dialogs/panel_setup_layers.cpp:1187
@@ -47524,7 +47529,7 @@ msgstr "Lage \"%s\" Sub-Lage %d/%d"
 
 #: pcbnew/board_stackup_manager/panel_board_stackup.cpp:398
 msgid "Remove Dielectric Layer"
-msgstr "Lage Dielektrikum entfernen"
+msgstr "Dielektrische Lage entfernen"
 
 #: pcbnew/board_stackup_manager/panel_board_stackup.cpp:401
 msgid "Select layer to remove:"
@@ -48001,7 +48006,7 @@ msgstr "NPTH"
 
 #: pcbnew/board_tables/board_characteristics_table.cpp:67
 msgid "BOARD CHARACTERISTICS"
-msgstr "PLATINEN-EIGENSCHAFTEN"
+msgstr "PLATINENEIGENSCHAFTEN"
 
 #: pcbnew/board_tables/board_characteristics_table.cpp:75
 msgid "Copper layer count: "
@@ -48009,7 +48014,7 @@ msgstr "Kupferlagenanzahl: "
 
 #: pcbnew/board_tables/board_characteristics_table.cpp:79
 msgid "Board thickness: "
-msgstr "Platinen-Dicke: "
+msgstr "Platinendicke: "
 
 #: pcbnew/board_tables/board_characteristics_table.cpp:86
 msgid "Board overall dimensions: "
@@ -49196,7 +49201,7 @@ msgstr "Toleranz:"
 #: pcbnew/dialogs/dialog_cleanup_graphics_base.cpp:67
 #: pcbnew/dialogs/dialog_cleanup_tracks_and_vias_base.cpp:150
 msgid "Changes to be applied:"
-msgstr "Anstehende Änderungen:"
+msgstr "Ausstehende Änderungen:"
 
 #: pcbnew/dialogs/dialog_cleanup_tracks_and_vias.cpp:89
 msgid "Build Changes"
@@ -49249,7 +49254,7 @@ msgstr "Vias löschen, die nur auf einer Lage verbunden sind"
 
 #: pcbnew/dialogs/dialog_cleanup_tracks_and_vias_base.cpp:56
 msgid "&Merge co-linear tracks"
-msgstr "Zusa&mmenführen von kollinearen Leiterzügen"
+msgstr "Kollineare Leiterbahnen &vereinen"
 
 #: pcbnew/dialogs/dialog_cleanup_tracks_and_vias_base.cpp:58
 msgid "merge aligned track segments, and remove null segments"
@@ -49951,7 +49956,7 @@ msgstr "Bemaßungstext"
 #: pcbnew/dialogs/dialog_text_properties_base.cpp:176
 #: pcbnew/dialogs/dialog_textbox_properties_base.cpp:153
 msgid "Text width"
-msgstr "Schriftbreite"
+msgstr "Textbreite"
 
 #: pcbnew/dialogs/dialog_dimension_properties_base.cpp:297
 #: pcbnew/dialogs/dialog_text_properties_base.cpp:217
@@ -50076,7 +50081,7 @@ msgstr ""
 
 #: pcbnew/dialogs/dialog_dimension_properties_base.cpp:447
 msgid "Extension line overshoot:"
-msgstr "Verlängerungslinienüberschreitung:"
+msgstr "Überhang der Maßhilfslinie:"
 
 #: pcbnew/dialogs/dialog_dimension_properties_base.cpp:458
 msgid "Arrow direction:"
@@ -50422,7 +50427,7 @@ msgstr "Neue Footprintbibliotheks-ID:"
 #: pcbnew/dialogs/dialog_exchange_footprints_base.cpp:107
 msgid "Remove text items if not in library footprint"
 msgstr ""
-"Textelemente, die nicht im Bibliotheks-Footprint enthalten sind, entfernen"
+"Textelemente, die nicht im Bibliotheksfootprint enthalten sind, entfernen"
 
 #: pcbnew/dialogs/dialog_exchange_footprints_base.cpp:112
 msgid "Update/reset text layers and visibilities"
@@ -50569,8 +50574,8 @@ msgid ""
 "Revision string for the BOM section. Auto-populated from schematic title "
 "block revision"
 msgstr ""
-"Revision für den BOM-Abschnitt. Wird automatisch aus Revision im "
-"Schaltplantitelblock erstellt"
+"Revision für den BOM-Abschnitt. Wird automatisch aus der Revision im "
+"Schriftfeld des Schaltplans erstellt"
 
 #: pcbnew/dialogs/dialog_export_2581_bom_base.cpp:36
 msgid "Internal ID:"
@@ -50687,7 +50692,7 @@ msgstr "Rasterursprung"
 #: pcbnew/dialogs/dialog_export_vrml_base.cpp:44
 #: pcbnew/import_gfx/dialog_import_graphics_base.cpp:206
 msgid "User defined origin"
-msgstr "Benutzerdefinierter Ursprungspunkt"
+msgstr "Benutzerdefinierter Ursprung"
 
 #: pcbnew/dialogs/dialog_export_idf_base.cpp:87
 #: pcbnew/dialogs/dialog_export_step_base.cpp:203
@@ -51333,7 +51338,7 @@ msgstr "DRC-Marker durchsuchen"
 
 #: pcbnew/dialogs/dialog_find_base.cpp:84
 msgid "Search footprint &values"
-msgstr "Footprint-Werte durchsuchen"
+msgstr "Footprint&werte durchsuchen"
 
 #: pcbnew/dialogs/dialog_find_base.cpp:98
 msgid "Search &other text items"
@@ -51598,7 +51603,7 @@ msgstr ""
 #: pcbnew/dialogs/dialog_footprint_properties.cpp:783
 #: pcbnew/dialogs/dialog_footprint_properties_fp_editor.cpp:936
 msgid "Edit Footprint Properties"
-msgstr "Footprinteigenschaften bearbeiten"
+msgstr "Footprint-Eigenschaften bearbeiten"
 
 #: pcbnew/dialogs/dialog_footprint_properties_base.cpp:52
 #: pcbnew/dialogs/dialog_footprint_properties_fp_editor_base.cpp:52
@@ -51663,7 +51668,7 @@ msgstr "Fertigungsattribute"
 
 #: pcbnew/dialogs/dialog_footprint_properties_base.cpp:202
 msgid "Footprint type:"
-msgstr "Footprint-Typ:"
+msgstr "Footprinttyp:"
 
 #: pcbnew/dialogs/dialog_footprint_properties_base.cpp:206
 #: pcbnew/dialogs/dialog_footprint_properties_fp_editor_base.cpp:174
@@ -51715,7 +51720,7 @@ msgstr "Werte frei lassen, um Werte der Platinenkonfiguration zu verwenden."
 #: pcbnew/dialogs/dialog_footprint_properties_fp_editor_base.cpp:363
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:1014
 msgid "Pad clearance:"
-msgstr "Pad-Freiraum:"
+msgstr "Padfreiraum:"
 
 #: pcbnew/dialogs/dialog_footprint_properties_base.cpp:296
 msgid ""
@@ -51833,7 +51838,7 @@ msgstr "Footprint muss einen Namen besitzen."
 #: pcbnew/dialogs/dialog_footprint_properties_fp_editor.cpp:523
 #, c-format
 msgid "Footprint name may not contain '%s'."
-msgstr "Footprint-Name darf kein \"%s\" enthalten."
+msgstr "Footprintname darf kein \"%s\" enthalten."
 
 #: pcbnew/dialogs/dialog_footprint_properties_fp_editor.cpp:536
 #: pcbnew/tools/footprint_editor_control.cpp:501
@@ -51919,7 +51924,7 @@ msgid ""
 "This value can be overridden on a pad-by-pad basis in the Local\n"
 "Clearance and Settings tab of Pad Properties."
 msgstr ""
-"Dies ist der lokale Netz-Freiraum für alle Pads dieses Footprints.\n"
+"Dies ist der lokale Netzfreiraum für alle Pads dieses Footprints.\n"
 "Wenn auf 0 gesetzt, werden die Werte der Netzklasse verwendet.\n"
 "Dieser Wert kann für jedes Pad einzeln im Reiter \"Freiraum\" im\n"
 "Dialog \"Pad-Eigenschaften\" überschrieben werden."
@@ -51981,14 +51986,14 @@ msgstr "Keine Abstandsfläche erforderlich"
 #: pcbnew/dialogs/dialog_footprint_properties_fp_editor_base.cpp:450
 msgid "Will not generate \"missing courtyard\" DRC violations"
 msgstr ""
-"Es werden keine DRC-Fehler bezüglich einer fehlenden "
+"Es werden keine DRC-Verstöße bezüglich einer fehlenden "
 "Abstandsflächendefinition erstellt"
 
 #: pcbnew/dialogs/dialog_footprint_properties_fp_editor_base.cpp:461
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:993
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:1107
 msgid "Clearance Overrides"
-msgstr "Freiraum-Überschreibungen"
+msgstr "Freiraumüberschreibungen"
 
 #: pcbnew/dialogs/dialog_footprint_properties_fp_editor_base.cpp:467
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:895
@@ -53208,7 +53213,7 @@ msgstr ""
 
 #: pcbnew/dialogs/dialog_import_netlist_base.cpp:26
 msgid "Netlist file:"
-msgstr "Netzlisten-Datei:"
+msgstr "Netzlistendatei:"
 
 #: pcbnew/dialogs/dialog_import_netlist_base.cpp:42
 msgid "Link footprints using component tstamps (unique ids)"
@@ -53729,7 +53734,7 @@ msgstr "Zielfläche:"
 
 #: pcbnew/dialogs/dialog_multichannel_repeat_layout_base.cpp:77
 msgid "Target Rule Area"
-msgstr "Ziel-Regelbereich"
+msgstr "Zielregelbereich"
 
 #: pcbnew/dialogs/dialog_multichannel_repeat_layout_base.cpp:100
 msgid "Copy footprint placement"
@@ -54050,7 +54055,7 @@ msgstr "Footprint %s (%s), %s, %g° gedreht"
 #: pcbnew/dialogs/dialog_pad_properties.cpp:704
 #: pcbnew/dialogs/dialog_text_properties.cpp:312
 msgid "back side (mirrored)"
-msgstr "Unterseite (gespiegelt)"
+msgstr "Rückseite (gespiegelt)"
 
 #: pcbnew/dialogs/dialog_pad_properties.cpp:704
 #: pcbnew/dialogs/dialog_text_properties.cpp:312
@@ -54457,7 +54462,7 @@ msgstr "Vom übergeordneten Footprint übernehmen"
 
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:913
 msgid "Zone knockout:"
-msgstr "Zonen-Aussparung:"
+msgstr "Zonenaussparung:"
 
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:917
 msgid "Pad shape"
@@ -54509,7 +54514,7 @@ msgid ""
 "This is the local net clearance for this pad.\n"
 "If 0, the footprint local value or the Netclass value is used."
 msgstr ""
-"Dies ist der lokale Netz-Freiraum für dieses Pad.\n"
+"Dies ist der lokale Netzfreiraum für dieses Pad.\n"
 "Wenn 0, wird der lokale Wert des Footprints oder der Wert der Netzklasse "
 "verwendet."
 
@@ -54849,10 +54854,10 @@ msgid ""
 "If not checked, use X1 format.\n"
 "In X1 format, these attributes are included as comments in files."
 msgstr ""
-"Benutze des X2 Gerber Dateiformat.\n"
-"Beinhaltet hauptsächlich X2 Attribute in der Gerberdatei.\n"
-"Wenn nicht angewählt wird automatisch das X1 Format benutzt.\n"
-"Im Format X1 sind diese Attribute als Kommentare in den Dateien enthalten."
+"X2-Gerber-Dateiformat verwenden.\n"
+"Fügt hauptsächlich X2-Attribute in die Gerber-Header ein.\n"
+"Wenn nicht aktiviert, wird das X1-Format verwendet.\n"
+"Im X1-Format werden diese Attribute als Kommentare in die Dateien eingefügt."
 
 #: pcbnew/dialogs/dialog_plot_base.cpp:256
 msgid "Include netlist attributes"
@@ -55013,7 +55018,7 @@ msgstr "Via-Abstand:"
 
 #: pcbnew/dialogs/dialog_pns_diff_pair_dimensions_base.cpp:67
 msgid "Via gap same as track gap"
-msgstr "Viaabstand gleich Leiterbahnabstand"
+msgstr "Via-Abstand gleich Leiterbahnabstand"
 
 #: pcbnew/dialogs/dialog_pns_diff_pair_dimensions_base.h:56
 msgid "Differential Pair Dimensions"
@@ -55035,7 +55040,7 @@ msgstr "Freier Winkel-Modus"
 
 #: pcbnew/dialogs/dialog_pns_settings_base.cpp:34
 msgid "Allow DRC violations"
-msgstr "DRC-Fehler zulassen"
+msgstr "DRC-Verstöße zulassen"
 
 #: pcbnew/dialogs/dialog_pns_settings_base.cpp:35
 msgid ""
@@ -56326,7 +56331,7 @@ msgstr "Immer anzeigen"
 
 #: pcbnew/dialogs/panel_display_options_base.cpp:69
 msgid "Show pad clearance"
-msgstr "Pad-Freiraum anzeigen"
+msgstr "Padfreiraum anzeigen"
 
 #: pcbnew/dialogs/panel_display_options_base.cpp:118
 #: pcbnew/dialogs/panel_fab_export_content_base.cpp:42
@@ -56774,7 +56779,7 @@ msgstr ""
 
 #: pcbnew/dialogs/panel_fab_export_content_base.cpp:62
 msgid "Select a board variant for this export"
-msgstr "Eine Platinen-Variante für diesen Export auswählen"
+msgstr "Eine Platinenvariante für diesen Export auswählen"
 
 #: pcbnew/dialogs/panel_fab_export_content_base.cpp:66
 msgid "Reference designators:"
@@ -57083,7 +57088,7 @@ msgstr "9"
 
 #: pcbnew/dialogs/panel_pcbnew_action_plugins.cpp:86
 msgid "Recreate Plugin Environment"
-msgstr "Plugin-Umgebung neu erstellen"
+msgstr "Pluginumgebung neu erstellen"
 
 #: pcbnew/dialogs/panel_pcbnew_action_plugins_base.cpp:40
 msgid "Show Button"
@@ -57249,7 +57254,7 @@ msgstr "Minimale Verbindungsbreite:"
 
 #: pcbnew/dialogs/panel_setup_constraints_base.cpp:97
 msgid "The minimum copper width of connected copper items."
-msgstr "Die minimale Kupferbreite verbundener Kupfer-Elemente."
+msgstr "Die minimale Kupferbreite verbundener Kupferelemente."
 
 #: pcbnew/dialogs/panel_setup_constraints_base.cpp:109
 msgid "Minimum annular width:"
@@ -57425,7 +57430,7 @@ msgstr "Hinweis: Zonenfüllung kann langsam sein, wenn < %s."
 
 #: pcbnew/dialogs/panel_setup_constraints_base.cpp:424
 msgid "Zone Fill Strategy"
-msgstr "Zonen-Füllstrategie"
+msgstr "Zonenfüllstrategie"
 
 #: pcbnew/dialogs/panel_setup_constraints_base.cpp:437
 msgid "Allow fillets/chamfers outside zone outline"
@@ -57543,7 +57548,7 @@ msgstr "Platinenstandards auf Footprint-Felder anwenden"
 
 #: pcbnew/dialogs/panel_setup_formatting_base.cpp:69
 msgid "Apply board defaults to footprint text"
-msgstr "Platinenstandards auf Footprint-Text anwenden"
+msgstr "Platinenstandards auf Footprinttext anwenden"
 
 #: pcbnew/dialogs/panel_setup_formatting_base.cpp:72
 msgid "Apply board defaults to non-copper footprint shapes"
@@ -57822,7 +57827,7 @@ msgstr ""
 
 #: pcbnew/dialogs/panel_setup_mask_and_paste_base.cpp:90
 msgid "Solder mask to copper clearance:"
-msgstr "Lötstoppmaske-zu- Kupfer-Freiraum:"
+msgstr "Lötstoppmaske-zu-Kupfer-Freiraum:"
 
 #: pcbnew/dialogs/panel_setup_mask_and_paste_base.cpp:92
 #: pcbnew/dialogs/panel_setup_mask_and_paste_base.cpp:97
@@ -57851,7 +57856,7 @@ msgstr ""
 
 #: pcbnew/dialogs/panel_setup_mask_and_paste_base.cpp:113
 msgid "Tent vias:"
-msgstr "Vias mit Lötstopplack bedecken:"
+msgstr "Vias mit Lötstopp abdecken:"
 
 #: pcbnew/dialogs/panel_setup_mask_and_paste_base.cpp:118
 #: pcbnew/dialogs/panel_setup_mask_and_paste_base.cpp:123
@@ -60093,7 +60098,7 @@ msgstr ""
 #: pcbnew/dialogs/panel_zone_properties_base.cpp:76
 msgid "Copper clearance for this zone (set to 0 to use the netclass clearance)"
 msgstr ""
-"Kupfer-Freiraum für diese Zone (auf 0 setzen, um Netzklassen-Freiraum zu "
+"Kupferfreiraum für diese Zone (auf 0 setzen, um Netzklassenfreiraum zu "
 "verwenden)"
 
 #: pcbnew/dialogs/panel_zone_properties_base.cpp:89
@@ -60408,7 +60413,7 @@ msgstr "Metadaten der Footprinteinheiten"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2693
 msgid "Pin-to-unit assignments used for gate swapping are removed."
-msgstr "Pin-zu-Einheit-Zuweisungen für den Gattertausch werden entfernt."
+msgstr "Pin-zu-Einheit-Zuweisungen für den Gatter-Tausch werden entfernt."
 
 #: pcbnew/downgrade/board_downgrade.cpp:2695
 #: pcbnew/tools/match_properties.cpp:72
@@ -60666,7 +60671,7 @@ msgstr ""
 
 #: pcbnew/drc/drc_cache_generator.cpp:198
 msgid "Gathering copper items..."
-msgstr "Ermittele Kupfer-Elemente ..."
+msgstr "Ermittle Kupferelemente ..."
 
 #: pcbnew/drc/drc_engine.cpp:170 pcbnew/drc/drc_test_provider_hole_size.cpp:162
 #: pcbnew/drc/drc_test_provider_hole_size.cpp:233
@@ -61296,7 +61301,7 @@ msgstr "Zusätzlicher Footprint"
 
 #: pcbnew/drc/drc_item.cpp:252
 msgid "Pad net doesn't match schematic"
-msgstr "Das Pad-Netz stimmt nicht mit dem Schaltplan überein"
+msgstr "Das Padnetz stimmt nicht mit dem Schaltplan überein"
 
 #: pcbnew/drc/drc_item.cpp:256
 msgid "Footprint attributes don't match symbol"
@@ -61396,7 +61401,7 @@ msgstr "Footprint ist ungültig"
 
 #: pcbnew/drc/drc_item.cpp:361
 msgid "Footprint component type doesn't match footprint pads"
-msgstr "Footprint-Bauteiltyp passt nicht zu Footprint-Pads"
+msgstr "Footprint-Bauteiltyp passt nicht zu Footprintpads"
 
 #: pcbnew/drc/drc_item.cpp:365
 msgid "Through hole pad has no hole"
@@ -64271,8 +64276,8 @@ msgstr ""
 #: pcbnew/footprint_import_reconciler.cpp:635
 msgid "Cannot register imported footprint cache: no project library table."
 msgstr ""
-"Kann importierten Footprint-Cache nicht registrieren: keine Projekt-"
-"Bibliothekstabelle."
+"Importierter Footprintcache kann nicht registriert werden: Keine "
+"Projektbibliothekstabelle vorhanden."
 
 #: pcbnew/footprint_import_reconciler.cpp:660
 msgid ""
@@ -64462,11 +64467,11 @@ msgid ""
 "Search terms are separated by spaces.  All search terms must match.\n"
 "A term which is a number will also match against the pad count."
 msgstr ""
-"Nach Footprintnamen, Schlüsselwörtern, Beschreibung und der Pad-Anzahl "
+"Nach Footprintnamen, Schlüsselwörtern, Beschreibung und der Padanzahl "
 "filtern.\n"
 "Suchbegriffe werden durch Leerzeichen getrennt.  Alle Suchbegriffe müssen "
 "zutreffen.\n"
-"Ein Suchbegriff, der eine Zahl ist, wird mit der Pad-Anzahl verglichen."
+"Ein Suchbegriff, der eine Zahl ist, wird mit der Padanzahl verglichen."
 
 #: pcbnew/footprint_wizard.cpp:119
 msgid "could not parse wizard info"
@@ -64801,7 +64806,7 @@ msgstr "Via-Stitching"
 
 #: pcbnew/generators/pcb_via_stitch.cpp:1508
 msgid "Edit Via Stitching"
-msgstr "Via Stitching bearbeiten"
+msgstr "Via-Stitching bearbeiten"
 
 #: pcbnew/generators/pcb_via_stitch.cpp:1713
 msgid "Drill"
@@ -65130,7 +65135,7 @@ msgstr "Symmetrisch"
 
 #: pcbnew/microwave/microwave_polygon.cpp:163
 msgid "Read Shape Description File..."
-msgstr "Form-Beschreibungsdatei lesen ..."
+msgstr "Formbeschreibungsdatei lesen ..."
 
 #: pcbnew/microwave/microwave_polygon.cpp:205
 msgid "Shape Description File"
@@ -65971,7 +65976,7 @@ msgstr "Durchsteckpad %s"
 
 #: pcbnew/pad.cpp:3621
 msgid "Edge connector"
-msgstr "Randverbinder"
+msgstr "Randsteckverbinder"
 
 #: pcbnew/pad.cpp:3622
 msgid "NPTH, mechanical"
@@ -66115,7 +66120,7 @@ msgstr "Obers. Backdrill-Ziellage"
 
 #: pcbnew/pad.cpp:4078
 msgid "Fabrication Property"
-msgstr "Fertigungseigenschaften"
+msgstr "Fertigungseigenschaft"
 
 #: pcbnew/pad.cpp:4121 pcbnew/zone.cpp:2664
 msgid "Thermal Relief Spoke Width"
@@ -66316,7 +66321,7 @@ msgstr "H (Hoch)"
 
 #: pcbnew/pcb_barcode.cpp:1057
 msgid "Show Text"
-msgstr "Zeige Text"
+msgstr "Text anzeigen"
 
 #: pcbnew/pcb_barcode.cpp:1077
 msgid "Barcode Type"
@@ -66431,7 +66436,7 @@ msgstr "Textposition"
 
 #: pcbnew/pcb_dimension.cpp:2312
 msgid "Keep Aligned with Dimension"
-msgstr "An Bemaßung ausrichten"
+msgstr "An der Bemaßung ausgerichtet bleiben"
 
 #: pcbnew/pcb_dimension.cpp:2351
 msgid "Crossbar Height"
@@ -66545,7 +66550,7 @@ msgid ""
 "order to create or update PCBs from schematics, you must launch the KiCad "
 "project manager and create a project."
 msgstr ""
-"Die Platine kann nicht aktualisiert werden, da der Platineneditor im "
+"Die Platine kann nicht aktualisiert werden, da der Leiterplatteneditor im "
 "eigenständigen Modus geöffnet ist. Um aus dem Schaltplan eine Platine zu "
 "erstellen oder zu aktualisieren, starten Sie die KiCad-Projektverwaltung und "
 "erstellen Sie ein Projekt."
@@ -67757,10 +67762,10 @@ msgid ""
 "imported. Please review the design rules as copper pours may be affected by "
 "this."
 msgstr ""
-"Das CADSTAR-Design enthält Netze denen eine \"Abstandsklasse\" zugewiesen "
-"ist. KiCad hat kein Äquivalent zur CADSTARs Abstandsklassen, daher wurden "
+"Das CADSTAR-Design enthält Netze, denen eine \"Abstandsklasse\" zugewiesen "
+"ist. KiCad hat kein Äquivalent zur CADSTAR-Abstandsklasse, daher wurden "
 "diese Elemente nicht importiert. Bitte überprüfen Sie die Designregeln, da "
-"Kupferzonen davon betroffen sind."
+"Kupferfüllungen davon betroffen sein können."
 
 #: pcbnew/pcb_io/cadstar/pcb_io_cadstar_archive.h:37
 msgid "CADSTAR PCB Archive files"
@@ -68028,7 +68033,7 @@ msgstr "Footprint \"%s\" in Projekt \"%s\" nicht gefunden"
 #: pcbnew/pcb_io/easyedapro/pcb_io_easyedapro.h:38
 #: pcbnew/pcb_io/easyedapro/pcb_io_easyedapro.h:43
 msgid "EasyEDA (JLCEDA) Pro project"
-msgstr "EasyEDA (JLCEDA) Pro-Project"
+msgstr "EasyEDA (JLCEDA) Pro Projekt"
 
 #: pcbnew/pcb_io/easyedapro/pcb_io_easyedapro_v3.cpp:195
 #, c-format
@@ -68243,7 +68248,7 @@ msgid ""
 "supported in padstack mode."
 msgstr ""
 "Das Pad \"%s\" hat eine benutzerdefinierte Form mit lagenspezifischer "
-"Geometrie; benutzerdefinierte Grundformen werden im Padstack-Modus nicht "
+"Geometrie; benutzerdefinierte Grundformen werden im Padstackmodus nicht "
 "unterstützt."
 
 #: pcbnew/pcb_io/fabmaster/import_fabmaster.cpp:2871
@@ -68743,7 +68748,7 @@ msgid ""
 "PCB Editor to resolve."
 msgstr ""
 "Eines oder mehrere Elemente wurden auf undefinierten Lagen gefunden (%s). "
-"Zur Problembehebung die Platine im PCB-Editor öffnen."
+"Zur Problembehebung die Platine im Leiterplatteneditor öffnen."
 
 #: pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr_parser.cpp:1724
 #, c-format
@@ -69477,7 +69482,7 @@ msgstr "PCB-Text"
 #: pcbnew/pcb_text.cpp:682
 #, c-format
 msgid "Footprint text of %s (%s)"
-msgstr "Footprint-Text von %s (%s)"
+msgstr "Footprinttext von %s (%s)"
 
 #: pcbnew/pcb_text.cpp:685
 #, c-format
@@ -70472,7 +70477,7 @@ msgid ""
 "annotate them\n"
 msgstr ""
 "Warnung: Platine enthält nicht annotierte Footprints. Bitte annotieren Sie "
-"diese mithilfe des PCB-Editors\n"
+"diese mithilfe des Leiterplatteneditors\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:1099 pcbnew/pcbnew_jobs_handler.cpp:1170
 #: pcbnew/pcbnew_jobs_handler.cpp:1217
@@ -70602,7 +70607,7 @@ msgstr "Unverbundene Elemente (%d) gefunden\n"
 #: pcbnew/pcbnew_jobs_handler.cpp:3034
 #, c-format
 msgid "Found %d schematic parity issues\n"
-msgstr "%d Probleme in Schaltplan-Parität gefunden\n"
+msgstr "%d Probleme in Schaltplanparität gefunden\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:3049
 #, c-format
@@ -71039,7 +71044,7 @@ msgstr "Benutzerdefinierte Leiterbahn-/Via-Größe ..."
 #: pcbnew/router/router_tool.cpp:282
 msgid "Shows a dialog for changing the track width and via size."
 msgstr ""
-"Zeigt einen Dialog zum Verändern der Leiterbahnbreite und der Viagröße."
+"Zeigt einen Dialog zum Verändern der Leiterbahnbreite und der Via-Größe."
 
 #: pcbnew/router/router_tool.cpp:290
 msgid "Switch Track Posture"
@@ -71387,7 +71392,7 @@ msgstr "Nicht unterstützte Via-Form: %s"
 #: pcbnew/specctra_import_export/specctra_import.cpp:284
 #, c-format
 msgid "Session file uses invalid layer id '%s'"
-msgstr "Sitzungsdatei verwendet ungültige Lagenkennung „%s“"
+msgstr "Sitzungsdatei verwendet ungültige Lagen-ID \"%s\""
 
 #: pcbnew/specctra_import_export/specctra_import.cpp:345
 msgid "Session file is missing the \"session\" section"
@@ -71438,7 +71443,7 @@ msgstr "Viadurchmesser-Auswahl"
 
 #: pcbnew/toolbars_pcb_editor.cpp:126
 msgid "Control to select the via diameter"
-msgstr "Steuerelement zum Wählen des Viadurchmessers"
+msgstr "Steuerelement zum Wählen des Via-Durchmessers"
 
 #: pcbnew/toolbars_pcb_editor.cpp:128
 msgid "Microvia stack selector"
@@ -71532,7 +71537,7 @@ msgstr "Specctra-Sitzungsdatei"
 
 #: pcbnew/tools/board_editor_control.cpp:687
 msgid "Specctra DSN File"
-msgstr "Specctra DSN Datei"
+msgstr "Specctra DSN-Datei"
 
 #: pcbnew/tools/board_editor_control.cpp:711
 msgid "Export Board Netlist"
@@ -71774,7 +71779,7 @@ msgstr "Ermittelte Durchmesserbeschränkungen: min %s; max %s."
 
 #: pcbnew/tools/board_inspection_tool.cpp:741
 msgid "Via Annulus"
-msgstr "Via-Kreisring"
+msgstr "Via-Ringfläche"
 
 #: pcbnew/tools/board_inspection_tool.cpp:742
 #: pcbnew/tools/board_inspection_tool.cpp:1760
@@ -72394,7 +72399,7 @@ msgstr "Via hinzufügen"
 
 #: pcbnew/tools/drc_tool.cpp:327
 msgid "Edit Footprint Properties..."
-msgstr "Footprint-Eigenschaften bearbeiten ..."
+msgstr "Footprinteigenschaften bearbeiten ..."
 
 #: pcbnew/tools/drc_tool.cpp:332
 msgid "Edit Pad Properties..."
@@ -72406,7 +72411,7 @@ msgstr "Bemaßungseigenschaften bearbeiten ..."
 
 #: pcbnew/tools/drc_tool.cpp:344
 msgid "Edit Field Properties..."
-msgstr "Bezeichner-Eigenschaften bearbeiten ..."
+msgstr "Feldeigenschaften bearbeiten ..."
 
 #: pcbnew/tools/drc_tool.cpp:346
 msgid "Edit Text Properties..."
@@ -72678,7 +72683,7 @@ msgstr ""
 
 #: pcbnew/tools/footprint_editor_control.cpp:487
 msgid "Change Footprint Name"
-msgstr "Footprint-Name ändern"
+msgstr "Footprintname ändern"
 
 #: pcbnew/tools/footprint_editor_control.cpp:557
 msgid "Error renaming footprint"
@@ -73071,7 +73076,7 @@ msgstr "Löse Topologie %d von %d auf (%d/%d Bauteilen)"
 #: pcbnew/tools/multichannel_tool.cpp:2494
 #, c-format
 msgid "Rule Area topologies do not match: %s"
-msgstr "Regelbereichstopologien nicht übereinstimmend: %s"
+msgstr "Regelbereichstopologien stimmen nicht überein: %s"
 
 #: pcbnew/tools/multichannel_tool.cpp:2532
 msgid "Target group does not have a group."
@@ -74142,7 +74147,7 @@ msgstr ""
 
 #: pcbnew/tools/pcb_actions.cpp:1436
 msgid "Migrate 3D Models..."
-msgstr "Migriere 3D-Modelle ..."
+msgstr "3D-Modelle migrieren ..."
 
 #: pcbnew/tools/pcb_actions.cpp:1437
 msgid "Replace obsolete WRL 3D model references with current STEP models"
@@ -74273,7 +74278,7 @@ msgstr "Pad-Eigenschaften zum Standard kopieren"
 
 #: pcbnew/tools/pcb_actions.cpp:1563
 msgid "Copy current pad's properties"
-msgstr "Kopiert Eigenschaften des aktuellen Pads in die Standard-Eigenschaften"
+msgstr "Kopiert Eigenschaften des aktuellen Pads in die Standardeigenschaften"
 
 #: pcbnew/tools/pcb_actions.cpp:1569
 msgid "Paste Default Pad Properties to Selected"
@@ -74362,7 +74367,7 @@ msgstr "Gruppiert alle berührenden Grafikformen im bearbeiteten Pad neu"
 
 #: pcbnew/tools/pcb_actions.cpp:1654
 msgid "Append Board..."
-msgstr "Platine hinzufügen ..."
+msgstr "Platine anhängen ..."
 
 #: pcbnew/tools/pcb_actions.cpp:1655
 msgid "Open another board and append its contents to this board"
@@ -74435,7 +74440,7 @@ msgstr "Eine Tabelle mit Feldern aller Footprints auf der Platine bearbeiten"
 
 #: pcbnew/tools/pcb_actions.cpp:1718
 msgid "Gerbers (.gbr)..."
-msgstr "Gerberdatei(en) (.gbr) ..."
+msgstr "Gerber-Dateien (.gbr) ..."
 
 #: pcbnew/tools/pcb_actions.cpp:1719
 msgid "Generate Gerbers for fabrication"
@@ -74556,7 +74561,7 @@ msgstr "Auf nächste Leiterbahnbreite schalten"
 
 #: pcbnew/tools/pcb_actions.cpp:1834
 msgid "Change track width to next pre-defined size"
-msgstr "Leiterbahn-Breite auf die nächste vordefinierte Größe setzen"
+msgstr "Leiterbahnbreite auf die nächste vordefinierte Größe setzen"
 
 #: pcbnew/tools/pcb_actions.cpp:1841
 msgid "Switch Track Width to Previous"
@@ -74564,7 +74569,7 @@ msgstr "Auf vorherige Leiterbahnbreite schalten"
 
 #: pcbnew/tools/pcb_actions.cpp:1842
 msgid "Change track width to previous pre-defined size"
-msgstr "Leiterbahn-Breite auf die vorhergehende vordefinierte Größe setzen"
+msgstr "Leiterbahnbreite auf die vorhergehende vordefinierte Größe setzen"
 
 #: pcbnew/tools/pcb_actions.cpp:1849
 msgid "Increase Via Size"
@@ -74649,7 +74654,7 @@ msgstr "Netzhervorhebung umschalten"
 
 #: pcbnew/tools/pcb_actions.cpp:2046
 msgid "Highlight all copper items on the selected net(s)"
-msgstr "Alle Kupfer-Elemente der ausgewählten Netze hervorheben"
+msgstr "Alle Kupferelemente der ausgewählten Netze hervorheben"
 
 #: pcbnew/tools/pcb_actions.cpp:2054
 msgid "Highlight every net in the net chain"
@@ -74697,7 +74702,7 @@ msgstr "Lokale Netzlinien"
 
 #: pcbnew/tools/pcb_actions.cpp:2104
 msgid "Toggle ratsnest display of selected item(s)"
-msgstr "Netzlinien-Anzeige der ausgewählte(n) Element(e) umschalten"
+msgstr "Netzlinienanzeige der ausgewählte(n) Element(e) umschalten"
 
 #: pcbnew/tools/pcb_actions.cpp:2130
 msgid "Show/hide the net inspector"
@@ -74750,7 +74755,7 @@ msgid ""
 "Cycle between using net and netclass colors for all nets, just ratsnests, "
 "and none"
 msgstr ""
-"Netz- und Netzklassen-Farben wechseln zwischen allen Netzen, nur Netzlinien "
+"Netz- und Netzklassenfarben wechseln zwischen allen Netzen, nur Netzlinien "
 "und keinen"
 
 #: pcbnew/tools/pcb_actions.cpp:2188
@@ -74791,7 +74796,7 @@ msgstr "Textelemente skizzieren"
 
 #: pcbnew/tools/pcb_actions.cpp:2221
 msgid "Show footprint texts in line mode"
-msgstr "Footprint-Texte als Linien darstellen"
+msgstr "Footprinttexte als Linien darstellen"
 
 #: pcbnew/tools/pcb_actions.cpp:2228
 msgid "Show Pad Numbers"
@@ -74799,7 +74804,7 @@ msgstr "Padnummern anzeigen"
 
 #: pcbnew/tools/pcb_actions.cpp:2235
 msgid "Draw Zone Fills"
-msgstr "Zonen-Füllungen zeichnen"
+msgstr "Zonenfüllungen zeichnen"
 
 #: pcbnew/tools/pcb_actions.cpp:2236
 msgid "Show filled areas of zones"
@@ -74980,7 +74985,7 @@ msgstr "Lage umschalten"
 
 #: pcbnew/tools/pcb_actions.cpp:2617
 msgid "Switch between layers in active layer pair"
-msgstr "Zwischen Lagen im aktiven Lagen-Paar wechseln"
+msgstr "Zwischen Lagen im aktiven Lagenpaar wechseln"
 
 #: pcbnew/tools/pcb_actions.cpp:2626
 msgid "Increase Layer Opacity"
@@ -75583,8 +75588,8 @@ msgstr "Freien Winkel ziehen"
 msgid ""
 "Drags the nearest joint in the track without restricting the track angle."
 msgstr ""
-"Verschiebt den nächstgelegenen Punkt der Leiterbahn, ohne die Ausrichtung "
-"der Leiterbahn zu verändern."
+"Verschiebt den nächstgelegenen Punkt der Leiterbahn, ohne den "
+"Leiterbahnwinkel einzuschränken."
 
 #: pcbnew/tools/pcb_actions.cpp:3294
 msgid "Update All Tuning Patterns"
@@ -75763,7 +75768,7 @@ msgstr "Designblock-Platinendatei konnte nicht gelesen werden"
 
 #: pcbnew/tools/pcb_control.cpp:1661
 msgid "the design block's board layout is empty"
-msgstr "Das Designblocklayout ist leer"
+msgstr "Designblock-Platinenlayout ist leer"
 
 #: pcbnew/tools/pcb_control.cpp:1712
 msgid "the group has no items"
@@ -77021,7 +77026,7 @@ msgstr "Ungeroutete Länge"
 
 #: pcbnew/widgets/pcb_net_inspector_panel.cpp:167
 msgid "Pad Count"
-msgstr "Pad-Anzahl"
+msgstr "Padanzahl"
 
 #: pcbnew/widgets/pcb_net_inspector_panel.cpp:1273
 msgid "Highlight Selected Net"
@@ -77380,7 +77385,7 @@ msgstr "Glättungsaufwand"
 
 #: pcbnew/zone.cpp:2575
 msgid "Smoothing Amount"
-msgstr "Glättungsstärke"
+msgstr "Glättungsgrad"
 
 #: pcbnew/zone.cpp:2581
 msgid "Thieving Pattern"
@@ -77635,11 +77640,11 @@ msgid ""
 "featuring thousands of symbols, footprints, and 3D models. KiCad has minimal "
 "system requirements and runs on Linux, Windows, and macOS."
 msgstr ""
-"KiCad ist eine freie und quelloffene EDA-Suite (Electronic Design "
-"Automation). Es bietet Schaltplanerfassung, Simulation integrierter "
-"Schaltungen, Leiterplatten-Layout, 3D-Rendering und Plotting/Datenexport in "
-"zahlreiche Formate. KiCad enthält auch eine hochwertige Bauteilbibliothek "
-"mit Tausenden von Symbolen, Footprints und 3D-Modellen. KiCad hat minimale "
+"KiCad ist eine freie und quelloffene EDA-Suite (Electronic Design Automation)"
+". Es bietet Schaltplanerfassung, Simulation integrierter Schaltungen, "
+"Leiterplattenlayout, 3D-Rendering und Plotting/Datenexport in zahlreiche "
+"Formate. KiCad enthält auch eine hochwertige Bauteilbibliothek mit Tausenden "
+"von Symbolen, Footprints und 3D-Modellen. KiCad hat minimale "
 "Systemanforderungen und läuft unter Linux, Windows und macOS."
 
 #: resources/linux/metainfo/org.kicad.kicad.metainfo.xml.in:61
