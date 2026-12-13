@@ -115,7 +115,7 @@ struct GRID_SOURCE : public GRID_GEOMETRY
 
 /// Opacity of the background wash laid over a selected grid item's area, to fade the
 /// grids showing through it.
-constexpr double GRID_DIM_ALPHA = 0.4;
+constexpr double GRID_DIM_ALPHA = 0.5;
 
 /// How far the hairline round a grid's coverage sits below its own colour.
 constexpr double GRID_EDGE_DARKEN = 0.75;
