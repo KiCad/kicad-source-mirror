@@ -37,6 +37,7 @@
 #include <string>
 
 #include <env_vars.h>
+#include <common.h>
 #include <trace_helpers.h>
 #include <string_utils.h>
 #include <macros.h>
@@ -555,7 +556,7 @@ wxString SCRIPTING::PyScriptingPath( PATH_TYPE aPathType )
         const ENV_VAR_MAP& env = Pgm().GetLocalEnvVariables();
 
         if( std::optional<wxString> v = ENV_VAR::GetVersionedEnvVarValue( env, wxT( "3RD_PARTY" ) ) )
-            path = *v;
+            path = ExpandEnvVarSubstitutions( *v, nullptr );
         else
             path = PATHS::GetDefault3rdPartyPath();
 
