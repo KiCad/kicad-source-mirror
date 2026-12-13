@@ -23,6 +23,7 @@
 
 #include "dialog_kicad_merge_3way.h"
 
+#include <class_draw_panel_gal.h>
 #include <diff_merge/auto_resolution.h>
 #include <diff_merge/diff_scene.h>
 #include <pgm_base.h>
@@ -155,7 +156,8 @@ DIALOG_KICAD_MERGE_3WAY::DIALOG_KICAD_MERGE_3WAY( wxWindow* aParent,
     // augment it programmatically here rather than re-authoring the .fbp.
     if( wxSizer* resolutionSizer = m_panelResolution->GetSizer() )
     {
-        m_canvas = new WIDGET_DIFF_CANVAS( m_panelResolution );
+        m_canvas = new WIDGET_DIFF_CANVAS( m_panelResolution,
+                                           EDA_DRAW_PANEL_GAL::PreferredCanvasType( m_panelResolution ) );
         m_canvas->SetMinSize( wxSize( -1, 200 ) );
 
         // Insert just above the text detail (which sits at index 1 after

@@ -33,7 +33,7 @@
 #include <dialogs/git/dialog_text_diff.h>
 #include <diff_merge/diff_scene.h>
 #include <diff_merge/merge_dispatch.h>
-#include <eda_draw_frame.h>
+#include <class_draw_panel_gal.h>
 #include <git/text_diff.h>
 #include <kiway.h>
 #include <project.h>
@@ -411,14 +411,7 @@ void GIT_FILE_DIFF_AREA::ensureCanvases()
     if( m_beforeCanvas )
         return;
 
-    // The editor's own backend where there is one. The project manager has no canvas.
-    EDA_DRAW_PANEL_GAL::GAL_TYPE backend = EDA_DRAW_PANEL_GAL::GAL_FALLBACK;
-
-    if( EDA_DRAW_FRAME* frame = dynamic_cast<EDA_DRAW_FRAME*>( m_frame ) )
-    {
-        if( frame->GetCanvas() )
-            backend = frame->GetCanvas()->GetBackend();
-    }
+    const EDA_DRAW_PANEL_GAL::GAL_TYPE backend = EDA_DRAW_PANEL_GAL::PreferredCanvasType( m_frame );
 
     auto makeSide = [&]( wxStaticText** aLabel, WIDGET_DIFF_CANVAS** aCanvas, wxStaticText** aAbsent )
     {
