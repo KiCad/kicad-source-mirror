@@ -43,6 +43,8 @@ PANEL_SETUP_TUNING_PROFILES::PANEL_SETUP_TUNING_PROFILES( wxWindow* aParentWindo
 
     PAGED_DIALOG::ExcludeBookTitlesFromSearchIndex( m_tuningProfiles );
 
+    m_tuningProfilesHelp->SetFont( KIUI::GetInfoFont( this ).Italic() );
+
     m_addTuningProfileButton->SetBitmap( KiBitmapBundle( BITMAPS::small_plus ) );
     m_removeTuningProfileButton->SetBitmap( KiBitmapBundle( BITMAPS::small_trash ) );
 

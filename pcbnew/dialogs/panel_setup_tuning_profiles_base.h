@@ -12,12 +12,14 @@
 #include <wx/intl.h>
 class STD_BITMAP_BUTTON;
 
+#include <wx/string.h>
+#include <wx/stattext.h>
 #include <wx/gdicmn.h>
-#include <wx/notebook.h>
 #include <wx/font.h>
 #include <wx/colour.h>
 #include <wx/settings.h>
-#include <wx/string.h>
+#include <wx/statline.h>
+#include <wx/notebook.h>
 #include <wx/bmpbuttn.h>
 #include <wx/bitmap.h>
 #include <wx/image.h>
@@ -36,6 +38,9 @@ class PANEL_SETUP_TUNING_PROFILES_BASE : public wxPanel
 	private:
 
 	protected:
+		wxStaticText* m_tuningProfilesLabel;
+		wxStaticLine* m_staticline1;
+		wxStaticText* m_tuningProfilesHelp;
 		wxNotebook* m_tuningProfiles;
 		STD_BITMAP_BUTTON* m_addTuningProfileButton;
 		STD_BITMAP_BUTTON* m_removeTuningProfileButton;
