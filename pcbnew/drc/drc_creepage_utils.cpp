@@ -3142,7 +3142,7 @@ void CREEPAGE_GRAPH::detachConnection( const std::shared_ptr<GRAPH_CONNECTION>& 
 }
 
 
-void CREEPAGE_GRAPH::TruncateToPrefix( size_t aNodeCount, size_t aConnectionCount )
+void CREEPAGE_GRAPH::TruncateToPrefix( size_t aNodeCount, size_t aConnectionCount, size_t aShapeCount )
 {
     size_t vectorSize = m_connections.size();
 
@@ -3152,6 +3152,9 @@ void CREEPAGE_GRAPH::TruncateToPrefix( size_t aNodeCount, size_t aConnectionCoun
 
     m_connections.resize( aConnectionCount, nullptr );
     m_nodes.resize( aNodeCount, nullptr );
+
+    // Only the dropped nodes pointed at these, so the shapes go with them
+    m_shapeCollection.resize( aShapeCount );
 
     // Without this, stale per-solve nodes corrupt subsequent FindNode/AddNode lookups
     m_nodeset.clear();

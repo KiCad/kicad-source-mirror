@@ -226,6 +226,7 @@ void CREEPAGE_ENGINE::buildBoardEdgePrefix()
 
     m_staticNodeCount = m_graph->m_nodes.size();
     m_staticConnCount = m_graph->m_connections.size();
+    m_staticShapeCount = m_graph->m_shapeCollection.size();
 }
 
 
@@ -268,7 +269,7 @@ std::vector<CREEPAGE_RESULT> CREEPAGE_ENGINE::Update( int aNearMargin )
     if( m_dynamicEdges )
         buildBoardEdgePrefix();
     else
-        m_graph->TruncateToPrefix( m_staticNodeCount, m_staticConnCount );
+        m_graph->TruncateToPrefix( m_staticNodeCount, m_staticConnCount, m_staticShapeCount );
 
     BOX2I roi;
 
@@ -342,4 +343,5 @@ void CREEPAGE_ENGINE::EndInteractive()
     m_constraintFn = nullptr;
     m_staticNodeCount = 0;
     m_staticConnCount = 0;
+    m_staticShapeCount = 0;
 }

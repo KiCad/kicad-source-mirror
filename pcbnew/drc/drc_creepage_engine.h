@@ -158,8 +158,9 @@ private:
     std::unique_ptr<CREEPAGE_GRAPH> m_graph;
     std::unique_ptr<SHAPE_POLY_SET> m_outline;
 
-    // The static board-edge sub-graph prefix: nodes [0, m_staticNodeCount) and connections
-    // [0, m_staticConnCount) are pure board geometry, reused every frame.
+    // The static board-edge sub-graph prefix: nodes [0, m_staticNodeCount), connections
+    // [0, m_staticConnCount) and shapes [0, m_staticShapeCount) are pure board geometry, reused every frame.
     size_t m_staticNodeCount = 0;
     size_t m_staticConnCount = 0;
+    size_t m_staticShapeCount = 0;
 };

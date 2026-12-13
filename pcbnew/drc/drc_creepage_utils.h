@@ -918,11 +918,11 @@ public:
                         const std::set<int>* aRelevantNets = nullptr );
 
     /**
-     * Remove every node and connection added after the given prefix sizes, then rebuild the node
-     * lookup set from the surviving prefix. Used to reuse a graph across solves without leaking
+     * Remove every node, connection and shape added after the given prefix sizes, then rebuild the
+     * node lookup set from the surviving prefix. Used to reuse a graph across solves without leaking
      * stale per-solve nodes into FindNode/AddNode lookups.
      */
-    void TruncateToPrefix( size_t aNodeCount, size_t aConnectionCount );
+    void TruncateToPrefix( size_t aNodeCount, size_t aConnectionCount, size_t aShapeCount );
 
     std::shared_ptr<GRAPH_NODE> AddNetElements( int aNetCode, PCB_LAYER_ID aLayer, int aMaxCreepage );
 

@@ -344,6 +344,7 @@ int DRC_TEST_PROVIDER_CREEPAGE::testCreepage()
 
     int  beNodeSize = graph.m_nodes.size();
     int  beConnectionsSize = graph.m_connections.size();
+    int  beShapeSize = graph.m_shapeCollection.size();
     bool prevTestChangedGraph = false;
 
     size_t current = 0;
@@ -363,7 +364,7 @@ int DRC_TEST_PROVIDER_CREEPAGE::testCreepage()
                                 reportProgress( current++, total );
 
                                 if( prevTestChangedGraph )
-                                    graph.TruncateToPrefix( beNodeSize, beConnectionsSize );
+                                    graph.TruncateToPrefix( beNodeSize, beConnectionsSize, beShapeSize );
 
                                 prevTestChangedGraph = testCreepage( graph, aNet1, aNet2, layer,
                                                                      maxConstraint, hasConditional );
