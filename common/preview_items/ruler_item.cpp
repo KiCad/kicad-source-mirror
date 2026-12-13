@@ -36,22 +36,6 @@ static const double midTickLengthFactor = 1.5;
 static const double majorTickLengthFactor = 2.5;
 
 
-/*
- * It would be nice to know why Cairo seems to have an opposite layer order from GAL, but
- * only when drawing RULER_ITEMs (the TWO_POINT_ASSISTANT and ARC_ASSISTANT are immune from
- * this issue).
- *
- * Until then, this egregious hack...
- */
-static int getShadowLayer( KIGFX::GAL* aGal )
-{
-    if( aGal->IsCairoEngine() )
-        return LAYER_SELECT_OVERLAY;
-    else
-        return LAYER_GP_OVERLAY;
-}
-
-
 static double getTickLineWidth( const TEXT_DIMS& textDims, bool aDrawingDropShadows )
 {
     double width = textDims.StrokeWidth * 0.8;
@@ -356,10 +340,10 @@ void RULER_ITEM::ViewDraw( int aLayer, KIGFX::VIEW* aView ) const
 {
     KIGFX::GAL*      gal = aView->GetGAL();
     RENDER_SETTINGS* rs = aView->GetPainter()->GetSettings();
-    bool             drawingDropShadows = ( aLayer == getShadowLayer( gal ) );
+    bool             drawingDropShadows = ( aLayer == LAYER_SELECT_OVERLAY );
 
     GAL_SCOPED_ATTRS scopedAttrs( *gal, GAL_SCOPED_ATTRS::ALL_ATTRS );
-    gal->SetLayerDepth( gal->GetMinDepth() );
+    gal->SetLayerDepth( gal->GetMinDepth() + ( drawingDropShadows ? 1 : 0 ) );
 
     VECTOR2D origin = m_geomMgr.GetOrigin();
     VECTOR2D end = m_geomMgr.GetEnd();
