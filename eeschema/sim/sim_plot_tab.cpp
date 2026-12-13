@@ -997,8 +997,12 @@ void CURSOR::SetCoordX( double aValue )
     if( m_window )
     {
         wxRealPoint delta = m_coords - oldCoords;
+
+        // CURSOR::Plot() uses the (double) values set above in doSetCoordX().  However, mpInfoLayer
+        // may want to draw an infobox, so we also update its (int) coords.  Since those can't handle
+        // NaN, we just leave the y as-is for that case.
         mpInfoLayer::Move( wxPoint( m_window->x2p( m_trace->x2s( delta.x ) ),
-                                    m_window->y2p( m_trace->y2s( delta.y ) ) ) );
+                                    std::isfinite( delta.y ) ? m_window->y2p( m_trace->y2s( delta.y ) ) : 0 ) );
 
         m_window->Refresh();
     }
