@@ -362,6 +362,7 @@ bool GERBER_PLOTTER::EndPlot()
 
                 if( m_hasApertureChamferedRect )
                 {
+                    fmt::print( m_outputFile, APER_MACRO_OUTLINE3P_HEADER );
                     fmt::print( m_outputFile, APER_MACRO_OUTLINE5P_HEADER );
                     fmt::print( m_outputFile, APER_MACRO_OUTLINE6P_HEADER );
                     fmt::print( m_outputFile, APER_MACRO_OUTLINE7P_HEADER );
@@ -727,6 +728,7 @@ void GERBER_PLOTTER::writeApertureList()
                         tool.m_Rotation.AsDegrees() );
             break;
 
+        case APERTURE::APER_MACRO_OUTLINE3P:    // Aperture macro for chamfered rect (triangular) pads
         case APERTURE::APER_MACRO_OUTLINE4P:    // Aperture macro for trapezoid pads
         case APERTURE::APER_MACRO_OUTLINE5P:    // Aperture macro for chamfered rect pads
         case APERTURE::APER_MACRO_OUTLINE6P:    // Aperture macro for chamfered rect pads
@@ -734,7 +736,10 @@ void GERBER_PLOTTER::writeApertureList()
         case APERTURE::APER_MACRO_OUTLINE8P:    // Aperture macro for chamfered rect pads
             switch( tool.m_Type )
             {
-            case APERTURE::APER_MACRO_OUTLINE4P:
+            case APERTURE::APER_MACRO_OUTLINE3P:
+                fmt::print( m_outputFile, APER_MACRO_OUTLINE3P_NAME );
+                break;
+             case APERTURE::APER_MACRO_OUTLINE4P:
                 fmt::print( m_outputFile, APER_MACRO_OUTLINE4P_NAME );
                 break;
             case APERTURE::APER_MACRO_OUTLINE5P:
@@ -1685,6 +1690,12 @@ void GERBER_PLOTTER::FlashPadChamferRoundRect( const VECTOR2I& aShapePos, const 
 
     switch( cornerList.size() )
     {
+    case 3:
+        m_hasApertureChamferedRect = true;
+        selectAperture( cornerList, aPadOrient, APERTURE::APER_MACRO_OUTLINE3P,
+                        gbr_metadata.GetApertureAttrib(), gbr_metadata.GetCustomAttribute() );
+        break;
+
     case 4:
         m_hasApertureOutline4P = true;
         selectAperture( cornerList, aPadOrient, APERTURE::APER_MACRO_OUTLINE4P,

@@ -62,6 +62,7 @@ public:
         AT_REGULAR_POLY12,      // Regular polygon 12 vertices, with rotation
         AM_ROUND_RECT,          // Aperture macro for round rect pads
         AM_ROT_RECT,            // Aperture macro for rotated rect pads
+        APER_MACRO_OUTLINE3P,   // Aperture macro for polygons with 3 corners (chamfered pads,1 chamfer 100%)
         APER_MACRO_OUTLINE4P,   // Aperture macro for trapezoid pads (outline with 4 corners)
         APER_MACRO_OUTLINE5P,   // Aperture macro for pad polygons with 5 corners (chamfered pads)
         APER_MACRO_OUTLINE6P,   // Aperture macro for pad polygons with 6 corners (chamfered pads)

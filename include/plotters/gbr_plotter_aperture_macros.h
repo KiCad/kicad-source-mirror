@@ -86,6 +86,20 @@
 1,1,$1,$2,$3*\n\
 1,1,$1,$4,$5*%\n"
 
+// A aperture macro to define a triangle (polygon) by 3 corners
+// and a rotation angle
+#define APER_MACRO_OUTLINE3P_NAME "Outline3P"
+
+#define APER_MACRO_OUTLINE3P_HEADER \
+"%AMOutline3P*\n\
+0 Free polygon, 3 corners , with rotation*\n\
+0 The origin of the aperture is its center*\n\
+0 number of corners: always 3*\n\
+0 $1 to $6 corner X, Y*\n\
+0 $7 Rotation angle, in degrees counterclockwise*\n\
+0 create outline with 3 corners*\n\
+4,1,3,$1,$2,$3,$4,$5,$6,$1,$2,$7*%\n"
+
 // A aperture macro to define a trapezoid (polygon) by 4 corners
 // and a rotation angle
 #define APER_MACRO_OUTLINE4P_NAME "Outline4P"
