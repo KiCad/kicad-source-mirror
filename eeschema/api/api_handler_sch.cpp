@@ -1811,14 +1811,14 @@ HANDLER_RESULT<ItemRequestStatus> API_HANDLER_SCH::handleCreateUpdateItemsIntern
         aItemHandler( status, newItem );
     }
 
+    if( m_frame && connectivityChanged )
+        frame()->RecalculateConnections( commit, LOCAL_CLEANUP );
+
     if( !m_activeClients.contains( aClientName ) )
     {
         pushCurrentCommit( aClientName, aCreate ? _( "Created items via API" )
                                                 : _( "Modified items via API" ) );
     }
-
-    if( m_frame && connectivityChanged )
-        frame()->RecalculateConnections( nullptr, LOCAL_CLEANUP );
 
     return ItemRequestStatus::IRS_OK;
 }
