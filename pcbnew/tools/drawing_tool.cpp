@@ -2964,6 +2964,7 @@ bool DRAWING_TOOL::drawShape( const TOOL_EVENT& aTool, PCB_SHAPE** aGraphic, std
     bool       started = false;
     bool       cancelled = false;
     bool       multiPhase = false;
+    bool       primedStart = false;
     PCB_SHAPE* marker = nullptr;
     bool       isLocalOriginSet = ( m_frame->GetScreen()->m_LocalOrigin != VECTOR2D( 0, 0 ) );
     VECTOR2I   cursorPos = m_controls->GetMousePosition();
@@ -3154,6 +3155,13 @@ bool DRAWING_TOOL::drawShape( const TOOL_EVENT& aTool, PCB_SHAPE** aGraphic, std
             if( !graphic )
                 break;
 
+            // A click back on a hotkey-primed start confirms it instead of ending the shape
+            const bool confirmsPrimedStart = primedStart && cursorPos == twoPointMgr.GetOrigin()
+                                             && !evt->IsDblClick( BUT_LEFT )
+                                             && !evt->IsAction( &ACTIONS::cursorDblClick );
+
+            primedStart = false;
+
             if( !started )
             {
                 m_toolMgr->RunAction( ACTIONS::selectionClear );
@@ -3162,6 +3170,9 @@ bool DRAWING_TOOL::drawShape( const TOOL_EVENT& aTool, PCB_SHAPE** aGraphic, std
                 {
                     cursorPos = *aStartingPoint;
                     aStartingPoint = std::nullopt;
+
+                    // A chained segment starts on its predecessor's end, where a click ends the chain
+                    primedStart = !aCommittedGraphics || aCommittedGraphics->empty();
                 }
 
                 // Init the new item attributes
@@ -3221,7 +3232,7 @@ bool DRAWING_TOOL::drawShape( const TOOL_EVENT& aTool, PCB_SHAPE** aGraphic, std
                     break;
                 }
             }
-            else
+            else if( !confirmsPrimedStart )
             {
                 // The click decides the shape, wherever the last motion event left it
                 updateGraphicToCursor( cursorPos, angleSnap );
@@ -3896,6 +3907,7 @@ int DRAWING_TOOL::DrawZone( const TOOL_EVENT& aEvent )
     // over to the zone creator tool
     POLYGON_GEOM_MANAGER polyGeomMgr( zoneTool );
     bool                 started     = false;
+    bool                 primedCorner = false;
     PCB_GRID_HELPER      grid( m_toolMgr, m_frame->GetMagneticItemsSettings() );
     TOOL_EVENT           originalEvent = aEvent;          // This can change out from under us when the event loop runs
     SCOPED_TOOL_PUSHER   raii( m_frame, originalEvent );
@@ -4009,6 +4021,16 @@ int DRAWING_TOOL::DrawZone( const TOOL_EVENT& aEvent )
                  || evt->IsAction( &ACTIONS::cursorDblClick )
                  || evt->IsAction( &PCB_ACTIONS::closeOutline ) )
         {
+            // A click back on a hotkey-primed first corner confirms it instead of closing the outline
+            const bool confirmsPrimedCorner = primedCorner
+                                              && ( evt->IsClick( BUT_LEFT ) || evt->IsAction( &ACTIONS::cursorClick ) )
+                                              && polyGeomMgr.NewPointClosesOutline( cursorPos );
+
+            primedCorner = evt->IsPrime();
+
+            if( confirmsPrimedCorner )
+                continue;
+
             // Check if it is double click / closing line (so we have to finish the zone)
             const bool endPolygon = evt->IsDblClick( BUT_LEFT )
                                     || evt->IsAction( &PCB_ACTIONS::cursorDblClick )
