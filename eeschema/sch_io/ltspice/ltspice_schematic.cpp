@@ -939,6 +939,7 @@ LTSPICE_SCHEMATIC::ParseAscFiles( const std::map<wxString, wxString>& aAscFilesC
         LT_ASC                 ascFile;
         std::vector<LT_SYMBOL> symbolArray;
 
+        ascFile.FileName = fileName;
         ascFile.SheetSize = VECTOR2I( 0, 0 );
         ascFile.Symbols = symbolArray;
         ascFile.Version = 0;

@@ -205,7 +205,8 @@ public:
     /**
      * Create and configure symbol fields from LTspice symbol data.
      */
-    void AddSymFields( const LTSPICE_SCHEMATIC::LT_SYMBOL& aLTSymbol, SCH_SYMBOL* aSymbol );
+    void AddSymFields( const LTSPICE_SCHEMATIC::LT_SYMBOL& aLTSymbol, SCH_SYMBOL* aSymbol,
+                       const wxString& aWorkingDir );
 
     /**
      * Create a symbol rectangle from LTspice symbol data.

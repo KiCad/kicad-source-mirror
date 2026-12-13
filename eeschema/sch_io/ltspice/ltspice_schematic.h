@@ -257,6 +257,7 @@ public:
      */
     struct LT_ASC
     {
+        wxString               FileName;
         VECTOR2I               SheetSize;
         int                    Version;
         int                    VersionMinor;

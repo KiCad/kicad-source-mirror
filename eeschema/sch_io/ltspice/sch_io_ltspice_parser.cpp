@@ -388,8 +388,9 @@ void SCH_IO_LTSPICE_PARSER::CreateKicadSymbolsAndSubsheets( LTSPICE_SCHEMATIC::L
 
             LIB_ID      libId( wxS( "ltspice" ), libName );
             SCH_SYMBOL* sch_symbol = new SCH_SYMBOL( *lib_symbol, libId, nullptr, 1 );
+            wxFileName  ascFileName( aAscfile.FileName );
 
-            AddSymFields( lt_symbol, sch_symbol );
+            AddSymFields( lt_symbol, sch_symbol, ascFileName.GetPathWithSep() );
             AssignSymOrientation( lt_symbol, sch_symbol );
 
             sch_symbol->Move( ToKicadCoords( lt_symbol.Offset ) + m_originOffset );
@@ -1322,7 +1323,8 @@ SCH_LABEL_BASE* SCH_IO_LTSPICE_PARSER::CreateSCH_LABEL( KICAD_T aType, const VEC
 }
 
 
-void SCH_IO_LTSPICE_PARSER::AddSymFields( const LTSPICE_SCHEMATIC::LT_SYMBOL& aLTSymbol, SCH_SYMBOL* aSymbol )
+void SCH_IO_LTSPICE_PARSER::AddSymFields( const LTSPICE_SCHEMATIC::LT_SYMBOL& aLTSymbol, SCH_SYMBOL* aSymbol,
+                                          const wxString& aWorkingDir )
 {
     wxString symbolName = aLTSymbol.Name.Upper();
     wxString type = get_def( aLTSymbol.SymAttributes, wxS( "TYPE" ) ).Upper();
@@ -1438,6 +1440,9 @@ void SCH_IO_LTSPICE_PARSER::AddSymFields( const LTSPICE_SCHEMATIC::LT_SYMBOL& aL
 
                     // Convert the data file to ngspice format
                     wxFileName sourceFile( fileValue );
+
+                    if( !sourceFile.IsAbsolute() )
+                        sourceFile.MakeAbsolute( aWorkingDir );
 
                     wxString sanitizedName = sourceFile.GetName();
                     sanitizedName.MakeLower();
