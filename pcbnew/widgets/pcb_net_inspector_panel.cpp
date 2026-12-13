@@ -1155,6 +1155,13 @@ void PCB_NET_INSPECTOR_PANEL::OnBoardNetSettingsChanged( BOARD& aBoard )
 }
 
 
+void PCB_NET_INSPECTOR_PANEL::OnBoardRatsnestChanged( BOARD& aBoard )
+{
+    if( IsShownOnScreen() )
+        scheduleNetsListRebuild( false );
+}
+
+
 PANEL_NET_INSPECTOR_SETTINGS& PCB_NET_INSPECTOR_PANEL::settings()
 {
     // The frame loads a project's settings before its board, so use them only once that board is loaded

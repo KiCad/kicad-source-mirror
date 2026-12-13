@@ -65,6 +65,7 @@ public:
     void OnBoardItemRemoved( BOARD& aBoard, BOARD_ITEM* aBoardItem ) override;
     void OnBoardItemsRemoved( BOARD& aBoard, std::vector<BOARD_ITEM*>& aBoardItems ) override;
     void OnBoardNetSettingsChanged( BOARD& aBoard ) override;
+    void OnBoardRatsnestChanged(BOARD& aBoard) override;
     void OnBoardItemChanged( BOARD& aBoard, BOARD_ITEM* aBoardItem ) override;
     void OnBoardItemsChanged( BOARD& aBoard, std::vector<BOARD_ITEM*>& aBoardItems ) override;
     void OnBoardHighlightNetChanged( BOARD& aBoard ) override;
