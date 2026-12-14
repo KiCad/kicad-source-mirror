@@ -1239,7 +1239,7 @@ SNAP_RESULT PCB_GRID_HELPER::ResolveSnap( const VECTOR2I& aOrigin, const LSET& a
             if( !snapLineSnap && constructionEnabled )
             {
                 std::optional<VECTOR2I> constructionSnap =
-                        SnapToConstructionLines( aOrigin, nearestGrid, gridSize, snapRange );
+                        SnapToConstructionLines( aOrigin, nearestGrid, gridSize, snapRange, ranges.out );
 
                 if( constructionSnap )
                     snapLineSnap = *constructionSnap;

@@ -260,7 +260,8 @@ void GRID_HELPER::setLayoutReference( const VECTOR2I& aPoint, const std::optiona
 
 
 std::optional<VECTOR2I> GRID_HELPER::SnapToConstructionLines( const VECTOR2I& aPoint, const VECTOR2I& aNearestGrid,
-                                                              const VECTOR2D& aGrid, double aSnapRange ) const
+                                                              const VECTOR2D& aGrid, double aSnapRange,
+                                                              double aReleaseRange ) const
 {
     const SNAP_LINE_MANAGER& snapLineManager = m_snapManager.GetSnapLineManager();
     const OPT_VECTOR2I&      snapOrigin = snapLineManager.GetSnapLineOrigin();
@@ -316,7 +317,7 @@ std::optional<VECTOR2I> GRID_HELPER::SnapToConstructionLines( const VECTOR2I& aP
 
         if( activeDirection && *activeDirection == static_cast<int>( ii ) )
         {
-            snapThreshold *= 1.5;
+            snapThreshold = aReleaseRange;
             wxLogTrace( traceSnap, "    Direction %zu: ACTIVE, increased snapThreshold=%.1f", ii, snapThreshold );
         }
 

@@ -156,10 +156,18 @@ public:
     void SetSnapLineOrigin( const VECTOR2I& aOrigin );
     void SetSnapLineEnd( const std::optional<VECTOR2I>& aEnd );
     void ClearSnapLine();
+
+    /**
+     * Snap to the nearest snap line through the snap line origin.
+     *
+     * @param aSnapRange is the distance at which a snap line captures the point.
+     * @param aReleaseRange is the distance at which the active snap line lets go of the point.
+     */
     std::optional<VECTOR2I> SnapToConstructionLines( const VECTOR2I& aPoint,
                                                      const VECTOR2I& aNearestGrid,
                                                      const VECTOR2D& aGrid,
-                                                     double aSnapRange ) const;
+                                                     double aSnapRange,
+                                                     double aReleaseRange ) const;
 
     void SetMask( int aMask ) { m_maskTypes = aMask; }
     void SetMaskFlag( int aFlag ) { m_maskTypes |= aFlag; }

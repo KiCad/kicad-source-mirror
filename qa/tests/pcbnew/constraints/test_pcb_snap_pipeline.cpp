@@ -830,4 +830,26 @@ BOOST_FIXTURE_TEST_CASE( RectangleInteriorDoesNotCaptureCursor, PCB_SNAP_FIXTURE
 }
 
 
+BOOST_FIXTURE_TEST_CASE( ChainedSegmentReleasesGuideAtSnapOut, PCB_SNAP_FIXTURE )
+{
+    // The second segment of a chained line, dragged away from the first segment's horizontal guide
+    const VECTOR2I start( pcbIUScale.mmToIU( 152 ), pcbIUScale.mmToIU( 102 ) );
+    PCB_SHAPE*     previous = AddSegment( { pcbIUScale.mmToIU( 140 ), start.y }, start );
+    view.SetCenter( start );
+    helper->SetUseGrid( false );
+
+    helper->ResolveSnap( start, LSET( { F_SilkS } ) );
+    BOOST_REQUIRE_EQUAL( helper->GetSnapped(), previous );
+    helper->SetSkipPoint( start );
+
+    const VECTOR2I end = start + VECTOR2I( helper->SnapRange() * 3, helper->SnapOut() + helper->SnapRange() / 10 );
+    SNAP_RESULT    result;
+
+    for( int step = 1; step <= 12; ++step )
+        result = helper->ResolveSnap( start + ( end - start ) * step / 12, LSET( { F_SilkS } ) );
+
+    BOOST_CHECK_EQUAL( result.position, end );
+}
+
+
 BOOST_AUTO_TEST_SUITE_END()

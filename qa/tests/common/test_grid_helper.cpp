@@ -343,21 +343,21 @@ BOOST_AUTO_TEST_CASE( SkipPoint )
 
     const VECTOR2I nearestGrid = helper.AlignGrid( cursor );
 
-    std::optional<VECTOR2I> snap = helper.SnapToConstructionLines( cursor, nearestGrid, grid, 50.0 );
+    std::optional<VECTOR2I> snap = helper.SnapToConstructionLines( cursor, nearestGrid, grid, 50.0, 50.0 );
 
     BOOST_REQUIRE( snap.has_value() );
     BOOST_CHECK_EQUAL( snap->x, 700 );
     BOOST_CHECK_EQUAL( snap->y, 500 );
 
     helper.SetSkipPoint( *snap );
-    BOOST_CHECK( !helper.SnapToConstructionLines( cursor, nearestGrid, grid, 50.0 ).has_value() );
+    BOOST_CHECK( !helper.SnapToConstructionLines( cursor, nearestGrid, grid, 50.0, 50.0 ).has_value() );
 
     // A skip point elsewhere leaves the candidate alone
     helper.SetSkipPoint( VECTOR2I( 800, 500 ) );
-    BOOST_CHECK( helper.SnapToConstructionLines( cursor, nearestGrid, grid, 50.0 ) == snap );
+    BOOST_CHECK( helper.SnapToConstructionLines( cursor, nearestGrid, grid, 50.0, 50.0 ) == snap );
 
     helper.ClearSkipPoint();
-    BOOST_CHECK( helper.SnapToConstructionLines( cursor, nearestGrid, grid, 50.0 ) == snap );
+    BOOST_CHECK( helper.SnapToConstructionLines( cursor, nearestGrid, grid, 50.0, 50.0 ) == snap );
 }
 
 BOOST_AUTO_TEST_CASE( SkipPointDefaultsToUnreachable )
@@ -373,7 +373,7 @@ BOOST_AUTO_TEST_CASE( SkipPointDefaultsToUnreachable )
 
     const VECTOR2I          cursor( 10, 5 );
     std::optional<VECTOR2I> snap =
-            helper.SnapToConstructionLines( cursor, helper.AlignGrid( cursor ), VECTOR2D( 100, 100 ), 50.0 );
+            helper.SnapToConstructionLines( cursor, helper.AlignGrid( cursor ), VECTOR2D( 100, 100 ), 50.0, 50.0 );
 
     BOOST_REQUIRE( snap.has_value() );
     BOOST_CHECK_EQUAL( snap->x, 0 );

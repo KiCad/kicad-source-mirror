@@ -401,7 +401,7 @@ SNAP_RESULT EE_GRID_HELPER::ResolveSnap( const VECTOR2I& aOrigin, GRID_HELPER_GR
     std::optional<VECTOR2I> guideSnap;
 
     if( m_enableSnapLine )
-        guideSnap = SnapToConstructionLines( aOrigin, nearestGrid, gridSize, snapRange );
+        guideSnap = SnapToConstructionLines( aOrigin, nearestGrid, gridSize, snapRange, snapOut );
 
     const auto anchorId = [&]( const ANCHOR& aAnchor )
     {
