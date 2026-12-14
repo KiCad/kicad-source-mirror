@@ -2860,22 +2860,27 @@ static void blockDragPassNavigation( TOOL_EVENT* aEvent )
 
 
 // Commands that leave the board alone and so may run while a gesture holds its staged commit
-static const TOOL_ACTION* const blockDragSafeActions[] = {
-    &ACTIONS::updateMenu,        &ACTIONS::refreshPreview,      &ACTIONS::zoomRedraw,
-    &ACTIONS::cursorClick,       &ACTIONS::gridFast1,           &ACTIONS::gridFast2,
-    &ACTIONS::gridFastCycle,     &ACTIONS::gridNext,            &ACTIONS::gridPrev,
-    &ACTIONS::gridPreset,        &ACTIONS::toggleGrid,          &ACTIONS::toggleGridOverrides,
-    &ACTIONS::toggleCursor,      &ACTIONS::togglePolarCoords,   &PCB_ACTIONS::drag45Degree,
-    &PCB_ACTIONS::dragFreeAngle, nullptr
+static const TOOL_ACTION* const gestureSafeActions[] = {
+    &ACTIONS::updateMenu,                  &ACTIONS::refreshPreview,             &ACTIONS::zoomFitSelection,
+    &ACTIONS::zoomPreset,                  &ACTIONS::cursorClick,                &ACTIONS::gridFast1,
+    &ACTIONS::gridFast2,                   &ACTIONS::gridFastCycle,              &ACTIONS::gridNext,
+    &ACTIONS::gridPrev,                    &ACTIONS::gridPreset,                 &ACTIONS::toggleGrid,
+    &ACTIONS::toggleGridOverrides,         &ACTIONS::toggleCursor,               &ACTIONS::togglePolarCoords,
+    &ACTIONS::resetLocalCoords,            &ACTIONS::highContrastMode,           &ACTIONS::highContrastModeCycle,
+    &ACTIONS::pointEditorArcKeepCenter,    &ACTIONS::pointEditorArcKeepEndpoint, &ACTIONS::pointEditorArcKeepRadius,
+    &ACTIONS::cycleArcEditMode,            &PCB_ACTIONS::lineModeFree,           &PCB_ACTIONS::lineMode90,
+    &PCB_ACTIONS::lineMode45,              &PCB_ACTIONS::lineModeNext,           &PCB_ACTIONS::magneticSnapToggle,
+    &PCB_ACTIONS::magneticSnapActiveLayer, &PCB_ACTIONS::magneticSnapAllLayers,  &PCB_ACTIONS::drag45Degree,
+    &PCB_ACTIONS::dragFreeAngle,           nullptr
 };
 
 
-static bool blockDragAllowsCommand( const TOOL_EVENT& aEvent )
+static bool gestureAllowsCommand( const TOOL_EVENT& aEvent )
 {
     if( aEvent.IsCancelInteractive() || aEvent.IsActivate() )
         return true;
 
-    for( const TOOL_ACTION* const* list : { blockDragNavigationActions, blockDragSafeActions } )
+    for( const TOOL_ACTION* const* list : { blockDragNavigationActions, gestureSafeActions } )
     {
         for( int ii = 0; list[ii]; ++ii )
         {
@@ -4893,8 +4898,9 @@ int PCB_POINT_EDITOR::OnSelectionChange( const TOOL_EVENT& aEvent )
         // A running gesture holds a staged commit, and with copper in it a live router
         // session. Refuse any command that could edit the board underneath it, because a
         // commit pushed now would record the gesture's half-dragged geometry as the state
-        // its own undo returns to. Undo is already held off while the gesture runs
-        if( block.IsActive() && evt->Category() == TC_COMMAND && !blockDragAllowsCommand( *evt ) )
+        // its own undo returns to. Undo is already held off while the gesture runs. A point
+        // drag also loses its handle when a nested edit rebuilds the item's points
+        if( ( inDrag || block.IsActive() ) && evt->Category() == TC_COMMAND && !gestureAllowsCommand( *evt ) )
         {
             wxBell();
             continue;
@@ -4906,9 +4912,8 @@ int PCB_POINT_EDITOR::OnSelectionChange( const TOOL_EVENT& aEvent )
         {
             // An edit already running owns D. Passing it on would start the edit tool's own
             // drag of the same selection on top of this one, and that tool refilters the
-            // selection, which ends this gesture through its selection event. With the
-            // feature off the key is not ours to swallow
-            if( blockAnchorEditingEnabled() && ( inDrag || block.IsActive() ) )
+            // selection, which ends this gesture through its selection event
+            if( inDrag || block.IsActive() )
                 continue;
 
             block.ClearRefused();
