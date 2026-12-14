@@ -1233,8 +1233,11 @@ SNAP_RESULT PCB_GRID_HELPER::ResolveSnap( const VECTOR2I& aOrigin, const LSET& a
         {
             wxLogTrace( traceSnap, "    Checking snap lines..." );
 
-            OPT_VECTOR2I snapLineSnap = snapLineManager.GetNearestSnapLinePoint( aOrigin, nearestGrid, snapDist,
-                                                                                 snapRange, gridSize, GetOrigin() );
+            // A zero grid keeps diagonal snap lines off grid intersections when grid snapping is off
+            const VECTOR2D snapLineGrid = canUseGrid() ? gridSize : VECTOR2D( 0, 0 );
+            OPT_VECTOR2I   snapLineSnap = snapLineManager.GetNearestSnapLinePoint( aOrigin, nearestGrid, snapDist,
+                                                                                   snapRange, snapLineGrid,
+                                                                                   GetOrigin() );
 
             if( !snapLineSnap && constructionEnabled )
             {

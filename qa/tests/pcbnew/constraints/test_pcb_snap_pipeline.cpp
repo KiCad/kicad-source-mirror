@@ -400,6 +400,18 @@ BOOST_FIXTURE_TEST_CASE( IntrinsicAnchorWinsOverConstructionLine, PCB_SNAP_FIXTU
 }
 
 
+BOOST_FIXTURE_TEST_CASE( DiagonalSnapLineIgnoresGridWhenGridDisabled, PCB_SNAP_FIXTURE )
+{
+    helper->SetUseGrid( false );
+    helper->SetSnapLineDirections( { { 1, 1 } } );
+    helper->SetSnapLineOrigin( { 0, 0 } );
+
+    SNAP_RESULT result = helper->ResolveSnap( { 1400000, 1410000 }, LSET( { F_Cu } ) );
+
+    BOOST_CHECK_EQUAL( result.position, VECTOR2I( 1405000, 1405000 ) );
+}
+
+
 BOOST_FIXTURE_TEST_CASE( RetainedAnchorUsesSnapOutThreshold, PCB_SNAP_FIXTURE )
 {
     const VECTOR2I anchor( 2 * MM, 2 * MM );
