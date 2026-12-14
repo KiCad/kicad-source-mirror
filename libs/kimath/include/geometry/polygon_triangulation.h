@@ -357,6 +357,18 @@ private:
 
             VERTEX* nextNext = next->next;
 
+            // A fracture bridge folded back on itself has no width and nothing to fill
+            if( *prev == *next && *prev != *nextNext )
+            {
+                next->remove();
+                aPoint->remove();
+
+                aPoint = nextNext;
+                stop = nextNext;
+
+                continue;
+            }
+
             if( *prev != *nextNext && intersects( prev, aPoint, next, nextNext ) &&
                     locallyInside( prev, nextNext ) &&
                     locallyInside( nextNext, prev ) )

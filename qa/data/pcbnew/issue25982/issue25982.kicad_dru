@@ -1,0 +1,9 @@
+(version 1)
+(rule "keyfab hole to copper (plated)"
+	(constraint hole_clearance (min 0.33mm)))
+(rule "keyfab hole to copper (non-plated)"
+	(condition "A.Pad_Type == 'NPTH, mechanical' || B.Pad_Type == 'NPTH, mechanical'")
+	(constraint hole_clearance (min 0.254mm)))
+(rule "keyfab track to board edge"
+	(condition "A.Type == 'track'")
+	(constraint edge_clearance (min 0.3mm)))
