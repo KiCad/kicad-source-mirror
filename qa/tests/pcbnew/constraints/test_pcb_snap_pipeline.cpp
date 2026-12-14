@@ -864,4 +864,24 @@ BOOST_FIXTURE_TEST_CASE( ChainedSegmentReleasesGuideAtSnapOut, PCB_SNAP_FIXTURE 
 }
 
 
+BOOST_FIXTURE_TEST_CASE( AngleBranchRetentionEndsWithItsOrigin, PCB_SNAP_FIXTURE )
+{
+    // A 90 degree corner drag that ends vertical, then a drag of another corner leaning horizontal
+    // by less than the ranking hysteresis
+    const int      px = KiROUND( view.ToWorld( 1.0 ) );
+    const VECTOR2I first( 2 * MM, 2 * MM );
+    const VECTOR2I second = first + VECTOR2I( 0, -27 * px );
+    helper->SetUseGrid( false );
+
+    helper->SetAngleRestriction( first, 90.0 );
+    BOOST_REQUIRE_EQUAL( helper->ResolveSnap( first + VECTOR2I( 2 * px, -27 * px ), LSET( { F_SilkS } ) ).position.x,
+                         first.x );
+
+    helper->SetAngleRestriction( second, 90.0 );
+    SNAP_RESULT result = helper->ResolveSnap( second + VECTOR2I( 6 * px, -3 * px ), LSET( { F_SilkS } ) );
+
+    BOOST_CHECK_EQUAL( result.position.y, second.y );
+}
+
+
 BOOST_AUTO_TEST_SUITE_END()

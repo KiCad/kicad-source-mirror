@@ -178,17 +178,10 @@ public:
     /**
      * Restrict snapping to a set of angle branches emanating from an origin.
      *
-     * Passing an empty origin clears the restriction and any retained branch so the next resolve
-     * starts fresh.
+     * Passing an empty origin clears the restriction.  Any change of origin or step drops the
+     * retained branch so the next resolve starts fresh.
      */
-    void SetAngleRestriction( std::optional<VECTOR2I> aOrigin, double aStepDegrees )
-    {
-        m_angleOrigin = aOrigin;
-        m_angleStepDegrees = aStepDegrees;
-
-        if( !m_angleOrigin )
-            m_retainedAngleBranch.reset();
-    }
+    void SetAngleRestriction( std::optional<VECTOR2I> aOrigin, double aStepDegrees );
 
     void SetPointEditProfile( bool aEnabled ) { m_pointEditProfile = aEnabled; }
 

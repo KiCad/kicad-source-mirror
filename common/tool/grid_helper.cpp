@@ -617,6 +617,24 @@ GRID_HELPER::SNAP_RANGES GRID_HELPER::computeSnapRanges( bool aClampToVisibleGri
 }
 
 
+void GRID_HELPER::SetAngleRestriction( std::optional<VECTOR2I> aOrigin, double aStepDegrees )
+{
+    // A branch id counts steps around its origin, so it names a different ray after either changes
+    if( aOrigin != m_angleOrigin || aStepDegrees != m_angleStepDegrees )
+    {
+        m_retainedAngleBranch.reset();
+        std::erase_if( m_stickySnapIds,
+                       []( const SNAP_STABLE_ID& aId )
+                       {
+                           return aId.kind == SNAP_ID_KIND::ANGLE_BRANCH;
+                       } );
+    }
+
+    m_angleOrigin = aOrigin;
+    m_angleStepDegrees = aStepDegrees;
+}
+
+
 void GRID_HELPER::emitAngleBranchCandidates( std::vector<SNAP_CANDIDATE>& aCandidates, const VECTOR2I& aOrigin,
                                              double aSnapScale, std::optional<GRID_HELPER_GRIDS> aGrid ) const
 {
