@@ -1303,6 +1303,14 @@ int PCB_CONTROL::Paste( const TOOL_EVENT& aEvent )
             // PCB_TABLEs, PCB_BARCODEs, dimensions, etc.), not just PCB_SHAPEs.)
             clipBoard->RemoveAll( { PCB_SHAPE_T } );
 
+            for( ZONE* clipZone : clipBoard->Zones() )
+            {
+                clipZone->SetParent( editorFootprint );
+                pastedItems.push_back( clipZone );
+            }
+
+            clipBoard->RemoveAll( { PCB_ZONE_T } );
+
             clipBoard->Visit(
                     [&]( EDA_ITEM* item, void* testData )
                     {
