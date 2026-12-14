@@ -469,9 +469,9 @@ bool LINE::Walkaround( const SHAPE_LINE_CHAIN& aObstacle, SHAPE_LINE_CHAIN& aPat
     // In the case that the initial path ends *inside* the current obstacle (i.e. the mouse cursor
     // is somewhere inside the hull for the current obstacle) we want to end the walkaround at the
     // point closest to the cursor
-    bool inLast  = aObstacle.PointInside( CLastPoint() ) && !aObstacle.PointOnEdge( CLastPoint() );
-    bool appendV = true;
-    int  lastDst = INT_MAX;
+    bool        inLast  = aObstacle.PointInside( CLastPoint() ) && !aObstacle.PointOnEdge( CLastPoint() );
+    bool        appendV = true;
+    SEG::ecoord lastDst = VECTOR2I::ECOORD_MAX;
 
 #ifdef TOM_EXTRA_DEBUG
     int i = 0;
@@ -621,7 +621,7 @@ bool LINE::Walkaround( const SHAPE_LINE_CHAIN& aObstacle, SHAPE_LINE_CHAIN& aPat
                 // just project the normal of the endpoint onto this next segment and call it quits.
                 if( inLast && v_next )
                 {
-                    int d = ( v_next->pos - CLastPoint() ).SquaredEuclideanNorm();
+                    SEG::ecoord d = v_next->pos.SquaredDistance( CLastPoint() );
 
                     if( d < lastDst )
                     {
