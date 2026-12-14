@@ -435,6 +435,27 @@ static bool layerIsZone( const LAYER_INFO& aLayerInfo )
 
 
 /**
+ * Some layers are treated as outlines rather than filled regions, even if they were filled in
+ * Allegro. Primarily this is to do with KiCad's renderer, as opaque filled regions would obscure
+ * other objects, whereas in Allegro a solid fill is a fine dot pattern that does not obscure
+ * underlying layers.
+ */
+static bool layerForcesOutline( const LAYER_INFO& aLayerInfo, PCB_LAYER_ID aLayer )
+{
+    if( aLayer == Edge_Cuts || aLayer == F_CrtYd || aLayer == B_CrtYd )
+        return true;
+
+    // The manufacturing cross-section chart is also an outline. It is made up of overlapping shapes
+    // that would merge into a blob if filled.
+    if( aLayerInfo.m_Class == LAYER_INFO::CLASS::MANUFACTURING
+        && aLayerInfo.m_Subclass == LAYER_INFO::SUBCLASS::MFR_XSECTION_CHART )
+        return true;
+
+    return false;
+}
+
+
+/**
  * Some blocks report layer info - if they do, return it else std::nullopt
  */
 static std::optional<LAYER_INFO> tryLayerFromBlock( const BLOCK_BASE& aBlock )
@@ -2704,8 +2725,7 @@ std::unique_ptr<PCB_SHAPE> BOARD_BUILDER::buildRect( const BLK_0x24_RECT& aRect,
     const EDA_ANGLE angle = fromMillidegrees( aRect.m_Rotation );
     shape->Rotate( cornerA, angle );
 
-    const int lineWidth = 0;
-    shape->SetWidth( lineWidth );
+    shape->SetWidth( shapeWidth( 0, layer ) );
 
     return shape;
 }
@@ -2729,8 +2749,11 @@ std::unique_ptr<PCB_SHAPE> BOARD_BUILDER::buildRect( const BLK_0x0E_RECT& aRect,
     const EDA_ANGLE angle = fromMillidegrees( aRect.m_Rotation );
     shape->Rotate( cornerA, angle );
 
-    const int lineWidth = 0;
-    shape->SetWidth( lineWidth );
+    // 0x0E is the filled rectangle variant, unless the layer forces an outline.
+    const bool isFilled = !layerForcesOutline( aRect.m_Layer, layer );
+    shape->SetFilled( isFilled );
+
+    shape->SetWidth( isFilled ? 0 : shapeWidth( 0, layer ) );
 
     return shape;
 }
@@ -2871,13 +2894,7 @@ std::vector<std::unique_ptr<PCB_SHAPE>> BOARD_BUILDER::buildShape( const BLK_0x2
 
     const bool filledInAllegro = ( aShape.GetFlags() & BLK_0x28_SHAPE::FLAGS::FILLED ) != 0;
 
-    // Some common layers are treated as outlines rather than filled regions, even if
-    // they were filled in Allegro. Primarily this is to do with KiCad's renderer,
-    // as opaque filled regions would obscure other objects, whereas in Allegro a solid fill
-    // is a fine dot pattern that does not obscure underlying layers.
-    const bool forceOutline = layer == Edge_Cuts || layer == F_CrtYd || layer == B_CrtYd;
-
-    const bool isFilled = filledInAllegro && !forceOutline;
+    const bool isFilled = filledInAllegro && !layerForcesOutline( aShape.m_Layer, layer );
 
     // The width comes from the outline primitives. It is 0 on filled shapes and on some
     // unfilled ones, which then fall back to the layer's default width in KiCad.
