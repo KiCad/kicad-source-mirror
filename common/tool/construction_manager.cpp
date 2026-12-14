@@ -588,12 +588,6 @@ OPT_VECTOR2I SNAP_LINE_MANAGER::GetNearestSnapLinePoint( const VECTOR2I&    aCur
         return std::nullopt;
     }
 
-    const int       escapeRange = 2 * aSnapRange;
-    const EDA_ANGLE longRangeEscapeAngle( 4, DEGREES_T );
-
-    wxLogTrace( traceSnap, "  escapeRange=%d, longRangeEscapeAngle=%.1f deg",
-                escapeRange, longRangeEscapeAngle.AsDegrees() );
-
     const VECTOR2D origin( *m_snapLineOrigin );
     const VECTOR2D cursor( aCursor );
     const VECTOR2D delta = cursor - origin;
@@ -626,30 +620,6 @@ OPT_VECTOR2I SNAP_LINE_MANAGER::GetNearestSnapLinePoint( const VECTOR2I&    aCur
         if( perpDistance > aSnapRange )
         {
             wxLogTrace( traceSnap, "      perpDistance > snapRange, skipping" );
-            continue;
-        }
-
-        bool escaped = false;
-
-        if( perpDistance >= escapeRange )
-        {
-            EDA_ANGLE deltaAngle( delta );
-            EDA_ANGLE directionAngle( dirVector );
-            double    angleDiff = ( deltaAngle - directionAngle ).Normalize180().AsDegrees();
-
-            wxLogTrace( traceSnap, "      In escape range: deltaAngle=%.1f, dirAngle=%.1f, angleDiff=%.1f",
-                        deltaAngle.AsDegrees(), directionAngle.AsDegrees(), angleDiff );
-
-            if( std::abs( angleDiff ) > longRangeEscapeAngle.AsDegrees() )
-            {
-                escaped = true;
-                wxLogTrace( traceSnap, "      ESCAPED (angle diff too large)" );
-            }
-        }
-
-        if( escaped )
-        {
-            wxLogTrace( traceSnap, "      Not updating (escaped)" );
             continue;
         }
 
