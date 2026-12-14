@@ -25,7 +25,7 @@
 #include <pcb_track.h>
 #include <zone.h>
 #include <geometry/shape_segment.h>
-#include <geometry/seg.h>
+#include "geometry/shape_rect.h"
 #include <drc/drc_engine.h>
 #include <drc/drc_item.h>
 #include <drc/drc_rule.h>
@@ -48,11 +48,11 @@ public:
         m_largestClearance( 0 )
     {}
 
-    virtual ~DRC_TEST_PROVIDER_SILK_CLEARANCE() = default;
+    ~DRC_TEST_PROVIDER_SILK_CLEARANCE() override = default;
 
-    virtual bool Run() override;
+    bool Run() override;
 
-    virtual const wxString GetName() const override { return wxT( "silk_clearance" ); };
+    const wxString GetName() const override { return wxT( "silk_clearance" ); };
 
 private:
 
@@ -95,6 +95,13 @@ bool DRC_TEST_PROVIDER_SILK_CLEARANCE::Run()
     LSET      silkLayers = LSET( { F_SilkS, B_SilkS } );
     LSET      targetLayers = LSET::FrontMask() | LSET::BackMask() | LSET( { Edge_Cuts, Margin } );
 
+    SHAPE_POLY_SET* boardShape = nullptr;
+
+    if( m_board->BoardOutline() && m_board->BoardOutline()->HasOutline() )
+        boardShape = &m_board->BoardOutline()->GetOutline();
+
+    std::unordered_map<BOARD_ITEM*, bool> silkItemIsOnBoard;
+
     auto countItems =
             [&]( BOARD_ITEM* item ) -> bool
             {
@@ -120,6 +127,33 @@ bool DRC_TEST_PROVIDER_SILK_CLEARANCE::Run()
 
                 if( isRuleArea( item ) )
                     return true;
+
+                if( boardShape )
+                {
+                    // This intersection test should be faster then looking up the item in the
+                    // silkItemIsOnBoard cache, so we do it first
+                    if( !item->GetBoundingBox().Intersects( boardShape->BBoxFromCaches() ) )
+                        return true;
+
+                    auto [it, inserted] = silkItemIsOnBoard.try_emplace( item, false );
+                    bool isOnBoard;
+
+                    if( inserted )
+                    {
+                        SHAPE_RECT itemBBoxAsRECT( item->GetBoundingBox() );
+                        isOnBoard = boardShape->Collide( &itemBBoxAsRECT )
+                                    && boardShape->Collide( item->GetEffectiveShape( UNDEFINED_LAYER ).get() );
+
+                        it->second = isOnBoard;
+                    }
+                    else
+                    {
+                        isOnBoard = it->second;
+                    }
+
+                    if( !isOnBoard )
+                        return true;
+                }
 
                 for( PCB_LAYER_ID layer : { F_SilkS, B_SilkS } )
                 {
@@ -157,22 +191,6 @@ bool DRC_TEST_PROVIDER_SILK_CLEARANCE::Run()
     REPORT_AUX( wxString::Format( wxT( "Testing %zu silkscreen features against %zu board items." ),
                                   silkTree.size(),
                                   targetTree.size() ) );
-
-    // Cache the board-outline bounding box and per-subshape collision results so that each
-    // subshape is only tested against the outline once during the visitor sweep.  Without
-    // caching, QueryCollidingPairs invokes the visitor O(silk * target) times and the outline
-    // Collide (which walks the outline's triangulation) was dominating DRC runtime on boards
-    // with many silkscreen/mask polygons (see issue 24007).
-    PCB_BOARD_OUTLINE* boardOutline = m_board->BoardOutline();
-    BOX2I              outlineBBox;
-
-    if( boardOutline && !boardOutline->HasOutline() )
-        boardOutline = nullptr;
-
-    if( boardOutline )
-        outlineBBox = boardOutline->GetOutline().BBoxFromCaches();
-
-    std::unordered_map<const SHAPE*, bool> outlineCollisionCache;
 
     const std::vector<DRC_RTREE::LAYER_PAIR> layerPairs =
     {
@@ -227,34 +245,6 @@ bool DRC_TEST_PROVIDER_SILK_CLEARANCE::Run()
                     {
                         return true;
                     }
-                }
-
-                if( boardOutline )
-                {
-                    if( !testItem->GetBoundingBox().Intersects( outlineBBox ) )
-                        return true;
-
-                    // Only cache for shapes owned by the R-tree (stable pointers).  Hole
-                    // shapes are freshly created per visitor call via shared_ptr, so their
-                    // raw addresses cannot be safely used as cache keys.
-                    bool collidesOutline;
-
-                    if( testShape == aTestItemShape->shape )
-                    {
-                        auto [it, inserted] = outlineCollisionCache.try_emplace( testShape, false );
-
-                        if( inserted )
-                            it->second = testShape->Collide( &boardOutline->GetOutline() );
-
-                        collidesOutline = it->second;
-                    }
-                    else
-                    {
-                        collidesOutline = testShape->Collide( &boardOutline->GetOutline() );
-                    }
-
-                    if( !collidesOutline )
-                        return true;
                 }
 
                 int            errorCode = DRCE_SILK_CLEARANCE;
