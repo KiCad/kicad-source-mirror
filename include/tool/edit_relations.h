@@ -65,6 +65,26 @@ enum SNAP_CONSTRAINT_TYPE
 };
 
 
+/**
+ * What a handle means to the item that owns it.
+ *
+ * A single-item edit drags one handle and lets the item re-derive the rest. A block drag
+ * displaces several at once and writes them all back, so it picks only GEOMETRY.
+ */
+enum class POINT_ROLE
+{
+    /// Places one point of the geometry, independently of the other handles.
+    GEOMETRY,
+
+    /// Follows other handles, the way a rectangle's edge follows its corners and a dimension's
+    /// crossbar and text follow its feature points.
+    DERIVED,
+
+    /// Rewrites the whole shape, the way a rectangle's centre moves it and its radius rounds it.
+    WHOLE_SHAPE
+};
+
+
 class EDIT_RELATION
 {
 public:

@@ -338,8 +338,8 @@ public:
 
         // Neither is a corner the caller can place. The centre moves the whole rectangle and
         // the radius rounds it, both read from the shape as it stands
-        aPoints.Point( RECT_CENTER ).SetDrivesWholeShape();
-        aPoints.Point( RECT_RADIUS ).SetDrivesWholeShape();
+        aPoints.Point( RECT_CENTER ).SetRole( POINT_ROLE::WHOLE_SHAPE );
+        aPoints.Point( RECT_RADIUS ).SetRole( POINT_ROLE::WHOLE_SHAPE );
 
         aPoints.AddLine( aPoints.Point( RECT_TOP_LEFT ), aPoints.Point( RECT_TOP_RIGHT ) );
         aPoints.Line( RECT_TOP ).SetRelation(
@@ -1388,6 +1388,7 @@ private:
     const VECTOR2I   m_originalTextPos;
     const SEG        m_oldCrossBar;
 };
+
 
 
 /**
@@ -3324,22 +3325,19 @@ BLOCK_DRAG_SESSION::FRAME_RESULT BLOCK_DRAG_SESSION::applyFrame( const VECTOR2I&
         EDA_ITEM* parent = targetPoints->GetParent();
         aUpdated.push_back( parent );
 
+        std::vector<EDIT_POINT*> moved;
+
         for( const auto& [key, origin] : m_origins )
         {
             if( key.Parent() != parent->m_Uuid )
                 continue;
 
-            if( EDIT_POINT* moved = key.Resolve( *targetPoints ) )
-            {
-                behavior->UpdateItem( *moved, *targetPoints, m_commit, aUpdated );
-
-                // A polygon rebuilds its whole outline from the point list, so it has just
-                // taken every picked handle with it. Calling it again per handle repeats
-                // the same work, which is quadratic in the number of points picked
-                if( behavior->UpdateItemAppliesAllPoints() )
-                    break;
-            }
+            if( EDIT_POINT* point = key.Resolve( *targetPoints ) )
+                moved.push_back( point );
         }
+
+        if( !moved.empty() )
+            behavior->ApplyBlockDisplacement( moved, *targetPoints, m_commit, aUpdated );
     }
 
     VECTOR2I frameStep = aDelta - m_appliedDelta;

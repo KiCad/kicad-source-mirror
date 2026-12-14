@@ -100,10 +100,39 @@ public:
     /**
      * Whether UpdateItem() writes every point back, so one call applies all of them.
      *
-     * A caller holding several moved points can then call it once instead of once per point.
+     * ApplyBlockDisplacement() below then calls it once instead of once per moved point.
      * A behavior whose branches each handle one point must leave this false.
      */
     virtual bool UpdateItemAppliesAllPoints() const { return false; }
+
+    /**
+     * Write back several handles that a block drag moved at once.
+     *
+     * UpdateItem() is told about one handle at a time. Calling it once per handle works for
+     * most items, but not where its branches read values an earlier branch already changed.
+     * A dimension is the example. Writing its start and then its end repositions the text
+     * twice, each time from a different baseline, and the text drifts.
+     *
+     * Override this to write every handle in one pass. The default calls UpdateItem() per
+     * handle, which suits any behavior whose branches are independent.
+     *
+     * Read each handle's new position from the handle. Do not offset the item. A frame passes
+     * the total displacement since the drag began, not the step since the last frame, so an
+     * item offset once per frame runs away.
+     *
+     * @param aMoved The handles the block drag moved, already at their new positions.
+     */
+    virtual void ApplyBlockDisplacement( const std::vector<EDIT_POINT*>& aMoved, EDIT_POINTS& aPoints, COMMIT& aCommit,
+                                         std::vector<EDA_ITEM*>& aUpdatedItems )
+    {
+        for( EDIT_POINT* moved : aMoved )
+        {
+            UpdateItem( *moved, aPoints, aCommit, aUpdatedItems );
+
+            if( UpdateItemAppliesAllPoints() )
+                break;
+        }
+    }
 
     /**
      * Get the 45-degree constrainer for the item, when the given point is moved.

@@ -25,6 +25,7 @@
 #include <zone.h>
 #include <constraints/pcb_constraint.h>
 #include <geometry/shape_line_chain.h>
+#include <geometry/shape_poly_set.h>
 #include <tool/edit_points.h>
 #include <tool/point_editor_behavior.h>
 #include <tools/block_drag_capability.h>
@@ -72,6 +73,24 @@ std::shared_ptr<EDIT_POINTS> makeCollection( EDA_ITEM* aParent )
     return points;
 }
 
+
+// The handles an outline really gets, roles included, so the edge rules are checked against
+// the behavior that ships rather than a hand-built stand-in
+std::shared_ptr<EDIT_POINTS> makeOutlineCollection( EDA_ITEM* aParent )
+{
+    std::shared_ptr<EDIT_POINTS> points = std::make_shared<EDIT_POINTS>( aParent );
+
+    SHAPE_POLY_SET outline;
+    outline.NewOutline();
+    outline.Append( 0, 0 );
+    outline.Append( 100, 0 );
+    outline.Append( 100, 100 );
+
+    POLYGON_POINT_EDIT_BEHAVIOR::BuildForPolyOutline( *points, outline );
+
+    return points;
+}
+
 } // namespace
 
 
@@ -90,8 +109,8 @@ BOOST_AUTO_TEST_CASE( PickableFollowsCapabilityAndHandleKind )
     board.Add( poly );
     board.Add( arc );
 
-    std::shared_ptr<EDIT_POINTS> zonePoints = makeCollection( zone );
-    std::shared_ptr<EDIT_POINTS> polyPoints = makeCollection( poly );
+    std::shared_ptr<EDIT_POINTS> zonePoints = makeOutlineCollection( zone );
+    std::shared_ptr<EDIT_POINTS> polyPoints = makeOutlineCollection( poly );
     std::shared_ptr<EDIT_POINTS> arcPoints = makeCollection( arc );
 
     // Corners of reshapeable items can be picked
@@ -118,8 +137,8 @@ BOOST_AUTO_TEST_CASE( PolygonGeneratorEdgeIsPickableLikeAZone )
     board.Add( stitch );
     board.Add( tuning );
 
-    std::shared_ptr<EDIT_POINTS> stitchPoints = makeCollection( stitch );
-    std::shared_ptr<EDIT_POINTS> tuningPoints = makeCollection( tuning );
+    std::shared_ptr<EDIT_POINTS> stitchPoints = makeOutlineCollection( stitch );
+    std::shared_ptr<EDIT_POINTS> tuningPoints = makeOutlineCollection( tuning );
 
     BOOST_REQUIRE( BlockDragCapability( *stitch ) == BLOCK_DRAG_CAPABILITY::DEFORMABLE );
     BOOST_CHECK( BlockDragHandlePickable( *stitchPoints, stitchPoints->Point( 0 ) ) );
@@ -172,7 +191,7 @@ BOOST_AUTO_TEST_CASE( HandleThatDrivesTheWholeShapeIsNotPickable )
     BOOST_REQUIRE( BlockDragCapability( *rect ) == BLOCK_DRAG_CAPABILITY::DEFORMABLE );
     BOOST_REQUIRE( BlockDragHandlePickable( *points, points->Point( 1 ) ) );
 
-    points->Point( 1 ).SetDrivesWholeShape();
+    points->Point( 1 ).SetRole( POINT_ROLE::WHOLE_SHAPE );
 
     BOOST_CHECK( !BlockDragHandlePickable( *points, points->Point( 1 ) ) );
 
@@ -207,9 +226,9 @@ BOOST_AUTO_TEST_CASE( EllipseCentreIsMarkedAndRefused )
     const EDIT_POINT& majorEnd = points.Point( 1 );
     const EDIT_POINT& minorEnd = points.Point( 2 );
 
-    BOOST_CHECK( centre.DrivesWholeShape() );
-    BOOST_CHECK( !majorEnd.DrivesWholeShape() );
-    BOOST_CHECK( !minorEnd.DrivesWholeShape() );
+    BOOST_CHECK( centre.GetRole() == POINT_ROLE::WHOLE_SHAPE );
+    BOOST_CHECK( majorEnd.GetRole() == POINT_ROLE::GEOMETRY );
+    BOOST_CHECK( minorEnd.GetRole() == POINT_ROLE::GEOMETRY );
 
     BOOST_CHECK( !BlockDragHandlePickable( points, centre ) );
     BOOST_CHECK( BlockDragHandlePickable( points, majorEnd ) );

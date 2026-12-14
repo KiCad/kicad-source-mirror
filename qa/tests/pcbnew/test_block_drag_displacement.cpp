@@ -25,6 +25,7 @@
 #include <zone.h>
 #include <tool/edit_points.h>
 #include <tool/grid_helper.h>
+#include <commit.h>
 #include <tool/point_editor_behavior.h>
 #include <tools/block_drag_displacement.h>
 
@@ -44,6 +45,48 @@ std::shared_ptr<EDIT_POINTS> makeTriangle( EDA_ITEM* aParent, int aOffset = 0 )
 
     return points;
 }
+
+
+// Enough of a COMMIT to pass one along. The behaviors below never touch it
+class STUB_COMMIT : public COMMIT
+{
+public:
+    void      Push( const wxString& aMessage = wxEmptyString, int aFlags = 0 ) override {}
+    void      Revert() override {}
+    void      RevertToCheckpoint( int aCheckpoint ) override {}
+    EDA_ITEM* ResolveItem( KIID& aID ) override { return nullptr; }
+
+private:
+    EDA_ITEM* undoLevelItem( EDA_ITEM* aItem ) const override { return aItem; }
+    EDA_ITEM* makeImage( EDA_ITEM* aItem ) const override { return nullptr; }
+};
+
+
+// Records what the default ApplyBlockDisplacement() hands to UpdateItem()
+class COUNTING_BEHAVIOR : public POINT_EDIT_BEHAVIOR
+{
+public:
+    COUNTING_BEHAVIOR( bool aAppliesAllPoints ) :
+            m_appliesAllPoints( aAppliesAllPoints )
+    {
+    }
+
+    void MakePoints( EDIT_POINTS& aPoints ) override {}
+    bool UpdatePoints( EDIT_POINTS& aPoints ) override { return true; }
+
+    void UpdateItem( const EDIT_POINT& aEditedPoint, EDIT_POINTS& aPoints, COMMIT& aCommit,
+                     std::vector<EDA_ITEM*>& aUpdatedItems ) override
+    {
+        m_seen.push_back( &aEditedPoint );
+    }
+
+    bool UpdateItemAppliesAllPoints() const override { return m_appliesAllPoints; }
+
+    std::vector<const EDIT_POINT*> m_seen;
+
+private:
+    bool m_appliesAllPoints;
+};
 
 } // namespace
 
@@ -310,6 +353,50 @@ BOOST_AUTO_TEST_CASE( MissingIdentityInvalidatesGesture )
 
     // Capture also refuses to start when a picked key has gone stale
     BOOST_CHECK( BlockDragMoveOrigins( rebuilt, picked ).empty() );
+}
+
+
+// A behavior whose branches each handle one point sees every handle the block drag moved
+BOOST_AUTO_TEST_CASE( DefaultDisplacementFeedsEveryMovedHandle )
+{
+    BOARD board;
+    ZONE* zone = new ZONE( &board );
+    board.Add( zone );
+
+    std::shared_ptr<EDIT_POINTS> points = makeTriangle( zone );
+
+    STUB_COMMIT            commit;
+    std::vector<EDA_ITEM*> updated;
+    COUNTING_BEHAVIOR      behavior( false );
+
+    std::vector<EDIT_POINT*> moved{ &points->Point( 0 ), &points->Point( 2 ) };
+
+    behavior.ApplyBlockDisplacement( moved, *points, commit, updated );
+
+    BOOST_REQUIRE_EQUAL( behavior.m_seen.size(), 2 );
+    BOOST_CHECK_EQUAL( behavior.m_seen[0], &points->Point( 0 ) );
+    BOOST_CHECK_EQUAL( behavior.m_seen[1], &points->Point( 2 ) );
+}
+
+
+// A behavior that writes every point back took the whole block with it on the first call
+BOOST_AUTO_TEST_CASE( DefaultDisplacementStopsAfterAWholeItemWrite )
+{
+    BOARD board;
+    ZONE* zone = new ZONE( &board );
+    board.Add( zone );
+
+    std::shared_ptr<EDIT_POINTS> points = makeTriangle( zone );
+
+    STUB_COMMIT            commit;
+    std::vector<EDA_ITEM*> updated;
+    COUNTING_BEHAVIOR      behavior( true );
+
+    std::vector<EDIT_POINT*> moved{ &points->Point( 0 ), &points->Point( 1 ), &points->Point( 2 ) };
+
+    behavior.ApplyBlockDisplacement( moved, *points, commit, updated );
+
+    BOOST_CHECK_EQUAL( behavior.m_seen.size(), 1 );
 }
 
 
