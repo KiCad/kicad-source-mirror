@@ -3244,36 +3244,32 @@ int EESCHEMA_JOBS_HANDLER::OpenDiffDialog( KICAD_DIFF::DOC_KIND aKind, const wxS
                 [schA, schB, removedBySheet, color = theme.reference, colors]( WIDGET_DIFF_CANVAS& aCanvas,
                                                                                const KIID_PATH&    aSheetPath )
                 {
+                    KIID_PATH sheetPath = aSheetPath;
+
+                    if( sheetPath.empty() && schA )
+                    {
+                        if( SCH_SHEET* top = schA->GetTopLevelSheet() )
+                            sheetPath.push_back( top->m_Uuid );
+                    }
+
                     SCH_SCREEN* compScreen = schB ? schB->RootScreen() : nullptr;
 
-                    if( !aSheetPath.empty() && schB )
+                    if( !sheetPath.empty() && schB )
                     {
-                        if( auto sp = schB->Hierarchy().GetSheetPathByKIIDPath( aSheetPath, true ) )
+                        if( auto sp = schB->Hierarchy().GetSheetPathByKIIDPath( sheetPath, true ) )
                             compScreen = sp->LastScreen();
                     }
 
                     SCH_SCREEN* refScreen = schA ? schA->RootScreen() : nullptr;
 
-                    if( !aSheetPath.empty() && schA )
+                    if( !sheetPath.empty() && schA )
                     {
-                        if( auto sp = schA->Hierarchy().GetSheetPathByKIIDPath( aSheetPath, true ) )
+                        if( auto sp = schA->Hierarchy().GetSheetPathByKIIDPath( sheetPath, true ) )
                             refScreen = sp->LastScreen();
                     }
 
                     std::vector<KIGFX::VIEW_ITEM*> deletedItems;
-                    auto                           removedHere = removedBySheet.find( aSheetPath );
-
-                    // The initial display passes an empty path for the root
-                    // sheet, which the change ids name by uuid.
-                    if( removedHere == removedBySheet.end() && aSheetPath.empty() && schA )
-                    {
-                        if( SCH_SHEET* top = schA->GetTopLevelSheet() )
-                        {
-                            KIID_PATH rootPath;
-                            rootPath.push_back( top->m_Uuid );
-                            removedHere = removedBySheet.find( rootPath );
-                        }
-                    }
+                    auto                           removedHere = removedBySheet.find( sheetPath );
 
                     if( refScreen && removedHere != removedBySheet.end() )
                     {
@@ -3283,6 +3279,8 @@ int EESCHEMA_JOBS_HANDLER::OpenDiffDialog( KICAD_DIFF::DOC_KIND aKind, const wxS
                                 deletedItems.push_back( item );
                         }
                     }
+
+                    aCanvas.SetSheetPath( sheetPath );
 
                     // Drawing the reference too would overlay the old and new
                     // versions of a moved item, so only its deleted items are used.

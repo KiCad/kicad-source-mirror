@@ -365,6 +365,31 @@ bool WIDGET_DIFF_CANVAS::IsChangeHidden( const KIID_PATH& aChangeId ) const
 }
 
 
+void WIDGET_DIFF_CANVAS::SetSheetPath( KIID_PATH aSheetPath )
+{
+    if( m_sheetPath == aSheetPath )
+        return;
+
+    m_sheetPath = std::move( aSheetPath );
+    buildRenderScene();
+    rebuildOverlay();
+}
+
+
+bool WIDGET_DIFF_CANVAS::onSheet( const KIID_PATH& aChangeId ) const
+{
+    if( m_sheetPath.empty() )
+        return true;
+
+    KIID_PATH sheet = aChangeId;
+
+    if( !sheet.empty() )
+        sheet.pop_back();
+
+    return sheet == m_sheetPath;
+}
+
+
 void WIDGET_DIFF_CANVAS::refreshItemDimming()
 {
     if( !m_itemDimmer )
@@ -530,6 +555,23 @@ void WIDGET_DIFF_CANVAS::buildRenderScene()
 {
     m_renderScene = m_scene;
 
+    if( !m_sheetPath.empty() )
+    {
+        auto prune = [this]( std::vector<KICAD_DIFF::SCENE_SHAPE>& aShapes )
+        {
+            std::erase_if( aShapes,
+                           [this]( const KICAD_DIFF::SCENE_SHAPE& aShape )
+                           {
+                               return !onSheet( aShape.changeId );
+                           } );
+        };
+
+        prune( m_renderScene.addedShapes );
+        prune( m_renderScene.removedShapes );
+        prune( m_renderScene.modifiedShapes );
+        prune( m_renderScene.conflictShapes );
+    }
+
     if( !m_changeOutlinesShown )
     {
         m_renderScene.addedShapes.clear();
@@ -604,6 +646,9 @@ const KICAD_DIFF::SCENE_SHAPE* WIDGET_DIFF_CANVAS::shapeAt( const wxPoint& aScre
         {
             // Muted changes let clicks fall through to what is underneath.
             if( m_hiddenChanges.count( sIt->changeId ) > 0 )
+                continue;
+
+            if( !onSheet( sIt->changeId ) )
                 continue;
 
             if( sIt->bbox.Contains( VECTOR2I( KiROUND( doc.x ), KiROUND( doc.y ) ) ) )

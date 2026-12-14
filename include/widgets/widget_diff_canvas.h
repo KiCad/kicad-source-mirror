@@ -135,6 +135,8 @@ public:
 
     bool IsChangeHidden( const KIID_PATH& aChangeId ) const;
 
+    void SetSheetPath( KIID_PATH aSheetPath );
+
     /// Toggle whether board-context geometry on a given PCB layer renders.
     /// Layerless geometry remains visible regardless of this filter.
     void SetLayerVisible( PCB_LAYER_ID aLayer, bool aVisible );
@@ -196,6 +198,8 @@ private:
 
     void indexContextItems();
 
+    bool onSheet( const KIID_PATH& aChangeId ) const;
+
     /// Hit test in screen coordinates → topmost SCENE_SHAPE under the cursor.
     const KICAD_DIFF::SCENE_SHAPE* shapeAt( const wxPoint& aScreenPoint ) const;
 
@@ -228,6 +232,8 @@ private:
     std::array<bool, KICAD_DIFF::CATEGORY_COUNT> m_categoryVisible{ { true, true, true, true } };
 
     std::set<KIID_PATH> m_hiddenChanges;
+
+    KIID_PATH m_sheetPath;
 
     /// While true, rebuildOverlay()/ZoomToFit() are held so a batch renders once.
     bool                m_holdRebuild = false;
