@@ -755,13 +755,11 @@ void DRC_TEST_PROVIDER_COPPER_CLEARANCE::testTrackClearances()
 
                                 if( other->Type() == PCB_PAD_T && static_cast<PAD*>( other )->IsFreePad() )
                                 {
-                                    if( aPreparedOther->Collide( trackShape.get() ) )
-                                    {
-                                        auto it = freePadNets.find( other );
+                                    auto it = freePadNets.find( other );
 
-                                        if( it != freePadNets.end() && it->second.second == track->GetNetCode() )
-                                            return true;    // Continue colliding tests
-                                    }
+                                    // The pad is already on this net, so it needs no clearance to it
+                                    if( it != freePadNets.end() && it->second.second == track->GetNetCode() )
+                                        return true;
                                 }
 
                                 if( !testSingleLayerItemAgainstItem( track, trackShape.get(), layer, other,

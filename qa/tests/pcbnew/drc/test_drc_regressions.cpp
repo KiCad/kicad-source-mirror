@@ -67,6 +67,7 @@ BOOST_FIXTURE_TEST_CASE( DRCFalsePositiveRegressions, DRC_REGRESSION_TEST_FIXTUR
         "issue17967/issue17967", // Arc dp coupling
         "issue18203",            // DRC error due to colliding arc and circle
         "issue18839",            // False positive board edge clearance between concentric arcs
+        "issue26293",            // False clearance between a free pad and a same-net track
         "unconnected-netnames/unconnected-netnames", // Raised false schematic partity error
         "net_tie_drc",                               // Net tie bridging soldermask DRC test
         "net_tie_hole_clearance",                    // Net-tie hole clearance with layer-changing copper
