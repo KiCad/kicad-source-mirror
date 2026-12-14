@@ -535,6 +535,14 @@ bool PackSheet( kiapi::schematic::types::SheetSymbol* aOutput, const SCH_SHEET* 
 bool ValidateSheetInstance( commands::ItemStatus* aStatus, const SCH_SHEET* aSheet,
                             const kiapi::schematic::types::SheetSymbol& aInput )
 {
+    // A sheet with no backing file is not supported at the moment.
+    if( aSheet->GetFileName().IsEmpty() )
+    {
+        aStatus->set_code( commands::ItemStatusCode::ISC_INVALID_DATA );
+        aStatus->set_error_message( "sheet filename is required" );
+        return false;
+    }
+
     for( const kiapi::schematic::types::SheetVariant& variant : aInput.variants().variants() )
     {
         if( variant.name().empty() )
