@@ -256,6 +256,9 @@ public:
      *  autosave can't leave the close path with a stale view of HEAD. */
     void WaitForPendingSave();
 
+    /** Cancel a running compaction, then wait for it and any pending save.  Safe to call more than once. */
+    void StopBackgroundWork();
+
     /** True while a background compaction started by autosave is still running. */
     bool IsCompacting() const;
 

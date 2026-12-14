@@ -175,7 +175,9 @@ public:
     virtual ~GIT_BACKEND() = default;
 
     virtual void Init() = 0;
-    virtual void Shutdown() = 0;
+
+    /// False when an abandoned worker is still inside libgit2, which then stays initialised
+    virtual bool Shutdown() = 0;
 
     // Clone, Push, PerformFetch and PerformPull take the action lock themselves. Every other
     // method here expects the caller to hold it.

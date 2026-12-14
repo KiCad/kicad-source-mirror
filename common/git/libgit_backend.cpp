@@ -75,7 +75,7 @@ void LIBGIT_BACKEND::Init()
 }
 
 
-void LIBGIT_BACKEND::Shutdown()
+bool LIBGIT_BACKEND::Shutdown()
 {
     // Wait for any abandoned git cleanup threads to finish before tearing
     // down libgit2.  A worker still inside libgit2 (for example, blocked on
@@ -92,17 +92,20 @@ void LIBGIT_BACKEND::Shutdown()
         wxLogTrace( KIGIT::traceKigit,
                     "LIBGIT_BACKEND::Shutdown(): %zu orphan git thread(s) did not finish within %lld ms; "
                     "skipping libgit2 shutdown",
-                    stuck, static_cast<long long>( kOrphanJoinTimeout.count() ) );
+                    stuck,
+                    static_cast<long long>(
+                            std::chrono::duration_cast<std::chrono::milliseconds>( kOrphanJoinTimeout ).count() ) );
 
         // A stuck worker is still executing inside libgit2.  Calling
         // git_libgit2_shutdown() now would free state the worker is actively
         // reading.  Leave libgit2 initialised and let the OS reclaim
         // resources when the process exits.
 
-        return;
+        return false;
     }
 
     git_libgit2_shutdown();
+    return true;
 }
 
 

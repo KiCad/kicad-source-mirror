@@ -30,7 +30,7 @@ class APIEXPORT LIBGIT_BACKEND : public GIT_BACKEND
 {
 public:
     void Init() override;
-    void Shutdown() override;
+    bool Shutdown() override;
     bool IsLibraryAvailable() override;
 
     bool Clone( GIT_CLONE_HANDLER* aHandler ) override;

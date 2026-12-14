@@ -330,6 +330,7 @@ wxDECLARE_EVENT( UPDATE_ICONS, wxCommandEvent );
 
 PROJECT_TREE_PANE::PROJECT_TREE_PANE( KICAD_MANAGER_FRAME* parent ) :
         wxSashLayoutWindow( parent, ID_LEFT_FRAME, wxDefaultPosition, wxDefaultSize, wxNO_BORDER | wxTAB_TRAVERSAL ),
+        m_gitSync( std::make_unique<KIGIT_TRANSFER>() ),
         m_branchQuery( std::make_unique<KIGIT_QUERY>() )
 {
     m_Parent = parent;
@@ -385,9 +386,6 @@ PROJECT_TREE_PANE::~PROJECT_TREE_PANE()
 
     if( std::shared_ptr<KIGIT_COMMON> common = m_gitListenerSession.lock() )
         common->RemoveRefreshListener( this );
-
-    if( m_gitSyncTask.valid() )
-        m_gitSyncTask.wait();
 
     if( m_gitStatusIconTask.valid() )
         m_gitStatusIconTask.wait();
@@ -1924,6 +1922,7 @@ void PROJECT_TREE_PANE::EmptyTreePrj()
 void PROJECT_TREE_PANE::WaitForGitOperations()
 {
     m_branchQuery->Cancel();
+    m_gitSync->Cancel();
 
     if( gitRepo() )
     {
@@ -2018,7 +2017,8 @@ void PROJECT_TREE_PANE::syncGitListener()
     if( m_gitListenerSession.lock() == common )
         return;
 
-    m_branchQuery->Cancel();
+    // A read stuck behind an abandoned fetch would queue this session's reads behind it forever
+    m_branchQuery = std::make_unique<KIGIT_QUERY>();
     m_gitMenuBranches.clear();
     m_gitMenuIgnoreTargets.clear();
     m_gitMenuSession.reset();
@@ -2962,63 +2962,82 @@ void PROJECT_TREE_PANE::onGitSyncTimer( wxTimerEvent& aEvent )
     if( !gitSettings.enableGit || gitSettings.updatInterval <= 0 || !m_TreeProject )
         return;
 
-    // Skip the tick rather than stack a second fetch. Assigning over a running std::async
-    // future blocks in its destructor, here on the UI thread.
-    if( gitTaskStillRunning( m_gitSyncTask ) )
-    {
-        wxLogTrace( traceGit, "onGitSyncTimer: previous fetch still running, skipping" );
-        m_gitSyncTimer.Start( gitSettings.updatInterval * 60 * 1000, wxTIMER_ONE_SHOT );
-        return;
-    }
-
     // Pin the session on the UI thread, so a concurrent release cannot free it while
     // PerformFetch() is inside it.
     std::shared_ptr<KIGIT_COMMON> common = gitCommon();
 
-    // Never the shared compute pool. A libgit2 network read parked there stalls DRC, zone
-    // filling and library loading.
-    m_gitSyncTask = std::async( std::launch::async,
-                                [this, common]()
-                                {
-                                    if( !common->GetRepo() )
-                                    {
-                                        wxLogTrace( traceGit, "onGitSyncTimer: No git repository found" );
-                                        return;
-                                    }
-
-                                    // Check if cancellation was requested (e.g., during shutdown)
-                                    if( common->IsShuttingDown() )
-                                    {
-                                        wxLogTrace( traceGit, "onGitSyncTimer: Cancelled" );
-                                        return;
-                                    }
-
-                                    GIT_PULL_HANDLER handler( common.get() );
-                                    bool                         fetched = handler.PerformFetch();
-                                    std::optional<KIGIT_FAILURE> kind = handler.GetFailureKind();
-                                    wxString                     summary = handler.PopError().summary;
-
-                                    // Only schedule the follow-up work if not cancelled
-                                    if( !common->IsShuttingDown() )
-                                        CallAfter(
-                                                [this, common, fetched, kind, summary]()
-                                                {
-                                                    // The project may have closed or changed while queued
-                                                    if( common->IsShuttingDown() || common != gitCommon() )
-                                                        return;
-
-                                                    reportGitSyncResult( fetched, kind, summary );
-                                                    gitStatusTimerHandler();
-
-                                                    // The panels show whether the remote is ahead, and the fetch
-                                                    // just moved the remote refs.
-                                                    common->NotifyRefreshListeners();
-                                                } );
-                                } );
+    if( !common->GetRepo() )
+    {
+        wxLogTrace( traceGit, "onGitSyncTimer: No git repository found" );
+    }
+    else if( m_gitSync->IsBusy() && m_gitSyncSession.lock() == common )
+    {
+        // A fetch abandoned with an earlier project may never return, so only one on this
+        // session holds back the next
+        wxLogTrace( traceGit, "onGitSyncTimer: previous fetch still running, skipping" );
+    }
+    else
+    {
+        startGitSync( common );
+    }
 
     wxLogTrace( traceGit, "onGitSyncTimer: Restarting git sync timer" );
     // We store the timer interval in minutes but wxTimer uses milliseconds
     m_gitSyncTimer.Start( gitSettings.updatInterval * 60 * 1000, wxTIMER_ONE_SHOT );
+}
+
+
+void PROJECT_TREE_PANE::startGitSync( const std::shared_ptr<KIGIT_COMMON>& aCommon )
+{
+    struct SYNC_RESULT
+    {
+        bool                         fetched = false;
+        std::optional<KIGIT_FAILURE> kind;
+        wxString                     summary;
+    };
+
+    auto result = std::make_shared<SYNC_RESULT>();
+    m_gitSyncSession = aCommon;
+
+    // Never the shared compute pool. A libgit2 network read parked there stalls DRC, zone
+    // filling and library loading.
+    m_gitSync->Start(
+            "fetch " + Prj().GetProjectPath().utf8_string(),
+            [common = aCommon, result]( const KIGIT_COMMON::CANCEL_TOKEN& aToken )
+            {
+                if( common->IsShuttingDown() )
+                {
+                    wxLogTrace( traceGit, "startGitSync: Cancelled" );
+                    return;
+                }
+
+                // A throw would skip the completion and leave every later tick skipped as busy
+                try
+                {
+                    GIT_PULL_HANDLER handler( common.get() );
+                    handler.SetCancelToken( aToken );
+                    result->fetched = handler.PerformFetch();
+                    result->kind = handler.GetFailureKind();
+                    result->summary = handler.PopError().summary;
+                }
+                catch( ... )
+                {
+                    wxLogTrace( traceGit, "startGitSync: fetch threw" );
+                }
+            },
+            [this, common = aCommon, result]()
+            {
+                // The project may have closed or changed while queued
+                if( common->IsShuttingDown() || common != gitCommon() )
+                    return;
+
+                reportGitSyncResult( result->fetched, result->kind, result->summary );
+                gitStatusTimerHandler();
+
+                // The panels show whether the remote is ahead, and the fetch
+                // just moved the remote refs.
+                common->NotifyRefreshListeners();
+            } );
 }
 
 
@@ -3066,8 +3085,8 @@ void PROJECT_TREE_PANE::gitStatusTimerHandler()
     if( common->IsShuttingDown() )
         return;
 
-    // See onGitSyncTimer: overwriting a still-running task's future abandons a task that holds
-    // a raw pointer to this pane, and the destructor would no longer wait for it.
+    // Overwriting a still-running task's future abandons a task that holds a raw pointer to this
+    // pane, and the destructor would no longer wait for it.
     if( gitTaskStillRunning( m_gitStatusIconTask ) )
     {
         // The running pass may have read the status before this change, so look again after it

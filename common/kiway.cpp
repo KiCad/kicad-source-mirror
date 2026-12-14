@@ -887,4 +887,8 @@ void KIWAY::OnKiwayEnd()
         if( i )
             i->OnKifaceEnd();
     }
+
+    // A fast exit skips this object's destructor, and a history trim cut short loses the history
+    if( m_local_history )
+        m_local_history->StopBackgroundWork();
 }

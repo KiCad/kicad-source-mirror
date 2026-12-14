@@ -516,6 +516,7 @@ protected:
     int                               m_mdw_leases = 0;
     std::condition_variable           m_mdw_drained;
     bool                              m_mdw_abandoned = false; ///< Shutdown left a workspace thread running
+    bool                              m_git_abandoned = false; ///< Shutdown left a worker inside libgit2
     bool                              m_mdw_stopping = false;  ///< A stop is running, guarded by m_mdw_mutex
 
     wxString        m_kicad_env;              ///< The KICAD system environment variable.

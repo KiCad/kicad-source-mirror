@@ -333,6 +333,12 @@ LOCAL_HISTORY::LOCAL_HISTORY()
 
 LOCAL_HISTORY::~LOCAL_HISTORY()
 {
+    StopBackgroundWork();
+}
+
+
+void LOCAL_HISTORY::StopBackgroundWork()
+{
     // Some libgit2 releases ignore the cancel from the progress callback, so this can still wait
     // for the pack write to finish
     m_cancelCompaction.store( true );

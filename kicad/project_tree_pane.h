@@ -52,6 +52,7 @@
 class MDW_SOURCE;
 class KICAD_MANAGER_FRAME;
 class KIGIT_QUERY;
+class KIGIT_TRANSFER;
 class PROJECT_TREE_ITEM;
 class PROJECT_TREE;
 
@@ -314,6 +315,9 @@ private:
 
     void onGitSyncTimer( wxTimerEvent& event );
 
+    /// Fetch aCommon's remote on a thread this pane never waits for
+    void startGitSync( const std::shared_ptr<KIGIT_COMMON>& aCommon );
+
     void onGitStatusTimer( wxTimerEvent& event );
 
     void gitStatusTimerHandler();
@@ -338,8 +342,11 @@ private:
     wxString                m_gitCurrentBranchName;
     wxTimer                 m_gitSyncTimer;
     wxTimer                 m_gitStatusTimer;
-    std::future<void>       m_gitSyncTask;
     std::future<void>       m_gitStatusIconTask;
+
+    /// The background fetch. Closing never waits for it, since a silent server can hold it forever.
+    std::unique_ptr<KIGIT_TRANSFER> m_gitSync;
+    std::weak_ptr<KIGIT_COMMON>     m_gitSyncSession;
 
     std::weak_ptr<KIGIT_COMMON> m_gitListenerSession;
 

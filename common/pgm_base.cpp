@@ -238,7 +238,7 @@ void PGM_BASE::ExitIfTeardownUnsafe()
 {
     ExitFastIfAccessWorkerAbandoned( m_runResult );
 
-    if( m_mdw_abandoned || MdwRevisionSweepRunning() )
+    if( m_mdw_abandoned || m_git_abandoned || MdwRevisionSweepRunning() )
         KIPLATFORM::APP::TerminateWithCode( m_runResult );
 }
 
