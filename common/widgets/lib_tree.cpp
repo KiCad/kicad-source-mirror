@@ -209,6 +209,7 @@ LIB_TREE::LIB_TREE( wxWindow* aParent, const wxString& aRecentSearchesKey,
     m_tree_ctrl->Bind( wxEVT_DATAVIEW_ITEM_ACTIVATED, &LIB_TREE::onTreeActivate, this );
     m_tree_ctrl->Bind( wxEVT_DATAVIEW_SELECTION_CHANGED, &LIB_TREE::onTreeSelect, this );
     m_tree_ctrl->Bind( wxEVT_DATAVIEW_ITEM_CONTEXT_MENU, &LIB_TREE::onItemContextMenu, this );
+    m_tree_ctrl->Bind( wxEVT_CONTEXT_MENU, &LIB_TREE::onTreeContextMenu, this );
     m_tree_ctrl->Bind( wxEVT_DATAVIEW_COLUMN_HEADER_RIGHT_CLICK, &LIB_TREE::onHeaderContextMenu,
                        this );
 
@@ -255,6 +256,7 @@ LIB_TREE::~LIB_TREE()
     m_tree_ctrl->Unbind( wxEVT_DATAVIEW_ITEM_ACTIVATED, &LIB_TREE::onTreeActivate, this );
     m_tree_ctrl->Unbind( wxEVT_DATAVIEW_SELECTION_CHANGED, &LIB_TREE::onTreeSelect, this );
     m_tree_ctrl->Unbind( wxEVT_DATAVIEW_ITEM_CONTEXT_MENU, &LIB_TREE::onItemContextMenu, this );
+    m_tree_ctrl->Unbind( wxEVT_CONTEXT_MENU, &LIB_TREE::onTreeContextMenu, this );
     m_tree_ctrl->Unbind( wxEVT_DATAVIEW_COLUMN_HEADER_RIGHT_CLICK, &LIB_TREE::onHeaderContextMenu,
                          this );
 
@@ -1014,13 +1016,17 @@ void LIB_TREE::onHoverPreview()
 
 void LIB_TREE::onTreeCharHook( wxKeyEvent& aKeyStroke )
 {
+    // The generic control used on MSW gets keys in its main window rather than in m_tree_ctrl
+    bool fromTree = aKeyStroke.GetEventObject() == m_tree_ctrl->GetMainWindow();
+
     // Bare Left/Right in the tree control collapse/expand the focused node. Consume them
     // here so they do not fall through to the global cursorLeft/cursorRight canvas actions.
     // Note that this handler is also bound to the m_query_ctrl, which does *not* want this
     // behaviour, so we need to check the source of the event.
+    // Without a tool nothing reaches the canvas, so the generic control keeps its own arrow navigation
     if( aKeyStroke.GetModifiers() == wxMOD_NONE
         && ( aKeyStroke.GetKeyCode() == WXK_LEFT || aKeyStroke.GetKeyCode() == WXK_RIGHT )
-        && aKeyStroke.GetEventObject() == m_tree_ctrl )
+        && fromTree && ( aKeyStroke.GetEventObject() == m_tree_ctrl || m_adapter->GetContextMenuTool() ) )
     {
         wxDataViewItem sel = m_tree_ctrl->GetSelection();
 
@@ -1039,7 +1045,7 @@ void LIB_TREE::onTreeCharHook( wxKeyEvent& aKeyStroke )
     }
 
     // Let the native control extend the selection on Shift+Up/Down
-    if( aKeyStroke.GetEventObject() == m_tree_ctrl && m_tree_ctrl->HasFlag( wxDV_MULTIPLE )
+    if( fromTree && m_tree_ctrl->HasFlag( wxDV_MULTIPLE )
         && aKeyStroke.GetModifiers() == wxMOD_SHIFT
         && ( aKeyStroke.GetKeyCode() == WXK_UP || aKeyStroke.GetKeyCode() == WXK_DOWN ) )
     {
@@ -1056,6 +1062,14 @@ void LIB_TREE::onTreeCharHook( wxKeyEvent& aKeyStroke )
             int hotkey = aKeyStroke.GetKeyCode();
 
             int mods = aKeyStroke.GetModifiers();
+
+            // Canvas delete hotkeys act on the item under the cursor, not on the tree selection
+            if( ( hotkey == WXK_DELETE || hotkey == WXK_BACK )
+                && ( mods == wxMOD_NONE || mods == wxMOD_SHIFT ) )
+            {
+                aKeyStroke.Skip( false );
+                return;
+            }
 
             if( mods & wxMOD_ALTGR )
                 hotkey |= MD_ALTGR;
@@ -1206,6 +1220,20 @@ void LIB_TREE::onItemContextMenu( wxDataViewEvent& aEvent )
     }
 
     m_previewDisabled = false;
+}
+
+
+void LIB_TREE::onTreeContextMenu( wxContextMenuEvent& aEvent )
+{
+    // Mouse clicks arrive as wxEVT_DATAVIEW_ITEM_CONTEXT_MENU; only Shift+F10 and the Menu key come without a position
+    if( aEvent.GetPosition() != wxDefaultPosition )
+    {
+        aEvent.Skip();
+        return;
+    }
+
+    wxDataViewEvent evt( wxEVT_DATAVIEW_ITEM_CONTEXT_MENU, m_tree_ctrl, m_tree_ctrl->GetCurrentItem() );
+    onItemContextMenu( evt );
 }
 
 

@@ -272,6 +272,7 @@ protected:
     void onDetailsLink( wxHtmlLinkEvent& aEvent );
     void onPreselect( wxCommandEvent& aEvent );
     void onItemContextMenu( wxDataViewEvent& aEvent );
+    void onTreeContextMenu( wxContextMenuEvent& aEvent );
     void onHeaderContextMenu( wxDataViewEvent& aEvent );
 
     /// Regenerate the tree from the search text once typing pauses.
