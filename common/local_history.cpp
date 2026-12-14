@@ -1657,6 +1657,20 @@ bool LOCAL_HISTORY::CommitDuplicateOfLastSave( const wxString& aProjectPath, con
     return true;
 }
 
+// libgit2 writes objects read-only, which Windows will not delete
+// Best effort, so a failure must not raise an error dialog
+static bool removeGitObjectFile( const wxString& aPath )
+{
+    wxLogNull suppressErrorDialog;
+
+#ifdef _WIN32
+    KIPLATFORM::IO::MakeWriteable( aPath );
+#endif
+
+    return wxRemoveFile( aPath );
+}
+
+
 static size_t dirSizeRecursive( const wxString& path )
 {
     size_t total = 0;
@@ -1791,7 +1805,7 @@ static void pruneLooseObjects( const wxString& aObjectsPath, const wxString& aPa
                 && ( git_odb_exists( packOdb, &oid )
                      || wxFileModificationTime( loosePath ) < aWalkStart - UNREACHABLE_LOOSE_EXPIRY_SECONDS ) )
             {
-                wxRemoveFile( loosePath );
+                removeGitObjectFile( loosePath );
             }
 
             contFile = looseDir.GetNext( &rest );
@@ -1946,7 +1960,7 @@ bool LOCAL_HISTORY::enforceSizeLimit( const wxString& aProjectPath, const wxStri
 
     for( const wxString& pack : supersededPacks )
     {
-        if( !wxRemoveFile( pack ) )
+        if( !removeGitObjectFile( pack ) )
             wxLogTrace( traceAutoSave, wxS( "[history] could not remove %s" ), pack );
     }
 
@@ -2512,7 +2526,7 @@ void LOCAL_HISTORY::scheduleCompaction( const wxString& aProjectPath, size_t aLo
                         // Windows refuses while another handle maps the pack; the next compaction retries
                         for( const wxString& pack : supersededBy( priorPacks, stem ) )
                         {
-                            if( !wxRemoveFile( pack ) )
+                            if( !removeGitObjectFile( pack ) )
                                 wxLogTrace( traceAutoSave, wxS( "[history] could not remove %s" ), pack );
                         }
                     }
