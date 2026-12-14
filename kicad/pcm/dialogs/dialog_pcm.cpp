@@ -70,8 +70,9 @@ DIALOG_PCM::DIALOG_PCM( EDA_BASE_FRAME* parent, std::shared_ptr<PLUGIN_CONTENT_M
 
     m_defaultBitmap = KiBitmap( BITMAPS::icon_pcm );
 
-    m_pcm->SetDialogWindow( this );
+    // The update thread must be gone before it can see the dialog and build UI on its own thread
     m_pcm->StopBackgroundUpdate();
+    m_pcm->SetDialogWindow( this );
 
     m_gridPendingActions->PushEventHandler( new GRID_TRICKS( m_gridPendingActions ) );
 

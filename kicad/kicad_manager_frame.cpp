@@ -513,27 +513,28 @@ void KICAD_MANAGER_FRAME::CreatePCM()
     m_pcm = std::make_shared<PLUGIN_CONTENT_MANAGER>(
             [this]( int aUpdateCount )
             {
-                if( Pgm().m_Quitting )
-                    return;
-
-                m_pcmUpdateCount = aUpdateCount;
-
-                if( aUpdateCount > 0 )
-                {
-                    Pgm().GetNotificationsManager().CreateOrUpdate(
-                            wxS( "pcm" ),
-                            _( "PCM Updates Available" ),
-                            wxString::Format( _( "%d package update(s) available" ), aUpdateCount ),
-                            wxT( "" ) );
-                }
-                else
-                {
-                    Pgm().GetNotificationsManager().Remove( wxS( "pcm" ) );
-                }
-
+                // Runs on the update thread so the widget updates go to the UI thread
                 CallAfter(
-                        [this]()
+                        [this, aUpdateCount]()
                         {
+                            if( Pgm().m_Quitting )
+                                return;
+
+                            m_pcmUpdateCount = aUpdateCount;
+
+                            if( aUpdateCount > 0 )
+                            {
+                                Pgm().GetNotificationsManager().CreateOrUpdate(
+                                        wxS( "pcm" ),
+                                        _( "PCM Updates Available" ),
+                                        wxString::Format( _( "%d package update(s) available" ), aUpdateCount ),
+                                        wxT( "" ) );
+                            }
+                            else
+                            {
+                                Pgm().GetNotificationsManager().Remove( wxS( "pcm" ) );
+                            }
+
                             updatePcmButtonBadge();
                         } );
             });
