@@ -33,6 +33,18 @@
 namespace
 {
 
+KIID parentFootprintId( const KIGFX::VIEW_ITEM* aItem )
+{
+    if( const BOARD_ITEM* boardItem = dynamic_cast<const BOARD_ITEM*>( aItem ) )
+    {
+        if( const FOOTPRINT* fp = boardItem->GetParentFootprint() )
+            return fp->m_Uuid;
+    }
+
+    return niluuid;
+}
+
+
 class PCB_DIFF_PAINTER : public KIGFX::PCB_PAINTER
 {
 public:
@@ -57,11 +69,8 @@ public:
 
             if( m_overrides.count( key ) == 0 )
             {
-                if( const BOARD_ITEM* boardItem = dynamic_cast<const BOARD_ITEM*>( aItem ) )
-                {
-                    if( const FOOTPRINT* fp = boardItem->GetParentFootprint() )
-                        key = fp->m_Uuid;
-                }
+                if( KIID fpId = parentFootprintId( aItem ); fpId != niluuid )
+                    key = fpId;
             }
 
             auto it = m_overrides.find( key );
@@ -278,6 +287,12 @@ void ConfigurePcbDiffCanvasContext( WIDGET_DIFF_CANVAS& aCanvas, BOARD* aReferen
             continue;
 
         auto it = aCategories.find( PcbDiffItemId( *edaItem ) );
+
+        if( it == aCategories.end() )
+        {
+            if( KIID fpId = parentFootprintId( viewItem ); fpId != niluuid )
+                it = aCategories.find( fpId );
+        }
 
         if( it != aCategories.end() )
             itemCategories[viewItem] = it->second;
