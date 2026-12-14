@@ -17,6 +17,7 @@
     */
 
 #include <optional>
+#include <unordered_map>
 
 #include <common.h>
 #include <macros.h>
@@ -84,7 +85,8 @@ private:
     void CollectNetCodes( std::vector<int>& aVector );
 
     std::set<std::pair<const BOARD_ITEM*, const BOARD_ITEM*>> m_reportedPairs;
-    CREEPAGE_NET_BBOX_CACHE                                   m_netBBoxes;
+    std::unordered_map<const NETINFO_ITEM*, BOX2I>            m_netBBoxes;
+    int                                                       m_netBBoxRequests = 0;
 };
 
 
@@ -167,10 +169,25 @@ int DRC_TEST_PROVIDER_CREEPAGE::testCreepage( CREEPAGE_GRAPH& aGraph, int aNetCo
         return 0;
 
     // Let's make a quick "clearance test"
-    if( !m_board->FindNet( aNetCodeA ) || !m_board->FindNet( aNetCodeB ) )
+    NETINFO_ITEM* netA = m_board->FindNet( aNetCodeA );
+    NETINFO_ITEM* netB = m_board->FindNet( aNetCodeB );
+
+    if ( !netA || !netB )
         return 0;
 
-    if( m_netBBoxes.Get( aNetCodeA ).Distance( m_netBBoxes.Get( aNetCodeB ) ) > target )
+    // GetBoundingBox walks the whole connectivity list, and boxes cannot change during a run
+    auto bbox = [this]( NETINFO_ITEM* aNet ) -> const BOX2I&
+            {
+                m_netBBoxRequests++;
+                auto [it, inserted] = m_netBBoxes.try_emplace( aNet );
+
+                if( inserted )
+                    it->second = aNet->GetBoundingBox();
+
+                return it->second;
+            };
+
+    if( bbox( netA ).Distance( bbox( netB ) ) > target )
         return 0;
 
     std::shared_ptr<GRAPH_NODE> NetA = aGraph.AddNetElements( aNetCodeA, aLayer, target );
@@ -301,7 +318,8 @@ int DRC_TEST_PROVIDER_CREEPAGE::testCreepage()
     if( !m_board )
         return -1;
 
-    m_netBBoxes.Reset( *m_board );
+    m_netBBoxes.clear();
+    m_netBBoxRequests = 0;
 
     std::vector<int> netcodes;
 
@@ -371,10 +389,8 @@ int DRC_TEST_PROVIDER_CREEPAGE::testCreepage()
                             }
                         } );
 
-    REPORT_AUX( wxString::Format( wxT( "Tested %d creepage net/layer pairs; %d net bounding box "
-                                       "requests, %d computed." ),
-                                  (int) current, (int) m_netBBoxes.GetRequestCount(),
-                                  (int) m_netBBoxes.GetComputeCount() ) );
+    REPORT_AUX( wxString::Format( wxT( "Tested %d creepage net/layer pairs; %d net bounding box requests." ),
+                                  (int) current, m_netBBoxRequests ) );
 
     return 1;
 }

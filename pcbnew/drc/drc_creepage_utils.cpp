@@ -28,24 +28,6 @@
 #include <thread_pool.h>
 
 
-const BOX2I& CREEPAGE_NET_BBOX_CACHE::Get( int aNetCode )
-{
-    auto [it, inserted] = m_boxes.try_emplace( aNetCode );
-
-    m_requestCount++;
-
-    if( inserted )
-    {
-        m_computeCount++;
-
-        if( NETINFO_ITEM* net = m_board ? m_board->FindNet( aNetCode ) : nullptr )
-            it->second = net->GetBoundingBox();
-    }
-
-    return it->second;
-}
-
-
 void BuildCreepageBoardEdges( BOARD& aBoard, std::vector<BOARD_ITEM*>& aVector,
                               std::vector<std::unique_ptr<PCB_SHAPE>>&  aOwned,
                               const std::set<const BOARD_ITEM*>*        aExclude )
