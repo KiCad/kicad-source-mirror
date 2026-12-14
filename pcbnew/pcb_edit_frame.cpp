@@ -3049,6 +3049,8 @@ void PCB_EDIT_FRAME::ExchangeFootprint( FOOTPRINT* aExisting, FOOTPRINT* aNew,
     aNew->SetSheetname( aExisting->GetSheetname() );
     aNew->SetFilters( aExisting->GetFilters() );
     aNew->SetStaticComponentClass( aExisting->GetComponentClass() );
+    aNew->SetVariants( aExisting->GetVariants() );
+    aNew->SetUnitInfo( aExisting->GetUnitInfo() );
 
     if( *aUpdated == false )
     {
