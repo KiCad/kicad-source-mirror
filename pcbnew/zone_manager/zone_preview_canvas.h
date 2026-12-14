@@ -38,6 +38,9 @@ public:
                          KIGFX::GAL_DISPLAY_OPTIONS& aOptions, GAL_TYPE aGalType );
     ~ZONE_PREVIEW_CANVAS() override = default;
 
+    /// Show another zone on aLayer without recreating the canvas and its GL context.
+    void SetZone( std::unique_ptr<ZONE> aZone, PCB_LAYER_ID aLayer );
+
     const wxSize GetPageSizeIU() const;
 
     void  ZoomFitScreen();

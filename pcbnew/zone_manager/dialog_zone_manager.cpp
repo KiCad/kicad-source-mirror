@@ -271,7 +271,7 @@ void DIALOG_ZONE_MANAGER::OnZoneSelectionChanged( ZONE* zone )
 
     Layout();
 
-    SelectZoneOnCanvas( zone );
+    SelectZoneOnCanvas( zone, m_zonePreviewNotebook->GetCurrentLayer() );
 }
 
 

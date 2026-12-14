@@ -103,7 +103,6 @@ ZONE_PREVIEW_CANVAS::ZONE_PREVIEW_CANVAS( BOARD* aPcb, std::unique_ptr<ZONE> aZo
         PCB_DRAW_PANEL_GAL( aParentWindow, wxID_ANY, wxDefaultPosition, wxDefaultSize, aOptions, aGalType ),
         m_pcb( aPcb ),
         m_pcb_bounding_box( std::make_unique<BOARD_EDGES_BOUNDING_ITEM>( aPcb->GetBoardEdgesBoundingBox() ) ),
-        m_zone( std::move( aZone ) ),
         m_zoomLocked( false )
 {
     m_view->UseDrawPriority( true );
@@ -111,15 +110,10 @@ ZONE_PREVIEW_CANVAS::ZONE_PREVIEW_CANVAS( BOARD* aPcb, std::unique_ptr<ZONE> aZo
     m_view->SetPainter( m_painter.get() );
     m_view->Add( m_pcb_bounding_box.get(), DRAW_ORDER_BOARD_BOUNDING );
 
-    if( m_zone )
-        m_view->Add( m_zone.get(), DRAW_ORDER_ZONE );
+    SetZone( std::move( aZone ), aLayer );
 
     UpdateColors();
     m_painter->GetSettings()->SetBackgroundColor( getCanvasBackgroundColor() );
-
-    // Load layer & elements visibility settings
-    for( int i = 0; i < PCB_LAYER_ID_COUNT; ++i )
-        m_view->SetLayerVisible( i, aLayer == i || Edge_Cuts == i );
 
     ShowScrollbars( wxSHOW_SB_NEVER, wxSHOW_SB_NEVER );
 
@@ -150,6 +144,23 @@ ZONE_PREVIEW_CANVAS::ZONE_PREVIEW_CANVAS( BOARD* aPcb, std::unique_ptr<ZONE> aZo
 
     StartDrawing();
     RequestRefresh();
+}
+
+
+void ZONE_PREVIEW_CANVAS::SetZone( std::unique_ptr<ZONE> aZone, PCB_LAYER_ID aLayer )
+{
+    // The view must let go of the old zone before it is freed
+    if( m_zone )
+        m_view->Remove( m_zone.get() );
+
+    m_zone = std::move( aZone );
+
+    if( m_zone )
+        m_view->Add( m_zone.get(), DRAW_ORDER_ZONE );
+
+    // Load layer & elements visibility settings
+    for( int i = 0; i < PCB_LAYER_ID_COUNT; ++i )
+        m_view->SetLayerVisible( i, aLayer == i || Edge_Cuts == i );
 }
 
 
