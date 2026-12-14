@@ -3267,9 +3267,12 @@ int EESCHEMA_JOBS_HANDLER::OpenDiffDialog( KICAD_DIFF::DOC_KIND aKind, const wxS
                     // sheet, which the change ids name by uuid.
                     if( removedHere == removedBySheet.end() && aSheetPath.empty() && schA )
                     {
-                        KIID_PATH rootPath;
-                        rootPath.push_back( schA->Root().m_Uuid );
-                        removedHere = removedBySheet.find( rootPath );
+                        if( SCH_SHEET* top = schA->GetTopLevelSheet() )
+                        {
+                            KIID_PATH rootPath;
+                            rootPath.push_back( top->m_Uuid );
+                            removedHere = removedBySheet.find( rootPath );
+                        }
                     }
 
                     if( refScreen && removedHere != removedBySheet.end() )
