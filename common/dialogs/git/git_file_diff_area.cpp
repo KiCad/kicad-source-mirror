@@ -34,6 +34,7 @@
 #include <diff_merge/diff_scene.h>
 #include <diff_merge/merge_dispatch.h>
 #include <class_draw_panel_gal.h>
+#include <eda_base_frame.h>
 #include <git/text_diff.h>
 #include <kiway.h>
 #include <project.h>
