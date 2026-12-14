@@ -411,7 +411,14 @@ public:
         m_points.clear();
         m_lines.clear();
         m_contours.clear();
+        ++m_generation;
     }
+
+    /**
+     * Change each time Clear() frees the handles, so a caller holding an EDIT_POINT pointer
+     * across an update can tell that it no longer points at a handle.
+     */
+    unsigned Generation() const { return m_generation; }
 
     /**
      * Add an EDIT_POINT.
@@ -628,6 +635,8 @@ private:
 
     /// If false, an edge handle draws plain whatever state it carries.
     bool m_lineStateVisible;
+
+    unsigned m_generation = 0;     ///< Incremented by Clear().
 };
 
 #endif /* EDIT_POINTS_H_ */
