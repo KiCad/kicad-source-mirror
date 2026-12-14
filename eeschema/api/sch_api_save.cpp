@@ -134,7 +134,7 @@ bool saveScreens( SCHEMATIC& aSchematic )
 
         wxFileName fileName = screen->GetFileName();
 
-        if( !fileName.IsOk() )
+        if( screen->GetFileName().IsEmpty() || !fileName.IsOk() )
             continue;
 
         std::vector<SCH_SHEET_PATH>& sheets = screen->GetClientSheetPaths();

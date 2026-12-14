@@ -201,6 +201,18 @@ void SCH_IO_KICAD_SEXPR::loadHierarchy( const SCH_SHEET_PATH& aParentSheetPath, 
 {
     m_currentSheetPath.push_back( aSheet );
 
+    // If someone created a subsheet with no filename, don't let it block the rest of the load
+    if( !aSheet->GetScreen() && aSheet->GetFileName().IsEmpty() )
+    {
+        m_currentSheetPath.pop_back();
+
+        // shouldn't happen...
+        if( aSheet == m_rootSheet )
+            THROW_IO_ERROR( _( "The root schematic has no file name." ) );
+
+        return;
+    }
+
     SCH_SCREEN* screen = nullptr;
 
     if( !aSheet->GetScreen() )
