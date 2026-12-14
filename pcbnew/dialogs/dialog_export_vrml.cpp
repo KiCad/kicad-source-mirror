@@ -59,7 +59,7 @@ bool DIALOG_EXPORT_VRML::TransferDataFromWindow()
     {
         if( wxMessageBox( _( "Are you sure you want to overwrite the existing file?" ), _( "Warning" ),
                           wxYES_NO | wxCENTER | wxICON_QUESTION, this )
-            == wxNO )
+            != wxYES )
         {
             return false;
         }

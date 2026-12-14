@@ -420,7 +420,7 @@ void PCB_CALCULATOR_FRAME::OnClosePcbCalc( wxCloseEvent& event )
             msg = _( "No data filename to save modifications.\n"
                      "Do you want to exit and abandon your changes?" );
 
-            if( wxMessageBox( msg, title, wxYES_NO | wxICON_QUESTION ) == wxNO )
+            if( wxMessageBox( msg, title, wxYES_NO | wxICON_QUESTION ) != wxYES )
                 return;
         }
         else
@@ -431,7 +431,7 @@ void PCB_CALCULATOR_FRAME::OnClosePcbCalc( wxCloseEvent& event )
                                "Do you want to exit and abandon your changes?"),
                             regPanel->GetDataFilename() );
 
-                if( wxMessageBox( msg, title, wxYES_NO | wxICON_ERROR ) == wxNO )
+                if( wxMessageBox( msg, title, wxYES_NO | wxICON_ERROR ) != wxYES )
                     return;
             }
         }

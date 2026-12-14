@@ -88,7 +88,7 @@ DIALOG_PCM::DIALOG_PCM( EDA_BASE_FRAME* parent, std::shared_ptr<PLUGIN_CONTENT_M
                                                    "from version %s to %s?" ),
                                                 aData.current_version, aVersion ),
                               _( "Confirm update" ), wxICON_QUESTION | wxYES_NO, this )
-                    == wxNO )
+                    != wxYES )
             {
                 return;
             }

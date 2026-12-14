@@ -1374,8 +1374,10 @@ void SYMBOL_EDIT_FRAME::DeleteSymbolFromLibrary()
             KICAD_MESSAGE_DIALOG dlg( this, msg, _( "Warning" ), wxYES_NO | wxICON_WARNING | wxCENTER );
             dlg.SetExtendedMessage( wxT( " " ) );
             dlg.SetYesNoLabels( _( "Delete All Listed Symbols" ), _( "Cancel" ) );
+            dlg.SetEscapeId( wxID_NO );
 
-            if( dlg.ShowModal() == wxID_NO )
+            // Escape and the close button return wxID_CANCEL on GTK
+            if( dlg.ShowModal() != wxID_YES )
                 continue;
         }
 

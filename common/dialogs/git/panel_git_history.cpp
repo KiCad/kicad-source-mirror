@@ -1037,6 +1037,9 @@ void PANEL_GIT_HISTORY::restoreVersion( const wxString& aCommitHash, const KIGIT
                                  _( "Restore Version" ), wxYES_NO | wxICON_QUESTION | wxCENTER );
     confirm.SetYesNoLabels( _( "&Restore" ), _( "Cancel" ) );
 
+    // The generic dialog ignores Escape when Yes/No carry custom labels
+    confirm.SetEscapeId( wxID_NO );
+
     if( confirm.ShowModal() != wxID_YES )
         return;
 

@@ -357,8 +357,9 @@ bool DIALOG_SYMBOL_REMAP::backupProject( REPORTER& aReporter )
                                       wxYES_NO | wxCENTRE | wxRESIZE_BORDER | wxICON_QUESTION );
             dlg.SetYesNoLabels( KICAD_MESSAGE_DIALOG::ButtonLabel( _( "Continue with Rescue" ) ),
                                 KICAD_MESSAGE_DIALOG::ButtonLabel( _( "Abort Rescue" ) ) );
+            dlg.SetEscapeId( wxID_NO );
 
-            if( dlg.ShowModal() == wxID_NO )
+            if( dlg.ShowModal() != wxID_YES )
                 return false;
         }
     }
@@ -532,8 +533,9 @@ bool DIALOG_SYMBOL_REMAP::backupProject( REPORTER& aReporter )
         dlg.SetExtendedMessage( errorMsg );
         dlg.SetYesNoLabels( KICAD_MESSAGE_DIALOG::ButtonLabel( _( "Continue with Rescue" ) ),
                             KICAD_MESSAGE_DIALOG::ButtonLabel( _( "Abort Rescue" ) ) );
+        dlg.SetEscapeId( wxID_NO );
 
-        if( dlg.ShowModal() == wxID_NO )
+        if( dlg.ShowModal() != wxID_YES )
             return false;
     }
 

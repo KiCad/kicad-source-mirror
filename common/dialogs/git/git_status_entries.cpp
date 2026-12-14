@@ -657,6 +657,9 @@ EDITOR_SAVE saveEditorsBeforeRewrite( EDA_BASE_FRAME* aFrame, wxWindow* aParent,
                              wxYES_NO | wxYES_DEFAULT | wxICON_WARNING | wxCENTER );
     dlg.SetYesNoLabels( libraries ? _( "&Save All and Continue" ) : _( "&Save and Continue" ), _( "Cancel" ) );
 
+    // The generic dialog ignores Escape when Yes/No carry custom labels
+    dlg.SetEscapeId( wxID_NO );
+
     if( dlg.ShowModal() != wxID_YES )
         return EDITOR_SAVE::CANCELLED;
 

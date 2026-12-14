@@ -543,6 +543,12 @@ void PANEL_PACKAGES_VIEW::OnDownloadVersionClicked( wxCommandEvent& event )
 
     std::ofstream output( path.ToUTF8(), std::ios_base::binary );
 
+    if( !output.is_open() )
+    {
+        wxLogError( _( "Could not write to '%s'." ), path );
+        return;
+    }
+
     WX_PROGRESS_REPORTER reporter( this, _( "Download Package" ), 1, PR_CAN_ABORT );
 
     bool success = m_pcm->DownloadToStream( url, &output, &reporter, 0 );
@@ -563,7 +569,7 @@ void PANEL_PACKAGES_VIEW::OnDownloadVersionClicked( wxCommandEvent& event )
                                              "does not match. Are you sure you want to keep this file?" ),
                                           _( "Keep downloaded file" ), wxICON_EXCLAMATION | wxYES_NO,
                                           wxGetTopLevelParent( this ) )
-                                == wxNO )
+                                != wxYES )
             {
                 wxRemoveFile( path );
             }
@@ -614,7 +620,7 @@ void PANEL_PACKAGES_VIEW::OnVersionActionClicked( wxCommandEvent& event )
         && wxMessageBox( _( "This package version is incompatible with your KiCad version or "
                             "platform. Are you sure you want to install it anyway?" ),
                          _( "Install package" ), wxICON_EXCLAMATION | wxYES_NO, wxGetTopLevelParent( this ) )
-                   == wxNO )
+                   != wxYES )
     {
         return;
     }
