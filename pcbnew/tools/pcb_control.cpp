@@ -1299,11 +1299,16 @@ int PCB_CONTROL::Paste( const TOOL_EVENT& aEvent )
                 }
             }
 
+            // PCB_SHAPE_T releases all of Drawings(), not just the shapes.
+            clipBoard->RemoveAll( { PCB_SHAPE_T } );
+
             for( PCB_POINT* point : clipBoard->Points() )
             {
                 point->SetParent( editorFootprint );
                 pastedItems.push_back( point );
             }
+
+            clipBoard->RemoveAll( { PCB_POINT_T } );
 
             // Board-scoped constraints ride along like the footprint-scoped ones above, so a
             // constrained sketch keeps its relations when pasted into a footprint.  The clipboard
@@ -1315,9 +1320,7 @@ int PCB_CONTROL::Paste( const TOOL_EVENT& aEvent )
                 pastedItems.push_back( constraint );
             }
 
-            // NB: PCB_SHAPE_T actually removes everything in Drawings() (including PCB_TEXTs,
-            // PCB_TABLEs, PCB_BARCODEs, dimensions, etc.), not just PCB_SHAPEs.)
-            clipBoard->RemoveAll( { PCB_SHAPE_T, PCB_CONSTRAINT_T } );
+            clipBoard->RemoveAll( { PCB_CONSTRAINT_T } );
 
             clipBoard->Visit(
                     [&]( EDA_ITEM* item, void* testData )
