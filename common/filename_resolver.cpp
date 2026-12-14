@@ -375,6 +375,66 @@ wxString FILENAME_RESOLVER::ResolvePath( const wxString& aFileName, const wxStri
                 }
             }
         }
+        else
+        {
+            // A stale older-version model dir left by a prior install shadows the
+            // current one; retry the relative portion against the current 3D dir
+            bool   useBrace = aFileName.StartsWith( "${" );
+            size_t aliasEnd = aFileName.find( useBrace ? '}' : ')' );
+
+            if( aliasEnd != wxString::npos && aliasEnd > 2 )
+            {
+                wxString varName = aFileName.substr( 2, aliasEnd - 2 );
+
+                // Only the built-in versioned model dir shadows the current one; a
+                // custom KICAD_*_3DMODEL_DIR must not be remapped onto stock models
+                bool versionedModelDir = varName.StartsWith( wxS( "KICAD" ) )
+                                         && varName.EndsWith( wxS( "_3DMODEL_DIR" ) );
+
+                if( versionedModelDir )
+                {
+                    wxString digits = varName.substr( 5,
+                            varName.length() - 5 - wxString( wxS( "_3DMODEL_DIR" ) ).length() );
+                    versionedModelDir = !digits.IsEmpty()
+                                        && digits.find_first_not_of( wxS( "0123456789" ) )
+                                                   == wxString::npos;
+                }
+
+                if( versionedModelDir || varName == wxS( "KISYS3DMOD" ) )
+                {
+                    size_t relStart = aliasEnd + 1;
+
+                    if( relStart < aFileName.length()
+                        && ( aFileName[relStart] == '/' || aFileName[relStart] == '\\' ) )
+                    {
+                        relStart++;
+                    }
+
+                    if( relStart < aFileName.length() )
+                    {
+                        wxString relpath = aFileName.substr( relStart );
+
+                        // Recover references saved on Windows when running elsewhere
+#ifndef __WIN32__
+                        relpath.Replace( wxS( "\\" ), wxS( "/" ) );
+#endif
+
+                        wxString retry = wxString::Format( wxS( "${%s}/%s" ),
+                                ENV_VAR::GetVersionedEnvVarName( wxS( "3DMODEL_DIR" ) ), relpath );
+
+                        retry = ExpandEnvVarSubstitutions( retry, m_project );
+
+                        wxFileName retryFN( retry );
+
+                        if( retryFN.FileExists() )
+                        {
+                            retryFN.Normalize( FN_NORMALIZE_FLAGS );
+                            return retryFN.GetFullPath();
+                        }
+                    }
+                }
+            }
+        }
 
         if( !( m_errflags & ERRFLG_ENVPATH ) )
         {
