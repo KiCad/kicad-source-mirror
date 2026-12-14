@@ -1390,6 +1390,24 @@ private:
 };
 
 
+/**
+ * Write the feature points a block drag moved onto the dimension.
+ *
+ * A frame carries the whole displacement so far, not the step since the last one, so the new
+ * position is read from the handle and never added to the dimension as an offset.
+ */
+static void writeDimensionFeaturePoints( PCB_DIMENSION_BASE& aDimension, const std::vector<EDIT_POINT*>& aMoved,
+                                         const EDIT_POINTS& aPoints )
+{
+    for( const EDIT_POINT* moved : aMoved )
+    {
+        if( moved == &aPoints.Point( DIM_START ) )
+            aDimension.SetStart( moved->GetPosition() );
+        else if( moved == &aPoints.Point( DIM_END ) )
+            aDimension.SetEnd( moved->GetPosition() );
+    }
+}
+
 
 /**
  * This covers both aligned and the orthogonal sub-type
@@ -1411,6 +1429,10 @@ public:
 
         aPoints.Point( DIM_START ).SetSnapConstraint( ALL_LAYERS );
         aPoints.Point( DIM_END ).SetSnapConstraint( ALL_LAYERS );
+
+        aPoints.Point( DIM_TEXT ).SetRole( POINT_ROLE::DERIVED );
+        aPoints.Point( DIM_CROSSBARSTART ).SetRole( POINT_ROLE::DERIVED );
+        aPoints.Point( DIM_CROSSBAREND ).SetRole( POINT_ROLE::DERIVED );
 
         if( m_dimension.Type() == PCB_DIM_ALIGNED_T )
         {
@@ -1458,6 +1480,29 @@ public:
 
         // No constraint
         return aEditedPoint.GetPosition();
+    }
+
+    void ApplyBlockDisplacement( const std::vector<EDIT_POINT*>& aMoved, EDIT_POINTS& aPoints, COMMIT& aCommit,
+                                 std::vector<EDA_ITEM*>& aUpdatedItems ) override
+    {
+        CHECK_POINT_COUNT( aPoints, DIM_ALIGNED_MAX );
+
+        // Both feature points have to be written between the updater reading the crossbar and
+        // putting the text back, or moving the pair drags the text along a ratio twice
+        DIM_ALIGNED_TEXT_UPDATER textPositionUpdater( m_dimension );
+
+        writeDimensionFeaturePoints( m_dimension, aMoved, aPoints );
+
+        m_dimension.Update();
+
+        aPoints.Point( DIM_CROSSBARSTART )
+                .SetRelation(
+                        EDIT_RELATION::PointOnLine( aPoints.Point( DIM_CROSSBARSTART ), aPoints.Point( DIM_START ) ) );
+        aPoints.Point( DIM_CROSSBAREND )
+                .SetRelation(
+                        EDIT_RELATION::PointOnLine( aPoints.Point( DIM_CROSSBAREND ), aPoints.Point( DIM_END ) ) );
+
+        textPositionUpdater.UpdateTextAfterChange();
     }
 
 private:
@@ -1677,9 +1722,11 @@ public:
                 .SetRelation( EDIT_RELATION::PointOnLine( aPoints.Point( DIM_START ),
                                                           aPoints.Point( DIM_END ) ) );
         aPoints.Point( DIM_KNEE ).SetSnapConstraint( IGNORE_SNAPS );
+        aPoints.Point( DIM_KNEE ).SetRole( POINT_ROLE::DERIVED );
 
         aPoints.Point( DIM_TEXT ).SetRelation( EDIT_RELATION::Angle45( aPoints.Point( DIM_KNEE ) ) );
         aPoints.Point( DIM_TEXT ).SetSnapConstraint( IGNORE_SNAPS );
+        aPoints.Point( DIM_TEXT ).SetRole( POINT_ROLE::DERIVED );
     }
 
     bool UpdatePoints( EDIT_POINTS& aPoints ) override
@@ -1749,6 +1796,25 @@ public:
         return std::nullopt;
     }
 
+    void ApplyBlockDisplacement( const std::vector<EDIT_POINT*>& aMoved, EDIT_POINTS& aPoints, COMMIT& aCommit,
+                                 std::vector<EDA_ITEM*>& aUpdatedItems ) override
+    {
+        CHECK_POINT_COUNT( aPoints, DIM_RADIAL_MAX );
+
+        // The text follows the knee, so measuring it once across both writes is what carries
+        // the text when the pair moves
+        VECTOR2I oldKnee = m_dimension.GetKnee();
+
+        writeDimensionFeaturePoints( m_dimension, aMoved, aPoints );
+
+        m_dimension.Update();
+        m_dimension.SetTextPos( m_dimension.GetTextPos() + ( m_dimension.GetKnee() - oldKnee ) );
+        m_dimension.Update();
+
+        aPoints.Point( DIM_KNEE )
+                .SetRelation( EDIT_RELATION::PointOnLine( aPoints.Point( DIM_START ), aPoints.Point( DIM_END ) ) );
+    }
+
 private:
     PCB_DIM_RADIAL& m_dimension;
 };
@@ -1772,6 +1838,7 @@ public:
 
         aPoints.Point( DIM_TEXT ).SetRelation( EDIT_RELATION::Angle45( aPoints.Point( DIM_END ) ) );
         aPoints.Point( DIM_TEXT ).SetSnapConstraint( IGNORE_SNAPS );
+        aPoints.Point( DIM_TEXT ).SetRole( POINT_ROLE::DERIVED );
     }
 
     bool UpdatePoints( EDIT_POINTS& aPoints ) override

@@ -136,17 +136,22 @@ BLOCK_DRAG_CAPABILITY BlockDragCapability( const BOARD_ITEM& aItem )
         // same reason, so say so instead
         return BLOCK_DRAG_CAPABILITY::UNSUPPORTED;
 
+    case PCB_DIM_ALIGNED_T:
+    case PCB_DIM_LEADER_T:
+    case PCB_DIM_CENTER_T:
+    case PCB_DIM_RADIAL_T:
+    case PCB_DIM_ORTHOGONAL_T:
+        if( !footprintHolder && aItem.GetParentFootprint() )
+            return BLOCK_DRAG_CAPABILITY::RIGID;
+
+        return BLOCK_DRAG_CAPABILITY::DEFORMABLE;
+
     case PCB_TEXT_T:
     case PCB_FIELD_T:
     case PCB_TEXTBOX_T:
     case PCB_TABLE_T:
     case PCB_REFERENCE_IMAGE_T:
     case PCB_BARCODE_T:
-    case PCB_DIM_ALIGNED_T:
-    case PCB_DIM_LEADER_T:
-    case PCB_DIM_CENTER_T:
-    case PCB_DIM_RADIAL_T:
-    case PCB_DIM_ORTHOGONAL_T:
     case PCB_TARGET_T:
     case PCB_POINT_T:
     case PCB_GRID_ITEM_T:

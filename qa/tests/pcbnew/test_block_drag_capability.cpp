@@ -237,28 +237,65 @@ BOOST_AUTO_TEST_CASE( RigidOnlyTypes )
 {
     BOARD board;
 
-    PCB_TEXT*        text = new PCB_TEXT( &board );
-    PCB_TEXTBOX*     textbox = new PCB_TEXTBOX( &board );
-    PCB_DIM_ALIGNED* dimension = new PCB_DIM_ALIGNED( &board );
-    PCB_TARGET*      target = new PCB_TARGET( &board );
-    PCB_TABLE*       table = new PCB_TABLE( &board, 0 );
-    PCB_TABLECELL*   cell = new PCB_TABLECELL( table );
+    PCB_TEXT*      text = new PCB_TEXT( &board );
+    PCB_TEXTBOX*   textbox = new PCB_TEXTBOX( &board );
+    PCB_TARGET*    target = new PCB_TARGET( &board );
+    PCB_TABLE*     table = new PCB_TABLE( &board, 0 );
+    PCB_TABLECELL* cell = new PCB_TABLECELL( table );
 
     board.Add( text );
     board.Add( textbox );
-    board.Add( dimension );
     board.Add( target );
     board.Add( table );
 
     BOOST_CHECK( BlockDragCapability( *text ) == BLOCK_DRAG_CAPABILITY::RIGID );
     BOOST_CHECK( BlockDragCapability( *textbox ) == BLOCK_DRAG_CAPABILITY::RIGID );
-    BOOST_CHECK( BlockDragCapability( *dimension ) == BLOCK_DRAG_CAPABILITY::RIGID );
     BOOST_CHECK( BlockDragCapability( *target ) == BLOCK_DRAG_CAPABILITY::RIGID );
 
     BOOST_CHECK( BlockDragCapability( *table ) == BLOCK_DRAG_CAPABILITY::RIGID );
 
     // A cell cannot travel on its own, the table owns its rectangle
     BOOST_CHECK( BlockDragCapability( *cell ) == BLOCK_DRAG_CAPABILITY::UNSUPPORTED );
+}
+
+
+// Every dimension kind reshapes, because its feature points are the measurement it states
+BOOST_AUTO_TEST_CASE( DimensionsReshape )
+{
+    BOARD board;
+
+    PCB_DIM_ALIGNED*    aligned = new PCB_DIM_ALIGNED( &board );
+    PCB_DIM_ORTHOGONAL* orthogonal = new PCB_DIM_ORTHOGONAL( &board );
+    PCB_DIM_CENTER*     center = new PCB_DIM_CENTER( &board );
+    PCB_DIM_RADIAL*     radial = new PCB_DIM_RADIAL( &board );
+    PCB_DIM_LEADER*     leader = new PCB_DIM_LEADER( &board );
+
+    board.Add( aligned );
+    board.Add( orthogonal );
+    board.Add( center );
+    board.Add( radial );
+    board.Add( leader );
+
+    BOOST_CHECK( BlockDragCapability( *aligned ) == BLOCK_DRAG_CAPABILITY::DEFORMABLE );
+    BOOST_CHECK( BlockDragCapability( *orthogonal ) == BLOCK_DRAG_CAPABILITY::DEFORMABLE );
+    BOOST_CHECK( BlockDragCapability( *center ) == BLOCK_DRAG_CAPABILITY::DEFORMABLE );
+    BOOST_CHECK( BlockDragCapability( *radial ) == BLOCK_DRAG_CAPABILITY::DEFORMABLE );
+    BOOST_CHECK( BlockDragCapability( *leader ) == BLOCK_DRAG_CAPABILITY::DEFORMABLE );
+}
+
+
+// A dimension inside a footprint belongs to that footprint, the same as a zone or a shape
+BOOST_AUTO_TEST_CASE( DimensionInFootprintIsRigid )
+{
+    BOARD board;
+
+    FOOTPRINT*       footprint = new FOOTPRINT( &board );
+    PCB_DIM_ALIGNED* childDimension = new PCB_DIM_ALIGNED( footprint );
+
+    footprint->Add( childDimension );
+    board.Add( footprint );
+
+    BOOST_CHECK( BlockDragCapability( *childDimension ) == BLOCK_DRAG_CAPABILITY::RIGID );
 }
 
 
