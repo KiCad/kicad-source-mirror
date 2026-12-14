@@ -1303,6 +1303,14 @@ int PCB_CONTROL::Paste( const TOOL_EVENT& aEvent )
             // PCB_SHAPE_T releases all of Drawings(), not just the shapes.
             clipBoard->RemoveAll( { PCB_SHAPE_T } );
 
+            for( ZONE* clipZone : clipBoard->Zones() )
+            {
+                clipZone->SetParent( editorFootprint );
+                pastedItems.push_back( clipZone );
+            }
+
+            clipBoard->RemoveAll( { PCB_ZONE_T } );
+
             for( PCB_POINT* point : clipBoard->Points() )
             {
                 point->SetParent( editorFootprint );
