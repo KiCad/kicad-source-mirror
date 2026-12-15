@@ -27,6 +27,8 @@
 #include <board_commit.h>
 #include <gal/graphics_abstraction_layer.h>
 #include <footprint.h>
+#include <pcb_track.h>
+#include <pcb_track_types.h>
 #include <pcb_draw_panel_gal.h>
 #include <pgm_base.h>
 #include <settings/settings_manager.h>
@@ -38,6 +40,7 @@
 #include <tools/tool_event_utils.h>
 #include <tools/zone_filler_tool.h>
 #include <view/view_controls.h>
+#include <widgets/appearance_controls.h>
 
 
 void PCB_TOOL_BASE::doInteractiveItemPlacement( const TOOL_EVENT&        aTool,
