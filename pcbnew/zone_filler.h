@@ -181,9 +181,11 @@ private:
     /**
      * Create strands of zero-width between elements of SHAPE_POLY_SET that are within
      * aDistance of each other.  When we inflate these strands, they will create minimum
-     * width bands
+     * width bands.  Where \a aHoles would pinch a band below the DRC limit, a disc sized by \a aMinWidth is
+     * added to them instead.
      */
-    void connect_nearby_polys( SHAPE_POLY_SET& aPolys, double aDistance );
+    void connect_nearby_polys( SHAPE_POLY_SET& aPolys, double aDistance, SHAPE_POLY_SET* aHoles = nullptr,
+                               int aMinWidth = 0 );
 
     /**
      * Build the filled solid areas polygons from zone outlines (stored in m_Poly)
