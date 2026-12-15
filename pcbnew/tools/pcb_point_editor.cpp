@@ -4861,6 +4861,44 @@ int PCB_POINT_EDITOR::OnSelectionChange( const TOOL_EVENT& aEvent )
                 } );
     };
 
+    // Returns false when the revert deleted a selected item, as it does for a table cell or footprint
+    // child whose parent was staged and restored from its undo copy
+    auto cancelDrag = [&]() -> bool
+    {
+        const KIID itemId = item->m_Uuid;
+        std::vector<std::pair<KIID, EDA_ITEM*>> selected;
+
+        for( EDA_ITEM* selItem : m_selectionTool->GetSelection() )
+            selected.emplace_back( selItem->m_Uuid, selItem );
+
+        if( item->Type() == PCB_GENERATOR_T )
+        {
+            m_toolMgr->RunSynchronousAction( PCB_ACTIONS::genCancelEdit, &commit,
+                                             static_cast<PCB_GENERATOR*>( item ) );
+        }
+
+        commit.Revert();
+
+        BOARD_ITEM* liveItem = board()->ResolveItem( itemId, true );
+
+        if( PCB_SHAPE* shape = dynamic_cast<PCB_SHAPE*>( liveItem ) )
+        {
+            shape->ClearFlags( IS_MOVING );
+            shape->UpdateHatching();
+        }
+
+        inDrag = false;
+        getViewControls()->SetAutoPan( false );
+        m_constraintDragSession.reset();
+        frame()->UndoRedoBlock( false );
+
+        return std::ranges::all_of( selected,
+                                    [&]( const std::pair<KIID, EDA_ITEM*>& aEntry )
+                                    {
+                                        return board()->ResolveItem( aEntry.first, true ) == aEntry.second;
+                                    } );
+    };
+
     BLOCK_DRAG_SESSION block( *this, editFrame, grid, commit );
 
 
@@ -5485,23 +5523,16 @@ int PCB_POINT_EDITOR::OnSelectionChange( const TOOL_EVENT& aEvent )
             }
             else if( inDrag ) // Restore the last change
             {
-                if( item->Type() == PCB_GENERATOR_T )
+                // The handles belong to the deleted item, so restart on the restored copies
+                if( !cancelDrag() )
                 {
-                    m_toolMgr->RunSynchronousAction( PCB_ACTIONS::genCancelEdit, &commit,
-                                                     static_cast<PCB_GENERATOR*>( item ) );
+                    // A restart would pull focus back from the tool being activated
+                    if( !evt->IsActivate() || evt->IsMoveTool() )
+                        m_toolMgr->PostEvent( EVENTS::SelectedEvent );
+
+                    break;
                 }
 
-                commit.Revert();
-
-                if( PCB_SHAPE* shape= dynamic_cast<PCB_SHAPE*>( item ) )
-                {
-                    shape->ClearFlags( IS_MOVING );
-                    shape->UpdateHatching();
-                }
-
-                inDrag = false;
-                m_constraintDragSession.reset();
-                frame()->UndoRedoBlock( false );
                 updateSnapLineDirections();
             }
             else if( evt->IsCancelInteractive() && !m_pickedHandles.empty() )
