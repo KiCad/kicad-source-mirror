@@ -716,6 +716,20 @@ HANDLER_RESULT<ItemRequestStatus> API_HANDLER_BOARD::handleCreateUpdateItemsInte
                 EDA_GROUP*  parentGroup = boardItem->GetParentGroup();
                 BOARD_ITEM* parent = boardItem->GetParent();
 
+                // Footprint children store geometry in the footprint frame, so unpack again under the real parent
+                if( parent && item->GetParent() != parent )
+                {
+                    item->SetParent( parent );
+
+                    if( !item->Deserialize( anyItem ) )
+                    {
+                        status.set_code( ItemStatusCode::ISC_INVALID_DATA );
+                        status.set_error_message( "could not unpack the item under its parent" );
+                        aItemHandler( status, anyItem );
+                        continue;
+                    }
+                }
+
                 commit->Modify( boardItem );
                 boardItem->CopyFrom( item.get() );
 

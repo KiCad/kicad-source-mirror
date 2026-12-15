@@ -28,6 +28,8 @@
 #include <pcbnew_utils/board_test_utils.h>
 
 #include <board.h>
+#include <footprint.h>
+#include <pcb_text.h>
 #include <connectivity/connectivity_data.h>
 #include <drc/drc_exclusion.h>
 #include <drc/drc_item.h>
@@ -814,6 +816,53 @@ BOOST_AUTO_TEST_CASE( DrcExclusionDropsMarkerReportFields )
     BOOST_CHECK( roundTrippedMsg.violating_rule().empty() );
     BOOST_CHECK( roundTrippedMsg.description().empty() );
     BOOST_CHECK( !roundTrippedMsg.excluded() );
+}
+
+
+BOOST_AUTO_TEST_CASE( UpdateFootprintTextKeepsPlacement )
+{
+    BOARD* board = loadBoard( wxS( "orientation_drc" ) );
+
+    PCB_TEXT* text = nullptr;
+
+    for( FOOTPRINT* fp : board->Footprints() )
+    {
+        if( fp->GetOrientation() != ANGLE_90 )
+            continue;
+
+        for( BOARD_ITEM* item : fp->GraphicalItems() )
+        {
+            if( item->Type() == PCB_TEXT_T )
+                text = static_cast<PCB_TEXT*>( item );
+        }
+    }
+
+    BOOST_REQUIRE( text );
+
+    const VECTOR2I  position = text->GetPosition();
+    const EDA_ANGLE angle = text->GetTextAngle();
+
+    kiapi::common::commands::UpdateItems command;
+    *command.mutable_header()->mutable_document() = makeBoardDocument( *board );
+    text->Serialize( *command.add_items() );
+
+    kiapi::common::ApiRequest request;
+    request.mutable_header()->set_client_name( "kicad.qa" );
+    BOOST_REQUIRE( request.mutable_message()->PackFrom( command ) );
+
+    API_HANDLER_PCB handler( m_context );
+    API_RESULT      result = handler.Handle( request );
+
+    BOOST_REQUIRE( result.has_value() );
+
+    kiapi::common::commands::UpdateItemsResponse response;
+    BOOST_REQUIRE( result->message().UnpackTo( &response ) );
+    BOOST_REQUIRE_EQUAL( response.updated_items_size(), 1 );
+    BOOST_REQUIRE_EQUAL( response.updated_items( 0 ).status().code(), kiapi::common::commands::ISC_OK );
+
+    // Sending a text back unchanged must not move it
+    BOOST_CHECK_EQUAL( text->GetPosition(), position );
+    BOOST_CHECK_EQUAL( text->GetTextAngle().AsDegrees(), angle.AsDegrees() );
 }
 
 
