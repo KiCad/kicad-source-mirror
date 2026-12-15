@@ -67,10 +67,8 @@ PROJECT_TEMPLATE::PROJECT_TEMPLATE( const wxString& aPath )
         m_title = GetPrjDirName();
 
     // Try to load an icon
-    if( !wxFileName::FileExists( m_metaIconFile.GetFullPath() ) )
-        m_metaIcon = &wxNullBitmap;
-    else
-        m_metaIcon = new wxBitmap( m_metaIconFile.GetFullPath(), wxBITMAP_TYPE_PNG );
+    if( wxFileName::FileExists( m_metaIconFile.GetFullPath() ) )
+        m_metaIcon.LoadFile( m_metaIconFile.GetFullPath(), wxBITMAP_TYPE_PNG );
 }
 
 
@@ -216,7 +214,7 @@ wxFileName PROJECT_TEMPLATE::GetHtmlFile()
 
 wxBitmap* PROJECT_TEMPLATE::GetIcon()
 {
-    return m_metaIcon;
+    return &m_metaIcon;
 }
 
 

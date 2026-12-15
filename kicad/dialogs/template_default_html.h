@@ -7,6 +7,7 @@
 #ifndef KICAD_TEMPLATE_DEFAULT_HTML_H
 #define KICAD_TEMPLATE_DEFAULT_HTML_H
 
+#include <string_utils.h>
 #include <wx/string.h>
 
 // Uses _() translation macro which is defined globally in KiCad builds.
@@ -276,6 +277,7 @@ inline wxString GetWelcomeHtml( bool aDarkMode )
 inline wxString GetTemplateInfoHtml( const wxString& aTemplateName, bool aDarkMode )
 {
     wxString bodyClass = aDarkMode ? wxS( "kicad-dark" ) : wxS( "" );
+    wxString name = EscapeHTML( aTemplateName );
 
     return wxString(
         "<!DOCTYPE html>"
@@ -283,7 +285,7 @@ inline wxString GetTemplateInfoHtml( const wxString& aTemplateName, bool aDarkMo
         "<head>"
         "<meta charset=\"UTF-8\">"
         "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">"
-        "<title>" ) + aTemplateName + wxString( " - KiCad Template</title>"
+        "<title>" ) + name + wxString( " - KiCad Template</title>"
         "<style>" )
         + GetCommonStyles() +
         wxString(
@@ -397,7 +399,7 @@ inline wxString GetTemplateInfoHtml( const wxString& aTemplateName, bool aDarkMo
         "<div class=\"card\">"
         "<div class=\"header\">"
         "<span class=\"badge\">" ) + _( "Template" ) + wxString( "</span>"
-        "<h1 class=\"template-name\">" ) + aTemplateName + wxString( "</h1>"
+        "<h1 class=\"template-name\">" ) + name + wxString( "</h1>"
         "</div>"
         "<p class=\"description\">" )
         + _( "This template does not include a description. You can still use it to create a new project." )

@@ -103,11 +103,11 @@
 
 #include <vector>
 
+#include <wx/bitmap.h>
 #include <wx/filename.h>
 #include <wx/intl.h>
 
 
-class wxBitmap;
 class wxFileName;
 
 /**
@@ -143,7 +143,7 @@ protected:
     wxFileName m_metaPath;
     wxFileName m_metaHtmlFile;
     wxFileName m_metaIconFile;
-    wxBitmap*  m_metaIcon;
+    wxBitmap   m_metaIcon;
     wxString   m_title;
     wxString   m_error;
 
