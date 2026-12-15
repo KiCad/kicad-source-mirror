@@ -1379,7 +1379,7 @@ void KICAD_MANAGER_FRAME::OnCompareProjectBranches( wxCommandEvent& event )
     if( refs.empty() )
         refs.push_back( wxS( "HEAD" ) );
 
-    DIALOG_GIT_MR_REVIEW dlg( this, gitCommon.get(), refs );
+    DIALOG_GIT_MR_REVIEW dlg( this, gitCommon, refs );
     dlg.ShowModal();
 }
 

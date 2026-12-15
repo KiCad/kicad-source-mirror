@@ -1,5 +1,5 @@
 ///////////////////////////////////////////////////////////////////////////
-// C++ code generated with wxFormBuilder (version 4.2.1-0-g80c4cb6a-dirty)
+// C++ code generated with wxFormBuilder (version 4.2.1-0-g80c4cb6)
 // http://www.wxformbuilder.org/
 //
 // PLEASE DO *NOT* EDIT THIS FILE!
@@ -19,12 +19,9 @@
 #include <wx/settings.h>
 #include <wx/combobox.h>
 #include <wx/sizer.h>
-#include <wx/button.h>
-#include <wx/bitmap.h>
-#include <wx/image.h>
-#include <wx/icon.h>
 #include <wx/statline.h>
 #include <wx/listctrl.h>
+#include <wx/button.h>
 #include <wx/dialog.h>
 
 ///////////////////////////////////////////////////////////////////////////
@@ -39,16 +36,16 @@ class DIALOG_GIT_MR_REVIEW_BASE : public DIALOG_SHIM
 	protected:
 		wxStaticText* m_labelBase;
 		wxComboBox* m_comboBase;
+		wxComboBox* m_comboBaseCommit;
 		wxStaticText* m_labelHead;
 		wxComboBox* m_comboHead;
-		wxButton* m_buttonCompare;
+		wxComboBox* m_comboHeadCommit;
 		wxStaticLine* m_separator;
 		wxStaticText* m_labelChanged;
 		wxListCtrl* m_listFiles;
 
 		// Virtual event handlers, override them in your derived class
 		virtual void OnClose( wxCloseEvent& event ) { event.Skip(); }
-		virtual void OnCompareClick( wxCommandEvent& event ) { event.Skip(); }
 		virtual void OnFileActivated( wxListEvent& event ) { event.Skip(); }
 
 

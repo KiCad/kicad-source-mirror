@@ -26,8 +26,11 @@
 
 #include "dialog_git_mr_review_base.h"
 
+#include <dialogs/git/git_transfer.h>
 #include <git/git_compare_handler.h>
+#include <widgets/wx_debounced_action.h>
 
+#include <memory>
 #include <vector>
 
 
@@ -38,8 +41,9 @@ class KIGIT_COMMON;
 /**
  * Git PR-style branch comparison dialog (Phase 10).
  *
- * The user picks two refs (branches / tags / commit OIDs) and the dialog runs
- * KIGIT::CompareRefs() to produce a changed-file list. Double-clicking a
+ * Each side picks a branch or tag, which fills the commit box beside it. The commit box holds
+ * the ref that side compares, and also takes one typed or pasted in by hand. The dialog runs
+ * KIGIT::CompareRefs() over the two refs to produce a changed-file list. Double-clicking a
  * file opens DIALOG_KICAD_DIFF preloaded with both blobs.
  *
  * The git session is borrowed from the caller (project manager) and must
@@ -49,22 +53,82 @@ class KIGIT_COMMON;
 class DIALOG_GIT_MR_REVIEW : public DIALOG_GIT_MR_REVIEW_BASE
 {
 public:
-    DIALOG_GIT_MR_REVIEW( wxWindow* aParent, KIGIT_COMMON* aCommon, const std::vector<wxString>& aRefList );
-    ~DIALOG_GIT_MR_REVIEW() override = default;
+    DIALOG_GIT_MR_REVIEW( wxWindow* aParent, std::shared_ptr<KIGIT_COMMON> aCommon,
+                          const std::vector<wxString>& aRefList );
+    ~DIALOG_GIT_MR_REVIEW() override;
 
 protected:
     void OnClose( wxCloseEvent& aEvent ) override;
-    void OnCompareClick( wxCommandEvent& aEvent ) override;
     void OnFileActivated( wxListEvent& aEvent ) override;
 
 private:
-    void populateFileList();
     void showChanges();
     void openFileDiff( long aListIndex );
 
-    KIGIT_COMMON*                    m_common;
+    /// One side of the comparison: the branch or tag picked, and the commit list it fills.
+    /// Each side owns its read, so one side never supersedes the other's.
+    struct REF_SIDE
+    {
+        wxComboBox* refCombo = nullptr;
+        wxComboBox* commitCombo = nullptr;
+
+        KIGIT_QUERY query;
+
+        /// Coalesces the reload while a ref is being typed into refCombo.
+        std::unique_ptr<WX_DEBOUNCED_ACTION> reload;
+
+        /// The ref the commit list was built from, and the hash this dialog put in the box
+        /// for it. Together they tell a chosen commit from a left over one.
+        wxString commitsFrom;
+        wxString filledHash;
+    };
+
+    /// Wire both sides' boxes to the reads and the comparison they drive.
+    void bindRefSides();
+
+    /// Start the reads that fill both commit lists from the refs their boxes hold.
+    void seedCommits();
+
+    /// Compare the two refs the boxes name and show what differs.
+    void startCompare();
+
+    /// Show one line in place of the file list.
+    void showMessageRow( const wxString& aMessage );
+
+    /// Empty the changed-file list and forget the refs it was built from.
+    void clearChanges();
+
+    /**
+     * Start the read that fills aSide's commit list from its ref, newest first.
+     *
+     * The repository is read on a worker, and the result lands in the box only while the ref
+     * it was read for is still the one shown. Each row shows the commit's refs and summary,
+     * and carries its short hash as client data.
+     */
+    void populateCommits( REF_SIDE& aSide );
+
+    /// Replace aSide's commit box text with the hash of the row just picked from its list.
+    void showPickedHash( REF_SIDE& aSide );
+
+    /**
+     * The ref aSide compares: whatever its commit box holds, or the branch or tag beside it
+     * when that box is empty.
+     */
+    wxString refFor( const REF_SIDE& aSide ) const;
+
+    std::shared_ptr<KIGIT_COMMON>    m_common;
     git_repository*                  m_repo;
     std::vector<KIGIT::CHANGED_FILE> m_changedFiles;
+
+    /// Coalesces the comparison, so holding a key down does not start one per character.
+    WX_DEBOUNCED_ACTION m_recompare;
+
+    REF_SIDE m_base;
+    REF_SIDE m_head;
+
+    /// The refs m_changedFiles was built from.
+    wxString m_baseRef;
+    wxString m_headRef;
 };
 
 #endif // DIALOG_GIT_MR_REVIEW_H

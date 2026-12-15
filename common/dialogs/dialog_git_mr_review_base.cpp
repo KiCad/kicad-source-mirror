@@ -1,5 +1,5 @@
 ///////////////////////////////////////////////////////////////////////////
-// C++ code generated with wxFormBuilder (version 4.2.1-0-g80c4cb6a-dirty)
+// C++ code generated with wxFormBuilder (version 4.2.1-0-g80c4cb6)
 // http://www.wxformbuilder.org/
 //
 // PLEASE DO *NOT* EDIT THIS FILE!
@@ -17,8 +17,9 @@ DIALOG_GIT_MR_REVIEW_BASE::DIALOG_GIT_MR_REVIEW_BASE( wxWindow* parent, wxWindow
 	bMainSizer = new wxBoxSizer( wxVERTICAL );
 
 	wxFlexGridSizer* fgRefSizer;
-	fgRefSizer = new wxFlexGridSizer( 2, 2, 3, 5 );
+	fgRefSizer = new wxFlexGridSizer( 2, 3, 3, 5 );
 	fgRefSizer->AddGrowableCol( 1 );
+	fgRefSizer->AddGrowableCol( 2 );
 	fgRefSizer->SetFlexibleDirection( wxBOTH );
 	fgRefSizer->SetNonFlexibleGrowMode( wxFLEX_GROWMODE_SPECIFIED );
 
@@ -29,6 +30,11 @@ DIALOG_GIT_MR_REVIEW_BASE::DIALOG_GIT_MR_REVIEW_BASE( wxWindow* parent, wxWindow
 	m_comboBase = new wxComboBox( this, wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize, 0, NULL, 0 );
 	fgRefSizer->Add( m_comboBase, 1, wxEXPAND|wxALL, 5 );
 
+	m_comboBaseCommit = new wxComboBox( this, wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize, 0, NULL, 0 );
+	m_comboBaseCommit->SetMinSize( wxSize( 280,-1 ) );
+
+	fgRefSizer->Add( m_comboBaseCommit, 1, wxALL|wxEXPAND, 5 );
+
 	m_labelHead = new wxStaticText( this, wxID_ANY, _("Head ref:"), wxDefaultPosition, wxDefaultSize, 0 );
 	m_labelHead->Wrap( -1 );
 	fgRefSizer->Add( m_labelHead, 0, wxALIGN_CENTER_VERTICAL|wxALL, 5 );
@@ -36,11 +42,13 @@ DIALOG_GIT_MR_REVIEW_BASE::DIALOG_GIT_MR_REVIEW_BASE( wxWindow* parent, wxWindow
 	m_comboHead = new wxComboBox( this, wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize, 0, NULL, 0 );
 	fgRefSizer->Add( m_comboHead, 1, wxEXPAND|wxALL, 5 );
 
+	m_comboHeadCommit = new wxComboBox( this, wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize, 0, NULL, 0 );
+	m_comboHeadCommit->SetMinSize( wxSize( 280,-1 ) );
+
+	fgRefSizer->Add( m_comboHeadCommit, 1, wxALL|wxEXPAND, 5 );
+
 
 	bMainSizer->Add( fgRefSizer, 0, wxEXPAND|wxALL, 5 );
-
-	m_buttonCompare = new wxButton( this, wxID_ANY, _("Compare"), wxDefaultPosition, wxDefaultSize, 0 );
-	bMainSizer->Add( m_buttonCompare, 0, wxALIGN_RIGHT|wxALL, 5 );
 
 	m_separator = new wxStaticLine( this, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxLI_HORIZONTAL );
 	bMainSizer->Add( m_separator, 0, wxEXPAND|wxLEFT|wxRIGHT, 5 );
@@ -69,7 +77,6 @@ DIALOG_GIT_MR_REVIEW_BASE::DIALOG_GIT_MR_REVIEW_BASE( wxWindow* parent, wxWindow
 
 	// Connect Events
 	this->Connect( wxEVT_CLOSE_WINDOW, wxCloseEventHandler( DIALOG_GIT_MR_REVIEW_BASE::OnClose ) );
-	m_buttonCompare->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( DIALOG_GIT_MR_REVIEW_BASE::OnCompareClick ), NULL, this );
 	m_listFiles->Connect( wxEVT_COMMAND_LIST_ITEM_ACTIVATED, wxListEventHandler( DIALOG_GIT_MR_REVIEW_BASE::OnFileActivated ), NULL, this );
 }
 
@@ -77,7 +84,6 @@ DIALOG_GIT_MR_REVIEW_BASE::~DIALOG_GIT_MR_REVIEW_BASE()
 {
 	// Disconnect Events
 	this->Disconnect( wxEVT_CLOSE_WINDOW, wxCloseEventHandler( DIALOG_GIT_MR_REVIEW_BASE::OnClose ) );
-	m_buttonCompare->Disconnect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( DIALOG_GIT_MR_REVIEW_BASE::OnCompareClick ), NULL, this );
 	m_listFiles->Disconnect( wxEVT_COMMAND_LIST_ITEM_ACTIVATED, wxListEventHandler( DIALOG_GIT_MR_REVIEW_BASE::OnFileActivated ), NULL, this );
 
 }
