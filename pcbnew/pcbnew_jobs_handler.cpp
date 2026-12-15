@@ -1535,16 +1535,11 @@ int PCBNEW_JOBS_HANDLER::JobExportRender( JOB* aJob )
 }
 
 
-bool PCBNEW_JOBS_HANDLER::preparePlotLayers( JOB_EXPORT_PCB_PLOT* aJob, BOARD* aBoard,
-                                             TOOL_MANAGER* aToolManager, LSEQ& aLayersToPlot )
+int PCBNEW_JOBS_HANDLER::preparePlotLayers( JOB_EXPORT_PCB_PLOT* aJob, BOARD* aBoard,
+                                            TOOL_MANAGER* aToolManager, LSEQ& aLayersToPlot )
 {
-    if( aJob->m_checkZonesBeforePlot )
-    {
-        if( !aToolManager->FindTool( ZONE_FILLER_TOOL_NAME ) )
-            aToolManager->RegisterTool( new ZONE_FILLER_TOOL );
-
-        aToolManager->GetTool<ZONE_FILLER_TOOL>()->FillAllZones( nullptr, m_progressReporter, true );
-    }
+    if( aJob->m_checkZonesBeforePlot && !fillAllZones( aToolManager ) )
+        return CLI::EXIT_CODES::ERR_UNKNOWN;
 
     if( aJob->m_argLayers )
         aJob->m_plotLayerSequence = convertLayerArg( aJob->m_argLayers.value(), aBoard );
@@ -1557,10 +1552,10 @@ bool PCBNEW_JOBS_HANDLER::preparePlotLayers( JOB_EXPORT_PCB_PLOT* aJob, BOARD* a
     if( aLayersToPlot.empty() )
     {
         m_reporter->Report( _( "At least one layer must be specified\n" ), RPT_SEVERITY_ERROR );
-        return false;
+        return CLI::EXIT_CODES::ERR_ARGS;
     }
 
-    return true;
+    return CLI::EXIT_CODES::OK;
 }
 
 
@@ -1644,8 +1639,8 @@ int PCBNEW_JOBS_HANDLER::JobExportSvg( JOB* aJob )
 
     LSEQ layersToPlot;
 
-    if( !preparePlotLayers( aSvgJob, brd, toolManager, layersToPlot ) )
-        return CLI::EXIT_CODES::ERR_ARGS;
+    if( int rc = preparePlotLayers( aSvgJob, brd, toolManager, layersToPlot ); rc != CLI::EXIT_CODES::OK )
+        return rc;
 
     PCB_PLOT_PARAMS plotOpts;
     PCB_PLOTTER::PlotJobToPlotOpts( plotOpts, aSvgJob, *m_reporter );
@@ -1675,8 +1670,8 @@ int PCBNEW_JOBS_HANDLER::JobExportDxf( JOB* aJob )
 
     LSEQ layersToPlot;
 
-    if( !preparePlotLayers( aDxfJob, brd, toolManager, layersToPlot ) )
-        return CLI::EXIT_CODES::ERR_ARGS;
+    if( int rc = preparePlotLayers( aDxfJob, brd, toolManager, layersToPlot ); rc != CLI::EXIT_CODES::OK )
+        return rc;
 
     const bool isSingle = aDxfJob->m_genMode == JOB_EXPORT_PCB_DXF::GEN_MODE::SINGLE;
     const bool useVarOverrides = isSingle;
@@ -1717,8 +1712,8 @@ int PCBNEW_JOBS_HANDLER::JobExportPdf( JOB* aJob )
 
     LSEQ layersToPlot;
 
-    if( !preparePlotLayers( pdfJob, brd, toolManager, layersToPlot ) )
-        return CLI::EXIT_CODES::ERR_ARGS;
+    if( int rc = preparePlotLayers( pdfJob, brd, toolManager, layersToPlot ); rc != CLI::EXIT_CODES::OK )
+        return rc;
 
     bool outputIsSingle = pdfJob->m_pdfSingle;
     bool useVarOverrides = outputIsSingle;
@@ -1770,8 +1765,8 @@ int PCBNEW_JOBS_HANDLER::JobExportPng( JOB* aJob )
 
     LSEQ layersToPlot;
 
-    if( !preparePlotLayers( pngJob, brd, toolManager, layersToPlot ) )
-        return CLI::EXIT_CODES::ERR_ARGS;
+    if( int rc = preparePlotLayers( pngJob, brd, toolManager, layersToPlot ); rc != CLI::EXIT_CODES::OK )
+        return rc;
 
     bool isSingle = pngJob->m_genMode == JOB_EXPORT_PCB_PNG::GEN_MODE::SINGLE;
     bool useVarOverrides = isSingle;
@@ -1812,8 +1807,8 @@ int PCBNEW_JOBS_HANDLER::JobExportPs( JOB* aJob )
 
     LSEQ layersToPlot;
 
-    if( !preparePlotLayers( psJob, brd, toolManager, layersToPlot ) )
-        return CLI::EXIT_CODES::ERR_ARGS;
+    if( int rc = preparePlotLayers( psJob, brd, toolManager, layersToPlot ); rc != CLI::EXIT_CODES::OK )
+        return rc;
 
     bool isSingle = psJob->m_genMode == JOB_EXPORT_PCB_PS::GEN_MODE::SINGLE;
     bool useVarOverrides = isSingle;
@@ -1861,13 +1856,8 @@ int PCBNEW_JOBS_HANDLER::JobExportGerbers( JOB* aJob )
 
     TOOL_MANAGER* toolManager = getToolManager( brd );
 
-    if( aGerberJob->m_checkZonesBeforePlot )
-    {
-        if( !toolManager->FindTool( ZONE_FILLER_TOOL_NAME ) )
-            toolManager->RegisterTool( new ZONE_FILLER_TOOL );
-
-        toolManager->GetTool<ZONE_FILLER_TOOL>()->FillAllZones( nullptr, m_progressReporter, true );
-    }
+    if( aGerberJob->m_checkZonesBeforePlot && !fillAllZones( toolManager ) )
+        return CLI::EXIT_CODES::ERR_UNKNOWN;
 
     bool hasLayerListSpecified = false; // will be true if the user layer list is not empty
 
@@ -2355,13 +2345,8 @@ int PCBNEW_JOBS_HANDLER::JobExportGerber( JOB* aJob )
 
     wxString outPath = resolveJobOutputPath( aJob, brd, &aGerberJob->m_drawingSheet );
 
-    if( aGerberJob->m_checkZonesBeforePlot )
-    {
-        if( !toolManager->FindTool( ZONE_FILLER_TOOL_NAME ) )
-            toolManager->RegisterTool( new ZONE_FILLER_TOOL );
-
-        toolManager->GetTool<ZONE_FILLER_TOOL>()->FillAllZones( nullptr, m_progressReporter, true );
-    }
+    if( aGerberJob->m_checkZonesBeforePlot && !fillAllZones( toolManager ) )
+        return CLI::EXIT_CODES::ERR_UNKNOWN;
 
     PCB_PLOT_PARAMS plotOpts;
     PCB_PLOTTER::PlotJobToPlotOpts( plotOpts, aGerberJob, *m_reporter );
@@ -3141,13 +3126,8 @@ int PCBNEW_JOBS_HANDLER::JobExportDrc( JOB* aJob )
 
     wxON_BLOCK_EXIT_OBJ1( *drcEngine, DRC_ENGINE::SetSchematicNetlist, nullptr );
 
-    if( drcJob->m_refillZones )
-    {
-        if( !toolManager->FindTool( ZONE_FILLER_TOOL_NAME ) )
-            toolManager->RegisterTool( new ZONE_FILLER_TOOL );
-
-        toolManager->GetTool<ZONE_FILLER_TOOL>()->FillAllZones( nullptr, m_progressReporter, true );
-    }
+    if( drcJob->m_refillZones && !fillAllZones( toolManager ) )
+        return CLI::EXIT_CODES::ERR_UNKNOWN;
 
     drcEngine->SetProgressReporter( m_progressReporter );
     wxON_BLOCK_EXIT_OBJ1( *drcEngine, DRC_ENGINE::SetProgressReporter, nullptr );
@@ -3241,21 +3221,18 @@ int PCBNEW_JOBS_HANDLER::JobExportDrc( JOB* aJob )
 }
 
 
-void PCBNEW_JOBS_HANDLER::refillFabZones( const JOB_EXPORT_PCB_FAB& aJob, BOARD* aBoard )
+bool PCBNEW_JOBS_HANDLER::fillAllZones( TOOL_MANAGER* aToolManager )
 {
-    if( !aJob.m_checkZonesBeforeExport )
-    {
-        return;
-    }
+    if( !aToolManager->FindTool( ZONE_FILLER_TOOL_NAME ) )
+        aToolManager->RegisterTool( new ZONE_FILLER_TOOL );
 
-    TOOL_MANAGER* toolManager = getToolManager( aBoard );
+    return aToolManager->GetTool<ZONE_FILLER_TOOL>()->FillAllZones( nullptr, m_progressReporter, true );
+}
 
-    if( !toolManager->FindTool( ZONE_FILLER_TOOL_NAME ) )
-    {
-        toolManager->RegisterTool( new ZONE_FILLER_TOOL );
-    }
 
-    toolManager->GetTool<ZONE_FILLER_TOOL>()->FillAllZones( nullptr, m_progressReporter, true );
+bool PCBNEW_JOBS_HANDLER::refillFabZones( const JOB_EXPORT_PCB_FAB& aJob, BOARD* aBoard )
+{
+    return !aJob.m_checkZonesBeforeExport || fillAllZones( getToolManager( aBoard ) );
 }
 
 
@@ -3292,7 +3269,8 @@ int PCBNEW_JOBS_HANDLER::JobExportIpc2581( JOB* aJob )
         return CLI::EXIT_CODES::ERR_INVALID_OUTPUT_CONFLICT;
     }
 
-    refillFabZones( *job, brd );
+    if( !refillFabZones( *job, brd ) )
+        return CLI::EXIT_CODES::ERR_UNKNOWN;
 
     if( !GenerateIpc2581File( *job, brd, m_progressReporter, m_reporter ) )
         return CLI::EXIT_CODES::ERR_UNKNOWN;
@@ -3478,7 +3456,8 @@ int PCBNEW_JOBS_HANDLER::JobExportOdb( JOB* aJob )
 
     // The helper handles output path creation, so hand it a job that already has fully-resolved
     // token context (title block and project overrides applied above).
-    refillFabZones( *job, brd );
+    if( !refillFabZones( *job, brd ) )
+        return CLI::EXIT_CODES::ERR_UNKNOWN;
 
     ODB_EXPORT_RESULT result = ::GenerateODBPPFiles( *job, brd, nullptr, m_progressReporter, m_reporter );
 

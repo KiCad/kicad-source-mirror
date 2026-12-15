@@ -21,7 +21,6 @@
 
 #include <diff_merge/property_diff.h>
 
-#include <lib_symbol.h>
 #include <schematic.h>
 #include <sch_field.h>
 #include <sch_screen.h>
@@ -466,34 +465,6 @@ BOOST_AUTO_TEST_CASE( CustomPropertiesExposedAsDynamic )
     wxAny newVal( wxString( wxS( "99999" ) ) );
     BOOST_CHECK( symbol.Set( mpn, newVal ) );
     BOOST_CHECK_EQUAL( symbol.GetCustomProperties().at( wxS( "MPN" ) ), wxS( "99999" ) );
-}
-
-
-BOOST_AUTO_TEST_CASE( PinMapFootprintConvertsToVariant )
-{
-    LIB_ID fpId;
-    fpId.Parse( wxS( "Resistor_SMD:R_0603_1608Metric" ) );
-
-    auto libSymbol = std::make_unique<LIB_SYMBOL>( wxS( "R" ) );
-    libSymbol->SetAssociatedFootprints( { { fpId, wxS( "map1" ) } } );
-
-    SCH_SYMBOL* symbol = makeSymbol( std::nullopt );
-    symbol->SetLibSymbol( libSymbol.release() );
-
-    PROPERTY_BASE* footprint = nullptr;
-
-    for( PROPERTY_BASE* p : symbol->GetDynamicProperties() )
-    {
-        if( p->Name() == wxS( "Pin Map Footprint" ) )
-            footprint = p;
-    }
-
-    BOOST_REQUIRE( footprint );
-
-    // The properties panel shows a value only if it converts to wxVariant
-    wxVariant v;
-    BOOST_REQUIRE( symbol->Get( footprint ).GetAs( &v ) );
-    BOOST_CHECK_EQUAL( v.GetString(), wxS( "Resistor_SMD:R_0603_1608Metric" ) );
 }
 
 

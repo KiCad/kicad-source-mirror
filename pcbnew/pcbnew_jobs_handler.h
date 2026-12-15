@@ -115,11 +115,13 @@ public:
 
 private:
     BOARD* getBoard( const wxString& aPath = wxEmptyString );
-    void refillFabZones( const JOB_EXPORT_PCB_FAB& aJob, BOARD* aBoard );
+    bool fillAllZones( TOOL_MANAGER* aToolManager );
+    bool refillFabZones( const JOB_EXPORT_PCB_FAB& aJob, BOARD* aBoard );
     LSEQ convertLayerArg( wxString& aLayerString, BOARD* aBoard ) const;
 
-    bool preparePlotLayers( JOB_EXPORT_PCB_PLOT* aJob, BOARD* aBoard, TOOL_MANAGER* aToolManager,
-                            LSEQ& aLayersToPlot );
+    /// @return a CLI exit code
+    int preparePlotLayers( JOB_EXPORT_PCB_PLOT* aJob, BOARD* aBoard, TOOL_MANAGER* aToolManager,
+                           LSEQ& aLayersToPlot );
     wxString resolvePlotOutputPath( JOB_EXPORT_PCB_PLOT* aJob, BOARD* aBoard,
                                    PLOT_FORMAT aFormat, bool aSingleOutput );
 

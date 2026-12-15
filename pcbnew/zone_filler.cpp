@@ -22,9 +22,11 @@
 #include <algorithm>
 #include <atomic>
 #include <cmath>
+#include <exception>
 #include <functional>
 #include <future>
 #include <limits>
+#include <mutex>
 #include <thread>
 #include <wx/filename.h>
 #include <hash.h>
@@ -1401,12 +1403,12 @@ bool ZONE_FILLER::Fill( const std::vector<ZONE*>& aZones, bool aCheck, wxWindow*
     // published fills of its dependencies, so releasing on completion is safe.
     auto run_fill_waves =
             [&]( const std::vector<std::pair<ZONE*, PCB_LAYER_ID>>& aFillItems, auto&& aFillFn,
-                 auto&& aTessFn, auto&& aHasDependency, bool aAnyDependencies )
+                 auto&& aTessFn, auto&& aHasDependency, bool aAnyDependencies ) -> bool
             {
                 const size_t count = aFillItems.size();
 
                 if( count == 0 )
-                    return;
+                    return true;
 
                 std::vector<std::vector<size_t>> successors( count );
                 std::vector<std::atomic<int>>    inDegree( count );
@@ -1503,6 +1505,29 @@ bool ZONE_FILLER::Fill( const std::vector<ZONE*>& aZones, bool aCheck, wxWindow*
 
                 std::function<void( size_t )> process;
 
+                // The pool swallows task exceptions, so capture the first and fail the fill after the drain
+                std::exception_ptr error;
+                std::mutex         errorMutex;
+
+                auto guarded =
+                        [&]( auto&& aFn, size_t idx ) -> int
+                        {
+                            try
+                            {
+                                return aFn( aFillItems[idx] );
+                            }
+                            catch( ... )
+                            {
+                                std::lock_guard<std::mutex> errorLock( errorMutex );
+
+                                if( !error )
+                                    error = std::current_exception();
+
+                                cancelled = true;
+                                return 0;
+                            }
+                        };
+
                 auto dispatch =
                         [&]( size_t idx )
                         {
@@ -1519,7 +1544,7 @@ bool ZONE_FILLER::Fill( const std::vector<ZONE*>& aZones, bool aCheck, wxWindow*
                 process =
                         [&]( size_t idx )
                         {
-                            int filled = aFillFn( aFillItems[idx] );
+                            int filled = cancelled.load() ? 0 : guarded( aFillFn, idx );
 
                             // Release dependents; their fills read this one's now-published result.
                             for( size_t succ : successors[idx] )
@@ -1529,7 +1554,7 @@ bool ZONE_FILLER::Fill( const std::vector<ZONE*>& aZones, bool aCheck, wxWindow*
                             }
 
                             if( filled != 0 && !cancelled.load() )
-                                aTessFn( aFillItems[idx] );
+                                guarded( aTessFn, idx );
 
                             remaining.fetch_sub( 1, std::memory_order_acq_rel );
                         };
@@ -1566,9 +1591,28 @@ bool ZONE_FILLER::Fill( const std::vector<ZONE*>& aZones, bool aCheck, wxWindow*
                 // freed state (issue 24758).  Not tp.wait(), which waits on the whole pool.
                 while( inFlight.load( std::memory_order_acquire ) > 0 )
                     std::this_thread::sleep_for( std::chrono::milliseconds( 1 ) );
+
+                if( !error )
+                    return true;
+
+                try
+                {
+                    std::rethrow_exception( error );
+                }
+                catch( const std::exception& e )
+                {
+                    wxLogError( _( "Zone fill failed: %s" ), e.what() );
+                }
+                catch( ... )
+                {
+                    wxLogError( _( "Zone fill failed." ) );
+                }
+
+                return false;
             };
 
-    run_fill_waves( toFill, fill_lambda, tesselate_lambda, fill_item_dependency, true );
+    if( !run_fill_waves( toFill, fill_lambda, tesselate_lambda, fill_item_dependency, true ) )
+        return false;
 
     // Now update the connectivity to check for isolated copper islands
     // (NB: FindIsolatedCopperIslands() is multi-threaded)
@@ -1860,8 +1904,11 @@ bool ZONE_FILLER::Fill( const std::vector<ZONE*>& aZones, bool aCheck, wxWindow*
                         return 1;
                     };
 
-            run_fill_waves( zonesToRefill, cached_refill_fill_lambda, cached_refill_tessellate_lambda, no_dependency,
-                            /* aAnyDependencies */ false );
+            if( !run_fill_waves( zonesToRefill, cached_refill_fill_lambda, cached_refill_tessellate_lambda,
+                                 no_dependency, /* aAnyDependencies */ false ) )
+            {
+                return false;
+            }
 
             // Island detection on the refilled zones only.  Zones that grew into freed space
             // can still develop islands if they are simultaneously blocked on one side by a
