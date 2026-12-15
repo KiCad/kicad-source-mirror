@@ -27,6 +27,7 @@
 #include <pcb_track.h>
 #include <pcb_marker.h>
 #include <footprint.h>
+#include <zone.h>
 #include <drc/drc_engine.h>
 #include <drc/drc_item.h>
 #include <drc/drc_rule_parser.h>
@@ -505,4 +506,42 @@ BOOST_AUTO_TEST_CASE( PadViaClearanceDeDuplication )
         BOOST_CHECK_EQUAL( clearanceViolations, noNets ? 0 : 1 );
         BOOST_CHECK_EQUAL( holeClearanceViolations, 2 );
     }
+}
+
+
+BOOST_FIXTURE_TEST_CASE( DRCZoneFillNestedInOtherNetFill, DRC_REGRESSION_TEST_FIXTURE )
+{
+    // +3V3 pour dragged into solid GND copper after the last fill, every boundary beyond clearance
+    KI_TEST::LoadBoard( m_settingsManager, "issue16182", m_board );
+
+    ZONE* power = nullptr;
+    ZONE* ground = nullptr;
+
+    for( ZONE* zone : m_board->Zones() )
+    {
+        if( zone->GetNetname() == wxT( "+3V3" ) )
+            power = zone;
+        else if( zone->GetZoneName() == wxT( "outer_pour" ) )
+            ground = zone;
+    }
+
+    BOOST_REQUIRE( power && ground );
+    power->Move( VECTOR2I( pcbIUScale.mmToIU( 6.94 ), pcbIUScale.mmToIU( 24.45 ) ) );
+
+    BOARD_DESIGN_SETTINGS& bds = m_board->GetDesignSettings();
+    bool                   shorted = false;
+
+    bds.m_DRCEngine->SetViolationHandler(
+            [&]( const std::shared_ptr<DRC_ITEM>& aItem, const VECTOR2I&, int,
+                 const std::function<void( PCB_MARKER* )>& )
+            {
+                std::set<KIID> ids = { aItem->GetMainItemID(), aItem->GetAuxItemID() };
+
+                if( aItem->GetErrorCode() == DRCE_CLEARANCE && ids == std::set<KIID>{ power->m_Uuid, ground->m_Uuid } )
+                    shorted = true;
+            } );
+
+    bds.m_DRCEngine->RunTests( EDA_UNITS::MM, true, false );
+
+    BOOST_CHECK( shorted );
 }

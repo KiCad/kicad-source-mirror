@@ -1378,6 +1378,36 @@ void DRC_PROVIDER_COPPER_CLEARANCE::testTeardropClearances()
 }
 
 
+/// Finds an aInner outline lying in aOuter's copper.  With no boundaries within clearance, one vertex
+/// inside means the whole outline is inside
+static std::optional<VECTOR2I> findNestedOutlineVertex( const SHAPE_POLY_SET& aInner, const SHAPE_POLY_SET& aOuter,
+                                                         const DRC_ENGINE& aEngine )
+{
+    for( int ii = 0; ii < aInner.OutlineCount(); ++ii )
+    {
+        if( aEngine.IsCancelled() )
+            return std::nullopt;
+
+        const SHAPE_LINE_CHAIN& inner = aInner.COutline( ii );
+
+        // Stored fills can hold degenerate outlines with no copper
+        if( inner.PointCount() < 3 )
+            continue;
+
+        for( int jj = 0; jj < aOuter.OutlineCount(); ++jj )
+        {
+            if( aOuter.COutline( jj ).GetCachedBBox()->Contains( *inner.GetCachedBBox() )
+                    && aOuter.Contains( inner.CPoint( 0 ), jj ) )
+            {
+                return inner.CPoint( 0 );
+            }
+        }
+    }
+
+    return std::nullopt;
+}
+
+
 void DRC_PROVIDER_COPPER_CLEARANCE::testZonesToZones()
 {
     using SEG_RTREE = KIRTREE::PACKED_RTREE<size_t, int, 2>;
@@ -1488,6 +1518,21 @@ void DRC_PROVIDER_COPPER_CLEARANCE::testZonesToZones()
                             }
                         }
                     }
+
+                    // Boundaries clear of each other can still nest one fill inside the other
+                    const SHAPE_POLY_SET&   fillA = *zoneA->GetFill( layer );
+                    const SHAPE_POLY_SET&   fillB = *zoneB->GetFill( layer );
+                    std::optional<VECTOR2I> nested = findNestedOutlineVertex( fillA, fillB, *m_drcEngine );
+
+                    if( !nested )
+                        nested = findNestedOutlineVertex( fillB, fillA, *m_drcEngine );
+
+                    if( nested )
+                    {
+                        done.fetch_add( 1 );
+                        reportZoneZoneViolation( zoneA, zoneB, *nested, *nested, 0, constraint, layer );
+                        return;
+                    }
                 }
 
                 done.fetch_add( 1 );
@@ -1575,14 +1620,24 @@ void DRC_PROVIDER_COPPER_CLEARANCE::testZonesToZones()
         std::vector<SEG>& segments = poly_segments[zoneIndex][layer];
         segments.reserve( poly->FullPointCount() );
 
-        for( auto it = poly->IterateSegmentsWithHoles(); it; it++ )
+        for( const SHAPE_POLY_SET::POLYGON& polygon : poly->CPolygons() )
         {
-            SEG seg = *it;
+            for( const SHAPE_LINE_CHAIN& contour : polygon )
+            {
+                // An empty stored contour would otherwise yield a bogus segment at the origin
+                if( contour.PointCount() < 2 )
+                    continue;
 
-            if( seg.A.x > seg.B.x )
-                seg.Reverse();
+                for( int si = 0; si < contour.SegmentCount(); ++si )
+                {
+                    SEG seg = contour.CSegment( si );
 
-            segments.push_back( seg );
+                    if( seg.A.x > seg.B.x )
+                        seg.Reverse();
+
+                    segments.push_back( seg );
+                }
+            }
         }
 
         SEG_RTREE::Builder builder;
