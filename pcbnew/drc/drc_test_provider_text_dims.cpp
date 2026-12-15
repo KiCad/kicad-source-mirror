@@ -22,15 +22,19 @@
  */
 
 #include <macros.h>
+#include <geometry/shape_rect.h>
+#include <pcb_board_outline.h>
 #include <pcb_field.h>
 #include <pcb_text.h>
 #include <pcb_textbox.h>
+#include <pcb_dimension.h>
 #include <drc/drc_engine.h>
 #include <drc/drc_item.h>
 #include <drc/drc_rule.h>
 #include <drc/drc_test_provider.h>
 #include <font/font.h>
 #include <pcb_dimension.h>
+#include <font/glyph_types.h>
 
 
 /*
@@ -38,6 +42,8 @@
     Errors generated:
     - DRCE_TEXT_HEIGHT
     - DRCE_TEXT_THICKNESS
+    - DRCE_MIRRORED_TEXT_ON_FRONT_LAYER
+    - DRCE_NONMIRRORED_TEXT_ON_BACK_LAYER
 */
 
 class DRC_TEST_PROVIDER_TEXT_DIMS : public DRC_TEST_PROVIDER
@@ -46,16 +52,18 @@ public:
     DRC_TEST_PROVIDER_TEXT_DIMS()
     {}
 
-    virtual ~DRC_TEST_PROVIDER_TEXT_DIMS() = default;
+    ~DRC_TEST_PROVIDER_TEXT_DIMS() override = default;
 
-    virtual bool Run() override;
+    bool Run() override;
 
-    virtual const wxString GetName() const override { return wxT( "text_dimensions" ); };
+    const wxString GetName() const override { return wxT( "text_dimensions" ); };
 };
 
 
 bool DRC_TEST_PROVIDER_TEXT_DIMS::Run()
 {
+    m_board = m_drcEngine->GetBoard();
+
     const int progressDelta = 250;
     int       count = 0;
     int       ii = 0;
@@ -76,6 +84,13 @@ bool DRC_TEST_PROVIDER_TEXT_DIMS::Run()
 
     if( !reportPhase( _( "Checking text dimensions..." ) ) )
         return false;       // DRC cancelled
+
+    SHAPE_POLY_SET* boardShape = nullptr;
+
+    if( m_board->BoardOutline() && m_board->BoardOutline()->HasOutline() )
+        boardShape = &m_board->BoardOutline()->GetOutline();
+
+    std::unordered_map<BOARD_ITEM*, bool> textItemIsOnBoard;
 
     auto checkTextHeight =
             [&]( BOARD_ITEM* item, EDA_TEXT* text ) -> bool
@@ -259,8 +274,35 @@ bool DRC_TEST_PROVIDER_TEXT_DIMS::Run()
                 {
                     int strikes = 0;
 
-                    if( !text->IsVisible() )
+                    if( !text->IsVisible() || !m_drcEngine->GetBoard()->IsLayerEnabled( item->GetLayer() ) )
                         return true;
+
+                    if( boardShape )
+                    {
+                        // This intersection test should be faster then looking up the item in the
+                        // textItemIsOnBoard cache, so we do it first
+                        if( !item->GetBoundingBox().Intersects( boardShape->BBoxFromCaches() ) )
+                            return true;
+
+                        auto [it, inserted] = textItemIsOnBoard.try_emplace( item, false );
+                        bool isOnBoard;
+
+                        if( inserted )
+                        {
+                            SHAPE_RECT itemBBoxAsRECT( item->GetBoundingBox() );
+                            isOnBoard = boardShape->Collide( &itemBBoxAsRECT )
+                                        && boardShape->Collide( item->GetEffectiveShape( UNDEFINED_LAYER ).get() );
+
+                            it->second = isOnBoard;
+                        }
+                        else
+                        {
+                            isOnBoard = it->second;
+                        }
+
+                        if( !isOnBoard )
+                            return true;
+                    }
 
                     if( m_drcEngine->IsErrorLimitExceeded( DRCE_TEXT_THICKNESS ) )
                         strikes++;
