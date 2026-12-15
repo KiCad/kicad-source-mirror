@@ -1834,22 +1834,28 @@ void ODB_STEP_ENTITY::InitEdaData()
                 comp = &iter->second->InitComponentData( fp, eda_pkg );
         }
 
-        for( int i = 0; i < (int) fp->Pads().size(); ++i )
+        // AddPackage() skips apertures, so this counts pins to stay aligned with the PIN records
+        size_t pinIndex = 0;
+
+        for( PAD* pad : fp->Pads() )
         {
-            PAD*           pad = fp->Pads()[i];
+            if( IsAperture( *pad ) )
+                continue;
+
+            const size_t   pinNum = pinIndex++;
             EDA_DATA::NET& eda_net = m_edaData.GetNet( pad->GetNetCode() );
 
             EDA_DATA::SUB_NET_TOEPRINT& subnet = eda_net.AddSubnet<EDA_DATA::SUB_NET_TOEPRINT>(
                     &m_edaData,
                     fp->IsFlipped() ? EDA_DATA::SUB_NET_TOEPRINT::SIDE::BOTTOM : EDA_DATA::SUB_NET_TOEPRINT::SIDE::TOP,
-                    comp ? comp->m_index : 0, comp ? comp->m_toeprints.size() : i );
+                    comp ? comp->m_index : 0, pinNum );
 
             m_plugin->GetPadSubnetMap().emplace( pad, &subnet );
 
             if( !comp )
                 continue;
 
-            const std::shared_ptr<EDA_DATA::PIN> pin = eda_pkg.GetEdaPkgPin( i );
+            const std::shared_ptr<EDA_DATA::PIN> pin = eda_pkg.GetEdaPkgPin( pinNum );
             const EDA_DATA::PIN&                 pin_ref = *pin;
             auto&                                toep = comp->m_toeprints.emplace_back( pin_ref );
 

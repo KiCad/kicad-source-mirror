@@ -47,6 +47,12 @@ FAB_PAD_ROLE GetFabPadRole( const PAD& aPad )
 }
 
 
+bool IsAperture( const PAD& aPad )
+{
+    return aPad.GetAttribute() == PAD_ATTRIB::SMD && aPad.IsAperturePad();
+}
+
+
 FAB_PIN MakeFabPin( const PAD& aPad, size_t aIndexInFootprint )
 {
     FAB_PIN pin;

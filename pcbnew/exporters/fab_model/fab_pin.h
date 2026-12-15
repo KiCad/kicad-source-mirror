@@ -66,3 +66,7 @@ FAB_PIN MakeFabPin( const PAD& aPad, size_t aIndexInFootprint );
 
 /// Explicit fabrication properties take precedence over the unnumbered NPTH fallback
 FAB_PAD_ROLE GetFabPadRole( const PAD& aPad );
+
+/// A copper-less SMD pad is a paste or mask aperture and carries no pin. A copper-less NPTH pad
+/// is a mechanical hole, which does.
+bool IsAperture( const PAD& aPad );
