@@ -39,6 +39,23 @@
 	(condition  "A.inDiffPair('*')")
 )
 
+(rule "uvia_diameter"
+	(constraint via_diameter (opt 0.8mm) )
+	(condition "A.Via_Type == 'Micro'" )
+)
+
+(rule "dp_via_clearance_outer"
+	(layer outer)
+	(constraint clearance (min 0.8mm) )
+	(condition "A.Type == 'Via' && B.Type == 'Via'" )
+)
+
+(rule "dp_via_clearance_inner"
+	(layer inner)
+	(constraint clearance (min 0.4mm) )
+	(condition "A.Type == 'Via' && B.Type == 'Via'" )
+)
+
 (rule "skew_diff_pair"
 	(constraint skew (max 0.15mm) (within_diff_pairs))
 )

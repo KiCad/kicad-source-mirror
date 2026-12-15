@@ -150,8 +150,7 @@ void PNS_LOG_PLAYER::ReplayLog( PNS_LOG_FILE* aLog, int aStartEventIndex, int aF
             if( evt.useConnectedTrackWidth )
                 m_board->GetDesignSettings().m_UseConnectedTrackWidth = *evt.useConnectedTrackWidth;
 
-            m_iface->SetStartLayerFromPNS( routingLayer );
-            m_iface->ImportSizes( sizes, ritem, nullptr, evt.p );
+            m_iface->ImportSizes( sizes, ritem, routingLayer, nullptr, evt.p );
             m_router->UpdateSizes( sizes );
 
             m_debugDecorator->NewStage( "route-start", 0, PNSLOGINFO );
@@ -184,8 +183,7 @@ void PNS_LOG_PLAYER::ReplayLog( PNS_LOG_FILE* aLog, int aStartEventIndex, int aF
         case LOGGER::EVT_START_DRAG:
         {
             PNS::SIZES_SETTINGS sizes( evt.sizes );
-            m_iface->SetStartLayerFromPNS( routingLayer );
-            m_iface->ImportSizes( sizes, ritem, nullptr, evt.p );
+            m_iface->ImportSizes( sizes, ritem, routingLayer, nullptr, evt.p );
             m_router->UpdateSizes( sizes );
 
             m_debugDecorator->NewStage( "drag-start", 0, PNSLOGINFO );

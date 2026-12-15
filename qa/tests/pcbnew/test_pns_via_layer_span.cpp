@@ -91,8 +91,7 @@ BOOST_FIXTURE_TEST_CASE( DiffPairThroughViaSpansWholeBoard, VIA_LAYER_SPAN_FIXTU
     BOOST_REQUIRE( startItem );
 
     PNS::SIZES_SETTINGS sizes( router.Sizes() );
-    iface.SetStartLayerFromPCBNew( F_Cu );
-    BOOST_REQUIRE( iface.ImportSizes( sizes, startItem, nullptr, startPoint ) );
+    BOOST_REQUIRE( iface.ImportSizes( sizes, startItem, pnsFront, nullptr, startPoint ) );
 
     sizes.ClearLayerPairs();
     sizes.AddLayerPair( pnsTop, pnsBottom );

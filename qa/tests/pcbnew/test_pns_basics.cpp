@@ -345,9 +345,8 @@ public:
     bool TestInheritTrackWidth( PNS::ITEM* aItem, int* aInheritedWidth,
                                 const VECTOR2I& aStartPosition = VECTOR2I() )
     {
-        m_startLayer = aItem->Layer();
-
-        return inheritTrackWidthAndDpGap( aItem, aStartPosition, aInheritedWidth, nullptr );
+        return inheritTrackWidthAndDpGap( aItem, aStartPosition, aItem->Layer(), aInheritedWidth,
+                                          nullptr );
     }
 
     std::unique_ptr<PNS::VIA> TestSyncVia( PCB_VIA* aVia ) { return syncVia( aVia ); }
