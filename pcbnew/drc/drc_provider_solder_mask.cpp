@@ -68,13 +68,14 @@ class DRC_PROVIDER_SOLDER_MASK : public ::DRC_PROVIDER
 {
 public:
     DRC_PROVIDER_SOLDER_MASK ():
+            m_bridgeRule( std::make_shared<DRC_RULE>() ),
             m_board( nullptr ),
             m_webWidth( 0 ),
             m_maxError( 0 ),
             m_largestClearance( 0 ),
             m_bridgeLimit( 0 )
     {
-        m_bridgeRule.m_Name = _( "board setup solder mask min width" );
+        m_bridgeRule->m_Name = _( "board setup solder mask min width" );
     }
 
     ~DRC_PROVIDER_SOLDER_MASK() override = default;
@@ -111,7 +112,7 @@ private:
     bool checkItemMask( BOARD_ITEM* aItem, int aTestNet );
 
 private:
-    DRC_RULE m_bridgeRule;
+    std::shared_ptr<DRC_RULE> m_bridgeRule;
 
     BOARD*   m_board;
     int      m_webWidth;
@@ -834,7 +835,7 @@ void DRC_PROVIDER_SOLDER_MASK::flushBridgeViolations()
 
         // SetItems skips null participants, so the two-item case needs no separate call.
         drce->SetItems( bridge.a, bridge.b, bridge.c );
-        drce->SetViolatingRule( &m_bridgeRule );
+        drce->SetViolatingRule( m_bridgeRule.get() );
 
         // Recompute the marker position from the two (UUID-ordered) copper items so it does not
         // depend on which worker observed the collision.  Query the copper layer, where every

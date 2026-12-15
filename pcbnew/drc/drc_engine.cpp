@@ -820,17 +820,6 @@ void DRC_ENGINE::InitEngine( const std::shared_ptr<DRC_RULE>& rule )
         provider->SetDRCEngine( this );
     }
 
-    // Existing markers may hold raw pointers to DRC_RULEs we're about to destroy.
-    // Null them out so GetSeverity() falls back to the board design settings.
-    if( m_board )
-    {
-        for( PCB_MARKER* marker : m_board->Markers() )
-        {
-            if( DRC_ITEM* drcItem = static_cast<DRC_ITEM*>( marker->GetRCItem().get() ) )
-                drcItem->SetViolatingRule( nullptr );
-        }
-    }
-
     m_rules.clear();
     m_rulesValid = false;
 
@@ -879,17 +868,6 @@ void DRC_ENGINE::InitEngine( const wxFileName& aRulePath )
             m_logReporter->Report( wxString::Format( wxT( "Create DRC provider: '%s'" ), provider->GetName() ) );
 
         provider->SetDRCEngine( this );
-    }
-
-    // Existing markers may hold raw pointers to DRC_RULEs we're about to destroy.
-    // Null them out so GetSeverity() falls back to the board design settings.
-    if( m_board )
-    {
-        for( PCB_MARKER* marker : m_board->Markers() )
-        {
-            if( DRC_ITEM* drcItem = static_cast<DRC_ITEM*>( marker->GetRCItem().get() ) )
-                drcItem->SetViolatingRule( nullptr );
-        }
     }
 
     m_rules.clear();

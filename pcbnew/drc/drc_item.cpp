@@ -629,6 +629,15 @@ KIID DRC_ITEM::GetAuxItem3ID() const
 }
 
 
+void DRC_ITEM::SetViolatingRule( DRC_RULE* aRule )
+{
+    // Markers outlive recompiles in the board and the undo list, so they must share the engine's ownership
+    m_violatingRule = aRule ? aRule->weak_from_this().lock() : nullptr;
+
+    wxASSERT_MSG( m_violatingRule || !aRule, wxT( "Violating rule is not owned by a shared_ptr" ) );
+}
+
+
 wxString DRC_ITEM::GetViolatingRuleDesc( bool aTranslate ) const
 {
     if( m_violatingRule )

@@ -787,8 +787,8 @@ BOOST_AUTO_TEST_CASE( DrcExclusionDropsMarkerReportFields )
     drcItem->SetItems( KIID( "12345678-1234-1234-1234-123456789abc" ),
                        KIID( "87654321-4321-4321-4321-cba987654321" ) );
 
-    DRC_RULE rule( wxS( "custom clearance" ) );
-    drcItem->SetViolatingRule( &rule );
+    auto rule = std::make_shared<DRC_RULE>( wxS( "custom clearance" ) );
+    drcItem->SetViolatingRule( rule.get() );
 
     PCB_MARKER* marker = new PCB_MARKER( drcItem, VECTOR2I( 1000, 1000 ) );
     board->Add( marker );

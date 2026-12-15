@@ -59,6 +59,7 @@
 #include <pcb_3d_body.h>
 #include <pcb_point.h>
 #include <kiway.h>
+#include <drc/drc_engine.h>
 #include <drc/drc_item.h>
 #include <jobs/job_export_pcb_3d.h>
 #include <jobs/job_export_pcb_dxf.h>
@@ -3584,9 +3585,29 @@ HANDLER_RESULT<Empty> API_HANDLER_PCB::handleSetCurrentVariant( const HANDLER_CO
     wxString varName = aCtx.Request.has_name() ? wxString::FromUTF8( aCtx.Request.name() ) : wxString();
 
     if( frame() )
+    {
         frame()->SetCurrentVariant( varName );
+    }
     else
+    {
+        const wxString              previousVariant = board->GetCurrentVariant();
+        std::shared_ptr<DRC_ENGINE> drcEngine = board->GetDesignSettings().m_DRCEngine;
+
         board->SetCurrentVariant( varName );
+
+        // Rules expand ${VARIANT} and ${VARIANT_DESC} at compile time
+        if( drcEngine && board->GetCurrentVariant() != previousVariant )
+        {
+            try
+            {
+                drcEngine->InitEngine( board->GetDesignRulesPath() );
+            }
+            catch( const PARSE_ERROR& )
+            {
+                // Reported when DRC runs, as for a board loaded with broken rules
+            }
+        }
+    }
 
     return Empty();
 }

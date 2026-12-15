@@ -20,6 +20,7 @@
 #pragma once
 
 #include <bitset>
+#include <memory>
 #include <optional>
 
 #include <wx/intl.h>
@@ -48,7 +49,7 @@ namespace kiapi::board
 }
 
 
-class DRC_RULE
+class DRC_RULE : public std::enable_shared_from_this<DRC_RULE>
 {
 public:
     DRC_RULE();
