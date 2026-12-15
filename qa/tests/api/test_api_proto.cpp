@@ -224,6 +224,26 @@ BOOST_AUTO_TEST_CASE( FootprintFieldAngleRoundTrip )
 }
 
 
+BOOST_AUTO_TEST_CASE( FootprintDimensionRoundTrip )
+{
+    BOARD     board;
+    FOOTPRINT footprint( &board );
+
+    PCB_DIM_ALIGNED* dimension = new PCB_DIM_ALIGNED( &footprint );
+    dimension->SetStart( VECTOR2I( 0, 0 ) );
+    dimension->SetEnd( VECTOR2I( 1000000, 0 ) );
+    footprint.Add( dimension );
+
+    google::protobuf::Any proto;
+    footprint.Serialize( proto );
+
+    FOOTPRINT restored( &board );
+    BOOST_REQUIRE( restored.Deserialize( proto ) );
+
+    BOOST_CHECK_EQUAL( restored.GraphicalItems().size(), 1 );
+}
+
+
 BOOST_AUTO_TEST_CASE( DimensionTextAngleRoundTrip )
 {
     BOARD           board;

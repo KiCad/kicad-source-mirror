@@ -803,6 +803,14 @@ bool FOOTPRINT::DeserializeDefinition( const kiapi::board::types::Footprint& aIn
             continue;
         }
 
+        if( *type == PCB_DIMENSION_T )
+        {
+            types::Dimension dimension;
+
+            if( itemMsg.UnpackTo( &dimension ) )
+                type = DimensionTypeFromProto( dimension );
+        }
+
         std::unique_ptr<BOARD_ITEM> item = CreateItemForType( *type, this );
 
         if( item && item->Deserialize( itemMsg ) )

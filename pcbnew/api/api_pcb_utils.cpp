@@ -69,6 +69,24 @@ std::unique_ptr<BOARD_ITEM> CreateGeneratorForType( const wxString& aGeneratorTy
 }
 
 
+KICAD_T DimensionTypeFromProto( const kiapi::board::types::Dimension& aDimension )
+{
+    using namespace kiapi::board::types;
+
+    switch( aDimension.dimension_style_case() )
+    {
+    case Dimension::kAligned:                return PCB_DIM_ALIGNED_T;
+    case Dimension::kOrthogonal:             return PCB_DIM_ORTHOGONAL_T;
+    case Dimension::kRadial:                 return PCB_DIM_RADIAL_T;
+    case Dimension::kLeader:                 return PCB_DIM_LEADER_T;
+    case Dimension::kCenter:                 return PCB_DIM_CENTER_T;
+    case Dimension::DIMENSION_STYLE_NOT_SET: break;
+    }
+
+    return PCB_DIMENSION_T;
+}
+
+
 std::unique_ptr<BOARD_ITEM> CreateItemForType( KICAD_T aType, BOARD_ITEM_CONTAINER* aContainer )
 {
     switch( aType )
