@@ -4118,6 +4118,9 @@ int DRAWING_TOOL::DrawVia( const TOOL_EVENT& aEvent )
                 {
                     for( ZONE* z : m_board->Zones() )
                     {
+                        if( z->GetIsRuleArea() )
+                            continue;
+
                         if( z->IsOnLayer( m_frame->GetActiveLayer() ) )
                         {
                             if( z->HitTestFilledArea( m_frame->GetActiveLayer(), position ) )
