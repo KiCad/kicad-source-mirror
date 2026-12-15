@@ -224,6 +224,26 @@ BOOST_AUTO_TEST_CASE( FootprintFieldAngleRoundTrip )
 }
 
 
+BOOST_AUTO_TEST_CASE( DimensionTextAngleRoundTrip )
+{
+    BOARD           board;
+    PCB_DIM_ALIGNED dimension( &board );
+
+    dimension.SetStart( VECTOR2I( 0, 0 ) );
+    dimension.SetEnd( VECTOR2I( 1000000, 0 ) );
+    dimension.SetKeepTextAligned( false );
+    dimension.SetTextAngle( EDA_ANGLE( 45, DEGREES_T ) );
+
+    google::protobuf::Any proto;
+    dimension.Serialize( proto );
+
+    PCB_DIM_ALIGNED restored( &board );
+    BOOST_REQUIRE( restored.Deserialize( proto ) );
+
+    BOOST_CHECK_EQUAL( restored.GetTextAngle().AsDegrees(), 45.0 );
+}
+
+
 BOOST_AUTO_TEST_CASE( FootprintNetTieEscapedPadRoundTrip )
 {
     BOARD     board;
