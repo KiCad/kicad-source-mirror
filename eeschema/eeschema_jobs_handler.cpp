@@ -423,7 +423,7 @@ int EESCHEMA_JOBS_HANDLER::JobExportPlot( JOB* aJob )
     defaultFn.SetExt( GetDefaultPlotExtension( format ) );
 
     if( !aPlotJob->GetOutputPathIsDirectory() && aPlotJob->GetConfiguredOutputPath().IsEmpty() )
-        aPlotJob->SetConfiguredOutputPath( defaultFn.GetFullName() );
+        aPlotJob->SetWorkingOutputPath( defaultFn.GetFullName() );
 
     wxString outPath = aPlotJob->GetFullOutputPath( &sch->Project() );
 
@@ -597,7 +597,7 @@ int EESCHEMA_JOBS_HANDLER::JobExportNetlist( JOB* aJob )
     defaultFn.SetExt( fileExt );
 
     if( aNetJob->GetConfiguredOutputPath().IsEmpty() )
-        aNetJob->SetConfiguredOutputPath( defaultFn.GetFullName() );
+        aNetJob->SetWorkingOutputPath( defaultFn.GetFullName() );
 
     wxString outPath = JOB::AppendDefaultFileName( aNetJob->GetFullOutputPath( &sch->Project() ),
                                                    defaultFn.GetFullName() );
@@ -934,11 +934,12 @@ int EESCHEMA_JOBS_HANDLER::JobExportBom( JOB* aJob )
     wxFileName defaultFn = sch->GetFileName();
     defaultFn.SetExt( FILEEXT::CsvFileExtension );
 
-    if( aBomJob->GetConfiguredOutputPath().IsEmpty() )
-        aBomJob->SetConfiguredOutputPath( defaultFn.GetFullName() );
+    wxString outputTemplate = aBomJob->GetConfiguredOutputPath();
 
-    wxString configuredPath = aBomJob->GetConfiguredOutputPath();
-    bool     hasVariantPlaceholder = configuredPath.Contains( wxS( "${VARIANT}" ) );
+    if( outputTemplate.IsEmpty() )
+        outputTemplate = defaultFn.GetFullName();
+
+    bool hasVariantPlaceholder = outputTemplate.Contains( wxS( "${VARIANT}" ) );
 
     // Determine which variants to process
     std::vector<wxString> variantsToProcess;
@@ -960,21 +961,12 @@ int EESCHEMA_JOBS_HANDLER::JobExportBom( JOB* aJob )
         dataModel.UpdateReferences( dataModel.GetReferenceList() );
         dataModel.ApplyBomPreset( preset );
 
-        wxString outPath;
+        wxString outPath = outputTemplate;
 
         if( hasVariantPlaceholder )
-        {
-            wxString variantPath = configuredPath;
-            variantPath.Replace( wxS( "${VARIANT}" ), variantName );
-            aBomJob->SetConfiguredOutputPath( variantPath );
-            outPath = aBomJob->GetFullOutputPath( &sch->Project() );
-            aBomJob->SetConfiguredOutputPath( configuredPath );
-        }
-        else
-        {
-            outPath = aBomJob->GetFullOutputPath( &sch->Project() );
-        }
+            outPath.Replace( wxS( "${VARIANT}" ), variantName );
 
+        outPath = aBomJob->ResolveOutputPath( outPath, aBomJob->GetOutputPathIsDirectory(), &sch->Project() );
         outPath = JOB::AppendDefaultFileName( outPath, defaultFn.GetFullName() );
 
         if( !PATHS::EnsurePathExists( outPath, true ) )
@@ -1053,7 +1045,7 @@ int EESCHEMA_JOBS_HANDLER::JobExportPythonBom( JOB* aJob )
     defaultFn.SetExt( FILEEXT::XmlFileExtension );
 
     if( aNetJob->GetConfiguredOutputPath().IsEmpty() )
-        aNetJob->SetConfiguredOutputPath( defaultFn.GetFullName() );
+        aNetJob->SetWorkingOutputPath( defaultFn.GetFullName() );
 
     wxString outPath = JOB::AppendDefaultFileName( aNetJob->GetFullOutputPath( &sch->Project() ),
                                                    defaultFn.GetFullName() );

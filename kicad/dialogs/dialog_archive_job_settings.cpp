@@ -31,12 +31,8 @@ DIALOG_ARCHIVE_JOB_SETTINGS::DIALOG_ARCHIVE_JOB_SETTINGS( wxWindow* aParent, JOB
 
 bool DIALOG_ARCHIVE_JOB_SETTINGS::TransferDataToWindow()
 {
-    wxString dest = m_job->GetConfiguredOutputPath();
-
-    if( dest.IsEmpty() )
-        dest = wxT( "${PROJECTNAME}.zip" );
-
-    m_textCtrlDest->SetValue( dest );
+    m_textCtrlDest->SetHint( wxT( "${PROJECTNAME}.zip" ) );
+    m_textCtrlDest->SetValue( m_job->GetConfiguredOutputPath() );
     m_cbIncludeExtras->SetValue( m_job->m_includeExtraFiles );
     return true;
 }

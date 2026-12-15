@@ -195,7 +195,7 @@ int JOBS_RUNNER::runSpecialArchive( const JOBSET_JOB* aJob, REPORTER* aReporter,
     JOB_SPECIAL_ARCHIVE* archiveJob = static_cast<JOB_SPECIAL_ARCHIVE*>( aJob->m_job.get() );
 
     if( archiveJob->GetConfiguredOutputPath().IsEmpty() )
-        archiveJob->SetConfiguredOutputPath( wxT( "${PROJECTNAME}.zip" ) );
+        archiveJob->SetWorkingOutputPath( wxT( "${PROJECTNAME}.zip" ) );
 
     wxString zipFile = archiveJob->GetFullOutputPath( aProject );
 

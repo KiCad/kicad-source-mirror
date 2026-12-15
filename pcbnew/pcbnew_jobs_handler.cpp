@@ -1068,17 +1068,18 @@ int PCBNEW_JOBS_HANDLER::JobExportBom( JOB* aJob )
         fmt.includeByteOrderMark = aBomJob->m_includeByteOrderMark;
     }
 
-    if( aBomJob->GetConfiguredOutputPath().IsEmpty() )
+    wxString outputTemplate = aBomJob->GetConfiguredOutputPath();
+
+    if( outputTemplate.IsEmpty() )
     {
         wxFileName fn = board->GetFileName();
         fn.SetName( fn.GetName() );
         fn.SetExt( FILEEXT::CsvFileExtension );
 
-        aBomJob->SetConfiguredOutputPath( fn.GetFullName() );
+        outputTemplate = fn.GetFullName();
     }
 
-    wxString configuredPath = aBomJob->GetConfiguredOutputPath();
-    bool     hasVariantPlaceholder = configuredPath.Contains( wxS( "${VARIANT}" ) );
+    bool hasVariantPlaceholder = outputTemplate.Contains( wxS( "${VARIANT}" ) );
 
     // Determine which variants to process
     std::vector<wxString> variantsToProcess;
@@ -1100,19 +1101,12 @@ int PCBNEW_JOBS_HANDLER::JobExportBom( JOB* aJob )
         dataModel.UpdateReferences( dataModel.GetReferenceList() );
         dataModel.ApplyBomPreset( preset );
 
-        wxString outPath;
+        wxString outPath = outputTemplate;
 
         if( hasVariantPlaceholder )
-        {
-            wxString variantPath = ExpandVariantOutputPath( configuredPath, variantName );
-            aBomJob->SetConfiguredOutputPath( variantPath );
-            outPath = aBomJob->GetFullOutputPath( board->GetProject() );
-            aBomJob->SetConfiguredOutputPath( configuredPath );
-        }
-        else
-        {
-            outPath = aBomJob->GetFullOutputPath( board->GetProject() );
-        }
+            outPath = ExpandVariantOutputPath( outPath, variantName );
+
+        outPath = aBomJob->ResolveOutputPath( outPath, aBomJob->GetOutputPathIsDirectory(), board->GetProject() );
 
         if( !PATHS::EnsurePathExists( outPath, true ) )
         {
