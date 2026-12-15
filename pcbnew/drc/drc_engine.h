@@ -296,7 +296,8 @@ public:
      */
     void InitializeClearanceCache();
 
-    void ProcessAssertions( const BOARD_ITEM* a, std::function<void( const DRC_CONSTRAINT* )> aFailureHandler,
+    void ProcessAssertions( const BOARD_ITEM* a,
+                            std::function<void( const DRC_CONSTRAINT*, PCB_LAYER_ID )> aFailureHandler,
                             REPORTER* aReporter );
 
     bool HasRulesForConstraintType( DRC_CONSTRAINT_T constraintID );

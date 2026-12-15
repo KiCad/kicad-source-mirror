@@ -895,7 +895,7 @@ void BOARD_INSPECTION_TOOL::InspectDRCError( const std::shared_ptr<RC_ITEM>& aDR
         if( compileError )
             reportCompileError( r );
 
-        drcEngine->ProcessAssertions( a, []( const DRC_CONSTRAINT* c ){}, r );
+        drcEngine->ProcessAssertions( a, []( const DRC_CONSTRAINT*, PCB_LAYER_ID ){}, r );
         break;
 
     default:
@@ -1916,7 +1916,7 @@ int BOARD_INSPECTION_TOOL::InspectConstraints( const TOOL_EVENT& aEvent )
                    + wxS( "</a>" ) );
     }
 
-    drcEngine->ProcessAssertions( item, []( const DRC_CONSTRAINT* c ){}, r );
+    drcEngine->ProcessAssertions( item, []( const DRC_CONSTRAINT*, PCB_LAYER_ID ){}, r );
     r->Flush();
 
     dialog->Raise();

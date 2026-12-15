@@ -32,6 +32,7 @@ class DRC_ENGINE;
 class DRC_PROVIDER;
 class DRC_RULE;
 class DRC_CONSTRAINT;
+class PADSTACK;
 
 class DRC_PROVIDER_REGISTRY
 {
@@ -150,6 +151,19 @@ protected:
     virtual bool reportPhase( const wxString& aStageName );
 
     bool isInvisibleText( const BOARD_ITEM* aItem ) const;
+
+    /**
+     * @return the copper layers whose rules apply to the shape \a aPadstack keys on \a aShapeLayer.
+     *         A normal padstack keys its single shape on F_Cu but stands on every copper layer
+     *         \a aItem flashes, less those machined away from the shape layer.
+     */
+    static std::vector<PCB_LAYER_ID> padstackRuleLayers( const BOARD_ITEM* aItem, const PADSTACK& aPadstack,
+                                                         PCB_LAYER_ID aShapeLayer );
+
+    /**
+     * @return 2 for an error, 1 for a warning or 0 otherwise, as a violation of \a aConstraint reports.
+     */
+    int severityRank( const DRC_CONSTRAINT& aConstraint, int aErrorCode ) const;
 
     wxString formatMsg( const wxString& aFormatString, const wxString& aSource, double aConstraint, double aActual,
                         EDA_DATA_TYPE aDataType = EDA_DATA_TYPE::DISTANCE );

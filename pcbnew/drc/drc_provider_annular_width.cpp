@@ -167,12 +167,19 @@ bool DRC_PROVIDER_ANNULAR_WIDTH::Run()
                     }
                 }
 
-                BOX2I                   padBBox = pad->GetBoundingBox( layer );
+                // A normal padstack shares one cached shape across its layers
+                auto copperBBox =
+                        [layer]( const PAD* aPad )
+                        {
+                            return aPad->GetEffectiveShape( layer, FLASHING::ALWAYS_FLASHED )->BBox();
+                        };
+
+                BOX2I                   padBBox = copperBBox( pad );
                 std::vector<const PAD*> overlappingSameNumPads;
 
                 for( const PAD* p : sameNumPads )
                 {
-                    if( p->IsOnLayer( layer ) && padBBox.Intersects( p->GetBoundingBox( layer) ) )
+                    if( p->IsOnLayer( layer ) && padBBox.Intersects( copperBBox( p ) ) )
                         overlappingSameNumPads.push_back( p );
                 }
 
@@ -184,7 +191,7 @@ bool DRC_PROVIDER_ANNULAR_WIDTH::Run()
 
                 for( const PAD* p : overlappingSameNumPads )
                 {
-                    if( p->GetBoundingBox( layer ).Contains( padBBox ) )
+                    if( copperBBox( p ).Contains( padBBox ) )
                         overlapCoversThisPad = true;
 
                     if( p->HasHole() )
@@ -279,10 +286,10 @@ bool DRC_PROVIDER_ANNULAR_WIDTH::Run()
 
     auto checkConstraint =
             [&]( DRC_CONSTRAINT& constraint, BOARD_ITEM* item, const VECTOR2I& ptA, const VECTOR2I& ptB,
-                 PCB_LAYER_ID aLayer )
+                 PCB_LAYER_ID aLayer ) -> std::shared_ptr<DRC_ITEM>
             {
                 if( constraint.GetSeverity() == RPT_SEVERITY_IGNORE )
-                    return;
+                    return nullptr;
 
                 int  v_min = 0;
                 int  v_max = 0;
@@ -359,8 +366,54 @@ bool DRC_PROVIDER_ANNULAR_WIDTH::Run()
 
                     drcItem->SetItems( item );
                     drcItem->SetViolatingRule( constraint.GetParentRule() );
-                    reportTwoPointGeometry( drcItem, item->GetPosition(), ptA, ptB, aLayer );
+                    return drcItem;
                 }
+
+                return nullptr;
+            };
+
+    // Report one marker per padstack shape, for its first most severe failure
+    auto checkLayers =
+            [&]( BOARD_ITEM* item, const std::vector<PCB_LAYER_ID>& aLayers, PCB_LAYER_ID aShapeLayer,
+                 const std::function<void( PCB_LAYER_ID, DRC_CONSTRAINT&, VECTOR2I&, VECTOR2I& )>& aMeasure )
+            {
+                std::shared_ptr<DRC_ITEM> worst;
+                int                       worstRank = -1;
+                VECTOR2I                  worstA;
+                VECTOR2I                  worstB;
+                PCB_LAYER_ID              worstLayer = aShapeLayer;
+
+                for( PCB_LAYER_ID layer : aLayers )
+                {
+                    DRC_CONSTRAINT constraint = m_drcEngine->EvalRules( ANNULAR_WIDTH_CONSTRAINT, item, nullptr,
+                                                                        layer );
+                    VECTOR2I       ptA;
+                    VECTOR2I       ptB;
+
+                    aMeasure( layer, constraint, ptA, ptB );
+
+                    std::shared_ptr<DRC_ITEM> drcItem = checkConstraint( constraint, item, ptA, ptB, layer );
+
+                    if( !drcItem )
+                        continue;
+
+                    int rank = severityRank( constraint, DRCE_ANNULAR_WIDTH );
+
+                    if( rank > worstRank )
+                    {
+                        worst = drcItem;
+                        worstRank = rank;
+                        worstA = ptA;
+                        worstB = ptB;
+                        worstLayer = layer;
+                    }
+
+                    if( worstRank == 2 )
+                        break;
+                }
+
+                if( worst )
+                    reportTwoPointGeometry( worst, item->GetPosition(), worstA, worstB, worstLayer );
             };
 
     auto checkAnnularWidth =
@@ -379,12 +432,12 @@ bool DRC_PROVIDER_ANNULAR_WIDTH::Run()
                                 if( via->IsGhostLayer( aLayer ) )
                                     return;
 
-                                DRC_CONSTRAINT constraint = m_drcEngine->EvalRules( ANNULAR_WIDTH_CONSTRAINT, item,
-                                                                                    nullptr, aLayer );
-
-                                VECTOR2I ptA = via->GetPosition() - VECTOR2I( via->GetDrillValue() / 2, 0 );
-                                VECTOR2I ptB = via->GetPosition() - VECTOR2I( via->GetWidth( aLayer ) / 2, 0 );
-                                checkConstraint( constraint, via, ptA, ptB, aLayer );
+                                checkLayers( via, padstackRuleLayers( via, via->Padstack(), aLayer ), aLayer,
+                                        [&]( PCB_LAYER_ID aRuleLayer, DRC_CONSTRAINT&, VECTOR2I& ptA, VECTOR2I& ptB )
+                                        {
+                                            ptA = via->GetPosition() - VECTOR2I( via->GetDrillValue() / 2, 0 );
+                                            ptB = via->GetPosition() - VECTOR2I( via->GetWidth( aRuleLayer ) / 2, 0 );
+                                        } );
                             } );
                 }
                 else if( item->Type() == PCB_PAD_T )
@@ -402,13 +455,18 @@ bool DRC_PROVIDER_ANNULAR_WIDTH::Run()
                     pad->Padstack().ForEachUniqueLayer(
                             [&]( PCB_LAYER_ID aLayer )
                             {
-                                DRC_CONSTRAINT constraint = m_drcEngine->EvalRules( ANNULAR_WIDTH_CONSTRAINT, item,
-                                                                                    nullptr, aLayer );
+                                std::vector<PCB_LAYER_ID> layers = { aLayer };
 
-                                VECTOR2I ptA;
-                                VECTOR2I ptB;
-                                getPadAnnulusPts( pad, aLayer, constraint, sameNumPads, &ptA, &ptB );
-                                checkConstraint( constraint, pad, ptA, ptB, aLayer );
+                                // Same-number pad aggregation is only trusted on the shape layer
+                                if( sameNumPads.empty() )
+                                    layers = padstackRuleLayers( pad, pad->Padstack(), aLayer );
+
+                                checkLayers( pad, layers, aLayer,
+                                        [&]( PCB_LAYER_ID aRuleLayer, DRC_CONSTRAINT& aConstraint, VECTOR2I& ptA,
+                                             VECTOR2I& ptB )
+                                        {
+                                            getPadAnnulusPts( pad, aRuleLayer, aConstraint, sameNumPads, &ptA, &ptB );
+                                        } );
                             } );
                 }
 

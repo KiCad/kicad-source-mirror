@@ -18,6 +18,8 @@
  */
 
 #include "pcb_table.h"
+#include <board.h>
+#include <board_design_settings.h>
 #include <drc/drc_item.h>
 #include <drc/drc_provider.h>
 #include <pcb_track.h>
@@ -412,6 +414,63 @@ bool DRC_PROVIDER::isInvisibleText( const BOARD_ITEM* aItem ) const
     }
 
     return false;
+}
+
+
+std::vector<PCB_LAYER_ID> DRC_PROVIDER::padstackRuleLayers( const BOARD_ITEM* aItem, const PADSTACK& aPadstack,
+                                                            PCB_LAYER_ID aShapeLayer )
+{
+    const BOARD* board = aItem->GetBoard();
+
+    if( board && aPadstack.Mode() == PADSTACK::MODE::NORMAL )
+    {
+        LSET                      copper = board->GetEnabledLayers() & LSET::AllCuMask();
+        std::vector<PCB_LAYER_ID> layers;
+
+        for( PCB_LAYER_ID layer : copper.Seq() )
+        {
+            bool flashed = aItem->IsOnLayer( layer );
+            bool machined = false;
+
+            if( aItem->Type() == PCB_PAD_T )
+            {
+                const PAD* pad = static_cast<const PAD*>( aItem );
+
+                flashed = pad->FlashLayer( layer );
+                machined = pad->IsBackdrilledOrPostMachined( layer );
+            }
+            else if( aItem->Type() == PCB_VIA_T )
+            {
+                const PCB_VIA* via = static_cast<const PCB_VIA*>( aItem );
+
+                flashed = via->FlashLayer( layer );
+                machined = via->IsBackdrilledOrPostMachined( layer );
+            }
+
+            // Annulus geometry ignores machining, so only the shape layer may be machined
+            if( flashed && ( layer == aShapeLayer || !machined ) )
+                layers.push_back( layer );
+        }
+
+        if( !layers.empty() )
+            return layers;
+    }
+
+    return { aShapeLayer };
+}
+
+
+int DRC_PROVIDER::severityRank( const DRC_CONSTRAINT& aConstraint, int aErrorCode ) const
+{
+    SEVERITY severity = aConstraint.GetSeverity();
+
+    if( severity == RPT_SEVERITY_UNDEFINED )
+        severity = m_drcEngine->GetBoard()->GetDesignSettings().GetSeverity( aErrorCode );
+
+    if( severity == RPT_SEVERITY_ERROR )
+        return 2;
+
+    return severity == RPT_SEVERITY_WARNING ? 1 : 0;
 }
 
 

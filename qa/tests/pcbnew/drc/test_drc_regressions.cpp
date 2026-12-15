@@ -19,6 +19,7 @@
 
 #include <tuple>
 #include <qa_utils/wx_utils/unit_test_utils.h>
+#include <qa_utils/file_utils.h>
 #include <pcbnew_utils/board_test_utils.h>
 #include <board.h>
 #include <board_design_settings.h>
@@ -36,6 +37,8 @@
 #include <qa_utils/file_utils.h>
 #include <drc/rule_editor/drc_re_vias_under_smd_constraint_data.h>
 #include <wx/ffile.h>
+
+#include <fstream>
 
 
 namespace
@@ -444,7 +447,7 @@ BOOST_FIXTURE_TEST_CASE( DRCAssertionHonorsRuleLayer, DRC_REGRESSION_TEST_FIXTUR
     for( PCB_TRACK* track : m_board->Tracks() )
     {
         engine->ProcessAssertions( track,
-                [&]( const DRC_CONSTRAINT* )
+                [&]( const DRC_CONSTRAINT*, PCB_LAYER_ID )
                 {
                     if( track->GetLayer() == F_Cu )
                         frontFailures++;
@@ -638,4 +641,193 @@ BOOST_AUTO_TEST_CASE( ViasUnderSMDPadsRuleFires )
                                                         << flagged.size()
                                                         << " from rule: " << data.GenerateRule( ctx ).ToStdString() );
     BOOST_CHECK_EQUAL( flagged[0].AsString(), inSMDPad->m_Uuid.AsString() );
+}
+
+
+BOOST_FIXTURE_TEST_CASE( DRCAssertionEvaluatesOnRuleLayer, DRC_REGRESSION_TEST_FIXTURE )
+{
+    // A through via under a B.Cu rule must be tested on B.Cu, so an F.Cu assertion fails on every via
+
+    KI_TEST::LoadBoard( m_settingsManager, "issue17967/issue17967", m_board );
+
+    const char* ruleText = "(version 1) (rule bcu_only (layer B.Cu) "
+                           "(condition \"A.Type == 'Via' && L == 'B.Cu'\") "
+                           "(constraint assertion \"L == 'F.Cu'\"))";
+
+    std::vector<std::shared_ptr<DRC_RULE>> rules;
+    DRC_RULES_PARSER parser( wxString::FromUTF8( ruleText ), wxT( "assertion layer context" ) );
+
+    parser.Parse( rules, nullptr );
+    BOOST_REQUIRE_EQUAL( rules.size(), 1 );
+
+    std::shared_ptr<DRC_ENGINE> engine = m_board->GetDesignSettings().m_DRCEngine;
+    engine->InitEngine( rules[0] );
+
+    int vias = 0;
+    int failures = 0;
+
+    for( PCB_TRACK* track : m_board->Tracks() )
+    {
+        if( track->Type() != PCB_VIA_T )
+            continue;
+
+        vias++;
+        engine->ProcessAssertions( track, [&]( const DRC_CONSTRAINT*, PCB_LAYER_ID ) { failures++; }, nullptr );
+    }
+
+    BOOST_REQUIRE_GT( vias, 0 );
+    BOOST_CHECK_EQUAL( failures, vias );
+
+    // The marker belongs on the layer the assertion failed on, not the via's F.Cu
+    KI_TEST::SCOPED_TEMP_DIR tmpDir( wxS( "kicad_drc_assertion_layer" ) );
+    std::filesystem::path    druPath = tmpDir.Path() / "assertion.kicad_dru";
+
+    {
+        std::ofstream druOut( druPath );
+        druOut << ruleText;
+    }
+
+    int backMarkers = 0;
+    int otherMarkers = 0;
+
+    engine->InitEngine( wxFileName( FromFsPath( druPath ) ) );
+    engine->SetViolationHandler(
+            [&]( const std::shared_ptr<DRC_ITEM>& aItem, const VECTOR2I&, int aLayer,
+                 const std::function<void( PCB_MARKER* )>& )
+            {
+                if( aItem->GetErrorCode() != DRCE_ASSERTION_FAILURE )
+                    return;
+
+                if( aLayer == B_Cu )
+                    backMarkers++;
+                else
+                    otherMarkers++;
+            } );
+
+    engine->RunTests( EDA_UNITS::MM, true, false, nullptr );
+
+    BOOST_CHECK_EQUAL( backMarkers, vias );
+    BOOST_CHECK_EQUAL( otherMarkers, 0 );
+}
+
+
+BOOST_FIXTURE_TEST_CASE( DRCShowMatchesOnRuleCopperLayer, DRC_REGRESSION_TEST_FIXTURE )
+{
+    // Through vias sit on B.Cu, while copperless NPTH pads keep only their padstack F.Cu
+
+    auto countMatches =
+            [&]( const wxString& aRules ) -> size_t
+            {
+                std::vector<std::shared_ptr<DRC_RULE>> rules;
+                DRC_RULES_PARSER parser( aRules, wxT( "show matches layer" ) );
+
+                parser.Parse( rules, nullptr );
+                BOOST_REQUIRE_EQUAL( rules.size(), 1 );
+
+                return m_board->GetDesignSettings().m_DRCEngine->GetItemsMatchingRule( rules[0], nullptr ).size();
+            };
+
+    KI_TEST::LoadBoard( m_settingsManager, "issue17967/issue17967", m_board );
+
+    int vias = 0;
+
+    for( PCB_TRACK* track : m_board->Tracks() )
+    {
+        if( track->Type() == PCB_VIA_T )
+            vias++;
+    }
+
+    BOOST_REQUIRE_GT( vias, 0 );
+    BOOST_CHECK_EQUAL( countMatches( wxT( "(version 1) (rule bcu_vias (layer B.Cu) (condition \"A.Type == 'Via'\") "
+                                          "(constraint via_diameter (min 0.1mm)))" ) ),
+                       static_cast<size_t>( vias ) );
+
+    KI_TEST::LoadBoard( m_settingsManager, "issue23467/issue23467", m_board );
+
+    BOOST_CHECK_EQUAL( countMatches( wxT( "(version 1) (rule fcu_holes (layer F.Cu) "
+                                          "(constraint hole_clearance (min 0.2mm)))" ) ),
+                       2u );
+    BOOST_CHECK_EQUAL( countMatches( wxT( "(version 1) (rule bcu_holes (layer B.Cu) "
+                                          "(constraint hole_clearance (min 0.2mm)))" ) ),
+                       0u );
+}
+
+
+BOOST_FIXTURE_TEST_CASE( DRCPadstackRulesOnEveryCopperLayer, DRC_REGRESSION_TEST_FIXTURE )
+{
+    // Normal padstacks key their one shape on F.Cu, yet rules on their other flashed layers must test them
+
+    KI_TEST::SCOPED_TEMP_DIR tmpDir( wxS( "kicad_drc_padstack_layers" ) );
+    std::filesystem::path    druPath = tmpDir.Path() / "layers.kicad_dru";
+    int                      backAnnularViolations = 0;
+    int                      diameterViolations = 0;
+
+    auto runDrc =
+            [&]( const wxString& aBoard, const char* aRule )
+            {
+                KI_TEST::LoadBoard( m_settingsManager, aBoard, m_board );
+
+                {
+                    std::ofstream druOut( druPath );
+                    druOut << "(version 1) " << aRule;
+                }
+
+                BOARD_DESIGN_SETTINGS& bds = m_board->GetDesignSettings();
+
+                backAnnularViolations = 0;
+                diameterViolations = 0;
+
+                // Keep the board minimum from failing items on F.Cu before the B.Cu rule is reached
+                bds.m_ViasMinAnnularWidth = 0;
+
+                bds.m_DRCEngine->InitEngine( wxFileName( FromFsPath( druPath ) ) );
+                bds.m_DRCEngine->SetViolationHandler(
+                        [&]( const std::shared_ptr<DRC_ITEM>& aItem, const VECTOR2I&, int aLayer,
+                             const std::function<void( PCB_MARKER* )>& )
+                        {
+                            if( aItem->GetErrorCode() == DRCE_ANNULAR_WIDTH && aLayer == B_Cu )
+                                backAnnularViolations++;
+                            else if( aItem->GetErrorCode() == DRCE_VIA_DIAMETER )
+                                diameterViolations++;
+                        } );
+
+                bds.m_DRCEngine->RunTests( EDA_UNITS::MM, true, false, nullptr );
+            };
+
+    runDrc( "issue12109", "(rule bcu (layer B.Cu) (constraint annular_width (min 1mm)) "
+                          "(constraint via_diameter (min 1mm)))" );
+
+    int pads = 0;
+    int vias = 0;
+
+    for( FOOTPRINT* footprint : m_board->Footprints() )
+    {
+        for( PAD* pad : footprint->Pads() )
+        {
+            if( pad->GetAttribute() == PAD_ATTRIB::PTH )
+                pads++;
+        }
+    }
+
+    for( PCB_TRACK* track : m_board->Tracks() )
+    {
+        if( track->Type() == PCB_VIA_T )
+            vias++;
+    }
+
+    BOOST_REQUIRE_GT( pads, 0 );
+    BOOST_REQUIRE_GT( vias, 0 );
+    BOOST_CHECK_EQUAL( backAnnularViolations, pads + vias );
+    BOOST_CHECK_EQUAL( diameterViolations, vias );
+
+    // A higher priority rule that only sets severity waives the merged constraint
+    runDrc( "issue12109", "(rule bcu (layer B.Cu) (constraint via_diameter (min 1mm))) "
+                          "(rule waive (constraint via_diameter) (severity ignore))" );
+
+    BOOST_CHECK_EQUAL( diameterViolations, 0 );
+
+    // Only 25 of these 100 through vias keep copper on an inner layer
+    runDrc( "issue22010/issue22010", "(rule inner (layer inner) (constraint via_diameter (min 1mm)))" );
+
+    BOOST_CHECK_EQUAL( diameterViolations, 25 );
 }

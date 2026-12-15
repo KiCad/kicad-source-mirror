@@ -2312,7 +2312,36 @@ DRC_CLEARANCE_BATCH DRC_ENGINE::EvalClearanceBatch( const BOARD_ITEM* a, const B
 }
 
 
-void DRC_ENGINE::ProcessAssertions( const BOARD_ITEM* a, std::function<void( const DRC_CONSTRAINT* )> aFailureHandler,
+// The layer an assertion tests aItem on, or none when aRuleLayers misses it
+static std::optional<PCB_LAYER_ID> getAssertionLayer( const BOARD* aBoard, const BOARD_ITEM* aItem,
+                                                      const LSET& aRuleLayers )
+{
+    LSET itemLayers = aItem->GetLayerSet();
+    LSET ruleLayers = itemLayers & aRuleLayers;
+
+    // A hole pad may have no layers at all and then has no layer to mismatch
+    if( itemLayers.any() && !ruleLayers.any() )
+        return std::nullopt;
+
+    PCB_LAYER_ID layer = aItem->GetLayer();
+
+    // A through via reports F.Cu but a B.Cu rule must test it on B.Cu
+    if( IsPcbLayer( layer ) && ruleLayers.any() && !aRuleLayers.test( layer ) )
+    {
+        LSET enabledRuleLayers = ruleLayers & aBoard->GetEnabledLayers();
+
+        if( !enabledRuleLayers.any() )
+            return std::nullopt;
+
+        layer = *enabledRuleLayers.begin();
+    }
+
+    return layer;
+}
+
+
+void DRC_ENGINE::ProcessAssertions( const BOARD_ITEM* a,
+                                    std::function<void( const DRC_CONSTRAINT*, PCB_LAYER_ID )> aFailureHandler,
                                     REPORTER* aReporter )
 {
     /*
@@ -2321,19 +2350,19 @@ void DRC_ENGINE::ProcessAssertions( const BOARD_ITEM* a, std::function<void( con
      */
 
     auto testAssertion =
-            [&]( const DRC_ENGINE_CONSTRAINT* c )
+            [&]( const DRC_ENGINE_CONSTRAINT* c, PCB_LAYER_ID aLayer )
             {
                 REPORT( wxString::Format( _( "Checking rule assertion '%s'." ),
                                           EscapeHTML( c->constraint.m_Test->GetExpression() ) ) )
 
-                if( c->constraint.m_Test->EvaluateFor( a, nullptr, c->constraint.m_Type, a->GetLayer(), aReporter ) )
+                if( c->constraint.m_Test->EvaluateFor( a, nullptr, c->constraint.m_Type, aLayer, aReporter ) )
                 {
                     REPORT( _( "Assertion passed." ) )
                 }
                 else
                 {
                     REPORT( EscapeHTML( _( "--> Assertion failed. <--" ) ) )
-                    aFailureHandler( &c->constraint );
+                    aFailureHandler( &c->constraint, aLayer );
                 }
             };
 
@@ -2343,30 +2372,31 @@ void DRC_ENGINE::ProcessAssertions( const BOARD_ITEM* a, std::function<void( con
                 REPORT( "" )
                 REPORT( wxString::Format( _( "Checking %s." ), c->constraint.GetName() ) )
 
-                LSET itemLayers = a->GetLayerSet();
+                std::optional<PCB_LAYER_ID> assertionLayer = getAssertionLayer( m_board, a, c->layerTest );
 
-                // A hole pad may have no layers at all and then has no layer to mismatch
-                if( itemLayers.any() && !( itemLayers & c->layerTest ).any() )
+                if( !assertionLayer )
                 {
                     REPORT( wxString::Format( _( "Rule layer '%s' not matched; rule ignored." ),
                                               EscapeHTML( c->parentRule->m_LayerSource ) ) )
                     return;
                 }
 
+                PCB_LAYER_ID layer = *assertionLayer;
+
                 if( !c->condition || c->condition->GetExpression().IsEmpty() )
                 {
                     REPORT( _( "Unconditional rule applied." ) )
-                    testAssertion( c );
+                    testAssertion( c, layer );
                 }
                 else
                 {
                     REPORT( wxString::Format( _( "Checking rule condition '%s'." ),
                                               EscapeHTML( c->condition->GetExpression() ) ) )
 
-                    if( c->condition->EvaluateFor( a, nullptr, c->constraint.m_Type, a->GetLayer(), aReporter ) )
+                    if( c->condition->EvaluateFor( a, nullptr, c->constraint.m_Type, layer, aReporter ) )
                     {
                         REPORT( _( "Rule applied." ) )
-                        testAssertion( c );
+                        testAssertion( c, layer );
                     }
                     else
                     {
@@ -3065,10 +3095,18 @@ std::vector<PCB_LAYER_ID> getShowMatchLayers( const BOARD_ITEM* aItem )
     switch( aItem->Type() )
     {
     case PCB_PAD_T:
-        layers = static_cast<const PAD*>( aItem )->Padstack().UniqueLayers(); break;
-
     case PCB_VIA_T:
-        layers = static_cast<const PCB_VIA*>( aItem )->Padstack().UniqueLayers(); break;
+    {
+        LSET copper = aItem->GetLayerSet() & LSET::AllCuMask( aItem->BoardCopperLayerCount() );
+
+        // Pads without copper keep their padstack layers
+        if( copper.any() )
+            layers = copper.Seq();
+        else if( aItem->Type() == PCB_PAD_T )
+            layers = static_cast<const PAD*>( aItem )->Padstack().UniqueLayers();
+
+        break;
+    }
 
     default:
         for( PCB_LAYER_ID layer : aItem->GetLayerSet() )
@@ -3087,6 +3125,17 @@ std::vector<PCB_LAYER_ID> getShowMatchLayers( const BOARD_ITEM* aItem )
 bool ruleMatchesUnary( const DRC_RULE& aRule, const BOARD_ITEM* aItem, DRC_CONSTRAINT_T aConstraint,
                        REPORTER* aReporter )
 {
+    // ProcessAssertions() tests a single layer, so match on that one
+    if( aConstraint == ASSERTION_CONSTRAINT )
+    {
+        std::optional<PCB_LAYER_ID> layer = getAssertionLayer( aItem->GetBoard(), aItem, aRule.m_LayerCondition );
+
+        return layer
+               && ( !aRule.m_Condition
+                    || aRule.m_Condition->EvaluateFor( aItem, nullptr, static_cast<int>( aConstraint ), *layer,
+                                                       aReporter ) );
+    }
+
     bool testedLayer = false;
 
     for( PCB_LAYER_ID layer : getShowMatchLayers( aItem ) )

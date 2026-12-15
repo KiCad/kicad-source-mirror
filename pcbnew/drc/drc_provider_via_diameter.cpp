@@ -70,14 +70,9 @@ bool DRC_PROVIDER_VIA_DIAMETER::Run()
 
                 PCB_VIA* via = static_cast<PCB_VIA*>( item );
 
-                via->Padstack().ForEachUniqueLayer(
-                        [&]( PCB_LAYER_ID aLayer )
+                auto checkLayer =
+                        [&]( PCB_LAYER_ID aLayer, DRC_CONSTRAINT& constraint ) -> std::shared_ptr<DRC_ITEM>
                         {
-                            if( via->IsGhostLayer( aLayer ) )
-                                return;
-
-                            DRC_CONSTRAINT constraint = m_drcEngine->EvalRules( VIA_DIAMETER_CONSTRAINT, item,
-                                                                                nullptr, aLayer );
                             bool fail_min = false;
                             bool fail_max = false;
                             int  constraintDiameter = 0;
@@ -161,8 +156,47 @@ bool DRC_PROVIDER_VIA_DIAMETER::Run()
                                 drcItem->SetItems( item );
                                 drcItem->SetViolatingRule( constraint.GetParentRule() );
 
-                                reportViolation( drcItem, via->GetPosition(), aLayer );
+                                return drcItem;
                             }
+
+                            return nullptr;
+                        };
+
+                via->Padstack().ForEachUniqueLayer(
+                        [&]( PCB_LAYER_ID aLayer )
+                        {
+                            if( via->IsGhostLayer( aLayer ) )
+                                return;
+
+                            std::shared_ptr<DRC_ITEM> worst;
+                            PCB_LAYER_ID              worstLayer = aLayer;
+                            int                       worstRank = -1;
+
+                            // Report the first most severe failure across the layers
+                            for( PCB_LAYER_ID layer : padstackRuleLayers( via, via->Padstack(), aLayer ) )
+                            {
+                                DRC_CONSTRAINT constraint = m_drcEngine->EvalRules( VIA_DIAMETER_CONSTRAINT, item,
+                                                                                    nullptr, layer );
+                                std::shared_ptr<DRC_ITEM> drcItem = checkLayer( aLayer, constraint );
+
+                                if( !drcItem )
+                                    continue;
+
+                                int rank = severityRank( constraint, DRCE_VIA_DIAMETER );
+
+                                if( rank > worstRank )
+                                {
+                                    worst = drcItem;
+                                    worstLayer = layer;
+                                    worstRank = rank;
+                                }
+
+                                if( worstRank == 2 )
+                                    break;
+                            }
+
+                            if( worst )
+                                reportViolation( worst, via->GetPosition(), worstLayer );
                         } );
 
                 return true;
