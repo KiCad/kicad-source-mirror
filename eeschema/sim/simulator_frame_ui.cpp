@@ -315,6 +315,12 @@ void SIGNALS_GRID_TRICKS::doPopupSelection( wxCommandEvent& event )
 
         for( const wxString& signal : signals )
             m_parent->DoFourier( signal, fundamental );
+
+        // Nothing drains the console outside a simulation run.
+        if( !m_parent->IsSimConsoleShown() )
+            m_parent->ToggleSimConsole();
+
+        m_parent->FlushSimConsole();
     }
     else if( event.GetId() == GRIDTRICKS_ID_COPY )
     {
