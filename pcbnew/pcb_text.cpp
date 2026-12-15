@@ -155,9 +155,13 @@ bool PCB_TEXT::Deserialize( const kiapi::board::types::BoardText& boardText )
     SetIsKnockout( boardText.knockout() );
     SetLocked( boardText.locked() == types::LockedState::LS_LOCKED );
 
-    EDA_TEXT::Deserialize( boardText.text(), pcbIUScale );
-
     const types::Text& text = boardText.text();
+
+    EDA_TEXT::Deserialize( text, pcbIUScale );
+
+    // GetTextAngle() reads the footprint-relative angle, which EDA_TEXT::Deserialize leaves stale
+    if( text.has_attributes() )
+        SetTextAngle( EDA_TEXT::GetTextAngle() );
 
     SetPosition( UnpackVector2( text.position() ) );
     kiapi::common::UnpackCustomProperties( boardText.custom_properties(), *this );

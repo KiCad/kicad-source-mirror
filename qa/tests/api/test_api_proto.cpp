@@ -205,6 +205,25 @@ BOOST_AUTO_TEST_CASE( FootprintExcludeFromSimulationRoundTrip )
 }
 
 
+BOOST_AUTO_TEST_CASE( FootprintFieldAngleRoundTrip )
+{
+    BOARD     board;
+    FOOTPRINT footprint( &board );
+
+    footprint.SetOrientation( EDA_ANGLE( 30, DEGREES_T ) );
+    footprint.Reference().SetTextAngle( EDA_ANGLE( 120, DEGREES_T ) );
+
+    google::protobuf::Any proto;
+    footprint.Serialize( proto );
+
+    FOOTPRINT restored( &board );
+    BOOST_REQUIRE( restored.Deserialize( proto ) );
+
+    // Proto comparison misses this since the stale angle is not serialized
+    BOOST_CHECK_EQUAL( restored.Reference().GetTextAngle().AsDegrees(), 120.0 );
+}
+
+
 BOOST_AUTO_TEST_CASE( FootprintNetTieEscapedPadRoundTrip )
 {
     BOARD     board;
