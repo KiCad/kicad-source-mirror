@@ -56,6 +56,19 @@ static const char unit_text_inch[] = "## Unit = inches, Angle = deg.\n";
 static const double conv_unit_mm = 1.0 / pcbIUScale.IU_PER_MM;             // units = mm
 static const char unit_text_mm[] = "## Unit = mm, Angle = deg.\n";
 
+static wxString flattenToOneLine( const wxString& aText )
+{
+    wxString text = aText;
+
+    text.Replace( wxT( "\r\n" ), wxT( " " ) );
+    text.Replace( wxT( "\r" ), wxT( " " ) );
+    text.Replace( wxT( "\n" ), wxT( " " ) );
+    text.Replace( wxT( "\t" ), wxT( " " ) );
+
+    return text;
+}
+
+
 // Sort function use by GenerefootprintsPosition()
 // sort is made by side (layer) top layer first
 // then by reference increasing order
@@ -159,9 +172,9 @@ std::string PLACE_FILE_EXPORTER::GenPositionData()
 
         LIST_MOD item;
         item.m_Footprint = footprint;
-        item.m_Reference = footprint->Reference().GetShownText( false );
-        item.m_Value     = UnescapeString( footprint->GetFieldValueForVariant( m_variant,
-                                                               GetCanonicalFieldName( FIELD_T::VALUE ) ) );
+        item.m_Reference = flattenToOneLine( footprint->Reference().GetShownText( false ) );
+        item.m_Value     = flattenToOneLine( UnescapeString( footprint->GetFieldValueForVariant(
+                m_variant, GetCanonicalFieldName( FIELD_T::VALUE ) ) ) );
         item.m_Layer     = footprint->GetLayer();
 
         lenRefText = std::max( lenRefText, (int) item.m_Reference.length() );
