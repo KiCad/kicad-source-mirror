@@ -157,8 +157,8 @@ bool DRC_PROVIDER_TEXT_DIMS::Run()
                         if( outlineCount == 0 )
                             continue;           // ignore spaces
 
-                        for( ii = 0; ii < outlineCount; ++ii )
-                            holeCount += outlineGlyph->HoleCount( ii );
+                        for( int jj = 0; jj < outlineCount; ++jj )
+                            holeCount += outlineGlyph->HoleCount( jj );
 
                         SHAPE_POLY_SET poly = outlineGlyph->CloneDropTriangulation();
                         poly.Deflate( constraint.Value().Min() / 2, CORNER_STRATEGY::CHAMFER_ALL_CORNERS, ARC_LOW_DEF );
@@ -167,8 +167,8 @@ bool DRC_PROVIDER_TEXT_DIMS::Run()
                         int resultingOutlineCount = poly.OutlineCount();
                         int resultingHoleCount = 0;
 
-                        for( ii = 0; ii < resultingOutlineCount; ++ii )
-                            resultingHoleCount += poly.HoleCount( ii );
+                        for( int jj = 0; jj < resultingOutlineCount; ++jj )
+                            resultingHoleCount += poly.HoleCount( jj );
 
                         if( ( resultingOutlineCount != outlineCount )
                                 || ( resultingHoleCount != holeCount ) )
@@ -302,6 +302,10 @@ bool DRC_PROVIDER_TEXT_DIMS::Run()
                         if( !isOnBoard )
                             return true;
                     }
+
+                    // Center marks and empty table cells keep a text size but draw no text
+                    if( text->GetShownText( FOR_CANVAS ).IsEmpty() )
+                        return true;
 
                     if( m_drcEngine->IsErrorLimitExceeded( DRCE_LINE_WIDTH ) )
                         strikes++;
