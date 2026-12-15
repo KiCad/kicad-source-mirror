@@ -473,7 +473,8 @@ wxFileName EnsureDefaultProjectTemplate( const wxString& aBaseDir )
     wxFileName infoFile = metaDir;
     infoFile.SetFullName( METAFILE_INFO_HTML );
 
-    if( !infoFile.FileExists() )
+    // Skip anything already there, since opening a FIFO for writing blocks until a reader appears
+    if( !infoFile.Exists() )
     {
         wxFFile info( infoFile.GetFullPath(), wxT( "w" ) );
 
@@ -488,7 +489,7 @@ wxFileName EnsureDefaultProjectTemplate( const wxString& aBaseDir )
     wxFileName proFile = templatePath;
     proFile.SetFullName( wxT( "default.kicad_pro" ) );
 
-    if( !proFile.FileExists() )
+    if( !proFile.Exists() )
     {
         wxFFile proj( proFile.GetFullPath(), wxT( "w" ) );
 

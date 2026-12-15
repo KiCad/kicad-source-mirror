@@ -229,6 +229,8 @@ set( QA_COMMON_SRCS
     # Project template tests (source included directly since it's from kicad executable)
     test_project_template.cpp
     ${CMAKE_SOURCE_DIR}/kicad/project_template.cpp
+    test_project_tree_traverser.cpp
+    ${CMAKE_SOURCE_DIR}/kicad/project_tree_traverser.cpp
 
     # Project file tests
     test_import_proj_properties.cpp

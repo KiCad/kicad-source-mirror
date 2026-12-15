@@ -106,8 +106,9 @@ KICOMMON_API bool OpenPDF( const wxString& file );
  * @param aSrcPath is the full filename of the source.
  * @param[in] aDestPath is the full filename of the target.
  * @param[out] aErrors a wxString to *append* any errors to.
+ * @return true if the file was copied.
  */
-KICOMMON_API void KiCopyFile( const wxString& aSrcPath, const wxString& aDestPath,
+KICOMMON_API bool KiCopyFile( const wxString& aSrcPath, const wxString& aDestPath,
                               wxString& aErrors );
 
 /**

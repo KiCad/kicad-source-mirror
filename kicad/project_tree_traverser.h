@@ -55,6 +55,7 @@ private:
     wxString             m_projectName;
     wxString             m_newProjectDirPath;
     wxString             m_newProjectName;
+    wxString             m_newProjectDirPrefix; // m_newProjectDirPath ending in a separator
 
     wxFileName           m_newProjectFile;
     wxString             m_errors;
