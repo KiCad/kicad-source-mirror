@@ -125,6 +125,9 @@ public:
         {
             tail->updateList();
 
+            // updateList() can unlink the first vertex but never the tail it runs on
+            m_first = tail->next;
+
             // Each outline is one run of the shared ring, so its ends are where the user data changes
             m_outlineEnds.resize( aPolys.OutlineCount() );
 
@@ -216,13 +219,13 @@ public:
 
     void FindResults()
     {
-        if( m_vertices.empty() )
+        if( !m_first )
             return;
 
-        VERTEX* p = m_vertices.front().next;
+        VERTEX* p = m_first->next;
         std::set<VERTEX*> visited;
 
-        while( p != &m_vertices.front() )
+        while( p != m_first )
         {
             // Skip points that are concave
             if( !p->isEar() )
@@ -270,6 +273,7 @@ private:
     std::set<RESULTS>                        m_results;
     std::vector<std::vector<double>>         m_outlineDistances;
     std::vector<std::pair<VERTEX*, VERTEX*>> m_outlineEnds;
+    VERTEX*                                  m_first = nullptr;
     int                                      m_dist;
 };
 
