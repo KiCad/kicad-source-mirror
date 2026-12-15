@@ -1004,6 +1004,16 @@ public:
     */
     std::vector<PCB_SHAPE*> Recombine( bool aIsDryRun, int aMaxError );
 
+    /**
+     * Split the pad into an anchor and free graphical shapes, the inverse of Recombine().
+     *
+     * Bodies other than circles and rectangles are converted to a polygon shape so they can be edited.
+     *
+     * @param aMaxError the maximum error to allow for converting arcs to polygons
+     * @return the new shapes in board coordinates, parented to the footprint and owned by the caller
+     */
+    std::vector<PCB_SHAPE*> Explode( int aMaxError );
+
     wxString GetClass() const override
     {
         return wxT( "PAD" );
@@ -1186,6 +1196,9 @@ protected:
     }
 
 private:
+    // Make the pad a custom pad on a circular anchor with its old body as a primitive.
+    void convertBodyToPrimitive( PCB_LAYER_ID aStorageLayer, int aMaxError );
+
     const SHAPE_COMPOUND& buildEffectiveShape( PCB_LAYER_ID aLayer ) const;
 
     // Scale a primitive's runtime geometry to the current footprint scale, in the pad frame.

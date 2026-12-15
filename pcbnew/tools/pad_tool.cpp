@@ -1127,7 +1127,11 @@ int PAD_TOOL::EditPad( const TOOL_EVENT& aEvent )
         BOARD_COMMIT commit( frame() );
 
         commit.Modify( pad );
-        explodePad( pad, commit );
+
+        for( PCB_SHAPE* shape : pad->Explode( board()->GetDesignSettings().m_MaxError ) )
+            commit.Add( shape );
+
+        m_editPad = pad->m_Uuid;
         commit.Push( _( "Edit Pad" ) );
 
         m_toolMgr->RunAction( ACTIONS::selectionClear );
@@ -1243,56 +1247,6 @@ void PAD_TOOL::ExitPadEditMode()
     canvas()->ForceRefresh();
 
     frame()->GetInfoBar()->Dismiss();
-}
-
-
-void PAD_TOOL::explodePad( PAD* aPad, BOARD_COMMIT& aCommit )
-{
-    auto explodePrimitives =
-            [&]( PCB_LAYER_ID padstackStorageLayer, PCB_LAYER_ID targetBoardLayer )
-            {
-                if( aPad->GetShape( padstackStorageLayer ) == PAD_SHAPE::CUSTOM )
-                {
-                    for( const std::shared_ptr<PCB_SHAPE>& primitive : aPad->GetPrimitives( padstackStorageLayer ) )
-                    {
-                        PCB_SHAPE* shape = static_cast<PCB_SHAPE*>( primitive->Duplicate( true, &aCommit ) );
-
-                        shape->SetParent( board()->GetFirstFootprint() );
-                        shape->Rotate( VECTOR2I( 0, 0 ), aPad->GetOrientation() );
-                        shape->Move( aPad->ShapePos( padstackStorageLayer ) );
-                        shape->SetLayer( targetBoardLayer );
-
-                        if( shape->IsProxyItem() && shape->GetShape() == SHAPE_T::SEGMENT )
-                        {
-                            if( aPad->Padstack().ThermalSpokeWidth( padstackStorageLayer ).has_value() )
-                                shape->SetWidth( aPad->Padstack().ThermalSpokeWidth( padstackStorageLayer ).value() );
-                            else
-                                shape->SetWidth( pcbIUScale.mmToIU( ZONE_THERMAL_RELIEF_COPPER_WIDTH_MM ) );
-                        }
-
-                        aCommit.Add( shape );
-                    }
-
-                    aPad->SetShape( padstackStorageLayer, aPad->GetAnchorPadShape( padstackStorageLayer ) );
-                    aPad->DeletePrimitivesList( padstackStorageLayer );
-                }
-            };
-
-    if( aPad->Padstack().Mode() == PADSTACK::MODE::NORMAL )
-    {
-        explodePrimitives( PADSTACK::ALL_LAYERS, aPad->GetPrincipalLayer() );
-    }
-    else
-    {
-        aPad->Padstack().ForEachUniqueLayer(
-                [&]( PCB_LAYER_ID layer )
-                {
-                    explodePrimitives( layer, layer );
-                } );
-    }
-
-    aPad->SetFlags( ENTERED );
-    m_editPad = aPad->m_Uuid;
 }
 
 

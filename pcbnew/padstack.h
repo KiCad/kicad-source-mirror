@@ -245,6 +245,9 @@ public:
          */
         std::vector<std::shared_ptr<PCB_SHAPE>> custom_shapes;
 
+        /// Body that was replaced by a primitive while the pad is exploded in the footprint editor
+        std::optional<SHAPE_PROPS>              explode_original;
+
         bool operator==( const COPPER_LAYER_PROPS& aOther ) const;
         int Compare( const COPPER_LAYER_PROPS& aOther ) const;
 

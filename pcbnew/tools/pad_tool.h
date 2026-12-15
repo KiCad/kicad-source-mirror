@@ -93,8 +93,6 @@ private:
     /// Push pad settings from a pad to other pads on board or footprint.
     int pushPadSettings( const TOOL_EVENT& aEvent );
 
-    void explodePad( PAD* aPad, BOARD_COMMIT& aCommit );
-
     void enterPadEditMode();
 
 private:
