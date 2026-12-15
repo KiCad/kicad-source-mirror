@@ -41,7 +41,7 @@ PANEL_FP_EDITOR_COLOR_SETTINGS::PANEL_FP_EDITOR_COLOR_SETTINGS( wxWindow* aParen
 
     m_currentSettings = new COLOR_SETTINGS( *current );
 
-    createThemeList( cfg ? cfg->m_ColorTheme : DEFAULT_THEME );
+    createThemeList( current->GetFilename() );
 
     m_validLayers.push_back( F_Cu );
     m_validLayers.push_back( In1_Cu );  // "Internal Layers"

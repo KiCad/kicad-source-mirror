@@ -45,7 +45,8 @@ bool PANEL_PL_EDITOR_COLOR_SETTINGS::TransferDataToWindow()
     {
         int pos = m_themes->Append( settings->GetName(), static_cast<void*>( settings ) );
 
-        if( settings == current )
+        // A missing theme resolves to an unlisted copy, so match by file name
+        if( settings->GetFilename() == current->GetFilename() )
             m_themes->SetSelection( pos );
 
         m_themes->GetTextExtent( settings->GetName(), &width, &height );
