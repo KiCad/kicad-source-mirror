@@ -3135,8 +3135,46 @@ void ZONE_FILLER::connect_nearby_polys( SHAPE_POLY_SET& aPolys, double aDistance
                       return a.first > b.first;
                   } );
 
-        for( const auto& [vertex, pt] : vertices )
-            line.Insert( vertex + 1, pt );
+        if( line.ArcCount() > 0 )
+        {
+            for( const auto& [vertex, pt] : vertices )
+                line.Insert( vertex + 1, pt );
+
+            continue;
+        }
+
+        // One Insert() per point is quadratic on the single outline of a fractured plane
+        SHAPE_LINE_CHAIN rebuilt;
+        rebuilt.ReservePoints( line.PointCount() + vertices.size() );
+        rebuilt.SetClosed( line.IsClosed() );
+        rebuilt.SetWidth( line.Width() );
+
+        auto next = vertices.rbegin();
+
+        // Inserts at one index end up in reverse order
+        for( int ii = 0; ii < line.PointCount(); ++ii )
+        {
+            rebuilt.Append( line.CPoint( ii ), true );
+
+            if( ii + 1 == line.PointCount() )
+                break;
+
+            while( next != vertices.rend() && next->first == ii )
+            {
+                rebuilt.Append( next->second, true );
+                ++next;
+            }
+        }
+
+        // Inserts past the last point are Append() calls, which skip repeats and grow the cached box
+        *rebuilt.GetCachedBBox() = *line.GetCachedBBox();
+
+        const int endIndex = rebuilt.PointCount();
+
+        for( auto it = vertices.begin(); it != next.base(); ++it )
+            rebuilt.Insert( endIndex, it->second );
+
+        line = std::move( rebuilt );
     }
 }
 
