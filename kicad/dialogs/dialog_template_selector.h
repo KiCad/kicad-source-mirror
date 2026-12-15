@@ -172,6 +172,7 @@ protected:
 
     void OnFileSystemEvent( wxFileSystemWatcherEvent& event );
     void OnSysColourChanged( wxSysColourChangedEvent& event );
+    void OnActivate( wxActivateEvent& aEvent );
 
 private:
     class REFRESH_GUARD
@@ -224,6 +225,8 @@ private:
     wxTimer                                      m_refreshTimer;
     int                                          m_refreshPauseCount;
     bool                                         m_refreshPending;
+    bool                                         m_wasDeactivated;
+    wxDateTime                                   m_builtAt;
 
     wxFileSystemWatcher*                         m_watcher;
 

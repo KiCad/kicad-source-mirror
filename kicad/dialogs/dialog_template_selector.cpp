@@ -561,6 +561,7 @@ DIALOG_TEMPLATE_SELECTOR::DIALOG_TEMPLATE_SELECTOR( wxWindow* aParent, const wxP
         m_refreshTimer( this ),
         m_refreshPauseCount( 0 ),
         m_refreshPending( false ),
+        m_wasDeactivated( false ),
         m_watcher( nullptr ),
         m_webviewPanel( nullptr ),
         m_loadingExternalHtml( false ),
@@ -582,6 +583,9 @@ DIALOG_TEMPLATE_SELECTOR::DIALOG_TEMPLATE_SELECTOR( wxWindow* aParent, const wxP
     m_searchCtrl->ShowSearchButton( true );
     m_searchCtrl->ShowCancelButton( true );
 
+    // A restored search string fires no text event, so it would never filter the list
+    OptOut( m_searchCtrl );
+
     // The browsed-path label shrinks below its text width and ellipsizes, using the smaller
     // info font; neither is expressible in the form so they are applied to the base widget here.
     m_browsedPathLabel->SetFont( KIUI::GetInfoFont( this ) );
@@ -591,7 +595,11 @@ DIALOG_TEMPLATE_SELECTOR::DIALOG_TEMPLATE_SELECTOR( wxWindow* aParent, const wxP
     Bind( wxEVT_TIMER, &DIALOG_TEMPLATE_SELECTOR::OnRefreshTimer, this, m_refreshTimer.GetId() );
     Bind( wxEVT_FSWATCHER, &DIALOG_TEMPLATE_SELECTOR::OnFileSystemEvent, this );
     Bind( wxEVT_SYS_COLOUR_CHANGED, &DIALOG_TEMPLATE_SELECTOR::OnSysColourChanged, this );
+    Bind( wxEVT_ACTIVATE, &DIALOG_TEMPLATE_SELECTOR::OnActivate, this );
     m_scrolledTemplates->Bind( wxEVT_SIZE, &DIALOG_TEMPLATE_SELECTOR::OnScrolledTemplatesSize, this );
+
+    // The filter persists through KICAD_SETTINGS, whose value is checked against the browsed path below
+    OptOut( m_filterChoice );
 
     // Set initial filter based on saved setting
     KICAD_SETTINGS* settings = Pgm().GetSettingsManager().GetAppSettings<KICAD_SETTINGS>( "kicad" );
@@ -777,6 +785,8 @@ void DIALOG_TEMPLATE_SELECTOR::BuildTemplateList()
 
     m_templateWidgets.clear();
     m_templates.clear();
+
+    m_builtAt = wxDateTime::Now();
 
     auto scanDirectory =
             [this]( const wxString& aPath, TEMPLATE_WIDGET::CATEGORY aCategory )
@@ -1169,7 +1179,10 @@ void DIALOG_TEMPLATE_SELECTOR::SetupFileWatcher()
 
                 if( dir.DirExists() )
                 {
-                    m_watcher->Add( dir );
+                    // Reading a watched path raises an access event, which would refresh the list forever
+                    int events = wxFSW_EVENT_ALL & ~wxFSW_EVENT_ACCESS;
+
+                    m_watcher->Add( dir, events );
                     wxLogTrace( traceTemplateSelector, "Watching %s templates: %s", aLabel, aPath );
                 }
             };
@@ -1231,6 +1244,70 @@ void DIALOG_TEMPLATE_SELECTOR::OnFileSystemEvent( wxFileSystemWatcherEvent& even
                 m_refreshTimer.Stop();
                 m_refreshTimer.StartOnce( 500 );
             } );
+}
+
+
+void DIALOG_TEMPLATE_SELECTOR::OnActivate( wxActivateEvent& aEvent )
+{
+    aEvent.Skip();
+
+    // Template metadata is edited in other applications, so rescan when the user comes back
+    if( !aEvent.GetActive() )
+    {
+        m_wasDeactivated = true;
+        return;
+    }
+
+    if( !m_wasDeactivated )
+        return;
+
+    m_wasDeactivated = false;
+
+    wxLogNull logNo;
+    bool      changed = false;
+
+    auto isNew =
+            [this]( const wxFileName& aFile )
+            {
+                wxDateTime modified = aFile.GetModificationTime();
+
+                // Inclusive, since both times may be truncated to whole seconds
+                return modified.IsValid() && !modified.IsEarlierThan( m_builtAt );
+            };
+
+    for( const std::unique_ptr<PROJECT_TEMPLATE>& templ : m_templates )
+    {
+        wxString   metaPath = templ->GetHtmlFile().GetPath();
+        wxDateTime dirTime = wxFileName::DirName( metaPath ).GetModificationTime();
+        wxDir      dir;
+        wxString   name;
+
+        // The directory time catches deleted and renamed files, and a missing directory counts as changed
+        changed = !dirTime.IsValid() || !dirTime.IsEarlierThan( m_builtAt );
+
+        if( !changed && dir.Open( metaPath ) )
+        {
+            for( bool cont = dir.GetFirst( &name, wxEmptyString, wxDIR_FILES ); cont && !changed;
+                 cont = dir.GetNext( &name ) )
+            {
+                changed = isNew( wxFileName( metaPath, name ) );
+            }
+        }
+
+        if( changed )
+            break;
+    }
+
+    if( !changed )
+        return;
+
+    if( m_refreshPauseCount > 0 )
+    {
+        m_refreshPending = true;
+        return;
+    }
+
+    m_refreshTimer.StartOnce( 500 );
 }
 
 
@@ -1330,10 +1407,12 @@ void DIALOG_TEMPLATE_SELECTOR::RefreshTemplateList()
     m_selectedWidget = nullptr;
     m_selectedTemplate = nullptr;
 
+    // The recent list stays visible outside Preview, so drop entries whose template is gone
+    BuildMRUList();
     BuildTemplateList();
 
     if( !selectedPath.IsEmpty() )
-        SelectTemplateByPath( selectedPath );
+        SelectTemplateByPath( selectedPath, m_state != DialogState::Preview );
 }
 
 
