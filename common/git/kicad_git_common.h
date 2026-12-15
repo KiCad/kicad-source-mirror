@@ -865,13 +865,14 @@ APIEXPORT git_tree* ResolveRefToTree( git_repository* aRepo, const wxString& aRe
 
 
 /**
- * Refs to offer when comparing branches, base first and head second. Only refs that resolve are
- * listed. The base is main or master when it is not the current branch, else the current
- * branch's upstream. The head is the current branch, or HEAD when detached.
+ * Refs to offer when comparing branches: the default base first and the default head second,
+ * then every other branch and tag, newest first. Only refs that resolve are listed. The base is
+ * main or master when it is not the current branch, else the current branch's upstream. The head
+ * is the current branch, or HEAD when detached.
  *
  * The caller must hold the git action lock.
  */
-APIEXPORT std::vector<wxString> CompareBranchRefs( git_repository* aRepo );
+APIEXPORT std::vector<wxString> CompareBranchRefs( const KIGIT_COMMON& aCommon );
 
 
 /**

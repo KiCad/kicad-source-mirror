@@ -2571,16 +2571,17 @@ git_tree* ResolveRefToTree( git_repository* aRepo, const wxString& aRef )
 }
 
 
-std::vector<wxString> CompareBranchRefs( git_repository* aRepo )
+std::vector<wxString> CompareBranchRefs( const KIGIT_COMMON& aCommon )
 {
     std::vector<wxString> refs;
+    git_repository*       repo = aCommon.GetRepo();
 
-    if( !aRepo )
+    if( !repo )
         return refs;
 
     auto resolves = [&]( const wxString& aRef )
     {
-        return !aRef.IsEmpty() && KIGIT::GitTreePtr( ResolveRefToTree( aRepo, aRef ) ) != nullptr;
+        return !aRef.IsEmpty() && KIGIT::GitTreePtr( ResolveRefToTree( repo, aRef ) ) != nullptr;
     };
 
     auto add = [&]( const wxString& aRef )
@@ -2593,7 +2594,7 @@ std::vector<wxString> CompareBranchRefs( git_repository* aRepo )
     wxString       upstream;
     git_reference* head = nullptr;
 
-    if( git_repository_head( &head, aRepo ) == 0 )
+    if( git_repository_head( &head, repo ) == 0 )
     {
         KIGIT::GitReferencePtr headPtr( head );
 
@@ -2628,6 +2629,39 @@ std::vector<wxString> CompareBranchRefs( git_repository* aRepo )
     add( master );
     add( upstream );
     add( wxS( "HEAD" ) );
+
+    // Every other branch and tag, newest first.
+    auto newerFirst = []( const auto& aLeft, const auto& aRight )
+    {
+        // wxDateTime asserts on comparing an invalid date, so those sort last.
+        if( aLeft.when.IsValid() != aRight.when.IsValid() )
+            return aLeft.when.IsValid();
+
+        if( aLeft.when.IsValid() && aLeft.when != aRight.when )
+            return aLeft.when > aRight.when;
+
+        return aLeft.name < aRight.name;
+    };
+
+    std::vector<KIGIT_BRANCH_INFO> branches = aCommon.GetBranches();
+
+    std::sort( branches.begin(), branches.end(),
+               [&]( const KIGIT_BRANCH_INFO& aLeft, const KIGIT_BRANCH_INFO& aRight )
+               {
+                   if( aLeft.isRemote != aRight.isRemote )
+                       return !aLeft.isRemote;
+
+                   return newerFirst( aLeft, aRight );
+               } );
+
+    for( const KIGIT_BRANCH_INFO& branch : branches )
+        add( branch.name );
+
+    std::vector<KIGIT_TAG_INFO> tags = aCommon.GetTags();
+    std::sort( tags.begin(), tags.end(), newerFirst );
+
+    for( const KIGIT_TAG_INFO& tag : tags )
+        add( tag.name );
 
     return refs;
 }

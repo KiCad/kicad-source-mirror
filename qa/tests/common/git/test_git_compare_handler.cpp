@@ -32,7 +32,10 @@
 
 #include <git2.h>
 
+#include <algorithm>
+#include <iterator>
 #include <map>
+#include <set>
 
 #include <qa_utils/git_test_fixture.h>
 
@@ -201,6 +204,66 @@ BOOST_AUTO_TEST_CASE( CompareRefs_EmptyBaseComparesAgainstEmptyTree )
     BOOST_REQUIRE( byPath.count( wxT( "b.txt" ) ) );
     BOOST_CHECK( byPath[wxT( "a.txt" )] == KIGIT::FILE_CHANGE_STATUS::ADDED );
     BOOST_CHECK( byPath[wxT( "b.txt" )] == KIGIT::FILE_CHANGE_STATUS::ADDED );
+}
+
+
+/// Where aRef sits in the offered list, or -1.
+static int indexOf( const std::vector<wxString>& aRefs, const wxString& aRef )
+{
+    auto it = std::find( aRefs.begin(), aRefs.end(), aRef );
+
+    return it == aRefs.end() ? -1 : static_cast<int>( std::distance( aRefs.begin(), it ) );
+}
+
+
+BOOST_AUTO_TEST_CASE( CompareBranchRefs_OffersEveryBranchAndTag )
+{
+    KIGIT_COMMON common( repo() );
+
+    BOOST_REQUIRE( common.CreateBranch( wxT( "feature" ) ) );
+    BOOST_REQUIRE( common.CreateTag( wxT( "v1.0" ), wxT( "First release" ) ) );
+
+    std::vector<wxString> refs = KIGIT::CompareBranchRefs( common );
+
+    BOOST_CHECK( indexOf( refs, wxT( "master" ) ) >= 0 );
+    BOOST_CHECK( indexOf( refs, wxT( "feature" ) ) >= 0 );
+    BOOST_CHECK( indexOf( refs, wxT( "v1.0" ) ) >= 0 );
+    BOOST_CHECK( indexOf( refs, wxT( "HEAD" ) ) >= 0 );
+}
+
+
+BOOST_AUTO_TEST_CASE( CompareBranchRefs_PutsTheDefaultHeadFirst )
+{
+    KIGIT_COMMON common( repo() );
+
+    BOOST_REQUIRE( common.CreateBranch( wxT( "feature" ) ) );
+
+    std::vector<wxString> refs = KIGIT::CompareBranchRefs( common );
+
+    // No main and no upstream, so there is no default base and the current branch leads.
+    BOOST_REQUIRE( !refs.empty() );
+    BOOST_CHECK_EQUAL( refs.front(), wxT( "master" ) );
+}
+
+
+BOOST_AUTO_TEST_CASE( CompareBranchRefs_ListsEachRefOnce )
+{
+    KIGIT_COMMON common( repo() );
+
+    BOOST_REQUIRE( common.CreateTag( wxT( "v1.0" ), wxT( "First release" ) ) );
+
+    std::vector<wxString> refs = KIGIT::CompareBranchRefs( common );
+    std::set<wxString>    unique( refs.begin(), refs.end() );
+
+    BOOST_CHECK_EQUAL( refs.size(), unique.size() );
+}
+
+
+BOOST_AUTO_TEST_CASE( CompareBranchRefs_NoRepositoryOffersNothing )
+{
+    KIGIT_COMMON common( nullptr );
+
+    BOOST_CHECK( KIGIT::CompareBranchRefs( common ).empty() );
 }
 
 
