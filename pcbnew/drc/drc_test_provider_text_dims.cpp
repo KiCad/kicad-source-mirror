@@ -68,20 +68,15 @@ bool DRC_TEST_PROVIDER_TEXT_DIMS::Run()
     int       ii = 0;
 
     if( m_drcEngine->IsErrorLimitExceeded( DRCE_TEXT_HEIGHT )
-            && m_drcEngine->IsErrorLimitExceeded( DRCE_TEXT_THICKNESS ) )
+            && m_drcEngine->IsErrorLimitExceeded( DRCE_TEXT_THICKNESS )
+            && m_drcEngine->IsErrorLimitExceeded( DRCE_MIRRORED_TEXT_ON_FRONT_LAYER )
+            && m_drcEngine->IsErrorLimitExceeded( DRCE_NONMIRRORED_TEXT_ON_BACK_LAYER ) )
     {
-        REPORT_AUX( wxT( "Text dimension violations ignored. Tests not run." ) );
+        REPORT_AUX( wxT( "Text dimension and mirroring violations ignored. Tests not run." ) );
         return true;        // continue with other tests
     }
 
-    if( !m_drcEngine->HasRulesForConstraintType( TEXT_HEIGHT_CONSTRAINT )
-            && !m_drcEngine->HasRulesForConstraintType( TEXT_THICKNESS_CONSTRAINT ) )
-    {
-        REPORT_AUX( wxT( "No text height or text thickness constraints found. Tests not run." ) );
-        return true;        // continue with other tests
-    }
-
-    if( !reportPhase( _( "Checking text dimensions..." ) ) )
+    if( !reportPhase( _( "Checking text dimensions and mirroring..." ) ) )
         return false;       // DRC cancelled
 
     SHAPE_POLY_SET* boardShape = nullptr;
@@ -250,6 +245,18 @@ bool DRC_TEST_PROVIDER_TEXT_DIMS::Run()
                 return true;
             };
 
+    auto checkTextMirroring =
+            [&]( BOARD_ITEM* item, EDA_TEXT* text, bool isMirrored, int errorCode )
+                {
+                    if( text->IsMirrored() == isMirrored )
+                    {
+                        std::shared_ptr<DRC_ITEM> drcItem = DRC_ITEM::Create( errorCode );
+                        drcItem->SetItems( item );
+
+                        reportViolation( drcItem, item->GetPosition(), item->GetLayer() );
+                    }
+                };
+
     static const std::vector<KICAD_T> itemTypes = {
         PCB_FIELD_T,
         PCB_TEXT_T, PCB_TEXTBOX_T, PCB_TABLECELL_T,
@@ -313,7 +320,17 @@ bool DRC_TEST_PROVIDER_TEXT_DIMS::Run()
                     else
                         checkTextHeight( item, text );
 
-                    if( strikes >= 2 )
+                    if( m_drcEngine->IsErrorLimitExceeded( DRCE_MIRRORED_TEXT_ON_FRONT_LAYER ) )
+                        strikes++;
+                    else if( IsFrontLayer( item->GetLayer() ) )
+                        checkTextMirroring( item, text, true, DRCE_MIRRORED_TEXT_ON_FRONT_LAYER );
+
+                    if( m_drcEngine->IsErrorLimitExceeded( DRCE_NONMIRRORED_TEXT_ON_BACK_LAYER ) )
+                        strikes++;
+                    else if( IsBackLayer( item->GetLayer() ) )
+                        checkTextMirroring( item, text, false, DRCE_NONMIRRORED_TEXT_ON_BACK_LAYER );
+
+                    if( strikes >= 4 )
                         return false;
                 }
 
