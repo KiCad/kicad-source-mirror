@@ -965,9 +965,16 @@ bool SCH_SYMBOL::Deserialize( const kiapi::schematic::types::SchematicSymbolInst
         SetSchSymbolLibraryName( UnpackLibId( aSymbol.lib_id() ).Format() );
 
     SetPassthroughMode( FromProtoEnum<SCH_SYMBOL::PASSTHROUGH_MODE>( aSymbol.passthrough() ) );
-    SetOrientationProp( FromProtoEnum<SYMBOL_ORIENTATION_PROP>( aSymbol.transform().orientation() ) );
-    SetMirrorX( aSymbol.transform().mirror_x() );
-    SetMirrorY( aSymbol.transform().mirror_y() );
+    // The mirror flags are not independent matrix bits, so applying them separately loses 180 + mirror X.
+    int orientation = FromProtoEnum<SYMBOL_ORIENTATION_PROP>( aSymbol.transform().orientation() );
+
+    if( aSymbol.transform().mirror_x() )
+        orientation |= SYM_MIRROR_X;
+
+    if( aSymbol.transform().mirror_y() )
+        orientation |= SYM_MIRROR_Y;
+
+    SetOrientation( orientation );
 
     // Generally clients should not send symbols without definitions, but if they do as an update for
     // an existing symbol, it's better to skip deserialization than delete the existing definition,
