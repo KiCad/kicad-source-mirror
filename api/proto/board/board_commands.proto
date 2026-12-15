@@ -48,7 +48,8 @@ message BoardStackupResponse
 }
 
 // Changes the stackup for the given board according to the contents of the message (**not yet implemented**)
-// WARNING: any existing content on layers that are removed by this call is deleted.  This operation cannot be undone.
+// WARNING: any existing content on layers that are removed by this call is deleted, except for items owned by
+// footprints, which are kept.  This operation cannot be undone.
 // Returns BoardStackupResponse with the updated stackup, in normalized form
 message UpdateBoardStackup
 {
@@ -71,7 +72,8 @@ message BoardEnabledLayersResponse
 }
 
 // Changes which layers are enabled in the board stackup
-// WARNING: any existing content on layers that are removed by this call is deleted.  This operation cannot be undone.
+// WARNING: any existing content on layers that are removed by this call is deleted, except for items owned by
+// footprints, which are kept.  This operation cannot be undone.
 // Returns BoardEnabledLayersResponse with the updated layer set.
 message SetBoardEnabledLayers
 {

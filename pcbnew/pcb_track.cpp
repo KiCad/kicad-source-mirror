@@ -1912,6 +1912,8 @@ void PCB_VIA::SetLayer( PCB_LAYER_ID aLayer )
 
 void PCB_TRACK::SetLayerSet( const LSET& aLayerSet )
 {
+    SetHasSolderMask( false );
+
     aLayerSet.RunOnLayers(
             [&]( PCB_LAYER_ID layer )
             {

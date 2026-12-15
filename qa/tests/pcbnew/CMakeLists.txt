@@ -91,6 +91,7 @@ set( QA_PCBNEW_SRCS
     test_ref_suffix_split.cpp
     test_footprint_rescue_layer.cpp
     test_board_net_settings_listener.cpp
+    test_remove_layer_items.cpp
     test_issue24735.cpp
     test_issue24901.cpp
     test_issue24967.cpp
