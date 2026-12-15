@@ -80,6 +80,8 @@ enum class ODB_AUX_LAYER_TYPE
 };
 
 
+class PAD;
+
 namespace ODB
 {
 wxString GenODBString( const wxString& aStr );
@@ -91,6 +93,10 @@ wxString GenLegalComponentName( const wxString& aStr );
 wxString GenLegalEntityName( const wxString& aStr );
 
 void RemoveWhitespace( wxString& aStr );
+
+/// A copper-less SMD pad is a paste or mask aperture and carries no pin. A copper-less
+/// NPTH pad is a mechanical hole, which does.
+bool IsAperture( const PAD& aPad );
 
 wxString Double2String( double aVal );
 

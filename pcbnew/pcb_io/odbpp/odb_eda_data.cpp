@@ -241,17 +241,22 @@ void EDA_DATA::AddPackage( const FOOTPRINT* aFp )
     pkg->m_ymax = bbox.GetEnd().y;
     pkg->m_pitch = UINT64_MAX;
 
-    if( fp->Pads().size() < 2 )
+    std::vector<const PAD*> pins;
+
+    for( const PAD* pad : fp->Pads() )
+    {
+        if( !ODB::IsAperture( *pad ) )
+            pins.push_back( pad );
+    }
+
+    if( pins.size() < 2 )
         pkg->m_pitch = pcbIUScale.mmToIU( 1.0 ); // placeholder value
 
-    for( size_t i = 0; i < fp->Pads().size(); ++i )
+    for( size_t i = 0; i < pins.size(); ++i )
     {
-        const PAD* pad1 = fp->Pads()[i];
-
-        for( size_t j = i + 1; j < fp->Pads().size(); ++j )
+        for( size_t j = i + 1; j < pins.size(); ++j )
         {
-            const PAD*     pad2 = fp->Pads()[j];
-            const uint64_t pin_dist = ( pad1->GetCenter() - pad2->GetCenter() ).EuclideanNorm();
+            const uint64_t pin_dist = ( pins[i]->GetCenter() - pins[j]->GetCenter() ).EuclideanNorm();
             pkg->m_pitch = std::min( pkg->m_pitch, pin_dist );
         }
     }
@@ -287,7 +292,9 @@ void EDA_DATA::AddPackage( const FOOTPRINT* aFp )
     for( size_t i = 0; i < fp->Pads().size(); ++i )
     {
         const PAD* pad = fp->Pads()[i];
-        pkg->AddPin( pad, i );
+
+        if( !ODB::IsAperture( *pad ) )
+            pkg->AddPin( pad, i );
     }
 
     return;

@@ -760,9 +760,13 @@ void FEATURES_MANAGER::InitFeatureList( PCB_LAYER_ID aLayer, std::vector<BOARD_I
 
     auto add_pad = [&]( PAD* pad )
     {
-        auto iter = GetODBPlugin()->GetPadSubnetMap().find( pad );
+        const auto& subnetMap = GetODBPlugin()->GetPadSubnetMap();
+        const auto  iter = subnetMap.find( pad );
 
-        if( iter == GetODBPlugin()->GetPadSubnetMap().end() )
+        EDA_DATA::SUB_NET_TOEPRINT* subnet = iter != subnetMap.end() ? iter->second : nullptr;
+
+        // An aperture has no pin, so it has no subnet to hang its paste or mask feature on
+        if( !subnet && !ODB::IsAperture( *pad ) )
         {
             wxLogError( wxT( "Failed to get subnet top data" ) );
             return;
@@ -774,8 +778,12 @@ void FEATURES_MANAGER::InitFeatureList( PCB_LAYER_ID aLayer, std::vector<BOARD_I
 
             AddPadShape( *pad, aLayer );
 
-            iter->second->AddFeatureID( EDA_DATA::FEATURE_ID::TYPE::COPPER, m_layerName,
-                                        m_featuresList.size() - 1 );
+            if( subnet )
+            {
+                subnet->AddFeatureID( EDA_DATA::FEATURE_ID::TYPE::COPPER, m_layerName,
+                                      m_featuresList.size() - 1 );
+            }
+
             if( !m_featuresList.empty() )
                 AddSystemAttribute( *m_featuresList.back(), ODB_ATTR::PAD_USAGE::TOEPRINT );
 
@@ -802,11 +810,11 @@ void FEATURES_MANAGER::InitFeatureList( PCB_LAYER_ID aLayer, std::vector<BOARD_I
 
                 AddPadShape( dummy, aLayer );
 
-                if( pad->GetAttribute() == PAD_ATTRIB::PTH )
+                if( subnet && pad->GetAttribute() == PAD_ATTRIB::PTH )
                 {
                     // only plated holes link to subnet
-                    iter->second->AddFeatureID( EDA_DATA::FEATURE_ID::TYPE::HOLE, m_layerName,
-                                                m_featuresList.size() - 1 );
+                    subnet->AddFeatureID( EDA_DATA::FEATURE_ID::TYPE::HOLE, m_layerName,
+                                          m_featuresList.size() - 1 );
 
                     if( !m_featuresList.empty() )
                         AddSystemAttribute( *m_featuresList.back(), ODB_ATTR::DRILL::PLATED );

@@ -28,6 +28,7 @@
 #include "idf_helpers.h"
 #include "odb_defines.h"
 #include "pcb_io_odbpp.h"
+#include <pad.h>
 
 namespace ODB
 {
@@ -137,6 +138,12 @@ wxString GenLegalEntityName( const wxString& aStr )
     }
 
     return out;
+}
+
+
+bool IsAperture( const PAD& aPad )
+{
+    return aPad.GetAttribute() == PAD_ATTRIB::SMD && aPad.IsAperturePad();
 }
 
 
