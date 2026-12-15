@@ -23,6 +23,7 @@
 #include <board.h>
 #include <drc/drc_rtree.h>
 #include <footprint.h>
+#include <pad.h>
 #include <pcb_shape.h>
 #include <geometry/shape_segment.h>
 #include <properties/property_mgr.h>
@@ -91,6 +92,44 @@ BOOST_AUTO_TEST_CASE( PCBShapeCornerRadiusBreaksLibraryParity )
     // Scaling the placement scales the radius with it, so only the library value can be compared
     candidate.SetTransformScale( 2.0, 2.0 );
     BOOST_REQUIRE_EQUAL( edited->GetCornerRadius(), 200000 );
+    BOOST_CHECK( !candidate.FootprintNeedsUpdate( &reference ) );
+}
+
+
+// A custom pad's primitives are compared by their own test, so the corner radius has to be
+// checked there as well as in the footprint's graphic shapes
+BOOST_AUTO_TEST_CASE( PadPrimitiveCornerRadiusBreaksLibraryParity )
+{
+    BOARD     board;
+    FOOTPRINT reference( &board );
+    PAD*      pad = new PAD( &reference );
+
+    pad->SetPadstackMode( PADSTACK::MODE::NORMAL );
+    pad->SetNumber( "1" );
+    pad->SetAttribute( PAD_ATTRIB::SMD );
+    pad->SetLayerSet( LSET( { F_Cu } ) );
+    pad->SetSize( PADSTACK::ALL_LAYERS, VECTOR2I( 2000000, 2000000 ) );
+    pad->SetAnchorPadShape( PADSTACK::ALL_LAYERS, PAD_SHAPE::RECTANGLE );
+    pad->SetShape( PADSTACK::ALL_LAYERS, PAD_SHAPE::CUSTOM );
+
+    PCB_SHAPE* primitive = new PCB_SHAPE( pad, SHAPE_T::RECTANGLE );
+    primitive->SetStart( VECTOR2I( 0, 0 ) );
+    primitive->SetEnd( VECTOR2I( 4000000, 2000000 ) );
+    primitive->SetCornerRadius( 100000 );
+    pad->AddPrimitive( PADSTACK::ALL_LAYERS, primitive );
+
+    reference.Add( pad );
+
+    FOOTPRINT candidate( reference );
+    BOOST_REQUIRE( !candidate.FootprintNeedsUpdate( &reference ) );
+
+    PCB_SHAPE* edited = candidate.Pads().front()->GetPrimitives( PADSTACK::ALL_LAYERS ).front().get();
+    BOOST_REQUIRE_EQUAL( edited->GetLibraryCornerRadius(), 100000 );
+
+    edited->SetCornerRadius( 300000 );
+    BOOST_CHECK( candidate.FootprintNeedsUpdate( &reference ) );
+
+    edited->SetCornerRadius( 100000 );
     BOOST_CHECK( !candidate.FootprintNeedsUpdate( &reference ) );
 }
 

@@ -185,6 +185,7 @@ bool primitiveNeedsUpdate( const std::shared_ptr<PCB_SHAPE>& a,
 
         TEST_PT( aRect.GetOrigin(), bRect.GetOrigin(), "" );
         TEST_PT( aRect.GetEnd(), bRect.GetEnd(), "" );
+        TEST( a->GetLibraryCornerRadius(), b->GetLibraryCornerRadius(), "" );
         break;
     }
 
