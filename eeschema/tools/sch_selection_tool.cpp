@@ -699,6 +699,10 @@ bool SCH_SELECTION_TOOL::Init()
     netChainMenu->SetTool( this );
     m_menu->RegisterSubMenu( netChainMenu );
 
+    SELECTION_CONDITION netSelection = connectedSelection && schEditCondition && SCH_CONDITIONS::Idle;
+    SELECTION_CONDITION netChainSelection =
+            ( pinSelection || wireOrBusInSignal || symbolSelection ) && schEditCondition && SCH_CONDITIONS::Idle;
+
     // clang-format off
     menu.AddItem( ACTIONS::groupEnter,                  groupEnterCondition, 1 );
     menu.AddItem( ACTIONS::groupLeave,                  inGroupCondition,    1 );
@@ -738,15 +742,15 @@ bool SCH_SELECTION_TOOL::Init()
     menu.AddItem( SCH_ACTIONS::swapPinLabels,           multiplePinsSelection && schEditCondition && SCH_CONDITIONS::Idle, 250 );
     menu.AddItem( SCH_ACTIONS::swapUnitLabels,          multipleUnitsSelection && schEditCondition && SCH_CONDITIONS::Idle, 250 );
     menu.AddItem( SCH_ACTIONS::swapPins,                multiplePinsSelection && schEditCondition && SCH_CONDITIONS::Idle && allowPinSwaps, 250 );
-    menu.AddItem( SCH_ACTIONS::assignNetclass,          connectedSelection && SCH_CONDITIONS::Idle, 250 );
+    menu.AddItem( SCH_ACTIONS::assignNetclass,          netSelection, 250 );
     menu.AddItem( SCH_ACTIONS::createBusAlias,          multipleNetsSelection && SCH_CONDITIONS::Idle, 250 );
-    menu.AddItem( SCH_ACTIONS::findNetInInspector,      connectedSelection && SCH_CONDITIONS::Idle, 250 );
+    menu.AddItem( SCH_ACTIONS::findNetInInspector,      netSelection, 250 );
     menu.AddItem( SCH_ACTIONS::editPageNumber,          schEditSheetPageNumberCondition, 250 );
 
     menu.AddSeparator( 400 );
     menu.AddItem( SCH_ACTIONS::symbolProperties,        haveSymbol && SCH_CONDITIONS::Empty, 400 );
     menu.AddItem( SCH_ACTIONS::pinTable,                haveSymbol && SCH_CONDITIONS::Empty, 400 );
-    menu.AddMenu( netChainMenu.get(),                   ( pinSelection || wireOrBusInSignal || symbolSelection ) && SCH_CONDITIONS::Idle, 400 );
+    menu.AddMenu( netChainMenu.get(),                   netChainSelection, 400 );
 
     menu.AddSeparator( 1000 );
     m_frame->AddStandardSubMenus( *m_menu.get() );
