@@ -52,6 +52,29 @@ static const char unit_text_inch[] = "## Unit = inches, Angle = deg.\n";
 static const double conv_unit_mm = 1.0 / pcbIUScale.IU_PER_MM;             // units = mm
 static const char unit_text_mm[] = "## Unit = mm, Angle = deg.\n";
 
+static wxString flattenToOneLine( const wxString& aText )
+{
+    wxString text = aText;
+
+    text.Replace( wxT( "\r\n" ), wxT( " " ) );
+    text.Replace( wxT( "\r" ), wxT( " " ) );
+    text.Replace( wxT( "\n" ), wxT( " " ) );
+    text.Replace( wxT( "\t" ), wxT( " " ) );
+
+    return text;
+}
+
+
+static wxString quoteCsvField( const wxString& aText )
+{
+    wxString text = aText;
+
+    text.Replace( wxT( "\"" ), wxT( "\"\"" ) );
+
+    return wxT( "\"" ) + text + wxT( "\"" );
+}
+
+
 // Sort function use by GenerefootprintsPosition()
 // sort is made by side (layer) top layer first
 // then by reference increasing order
@@ -155,9 +178,9 @@ std::string PLACE_FILE_EXPORTER::GenPositionData()
 
         LIST_MOD item;
         item.m_Footprint = footprint;
-        item.m_Reference = footprint->Reference().GetShownText( RESOLVED );
-        item.m_Value     = UnescapeString( footprint->GetFieldValueForVariant( m_variant,
-                                                               GetDefaultFieldName( FIELD_T::VALUE, UNTRANSLATED ) ) );
+        item.m_Reference = flattenToOneLine( footprint->Reference().GetShownText( RESOLVED ) );
+        item.m_Value = flattenToOneLine( UnescapeString( footprint->GetFieldValueForVariant(
+                m_variant, GetDefaultFieldName( FIELD_T::VALUE, UNTRANSLATED ) ) ) );
         item.m_Layer     = footprint->GetLayer();
 
         lenRefText = std::max( lenRefText, (int) item.m_Reference.length() );
@@ -195,12 +218,12 @@ std::string PLACE_FILE_EXPORTER::GenPositionData()
             if( layer == B_Cu && m_negateBottomX )
                 footprint_pos.x = - footprint_pos.x;
 
-            wxLine = wxT( "\"" ) + list[ii].m_Reference;
-            wxLine << wxT( "\"" ) << csv_sep;
-            wxLine << wxT( "\"" ) << list[ii].m_Value;
-            wxLine << wxT( "\"" ) << csv_sep;
-            wxLine << wxT( "\"" ) << list[ii].m_Footprint->GetFPID().GetLibItemName().wx_str();
-            wxLine << wxT( "\"" ) << csv_sep;
+            wxLine = quoteCsvField( list[ii].m_Reference );
+            wxLine << csv_sep;
+            wxLine << quoteCsvField( list[ii].m_Value );
+            wxLine << csv_sep;
+            wxLine << quoteCsvField( list[ii].m_Footprint->GetFPID().GetLibItemName().wx_str() );
+            wxLine << csv_sep;
 
             wxLine << wxString::Format( wxT( "%f%c%f%c%f" ),
                                         footprint_pos.x * conv_unit,
