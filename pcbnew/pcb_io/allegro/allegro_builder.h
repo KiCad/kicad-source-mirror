@@ -367,6 +367,17 @@ private:
      */
     wxString resolveConstraintSetNameFromField( uint32_t aFieldKey ) const;
 
+    /**
+     * Process a net assignment block, creating the corresponding board items
+     * and adding them to the board and the newItems container.
+     *
+     * @param aAssign The net assignment block to process.
+     * @param aNetCode The KiCad net code corresponding to the Allegro net.
+     * @param newItems a container for the newly created board items.
+     */
+    void processNetAssignment( const BLK_0x04_NET_ASSIGNMENT& aAssign, int aNetCode,
+                               std::vector<BOARD_ITEM*>& newItems );
+
     void cacheFontDefs();
     void setupLayers();
     void createNets();

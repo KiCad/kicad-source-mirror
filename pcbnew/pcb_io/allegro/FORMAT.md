@@ -117,7 +117,7 @@ have 24 descriptors starting at offset 0x60.
 
 | Pos | Field               | Contents | Notes |
 |-----|---------------------|----------|-------|
-| 0   | m_LL_0x04           | 0x04 net assignments | Usually empty. Assignments are reached per net through NET.m_Assignment instead. |
+| 0   | m_LL_0x04_Unassigned | 0x04 net assignments | Holds assignments for items on no net. Empty when the board has no such items. Assignments on a net are reached through NET.m_Assignment instead.
 | 1   | m_LL_0x06           | 0x06 component definitions | |
 | 2   | m_LL_0x0C           | 0x0C pin definitions | |
 | 3   | m_LL_Shapes         | 0x28 shapes | |

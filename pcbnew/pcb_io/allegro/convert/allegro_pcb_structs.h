@@ -331,7 +331,7 @@ struct FILE_HEADER
     COND_GE<FMT_VER::V_180, std::array<uint32_t, 9>> m_Unknown2h_V18;
 
     // Linked lists grouping top-level elements by type
-    LINKED_LIST m_LL_0x04;              // Net assignments
+    LINKED_LIST m_LL_0x04_Unassigned;   // Net assignments
     LINKED_LIST m_LL_0x06;              // Component definitions
     LINKED_LIST m_LL_0x0C;              // Pin definitions
     LINKED_LIST m_LL_Shapes;            // Shape segments (0x0E) and shapes (0x28)

@@ -228,7 +228,7 @@ std::unique_ptr<ALLEGRO::FILE_HEADER> HEADER_PARSER::ParseHeader()
 
     ReadCond( m_stream, m_fmtVer, header->m_Unknown2h_V18 );
 
-    header->m_LL_0x04 = ReadLL( m_stream );
+    header->m_LL_0x04_Unassigned = ReadLL( m_stream );
     header->m_LL_0x06 = ReadLL( m_stream );
     header->m_LL_0x0C = ReadLL( m_stream );
     header->m_LL_Shapes = ReadLL( m_stream );
@@ -2946,7 +2946,7 @@ std::unique_ptr<BRD_DB> ALLEGRO::PARSER::Parse()
         {
             wxLogTrace( traceAllegroParser, "Header linked lists (ver=%#010x):", board->m_Header->m_Magic );
 
-            dumpLL( "0x04", board->m_Header->m_LL_0x04 );
+            dumpLL( "0x04", board->m_Header->m_LL_0x04_Unassigned );
             dumpLL( "0x06", board->m_Header->m_LL_0x06 );
             dumpLL( "0x0C", board->m_Header->m_LL_0x0C );
             dumpLL( "Shapes", board->m_Header->m_LL_Shapes );

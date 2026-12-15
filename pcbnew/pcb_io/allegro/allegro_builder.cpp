@@ -4151,19 +4151,96 @@ std::unique_ptr<BOARD_ITEM> BOARD_BUILDER::buildVia( const BLK_0x33_VIA& aViaDat
 }
 
 
+void BOARD_BUILDER::processNetAssignment( const BLK_0x04_NET_ASSIGNMENT& aAssign, int aNetCode,
+                                          std::vector<BOARD_ITEM*>& newItems )
+{
+    // Walk the 0x05/0x32/... list
+    LL_WALKER connWalker{ aAssign.m_ConnItem, aAssign.m_Key, m_brdDb };
+
+    for( const BLOCK_BASE* connItemBlock : connWalker )
+    {
+        const uint8_t connType = connItemBlock->GetBlockType();
+
+        // One connected item can be multiple KiCad objects, e.g.
+        // 0x05 track -> list of segments/arcs
+        std::vector<std::unique_ptr<BOARD_ITEM>> newItemList;
+
+        switch( connType )
+        {
+        // Track
+        case 0x05:
+        {
+            const BLK_0x05_TRACK& trackData = BlockDataAs<BLK_0x05_TRACK>( *connItemBlock );
+            newItemList = buildTrack( trackData, aNetCode );
+            break;
+        }
+        case 0x33:
+        {
+            const BLK_0x33_VIA& viaData = BlockDataAs<BLK_0x33_VIA>( *connItemBlock );
+
+            // A via whose padstack is missing has nothing to place
+            if( std::unique_ptr<BOARD_ITEM> via = buildVia( viaData, aNetCode ) )
+                newItemList.push_back( std::move( via ) );
+
+            break;
+        }
+        case 0x32:
+        {
+            // This is a pad in a footprint - we don't need to handle this here, as we do all the
+            // footprint pads, connected or not, in the footprint step.
+            break;
+        }
+        case 0x28:
+        {
+            // 0x28 shapes on the net chain are computed copper fills.
+            // Collect them for teardrop and polygon import.
+            const BLK_0x28_SHAPE& fillShape = BlockDataAs<BLK_0x28_SHAPE>( *connItemBlock );
+
+            PCB_LAYER_ID fillLayer = getLayer( fillShape.m_Layer );
+
+            if( fillLayer != UNDEFINED_LAYER )
+                m_zoneFillShapes[fillShape.m_Key] = { &fillShape, aNetCode, fillLayer };
+
+            break;
+        }
+        case 0x2E:
+        default: wxLogTrace( traceAllegroBuilder, "  Unhandled connected item code: %#04x", (int) connType );
+        }
+
+        uint32_t idSeq = 0;
+
+        for( std::unique_ptr<BOARD_ITEM>& newItem : newItemList )
+        {
+            stampIds( *newItem, connItemBlock->GetKey(), idSeq );
+            newItems.push_back( newItem.get() );
+            m_board.Add( newItem.release(), ADD_MODE::BULK_APPEND, true );
+        }
+    }
+};
+
+
 void BOARD_BUILDER::createTracks()
 {
     wxLogTrace( traceAllegroBuilder, "Creating tracks, vias, and other routed items" );
 
     std::vector<BOARD_ITEM*> newItems;
 
-    // We need to walk this list again - we could do this all in createNets, but this seems tidier.
-    TYPED_LL_WALKER<BLK_0x1B_NET> netWalker{ m_brdDb.m_Header->m_LL_0x1B_Nets, m_brdDb, MISMATCH_POLICY::REPORT };
-    netWalker.SetMismatchReporter(
+    const auto netMismatchReporter =
             [this]( uint8_t aType, const BLOCK_BASE& aBlock )
             {
                 reportUnexpectedBlockType( aType, BLK_0x1B_NET::BLOCK_TYPE_CODE, 0, aBlock.GetOffset(), "Net" );
-            } );
+            };
+
+    const auto assignmentMismatchReporter =
+            [this]( uint8_t aType, const BLOCK_BASE& aBlock )
+            {
+                reportUnexpectedBlockType( aType, BLK_0x04_NET_ASSIGNMENT::BLOCK_TYPE_CODE, 0, aBlock.GetOffset(),
+                                        "Net assignment" );
+            };
+
+    // We need to walk this list again - we could do this all in createNets, but this seems tidier.
+    TYPED_LL_WALKER<BLK_0x1B_NET> netWalker{ m_brdDb.m_Header->m_LL_0x1B_Nets, m_brdDb, MISMATCH_POLICY::REPORT };
+    netWalker.SetMismatchReporter( netMismatchReporter );
 
     for( const BLK_0x1B_NET& net : netWalker )
     {
@@ -4176,79 +4253,20 @@ void BOARD_BUILDER::createTracks()
 
         TYPED_LL_WALKER<BLK_0x04_NET_ASSIGNMENT> assignmentWalker{ net.m_Assignment, net.m_Key, m_brdDb,
                                                                    MISMATCH_POLICY::REPORT };
-        assignmentWalker.SetMismatchReporter(
-                [this]( uint8_t aType, const BLOCK_BASE& aBlock )
-                {
-                    reportUnexpectedBlockType( aType, 0x04, 0, aBlock.GetOffset(), "Net assignment" );
-                } );
+        assignmentWalker.SetMismatchReporter( assignmentMismatchReporter );
 
         for( const BLK_0x04_NET_ASSIGNMENT& assign : assignmentWalker )
-        {
-            // Walk the 0x05/0x32/... list
-            LL_WALKER connWalker{ assign.m_ConnItem, assign.m_Key, m_brdDb };
-
-            for( const BLOCK_BASE* connItemBlock : connWalker )
-            {
-                const uint8_t connType = connItemBlock->GetBlockType();
-
-                // One connected item can be multiple KiCad objects, e.g.
-                // 0x05 track -> list of segments/arcs
-                std::vector<std::unique_ptr<BOARD_ITEM>> newItemList;
-
-                switch( connType )
-                {
-                // Track
-                case 0x05:
-                {
-                    const BLK_0x05_TRACK& trackData = BlockDataAs<BLK_0x05_TRACK>( *connItemBlock );
-                    newItemList = buildTrack( trackData, netCode );
-                    break;
-                }
-                case 0x33:
-                {
-                    const BLK_0x33_VIA& viaData = BlockDataAs<BLK_0x33_VIA>( *connItemBlock );
-
-                    // A via whose padstack is missing has nothing to place
-                    if( std::unique_ptr<BOARD_ITEM> via = buildVia( viaData, netCode ) )
-                        newItemList.push_back( std::move( via ) );
-
-                    break;
-                }
-                case 0x32:
-                {
-                    // This is a pad in a footprint - we don't need to handle this here, as we do all the footprint
-                    // pads, connected or not, in the footprint step.
-                    break;
-                }
-                case 0x28:
-                {
-                    // 0x28 shapes on the net chain are computed copper fills.
-                    // Collect them for teardrop and polygon import.
-                    const BLK_0x28_SHAPE& fillShape = BlockDataAs<BLK_0x28_SHAPE>( *connItemBlock );
-
-                    PCB_LAYER_ID fillLayer = getLayer( fillShape.m_Layer );
-
-                    if( fillLayer != UNDEFINED_LAYER )
-                        m_zoneFillShapes[fillShape.m_Key] = { &fillShape, netCode, fillLayer };
-
-                    break;
-                }
-                case 0x2E:
-                default:
-                    wxLogTrace( traceAllegroBuilder, "  Unhandled connected item code: %#04x", (int) connType );
-                }
-
-                uint32_t idSeq = 0;
-
-                for( std::unique_ptr<BOARD_ITEM>& newItem : newItemList )
-                {
-                    stampIds( *newItem, connItemBlock->GetKey(), idSeq );
-                    newItems.push_back( newItem.get() );
-                    m_board.Add( newItem.release(), ADD_MODE::BULK_APPEND, true );
-                }
-            }
-        }
+            processNetAssignment( assign, netCode, newItems );
     }
+
+    // Assignments whose items are on no net are not reachable from any 0x1B net. They hang off
+    // the header's 0x04 list instead.
+    TYPED_LL_WALKER<BLK_0x04_NET_ASSIGNMENT> unassignedWalker{ m_brdDb.m_Header->m_LL_0x04_Unassigned, m_brdDb,
+                                                               MISMATCH_POLICY::REPORT };
+    unassignedWalker.SetMismatchReporter( assignmentMismatchReporter );
+
+    for( const BLK_0x04_NET_ASSIGNMENT& assign : unassignedWalker )
+        processNetAssignment( assign, NETINFO_LIST::UNCONNECTED, newItems );
 
     m_board.FinalizeBulkAdd( newItems );
 
