@@ -1645,8 +1645,6 @@ HANDLER_RESULT<FlipItemsResponse> API_HANDLER_PCB::handleFlipItems( const HANDLE
 
     BOARD_COMMIT* commit = static_cast<BOARD_COMMIT*>( getCurrentCommit( aCtx.ClientName ) );
 
-    bool anyModified = false;
-
     for( const types::KIID& id : aCtx.Request.items() )
     {
         ItemFlipResult* result = response.add_flipped_items();
@@ -1709,8 +1707,6 @@ HANDLER_RESULT<FlipItemsResponse> API_HANDLER_PCB::handleFlipItems( const HANDLE
         if( boardItem->Type() == PCB_FOOTPRINT_T )
             static_cast<FOOTPRINT*>( boardItem )->InvalidateComponentClassCache();
 
-        anyModified = true;
-
         google::protobuf::Any itemBuf;
         boardItem->Serialize( itemBuf );
         *result->mutable_item() = std::move( itemBuf );
@@ -1720,7 +1716,7 @@ HANDLER_RESULT<FlipItemsResponse> API_HANDLER_PCB::handleFlipItems( const HANDLE
 
     response.set_status( ItemRequestStatus::IRS_OK );
 
-    if( anyModified && !m_activeClients.count( aCtx.ClientName ) )
+    if( !m_activeClients.count( aCtx.ClientName ) )
         pushCurrentCommit( aCtx.ClientName, _( "Flipped items via API" ) );
 
     return response;
