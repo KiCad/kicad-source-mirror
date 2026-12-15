@@ -233,7 +233,7 @@ void SCH_CONNECTION::Reset()
     m_subgraph_code = 0;
     m_vector_start = 0;
     m_vector_end = 0;
-    m_vector_index = 0;
+    m_vector_index = -1;
     m_vector_prefix.Empty();
 }
 

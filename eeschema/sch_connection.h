@@ -292,7 +292,7 @@ private:
 
     int m_subgraph_code;    ///< Groups directly-connected items
 
-    long m_vector_index;    ///< Index of bus vector member nets
+    long m_vector_index;    ///< Index within a bus vector, -1 if not a vector member
 
     long m_vector_start;    ///< Highest member of a vector bus
 
