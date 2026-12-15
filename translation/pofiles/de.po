@@ -43,7 +43,7 @@ msgstr ""
 "Project-Id-Version: KiCad i18n Deutsch\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:01-0700\n"
-"PO-Revision-Date: 2026-12-15 07:32+0000\n"
+"PO-Revision-Date: 2026-12-16 05:20+0000\n"
 "Last-Translator: \"Pferd O.\" <pferdob@users.noreply.hosted.weblate.org>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/kicad/master-"
 "source/de/>\n"
@@ -56132,8 +56132,8 @@ msgid ""
 "Remove from the board unlocked footprints which are not linked to a "
 "schematic symbol."
 msgstr ""
-"Entfernen von nicht gesperrten Footprints von der Platine, die nicht mit "
-"einem Schaltplansymbol verknüpft sind."
+"Nicht gesperrte Footprints, die nicht mit einem Schaltplansymbol verknüpft "
+"sind, von der Platine entfernen."
 
 #: pcbnew/dialogs/dialog_update_pcb_base.cpp:72
 msgid "Update footprint fields from symbols"
@@ -56141,7 +56141,7 @@ msgstr "Footprintfelder aus Symbolen aktualisieren"
 
 #: pcbnew/dialogs/dialog_update_pcb_base.cpp:76
 msgid "Remove footprint fields not found in symbols"
-msgstr "Entferne Footprint-Felder, die nicht im Symbol vorkommen"
+msgstr "Footprintfelder entfernen, die nicht in den Symbolen vorkommen"
 
 #: pcbnew/dialogs/dialog_update_pcb_base.h:58
 msgid "Update PCB from Schematic"
@@ -56216,7 +56216,7 @@ msgstr "Footprint-Bedingung hinzufügen"
 
 #: pcbnew/dialogs/panel_assign_component_classes.cpp:364
 msgid "Add Side Condition"
-msgstr "Nebenbedingung hinzufügen"
+msgstr "Seitenbedingung hinzufügen"
 
 #: pcbnew/dialogs/panel_assign_component_classes.cpp:365
 msgid "Add Rotation Condition"
@@ -56228,11 +56228,11 @@ msgstr "Footprint-Feldwert-Bedingung hinzufügen"
 
 #: pcbnew/dialogs/panel_assign_component_classes.cpp:367
 msgid "Add Sheet Condition"
-msgstr "Schaltplanseiten-Bedingung hinzufügen"
+msgstr "Schaltplanblatt-Bedingung hinzufügen"
 
 #: pcbnew/dialogs/panel_assign_component_classes.cpp:368
 msgid "Add Custom Expression Condition"
-msgstr "Benutzerdefinierte-Bedingung hinzufügen"
+msgstr "Bedingung mit benutzerdefiniertem Ausdruck hinzufügen"
 
 #: pcbnew/dialogs/panel_assign_component_classes.cpp:561
 #: pcbnew/dialogs/panel_assign_component_classes.cpp:614
@@ -56250,7 +56250,7 @@ msgstr "Referenzen aus Auswahl importieren"
 
 #: pcbnew/dialogs/panel_assign_component_classes_base.cpp:19
 msgid "Assign component class per sheet"
-msgstr "Bauteilklassen pro Schaltplanseite zuweisen"
+msgstr "Bauteilklasse pro Schaltplanblatt zuweisen"
 
 #: pcbnew/dialogs/panel_assign_component_classes_base.cpp:28
 msgid "Custom Assignments:"
@@ -56281,7 +56281,7 @@ msgstr "Passende Footprints hervorheben"
 
 #: pcbnew/dialogs/panel_assign_component_classes_base.cpp:116
 msgid "Match all"
-msgstr "Übereinstimmung mit allen/-m"
+msgstr "Übereinstimmung mit allen"
 
 #: pcbnew/dialogs/panel_assign_component_classes_base.cpp:120
 msgid "Match any"
@@ -56313,7 +56313,7 @@ msgstr "Schaltplanblattname:"
 
 #: pcbnew/dialogs/panel_display_options_base.cpp:41
 msgid "Use via color for normal through hole padstacks"
-msgstr "Verwende Via-Farben für normale Durchsteck-Padstacks"
+msgstr "Via-Farbe für normale Durchsteck-Padstacks verwenden"
 
 #: pcbnew/dialogs/panel_display_options_base.cpp:47
 msgid "Clearance Outlines"
@@ -56370,11 +56370,11 @@ msgstr "Padnummern anzeigen"
 
 #: pcbnew/dialogs/panel_display_options_base.cpp:148
 msgid "Show all fields when parent footprint is selected"
-msgstr "Alle Felder anzeigen, wenn Footprint ausgewählt ist"
+msgstr "Alle Felder anzeigen, wenn der übergeordnete Footprint ausgewählt ist"
 
 #: pcbnew/dialogs/panel_display_options_base.cpp:168
 msgid "Select/highlight objects corresponding to schematic selection"
-msgstr "Objektauswahl/-hervorhebung entsprechend der Auswahl im Schaltplan"
+msgstr "Objekte entsprechend der Auswahl im Schaltplan auswählen/hervorheben"
 
 #: pcbnew/dialogs/panel_display_options_base.cpp:170
 msgid "Highlight footprints corresponding to selected symbols"
@@ -56388,7 +56388,7 @@ msgstr ""
 
 #: pcbnew/dialogs/panel_display_options_base.cpp:186
 msgid "Highlight nets when they are highlighted in the schematic editor"
-msgstr "Markieren Sie Netze, wenn sie im Schaltplaneditor hervorgehoben sind"
+msgstr "Netze hervorheben, wenn sie im Schaltplaneditor hervorgehoben sind"
 
 #: pcbnew/dialogs/panel_display_options_base.cpp:196
 msgid "Refresh 3D view automatically"
@@ -56409,7 +56409,7 @@ msgstr "Bohrtabellenvorlage importieren"
 #: pcbnew/dialogs/panel_drill_chart_options.cpp:114
 #: pcbnew/dialogs/panel_drill_chart_options.cpp:146
 msgid "Drill chart templates"
-msgstr "Bohrtabellen-Vorlagen"
+msgstr "Bohrtabellenvorlagen"
 
 #: pcbnew/dialogs/panel_drill_chart_options.cpp:145
 msgid "Export Drill Chart Template"
@@ -56449,7 +56449,7 @@ msgstr "Schlitzform"
 #: pcbnew/dialogs/panel_setup_drill_chart_base.cpp:27
 #: pcbnew/drill/drill_chart_template.cpp:44
 msgid "Plating"
-msgstr "Beschichtung"
+msgstr "Metallisierung"
 
 #: pcbnew/dialogs/panel_drill_chart_options_base.cpp:65
 #: pcbnew/dialogs/panel_setup_drill_chart_base.cpp:27
@@ -56479,7 +56479,9 @@ msgstr "Nachbearbeitung"
 
 #: pcbnew/dialogs/panel_drill_chart_options_base.cpp:68
 msgid "Grouping is shared by every drill chart and drill map on the board"
-msgstr "Gruppierung gilt für jede Bohrtabelle und Bohrplan auf der Platine"
+msgstr ""
+"Die Gruppierung gilt gemeinsam für alle Bohrtabellen und Bohrpläne der "
+"Platine"
 
 #: pcbnew/dialogs/panel_drill_chart_options_base.cpp:82
 msgid "Import Template..."
@@ -56500,8 +56502,8 @@ msgstr "Schrittweite für &Drehbefehle:"
 #: pcbnew/dialogs/panel_edit_options_base.cpp:44
 msgid "Set increment (in degrees) for context menu and hotkey rotation."
 msgstr ""
-"Einstellung der Winkelschrittweite (in °) bei Drehung über das Kontextmenü "
-"oder Hotkey."
+"Schrittweite (in Grad) für das Drehen über Kontextmenü und Tastaturbefehl "
+"festlegen."
 
 #: pcbnew/dialogs/panel_edit_options_base.cpp:80
 msgid "Track mouse-drag mode:"
@@ -56593,8 +56595,7 @@ msgstr "Umriss zeichnen, um die Blattgröße anzuzeigen."
 
 #: pcbnew/dialogs/panel_edit_options_base.cpp:360
 msgid "Show courtyard collisions when moving/dragging"
-msgstr ""
-"Kollisionen zwischen Abstandsflächen beim Bewegen oder Verschieben anzeigen"
+msgstr "Kollisionen zwischen Abstandsflächen beim Verschieben/Ziehen anzeigen"
 
 #: pcbnew/dialogs/panel_edit_options_base.cpp:364
 msgid "Automatically refill zones"
@@ -56808,11 +56809,11 @@ msgstr ""
 
 #: pcbnew/dialogs/panel_fab_export_content_base.cpp:81
 msgid "One package per variant"
-msgstr "Ein Gehäuse pro Variante"
+msgstr "Ein Paket pro Variante"
 
 #: pcbnew/dialogs/panel_fab_export_content_base.cpp:81
 msgid "One package, all variants inside"
-msgstr "Ein Gehäuse, alle Varianten enthalten"
+msgstr "Ein Paket mit allen Varianten"
 
 #: pcbnew/dialogs/panel_fab_export_content_base.cpp:83
 msgid "Variant output"
@@ -56820,7 +56821,7 @@ msgstr "Variantenausgabe"
 
 #: pcbnew/dialogs/panel_fab_export_content_base.cpp:87
 msgid "${VARIANT} is replaced per package"
-msgstr "${VARIANT} wird pro Gehäuse ersetzt"
+msgstr "${VARIANT} wird pro Paket ersetzt"
 
 #: pcbnew/dialogs/panel_fab_export_content_base.cpp:91
 msgid "Includes:"
@@ -56861,8 +56862,8 @@ msgid ""
 "%s: Incorrect line width.\n"
 "It must be between %s and %s"
 msgstr ""
-"%s: Ungültige Zeilenbreite.\n"
-"Die Zeilenbreite muss zwischen %s und %s liegen"
+"%s: Ungültige Linienbreite.\n"
+"Die Linienbreite muss zwischen %s und %s liegen"
 
 #: pcbnew/dialogs/panel_fp_editor_graphics_defaults.cpp:228
 #: pcbnew/dialogs/panel_setup_text_and_graphics.cpp:228
@@ -56882,7 +56883,7 @@ msgid ""
 "It will be truncated to %s"
 msgstr ""
 "%s: Die Schriftstärke ist zu groß.\n"
-"Sie wird auf %s begrenzt."
+"Sie wird auf %s begrenzt"
 
 #: pcbnew/dialogs/panel_fp_editor_graphics_defaults.cpp:254
 #: pcbnew/dialogs/panel_setup_text_and_graphics.cpp:253
@@ -56892,12 +56893,12 @@ msgid ""
 "It will be truncated to %s"
 msgstr ""
 "%s: Die Schriftstärke ist zu gering.\n"
-"Sie wird auf %s begrenzt."
+"Sie wird auf %s begrenzt"
 
 #: pcbnew/dialogs/panel_fp_editor_graphics_defaults.cpp:280
 #: pcbnew/dialogs/panel_setup_text_and_graphics.cpp:279
 msgid "Parameter error"
-msgstr "Parameter-Fehler"
+msgstr "Parameterfehler"
 
 #: pcbnew/dialogs/panel_fp_editor_graphics_defaults_base.cpp:26
 msgid "Default Properties for New Graphic Items"
@@ -56918,16 +56919,16 @@ msgstr ""
 #: pcbnew/dialogs/panel_fp_lib_table.cpp:611
 #, c-format
 msgid "Failed to save footprint library file '%s'."
-msgstr "Fehler beim Speichern der Symbolbibliotheksdatei \"%s\"."
+msgstr "Fehler beim Speichern der Footprintbibliotheksdatei \"%s\"."
 
 #: pcbnew/dialogs/panel_fp_lib_table.cpp:655
 msgid "Select Library Table"
-msgstr "Bauteilbibliothekstabelle"
+msgstr "Bibliothekstabelle auswählen"
 
 #: pcbnew/dialogs/panel_fp_properties_3d_model.cpp:220
 #: pcbnew/dialogs/panel_fp_properties_3d_model_base.cpp:169
 msgid "Courtyard layer"
-msgstr "Abstandsflächen-Lage"
+msgstr "Abstandsflächenlage"
 
 #: pcbnew/dialogs/panel_fp_properties_3d_model.cpp:221
 #: pcbnew/dialogs/panel_fp_properties_3d_model_base.cpp:169
@@ -56960,7 +56961,7 @@ msgstr "Bauteilhöhe muss größer als Null sein."
 
 #: pcbnew/dialogs/panel_fp_properties_3d_model.cpp:295
 msgid "Standoff height must be less than the overall height."
-msgstr "Der Abstand muss kleiner als die Gesamthöhe sein."
+msgstr "Abstandshöhe muss kleiner als die Gesamthöhe sein."
 
 #: pcbnew/dialogs/panel_fp_properties_3d_model.cpp:631
 #, c-format
@@ -56969,7 +56970,7 @@ msgstr "Alle unterstützten Formate (%s)"
 
 #: pcbnew/dialogs/panel_fp_properties_3d_model.cpp:643
 msgid "Select 3D Model"
-msgstr "Auswahl des 3D-Modells"
+msgstr "3D-Modell auswählen"
 
 #: pcbnew/dialogs/panel_fp_properties_3d_model.cpp:691
 msgid "Error adding 3D model"
@@ -57037,7 +57038,7 @@ msgstr "Ordner wählen, der beim Öffnen der 3D-Modellauswahl verwendet wird"
 
 #: pcbnew/dialogs/panel_fp_properties_3d_model_base.cpp:98
 msgid "Enable extruded 3D model for this footprint"
-msgstr "Für diesen Footprint extrudierte 3D-Körper aktivieren"
+msgstr "Extrudiertes 3D-Modell für diesen Footprint aktivieren"
 
 #: pcbnew/dialogs/panel_fp_properties_3d_model_base.cpp:107
 msgid "Show extruded 3D model"
@@ -57197,11 +57198,11 @@ msgstr "Nicht platzieren"
 
 #: pcbnew/dialogs/panel_rule_area_properties_placement_base.cpp:24
 msgid "Place items from sheet:"
-msgstr "Elemente aus Zeichenblatt einfügen:"
+msgstr "Elemente aus Schaltplanblatt platzieren:"
 
 #: pcbnew/dialogs/panel_rule_area_properties_placement_base.cpp:33
 msgid "Place items matching component class:"
-msgstr "Mit Bauteilklasse übereinstimmende Elemente einfügen:"
+msgstr "Mit Bauteilklasse übereinstimmende Elemente platzieren:"
 
 #: pcbnew/dialogs/panel_rule_area_properties_placement_base.cpp:42
 msgid "Place items in group:"
@@ -57244,7 +57245,7 @@ msgid ""
 "The minimum clearance between copper items which do not belong to the same "
 "net. If set, this can only be reduced by custom rules."
 msgstr ""
-"Der Mindestabstand zwischen Kupferelementen unterschiedlicher Netze. Falls "
+"Der Mindestfreiraum zwischen Kupferelementen unterschiedlicher Netze. Falls "
 "gesetzt, kann dieser nur durch benutzerdefinierte Regeln verringert werden."
 
 #: pcbnew/dialogs/panel_setup_constraints_base.cpp:75
@@ -57298,7 +57299,7 @@ msgid ""
 "The minimum clearance between a hole and an unassociated copper item. If "
 "set, this can only be reduced by custom rules."
 msgstr ""
-"Der Mindestabstand zwischen einem Loch und einem nicht dazugehörigen "
+"Der Mindestfreiraum zwischen einem Loch und einem nicht dazugehörigen "
 "Kupferelement. Falls gesetzt, kann dieser nur durch benutzerdefinierte "
 "Regeln verringert werden."
 
@@ -57385,7 +57386,7 @@ msgstr "Bestückungsdruck"
 
 #: pcbnew/dialogs/panel_setup_constraints_base.cpp:328
 msgid "Minimum item clearance:"
-msgstr "Mindestfreiraum:"
+msgstr "Mindestfreiraum zwischen Elementen:"
 
 #: pcbnew/dialogs/panel_setup_constraints_base.cpp:333
 msgid ""
@@ -57394,12 +57395,12 @@ msgid ""
 "within a single footprint.)"
 msgstr ""
 "Mindestfreiraum zwischen zwei Elementen auf derselben Bestückungsdrucklage. "
-"Dies kann die Lesbarkeit verbessern.  (Hinweis: Gilt nicht für mehrere "
-"Elemente eines Footprints.)"
+"Falls gesetzt, kann dies die Lesbarkeit verbessern.  (Hinweis: Gilt nicht "
+"für mehrere Formen innerhalb eines einzelnen Footprints.)"
 
 #: pcbnew/dialogs/panel_setup_constraints_base.cpp:344
 msgid "Minimum text height:"
-msgstr "Minimale Schrifthöhe:"
+msgstr "Minimale Texthöhe:"
 
 #: pcbnew/dialogs/panel_setup_constraints_base.cpp:358
 msgid "Minimum text thickness:"
@@ -57407,7 +57408,7 @@ msgstr "Minimale Schriftstärke:"
 
 #: pcbnew/dialogs/panel_setup_constraints_base.cpp:384
 msgid "Arc/Circle Approximations"
-msgstr "Segmentierte Bogen/Kreis-Annäherungen"
+msgstr "Bogen/Kreis-Annäherungen"
 
 #: pcbnew/dialogs/panel_setup_constraints_base.cpp:397
 msgid "Maximum allowed deviation:"
@@ -57419,9 +57420,9 @@ msgid ""
 "approximate it.\n"
 "The error max defines the number of segments of this polygon."
 msgstr ""
-"Dies ist der maximale Abstand zwischen einem Kreis und der Polygonform, wenn "
-"diese Formen angeglichen werden.\n"
-"Die maximale Fehleranzahl definiert die Anzahl der Segmente dieses Polygons."
+"Dies ist der maximale Abstand zwischen einem Kreis und der Polygonform, die "
+"ihn annähert.\n"
+"Der maximale Fehler definiert die Anzahl der Segmente dieses Polygons."
 
 #: pcbnew/dialogs/panel_setup_constraints_base.cpp:404
 msgid ""
@@ -57429,9 +57430,9 @@ msgid ""
 "to approximate it.  Smaller values produce smoother graphics at the expense "
 "of performance."
 msgstr ""
-"Die maximal zulässige Abweichung zwischen einem echten Kreisbogen und "
-"näherungsweise benutzten Segmenten.  Kleinere Werte sorgen auf Kosten der "
-"Leistung für glattere Grafik."
+"Die maximal zulässige Abweichung zwischen einem echten Kreisbogen oder Kreis "
+"und näherungsweise benutzten Segmenten.  Kleinere Werte sorgen auf Kosten "
+"der Leistung für glattere Grafik."
 
 #: pcbnew/dialogs/panel_setup_constraints_base.cpp:415
 #, c-format
@@ -57514,7 +57515,7 @@ msgstr ""
 
 #: pcbnew/dialogs/panel_setup_drill_chart_base.cpp:23
 msgid "Group holes by:"
-msgstr "Gruppieren nach:"
+msgstr "Löcher gruppieren nach:"
 
 #: pcbnew/dialogs/panel_setup_drill_chart_base.cpp:43
 msgid "Default marks:"
@@ -57530,7 +57531,7 @@ msgstr "Buchstaben"
 
 #: pcbnew/dialogs/panel_setup_drill_chart_base.cpp:47
 msgid "Curated shapes, then letters"
-msgstr "Kuratierte Formen, dann Buchstaben"
+msgstr "Vordefinierte Formen, dann Buchstaben"
 
 #: pcbnew/dialogs/panel_setup_drill_chart_base.cpp:57
 msgid "Symbol size:"
@@ -57566,7 +57567,7 @@ msgstr "Platinenstandards auf kupferfreie Footprint-Formen anwenden"
 
 #: pcbnew/dialogs/panel_setup_formatting_base.cpp:75
 msgid "Apply board defaults to footprint dimensions"
-msgstr "Platinenstandards auf Footprintabmessungen anwenden"
+msgstr "Platinenstandards auf Footprint-Bemaßungen anwenden"
 
 #: pcbnew/dialogs/panel_setup_formatting_base.cpp:78
 msgid "Apply board defaults to footprint barcodes"
@@ -57607,7 +57608,7 @@ msgstr "On-board, kupferfrei"
 
 #: pcbnew/dialogs/panel_setup_layers.cpp:185
 msgid "If you want a solder paste layer for front side of the board"
-msgstr "Wenn ein Lage für Lötpaste auf der Platinenvorderseite gewünscht wird"
+msgstr "Wenn eine Lage für Lötpaste auf der Platinenvorderseite gewünscht wird"
 
 #: pcbnew/dialogs/panel_setup_layers.cpp:203
 msgid "If you want a silk screen layer for the front side of the board"
@@ -57707,8 +57708,8 @@ msgstr "Außerhalb der Platine, Rückseite"
 msgid ""
 "Auxiliary layers do not flip with board side, while back and front layers do."
 msgstr ""
-"Im Gegensatz zur Vorder- und Rückseite, wechseln Hilfslagen nicht die "
-"Platinenseite beim Spiegeln."
+"Im Gegensatz zu Vorder- und Rückseitenlagen wechseln Hilfslagen beim "
+"Spiegeln nicht die Platinenseite."
 
 #: pcbnew/dialogs/panel_setup_layers.cpp:880
 #, c-format
@@ -57726,7 +57727,7 @@ msgstr ""
 #: pcbnew/dialogs/panel_setup_layers.cpp:919 pcbnew/pad.cpp:2699
 #, c-format
 msgid "Pad %s of %s on %s"
-msgstr "Pad %s auf %s von %s"
+msgstr "Pad %s von %s auf %s"
 
 #: pcbnew/dialogs/panel_setup_layers.cpp:931
 msgid ""
@@ -57794,8 +57795,8 @@ msgid ""
 "Consult your PCB manufacturer's specifications for solder mask expansion, "
 "web width, and clearance settings."
 msgstr ""
-"Ziehen Sie die Empfehlungen Ihres Platinenfertigers für "
-"Lötstoppmaskenerweiterung, minimale Stegbreite und Abstandswerte zu Rate."
+"Ziehen Sie die Vorgaben Ihres Platinenfertigers für "
+"Lötstoppmaskenerweiterung, Stegbreite und Freiraumwerte zu Rate."
 
 #: pcbnew/dialogs/panel_setup_mask_and_paste_base.cpp:33
 msgid ""
@@ -57846,15 +57847,15 @@ msgid ""
 "different net than the solder mask opening's parent.\n"
 "Distances smaller than this minimum will create a DRC error."
 msgstr ""
-"Minimaler Abstand zwischen einer Lötmaskenöffnung und einem Kupferelement, "
-"das ein anderes Netz als die übergeordnete Lötmaskenöffnung hat.\n"
+"Mindestabstand zwischen einer Lötstoppmaskenöffnung und einem Kupferelement, "
+"das zu einem anderen Netz gehört als das übergeordnete Element der "
+"Lötstoppmaskenöffnung.\n"
 "Kleinere Abstände erzeugen einen DRC-Fehler."
 
 #: pcbnew/dialogs/panel_setup_mask_and_paste_base.cpp:105
 msgid "Allow bridged solder mask apertures between pads within footprints"
 msgstr ""
-"Verbundene Lötstoppmaskenöffnungen zwischen Pads innerhalb von Footprints "
-"erlauben"
+"Gebrückte Lötstoppöffnungen zwischen Pads innerhalb von Footprints erlauben"
 
 #: pcbnew/dialogs/panel_setup_mask_and_paste_base.cpp:106
 msgid ""
@@ -57874,8 +57875,8 @@ msgid ""
 "Tented: vias are covered with solder mask.\n"
 "Not tented: vias are not covered with solder mask."
 msgstr ""
-"Tented: Vias werden mit Lötstopp abgedeckt.\n"
-"Not tented: Vias werden nicht mit Lötstopp abgedeckt."
+"Abgedeckt: Vias werden mit Lötstoppmaske abgedeckt.\n"
+"Nicht abgedeckt: Vias werden nicht mit Lötstoppmaske abgedeckt."
 
 #: pcbnew/dialogs/panel_setup_mask_and_paste_base.cpp:136
 msgid "Solder Paste Settings"
@@ -57891,12 +57892,13 @@ msgid ""
 "Final clearance value is the sum of this value and the absolute clearance "
 "value."
 msgstr ""
-"Globales Freiraumverhältnis in Prozent zwischen Pads und der Lötpaste.\n"
+"Globales Freiraumverhältnis zwischen Pads und Lötpaste in Prozent der "
+"Padgröße.\n"
 "Ein Wert von 10 bedeutet, dass der Freiraum 10 Prozent der Padgröße "
 "entspricht.\n"
-"Dieser Wert kann durch lokale Werte innerhalb eines Footprints oder Pads "
-"überschrieben werden.\n"
-"Der endgültige Freiraum ist die Summe aus diesem Wert und dem absoluten "
+"Dieser Wert kann durch lokale Werte eines Footprints oder Pads überschrieben "
+"werden.\n"
+"Der endgültige Freiraumwert ist die Summe aus diesem Wert und dem absoluten "
 "Freiraumwert."
 
 #: pcbnew/dialogs/panel_setup_rules.cpp:155
@@ -57929,14 +57931,14 @@ msgstr "Konnte Regeltext nicht einlesen: %s"
 #: pcbnew/dialogs/panel_setup_rules.cpp:340
 msgid "Place the cursor inside a (rule ...) block to show matching items."
 msgstr ""
-"Platzieren Sie den Cursor innerhalb eines (Regel ...) Blocks, um "
-"übereinstimmende Elemente anzuzeigen."
+"Platzieren Sie den Cursor innerhalb eines (rule ...)-Blocks, um passende "
+"Elemente anzuzeigen."
 
 #: pcbnew/dialogs/panel_setup_rules.cpp:349
 msgid "The rule under the cursor has no name; add a name to identify it."
 msgstr ""
-"Die Regel unter dem Zeiger hat keinen Namen; fügen Sie einen Namen hinzu, um "
-"sie zu bezeichnen."
+"Die Regel unter dem Cursor hat keinen Namen; fügen Sie einen Namen hinzu, um "
+"sie zu identifizieren."
 
 #: pcbnew/dialogs/panel_setup_rules.cpp:369
 #, c-format
@@ -57945,7 +57947,7 @@ msgstr "Regel \"%s\" konnte nach dem Parsen nicht gefunden werden."
 
 #: pcbnew/dialogs/panel_setup_rules.cpp:388
 msgid "DRC engine not available."
-msgstr "DRC nicht verfügbar."
+msgstr "DRC-Engine nicht verfügbar."
 
 #: pcbnew/dialogs/panel_setup_rules.cpp:411
 #, c-format
@@ -57960,12 +57962,12 @@ msgstr "Die Regeln \"%s\" und \"%s\" teilen die gleiche Bedingung."
 #: pcbnew/dialogs/panel_setup_rules.cpp:1019
 #, c-format
 msgid "Rule '%s' references undefined netclass '%s'."
-msgstr "Regel \"%s\" referenziert auf undefinierte Netzklasse \"%s\"."
+msgstr "Regel \"%s\" verweist auf undefinierte Netzklasse \"%s\"."
 
 #: pcbnew/dialogs/panel_setup_rules.cpp:1045
 #, c-format
 msgid "Rule '%s' references undefined layer(s): %s."
-msgstr "Regel \"%s\" referenziert auf undefinierte Lage(n): %s."
+msgstr "Regel \"%s\" verweist auf undefinierte Lage(n): %s."
 
 #: pcbnew/dialogs/panel_setup_rules.cpp:1112
 msgid "Design rules cannot be added without a project"
@@ -57995,7 +57997,7 @@ msgstr ""
 "### Dokumentation\n"
 "\n"
 "Die vollständige Dokumentation finden Sie unter [https://docs.kicad.org]"
-"(https://docs.kicad.org/GetMajorMinorVersion/de/pcbnew/"
+"(https://go.kicad.org/docs/GetMajorMinorVersion/de/pcbnew/"
 "pcbnew.html#custom_design_rules)."
 
 #: pcbnew/dialogs/panel_setup_rules_help_1clauses.h:2
@@ -58983,7 +58985,7 @@ msgstr ""
 "\n"
 "Viele Objekteigenschaften lassen sich in benutzerdefinierten Regeln nutzen. "
 "Die vollständige Liste finden Sie in der Dokumentation unter [https://"
-"docs.kicad.org](https://docs.kicad.org/GetMajorMinorVersion/en/pcbnew/"
+"docs.kicad.org](https://go.kicad.org/docs/GetMajorMinorVersion/de/pcbnew/"
 "pcbnew.html#custom_design_rules).\n"
 "<br><br><br>\n"
 "\n"
@@ -59762,15 +59764,14 @@ msgstr "Teardrops können Leiterbahnsegmente überspannen"
 
 #: pcbnew/dialogs/panel_setup_teardrops_base.cpp:359
 msgid "Properties for Track-to-Track Teardrops"
-msgstr "Eigenschaften von Leiterbahn-zu-Leiterbahn Teardrops"
+msgstr "Eigenschaften von Leiterbahn-zu-Leiterbahn-Teardrops"
 
 #: pcbnew/dialogs/panel_setup_teardrops_base.cpp:473
 msgid ""
 "Max track width ratio to create a teardrop.\n"
 "100 always creates a teardrop."
 msgstr ""
-"Maximales Verhältnis von Pad-/Via-Größe zu Leiterbahnbreite, um ein Teardrop "
-"zu erstellen.\n"
+"Maximales Verhältnis der Leiterbahnbreiten, um ein Teardrop zu erstellen.\n"
 "100 erstellt immer ein Teardrop."
 
 #: pcbnew/dialogs/panel_setup_teardrops_base.cpp:479
@@ -59790,7 +59791,7 @@ msgstr "Loch"
 
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:137
 msgid "Differential Pairs"
-msgstr "Differenzielle Paare"
+msgstr "Differenzialpaare"
 
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:157
 msgid "Gap"
@@ -59802,7 +59803,7 @@ msgstr "Via-Abstand"
 
 #: pcbnew/dialogs/panel_setup_tuning_patterns_base.cpp:19
 msgid "Default Properties for Single Track Tuning"
-msgstr "Standardeigenschaften für Einzelleitung-Abstimmung"
+msgstr "Standardeigenschaften für die Abstimmung einzelner Leiterbahnen"
 
 #: pcbnew/dialogs/panel_setup_tuning_patterns_base.cpp:148
 msgid "Default Properties for Differential Pairs"
@@ -59824,7 +59825,7 @@ msgstr "Differenzialpaar-Abstand konnte nicht berechnet werden"
 #: pcbnew/dialogs/panel_setup_tuning_profile_info.cpp:854
 #: pcbnew/dialogs/panel_setup_tuning_profile_info.cpp:900
 msgid "Could not compute track propagation delay"
-msgstr "Verzögerungszeit der Leiterbahn konnte nicht berechnet werden"
+msgstr "Ausbreitungsverzögerung der Leiterbahn konnte nicht berechnet werden"
 
 #: pcbnew/dialogs/panel_setup_tuning_profile_info.cpp:920
 msgid "Tuning profile must have a name"
@@ -60001,7 +60002,7 @@ msgstr "Ausbreitung im Via"
 
 #: pcbnew/dialogs/panel_setup_tuning_profile_info_base.cpp:269
 msgid "Via delay overrides:"
-msgstr "Viaverzögerung-Überschreibungen:"
+msgstr "Viaverzögerungs-Überschreibungen:"
 
 #: pcbnew/dialogs/panel_setup_tuning_profile_info_base.cpp:286
 msgid "Signal Layer From"
@@ -60047,7 +60048,7 @@ msgstr "Name der Voreinstellung:"
 
 #: pcbnew/dialogs/panel_setup_via_stacks.cpp:117
 msgid "New Microvia Stack Preset"
-msgstr "Neue Voreinstellung für Microvia Stack"
+msgstr "Neue Voreinstellung für Microviastack"
 
 #: pcbnew/dialogs/panel_setup_via_stacks.cpp:131
 #: pcbnew/dialogs/panel_setup_via_stacks.cpp:172
@@ -60065,7 +60066,7 @@ msgstr "Versätze für schraffierte Zonenfüllung"
 
 #: pcbnew/dialogs/panel_setup_zone_hatch_offsets_base.cpp:61
 msgid "Use solid fills for hatched zones"
-msgstr "Für schraffierte Zonen vollflächige Füllung verwenden"
+msgstr "Vollfüllung für schraffierte Zonen verwenden"
 
 #: pcbnew/dialogs/panel_setup_zone_hatch_offsets_base.cpp:62
 msgid ""
@@ -60150,7 +60151,7 @@ msgstr ""
 
 #: pcbnew/dialogs/panel_zone_properties_base.cpp:119
 msgid "Clearance between pads in the same net and filled areas."
-msgstr "Freiraum zwischen Pads im selben Netz und gefüllten Flächen."
+msgstr "Freiraum zwischen Pads im selben Netz und gefüllten Bereichen."
 
 #: pcbnew/dialogs/panel_zone_properties_base.cpp:127
 msgid "Thermal spoke width:"
@@ -60513,7 +60514,7 @@ msgstr "Die Pad-zu-Die-Verzögerung wird entfernt."
 #: pcbnew/downgrade/board_downgrade.cpp:2759
 msgid "The hatch fill is omitted. The supported outline is kept."
 msgstr ""
-"Die schraffierte Füllung wird weggelassen. Der unterstützte Umriss bleibt "
+"Die Schraffurfüllung wird weggelassen. Der unterstützte Umriss bleibt "
 "erhalten."
 
 #: pcbnew/downgrade/board_downgrade.cpp:2760
@@ -60567,15 +60568,16 @@ msgstr "Als einfache Textfelder gezeichnet."
 #: pcbnew/downgrade/board_downgrade.cpp:2794
 msgid "Knockout text boxes are omitted instead of drawn as plain text."
 msgstr ""
-"Knockout-Textfelder werden weggelassen statt als einfacher Text gezeichnet."
+"Ausgesparte Textfelder werden weggelassen statt als einfacher Text "
+"gezeichnet."
 
 #: pcbnew/downgrade/board_downgrade.cpp:2798
 msgid ""
 "Rounded rectangles and rounded custom pad primitives are omitted. Copper "
 "geometry may change."
 msgstr ""
-"Abgerundete Rechtecke und abgerundete benutzerdefinierte Padformen werden "
-"weggelassen. Die Kupfergeometrie kann sich ändern."
+"Abgerundete Rechtecke und abgerundete Grundformen benutzerdefinierter Pads "
+"werden weggelassen. Die Kupfergeometrie kann sich ändern."
 
 #: pcbnew/downgrade/board_downgrade.cpp:2799
 msgid "Knockout table cells"
@@ -60598,7 +60600,7 @@ msgstr "Zonenspezifische Lageneigenschaften"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2805
 msgid "The per-layer overrides are removed."
-msgstr "Die ebenenspezifischen Überschreibungen werden entfernt."
+msgstr "Die lagenspezifischen Überschreibungen werden entfernt."
 
 #: pcbnew/downgrade/board_downgrade.cpp:2807
 msgid "User layers past User_9"
@@ -60606,7 +60608,7 @@ msgstr "Benutzerlagen nach User_9"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2808
 msgid "The target supports only 9 user layers."
-msgstr "Das Ziel unterstützt nur 9 benutzerdefinierte Lagen."
+msgstr "Das Ziel unterstützt nur 9 Benutzerlagen."
 
 #: pcbnew/downgrade/board_downgrade.cpp:2810
 msgid "Custom footprint stackups"
@@ -60676,8 +60678,8 @@ msgid ""
 "converted. The omission policy can remove just the endpoint embellishments."
 msgstr ""
 "Gestrichelte, farbige oder in der Breite nicht aufgelöste Linienenden können "
-"nicht originalgetreu konvertiert werden. Die Auslassungsrichtlinie entfernt "
-"nur die Verzierungen an den Endpunkten."
+"nicht originalgetreu konvertiert werden. Die Auslassungsrichtlinie kann nur "
+"die Verzierungen an den Endpunkten entfernen."
 
 #: pcbnew/drc/drc_cache_generator.cpp:198
 msgid "Gathering copper items..."
@@ -60701,7 +60703,8 @@ msgstr "Einschränkungen aus Platinenkonfiguration zum Bestückungsdruck"
 
 #: pcbnew/drc/drc_engine.cpp:209
 msgid "board setup constraints silk text height"
-msgstr "Einschränkungen aus Platinenkonfiguration zur Bestückungsdruckhöhe"
+msgstr ""
+"Einschränkungen aus Platinenkonfiguration zur Texthöhe im Bestückungsdruck"
 
 #: pcbnew/drc/drc_engine.cpp:216
 msgid "board setup constraints silk text thickness"
@@ -60811,7 +60814,7 @@ msgstr "Platinen-Minimum-Loch"
 #: pcbnew/drc/drc_engine.cpp:1236
 #, c-format
 msgid "Board minimum hole clearance: %s."
-msgstr "Platinen-Mindestabstand zwischen Bohrungen: %s."
+msgstr "Platinen-Mindestfreiraum zu Löchern: %s."
 
 #: pcbnew/drc/drc_engine.cpp:1255
 #, c-format
@@ -60851,7 +60854,7 @@ msgstr "Lokale Überschreibung auf %s; Lötpastenfreiraum (relativ): %s."
 #: pcbnew/drc/drc_engine.cpp:1400
 #, c-format
 msgid "Checking assertion '%s'."
-msgstr "Zusicherung ‚%s‘ wird überprüft."
+msgstr "Zusicherung \"%s\" wird überprüft."
 
 #: pcbnew/drc/drc_engine.cpp:1404 pcbnew/drc/drc_engine.cpp:2289
 msgid "Assertion passed."
@@ -60884,7 +60887,7 @@ msgstr "Prüfe %s max. Versatz: %s."
 #: pcbnew/drc/drc_engine.cpp:1454
 #, c-format
 msgid "Checking %s gap: %s."
-msgstr "Prüfe %s Abstand: %s."
+msgstr "Prüfe %s Wärmefallenspalt: %s."
 
 #: pcbnew/drc/drc_engine.cpp:1460
 #, c-format
@@ -60939,7 +60942,7 @@ msgstr "Prüfe %s Leiterbahnbreite: min %s."
 #: pcbnew/drc/drc_engine.cpp:1542
 #, c-format
 msgid "Checking %s annular width: min %s."
-msgstr "Prüfe %s Restring-Breite: min %s."
+msgstr "Prüfe %s Restringbreite: min %s."
 
 #: pcbnew/drc/drc_engine.cpp:1550
 #, c-format
@@ -61030,7 +61033,7 @@ msgstr "Regellage stimmt nicht überein; Regel ignoriert."
 
 #: pcbnew/drc/drc_engine.cpp:1819
 msgid "Constraint layer not matched."
-msgstr "Lage(n) der Einschränkung stimmen nicht überein."
+msgstr "Lage der Einschränkung stimmt nicht überein."
 
 #: pcbnew/drc/drc_engine.cpp:1839
 #, c-format
@@ -61083,7 +61086,7 @@ msgstr "Ermittelter Mindestfreiraum: %s."
 #: pcbnew/drc/drc_engine.cpp:2034
 #, c-format
 msgid "Inheriting from parent: %s."
-msgstr "Ableiten von Symbol: %s."
+msgstr "Übernahme vom übergeordneten Element: %s."
 
 #: pcbnew/drc/drc_engine.cpp:2061 pcbnew/drc/drc_engine.cpp:2068
 #: pcbnew/drc/drc_engine.cpp:2075
@@ -61227,7 +61230,7 @@ msgstr "Leiterbahnsegmentlänge"
 
 #: pcbnew/drc/drc_item.cpp:172
 msgid "Annular width"
-msgstr "Restring-Breite"
+msgstr "Restringbreite"
 
 #: pcbnew/drc/drc_item.cpp:176
 msgid "Hole size out of range"
@@ -61247,7 +61250,7 @@ msgstr "Padstack ist ungültig"
 
 #: pcbnew/drc/drc_item.cpp:192
 msgid "Micro via hole size out of range"
-msgstr "µVia-Bohrung außerhalb des zulässigen Bereichs"
+msgstr "Mikrovia-Lochgröße außerhalb des zulässigen Bereichs"
 
 #: pcbnew/drc/drc_item.cpp:196
 msgid "Microvia stack has malformed span"
@@ -61351,7 +61354,7 @@ msgstr "Lötstoppöffnung über Elementen mit verschiedenen Netzen"
 
 #: pcbnew/drc/drc_item.cpp:304
 msgid "Silkscreen clipped by solder mask"
-msgstr "Bestückungsdruck überlappt Lötstoppmaske"
+msgstr "Bestückungsdruck durch Lötstoppmaske abgeschnitten"
 
 #: pcbnew/drc/drc_item.cpp:308
 msgid "Silkscreen clipped by board edge"
@@ -61363,7 +61366,7 @@ msgstr "Bestückungsdruck-Freiraum"
 
 #: pcbnew/drc/drc_item.cpp:316
 msgid "Text height out of range"
-msgstr "Schrifthöhe außerhalb des zulässigen Bereichs"
+msgstr "Texthöhe außerhalb des zulässigen Bereichs"
 
 #: pcbnew/drc/drc_item.cpp:320
 msgid "Text thickness out of range"
@@ -61427,7 +61430,7 @@ msgstr "Gespiegelter Text auf Vorderseite"
 
 #: pcbnew/drc/drc_item.cpp:377
 msgid "Non-Mirrored text on back layer"
-msgstr "Nicht-gespiegelter Text auf Rückseite"
+msgstr "Nicht gespiegelter Text auf Rückseite"
 
 #: pcbnew/drc/drc_item.cpp:381
 msgid "Missing tuning profile"
@@ -61474,7 +61477,7 @@ msgstr "FEHLER: <a href=\"%d:%d\">%s</a>%s"
 #: pcbnew/drc/drc_rule_parser.cpp:67 pcbnew/drc/drc_rule_parser.cpp:909
 #, c-format
 msgid "ERROR: %s%s"
-msgstr "FEHLER: %s %s"
+msgstr "FEHLER: %s%s"
 
 #: pcbnew/drc/drc_rule_parser.cpp:78
 #, c-format
@@ -61525,7 +61528,7 @@ msgstr "Versionsnummer"
 #: pcbnew/drc/drc_rule_parser.cpp:374 pcbnew/drc/drc_rule_parser.cpp:459
 #: pcbnew/drc/drc_rule_parser.cpp:873
 msgid "Incomplete statement."
-msgstr "Unvollständige Aussage."
+msgstr "Unvollständige Anweisung."
 
 #: pcbnew/drc/drc_rule_parser.cpp:232 pcbnew/drc/drc_rule_parser.cpp:297
 msgid "No errors found."
@@ -61570,7 +61573,7 @@ msgstr "Zeiteinheiten sind für diesen Einschränkungstyp ungültig."
 
 #: pcbnew/drc/drc_rule_parser.cpp:494
 msgid "Mixed units for constraint values."
-msgstr "Beschränkungswerte in gemischten Einheiten."
+msgstr "Einschränkungswerte in gemischten Einheiten."
 
 #: pcbnew/drc/drc_rule_parser.cpp:537
 #, c-format
@@ -61580,11 +61583,11 @@ msgstr "Fehlender Einschränkungstyp. | Erwartet %s."
 #: pcbnew/drc/drc_rule_parser.cpp:608
 #, c-format
 msgid "Rule already has a '%s' constraint."
-msgstr "Regel hat bereits eine \"%s\"-Beschränkung."
+msgstr "Regel hat bereits eine \"%s\"-Einschränkung."
 
 #: pcbnew/drc/drc_rule_parser.cpp:756
 msgid "number"
-msgstr "Nummer"
+msgstr "Zahl"
 
 #: pcbnew/drc/drc_rule_parser.cpp:767
 msgid "Missing assertion expression."
@@ -61592,7 +61595,7 @@ msgstr "Fehlender Zusicherungsausdruck."
 
 #: pcbnew/drc/drc_rule_parser.cpp:775
 msgid "Item 'B' is not available in assertion expressions."
-msgstr "Element \"B\" ist in Zuweisungsausdrücken nicht verfügbar."
+msgstr "Element \"B\" ist in Zusicherungsausdrücken nicht verfügbar."
 
 #: pcbnew/drc/drc_rule_parser.cpp:802
 msgid "within_diff_pairs option invalid for constraint type."
@@ -61630,21 +61633,21 @@ msgstr "Prüfe Pad- und Via-Restringe ..."
 #: pcbnew/drc/drc_test_provider_annular_width.cpp:339
 #, c-format
 msgid "(%s min annular width %s; actual %s)"
-msgstr "(%s min Restring-Breite %s; tatsächlich %s)"
+msgstr "(%s min Restringbreite %s; tatsächlich %s)"
 
 #: pcbnew/drc/drc_test_provider_annular_width.cpp:346
 #, c-format
 msgid "(%s min annular width %s; actual %s on %s)"
-msgstr "(%s min Restring-Breite %s; tatsächlich %s auf %s)"
+msgstr "(%s min Restringbreite %s; tatsächlich %s auf %s)"
 
 #: pcbnew/drc/drc_test_provider_annular_width.cpp:356
 #, c-format
 msgid "(%s max annular width %s; actual %s)"
-msgstr "(%s max Restring-Breite %s; tatsächlich %s)"
+msgstr "(%s max Restringbreite %s; tatsächlich %s)"
 
 #: pcbnew/drc/drc_test_provider_connection_width.cpp:317
 msgid "Checking nets for minimum connection width..."
-msgstr "Netze werden geprüft auf Mindestverbindungsbreite mit ..."
+msgstr "Prüfe Netze auf Mindestverbindungsbreite ..."
 
 #: pcbnew/drc/drc_test_provider_connection_width.cpp:461
 #, c-format
@@ -61797,7 +61800,7 @@ msgstr "Prüfe Mikro-Via-Löcher ..."
 #: pcbnew/drc/drc_test_provider_hole_size.cpp:235
 #, c-format
 msgid "(%s min hole %s; actual %s)"
-msgstr "(%s min Loch %s; tatsächlich %s)"
+msgstr "(%s min. Loch %s; tatsächlich %s)"
 
 #: pcbnew/drc/drc_test_provider_hole_size.cpp:171
 #: pcbnew/drc/drc_test_provider_hole_size.cpp:242
@@ -61874,7 +61877,7 @@ msgstr "%s Position weicht ab."
 #: pcbnew/drc/drc_test_provider_library_parity.cpp:395
 #, c-format
 msgid "%s has different numbers."
-msgstr "%s hat abweichende numerische Werte."
+msgstr "%s hat abweichende Nummern."
 
 #: pcbnew/drc/drc_test_provider_library_parity.cpp:419
 #: pcbnew/drc/drc_test_provider_library_parity.cpp:723
@@ -61915,17 +61918,17 @@ msgstr "Trapez-Delta %s unterscheidet sich auf Lage %s."
 #: pcbnew/drc/drc_test_provider_library_parity.cpp:467
 #, c-format
 msgid "%s rounded corners differ on layer %s."
-msgstr "Abgerundete Kanten %s unterscheiden sich auf Lage %s."
+msgstr "Abgerundete Ecken %s unterscheiden sich auf Lage %s."
 
 #: pcbnew/drc/drc_test_provider_library_parity.cpp:476
 #, c-format
 msgid "%s chamfered corner sizes differ on layer %s."
-msgstr "Größe der angefasten Kanten %s unterscheidet sich auf Lage %s."
+msgstr "Größe der angefasten Ecken %s unterscheidet sich auf Lage %s."
 
 #: pcbnew/drc/drc_test_provider_library_parity.cpp:482
 #, c-format
 msgid "%s chamfered corners differ on layer %s."
-msgstr "Angefaste Kanten %s unterscheiden sich auf Lage %s."
+msgstr "Angefaste Ecken %s unterscheiden sich auf Lage %s."
 
 #: pcbnew/drc/drc_test_provider_library_parity.cpp:488
 #, c-format
@@ -61945,7 +61948,7 @@ msgstr "%s Bohrgröße weicht ab."
 #: pcbnew/drc/drc_test_provider_library_parity.cpp:547
 #, c-format
 msgid "%s shape primitives differ on layer %s."
-msgstr "Formprimitive %s unterscheiden sich auf Lage %s."
+msgstr "Grundformen %s unterscheiden sich auf Lage %s."
 
 #: pcbnew/drc/drc_test_provider_library_parity.cpp:567
 #, c-format
@@ -62030,17 +62033,17 @@ msgstr "%s Einstellung \"Vias fernhalten\" weicht ab."
 #: pcbnew/drc/drc_test_provider_library_parity.cpp:732
 #, c-format
 msgid "%s pad connection property differs."
-msgstr "%s Einstellung \"Pad-Verbindung fernhalten\" weicht ab."
+msgstr "%s Pad-Verbindungseigenschaft weicht ab."
 
 #: pcbnew/drc/drc_test_provider_library_parity.cpp:734
 #, c-format
 msgid "%s local clearance differs."
-msgstr "%s Lokaler Freiraum weicht ab."
+msgstr "%s lokaler Freiraum weicht ab."
 
 #: pcbnew/drc/drc_test_provider_library_parity.cpp:736
 #, c-format
 msgid "%s thermal relief gap differs."
-msgstr "Wärmefallenspalt unterschiedlich für %s."
+msgstr "%s Wärmefallenspalt weicht ab."
 
 #: pcbnew/drc/drc_test_provider_library_parity.cpp:738
 #, c-format
@@ -62060,7 +62063,7 @@ msgstr "%s Einstellung \"Inseln entfernen\" weicht ab."
 #: pcbnew/drc/drc_test_provider_library_parity.cpp:746
 #, c-format
 msgid "%s minimum island size setting differs."
-msgstr "%s Mindestgröße von Inseln unterschiedlich."
+msgstr "%s Mindestgröße von Inseln weicht ab."
 
 #: pcbnew/drc/drc_test_provider_library_parity.cpp:749
 #, c-format
@@ -62095,7 +62098,7 @@ msgstr "%s Gittermuster-Glättungsgrad weicht ab."
 #: pcbnew/drc/drc_test_provider_library_parity.cpp:761
 #, c-format
 msgid "%s minimum hatch hole setting differs."
-msgstr "%s Minimales Gittermusterloch weicht ab."
+msgstr "%s minimales Gittermusterloch weicht ab."
 
 #: pcbnew/drc/drc_test_provider_library_parity.cpp:770
 #, c-format
@@ -62109,7 +62112,7 @@ msgstr "%s Ecken weichen ab."
 
 #: pcbnew/drc/drc_test_provider_library_parity.cpp:814
 msgid "Footprint stackup mode differs."
-msgstr "Footprint-Aufbautyp weicht ab."
+msgstr "Footprint-Lagenaufbaumodus weicht ab."
 
 #: pcbnew/drc/drc_test_provider_library_parity.cpp:820
 msgid "Footprint layers differ."
@@ -62127,7 +62130,7 @@ msgstr "Platine hat %lu Kupferlagen nicht im Footprint: %s"
 
 #: pcbnew/drc/drc_test_provider_library_parity.cpp:911
 msgid "Footprint types differ."
-msgstr "Footprint-Typen stimmen nicht überein."
+msgstr "Footprinttypen weichen ab."
 
 #: pcbnew/drc/drc_test_provider_library_parity.cpp:914
 #: pcbnew/drc/drc_test_provider_library_parity.cpp:921
@@ -62137,7 +62140,7 @@ msgstr "Footprint-Typen stimmen nicht überein."
 #: pcbnew/drc/drc_test_provider_library_parity.cpp:937
 #, c-format
 msgid "'%s' settings differ."
-msgstr "\"%s\" Einstellungen weichen ab."
+msgstr "\"%s\"-Einstellungen weichen ab."
 
 #: pcbnew/drc/drc_test_provider_library_parity.cpp:947
 msgid "Footprint stackup differs."
@@ -62184,7 +62187,7 @@ msgstr "Padanzahl weicht ab."
 
 #: pcbnew/drc/drc_test_provider_library_parity.cpp:1142
 msgid "Rule area count differs."
-msgstr "Die Anzahl der Regelbereiche ist unterschiedlich."
+msgstr "Anzahl der Regelbereiche weicht ab."
 
 #: pcbnew/drc/drc_test_provider_library_parity.cpp:1161
 msgid "No project loaded, skipping library parity tests."
@@ -62260,7 +62263,7 @@ msgstr "<uneingeschränkt>"
 
 #: pcbnew/drc/drc_test_provider_matched_length.cpp:483
 msgid "Checking length constraints..."
-msgstr "Längenbeschränkungen werden geprüft ..."
+msgstr "Prüfe Längenbeschränkungen ..."
 
 #: pcbnew/drc/drc_test_provider_matched_length.cpp:779
 #, c-format
@@ -62378,14 +62381,14 @@ msgstr "%s stimmt nicht mit dem Footprint des Symbols (%s) überein."
 #: pcbnew/drc/drc_test_provider_schematic_parity.cpp:164
 #, c-format
 msgid "%s doesn't match symbol's footprint filters (%s)"
-msgstr "%s stimmt nicht mit Footprintfilter des Symbols (%s) überein."
+msgstr "%s stimmt nicht mit den Footprintfiltern des Symbols (%s) überein"
 
 #: pcbnew/drc/drc_test_provider_schematic_parity.cpp:180
 #: pcbnew/drc/drc_test_provider_schematic_parity.cpp:193
 #: pcbnew/drc/drc_test_provider_schematic_parity.cpp:206
 #, c-format
 msgid "'%s' settings differ"
-msgstr "\"%s\" Einstellungen weichen ab."
+msgstr "\"%s\"-Einstellungen weichen ab"
 
 #: pcbnew/drc/drc_test_provider_schematic_parity.cpp:255
 #, c-format
@@ -62395,7 +62398,7 @@ msgstr "Fehlendes Symbolfeld \"%s\" in Footprint"
 #: pcbnew/drc/drc_test_provider_schematic_parity.cpp:265
 #, c-format
 msgid "Field '%s' differs (PCB: '%s', Schematic: '%s')"
-msgstr "Feld \"%s\" weicht ab (PCB: \"%s\", Schaltplan: \"%s\")"
+msgstr "Feld \"%s\" weicht ab (Leiterplatte: \"%s\", Schaltplan: \"%s\")"
 
 #: pcbnew/drc/drc_test_provider_schematic_parity.cpp:295
 msgid "No corresponding pin found in schematic"
@@ -62404,7 +62407,7 @@ msgstr "Kein entsprechender Pin im Schaltplan gefunden."
 #: pcbnew/drc/drc_test_provider_schematic_parity.cpp:305
 #, c-format
 msgid "Pad missing net given by schematic (%s)"
-msgstr "Pad fehlt Netz gemäß Schaltplan (%s)"
+msgstr "Dem Pad fehlt das Netz gemäß Schaltplan (%s)"
 
 #: pcbnew/drc/drc_test_provider_schematic_parity.cpp:321
 #, c-format
@@ -62460,12 +62463,12 @@ msgstr "Prüfe Textmaße ..."
 #: pcbnew/drc/drc_test_provider_text_dims.cpp:94
 #, c-format
 msgid "(%s min height %s; actual %s)"
-msgstr "(%s min. Breite %s; tatsächlich %s)"
+msgstr "(%s min. Höhe %s; tatsächlich %s)"
 
 #: pcbnew/drc/drc_test_provider_text_dims.cpp:107
 #, c-format
 msgid "(%s max height %s; actual %s)"
-msgstr "(%s max. Breite %s; tatsächlich %s)"
+msgstr "(%s max. Höhe %s; tatsächlich %s)"
 
 #: pcbnew/drc/drc_test_provider_text_dims.cpp:195
 msgid "(TrueType font characters with insufficient stroke weight)"
@@ -62515,7 +62518,7 @@ msgstr "(%s min Breite %s; tatsächlich %s)"
 #: pcbnew/drc/drc_test_provider_track_width.cpp:130
 #, c-format
 msgid "(%s max width %s; actual %s)"
-msgstr "(%s maximale Breite %s; tatsächliche %s)"
+msgstr "(%s max. Breite %s; tatsächlich %s)"
 
 #: pcbnew/drc/drc_test_provider_via_diameter.cpp:61
 msgid "Checking via diameters..."
@@ -62569,7 +62572,7 @@ msgstr "Prüfe Via-Stitching-Zonenüberlappungen ..."
 #: pcbnew/drc/drc_test_provider_zone_connections.cpp:290
 #, c-format
 msgid "(layer %s; %d spokes connected to isolated island)"
-msgstr "(Lage %s; %d Stege zu isolierter Insel verbunden)"
+msgstr "(Lage %s; %d Stege mit isolierter Insel verbunden)"
 
 #: pcbnew/drc/drc_test_provider_zone_connections.cpp:202
 #, c-format
@@ -62597,13 +62600,13 @@ msgid ""
 "%s"
 msgstr ""
 "Speichern aufgrund von Validierungsfehlern in der Regel \"%s\" nicht "
-"möglich: \n"
+"möglich:\n"
 "\n"
 "%s"
 
 #: pcbnew/drc/rule_editor/dialog_drc_rule_editor.cpp:608
 msgid "Are you sure you want to delete?"
-msgstr "Möchten Sie die Regel wirklich entfernen?"
+msgstr "Möchten Sie die Regel wirklich löschen?"
 
 #: pcbnew/drc/rule_editor/dialog_drc_rule_editor.cpp:1196
 msgid ""
@@ -62720,7 +62723,7 @@ msgstr "Mit 270 Grad platzierte Footprints zulassen"
 
 #: pcbnew/drc/rule_editor/drc_re_allowed_orientation_constraint_data.h:68
 msgid "Allow All"
-msgstr "Alles zulassen"
+msgstr "Alle zulassen"
 
 #: pcbnew/drc/rule_editor/drc_re_allowed_orientation_constraint_data.h:69
 msgid "Allow footprints at any orientation"
@@ -62732,7 +62735,7 @@ msgstr "Es muss mindestens eine Ausrichtung ausgewählt werden"
 
 #: pcbnew/drc/rule_editor/drc_re_bool_input_constraint_data.h:52
 msgid "Disallow"
-msgstr "Verweigern"
+msgstr "Verbieten"
 
 #: pcbnew/drc/rule_editor/drc_re_bool_input_constraint_data.h:53
 msgid "Forbid the matched items entirely"
@@ -62796,7 +62799,7 @@ msgstr "Netzklasse"
 #: pcbnew/drc/rule_editor/drc_re_condition_row_panel.cpp:71
 #: pcbnew/drc/rule_editor/drc_re_object_selector_panel.cpp:29
 msgid "Within Area"
-msgstr "Innerhalb der Fläche"
+msgstr "Innerhalb des Bereichs"
 
 #: pcbnew/drc/rule_editor/drc_re_condition_row_panel.cpp:72
 #: pcbnew/drc/rule_editor/drc_re_object_selector_panel.cpp:30
@@ -62817,7 +62820,7 @@ msgstr "Netzklasse, zu der ein Element gehören muss"
 
 #: pcbnew/drc/rule_editor/drc_re_condition_row_panel.cpp:96
 msgid "Rule area an item must be inside"
-msgstr "Regelbereich muss ein Element enthalten"
+msgstr "Regelbereich, in dem ein Element liegen muss"
 
 #: pcbnew/drc/rule_editor/drc_re_condition_row_panel.cpp:104
 msgid "Custom match expression in the DRC rule language"
@@ -62855,7 +62858,7 @@ msgstr "Syntaxprüfung mit Warnungen bestanden:\n"
 
 #: pcbnew/drc/rule_editor/drc_re_min_txt_ht_th_constraint_data.h:56
 msgid "Minimum text height"
-msgstr "Minimale Schrifthöhe"
+msgstr "Minimale Texthöhe"
 
 #: pcbnew/drc/rule_editor/drc_re_min_txt_ht_th_constraint_data.h:58
 msgid "Minimum text stroke thickness"
@@ -62863,11 +62866,11 @@ msgstr "Minimale Schriftstärke"
 
 #: pcbnew/drc/rule_editor/drc_re_min_txt_ht_th_constraint_data.h:75
 msgid "Minimum Text Height must be greater than 0"
-msgstr "Die Mindesttextgröße muss größer als 0 sein"
+msgstr "Die minimale Texthöhe muss größer als 0 sein"
 
 #: pcbnew/drc/rule_editor/drc_re_min_txt_ht_th_constraint_data.h:78
 msgid "Minimum Text Thickness must be greater than 0"
-msgstr "Die Mindesttextdicke muss größer als 0 sein"
+msgstr "Die minimale Schriftstärke muss größer als 0 sein"
 
 #: pcbnew/drc/rule_editor/drc_re_numeric_constraint_types.h:35
 msgid "Minimum clearance between copper items and the board edge"
@@ -62953,7 +62956,7 @@ msgstr ""
 
 #: pcbnew/drc/rule_editor/drc_re_numeric_constraint_types.h:280
 msgid "Distance the solder mask opening extends beyond the pad"
-msgstr "Freistellungsabstand der Pads zum Lötstop"
+msgstr "Überstand der Lötstoppmaskenöffnung bezogen auf das Pad"
 
 #: pcbnew/drc/rule_editor/drc_re_numeric_constraint_types.h:293
 msgid "Distance the solder paste aperture extends beyond the pad"
@@ -63095,11 +63098,11 @@ msgstr ""
 
 #: pcbnew/drc/rule_editor/drc_re_via_style_constraint_data.h:104
 msgid "Minimum Via Hole Size must be greater than 0"
-msgstr "Der minimale Via-Lochgröße muss größer als 0 sein"
+msgstr "Die minimale Via-Lochgröße muss größer als 0 sein"
 
 #: pcbnew/drc/rule_editor/drc_re_via_style_constraint_data.h:107
 msgid "Maximum Via Hole Size must be greater than 0"
-msgstr "Maximale Via-Lochgröße muss größer als 0 sein"
+msgstr "Die maximale Via-Lochgröße muss größer als 0 sein"
 
 #: pcbnew/drc/rule_editor/drc_re_via_style_constraint_data.h:110
 msgid "Minimum Via Hole Size cannot be greater than Maximum Via Hole Size"
@@ -63113,7 +63116,7 @@ msgstr "Durchgehende Vias unter SMD-Pads verbieten"
 
 #: pcbnew/drc/rule_editor/drc_re_vias_under_smd_constraint_data.h:59
 msgid "Forbid micro vias under surface mount pads"
-msgstr "Mikrovias unter SMD-Pads verbieten"
+msgstr "Microvias unter SMD-Pads verbieten"
 
 #: pcbnew/drc/rule_editor/drc_re_vias_under_smd_constraint_data.h:61
 msgid "Forbid blind vias under surface mount pads"
@@ -63232,11 +63235,11 @@ msgstr "Übereinstimmungen anzeigen"
 
 #: pcbnew/drc/rule_editor/panel_drc_rule_editor.cpp:1126
 msgid "outer"
-msgstr "äußere(-r/-s)"
+msgstr "Außenlagen"
 
 #: pcbnew/drc/rule_editor/panel_drc_rule_editor.cpp:1128
 msgid "inner"
-msgstr "innere(-r/-s)"
+msgstr "Innenlagen"
 
 #: pcbnew/drc/rule_editor/panel_drc_rule_editor_base.cpp:40
 msgid "Comment:"
@@ -63322,11 +63325,11 @@ msgstr "Backdrill-Reststück"
 
 #: pcbnew/drill/drill_chart_template.cpp:57
 msgid "ASPECT RATIO"
-msgstr "SEITENVERHÄLTNIS"
+msgstr "ASPEKTVERHÄLTNIS"
 
 #: pcbnew/drill/drill_chart_template.cpp:58
 msgid "Aspect ratio"
-msgstr "Seitenverhältnis"
+msgstr "Aspektverhältnis"
 
 #: pcbnew/drill/drill_chart_template.cpp:59
 msgid "DESCRIPTION"
@@ -63382,7 +63385,7 @@ msgstr ""
 
 #: pcbnew/exporters/export_footprint_associations.cpp:72
 msgid "Save Footprint Association File"
-msgstr "Footprints Assoziierungsdatei speichern"
+msgstr "Footprint-Zuordnungsdatei speichern"
 
 #: pcbnew/exporters/export_gencad.cpp:41
 msgid "Export to GenCAD"
@@ -63395,7 +63398,7 @@ msgstr "Nach GenCAD exportieren"
 #: pcbnew/specctra_import_export/specctra_export.cpp:122
 msgid "Board outline is malformed. Run DRC for a full analysis."
 msgstr ""
-"Der Platinenumriss ist fehlerhaft. Führen Sie DRC für eine vollständige "
+"Der Platinenumriss ist fehlerhaft. Führen Sie den DRC für eine vollständige "
 "Analyse aus."
 
 #: pcbnew/exporters/export_hyperlynx.cpp:181
@@ -63451,7 +63454,7 @@ msgstr "IDF-Bibliotheksdatei nach %s geschrieben"
 
 #: pcbnew/exporters/exporter_vrml.cpp:805
 msgid "VRML Export Failed: Could not add holes to contours."
-msgstr "VRML Export fehlgeschlagen: Konnte Konturen keine Löcher hinzufügen."
+msgstr "VRML-Export fehlgeschlagen: Konnte Konturen keine Löcher hinzufügen."
 
 #: pcbnew/exporters/exporter_vrml.cpp:1255
 msgid "No project when exporting the VRML file"
@@ -63488,7 +63491,7 @@ msgstr "Fehler beim Schreiben der Bohrprotokoll-Datei \"%s\""
 #: pcbnew/exporters/gerber_jobfile_writer.cpp:136
 #, c-format
 msgid "Created Gerber job file '%s'."
-msgstr "Gerber-Jobdatei \"%s\" wurde erstellt."
+msgstr "Gerber-Auftragsdatei \"%s\" wurde erstellt."
 
 #: pcbnew/exporters/gerber_jobfile_writer.cpp:569
 msgid "Board stackup settings not up to date."
@@ -63500,7 +63503,7 @@ msgid ""
 "Could not add 3D model for %s.\n"
 "File not found: %s\n"
 msgstr ""
-"3D-Modell für %s konnte nicht hinzugefügt werden.\n"
+"Konnte 3D-Modell für %s nicht hinzufügen.\n"
 "Datei nicht gefunden: %s\n"
 
 #: pcbnew/exporters/step/exporter_step.cpp:649
@@ -63563,11 +63566,11 @@ msgid ""
 msgstr ""
 "\n"
 "** Nicht genügend Speicher für den Export der Datei %s. **\n"
-"Die Leiterplatte enthält möglicherweise zu viele Objekte (z.B. Vias, "
+"Die Platine enthält möglicherweise zu viele Objekte (z.B. Vias, "
 "Leiterbahnen, Bauteile), um mit dem verfügbaren Systemspeicher verarbeitet "
 "zu werden.\n"
-"Deaktivieren Sie die Option \"Formen vereinen\", reduzieren Sie die "
-"Platinenkomplexität oder geben Sie Systemspeicher frei.\n"
+"Versuchen Sie, die Option \"Formen vereinen\" zu deaktivieren, die "
+"Platinenkomplexität zu reduzieren oder Systemspeicher freizugeben.\n"
 
 #: pcbnew/exporters/step/exporter_step.cpp:1527
 #, c-format
@@ -63604,11 +63607,11 @@ msgid ""
 msgstr ""
 "\n"
 "** Unerwarteter Fehler beim Export der Datei %s. **\n"
-"Dies kann möglicherweise durch zu wenig Arbeitsspeicher, besonders bei "
-"Platinen mit vielen Vias oder Bauteilen, oder durch die Option \"Formen "
-"vereinen\" verursacht werden.\n"
-"Versuchen Sie die Option \"Formen vereinen\" zu deaktivieren, reduzieren Sie "
-"die Platinenkomplexität oder geben Sie Systemspeicher frei.\n"
+"Dies kann durch zu wenig Arbeitsspeicher verursacht werden, insbesondere "
+"beim Export von Platinen mit vielen Vias oder Bauteilen bei aktivierter "
+"Option \"Formen vereinen\".\n"
+"Versuchen Sie, die Option \"Formen vereinen\" zu deaktivieren, die "
+"Platinenkomplexität zu reduzieren oder Systemspeicher freizugeben.\n"
 
 #: pcbnew/exporters/step/exporter_step.cpp:1561
 #, c-format
@@ -63695,7 +63698,7 @@ msgstr "Konnte Kegelform für Senkung nicht erzeugen"
 #: pcbnew/exporters/step/step_pcb_model.cpp:1457
 #, c-format
 msgid "OCC exception creating countersink: %s"
-msgstr "OCC-Ausnahme während der Erstellung einer konischen Senkung: %s"
+msgstr "OCC-Ausnahme während der Erstellung einer Senkung: %s"
 
 #: pcbnew/exporters/step/step_pcb_model.cpp:1747
 #, c-format
@@ -63703,8 +63706,8 @@ msgid ""
 "Board stackup does not define a board thickness; exporting a %.3f mm board "
 "body."
 msgstr ""
-"Der Lagenaufbau definiert keine Platinendicke; exportiere einen Körper mit "
-"%.3f mm Stärke."
+"Der Lagenaufbau definiert keine Platinendicke; exportiere einen "
+"Platinenkörper mit %.3f mm Stärke."
 
 #: pcbnew/exporters/step/step_pcb_model.cpp:1877
 #, c-format
@@ -63724,7 +63727,7 @@ msgstr "Kein Modell für Dateiname \"%s\"."
 #: pcbnew/exporters/step/step_pcb_model.cpp:1924
 #, c-format
 msgid "No location data for filename '%s'."
-msgstr "Kein Speicherort für Dateiname \"%s\"."
+msgstr "Keine Platzierungsdaten für Dateiname \"%s\"."
 
 #: pcbnew/exporters/step/step_pcb_model.cpp:1935
 #, c-format
@@ -63734,12 +63737,12 @@ msgstr "Konnte Komponente mit Dateiname \"%s\" nicht hinzufügen."
 #: pcbnew/exporters/step/step_pcb_model.cpp:2123
 #, c-format
 msgid "OCC exception building shape segment: %s"
-msgstr "OCC-Exception beim Erzeugen von Formsegment: %s"
+msgstr "OCC-Exception beim Erzeugen eines Formsegments: %s"
 
 #: pcbnew/exporters/step/step_pcb_model.cpp:2138
 #, c-format
 msgid "OCC exception building face: %s"
-msgstr "OCC-Exception beim Erzeugen von Fläche: %s"
+msgstr "OCC-Exception beim Erzeugen einer Fläche: %s"
 
 #: pcbnew/exporters/step/step_pcb_model.cpp:2150
 #: pcbnew/exporters/step/step_pcb_model.cpp:2545
@@ -63768,12 +63771,12 @@ msgstr ""
 #: pcbnew/exporters/step/step_pcb_model.cpp:2346
 #, c-format
 msgid "Failed to close wire at %d, %d -> %d, %d **"
-msgstr "Konnte Verbindung %d, %d -> %d, %d nicht schließen **"
+msgstr "Konnte Linienzug bei %d, %d -> %d, %d nicht schließen **"
 
 #: pcbnew/exporters/step/step_pcb_model.cpp:2356
 #, c-format
 msgid "OCC exception creating wire: %s"
-msgstr "OCC-Exception beim Erzeugen von Verbindung: %s"
+msgstr "OCC-Exception beim Erzeugen eines Linienzugs: %s"
 
 #: pcbnew/exporters/step/step_pcb_model.cpp:2436
 #, c-format
@@ -63781,7 +63784,7 @@ msgid ""
 "Wire not done (contour points %d): OCC error %d\n"
 "z: %g; bounding box: %s"
 msgstr ""
-"Verbindung nicht fertiggestellt (Konturpunkte %d): OCC-Fehler %d\n"
+"Linienzug nicht fertiggestellt (Konturpunkte %d): OCC-Fehler %d\n"
 "z: %g; Begrenzungsrahmen: %s"
 
 #: pcbnew/exporters/step/step_pcb_model.cpp:2451
@@ -63790,7 +63793,7 @@ msgid ""
 "Wire self-interference check failed\n"
 "z: %g; bounding box: %s"
 msgstr ""
-"Prüfung auf Selbststörung der Verbindung fehlgeschlagen\n"
+"Prüfung des Linienzugs auf Selbstüberschneidung fehlgeschlagen\n"
 "z: %g; Begrenzungsrahmen: %s"
 
 #: pcbnew/exporters/step/step_pcb_model.cpp:2478
@@ -63809,21 +63812,21 @@ msgstr "** Fläche ausgelassen **"
 #: pcbnew/exporters/step/step_pcb_model.cpp:2646
 #: pcbnew/exporters/step/step_pcb_model.cpp:2663
 msgid "OCC error creating main outline."
-msgstr "OCC-Fehler während der Erstellung der Hauptkontur."
+msgstr "OCC-Fehler während der Erstellung des Hauptumrisses."
 
 #: pcbnew/exporters/step/step_pcb_model.cpp:2672
 msgid "OCC error creating hole in main outline."
-msgstr "OCC-Fehler während der Erstellung eines Lochs in der Hauptkontur."
+msgstr "OCC-Fehler während der Erstellung eines Lochs im Hauptumriss."
 
 #: pcbnew/exporters/step/step_pcb_model.cpp:2719
 #, c-format
 msgid "Subtracting holes for %s"
-msgstr "Erstelle Löcher für %s"
+msgstr "Ziehe Löcher von %s ab"
 
 #: pcbnew/exporters/step/step_pcb_model.cpp:2781
 #, c-format
 msgid "** Got problems while cutting %s net '%s' **"
-msgstr "** Probleme beim Schneiden von %s Netz \"%s\" **"
+msgstr "** Probleme beim Schneiden von %s im Netz \"%s\" **"
 
 #: pcbnew/exporters/step/step_pcb_model.cpp:2856
 msgid "shapes"
@@ -63859,7 +63862,7 @@ msgstr "Kann Ausgangsdatenstrom \"%s\" nicht erstellen.\n"
 
 #: pcbnew/exporters/step/step_pcb_model.cpp:3270
 msgid "Impossible create compress stream"
-msgstr "Es war nicht möglich einen komprimierten Datenstrom zu erstellen"
+msgstr "Es war nicht möglich, einen komprimierten Datenstrom zu erstellen"
 
 #: pcbnew/exporters/step/step_pcb_model.cpp:3278
 msgid "Compress read or write error"
@@ -63887,8 +63890,7 @@ msgstr "Kann temporäre Datei \"%s\" nicht in \"%s\" umbenennen."
 #: pcbnew/exporters/step/step_pcb_model.cpp:3843
 msgid "Cannot use VRML models when exporting to non-mesh formats."
 msgstr ""
-"VRML-Modelle können nicht für den Export in Nicht-Netzformate verwendet "
-"werden."
+"VRML-Modelle können beim Export in Nicht-Mesh-Formate nicht verwendet werden."
 
 #: pcbnew/exporters/step/step_pcb_model.cpp:3853
 #, c-format
@@ -63905,8 +63907,8 @@ msgid ""
 "Could not post-process GLB line primitives; the exported model may not "
 "import in strict glTF viewers."
 msgstr ""
-"Konnte GLB-Linienprimitive nicht nachbearbeiten; das exportierte Modell kann "
-"möglicherweise nicht in reine glTF-Viewer importiert werden."
+"Konnte GLB-Linien-Grundformen nicht nachbearbeiten; das exportierte Modell "
+"lässt sich in strikten glTF-Betrachtern möglicherweise nicht importieren."
 
 #: pcbnew/exporters/step/step_pcb_model.cpp:4318
 #: pcbnew/exporters/step/step_pcb_model.cpp:4365
@@ -63917,7 +63919,7 @@ msgstr ""
 
 #: pcbnew/files.cpp:165
 msgid "All KiCad Board Files"
-msgstr "Alle KiCad Platinen-Dateien"
+msgstr "Alle KiCad Platinendateien"
 
 #: pcbnew/files.cpp:193
 msgid "Open Board File"
@@ -63925,7 +63927,7 @@ msgstr "Platinendatei öffnen"
 
 #: pcbnew/files.cpp:193
 msgid "Import Non KiCad Board File"
-msgstr "Importiere Nicht Kicad Platinendatei"
+msgstr "Nicht-KiCad-Platinendatei importieren"
 
 #: pcbnew/files.cpp:236
 msgid "Save Board File As"
@@ -63939,7 +63941,7 @@ msgstr "Leiterplatte"
 #, c-format
 msgid "Current board will be closed, save changes to '%s' before continuing?"
 msgstr ""
-"Die aktuelle Platine wird geschlossen, Änderungen in \"%s\" speichern bevor "
+"Die aktuelle Platine wird geschlossen, Änderungen in \"%s\" speichern, bevor "
 "Sie fortfahren?"
 
 #: pcbnew/files.cpp:351
@@ -63954,7 +63956,7 @@ msgid ""
 "the line thicknesses of the board boundary on the Edge Cuts layer."
 msgstr ""
 "Wenn die Zonen auf dieser Platine neu gefüllt werden, wird die Einstellung "
-"\"Kupfer-Randabstand\" verwendet (siehe Platinenkonfiguration ... > "
+"\"Kupfer-Randabstand\" verwendet (siehe Platinenkonfiguration > "
 "Designregeln > Einschränkungen).\n"
 "Dies kann zu anderen Füllungen als in früheren KiCad-Versionen führen, bei "
 "denen die Linienstärke der Platinenbegrenzung auf der Edge-Cuts-Lage "
@@ -64009,7 +64011,7 @@ msgstr "Finalisiere Platine"
 #: pcbnew/files.cpp:1062 pcbnew/files.cpp:1221
 #, c-format
 msgid "Error saving custom rules file '%s'."
-msgstr "Fehler beim Speichern von benutzerdefinierter Regeldatei \"%s\"."
+msgstr "Fehler beim Speichern der Datei für benutzerdefinierte Regeln \"%s\"."
 
 #: pcbnew/files.cpp:1091 pcbnew/files.cpp:1196
 #: pcbnew/pcb_design_block_utils.cpp:109 pcbnew/pcbnew_jobs_handler.cpp:3338
@@ -64018,7 +64020,7 @@ msgid ""
 "Error saving board file '%s'.\n"
 "%s"
 msgstr ""
-"Fehler beim Speichern von Platinendatei \"%s\".\n"
+"Fehler beim Speichern der Platinendatei \"%s\".\n"
 "%s"
 
 #: pcbnew/footprint.cpp:2672 pcbnew/footprint.cpp:2733
@@ -64049,7 +64051,7 @@ msgstr "nicht im Schaltplan"
 
 #: pcbnew/footprint.cpp:2710
 msgid "exclude from pos files"
-msgstr "aus pos-Dateien ausschließen"
+msgstr "von Positionsdateien ausschließen"
 
 #: pcbnew/footprint.cpp:2721
 msgid "Status: "
@@ -64079,7 +64081,7 @@ msgstr "Footprint %s"
 
 #: pcbnew/footprint.cpp:5205 pcbnew/pad.cpp:3687 pcbnew/zone.cpp:2316
 msgid "Inherited"
-msgstr "Vererbt"
+msgstr "Geerbt"
 
 #: pcbnew/footprint.cpp:5209 pcbnew/pad.cpp:3691 pcbnew/zone.cpp:2320
 msgid "Thermal reliefs for PTH"
@@ -64138,15 +64140,15 @@ msgstr "Footprint-Auswahl"
 
 #: pcbnew/footprint_chooser_frame.cpp:149
 msgid "Show/hide description panel"
-msgstr "Beschreibungsfeld anzeigen/ausblenden"
+msgstr "Beschreibungspanel anzeigen/ausblenden"
 
 #: pcbnew/footprint_chooser_frame.cpp:160
 msgid "Show/hide 3D view panel"
-msgstr "3D-Anzeigefeld anzeigen/ausblenden"
+msgstr "3D-Anzeigepanel anzeigen/ausblenden"
 
 #: pcbnew/footprint_chooser_frame.cpp:167
 msgid "Show/hide footprint view panel"
-msgstr "Footprintfeld anzeigen/ausblenden"
+msgstr "Footprint-Anzeigepanel anzeigen/ausblenden"
 
 #: pcbnew/footprint_chooser_frame.cpp:175
 msgid "Show 3D viewer in own window"
@@ -64210,7 +64212,7 @@ msgstr "Zone bearbeiten"
 #, c-format
 msgid "The current configuration does not include the footprint library '%s'."
 msgstr ""
-"Die aktuelle Konfiguration enthält nicht die Footprint-Bibliothek \"%s\"."
+"Die aktuelle Konfiguration enthält die Footprintbibliothek \"%s\" nicht."
 
 #: pcbnew/footprint_editor_utils.cpp:451 pcbnew/footprint_editor_utils.cpp:463
 msgid "Use Manage Footprint Libraries to edit the configuration."
@@ -64274,8 +64276,8 @@ msgstr "Fehler beim Schreiben des importierten Footprintcache \"%s\": %s"
 msgid ""
 "A library already exists at '%s'; leaving imported footprints unresolved."
 msgstr ""
-"\"%s\" enthält bereits eine Bibliothek; importierte Referenzen werden nicht "
-"aufgelöst."
+"Unter \"%s\" existiert bereits eine Bibliothek; importierte Footprints "
+"bleiben unaufgelöst."
 
 #: pcbnew/footprint_import_reconciler.cpp:613
 #, c-format
@@ -64305,7 +64307,7 @@ msgstr ""
 
 #: pcbnew/footprint_info_impl.cpp:193
 msgid "Loading footprints..."
-msgstr "Footprints werden geladen ..."
+msgstr "Lade Footprints ..."
 
 #: pcbnew/footprint_libraries_utils.cpp:70
 msgid ""
@@ -64318,8 +64320,8 @@ msgstr ""
 "verändert werden\n"
 "Bitte speichern Sie die aktuelle Bibliothek im neuen .pretty-Format\n"
 "und aktualisieren Sie die Footprint-Bibliothekstabelle,\n"
-"um den Footprint (eine .kicad_mod-Datei) im Bibliotheksordner speichern zu "
-"können"
+"um den Footprint (eine .kicad_mod-Datei) im .pretty-Bibliotheksordner "
+"speichern zu können"
 
 #: pcbnew/footprint_libraries_utils.cpp:76
 msgid ""
@@ -64365,7 +64367,7 @@ msgstr "Footprint wurde in die Datei \"%s\" exportiert."
 #: pcbnew/footprint_libraries_utils.cpp:687
 #: pcbnew/footprint_libraries_utils.cpp:1234 pcbnew/tools/pcb_control.cpp:162
 msgid "New Footprint Library"
-msgstr "Neue Footprintbibliothek erstellen"
+msgstr "Neue Footprintbibliothek"
 
 #: pcbnew/footprint_libraries_utils.cpp:645
 #, c-format
@@ -64392,7 +64394,7 @@ msgstr "Footprints exportieren"
 
 #: pcbnew/footprint_libraries_utils.cpp:698
 msgid "Export footprints to library:"
-msgstr "Exportiere Footprints in Bibliothek:"
+msgstr "Footprints in die Bibliothek exportieren:"
 
 #: pcbnew/footprint_libraries_utils.cpp:699
 msgid "Update board footprints to link to exported footprints"
@@ -64408,7 +64410,7 @@ msgstr "Footprint \"%s\" konnte nicht in Bibliothek \"%s\" gespeichert werden."
 #: pcbnew/footprint_libraries_utils.cpp:929
 #: pcbnew/footprint_viewer_frame.cpp:748
 msgid "No board currently open."
-msgstr "Gegenwärtig befindet sich keine Platine in Bearbeitung."
+msgstr "Gegenwärtig ist keine Platine geöffnet."
 
 #: pcbnew/footprint_libraries_utils.cpp:958
 msgid ""
@@ -64489,16 +64491,16 @@ msgstr "Konnte Assistenteninformationen nicht verarbeiten"
 
 #: pcbnew/footprint_wizard.cpp:133 pcbnew/footprint_wizard.cpp:153
 msgid "Unexpected error with footprint wizard"
-msgstr "Unerwarteter Fehler im Footprintassistent"
+msgstr "Unerwarteter Fehler im Footprintassistenten"
 
 #: pcbnew/footprint_wizard.cpp:162
 #, c-format
 msgid "Could not launch footprint wizard '%s'"
-msgstr "Konnte den Footprintassistent \"%s\" nicht starten"
+msgstr "Konnte den Footprintassistenten \"%s\" nicht starten"
 
 #: pcbnew/footprint_wizard.cpp:181 pcbnew/footprint_wizard.cpp:190
 msgid "Unexpected response from footprint wizard"
-msgstr "Unerwartete Antwort vom Footprintassistent"
+msgstr "Unerwartete Antwort vom Footprintassistenten"
 
 #: pcbnew/footprint_wizard.cpp:185
 #, c-format
@@ -64517,7 +64519,7 @@ msgstr "Footprintassistent"
 #: pcbnew/footprint_wizard_frame.cpp:383
 #: pcbnew/footprint_wizard_frame_functions.cpp:41
 msgid "no wizard selected"
-msgstr "Es wurde noch kein Wizard ausgewählt"
+msgstr "Kein Assistent ausgewählt"
 
 #: pcbnew/footprint_wizard_frame.cpp:385
 #, c-format
@@ -64526,7 +64528,7 @@ msgstr "3D-Betrachter [%s]"
 
 #: pcbnew/generate_footprint_info.cpp:45
 msgid "Documentation"
-msgstr "Dokumentation öffnen"
+msgstr "Dokumentation"
 
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2066
 msgid "too long"
@@ -64600,7 +64602,7 @@ msgstr "Pad-zu-Die-Länge"
 
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2755 pcbnew/pcb_track.cpp:2798
 msgid "Full Length"
-msgstr "Volle Länge"
+msgstr "Gesamtlänge"
 
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2760 pcbnew/pad.cpp:4091
 #: pcbnew/pcb_track.cpp:2809
@@ -64627,7 +64629,7 @@ msgstr "Zielversatz: %s"
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2838
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2876
 msgid "(from tuning pattern properties)"
-msgstr "(aus Abstimmungsmuster-Einstellungen)"
+msgstr "(aus Abstimmungsmuster-Eigenschaften)"
 
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2846
 #, c-format
@@ -64662,7 +64664,8 @@ msgstr "Abstimmungsmuster"
 
 #: pcbnew/generators/pcb_tuning_pattern.cpp:3088
 msgid "Unable to tune segments inside other tuning patterns."
-msgstr "Kann Segmente innerhalb Abstimmungsmuster nicht abstimmen."
+msgstr ""
+"Segmente innerhalb anderer Abstimmungsmuster können nicht abgestimmt werden."
 
 #: pcbnew/generators/pcb_tuning_pattern.cpp:3151
 #, c-format
@@ -64751,7 +64754,7 @@ msgstr "Zielverzögerungsversatz"
 
 #: pcbnew/generators/pcb_tuning_pattern.cpp:3463
 msgid "Override Custom Rules"
-msgstr "Überschreibung benutzerdefinierter Regeln"
+msgstr "Benutzerdefinierte Regeln überschreiben"
 
 #: pcbnew/generators/pcb_tuning_pattern.cpp:3471
 msgid "Rounded"
@@ -64805,7 +64808,7 @@ msgstr "Via-Durchmesser"
 
 #: pcbnew/generators/pcb_via_stack.h:68
 msgid "Edit Microvia Stack"
-msgstr "Microvia Stack bearbeiten"
+msgstr "Microviastack bearbeiten"
 
 #: pcbnew/generators/pcb_via_stitch.cpp:68
 #: pcbnew/generators/pcb_via_stitch.h:73 pcbnew/generators/pcb_via_stitch.h:76
@@ -64845,7 +64848,7 @@ msgstr "Geschütztes Netz"
 
 #: pcbnew/generators/pcb_via_stitch.h:124
 msgid "Stitching Update"
-msgstr "Stitching Aktualisierung"
+msgstr "Via-Stitching-Aktualisierung"
 
 #: pcbnew/generators/via_stitch_tool.cpp:106
 msgid "Exclude Via From Stitching"
@@ -64853,7 +64856,7 @@ msgstr "Via vom Stitching ausschließen"
 
 #: pcbnew/generators/via_stitch_tool.cpp:146 pcbnew/tools/pcb_actions.cpp:3353
 msgid "Clear Via Stitching Exclusions"
-msgstr "Via-Stitching Ausschlüsse leeren"
+msgstr "Via-Stitching-Ausschlüsse aufheben"
 
 #: pcbnew/import_design_rules.cpp:37
 msgid "Imported design rules were not saved, the board has no name.\n"
@@ -64872,8 +64875,7 @@ msgstr ""
 #: pcbnew/pcbnew_jobs_handler.cpp:4120
 #, c-format
 msgid "Could not write imported design rules to '%s'\n"
-msgstr ""
-"Importierte Designregeln konnten nicht nach \"%s\" geschrieben werden.\n"
+msgstr "Importierte Designregeln konnten nicht nach \"%s\" geschrieben werden\n"
 
 #: pcbnew/import_gfx/dialog_import_graphics.cpp:438
 msgid "Please select a file to import."
@@ -64885,7 +64887,7 @@ msgstr "Bitte wählen Sie eine gültige Lage."
 
 #: pcbnew/import_gfx/dialog_import_graphics_base.cpp:92
 msgid "DXF default line width:"
-msgstr "DXF Standardlinienbreite:"
+msgstr "DXF-Standardlinienbreite:"
 
 #: pcbnew/import_gfx/dialog_import_graphics_base.cpp:94
 msgid "Used when the DXF items in file have no line thickness set"
@@ -64908,7 +64910,7 @@ msgstr ""
 
 #: pcbnew/import_gfx/dialog_import_graphics_base.cpp:159
 msgid "Place at:"
-msgstr "Platzierung:"
+msgstr "Platzieren bei:"
 
 #: pcbnew/import_gfx/dialog_import_graphics_base.cpp:160
 msgid "If not checked: use interactive placement."
@@ -64928,14 +64930,14 @@ msgstr "Einzellage:"
 
 #: pcbnew/import_gfx/dialog_import_graphics_base.cpp:252
 msgid "Fix discontinuities"
-msgstr "Unstetigkeiten beheben"
+msgstr "Unterbrechungen beheben"
 
 #: pcbnew/import_gfx/dialog_import_graphics_base.cpp:254
 msgid ""
 "Trim/extend open shapes or add segments to make vertices of shapes coincide"
 msgstr ""
-"Eckpunkte offener Formen durch Zuschneiden/Erweitern oder dem Hinzufügen von "
-"Segmenten identisch machen"
+"Eckpunkte offener Formen durch Zuschneiden/Erweitern oder durch Hinzufügen "
+"von Segmenten zur Deckung bringen"
 
 #: pcbnew/import_local_footprint_libs.cpp:93
 #, c-format
@@ -64984,7 +64986,7 @@ msgstr "Footprint \"%s\" gespeichert."
 
 #: pcbnew/load_select_footprint.cpp:300
 msgid "Error saving footprint library"
-msgstr "Fehler beim Speichern der Footprint-Bibliothek"
+msgstr "Fehler beim Speichern der Footprintbibliothek"
 
 #: pcbnew/load_select_footprint.cpp:304
 #, c-format
@@ -65046,7 +65048,7 @@ msgstr "STEP/GLB/BREP/XAO/PLY/STL ..."
 
 #: pcbnew/menubar_pcb_editor.cpp:138
 msgid "Footprint Association (.cmp) File..."
-msgstr "Footprints Assoziierungsdatei (.cmp) ..."
+msgstr "Footprint-Zuordnungsdatei (.cmp) ..."
 
 #: pcbnew/menubar_pcb_editor.cpp:139 pcbnew/tools/pcb_actions.cpp:1816
 msgid "Hyperlynx..."
@@ -65105,7 +65107,7 @@ msgstr "Winkel in Grad:"
 
 #: pcbnew/microwave/microwave_footprint.cpp:104
 msgid "Incorrect number, abort"
-msgstr "Falsche Nummer, Abbruch"
+msgstr "Ungültige Zahl, Abbruch"
 
 #: pcbnew/microwave/microwave_inductor.cpp:313
 msgid "Add Microwave Inductor"
@@ -65129,7 +65131,7 @@ msgstr "Gewünschte Länge zu klein"
 
 #: pcbnew/microwave/microwave_inductor.cpp:394
 msgid "Requested length can't be represented"
-msgstr "Die ausgewählte Länge kann nicht dargestellt werden"
+msgstr "Gewünschte Länge kann nicht dargestellt werden"
 
 #: pcbnew/microwave/microwave_inductor.cpp:402
 msgid "Component value:"
@@ -65247,12 +65249,12 @@ msgstr "Bauteilklasse von %s entfernen (aktuell \"%s\")."
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:330
 #, c-format
 msgid "Change %s component class from '%s' to '%s'."
-msgstr "Ändere %s Bauteilklasse von \"%s\" nach \"%s\"."
+msgstr "Bauteilklasse %s von \"%s\" in \"%s\" ändern."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:344
 #, c-format
 msgid "Changed %s component class to '%s'."
-msgstr "Bauteilklasse %s zu \"%s\" geändert."
+msgstr "Bauteilklasse %s in \"%s\" geändert."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:350
 #, c-format
@@ -65330,42 +65332,42 @@ msgstr "Symbolverknüpfung %s von %s nach %s aktualisiert."
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:629
 #, c-format
 msgid "Update %s fields."
-msgstr "%s Felder aktualisieren."
+msgstr "Felder von %s aktualisieren."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:643
 #, c-format
 msgid "Remove %s footprint fields not in symbol."
-msgstr "Entferne %s Footprint-Felder, die nicht im Symbol vorkommen."
+msgstr "Footprint-Felder von %s, die nicht im Symbol vorkommen, entfernen."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:655
 #, c-format
 msgid "Updated %s fields."
-msgstr "%s Felder aktualisiert."
+msgstr "Felder von %s aktualisiert."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:704
 #, c-format
 msgid "Removed %s footprint fields not in symbol."
-msgstr "%s Footprint-Felder, die nicht im Symbol vorkommen, entfernt."
+msgstr "Footprint-Felder von %s, die nicht im Symbol vorkommen, entfernt."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:741
 #, c-format
 msgid "Update %s sheetname to '%s'."
-msgstr "Aktualisiere Schaltplanblatt %s auf\" %s\"."
+msgstr "Aktualisiere %s Blattname auf \"%s\"."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:747
 #, c-format
 msgid "Updated %s sheetname to '%s'."
-msgstr "Schaltplanblatt %s auf %s aktualisiert."
+msgstr "%s Blattname auf \"%s\" aktualisiert."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:762
 #, c-format
 msgid "Update %s sheetfile to '%s'."
-msgstr "Aktualisiere %s Blattname auf \"%s\"."
+msgstr "Aktualisiere %s Blattdatei auf \"%s\"."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:768
 #, c-format
 msgid "Updated %s sheetfile to '%s'."
-msgstr "Blattname von %s auf \"%s\" aktualisiert."
+msgstr "%s Blattdatei auf \"%s\" aktualisiert."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:783
 #, c-format
@@ -65464,7 +65466,7 @@ msgstr "%s Fertigungsattribut \"Von Positionsdateien ausschließen\" entfernt."
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:966
 #, c-format
 msgid "Added %s 'duplicate pad numbers are jumpers' attribute."
-msgstr "%s Attribut \"mehrfach vergebene Pinnummern sind Jumper\" hinzugefügt."
+msgstr "%s Attribut \"mehrfach vergebene Padnummern sind Jumper\" hinzugefügt."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:971
 #, c-format
@@ -65524,7 +65526,7 @@ msgstr "%s Pin %s getrennt."
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:1229
 #, c-format
 msgid "No net found for component %s pad %s (no pin %s in symbol)."
-msgstr "Kein Netz für Komponente %s Pad %s gefunden (kein Pin %s in Symbol)."
+msgstr "Kein Netz für Bauteil %s Pad %s gefunden (kein Pin %s im Symbol)."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:1301
 #, c-format
@@ -65554,12 +65556,12 @@ msgstr "%s Pin %s nach %s verbunden."
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:1390
 #, c-format
 msgid "Update %s unit metadata."
-msgstr "Metadaten der Einheit %s aktualisieren."
+msgstr "Metadaten der Einheiten von %s aktualisieren."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:1406
 #, c-format
 msgid "Updated %s unit metadata."
-msgstr "Metadaten der Einheit %s aktualisiert."
+msgstr "Metadaten der Einheiten von %s aktualisiert."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:1459
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:2354
@@ -65585,7 +65587,7 @@ msgstr "Attribut %s \"%s\" zu Variante %s hinzufügen."
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:1507
 #, c-format
 msgid "Remove %s '%s' attribute from variant %s."
-msgstr "Attribut %s \"%s\" zu Variante %s entfernen."
+msgstr "Attribut %s \"%s\" von Variante %s entfernen."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:1517
 #, c-format
@@ -65660,12 +65662,12 @@ msgstr "Überschreibung von %s Feld \"%s\" in Variante %s entfernt."
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:1795
 #, c-format
 msgid "Remove variant %s:%s no longer associated with footprint %s."
-msgstr "Variante %s entfernen: %s ist nicht mehr mit Footprint %s verbunden."
+msgstr "Variante %s:%s entfernen, da nicht mehr mit Footprint %s verknüpft."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:1802
 #, c-format
 msgid "Removed variant %s:%s no longer associated with footprint %s."
-msgstr "Variante %s entfernt: %s ist nicht mehr mit Footprint %s verbunden."
+msgstr "Variante %s:%s entfernt, da nicht mehr mit Footprint %s verknüpft."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:1872
 #, c-format
@@ -65680,7 +65682,7 @@ msgstr "Via wieder von %s nach %s verbunden."
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:1902
 #, c-format
 msgid "Via connected to unknown net (%s)."
-msgstr "Via mit unbekannten Netz (%s) verbunden."
+msgstr "Via mit unbekanntem Netz (%s) verbunden."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:1967
 #, c-format
@@ -65737,12 +65739,12 @@ msgstr "Gruppenbibliothek-Verknüpfung von \"%s\" in \"%s\" geändert."
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:2139
 #, c-format
 msgid "Add group '%s' to group '%s'."
-msgstr "\"%s\" zur Gruppe \"%s\" hinzufügen."
+msgstr "Gruppe \"%s\" zur Gruppe \"%s\" hinzufügen."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:2144
 #, c-format
 msgid "Added group '%s' to group '%s'."
-msgstr "\"%s\" zur Gruppe \"%s\" hinzugefügt."
+msgstr "Gruppe \"%s\" zur Gruppe \"%s\" hinzugefügt."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:2184
 #, c-format
@@ -65750,8 +65752,8 @@ msgid ""
 "Symbol %s has pins with no number.  These pins can not be matched to pads in "
 "%s."
 msgstr ""
-"Symbol %s hat Pins ohne Nummer. Diese Pins können nicht an Pads in %s "
-"angepasst werden."
+"Symbol %s hat Pins ohne Nummer. Diese Pins können keinen Pads in %s "
+"zugeordnet werden."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:2194
 #, c-format
@@ -65769,8 +65771,8 @@ msgid ""
 "Warning: %s footprint '%s' is missing a library name. Use the full "
 "'Library:Footprint' format to avoid repeated update notifications."
 msgstr ""
-"Warnung: %s Footprint \"%s\" fehlt ein Bibliotheksname. Das vollständige "
-"Format \"Bibliothek:Footprint\" verwenden, um wiederholte "
+"Warnung: Bei %s fehlt dem Footprint \"%s\" ein Bibliotheksname. Das "
+"vollständige Format \"Bibliothek:Footprint\" verwenden, um wiederholte "
 "Aktualisierungsbenachrichtigungen zu vermeiden."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:2305
@@ -65809,7 +65811,7 @@ msgstr "Unbenutzten Footprint %s entfernt."
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:2609
 #, c-format
 msgid "Removed unused net %s."
-msgstr "Unbenutztes Netz \"%s\" entfernt."
+msgstr "Unbenutztes Netz %s entfernt."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:2621
 msgid "Updating design variants..."
@@ -65854,7 +65856,7 @@ msgstr ""
 #: pcbnew/netlist_reader/pcb_netlist_utils.cpp:140
 #, c-format
 msgid "%s footprint ID '%s' is not valid."
-msgstr "%s Footprint ID \"%s\" ist ungültig."
+msgstr "%s Footprint-ID \"%s\" ist ungültig."
 
 #: pcbnew/netlist_reader/pcb_netlist_utils.cpp:155
 #, c-format
@@ -65895,7 +65897,7 @@ msgstr "Kühlkörper"
 
 #: pcbnew/pad.cpp:2342
 msgid "Press-fit"
-msgstr "Einpressen"
+msgstr "Einpresspad"
 
 #: pcbnew/pad.cpp:2362
 msgid "(mixed shapes)"
@@ -65948,7 +65950,7 @@ msgstr "NPTH-Pad von %s"
 
 #: pcbnew/pad.cpp:2691
 msgid "NPTH pad"
-msgstr "NPTH Pad"
+msgstr "NPTH-Pad"
 
 #: pcbnew/pad.cpp:2706
 #, c-format
@@ -65958,7 +65960,7 @@ msgstr "Pad auf %s"
 #: pcbnew/pad.cpp:2714
 #, c-format
 msgid "PTH pad %s of %s"
-msgstr "PTH-Pad %s von %s"
+msgstr "Durchsteckpad %s von %s"
 
 #: pcbnew/pad.cpp:2720
 msgid "PTH pad"
@@ -66375,7 +66377,8 @@ msgstr "Bestehendes Layout überschreiben?"
 #: pcbnew/pcb_design_block_utils.cpp:339
 msgid "Error saving temporary board file to create design block."
 msgstr ""
-"Fehler beim Speichern temporärer Platinendatei, um Designblock zu erstellen."
+"Fehler beim Speichern der temporären Platinendatei, um Designblock zu "
+"erstellen."
 
 #: pcbnew/pcb_dimension.cpp:800 pcbnew/pcb_dimension.cpp:2154
 msgid "Prefix"
@@ -66383,7 +66386,7 @@ msgstr "Präfix"
 
 #: pcbnew/pcb_dimension.cpp:804 pcbnew/pcb_dimension.cpp:2230
 msgid "Override Text"
-msgstr "Text überschreiben"
+msgstr "Überschreibungstext"
 
 #: pcbnew/pcb_dimension.cpp:822 pcbnew/pcb_dimension.cpp:2158
 msgid "Suffix"
@@ -66548,7 +66551,7 @@ msgstr "Platinendatei ist schreibgeschützt."
 
 #: pcbnew/pcb_edit_frame.cpp:2333
 msgid "PCB file changes are unsaved"
-msgstr "Änderungen an Platine nicht gespeichert"
+msgstr "Änderungen an der Platine nicht gespeichert"
 
 #: pcbnew/pcb_edit_frame.cpp:2633
 msgid "The schematic for this board cannot be found."
@@ -66629,7 +66632,7 @@ msgstr "Feld von %s (%s)"
 #: pcbnew/pcb_field.cpp:264
 #, c-format
 msgid "%s field of %s (%s)"
-msgstr "%s Feld von %s (%s)"
+msgstr "%s-Feld von %s (%s)"
 
 #: pcbnew/pcb_generated_table.cpp:445
 msgid "Table Generator"
@@ -66744,7 +66747,7 @@ msgstr "Unbekannte Platineneinheiten: %d"
 
 #: pcbnew/pcb_io/allegro/convert/allegro_parser.cpp:2728
 msgid "Parsing Allegro objects"
-msgstr "Allegro-Objekte parsen"
+msgstr "Parse Allegro-Objekte"
 
 #: pcbnew/pcb_io/allegro/convert/allegro_parser.cpp:2937
 #, c-format
@@ -66759,8 +66762,8 @@ msgstr ""
 "16.0 verwendet und von diesem Import nicht unterstützt wird.\n"
 "\n"
 "Um dieses Design zu importieren, öffnen Sie es im Cadence Allegro PCB Editor "
-"Version 16.0 oder höher, speichern Sie es und importieren Sie dann die "
-"resultierende Datei."
+"Version 16.0 oder höher, speichern Sie es erneut und importieren Sie dann "
+"die resultierende Datei."
 
 #: pcbnew/pcb_io/allegro/pcb_io_allegro.cpp:154
 #, c-format
@@ -66784,7 +66787,7 @@ msgstr "\"%s\" wurde nicht korrekt geparst."
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:790
 #, c-format
 msgid "'%s' was not fully parsed."
-msgstr "Die Datei \"%s\" wurde nicht vollständig gelesen."
+msgstr "\"%s\" wurde nicht vollständig geparst."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:810
 msgid ""
@@ -66846,7 +66849,7 @@ msgid ""
 "%d tiny jogs in the board outline were removed; the largest moved an outline "
 "end by %s."
 msgstr ""
-"%d winzige Versätze im Platinenumriss wurden entfernt; der Größte hat ein "
+"%d winzige Versätze im Platinenumriss wurden entfernt; der größte hat ein "
 "Umrissende um %s verschoben."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:2536
@@ -66860,7 +66863,7 @@ msgid ""
 "be imported."
 msgstr ""
 "Mehr als eine Altium-Netzklasse unter dem Namen \"%s\" gefunden. Nur die "
-"Erste wird importiert."
+"erste wird importiert."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:2606
 msgid "Loading components..."
@@ -66894,7 +66897,7 @@ msgstr "Winkelbemaßung ignoriert (noch nicht unterstützt)."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:3262
 msgid "Ignored Datum dimension (not yet supported)."
-msgstr "Bezugsgröße ignoriert (noch nicht unterstützt)."
+msgstr "Bezugsbemaßung ignoriert (noch nicht unterstützt)."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:3270
 msgid "Ignored Baseline dimension (not yet supported)."
@@ -66902,7 +66905,7 @@ msgstr "Grundlinienbemaßung ignoriert (noch nicht unterstützt)."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:3280
 msgid "Ignored Linear dimension (not yet supported)."
-msgstr "Längenmaß ignoriert (noch nicht unterstützt)."
+msgstr "Längenbemaßung ignoriert (noch nicht unterstützt)."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:3287
 msgid "Ignored Radial dimension (not yet supported)."
@@ -66984,9 +66987,9 @@ msgid ""
 "Footprint %s contains a dashed outline on Altium layer (%d) with no KiCad "
 "equivalent. It has been moved to KiCad layer Eco1_User."
 msgstr ""
-"Fehler beim Laden der Bibliothek \"%s\":\n"
-"Der Footprint %s auf der Altium-Lage (%d) enthält einen gestrichelten "
-"Umriss, wofür es kein KiCad-Äquivalent gibt. Er wurde auf die KiCad-Lage "
+"Lade Bibliothek \"%s\":\n"
+"Der Footprint %s enthält einen gestrichelten Umriss auf der Altium-Lage (%d)"
+", für die es kein KiCad-Äquivalent gibt. Er wurde auf die KiCad-Lage "
 "Eco1_User verschoben."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:4144
@@ -66995,8 +66998,8 @@ msgid ""
 "Footprint %s contains a dashed outline on Altium layer (%d) with no KiCad "
 "equivalent. It has been moved to KiCad layer Eco1_User."
 msgstr ""
-"Der Footprint %s auf der Altium-Lage (%d) enthält einen gestrichelten "
-"Umriss, wofür es kein KiCad-Äquivalent gibt. Er wurde auf die KiCad-Lage "
+"Der Footprint %s enthält einen gestrichelten Umriss auf der Altium-Lage (%d)"
+", für die es kein KiCad-Äquivalent gibt. Er wurde auf die KiCad-Lage "
 "Eco1_User verschoben."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:4187
@@ -67035,7 +67038,7 @@ msgid ""
 "Footprint %s pad %s is not marked as multilayer, but is a TH pad."
 msgstr ""
 "Fehler beim Laden der Bibliothek \"%s\":\n"
-"Footprint %s Pad % ist nicht als mehrlagig markiert, ist jedoch ein TH-Pad."
+"Footprint %s Pad %s ist nicht als mehrlagig markiert, ist jedoch ein TH-Pad."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:4938
 #, c-format
@@ -67049,7 +67052,7 @@ msgid ""
 "Loading library '%s':\n"
 "Footprint %s pad %s has a square hole (not yet supported)."
 msgstr ""
-"Fehler beim Laden der Bibliothek \"%s\":\n"
+"Lade Bibliothek \"%s\":\n"
 "Footprint %s Pad %s hat ein quadratisches Loch (noch nicht unterstützt)."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:4980
@@ -67112,8 +67115,8 @@ msgid ""
 "Non-copper pad %s found on an Altium layer (%d) with no KiCad equivalent. It "
 "has been moved to KiCad layer Eco1_User."
 msgstr ""
-"Kupferloses Pad %s auf Altium-Lage %d hat kein KiCad-Äquivalent. Es wurden "
-"auf die KiCad-Lage auf Eco1_User verschoben."
+"Kupferloses Pad %s auf einer Altium-Lage (%d) gefunden, für die es kein "
+"KiCad-Äquivalent gibt. Es wurde auf die KiCad-Lage Eco1_User verschoben."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:5281
 #, c-format
@@ -67122,9 +67125,10 @@ msgid ""
 "Footprint %s non-copper pad %s found on an Altium layer (%d) with no KiCad "
 "equivalent. It has been moved to KiCad layer Eco1_User."
 msgstr ""
-"Fehler beim Laden der Bibliothek \"%s\":\n"
-"Footprint %s mit kupferlosem Pad %s auf Altium-Lage %d hat kein KiCad-"
-"Äquivalent. Es wurde auf die KiCad-Lage Eco1_User verschoben."
+"Lade Bibliothek \"%s\":\n"
+"Footprint %s: Kupferloses Pad %s auf einer Altium-Lage (%d) gefunden, für "
+"die es kein KiCad-Äquivalent gibt. Es wurde auf die KiCad-Lage Eco1_User "
+"verschoben."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:5296
 #, c-format
@@ -67132,8 +67136,9 @@ msgid ""
 "Footprint %s non-copper pad %s found on an Altium layer (%d) with no KiCad "
 "equivalent. It has been moved to KiCad layer Eco1_User."
 msgstr ""
-"Footprint %s mit kupferlosem Pad %s auf Altium-Lage %d hat kein KiCad-"
-"Äquivalent. Es wurde auf die KiCad-Lage Eco1_User verschoben."
+"Footprint %s: Kupferloses Pad %s auf einer Altium-Lage (%d) gefunden, für "
+"die es kein KiCad-Äquivalent gibt. Es wurde auf die KiCad-Lage Eco1_User "
+"verschoben."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:5324
 #, c-format
@@ -67202,11 +67207,11 @@ msgstr "Eine Sperrfläche ohne Einschränkungen ignoriert."
 
 #: pcbnew/pcb_io/altium/pcb_io_altium_circuit_maker.h:34
 msgid "Altium Circuit Maker PCB files"
-msgstr "Altium Circuit Maker PCB Dateien"
+msgstr "Altium Circuit Maker PCB-Dateien"
 
 #: pcbnew/pcb_io/altium/pcb_io_altium_circuit_studio.h:33
 msgid "Altium Circuit Studio PCB files"
-msgstr "Altium Circuit Studio PCB Dateien"
+msgstr "Altium Circuit Studio PCB-Dateien"
 
 #: pcbnew/pcb_io/altium/pcb_io_altium_designer.cpp:374
 #, c-format
@@ -67225,7 +67230,7 @@ msgstr "Footprint \"%s\" nicht in \"%s\" gefunden."
 
 #: pcbnew/pcb_io/altium/pcb_io_altium_designer.h:59
 msgid "Altium Designer PCB files"
-msgstr "Altium Designer PCB Dateien"
+msgstr "Altium Designer PCB-Dateien"
 
 #: pcbnew/pcb_io/altium/pcb_io_altium_designer.h:64
 msgid "Altium PCB Library or Integrated Library"
@@ -67233,7 +67238,7 @@ msgstr "Altium PCB-Bibliothek oder integrierte Bibliothek"
 
 #: pcbnew/pcb_io/altium/pcb_io_solidworks.h:32
 msgid "Solidworks PCB files"
-msgstr "Solidworks PCB-Datei"
+msgstr "Solidworks PCB-Dateien"
 
 #: pcbnew/pcb_io/autotrax/autotrax_parser.cpp:75
 #, c-format
@@ -67281,7 +67286,7 @@ msgstr "\"%s\" ist keine gültige Protel-Autotrax-Datei."
 #: pcbnew/pcb_io/autotrax/pcb_io_autotrax.cpp:198
 #, c-format
 msgid "Autotrax import: %d pad(s) with a target shape were skipped."
-msgstr "Autotrax-Import: %d Pad(s) mit einer Zielfrom wurden übersprungen."
+msgstr "Autotrax-Import: %d Pad(s) mit einer Zielform wurden übersprungen."
 
 #: pcbnew/pcb_io/autotrax/pcb_io_autotrax.cpp:205
 #, c-format
@@ -67341,9 +67346,9 @@ msgid ""
 "and the schematic. "
 msgstr ""
 "Die ausgewählte Datei zeigt an, dass die Netze möglicherweise nicht mit dem "
-"Schaltplan synchronisiert sind. Es wird empfohlen, in CADSTAR ein Verfahren "
-"zum Ausrichten von Netzen durchzuführen und erneut zu importieren, um "
-"Inkonsistenzen zwischen der Leiterplatte und dem Schaltplan zu vermeiden. "
+"Schaltplan synchronisiert sind. Es wird empfohlen, in CADSTAR die Funktion "
+"\"Align Nets\" auszuführen und erneut zu importieren, um Inkonsistenzen "
+"zwischen der Leiterplatte und dem Schaltplan zu vermeiden. "
 
 #: pcbnew/pcb_io/cadstar/cadstar_pcb_archive_loader.cpp:133
 #, c-format
@@ -67353,8 +67358,9 @@ msgid ""
 "of the zone priorities is required."
 msgstr ""
 "Die Zonenfüllprioritäten für die Lage \"%s\" konnten nicht bestimmt werden. "
-"Trotz größter Mühe ist es möglich, dass DRC-Fehler vorliegen und eine "
-"manuelle Korrektur der Zonenprioritäten erforderlich ist."
+"Es wurde ein bestmöglicher Versuch unternommen, es ist jedoch möglich, dass "
+"DRC-Fehler vorliegen und eine manuelle Bearbeitung der Zonenprioritäten "
+"erforderlich ist."
 
 #: pcbnew/pcb_io/cadstar/cadstar_pcb_archive_loader.cpp:145
 msgid ""
@@ -67400,7 +67406,7 @@ msgid ""
 "have been mapped to KiCad layer '%s' instead."
 msgstr ""
 "Die CADSTAR-Lage \"%s\" hat kein KiCad-Äquivalent. Alle Elemente darauf "
-"wurden der KiCad-Lage \"%s\" zugeordnet."
+"wurden stattdessen der KiCad-Lage \"%s\" zugeordnet."
 
 #: pcbnew/pcb_io/cadstar/cadstar_pcb_archive_loader.cpp:247
 #, c-format
@@ -67429,7 +67435,7 @@ msgstr "Unerwartete Lage \"%s\" im Lagenaufbau."
 #: pcbnew/pcb_io/cadstar/cadstar_pcb_archive_loader.cpp:735
 #, c-format
 msgid "Design rule %s was not found. This was ignored."
-msgstr "Entwurfsregel %s wurde nicht gefunden. Dies wurde ignoriert."
+msgstr "Designregel %s wurde nicht gefunden. Dies wurde ignoriert."
 
 #: pcbnew/pcb_io/cadstar/cadstar_pcb_archive_loader.cpp:765
 msgid ""
@@ -67500,7 +67506,7 @@ msgid ""
 "are not yet supported in KiCad. The dimension object was imported with an "
 "internal dimension style instead."
 msgstr ""
-"Die Bemaßungs-ID %s hat in CADSTAR den Stil \"Extern\". Externe "
+"Bemaßung mit ID %s hat in CADSTAR den Stil \"Extern\". Externe "
 "Bemaßungsstile werden in KiCad noch nicht unterstützt. Das Bemaßungsobjekt "
 "wurde stattdessen mit einem internen Bemaßungsstil importiert."
 
@@ -67556,9 +67562,9 @@ msgid ""
 "The CADSTAR template '%s' has the setting 'Allow in No Routing Areas' "
 "enabled. This setting has no KiCad equivalent, so it has been ignored."
 msgstr ""
-"In der CADSTAR-Vorlage \"%s\" ist die Einstellung \"In keinen Routing-"
-"Bereichen zulassen\" aktiviert. Diese Einstellung hat kein KiCad-Äquivalent "
-"und wurde daher ignoriert."
+"In der CADSTAR-Vorlage \"%s\" ist die Einstellung \"Allow in No Routing "
+"Areas\" aktiviert. Diese Einstellung hat kein KiCad-Äquivalent und wurde "
+"daher ignoriert."
 
 #: pcbnew/pcb_io/cadstar/cadstar_pcb_archive_loader.cpp:1942
 #, c-format
@@ -67669,8 +67675,8 @@ msgid ""
 "The net '%s' references non-existent pad index '%ld' in component '%s'. This "
 "has been ignored."
 msgstr ""
-"Netz \"%s\" verweist auf nicht vorhandenen Padindex \"%ld\" im Bauteil "
-"\"%s\". Ignoriert."
+"Das Netz \"%s\" verweist auf den nicht vorhandenen Padindex \"%ld\" im "
+"Bauteil \"%s\". Dies wurde ignoriert."
 
 #: pcbnew/pcb_io/cadstar/cadstar_pcb_archive_loader.cpp:2487
 msgid "Text Variables could not be set as there is no project loaded."
@@ -67692,7 +67698,7 @@ msgid ""
 "only supports circular vias so this via type has been changed to be a via "
 "with circular shape of %.2f mm diameter."
 msgstr ""
-"Der CADSTAR Via-Code \"%s\" hat eine andere Form als Kreis. KiCad "
+"Der CADSTAR-Via-Code \"%s\" hat eine andere Form als Kreis. KiCad "
 "unterstützt nur kreisförmige Vias, daher wurde dieser Via-Typ in ein "
 "kreisförmiges Via mit %.2f mm Durchmesser geändert."
 
@@ -67704,7 +67710,7 @@ msgid ""
 "crosshatched."
 msgstr ""
 "Für den CADSTAR-Gittercode \"%s\" sind %d Gitter definiert. KiCad "
-"unterstützt nur zwei Gitterarten (Kreuzgitter) im Abstand von 90°. Das "
+"unterstützt nur zwei Gitter (Kreuzgitter) im Abstand von 90°. Das "
 "importierte Gitter ist ein Kreuzgitter."
 
 #: pcbnew/pcb_io/cadstar/cadstar_pcb_archive_loader.cpp:3630
@@ -67726,10 +67732,10 @@ msgid ""
 "KiCad only supports one step size for the hatching. The imported hatching "
 "uses the step size defined in the first hatching definition, i.e. %.2f mm."
 msgstr ""
-"Der CADSTAR-Gittercode \"%s\" hat verschiedene Schrittgrößen für die Zellen. "
-"KiCad unterstützt nur eine Schrittgröße für Gitter. Das importierte Gitter "
-"verwendet die in der ersten Gitterdefinition festgelegte Schrittgröße, d.h. "
-"%.2f mm."
+"Der CADSTAR-Gittercode \"%s\" hat für jedes Gitter unterschiedliche "
+"Schrittgrößen. KiCad unterstützt nur eine Schrittgröße für Gitter. Das "
+"importierte Gitter verwendet die in der ersten Gitterdefinition festgelegte "
+"Schrittgröße, d.h. %.2f mm."
 
 #: pcbnew/pcb_io/cadstar/cadstar_pcb_archive_loader.cpp:3650
 #, c-format
@@ -67762,7 +67768,7 @@ msgid ""
 msgstr ""
 "Das CADSTAR-Design enthält Netze mit einer zugewiesenen \"Netzklasse\". "
 "KiCad hat kein Äquivalent zur CADSTAR-Netzklasse, daher wurden diese "
-"Elemente nicht importiert. Hinweis: KiCads Version von \"Net Class\" ist "
+"Elemente nicht importiert. Hinweis: KiCads Version von \"Netzklasse\" ist "
 "näher an CADSTARs \"Net Route Code\" (der für alle Netze importiert wurde)."
 
 #: pcbnew/pcb_io/cadstar/cadstar_pcb_archive_loader.cpp:4007
@@ -67779,7 +67785,7 @@ msgstr ""
 
 #: pcbnew/pcb_io/cadstar/pcb_io_cadstar_archive.h:37
 msgid "CADSTAR PCB Archive files"
-msgstr "CADSTAR PCB Archivdateien"
+msgstr "CADSTAR-PCB-Archivdateien"
 
 #: pcbnew/pcb_io/diptrace/diptrace_pcb_parser.cpp:1069
 #, c-format
@@ -67896,11 +67902,11 @@ msgid ""
 "missing DipTrace-specific clearance rules."
 msgstr ""
 "DipTrace-Import: Designregeln konnten nicht nach \"%s\" geschrieben werden; "
-"der importierten Platine fehlen die DipTrace-spezifischen Abstandsregeln."
+"der importierten Platine fehlen die DipTrace-spezifischen Freiraumregeln."
 
 #: pcbnew/pcb_io/diptrace/pcb_io_diptrace.h:39
 msgid "DipTrace PCB files"
-msgstr "DipTrace PCB-Dateien"
+msgstr "DipTrace-PCB-Dateien"
 
 #: pcbnew/pcb_io/eagle/pcb_io_eagle.cpp:1221
 #, c-format
@@ -67937,8 +67943,8 @@ msgstr ""
 #, c-format
 msgid "Ignoring a wire since Eagle layer '%s' (%d) was not mapped"
 msgstr ""
-"Eine Verbindung wird ignoriert, da die Eagle-Lage \"%s\" (%d) nicht "
-"zugeordnet wurde"
+"Eine Linie wird ignoriert, da die Eagle-Lage \"%s\" (%d) nicht zugeordnet "
+"wurde"
 
 #: pcbnew/pcb_io/eagle/pcb_io_eagle.cpp:2130
 #: pcbnew/pcb_io/eagle/pcb_io_eagle.cpp:2136
@@ -67981,7 +67987,7 @@ msgstr "Eagle-PCB-Dateien (6.x XML und Binärformat vor v6)"
 
 #: pcbnew/pcb_io/eagle/pcb_io_eagle.h:147
 msgid "Eagle ver. 6.x XML library files"
-msgstr "Eagle Version 6.x XML Bibliotheksdateien"
+msgstr "Eagle Version 6.x XML-Bibliotheksdateien"
 
 #: pcbnew/pcb_io/easyeda/pcb_io_easyeda_parser.cpp:801
 #, c-format
@@ -68015,14 +68021,12 @@ msgstr "Fehler beim Enumerieren der Footprints in Bibliothek \"%s\": %s"
 #: pcbnew/pcb_io/easyeda/pcb_io_easyeda_plugin.cpp:524
 #, c-format
 msgid "Error reading footprint '%s' from library '%s': %s"
-msgstr ""
-"Bei dem Versuch, den Footprint %s aus der Bibliothek \"%s\" zu laden, ist "
-"ein Fehler aufgetreten: %s"
+msgstr "Fehler beim Lesen des Footprints \"%s\" aus Bibliothek \"%s\": %s"
 
 #: pcbnew/pcb_io/easyedapro/pcb_io_easyedapro.cpp:196
 #: pcbnew/pcb_io/easyedapro/pcb_io_easyedapro_v3.cpp:304
 msgid "No PCB was found in the project to import."
-msgstr "Im zu importierenden Projekt wurde kein PCB gefunden."
+msgstr "Im zu importierenden Projekt wurde keine Leiterplatte gefunden."
 
 #: pcbnew/pcb_io/easyedapro/pcb_io_easyedapro.cpp:201
 msgid "Failed to load the project data."
@@ -68053,7 +68057,7 @@ msgstr "Kann Footprint \"%s\" nicht aus \"%s\" laden: %s"
 #: pcbnew/pcb_io/easyedapro/pcb_io_easyedapro_v3.cpp:340
 #, c-format
 msgid "PCB document '%s' not found in '%s'"
-msgstr "Footprint \"%s\" nicht in \"%s\" gefunden"
+msgstr "Leiterplattendatei \"%s\" nicht in \"%s\" gefunden"
 
 #: pcbnew/pcb_io/easyedapro/pcb_io_easyedapro_v3.h:47
 msgid "EasyEDA (JLCEDA) Pro v3 project"
@@ -68139,7 +68143,7 @@ msgstr ""
 
 #: pcbnew/pcb_io/fabmaster/import_fabmaster.cpp:301
 msgid "Could not find units value, defaulting to mils."
-msgstr "Konnte Wert für Einheit nicht finden, wähle Standard Mils."
+msgstr "Konnte Einheitenwert nicht finden, verwende standardmäßig mils."
 
 #: pcbnew/pcb_io/fabmaster/import_fabmaster.cpp:326
 #, c-format
@@ -68169,7 +68173,7 @@ msgstr "Bohrgrößenwert erwartet, aber %s!%s!%s in Zeile %zu gefunden."
 #: pcbnew/pcb_io/fabmaster/import_fabmaster.cpp:529
 #, c-format
 msgid "Expecting pad size values but found %s : %s in row %zu."
-msgstr "Padgrößen-Wert erwartet, aber %s : %s in Zeile %zu gefunden."
+msgstr "Padgrößen-Werte erwartet, aber %s : %s in Zeile %zu gefunden."
 
 #: pcbnew/pcb_io/fabmaster/import_fabmaster.cpp:554
 #, c-format
@@ -68189,7 +68193,7 @@ msgstr "Unbekannter Pad-Form-Name \"%s\" auf Lage \"%s\" in Zeile %zu."
 #: pcbnew/pcb_io/fabmaster/import_fabmaster.cpp:801
 #, c-format
 msgid "No user layer to put layer %s"
-msgstr "Keine Benutzerlage vorhanden, um ihr Lage %s zu zuordnen"
+msgstr "Keine Benutzerlage vorhanden, um ihr Lage %s zuzuordnen"
 
 #: pcbnew/pcb_io/fabmaster/import_fabmaster.cpp:1014
 #, c-format
@@ -68244,7 +68248,7 @@ msgid ""
 "unplaced component."
 msgstr ""
 "In Zeile %zu fehlt für Referenzbezeichner %s entweder X, Y oder die "
-"Rotation. Dies könnte ein unbestücktes Bauteil sein."
+"Rotation. Dies könnte ein nicht platziertes Bauteil sein."
 
 #: pcbnew/pcb_io/fabmaster/import_fabmaster.cpp:2708
 #, c-format
@@ -68271,7 +68275,7 @@ msgstr ""
 #: pcbnew/pcb_io/fabmaster/import_fabmaster.cpp:2907
 #, c-format
 msgid "Could not find custom pad '%s'."
-msgstr "Benutzerdefiniertes Pad namens %s nicht gefunden."
+msgstr "Konnte benutzerdefiniertes Pad \"%s\" nicht finden."
 
 #: pcbnew/pcb_io/fabmaster/import_fabmaster.cpp:3190
 #, c-format
@@ -68295,7 +68299,7 @@ msgstr ""
 #: pcbnew/pcb_io/fabmaster/import_fabmaster.cpp:3717
 #, c-format
 msgid "Invalid shape type %d in zone outline"
-msgstr "Ungültiger Formtyp %d in Zonenumrandung"
+msgstr "Ungültiger Formtyp %d in Zonenumriss"
 
 #: pcbnew/pcb_io/fabmaster/pcb_io_fabmaster.cpp:116
 #, c-format
@@ -68336,7 +68340,7 @@ msgstr "Unbekanntes Token \"%s\""
 #: pcbnew/pcb_io/geda/pcb_io_geda.cpp:1314
 #, c-format
 msgid "Element token contains %d parameters."
-msgstr "Elementvorkommnis enthält %d Parameter."
+msgstr "Element-Token enthält %d Parameter."
 
 #: pcbnew/pcb_io/geda/pcb_io_geda.cpp:989
 #: pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.cpp:4237
@@ -68440,7 +68444,7 @@ msgstr "Erzeuge Inhalts-Abschnitt"
 
 #: pcbnew/pcb_io/ipc2581/pcb_io_ipc2581.cpp:1318
 msgid "Pad has unsupported type; it was skipped."
-msgstr "Pad hat nicht unterstützen Typ; es wurde übersprungen."
+msgstr "Pad hat nicht unterstützten Typ; es wurde übersprungen."
 
 #: pcbnew/pcb_io/ipc2581/pcb_io_ipc2581.cpp:1759
 msgid "Generating history section"
@@ -68461,7 +68465,8 @@ msgstr ""
 #, c-format
 msgid "Component \"%s\" missing OEM reference; BOM entry will be skipped."
 msgstr ""
-"Dem Bauteil \"%s\" fehlt die OEM-Referenz; BOM-Eintrag wird übersprungen."
+"Dem Bauteil \"%s\" fehlt die OEM-Referenz; Stücklisteneintrag wird "
+"übersprungen."
 
 #: pcbnew/pcb_io/ipc2581/pcb_io_ipc2581.cpp:1986
 msgid "Generating CAD data"
@@ -68470,7 +68475,7 @@ msgstr "Erzeuge CAD-Daten"
 #: pcbnew/pcb_io/ipc2581/pcb_io_ipc2581.cpp:3248
 msgid "Board outline is invalid or missing.  Please run DRC."
 msgstr ""
-"Platinenumriss fehlt oder ist fehlerhaft.  Bitte Design-Rule-Check (DRC) "
+"Platinenumriss ist ungültig oder fehlt.  Bitte Design-Rule-Check (DRC) "
 "ausführen."
 
 #: pcbnew/pcb_io/ipc2581/pcb_io_ipc2581.cpp:3679
@@ -68505,7 +68510,7 @@ msgstr ""
 #: pcbnew/pcb_io/ipc2581/pcb_io_ipc2581.cpp:4043
 msgid "Pad uses unsupported padstack; hole was omitted from drill data."
 msgstr ""
-"Pad verwendet nicht unterstützten Padstack; Bohrung wird in den Bohrdaten "
+"Pad verwendet nicht unterstützten Padstack; Loch wurde in den Bohrdaten "
 "weggelassen."
 
 #: pcbnew/pcb_io/ipc2581/pcb_io_ipc2581.cpp:4205
@@ -68513,7 +68518,7 @@ msgid ""
 "Teardrops are not supported in IPC-2581 revision B; they were exported as "
 "zones."
 msgstr ""
-"Teardrops werden in der IPC-2581 Rev.B nicht unterstützt; sie wurden als "
+"Teardrops werden in IPC-2581 Revision B nicht unterstützt; sie wurden als "
 "Zonen exportiert."
 
 #: pcbnew/pcb_io/ipc2581/pcb_io_ipc2581.cpp:4524
@@ -68574,7 +68579,7 @@ msgstr "Unbekannte Padform \"%c=0x%02x\" in Zeile: %d von Footprint: \"%s\"."
 #, c-format
 msgid "Unknown PCB_SHAPE type:'%c=0x%02x' on line %d of footprint '%s'."
 msgstr ""
-"Unbekannter PCB_SHAPE-Typ:\"%c=0x%02x\" auf Linie %d des Footprints\"%s\"."
+"Unbekannter PCB_SHAPE-Typ: \"%c=0x%02x\" in Zeile %d des Footprints \"%s\"."
 
 #: pcbnew/pcb_io/kicad_legacy/pcb_io_kicad_legacy.cpp:2408
 #, c-format
@@ -68598,7 +68603,7 @@ msgid ""
 "The legacy segment zone fill mode is no longer supported.\n"
 "Zone fills will be converted on a best-effort basis."
 msgstr ""
-"Der alte Modus zum Ausfüllen von Segmenten wird nicht mehr unterstützt.\n"
+"Der alte Zonenfüllmodus mit Segmenten wird nicht mehr unterstützt.\n"
 "Zonenfüllungen werden bestmöglich umgewandelt."
 
 #: pcbnew/pcb_io/kicad_legacy/pcb_io_kicad_legacy.cpp:2595
@@ -68642,7 +68647,7 @@ msgstr "Ältere Footprint-Bibliotheksdateien"
 #: pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.cpp:101
 #, c-format
 msgid "Cannot create footprint library '%s'."
-msgstr "Die Footprintbibliothek \"%s\" konnte nicht erstellen werden."
+msgstr "Die Footprintbibliothek \"%s\" konnte nicht erstellt werden."
 
 #: pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.cpp:104
 #, c-format
@@ -68654,12 +68659,12 @@ msgstr "Footprintbibliothek \"%s\" ist schreibgeschützt."
 #: pcbnew/pcb_io/kicad_sexpr/writers/pcb_writer_v9.cpp:1221
 #, c-format
 msgid "unknown pad type: %d"
-msgstr "unbekannter Pad-Typ: %d"
+msgstr "Unbekannter Pad-Typ: %d"
 
 #: pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.cpp:1980
 #, c-format
 msgid "unknown pad attribute: %d"
-msgstr "unbekanntes Pad-Attribut: %d"
+msgstr "Unbekanntes Pad-Attribut: %d"
 
 #: pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.cpp:1998
 #, c-format
@@ -68732,7 +68737,7 @@ msgstr ""
 #: pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr_parser.cpp:364
 #, c-format
 msgid "Cannot interpret date code %d"
-msgstr "Die Datumsangaben sind nicht korrekt %d"
+msgstr "Datumscode %d kann nicht interpretiert werden"
 
 #: pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr_parser.cpp:1505
 #, c-format
@@ -68742,7 +68747,7 @@ msgid ""
 "\n"
 "Zones will need to be refilled."
 msgstr ""
-"Elemente auf einer undefinierten Lage gefunden (%s).\n"
+"Elemente auf undefinierten Lagen gefunden (%s).\n"
 "Möchten Sie diese auf die Lage %s retten?\n"
 "\n"
 "Zonen müssen danach erneut gefüllt werden."
@@ -68774,8 +68779,8 @@ msgstr "Seitentyp \"%s\" ist ungültig."
 #, c-format
 msgid "Layer '%s' in file '%s' at line %d is not in fixed layer hash."
 msgstr ""
-"Lage \"%s\" in Datei \"%s\" in Zeile %d wurde nicht in der Lagensektion "
-"fixiert."
+"Lage \"%s\" in Datei \"%s\", Zeile %d, ist nicht in der festen Lagen-"
+"Hashtabelle enthalten."
 
 #: pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr_parser.cpp:2550
 #, c-format
@@ -68868,7 +68873,7 @@ msgid ""
 "line: %d\n"
 "offset: %d"
 msgstr ""
-"Ungültiges Pad mit Größe Null zugewiesen an %s in\n"
+"Ungültige Padgröße Null auf %s gesetzt in\n"
 "Datei: %s\n"
 "Zeile: %d\n"
 "Spalte: %d"
@@ -68882,7 +68887,7 @@ msgid ""
 "line: %d\n"
 "offset: %d."
 msgstr ""
-"Ungültiger Padstack in\n"
+"Ungültige Padstacklage in\n"
 "Datei: %s\n"
 "Zeile: %d\n"
 "Spalte: %d."
@@ -68907,8 +68912,8 @@ msgid ""
 "Component '%s' has non-ASCII characters in its designator; converted to '%s' "
 "for ODB++ export."
 msgstr ""
-"Der Bezeichner der Komponente \"%s\" enthält Nicht-ASCII-Zeichen; für den "
-"ODB++-Export in \"%s\" konvertiert."
+"Der Referenzbezeichner der Komponente \"%s\" enthält Nicht-ASCII-Zeichen; "
+"für den ODB++-Export in \"%s\" konvertiert."
 
 #: pcbnew/pcb_io/odbpp/odb_component.cpp:220
 #, c-format
@@ -68916,8 +68921,8 @@ msgid ""
 "Component '%s' has an ambiguous designator after conversion; renamed to '%s' "
 "for ODB++ export."
 msgstr ""
-"Nach der Konvertierung hat Komponente \"%s\" keinen eindeutigen Bezeichner "
-"mehr; für den ODB++-Export in \"%s\" umbenannt."
+"Nach der Konvertierung hat Komponente \"%s\" keinen eindeutigen "
+"Referenzbezeichner mehr; für den ODB++-Export in \"%s\" umbenannt."
 
 #: pcbnew/pcb_io/odbpp/odb_entity.cpp:409
 msgid "Failed to generate ODB++ metadata."
@@ -69020,7 +69025,7 @@ msgid ""
 "Error generating ODB++ files '%s'.\n"
 "%s"
 msgstr ""
-"Fehler beim Erzeugen der ODB++-Datei \"%s\".\n"
+"Fehler beim Erzeugen der ODB++-Dateien \"%s\".\n"
 "%s"
 
 #: pcbnew/pcb_io/odbpp/odb_export_job.cpp:522
@@ -69080,11 +69085,11 @@ msgstr "Ausgabenamen der ODB++-Varianten kollidieren nach der Umwandlung."
 
 #: pcbnew/pcb_io/odbpp/pcb_io_odbpp.cpp:166
 msgid "Creating ODB++ Structure"
-msgstr "ODB++-Struktur erstellen"
+msgstr "Erstelle ODB++-Struktur"
 
 #: pcbnew/pcb_io/odbpp/pcb_io_odbpp.cpp:184
 msgid "Exporting board to ODB++"
-msgstr "Platine nach ODB++ exportieren"
+msgstr "Platine wird nach ODB++ exportiert"
 
 #: pcbnew/pcb_io/odbpp/pcb_io_odbpp.cpp:260
 msgid "ODB++ package section added because components reference packages."
@@ -69114,7 +69119,7 @@ msgstr ""
 
 #: pcbnew/pcb_io/odbpp/pcb_io_odbpp.cpp:313
 msgid "ODB++ export failed. See the messages above for the cause."
-msgstr "ODB++ Export fehlgeschlagen. Siehe den Grund in obiger Nachricht."
+msgstr "ODB++-Export fehlgeschlagen. Die Ursache steht in den obigen Meldungen."
 
 #: pcbnew/pcb_io/odbpp/pcb_io_odbpp.h:72
 msgid "ODB++ Production File"
@@ -69175,7 +69180,7 @@ msgstr ""
 
 #: pcbnew/pcb_io/pads/pcb_io_pads.cpp:120
 msgid "Starting PADS PCB import"
-msgstr "Starte PADS PCB-Import"
+msgstr "Starte PADS-PCB-Import"
 
 #: pcbnew/pcb_io/pads/pcb_io_pads.cpp:516
 #, c-format
@@ -69205,7 +69210,7 @@ msgstr "Überspringe Füllung auf nicht zugeordneter Lage %d"
 
 #: pcbnew/pcb_io/pads/pcb_io_pads_binary.cpp:116
 msgid "Starting PADS binary PCB import"
-msgstr "Starte PADS Binär-PCB-Import"
+msgstr "Starte PADS-Binär-PCB-Import"
 
 #: pcbnew/pcb_io/pads/pcb_io_pads_binary.cpp:346
 #, c-format
@@ -69215,20 +69220,20 @@ msgstr "Bauteil \"%s\": decal \"%s\" nicht gefunden, keine Pads erstellt"
 #: pcbnew/pcb_io/pads/pcb_io_pads_binary.cpp:948
 #, c-format
 msgid "Route net '%s' not found, skipping"
-msgstr "Route Netz \"%s\" nicht gefunden, übersprungen"
+msgstr "Leiterbahnnetz \"%s\" nicht gefunden, übersprungen"
 
 #: pcbnew/pcb_io/pads/pcb_io_pads_binary.cpp:969
 #, c-format
 msgid "Skipped a route on non-copper or unmapped PADS layer %d."
 msgstr ""
-"Eine Verbindung auf Nicht-Kupfer- oder nicht zugeordneter PADS-Lage %d "
+"Eine Leiterbahn auf Nicht-Kupfer- oder nicht zugeordneter PADS-Lage %d "
 "übersprungen."
 
 #: pcbnew/pcb_io/pads/pcb_io_pads_binary.cpp:984
 #, c-format
 msgid "Skipped a non-positive-width route on PADS layer %d."
 msgstr ""
-"Eine Verbindung mit nicht positiver Breite auf PADS-Lage %d übersprungen."
+"Eine Leiterbahn mit nicht positiver Breite auf PADS-Lage %d übersprungen."
 
 #: pcbnew/pcb_io/pads/pcb_io_pads_binary.cpp:1082
 #, c-format
@@ -69262,7 +69267,7 @@ msgstr "Kann viaStyleDef %s nicht finden."
 
 #: pcbnew/pcb_io/pcad/pcb_io_pcad.h:40
 msgid "P-Cad 200x ASCII PCB files"
-msgstr "P-Cad 200x ASCII PCB Dateien"
+msgstr "P-Cad-200x-ASCII-PCB-Dateien"
 
 #: pcbnew/pcb_io/pcb_io.cpp:132
 msgid ""
@@ -69296,11 +69301,11 @@ msgstr ""
 
 #: pcbnew/pcb_io/pcb_io.cpp:203
 msgid "User name for <b>login</b> to some special library server."
-msgstr "Nutzername für das <b>Login</b> zu einem bestimmten Bibliothek-Server."
+msgstr "Nutzername für das <b>Login</b> zu einem bestimmten Bibliotheksserver."
 
 #: pcbnew/pcb_io/pcb_io.cpp:206
 msgid "Password for <b>login</b> to some special library server."
-msgstr "Passwort für das <b>Login</b> zu einem bestimmten Bibliothek-Server."
+msgstr "Passwort für das <b>Login</b> zu einem bestimmten Bibliotheksserver."
 
 #: pcbnew/pcb_io/pcb_io.cpp:213
 msgid ""
@@ -69366,7 +69371,7 @@ msgstr "Zu viele Objekte in Sprint Layout-Platine"
 #: pcbnew/pcb_io/sprint_layout/sprint_layout_parser.cpp:322
 #, c-format
 msgid "File '%s' is too small to be a Sprint Layout file"
-msgstr "Die Datei \"%s\" ist zu klein um eine Sprint Layout-Datei zu sein"
+msgstr "Die Datei \"%s\" ist zu klein, um eine Sprint Layout-Datei zu sein"
 
 #: pcbnew/pcb_io/sprint_layout/sprint_layout_parser.cpp:328
 #, c-format
@@ -69469,12 +69474,12 @@ msgstr "%s auf %s"
 
 #: pcbnew/pcb_shape.cpp:2178
 msgid "Pad Primitives"
-msgstr "Pad-Primitiven"
+msgstr "Pad-Grundformen"
 
 #: pcbnew/pcb_table.cpp:889
 #, c-format
 msgid "%d column table"
-msgstr "%d Tabellenspalte"
+msgstr "Tabelle mit %d Spalten"
 
 #: pcbnew/pcb_tablecell.cpp:114
 #, c-format
@@ -70195,7 +70200,7 @@ msgstr "Segmentlänge"
 
 #: pcbnew/pcb_track.cpp:2773
 msgid "Segment Delay"
-msgstr "Abschnittsverzögerung"
+msgstr "Segmentverzögerung"
 
 #: pcbnew/pcb_track.cpp:2819
 msgid "Copper Area"
@@ -70216,7 +70221,7 @@ msgstr "Blindes Via"
 
 #: pcbnew/pcb_track.cpp:2848
 msgid "Buried Via"
-msgstr "Vergrabenes Vias"
+msgstr "Vergrabenes Via"
 
 #: pcbnew/pcb_track.cpp:2849
 msgid "Through Via"
@@ -70225,7 +70230,7 @@ msgstr "Durchkontaktierung"
 #: pcbnew/pcb_track.cpp:2884
 #, c-format
 msgid "Min Annular Width: %s"
-msgstr "Min Restring-Breite: %s"
+msgstr "Min. Restring-Breite: %s"
 
 #: pcbnew/pcb_track.cpp:2906
 msgid "NetCode"
@@ -70337,7 +70342,7 @@ msgstr "Vorders. Nachbearbeitung"
 
 #: pcbnew/pcb_track.cpp:3767
 msgid "Front Post-machining Size"
-msgstr "Vorders. Nachbearbeitungs-Größe"
+msgstr "Vorders. Nachbearbeitungsgröße"
 
 #: pcbnew/pcb_track.cpp:3788
 msgid "Front Post-machining Depth"
@@ -70365,7 +70370,7 @@ msgstr "Rücks. Nachbearbeitungs-Winkel"
 
 #: pcbnew/pcbexpr_evaluator.cpp:872
 msgid "must be mm, in, mil, deg, fs, or ps"
-msgstr "muss mm, in, mil, deg, fs, oder ps sein"
+msgstr "muss mm, in, mil, deg, fs oder ps sein"
 
 #: pcbnew/pcbexpr_functions.cpp:67
 #, c-format
@@ -70393,7 +70398,7 @@ msgstr "Fehlendes Lagenname-Argument für %s."
 #: pcbnew/pcbexpr_functions.cpp:155
 #, c-format
 msgid "Unrecognized layer '%s'"
-msgstr "Unbekannte Lage \"%s\""
+msgstr "Nicht erkannte Lage \"%s\""
 
 #: pcbnew/pcbexpr_functions.cpp:337
 #, c-format
@@ -70426,7 +70431,7 @@ msgstr "Fehlendes Gruppenname-Argument für %s."
 #: pcbnew/pcbexpr_functions.cpp:1133
 #, c-format
 msgid "Missing sheet name argument to %s."
-msgstr "Fehlendes Schaltplanname-Argument für %s."
+msgstr "Fehlendes Schaltplanblattname-Argument für %s."
 
 #: pcbnew/pcbexpr_functions.cpp:1266
 #, c-format
@@ -70461,7 +70466,7 @@ msgstr "Fehlendes Netzklassenname-Argument für %s."
 #: pcbnew/pcbexpr_functions.cpp:1787
 #, c-format
 msgid "Missing component class name argument to %s."
-msgstr "Fehlendes Bauteilklassenname-Argument zu %s."
+msgstr "Fehlendes Bauteilklassenname-Argument für %s."
 
 #: pcbnew/pcbexpr_functions.cpp:1837 pcbnew/pcbexpr_functions.cpp:1881
 #, c-format
@@ -70522,7 +70527,7 @@ msgstr "Mindestens eine Lage muss angegeben werden\n"
 #: pcbnew/pcbnew_jobs_handler.cpp:1895 pcbnew/pcbnew_jobs_handler.cpp:2303
 #, c-format
 msgid "Failed to plot to '%s'.\n"
-msgstr "Fehler beim Plotten von \"%s\".\n"
+msgstr "Fehler beim Plotten nach \"%s\".\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:1967
 msgid "Successfully created genCAD file\n"
@@ -70564,7 +70569,7 @@ msgstr "Vorderseitige Platzierungsdaten nach \"%s\" geschrieben.\n"
 #: pcbnew/pcbnew_jobs_handler.cpp:2555 pcbnew/pcbnew_jobs_handler.cpp:2637
 #, c-format
 msgid "Wrote back position data to '%s'.\n"
-msgstr "Rückseitige Platzierungsdaten wurden nach \"%s\" geschrieben.\n"
+msgstr "Rückseitige Platzierungsdaten nach \"%s\" geschrieben.\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:2583
 #, c-format
@@ -70573,7 +70578,8 @@ msgstr "Platzierungsdaten nach \"%s\" geschrieben.\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:2682
 msgid "Footprint library path does not exist or is not accessible\n"
-msgstr "Footprint-Bibliothek-Pfad existiert nicht oder ist nicht zugänglich\n"
+msgstr ""
+"Pfad der Footprintbibliothek existiert nicht oder ist nicht zugänglich\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:2722
 msgid "Unable to save library\n"
@@ -70581,7 +70587,7 @@ msgstr "Bibliothek kann nicht gespeichert werden\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:2728
 msgid "Footprint library was not updated\n"
-msgstr "Footprint-Bibliothek wurde nicht aktualisiert\n"
+msgstr "Footprintbibliothek wurde nicht aktualisiert\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:2809
 msgid "The given footprint could not be found to export."
@@ -70599,7 +70605,7 @@ msgstr "Fehler beim Erstellen der SVG-Datei"
 #: pcbnew/pcbnew_jobs_handler.cpp:2922 pcbnew/tools/drc_tool.cpp:174
 msgid "Schematic parity tests require a fully annotated schematic."
 msgstr ""
-"Schaltplan-Paritätstest benötigt einen vollständig annotierten Schaltplan."
+"Schaltplan-Paritätstests benötigen einen vollständig annotierten Schaltplan."
 
 #: pcbnew/pcbnew_jobs_handler.cpp:2944 pcbnew/pcbnew_jobs_handler.cpp:2978
 msgid "Failed to fetch schematic netlist for parity tests.\n"
@@ -70643,7 +70649,7 @@ msgstr "IPC-D-356-Datei erfolgreich erstellt\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:3190
 msgid "Failed to create IPC-D-356 file\n"
-msgstr "Konnte IPC-D-356-Datei nicht erstellen.\n"
+msgstr "Konnte IPC-D-356-Datei nicht erstellen\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:3228
 msgid "Internal error\n"
@@ -70736,7 +70742,7 @@ msgid ""
 "Layer map entry '%s' -> '%s' names an unknown KiCad layer; using automatic "
 "mapping instead"
 msgstr ""
-"Lagenzuordnungseintrag \"%s\" -> \"%s\" nennt eine unbekannte KiCad-Lage: "
+"Lagenzuordnungseintrag \"%s\" -> \"%s\" nennt eine unbekannte KiCad-Lage; "
 "stattdessen wird die automatische Zuordnung verwendet"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:3996
@@ -70835,14 +70841,14 @@ msgstr ""
 #: pcbnew/pcbnew_jobs_handler.cpp:5248
 #, c-format
 msgid "Failed to save merged footprint library: %s\n"
-msgstr "Konnte zusammengeführte Footprintbibliothek nicht speichern: %s\"\n"
+msgstr "Konnte zusammengeführte Footprintbibliothek nicht speichern: %s\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:5263
 #, c-format
 msgid ""
 "Footprint library merge completed with %zu unresolved conflict(s) in %s\n"
 msgstr ""
-"Zusammenführung der Footprint-Bibliothek mit %zu ungelösten Konflikt(en) in "
+"Zusammenführung der Footprintbibliothek mit %zu ungelösten Konflikt(en) in "
 "%s abgeschlossen\n"
 
 #: pcbnew/pcbnew_printout.cpp:106
@@ -70851,16 +70857,16 @@ msgstr "Mehrere Lagen"
 
 #: pcbnew/plot_board_layers.cpp:1457
 msgid "HPGL plotting is no longer supported as of KiCad 10.0"
-msgstr "HPGL Plotten wird ab KiCad 10.0 nicht mehr unterstützt"
+msgstr "Das Plotten in HPGL wird ab KiCad 10.0 nicht mehr unterstützt"
 
 #: pcbnew/router/pns_diff_pair_placer.cpp:601
 msgid ""
 "Can't find a suitable starting point.  If starting from an existing "
 "differential pair make sure you are at the end."
 msgstr ""
-"Kann keinen geeigneten Ausgangspunkt finden.  Wenn Sie von einem vorhandenem "
-"differenziellem Paar aus starten, stellen Sie sicher, dass Sie sich den "
-"dessen Ende befinden."
+"Kann keinen geeigneten Ausgangspunkt finden.  Wenn Sie von einem vorhandenen "
+"Differenzialpaar aus starten, stellen Sie sicher, dass Sie sich an dessen "
+"Ende befinden."
 
 #: pcbnew/router/pns_diff_pair_placer.cpp:702
 msgid ""
@@ -70893,8 +70899,7 @@ msgstr ""
 #: pcbnew/router/pns_dragger.cpp:166
 #, c-format
 msgid "Unable to drag arc tracks of %.1f degrees or greater."
-msgstr ""
-"Leiterbahnbögen von %.1f Grad oder größer können nicht geändert werden."
+msgstr "Leiterbahnbögen von %.1f Grad oder mehr können nicht gezogen werden."
 
 #: pcbnew/router/pns_kicad_iface.cpp:1173
 #: pcbnew/router/pns_kicad_iface.cpp:1289 pcbnew/router/router_tool.cpp:1069
@@ -70927,7 +70932,8 @@ msgid ""
 "Please verify it is not a self-intersecting polygon."
 msgstr ""
 "Diese Zone kann nicht vom Router behandelt werden.\n"
-"Stellen Sie bitte sicher, dass es kein selbst-schneidendes Polygon ist."
+"Stellen Sie bitte sicher, dass es kein sich selbst überschneidendes Polygon "
+"ist."
 
 #: pcbnew/router/pns_meander_skew_placer.cpp:63
 msgid "Please select a differential pair track you want to tune."
@@ -70970,7 +70976,7 @@ msgstr "Der Routing-Startpunkt verstößt gegen DRC."
 
 #: pcbnew/router/pns_router.cpp:453
 msgid "Cannot start a differential pair in the middle of nowhere."
-msgstr "Kann kein differenzielles Paar im Nirgendwo starten."
+msgstr "Kann kein Differenzialpaar im Nirgendwo starten."
 
 #: pcbnew/router/router_tool.cpp:206
 msgid "Place Through Via"
@@ -70984,7 +70990,7 @@ msgstr ""
 
 #: pcbnew/router/router_tool.cpp:217
 msgid "Place Blind/Buried Via"
-msgstr "Blinde/vergrabene Via platzieren"
+msgstr "Blindes/vergrabenes Via platzieren"
 
 #: pcbnew/router/router_tool.cpp:218
 msgid "Adds a blind or buried via at the end of currently routed track."
@@ -71026,7 +71032,7 @@ msgstr ""
 
 #: pcbnew/router/router_tool.cpp:261
 msgid "Select Layer and Place Blind/Buried Via..."
-msgstr "Lage wählen und blinde/vergrabene Vias platzieren ..."
+msgstr "Lage wählen und blindes/vergrabenes Via platzieren ..."
 
 #: pcbnew/router/router_tool.cpp:262
 msgid ""
@@ -71062,11 +71068,11 @@ msgstr "Leiterbahnstellung wechseln"
 
 #: pcbnew/router/router_tool.cpp:291
 msgid "Switches posture of the currently routed track."
-msgstr "Wechselt die Stellung des aktuell gerouteten Leiterzuges."
+msgstr "Wechselt die Stellung der aktuell gerouteten Leiterbahn."
 
 #: pcbnew/router/router_tool.cpp:299
 msgid "Track Corner Mode Switch"
-msgstr "Leiterbahnecken-Modus Umschaltung"
+msgstr "Leiterbahnecken-Modus umschalten"
 
 #: pcbnew/router/router_tool.cpp:300
 msgid "Switches between sharp/rounded and 45°/90° corners when routing tracks."
@@ -71108,28 +71114,28 @@ msgstr "Wechselt beim Verlegen von Leiterbahnen zu abgerundeten 90° Ecken."
 
 #: pcbnew/router/router_tool.cpp:356
 msgid "Select Track/Via Width"
-msgstr "Leiterbahnbreite/Viagröße wählen"
+msgstr "Leiterbahnbreite/Via-Größe wählen"
 
 #: pcbnew/router/router_tool.cpp:373
 msgid "Use Starting Track Width"
-msgstr "Breite der verwendeten Leiterbahn verwenden"
+msgstr "Breite der Startleiterbahn verwenden"
 
 #: pcbnew/router/router_tool.cpp:374
 msgid "Route using the width of the starting track."
-msgstr "Das Routen verwendet die Breite der verwendeten Leiterbahn."
+msgstr "Mit der Breite der Startleiterbahn routen."
 
 #: pcbnew/router/router_tool.cpp:378 pcbnew/router/router_tool.cpp:503
 msgid "Use Net Class Values"
-msgstr "Verwende Werte der Netzklasse"
+msgstr "Netzklassenwerte verwenden"
 
 #: pcbnew/router/router_tool.cpp:379
 msgid "Use track and via sizes from the net class"
-msgstr "Verwende Leiterbahn- und Via-Größen der Netzklasse"
+msgstr "Leiterbahn- und Via-Größen der Netzklasse verwenden"
 
 #: pcbnew/router/router_tool.cpp:383 pcbnew/router/router_tool.cpp:508
 #: pcbnew/tools/drawing_tool.cpp:242
 msgid "Use Custom Values..."
-msgstr "Verwende Benutzerdefinierte Werte ..."
+msgstr "Benutzerdefinierte Werte verwenden ..."
 
 #: pcbnew/router/router_tool.cpp:384 pcbnew/tools/drawing_tool.cpp:243
 msgid "Specify custom track and via sizes"
@@ -71164,11 +71170,11 @@ msgstr "Differenzialpaar-Maße wählen"
 
 #: pcbnew/router/router_tool.cpp:504
 msgid "Use differential pair dimensions from the net class"
-msgstr "Differenzialpaar-Maße aus der Netzklasse"
+msgstr "Differenzialpaar-Maße aus der Netzklasse verwenden"
 
 #: pcbnew/router/router_tool.cpp:509
 msgid "Specify custom differential pair dimensions"
-msgstr "Definition benutzerdefinierter Differenzialpaar-Maße"
+msgstr "Benutzerdefinierte Differenzialpaar-Maße angeben"
 
 #: pcbnew/router/router_tool.cpp:526
 #, c-format
@@ -71183,7 +71189,7 @@ msgstr "Breite %s, Via-Abstand %s"
 #: pcbnew/router/router_tool.cpp:540
 #, c-format
 msgid "Width %s, gap %s"
-msgstr "Breite %s, Lücke %s"
+msgstr "Breite %s, Abstand %s"
 
 #: pcbnew/router/router_tool.cpp:546
 #, c-format
@@ -71196,7 +71202,7 @@ msgstr "Interaktiver Router"
 
 #: pcbnew/router/router_tool.cpp:689
 msgid "Track Corner Mode"
-msgstr "Leiterbahn-Ecken-Modus"
+msgstr "Leiterbahnecken-Modus"
 
 #: pcbnew/router/router_tool.cpp:791
 #, c-format
@@ -71217,7 +71223,8 @@ msgstr ""
 #: pcbnew/router/router_tool.cpp:1230
 msgid "The microvia stack preset layers are not present on this board."
 msgstr ""
-"Die Lagen der Mikroviastack-Vorgabe sind auf dieser Platine nicht vorhanden."
+"Die Lagen der Microviastack-Voreinstellung sind auf dieser Platine nicht "
+"vorhanden."
 
 #: pcbnew/router/router_tool.cpp:1239
 #, c-format
@@ -71225,12 +71232,12 @@ msgid ""
 "The microvia stack runs between %s and %s. Route on one of those layers to "
 "place it."
 msgstr ""
-"Der Mikroviastack verläuft zwischen %s und %s. Routen Sie auf einer dieser "
+"Der Microviastack verläuft zwischen %s und %s. Routen Sie auf einer dieser "
 "Lagen, um ihn zu platzieren."
 
 #: pcbnew/router/router_tool.cpp:1269
 msgid "Could not end the track here for a microvia stack."
-msgstr "Konnte die Leiterbahn hier nicht für einen Mikroviastack beenden."
+msgstr "Konnte die Leiterbahn hier nicht für einen Microviastack beenden."
 
 #: pcbnew/router/router_tool.cpp:1659
 msgid "Via needs 2 different layers."
@@ -71242,7 +71249,7 @@ msgstr "Leiterbahnen nur auf Kupferlagen."
 
 #: pcbnew/router/router_tool.cpp:1818
 msgid "Expand Microvia Stacks"
-msgstr "Microvia Stacks erweitern"
+msgstr "Microviastacks auflösen"
 
 #: pcbnew/router/router_tool.cpp:2368
 msgid "Differential pair members cannot be optimized."
@@ -71259,7 +71266,7 @@ msgstr "Trotzdem ziehen"
 #: pcbnew/router/router_tool.cpp:2640 pcbnew/router/router_tool.cpp:3326
 #, c-format
 msgid "(%s to commit anyway.)"
-msgstr "(%s um trotzdem zu committen.)"
+msgstr "(%s, um trotzdem zu committen.)"
 
 #: pcbnew/router/router_tool.cpp:2644 pcbnew/router/router_tool.cpp:3329
 msgid "Track violates DRC."
@@ -71352,7 +71359,7 @@ msgstr "DP max. ungekoppelte Länge: %s"
 
 #: pcbnew/sel_layer.cpp:776
 msgid "Warning: top and bottom layers are same."
-msgstr "Achtung: Lage für Ober- und Unterseite ist dieselbe."
+msgstr "Warnung: Lage für Ober- und Unterseite ist dieselbe."
 
 #: pcbnew/specctra_import_export/specctra_export.cpp:101
 msgid "BOARD exported OK."
@@ -71367,8 +71374,8 @@ msgid ""
 "Board may be corrupted, do not save it.\n"
 " Fix problem and try again"
 msgstr ""
-"Ergebnis nicht speichern, da Platine möglicherweise korrumpiert.\n"
-"Bitte Problem beheben und erneut versuchen"
+"Platine ist möglicherweise beschädigt, nicht speichern.\n"
+" Bitte Problem beheben und erneut versuchen"
 
 #: pcbnew/specctra_import_export/specctra_import.cpp:77
 msgid "Import Specctra Session"
@@ -71449,7 +71456,7 @@ msgstr "Steuerelement zum Wählen der Leiterbahnbreite"
 
 #: pcbnew/toolbars_pcb_editor.cpp:125
 msgid "Via diameter selector"
-msgstr "Viadurchmesser-Auswahl"
+msgstr "Via-Durchmesser-Auswahl"
 
 #: pcbnew/toolbars_pcb_editor.cpp:126
 msgid "Control to select the via diameter"
@@ -71465,7 +71472,7 @@ msgstr "Steuerelement zum Wählen der Microviastack-Voreinstellung"
 
 #: pcbnew/toolbars_pcb_editor.cpp:133
 msgid "Control to select the current variant"
-msgstr "Steuerelement zum Wählen aktueller Variante"
+msgstr "Steuerelement zum Wählen der aktuellen Variante"
 
 #: pcbnew/toolbars_pcb_editor.cpp:217
 msgid "Track routing tools"
@@ -71496,7 +71503,8 @@ msgstr ""
 
 #: pcbnew/toolbars_pcb_editor.cpp:479
 msgid "Select the microvia stack preset placed by the microvia stack tool."
-msgstr "Vom Mikroviastack-Werkzeug platzierte Mikro-Via-Stapelvorgabe wählen."
+msgstr ""
+"Vom Microviastack-Werkzeug platzierte Microviastack-Voreinstellung wählen."
 
 #: pcbnew/toolbars_pcb_editor.cpp:688
 msgid "Track: use netclass width"
@@ -71597,8 +71605,8 @@ msgid ""
 "project manager and create a project."
 msgstr ""
 "Der Schaltplan kann nicht aktualisiert werden, da Pcbnew im eigenständigen "
-"Modus geöffnet ist. Um eine Platine aus dem Schaltplan zu erstellen oder zu "
-"aktualisieren, starten Sie die KiCad Projektverwaltung und erstellen Sie ein "
+"Modus geöffnet ist. Um aus dem Schaltplan eine Platine zu erstellen oder zu "
+"aktualisieren, starten Sie die KiCad-Projektverwaltung und erstellen Sie ein "
 "Projekt."
 
 #: pcbnew/tools/board_editor_control.cpp:947
@@ -71657,7 +71665,7 @@ msgstr "Zonen verbinden"
 
 #: pcbnew/tools/board_editor_control.cpp:1884
 msgid "Duplicate Zone"
-msgstr "Zone verdoppeln"
+msgstr "Zone duplizieren"
 
 #: pcbnew/tools/board_editor_control.cpp:1962
 msgid "Move Zone to Top Priority"
@@ -71681,7 +71689,7 @@ msgstr "Auswahl enthält keine Elemente mit bezeichneten Netzen."
 
 #: pcbnew/tools/board_inspection_tool.cpp:87
 msgid "Net Inspection Tools"
-msgstr "Netzinspektion"
+msgstr "Netzinspektionswerkzeuge"
 
 #: pcbnew/tools/board_inspection_tool.cpp:226
 #, c-format
@@ -71711,7 +71719,7 @@ msgstr "Ermittelte max. ungekoppelte Länge: %s."
 #: pcbnew/tools/board_inspection_tool.cpp:638
 #: pcbnew/tools/board_inspection_tool.cpp:1847
 msgid "Text height resolution for:"
-msgstr "Ermittlung der Text-Höhe für:"
+msgstr "Ermittlung der Texthöhe für:"
 
 #: pcbnew/tools/board_inspection_tool.cpp:646
 #, c-format
@@ -71721,7 +71729,7 @@ msgstr "Ermittelte Höhenbeschränkungen: min %s; max %s."
 #: pcbnew/tools/board_inspection_tool.cpp:653
 #: pcbnew/tools/board_inspection_tool.cpp:1863
 msgid "Text thickness resolution for:"
-msgstr "Ermittlung der Text-Linienstärke für:"
+msgstr "Ermittlung der Schriftstärke für:"
 
 #: pcbnew/tools/board_inspection_tool.cpp:661
 #, c-format
@@ -71762,7 +71770,7 @@ msgstr "Ermittlung der Leiterbahnsegmentlänge für:"
 #: pcbnew/tools/board_inspection_tool.cpp:706
 #, c-format
 msgid "Resolved segment length constraints: min %s; max %s."
-msgstr "Ermittelte Segmentlängenbeschränkung: min %s; max %s."
+msgstr "Ermittelte Segmentlängenbeschränkungen: min %s; max %s."
 
 #: pcbnew/tools/board_inspection_tool.cpp:712
 msgid "Connection Width"
@@ -71794,7 +71802,7 @@ msgstr "Via-Ringfläche"
 #: pcbnew/tools/board_inspection_tool.cpp:742
 #: pcbnew/tools/board_inspection_tool.cpp:1760
 msgid "Via annular width resolution for:"
-msgstr "Ermittlung der Via-Restring-Breite für:"
+msgstr "Ermittlung der Via-Ringbreite für:"
 
 #: pcbnew/tools/board_inspection_tool.cpp:750
 #, c-format
@@ -71809,7 +71817,7 @@ msgstr "Lochgröße"
 #: pcbnew/tools/board_inspection_tool.cpp:758
 #: pcbnew/tools/board_inspection_tool.cpp:1781
 msgid "Hole size resolution for:"
-msgstr "Ermittlung des Lochdurchmessers für:"
+msgstr "Ermittlung der Lochgröße für:"
 
 #: pcbnew/tools/board_inspection_tool.cpp:767
 #, c-format
@@ -71914,8 +71922,7 @@ msgstr "Wählen Sie das zweite Element für die Freiraumermittlung ..."
 
 #: pcbnew/tools/board_inspection_tool.cpp:979
 msgid "Select two different items for clearance resolution."
-msgstr ""
-"Wählen Sie zwei Elemente für einen Bericht zur Ermittlung des Freiraums aus."
+msgstr "Wählen Sie zwei verschiedene Elemente für die Freiraumermittlung aus."
 
 #: pcbnew/tools/board_inspection_tool.cpp:1002
 #: pcbnew/tools/board_inspection_tool.cpp:1015
@@ -71985,7 +71992,7 @@ msgstr "Mindestfreiraum ist 0."
 #: pcbnew/tools/board_inspection_tool.cpp:1246
 #, c-format
 msgid "Resolved clearance: %s; clearance will not be tested."
-msgstr "Aufgelöster Freiraum: %s; Freiraum wird nicht geprüft."
+msgstr "Ermittelter Freiraum: %s; Freiraum wird nicht geprüft."
 
 #: pcbnew/tools/board_inspection_tool.cpp:1339
 msgid "Diff Pair"
@@ -72011,9 +72018,7 @@ msgstr "Keine \"diff_pair_uncoupled\" Einschränkung definiert."
 #: pcbnew/tools/board_inspection_tool.cpp:1390
 #, c-format
 msgid "Note: %s is tented; clearance will only be applied to holes."
-msgstr ""
-"Hinweis: %s ist mit Lötstopplack bedeckt (\"tented\"); Freiraum wird nur auf "
-"Löcher angewandt."
+msgstr "Hinweis: %s ist abgedeckt; Freiraum wird nur auf Löcher angewandt."
 
 #: pcbnew/tools/board_inspection_tool.cpp:1407
 msgid "Silkscreen clearance resolution for:"
