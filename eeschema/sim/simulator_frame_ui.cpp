@@ -2260,16 +2260,20 @@ void SIMULATOR_FRAME_UI::applyUserDefinedSignals()
                             return false;
                         };
 
+                // ngspice node names ignore case
+                wxString lower = aExpression.Lower();
+
                 for( const wxString& netname : m_netnames )
                 {
-                    size_t pos = aExpression.find( netname );
+                    wxString needle = netname.Lower();
+                    size_t   pos = lower.find( needle );
 
                     while( pos != wxString::npos )
                     {
-                        for( size_t i = 0; i < netname.length(); ++i )
+                        for( size_t i = 0; i < needle.length(); ++i )
                             mask[pos + i] = true; // Mark the positions of the netname
 
-                        pos = aExpression.find( netname, pos + 1 ); // Find the next occurrence
+                        pos = lower.find( needle, pos + 1 ); // Find the next occurrence
                     }
                 }
 
