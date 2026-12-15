@@ -122,8 +122,40 @@ public:
         }
 
         if( tail )
+        {
             tail->updateList();
+
+            // Each outline is one run of the shared ring, so its ends are where the user data changes
+            m_outlineEnds.resize( aPolys.OutlineCount() );
+
+            VERTEX* p = tail;
+
+            do
+            {
+                std::pair<VERTEX*, VERTEX*>& ends = m_outlineEnds[(intptr_t) p->GetUserData()];
+
+                if( p->prev->GetUserData() != p->GetUserData() )
+                    ends.first = p;
+
+                if( p->next->GetUserData() != p->GetUserData() )
+                    ends.second = p;
+
+                p = p->next;
+            } while( p != tail );
+        }
+
         m_dist = aDist;
+    }
+
+    // isEar( true ) without walking the other outlines of the ring to find this one's neighbours
+    bool isOutlineEar( const VERTEX* aPt ) const
+    {
+        void*       outline = aPt->GetUserData();
+        const auto& [first, last] = m_outlineEnds[(intptr_t) outline];
+        const VERTEX* prev = aPt->prev->GetUserData() == outline ? aPt->prev : last;
+        const VERTEX* next = aPt->next->GetUserData() == outline ? aPt->next : first;
+
+        return aPt->isEar( prev, next, true );
     }
 
     VERTEX* getPoint( VERTEX* aPt ) const
@@ -156,7 +188,7 @@ public:
             VECTOR2D diff( p->x - aPt->x, p->y - aPt->y );
             SEG::ecoord dist2 = diff.SquaredEuclideanNorm();
 
-            if( dist2 > 0 && dist2 < limit2 && dist2 < min_dist && p->isEar( true ) )
+            if( dist2 > 0 && dist2 < limit2 && dist2 < min_dist && isOutlineEar( p ) )
             {
                 min_dist = dist2;
                 retval = p;
@@ -235,9 +267,10 @@ public:
     }
 
 private:
-    std::set<RESULTS>                m_results;
-    std::vector<std::vector<double>> m_outlineDistances;
-    int                              m_dist;
+    std::set<RESULTS>                        m_results;
+    std::vector<std::vector<double>>         m_outlineDistances;
+    std::vector<std::pair<VERTEX*, VERTEX*>> m_outlineEnds;
+    int                                      m_dist;
 };
 
 

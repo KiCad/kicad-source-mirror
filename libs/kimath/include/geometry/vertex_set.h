@@ -231,6 +231,13 @@ class VERTEX
      */
     bool isEar( bool aMatchUserData = false ) const;
 
+    /**
+     * Check whether this vertex is an ear between aPrev and aNext.
+     *
+     * Callers that already know the neighbours isEar( true ) would walk to pass them here.
+     */
+    bool isEar( const VERTEX* aPrev, const VERTEX* aNext, bool aMatchUserData ) const;
+
     const int    i;
     const double x;
     const double y;

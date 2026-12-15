@@ -293,7 +293,6 @@ void VERTEX::updateOrder()
 bool VERTEX::isEar( bool aMatchUserData ) const
 {
     const VERTEX* a = prev;
-    const VERTEX* b = this;
     const VERTEX* c = next;
 
     if( aMatchUserData )
@@ -304,6 +303,16 @@ bool VERTEX::isEar( bool aMatchUserData ) const
         while( c->GetUserData() != m_userData )
             c = c->next;
     }
+
+    return isEar( a, c, aMatchUserData );
+}
+
+
+bool VERTEX::isEar( const VERTEX* aPrev, const VERTEX* aNext, bool aMatchUserData ) const
+{
+    const VERTEX* a = aPrev;
+    const VERTEX* b = this;
+    const VERTEX* c = aNext;
 
     // If the area >=0, then the three points for a concave sequence
     // with b as the reflex point
