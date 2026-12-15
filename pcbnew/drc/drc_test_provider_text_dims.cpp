@@ -34,7 +34,6 @@
 #include <drc/drc_test_provider.h>
 #include <font/font.h>
 #include <pcb_dimension.h>
-#include <font/glyph_types.h>
 
 
 /*
