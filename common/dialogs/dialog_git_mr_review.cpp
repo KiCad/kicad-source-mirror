@@ -330,30 +330,42 @@ void DIALOG_GIT_MR_REVIEW::startCompare()
         return;
     }
 
-    // A commit list may be reading in the background, so wait for the lock rather than
-    // give up on refs the user has already chosen.
-    KIGIT::ACTION_LOCK lock = KIGIT::WaitForActionLock( *m_common, this );
+    auto files = std::make_shared<std::vector<KIGIT::CHANGED_FILE>>();
+    auto unresolved = std::make_shared<wxString>();
 
-    if( !lock.owns_lock() )
-        return;
+    m_compareQuery.Run(
+            m_common,
+            [files, unresolved, base, head]( KIGIT_COMMON& aCommon )
+            {
+                git_repository* repo = aCommon.GetRepo();
 
-    // CompareRefs needs a tree on both sides.
-    for( const wxString& ref : { base, head } )
-    {
-        if( !KIGIT::GitTreePtr( KIGIT::ResolveRefToTree( m_repo, ref ) ) )
-        {
-            // This runs while the user types, so errors go in the list, not a dialog.
-            showMessageRow( wxString::Format( _( "Could not resolve ref '%s' to a commit or tree." ), ref ) );
-            return;
-        }
-    }
+                // CompareRefs needs a tree on both sides.
+                for( const wxString& ref : { base, head } )
+                {
+                    if( !KIGIT::GitTreePtr( KIGIT::ResolveRefToTree( repo, ref ) ) )
+                    {
+                        *unresolved = ref;
+                        return;
+                    }
+                }
 
-    m_changedFiles = KIGIT::CompareRefs( m_repo, base, head );
-    m_baseRef = base;
-    m_headRef = head;
+                *files = KIGIT::CompareRefs( repo, base, head );
+            },
+            [this, files, unresolved, base, head]()
+            {
+                // This runs while the user types, so errors go in the list, not a dialog.
+                if( !unresolved->IsEmpty() )
+                {
+                    showMessageRow(
+                            wxString::Format( _( "Could not resolve ref '%s' to a commit or tree." ), *unresolved ) );
+                    return;
+                }
 
-    lock.unlock();
-    showChanges();
+                m_changedFiles = *files;
+                m_baseRef = base;
+                m_headRef = head;
+                showChanges();
+            } );
 }
 
 

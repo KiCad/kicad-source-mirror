@@ -89,7 +89,7 @@ private:
     /// Start the reads that fill both commit lists from the refs their boxes hold.
     void seedCommits();
 
-    /// Compare the two refs the boxes name and show what differs.
+    /// Compare the two refs the boxes name and show what differs, on a worker.
     void startCompare();
 
     /// Show one line in place of the file list.
@@ -119,6 +119,9 @@ private:
     std::shared_ptr<KIGIT_COMMON>    m_common;
     git_repository*                  m_repo;
     std::vector<KIGIT::CHANGED_FILE> m_changedFiles;
+
+    /// The comparison itself, superseded whenever the refs change again.
+    KIGIT_QUERY m_compareQuery;
 
     /// Coalesces the comparison, so holding a key down does not start one per character.
     WX_DEBOUNCED_ACTION m_recompare;
