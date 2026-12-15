@@ -35,7 +35,7 @@ msgstr ""
 "Project-Id-Version: KiCad i18n Deutsch\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-28 12:00-0700\n"
-"PO-Revision-Date: 2026-12-14 22:47+0000\n"
+"PO-Revision-Date: 2026-12-15 07:33+0000\n"
 "Last-Translator: \"Pferd O.\" <pferdob@users.noreply.hosted.weblate.org>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/kicad/v10/de/>\n"
 "Language: de\n"
@@ -42618,7 +42618,7 @@ msgstr "Linienbreite muss positiv sein."
 
 #: pcbnew/dialogs/dialog_outset_items_base.cpp:26
 msgid "Outset:"
-msgstr "Außenlinien:"
+msgstr "Versatz nach außen:"
 
 #: pcbnew/dialogs/dialog_outset_items_base.cpp:30
 #: pcbnew/dialogs/dialog_outset_items_base.cpp:79
@@ -43382,8 +43382,7 @@ msgstr "Pads auf Fertigungslagen skizzieren"
 
 #: pcbnew/dialogs/dialog_plot_base.cpp:138
 msgid "Include pad outlines on F.Fab and B.Fab layers when plotting"
-msgstr ""
-"Pad-Konturen in F.Fab- und B.Fab-Lagen werden in die Plot-Ausgabe einbezogen"
+msgstr "Padumrisse auf F.Fab- und B.Fab-Lagen beim Plotten einbeziehen"
 
 #: pcbnew/dialogs/dialog_plot_base.cpp:142
 msgid "Include pad numbers"
@@ -43468,8 +43467,8 @@ msgid ""
 "Use Protel Gerber extensions (.GBL, .GTL, etc...)\n"
 "No longer recommended. The official extension is .gbr"
 msgstr ""
-"Benutze Protel Gerberdateierweiterungen (.GBL, .GTL usw.)\n"
-"Nicht mehr empfohlen. Die offizielle Erweiterung ist .gbr"
+"Protel-Gerber-Dateiendungen verwenden (.GBL, .GTL usw.)\n"
+"Nicht mehr empfohlen. Die offizielle Endung ist .gbr"
 
 #: pcbnew/dialogs/dialog_plot_base.cpp:235
 msgid "Generate Gerber job file"
@@ -43480,8 +43479,8 @@ msgid ""
 "Generate a Gerber job file that contains info about the board,\n"
 "and the list of generated Gerber plot files"
 msgstr ""
-"Erstellt einen Gerber-Job, welcher die Informationen zur Platine enthält\n"
-"als auch die Liste der erstellten Gerber-Plotdateien"
+"Erstellt eine Gerber-Auftragsdatei, die Informationen zur Platine\n"
+"und die Liste der erstellten Gerber-Plotdateien enthält"
 
 #: pcbnew/dialogs/dialog_plot_base.cpp:241
 msgid "Coordinate format:"
@@ -43521,9 +43520,9 @@ msgid ""
 "They are comments in the X1 format.\n"
 "Used to check connectivity in CAM tools and Gerber viewers."
 msgstr ""
-"Metadaten der Netzliste und Öffnungsattribute in Gerber-Dateien einfügen.\n"
-"Im X1 Format sind dies Kommentare.\n"
-"Wird zum Überprüfen der Konnektivität in CAM-Tools und Betrachtern von "
+"Metadaten der Netzliste und Blendenattribute in Gerber-Dateien einfügen.\n"
+"Im X1-Format sind dies Kommentare.\n"
+"Wird zum Überprüfen der Konnektivität in CAM-Werkzeugen und Betrachtern von "
 "Gerber-Dateien verwendet."
 
 #: pcbnew/dialogs/dialog_plot_base.cpp:261
@@ -43536,27 +43535,29 @@ msgid ""
 "Use *only* for broken Gerber viewers."
 msgstr ""
 "Blendenmakros in Gerber-Dateien deaktivieren\n"
-"*Nur* für kaputte Gerber-Viewer verwenden."
+"*Nur* für fehlerhafte Gerber-Betrachter verwenden."
 
 #: pcbnew/dialogs/dialog_plot_base.cpp:274
 msgid "Postscript Options"
-msgstr "Postscript Optionen"
+msgstr "Postscript-Optionen"
 
 #: pcbnew/dialogs/dialog_plot_base.cpp:284
 msgid "X scale factor:"
-msgstr "X Skalierungsfaktor:"
+msgstr "X-Skalierungsfaktor:"
 
 #: pcbnew/dialogs/dialog_plot_base.cpp:289
 msgid "Set global X scale adjust for exact scale PostScript output."
-msgstr "Setze globale X-Skalierung für eine exakt skalierte Postscriptausgabe."
+msgstr ""
+"Globale X-Skalierung für eine exakt skalierte Postscriptausgabe festlegen."
 
 #: pcbnew/dialogs/dialog_plot_base.cpp:296
 msgid "Y scale factor:"
-msgstr "Y Skalierungsfaktor:"
+msgstr "Y-Skalierungsfaktor:"
 
 #: pcbnew/dialogs/dialog_plot_base.cpp:301
 msgid "Set global Y scale adjust for exact scale PostScript output."
-msgstr "Setze globale Y-Skalierung für eine exakt skalierte Postscriptausgabe."
+msgstr ""
+"Globale Y-Skalierung für eine exakt skalierte Postscriptausgabe festlegen."
 
 #: pcbnew/dialogs/dialog_plot_base.cpp:308
 msgid "Track width correction:"
@@ -43579,16 +43580,16 @@ msgstr ""
 
 #: pcbnew/dialogs/dialog_plot_base.cpp:324
 msgid "Force A4 output"
-msgstr "Erzwinge A4-Ausgabe"
+msgstr "A4-Ausgabe erzwingen"
 
 #: pcbnew/dialogs/dialog_plot_base.cpp:339
 msgid "Uncheck to plot graphic items using their center lines"
 msgstr ""
-"Deaktivieren um grafische Elemente anhand ihrer Mittellinien zu zeichnen"
+"Deaktivieren, um grafische Elemente anhand ihrer Mittellinien zu plotten"
 
 #: pcbnew/dialogs/dialog_plot_base.cpp:352
 msgid "The units to use for the exported DXF file"
-msgstr "Zu benutzende Maßeinheit in der exportieren DXF-Datei"
+msgstr "Zu benutzende Maßeinheit in der exportierten DXF-Datei"
 
 #: pcbnew/dialogs/dialog_plot_base.cpp:356
 msgid "Use KiCad font to plot text"
@@ -43599,7 +43600,7 @@ msgid ""
 "Check to use KiCad stroke font\n"
 "Uncheck to plot single-line ASCII texts as editable text (using DXF font)"
 msgstr ""
-"Aktivieren, um KiCad-Kontur-Schriftart zu verwenden\n"
+"Aktivieren, um KiCad-Strichschrift zu verwenden\n"
 "Deaktivieren, um einzeiligen ASCII-Text als veränderbaren Text zu plotten "
 "(mit DXF-Schriftart)"
 
@@ -43610,7 +43611,7 @@ msgstr "Einzeldokument"
 
 #: pcbnew/dialogs/dialog_plot_base.cpp:362
 msgid "Export selected layers into a single DXF"
-msgstr "Ausgewählte Lagen einzelne (gemeinsame) DXF exportieren"
+msgstr "Ausgewählte Lagen in eine gemeinsame DXF-Datei exportieren"
 
 #: pcbnew/dialogs/dialog_plot_base.cpp:372
 msgid "SVG Options"
@@ -43629,7 +43630,7 @@ msgstr ""
 
 #: pcbnew/dialogs/dialog_plot_base.cpp:398
 msgid "Fit page to board"
-msgstr "Seite auf Platine anpassen"
+msgstr "Seite an Platine anpassen"
 
 #: pcbnew/dialogs/dialog_plot_base.cpp:424
 msgid "Generate property popups for front footprints"
@@ -43637,7 +43638,7 @@ msgstr "Erzeuge Popups mit Footprint-Eigenschaften für Vorderseite"
 
 #: pcbnew/dialogs/dialog_plot_base.cpp:427
 msgid "Generate property popups for back footprints"
-msgstr "Erzeuge Popups mit Footprint-Eigenschaften für Rückseite"
+msgstr "Popups mit Footprint-Eigenschaften für Rückseite erzeugen"
 
 #: pcbnew/dialogs/dialog_plot_base.cpp:470
 msgid "Run DRC..."
@@ -43688,7 +43689,7 @@ msgstr "Kollisionen hervorheben"
 
 #: pcbnew/dialogs/dialog_pns_settings_base.cpp:31
 msgid "Free angle mode"
-msgstr "Freier Winkel-Modus"
+msgstr "Freier-Winkel-Modus"
 
 #: pcbnew/dialogs/dialog_pns_settings_base.cpp:34
 msgid "Allow DRC violations"
@@ -43699,7 +43700,7 @@ msgid ""
 "(Highlight collisions mode only) - allows one to establish a track even if "
 "is violating the DRC rules."
 msgstr ""
-"(Nur im Modus \"Kollisionen hervorheben\") - Erlaubt es, einen Leiterzug zu "
+"(Nur im Modus \"Kollisionen hervorheben\") - Erlaubt es, eine Leiterbahn zu "
 "verlegen, auch wenn dies gegen DRC-Regeln verstößt."
 
 #: pcbnew/dialogs/dialog_pns_settings_base.cpp:45
@@ -43716,8 +43717,8 @@ msgid ""
 "When disabled, vias are treated as un-movable objects and hugged instead of "
 "shoved."
 msgstr ""
-"Wenn ausgeschaltet, werden Vias als unverschiebbare Objekte behandelt und "
-"umlaufen, statt verschoben zu werden."
+"Wenn deaktiviert, werden Vias als unverschiebbare Objekte behandelt und "
+"umgangen, statt verschoben zu werden."
 
 #: pcbnew/dialogs/dialog_pns_settings_base.cpp:56
 msgid "Jump over obstacles"
@@ -43760,8 +43761,8 @@ msgid ""
 "When enabled, the router tries to break out pads/vias in a clean way, "
 "avoiding acute angles and jagged breakout tracks."
 msgstr ""
-"Wenn aktiviert, versucht der Router, Pads/Vias auf saubere Weise zu "
-"verbinden und große Winkel und unförmige Leiterbahnen zu vermeiden."
+"Wenn aktiviert, versucht der Router, Pads/Vias auf saubere Weise anzubinden "
+"und dabei spitze Winkel und unförmige Leiterbahnabgänge zu vermeiden."
 
 #: pcbnew/dialogs/dialog_pns_settings_base.cpp:92
 msgid "Smooth dragged segments"
@@ -43772,8 +43773,8 @@ msgid ""
 "When enabled, the router attempts to merge several jagged segments into a "
 "single straight one (dragging mode)."
 msgstr ""
-"Wenn aktiviert, wird der Router die einzelnen verformten Segmente in eine "
-"möglichst geradlinige Form bringen (Ziehmodus)."
+"Wenn aktiviert, versucht der Router, mehrere unförmige Segmente zu einem "
+"einzigen geraden Segment zusammenzufassen (Ziehmodus)."
 
 #: pcbnew/dialogs/dialog_pns_settings_base.cpp:97
 msgid "Suggest track finish"
@@ -43841,7 +43842,7 @@ msgstr "Bezugspunkt: lokaler Koordinatenursprung"
 
 #: pcbnew/dialogs/dialog_position_relative.cpp:257
 msgid "<none selected>"
-msgstr "<keine gewählt>"
+msgstr "<keines gewählt>"
 
 #: pcbnew/dialogs/dialog_position_relative.cpp:262
 #, c-format
@@ -43851,7 +43852,7 @@ msgstr "Referenzelement: %s"
 #: pcbnew/dialogs/dialog_position_relative.cpp:267
 #, c-format
 msgid "Reference location: selected point (%s, %s)"
-msgstr "Bezugspunkt: Ausgewählter Punkt (%s, %s)"
+msgstr "Bezugspunkt: ausgewählter Punkt (%s, %s)"
 
 #: pcbnew/dialogs/dialog_position_relative_base.cpp:22
 msgid "Reference item: <none selected>"
@@ -43859,23 +43860,23 @@ msgstr "Referenzelement: <keines gewählt>"
 
 #: pcbnew/dialogs/dialog_position_relative_base.cpp:34
 msgid "Use Local Origin"
-msgstr "Benutze lokalen Koordinatenursprung"
+msgstr "Lokalen Koordinatenursprung verwenden"
 
 #: pcbnew/dialogs/dialog_position_relative_base.cpp:37
 msgid "Use Grid Origin"
-msgstr "Benutze Rasterursprung"
+msgstr "Rasterursprung verwenden"
 
 #: pcbnew/dialogs/dialog_position_relative_base.cpp:41
 msgid ""
 "Click and select a board item.\n"
 "The anchor position will be the position of the selected item."
 msgstr ""
-"Wählen und klicken Sie auf ein Platinenelement.\n"
-"Als Ankerposition wird dann die Position dieses Elementes benutzt."
+"Klicken Sie und wählen Sie ein Platinenelement aus.\n"
+"Als Ankerposition wird dann die Position des gewählten Elementes benutzt."
 
 #: pcbnew/dialogs/dialog_position_relative_base.h:73
 msgid "Position Relative To Reference Item"
-msgstr "Positioniere relativ zum Referenzelement"
+msgstr "Relativ zum Bezugselement positionieren"
 
 #: pcbnew/dialogs/dialog_print_pcbnew.cpp:121
 msgid "Right-click for layer selection commands."
@@ -43949,15 +43950,15 @@ msgstr "Leiterplatte produzieren"
 
 #: pcbnew/dialogs/dialog_produce_pcb_base.h:44
 msgid "Send PCB for production"
-msgstr "Platinen-Produktionsdaten versenden"
+msgstr "Leiterplatte zur Fertigung versenden"
 
 #: pcbnew/dialogs/dialog_push_pad_properties.cpp:35
 msgid "Change Pads on Current Footprint"
-msgstr "Ändere Pads im aktuellem Footprint"
+msgstr "Pads am aktuellen Footprint ändern"
 
 #: pcbnew/dialogs/dialog_push_pad_properties.cpp:36
 msgid "Change Pads on Identical Footprints"
-msgstr "Ändere Pads an gleichen Footprints"
+msgstr "Pads an gleichen Footprints ändern"
 
 #: pcbnew/dialogs/dialog_push_pad_properties_base.cpp:25
 msgid "Do not modify pads having a different shape"
@@ -43985,7 +43986,7 @@ msgid ""
 "be selected when the 'Locked items' checkbox is checked in the selection "
 "filter."
 msgstr ""
-"Gesperrte Elemente können auf der Arbeitsfläche nicht frei verschoben und "
+"Gesperrte Elemente können auf der Zeichenfläche nicht frei verschoben und "
 "gedreht werden und können nur ausgewählt werden, wenn das Kontrollkästchen "
 "\"Gesperrte Elemente\" im Auswahlfilter aktiviert ist."
 
@@ -44098,11 +44099,11 @@ msgstr "Lichtposition"
 
 #: pcbnew/dialogs/dialog_render_job_base.cpp:315
 msgid "Side lights elevation:"
-msgstr "Seitenlichthöhe:"
+msgstr "Seitenlicht-Elevationswinkel:"
 
 #: pcbnew/dialogs/dialog_render_job_base.h:104
 msgid "Render PCB Job Options"
-msgstr "PCB rendern-Auftragseinstellungen"
+msgstr "PCB-Rendering-Auftragseinstellungen"
 
 #: pcbnew/dialogs/dialog_rule_area_properties.cpp:131
 #: pcbnew/tools/board_inspection_tool.cpp:1857
@@ -44143,7 +44144,7 @@ msgstr ""
 
 #: pcbnew/dialogs/dialog_shape_properties.cpp:198
 msgid "Rectangle cannot be zero-sized."
-msgstr "Rechteck muss größer Null sein."
+msgstr "Rechteck muss größer als Null sein."
 
 #: pcbnew/dialogs/dialog_shape_properties.cpp:461
 msgid "Arc angle must be greater than 0"
@@ -44183,7 +44184,7 @@ msgstr "Endpunkt"
 #: pcbnew/dialogs/dialog_shape_properties.cpp:914
 #: pcbnew/dialogs/dialog_shape_properties.cpp:929
 msgid "Mid Point"
-msgstr "Mittelpunkt"
+msgstr "Mittlerer Punkt"
 
 #: pcbnew/dialogs/dialog_shape_properties.cpp:926
 msgid "Included Angle"
@@ -44277,7 +44278,7 @@ msgstr "Anhand von Mittelpunkt/Punkt"
 
 #: pcbnew/dialogs/dialog_shape_properties_base.cpp:197
 msgid "Bezier Control Points"
-msgstr "Bézier-Stützstellen"
+msgstr "Bézier-Kontrollpunkte"
 
 #: pcbnew/dialogs/dialog_shape_properties_base.cpp:306
 #: pcbnew/dialogs/dialog_track_via_properties_base.cpp:203
@@ -44300,7 +44301,7 @@ msgstr ""
 
 #: pcbnew/dialogs/dialog_swap_layers.cpp:48
 msgid "Move items on:"
-msgstr "Element verschieben auf:"
+msgstr "Elemente verschieben von:"
 
 #: pcbnew/dialogs/dialog_swap_layers.cpp:49
 msgid "To layer:"
@@ -44325,7 +44326,7 @@ msgstr "+"
 
 #: pcbnew/dialogs/dialog_target_properties_base.h:51
 msgid "Target Properties"
-msgstr "Objekt Eigenschaften"
+msgstr "Passermarken-Eigenschaften"
 
 #: pcbnew/dialogs/dialog_text_properties.cpp:129
 msgid "Footprint Reference Properties"
@@ -44359,11 +44360,11 @@ msgstr "Text aufrecht halten"
 
 #: pcbnew/dialogs/dialog_text_properties_base.cpp:275
 msgid "Parent footprint description"
-msgstr "Beschreibung Footprint Elternelement"
+msgstr "Beschreibung des übergeordneten Footprints"
 
 #: pcbnew/dialogs/dialog_textbox_properties.cpp:512
 msgid "Edit Text Box Properties"
-msgstr "Textfeldeigenschaften"
+msgstr "Textfeldeigenschaften bearbeiten"
 
 #: pcbnew/dialogs/dialog_textbox_properties_base.cpp:217
 msgid "Border width:"
@@ -44371,17 +44372,17 @@ msgstr "Rahmenbreite:"
 
 #: pcbnew/dialogs/dialog_textbox_properties_base.cpp:228
 msgid "Border style:"
-msgstr "Umrandungsstil:"
+msgstr "Rahmenstil:"
 
 #: pcbnew/dialogs/dialog_track_via_properties.cpp:942
 #, c-format
 msgid "Applying these changes will short net %s with %s."
-msgstr "Diese Änderungen werden das Netz %s mit %s verbinden."
+msgstr "Diese Änderungen werden das Netz %s mit %s kurzschließen."
 
 #: pcbnew/dialogs/dialog_track_via_properties.cpp:948
 #, c-format
 msgid "Applying these changes will short net %s with other nets."
-msgstr "Diese Änderungen werden das Netz %s mit anderen Netzen verbinden."
+msgstr "Diese Änderungen werden das Netz %s mit anderen Netzen kurzschließen."
 
 #: pcbnew/dialogs/dialog_track_via_properties.cpp:953
 msgid "Apply Anyway"
@@ -44430,7 +44431,7 @@ msgid ""
 "Automatically change the net of this via when the pads or zones it touches "
 "are changed"
 msgstr ""
-"Automatisch das Netz dieses Vias ändern, wenn die Pads oder Flächen, die es "
+"Automatisch das Netz dieses Vias ändern, wenn die Pads oder Zonen, die es "
 "berührt, geändert werden"
 
 #: pcbnew/dialogs/dialog_track_via_properties_base.cpp:76
@@ -44584,7 +44585,7 @@ msgstr "Benutzerdefinierte Regeln überschreiben"
 
 #: pcbnew/dialogs/dialog_tuning_pattern_properties_base.cpp:75
 msgid "(from 'rule name')"
-msgstr "(von \"Regelname\")"
+msgstr "(aus \"Regelname\")"
 
 #: pcbnew/dialogs/dialog_tuning_pattern_properties_base.cpp:79
 #: pcbnew/dialogs/panel_setup_tuning_patterns_base.cpp:38
@@ -44605,7 +44606,7 @@ msgstr "Maximale Amplitude (A):"
 #: pcbnew/dialogs/panel_setup_tuning_patterns_base.cpp:195
 #: pcbnew/dialogs/panel_setup_tuning_patterns_base.cpp:324
 msgid "Spacing (s):"
-msgstr "Zwischenraum (s):"
+msgstr "Abstand (s):"
 
 #: pcbnew/dialogs/dialog_tuning_pattern_properties_base.cpp:106
 #: pcbnew/dialogs/panel_setup_tuning_patterns_base.cpp:74
@@ -44662,7 +44663,7 @@ msgstr "Nur &Auswahl"
 
 #: pcbnew/dialogs/dialog_unused_pad_layers_base.cpp:36
 msgid "Keep &outside layers"
-msgstr "&Behalte äußere Lagen"
+msgstr "Äußere Lagen &behalten"
 
 #: pcbnew/dialogs/dialog_unused_pad_layers_base.h:57
 msgid "Unused Pads"
@@ -44677,8 +44678,8 @@ msgid ""
 "For each new group created from a design block, apply the block's saved "
 "footprint placement and routing automatically."
 msgstr ""
-"Für jede neue, aus einem Designblock erstellte Gruppe, automatisch die im "
-"Block gespeicherte Footprintplatzierung und Routing anwenden."
+"Für jede neue aus einem Designblock erstellte Gruppe die im Block "
+"gespeicherte Footprintplatzierung und das Routing automatisch anwenden."
 
 #: pcbnew/dialogs/dialog_update_pcb_base.cpp:47
 msgid "Update Footprints"
