@@ -32,6 +32,8 @@
 
 #include <wx/mstream.h>
 
+#include <array>
+
 
 // Dummy PNG image 8x8, 4 tiles:
 //
@@ -372,6 +374,51 @@ BOOST_AUTO_TEST_CASE( SetImageOutputsData )
     BOOST_CHECK( img2.LoadFile( mis, wxBITMAP_TYPE_PNG ) );
 
     BOOST_CHECK_PREDICATE( KI_TEST::ImagesHaveSamePixels, (img) ( img2 ) );
+}
+
+
+static std::string savedImageData( const BITMAP_BASE& aBitmap )
+{
+    wxMemoryOutputStream stream;
+    std::string          bytes;
+
+    BOOST_REQUIRE( aBitmap.SaveImageData( stream ) );
+    bytes.resize( stream.GetLength() );
+    stream.CopyTo( bytes.data(), bytes.size() );
+    return bytes;
+}
+
+
+/**
+ * Copies share the encoded image data, so changing or reloading one must leave the other's
+ * saved bytes alone
+ */
+BOOST_AUTO_TEST_CASE( CopyChangesKeepSourceImageData )
+{
+    const std::string dataDir = KI_TEST::GetTestDataRootDir();
+    const wxString    jpgPath = dataDir + "pcbnew/plugins/eagle/Adafruit-AHT20-PCB/assets/4566.jpg";
+    const wxString    pngPath = dataDir + "cli/artwork_generation_regressions/ApertureMacroPngTransform.png";
+
+    std::array<BITMAP_BASE, 6> sources;
+    std::vector<std::string>   before;
+
+    for( BITMAP_BASE& source : sources )
+    {
+        BOOST_REQUIRE( source.ReadImageFile( jpgPath ) );
+        before.push_back( savedImageData( source ) );
+    }
+
+    std::vector<BITMAP_BASE> copies( sources.begin(), sources.end() );
+
+    copies[0].Mirror( FLIP_DIRECTION::LEFT_RIGHT );
+    copies[1].Rotate( true );
+    copies[2].ConvertToGreyscale();
+    copies[3].InvertColors();
+    copies[4].ConvertColourToAlpha( *wxWHITE );
+    BOOST_REQUIRE( copies[5].ReadImageFile( pngPath ) );
+
+    for( size_t i = 0; i < sources.size(); ++i )
+        BOOST_CHECK_MESSAGE( savedImageData( sources[i] ) == before[i], "change " << i );
 }
 
 BOOST_AUTO_TEST_SUITE_END()

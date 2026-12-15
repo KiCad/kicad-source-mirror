@@ -287,6 +287,13 @@ private:
     void updateImageDataBuffer();
 
     /**
+     * Detach #m_imageData before it changes.
+     *
+     * Copies share the encoded buffer, so changing it in place would change every copy.
+     */
+    void dropImageData() { m_imageData = wxMemoryBuffer(); }
+
+    /**
      * Rebuild the internal bitmap used to draw/plot image.
      *
      * This must be called after a #m_image change.
