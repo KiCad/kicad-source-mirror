@@ -17,7 +17,10 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+#include <filesystem>
+
 #include <qa_utils/wx_utils/unit_test_utils.h>
+#include <pcbnew_utils/board_file_utils.h>
 #include <pcbnew_utils/board_test_utils.h>
 
 #include <board.h>
@@ -31,6 +34,7 @@
 #include <padstack.h>
 #include <pcb_painter.h>
 #include <pcb_track.h>
+#include <reporter.h>
 #include <tool/tool_manager.h>
 #include <tools/zone_create_helper.h>
 #include <view/view.h>
@@ -703,6 +707,76 @@ BOOST_AUTO_TEST_CASE( LibraryParityDetectsCutoutCountChange )
 
     BOOST_CHECK_MESSAGE( twoCutouts->FootprintNeedsUpdate( oneCutout, BOARD_ITEM::COMPARE_FLAGS::DRC ),
                          "A changed cutout count with equal total vertices must report a mismatch" );
+}
+
+
+// Board rule areas must pair with their own library zones however expansion or display edits sort them
+BOOST_AUTO_TEST_CASE( LibraryParityMatchesRuleAreas )
+{
+    const std::filesystem::path libFile = std::filesystem::path( KI_TEST::GetPcbnewTestDataDir() )
+                                          / "library_parity_zones.pretty" / "Abracon_PRO-OB-471.kicad_mod";
+    std::unique_ptr<FOOTPRINT> libFp = KI_TEST::ReadFootprintFromFile( libFile, wxT( "Abracon_PRO-OB-471" ) );
+
+    BOOST_REQUIRE( libFp );
+
+    m_board.SetCopperLayerCount( 4 );
+
+    FOOTPRINT* placed = static_cast<FOOTPRINT*>( libFp->Clone() );
+    m_board.Add( placed );
+
+    BOOST_REQUIRE( !placed->FootprintNeedsUpdate( libFp.get(), BOARD_ITEM::COMPARE_FLAGS::DRC ) );
+
+    const KIID hatchedId( "4632116b-41fb-4005-878c-ee97eabb0c16" );
+
+    for( ZONE* zone : placed->Zones() )
+    {
+        if( zone->m_Uuid == hatchedId )
+            zone->SetHatchStyle( ZONE_BORDER_DISPLAY_STYLE::NO_HATCH );
+    }
+
+    WX_STRING_REPORTER hatchReporter;
+
+    BOOST_CHECK_MESSAGE( !placed->FootprintNeedsUpdate( libFp.get(), BOARD_ITEM::COMPARE_FLAGS::DRC, &hatchReporter ),
+                         "Board border hatch edit reported " << hatchReporter.GetMessages() );
+
+    std::swap( libFp->Zones()[0], libFp->Zones()[1] );
+
+    for( ZONE* zone : libFp->Zones() )
+    {
+        if( zone->GetLayerSet().Contains( In2_Cu ) )
+        {
+            zone->SetLayerSet( ( zone->GetLayerSet() & ~LSET::InternalCuMask() ) | LSET{ In1_Cu } );
+            break;
+        }
+    }
+
+    WX_STRING_REPORTER narrowReporter;
+
+    BOOST_CHECK_MESSAGE( !placed->FootprintNeedsUpdate( libFp.get(), BOARD_ITEM::COMPARE_FLAGS::DRC,
+                                                        &narrowReporter ),
+                         "Rule area narrowed to In1.Cu reported " << narrowReporter.GetMessages() );
+
+    const KIID placementId( "33929906-beb5-4b1a-bfac-5c7e2f6e8f1c" );
+
+    ZONE* placementZone = nullptr;
+
+    for( ZONE* zone : placed->Zones() )
+    {
+        if( zone->m_Uuid == placementId )
+            placementZone = zone;
+    }
+
+    BOOST_REQUIRE( placementZone );
+
+    placementZone->SetPlacementAreaEnabled( true );
+    BOOST_CHECK( placed->FootprintNeedsUpdate( libFp.get(), BOARD_ITEM::COMPARE_FLAGS::DRC ) );
+    placementZone->SetPlacementAreaEnabled( false );
+
+    ZONE* removed = libFp->Zones().back();
+    libFp->Remove( removed );
+    delete removed;
+
+    BOOST_CHECK( placed->FootprintNeedsUpdate( libFp.get(), BOARD_ITEM::COMPARE_FLAGS::DRC ) );
 }
 
 

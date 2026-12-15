@@ -129,19 +129,6 @@ LSET getBoardNormalizedLayerSet( const BOARD_ITEM* aLibItem, const BOARD* aBoard
 }
 
 
-// A board keeps only its own layers, so both sides sort on the board-reduced set.
-struct cmp_board_zones
-{
-    const BOARD* m_board;
-
-    bool operator()( const ZONE* aFirst, const ZONE* aSecond ) const
-    {
-        return ZONE::SortsBefore( aFirst, aSecond, getBoardNormalizedLayerSet( aFirst, m_board ),
-                                  getBoardNormalizedLayerSet( aSecond, m_board ) );
-    }
-};
-
-
 static bool boardLayersMatchWithInnerLayerExpansion( const LSET& aItem, const LSET& bLib, bool aAllowCuExpansion )
 {
     if( !aAllowCuExpansion )
@@ -740,6 +727,16 @@ bool zoneNeedsUpdate( const ZONE* a, const ZONE* b, REPORTER* aReporter )
           wxString::Format( _( "%s keep out tracks setting differs." ), ITEM_DESC( a ) ) );
     TEST( a->GetDoNotAllowVias(), b->GetDoNotAllowVias(),
           wxString::Format( _( "%s keep out vias setting differs." ), ITEM_DESC( a ) ) );
+    TEST( a->GetPlacementAreaEnabled(), b->GetPlacementAreaEnabled(),
+          wxString::Format( _( "%s placement area setting differs." ), ITEM_DESC( a ) ) );
+
+    if( a->GetPlacementAreaEnabled() && b->GetPlacementAreaEnabled() )
+    {
+        TEST( a->GetPlacementAreaSourceType(), b->GetPlacementAreaSourceType(),
+              wxString::Format( _( "%s placement area source type differs." ), ITEM_DESC( a ) ) );
+        TEST( a->GetPlacementAreaSource(), b->GetPlacementAreaSource(),
+              wxString::Format( _( "%s placement area source differs." ), ITEM_DESC( a ) ) );
+    }
 
     // In1_Cu is used to indicate whether inner layer expansion is allowed on rulesets
     // Kind of annoying footprint pads use both in1_cu and have an stackup mode setting
@@ -826,6 +823,84 @@ bool zoneNeedsUpdate( const ZONE* a, const ZONE* b, REPORTER* aReporter )
     }
 
     return diff;
+}
+
+
+// Inner layer expansion and display properties let a board zone match a library zone in any
+// position, so pair them by a full bipartite matching rather than by order
+bool zonesNeedUpdate( const ZONES& aZones, const ZONES& aLibZones, REPORTER* aReporter )
+{
+    const size_t count = aZones.size();
+
+    wxCHECK( aLibZones.size() == count, true );
+
+    bool pairedInOrder = true;
+
+    for( size_t ii = 0; pairedInOrder && ii < count; ++ii )
+        pairedInOrder = !zoneNeedsUpdate( aZones[ii], aLibZones[ii], nullptr );
+
+    if( pairedInOrder )
+        return false;
+
+    std::vector<std::vector<bool>> compatible( count, std::vector<bool>( count ) );
+
+    for( size_t ii = 0; ii < count; ++ii )
+    {
+        for( size_t jj = 0; jj < count; ++jj )
+            compatible[ii][jj] = !zoneNeedsUpdate( aZones[ii], aLibZones[jj], nullptr );
+    }
+
+    std::vector<int>  boardForLib( count, -1 );
+    std::vector<bool> visited;
+
+    const auto augment =
+            [&]( const auto& self, size_t aZone ) -> bool
+            {
+                for( size_t lib = 0; lib < count; ++lib )
+                {
+                    if( !compatible[aZone][lib] || visited[lib] )
+                        continue;
+
+                    visited[lib] = true;
+
+                    if( boardForLib[lib] < 0 || self( self, boardForLib[lib] ) )
+                    {
+                        boardForLib[lib] = static_cast<int>( aZone );
+                        return true;
+                    }
+                }
+
+                return false;
+            };
+
+    std::vector<ZONE*> unmatched;
+
+    for( size_t ii = 0; ii < count; ++ii )
+    {
+        visited.assign( count, false );
+
+        if( !augment( augment, ii ) )
+            unmatched.push_back( aZones[ii] );
+    }
+
+    if( unmatched.empty() )
+        return false;
+
+    if( aReporter && unmatched.size() > 1 )
+    {
+        // Without a correspondence any pairing would report differences between unrelated zones
+        aReporter->Report( _( "Multiple rule areas differ." ) );
+    }
+    else if( aReporter )
+    {
+        for( size_t lib = 0; lib < count; ++lib )
+        {
+            if( boardForLib[lib] < 0 )
+                zoneNeedsUpdate( unmatched.front(), aLibZones[lib], aReporter );
+        }
+    }
+
+    return true;
 }
 
 
@@ -1162,20 +1237,14 @@ bool FOOTPRINT::FootprintNeedsUpdate( const FOOTPRINT* aLibFP, int aCompareFlags
 
     CHECKPOINT;
 
-    cmp_board_zones zoneOrder{ GetBoard() };
-
-    std::set<ZONE*, cmp_board_zones> aZones( Zones().begin(), Zones().end(), zoneOrder );
-    std::set<ZONE*, cmp_board_zones> bZones( aLibFP->Zones().begin(), aLibFP->Zones().end(), zoneOrder );
-
-    if( aZones.size() != bZones.size() )
+    if( Zones().size() != aLibFP->Zones().size() )
     {
         diff = true;
         REPORT( _( "Rule area count differs." ) );
     }
     else
     {
-        for( auto aIt = aZones.begin(), bIt = bZones.begin(); aIt != aZones.end(); aIt++, bIt++ )
-            diff |= zoneNeedsUpdate( *aIt, *bIt, aReporter );
+        diff |= zonesNeedUpdate( Zones(), aLibFP->Zones(), aReporter );
     }
 
     return diff;
