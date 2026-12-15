@@ -18,16 +18,18 @@
  */
 
 #include <macros.h>
+#include <geometry/shape_rect.h>
+#include <pcb_board_outline.h>
 #include <pcb_field.h>
 #include <pcb_text.h>
 #include <pcb_textbox.h>
+#include <pcb_dimension.h>
 #include <drc/drc_engine.h>
 #include <drc/drc_item.h>
 #include <drc/drc_rule.h>
 #include <drc/drc_test_provider.h>
 #include <font/font.h>
 #include <font/glyph_types.h>
-#include <pcb_dimension.h>
 
 
 /*
@@ -35,6 +37,8 @@
     Errors generated:
     - DRCE_TEXT_HEIGHT
     - DRCE_LINE_WIDTH
+    - DRCE_MIRRORED_TEXT_ON_FRONT_LAYER
+    - DRCE_NONMIRRORED_TEXT_ON_BACK_LAYER
 */
 
 class DRC_TEST_PROVIDER_TEXT_DIMS : public DRC_TEST_PROVIDER
@@ -43,36 +47,40 @@ public:
     DRC_TEST_PROVIDER_TEXT_DIMS()
     {}
 
-    virtual ~DRC_TEST_PROVIDER_TEXT_DIMS() = default;
+    ~DRC_TEST_PROVIDER_TEXT_DIMS() override = default;
 
-    virtual bool Run() override;
+    bool Run() override;
 
-    virtual const wxString GetName() const override { return wxT( "text_dimensions" ); };
+    const wxString GetName() const override { return wxT( "text_dimensions" ); };
 };
 
 
 bool DRC_TEST_PROVIDER_TEXT_DIMS::Run()
 {
+    m_board = m_drcEngine->GetBoard();
+
     const int progressDelta = 250;
     int       count = 0;
     int       ii = 0;
 
     if( m_drcEngine->IsErrorLimitExceeded( DRCE_TEXT_HEIGHT )
-            && m_drcEngine->IsErrorLimitExceeded( DRCE_LINE_WIDTH ) )
+            && m_drcEngine->IsErrorLimitExceeded( DRCE_LINE_WIDTH )
+            && m_drcEngine->IsErrorLimitExceeded( DRCE_MIRRORED_TEXT_ON_FRONT_LAYER )
+            && m_drcEngine->IsErrorLimitExceeded( DRCE_UNMIRRORED_TEXT_ON_BACK_LAYER ) )
     {
-        REPORT_AUX( wxT( "Text dimension violations ignored. Tests not run." ) );
+        REPORT_AUX( wxT( "Text dimension and mirroring violations ignored. Tests not run." ) );
         return true;        // continue with other tests
     }
 
-    if( !m_drcEngine->HasRulesForConstraintType( TEXT_HEIGHT_CONSTRAINT )
-            && !m_drcEngine->HasRulesForConstraintType( LINE_WIDTH_CONSTRAINT ) )
-    {
-        REPORT_AUX( wxT( "No text height or text thickness constraints found. Tests not run." ) );
-        return true;        // continue with other tests
-    }
-
-    if( !reportPhase( _( "Checking text dimensions..." ) ) )
+    if( !reportPhase( _( "Checking text dimensions and mirroring..." ) ) )
         return false;       // DRC cancelled
+
+    SHAPE_POLY_SET* boardShape = nullptr;
+
+    if( m_board->BoardOutline() && m_board->BoardOutline()->HasOutline() )
+        boardShape = &m_board->BoardOutline()->GetOutline();
+
+    std::unordered_map<BOARD_ITEM*, bool> textItemIsOnBoard;
 
     auto checkTextHeight =
             [&]( BOARD_ITEM* item, EDA_TEXT* text ) -> bool
@@ -233,6 +241,18 @@ bool DRC_TEST_PROVIDER_TEXT_DIMS::Run()
                 return true;
             };
 
+    auto checkTextMirroring =
+            [&]( BOARD_ITEM* item, EDA_TEXT* text, bool isMirrored, int errorCode )
+                {
+                    if( text->IsMirrored() == isMirrored )
+                    {
+                        std::shared_ptr<DRC_ITEM> drcItem = DRC_ITEM::Create( errorCode );
+                        drcItem->SetItems( item );
+
+                        reportViolation( drcItem, item->GetPosition(), item->GetLayer() );
+                    }
+                };
+
     static const std::vector<KICAD_T> itemTypes = {
         PCB_FIELD_T,
         PCB_TEXT_T, PCB_TEXTBOX_T, PCB_TABLECELL_T,
@@ -256,8 +276,35 @@ bool DRC_TEST_PROVIDER_TEXT_DIMS::Run()
                 {
                     int strikes = 0;
 
-                    if( !text->IsVisible() )
+                    if( !text->IsVisible() || !m_drcEngine->GetBoard()->IsLayerEnabled( item->GetLayer() ) )
                         return true;
+
+                    if( boardShape )
+                    {
+                        // This intersection test should be faster then looking up the item in the
+                        // textItemIsOnBoard cache, so we do it first
+                        if( !item->GetBoundingBox().Intersects( boardShape->BBoxFromCaches() ) )
+                            return true;
+
+                        auto [it, inserted] = textItemIsOnBoard.try_emplace( item, false );
+                        bool isOnBoard;
+
+                        if( inserted )
+                        {
+                            SHAPE_RECT itemBBoxAsRECT( item->GetBoundingBox() );
+                            isOnBoard = boardShape->Collide( &itemBBoxAsRECT )
+                                        && boardShape->Collide( item->GetEffectiveShape( UNDEFINED_LAYER ).get() );
+
+                            it->second = isOnBoard;
+                        }
+                        else
+                        {
+                            isOnBoard = it->second;
+                        }
+
+                        if( !isOnBoard )
+                            return true;
+                    }
 
                     if( m_drcEngine->IsErrorLimitExceeded( DRCE_LINE_WIDTH ) )
                         strikes++;
@@ -269,7 +316,17 @@ bool DRC_TEST_PROVIDER_TEXT_DIMS::Run()
                     else
                         checkTextHeight( item, text );
 
-                    if( strikes >= 2 )
+                    if( m_drcEngine->IsErrorLimitExceeded( DRCE_MIRRORED_TEXT_ON_FRONT_LAYER ) )
+                        strikes++;
+                    else if( IsFrontLayer( item->GetLayer() ) )
+                        checkTextMirroring( item, text, true, DRCE_MIRRORED_TEXT_ON_FRONT_LAYER );
+
+                    if( m_drcEngine->IsErrorLimitExceeded( DRCE_UNMIRRORED_TEXT_ON_BACK_LAYER ) )
+                        strikes++;
+                    else if( IsBackLayer( item->GetLayer() ) )
+                        checkTextMirroring( item, text, false, DRCE_UNMIRRORED_TEXT_ON_BACK_LAYER );
+
+                    if( strikes >= 4 )
                         return false;
                 }
 
