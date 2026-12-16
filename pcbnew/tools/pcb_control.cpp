@@ -1078,6 +1078,76 @@ static void recordPastedItems( TOOL_MANAGER* aToolMgr, const std::vector<BOARD_I
 }
 
 
+/**
+ * Discard pasted drill maps that were placed on a layer which already has one, along with any
+ * pasted group that this leaves empty.
+ *
+ * @return true if nothing pasted is left to add
+ */
+static bool discardClashingDrillMaps( TOOL_MANAGER* aToolMgr, BOARD* aBoard, BOARD_COMMIT& aCommit )
+{
+    PCB_SELECTION_TOOL*      selTool = aToolMgr->GetTool<PCB_SELECTION_TOOL>();
+    LSET                     mapLayers;
+    std::vector<BOARD_ITEM*> clashingMaps;
+
+    for( const BOARD_ITEM* item : aBoard->Drawings() )
+    {
+        if( item->Type() == PCB_DRILL_MAP_T )
+            mapLayers.set( item->GetLayer() );
+    }
+
+    for( const auto& [item, changeType] : aCommit.StagedItems() )
+    {
+        if( item->Type() != PCB_DRILL_MAP_T || ( changeType & CHT_TYPE ) != CHT_ADD )
+            continue;
+
+        BOARD_ITEM* map = static_cast<BOARD_ITEM*>( item );
+
+        if( mapLayers.test( map->GetLayer() ) )
+            clashingMaps.push_back( map );
+        else
+            mapLayers.set( map->GetLayer() );
+    }
+
+    const auto discard =
+            [&]( BOARD_ITEM* aItem )
+            {
+                if( selTool->GetSelection().Contains( aItem ) )
+                    aToolMgr->RunAction<EDA_ITEM*>( ACTIONS::unselectItem, aItem );
+
+                aCommit.RemoveOrDiscard( aItem );
+            };
+
+    for( BOARD_ITEM* map : clashingMaps )
+    {
+        EDA_GROUP* parent = map->GetParentGroup();
+
+        discard( map );
+
+        // Nested empty groups are saved as dangling member references
+        while( parent && parent->AsEdaItem()->Type() == PCB_GROUP_T && parent->GetItems().empty()
+               && ( aCommit.GetStatus( parent->AsEdaItem() ) & CHT_TYPE ) == CHT_ADD )
+        {
+            PCB_GROUP* emptied = static_cast<PCB_GROUP*>( parent );
+
+            parent = emptied->GetParentGroup();
+            discard( emptied );
+        }
+    }
+
+    if( clashingMaps.empty() )
+        return false;
+
+    const std::vector<std::pair<EDA_ITEM*, int>> staged = aCommit.StagedItems();
+
+    return std::none_of( staged.begin(), staged.end(),
+                         []( const std::pair<EDA_ITEM*, int>& aEntry )
+                         {
+                             return ( aEntry.second & CHT_TYPE ) == CHT_ADD;
+                         } );
+}
+
+
 int PCB_CONTROL::Paste( const TOOL_EVENT& aEvent )
 {
     // The viewer frames cannot paste
@@ -1415,6 +1485,11 @@ int PCB_CONTROL::Paste( const TOOL_EVENT& aEvent )
         m_frame->DisplayToolMsg( _( "Invalid clipboard contents" ) );
         break;
     }
+
+    // After placement, which can flip a map onto another layer. A paste left with nothing to add
+    // is reverted, since pushing it would only clear redo
+    if( !cancelled && discardClashingDrillMaps( m_toolMgr, board(), commit ) )
+        cancelled = true;
 
     if( cancelled )
         commit.Revert();

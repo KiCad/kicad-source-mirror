@@ -36,13 +36,14 @@
  * @param aArrOpts The array options that describe the array
  * @param aIndex   The index in the array of this item
  * @param aItem    The item to transform
+ * @param aAnchor  The source item's position, which a copy that dropped members no longer shares
  */
-static void TransformItem( const ARRAY_OPTIONS& aArrOpts, int aIndex, BOARD_ITEM& aItem )
+static void TransformItem( const ARRAY_OPTIONS& aArrOpts, int aIndex, BOARD_ITEM& aItem, const VECTOR2I& aAnchor )
 {
-    const ARRAY_OPTIONS::TRANSFORM transform = aArrOpts.GetTransform( aIndex, aItem.GetPosition() );
+    const ARRAY_OPTIONS::TRANSFORM transform = aArrOpts.GetTransform( aIndex, aAnchor );
 
     aItem.Move( transform.m_offset );
-    aItem.Rotate( aItem.GetPosition(), transform.m_rotation );
+    aItem.Rotate( aAnchor + transform.m_offset, transform.m_rotation );
 }
 
 
@@ -201,7 +202,7 @@ void ARRAY_TOOL::onDialogClosed( wxCloseEvent& aEvent )
             else
                 item->SetPosition( firstItem->GetPosition() );
 
-            TransformItem( *m_array_opts, arrayIndex, *item );
+            TransformItem( *m_array_opts, arrayIndex, *item, item->GetPosition() );
         }
 
         // Make sure we did something...
@@ -278,7 +279,7 @@ void ARRAY_TOOL::onDialogClosed( wxCloseEvent& aEvent )
 
                 commit.Modify( this_item, nullptr, RECURSE_MODE::RECURSE );
 
-                TransformItem( *m_array_opts, arraySize - 1, *this_item );
+                TransformItem( *m_array_opts, arraySize - 1, *this_item, this_item->GetPosition() );
             }
             else
             {
@@ -346,7 +347,7 @@ void ARRAY_TOOL::onDialogClosed( wxCloseEvent& aEvent )
                             RECURSE_MODE::RECURSE );
 
                     // We're iterating backwards, so the first item is the last in the array
-                    TransformItem( *m_array_opts, arraySize - ptN - 1, *this_item );
+                    TransformItem( *m_array_opts, arraySize - ptN - 1, *this_item, item->GetPosition() );
 
                     // If a group is duplicated, add also created members to the board
                     if( this_item->Type() == PCB_GROUP_T  ||

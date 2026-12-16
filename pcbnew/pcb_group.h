@@ -141,6 +141,7 @@ public:
      * @param aKIIDMap if non-null orig-to-dupe KIID map for group and descendants captured at
      *                 clone time members iterate unordered so this is the only reliable pairing
      *                 eg for re-pointing constraints
+     * @return null for a plain group with nothing left to copy once drill maps are skipped
      */
     PCB_GROUP* DeepDuplicate( bool addToParentGroup, BOARD_COMMIT* aCommit = nullptr,
                               std::map<KIID, KIID>* aKIIDMap = nullptr ) const;

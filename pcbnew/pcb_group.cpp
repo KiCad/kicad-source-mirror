@@ -244,9 +244,30 @@ PCB_GROUP* PCB_GROUP::DeepClone() const
 }
 
 
+static bool hasDuplicableMember( const PCB_GROUP& aGroup )
+{
+    for( EDA_ITEM* member : aGroup.GetItems() )
+    {
+        if( member->Type() == PCB_DRILL_MAP_T )
+            continue;
+
+        if( member->Type() == PCB_GROUP_T && !hasDuplicableMember( *static_cast<PCB_GROUP*>( member ) ) )
+            continue;
+
+        return true;
+    }
+
+    return false;
+}
+
+
 PCB_GROUP* PCB_GROUP::DeepDuplicate( bool addToParentGroup, BOARD_COMMIT* aCommit,
                                     std::map<KIID, KIID>* aKIIDMap ) const
 {
+    // Nested empty groups are saved as dangling member references
+    if( Type() == PCB_GROUP_T && !hasDuplicableMember( *this ) )
+        return nullptr;
+
     PCB_GROUP* newGroup = static_cast<PCB_GROUP*>( Duplicate( addToParentGroup, aCommit ) );
     newGroup->m_items.clear();
 
@@ -255,12 +276,19 @@ PCB_GROUP* PCB_GROUP::DeepDuplicate( bool addToParentGroup, BOARD_COMMIT* aCommi
 
     for( EDA_ITEM* member : m_items )
     {
+        // The copy would land on a layer the original map already occupies
+        if( member->Type() == PCB_DRILL_MAP_T )
+            continue;
+
         // A PCB_GENERATOR owns member items that are not in this group's m_items, so a shallow
         // copy would leave the duplicate referencing the original's members.
         if( member->Type() == PCB_GROUP_T || member->Type() == PCB_GENERATOR_T )
         {
-            newGroup->AddItem( static_cast<PCB_GROUP*>( member )->DeepDuplicate( IGNORE_PARENT_GROUP,
-                                                                                nullptr, aKIIDMap ) );
+            if( PCB_GROUP* memberDupe = static_cast<PCB_GROUP*>( member )->DeepDuplicate( IGNORE_PARENT_GROUP,
+                                                                                         nullptr, aKIIDMap ) )
+            {
+                newGroup->AddItem( memberDupe );
+            }
         }
         else
         {

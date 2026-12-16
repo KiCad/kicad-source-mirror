@@ -4067,7 +4067,7 @@ BOARD_ITEM* FOOTPRINT::DuplicateItem( bool addToParentGroup, BOARD_COMMIT* aComm
     {
         PCB_GROUP* group = static_cast<const PCB_GROUP*>( aItem )->DeepDuplicate( addToParentGroup, aCommit );
 
-        if( addToFootprint )
+        if( group && addToFootprint )
         {
             group->RunOnChildren(
                     [&]( BOARD_ITEM* aCurrItem )

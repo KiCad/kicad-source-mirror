@@ -3914,6 +3914,9 @@ int EDIT_TOOL::Duplicate( const TOOL_EVENT& aEvent )
                 // so grouped constraints can be repointed unordered iteration blocks a later pairing
                 dupe_item = static_cast<PCB_GROUP*>( orig_item )->DeepDuplicate( true, &commit, &idMap );
 
+                if( !dupe_item )
+                    break;
+
                 dupe_item->RunOnChildren(
                         [&]( BOARD_ITEM* aItem )
                         {
