@@ -1342,6 +1342,26 @@ BOOST_AUTO_TEST_CASE( HatchedBezierFillsItsChordedArea )
 }
 
 
+BOOST_AUTO_TEST_CASE( HatchedBezierHitTestsInsideItsChordedArea )
+{
+    EDA_SHAPE_MOCK curve( SHAPE_T::BEZIER );
+    curve.SetWidth( schIUScale.MilsToIU( 4 ) );
+    curve.SetFillMode( FILL_T::HATCH );
+    curve.SetStart( VECTOR2I( 0, 0 ) );
+    curve.SetBezierC1( VECTOR2I( schIUScale.MilsToIU( 200 ), schIUScale.MilsToIU( 400 ) ) );
+    curve.SetBezierC2( VECTOR2I( schIUScale.MilsToIU( 600 ), schIUScale.MilsToIU( 400 ) ) );
+    curve.SetEnd( VECTOR2I( schIUScale.MilsToIU( 800 ), 0 ) );
+
+    const int accuracy = curve.GetHatchLineSpacing();
+    const int midpoint = schIUScale.MilsToIU( 400 );
+
+    BOOST_CHECK_MESSAGE( curve.HitTest( VECTOR2I( midpoint, schIUScale.MilsToIU( 150 ) ), accuracy ),
+                         "a point inside the hatched area does not hit the curve" );
+    BOOST_CHECK_MESSAGE( !curve.HitTest( VECTOR2I( midpoint, schIUScale.MilsToIU( -200 ) ), accuracy ),
+                         "a point outside the hatched area hits the curve" );
+}
+
+
 BOOST_AUTO_TEST_CASE( HatchedEllipticalArcFillsItsChordedArea )
 {
     EDA_SHAPE_MOCK arc( SHAPE_T::ELLIPSE_ARC );
