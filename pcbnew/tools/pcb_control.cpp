@@ -2997,7 +2997,8 @@ int PCB_CONTROL::UpdateMessagePanel( const TOOL_EVENT& aEvent )
                         // Use dynamic_cast to include PCB_GENERATORs.
                         else if( PCB_GROUP* group = dynamic_cast<PCB_GROUP*>( aItem ) )
                         {
-                            group->RunOnChildren( accumulateTrackLength, RECURSE_MODE::RECURSE );
+                            // The visitor descends into nested groups itself
+                            group->RunOnChildren( accumulateTrackLength, RECURSE_MODE::NO_RECURSE );
                         }
                         else
                         {
@@ -3047,7 +3048,8 @@ int PCB_CONTROL::UpdateMessagePanel( const TOOL_EVENT& aEvent )
 
                         if( PCB_GROUP* group = dynamic_cast<PCB_GROUP*>( aItem ) )
                         {
-                            group->RunOnChildren( accumulateArea, RECURSE_MODE::RECURSE );
+                            // The visitor descends into nested groups itself
+                            group->RunOnChildren( accumulateArea, RECURSE_MODE::NO_RECURSE );
                             return;
                         }
 
