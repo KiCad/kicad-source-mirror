@@ -54,8 +54,7 @@ struct API_SCH_ANNOTATION_FIXTURE
     {
         KI_TEST::LoadSchematic( m_settingsManager, aRelPath, m_schematic );
         m_schematicSlot = m_schematic.get();
-        m_context = std::make_shared<HEADLESS_SCH_CONTEXT>( &m_schematicSlot,
-                                                            &m_settingsManager.Prj() );
+        m_context = std::make_shared<HEADLESS_SCH_CONTEXT>( &m_schematicSlot, &m_settingsManager.Prj() );
         return m_schematic.get();
     }
 };
@@ -72,11 +71,10 @@ BOOST_AUTO_TEST_CASE( InternalGenerateNetlistReturnsNetlist )
 
     kiapi::internal::GenerateNetlistRequest request;
     request.mutable_document()->set_type( kiapi::common::types::DOCTYPE_SCHEMATIC );
-    kiapi::common::PackProject( *request.mutable_document()->mutable_project(),
-                                m_settingsManager.Prj() );
+    kiapi::common::PackProject( *request.mutable_document()->mutable_project(), m_settingsManager.Prj() );
 
     kiapi::common::ApiRequest envelope;
-    envelope.mutable_message()->PackFrom( request );
+    BOOST_REQUIRE( envelope.mutable_message()->PackFrom( request ) );
 
     std::string responseText;
     BOOST_REQUIRE( handler.HandleInternalApiRequest( envelope.SerializeAsString(), responseText ) );
@@ -106,11 +104,10 @@ BOOST_AUTO_TEST_CASE( InternalGenerateNetlistRejectsUnannotatedSchematic )
 
     kiapi::internal::GenerateNetlistRequest request;
     request.mutable_document()->set_type( kiapi::common::types::DOCTYPE_SCHEMATIC );
-    kiapi::common::PackProject( *request.mutable_document()->mutable_project(),
-                                m_settingsManager.Prj() );
+    kiapi::common::PackProject( *request.mutable_document()->mutable_project(), m_settingsManager.Prj() );
 
     kiapi::common::ApiRequest envelope;
-    envelope.mutable_message()->PackFrom( request );
+    BOOST_REQUIRE( envelope.mutable_message()->PackFrom( request ) );
 
     std::string responseText;
     BOOST_REQUIRE( handler.HandleInternalApiRequest( envelope.SerializeAsString(), responseText ) );
@@ -151,9 +148,9 @@ BOOST_AUTO_TEST_CASE( BackAnnotationUpdatesSymbolValue )
     WX_STRING_REPORTER reporter;
     ANNOTATION_RESULT  result;
 
-    BOOST_REQUIRE( ApplyBoardNetlistToSchematic(
-            m_context.get(), nullptr, MakeBoardNetlist( refs[0], wxT( "CHANGED" ) ), settings,
-            result, reporter ) );
+    BOOST_REQUIRE( ApplyBoardNetlistToSchematic( m_context.get(), nullptr,
+                                                 MakeBoardNetlist( refs[0], wxT( "CHANGED" ) ), settings, result,
+                                                 reporter ) );
     BOOST_REQUIRE_EQUAL( symbol->GetValue( &refs[0].GetSheetPath(), RAW_VALUE ), wxT( "CHANGED" ) );
 }
 
@@ -179,9 +176,9 @@ BOOST_AUTO_TEST_CASE( BackAnnotationDryRunDoesNotModify )
     WX_STRING_REPORTER reporter;
     ANNOTATION_RESULT  result;
 
-    BOOST_REQUIRE( ApplyBoardNetlistToSchematic(
-            m_context.get(), nullptr, MakeBoardNetlist( refs[0], wxT( "CHANGED" ) ), settings,
-            result, reporter ) );
+    BOOST_REQUIRE( ApplyBoardNetlistToSchematic( m_context.get(), nullptr,
+                                                 MakeBoardNetlist( refs[0], wxT( "CHANGED" ) ), settings, result,
+                                                 reporter ) );
     BOOST_REQUIRE_EQUAL( symbol->GetValue( &refs[0].GetSheetPath(), RAW_VALUE ), oldValue );
     BOOST_REQUIRE_GT( result.changeCount, 0 );
 }
@@ -229,7 +226,7 @@ protected:
 
             response.mutable_status()->set_status( m_boardSuccess ? ApiStatusCode::AS_OK
                                                                   : ApiStatusCode::AS_BAD_REQUEST );
-            response.mutable_message()->PackFrom( result );
+            BOOST_REQUIRE( response.mutable_message()->PackFrom( result ) );
             aResponse = response.SerializeAsString();
             return true;
         }
@@ -251,7 +248,7 @@ protected:
             result.set_report( m_relinkSuccess ? "relinked" : m_relinkError );
 
             response.mutable_status()->set_status( ApiStatusCode::AS_OK );
-            response.mutable_message()->PackFrom( result );
+            BOOST_REQUIRE( response.mutable_message()->PackFrom( result ) );
             aResponse = response.SerializeAsString();
             return true;
         }
@@ -485,7 +482,7 @@ BOOST_AUTO_TEST_CASE( InternalNetlistRequestRejectsOpenCommit )
 
     ApiRequest beginEnvelope;
     beginEnvelope.mutable_header()->set_client_name( "kicad.qa" );
-    beginEnvelope.mutable_message()->PackFrom( begin );
+    BOOST_REQUIRE( beginEnvelope.mutable_message()->PackFrom( begin ) );
 
     API_RESULT beginResult = handler.Handle( beginEnvelope );
     BOOST_REQUIRE( beginResult.has_value() );
@@ -495,7 +492,7 @@ BOOST_AUTO_TEST_CASE( InternalNetlistRequestRejectsOpenCommit )
     *netlistRequest.mutable_document() = document;
 
     ApiRequest envelope;
-    envelope.mutable_message()->PackFrom( netlistRequest );
+    BOOST_REQUIRE( envelope.mutable_message()->PackFrom( netlistRequest ) );
 
     std::string responseText;
     BOOST_REQUIRE( handler.HandleInternalApiRequest( envelope.SerializeAsString(), responseText ) );

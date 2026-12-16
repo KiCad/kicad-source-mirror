@@ -56,8 +56,7 @@ struct API_PCB_ANNOTATION_FIXTURE
         KI_TEST::LoadBoard( m_settingsManager, aRelPath, m_board );
 
         BOARD* board = m_board.get();
-        m_context = std::make_shared<HEADLESS_PCB_CONTEXT>( std::move( m_board ),
-                                                            &m_settingsManager.Prj(), nullptr );
+        m_context = std::make_shared<HEADLESS_PCB_CONTEXT>( std::move( m_board ), &m_settingsManager.Prj(), nullptr );
         return board;
     }
 };
@@ -67,8 +66,7 @@ kiapi::internal::GenerateNetlistRequest makeNetlistRequest( const BOARD& aBoard 
 {
     kiapi::internal::GenerateNetlistRequest request;
     request.mutable_document()->set_type( kiapi::common::types::DOCTYPE_PCB );
-    request.mutable_document()->set_board_filename(
-            wxFileName( aBoard.GetFileName() ).GetFullName().ToStdString() );
+    request.mutable_document()->set_board_filename( wxFileName( aBoard.GetFileName() ).GetFullName().ToStdString() );
 
     return request;
 }
@@ -146,21 +144,19 @@ protected:
 
         response.mutable_status()->set_status( m_schematicSuccess ? kiapi::common::AS_OK
                                                                   : kiapi::common::AS_BAD_REQUEST );
-        response.mutable_message()->PackFrom( result );
+        BOOST_REQUIRE( response.mutable_message()->PackFrom( result ) );
         aResponse = response.SerializeAsString();
         return true;
     }
 };
 
 
-kiapi::common::ApiRequest makeForwardRequest(
-        const BOARD& aBoard,
-        const kiapi::common::commands::ForwardAnnotationSettings& aSettings )
+kiapi::common::ApiRequest makeForwardRequest( const BOARD& aBoard,
+                                              const kiapi::common::commands::ForwardAnnotationSettings& aSettings )
 {
     kiapi::common::commands::UpdateBoardFromSchematic command;
     command.mutable_board()->set_type( kiapi::common::types::DOCTYPE_PCB );
-    command.mutable_board()->set_board_filename(
-            wxFileName( aBoard.GetFileName() ).GetFullName().ToStdString() );
+    command.mutable_board()->set_board_filename( wxFileName( aBoard.GetFileName() ).GetFullName().ToStdString() );
     command.mutable_schematic()->set_type( kiapi::common::types::DOCTYPE_SCHEMATIC );
     *command.mutable_settings() = aSettings;
 
@@ -181,7 +177,7 @@ BOOST_AUTO_TEST_CASE( InternalGenerateNetlistReturnsBoardNetlist )
     API_HANDLER_PCB handler( m_context, nullptr );
 
     kiapi::common::ApiRequest envelope;
-    envelope.mutable_message()->PackFrom( makeNetlistRequest( *board ) );
+    BOOST_REQUIRE( envelope.mutable_message()->PackFrom( makeNetlistRequest( *board ) ) );
 
     std::string responseText;
     BOOST_REQUIRE( handler.HandleInternalApiRequest( envelope.SerializeAsString(), responseText ) );
@@ -209,7 +205,7 @@ BOOST_AUTO_TEST_CASE( InternalRelinkFootprintsSucceeds )
     request.set_schematic_netlist( netlistText );
 
     kiapi::common::ApiRequest envelope;
-    envelope.mutable_message()->PackFrom( request );
+    BOOST_REQUIRE( envelope.mutable_message()->PackFrom( request ) );
 
     std::string responseText;
     BOOST_REQUIRE( handler.HandleInternalApiRequest( envelope.SerializeAsString(), responseText ) );
@@ -232,8 +228,7 @@ BOOST_AUTO_TEST_CASE( ForwardApplyUpdatesFootprintValue )
     const wxString oldValue = footprint->GetValue();
     BOOST_REQUIRE( oldValue != wxT( "CHANGED" ) );
 
-    const std::string netlist = makeSchematicNetlist( *board, footprint->GetReference(),
-                                                      wxT( "CHANGED" ) );
+    const std::string netlist = makeSchematicNetlist( *board, footprint->GetReference(), wxT( "CHANGED" ) );
 
     kiapi::common::commands::ForwardAnnotationSettings settings;
     settings.set_match_mode( kiapi::common::commands::AMM_REFERENCE );
@@ -256,8 +251,7 @@ BOOST_AUTO_TEST_CASE( ForwardApplyDryRunDoesNotModify )
     const wxString oldValue = footprint->GetValue();
     BOOST_REQUIRE( oldValue != wxT( "CHANGED" ) );
 
-    const std::string netlist = makeSchematicNetlist( *board, footprint->GetReference(),
-                                                      wxT( "CHANGED" ) );
+    const std::string netlist = makeSchematicNetlist( *board, footprint->GetReference(), wxT( "CHANGED" ) );
 
     kiapi::common::commands::ForwardAnnotationSettings settings;
     settings.set_match_mode( kiapi::common::commands::AMM_REFERENCE );
@@ -318,8 +312,7 @@ BOOST_AUTO_TEST_CASE( ForwardCommandUpdatesFootprintValue )
     BOOST_REQUIRE( oldValue != wxT( "CHANGED" ) );
 
     TEST_FORWARD_HANDLER handler( m_context, nullptr );
-    handler.m_netlist = makeSchematicNetlist( *board, footprint->GetReference(),
-                                              wxT( "CHANGED" ) );
+    handler.m_netlist = makeSchematicNetlist( *board, footprint->GetReference(), wxT( "CHANGED" ) );
 
     kiapi::common::commands::ForwardAnnotationSettings settings;
     settings.set_match_mode( kiapi::common::commands::AMM_REFERENCE );
@@ -344,8 +337,7 @@ BOOST_AUTO_TEST_CASE( ForwardCommandDryRunDoesNotModify )
     BOOST_REQUIRE( oldValue != wxT( "CHANGED" ) );
 
     TEST_FORWARD_HANDLER handler( m_context, nullptr );
-    handler.m_netlist = makeSchematicNetlist( *board, footprint->GetReference(),
-                                              wxT( "CHANGED" ) );
+    handler.m_netlist = makeSchematicNetlist( *board, footprint->GetReference(), wxT( "CHANGED" ) );
 
     kiapi::common::commands::ForwardAnnotationSettings settings;
     settings.set_match_mode( kiapi::common::commands::AMM_REFERENCE );
@@ -372,8 +364,7 @@ BOOST_AUTO_TEST_CASE( ForwardCommandRejectsFailedSchematic )
 
     TEST_FORWARD_HANDLER handler( m_context, nullptr );
     handler.m_schematicSuccess = false;
-    handler.m_netlist = makeSchematicNetlist( *board, footprint->GetReference(),
-                                              wxT( "CHANGED" ) );
+    handler.m_netlist = makeSchematicNetlist( *board, footprint->GetReference(), wxT( "CHANGED" ) );
 
     kiapi::common::commands::ForwardAnnotationSettings settings;
     settings.set_match_mode( kiapi::common::commands::AMM_REFERENCE );
@@ -418,14 +409,14 @@ BOOST_AUTO_TEST_CASE( InternalNetlistRequestRejectsOpenCommit )
 
     kiapi::common::ApiRequest beginEnvelope;
     beginEnvelope.mutable_header()->set_client_name( "kicad.qa" );
-    beginEnvelope.mutable_message()->PackFrom( begin );
+    BOOST_REQUIRE( beginEnvelope.mutable_message()->PackFrom( begin ) );
 
     API_RESULT beginResult = handler.Handle( beginEnvelope );
     BOOST_REQUIRE( beginResult.has_value() );
     BOOST_REQUIRE_EQUAL( beginResult->status().status(), kiapi::common::AS_OK );
 
     kiapi::common::ApiRequest envelope;
-    envelope.mutable_message()->PackFrom( makeNetlistRequest( *board ) );
+    BOOST_REQUIRE( envelope.mutable_message()->PackFrom( makeNetlistRequest( *board ) ) );
 
     std::string responseText;
     BOOST_REQUIRE( handler.HandleInternalApiRequest( envelope.SerializeAsString(), responseText ) );
