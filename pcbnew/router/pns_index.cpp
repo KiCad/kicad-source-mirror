@@ -51,6 +51,9 @@ void INDEX::Add( ITEM* aItem )
 
     if( net )
         m_netMap[net].push_back( aItem );
+
+    if( BOARD_ITEM* parent = aItem->Parent(); m_parentMapBuilt && parent )
+        m_parentMap[parent].push_back( aItem );
 }
 
 
@@ -108,6 +111,19 @@ void INDEX::Remove( ITEM* aItem )
 
     if( net && m_netMap.find( net ) != m_netMap.end() )
         m_netMap[net].remove( aItem );
+
+    if( BOARD_ITEM* parent = aItem->Parent(); m_parentMapBuilt && parent )
+    {
+        auto it = m_parentMap.find( parent );
+
+        if( it != m_parentMap.end() )
+        {
+            it->second.remove( aItem );
+
+            if( it->second.empty() )
+                m_parentMap.erase( it );
+        }
+    }
 }
 
 
@@ -115,6 +131,25 @@ void INDEX::Replace( ITEM* aOldItem, ITEM* aNewItem )
 {
     Remove( aOldItem );
     Add( aNewItem );
+}
+
+
+const INDEX::NET_ITEMS_LIST* INDEX::GetItemsForParent( const BOARD_ITEM* aParent ) const
+{
+    if( !m_parentMapBuilt )
+    {
+        for( ITEM* item : m_allItems )
+        {
+            if( BOARD_ITEM* parent = item->Parent() )
+                m_parentMap[parent].push_back( item );
+        }
+
+        m_parentMapBuilt = true;
+    }
+
+    auto it = m_parentMap.find( aParent );
+
+    return it == m_parentMap.end() ? nullptr : &it->second;
 }
 
 

@@ -1856,11 +1856,8 @@ std::vector<ITEM*> NODE::FindItemsByParent( const BOARD_ITEM* aParent )
 {
     std::vector<ITEM*> ret;
 
-    for( ITEM* item : *m_index )
-    {
-        if( item->Parent() == aParent )
-            ret.push_back( item );
-    }
+    if( const INDEX::NET_ITEMS_LIST* items = m_index->GetItemsForParent( aParent ) )
+        ret.assign( items->begin(), items->end() );
 
     return ret;
 }

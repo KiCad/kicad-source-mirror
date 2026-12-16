@@ -25,6 +25,7 @@
 #include <deque>
 #include <list>
 #include <map>
+#include <unordered_map>
 #include <unordered_set>
 
 #include <layer_ids.h>
@@ -129,6 +130,11 @@ public:
     NET_ITEMS_LIST* GetItemsForNet( NET_HANDLE aNet );
 
     /**
+     * Returns list of all items sharing a board item as their parent.
+     */
+    const NET_ITEMS_LIST* GetItemsForParent( const BOARD_ITEM* aParent ) const;
+
+    /**
      * Function Contains()
      *
      * Returns true if item aItem exists in the index.
@@ -153,6 +159,11 @@ private:
 private:
     std::deque<std::unique_ptr<ITEM_SHAPE_INDEX>> m_subIndices;
     std::map<NET_HANDLE, NET_ITEMS_LIST> m_netMap;
+
+    /// Built on the first lookup. Only the root node is ever asked.
+    mutable std::unordered_map<const BOARD_ITEM*, NET_ITEMS_LIST> m_parentMap;
+    mutable bool                                                  m_parentMapBuilt = false;
+
     ITEM_SET                             m_allItems;
     bool                                 m_deferred;
 };
