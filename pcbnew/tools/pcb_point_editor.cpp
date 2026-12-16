@@ -2537,6 +2537,24 @@ bool PCB_POINT_EDITOR::blockAnchorEditingEnabled() const
 }
 
 
+bool PCB_POINT_EDITOR::nothingToEdit() const
+{
+    if( m_editPoints || !m_blockHandles.empty() )
+        return false;
+
+    if( !blockAnchorEditingEnabled() )
+        return true;
+
+    for( const BOARD_ITEM* item : m_expandedSelection )
+    {
+        if( BlockDragCapability( *item ) != BLOCK_DRAG_CAPABILITY::ROUTER )
+            return false;
+    }
+
+    return true;
+}
+
+
 void PCB_POINT_EDITOR::buildBlockHandles( const PCB_SELECTION& aSelection )
 {
     clearBlockHandles();
@@ -4806,7 +4824,7 @@ int PCB_POINT_EDITOR::OnSelectionChange( const TOOL_EVENT& aEvent )
     if( blockAnchorEditingEnabled() )
         buildBlockHandles( selection );
 
-    if( !m_editPoints && m_blockHandles.empty() )
+    if( nothingToEdit() )
         return 0;
 
     PCB_SHAPE* graphicItem = dynamic_cast<PCB_SHAPE*>( item );
@@ -4942,8 +4960,7 @@ int PCB_POINT_EDITOR::OnSelectionChange( const TOOL_EVENT& aEvent )
         else
             m_arcEditMode = editFrame->GetFootprintEditorSettings()->m_ArcEditMode;
 
-        if( ( !m_editPoints && m_blockHandles.empty() ) || evt->IsSelectionEvent()
-            || evt->Matches( EVENTS::InhibitSelectionEditing ) )
+        if( nothingToEdit() || evt->IsSelectionEvent() || evt->Matches( EVENTS::InhibitSelectionEditing ) )
         {
             break;
         }

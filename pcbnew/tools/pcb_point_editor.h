@@ -112,6 +112,10 @@ private:
     /// Whether the user has turned on anchor point handles for multi-selections.
     bool blockAnchorEditingEnabled() const;
 
+    /// True when there are no handles to show and no block drag to offer. A selection
+    /// the router can drag by itself counts as nothing to edit here.
+    bool nothingToEdit() const;
+
     /// Build the handles shown for every reshapeable item in a multi-selection or group.
     void buildBlockHandles( const PCB_SELECTION& aSelection );
 
