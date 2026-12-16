@@ -1182,9 +1182,11 @@ private:
      * @param aSavePath is the full path of the destination file
      * @param isSaveAs indicates this is a save-as or save-copy-as operation, and that the dirty
      *                 bit should NOT be cleared on the sheet
+     * @param aProperties are passed to the schematic writer.
      * @return True if the file has been saved.
      */
-    bool saveSchematicFile( SCH_SHEET* aSheet, const wxString& aSavePath, bool isSaveAs );
+    bool saveSchematicFile( SCH_SHEET* aSheet, const wxString& aSavePath, bool isSaveAs,
+                            const std::map<std::string, UTF8>* aProperties = nullptr );
 
     /**
      * Show the older-format infobar.

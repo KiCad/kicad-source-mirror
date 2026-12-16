@@ -2650,11 +2650,12 @@ int EESCHEMA_JOBS_HANDLER::JobImport( JOB* aJob )
         std::unordered_map<SCH_SCREEN*, wxString> filenameMap;
         filenameMap[schematic->RootScreen()] = outputFn.GetFullPath();
 
-        wxString errorMsg;
+        wxString              errorMsg;
+        SAVE_COPY_SHEET_FILES sheetFiles;
 
         if( !PrepareSaveAsFiles( *schematic, screens, inputFn, outputFn, /*aSaveCopy*/ true,
                                  /*aCopySubsheets*/ true, /*aIncludeExternSheets*/ true,
-                                 filenameMap, errorMsg ) )
+                                 filenameMap, errorMsg, &sheetFiles ) )
         {
             m_reporter->Report( errorMsg + wxS( "\n" ), RPT_SEVERITY_ERROR );
             return CLI::EXIT_CODES::ERR_UNKNOWN;
@@ -2675,7 +2676,7 @@ int EESCHEMA_JOBS_HANDLER::JobImport( JOB* aJob )
             wxFileName fn( path );
             fn.SetExt( FILEEXT::KiCadSchematicFileExtension );
 
-            kicadPi->SaveSchematicFile( fn.GetFullPath(), screens.GetSheet( i ), schematic.get() );
+            kicadPi->SaveSchematicFile( fn.GetFullPath(), screens.GetSheet( i ), schematic.get(), &sheetFiles[screen] );
             sheetCount++;
 
             auto symbols = screen->Items().OfType( SCH_SYMBOL_T );

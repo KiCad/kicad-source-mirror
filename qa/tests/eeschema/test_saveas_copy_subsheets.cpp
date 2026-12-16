@@ -29,6 +29,8 @@
 #include <eeschema/api/sch_api_save.h>
 #include <eeschema/eeschema_helpers.h>
 #include <eeschema/save_project_utils.h>
+#include <sch_io/sch_io.h>
+#include <sch_io/sch_io_mgr.h>
 #include <pgm_base.h>
 #include <schematic.h>
 #include <settings/settings_manager.h>
@@ -69,8 +71,9 @@ SAVEAS_SUBSHEET_FIXTURE::SAVEAS_SUBSHEET_FIXTURE()
     m_srcDir.AppendDir( wxS( "src" ) );
     m_srcDir.Mkdir();
 
+    // A sibling whose name extends the source folder's is still outside it
     m_externalDir = m_baseDir;
-    m_externalDir.AppendDir( wxS( "external" ) );
+    m_externalDir.AppendDir( wxS( "src2" ) );
     m_externalDir.Mkdir();
 
     wxFileName dataDir( KI_TEST::GetEeschemaTestDataDir() );
@@ -90,7 +93,7 @@ SAVEAS_SUBSHEET_FIXTURE::SAVEAS_SUBSHEET_FIXTURE()
     file.ReadAll( &content );
     file.Close();
     content.Replace( wxS( "issue13212_subsheet_2.kicad_sch" ),
-                     wxS( "../external/issue13212_subsheet_2.kicad_sch" ) );
+                     wxS( "../src2/issue13212_subsheet_2.kicad_sch" ) );
     wxFFile outFile( rootFile.GetFullPath(), wxS( "wb" ) );
     outFile.Write( content );
     outFile.Close();
@@ -170,7 +173,7 @@ BOOST_AUTO_TEST_CASE( CopyInternalReferenceExternal )
             externalSheetPath = path.Last()->GetFileName();
     }
 
-    BOOST_CHECK_EQUAL( externalSheetPath, wxS( "../../external/issue13212_subsheet_2.kicad_sch" ) );
+    BOOST_CHECK_EQUAL( externalSheetPath, wxS( "../../src2/issue13212_subsheet_2.kicad_sch" ) );
 }
 
 BOOST_AUTO_TEST_CASE( CopyIncludingExternal )
@@ -210,6 +213,51 @@ BOOST_AUTO_TEST_CASE( CopyIncludingExternal )
     BOOST_CHECK_EQUAL( external->GetFileName(), externalExpected.GetFullPath() );
 }
 
+// An absolute sheet path keeps its ".." on load, so the sibling still looked internal by prefix
+BOOST_AUTO_TEST_CASE( AbsoluteDottedSiblingStaysExternal )
+{
+    wxFileName srcRoot = GetSchematicPath( wxS( "issue13212" ) );
+    wxFFile    file( srcRoot.GetFullPath(), wxS( "rb" ) );
+    wxString   content;
+    BOOST_REQUIRE( file.ReadAll( &content ) );
+    file.Close();
+
+    // A native Windows path would put lexer escapes such as \t into the quoted string
+    wxString prefix = m_srcDir.GetPathWithSep();
+    prefix.Replace( wxS( "\\" ), wxS( "/" ) );
+
+    content.Replace( wxS( "../src2/issue13212_subsheet_2.kicad_sch" ),
+                     prefix + wxS( "../src2/issue13212_subsheet_2.kicad_sch" ) );
+
+    wxFFile outFile( srcRoot.GetFullPath(), wxS( "wb" ) );
+    BOOST_REQUIRE( outFile.Write( content ) );
+    outFile.Close();
+
+    LoadSchematic( srcRoot );
+
+    SCH_SCREENS screens( m_schematic->Root() );
+    SCH_SCREEN* external = nullptr;
+
+    for( size_t i = 0; i < screens.GetCount(); i++ )
+    {
+        if( wxString( screens.GetScreen( i )->GetFileName() ).EndsWith( wxS( "issue13212_subsheet_2.kicad_sch" ) ) )
+            external = screens.GetScreen( i );
+    }
+
+    BOOST_REQUIRE( external );
+    BOOST_REQUIRE( wxFileName( external->GetFileName() ).GetDirs().Index( wxS( ".." ) ) != wxNOT_FOUND );
+
+    wxFileName destRoot( m_baseDir.GetPath(), wxS( "copy" ), FILEEXT::KiCadSchematicFileExtension );
+    destRoot.AppendDir( wxS( "dotted" ) );
+
+    std::unordered_map<SCH_SCREEN*, wxString> filenameMap;
+    wxString                                  msg;
+
+    BOOST_CHECK( PrepareSaveAsFiles( *m_schematic, screens, srcRoot, destRoot, true, true, false, filenameMap,
+                                     msg ) );
+    BOOST_CHECK_EQUAL( filenameMap[external], wxString() );
+}
+
 BOOST_AUTO_TEST_CASE( NoCopyKeepsOriginalPaths )
 {
     LoadSchematic( GetSchematicPath( wxS( "issue13212" ) ) );
@@ -245,6 +293,115 @@ BOOST_AUTO_TEST_CASE( NoCopyKeepsOriginalPaths )
 
     wxFileName internalExpected( m_srcDir.GetFullPath(), wxS( "issue13212_subsheet_1.kicad_sch" ) );
     BOOST_CHECK_EQUAL( internal->GetFileName(), internalExpected.GetFullPath() );
+}
+
+// Copying all subsheets sent two external sheets of the same name to one file, and the second replaced the first
+BOOST_AUTO_TEST_CASE( RefusesTwoSheetsSavedToOneFile )
+{
+    wxFileName otherDir( m_baseDir );
+    otherDir.AppendDir( wxS( "src3" ) );
+    BOOST_REQUIRE( otherDir.Mkdir() );
+    BOOST_REQUIRE( wxCopyFile( m_externalDir.GetPathWithSep() + wxS( "issue13212_subsheet_2.kicad_sch" ),
+                               otherDir.GetPathWithSep() + wxS( "issue13212_subsheet_2.kicad_sch" ) ) );
+
+    wxFileName srcRoot = GetSchematicPath( wxS( "issue13212" ) );
+    wxFFile    file( srcRoot.GetFullPath(), wxS( "rb" ) );
+    wxString   content;
+    BOOST_REQUIRE( file.ReadAll( &content ) );
+    file.Close();
+
+    const wxString sheetFile = wxS( "../src2/issue13212_subsheet_2.kicad_sch" );
+    size_t         secondUse = content.rfind( sheetFile );
+    BOOST_REQUIRE( secondUse != content.find( sheetFile ) );
+    content.replace( secondUse, sheetFile.length(), wxS( "../src3/issue13212_subsheet_2.kicad_sch" ) );
+
+    wxFFile outFile( srcRoot.GetFullPath(), wxS( "wb" ) );
+    BOOST_REQUIRE( outFile.Write( content ) );
+    outFile.Close();
+
+    LoadSchematic( srcRoot );
+
+    SCH_SCREENS           screens( m_schematic->Root() );
+    std::vector<wxString> namesBefore;
+
+    for( size_t i = 0; i < screens.GetCount(); i++ )
+        namesBefore.push_back( screens.GetScreen( i )->GetFileName() );
+
+    wxFileName destRoot( m_baseDir.GetPath(), wxS( "copy" ), FILEEXT::KiCadSchematicFileExtension );
+    destRoot.AppendDir( wxS( "copyall" ) );
+
+    std::unordered_map<SCH_SCREEN*, wxString> filenameMap;
+    wxString                                  msg;
+
+    BOOST_CHECK( !PrepareSaveAsFiles( *m_schematic, screens, srcRoot, destRoot, false, true, true, filenameMap,
+                                      msg ) );
+    BOOST_CHECK( msg.Contains( m_externalDir.GetPathWithSep() + wxS( "issue13212_subsheet_2.kicad_sch" ) ) );
+    BOOST_CHECK( msg.Contains( otherDir.GetPathWithSep() + wxS( "issue13212_subsheet_2.kicad_sch" ) ) );
+    BOOST_CHECK( !wxFileName::DirExists( destRoot.GetPath() ) );
+
+    for( size_t i = 0; i < screens.GetCount(); i++ )
+        BOOST_CHECK_EQUAL( screens.GetScreen( i )->GetFileName(), namesBefore[i] );
+}
+
+// Save a Copy put the external sheet in the new folder but wrote the parent's old relative reference
+BOOST_AUTO_TEST_CASE( SaveCopyReferencesItsOwnSheets )
+{
+    wxFileName srcRoot = GetSchematicPath( wxS( "issue13212" ) );
+    LoadSchematic( srcRoot );
+
+    std::vector<wxString> liveNames;
+
+    for( const SCH_SHEET_PATH& path : m_schematic->Hierarchy() )
+        liveNames.push_back( path.Last()->GetFileName() );
+
+    wxFileName destRoot( m_baseDir.GetPath(), wxS( "copy" ), FILEEXT::KiCadSchematicFileExtension );
+    destRoot.AppendDir( wxS( "savecopy" ) );
+    BOOST_REQUIRE( wxFileName::Mkdir( destRoot.GetPath() ) );
+
+    SCH_SCREENS                               screens( m_schematic->Root() );
+    std::unordered_map<SCH_SCREEN*, wxString> filenameMap;
+    wxString                                  msg;
+    SAVE_COPY_SHEET_FILES                     copyReferences;
+
+    filenameMap[m_schematic->RootScreen()] = destRoot.GetFullPath();
+    BOOST_REQUIRE( PrepareSaveAsFiles( *m_schematic, screens, srcRoot, destRoot, true, true, true, filenameMap,
+                                       msg, &copyReferences ) );
+
+    IO_RELEASER<SCH_IO> pi( SCH_IO_MGR::FindPlugin( SCH_IO_MGR::SCH_KICAD ) );
+
+    for( size_t i = 0; i < screens.GetCount(); i++ )
+    {
+        SCH_SCREEN* screen = screens.GetScreen( i );
+        wxString    path = filenameMap[screen];
+
+        if( !path.IsEmpty() )
+            pi->SaveSchematicFile( path, screens.GetSheet( i ), m_schematic.get(), &copyReferences[screen] );
+    }
+
+    std::vector<wxString> namesAfter;
+
+    for( const SCH_SHEET_PATH& path : m_schematic->Hierarchy() )
+        namesAfter.push_back( path.Last()->GetFileName() );
+
+    BOOST_CHECK( namesAfter == liveNames );
+
+    LoadSchematic( destRoot );
+
+    SCH_SCREENS copied( m_schematic->Root() );
+    size_t      sheetFiles = 0;
+
+    for( size_t i = 0; i < copied.GetCount(); i++ )
+    {
+        wxFileName fn( copied.GetScreen( i )->GetFileName() );
+
+        if( fn.GetFullName().IsEmpty() )
+            continue;
+
+        sheetFiles++;
+        BOOST_CHECK_MESSAGE( fn.FileExists() && fn.GetPath() == destRoot.GetPath(), fn.GetFullPath() );
+    }
+
+    BOOST_CHECK_EQUAL( sheetFiles, 3 );
 }
 
 // Copying subsheets replaced another design's same-named sheet in the destination without asking

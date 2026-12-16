@@ -79,6 +79,9 @@ using namespace TSCHEMATIC_T;
                        reader.LineNumber(), pos - reader.Line() )
 
 
+static const std::string SHEET_FILE_PROP_PREFIX = "sheet_file:";
+
+
 SCH_IO_KICAD_SEXPR::SCH_IO_KICAD_SEXPR() : SCH_IO( wxS( "Eeschema s-expression" ) )
 {
     init( nullptr );
@@ -103,6 +106,18 @@ void SCH_IO_KICAD_SEXPR::init( SCHEMATIC* aSchematic,
     m_version   = 0;
     m_appending = false;
     m_sheetLoad = aProperties && aProperties->count( "hierarchical_sheet_load" );
+
+    m_sheetFileNames.clear();
+
+    if( aProperties )
+    {
+        for( const auto& [key, value] : *aProperties )
+        {
+            if( key.starts_with( SHEET_FILE_PROP_PREFIX ) )
+                m_sheetFileNames[KIID( key.substr( SHEET_FILE_PROP_PREFIX.size() ) )] = value.wx_str();
+        }
+    }
+
     m_rootSheet = nullptr;
     m_schematic = aSchematic;
     m_cache     = nullptr;
@@ -1294,11 +1309,21 @@ void SCH_IO_KICAD_SEXPR::saveSheet( SCH_SHEET* aSheet, const SCH_SHEET_LIST& aSh
 
     KICAD_FORMAT::FormatUuid( m_out, aSheet->m_Uuid );
 
+    auto fileName = m_sheetFileNames.find( aSheet->m_Uuid );
+
     for( SCH_FIELD& field : aSheet->GetFields() )
     {
         // An empty suffix is the same as none, so designs without suffixes do not churn
         if( field.GetId() == FIELD_T::SHEET_REF_SUFFIX && field.GetText().IsEmpty() )
             continue;
+
+        if( field.GetId() == FIELD_T::SHEET_FILENAME && fileName != m_sheetFileNames.end() )
+        {
+            SCH_FIELD copy( field );
+            copy.SetText( fileName->second );
+            saveField( &copy );
+            continue;
+        }
 
         saveField( &field );
     }
@@ -2348,3 +2373,9 @@ void SCH_IO_KICAD_SEXPR::FormatLibSymbol( LIB_SYMBOL* symbol, OUTPUTFORMATTER & 
 
 
 const char* SCH_IO_KICAD_SEXPR::PropBuffering = "buffering";
+
+
+std::string SCH_IO_KICAD_SEXPR::PropSheetFileName( const KIID& aSheet )
+{
+    return SHEET_FILE_PROP_PREFIX + aSheet.AsStdString();
+}
