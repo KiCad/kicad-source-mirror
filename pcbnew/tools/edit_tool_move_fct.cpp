@@ -1704,6 +1704,14 @@ bool EDIT_TOOL::doMoveSelection( const TOOL_EVENT& aEvent, BOARD_COMMIT* aCommit
             restore_state = true; // Perform undo locally
             break;                // Finish
         }
+        else if( aEvent.SynchronousState()
+                 && ( evt->IsAction( &ACTIONS::doDelete ) || evt->IsAction( &PCB_ACTIONS::deleteFull ) ) )
+        {
+            // The caller pushes its commit after we return, so a Delete commit here would land first
+            // and own items the caller still adds. Cancel the placement instead
+            restore_state = true;
+            break;
+        }
         else if( evt->IsAction( &ACTIONS::doDelete ) )
         {
             evt->SetPassEvent();

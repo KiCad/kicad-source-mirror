@@ -1060,6 +1060,15 @@ bool SCH_MOVE_TOOL::doMoveSelection( const TOOL_EVENT& aEvent, SCH_COMMIT* aComm
 
             break;
         }
+        // The caller pushes its commit after we return, so a Delete commit here would land first
+        // and own items the caller still adds. Cancel the placement instead
+        else if( aEvent.SynchronousState() && evt->IsAction( &ACTIONS::doDelete ) )
+        {
+            restore_state = true;
+            clearNewDragLines();
+            m_view->ClearPreview();
+            break;
+        }
         //------------------------------------------------------------------------
         // Handle TOOL_ACTION special cases
         //
