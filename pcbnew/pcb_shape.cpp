@@ -1448,6 +1448,15 @@ bool PCB_SHAPE::LibraryPolyMatchesBoard() const
 }
 
 
+void PCB_SHAPE::SyncLibPolyFromBoard()
+{
+    if( m_shape != SHAPE_T::POLY || m_libShape != SHAPE_T::POLY || !transformFp() || LibraryPolyMatchesBoard() )
+        return;
+
+    syncLibCoords();
+}
+
+
 void PCB_SHAPE::SetArcGeometry( const VECTOR2I& aStart, const VECTOR2I& aMid, const VECTOR2I& aEnd )
 {
     EDA_SHAPE::SetArcGeometry( aStart, aMid, aEnd );

@@ -61,6 +61,24 @@ static bool isNoGeometryItem( const BOARD_ITEM* aItem )
 }
 
 
+// Tools edit footprint polygons in place, but footprint transforms rebuild them from the library copy
+static void syncLibPolys( BOARD_ITEM* aItem )
+{
+    if( aItem->Type() == PCB_SHAPE_T )
+    {
+        static_cast<PCB_SHAPE*>( aItem )->SyncLibPolyFromBoard();
+    }
+    else if( aItem->Type() == PCB_FOOTPRINT_T )
+    {
+        for( BOARD_ITEM* drawing : static_cast<FOOTPRINT*>( aItem )->GraphicalItems() )
+        {
+            if( drawing->Type() == PCB_SHAPE_T )
+                static_cast<PCB_SHAPE*>( drawing )->SyncLibPolyFromBoard();
+        }
+    }
+}
+
+
 BOARD_COMMIT::BOARD_COMMIT( TOOL_BASE* aTool ) :
         COMMIT(),
         m_toolMgr( aTool->GetManager() ),
@@ -663,6 +681,8 @@ void BOARD_COMMIT::Push( const wxString& aMessage, int aCommitFlags )
         case CHT_MODIFY:
         {
             BOARD_ITEM* boardItemCopy = static_cast<BOARD_ITEM*>( entry.m_copy );
+
+            syncLibPolys( boardItem );
 
             if( !( aCommitFlags & SKIP_UNDO ) )
             {

@@ -272,6 +272,11 @@ public:
      */
     bool LibraryPolyMatchesBoard() const;
 
+    /**
+     * Bring the library polygon up to date after the board polygon was edited in place.
+     */
+    void SyncLibPolyFromBoard();
+
     void RebakeFromLib();
 
     void RebakeWithScale( double aScaleX, double aScaleY );

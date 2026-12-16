@@ -17,9 +17,11 @@
  * with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+#include <qa_utils/file_utils.h>
 #include <qa_utils/wx_utils/unit_test_utils.h>
 
 #include <board.h>
+#include <board_commit.h>
 #include <board_design_settings.h>
 #include <connectivity/connectivity_data.h>
 #include <connectivity/connectivity_algo.h>
@@ -29,6 +31,7 @@
 #include <pad.h>
 #include <pcb_barcode.h>
 #include <pcb_dimension.h>
+#include <pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.h>
 #include <pcb_marker.h>
 #include <pcb_point.h>
 #include <pcb_3d_body.h>
@@ -40,6 +43,9 @@
 #include <pcbnew_utils/board_file_utils.h>
 #include <pcbnew_utils/board_test_utils.h>
 #include <settings/settings_manager.h>
+#include <tool/edit_points.h>
+#include <tool/point_editor_behavior.h>
+#include <tool/tool_manager.h>
 #include <widgets/report_severity.h>
 #include <zone.h>
 
@@ -5279,5 +5285,232 @@ BOOST_AUTO_TEST_CASE( PadPrimitivesSurviveAnUneditedDialogRoundTrip )
 
     BOOST_CHECK_EQUAL( pad->GetPrimitives( PADSTACK::ALL_LAYERS )[0]->GetEnd().x, 2000000 );
 }
+
+
+// Tools edit footprint polygons in place, so each commit must carry the edited contour, arcs included, into the
+// library polygon that later footprint transforms and saves rebuild from
+BOOST_AUTO_TEST_CASE( CommittedPolygonEditReachesLibrary )
+{
+    auto at = []( double aX, double aY )
+    {
+        return VECTOR2I( pcbIUScale.mmToIU( aX ), pcbIUScale.mmToIU( aY ) );
+    };
+
+    auto shapeOn = []( FOOTPRINT* aFootprint, PCB_LAYER_ID aLayer ) -> PCB_SHAPE*
+    {
+        for( BOARD_ITEM* item : aFootprint->GraphicalItems() )
+        {
+            if( item->Type() == PCB_SHAPE_T && item->GetLayer() == aLayer )
+                return static_cast<PCB_SHAPE*>( item );
+        }
+
+        return nullptr;
+    };
+
+    auto indexOf = []( const SHAPE_LINE_CHAIN& aChain, const VECTOR2I& aPt )
+    {
+        for( int ii = 0; ii < aChain.PointCount(); ++ii )
+        {
+            if( aChain.CPoint( ii ) == aPt )
+                return ii;
+        }
+
+        return -1;
+    };
+
+    // Corners in order, then each arc as start, mid and end
+    auto contour = []( const SHAPE_LINE_CHAIN& aChain )
+    {
+        std::vector<VECTOR2I> out;
+
+        for( int ii = 0; ii < aChain.PointCount(); ++ii )
+        {
+            if( !aChain.IsPtOnArc( ii ) )
+                out.push_back( aChain.CPoint( ii ) );
+        }
+
+        for( size_t ii = 0; ii < aChain.ArcCount(); ++ii )
+        {
+            out.push_back( aChain.Arc( ii ).GetP0() );
+            out.push_back( aChain.Arc( ii ).GetArcMid() );
+            out.push_back( aChain.Arc( ii ).GetP1() );
+        }
+
+        return out;
+    };
+
+    auto push = []( BOARD* aBoard, BOARD_ITEM* aEntry, const std::function<void( BOARD_COMMIT& )>& aEdit )
+    {
+        TOOL_MANAGER mgr;
+        mgr.SetEnvironment( aBoard, nullptr, nullptr, nullptr, nullptr );
+
+        BOARD_COMMIT commit( &mgr, false, true );
+        commit.Modify( aEntry );
+        aEdit( commit );
+        commit.Push( wxS( "Edit Polygon" ) );
+    };
+
+    // Moving the footprint rebuilds its shapes from the library copy, which is then saved and read back
+    auto moveAndReload = [&]( FOOTPRINT* aFootprint )
+    {
+        aFootprint->SetPosition( aFootprint->GetPosition() + at( 1, 1 ) );
+
+        KI_TEST::SCOPED_TEMP_DIR    tmp( "kicad_qa_fp_poly_edit" );
+        const std::filesystem::path savePath = tmp.CreateChildDir( "edit.pretty" ) / "edit.kicad_mod";
+
+        PCB_IO_KICAD_SEXPR().FootprintSave( FromFsPath( savePath ), aFootprint );
+        return KI_TEST::ReadFootprintFromFile( savePath, wxS( "edit" ) );
+    };
+
+    struct MASK_CASE
+    {
+        std::string                                      name;
+        std::function<void( PCB_SHAPE*, BOARD_COMMIT& )> edit;
+        size_t                                           arcs;
+    };
+
+    std::vector<MASK_CASE> maskCases = {
+        { "drag a straight corner",
+          [&]( PCB_SHAPE* aMask, BOARD_COMMIT& aCommit )
+          {
+              EDA_POLYGON_POINT_EDIT_BEHAVIOR behavior( *aMask );
+              EDIT_POINTS                     points( aMask );
+              std::vector<EDA_ITEM*>          updated;
+
+              behavior.MakePoints( points );
+
+              EDIT_POINT& corner = points.Point( indexOf( aMask->GetPolyShape().COutline( 0 ), at( -6.5, 0 ) ) );
+              corner.SetPosition( at( -7, 0 ) );
+              behavior.UpdateItem( corner, points, aCommit, updated );
+              behavior.FinalizeItem( points, aCommit );
+          },
+          2 },
+        { "remove a straight corner",
+          [&]( PCB_SHAPE* aMask, BOARD_COMMIT& )
+          {
+              aMask->GetPolyShape().RemoveVertex( indexOf( aMask->GetPolyShape().COutline( 0 ), at( -6.5, 0 ) ) );
+          },
+          2 },
+        { "add a corner inside an arc",
+          [&]( PCB_SHAPE* aMask, BOARD_COMMIT& )
+          {
+              // Split the arc near its middle so neither part collapses to a single segment
+              const SHAPE_LINE_CHAIN& outline = aMask->GetPolyShape().COutline( 0 );
+              const int               start = indexOf( outline, at( 6.5, -2.4 ) );
+              const int               segment = ( start + indexOf( outline, at( 6.2, -2.7 ) ) ) / 2;
+              const VECTOR2I          mid = ( outline.CPoint( segment ) + outline.CPoint( segment + 1 ) ) / 2;
+
+              BOOST_REQUIRE( start >= 0 && segment > start + 1 && outline.IsArcSegment( segment ) );
+              aMask->GetPolyShape().InsertVertex( segment + 1, mid );
+          },
+          3 },
+    };
+
+    for( const MASK_CASE& maskCase : maskCases )
+    {
+        BOOST_TEST_CONTEXT( maskCase.name )
+        {
+            std::unique_ptr<BOARD> board = KI_TEST::RequireBoardFromPcbnewQAData( "issue25955/issue25955.kicad_pcb" );
+            FOOTPRINT*             footprint = board->FindFootprintByReference( wxS( "CN2" ) );
+            BOOST_REQUIRE( footprint );
+
+            // The footprint editor edits at the identity transform
+            footprint->SetOrientation( ANGLE_0 );
+            footprint->SetPosition( VECTOR2I( 0, 0 ) );
+
+            PCB_SHAPE* mask = shapeOn( footprint, F_Mask );
+            BOOST_REQUIRE( mask );
+
+            SHAPE_LINE_CHAIN edited;
+
+            push( board.get(), mask,
+                  [&]( BOARD_COMMIT& aCommit )
+                  {
+                      maskCase.edit( mask, aCommit );
+                      edited = mask->GetPolyShape().COutline( 0 );
+                  } );
+
+            BOOST_CHECK_EQUAL( edited.ArcCount(), maskCase.arcs );
+
+            std::unique_ptr<FOOTPRINT> loaded = moveAndReload( footprint );
+            BOOST_REQUIRE( loaded );
+
+            const SHAPE_LINE_CHAIN& saved = shapeOn( loaded.get(), F_Mask )->GetLibPoly().COutline( 0 );
+            BOOST_CHECK( contour( saved ) == contour( edited ) );
+        }
+    }
+
+    // Simplify drops the collinear corners an earlier commit added and leaves both arcs alone
+    {
+        std::unique_ptr<BOARD> board = KI_TEST::RequireBoardFromPcbnewQAData( "issue25955/issue25955.kicad_pcb" );
+        FOOTPRINT*             footprint = board->FindFootprintByReference( wxS( "CN2" ) );
+        BOOST_REQUIRE( footprint );
+
+        footprint->SetOrientation( ANGLE_0 );
+        footprint->SetPosition( VECTOR2I( 0, 0 ) );
+
+        PCB_SHAPE* mask = shapeOn( footprint, F_Mask );
+        BOOST_REQUIRE( mask );
+
+        const SHAPE_LINE_CHAIN original = mask->GetPolyShape().COutline( 0 );
+
+        push( board.get(), mask,
+              [&]( BOARD_COMMIT& )
+              {
+                  SHAPE_POLY_SET& poly = mask->GetPolyShape();
+
+                  poly.InsertVertex( indexOf( poly.COutline( 0 ), at( -6.2, -2.7 ) ), at( 0, -2.7 ) );
+                  poly.InsertVertex( 1, at( 0, 0 ) );
+              } );
+
+        BOOST_CHECK( indexOf( mask->GetLibPoly().COutline( 0 ), at( 0, 0 ) ) >= 0 );
+
+        SHAPE_LINE_CHAIN edited;
+
+        push( board.get(), mask,
+              [&]( BOARD_COMMIT& )
+              {
+                  mask->GetPolyShape().SimplifyOutlines( pcbIUScale.mmToIU( 0.01 ) );
+                  edited = mask->GetPolyShape().COutline( 0 );
+              } );
+
+        BOOST_CHECK( contour( edited ) == contour( original ) );
+
+        std::unique_ptr<FOOTPRINT> loaded = moveAndReload( footprint );
+        BOOST_REQUIRE( loaded );
+        BOOST_CHECK( contour( shapeOn( loaded.get(), F_Mask )->GetLibPoly().COutline( 0 ) ) == contour( edited ) );
+    }
+
+    // The library editor commits the whole footprint
+    const std::string hsopFile = KI_TEST::GetPcbnewTestDataDir()
+                                 + "exchange_pad_changes.pretty/HSOP-8-1EP_3.9x4.9mm_P1.27mm_EP2.3x2.3mm.kicad_mod";
+
+    auto                       board = std::make_unique<BOARD>();
+    std::unique_ptr<FOOTPRINT> hsop =
+            KI_TEST::ReadFootprintFromFile( hsopFile, wxS( "HSOP-8-1EP_3.9x4.9mm_P1.27mm_EP2.3x2.3mm" ) );
+    BOOST_REQUIRE( hsop );
+
+    FOOTPRINT* footprint = hsop.release();
+    board->Add( footprint );
+
+    PCB_SHAPE* fab = shapeOn( footprint, F_Fab );
+    BOOST_REQUIRE( fab && fab->GetShape() == SHAPE_T::POLY );
+
+    SHAPE_LINE_CHAIN edited;
+
+    push( board.get(), footprint,
+          [&]( BOARD_COMMIT& )
+          {
+              fab->GetPolyShape().RemoveVertex( indexOf( fab->GetPolyShape().COutline( 0 ), at( -1.95, -1.475 ) ) );
+              edited = fab->GetPolyShape().COutline( 0 );
+          } );
+
+    BOOST_CHECK_EQUAL( edited.PointCount(), 4 );
+
+    std::unique_ptr<FOOTPRINT> loaded = moveAndReload( footprint );
+    BOOST_REQUIRE( loaded );
+    BOOST_CHECK( contour( shapeOn( loaded.get(), F_Fab )->GetLibPoly().COutline( 0 ) ) == contour( edited ) );
+}
+
 
 BOOST_AUTO_TEST_SUITE_END()
