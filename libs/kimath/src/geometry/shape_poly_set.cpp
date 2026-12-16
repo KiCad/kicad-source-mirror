@@ -3125,7 +3125,13 @@ void SHAPE_POLY_SET::RemoveVertex( int aGlobalIndex )
 
 void SHAPE_POLY_SET::RemoveVertex( VERTEX_INDEX aIndex )
 {
-    m_polys[aIndex.m_polygon][aIndex.m_contour].Remove( aIndex.m_vertex );
+    SHAPE_LINE_CHAIN& chain = m_polys[aIndex.m_polygon][aIndex.m_contour];
+
+    // Remove keeps a point shared by two arcs, so convert both arcs first
+    if( chain.IsSharedPt( aIndex.m_vertex ) )
+        chain.SetPoint( aIndex.m_vertex, chain.CPoint( aIndex.m_vertex ) );
+
+    chain.Remove( aIndex.m_vertex );
 }
 
 

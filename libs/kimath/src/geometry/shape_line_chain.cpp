@@ -245,6 +245,20 @@ void SHAPE_LINE_CHAIN::mergeFirstLastPointIfNeeded()
 }
 
 
+void SHAPE_LINE_CHAIN::fixClosingArc()
+{
+    // Only a shared index 0 can carry the closing segment of an arc
+    if( !m_closed || m_points.size() < 2 || IsSharedPt( 0 ) )
+        return;
+
+    const ssize_t arc = ArcIndex( m_points.size() - 1 );
+
+    // Refitting the arc to end earlier would move it off its samples
+    if( arc != SHAPE_IS_PT && m_arcs[arc].GetP1() != m_points.back() )
+        convertArc( arc );
+}
+
+
 void SHAPE_LINE_CHAIN::convertArc( ssize_t aArcIndex )
 {
     if( aArcIndex < 0 )
@@ -271,6 +285,7 @@ void SHAPE_LINE_CHAIN::convertArc( ssize_t aArcIndex )
     }
 
     m_arcs.erase( m_arcs.begin() + aArcIndex );
+    fixClosingArc();
 }
 
 
@@ -288,6 +303,38 @@ void SHAPE_LINE_CHAIN::amendArc( size_t aArcIndex, const VECTOR2I& aNewStart,
                                         theArc.IsClockwise() );
 
     m_arcs[aArcIndex] = newArc;
+}
+
+
+bool SHAPE_LINE_CHAIN::pieceHoldsPoints( const SHAPE_ARC& aArc, const SHAPE_ARC& aPiece, ssize_t aFrom,
+                                         int aStep ) const
+{
+    auto offArc = []( const SHAPE_ARC& aOn, const VECTOR2I& aPt )
+    {
+        return std::abs( ( VECTOR2D( aPt ) - VECTOR2D( aOn.GetCenter() ) ).EuclideanNorm() - aOn.GetRadius() );
+    };
+
+    const double   micron = pcbIUScale.mmToIU( 0.001 );
+    const VECTOR2I farEnd = aStep > 0 ? aPiece.GetP1() : aPiece.GetP0();
+    const ssize_t  count = PointCount();
+    double         arcOff = 0;
+    double         pieceOff = 0;
+    ssize_t        i = aFrom;
+
+    for( ssize_t walked = 0; walked < count; ++walked )
+    {
+        arcOff = std::max( arcOff, offArc( aArc, m_points[i] ) );
+        pieceOff = std::max( pieceOff, offArc( aPiece, m_points[i] ) );
+
+        // Refitting through a sampled end may shift a piece, but not past twice the sampling offset, and a
+        // finely sampled arc must keep its pieces within a micron
+        if( m_points[i] == farEnd )
+            return pieceOff <= 2 * arcOff + 1 && ( arcOff > micron || pieceOff <= micron );
+
+        i = ( i + aStep + count ) % count;
+    }
+
+    return false;
 }
 
 
@@ -314,7 +361,23 @@ void SHAPE_LINE_CHAIN::splitArc( ssize_t aPtIndex, bool aCoincident )
 
         const VECTOR2I& newStart = m_arcs[firstArcIndex].GetP0(); // don't amend the start
         const VECTOR2I& newEnd   = m_points[aPtIndex - 1];
+
+        // A one segment arc has nothing left before the split, and a cut circle cannot keep its samples
+        if( newEnd == newStart || newStart == m_arcs[firstArcIndex].GetP1() )
+        {
+            convertArc( firstArcIndex );
+            return;
+        }
+
+        const SHAPE_ARC whole = m_arcs[firstArcIndex];
+
         amendArc( firstArcIndex, newStart, newEnd );
+
+        if( !pieceHoldsPoints( whole, m_arcs[firstArcIndex], aPtIndex - 1, -1 ) )
+        {
+            convertArc( firstArcIndex );
+            return;
+        }
 
         if( IsSharedPt( aPtIndex ) )
         {
@@ -332,6 +395,13 @@ void SHAPE_LINE_CHAIN::splitArc( ssize_t aPtIndex, bool aCoincident )
     ssize_t    currArcIdx = ArcIndex( aPtIndex );
     SHAPE_ARC& currentArc = m_arcs[currArcIdx];
 
+    // IsClockwise() misreads a full circle and a near full piece drifts off the samples
+    if( currentArc.GetP0() == currentArc.GetP1() )
+    {
+        convertArc( currArcIdx );
+        return;
+    }
+
     SHAPE_ARC newArc1;
     SHAPE_ARC newArc2;
 
@@ -344,7 +414,26 @@ void SHAPE_LINE_CHAIN::splitArc( ssize_t aPtIndex, bool aCoincident )
     newArc2.ConstructFromStartEndCenter( arc2Start, currentArc.GetP1(), currentArc.GetCenter(),
                                          currentArc.IsClockwise() );
 
-    if( !aCoincident && ArcIndex( aPtIndex - 1 ) != currArcIdx )
+    const bool keepFirst = aCoincident || ( arc1End != currentArc.GetP0() && ArcIndex( aPtIndex - 1 ) == currArcIdx );
+
+    // A piece refit through a sampled end can swing off the circle
+    if( !pieceHoldsPoints( currentArc, newArc2, aPtIndex, 1 )
+        || ( keepFirst && !pieceHoldsPoints( currentArc, newArc1, aCoincident ? aPtIndex : aPtIndex - 1, -1 ) ) )
+    {
+        convertArc( currArcIdx );
+        return;
+    }
+
+    if( !aCoincident && arc1End == currentArc.GetP0() )
+    {
+        // The split is on the first segment, so the point before it no longer belongs to the arc
+        std::pair<ssize_t, ssize_t>& prev = m_shapes[aPtIndex - 1];
+
+        ( IsSharedPt( aPtIndex - 1 ) ? prev.second : prev.first ) = SHAPE_IS_PT;
+        m_arcs[currArcIdx] = newArc2;
+        fixClosingArc();
+    }
+    else if( !aCoincident && ArcIndex( aPtIndex - 1 ) != currArcIdx )
     {
         //Ignore newArc1 as it has zero points
         m_arcs[currArcIdx] = newArc2;
@@ -354,22 +443,25 @@ void SHAPE_LINE_CHAIN::splitArc( ssize_t aPtIndex, bool aCoincident )
         m_arcs[currArcIdx] = newArc1;
         m_arcs.insert( m_arcs.begin() + currArcIdx + 1, newArc2 );
 
-        if( aCoincident )
+        const ssize_t firstOfSecondHalf = aCoincident ? aPtIndex + 1 : aPtIndex;
+
+        for( int i = 0; i < PointCount(); i++ )
         {
-            m_shapes[aPtIndex].second = currArcIdx + 1;
-            aPtIndex++;
+            std::pair<ssize_t, ssize_t>& shape = m_shapes[i];
+
+            // A shared index 0 of a closed chain is where the closing arc ends
+            const bool inSecondHalf = i >= firstOfSecondHalf;
+            const bool closingEnd = i == 0 && IsSharedPt( 0 );
+
+            if( shape.first > currArcIdx || ( shape.first == currArcIdx && ( inSecondHalf || closingEnd ) ) )
+                shape.first++;
+
+            if( shape.second > currArcIdx || ( shape.second == currArcIdx && inSecondHalf ) )
+                shape.second++;
         }
 
-        // Only change the arc indices for the second half of the point range
-        for( int i = aPtIndex; i < PointCount(); i++ )
-        {
-            alg::run_on_pair( m_shapes[i],
-                              [&]( ssize_t& aIndex )
-                              {
-                                  if( aIndex != SHAPE_IS_PT )
-                                      aIndex++;
-                              } );
-        }
+        if( aCoincident )
+            m_shapes[aPtIndex].second = currArcIdx + 1;
     }
 }
 
@@ -1414,12 +1506,17 @@ void SHAPE_LINE_CHAIN::SetPoint( int aIndex, const VECTOR2I& aPos )
 
     m_points[aIndex] = aPos;
 
-    alg::run_on_pair( m_shapes[aIndex],
-                      [&]( ssize_t& aIdx )
-                      {
-                          if( aIdx != SHAPE_IS_PT )
-                              convertArc( aIdx );
-                      } );
+    // Converting an arc renumbers the others and can convert the closing arc, so re-read the point after each one
+    while( IsPtOnArc( aIndex ) )
+    {
+        const size_t                       arcCount = m_arcs.size();
+        const std::pair<ssize_t, ssize_t>& shape = m_shapes[aIndex];
+
+        convertArc( shape.first != SHAPE_IS_PT ? shape.first : shape.second );
+
+        if( m_arcs.size() == arcCount )
+            break;
+    }
 }
 
 
@@ -1692,6 +1789,13 @@ void SHAPE_LINE_CHAIN::Insert( size_t aVertex, const VECTOR2I& aP )
 
     if( aVertex > 0 && IsPtOnArc( aVertex ) )
         splitArc( aVertex );
+
+    // A point inserted before a shared index 0 lands on the closing arc's last segment
+    if( aVertex == 0 && m_closed && IsSharedPt( 0 ) )
+    {
+        m_shapes[0] = { m_shapes[0].second, SHAPE_IS_PT };
+        fixClosingArc();
+    }
 
     //@todo need to check we aren't creating duplicate points
     m_points.insert( m_points.begin() + aVertex, aP );

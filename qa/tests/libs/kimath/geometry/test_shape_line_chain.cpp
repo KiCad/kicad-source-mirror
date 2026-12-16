@@ -19,6 +19,7 @@
 
 #include <geometry/shape_arc.h>
 #include <geometry/shape_line_chain.h>
+#include <geometry/shape_poly_set.h>
 #include <trigo.h>
 
 #include <qa_utils/geometry/geometry.h>
@@ -240,7 +241,7 @@ BOOST_AUTO_TEST_CASE( ArcToPolylineLargeCoords )
     base_chain.Replace( 4, 6, VECTOR2I( 550000, 0 ) );
     BOOST_CHECK( GEOM_TEST::IsOutlineValid( base_chain ) );
     BOOST_CHECK_EQUAL( base_chain.PointCount(), 11 ); // Adding 1 point, removing 3
-    BOOST_CHECK_EQUAL( base_chain.ArcCount(), 3 );    // Should still have three arcs
+    BOOST_CHECK_EQUAL( base_chain.ArcCount(), 2 );    // Only the first arc's start is left, so it is no arc
 
     // Test ClearArcs
     base_chain.SetClosed( true );
@@ -1972,6 +1973,291 @@ BOOST_AUTO_TEST_CASE( CollideSegSinglePointChain )
     wxSetAssertHandler( prevHandler );
 
     BOOST_CHECK( !hit );
+}
+
+
+BOOST_AUTO_TEST_CASE( SetPointOnSharedArcEnd )
+{
+    // Index 0 and the middle point are each shared by both semicircles
+    for( int shared : { 0, Circle2Arcs.PointCount() / 2 } )
+    {
+        BOOST_TEST_CONTEXT( "shared point " << shared )
+        {
+            SHAPE_LINE_CHAIN chain = Circle2Arcs;
+            BOOST_REQUIRE( chain.IsSharedPt( shared ) );
+
+            chain.SetPoint( shared, chain.CPoint( shared ) + VECTOR2I( 20000, 0 ) );
+
+            BOOST_CHECK( GEOM_TEST::IsOutlineValid( chain ) );
+            BOOST_CHECK_EQUAL( chain.ArcCount(), 0 );
+        }
+    }
+}
+
+
+BOOST_AUTO_TEST_CASE( SplitArcOnItsFirstSegment )
+{
+    auto mm = []( double aX, double aY )
+    {
+        return VECTOR2I( KiROUND( aX * 1e6 ), KiROUND( aY * 1e6 ) );
+    };
+
+    // issue25955 CN2 F.Mask outline
+    SHAPE_LINE_CHAIN outline;
+    outline.Append( mm( -6.5, 0 ) );
+    outline.Append( mm( 6.5, 0 ) );
+    outline.Append( SHAPE_ARC( mm( 6.5, -2.4 ), mm( 6.412132, -2.612132 ), mm( 6.2, -2.7 ), 0 ) );
+    outline.Append( SHAPE_ARC( mm( -6.2, -2.7 ), mm( -6.412132, -2.612132 ), mm( -6.5, -2.4 ), 0 ) );
+    outline.SetClosed( true );
+
+    const int start = outline.Find( mm( 6.5, -2.4 ) );
+    BOOST_REQUIRE( start >= 0 && outline.IsArcStart( start ) );
+
+    auto between = []( const SHAPE_LINE_CHAIN& aChain, int aIndex )
+    {
+        return ( aChain.CPoint( aIndex ) + aChain.CPoint( aIndex + 1 ) ) / 2;
+    };
+
+    SHAPE_LINE_CHAIN inserted = outline;
+    inserted.Insert( start + 1, between( outline, start ) );
+
+    SHAPE_LINE_CHAIN removed = outline;
+    removed.Remove( start + 1 );
+
+    // Leave a one segment arc, then split that segment
+    SHAPE_LINE_CHAIN oneSegment = outline;
+    oneSegment.Insert( start + 2, between( outline, start + 1 ) );
+    oneSegment.Insert( start + 1, between( outline, start ) );
+
+    for( const auto& [name, chain] : { std::pair<std::string, SHAPE_LINE_CHAIN>{ "insert", inserted },
+                                       { "remove", removed },
+                                       { "one segment", oneSegment } } )
+    {
+        BOOST_TEST_CONTEXT( name )
+        {
+            BOOST_CHECK( GEOM_TEST::IsOutlineValid( chain ) );
+            BOOST_CHECK_EQUAL( chain.ArcCount(), 2 );
+
+            for( size_t ii = 0; ii < chain.ArcCount(); ++ii )
+                BOOST_CHECK( chain.Arc( ii ).GetP0() != chain.Arc( ii ).GetP1() );
+        }
+    }
+}
+
+
+BOOST_AUTO_TEST_CASE( InsertIntoArcOfClosedChain )
+{
+    // Index 0 is shared, so it carries a reference to the closing arc
+    const int n = Circle2Arcs.PointCount();
+    BOOST_REQUIRE( Circle2Arcs.IsClosed() && Circle2Arcs.IsSharedPt( 0 ) );
+
+    for( int index : { n / 4, 3 * n / 4 } )
+    {
+        BOOST_TEST_CONTEXT( "insert at " << index )
+        {
+            SHAPE_LINE_CHAIN chain = Circle2Arcs;
+
+            chain.Insert( index, ( chain.CPoint( index - 1 ) + chain.CPoint( index ) ) / 2 );
+
+            BOOST_CHECK( GEOM_TEST::IsOutlineValid( chain ) );
+            BOOST_CHECK_EQUAL( chain.ArcCount(), 3 );
+        }
+    }
+}
+
+
+BOOST_AUTO_TEST_CASE( ClosingArcLosesSharedIndex0 )
+{
+    // The first arc starts and the closing arc ends at index 0
+    const int n = Circle2Arcs.PointCount();
+    BOOST_REQUIRE( Circle2Arcs.IsClosed() && Circle2Arcs.IsSharedPt( 0 ) );
+
+    auto between = []( const SHAPE_LINE_CHAIN& aChain, int aA, int aB )
+    {
+        return ( aChain.CPoint( aA ) + aChain.CPoint( aB ) ) / 2;
+    };
+
+    SHAPE_LINE_CHAIN moved = Circle2Arcs;
+    moved.SetPoint( n / 4, moved.CPoint( n / 4 ) + VECTOR2I( 20000, 0 ) );
+
+    SHAPE_LINE_CHAIN closingSegment = Circle2Arcs;
+    closingSegment.Insert( 0, between( Circle2Arcs, n - 1, 0 ) );
+
+    SHAPE_LINE_CHAIN firstSegment = Circle2Arcs;
+    firstSegment.Insert( 1, between( Circle2Arcs, 0, 1 ) );
+
+    // Index 0 both starts and ends a one arc circle
+    SHAPE_LINE_CHAIN circle = Circle1Arc;
+    circle.Insert( 0, between( Circle1Arc, Circle1Arc.PointCount() - 1, 0 ) );
+
+    for( const auto& [name, chain, arcs] : { std::tuple<std::string, SHAPE_LINE_CHAIN, size_t>{ "move", moved, 0 },
+                                             { "closing segment", closingSegment, 1 },
+                                             { "first segment", firstSegment, 1 },
+                                             { "full circle", circle, 0 } } )
+    {
+        BOOST_TEST_CONTEXT( name )
+        {
+            BOOST_CHECK( GEOM_TEST::IsOutlineValid( chain ) );
+            BOOST_CHECK_EQUAL( chain.ArcCount(), arcs );
+        }
+    }
+}
+
+
+BOOST_AUTO_TEST_CASE( MoveCornerOfOneSegmentClosingArc )
+{
+    auto mm = []( double aX, double aY )
+    {
+        return VECTOR2I( KiROUND( aX * 1e6 ), KiROUND( aY * 1e6 ) );
+    };
+
+    SHAPE_LINE_CHAIN chain;
+    chain.Append( mm( 0, 0 ) );
+    chain.Append( SHAPE_ARC( mm( 2, 0 ), mm( 3, 1 ), mm( 2, 2 ), 0 ) );
+    chain.Append( SHAPE_ARC( mm( 2, 2 ), mm( 0, 2 ), mm( 0, 0 ), 0 ) );
+    chain.SetClosed( true );
+
+    // Leave a one segment closing arc ending at the shared corner
+    chain.Insert( 5, ( chain.CPoint( 4 ) + chain.CPoint( 5 ) ) / 2 );
+
+    const int last = chain.PointCount() - 1;
+    chain.Insert( last, ( chain.CPoint( last - 1 ) + chain.CPoint( last ) ) / 2 );
+
+    const int corner = chain.Find( mm( 2, 2 ) );
+    BOOST_REQUIRE( corner >= 0 && chain.IsSharedPt( corner ) );
+    BOOST_REQUIRE_EQUAL( chain.ArcCount(), 4 );
+
+    chain.SetPoint( corner, mm( 2.1, 2 ) );
+
+    BOOST_CHECK( GEOM_TEST::IsOutlineValid( chain ) );
+    BOOST_CHECK_EQUAL( chain.ArcCount(), 2 );
+}
+
+
+BOOST_AUTO_TEST_CASE( EditFullCircle )
+{
+    const int n = Circle1Arc.PointCount();
+
+    for( int index : { 0, 1, 2, n / 2, n - 1 } )
+    {
+        BOOST_TEST_CONTEXT( "insert at " << index )
+        {
+            SHAPE_LINE_CHAIN chain = Circle1Arc;
+            const int        prev = index == 0 ? n - 1 : index - 1;
+
+            chain.Insert( index, ( chain.CPoint( prev ) + chain.CPoint( index ) ) / 2 );
+            BOOST_CHECK( GEOM_TEST::IsOutlineValid( chain ) );
+            BOOST_CHECK_EQUAL( chain.ArcCount(), 0 );
+        }
+
+        BOOST_TEST_CONTEXT( "remove " << index )
+        {
+            SHAPE_LINE_CHAIN chain = Circle1Arc;
+
+            chain.Remove( index );
+            BOOST_CHECK( GEOM_TEST::IsOutlineValid( chain ) );
+            BOOST_CHECK_EQUAL( chain.ArcCount(), 0 );
+        }
+    }
+
+    BOOST_TEST_CONTEXT( "insert before the end of an open circle" )
+    {
+        SHAPE_LINE_CHAIN chain = Circle1Arc;
+        chain.SetClosed( false );
+
+        const int last = chain.PointCount() - 1;
+        BOOST_REQUIRE( chain.IsArcEnd( last ) );
+
+        chain.Insert( last, ( chain.CPoint( last - 1 ) + chain.CPoint( last ) ) / 2 );
+        BOOST_CHECK( GEOM_TEST::IsOutlineValid( chain ) );
+        BOOST_CHECK_EQUAL( chain.ArcCount(), 0 );
+    }
+}
+
+
+BOOST_AUTO_TEST_CASE( SplitArcPiecesHoldTheirPoints )
+{
+    auto mm = []( double aX, double aY )
+    {
+        return VECTOR2I( KiROUND( aX * 1e6 ), KiROUND( aY * 1e6 ) );
+    };
+
+    auto insertBefore = []( SHAPE_LINE_CHAIN aChain, int aIndex )
+    {
+        aChain.Insert( aIndex, ( aChain.CPoint( aIndex - 1 ) + aChain.CPoint( aIndex ) ) / 2 );
+        return aChain;
+    };
+
+    // Two semicircles, so a corner on the second one's second segment leaves a one segment piece
+    SHAPE_LINE_CHAIN loops;
+    loops.Append( SHAPE_ARC( mm( 0, 0 ), mm( 4, 4 ), mm( 8, 0 ), 0 ) );
+    loops.Append( SHAPE_ARC( mm( 8, 0 ), mm( 4, -4 ), mm( 0, 0 ), 0 ) );
+    loops.SetClosed( true );
+
+    const int secondStart = loops.Find( mm( 8, 0 ) );
+    BOOST_REQUIRE( loops.IsSharedPt( secondStart ) );
+
+    // A 359 degree arc closing onto a short one
+    const double     step = M_PI / 180;
+    SHAPE_LINE_CHAIN longArc;
+    longArc.Append( SHAPE_ARC( mm( 1, 0 ), mm( 1.009, 0.0087 ), mm( cos( step ), sin( step ) ), 0 ) );
+    longArc.Append( SHAPE_ARC( mm( cos( step ), sin( step ) ), mm( -1, 0.0087 ), mm( 1, 0 ), 0 ) );
+    longArc.SetClosed( true );
+
+    // A finely sampled arc whose piece only doubles its offset
+    SHAPE_LINE_CHAIN fine;
+    fine.Append( SHAPE_ARC( VECTOR2I( 25000, 0 ), VECTOR2I( -24148, 6470 ), VECTOR2I( 21651, -12500 ), 0 ) );
+    fine.SetClosed( true );
+    BOOST_REQUIRE_EQUAL( ( fine.CPoint( 10 ) + fine.CPoint( 11 ) ) / 2, VECTOR2I( 19652, -15551 ) );
+
+    for( const auto& [name, chain] :
+         { std::pair<std::string, SHAPE_LINE_CHAIN>{ "one segment piece", insertBefore( loops, secondStart + 2 ) },
+           { "near full piece", insertBefore( longArc, longArc.PointCount() - 1 ) },
+           { "fine piece", insertBefore( fine, 11 ) } } )
+    {
+        BOOST_TEST_CONTEXT( name )
+        {
+            BOOST_CHECK( GEOM_TEST::IsOutlineValid( chain ) );
+
+            // These arcs sample within a micron, so every kept piece must too
+            for( int ii = 0; ii < chain.PointCount(); ++ii )
+            {
+                for( ssize_t arc : { chain.CShapes()[ii].first, chain.CShapes()[ii].second } )
+                {
+                    if( arc < 0 )
+                        continue;
+
+                    const SHAPE_ARC& piece = chain.Arc( arc );
+                    const double     dist = ( chain.CPoint( ii ) - piece.GetCenter() ).EuclideanNorm();
+
+                    BOOST_CHECK_LE( std::abs( dist - piece.GetRadius() ), pcbIUScale.mmToIU( 0.001 ) );
+                }
+            }
+        }
+    }
+}
+
+
+BOOST_AUTO_TEST_CASE( RemoveVertexSharedByTwoArcs )
+{
+    const int n = Circle2Arcs.PointCount();
+
+    for( int index : { 0, n / 2 } )
+    {
+        BOOST_TEST_CONTEXT( "remove " << index )
+        {
+            BOOST_REQUIRE( Circle2Arcs.IsSharedPt( index ) );
+
+            SHAPE_POLY_SET poly;
+            poly.AddOutline( Circle2Arcs );
+            poly.RemoveVertex( index );
+
+            const SHAPE_LINE_CHAIN& chain = poly.COutline( 0 );
+            BOOST_CHECK( GEOM_TEST::IsOutlineValid( chain ) );
+            BOOST_CHECK_EQUAL( chain.PointCount(), n - 1 );
+            BOOST_CHECK_LT( chain.Find( Circle2Arcs.CPoint( index ) ), 0 );
+        }
+    }
 }
 
 
