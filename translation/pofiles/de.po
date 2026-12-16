@@ -35,7 +35,7 @@ msgstr ""
 "Project-Id-Version: KiCad i18n Deutsch\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-16 09:40+0300\n"
-"PO-Revision-Date: 2026-12-16 05:20+0000\n"
+"PO-Revision-Date: 2026-12-17 08:10+0000\n"
 "Last-Translator: \"Pferd O.\" <pferdob@users.noreply.hosted.weblate.org>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/kicad/v10/de/>\n"
 "Language: de\n"
@@ -9037,7 +9037,7 @@ msgstr "%s rendern"
 
 #: common/jobs/job_pcb_render.cpp:140
 msgid "Render PCB Job Settings"
-msgstr "PCB rendern-Auftragseinstellungen"
+msgstr "PCB-Rendering-Auftragseinstellungen"
 
 #: common/jobs/job_pcb_render.cpp:144
 msgid "PCB: Render"
@@ -9264,7 +9264,7 @@ msgstr "Nicht-bestücken-Markierungen"
 
 #: common/layer_id.cpp:102
 msgid "Excluded-from-simulation markers"
-msgstr "Von-Simulation-ausschl.-Markierungen"
+msgstr "Von-Simulation-ausschließen-Markierungen"
 
 #: common/layer_id.cpp:103
 msgid "ERC warnings"
@@ -9575,7 +9575,7 @@ msgstr "Nicht erkanntes Zeichen \"%c\""
 
 #: common/libeval_compiler/libeval_compiler.cpp:710
 msgid "Expression evaluation stack overflow"
-msgstr ""
+msgstr "Stapelüberlauf bei der Auswertung des Ausdrucks"
 
 #: common/libeval_compiler/libeval_compiler.cpp:883
 msgid "Unknown parent of function parameters"
@@ -9608,8 +9608,8 @@ msgstr "Nicht erkannte Funktion \"%s\""
 #, c-format
 msgid "Function '%s' takes %d argument"
 msgid_plural "Function '%s' takes %d arguments"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Funktion \"%s\" erwartet %d Argument"
+msgstr[1] "Funktion \"%s\" erwartet %d Argumente"
 
 #: common/libeval_compiler/libeval_compiler.cpp:1087
 #, c-format
@@ -15558,9 +15558,9 @@ msgid ""
 "Power symbols define a global net with the value as a netname.\n"
 "They will not be included in the BOM and cannot be assigned a footprint."
 msgstr ""
-"Spannungssymbole definieren ein globales Netz mit dem Wert als Name.\n"
-"Sie werden nicht in die Stückliste aufgenommen und ihnen kann kein\n"
-"Footprint zugewiesen werden."
+"Spannungssymbole definieren ein globales Netz mit dem Wert als Netzname.\n"
+"Sie werden nicht in die Stückliste aufgenommen und ihnen kann kein Footprint "
+"zugewiesen werden."
 
 #: eeschema/dialogs/dialog_lib_symbol_properties_base.cpp:178
 msgid "Define as local power symbol"
@@ -21742,6 +21742,9 @@ msgid ""
 "A connection of net %s passes over a pin or wire of another net and could "
 "not be rerouted. The nets may be joined and require manual fixing."
 msgstr ""
+"Eine Verbindung des Netzes %s verläuft über einen Pin oder eine Verbindung "
+"eines anderen Netzes und konnte nicht umgeleitet werden. Die Netze sind "
+"möglicherweise zusammengeführt und müssen manuell repariert werden."
 
 #: eeschema/sch_io/cadstar/cadstar_sch_archive_loader.cpp:1649
 #, c-format
@@ -21899,6 +21902,9 @@ msgid ""
 "A wire of net %s passes over a pin or wire of another net and could not be "
 "rerouted. The nets may be joined and require manual fixing."
 msgstr ""
+"Eine Verbindung des Netzes %s verläuft über einen Pin oder eine Verbindung "
+"eines anderen Netzes und konnte nicht umgeleitet werden. Die Netze sind "
+"möglicherweise zusammengeführt und müssen manuell repariert werden."
 
 #: eeschema/sch_io/eagle/sch_io_eagle.cpp:1984
 #, c-format
@@ -22518,6 +22524,8 @@ msgstr "LTspice-Schaltplandateien"
 #, c-format
 msgid "Skipped graphic on line %llu of symbol '%s' with fewer than two points."
 msgstr ""
+"Grafik in Zeile %llu des Symbols \"%s\" mit weniger als zwei Punkten "
+"übersprungen."
 
 #: eeschema/sch_io/pads/sch_io_pads.cpp:1473
 #, c-format
@@ -26233,7 +26241,8 @@ msgstr "Hierarchische Bezeichner löschen"
 msgid ""
 "Associate selected sheet pin and hierarchical label using the label name"
 msgstr ""
-"Gewählten Schaltplanpin und hierarchischen Bezeichner mittels Namen zuordnen"
+"Gewählten Schaltplanpin und hierarchischen Bezeichner mittels "
+"Bezeichnernamen synchronisieren"
 
 #: eeschema/sync_sheet_pin/panel_sync_sheet_pins_base.cpp:104
 msgid "Associate selected sheet pin and hierarchical label using the pin name"
@@ -29792,7 +29801,7 @@ msgstr "Lötpaste oben"
 
 #: gerbview/files.cpp:242
 msgid "Keep-out layer"
-msgstr "Sperrflächen-Lage"
+msgstr "Sperrflächenlage"
 
 #: gerbview/files.cpp:243
 msgid "Mechanical layers"
@@ -29822,7 +29831,8 @@ msgstr "Datei nicht gefunden:"
 #, c-format
 msgid "<b>A gerber job file cannot be loaded as a plot file</b> <i>%s</i>"
 msgstr ""
-"<b>Eine Gerber-Jobdatei kann nicht als Plotdatei geladen werden</b> <i>%s</i>"
+"<b>Eine Gerber-Auftragsdatei kann nicht als Plotdatei geladen werden</b> <i>"
+"%s</i>"
 
 #: gerbview/files.cpp:326
 msgid "Load Files"
@@ -29927,7 +29937,7 @@ msgstr "Komp: %s  Pad: %s"
 #: gerbview/gerber_draw_item.cpp:759
 #, c-format
 msgid "Cmp: %s  Pad: %s  Fct %s"
-msgstr "Baut.: %s  Pad: %s  Fkt. %s"
+msgstr "Komp: %s  Pad: %s  Fkt. %s"
 
 #: gerbview/gerber_draw_item.cpp:768 gerbview/toolbars_gerber.cpp:185
 #: gerbview/toolbars_gerber.cpp:188
@@ -30655,7 +30665,8 @@ msgstr "Footprintbibliothek existiert nicht oder ist nicht zugänglich\n"
 
 #: kicad/cli/command_fp_upgrade.cpp:36
 msgid "Upgrades the footprint library to the current kicad version format"
-msgstr "Wandelt die Footprintbibliothek in das derzeitige KiCad-Versionsformat"
+msgstr ""
+"Wandelt die Footprintbibliothek in das derzeitige KiCad-Versionsformat um"
 
 #: kicad/cli/command_fp_upgrade.cpp:41
 msgid "Forces the footprint library to be resaved regardless of versioning"
@@ -36566,7 +36577,7 @@ msgstr "Effektive %s:"
 #: pcb_calculator/transline_ident.cpp:201
 #: pcb_calculator/transline_ident.cpp:391
 msgid "Unit propagation delay:"
-msgstr "Spezifische Ausbreitungsverzögerung:"
+msgstr "Längenbezogene Ausbreitungsverzögerung:"
 
 #: pcb_calculator/transline_ident.cpp:124
 #: pcb_calculator/transline_ident.cpp:167
@@ -37205,7 +37216,7 @@ msgid ""
 "Incorrect value for Epsilon R (Epsilon R must be positive or null if not "
 "used)"
 msgstr ""
-"Ungültiger Wert für Epsilon R (Epsilon R muss positiv sein oder Null wenn "
+"Ungültiger Wert für Epsilon R (Epsilon R muss positiv sein oder Null, wenn "
 "nicht benutzt)"
 
 #: pcbnew/board_stackup_manager/panel_board_stackup.cpp:1191
@@ -47559,7 +47570,7 @@ msgstr "Mindestleiterbahnbreite"
 
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:65
 msgid "Sort track widths by increasing width"
-msgstr ""
+msgstr "Leiterbahnbreiten nach aufsteigender Breite sortieren"
 
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:73
 #, fuzzy
@@ -47580,7 +47591,7 @@ msgstr "Leiterbahnen und Durchkontaktierungen hinzufügen"
 
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:130
 msgid "Sort via sizes by increasing diameter, then hole"
-msgstr ""
+msgstr "Viagrößen nach aufsteigendem Durchmesser, dann nach Loch sortieren"
 
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:138
 #, fuzzy
@@ -51853,7 +51864,7 @@ msgstr "Footprint-Felder von %s, die nicht im Symbol vorkommen, entfernt."
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:680
 #, c-format
 msgid "Update %s sheetname to '%s'."
-msgstr "Aktualisiere %s Blattname auf \"%s\"."
+msgstr "Aktualisiere %s Blattnamen auf \"%s\"."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:687
 #, c-format
@@ -52757,7 +52768,7 @@ msgstr "Wärmefallenspalt"
 
 #: pcbnew/pcb_barcode.cpp:465
 msgid "The barcode text is empty. Enter the text to encode."
-msgstr ""
+msgstr "Der Barcodetext ist leer. Geben Sie den zu codierenden Text ein."
 
 #: pcbnew/pcb_barcode.cpp:478
 msgid ""
@@ -53064,6 +53075,8 @@ msgid ""
 "The board uses more layers than the %d KiCad user layers. The layers that "
 "did not fit share '%s'."
 msgstr ""
+"Die Platine verwendet mehr Lagen als die %d KiCad-Benutzerlagen. Die Lagen, "
+"die nicht hineinpassten, teilen sich \"%s\"."
 
 #: pcbnew/pcb_io/allegro/allegro_builder.cpp:5055
 msgid "Constructing caches"
@@ -57396,7 +57409,7 @@ msgstr "Physische Freiräume"
 #: pcbnew/tools/board_inspection_tool.cpp:1573
 #, c-format
 msgid "No 'physical_clearance' constraints in effect on %s."
-msgstr "Für %s ist keine \"physical_clearance\" Einschränkung definiert."
+msgstr "Auf %s ist keine \"physical_clearance\" Einschränkung wirksam."
 
 #: pcbnew/tools/board_inspection_tool.cpp:1592
 msgid ""
@@ -57631,7 +57644,7 @@ msgstr "Via hinzufügen"
 
 #: pcbnew/tools/drc_tool.cpp:323
 msgid "Edit Footprint Properties..."
-msgstr "Footprinteigenschaften bearbeiten ..."
+msgstr "Footprint-Eigenschaften bearbeiten ..."
 
 #: pcbnew/tools/drc_tool.cpp:328
 msgid "Edit Pad Properties..."
@@ -57681,7 +57694,7 @@ msgstr "Leiterbahnen abrunden"
 
 #: pcbnew/tools/edit_tool.cpp:1469
 msgid "Unable to fillet the selected track segments."
-msgstr "Die ausgewählten Leiterbahnen können nicht abgerundet werden."
+msgstr "Die ausgewählten Leiterbahnsegmente können nicht abgerundet werden."
 
 #: pcbnew/tools/edit_tool.cpp:1471
 msgid "Some of the track segments could not be filleted."
@@ -57699,8 +57712,8 @@ msgstr "In spitzen Ecken Slots einfügen"
 msgid ""
 "Add slots in acute corners to allow access to a cutter of the given radius"
 msgstr ""
-"Slots in Ecken einfügen, damit diese mit einem Werkzeug mit gegebenem Radius "
-"herstellbar sind"
+"Slots in spitzen Ecken einfügen, damit diese mit einem Werkzeug mit "
+"gegebenem Radius herstellbar sind"
 
 #: pcbnew/tools/edit_tool.cpp:1520
 msgid "Dogbone Corner Settings"
@@ -57721,7 +57734,7 @@ msgstr "Es müssen genau zwei Linien ausgewählt werden, um sie zu verlängern."
 
 #: pcbnew/tools/edit_tool.cpp:1662
 msgid "A shape with at least two lines must be selected."
-msgstr "Eine Form mit mindestens zwei Linien auswählen."
+msgstr "Eine Form mit mindestens zwei Linien muss ausgewählt sein."
 
 #: pcbnew/tools/edit_tool.cpp:1736
 #: pcbnew/tools/item_modification_routine.cpp:99
@@ -57767,7 +57780,8 @@ msgstr "Seite wechseln / wenden"
 
 #: pcbnew/tools/edit_tool.cpp:2916
 msgid "Use the Footprint Properties dialog to remove fields."
-msgstr "Dialog Footprint-Eigenschaften verwenden, um Felder zu entfernen."
+msgstr ""
+"Verwenden Sie den Dialog Footprint-Eigenschaften, um Felder zu entfernen."
 
 #: pcbnew/tools/edit_tool.cpp:3081
 msgid "Move Exactly"
@@ -57776,7 +57790,7 @@ msgstr "Exakt verschieben"
 #: pcbnew/tools/edit_tool.cpp:3256
 #, c-format
 msgid "Duplicated %d item(s)"
-msgstr "%d doppelte(s) Element(e)"
+msgstr "%d Element(e) dupliziert"
 
 #: pcbnew/tools/edit_tool.cpp:3581
 msgid "Select reference point for the copy..."
@@ -57839,7 +57853,7 @@ msgstr ""
 
 #: pcbnew/tools/edit_tool_move_fct.cpp:531
 msgid "Gate swapping failed: pad in unit missing from footprint."
-msgstr "Gatter-Tausch fehlgeschlagen: Pad im Element fehlt im Footprint."
+msgstr "Gatter-Tausch fehlgeschlagen: Pad der Einheit fehlt im Footprint."
 
 #: pcbnew/tools/edit_tool_move_fct.cpp:559
 msgid "Gate swapping has no effect: all selected gates have identical nets."
@@ -57897,7 +57911,7 @@ msgstr "Footprintname ändern"
 
 #: pcbnew/tools/footprint_editor_control.cpp:537
 msgid "Error renaming footprint"
-msgstr "Bei der Umbenennung des Footprints trat ein Fehler auf"
+msgstr "Fehler beim Umbenennen des Footprints"
 
 #: pcbnew/tools/footprint_editor_control.cpp:716
 msgid "No datasheet found in the footprint."
@@ -57958,7 +57972,7 @@ msgstr ""
 
 #: pcbnew/tools/item_modification_routine.cpp:276
 msgid " Consider enabling the 'Add Slots' option."
-msgstr " Prüfen Sie die Aktivierung der Option \"Slots hinzufügen\"."
+msgstr " Erwägen Sie, die Option \"Slots hinzufügen\" zu aktivieren."
 
 #: pcbnew/tools/item_modification_routine.cpp:278
 msgid " Slots were added."
@@ -58019,7 +58033,7 @@ msgstr "Manche Polygone konnten nicht geschnitten werden."
 
 #: pcbnew/tools/item_modification_routine.cpp:653
 msgid "Unable to outset the selected items."
-msgstr "Außenlinien um gewählte Elemente konnten nicht erstellen werden."
+msgstr "Um die ausgewählten Elemente können keine Außenlinien erstellt werden."
 
 #: pcbnew/tools/item_modification_routine.cpp:655
 msgid "Some of the items could not be outset."
@@ -58050,7 +58064,7 @@ msgstr "Prüfe Regelbereich-Kompatibilität ..."
 #: pcbnew/tools/multichannel_tool.cpp:907
 #, c-format
 msgid "Resolving topology %d of %d (%d/%d components)"
-msgstr "Löse Topologie %d von %d auf (%d/%d Bauteilen)"
+msgstr "Löse Topologie %d von %d auf (%d/%d Bauteile)"
 
 #: pcbnew/tools/multichannel_tool.cpp:957
 #, c-format
@@ -58089,10 +58103,10 @@ msgid ""
 "Repeat layout cannot copy a Rule Area onto itself. Give each placement Rule "
 "Area a distinct sheet, component class or group."
 msgstr ""
-"Dieser \"Ziel\"-Regelbereich wählt dieselben Bauteile wie der "
-"Referenzbereich aus. \"Layout wiederholen\" kann keinen Regelbereich auf "
-"sich selbst kopieren. Geben Sie jedem \"Platzierung\"-Regelbereich ein "
-"eindeutiges Schaltplanblatt, Bauteilklasse oder Gruppe."
+"Dieser Zielregelbereich wählt dieselben Bauteile wie der Referenzbereich "
+"aus. \"Layout wiederholen\" kann keinen Regelbereich auf sich selbst "
+"kopieren. Geben Sie jedem Platzierungsregelbereich ein eigenes "
+"Schaltplanblatt, eine eigene Bauteilklasse oder Gruppe."
 
 #: pcbnew/tools/multichannel_tool.cpp:2140
 #, c-format
@@ -58114,7 +58128,7 @@ msgid ""
 "Reference area components:\n"
 "%s"
 msgstr ""
-"Referenzbereich-Komponenten:\n"
+"Bauteile im Referenzbereich:\n"
 "%s"
 
 #: pcbnew/tools/multichannel_tool.cpp:2282
@@ -58128,7 +58142,7 @@ msgid ""
 "Target area components:\n"
 "%s"
 msgstr ""
-"Zielbereich-Komponenten:\n"
+"Bauteile im Zielbereich:\n"
 "%s"
 
 #: pcbnew/tools/multichannel_tool.cpp:2335
@@ -58137,8 +58151,8 @@ msgid ""
 "or no hierarchical sheets, groups, or component classes."
 msgstr ""
 "Platzierungsbereiche können nicht automatisch erzeugt werden, da der "
-"Schaltplan nur eines oder kein hierarchisches Schaltplanblatt, Gruppe oder "
-"Bauteilklasse hat."
+"Schaltplan höchstens ein hierarchisches Schaltplanblatt, eine Gruppe oder "
+"eine Bauteilklasse hat."
 
 #: pcbnew/tools/multichannel_tool.cpp:2567
 msgid "Auto-generate placement rule areas"
@@ -58282,7 +58296,7 @@ msgid ""
 "Add bitmap images to be used as reference (images will not be included in "
 "any output)"
 msgstr ""
-"Bitmapgrafik als Referenz hinzufügen (Grafiken werden in keiner Ausgabe "
+"Bitmapgrafiken als Referenz hinzufügen (Grafiken werden in keiner Ausgabe "
 "enthalten sein)"
 
 #: pcbnew/tools/pcb_actions.cpp:241
@@ -58319,11 +58333,11 @@ msgstr "Verringern der Abstimmungsmuster-Amplitude um eine Stufe."
 
 #: pcbnew/tools/pcb_actions.cpp:277
 msgid "Draw Aligned Dimensions"
-msgstr "Ausgerichtete Bemaßung zeichnen"
+msgstr "Ausgerichtete Bemaßungen zeichnen"
 
 #: pcbnew/tools/pcb_actions.cpp:285
 msgid "Draw Center Dimensions"
-msgstr "Mittige Bemaßung zeichnen"
+msgstr "Mittelpunktbemaßungen zeichnen"
 
 #: pcbnew/tools/pcb_actions.cpp:293
 msgid "Draw Radial Dimensions"
@@ -58343,7 +58357,7 @@ msgstr "Gefüllte Zonen zeichnen"
 
 #: pcbnew/tools/pcb_actions.cpp:335
 msgid "Place Vias"
-msgstr "Via platzieren"
+msgstr "Vias platzieren"
 
 #: pcbnew/tools/pcb_actions.cpp:336
 msgid "Place free-standing vias"
@@ -58355,7 +58369,9 @@ msgstr "Zonenaussparung hinzufügen"
 
 #: pcbnew/tools/pcb_actions.cpp:358
 msgid "Add a cutout to an existing zone or rule area"
-msgstr "Aussparung zu bestehender/-m Zone oder Regelbereich hinzufügen"
+msgstr ""
+"Aussparung zu einer bestehenden Zone oder einem bestehenden Regelbereich "
+"hinzufügen"
 
 #: pcbnew/tools/pcb_actions.cpp:369
 msgid "Add a Similar Zone"
@@ -58372,7 +58388,7 @@ msgstr "Footprint-Anker platzieren"
 
 #: pcbnew/tools/pcb_actions.cpp:391
 msgid "Set the anchor point of the footprint"
-msgstr "Ursprungspunkt des Footprints festlegen"
+msgstr "Ankerpunkt des Footprints festlegen"
 
 #: pcbnew/tools/pcb_actions.cpp:401
 msgid "Increase Line Width"
@@ -58408,7 +58424,7 @@ msgstr ""
 
 #: pcbnew/tools/pcb_actions.cpp:440
 msgid "Toggle Snapping Between Active and All Layers"
-msgstr "Schalte Einrasten zwischen \"aktive Lage\" und \"alle Lagen\" um"
+msgstr "Einrasten zwischen aktiver Lage und allen Lagen umschalten"
 
 #: pcbnew/tools/pcb_actions.cpp:441
 msgid "Toggles between snapping on all visible layers and only the active area"
@@ -58418,7 +58434,7 @@ msgstr ""
 
 #: pcbnew/tools/pcb_actions.cpp:455
 msgid "Close the in progress outline"
-msgstr "Schließen des in Bearbeitung befindlichen Umrisses"
+msgstr "In Bearbeitung befindlichen Umriss schließen"
 
 #: pcbnew/tools/pcb_actions.cpp:464
 msgid "Show the design rules checker window"
@@ -58426,7 +58442,7 @@ msgstr "Öffnet das Fenster für die Überprüfung der Designregeln (DRC)"
 
 #: pcbnew/tools/pcb_actions.cpp:473
 msgid "Add selected design block to current board"
-msgstr "Gewählten Designblock in aktuelle Leiterplatte einfügen"
+msgstr "Gewählten Designblock in aktuelle Platine einfügen"
 
 #: pcbnew/tools/pcb_actions.cpp:490 pcbnew/tools/pcb_control.cpp:1860
 msgid "Apply Design Block Layout"
@@ -58442,7 +58458,7 @@ msgstr "Platine als Designblock speichern ..."
 
 #: pcbnew/tools/pcb_actions.cpp:514
 msgid "Create a new design block from the current board"
-msgstr "Neuen Designblock aus aktueller Leiterplatte erstellen"
+msgstr "Neuen Designblock aus aktueller Platine erstellen"
 
 #: pcbnew/tools/pcb_actions.cpp:527
 msgid "Update Design Block from Board"
@@ -58572,7 +58588,7 @@ msgstr ""
 
 #: pcbnew/tools/pcb_actions.cpp:740
 msgid "Skip to next item"
-msgstr "Element überspringen"
+msgstr "Zum nächsten Element springen"
 
 #: pcbnew/tools/pcb_actions.cpp:746
 msgid "Change Track Width"
@@ -58635,20 +58651,20 @@ msgstr "Polygoneckpunkte in Tabelle bearbeiten"
 msgid ""
 "Connect shapes, possibly extending or cutting them, or adding extra geometry"
 msgstr ""
-"Verbinde Formen, möglicherweise durch Verlängern, Schneiden oder durch "
-"Hinzufügen weiterer Geometrie(n)"
+"Formen verbinden, ggf. durch Verlängern oder Schneiden oder durch Hinzufügen "
+"zusätzlicher Geometrie"
 
 #: pcbnew/tools/pcb_actions.cpp:813
 msgid "Extend lines to meet each other"
-msgstr "Linien verlängern bis sie sich treffen"
+msgstr "Linien verlängern, bis sie sich treffen"
 
 #: pcbnew/tools/pcb_actions.cpp:819
 msgid "Merge selected polygons into a single polygon"
-msgstr "Zusammenfügen ausgewählter Polygone zu einem einzigen Polygon"
+msgstr "Ausgewählte Polygone zu einem einzigen Polygon zusammenfügen"
 
 #: pcbnew/tools/pcb_actions.cpp:826
 msgid "Subtract selected polygons from the last one selected"
-msgstr "Ausgewählte Polygone vom zuletzt Ausgewählten subtrahieren"
+msgstr "Ausgewählte Polygone vom zuletzt ausgewählten subtrahieren"
 
 #: pcbnew/tools/pcb_actions.cpp:833
 msgid "Create the intersection of the selected polygons"
@@ -58660,7 +58676,7 @@ msgstr "Leiterbahn komplett entfernen"
 
 #: pcbnew/tools/pcb_actions.cpp:842
 msgid "Deletes selected item(s) and copper connections"
-msgstr "Löscht gewählte Element(e) und Kupferverbindungen"
+msgstr "Löscht gewählte(s) Element(e) und Kupferverbindungen"
 
 #: pcbnew/tools/pcb_actions.cpp:862
 msgid "Create Array..."
@@ -58680,7 +58696,7 @@ msgstr "Footprint erstellen ..."
 
 #: pcbnew/tools/pcb_actions.cpp:881
 msgid "Create a new footprint using the Footprint Wizard"
-msgstr "Neuen Footprint mittels des Footprint Wizards erstellen"
+msgstr "Neuen Footprint mithilfe des Footprint-Assistenten erstellen"
 
 #: pcbnew/tools/pcb_actions.cpp:887
 msgid "Edit Footprint"
@@ -58744,7 +58760,7 @@ msgstr "Zeigt die Pad-Tabelle für Sammelbearbeitung von Pads an"
 
 #: pcbnew/tools/pcb_actions.cpp:958
 msgid "Show the footprint checker window"
-msgstr "Zeigt das Footprint-Checker-Fenster an"
+msgstr "Das Fenster des Footprint-Prüfers anzeigen"
 
 #: pcbnew/tools/pcb_actions.cpp:964
 msgid "Load footprint from current PCB"
@@ -58760,7 +58776,7 @@ msgstr "Footprint in Leiterplatte einfügen"
 
 #: pcbnew/tools/pcb_actions.cpp:972
 msgid "Insert footprint into current board"
-msgstr "Footprint in aktueller Platine hinzufügen"
+msgstr "Footprint in aktuelle Platine einfügen"
 
 #: pcbnew/tools/pcb_actions.cpp:978
 msgid "Display previous footprint"
@@ -58805,7 +58821,7 @@ msgstr "Ungenutzte Pads entfernen ..."
 msgid ""
 "Remove or restore the unconnected inner layers on through hole pads and vias"
 msgstr ""
-"Entfernen oder Wiederherstellen der unverbundenen inneren Lagen von "
+"Entfernen oder Wiederherstellen der unverbundenen Innenlagen von "
 "Durchsteckpads und Vias"
 
 #: pcbnew/tools/pcb_actions.cpp:1023
@@ -58818,7 +58834,7 @@ msgstr "Footprints ändern ..."
 
 #: pcbnew/tools/pcb_actions.cpp:1030
 msgid "Assign different footprints from the library"
-msgstr "Unterschiedliche Footprints aus der Bibliothek zuweisen"
+msgstr "Andere Footprints aus der Bibliothek zuweisen"
 
 #: pcbnew/tools/pcb_actions.cpp:1036
 msgid "Swap Layers..."
@@ -58856,7 +58872,7 @@ msgstr "Globales Entfernen ..."
 
 #: pcbnew/tools/pcb_actions.cpp:1065
 msgid "Delete tracks, footprints and graphic items from board"
-msgstr "Leiterbahnen, Footprints, und grafische Elemente von Platine entfernen"
+msgstr "Leiterbahnen, Footprints und grafische Elemente von Platine entfernen"
 
 #: pcbnew/tools/pcb_actions.cpp:1071
 msgid "Cleanup Tracks & Vias..."
@@ -58864,7 +58880,7 @@ msgstr "Leiterbahnen und Vias aufräumen ..."
 
 #: pcbnew/tools/pcb_actions.cpp:1072
 msgid "Cleanup redundant items, shorting items, etc."
-msgstr "Bereinigen Sie redundante Elemente, Kurzschlusselemente usw."
+msgstr "Redundante Elemente, Kurzschlusselemente usw. bereinigen"
 
 #: pcbnew/tools/pcb_actions.cpp:1078
 msgid "Cleanup Graphics..."
@@ -58872,7 +58888,7 @@ msgstr "Grafiken bereinigen ..."
 
 #: pcbnew/tools/pcb_actions.cpp:1079
 msgid "Cleanup redundant items, etc."
-msgstr "Bereinigen Sie redundante Elemente usw."
+msgstr "Redundante Elemente usw. bereinigen"
 
 #: pcbnew/tools/pcb_actions.cpp:1087
 msgid "Draw Microwave Gaps"
@@ -58880,7 +58896,7 @@ msgstr "Mikrowellen-Spalte zeichnen"
 
 #: pcbnew/tools/pcb_actions.cpp:1088
 msgid "Create gap of specified length for microwave applications"
-msgstr "Spalt spezifischer Länge für Mikrowellen-Anwendungen erstellen"
+msgstr "Spalt mit bestimmter Länge für Mikrowellen-Anwendungen erstellen"
 
 #: pcbnew/tools/pcb_actions.cpp:1096
 msgid "Draw Microwave Stubs"
@@ -58888,16 +58904,16 @@ msgstr "Mikrowellen-Stiche zeichnen"
 
 #: pcbnew/tools/pcb_actions.cpp:1097
 msgid "Create stub of specified length for microwave applications"
-msgstr "Stich spezifischer Länge für Mikrowellen-Anwendungen erstellen"
+msgstr "Stich mit bestimmter Länge für Mikrowellen-Anwendungen erstellen"
 
 #: pcbnew/tools/pcb_actions.cpp:1105
 msgid "Draw Microwave Arc Stubs"
-msgstr "Mikrowellenbogen-Stiche zeichnen"
+msgstr "Bogenförmige Mikrowellen-Stiche zeichnen"
 
 #: pcbnew/tools/pcb_actions.cpp:1106
 msgid "Create stub (arc) of specified size for microwave applications"
 msgstr ""
-"Stich (Kreisbogen) spezifischer Größe für Mikrowellen-Anwendungen erstellen"
+"Stich (Kreisbogen) mit bestimmter Größe für Mikrowellen-Anwendungen erstellen"
 
 #: pcbnew/tools/pcb_actions.cpp:1114
 msgid "Draw Microwave Polygonal Shapes"
@@ -58938,7 +58954,7 @@ msgstr "Pad-Eigenschaften auf andere Pads übertragen ..."
 
 #: pcbnew/tools/pcb_actions.cpp:1149
 msgid "Copy the current pad's properties to other pads"
-msgstr "Überträgt aktuelle Pad-Eigenschaften zu den Eigenschaften anderer Pads"
+msgstr "Eigenschaften des aktuellen Pads auf andere Pads übertragen"
 
 #: pcbnew/tools/pcb_actions.cpp:1155
 msgid "Renumber Pads..."
@@ -58959,13 +58975,13 @@ msgstr "Fügt ein Pad hinzu"
 
 #: pcbnew/tools/pcb_actions.cpp:1173
 msgid "Edit Pad as Graphic Shapes"
-msgstr "Pad als Grafikform bearbeiten"
+msgstr "Pad als Grafikformen bearbeiten"
 
 #: pcbnew/tools/pcb_actions.cpp:1174
 msgid "Ungroups a custom-shaped pad for editing as individual graphic shapes"
 msgstr ""
-"Entgruppiert ein benutzerdefiniertes Pad, um es als einzelne Grafikformen zu "
-"bearbeiten."
+"Entgruppiert ein Pad mit benutzerdefinierter Form, um es als einzelne "
+"Grafikformen zu bearbeiten"
 
 #: pcbnew/tools/pcb_actions.cpp:1181
 msgid "Finish Pad Edit"
@@ -58973,7 +58989,8 @@ msgstr "Pad-Bearbeitung abschließen"
 
 #: pcbnew/tools/pcb_actions.cpp:1182
 msgid "Regroups all touching graphic shapes into the edited pad"
-msgstr "Gruppiert alle berührenden Grafikformen im bearbeiteten Pad neu"
+msgstr ""
+"Fasst alle sich berührenden Grafikformen wieder zum bearbeiteten Pad zusammen"
 
 #: pcbnew/tools/pcb_actions.cpp:1188
 msgid "Default Pad Properties..."
@@ -58998,7 +59015,7 @@ msgstr "Platine anhängen ..."
 
 #: pcbnew/tools/pcb_actions.cpp:1214
 msgid "Open another board and append its contents to this board"
-msgstr "Eine andere Platine öffnen und zur aktuellen Platine hinzufügen"
+msgstr "Eine andere Platine öffnen und ihren Inhalt an diese Platine anhängen"
 
 #: pcbnew/tools/pcb_actions.cpp:1221
 msgid "Clear board and get last rescue file automatically saved by PCB editor"
@@ -59035,7 +59052,7 @@ msgstr "Platinenkonfiguration ..."
 msgid "Edit board setup including layers, design rules and various defaults"
 msgstr ""
 "Bearbeiten der Platinenkonfiguration inklusive der Lagen, Designregeln und "
-"diverser Standards"
+"diverser Standardwerte"
 
 #: pcbnew/tools/pcb_actions.cpp:1249
 msgid "Import Netlist..."
@@ -59043,7 +59060,7 @@ msgstr "Netzliste importieren ..."
 
 #: pcbnew/tools/pcb_actions.cpp:1250
 msgid "Read netlist and update board connectivity"
-msgstr "Die Netzliste einlesen und alle Verbindungen aktualisieren"
+msgstr "Die Netzliste einlesen und die Verbindungen der Platine aktualisieren"
 
 #: pcbnew/tools/pcb_actions.cpp:1256
 msgid "Import Specctra Session..."
@@ -59059,7 +59076,7 @@ msgstr "Specctra DSN exportieren ..."
 
 #: pcbnew/tools/pcb_actions.cpp:1264
 msgid "Export Specctra DSN routing info"
-msgstr "Specctra DSN Routing Informationen exportieren"
+msgstr "Specctra-DSN-Routing-Informationen exportieren"
 
 #: pcbnew/tools/pcb_actions.cpp:1270
 msgid "Gerbers (.gbr)..."
@@ -59071,7 +59088,7 @@ msgstr "Gerber-Dateien für die Fertigung erstellen"
 
 #: pcbnew/tools/pcb_actions.cpp:1277
 msgid "Drill Files (.drl)..."
-msgstr "Bohrdateien (*.drl) ..."
+msgstr "Bohrdateien (.drl) ..."
 
 #: pcbnew/tools/pcb_actions.cpp:1278
 msgid "Generate Excellon drill file(s)"
@@ -59083,7 +59100,7 @@ msgstr "Bauteilplatzierung (.pos, .gbr) ..."
 
 #: pcbnew/tools/pcb_actions.cpp:1285
 msgid "Generate component placement file(s) for pick and place"
-msgstr "Erzeugen von Bauteilplatzierungsdatei(en) für Pick and Place"
+msgstr "Bauteilplatzierungsdatei(en) für Pick and Place erstellen"
 
 #: pcbnew/tools/pcb_actions.cpp:1291
 msgid "Footprint Report (.rpt)..."
@@ -59091,7 +59108,7 @@ msgstr "Footprint-Bericht (.rpt) ..."
 
 #: pcbnew/tools/pcb_actions.cpp:1292
 msgid "Create report of all footprints from current board"
-msgstr "Eine Zusammenfassung aller Footprints der aktuellen Platine erstellen"
+msgstr "Einen Bericht über alle Footprints der aktuellen Platine erstellen"
 
 #: pcbnew/tools/pcb_actions.cpp:1298
 msgid "IPC-2581 File (.xml)..."
@@ -59151,7 +59168,8 @@ msgstr "STEP/GLB/BREP/XAO/PLY/STL exportieren ..."
 
 #: pcbnew/tools/pcb_actions.cpp:1348
 msgid "Export STEP, GLB, BREP, XAO, PLY or STL 3D board representation"
-msgstr "STEP, GLB, BREP, XAO, PLY oder STL 3D-Platinendaten exportieren"
+msgstr ""
+"Eine STEP, GLB, BREP, XAO, PLY oder STL 3D-Platinendarstellung exportieren"
 
 #: pcbnew/tools/pcb_actions.cpp:1354
 msgid "Export Footprint Association (.cmp) File..."
@@ -59237,7 +59255,7 @@ msgstr "Footprints platzieren"
 
 #: pcbnew/tools/pcb_actions.cpp:1475
 msgid "Drill/Place File Origin"
-msgstr "Ursprung Drill/Place-Datei"
+msgstr "Drill/Place-Datei-Ursprung"
 
 #: pcbnew/tools/pcb_actions.cpp:1476
 msgid "Place origin point for drill files and component placement files"
@@ -59277,7 +59295,7 @@ msgstr "Letzte Netzhervorhebung umschalten"
 
 #: pcbnew/tools/pcb_actions.cpp:1569
 msgid "Toggle between last two highlighted nets"
-msgstr "Umschalten zwischen den letzten zwei ausgewählten Netzen"
+msgstr "Zwischen den letzten zwei hervorgehobenen Netzen umschalten"
 
 #: pcbnew/tools/pcb_actions.cpp:1582
 msgid "Toggle Net Highlight"
@@ -59309,7 +59327,7 @@ msgstr "Zum Schaltplaneditor wechseln"
 
 #: pcbnew/tools/pcb_actions.cpp:1619
 msgid "Open schematic in schematic editor"
-msgstr "Schaltplan im Schaltplan-Editor öffnen"
+msgstr "Schaltplan im Schaltplaneditor öffnen"
 
 #: pcbnew/tools/pcb_actions.cpp:1626
 msgid "DRC Rule Editor"
@@ -59337,7 +59355,7 @@ msgstr "Anzeige der Python Skriptingkonsole"
 
 #: pcbnew/tools/pcb_actions.cpp:1670
 msgid "Show/hide the net inspector"
-msgstr "Netzinspektor anzeigen/verstecken"
+msgstr "Netzinspektor anzeigen/ausblenden"
 
 #: pcbnew/tools/pcb_actions.cpp:1677
 msgid "Zone Manager..."
@@ -59345,7 +59363,7 @@ msgstr "Zonenmanager ..."
 
 #: pcbnew/tools/pcb_actions.cpp:1678
 msgid "Show the zone manager dialog"
-msgstr "Zeige Zonenmanager-Dialog"
+msgstr "Zonenmanager-Dialog anzeigen"
 
 #: pcbnew/tools/pcb_actions.cpp:1684
 msgid "Flip Board View"
@@ -59443,7 +59461,7 @@ msgstr "Zonenbereiche ausgefüllt darstellen"
 
 #: pcbnew/tools/pcb_actions.cpp:1783
 msgid "Draw Zone Outlines"
-msgstr "Zonenkonturen zeichnen"
+msgstr "Zonenumrisse zeichnen"
 
 # Einen Bereich (gezeichnete Elemente) umgebendes Rechteck.
 #: pcbnew/tools/pcb_actions.cpp:1784
@@ -59464,7 +59482,7 @@ msgstr "Zonenanzeige umschalten"
 
 #: pcbnew/tools/pcb_actions.cpp:1806
 msgid "Cycle between showing zone fills and just their outlines"
-msgstr "Anzeige wechseln zwischen ausgefüllten Zonen und nur deren Konturen"
+msgstr "Anzeige wechseln zwischen ausgefüllten Zonen und nur deren Umrissen"
 
 #: pcbnew/tools/pcb_actions.cpp:1813
 msgid "Automatic zoom"
@@ -59476,7 +59494,7 @@ msgstr "Automatisch auf Footprint-Änderung zoomen"
 
 #: pcbnew/tools/pcb_actions.cpp:1875
 msgid "Switch to Component (F.Cu) layer"
-msgstr "Zur oberen Kupferlage bzw. Bestückungsseite (F.Cu) wechseln"
+msgstr "Zur Bauteillage (F.Cu) wechseln"
 
 #: pcbnew/tools/pcb_actions.cpp:1884
 msgid "Switch to Inner Layer 1"
@@ -59604,11 +59622,11 @@ msgstr "Zur Kupferlage (B.Cu) wechseln"
 
 #: pcbnew/tools/pcb_actions.cpp:2140
 msgid "Switch to Next Layer"
-msgstr "Wechsel zur nächsten Lage"
+msgstr "Zur nächsten Lage wechseln"
 
 #: pcbnew/tools/pcb_actions.cpp:2148
 msgid "Switch to Previous Layer"
-msgstr "Wechsel zur vorherigen Lage"
+msgstr "Zur vorherigen Lage wechseln"
 
 #: pcbnew/tools/pcb_actions.cpp:2156
 msgid "Toggle Layer"
@@ -59681,7 +59699,7 @@ msgstr "Footprintzuordnungen anzeigen"
 
 #: pcbnew/tools/pcb_actions.cpp:2225
 msgid "Show footprint library and schematic symbol associations"
-msgstr "Zeigt Footprintbibliothek- und Schaltplansymbol-Zuordnungen an"
+msgstr "Zeigt Footprintbibliotheks- und Schaltplansymbol-Zuordnungen an"
 
 #: pcbnew/tools/pcb_actions.cpp:2232
 msgid "Geographical Reannotate..."
@@ -59731,7 +59749,7 @@ msgid ""
 "item so that the gaps between items are equal"
 msgstr ""
 "Verteilt ausgewählte Elemente zwischen dem ganz linken und ganz rechten "
-"Element so, dass die Lücken dazwischen gleich sind."
+"Element so, dass die Lücken dazwischen gleich sind"
 
 #: pcbnew/tools/pcb_actions.cpp:2315
 msgid "Distribute Vertically with Even Gaps"
@@ -59743,7 +59761,7 @@ msgid ""
 "item so that the gaps between items are equal"
 msgstr ""
 "Verteilt ausgewählte Elemente zwischen oberstem und unterstem Element so, "
-"dass die Lücken dazwischen gleich sind."
+"dass die Lücken dazwischen gleich sind"
 
 #: pcbnew/tools/pcb_actions.cpp:2323
 msgid "Distribute Vertically by Centers"
@@ -59755,7 +59773,7 @@ msgid ""
 "item so that the item centers are equally distributed"
 msgstr ""
 "Verteilt ausgewählte Elemente zwischen oberstem und unterstem Element so, "
-"dass die Elementmittelpunkte gleichmäßig verteilt sind."
+"dass die Elementmittelpunkte gleichmäßig verteilt sind"
 
 #: pcbnew/tools/pcb_actions.cpp:2339
 msgid "Create a corner"
@@ -59798,7 +59816,7 @@ msgid ""
 "entire connections"
 msgstr ""
 "Wählt eine Verbindung oder erweitert eine vorhandene Auswahl bis zu "
-"Abzweigungen oder Pads, oder auf gesamte Verbindungen"
+"Knotenpunkten, Pads oder auf gesamte Verbindungen"
 
 #: pcbnew/tools/pcb_actions.cpp:2399 pcbnew/tools/pcb_selection_tool.cpp:1901
 msgid "Unroute Selected"
@@ -59843,15 +59861,15 @@ msgstr ""
 
 #: pcbnew/tools/pcb_actions.cpp:2444
 msgid "Grab Nearest Unconnected Footprints"
-msgstr "Nächsten unverbundenen Footprint ziehen"
+msgstr "Nächstgelegene unverbundene Footprints ziehen"
 
 #: pcbnew/tools/pcb_actions.cpp:2445
 msgid ""
 "Selects and initiates moving the nearest unconnected footprint on each "
 "selected net."
 msgstr ""
-"Wählt und startet Verschiebung des nächstgelegenen unverbundenen Footprints "
-"auf jedem ausgewählten Netz."
+"Wählt den nächstgelegenen unverbundenen Footprint auf jedem ausgewählten "
+"Netz und startet dessen Verschiebung."
 
 #: pcbnew/tools/pcb_actions.cpp:2451
 msgid "Selects all footprints and tracks in the schematic sheet"
@@ -59859,7 +59877,7 @@ msgstr "Wählt alle Footprints und Leiterbahnen im Schaltplanblatt"
 
 #: pcbnew/tools/pcb_actions.cpp:2457
 msgid "Items in Same Hierarchical Sheet"
-msgstr "Elemente im selben Schaltplanblatt"
+msgstr "Elemente im selben hierarchischen Schaltplanblatt"
 
 #: pcbnew/tools/pcb_actions.cpp:2458
 msgid "Selects all footprints and tracks in the same schematic sheet"
@@ -59920,7 +59938,7 @@ msgstr "Entfernt Kupferfüllungen aus allen Zonen"
 
 #: pcbnew/tools/pcb_actions.cpp:2521
 msgid "Place Selected Footprints"
-msgstr "Ausgewählten Footprint platzieren"
+msgstr "Ausgewählte Footprints platzieren"
 
 #: pcbnew/tools/pcb_actions.cpp:2522
 msgid "Performs automatic placement of selected components"
@@ -59928,7 +59946,7 @@ msgstr "Platziert die ausgewählten Bauteile automatisch"
 
 #: pcbnew/tools/pcb_actions.cpp:2527
 msgid "Place Off-Board Footprints"
-msgstr "Off-Board Footprints platzieren"
+msgstr "Footprints außerhalb der Platine platzieren"
 
 #: pcbnew/tools/pcb_actions.cpp:2528
 msgid "Performs automatic placement of components outside board area"
@@ -59938,11 +59956,11 @@ msgstr ""
 
 #: pcbnew/tools/pcb_actions.cpp:2533
 msgid "Generate Placement Rule Areas..."
-msgstr "Platzierungsregelflächen erzeugen ..."
+msgstr "Platzierungsregelbereiche erzeugen ..."
 
 #: pcbnew/tools/pcb_actions.cpp:2534
 msgid "Creates best-fit placement rule areas"
-msgstr "Erstellt passgenaue Platzierungs-Regelbereiche"
+msgstr "Erstellt passgenaue Platzierungsregelbereiche"
 
 #: pcbnew/tools/pcb_actions.cpp:2541
 msgid "Repeat Layout..."
@@ -59950,7 +59968,7 @@ msgstr "Layout wiederholen ..."
 
 #: pcbnew/tools/pcb_actions.cpp:2542
 msgid "Clones placement & routing across multiple identical channels"
-msgstr "Klont Platzierung & Routing zu anderen identischen Kanälen"
+msgstr "Klont Platzierung & Routing über mehrere identische Kanäle hinweg"
 
 #: pcbnew/tools/pcb_actions.cpp:2553
 msgid "Route Single Track"
@@ -59966,7 +59984,7 @@ msgstr "Differenzialpaar routen"
 
 #: pcbnew/tools/pcb_actions.cpp:2567
 msgid "Route differential pairs"
-msgstr "Interaktives Routen eines differenziellen Leitungspaares"
+msgstr "Differenzialpaare routen"
 
 #: pcbnew/tools/pcb_actions.cpp:2578
 msgid "Interactive Router Settings..."
@@ -59982,7 +60000,7 @@ msgstr "Differenzialpaar-Maße ..."
 
 #: pcbnew/tools/pcb_actions.cpp:2586
 msgid "Open Differential Pair Dimension settings"
-msgstr "Öffne Einstellungen für differenzielle Signalpaare"
+msgstr "Öffnet Einstellungen für Differenzialpaar-Maße"
 
 #: pcbnew/tools/pcb_actions.cpp:2592
 msgid "Router Highlight Mode"
@@ -59990,7 +60008,7 @@ msgstr "Router-Modus: Hervorhebung"
 
 #: pcbnew/tools/pcb_actions.cpp:2593
 msgid "Switch router to highlight mode"
-msgstr "Router in Hervorhebungsmodus schalten"
+msgstr "Router in den Hervorhebungsmodus schalten"
 
 #: pcbnew/tools/pcb_actions.cpp:2600
 msgid "Router Shove Mode"
@@ -60060,8 +60078,8 @@ msgstr "Abschluss versuchen"
 #: pcbnew/tools/pcb_actions.cpp:2687
 msgid "Attempts to complete current route to nearest ratsnest end."
 msgstr ""
-"Versuchen, den aktuellen Routingvorgang bis zur nächstgelegenen Netzlinie "
-"abzuschließen."
+"Versuchen, den aktuellen Routingvorgang bis zum nächstgelegenen "
+"Netzlinienende abzuschließen."
 
 #: pcbnew/tools/pcb_actions.cpp:2694
 msgid "Route Selected"
@@ -60083,15 +60101,15 @@ msgstr ""
 
 #: pcbnew/tools/pcb_actions.cpp:2712
 msgid "Attempt Finish Selected (Autoroute)"
-msgstr "Automatischen Abschluss versuchen (Autoroute)"
+msgstr "Abschluss der Auswahl versuchen (Autoroute)"
 
 #: pcbnew/tools/pcb_actions.cpp:2713
 msgid "Sequentially attempt to automatically route all selected pads."
-msgstr "Ausgewählte Pads nacheinander versuchen, automatisch zu verbinden."
+msgstr "Nacheinander versuchen, alle ausgewählten Pads automatisch zu routen."
 
 #: pcbnew/tools/pcb_actions.cpp:2720
 msgid "Cancel Current Item"
-msgstr "Nächstes Element routen"
+msgstr "Aktuelles Element abbrechen"
 
 #: pcbnew/tools/pcb_actions.cpp:2721
 msgid "Skip current item and route next selected item."
@@ -60116,7 +60134,7 @@ msgstr ""
 
 #: pcbnew/tools/pcb_actions.cpp:2744
 msgid "Drag Free Angle"
-msgstr "Freien Winkel ziehen"
+msgstr "Ziehen (freier Winkel)"
 
 #: pcbnew/tools/pcb_actions.cpp:2745
 msgid ""
@@ -60132,8 +60150,8 @@ msgstr "Alle Abstimmungsmuster aktualisieren"
 #: pcbnew/tools/pcb_actions.cpp:2756
 msgid "Attempt to re-tune existing tuning patterns within their bounds"
 msgstr ""
-"Versuche die bestehenden Abstimmungsmuster innerhalb ihrer Grenzen neu "
-"abzugleichen"
+"Versucht, bestehende Abstimmungsmuster innerhalb ihrer Grenzen neu "
+"abzustimmen"
 
 #: pcbnew/tools/pcb_actions.cpp:2763
 msgid "Rebuild All Generators"
@@ -60157,7 +60175,7 @@ msgstr "Generatoren-Verwaltung"
 
 #: pcbnew/tools/pcb_actions.cpp:2801
 msgid "Show a manager dialog for Generator objects"
-msgstr "Einen Verwaltungsdialog for Generatoren-Objekte anzeigen"
+msgstr "Verwaltungsdialog für Generator-Objekte anzeigen"
 
 #: pcbnew/tools/pcb_actions.cpp:2814
 msgid "Length Tuning Settings"
@@ -60169,7 +60187,7 @@ msgstr "Einstellungen für Tuning von Leiterbahnlängen ..."
 
 #: pcbnew/tools/pcb_actions.cpp:2816
 msgid "Displays tuning pattern properties dialog"
-msgstr "Dialogfeld mit Abstimmmustereigenschaften anzeigen"
+msgstr "Dialogfeld mit Abstimmungsmuster-Eigenschaften anzeigen"
 
 #: pcbnew/tools/pcb_actions.cpp:2836
 msgid "Show wizards selector"
@@ -60177,7 +60195,7 @@ msgstr "Assistentenauswahl anzeigen"
 
 #: pcbnew/tools/pcb_actions.cpp:2837
 msgid "Select wizard script to run"
-msgstr "Auswahl Wizard-Skript welches geladen und gestartet werden soll"
+msgstr "Auszuführendes Assistentenskript wählen"
 
 #: pcbnew/tools/pcb_actions.cpp:2843
 msgid "Reset wizard parameters"
@@ -60185,7 +60203,7 @@ msgstr "Assistentenparameter zurücksetzen"
 
 #: pcbnew/tools/pcb_actions.cpp:2844
 msgid "Reset wizard parameters to default"
-msgstr "Zurücksetzen der Wizard-Parameter auf Standardwerte"
+msgstr "Assistentenparameter auf Standardwerte zurücksetzen"
 
 #: pcbnew/tools/pcb_actions.cpp:2850
 msgid "Select previous wizard page"
@@ -60238,7 +60256,7 @@ msgstr "Anzeige zu inaktiven Lagen"
 
 #: pcbnew/tools/pcb_control.cpp:751
 msgid "Preset Layer Pairs"
-msgstr "Lagenpaarvoreinstellung"
+msgstr "Voreingestellte Lagenpaare"
 
 #: pcbnew/tools/pcb_control.cpp:847
 msgid "Item locked."
@@ -60264,7 +60282,7 @@ msgstr "Inhalt der Zwischenablage ungültig"
 
 #: pcbnew/tools/pcb_control.cpp:1448
 msgid "Design block has no layout to place."
-msgstr "Designblock hat kein Layout das eingefügt werden könnte."
+msgstr "Designblock hat kein Layout, das eingefügt werden könnte."
 
 #: pcbnew/tools/pcb_control.cpp:1524
 msgid "No groups with a linked design block are selected."
@@ -60358,7 +60376,7 @@ msgstr "Fehler beim Einlesen der Platine."
 #: pcbnew/tools/pcb_control.cpp:2261
 #, c-format
 msgid "Board changed from %d to %d copper layers, stackup updated."
-msgstr "Platine von %d zu %d Kupferlagen geändert, Lagenaufbau aktualisiert."
+msgstr "Platine von %d auf %d Kupferlagen geändert, Lagenaufbau aktualisiert."
 
 #: pcbnew/tools/pcb_control.cpp:2338
 msgid "Append Board"
@@ -60401,11 +60419,11 @@ msgstr "Tatsächlicher Loch-Freiraum"
 
 #: pcbnew/tools/pcb_control.cpp:2636
 msgid "Resolved Edge Clearance"
-msgstr "Ermittelter Kanten-Abstand"
+msgstr "Ermittelter Kanten-Freiraum"
 
 #: pcbnew/tools/pcb_control.cpp:2641
 msgid "Resolved Margin Clearance"
-msgstr "Ermittelter Randabstand"
+msgstr "Ermittelter Rand-Freiraum"
 
 #: pcbnew/tools/pcb_control.cpp:2698
 msgid "Pad Size"
@@ -60417,7 +60435,7 @@ msgstr "Ausgewählte Elemente"
 
 #: pcbnew/tools/pcb_control.cpp:2816
 msgid "Selected 2D Length"
-msgstr "Gewählte 2D-Länge"
+msgstr "Ausgewählte 2D-Länge"
 
 #: pcbnew/tools/pcb_control.cpp:2905
 msgid "Selected 2D Copper Area"
@@ -60437,7 +60455,7 @@ msgstr "Platineneigenschaften einfügen"
 
 #: pcbnew/tools/pcb_control.cpp:2987
 msgid "Place Board Stackup Table"
-msgstr "Platinenlagenaufbau einfügen"
+msgstr "Lagenaufbautabelle der Platine einfügen"
 
 #: pcbnew/tools/pcb_control.cpp:3118
 msgid "Embed 3D Models"
@@ -60525,7 +60543,7 @@ msgstr "Relativposition interaktiv bestimmen"
 
 #: pcbnew/tools/position_relative_tool.cpp:461
 msgid "Position Relative"
-msgstr "Relative Position"
+msgstr "Relativ positionieren"
 
 #: pcbnew/tools/zone_create_helper.cpp:211
 msgid "Add Zone Cutout"
@@ -60550,7 +60568,7 @@ msgstr "Zone(n) füllen"
 
 #: pcbnew/tools/zone_filler_tool.cpp:147 pcbnew/tools/zone_filler_tool.cpp:240
 msgid "Show DRC rules"
-msgstr "Zeige DRC-Regeln"
+msgstr "DRC-Regeln anzeigen"
 
 #: pcbnew/tools/zone_filler_tool.cpp:153 pcbnew/tools/zone_filler_tool.cpp:246
 msgid "Rules"
@@ -60580,7 +60598,7 @@ msgid ""
 "Automatic refill of zones can be turned off in Preferences if it becomes too "
 "slow."
 msgstr ""
-"Automatisches Auffüllen von Zonen kann in den Einstellungen deaktiviert "
+"Automatisches Neufüllen von Zonen kann in den Einstellungen deaktiviert "
 "werden, wenn es zu langsam wird."
 
 #: pcbnew/tools/zone_filler_tool.cpp:358
@@ -60593,7 +60611,7 @@ msgstr "Zonenfüllung entfernen"
 
 #: pcbnew/tracks_cleaner.cpp:78
 msgid "Checking null tracks and vias..."
-msgstr "Nichtige Leiterbahnen und Vias werden geprüft ..."
+msgstr "Unwirksame Leiterbahnen und Vias werden geprüft ..."
 
 #: pcbnew/tracks_cleaner.cpp:80
 msgid "Removing null tracks and vias..."
@@ -60663,7 +60681,7 @@ msgstr "Typ I b (beidseitig abgedeckt)"
 
 #: pcbnew/via_protection_ui_mixin.h:121
 msgid "Type I-a (tented bottom)"
-msgstr "Type I a (unterseitig abgedeckt)"
+msgstr "Typ I a (unterseitig abgedeckt)"
 
 #: pcbnew/via_protection_ui_mixin.h:122
 msgid "Type II-a (covered and tented top)"
@@ -60723,7 +60741,7 @@ msgstr "Typ VII (gefüllt und gedeckelt)"
 
 #: pcbnew/widgets/appearance_controls.cpp:338
 msgid "Show tracks"
-msgstr "Anzeige Leiterbahnen"
+msgstr "Leiterbahnen anzeigen"
 
 #: pcbnew/widgets/appearance_controls.cpp:339
 msgid "Show all vias"
@@ -60763,7 +60781,7 @@ msgstr "Footprints Rückseite"
 
 #: pcbnew/widgets/appearance_controls.cpp:346
 msgid "Show footprints that are on board's back"
-msgstr "Zeige Footprints, welche sich auf der Platinenrückseite befinden"
+msgstr "Footprints der Platinenrückseite anzeigen"
 
 #: pcbnew/widgets/appearance_controls.cpp:352
 msgid "Show unconnected nets as a ratsnest"
@@ -60795,7 +60813,7 @@ msgstr "DRC-Verstöße, die individuell ausgeschlossen wurden"
 
 #: pcbnew/widgets/appearance_controls.cpp:356
 msgid "Show footprint and text origins as a cross"
-msgstr "Footprint- und Textursprung als Kreuz anzeigen"
+msgstr "Footprint- und Textursprünge als Kreuz anzeigen"
 
 #: pcbnew/widgets/appearance_controls.cpp:357
 msgid "Show explicit snap points as crosses"
@@ -60815,7 +60833,7 @@ msgstr "Kollidierende Abstandsflächen"
 
 #: pcbnew/widgets/appearance_controls.cpp:359
 msgid "Show colliding footprint courtyards"
-msgstr "Zeige kollidierende Footprint-Abstandsflächen"
+msgstr "Kollidierende Footprint-Abstandsflächen anzeigen"
 
 #: pcbnew/widgets/appearance_controls.cpp:360
 msgid "Board Area Shadow"
@@ -60827,7 +60845,7 @@ msgstr "Platinenbereichsschatten anzeigen"
 
 #: pcbnew/widgets/appearance_controls.cpp:361
 msgid "Show drawing sheet borders and title block"
-msgstr "Zeichnungsblattränder und Schriftfeld anzeigen"
+msgstr "Zeichnungsblattrahmen und Schriftfeld anzeigen"
 
 #: pcbnew/widgets/appearance_controls.cpp:384
 msgid "No Layers"
@@ -61033,18 +61051,18 @@ msgstr "Alle anderen Netze verbergen"
 #: pcbnew/widgets/appearance_controls.cpp:1001
 #, c-format
 msgid "Click to hide ratsnest for %s"
-msgstr "Auswählen, um Netzlinien für %s zu verbergen"
+msgstr "Klicken, um Netzlinien für %s zu verbergen"
 
 #: pcbnew/widgets/appearance_controls.cpp:1002
 #, c-format
 msgid "Click to show ratsnest for %s"
-msgstr "Auswählen, um Netzlinien für %s anzuzeigen"
+msgstr "Klicken, um Netzlinien für %s anzuzeigen"
 
 #: pcbnew/widgets/appearance_controls.cpp:1008
 msgid ""
 "Double click (or middle click) to change color; right click for more actions"
 msgstr ""
-"Doppelklick (oder Mittelklick) um Farbe zu ändern, Rechtsklick für weitere "
+"Doppelklick (oder Mittelklick), um Farbe zu ändern, Rechtsklick für weitere "
 "Aktionen"
 
 #: pcbnew/widgets/appearance_controls.cpp:1053
@@ -61123,11 +61141,11 @@ msgstr "Footprint-Abstandsflächen auf Platinenrückseite"
 
 #: pcbnew/widgets/appearance_controls.cpp:1774
 msgid "Footprint assembly on board's front"
-msgstr "Footprint Montage auf Platinenvorderseite"
+msgstr "Footprint-Montage auf Platinenvorderseite"
 
 #: pcbnew/widgets/appearance_controls.cpp:1775
 msgid "Footprint assembly on board's back"
-msgstr "Footprint Montage auf Platinenrückseite"
+msgstr "Footprint-Montage auf Platinenrückseite"
 
 #: pcbnew/widgets/appearance_controls.cpp:1776
 msgid "User defined layer 1"
@@ -61347,7 +61365,7 @@ msgstr "Nur vordere Lagen anzeigen"
 
 #: pcbnew/widgets/appearance_controls.cpp:2009
 msgid "Show Only Inner Layers"
-msgstr "Nur innere Lagen anzeigen"
+msgstr "Nur Innenlagen anzeigen"
 
 #: pcbnew/widgets/appearance_controls.cpp:2013
 msgid "Show Only Back Layers"
@@ -61427,7 +61445,7 @@ msgstr "Dem Pfad keine Footprint-UUID voranstellen."
 #: pcbnew/widgets/net_inspector_panel.cpp:50
 #: pcbnew/widgets/net_inspector_panel.cpp:97
 msgid "Configure netlist inspector"
-msgstr "Netzklasseninspektor konfigurieren"
+msgstr "Netzinspektor konfigurieren"
 
 #: pcbnew/widgets/panel_footprint_chooser.cpp:368
 msgid "No footprint selected"
@@ -61436,8 +61454,7 @@ msgstr "Kein Footprint ausgewählt"
 #: pcbnew/widgets/pcb_design_block_pane.cpp:113
 msgid ""
 "Preserve reference designators in the source layout. Otherwise, clear them."
-msgstr ""
-"Referenzbezeichner im Quelllayout erhalten. Andernfalls löschen Sie sie."
+msgstr "Referenzbezeichner im Quelllayout erhalten. Andernfalls diese löschen."
 
 #: pcbnew/widgets/pcb_net_inspector_panel.cpp:117
 msgid "Total Delay"
@@ -61518,7 +61535,7 @@ msgstr "Neue Gruppe"
 
 #: pcbnew/widgets/pcb_net_inspector_panel.cpp:1162
 msgid "(Use /.../ to indicate a regular expression.)"
-msgstr "(/.../ nutzen, um regulären Ausdruck anzuzeigen.)"
+msgstr "(/.../ verwenden, um einen regulären Ausdruck zu kennzeichnen.)"
 
 #: pcbnew/widgets/pcb_net_inspector_panel.cpp:1216
 msgid "Auto-fit Column"
@@ -61534,7 +61551,7 @@ msgstr "Nach Netznamen filtern"
 
 #: pcbnew/widgets/pcb_net_inspector_panel.cpp:1246
 msgid "Filter by Netclass"
-msgstr "Netzklasse filtern"
+msgstr "Nach Netzklasse filtern"
 
 #: pcbnew/widgets/pcb_net_inspector_panel.cpp:1260
 msgid "Group by Netclass"
@@ -61584,7 +61601,7 @@ msgstr "Neues Netz"
 #: pcbnew/widgets/pcb_net_inspector_panel.cpp:1698
 #, c-format
 msgid "Net name '%s' is already in use."
-msgstr "Netz mit dem Namen \"%s\" wird bereits benutzt."
+msgstr "Netzname \"%s\" wird bereits verwendet."
 
 #: pcbnew/widgets/pcb_net_inspector_panel.cpp:1676
 msgid "Rename Net"
@@ -61674,7 +61691,7 @@ msgstr "%s"
 
 #: pcbnew/zone.cpp:1075
 msgid "Filled Area"
-msgstr "Gefüllte Flächen"
+msgstr "Gefüllte Fläche"
 
 #: pcbnew/zone.cpp:1093
 msgid "Outline Area"
@@ -61827,7 +61844,7 @@ msgstr "Entferne isolierte Kupferinseln ..."
 
 #: pcbnew/zone_filler.cpp:1214
 msgid "Refilling overlapping zones..."
-msgstr "Überlappende Zonen erneut füllen ..."
+msgstr "Fülle überlappende Zonen erneut ..."
 
 #: pcbnew/zone_filler.cpp:1375
 #, c-format
@@ -61860,11 +61877,11 @@ msgstr "Ohne Neufüllung fortfahren"
 
 #: pcbnew/zone_filler.cpp:1664
 msgid "Zone fills are out-of-date. Refill?"
-msgstr "Zonenfüllungen sind nicht mehr aktuell. Neu ausfüllen?"
+msgstr "Zonenfüllungen sind nicht mehr aktuell. Neu füllen?"
 
 #: pcbnew/zone_filler.cpp:1666
 msgid "Refill"
-msgstr "Neu ausfüllen"
+msgstr "Neu füllen"
 
 #: pcbnew/zone_layer_properties_grid.h:53
 msgid "Offset X"
@@ -62034,11 +62051,11 @@ msgid ""
 "featuring thousands of symbols, footprints, and 3D models. KiCad has minimal "
 "system requirements and runs on Linux, Windows, and macOS."
 msgstr ""
-"KiCad ist eine freie und quelloffene EDA-Suite (Electronic Design "
-"Automation). Es bietet Schaltplanerfassung, Simulation integrierter "
-"Schaltungen, Leiterplattenlayout, 3D-Rendering und Plotting/Datenexport in "
-"zahlreiche Formate. KiCad enthält auch eine hochwertige Bauteilbibliothek "
-"mit Tausenden von Symbolen, Footprints und 3D-Modellen. KiCad hat minimale "
+"KiCad ist eine freie und quelloffene EDA-Suite (Electronic Design Automation)"
+". Es bietet Schaltplanerfassung, integrierte Schaltungssimulation, "
+"Leiterplattenlayout, 3D-Rendering und Plotting/Datenexport in zahlreiche "
+"Formate. KiCad enthält auch eine hochwertige Bauteilbibliothek mit Tausenden "
+"von Symbolen, Footprints und 3D-Modellen. KiCad hat minimale "
 "Systemanforderungen und läuft unter Linux, Windows und macOS."
 
 #: resources/linux/metainfo/org.kicad.kicad.metainfo.xml.in:62
