@@ -3538,16 +3538,24 @@ bool BLOCK_DRAG_SESSION::Begin( const VECTOR2I& aOrigin, bool aPressInFlight )
         }
     }
 
-    if( !grabPoint )
+    // A press on a selected body still means a move
+    if( !grabPoint && aPressInFlight )
         return false;
 
-    std::optional<PCB_HANDLE_KEY> grabKey = PCB_HANDLE_KEY::Make( *grabCollection, grabPoint );
+    const VECTOR2I grabOrigin = grabPoint ? grabPoint->GetPosition() : aOrigin;
 
-    if( !grabKey )
-        return false;
+    std::optional<PCB_HANDLE_KEY> grabKey;
+
+    if( grabPoint )
+    {
+        grabKey = PCB_HANDLE_KEY::Make( *grabCollection, grabPoint );
+
+        if( !grabKey )
+            return false;
+    }
 
     std::set<PCB_HANDLE_KEY> priorPicks = m_editor.m_pickedHandles;
-    bool                     grabPicked = m_editor.m_pickedHandles.count( *grabKey ) > 0;
+    bool                     grabPicked = grabKey && m_editor.m_pickedHandles.count( *grabKey ) > 0;
 
     // Put the picks back if the start is declined
     auto restorePicks = [&]() -> bool
@@ -3569,20 +3577,23 @@ bool BLOCK_DRAG_SESSION::Begin( const VECTOR2I& aOrigin, bool aPressInFlight )
         return restorePicks();
     };
 
-    if( grabCollection == m_editor.m_editPoints.get() )
+    if( grabPoint )
     {
-        // A lone object's handles keep the normal drag, unless the handle grabbed is
-        // part of a bigger picked set
-        if( !grabPicked || m_editor.m_pickedHandles.size() < 2 )
-            return false;
-    }
-    else if( !grabPicked )
-    {
-        // Dragging a handle that is not picked picks just that one first
-        std::set<PCB_HANDLE_KEY> picked = m_editor.m_pickedHandles;
+        if( grabCollection == m_editor.m_editPoints.get() )
+        {
+            // A lone object's handles keep the normal drag, unless the handle grabbed is
+            // part of a bigger picked set
+            if( !grabPicked || m_editor.m_pickedHandles.size() < 2 )
+                return false;
+        }
+        else if( !grabPicked )
+        {
+            // Dragging a handle that is not picked picks just that one first
+            std::set<PCB_HANDLE_KEY> picked = m_editor.m_pickedHandles;
 
-        BlockDragApplyPick( picked, *grabKey, false );
-        m_editor.setPickedHandles( std::move( picked ) );
+            BlockDragApplyPick( picked, *grabKey, false );
+            m_editor.setPickedHandles( std::move( picked ) );
+        }
     }
 
     // From here on the selection tool sees none of this drag, whether the gesture
@@ -3606,9 +3617,13 @@ bool BLOCK_DRAG_SESSION::Begin( const VECTOR2I& aOrigin, bool aPressInFlight )
             routerItems.push_back( selectedItem );
     }
 
+    // Copper alone belongs to the router's own drag
+    if( !grabPoint && routerItems.size() == m_editor.m_expandedSelection.size() )
+        return false;
+
     m_origins = BlockDragMoveOrigins( m_editor.pickableCollections(), m_editor.m_pickedHandles );
 
-    if( m_origins.empty() || !collectTargets() )
+    if( ( grabPoint && m_origins.empty() ) || !collectTargets() )
         return restorePicks();
 
     bool overrideLocksNow = m_editFrame->GetOverrideLocks();
@@ -3861,7 +3876,7 @@ bool BLOCK_DRAG_SESSION::Begin( const VECTOR2I& aOrigin, bool aPressInFlight )
         {
             routerTool->GetInterface()->SetIndependentPads( independentPads );
 
-            if( !router->StartDragging( grabPoint->GetPosition(), routerSet, PNS::DM_BLOCK ) )
+            if( !router->StartDragging( grabOrigin, routerSet, PNS::DM_BLOCK ) )
             {
                 routerTool->GetInterface()->SetIndependentPads( {} );
                 return refuse( _( "The copper in the selection cannot be dragged." ) );
@@ -3917,14 +3932,25 @@ bool BLOCK_DRAG_SESSION::Begin( const VECTOR2I& aOrigin, bool aPressInFlight )
 
             // The first move hands the carried copper over to the router preview, so
             // the first snap cannot land on copper that is about to move
-            router->Move( grabPoint->GetPosition(), nullptr );
+            router->Move( grabOrigin, nullptr );
         }
     }
 
-    m_refParent = static_cast<BOARD_ITEM*>( grabCollection->GetParent() );
-    m_refGrid = m_grid.GetItemGrid( m_refParent );
-    m_snapConstraint = grabPoint->GetSnapConstraint();
-    m_grabStart = grabPoint->GetPosition();
+    if( grabPoint )
+    {
+        m_refParent = static_cast<BOARD_ITEM*>( grabCollection->GetParent() );
+        m_refGrid = m_grid.GetItemGrid( m_refParent );
+        m_snapConstraint = grabPoint->GetSnapConstraint();
+    }
+    else
+    {
+        m_refParent = m_rigidItems.empty() ? static_cast<BOARD_ITEM*>( m_targets.front().first->GetParent() )
+                                           : m_rigidItems.front();
+        m_refGrid = GRID_CURRENT;
+        m_snapConstraint = OBJECT_LAYERS;
+    }
+
+    m_grabStart = grabOrigin;
 
     // Keep everything that moves with the cursor out of the snap targets, the
     // way the move tool does, or the block chases its own geometry
