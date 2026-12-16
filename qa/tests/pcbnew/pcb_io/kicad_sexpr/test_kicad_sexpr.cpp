@@ -182,6 +182,148 @@ BOOST_AUTO_TEST_CASE( CoincidentDrawingsSurviveSave )
 }
 
 
+BOOST_AUTO_TEST_CASE( NumericallyEqualNamesSurviveSave )
+{
+    // StrNumCmp ties Z1 with Z01 and 1 with 01, so the writer's sets must not stop there
+    std::unique_ptr<BOARD> board =
+            kicadPlugin.LoadBoard( KI_TEST::GetPcbnewTestDataDir() + "api_kitchen_sink.kicad_pcb" );
+
+    BOOST_REQUIRE( !board->Zones().empty() );
+
+    ZONE* zone = board->Zones().front();
+    ZONE* zoneCopy = static_cast<ZONE*>( zone->Duplicate( false ) );
+
+    zone->SetZoneName( wxS( "Z1" ) );
+    zoneCopy->SetZoneName( wxS( "Z01" ) );
+    board->Add( zoneCopy );
+
+    const std::vector<PAD*> pads = board->GetPads();
+
+    BOOST_REQUIRE( !pads.empty() );
+
+    PAD* pad = pads.front();
+    PAD* padCopy = static_cast<PAD*>( pad->Duplicate( false ) );
+
+    pad->SetNumber( wxS( "1" ) );
+    padCopy->SetNumber( wxS( "01" ) );
+    pad->GetParentFootprint()->Add( padCopy );
+
+    const size_t zoneCount = board->Zones().size();
+    const size_t padCount = board->GetPads().size();
+
+    const wxString path = ( std::filesystem::temp_directory_path() / "qa_numeric_name_ties.kicad_pcb" ).string();
+
+    kicadPlugin.SaveBoard( path, *board );
+
+    std::unique_ptr<BOARD> reloaded = kicadPlugin.LoadBoard( path );
+
+    BOOST_REQUIRE( reloaded != nullptr );
+    BOOST_CHECK_EQUAL( reloaded->Zones().size(), zoneCount );
+    BOOST_CHECK_EQUAL( reloaded->GetPads().size(), padCount );
+
+    std::filesystem::remove( path.ToStdString() );
+}
+
+
+BOOST_AUTO_TEST_CASE( CoincidentCustomPadsSurviveSave )
+{
+    // Two custom padstacks that override different layers must not compare equal in the writer's set
+    std::unique_ptr<BOARD> board =
+            kicadPlugin.LoadBoard( KI_TEST::GetPcbnewTestDataDir() + "api_kitchen_sink.kicad_pcb" );
+
+    PAD* pad = nullptr;
+
+    for( PAD* candidate : board->GetPads() )
+    {
+        if( candidate->GetAttribute() == PAD_ATTRIB::PTH )
+        {
+            pad = candidate;
+            break;
+        }
+    }
+
+    BOOST_REQUIRE( pad );
+
+    pad->Padstack().SetMode( PADSTACK::MODE::CUSTOM );
+
+    PAD*           padCopy = static_cast<PAD*>( pad->Duplicate( false ) );
+    const VECTOR2I smaller = pad->GetSize( F_Cu ) / 2;
+
+    pad->SetSize( In1_Cu, smaller );
+    padCopy->SetSize( In2_Cu, smaller );
+    pad->GetParentFootprint()->Add( padCopy );
+
+    const size_t   padCount = board->GetPads().size();
+    const wxString path = ( std::filesystem::temp_directory_path() / "qa_coincident_custom_pads.kicad_pcb" ).string();
+
+    kicadPlugin.SaveBoard( path, *board );
+
+    std::unique_ptr<BOARD> reloaded = kicadPlugin.LoadBoard( path );
+
+    BOOST_REQUIRE( reloaded != nullptr );
+    BOOST_CHECK_EQUAL( reloaded->GetPads().size(), padCount );
+
+    std::filesystem::remove( path.ToStdString() );
+}
+
+
+BOOST_AUTO_TEST_CASE( CustomPadOrderIsStrict )
+{
+    // Coincident custom pads whose differences sit on layers only some of them store
+    std::unique_ptr<BOARD> board =
+            kicadPlugin.LoadBoard( KI_TEST::GetPcbnewTestDataDir() + "padstacks_complex.kicad_pcb" );
+
+    PAD* pad = nullptr;
+
+    for( PAD* candidate : board->GetPads() )
+    {
+        if( candidate->GetNumber() == wxS( "1" ) )
+            pad = candidate;
+    }
+
+    BOOST_REQUIRE( pad );
+
+    pad->Padstack().SetMode( PADSTACK::MODE::CUSTOM );
+
+    std::vector<PAD*> pads = { pad };
+
+    for( int ii = 0; ii < 4; ++ii )
+    {
+        pads.push_back( static_cast<PAD*>( pad->Duplicate( false ) ) );
+        pad->GetParentFootprint()->Add( pads.back() );
+    }
+
+    auto mm =
+            []( double aSize )
+            {
+                return VECTOR2I( pcbIUScale.mmToIU( aSize ), pcbIUScale.mmToIU( aSize ) );
+            };
+
+    pads[0]->SetSize( F_Cu, mm( 1 ) );
+    pads[0]->SetSize( In1_Cu, mm( 3 ) );
+    pads[1]->SetSize( F_Cu, mm( 3 ) );
+    pads[1]->SetSize( In1_Cu, mm( 1 ) );
+    pads[2]->SetSize( F_Cu, mm( 4 ) );
+    pads[2]->SetSize( In1_Cu, mm( 4 ) );
+    pads[2]->SetSize( In2_Cu, mm( 2 ) );
+    pads[3]->SetSize( In2_Cu, mm( 1 ) );
+    pads[4]->SetSize( In3_Cu, mm( 1 ) );
+
+    FOOTPRINT::cmp_pads less;
+
+    for( PAD* a : pads )
+    {
+        for( PAD* b : pads )
+        {
+            BOOST_CHECK( a == b ? !less( a, b ) : less( a, b ) != less( b, a ) );
+
+            for( PAD* c : pads )
+                BOOST_CHECK( !less( a, b ) || !less( b, c ) || less( a, c ) );
+        }
+    }
+}
+
+
 BOOST_AUTO_TEST_CASE( ScientificNotationLoading )
 {
     std::string dataPath = KI_TEST::GetPcbnewTestDataDir()

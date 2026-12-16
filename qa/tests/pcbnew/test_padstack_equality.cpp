@@ -20,6 +20,8 @@
 
 #include <qa_utils/wx_utils/unit_test_utils.h>
 
+#include <pcbnew_utils/board_file_utils.h>
+
 #include <board.h>
 #include <footprint.h>
 #include <pad.h>
@@ -50,6 +52,8 @@ BOOST_AUTO_TEST_CASE( CustomModeComparesInheritedLayers )
 
     BOOST_CHECK( inherits.Padstack() != overrides.Padstack() );
     BOOST_CHECK( overrides.Padstack() != inherits.Padstack() );
+    BOOST_CHECK_NE( PADSTACK::Compare( &inherits.Padstack(), &overrides.Padstack() ), 0 );
+    BOOST_CHECK_NE( PADSTACK::Compare( &overrides.Padstack(), &inherits.Padstack() ), 0 );
 }
 
 
@@ -74,6 +78,42 @@ BOOST_AUTO_TEST_CASE( ProxyPrimitiveDiffersFromCopper )
     }
 
     BOOST_CHECK( copper.Padstack() != spoke.Padstack() );
+}
+
+
+// GenCAD sorts and dedups pads on this compare, so it must be a three-way order over the layer set too
+BOOST_AUTO_TEST_CASE( CompareIsAntisymmetric )
+{
+    std::unique_ptr<BOARD>  board = KI_TEST::RequireBoardFromPcbnewQAData( "issue26109/issue26109.kicad_pcb" );
+    const std::vector<PAD*> pads = board->GetPads();
+
+    auto sign =
+            []( int aValue )
+            {
+                return ( aValue > 0 ) - ( aValue < 0 );
+            };
+
+    int checked = 0;
+    int violations = 0;
+
+    for( const PAD* a : pads )
+    {
+        for( const PAD* b : pads )
+        {
+            const int  ab = PADSTACK::Compare( &a->Padstack(), &b->Padstack() );
+            const int  ba = PADSTACK::Compare( &b->Padstack(), &a->Padstack() );
+            const bool layersDiffer = a->GetLayerSet().Seq() != b->GetLayerSet().Seq();
+
+            if( layersDiffer )
+                checked++;
+
+            if( sign( ab ) != -sign( ba ) || ( ab == 0 && layersDiffer ) )
+                violations++;
+        }
+    }
+
+    BOOST_REQUIRE_GT( checked, 0 );
+    BOOST_CHECK_EQUAL( violations, 0 );
 }
 
 

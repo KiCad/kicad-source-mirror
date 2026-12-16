@@ -993,6 +993,18 @@ int StrNumCmp( const wxString& aString1, const wxString& aString2, CMP_T aCaseSe
 }
 
 
+int StrNumCmpStrict( const wxString& aString1, const wxString& aString2 )
+{
+    if( aString1 == aString2 )
+        return 0;
+
+    if( int cmp = StrNumCmp( aString1, aString2 ) )
+        return cmp;
+
+    return aString1.Cmp( aString2 );
+}
+
+
 bool WildCompareString( const wxString& pattern, const wxString& string_to_tst, bool case_sensitive )
 {
     const wxChar* cp = nullptr;

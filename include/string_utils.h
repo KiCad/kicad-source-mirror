@@ -215,6 +215,12 @@ enum class CMP_T
 KICOMMON_API int StrNumCmp( const wxString& aString1, const wxString& aString2,
                             CMP_T aCaseSensitivity = CMP_T::CASE_SENSITIVE );
 
+/**
+ * Compare two strings like StrNumCmp(), but order different spellings of the same number,
+ * such as 1 and 01, by their characters so that only identical strings compare equal.
+ */
+KICOMMON_API int StrNumCmpStrict( const wxString& aString1, const wxString& aString2 );
+
 
 /**
  * Sort a container of wxString objects, in place, using the StrNumCmp() function.

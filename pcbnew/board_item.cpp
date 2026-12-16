@@ -452,7 +452,14 @@ bool BOARD_ITEM::ptr_cmp::operator() ( const BOARD_ITEM* a, const BOARD_ITEM* b 
         return a->Type() < b->Type();
 
     if( a->GetLayerSet() != b->GetLayerSet() )
-        return a->GetLayerSet().Seq() < b->GetLayerSet().Seq();
+    {
+        const LSEQ aLayers = a->GetLayerSet().Seq();
+        const LSEQ bLayers = b->GetLayerSet().Seq();
+
+        // Sets of different bit length can hold the same layers
+        if( aLayers != bLayers )
+            return aLayers < bLayers;
+    }
 
     if( a->m_Uuid != b->m_Uuid )       // UUIDs *should* always be unique (for valid boards anyway)
         return a->m_Uuid < b->m_Uuid;

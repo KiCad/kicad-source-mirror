@@ -4811,40 +4811,41 @@ bool FOOTPRINT::cmp_drawings::operator()( const BOARD_ITEM* itemA, const BOARD_I
 
 bool FOOTPRINT::cmp_pads::operator()( const PAD* aFirst, const PAD* aSecond ) const
 {
-    if( aFirst->GetNumber() != aSecond->GetNumber() )
-        return StrNumCmp( aFirst->GetNumber(), aSecond->GetNumber() ) < 0;
+    if( int cmp = StrNumCmpStrict( aFirst->GetNumber(), aSecond->GetNumber() ) )
+        return cmp < 0;
 
     if( std::optional<bool> cmp = cmp_points_opt( aFirst->GetFPRelativePosition(), aSecond->GetFPRelativePosition() ) )
         return *cmp;
 
     std::optional<bool> padCopperMatches;
 
-    // Pick the "most complex" padstack to iterate
-    const PAD* checkPad = aFirst;
+    auto compareLayer =
+            [&]( PCB_LAYER_ID aLayer )
+            {
+                if( aFirst->GetSize( aLayer ).x != aSecond->GetSize( aLayer ).x )
+                    padCopperMatches = aFirst->GetSize( aLayer ).x < aSecond->GetSize( aLayer ).x;
+                else if( aFirst->GetSize( aLayer ).y != aSecond->GetSize( aLayer ).y )
+                    padCopperMatches = aFirst->GetSize( aLayer ).y < aSecond->GetSize( aLayer ).y;
+                else if( aFirst->GetShape( aLayer ) != aSecond->GetShape( aLayer ) )
+                    padCopperMatches = aFirst->GetShape( aLayer ) < aSecond->GetShape( aLayer );
+            };
 
-    if( aSecond->Padstack().Mode() == PADSTACK::MODE::CUSTOM
-        || ( aSecond->Padstack().Mode() == PADSTACK::MODE::FRONT_INNER_BACK &&
-             aFirst->Padstack().Mode() == PADSTACK::MODE::NORMAL ) )
-    {
-        checkPad = aSecond;
-    }
-
-    checkPad->Padstack().ForEachUniqueLayer(
-        [&]( PCB_LAYER_ID aLayer )
-        {
-            if( aFirst->GetSize( aLayer ).x != aSecond->GetSize( aLayer ).x )
-                padCopperMatches = aFirst->GetSize( aLayer ).x < aSecond->GetSize( aLayer ).x;
-            else if( aFirst->GetSize( aLayer ).y != aSecond->GetSize( aLayer ).y )
-                padCopperMatches = aFirst->GetSize( aLayer ).y < aSecond->GetSize( aLayer ).y;
-            else if( aFirst->GetShape( aLayer ) != aSecond->GetShape( aLayer ) )
-                padCopperMatches = aFirst->GetShape( aLayer ) < aSecond->GetShape( aLayer );
-        } );
+    // One fixed layer order for every padstack mode keeps the last difference transitive
+    for( PCB_LAYER_ID layer : LSET::AllCuMask().CuStack() )
+        compareLayer( layer );
 
     if( padCopperMatches.has_value() )
         return *padCopperMatches;
 
     if( aFirst->GetLayerSet() != aSecond->GetLayerSet() )
-        return aFirst->GetLayerSet().Seq() < aSecond->GetLayerSet().Seq();
+    {
+        const LSEQ firstLayers = aFirst->GetLayerSet().Seq();
+        const LSEQ secondLayers = aSecond->GetLayerSet().Seq();
+
+        // Sets of different bit length can hold the same layers
+        if( firstLayers != secondLayers )
+            return firstLayers < secondLayers;
+    }
 
     if( aFirst->m_Uuid != aSecond->m_Uuid )
         return aFirst->m_Uuid < aSecond->m_Uuid;

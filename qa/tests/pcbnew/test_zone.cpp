@@ -782,4 +782,56 @@ BOOST_AUTO_TEST_CASE( UniqueZoneNamesAcrossABatch )
 }
 
 
+// The save order sorts zones into sets, so a copy on the same layers held in a longer bit set must not collide
+BOOST_AUTO_TEST_CASE( SaveOrderKeepsCopyWithLongerLayerSet )
+{
+    std::unique_ptr<BOARD> board = KI_TEST::RequireBoardFromPcbnewQAData( "api_kitchen_sink.kicad_pcb" );
+
+    std::set<ZONE*, ZONE::cmp_zones>           zones( board->Zones().begin(), board->Zones().end() );
+    std::set<BOARD_ITEM*, BOARD_ITEM::ptr_cmp> items( board->Zones().begin(), board->Zones().end() );
+    std::vector<std::unique_ptr<BOARD_ITEM>>   copies;
+
+    BOOST_REQUIRE_GT( zones.size(), 0 );
+
+    for( ZONE* zone : board->Zones() )
+    {
+        BASE_SET longer( PCB_LAYER_ID_COUNT + 64 );
+
+        for( PCB_LAYER_ID layer : zone->GetLayerSet() )
+            longer.set( layer );
+
+        ZONE* copy = static_cast<ZONE*>( zone->Duplicate( false ) );
+        copies.emplace_back( copy );
+        copy->SetLayerSet( LSET( longer ) );
+
+        zones.insert( copy );
+        items.insert( copy );
+    }
+
+    BOOST_CHECK_EQUAL( zones.size(), 2 * board->Zones().size() );
+    BOOST_CHECK_EQUAL( items.size(), 2 * board->Zones().size() );
+
+    const std::vector<PAD*>             boardPads = board->GetPads();
+    std::set<PAD*, FOOTPRINT::cmp_pads> pads( boardPads.begin(), boardPads.end() );
+
+    BOOST_REQUIRE_EQUAL( pads.size(), boardPads.size() );
+
+    for( PAD* pad : boardPads )
+    {
+        BASE_SET longer( PCB_LAYER_ID_COUNT + 64 );
+
+        for( PCB_LAYER_ID layer : pad->GetLayerSet() )
+            longer.set( layer );
+
+        PAD* copy = static_cast<PAD*>( pad->Duplicate( false ) );
+        copies.emplace_back( copy );
+        copy->SetLayerSet( LSET( longer ) );
+
+        pads.insert( copy );
+    }
+
+    BOOST_CHECK_EQUAL( pads.size(), 2 * boardPads.size() );
+}
+
+
 BOOST_AUTO_TEST_SUITE_END()
