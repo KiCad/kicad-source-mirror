@@ -4732,6 +4732,8 @@ int PCB_POINT_EDITOR::OnSelectionChange( const TOOL_EVENT& aEvent )
 
     REENTRANCY_GUARD guard( &m_inPointEditorTool );
 
+    std::optional<SHAPE_LINE_CHAIN> areaOutline = m_selectionTool->TakeLastAreaOutline();
+
     PCB_BASE_EDIT_FRAME* editFrame = getEditFrame<PCB_BASE_EDIT_FRAME>();
     const PCB_SELECTION& selection = m_selectionTool->GetSelection();
 
@@ -4822,7 +4824,16 @@ int PCB_POINT_EDITOR::OnSelectionChange( const TOOL_EVENT& aEvent )
     }
 
     if( blockAnchorEditingEnabled() )
+    {
         buildBlockHandles( selection );
+
+        if( areaOutline )
+        {
+            std::set<PCB_HANDLE_KEY> picked;
+            BlockDragLassoPick( pickableCollections(), *areaOutline, false, picked );
+            setPickedHandles( std::move( picked ) );
+        }
+    }
 
     if( nothingToEdit() )
         return 0;
