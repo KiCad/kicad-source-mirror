@@ -48,7 +48,8 @@ struct STEP_SOLID
     /// Outline of an extrusion with any holes it has, around the model's own origin.
     SHAPE_POLY_SET outline;
 
-    /// Centre of a cylinder or a sphere, around the model's own origin.
+    /// Where the solid sits, around the model's own origin. A cylinder stands on it, a sphere is
+    /// centred over it, and an extrusion is anchored at it with its outline already moved there.
     VECTOR2I centre;
 
     /// Radius of a cylinder or a sphere.
@@ -58,7 +59,20 @@ struct STEP_SOLID
     int bottomZ = 0;
     int topZ = 0;
 
+    /// How far the solid is tilted out of the board plane, in degrees, applied about x and then
+    /// about y. There is no angle about z: an outline is given already turned, and a cylinder or
+    /// a sphere does not notice one.
+    double tiltX = 0.0;
+    double tiltY = 0.0;
+
+    /// The height the tilt turns about, over #centre. The caller decides what a solid is anchored
+    /// at; a body of a board file is usually anchored where it meets the board.
+    int tiltAnchorZ = 0;
+
     KIGFX::COLOR4D color = KIGFX::COLOR4D::UNSPECIFIED;
+
+    /// Whether the solid stands out of the board plane, which is what gives it a tilt to apply.
+    bool IsTilted() const { return tiltX != 0.0 || tiltY != 0.0; }
 };
 
 

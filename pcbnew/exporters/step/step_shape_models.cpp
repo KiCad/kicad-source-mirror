@@ -31,6 +31,7 @@
 
 #include <BRepBuilderAPI_MakeFace.hxx>
 #include <BRepBuilderAPI_MakePolygon.hxx>
+#include <BRepBuilderAPI_Transform.hxx>
 #include <BRepPrimAPI_MakeCylinder.hxx>
 #include <BRepPrimAPI_MakePrism.hxx>
 #include <BRepAlgoAPI_Fuse.hxx>
@@ -51,9 +52,11 @@
 #include <XCAFDoc_ColorTool.hxx>
 #include <XCAFDoc_DocumentTool.hxx>
 #include <XCAFDoc_ShapeTool.hxx>
+#include <gp_Ax1.hxx>
 #include <gp_Ax2.hxx>
 #include <gp_Dir.hxx>
 #include <gp_Pnt.hxx>
+#include <gp_Trsf.hxx>
 #include <gp_Vec.hxx>
 
 
@@ -185,6 +188,27 @@ static bool wireFromChain( const SHAPE_LINE_CHAIN& aChain, int aZ, TopoDS_Wire& 
 }
 
 
+static TopoDS_Shape tiltSolid( const TopoDS_Shape& aShape, const STEP_SOLID& aSolid )
+{
+    // The y axis points the other way in a model than it does on the board
+    const gp_Pnt anchor( pcbIUScale.IUTomm( aSolid.centre.x ), pcbIUScale.IUTomm( -aSolid.centre.y ),
+                         pcbIUScale.IUTomm( aSolid.tiltAnchorZ ) );
+
+    gp_Trsf aboutX;
+    gp_Trsf aboutY;
+
+    aboutX.SetRotation( gp_Ax1( anchor, gp_Dir( 1, 0, 0 ) ), DEG2RAD( aSolid.tiltX ) );
+    aboutY.SetRotation( gp_Ax1( anchor, gp_Dir( 0, 1, 0 ) ), DEG2RAD( aSolid.tiltY ) );
+
+    // OCC applies the right hand side first, so x is tilted before y. The copy is wanted: left in
+    // place the shape would only carry a location, which AddShape() takes as a reference instead of
+    // a shape of its own, and the colour would be set on a label holding no geometry.
+    BRepBuilderAPI_Transform transform( aShape, aboutY * aboutX, true );
+
+    return transform.IsDone() ? transform.Shape() : aShape;
+}
+
+
 static TopoDS_Shape makeSolid( const STEP_SOLID& aSolid )
 {
     TopoDS_Shape shape;
@@ -269,6 +293,9 @@ static TopoDS_Shape makeSolid( const STEP_SOLID& aSolid )
         break;
     }
     }
+
+    if( !shape.IsNull() && aSolid.IsTilted() )
+        shape = tiltSolid( shape, aSolid );
 
     return shape;
 }

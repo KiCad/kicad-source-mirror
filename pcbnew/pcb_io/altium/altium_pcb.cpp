@@ -2913,6 +2913,15 @@ ALTIUM_PCB::HelperEmbedBody6Model( FOOTPRINT* aFootprint, const std::vector<STEP
         hash.add( solid.topZ );
         hash.add( std::string( solid.color.ToCSSString().ToUTF8() ) );
 
+        // Only a tilted solid is built any differently, so an upright one keeps the name it had.
+        // A tilt arrives with three decimals, which a thousandth of a degree keeps whole.
+        if( solid.IsTilted() )
+        {
+            hash.add( KiROUND( solid.tiltX * 1000.0 ) );
+            hash.add( KiROUND( solid.tiltY * 1000.0 ) );
+            hash.add( solid.tiltAnchorZ );
+        }
+
         for( int ii = 0; ii < solid.outline.OutlineCount(); ii++ )
         {
             for( const VECTOR2I& point : solid.outline.COutline( ii ).CPoints() )
@@ -3040,6 +3049,17 @@ static FP_3DMODEL makeBody6ModelSettings( const ACOMPONENTBODY6& aElem, const FO
  */
 static int solidCoveringTheRest( const std::vector<STEP_SOLID>& aSolids )
 {
+    // A tilted solid stands where its outline does not say, so the tests here cannot tell whether
+    // it is hidden in another one
+    if( std::any_of( aSolids.begin(), aSolids.end(),
+                     []( const STEP_SOLID& solid )
+                     {
+                         return solid.IsTilted();
+                     } ) )
+    {
+        return -1;
+    }
+
     if( aSolids.size() == 1 )
         return 0;
 
@@ -3145,7 +3165,6 @@ void ALTIUM_PCB::HelperConvertShapedBodies( FOOTPRINT* aFootprint, const std::ve
                 continue;
 
             solid.kind = STEP_SOLID::KIND::CYLINDER;
-            solid.centre = centre - origin;
             solid.radius = elem.modelCylinderRadius;
             solid.bottomZ = elem.standoff_height;
             solid.topZ = elem.standoff_height + elem.modelCylinderHeight;
@@ -3156,7 +3175,6 @@ void ALTIUM_PCB::HelperConvertShapedBodies( FOOTPRINT* aFootprint, const std::ve
                 continue;
 
             solid.kind = STEP_SOLID::KIND::SPHERE;
-            solid.centre = centre - origin;
             solid.radius = elem.modelSphereRadius;
             solid.bottomZ = elem.standoff_height;
             solid.topZ = elem.standoff_height + 2 * elem.modelSphereRadius;
@@ -3164,6 +3182,17 @@ void ALTIUM_PCB::HelperConvertShapedBodies( FOOTPRINT* aFootprint, const std::ve
 
         default: continue;
         }
+
+        solid.centre = centre - origin;
+
+        // A body is turned about its own position, so each solid carries the tilt the record gives
+        // it and the placement of the whole adds none of its own.
+        // TODO: that the turn is about the height MODEL.3D.DZ names is an assumption, as is the
+        // one bodyFitsExtrusion() records about the angle around z. No file we have holds a tilted
+        // shape, so a board with one is what it would take to settle either.
+        solid.tiltX = elem.modelRotation.x;
+        solid.tiltY = elem.modelRotation.y;
+        solid.tiltAnchorZ = KiROUND( elem.modelPosition.z );
 
         // A generated model carries its colour inside the file, so one has to be chosen even
         // where the record leaves it open
