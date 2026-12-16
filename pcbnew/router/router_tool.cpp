@@ -3350,7 +3350,7 @@ int ROUTER_TOOL::InlineDrag( const TOOL_EVENT& aEvent )
 
     int dragMode = aEvent.Parameter<int> ();
 
-    if( !footprints.empty() || !freePads.empty() || blockDrag )
+    if( !footprints.empty() || !freePads.empty() )
         dragMode &= ~PNS::DM_FREE_ANGLE;
 
     if( blockDrag )

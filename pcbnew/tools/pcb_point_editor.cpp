@@ -3043,7 +3043,7 @@ public:
     /// Start a drag from the handle at aOrigin. aPressInFlight says a mouse button is down, so a
     /// refusal has the rest of that press to ignore and the drag follows the button. Without it the
     /// drag runs from the keyboard instead, with the cursor free.
-    bool Begin( const VECTOR2I& aOrigin, bool aPressInFlight );
+    bool Begin( const VECTOR2I& aOrigin, bool aPressInFlight, bool aFreeAngle = false );
 
     /// Whether this drag runs from the keyboard, so motion moves it and a click places it.
     bool KeyboardDrag() const { return m_keyboardDrag; }
@@ -3520,7 +3520,7 @@ BLOCK_DRAG_SESSION::FRAME_RESULT BLOCK_DRAG_SESSION::applyFrame( const VECTOR2I&
 }
 
 
-bool BLOCK_DRAG_SESSION::Begin( const VECTOR2I& aOrigin, bool aPressInFlight )
+bool BLOCK_DRAG_SESSION::Begin( const VECTOR2I& aOrigin, bool aPressInFlight, bool aFreeAngle )
 {
     EDIT_POINTS* grabCollection = nullptr;
     EDIT_POINT*  grabPoint = nullptr;
@@ -3876,7 +3876,9 @@ bool BLOCK_DRAG_SESSION::Begin( const VECTOR2I& aOrigin, bool aPressInFlight )
         {
             routerTool->GetInterface()->SetIndependentPads( independentPads );
 
-            if( !router->StartDragging( grabOrigin, routerSet, PNS::DM_BLOCK ) )
+            int dragMode = PNS::DM_BLOCK | ( aFreeAngle ? PNS::DM_FREE_ANGLE : 0 );
+
+            if( !router->StartDragging( grabOrigin, routerSet, dragMode ) )
             {
                 routerTool->GetInterface()->SetIndependentPads( {} );
                 return refuse( _( "The copper in the selection cannot be dragged." ) );
@@ -4982,7 +4984,9 @@ int PCB_POINT_EDITOR::OnSelectionChange( const TOOL_EVENT& aEvent )
 
             block.ClearRefused();
 
-            if( blockAnchorEditingEnabled() && block.Begin( getViewControls()->GetCursorPosition( false ), false ) )
+            if( blockAnchorEditingEnabled()
+                && block.Begin( getViewControls()->GetCursorPosition( false ), false,
+                                evt->IsAction( &PCB_ACTIONS::dragFreeAngle ) ) )
             {
                 // Handled here, so the loop's catch-all does not pass it on as well
                 continue;
