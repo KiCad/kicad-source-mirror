@@ -1033,49 +1033,49 @@ private:
 
 private:
     std::shared_ptr<LIB_SYMBOL> m_me;
-    std::weak_ptr<LIB_SYMBOL>   m_parent;   ///< Use for inherited symbols.
+    std::weak_ptr<LIB_SYMBOL>   m_parent;           ///< Use for inherited symbols.
 
-    wxString            m_parentName;       ///< The name of the parent symbol or empty if root symbol.
+    wxString                    m_parentName;       ///< The name of the parent symbol or empty if root symbol.
 
-    LIB_ID              m_libId;
-    LIB_ID              m_sourceLibId;      ///< For database library symbols; the original symbol
-    timestamp_t         m_lastModDate;
+    LIB_ID                      m_libId;
+    LIB_ID                      m_sourceLibId;      ///< For database library symbols; the original symbol
+    timestamp_t                 m_lastModDate;
 
-    int                 m_unitCount;        ///< Number of units (parts) per package.
-    bool                m_unitsLocked;      ///< True if symbol has multiple units and changing one unit
-                                            ///< does not automatically change another unit.
+    int                         m_unitCount;        ///< Number of units (parts) per package.
+    bool                        m_unitsLocked;      ///< True if symbol has multiple units and changing one unit does
+                                                    ///<   not automatically change another unit.
 
-    bool                m_demorgan;         ///< True if there are two body styles: normal and De Morgan
-                                            ///< If false, the body style count is taken from m_bodyStyleNames
-                                            ///< size
+    bool                        m_demorgan;         ///< True if there are exactly two body styles: normal and
+                                                    ///<   De Morgan.  If false, the body style count is taken from
+                                                    ///<   m_bodyStyleNames size
 
-    LIBRENTRYOPTIONS    m_options;          ///< Special symbol features such as POWER or NORMAL.
+    LIBRENTRYOPTIONS            m_options;          ///< Special symbol features such as POWER or NORMAL.
 
-    LIB_ITEMS_CONTAINER m_drawings;
+    LIB_ITEMS_CONTAINER         m_drawings;
 
-    LEGACY_SYMBOL_LIB*  m_library;
-    wxString            m_name;
-    wxString            m_keyWords;         ///< Search keywords
-    wxArrayString       m_fpFilters;        ///< List of suitable footprint names for the symbol
-                                            ///< (wild card names accepted).
+    LEGACY_SYMBOL_LIB*          m_library;
+    wxString                    m_name;
+    wxString                    m_keyWords;         ///< Search keywords
+    wxArrayString               m_fpFilters;        ///< List of suitable footprint names for the symbol (potentially
+                                                    ///<   including wildcards).
 
     /// Named pin-to-pad maps owned by this symbol (issue #2282).
-    PIN_MAP_SET                       m_pinMaps;
+    PIN_MAP_SET                          m_pinMaps;
 
     /// Footprints associated with this symbol, each tied to a named pin map.  Coupled with
     /// m_pinMaps for inheritance.
-    std::vector<ASSOCIATED_FOOTPRINT> m_associatedFootprints;
+    std::vector<ASSOCIATED_FOOTPRINT>    m_associatedFootprints;
 
     /// A list of jumper pin groups, each of which is a set of pin numbers that should be jumpered
     /// together (treated as internally connected for the purposes of connectivity)
-    JUMPER_GROUP_SET                  m_jumperPinGroups;
+    JUMPER_GROUP_SET                     m_jumperPinGroups;
 
     /// Flag that this symbol should automatically treat sets of two or more pins with the same
     /// number as jumpered pin groups
-    bool                              m_duplicatePinNumbersAreJumpers;
+    bool                                 m_duplicatePinNumbersAreJumpers;
 
-    std::map<int, wxString>           m_unitDisplayNames;
-    std::vector<wxString>             m_bodyStyleNames;
+    std::map<int, wxString>              m_unitDisplayNames;
+    std::vector<wxString>                m_bodyStyleNames;
 
     // Caches for things that are expensive to compute but required every time the symbol chooser or
     // other library list is created
