@@ -839,6 +839,12 @@ void BOARD_STACKUP::FormatBoardStackup( OUTPUTFORMATTER* aFormatter, const BOARD
                            aFormatter->Quotew( layer_name ).c_str(),
                            aFormatter->Quotew( item->GetTypeName() ).c_str() );
 
+        // The reader rebuilds omitted values from a default item, so only differing ones need writing
+        BOARD_STACKUP_ITEM defaults( item->GetType() );
+
+        for( int idx = 1; idx < item->GetSublayersCount(); idx++ )
+            defaults.AddDielectricPrms( idx );
+
         // Output other parameters (in sub layer list there is at least one item)
         for( int idx = 0; idx < item->GetSublayersCount(); idx++ )
         {
@@ -862,31 +868,42 @@ void BOARD_STACKUP::FormatBoardStackup( OUTPUTFORMATTER* aFormatter, const BOARD
                 aFormatter->Print( ")" );
             }
 
-            if( item->HasMaterialValue( idx ) )
+            bool hasMaterial = item->HasMaterialValue( idx );
+
+            if( hasMaterial )
             {
                 aFormatter->Print( "(material %s)",
                                    aFormatter->Quotew( item->GetMaterial( idx ) ).c_str() );
             }
+            else if( defaults.HasMaterialValue( idx ) )
+            {
+                aFormatter->Print( "(material %s)", aFormatter->Quotew( NotSpecifiedPrm() ).c_str() );
+            }
 
-            if( item->HasEpsilonRValue() && item->HasMaterialValue( idx ) )
+            if( item->HasEpsilonRValue() && ( hasMaterial || item->GetEpsilonR( idx ) != defaults.GetEpsilonR( idx ) ) )
                 aFormatter->Print( "(epsilon_r %s)", FormatDouble2Str( item->GetEpsilonR( idx ) ).c_str() );
 
-            if( item->HasLossTangentValue() && item->HasMaterialValue( idx ) )
+            if( item->HasLossTangentValue()
+                && ( hasMaterial || item->GetLossTangent( idx ) != defaults.GetLossTangent( idx ) ) )
             {
                 aFormatter->Print( "(loss_tangent %s)",
                                    FormatDouble2Str( item->GetLossTangent( idx ) ).c_str() );
             }
 
-            if( item->HasSpecFreqValue() && item->HasMaterialValue( idx ) )
+            if( item->HasSpecFreqValue() )
             {
-                aFormatter->Print( "(spec_frequency %s)", FormatDouble2Str( item->GetSpecFreq( idx ) ).c_str() );
+                if( hasMaterial || item->GetSpecFreq( idx ) != defaults.GetSpecFreq( idx ) )
+                    aFormatter->Print( "(spec_frequency %s)", FormatDouble2Str( item->GetSpecFreq( idx ) ).c_str() );
 
-                wxString modelToken = wxT( "constant" );
+                if( hasMaterial || item->GetDielectricModel( idx ) != defaults.GetDielectricModel( idx ) )
+                {
+                    wxString modelToken = wxT( "constant" );
 
-                if( item->GetDielectricModel( idx ) == DIELECTRIC_MODEL::DJORDJEVIC_SARKAR )
-                    modelToken = wxT( "djordjevic_sarkar" );
+                    if( item->GetDielectricModel( idx ) == DIELECTRIC_MODEL::DJORDJEVIC_SARKAR )
+                        modelToken = wxT( "djordjevic_sarkar" );
 
-                aFormatter->Print( "(dielectric_model %s)", modelToken.ToStdString().c_str() );
+                    aFormatter->Print( "(dielectric_model %s)", modelToken.ToStdString().c_str() );
+                }
             }
         }
 

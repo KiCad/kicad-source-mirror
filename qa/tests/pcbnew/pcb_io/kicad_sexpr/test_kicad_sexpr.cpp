@@ -41,6 +41,7 @@
 #include <board_connected_item.h>
 #include <board_design_settings.h>
 #include <board_stackup_manager/board_stackup.h>
+#include <board_stackup_manager/stackup_predefined_prms.h>
 #include <footprint.h>
 #include <netinfo.h>
 #include <pad.h>
@@ -1095,6 +1096,57 @@ BOOST_AUTO_TEST_CASE( ParseWarningDoesNotFailTheLibrary )
     names.clear();
 
     BOOST_CHECK_THROW( kicadPlugin.FootprintEnumerate( names, libPath.string(), false ), IO_ERROR );
+}
+
+
+/**
+ * Electrical values edited in the stackup panel must survive a save when the material is left
+ * at "Not specified"
+ */
+BOOST_AUTO_TEST_CASE( StackupNotSpecifiedMaterialKeepsElectricalValues )
+{
+    std::unique_ptr<BOARD> board = kicadPlugin.LoadBoard( KI_TEST::GetPcbnewTestDataDir() + "issue22794.kicad_pcb" );
+
+    auto findItem = []( BOARD& aBoard, BOARD_STACKUP_ITEM_TYPE aType ) -> BOARD_STACKUP_ITEM*
+    {
+        for( BOARD_STACKUP_ITEM* item : aBoard.GetDesignSettings().GetStackupDescriptor().GetList() )
+        {
+            if( item->GetType() == aType )
+                return item;
+        }
+
+        return nullptr;
+    };
+
+    BOARD_STACKUP_ITEM* mask = findItem( *board, BS_ITEM_TYPE_SOLDERMASK );
+    BOARD_STACKUP_ITEM* dielectric = findItem( *board, BS_ITEM_TYPE_DIELECTRIC );
+    BOOST_REQUIRE( mask && dielectric );
+    BOOST_REQUIRE( !mask->HasMaterialValue() );
+
+    mask->SetEpsilonR( 3.8 );
+    mask->SetLossTangent( 0.025 );
+    dielectric->SetMaterial( NotSpecifiedPrm() );
+    dielectric->SetEpsilonR( 3.0 );
+    dielectric->SetLossTangent( 0.004 );
+    dielectric->SetSpecFreq( 10e9 );
+
+    std::filesystem::path tmpPath = std::filesystem::temp_directory_path()
+                                    / "stackup_not_specified_material.kicad_pcb";
+
+    kicadPlugin.SaveBoard( tmpPath.string(), *board );
+    std::unique_ptr<BOARD> reloaded = kicadPlugin.LoadBoard( tmpPath.string() );
+    std::filesystem::remove( tmpPath );
+
+    mask = findItem( *reloaded, BS_ITEM_TYPE_SOLDERMASK );
+    dielectric = findItem( *reloaded, BS_ITEM_TYPE_DIELECTRIC );
+    BOOST_REQUIRE( mask && dielectric );
+
+    BOOST_CHECK_CLOSE( mask->GetEpsilonR(), 3.8, 1e-9 );
+    BOOST_CHECK_CLOSE( mask->GetLossTangent(), 0.025, 1e-9 );
+    BOOST_CHECK_CLOSE( dielectric->GetEpsilonR(), 3.0, 1e-9 );
+    BOOST_CHECK_CLOSE( dielectric->GetLossTangent(), 0.004, 1e-9 );
+    BOOST_CHECK_CLOSE( dielectric->GetSpecFreq(), 10e9, 1e-9 );
+    BOOST_CHECK( !dielectric->HasMaterialValue() );
 }
 
 
