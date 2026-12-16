@@ -987,7 +987,7 @@ bool SCH_ITEM::operator<( const SCH_ITEM& aOther ) const
     if( Type() != aOther.Type() )
         return Type() < aOther.Type();
 
-    return ( compare( aOther ) < 0 );
+    return ( compare( aOther, ~COMPARE_FLAGS::UNIT ) < 0 );
 }
 
 

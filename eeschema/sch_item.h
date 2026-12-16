@@ -834,7 +834,7 @@ protected:
      *         zero if the object is equal to \a aOther object, or greater than 0 if the
      *         object is greater than \a aOther object.
      */
-    virtual int compare( const SCH_ITEM& aOther, int aCompareFlags = ~COMPARE_FLAGS::UNIT ) const;
+    virtual int compare( const SCH_ITEM& aOther, int aCompareFlags ) const;
 
 private:
     friend class CONNECTION_GRAPH;

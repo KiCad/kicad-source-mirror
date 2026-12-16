@@ -1014,8 +1014,7 @@ protected:
      *   - Fields
      *   - Attributes
      */
-    int compare( const SCH_ITEM& aOther,
-                 int aCompareFlags = ~( COMPARE_FLAGS::UUID | COMPARE_FLAGS::UNIT ) ) const override;
+    int compare( const SCH_ITEM& aOther, int aCompareFlags ) const override;
 
 private:
     // We create a different set parent function for this class, so we hide the inherited one.
