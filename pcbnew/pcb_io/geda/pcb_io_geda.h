@@ -91,6 +91,11 @@ public:
                                               bool                               aKeepUUID = false,
                                               const std::map<std::string, UTF8>* aProperties = nullptr ) override;
 
+    const FOOTPRINT* GetEnumeratedFootprint( const wxString& aLibraryPath, const wxString& aFootprintName,
+                                             const std::map<std::string, UTF8>* aProperties = nullptr ) override;
+
+    bool CachesEnumeratedFootprints() const override { return true; }
+
     void FootprintDelete( const wxString& aLibraryPath, const wxString& aFootprintName,
                           const std::map<std::string, UTF8>* aProperties = nullptr ) override;
 

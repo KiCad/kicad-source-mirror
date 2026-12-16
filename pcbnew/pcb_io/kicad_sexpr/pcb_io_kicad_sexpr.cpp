@@ -98,7 +98,7 @@ void FP_CACHE::Save( FOOTPRINT* aFootprintFilter )
 {
     m_cache_timestamp = 0;
 
-    if( !m_lib_path.DirExists() && !m_lib_path.Mkdir() )
+    if( !m_lib_path.DirExists() && !m_lib_path.Mkdir( wxS_DIR_DEFAULT, wxPATH_MKDIR_FULL ) )
         THROW_IO_ERRORF( _( "Cannot create footprint library '%s'." ), m_lib_raw_path );
 
     if( !m_lib_path.IsDirWritable() )
@@ -4183,11 +4183,15 @@ void PCB_IO_KICAD_SEXPR::FootprintSave( const wxString& aLibraryPath, const FOOT
     {
         if( !m_cache->Exists() )
         {
+            // Nobody can agree to create it headless, and returning would pass for a save
+            if( !Pgm().IsGUI() )
+                THROW_IO_ERRORF( _( "Library '%s' does not exist." ), libPath );
+
             const wxString msg = wxString::Format( _( "Library '%s' does not exist.\n"
                                                       "Would you like to create it?"),
                                                       libPath );
 
-            if( !Pgm().IsGUI() || wxMessageBox( msg, _( "Library Not Found" ), wxYES_NO | wxICON_QUESTION ) != wxYES )
+            if( wxMessageBox( msg, _( "Library Not Found" ), wxYES_NO | wxICON_QUESTION ) != wxYES )
                 return;
 
             // Save throws its own IO_ERROR on failure, so no need to recreate here

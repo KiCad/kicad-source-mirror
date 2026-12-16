@@ -102,20 +102,18 @@ void FOOTPRINT_LIBRARY_ADAPTER::enumerateLibrary( LIB_DATA* aLib, const wxString
             if( !cached )
                 continue;
 
+            std::unique_ptr<const FOOTPRINT> owned( pluginCaches ? nullptr : cached );
+
             // Preserve disk UUIDs in the cache that serves keep-UUID loads
-            FOOTPRINT* footprint = static_cast<FOOTPRINT*>( cached->Clone() );
+            std::unique_ptr<FOOTPRINT> footprint( static_cast<FOOTPRINT*>( cached->Clone() ) );
             footprint->SetParent( nullptr );
             footprint->SetParentGroup( nullptr );
             footprint->ClearAllNets();
 
-            // For non-caching plugins, delete the allocated footprint now that we've cloned it
-            if( !pluginCaches )
-                delete cached;
-
             LIB_ID id = footprint->GetFPID();
             id.SetLibNickname( nickname );
             footprint->SetFPID( id );
-            footprints.emplace_back( footprint );
+            footprints.emplace_back( std::move( footprint ) );
         }
         catch( IO_ERROR& e )
         {

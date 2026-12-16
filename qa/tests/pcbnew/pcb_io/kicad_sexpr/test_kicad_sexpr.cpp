@@ -1344,4 +1344,23 @@ BOOST_AUTO_TEST_CASE( Issue25820_PadRepeatedNetAssignment )
 }
 
 
+// The first failed load caches the missing library, so the second save must still throw
+BOOST_AUTO_TEST_CASE( HeadlessSaveToMissingLibraryThrows )
+{
+    KI_TEST::SCOPED_TEMP_DIR temp( wxS( "fp_missing_lib" ) );
+    const wxString           libPath = wxString::FromUTF8( ( temp.Path() / "missing.pretty" ).string() );
+
+    std::filesystem::path source = std::filesystem::path( KI_TEST::GetTestDataRootDir() ) / "libraries"
+                                   / "Resistor_SMD.pretty" / "R_0402_1005Metric.kicad_mod";
+
+    wxString                    name;
+    std::unique_ptr<FOOTPRINT>  footprint = kicadPlugin.ImportFootprint( wxString( source.string() ), name );
+    std::map<std::string, UTF8> props{ { "skip_cache_validation", "" } };
+
+    BOOST_REQUIRE( footprint );
+    BOOST_CHECK_THROW( kicadPlugin.FootprintSave( libPath, footprint.get(), &props ), IO_ERROR );
+    BOOST_CHECK_THROW( kicadPlugin.FootprintSave( libPath, footprint.get(), &props ), IO_ERROR );
+}
+
+
 BOOST_AUTO_TEST_SUITE_END()

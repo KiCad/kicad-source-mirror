@@ -20,8 +20,10 @@
 
 #include <qa_utils/wx_utils/unit_test_utils.h>
 #include <boost/test/data/test_case.hpp>
+#include <qa_utils/file_utils.h>
 
 #include <cstring>
+#include <filesystem>
 
 #include <wx/filename.h>
 #include <wx/wfstream.h>
@@ -32,6 +34,7 @@
 #include <wildcards_and_files_ext.h>
 #include <pcbnew/pcb_io/pcb_io.h>
 #include <pcbnew/pcb_io/pcb_io_mgr.h>
+#include <reporter.h>
 
 
 BOOST_AUTO_TEST_SUITE( IOMGR )
@@ -350,6 +353,82 @@ BOOST_AUTO_TEST_CASE( NestedTableRejectedByConvertLibrary )
     BOOST_CHECK( !wxFileName::DirExists( outLib.GetFullPath() ) );
 
     wxRemoveFile( table.GetFullPath() );
+}
+
+
+BOOST_AUTO_TEST_SUITE_END()
+
+
+// ConvertLibrary freed footprints a caching plugin still owned, so its cache freed them again
+BOOST_AUTO_TEST_SUITE( ConvertLibraryOwnership )
+
+
+BOOST_AUTO_TEST_CASE( CachedFootprintsStayWithPlugin )
+{
+    const std::filesystem::path source =
+            std::filesystem::path( KI_TEST::GetTestDataRootDir() ) / "libraries" / "Resistor_SMD.pretty";
+
+    BOOST_REQUIRE_EQUAL( PCB_IO_MGR::GuessPluginTypeFromLibPath( FromFsPath( source ) ), PCB_IO_MGR::KICAD_SEXP );
+    BOOST_REQUIRE(
+            IO_RELEASER<PCB_IO>( PCB_IO_MGR::FindPlugin( PCB_IO_MGR::KICAD_SEXP ) )->CachesEnumeratedFootprints() );
+
+    KI_TEST::SCOPED_TEMP_DIR    temp( "kicad_qa_convert_cached" );
+    const std::filesystem::path target = temp.Path() / "converted.pretty";
+
+    BOOST_CHECK( PCB_IO_MGR::ConvertLibrary( {}, FromFsPath( source ), FromFsPath( target ), nullptr ) );
+    BOOST_CHECK( std::filesystem::exists( target / "R_0603_1608Metric.kicad_mod" ) );
+}
+
+
+// An extensionless output path is the library directory itself
+BOOST_AUTO_TEST_CASE( ConvertLibraryCreatesExtensionlessTarget )
+{
+    const std::filesystem::path dataDir =
+            std::filesystem::path( KI_TEST::GetPcbnewTestDataDir() ) / "plugins" / "altium" / "pcblib";
+    const std::filesystem::path source = dataDir / "Tracks.v6.PcbLib";
+
+    KI_TEST::SCOPED_TEMP_DIR    temp( "kicad_qa_convert_extensionless" );
+    const std::filesystem::path target = temp.Path() / "converted";
+
+    BOOST_REQUIRE( PCB_IO_MGR::ConvertLibrary( {}, FromFsPath( source ), FromFsPath( target ), nullptr ) );
+
+    for( const auto& expected : std::filesystem::directory_iterator( dataDir / "Tracks.pretty" ) )
+        BOOST_CHECK_MESSAGE( std::filesystem::exists( target / expected.path().filename() ), expected.path() );
+}
+
+
+BOOST_AUTO_TEST_CASE( ConvertLibraryCreatesMissingParents )
+{
+    const std::filesystem::path dataDir =
+            std::filesystem::path( KI_TEST::GetPcbnewTestDataDir() ) / "plugins" / "altium" / "pcblib";
+    const std::filesystem::path source = dataDir / "Tracks.v6.PcbLib";
+
+    KI_TEST::SCOPED_TEMP_DIR    temp( "kicad_qa_convert_parents" );
+    const std::filesystem::path target = temp.Path() / "missing" / "parent" / "converted.pretty";
+
+    BOOST_REQUIRE( PCB_IO_MGR::ConvertLibrary( {}, FromFsPath( source ), FromFsPath( target ), nullptr ) );
+
+    for( const auto& expected : std::filesystem::directory_iterator( dataDir / "Tracks.pretty" ) )
+        BOOST_CHECK_MESSAGE( std::filesystem::exists( target / expected.path().filename() ), expected.path() );
+}
+
+
+// One malformed gEDA footprint aborted the conversion before any valid footprint was saved
+BOOST_AUTO_TEST_CASE( ConvertLibrarySkipsMalformedGedaFootprint )
+{
+    const std::filesystem::path source =
+            std::filesystem::path( KI_TEST::GetPcbnewTestDataDir() ) / "plugins" / "geda" / "tru-hole";
+
+    BOOST_REQUIRE_EQUAL( PCB_IO_MGR::GuessPluginTypeFromLibPath( FromFsPath( source ) ), PCB_IO_MGR::GEDA_PCB );
+
+    KI_TEST::SCOPED_TEMP_DIR    temp( "kicad_qa_convert_geda" );
+    const std::filesystem::path target = temp.Path() / "converted.pretty";
+    WX_STRING_REPORTER          reporter;
+
+    BOOST_CHECK( PCB_IO_MGR::ConvertLibrary( {}, FromFsPath( source ), FromFsPath( target ), &reporter ) );
+    BOOST_CHECK( std::filesystem::exists( target / "TO220.kicad_mod" ) );
+    BOOST_CHECK( !std::filesystem::exists( target / "TO220W.kicad_mod" ) );
+    BOOST_CHECK_MESSAGE( reporter.GetMessages().Contains( wxS( "TO220W.fp" ) ), reporter.GetMessages() );
 }
 
 

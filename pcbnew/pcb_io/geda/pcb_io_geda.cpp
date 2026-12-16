@@ -333,6 +333,9 @@ FOOTPRINT* GPCB_FPL_CACHE::parseFOOTPRINT( LINE_READER* aLineReader )
     parseParameters( parameters, aLineReader );
     paramCnt = parameters.GetCount();
 
+    if( parameters.IsEmpty() )
+        THROW_IO_ERRORF( _( "Unexpected end of file in '%s'." ), aLineReader->GetSource() );
+
     /* From the Geda PCB documentation, valid Element definitions:
      *   Element [SFlags "Desc" "Name" "Value" MX MY TX TY TDir TScale TSFlags]
      *   Element (NFlags "Desc" "Name" "Value" MX MY TX TY TDir TScale TNFlags)
@@ -737,6 +740,10 @@ void GPCB_FPL_CACHE::parseParameters( wxArrayString& aParameterList, LINE_READER
         case '\r':
             // Element descriptions can span multiple lines.
             line = aLineReader->ReadLine();
+
+            if( !line )
+                THROW_IO_ERRORF( _( "Unexpected end of file in '%s'." ), aLineReader->GetSource() );
+
             KI_FALLTHROUGH;
 
         case '\t':
@@ -851,7 +858,8 @@ void PCB_IO_GEDA::init( const std::map<std::string, UTF8>* aProperties )
 
 void PCB_IO_GEDA::validateCache( const wxString& aLibraryPath, bool checkModified )
 {
-    if( !m_cache || ( checkModified && m_cache->IsModified() ) )
+    if( !m_cache || m_cache->GetPath() != wxFileName::DirName( aLibraryPath ).GetPath()
+        || ( checkModified && m_cache->IsModified() ) )
     {
         // a spectacular episode in memory management:
         delete m_cache;
@@ -935,6 +943,14 @@ const FOOTPRINT* PCB_IO_GEDA::getFootprint( const wxString& aLibraryPath,
         return nullptr;
 
     return it->second->GetFootprint().get();
+}
+
+
+const FOOTPRINT* PCB_IO_GEDA::GetEnumeratedFootprint( const wxString& aLibraryPath, const wxString& aFootprintName,
+                                                      const std::map<std::string, UTF8>* aProperties )
+{
+    // Serve the cache the enumeration built, since reloading would throw again for any malformed file
+    return getFootprint( aLibraryPath, aFootprintName, aProperties, false );
 }
 
 

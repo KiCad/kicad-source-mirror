@@ -284,6 +284,16 @@ bool FOOTPRINT_EDIT_FRAME::SaveLibraryAs( const wxString& aLibraryPath )
         for( const wxString& fp : footprints )
         {
             const FOOTPRINT* footprint = cur->GetEnumeratedFootprint( curLibPath, fp );
+
+            // A caching plugin keeps ownership and frees the footprint with its cache
+            std::unique_ptr<const FOOTPRINT> owned( cur->CachesEnumeratedFootprints() ? nullptr : footprint );
+
+            if( !footprint )
+            {
+                THROW_IO_ERROR(
+                        wxString::Format( _( "Footprint '%s' was not found in library '%s'." ), fp, curLibPath ) );
+            }
+
             dst->FootprintSave( dstLibPath, footprint );
 
             msg = wxString::Format( _( "Footprint '%s' saved." ), fp );
