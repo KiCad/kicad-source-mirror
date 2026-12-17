@@ -503,8 +503,9 @@ wxString GetGeneratedFieldDisplayName( const wxString& aSource )
 
 bool IsGeneratedField( const wxString& aFieldName )
 {
+    // A variable can take a pin or pad number, e.g. ${NET_NAME(1)} or ${PIN_NAME(A1)}.
     // Per-thread regex.  Callers include parallel ERC/connection-graph workers.
-    thread_local wxRegEx expr( wxS( "^(\\$\\{[\\w.]*\\}|@\\{.*\\})$" ) );
+    thread_local wxRegEx expr( wxS( R"(^(\$\{[\w.]+(\([^(){}]+\))?\}|@\{.*\})$)" ) );
     return expr.Matches( aFieldName );
 }
 

@@ -72,6 +72,19 @@ struct ExpandTextVarsFixture
 
 BOOST_FIXTURE_TEST_SUITE( ExpandTextVarsTests, ExpandTextVarsFixture )
 
+BOOST_AUTO_TEST_CASE( GeneratedFieldNames )
+{
+    BOOST_CHECK( IsGeneratedField( wxS( "${NET_NAME(1)}" ) ) );
+    BOOST_CHECK( IsGeneratedField( wxS( "${PIN_NAME(A1)}" ) ) );
+    BOOST_CHECK( IsGeneratedField( wxS( "${PROPERTY.Position_X}" ) ) );
+    BOOST_CHECK( IsGeneratedField( wxS( "@{${X}+${Y}}" ) ) );
+
+    BOOST_CHECK( !IsGeneratedField( wxS( "Net ${NET_NAME(1)}" ) ) );
+    BOOST_CHECK( !IsGeneratedField( wxS( "${NET_NAME(1)}${NET_NAME(2)}" ) ) );
+    BOOST_CHECK( !IsGeneratedField( wxS( "${NET_NAME(1}" ) ) );
+}
+
+
 BOOST_AUTO_TEST_CASE( AssertionsRemainAvailableOnlyDuringRuleChecks )
 {
     for( const wxString& prefix : { wxString( "ERC_WARNING" ), wxString( "ERC_ERROR" ),

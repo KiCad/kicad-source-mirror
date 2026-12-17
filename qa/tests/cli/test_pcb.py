@@ -325,8 +325,8 @@ def test_pcb_export_bom_test_points(kitest: KiTestFixture, tmp_path: Path):
         stdout, stderr, exitcode = utils.run_and_capture([
             utils.kicad_cli(), "pcb", "export", "bom",
             "--filter", "TP*", "--filter-scope", "reference", *options,
-            "--fields", "Reference,${PROPERTY.Position_X},${PROPERTY.Position_Y},${PROPERTY.Layer}",
-            "--labels", "Reference,X,Y,Layer",
+            "--fields", "Reference,${NET_NAME(1)},${PROPERTY.Position_X},${PROPERTY.Position_Y},${PROPERTY.Layer}",
+            "--labels", "Reference,Net,X,Y,Layer",
             "-o", str(out), str(kitest.get_data_file_path(board))
         ])
         assert exitcode == 0, stdout + stderr
@@ -335,15 +335,15 @@ def test_pcb_export_bom_test_points(kitest: KiTestFixture, tmp_path: Path):
             return list(csv.reader(output))
 
     board = "pcbnew/issue24951/issue24951.kicad_pcb"
-    header = ["Reference", "X", "Y", "Layer"]
+    header = ["Reference", "Net", "X", "Y", "Layer"]
     points = [
-        ["TP1", "93.66 mm", "87.56 mm", "F.Cu"],
-        ["TP2", "93.16 mm", "84.65 mm", "F.Cu"],
-        ["TP3", "80.26 mm", "88.42 mm", "F.Cu"],
-        ["TP4", "93.92 mm", "105.82 mm", "F.Cu"],
-        ["TP5", "93.92 mm", "108.36 mm", "F.Cu"],
-        ["TP6", "82.99 mm", "93.58 mm", "F.Cu"],
-        ["TP7", "82.09 mm", "91.79 mm", "F.Cu"],
+        ["TP1", "Net-(U4-U0TXD{slash}PROG{slash}GPIO43)", "93.66 mm", "87.56 mm", "F.Cu"],
+        ["TP2", "Net-(U4-U0RXD{slash}PROG{slash}GPIO44)", "93.16 mm", "84.65 mm", "F.Cu"],
+        ["TP3", "BTN3", "80.26 mm", "88.42 mm", "F.Cu"],
+        ["TP4", "+3V3", "93.92 mm", "105.82 mm", "F.Cu"],
+        ["TP5", "GND", "93.92 mm", "108.36 mm", "F.Cu"],
+        ["TP6", "SCL", "82.99 mm", "93.58 mm", "F.Cu"],
+        ["TP7", "SDA", "82.09 mm", "91.79 mm", "F.Cu"],
     ]
 
     assert export(board, "--exclude-dnp") == [header] + [p for p in points if p[0] not in ("TP4", "TP5")]
@@ -353,8 +353,8 @@ def test_pcb_export_bom_test_points(kitest: KiTestFixture, tmp_path: Path):
     board = "pcbnew/issue26111.kicad_pcb"
     assert export(board, "--include-excluded-from-bom") == [
         header,
-        ["TP2", "165.36 mm", "102.48 mm", "B.Cu"],
-        ["TP4", "165.51 mm", "107.48 mm", "B.Cu"],
+        ["TP2", "/Debugger/SWD_TRG.~{RESET}", "165.36 mm", "102.48 mm", "B.Cu"],
+        ["TP4", "GND", "165.51 mm", "107.48 mm", "B.Cu"],
     ]
     assert export(board, "--exclude-dnp", "--include-excluded-from-bom") == [header]
 
