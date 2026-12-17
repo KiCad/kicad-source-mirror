@@ -19,6 +19,7 @@
 #  along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #
 
+import csv
 import utils
 from pathlib import Path
 import pytest
@@ -314,6 +315,48 @@ def test_pcb_export_drill( kitest: KiTestFixture,
 
     compare_filepath = kitest.get_data_file_path( "cli/basic_test/{}".format( golden_name ) )
     assert utils.textdiff_files( compare_filepath, output_drill_path, skip_line_count )
+
+
+def test_pcb_export_bom_test_points(kitest: KiTestFixture, tmp_path: Path):
+    """Export test pad locations for a fixture, including bare pads excluded per KLC F8.1."""
+    def export(board: str, *options: str):
+        out = tmp_path / "testpoints.csv"
+        out.unlink(missing_ok=True)
+        stdout, stderr, exitcode = utils.run_and_capture([
+            utils.kicad_cli(), "pcb", "export", "bom",
+            "--filter", "TP*", "--filter-scope", "reference", *options,
+            "--fields", "Reference,${PROPERTY.Position_X},${PROPERTY.Position_Y},${PROPERTY.Layer}",
+            "--labels", "Reference,X,Y,Layer",
+            "-o", str(out), str(kitest.get_data_file_path(board))
+        ])
+        assert exitcode == 0, stdout + stderr
+
+        with out.open(encoding="utf-8", newline="") as output:
+            return list(csv.reader(output))
+
+    board = "pcbnew/issue24951/issue24951.kicad_pcb"
+    header = ["Reference", "X", "Y", "Layer"]
+    points = [
+        ["TP1", "93.66 mm", "87.56 mm", "F.Cu"],
+        ["TP2", "93.16 mm", "84.65 mm", "F.Cu"],
+        ["TP3", "80.26 mm", "88.42 mm", "F.Cu"],
+        ["TP4", "93.92 mm", "105.82 mm", "F.Cu"],
+        ["TP5", "93.92 mm", "108.36 mm", "F.Cu"],
+        ["TP6", "82.99 mm", "93.58 mm", "F.Cu"],
+        ["TP7", "82.09 mm", "91.79 mm", "F.Cu"],
+    ]
+
+    assert export(board, "--exclude-dnp") == [header] + [p for p in points if p[0] not in ("TP4", "TP5")]
+    assert export(board, "--exclude-dnp", "--include-excluded-from-bom") == [header] + points
+
+    # Both pads on this board are DNP, and TP4 is also excluded from the BOM.
+    board = "pcbnew/issue26111.kicad_pcb"
+    assert export(board, "--include-excluded-from-bom") == [
+        header,
+        ["TP2", "165.36 mm", "102.48 mm", "B.Cu"],
+        ["TP4", "165.51 mm", "107.48 mm", "B.Cu"],
+    ]
+    assert export(board, "--exclude-dnp", "--include-excluded-from-bom") == [header]
 
 
 def test_pcb_export_pos_exclude_bom(kitest: KiTestFixture, tmp_path: Path):

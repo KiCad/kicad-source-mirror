@@ -233,6 +233,18 @@ def test_sch_export_bom_variants( kitest: KiTestFixture,
     kitest.add_attachment( output_filepath )
 
 
+def test_sch_export_bom_include_excluded( kitest: KiTestFixture, tmp_path: Path ):
+    schematic = kitest.get_data_file_path( "cli/variants/variants.kicad_sch" )
+    output = tmp_path / "jumpers.csv"
+    stdout, stderr, exitcode = utils.run_and_capture( [
+        utils.kicad_cli(), "sch", "export", "bom", "--include-excluded-from-bom",
+        "--filter", "JP*", "--fields", "Reference,Value", "-o", str( output ), str( schematic )
+    ] )
+
+    assert exitcode == 0, stdout + stderr
+    assert output.read_text( encoding="utf-8" ).splitlines() == ['"Reference","Value"', '"JP1","JUMPER"']
+
+
 def test_sch_export_bom_multi_variant_requires_placeholder( kitest: KiTestFixture ):
     """Test that multiple variants require ${VARIANT} in output path"""
     input_file = kitest.get_data_file_path( "cli/variants/variants.kicad_sch" )

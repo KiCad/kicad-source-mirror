@@ -65,6 +65,7 @@ public:
     wxString              m_filterString;
     BOM_FILTER_SCOPE      m_filterScope;
     bool                  m_excludeDNP;
+    bool                  m_includeExcludedFromBOM;
     bool                  m_groupSymbols;
 
     // Variant names to export. Empty vector means default variant only.

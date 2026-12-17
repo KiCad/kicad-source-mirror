@@ -881,6 +881,7 @@ int EESCHEMA_JOBS_HANDLER::JobExportBom( JOB* aJob )
         preset.filterScope = aBomJob->m_filterScope;
         preset.groupSymbols = aBomJob->m_groupSymbols;
         preset.excludeDNP = aBomJob->m_excludeDNP;
+        preset.includeExcludedFromBOM = aBomJob->m_includeExcludedFromBOM;
     }
 
     BOM_FMT_PRESET fmt;

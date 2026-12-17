@@ -43,6 +43,7 @@ JOB_EXPORT_BOM::JOB_EXPORT_BOM() :
     m_filterString(),
     m_filterScope( BOM_FILTER_SCOPE::REFERENCE ),
     m_excludeDNP( false ),
+    m_includeExcludedFromBOM( false ),
     m_groupSymbols( true ),
     m_variantNames()
 {

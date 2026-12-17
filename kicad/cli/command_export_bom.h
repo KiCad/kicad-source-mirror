@@ -82,10 +82,8 @@ namespace CLI
 #define ARG_EXCLUDE_DNP "--exclude-dnp"
 #define ARG_EXCLUDE_DNP_DESC _HKI( "Exclude components marked Do-Not-Populate." )
 
-#define DEPRECATED_ARG_INCLUDE_EXCLUDED_FROM_BOM "--include-excluded-from-bom"
-#define DEPRECATED_ARG_INCLUDE_EXCLUDED_FROM_BOM_DESC _HKI( "Deprecated.  Has no effect." )
-#define DEPRECATED_ARG_INCLUDE_EXCLUDED_FROM_BOM_WARNING "--include-excluded-from-bom has been deprecated as of " \
-                                                         "KiCad 10.0.0.  It will have no effect."
+#define ARG_INCLUDE_EXCLUDED_FROM_BOM "--include-excluded-from-bom"
+#define ARG_INCLUDE_EXCLUDED_FROM_BOM_DESC _HKI( "Include components marked 'Exclude from BOM'." )
 
 class EXPORT_BOM_COMMAND : public COMMAND
 {
