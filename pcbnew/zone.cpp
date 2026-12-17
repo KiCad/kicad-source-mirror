@@ -305,9 +305,15 @@ static int compareZoneOutlines( const ZONE* aFirst, const ZONE* aSecond )
 
 bool ZONE::cmp_zones::operator()( const ZONE* a, const ZONE* b ) const
 {
+    return ZONE::SortsBefore( a, b, a->GetLayerSet(), b->GetLayerSet() );
+}
+
+
+bool ZONE::SortsBefore( const ZONE* a, const ZONE* b, const LSET& aLayers, const LSET& bLayers )
+{
     // Sort zones layer by layer first
-    if( a->GetLayerSet() != b->GetLayerSet() )
-        return a->GetLayerSet().Seq() < b->GetLayerSet().Seq();
+    if( aLayers != bLayers )
+        return aLayers.Seq() < bLayers.Seq();
 
     // Separate teardrop areas from non-teardrop areas
     if( a->IsTeardropArea() != b->IsTeardropArea() )

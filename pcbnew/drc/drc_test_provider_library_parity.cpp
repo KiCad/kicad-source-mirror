@@ -129,6 +129,19 @@ LSET getBoardNormalizedLayerSet( const BOARD_ITEM* aLibItem, const BOARD* aBoard
 }
 
 
+// A board keeps only its own layers, so both sides sort on the board-reduced set.
+struct cmp_board_zones
+{
+    const BOARD* m_board;
+
+    bool operator()( const ZONE* aFirst, const ZONE* aSecond ) const
+    {
+        return ZONE::SortsBefore( aFirst, aSecond, getBoardNormalizedLayerSet( aFirst, m_board ),
+                                  getBoardNormalizedLayerSet( aSecond, m_board ) );
+    }
+};
+
+
 static bool boardLayersMatchWithInnerLayerExpansion( const LSET& aItem, const LSET& bLib,
                                                      bool aAllowCuExpansion )
 {
@@ -1157,8 +1170,10 @@ bool FOOTPRINT::FootprintNeedsUpdate( const FOOTPRINT* aLibFP, int aCompareFlags
 
     CHECKPOINT;
 
-    std::set<ZONE*, ZONE::cmp_zones> aZones( Zones().begin(), Zones().end() );
-    std::set<ZONE*, ZONE::cmp_zones> bZones( aLibFP->Zones().begin(), aLibFP->Zones().end() );
+    cmp_board_zones zoneOrder{ GetBoard() };
+
+    std::set<ZONE*, cmp_board_zones> aZones( Zones().begin(), Zones().end(), zoneOrder );
+    std::set<ZONE*, cmp_board_zones> bZones( aLibFP->Zones().begin(), aLibFP->Zones().end(), zoneOrder );
 
     if( aZones.size() != bZones.size() )
     {

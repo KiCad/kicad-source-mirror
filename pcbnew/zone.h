@@ -83,6 +83,9 @@ public:
         return aItem && aItem->Type() == PCB_ZONE_T;
     }
 
+    static bool SortsBefore( const ZONE* aFirst, const ZONE* aSecond, const LSET& aFirstLayers,
+                             const LSET& aSecondLayers );
+
     struct cmp_zones
     {
         bool operator()( const ZONE* aFirst, const ZONE* aSecond ) const;
