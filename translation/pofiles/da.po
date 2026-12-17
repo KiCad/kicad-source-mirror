@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: KiCad\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 09:40+0300\n"
+"POT-Creation-Date: 2026-12-17 16:09+0300\n"
 "PO-Revision-Date: 2026-04-24 16:25+0000\n"
 "Last-Translator: Anonymous <noreply@weblate.org>\n"
 "Language-Team: Danish <https://hosted.weblate.org/projects/kicad/v10/da/>\n"
@@ -2412,7 +2412,7 @@ msgstr "Intern fejl"
 #: common/design_block_tree_model_adapter.cpp:127 cvpcb/cvpcb_mainframe.cpp:793
 #: eeschema/dialogs/dialog_lib_fields_table.cpp:1075
 #: eeschema/generate_alias_info.cpp:41 eeschema/lib_symbol.cpp:206
-#: eeschema/lib_symbol.cpp:2798 eeschema/sch_symbol.cpp:2787
+#: eeschema/lib_symbol.cpp:2805 eeschema/sch_symbol.cpp:2787
 #: eeschema/sch_symbol.cpp:3397 eeschema/sch_symbol.cpp:3982
 #: eeschema/symbol_editor/symbol_editor.cpp:1786
 #: eeschema/symbol_viewer_frame.cpp:398 pcbnew/footprint.cpp:4979
@@ -2960,7 +2960,7 @@ msgstr "Standardfelter"
 #: eeschema/dialogs/dialog_sim_format_value.cpp:77
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:57
 #: eeschema/dialogs/panel_sym_lib_table.cpp:376
-#: eeschema/fields_grid_table.cpp:526 eeschema/lib_symbol.cpp:2789
+#: eeschema/fields_grid_table.cpp:526 eeschema/lib_symbol.cpp:2796
 #: eeschema/sch_symbol.cpp:1493 eeschema/sch_symbol.cpp:2746
 #: eeschema/sch_symbol.cpp:2795 eeschema/sch_symbol.cpp:3971
 #: eeschema/sim/simulator_frame_ui.cpp:754
@@ -6927,7 +6927,7 @@ msgstr "Netinspektør"
 msgid "Screen"
 msgstr "Skærm"
 
-#: common/eda_item.cpp:448 eeschema/lib_symbol.cpp:2792
+#: common/eda_item.cpp:448 eeschema/lib_symbol.cpp:2799
 #: eeschema/sch_symbol.cpp:2783 eeschema/widgets/search_handlers.cpp:162
 #: pcbnew/build_BOM_from_board.cpp:109
 #: pcbnew/dialogs/dialog_board_reannotate_base.cpp:142
@@ -10200,7 +10200,7 @@ msgstr "Standard redigering"
 #: common/settings/bom_settings.cpp:126 common/settings/bom_settings.cpp:149
 #: common/settings/bom_settings.cpp:168 common/settings/bom_settings.cpp:188
 #: eeschema/dialogs/dialog_rescue_each.cpp:125
-#: eeschema/dialogs/dialog_sim_model_base.cpp:274 eeschema/lib_symbol.cpp:2786
+#: eeschema/dialogs/dialog_sim_model_base.cpp:274 eeschema/lib_symbol.cpp:2793
 #: eeschema/sch_symbol.cpp:2743 eeschema/sch_symbol.cpp:2792
 #: eeschema/sch_symbol.cpp:3968 eeschema/widgets/search_handlers.cpp:160
 #: eeschema/widgets/search_handlers.cpp:259
@@ -10222,7 +10222,7 @@ msgstr "Grupperet efter værdi og fodaftryk"
 #: eeschema/dialogs/dialog_sheet_properties_base.cpp:128
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:201
 #: eeschema/dialogs/dialog_update_from_pcb_base.cpp:77
-#: eeschema/lib_symbol.cpp:2829 eeschema/menubar.cpp:162
+#: eeschema/lib_symbol.cpp:2836 eeschema/menubar.cpp:162
 #: eeschema/sch_rule_area.cpp:472 eeschema/sch_sheet.cpp:2154
 #: eeschema/sch_symbol.cpp:4036 eeschema/tools/sch_edit_tool.cpp:763
 #: pcbnew/footprint.cpp:4989 pcbnew/tools/edit_tool.cpp:560
@@ -14603,7 +14603,7 @@ msgstr "Vis syntakshjælpsvindue"
 #: eeschema/dialogs/dialog_lib_symbol_properties_base.cpp:31
 #: eeschema/dialogs/dialog_sheet_properties_base.cpp:33
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:28
-#: eeschema/lib_symbol.cpp:2784 eeschema/sch_symbol.cpp:3966
+#: eeschema/lib_symbol.cpp:2791 eeschema/sch_symbol.cpp:3966
 #: eeschema/widgets/sch_properties_panel.cpp:436
 #: pcbnew/dialogs/dialog_footprint_properties_base.cpp:27
 #: pcbnew/dialogs/dialog_footprint_properties_fp_editor_base.cpp:27
@@ -15495,7 +15495,7 @@ msgid "Unit display names (optional):"
 msgstr "Enhedsvisningsnavne (valgfrit):"
 
 #: eeschema/dialogs/dialog_lib_symbol_properties_base.cpp:351
-#: eeschema/lib_symbol.cpp:2866
+#: eeschema/lib_symbol.cpp:2873
 msgid "Body Styles"
 msgstr "Krop-typografier"
 
@@ -20044,179 +20044,179 @@ msgstr "Importer vektorgrafikfil"
 msgid "Unit %s"
 msgstr "Enhed %s"
 
-#: eeschema/lib_symbol.cpp:957 eeschema/sch_label.cpp:871
+#: eeschema/lib_symbol.cpp:964 eeschema/sch_label.cpp:871
 #: eeschema/sch_sheet.cpp:290 eeschema/sch_symbol.cpp:2067
 msgid "Excluded from BOM"
 msgstr "Udelukket fra stykliste"
 
-#: eeschema/lib_symbol.cpp:962 eeschema/sch_label.cpp:884
+#: eeschema/lib_symbol.cpp:969 eeschema/sch_label.cpp:884
 #: eeschema/sch_sheet.cpp:299 eeschema/sch_symbol.cpp:2076
 msgid "Excluded from board"
 msgstr "Udelukket fra printkort"
 
-#: eeschema/lib_symbol.cpp:967 eeschema/sch_label.cpp:897
+#: eeschema/lib_symbol.cpp:974 eeschema/sch_label.cpp:897
 #: eeschema/sch_sheet.cpp:308 eeschema/sch_symbol.cpp:2085
 msgid "Excluded from simulation"
 msgstr "Udelukket fra simulering"
 
-#: eeschema/lib_symbol.cpp:972 eeschema/sch_label.cpp:910
+#: eeschema/lib_symbol.cpp:979 eeschema/sch_label.cpp:910
 #: eeschema/sch_sheet.cpp:317 eeschema/sch_sheet.cpp:1020
 #: eeschema/sch_symbol.cpp:2094 eeschema/sch_symbol.cpp:2721
 #: eeschema/widgets/search_handlers.cpp:170 pcbnew/footprint.cpp:2260
 msgid "DNP"
 msgstr "DNP"
 
-#: eeschema/lib_symbol.cpp:2247
+#: eeschema/lib_symbol.cpp:2254
 msgid "Power flag differs."
 msgstr "Strømflag er forskelligt."
 
-#: eeschema/lib_symbol.cpp:2256
+#: eeschema/lib_symbol.cpp:2263
 msgid "Unit count differs."
 msgstr "Enhedsantal er forskelligt."
 
-#: eeschema/lib_symbol.cpp:2302
+#: eeschema/lib_symbol.cpp:2309
 #: pcbnew/drc/drc_test_provider_library_parity.cpp:963
 msgid "Graphic item count differs."
 msgstr "Grafisk elementantal er forskelligt."
 
-#: eeschema/lib_symbol.cpp:2314
+#: eeschema/lib_symbol.cpp:2321
 #, c-format
 msgid "Graphic item differs: %s; %s."
 msgstr "Grafisk element er forskelligt: %s; %s."
 
-#: eeschema/lib_symbol.cpp:2361
+#: eeschema/lib_symbol.cpp:2368
 #, c-format
 msgid "Extra pin in schematic symbol: %s."
 msgstr "Ekstra pin i skemaets symbol: %s."
 
-#: eeschema/lib_symbol.cpp:2369
+#: eeschema/lib_symbol.cpp:2376
 #, c-format
 msgid "Pin %s differs: %s; %s"
 msgstr "Pin %s er forskellig: %s; %s"
 
-#: eeschema/lib_symbol.cpp:2382
+#: eeschema/lib_symbol.cpp:2389
 #, c-format
 msgid "Missing pin in schematic symbol: %s."
 msgstr "Manglende pin i skemaets symbol: %s."
 
-#: eeschema/lib_symbol.cpp:2401
+#: eeschema/lib_symbol.cpp:2408
 #, c-format
 msgid "Extra field in schematic symbol: %s."
 msgstr "Ekstra felt i skemaets symbol: %s."
 
-#: eeschema/lib_symbol.cpp:2434
+#: eeschema/lib_symbol.cpp:2441
 #, c-format
 msgid "Field '%s' differs: %s; %s."
 msgstr "Felt '%s' er forskelligt: %s; %s."
 
-#: eeschema/lib_symbol.cpp:2455
+#: eeschema/lib_symbol.cpp:2462
 #, c-format
 msgid "Missing field in schematic symbol: %s."
 msgstr "Manglende felt i skemaets symbol: %s."
 
-#: eeschema/lib_symbol.cpp:2465
+#: eeschema/lib_symbol.cpp:2472
 msgid "Footprint filter count differs."
 msgstr "Antal fodaftrykfiltre er forskelligt."
 
-#: eeschema/lib_symbol.cpp:2477
+#: eeschema/lib_symbol.cpp:2484
 msgid "Footprint filters differ."
 msgstr "Fodaftrykfiltre er forskellige."
 
-#: eeschema/lib_symbol.cpp:2488
+#: eeschema/lib_symbol.cpp:2495
 msgid "Symbol keywords differ."
 msgstr "Symbolnøgleord er forskellige."
 
-#: eeschema/lib_symbol.cpp:2497
+#: eeschema/lib_symbol.cpp:2504
 msgid "Symbol pin name offsets differ."
 msgstr "Symbols pin-navneforskydelse er forskellig."
 
-#: eeschema/lib_symbol.cpp:2508
+#: eeschema/lib_symbol.cpp:2515
 msgid "Show pin names settings differ."
 msgstr "Indstillingerne for vis pin-navne er forskellige."
 
-#: eeschema/lib_symbol.cpp:2517
+#: eeschema/lib_symbol.cpp:2524
 msgid "Show pin numbers settings differ."
 msgstr "Indstillingerne for vis pin-numre er forskellige."
 
-#: eeschema/lib_symbol.cpp:2526
+#: eeschema/lib_symbol.cpp:2533
 msgid "Exclude from simulation settings differ."
 msgstr "Indstillingerne for udeluk fra simulering er forskellige."
 
-#: eeschema/lib_symbol.cpp:2535
+#: eeschema/lib_symbol.cpp:2542
 msgid "Exclude from bill of materials settings differ."
 msgstr "Indstillingerne for udeluk fra stykliste er forskellige."
 
-#: eeschema/lib_symbol.cpp:2544
+#: eeschema/lib_symbol.cpp:2551
 msgid "Exclude from board settings differ."
 msgstr "Indstillingerne for udeluk fra printkort er forskellige."
 
-#: eeschema/lib_symbol.cpp:2553
+#: eeschema/lib_symbol.cpp:2560
 msgid "Exclude from position files settings differ."
 msgstr "Symbolbeskrivelse"
 
-#: eeschema/lib_symbol.cpp:2795 eeschema/symbol_editor/symbol_editor.cpp:1787
+#: eeschema/lib_symbol.cpp:2802 eeschema/symbol_editor/symbol_editor.cpp:1787
 msgid "Datasheet"
 msgstr "Dataark"
 
-#: eeschema/lib_symbol.cpp:2802
+#: eeschema/lib_symbol.cpp:2809
 msgid "Symbol Definition"
 msgstr "Symboldefinition"
 
-#: eeschema/lib_symbol.cpp:2804
+#: eeschema/lib_symbol.cpp:2811
 msgid "Define as Power Symbol"
 msgstr "Definer som strømsymbol"
 
-#: eeschema/lib_symbol.cpp:2808
+#: eeschema/lib_symbol.cpp:2815
 msgid "Define as Local Power Symbol"
 msgstr "Definer som lokalt strømsymbol"
 
-#: eeschema/lib_symbol.cpp:2813
+#: eeschema/lib_symbol.cpp:2820
 msgid "Pin Display"
 msgstr "Pin-visning"
 
-#: eeschema/lib_symbol.cpp:2815
+#: eeschema/lib_symbol.cpp:2822
 msgid "Show Pin Number"
 msgstr "Vis pin-nummer"
 
-#: eeschema/lib_symbol.cpp:2818
+#: eeschema/lib_symbol.cpp:2825
 msgid "Show Pin Name"
 msgstr "Vis pin-navn"
 
-#: eeschema/lib_symbol.cpp:2821
+#: eeschema/lib_symbol.cpp:2828
 msgid "Place Pin Names Inside"
 msgstr "Placer pin-navne indeni"
 
-#: eeschema/lib_symbol.cpp:2825
+#: eeschema/lib_symbol.cpp:2832
 msgid "Pin Name Position Offset"
 msgstr "Pin-navns positionsforskydelse"
 
-#: eeschema/lib_symbol.cpp:2831 eeschema/tools/sch_actions.cpp:1085
+#: eeschema/lib_symbol.cpp:2838 eeschema/tools/sch_actions.cpp:1085
 msgid "Exclude from Simulation"
 msgstr "Udeluk fra simulering"
 
-#: eeschema/lib_symbol.cpp:2835 eeschema/tools/sch_actions.cpp:1091
+#: eeschema/lib_symbol.cpp:2842 eeschema/tools/sch_actions.cpp:1091
 msgid "Exclude from Board"
 msgstr "Udeluk fra printkort"
 
-#: eeschema/lib_symbol.cpp:2839 eeschema/tools/sch_actions.cpp:1079
+#: eeschema/lib_symbol.cpp:2846 eeschema/tools/sch_actions.cpp:1079
 #: pcbnew/tools/pcb_actions.cpp:572
 msgid "Exclude from Bill of Materials"
 msgstr "Udeluk fra stykliste"
 
-#: eeschema/lib_symbol.cpp:2843 eeschema/tools/sch_actions.cpp:1097
+#: eeschema/lib_symbol.cpp:2850 eeschema/tools/sch_actions.cpp:1097
 #: pcbnew/tools/pcb_actions.cpp:578
 msgid "Exclude from Position Files"
 msgstr "Symbolnøgleord"
 
-#: eeschema/lib_symbol.cpp:2848
+#: eeschema/lib_symbol.cpp:2855
 msgid "Units and Body Styles"
 msgstr "Enheder og krop-typografier"
 
-#: eeschema/lib_symbol.cpp:2850
+#: eeschema/lib_symbol.cpp:2857
 msgid "Number of Symbol Units"
 msgstr "Antal symbolenheder"
 
-#: eeschema/lib_symbol.cpp:2853
+#: eeschema/lib_symbol.cpp:2860
 msgid "Units are Interchangeable"
 msgstr "Enheder er udskiftelige"
 
@@ -27381,7 +27381,7 @@ msgstr "Træk"
 msgid "Move items while keeping their connections"
 msgstr "Flyt elementer mens forbindelser bevares"
 
-#: eeschema/tools/sch_actions.cpp:1567 eeschema/tools/sch_move_tool.cpp:3076
+#: eeschema/tools/sch_actions.cpp:1567 eeschema/tools/sch_move_tool.cpp:3078
 #: eeschema/tools/symbol_editor_move_tool.cpp:498
 msgid "Align Items to Grid"
 msgstr "Juster elementer til gitter"

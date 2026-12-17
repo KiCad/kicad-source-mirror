@@ -15,7 +15,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kicad\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 09:40+0300\n"
+"POT-Creation-Date: 2026-12-17 16:09+0300\n"
 "PO-Revision-Date: 2026-12-17 08:10+0000\n"
 "Last-Translator: 2tama3 <2tama3@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/kicad/v10/ja/>\n"
@@ -2416,7 +2416,7 @@ msgstr "内部エラー"
 #: common/design_block_tree_model_adapter.cpp:127 cvpcb/cvpcb_mainframe.cpp:793
 #: eeschema/dialogs/dialog_lib_fields_table.cpp:1075
 #: eeschema/generate_alias_info.cpp:41 eeschema/lib_symbol.cpp:206
-#: eeschema/lib_symbol.cpp:2798 eeschema/sch_symbol.cpp:2787
+#: eeschema/lib_symbol.cpp:2805 eeschema/sch_symbol.cpp:2787
 #: eeschema/sch_symbol.cpp:3397 eeschema/sch_symbol.cpp:3982
 #: eeschema/symbol_editor/symbol_editor.cpp:1786
 #: eeschema/symbol_viewer_frame.cpp:398 pcbnew/footprint.cpp:4979
@@ -2964,7 +2964,7 @@ msgstr "既定値のフィールド"
 #: eeschema/dialogs/dialog_sim_format_value.cpp:77
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:57
 #: eeschema/dialogs/panel_sym_lib_table.cpp:376
-#: eeschema/fields_grid_table.cpp:526 eeschema/lib_symbol.cpp:2789
+#: eeschema/fields_grid_table.cpp:526 eeschema/lib_symbol.cpp:2796
 #: eeschema/sch_symbol.cpp:1493 eeschema/sch_symbol.cpp:2746
 #: eeschema/sch_symbol.cpp:2795 eeschema/sch_symbol.cpp:3971
 #: eeschema/sim/simulator_frame_ui.cpp:754
@@ -4250,7 +4250,8 @@ msgstr "各々のアイテム 色を上書き"
 msgid ""
 "Show all items in their default color even if they have specific colors set "
 "in their properties."
-msgstr "プロパティで色が設定されていた場合でも既定色ですべてのアイテムを表示する。"
+msgstr ""
+"プロパティで色が設定されていた場合でも既定色ですべてのアイテムを表示する。"
 
 #: common/dialogs/panel_color_settings_base.cpp:43
 msgid "Open Theme Folder"
@@ -6144,8 +6145,8 @@ msgid ""
 "previous step.  Any tables that cannot be imported will be created with the "
 "default KiCad libraries."
 msgstr ""
-"ライブラリテーブルは、前の手順で選択した版数からインポートされます。"
-"インポートできないテーブルは、既定のKiCadライブラリを使用して作成されます。"
+"ライブラリテーブルは、前の手順で選択した版数からインポートされます。インポー"
+"トできないテーブルは、既定のKiCadライブラリを使用して作成されます。"
 
 #: common/dialogs/panel_startwizard_libraries_base.cpp:53
 msgid "Migrate built-in libraries to the latest version (recommended)"
@@ -6923,7 +6924,7 @@ msgstr "ネット インスペクター"
 msgid "Screen"
 msgstr "画面"
 
-#: common/eda_item.cpp:448 eeschema/lib_symbol.cpp:2792
+#: common/eda_item.cpp:448 eeschema/lib_symbol.cpp:2799
 #: eeschema/sch_symbol.cpp:2783 eeschema/widgets/search_handlers.cpp:162
 #: pcbnew/build_BOM_from_board.cpp:109
 #: pcbnew/dialogs/dialog_board_reannotate_base.cpp:142
@@ -10215,7 +10216,7 @@ msgstr "既定の編集"
 #: common/settings/bom_settings.cpp:126 common/settings/bom_settings.cpp:149
 #: common/settings/bom_settings.cpp:168 common/settings/bom_settings.cpp:188
 #: eeschema/dialogs/dialog_rescue_each.cpp:125
-#: eeschema/dialogs/dialog_sim_model_base.cpp:274 eeschema/lib_symbol.cpp:2786
+#: eeschema/dialogs/dialog_sim_model_base.cpp:274 eeschema/lib_symbol.cpp:2793
 #: eeschema/sch_symbol.cpp:2743 eeschema/sch_symbol.cpp:2792
 #: eeschema/sch_symbol.cpp:3968 eeschema/widgets/search_handlers.cpp:160
 #: eeschema/widgets/search_handlers.cpp:259
@@ -10237,7 +10238,7 @@ msgstr "値とフットプリントによるグループ化"
 #: eeschema/dialogs/dialog_sheet_properties_base.cpp:128
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:201
 #: eeschema/dialogs/dialog_update_from_pcb_base.cpp:77
-#: eeschema/lib_symbol.cpp:2829 eeschema/menubar.cpp:162
+#: eeschema/lib_symbol.cpp:2836 eeschema/menubar.cpp:162
 #: eeschema/sch_rule_area.cpp:472 eeschema/sch_sheet.cpp:2154
 #: eeschema/sch_symbol.cpp:4036 eeschema/tools/sch_edit_tool.cpp:763
 #: pcbnew/footprint.cpp:4989 pcbnew/tools/edit_tool.cpp:560
@@ -13158,8 +13159,8 @@ msgstr ""
 "\n"
 "部品表ツールは、設計内のすべての部品を一覧にした部品表(BOM)を作成します。\n"
 "\n"
-"このツールは外部スクリプトを使用して、目的の出力形式でを部品表(BOM)生成します"
-"。別のスクリプトを選択すると、部品表(BOM)の書式が変わります。\n"
+"このツールは外部スクリプトを使用して、目的の出力形式でを部品表(BOM)生成しま"
+"す。別のスクリプトを選択すると、部品表(BOM)の書式が変わります。\n"
 "\n"
 "部品表の生成の生成の詳細については、回路図 エディターのマニュアルに記載されて"
 "います。\n"
@@ -13167,8 +13168,8 @@ msgstr ""
 "# 2. 使用方法\n"
 "\n"
 "**部品表(BOM)ジェネレーター スクリプト**のリストからジェネレーター スクリプト"
-"を選択します。選択したジェネレーターの詳細がダイアログの右側に表示されます"
-"。\n"
+"を選択します。選択したジェネレーターの詳細がダイアログの右側に表示されま"
+"す。\n"
 "\n"
 "**生成** ボタンをクリックすると、選択したジェネレーターで部品表(BOM)ファイル"
 "を作成します。\n"
@@ -13177,22 +13178,22 @@ msgstr ""
 "インストールされた追加のスクリプトは、**+** ボタンでリストに追加できます。\n"
 "\n"
 "**注:** Windowsでは、追加のオプション **コンソール ウィンドウを表示する**があ"
-"ります。このオプションをオフにすると、部品表(BOM)ジェネレータは非表示の"
-"コンソール ウィンドウで実行され、出力はリダイレクトされてダイアログに出力され"
-"ます。このオプションをオンにすると、部品表(BOM)ジェネレータは独立した"
-"コンソール ウィンドウで実行されます。\n"
+"ります。このオプションをオフにすると、部品表(BOM)ジェネレータは非表示のコン"
+"ソール ウィンドウで実行され、出力はリダイレクトされてダイアログに出力されま"
+"す。このオプションをオンにすると、部品表(BOM)ジェネレータは独立したコンソー"
+"ル ウィンドウで実行されます。\n"
 "\n"
 "# 3.カスタムジェネレーターとコマンドライン\n"
 "\n"
 "内部的には、KiCadはデザイン内のすべてのコンポーネントに関する情報を含む中間"
-"ネットリスト ファイルをXMLフォーマットで作成します。部品表(BOM)"
-"ジェネレーター スクリプトは、中間ネットリスト ファイルを目的の出力形式に変換"
-"します。KiCadは部品表(BOM)ダイアログの一番下に入力されたコマンドラインに従っ"
-"て部品表(BOM)ジェネレーター スクリプトを実行します。\n"
+"ネットリスト ファイルをXMLフォーマットで作成します。部品表(BOM)ジェネレー"
+"ター スクリプトは、中間ネットリスト ファイルを目的の出力形式に変換します。"
+"KiCadは部品表(BOM)ダイアログの一番下に入力されたコマンドラインに従って部品表"
+"(BOM)ジェネレーター スクリプトを実行します。\n"
 "\n"
 "コマンドラインでファイル名のパラメータを受け付けます。各書式設定パラメーター"
-"は、プロジェクト固有のパスまたはファイル名に置き換えられます。対応している"
-"パラメーターは次のとおりです。\n"
+"は、プロジェクト固有のパスまたはファイル名に置き換えられます。対応しているパ"
+"ラメーターは次のとおりです。\n"
 "\n"
 " * `%I`: 部品表(BOM)ジェネレーターへの入力である中間ネットリスト ファイルの絶"
 "対パスとファイル名\n"
@@ -13204,8 +13205,8 @@ msgstr ""
 "KiCad はコマンドラインに適切な拡張子を自動的に追加しようとしますが、 拡張子は"
 "手動で追加する必要があるかもしれません。\n"
 "\n"
-"Pythonは部品表(BOM)ジェネレータ スクリプトに推奨されるツールですが、他の"
-"ツールも使用できます。\n"
+"Pythonは部品表(BOM)ジェネレータ スクリプトに推奨されるツールですが、他のツー"
+"ルも使用できます。\n"
 "\n"
 "## Pythonスクリプトのコマンドラインの例\n"
 "\n"
@@ -13215,13 +13216,13 @@ msgstr ""
 "python <スクリプトファイル名> <入力ファイル名> <出力ファイル名>\n"
 "```\n"
 "\n"
-"Windowsでは、CSV 部品表(BOM)に使うジェネレーター スクリプトが `C:\\Users\\u"
-"sername\\kicad\\my_python_script.py` の場合、コマンドラインは以下のようになり"
-"ます。\n"
+"Windowsでは、CSV 部品表(BOM)に使うジェネレーター スクリプトが `C:"
+"\\Users\\username\\kicad\\my_python_script.py` の場合、コマンドラインは以下の"
+"ようになります。\n"
 "\n"
 "```\n"
-"python.exe C:\\Users\\username\\kicad\\my_python_script.py \"%I\" "
-"\"%O.csv\"\n"
+"python.exe C:\\Users\\username\\kicad\\my_python_script.py \"%I\" \"%O."
+"csv\"\n"
 "```\n"
 "\n"
 "Linuxでは、CSV 部品表(BOM)に使うジェネレーター スクリプトが `/home/username/"
@@ -14618,7 +14619,7 @@ msgstr "文法のヘルプ ウィンドウを表示"
 #: eeschema/dialogs/dialog_lib_symbol_properties_base.cpp:31
 #: eeschema/dialogs/dialog_sheet_properties_base.cpp:33
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:28
-#: eeschema/lib_symbol.cpp:2784 eeschema/sch_symbol.cpp:3966
+#: eeschema/lib_symbol.cpp:2791 eeschema/sch_symbol.cpp:3966
 #: eeschema/widgets/sch_properties_panel.cpp:436
 #: pcbnew/dialogs/dialog_footprint_properties_base.cpp:27
 #: pcbnew/dialogs/dialog_footprint_properties_fp_editor_base.cpp:27
@@ -15505,7 +15506,7 @@ msgid "Unit display names (optional):"
 msgstr "ユニット表示名(任意):"
 
 #: eeschema/dialogs/dialog_lib_symbol_properties_base.cpp:351
-#: eeschema/lib_symbol.cpp:2866
+#: eeschema/lib_symbol.cpp:2873
 msgid "Body Styles"
 msgstr "ボディスタイル"
 
@@ -15941,7 +15942,8 @@ msgstr "最小ライン幅:"
 msgid ""
 "Selection of the default pen thickness used to draw items, when their "
 "thickness is set to 0."
-msgstr "太さが0に設定されている場合、アイテムを描画する既定のペンの太さを選択します。"
+msgstr ""
+"太さが0に設定されている場合、アイテムを描画する既定のペンの太さを選択します。"
 
 #: eeschema/dialogs/dialog_plot_schematic_base.cpp:137
 #: pcbnew/dialogs/dialog_plot_base.cpp:407
@@ -20053,179 +20055,179 @@ msgstr "ベクター画像ファイルをインポート"
 msgid "Unit %s"
 msgstr "ユニット %s"
 
-#: eeschema/lib_symbol.cpp:957 eeschema/sch_label.cpp:871
+#: eeschema/lib_symbol.cpp:964 eeschema/sch_label.cpp:871
 #: eeschema/sch_sheet.cpp:290 eeschema/sch_symbol.cpp:2067
 msgid "Excluded from BOM"
 msgstr "部品表(BOM)から除外"
 
-#: eeschema/lib_symbol.cpp:962 eeschema/sch_label.cpp:884
+#: eeschema/lib_symbol.cpp:969 eeschema/sch_label.cpp:884
 #: eeschema/sch_sheet.cpp:299 eeschema/sch_symbol.cpp:2076
 msgid "Excluded from board"
 msgstr "基板から除外"
 
-#: eeschema/lib_symbol.cpp:967 eeschema/sch_label.cpp:897
+#: eeschema/lib_symbol.cpp:974 eeschema/sch_label.cpp:897
 #: eeschema/sch_sheet.cpp:308 eeschema/sch_symbol.cpp:2085
 msgid "Excluded from simulation"
 msgstr "シミュレーションから除外"
 
-#: eeschema/lib_symbol.cpp:972 eeschema/sch_label.cpp:910
+#: eeschema/lib_symbol.cpp:979 eeschema/sch_label.cpp:910
 #: eeschema/sch_sheet.cpp:317 eeschema/sch_sheet.cpp:1020
 #: eeschema/sch_symbol.cpp:2094 eeschema/sch_symbol.cpp:2721
 #: eeschema/widgets/search_handlers.cpp:170 pcbnew/footprint.cpp:2260
 msgid "DNP"
 msgstr "未実装(DNP)"
 
-#: eeschema/lib_symbol.cpp:2247
+#: eeschema/lib_symbol.cpp:2254
 msgid "Power flag differs."
 msgstr "電源フラグが異なります。"
 
-#: eeschema/lib_symbol.cpp:2256
+#: eeschema/lib_symbol.cpp:2263
 msgid "Unit count differs."
 msgstr "ユニット数が異なります。"
 
-#: eeschema/lib_symbol.cpp:2302
+#: eeschema/lib_symbol.cpp:2309
 #: pcbnew/drc/drc_test_provider_library_parity.cpp:963
 msgid "Graphic item count differs."
 msgstr "図形の数が異なります。"
 
-#: eeschema/lib_symbol.cpp:2314
+#: eeschema/lib_symbol.cpp:2321
 #, c-format
 msgid "Graphic item differs: %s; %s."
 msgstr "図形のアイテムが異なります: %s; %s."
 
-#: eeschema/lib_symbol.cpp:2361
+#: eeschema/lib_symbol.cpp:2368
 #, c-format
 msgid "Extra pin in schematic symbol: %s."
 msgstr "回路図シンボルの追加ピン: %s."
 
-#: eeschema/lib_symbol.cpp:2369
+#: eeschema/lib_symbol.cpp:2376
 #, c-format
 msgid "Pin %s differs: %s; %s"
 msgstr "ピン %s が異なります: %s; %s"
 
-#: eeschema/lib_symbol.cpp:2382
+#: eeschema/lib_symbol.cpp:2389
 #, c-format
 msgid "Missing pin in schematic symbol: %s."
 msgstr "回路図シンボルにピンがない: %s."
 
-#: eeschema/lib_symbol.cpp:2401
+#: eeschema/lib_symbol.cpp:2408
 #, c-format
 msgid "Extra field in schematic symbol: %s."
 msgstr "回路図シンボルの追加フィールド: %s."
 
-#: eeschema/lib_symbol.cpp:2434
+#: eeschema/lib_symbol.cpp:2441
 #, c-format
 msgid "Field '%s' differs: %s; %s."
 msgstr "フィールド '%s' が異なります: %s; %s ."
 
-#: eeschema/lib_symbol.cpp:2455
+#: eeschema/lib_symbol.cpp:2462
 #, c-format
 msgid "Missing field in schematic symbol: %s."
 msgstr "回路図シンボルが欠損している: %s."
 
-#: eeschema/lib_symbol.cpp:2465
+#: eeschema/lib_symbol.cpp:2472
 msgid "Footprint filter count differs."
 msgstr "フットプリント フィルター数が異なります。"
 
-#: eeschema/lib_symbol.cpp:2477
+#: eeschema/lib_symbol.cpp:2484
 msgid "Footprint filters differ."
 msgstr "フットプリント フィルターが異なります。"
 
-#: eeschema/lib_symbol.cpp:2488
+#: eeschema/lib_symbol.cpp:2495
 msgid "Symbol keywords differ."
 msgstr "シンボルのキーワードが異なります。"
 
-#: eeschema/lib_symbol.cpp:2497
+#: eeschema/lib_symbol.cpp:2504
 msgid "Symbol pin name offsets differ."
 msgstr "[ピン名の位置オフセット] が異なります。"
 
-#: eeschema/lib_symbol.cpp:2508
+#: eeschema/lib_symbol.cpp:2515
 msgid "Show pin names settings differ."
 msgstr "[ピン名の表示] の設定が異なります。"
 
-#: eeschema/lib_symbol.cpp:2517
+#: eeschema/lib_symbol.cpp:2524
 msgid "Show pin numbers settings differ."
 msgstr "[ピン番号の表示] の設定が異なります。"
 
-#: eeschema/lib_symbol.cpp:2526
+#: eeschema/lib_symbol.cpp:2533
 msgid "Exclude from simulation settings differ."
 msgstr "「シミュレーションから除外」の設定が異なります。"
 
-#: eeschema/lib_symbol.cpp:2535
+#: eeschema/lib_symbol.cpp:2542
 msgid "Exclude from bill of materials settings differ."
 msgstr "'部品表(BOM)から除外' の設定が異なります。"
 
-#: eeschema/lib_symbol.cpp:2544
+#: eeschema/lib_symbol.cpp:2551
 msgid "Exclude from board settings differ."
 msgstr "「基板から除外」の設定が異なります。"
 
-#: eeschema/lib_symbol.cpp:2553
+#: eeschema/lib_symbol.cpp:2560
 msgid "Exclude from position files settings differ."
 msgstr "部品位置情報ファイル から除外する設定が異なります。"
 
-#: eeschema/lib_symbol.cpp:2795 eeschema/symbol_editor/symbol_editor.cpp:1787
+#: eeschema/lib_symbol.cpp:2802 eeschema/symbol_editor/symbol_editor.cpp:1787
 msgid "Datasheet"
 msgstr "データシート"
 
-#: eeschema/lib_symbol.cpp:2802
+#: eeschema/lib_symbol.cpp:2809
 msgid "Symbol Definition"
 msgstr "シンボルの定義"
 
-#: eeschema/lib_symbol.cpp:2804
+#: eeschema/lib_symbol.cpp:2811
 msgid "Define as Power Symbol"
 msgstr "電源シンボルとして定義"
 
-#: eeschema/lib_symbol.cpp:2808
+#: eeschema/lib_symbol.cpp:2815
 msgid "Define as Local Power Symbol"
 msgstr "ローカル電源シンボルとして定義"
 
-#: eeschema/lib_symbol.cpp:2813
+#: eeschema/lib_symbol.cpp:2820
 msgid "Pin Display"
 msgstr "ピンの表示"
 
-#: eeschema/lib_symbol.cpp:2815
+#: eeschema/lib_symbol.cpp:2822
 msgid "Show Pin Number"
 msgstr "ピン番号を表示"
 
-#: eeschema/lib_symbol.cpp:2818
+#: eeschema/lib_symbol.cpp:2825
 msgid "Show Pin Name"
 msgstr "ピン名を表示"
 
-#: eeschema/lib_symbol.cpp:2821
+#: eeschema/lib_symbol.cpp:2828
 msgid "Place Pin Names Inside"
 msgstr "ピン名を内側に配置"
 
-#: eeschema/lib_symbol.cpp:2825
+#: eeschema/lib_symbol.cpp:2832
 msgid "Pin Name Position Offset"
 msgstr "ピン名の位置オフセット"
 
-#: eeschema/lib_symbol.cpp:2831 eeschema/tools/sch_actions.cpp:1085
+#: eeschema/lib_symbol.cpp:2838 eeschema/tools/sch_actions.cpp:1085
 msgid "Exclude from Simulation"
 msgstr "シミュレーションから除外"
 
-#: eeschema/lib_symbol.cpp:2835 eeschema/tools/sch_actions.cpp:1091
+#: eeschema/lib_symbol.cpp:2842 eeschema/tools/sch_actions.cpp:1091
 msgid "Exclude from Board"
 msgstr "基板から除外"
 
-#: eeschema/lib_symbol.cpp:2839 eeschema/tools/sch_actions.cpp:1079
+#: eeschema/lib_symbol.cpp:2846 eeschema/tools/sch_actions.cpp:1079
 #: pcbnew/tools/pcb_actions.cpp:572
 msgid "Exclude from Bill of Materials"
 msgstr "部品表(BOM)から除外"
 
-#: eeschema/lib_symbol.cpp:2843 eeschema/tools/sch_actions.cpp:1097
+#: eeschema/lib_symbol.cpp:2850 eeschema/tools/sch_actions.cpp:1097
 #: pcbnew/tools/pcb_actions.cpp:578
 msgid "Exclude from Position Files"
 msgstr "部品位置情報ファイル から除外"
 
-#: eeschema/lib_symbol.cpp:2848
+#: eeschema/lib_symbol.cpp:2855
 msgid "Units and Body Styles"
 msgstr "ユニットとボディのスタイル"
 
-#: eeschema/lib_symbol.cpp:2850
+#: eeschema/lib_symbol.cpp:2857
 msgid "Number of Symbol Units"
 msgstr "シンボルユニット数"
 
-#: eeschema/lib_symbol.cpp:2853
+#: eeschema/lib_symbol.cpp:2860
 msgid "Units are Interchangeable"
 msgstr "ユニットは交換可能"
 
@@ -23798,12 +23800,11 @@ msgid ""
 "\n"
 "Do you wish to continue?"
 msgstr ""
-"読み込まれた回路図ファイルには古い版数の階層シートが含まれているため、 "
-"シンボル インスタンス データが欠落しています。  このため、回路図内の読み込ま"
-"れたすべてのシンボルに既定のインスタンス設定を使用するか、ライブラリの"
-"シンボルの設定にフォールバックします。  この回路図ファイルを使用する"
-"プロジェクトを読み込み、最新のファイル 版数に保存すると、この問題は解決します"
-"。\n"
+"読み込まれた回路図ファイルには古い版数の階層シートが含まれているため、 シンボ"
+"ル インスタンス データが欠落しています。  このため、回路図内の読み込まれたす"
+"べてのシンボルに既定のインスタンス設定を使用するか、ライブラリのシンボルの設"
+"定にフォールバックします。  この回路図ファイルを使用するプロジェクトを読み込"
+"み、最新のファイル 版数に保存すると、この問題は解決します。\n"
 "\n"
 "続けますか?"
 
@@ -26453,8 +26454,8 @@ msgid ""
 "Enabled by default for multiunit parts with interchangeable units."
 msgstr ""
 "同期ピン編集モード\n"
-"有効の場合、すべての変更 (ピン番号を除く) を他のユニットにも同時に適用します"
-"。\n"
+"有効の場合、すべての変更 (ピン番号を除く) を他のユニットにも同時に適用しま"
+"す。\n"
 "ユニットが交換可能な部品では既定で有効です。"
 
 #: eeschema/tools/sch_actions.cpp:350 eeschema/tools/sch_actions.cpp:1276
@@ -27437,7 +27438,7 @@ msgstr "ドラッグ"
 msgid "Move items while keeping their connections"
 msgstr "接続を維持しながらアイテムを移動する"
 
-#: eeschema/tools/sch_actions.cpp:1567 eeschema/tools/sch_move_tool.cpp:3076
+#: eeschema/tools/sch_actions.cpp:1567 eeschema/tools/sch_move_tool.cpp:3078
 #: eeschema/tools/symbol_editor_move_tool.cpp:498
 msgid "Align Items to Grid"
 msgstr "グリッドに揃える"
@@ -31004,7 +31005,8 @@ msgstr "側面からレンダリングします。オプション: %s"
 #, c-format
 msgid ""
 "Image background. Options: %s. Default: transparent for PNG, opaque for JPEG"
-msgstr "画像の背景。オプション: %s。既定値: PNG の場合は透明、JPEG の場合は不透明"
+msgstr ""
+"画像の背景。オプション: %s。既定値: PNG の場合は透明、JPEG の場合は不透明"
 
 #: kicad/cli/command_pcb_render.cpp:253
 #, c-format
@@ -35818,17 +35820,17 @@ msgid ""
 "Selected cells shown with the default system's coloring choice after a table "
 "refill.\n"
 msgstr ""
-"この表は、さまざまな金属や合金の電気化学的なポテンシャルの違いを示しています"
-"。正の数値の場合、行が陽極、列が陰極となります。ガルバニック腐食は、接触中お"
-"よび特定の条件下でさまざまな金属に影響を与えます。<br>\n"
-"陽極は酸化されて侵食されますが、陰極は溶解した金属でメッキされ保護されます"
-"。<br>\n"
+"この表は、さまざまな金属や合金の電気化学的なポテンシャルの違いを示していま"
+"す。正の数値の場合、行が陽極、列が陰極となります。ガルバニック腐食は、接触中"
+"および特定の条件下でさまざまな金属に影響を与えます。<br>\n"
+"陽極は酸化されて侵食されますが、陰極は溶解した金属でメッキされ保護されます。"
+"<br>\n"
 "正の値は、行が陽極（-）、列が陰極（＋）であることを示し、寒色と暖色の色相は、"
 "行の電位をも示しています。<br>\n"
 "EN 50310は、300mV未満の電圧差を推奨しています。既知の慣行では、メインペアの間"
 "に第3の界面金属(すなわちENIG表面仕上げ)を使用します。<br>\n"
-"選択されたセルは、テーブルの再入力後に既定のシステムの色の選択で表示されます"
-"。\n"
+"選択されたセルは、テーブルの再入力後に既定のシステムの色の選択で表示されま"
+"す。\n"
 
 #: pcb_calculator/iec60664_help.h:2
 msgid ""
@@ -52083,7 +52085,8 @@ msgstr "サーマルリリーフ ギャップ"
 
 #: pcbnew/pcb_barcode.cpp:465
 msgid "The barcode text is empty. Enter the text to encode."
-msgstr "バーコード テキストが空欄です。 エンコードするテキストを入力してください。"
+msgstr ""
+"バーコード テキストが空欄です。 エンコードするテキストを入力してください。"
 
 #: pcbnew/pcb_barcode.cpp:478
 msgid ""
@@ -52385,8 +52388,8 @@ msgid ""
 "The board uses more layers than the %d KiCad user layers. The layers that "
 "did not fit share '%s'."
 msgstr ""
-"この基板は %d 個の KiCad ユーザーレイヤーよりも多くのレイヤーを使用しています"
-"。 収まらなかったレイヤーは '%s' を共有します。"
+"この基板は %d 個の KiCad ユーザーレイヤーよりも多くのレイヤーを使用していま"
+"す。 収まらなかったレイヤーは '%s' を共有します。"
 
 #: pcbnew/pcb_io/allegro/allegro_builder.cpp:5055
 msgid "Constructing caches"
