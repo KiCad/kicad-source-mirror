@@ -130,22 +130,6 @@ COMMIT& SCH_COMMIT::Stage( std::vector<EDA_ITEM*> &container, CHANGE_TYPE aChang
 }
 
 
-void SCH_COMMIT::RemovedForCleanup( SCH_ITEM* aItem, SCH_SCREEN* aScreen )
-{
-    wxASSERT( !aScreen->CheckIfOnDrawList( aItem ) );
-
-    if( COMMIT_LINE* entry = findEntry( aItem, aScreen ); entry && ( entry->m_type & CHT_TYPE ) == CHT_MODIFY )
-    {
-        // Staging REMOVE discards MODIFY, so preserve the original geometry on the removed item
-        // before its image is discarded. Cleanup must still skip it until the commit is processed.
-        aItem->SwapItemData( static_cast<SCH_ITEM*>( entry->m_copy ) );
-        aItem->SetFlags( STRUCT_DELETED );
-    }
-
-    Removed( aItem, aScreen );
-}
-
-
 void SCH_COMMIT::pushLibEdit( const wxString& aMessage, int aCommitFlags )
 {
     // Symbol editor just saves copies of the whole symbol, so grab the first and discard the rest
@@ -407,7 +391,13 @@ void SCH_COMMIT::pushSchEdit( const wxString& aMessage, int aCommitFlags )
 
         case CHT_REMOVE:
         {
+            EDA_ITEM* preEditImage = entry.m_copyIsPreEdit ? entry.m_copy : nullptr;
+
             updateConnectivityFlag( schItem, screen );
+
+            // Undo brings back the pre-edit state, so its connections count too
+            if( preEditImage )
+                updateConnectivityFlag( static_cast<SCH_ITEM*>( preEditImage ), screen );
 
             if( !( aCommitFlags & SKIP_UNDO ) )
             {
@@ -457,6 +447,10 @@ void SCH_COMMIT::pushSchEdit( const wxString& aMessage, int aCommitFlags )
 
             if( schItem->Type() == SCH_SHEET_T )
                 refreshHierarchy = true;
+
+            // Ownership may have passed to the undo list, which keeps the image alive
+            if( preEditImage )
+                restorePreEditState( schItem, preEditImage );
 
             bulkRemovedItems.push_back( schItem );
             break;
@@ -693,6 +687,46 @@ EDA_ITEM* SCH_COMMIT::makeImage( EDA_ITEM* aItem ) const
 }
 
 
+bool SCH_COMMIT::canRestorePreEditState( EDA_ITEM* aItem ) const
+{
+    // A group emptied by this commit would re-adopt the members it lost
+    return aItem->Type() != SCH_FIELD_T && aItem->Type() != SCH_GROUP_T;
+}
+
+
+void SCH_COMMIT::swapImage( EDA_ITEM* aItem, EDA_ITEM* aImage ) const
+{
+    SCH_ITEM* item = dynamic_cast<SCH_ITEM*>( aItem );
+    SCH_ITEM* image = dynamic_cast<SCH_ITEM*>( aImage );
+
+    wxCHECK( item && image && item->Type() == image->Type(), /* void */ );
+
+    item->SwapItemData( image );
+
+    // The graph's pins now belong to the image, which never returns to the model
+    if( SCHEMATIC* schematic = item->Schematic(); schematic && schematic->ConnectionGraph() )
+    {
+        image->RunOnChildren(
+                [&]( SCH_ITEM* aChild )
+                {
+                    if( aChild->IsConnectable() )
+                        schematic->ConnectionGraph()->RemoveItem( aChild );
+                },
+                RECURSE_MODE::NO_RECURSE );
+    }
+}
+
+
+void SCH_COMMIT::restoreRemovedItem( EDA_ITEM* aItem, EDA_ITEM* aImage ) const
+{
+    restorePreEditState( aItem, aImage );
+
+    // Cleanup deselects what it removes, but undo should bring the item back as it was
+    if( aImage->IsSelected() )
+        aItem->SetFlags( aImage->GetFlags() & ( SELECTED | STARTPOINT | ENDPOINT ) );
+}
+
+
 void SCH_COMMIT::revertLibEdit()
 {
     if( Empty() )
@@ -719,6 +753,7 @@ void SCH_COMMIT::revertLibEdit()
 void SCH_COMMIT::Revert()
 {
     RevertToCheckpoint( 0 );
+    clear();
 }
 
 
@@ -726,8 +761,16 @@ void SCH_COMMIT::RevertToCheckpoint( int aCheckpoint )
 {
     KIGFX::VIEW*        view = m_toolMgr->GetView();
     SCH_EDIT_FRAME*     frame = dynamic_cast<SCH_EDIT_FRAME*>( m_toolMgr->GetToolHolder() );
+    SCH_SCREEN*         currentScreen = frame ? frame->GetScreen() : nullptr;
+
+    if( !frame )
+    {
+        if( SCHEMATIC* model = dynamic_cast<SCHEMATIC*>( m_toolMgr->GetModel() ) )
+            currentScreen = model->GetCurrentScreen();
+    }
     SCH_SELECTION_TOOL* selTool = m_toolMgr->GetTool<SCH_SELECTION_TOOL>();
     SCH_SHEET_LIST      sheets;
+    bool                restoredImage = false;
 
     if( m_entries.empty() )
         return;
@@ -769,13 +812,27 @@ void SCH_COMMIT::RevertToCheckpoint( int aCheckpoint )
         if( !schematic )
             schematic = item->Schematic();
 
+        bool preEditSwap = entry.m_copyFromRemoval;
+
+        // A pending removal is still on screen, and a modified one still has its edits
+        if( changeType == CHT_REMOVE && !( changeFlags & CHT_DONE ) )
+        {
+            item->ClearFlags( STRUCT_DELETED );
+
+            if( entry.m_copyIsPreEdit )
+            {
+                changeType = CHT_MODIFY;
+                preEditSwap = true;
+            }
+        }
+
         switch( changeType )
         {
         case CHT_ADD:
             if( !( changeFlags & CHT_DONE ) )
                 break;
 
-            if( view )
+            if( view && screen == currentScreen )
                 view->Remove( item );
 
             screen->Remove( item );
@@ -790,23 +847,38 @@ void SCH_COMMIT::RevertToCheckpoint( int aCheckpoint )
 
             item->ClearFlags( STRUCT_DELETED );
 
-            if( view )
+            if( view && screen == currentScreen )
                 view->Add( item );
 
             screen->Append( item );
             bulkAddedItems.push_back( item );
+
+            // Staging may have put pre-edit pins on it that the graph has not seen
+            if( item->Type() == SCH_SYMBOL_T || item->Type() == SCH_SHEET_T )
+                restoredImage = true;
+
             break;
 
         case CHT_MODIFY:
         {
             wxCHECK2( copy, break );
 
-            if( view )
+            if( view && screen == currentScreen )
                 view->Remove( item );
 
             bool unselect = !item->IsSelected();
 
-            item->SwapItemData( copy );
+            if( preEditSwap )
+            {
+                // An image held for a removal predates display changes the caller made since
+                takeDisplayState( copy, item );
+                swapImage( item, copy );
+                restoredImage = true;
+            }
+            else
+            {
+                item->SwapItemData( copy );
+            }
 
             if( unselect )
             {
@@ -866,7 +938,7 @@ void SCH_COMMIT::RevertToCheckpoint( int aCheckpoint )
 
             item->SetConnectivityDirty();
 
-            if( view )
+            if( view && screen == currentScreen )
                 view->Add( item );
 
             itemsChanged.push_back( item );
@@ -897,8 +969,11 @@ void SCH_COMMIT::RevertToCheckpoint( int aCheckpoint )
     if( selTool )
         selTool->RebuildSelection();
 
+    // A restored item brings pins the graph has not seen
     if( frame )
         frame->RecalculateConnections( nullptr, NO_CLEANUP );
+    else if( schematic && schematic->IsValid() && restoredImage )
+        schematic->RebuildConnectivity();
 
     dropEntriesAfter( aCheckpoint );
 }

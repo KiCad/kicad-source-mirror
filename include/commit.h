@@ -131,7 +131,20 @@ public:
     /// Revert the commit by restoring the modified items state.
     virtual void Revert() = 0;
 
-    int Checkpoint() { return (int) m_entries.size(); }
+    int Checkpoint()
+    {
+        m_checkpointTaken = true;
+        m_checkpointIndex = m_entries.size();
+        return (int) m_checkpointIndex;
+    }
+
+    /// Drop a checkpoint nothing will roll back to, so later removals keep pre-edit state again
+    void ReleaseCheckpoint()
+    {
+        m_checkpointTaken = false;
+        m_checkpointIndex = 0;
+    }
+
     virtual void RevertToCheckpoint( int aCheckpoint ) = 0;
 
     /**
@@ -166,15 +179,23 @@ public:
 protected:
     struct COMMIT_LINE
     {
-        EDA_ITEM*    m_item;                ///< Main item that is added/deleted/modified
-        EDA_ITEM*    m_copy;                ///< Optional copy of the item
-        CHANGE_TYPE  m_type;                ///< Modification type
-        BASE_SCREEN* m_screen;
+        EDA_ITEM*    m_item = nullptr;      ///< Main item that is added/deleted/modified
+        EDA_ITEM*    m_copy = nullptr;      ///< Optional copy of the item
+        CHANGE_TYPE  m_type = CHT_ADD;      ///< Modification type
+        BASE_SCREEN* m_screen = nullptr;
+
+        /// A pending removal whose copy holds the pre-edit state of an item modified earlier in this commit
+        bool         m_copyIsPreEdit = false;
+
+        /// A modify line left by a cancelled removal, whose copy is a pre-edit image
+        bool         m_copyFromRemoval = false;
     };
 
     /// Should be called in Push() & Revert() methods
     void clear()
     {
+        m_checkpointTaken = false;
+        m_checkpointIndex = 0;
         m_addedItems.clear();
         m_changedItems.clear();
         m_deletedItems.clear();
@@ -215,6 +236,39 @@ protected:
 
     virtual EDA_ITEM* makeImage( EDA_ITEM* aItem ) const = 0;
 
+    /**
+     * Return true if a removed \a aItem can take back its pre-edit state.
+     *
+     * Undo reinserts a removed item itself rather than its image, so an item modified and then
+     * removed in one commit must carry its pre-edit state.  Refuse items whose swap would disturb
+     * objects still in the model, such as a group's members or a footprint's pads.
+     */
+    virtual bool canRestorePreEditState( EDA_ITEM* aItem ) const = 0;
+
+    /// Exchange the data of \a aItem with \a aImage, an image created by makeImage()
+    virtual void swapImage( EDA_ITEM* aItem, EDA_ITEM* aImage ) const = 0;
+
+    /**
+     * Put the pre-edit state held by \a aImage back on \a aItem.  Call only once \a aItem has
+     * left the model, as its geometry changes under any index still holding it.
+     */
+    void restorePreEditState( EDA_ITEM* aItem, EDA_ITEM* aImage ) const;
+
+    /// Copy state that no edit records, such as selection, from \a aItem onto its older \a aImage
+    virtual void takeDisplayState( EDA_ITEM* aImage, const EDA_ITEM* aItem ) const
+    {
+        constexpr EDA_ITEM_FLAGS viewFlags = SELECTED | STARTPOINT | ENDPOINT | SELECTED_BY_DRAG | BRIGHTENED
+                                             | ENTERED | SELECTION_CANDIDATE;
+
+        aImage->XorFlags( ( aImage->GetFlags() ^ aItem->GetFlags() ) & viewFlags );
+    }
+
+    /// Put a removed item back in the state held by \a aImage, as undo should reinsert it
+    virtual void restoreRemovedItem( EDA_ITEM* aItem, EDA_ITEM* aImage ) const
+    {
+        restorePreEditState( aItem, aImage );
+    }
+
     CHANGE_TYPE convert( UNDO_REDO aType ) const;
     UNDO_REDO convert( CHANGE_TYPE aType ) const;
 
@@ -223,4 +277,11 @@ protected:
     std::set<std::pair<EDA_ITEM*, BASE_SCREEN*>> m_changedItems;
     std::set<std::pair<EDA_ITEM*, BASE_SCREEN*>> m_deletedItems;
     std::vector<COMMIT_LINE>                     m_entries;
+
+    /**
+     * Rollback reverts entries by index, so after a checkpoint a pending removal can't hold a
+     * pre-edit image, and an applied one takes its pre-edit state only for edits since then.
+     */
+    bool                                         m_checkpointTaken = false;
+    size_t                                       m_checkpointIndex = 0;
 };

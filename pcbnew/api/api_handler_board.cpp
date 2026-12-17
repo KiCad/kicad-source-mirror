@@ -520,6 +520,7 @@ HANDLER_RESULT<ItemRequestStatus> API_HANDLER_BOARD::handleCreateUpdateItemsInte
         if( !unpacked )
         {
             commit->RevertToCheckpoint( commitCheckpoint );
+            commit->ReleaseCheckpoint();
 
             e.set_status( ApiStatusCode::AS_BAD_REQUEST );
             e.set_error_message( fmt::format( "could not unpack {} from request",
@@ -738,6 +739,8 @@ HANDLER_RESULT<ItemRequestStatus> API_HANDLER_BOARD::handleCreateUpdateItemsInte
 
         aItemHandler( status, newItem );
     }
+
+    commit->ReleaseCheckpoint();
 
     if( !m_activeClients.count( aClientName ) )
     {

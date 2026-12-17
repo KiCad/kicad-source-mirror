@@ -88,7 +88,17 @@ void SCH_MARKER::swapData( SCH_ITEM* aItem )
     std::swap( m_excluded, item->m_excluded );
     std::swap( m_comment, item->m_comment );
 
-    std::swap( m_rcItem, item->m_rcItem );
+    // The ERC dialog finds a marker by its report, so each marker keeps its own report object
+    if( m_rcItem && item->m_rcItem )
+    {
+        std::swap( *std::static_pointer_cast<ERC_ITEM>( m_rcItem ),
+                   *std::static_pointer_cast<ERC_ITEM>( item->m_rcItem ) );
+    }
+    else
+    {
+        std::swap( m_rcItem, item->m_rcItem );
+    }
+
     {
         if( m_rcItem )
             m_rcItem->SetParent( this );

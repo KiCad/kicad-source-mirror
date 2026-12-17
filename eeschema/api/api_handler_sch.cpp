@@ -1402,6 +1402,15 @@ HANDLER_RESULT<ItemRequestStatus> API_HANDLER_SCH::handleCreateUpdateItemsIntern
     std::vector<std::pair<SCH_SHEET*, SCH_SHEET_PATH>> clearAnnotationTargets;
     EDA_ITEM*   container = targetScreen;
 
+    // A failed request leaves nothing staged and no checkpoint behind
+    auto rejectRequest =
+            [&]( const ApiResponseStatus& aStatus )
+            {
+                commit->RevertToCheckpoint( commitCheckpoint );
+                commit->ReleaseCheckpoint();
+                return tl::unexpected( aStatus );
+            };
+
     if( containerResult->has_value() )
     {
         SCH_ITEM* containerItem = hierarchy.ResolveItem( **containerResult, nullptr, true );
@@ -1410,7 +1419,7 @@ HANDLER_RESULT<ItemRequestStatus> API_HANDLER_SCH::handleCreateUpdateItemsIntern
         {
             e.set_status( ApiStatusCode::AS_BAD_REQUEST );
             e.set_error_message( "the requested container does not exist in this document" );
-            return tl::unexpected( e );
+            return rejectRequest( e );
         }
 
         container = containerItem;
@@ -1468,7 +1477,7 @@ HANDLER_RESULT<ItemRequestStatus> API_HANDLER_SCH::handleCreateUpdateItemsIntern
                 }
                 else
                 {
-                    return tl::unexpected( result.error() );
+                    return rejectRequest( result.error() );
                 }
             }
         }
@@ -1483,11 +1492,9 @@ HANDLER_RESULT<ItemRequestStatus> API_HANDLER_SCH::handleCreateUpdateItemsIntern
 
         if( !unpacked )
         {
-            commit->RevertToCheckpoint( commitCheckpoint );
-
             e.set_status( ApiStatusCode::AS_BAD_REQUEST );
             e.set_error_message( fmt::format( "could not unpack {} from request", item->GetClass().ToStdString() ) );
-            return tl::unexpected( e );
+            return rejectRequest( e );
         }
 
         if( std::vector<wxString> removed = item->RemoveConflictingCustomProperties(); !removed.empty() )
@@ -1720,11 +1727,9 @@ HANDLER_RESULT<ItemRequestStatus> API_HANDLER_SCH::handleCreateUpdateItemsIntern
 
         if( aCreate && !item )
         {
-            commit->RevertToCheckpoint( commitCheckpoint );
-
             e.set_status( ApiStatusCode::AS_BAD_REQUEST );
             e.set_error_message( "could not add the requested item to its parent container" );
-            return tl::unexpected( e );
+            return rejectRequest( e );
         }
 
         if( item->Type() == SCH_GROUP_T )
@@ -1879,6 +1884,8 @@ HANDLER_RESULT<ItemRequestStatus> API_HANDLER_SCH::handleCreateUpdateItemsIntern
 
         aItemHandler( status, newItem );
     }
+
+    commit->ReleaseCheckpoint();
 
     if( fileAssociationChanged )
     {

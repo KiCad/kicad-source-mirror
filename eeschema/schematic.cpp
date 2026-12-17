@@ -2812,7 +2812,7 @@ void SCHEMATIC::CleanUp( SCH_COMMIT* aCommit, SCH_SCREEN* aScreen )
                     else
                         aScreen->Remove( aItem );
 
-                    aCommit->RemovedForCleanup( aItem, aScreen );
+                    aCommit->Removed( aItem, aScreen );
 
                     if( aItem->Type() == SCH_LINE_T && generatedLines.erase( static_cast<SCH_LINE*>( aItem ) )
                         && !aCommit->GetStatus( aItem, aScreen ) )

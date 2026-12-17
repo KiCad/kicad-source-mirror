@@ -118,37 +118,133 @@ BOOST_AUTO_TEST_CASE( CommitCanDeferConnectivityUntilExplicitRebuild )
     }
 }
 
-BOOST_AUTO_TEST_CASE( RevertingCleanupRestoresMergedWireBeforeItsMove )
+BOOST_AUTO_TEST_CASE( RemovingModifiedWireKeepsItsOriginalGeometry )
 {
-    SETTINGS_MANAGER settings;
-    std::unique_ptr<SCHEMATIC> schematic;
-    KI_TEST::LoadSchematic( settings, "issue12505", schematic );
-    SCH_SCREEN* screen = schematic->GetCurrentScreen();
-    auto* wire = dynamic_cast<SCH_LINE*>(
-            screen->GetConnectivityItem( KIID( "8d2c5f9b-5bc9-4d6f-9ddd-e2fce9531195" ) ) );
-    auto* other = dynamic_cast<SCH_LINE*>(
-            screen->GetConnectivityItem( KIID( "06af46a6-6f60-4f17-95ae-2a85a89f02a6" ) ) );
-    BOOST_REQUIRE( wire && other );
-    const VECTOR2I start = wire->GetStartPoint();
-    const VECTOR2I end = wire->GetEndPoint();
-    TOOL_MANAGER manager;
-    manager.SetEnvironment( schematic.get(), nullptr, nullptr, nullptr, nullptr );
-    SCH_COMMIT move( &manager );
-    move.Modify( wire, screen );
-    wire->Move( other->GetStartPoint() - start );
-    screen->Update( wire );
-    schematic->CleanUp( &move, screen );
-    BOOST_REQUIRE( !screen->CheckIfOnDrawList( wire ) );
+    enum class REMOVAL { REMOVE, REMOVED, CLEANUP, API };
 
-    move.Revert();
-    BOOST_CHECK( screen->CheckIfOnDrawList( wire ) );
-    BOOST_CHECK( wire->GetStartPoint() == start );
-    BOOST_CHECK( wire->GetEndPoint() == end );
-    BOOST_CHECK( !wire->HasFlag( STRUCT_DELETED ) );
-    BOOST_CHECK( screen->GetConnectivityItem( wire->m_Uuid ) == wire );
+    for( REMOVAL removal : { REMOVAL::REMOVE, REMOVAL::REMOVED, REMOVAL::CLEANUP, REMOVAL::API } )
+    {
+        for( bool push : { true, false } )
+        {
+            BOOST_TEST_CONTEXT( "removal=" << static_cast<int>( removal ) << ", push=" << push )
+            {
+                SETTINGS_MANAGER settings;
+                std::unique_ptr<SCHEMATIC> schematic;
+                KI_TEST::LoadSchematic( settings, "issue26004/pic_programmer", schematic );
+                SCH_SCREEN* screen = schematic->GetCurrentScreen();
+                auto* wire = dynamic_cast<SCH_LINE*>(
+                        screen->GetConnectivityItem( KIID( "01d29356-3ea8-4f7d-8fdc-be547e2149b0" ) ) );
+                BOOST_REQUIRE( wire );
+                const VECTOR2I start = wire->GetStartPoint();
+                const VECTOR2I end = wire->GetEndPoint();
+                TOOL_MANAGER manager;
+                manager.SetEnvironment( schematic.get(), nullptr, nullptr, nullptr, nullptr );
+                SCH_COMMIT drag( &manager );
+
+                // Repeat Item and each API request checkpoint before the edit that cleanup later removes
+                if( removal == REMOVAL::CLEANUP || removal == REMOVAL::API )
+                    drag.Checkpoint();
+
+                // Dragging the pins at either end together collapses the wire, and cleanup drops it
+                drag.Modify( wire, screen );
+                wire->SetEndPoint( start );
+                screen->Update( wire );
+
+                switch( removal )
+                {
+                case REMOVAL::REMOVE:
+                    wire->SetFlags( STRUCT_DELETED );
+                    drag.Remove( wire, screen );
+                    break;
+
+                case REMOVAL::REMOVED:
+                    wire->SetFlags( STRUCT_DELETED );
+                    screen->Remove( wire );
+                    drag.Removed( wire, screen );
+                    break;
+
+                case REMOVAL::CLEANUP:
+                    schematic->CleanUp( &drag, screen );
+                    break;
+
+                case REMOVAL::API:
+                    // A later request releases its own checkpoint once it succeeds, then cleans up
+                    drag.Checkpoint();
+                    drag.ReleaseCheckpoint();
+                    schematic->CleanUp( &drag, screen );
+                    break;
+                }
+
+                std::unique_ptr<SCH_LINE> removedWire;
+
+                if( push )
+                {
+                    // SKIP_UNDO hands the removed wire back, and undo would reinsert this object
+                    drag.Push( wxEmptyString, SKIP_UNDO );
+                    removedWire.reset( wire );
+                }
+                else
+                {
+                    drag.Revert();
+                    BOOST_CHECK( !wire->HasFlag( STRUCT_DELETED ) );
+                }
+
+                BOOST_CHECK( wire->GetEndPoint() == end );
+            }
+        }
+    }
 }
 
-// Cancelling a point drag relies on Revert() alone to rehatch the restored shape
+// Removing a wire first edited into a graphic line still cleans up the wires it joined
+// fails on revert, since the push judged connectivity by the graphic line and skipped cleanup
+BOOST_AUTO_TEST_CASE( RemovedBranchKeepsItsConnectivity )
+{
+    SETTINGS_MANAGER           settings;
+    std::unique_ptr<SCHEMATIC> schematic;
+    KI_TEST::LoadSchematic( settings, "issue26004/pic_programmer", schematic );
+    SCH_SCREEN* screen = schematic->GetCurrentScreen();
+
+    auto at =
+            []( int aX, int aY )
+            {
+                return VECTOR2I( schIUScale.MilsToIU( aX ), schIUScale.MilsToIU( -10000 + aY ) );
+            };
+
+    SCH_LINE* left = new SCH_LINE( at( 0, 0 ), LAYER_WIRE );
+    left->SetEndPoint( at( 100, 0 ) );
+    screen->Append( left );
+
+    SCH_LINE* right = new SCH_LINE( at( 100, 0 ), LAYER_WIRE );
+    right->SetEndPoint( at( 200, 0 ) );
+    screen->Append( right );
+
+    SCH_LINE* branch = new SCH_LINE( at( 100, 0 ), LAYER_WIRE );
+    branch->SetEndPoint( at( 100, 100 ) );
+    screen->Append( branch );
+
+    TOOL_MANAGER manager;
+    manager.SetEnvironment( schematic.get(), nullptr, nullptr, nullptr, nullptr );
+    SCH_COMMIT commit( &manager );
+
+    commit.Modify( branch, screen );
+    branch->SetLayer( LAYER_NOTES );
+    commit.Remove( branch, screen );
+
+    // SKIP_UNDO hands the removed branch back
+    commit.Push( wxEmptyString, SKIP_UNDO );
+    std::unique_ptr<SCH_LINE> removed( branch );
+
+    int spanning = 0;
+
+    for( SCH_ITEM* item : screen->Items().Overlapping( SCH_LINE_T, BOX2I::ByCorners( at( 0, 0 ), at( 200, 0 ) ) ) )
+    {
+        SCH_LINE* line = static_cast<SCH_LINE*>( item );
+        spanning += line->IsEndPoint( at( 0, 0 ) ) && line->IsEndPoint( at( 200, 0 ) );
+    }
+
+    BOOST_CHECK_EQUAL( spanning, 1 );
+}
+
 BOOST_AUTO_TEST_CASE( RevertRehatchesRestoredShape )
 {
     SETTINGS_MANAGER           settings;

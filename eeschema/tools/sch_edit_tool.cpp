@@ -3658,15 +3658,23 @@ int SCH_EDIT_TOOL::ChangeTextType( const TOOL_EVENT& aEvent )
                                } );
             }
 
-            if( selected )
-                m_toolMgr->RunAction<EDA_ITEM*>( ACTIONS::unselectItem, item );
-
             m_frame->RemoveFromScreen( item, m_frame->GetScreen() );
 
             if( commit->GetStatus( item, m_frame->GetScreen() ) == CHT_ADD )
+            {
+                if( selected )
+                    m_toolMgr->RunAction<EDA_ITEM*>( ACTIONS::unselectItem, item );
+
                 commit->Unstage( item, m_frame->GetScreen() );
+            }
             else
+            {
                 commit->Removed( item, m_frame->GetScreen() );
+
+                // Removed() restores pre-edit flags, selection included
+                if( selected )
+                    m_toolMgr->RunAction<EDA_ITEM*>( ACTIONS::unselectItem, item );
+            }
 
             m_frame->AddToScreen( newtext, m_frame->GetScreen() );
             commit->Added( newtext, m_frame->GetScreen() );

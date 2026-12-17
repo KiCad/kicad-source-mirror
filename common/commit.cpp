@@ -73,6 +73,33 @@ COMMIT& COMMIT::Stage( EDA_ITEM* aItem, CHANGE_TYPE aChangeType, BASE_SCREEN* aS
                            } );
         };
 
+    // Remove the item's removal lines and return a pre-edit image one of them held
+    auto takeRemoval =
+        [this, aItem, aScreen]() -> EDA_ITEM*
+        {
+            EDA_ITEM* image = nullptr;
+
+            std::erase_if( m_entries,
+                           [&]( COMMIT_LINE& line )
+                           {
+                               if( line.m_item != aItem || line.m_screen != aScreen
+                                   || ( line.m_type & CHT_TYPE ) != CHT_REMOVE )
+                               {
+                                   return false;
+                               }
+
+                               // A rollback must not reach an edit made before the checkpoint
+                               if( line.m_copyIsPreEdit && !image && !m_checkpointTaken )
+                                   image = line.m_copy;
+                               else
+                                   delete line.m_copy;
+
+                               return true;
+                           } );
+
+            return image;
+        };
+
     switch( changeType )
     {
     case CHT_ADD:
@@ -91,6 +118,7 @@ COMMIT& COMMIT::Stage( EDA_ITEM* aItem, CHANGE_TYPE aChangeType, BASE_SCREEN* aS
         break;
 
     case CHT_REMOVE:
+    {
         if( m_deletedItems.find( { aItem, aScreen } ) != m_deletedItems.end() )
             break;
 
@@ -104,10 +132,55 @@ COMMIT& COMMIT::Stage( EDA_ITEM* aItem, CHANGE_TYPE aChangeType, BASE_SCREEN* aS
 
         // Generator children can be inserted as CHT_MODIFY but then removed by the generator
         // itself as part of its property-changed listener.
-        if( m_changedItems.erase( { aItem, aScreen } ) )
-            removeExistingLinesMatchingType( CHT_MODIFY );
+        EDA_ITEM* preEditImage = nullptr;
+        bool      editedSinceCheckpoint = false;
 
-        makeEntry( aItem, CHT_REMOVE | flags, makeImage( aItem ), aScreen );
+        if( m_changedItems.erase( { aItem, aScreen } ) )
+        {
+            auto isModifyLine =
+                    [&]( const COMMIT_LINE& line )
+                    {
+                        return line.m_item == aItem && line.m_screen == aScreen
+                               && ( line.m_type & CHT_TYPE ) == CHT_MODIFY;
+                    };
+
+            auto first = std::find_if( m_entries.begin(), m_entries.end(), isModifyLine );
+            editedSinceCheckpoint = (size_t) ( first - m_entries.begin() ) >= m_checkpointIndex;
+
+            std::erase_if( m_entries,
+                           [&]( const COMMIT_LINE& line )
+                           {
+                               if( !isModifyLine( line ) )
+                                   return false;
+
+                               if( preEditImage )
+                                   delete line.m_copy;
+                               else
+                                   preEditImage = line.m_copy;
+
+                               return true;
+                           } );
+        }
+
+        // Undo reinserts the removed item itself, so it needs its pre-edit state back
+        if( preEditImage && ( !canRestorePreEditState( aItem ) || !canRestorePreEditState( preEditImage ) ) )
+        {
+            delete preEditImage;
+            preEditImage = nullptr;
+        }
+        else if( preEditImage && ( ( flags & CHT_DONE ) || m_checkpointTaken ) )
+        {
+            // An applied removal is out of the model and can take its pre-edit state now
+            // A rollback must not undo an edit made before its checkpoint
+            if( ( flags & CHT_DONE ) && ( !m_checkpointTaken || editedSinceCheckpoint ) )
+                restoreRemovedItem( aItem, preEditImage );
+
+            delete preEditImage;
+            preEditImage = nullptr;
+        }
+
+        makeEntry( aItem, CHT_REMOVE | flags, preEditImage ? preEditImage : makeImage( aItem ), aScreen );
+        m_entries.back().m_copyIsPreEdit = preEditImage != nullptr;
 
         if( EDA_GROUP* parentGroup = aItem->GetParentGroup() )
         {
@@ -116,6 +189,7 @@ COMMIT& COMMIT::Stage( EDA_ITEM* aItem, CHANGE_TYPE aChangeType, BASE_SCREEN* aS
         }
 
         break;
+    }
 
     case CHT_MODIFY:
         if( m_addedItems.find( { aItem, aScreen } ) != m_addedItems.end() )
@@ -125,7 +199,21 @@ COMMIT& COMMIT::Stage( EDA_ITEM* aItem, CHANGE_TYPE aChangeType, BASE_SCREEN* aS
             break;
 
         if( m_deletedItems.erase( { aItem, aScreen } ) )
-            removeExistingLinesMatchingType( CHT_REMOVE );
+        {
+            // Editing an item cancels its removal, which may hold the item's pre-edit state
+            EDA_ITEM* preEditImage = takeRemoval();
+
+            if( preEditImage && undoItem == aItem )
+            {
+                // A fresh image would hold the current display state, which may have changed since
+                takeDisplayState( preEditImage, aItem );
+                makeEntry( undoItem, CHT_MODIFY | flags, preEditImage, aScreen );
+                m_entries.back().m_copyFromRemoval = true;
+                break;
+            }
+
+            delete preEditImage;
+        }
 
         makeEntry( undoItem, CHT_MODIFY | flags, makeImage( undoItem ), aScreen );
         break;
@@ -229,6 +317,18 @@ COMMIT& COMMIT::Modified( EDA_ITEM* aItem, EDA_ITEM* aCopy, BASE_SCREEN *aScreen
         makeEntry( aItem, CHT_MODIFY, aCopy, aScreen );
 
     return *this;
+}
+
+
+void COMMIT::restorePreEditState( EDA_ITEM* aItem, EDA_ITEM* aImage ) const
+{
+    // Each side keeps its own flags, such as STRUCT_DELETED on the item and UR_TRANSIENT on the image
+    EDA_ITEM_FLAGS itemFlags = aItem->GetFlags();
+    EDA_ITEM_FLAGS imageFlags = aImage->GetFlags();
+
+    swapImage( aItem, aImage );
+    aItem->XorFlags( aItem->GetFlags() ^ itemFlags );
+    aImage->XorFlags( aImage->GetFlags() ^ imageFlags );
 }
 
 

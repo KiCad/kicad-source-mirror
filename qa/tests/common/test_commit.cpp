@@ -49,6 +49,8 @@ public:
 protected:
     EDA_ITEM* undoLevelItem( EDA_ITEM* aItem ) const override { return aItem; }
     EDA_ITEM* makeImage( EDA_ITEM* aItem ) const override { return aItem->Clone(); }
+    bool canRestorePreEditState( EDA_ITEM* ) const override { return false; }
+    void swapImage( EDA_ITEM*, EDA_ITEM* ) const override {}
 };
 
 

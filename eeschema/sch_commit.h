@@ -72,19 +72,23 @@ public:
 
     EDA_ITEM* ResolveItem( KIID& aID ) override;
 
-    /** Retain the pre-edit state of an item already removed from its screen by cleanup. */
-    void RemovedForCleanup( SCH_ITEM* aItem, SCH_SCREEN* aScreen );
-
 protected:
     EDA_ITEM* undoLevelItem( EDA_ITEM* aItem ) const override;
 
     EDA_ITEM* makeImage( EDA_ITEM* aItem ) const override;
+
+    bool canRestorePreEditState( EDA_ITEM* aItem ) const override;
+
+    void swapImage( EDA_ITEM* aItem, EDA_ITEM* aImage ) const override;
 
 private:
     void pushLibEdit(  const wxString& aMessage, int aCommitFlags );
     void pushSchEdit(  const wxString& aMessage, int aCommitFlags );
 
     void revertLibEdit();
+
+    /// Restore a removed item's pre-edit state, including its selection
+    void restoreRemovedItem( EDA_ITEM* aItem, EDA_ITEM* aImage ) const override;
 
 private:
     TOOL_MANAGER*  m_toolMgr;

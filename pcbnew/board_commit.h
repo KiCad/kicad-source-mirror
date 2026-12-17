@@ -92,6 +92,11 @@ protected:
 
     EDA_ITEM* makeImage( EDA_ITEM* aItem ) const override;
 
+    bool canRestorePreEditState( EDA_ITEM* aItem ) const override;
+
+    void swapImage( EDA_ITEM* aItem, EDA_ITEM* aImage ) const override;
+    void takeDisplayState( EDA_ITEM* aImage, const EDA_ITEM* aItem ) const override;
+
 private:
     void propagateDamage( BOARD_ITEM* aItem, std::vector<ZONE*>* aStaleZones,
                           std::vector<BOX2I>& aStaleRuleAreas );
