@@ -33,6 +33,9 @@ find_library(LIBGIT2_LIBRARIES NAMES git2
 
 
 include(FindPackageHandleStandardArgs)
-find_package_handle_standard_args(libgit2 DEFAULT_MSG LIBGIT2_LIBRARIES LIBGIT2_INCLUDE_DIR)
+find_package_handle_standard_args(libgit2
+   REQUIRED_VARS LIBGIT2_LIBRARIES LIBGIT2_INCLUDE_DIR PC_LIBGIT2_VERSION
+   VERSION_VAR PC_LIBGIT2_VERSION
+)
 
 mark_as_advanced(LIBGIT2_INCLUDE_DIR LIBGIT2_LIBRARIES)
