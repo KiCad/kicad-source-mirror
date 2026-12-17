@@ -175,6 +175,8 @@ void DIALOG_GLOBAL_EDIT_TEXT_AND_GRAPHICS::processItem( SCH_COMMIT* aCommit,
 
     if( EDA_TEXT* eda_text = dynamic_cast<EDA_TEXT*>( aItem ) )
     {
+        bool positioningModified = false;
+
         if( !m_textSize.IsIndeterminate() )
             eda_text->SetTextSize( VECTOR2I( m_textSize.GetIntValue(), m_textSize.GetIntValue() ) );
 
@@ -187,9 +189,14 @@ void DIALOG_GLOBAL_EDIT_TEXT_AND_GRAPHICS::processItem( SCH_COMMIT* aCommit,
             SCH_FIELD*        field = dynamic_cast<SCH_FIELD*>( aItem );
 
             if( field )
+            {
+                positioningModified |= field->GetEffectiveHorizJustify() != hAlign;
                 field->SetEffectiveHorizJustify( hAlign );
+            }
             else
+            {
                 eda_text->SetHorizJustify( hAlign );
+            }
         }
 
         if( m_vAlign->GetStringSelection() != INDETERMINATE_ACTION )
@@ -198,9 +205,21 @@ void DIALOG_GLOBAL_EDIT_TEXT_AND_GRAPHICS::processItem( SCH_COMMIT* aCommit,
             SCH_FIELD*        field = dynamic_cast<SCH_FIELD*>( aItem );
 
             if( field )
+            {
+                positioningModified |= field->GetEffectiveVertJustify() != vAlign;
                 field->SetEffectiveVertJustify( vAlign );
+            }
             else
+            {
                 eda_text->SetVertJustify( vAlign );
+            }
+        }
+
+        // Keep a later autoplace from undoing the new justification
+        if( positioningModified )
+        {
+            if( SCH_ITEM* parent = dynamic_cast<SCH_ITEM*>( aItem->GetParent() ) )
+                parent->SetFieldsAutoplaced( AUTOPLACE_NONE );
         }
 
         if( m_italic->Get3StateValue() != wxCHK_UNDETERMINED )
@@ -521,14 +540,15 @@ bool DIALOG_GLOBAL_EDIT_TEXT_AND_GRAPHICS::TransferDataFromWindow()
 
     hold.reset();
 
+    // Reset the view to where we left the user before the push retitles and redraws it
+    m_parent->SetCurrentSheet( currentSheet );
+
     if( !commit.Empty() )
     {
         commit.Push( _( "Edit Text and Graphics" ) );
         m_parent->HardRedraw();
     }
 
-    // Reset the view to where we left the user
-    m_parent->SetCurrentSheet( currentSheet );
     m_parent->Refresh();
 
     return true;
