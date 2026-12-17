@@ -1325,6 +1325,9 @@ public:
         bool operator()( const PAD* aFirst, const PAD* aSecond ) const;
     };
 #endif
+    static bool ZoneSortsBefore( const ZONE* aFirst, const ZONE* aSecond, const LSET& aFirstLayers,
+                                 const LSET& aSecondLayers );
+
     struct cmp_zones
     {
         bool operator()( const ZONE* aFirst, const ZONE* aSecond ) const;

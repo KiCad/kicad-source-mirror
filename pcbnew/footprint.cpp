@@ -4601,11 +4601,18 @@ bool FOOTPRINT::cmp_padstack::operator()( const PAD* aFirst, const PAD* aSecond 
 
 bool FOOTPRINT::cmp_zones::operator()( const ZONE* aFirst, const ZONE* aSecond ) const
 {
+    return FOOTPRINT::ZoneSortsBefore( aFirst, aSecond, aFirst->GetLayerSet(), aSecond->GetLayerSet() );
+}
+
+
+bool FOOTPRINT::ZoneSortsBefore( const ZONE* aFirst, const ZONE* aSecond, const LSET& aFirstLayers,
+                                 const LSET& aSecondLayers )
+{
     if( aFirst->GetAssignedPriority() != aSecond->GetAssignedPriority() )
         return aFirst->GetAssignedPriority() < aSecond->GetAssignedPriority();
 
-    if( aFirst->GetLayerSet() != aSecond->GetLayerSet() )
-        return aFirst->GetLayerSet().Seq() < aSecond->GetLayerSet().Seq();
+    if( aFirstLayers != aSecondLayers )
+        return aFirstLayers.Seq() < aSecondLayers.Seq();
 
     if( aFirst->Outline()->TotalVertices() != aSecond->Outline()->TotalVertices() )
         return aFirst->Outline()->TotalVertices() < aSecond->Outline()->TotalVertices();

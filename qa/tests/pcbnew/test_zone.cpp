@@ -100,6 +100,19 @@ static FOOTPRINT* MakeFootprintWithRuleArea( BOARD& aBoard, const std::vector<BO
 }
 
 
+static void AddRuleArea( FOOTPRINT* aFootprint, const LSET& aLayers, bool aNoZoneFills )
+{
+    ZONE* zone = new ZONE( aFootprint );
+    zone->SetIsRuleArea( true );
+    zone->SetLayerSet( aLayers );
+    zone->SetDoNotAllowZoneFills( aNoZoneFills );
+    zone->Outline()->AddOutline( KIGEOM::BoxToLineChain(
+            BOX2I( VECTOR2I( 0, 0 ), VECTOR2I( pcbIUScale.mmToIU( 1 ), pcbIUScale.mmToIU( 1 ) ) ) ) );
+
+    aFootprint->Add( zone );
+}
+
+
 BOOST_FIXTURE_TEST_SUITE( Zone, ZONE_TEST_FIXTURE )
 
 BOOST_AUTO_TEST_CASE( SingleLayer )
@@ -764,6 +777,36 @@ BOOST_AUTO_TEST_CASE( LibraryParityDetectsCutoutCountChange )
 
     BOOST_CHECK_MESSAGE( twoCutouts->FootprintNeedsUpdate( oneCutout, BOARD_ITEM::COMPARE_FLAGS::DRC ),
                          "A changed cutout count with equal total vertices must report a mismatch" );
+}
+
+
+/**
+ * A board holds rule areas on its own layers, so the library's wider sets must still pair up.
+ */
+BOOST_AUTO_TEST_CASE( LibraryParityPairsRuleAreasAcrossLayerCounts )
+{
+    m_board.SetCopperLayerCount( 2 );
+
+    FOOTPRINT* libFp = new FOOTPRINT( &m_board );
+    m_board.Add( libFp );
+
+    // These two sort the other way round by layer set than they do by keepout setting
+    AddRuleArea( libFp, LSET::AllCuMask(), false );
+    AddRuleArea( libFp, LSET( { F_Cu, B_Cu, In1_Cu } ), true );
+
+    FOOTPRINT* boardFp = static_cast<FOOTPRINT*>( libFp->Clone() );
+    m_board.Add( boardFp );
+
+    // An update from the library leaves the board copy on the library's layers
+    BOOST_CHECK_MESSAGE( !boardFp->FootprintNeedsUpdate( libFp, BOARD_ITEM::COMPARE_FLAGS::DRC ),
+                         "Rule areas on the library's layers must not report a mismatch" );
+
+    // A save trims them to the board
+    for( ZONE* zone : boardFp->Zones() )
+        zone->SetLayerSet( zone->GetLayerSet() & m_board.GetEnabledLayers() );
+
+    BOOST_CHECK_MESSAGE( !boardFp->FootprintNeedsUpdate( libFp, BOARD_ITEM::COMPARE_FLAGS::DRC ),
+                         "Rule areas trimmed to the board's layers must not report a mismatch" );
 }
 
 
