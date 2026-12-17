@@ -315,6 +315,13 @@ BOOST_AUTO_TEST_CASE( UnitlessStringProperties )
     testEvalExpr( wxT( "A.getField('Value') > 3300" ), VAL( 1.0 ), &footprint, &footprint );
     testEvalExpr( wxT( "A.getField('Value') > 3k3" ),  VAL( 1.0 ), &footprint, &footprint );
     testEvalExpr( wxT( "A.Text < 1" ),                 VAL( 0.0 ), &text, &text );
+
+    // Text keeps KiCad's escape tokens in the property, so a query has to carry them too. The find
+    // dialog builds its literals against this, not against the unescaped text the grid displays.
+    text.SetText( wxT( "say {dblquote}hi{dblquote}" ) );
+
+    testEvalExpr( wxT( "A.Text == 'say {dblquote}hi{dblquote}'" ), VAL( 1.0 ), &text, &text );
+    testEvalExpr( wxT( "A.Text == 'say \"hi\"'" ), VAL( 0.0 ), &text, &text );
 }
 
 
@@ -657,6 +664,16 @@ BOOST_AUTO_TEST_CASE( FieldAliasNormalization )
 
     BOOST_CHECK_EQUAL( normalizeQueryFieldAliases( wxS( "A.My_Field == 'X'" ), { customField } ),
                        wxS( "A.getField('My Field') == 'X'" ) );
+
+    // A name that cannot be escaped into a literal is left for the compiler to report.
+    PROPERTY_ROW_DATA trailingBackslash;
+    trailingBackslash.propertyName = wxS( "Path\\" );
+    trailingBackslash.property = nullptr;
+    trailingBackslash.matchMode = PROPERTY_MATCH_MODE::MATCHING;
+    trailingBackslash.isMixed = false;
+
+    BOOST_CHECK_EQUAL( normalizeQueryFieldAliases( wxS( "A.Path\\ == 'X'" ), { trailingBackslash } ),
+                       wxS( "A.Path\\ == 'X'" ) );
 }
 
 
