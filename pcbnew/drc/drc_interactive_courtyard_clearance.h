@@ -21,14 +21,14 @@
 
 #pragma once
 
-#include <drc/drc_test_provider.h>
+#include <drc/drc_provider.h>
 
 
-class DRC_INTERACTIVE_COURTYARD_CLEARANCE : public DRC_TEST_PROVIDER
+class DRC_INTERACTIVE_COURTYARD_CLEARANCE : public DRC_PROVIDER
 {
 public:
     DRC_INTERACTIVE_COURTYARD_CLEARANCE( const std::shared_ptr<DRC_ENGINE>& aDRCEngine ) :
-            DRC_TEST_PROVIDER(),
+            DRC_PROVIDER(),
             m_largestCourtyardClearance( 0 )
     {
         m_isRuleDriven = false;

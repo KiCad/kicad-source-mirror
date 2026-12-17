@@ -31,24 +31,24 @@ set( COMMON_SRCS
     ../../../pcbnew/drc/drc_rule.cpp
     ../../../pcbnew/drc/drc_rule_condition.cpp
     ../../../pcbnew/drc/drc_rule_parser.cpp
-    ../../../pcbnew/drc/drc_test_provider.cpp
-    ../../../pcbnew/drc/drc_test_provider_creepage.cpp
-    ../../../pcbnew/drc/drc_test_provider_copper_clearance.cpp
-    ../../../pcbnew/drc/drc_test_provider_hole_to_hole.cpp
-    ../../../pcbnew/drc/drc_test_provider_edge_clearance.cpp
-    ../../../pcbnew/drc/drc_test_provider_hole_size.cpp
-    ../../../pcbnew/drc/drc_test_provider_disallow.cpp
-    ../../../pcbnew/drc/drc_test_provider_track_width.cpp
-    ../../../pcbnew/drc/drc_test_provider_annular_width.cpp
-    ../../../pcbnew/drc/drc_test_provider_connectivity.cpp
-    ../../../pcbnew/drc/drc_test_provider_courtyard_clearance.cpp
-    ../../../pcbnew/drc/drc_test_provider_via_diameter.cpp
-    ../../../pcbnew/drc/drc_test_provider_schematic_parity.cpp
-    ../../../pcbnew/drc/drc_test_provider_misc.cpp
-    ../../../pcbnew/drc/drc_test_provider_solder_mask.cpp
-    ../../../pcbnew/drc/drc_test_provider_silk_clearance.cpp
-    ../../../pcbnew/drc/drc_test_provider_matched_length.cpp
-    ../../../pcbnew/drc/drc_test_provider_diff_pair_coupling.cpp
+    ../../../pcbnew/drc/drc_provider.cpp
+    ../../../pcbnew/drc/drc_provider_creepage.cpp
+    ../../../pcbnew/drc/drc_provider_copper_clearance.cpp
+    ../../../pcbnew/drc/drc_provider_hole_to_hole.cpp
+    ../../../pcbnew/drc/drc_provider_edge_clearance.cpp
+    ../../../pcbnew/drc/drc_provider_hole_size.cpp
+    ../../../pcbnew/drc/drc_provider_disallow.cpp
+    ../../../pcbnew/drc/drc_provider_track_width.cpp
+    ../../../pcbnew/drc/drc_provider_annular_width.cpp
+    ../../../pcbnew/drc/drc_provider_connectivity.cpp
+    ../../../pcbnew/drc/drc_provider_courtyard_clearance.cpp
+    ../../../pcbnew/drc/drc_provider_via_diameter.cpp
+    ../../../pcbnew/drc/drc_provider_schematic_parity.cpp
+    ../../../pcbnew/drc/drc_provider_misc.cpp
+    ../../../pcbnew/drc/drc_provider_solder_mask.cpp
+    ../../../pcbnew/drc/drc_provider_silk_clearance.cpp
+    ../../../pcbnew/drc/drc_provider_matched_length.cpp
+    ../../../pcbnew/drc/drc_provider_diff_pair_coupling.cpp
     ../../../pcbnew/drc/drc_chain_topology.cpp
     ../../../pcbnew/drc/drc_engine.cpp
     ../../../pcbnew/drc/drc_item.cpp

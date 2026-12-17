@@ -27,7 +27,7 @@
 
 class PCB_BASE_FRAME;
 class DRC_RULE;
-class DRC_TEST_PROVIDER;
+class DRC_PROVIDER;
 class PCB_MARKER;
 class BOARD;
 
@@ -193,8 +193,8 @@ public:
 
     wxString GetViolatingRuleDesc( bool aTranslate ) const override;
 
-    void SetViolatingTest( DRC_TEST_PROVIDER *aProvider ) { m_violatingTest = aProvider; }
-    DRC_TEST_PROVIDER* GetViolatingTest() const { return m_violatingTest; }
+    void SetViolatingTest( DRC_PROVIDER *aProvider ) { m_violatingTest = aProvider; }
+    DRC_PROVIDER* GetViolatingTest() const { return m_violatingTest; }
 
     KIID GetAuxItem2ID() const override;
     KIID GetAuxItem3ID() const override;
@@ -302,7 +302,7 @@ private:
 
 private:
     DRC_RULE*          m_violatingRule = nullptr;
-    DRC_TEST_PROVIDER* m_violatingTest = nullptr;
+    DRC_PROVIDER* m_violatingTest = nullptr;
 };
 
 

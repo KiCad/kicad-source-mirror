@@ -443,7 +443,7 @@ RUN_SAMPLE timeRun( BOARD* aBoard, const wxFileName& aRulesFile, double aTimeout
 
     // Total provider count anchors the "% complete" reported on a timeout. The profile log
     // records one entry per provider that finished, so completed/total is how far the check got.
-    size_t totalProviders = engine->GetTestProviders().size();
+    size_t totalProviders = engine->GetProviders().size();
 
     // Install the profile-trace scraper for the duration of RunTests so the engine's
     // per-provider "DRC provider ... took" lines land in our maps. The previous target is

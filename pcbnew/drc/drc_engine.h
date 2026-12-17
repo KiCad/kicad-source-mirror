@@ -69,8 +69,8 @@ namespace std
 
 class BOARD_COMMIT;
 class BOARD_DESIGN_SETTINGS;
-class DRC_TEST_PROVIDER;
-class DRC_TEST_PROVIDER_CREEPAGE;
+class DRC_PROVIDER;
+class DRC_PROVIDER_CREEPAGE;
 class PCB_EDIT_FRAME;
 class DS_PROXY_VIEW_ITEM;
 class BOARD_ITEM;
@@ -148,7 +148,7 @@ struct DRC_CLEARANCE_BATCH
 class DRC_ENGINE : public UNITS_PROVIDER
 {
     // They need to change / restore the violation handler
-    friend class DRC_TEST_PROVIDER_CREEPAGE;
+    friend class DRC_PROVIDER_CREEPAGE;
 
 public:
     DRC_ENGINE( BOARD* aBoard = nullptr, BOARD_DESIGN_SETTINGS* aSettings = nullptr );
@@ -342,9 +342,9 @@ public:
     bool HasUserDefinedPhysicalConstraint();
     std::set<int> QueryDistinctConstraints( DRC_CONSTRAINT_T aConstraintId );
 
-    std::vector<DRC_TEST_PROVIDER*> GetTestProviders() const { return m_testProviders; };
+    std::vector<DRC_PROVIDER*> GetProviders() const { return m_providers; };
 
-    DRC_TEST_PROVIDER* GetTestProvider( const wxString& name ) const;
+    DRC_PROVIDER* GetProvider( const wxString& name ) const;
 
     /**
      * Evaluate a DRC condition against all board items and return matches.
@@ -431,7 +431,7 @@ protected:
 
     std::vector<std::shared_ptr<DRC_RULE>>  m_rules;
     bool                                    m_rulesValid;
-    std::vector<DRC_TEST_PROVIDER*>         m_testProviders;
+    std::vector<DRC_PROVIDER*>         m_providers;
 
     std::vector<int>           m_errorLimits;
     mutable std::mutex         m_errorLimitsMutex;

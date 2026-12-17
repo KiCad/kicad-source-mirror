@@ -22,14 +22,14 @@
 
 #pragma once
 
-#include <drc/drc_test_provider.h>
+#include <drc/drc_provider.h>
 
 
-class DRC_CACHE_GENERATOR : public DRC_TEST_PROVIDER
+class DRC_CACHE_GENERATOR : public DRC_PROVIDER
 {
 public:
     DRC_CACHE_GENERATOR() :
-            DRC_TEST_PROVIDER()
+            DRC_PROVIDER()
     {}
 
     virtual ~DRC_CACHE_GENERATOR() = default;

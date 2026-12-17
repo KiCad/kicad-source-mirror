@@ -83,8 +83,7 @@ public:
      * Returns the creepage result when a path shorter than the constraint exists (a violation),
      * otherwise std::nullopt. This is the parity reference for the batch provider.
      */
-    std::optional<CREEPAGE_RESULT> SolveNetPairWholeBoard( int aNetA, int aNetB, PCB_LAYER_ID aLayer,
-                                                           double aConstraint );
+    std::optional<CREEPAGE_RESULT> SolveNetPairWholeBoard( int aNetA, int aNetB, PCB_LAYER_ID aLayer, double aMin );
 
     /**
      * Begin an interactive drag session.
@@ -120,9 +119,9 @@ private:
     void connectChildren( CREEPAGE_GRAPH& aGraph );
 
     /// Extract a CREEPAGE_RESULT from a solved shortest path, or nullopt if not a violation.
-    std::optional<CREEPAGE_RESULT>
-    extractResult( const std::vector<std::shared_ptr<GRAPH_CONNECTION>>& aPath, double aDistance,
-                   int aNetA, int aNetB, double aConstraint, int aNearMargin );
+    std::optional<CREEPAGE_RESULT> extractResult( const std::vector<std::shared_ptr<GRAPH_CONNECTION>>& aPath,
+                                                  double aDistance, int aNetA, int aNetB, double aMin,
+                                                  int aNearMargin );
 
     /// Add net elements for the affected nets plus every other net whose bbox intersects aRegion.
     /// Returns the per-net virtual node keyed by net code.

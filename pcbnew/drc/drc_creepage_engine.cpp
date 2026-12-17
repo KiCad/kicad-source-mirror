@@ -84,24 +84,23 @@ void CREEPAGE_ENGINE::connectChildren( CREEPAGE_GRAPH& aGraph )
 
 
 std::optional<CREEPAGE_RESULT>
-CREEPAGE_ENGINE::extractResult( const std::vector<std::shared_ptr<GRAPH_CONNECTION>>& aPath,
-                                double aDistance, int aNetA, int aNetB, double aConstraint,
-                                int aNearMargin )
+CREEPAGE_ENGINE::extractResult( const std::vector<std::shared_ptr<GRAPH_CONNECTION>>& aPath, double aDistance,
+                                int aNetA, int aNetB, double aMin, int aNearMargin )
 {
     if( aPath.empty() || aPath.size() < 4 )
         return std::nullopt;
 
     // aNearMargin == 0 reproduces the legacy "distance < constraint" test exactly; the overlay
     // passes a positive margin to also surface near misses
-    if( !( aDistance - aConstraint < aNearMargin ) )
+    if( !( aDistance - aMin < aNearMargin ) )
         return std::nullopt;
 
     CREEPAGE_RESULT result;
     result.m_netA = aNetA;
     result.m_netB = aNetB;
     result.m_distance = aDistance;
-    result.m_constraint = aConstraint;
-    result.m_violation = aDistance < aConstraint;
+    result.m_constraint = aMin;
+    result.m_violation = aDistance < aMin;
 
     std::shared_ptr<GRAPH_CONNECTION> gc1 = aPath[1];
     std::shared_ptr<GRAPH_CONNECTION> gc2 = aPath[aPath.size() - 2];
@@ -124,11 +123,10 @@ CREEPAGE_ENGINE::extractResult( const std::vector<std::shared_ptr<GRAPH_CONNECTI
 }
 
 
-std::optional<CREEPAGE_RESULT> CREEPAGE_ENGINE::SolveNetPairWholeBoard( int aNetA, int aNetB,
-                                                                       PCB_LAYER_ID aLayer,
-                                                                       double aConstraint )
+std::optional<CREEPAGE_RESULT> CREEPAGE_ENGINE::SolveNetPairWholeBoard( int aNetA, int aNetB, PCB_LAYER_ID aLayer,
+                                                                        double aMin )
 {
-    if( aConstraint <= 0 )
+    if( aMin <= 0 )
         return std::nullopt;
 
     NETINFO_ITEM* netA = m_board.FindNet( aNetA );
@@ -137,27 +135,27 @@ std::optional<CREEPAGE_RESULT> CREEPAGE_ENGINE::SolveNetPairWholeBoard( int aNet
     if( !netA || !netB )
         return std::nullopt;
 
-    if( netA->GetBoundingBox().Distance( netB->GetBoundingBox() ) > aConstraint )
+    if( netA->GetBoundingBox().Distance( netB->GetBoundingBox() ) > aMin )
         return std::nullopt;
 
     CREEPAGE_GRAPH graph( m_board );
     SHAPE_POLY_SET outline;
     populateBoardEdgeGraph( graph, outline );
 
-    graph.GeneratePaths( aConstraint, Edge_Cuts );
-    graph.SetTarget( aConstraint );
+    graph.GeneratePaths( aMin, Edge_Cuts );
+    graph.SetTarget( aMin );
 
-    std::shared_ptr<GRAPH_NODE> nodeA = graph.AddNetElements( aNetA, aLayer, aConstraint );
-    std::shared_ptr<GRAPH_NODE> nodeB = graph.AddNetElements( aNetB, aLayer, aConstraint );
+    std::shared_ptr<GRAPH_NODE> nodeA = graph.AddNetElements( aNetA, aLayer, aMin );
+    std::shared_ptr<GRAPH_NODE> nodeB = graph.AddNetElements( aNetB, aLayer, aMin );
 
-    graph.GeneratePaths( aConstraint, aLayer );
+    graph.GeneratePaths( aMin, aLayer );
 
     connectChildren( graph );
 
     std::vector<std::shared_ptr<GRAPH_CONNECTION>> shortestPath;
     double distance = graph.Solve( nodeA, nodeB, shortestPath );
 
-    return extractResult( shortestPath, distance, aNetA, aNetB, aConstraint, 0 );
+    return extractResult( shortestPath, distance, aNetA, aNetB, aMin, 0 );
 }
 
 
@@ -286,26 +284,25 @@ std::vector<CREEPAGE_RESULT> CREEPAGE_ENGINE::Update( int aNearMargin )
     m_graph->GeneratePaths( m_margin, m_layer, &m_affectedNets );
     connectChildren( *m_graph );
 
-    auto solve = [&]( int aNetA, std::shared_ptr<GRAPH_NODE>& aNodeA, int aNetB,
-                      std::shared_ptr<GRAPH_NODE>& aNodeB )
-    {
-        if( !aNodeA || !aNodeB )
-            return;
+    auto solve =
+            [&]( int aNetA, std::shared_ptr<GRAPH_NODE>& aNodeA, int aNetB, std::shared_ptr<GRAPH_NODE>& aNodeB )
+            {
+                if( !aNodeA || !aNodeB )
+                    return;
 
-        double constraint = m_constraintFn ? m_constraintFn( aNetA, aNetB ) : 0.0;
+                double min = m_constraintFn ? m_constraintFn( aNetA, aNetB ) : 0.0;
 
-        if( constraint <= 0 )
-            return;
+                if( min <= 0 )
+                    return;
 
-        std::vector<std::shared_ptr<GRAPH_CONNECTION>> path;
-        double distance = m_graph->Solve( aNodeA, aNodeB, path );
+                std::vector<std::shared_ptr<GRAPH_CONNECTION>> path;
+                double distance = m_graph->Solve( aNodeA, aNodeB, path );
 
-        std::optional<CREEPAGE_RESULT> r =
-                extractResult( path, distance, aNetA, aNetB, constraint, aNearMargin );
+                std::optional<CREEPAGE_RESULT> r = extractResult( path, distance, aNetA, aNetB, min, aNearMargin );
 
-        if( r )
-            results.push_back( *r );
-    };
+                if( r )
+                    results.push_back( *r );
+            };
 
     for( int affected : m_affectedNets )
     {
