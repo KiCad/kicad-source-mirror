@@ -37,8 +37,7 @@ struct DRC_PHYSICAL_CLEARANCE_TEST_FIXTURE
 };
 
 
-BOOST_FIXTURE_TEST_CASE( DRCPhysicalClearanceNotInflatedByConditionalRules,
-                          DRC_PHYSICAL_CLEARANCE_TEST_FIXTURE )
+BOOST_FIXTURE_TEST_CASE( DRCPhysicalClearanceNotInflatedByConditionalRules, DRC_PHYSICAL_CLEARANCE_TEST_FIXTURE )
 {
     // Regression test for issue 22996.
     //
@@ -67,7 +66,7 @@ BOOST_FIXTURE_TEST_CASE( DRCPhysicalClearanceNotInflatedByConditionalRules,
             {
             } );
 
-    bds.m_DRCEngine->RunTests( EDA_UNITS::MM, true, false );
+    bds.m_DRCEngine->RunTests( EDA_UNITS::MM, REPORT_ALL_TRACK_ERRORS, !CHECK_PARITY, nullptr );
 
     BOOST_CHECK_EQUAL( m_board->m_DRCMaxPhysicalClearance, 0 );
 }

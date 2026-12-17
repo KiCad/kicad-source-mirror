@@ -86,7 +86,7 @@ size_t runDrc( const std::string& aDru, const std::string& aSubdir )
                     markerCount++;
             } );
 
-    drcEngine->RunTests( EDA_UNITS::MM, true, false );
+    drcEngine->RunTests( EDA_UNITS::MM, REPORT_ALL_TRACK_ERRORS, !CHECK_PARITY, nullptr );
 
     fs::remove( druPath );
     return markerCount;

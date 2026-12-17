@@ -82,12 +82,17 @@ struct DRC_SCHEMATIC_PARITY_TEST_FIXTURE
         m_board->BuildListOfNets();
         m_board->BuildConnectivity();
 
-        m_board->GetDesignSettings().m_DRCEngine->SetSchematicNetlist( &m_netlist );
-        m_board->GetDesignSettings().m_DRCEngine->RunTests( EDA_UNITS::MM, true, true );
-        m_board->GetDesignSettings().m_DRCEngine->SetSchematicNetlist( nullptr );
+        std::shared_ptr<DRC_ENGINE>& drcEngine = m_board->GetDesignSettings().m_DRCEngine;
+
+        drcEngine->SetSchematicNetlist( &m_netlist );
+        drcEngine->RunTests( EDA_UNITS::MM, REPORT_ALL_TRACK_ERRORS, CHECK_PARITY, nullptr );
+        drcEngine->SetSchematicNetlist( nullptr );
     }
 
-    wxString firstViolation() const { return m_violations.empty() ? wxString() : m_violations.front(); }
+    wxString firstViolation() const
+    {
+        return m_violations.empty() ? wxString() : m_violations.front();
+    }
 
     SETTINGS_MANAGER       m_settingsManager;
     std::unique_ptr<BOARD> m_board;

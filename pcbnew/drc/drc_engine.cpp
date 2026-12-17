@@ -3211,7 +3211,7 @@ DRC_PROVIDER* DRC_ENGINE::GetProvider( const wxString& name ) const
 
 
 std::vector<BOARD_ITEM*> DRC_ENGINE::GetItemsMatchingCondition( const wxString& aExpression,
-                                                                DRC_CONSTRAINT_T aConstraint, REPORTER* aReporter )
+                                                                DRC_CONSTRAINT_T aConstraint )
 {
     wxLogTrace( wxS( "KI_TRACE_DRC_RULE_EDITOR" ), wxS( "[ShowMatches] engine enter: expr='%s', constraint=%d" ),
                 aExpression, (int) aConstraint );
@@ -3223,7 +3223,7 @@ std::vector<BOARD_ITEM*> DRC_ENGINE::GetItemsMatchingCondition( const wxString& 
 
     DRC_RULE_CONDITION condition( aExpression );
 
-    if( !condition.Compile( aReporter ? aReporter : m_logReporter ) )
+    if( !condition.Compile( m_logReporter ) )
     {
         wxLogTrace( wxS( "KI_TRACE_DRC_RULE_EDITOR" ), wxS( "[ShowMatches] engine: compile failed" ) );
         return matches;
@@ -3275,8 +3275,7 @@ std::vector<BOARD_ITEM*> DRC_ENGINE::GetItemsMatchingCondition( const wxString& 
 
                 for( PCB_LAYER_ID layer : itemLayers )
                 {
-                    if( condition.EvaluateFor( aItem, nullptr, static_cast<int>( aConstraint ), layer,
-                                               aReporter ? aReporter : m_logReporter ) )
+                    if( condition.EvaluateFor( aItem, nullptr, static_cast<int>( aConstraint ), layer ) )
                     {
                         matches.push_back( aItem );
                         wxLogTrace( wxS( "KI_TRACE_DRC_RULE_EDITOR" ),
@@ -3347,8 +3346,7 @@ std::vector<BOARD_ITEM*> DRC_ENGINE::GetItemsMatchingRule( const std::shared_ptr
                     {
                         BOARD_ITEM* itemB = primaryItems[jj];
 
-                        if( ruleMatchesPair( *aRule, itemA, itemB, constraint.m_Type, aReporter ? aReporter
-                                                                                                : m_logReporter ) )
+                        if( ruleMatchesPair( *aRule, itemA, itemB, constraint.m_Type, aReporter ) )
                         {
                             matchedItems.insert( itemA );
                             matchedItems.insert( itemB );
@@ -3365,8 +3363,7 @@ std::vector<BOARD_ITEM*> DRC_ENGINE::GetItemsMatchingRule( const std::shared_ptr
                         if( itemA == itemB )
                             continue;
 
-                        if( ruleMatchesPair( *aRule, itemA, itemB, constraint.m_Type, aReporter ? aReporter
-                                                                                                : m_logReporter ) )
+                        if( ruleMatchesPair( *aRule, itemA, itemB, constraint.m_Type, aReporter ) )
                         {
                             matchedItems.insert( itemA );
                             matchedItems.insert( itemB );
@@ -3379,7 +3376,7 @@ std::vector<BOARD_ITEM*> DRC_ENGINE::GetItemsMatchingRule( const std::shared_ptr
         {
             for( BOARD_ITEM* item : primaryItems )
             {
-                if( ruleMatchesUnary( *aRule, item, constraint.m_Type, aReporter ? aReporter : m_logReporter ) )
+                if( ruleMatchesUnary( *aRule, item, constraint.m_Type, aReporter ) )
                     matchedItems.insert( item );
             }
 
@@ -3387,7 +3384,7 @@ std::vector<BOARD_ITEM*> DRC_ENGINE::GetItemsMatchingRule( const std::shared_ptr
             {
                 for( BOARD_ITEM* item : secondaryItems )
                 {
-                    if( ruleMatchesUnary( *aRule, item, constraint.m_Type, aReporter ? aReporter : m_logReporter ) )
+                    if( ruleMatchesUnary( *aRule, item, constraint.m_Type, aReporter ) )
                         matchedItems.insert( item );
                 }
             }

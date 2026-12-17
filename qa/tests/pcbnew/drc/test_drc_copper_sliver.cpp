@@ -156,7 +156,7 @@ BOOST_DATA_TEST_CASE_F( DRC_REGRESSION_TEST_FIXTURE, DRCCopperSliver,
     // Add exception handling around DRC engine run to catch potential crashes
     try
     {
-        bds.m_DRCEngine->RunTests( EDA_UNITS::MM, true, false );
+        bds.m_DRCEngine->RunTests( EDA_UNITS::MM, REPORT_ALL_TRACK_ERRORS, !CHECK_PARITY, nullptr );
 
         // Add a small delay to allow any background threads to complete
         std::this_thread::sleep_for( std::chrono::milliseconds( 10 ) );
@@ -165,14 +165,12 @@ BOOST_DATA_TEST_CASE_F( DRC_REGRESSION_TEST_FIXTURE, DRCCopperSliver,
     }
     catch( const std::exception& e )
     {
-        BOOST_ERROR( wxString::Format( "DRC copper sliver: %s, exception during RunTests: %s",
-                                       test.first, e.what() ) );
+        BOOST_ERROR( wxString::Format( "DRC copper sliver: %s, exception during RunTests: %s", test.first, e.what() ) );
         return;
     }
     catch( ... )
     {
-        BOOST_ERROR( wxString::Format( "DRC copper sliver: %s, unknown exception during RunTests",
-                                       test.first ) );
+        BOOST_ERROR( wxString::Format( "DRC copper sliver: %s, unknown exception during RunTests", test.first ) );
         return;
     }
 
@@ -209,8 +207,7 @@ BOOST_DATA_TEST_CASE_F( DRC_REGRESSION_TEST_FIXTURE, DRCCopperSliver,
             }
         }
 
-        BOOST_ERROR( wxString::Format( "DRC copper sliver: %s, failed (violations found %d "
-                                       "expected %d)",
+        BOOST_ERROR( wxString::Format( "DRC copper sliver: %s, failed (violations found %d expected %d)",
                                        test.first,
                                        (int) violations.size(),
                                        test.second ) );
@@ -256,7 +253,7 @@ BOOST_FIXTURE_TEST_CASE( DRCCopperSliverJsonReportsMarkerLocation, DRC_REGRESSIO
                 m_board->Add( marker );
             } );
 
-    bds.m_DRCEngine->RunTests( EDA_UNITS::MM, true, false );
+    bds.m_DRCEngine->RunTests( EDA_UNITS::MM, REPORT_ALL_TRACK_ERRORS, !CHECK_PARITY, nullptr );
     bds.m_DRCEngine->ClearViolationHandler();
 
     BOOST_REQUIRE_EQUAL( sliverCount, 1 );

@@ -75,7 +75,7 @@ BOOST_FIXTURE_TEST_CASE( DRCRuleSeverityExclusionMarkedExcluded, ISSUE24264_FIXT
                 m_board->Add( marker );
             } );
 
-    drcEngine->RunTests( EDA_UNITS::MM, true, false );
+    drcEngine->RunTests( EDA_UNITS::MM, REPORT_ALL_TRACK_ERRORS, !CHECK_PARITY, nullptr );
     drcEngine->ClearViolationHandler();
 
     // Find the rule-driven courtyard exclusion marker
@@ -93,27 +93,23 @@ BOOST_FIXTURE_TEST_CASE( DRCRuleSeverityExclusionMarkedExcluded, ISSUE24264_FIXT
         }
     }
 
-    BOOST_TEST_MESSAGE( "Courtyard markers found: " << courtyardCount
-                        << ", excluded: " << courtyardExcluded );
+    BOOST_TEST_MESSAGE( "Courtyard markers found: " << courtyardCount << ", excluded: " << courtyardExcluded );
 
     BOOST_REQUIRE_GE( courtyardCount, 1 );
     BOOST_CHECK_EQUAL( courtyardExcluded, courtyardCount );
 
     // Now exercise the report writer path used by `kicad-cli pcb drc` and check the JSON output
-    auto markersProvider = std::make_shared<DRC_ITEMS_PROVIDER>(
-            m_board.get(), MARKER_BASE::MARKER_DRC, MARKER_BASE::MARKER_DRAWING_SHEET );
-    auto ratsnestProvider = std::make_shared<DRC_ITEMS_PROVIDER>(
-            m_board.get(), MARKER_BASE::MARKER_RATSNEST );
-    auto fpWarningsProvider = std::make_shared<DRC_ITEMS_PROVIDER>(
-            m_board.get(), MARKER_BASE::MARKER_PARITY );
+    auto markersProvider = std::make_shared<DRC_ITEMS_PROVIDER>( m_board.get(), MARKER_BASE::MARKER_DRC,
+                                                                 MARKER_BASE::MARKER_DRAWING_SHEET );
+    auto ratsnestProvider = std::make_shared<DRC_ITEMS_PROVIDER>( m_board.get(), MARKER_BASE::MARKER_RATSNEST );
+    auto fpWarningsProvider = std::make_shared<DRC_ITEMS_PROVIDER>( m_board.get(), MARKER_BASE::MARKER_PARITY );
 
     int allSev = RPT_SEVERITY_ERROR | RPT_SEVERITY_WARNING | RPT_SEVERITY_EXCLUSION;
     markersProvider->SetSeverities( allSev );
     ratsnestProvider->SetSeverities( allSev );
     fpWarningsProvider->SetSeverities( allSev );
 
-    DRC_REPORT report( m_board.get(), EDA_UNITS::MM, markersProvider, ratsnestProvider,
-                       fpWarningsProvider );
+    DRC_REPORT report( m_board.get(), EDA_UNITS::MM, markersProvider, ratsnestProvider, fpWarningsProvider );
 
     // wxFileName::CreateTempFileName reserves a unique path; we write directly to it instead
     // of swapping the extension so we do not leave the reserved file behind.

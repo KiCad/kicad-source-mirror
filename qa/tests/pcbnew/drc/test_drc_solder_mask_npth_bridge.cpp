@@ -81,7 +81,7 @@ BOOST_FIXTURE_TEST_CASE( DRCSolderMaskNPTHBridge, DRC_NPTH_MASK_BRIDGE_FIXTURE )
                     bridgeViolations.push_back( aItem );
             } );
 
-    bds.m_DRCEngine->RunTests( EDA_UNITS::MM, true, false );
+    bds.m_DRCEngine->RunTests( EDA_UNITS::MM, REPORT_ALL_TRACK_ERRORS, !CHECK_PARITY, nullptr );
 
     BOOST_TEST_MESSAGE( wxString::Format( "Soldermask bridge violations: %d", (int) bridgeViolations.size() ) );
 

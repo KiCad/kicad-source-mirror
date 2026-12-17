@@ -89,7 +89,7 @@ BOOST_FIXTURE_TEST_CASE( DRCSkew, DRC_REGRESSION_TEST_FIXTURE )
                         violations.push_back( *aItem );
                 } );
 
-        bds.m_DRCEngine->RunTests( EDA_UNITS::MM, true, false );
+        bds.m_DRCEngine->RunTests( EDA_UNITS::MM, REPORT_ALL_TRACK_ERRORS, !CHECK_PARITY, nullptr );
 
         if( violations.size() == test.second )
         {
@@ -103,13 +103,12 @@ BOOST_FIXTURE_TEST_CASE( DRCSkew, DRC_REGRESSION_TEST_FIXTURE )
             BOARD_RC_ITEM_RESOLVER resolver( *m_board );
 
             for( const DRC_ITEM& item : violations )
-            {
-                BOOST_TEST_MESSAGE( item.ShowReport( &unitsProvider, RPT_SEVERITY_ERROR,
-                                                     resolver ) );
-            }
+                BOOST_TEST_MESSAGE( item.ShowReport( &unitsProvider, RPT_SEVERITY_ERROR, resolver ) );
 
             BOOST_ERROR( wxString::Format( "DRC skew: %s, failed (violations found %d expected %d)",
-                                            test.first, (int)violations.size(), test.second ) );
+                                            test.first,
+                                            (int)violations.size(),
+                                            test.second ) );
         }
     }
 }
@@ -162,7 +161,7 @@ static size_t runInlineSkewRule( SETTINGS_MANAGER& aSettingsManager, std::unique
                     ++violations;
             } );
 
-    drcEngine->RunTests( EDA_UNITS::MM, true, false );
+    drcEngine->RunTests( EDA_UNITS::MM, REPORT_ALL_TRACK_ERRORS, !CHECK_PARITY, nullptr );
 
     std::error_code ec;
     fs::remove( druPath, ec );
@@ -175,8 +174,8 @@ static size_t runInlineSkewRule( SETTINGS_MANAGER& aSettingsManager, std::unique
 // and reads exactly zero. The pair is skewed 0.0961 mm, which clears a 0.05 mm minimum.
 BOOST_FIXTURE_TEST_CASE( SkewMinimumNotTestedAgainstReferenceNet, DRC_REGRESSION_TEST_FIXTURE )
 {
-    size_t violations =
-            runInlineSkewRule( m_settingsManager, m_board, wxS( "0.05" ), wxS( "0.55" ), "kicad_drc_skew_min_ref" );
+    size_t violations = runInlineSkewRule( m_settingsManager, m_board, wxS( "0.05" ), wxS( "0.55" ),
+                                           "kicad_drc_skew_min_ref" );
 
     BOOST_CHECK_MESSAGE( violations == 0, "Expected no violation, got " << violations );
 }
@@ -186,8 +185,8 @@ BOOST_FIXTURE_TEST_CASE( SkewMinimumNotTestedAgainstReferenceNet, DRC_REGRESSION
 // cannot be given a lower bound at all.
 BOOST_FIXTURE_TEST_CASE( SkewMinimumStillCatchesUnderSkewedPair, DRC_REGRESSION_TEST_FIXTURE )
 {
-    size_t violations =
-            runInlineSkewRule( m_settingsManager, m_board, wxS( "0.45" ), wxS( "0.55" ), "kicad_drc_skew_min_under" );
+    size_t violations = runInlineSkewRule( m_settingsManager, m_board, wxS( "0.45" ), wxS( "0.55" ),
+                                           "kicad_drc_skew_min_under" );
 
     BOOST_CHECK_MESSAGE( violations == 1, "Expected one violation, got " << violations );
 }

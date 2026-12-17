@@ -76,7 +76,7 @@ BOOST_FIXTURE_TEST_CASE( CopperOutsideBoardIssue14650, DRC_COPPER_OUTSIDE_BOARD_
                     violations.push_back( aItem );
             } );
 
-    bds.m_DRCEngine->RunTests( EDA_UNITS::MM, true, false );
+    bds.m_DRCEngine->RunTests( EDA_UNITS::MM, REPORT_ALL_TRACK_ERRORS, !CHECK_PARITY, nullptr );
 
     bds.m_DRCEngine->ClearViolationHandler();
 

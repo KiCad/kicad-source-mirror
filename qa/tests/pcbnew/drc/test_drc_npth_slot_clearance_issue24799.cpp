@@ -145,11 +145,12 @@ BOOST_FIXTURE_TEST_CASE( NpthSlotClearanceIssue24799, NPTH_SLOT_CLEARANCE_FIXTUR
                     ++holeClearanceCount;
             } );
 
-    bds.m_DRCEngine->RunTests( EDA_UNITS::MM, true, false );
+    bds.m_DRCEngine->RunTests( EDA_UNITS::MM, REPORT_ALL_TRACK_ERRORS, !CHECK_PARITY, nullptr );
 
     bds.m_DRCEngine->ClearViolationHandler();
 
-    BOOST_TEST_MESSAGE( wxString::Format( "Edge clearance violations: %d, hole clearance: %d", edgeClearanceCount,
+    BOOST_TEST_MESSAGE( wxString::Format( "Edge clearance violations: %d, hole clearance: %d",
+                                          edgeClearanceCount,
                                           holeClearanceCount ) );
 
     // the track is 0.5 mm from the slot wall, legal against the 0.25 mm hole clearance

@@ -74,7 +74,7 @@ BOOST_FIXTURE_TEST_CASE( DRCNetChainTuningProfiles, DRC_REGRESSION_TEST_FIXTURE 
                         violations.push_back( *aItem );
                 } );
 
-        bds.m_DRCEngine->RunTests( EDA_UNITS::MM, true, false );
+        bds.m_DRCEngine->RunTests( EDA_UNITS::MM, REPORT_ALL_TRACK_ERRORS, !CHECK_PARITY, nullptr );
 
         if( violations.size() == test.second )
         {
@@ -88,13 +88,12 @@ BOOST_FIXTURE_TEST_CASE( DRCNetChainTuningProfiles, DRC_REGRESSION_TEST_FIXTURE 
             BOARD_RC_ITEM_RESOLVER resolver( *m_board );
 
             for( const DRC_ITEM& item : violations )
-            {
                 BOOST_TEST_MESSAGE( item.ShowReport( &unitsProvider, RPT_SEVERITY_ERROR, resolver ) );
-            }
 
-            BOOST_ERROR(
-                    wxString::Format( "DRC net chain tuning profiles: %s, failed (violations found %d expected %d)",
-                                      test.first, (int) violations.size(), test.second ) );
+            BOOST_ERROR( wxString::Format( "DRC net chain tuning profiles: %s, failed (violations found %d expected %d)",
+                                           test.first,
+                                           (int) violations.size(),
+                                           test.second ) );
         }
     }
 }

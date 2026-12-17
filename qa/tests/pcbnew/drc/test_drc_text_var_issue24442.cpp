@@ -87,7 +87,7 @@ BOOST_FIXTURE_TEST_CASE( DRCTextVarIssue24442, DRC_TEXT_VAR_TEST_FIXTURE )
                 }
             } );
 
-    bds.m_DRCEngine->RunTests( EDA_UNITS::MM, true, false );
+    bds.m_DRCEngine->RunTests( EDA_UNITS::MM, REPORT_ALL_TRACK_ERRORS, !CHECK_PARITY, nullptr );
 
     // The fixture board contains three texts/textboxes referencing ${DRC_ERROR ...}:
     //   - bare "${DRC_ERROR start_of_text}"

@@ -68,7 +68,7 @@ BOOST_FIXTURE_TEST_CASE( DRCSolderMaskBridgingTest, DRC_SOLDER_MASK_BRIDGING_TES
                     violations.push_back( *aItem );
             } );
 
-    bds.m_DRCEngine->RunTests( EDA_UNITS::MM, true, false );
+    bds.m_DRCEngine->RunTests( EDA_UNITS::MM, REPORT_ALL_TRACK_ERRORS, !CHECK_PARITY, nullptr );
 
     // Violation count after fix for deterministic cross-net reporting.
     // Previously 5, but that included potential duplicates from race conditions.
@@ -115,7 +115,9 @@ BOOST_FIXTURE_TEST_CASE( DRCSolderMaskBridgeDeterminismTest, DRC_SOLDER_MASK_BRI
                 if( aItem->GetErrorCode() != DRCE_SOLDERMASK_BRIDGE )
                     return;
 
-                sig.push_back( wxString::Format( "%d,%d,%d,%s,%s,%s", aLayer, aPos.x, aPos.y,
+                sig.push_back( wxString::Format( "%d,%d,%d,%s,%s,%s",
+                                                 aLayer,
+                                                 aPos.x, aPos.y,
                                                  aItem->GetMainItemID().AsString(),
                                                  aItem->GetAuxItemID().AsString(),
                                                  aItem->GetAuxItem2ID().AsString() ) );
@@ -123,8 +125,7 @@ BOOST_FIXTURE_TEST_CASE( DRCSolderMaskBridgeDeterminismTest, DRC_SOLDER_MASK_BRI
                 // Mirror of the provider's reporting order: layer, then the UUIDs of the
                 // participating items.  Only the populated ids are sorted, so the unused third slot
                 // of a two-item violation stays trailing exactly as the provider leaves it.
-                std::array<KIID, 3> ids = { aItem->GetMainItemID(), aItem->GetAuxItemID(),
-                                            aItem->GetAuxItem2ID() };
+                std::array<KIID, 3> ids = { aItem->GetMainItemID(), aItem->GetAuxItemID(), aItem->GetAuxItem2ID() };
 
                 std::sort( ids.begin(), ids.end() - ( ids[2] == niluuid ? 1 : 0 ) );
 
@@ -137,7 +138,7 @@ BOOST_FIXTURE_TEST_CASE( DRCSolderMaskBridgeDeterminismTest, DRC_SOLDER_MASK_BRI
                 KI_TEST::FillZones( m_board.get() );
                 sig.clear();
                 emissionKeys.clear();
-                bds.m_DRCEngine->RunTests( EDA_UNITS::MM, true, false );
+                bds.m_DRCEngine->RunTests( EDA_UNITS::MM, REPORT_ALL_TRACK_ERRORS, !CHECK_PARITY, nullptr );
                 return sig;
             };
 
@@ -160,8 +161,9 @@ BOOST_FIXTURE_TEST_CASE( DRCSolderMaskBridgeDeterminismTest, DRC_SOLDER_MASK_BRI
         std::vector<wxString> cur = runDrc();
 
         BOOST_CHECK_MESSAGE( cur == ref,
-                             wxString::Format( "solder_mask_bridge report differs on run %d "
-                                               "(%zu vs %zu violations)",
-                                               run, cur.size(), ref.size() ) );
+                             wxString::Format( "solder_mask_bridge report differs on run %d (%zu vs %zu violations)",
+                                               run,
+                                               cur.size(),
+                                               ref.size() ) );
     }
 }

@@ -42,7 +42,8 @@ struct PREPARED_CANDIDATES_FIXTURE
     {
         KI_TEST::LoadBoard( m_settingsManager, aRelPath, m_board );
         BOOST_REQUIRE( m_board );
-        m_board->GetDesignSettings().m_DRCEngine->RunTests( EDA_UNITS::MM, true, false );
+        m_board->GetDesignSettings().m_DRCEngine->RunTests( EDA_UNITS::MM, REPORT_ALL_TRACK_ERRORS, !CHECK_PARITY,
+                                                            nullptr );
         BOOST_REQUIRE_GT( m_board->m_DRCMaxClearance, 0 );
     }
 
@@ -61,8 +62,7 @@ void insertCopperItems( DRC_RTREE& aTree, BOARD* aBoard, PCB_LAYER_ID aLayer, in
                 if( !aItem->IsOnLayer( aLayer ) )
                     return;
 
-                aTree.Insert( aItem, aLayer, CLEARANCE_CONSTRAINT,
-                              aItem == aExceptItem ? aExceptPadding : aPadding );
+                aTree.Insert( aItem, aLayer, CLEARANCE_CONSTRAINT, aItem == aExceptItem ? aExceptPadding : aPadding );
             };
 
     for( PCB_TRACK* track : aBoard->Tracks() )
@@ -225,11 +225,11 @@ BOOST_FIXTURE_TEST_CASE( DRCPreparedCopperQueryMatchesLegacy, PREPARED_CANDIDATE
 
                 for( int clearance : clearances )
                 {
-                    std::vector<std::string> legacy =
-                            legacyCandidates( *m_board->m_CopperItemRTreeCache, ref, layer, clearance );
-                    std::vector<std::string> prepared =
-                            preparedCandidates( *m_board->m_CopperItemRTreeCache, ref, refShape, layer, clearance,
-                                                true, nullptr, std::string(), true );
+                    std::vector<std::string> legacy = legacyCandidates( *m_board->m_CopperItemRTreeCache, ref, layer,
+                                                                        clearance );
+                    std::vector<std::string> prepared = preparedCandidates( *m_board->m_CopperItemRTreeCache, ref,
+                                                                            refShape, layer, clearance, true, nullptr,
+                                                                            std::string(), true );
 
                     BOOST_CHECK_EQUAL_COLLECTIONS( legacy.begin(), legacy.end(), prepared.begin(), prepared.end() );
 
@@ -283,8 +283,7 @@ BOOST_FIXTURE_TEST_CASE( DRCPreparedCopperFilterInvocationParity, PREPARED_CANDI
             std::vector<std::string> plainLog;
             std::vector<std::string> creditLog;
 
-            std::vector<std::string> legacy =
-                    legacyCandidates( tree, ref, layer, maxClearance, &legacyLog, reject );
+            std::vector<std::string> legacy = legacyCandidates( tree, ref, layer, maxClearance, &legacyLog, reject );
             std::vector<std::string> plain = preparedCandidates( tree, ref, refShape, layer, maxClearance, false,
                                                                  &plainLog, reject );
             std::vector<std::string> credit = preparedCandidates( tree, ref, refShape, layer, maxClearance, true,
@@ -389,8 +388,7 @@ BOOST_FIXTURE_TEST_CASE( DRCPreparedCopperCreditUsesMinimumPadding, PREPARED_CAN
 
     std::shared_ptr<SHAPE> refShape = reference->GetEffectiveShape( layer );
     std::vector<std::string> expected = legacyCandidates( mixed, reference, layer, maxClearance );
-    std::vector<std::string> credit =
-            preparedCandidates( mixed, reference, refShape, layer, maxClearance, true );
+    std::vector<std::string> credit = preparedCandidates( mixed, reference, refShape, layer, maxClearance, true );
 
     BOOST_CHECK_EQUAL_COLLECTIONS( expected.begin(), expected.end(), credit.begin(), credit.end() );
     BOOST_CHECK( std::find( credit.begin(), credit.end(), farCandidate->m_Uuid.AsString().ToStdString() )
@@ -410,8 +408,7 @@ BOOST_FIXTURE_TEST_CASE( DRCPreparedCopperCreditUsesMinimumPadding, PREPARED_CAN
 
         std::shared_ptr<SHAPE> backShape = ref->GetEffectiveShape( B_Cu );
         std::vector<std::string> legacy = legacyCandidates( mixed, ref, B_Cu, maxClearance );
-        std::vector<std::string> rebuilt =
-                preparedCandidates( mixed, ref, backShape, B_Cu, maxClearance, true );
+        std::vector<std::string> rebuilt = preparedCandidates( mixed, ref, backShape, B_Cu, maxClearance, true );
 
         BOOST_CHECK_EQUAL_COLLECTIONS( legacy.begin(), legacy.end(), rebuilt.begin(), rebuilt.end() );
     }
@@ -663,17 +660,19 @@ BOOST_FIXTURE_TEST_CASE( DRCZonePairEnumerationMatchesNestedLoop, PREPARED_CANDI
         }
     }
 
-    BOOST_TEST_MESSAGE( wxString::Format( "ZONEPAIRS totalPairs=%zu emptyLayers=%zu defaultBoxes=%zu "
-                                          "noFillEntries=%zu",
-                                          totalPairs, emptyLayers, defaultBoxes, noFillEntries ) );
+    BOOST_TEST_MESSAGE( wxString::Format( "ZONEPAIRS totalPairs=%zu emptyLayers=%zu defaultBoxes=%zu noFillEntries=%zu",
+                                          totalPairs,
+                                          emptyLayers,
+                                          defaultBoxes,
+                                          noFillEntries ) );
 
     BOOST_CHECK_GT( totalPairs, 0u );
     BOOST_CHECK_GT( emptyLayers, 0u );
 
     // No fixture here produces a zone/layer with no fill or a default-origin BBoxFromCaches(),
     // so those two branches stay unasserted
-    BOOST_TEST_MESSAGE( wxString::Format( "degenerate paths unreached by real fixtures: "
-                                          "defaultBoxes=%zu noFillEntries=%zu",
-                                          defaultBoxes, noFillEntries ) );
+    BOOST_TEST_MESSAGE( wxString::Format( "degenerate paths unreached by real fixtures: defaultBoxes=%zu noFillEntries=%zu",
+                                          defaultBoxes,
+                                          noFillEntries ) );
 }
 

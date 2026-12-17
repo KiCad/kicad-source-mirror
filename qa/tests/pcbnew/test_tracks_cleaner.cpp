@@ -132,13 +132,9 @@ BOOST_DATA_TEST_CASE_F( TRACK_CLEANER_TEST_FIXTURE, FailedToCleanRegressionTests
         BOARD_RC_ITEM_RESOLVER resolver( *m_board );
 
         for( const std::shared_ptr<CLEANUP_ITEM>& item : realRunItems )
-        {
-            BOOST_TEST_MESSAGE( item->ShowReport( &unitsProvider, RPT_SEVERITY_ERROR,
-                                                    resolver ) );
-        }
+            BOOST_TEST_MESSAGE( item->ShowReport( &unitsProvider, RPT_SEVERITY_ERROR, resolver ) );
 
-        BOOST_ERROR( wxString::Format( "Track cleaner regression: %s, failed",
-                                        entry.m_File ) );
+        BOOST_ERROR( wxString::Format( "Track cleaner regression: %s, failed", entry.m_File ) );
     }
 }
 
@@ -212,7 +208,7 @@ BOOST_DATA_TEST_CASE_F( TRACK_CLEANER_TEST_FIXTURE, TrackCleanerRegressionTests,
                     violations.push_back( *aItem );
             } );
 
-    bds.m_DRCEngine->RunTests( EDA_UNITS::MM, true, false );
+    bds.m_DRCEngine->RunTests( EDA_UNITS::MM, REPORT_ALL_TRACK_ERRORS, !CHECK_PARITY, nullptr );
 
     if( violations.empty() )
     {

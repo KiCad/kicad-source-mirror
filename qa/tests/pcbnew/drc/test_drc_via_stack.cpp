@@ -175,7 +175,7 @@ struct VIA_STACK_DRC_FIXTURE
                     }
                 } );
 
-        bds.m_DRCEngine->RunTests( EDA_UNITS::MM, true, false );
+        bds.m_DRCEngine->RunTests( EDA_UNITS::MM, REPORT_ALL_TRACK_ERRORS, !CHECK_PARITY, nullptr );
         bds.m_DRCEngine->ClearViolationHandler();
     }
 };

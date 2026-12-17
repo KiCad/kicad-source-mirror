@@ -380,6 +380,7 @@ void DRC_PROVIDER_MISC::testAssertions()
 
     std::atomic<size_t> itemsDone( 0 );
     size_t              itemCount = allItems.size();
+    NULL_REPORTER       devnull;
 
     auto checkItem =
             [&]( size_t idx )
@@ -398,7 +399,8 @@ void DRC_PROVIDER_MISC::testAssertions()
                                 drcItem->SetViolatingRule( c->GetParentRule() );
 
                                 reportViolation( drcItem, item->GetPosition(), item->GetLayer() );
-                            } );
+                            },
+                            &devnull );
                 }
 
                 itemsDone.fetch_add( 1 );

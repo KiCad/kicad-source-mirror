@@ -139,29 +139,27 @@ BOOST_AUTO_TEST_CASE( StubLengthFiresOnIntermediateNetOnly )
                     stubMessages.push_back( aItem->GetErrorMessage( false ) );
             } );
 
-    drcEngine->RunTests( EDA_UNITS::MM, true, false );
+    drcEngine->RunTests( EDA_UNITS::MM, REPORT_ALL_TRACK_ERRORS, !CHECK_PARITY, nullptr );
 
-    auto matchesNet = [&]( const wxString& netName )
-    {
-        for( const wxString& msg : stubMessages )
-        {
-            if( msg.Contains( wxString::Format( wxS( "'%s'" ), netName ) ) )
-                return true;
-        }
+    auto matchesNet =
+            [&]( const wxString& netName )
+            {
+                for( const wxString& msg : stubMessages )
+                {
+                    if( msg.Contains( wxString::Format( wxS( "'%s'" ), netName ) ) )
+                        return true;
+                }
 
-        return false;
-    };
+                return false;
+            };
 
     bool aFlagged = matchesNet( netA->GetNetname() );
     bool bFlagged = matchesNet( netB->GetNetname() );
     bool cFlagged = matchesNet( netC->GetNetname() );
 
-    BOOST_CHECK_MESSAGE( bFlagged,
-                         "Intermediate stub net MID_B should fire stub_length violation" );
-    BOOST_CHECK_MESSAGE( !aFlagged,
-                         "Trunk endpoint net TRUNK_A (owns terminal_pad_0) must not fire" );
-    BOOST_CHECK_MESSAGE( !cFlagged,
-                         "Trunk endpoint net TRUNK_C (owns terminal_pad_1) must not fire" );
+    BOOST_CHECK_MESSAGE( bFlagged, "Intermediate stub net MID_B should fire stub_length violation" );
+    BOOST_CHECK_MESSAGE( !aFlagged, "Trunk endpoint net TRUNK_A (owns terminal_pad_0) must not fire" );
+    BOOST_CHECK_MESSAGE( !cFlagged, "Trunk endpoint net TRUNK_C (owns terminal_pad_1) must not fire" );
 
     std::error_code ec;
     fs::remove( druPath, ec );
@@ -253,12 +251,11 @@ BOOST_AUTO_TEST_CASE( StubLengthQuietOnTwoNetChain )
                     ++stubCount;
             } );
 
-    drcEngine->RunTests( EDA_UNITS::MM, true, false );
+    drcEngine->RunTests( EDA_UNITS::MM, REPORT_ALL_TRACK_ERRORS, !CHECK_PARITY, nullptr );
 
     BOOST_CHECK_MESSAGE( stubCount == 0,
                          "Two-net chain with both ends owning terminal pads must not "
-                         "fire any stub_length violation, got "
-                                 << stubCount );
+                         "fire any stub_length violation, got " << stubCount );
 
     std::error_code ec;
     fs::remove( druPath, ec );
@@ -364,7 +361,7 @@ BOOST_AUTO_TEST_CASE( StubLengthIncludesPadToDie )
                     stubMessages.push_back( aItem->GetErrorMessage( false ) );
             } );
 
-    drcEngine->RunTests( EDA_UNITS::MM, true, false );
+    drcEngine->RunTests( EDA_UNITS::MM, REPORT_ALL_TRACK_ERRORS, !CHECK_PARITY, nullptr );
 
     auto matchesNet = [&]( const wxString& netName )
     {
@@ -413,8 +410,7 @@ BOOST_AUTO_TEST_CASE( StubLengthAcceptsTimeDomainUnits )
 
     BOOST_REQUIRE_EQUAL( rules.size(), 1u );
 
-    std::optional<DRC_CONSTRAINT> stubConstraint =
-            rules.front()->FindConstraint( NET_CHAIN_STUB_LENGTH_CONSTRAINT );
+    std::optional<DRC_CONSTRAINT> stubConstraint = rules.front()->FindConstraint( NET_CHAIN_STUB_LENGTH_CONSTRAINT );
 
     BOOST_REQUIRE( stubConstraint.has_value() );
     BOOST_CHECK( stubConstraint->GetOption( DRC_CONSTRAINT::OPTIONS::TIME_DOMAIN ) );
@@ -452,8 +448,7 @@ BOOST_AUTO_TEST_CASE( ReturnPathDoesNotCarryTimeDomainOption )
 
     BOOST_REQUIRE_EQUAL( rules.size(), 1u );
 
-    std::optional<DRC_CONSTRAINT> rpConstraint =
-            rules.front()->FindConstraint( NET_CHAIN_RETURN_PATH_CONSTRAINT );
+    std::optional<DRC_CONSTRAINT> rpConstraint = rules.front()->FindConstraint( NET_CHAIN_RETURN_PATH_CONSTRAINT );
 
     BOOST_REQUIRE( rpConstraint.has_value() );
     BOOST_CHECK( !rpConstraint->GetOption( DRC_CONSTRAINT::OPTIONS::TIME_DOMAIN ) );

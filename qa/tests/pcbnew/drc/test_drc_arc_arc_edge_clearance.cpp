@@ -75,7 +75,7 @@ BOOST_FIXTURE_TEST_CASE( DRCArcArcEdgeClearance_InternalContainment, DRC_ARC_ARC
                     edgeViolations.push_back( *aItem );
             } );
 
-    bds.m_DRCEngine->RunTests( EDA_UNITS::MM, true, false );
+    bds.m_DRCEngine->RunTests( EDA_UNITS::MM, REPORT_ALL_TRACK_ERRORS, !CHECK_PARITY, nullptr );
 
     BOOST_CHECK_GE( edgeViolations.size(), 1u );
 

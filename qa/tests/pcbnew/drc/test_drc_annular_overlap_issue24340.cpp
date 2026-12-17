@@ -110,7 +110,7 @@ BOOST_FIXTURE_TEST_CASE( AnnularOverlapIssue24340, DRC_ANNULAR_OVERLAP_FIXTURE )
                     annularViolations.push_back( { aItem, aPos } );
             } );
 
-    bds.m_DRCEngine->RunTests( EDA_UNITS::MM, true, false );
+    bds.m_DRCEngine->RunTests( EDA_UNITS::MM, REPORT_ALL_TRACK_ERRORS, !CHECK_PARITY, nullptr );
 
     bds.m_DRCEngine->ClearViolationHandler();
 

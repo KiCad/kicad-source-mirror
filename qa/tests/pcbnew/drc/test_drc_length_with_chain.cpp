@@ -107,7 +107,7 @@ BOOST_AUTO_TEST_CASE( PerNetLengthFiresAlongsideChainLength )
                     lengthViolations.push_back( *aItem );
             } );
 
-    drcEngine->RunTests( EDA_UNITS::MM, true, false );
+    drcEngine->RunTests( EDA_UNITS::MM, REPORT_ALL_TRACK_ERRORS, !CHECK_PARITY, nullptr );
 
     // Pre-fix behaviour: 0 violations (the chain branch suppresses length on every matched net).
     // Post-fix behaviour: at least one length violation per matched net (CHAIN_NET, PLAIN_NET).

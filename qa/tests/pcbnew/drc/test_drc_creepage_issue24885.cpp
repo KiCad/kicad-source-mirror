@@ -78,7 +78,7 @@ struct DRC_CREEPAGE_ISSUE24885_FIXTURE
                         violations.push_back( aItem );
                 } );
 
-        bds.m_DRCEngine->RunTests( EDA_UNITS::MM, true, false );
+        bds.m_DRCEngine->RunTests( EDA_UNITS::MM, REPORT_ALL_TRACK_ERRORS, !CHECK_PARITY, nullptr );
         bds.m_DRCEngine->ClearViolationHandler();
 
         std::regex          actualRe( R"(actual\s+([0-9]+\.[0-9]+)\s*mm)" );

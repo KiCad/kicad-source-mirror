@@ -44,11 +44,13 @@ BOOST_AUTO_TEST_CASE( DRCRuleFootprintValueResolves )
 
     wxString condition = wxS( "A.Type == 'Pad' && A.Value == '2.0k'" );
 
-    BOOST_CHECK_EQUAL( bds.m_DRCEngine->GetItemsMatchingCondition( condition ).size(), 4U );
+    BOOST_CHECK_EQUAL( bds.m_DRCEngine->GetItemsMatchingCondition( condition, ASSERTION_CONSTRAINT ).size(),
+                       4U );
 
     condition = wxS( "A.Type == 'Pad' && A.Datasheet == '*vishay*'" );
 
-    BOOST_CHECK_EQUAL( bds.m_DRCEngine->GetItemsMatchingCondition( condition ).size(), 4U );
+    BOOST_CHECK_EQUAL( bds.m_DRCEngine->GetItemsMatchingCondition( condition, ASSERTION_CONSTRAINT ).size(),
+                       4U );
 
     BOOST_CHECK( PROPERTY_MANAGER::Instance().GetProperty( TYPE_HASH( FOOTPRINT ), wxS( "Value" ) ) );
 }

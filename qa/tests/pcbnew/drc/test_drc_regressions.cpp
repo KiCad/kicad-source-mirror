@@ -102,7 +102,7 @@ BOOST_FIXTURE_TEST_CASE( DRCFalsePositiveRegressions, DRC_REGRESSION_TEST_FIXTUR
                         violations.push_back( *aItem );
                 } );
 
-        bds.m_DRCEngine->RunTests( EDA_UNITS::MM, true, false );
+        bds.m_DRCEngine->RunTests( EDA_UNITS::MM, REPORT_ALL_TRACK_ERRORS, !CHECK_PARITY, nullptr );
 
         if( violations.empty() )
         {
@@ -198,7 +198,7 @@ BOOST_FIXTURE_TEST_CASE( DRCFalseNegativeRegressions, DRC_REGRESSION_TEST_FIXTUR
                     }
                 } );
 
-        bds.m_DRCEngine->RunTests( EDA_UNITS::MM, true, false );
+        bds.m_DRCEngine->RunTests( EDA_UNITS::MM, REPORT_ALL_TRACK_ERRORS, !CHECK_PARITY, nullptr );
 
         if( violations.size() == expectedErrors )
         {
@@ -264,7 +264,7 @@ BOOST_FIXTURE_TEST_CASE( DRCZoneFalsePositiveRegressions, DRC_REGRESSION_TEST_FI
                         violations.push_back( *aItem );
                 } );
 
-        bds.m_DRCEngine->RunTests( EDA_UNITS::MM, true, false );
+        bds.m_DRCEngine->RunTests( EDA_UNITS::MM, REPORT_ALL_TRACK_ERRORS, !CHECK_PARITY, nullptr );
 
         if( violations.empty() )
         {
@@ -322,7 +322,7 @@ BOOST_FIXTURE_TEST_CASE( DRCTeardropOverCopperField, DRC_REGRESSION_TEST_FIXTURE
                 violations.push_back( *aItem );
             } );
 
-    bds.m_DRCEngine->RunTests( EDA_UNITS::MM, true, false );
+    bds.m_DRCEngine->RunTests( EDA_UNITS::MM, REPORT_ALL_TRACK_ERRORS, !CHECK_PARITY, nullptr );
 
     BOARD_RC_ITEM_RESOLVER resolver( *m_board );
 
@@ -388,7 +388,7 @@ BOOST_FIXTURE_TEST_CASE( DRCHoleToHoleReportsRuleValue, DRC_REGRESSION_TEST_FIXT
                     violations.push_back( *aItem );
             } );
 
-    bds.m_DRCEngine->RunTests( EDA_UNITS::MM, true, false );
+    bds.m_DRCEngine->RunTests( EDA_UNITS::MM, REPORT_ALL_TRACK_ERRORS, !CHECK_PARITY, nullptr );
 
     BOOST_REQUIRE_MESSAGE( !violations.empty(), "Expected at least one hole-to-hole violation" );
 
@@ -417,6 +417,8 @@ BOOST_FIXTURE_TEST_CASE( DRCHoleToHoleReportsRuleValue, DRC_REGRESSION_TEST_FIXT
 
 BOOST_FIXTURE_TEST_CASE( DRCAssertionHonorsRuleLayer, DRC_REGRESSION_TEST_FIXTURE )
 {
+    NULL_REPORTER devnull;
+
     // An assertion rule limited to F.Cu must not test tracks on other layers
 
     KI_TEST::LoadBoard( m_settingsManager, "issue17967/issue17967", m_board );
@@ -444,7 +446,8 @@ BOOST_FIXTURE_TEST_CASE( DRCAssertionHonorsRuleLayer, DRC_REGRESSION_TEST_FIXTUR
                         frontFailures++;
                     else
                         otherFailures++;
-                } );
+                },
+                &devnull );
     }
 
     BOOST_CHECK_GT( frontFailures, 0 );
@@ -497,7 +500,7 @@ BOOST_AUTO_TEST_CASE( PadViaClearanceDeDuplication )
                     }
                 } );
 
-        drcEngine->RunTests( EDA_UNITS::MM, true, false );
+        drcEngine->RunTests( EDA_UNITS::MM, REPORT_ALL_TRACK_ERRORS, !CHECK_PARITY, nullptr );
 
         BOOST_CHECK_EQUAL( clearanceViolations, noNets ? 0 : 1 );
         BOOST_CHECK_EQUAL( holeClearanceViolations, 2 );

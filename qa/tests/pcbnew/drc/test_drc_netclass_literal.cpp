@@ -52,7 +52,7 @@ BOOST_AUTO_TEST_CASE( DRCNetclassNameEndingInBackslash )
             } );
 
     BOOST_REQUIRE_NO_THROW( bds.m_DRCEngine->InitEngine( board->GetDesignRulesPath() ) );
-    bds.m_DRCEngine->RunTests( EDA_UNITS::MM, true, false );
+    bds.m_DRCEngine->RunTests( EDA_UNITS::MM, REPORT_ALL_TRACK_ERRORS, !CHECK_PARITY, nullptr );
 
     BOOST_CHECK_EQUAL( warnings.size(), 1 );
     BOOST_CHECK( !warnings.empty() && warnings[0].Contains( wxS( "'High_current\\'" ) ) );

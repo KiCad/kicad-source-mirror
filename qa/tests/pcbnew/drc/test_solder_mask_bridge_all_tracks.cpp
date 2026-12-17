@@ -96,10 +96,11 @@ BOOST_FIXTURE_TEST_CASE( DRCSolderMaskBridgeAllTracksTest, DRC_SOLDER_MASK_BRIDG
     }
 
     BOOST_TEST_MESSAGE( wxString::Format( "Net A has %d tracks, Net B has %d tracks",
-                                          netA_tracks, netB_tracks ) );
+                                          netA_tracks,
+                                          netB_tracks ) );
 
     // Run DRC with "report all track errors" = true
-    bds.m_DRCEngine->RunTests( EDA_UNITS::MM, true /* aReportAllTrackErrors */, false );
+    bds.m_DRCEngine->RunTests( EDA_UNITS::MM, REPORT_ALL_TRACK_ERRORS, !CHECK_PARITY, nullptr );
 
     // With "report all track errors" enabled, we expect all track pair combinations to be reported.
     // In the test board, both nets have 4 track segments each that pass through the soldermask
@@ -123,8 +124,7 @@ BOOST_FIXTURE_TEST_CASE( DRCSolderMaskBridgeAllTracksTest, DRC_SOLDER_MASK_BRIDG
     // - All track items from net A are reported (when option is set) against each net B collision
     BOOST_CHECK_GT( violations.size(), 5 );
 
-    BOOST_TEST_MESSAGE( wxString::Format( "Found %zu soldermask bridge violations",
-                                          violations.size() ) );
+    BOOST_TEST_MESSAGE( wxString::Format( "Found %zu soldermask bridge violations", violations.size() ) );
 
     // Verify that we're reporting different items from net A (not just the first cached one)
     std::set<KIID> netAItemIds;
@@ -138,8 +138,7 @@ BOOST_FIXTURE_TEST_CASE( DRCSolderMaskBridgeAllTracksTest, DRC_SOLDER_MASK_BRIDG
     // With 4 tracks + 1 pad on net A, we should see multiple different items reported
     BOOST_CHECK_GE( netAItemIds.size(), 4 );
 
-    BOOST_TEST_MESSAGE( wxString::Format( "Found %zu different net A items in violations",
-                                          netAItemIds.size() ) );
+    BOOST_TEST_MESSAGE( wxString::Format( "Found %zu different net A items in violations", netAItemIds.size() ) );
 }
 
 
@@ -169,7 +168,7 @@ BOOST_FIXTURE_TEST_CASE( DRCSolderMaskBridgeSingleErrorTest, DRC_SOLDER_MASK_BRI
             } );
 
     // Run DRC with "report all track errors" = false
-    bds.m_DRCEngine->RunTests( EDA_UNITS::MM, false /* aReportAllTrackErrors */, false );
+    bds.m_DRCEngine->RunTests( EDA_UNITS::MM, !REPORT_ALL_TRACK_ERRORS, !CHECK_PARITY, nullptr );
 
     size_t singleErrorViolations = violations.size();
 
@@ -178,7 +177,7 @@ BOOST_FIXTURE_TEST_CASE( DRCSolderMaskBridgeSingleErrorTest, DRC_SOLDER_MASK_BRI
 
     // Run again with "report all track errors" = true for comparison
     violations.clear();
-    bds.m_DRCEngine->RunTests( EDA_UNITS::MM, true /* aReportAllTrackErrors */, false );
+    bds.m_DRCEngine->RunTests( EDA_UNITS::MM, REPORT_ALL_TRACK_ERRORS, !CHECK_PARITY, nullptr );
 
     size_t allErrorsViolations = violations.size();
 

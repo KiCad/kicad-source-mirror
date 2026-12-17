@@ -106,8 +106,7 @@ BOOST_FIXTURE_TEST_CASE( HoleToHoleNpthSlotIssue24541, DRC_HOLE_TO_HOLE_NPTH_SLO
         }
     }
 
-    BOOST_REQUIRE_MESSAGE( npthSlotCount == 2,
-                           "Fixture changed: expected two NPTH oval slots." );
+    BOOST_REQUIRE_MESSAGE( npthSlotCount == 2, "Fixture changed: expected two NPTH oval slots." );
 
     BOARD_DESIGN_SETTINGS& bds = m_board->GetDesignSettings();
 
@@ -152,12 +151,13 @@ BOOST_FIXTURE_TEST_CASE( HoleToHoleNpthSlotIssue24541, DRC_HOLE_TO_HOLE_NPTH_SLO
                     npthSlotPairs.emplace( std::minmax( itemA->m_Uuid, itemB->m_Uuid ) );
             } );
 
-    bds.m_DRCEngine->RunTests( EDA_UNITS::MM, true, false );
+    bds.m_DRCEngine->RunTests( EDA_UNITS::MM, REPORT_ALL_TRACK_ERRORS, !CHECK_PARITY, nullptr );
 
     bds.m_DRCEngine->ClearViolationHandler();
 
     BOOST_TEST_MESSAGE( wxString::Format( "Hole-to-hole violations: %d; NPTH slot pairs: %d",
-                                          holeToHoleCount, (int) npthSlotPairs.size() ) );
+                                          holeToHoleCount,
+                                          (int) npthSlotPairs.size() ) );
 
     // The two overlapping NPTH slots must produce exactly one distinct hole-to-hole violation.
     BOOST_CHECK_EQUAL( npthSlotPairs.size(), 1 );

@@ -54,8 +54,7 @@ struct DRC_ISSUE_24211_FIXTURE
 
     wxString boardPath() const
     {
-        return wxString::FromUTF8( KI_TEST::GetPcbnewTestDataDir() )
-               + "issue24211/issue24211.kicad_pcb";
+        return wxString::FromUTF8( KI_TEST::GetPcbnewTestDataDir() ) + "issue24211/issue24211.kicad_pcb";
     }
 };
 
@@ -70,8 +69,7 @@ BOOST_FIXTURE_TEST_CASE( DRCIssue24211ComponentClassesAfterLoad, DRC_ISSUE_24211
 {
     PROJECT* project = loadProject();
 
-    std::unique_ptr<BOARD> board = BOARD_LOADER::Load( boardPath(), PCB_IO_MGR::KICAD_SEXP,
-                                                       project );
+    std::unique_ptr<BOARD> board = BOARD_LOADER::Load( boardPath(), PCB_IO_MGR::KICAD_SEXP, project );
 
     BOOST_REQUIRE( board );
 
@@ -99,8 +97,7 @@ BOOST_FIXTURE_TEST_CASE( DRCIssue24211BothCustomRulesFire, DRC_ISSUE_24211_FIXTU
 {
     PROJECT* project = loadProject();
 
-    std::unique_ptr<BOARD> board = BOARD_LOADER::Load( boardPath(), PCB_IO_MGR::KICAD_SEXP,
-                                                       project );
+    std::unique_ptr<BOARD> board = BOARD_LOADER::Load( boardPath(), PCB_IO_MGR::KICAD_SEXP, project );
 
     BOOST_REQUIRE( board );
 
@@ -124,7 +121,7 @@ BOOST_FIXTURE_TEST_CASE( DRCIssue24211BothCustomRulesFire, DRC_ISSUE_24211_FIXTU
                     firedRules.insert( aItem->GetViolatingRule()->m_Name );
             } );
 
-    bds.m_DRCEngine->RunTests( EDA_UNITS::MM, true, false );
+    bds.m_DRCEngine->RunTests( EDA_UNITS::MM, REPORT_ALL_TRACK_ERRORS, !CHECK_PARITY, nullptr );
 
     BOOST_TEST_MESSAGE( "Fired rules:" );
 
@@ -134,7 +131,6 @@ BOOST_FIXTURE_TEST_CASE( DRCIssue24211BothCustomRulesFire, DRC_ISSUE_24211_FIXTU
     BOOST_CHECK_MESSAGE( firedRules.count( wxT( "pcblint_buck_feedback_away_from_switch_node" ) ),
                          "Netclass-based custom rule did not fire" );
 
-    BOOST_CHECK_MESSAGE(
-            firedRules.count( wxT( "pcblint_inductor_sensitive_trace_keepout_no_track" ) ),
-            "Component-class-based custom rule did not fire after BOARD_LOADER::Load" );
+    BOOST_CHECK_MESSAGE( firedRules.count( wxT( "pcblint_inductor_sensitive_trace_keepout_no_track" ) ),
+                         "Component-class-based custom rule did not fire after BOARD_LOADER::Load" );
 }

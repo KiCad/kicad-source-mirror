@@ -100,8 +100,10 @@ class DRC_RULE;
 class DRC_CONSTRAINT;
 
 
-typedef std::function<void( const std::shared_ptr<DRC_ITEM>& aItem,
-                            const VECTOR2I& aPos, int aLayer,
+constexpr bool REPORT_ALL_TRACK_ERRORS = true;
+constexpr bool CHECK_PARITY = true;
+
+typedef std::function<void( const std::shared_ptr<DRC_ITEM>& aItem, const VECTOR2I& aPos, int aLayer,
                             const std::function<void( PCB_MARKER* )>& aPathGenerator )> DRC_VIOLATION_HANDLER;
 
 
@@ -152,7 +154,7 @@ class DRC_ENGINE : public UNITS_PROVIDER
 
 public:
     DRC_ENGINE( BOARD* aBoard = nullptr, BOARD_DESIGN_SETTINGS* aSettings = nullptr );
-    virtual ~DRC_ENGINE();
+    ~DRC_ENGINE() override;
 
     // We own several lists of raw pointers.  Don't let the compiler fill in copy c'tors that
     // will only land us in trouble.
@@ -218,8 +220,7 @@ public:
     /**
      * Run the DRC tests.
      */
-    void RunTests( EDA_UNITS aUnits, bool aReportAllTrackErrors, bool aTestFootprints,
-                   BOARD_COMMIT* aCommit = nullptr );
+    void RunTests( EDA_UNITS aUnits, bool aReportAllTrackErrors, bool aTestFootprints, BOARD_COMMIT* aCommit );
 
     /**
      * On the thread running RunTests this first passes on the violations held back so far, so a
@@ -240,13 +241,12 @@ public:
      * @param aInvariantConditions optional condition results to share with other calls on the same
      *                             items and layer that differ only in item geometry.
      */
-    DRC_CONSTRAINT EvalRules( DRC_CONSTRAINT_T aConstraintType, const BOARD_ITEM* a,
-                              const BOARD_ITEM* b, PCB_LAYER_ID aLayer,
-                              REPORTER* aReporter = nullptr,
+    DRC_CONSTRAINT EvalRules( DRC_CONSTRAINT_T aConstraintType, const BOARD_ITEM* a, const BOARD_ITEM* b,
+                              PCB_LAYER_ID aLayer, REPORTER* aReporter = nullptr,
                               DRC_GEOMETRY_INVARIANT_CONDITIONS* aInvariantConditions = nullptr );
 
-    DRC_CONSTRAINT EvalZoneConnection( const BOARD_ITEM* a, const BOARD_ITEM* b,
-                                       PCB_LAYER_ID aLayer, REPORTER* aReporter = nullptr );
+    DRC_CONSTRAINT EvalZoneConnection( const BOARD_ITEM* a, const BOARD_ITEM* b, PCB_LAYER_ID aLayer,
+                                       REPORTER* aReporter = nullptr );
 
     /**
      * Evaluate all clearance-related constraints in a single batch call.
@@ -257,8 +257,7 @@ public:
      * @param aLayer Layer to evaluate constraints on
      * @return DRC_CLEARANCE_BATCH containing all clearance constraint values
      */
-    DRC_CLEARANCE_BATCH EvalClearanceBatch( const BOARD_ITEM* a, const BOARD_ITEM* b,
-                                            PCB_LAYER_ID aLayer );
+    DRC_CLEARANCE_BATCH EvalClearanceBatch( const BOARD_ITEM* a, const BOARD_ITEM* b, PCB_LAYER_ID aLayer );
 
     /**
      * Get the cached own clearance for an item on a specific layer.
@@ -271,8 +270,7 @@ public:
      * @param aSource optionally reports the source as a user-readable string.
      * @return the clearance in internal units.
      */
-    int GetCachedOwnClearance( const BOARD_ITEM* aItem, PCB_LAYER_ID aLayer,
-                               wxString* aSource = nullptr );
+    int GetCachedOwnClearance( const BOARD_ITEM* aItem, PCB_LAYER_ID aLayer, wxString* aSource = nullptr );
 
     /**
      * Invalidate the clearance cache for a specific item.
@@ -298,9 +296,8 @@ public:
      */
     void InitializeClearanceCache();
 
-    void ProcessAssertions( const BOARD_ITEM* a,
-                            std::function<void( const DRC_CONSTRAINT* )> aFailureHandler,
-                            REPORTER* aReporter = nullptr );
+    void ProcessAssertions( const BOARD_ITEM* a, std::function<void( const DRC_CONSTRAINT* )> aFailureHandler,
+                            REPORTER* aReporter );
 
     bool HasRulesForConstraintType( DRC_CONSTRAINT_T constraintID );
 
@@ -322,8 +319,8 @@ public:
      * the provider finishes or the RunTests thread checks a limit, so the report does not depend
      * on the order in which worker threads found them.
      */
-    void ReportViolation( const std::shared_ptr<DRC_ITEM>& aItem, const VECTOR2I& aPos,
-                          int aMarkerLayer, const std::function<void( PCB_MARKER* )>& aPathGenerator = {} );
+    void ReportViolation( const std::shared_ptr<DRC_ITEM>& aItem, const VECTOR2I& aPos, int aMarkerLayer,
+                          const std::function<void( PCB_MARKER* )>& aPathGenerator = {} );
 
     bool KeepRefreshing( bool aWait = false );
     void AdvanceProgress();
@@ -351,14 +348,10 @@ public:
      *
      * @param aExpression Expression to evaluate
      * @param aConstraint Constraint context for expression evaluation
-     * @param aReporter Reporter for compile or evaluation errors
      */
-    std::vector<BOARD_ITEM*> GetItemsMatchingCondition( const wxString& aExpression,
-                                                        DRC_CONSTRAINT_T aConstraint = ASSERTION_CONSTRAINT,
-                                                        REPORTER* aReporter = nullptr );
+    std::vector<BOARD_ITEM*> GetItemsMatchingCondition( const wxString& aExpression, DRC_CONSTRAINT_T aConstraint );
 
-    std::vector<BOARD_ITEM*> GetItemsMatchingRule( const std::shared_ptr<DRC_RULE>& aRule,
-                                                   REPORTER*                        aReporter = nullptr );
+    std::vector<BOARD_ITEM*> GetItemsMatchingRule( const std::shared_ptr<DRC_RULE>& aRule, REPORTER* aReporter );
 
     static bool IsNetADiffPair( BOARD* aBoard, const NETINFO_ITEM* aNet, int& aNetP, int& aNetN );
 
@@ -369,15 +362,14 @@ public:
      * @param aBaseDpName will be filled with the base name, like DIFF
      * @return 1 if aNetName is the positive half of a pair, -1 if negative, 0 if not a diff pair
      */
-    static int MatchDpSuffix( const wxString& aNetName, wxString& aComplementNet,
-                              wxString& aBaseDpName );
+    static int MatchDpSuffix( const wxString& aNetName, wxString& aComplementNet, wxString& aBaseDpName );
 
     /**
      * Check if the given collision between a track and another item occurs during the track's
      * entry into a net-tie pad.
      */
-    bool IsNetTieExclusion( int aTrackNetCode, PCB_LAYER_ID aTrackLayer,
-                            const VECTOR2I& aCollisionPos, BOARD_ITEM* aCollidingItem );
+    bool IsNetTieExclusion( int aTrackNetCode, PCB_LAYER_ID aTrackLayer, const VECTOR2I& aCollisionPos,
+                            BOARD_ITEM* aCollidingItem );
 
 private:
     void addRule( std::shared_ptr<DRC_RULE>& rule )
@@ -467,9 +459,10 @@ protected:
 
     // Mutex protecting clearance caches for thread-safe access.
     // Uses shared_mutex for reader-writer pattern (many concurrent reads, exclusive writes).
-    mutable std::shared_mutex m_clearanceCacheMutex;
-    bool m_hasExplicitClearanceRules = false;
+    mutable std::shared_mutex  m_clearanceCacheMutex;
+    bool                       m_hasExplicitClearanceRules = false;
     std::set<DRC_CONSTRAINT_T> m_geometryDependentConstraints;
-    bool m_hasDiffPairClearanceOverrides = false;
+    bool                       m_hasDiffPairClearanceOverrides = false;
+
     std::map<DRC_CONSTRAINT_T, std::vector<DRC_ENGINE_CONSTRAINT*>> m_explicitConstraints;
 };

@@ -202,7 +202,7 @@ static void DoCourtyardOverlapTest( const COURTYARD_OVERLAP_TEST_CASE& aCase )
                 }
             } );
 
-    drcEngine.RunTests( EDA_UNITS::MM, true, false );
+    drcEngine.RunTests( EDA_UNITS::MM, REPORT_ALL_TRACK_ERRORS, !CHECK_PARITY, nullptr );
 
     CheckCollisionsMatchExpected( *board, markers, aCase.m_collisions );
 }

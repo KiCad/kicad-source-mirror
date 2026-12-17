@@ -87,12 +87,11 @@ BOOST_FIXTURE_TEST_CASE( InvalidOutlineBezierSlotIssue24078, DRC_INVALID_OUTLINE
                     violations.push_back( aItem );
             } );
 
-    bds.m_DRCEngine->RunTests( EDA_UNITS::MM, true, false );
+    bds.m_DRCEngine->RunTests( EDA_UNITS::MM, REPORT_ALL_TRACK_ERRORS, !CHECK_PARITY, nullptr );
 
     bds.m_DRCEngine->ClearViolationHandler();
 
-    BOOST_TEST_MESSAGE( wxString::Format( "Found %d invalid-outline violations",
-                                          (int) violations.size() ) );
+    BOOST_TEST_MESSAGE( wxString::Format( "Found %d invalid-outline violations", (int) violations.size() ) );
 
     for( const auto& v : violations )
         BOOST_TEST_MESSAGE( wxString::Format( "  Violation: %s", v->GetErrorMessage( false ) ) );

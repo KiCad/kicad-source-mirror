@@ -68,7 +68,7 @@ BOOST_FIXTURE_TEST_CASE( DRCKeepoutDisallowViasAndTracks, DRC_KEEPOUT_TEST_FIXTU
                     violations.push_back( *aItem );
             } );
 
-    bds.m_DRCEngine->RunTests( EDA_UNITS::MM, true, false );
+    bds.m_DRCEngine->RunTests( EDA_UNITS::MM, REPORT_ALL_TRACK_ERRORS, !CHECK_PARITY, nullptr );
 
     int trackViolations = 0;
     int viaViolations = 0;
@@ -97,14 +97,12 @@ BOOST_FIXTURE_TEST_CASE( DRCKeepoutDisallowViasAndTracks, DRC_KEEPOUT_TEST_FIXTU
 
     // Expect exact counts so that duplicate-marker regressions are caught.
     BOOST_CHECK_MESSAGE( viaViolations == 2,
-                        "Expected exactly 2 via keepout violations, got "
-                                << viaViolations << " (total: " << violations.size() << ")" );
+                        "Expected exactly 2 via keepout violations, got " << viaViolations
+                        << " (total: " << violations.size() << ")" );
     BOOST_CHECK_MESSAGE( trackViolations == 1,
-                        "Expected exactly 1 track keepout violation, got "
-                                << trackViolations );
+                        "Expected exactly 1 track keepout violation, got " << trackViolations );
     BOOST_CHECK_MESSAGE( violations.size() == 3,
-                        "Expected exactly 3 DRCE_ALLOWED_ITEMS violations, got "
-                                << violations.size() );
+                        "Expected exactly 3 DRCE_ALLOWED_ITEMS violations, got " << violations.size() );
 
     if( viaViolations != 2 || trackViolations != 1 || violations.size() != 3 )
     {
@@ -154,7 +152,7 @@ BOOST_FIXTURE_TEST_CASE( DRCKeepoutFootprintExcludesItself, DRC_KEEPOUT_TEST_FIX
                     footprintViolations++;
             } );
 
-    bds.m_DRCEngine->RunTests( EDA_UNITS::MM, true, false );
+    bds.m_DRCEngine->RunTests( EDA_UNITS::MM, REPORT_ALL_TRACK_ERRORS, !CHECK_PARITY, nullptr );
 
     BOOST_CHECK_MESSAGE( footprintViolations == 0,
                          "Footprint flagged by its own keepout, got "
@@ -198,7 +196,7 @@ BOOST_FIXTURE_TEST_CASE( DRCKeepoutNoClearanceInflation, DRC_KEEPOUT_TEST_FIXTUR
                     violations.push_back( *aItem );
             } );
 
-    bds.m_DRCEngine->RunTests( EDA_UNITS::MM, true, false );
+    bds.m_DRCEngine->RunTests( EDA_UNITS::MM, REPORT_ALL_TRACK_ERRORS, !CHECK_PARITY, nullptr );
 
     if( !violations.empty() )
     {

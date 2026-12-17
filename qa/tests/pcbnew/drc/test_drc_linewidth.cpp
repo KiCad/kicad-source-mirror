@@ -77,7 +77,7 @@ BOOST_FIXTURE_TEST_CASE( DRCLineWidth, DRC_LINE_WIDTH_FIXTURE )
                 codes.push_back( aItem->GetErrorCode() );
             } );
 
-    bds.m_DRCEngine->RunTests( EDA_UNITS::MM, true, false );
+    bds.m_DRCEngine->RunTests( EDA_UNITS::MM, REPORT_ALL_TRACK_ERRORS, !CHECK_PARITY, nullptr );
 
     // One copper circle over the 1mm max, four unfilled silk shapes and one silk text under 0.2mm
     BOOST_CHECK_EQUAL( codes.size(), 6 );

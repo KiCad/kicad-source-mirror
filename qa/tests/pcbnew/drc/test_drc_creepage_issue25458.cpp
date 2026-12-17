@@ -77,7 +77,7 @@ struct DRC_CREEPAGE_ISSUE25458_FIXTURE
                         m_violations.push_back( aItem );
                 } );
 
-        bds.m_DRCEngine->RunTests( EDA_UNITS::MM, true, false );
+        bds.m_DRCEngine->RunTests( EDA_UNITS::MM, REPORT_ALL_TRACK_ERRORS, !CHECK_PARITY, nullptr );
         bds.m_DRCEngine->ClearViolationHandler();
         bds.m_DRCEngine->SetLogReporter( nullptr );
 

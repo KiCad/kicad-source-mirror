@@ -55,8 +55,7 @@ struct DRC_ISSUE_23868_FIXTURE
 
     wxString boardPath() const
     {
-        return wxString::FromUTF8( KI_TEST::GetPcbnewTestDataDir() )
-               + "issue23868/issue23868.kicad_pcb";
+        return wxString::FromUTF8( KI_TEST::GetPcbnewTestDataDir() ) + "issue23868/issue23868.kicad_pcb";
     }
 };
 
@@ -74,16 +73,14 @@ BOOST_FIXTURE_TEST_CASE( DRCIssue23868PropagationDelayCacheAfterLoad, DRC_ISSUE_
 {
     PROJECT* project = loadProject();
 
-    std::unique_ptr<BOARD> board = BOARD_LOADER::Load( boardPath(), PCB_IO_MGR::KICAD_SEXP,
-                                                       project );
+    std::unique_ptr<BOARD> board = BOARD_LOADER::Load( boardPath(), PCB_IO_MGR::KICAD_SEXP, project );
 
     BOOST_REQUIRE( board );
 
     BOARD_DESIGN_SETTINGS& bds = board->GetDesignSettings();
 
     BOOST_REQUIRE( bds.m_DRCEngine );
-    BOOST_REQUIRE_MESSAGE( bds.m_DRCEngine->RulesValid(),
-                           "BOARD_LOADER did not parse the .kicad_dru file" );
+    BOOST_REQUIRE_MESSAGE( bds.m_DRCEngine->RulesValid(), "BOARD_LOADER did not parse the .kicad_dru file" );
 
     for( int code = DRCE_FIRST; code <= DRCE_LAST; ++code )
         bds.m_DRCSeverities[code] = SEVERITY::RPT_SEVERITY_IGNORE;
@@ -104,13 +101,12 @@ BOOST_FIXTURE_TEST_CASE( DRCIssue23868PropagationDelayCacheAfterLoad, DRC_ISSUE_
                 violations.emplace_back( ruleName, aItem->GetErrorMessage( false ) );
             } );
 
-    bds.m_DRCEngine->RunTests( EDA_UNITS::MM, true, false );
+    bds.m_DRCEngine->RunTests( EDA_UNITS::MM, REPORT_ALL_TRACK_ERRORS, !CHECK_PARITY, nullptr );
 
     BOOST_TEST_MESSAGE( "Total violations: " << violations.size() );
 
     for( const auto& [rule, msg] : violations )
-        BOOST_TEST_MESSAGE( "Violation rule='" << rule.ToStdString()
-                            << "' msg='" << msg.ToStdString() << "'" );
+        BOOST_TEST_MESSAGE( "Violation rule='" << rule.ToStdString() << "' msg='" << msg.ToStdString() << "'" );
 
     // The reproduction board routes its DIFF_100 pairs to lengths whose propagation delay is well
     // inside the 85 ps .. 1020 ps window defined by the diff_propagation_delay rule. The GUI
@@ -120,7 +116,6 @@ BOOST_FIXTURE_TEST_CASE( DRCIssue23868PropagationDelayCacheAfterLoad, DRC_ISSUE_
     for( const auto& [rule, msg] : violations )
     {
         BOOST_CHECK_MESSAGE( rule != wxT( "diff_propagation_delay" ),
-                             "diff_propagation_delay reported a spurious violation: "
-                             << msg.ToStdString() );
+                             "diff_propagation_delay reported a spurious violation: " << msg.ToStdString() );
     }
 }

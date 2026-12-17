@@ -79,7 +79,7 @@ struct CREEPAGE_PARITY_FIXTURE
                         result.emplace( aItem->GetErrorMessage( false ) );
                 } );
 
-        bds.m_DRCEngine->RunTests( EDA_UNITS::MM, true, false );
+        bds.m_DRCEngine->RunTests( EDA_UNITS::MM, REPORT_ALL_TRACK_ERRORS, !CHECK_PARITY, nullptr );
         bds.m_DRCEngine->ClearViolationHandler();
 
         return result;
@@ -112,8 +112,7 @@ static void checkParity( CREEPAGE_PARITY_FIXTURE& aFixture, const std::string& a
 {
     KI_TEST::LoadBoard( aFixture.m_settingsManager, aBoard, aFixture.m_board );
     BOOST_REQUIRE_MESSAGE( aFixture.m_board, "Failed to load board " << aBoard );
-    BOOST_REQUIRE_MESSAGE( aFixture.m_board->GetDesignSettings().m_DRCEngine,
-                           "DRC engine not initialized" );
+    BOOST_REQUIRE_MESSAGE( aFixture.m_board->GetDesignSettings().m_DRCEngine, "DRC engine not initialized" );
 
     std::multiset<wxString> v1;
     std::multiset<wxString> v2;
@@ -128,8 +127,10 @@ static void checkParity( CREEPAGE_PARITY_FIXTURE& aFixture, const std::string& a
         v2 = aFixture.runCreepage();
     }
 
-    BOOST_TEST_MESSAGE( wxString::Format( "%s: V1=%d V2=%d violations", aBoard.c_str(),
-                                          (int) v1.size(), (int) v2.size() ) );
+    BOOST_TEST_MESSAGE( wxString::Format( "%s: V1=%d V2=%d violations",
+                                          aBoard.c_str(),
+                                          (int) v1.size(),
+                                          (int) v2.size() ) );
 
     BOOST_CHECK_EQUAL( v1.size(), v2.size() );
     BOOST_CHECK_MESSAGE( v1 == v2, "V2 engine violation set differs from V1 for " << aBoard );

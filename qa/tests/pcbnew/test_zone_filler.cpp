@@ -156,7 +156,7 @@ BOOST_FIXTURE_TEST_CASE( BasicZoneFills, ZONE_FILL_TEST_FIXTURE )
                 }
             } );
 
-    bds.m_DRCEngine->RunTests( EDA_UNITS::MM, true, false );
+    bds.m_DRCEngine->RunTests( EDA_UNITS::MM, REPORT_ALL_TRACK_ERRORS, !CHECK_PARITY, nullptr );
 
     BOOST_CHECK_EQUAL( foundPad2Error, true );
     BOOST_CHECK_EQUAL( foundPad4Error, true );
@@ -230,7 +230,7 @@ BOOST_DATA_TEST_CASE_F( ZONE_FILL_TEST_FIXTURE, RegressionZoneFillTests,
                     violations.push_back( *aItem );
             } );
 
-    bds.m_DRCEngine->RunTests( EDA_UNITS::MM, true, false );
+    bds.m_DRCEngine->RunTests( EDA_UNITS::MM, REPORT_ALL_TRACK_ERRORS, !CHECK_PARITY, nullptr );
 
     if( violations.empty() )
     {
@@ -271,7 +271,7 @@ BOOST_FIXTURE_TEST_CASE( ZoneFillClearsLineEndings, ZONE_FILL_TEST_FIXTURE )
                 }
             } );
 
-    bds.m_DRCEngine->RunTests( EDA_UNITS::MM, true, false );
+    bds.m_DRCEngine->RunTests( EDA_UNITS::MM, REPORT_ALL_TRACK_ERRORS, !CHECK_PARITY, nullptr );
     bds.m_DRCEngine->ClearViolationHandler();
 
     if( violations.empty() )
@@ -348,7 +348,7 @@ BOOST_FIXTURE_TEST_CASE( RegressionZoneClearanceWithIterativeRefill, ZONE_FILL_T
                             }
                         } );
 
-                bds.m_DRCEngine->RunTests( EDA_UNITS::MM, true, false );
+                bds.m_DRCEngine->RunTests( EDA_UNITS::MM, REPORT_ALL_TRACK_ERRORS, !CHECK_PARITY, nullptr );
 
                 return static_cast<int>( violations.size() );
             };
@@ -391,7 +391,7 @@ BOOST_DATA_TEST_CASE_F( ZONE_FILL_TEST_FIXTURE, RegressionSliverZoneFillTests,
                     violations.push_back( *aItem );
             } );
 
-    bds.m_DRCEngine->RunTests( EDA_UNITS::MM, true, false );
+    bds.m_DRCEngine->RunTests( EDA_UNITS::MM, REPORT_ALL_TRACK_ERRORS, !CHECK_PARITY, nullptr );
 
     if( violations.empty() )
     {
@@ -1722,7 +1722,7 @@ BOOST_FIXTURE_TEST_CASE( ZoneViaNetClearance, ZONE_FILL_TEST_FIXTURE )
                 }
             } );
 
-    bds.m_DRCEngine->RunTests( EDA_UNITS::MM, true, false );
+    bds.m_DRCEngine->RunTests( EDA_UNITS::MM, REPORT_ALL_TRACK_ERRORS, !CHECK_PARITY, nullptr );
 
     BOOST_CHECK_EQUAL( violations.size(), 0 );
 }
@@ -1802,7 +1802,7 @@ BOOST_FIXTURE_TEST_CASE( ZoneLayerSpecificRules, ZONE_FILL_TEST_FIXTURE )
                 }
             } );
 
-    bds.m_DRCEngine->RunTests( EDA_UNITS::MM, true, false );
+    bds.m_DRCEngine->RunTests( EDA_UNITS::MM, REPORT_ALL_TRACK_ERRORS, !CHECK_PARITY, nullptr );
 
     BOOST_CHECK_EQUAL( violations.size(), 0 );
 }
@@ -4390,7 +4390,7 @@ BOOST_FIXTURE_TEST_CASE( RegressionZoneFillNarrowBridge, ZONE_FILL_TEST_FIXTURE 
                     violations.push_back( *aItem );
             } );
 
-    bds.m_DRCEngine->RunTests( EDA_UNITS::MM, true, false );
+    bds.m_DRCEngine->RunTests( EDA_UNITS::MM, REPORT_ALL_TRACK_ERRORS, !CHECK_PARITY, nullptr );
 
     if( !violations.empty() )
     {
@@ -4477,7 +4477,7 @@ BOOST_FIXTURE_TEST_CASE( RegressionIterativeRefillFullWidthBridge, ZONE_FILL_TES
                     violations.push_back( *aItem );
             } );
 
-    bds.m_DRCEngine->RunTests( EDA_UNITS::MM, true, false );
+    bds.m_DRCEngine->RunTests( EDA_UNITS::MM, REPORT_ALL_TRACK_ERRORS, !CHECK_PARITY, nullptr );
 
     BOOST_CHECK_MESSAGE( violations.empty(),
                          wxString::Format( "Iterative refill produced %zu connection_width "
@@ -4532,8 +4532,7 @@ BOOST_FIXTURE_TEST_CASE( SameNetBorderIdenticalAcrossFillModes, ZONE_FILL_TEST_F
             {
                 SHAPE_POLY_SET self = aZone->Outline()->CloneDropTriangulation();
                 self.ClearArcs();
-                self.Inflate( aZone->GetMinThickness(), CORNER_STRATEGY::ROUND_ALL_CORNERS,
-                              ARC_HIGH_DEF );
+                self.Inflate( aZone->GetMinThickness(), CORNER_STRATEGY::ROUND_ALL_CORNERS, ARC_HIGH_DEF );
 
                 SHAPE_POLY_SET band;
 
@@ -4548,8 +4547,7 @@ BOOST_FIXTURE_TEST_CASE( SameNetBorderIdenticalAcrossFillModes, ZONE_FILL_TEST_F
 
                     SHAPE_POLY_SET reach = other->Outline()->CloneDropTriangulation();
                     reach.ClearArcs();
-                    reach.Inflate( other->GetMinThickness(), CORNER_STRATEGY::ROUND_ALL_CORNERS,
-                                   ARC_HIGH_DEF );
+                    reach.Inflate( other->GetMinThickness(), CORNER_STRATEGY::ROUND_ALL_CORNERS, ARC_HIGH_DEF );
                     reach.BooleanIntersection( self );
                     band.BooleanAdd( reach );
                 }
@@ -4586,17 +4584,19 @@ BOOST_FIXTURE_TEST_CASE( SameNetBorderIdenticalAcrossFillModes, ZONE_FILL_TEST_F
         const double differenceArea = difference.Area() / sqMM;
 
         BOOST_CHECK_MESSAGE( differenceArea < 0.01,
-                wxString::Format( "Zone %s (priority %d) fills %.4f mm^2 differently along a "
-                                  "shared same-net border depending on the fill mode; the two "
-                                  "must agree there (issue 23790).",
-                                  zone->m_Uuid.AsString(), zone->GetAssignedPriority(),
-                                  differenceArea ) );
+                             wxString::Format( "Zone %s (priority %d) fills %.4f mm^2 differently along a "
+                                               "shared same-net border depending on the fill mode; the two "
+                                               "must agree there (issue 23790).",
+                                               zone->m_Uuid.AsString(),
+                                               zone->GetAssignedPriority(),
+                                               differenceArea ) );
         checkedZones++;
     }
 
     BOOST_REQUIRE_MESSAGE( checkedZones >= 3,
                            wxString::Format( "Expected at least three zones sharing a same-net "
-                                             "border, found %d.", checkedZones ) );
+                                             "border, found %d.",
+                                             checkedZones ) );
 }
 
 
@@ -4879,8 +4879,7 @@ BOOST_FIXTURE_TEST_CASE( CopperFieldGetsZoneClearance, ZONE_FILL_TEST_FIXTURE )
     field->TransformShapeToPolygon( overlap, F_Cu, 0, ARC_HIGH_DEF, ERROR_INSIDE );
     overlap.BooleanIntersection( *fill );
 
-    BOOST_CHECK_MESSAGE(
-            overlap.IsEmpty(),
-            wxString::Format( "Fill covers the user field by %.4f mm^2.",
-                              overlap.Area() / ( pcbIUScale.IU_PER_MM * (double) pcbIUScale.IU_PER_MM ) ) );
+    BOOST_CHECK_MESSAGE( overlap.IsEmpty(),
+                         wxString::Format( "Fill covers the user field by %.4f mm^2.",
+                                           overlap.Area() / ( pcbIUScale.IU_PER_MM * (double) pcbIUScale.IU_PER_MM ) ) );
 }

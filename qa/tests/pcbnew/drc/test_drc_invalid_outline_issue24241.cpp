@@ -96,12 +96,11 @@ BOOST_FIXTURE_TEST_CASE( DegenerateArcOutlineMarkerIssue24241,
                 }
             } );
 
-    bds.m_DRCEngine->RunTests( EDA_UNITS::MM, true, false );
+    bds.m_DRCEngine->RunTests( EDA_UNITS::MM, REPORT_ALL_TRACK_ERRORS, !CHECK_PARITY, nullptr );
 
     bds.m_DRCEngine->ClearViolationHandler();
 
-    BOOST_TEST_MESSAGE( wxString::Format( "Found %d invalid-outline violations",
-                                          (int) violations.size() ) );
+    BOOST_TEST_MESSAGE( wxString::Format( "Found %d invalid-outline violations", (int) violations.size() ) );
 
     BOOST_REQUIRE_GE( violations.size(), 1u );
 
@@ -126,8 +125,7 @@ BOOST_FIXTURE_TEST_CASE( DegenerateArcOutlineMarkerIssue24241,
         }
     }
 
-    BOOST_REQUIRE_MESSAGE( degenerateArc,
-                           "Reproduction board is expected to contain a degenerate arc" );
+    BOOST_REQUIRE_MESSAGE( degenerateArc, "Reproduction board is expected to contain a degenerate arc" );
 
     // At least one violation must reference the degenerate arc (either as
     // its primary or auxiliary item) and place the marker at the arc's

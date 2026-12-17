@@ -89,10 +89,9 @@ BOOST_FIXTURE_TEST_CASE( DRCTrackToPadBridgeTest, DRC_TRACK_TO_PAD_BRIDGE_FIXTUR
             } );
 
     // Run DRC
-    bds.m_DRCEngine->RunTests( EDA_UNITS::MM, true /* aReportAllTrackErrors */, false );
+    bds.m_DRCEngine->RunTests( EDA_UNITS::MM, REPORT_ALL_TRACK_ERRORS, !CHECK_PARITY, nullptr );
 
-    BOOST_TEST_MESSAGE( wxString::Format( "Found %zu soldermask bridge violations",
-                                          violations.size() ) );
+    BOOST_TEST_MESSAGE( wxString::Format( "Found %zu soldermask bridge violations", violations.size() ) );
 
     // We expect at least one violation: track from netB is within clearance of pad from netA
     BOOST_CHECK_GE( violations.size(), 1 );

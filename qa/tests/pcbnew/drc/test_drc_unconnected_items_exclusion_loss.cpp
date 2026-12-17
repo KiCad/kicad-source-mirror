@@ -230,16 +230,16 @@ void DRC_EXCLUSION_BASE_FIXTURE::runDrcOnBoard()
     BOARD_DESIGN_SETTINGS& bds = m_board->GetDesignSettings();
     bds.m_DRCEngine->InitEngine( wxFileName() );
     m_board->RecordDRCExclusions();
-    bool runDRC = true;
-    bool runDRCOnAllLayers = true;
-    bds.m_DRCEngine->RunTests( EDA_UNITS::MM, runDRC, runDRCOnAllLayers );
+    bds.m_DRCEngine->RunTests( EDA_UNITS::MM, REPORT_ALL_TRACK_ERRORS, CHECK_PARITY, nullptr );
     m_board->ResolveDRCExclusions( false );
     BOOST_TEST_MESSAGE( "DRC done." );
 }
 
 void DRC_EXCLUSION_BASE_FIXTURE::saveBoardAndProjectToTempFiles( const wxString& aBoardNameStem, FileCleaner& aCleaner,
-                                                       wxString& aTempBoardFullPath, wxString& aTempProjectFullPath,
-                                                       wxString& aTempBoardStemName, bool aCopyBoardVerbatim )
+                                                                 wxString& aTempBoardFullPath,
+                                                                 wxString& aTempProjectFullPath,
+                                                                 wxString& aTempBoardStemName,
+                                                                 bool aCopyBoardVerbatim )
 {
     wxString tempPrefix = m_stagedDir + "/tmp_test_drc_";
     aTempBoardStemName = tempPrefix + aBoardNameStem.ToStdString();
@@ -269,7 +269,8 @@ void DRC_EXCLUSION_BASE_FIXTURE::saveBoardAndProjectToTempFiles( const wxString&
                            "Save project to temporary file: " << aTempProjectFullPath );
 }
 
-void DRC_EXCLUSION_BASE_FIXTURE::reloadBoardAndVerifyExclusions( const wxString& aTempBoardStemName, int aExpectedExclusions )
+void DRC_EXCLUSION_BASE_FIXTURE::reloadBoardAndVerifyExclusions( const wxString& aTempBoardStemName,
+                                                                 int aExpectedExclusions )
 {
     // clear the current board to ensure a fresh load
     m_board.reset();
@@ -359,8 +360,8 @@ BOOST_FIXTURE_TEST_CASE( DRCUnconnectedItemsExclusionsSaveLoad, DRC_EXCLUSION_RE
         createAndVerifyInitialExclusionMarkers();
 
         const int additionalExclusions = 5;
-        int       expectedExclusions =
-                createAndVerifyAdditionalUnconnectedExclusions( additionalExclusions, expectedInitialExclusions );
+        int       expectedExclusions = createAndVerifyAdditionalUnconnectedExclusions( additionalExclusions,
+                                                                                       expectedInitialExclusions );
 
         bool boardSaved = SaveBoardToFile( m_board->GetBoard(), tempBoardFullPath );
         BOOST_REQUIRE_MESSAGE( boardSaved, "Save board to temporary file: " << tempBoardFullPath );
@@ -391,7 +392,7 @@ static void runDrcAndCreateMarkers( BOARD* aBoard )
                 aBoard->Add( marker );
             } );
 
-    bds.m_DRCEngine->RunTests( EDA_UNITS::MM, true, true );
+    bds.m_DRCEngine->RunTests( EDA_UNITS::MM, REPORT_ALL_TRACK_ERRORS, CHECK_PARITY, nullptr );
     bds.m_DRCEngine->ClearViolationHandler();
 }
 
@@ -420,10 +421,10 @@ BOOST_FIXTURE_TEST_CASE( DRCExclusionsSurviveProjectRoundTrip, DRC_EXCLUSION_REG
     runDrcAndCreateMarkers( m_board.get() );
 
     auto markerKey =
-        []( const PCB_MARKER* aMarker ) -> std::string
-        {
-            return nlohmann::json( DRC_EXCLUSION::FromMarker( *aMarker ) ).dump();
-        };
+            []( const PCB_MARKER* aMarker ) -> std::string
+            {
+                return nlohmann::json( DRC_EXCLUSION::FromMarker( *aMarker ) ).dump();
+            };
 
     std::map<std::string, int> keyCounts;
     std::map<std::string, int> expectedKeys;
