@@ -530,36 +530,42 @@ LIBEVAL::VALUE* PCBEXPR_VAR_REF::GetValue( LIBEVAL::CONTEXT* aCtx )
             }
         }
 
+        auto numericValue = [&]( double aValue )
+        {
+            if( it->second.property->Display() == PROPERTY_DISPLAY::PT_DECIDEGREE )
+                aValue /= 10.0;
+
+            return new LIBEVAL::VALUE( aValue );
+        };
+
         switch( it->second.kind )
         {
-        case PCBEXPR_PROPERTY_KIND::INT_KIND:
-            return new LIBEVAL::VALUE( (double) item->Get<int>( it->second.property ) );
+        case PCBEXPR_PROPERTY_KIND::INT_KIND: return numericValue( (double) item->Get<int>( it->second.property ) );
 
         case PCBEXPR_PROPERTY_KIND::OPTIONAL_INT:
         {
             std::optional<int> val = item->Get<std::optional<int>>( it->second.property );
 
             if( val )
-                return new LIBEVAL::VALUE( (double) *val );
+                return numericValue( *val );
 
             return LIBEVAL::VALUE::MakeNullValue();
         }
 
         case PCBEXPR_PROPERTY_KIND::UNSIGNED:
-            return new LIBEVAL::VALUE( (double) item->Get<unsigned>( it->second.property ) );
+            return numericValue( (double) item->Get<unsigned>( it->second.property ) );
 
         case PCBEXPR_PROPERTY_KIND::LONG_LONG:
-            return new LIBEVAL::VALUE( (double) item->Get<long long int>( it->second.property ) );
+            return numericValue( (double) item->Get<long long int>( it->second.property ) );
 
-        case PCBEXPR_PROPERTY_KIND::DOUBLE:
-            return new LIBEVAL::VALUE( item->Get<double>( it->second.property ) );
+        case PCBEXPR_PROPERTY_KIND::DOUBLE: return numericValue( item->Get<double>( it->second.property ) );
 
         case PCBEXPR_PROPERTY_KIND::OPTIONAL_DOUBLE:
         {
             std::optional<double> val = item->Get<std::optional<double>>( it->second.property );
 
             if( val )
-                return new LIBEVAL::VALUE( *val );
+                return numericValue( *val );
 
             return LIBEVAL::VALUE::MakeNullValue();
         }

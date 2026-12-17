@@ -273,6 +273,20 @@ BOOST_AUTO_TEST_CASE( IntrospectedExtendedNumericProperties )
     footprint.SetLocalSolderPasteMarginRatio( std::nullopt );
 
     testEvalExpr( wxT( "A.Solderpaste_Margin_Ratio_Override == null" ), VAL( 1.0 ), &footprint, &footprint );
+
+    PAD* countersunkPad = new PAD( &footprint );
+
+    countersunkPad->SetAttribute( PAD_ATTRIB::PTH );
+    countersunkPad->SetDrillShape( PAD_DRILL_SHAPE::CIRCLE );
+    countersunkPad->SetDrillSize( VECTOR2I( 500000, 500000 ) );
+    countersunkPad->SetFrontPostMachining( PAD_DRILL_POST_MACHINING_MODE::COUNTERSINK );
+    countersunkPad->SetFrontPostMachiningAngle( 820 );
+    footprint.Add( countersunkPad );
+
+    // A decidegree property stores 10x the angle the rest of the UI shows, so expressions still
+    // read in degrees and the raw store must not match.
+    testEvalExpr( wxT( "A.Top_Countersink_Angle == 82deg" ), VAL( 1.0 ), countersunkPad, countersunkPad );
+    testEvalExpr( wxT( "A.Top_Countersink_Angle == 820" ), VAL( 0.0 ), countersunkPad, countersunkPad );
 }
 
 
