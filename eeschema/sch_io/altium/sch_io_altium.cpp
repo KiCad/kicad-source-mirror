@@ -3762,6 +3762,12 @@ void SCH_IO_ALTIUM::ParsePolygon( const std::map<wxString, wxString>& aPropertie
 {
     ASCH_POLYGON elem( aProperties );
 
+    if( elem.points.empty() )
+    {
+        m_errorMessages.emplace( _( "Polygon has no vertices." ), RPT_SEVERITY_WARNING );
+        return;
+    }
+
     if( aSymbol.empty() && ShouldPutItemOnSheet( elem.ownerindex ) )
     {
         SCH_SCREEN* screen = getCurrentScreen();
@@ -4623,7 +4629,7 @@ void SCH_IO_ALTIUM::ParseSignalHarness( const std::map<wxString, wxString>& aPro
         SCH_SCREEN* screen = getCurrentScreen();
         wxCHECK( screen, /* void */ );
 
-        for( size_t ii = 0; ii < elem.points.size() - 1; ii++ )
+        for( size_t ii = 0; ii + 1 < elem.points.size(); ii++ )
         {
             SCH_LINE* line = new SCH_LINE( elem.points[ii] + m_sheetOffset, SCH_LAYER_ID::LAYER_BUS );
             line->SetEndPoint( elem.points[ii + 1] + m_sheetOffset );
