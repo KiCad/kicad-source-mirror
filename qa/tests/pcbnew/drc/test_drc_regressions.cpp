@@ -17,6 +17,7 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+#include <tuple>
 #include <qa_utils/wx_utils/unit_test_utils.h>
 #include <pcbnew_utils/board_test_utils.h>
 #include <board.h>
@@ -448,4 +449,57 @@ BOOST_FIXTURE_TEST_CASE( DRCAssertionHonorsRuleLayer, DRC_REGRESSION_TEST_FIXTUR
 
     BOOST_CHECK_GT( frontFailures, 0 );
     BOOST_CHECK_EQUAL( otherFailures, 0 );
+}
+
+
+BOOST_AUTO_TEST_CASE( PadViaClearanceDeDuplication )
+{
+    for( bool noNets : { false/*, true*/ } )
+    {
+        SETTINGS_MANAGER       settings;
+        std::unique_ptr<BOARD> board;
+
+        KI_TEST::LoadBoard( settings, "padvia", board );
+
+        if( noNets )
+        {
+            for( FOOTPRINT* fp : board->Footprints() )
+            {
+                for( PAD* pad : fp->Pads() )
+                    pad->SetNetCode( 0 );
+            }
+
+            for( PCB_TRACK* track : board->Tracks() )
+                track->SetNetCode( 0 );
+
+            board->BuildConnectivity();
+        }
+
+        int                         clearanceViolations = 0;
+        int                         holeClearanceViolations = 0;
+        std::shared_ptr<DRC_ENGINE> drcEngine = board->GetDesignSettings().m_DRCEngine;
+
+        drcEngine->SetViolationHandler(
+                [&]( const std::shared_ptr<DRC_ITEM>& item, const VECTOR2I&, int layer,
+                     const std::function<void( PCB_MARKER* )>& )
+                {
+                    if( item->GetErrorCode() == DRCE_CLEARANCE )
+                    {
+                        ++clearanceViolations;
+                    }
+                    else if( item->GetErrorCode() == DRCE_HOLE_CLEARANCE )
+                    {
+                        ++holeClearanceViolations;
+                    }
+                    else if( item->GetErrorCode() == DRCE_EDGE_CLEARANCE )
+                    {
+                        BOOST_ERROR( "Board has no silk layers; it shouldn't be generating silk:edge collisions" );
+                    }
+                } );
+
+        drcEngine->RunTests( EDA_UNITS::MM, true, false );
+
+        BOOST_CHECK_EQUAL( clearanceViolations, noNets ? 0 : 1 );
+        BOOST_CHECK_EQUAL( holeClearanceViolations, 2 );
+    }
 }

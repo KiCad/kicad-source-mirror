@@ -407,6 +407,9 @@ bool DRC_TEST_PROVIDER::isInvisibleText( const BOARD_ITEM* aItem ) const
     {
         if( !field->IsVisible() )
             return true;
+
+        if( field->GetBoard() && !field->GetBoard()->IsLayerEnabled( field->GetLayer() ) )
+            return true;
     }
 
     return false;
