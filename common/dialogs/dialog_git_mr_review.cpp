@@ -34,7 +34,6 @@
 
 #include <git2.h>
 #include <mutex>
-#include <wx/clntdata.h>
 #include <wx/file.h>
 #include <wx/filename.h>
 #include <wx/log.h>
@@ -51,31 +50,55 @@ namespace
 constexpr size_t COMMIT_LIST_LIMIT = 200;
 
 
+wxString refNames( const KIGIT_COMMIT_INFO& aCommit )
+{
+    wxString names;
+
+    for( const wxString& ref : aCommit.refs )
+    {
+        if( !names.IsEmpty() )
+            names << wxS( ", " );
+
+        names << ref;
+    }
+
+    return names;
+}
+
+
 /// Text of one row in a commit list.
 wxString commitLabel( const KIGIT_COMMIT_INFO& aCommit )
 {
     // No date: the list is already in git's order, newest first.
     wxString label = aCommit.hash;
 
-    if( !aCommit.refs.empty() )
-    {
-        wxString names;
-
-        for( const wxString& ref : aCommit.refs )
-        {
-            if( !names.IsEmpty() )
-                names << wxS( ", " );
-
-            names << ref;
-        }
-
+    if( wxString names = refNames( aCommit ); !names.IsEmpty() )
         label << wxString::Format( wxS( "  [%s]" ), names );
-    }
 
     if( !aCommit.summary.IsEmpty() )
         label << wxS( "  " ) << aCommit.summary;
 
     return label;
+}
+
+
+wxString commitMeta( const KIGIT_COMMIT_INFO& aCommit )
+{
+    const wxString parts[] = { aCommit.author, KIGIT::RelativeDate( aCommit.when ), refNames( aCommit ) };
+    wxString       meta;
+
+    for( const wxString& part : parts )
+    {
+        if( part.IsEmpty() )
+            continue;
+
+        if( !meta.IsEmpty() )
+            meta << wxS( " \u00b7 " );
+
+        meta << part;
+    }
+
+    return meta;
 }
 
 } // namespace
@@ -112,8 +135,12 @@ DIALOG_GIT_MR_REVIEW::DIALOG_GIT_MR_REVIEW( wxWindow* aParent, std::shared_ptr<K
     // A side owns a read, which cannot be copied.
     m_base.refCombo = m_comboBase;
     m_base.commitCombo = m_comboBaseCommit;
+    m_base.subject = m_labelBaseCommitSubject;
+    m_base.meta = m_labelBaseCommitMeta;
     m_head.refCombo = m_comboHead;
     m_head.commitCombo = m_comboHeadCommit;
+    m_head.subject = m_labelHeadCommitSubject;
+    m_head.meta = m_labelHeadCommitMeta;
 
     bindRefSides();
 
@@ -175,6 +202,15 @@ void DIALOG_GIT_MR_REVIEW::bindRefSides()
                                      aEvent.Skip();
                                  } );
 
+        side->commitCombo->Bind( wxEVT_TEXT,
+                                 [this, side]( wxCommandEvent& aEvent )
+                                 {
+                                     if( side->commitCombo->GetValue().Strip( wxString::both ) != side->commitText )
+                                         showCommit( *side, nullptr );
+
+                                     aEvent.Skip();
+                                 } );
+
         // A selection and a keystroke each reach only one of these on some platforms.
         for( wxComboBox* combo : { side->refCombo, side->commitCombo } )
         {
@@ -207,9 +243,11 @@ void DIALOG_GIT_MR_REVIEW::populateCommits( REF_SIDE& aSide )
 
     aSide.commitCombo->Clear();
     aSide.commitsFrom = ref;
+    aSide.commits.clear();
     aSide.commitText.clear();
     aSide.commitHash.clear();
     aSide.commitPicked = false;
+    showCommit( aSide, nullptr );
 
     if( !m_common || ref.IsEmpty() )
         return;
@@ -233,14 +271,17 @@ void DIALOG_GIT_MR_REVIEW::populateCommits( REF_SIDE& aSide )
                 if( aSide.refCombo->GetValue().Strip( wxString::both ) != ref )
                     return;
 
-                for( const KIGIT_COMMIT_INFO& commit : *commits )
-                    aSide.commitCombo->Append( commitLabel( commit ), new wxStringClientData( commit.hash ) );
+                aSide.commits = std::move( *commits );
 
-                if( !commits->empty() )
+                for( const KIGIT_COMMIT_INFO& commit : aSide.commits )
+                    aSide.commitCombo->Append( commitLabel( commit ) );
+
+                if( !aSide.commits.empty() )
                 {
-                    aSide.commitHash = commits->front().hash;
+                    aSide.commitHash = aSide.commits.front().hash;
                     aSide.commitText = aSide.commitHash;
                     aSide.commitCombo->SetValue( aSide.commitHash );
+                    showCommit( aSide, &aSide.commits.front() );
                 }
 
                 // The box now names a commit.
@@ -253,25 +294,32 @@ void DIALOG_GIT_MR_REVIEW::notePickedRow( REF_SIDE& aSide )
 {
     const int selection = aSide.commitCombo->GetSelection();
 
-    if( selection == wxNOT_FOUND )
+    if( selection == wxNOT_FOUND || selection >= static_cast<int>( aSide.commits.size() ) )
         return;
 
-    auto* hash = dynamic_cast<wxStringClientData*>( aSide.commitCombo->GetClientObject( selection ) );
-
-    if( !hash )
-        return;
+    const KIGIT_COMMIT_INFO& commit = aSide.commits[selection];
 
     aSide.commitText = aSide.commitCombo->GetString( selection ).Strip( wxString::both );
-    aSide.commitHash = hash->GetData();
+    aSide.commitHash = commit.hash;
     aSide.commitPicked = true;
+
+    showCommit( aSide, &commit );
 
     // MSW puts the row's text back in the box once this returns, so show the hash after that.
     CallAfter(
             [side = &aSide]()
             {
-                side->commitCombo->ChangeValue( side->commitHash );
+                // Record the text before writing it, since the write reports itself.
                 side->commitText = side->commitHash;
+                side->commitCombo->ChangeValue( side->commitHash );
             } );
+}
+
+
+void DIALOG_GIT_MR_REVIEW::showCommit( REF_SIDE& aSide, const KIGIT_COMMIT_INFO* aCommit )
+{
+    aSide.subject->SetLabel( aCommit ? aCommit->summary : wxString() );
+    aSide.meta->SetLabel( aCommit ? commitMeta( *aCommit ) : wxString() );
 }
 
 

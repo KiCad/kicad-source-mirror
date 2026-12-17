@@ -19,6 +19,7 @@
 #include <wx/settings.h>
 #include <wx/combobox.h>
 #include <wx/sizer.h>
+#include <wx/statbox.h>
 #include <wx/statline.h>
 #include <wx/listctrl.h>
 #include <wx/button.h>
@@ -37,9 +38,13 @@ class DIALOG_GIT_MR_REVIEW_BASE : public DIALOG_SHIM
 		wxStaticText* m_labelBase;
 		wxComboBox* m_comboBase;
 		wxComboBox* m_comboBaseCommit;
+		wxStaticText* m_labelBaseCommitSubject;
+		wxStaticText* m_labelBaseCommitMeta;
 		wxStaticText* m_labelHead;
 		wxComboBox* m_comboHead;
 		wxComboBox* m_comboHeadCommit;
+		wxStaticText* m_labelHeadCommitSubject;
+		wxStaticText* m_labelHeadCommitMeta;
 		wxStaticLine* m_separator;
 		wxStaticText* m_labelChanged;
 		wxListCtrl* m_listFiles;

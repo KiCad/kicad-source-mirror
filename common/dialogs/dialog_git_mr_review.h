@@ -71,6 +71,8 @@ private:
     {
         wxComboBox* refCombo = nullptr;
         wxComboBox* commitCombo = nullptr;
+        wxStaticText* subject = nullptr;
+        wxStaticText* meta = nullptr;
 
         KIGIT_QUERY query;
 
@@ -79,6 +81,9 @@ private:
 
         /// The ref the commit list was built from.
         wxString commitsFrom;
+
+        /// The commits the list offers. The commit box's selection indexes this.
+        std::vector<KIGIT_COMMIT_INFO> commits;
 
         /// What the commit box holds, and the commit it stands for.
         wxString commitText;
@@ -114,6 +119,9 @@ private:
 
     /// Show the hash of the row just picked from aSide's list, and remember the commit it names.
     void notePickedRow( REF_SIDE& aSide );
+
+    /// Describe aCommit beside aSide's boxes, or clear that description when it is null.
+    void showCommit( REF_SIDE& aSide, const KIGIT_COMMIT_INFO* aCommit );
 
     /**
      * The ref aSide compares: the commit its box names, or the branch or tag beside it

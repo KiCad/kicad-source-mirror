@@ -16,39 +16,73 @@ DIALOG_GIT_MR_REVIEW_BASE::DIALOG_GIT_MR_REVIEW_BASE( wxWindow* parent, wxWindow
 	wxBoxSizer* bMainSizer;
 	bMainSizer = new wxBoxSizer( wxVERTICAL );
 
-	wxFlexGridSizer* fgRefSizer;
-	fgRefSizer = new wxFlexGridSizer( 2, 3, 3, 5 );
-	fgRefSizer->AddGrowableCol( 1 );
-	fgRefSizer->AddGrowableCol( 2 );
-	fgRefSizer->SetFlexibleDirection( wxBOTH );
-	fgRefSizer->SetNonFlexibleGrowMode( wxFLEX_GROWMODE_SPECIFIED );
+	wxBoxSizer* bSizer2;
+	bSizer2 = new wxBoxSizer( wxHORIZONTAL );
 
 	m_labelBase = new wxStaticText( this, wxID_ANY, _("Base ref:"), wxDefaultPosition, wxDefaultSize, 0 );
 	m_labelBase->Wrap( -1 );
-	fgRefSizer->Add( m_labelBase, 0, wxALIGN_CENTER_VERTICAL|wxALL, 5 );
+	m_labelBase->SetMinSize( wxSize( 75,-1 ) );
+
+	bSizer2->Add( m_labelBase, 0, wxALIGN_CENTER_VERTICAL|wxALL, 5 );
 
 	m_comboBase = new wxComboBox( this, wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize, 0, NULL, 0 );
-	fgRefSizer->Add( m_comboBase, 1, wxEXPAND|wxALL, 5 );
+	bSizer2->Add( m_comboBase, 1, wxEXPAND|wxALL, 5 );
 
 	m_comboBaseCommit = new wxComboBox( this, wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize, 0, NULL, 0 );
 	m_comboBaseCommit->SetMinSize( wxSize( 280,-1 ) );
 
-	fgRefSizer->Add( m_comboBaseCommit, 1, wxALL|wxEXPAND, 5 );
+	bSizer2->Add( m_comboBaseCommit, 0, wxALL|wxEXPAND, 5 );
+
+
+	bMainSizer->Add( bSizer2, 0, wxEXPAND|wxLEFT|wxRIGHT, 5 );
+
+	wxStaticBoxSizer* sbSizerCommitBase;
+	sbSizerCommitBase = new wxStaticBoxSizer( new wxStaticBox( this, wxID_ANY, _("Base commit") ), wxVERTICAL );
+
+	m_labelBaseCommitSubject = new wxStaticText( sbSizerCommitBase->GetStaticBox(), wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize, wxST_ELLIPSIZE_END|wxST_NO_AUTORESIZE );
+	m_labelBaseCommitSubject->Wrap( -1 );
+	sbSizerCommitBase->Add( m_labelBaseCommitSubject, 0, wxEXPAND|wxLEFT|wxRIGHT|wxTOP, 5 );
+
+	m_labelBaseCommitMeta = new wxStaticText( sbSizerCommitBase->GetStaticBox(), wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize, wxST_ELLIPSIZE_END|wxST_NO_AUTORESIZE );
+	m_labelBaseCommitMeta->Wrap( -1 );
+	sbSizerCommitBase->Add( m_labelBaseCommitMeta, 0, wxBOTTOM|wxEXPAND|wxLEFT|wxRIGHT, 5 );
+
+
+	bMainSizer->Add( sbSizerCommitBase, 0, wxEXPAND|wxLEFT|wxRIGHT, 5 );
+
+	wxBoxSizer* bSizer3;
+	bSizer3 = new wxBoxSizer( wxHORIZONTAL );
 
 	m_labelHead = new wxStaticText( this, wxID_ANY, _("Head ref:"), wxDefaultPosition, wxDefaultSize, 0 );
 	m_labelHead->Wrap( -1 );
-	fgRefSizer->Add( m_labelHead, 0, wxALIGN_CENTER_VERTICAL|wxALL, 5 );
+	m_labelHead->SetMinSize( wxSize( 75,-1 ) );
+
+	bSizer3->Add( m_labelHead, 0, wxALIGN_CENTER_VERTICAL|wxALL, 5 );
 
 	m_comboHead = new wxComboBox( this, wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize, 0, NULL, 0 );
-	fgRefSizer->Add( m_comboHead, 1, wxEXPAND|wxALL, 5 );
+	bSizer3->Add( m_comboHead, 1, wxEXPAND|wxALL, 5 );
 
 	m_comboHeadCommit = new wxComboBox( this, wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize, 0, NULL, 0 );
 	m_comboHeadCommit->SetMinSize( wxSize( 280,-1 ) );
 
-	fgRefSizer->Add( m_comboHeadCommit, 1, wxALL|wxEXPAND, 5 );
+	bSizer3->Add( m_comboHeadCommit, 0, wxALL|wxEXPAND, 5 );
 
 
-	bMainSizer->Add( fgRefSizer, 0, wxEXPAND|wxALL, 5 );
+	bMainSizer->Add( bSizer3, 0, wxEXPAND|wxLEFT|wxRIGHT, 5 );
+
+	wxStaticBoxSizer* sbSizerCommitHead;
+	sbSizerCommitHead = new wxStaticBoxSizer( new wxStaticBox( this, wxID_ANY, _("Head commit") ), wxVERTICAL );
+
+	m_labelHeadCommitSubject = new wxStaticText( sbSizerCommitHead->GetStaticBox(), wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize, wxST_ELLIPSIZE_END|wxST_NO_AUTORESIZE );
+	m_labelHeadCommitSubject->Wrap( -1 );
+	sbSizerCommitHead->Add( m_labelHeadCommitSubject, 0, wxEXPAND|wxLEFT|wxRIGHT|wxTOP, 5 );
+
+	m_labelHeadCommitMeta = new wxStaticText( sbSizerCommitHead->GetStaticBox(), wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize, wxST_ELLIPSIZE_END|wxST_NO_AUTORESIZE );
+	m_labelHeadCommitMeta->Wrap( -1 );
+	sbSizerCommitHead->Add( m_labelHeadCommitMeta, 0, wxBOTTOM|wxEXPAND|wxLEFT|wxRIGHT, 5 );
+
+
+	bMainSizer->Add( sbSizerCommitHead, 0, wxEXPAND|wxLEFT|wxRIGHT, 5 );
 
 	m_separator = new wxStaticLine( this, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxLI_HORIZONTAL );
 	bMainSizer->Add( m_separator, 0, wxEXPAND|wxLEFT|wxRIGHT, 5 );
