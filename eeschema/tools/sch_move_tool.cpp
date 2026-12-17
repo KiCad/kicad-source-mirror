@@ -2358,6 +2358,8 @@ void SCH_MOVE_TOOL::moveSelectionToSheet( SCH_SELECTION& aSelection, SCH_SHEET* 
             relocated = static_cast<SCH_ITEM*>( schItem->Clone() );
         }
 
+        relocated->SetParentGroup( nullptr );
+
         copies.push_back( relocated );
 
         for( SCH_ITEM* copy : copies )
