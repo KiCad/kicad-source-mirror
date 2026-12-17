@@ -282,6 +282,9 @@ public:
     /// True when the library footprint aId has edits not saved yet, in the canvas or another tab
     bool IsFootprintModified( const LIB_ID& aId ) const;
 
+    /// The footprint aId as open in the canvas or edited in another tab, or nullptr to read it from the library
+    FOOTPRINT* GetOpenFootprint( const LIB_ID& aId ) const;
+
     MDW_PART_CONTROLLER&           TeamPart() override { return m_teamPart; }
     EDA_BASE_FRAME*                PartFrame() override { return this; }
     std::optional<MDW_PART_TARGET> ResolvePart( const LIB_ID& aId ) override;
@@ -515,6 +518,9 @@ protected:
 
     /// True when a tab other than the active one holds unsaved edits to aId
     bool hasModifiedTab( const LIB_ID& aId ) const;
+
+    /// The library tab open on aId, or nullptr
+    FOOTPRINT_EDITOR_TAB_CONTEXT* findLibraryTab( const LIB_ID& aId ) const;
 
     /**
      * @brief (Re)Create the menubar for the Footprint Editor frame

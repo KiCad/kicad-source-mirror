@@ -424,9 +424,9 @@ int FOOTPRINT_EDITOR_CONTROL::CutCopyFootprint( const TOOL_EVENT& aEvent )
 {
     LIB_ID fpID = m_frame->GetLibTree()->GetSelectedLibId();
 
-    if( fpID == m_frame->GetLoadedFPID() )
+    if( FOOTPRINT* open = m_frame->GetOpenFootprint( fpID ) )
     {
-        m_copiedFootprint = std::make_unique<FOOTPRINT>( *m_frame->GetBoard()->GetFirstFootprint() );
+        m_copiedFootprint = std::make_unique<FOOTPRINT>( *open );
         m_copiedFootprint->SetParent( nullptr );
     }
     else
@@ -469,8 +469,8 @@ int FOOTPRINT_EDITOR_CONTROL::DuplicateFootprint( const TOOL_EVENT& aEvent )
     LIB_ID     fpID = m_frame->GetLibTree()->GetSelectedLibId();
     FOOTPRINT* footprint;
 
-    if( fpID == m_frame->GetLoadedFPID() )
-        footprint = new FOOTPRINT( *m_frame->GetBoard()->GetFirstFootprint() );
+    if( FOOTPRINT* open = m_frame->GetOpenFootprint( fpID ) )
+        footprint = new FOOTPRINT( *open );
     else
         footprint = m_frame->LoadFootprint( m_frame->GetTargetFPID() );
 

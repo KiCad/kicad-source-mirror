@@ -1243,16 +1243,57 @@ bool FOOTPRINT_EDIT_FRAME::IsFootprintModified( const LIB_ID& aId ) const
 
 bool FOOTPRINT_EDIT_FRAME::hasModifiedTab( const LIB_ID& aId ) const
 {
+    const FOOTPRINT_EDITOR_TAB_CONTEXT* ctx = findLibraryTab( aId );
+
+    return ctx && ctx != m_activeTab && ctx->IsModified();
+}
+
+
+FOOTPRINT_EDITOR_TAB_CONTEXT* FOOTPRINT_EDIT_FRAME::findLibraryTab( const LIB_ID& aId ) const
+{
     if( !m_tabsPanel )
-        return false;
+        return nullptr;
 
     const wxString key = aId.GetLibNickname().wx_str() + wxT( ':' ) + aId.GetLibItemName().wx_str();
     const int      idx = m_tabsPanel->FindTab( key );
 
     if( idx < 0 || idx >= static_cast<int>( m_tabContexts.size() ) )
-        return false;
+        return nullptr;
 
-    return m_tabContexts[idx].get() != m_activeTab && m_tabContexts[idx]->IsModified();
+    return m_tabContexts[idx].get();
+}
+
+
+FOOTPRINT* FOOTPRINT_EDIT_FRAME::GetOpenFootprint( const LIB_ID& aId ) const
+{
+    if( !aId.IsValid() )
+        return nullptr;
+
+    // The canvas may hold a board instance of aId, which has no library tab
+    if( aId == GetLoadedFPID() )
+        return GetBoard()->GetFirstFootprint();
+
+    // A clean tab holds load-time placeholders, a tree rename leaves the old name in the footprint and an
+    // unsaved name would be claimed on disk by the copy, so those read the library instead
+    if( const FOOTPRINT_EDITOR_TAB_CONTEXT* ctx = findLibraryTab( aId ); ctx && ctx->IsModified() )
+    {
+        FOOTPRINT*                 footprint = ctx->GetBoard()->GetFirstFootprint();
+        FOOTPRINT_LIBRARY_ADAPTER* adapter = PROJECT_PCB::FootprintLibAdapter( &Prj() );
+        bool                       onDisk = false;
+
+        try
+        {
+            onDisk = adapter->FootprintExists( aId.GetLibNickname(), aId.GetLibItemName() );
+        }
+        catch( const IO_ERROR& )
+        {
+        }
+
+        if( footprint->GetFPID() == aId && onDisk )
+            return footprint;
+    }
+
+    return nullptr;
 }
 
 
