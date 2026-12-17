@@ -256,6 +256,20 @@ ALTIUM_PCB::HelperEmbedModel( FOOTPRINT* aFootprint, const wxString& aModelName,
             file->decompressedData.resize( 2 * file->decompressedData.size() );
     }
 
+    // A corrupt or truncated stream stops short of EOF and would embed a partial model
+    if( zlibStream.GetLastError() != wxSTREAM_EOF )
+    {
+        if( m_reporter )
+        {
+            m_reporter->Report( wxString::Format( _( "Could not decompress 3D model '%s' of footprint %s. "
+                                                     "3D-model not imported." ),
+                                                  aModelName, aFootprint->GetReference() ),
+                                RPT_SEVERITY_ERROR );
+        }
+
+        return nullptr;
+    }
+
     file->decompressedData.resize( offset );
 
     // The guess above overshoots by up to 6x and resize() keeps the capacity, which the board
@@ -1338,8 +1352,8 @@ std::unique_ptr<FOOTPRINT> ALTIUM_PCB::ParseFootprint( ALTIUM_PCB_COMPOUND_FILE&
     HelperConvertShapedBodies( footprint.get(), shapedBodies, VECTOR2I( 0, 0 ), DEFAULT_BOARD_THICKNESS_MM,
                                newBodyModel );
 
-    if( newBodyModel )
-        EMBEDDED_FILES::CompressAndEncode( *newBodyModel );
+    if( newBodyModel && EMBEDDED_FILES::CompressAndEncode( *newBodyModel ) != EMBEDDED_FILES::RETURN_CODE::OK )
+        THROW_IO_ERROR( wxString::Format( _( "Could not embed 3D model '%s'." ), newBodyModel->name ) );
 
 
     // Altium splits a custom-shape pad into a numbered placeholder and an unnumbered region outline
@@ -3269,8 +3283,11 @@ void ALTIUM_PCB::ConvertComponentBody6ToFootprintItem( const ALTIUM_PCB_COMPOUND
     std::shared_ptr<EMBEDDED_FILES::EMBEDDED_FILE> file =
             HelperEmbedModel( aFootprint, modelName, model->second, isNew );
 
-    if( isNew )
-        EMBEDDED_FILES::CompressAndEncode( *file );
+    if( !file )
+        return;
+
+    if( isNew && EMBEDDED_FILES::CompressAndEncode( *file ) != EMBEDDED_FILES::RETURN_CODE::OK )
+        THROW_IO_ERROR( wxString::Format( _( "Could not embed 3D model '%s'." ), file->name ) );
 
     // A library footprint is built around the origin, and has no board to take a thickness from
     aFootprint->Models().push_back( makeBody6ModelSettings( aElem, *aFootprint, VECTOR2I( 0, 0 ),
@@ -3346,6 +3363,9 @@ void ALTIUM_PCB::ParseComponentsBodies6Data( const ALTIUM_PCB_COMPOUND_FILE&    
 
         file = HelperEmbedModel( footprint, modelData.m_modelname, modelData.m_data, isNew );
 
+        if( !file )
+            continue;
+
         if( isNew )
         {
             // The task has to own the payload too; a throw further down the stream skips the
@@ -3353,7 +3373,8 @@ void ALTIUM_PCB::ParseComponentsBodies6Data( const ALTIUM_PCB_COMPOUND_FILE&    
             embeddedFutures.push_back( tp.submit_task(
                     [file]()
                     {
-                        EMBEDDED_FILES::CompressAndEncode( *file );
+                        if( EMBEDDED_FILES::CompressAndEncode( *file ) != EMBEDDED_FILES::RETURN_CODE::OK )
+                            THROW_IO_ERROR( wxString::Format( _( "Could not embed 3D model '%s'." ), file->name ) );
                     } ) );
         }
 
@@ -3376,12 +3397,15 @@ void ALTIUM_PCB::ParseComponentsBodies6Data( const ALTIUM_PCB_COMPOUND_FILE&    
             embeddedFutures.push_back( tp.submit_task(
                     [file]()
                     {
-                        EMBEDDED_FILES::CompressAndEncode( *file );
+                        if( EMBEDDED_FILES::CompressAndEncode( *file ) != EMBEDDED_FILES::RETURN_CODE::OK )
+                            THROW_IO_ERROR( wxString::Format( _( "Could not embed 3D model '%s'." ), file->name ) );
                     } ) );
         }
     }
 
+    // An encode failure would otherwise leave model links whose payload the writer drops
     embeddedFutures.wait();
+    embeddedFutures.get();
 
     if( reader.GetRemainingBytes() != 0 )
         THROW_IO_ERROR( wxT( "ComponentsBodies6 stream is not fully parsed" ) );

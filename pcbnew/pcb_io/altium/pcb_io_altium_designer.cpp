@@ -286,7 +286,7 @@ void PCB_IO_ALTIUM_DESIGNER::loadAltiumLibrary( const wxString& aLibraryPath )
 
     try
     {
-        ALTIUM_FILE_CACHE& libFiles = m_fplibFiles[aLibraryPath];
+        ALTIUM_FILE_CACHE libFiles{};
 
         if( aLibraryPath.Lower().EndsWith( wxS( ".pcblib" ) ) )
         {
@@ -306,6 +306,7 @@ void PCB_IO_ALTIUM_DESIGNER::loadAltiumLibrary( const wxString& aLibraryPath )
         }
 
         libFiles.m_Timestamp = timestamp;
+        m_fplibFiles[aLibraryPath] = std::move( libFiles );
     }
     catch( CFB::CFBException& exception )
     {
@@ -403,11 +404,12 @@ std::unique_ptr<FOOTPRINT> PCB_IO_ALTIUM_DESIGNER::FootprintLoad( const wxString
     {
         for( std::unique_ptr<ALTIUM_PCB_COMPOUND_FILE>& altiumLibFile : m_fplibFiles[aLibraryPath].m_Files )
         {
-            altiumLibFile->CacheLibModels();
             auto [dirName, fpCfe] = altiumLibFile->FindLibFootprintDirName( aFootprintName );
 
             if( dirName.IsEmpty() )
                 continue;
+
+            altiumLibFile->CacheLibModels();
 
             // Parse File
             ALTIUM_PCB pcb( m_board, nullptr, m_layer_mapping_handler, m_reporter, aLibraryPath, aFootprintName );

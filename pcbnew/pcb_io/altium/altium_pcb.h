@@ -383,6 +383,7 @@ private:
      * @param aCompressedData
      * @param aIsNew is set when the model was embedded by this call and so still owes a
      *               CompressAndEncode(), which the caller may run inline or on the pool.
+     * @return the embedded model, or nullptr when @p aCompressedData does not inflate.
      */
     std::shared_ptr<EMBEDDED_FILES::EMBEDDED_FILE>
     HelperEmbedModel( FOOTPRINT* aFootprint, const wxString& aModelName,
