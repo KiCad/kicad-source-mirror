@@ -1039,6 +1039,13 @@ wxString DIALOG_FIND_BY_PROPERTIES::formatValueForExpression( PROPERTY_BASE* aPr
         switch( aProp->Display() )
         {
         case PROPERTY_DISPLAY::PT_COORD:
+        {
+            PGPROPERTY_COORD rawCoord( m_frame, ORIGIN_TRANSFORMS::NOT_A_COORD );
+            wxVariant        valueCopy = aValue;
+
+            return normalizeFormattedValueForExpression( aProp, rawCoord.ValueToString( valueCopy ) );
+        }
+
         case PROPERTY_DISPLAY::PT_SIZE:
         case PROPERTY_DISPLAY::PT_DEGREE:
         case PROPERTY_DISPLAY::PT_DECIDEGREE:
