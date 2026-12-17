@@ -31,6 +31,10 @@
 #include <geometry/eda_angle.h>
 #include <font/font.h>
 #include <schematic.h>
+#include <eeschema_settings.h>
+#include <kiface_base.h>
+#include <settings/settings_manager.h>
+#include <scoped_set_reset.h>
 
 
 class TEST_AUTOPLACE_FIELDS_FIXTURE : public KI_TEST::SCHEMATIC_TEST_FIXTURE
@@ -502,6 +506,56 @@ BOOST_AUTO_TEST_CASE( JustifyFlipIgnoresBlankVariantText )
 
     BOOST_CHECK_EQUAL( static_cast<int>( field->GetHorizJustify() ), static_cast<int>( GR_TEXT_H_ALIGN_RIGHT ) );
     BOOST_CHECK_EQUAL( static_cast<int>( field->GetVertJustify() ), static_cast<int>( GR_TEXT_V_ALIGN_BOTTOM ) );
+}
+
+
+// The 74LS04 units were autoplaced against their own pins, so placing them again must not move a field
+BOOST_AUTO_TEST_CASE( MultiUnitAutoplaceUsesOwnUnitPins )
+{
+    struct RESTORE_SETTINGS
+    {
+        APP_SETTINGS_BASE* m_settings;
+        ~RESTORE_SETTINGS() { Kiface().InitSettings( m_settings ); }
+    } restore{ Kiface().KifaceSettings() };
+
+    EESCHEMA_SETTINGS* settings = GetAppSettings<EESCHEMA_SETTINGS>( "eeschema" );
+    BOOST_REQUIRE( settings );
+
+    SCOPED_SET_RESET<bool> alignToGrid( settings->m_AutoplaceFields.align_to_grid, true );
+    SCOPED_SET_RESET<bool> allowRejustify( settings->m_AutoplaceFields.allow_rejustify, true );
+    Kiface().InitSettings( settings );
+
+    LoadSchematic( wxFileName( KI_TEST::GetEeschemaTestDataDir(), wxS( "issue12814_1" ),
+                               FILEEXT::KiCadSchematicFileExtension ) );
+
+    SCH_SCREEN*           screen = m_schematic->RootScreen();
+    const SCH_SHEET_PATH  path = m_schematic->Hierarchy()[0];
+    int                   units = 0;
+
+    for( SCH_ITEM* item : screen->Items().OfType( SCH_SYMBOL_T ) )
+    {
+        SCH_SYMBOL* symbol = static_cast<SCH_SYMBOL*>( item );
+
+        if( symbol->GetRef( &path, false ) != wxS( "U1" ) )
+            continue;
+
+        BOOST_TEST_CONTEXT( "U1 unit " << symbol->GetUnit() )
+        {
+            BOOST_REQUIRE( symbol->GetFieldsAutoplaced() == AUTOPLACE_AUTO );
+
+            VECTOR2I refPos = symbol->GetField( FIELD_T::REFERENCE )->GetPosition();
+            VECTOR2I valuePos = symbol->GetField( FIELD_T::VALUE )->GetPosition();
+
+            symbol->AutoplaceFields( screen, AUTOPLACE_AUTO );
+
+            BOOST_CHECK_EQUAL( symbol->GetField( FIELD_T::REFERENCE )->GetPosition(), refPos );
+            BOOST_CHECK_EQUAL( symbol->GetField( FIELD_T::VALUE )->GetPosition(), valuePos );
+        }
+
+        units++;
+    }
+
+    BOOST_CHECK_EQUAL( units, 7 );
 }
 
 
