@@ -35,6 +35,7 @@
 #include "altium_parser_sch.h"
 
 class SYMBOL;
+class SCH_DIRECTIVE_LABEL;
 class SCH_SYMBOL;
 class SCH_SHEET;
 class TITLE_BLOCK;
@@ -228,6 +229,7 @@ private:
     void ParseLibDesignator( const std::map<wxString, wxString>& aProperties, std::vector<LIB_SYMBOL*>& aSymbols  = nullsym, std::vector<int>& aFontSize = nullint );
     void ParseBusEntry( const std::map<wxString, wxString>& aProperties );
     void ParseParameter( const std::map<wxString, wxString>& aProperties );
+    void ParseParameterSet( int aIndex, const std::map<wxString, wxString>& aProperties );
     void ParseLibParameter( const std::map<wxString, wxString>& aProperties, std::vector<LIB_SYMBOL*>& aSymbol  = nullsym, std::vector<int>& aFontSize = nullint );
     void ParseImplementationList( int aIndex, const std::map<wxString, wxString>& aProperties );
     void ParseImplementation( const std::map<wxString, wxString>& aProperties, std::vector<LIB_SYMBOL*>& aSymbol  = nullsym );
@@ -279,6 +281,7 @@ private:
     std::vector<ASCH_ADDITIONAL_FILE>  m_altiumAdditional;
 
     std::map<int, ASCH_SYMBOL>         m_altiumComponents;
+    std::map<int, SCH_DIRECTIVE_LABEL*> m_altiumParameterSets;
     std::map<int, ASCH_TEMPLATE>       m_altiumTemplates;
     std::map<int, int>                 m_altiumImplementationList;
     std::vector<ASCH_PORT>             m_altiumPortsCurrentSheet; // we require all connections first

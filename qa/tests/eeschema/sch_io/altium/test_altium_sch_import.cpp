@@ -24,6 +24,10 @@
 #include <connection_graph.h>
 #include <erc/erc.h>
 #include <lib_id.h>
+#include <netclass.h>
+#include <project.h>
+#include <project/net_settings.h>
+#include <project/project_file.h>
 #include <reporter.h>
 #include <schematic.h>
 #include <sch_io/altium/sch_io_altium.h>
@@ -91,6 +95,13 @@ struct ALTIUM_SCH_IMPORT_FIXTURE
     {
         return wxString::FromUTF8( KI_TEST::GetEeschemaTestDataDir()
                                    + "/plugins/altium/issue16903/" )
+               + aName;
+    }
+
+    wxString issue26009DataFile( const wxString& aName ) const
+    {
+        return wxString::FromUTF8( KI_TEST::GetEeschemaTestDataDir()
+                                   + "/plugins/altium/issue26009/" )
                + aName;
     }
 
@@ -620,6 +631,54 @@ BOOST_AUTO_TEST_CASE( Issue26131_AutomaticScopeJoinsLabelsAcrossSheets )
 
     BOOST_CHECK_EQUAL( labelCount, 2 );
     BOOST_CHECK_EQUAL( netNames.size(), 1 );
+}
+
+
+// https://gitlab.com/kicad/code/kicad/-/issues/26009
+// A ClassName directive becomes a directive label that assigns its netclass, flagged the way Altium draws it
+BOOST_AUTO_TEST_CASE( Issue26009_DirectiveAssignsNetclass )
+{
+    SCH_IO_ALTIUM plugin;
+    plugin.SetReporter( &NULL_REPORTER::GetInstance() );
+
+    SCH_SHEET* rootSheet = plugin.LoadSchematicFile( issue26009DataFile( wxT( "EXAMPLE.SchDoc" ) ), &m_schematic );
+    BOOST_REQUIRE( rootSheet );
+
+    m_schematic.RefreshHierarchy();
+    m_schematic.ConnectionGraph()->Recalculate( m_schematic.Hierarchy(), true );
+
+    int classedNets = 0;
+    int checkedFlags = 0;
+
+    for( const SCH_SHEET_PATH& sheetPath : m_schematic.Hierarchy() )
+    {
+        for( SCH_ITEM* item : sheetPath.LastScreen()->Items().OfType( SCH_DIRECTIVE_LABEL_T ) )
+        {
+            SCH_DIRECTIVE_LABEL*  label = static_cast<SCH_DIRECTIVE_LABEL*>( item );
+            std::vector<VECTOR2I> shape;
+
+            if( label->GetEffectiveNetClass( &sheetPath )->ContainsNetclassWithName( wxS( "50_OHM" ) ) )
+                classedNets++;
+
+            label->CreateGraphicShape( nullptr, shape, label->GetPosition() );
+
+            const VECTOR2I flag = shape[2] - label->GetPosition();
+
+            // Differential pairs sit at Altium orientation 0, flag right; the netclass ones at 1, flag up
+            if( label->GetFields().front().GetText() == wxS( "DIFFPAIR_90" ) )
+                BOOST_CHECK( flag.x > 0 && flag.y == 0 );
+            else
+                BOOST_CHECK( flag.x == 0 && flag.y < 0 );
+
+            checkedFlags++;
+        }
+    }
+
+    BOOST_CHECK_EQUAL( classedNets, 1 );
+    BOOST_CHECK_EQUAL( checkedFlags, 4 );
+
+    // HV touches no net in the reporter's sheet but must still be defined
+    BOOST_CHECK( m_schematic.Project().GetProjectFile().NetSettings()->HasNetclass( wxS( "HV" ) ) );
 }
 
 
