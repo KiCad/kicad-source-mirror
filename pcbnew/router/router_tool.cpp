@@ -2526,7 +2526,7 @@ int ROUTER_TOOL::SpreadTracks( const TOOL_EVENT& aEvent )
             trackItems.Clear();
         }
         else if( evt->Action() == TA_UNDO_REDO_POST
-                 || ( evt->Action() == TA_MODEL_CHANGE && !isWorldInSync() ) )
+                 || ( pickingStartPoint && evt->Action() == TA_MODEL_CHANGE && !isWorldInSync() ) )
         {
             m_router->SyncWorld();
             loadTrackItems();
@@ -2580,6 +2580,10 @@ int ROUTER_TOOL::SpreadTracks( const TOOL_EVENT& aEvent )
         else if( evt->IsAction( &ACT_DecreaseSpreadingDistance ) )
         {
             onSpreadTracksIncDecDistance( *evt, false );
+        }
+        else if( ZONE_FILLER_TOOL::IsZoneFillAction( evt ) )
+        {
+            wxBell();
         }
         else
         {
