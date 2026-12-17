@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: KiCad\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 09:39+0300\n"
+"POT-Creation-Date: 2026-12-17 16:08+0300\n"
 "PO-Revision-Date: 2026-12-05 01:02+0000\n"
 "Last-Translator: Seth Hillbrand <sethhillbrand@users.noreply.hosted.weblate."
 "org>\n"
@@ -147,7 +147,7 @@ msgstr "Laadi OpenGL kiht %s"
 
 #: 3d-viewer/3d_rendering/opengl/create_scene.cpp:1188
 #: 3d-viewer/3d_rendering/raytracing/create_scene.cpp:931
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:3792
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:3821
 msgid "Loading 3D models..."
 msgstr "3D-mudelite laadimine..."
 
@@ -1772,7 +1772,7 @@ msgstr "Mõõtkava"
 #: pcbnew/dialogs/geom_field_helpers.cpp:45
 #: pcbnew/import_gfx/dialog_import_graphics_base.cpp:157
 #: pcbnew/microwave/microwave_polygon.cpp:140
-#: pcbnew/tools/pcb_point_editor.cpp:5665
+#: pcbnew/tools/pcb_point_editor.cpp:5754
 msgid "X:"
 msgstr "X:"
 
@@ -1794,7 +1794,7 @@ msgstr "X:"
 #: pcbnew/dialogs/geom_field_helpers.cpp:45
 #: pcbnew/import_gfx/dialog_import_graphics_base.cpp:174
 #: pcbnew/microwave/microwave_polygon.cpp:149
-#: pcbnew/tools/pcb_point_editor.cpp:5665
+#: pcbnew/tools/pcb_point_editor.cpp:5754
 msgid "Y:"
 msgstr "Y:"
 
@@ -6534,8 +6534,8 @@ msgstr "&Salvesta ja vaata üle"
 #: common/dialogs/git/dialog_mdw_design_release.cpp:101
 #: common/dialogs/panel_mouse_settings_base.cpp:139
 #: common/dialogs/panel_mouse_settings_base.cpp:152
-#: common/dialogs/panel_mouse_settings_base.cpp:165 common/eda_shape.cpp:4724
-#: common/eda_shape.cpp:4993 eeschema/dialogs/dialog_line_properties.cpp:105
+#: common/dialogs/panel_mouse_settings_base.cpp:165 common/eda_shape.cpp:4712
+#: common/eda_shape.cpp:4981 eeschema/dialogs/dialog_line_properties.cpp:105
 #: eeschema/dialogs/dialog_shape_properties.cpp:107
 #: eeschema/dialogs/dialog_shape_properties_base.cpp:149
 #: eeschema/dialogs/dialog_sheet_properties.cpp:749
@@ -11038,8 +11038,8 @@ msgstr "Info:"
 msgid "<Not defined>"
 msgstr "<Pole määratud>"
 
-#: common/dialogs/panel_setup_netclasses.cpp:101 common/eda_shape.cpp:4713
-#: common/eda_shape.cpp:4725 common/stroke_params.cpp:43
+#: common/dialogs/panel_setup_netclasses.cpp:101 common/eda_shape.cpp:4701
+#: common/eda_shape.cpp:4713 common/stroke_params.cpp:43
 #: eeschema/dialogs/dialog_global_edit_text_and_graphics_base.cpp:368
 #: eeschema/dialogs/dialog_shape_properties_base.cpp:149
 #: eeschema/sch_bus_entry.cpp:693 eeschema/sch_line.cpp:1379
@@ -11054,7 +11054,7 @@ msgstr "<Pole määratud>"
 msgid "Solid"
 msgstr "Pidev"
 
-#: common/dialogs/panel_setup_netclasses.cpp:103 common/eda_shape.cpp:4714
+#: common/dialogs/panel_setup_netclasses.cpp:103 common/eda_shape.cpp:4702
 #: common/stroke_params.cpp:44
 #: eeschema/dialogs/dialog_global_edit_text_and_graphics_base.cpp:368
 #: eeschema/sch_bus_entry.cpp:694 eeschema/sch_line.cpp:1380
@@ -11063,7 +11063,7 @@ msgstr "Pidev"
 msgid "Dashed"
 msgstr "Kriipsjoon"
 
-#: common/dialogs/panel_setup_netclasses.cpp:105 common/eda_shape.cpp:4715
+#: common/dialogs/panel_setup_netclasses.cpp:105 common/eda_shape.cpp:4703
 #: common/stroke_params.cpp:45
 #: eeschema/dialogs/dialog_global_edit_text_and_graphics_base.cpp:368
 #: eeschema/sch_bus_entry.cpp:695 eeschema/sch_line.cpp:1381
@@ -11072,7 +11072,7 @@ msgstr "Kriipsjoon"
 msgid "Dotted"
 msgstr "Punktiir"
 
-#: common/dialogs/panel_setup_netclasses.cpp:107 common/eda_shape.cpp:4716
+#: common/dialogs/panel_setup_netclasses.cpp:107 common/eda_shape.cpp:4704
 #: common/stroke_params.cpp:46
 #: eeschema/dialogs/dialog_global_edit_text_and_graphics_base.cpp:368
 #: eeschema/sch_bus_entry.cpp:696 eeschema/sch_line.cpp:1382
@@ -11081,7 +11081,7 @@ msgstr "Punktiir"
 msgid "Dash-Dot"
 msgstr "Kriips-punkt"
 
-#: common/dialogs/panel_setup_netclasses.cpp:109 common/eda_shape.cpp:4717
+#: common/dialogs/panel_setup_netclasses.cpp:109 common/eda_shape.cpp:4705
 #: common/stroke_params.cpp:47
 #: eeschema/dialogs/dialog_global_edit_text_and_graphics_base.cpp:368
 #: eeschema/sch_bus_entry.cpp:697 eeschema/sch_line.cpp:1383
@@ -11242,7 +11242,7 @@ msgstr "Juhtme paksus"
 msgid "Bus Thickness"
 msgstr "Siini paksus"
 
-#: common/dialogs/panel_setup_netclasses_base.cpp:65 common/eda_shape.cpp:4904
+#: common/dialogs/panel_setup_netclasses_base.cpp:65 common/eda_shape.cpp:4892
 #: common/stroke_params.cpp:453 eeschema/sch_line.cpp:1103
 #: eeschema/sch_line.cpp:1439 eeschema/sch_tablecell.cpp:503
 #: pcbnew/pcb_tablecell.cpp:417 pcbnew/pcb_textbox.cpp:1108
@@ -11946,7 +11946,7 @@ msgstr "Joon"
 
 #: common/drawing_sheet/ds_data_item.cpp:369
 #: common/drawing_sheet/ds_draw_item.cpp:120 common/eda_shape.cpp:1646
-#: common/eda_shape.cpp:4701 common/tool/actions.cpp:410
+#: common/eda_shape.cpp:4689 common/tool/actions.cpp:410
 #: eeschema/dialogs/dialog_label_properties_base.cpp:200
 #: eeschema/sch_label.cpp:2706
 #: pcbnew/dialogs/dialog_dimension_properties_base.cpp:45
@@ -12599,15 +12599,15 @@ msgstr "Numbrikast"
 msgid "Rect"
 msgstr "Ristkülik"
 
-#: common/eda_shape.cpp:496 common/eda_shape.cpp:1643 common/eda_shape.cpp:4702
+#: common/eda_shape.cpp:496 common/eda_shape.cpp:1643 common/eda_shape.cpp:4690
 #: eeschema/symbol_editor/toolbars_symbol_editor.cpp:105
 #: eeschema/toolbars_sch_editor.cpp:141 gerbview/gerber_draw_item.cpp:226
 #: pcbnew/toolbars_footprint_editor.cpp:146 pcbnew/toolbars_pcb_editor.cpp:263
 msgid "Arc"
 msgstr "Kaar"
 
-#: common/eda_shape.cpp:497 common/eda_shape.cpp:1642 common/eda_shape.cpp:4703
-#: common/eda_shape.cpp:4995
+#: common/eda_shape.cpp:497 common/eda_shape.cpp:1642 common/eda_shape.cpp:4691
+#: common/eda_shape.cpp:4983
 #: eeschema/dialogs/dialog_label_properties_base.cpp:194
 #: eeschema/dialogs/dialog_line_properties.cpp:108
 #: eeschema/dialogs/dialog_shape_properties.cpp:110 eeschema/sch_label.cpp:2704
@@ -12626,16 +12626,16 @@ msgstr "Ring"
 msgid "Bezier Curve"
 msgstr "Bezier' kõver"
 
-#: common/eda_shape.cpp:499 common/eda_shape.cpp:1645 common/eda_shape.cpp:4704
+#: common/eda_shape.cpp:499 common/eda_shape.cpp:1645 common/eda_shape.cpp:4692
 msgid "Polygon"
 msgstr "Hulknurk"
 
-#: common/eda_shape.cpp:500 common/eda_shape.cpp:1648 common/eda_shape.cpp:4706
+#: common/eda_shape.cpp:500 common/eda_shape.cpp:1648 common/eda_shape.cpp:4694
 #: pcbnew/dialogs/dialog_shape_properties_base.cpp:229
 msgid "Ellipse"
 msgstr "Ellips"
 
-#: common/eda_shape.cpp:501 common/eda_shape.cpp:1649 common/eda_shape.cpp:4707
+#: common/eda_shape.cpp:501 common/eda_shape.cpp:1649 common/eda_shape.cpp:4695
 #: pcbnew/dialogs/dialog_shape_properties_base.cpp:245
 msgid "Elliptical Arc"
 msgstr "Elliptiline kaar"
@@ -12660,11 +12660,11 @@ msgstr "Ühendatud jooned"
 msgid "Curve"
 msgstr "Kõver"
 
-#: common/eda_shape.cpp:1647 common/eda_shape.cpp:4700
+#: common/eda_shape.cpp:1647 common/eda_shape.cpp:4688
 msgid "Segment"
 msgstr "Segment"
 
-#: common/eda_shape.cpp:1660 common/eda_shape.cpp:4786
+#: common/eda_shape.cpp:1660 common/eda_shape.cpp:4774
 #: eeschema/dialogs/dialog_label_properties_base.cpp:174
 #: eeschema/dialogs/dialog_sheet_pin_properties_base.cpp:53
 #: eeschema/sch_label.cpp:2686 eeschema/sch_label.cpp:2717
@@ -12682,7 +12682,7 @@ msgid "Shape"
 msgstr "Kujund"
 
 #: common/eda_shape.cpp:1666 common/eda_shape.cpp:1675
-#: common/eda_shape.cpp:4813 pcbnew/dialogs/dialog_grid_item_properties.cpp:168
+#: common/eda_shape.cpp:4801 pcbnew/dialogs/dialog_grid_item_properties.cpp:168
 #: pcbnew/dialogs/dialog_shape_properties.cpp:1215
 #: pcbnew/dialogs/dialog_shape_properties.cpp:1231 pcbnew/pcb_shape.cpp:2179
 #: pcbnew/pcb_track.cpp:2803
@@ -12699,20 +12699,20 @@ msgid "Length"
 msgstr "Pikkus"
 
 #: common/eda_shape.cpp:1673 common/eda_shape.cpp:1721
-#: common/eda_shape.cpp:4914 pcbnew/dialogs/dialog_shape_properties.cpp:1193
+#: common/eda_shape.cpp:4902 pcbnew/dialogs/dialog_shape_properties.cpp:1193
 #: pcbnew/pcb_barcode.cpp:648 pcbnew/pcb_text.cpp:357
 #: pcbnew/pcb_textbox.cpp:568 pcbnew/pcb_track.cpp:2805
 msgid "Angle"
 msgstr "Nurk"
 
 #: common/eda_shape.cpp:1684 common/eda_shape.cpp:1691
-#: common/eda_shape.cpp:4871 pcbnew/dialogs/dialog_shape_properties.cpp:1260
+#: common/eda_shape.cpp:4859 pcbnew/dialogs/dialog_shape_properties.cpp:1260
 #: pcbnew/dialogs/dialog_shape_properties.cpp:1274
 msgid "Major Radius"
 msgstr "Suur raadius"
 
 #: common/eda_shape.cpp:1685 common/eda_shape.cpp:1692
-#: common/eda_shape.cpp:4877 pcbnew/dialogs/dialog_shape_properties.cpp:1262
+#: common/eda_shape.cpp:4865 pcbnew/dialogs/dialog_shape_properties.cpp:1262
 #: pcbnew/dialogs/dialog_shape_properties.cpp:1276
 msgid "Minor Radius"
 msgstr "Väike raadius"
@@ -12734,7 +12734,7 @@ msgstr "Lõpunurk"
 msgid "Points"
 msgstr "Punktid"
 
-#: common/eda_shape.cpp:1710 common/eda_shape.cpp:4831 common/eda_text.cpp:1446
+#: common/eda_shape.cpp:1710 common/eda_shape.cpp:4819 common/eda_text.cpp:1446
 #: eeschema/sch_bitmap.cpp:253 eeschema/sch_bitmap.cpp:418
 #: eeschema/sch_field.cpp:1924 eeschema/sch_tablecell.cpp:498
 #: eeschema/sch_tablecell.cpp:507 eeschema/sch_text.cpp:818
@@ -12754,7 +12754,7 @@ msgstr "Punktid"
 msgid "Width"
 msgstr "Laius"
 
-#: common/eda_shape.cpp:1711 common/eda_shape.cpp:4837 common/eda_text.cpp:1451
+#: common/eda_shape.cpp:1711 common/eda_shape.cpp:4825 common/eda_text.cpp:1451
 #: eeschema/sch_bitmap.cpp:255 eeschema/sch_bitmap.cpp:422
 #: eeschema/sch_field.cpp:1925 eeschema/sch_tablecell.cpp:499
 #: eeschema/sch_tablecell.cpp:508 eeschema/sch_text.cpp:819
@@ -12769,35 +12769,35 @@ msgstr "Laius"
 msgid "Height"
 msgstr "Kõrgus"
 
-#: common/eda_shape.cpp:4705
+#: common/eda_shape.cpp:4693
 msgid "Bezier"
 msgstr "Bezier"
 
-#: common/eda_shape.cpp:4726
+#: common/eda_shape.cpp:4714
 #: eeschema/dialogs/dialog_shape_properties_base.cpp:149
 #: eeschema/sch_shape.cpp:807
 #: pcbnew/dialogs/dialog_shape_properties_base.cpp:315 pcbnew/zone.cpp:2530
 msgid "Hatch"
 msgstr "Viirutus"
 
-#: common/eda_shape.cpp:4727
+#: common/eda_shape.cpp:4715
 #: eeschema/dialogs/dialog_shape_properties_base.cpp:149
 #: pcbnew/dialogs/dialog_shape_properties_base.cpp:315
 msgid "Reverse Hatch"
 msgstr "Vastupidine viirutus"
 
-#: common/eda_shape.cpp:4728
+#: common/eda_shape.cpp:4716
 #: eeschema/dialogs/dialog_shape_properties_base.cpp:149
 #: pcbnew/dialogs/dialog_shape_properties_base.cpp:315
 msgid "Cross-hatch"
 msgstr "Ristviirutus"
 
-#: common/eda_shape.cpp:4784 eeschema/sch_shape.cpp:880
+#: common/eda_shape.cpp:4772 eeschema/sch_shape.cpp:880
 #: eeschema/sch_shape.cpp:914
 msgid "Shape Properties"
 msgstr "Kujundi omadused"
 
-#: common/eda_shape.cpp:4790 eeschema/sch_line.cpp:1420
+#: common/eda_shape.cpp:4778 eeschema/sch_line.cpp:1420
 #: eeschema/sch_shape.cpp:894 eeschema/sch_table.cpp:697
 #: eeschema/sch_tablecell.cpp:492 pcbnew/pcb_shape.cpp:2167
 #: pcbnew/pcb_table.cpp:1105 pcbnew/pcb_tablecell.cpp:409
@@ -12805,7 +12805,7 @@ msgstr "Kujundi omadused"
 msgid "Start X"
 msgstr "Algus X"
 
-#: common/eda_shape.cpp:4795 eeschema/sch_line.cpp:1424
+#: common/eda_shape.cpp:4783 eeschema/sch_line.cpp:1424
 #: eeschema/sch_shape.cpp:896 eeschema/sch_table.cpp:700
 #: eeschema/sch_tablecell.cpp:493 pcbnew/pcb_shape.cpp:2169
 #: pcbnew/pcb_table.cpp:1108 pcbnew/pcb_tablecell.cpp:410
@@ -12813,15 +12813,15 @@ msgstr "Algus X"
 msgid "Start Y"
 msgstr "Algus Y"
 
-#: common/eda_shape.cpp:4801 pcbnew/pcb_shape.cpp:2175
+#: common/eda_shape.cpp:4789 pcbnew/pcb_shape.cpp:2175
 msgid "Center X"
 msgstr "Kese X"
 
-#: common/eda_shape.cpp:4807 pcbnew/pcb_shape.cpp:2177
+#: common/eda_shape.cpp:4795 pcbnew/pcb_shape.cpp:2177
 msgid "Center Y"
 msgstr "Kese Y"
 
-#: common/eda_shape.cpp:4819 eeschema/sch_line.cpp:1428
+#: common/eda_shape.cpp:4807 eeschema/sch_line.cpp:1428
 #: eeschema/sch_shape.cpp:898 eeschema/sch_tablecell.cpp:494
 #: pagelayout_editor/pl_properties.cpp:193
 #: pcbnew/generators/pcb_tuning_pattern.cpp:3359 pcbnew/pcb_shape.cpp:2171
@@ -12830,7 +12830,7 @@ msgstr "Kese Y"
 msgid "End X"
 msgstr "Lõpp X"
 
-#: common/eda_shape.cpp:4825 eeschema/sch_line.cpp:1432
+#: common/eda_shape.cpp:4813 eeschema/sch_line.cpp:1432
 #: eeschema/sch_shape.cpp:900 eeschema/sch_tablecell.cpp:495
 #: pagelayout_editor/pl_properties.cpp:198
 #: pcbnew/generators/pcb_tuning_pattern.cpp:3364 pcbnew/pcb_shape.cpp:2173
@@ -12839,25 +12839,25 @@ msgstr "Lõpp X"
 msgid "End Y"
 msgstr "Lõpp Y"
 
-#: common/eda_shape.cpp:4843 eeschema/sch_tablecell.cpp:505
+#: common/eda_shape.cpp:4831 eeschema/sch_tablecell.cpp:505
 #: eeschema/sch_textbox.cpp:778 pcbnew/pcb_tablecell.cpp:401
 #: pcbnew/pcb_textbox.cpp:1111
 msgid "Corner Radius"
 msgstr "Nurga raadius"
 
-#: common/eda_shape.cpp:4883
+#: common/eda_shape.cpp:4871
 msgid "Ellipse Rotation"
 msgstr "Ellipsi pööre"
 
-#: common/eda_shape.cpp:4888
+#: common/eda_shape.cpp:4876
 msgid "Arc Start Angle"
 msgstr "Kaare algusnurk"
 
-#: common/eda_shape.cpp:4894
+#: common/eda_shape.cpp:4882
 msgid "Arc End Angle"
 msgstr "Kaare lõpunurk"
 
-#: common/eda_shape.cpp:4899 common/stroke_params.cpp:457
+#: common/eda_shape.cpp:4887 common/stroke_params.cpp:457
 #: eeschema/sch_bus_entry.cpp:703 eeschema/sch_line.cpp:1447
 #: eeschema/sch_tablecell.cpp:502 eeschema/widgets/sch_properties_panel.cpp:295
 #: pagelayout_editor/pl_properties.cpp:209 pcbnew/pcb_tablecell.cpp:416
@@ -12865,17 +12865,17 @@ msgstr "Kaare lõpunurk"
 msgid "Line Width"
 msgstr "Joone laius"
 
-#: common/eda_shape.cpp:4909 eeschema/sch_tablecell.cpp:504
+#: common/eda_shape.cpp:4897 eeschema/sch_tablecell.cpp:504
 #: pcbnew/pcb_shape.cpp:2128 pcbnew/pcb_tablecell.cpp:418
 #: pcbnew/pcb_textbox.cpp:1110
 msgid "Line Color"
 msgstr "Joone värv"
 
-#: common/eda_shape.cpp:4933
+#: common/eda_shape.cpp:4921
 msgid "Arc angle must not be zero."
 msgstr "Kaare nurk ei tohi olla null."
 
-#: common/eda_shape.cpp:4968
+#: common/eda_shape.cpp:4956
 #: eeschema/dialogs/dialog_sheet_properties_base.cpp:233
 #: eeschema/sch_tablecell.cpp:500
 #: pcbnew/dialogs/dialog_non_copper_zones_properties_base.cpp:120
@@ -12883,18 +12883,18 @@ msgstr "Kaare nurk ei tohi olla null."
 msgid "Fill"
 msgstr "Täide"
 
-#: common/eda_shape.cpp:4974 eeschema/sch_shape.cpp:906
+#: common/eda_shape.cpp:4962 eeschema/sch_shape.cpp:906
 #: eeschema/sch_tablecell.cpp:501 pcbnew/pcb_shape.cpp:2129
 msgid "Fill Color"
 msgstr "Täitevärv"
 
-#: common/eda_shape.cpp:4994 eeschema/dialogs/dialog_line_properties.cpp:106
+#: common/eda_shape.cpp:4982 eeschema/dialogs/dialog_line_properties.cpp:106
 #: eeschema/dialogs/dialog_shape_properties.cpp:108 eeschema/sch_line.cpp:1369
 #: pcbnew/dialogs/dialog_shape_properties.cpp:1101
 msgid "Arrow"
 msgstr "Nool"
 
-#: common/eda_shape.cpp:4996 eeschema/dialogs/dialog_line_properties.cpp:109
+#: common/eda_shape.cpp:4984 eeschema/dialogs/dialog_line_properties.cpp:109
 #: eeschema/dialogs/dialog_shape_properties.cpp:111 eeschema/sch_line.cpp:1371
 #: pcb_calculator/calculator_panels/panel_pth_size.cpp:255
 #: pcb_calculator/calculator_panels/panel_pth_size_base.cpp:38
@@ -12902,41 +12902,41 @@ msgstr "Nool"
 msgid "Square"
 msgstr "Ruut"
 
-#: common/eda_shape.cpp:4997 eeschema/dialogs/dialog_line_properties.cpp:107
+#: common/eda_shape.cpp:4985 eeschema/dialogs/dialog_line_properties.cpp:107
 #: eeschema/dialogs/dialog_shape_properties.cpp:109 eeschema/sch_line.cpp:1372
 #: pcbnew/dialogs/dialog_shape_properties.cpp:1102
 msgid "Open Arrow"
 msgstr "Avatud nool"
 
-#: common/eda_shape.cpp:5000 eeschema/sch_line.cpp:1453
+#: common/eda_shape.cpp:4988 eeschema/sch_line.cpp:1453
 msgid "Start Shape"
 msgstr "Algusekujund"
 
-#: common/eda_shape.cpp:5005 eeschema/sch_line.cpp:1457
+#: common/eda_shape.cpp:4993 eeschema/sch_line.cpp:1457
 msgid "Start Length"
 msgstr "Alguse pikkus"
 
-#: common/eda_shape.cpp:5010 eeschema/sch_line.cpp:1461
+#: common/eda_shape.cpp:4998 eeschema/sch_line.cpp:1461
 msgid "Start Width"
 msgstr "Alguse laius"
 
-#: common/eda_shape.cpp:5015 eeschema/sch_line.cpp:1465
+#: common/eda_shape.cpp:5003 eeschema/sch_line.cpp:1465
 msgid "Start Stroke Width"
 msgstr "Alguse joone laius"
 
-#: common/eda_shape.cpp:5021 eeschema/sch_line.cpp:1470
+#: common/eda_shape.cpp:5009 eeschema/sch_line.cpp:1470
 msgid "End Shape"
 msgstr "Lõpukujund"
 
-#: common/eda_shape.cpp:5026 eeschema/sch_line.cpp:1474
+#: common/eda_shape.cpp:5014 eeschema/sch_line.cpp:1474
 msgid "End Length"
 msgstr "Lõpu pikkus"
 
-#: common/eda_shape.cpp:5031 eeschema/sch_line.cpp:1478
+#: common/eda_shape.cpp:5019 eeschema/sch_line.cpp:1478
 msgid "End Width"
 msgstr "Lõpu laius"
 
-#: common/eda_shape.cpp:5036 eeschema/sch_line.cpp:1482
+#: common/eda_shape.cpp:5024 eeschema/sch_line.cpp:1482
 msgid "End Stroke Width"
 msgstr "Lõpu joone laius"
 
@@ -40817,7 +40817,7 @@ msgstr "Lohista"
 msgid "Move items while keeping their connections"
 msgstr "Liiguta elemente, säilitades nende ühendused"
 
-#: eeschema/tools/sch_actions.cpp:1813 eeschema/tools/sch_move_tool.cpp:3160
+#: eeschema/tools/sch_actions.cpp:1813 eeschema/tools/sch_move_tool.cpp:3162
 #: eeschema/tools/symbol_editor_move_tool.cpp:502
 msgid "Align Items to Grid"
 msgstr "Joonda elemendid rastrile"
@@ -41859,8 +41859,8 @@ msgid "Page '%s' not found."
 msgstr "Lehekülge '%s' ei leitud."
 
 #: eeschema/tools/sch_point_editor.cpp:1333
-#: pcbnew/tools/pcb_point_editor.cpp:4558
-#: pcbnew/tools/pcb_point_editor.cpp:5477
+#: pcbnew/tools/pcb_point_editor.cpp:4635
+#: pcbnew/tools/pcb_point_editor.cpp:5566
 msgid "Move Point"
 msgstr "Liiguta punkti"
 
@@ -41873,12 +41873,12 @@ msgid "Replace terminal pin"
 msgstr "Asenda lõppklemm"
 
 #: eeschema/tools/sch_selection_tool.cpp:205
-#: pcbnew/tools/pcb_selection_tool.cpp:162
+#: pcbnew/tools/pcb_selection_tool.cpp:163
 msgid "Terminal A"
 msgstr "Lõpp-punkt A"
 
 #: eeschema/tools/sch_selection_tool.cpp:206
-#: pcbnew/tools/pcb_selection_tool.cpp:163
+#: pcbnew/tools/pcb_selection_tool.cpp:164
 msgid "Terminal B"
 msgstr "Lõpp-punkt B"
 
@@ -58135,7 +58135,7 @@ msgstr "Mõjutab:"
 
 #: pcbnew/dialogs/dialog_grid_item_properties_base.cpp:179
 #: pcbnew/dialogs/dialog_pns_settings_base.cpp:80
-#: pcbnew/router/pns_kicad_iface.cpp:3145 pcbnew/tools/edit_tool.cpp:238
+#: pcbnew/router/pns_kicad_iface.cpp:3168 pcbnew/tools/edit_tool.cpp:238
 msgid "Routing"
 msgstr "Marsruutimine"
 
@@ -72218,21 +72218,21 @@ msgstr "Komponentide laadimine..."
 msgid "3D bodies are extruded from outlines drawn on layer %s."
 msgstr "%s kuju nihe avast erineb kihil %s."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:2949
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:2958
 #, fuzzy, c-format
 msgid "Building a 3D body failed: %s"
 msgstr "3D-mudelifaili avamine nurjus: %s"
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:3213
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:3251
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:3242
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:3280
 msgid "Loading component 3D models..."
 msgstr "Komponentide 3D-mudelite laadimine..."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:3369
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:3476
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:3556
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:3655
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:3686
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:3398
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:3505
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:3585
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:3684
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:3715
 #, c-format
 msgid ""
 "Dimension found on an Altium layer (%d) with no KiCad equivalent. It has "
@@ -72241,55 +72241,55 @@ msgstr ""
 "Mõõde leiti Altium kihilt (%d), millel puudub KiCad ekvivalent. See on "
 "teisaldatud KiCad kihile Eco1_User."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:3712
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:3741
 msgid "Loading dimension drawings..."
 msgstr "Mõõtmejooniste laadimine..."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:3729
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:3758
 msgid "Ignored Angular dimension (not yet supported)."
 msgstr "Nurga mõõde eiratud (pole veel toetatud)."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:3742
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:3771
 msgid "Ignored Datum dimension (not yet supported)."
 msgstr "Nulljoone mõõde eiratud (pole veel toetatud)."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:3750
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:3779
 msgid "Ignored Baseline dimension (not yet supported)."
 msgstr "Baasmõõde eiratud (pole veel toetatud)."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:3760
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:3789
 msgid "Ignored Linear dimension (not yet supported)."
 msgstr "Lineaarmõõde eiratud (pole veel toetatud)."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:3767
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:3796
 msgid "Ignored Radial dimension (not yet supported)."
 msgstr "Radiaalimõõde eiratud (pole veel toetatud)."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:3775
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:3804
 #, c-format
 msgid "Ignored dimension of kind %d (not yet supported)."
 msgstr "Mõõde tüübiga %d eiratud (pole veel toetatud)."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:3823
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:3852
 #, c-format
 msgid "File not found: '%s'. 3D-model not imported."
 msgstr "Faili ei leitud: '%s'. 3D-mudelit ei imporditud."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:3979
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:4008
 msgid "Loading nets..."
 msgstr "Ühendusniitide laadimine..."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:4000
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:4029
 #, c-format
 msgid "Altium net %zu has no name; imported as '%s'."
 msgstr "Altiumi ühendusniidil %zu pole nime; imporditi kui '%s'."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:4020
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:4326
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:4049
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:4355
 msgid "Loading polygons..."
 msgstr "Hulknurkade laadimine..."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:4031
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:4060
 #, c-format
 msgid ""
 "Polygon on layer '%s' has %d vertices outside the coordinate range; they "
@@ -72298,16 +72298,16 @@ msgstr ""
 "Hulknurgal kihil '%s' on %d tippu väljaspool koordinaatide vahemikku; need "
 "jäeti välja."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:4070
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:4099
 #, c-format
 msgid "Polygon outline count is %d, expected 1."
 msgstr "Hulknurga piirjoonte arv on %d, oodati 1."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:4197
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:4226
 msgid "Loading rules..."
 msgstr "Laetakse reegleid..."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:4288
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:4317
 #, c-format
 msgid ""
 "Altium rule '%s' applies to netclass '%s', which this board does not define. "
@@ -72316,11 +72316,11 @@ msgstr ""
 "Altiumi reegel '%s' kehtib ühendusniidiklassile '%s', mida sellel "
 "trükkplaadil pole määratud. Selle piirangut ei impordita."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:4306
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:4335
 msgid "Loading board regions..."
 msgstr "Trükkplaadi piirkondade laadimine..."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:4492
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:4521
 #, c-format
 msgid ""
 "Dashed outline found on an Altium layer (%d) with no KiCad equivalent. It "
@@ -72329,12 +72329,12 @@ msgstr ""
 "Kriipsjoon leiti Altium kihilt (%d), millel puudub KiCad ekvivalent. See on "
 "teisaldatud KiCad kihile Eco1_User."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:4534
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:4563
 #, c-format
 msgid "Ignored polygon shape of kind %d (not yet supported)."
 msgstr "Hulknurkne kujund tüübiga %d eiratud (pole veel toetatud)."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:4609
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:4638
 #, c-format
 msgid ""
 "Loading library '%s':\n"
@@ -72345,7 +72345,7 @@ msgstr ""
 "Trükkplaadijälg %s sisaldab kriipsjoont Altium kihil (%d), millel puudub "
 "KiCad ekvivalent. See on teisaldatud KiCad kihile Eco1_User."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:4623
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:4652
 #, c-format
 msgid ""
 "Footprint %s contains a dashed outline on Altium layer (%d) with no KiCad "
@@ -72354,7 +72354,7 @@ msgstr ""
 "Trükkplaadijälg %s sisaldab kriipsjoont Altium kihil (%d), millel puudub "
 "KiCad ekvivalent. See on teisaldatud KiCad kihile Eco1_User."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:4666
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:4695
 #, c-format
 msgid ""
 "Error loading library '%s':\n"
@@ -72364,26 +72364,26 @@ msgstr ""
 "Trükkplaadijälg %s sisaldab hulknurkset kuju tüübiga %d (ei ole veel "
 "toetatud)."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:4679
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:4708
 #, c-format
 msgid "Footprint %s contains polygon shape of kind %d (not yet supported)."
 msgstr ""
 "Trükkplaadijälg %s sisaldab hulknurkset kujundit tüübiga %d (pole veel "
 "toetatud)."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:4868
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:4897
 msgid "Loading zone fills..."
 msgstr "Laetakse tsooni täiteid..."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:4938
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:4967
 msgid "Loading arcs..."
 msgstr "Kaarete laadimine..."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:5211
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:5240
 msgid "Loading pads..."
 msgstr "Jootepatjade laadimine..."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:5405
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:5434
 #, c-format
 msgid ""
 "Error loading library '%s':\n"
@@ -72393,14 +72393,14 @@ msgstr ""
 "Trükkplaadijälje %s jootepadi %s ei ole märgitud mitmekihiliseks, kuid on "
 "läbiva avaga jootepadi."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:5418
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:5447
 #, c-format
 msgid "Footprint %s pad %s is not marked as multilayer, but is a TH pad."
 msgstr ""
 "Trükkplaadijälje %s jootepadi %s ei ole märgitud mitmekihiliseks, kuid on "
 "läbiva avaga jootepadi."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:5447
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:5476
 #, c-format
 msgid ""
 "Loading library '%s':\n"
@@ -72410,14 +72410,14 @@ msgstr ""
 "Trükkplaadijälje %s jootepadjal %s on ruudukujuline ava (ei ole veel "
 "toetatud)."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:5460
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:5489
 #, c-format
 msgid "Footprint %s pad %s has a square hole (not yet supported)."
 msgstr ""
 "Trükkplaadijälje %s jootepadjal %s on ruudukujuline ava (ei ole veel "
 "toetatud)."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:5490
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:5519
 #, c-format
 msgid ""
 "Loading library '%s':\n"
@@ -72428,7 +72428,7 @@ msgstr ""
 "Trükkplaadijälje %s jootepadja %s ava pööramine on %d kraadi. KiCad toetab "
 "ainult 90-kraadiseid pööramiseid."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:5505
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:5534
 #, c-format
 msgid ""
 "Footprint %s pad %s has a hole-rotation of %d degrees. KiCad only supports "
@@ -72437,7 +72437,7 @@ msgstr ""
 "Trükkplaadijälje %s jootepadja %s ava pööramine on %d kraadi. KiCad toetab "
 "ainult 90-kraadiseid pööramiseid."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:5525
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:5554
 #, c-format
 msgid ""
 "Error loading library '%s':\n"
@@ -72446,12 +72446,12 @@ msgstr ""
 "Viga teegi '%s' laadimisel:\n"
 "Trükkplaadijälje %s jootepadi %s kasutab tundmatut ava tüüpi %d."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:5539
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:5568
 #, c-format
 msgid "Footprint %s pad %s uses a hole of unknown kind %d."
 msgstr "Trükkplaadijälje %s jootepadi %s kasutab tundmatut ava tüüpi %d."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:5605
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:5634
 #, c-format
 msgid ""
 "Error loading library '%s':\n"
@@ -72460,12 +72460,12 @@ msgstr ""
 "Viga teegi '%s' laadimisel:\n"
 "Trükkplaadijälje %s jootepadi %s kasutab tundmatut jootepadja kuju."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:5618
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:5647
 #, c-format
 msgid "Footprint %s pad %s uses an unknown pad shape."
 msgstr "Trükkplaadijälje %s jootepadi %s kasutab tundmatut jootepadja kuju."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:5732
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:5761
 #, c-format
 msgid ""
 "Non-copper pad %s found on an Altium layer (%d) with no KiCad equivalent. It "
@@ -72474,7 +72474,7 @@ msgstr ""
 "Vaseta jootepadi %s leiti Altium kihilt (%d), millel puudub KiCad "
 "ekvivalent. See on teisaldatud KiCad kihile Eco1_User."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:5760
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:5789
 #, c-format
 msgid ""
 "Loading library '%s':\n"
@@ -72485,7 +72485,7 @@ msgstr ""
 "Trükkplaadijälje %s vaseta jootepadi %s leiti Altium kihilt (%d), millel "
 "puudub KiCad ekvivalent. See on teisaldatud KiCad kihile Eco1_User."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:5775
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:5804
 #, c-format
 msgid ""
 "Footprint %s non-copper pad %s found on an Altium layer (%d) with no KiCad "
@@ -72494,66 +72494,66 @@ msgstr ""
 "Trükkplaadijälje %s vaseta jootepadi %s leiti Altium kihilt (%d), millel "
 "puudub KiCad ekvivalent. See on teisaldatud KiCad kihile Eco1_User."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:5803
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:5832
 #, c-format
 msgid "Non-copper pad %s is connected to a net, which is not supported."
 msgstr "Vaseta jootepadi %s on ühendatud ühendusniidiga, mis ei ole toetatud."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:5814
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:5843
 #, c-format
 msgid "Non-copper pad %s has a hole, which is not supported."
 msgstr "Vaseta jootepadjal %s on ava, mis ei ole toetatud."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:5824
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:5853
 #, c-format
 msgid "Non-copper pad %s has a complex pad stack (not yet supported)."
 msgstr ""
 "Vaseta jootepadjal %s on keeruline jootepadja kihilõige (ei ole veel "
 "toetatud)."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:5970
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:5999
 #, c-format
 msgid "Non-copper pad %s uses an unknown pad shape."
 msgstr "Vaseta jootepadi %s kasutab tundmatut jootepadja kuju."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:5983
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:6012
 msgid "Loading vias..."
 msgstr "Laetakse läbiviike..."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:6055
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:6084
 #, c-format
 msgid ""
 "Via from layer %d to %d uses a non-copper layer, which is not supported."
 msgstr ""
 "Läbiviik kihilt %d kihile %d kasutab vaseta kihti, mis ei ole toetatud."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:6125
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:6154
 msgid "Loading tracks..."
 msgstr "Laetakse radasid..."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:6360
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:6389
 msgid "Loading unicode strings..."
 msgstr "Unicode'i stringide laadimine..."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:6537
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:6566
 #, c-format
 msgid "Imported %d length-tuning pattern(s)."
 msgstr "Imporditi %d pikkuse häälestuskujund(it)."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:6875
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:6904
 msgid "Loading text..."
 msgstr "Teksti laadimine..."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:7188
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:7217
 #, c-format
 msgid "Unknown textbox justification %d, aText %s"
 msgstr "Tundmatu tekstikasti joondus %d, tekst %s"
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:7368
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:7397
 msgid "Loading rectangles..."
 msgstr "Ristkülikute laadimine..."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:7643
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:7672
 msgid "Ignored a keep-out area with no restrictions."
 msgstr "Eirati keeluala, millel pole piiranguid."
 
@@ -76218,12 +76218,12 @@ msgstr "olemasolev rada"
 msgid "netclass 'Default'"
 msgstr "ühendusniidiklass 'Default'"
 
-#: pcbnew/router/pns_kicad_iface.cpp:2054
+#: pcbnew/router/pns_kicad_iface.cpp:2077
 #, c-format
 msgid "%s is malformed."
 msgstr "%s on vigane."
 
-#: pcbnew/router/pns_kicad_iface.cpp:2057
+#: pcbnew/router/pns_kicad_iface.cpp:2080
 msgid ""
 "This zone cannot be handled by the router.\n"
 "Please verify it is not a self-intersecting polygon."
@@ -76594,7 +76594,7 @@ msgid "Drag Anyway"
 msgstr "Lohista siiski"
 
 #: pcbnew/router/router_tool.cpp:2836 pcbnew/router/router_tool.cpp:3533
-#: pcbnew/tools/pcb_point_editor.cpp:4425
+#: pcbnew/tools/pcb_point_editor.cpp:4502
 #, c-format
 msgid "(%s to commit anyway.)"
 msgstr "(%s kinnitamiseks igal juhul.)"
@@ -76611,7 +76611,7 @@ msgstr "Valik sisaldab elemente, mida ei saa lohistada."
 msgid "Nothing in the selection can be dragged."
 msgstr "Valikus pole midagi, mida saaks lohistada."
 
-#: pcbnew/router/router_tool.cpp:3398 pcbnew/tools/pcb_point_editor.cpp:3884
+#: pcbnew/router/router_tool.cpp:3398 pcbnew/tools/pcb_point_editor.cpp:3947
 #, c-format
 msgid "%zu selected arc cannot move because both ends are fixed."
 msgid_plural "%zu selected arcs cannot move because both ends are fixed."
@@ -80533,7 +80533,7 @@ msgstr ""
 "Valib ühenduse või laiendab olemasolevat valikut sõlmpunktideni, "
 "jootepatjadeni või terve ühenduseni"
 
-#: pcbnew/tools/pcb_actions.cpp:2906 pcbnew/tools/pcb_selection_tool.cpp:2208
+#: pcbnew/tools/pcb_actions.cpp:2906 pcbnew/tools/pcb_selection_tool.cpp:2232
 msgid "Unroute Selected"
 msgstr "Eemalda valitute marsruutimine"
 
@@ -80541,7 +80541,7 @@ msgstr "Eemalda valitute marsruutimine"
 msgid "Unroutes selected items to the nearest pad."
 msgstr "Eemaldab valitud elementide marsruutimise lähima jootepadjani."
 
-#: pcbnew/tools/pcb_actions.cpp:2914 pcbnew/tools/pcb_selection_tool.cpp:2320
+#: pcbnew/tools/pcb_actions.cpp:2914 pcbnew/tools/pcb_selection_tool.cpp:2344
 msgid "Unroute Segment"
 msgstr "Eemalda segmendi marsruutimine"
 
@@ -81058,7 +81058,7 @@ msgstr "Disainiplokil pole paigutatavat paigutust."
 msgid "No groups with a linked design block are selected."
 msgstr "Ühtegi lingitud disainiplokiga rühma pole valitud."
 
-#: pcbnew/tools/pcb_control.cpp:1572 pcbnew/tools/pcb_selection_tool.cpp:5195
+#: pcbnew/tools/pcb_control.cpp:1572 pcbnew/tools/pcb_selection_tool.cpp:5219
 msgid ""
 "Selection contains locked items. Enable 'Override locks' to operate on them."
 msgstr ""
@@ -81313,28 +81313,28 @@ msgstr ""
 "Trükkplaadijälje elemente ei saa rühmitada neid sisaldavast "
 "trükkplaadijäljest eraldi."
 
-#: pcbnew/tools/pcb_point_editor.cpp:3012
+#: pcbnew/tools/pcb_point_editor.cpp:3030
 #, fuzzy, c-format
 msgid "The move violates DRC. (%s to commit anyway.)"
 msgstr "(%s kinnitamiseks igal juhul.)"
 
-#: pcbnew/tools/pcb_point_editor.cpp:3601
-#: pcbnew/tools/pcb_point_editor.cpp:3819
-#: pcbnew/tools/pcb_point_editor.cpp:3826
-#: pcbnew/tools/pcb_point_editor.cpp:3838
+#: pcbnew/tools/pcb_point_editor.cpp:3650
+#: pcbnew/tools/pcb_point_editor.cpp:3872
+#: pcbnew/tools/pcb_point_editor.cpp:3879
+#: pcbnew/tools/pcb_point_editor.cpp:3891
 #, fuzzy, c-format
 msgid "%s cannot be dragged."
 msgstr "Välja '%s' ei saa ümber nimetada."
 
-#: pcbnew/tools/pcb_point_editor.cpp:3621
-#: pcbnew/tools/pcb_point_editor.cpp:3643
+#: pcbnew/tools/pcb_point_editor.cpp:3674
+#: pcbnew/tools/pcb_point_editor.cpp:3696
 #, fuzzy, c-format
 msgid "%s is locked. Enable 'Override locks' to move it."
 msgstr ""
 "Valik sisaldab lukustatud elemente. Nendega toimingute tegemiseks lubage "
 "'Eira lukustusi'."
 
-#: pcbnew/tools/pcb_point_editor.cpp:3734
+#: pcbnew/tools/pcb_point_editor.cpp:3787
 #, fuzzy
 msgid ""
 "A locked connected item prevents the drag. Enable 'Override locks' to move "
@@ -81343,109 +81343,109 @@ msgstr ""
 "Valik sisaldab lukustatud elemente. Nendega toimingute tegemiseks lubage "
 "'Eira lukustusi'."
 
-#: pcbnew/tools/pcb_point_editor.cpp:3750
+#: pcbnew/tools/pcb_point_editor.cpp:3803
 msgid "The router is busy."
 msgstr ""
 
-#: pcbnew/tools/pcb_point_editor.cpp:3867
+#: pcbnew/tools/pcb_point_editor.cpp:3930
 #, fuzzy
 msgid "The copper in the selection cannot be dragged."
 msgstr "Valikus pole midagi, mida saaks lohistada."
 
-#: pcbnew/tools/pcb_point_editor.cpp:4374
+#: pcbnew/tools/pcb_point_editor.cpp:4448
 #, fuzzy
 msgid "The move would break a geometric constraint."
 msgstr "Eemalda geomeetriline piirang"
 
-#: pcbnew/tools/pcb_point_editor.cpp:4428
+#: pcbnew/tools/pcb_point_editor.cpp:4505
 #, fuzzy
 msgid "The move violates DRC."
 msgstr "Rada rikub DRC reegleid."
 
-#: pcbnew/tools/pcb_point_editor.cpp:4539
+#: pcbnew/tools/pcb_point_editor.cpp:4616
 msgid "The move would break a zone outline."
 msgstr ""
 
-#: pcbnew/tools/pcb_point_editor.cpp:4540
+#: pcbnew/tools/pcb_point_editor.cpp:4617
 #, fuzzy
 msgid "The move would break the board outline."
 msgstr "Vask väljaspool trükkplaadi kontuuri"
 
-#: pcbnew/tools/pcb_point_editor.cpp:4556
+#: pcbnew/tools/pcb_point_editor.cpp:4633
 #, fuzzy
 msgid "Drag block"
 msgstr "blokeeri"
 
-#: pcbnew/tools/pcb_point_editor.cpp:4558
+#: pcbnew/tools/pcb_point_editor.cpp:4635
 #, fuzzy
 msgid "Move Points"
 msgstr "Liiguta punkti"
 
-#: pcbnew/tools/pcb_point_editor.cpp:4608
+#: pcbnew/tools/pcb_point_editor.cpp:4685
 msgid "Zone fill failed, the move was undone."
 msgstr ""
 
-#: pcbnew/tools/pcb_point_editor.cpp:5473
+#: pcbnew/tools/pcb_point_editor.cpp:5562
 msgid "Resize Table Cells"
 msgstr "Muuda tabeli lahtrite suurust"
 
-#: pcbnew/tools/pcb_point_editor.cpp:5656
+#: pcbnew/tools/pcb_point_editor.cpp:5745
 msgid "Move Midpoint to Location"
 msgstr "Liiguta keskpunkt asukohta"
 
-#: pcbnew/tools/pcb_point_editor.cpp:5657
+#: pcbnew/tools/pcb_point_editor.cpp:5746
 msgid "Move Midpoint"
 msgstr "Liiguta keskpunkt"
 
-#: pcbnew/tools/pcb_point_editor.cpp:5661
+#: pcbnew/tools/pcb_point_editor.cpp:5750
 msgid "Move Corner to Location"
 msgstr "Liiguta nurk asukohta"
 
-#: pcbnew/tools/pcb_point_editor.cpp:5662
+#: pcbnew/tools/pcb_point_editor.cpp:5751
 msgid "Move Corner"
 msgstr "Liiguta nurk"
 
-#: pcbnew/tools/pcb_point_editor.cpp:6248
+#: pcbnew/tools/pcb_point_editor.cpp:6337
 msgid "Add Zone Corner"
 msgstr "Lisa tsooni nurk"
 
-#: pcbnew/tools/pcb_point_editor.cpp:6271
+#: pcbnew/tools/pcb_point_editor.cpp:6360
 msgid "Split Segment"
 msgstr "Poolita segment"
 
-#: pcbnew/tools/pcb_point_editor.cpp:6292
+#: pcbnew/tools/pcb_point_editor.cpp:6381
 msgid "Split Arc"
 msgstr "Poolita kaar"
 
-#: pcbnew/tools/pcb_point_editor.cpp:6378
+#: pcbnew/tools/pcb_point_editor.cpp:6467
 msgid "Remove Zone Corner"
 msgstr "Eemalda tsooni nurk"
 
-#: pcbnew/tools/pcb_point_editor.cpp:6380
+#: pcbnew/tools/pcb_point_editor.cpp:6469
 msgid "Remove Polygon Corner"
 msgstr "Eemalda hulknurga nurk"
 
-#: pcbnew/tools/pcb_point_editor.cpp:6487
+#: pcbnew/tools/pcb_point_editor.cpp:6576
 msgid "Break Zone Corner"
 msgstr "Murra tsooni nurk"
 
-#: pcbnew/tools/pcb_point_editor.cpp:6489
+#: pcbnew/tools/pcb_point_editor.cpp:6578
 msgid "Break Polygon Corner"
 msgstr "Murra hulknurga nurk"
 
-#: pcbnew/tools/pcb_selection_tool.cpp:88
+#: pcbnew/tools/pcb_selection_tool.cpp:89
 msgid "Select"
 msgstr "Vali"
 
-#: pcbnew/tools/pcb_selection_tool.cpp:125
+#: pcbnew/tools/pcb_selection_tool.cpp:126
 msgid "Set terminal pad"
 msgstr "Määra lõppjootepadi"
 
-#: pcbnew/tools/pcb_selection_tool.cpp:205
+#: pcbnew/tools/pcb_selection_tool.cpp:206
 msgid "Net Chains..."
 msgstr "Ühendusniidi ahelad..."
 
-#: pcbnew/tools/pcb_selection_tool.cpp:2370
+#: pcbnew/tools/pcb_selection_tool.cpp:2394
 msgid "Select/Expand Connection..."
 msgstr "Vali/laienda ühendust..."
 

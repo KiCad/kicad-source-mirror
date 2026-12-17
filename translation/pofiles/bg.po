@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: KiCad\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 09:39+0300\n"
+"POT-Creation-Date: 2026-12-17 16:08+0300\n"
 "PO-Revision-Date: 2026-03-18 22:14+0000\n"
 "Last-Translator: Seth Hillbrand <seth@kipro-pcb.com>\n"
 "Language-Team: Bulgarian <https://hosted.weblate.org/projects/kicad/master-"
@@ -163,7 +163,7 @@ msgstr "Зареждане на слой на OpenGL %s"
 
 #: 3d-viewer/3d_rendering/opengl/create_scene.cpp:1188
 #: 3d-viewer/3d_rendering/raytracing/create_scene.cpp:931
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:3792
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:3821
 msgid "Loading 3D models..."
 msgstr "Зареждане на триизмерни модели..."
 
@@ -1812,7 +1812,7 @@ msgstr "Мащаб"
 #: pcbnew/dialogs/geom_field_helpers.cpp:45
 #: pcbnew/import_gfx/dialog_import_graphics_base.cpp:157
 #: pcbnew/microwave/microwave_polygon.cpp:140
-#: pcbnew/tools/pcb_point_editor.cpp:5665
+#: pcbnew/tools/pcb_point_editor.cpp:5754
 msgid "X:"
 msgstr "X:"
 
@@ -1834,7 +1834,7 @@ msgstr "X:"
 #: pcbnew/dialogs/geom_field_helpers.cpp:45
 #: pcbnew/import_gfx/dialog_import_graphics_base.cpp:174
 #: pcbnew/microwave/microwave_polygon.cpp:149
-#: pcbnew/tools/pcb_point_editor.cpp:5665
+#: pcbnew/tools/pcb_point_editor.cpp:5754
 msgid "Y:"
 msgstr "Y:"
 
@@ -6629,8 +6629,8 @@ msgstr "Запази платка"
 #: common/dialogs/git/dialog_mdw_design_release.cpp:101
 #: common/dialogs/panel_mouse_settings_base.cpp:139
 #: common/dialogs/panel_mouse_settings_base.cpp:152
-#: common/dialogs/panel_mouse_settings_base.cpp:165 common/eda_shape.cpp:4724
-#: common/eda_shape.cpp:4993 eeschema/dialogs/dialog_line_properties.cpp:105
+#: common/dialogs/panel_mouse_settings_base.cpp:165 common/eda_shape.cpp:4712
+#: common/eda_shape.cpp:4981 eeschema/dialogs/dialog_line_properties.cpp:105
 #: eeschema/dialogs/dialog_shape_properties.cpp:107
 #: eeschema/dialogs/dialog_shape_properties_base.cpp:149
 #: eeschema/dialogs/dialog_sheet_properties.cpp:749
@@ -11142,8 +11142,8 @@ msgstr "Информация:"
 msgid "<Not defined>"
 msgstr "<Не е определено>"
 
-#: common/dialogs/panel_setup_netclasses.cpp:101 common/eda_shape.cpp:4713
-#: common/eda_shape.cpp:4725 common/stroke_params.cpp:43
+#: common/dialogs/panel_setup_netclasses.cpp:101 common/eda_shape.cpp:4701
+#: common/eda_shape.cpp:4713 common/stroke_params.cpp:43
 #: eeschema/dialogs/dialog_global_edit_text_and_graphics_base.cpp:368
 #: eeschema/dialogs/dialog_shape_properties_base.cpp:149
 #: eeschema/sch_bus_entry.cpp:693 eeschema/sch_line.cpp:1379
@@ -11158,7 +11158,7 @@ msgstr "<Не е определено>"
 msgid "Solid"
 msgstr "Твърд"
 
-#: common/dialogs/panel_setup_netclasses.cpp:103 common/eda_shape.cpp:4714
+#: common/dialogs/panel_setup_netclasses.cpp:103 common/eda_shape.cpp:4702
 #: common/stroke_params.cpp:44
 #: eeschema/dialogs/dialog_global_edit_text_and_graphics_base.cpp:368
 #: eeschema/sch_bus_entry.cpp:694 eeschema/sch_line.cpp:1380
@@ -11167,7 +11167,7 @@ msgstr "Твърд"
 msgid "Dashed"
 msgstr "Прекъсната"
 
-#: common/dialogs/panel_setup_netclasses.cpp:105 common/eda_shape.cpp:4715
+#: common/dialogs/panel_setup_netclasses.cpp:105 common/eda_shape.cpp:4703
 #: common/stroke_params.cpp:45
 #: eeschema/dialogs/dialog_global_edit_text_and_graphics_base.cpp:368
 #: eeschema/sch_bus_entry.cpp:695 eeschema/sch_line.cpp:1381
@@ -11176,7 +11176,7 @@ msgstr "Прекъсната"
 msgid "Dotted"
 msgstr "Пунктирана"
 
-#: common/dialogs/panel_setup_netclasses.cpp:107 common/eda_shape.cpp:4716
+#: common/dialogs/panel_setup_netclasses.cpp:107 common/eda_shape.cpp:4704
 #: common/stroke_params.cpp:46
 #: eeschema/dialogs/dialog_global_edit_text_and_graphics_base.cpp:368
 #: eeschema/sch_bus_entry.cpp:696 eeschema/sch_line.cpp:1382
@@ -11185,7 +11185,7 @@ msgstr "Пунктирана"
 msgid "Dash-Dot"
 msgstr "Тире-точка"
 
-#: common/dialogs/panel_setup_netclasses.cpp:109 common/eda_shape.cpp:4717
+#: common/dialogs/panel_setup_netclasses.cpp:109 common/eda_shape.cpp:4705
 #: common/stroke_params.cpp:47
 #: eeschema/dialogs/dialog_global_edit_text_and_graphics_base.cpp:368
 #: eeschema/sch_bus_entry.cpp:697 eeschema/sch_line.cpp:1383
@@ -11347,7 +11347,7 @@ msgstr "Проводник Дебелина"
 msgid "Bus Thickness"
 msgstr "Шина Дебелина"
 
-#: common/dialogs/panel_setup_netclasses_base.cpp:65 common/eda_shape.cpp:4904
+#: common/dialogs/panel_setup_netclasses_base.cpp:65 common/eda_shape.cpp:4892
 #: common/stroke_params.cpp:453 eeschema/sch_line.cpp:1103
 #: eeschema/sch_line.cpp:1439 eeschema/sch_tablecell.cpp:503
 #: pcbnew/pcb_tablecell.cpp:417 pcbnew/pcb_textbox.cpp:1108
@@ -12069,7 +12069,7 @@ msgstr "Линия"
 
 #: common/drawing_sheet/ds_data_item.cpp:369
 #: common/drawing_sheet/ds_draw_item.cpp:120 common/eda_shape.cpp:1646
-#: common/eda_shape.cpp:4701 common/tool/actions.cpp:410
+#: common/eda_shape.cpp:4689 common/tool/actions.cpp:410
 #: eeschema/dialogs/dialog_label_properties_base.cpp:200
 #: eeschema/sch_label.cpp:2706
 #: pcbnew/dialogs/dialog_dimension_properties_base.cpp:45
@@ -12727,15 +12727,15 @@ msgstr "Цифрово поле"
 msgid "Rect"
 msgstr "Правоъгълник"
 
-#: common/eda_shape.cpp:496 common/eda_shape.cpp:1643 common/eda_shape.cpp:4702
+#: common/eda_shape.cpp:496 common/eda_shape.cpp:1643 common/eda_shape.cpp:4690
 #: eeschema/symbol_editor/toolbars_symbol_editor.cpp:105
 #: eeschema/toolbars_sch_editor.cpp:141 gerbview/gerber_draw_item.cpp:226
 #: pcbnew/toolbars_footprint_editor.cpp:146 pcbnew/toolbars_pcb_editor.cpp:263
 msgid "Arc"
 msgstr "Дъга"
 
-#: common/eda_shape.cpp:497 common/eda_shape.cpp:1642 common/eda_shape.cpp:4703
-#: common/eda_shape.cpp:4995
+#: common/eda_shape.cpp:497 common/eda_shape.cpp:1642 common/eda_shape.cpp:4691
+#: common/eda_shape.cpp:4983
 #: eeschema/dialogs/dialog_label_properties_base.cpp:194
 #: eeschema/dialogs/dialog_line_properties.cpp:108
 #: eeschema/dialogs/dialog_shape_properties.cpp:110 eeschema/sch_label.cpp:2704
@@ -12754,16 +12754,16 @@ msgstr "Кръг"
 msgid "Bezier Curve"
 msgstr "Крива на Безиер"
 
-#: common/eda_shape.cpp:499 common/eda_shape.cpp:1645 common/eda_shape.cpp:4704
+#: common/eda_shape.cpp:499 common/eda_shape.cpp:1645 common/eda_shape.cpp:4692
 msgid "Polygon"
 msgstr "Полигон"
 
-#: common/eda_shape.cpp:500 common/eda_shape.cpp:1648 common/eda_shape.cpp:4706
+#: common/eda_shape.cpp:500 common/eda_shape.cpp:1648 common/eda_shape.cpp:4694
 #: pcbnew/dialogs/dialog_shape_properties_base.cpp:229
 msgid "Ellipse"
 msgstr ""
 
-#: common/eda_shape.cpp:501 common/eda_shape.cpp:1649 common/eda_shape.cpp:4707
+#: common/eda_shape.cpp:501 common/eda_shape.cpp:1649 common/eda_shape.cpp:4695
 #: pcbnew/dialogs/dialog_shape_properties_base.cpp:245
 #, fuzzy
 msgid "Elliptical Arc"
@@ -12790,11 +12790,11 @@ msgstr "Свързан елементи:"
 msgid "Curve"
 msgstr "Крива"
 
-#: common/eda_shape.cpp:1647 common/eda_shape.cpp:4700
+#: common/eda_shape.cpp:1647 common/eda_shape.cpp:4688
 msgid "Segment"
 msgstr "Сегмент"
 
-#: common/eda_shape.cpp:1660 common/eda_shape.cpp:4786
+#: common/eda_shape.cpp:1660 common/eda_shape.cpp:4774
 #: eeschema/dialogs/dialog_label_properties_base.cpp:174
 #: eeschema/dialogs/dialog_sheet_pin_properties_base.cpp:53
 #: eeschema/sch_label.cpp:2686 eeschema/sch_label.cpp:2717
@@ -12812,7 +12812,7 @@ msgid "Shape"
 msgstr "Форма"
 
 #: common/eda_shape.cpp:1666 common/eda_shape.cpp:1675
-#: common/eda_shape.cpp:4813 pcbnew/dialogs/dialog_grid_item_properties.cpp:168
+#: common/eda_shape.cpp:4801 pcbnew/dialogs/dialog_grid_item_properties.cpp:168
 #: pcbnew/dialogs/dialog_shape_properties.cpp:1215
 #: pcbnew/dialogs/dialog_shape_properties.cpp:1231 pcbnew/pcb_shape.cpp:2179
 #: pcbnew/pcb_track.cpp:2803
@@ -12829,21 +12829,21 @@ msgid "Length"
 msgstr "Дължина"
 
 #: common/eda_shape.cpp:1673 common/eda_shape.cpp:1721
-#: common/eda_shape.cpp:4914 pcbnew/dialogs/dialog_shape_properties.cpp:1193
+#: common/eda_shape.cpp:4902 pcbnew/dialogs/dialog_shape_properties.cpp:1193
 #: pcbnew/pcb_barcode.cpp:648 pcbnew/pcb_text.cpp:357
 #: pcbnew/pcb_textbox.cpp:568 pcbnew/pcb_track.cpp:2805
 msgid "Angle"
 msgstr "Ъгъл"
 
 #: common/eda_shape.cpp:1684 common/eda_shape.cpp:1691
-#: common/eda_shape.cpp:4871 pcbnew/dialogs/dialog_shape_properties.cpp:1260
+#: common/eda_shape.cpp:4859 pcbnew/dialogs/dialog_shape_properties.cpp:1260
 #: pcbnew/dialogs/dialog_shape_properties.cpp:1274
 #, fuzzy
 msgid "Major Radius"
 msgstr "Ъгъл Радиус"
 
 #: common/eda_shape.cpp:1685 common/eda_shape.cpp:1692
-#: common/eda_shape.cpp:4877 pcbnew/dialogs/dialog_shape_properties.cpp:1262
+#: common/eda_shape.cpp:4865 pcbnew/dialogs/dialog_shape_properties.cpp:1262
 #: pcbnew/dialogs/dialog_shape_properties.cpp:1276
 #, fuzzy
 msgid "Minor Radius"
@@ -12868,7 +12868,7 @@ msgstr "Ъгъл"
 msgid "Points"
 msgstr "Точки"
 
-#: common/eda_shape.cpp:1710 common/eda_shape.cpp:4831 common/eda_text.cpp:1446
+#: common/eda_shape.cpp:1710 common/eda_shape.cpp:4819 common/eda_text.cpp:1446
 #: eeschema/sch_bitmap.cpp:253 eeschema/sch_bitmap.cpp:418
 #: eeschema/sch_field.cpp:1924 eeschema/sch_tablecell.cpp:498
 #: eeschema/sch_tablecell.cpp:507 eeschema/sch_text.cpp:818
@@ -12888,7 +12888,7 @@ msgstr "Точки"
 msgid "Width"
 msgstr "Ширина"
 
-#: common/eda_shape.cpp:1711 common/eda_shape.cpp:4837 common/eda_text.cpp:1451
+#: common/eda_shape.cpp:1711 common/eda_shape.cpp:4825 common/eda_text.cpp:1451
 #: eeschema/sch_bitmap.cpp:255 eeschema/sch_bitmap.cpp:422
 #: eeschema/sch_field.cpp:1925 eeschema/sch_tablecell.cpp:499
 #: eeschema/sch_tablecell.cpp:508 eeschema/sch_text.cpp:819
@@ -12903,35 +12903,35 @@ msgstr "Ширина"
 msgid "Height"
 msgstr "Височина"
 
-#: common/eda_shape.cpp:4705
+#: common/eda_shape.cpp:4693
 msgid "Bezier"
 msgstr "Крива на Безие"
 
-#: common/eda_shape.cpp:4726
+#: common/eda_shape.cpp:4714
 #: eeschema/dialogs/dialog_shape_properties_base.cpp:149
 #: eeschema/sch_shape.cpp:807
 #: pcbnew/dialogs/dialog_shape_properties_base.cpp:315 pcbnew/zone.cpp:2530
 msgid "Hatch"
 msgstr "Щриховка"
 
-#: common/eda_shape.cpp:4727
+#: common/eda_shape.cpp:4715
 #: eeschema/dialogs/dialog_shape_properties_base.cpp:149
 #: pcbnew/dialogs/dialog_shape_properties_base.cpp:315
 msgid "Reverse Hatch"
 msgstr "Reverse Hatch"
 
-#: common/eda_shape.cpp:4728
+#: common/eda_shape.cpp:4716
 #: eeschema/dialogs/dialog_shape_properties_base.cpp:149
 #: pcbnew/dialogs/dialog_shape_properties_base.cpp:315
 msgid "Cross-hatch"
 msgstr "Кръстосана щриховка"
 
-#: common/eda_shape.cpp:4784 eeschema/sch_shape.cpp:880
+#: common/eda_shape.cpp:4772 eeschema/sch_shape.cpp:880
 #: eeschema/sch_shape.cpp:914
 msgid "Shape Properties"
 msgstr "Форма Свойства"
 
-#: common/eda_shape.cpp:4790 eeschema/sch_line.cpp:1420
+#: common/eda_shape.cpp:4778 eeschema/sch_line.cpp:1420
 #: eeschema/sch_shape.cpp:894 eeschema/sch_table.cpp:697
 #: eeschema/sch_tablecell.cpp:492 pcbnew/pcb_shape.cpp:2167
 #: pcbnew/pcb_table.cpp:1105 pcbnew/pcb_tablecell.cpp:409
@@ -12939,7 +12939,7 @@ msgstr "Форма Свойства"
 msgid "Start X"
 msgstr "Начало X"
 
-#: common/eda_shape.cpp:4795 eeschema/sch_line.cpp:1424
+#: common/eda_shape.cpp:4783 eeschema/sch_line.cpp:1424
 #: eeschema/sch_shape.cpp:896 eeschema/sch_table.cpp:700
 #: eeschema/sch_tablecell.cpp:493 pcbnew/pcb_shape.cpp:2169
 #: pcbnew/pcb_table.cpp:1108 pcbnew/pcb_tablecell.cpp:410
@@ -12947,15 +12947,15 @@ msgstr "Начало X"
 msgid "Start Y"
 msgstr "Начало Y"
 
-#: common/eda_shape.cpp:4801 pcbnew/pcb_shape.cpp:2175
+#: common/eda_shape.cpp:4789 pcbnew/pcb_shape.cpp:2175
 msgid "Center X"
 msgstr "Център X"
 
-#: common/eda_shape.cpp:4807 pcbnew/pcb_shape.cpp:2177
+#: common/eda_shape.cpp:4795 pcbnew/pcb_shape.cpp:2177
 msgid "Center Y"
 msgstr "Център Y"
 
-#: common/eda_shape.cpp:4819 eeschema/sch_line.cpp:1428
+#: common/eda_shape.cpp:4807 eeschema/sch_line.cpp:1428
 #: eeschema/sch_shape.cpp:898 eeschema/sch_tablecell.cpp:494
 #: pagelayout_editor/pl_properties.cpp:193
 #: pcbnew/generators/pcb_tuning_pattern.cpp:3359 pcbnew/pcb_shape.cpp:2171
@@ -12964,7 +12964,7 @@ msgstr "Център Y"
 msgid "End X"
 msgstr "Край X"
 
-#: common/eda_shape.cpp:4825 eeschema/sch_line.cpp:1432
+#: common/eda_shape.cpp:4813 eeschema/sch_line.cpp:1432
 #: eeschema/sch_shape.cpp:900 eeschema/sch_tablecell.cpp:495
 #: pagelayout_editor/pl_properties.cpp:198
 #: pcbnew/generators/pcb_tuning_pattern.cpp:3364 pcbnew/pcb_shape.cpp:2173
@@ -12973,28 +12973,28 @@ msgstr "Край X"
 msgid "End Y"
 msgstr "Край Y"
 
-#: common/eda_shape.cpp:4843 eeschema/sch_tablecell.cpp:505
+#: common/eda_shape.cpp:4831 eeschema/sch_tablecell.cpp:505
 #: eeschema/sch_textbox.cpp:778 pcbnew/pcb_tablecell.cpp:401
 #: pcbnew/pcb_textbox.cpp:1111
 msgid "Corner Radius"
 msgstr "Ъгъл Радиус"
 
-#: common/eda_shape.cpp:4883
+#: common/eda_shape.cpp:4871
 #, fuzzy
 msgid "Ellipse Rotation"
 msgstr "Завъртане"
 
-#: common/eda_shape.cpp:4888
+#: common/eda_shape.cpp:4876
 #, fuzzy
 msgid "Arc Start Angle"
 msgstr "Draft layer"
 
-#: common/eda_shape.cpp:4894
+#: common/eda_shape.cpp:4882
 #, fuzzy
 msgid "Arc End Angle"
 msgstr "Добави правоъгълник"
 
-#: common/eda_shape.cpp:4899 common/stroke_params.cpp:457
+#: common/eda_shape.cpp:4887 common/stroke_params.cpp:457
 #: eeschema/sch_bus_entry.cpp:703 eeschema/sch_line.cpp:1447
 #: eeschema/sch_tablecell.cpp:502 eeschema/widgets/sch_properties_panel.cpp:295
 #: pagelayout_editor/pl_properties.cpp:209 pcbnew/pcb_tablecell.cpp:416
@@ -13002,18 +13002,18 @@ msgstr "Добави правоъгълник"
 msgid "Line Width"
 msgstr "Ширина на линия"
 
-#: common/eda_shape.cpp:4909 eeschema/sch_tablecell.cpp:504
+#: common/eda_shape.cpp:4897 eeschema/sch_tablecell.cpp:504
 #: pcbnew/pcb_shape.cpp:2128 pcbnew/pcb_tablecell.cpp:418
 #: pcbnew/pcb_textbox.cpp:1110
 msgid "Line Color"
 msgstr "Линия Цвят"
 
-#: common/eda_shape.cpp:4933
+#: common/eda_shape.cpp:4921
 #, fuzzy
 msgid "Arc angle must not be zero."
 msgstr "Дъга ъгъл трябва бъде по-голям от 0"
 
-#: common/eda_shape.cpp:4968
+#: common/eda_shape.cpp:4956
 #: eeschema/dialogs/dialog_sheet_properties_base.cpp:233
 #: eeschema/sch_tablecell.cpp:500
 #: pcbnew/dialogs/dialog_non_copper_zones_properties_base.cpp:120
@@ -13021,18 +13021,18 @@ msgstr "Дъга ъгъл трябва бъде по-голям от 0"
 msgid "Fill"
 msgstr "Запълни"
 
-#: common/eda_shape.cpp:4974 eeschema/sch_shape.cpp:906
+#: common/eda_shape.cpp:4962 eeschema/sch_shape.cpp:906
 #: eeschema/sch_tablecell.cpp:501 pcbnew/pcb_shape.cpp:2129
 msgid "Fill Color"
 msgstr "Запълни Цвят"
 
-#: common/eda_shape.cpp:4994 eeschema/dialogs/dialog_line_properties.cpp:106
+#: common/eda_shape.cpp:4982 eeschema/dialogs/dialog_line_properties.cpp:106
 #: eeschema/dialogs/dialog_shape_properties.cpp:108 eeschema/sch_line.cpp:1369
 #: pcbnew/dialogs/dialog_shape_properties.cpp:1101
 msgid "Arrow"
 msgstr ""
 
-#: common/eda_shape.cpp:4996 eeschema/dialogs/dialog_line_properties.cpp:109
+#: common/eda_shape.cpp:4984 eeschema/dialogs/dialog_line_properties.cpp:109
 #: eeschema/dialogs/dialog_shape_properties.cpp:111 eeschema/sch_line.cpp:1371
 #: pcb_calculator/calculator_panels/panel_pth_size.cpp:255
 #: pcb_calculator/calculator_panels/panel_pth_size_base.cpp:38
@@ -13040,49 +13040,49 @@ msgstr ""
 msgid "Square"
 msgstr ""
 
-#: common/eda_shape.cpp:4997 eeschema/dialogs/dialog_line_properties.cpp:107
+#: common/eda_shape.cpp:4985 eeschema/dialogs/dialog_line_properties.cpp:107
 #: eeschema/dialogs/dialog_shape_properties.cpp:109 eeschema/sch_line.cpp:1372
 #: pcbnew/dialogs/dialog_shape_properties.cpp:1102
 #, fuzzy
 msgid "Open Arrow"
 msgstr "Избор на обзора"
 
-#: common/eda_shape.cpp:5000 eeschema/sch_line.cpp:1453
+#: common/eda_shape.cpp:4988 eeschema/sch_line.cpp:1453
 #, fuzzy
 msgid "Start Shape"
 msgstr "Draft layer"
 
-#: common/eda_shape.cpp:5005 eeschema/sch_line.cpp:1457
+#: common/eda_shape.cpp:4993 eeschema/sch_line.cpp:1457
 #, fuzzy
 msgid "Start Length"
 msgstr "Цел Дължина"
 
-#: common/eda_shape.cpp:5010 eeschema/sch_line.cpp:1461
+#: common/eda_shape.cpp:4998 eeschema/sch_line.cpp:1461
 #, fuzzy
 msgid "Start Width"
 msgstr "Ширина на разделителите"
 
-#: common/eda_shape.cpp:5015 eeschema/sch_line.cpp:1465
+#: common/eda_shape.cpp:5003 eeschema/sch_line.cpp:1465
 #, fuzzy
 msgid "Start Stroke Width"
 msgstr "Използвай началната ширина на пътечката"
 
-#: common/eda_shape.cpp:5021 eeschema/sch_line.cpp:1470
+#: common/eda_shape.cpp:5009 eeschema/sch_line.cpp:1470
 #, fuzzy
 msgid "End Shape"
 msgstr "Конт. площадка Форма"
 
-#: common/eda_shape.cpp:5026 eeschema/sch_line.cpp:1474
+#: common/eda_shape.cpp:5014 eeschema/sch_line.cpp:1474
 #, fuzzy
 msgid "End Length"
 msgstr "Дължина на линия"
 
-#: common/eda_shape.cpp:5031 eeschema/sch_line.cpp:1478
+#: common/eda_shape.cpp:5019 eeschema/sch_line.cpp:1478
 #, fuzzy
 msgid "End Width"
 msgstr "Ширина на линия"
 
-#: common/eda_shape.cpp:5036 eeschema/sch_line.cpp:1482
+#: common/eda_shape.cpp:5024 eeschema/sch_line.cpp:1482
 #, fuzzy
 msgid "End Stroke Width"
 msgstr "Ширина на контура на модул"
@@ -41122,7 +41122,7 @@ msgstr "Изтегли"
 msgid "Move items while keeping their connections"
 msgstr "Премести елементи, запазвайки връзките им"
 
-#: eeschema/tools/sch_actions.cpp:1813 eeschema/tools/sch_move_tool.cpp:3160
+#: eeschema/tools/sch_actions.cpp:1813 eeschema/tools/sch_move_tool.cpp:3162
 #: eeschema/tools/symbol_editor_move_tool.cpp:502
 msgid "Align Items to Grid"
 msgstr "Подравни Елементи до Решетка"
@@ -42198,8 +42198,8 @@ msgid "Page '%s' not found."
 msgstr "Страница '%s' не е намерена."
 
 #: eeschema/tools/sch_point_editor.cpp:1333
-#: pcbnew/tools/pcb_point_editor.cpp:4558
-#: pcbnew/tools/pcb_point_editor.cpp:5477
+#: pcbnew/tools/pcb_point_editor.cpp:4635
+#: pcbnew/tools/pcb_point_editor.cpp:5566
 msgid "Move Point"
 msgstr "Премести Точка"
 
@@ -42213,13 +42213,13 @@ msgid "Replace terminal pin"
 msgstr "Замени всички съществуващи изводи"
 
 #: eeschema/tools/sch_selection_tool.cpp:205
-#: pcbnew/tools/pcb_selection_tool.cpp:162
+#: pcbnew/tools/pcb_selection_tool.cpp:163
 #, fuzzy
 msgid "Terminal A"
 msgstr "3 Терминал Тип"
 
 #: eeschema/tools/sch_selection_tool.cpp:206
-#: pcbnew/tools/pcb_selection_tool.cpp:163
+#: pcbnew/tools/pcb_selection_tool.cpp:164
 #, fuzzy
 msgid "Terminal B"
 msgstr "3 Терминал Тип"
@@ -58735,7 +58735,7 @@ msgstr "Ефективно %s:"
 
 #: pcbnew/dialogs/dialog_grid_item_properties_base.cpp:179
 #: pcbnew/dialogs/dialog_pns_settings_base.cpp:80
-#: pcbnew/router/pns_kicad_iface.cpp:3145 pcbnew/tools/edit_tool.cpp:238
+#: pcbnew/router/pns_kicad_iface.cpp:3168 pcbnew/tools/edit_tool.cpp:238
 msgid "Routing"
 msgstr "Опроводяване"
 
@@ -72913,21 +72913,21 @@ msgstr "Зареждане компоненти..."
 msgid "3D bodies are extruded from outlines drawn on layer %s."
 msgstr "%s форма отстояние от отвор различава се на слой %s."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:2949
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:2958
 #, fuzzy, c-format
 msgid "Building a 3D body failed: %s"
 msgstr "Неуспешно до отворен 3D модел файл: %s"
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:3213
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:3251
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:3242
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:3280
 msgid "Loading component 3D models..."
 msgstr "Зареждане компонент 3D модели..."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:3369
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:3476
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:3556
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:3655
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:3686
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:3398
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:3505
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:3585
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:3684
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:3715
 #, c-format
 msgid ""
 "Dimension found on an Altium layer (%d) with no KiCad equivalent. It has "
@@ -72936,82 +72936,82 @@ msgstr ""
 "Размерът е намерен на слой на Altium (%d) без еквивалент в KiCad. Той е "
 "преместен в слоя Eco1_User на KiCad."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:3712
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:3741
 msgid "Loading dimension drawings..."
 msgstr "Зареждане размер чертежи..."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:3729
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:3758
 msgid "Ignored Angular dimension (not yet supported)."
 msgstr "Пропуснат е ъглов размер (все още не се поддържа)."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:3742
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:3771
 msgid "Ignored Datum dimension (not yet supported)."
 msgstr "Пропуснат е базов размер (все още не се поддържа)."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:3750
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:3779
 msgid "Ignored Baseline dimension (not yet supported)."
 msgstr "Пропуснат е базов линеен размер (все още не се поддържа)."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:3760
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:3789
 msgid "Ignored Linear dimension (not yet supported)."
 msgstr "Пропуснат е линеен размер (все още не се поддържа)."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:3767
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:3796
 msgid "Ignored Radial dimension (not yet supported)."
 msgstr "Пропуснат е радиален размер (все още не се поддържа)."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:3775
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:3804
 #, c-format
 msgid "Ignored dimension of kind %d (not yet supported)."
 msgstr "Пропуснат е размер от вид %d (все още не се поддържа)."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:3823
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:3852
 #, c-format
 msgid "File not found: '%s'. 3D-model not imported."
 msgstr "Файлът не е намерен: '%s'. 3D моделът не е внесен."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:3979
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:4008
 msgid "Loading nets..."
 msgstr "Зареждане вериги..."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:4000
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:4029
 #, c-format
 msgid "Altium net %zu has no name; imported as '%s'."
 msgstr ""
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:4020
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:4326
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:4049
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:4355
 msgid "Loading polygons..."
 msgstr "Зареждане многоъгълници..."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:4031
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:4060
 #, c-format
 msgid ""
 "Polygon on layer '%s' has %d vertices outside the coordinate range; they "
 "were dropped."
 msgstr ""
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:4070
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:4099
 #, c-format
 msgid "Polygon outline count is %d, expected 1."
 msgstr "Многоъгълник контур брой е %d, очакван 1."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:4197
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:4226
 msgid "Loading rules..."
 msgstr "Зареждане правила..."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:4288
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:4317
 #, c-format
 msgid ""
 "Altium rule '%s' applies to netclass '%s', which this board does not define. "
 "Its constraint is not imported."
 msgstr ""
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:4306
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:4335
 msgid "Loading board regions..."
 msgstr "Зареждане на области на платката..."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:4492
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:4521
 #, c-format
 msgid ""
 "Dashed outline found on an Altium layer (%d) with no KiCad equivalent. It "
@@ -73020,12 +73020,12 @@ msgstr ""
 "Пунктиран контур е намерен на Altium слой (%d) без еквивалент в KiCad. Той е "
 "преместен в KiCad слой Eco1_User."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:4534
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:4563
 #, c-format
 msgid "Ignored polygon shape of kind %d (not yet supported)."
 msgstr "Пропусната е полигонна форма от вид %d (все още не се поддържа)."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:4609
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:4638
 #, c-format
 msgid ""
 "Loading library '%s':\n"
@@ -73036,7 +73036,7 @@ msgstr ""
 "Отпечатък %s съдържа пунктиран контур в слоя на Altium (%d) без еквивалент в "
 "KiCad. Той е преместен в слоя Eco1_User на KiCad."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:4623
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:4652
 #, c-format
 msgid ""
 "Footprint %s contains a dashed outline on Altium layer (%d) with no KiCad "
@@ -73045,7 +73045,7 @@ msgstr ""
 "Отпечатък %s съдържа пунктиран контур на Altium слой (%d) без еквивалент в "
 "KiCad. Той е преместен в KiCad слой Eco1_User."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:4666
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:4695
 #, c-format
 msgid ""
 "Error loading library '%s':\n"
@@ -73054,25 +73054,25 @@ msgstr ""
 "Грешка при зареждане на библиотека '%s':\n"
 "Отпечатък %s съдържа полигонна форма от вид %d (все още не се поддържа)."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:4679
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:4708
 #, c-format
 msgid "Footprint %s contains polygon shape of kind %d (not yet supported)."
 msgstr ""
 "Отпечатък %s съдържа полигонна форма от вид %d (все още не се поддържа)."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:4868
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:4897
 msgid "Loading zone fills..."
 msgstr "Зареждане на запълвания на зони..."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:4938
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:4967
 msgid "Loading arcs..."
 msgstr "Зареждане дъги..."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:5211
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:5240
 msgid "Loading pads..."
 msgstr "Зареждане конт. площадки..."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:5405
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:5434
 #, c-format
 msgid ""
 "Error loading library '%s':\n"
@@ -73082,14 +73082,14 @@ msgstr ""
 "Контактна площадка %s на отпечатък %s не е маркирана като многослойна, но е "
 "площадка с проходен отвор."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:5418
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:5447
 #, c-format
 msgid "Footprint %s pad %s is not marked as multilayer, but is a TH pad."
 msgstr ""
 "Контактна площадка %s на отпечатък %s не е отбелязана като многослойна, но е "
 "площадка с проходен отвор."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:5447
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:5476
 #, c-format
 msgid ""
 "Loading library '%s':\n"
@@ -73099,13 +73099,13 @@ msgstr ""
 "Контактна площадка %s на отпечатък %s има квадратен отвор (все още не се "
 "поддържа)."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:5460
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:5489
 #, c-format
 msgid "Footprint %s pad %s has a square hole (not yet supported)."
 msgstr ""
 "Отпечатък %s конт. площадка %s има квадратен отвор (не все пак поддържан)."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:5490
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:5519
 #, c-format
 msgid ""
 "Loading library '%s':\n"
@@ -73116,7 +73116,7 @@ msgstr ""
 "Отпечатък %s, контактна площадка %s има завъртане на отвора от %d градуса. "
 "KiCad поддържа само завъртания на 90 градуса."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:5505
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:5534
 #, c-format
 msgid ""
 "Footprint %s pad %s has a hole-rotation of %d degrees. KiCad only supports "
@@ -73125,7 +73125,7 @@ msgstr ""
 "Отпечатък %s контактна площадка %s има завъртане на отвора от %d градуса. "
 "KiCad поддържа само завъртане на 90 градуса."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:5525
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:5554
 #, c-format
 msgid ""
 "Error loading library '%s':\n"
@@ -73134,13 +73134,13 @@ msgstr ""
 "Грешка при зареждане на библиотека '%s':\n"
 "Контактна площадка %s на отпечатък %s използва отвор от непознат вид %d."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:5539
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:5568
 #, c-format
 msgid "Footprint %s pad %s uses a hole of unknown kind %d."
 msgstr ""
 "Контактна площадка %s на отпечатък %s използва отвор от неизвестен вид %d."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:5605
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:5634
 #, c-format
 msgid ""
 "Error loading library '%s':\n"
@@ -73149,13 +73149,13 @@ msgstr ""
 "Грешка при зареждане на библиотека '%s':\n"
 "Контактна площадка %s на отпечатък %s използва неизвестна форма на площадка."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:5618
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:5647
 #, c-format
 msgid "Footprint %s pad %s uses an unknown pad shape."
 msgstr ""
 "Отпечатък %s, контактна площадка %s, използва неизвестна форма на площадка."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:5732
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:5761
 #, c-format
 msgid ""
 "Non-copper pad %s found on an Altium layer (%d) with no KiCad equivalent. It "
@@ -73164,7 +73164,7 @@ msgstr ""
 "Немедна контактна площадка %s е намерена на Altium слой (%d) без еквивалент "
 "в KiCad. Тя е преместена на KiCad слой Eco1_User."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:5760
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:5789
 #, c-format
 msgid ""
 "Loading library '%s':\n"
@@ -73175,7 +73175,7 @@ msgstr ""
 "Отпечатък %s, немедна контактна площадка %s е намерена на слой на Altium "
 "(%d) без еквивалент в KiCad. Тя е преместена на слой Eco1_User в KiCad."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:5775
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:5804
 #, c-format
 msgid ""
 "Footprint %s non-copper pad %s found on an Altium layer (%d) with no KiCad "
@@ -73184,67 +73184,67 @@ msgstr ""
 "Немедна контактна площадка %s на отпечатък %s е намерена на Altium слой (%d) "
 "без еквивалент в KiCad. Тя е преместена на KiCad слой Eco1_User."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:5803
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:5832
 #, c-format
 msgid "Non-copper pad %s is connected to a net, which is not supported."
 msgstr ""
 "Немедна контактна площадка %s е свързана към верига, което не се поддържа."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:5814
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:5843
 #, c-format
 msgid "Non-copper pad %s has a hole, which is not supported."
 msgstr "Немедна контактна площадка %s има отвор, което не се поддържа."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:5824
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:5853
 #, c-format
 msgid "Non-copper pad %s has a complex pad stack (not yet supported)."
 msgstr ""
 "Немедната контактна площадка %s има сложен набор от слоеве на площадката "
 "(все още не се поддържа)."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:5970
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:5999
 #, c-format
 msgid "Non-copper pad %s uses an unknown pad shape."
 msgstr "Немедна контактна площадка %s използва неизвестна форма на площадка."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:5983
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:6012
 msgid "Loading vias..."
 msgstr "Зареждане проходни връзки..."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:6055
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:6084
 #, c-format
 msgid ""
 "Via from layer %d to %d uses a non-copper layer, which is not supported."
 msgstr ""
 "Проходна връзка от слой %d до %d използва немеден слой, което не се поддържа."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:6125
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:6154
 msgid "Loading tracks..."
 msgstr "Зареждане пътечки..."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:6360
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:6389
 msgid "Loading unicode strings..."
 msgstr "Зареждане на Unicode низове..."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:6537
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:6566
 #, fuzzy, c-format
 msgid "Imported %d length-tuning pattern(s)."
 msgstr "Шаблони за настройка на дължината"
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:6875
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:6904
 msgid "Loading text..."
 msgstr "Зареждане текст..."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:7188
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:7217
 #, c-format
 msgid "Unknown textbox justification %d, aText %s"
 msgstr "Неизвестно подравняване на текстовото поле %d, aText %s"
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:7368
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:7397
 msgid "Loading rectangles..."
 msgstr "Зареждане на правоъгълници..."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:7643
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:7672
 msgid "Ignored a keep-out area with no restrictions."
 msgstr ""
 
@@ -76927,12 +76927,12 @@ msgstr "съществуващ пътечка"
 msgid "netclass 'Default'"
 msgstr "клас на веригата 'По подразбиране'"
 
-#: pcbnew/router/pns_kicad_iface.cpp:2054
+#: pcbnew/router/pns_kicad_iface.cpp:2077
 #, c-format
 msgid "%s is malformed."
 msgstr "%s е повреден."
 
-#: pcbnew/router/pns_kicad_iface.cpp:2057
+#: pcbnew/router/pns_kicad_iface.cpp:2080
 msgid ""
 "This zone cannot be handled by the router.\n"
 "Please verify it is not a self-intersecting polygon."
@@ -77310,7 +77310,7 @@ msgid "Drag Anyway"
 msgstr "Drag Anyway"
 
 #: pcbnew/router/router_tool.cpp:2836 pcbnew/router/router_tool.cpp:3533
-#: pcbnew/tools/pcb_point_editor.cpp:4425
+#: pcbnew/tools/pcb_point_editor.cpp:4502
 #, c-format
 msgid "(%s to commit anyway.)"
 msgstr "(%s за потвърждение въпреки това.)"
@@ -77329,7 +77329,7 @@ msgstr "Изборът не съдържа елементи с именуван�
 msgid "Nothing in the selection can be dragged."
 msgstr "Мащабирай до област, избрана чрез влачене с мишката"
 
-#: pcbnew/router/router_tool.cpp:3398 pcbnew/tools/pcb_point_editor.cpp:3884
+#: pcbnew/router/router_tool.cpp:3398 pcbnew/tools/pcb_point_editor.cpp:3947
 #, c-format
 msgid "%zu selected arc cannot move because both ends are fixed."
 msgid_plural "%zu selected arcs cannot move because both ends are fixed."
@@ -81354,7 +81354,7 @@ msgstr ""
 "Избира връзка или разширява съществуващ избор до възли, контактни площадки "
 "или цели свързвания"
 
-#: pcbnew/tools/pcb_actions.cpp:2906 pcbnew/tools/pcb_selection_tool.cpp:2208
+#: pcbnew/tools/pcb_actions.cpp:2906 pcbnew/tools/pcb_selection_tool.cpp:2232
 msgid "Unroute Selected"
 msgstr "Премахни опроводяването на избраните"
 
@@ -81364,7 +81364,7 @@ msgstr ""
 "Премахва опроводяването на избраните елементи до най-близката контактна "
 "площадка."
 
-#: pcbnew/tools/pcb_actions.cpp:2914 pcbnew/tools/pcb_selection_tool.cpp:2320
+#: pcbnew/tools/pcb_actions.cpp:2914 pcbnew/tools/pcb_selection_tool.cpp:2344
 msgid "Unroute Segment"
 msgstr "Премахни опроводяването на сегмента"
 
@@ -81895,7 +81895,7 @@ msgstr "Проектният блок няма оформление за пос�
 msgid "No groups with a linked design block are selected."
 msgstr "Приложи оформлението на свързания проектен блок към избраната група"
 
-#: pcbnew/tools/pcb_control.cpp:1572 pcbnew/tools/pcb_selection_tool.cpp:5195
+#: pcbnew/tools/pcb_control.cpp:1572 pcbnew/tools/pcb_selection_tool.cpp:5219
 msgid ""
 "Selection contains locked items. Enable 'Override locks' to operate on them."
 msgstr ""
@@ -82152,137 +82152,137 @@ msgid ""
 "Footprint items cannot be grouped separately from their parent footprint."
 msgstr "Само една конт.пл. за този модул"
 
-#: pcbnew/tools/pcb_point_editor.cpp:3012
+#: pcbnew/tools/pcb_point_editor.cpp:3030
 #, fuzzy, c-format
 msgid "The move violates DRC. (%s to commit anyway.)"
 msgstr "(%s за потвърждение въпреки това.)"
 
-#: pcbnew/tools/pcb_point_editor.cpp:3601
-#: pcbnew/tools/pcb_point_editor.cpp:3819
-#: pcbnew/tools/pcb_point_editor.cpp:3826
-#: pcbnew/tools/pcb_point_editor.cpp:3838
+#: pcbnew/tools/pcb_point_editor.cpp:3650
+#: pcbnew/tools/pcb_point_editor.cpp:3872
+#: pcbnew/tools/pcb_point_editor.cpp:3879
+#: pcbnew/tools/pcb_point_editor.cpp:3891
 #, fuzzy, c-format
 msgid "%s cannot be dragged."
 msgstr "Файлът '%s' не може да бъде създаден."
 
-#: pcbnew/tools/pcb_point_editor.cpp:3621
-#: pcbnew/tools/pcb_point_editor.cpp:3643
+#: pcbnew/tools/pcb_point_editor.cpp:3674
+#: pcbnew/tools/pcb_point_editor.cpp:3696
 #, c-format
 msgid "%s is locked. Enable 'Override locks' to move it."
 msgstr ""
 
-#: pcbnew/tools/pcb_point_editor.cpp:3734
+#: pcbnew/tools/pcb_point_editor.cpp:3787
 msgid ""
 "A locked connected item prevents the drag. Enable 'Override locks' to move "
 "it."
 msgstr ""
 
-#: pcbnew/tools/pcb_point_editor.cpp:3750
+#: pcbnew/tools/pcb_point_editor.cpp:3803
 msgid "The router is busy."
 msgstr ""
 
-#: pcbnew/tools/pcb_point_editor.cpp:3867
+#: pcbnew/tools/pcb_point_editor.cpp:3930
 #, fuzzy
 msgid "The copper in the selection cannot be dragged."
 msgstr "Мащабирай до област, избрана чрез влачене с мишката"
 
-#: pcbnew/tools/pcb_point_editor.cpp:4374
+#: pcbnew/tools/pcb_point_editor.cpp:4448
 #, fuzzy
 msgid "The move would break a geometric constraint."
 msgstr "Относителна диелектрична константа"
 
-#: pcbnew/tools/pcb_point_editor.cpp:4428
+#: pcbnew/tools/pcb_point_editor.cpp:4505
 #, fuzzy
 msgid "The move violates DRC."
 msgstr "Пътечката нарушава DRC."
 
-#: pcbnew/tools/pcb_point_editor.cpp:4539
+#: pcbnew/tools/pcb_point_editor.cpp:4616
 #, fuzzy
 msgid "The move would break a zone outline."
 msgstr "Покажи прох.отв. в контурен режим"
 
-#: pcbnew/tools/pcb_point_editor.cpp:4540
+#: pcbnew/tools/pcb_point_editor.cpp:4617
 #, fuzzy
 msgid "The move would break the board outline."
 msgstr "Създаване на контур на платката"
 
-#: pcbnew/tools/pcb_point_editor.cpp:4556
+#: pcbnew/tools/pcb_point_editor.cpp:4633
 #, fuzzy
 msgid "Drag block"
 msgstr "Плъзни блок"
 
-#: pcbnew/tools/pcb_point_editor.cpp:4558
+#: pcbnew/tools/pcb_point_editor.cpp:4635
 #, fuzzy
 msgid "Move Points"
 msgstr "Премести Точка"
 
-#: pcbnew/tools/pcb_point_editor.cpp:4608
+#: pcbnew/tools/pcb_point_editor.cpp:4685
 msgid "Zone fill failed, the move was undone."
 msgstr ""
 
-#: pcbnew/tools/pcb_point_editor.cpp:5473
+#: pcbnew/tools/pcb_point_editor.cpp:5562
 msgid "Resize Table Cells"
 msgstr "Преоразмери клетките на таблицата"
 
-#: pcbnew/tools/pcb_point_editor.cpp:5656
+#: pcbnew/tools/pcb_point_editor.cpp:5745
 msgid "Move Midpoint to Location"
 msgstr "Премести средната точка до позиция"
 
-#: pcbnew/tools/pcb_point_editor.cpp:5657
+#: pcbnew/tools/pcb_point_editor.cpp:5746
 msgid "Move Midpoint"
 msgstr "Премести средната точка"
 
-#: pcbnew/tools/pcb_point_editor.cpp:5661
+#: pcbnew/tools/pcb_point_editor.cpp:5750
 msgid "Move Corner to Location"
 msgstr "Премести Ъгъл до Местоположение"
 
-#: pcbnew/tools/pcb_point_editor.cpp:5662
+#: pcbnew/tools/pcb_point_editor.cpp:5751
 msgid "Move Corner"
 msgstr "Премести Ъгъл"
 
-#: pcbnew/tools/pcb_point_editor.cpp:6248
+#: pcbnew/tools/pcb_point_editor.cpp:6337
 msgid "Add Zone Corner"
 msgstr "Добави Зона Ъгъл"
 
-#: pcbnew/tools/pcb_point_editor.cpp:6271
+#: pcbnew/tools/pcb_point_editor.cpp:6360
 msgid "Split Segment"
 msgstr "Раздели Сегмент"
 
-#: pcbnew/tools/pcb_point_editor.cpp:6292
+#: pcbnew/tools/pcb_point_editor.cpp:6381
 msgid "Split Arc"
 msgstr "Раздели Дъга"
 
-#: pcbnew/tools/pcb_point_editor.cpp:6378
+#: pcbnew/tools/pcb_point_editor.cpp:6467
 msgid "Remove Zone Corner"
 msgstr "Премахни Зона Ъгъл"
 
-#: pcbnew/tools/pcb_point_editor.cpp:6380
+#: pcbnew/tools/pcb_point_editor.cpp:6469
 msgid "Remove Polygon Corner"
 msgstr "Премахни Многоъгълник Ъгъл"
 
-#: pcbnew/tools/pcb_point_editor.cpp:6487
+#: pcbnew/tools/pcb_point_editor.cpp:6576
 msgid "Break Zone Corner"
 msgstr "Раздели ъгъла на зоната"
 
-#: pcbnew/tools/pcb_point_editor.cpp:6489
+#: pcbnew/tools/pcb_point_editor.cpp:6578
 msgid "Break Polygon Corner"
 msgstr "Раздели ъгъла на полигона"
 
-#: pcbnew/tools/pcb_selection_tool.cpp:88
+#: pcbnew/tools/pcb_selection_tool.cpp:89
 msgid "Select"
 msgstr "Избери"
 
-#: pcbnew/tools/pcb_selection_tool.cpp:125
+#: pcbnew/tools/pcb_selection_tool.cpp:126
 #, fuzzy
 msgid "Set terminal pad"
 msgstr "3 Терминал Тип"
 
-#: pcbnew/tools/pcb_selection_tool.cpp:205
+#: pcbnew/tools/pcb_selection_tool.cpp:206
 #, fuzzy
 msgid "Net Chains..."
 msgstr "Настройки"
 
-#: pcbnew/tools/pcb_selection_tool.cpp:2370
+#: pcbnew/tools/pcb_selection_tool.cpp:2394
 msgid "Select/Expand Connection..."
 msgstr "Избери/Разшири връзката..."
 

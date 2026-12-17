@@ -17,7 +17,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kicad\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 09:39+0300\n"
+"POT-Creation-Date: 2026-12-17 16:08+0300\n"
 "PO-Revision-Date: 2026-12-17 08:10+0000\n"
 "Last-Translator: 2tama3 <2tama3@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/kicad/master-"
@@ -162,7 +162,7 @@ msgstr "OpenGL レイヤー%s を読み込み"
 
 #: 3d-viewer/3d_rendering/opengl/create_scene.cpp:1188
 #: 3d-viewer/3d_rendering/raytracing/create_scene.cpp:931
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:3792
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:3821
 msgid "Loading 3D models..."
 msgstr "3D モデルを読み込み中..."
 
@@ -1782,7 +1782,7 @@ msgstr "拡大／縮小率"
 #: pcbnew/dialogs/geom_field_helpers.cpp:45
 #: pcbnew/import_gfx/dialog_import_graphics_base.cpp:157
 #: pcbnew/microwave/microwave_polygon.cpp:140
-#: pcbnew/tools/pcb_point_editor.cpp:5665
+#: pcbnew/tools/pcb_point_editor.cpp:5754
 msgid "X:"
 msgstr "X:"
 
@@ -1804,7 +1804,7 @@ msgstr "X:"
 #: pcbnew/dialogs/geom_field_helpers.cpp:45
 #: pcbnew/import_gfx/dialog_import_graphics_base.cpp:174
 #: pcbnew/microwave/microwave_polygon.cpp:149
-#: pcbnew/tools/pcb_point_editor.cpp:5665
+#: pcbnew/tools/pcb_point_editor.cpp:5754
 msgid "Y:"
 msgstr "Y:"
 
@@ -4562,8 +4562,8 @@ msgstr "設定"
 #, c-format
 msgid "The backend '%s' this project uses is not installed."
 msgstr ""
-"このプロジェクトが使用しているバックエンド '%s' はインストールされていません"
-"。"
+"このプロジェクトが使用しているバックエンド '%s' はインストールされていませ"
+"ん。"
 
 #: common/dialogs/dialog_library_source_setup.cpp:210
 #, c-format
@@ -6540,8 +6540,8 @@ msgstr "(&S)保存して確認"
 #: common/dialogs/git/dialog_mdw_design_release.cpp:101
 #: common/dialogs/panel_mouse_settings_base.cpp:139
 #: common/dialogs/panel_mouse_settings_base.cpp:152
-#: common/dialogs/panel_mouse_settings_base.cpp:165 common/eda_shape.cpp:4724
-#: common/eda_shape.cpp:4993 eeschema/dialogs/dialog_line_properties.cpp:105
+#: common/dialogs/panel_mouse_settings_base.cpp:165 common/eda_shape.cpp:4712
+#: common/eda_shape.cpp:4981 eeschema/dialogs/dialog_line_properties.cpp:105
 #: eeschema/dialogs/dialog_shape_properties.cpp:107
 #: eeschema/dialogs/dialog_shape_properties_base.cpp:149
 #: eeschema/dialogs/dialog_sheet_properties.cpp:749
@@ -9549,7 +9549,8 @@ msgstr "各々のアイテム 色を上書き"
 msgid ""
 "Show all items in their default color even if they have specific colors set "
 "in their properties."
-msgstr "プロパティで色が設定されていた場合でも既定色ですべてのアイテムを表示する。"
+msgstr ""
+"プロパティで色が設定されていた場合でも既定色ですべてのアイテムを表示する。"
 
 #: common/dialogs/panel_color_settings_base.cpp:43
 msgid "Open Theme Folder"
@@ -11037,8 +11038,8 @@ msgstr "情報:"
 msgid "<Not defined>"
 msgstr "<未定義>"
 
-#: common/dialogs/panel_setup_netclasses.cpp:101 common/eda_shape.cpp:4713
-#: common/eda_shape.cpp:4725 common/stroke_params.cpp:43
+#: common/dialogs/panel_setup_netclasses.cpp:101 common/eda_shape.cpp:4701
+#: common/eda_shape.cpp:4713 common/stroke_params.cpp:43
 #: eeschema/dialogs/dialog_global_edit_text_and_graphics_base.cpp:368
 #: eeschema/dialogs/dialog_shape_properties_base.cpp:149
 #: eeschema/sch_bus_entry.cpp:693 eeschema/sch_line.cpp:1379
@@ -11053,7 +11054,7 @@ msgstr "<未定義>"
 msgid "Solid"
 msgstr "実線"
 
-#: common/dialogs/panel_setup_netclasses.cpp:103 common/eda_shape.cpp:4714
+#: common/dialogs/panel_setup_netclasses.cpp:103 common/eda_shape.cpp:4702
 #: common/stroke_params.cpp:44
 #: eeschema/dialogs/dialog_global_edit_text_and_graphics_base.cpp:368
 #: eeschema/sch_bus_entry.cpp:694 eeschema/sch_line.cpp:1380
@@ -11062,7 +11063,7 @@ msgstr "実線"
 msgid "Dashed"
 msgstr "破線"
 
-#: common/dialogs/panel_setup_netclasses.cpp:105 common/eda_shape.cpp:4715
+#: common/dialogs/panel_setup_netclasses.cpp:105 common/eda_shape.cpp:4703
 #: common/stroke_params.cpp:45
 #: eeschema/dialogs/dialog_global_edit_text_and_graphics_base.cpp:368
 #: eeschema/sch_bus_entry.cpp:695 eeschema/sch_line.cpp:1381
@@ -11071,7 +11072,7 @@ msgstr "破線"
 msgid "Dotted"
 msgstr "点線"
 
-#: common/dialogs/panel_setup_netclasses.cpp:107 common/eda_shape.cpp:4716
+#: common/dialogs/panel_setup_netclasses.cpp:107 common/eda_shape.cpp:4704
 #: common/stroke_params.cpp:46
 #: eeschema/dialogs/dialog_global_edit_text_and_graphics_base.cpp:368
 #: eeschema/sch_bus_entry.cpp:696 eeschema/sch_line.cpp:1382
@@ -11080,7 +11081,7 @@ msgstr "点線"
 msgid "Dash-Dot"
 msgstr "一点鎖線"
 
-#: common/dialogs/panel_setup_netclasses.cpp:109 common/eda_shape.cpp:4717
+#: common/dialogs/panel_setup_netclasses.cpp:109 common/eda_shape.cpp:4705
 #: common/stroke_params.cpp:47
 #: eeschema/dialogs/dialog_global_edit_text_and_graphics_base.cpp:368
 #: eeschema/sch_bus_entry.cpp:697 eeschema/sch_line.cpp:1383
@@ -11241,7 +11242,7 @@ msgstr "配線幅"
 msgid "Bus Thickness"
 msgstr "バス線幅"
 
-#: common/dialogs/panel_setup_netclasses_base.cpp:65 common/eda_shape.cpp:4904
+#: common/dialogs/panel_setup_netclasses_base.cpp:65 common/eda_shape.cpp:4892
 #: common/stroke_params.cpp:453 eeschema/sch_line.cpp:1103
 #: eeschema/sch_line.cpp:1439 eeschema/sch_tablecell.cpp:503
 #: pcbnew/pcb_tablecell.cpp:417 pcbnew/pcb_textbox.cpp:1108
@@ -11472,8 +11473,8 @@ msgid ""
 "previous step.  Any tables that cannot be imported will be created with the "
 "default KiCad libraries."
 msgstr ""
-"ライブラリテーブルは、前の手順で選択した版数からインポートされます。"
-"インポートできないテーブルは、既定のKiCadライブラリを使用して作成されます。"
+"ライブラリテーブルは、前の手順で選択した版数からインポートされます。インポー"
+"トできないテーブルは、既定のKiCadライブラリを使用して作成されます。"
 
 #: common/dialogs/panel_startwizard_libraries_base.cpp:53
 msgid "Migrate built-in libraries to the latest version (recommended)"
@@ -11942,7 +11943,7 @@ msgstr "ライン"
 
 #: common/drawing_sheet/ds_data_item.cpp:369
 #: common/drawing_sheet/ds_draw_item.cpp:120 common/eda_shape.cpp:1646
-#: common/eda_shape.cpp:4701 common/tool/actions.cpp:410
+#: common/eda_shape.cpp:4689 common/tool/actions.cpp:410
 #: eeschema/dialogs/dialog_label_properties_base.cpp:200
 #: eeschema/sch_label.cpp:2706
 #: pcbnew/dialogs/dialog_dimension_properties_base.cpp:45
@@ -12594,15 +12595,15 @@ msgstr "ナンバーボックス"
 msgid "Rect"
 msgstr "矩形"
 
-#: common/eda_shape.cpp:496 common/eda_shape.cpp:1643 common/eda_shape.cpp:4702
+#: common/eda_shape.cpp:496 common/eda_shape.cpp:1643 common/eda_shape.cpp:4690
 #: eeschema/symbol_editor/toolbars_symbol_editor.cpp:105
 #: eeschema/toolbars_sch_editor.cpp:141 gerbview/gerber_draw_item.cpp:226
 #: pcbnew/toolbars_footprint_editor.cpp:146 pcbnew/toolbars_pcb_editor.cpp:263
 msgid "Arc"
 msgstr "円弧"
 
-#: common/eda_shape.cpp:497 common/eda_shape.cpp:1642 common/eda_shape.cpp:4703
-#: common/eda_shape.cpp:4995
+#: common/eda_shape.cpp:497 common/eda_shape.cpp:1642 common/eda_shape.cpp:4691
+#: common/eda_shape.cpp:4983
 #: eeschema/dialogs/dialog_label_properties_base.cpp:194
 #: eeschema/dialogs/dialog_line_properties.cpp:108
 #: eeschema/dialogs/dialog_shape_properties.cpp:110 eeschema/sch_label.cpp:2704
@@ -12621,16 +12622,16 @@ msgstr "円"
 msgid "Bezier Curve"
 msgstr "ベジェ曲線"
 
-#: common/eda_shape.cpp:499 common/eda_shape.cpp:1645 common/eda_shape.cpp:4704
+#: common/eda_shape.cpp:499 common/eda_shape.cpp:1645 common/eda_shape.cpp:4692
 msgid "Polygon"
 msgstr "多角形"
 
-#: common/eda_shape.cpp:500 common/eda_shape.cpp:1648 common/eda_shape.cpp:4706
+#: common/eda_shape.cpp:500 common/eda_shape.cpp:1648 common/eda_shape.cpp:4694
 #: pcbnew/dialogs/dialog_shape_properties_base.cpp:229
 msgid "Ellipse"
 msgstr "楕円"
 
-#: common/eda_shape.cpp:501 common/eda_shape.cpp:1649 common/eda_shape.cpp:4707
+#: common/eda_shape.cpp:501 common/eda_shape.cpp:1649 common/eda_shape.cpp:4695
 #: pcbnew/dialogs/dialog_shape_properties_base.cpp:245
 msgid "Elliptical Arc"
 msgstr "楕円弧"
@@ -12655,11 +12656,11 @@ msgstr "接続線"
 msgid "Curve"
 msgstr "曲線"
 
-#: common/eda_shape.cpp:1647 common/eda_shape.cpp:4700
+#: common/eda_shape.cpp:1647 common/eda_shape.cpp:4688
 msgid "Segment"
 msgstr "セグメント"
 
-#: common/eda_shape.cpp:1660 common/eda_shape.cpp:4786
+#: common/eda_shape.cpp:1660 common/eda_shape.cpp:4774
 #: eeschema/dialogs/dialog_label_properties_base.cpp:174
 #: eeschema/dialogs/dialog_sheet_pin_properties_base.cpp:53
 #: eeschema/sch_label.cpp:2686 eeschema/sch_label.cpp:2717
@@ -12677,7 +12678,7 @@ msgid "Shape"
 msgstr "形状"
 
 #: common/eda_shape.cpp:1666 common/eda_shape.cpp:1675
-#: common/eda_shape.cpp:4813 pcbnew/dialogs/dialog_grid_item_properties.cpp:168
+#: common/eda_shape.cpp:4801 pcbnew/dialogs/dialog_grid_item_properties.cpp:168
 #: pcbnew/dialogs/dialog_shape_properties.cpp:1215
 #: pcbnew/dialogs/dialog_shape_properties.cpp:1231 pcbnew/pcb_shape.cpp:2179
 #: pcbnew/pcb_track.cpp:2803
@@ -12694,20 +12695,20 @@ msgid "Length"
 msgstr "長さ"
 
 #: common/eda_shape.cpp:1673 common/eda_shape.cpp:1721
-#: common/eda_shape.cpp:4914 pcbnew/dialogs/dialog_shape_properties.cpp:1193
+#: common/eda_shape.cpp:4902 pcbnew/dialogs/dialog_shape_properties.cpp:1193
 #: pcbnew/pcb_barcode.cpp:648 pcbnew/pcb_text.cpp:357
 #: pcbnew/pcb_textbox.cpp:568 pcbnew/pcb_track.cpp:2805
 msgid "Angle"
 msgstr "角度"
 
 #: common/eda_shape.cpp:1684 common/eda_shape.cpp:1691
-#: common/eda_shape.cpp:4871 pcbnew/dialogs/dialog_shape_properties.cpp:1260
+#: common/eda_shape.cpp:4859 pcbnew/dialogs/dialog_shape_properties.cpp:1260
 #: pcbnew/dialogs/dialog_shape_properties.cpp:1274
 msgid "Major Radius"
 msgstr "主半径"
 
 #: common/eda_shape.cpp:1685 common/eda_shape.cpp:1692
-#: common/eda_shape.cpp:4877 pcbnew/dialogs/dialog_shape_properties.cpp:1262
+#: common/eda_shape.cpp:4865 pcbnew/dialogs/dialog_shape_properties.cpp:1262
 #: pcbnew/dialogs/dialog_shape_properties.cpp:1276
 msgid "Minor Radius"
 msgstr "小半径"
@@ -12729,7 +12730,7 @@ msgstr "端角"
 msgid "Points"
 msgstr "ポイント"
 
-#: common/eda_shape.cpp:1710 common/eda_shape.cpp:4831 common/eda_text.cpp:1446
+#: common/eda_shape.cpp:1710 common/eda_shape.cpp:4819 common/eda_text.cpp:1446
 #: eeschema/sch_bitmap.cpp:253 eeschema/sch_bitmap.cpp:418
 #: eeschema/sch_field.cpp:1924 eeschema/sch_tablecell.cpp:498
 #: eeschema/sch_tablecell.cpp:507 eeschema/sch_text.cpp:818
@@ -12749,7 +12750,7 @@ msgstr "ポイント"
 msgid "Width"
 msgstr "幅"
 
-#: common/eda_shape.cpp:1711 common/eda_shape.cpp:4837 common/eda_text.cpp:1451
+#: common/eda_shape.cpp:1711 common/eda_shape.cpp:4825 common/eda_text.cpp:1451
 #: eeschema/sch_bitmap.cpp:255 eeschema/sch_bitmap.cpp:422
 #: eeschema/sch_field.cpp:1925 eeschema/sch_tablecell.cpp:499
 #: eeschema/sch_tablecell.cpp:508 eeschema/sch_text.cpp:819
@@ -12764,35 +12765,35 @@ msgstr "幅"
 msgid "Height"
 msgstr "高さ"
 
-#: common/eda_shape.cpp:4705
+#: common/eda_shape.cpp:4693
 msgid "Bezier"
 msgstr "ベジェ曲線"
 
-#: common/eda_shape.cpp:4726
+#: common/eda_shape.cpp:4714
 #: eeschema/dialogs/dialog_shape_properties_base.cpp:149
 #: eeschema/sch_shape.cpp:807
 #: pcbnew/dialogs/dialog_shape_properties_base.cpp:315 pcbnew/zone.cpp:2530
 msgid "Hatch"
 msgstr "ハッチ"
 
-#: common/eda_shape.cpp:4727
+#: common/eda_shape.cpp:4715
 #: eeschema/dialogs/dialog_shape_properties_base.cpp:149
 #: pcbnew/dialogs/dialog_shape_properties_base.cpp:315
 msgid "Reverse Hatch"
 msgstr "逆ハッチ"
 
-#: common/eda_shape.cpp:4728
+#: common/eda_shape.cpp:4716
 #: eeschema/dialogs/dialog_shape_properties_base.cpp:149
 #: pcbnew/dialogs/dialog_shape_properties_base.cpp:315
 msgid "Cross-hatch"
 msgstr "クロスハッチ"
 
-#: common/eda_shape.cpp:4784 eeschema/sch_shape.cpp:880
+#: common/eda_shape.cpp:4772 eeschema/sch_shape.cpp:880
 #: eeschema/sch_shape.cpp:914
 msgid "Shape Properties"
 msgstr "形状のプロパティ"
 
-#: common/eda_shape.cpp:4790 eeschema/sch_line.cpp:1420
+#: common/eda_shape.cpp:4778 eeschema/sch_line.cpp:1420
 #: eeschema/sch_shape.cpp:894 eeschema/sch_table.cpp:697
 #: eeschema/sch_tablecell.cpp:492 pcbnew/pcb_shape.cpp:2167
 #: pcbnew/pcb_table.cpp:1105 pcbnew/pcb_tablecell.cpp:409
@@ -12800,7 +12801,7 @@ msgstr "形状のプロパティ"
 msgid "Start X"
 msgstr "始点 X"
 
-#: common/eda_shape.cpp:4795 eeschema/sch_line.cpp:1424
+#: common/eda_shape.cpp:4783 eeschema/sch_line.cpp:1424
 #: eeschema/sch_shape.cpp:896 eeschema/sch_table.cpp:700
 #: eeschema/sch_tablecell.cpp:493 pcbnew/pcb_shape.cpp:2169
 #: pcbnew/pcb_table.cpp:1108 pcbnew/pcb_tablecell.cpp:410
@@ -12808,15 +12809,15 @@ msgstr "始点 X"
 msgid "Start Y"
 msgstr "始点 Y"
 
-#: common/eda_shape.cpp:4801 pcbnew/pcb_shape.cpp:2175
+#: common/eda_shape.cpp:4789 pcbnew/pcb_shape.cpp:2175
 msgid "Center X"
 msgstr "中心 X"
 
-#: common/eda_shape.cpp:4807 pcbnew/pcb_shape.cpp:2177
+#: common/eda_shape.cpp:4795 pcbnew/pcb_shape.cpp:2177
 msgid "Center Y"
 msgstr "中心 Y"
 
-#: common/eda_shape.cpp:4819 eeschema/sch_line.cpp:1428
+#: common/eda_shape.cpp:4807 eeschema/sch_line.cpp:1428
 #: eeschema/sch_shape.cpp:898 eeschema/sch_tablecell.cpp:494
 #: pagelayout_editor/pl_properties.cpp:193
 #: pcbnew/generators/pcb_tuning_pattern.cpp:3359 pcbnew/pcb_shape.cpp:2171
@@ -12825,7 +12826,7 @@ msgstr "中心 Y"
 msgid "End X"
 msgstr "終点 X"
 
-#: common/eda_shape.cpp:4825 eeschema/sch_line.cpp:1432
+#: common/eda_shape.cpp:4813 eeschema/sch_line.cpp:1432
 #: eeschema/sch_shape.cpp:900 eeschema/sch_tablecell.cpp:495
 #: pagelayout_editor/pl_properties.cpp:198
 #: pcbnew/generators/pcb_tuning_pattern.cpp:3364 pcbnew/pcb_shape.cpp:2173
@@ -12834,25 +12835,25 @@ msgstr "終点 X"
 msgid "End Y"
 msgstr "終点 Y"
 
-#: common/eda_shape.cpp:4843 eeschema/sch_tablecell.cpp:505
+#: common/eda_shape.cpp:4831 eeschema/sch_tablecell.cpp:505
 #: eeschema/sch_textbox.cpp:778 pcbnew/pcb_tablecell.cpp:401
 #: pcbnew/pcb_textbox.cpp:1111
 msgid "Corner Radius"
 msgstr "コーナー半径"
 
-#: common/eda_shape.cpp:4883
+#: common/eda_shape.cpp:4871
 msgid "Ellipse Rotation"
 msgstr "楕円回転"
 
-#: common/eda_shape.cpp:4888
+#: common/eda_shape.cpp:4876
 msgid "Arc Start Angle"
 msgstr "円弧始点角度"
 
-#: common/eda_shape.cpp:4894
+#: common/eda_shape.cpp:4882
 msgid "Arc End Angle"
 msgstr "円弧終点角度"
 
-#: common/eda_shape.cpp:4899 common/stroke_params.cpp:457
+#: common/eda_shape.cpp:4887 common/stroke_params.cpp:457
 #: eeschema/sch_bus_entry.cpp:703 eeschema/sch_line.cpp:1447
 #: eeschema/sch_tablecell.cpp:502 eeschema/widgets/sch_properties_panel.cpp:295
 #: pagelayout_editor/pl_properties.cpp:209 pcbnew/pcb_tablecell.cpp:416
@@ -12860,17 +12861,17 @@ msgstr "円弧終点角度"
 msgid "Line Width"
 msgstr "線幅"
 
-#: common/eda_shape.cpp:4909 eeschema/sch_tablecell.cpp:504
+#: common/eda_shape.cpp:4897 eeschema/sch_tablecell.cpp:504
 #: pcbnew/pcb_shape.cpp:2128 pcbnew/pcb_tablecell.cpp:418
 #: pcbnew/pcb_textbox.cpp:1110
 msgid "Line Color"
 msgstr "線の色"
 
-#: common/eda_shape.cpp:4933
+#: common/eda_shape.cpp:4921
 msgid "Arc angle must not be zero."
 msgstr "円弧の角度は0にできません。"
 
-#: common/eda_shape.cpp:4968
+#: common/eda_shape.cpp:4956
 #: eeschema/dialogs/dialog_sheet_properties_base.cpp:233
 #: eeschema/sch_tablecell.cpp:500
 #: pcbnew/dialogs/dialog_non_copper_zones_properties_base.cpp:120
@@ -12878,18 +12879,18 @@ msgstr "円弧の角度は0にできません。"
 msgid "Fill"
 msgstr "塗りつぶし"
 
-#: common/eda_shape.cpp:4974 eeschema/sch_shape.cpp:906
+#: common/eda_shape.cpp:4962 eeschema/sch_shape.cpp:906
 #: eeschema/sch_tablecell.cpp:501 pcbnew/pcb_shape.cpp:2129
 msgid "Fill Color"
 msgstr "塗りつぶしの色"
 
-#: common/eda_shape.cpp:4994 eeschema/dialogs/dialog_line_properties.cpp:106
+#: common/eda_shape.cpp:4982 eeschema/dialogs/dialog_line_properties.cpp:106
 #: eeschema/dialogs/dialog_shape_properties.cpp:108 eeschema/sch_line.cpp:1369
 #: pcbnew/dialogs/dialog_shape_properties.cpp:1101
 msgid "Arrow"
 msgstr "塗りつぶした矢印"
 
-#: common/eda_shape.cpp:4996 eeschema/dialogs/dialog_line_properties.cpp:109
+#: common/eda_shape.cpp:4984 eeschema/dialogs/dialog_line_properties.cpp:109
 #: eeschema/dialogs/dialog_shape_properties.cpp:111 eeschema/sch_line.cpp:1371
 #: pcb_calculator/calculator_panels/panel_pth_size.cpp:255
 #: pcb_calculator/calculator_panels/panel_pth_size_base.cpp:38
@@ -12897,41 +12898,41 @@ msgstr "塗りつぶした矢印"
 msgid "Square"
 msgstr "四角形"
 
-#: common/eda_shape.cpp:4997 eeschema/dialogs/dialog_line_properties.cpp:107
+#: common/eda_shape.cpp:4985 eeschema/dialogs/dialog_line_properties.cpp:107
 #: eeschema/dialogs/dialog_shape_properties.cpp:109 eeschema/sch_line.cpp:1372
 #: pcbnew/dialogs/dialog_shape_properties.cpp:1102
 msgid "Open Arrow"
 msgstr "塗りつぶされていない矢印"
 
-#: common/eda_shape.cpp:5000 eeschema/sch_line.cpp:1453
+#: common/eda_shape.cpp:4988 eeschema/sch_line.cpp:1453
 msgid "Start Shape"
 msgstr "始点形状"
 
-#: common/eda_shape.cpp:5005 eeschema/sch_line.cpp:1457
+#: common/eda_shape.cpp:4993 eeschema/sch_line.cpp:1457
 msgid "Start Length"
 msgstr "始点長"
 
-#: common/eda_shape.cpp:5010 eeschema/sch_line.cpp:1461
+#: common/eda_shape.cpp:4998 eeschema/sch_line.cpp:1461
 msgid "Start Width"
 msgstr "始点幅"
 
-#: common/eda_shape.cpp:5015 eeschema/sch_line.cpp:1465
+#: common/eda_shape.cpp:5003 eeschema/sch_line.cpp:1465
 msgid "Start Stroke Width"
 msgstr "始点の幹の幅"
 
-#: common/eda_shape.cpp:5021 eeschema/sch_line.cpp:1470
+#: common/eda_shape.cpp:5009 eeschema/sch_line.cpp:1470
 msgid "End Shape"
 msgstr "終点形状"
 
-#: common/eda_shape.cpp:5026 eeschema/sch_line.cpp:1474
+#: common/eda_shape.cpp:5014 eeschema/sch_line.cpp:1474
 msgid "End Length"
 msgstr "終点長"
 
-#: common/eda_shape.cpp:5031 eeschema/sch_line.cpp:1478
+#: common/eda_shape.cpp:5019 eeschema/sch_line.cpp:1478
 msgid "End Width"
 msgstr "終点幅"
 
-#: common/eda_shape.cpp:5036 eeschema/sch_line.cpp:1482
+#: common/eda_shape.cpp:5024 eeschema/sch_line.cpp:1482
 msgid "End Stroke Width"
 msgstr "終点の幹の幅"
 
@@ -22066,8 +22067,8 @@ msgstr ""
 "\n"
 "部品表ツールは、設計内のすべての部品を一覧にした部品表(BOM)を作成します。\n"
 "\n"
-"このツールは外部スクリプトを使用して、目的の出力形式でを部品表(BOM)生成します"
-"。別のスクリプトを選択すると、部品表(BOM)の書式が変わります。\n"
+"このツールは外部スクリプトを使用して、目的の出力形式でを部品表(BOM)生成しま"
+"す。別のスクリプトを選択すると、部品表(BOM)の書式が変わります。\n"
 "\n"
 "部品表の生成の生成の詳細については、回路図 エディターのマニュアルに記載されて"
 "います。\n"
@@ -22075,8 +22076,8 @@ msgstr ""
 "# 2. 使用方法\n"
 "\n"
 "**部品表(BOM)ジェネレーター スクリプト**のリストからジェネレーター スクリプト"
-"を選択します。選択したジェネレーターの詳細がダイアログの右側に表示されます"
-"。\n"
+"を選択します。選択したジェネレーターの詳細がダイアログの右側に表示されま"
+"す。\n"
 "\n"
 "**生成** ボタンをクリックすると、選択したジェネレーターで部品表(BOM)ファイル"
 "を作成します。\n"
@@ -22085,22 +22086,22 @@ msgstr ""
 "インストールされた追加のスクリプトは、**+** ボタンでリストに追加できます。\n"
 "\n"
 "**注:** Windowsでは、追加のオプション **コンソール ウィンドウを表示する**があ"
-"ります。このオプションをオフにすると、部品表(BOM)ジェネレータは非表示の"
-"コンソール ウィンドウで実行され、出力はリダイレクトされてダイアログに出力され"
-"ます。このオプションをオンにすると、部品表(BOM)ジェネレータは独立した"
-"コンソール ウィンドウで実行されます。\n"
+"ります。このオプションをオフにすると、部品表(BOM)ジェネレータは非表示のコン"
+"ソール ウィンドウで実行され、出力はリダイレクトされてダイアログに出力されま"
+"す。このオプションをオンにすると、部品表(BOM)ジェネレータは独立したコンソー"
+"ル ウィンドウで実行されます。\n"
 "\n"
 "# 3.カスタムジェネレーターとコマンドライン\n"
 "\n"
 "内部的には、KiCadはデザイン内のすべてのコンポーネントに関する情報を含む中間"
-"ネットリスト ファイルをXMLフォーマットで作成します。部品表(BOM)"
-"ジェネレーター スクリプトは、中間ネットリスト ファイルを目的の出力形式に変換"
-"します。KiCadは部品表(BOM)ダイアログの一番下に入力されたコマンドラインに従っ"
-"て部品表(BOM)ジェネレーター スクリプトを実行します。\n"
+"ネットリスト ファイルをXMLフォーマットで作成します。部品表(BOM)ジェネレー"
+"ター スクリプトは、中間ネットリスト ファイルを目的の出力形式に変換します。"
+"KiCadは部品表(BOM)ダイアログの一番下に入力されたコマンドラインに従って部品表"
+"(BOM)ジェネレーター スクリプトを実行します。\n"
 "\n"
 "コマンドラインでファイル名のパラメータを受け付けます。各書式設定パラメーター"
-"は、プロジェクト固有のパスまたはファイル名に置き換えられます。対応している"
-"パラメーターは次のとおりです。\n"
+"は、プロジェクト固有のパスまたはファイル名に置き換えられます。対応しているパ"
+"ラメーターは次のとおりです。\n"
 "\n"
 " * `%I`: 部品表(BOM)ジェネレーターへの入力である中間ネットリスト ファイルの絶"
 "対パスとファイル名\n"
@@ -22112,8 +22113,8 @@ msgstr ""
 "KiCad はコマンドラインに適切な拡張子を自動的に追加しようとしますが、 拡張子は"
 "手動で追加する必要があるかもしれません。\n"
 "\n"
-"Pythonは部品表(BOM)ジェネレータ スクリプトに推奨されるツールですが、他の"
-"ツールも使用できます。\n"
+"Pythonは部品表(BOM)ジェネレータ スクリプトに推奨されるツールですが、他のツー"
+"ルも使用できます。\n"
 "\n"
 "## Pythonスクリプトのコマンドラインの例\n"
 "\n"
@@ -22123,13 +22124,13 @@ msgstr ""
 "python <スクリプトファイル名> <入力ファイル名> <出力ファイル名>\n"
 "```\n"
 "\n"
-"Windowsでは、CSV 部品表(BOM)に使うジェネレーター スクリプトが `C:\\Users\\u"
-"sername\\kicad\\my_python_script.py` の場合、コマンドラインは以下のようになり"
-"ます。\n"
+"Windowsでは、CSV 部品表(BOM)に使うジェネレーター スクリプトが `C:"
+"\\Users\\username\\kicad\\my_python_script.py` の場合、コマンドラインは以下の"
+"ようになります。\n"
 "\n"
 "```\n"
-"python.exe C:\\Users\\username\\kicad\\my_python_script.py \"%I\" "
-"\"%O.csv\"\n"
+"python.exe C:\\Users\\username\\kicad\\my_python_script.py \"%I\" \"%O."
+"csv\"\n"
 "```\n"
 "\n"
 "Linuxでは、CSV 部品表(BOM)に使うジェネレーター スクリプトが `/home/username/"
@@ -25884,7 +25885,8 @@ msgstr "最小ライン幅:"
 msgid ""
 "Selection of the default pen thickness used to draw items, when their "
 "thickness is set to 0."
-msgstr "太さが0に設定されている場合、アイテムを描画する既定のペンの太さを選択します。"
+msgstr ""
+"太さが0に設定されている場合、アイテムを描画する既定のペンの太さを選択します。"
 
 #: eeschema/dialogs/dialog_plot_schematic_base.cpp:135
 #: pcbnew/dialogs/dialog_plot_base.cpp:431
@@ -33904,8 +33906,8 @@ msgid ""
 "Easy-PC component '%s' in '%s' has no default package and its packages "
 "number the pins differently; its pins are left unnumbered."
 msgstr ""
-"Easy-PC のコンポーネント '%s' ('%s' 内) には既定のパッケージがなく、"
-"パッケージごとにピンの番号が異なるため、ピンに番号を付けれません。"
+"Easy-PC のコンポーネント '%s' ('%s' 内) には既定のパッケージがなく、パッケー"
+"ジごとにピンの番号が異なるため、ピンに番号を付けれません。"
 
 #: eeschema/sch_io/easypc/sch_io_easypc.cpp:214
 #, c-format
@@ -36557,12 +36559,11 @@ msgid ""
 "\n"
 "Do you wish to continue?"
 msgstr ""
-"読み込まれた回路図ファイルには古い版数の階層シートが含まれているため、 "
-"シンボル インスタンス データが欠落しています。  このため、回路図内の読み込ま"
-"れたすべてのシンボルに既定のインスタンス設定を使用するか、ライブラリの"
-"シンボルの設定にフォールバックします。  この回路図ファイルを使用する"
-"プロジェクトを読み込み、最新のファイル 版数に保存すると、この問題は解決します"
-"。\n"
+"読み込まれた回路図ファイルには古い版数の階層シートが含まれているため、 シンボ"
+"ル インスタンス データが欠落しています。  このため、回路図内の読み込まれたす"
+"べてのシンボルに既定のインスタンス設定を使用するか、ライブラリのシンボルの設"
+"定にフォールバックします。  この回路図ファイルを使用するプロジェクトを読み込"
+"み、最新のファイル 版数に保存すると、この問題は解決します。\n"
 "\n"
 "続けますか?"
 
@@ -39770,8 +39771,8 @@ msgid ""
 "Enabled by default for multiunit parts with interchangeable units."
 msgstr ""
 "同期ピン編集モード\n"
-"有効の場合、すべての変更 (ピン番号を除く) を他のユニットにも同時に適用します"
-"。\n"
+"有効の場合、すべての変更 (ピン番号を除く) を他のユニットにも同時に適用しま"
+"す。\n"
 "ユニットが交換可能な部品では既定で有効です。"
 
 #: eeschema/tools/sch_actions.cpp:409 eeschema/tools/sch_actions.cpp:1518
@@ -40919,7 +40920,7 @@ msgstr "ドラッグ"
 msgid "Move items while keeping their connections"
 msgstr "接続を維持しながらアイテムを移動する"
 
-#: eeschema/tools/sch_actions.cpp:1813 eeschema/tools/sch_move_tool.cpp:3160
+#: eeschema/tools/sch_actions.cpp:1813 eeschema/tools/sch_move_tool.cpp:3162
 #: eeschema/tools/symbol_editor_move_tool.cpp:502
 msgid "Align Items to Grid"
 msgstr "グリッドに揃える"
@@ -41472,8 +41473,8 @@ msgid ""
 "Change Symbol is not available when a design variant is active. Use Set "
 "Variant Symbol or switch to the default variant first."
 msgstr ""
-"デザインバリアントがアクティブな場合シンボルの変更は利用出来ません。"
-"バリアントシンボルの設定あるいは、既定バリアントにまずは切り替えてください。"
+"デザインバリアントがアクティブな場合シンボルの変更は利用出来ません。バリアン"
+"トシンボルの設定あるいは、既定バリアントにまずは切り替えてください。"
 
 #: eeschema/tools/sch_edit_tool.cpp:2782
 #, c-format
@@ -41956,8 +41957,8 @@ msgid "Page '%s' not found."
 msgstr "ページ '%s' が見つかりません。"
 
 #: eeschema/tools/sch_point_editor.cpp:1333
-#: pcbnew/tools/pcb_point_editor.cpp:4558
-#: pcbnew/tools/pcb_point_editor.cpp:5477
+#: pcbnew/tools/pcb_point_editor.cpp:4635
+#: pcbnew/tools/pcb_point_editor.cpp:5566
 msgid "Move Point"
 msgstr "点を移動"
 
@@ -41970,12 +41971,12 @@ msgid "Replace terminal pin"
 msgstr "端子ピンを置換"
 
 #: eeschema/tools/sch_selection_tool.cpp:205
-#: pcbnew/tools/pcb_selection_tool.cpp:162
+#: pcbnew/tools/pcb_selection_tool.cpp:163
 msgid "Terminal A"
 msgstr "終端A"
 
 #: eeschema/tools/sch_selection_tool.cpp:206
-#: pcbnew/tools/pcb_selection_tool.cpp:163
+#: pcbnew/tools/pcb_selection_tool.cpp:164
 msgid "Terminal B"
 msgstr "終端B"
 
@@ -44501,7 +44502,8 @@ msgstr ""
 msgid ""
 "Target version name or id, e.g. \"KiCad 10.0\" or \"10.0\". Defaults to the "
 "newest."
-msgstr "ターゲットの版数名やID、例:\"KiCad 10.0\" や \"10.0\"。既定値は新しいもの。"
+msgstr ""
+"ターゲットの版数名やID、例:\"KiCad 10.0\" や \"10.0\"。既定値は新しいもの。"
 
 #: kicad/cli/command_fp_downgrade.cpp:47 kicad/cli/command_pcb_downgrade.cpp:49
 #: kicad/cli/command_project_downgrade.cpp:58
@@ -44766,8 +44768,8 @@ msgid ""
 "current directory."
 msgstr ""
 "出力プロジェクトパスがstemのとき; <stem>.kicad_pro ファイルと、インポートされ"
-"たデータから <stem>.kicad_pcb ファイル <stem>.kicad_schファイルが生成されます"
-"。ディレクトリにある最初に得られたファイル名が既定値として使用されます。"
+"たデータから <stem>.kicad_pcb ファイル <stem>.kicad_schファイルが生成されま"
+"す。ディレクトリにある最初に得られたファイル名が既定値として使用されます。"
 
 #: kicad/cli/command_import.cpp:66
 msgid ""
@@ -45830,7 +45832,8 @@ msgstr "側面からレンダリングします。オプション: %s"
 #, c-format
 msgid ""
 "Image background. Options: %s. Default: transparent for PNG, opaque for JPEG"
-msgstr "画像の背景。オプション: %s。既定値: PNG の場合は透明、JPEG の場合は不透明"
+msgstr ""
+"画像の背景。オプション: %s。既定値: PNG の場合は透明、JPEG の場合は不透明"
 
 #: kicad/cli/command_pcb_render.cpp:253
 #, c-format
@@ -51125,17 +51128,17 @@ msgid ""
 "Selected cells shown with the default system's coloring choice after a table "
 "refill.\n"
 msgstr ""
-"この表は、さまざまな金属や合金の電気化学的なポテンシャルの違いを示しています"
-"。正の数値の場合、行が陽極、列が陰極となります。ガルバニック腐食は、接触中お"
-"よび特定の条件下でさまざまな金属に影響を与えます。<br>\n"
-"陽極は酸化されて侵食されますが、陰極は溶解した金属でメッキされ保護されます"
-"。<br>\n"
+"この表は、さまざまな金属や合金の電気化学的なポテンシャルの違いを示していま"
+"す。正の数値の場合、行が陽極、列が陰極となります。ガルバニック腐食は、接触中"
+"および特定の条件下でさまざまな金属に影響を与えます。<br>\n"
+"陽極は酸化されて侵食されますが、陰極は溶解した金属でメッキされ保護されます。"
+"<br>\n"
 "正の値は、行が陽極（-）、列が陰極（＋）であることを示し、寒色と暖色の色相は、"
 "行の電位をも示しています。<br>\n"
 "EN 50310は、300mV未満の電圧差を推奨しています。既知の慣行では、メインペアの間"
 "に第3の界面金属(すなわちENIG表面仕上げ)を使用します。<br>\n"
-"選択されたセルは、テーブルの再入力後に既定のシステムの色の選択で表示されます"
-"。\n"
+"選択されたセルは、テーブルの再入力後に既定のシステムの色の選択で表示されま"
+"す。\n"
 
 #: pcb_calculator/iec60664_help.h:2
 msgid ""
@@ -58196,7 +58199,7 @@ msgstr "影響:"
 
 #: pcbnew/dialogs/dialog_grid_item_properties_base.cpp:179
 #: pcbnew/dialogs/dialog_pns_settings_base.cpp:80
-#: pcbnew/router/pns_kicad_iface.cpp:3145 pcbnew/tools/edit_tool.cpp:238
+#: pcbnew/router/pns_kicad_iface.cpp:3168 pcbnew/tools/edit_tool.cpp:238
 msgid "Routing"
 msgstr "配線"
 
@@ -71560,7 +71563,8 @@ msgstr ""
 
 #: pcbnew/pcb_barcode.cpp:548
 msgid "The barcode text is empty. Enter the text to encode."
-msgstr "バーコード テキストが空欄です。 エンコードするテキストを入力してください。"
+msgstr ""
+"バーコード テキストが空欄です。 エンコードするテキストを入力してください。"
 
 #: pcbnew/pcb_barcode.cpp:561
 msgid ""
@@ -72017,8 +72021,8 @@ msgid ""
 "The board uses more layers than the %d KiCad user layers. The layers that "
 "did not fit share '%s'."
 msgstr ""
-"この基板は %d 個の KiCad ユーザーレイヤーよりも多くのレイヤーを使用しています"
-"。 収まらなかったレイヤーは '%s' を共有します。"
+"この基板は %d 個の KiCad ユーザーレイヤーよりも多くのレイヤーを使用していま"
+"す。 収まらなかったレイヤーは '%s' を共有します。"
 
 #: pcbnew/pcb_io/allegro/allegro_builder.cpp:3978
 #, c-format
@@ -72197,21 +72201,21 @@ msgstr "コンポーネントを読み込み中..."
 msgid "3D bodies are extruded from outlines drawn on layer %s."
 msgstr "%s は穴からのオフセットがレイヤー%s上で異なります。"
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:2949
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:2958
 #, fuzzy, c-format
 msgid "Building a 3D body failed: %s"
 msgstr "3Dモデルファイル %s を開くことができませんでした"
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:3213
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:3251
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:3242
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:3280
 msgid "Loading component 3D models..."
 msgstr "コンポーネントの3Dモデルを読み込み中..."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:3369
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:3476
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:3556
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:3655
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:3686
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:3398
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:3505
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:3585
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:3684
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:3715
 #, c-format
 msgid ""
 "Dimension found on an Altium layer (%d) with no KiCad equivalent. It has "
@@ -72220,55 +72224,55 @@ msgstr ""
 "Altium レイヤー (%d) にある寸法は KiCad と等価ではありません。KiCadのユーザー"
 "設計変更指示用のレイヤー1(User.ECO1)に移動しました。"
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:3712
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:3741
 msgid "Loading dimension drawings..."
 msgstr "寸法図を読み込み中..."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:3729
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:3758
 msgid "Ignored Angular dimension (not yet supported)."
 msgstr "角度寸法は無視されます (まだ対応していません)。"
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:3742
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:3771
 msgid "Ignored Datum dimension (not yet supported)."
 msgstr "無視されたデータム寸法 (まだ対応していません)。"
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:3750
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:3779
 msgid "Ignored Baseline dimension (not yet supported)."
 msgstr "基準線寸法は無視されます (まだ対応していません)。"
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:3760
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:3789
 msgid "Ignored Linear dimension (not yet supported)."
 msgstr "無視された線形寸法 (まだ対応していません)。"
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:3767
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:3796
 msgid "Ignored Radial dimension (not yet supported)."
 msgstr "半径寸法は無視されます (まだ対応していません)。"
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:3775
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:3804
 #, c-format
 msgid "Ignored dimension of kind %d (not yet supported)."
 msgstr "種別 %d の次元は無視されました。(まだ対応していません)."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:3823
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:3852
 #, c-format
 msgid "File not found: '%s'. 3D-model not imported."
 msgstr "ファイルが見つかりません: '%s' 3Dモデルは実装されていません。"
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:3979
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:4008
 msgid "Loading nets..."
 msgstr "ネットを読み込み中..."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:4000
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:4029
 #, c-format
 msgid "Altium net %zu has no name; imported as '%s'."
 msgstr "Altium ネット %zu は名前がありません; '%s'としてインポートされる 。"
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:4020
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:4326
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:4049
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:4355
 msgid "Loading polygons..."
 msgstr "多角形を読み込み中..."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:4031
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:4060
 #, c-format
 msgid ""
 "Polygon on layer '%s' has %d vertices outside the coordinate range; they "
@@ -72277,16 +72281,16 @@ msgstr ""
 "レイヤー '%s' 上の多角形に %d 個の座標範囲外の頂点がありました;それらは削除さ"
 "れました。"
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:4070
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:4099
 #, c-format
 msgid "Polygon outline count is %d, expected 1."
 msgstr "多角形のアウトライン数は%dですが、1 である必要があります。"
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:4197
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:4226
 msgid "Loading rules..."
 msgstr "ルールを読み込み中..."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:4288
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:4317
 #, c-format
 msgid ""
 "Altium rule '%s' applies to netclass '%s', which this board does not define. "
@@ -72295,11 +72299,11 @@ msgstr ""
 "Altiumルール '%s' はネットクラス '%s' に適用される；この基板では定義されてい"
 "ないため、 その制約はインポートされません。"
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:4306
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:4335
 msgid "Loading board regions..."
 msgstr "基板の領域を読み込み中..."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:4492
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:4521
 #, c-format
 msgid ""
 "Dashed outline found on an Altium layer (%d) with no KiCad equivalent. It "
@@ -72308,12 +72312,12 @@ msgstr ""
 "Altium レイヤー (%d) にある破線の外形線は KiCad と等価ではありません。KiCadの"
 "ユーザー設計変更指示用のレイヤー1(User.ECO1)レイヤーに移動しました。"
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:4534
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:4563
 #, c-format
 msgid "Ignored polygon shape of kind %d (not yet supported)."
 msgstr "種別 %d の多角形形状は無視されました。(まだ対応していません)."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:4609
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:4638
 #, c-format
 msgid ""
 "Loading library '%s':\n"
@@ -72325,7 +72329,7 @@ msgstr ""
 "価ではありません。KiCadのユーザー設計変更指示用のレイヤー1(User.ECO1)に移動し"
 "ました。"
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:4623
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:4652
 #, c-format
 msgid ""
 "Footprint %s contains a dashed outline on Altium layer (%d) with no KiCad "
@@ -72335,7 +72339,7 @@ msgstr ""
 "等価ではありません。KiCadのユーザー設計変更指示用のレイヤー1(User.ECO1)に移動"
 "しました。"
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:4666
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:4695
 #, c-format
 msgid ""
 "Error loading library '%s':\n"
@@ -72345,26 +72349,26 @@ msgstr ""
 "フットプリント %s に含まれる種別 %d の多角形形状は無視されました。(まだ対応し"
 "ていません)."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:4679
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:4708
 #, c-format
 msgid "Footprint %s contains polygon shape of kind %d (not yet supported)."
 msgstr ""
 "フットプリント %s 種別 %d の多角形形状は無視されました。(まだ対応していませ"
 "ん)."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:4868
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:4897
 msgid "Loading zone fills..."
 msgstr "ゾーンの塗りつぶしを読み込み中..."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:4938
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:4967
 msgid "Loading arcs..."
 msgstr "円弧を読み込み中..."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:5211
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:5240
 msgid "Loading pads..."
 msgstr "パッドを読み込み中..."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:5405
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:5434
 #, c-format
 msgid ""
 "Error loading library '%s':\n"
@@ -72374,14 +72378,14 @@ msgstr ""
 "フットプリント %s のパッド%s はマルチレイヤーとしてマークされていませんが、TH"
 "パッドです。"
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:5418
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:5447
 #, c-format
 msgid "Footprint %s pad %s is not marked as multilayer, but is a TH pad."
 msgstr ""
 "フットプリント %s のパッド%s はマルチレイヤーとしてマークされていませんが、TH"
 "パッドです。"
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:5447
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:5476
 #, c-format
 msgid ""
 "Loading library '%s':\n"
@@ -72390,13 +72394,13 @@ msgstr ""
 "ライブラリ '%s' の読み込み中にエラー:\n"
 "フットプリント %s の パッド '%s' は角穴を持っています(まだ対応していません)。"
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:5460
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:5489
 #, c-format
 msgid "Footprint %s pad %s has a square hole (not yet supported)."
 msgstr ""
 "フットプリント %s の パッド '%s' は角穴を持っています(まだ対応していません)。"
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:5490
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:5519
 #, c-format
 msgid ""
 "Loading library '%s':\n"
@@ -72407,7 +72411,7 @@ msgstr ""
 "フットプリント %s の パッド '%s' は %d 度回転した穴です。KiCad は 90度の回転"
 "のみ対応している。"
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:5505
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:5534
 #, c-format
 msgid ""
 "Footprint %s pad %s has a hole-rotation of %d degrees. KiCad only supports "
@@ -72416,7 +72420,7 @@ msgstr ""
 "フットプリント %s の パッド '%s' は %d 度回転した穴です。KiCad は 90度の回転"
 "のみ対応している。"
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:5525
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:5554
 #, c-format
 msgid ""
 "Error loading library '%s':\n"
@@ -72425,12 +72429,12 @@ msgstr ""
 "ライブラリ '%s' の読み込み中にエラー:\n"
 "フットプリント %s のパッド %s は未知の穴の種別 %dを使用しています。"
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:5539
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:5568
 #, c-format
 msgid "Footprint %s pad %s uses a hole of unknown kind %d."
 msgstr "フットプリント %s のパッド %s は未知の穴の種別 %dを使用しています。"
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:5605
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:5634
 #, c-format
 msgid ""
 "Error loading library '%s':\n"
@@ -72439,12 +72443,12 @@ msgstr ""
 "ライブラリ '%s' の読み込み中にエラー:\n"
 "フットプリント %s のパッド%sは不明なパッド形状を使用しています。"
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:5618
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:5647
 #, c-format
 msgid "Footprint %s pad %s uses an unknown pad shape."
 msgstr "フットプリント %s のパッド%sは不明なパッド形状を使用しています。"
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:5732
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:5761
 #, c-format
 msgid ""
 "Non-copper pad %s found on an Altium layer (%d) with no KiCad equivalent. It "
@@ -72453,7 +72457,7 @@ msgstr ""
 "非銅箔パッド %s (Altium レイヤー (%d) にある)は KiCad と等価ではありません。"
 "KiCadのユーザー設計変更指示用のレイヤー1(User.ECO1)に移動しました。"
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:5760
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:5789
 #, c-format
 msgid ""
 "Loading library '%s':\n"
@@ -72465,7 +72469,7 @@ msgstr ""
 "価ではありません。KiCadのユーザー設計変更指示用のレイヤー1(User.ECO1)に移動し"
 "ました。"
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:5775
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:5804
 #, c-format
 msgid ""
 "Footprint %s non-copper pad %s found on an Altium layer (%d) with no KiCad "
@@ -72475,33 +72479,33 @@ msgstr ""
 "価ではありません。KiCadのユーザー設計変更指示用のレイヤー1(User.ECO1)に移動し"
 "ました。"
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:5803
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:5832
 #, c-format
 msgid "Non-copper pad %s is connected to a net, which is not supported."
 msgstr "非銅箔パッド '%s' はネットに接続されています。これは対応していない。"
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:5814
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:5843
 #, c-format
 msgid "Non-copper pad %s has a hole, which is not supported."
 msgstr "非銅箔パッド '%s' には穴があります。これは対応していない。"
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:5824
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:5853
 #, c-format
 msgid "Non-copper pad %s has a complex pad stack (not yet supported)."
 msgstr ""
 "非導体パッド '%s' は複雑なパッド スタックを使用しています。(まだ対応していま"
 "せん)."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:5970
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:5999
 #, c-format
 msgid "Non-copper pad %s uses an unknown pad shape."
 msgstr "非導体のパッド %s は、不明なパッド形状を使用しています。"
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:5983
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:6012
 msgid "Loading vias..."
 msgstr "ビアを読み込み中..."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:6055
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:6084
 #, c-format
 msgid ""
 "Via from layer %d to %d uses a non-copper layer, which is not supported."
@@ -72509,33 +72513,33 @@ msgstr ""
 "レイヤー %d から %d へのビアは非導体レイヤーを使用します。これは対応していな"
 "い。"
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:6125
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:6154
 msgid "Loading tracks..."
 msgstr "配線を読み込み中..."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:6360
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:6389
 msgid "Loading unicode strings..."
 msgstr "Unicode文字列を読み込み中..."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:6537
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:6566
 #, c-format
 msgid "Imported %d length-tuning pattern(s)."
 msgstr "配線長の調整パターン %d 個をインポートした。"
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:6875
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:6904
 msgid "Loading text..."
 msgstr "テキストを読み込み中..."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:7188
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:7217
 #, c-format
 msgid "Unknown textbox justification %d, aText %s"
 msgstr "不明なテキストボックスの位置合わせ%d 、テキストは %s"
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:7368
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:7397
 msgid "Loading rectangles..."
 msgstr "矩形を読み込み中..."
 
-#: pcbnew/pcb_io/altium/altium_pcb.cpp:7643
+#: pcbnew/pcb_io/altium/altium_pcb.cpp:7672
 msgid "Ignored a keep-out area with no restrictions."
 msgstr "禁止領域を制限なく無視した。"
 
@@ -76229,12 +76233,12 @@ msgstr "既存の配線"
 msgid "netclass 'Default'"
 msgstr "ネットクラス 'Default'"
 
-#: pcbnew/router/pns_kicad_iface.cpp:2054
+#: pcbnew/router/pns_kicad_iface.cpp:2077
 #, c-format
 msgid "%s is malformed."
 msgstr "%s は不正です。"
 
-#: pcbnew/router/pns_kicad_iface.cpp:2057
+#: pcbnew/router/pns_kicad_iface.cpp:2080
 msgid ""
 "This zone cannot be handled by the router.\n"
 "Please verify it is not a self-intersecting polygon."
@@ -76546,7 +76550,8 @@ msgstr "ルーターのログを保存"
 #: pcbnew/router/router_tool.cpp:1165
 msgid ""
 "No microvia stack presets defined. Add one in Board Setup, Microvia Stacks."
-msgstr "スタック型マイクロビアが定義されていません。[基板の設定]で追加してください。"
+msgstr ""
+"スタック型マイクロビアが定義されていません。[基板の設定]で追加してください。"
 
 #: pcbnew/router/router_tool.cpp:1183
 msgid "The microvia stack preset layers are not present on this board."
@@ -76604,7 +76609,7 @@ msgid "Drag Anyway"
 msgstr "強制的にドラッグ"
 
 #: pcbnew/router/router_tool.cpp:2836 pcbnew/router/router_tool.cpp:3533
-#: pcbnew/tools/pcb_point_editor.cpp:4425
+#: pcbnew/tools/pcb_point_editor.cpp:4502
 #, c-format
 msgid "(%s to commit anyway.)"
 msgstr "(%s をとにかく確定させます。)"
@@ -76621,7 +76626,7 @@ msgstr "選択したアイテムにはドラック出来ないものを含んで
 msgid "Nothing in the selection can be dragged."
 msgstr "選択範囲内では何もドラッグできません。"
 
-#: pcbnew/router/router_tool.cpp:3398 pcbnew/tools/pcb_point_editor.cpp:3884
+#: pcbnew/router/router_tool.cpp:3398 pcbnew/tools/pcb_point_editor.cpp:3947
 #, c-format
 msgid "%zu selected arc cannot move because both ends are fixed."
 msgid_plural "%zu selected arcs cannot move because both ends are fixed."
@@ -80493,7 +80498,7 @@ msgstr ""
 "ジャンクション、パッドあるいは全体の接続への既存の選択部分の接続または拡張を"
 "選択"
 
-#: pcbnew/tools/pcb_actions.cpp:2906 pcbnew/tools/pcb_selection_tool.cpp:2208
+#: pcbnew/tools/pcb_actions.cpp:2906 pcbnew/tools/pcb_selection_tool.cpp:2232
 msgid "Unroute Selected"
 msgstr "配線を削除"
 
@@ -80501,7 +80506,7 @@ msgstr "配線を削除"
 msgid "Unroutes selected items to the nearest pad."
 msgstr "選択したアイテムから最も近いパッドまでの配線を削除します。"
 
-#: pcbnew/tools/pcb_actions.cpp:2914 pcbnew/tools/pcb_selection_tool.cpp:2320
+#: pcbnew/tools/pcb_actions.cpp:2914 pcbnew/tools/pcb_selection_tool.cpp:2344
 msgid "Unroute Segment"
 msgstr "セグメントを削除"
 
@@ -81012,7 +81017,7 @@ msgstr "デザイン ブロックには配置するレイアウトがありま�
 msgid "No groups with a linked design block are selected."
 msgstr "リンクされたデザインブロックを持つグループは選択されていません。"
 
-#: pcbnew/tools/pcb_control.cpp:1572 pcbnew/tools/pcb_selection_tool.cpp:5195
+#: pcbnew/tools/pcb_control.cpp:1572 pcbnew/tools/pcb_selection_tool.cpp:5219
 msgid ""
 "Selection contains locked items. Enable 'Override locks' to operate on them."
 msgstr ""
@@ -81267,28 +81272,28 @@ msgstr ""
 "フットプリントアイテムは親フットプリントから個別にグループ化することはできま"
 "せん。"
 
-#: pcbnew/tools/pcb_point_editor.cpp:3012
+#: pcbnew/tools/pcb_point_editor.cpp:3030
 #, fuzzy, c-format
 msgid "The move violates DRC. (%s to commit anyway.)"
 msgstr "(%s をとにかく確定させます。)"
 
-#: pcbnew/tools/pcb_point_editor.cpp:3601
-#: pcbnew/tools/pcb_point_editor.cpp:3819
-#: pcbnew/tools/pcb_point_editor.cpp:3826
-#: pcbnew/tools/pcb_point_editor.cpp:3838
+#: pcbnew/tools/pcb_point_editor.cpp:3650
+#: pcbnew/tools/pcb_point_editor.cpp:3872
+#: pcbnew/tools/pcb_point_editor.cpp:3879
+#: pcbnew/tools/pcb_point_editor.cpp:3891
 #, fuzzy, c-format
 msgid "%s cannot be dragged."
 msgstr "フィールド名 '%s' を変更できませんでした。"
 
-#: pcbnew/tools/pcb_point_editor.cpp:3621
-#: pcbnew/tools/pcb_point_editor.cpp:3643
+#: pcbnew/tools/pcb_point_editor.cpp:3674
+#: pcbnew/tools/pcb_point_editor.cpp:3696
 #, fuzzy, c-format
 msgid "%s is locked. Enable 'Override locks' to move it."
 msgstr ""
 "選択範囲にロックされたアイテムが含まれています。'ロックを無視'を有効化してか"
 "ら操作してください。"
 
-#: pcbnew/tools/pcb_point_editor.cpp:3734
+#: pcbnew/tools/pcb_point_editor.cpp:3787
 #, fuzzy
 msgid ""
 "A locked connected item prevents the drag. Enable 'Override locks' to move "
@@ -81297,110 +81302,110 @@ msgstr ""
 "選択範囲にロックされたアイテムが含まれています。'ロックを無視'を有効化してか"
 "ら操作してください。"
 
-#: pcbnew/tools/pcb_point_editor.cpp:3750
+#: pcbnew/tools/pcb_point_editor.cpp:3803
 msgid "The router is busy."
 msgstr ""
 
-#: pcbnew/tools/pcb_point_editor.cpp:3867
+#: pcbnew/tools/pcb_point_editor.cpp:3930
 #, fuzzy
 msgid "The copper in the selection cannot be dragged."
 msgstr "選択範囲内では何もドラッグできません。"
 
-#: pcbnew/tools/pcb_point_editor.cpp:4374
+#: pcbnew/tools/pcb_point_editor.cpp:4448
 #, fuzzy
 msgid "The move would break a geometric constraint."
 msgstr "幾何学的拘束を削除"
 
-#: pcbnew/tools/pcb_point_editor.cpp:4428
+#: pcbnew/tools/pcb_point_editor.cpp:4505
 #, fuzzy
 msgid "The move violates DRC."
 msgstr "配線はDRCに違反します。"
 
-#: pcbnew/tools/pcb_point_editor.cpp:4539
+#: pcbnew/tools/pcb_point_editor.cpp:4616
 #, fuzzy
 msgid "The move would break a zone outline."
 msgstr "アウトライン モードでソーンのエリアを表示"
 
-#: pcbnew/tools/pcb_point_editor.cpp:4540
+#: pcbnew/tools/pcb_point_editor.cpp:4617
 #, fuzzy
 msgid "The move would break the board outline."
 msgstr "基板外形を決定できません。"
 
-#: pcbnew/tools/pcb_point_editor.cpp:4556
+#: pcbnew/tools/pcb_point_editor.cpp:4633
 #, fuzzy
 msgid "Drag block"
 msgstr "ブロックをドラッグ"
 
-#: pcbnew/tools/pcb_point_editor.cpp:4558
+#: pcbnew/tools/pcb_point_editor.cpp:4635
 #, fuzzy
 msgid "Move Points"
 msgstr "点を移動"
 
-#: pcbnew/tools/pcb_point_editor.cpp:4608
+#: pcbnew/tools/pcb_point_editor.cpp:4685
 msgid "Zone fill failed, the move was undone."
 msgstr ""
 
-#: pcbnew/tools/pcb_point_editor.cpp:5473
+#: pcbnew/tools/pcb_point_editor.cpp:5562
 msgid "Resize Table Cells"
 msgstr "表のセルのサイズ変更"
 
-#: pcbnew/tools/pcb_point_editor.cpp:5656
+#: pcbnew/tools/pcb_point_editor.cpp:5745
 msgid "Move Midpoint to Location"
 msgstr "中点を指定の位置に移動"
 
-#: pcbnew/tools/pcb_point_editor.cpp:5657
+#: pcbnew/tools/pcb_point_editor.cpp:5746
 msgid "Move Midpoint"
 msgstr "中点を移動"
 
-#: pcbnew/tools/pcb_point_editor.cpp:5661
+#: pcbnew/tools/pcb_point_editor.cpp:5750
 msgid "Move Corner to Location"
 msgstr "角を指定の位置に移動"
 
-#: pcbnew/tools/pcb_point_editor.cpp:5662
+#: pcbnew/tools/pcb_point_editor.cpp:5751
 msgid "Move Corner"
 msgstr "角を移動"
 
-#: pcbnew/tools/pcb_point_editor.cpp:6248
+#: pcbnew/tools/pcb_point_editor.cpp:6337
 msgid "Add Zone Corner"
 msgstr "ゾーンの角を追加"
 
-#: pcbnew/tools/pcb_point_editor.cpp:6271
+#: pcbnew/tools/pcb_point_editor.cpp:6360
 msgid "Split Segment"
 msgstr "セグメントを分割"
 
-#: pcbnew/tools/pcb_point_editor.cpp:6292
+#: pcbnew/tools/pcb_point_editor.cpp:6381
 msgid "Split Arc"
 msgstr "円弧を分割"
 
-#: pcbnew/tools/pcb_point_editor.cpp:6378
+#: pcbnew/tools/pcb_point_editor.cpp:6467
 msgid "Remove Zone Corner"
 msgstr "ゾーンの角を削除"
 
-#: pcbnew/tools/pcb_point_editor.cpp:6380
+#: pcbnew/tools/pcb_point_editor.cpp:6469
 msgid "Remove Polygon Corner"
 msgstr "多角形の角を削除"
 
-#: pcbnew/tools/pcb_point_editor.cpp:6487
+#: pcbnew/tools/pcb_point_editor.cpp:6576
 msgid "Break Zone Corner"
 msgstr "ゾーンの角を切断"
 
-#: pcbnew/tools/pcb_point_editor.cpp:6489
+#: pcbnew/tools/pcb_point_editor.cpp:6578
 msgid "Break Polygon Corner"
 msgstr "多角形の角を切断"
 
-#: pcbnew/tools/pcb_selection_tool.cpp:88
+#: pcbnew/tools/pcb_selection_tool.cpp:89
 msgid "Select"
 msgstr "選択"
 
-#: pcbnew/tools/pcb_selection_tool.cpp:125
+#: pcbnew/tools/pcb_selection_tool.cpp:126
 msgid "Set terminal pad"
 msgstr "ターミナルパッドを設定"
 
-#: pcbnew/tools/pcb_selection_tool.cpp:205
+#: pcbnew/tools/pcb_selection_tool.cpp:206
 msgid "Net Chains..."
 msgstr "ネット チェーン..."
 
-#: pcbnew/tools/pcb_selection_tool.cpp:2370
+#: pcbnew/tools/pcb_selection_tool.cpp:2394
 msgid "Select/Expand Connection..."
 msgstr "接続を選択/拡張…"
 
