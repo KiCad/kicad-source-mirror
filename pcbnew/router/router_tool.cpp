@@ -2472,21 +2472,22 @@ int ROUTER_TOOL::SpreadTracks( const TOOL_EVENT& aEvent )
 
     PNS::ITEM_SET trackItems;
 
-    auto loadTrackItems =
-            [&]()
-            {
-                for( EDA_ITEM* item : curSelection.GetItemsSortedBySelectionOrder() )
-                {
-                    if( item->Type() == PCB_TRACE_T || item->Type() == PCB_ARC_T )
-                    {
-                        auto       bitem = static_cast<BOARD_CONNECTED_ITEM*>( item );
-                        PNS::ITEM* ritem = m_router->GetWorld()->FindItemByParent( bitem );
+    auto loadTrackItems = [&]()
+    {
+        trackItems.Clear();
 
-                        if( ritem )
-                            trackItems.Add( ritem );
-                    }
-                }
-            };
+        for( EDA_ITEM* item : curSelection.GetItemsSortedBySelectionOrder() )
+        {
+            if( item->Type() == PCB_TRACE_T || item->Type() == PCB_ARC_T )
+            {
+                auto       bitem = static_cast<BOARD_CONNECTED_ITEM*>( item );
+                PNS::ITEM* ritem = m_router->GetWorld()->FindItemByParent( bitem );
+
+                if( ritem )
+                    trackItems.Add( ritem );
+            }
+        }
+    };
 
     loadTrackItems();
 
@@ -2522,7 +2523,7 @@ int ROUTER_TOOL::SpreadTracks( const TOOL_EVENT& aEvent )
         else if( evt->Action() == TA_UNDO_REDO_PRE )
         {
             m_router->ClearWorld();
-            loadTrackItems();
+            trackItems.Clear();
         }
         else if( evt->Action() == TA_UNDO_REDO_POST
                  || ( evt->Action() == TA_MODEL_CHANGE && !isWorldInSync() ) )
@@ -2560,6 +2561,8 @@ int ROUTER_TOOL::SpreadTracks( const TOOL_EVENT& aEvent )
                     m_cancelled = true;
                     break;
                 }
+
+                frame->UndoRedoBlock( true );
             }
         }
         else if( evt->IsClick( BUT_RIGHT ) )
@@ -2612,6 +2615,7 @@ int ROUTER_TOOL::SpreadTracks( const TOOL_EVENT& aEvent )
 
     m_startItem = nullptr;
 
+    frame->UndoRedoBlock( false );
     setSelectableItemMask( PNS::ITEM::ANY_T );
     controls->ForceCursorPosition( false );
     highlightNets( false );
