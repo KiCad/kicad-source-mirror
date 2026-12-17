@@ -80,6 +80,8 @@ GENERATOR_TOOL::GENERATOR_TOOL() :
 
 GENERATOR_TOOL::~GENERATOR_TOOL()
 {
+    PROPERTY_MANAGER::Instance().UnregisterListeners( TYPE_HASH( PCB_GENERATOR ) );
+    PROPERTY_MANAGER::Instance().UnregisterListeners( TYPE_HASH( BOARD_ITEM ) );
 }
 
 
