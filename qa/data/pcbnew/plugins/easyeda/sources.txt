@@ -16,3 +16,12 @@ SCH_ESP32-PICO-D4 smart watch_2023-09-02.json
 
 License: CC-BY-NC-SA 3.0
 Link: https://oshwlab.com/oshwlab/ESP32-PICO-D4-smart-watch
+---------------------------------------------------------------------
+
+
+Project: TRX Raisin 1.0
+
+File: PCB_TRX Raisin 1.0.json
+
+License: GPL-3.0
+Link: https://oshwlab.com/ban.relayer/trx-raisin-1-0

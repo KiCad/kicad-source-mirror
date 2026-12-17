@@ -41,6 +41,23 @@ struct EASYEDA_IMPORT_FIXTURE
 };
 
 
+// TRX Raisin parks a toroid outline 2 m off the board, which import centring pushes past the int range
+struct IGNORE_OVERFLOW_ASSERT
+{
+    IGNORE_OVERFLOW_ASSERT() : m_prevHandler( wxSetAssertHandler( &handler ) ) {}
+    ~IGNORE_OVERFLOW_ASSERT() { wxSetAssertHandler( m_prevHandler ); }
+
+    static void handler( const wxString& aFile, int aLine, const wxString& aFunc, const wxString& aCond,
+                         const wxString& aMsg )
+    {
+        if( aFunc != wxS( "kimathLogOverflow" ) )
+            KI_TEST::wxAssertThrower( aFile, aLine, aFunc, aCond, aMsg );
+    }
+
+    wxAssertHandler_t m_prevHandler;
+};
+
+
 BOOST_FIXTURE_TEST_SUITE( EasyedaImport, EASYEDA_IMPORT_FIXTURE )
 
 
@@ -59,6 +76,38 @@ BOOST_AUTO_TEST_CASE( BoardLoadImportsDefaultClearance )
 
     BOOST_CHECK_EQUAL( defaultNetclass->GetClearance(), PCB_IO_EASYEDA_PARSER( nullptr ).ScaleSize( 0.6 ) );
     BOOST_CHECK( board->m_LegacyNetclassesLoaded );
+}
+
+
+BOOST_AUTO_TEST_CASE( OddCopperLayerCountReloads )
+{
+    wxString dataPath =
+            wxString::FromUTF8( KI_TEST::GetPcbnewTestDataDir() + "plugins/easyeda/PCB_TRX Raisin 1.0.json" );
+
+    IO_RELEASER<PCB_IO> plugin( PCB_IO_MGR::FindPlugin( PCB_IO_MGR::EASYEDA ) );
+    BOOST_REQUIRE( plugin );
+
+    std::unique_ptr<BOARD> board;
+
+    {
+        IGNORE_OVERFLOW_ASSERT guard;
+        board = plugin->LoadBoard( dataPath, nullptr );
+    }
+
+    BOOST_REQUIRE( board );
+
+    // Inner3 is the highest enabled inner layer
+    BOOST_CHECK_EQUAL( board->GetCopperLayerCount(), 6 );
+
+    std::filesystem::path path = std::filesystem::temp_directory_path() / "easyeda_odd_copper_layers.kicad_pcb";
+    KI_TEST::DumpBoardToFile( *board, path );
+
+    {
+        IGNORE_OVERFLOW_ASSERT guard;
+        BOOST_REQUIRE( KI_TEST::ReadBoardFromFile( path ) );
+    }
+
+    std::filesystem::remove( path );
 }
 
 
