@@ -20,6 +20,7 @@
 #include <connectivity/conn_presentation.h>
 #include <netclass.h>
 #include <sch_item.h>
+#include <connectivity/conn_bus.h>
 #include <connectivity/conn_facade.h>
 #include <advanced_config.h>
 #include <bus_alias.h>
@@ -74,11 +75,12 @@ std::optional<wxString> SCH_CONNECTIVITY::AppendConnectionInfo(
                 wxString group;
                 std::vector<wxString> members;
 
-                if( NET_SETTINGS::ParseBusGroup( localName, &group, &members ) )
+                if( NET_SETTINGS::ParseBusGroup( UnescapeString( localName ), &group, &members ) )
                 {
                     for( const wxString& member : members )
                     {
-                        if( const auto memberAlias = schematic->GetBusAlias( member ) )
+                        // Match the engine's alias lookup so the panel lists only aliases it expanded
+                        if( const auto memberAlias = schematic->GetBusAlias( BusAliasKey( member ) ) )
                             appendAlias( memberAlias );
                     }
                 }

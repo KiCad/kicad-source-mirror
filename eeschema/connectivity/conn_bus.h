@@ -40,6 +40,13 @@ namespace SCH_CONNECTIVITY
 using BUS_ALIASES = std::map<wxString, std::vector<wxString>>;
 
 /**
+ * Return the alias name a parsed bus group member refers to.
+ *
+ * Group members carry CTX_NETNAME and space escapes while alias names are stored unescaped.
+ */
+wxString BusAliasKey( const wxString& aMember );
+
+/**
  * The parsed form of one bus text.
  *
  * The flat leaves define the electrical members. The tree keeps nested buses for presentation only.

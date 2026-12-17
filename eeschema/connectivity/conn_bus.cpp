@@ -55,9 +55,7 @@ private:
     bool expandMember( const wxString& aText, const wxString& aPrefix, const std::vector<wxString>& aPath,
                        std::vector<BUS_SCHEMA::NODE>& aMembers )
     {
-        wxString key = UnescapeString( aText );
-        key.Replace( "\\ ", " " );
-        key = key.Strip( wxString::both );
+        const wxString key = BusAliasKey( aText );
         m_schema.aliasesUsed.insert( key );
         const auto alias = m_aliases.find( key );
 
@@ -182,6 +180,13 @@ private:
     BUS_SCHEMA                                                              m_schema;
 };
 } // namespace
+
+wxString SCH_CONNECTIVITY::BusAliasKey( const wxString& aMember )
+{
+    wxString key = UnescapeString( aMember );
+    key.Replace( "\\ ", " " );
+    return key.Strip( wxString::both );
+}
 
 std::optional<SCH_CONNECTIVITY::BUS_SCHEMA> SCH_CONNECTIVITY::BUS_SCHEMA::Parse( const wxString&    aText,
                                                                                  const BUS_ALIASES& aAliases )

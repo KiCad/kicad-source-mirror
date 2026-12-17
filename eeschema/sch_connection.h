@@ -23,6 +23,7 @@
 #define _SCH_CONNECTION_H
 
 #include <memory>
+#include <set>
 #include <unordered_set>
 
 #include <wx/regex.h>
@@ -238,6 +239,8 @@ public:
 
 private:
     void recacheName();
+
+    void configureFromLabel( const wxString& aLabel, std::set<wxString>& aExpandingAliases );
 
     bool m_dirty;
 

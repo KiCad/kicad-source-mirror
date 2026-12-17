@@ -63,7 +63,7 @@ const char* const PARITY_FIXTURES[] = {
     "netlists/prefix_bus_alias/prefix_bus_alias",
     "issue9673/issue9673", "erc_directive_label_not_connected", "netlists/legacy_power/legacy_power",
     "same_local_global_power", "issue1768/issue1768", "issue18092/issue18092", "issue22864/Test_Move_Grid",
-    "issue23840/BusAndVectors"
+    "issue23840/BusAndVectors", "bus_alias_spaced/prefix_bus_alias"
 };
 
 void CheckRows( const SCH_CONNECTIVITY::DUMP_ROWS& aExpected, const SCH_CONNECTIVITY::DUMP_ROWS& aActual )

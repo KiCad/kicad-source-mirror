@@ -24,6 +24,7 @@
 #include <wx/tokenzr.h>
 
 #include <connection_graph.h>
+#include <connectivity/conn_bus.h>
 #include <sch_symbol.h>
 #include <sch_pin.h>
 #include <sch_screen.h>
@@ -137,7 +138,24 @@ bool SCH_CONNECTION::operator!=( const SCH_CONNECTION& aOther ) const
 }
 
 
+// Group members arrive escaped ("Bus\ 1", "A{slash}B") while alias names are stored verbatim
+static std::shared_ptr<BUS_ALIAS> getGroupMemberAlias( CONNECTION_GRAPH* aGraph, const wxString& aMember )
+{
+    if( std::shared_ptr<BUS_ALIAS> alias = aGraph->GetBusAlias( aMember ) )
+        return alias;
+
+    return aGraph->GetBusAlias( SCH_CONNECTIVITY::BusAliasKey( aMember ) );
+}
+
+
 void SCH_CONNECTION::ConfigureFromLabel( const wxString& aLabel )
+{
+    std::set<wxString> expandingAliases;
+    configureFromLabel( aLabel, expandingAliases );
+}
+
+
+void SCH_CONNECTION::configureFromLabel( const wxString& aLabel, std::set<wxString>& aExpandingAliases )
 {
     m_members.clear();
 
@@ -183,24 +201,41 @@ void SCH_CONNECTION::ConfigureFromLabel( const wxString& aLabel )
 
         for( const wxString& group_member : members )
         {
+            std::shared_ptr<BUS_ALIAS> alias = getGroupMemberAlias( m_graph, group_member );
+
             // Handle alias inside bus group member list
-            if( auto alias = m_graph->GetBusAlias( group_member ) )
+            if( alias && aExpandingAliases.insert( alias->GetName() ).second )
             {
                 for( const wxString& alias_member : alias->Members() )
                 {
                     std::shared_ptr<SCH_CONNECTION> member = std::make_shared<SCH_CONNECTION>( m_parent, m_sheet );
                     member->SetPrefix( prefix );
                     member->SetGraph( m_graph );
-                    member->ConfigureFromLabel( EscapeString( alias_member, CTX_NETNAME ) );
+                    member->configureFromLabel( EscapeString( alias_member, CTX_NETNAME ), aExpandingAliases );
                     m_members.push_back( std::move( member ) );
                 }
+
+                aExpandingAliases.erase( alias->GetName() );
             }
             else
             {
                 std::shared_ptr<SCH_CONNECTION> member = std::make_shared<SCH_CONNECTION>( m_parent, m_sheet );
                 member->SetPrefix( prefix );
                 member->SetGraph( m_graph );
-                member->ConfigureFromLabel( EscapeString( group_member, CTX_NETNAME ) );
+
+                // Keep a repeated alias as one net so a cycle ends without reparsing its name
+                if( alias )
+                {
+                    member->m_type = CONNECTION_TYPE::NET;
+                    member->m_local_prefix = prefix;
+                    member->m_local_name = EscapeString( alias->GetName(), CTX_NETNAME );
+                    member->SetName( member->m_local_name );
+                }
+                else
+                {
+                    member->configureFromLabel( EscapeString( group_member, CTX_NETNAME ), aExpandingAliases );
+                }
+
                 m_members.push_back( std::move( member ) );
             }
         }
@@ -474,11 +509,11 @@ void SCH_CONNECTION::AppendInfoToMsgPanel( std::vector<MSG_PANEL_ITEM>& aList ) 
             msg.Printf( _( "Bus Alias %s Members" ), m_name );
             aList.emplace_back( msg, boost::algorithm::join( alias->Members(), " " ) );
         }
-        else if( NET_SETTINGS::ParseBusGroup( m_name, &group_name, &group_members ) )
+        else if( NET_SETTINGS::ParseBusGroup( UnescapeString( m_name ), &group_name, &group_members ) )
         {
             for( const wxString& group_member : group_members )
             {
-                if( std::shared_ptr<BUS_ALIAS> group_alias = m_graph->GetBusAlias( group_member ) )
+                if( std::shared_ptr<BUS_ALIAS> group_alias = getGroupMemberAlias( m_graph, group_member ) )
                 {
                     msg.Printf( _( "Bus Alias %s Members" ), group_alias->GetName() );
                     aList.emplace_back( msg, boost::algorithm::join( group_alias->Members(), " " ) );
