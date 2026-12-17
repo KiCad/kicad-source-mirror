@@ -31,7 +31,7 @@ DIALOG_MAP_GERBER_LAYERS_TO_PCB_BASE::DIALOG_MAP_GERBER_LAYERS_TO_PCB_BASE( wxWi
 
 	m_bSizerLayerList->Add( 0, 0, 0, wxRIGHT|wxLEFT, 10 );
 
-	m_flexLeftColumnBoxSizer = new wxFlexGridSizer( 32, 4, 0, 0 );
+	m_flexLeftColumnBoxSizer = new wxFlexGridSizer( 0, 4, 0, 0 );
 	m_flexLeftColumnBoxSizer->AddGrowableCol( 1 );
 	m_flexLeftColumnBoxSizer->SetFlexibleDirection( wxBOTH );
 	m_flexLeftColumnBoxSizer->SetNonFlexibleGrowMode( wxFLEX_GROWMODE_SPECIFIED );
@@ -42,7 +42,7 @@ DIALOG_MAP_GERBER_LAYERS_TO_PCB_BASE::DIALOG_MAP_GERBER_LAYERS_TO_PCB_BASE( wxWi
 	m_staticlineSep = new wxStaticLine( this, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxLI_VERTICAL );
 	m_bSizerLayerList->Add( m_staticlineSep, 0, wxEXPAND | wxALL, 5 );
 
-	m_flexRightColumnBoxSizer = new wxFlexGridSizer( 32, 4, 0, 0 );
+	m_flexRightColumnBoxSizer = new wxFlexGridSizer( 0, 4, 0, 0 );
 	m_flexRightColumnBoxSizer->AddGrowableCol( 1 );
 	m_flexRightColumnBoxSizer->SetFlexibleDirection( wxBOTH );
 	m_flexRightColumnBoxSizer->SetNonFlexibleGrowMode( wxFLEX_GROWMODE_SPECIFIED );
@@ -66,7 +66,7 @@ DIALOG_MAP_GERBER_LAYERS_TO_PCB_BASE::DIALOG_MAP_GERBER_LAYERS_TO_PCB_BASE( wxWi
 	m_staticTextCopperlayerCount->Wrap( -1 );
 	bSizerLyrCnt->Add( m_staticTextCopperlayerCount, 0, wxTOP|wxRIGHT|wxLEFT, 5 );
 
-	m_comboCopperLayersCount = new wxComboBox( this, wxID_ANY, _("2 Layers"), wxDefaultPosition, wxDefaultSize, 0, NULL, 0 );
+	m_comboCopperLayersCount = new wxComboBox( this, wxID_ANY, _("2 Layers"), wxDefaultPosition, wxDefaultSize, 0, NULL, wxCB_READONLY );
 	m_comboCopperLayersCount->Append( _("2 Layers") );
 	m_comboCopperLayersCount->Append( _("4 Layers") );
 	m_comboCopperLayersCount->Append( _("6 Layers") );

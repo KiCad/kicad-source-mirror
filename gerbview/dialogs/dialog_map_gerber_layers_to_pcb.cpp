@@ -17,6 +17,8 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+#include <algorithm>
+
 #include <X2_gerber_attributes.h>
 #include <gerber_file_image.h>
 #include <gerber_file_image_list.h>
@@ -56,6 +58,10 @@ DIALOG_MAP_GERBER_LAYERS_TO_PCB::DIALOG_MAP_GERBER_LAYERS_TO_PCB( GERBVIEW_FRAME
         DIALOG_MAP_GERBER_LAYERS_TO_PCB_BASE( parent )
 {
     m_Parent = parent;
+
+    // The count lives in m_exportBoardCopperLayersCount; a restored combo would show a different one
+    OptOut( m_comboCopperLayersCount );
+    ExcludeFromControlUndoRedo( m_comboCopperLayersCount );
     initDialog();
 
     // Resize the dialog
@@ -128,10 +134,6 @@ void DIALOG_MAP_GERBER_LAYERS_TO_PCB::initDialog()
         // the controls within the dialog box, and directives to set the
         // foreground color of the text of each such control to blue (to
         // indicate that the text is of a read-only nature) are disregarded.
-        // Specify a FlexGrid sizer with an appropriate number of rows
-        // and three columns.  If nb_items < 16, then the number of rows
-        // is nb_items; otherwise, the number of rows is 16 (with two
-        // separate columns of controls being used if nb_items > 16).
 
         if( ii == GERBER_DRAWLAYERS_COUNT / 2 )
             flexColumnBoxSizer = m_flexRightColumnBoxSizer;
@@ -244,6 +246,7 @@ void DIALOG_MAP_GERBER_LAYERS_TO_PCB::initDialog()
 
             // Reset the number of copper layers to the total found
             m_exportBoardCopperLayersCount = std::max( total_copper, 2 );
+            normalizeBrdLayersCount();
             m_comboCopperLayersCount->SetSelection( ( m_exportBoardCopperLayersCount / 2 ) - 1 );
         }
     }
@@ -252,15 +255,10 @@ void DIALOG_MAP_GERBER_LAYERS_TO_PCB::initDialog()
 
 void DIALOG_MAP_GERBER_LAYERS_TO_PCB::normalizeBrdLayersCount()
 {
+    m_exportBoardCopperLayersCount = std::clamp( m_exportBoardCopperLayersCount, 2, MAX_CU_LAYERS );
+
     if( ( m_exportBoardCopperLayersCount & 1 ) )
         m_exportBoardCopperLayersCount++;
-
-    if( m_exportBoardCopperLayersCount > GERBER_DRAWLAYERS_COUNT )
-        m_exportBoardCopperLayersCount = GERBER_DRAWLAYERS_COUNT;
-
-    if( m_exportBoardCopperLayersCount < 2 )
-        m_exportBoardCopperLayersCount = 2;
-
 }
 
 
