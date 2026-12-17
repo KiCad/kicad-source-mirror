@@ -38,9 +38,6 @@ namespace KI_TEST
 
     std::unique_ptr<SCHEMATIC> ReadSchematicFromStream( std::istream& aStream, PROJECT* aProject );
 
-    std::unique_ptr<SCHEMATIC> ReadSchematicFromFile( const std::string& aFilename,
-                                                      PROJECT* aProject );
-
     void LoadSchematic( SETTINGS_MANAGER& aSettingsManager, const wxString& aRelPath,
                         std::unique_ptr<SCHEMATIC>& aSchematic );
 
