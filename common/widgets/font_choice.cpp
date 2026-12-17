@@ -203,6 +203,17 @@ FONT_CHOICE::FONT_CHOICE( wxWindow* aParent, int aId, wxPoint aPosition, wxSize 
 
 FONT_CHOICE::~FONT_CHOICE()
 {
+    // ~wxComboCtrlBase would hide an open popup after our members and OnMeasureItem are gone, so
+    // close it here with our handlers detached
+    Unbind( wxEVT_KEY_DOWN, &FONT_CHOICE::OnKeyDown, this );
+    Unbind( wxEVT_CHAR_HOOK, &FONT_CHOICE::OnCharHook, this );
+    Unbind( wxEVT_COMMAND_TEXT_UPDATED, &FONT_CHOICE::OnTextCtrl, this );
+    Unbind( wxEVT_COMBOBOX_DROPDOWN, &FONT_CHOICE::OnDropDown, this );
+    Unbind( wxEVT_COMBOBOX_CLOSEUP, &FONT_CHOICE::OnCloseUp, this );
+    Unbind( wxEVT_SET_FOCUS, &FONT_CHOICE::OnSetFocus, this );
+    Unbind( wxEVT_KILL_FOCUS, &FONT_CHOICE::OnKillFocus, this );
+    Dismiss();
+
     FONT_LIST_MANAGER::Get().Unregister( this );
 }
 
