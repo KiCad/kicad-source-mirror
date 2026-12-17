@@ -27,12 +27,11 @@
 
 FAB_DRILL_MODEL::FAB_DRILL_MODEL( const BOARD& aBoard )
 {
-    for( const DRILL_SPAN& span : EnumerateDrillSpans( aBoard, true ) )
+    for( const DRILL_SPAN& span : EnumerateDrillSpans( aBoard ) )
     {
         DRILL_QUERY query;
         query.m_Span = span;
         query.m_MergePTHNPTH = true;
-        query.m_PadMachining = true;
 
         FAB_DRILL_LAYER layer;
         layer.m_Span = span;

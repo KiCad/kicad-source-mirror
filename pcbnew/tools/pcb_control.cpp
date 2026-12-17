@@ -2039,20 +2039,19 @@ bool PCB_CONTROL::placeBoardItems( BOARD_COMMIT* aCommit, std::vector<BOARD_ITEM
     // copy apart from its siblings. Carry the names handed out in this batch alongside it.
     std::set<wxString> claimedZoneNames;
 
-    auto zoneNameInUse =
-            [&]( const wxString& aName )
-            {
-                if( claimedZoneNames.contains( aName ) )
-                    return true;
+    auto zoneNameInUse = [&]( const wxString& aName )
+    {
+        if( claimedZoneNames.contains( aName ) )
+            return true;
 
-                for( const ZONE* zone : board()->Zones() )
-                {
-                    if( zone->GetZoneName() == aName )
-                        return true;
-                }
+        for( const ZONE* zone : board()->Zones() )
+        {
+            if( zone->GetZoneName() == aName )
+                return true;
+        }
 
-                return false;
-            };
+        return false;
+    };
 
     for( BOARD_ITEM* item : aItems )
     {

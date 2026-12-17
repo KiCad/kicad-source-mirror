@@ -351,6 +351,131 @@ BOOST_AUTO_TEST_CASE( DualBackdrillSameViaCamOutputs )
 }
 
 
+// Regression test for https://gitlab.com/kicad/code/kicad/-/issues/26309
+// A backdrilled through-hole pad reached IPC-2581 and ODB++ but was dropped from the NC drill
+// output, so the fabricator was silently given drill data that did not match the design.
+BOOST_AUTO_TEST_CASE( PadBackdrillCamOutputs )
+{
+    KI_TEST::SCOPED_TEMP_DIR tempDir( wxT( "kicad_backdrill_cam_pad" ) );
+    wxFileName               boardFile( tempDir.PathStr(), wxT( "pad_backdrill_board.kicad_pcb" ) );
+
+    BOARD board;
+    board.SetCopperLayerCount( 4 );
+    board.SetFileName( boardFile.GetFullPath() );
+
+    FOOTPRINT* footprint = new FOOTPRINT( &board );
+    footprint->SetPosition( VECTOR2I( 0, 0 ) );
+    board.Add( footprint );
+
+    PAD* pad = new PAD( footprint );
+    pad->SetPadstackMode( PADSTACK::MODE::NORMAL );
+    pad->SetAttribute( PAD_ATTRIB::PTH );
+    pad->SetLayerSet( PAD::PTHMask() );
+    pad->SetPosition( VECTOR2I( pcbIUScale.mmToIU( 5.0 ), 0 ) );
+    pad->SetShape( PADSTACK::ALL_LAYERS, PAD_SHAPE::CIRCLE );
+    pad->SetSize( PADSTACK::ALL_LAYERS, VECTOR2I( pcbIUScale.mmToIU( 2.0 ), pcbIUScale.mmToIU( 2.0 ) ) );
+    pad->SetDrillSize( VECTOR2I( pcbIUScale.mmToIU( 1.475 ), pcbIUScale.mmToIU( 1.475 ) ) );
+    pad->SetTertiaryDrillSize( VECTOR2I( pcbIUScale.mmToIU( 2.0 ), pcbIUScale.mmToIU( 2.0 ) ) );
+    pad->SetTertiaryDrillStartLayer( B_Cu );
+    pad->SetTertiaryDrillEndLayer( B_Cu );
+    footprint->Add( pad );
+
+    // A via backdrilled over the same span, so the pad has to share the span's drill file
+    PCB_VIA* via = new PCB_VIA( &board );
+    via->SetPadstackMode( PADSTACK::MODE::NORMAL );
+    via->SetPosition( VECTOR2I( 0, 0 ) );
+    via->SetLayerPair( F_Cu, B_Cu );
+    via->SetDrill( pcbIUScale.mmToIU( 0.60 ) );
+    via->SetWidth( PADSTACK::ALL_LAYERS, pcbIUScale.mmToIU( 1.10 ) );
+    via->SetTertiaryDrillSize( pcbIUScale.mmToIU( 1.20 ) );
+    via->SetTertiaryDrillStartLayer( B_Cu );
+    via->SetTertiaryDrillEndLayer( B_Cu );
+    board.Add( via );
+
+    EXCELLON_WRITER excellon( &board );
+    excellon.SetOptions( false, false, VECTOR2I( 0, 0 ), false );
+    excellon.SetFormat( true );
+    BOOST_REQUIRE( excellon.CreateDrillandMapFilesSet( tempDir.PathStr(), true, false, nullptr ) );
+
+    wxFileName backdrillFile( tempDir.PathStr(), wxT( "pad_backdrill_board_Backdrills_Drill_4_4.drl" ) );
+    BOOST_REQUIRE( backdrillFile.FileExists() );
+
+    wxFFile  excellonStream( backdrillFile.GetFullPath(), wxT( "rb" ) );
+    wxString excellonContents;
+    BOOST_REQUIRE( excellonStream.ReadAll( &excellonContents ) );
+    BOOST_CHECK_MESSAGE( excellonContents.Contains( wxT( "C2.000" ) ),
+                         "The pad backdrill should be written to the span's drill file" );
+    BOOST_CHECK_MESSAGE( excellonContents.Contains( wxT( "C1.200" ) ),
+                         "The via backdrill should still share the span's drill file" );
+    BOOST_CHECK( excellonContents.Contains( wxT( "X5.0Y0.0" ) ) );
+    excellonStream.Close();
+
+    GERBER_WRITER gerber( &board );
+    gerber.SetOptions( VECTOR2I( 0, 0 ) );
+    gerber.SetFormat( 6 );
+    BOOST_REQUIRE( gerber.CreateDrillandMapFilesSet( tempDir.PathStr(), true, false, false, nullptr ) );
+
+    wxFileName gerberFile( tempDir.PathStr(), wxT( "pad_backdrill_board_Backdrills_Drill_4_4-drl.gbr" ) );
+    BOOST_REQUIRE( gerberFile.FileExists() );
+
+    wxFFile  gerberStream( gerberFile.GetFullPath(), wxT( "rb" ) );
+    wxString gerberContents;
+    BOOST_REQUIRE( gerberStream.ReadAll( &gerberContents ) );
+    BOOST_CHECK( gerberContents.Contains( wxT( "C,2.000000" ) ) );
+    BOOST_CHECK( gerberContents.Contains( wxT( "C,1.200000" ) ) );
+    gerberStream.Close();
+}
+
+
+// A pad keeps its backdrill layers when its footprint is placed on a shallower board, and an
+// endpoint outside the stackup must not reach the drill files as a layer the board lacks.
+BOOST_AUTO_TEST_CASE( OffStackPadBackdrillIsSkipped )
+{
+    KI_TEST::SCOPED_TEMP_DIR tempDir( wxT( "kicad_backdrill_cam_offstack" ) );
+    wxFileName               boardFile( tempDir.PathStr(), wxT( "offstack_board.kicad_pcb" ) );
+
+    BOARD board;
+    board.SetCopperLayerCount( 2 );
+    board.SetFileName( boardFile.GetFullPath() );
+
+    FOOTPRINT* footprint = new FOOTPRINT( &board );
+    footprint->SetPosition( VECTOR2I( 0, 0 ) );
+    board.Add( footprint );
+
+    auto addBackdrilledPad = [&]( const VECTOR2I& aPos, PCB_LAYER_ID aEndLayer )
+    {
+        PAD* pad = new PAD( footprint );
+        pad->SetPadstackMode( PADSTACK::MODE::NORMAL );
+        pad->SetAttribute( PAD_ATTRIB::PTH );
+        pad->SetLayerSet( PAD::PTHMask() );
+        pad->SetPosition( aPos );
+        pad->SetShape( PADSTACK::ALL_LAYERS, PAD_SHAPE::CIRCLE );
+        pad->SetSize( PADSTACK::ALL_LAYERS, VECTOR2I( pcbIUScale.mmToIU( 2.0 ), pcbIUScale.mmToIU( 2.0 ) ) );
+        pad->SetDrillSize( VECTOR2I( pcbIUScale.mmToIU( 1.475 ), pcbIUScale.mmToIU( 1.475 ) ) );
+        pad->SetTertiaryDrillSize( VECTOR2I( pcbIUScale.mmToIU( 2.0 ), pcbIUScale.mmToIU( 2.0 ) ) );
+        pad->SetTertiaryDrillStartLayer( B_Cu );
+        pad->SetTertiaryDrillEndLayer( aEndLayer );
+        footprint->Add( pad );
+    };
+
+    // Only the on-stack pad may be drilled, and it also keeps the case from passing green
+    // if pad backdrills ever go missing again
+    addBackdrilledPad( VECTOR2I( 0, 0 ), In2_Cu );
+    addBackdrilledPad( VECTOR2I( pcbIUScale.mmToIU( 5.0 ), 0 ), B_Cu );
+
+    EXCELLON_WRITER excellon( &board );
+    excellon.SetOptions( false, false, VECTOR2I( 0, 0 ), false );
+    excellon.SetFormat( true );
+    BOOST_REQUIRE( excellon.CreateDrillandMapFilesSet( tempDir.PathStr(), true, false, nullptr ) );
+
+    wxFileName onStackFile( tempDir.PathStr(), wxT( "offstack_board_Backdrills_Drill_2_2.drl" ) );
+    BOOST_CHECK_MESSAGE( onStackFile.FileExists(), "A backdrill inside the stackup should still be drilled" );
+
+    wxFileName offStackFile( tempDir.PathStr(), wxT( "offstack_board_Backdrills_Drill_2_3.drl" ) );
+    BOOST_CHECK_MESSAGE( !offStackFile.FileExists(), "A backdrill to a layer outside the stackup should be skipped" );
+}
+
+
 // Regression test for https://gitlab.com/kicad/code/kicad/-/issues/23451
 // GERBER_WRITER::SetFormat() precision was not passed to the plotter; output always used 4.6.
 BOOST_AUTO_TEST_CASE( GerberDrillPrecision )
