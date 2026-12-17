@@ -677,6 +677,24 @@ BOOST_AUTO_TEST_CASE( FieldAliasNormalization )
 }
 
 
+BOOST_AUTO_TEST_CASE( RenamedLayerMatchesEitherName )
+{
+    PROPERTY_MANAGER::Instance().Rebuild();
+
+    BOARD brd;
+    brd.SetLayerName( F_Cu, wxT( "Top Copper" ) );
+
+    // The editor registers the board name alongside the canonical one on every stackup change.
+    ENUM_MAP<PCB_LAYER_ID>::Instance().Map( F_Cu, brd.GetLayerName( F_Cu ) );
+
+    PCB_SHAPE shape( &brd, SHAPE_T::SEGMENT );
+    shape.SetLayer( F_Cu );
+
+    testEvalExpr( wxT( "A.Layer == 'Top Copper'" ), VAL( 1.0 ), &shape, &shape );
+    testEvalExpr( wxT( "A.Layer == 'F.Cu'" ), VAL( 1.0 ), &shape, &shape );
+}
+
+
 BOOST_AUTO_TEST_CASE( ReceiverValidation )
 {
     expectCompileSuccess( wxT( "L == 'F.Cu'" ) );

@@ -265,40 +265,24 @@ wxString formatFindByPropertiesDisplayValue( PCB_EDIT_FRAME* aFrame, PROPERTY_BA
     if( !aProperty )
         return aValue.GetString();
 
-    wxVariant     valueCopy = aValue;
-    wxPGProperty* pgProperty = nullptr;
-
     if( aProperty->TypeHash() == TYPE_HASH( PCB_LAYER_ID ) )
     {
-        wxASSERT( aProperty->HasChoices() );
+        BOARD*       board = aFrame->GetBoard();
+        PCB_LAYER_ID layer = board->GetLayerID( aValue.GetString() );
 
-        const wxPGChoices& canonicalLayers = aProperty->Choices();
-        wxArrayString      boardLayerNames;
-        wxArrayInt         boardLayerIDs;
+        if( layer != UNDEFINED_LAYER )
+            return board->GetLayerName( layer );
 
-        for( int ii = 0; ii < (int) canonicalLayers.GetCount(); ++ii )
-        {
-            int layer = canonicalLayers.GetValue( ii );
-
-            boardLayerNames.push_back( aFrame->GetBoard()->GetLayerName( ToLAYER_ID( layer ) ) );
-            boardLayerIDs.push_back( layer );
-        }
-
-        auto layerProp = new PGPROPERTY_COLORENUM( new wxPGChoices( boardLayerNames, boardLayerIDs ) );
-        layerProp->SetLabel( wxGetTranslation( aProperty->Name() ) );
-        layerProp->SetName( aProperty->Name() );
-        layerProp->SetHelpString( wxGetTranslation( aProperty->Name() ) );
-        layerProp->SetClientData( const_cast<PROPERTY_BASE*>( aProperty ) );
-        pgProperty = layerProp;
+        return aValue.GetString();
     }
-    else
-    {
-        pgProperty = PGPropertyFactory( aProperty, aFrame );
-    }
+
+    wxPGProperty* pgProperty = PGPropertyFactory( aProperty, aFrame );
 
     if( pgProperty )
     {
-        wxString formatted = pgProperty->ValueToString( valueCopy );
+        wxVariant valueCopy = aValue;
+        wxString  formatted = pgProperty->ValueToString( valueCopy );
+
         delete pgProperty;
 
         if( !formatted.IsEmpty() )
