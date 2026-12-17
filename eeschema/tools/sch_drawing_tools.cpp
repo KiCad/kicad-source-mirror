@@ -2328,10 +2328,13 @@ int SCH_DRAWING_TOOLS::TwoClickPlace( const TOOL_EVENT& aEvent )
         }
         else if( item && ( evt->IsAction( &ACTIONS::refreshPreview ) || evt->IsMotion() ) )
         {
-            item->CalcEdit( cursorPos );
-            m_view->ClearPreview();
-            m_view->AddToPreview( item->Clone() );
-            m_frame->SetMsgPanel( item );
+            // CalcEdit moves label text without its fields
+            item->SetPosition( cursorPos );
+
+            // Not placed yet, so pass a nullptr screen reference
+            item->AutoplaceFields( nullptr, AUTOPLACE_AUTO );
+
+            updatePreview();
         }
         else if( item && evt->IsAction( &ACTIONS::doDelete ) )
         {

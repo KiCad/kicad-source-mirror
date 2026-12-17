@@ -107,20 +107,34 @@ int SCH_TOOL_BASE<T>::Increment( const TOOL_EVENT& aEvent )
                                                         SCH_PIN_T,
                                                         SCH_TEXT_T };
 
-    ACTIONS::INCREMENT param = { 1, 0 };
-
-    if( aEvent.HasParameter() )
-        param = aEvent.Parameter<ACTIONS::INCREMENT>();
-
+    // A move started by hover owns its hover selection, so clear only one acquired here
+    const bool     acquired = m_selectionTool->GetSelection().Empty();
     SCH_SELECTION& selection = m_selectionTool->RequestSelection( incrementable );
 
     if( selection.Empty() )
         return 0;
 
-    KICAD_T type = selection.Front()->Type();
+    incrementSelection( selection, aEvent );
+
+    if( acquired && selection.IsHover() )
+        m_toolMgr->RunAction( ACTIONS::selectionClear );
+
+    return 0;
+}
+
+
+template <class T>
+void SCH_TOOL_BASE<T>::incrementSelection( SCH_SELECTION& aSelection, const TOOL_EVENT& aEvent )
+{
+    ACTIONS::INCREMENT param = { 1, 0 };
+
+    if( aEvent.HasParameter() )
+        param = aEvent.Parameter<ACTIONS::INCREMENT>();
+
+    KICAD_T type = aSelection.Front()->Type();
     bool    allSameType = true;
 
-    for( EDA_ITEM* item : selection )
+    for( EDA_ITEM* item : aSelection )
     {
         if( item->Type() != type )
         {
@@ -131,7 +145,7 @@ int SCH_TOOL_BASE<T>::Increment( const TOOL_EVENT& aEvent )
 
     // Incrementing multiple types at once seems confusing though it would work.
     if( !allSameType )
-        return 0;
+        return;
 
     const VECTOR2I mousePosition = getViewControls()->GetMousePosition();
 
@@ -160,7 +174,7 @@ int SCH_TOOL_BASE<T>::Increment( const TOOL_EVENT& aEvent )
                 commit->Modify( &aItem, m_frame->GetScreen() );
             };
 
-    for( EDA_ITEM* item : selection )
+    for( EDA_ITEM* item : aSelection )
     {
         switch( item->Type() )
         {
@@ -235,11 +249,6 @@ int SCH_TOOL_BASE<T>::Increment( const TOOL_EVENT& aEvent )
     // A caller such as the move tool owns its commit and pushes it once the whole edit ends
     if( !localCommit.Empty() )
         localCommit.Push( _( "Increment" ) );
-
-    if( selection.IsHover() )
-        m_toolMgr->RunAction( ACTIONS::selectionClear );
-
-    return 0;
 }
 
 
