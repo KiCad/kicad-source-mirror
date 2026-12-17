@@ -50,6 +50,8 @@ public:
             m_viaDiameter( aViaDiameter ),
             m_minClearance( aMinClearance )
     {
+        // The coupling test reads the nominal gap off the constraint, so the two travel together
+        m_gapConstraint.SetOpt( aGap );
     }
 
     int Width() const { return m_width; }
@@ -58,7 +60,11 @@ public:
     int ViaDiameter() const { return m_viaDiameter; }
     int MinClearance() const { return m_minClearance; }
 
-    void SetGap( int aGap ) { m_gap = aGap; }
+    void SetGap( int aGap )
+    {
+        m_gap = aGap;
+        m_gapConstraint.SetOpt( aGap );
+    }
 
     void SetGapConstraint( const DP_GAP_CONSTRAINT& aGapConstraint ) { m_gapConstraint = aGapConstraint; }
 
