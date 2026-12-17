@@ -16,7 +16,7 @@ msgstr ""
 "Project-Id-Version: kicad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-16 09:40+0300\n"
-"PO-Revision-Date: 2026-12-11 09:51+0000\n"
+"PO-Revision-Date: 2026-12-17 08:10+0000\n"
 "Last-Translator: 2tama3 <2tama3@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/kicad/v10/ja/>\n"
 "Language: ja\n"
@@ -24,7 +24,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.12.2.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 "X-Poedit-KeywordsList: _;_HKI\n"
 "X-Poedit-Basepath: Source/kicad-master\n"
 "X-Poedit-SourceCharset: UTF-8\n"
@@ -237,7 +237,7 @@ msgstr "基板を移動"
 
 #: 3d-viewer/3d_viewer/3d_menubar.cpp:135
 msgid "Reset to Default Settings"
-msgstr "デフォルト設定にリセット"
+msgstr "設定を既定値に戻す"
 
 #: 3d-viewer/3d_viewer/3d_menubar.cpp:142
 #: bitmap2component/bitmap2cmp_frame.cpp:313 cvpcb/menubar.cpp:79
@@ -2815,7 +2815,7 @@ msgstr "プレビュー (旧/新):"
 
 #: common/dialogs/dialog_color_picker_base.cpp:207
 msgid "Reset to Default"
-msgstr "デフォルト値にリセット"
+msgstr "既定値に戻す"
 
 #: common/dialogs/dialog_configure_paths.cpp:259
 #: common/dialogs/dialog_configure_paths.cpp:326
@@ -2950,7 +2950,7 @@ msgstr "重複したフィールド名は許可されていません。"
 
 #: common/dialogs/dialog_design_block_properties_base.cpp:26
 msgid "Default Fields"
-msgstr "デフォルトのフィールド"
+msgstr "既定値のフィールド"
 
 #: common/dialogs/dialog_design_block_properties_base.cpp:43
 #: common/dialogs/dialog_plugin_options_base.cpp:44
@@ -4187,7 +4187,7 @@ msgstr "Git コミットデータ"
 
 #: common/dialogs/git/panel_git_repos_base.cpp:78
 msgid "Use default values"
-msgstr "デフォルト値を使用"
+msgstr "既定値を使用"
 
 #: common/dialogs/git/panel_git_repos_base.cpp:85
 msgid "Author name:"
@@ -4250,9 +4250,7 @@ msgstr "各々のアイテム 色を上書き"
 msgid ""
 "Show all items in their default color even if they have specific colors set "
 "in their properties."
-msgstr ""
-"プロパティで色が設定されていた場合でもデフォルト色ですべてのアイテムを表示す"
-"る。"
+msgstr "プロパティで色が設定されていた場合でも既定色ですべてのアイテムを表示する。"
 
 #: common/dialogs/panel_color_settings_base.cpp:43
 msgid "Open Theme Folder"
@@ -4297,7 +4295,7 @@ msgstr ""
 #: common/dialogs/panel_common_settings.cpp:395
 #, c-format
 msgid "Default 'explorer.exe /n,/select,%F' for this OS."
-msgstr "この OS のデフォルトは 'explorer.exe /n,/select, %F ' です。"
+msgstr "この OS の既定値は 'explorer.exe /n,/select, %F ' です。"
 
 #: common/dialogs/panel_common_settings.cpp:399
 msgid ""
@@ -4377,7 +4375,7 @@ msgstr "ファイルマネージャー:"
 
 #: common/dialogs/panel_common_settings_base.cpp:130
 msgid "System default PDF viewer"
-msgstr "システム デフォルト PDF ビューアー"
+msgstr "システム既定値PDF ビューアー"
 
 #: common/dialogs/panel_common_settings_base.cpp:139
 msgid "Other:"
@@ -4441,8 +4439,8 @@ msgstr "カスタム カーソルを無効にする"
 msgid ""
 "When enabled, KiCad will use default system cursors instead of custom ones"
 msgstr ""
-"有効にすると、KiCad はカスタム カーソルの代わりにデフォルトのシステム カーソ"
-"ルを使用します"
+"有効にすると、KiCad はカスタム カーソルの代わりに既定値のシステム カーソルを"
+"使用します"
 
 #: common/dialogs/panel_common_settings_base.cpp:205
 msgid "Icon theme:"
@@ -4516,7 +4514,7 @@ msgstr "標準"
 
 #: common/dialogs/panel_common_settings_base.cpp:241
 msgid "Use the default KiCad icon size in the toolbars"
-msgstr "デフォルトのサイズのアイコンをツールバーに使用する"
+msgstr "既定値サイズのアイコンをツールバーに使用する"
 
 #: common/dialogs/panel_common_settings_base.cpp:245
 #: eeschema/dialogs/panel_setup_formatting_base.cpp:140
@@ -5278,7 +5276,7 @@ msgstr "インポートするホットキー ファイル:"
 
 #: common/dialogs/panel_hotkeys_editor.cpp:253
 msgid "| Action | Default Hotkey | Description"
-msgstr "| アクション | デフォルトのホットキー | 説明"
+msgstr "| アクション | 既定のホットキー | 説明"
 
 #: common/dialogs/panel_image_editor.cpp:80
 msgid "Scale must be a positive number."
@@ -5377,7 +5375,7 @@ msgstr "ダイヤログを「再表示しない」とした設定を戻しまし
 
 #: common/dialogs/panel_maintenance.cpp:134
 msgid "All dialogs reset to defaults."
-msgstr "すべてのダイアログがデフォルトにリセットされました。"
+msgstr "すべてのダイアログを既定値に戻す。"
 
 #: common/dialogs/panel_maintenance_base.cpp:23
 msgid "3D cache file duration:"
@@ -5401,15 +5399,15 @@ msgstr "「最近開いたファイル」の履歴をクリア"
 
 #: common/dialogs/panel_maintenance_base.cpp:48
 msgid "Reset \"Don't Show Again\" Dialogs"
-msgstr "「再表示しない」ダイヤログをリセット"
+msgstr "「再表示しない」ダイヤログを戻す"
 
 #: common/dialogs/panel_maintenance_base.cpp:51
 msgid "Reset All Dialogs to Defaults"
-msgstr "すべてのダイアログをデフォルトに戻す"
+msgstr "すべてのダイアログを既定値に戻す"
 
 #: common/dialogs/panel_maintenance_base.cpp:54
 msgid "Reset All Program Settings to Defaults"
-msgstr "全ての設定をデフォルト値に戻す"
+msgstr "全てのプログラム設定を既定値に戻す"
 
 #: common/dialogs/panel_mouse_settings.cpp:46
 #: eeschema/dialogs/panel_simulator_preferences.cpp:32
@@ -5625,12 +5623,12 @@ msgstr "タッチパッド上で左右にスクロールした時にキャンバ
 #: common/dialogs/panel_mouse_settings_base.cpp:328
 #: eeschema/dialogs/panel_simulator_preferences_base.cpp:135
 msgid "Reset to Mouse Defaults"
-msgstr "マウスのデフォルト値にリセット"
+msgstr "マウスを既定値に戻す"
 
 #: common/dialogs/panel_mouse_settings_base.cpp:331
 #: eeschema/dialogs/panel_simulator_preferences_base.cpp:138
 msgid "Reset to Trackpad Defaults"
-msgstr "トラックパッドのデフォルト値にリセット"
+msgstr "トラックパッドを既定に戻す"
 
 #: common/dialogs/panel_packages_and_updates_base.cpp:17
 #: common/eda_base_frame.cpp:1716
@@ -5768,7 +5766,7 @@ msgstr "Python インタプリタの状態"
 #: common/dialogs/panel_printer_list.cpp:155
 #: common/dialogs/panel_printer_list.cpp:176
 msgid "Default printer"
-msgstr "デフォルトのプリンター"
+msgstr "既定のプリンター"
 
 #: common/dialogs/panel_printer_list_base.cpp:17
 msgid "Printers"
@@ -5838,7 +5836,7 @@ msgstr "二点鎖線"
 
 #: common/dialogs/panel_setup_netclasses.cpp:182
 msgid "Set color to transparent to use layer default color."
-msgstr "色を透明に設定すると、レイヤーのデフォルト色を使用します。"
+msgstr "色を透明に設定すると、レイヤーの既定色を使用します。"
 
 #: common/dialogs/panel_setup_netclasses.cpp:403
 msgid ""
@@ -5915,7 +5913,7 @@ msgstr "PCBネットクラスの色"
 
 #: common/dialogs/panel_setup_netclasses.cpp:787
 msgid "The default net class is required."
-msgstr "デフォルトのネットクラスが必要です。"
+msgstr "既定のネットクラスが必要です。"
 
 #: common/dialogs/panel_setup_netclasses.cpp:943
 #, c-format
@@ -6009,11 +6007,11 @@ msgstr "線のスタイル"
 #: pcbnew/pcb_tablecell.cpp:266 pcbnew/pcb_text.cpp:352
 #: pcbnew/pcb_textbox.cpp:503
 msgid "Default"
-msgstr "標準"
+msgstr "既定値"
 
 #: common/dialogs/panel_setup_netclasses_base.cpp:102
 msgid "Set color to transparent to use KiCad default color."
-msgstr "色を透明に設定すると、KiCadのデフォルトの色を使用します。"
+msgstr "色を透明に設定すると、KiCadの既定色を使用します。"
 
 #: common/dialogs/panel_setup_netclasses_base.cpp:109
 msgid "Import colors from schematic"
@@ -6146,8 +6144,8 @@ msgid ""
 "previous step.  Any tables that cannot be imported will be created with the "
 "default KiCad libraries."
 msgstr ""
-"ライブラリテーブルは、前の手順で選択した版数からインポートされます。インポー"
-"トできないテーブルは、デフォルトのKiCadライブラリを使用して作成されます。"
+"ライブラリテーブルは、前の手順で選択した版数からインポートされます。"
+"インポートできないテーブルは、既定のKiCadライブラリを使用して作成されます。"
 
 #: common/dialogs/panel_startwizard_libraries_base.cpp:53
 msgid "Migrate built-in libraries to the latest version (recommended)"
@@ -6240,7 +6238,7 @@ msgstr "選択したパスに有効なKiCadの設定が含まれていません�
 
 #: common/dialogs/panel_startwizard_settings_base.cpp:52
 msgid "Start with default settings"
-msgstr "デフォルト設定を使って開始する"
+msgstr "既定設定を使って開始する"
 
 #: common/dialogs/panel_text_variables.cpp:107
 msgid ""
@@ -6741,11 +6739,11 @@ msgstr "原点と座標軸"
 
 #: common/eda_base_frame.cpp:1696
 msgid "Footprint Defaults"
-msgstr "フットプリントのデフォルト"
+msgstr "既定のフットプリント"
 
 #: common/eda_base_frame.cpp:1697
 msgid "Graphics Defaults"
-msgstr "グラフィックスのデフォルト"
+msgstr "既定のグラフィックス"
 
 #: common/eda_base_frame.cpp:1698
 #: pcbnew/dialogs/panel_fp_user_layer_names_base.cpp:45
@@ -7403,7 +7401,7 @@ msgstr "斜太字"
 #: eeschema/fields_grid_table.cpp:60
 #: pagelayout_editor/dialogs/properties_frame_base.cpp:155
 msgid "Default Font"
-msgstr "デフォルトのフォント"
+msgstr "既定のフォント"
 
 #: common/eda_text.cpp:1310 common/eda_text.cpp:1319
 #: eeschema/dialogs/dialog_global_edit_text_and_graphics_base.cpp:279
@@ -9456,7 +9454,7 @@ msgstr "認識されないキャラクター '%c'"
 
 #: common/libeval_compiler/libeval_compiler.cpp:710
 msgid "Expression evaluation stack overflow"
-msgstr ""
+msgstr "式を評価したところスタックオーバーフローが発生"
 
 #: common/libeval_compiler/libeval_compiler.cpp:883
 msgid "Unknown parent of function parameters"
@@ -9489,7 +9487,7 @@ msgstr "認識されないファンクション '%s'"
 #, c-format
 msgid "Function '%s' takes %d argument"
 msgid_plural "Function '%s' takes %d arguments"
-msgstr[0] ""
+msgstr[0] "ファンクション '%s' は %d 個の引数が必要"
 
 #: common/libeval_compiler/libeval_compiler.cpp:1087
 #, c-format
@@ -9569,7 +9567,7 @@ msgstr "プラグイン＆コンテンツ マネージャーにより追加さ�
 #: common/startwizard/startwizard_provider_libraries.cpp:288
 #: common/startwizard/startwizard_provider_libraries.cpp:313
 msgid "KiCad Default Libraries"
-msgstr "KiCad デフォルト ライブラリ"
+msgstr "KiCad 既定のライブラリ"
 
 #: common/libraries/library_manager.cpp:1582
 #, c-format
@@ -9865,7 +9863,7 @@ msgstr ""
 
 #: common/pgm_base.cpp:249
 msgid "No default editor found, you must choose one."
-msgstr "デフォルトのエディターが見つからないので、指定する必要があります。"
+msgstr "既定のエディターが見つからないので、指定する必要があります。"
 
 #: common/pgm_base.cpp:269 common/pgm_base.cpp:271
 msgid "Executable file"
@@ -9926,7 +9924,7 @@ msgstr "3Dモデルファイル %s を開くことができませんでした"
 
 #: common/project/net_settings.cpp:68 pcbnew/board.cpp:151
 msgid "This is the default net class."
-msgstr "これはデフォルトのネットクラスです。"
+msgstr "これは既定のネットクラスです。"
 
 #: common/project/project_archiver.cpp:88
 #: common/project/project_archiver.cpp:121 kicad/pcm/pcm_task_manager.cpp:360
@@ -10212,7 +10210,7 @@ msgstr "'%s' への書き込みに失敗しました: %s"
 
 #: common/settings/bom_settings.cpp:126
 msgid "Default Editing"
-msgstr "デフォルトの編集"
+msgstr "既定の編集"
 
 #: common/settings/bom_settings.cpp:126 common/settings/bom_settings.cpp:149
 #: common/settings/bom_settings.cpp:168 common/settings/bom_settings.cpp:188
@@ -10303,8 +10301,8 @@ msgid ""
 "Are you sure?  If you cancel KiCad setup, default settings will be chosen "
 "for you."
 msgstr ""
-"よろしいですか?  KiCad のセットアップをキャンセルすると、デフォルト設定が選択"
-"されます。"
+"よろしいですか?  KiCad のセットアップをキャンセルすると、既定設定が選択されま"
+"す。"
 
 #: common/startwizard/startwizard_provider_libraries.cpp:162
 msgid "Symbol library table"
@@ -11504,8 +11502,8 @@ msgid ""
 "Could not launch the default browser.\n"
 "For information on how to help the KiCad project, visit %s"
 msgstr ""
-"デフォルトのブラウザーを起動できませんでした。\n"
-"KiCad プロジェクトを支援する方法について知るには、%s を開いてください"
+"既定のブラウザーを起動できませんでした。\n"
+"KiCad プロジェクトを支援する方法は、%s をご覧ください"
 
 #: common/tool/common_control.cpp:390
 msgid "Get involved with KiCad"
@@ -11517,8 +11515,8 @@ msgid ""
 "Could not launch the default browser.\n"
 "To donate to the KiCad project, visit %s"
 msgstr ""
-"デフォルトのブラウザーを起動できませんでした。\n"
-"KiCad プロジェクトに寄付するには、%s を開いてください"
+"既定のブラウザーを起動できませんでした。\n"
+"KiCad プロジェクトに寄付するには、%s をご覧ください"
 
 #: common/tool/common_tools.cpp:600
 msgid "Footprint Browser"
@@ -11771,7 +11769,7 @@ msgstr "フットプリントが見つかりません。"
 
 #: common/widgets/footprint_select_widget.cpp:113
 msgid "No default footprint"
-msgstr "デフォルトのフットプリントがありません"
+msgstr "既定のフットプリントがありません"
 
 #: common/widgets/grid_text_button_helpers.cpp:392
 msgid "Select a File"
@@ -11868,7 +11866,7 @@ msgstr "<create net>"
 #: pcb_calculator/calculator_panels/panel_transline_base.cpp:480
 #: pcb_calculator/calculator_panels/panel_via_size_base.cpp:365
 msgid "Reset to Defaults"
-msgstr "デフォルト値にリセット"
+msgstr "既定値に戻す"
 
 #: common/widgets/paged_dialog.cpp:93
 msgid "Reveal Preferences in Finder"
@@ -11881,7 +11879,7 @@ msgstr "設定ディレクトリを開く"
 #: common/widgets/paged_dialog.cpp:341
 #, c-format
 msgid "Reset %s to Defaults"
-msgstr "%s をデフォルトに戻す"
+msgstr "%s を既定値に戻す"
 
 #: common/widgets/panel_design_block_chooser.cpp:406
 #: cvpcb/cvpcb_mainframe.cpp:985
@@ -11992,7 +11990,7 @@ msgstr "割り当てられた代替キーをクリア"
 
 #: common/widgets/widget_hotkey_list.cpp:452
 msgid "Restore Defaults"
-msgstr "デフォルト値を復元"
+msgstr "既定値に復元"
 
 #: common/widgets/widget_hotkey_list.cpp:510
 #, c-format
@@ -13068,8 +13066,7 @@ msgstr ""
 
 #: eeschema/dialogs/dialog_bom_base.cpp:115
 msgid "Reset the list of BOM generator scripts to the default settings"
-msgstr ""
-"部品表(BOM)ジェネレーター スクリプトのリストをデフォルト値にリセットします"
+msgstr "部品表(BOM)ジェネレーター スクリプトのリストを既定設定に戻す"
 
 #: eeschema/dialogs/dialog_bom_base.h:81
 msgid "Bill of Materials"
@@ -13161,8 +13158,8 @@ msgstr ""
 "\n"
 "部品表ツールは、設計内のすべての部品を一覧にした部品表(BOM)を作成します。\n"
 "\n"
-"このツールは外部スクリプトを使用して、目的の出力形式でを部品表(BOM)生成しま"
-"す。別のスクリプトを選択すると、部品表(BOM)の書式が変わります。\n"
+"このツールは外部スクリプトを使用して、目的の出力形式でを部品表(BOM)生成します"
+"。別のスクリプトを選択すると、部品表(BOM)の書式が変わります。\n"
 "\n"
 "部品表の生成の生成の詳細については、回路図 エディターのマニュアルに記載されて"
 "います。\n"
@@ -13170,33 +13167,32 @@ msgstr ""
 "# 2. 使用方法\n"
 "\n"
 "**部品表(BOM)ジェネレーター スクリプト**のリストからジェネレーター スクリプト"
-"を選択します。選択したジェネレーターの詳細がダイアログの右側に表示されま"
-"す。\n"
+"を選択します。選択したジェネレーターの詳細がダイアログの右側に表示されます"
+"。\n"
 "\n"
 "**生成** ボタンをクリックすると、選択したジェネレーターで部品表(BOM)ファイル"
 "を作成します。\n"
 "\n"
-"デフォルト設定ではいくつかのジェネレータースクリプトが表示されますが、KiCadと"
-"共にインストールされた追加のスクリプトは、**+** ボタンでリストに追加できま"
-"す。\n"
+"既定の設定ではいくつかのジェネレータースクリプトが表示されますが、KiCadと共に"
+"インストールされた追加のスクリプトは、**+** ボタンでリストに追加できます。\n"
 "\n"
 "**注:** Windowsでは、追加のオプション **コンソール ウィンドウを表示する**があ"
-"ります。このオプションをオフにすると、部品表(BOM)ジェネレータは非表示のコン"
-"ソール ウィンドウで実行され、出力はリダイレクトされてダイアログに出力されま"
-"す。このオプションをオンにすると、部品表(BOM)ジェネレータは独立したコンソー"
-"ル ウィンドウで実行されます。\n"
+"ります。このオプションをオフにすると、部品表(BOM)ジェネレータは非表示の"
+"コンソール ウィンドウで実行され、出力はリダイレクトされてダイアログに出力され"
+"ます。このオプションをオンにすると、部品表(BOM)ジェネレータは独立した"
+"コンソール ウィンドウで実行されます。\n"
 "\n"
 "# 3.カスタムジェネレーターとコマンドライン\n"
 "\n"
 "内部的には、KiCadはデザイン内のすべてのコンポーネントに関する情報を含む中間"
-"ネットリスト ファイルをXMLフォーマットで作成します。部品表(BOM)ジェネレー"
-"ター スクリプトは、中間ネットリスト ファイルを目的の出力形式に変換します。"
-"KiCadは部品表(BOM)ダイアログの一番下に入力されたコマンドラインに従って部品表"
-"(BOM)ジェネレーター スクリプトを実行します。\n"
+"ネットリスト ファイルをXMLフォーマットで作成します。部品表(BOM)"
+"ジェネレーター スクリプトは、中間ネットリスト ファイルを目的の出力形式に変換"
+"します。KiCadは部品表(BOM)ダイアログの一番下に入力されたコマンドラインに従っ"
+"て部品表(BOM)ジェネレーター スクリプトを実行します。\n"
 "\n"
 "コマンドラインでファイル名のパラメータを受け付けます。各書式設定パラメーター"
-"は、プロジェクト固有のパスまたはファイル名に置き換えられます。対応しているパ"
-"ラメーターは次のとおりです。\n"
+"は、プロジェクト固有のパスまたはファイル名に置き換えられます。対応している"
+"パラメーターは次のとおりです。\n"
 "\n"
 " * `%I`: 部品表(BOM)ジェネレーターへの入力である中間ネットリスト ファイルの絶"
 "対パスとファイル名\n"
@@ -13208,8 +13204,8 @@ msgstr ""
 "KiCad はコマンドラインに適切な拡張子を自動的に追加しようとしますが、 拡張子は"
 "手動で追加する必要があるかもしれません。\n"
 "\n"
-"Pythonは部品表(BOM)ジェネレータ スクリプトに推奨されるツールですが、他のツー"
-"ルも使用できます。\n"
+"Pythonは部品表(BOM)ジェネレータ スクリプトに推奨されるツールですが、他の"
+"ツールも使用できます。\n"
 "\n"
 "## Pythonスクリプトのコマンドラインの例\n"
 "\n"
@@ -13219,13 +13215,13 @@ msgstr ""
 "python <スクリプトファイル名> <入力ファイル名> <出力ファイル名>\n"
 "```\n"
 "\n"
-"Windowsでは、CSV 部品表(BOM)に使うジェネレーター スクリプトが `C:"
-"\\Users\\username\\kicad\\my_python_script.py` の場合、コマンドラインは以下の"
-"ようになります。\n"
+"Windowsでは、CSV 部品表(BOM)に使うジェネレーター スクリプトが `C:\\Users\\u"
+"sername\\kicad\\my_python_script.py` の場合、コマンドラインは以下のようになり"
+"ます。\n"
 "\n"
 "```\n"
-"python.exe C:\\Users\\username\\kicad\\my_python_script.py \"%I\" \"%O."
-"csv\"\n"
+"python.exe C:\\Users\\username\\kicad\\my_python_script.py \"%I\" "
+"\"%O.csv\"\n"
 "```\n"
 "\n"
 "Linuxでは、CSV 部品表(BOM)に使うジェネレーター スクリプトが `/home/username/"
@@ -13299,12 +13295,12 @@ msgstr "ピン名、ピン番号の可視性を更新"
 #: eeschema/dialogs/dialog_change_symbols.cpp:73
 #: eeschema/dialogs/dialog_change_symbols_base.cpp:178
 msgid "Reset alternate pin functions"
-msgstr "代替ピンの機能をリセット"
+msgstr "代替ピン機能を戻す"
 
 #: eeschema/dialogs/dialog_change_symbols.cpp:74
 #: eeschema/dialogs/dialog_change_symbols_base.cpp:187
 msgid "Reset custom power symbols"
-msgstr "カスタム電源シンボルをリセット"
+msgstr "カスタム電源シンボルを戻す"
 
 #: eeschema/dialogs/dialog_change_symbols.cpp:77
 msgid "Change selected symbol(s)"
@@ -14480,7 +14476,7 @@ msgid ""
 "symbol value when loaded in the schematic."
 msgstr ""
 "これはライブラリにおけるシンボル名で、\n"
-"また、回路図に読み込まれる時のデフォルトのシンボルの値です。"
+"回路図に読み込んだ時の既定のシンボルの値でもあります。"
 
 #: eeschema/dialogs/dialog_increment_annotations_base.cpp:37
 msgid "Increment by:"
@@ -15173,7 +15169,7 @@ msgstr "既存シンボルから派生:"
 
 #: eeschema/dialogs/dialog_lib_new_symbol_base.cpp:58
 msgid "Default reference designator:"
-msgstr "デフォルトのリファレンス指定子:"
+msgstr "既定のリファレンス指定子:"
 
 #: eeschema/dialogs/dialog_lib_new_symbol_base.cpp:62
 msgid "U"
@@ -15606,7 +15602,7 @@ msgstr "コンボ!"
 
 #: eeschema/dialogs/dialog_line_properties_base.cpp:79
 msgid "Set width to 0 to use schematic's default line width."
-msgstr "幅を0に設定すると、回路図のデフォルトのシンボル線幅を使用します。"
+msgstr "幅を0に設定すると、回路図の既定の線幅を使用します。"
 
 #: eeschema/dialogs/dialog_line_properties_base.h:66
 msgid "Line Properties"
@@ -15945,9 +15941,7 @@ msgstr "最小ライン幅:"
 msgid ""
 "Selection of the default pen thickness used to draw items, when their "
 "thickness is set to 0."
-msgstr ""
-"太さが0に設定されている場合、アイテムを描画するデフォルトのペンの太さを選択し"
-"ます。"
+msgstr "太さが0に設定されている場合、アイテムを描画する既定のペンの太さを選択します。"
 
 #: eeschema/dialogs/dialog_plot_schematic_base.cpp:137
 #: pcbnew/dialogs/dialog_plot_base.cpp:407
@@ -16100,7 +16094,7 @@ msgstr "生成されたライブラリをグローバル ライブラリ テー�
 
 #: eeschema/dialogs/dialog_remote_symbol_config.cpp:159
 msgid "Restore the default destination and prefix."
-msgstr "デフォルトの宛先と接頭辞を復元。"
+msgstr "既定の宛先と接頭辞を復元。"
 
 #: eeschema/dialogs/dialog_remote_symbol_config.cpp:208
 msgid "Please choose a destination directory."
@@ -16480,7 +16474,7 @@ msgstr "境界"
 
 #: eeschema/dialogs/dialog_shape_properties_base.cpp:125
 msgid "Set border width to 0 to use schematic's default line width."
-msgstr "幅を0に設定すると、回路図のデフォルトの線幅を使用します。"
+msgstr "幅を0に設定すると、回路図の既定の線幅を使用します。"
 
 #: eeschema/dialogs/dialog_shape_properties_base.cpp:145
 #: pcbnew/dialogs/dialog_shape_properties_base.cpp:257
@@ -16796,7 +16790,7 @@ msgstr "初期時間:"
 
 #: eeschema/dialogs/dialog_sim_command_base.cpp:286
 msgid "(optional; default 0)"
-msgstr "(任意; デフォルト 0)"
+msgstr "(任意; 既定 0)"
 
 #: eeschema/dialogs/dialog_sim_command_base.cpp:290
 msgid "Max time step:"
@@ -16828,7 +16822,7 @@ msgstr "基準ノード:"
 
 #: eeschema/dialogs/dialog_sim_command_base.cpp:380
 msgid "(optional; default GND)"
-msgstr "(任意; デフォルト GND)"
+msgstr "(任意; 既定 GND)"
 
 #: eeschema/dialogs/dialog_sim_command_base.cpp:384
 msgid "Noise source:"
@@ -17409,16 +17403,16 @@ msgid ""
 "Default presets cannot be modified.\n"
 "Please use a different name."
 msgstr ""
-"デフォルトのプリセットは変更できません。\n"
+"既定値のプリセットは変更できません。\n"
 "他の名前を指定してください。"
 
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:2865
 msgid "Cannot delete the default variant."
-msgstr "デフォルトのバリアントを削除できません。"
+msgstr "既定のバリアントを削除できません。"
 
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:2912
 msgid "Cannot rename the default variant."
-msgstr "デフォルトのバリアントの名前を変更できません。"
+msgstr "既定のバリアントの名前を変更できません。"
 
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:2919
 msgid "Enter new variant name:"
@@ -17449,7 +17443,7 @@ msgstr "バリアント '%s' はすでに存在します。"
 
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:2986
 msgid "Cannot copy the default variant."
-msgstr "デフォルトのバリアントをコピーできません。"
+msgstr "既定のバリアントをコピーできません。"
 
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:2993
 msgid "Enter name for the copied variant:"
@@ -17461,7 +17455,7 @@ msgstr "デザイン バリアントのコピー"
 
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:3041
 msgid "Cannot edit the default variant description."
-msgstr "デフォルトのバリアントの説明は編集できません。"
+msgstr "既定のバリアントの説明は編集できません。"
 
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:3049
 #: eeschema/sch_edit_frame.cpp:3084
@@ -18041,7 +18035,7 @@ msgstr "親シンボル:"
 
 #: eeschema/dialogs/dialog_update_symbol_fields_base.cpp:36
 msgid "Update/reset Fields"
-msgstr "フィールドを更新"
+msgstr "フィールドを更新／リセット"
 
 #: eeschema/dialogs/dialog_update_symbol_fields_base.cpp:61
 msgid "Remove fields if not in parent symbol"
@@ -18198,7 +18192,7 @@ msgstr "新しくクロスプローブした選択を一時的に3回フラッ�
 
 #: eeschema/dialogs/panel_eeschema_display_options_base.cpp:97
 msgid "Default font:"
-msgstr "デフォルトのフォント:"
+msgstr "既定のフォント:"
 
 #: eeschema/dialogs/panel_eeschema_display_options_base.cpp:110
 #: eeschema/dialogs/panel_sym_display_options_base.cpp:35
@@ -18373,7 +18367,7 @@ msgstr ""
 #: eeschema/dialogs/panel_eeschema_editing_options_base.cpp:85
 #: eeschema/dialogs/panel_sym_editing_options_base.cpp:20
 msgid "Defaults for New Objects"
-msgstr "新規オブジェクトのデフォルト"
+msgstr "新規オブジェクトの既定値"
 
 #: eeschema/dialogs/panel_eeschema_editing_options_base.cpp:97
 msgid "Sheet border:"
@@ -18400,7 +18394,7 @@ msgid ""
 "Local will convert new power symbols to a local power symbols."
 msgstr ""
 "新しい電源シンボルに割り当てるタイプを選択します。\n"
-"デフォルトはシンボル定義に従います。\n"
+"デ既定値はシンボル定義に従います。\n"
 "グローバルは、新しい電源シンボルをグローバル電源シンボルに変換します。\n"
 "ローカルは、新しい電源シンボルをローカル電源シンボルに変換します。"
 
@@ -18564,7 +18558,7 @@ msgstr "ネットまたは入れ子になったバス名"
 #: eeschema/dialogs/panel_setup_formatting_base.cpp:33
 #: eeschema/dialogs/panel_sym_editing_options_base.cpp:51
 msgid "Default text size:"
-msgstr "デフォルトのテキスト サイズ:"
+msgstr "既定のテキスト サイズ:"
 
 #: eeschema/dialogs/panel_setup_formatting_base.cpp:44
 msgid "Overbar offset ratio:"
@@ -18595,7 +18589,7 @@ msgstr "グローバル ラベル周辺の余白のテキスト サイズに対�
 #: eeschema/dialogs/panel_setup_formatting_base.cpp:100
 #: eeschema/import_gfx/dialog_import_gfx_sch_base.cpp:159
 msgid "Default line width:"
-msgstr "デフォルトの線幅:"
+msgstr "既定値の線幅:"
 
 #: eeschema/dialogs/panel_setup_formatting_base.cpp:111
 msgid "Pin symbol size:"
@@ -18888,7 +18882,7 @@ msgstr "ピン代替モードのインジケータを表示(&a)"
 
 #: eeschema/dialogs/panel_sym_editing_options_base.cpp:36
 msgid "&Default line width:"
-msgstr "デフォルトの線幅 (&D):"
+msgstr "既定の線幅 (&D):"
 
 #: eeschema/dialogs/panel_sym_editing_options_base.cpp:47
 msgid ""
@@ -18900,15 +18894,15 @@ msgstr ""
 
 #: eeschema/dialogs/panel_sym_editing_options_base.cpp:62
 msgid "D&efault pin length:"
-msgstr "デフォルトのピン長さ (&e):"
+msgstr "既定のピン長さ (&e):"
 
 #: eeschema/dialogs/panel_sym_editing_options_base.cpp:73
 msgid "De&fault pin number size:"
-msgstr "デフォルトのピン番号サイズ (&f):"
+msgstr "既定のピン番号サイズ (&f):"
 
 #: eeschema/dialogs/panel_sym_editing_options_base.cpp:84
 msgid "Def&ault pin name size:"
-msgstr "デフォルトのピン名サイズ (&a):"
+msgstr "既定のピン名サイズ (&a):"
 
 #: eeschema/dialogs/panel_sym_editing_options_base.cpp:116
 msgid "&Pitch of repeated pins:"
@@ -18990,7 +18984,7 @@ msgstr "シンボル ライブラリ"
 #: eeschema/dialogs/panel_sym_lib_table_base.cpp:59
 #: pcbnew/dialogs/panel_fp_lib_table_base.cpp:58
 msgid "Reset Libraries"
-msgstr "ライブラリをリセット"
+msgstr "ライブラリを戻す"
 
 #: eeschema/dialogs/panel_template_fieldnames.cpp:46
 msgid "Project Field Name Templates"
@@ -20047,7 +20041,7 @@ msgstr "DXF パラメーター"
 
 #: eeschema/import_gfx/dialog_import_gfx_sch_base.cpp:170
 msgid "Default units:"
-msgstr "デフォルトの単位:"
+msgstr "既定値の単位:"
 
 #: eeschema/import_gfx/dialog_import_gfx_sch_base.h:76
 #: pcbnew/import_gfx/dialog_import_graphics_base.h:84
@@ -21465,6 +21459,8 @@ msgid ""
 "A connection of net %s passes over a pin or wire of another net and could "
 "not be rerouted. The nets may be joined and require manual fixing."
 msgstr ""
+"ネット %s の接続が、別のネットのピンあるいは配線を通過するので迂回できません"
+"でした。ネットが結合されていると思われるので、手動で修正する必要があります。"
 
 #: eeschema/sch_io/cadstar/cadstar_sch_archive_loader.cpp:1649
 #, c-format
@@ -21619,6 +21615,8 @@ msgid ""
 "A wire of net %s passes over a pin or wire of another net and could not be "
 "rerouted. The nets may be joined and require manual fixing."
 msgstr ""
+"ネット %s の配線が、別のネットのピンあるいは配線を通過するので迂回できません"
+"でした。ネットが結合されていると思われるので、手動で修正する必要があります。"
 
 #: eeschema/sch_io/eagle/sch_io_eagle.cpp:1984
 #, c-format
@@ -22229,6 +22227,8 @@ msgstr "LTspice 回路図ファイル"
 #, c-format
 msgid "Skipped graphic on line %llu of symbol '%s' with fewer than two points."
 msgstr ""
+"%llu 行の シンボル '%s' のグラフィックは2点未満なのでスキップされました(画像"
+"としておかしい)。"
 
 #: eeschema/sch_io/pads/sch_io_pads.cpp:1473
 #, c-format
@@ -23798,12 +23798,12 @@ msgid ""
 "\n"
 "Do you wish to continue?"
 msgstr ""
-"読み込まれた回路図ファイルには古いバージョンの階層シートが含まれているため、 "
+"読み込まれた回路図ファイルには古い版数の階層シートが含まれているため、 "
 "シンボル インスタンス データが欠落しています。  このため、回路図内の読み込ま"
-"れたすべてのシンボルにデフォルトのインスタンス設定を使用するか、ライブラリの"
-"シンボルの設定にフォールバックします。  この回路図ファイルを使用するプロジェ"
-"クトを読み込み、最新のファイル バージョンに保存すると、この問題は解決しま"
-"す。\n"
+"れたすべてのシンボルに既定のインスタンス設定を使用するか、ライブラリの"
+"シンボルの設定にフォールバックします。  この回路図ファイルを使用する"
+"プロジェクトを読み込み、最新のファイル 版数に保存すると、この問題は解決します"
+"。\n"
 "\n"
 "続けますか?"
 
@@ -26453,9 +26453,9 @@ msgid ""
 "Enabled by default for multiunit parts with interchangeable units."
 msgstr ""
 "同期ピン編集モード\n"
-"有効の場合、すべての変更 (ピン番号を除く) を他のユニットにも同時に適用しま"
-"す。\n"
-"ユニットが交換可能な部品ではデフォルトで有効です。"
+"有効の場合、すべての変更 (ピン番号を除く) を他のユニットにも同時に適用します"
+"。\n"
+"ユニットが交換可能な部品では既定で有効です。"
 
 #: eeschema/tools/sch_actions.cpp:350 eeschema/tools/sch_actions.cpp:1276
 msgid "Show Hidden Pins"
@@ -30077,7 +30077,7 @@ msgstr "左ダブルクリックまたは中クリックで色の変更"
 
 #: include/dialogs/panel_color_settings.h:50
 msgid "Reset all colors in this theme to the KiCad defaults"
-msgstr "このテーマのすべての色を KiCad のデフォルトに戻す"
+msgstr "このテーマのすべての色を KiCad の既定値に戻す"
 
 #: include/lockfile.h:118
 msgid "Lock file already exists"
@@ -30089,8 +30089,7 @@ msgstr "ロックファイルのアクセスに失敗しました"
 
 #: include/panel_hotkeys_editor.h:57
 msgid "Reset all hotkeys to the built-in KiCad defaults"
-msgstr ""
-"すべてのホットキーを組み込まれている KiCad のデフォルトにリセットします"
+msgstr "すべてのホットキーをKiCadに組み込まれている既定値に戻す"
 
 #: include/stroke_params.h:87
 msgid "Leave unchanged"
@@ -30154,7 +30153,7 @@ msgstr "インポートの問題を表示"
 
 #: include/widgets/resettable_panel.h:66
 msgid "Reset all settings on this page to their default"
-msgstr "このページ上のすべての設定をデフォルトにリセットします"
+msgstr "このページ上のすべての設定を既定に戻す"
 
 #: include/widgets/wx_infobar.h:111
 msgid "Hide this message."
@@ -30225,7 +30224,7 @@ msgstr ""
 "出力するバリアント名は複数回指定して複数のバリアントを指定できます。\n"
 "複数のバリアントを指定する場合、出力パスに ${VARIANT} を使用して各バリアント"
 "の個別のファイルを生成してください。\n"
-"--variant 引数が指定されていない場合はデフォルトのバリアントが出力されます。"
+"--variant 引数が指定されていない場合は既定のバリアントが出力されます。"
 
 #: kicad/cli/command.h:32
 msgid "Shows help message and exits"
@@ -30247,7 +30246,7 @@ msgstr ""
 
 #: kicad/cli/command_fp_export_svg.cpp:44
 msgid "Color theme to use (will default to footprint editor settings)"
-msgstr "色テーマを使用する (フットプリント エディターのデフォルト設定)"
+msgstr "使用する色テーマ (既定値はフットプリント エディターの設定)"
 
 #: kicad/cli/command_fp_export_svg.cpp:49
 msgid "Specific footprint to export within the library"
@@ -30483,8 +30482,7 @@ msgstr "STEPファイルを最適化しない (パラメトリック曲線の書
 msgid ""
 "User-specified output origin ex. 1x1in, 1x1inch, 25.4x25.4mm (default unit "
 "mm)"
-msgstr ""
-"ユーザー定義の出力原点 例: 1x1in, 1x1inch, 25.4x25.4mm (デフォルトは mm)"
+msgstr "ユーザー定義の出力原点 例: 1x1in, 1x1inch, 25.4x25.4mm (既定単位は mm)"
 
 #: kicad/cli/command_pcb_export_3d.cpp:203
 msgid "Output units; valid options: mm, m, in, tenths"
@@ -30806,7 +30804,7 @@ msgstr "基板を反転 (裏面から表示するのに便利です)"
 #: kicad/cli/command_pcb_export_pdf.cpp:89
 #: kicad/cli/command_pcb_export_ps.cpp:92
 msgid "Color theme to use (will default to PCB Editor settings)"
-msgstr "色テーマを使用する (PCB エディターのデフォルト設定)"
+msgstr "使用する色テーマ (PCB エディターの設定が既定値)"
 
 #: kicad/cli/command_pcb_export_pdf.cpp:105
 msgid "Plot the layers to individual PDF files"
@@ -30936,7 +30934,7 @@ msgstr "レイヤーのリストからSVGを出力"
 
 #: kicad/cli/command_pcb_export_svg.cpp:58
 msgid "Color theme to use (will default to PCB editor settings)"
-msgstr "色テーマを使用する (PCB エディターのデフォルト設定)"
+msgstr "使用する色テーマ (PCB エディターの設定が既定値)"
 
 #: kicad/cli/command_pcb_export_svg.cpp:86
 msgid ""
@@ -30969,11 +30967,11 @@ msgstr ""
 
 #: kicad/cli/command_pcb_import.cpp:50
 msgid "Import report format: none, json, text (default: none)"
-msgstr "インポートレポートの形式: none, json, text (デフォルト: none)"
+msgstr "インポートレポートの形式: none, json, text (既定値: none)"
 
 #: kicad/cli/command_pcb_import.cpp:55
 msgid "File path for import report (default: stdout)"
-msgstr "インポート レポートのファイル パス(デフォルト:標準出力)"
+msgstr "インポート レポートのファイル パス(既定値:標準出力)"
 
 #: kicad/cli/command_pcb_import.cpp:103
 #, c-format
@@ -31006,8 +31004,7 @@ msgstr "側面からレンダリングします。オプション: %s"
 #, c-format
 msgid ""
 "Image background. Options: %s. Default: transparent for PNG, opaque for JPEG"
-msgstr ""
-"画像の背景。オプション: %s。デフォルト: PNG の場合は透明、JPEG の場合は不透明"
+msgstr "画像の背景。オプション: %s。既定値: PNG の場合は透明、JPEG の場合は不透明"
 
 #: kicad/cli/command_pcb_render.cpp:253
 #, c-format
@@ -31197,11 +31194,11 @@ msgstr ""
 
 #: kicad/cli/command_sch_export_plot.cpp:62
 msgid "Color theme to use (will default to schematic settings)"
-msgstr "使用する色テーマ (デフォルトは回路図 エディターの設定)"
+msgstr "使用する色テーマ (回路図 エディターの設定が既定値)"
 
 #: kicad/cli/command_sch_export_plot.cpp:73
 msgid "Default font name"
-msgstr "デフォルトのフォント名"
+msgstr "フォント名の既定値"
 
 #: kicad/cli/command_sch_export_plot.cpp:77
 msgid "Draw hop over at wire crossings"
@@ -31262,7 +31259,7 @@ msgstr "このシンボルまたはシンボル ライブラリ全体を SVG に
 
 #: kicad/cli/command_sym_export_svg.cpp:49
 msgid "Color theme to use (will default to symbol editor settings)"
-msgstr "色テーマを使用する (シンボル エディターのデフォルト設定)"
+msgstr "使用する色テーマ (シンボル エディターの設定が既定値)"
 
 #: kicad/cli/command_sym_export_svg.cpp:55
 msgid "Specific symbol to export within the library"
@@ -31360,7 +31357,7 @@ msgstr "存在"
 
 #: kicad/dialogs/dialog_edit_cfg.cpp:311
 msgid "Reset to default"
-msgstr "デフォルト値にリセット"
+msgstr "既定値に戻す"
 
 #: kicad/dialogs/dialog_executecommand_job_settings.cpp:229
 msgid "<value set at runtime>"
@@ -32871,7 +32868,7 @@ msgstr "デフォルトのリモート設定..."
 
 #: kicad/project_tree_pane.cpp:1041
 msgid "Set or change the default remote URL and credentials"
-msgstr "デフォルトのリモート URL と認証情報を設定または変更"
+msgstr "既定のリモート URL と認証情報を設定または変更"
 
 #: kicad/project_tree_pane.cpp:1044
 msgid "Commit Project..."
@@ -32998,7 +32995,7 @@ msgstr "Git プロジェクトの初期化に失敗しました。"
 
 #: kicad/project_tree_pane.cpp:1959
 msgid "Set default remote"
-msgstr "デフォルトのリモートを設定"
+msgstr "既定のリモートを設定"
 
 #: kicad/project_tree_pane.cpp:1975
 msgid "Failed to set default remote."
@@ -33011,7 +33008,7 @@ msgstr "リモートをフェッチ"
 
 #: kicad/project_tree_pane.cpp:2035
 msgid "Configure Default Remote"
-msgstr "デフォルトのリモートを設定"
+msgstr "既定のリモートを設定"
 
 #: kicad/project_tree_pane.cpp:2051
 msgid "Failed to configure remote."
@@ -35821,17 +35818,17 @@ msgid ""
 "Selected cells shown with the default system's coloring choice after a table "
 "refill.\n"
 msgstr ""
-"この表は、さまざまな金属や合金の電気化学的なポテンシャルの違いを示していま"
-"す。正の数値の場合、行が陽極、列が陰極となります。ガルバニック腐食は、接触中"
-"および特定の条件下でさまざまな金属に影響を与えます。<br>\n"
-"陽極は酸化されて侵食されますが、陰極は溶解した金属でメッキされ保護されます。"
-"<br>\n"
+"この表は、さまざまな金属や合金の電気化学的なポテンシャルの違いを示しています"
+"。正の数値の場合、行が陽極、列が陰極となります。ガルバニック腐食は、接触中お"
+"よび特定の条件下でさまざまな金属に影響を与えます。<br>\n"
+"陽極は酸化されて侵食されますが、陰極は溶解した金属でメッキされ保護されます"
+"。<br>\n"
 "正の値は、行が陽極（-）、列が陰極（＋）であることを示し、寒色と暖色の色相は、"
 "行の電位をも示しています。<br>\n"
 "EN 50310は、300mV未満の電圧差を推奨しています。既知の慣行では、メインペアの間"
 "に第3の界面金属(すなわちENIG表面仕上げ)を使用します。<br>\n"
-"選択されたセルは、テーブルの再入力後にデフォルトのシステムの色の選択で表示さ"
-"れます。\n"
+"選択されたセルは、テーブルの再入力後に既定のシステムの色の選択で表示されます"
+"。\n"
 
 #: pcb_calculator/iec60664_help.h:2
 msgid ""
@@ -37837,7 +37834,7 @@ msgstr "位置に基づいて再アノテーション"
 
 #: pcbnew/dialogs/dialog_board_setup.cpp:63
 msgid "Board Setup"
-msgstr "基板の設定"
+msgstr "[基板の設定]"
 
 #: pcbnew/dialogs/dialog_board_setup.cpp:64
 msgid "Import Settings from Another Board..."
@@ -37874,7 +37871,7 @@ msgstr "テキストと図形"
 
 #: pcbnew/dialogs/dialog_board_setup.cpp:149
 msgid "Defaults"
-msgstr "デフォルト"
+msgstr "既定値"
 
 #: pcbnew/dialogs/dialog_board_setup.cpp:171
 msgid "Constraints"
@@ -39020,11 +39017,11 @@ msgstr "%s リストから除外されます"
 
 #: pcbnew/dialogs/dialog_drc.cpp:805 pcbnew/dialogs/dialog_drc.cpp:812
 msgid "Violation severities can also be edited in Board Setup"
-msgstr "違反の深刻度は、[基板の設定...]でも編集することができます"
+msgstr "違反の深刻度は、[基板の設定]でも編集することができます"
 
 #: pcbnew/dialogs/dialog_drc.cpp:823
 msgid "Open the Board Setup dialog"
-msgstr "基板の設定ダイアログを開く"
+msgstr "[基板の設定]ダイアログを開く"
 
 #: pcbnew/dialogs/dialog_drc.cpp:1127
 #, c-format
@@ -39282,8 +39279,7 @@ msgid ""
 "Enter a filename if you do not want to use default file names\n"
 "Can be used only when printing the current sheet"
 msgstr ""
-"デフォルトのファイル名でないものを使いたい場合、ファイル名を入力してくださ"
-"い。\n"
+"既定のファイル名でないものを使いたい場合、ファイル名を入力してください。\n"
 "これは現在のシートを印刷するときにのみ使用されます"
 
 #: pcbnew/dialogs/dialog_export_2581_base.cpp:70
@@ -40237,7 +40233,7 @@ msgstr "クリアランス"
 
 #: pcbnew/dialogs/dialog_footprint_properties_base.cpp:263
 msgid "Leave values blank to use Board Setup values."
-msgstr "基板の設定値を使用するためには値を空白に設定します。"
+msgstr "値を空白のままにすると[基板の設定]の値が使用されます。"
 
 #: pcbnew/dialogs/dialog_footprint_properties_base.cpp:273
 #: pcbnew/dialogs/dialog_footprint_properties_fp_editor_base.cpp:339
@@ -40785,7 +40781,7 @@ msgstr "出力ファイル:"
 
 #: pcbnew/dialogs/dialog_gencad_export_options.cpp:65
 msgid "Enter a filename if you do not want to use default file names"
-msgstr "デフォルトのファイル名を使いたくない場合はファイル名を入力してください"
+msgstr "既定のファイル名を使いたくない場合はファイル名を入力してください"
 
 #: pcbnew/dialogs/dialog_gendrill.cpp:335
 #, c-format
@@ -41011,7 +41007,7 @@ msgstr "アイテムを削除"
 
 #: pcbnew/dialogs/dialog_global_edit_teardrops.cpp:95
 msgid "Set teardrops to default values for shape"
-msgstr "ティアドロップを形状のデフォルト値に設定"
+msgstr "ティアドロップを形状の既定値に設定"
 
 #: pcbnew/dialogs/dialog_global_edit_teardrops.cpp:96
 msgid "Set teardrops to specified values:"
@@ -41020,7 +41016,7 @@ msgstr "ティアドロップを指定した値に設定:"
 #: pcbnew/dialogs/dialog_global_edit_teardrops.cpp:100
 #: pcbnew/dialogs/dialog_global_edit_teardrops_base.cpp:127
 msgid "Add teardrops with default values for shape"
-msgstr "形状のデフォルト値でティアドロップを追加"
+msgstr "形状の既定値でティアドロップを追加"
 
 #: pcbnew/dialogs/dialog_global_edit_teardrops.cpp:101
 #: pcbnew/dialogs/dialog_global_edit_teardrops_base.cpp:137
@@ -41078,7 +41074,7 @@ msgstr "フィルターオプションにかかわらず、すべてのティア
 
 #: pcbnew/dialogs/dialog_global_edit_teardrops_base.cpp:131
 msgid "Edit default values in Board Setup"
-msgstr "デフォルト値を [基板の設定...] で編集"
+msgstr "既定値を [基板の設定] で編集"
 
 #: pcbnew/dialogs/dialog_global_edit_teardrops_base.cpp:149
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:671
@@ -41326,12 +41322,12 @@ msgstr "テキストの太さ"
 
 #: pcbnew/dialogs/dialog_global_edit_text_and_graphics.cpp:320
 msgid "Set to layer and dimension default values:"
-msgstr "レイヤーと寸法線のデフォルト値に設定:"
+msgstr "レイヤーと寸法線の既定値に設定:"
 
 #: pcbnew/dialogs/dialog_global_edit_text_and_graphics.cpp:322
 #: pcbnew/dialogs/dialog_global_edit_text_and_graphics_base.cpp:284
 msgid "Set to layer default values:"
-msgstr "レイヤーのデフォルト値に設定:"
+msgstr "レイヤーの既定値に設定:"
 
 #: pcbnew/dialogs/dialog_global_edit_text_and_graphics.cpp:336
 msgid "(auto)"
@@ -41566,7 +41562,7 @@ msgstr "基板レイヤーと物理的スタックアップ"
 
 #: pcbnew/dialogs/dialog_import_settings_base.cpp:54
 msgid "Solder mask/paste defaults"
-msgstr "ハンダマスク/ハンダペーストのデフォルト設定"
+msgstr "ハンダマスク/ハンダペーストの既定値"
 
 #: pcbnew/dialogs/dialog_import_settings_base.cpp:57
 msgid "Zone hatched fill offsets"
@@ -41574,7 +41570,7 @@ msgstr "ゾーン ハッチング 塗りつぶし オフセット"
 
 #: pcbnew/dialogs/dialog_import_settings_base.cpp:60
 msgid "Text && graphics default properties"
-msgstr "テキストと図形のデフォルト プロパティ"
+msgstr "テキストと図形の既定のプロパティ"
 
 #: pcbnew/dialogs/dialog_import_settings_base.cpp:63
 msgid "Text && graphics formatting"
@@ -41590,11 +41586,11 @@ msgstr "定義済みの配線とビアの寸法"
 
 #: pcbnew/dialogs/dialog_import_settings_base.cpp:72
 msgid "Teardrop defaults"
-msgstr "ティアドロップのデフォルト"
+msgstr "ティアドロップの既定値"
 
 #: pcbnew/dialogs/dialog_import_settings_base.cpp:75
 msgid "Length-tuning pattern defaults"
-msgstr "配線長の調整パターンのデフォルト値"
+msgstr "配線長調整パターンの既定値"
 
 #: pcbnew/dialogs/dialog_import_settings_base.cpp:81
 msgid "Component classes"
@@ -42123,7 +42119,7 @@ msgstr ""
 
 #: pcbnew/dialogs/dialog_outset_items_base.cpp:86
 msgid "Layer Default"
-msgstr "デフォルトのレイヤー"
+msgstr "既定のレイヤー"
 
 #: pcbnew/dialogs/dialog_outset_items_base.cpp:92
 msgid "Delete source items after outset"
@@ -42898,11 +42894,11 @@ msgstr ""
 
 #: pcbnew/dialogs/dialog_plot_base.cpp:208
 msgid "Board setup"
-msgstr "基板の設定"
+msgstr "[基板の設定]"
 
 #: pcbnew/dialogs/dialog_plot_base.cpp:209
 msgid "File > Board Setup..."
-msgstr "ファイル > 基板の設定..."
+msgstr "[ファイル]> [基板の設定]..."
 
 #: pcbnew/dialogs/dialog_plot_base.cpp:222
 msgid "Gerber Options"
@@ -43738,8 +43734,8 @@ msgid ""
 "This is the local clearance between the shape and the solder mask opening.\n"
 "Leave blank to use the value defined in the Board Setup."
 msgstr ""
-"この形状とハンダマスク間のローカル クリアランスです。\n"
-"0 とした場合、[基板の設定...]値が使用されます。"
+"これは形状とハンダマスク開口部の間の局所的クリアランスです。\n"
+"空欄 とした場合、[基板の設定]で定義された値が使用されます。"
 
 #: pcbnew/dialogs/dialog_swap_layers.cpp:48
 msgid "Move items on:"
@@ -43892,8 +43888,8 @@ msgid ""
 "This is the local clearance between the track and the solder mask opening.\n"
 "Leave blank to use the value defined in the Board Setup."
 msgstr ""
-"これは配線とハンダマスク間のローカル クリアランスです。\n"
-"[基板の設定...]で定義された値を使う場合は空白を指定します。"
+"これは配線とハンダマスク開口部の間の局所的クリアランスです。\n"
+"空欄 とした場合、[基板の設定]で定義された値が使用されます。"
 
 #: pcbnew/dialogs/dialog_track_via_properties_base.cpp:310
 #: pcbnew/dialogs/dialog_track_via_size_base.cpp:36
@@ -44525,11 +44521,11 @@ msgstr "内層レイヤー"
 
 #: pcbnew/dialogs/panel_fp_editor_field_defaults_base.cpp:23
 msgid "Default Field Properties for New Footprints"
-msgstr "新規フットプリントのフィールドのプロパティのデフォルト値"
+msgstr "新規フットプリントのフィールド プロパティの既定値"
 
 #: pcbnew/dialogs/panel_fp_editor_field_defaults_base.cpp:73
 msgid "Default Text Items for New Footprints"
-msgstr "新規フットプリントのテキスト アイテム デフォルト値"
+msgstr "新規フットプリントのテキスト アイテムの既定値"
 
 #: pcbnew/dialogs/panel_fp_editor_graphics_defaults.cpp:207
 #: pcbnew/dialogs/panel_setup_text_and_graphics.cpp:207
@@ -44578,7 +44574,7 @@ msgstr "パラメーター エラー"
 
 #: pcbnew/dialogs/panel_fp_editor_graphics_defaults_base.cpp:26
 msgid "Default Properties for New Graphic Items"
-msgstr "新規グラフィック アイテムのデフォルトのプロパティ"
+msgstr "新規グラフィック アイテムのプロパティの既定値"
 
 #: pcbnew/dialogs/panel_fp_lib_table.cpp:114
 msgid "Footprint Library Tables"
@@ -45011,12 +45007,12 @@ msgstr ""
 
 #: pcbnew/dialogs/panel_setup_dimensions_base.cpp:17
 msgid "Default Properties for New Dimension Objects"
-msgstr "新しい寸法線オブジェクトのデフォルト値"
+msgstr "新しい寸法線オブジェクトのプロパティの既定値"
 
 #: pcbnew/dialogs/panel_setup_dimensions_base.cpp:40
 msgid ""
 "Default units for dimensions (\"automatic\" to follow the chosen UI units)"
-msgstr "寸法線のデフォルトの単位（[自動]でUIで選択した単位に従います）"
+msgstr "寸法線の既定の単位（[自動]でUIで選択した単位に従います）"
 
 #: pcbnew/dialogs/panel_setup_dimensions_base.cpp:47
 msgid "Text position:"
@@ -45052,23 +45048,23 @@ msgstr "フットプリントを基板に追加したとき"
 
 #: pcbnew/dialogs/panel_setup_formatting_base.cpp:66
 msgid "Apply board defaults to footprint fields"
-msgstr "基板のデフォルトをフットプリント フィールドに適用"
+msgstr "基板の既定値をフットプリント フィールドに適用"
 
 #: pcbnew/dialogs/panel_setup_formatting_base.cpp:69
 msgid "Apply board defaults to footprint text"
-msgstr "基板のデフォルトをフットプリント テキストに適用"
+msgstr "基板の既定値をフットプリント テキストに適用"
 
 #: pcbnew/dialogs/panel_setup_formatting_base.cpp:72
 msgid "Apply board defaults to non-copper footprint shapes"
-msgstr "基板のデフォルトを非導体のフットプリント形状に適用"
+msgstr "基板の既定値を非導体のフットプリント形状に適用"
 
 #: pcbnew/dialogs/panel_setup_formatting_base.cpp:75
 msgid "Apply board defaults to footprint dimensions"
-msgstr "基板のデフォルトをフットプリント 寸法に適用"
+msgstr "基板の既定値をフットプリント 寸法に適用"
 
 #: pcbnew/dialogs/panel_setup_formatting_base.cpp:78
 msgid "Apply board defaults to footprint barcodes"
-msgstr "基板のデフォルトをフットプリント バーコードに適用"
+msgstr "基板の既定値をフットプリント バーコードに適用"
 
 #: pcbnew/dialogs/panel_setup_layers.cpp:59
 msgid "This layer is required and cannot be disabled"
@@ -46902,7 +46898,7 @@ msgstr ""
 
 #: pcbnew/dialogs/panel_setup_teardrops_base.cpp:19
 msgid "Default Properties for Round Shapes"
-msgstr "円形の形状に対するデフォルトプロパティ"
+msgstr "円形の形状に対するプロパティ既定値"
 
 #: pcbnew/dialogs/panel_setup_teardrops_base.cpp:171
 msgid "Allow teardrop to span two track segments"
@@ -46910,7 +46906,7 @@ msgstr "ティアドロップが2つの配線セグメントを跨ぐことを�
 
 #: pcbnew/dialogs/panel_setup_teardrops_base.cpp:189
 msgid "Default Properties for Rectangular Shapes"
-msgstr "矩形の形状に対するデフォルトプロパティ"
+msgstr "矩形の形状に対するプロパティ既定値"
 
 #: pcbnew/dialogs/panel_setup_teardrops_base.cpp:341
 #: pcbnew/dialogs/panel_setup_teardrops_base.cpp:506
@@ -46935,25 +46931,23 @@ msgstr "同様のサイズの配線にはティアドロップは不要です。
 
 #: pcbnew/dialogs/panel_setup_text_and_graphics_base.cpp:20
 msgid "Default Properties for New Graphics and Text"
-msgstr "新規グラフィック とテキストのデフォルトプロパティ"
+msgstr "新規グラフィック とテキストのプロパティ既定値"
 
 #: pcbnew/dialogs/panel_setup_tracks_and_vias.cpp:426
 msgid "No differential pair gap defined."
 msgstr "差動ペアのギャップが未定義です。"
 
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:60
-#, fuzzy
 msgid "Add a track width"
-msgstr "最小配線幅"
+msgstr "配線幅を追加"
 
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:65
 msgid "Sort track widths by increasing width"
-msgstr ""
+msgstr "配線幅を幅の小さい順に並べる"
 
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:73
-#, fuzzy
 msgid "Delete the selected track widths"
-msgstr "選択した行を削除"
+msgstr "選択した配線幅を削除"
 
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:106 pcbnew/pad.cpp:1881
 #: pcbnew/pcb_track.cpp:2456 pcbnew/pcb_track.cpp:3216
@@ -46963,18 +46957,16 @@ msgid "Hole"
 msgstr "スルーホール"
 
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:125
-#, fuzzy
 msgid "Add a via size"
-msgstr "ビアを追加"
+msgstr "ビアサイズを追加"
 
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:130
 msgid "Sort via sizes by increasing diameter, then hole"
-msgstr ""
+msgstr "直径の小さい順に、次に穴の順に並べる"
 
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:138
-#, fuzzy
 msgid "Delete the selected via sizes"
-msgstr "選択した行を削除"
+msgstr "選択したサイズを削除"
 
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:152
 msgid "Differential Pairs"
@@ -46989,31 +46981,28 @@ msgid "Via Gap"
 msgstr "ビア ギャップ"
 
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:193
-#, fuzzy
 msgid "Add a differential pair dimension"
-msgstr "差動ペアの寸法"
+msgstr "差動ペアの寸法を追加"
 
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:198
-#, fuzzy
 msgid "Sort differential pairs by increasing width, then gap"
-msgstr "ネットクラスにある差動ペア寸法を使用"
+msgstr "差動ペアを幅が小さい順に、次にギャップで並べる"
 
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:206
-#, fuzzy
 msgid "Delete the selected differential pair dimensions"
-msgstr "差動ペア寸法を選択"
+msgstr "選択した差動ペア寸法を削除"
 
 #: pcbnew/dialogs/panel_setup_tuning_patterns_base.cpp:19
 msgid "Default Properties for Single Track Tuning"
-msgstr "単線の調整のデフォルトプロパティ"
+msgstr "単線の調整のプロパティ既定値"
 
 #: pcbnew/dialogs/panel_setup_tuning_patterns_base.cpp:148
 msgid "Default Properties for Differential Pairs"
-msgstr "差動ペアのデフォルトプロパティ"
+msgstr "差動ペアのプロパティ既定値"
 
 #: pcbnew/dialogs/panel_setup_tuning_patterns_base.cpp:277
 msgid "Default Properties for Differential Pair Skews"
-msgstr "差動ペアの遅延差（スキュー）のデフォルトプロパティ"
+msgstr "差動ペアの遅延差（スキュー）のプロパティ既定値"
 
 #: pcbnew/dialogs/panel_setup_tuning_profile_info.cpp:755
 #: pcbnew/dialogs/panel_setup_tuning_profile_info.cpp:806
@@ -47209,7 +47198,7 @@ msgstr "ゾーン ハッチングの塗りつぶし オフセット"
 
 #: pcbnew/dialogs/panel_setup_zones_base.cpp:16
 msgid "Default Properties for New Zones"
-msgstr "新しいゾーンのデフォルトプロパティ"
+msgstr "新しいゾーンのプロパティ既定値"
 
 #: pcbnew/dialogs/panel_zone_properties.cpp:420
 msgid "Thermal spoke width cannot be smaller than the minimum width."
@@ -47251,7 +47240,7 @@ msgid ""
 "Default pad connection type to zone.\n"
 "This setting can be overridden by local  pad settings"
 msgstr ""
-"デフォルトのパッド接続タイプはゾーンです。\n"
+"パッド接続タイプの既定値はゾーンです。\n"
 "この設定はローカル パッド設定で上書きできます"
 
 #: pcbnew/dialogs/panel_zone_properties_base.cpp:106 pcbnew/footprint.cpp:4917
@@ -47342,19 +47331,19 @@ msgstr "導体のアイテムを収集しています..."
 #: pcbnew/drc/drc_test_provider_track_width.cpp:125
 #: pcbnew/drc/drc_test_provider_via_diameter.cpp:126
 msgid "board setup constraints"
-msgstr "基板の設定の制約"
+msgstr "[基板の設定]の制約"
 
 #: pcbnew/drc/drc_engine.cpp:199
 msgid "board setup constraints zone fill strategy"
-msgstr "基板の設定のゾーン塗りつぶし方法の制約"
+msgstr "[基板の設定]の制約、ゾーン塗りつぶし方法"
 
 #: pcbnew/drc/drc_engine.cpp:205
 msgid "board setup constraints silk"
-msgstr "基板の設定のシルクスクリーンの制約"
+msgstr "[基板の設定]の制約、シルクス印刷"
 
 #: pcbnew/drc/drc_engine.cpp:211
 msgid "board setup constraints silk text height"
-msgstr "基板の設定のシルク印刷のテキスト高の制約"
+msgstr "[基板の設定]の制約、シルク印刷のテキスト高"
 
 #: pcbnew/drc/drc_engine.cpp:218
 msgid "board setup constraints silk text thickness"
@@ -47362,23 +47351,23 @@ msgstr "基板の設定のシルク印刷のテキストの太さの制約"
 
 #: pcbnew/drc/drc_engine.cpp:225
 msgid "board setup constraints hole"
-msgstr "基板の設定の穴の制約"
+msgstr "[基板の設定]の制約、穴"
 
 #: pcbnew/drc/drc_engine.cpp:230
 msgid "board setup constraints edge"
-msgstr "基板の設定の基板端の制約"
+msgstr "[基板の設定]の制約、基板端"
 
 #: pcbnew/drc/drc_engine.cpp:235
 msgid "board setup constraints courtyard"
-msgstr "基板の設定のコートヤードの制約"
+msgstr "[基板の設定]の制約、コートヤード"
 
 #: pcbnew/drc/drc_engine.cpp:243
 msgid "board setup constraints micro-via"
-msgstr "基板の設定のマイクロ ビア制約"
+msgstr "[基板の設定]の制約、マイクロビア"
 
 #: pcbnew/drc/drc_engine.cpp:258
 msgid "barcode visual separation default"
-msgstr "バーコードの視覚的分離のデフォルト値"
+msgstr "バーコードの視覚的分離の既定値"
 
 #: pcbnew/drc/drc_engine.cpp:278 pcbnew/drc/drc_engine.cpp:299
 #: pcbnew/drc/drc_engine.cpp:369 pcbnew/drc/drc_engine.cpp:386
@@ -48971,7 +48960,7 @@ msgstr "導体レイヤーでスライバー検出を実行する..."
 
 #: pcbnew/drc/drc_test_provider_solder_mask.cpp:59
 msgid "board setup solder mask min width"
-msgstr "基板セットアップのハンダマスクの最小幅"
+msgstr "[基板の設定]のハンダマスクの最小幅"
 
 #: pcbnew/drc/drc_test_provider_solder_mask.cpp:614
 #: pcbnew/drc/drc_test_provider_solder_mask.cpp:710
@@ -48998,9 +48987,8 @@ msgid "Checking solder mask web integrity..."
 msgstr "ハンダマスクのウェブの整合性を確認中..."
 
 #: pcbnew/drc/drc_test_provider_text_dims.cpp:79
-#, fuzzy
 msgid "Checking text dimensions and mirroring..."
-msgstr "テキストの寸法を確認中..."
+msgstr "テキストの寸法を確認して反転中..."
 
 #: pcbnew/drc/drc_test_provider_text_dims.cpp:106
 #, c-format
@@ -50033,10 +50021,10 @@ msgid ""
 " This may result in different fills from previous KiCad versions which used "
 "the line thicknesses of the board boundary on the Edge Cuts layer."
 msgstr ""
-"基板のゾーンが塗りつぶされる場合には、基板端クリアランス設定が使用されます "
-"(基板の設定 > デザインルール > 制約 を参照)。\n"
-"これにより、Edge Cuts レイヤーの基板外形線の太さを使用していた以前のバージョ"
-"ンの KiCad とは異なる結果の塗りつぶしとなる可能性があります。"
+"基板のゾーンが塗りつぶされる場合には、導体から基板端クリアランス設定が使用さ"
+"れます ([基板の設定] > デザインルール > 制約 を参照)。\n"
+"これにより、Edge Cuts レイヤーの基板外形線の太さを使用していた以前の KiCad 版"
+"数とは異なる結果の塗りつぶしとなる可能性があります。"
 
 #: pcbnew/files.cpp:516
 #, c-format
@@ -50196,9 +50184,8 @@ msgid "Thermal reliefs for PTH"
 msgstr "PTH用のサーマルリリーフ"
 
 #: pcbnew/footprint.cpp:4992
-#, fuzzy
 msgid "Footprint Type"
-msgstr "フットプリント タイプ:"
+msgstr "フットプリント タイプ"
 
 #: pcbnew/footprint.cpp:4994
 msgid "Not in Schematic"
@@ -50765,7 +50752,7 @@ msgstr "有効なレイヤーを選択してください。"
 
 #: pcbnew/import_gfx/dialog_import_graphics_base.cpp:59
 msgid "DXF default line width:"
-msgstr "DXFの線幅のデフォルト:"
+msgstr "DXFの線幅の既定値:"
 
 #: pcbnew/import_gfx/dialog_import_graphics_base.cpp:61
 msgid "Used when the DXF items in file have no line thickness set"
@@ -50777,7 +50764,7 @@ msgstr "0.2"
 
 #: pcbnew/import_gfx/dialog_import_graphics_base.cpp:72
 msgid "DXF default units:"
-msgstr "DXFの単位のデフォルト:"
+msgstr "DXFの単位の既定値:"
 
 #: pcbnew/import_gfx/dialog_import_graphics_base.cpp:74
 msgid "Used when the DXF file has no unit set"
@@ -51554,14 +51541,14 @@ msgid "Added group '%s' to group '%s'."
 msgstr "'%s' をグループ '%s' に追加しました。"
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:2039
-#, fuzzy, c-format
+#, c-format
 msgid "Remove group '%s' from group '%s'."
-msgstr "%s をグループ '%s'から削除。"
+msgstr "%s グループを '%s' グループから削除。"
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:2044
-#, fuzzy, c-format
+#, c-format
 msgid "Removed group '%s' from group '%s'."
-msgstr "アイテム%sをグループ'%s'から削除しました。"
+msgstr "%s グループを '%s' グループから削除しました。"
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:2083
 #, c-format
@@ -52096,7 +52083,7 @@ msgstr "サーマルリリーフ ギャップ"
 
 #: pcbnew/pcb_barcode.cpp:465
 msgid "The barcode text is empty. Enter the text to encode."
-msgstr ""
+msgstr "バーコード テキストが空欄です。 エンコードするテキストを入力してください。"
 
 #: pcbnew/pcb_barcode.cpp:478
 msgid ""
@@ -52398,6 +52385,8 @@ msgid ""
 "The board uses more layers than the %d KiCad user layers. The layers that "
 "did not fit share '%s'."
 msgstr ""
+"この基板は %d 個の KiCad ユーザーレイヤーよりも多くのレイヤーを使用しています"
+"。 収まらなかったレイヤーは '%s' を共有します。"
 
 #: pcbnew/pcb_io/allegro/allegro_builder.cpp:5055
 msgid "Constructing caches"
@@ -53482,7 +53471,7 @@ msgstr ""
 
 #: pcbnew/pcb_io/fabmaster/import_fabmaster.cpp:310
 msgid "Could not find units value, defaulting to mils."
-msgstr "単位値が見つかりません。デフォルトのMilsになります。"
+msgstr "単位値が見つかりません。既定のmilsになります。"
 
 #: pcbnew/pcb_io/fabmaster/import_fabmaster.cpp:335
 #, c-format
@@ -54316,9 +54305,7 @@ msgstr "プロット用のレイヤーが未選択です。"
 #: pcbnew/pcb_plotter.cpp:502
 #, c-format
 msgid "Color theme '%s' not found, will use theme from PCB Editor.\n"
-msgstr ""
-"色テーマ '%s' が見つからないため、PCB エディターのデフォルト設定を使いま"
-"す。\n"
+msgstr "色テーマ '%s' が見つからないため、PCB エディターのテーマを使います。\n"
 
 #: pcbnew/pcb_point.cpp:230
 msgid "PCB Point"
@@ -56156,9 +56143,9 @@ msgid ""
 "overridden by the board minimum width, or by the width of an existing track "
 "if the 'Use Existing Track Width' feature is enabled."
 msgstr ""
-"新しい配線のデフォルトの幅を選択します。基板の最小幅の設定もしくは'既存の配線"
-"幅を使う'機能が有効になっている場合には既存の配線幅が使われることに注意してく"
-"ださい。"
+"新しい配線に既定値の幅を選択します。基板の最小幅の設定もしくは'既存の配線幅を"
+"使う'機能が有効になっている場合には既存の配線幅が使われることに注意してくださ"
+"い。"
 
 #: pcbnew/toolbars_pcb_editor.cpp:649
 msgid "Track: use netclass width"
@@ -58165,7 +58152,7 @@ msgstr "高周波基板用に指定長の線を作成"
 
 #: pcbnew/tools/pcb_actions.cpp:1134
 msgid "Copy Pad Properties to Default"
-msgstr "パッドのプロパティをデフォルト値にコピー"
+msgstr "パッドのプロパティを既定値にコピー"
 
 #: pcbnew/tools/pcb_actions.cpp:1135
 msgid "Copy current pad's properties"
@@ -58173,7 +58160,7 @@ msgstr "現在のパッド プロパティをコピー"
 
 #: pcbnew/tools/pcb_actions.cpp:1141
 msgid "Paste Default Pad Properties to Selected"
-msgstr "選択したパッドにデフォルトのパッド プロパティをペースト"
+msgstr "選択したパッドにパッド プロパティの既定値をペースト"
 
 #: pcbnew/tools/pcb_actions.cpp:1142
 msgid "Replace the current pad's properties with those copied earlier"
@@ -58276,7 +58263,7 @@ msgstr "基板の設定..."
 
 #: pcbnew/tools/pcb_actions.cpp:1243
 msgid "Edit board setup including layers, design rules and various defaults"
-msgstr "レイヤー、デザインルール、様々なデフォルト値を含む基板の設定を編集"
+msgstr "レイヤー、デザインルール、様々な既定値を含む基板の設定を編集"
 
 #: pcbnew/tools/pcb_actions.cpp:1249
 msgid "Import Netlist..."
@@ -58484,7 +58471,7 @@ msgstr "ドリル ファイルと部品配置ファイルへ原点位置を配�
 
 #: pcbnew/tools/pcb_actions.cpp:1484
 msgid "Reset Drill Origin"
-msgstr "ドリル原点をリセット"
+msgstr "ドリル原点を戻す"
 
 #: pcbnew/tools/pcb_actions.cpp:1496
 msgid "Toggle Lock"
@@ -59389,7 +59376,7 @@ msgstr "ウィザードのパラメーターをリセット"
 
 #: pcbnew/tools/pcb_actions.cpp:2844
 msgid "Reset wizard parameters to default"
-msgstr "ウィザード の パラメーター を既定値へ リセット"
+msgstr "ウィザード の パラメーター を既定値へ 戻す"
 
 #: pcbnew/tools/pcb_actions.cpp:2850
 msgid "Select previous wizard page"
@@ -59606,7 +59593,7 @@ msgstr "実際の穴のクリアランス"
 
 #: pcbnew/tools/pcb_control.cpp:2636
 msgid "Resolved Edge Clearance"
-msgstr "解決済みのエッジクリアランス"
+msgstr "解決済みの基板端クリアランス"
 
 #: pcbnew/tools/pcb_control.cpp:2641
 msgid "Resolved Margin Clearance"
