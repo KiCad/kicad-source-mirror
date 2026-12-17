@@ -948,14 +948,15 @@ double PCBEXPR_UNIT_RESOLVER::Convert( const wxString& aString, int unitId ) con
 {
     double v = wxAtof( aString );
 
+    // Round to whole internal units so a printed value still compares equal to the one it came from.
     switch( unitId )
     {
-    case 0: return EDA_UNIT_UTILS::UI::DoubleValueFromString( pcbIUScale, EDA_UNITS::MILS, aString );
-    case 1: return EDA_UNIT_UTILS::UI::DoubleValueFromString( pcbIUScale, EDA_UNITS::MM, aString );
-    case 2: return EDA_UNIT_UTILS::UI::DoubleValueFromString( pcbIUScale, EDA_UNITS::INCH, aString );
+    case 0: return (double) EDA_UNIT_UTILS::UI::ValueFromString( pcbIUScale, EDA_UNITS::MILS, aString );
+    case 1: return (double) EDA_UNIT_UTILS::UI::ValueFromString( pcbIUScale, EDA_UNITS::MM, aString );
+    case 2: return (double) EDA_UNIT_UTILS::UI::ValueFromString( pcbIUScale, EDA_UNITS::INCH, aString );
     case 3: return v;
-    case 4: return EDA_UNIT_UTILS::UI::DoubleValueFromString( pcbIUScale, EDA_UNITS::FS, aString );
-    case 5: return EDA_UNIT_UTILS::UI::DoubleValueFromString( pcbIUScale, EDA_UNITS::PS, aString );
+    case 4: return (double) EDA_UNIT_UTILS::UI::ValueFromString( pcbIUScale, EDA_UNITS::FS, aString );
+    case 5: return (double) EDA_UNIT_UTILS::UI::ValueFromString( pcbIUScale, EDA_UNITS::PS, aString );
     default: return v;
     }
 };
