@@ -78,7 +78,6 @@ SCH_DRAW_PANEL::SCH_DRAW_PANEL( wxWindow* aParentWindow, wxWindowID aWindowId,
     auto settings = m_painter->GetSettings();
     m_gal->SetClearColor( settings->GetBackgroundColor() );
 
-    setDefaultLayerOrder();
     setDefaultLayerDeps();
 
     GetView()->UpdateAllLayersOrder();
@@ -114,18 +113,6 @@ void SCH_DRAW_PANEL::DisplaySheet( SCH_SCREEN *aScreen )
         GetView()->DisplaySheet( aScreen );
     else
         GetView()->Cleanup();
-}
-
-
-void SCH_DRAW_PANEL::setDefaultLayerOrder()
-{
-    for( int i = 0; (unsigned) i < sizeof( SCH_LAYER_ORDER ) / sizeof( int ); ++i )
-    {
-        int layer = SCH_LAYER_ORDER[i];
-        wxASSERT( layer < KIGFX::VIEW::VIEW_MAX_LAYERS );
-
-        m_view->SetLayerOrder( layer, i );
-    }
 }
 
 

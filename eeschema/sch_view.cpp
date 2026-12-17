@@ -40,6 +40,18 @@
 #include "sch_view.h"
 
 
+void ApplySchLayerOrder( KIGFX::VIEW& aView )
+{
+    for( int i = 0; i < (int) std::size( SCH_LAYER_ORDER ); ++i )
+    {
+        wxASSERT( SCH_LAYER_ORDER[i] < KIGFX::VIEW::VIEW_MAX_LAYERS );
+        aView.SetLayerOrder( SCH_LAYER_ORDER[i], i, false );
+    }
+
+    aView.SortOrderedLayers();
+}
+
+
 namespace KIGFX {
 
 
@@ -47,6 +59,7 @@ SCH_VIEW::SCH_VIEW( SCH_BASE_FRAME* aFrame ) :
     VIEW()
 {
     m_frame = aFrame;
+    ApplySchLayerOrder( *this );
 }
 
 

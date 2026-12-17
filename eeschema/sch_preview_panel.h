@@ -56,9 +56,6 @@ protected:
 
     KIGFX::SCH_VIEW* view() const;
 
-    /// Reassign layer order to the initial settings.
-    void setDefaultLayerOrder();
-
     /// Set rendering targets & dependencies for layers.
     void setDefaultLayerDeps();
 };

@@ -117,6 +117,7 @@
 #include <printing/dialog_print.h>
 #include <plotters/plotters_pslike.h>
 #include <view/view.h>
+#include <sch_view.h>
 #include <zoom_defines.h>
 #include <gal/graphics_abstraction_layer.h>
 #include <gal/gal_print.h>
@@ -261,6 +262,8 @@ wxImage renderSelectionToBitmap( SCH_EDIT_FRAME* aFrame, const SCH_SELECTION& aS
         KIGFX::PRINT_CONTEXT*               printCtx = gal->GetPrintCtx();
         std::unique_ptr<KIGFX::SCH_PAINTER> painter = std::make_unique<KIGFX::SCH_PAINTER>( gal.get() );
         std::unique_ptr<KIGFX::VIEW>        view = std::make_unique<KIGFX::VIEW>();
+
+        ApplySchLayerOrder( *view );
 
         painter->SetSchematic( &aFrame->Schematic() );
         view->SetGAL( gal.get() );

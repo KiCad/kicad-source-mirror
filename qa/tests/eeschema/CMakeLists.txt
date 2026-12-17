@@ -234,6 +234,7 @@ set( QA_EESCHEMA_SRCS
     test_issue23743_sync_derived_fields.cpp
     test_ee_grid_helper.cpp
     test_ee_snap_pipeline.cpp
+    test_sch_view_layer_order.cpp
     test_netlist_exporter_kicad.cpp
     test_issue24330_netlist_pin_truncation.cpp
     test_ee_item.cpp

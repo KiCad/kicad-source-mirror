@@ -78,6 +78,11 @@ static const int SCH_LAYER_ORDER[] = { LAYER_GP_OVERLAY,
                                        LAYER_NOTES_BACKGROUND,
                                        LAYER_DRAWINGSHEET };
 
+/**
+ * Stack the view's layers as the schematic canvas does.
+ */
+void ApplySchLayerOrder( KIGFX::VIEW& aView );
+
 
 namespace KIGFX
 {
