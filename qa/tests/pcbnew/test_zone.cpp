@@ -765,4 +765,21 @@ BOOST_AUTO_TEST_CASE( SimilarZoneGetsUniqueName )
 }
 
 
+BOOST_AUTO_TEST_CASE( UniqueZoneNamesAcrossABatch )
+{
+    std::set<wxString> taken = { wxS( "A" ), wxS( "A_1" ) };
+
+    auto inUse = [&]( const wxString& aName ) { return taken.contains( aName ); };
+
+    // A copy has to see the name its sibling was just given, or both land on A_2.
+    wxString first = BOARD::MakeUniqueZoneName( wxS( "A" ), inUse );
+    taken.insert( first );
+
+    wxString second = BOARD::MakeUniqueZoneName( wxS( "A_1" ), inUse );
+
+    BOOST_CHECK_EQUAL( first, wxS( "A_2" ) );
+    BOOST_CHECK_EQUAL( second, wxS( "A_3" ) );
+}
+
+
 BOOST_AUTO_TEST_SUITE_END()

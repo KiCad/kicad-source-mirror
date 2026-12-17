@@ -2035,6 +2035,25 @@ bool PCB_CONTROL::placeBoardItems( BOARD_COMMIT* aCommit, std::vector<BOARD_ITEM
                 idMap[oldUuid] = aItem->m_Uuid;
             };
 
+    // Zones are staged in the commit well after they are named, so the board alone cannot tell a
+    // copy apart from its siblings. Carry the names handed out in this batch alongside it.
+    std::set<wxString> claimedZoneNames;
+
+    auto zoneNameInUse =
+            [&]( const wxString& aName )
+            {
+                if( claimedZoneNames.contains( aName ) )
+                    return true;
+
+                for( const ZONE* zone : board()->Zones() )
+                {
+                    if( zone->GetZoneName() == aName )
+                        return true;
+                }
+
+                return false;
+            };
+
     for( BOARD_ITEM* item : aItems )
     {
         if( aIsNew )
@@ -2067,7 +2086,10 @@ bool PCB_CONTROL::placeBoardItems( BOARD_COMMIT* aCommit, std::vector<BOARD_ITEM
                 ZONE* zone = static_cast<ZONE*>( item );
 
                 if( !zone->GetZoneName().IsEmpty() )
-                    zone->SetZoneName( board()->GetUniqueZoneName( zone->GetZoneName() ) );
+                {
+                    zone->SetZoneName( BOARD::MakeUniqueZoneName( zone->GetZoneName(), zoneNameInUse ) );
+                    claimedZoneNames.insert( zone->GetZoneName() );
+                }
             }
         }
 
