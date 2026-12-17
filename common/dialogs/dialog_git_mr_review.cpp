@@ -168,11 +168,10 @@ void DIALOG_GIT_MR_REVIEW::bindRefSides()
                                   aEvent.Skip();
                               } );
 
-        // The box holds the bare ref, not the row's text.
         side->commitCombo->Bind( wxEVT_COMBOBOX,
                                  [this, side]( wxCommandEvent& aEvent )
                                  {
-                                     showPickedHash( *side );
+                                     notePickedRow( *side );
                                      aEvent.Skip();
                                  } );
 
@@ -208,7 +207,9 @@ void DIALOG_GIT_MR_REVIEW::populateCommits( REF_SIDE& aSide )
 
     aSide.commitCombo->Clear();
     aSide.commitsFrom = ref;
-    aSide.filledHash.clear();
+    aSide.commitText.clear();
+    aSide.commitHash.clear();
+    aSide.commitPicked = false;
 
     if( !m_common || ref.IsEmpty() )
         return;
@@ -237,8 +238,9 @@ void DIALOG_GIT_MR_REVIEW::populateCommits( REF_SIDE& aSide )
 
                 if( !commits->empty() )
                 {
-                    aSide.filledHash = commits->front().hash;
-                    aSide.commitCombo->SetValue( aSide.filledHash );
+                    aSide.commitHash = commits->front().hash;
+                    aSide.commitText = aSide.commitHash;
+                    aSide.commitCombo->SetValue( aSide.commitHash );
                 }
 
                 // The box now names a commit.
@@ -247,19 +249,29 @@ void DIALOG_GIT_MR_REVIEW::populateCommits( REF_SIDE& aSide )
 }
 
 
-void DIALOG_GIT_MR_REVIEW::showPickedHash( REF_SIDE& aSide )
+void DIALOG_GIT_MR_REVIEW::notePickedRow( REF_SIDE& aSide )
 {
     const int selection = aSide.commitCombo->GetSelection();
 
     if( selection == wxNOT_FOUND )
         return;
 
-    if( auto* hash = dynamic_cast<wxStringClientData*>( aSide.commitCombo->GetClientObject( selection ) ) )
-    {
-        // A hand-picked commit outranks the ref box.
-        aSide.filledHash.clear();
-        aSide.commitCombo->SetValue( hash->GetData() );
-    }
+    auto* hash = dynamic_cast<wxStringClientData*>( aSide.commitCombo->GetClientObject( selection ) );
+
+    if( !hash )
+        return;
+
+    aSide.commitText = aSide.commitCombo->GetString( selection ).Strip( wxString::both );
+    aSide.commitHash = hash->GetData();
+    aSide.commitPicked = true;
+
+    // MSW puts the row's text back in the box once this returns, so show the hash after that.
+    CallAfter(
+            [side = &aSide]()
+            {
+                side->commitCombo->ChangeValue( side->commitHash );
+                side->commitText = side->commitHash;
+            } );
 }
 
 
@@ -271,9 +283,14 @@ wxString DIALOG_GIT_MR_REVIEW::refFor( const REF_SIDE& aSide ) const
     if( text.IsEmpty() )
         return ref;
 
-    // The box still holds what this dialog put there for a ref since typed over.
-    if( text == aSide.filledHash && ref != aSide.commitsFrom )
-        return ref;
+    if( text == aSide.commitText )
+    {
+        // A commit this dialog filled in belongs to the ref it was read for.
+        if( !aSide.commitPicked && ref != aSide.commitsFrom )
+            return ref;
+
+        return aSide.commitHash;
+    }
 
     return text;
 }
