@@ -43,7 +43,7 @@ msgstr ""
 "Project-Id-Version: KiCad i18n Deutsch\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-17 16:08+0300\n"
-"PO-Revision-Date: 2026-12-17 08:10+0000\n"
+"PO-Revision-Date: 2026-12-18 13:51+0000\n"
 "Last-Translator: \"Pferd O.\" <pferdob@users.noreply.hosted.weblate.org>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/kicad/master-"
 "source/de/>\n"
@@ -6005,19 +6005,17 @@ msgstr "Arbeitsbereichs-ID:"
 
 #: common/dialogs/dialog_workspace_config.cpp:308
 #: common/dialogs/dialog_workspace_config_base.cpp:46
-#, fuzzy
 msgid "Binding:"
-msgstr "Runden:"
+msgstr "Verknüpfung:"
 
 #: common/dialogs/dialog_workspace_config.cpp:339
-#, fuzzy
 msgid "This project has no git remote yet."
-msgstr "Das Projekt hat kein Git-Repository."
+msgstr "Dieses Projekt hat noch kein Git-Remote."
 
 #: common/dialogs/dialog_workspace_config.cpp:340
-#, fuzzy, c-format
+#, c-format
 msgid "Remote: %s (%s)"
-msgstr "Remote: %s"
+msgstr "Remote: %s (%s)"
 
 #: common/dialogs/dialog_workspace_config.cpp:397
 #: common/dialogs/git/dialog_git_repository.cpp:478
@@ -6027,19 +6025,16 @@ msgstr "SSH-Schlüsselpasswort:"
 
 #: common/dialogs/dialog_workspace_config.cpp:397
 #: common/dialogs/dialog_workspace_config_base.cpp:90
-#, fuzzy
 msgid "Password or token:"
-msgstr "Passwort / Token:"
+msgstr "Passwort oder Token:"
 
 #: common/dialogs/dialog_workspace_config.cpp:407
-#, fuzzy
 msgid "Select a backend to bind this project."
-msgstr "Erst eine Leiterbahn wählen, die abgestimmt werden soll."
+msgstr "Ein Backend wählen, an das dieses Projekt gebunden werden soll."
 
 #: common/dialogs/dialog_workspace_config.cpp:436
-#, fuzzy
 msgid "Select a backend first."
-msgstr "Erst eine Leiterbahn wählen, die abgestimmt werden soll."
+msgstr "Erst ein Backend wählen."
 
 #: common/dialogs/dialog_workspace_config.cpp:466
 msgid "Product name or code. Leave empty to list them all."
@@ -6047,9 +6042,8 @@ msgstr "Produktname oder -code. Leer lassen, um alle aufzulisten."
 
 #: common/dialogs/dialog_workspace_config.cpp:466
 #: common/dialogs/dialog_workspace_config.cpp:510
-#, fuzzy
 msgid "Find Product"
-msgstr "Vorheriges Element suchen"
+msgstr "Produkt suchen"
 
 #: common/dialogs/dialog_workspace_config.cpp:475
 #: pcbnew/dialogs/dialog_find.cpp:240
@@ -6057,9 +6051,8 @@ msgid "Searching..."
 msgstr "Suche ..."
 
 #: common/dialogs/dialog_workspace_config.cpp:486
-#, fuzzy
 msgid "This server does not list them."
-msgstr "Der Server hat nicht rechtzeitig geantwortet."
+msgstr "Dieser Server listet sie nicht auf."
 
 #: common/dialogs/dialog_workspace_config.cpp:490
 #, c-format
@@ -6071,14 +6064,12 @@ msgstr ""
 "Serveradresse einschließlich des Produkts ein."
 
 #: common/dialogs/dialog_workspace_config.cpp:498
-#, fuzzy
 msgid "No product matches."
-msgstr "Keine Übereinstimmungen gefunden."
+msgstr "Kein passendes Produkt gefunden."
 
 #: common/dialogs/dialog_workspace_config.cpp:510
-#, fuzzy
 msgid "Choose the product this project belongs to."
-msgstr "Konnte Projekteinstellungen des Schaltplans nicht speichern."
+msgstr "Das Produkt wählen, zu dem dieses Projekt gehört."
 
 #: common/dialogs/dialog_workspace_config_base.cpp:62
 #: common/dialogs/git/dialog_git_credentials_base.cpp:31
@@ -6087,9 +6078,8 @@ msgid "Authentication"
 msgstr "Authentifizierung"
 
 #: common/dialogs/dialog_workspace_config_base.cpp:77
-#, fuzzy
 msgid "SSH private key:"
-msgstr "Privater SSH-Schlüssel:     "
+msgstr "Privater SSH-Schlüssel:"
 
 #: common/dialogs/dialog_workspace_config_base.cpp:80
 #: common/dialogs/git/dialog_git_repository_base.cpp:94
@@ -6103,9 +6093,8 @@ msgid "*"
 msgstr "*"
 
 #: common/dialogs/dialog_workspace_config_base.cpp:106
-#, fuzzy
 msgid "Find Product..."
-msgstr "Projekt öffnen ..."
+msgstr "Produkt suchen ..."
 
 #: common/dialogs/dialog_workspace_config_base.cpp:107
 msgid "List the products this server offers, once the connection test passes"
@@ -6114,9 +6103,8 @@ msgstr ""
 "Verbindungstest erfolgreich war"
 
 #: common/dialogs/dialog_workspace_config_base.h:76
-#, fuzzy
 msgid "Configure Design Workspace"
-msgstr "Konfigurierte Designblock-Bibliotheken:"
+msgstr "Designarbeitsbereich konfigurieren"
 
 #: common/dialogs/eda_list_dialog_base.cpp:22
 msgid "Items:"
@@ -6338,19 +6326,19 @@ msgid "Connection successful"
 msgstr "Verbindung erfolgreich"
 
 #: common/dialogs/git/dialog_git_repository.cpp:388
-#, fuzzy, c-format
+#, c-format
 msgid "'%s' is not a repository address."
-msgstr "\"%s\" ist kein Verzeichnis"
+msgstr "\"%s\" ist keine Repository-Adresse."
 
 #: common/dialogs/git/dialog_git_repository.cpp:412
-#, fuzzy, c-format
+#, c-format
 msgid "'%s' does not name a server."
-msgstr "%s hat kein Loch; Regel ignoriert."
+msgstr "\"%s\" bezeichnet keinen Server."
 
 #: common/dialogs/git/dialog_git_repository.cpp:416
-#, fuzzy, c-format
+#, c-format
 msgid "The port in '%s' is not a number."
-msgstr "Mehrfach genutzter Pin \"%s\" ist kein Pin des Modells \"%s\"."
+msgstr "Der Port in \"%s\" ist keine Zahl."
 
 #: common/dialogs/git/dialog_git_repository.cpp:424
 #, c-format
@@ -6440,28 +6428,24 @@ msgid "Add"
 msgstr "Hinzufügen"
 
 #: common/dialogs/git/dialog_mdw_change_orders.cpp:68
-#, fuzzy
 msgid "approved"
-msgstr "entfernt"
+msgstr "genehmigt"
 
 #: common/dialogs/git/dialog_mdw_change_orders.cpp:69
-#, fuzzy
 msgid "changes requested"
-msgstr "Änderungen abgerufen."
+msgstr "Änderungen angefordert"
 
 #: common/dialogs/git/dialog_mdw_change_orders.cpp:70
-#, fuzzy
 msgid "rejected"
-msgstr "durch Nutzer gewählt"
+msgstr "abgelehnt"
 
 #: common/dialogs/git/dialog_mdw_change_orders.cpp:71
 msgid "withdrawn"
 msgstr "zurückgezogen"
 
 #: common/dialogs/git/dialog_mdw_change_orders.cpp:72
-#, fuzzy
 msgid "waiting"
-msgstr "Bearbeitung"
+msgstr "ausstehend"
 
 #: common/dialogs/git/dialog_mdw_change_orders.cpp:93
 #, c-format
@@ -6472,51 +6456,46 @@ msgstr "Änderungsaufträge und Überprüfungen: %s"
 #: eeschema/dialogs/panel_symbol_fields_workspace.cpp:69
 #: eeschema/dialogs/panel_symbol_fields_workspace.cpp:365
 #: eeschema/widgets/workspace_parts_search.cpp:209
-#, fuzzy, c-format
+#, c-format
 msgid "%s is offline."
-msgstr "%s ist fehlerhaft."
+msgstr "%s ist offline."
 
 #: common/dialogs/git/dialog_mdw_change_orders.cpp:192
-#, fuzzy, c-format
+#, c-format
 msgid "You do not have access to %s in %s."
-msgstr "Keine Schreibrechte zum Speichern der Datei '%s'."
+msgstr "Sie haben keinen Zugriff auf %s in %s."
 
 #: common/dialogs/git/dialog_mdw_change_orders.cpp:200
 #: common/dialogs/git/mdw_design_parts.cpp:207
-#, fuzzy, c-format
+#, c-format
 msgid "Could not read %s."
-msgstr "Konnte Datei %s nicht lesen."
+msgstr "Konnte %s nicht lesen."
 
 #: common/dialogs/git/dialog_mdw_change_orders.cpp:207
-#, fuzzy
 msgid "Checking change orders..."
-msgstr "Prüfe Änderungen ..."
+msgstr "Prüfe Änderungsaufträge ..."
 
 #: common/dialogs/git/dialog_mdw_change_orders.cpp:223
-#, fuzzy
 msgid "change orders"
-msgstr "Blattränder"
+msgstr "Änderungsaufträge"
 
 #: common/dialogs/git/dialog_mdw_change_orders.cpp:270
-#, fuzzy, c-format
+#, c-format
 msgid "Showing the first %d change orders."
-msgstr "Zeige Commits mit Änderungen an"
+msgstr "Zeige die ersten %d Änderungsaufträge."
 
 #: common/dialogs/git/dialog_mdw_change_orders.cpp:274
-#, fuzzy
 msgid "No change orders."
-msgstr "Keine Änderungen"
+msgstr "Keine Änderungsaufträge."
 
 #: common/dialogs/git/dialog_mdw_change_orders.cpp:274
-#, fuzzy
 msgid "No open change orders."
-msgstr "Keine Änderungen"
+msgstr "Keine offenen Änderungsaufträge."
 
 #: common/dialogs/git/dialog_mdw_change_orders.cpp:324
 #: common/dialogs/git/dialog_mdw_design_release.cpp:429
-#, fuzzy
 msgid "Review: checking..."
-msgstr "Überprüfe Pakete ..."
+msgstr "Überprüfung: wird abgefragt ..."
 
 #: common/dialogs/git/dialog_mdw_change_orders.cpp:340
 #, c-format
@@ -6524,33 +6503,29 @@ msgid "%s cannot tell revisions apart."
 msgstr "%s kann Revisionen nicht unterscheiden."
 
 #: common/dialogs/git/dialog_mdw_change_orders.cpp:346
-#, fuzzy
 msgid "reviews"
-msgstr "Vorschau"
+msgstr "Überprüfungen"
 
 #: common/dialogs/git/dialog_mdw_change_orders.cpp:371
-#, fuzzy, c-format
+#, c-format
 msgid "Showing the first %d reviews."
-msgstr "deren Version wird angezeigt"
+msgstr "Zeige die ersten %d Überprüfungen."
 
 #: common/dialogs/git/dialog_mdw_change_orders.cpp:382
 msgid "Release needs an approved review."
 msgstr "Freigabe erfordert eine genehmigte Überprüfung."
 
 #: common/dialogs/git/dialog_mdw_change_orders.cpp:411
-#, fuzzy
 msgid "Another revision"
-msgstr "Weitere Bedingung hinzufügen"
+msgstr "Andere Revision"
 
 #: common/dialogs/git/dialog_mdw_change_orders.cpp:414
-#, fuzzy
 msgid "Not stated"
-msgstr "Nicht abgedeckt"
+msgstr "Nicht angegeben"
 
 #: common/dialogs/git/dialog_mdw_change_orders.cpp:416
-#, fuzzy
 msgid "This revision"
-msgstr "Stücklistenrevision:"
+msgstr "Diese Revision"
 
 #: common/dialogs/git/dialog_mdw_change_orders_base.cpp:33
 #: common/dialogs/git/dialog_mdw_change_orders_base.cpp:104
@@ -6562,15 +6537,13 @@ msgid "Retry"
 msgstr "Erneut versuchen"
 
 #: common/dialogs/git/dialog_mdw_change_orders_base.cpp:39
-#, fuzzy
 msgid "Show closed change orders"
-msgstr "DCode-Nummern anzeigen"
+msgstr "Abgeschlossene Änderungsaufträge anzeigen"
 
 #: common/dialogs/git/dialog_mdw_change_orders_base.cpp:54
 #: common/dialogs/git/dialog_mdw_change_orders_base.cpp:126
-#, fuzzy
 msgid "ID"
-msgstr "I"
+msgstr "ID"
 
 #: common/dialogs/git/dialog_mdw_change_orders_base.cpp:56
 #: common/dialogs/git/dialog_mdw_change_orders_base.cpp:128
@@ -6618,42 +6591,35 @@ msgstr "Autor"
 
 #: common/dialogs/git/dialog_mdw_change_orders_base.cpp:78
 #: common/dialogs/git/dialog_mdw_change_orders_base.cpp:150
-#, fuzzy
 msgid "Details..."
-msgstr "Details"
+msgstr "Details ..."
 
 #: common/dialogs/git/dialog_mdw_change_orders_base.cpp:88
 #: common/dialogs/git/dialog_mdw_design_release.cpp:337
-#, fuzzy
 msgid "Change Orders"
-msgstr "Netze ändern"
+msgstr "Änderungsaufträge"
 
 #: common/dialogs/git/dialog_mdw_change_orders_base.cpp:110
-#, fuzzy
 msgid "Only this revision"
-msgstr "Stücklistenrevision:"
+msgstr "Nur diese Revision"
 
 #: common/dialogs/git/dialog_mdw_change_orders_base.cpp:129
 #: eeschema/tools/sch_mdw_part_tool.cpp:192
 #: eeschema/widgets/panel_symbol_chooser.cpp:1232
-#, fuzzy
 msgid "Revision"
-msgstr "Revision:"
+msgstr "Revision"
 
 #: common/dialogs/git/dialog_mdw_change_orders_base.cpp:130
-#, fuzzy
 msgid "Reviewers"
-msgstr "Einstellungen überprüfen"
+msgstr "Prüfer"
 
 #: common/dialogs/git/dialog_mdw_change_orders_base.cpp:160
-#, fuzzy
 msgid "Reviews"
-msgstr "Vorschau"
+msgstr "Überprüfungen"
 
 #: common/dialogs/git/dialog_mdw_change_orders_base.h:74
-#, fuzzy
 msgid "Change Orders and Reviews"
-msgstr "&Speichern und überprüfen"
+msgstr "Änderungsaufträge und Überprüfungen"
 
 #: common/dialogs/git/dialog_mdw_design_release.cpp:101
 #: common/dialogs/panel_mouse_settings_base.cpp:139
@@ -6713,39 +6679,36 @@ msgid "Reference"
 msgstr "Referenz"
 
 #: common/dialogs/git/dialog_mdw_design_release.cpp:147
-#, fuzzy
 msgid "Exception"
-msgstr "Excellon-Optionen"
+msgstr "Ausnahme"
 
 #: common/dialogs/git/dialog_mdw_design_release.cpp:158
 #: common/dialogs/git/dialog_mdw_design_release.cpp:822
 #: common/dialogs/git/dialog_mdw_design_release_base.h:57
-#, fuzzy
 msgid "Release Design"
-msgstr "Basisdesign"
+msgstr "Design freigeben"
 
 #: common/dialogs/git/dialog_mdw_design_release.cpp:347
 #: common/dialogs/git/dialog_mdw_design_release.cpp:1118
 #: common/dialogs/git/dialog_mdw_design_release_base.cpp:24
-#, fuzzy
 msgid "Checking placed parts against their releases..."
-msgstr "Prüfe Platinen-Footprints gegen Bibliothek ..."
+msgstr "Prüfe platzierte Bauteile gegen ihre freigegebenen Versionen ..."
 
 #: common/dialogs/git/dialog_mdw_design_release.cpp:360
-#, fuzzy, c-format
+#, c-format
 msgid "Could not read the design's revision: %s"
-msgstr "Konnte Git-Repository nicht lesen: %s"
+msgstr "Konnte Revision des Designs nicht lesen: %s"
 
 #: common/dialogs/git/dialog_mdw_design_release.cpp:391
 #: common/dialogs/git/dialog_mdw_design_release.cpp:1132
-#, fuzzy, c-format
+#, c-format
 msgid "Could not check the placed parts: %s"
-msgstr "Konnte den Vorlagenpfad \"%s\" nicht öffnen"
+msgstr "Konnte platzierte Bauteile nicht prüfen: %s"
 
 #: common/dialogs/git/dialog_mdw_design_release.cpp:454
-#, fuzzy, c-format
+#, c-format
 msgid "You do not have access to reviews in %s."
-msgstr "Keine Schreibrechte zum Speichern der Datei '%s'."
+msgstr "Sie haben keinen Zugriff auf Überprüfungen in %s."
 
 #: common/dialogs/git/dialog_mdw_design_release.cpp:460
 #, c-format
@@ -6753,9 +6716,9 @@ msgid "Review not checked: %s is offline."
 msgstr "Überprüfung nicht abgefragt: %s ist offline."
 
 #: common/dialogs/git/dialog_mdw_design_release.cpp:463
-#, fuzzy, c-format
+#, c-format
 msgid "Could not check the review: %s"
-msgstr "Konnte nicht mit Remote verbinden: \"%s\""
+msgstr "Konnte Überprüfung nicht abfragen: %s"
 
 #: common/dialogs/git/dialog_mdw_design_release.cpp:467
 #, c-format
@@ -6770,9 +6733,8 @@ msgid "This design needs an approved review before release."
 msgstr "Dieses Design benötigt vor der Freigabe eine genehmigte Überprüfung."
 
 #: common/dialogs/git/dialog_mdw_design_release.cpp:513
-#, fuzzy
 msgid "You do not have access to change orders."
-msgstr "Keine Schreibrechte zum Speichern der Datei '%s'."
+msgstr "Sie haben keinen Zugriff auf Änderungsaufträge."
 
 #: common/dialogs/git/dialog_mdw_design_release.cpp:514
 #: common/dialogs/git/dialog_mdw_design_release.cpp:531
@@ -6815,9 +6777,9 @@ msgid "Footprint"
 msgstr "Footprint"
 
 #: common/dialogs/git/dialog_mdw_design_release.cpp:670
-#, fuzzy, c-format
+#, c-format
 msgid "%s (pinned to %s)"
-msgstr "%s-Feld von %s (%s)"
+msgstr "%s (fixiert auf %s)"
 
 #: common/dialogs/git/dialog_mdw_design_release.cpp:788
 #, c-format
@@ -6834,11 +6796,11 @@ msgstr[0] "%d blockiertes Bauteil benötigt eine Ausnahme."
 msgstr[1] "%d blockierte Bauteile benötigen eine Ausnahme."
 
 #: common/dialogs/git/dialog_mdw_design_release.cpp:802
-#, fuzzy, c-format
+#, c-format
 msgid "%d part has warnings."
 msgid_plural "%d parts have warnings."
-msgstr[0] "Warnungen in Pad-Eigenschaften"
-msgstr[1] "Warnungen in Pad-Eigenschaften"
+msgstr[0] "%d Bauteil hat Warnungen."
+msgstr[1] "%d Bauteile haben Warnungen."
 
 #: common/dialogs/git/dialog_mdw_design_release.cpp:832
 #: common/tool/actions.cpp:112
@@ -6846,16 +6808,14 @@ msgid "Save All"
 msgstr "Alles speichern"
 
 #: common/dialogs/git/dialog_mdw_design_release.cpp:837
-#, fuzzy
 msgid "Commit and Push..."
-msgstr "Committen und übertragen (push)"
+msgstr "Committen und übertragen (push) ..."
 
 #: common/dialogs/git/dialog_mdw_design_release.cpp:837
 #: common/dialogs/git/workspace_detail.cpp:174 common/tool/actions.cpp:139
 #: common/widgets/mdw_part_controller.cpp:1043
-#, fuzzy
 msgid "Check In..."
-msgstr "Prüfe Zonen ..."
+msgstr "Einchecken ..."
 
 #: common/dialogs/git/dialog_mdw_design_release.cpp:1055
 msgid ""
@@ -6865,9 +6825,9 @@ msgstr ""
 "Fenster zurückkehren."
 
 #: common/dialogs/git/dialog_mdw_design_release.cpp:1078
-#, fuzzy, c-format
+#, c-format
 msgid "Prepare release of %s"
-msgstr "Sperrfläche von %s"
+msgstr "Freigabe von %s vorbereiten"
 
 #: common/dialogs/git/dialog_mdw_design_release.cpp:1081
 #, c-format
@@ -6875,15 +6835,13 @@ msgid "Commit every changed file in the project as \"%s\" and push?"
 msgstr "Alle geänderten Dateien im Projekt als \"%s\" committen und pushen?"
 
 #: common/dialogs/git/dialog_mdw_design_release.cpp:1087
-#, fuzzy
 msgid "Committing and pushing the design..."
-msgstr "Commit-Einstellungen und erweiterte Git-Funktionen"
+msgstr "Committe und pushe das Design ..."
 
 #: common/dialogs/git/dialog_mdw_design_release.cpp:1131
 #: common/dialogs/git/dialog_mdw_design_release.cpp:1193
-#, fuzzy
 msgid "The design was not released."
-msgstr "Das Design enthält keinen Schaltplanordner."
+msgstr "Das Design wurde nicht freigegeben."
 
 #: common/dialogs/git/dialog_mdw_design_release.cpp:1160
 msgid ""
@@ -6894,9 +6852,8 @@ msgstr ""
 "Sie sie vor der Freigabe."
 
 #: common/dialogs/git/dialog_mdw_design_release.cpp:1182
-#, fuzzy
 msgid "Releasing the design..."
-msgstr "Bereite Zusammenführung vor ..."
+msgstr "Gebe das Design frei ..."
 
 #: common/dialogs/git/dialog_mdw_design_release.cpp:1207
 msgid "The release is waiting for approval."
@@ -6908,19 +6865,18 @@ msgid "The release is waiting for approval in %s."
 msgstr "Die Freigabe wartet in %s auf Genehmigung."
 
 #: common/dialogs/git/dialog_mdw_design_release.cpp:1215
-#, fuzzy, c-format
+#, c-format
 msgid "Released the design as %s."
-msgstr "Designblock als Gruppe einfügen."
+msgstr "Design als %s freigegeben."
 
 #: common/dialogs/git/dialog_mdw_design_release.cpp:1233
-#, fuzzy
 msgid "The project is not in a workspace."
-msgstr "In diesem Projekt gibt es keine Daten, die gerettet werden können."
+msgstr "Das Projekt befindet sich nicht in einem Arbeitsbereich."
 
 #: common/dialogs/git/dialog_mdw_design_release.cpp:1240
-#, fuzzy, c-format
+#, c-format
 msgid "%s cannot release designs."
-msgstr "\"%s\" ist ein %s und kein Design."
+msgstr "%s kann keine Designs freigeben."
 
 #: common/dialogs/git/dialog_mdw_design_release_base.cpp:41
 #: pcbnew/dialogs/dialog_render_job_base.cpp:123
@@ -6928,37 +6884,33 @@ msgid "View"
 msgstr "Ansicht"
 
 #: common/dialogs/git/dialog_mdw_design_release_base.cpp:60
-#, fuzzy
 msgid "Release note:"
-msgstr "Referenzknoten:"
+msgstr "Freigabehinweis:"
 
 #: common/dialogs/git/dialog_mdw_design_release_base.cpp:75
 msgid "Record Exception..."
 msgstr "Ausnahme erfassen ..."
 
 #: common/dialogs/git/dialog_mdw_part_history.cpp:40
-#, fuzzy, c-format
+#, c-format
 msgid "History of %s"
-msgstr "Verlauf"
+msgstr "Verlauf von %s"
 
 #: common/dialogs/git/dialog_mdw_part_history_base.h:40
-#, fuzzy
 msgid "Part History"
-msgstr "Verlauf"
+msgstr "Bauteilverlauf"
 
 #: common/dialogs/git/dialog_mdw_record_exception_base.cpp:25
 msgid "Reason:"
 msgstr "Grund:"
 
 #: common/dialogs/git/dialog_mdw_record_exception_base.cpp:34
-#, fuzzy
 msgid "Change order:"
-msgstr "Ändern zu"
+msgstr "Änderungsauftrag:"
 
 #: common/dialogs/git/dialog_mdw_record_exception_base.h:50
-#, fuzzy
 msgid "Record Exception"
-msgstr "Ausgabe aufzeichnen"
+msgstr "Ausnahme erfassen"
 
 #: common/dialogs/git/dialog_mdw_sign_in_base.cpp:22
 #: common/dialogs/git/mdw_connection_prompt.cpp:104
@@ -6967,9 +6919,8 @@ msgstr "Melden Sie sich am Arbeitsbereichsserver an."
 
 #: common/dialogs/git/dialog_mdw_sign_in_base.h:49
 #: common/dialogs/git/mdw_connection_prompt.cpp:68
-#, fuzzy
 msgid "Sign In"
-msgstr "Abmelden"
+msgstr "Anmelden"
 
 #: common/dialogs/git/git_advanced_dialog.cpp:110
 #: common/dialogs/git/git_status_entries.cpp:154
@@ -6983,9 +6934,8 @@ msgstr "Verlauf"
 #: common/dialogs/git/git_advanced_dialog.cpp:118
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:1142
 #: eeschema/dialogs/panel_symbol_fields_workspace_base.cpp:90
-#, fuzzy
 msgid "Workspace"
-msgstr "Leerzeichen"
+msgstr "Arbeitsbereich"
 
 #: common/dialogs/git/git_advanced_dialog.cpp:122
 msgid "Branches"
@@ -7136,14 +7086,12 @@ msgstr ""
 
 #: common/dialogs/git/git_commit_pane.cpp:365 common/tool/actions.cpp:176
 #: common/widgets/mdw_part_controller.cpp:1049
-#, fuzzy
 msgid "History..."
-msgstr "Verlauf"
+msgstr "Verlauf ..."
 
 #: common/dialogs/git/git_commit_pane.cpp:367 kicad/project_tree_pane.cpp:1202
-#, fuzzy
 msgid "Show the commits made to this project"
-msgstr "Zu diesem Projekt wechseln"
+msgstr "Die Commits dieses Projekts anzeigen"
 
 #: common/dialogs/git/git_commit_pane.cpp:465
 msgid "Commit Message"
@@ -7167,14 +7115,12 @@ msgid "Version control is turned off in Preferences."
 msgstr "Die Versionskontrolle ist in den Einstellungen deaktiviert."
 
 #: common/dialogs/git/git_commit_pane.cpp:708
-#, fuzzy
 msgid "This project is managed in a Design Workspace."
-msgstr "In diesem Projekt gibt es keine Daten, die gerettet werden können."
+msgstr "Dieses Projekt wird in einem Design-Arbeitsbereich verwaltet."
 
 #: common/dialogs/git/git_commit_pane.cpp:727
-#, fuzzy
 msgid "Checked out files"
-msgstr "Auf zusätzliche Felder prüfen"
+msgstr "Ausgecheckte Dateien"
 
 #: common/dialogs/git/git_commit_pane.cpp:821
 #: eeschema/dialogs/dialog_remote_symbol_config.cpp:478
@@ -7202,9 +7148,10 @@ msgstr ""
 "wird fortgesetzt."
 
 #: common/dialogs/git/git_commit_pane.cpp:949
-#, fuzzy
 msgid "Pushed, but the editing claim could not be ended."
-msgstr "Manche Linien konnten nicht abgerundet werden."
+msgstr ""
+"Übertragen (push), aber der Bearbeitungsvermerk konnte nicht aufgehoben "
+"werden."
 
 #: common/dialogs/git/git_commit_pane.cpp:953
 msgid "Pushed. Editing finished."
@@ -7244,7 +7191,7 @@ msgstr ""
 "Versionskontrolle wählen."
 
 #: common/dialogs/git/git_commit_pane.cpp:1061
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "The tracked branch has %zu commit this project does not. Get Changes brings "
 "it in."
@@ -7252,18 +7199,18 @@ msgid_plural ""
 "The tracked branch has %zu commits this project does not. Get Changes brings "
 "them in."
 msgstr[0] ""
-"Der verfolgte Zweig enthält Änderungen, die dieses Projekt nicht hat. "
-"\"Änderungen abrufen\" übernimmt sie."
+"Der verfolgte Zweig enthält %zu Commit, den dieses Projekt nicht hat. "
+"\"Änderungen abrufen\" übernimmt ihn."
 msgstr[1] ""
-"Der verfolgte Zweig enthält Änderungen, die dieses Projekt nicht hat. "
+"Der verfolgte Zweig enthält %zu Commits, die dieses Projekt nicht hat. "
 "\"Änderungen abrufen\" übernimmt sie."
 
 #: common/dialogs/git/git_commit_pane.cpp:1068
-#, fuzzy, c-format
+#, c-format
 msgid "%zu commit is waiting to be pushed."
 msgid_plural "%zu commits are waiting to be pushed."
-msgstr[0] "Committete Änderungen warten darauf, übertragen zu werden (push)."
-msgstr[1] "Committete Änderungen warten darauf, übertragen zu werden (push)."
+msgstr[0] "%zu Commit wartet darauf, übertragen zu werden (push)."
+msgstr[1] "%zu Commits warten darauf, übertragen zu werden (push)."
 
 #: common/dialogs/git/git_commit_pane.cpp:1072
 msgid "Committed changes are waiting to be pushed."
@@ -7276,9 +7223,8 @@ msgstr "Keine Änderungen"
 
 #: common/dialogs/git/git_commit_pane.cpp:1352
 #: common/dialogs/git/git_commit_pane_base.cpp:97
-#, fuzzy
 msgid "Open Design Workspace..."
-msgstr "Designvariante umbenennen ..."
+msgstr "Design-Arbeitsbereich öffnen ..."
 
 #: common/dialogs/git/git_commit_pane.cpp:1364
 msgid "Open Advanced Git Window..."
@@ -7345,9 +7291,9 @@ msgid "Get Changes"
 msgstr "Änderungen abrufen"
 
 #: common/dialogs/git/git_commit_pane.cpp:1491
-#, fuzzy, c-format
+#, c-format
 msgid "Get Changes (%zu)"
-msgstr "Änderungen abrufen"
+msgstr "Änderungen abrufen (%zu)"
 
 #: common/dialogs/git/git_commit_pane.cpp:1492
 msgid "The tracked branch has commits this project does not have."
@@ -7390,9 +7336,9 @@ msgid "Name the new branch, or untick Create a new branch."
 msgstr "Neuen Zweig benennen oder \"Einen neuen Zweig erstellen\" abwählen."
 
 #: common/dialogs/git/git_commit_pane.cpp:1547
-#, fuzzy, c-format
+#, c-format
 msgid "Push (%zu)"
-msgstr " (+%zu)"
+msgstr "Pushen (%zu)"
 
 #: common/dialogs/git/git_commit_pane.cpp:1556
 msgid "Tick a file to commit it."
@@ -7462,14 +7408,13 @@ msgid "Discard Changes"
 msgstr "Änderungen verwerfen"
 
 #: common/dialogs/git/git_commit_pane.cpp:1833 kicad/project_tree_pane.cpp:2553
-#, fuzzy
 msgid "Ignore This File"
-msgstr "Grafikdatei importieren"
+msgstr "Diese Datei ignorieren"
 
 #: common/dialogs/git/git_commit_pane.cpp:1836 kicad/project_tree_pane.cpp:2559
-#, fuzzy, c-format
+#, c-format
 msgid "Ignore All '%s' Files"
-msgstr "Alle \"%s\" Verstöße ignorieren"
+msgstr "Alle \"%s\"-Dateien ignorieren"
 
 #: common/dialogs/git/git_commit_pane.cpp:1887
 #: common/dialogs/git/git_commit_pane.cpp:2601
@@ -7619,11 +7564,10 @@ msgid "Back at the last commit."
 msgstr "Wieder auf dem Stand des letzten Commits."
 
 #: common/dialogs/git/git_commit_pane.cpp:2313
-#, fuzzy
 msgid "Replace the current commit message with the undone commit's message?"
 msgstr ""
-"Aktuelle Commitnachricht durch die Nachricht des ausgewählten Commits "
-"ersetzen?"
+"Aktuelle Commitnachricht durch die Nachricht des rückgängig gemachten "
+"Commits ersetzen?"
 
 #: common/dialogs/git/git_commit_pane.cpp:2317
 msgid ""
@@ -7653,24 +7597,21 @@ msgstr ""
 "korrigiert."
 
 #: common/dialogs/git/git_commit_pane.cpp:2344
-#, fuzzy
 msgid ""
 "The branch or its last commit changed. Review the latest commit and try "
 "again."
 msgstr ""
-"Der Zweig oder sein letzter Commit hat sich verändert. Wählen Sie den "
-"nachzubessernden Commit erneut aus."
+"Der Zweig oder sein letzter Commit hat sich verändert. Überprüfen Sie den "
+"neuesten Commit und versuchen Sie es erneut."
 
 #: common/dialogs/git/git_commit_pane.cpp:2348
-#, fuzzy
 msgid "This branch has no commit to undo."
-msgstr "Es gibt keine Commits zum Übertragen (push)."
+msgstr "Dieser Zweig enthält keinen Commit, der rückgängig gemacht werden kann."
 
 #: common/dialogs/git/git_commit_pane.cpp:2351
 #: common/git/libgit_backend.cpp:1120
-#, fuzzy
 msgid "Could not undo the commit."
-msgstr "Konnte Commit nicht nachträglich ändern (amend)."
+msgstr "Konnte Commit nicht rückgängig machen."
 
 #: common/dialogs/git/git_commit_pane.cpp:2378
 msgid "The selected commit is no longer the last commit on this branch."
@@ -7688,9 +7629,8 @@ msgid "Reading last commit..."
 msgstr "Lese letzten Commit ..."
 
 #: common/dialogs/git/git_commit_pane.cpp:2646
-#, fuzzy
 msgid "Shared Editing"
-msgstr "Bearbeitung"
+msgstr "Gemeinsame Bearbeitung"
 
 #: common/dialogs/git/git_commit_pane.cpp:2647
 #: common/dialogs/git/git_status_entries.cpp:907
@@ -7698,9 +7638,8 @@ msgid "Commit &Anyway"
 msgstr "&Trotzdem committen"
 
 #: common/dialogs/git/git_commit_pane.cpp:2647
-#, fuzzy
 msgid "&Remove from Commit"
-msgstr "Aus Netzkette entfernen"
+msgstr "Aus Commit &entfernen"
 
 #: common/dialogs/git/git_commit_pane.cpp:2737
 msgid ""
@@ -7711,19 +7650,17 @@ msgstr ""
 "die Änderungen und committen Sie erneut."
 
 #: common/dialogs/git/git_commit_pane.cpp:2771
-#, fuzzy, c-format
+#, c-format
 msgid "Committing %s includes %s."
-msgstr "Prüfe %s: min %s."
+msgstr "Das Committen von %s umfasst %s."
 
 #: common/dialogs/git/git_commit_pane.cpp:2775
-#, fuzzy
 msgid "Library Symbols"
-msgstr "Symbol in Bibliothek:"
+msgstr "Bibliothekssymbole"
 
 #: common/dialogs/git/git_commit_pane.cpp:2777
-#, fuzzy
 msgid "Commit Whole File"
-msgstr "Datei committen ..."
+msgstr "Ganze Datei committen"
 
 #: common/dialogs/git/git_commit_pane.cpp:2798
 msgid "Nothing was saved, so there is nothing to commit."
@@ -7738,9 +7675,8 @@ msgstr ""
 "verändert. Überprüfen Sie die Änderungen und committen Sie erneut."
 
 #: common/dialogs/git/git_commit_pane.cpp:2902
-#, fuzzy
 msgid "Nothing to commit."
-msgstr "Nichts zu drucken"
+msgstr "Nichts zu committen."
 
 #: common/dialogs/git/git_commit_pane.cpp:2909
 #: common/git/libgit_backend.cpp:718
@@ -7752,9 +7688,8 @@ msgid "Committed."
 msgstr "Committet."
 
 #: common/dialogs/git/git_commit_pane.cpp:2950
-#, fuzzy
 msgid "Committed locally."
-msgstr "Committet."
+msgstr "Lokal committet."
 
 #: common/dialogs/git/git_commit_pane.cpp:3195
 msgid "Committed. No remote is configured to push to."
@@ -7813,7 +7748,6 @@ msgstr ""
 "setzen Sie diese vor der Auflösung der Zusammenführung zurück."
 
 #: common/dialogs/git/git_commit_pane.cpp:3485
-#, fuzzy
 msgid ""
 "This project is set to rebase when getting changes, but a conflict can only "
 "be settled here by merging. Make a merge commit, or cancel and rebase from a "
@@ -7821,14 +7755,12 @@ msgid ""
 msgstr ""
 "Dieses Projekt ist so eingestellt, dass beim Abrufen von Änderungen ein "
 "Rebase durchgeführt wird. Ein Konflikt kann hier jedoch nur durch "
-"Zusammenführen gelöst werden. Fortfahren und einen Zusammenführungs-Commit "
-"erstellen oder abbrechen und den Rebase mittels Git-Kommandozeile "
-"durchführen?"
+"Zusammenführen gelöst werden. Erstellen Sie einen Merge-Commit oder brechen "
+"Sie ab und führen Sie den Rebase mittels Git-Kommandozeile durch."
 
 #: common/dialogs/git/git_commit_pane.cpp:3488
-#, fuzzy
 msgid "Make Merge Commit"
-msgstr "Commit wiederherstellen"
+msgstr "Zusammenführungs-Commit erstellen"
 
 #: common/dialogs/git/git_commit_pane.cpp:3491
 #: common/dialogs/git/git_commit_pane.cpp:3503
@@ -7908,11 +7840,11 @@ msgid "Changes merged."
 msgstr "Änderungen zusammengeführt."
 
 #: common/dialogs/git/git_commit_pane.cpp:3646
-#, fuzzy, c-format
+#, c-format
 msgid "Changes merged. The versions you did not keep are saved in '%s'."
 msgstr ""
-"Änderungen zusammengeführt. Die von Ihnen ersetzten Versionen befinden sich "
-"in \"%s\"."
+"Änderungen zusammengeführt. Die nicht beibehaltenen Versionen wurden in "
+"\"%s\" gespeichert."
 
 #: common/dialogs/git/git_commit_pane.cpp:3713
 #: common/dialogs/git/git_commit_pane.cpp:3723
@@ -7994,9 +7926,8 @@ msgid "Copy"
 msgstr "Kopieren"
 
 #: common/dialogs/git/git_commit_pane_base.cpp:117
-#, fuzzy
 msgid "Undo Last Commit"
-msgstr "Letzter Commit"
+msgstr "Letzten Commit rückgängig machen"
 
 #: common/dialogs/git/git_commit_pane_base.cpp:119
 msgid ""
@@ -8095,11 +8026,12 @@ msgid "This file is too large to preview."
 msgstr "Diese Datei ist für eine Vorschau zu groß."
 
 #: common/dialogs/git/git_file_diff_area.cpp:321
-#, fuzzy
 msgid ""
 "This drawing is too large to preview. Double click the file to open its "
 "comparison."
-msgstr "Auf Datei doppelklicken, um ihren Vergleich zu öffnen."
+msgstr ""
+"Diese Zeichnung ist für eine Vorschau zu groß. Auf Datei doppelklicken, um "
+"ihren Vergleich zu öffnen."
 
 #: common/dialogs/git/git_file_diff_area.cpp:330
 #: common/dialogs/git/panel_mdw_versions.cpp:834
@@ -8107,9 +8039,8 @@ msgid "Double click the file to open its comparison."
 msgstr "Auf Datei doppelklicken, um ihren Vergleich zu öffnen."
 
 #: common/dialogs/git/git_file_diff_area.cpp:424
-#, fuzzy
 msgid "The file is not in this version."
-msgstr "Der Parser unterstützt diese IBIS-Version nicht"
+msgstr "Die Datei ist in dieser Version nicht vorhanden."
 
 #: common/dialogs/git/git_status_entries.cpp:81
 #: common/dialogs/mdw_library_checkin_rows.cpp:129
@@ -8122,9 +8053,8 @@ msgid "Deleted"
 msgstr "Gelöscht"
 
 #: common/dialogs/git/git_status_entries.cpp:148
-#, fuzzy
 msgid "Stop Tracking"
-msgstr "Remote-Nachverfolgung"
+msgstr "Nachverfolgung beenden"
 
 #: common/dialogs/git/git_status_entries.cpp:487
 #, c-format
@@ -8175,17 +8105,17 @@ msgid "Footprint Editor"
 msgstr "Footprinteditor"
 
 #: common/dialogs/git/git_status_entries.cpp:647
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "The following editors have unsaved library changes:%s\n"
 "\n"
 "This rewrites files on disk. Save the libraries first, otherwise the next "
 "save would overwrite what arrives."
 msgstr ""
-"Die folgenden Editoren enthalten ungespeicherte Änderungen: %s\n"
+"Die folgenden Editoren enthalten ungespeicherte Bibliotheksänderungen: %s\n"
 "\n"
-"Dies schreibt diese Dateien auf der Festplatte erneut. Sie müssen zuerst "
-"gespeichert werden, andernfalls würde das nächste Speichern die eingehenden "
+"Dies schreibt Dateien auf der Festplatte erneut. Speichern Sie zuerst die "
+"Bibliotheken, andernfalls würde das nächste Speichern die eingehenden "
 "Änderungen überschreiben."
 
 #: common/dialogs/git/git_status_entries.cpp:650
@@ -8203,9 +8133,8 @@ msgstr ""
 "Änderungen überschreiben."
 
 #: common/dialogs/git/git_status_entries.cpp:656
-#, fuzzy
 msgid "Unsaved Library Changes"
-msgstr "Ungespeicherte Änderungen"
+msgstr "Ungespeicherte Bibliotheksänderungen"
 
 #: common/dialogs/git/git_status_entries.cpp:656
 #: common/dialogs/git/git_status_entries.cpp:906
@@ -8213,9 +8142,8 @@ msgid "Unsaved Changes"
 msgstr "Ungespeicherte Änderungen"
 
 #: common/dialogs/git/git_status_entries.cpp:658
-#, fuzzy
 msgid "&Save All and Continue"
-msgstr "&Speichern und fortfahren"
+msgstr "Alle &speichern und fortfahren"
 
 #: common/dialogs/git/git_status_entries.cpp:658
 msgid "&Save and Continue"
@@ -8309,29 +8237,28 @@ msgstr ""
 "Textdateien, es kann daher kein Vergleich angezeigt werden."
 
 #: common/dialogs/git/git_status_entries.cpp:1110
-#, fuzzy, c-format
+#, c-format
 msgid "PARENT (of %s)"
-msgstr "NPTH von %s"
+msgstr "ELTERN (von %s)"
 
 #: common/dialogs/git/git_status_entries.cpp:1112
 #: common/dialogs/git/panel_git_history.cpp:701
-#, fuzzy, c-format
+#, c-format
 msgid "COMMIT (%s)"
-msgstr "IN ARBEIT (%s)"
+msgstr "COMMIT (%s)"
 
 #: common/dialogs/git/git_status_entries.cpp:1121
 msgid "Could not open the diff."
 msgstr "Konnte den Vergleich nicht öffnen."
 
 #: common/dialogs/git/git_status_entries.cpp:1161
-#, fuzzy
 msgid "Could not change which files are ignored."
-msgstr "Konnte Repository-Head nicht abrufen."
+msgstr "Konnte nicht ändern, welche Dateien ignoriert werden."
 
 #: common/dialogs/git/git_status_entries.cpp:1191
-#, fuzzy, c-format
+#, c-format
 msgid "'%s' is still ignored by another rule."
-msgstr "Datenbankdatei %s ist von einem anderen Benutzer gesperrt"
+msgstr "\"%s\" wird weiterhin durch eine andere Regel ignoriert."
 
 #: common/dialogs/git/git_status_entries.cpp:1192
 #, c-format
@@ -8456,33 +8383,29 @@ msgid "Password"
 msgstr "Passwort"
 
 #: common/dialogs/git/mdw_connection_prompt.cpp:41
-#, fuzzy
 msgid "Passphrase"
-msgstr "Schlüsselkennwort:"
+msgstr "Kennwort"
 
 #: common/dialogs/git/mdw_connection_prompt.cpp:42
-#, fuzzy
 msgid "Login"
-msgstr "Nicht-logisch"
+msgstr "Anmeldename"
 
 #: common/dialogs/git/mdw_connection_prompt.cpp:42
 msgid "API key"
 msgstr "API-Schlüssel"
 
 #: common/dialogs/git/mdw_connection_prompt.cpp:105
-#, fuzzy, c-format
+#, c-format
 msgid "Sign in to %s."
-msgstr "Verbinde mit %s ..."
+msgstr "Melden Sie sich bei %s an."
 
 #: common/dialogs/git/mdw_design_parts.cpp:192
-#, fuzzy
 msgid "The design has no schematic or board to release."
-msgstr "Das Design enthält keinen Schaltplanordner."
+msgstr "Das Design hat keinen Schaltplan und keine Platine zum Freigeben."
 
 #: common/dialogs/git/mdw_design_parts.cpp:196
-#, fuzzy
 msgid "Read Design"
-msgstr "Design"
+msgstr "Design lesen"
 
 #: common/dialogs/git/merge_conflict_prompt.cpp:87
 msgid "Open the merge tool"
@@ -8695,14 +8618,14 @@ msgstr ""
 "doppelklicken, um zu ihm zurückzukehren."
 
 #: common/dialogs/git/panel_git_branches.cpp:498
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "Force push replaces '%s' at %s with your local '%s'.\n"
 "\n"
 "Commits that exist only on the remote will be lost."
 msgstr ""
-"Ein erzwungenes Übertragen (push) ersetzt \"%s\" durch den lokalen Zweig "
-"\"%s\".\n"
+"Ein erzwungenes Übertragen (push) ersetzt \"%s\" unter %s durch den lokalen "
+"Zweig \"%s\".\n"
 "\n"
 "Commits, die nur auf dem Remote vorhanden sind, gehen verloren."
 
@@ -8807,14 +8730,13 @@ msgid "binary"
 msgstr "binär"
 
 #: common/dialogs/git/panel_git_history.cpp:699
-#, fuzzy
 msgid "PARENT (none)"
-msgstr "(keine/-r/-s)"
+msgstr "ELTERN-COMMIT (keiner)"
 
 #: common/dialogs/git/panel_git_history.cpp:700
-#, fuzzy, c-format
+#, c-format
 msgid "PARENT (%s)"
-msgstr "BASIS (%s)"
+msgstr "ELTERN-COMMIT (%s)"
 
 #: common/dialogs/git/panel_git_history.cpp:992
 msgid ""
@@ -9241,38 +9163,35 @@ msgid "Last Change"
 msgstr "Letzte Änderung"
 
 #: common/dialogs/git/panel_git_workspace.cpp:510
-#, fuzzy
 msgid "Search files"
-msgstr "Andere Textelemente durchsuchen"
+msgstr "Dateien durchsuchen"
 
 #: common/dialogs/git/panel_git_workspace.cpp:558
-#, fuzzy
 msgid "This project is not connected to a design workspace."
-msgstr "In diesem Projekt gibt es keine Daten, die gerettet werden können."
+msgstr "Dieses Projekt ist nicht mit einem Design-Arbeitsbereich verbunden."
 
 #: common/dialogs/git/panel_git_workspace.cpp:568
-#, fuzzy
 msgid "Reading the workspace"
-msgstr "Lese Autor ..."
+msgstr "Lese Arbeitsbereich"
 
 #: common/dialogs/git/panel_git_workspace.cpp:882
-#, fuzzy, c-format
+#, c-format
 msgid "%zu file"
 msgid_plural "%zu files"
-msgstr[0] "Zip-Dateien"
-msgstr[1] "Zip-Dateien"
+msgstr[0] "%zu Datei"
+msgstr[1] "%zu Dateien"
 
 #: common/dialogs/git/panel_git_workspace.cpp:998
 #: common/dialogs/mdw_library_checkin_rows.cpp:66
-#, fuzzy, c-format
+#, c-format
 msgid "%s (symbols)"
-msgstr "Symbole"
+msgstr "%s (Symbole)"
 
 #: common/dialogs/git/panel_git_workspace.cpp:998
 #: common/dialogs/mdw_library_checkin_rows.cpp:68
-#, fuzzy, c-format
+#, c-format
 msgid "%s (footprints)"
-msgstr "(Footprints)"
+msgstr "%s (Footprints)"
 
 #: common/dialogs/git/panel_git_workspace.cpp:1464 common/tool/actions.cpp:708
 #: eeschema/dialogs/dialog_sch_find.cpp:31
@@ -9286,14 +9205,12 @@ msgid "Where used"
 msgstr "Verwendet in"
 
 #: common/dialogs/git/panel_git_workspace.cpp:1540
-#, fuzzy
 msgid "Checking out..."
-msgstr "Prüfe Einheiten ..."
+msgstr "Auschecken ..."
 
 #: common/dialogs/git/panel_git_workspace.cpp:1550
-#, fuzzy
 msgid "Changing state..."
-msgstr "Prüfe Blattnamen ..."
+msgstr "Ändere Status ..."
 
 #: common/dialogs/git/panel_git_workspace.cpp:1629
 msgid "Tells teammates you are editing. They can still edit."
@@ -9303,26 +9220,25 @@ msgstr ""
 
 #: common/dialogs/git/panel_git_workspace.cpp:1952
 #: common/dialogs/git/panel_git_workspace.cpp:1998
-#, fuzzy, c-format
+#, c-format
 msgid "Could not change the state of %s."
-msgstr "Konnte die ausgewählten Dateien nicht vormerken."
+msgstr "Konnte den Status von %s nicht ändern."
 
 #: common/dialogs/git/panel_git_workspace.cpp:1957
-#, fuzzy
 msgid "Its permissions are still loading. Try again in a moment."
 msgstr ""
-"Eine andere Git-Operation wird gerade ausgeführt. Versuchen Sie es gleich "
+"Die zugehörigen Berechtigungen werden noch geladen. Versuchen Sie es gleich "
 "noch einmal."
 
 #: common/dialogs/git/panel_git_workspace.cpp:2017
-#, fuzzy, c-format
+#, c-format
 msgid "KiCad cannot open %s."
-msgstr "Kann Datei \"%s\" nicht öffnen."
+msgstr "KiCad kann %s nicht öffnen."
 
 #: common/dialogs/git/panel_git_workspace.cpp:2028
-#, fuzzy, c-format
+#, c-format
 msgid "KiCad cannot open '%s'."
-msgstr "Kann Datei \"%s\" nicht öffnen."
+msgstr "KiCad kann \"%s\" nicht öffnen."
 
 #: common/dialogs/git/panel_git_workspace.cpp:2131
 msgid "The workspace gives this file no path in the project to check out to."
@@ -9348,43 +9264,35 @@ msgid "Replace '%s' with the checked out version?"
 msgstr "\"%s\" durch die ausgecheckte Version ersetzen?"
 
 #: common/dialogs/git/panel_git_workspace.cpp:2220
-#, fuzzy
 msgid "Could not check out the file."
-msgstr "Konnte Tag \"%s\" nicht auschecken."
+msgstr "Konnte die Datei nicht auschecken."
 
 #: common/dialogs/git/panel_git_workspace.cpp:2236
-#, fuzzy
 msgid "Checked out, but the project's settings could not be saved."
 msgstr ""
-"Für einige der Dateien des Projektes konnte keine Sicherungskopie angelegt "
-"werden."
+"Ausgecheckt, aber die Projekteinstellungen konnten nicht gespeichert werden."
 
 #: common/dialogs/git/panel_git_workspace.cpp:2240
-#, fuzzy, c-format
+#, c-format
 msgid "Checked out to %s"
-msgstr "Auschecken"
+msgstr "Nach %s ausgecheckt"
 
 #: common/dialogs/git/panel_git_workspace.cpp:2276
-#, fuzzy
 msgid "Check out the file before checking it in."
-msgstr "Füllung von Kupferzonen vor dem Plotten prüfen"
+msgstr "Checken Sie die Datei aus, bevor Sie sie einchecken."
 
 #: common/dialogs/git/panel_git_workspace.cpp:2289
-#, fuzzy
 msgid "Check-in comment:"
-msgstr "Prüfe Bauteil "
+msgstr "Check-in-Kommentar:"
 
 #: common/dialogs/git/panel_git_workspace.cpp:2419
-#, fuzzy
 msgid "Could not check in the file."
-msgstr "Konnte diese Datei nicht vergleichen."
+msgstr "Konnte die Datei nicht einchecken."
 
 #: common/dialogs/git/panel_git_workspace.cpp:2433
-#, fuzzy
 msgid "Checked in, but the project's settings could not be saved."
 msgstr ""
-"Für einige der Dateien des Projektes konnte keine Sicherungskopie angelegt "
-"werden."
+"Eingecheckt, aber die Projekteinstellungen konnten nicht gespeichert werden."
 
 #: common/dialogs/git/panel_git_workspace.cpp:2455
 #, c-format
@@ -9411,14 +9319,12 @@ msgstr ""
 "einchecken\" ersetzt diese Änderungen durch Ihre."
 
 #: common/dialogs/git/panel_git_workspace.cpp:2467
-#, fuzzy
 msgid "&Keep Both"
-msgstr "Beide behalten"
+msgstr "&Beide behalten"
 
 #: common/dialogs/git/panel_git_workspace.cpp:2467
-#, fuzzy
 msgid "Check In &Anyway"
-msgstr "&Trotzdem nachbessern"
+msgstr "&Trotzdem einchecken"
 
 #: common/dialogs/git/panel_git_workspace.cpp:2486
 msgid "Wait for the running check out to finish, then check in again."
@@ -9427,21 +9333,19 @@ msgstr ""
 "dann erneut ein."
 
 #: common/dialogs/git/panel_git_workspace.cpp:2488
-#, fuzzy, c-format
+#, c-format
 msgid "Could not save your file as '%s'."
-msgstr "Konnte Datei \"%s\" nicht lesen."
+msgstr "Konnte Ihre Datei nicht als \"%s\" speichern."
 
 #: common/dialogs/git/panel_git_workspace_base.cpp:44
 #: eeschema/widgets/workspace_parts_search.cpp:255
-#, fuzzy
 msgid "Show more"
-msgstr "Refs anzeigen"
+msgstr "Mehr anzeigen"
 
 #: common/dialogs/git/panel_git_workspace_base.cpp:99
 #: common/widgets/mdw_workspace_strip.cpp:430
-#, fuzzy
 msgid "Connect Team Library..."
-msgstr "Neue Bibliothek ..."
+msgstr "Teambibliothek verbinden ..."
 
 #: common/dialogs/git/panel_mdw_versions.cpp:114 common/kidialog.cpp:117
 msgid "Message"
@@ -9449,18 +9353,16 @@ msgstr "Meldung"
 
 #: common/dialogs/git/panel_mdw_versions.cpp:201
 #: common/dialogs/git/panel_mdw_versions.cpp:814
-#, fuzzy
 msgid "Select one version to preview it."
-msgstr "Ecke zum Löschen wählen."
+msgstr "Eine Version wählen, um ihre Vorschau anzuzeigen."
 
 #: common/dialogs/git/panel_mdw_versions.cpp:487
 msgid "Working copy"
 msgstr "Arbeitskopie"
 
 #: common/dialogs/git/panel_mdw_versions.cpp:507
-#, fuzzy
 msgid "Older versions could not be loaded"
-msgstr "Bibliothek \"%s\" konnte nicht geladen werden."
+msgstr "Ältere Versionen konnten nicht geladen werden"
 
 #: common/dialogs/git/panel_mdw_versions.cpp:590
 #, c-format
@@ -9471,44 +9373,39 @@ msgstr "%s (Arbeitskopie)"
 #: common/dialogs/git/panel_mdw_versions.cpp:710
 #: common/dialogs/git/panel_mdw_versions.cpp:864
 #: common/dialogs/git/panel_mdw_versions.cpp:904
-#, fuzzy
 msgid "Could not download the versions to compare."
-msgstr "Konnte den Inhalt dieser Version nicht lesen."
+msgstr "Konnte die zu vergleichenden Versionen nicht herunterladen."
 
 #: common/dialogs/git/panel_mdw_versions.cpp:727
-#, fuzzy
 msgid "Could not open the comparison."
-msgstr "Konnte dieses Schaltplanblatt nicht zum Vergleich öffnen."
+msgstr "Konnte den Vergleich nicht öffnen."
 
 #: common/dialogs/git/panel_mdw_versions.cpp:824
-#, fuzzy
 msgid "The version before this one is not loaded yet."
-msgstr "Der ODBC-Treiber für diese Datenquelle ist nicht installiert."
+msgstr "Die Version vor dieser ist noch nicht geladen."
 
 #: common/dialogs/git/panel_mdw_versions.cpp:969
-#, fuzzy
 msgid "Save Copy"
-msgstr "Kopie speichern ..."
+msgstr "Kopie speichern"
 
 #: common/dialogs/git/panel_mdw_versions.cpp:1020
-#, fuzzy, c-format
+#, c-format
 msgid "Saving %s..."
-msgstr "Lade %s ..."
+msgstr "%s wird gespeichert ..."
 
 #: common/dialogs/git/panel_mdw_versions.cpp:1030
-#, fuzzy, c-format
+#, c-format
 msgid "Saved %s"
-msgstr "Speichern unter"
+msgstr "%s gespeichert"
 
 #: common/dialogs/git/panel_mdw_versions.cpp:1042
-#, fuzzy, c-format
+#, c-format
 msgid "Could not save a copy of %s."
-msgstr "Konnte %s nicht speichern."
+msgstr "Konnte keine Kopie von %s speichern."
 
 #: common/dialogs/git/panel_mdw_versions.cpp:1088
-#, fuzzy
 msgid "Compare with Previous"
-msgstr "Dateien vergleichen"
+msgstr "Mit vorheriger Version vergleichen"
 
 #: common/dialogs/git/panel_mdw_versions.cpp:1089
 msgid "Compare with Working Copy"
@@ -9516,28 +9413,24 @@ msgstr "Mit Arbeitskopie vergleichen"
 
 #: common/dialogs/git/panel_mdw_versions.cpp:1090
 #: common/dialogs/git/panel_mdw_versions_base.cpp:48
-#, fuzzy
 msgid "Save Copy..."
 msgstr "Kopie speichern ..."
 
 #: common/dialogs/git/panel_mdw_versions_base.cpp:17
-#, fuzzy
 msgid "Versions:"
-msgstr "Versionen"
+msgstr "Versionen:"
 
 #: common/dialogs/git/panel_mdw_versions_base.cpp:50
-#, fuzzy
 msgid "Save the selected version to a file."
-msgstr "Den Öffnungswinkel des ausgewählten Bogens vorgeben"
+msgstr "Ausgewählte Version in einer Datei speichern."
 
 #: common/dialogs/git/panel_mdw_versions_base.cpp:54
 msgid "Compare"
 msgstr "Vergleichen"
 
 #: common/dialogs/git/panel_mdw_versions_base.cpp:56
-#, fuzzy
 msgid "Select a version to compare it with the previous one."
-msgstr "Wählen Sie eine Bibliothek, um sie mit einer anderen zu vergleichen."
+msgstr "Wählen Sie eine Version, um sie mit der vorherigen zu vergleichen."
 
 #: common/dialogs/git/workspace_detail.cpp:44
 #: common/lib_tree_model_adapter.cpp:553 common/lib_tree_model_adapter.cpp:622
@@ -9546,9 +9439,8 @@ msgstr "Wählen Sie eine Bibliothek, um sie mit einer anderen zu vergleichen."
 #: common/lib_tree_model_adapter.cpp:1016
 #: common/lib_tree_model_adapter.cpp:1028
 #: common/widgets/mdw_part_actions.cpp:137
-#, fuzzy
 msgid "Lifecycle"
-msgstr "Zyklen"
+msgstr "Lebenszyklus"
 
 #: common/dialogs/git/workspace_detail.cpp:49
 msgid "nobody"
@@ -9576,7 +9468,6 @@ msgid "(top)"
 msgstr "(oberste Ebene)"
 
 #: common/dialogs/git/workspace_detail.cpp:103
-#, fuzzy
 msgid "Last change"
 msgstr "Letzte Änderung"
 
@@ -9586,19 +9477,17 @@ msgid "Release"
 msgstr "Freigabe"
 
 #: common/dialogs/git/workspace_detail.cpp:126
-#, fuzzy
 msgid "Not placed in this design"
-msgstr "Footprint-Design"
+msgstr "In diesem Design nicht platziert"
 
 #: common/dialogs/git/workspace_detail.cpp:145 common/mdw/mdw_claim_text.cpp:52
-#, fuzzy, c-format
+#, c-format
 msgid "Being edited by %s"
-msgstr "Gefiltert nach %s"
+msgstr "In Bearbeitung durch %s"
 
 #: common/dialogs/git/workspace_detail.cpp:146 common/mdw/mdw_claim_text.cpp:48
-#, fuzzy
 msgid "you"
-msgstr "Layout"
+msgstr "Sie"
 
 #: common/dialogs/git/workspace_detail.cpp:150
 msgid "Open"
@@ -9607,19 +9496,16 @@ msgstr "Öffnen"
 #: common/dialogs/git/workspace_detail.cpp:180
 #: common/dialogs/git/workspace_detail.cpp:202 common/tool/actions.cpp:169
 #: common/widgets/mdw_part_controller.cpp:1051
-#, fuzzy
 msgid "Change State..."
-msgstr "Symbol ändern ..."
+msgstr "Status ändern ..."
 
 #: common/dialogs/git/workspace_detail.cpp:180
-#, fuzzy
 msgid "Reading states..."
-msgstr "Lese Autor ..."
+msgstr "Lese Status ..."
 
 #: common/dialogs/git/workspace_detail.cpp:206
-#, fuzzy
 msgid "Show in Folder"
-msgstr "Im XOR-Modus anzeigen"
+msgstr "Im Verzeichnis anzeigen"
 
 #: common/dialogs/git/workspace_detail.cpp:223
 #, c-format
@@ -9627,16 +9513,15 @@ msgid "%s (%s)"
 msgstr "%s (%s)"
 
 #: common/dialogs/git/workspace_item_files.cpp:313
-#, fuzzy, c-format
+#, c-format
 msgid "Checked in %s as %s"
-msgstr "Prüfe %s Wärmefallenspalt: %s."
+msgstr "%s als %s eingecheckt"
 
 #: common/dialogs/git/workspace_item_files.cpp:361
-#, fuzzy
 msgid "Could not check whether that is your working file. Choose another file."
 msgstr ""
-"Konnte die Arbeitsdateien nicht prüfen. Versuchen Sie es erneut, bevor "
-"Projektdateien überschrieben werden."
+"Konnte nicht prüfen, ob das Ihre Arbeitsdatei ist. Wählen Sie eine andere "
+"Datei."
 
 #: common/dialogs/git/workspace_item_files.cpp:372
 msgid ""
@@ -9654,14 +9539,12 @@ msgstr ""
 
 #: common/dialogs/git/workspace_search_query.cpp:37
 #: eeschema/widgets/workspace_parts_search.cpp:161
-#, fuzzy
 msgid "Searching"
-msgstr "Suche ..."
+msgstr "Suche"
 
 #: common/dialogs/git/workspace_search_query.cpp:51
-#, fuzzy
 msgid "Offline."
-msgstr "Linien"
+msgstr "Offline."
 
 #: common/dialogs/git/workspace_search_query.cpp:53
 #, c-format
@@ -9669,63 +9552,59 @@ msgid "Offline · last checked %s"
 msgstr "Offline · zuletzt geprüft %s"
 
 #: common/dialogs/git/workspace_search_query.cpp:70
-#, fuzzy, c-format
+#, c-format
 msgid "No items match '%s'."
-msgstr "%zu Elemente stimmen überein"
+msgstr "Keine Elemente stimmen mit \"%s\" überein."
 
 #: common/dialogs/git/workspace_search_query.cpp:72
-#, fuzzy
 msgid "No items match these filters."
-msgstr "Keine Elemente ausgewählt"
+msgstr "Keine Elemente stimmen mit diesen Filtern überein."
 
 #: common/dialogs/git/workspace_search_query.cpp:74
-#, fuzzy, c-format
+#, c-format
 msgid "%s has no items."
-msgstr "Bus hat keine Mitglieder"
+msgstr "%s hat keine Elemente."
 
 #: common/dialogs/git/workspace_search_query.cpp:81
-#, fuzzy, c-format
+#, c-format
 msgid "%s of %s items"
-msgstr "%s von %s auf %s"
+msgstr "%s von %s Elementen"
 
 #: common/dialogs/git/workspace_search_query.cpp:85
-#, fuzzy, c-format
+#, c-format
 msgid "%s item"
 msgid_plural "%s items"
-msgstr[0] "Alle Elemente"
-msgstr[1] "Alle Elemente"
+msgstr[0] "%s Element"
+msgstr[1] "%s Elemente"
 
 #: common/dialogs/git/workspace_search_query.cpp:91
-#, fuzzy, c-format
+#, c-format
 msgid "%zu filter"
 msgid_plural "%zu filters"
-msgstr[0] "FP-Filter"
-msgstr[1] "FP-Filter"
+msgstr[0] "%zu Filter"
+msgstr[1] "%zu Filter"
 
 #: common/dialogs/git/workspace_search_query.cpp:114
-#, fuzzy, c-format
+#, c-format
 msgid "You do not have access to search %s."
-msgstr "Keine Schreibrechte zum Speichern der Datei '%s'."
+msgstr "Sie haben keine Berechtigung, %s zu durchsuchen."
 
 #: common/dialogs/git/workspace_search_query.cpp:122
-#, fuzzy, c-format
+#, c-format
 msgid "Could not search %s."
-msgstr "Konnte %s nicht speichern."
+msgstr "Konnte %s nicht durchsuchen."
 
 #: common/dialogs/git/workspace_search_query.cpp:203
-#, fuzzy
 msgid "Search documents"
-msgstr "Einzeldokument"
+msgstr "Dokumente durchsuchen"
 
 #: common/dialogs/git/workspace_tree.cpp:221
-#, fuzzy
 msgid "Team libraries"
-msgstr "Bibliotheken"
+msgstr "Teambibliotheken"
 
 #: common/dialogs/git/workspace_tree.cpp:254
-#, fuzzy
 msgid "Not listed yet"
-msgstr "Noch nicht entschieden"
+msgstr "Noch nicht gelistet"
 
 #: common/dialogs/mdw_library_checkin_rows.cpp:135
 msgid "Changed"
@@ -9741,9 +9620,9 @@ msgid "Waiting for approval in %s"
 msgstr "Wartet auf Freigabe in %s"
 
 #: common/dialogs/mdw_library_checkin_rows.cpp:166
-#, fuzzy, c-format
+#, c-format
 msgid "Checked in as %s"
-msgstr "Prüfe %s."
+msgstr "Eingecheckt als %s"
 
 #: common/dialogs/panel_color_settings.cpp:54
 msgid "Reveal Themes in Finder"
@@ -10581,14 +10460,12 @@ msgstr ""
 "Im übergeordneten Symbol eingebettete Dateien können nicht entfernt werden."
 
 #: common/dialogs/panel_embedded_files.cpp:447
-#, fuzzy
 msgid "Select Export Folder"
-msgstr "Ordner auswählen"
+msgstr "Exportordner auswählen"
 
 #: common/dialogs/panel_embedded_files.cpp:449
-#, fuzzy
 msgid "Select Export Directory"
-msgstr "Ausgabeverzeichnis wählen"
+msgstr "Exportverzeichnis auswählen"
 
 #: common/dialogs/panel_embedded_files.cpp:463
 #: eeschema/dialogs/dialog_sheet_name_entry.cpp:149
@@ -11488,14 +11365,12 @@ msgid "Via Hole"
 msgstr "Via-Loch"
 
 #: common/dialogs/panel_setup_netclasses_base.cpp:56
-#, fuzzy
 msgid "Microvia Size"
-msgstr "Microviastack"
+msgstr "Microvia-Größe"
 
 #: common/dialogs/panel_setup_netclasses_base.cpp:57
-#, fuzzy
 msgid "Microvia Hole"
-msgstr "Mikrovias"
+msgstr "Microvia-Loch"
 
 #: common/dialogs/panel_setup_netclasses_base.cpp:58
 msgid "DP Width"
@@ -11986,18 +11861,16 @@ msgstr ""
 "Verbindung über das Versionskontrollpanel der Projektverwaltung herstellen."
 
 #: common/dialogs/panel_workspace_settings_base.cpp:17
-#, fuzzy
 msgid "Enable workspace integration"
-msgstr "Git-Integration aktivieren"
+msgstr "Arbeitsbereichsintegration aktivieren"
 
 #: common/dialogs/panel_workspace_settings_base.cpp:18
 msgid "Connect projects and team libraries to a Git or PLM server"
 msgstr "Projekte und Teambibliotheken mit einem Git- oder PLM-Server verbinden"
 
 #: common/dialogs/panel_workspace_settings_base.cpp:25
-#, fuzzy
 msgid "Default backend:"
-msgstr "Standardmarkierungen:"
+msgstr "Standardbackend:"
 
 #: common/dialogs/panel_workspace_settings_base.cpp:32
 msgid "Backend offered first when connecting a project or team library"
@@ -12012,24 +11885,24 @@ msgid "Pin"
 msgstr "Pin"
 
 #: common/diff_merge/auto_resolution.cpp:270
-#, fuzzy, c-format
+#, c-format
 msgid "Pin %s"
 msgstr "Pin %s"
 
 #: common/diff_merge/auto_resolution.cpp:403
-#, fuzzy, c-format
+#, c-format
 msgid "Ancestor: %s"
-msgstr "Vorfahre"
+msgstr "Vorfahre: %s"
 
 #: common/diff_merge/auto_resolution.cpp:404
-#, fuzzy, c-format
+#, c-format
 msgid "Ours: %s"
-msgstr "Unseres"
+msgstr "Unseres: %s"
 
 #: common/diff_merge/auto_resolution.cpp:405
-#, fuzzy, c-format
+#, c-format
 msgid "Theirs: %s"
-msgstr "Deren"
+msgstr "Deren: %s"
 
 #: common/diff_merge/auto_resolution.cpp:417
 msgid "Current resolution: "
@@ -12076,9 +11949,9 @@ msgstr[0] "%zu Eigenschaftsänderung in dieser Konfliktlösung.\n"
 msgstr[1] "%zu Eigenschaftsänderungen in dieser Konfliktlösung.\n"
 
 #: common/diff_merge/auto_resolution.cpp:446
-#, fuzzy, c-format
+#, c-format
 msgid "Changed on either side: %s\n"
-msgstr "Konnte Index nicht schreiben: %s"
+msgstr "Auf einer der beiden Seiten geändert: %s\n"
 
 #: common/diff_merge/diff_job_output.cpp:88
 msgid "Failed to render diff image\n"
@@ -12093,14 +11966,13 @@ msgid "Duplicate ID"
 msgstr "Doppelte ID"
 
 #: common/diff_merge/kicad_differ.cpp:43
-#, fuzzy
 msgid "Comparing..."
-msgstr "Lade ..."
+msgstr "Vergleiche ..."
 
 #: common/diff_merge/kicad_differ.cpp:78
-#, fuzzy, c-format
+#, c-format
 msgid "Loading %s (%s)..."
-msgstr "Lade %s ..."
+msgstr "Lade %s (%s) ..."
 
 #: common/diff_merge/merge_dispatch.cpp:62
 msgid ""
@@ -12524,9 +12396,8 @@ msgid "User Layer Names"
 msgstr "Benutzerlagen-Namen"
 
 #: common/eda_base_frame.cpp:1827
-#, fuzzy
 msgid "Project Defaults"
-msgstr "Voreinstellungen wiederherstellen"
+msgstr "Standardeinstellungen für Projekte"
 
 #: common/eda_base_frame.cpp:1829 common/eda_base_frame.cpp:1894
 msgid "Plugins"
@@ -12746,9 +12617,8 @@ msgid "Drill Map"
 msgstr "Bohrplan"
 
 #: common/eda_item.cpp:602
-#, fuzzy
 msgid "Stackup Table"
-msgstr "Lagenaufbau-Tabelle hinzufügen"
+msgstr "Lagenaufbau-Tabelle"
 
 #: common/eda_item.cpp:603 common/eda_item.cpp:635
 #: eeschema/sch_tablecell.cpp:419 pcbnew/pcb_tablecell.cpp:314
@@ -13732,14 +13602,14 @@ msgstr ""
 "Kann temporäre Archivdatei nicht entfernen"
 
 #: common/git/git_library_members.cpp:97
-#, fuzzy, c-format
+#, c-format
 msgid "%s (new)"
-msgstr "%s (%s)"
+msgstr "%s (neu)"
 
 #: common/git/git_library_members.cpp:99
-#, fuzzy, c-format
+#, c-format
 msgid "%s (removed)"
-msgstr "entfernt"
+msgstr "%s (entfernt)"
 
 #: common/git/git_library_members.cpp:104 common/netclass.cpp:359
 #: pcbnew/component_classes/component_class.cpp:67
@@ -13750,19 +13620,18 @@ msgid "%s and %s"
 msgstr "%s und %s"
 
 #: common/git/git_library_members.cpp:110
-#, fuzzy, c-format
+#, c-format
 msgid "%s and %zu more"
-msgstr "und %zu mehr\n"
+msgstr "%s und %zu mehr"
 
 #: common/git/git_transfer_busy.cpp:106
-#, fuzzy
 msgid "Waiting for another git operation to finish..."
-msgstr "Warte auf Ende der Git-Operationen ..."
+msgstr "Warte auf Abschluss einer anderen Git-Operation ..."
 
 #: common/git/git_transfer_busy.cpp:112
-#, fuzzy, c-format
+#, c-format
 msgid "Waiting for %s to finish..."
-msgstr "Warte auf Ende der Git-Operationen ..."
+msgstr "Warte auf Abschluss von %s ..."
 
 #: common/git/kicad_git_common.cpp:2693
 msgid "Enter a name for the branch."
@@ -13937,13 +13806,13 @@ msgstr ""
 "anstelle eines Kennworts ein persönliches Zugriffstoken."
 
 #: common/git/kigit_failure.cpp:302
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "%s needs a username and password. Many servers require a personal access "
 "token in place of a password."
 msgstr ""
-"%s hat Benutzername und Kennwort nicht akzeptiert. Viele Server verlangen "
-"anstelle eines Kennworts ein persönliches Zugriffstoken."
+"%s benötigt Benutzername und Kennwort. Viele Server verlangen anstelle eines "
+"Kennworts ein persönliches Zugriffstoken."
 
 #: common/git/kigit_failure.cpp:307
 #, c-format
@@ -14131,13 +14000,13 @@ msgid "Address: %s"
 msgstr "Adresse: %s"
 
 #: common/git/kigit_failure.cpp:502
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "There is no repository at %s. Check the path, and that its drive or network "
 "share is available."
 msgstr ""
-"Konnte die Datenbankdatei nicht erreichen; prüfen Sie, ob ihr Laufwerk oder "
-"ihre Freigabe verfügbar ist."
+"Unter %s gibt es kein Repository. Prüfen Sie den Pfad und ob sein Laufwerk "
+"oder seine Netzwerkfreigabe verfügbar ist."
 
 #: common/git/kigit_failure.cpp:726
 #, c-format
@@ -14184,9 +14053,9 @@ msgstr ""
 "Ein Name mit einem Zeilenumbruch kann nicht zu \"%s\" hinzugefügt werden."
 
 #: common/git/kigit_ignore.cpp:228 common/git/kigit_ignore.cpp:277
-#, fuzzy, c-format
+#, c-format
 msgid "Could not write to '%s'."
-msgstr "Konnte Tag \"%s\" nicht erstellen."
+msgstr "Konnte nicht in \"%s\" schreiben."
 
 #: common/git/kigit_known_hosts.cpp:466
 #, c-format
@@ -14424,16 +14293,15 @@ msgstr ""
 "Commit vorgemerkten Dateien konnte nicht aktualisiert werden."
 
 #: common/git/libgit_backend.cpp:1055
-#, fuzzy
 msgid "Finish or abandon the current Git operation before undoing a commit."
 msgstr ""
 "Beenden oder verwerfen Sie die aktuelle Git-Operation, bevor Sie einen "
-"Commit nachbessern."
+"Commit rückgängig machen."
 
 #: common/git/libgit_backend.cpp:1072
-#, fuzzy
 msgid "Could not check whether the commit was already sent to a remote."
-msgstr "Konnte den Commit-Autor nicht festlegen."
+msgstr ""
+"Konnte nicht prüfen, ob der Commit bereits an ein Remote übertragen wurde."
 
 #: common/git/libgit_backend.cpp:1147
 msgid ""
@@ -14445,12 +14313,10 @@ msgstr ""
 "es erneut."
 
 #: common/git/libgit_backend.cpp:1197
-#, fuzzy
 msgid "The remote changed while the push was waiting. Review it and try again."
 msgstr ""
-"Der Zweig oder sein letzter Commit hat sich verändert, während das "
-"Übertragen (push) wartete. Überprüfen Sie die Änderungen und versuchen Sie "
-"es erneut."
+"Das Remote hat sich verändert, während das Übertragen (push) wartete. "
+"Überprüfen Sie es und versuchen Sie es erneut."
 
 #: common/git/libgit_backend.cpp:1224 common/git/libgit_backend.cpp:2207
 #: common/git/libgit_backend.cpp:2471 common/git/libgit_backend.cpp:2786
@@ -14562,16 +14428,16 @@ msgstr ""
 "Abrufen von Änderungen abgebrochen."
 
 #: common/git/libgit_backend.cpp:2175
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "The incoming changes would run over changes that are not committed yet:%s\n"
 "\n"
 "Commit them first."
 msgstr ""
-"Das Abrufen von Änderungen würde Dateien überschreiben, die nie committet "
-"wurden:%s\n"
+"Die eingehenden Änderungen würden Änderungen überschreiben, die noch nicht "
+"committet wurden:%s\n"
 "\n"
-"Committen oder verwerfen Sie diese zuerst."
+"Committen Sie diese zuerst."
 
 #: common/git/libgit_backend.cpp:2184
 #, c-format
@@ -14699,12 +14565,11 @@ msgstr ""
 "und rufen Sie dann die Änderungen erneut ab."
 
 #: common/git/libgit_backend.cpp:2743
-#, fuzzy
 msgid ""
 "Could not undo the merge, so the project files may be left part way merged."
 msgstr ""
-"Konnte die Projektdateien nicht aktualisieren, und sie wurden möglicherweise "
-"teilweise geändert."
+"Konnte die Zusammenführung nicht rückgängig machen, daher sind die "
+"Projektdateien möglicherweise nur teilweise zusammengeführt."
 
 #: common/git/libgit_backend.cpp:2749
 msgid "Could not merge the fetched changes."
