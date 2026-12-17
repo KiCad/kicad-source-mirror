@@ -2027,6 +2027,29 @@ std::unique_ptr<PNS::VIA> PNS_KICAD_IFACE_BASE::syncVia( PCB_VIA* aVia )
 }
 
 
+void PNS_KICAD_IFACE_BASE::ResyncObstacles( PNS::NODE* aWorld, BOARD_ITEM* aItem )
+{
+    for( PNS::ITEM* item : aWorld->FindItemsByParent( aItem ) )
+        aWorld->Remove( item );
+
+    switch( aItem->Type() )
+    {
+    case PCB_ZONE_T: syncZone( aWorld, static_cast<ZONE*>( aItem ), nullptr ); break;
+
+    case PCB_SHAPE_T:
+    case PCB_TEXTBOX_T: syncGraphicalItem( aWorld, static_cast<PCB_SHAPE*>( aItem ) ); break;
+
+    case PCB_DIM_ALIGNED_T:
+    case PCB_DIM_CENTER_T:
+    case PCB_DIM_RADIAL_T:
+    case PCB_DIM_ORTHOGONAL_T:
+    case PCB_DIM_LEADER_T: syncDimension( aWorld, static_cast<PCB_DIMENSION_BASE*>( aItem ) ); break;
+
+    default: break;
+    }
+}
+
+
 bool PNS_KICAD_IFACE_BASE::syncZone( PNS::NODE* aWorld, ZONE* aZone, SHAPE_POLY_SET* aBoardOutline )
 {
     // If this ever becomes multi-threaded, we'll need to lose the 'static's.  But for now they

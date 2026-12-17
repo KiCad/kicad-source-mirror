@@ -3113,6 +3113,10 @@ private:
     /// use, because updatePoints() can rebuild a collection in place.
     bool collectTargets();
 
+    /// Rebuild the router's obstacles for the shapes this frame reshaped, so a collision is
+    /// tested against where they are now.
+    void resyncReshapedObstacles( ROUTER_TOOL& aRouterTool );
+
     /// Put the view, the flags and the router back, and drop the gesture's state.
     void releaseState();
 
@@ -3345,6 +3349,22 @@ void BLOCK_DRAG_SESSION::endDrag( bool aKeepPicks )
         m_editor.clearPickedHandles();
 
     m_editor.updatePoints();
+}
+
+
+void BLOCK_DRAG_SESSION::resyncReshapedObstacles( ROUTER_TOOL& aRouterTool )
+{
+    PNS::NODE*       world = aRouterTool.Router()->GetWorld();
+    PNS_KICAD_IFACE* iface = aRouterTool.GetInterface();
+
+    for( auto& [targetPoints, behavior] : m_targets )
+        iface->ResyncObstacles( world, static_cast<BOARD_ITEM*>( targetPoints->GetParent() ) );
+
+    for( const BLOCK_DRAG_ENDPOINT& dependent : m_dependents )
+        iface->ResyncObstacles( world, dependent.shape );
+
+    for( PCB_SHAPE* neighbor : m_solverBrightened )
+        iface->ResyncObstacles( world, neighbor );
 }
 
 
@@ -3888,6 +3908,14 @@ bool BLOCK_DRAG_SESSION::Begin( const VECTOR2I& aOrigin, bool aPressInFlight, bo
                 for( PNS::ITEM* pnsItem : world->FindItemsByParent( member ) )
                     routerSet.Add( pnsItem );
             }
+        }
+
+        // An obstacle the router synced at the start has to move in its world too, or the
+        // drag is tested against where it used to be
+        for( BOARD_ITEM* rigidItem : m_rigidItems )
+        {
+            for( PNS::ITEM* pnsItem : world->FindItemsByParent( rigidItem ) )
+                routerSet.Add( pnsItem );
         }
 
         if( routerSet.Size() > 0 )
@@ -4448,7 +4476,10 @@ bool BLOCK_DRAG_SESSION::ApplyCursor( const TOOL_EVENT& aEvent )
         if( m_routerActive && m_appliedDelta != accepted )
         {
             if( ROUTER_TOOL* routerTool = m_editor.m_toolMgr->GetTool<ROUTER_TOOL>() )
+            {
+                resyncReshapedObstacles( *routerTool );
                 routerTool->Router()->Move( m_grabStart + m_appliedDelta, nullptr );
+            }
         }
 
         // Say it while the cursor is still down, so the user hears why before the
