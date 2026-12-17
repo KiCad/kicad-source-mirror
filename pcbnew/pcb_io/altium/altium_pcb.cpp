@@ -1664,10 +1664,15 @@ void ALTIUM_PCB::ParseBoard6Data( const ALTIUM_PCB_COMPOUND_FILE&     aAltiumPcb
     size_t layercount = 0;
     size_t layerid = static_cast<size_t>( ALTIUM_LAYER::TOP_LAYER );
 
-    while( layerid < elem.stackup.size() && layerid != 0 )
+    while( layerid <= elem.stackup.size() && layerid != 0 )
     {
         layerid = elem.stackup[ layerid - 1 ].nextId;
-        layercount++;
+
+        if( layerid > elem.stackup.size() )
+            THROW_IO_ERROR( wxT( "Board6 stream, stackup layer chain points past the last layer" ) );
+
+        if( ++layercount > elem.stackup.size() )
+            THROW_IO_ERROR( wxT( "Board6 stream, stackup layer chain does not terminate" ) );
     }
 
     size_t kicadLayercount = ( layercount % 2 == 0 ) ? layercount : layercount + 1;
@@ -1689,7 +1694,7 @@ void ALTIUM_PCB::ParseBoard6Data( const ALTIUM_PCB_COMPOUND_FILE&     aAltiumPcb
     auto cuLayer = LAYER_RANGE( F_Cu, B_Cu, 32 ).begin();
 
     for( size_t altiumLayerId = static_cast<size_t>( ALTIUM_LAYER::TOP_LAYER );
-            altiumLayerId < elem.stackup.size() && altiumLayerId != 0;
+            altiumLayerId <= elem.stackup.size() && altiumLayerId != 0;
             altiumLayerId = elem.stackup[altiumLayerId - 1].nextId )
     {
         // array starts with 0, but stackup with 1
