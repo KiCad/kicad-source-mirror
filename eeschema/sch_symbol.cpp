@@ -5402,7 +5402,9 @@ void SCH_SYMBOL::RenameVariant( const KIID_PATH& aPath, const wxString& aOldName
     SCH_SYMBOL_VARIANT variant = instance->m_Variants[aOldName];
     variant.m_Name = aNewName;
     instance->m_Variants.erase( aOldName );
-    instance->m_Variants.insert( std::make_pair( aNewName, variant ) );
+
+    // Key on the copy, aNewName may live in the erased variant
+    instance->m_Variants.emplace( variant.m_Name, variant );
 
     invalidateConnectivity();
 }

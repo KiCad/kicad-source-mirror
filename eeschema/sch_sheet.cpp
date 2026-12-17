@@ -2088,7 +2088,8 @@ bool SCH_SHEET::operator <( const SCH_ITEM& aItem ) const
 }
 
 
-void SCH_SHEET::RemoveInstance( const KIID_PATH& aInstancePath )
+// By value, so a path taken from m_instances survives the erase
+void SCH_SHEET::RemoveInstance( KIID_PATH aInstancePath )
 {
     // Search for an existing path and remove it if found (should not occur)
     // (search from back to avoid invalidating iterator on remove)
@@ -2109,14 +2110,13 @@ void SCH_SHEET::RemoveInstance( const KIID_PATH& aInstancePath )
 }
 
 
-void SCH_SHEET::AddInstance( const SCH_SHEET_INSTANCE& aInstance )
+// By value, so an argument taken from m_instances survives the removal
+void SCH_SHEET::AddInstance( SCH_SHEET_INSTANCE aInstance )
 {
-    SCH_SHEET_INSTANCE oldInstance;
-
-    if( getInstance( oldInstance, aInstance.m_Path ) )
+    if( getInstance( aInstance.m_Path ) )
         RemoveInstance( aInstance.m_Path );
 
-    m_instances.emplace_back( aInstance );
+    m_instances.emplace_back( std::move( aInstance ) );
 
 }
 
@@ -2505,7 +2505,9 @@ void SCH_SHEET::RenameVariant( const KIID_PATH& aPath, const wxString& aOldName,
     SCH_SHEET_VARIANT variant = instance->m_Variants[aOldName];
     variant.m_Name = aNewName;
     instance->m_Variants.erase( aOldName );
-    instance->m_Variants.insert( std::make_pair( aNewName, variant ) );
+
+    // Key on the copy, aNewName may live in the erased variant
+    instance->m_Variants.emplace( variant.m_Name, variant );
 
     invalidateConnectivity();
 }
@@ -2577,13 +2579,13 @@ bool SCH_SHEET::GetDNP( const SCH_SHEET_PATH* aInstance, const wxString& aVarian
     if( !aInstance || aVariantName.IsEmpty() )
         return m_DNP;
 
-    SCH_SHEET_INSTANCE instance;
+    const SCH_SHEET_INSTANCE* instance = getInstance( aInstance->Path() );
 
-    if( !getInstance( instance, aInstance->Path() ) )
+    if( !instance )
         return m_DNP;
 
-    if( instance.m_Variants.contains( aVariantName ) )
-        return instance.m_Variants[aVariantName].m_DNP;
+    if( auto it = instance->m_Variants.find( aVariantName ); it != instance->m_Variants.end() )
+        return it->second.m_DNP;
 
     // If the variant has not been defined, return the default DNP setting.
     return m_DNP;
@@ -2614,13 +2616,13 @@ bool SCH_SHEET::GetExcludedFromSim( const SCH_SHEET_PATH* aInstance, const wxStr
     if( !aInstance || aVariantName.IsEmpty() )
         return m_excludedFromSim;
 
-    SCH_SHEET_INSTANCE instance;
+    const SCH_SHEET_INSTANCE* instance = getInstance( aInstance->Path() );
 
-    if( !getInstance( instance, aInstance->Path() ) )
+    if( !instance )
         return m_excludedFromSim;
 
-    if( instance.m_Variants.contains( aVariantName ) )
-        return instance.m_Variants[aVariantName].m_ExcludedFromSim;
+    if( auto it = instance->m_Variants.find( aVariantName ); it != instance->m_Variants.end() )
+        return it->second.m_ExcludedFromSim;
 
     // If the variant has not been defined, return the default DNP setting.
     return m_excludedFromSim;
@@ -2651,13 +2653,13 @@ bool SCH_SHEET::GetExcludedFromBOM( const SCH_SHEET_PATH* aInstance, const wxStr
     if( !aInstance || aVariantName.IsEmpty() )
         return m_excludedFromBOM;
 
-    SCH_SHEET_INSTANCE instance;
+    const SCH_SHEET_INSTANCE* instance = getInstance( aInstance->Path() );
 
-    if( !getInstance( instance, aInstance->Path() ) )
+    if( !instance )
         return m_excludedFromBOM;
 
-    if( instance.m_Variants.contains( aVariantName ) )
-        return instance.m_Variants[aVariantName].m_ExcludedFromBOM;
+    if( auto it = instance->m_Variants.find( aVariantName ); it != instance->m_Variants.end() )
+        return it->second.m_ExcludedFromBOM;
 
     // If the variant has not been defined, return the default DNP setting.
     return m_excludedFromBOM;

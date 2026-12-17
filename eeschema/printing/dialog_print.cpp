@@ -453,6 +453,9 @@ bool DIALOG_PRINT::printViaPdf()
     plotOpts.m_PDFTextAsPaths = true;
 #endif
 
+    // An empty variant plots the base design, so print the one the editor shows
+    plotOpts.m_variant = m_parent->Schematic().GetCurrentVariant();
+
     // The platform names the print job and any print-to-file output after the PDF
     SCOPED_TEMP_PATH tmpDir;
     wxString         jobName = wxFileName( m_parent->Schematic().GetFileName() ).GetName();

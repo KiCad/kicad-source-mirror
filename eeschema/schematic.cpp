@@ -3725,7 +3725,8 @@ void SCHEMATIC::AddVariant( const wxString& aVariantName )
 }
 
 
-void SCHEMATIC::DeleteVariantDefinition( const wxString& aVariantName )
+// By value, so a name taken from m_variantNames or m_currentVariant survives the reset
+void SCHEMATIC::DeleteVariantDefinition( wxString aVariantName )
 {
     if( m_currentVariant == aVariantName )
         SetCurrentVariant( wxEmptyString );
@@ -3735,7 +3736,8 @@ void SCHEMATIC::DeleteVariantDefinition( const wxString& aVariantName )
 }
 
 
-void SCHEMATIC::DeleteVariant( const wxString& aVariantName, SCH_COMMIT* aCommit )
+// By value, so a name taken from an item variant survives the item erases
+void SCHEMATIC::DeleteVariant( wxString aVariantName, SCH_COMMIT* aCommit )
 {
     wxCHECK( m_rootSheet, /* void */ );
 
@@ -3746,7 +3748,8 @@ void SCHEMATIC::DeleteVariant( const wxString& aVariantName, SCH_COMMIT* aCommit
 }
 
 
-void SCHEMATIC::RenameVariant( const wxString& aOldName, const wxString& aNewName, SCH_COMMIT* aCommit )
+// By value, so names taken from m_variantNames survive the erase
+void SCHEMATIC::RenameVariant( wxString aOldName, wxString aNewName, SCH_COMMIT* aCommit )
 {
     wxCHECK( m_rootSheet, /* void */ );
     wxCHECK( !aOldName.IsEmpty() && !aNewName.IsEmpty(), /* void */ );

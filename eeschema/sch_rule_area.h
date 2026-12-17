@@ -230,10 +230,10 @@ public:
     void ClearInstances() { m_instances.clear(); }
 
     /// Delete a variant definition from every instance.
-    void DeleteVariant( const wxString& aVariantName );
+    void DeleteVariant( wxString aVariantName );
 
     /// Rename a variant definition on every instance.
-    void RenameVariant( const wxString& aOldName, const wxString& aNewName );
+    void RenameVariant( wxString aOldName, wxString aNewName );
 
     /// Copy a variant definition to a new name on every instance holding it.
     void CopyVariant( const wxString& aSourceVariant, const wxString& aNewVariant );

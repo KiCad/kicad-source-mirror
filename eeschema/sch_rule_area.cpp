@@ -408,14 +408,16 @@ void SCH_RULE_AREA::AddInstance( const SCH_RULE_AREA_INSTANCE& aInstance )
 }
 
 
-void SCH_RULE_AREA::DeleteVariant( const wxString& aVariantName )
+// By value, so a name taken from one instance's variants survives its erase
+void SCH_RULE_AREA::DeleteVariant( wxString aVariantName )
 {
     for( SCH_RULE_AREA_INSTANCE& instance : m_instances )
         instance.m_Variants.erase( aVariantName );
 }
 
 
-void SCH_RULE_AREA::RenameVariant( const wxString& aOldName, const wxString& aNewName )
+// By value, so names taken from a variant survive the rekey and a colliding insert
+void SCH_RULE_AREA::RenameVariant( wxString aOldName, wxString aNewName )
 {
     for( SCH_RULE_AREA_INSTANCE& instance : m_instances )
     {

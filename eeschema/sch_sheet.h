@@ -589,9 +589,9 @@ public:
      */
     const SCH_SHEET_INSTANCE& GetRootInstance() const;
 
-    void RemoveInstance( const KIID_PATH& aInstancePath );
+    void RemoveInstance( KIID_PATH aInstancePath );
 
-    void AddInstance( const SCH_SHEET_INSTANCE& aInstance );
+    void AddInstance( SCH_SHEET_INSTANCE aInstance );
 
     void DeleteVariant( const KIID_PATH& aPath, const wxString& aVariantName );
 

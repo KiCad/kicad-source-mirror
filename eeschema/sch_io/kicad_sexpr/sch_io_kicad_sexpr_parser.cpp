@@ -4057,9 +4057,10 @@ SCH_SYMBOL* SCH_IO_KICAD_SEXPR_PARSER::parseSchematicSymbol()
                                     Expecting( "dnp, exclude_from_sim, field, in_bom, in_pos_files, name, "
                                                "on_board, pin_map_override, or symbol_override" );
                                 }
-
-                                instance.m_Variants[variant.m_Name] = variant;
                             }
+
+                            if( !variant.m_Name.IsEmpty() )
+                                instance.m_Variants[variant.m_Name] = variant;
 
                             break;
                         }
@@ -4598,9 +4599,10 @@ SCH_SHEET* SCH_IO_KICAD_SEXPR_PARSER::parseSheet()
                                 default:
                                     Expecting( "dnp, exclude_from_sim, field, in_bom, in_pos_files, name, or on_board" );
                                 }
-
-                                instance.m_Variants[variant.m_Name] = variant;
                             }
+
+                            if( !variant.m_Name.IsEmpty() )
+                                instance.m_Variants[variant.m_Name] = variant;
 
                             break;
                         }
