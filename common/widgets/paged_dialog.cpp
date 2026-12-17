@@ -157,9 +157,11 @@ PAGED_DIALOG::PAGED_DIALOG( wxWindow* aParent, const wxString& aTitle, bool aSho
     m_treebook->SetFont( KIUI::GetControlFont( this ) );
     m_treebook->SetFitToCurrentPage( true );
 
+#ifndef __WXMSW__
     long treeCtrlFlags = m_treebook->GetTreeCtrl()->GetWindowStyleFlag();
     treeCtrlFlags = ( treeCtrlFlags & ~wxBORDER_MASK ) | wxBORDER_NONE;
     m_treebook->GetTreeCtrl()->SetWindowStyleFlag( treeCtrlFlags );
+#endif
 
     treebookSizer->Add( m_treebook, 1, wxEXPAND|wxBOTTOM, 2 );
     mainSizer->Add( treebookPanel, 1, wxEXPAND, 0 );
