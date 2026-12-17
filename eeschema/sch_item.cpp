@@ -42,6 +42,10 @@
 #include <properties/property.h>
 #include <properties/property_mgr.h>
 
+#include <algorithm>
+#include <functional>
+#include <ranges>
+
 
 SCH_RENDER_SETTINGS* SCH_ITEM::getRenderSettings( PLOTTER* aPlotter ) const
 {
@@ -1032,30 +1036,19 @@ int SCH_ITEM::compare( const SCH_ITEM& aOther, int aCompareFlags ) const
             return 1;
     }
 
-    for( const auto& [name, value] : m_customProperties )
+    // Ignore empty values and keep descending value order for matching keys
+    const auto isSet = []( const auto& aEntry )
     {
-        if( !aOther.m_customProperties.contains( name ) )
-        {
-            if( !value.IsEmpty() )
-                return 1;
+        return !aEntry.second.IsEmpty();
+    };
+    auto mine = m_customProperties | std::views::filter( isSet );
+    auto theirs = aOther.m_customProperties | std::views::filter( isSet );
 
-            continue;
-        }
+    if( std::ranges::lexicographical_compare( mine, theirs, std::greater<>() ) )
+        return -1;
 
-        int cmp = aOther.m_customProperties.at( name ).Cmp( value );
-
-        if( cmp != 0 )
-            return cmp;
-    }
-
-    for( const auto& [name, value] : aOther.m_customProperties )
-    {
-        if( !m_customProperties.contains( name ) )
-        {
-            if( !value.IsEmpty() )
-                return -1;
-        }
-    }
+    if( std::ranges::lexicographical_compare( theirs, mine, std::greater<>() ) )
+        return 1;
 
     return 0;
 }

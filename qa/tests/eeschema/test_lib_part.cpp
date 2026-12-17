@@ -1372,6 +1372,53 @@ BOOST_AUTO_TEST_CASE( NativeComparisonHonorsAlternateDefinitionFlag )
 
 
 /**
+ * Shapes at one position with disjoint custom properties must both be compared.
+ */
+BOOST_AUTO_TEST_CASE( NativeComparisonSeesShapesWithDisjointCustomProperties )
+{
+    LOCALE_IO  locale;
+    wxFileName libPath( wxString::FromUTF8( KI_TEST::GetTestDataRootDir() ) );
+    libPath.AppendDir( "libraries" );
+    libPath.SetFullName( "Device.kicad_sym" );
+
+    IO_RELEASER<SCH_IO> pi( SCH_IO_MGR::FindPlugin( SCH_IO_MGR::SCH_KICAD ) );
+    LIB_SYMBOL*         cached = pi->LoadSymbol( libPath.GetFullPath(), wxS( "Antenna_Chip" ) );
+    BOOST_REQUIRE( cached );
+
+    LIB_SYMBOL              original( *cached );
+    const VECTOR2I          start( schIUScale.mmToIU( -2.54 ), 0 );
+    std::vector<SCH_SHAPE*> shapes;
+
+    for( SCH_ITEM& item : original.GetDrawItems()[SCH_SHAPE_T] )
+    {
+        if( item.GetPosition() == start )
+            shapes.push_back( static_cast<SCH_SHAPE*>( &item ) );
+    }
+
+    BOOST_REQUIRE_EQUAL( shapes.size(), 2 );
+    shapes[0]->SetCustomProperty( wxS( "A" ), wxS( "1" ) );
+    shapes[1]->SetCustomProperty( wxS( "B" ), wxS( "1" ) );
+
+    const int flags =
+            ~( SCH_ITEM::COMPARE_FLAGS::UUID | SCH_ITEM::COMPARE_FLAGS::UNIT | SCH_ITEM::COMPARE_FLAGS::IDENTITY );
+
+    for( const wxString& key : { wxS( "A" ), wxS( "B" ) } )
+    {
+        LIB_SYMBOL changed( original );
+        BOOST_REQUIRE_EQUAL( original.Compare( changed, flags ), 0 );
+
+        for( SCH_ITEM& item : changed.GetDrawItems()[SCH_SHAPE_T] )
+        {
+            if( item.GetCustomProperties().contains( key ) )
+                static_cast<SCH_SHAPE&>( item ).SetWidth( schIUScale.mmToIU( 0.5 ) );
+        }
+
+        BOOST_CHECK_NE( original.Compare( changed, flags ), 0 );
+    }
+}
+
+
+/**
  * A derived symbol that defines no filters of its own must not be written carrying its
  * parent's, because the parser assigns whatever it reads straight onto the symbol, so a
  * written inherited value comes back as an override and the symbol stops following its parent.
