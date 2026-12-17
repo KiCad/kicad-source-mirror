@@ -51,7 +51,7 @@ msgstr ""
 "Project-Id-Version: KiCad_zh_CN_Master_v0.0.32\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-17 16:08+0300\n"
-"PO-Revision-Date: 2026-12-17 08:10+0000\n"
+"PO-Revision-Date: 2026-12-18 13:52+0000\n"
 "Last-Translator: CloverGit <w991593239@163.com>\n"
 "Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/"
 "projects/kicad/master-source/zh_Hans/>\n"
@@ -55978,7 +55978,7 @@ msgstr "如果没有工程, 无法添加设计规则"
 #: pcbnew/dialogs/constraint_rules_list.cpp:173
 msgid ""
 "The custom rules text does not parse. Fix it on the Custom Rules page first."
-msgstr ""
+msgstr "自定义规则文本无法解析。请先在「自定义规则」页面中修正。"
 
 #: pcbnew/dialogs/constraint_rules_list.cpp:209
 #: pcbnew/dialogs/constraint_rules_list_base.cpp:22
@@ -56026,7 +56026,7 @@ msgstr "无法减去所选多边形。"
 
 #: pcbnew/dialogs/constraint_rules_list.cpp:490
 msgid "Check the form and add it to the list of rules above."
-msgstr ""
+msgstr "检查表单, 然后将其添加到上方的规则列表中。"
 
 #: pcbnew/dialogs/constraint_rules_list.cpp:558
 msgid ""
@@ -74555,7 +74555,7 @@ msgstr ""
 
 #: pcbnew/pcb_barcode.cpp:548
 msgid "The barcode text is empty. Enter the text to encode."
-msgstr ""
+msgstr "条码文本为空。请输入要编码的文本。"
 
 #: pcbnew/pcb_barcode.cpp:561
 msgid ""
@@ -84793,7 +84793,7 @@ msgstr "选区包含锁定项目。请启用 '忽略锁定设置' 以对其进�
 
 #: pcbnew/tools/pcb_point_editor.cpp:3803
 msgid "The router is busy."
-msgstr ""
+msgstr "布线器正忙。"
 
 #: pcbnew/tools/pcb_point_editor.cpp:3930
 #, fuzzy
