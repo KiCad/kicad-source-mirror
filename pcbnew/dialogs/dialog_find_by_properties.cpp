@@ -131,22 +131,10 @@ void DIALOG_FIND_BY_PROPERTIES::OnSelectionChanged()
 
 wxVariant DIALOG_FIND_BY_PROPERTIES::anyToVariant( const wxAny& aValue )
 {
-    if( aValue.CheckType<int>() )
-        return wxVariant( aValue.As<int>() );
-    else if( aValue.CheckType<long>() )
-        return wxVariant( aValue.As<long>() );
-    else if( aValue.CheckType<long long>() )
-        // Use double to avoid truncation on platforms where long is 32-bit
-        return wxVariant( static_cast<double>( aValue.As<long long>() ) );
-    else if( aValue.CheckType<double>() )
-        return wxVariant( aValue.As<double>() );
-    else if( aValue.CheckType<bool>() )
-        return wxVariant( aValue.As<bool>() );
-    else if( aValue.CheckType<wxString>() )
-        return wxVariant( aValue.As<wxString>() );
-
     wxVariant variant;
 
+    // wxAny shares one value type across every signed integer width, so CheckType<int>() answers
+    // for a long long too and As<int>() would truncate it. Leave the widths to wx.
     if( aValue.GetAs( &variant ) )
         return variant;
 
@@ -1056,8 +1044,11 @@ wxString DIALOG_FIND_BY_PROPERTIES::formatValueForExpression( PROPERTY_BASE* aPr
         }
     }
 
-    if( aValue.GetType() == wxT( "double" ) || aValue.GetType() == wxT( "long" ) )
+    if( aValue.GetType() == wxT( "double" ) || aValue.GetType() == wxT( "long" )
+        || aValue.GetType() == wxT( "longlong" ) )
+    {
         return aValue.GetString();
+    }
 
     // The evaluator compares the string a property stores, which keeps KiCad's escape tokens, so a
     // string property cannot go through the display formatter; that unescapes them.
