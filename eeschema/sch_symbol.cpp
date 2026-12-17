@@ -314,7 +314,7 @@ public:
                             const wxString& variantName ) const override
     {
         if( const ASSOCIATED_FOOTPRINT* active = activeAssociatedFootprint( symbol, sheetPath, variantName ) )
-            return wxAny( active->m_FootprintLibId.Format() );
+            return wxAny( active->m_FootprintLibId.GetUniStringLibId() );
 
         return wxAny( wxEmptyString );
     }

@@ -182,19 +182,20 @@ bool PANEL_EMBEDDED_FILES::TransferDataToWindow()
         ii++;
     }
 
-    m_cbEmbedFonts->SetValue( m_files->GetAreFontsEmbedded() );
+    m_cbEmbedFonts->SetValue( files()->GetAreFontsEmbedded() );
     return true;
 }
 
 
 bool PANEL_EMBEDDED_FILES::TransferDataFromWindow()
 {
+    EMBEDDED_FILES*     target = files();
     std::optional<bool> deleteReferences;
 
     auto confirmDelete =
             [&]() -> bool
             {
-                if( EDA_ITEM* parent = dynamic_cast<EDA_ITEM*>( m_files ) )
+                if( EDA_ITEM* parent = dynamic_cast<EDA_ITEM*>( target ) )
                 {
                     if( parent->Type() == PCB_T )
                     {
@@ -212,11 +213,11 @@ bool PANEL_EMBEDDED_FILES::TransferDataFromWindow()
                 return false;
             };
 
-    for( const auto& [name, file] : m_files->EmbeddedFileMap() )
+    for( const auto& [name, file] : target->EmbeddedFileMap() )
     {
         if( !m_localFiles->HasFile( name ) )
         {
-            m_files->RunOnNestedEmbeddedFiles(
+            target->RunOnNestedEmbeddedFiles(
                     [&]( EMBEDDED_FILES* nested_files )
                     {
                         if( nested_files->HasFile( name ) )
@@ -237,9 +238,9 @@ bool PANEL_EMBEDDED_FILES::TransferDataFromWindow()
     // Share the payloads instead of moving them out of m_localFiles.  PAGED_DIALOG commits on
     // both page change and OK, so a destructive commit would wipe every embedded file on the
     // second pass.
-    m_files->AssignSharedFrom( *m_localFiles, m_inheritedFileNames );
+    target->AssignSharedFrom( *m_localFiles, m_inheritedFileNames );
 
-    m_files->SetAreFontsEmbedded( m_cbEmbedFonts->IsChecked() );
+    target->SetAreFontsEmbedded( m_cbEmbedFonts->IsChecked() );
 
     return true;
 }
@@ -272,7 +273,7 @@ void PANEL_EMBEDDED_FILES::onFontEmbedClick( wxCommandEvent& event )
 
     if( m_cbEmbedFonts->IsChecked() )
     {
-        std::set<KIFONT::OUTLINE_FONT*> fonts = m_files->GetFonts();
+        std::set<KIFONT::OUTLINE_FONT*> fonts = files()->GetFonts();
 
         for( KIFONT::OUTLINE_FONT* font : fonts )
         {

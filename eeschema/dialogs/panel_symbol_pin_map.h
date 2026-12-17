@@ -53,19 +53,20 @@ public:
      * The symbol is not retained; only its pin list, pin maps and associated
      * footprints are copied into the working model.
      */
-    void SetSymbol( LIB_SYMBOL* aSymbol );
+    void SetSymbol( const LIB_SYMBOL* aSymbol );
 
     bool TransferDataToWindow() override;
-    bool TransferDataFromWindow() override;
 
     /**
      * Write the edited pin maps and associations into \a aSymbol.
      *
-     * Provided so the host dialog can target a symbol other than the one used to
-     * populate the panel.  Equivalent to TransferDataFromWindow() when given the
-     * same symbol.
+     * The panel keeps no symbol pointer, so the host passes the symbol it resolves at commit
+     * time.  The symbol used to populate the panel may have been replaced by then.  Nothing is
+     * written when the panel was not edited, so changes made to that symbol elsewhere survive.
+     *
+     * @return true if the panel's maps or associations were written.
      */
-    void ApplyToSymbol( LIB_SYMBOL* aSymbol );
+    bool ApplyToSymbol( LIB_SYMBOL* aSymbol );
 
     /// Commit any in-progress grid cell edit; @return false if the edit is invalid.  Call this for
     /// validation before the host snapshots the symbol for undo, then ApplyToSymbol() afterwards.
@@ -121,10 +122,13 @@ private:
     /// @return the pad number strings of aFootprintId.
     const std::set<wxString>& padNumbersFor( const wxString& aFootprintId );
 
-    LIB_SYMBOL*                            m_symbol;
     std::vector<wxString>                  m_pinNumbers; // one per grid row, logical numbers
+    std::vector<wxString>                  m_pinNames;   // parallel to m_pinNumbers
+    std::vector<int>                       m_pinUnits;   // parallel to m_pinNumbers, 0 when unknown
     PIN_MAP_SET                            m_pinMaps;
     std::vector<ASSOCIATED_FOOTPRINT>      m_associations;
+    PIN_MAP_SET                            m_loadedPinMaps; // as harvested right after loading
+    std::vector<ASSOCIATED_FOOTPRINT>      m_loadedAssociations;
     std::unique_ptr<PIN_MAP_GRID_TRICKS>   m_gridTricks;
     std::map<wxString, std::set<wxString>> m_footprintPads;
 };

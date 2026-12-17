@@ -122,6 +122,11 @@ private:
     PANEL_EMBEDDED_FILES*       m_embeddedFiles;
     PANEL_SYMBOL_PIN_MAP*       m_pinMapPanel;
     bool                        m_forcePinMapPage = false;
+
+    // Library part pin display flags at open, so OK writes only the dialog's own changes
+    bool m_openShowPinNumbers = false;
+    bool m_openShowPinNames = false;
+    bool m_openLocalPower = false;
 };
 
 #endif // DIALOG_SYMBOL_PROPERTIES_H
