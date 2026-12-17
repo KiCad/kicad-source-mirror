@@ -137,9 +137,7 @@ wxString SIMULATOR_CONTROL::getDefaultFilename()
 
 wxString SIMULATOR_CONTROL::getDefaultPath()
 {
-    wxFileName path = m_simulator->Settings()->GetWorkbookFilename();
-
-    path.Normalize( FN_NORMALIZE_FLAGS | wxPATH_NORM_ENV_VARS, m_simulatorFrame->Prj().GetProjectPath() );
+    wxFileName path = m_simulatorFrame->GetWorkbookFullPath( m_simulator->Settings()->GetWorkbookFilename() );
     return path.GetPath();
 }
 
@@ -171,7 +169,7 @@ int SIMULATOR_CONTROL::SaveWorkbook( const TOOL_EVENT& aEvent )
             return -1;
     }
 
-    m_simulatorFrame->SaveWorkbook( m_simulatorFrame->Prj().AbsolutePath( filename ) );
+    m_simulatorFrame->SaveWorkbook( m_simulatorFrame->GetWorkbookFullPath( filename ) );
     return 0;
 }
 
