@@ -400,7 +400,7 @@ std::uint64_t KINNG_REQUEST_CLIENT::Request( const std::string& aPayload, int aT
     if( aTimeoutMs > 0 )
     {
         req->deadline = nng_clock() + aTimeoutMs;
-        nng_aio_set_expire( req->aio, req->deadline );
+        nng_aio_set_timeout( req->aio, aTimeoutMs );
     }
 
     nng_msg* msg = nullptr;
@@ -492,9 +492,16 @@ void KINNG_REQUEST_CLIENT::aioCallback( void* aArg )
 
             if( !withdrawn && req->client->m_impl->running.load() )
             {
-                // Each operation consumes the expiry, so the receive gets whatever the send left
+                // Each operation consumes its timeout, so give the receive only the time left
                 if( req->deadline )
-                    nng_aio_set_expire( req->aio, req->deadline );
+                {
+                    nng_duration remaining = static_cast<nng_duration>( req->deadline - nng_clock() );
+
+                    if( remaining < 0 )
+                        remaining = 0;
+
+                    nng_aio_set_timeout( req->aio, remaining );
+                }
 
                 nng_ctx_recv( req->ctx, req->aio );
                 return;
