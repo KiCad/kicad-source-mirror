@@ -24,6 +24,9 @@
 
 #include <qa_utils/wx_utils/unit_test_utils.h>
 
+#include <fast_float/fast_float.h>
+#include <limits>
+
 // Code under test
 #include <string_utils.h>
 
@@ -175,6 +178,21 @@ BOOST_AUTO_TEST_CASE( Double2Str )
         // Test both of these functions that work the same but the innards are different
         BOOST_CHECK_EQUAL( FormatDouble2Str( c.first ), c.second );
         BOOST_CHECK_EQUAL( UIDouble2Str( c.first ), c.second );
+    }
+}
+
+
+BOOST_AUTO_TEST_CASE( Double2StrNearMaxParsesBack )
+{
+    for( double value : { 1.7976931345e308, std::numeric_limits<double>::max() } )
+    {
+        std::string str = FormatDouble2Str( value );
+        double      parsed = 0.0;
+
+        fast_float::from_chars_result res = fast_float::from_chars( str.data(), str.data() + str.size(), parsed );
+
+        BOOST_CHECK_MESSAGE( res.ec == std::errc(), str );
+        BOOST_CHECK_EQUAL( parsed, value );
     }
 }
 

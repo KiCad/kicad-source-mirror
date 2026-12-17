@@ -1596,6 +1596,10 @@ std::string FormatDouble2Str( double aValue )
 {
     std::string buf;
 
+    // Ten significant digits would round these past DBL_MAX and the reader rejects that
+    if( std::fabs( aValue ) >= 1.7976931345e308 )
+        return fmt::format( "{}", aValue );
+
     if( aValue != 0.0 && std::fabs( aValue ) <= 0.0001 )
     {
         buf = fmt::format( "{:.16f}", aValue );
