@@ -369,7 +369,9 @@ void GERBVIEW_FRAME::ReFillLayerWidget()
     wxWindowUpdateLocker no_update( m_LayersManager );
 
     m_LayersManager->ReFill();
-    m_SelLayerBox->Resync();
+
+    if( m_SelLayerBox )
+        m_SelLayerBox->Resync();
 
     // Re-build the various boxes in the toolbars
     // TODO: Could this be made more precise instead of just blowing away all the toolbars?
@@ -389,6 +391,9 @@ void GERBVIEW_FRAME::ReFillLayerWidget()
         m_LayersManager->SetSize( bestz );
 
     syncLayerWidget();
+
+    // Removing or sorting layers can move another file onto the active layer
+    updateTitle();
 }
 
 
@@ -486,10 +491,14 @@ void GERBVIEW_FRAME::syncLayerWidget()
 
 void GERBVIEW_FRAME::syncLayerBox( bool aRebuildLayerBox )
 {
-    if( aRebuildLayerBox )
-        m_SelLayerBox->Resync();
+    if( m_SelLayerBox )
+    {
+        if( aRebuildLayerBox )
+            m_SelLayerBox->Resync();
 
-    m_SelLayerBox->SetSelection( GetActiveLayer() );
+        // The box lists only loaded layers, so it is empty before the first load
+        m_SelLayerBox->SetLayerSelection( GetActiveLayer() );
+    }
 
     int dcodeSelected = -1;
     GERBER_FILE_IMAGE*   gerber = GetGbrImage( GetActiveLayer() );
@@ -502,6 +511,10 @@ void GERBVIEW_FRAME::syncLayerBox( bool aRebuildLayerBox )
         updateDCodeSelectBox();
         m_DCodeSelector->SetDCodeSelection( dcodeSelected );
         m_DCodeSelector->Enable( gerber != nullptr );
+
+        // Drop a stored D-code this layer's list does not offer
+        if( gerber )
+            gerber->m_Selected_Tool = m_DCodeSelector->GetSelectedDCodeId();
     }
 }
 
@@ -660,6 +673,20 @@ void GERBVIEW_FRAME::UpdateXORLayers()
 
 void GERBVIEW_FRAME::UpdateTitleAndInfo()
 {
+    updateTitle();
+
+    if( updateTextInfo() )
+        m_auimgr.Update();
+
+    if( GERBER_FILE_IMAGE* gerber = GetGbrImage( GetActiveLayer() ) )
+        gerber->DisplayImageInfo( this );
+    else
+        ClearMsgPanel();
+}
+
+
+void GERBVIEW_FRAME::updateTitle()
+{
     GERBER_FILE_IMAGE* gerber = GetGbrImage( GetActiveLayer() );
 
     // Display the gerber filename
@@ -668,40 +695,44 @@ void GERBVIEW_FRAME::UpdateTitleAndInfo()
         SetTitle( _("Gerber Viewer") );
 
         SetStatusText( wxEmptyString, 0 );
-
-        wxString info = _( "Drawing layer not in use" );
-        m_TextInfo->SetValue( info );
-
-        if( KIUI::EnsureTextCtrlWidth( m_TextInfo, &info ) ) // Resized
-           m_auimgr.Update();
-
-        ClearMsgPanel();
         return;
+    }
+
+    wxString   title;
+    wxFileName filename( gerber->m_FileName );
+
+    title = filename.GetFullName();
+
+    if( gerber->m_IsX2_file )
+        title += wxS( " " ) + _( "(with X2 attributes)" );
+
+    title += wxT( " \u2014 " ) + _( "Gerber Viewer" );
+    SetTitle( title );
+
+    // Display Image Name and Layer Name (from the current gerber data):
+    wxString status;
+    status.Printf( _( "Image name: '%s'  Layer name: '%s'" ), gerber->m_ImageName,
+                   gerber->GetLayerParams().m_LayerName );
+    SetStatusText( status, 0 );
+}
+
+
+bool GERBVIEW_FRAME::updateTextInfo()
+{
+    // A custom toolbar may leave the box out
+    if( !m_TextInfo )
+        return false;
+
+    GERBER_FILE_IMAGE* gerber = GetGbrImage( GetActiveLayer() );
+    wxString           info;
+
+    if( gerber == nullptr )
+    {
+        info = _( "Drawing layer not in use" );
     }
     else
     {
-        wxString   title;
-        wxFileName filename( gerber->m_FileName );
-
-        title = filename.GetFullName();
-
-        if( gerber->m_IsX2_file )
-            title += wxS( " " ) + _( "(with X2 attributes)" );
-
-        title += wxT( " \u2014 " ) + _( "Gerber Viewer" );
-        SetTitle( title );
-
-        gerber->DisplayImageInfo( this );
-
-        // Display Image Name and Layer Name (from the current gerber data):
-        wxString status;
-        status.Printf( _( "Image name: '%s'  Layer name: '%s'" ),
-                       gerber->m_ImageName,
-                       gerber->GetLayerParams().m_LayerName );
-        SetStatusText( status, 0 );
-
         // Display data format like fmt in X3.4Y3.4 no LZ or fmt mm X2.3 Y3.5 no TZ in main toolbar
-        wxString info;
         info.Printf( wxT( "fmt: %s X%d.%d Y%d.%d no %cZ" ),
                      gerber->m_GerbMetric ? wxT( "mm" ) : wxT( "in" ),
                      gerber->m_FmtLen.x - gerber->m_FmtScale.x,
@@ -712,12 +743,11 @@ void GERBVIEW_FRAME::UpdateTitleAndInfo()
 
         if( gerber->m_IsX2_file )
             info << wxT(" ") << _( "X2 attr" );
-
-        m_TextInfo->SetValue( info );
-
-        if( KIUI::EnsureTextCtrlWidth( m_TextInfo, &info ) ) // Resized
-            m_auimgr.Update();
     }
+
+    m_TextInfo->SetValue( info );
+
+    return KIUI::EnsureTextCtrlWidth( m_TextInfo, &info );
 }
 
 

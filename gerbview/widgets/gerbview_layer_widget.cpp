@@ -26,6 +26,7 @@
 #include <gerbview.h>
 #include "gerbview_draw_panel_gal.h"
 #include <gerbview_frame.h>
+#include <gerber_file_image.h>
 #include <gerber_file_image_list.h>
 #include <core/arraydim.h>
 #include <lset.h>
@@ -39,7 +40,6 @@
 #include "layer_widget.h"
 #include "gbr_layer_box_selector.h"
 #include "gerbview_layer_widget.h"
-#include "dcode_selection_box.h"
 
 
 GERBER_LAYER_WIDGET::GERBER_LAYER_WIDGET( GERBVIEW_FRAME* aParent, wxWindow* aFocusOwner ) :
@@ -364,8 +364,8 @@ bool GERBER_LAYER_WIDGET::OnLayerSelect( int aLayer )
         {
             auto settings = static_cast<KIGFX::GERBVIEW_PAINTER*>
                                 ( m_frame->GetCanvas()->GetView()->GetPainter() )->GetSettings();
-            int dcodeSelected = m_frame->m_DCodeSelector->GetSelectedDCodeId();
-            settings->m_dcodeHighlightValue = dcodeSelected;
+            GERBER_FILE_IMAGE* gerber = m_frame->GetGbrImage( m_frame->GetActiveLayer() );
+            settings->m_dcodeHighlightValue = gerber ? gerber->m_Selected_Tool : 0;
             m_frame->GetCanvas()->GetView()->UpdateAllItems( KIGFX::COLOR );
             m_frame->GetCanvas()->Refresh();
         }

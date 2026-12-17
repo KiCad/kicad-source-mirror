@@ -464,6 +464,17 @@ private:
     void updateNetnameListSelectBox();
     void updateAperAttributesSelectBox();
     void updateDCodeSelectBox();
+
+    /// Show the active layer's file name in the title and its image and layer names in the status bar.
+    void updateTitle();
+
+    /**
+     * Show the active layer's data format in the text info box, if the toolbar has one.
+     *
+     * @return true if the box was widened to fit the text.
+     */
+    bool updateTextInfo();
+
     void unitsChangeRefresh() override;      // See class EDA_DRAW_FRAME
 
     void OnClearJobFileHistory( wxCommandEvent& aEvent );

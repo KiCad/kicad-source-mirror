@@ -132,8 +132,8 @@ void GERBVIEW_FRAME::OnSelectActiveLayer( wxCommandEvent& event )
     // Reinit highlighted dcode
     auto settings = static_cast<KIGFX::GERBVIEW_PAINTER*>
                         ( GetCanvas()->GetView()->GetPainter() )->GetSettings();
-    int dcodeSelected = m_DCodeSelector->GetSelectedDCodeId();
-    settings->m_dcodeHighlightValue = dcodeSelected;
+    GERBER_FILE_IMAGE* gerber = GetGbrImage( GetActiveLayer() );
+    settings->m_dcodeHighlightValue = gerber ? gerber->m_Selected_Tool : 0;
     GetCanvas()->GetView()->UpdateAllItems( KIGFX::COLOR );
     GetCanvas()->Refresh();
 }
