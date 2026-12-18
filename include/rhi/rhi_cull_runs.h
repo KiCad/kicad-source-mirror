@@ -102,8 +102,7 @@ struct RHI_RUN_TABLE
  */
 inline void RhiInstanceReach( const RHI_INSTANCE& aInstance, RHI_SHAPE aShape, float& aWorld, float& aPixels )
 {
-    const float scale = std::max( std::abs( glm::unpackHalf1x16( aInstance.scaleX ) ),
-                                  std::abs( glm::unpackHalf1x16( aInstance.scaleY ) ) );
+    const float scale = std::abs( glm::unpackHalf1x16( aInstance.scale ) );
 
     float extent = 0.0f;
 
@@ -141,7 +140,7 @@ inline RHI_RUN_BOUNDS RhiInstanceRun( const RHI_INSTANCE* aInstances, size_t aCo
         /**
          * A removed element is collapsed to a point and covers nothing.
          */
-        if( aInstances[ii].scaleX == 0 && aInstances[ii].scaleY == 0 )
+        if( aInstances[ii].scale == 0 )
             continue;
 
         float world = 0.0f;

@@ -2442,8 +2442,7 @@ static RHI_INSTANCE deadInstance()
 {
     // Zero scale collapses the instance quad to a point, so it produces no fragments
     RHI_INSTANCE inst;
-    inst.scaleX = 0;
-    inst.scaleY = 0;
+    inst.scale = 0;
     inst.SetColor( 0, 0, 0, 0 );
     return inst;
 }

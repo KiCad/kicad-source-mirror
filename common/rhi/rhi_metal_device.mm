@@ -387,6 +387,7 @@ MTLVertexFormat RHI_METAL_DEVICE::TranslateVertexFormat( RHI_VERTEX_FORMAT fmt )
 {
     switch( fmt )
     {
+    case RHI_VERTEX_FORMAT::FLOAT32:      return MTLVertexFormatFloat;
     case RHI_VERTEX_FORMAT::FLOAT32X2:    return MTLVertexFormatFloat2;
     case RHI_VERTEX_FORMAT::FLOAT32X4:    return MTLVertexFormatFloat4;
     case RHI_VERTEX_FORMAT::FLOAT16X2:    return MTLVertexFormatHalf2;

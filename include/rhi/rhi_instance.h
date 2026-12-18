@@ -47,16 +47,16 @@ enum RHI_INSTANCE_FLAG : uint16_t
 /**
  * Per-instance data for instanced 2D rendering, packed into 40 bytes.
  *
- * Params are float32 because float16 tops out at 65504 nm. Rotation, scale and depth are float16 so they
- * share one FLOAT16X4 attribute.
+ * Params are float32 because float16 tops out at 65504 nm. Rotation is float32 because a stroke's ends are
+ * rebuilt from it about the midpoint, so an angle a thousandth of a radian off moves an end by that
+ * fraction of the half length. Scale and depth are float16 and share one FLOAT16X2 attribute.
  */
 struct RHI_INSTANCE
 {
     float    x        = 0.0f;
     float    y        = 0.0f;
-    uint16_t rotation = 0;
-    uint16_t scaleX   = glm::packHalf1x16( 1.0f );
-    uint16_t scaleY   = glm::packHalf1x16( 1.0f );
+    float    rotation = 0.0f;
+    uint16_t scale = glm::packHalf1x16( 1.0f );
     uint16_t depth    = 0;
     float    params[4] = { 0.0f, 0.0f, 0.0f, 0.0f };
     uint8_t  r        = 255;
@@ -68,7 +68,7 @@ struct RHI_INSTANCE
 
     void SetPosition( float aX, float aY ) { x = aX; y = aY; }
 
-    void SetRotation( float aRadians ) { rotation = glm::packHalf1x16( aRadians ); }
+    void SetRotation( float aRadians ) { rotation = aRadians; }
 
     void SetDepth( float aNormalized )
     {
@@ -103,13 +103,9 @@ inline RHI_VERTEX_BUFFER_LAYOUT_DESC RhiInstanceLayout()
     RHI_VERTEX_BUFFER_LAYOUT_DESC layout;
     layout.stride   = sizeof( RHI_INSTANCE );
     layout.stepMode = RHI_VERTEX_STEP_MODE::INSTANCE;
-    layout.attributes = {
-        { 3, RHI_VERTEX_FORMAT::FLOAT32X2,    0 },
-        { 4, RHI_VERTEX_FORMAT::FLOAT16X4,    8 },
-        { 5, RHI_VERTEX_FORMAT::FLOAT32X4,   16 },
-        { 6, RHI_VERTEX_FORMAT::UINT8X4_NORM, 32 },
-        { 7, RHI_VERTEX_FORMAT::UINT16X2,    36 }
-    };
+    layout.attributes = { { 3, RHI_VERTEX_FORMAT::FLOAT32X2, 0 },     { 4, RHI_VERTEX_FORMAT::FLOAT32, 8 },
+                          { 8, RHI_VERTEX_FORMAT::FLOAT16X2, 12 },    { 5, RHI_VERTEX_FORMAT::FLOAT32X4, 16 },
+                          { 6, RHI_VERTEX_FORMAT::UINT8X4_NORM, 32 }, { 7, RHI_VERTEX_FORMAT::UINT16X2, 36 } };
     return layout;
 }
 

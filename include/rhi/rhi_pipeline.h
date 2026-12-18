@@ -46,6 +46,7 @@ enum class RHI_COMPARE_OP
 
 enum class RHI_VERTEX_FORMAT
 {
+    FLOAT32,
     FLOAT32X2,
     FLOAT32X4,
     FLOAT16X2,

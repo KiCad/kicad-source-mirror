@@ -29,10 +29,9 @@ void main()
         return;
     }
 
-    float rotation = instRotScaleDepth.x;
-    float scaleX   = instRotScaleDepth.y;
-    float scaleY   = instRotScaleDepth.z;
-    float depth    = instRotScaleDepth.w;
+    float rotation = instRotation;
+    float scale    = instScaleDepth.x;
+    float depth    = instScaleDepth.y;
 
     float halfWidth  = instParams.x;
     float halfLength = instParams.y;
@@ -44,7 +43,7 @@ void main()
     // Read pixels per unit from the projection, as a 1nm probe vanishes in float32 at PCB coordinates of
     // around 1e8 nm.
     float pixelsPerUnit = length( vec2( projection[0][0] * viewport.x,
-                                         projection[0][1] * viewport.y ) ) * 0.5 * scaleX;
+                                         projection[0][1] * viewport.y ) ) * 0.5 * scale;
     float aaPixelSize = ( pixelsPerUnit > 0.0 ) ? ( 1.0 / pixelsPerUnit ) : 0.001;
 
     // SCREEN_SPACE params are pixel counts, converted with the live projection so the size holds through a zoom
@@ -90,7 +89,7 @@ void main()
         vec4 rect = glyphRects[min( uint( instParams.z + 0.5 ), GLYPH_TABLE_SIZE - 1u )];
         vec2 quadHalf = vec2( halfWidth, halfLength );
 
-        vec2 worldPos = rotMat * ( inPosition * quadHalf * vec2( scaleX, scaleY ) ) + instPosition;
+        vec2 worldPos = rotMat * ( inPosition * quadHalf * vec2( scale ) ) + instPosition;
         gl_Position = projection * vec4( worldPos, depth, 1.0 );
 
         fragLocalPos = rect.xy + rect.zw * vec2( 0.5 + 0.5 * inPosition.x, 0.5 - 0.5 * inPosition.y );
@@ -106,7 +105,7 @@ void main()
 
     if( pixelsPerUnit > 0.0 )
     {
-        vec2 axis = rotMat * vec2( halfLength * scaleX, 0.0 );
+        vec2 axis = rotMat * vec2( halfLength * scale, 0.0 );
 
         snapStrokeToPixels( center, axis, halfWidth, pixelsPerUnit );
 
@@ -115,7 +114,7 @@ void main()
         if( axisLength > 0.0 )
             rotMat = mat2( axis / axisLength, vec2( -axis.y, axis.x ) / axisLength );
 
-        halfLength = axisLength / scaleX;
+        halfLength = axisLength / scale;
     }
 
     // Expand halfWidth for bounding quad so subpixel strokes get rasterized
@@ -125,7 +124,7 @@ void main()
     vec2 scaledPos = inPosition * vec2( halfLength + effectiveHalfWidth + padding,
                                          effectiveHalfWidth + padding );
 
-    vec2 worldPos = rotMat * ( scaledPos * vec2( scaleX, scaleY ) ) + center;
+    vec2 worldPos = rotMat * ( scaledPos * vec2( scale ) ) + center;
     gl_Position = projection * vec4( worldPos, depth, 1.0 );
 
     fragLocalPos = inPosition * vec2( halfLength + effectiveHalfWidth + padding,

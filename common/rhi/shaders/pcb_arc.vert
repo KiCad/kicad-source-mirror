@@ -60,9 +60,8 @@ void arcBounds( float aRadius, float aStart, float aSweep, out vec2 aLow, out ve
 
 void main()
 {
-    float scaleX = instRotScaleDepth.y;
-    float scaleY = instRotScaleDepth.z;
-    float depth  = instRotScaleDepth.w;
+    float scale = instScaleDepth.x;
+    float depth = instScaleDepth.y;
 
     float radius    = instParams.x;
     float halfWidth = instParams.y;
@@ -70,7 +69,7 @@ void main()
     // Read pixels per unit from the projection, as a 1nm probe vanishes in float32 at PCB coordinates of
     // around 1e8 nm.
     float pixelsPerUnit = length( vec2( projection[0][0] * viewport.x,
-                                         projection[0][1] * viewport.y ) ) * 0.5 * scaleX;
+                                         projection[0][1] * viewport.y ) ) * 0.5 * scale;
     float aaPixelSize = ( pixelsPerUnit > 0.0 ) ? ( 1.0 / pixelsPerUnit ) : 0.001;
 
     // Width added in pixels, so a stroke such as a selection shadow keeps it through a zoom
@@ -121,7 +120,7 @@ void main()
 
     vec2 localPos = mix( low - margin, high + margin, inPosition * 0.5 + 0.5 );
 
-    vec2 worldPos = localPos * vec2( scaleX, scaleY ) + center;
+    vec2 worldPos = localPos * vec2( scale ) + center;
     gl_Position = projection * vec4( worldPos, depth, 1.0 );
 
     fragLocalPos   = localPos;

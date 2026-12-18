@@ -21,9 +21,8 @@ layout( location = 7 ) flat out float fragOverlayAlpha;
 
 void main()
 {
-    float rotation = instRotScaleDepth.x;
-    float scaleX   = instRotScaleDepth.y;
-    float scaleY   = instRotScaleDepth.z;
+    float rotation = instRotation;
+    float scale    = instScaleDepth.x;
 
     float halfWidth    = instParams.x;
     float halfHeight   = instParams.y;
@@ -35,7 +34,7 @@ void main()
     mat2 rotMat = mat2( cosR, sinR, -sinR, cosR );
 
     float pixelsPerUnit = length( vec2( projection[0][0] * viewport.x,
-                                         projection[0][1] * viewport.y ) ) * 0.5 * scaleX;
+                                         projection[0][1] * viewport.y ) ) * 0.5 * scale;
     float aaPixelSize = ( pixelsPerUnit > 0.0 ) ? ( 1.0 / pixelsPerUnit ) : 0.001;
 
     // Size added in pixels, so a shape such as a selection shadow keeps it through a zoom
@@ -63,9 +62,9 @@ void main()
     float padding = aaPixelSize * QUAD_REACH_PIXELS;
     vec2 scaledPos = inPosition * ( extent + padding );
 
-    vec2 worldPos = rotMat * ( scaledPos * vec2( scaleX, scaleY ) ) + center;
+    vec2 worldPos = rotMat * ( scaledPos * vec2( scale ) ) + center;
 
-    float depth = instRotScaleDepth.w;
+    float depth = instScaleDepth.y;
     gl_Position = projection * vec4( worldPos, depth, 1.0 );
 
     fragLocalPos    = inPosition * ( extent + padding );

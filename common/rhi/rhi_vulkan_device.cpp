@@ -1383,6 +1383,7 @@ static VkFormat TranslateVertexFormat( RHI_VERTEX_FORMAT format )
 {
     switch( format )
     {
+    case RHI_VERTEX_FORMAT::FLOAT32: return VK_FORMAT_R32_SFLOAT;
     case RHI_VERTEX_FORMAT::FLOAT32X2:   return VK_FORMAT_R32G32_SFLOAT;
     case RHI_VERTEX_FORMAT::FLOAT32X4:   return VK_FORMAT_R32G32B32A32_SFLOAT;
     case RHI_VERTEX_FORMAT::FLOAT16X2:   return VK_FORMAT_R16G16_SFLOAT;

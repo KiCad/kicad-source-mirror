@@ -18,9 +18,8 @@ layout( location = 4 ) out float fragAAPixelSize;
 
 void main()
 {
-    float rotation = instRotScaleDepth.x;
-    float scaleX   = instRotScaleDepth.y;
-    float scaleY   = instRotScaleDepth.z;
+    float rotation = instRotation;
+    float scale    = instScaleDepth.x;
 
     // GAL_MODERN line capsules encode param0=half-width, param1=half-length.
     float halfWidth  = instParams.x;
@@ -33,7 +32,7 @@ void main()
     // Extract pixels-per-unit from the projection matrix to avoid catastrophic
     // cancellation when probing two nearby world positions in float32.
     float pixelsPerUnit = length( vec2( projection[0][0] * viewport.x,
-                                         projection[0][1] * viewport.y ) ) * 0.5 * scaleX;
+                                         projection[0][1] * viewport.y ) ) * 0.5 * scale;
 
     // Width added in pixels, so a stroke such as a selection shadow keeps it through a zoom
     if( pixelsPerUnit > 0.0 )
@@ -65,7 +64,7 @@ void main()
 
     if( pixelsPerUnit > 0.0 )
     {
-        vec2 axis = rotMat * vec2( halfLength * scaleX, 0.0 );
+        vec2 axis = rotMat * vec2( halfLength * scale, 0.0 );
 
         snapStrokeToPixels( center, axis, halfWidth, pixelsPerUnit );
 
@@ -74,7 +73,7 @@ void main()
         if( axisLength > 0.0 )
             rotMat = mat2( axis / axisLength, vec2( -axis.y, axis.x ) / axisLength );
 
-        halfLength = axisLength / scaleX;
+        halfLength = axisLength / scale;
     }
 
     // The fragment shader clamps the stroke to a pixel
@@ -82,9 +81,9 @@ void main()
     float padding = max( halfWidth, 0.5 * pixelSize ) + QUAD_REACH_PIXELS * pixelSize;
     vec2 scaledPos = inPosition * vec2( halfLength + padding, padding );
 
-    vec2 worldPos = rotMat * ( scaledPos * vec2( scaleX, scaleY ) ) + center;
+    vec2 worldPos = rotMat * ( scaledPos * vec2( scale ) ) + center;
 
-    float depth = instRotScaleDepth.w;
+    float depth = instScaleDepth.y;
     gl_Position = projection * vec4( worldPos, depth, 1.0 );
 
     fragLocalPos   = scaledPos;

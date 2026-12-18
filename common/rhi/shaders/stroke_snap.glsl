@@ -38,8 +38,8 @@ void snapStrokeToPixels( inout vec2 aCenter, inout vec2 aAxis, inout float aHalf
     vec2 snappedB = snapStrokePoint( pixelB, widthPx );
     vec2 snappedMid = snapStrokePoint( ( pixelA + pixelB ) * 0.5, widthPx );
 
-    // Ends derived from a 16 bit angle can be a thousandth of a radian off, so rounding them apart would tilt
-    // a horizontal or vertical stroke.
+    // Ends that straddle a rounding boundary would round apart and tilt a horizontal or vertical stroke, so
+    // an axis they share is taken from the midpoint.
     vec2 span = abs( pixelB - pixelA );
 
     if( span.x < max( 0.5, 0.001 * span.y ) )
