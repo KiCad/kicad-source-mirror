@@ -526,7 +526,6 @@ bool PROJECT_GIT_UTILS::PathUsesGitLfs( git_repository* aRepo, const wxString& a
 
     const char* value = nullptr;
 
-#if LIBGIT2_VER_MAJOR > 1 || ( LIBGIT2_VER_MAJOR == 1 && LIBGIT2_VER_MINOR >= 3 )
     // Check attributes from the index, working tree, and optionally the specified commit.
     git_attr_options opts = {};
     opts.version = GIT_ATTR_OPTIONS_VERSION;
@@ -541,15 +540,6 @@ bool PROJECT_GIT_UTILS::PathUsesGitLfs( git_repository* aRepo, const wxString& a
 
     if( git_attr_get_ext( &value, aRepo, &opts, aPath.utf8_string().c_str(), "filter" ) != GIT_OK )
         return false;
-#else
-    // Only check the index and working tree.
-
-    if( git_attr_get( &value, aRepo, GIT_ATTR_CHECK_INDEX_THEN_FILE, aPath.utf8_string().c_str(), "filter" ) != GIT_OK )
-    {
-        wxLogTrace( traceGit, "Could not read Git attributes: %s", KIGIT_COMMON::GetLastGitError() );
-        return true;
-    }
-#endif
 
     return git_attr_value( value ) == GIT_ATTR_VALUE_STRING && strcmp( value, "lfs" ) == 0;
 }

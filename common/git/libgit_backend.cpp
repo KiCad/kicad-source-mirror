@@ -966,7 +966,6 @@ static int reachableFromRemote( git_repository* aRepo, const git_oid& aCommit, w
     if( tips.empty() )
         return 0;
 
-#if LIBGIT2_VER_MAJOR > 1 || ( LIBGIT2_VER_MAJOR == 1 && LIBGIT2_VER_MINOR >= 5 )
     int reachable = git_graph_reachable_from_any( aRepo, &aCommit, tips.data(), tips.size() );
 
     if( reachable <= 0 ) // Not reachable, or an error occurred
@@ -988,24 +987,6 @@ static int reachableFromRemote( git_repository* aRepo, const git_oid& aCommit, w
     }
 
     return 1;
-#else
-    for( size_t ii = 0; ii < tips.size(); ++ii )
-    {
-        int reachable =
-                git_oid_equal( &aCommit, &tips[ii] ) ? 1 : git_graph_descendant_of( aRepo, &tips[ii], &aCommit );
-
-        if( reachable < 0 ) // Error occurred
-            return reachable;
-
-        if( reachable > 0 )
-        {
-            aRemoteRef = names[ii];
-            return 1;
-        }
-    }
-
-    return 0;
-#endif
 }
 
 
@@ -1480,11 +1461,7 @@ bool LIBGIT_BACKEND::IsRepository( GIT_INIT_HANDLER* aHandler, const wxString& a
 
     // A repository git refuses to open is still a repository. Answering false here sends the
     // initialize path into reinitializing it.
-#if KIGIT_HAS_EOWNER
     return error == GIT_EOWNER;
-#else
-    return false;
-#endif
 }
 
 
@@ -2922,7 +2899,6 @@ git_repository* LIBGIT_BACKEND::GetRepositoryForFile( const char* aFilename, wxS
     {
         wxLogTrace( KIGIT::traceKigit, "Can't open repo for %s: %s", aFilename, KIGIT_COMMON::GetLastGitError() );
 
-#if KIGIT_HAS_EOWNER
         // Left unexplained, a repository git refuses to open looks like no repository at all.
         if( rc == GIT_EOWNER && aError )
         {
@@ -2944,7 +2920,6 @@ git_repository* LIBGIT_BACKEND::GetRepositoryForFile( const char* aFilename, wxS
                     *aTrustCommand = refusal.trustCommand;
             }
         }
-#endif
 
         return nullptr;
     }
