@@ -78,6 +78,13 @@ void PCB_DRILL_MAP::Flip( const VECTOR2I& aCentre, FLIP_DIRECTION aDirection )
 }
 
 
+void PCB_DRILL_MAP::SetLayerProp( PCB_LAYER_ID aLayer )
+{
+    if( DocumentationLayers().Contains( aLayer ) )
+        SetLayer( aLayer );
+}
+
+
 void PCB_DRILL_MAP::SetSymbolSize( int aSize )
 {
     m_symbolSize = std::max( aSize, 1 );
@@ -480,6 +487,42 @@ static struct PCB_DRILL_MAP_DESC
 
         propMgr.Mask( TYPE_HASH( PCB_DRILL_MAP ), TYPE_HASH( BOARD_ITEM ), _HKI( "Position X" ) );
         propMgr.Mask( TYPE_HASH( PCB_DRILL_MAP ), TYPE_HASH( BOARD_ITEM ), _HKI( "Position Y" ) );
+
+        // The file parser and the API reject a map anywhere else
+        wxPGChoices docLayers;
+
+        for( PCB_LAYER_ID layer : DocumentationLayers().UIOrder() )
+            docLayers.Add( LSET::Name( layer ), layer );
+
+        // Need to initialise enum_map before we can use a Property enum for it
+        ENUM_MAP<PCB_LAYER_ID>& layerEnum = ENUM_MAP<PCB_LAYER_ID>::Instance();
+
+        if( layerEnum.Choices().GetCount() == 0 )
+        {
+            layerEnum.Undefined( UNDEFINED_LAYER );
+
+            for( PCB_LAYER_ID layer : LSET::AllLayersMask() )
+                layerEnum.Map( layer, LSET::Name( layer ) );
+        }
+
+        PCB_LAYER_ID ( PCB_DRILL_MAP::*layerGetter )() const = &PCB_DRILL_MAP::GetLayer;
+
+        // An empty list falls back to every layer, disabled ones included
+        auto hasDocLayer =
+                []( INSPECTABLE* aItem ) -> bool
+                {
+                    BOARD_ITEM*  item = dynamic_cast<BOARD_ITEM*>( aItem );
+                    const BOARD* board = item ? item->GetBoard() : nullptr;
+
+                    return !board || ( board->GetEnabledLayers() & DocumentationLayers() ).any();
+                };
+
+        propMgr.ReplaceProperty( TYPE_HASH( BOARD_ITEM ), _HKI( "Layer" ),
+                    new PROPERTY_ENUM<PCB_DRILL_MAP, PCB_LAYER_ID>( _HKI( "Layer" ),
+                                &PCB_DRILL_MAP::SetLayerProp, layerGetter ) )
+                .SetIsCopyable()
+                .SetWriteableFunc( hasDocLayer )
+                .SetChoices( docLayers );
 
         // Choices come from the board's stackup, so they are filled in by the properties panel
         propMgr.AddProperty( new PROPERTY_ENUM<PCB_DRILL_MAP, int>( _HKI( "Hole Span" ),

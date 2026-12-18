@@ -1365,6 +1365,7 @@ void PCB_PROPERTIES_PANEL::updateLists( const BOARD* aBoard )
 {
     wxPGChoices layersAll;
     wxPGChoices layersCu;
+    wxPGChoices layersDoc;
     wxPGChoices nets;
     wxPGChoices fonts;
 
@@ -1375,8 +1376,12 @@ void PCB_PROPERTIES_PANEL::updateLists( const BOARD* aBoard )
     for( PCB_LAYER_ID layer : LSET( aBoard->GetEnabledLayers() & LSET::AllCuMask() ).UIOrder() )
         layersCu.Add( LSET::Name( layer ), layer );
 
+    for( PCB_LAYER_ID layer : LSET( aBoard->GetEnabledLayers() & DocumentationLayers() ).UIOrder() )
+        layersDoc.Add( LSET::Name( layer ), layer );
+
     m_propMgr.GetProperty( TYPE_HASH( BOARD_ITEM ), _HKI( "Layer" ) )->SetChoices( layersAll );
     m_propMgr.GetProperty( TYPE_HASH( PCB_SHAPE ), _HKI( "Layer" ) )->SetChoices( layersAll );
+    m_propMgr.GetProperty( TYPE_HASH( PCB_DRILL_MAP ), _HKI( "Layer" ) )->SetChoices( layersDoc );
 
     // Copper only properties
     m_propMgr.GetProperty( TYPE_HASH( BOARD_CONNECTED_ITEM ), _HKI( "Layer" ) )->SetChoices( layersCu );

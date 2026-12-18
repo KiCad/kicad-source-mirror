@@ -1233,4 +1233,49 @@ BOOST_AUTO_TEST_CASE( GroupDuplicateSkipsDrillMaps )
 }
 
 
+// The parser refuses a map on any other layer, so the properties panel must not put one there
+BOOST_AUTO_TEST_CASE( MapLayerPropertyKeepsTheMapOnADocumentationLayer )
+{
+    SETTINGS_MANAGER       settingsManager;
+    std::unique_ptr<BOARD> board;
+
+    KI_TEST::LoadBoard( settingsManager, "api_kitchen_sink", board );
+
+    auto it = std::find_if( board->Drawings().begin(), board->Drawings().end(),
+                            []( const BOARD_ITEM* aItem )
+                            {
+                                return aItem->Type() == PCB_DRILL_MAP_T;
+                            } );
+    BOOST_REQUIRE( it != board->Drawings().end() );
+
+    BOARD_ITEM*    map = *it;
+    PROPERTY_BASE* layerProp = PROPERTY_MANAGER::Instance().GetProperty( TYPE_HASH( *map ), wxS( "Layer" ) );
+    BOOST_REQUIRE( layerProp && layerProp->HasChoices() );
+
+    const wxPGChoices& choices = layerProp->Choices();
+    bool               offersOwnLayer = false;
+
+    for( unsigned ii = 0; ii < choices.GetCount(); ++ii )
+    {
+        const PCB_LAYER_ID layer = ToLAYER_ID( choices.GetValue( ii ) );
+
+        BOOST_CHECK_MESSAGE( DocumentationLayers().Contains( layer ), LSET::Name( layer ) );
+        offersOwnLayer |= layer == map->GetLayer();
+    }
+
+    BOOST_CHECK( offersOwnLayer );
+
+    // A mixed selection can still offer copper, and the panel sets it on each item in turn
+    map->Set( layerProp, wxVariant( static_cast<int>( F_Cu ) ) );
+    BOOST_CHECK_EQUAL( map->GetLayer(), Dwgs_User );
+
+    map->Set( layerProp, wxVariant( static_cast<int>( F_Fab ) ) );
+    BOOST_CHECK_EQUAL( map->GetLayer(), F_Fab );
+
+    // With no documentation layer enabled the panel's list is empty and falls back to every layer
+    board->SetEnabledLayers( board->GetEnabledLayers() & ~DocumentationLayers() );
+    BOOST_CHECK( !PROPERTY_MANAGER::Instance().IsWriteableFor( TYPE_HASH( *map ), layerProp, map ) );
+}
+
+
 BOOST_AUTO_TEST_SUITE_END()

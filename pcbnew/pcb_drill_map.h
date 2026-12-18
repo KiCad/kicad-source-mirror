@@ -95,6 +95,14 @@ public:
     void Rotate( const VECTOR2I& aCentre, const EDA_ANGLE& aAngle ) override;
     void Flip( const VECTOR2I& aCentre, FLIP_DIRECTION aFlipDirection ) override;
 
+    /**
+     * The Layer property's setter, which ignores a layer the file format refuses for a map.
+     *
+     * A mixed selection offers whichever layers its other items allow, and the properties panel
+     * applies the choice to every item in it.
+     */
+    void SetLayerProp( PCB_LAYER_ID aLayer );
+
     bool GetOutlineSlots() const { return m_outlineSlots; }
     void SetOutlineSlots( bool aOn ) { m_outlineSlots = aOn; }
 
