@@ -30,7 +30,9 @@
 #include <drc/drc_engine.h>
 #include <drc/drc_item.h>
 #include <pcb_marker.h>
+#include <pgm_base.h>
 #include <python/scripting/pcbnew_scripting_helpers.h>
+#include <scoped_set_reset.h>
 #include <settings/settings_manager.h>
 
 #include <wx/filefn.h>
@@ -154,6 +156,36 @@ BOOST_FIXTURE_TEST_CASE( WriteDRCReportClearsStaleDrawingSheet, WRITE_DRC_REPORT
     // whether the caller's pre-seeded proxy or WriteDRCReport's own.
     BOOST_CHECK_MESSAGE( bds.m_DRCEngine->GetDrawingSheet() == nullptr,
                          "WriteDRCReport must reset DRC_ENGINE drawing-sheet pointer" );
+
+    if( wxFileExists( outPath ) )
+        wxRemoveFile( outPath );
+}
+
+
+// Regression test for https://gitlab.com/kicad/code/kicad/-/issues/25755
+//
+// Standalone Python loads the kiface without a PGM, so library parity must skip instead of
+// dereferencing the missing library manager.
+
+BOOST_FIXTURE_TEST_CASE( WriteDRCReportWithoutPgm, WRITE_DRC_REPORT_FIXTURE )
+{
+    KI_TEST::LoadBoard( m_settingsManager, "issue9870", m_board );
+
+    wxString outPath = wxFileName::CreateTempFileName( wxT( "kicad-drc-report" ) );
+    BOOST_REQUIRE( !outPath.IsEmpty() );
+
+    bool ok = false;
+
+    {
+        PGM_BASE*                               program = PgmOrNull();
+        SCOPED_EXECUTION<std::function<void()>> noPgm( [] { SetPgm( nullptr ); },
+                                                       [program] { SetPgm( program ); } );
+
+        ok = WriteDRCReport( m_board.get(), outPath, EDA_UNITS::MM, false );
+    }
+
+    BOOST_CHECK_MESSAGE( ok, "WriteDRCReport returned false" );
+    BOOST_CHECK( wxFileExists( outPath ) );
 
     if( wxFileExists( outPath ) )
         wxRemoveFile( outPath );

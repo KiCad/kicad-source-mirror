@@ -1092,6 +1092,13 @@ bool DRC_TEST_PROVIDER_LIBRARY_PARITY::Run()
     std::map<LIB_ID, std::shared_ptr<FOOTPRINT>> libFootprintCache;
 
     FOOTPRINT_LIBRARY_ADAPTER* adapter = PROJECT_PCB::FootprintLibAdapter( project );
+
+    if( !adapter )
+    {
+        REPORT_AUX( _( "No footprint library manager available, skipping library parity tests." ) );
+        return true;    // Continue with other tests
+    }
+
     wxString      msg;
     int           ii = 0;
     const int     progressDelta = 250;

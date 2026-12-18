@@ -40,6 +40,10 @@ FOOTPRINT_LIBRARY_ADAPTER* PROJECT_PCB::FootprintLibAdapter( PROJECT* aProject )
 {
     std::scoped_lock lock( s_libAdapterMutex );
 
+    // Standalone Python scripts load the kiface without a PGM, so there is no library manager
+    if( !PgmOrNull() )
+        return nullptr;
+
     LIBRARY_MANAGER& mgr = Pgm().GetLibraryManager();
     std::optional<LIBRARY_MANAGER_ADAPTER*> adapter = mgr.Adapter( LIBRARY_TABLE_TYPE::FOOTPRINT );
 
