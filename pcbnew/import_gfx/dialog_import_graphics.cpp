@@ -242,7 +242,7 @@ void DIALOG_IMPORT_GRAPHICS::onFilenameChanged( wxFileDirPickerEvent& event )
 
 void DIALOG_IMPORT_GRAPHICS::loadSourceFile()
 {
-    const wxString path = m_filePickerCtrl->GetPath();
+    const wxString path = m_filePickerCtrl->GetResolvedPath();
 
     if( path == m_sourcePath )
         return;
