@@ -2391,6 +2391,9 @@ const wxString SCH_SYMBOL::GetValue( const SCH_SHEET_PATH* aInstance, RESOLUTION
         auto resolve =
                 [&]( const wxString& aText ) -> wxString
                 {
+                    if( aContext == RAW_VALUE )
+                        return aText;
+
                     int depth = 0;
 
                     std::function<bool( wxString* )> resolver =
