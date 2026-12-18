@@ -125,7 +125,7 @@ BOOST_AUTO_TEST_CASE( IgnoredStopStillReturnsWithinGrace )
             } );
 
     BOOST_CHECK( result.error == MDW_ERROR_CODE::TIMEOUT );
-    BOOST_CHECK_LT( std::chrono::steady_clock::now() - started, 2s );
+    BOOST_CHECK( std::chrono::steady_clock::now() - started < 2s );
 
     // Lets the detached task end
     stuck.stop->store( true );
