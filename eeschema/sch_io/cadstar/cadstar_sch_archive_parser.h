@@ -180,7 +180,7 @@ public:
 
     struct COMP : PARSER
     {
-        wxString           m_Designator  = wxEmptyString;
+        wxString           m_Designator;
         bool               m_ReadOnly    = false;
         bool               m_HasLocation = false;
         ATTRIBUTE_LOCATION m_AttrLoc;
@@ -191,7 +191,7 @@ public:
 
     struct PARTREF : PARSER
     {
-        wxString           m_RefID       = wxEmptyString;
+        wxString           m_RefID;
         bool               m_ReadOnly    = false;
         bool               m_HasLocation = false;
         ATTRIBUTE_LOCATION m_AttrLoc;
@@ -262,7 +262,7 @@ public:
         wxString            m_SymdefID;
         wxString            m_LayerID;                     ///< Sheet on which symbol is located
         POINT               m_Origin;
-        wxString            m_GroupID = wxEmptyString;     ///< If not empty, this symbol is part of a group
+        wxString            m_GroupID;                     ///< If not empty, this symbol is part of a group
         REUSEBLOCKREF       m_ReuseBlockRef;
         long                m_OrientAngle = 0;
         bool                m_Mirror      = false;
@@ -284,8 +284,8 @@ public:
                                               ///< have annotations showing the location of all the
                                               ///< other sheets where the signal is present
 
-        wxString            m_VariantParentSymbolID = wxEmptyString;
-        wxString            m_VariantID             = wxEmptyString;
+        wxString            m_VariantParentSymbolID;
+        wxString            m_VariantID;
 
         std::map<long, TERMATTR>            m_TerminalAttributes;
         std::map<long, SYMPINNAME_LABEL>    m_PinLabels;        ///< Equivalent to KiCad's Pin Name
@@ -315,7 +315,7 @@ public:
         wxString m_LineCodeID;
         wxString m_LayerID;        ///< Sheet on which bus is located
         SHAPE    m_Shape;
-        wxString m_Name        = wxEmptyString;
+        wxString m_Name;
         bool     m_HasBusLabel = false;
         SIGLOC   m_BusLabel;
 
@@ -327,16 +327,16 @@ public:
     {
         enum class TYPE
         {
-            CLONE, ///< the block is referring to the sheet it is on.
+            CLONE,      ///< the block is referring to the sheet it is on.
             PARENT,
             CHILD
         };
 
         wxString           m_ID;
-        TYPE               m_Type; ///< Determines what the associated layer is, whether parent, child or clone
-        wxString           m_LayerID = wxEmptyString; ///< The sheet block is on (TODO: verify this is true)
-        wxString           m_AssocLayerID  = wxEmptyString; ///< Parent or Child linked sheet
-        wxString           m_Name          = wxEmptyString;
+        TYPE               m_Type;            ///< Determines what the associated layer is (parent, child or clone)
+        wxString           m_LayerID;         ///< The sheet block is on (TODO: verify this is true)
+        wxString           m_AssocLayerID;    ///< Parent or Child linked sheet
+        wxString           m_Name;
         bool               m_HasBlockLabel = false;
         ATTRIBUTE_LOCATION m_BlockLabel;
 
@@ -369,33 +369,33 @@ public:
             void Parse( XNODE* aNode, PARSER_CONTEXT* aContext ) override;
         };
 
-        struct BUS_TERM : PARSER ///< "BUSTERM" nodename (represents a connection to a bus)
+        struct BUS_TERM : PARSER     ///< "BUSTERM" nodename (represents a connection to a bus)
         {
-            wxString m_ID;           ///< First two characters "BT"
-            wxString m_BusID;
-            POINT    m_FirstPoint;   ///< Point on the bus itself
-            POINT    m_SecondPoint;  ///< Start point for any wires
-            bool     m_HasNetLabel = false;
-            SIGLOC   m_NetLabel;
+            wxString   m_ID;           ///< First two characters "BT"
+            wxString   m_BusID;
+            POINT      m_FirstPoint;   ///< Point on the bus itself
+            POINT      m_SecondPoint;  ///< Start point for any wires
+            bool       m_HasNetLabel = false;
+            SIGLOC     m_NetLabel;
 
             void Parse( XNODE* aNode, PARSER_CONTEXT* aContext ) override;
         };
 
-        struct BLOCK_TERM : PARSER ///< "BLOCKTERM" nodename (represents a connection to a block)
+        struct BLOCK_TERM : PARSER    ///< "BLOCKTERM" nodename (represents a connection to a block)
         {
-            wxString m_ID; ///< First four characters "BLKT"
-            wxString m_BlockID;
-            long     m_TerminalID;
-            bool     m_HasNetLabel = false;
-            SIGLOC   m_NetLabel;
+            wxString   m_ID;            ///< First four characters "BLKT"
+            wxString   m_BlockID;
+            long       m_TerminalID;
+            bool       m_HasNetLabel = false;
+            SIGLOC     m_NetLabel;
 
             void Parse( XNODE* aNode, PARSER_CONTEXT* aContext ) override;
         };
 
 
-        struct DANGLER : PARSER ///< "DANGLER" nodename (represents a dangling wire)
+        struct DANGLER : PARSER            ///< "DANGLER" nodename (represents a dangling wire)
         {
-            wxString   m_ID; ///< First character "D"
+            wxString   m_ID;               ///< First character "D"
             wxString   m_TerminalCodeID;
             wxString   m_LayerID;
             POINT      m_Position;

@@ -224,13 +224,9 @@ void CADSTAR_SCH_ARCHIVE_PARSER::TERMINAL_SHAPE::Parse( XNODE* aNode, PARSER_CON
     if( aNode->GetChildren() )
     {
         if( aNode->GetChildren()->GetName() == wxT( "ORIENT" ) )
-        {
             m_OrientAngle = GetXmlAttributeIDLong( aNode->GetChildren(), 0 );
-        }
         else
-        {
             WARN_UNKNOWN_NODE_IO_ERROR( aNode->GetChildren()->GetName(), aNode->GetName() );
-        }
 
         CheckNoNextNodes( aNode->GetChildren() );
     }
@@ -359,8 +355,7 @@ void CADSTAR_SCH_ARCHIVE_PARSER::TERMINAL::Parse( XNODE* aNode, PARSER_CONTEXT* 
 
 void CADSTAR_SCH_ARCHIVE_PARSER::PIN_NUM_LABEL_LOC::Parse( XNODE* aNode, PARSER_CONTEXT* aContext )
 {
-    wxCHECK( aNode->GetName() == wxT( "PINLABELLOC" )
-                     || aNode->GetName() == wxT( "PINNUMNAMELOC" ), );
+    wxCHECK( aNode->GetName() == wxT( "PINLABELLOC" ) || aNode->GetName() == wxT( "PINNUMNAMELOC" ), );
 
     m_TerminalID = GetXmlAttributeIDLong( aNode, 0 );
     m_TextCodeID = GetXmlAttributeIDString( aNode, 1 );

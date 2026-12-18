@@ -136,7 +136,7 @@ private:
                                                          ///< groups. Does NOT ownthe PCB_GROUP
                                                          ///< objects (these should have been
                                                          ///< loaded to m_board).
-    std::map<COMPONENT_ID, FOOTPRINT*> m_componentMap;   ///< Map between Cadstar and KiCad
+    std::map<wxString, FOOTPRINT*>     m_componentMap;   ///< Map between Cadstar and KiCad
                                                          ///< components on the board. Does NOT own
                                                          ///< the FOOTPRINT objects (these should
                                                          ///< have been loaded to m_board).
@@ -145,7 +145,7 @@ private:
      * Map of pad anchor points (first) to copper pads (second). In the vast majority
      * of designs there is only one copper pad, but just in case, making it a vector
      */
-    using ASSOCIATED_COPPER_PADS = std::map<PAD_ID, std::vector<PAD_ID>>;
+    using ASSOCIATED_COPPER_PADS = std::map<long, std::vector<long>>;
 
     /**
      * Associated copper pads (if any) for each component library definition
@@ -157,7 +157,7 @@ private:
     /// Map between Cadstar and KiCad netclasses
     std::map<std::tuple<wxString, wxString, wxString>, std::shared_ptr<NETCLASS>> m_netClassMap;
 
-    std::map<TEMPLATE_ID, ZONE*> m_zonesMap;             ///< Map between Cadstar and KiCad zones
+    std::map<wxString, ZONE*> m_zonesMap;                ///< Map between Cadstar and KiCad zones
     std::vector<wxString> m_powerPlaneLayers;            ///< List of layers that are marked as
                                                          ///< power plane in CADSTAR. This is used
                                                          ///< by "loadtemplates"
@@ -166,7 +166,7 @@ private:
                                                          ///< so that it fits in KiCad canvas
     std::set<wxString>   m_hatchcodesTested;             ///< Used by checkAndLogHatchCode() to
                                                          ///< avoid multiple duplicate warnings
-    std::set<PADCODE_ID> m_padcodesTested;               ///< Used by getKiCadPad() to avoid
+    std::set<wxString>   m_padcodesTested;               ///< Used by getKiCadPad() to avoid
                                                          ///< multiple duplicate warnings
     bool                 m_doneCopperWarning;            ///< Used by loadCoppers() to avoid
                                                          ///< multiple duplicate warnings
@@ -443,18 +443,18 @@ private:
     // Helper Functions for obtaining CADSTAR elements in the parsed structures
     int        getLineThickness( const wxString& aCadstarLineCodeID );
     LINE_STYLE getLineStyle( const wxString& aCadstarLineCodeID );
-    COPPERCODE getCopperCode( const COPPERCODE_ID& aCadstaCopperCodeID );
+    COPPERCODE getCopperCode( const wxString& aCadstaCopperCodeID );
     HATCHCODE  getHatchCode( const wxString& aCadstarHatchcodeID );
-    LAYERPAIR  getLayerPair( const LAYERPAIR_ID& aCadstarLayerPairID );
-    PADCODE    getPadCode( const PADCODE_ID& aCadstarPadCodeID );
+    LAYERPAIR  getLayerPair( const wxString& aCadstarLayerPairID );
+    PADCODE    getPadCode( const wxString& aCadstarPadCodeID );
     PART       getPart( const wxString& aCadstarPartID );
     ROUTECODE  getRouteCode( const wxString& aCadstarRouteCodeID );
     TEXTCODE   getTextCode( const wxString& aCadstarTextCodeID );
-    VIACODE    getViaCode( const VIACODE_ID& aCadstarViaCodeID );
+    VIACODE    getViaCode( const wxString& aCadstarViaCodeID );
     wxString   getAttributeName( const wxString& aCadstarAttributeID );
     wxString   getAttributeValue( const wxString& aCadstarAttributeID,
                                   const std::map<wxString, ATTRIBUTE_VALUE>& aCadstarAttributeMap );
-    LAYER_TYPE getLayerType( const wxString aCadstarLayerID );
+    LAYER_TYPE getLayerType( const wxString& aCadstarLayerID );
 
     // Helper Functions for obtaining individual elements as KiCad elements:
     EDA_ANGLE  getHatchCodeAngle( const wxString& aCadstarHatchcodeID );
@@ -468,8 +468,8 @@ private:
      */
     VECTOR2I applyPadShape( PAD* aPad, PCB_LAYER_ID aPadLayer, const CADSTAR_PAD_SHAPE& aShape );
 
-    PAD*&      getPadReference( FOOTPRINT* aFootprint, const PAD_ID aCadstarPadID );
-    FOOTPRINT* getFootprintFromCadstarID( const COMPONENT_ID& aCadstarComponentID );
+    PAD*&      getPadReference( FOOTPRINT* aFootprint, long aCadstarPadID );
+    FOOTPRINT* getFootprintFromCadstarID( const wxString& aCadstarComponentID );
     int        getKiCadHatchCodeThickness( const wxString& aCadstarHatchcodeID );
     int        getKiCadHatchCodeGap( const wxString& aCadstarHatchcodeID );
     PCB_GROUP* getKiCadGroup( const wxString& aCadstarGroupID );

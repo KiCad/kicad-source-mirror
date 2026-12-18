@@ -220,8 +220,8 @@ private:
     wxString getNetName( const NET_SCH& aNet );
 
     //Helper functions for loading figures / graphical items
-    void loadShapeVertices( const std::vector<VERTEX>& aCadstarVertices, wxString aCadstarLineCodeID,
-                            wxString aCadstarSheetID, SCH_LAYER_ID aKiCadSchLayerID,
+    void loadShapeVertices( const std::vector<VERTEX>& aCadstarVertices, const wxString& aCadstarLineCodeID,
+                            const wxString& aCadstarSheetID, SCH_LAYER_ID aKiCadSchLayerID,
                             const VECTOR2I&  aMoveVector = { 0, 0 },
                             const EDA_ANGLE& aRotation = ANGLE_0,
                             const double&    aScalingFactor = 1.0,

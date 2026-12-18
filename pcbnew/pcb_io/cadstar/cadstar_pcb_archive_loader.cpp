@@ -296,7 +296,7 @@ void CADSTAR_PCB_ARCHIVE_LOADER::loadBoardStackup()
     bool                     first = true;
 
     // Find the electrical and construction (dielectric) layers in the stackup
-    for( wxString cadstarLayerID : m_Assignments.m_Layerdefs.m_LayerStack )
+    for( const wxString& cadstarLayerID : m_Assignments.m_Layerdefs.m_LayerStack )
     {
         LAYER cadstarLayer = m_Assignments.m_Layerdefs.m_Layers.at( cadstarLayerID );
 
@@ -331,7 +331,7 @@ void CADSTAR_PCB_ARCHIVE_LOADER::loadBoardStackup()
     if( currentBlock.IsInitialised() )
         cadstarBoardStackup.push_back( currentBlock );
 
-    m_numCopperLayers = cadstarBoardStackup.size();
+    m_numCopperLayers = (int) cadstarBoardStackup.size();
 
     // Special case: last layer in the stackup is a construction layer, drop it
     if( cadstarBoardStackup.back().ConstructionLayers.size() > 0 )
@@ -505,7 +505,7 @@ void CADSTAR_PCB_ARCHIVE_LOADER::loadBoardStackup()
 
             int dielectricSublayer = 0;
 
-            for( wxString constructionLaID : layerBlock.ConstructionLayers )
+            for( const wxString& constructionLaID : layerBlock.ConstructionLayers )
             {
                 LAYER dielectricLayer = m_Assignments.m_Layerdefs.m_Layers.at( constructionLaID );
 
@@ -537,7 +537,7 @@ void CADSTAR_PCB_ARCHIVE_LOADER::loadBoardStackup()
     int numElecLayersProcessed = 0;
 
     // Non-electrical layers name their side through the physical layer they sit on
-    PHYSICAL_LAYER_ID bottomPhysicalLayer = 1;
+    long bottomPhysicalLayer = 1;
 
     for( const wxString& cadstarLayerID : m_Assignments.m_Layerdefs.m_LayerStack )
     {
@@ -753,8 +753,8 @@ void CADSTAR_PCB_ARCHIVE_LOADER::remapUnsureLayers()
 
 void CADSTAR_PCB_ARCHIVE_LOADER::loadDesignRules()
 {
-    BOARD_DESIGN_SETTINGS&                 bds          = m_board->GetDesignSettings();
-    std::map<SPACINGCODE_ID, SPACINGCODE>& spacingCodes = m_Assignments.m_Codedefs.m_SpacingCodes;
+    BOARD_DESIGN_SETTINGS&           bds          = m_board->GetDesignSettings();
+    std::map<wxString, SPACINGCODE>& spacingCodes = m_Assignments.m_Codedefs.m_SpacingCodes;
 
     auto applyRule =
             [&]( const wxString& aID, int* aVal )
@@ -918,7 +918,7 @@ void CADSTAR_PCB_ARCHIVE_LOADER::loadLibraryCoppers( const SYMDEF_PCB& aComponen
             COMPONENT_PAD anchorPad;
             bool          found = false;
 
-            for( PAD_ID padID : compCopper.m_AssociatedPadIDs )
+            for( long padID : compCopper.m_AssociatedPadIDs )
             {
                 anchorPad = aComponent.m_ComponentPads.at( padID );
 
@@ -961,14 +961,14 @@ void CADSTAR_PCB_ARCHIVE_LOADER::loadLibraryCoppers( const SYMDEF_PCB& aComponen
             // Now renumber all the associated pads
             COMPONENT_PAD associatedPad;
 
-            for( PAD_ID padID : compCopper.m_AssociatedPadIDs )
+            for( long padID : compCopper.m_AssociatedPadIDs )
             {
                 PAD* assocPad = getPadReference( aFootprint, padID );
                 assocPad->SetNumber( pad->GetNumber() );
             }
 
             aFootprint->Add( pad.release(), ADD_MODE::APPEND ); // Append so that we get the correct behaviour
-                                                                // when finding pads by PAD_ID. See loadNets()
+                                                                // when finding pads by padID. See loadNets()
 
             m_librarycopperpads[aComponent.m_ID][anchorPad.m_ID].push_back( aFootprint->Pads().size() );
 
@@ -991,10 +991,8 @@ void CADSTAR_PCB_ARCHIVE_LOADER::loadLibraryCoppers( const SYMDEF_PCB& aComponen
 
 void CADSTAR_PCB_ARCHIVE_LOADER::loadLibraryAreas( const SYMDEF_PCB& aComponent, FOOTPRINT* aFootprint )
 {
-    for( std::pair<COMP_AREA_ID, COMPONENT_AREA> areaPair : aComponent.m_ComponentAreas )
+    for( const auto& [areaId, area] : aComponent.m_ComponentAreas )
     {
-        COMPONENT_AREA& area = areaPair.second;
-
         if( area.m_NoVias || area.m_NoTracks )
         {
             int   lineThickness = 0; // CADSTAR areas only use the line width for display purpose
@@ -1037,12 +1035,12 @@ void CADSTAR_PCB_ARCHIVE_LOADER::loadLibraryAreas( const SYMDEF_PCB& aComponent,
 void CADSTAR_PCB_ARCHIVE_LOADER::loadLibraryPads( const SYMDEF_PCB& aComponent,
                                                   FOOTPRINT* aFootprint )
 {
-    for( std::pair<PAD_ID, COMPONENT_PAD> padPair : aComponent.m_ComponentPads )
+    for( const auto& [padId, pad] : aComponent.m_ComponentPads )
     {
-        if( PAD* pad = getKiCadPad( padPair.second, aFootprint ) )
+        if( PAD* kiPad = getKiCadPad( pad, aFootprint ) )
         {
-            aFootprint->Add( pad, ADD_MODE::APPEND ); // Append so that we get correct behaviour
-                                                      // when finding pads by PAD_ID - see loadNets()
+            aFootprint->Add( kiPad, ADD_MODE::APPEND ); // Append so that we get correct behaviour
+                                                        // when finding pads by padId - see loadNets()
         }
     }
 }
@@ -1100,7 +1098,7 @@ VECTOR2I CADSTAR_PCB_ARCHIVE_LOADER::applyPadShape( PAD* aPad, PCB_LAYER_ID aPad
     {
         // Cadstar diamond shape is a square rotated 45 degrees
         // We convert it in KiCad to a square with chamfered edges
-        int sizeOfSquare = (double) getKiCadLength( aShape.m_Size, 0.6 ) * sqrt(2.0);
+        int sizeOfSquare = KiROUND( getKiCadLength( aShape.m_Size, 0.6 ) * sqrt( 2.0 ) );
         aPad->SetShape( aPadLayer, PAD_SHAPE::RECTANGLE );
         aPad->SetChamferRectRatio( aPadLayer, 0.5 );
         aPad->SetSize( aPadLayer, { sizeOfSquare, sizeOfSquare } );
@@ -1419,7 +1417,7 @@ PAD* CADSTAR_PCB_ARCHIVE_LOADER::getKiCadPad( const COMPONENT_PAD& aCadstarPad, 
 }
 
 
-PAD*& CADSTAR_PCB_ARCHIVE_LOADER::getPadReference( FOOTPRINT* aFootprint, const PAD_ID aCadstarPadID )
+PAD*& CADSTAR_PCB_ARCHIVE_LOADER::getPadReference( FOOTPRINT* aFootprint, long aCadstarPadID )
 {
     size_t index = aCadstarPadID - (long) 1;
 
@@ -1479,7 +1477,7 @@ void CADSTAR_PCB_ARCHIVE_LOADER::loadGroups()
 
 void CADSTAR_PCB_ARCHIVE_LOADER::loadBoards()
 {
-    for( std::pair<BOARD_ID, CADSTAR_BOARD> boardPair : m_Layout.m_Boards )
+    for( std::pair<wxString, CADSTAR_BOARD> boardPair : m_Layout.m_Boards )
     {
         CADSTAR_BOARD&   board      = boardPair.second;
         wxString         boardGroup = createUniqueGroupID( wxT( "Board" ) );
@@ -1529,10 +1527,8 @@ void CADSTAR_PCB_ARCHIVE_LOADER::loadTexts()
 
 void CADSTAR_PCB_ARCHIVE_LOADER::loadDimensions()
 {
-    for( std::pair<DIMENSION_ID, DIMENSION> dimPair : m_Layout.m_Dimensions )
+    for( const auto& [dimId, csDim] : m_Layout.m_Dimensions )
     {
-        DIMENSION& csDim = dimPair.second;
-
         switch( csDim.m_Type )
         {
         case DIMENSION::TYPE::LINEARDIM:
@@ -1751,10 +1747,8 @@ void CADSTAR_PCB_ARCHIVE_LOADER::loadDimensions()
 
 void CADSTAR_PCB_ARCHIVE_LOADER::loadAreas()
 {
-    for( std::pair<AREA_ID, AREA> areaPair : m_Layout.m_Areas )
+    for( const auto& [areaId, area] : m_Layout.m_Areas )
     {
-        AREA& area = areaPair.second;
-
         if( area.m_NoVias || area.m_NoTracks || area.m_Keepout || area.m_Routing )
         {
             int   lineThickness = 0; // CADSTAR areas only use the line width for display purpose
@@ -1804,10 +1798,8 @@ void CADSTAR_PCB_ARCHIVE_LOADER::loadAreas()
 
 void CADSTAR_PCB_ARCHIVE_LOADER::loadComponents()
 {
-    for( std::pair<COMPONENT_ID, COMPONENT> compPair : m_Layout.m_Components )
+    for( const auto& [compId, comp] : m_Layout.m_Components )
     {
-        COMPONENT& comp = compPair.second;
-
         if( !comp.m_VariantID.empty() && comp.m_VariantParentComponentID != comp.m_ID )
             continue; // Only load master Variant
 
@@ -1878,7 +1870,7 @@ void CADSTAR_PCB_ARCHIVE_LOADER::loadComponents()
         {
             SYMDEF_PCB fpLibEntry = m_Library.m_ComponentDefinitions.at( comp.m_SymdefID );
 
-            for( std::pair<PAD_ID, PADEXCEPTION> padPair : comp.m_PadExceptions )
+            for( std::pair<long, PADEXCEPTION> padPair : comp.m_PadExceptions )
             {
                 PADEXCEPTION& padEx = padPair.second;
                 COMPONENT_PAD csPad = fpLibEntry.m_ComponentPads.at( padPair.first );
@@ -2003,10 +1995,8 @@ void CADSTAR_PCB_ARCHIVE_LOADER::loadDocumentationSymbols()
 
 void CADSTAR_PCB_ARCHIVE_LOADER::loadTemplates()
 {
-    for( std::pair<TEMPLATE_ID, TEMPLATE> tempPair : m_Layout.m_Templates )
+    for( const auto& [templateId, csTemplate] : m_Layout.m_Templates )
     {
-        TEMPLATE& csTemplate = tempPair.second;
-
         int zonelinethickness = 0; // The line thickness in CADSTAR is only for display purposes but
                                    // does not affect the end copper result.
         ZONE* zone = getZoneFromCadstarShape( csTemplate.m_Shape, zonelinethickness, m_board );
@@ -2171,7 +2161,7 @@ void CADSTAR_PCB_ARCHIVE_LOADER::loadTemplates()
             }
         }
 
-        for( std::pair<BOARD_ID, CADSTAR_BOARD> boardPair : m_Layout.m_Boards )
+        for( std::pair<wxString, CADSTAR_BOARD> boardPair : m_Layout.m_Boards )
         {
             //create a zone in each board shape
             BOARD_DESIGN_SETTINGS& bds = m_board->GetDesignSettings();
@@ -2195,7 +2185,7 @@ void CADSTAR_PCB_ARCHIVE_LOADER::loadTemplates()
 
 void CADSTAR_PCB_ARCHIVE_LOADER::loadCoppers()
 {
-    for( std::pair<COPPER_ID, COPPER> copPair : m_Layout.m_Coppers )
+    for( std::pair<wxString, COPPER> copPair : m_Layout.m_Coppers )
     {
         COPPER& csCopper = copPair.second;
         int     copperWidth = getKiCadLength( getCopperCode( csCopper.m_CopperCodeID ).m_CopperWidth, 0.2 );
@@ -2374,7 +2364,7 @@ void CADSTAR_PCB_ARCHIVE_LOADER::loadNets()
             else
             {
                 // The below works because we have added the pads in the correct order to the
-                // footprint and the PAD_ID in Cadstar is a sequential, numerical ID
+                // footprint and the padId in Cadstar is a sequential, numerical ID
                 PAD* pad = getPadReference( footprint, pin.m_PadID );
                 pad->SetNet( getKiCadNet( net.m_ID ) );
 
@@ -2388,7 +2378,7 @@ void CADSTAR_PCB_ARCHIVE_LOADER::loadNets()
 
                     if( assocPads.find( pin.m_PadID ) != assocPads.end() )
                     {
-                        for( PAD_ID copperPadID : assocPads.at( pin.m_PadID ) )
+                        for( long copperPadID : assocPads.at( pin.m_PadID ) )
                         {
                             PAD* copperpad = getPadReference( footprint, copperPadID );
                             copperpad->SetNet( getKiCadNet( net.m_ID ) );
@@ -3544,8 +3534,7 @@ LINE_STYLE CADSTAR_PCB_ARCHIVE_LOADER::getLineStyle( const wxString& aCadstarLin
 }
 
 
-CADSTAR_PCB_ARCHIVE_LOADER::COPPERCODE
-CADSTAR_PCB_ARCHIVE_LOADER::getCopperCode( const COPPERCODE_ID& aCadstaCopperCodeID )
+CADSTAR_PCB_ARCHIVE_LOADER::COPPERCODE CADSTAR_PCB_ARCHIVE_LOADER::getCopperCode( const wxString& aCadstaCopperCodeID )
 {
     wxCHECK( m_Assignments.m_Codedefs.m_CopperCodes.find( aCadstaCopperCodeID )
                     != m_Assignments.m_Codedefs.m_CopperCodes.end(),
@@ -3565,7 +3554,7 @@ CADSTAR_PCB_ARCHIVE_LOADER::TEXTCODE CADSTAR_PCB_ARCHIVE_LOADER::getTextCode( co
 }
 
 
-CADSTAR_PCB_ARCHIVE_LOADER::PADCODE CADSTAR_PCB_ARCHIVE_LOADER::getPadCode( const PADCODE_ID& aCadstarPadCodeID )
+CADSTAR_PCB_ARCHIVE_LOADER::PADCODE CADSTAR_PCB_ARCHIVE_LOADER::getPadCode( const wxString& aCadstarPadCodeID )
 {
     wxCHECK( m_Assignments.m_Codedefs.m_PadCodes.find( aCadstarPadCodeID ) != m_Assignments.m_Codedefs.m_PadCodes.end(),
              PADCODE() );
@@ -3574,7 +3563,7 @@ CADSTAR_PCB_ARCHIVE_LOADER::PADCODE CADSTAR_PCB_ARCHIVE_LOADER::getPadCode( cons
 }
 
 
-CADSTAR_PCB_ARCHIVE_LOADER::VIACODE CADSTAR_PCB_ARCHIVE_LOADER::getViaCode( const VIACODE_ID& aCadstarViaCodeID )
+CADSTAR_PCB_ARCHIVE_LOADER::VIACODE CADSTAR_PCB_ARCHIVE_LOADER::getViaCode( const wxString& aCadstarViaCodeID )
 {
     wxCHECK( m_Assignments.m_Codedefs.m_ViaCodes.find( aCadstarViaCodeID ) != m_Assignments.m_Codedefs.m_ViaCodes.end(),
              VIACODE() );
@@ -3583,8 +3572,7 @@ CADSTAR_PCB_ARCHIVE_LOADER::VIACODE CADSTAR_PCB_ARCHIVE_LOADER::getViaCode( cons
 }
 
 
-CADSTAR_PCB_ARCHIVE_LOADER::LAYERPAIR
-CADSTAR_PCB_ARCHIVE_LOADER::getLayerPair( const LAYERPAIR_ID& aCadstarLayerPairID )
+CADSTAR_PCB_ARCHIVE_LOADER::LAYERPAIR CADSTAR_PCB_ARCHIVE_LOADER::getLayerPair( const wxString& aCadstarLayerPairID )
 {
     wxCHECK( m_Assignments.m_Codedefs.m_LayerPairs.find( aCadstarLayerPairID )
                     != m_Assignments.m_Codedefs.m_LayerPairs.end(),
@@ -3613,8 +3601,7 @@ wxString CADSTAR_PCB_ARCHIVE_LOADER::getAttributeValue( const wxString& aCadstar
 }
 
 
-CADSTAR_PCB_ARCHIVE_LOADER::LAYER_TYPE
-CADSTAR_PCB_ARCHIVE_LOADER::getLayerType( const wxString aCadstarLayerID )
+CADSTAR_PCB_ARCHIVE_LOADER::LAYER_TYPE CADSTAR_PCB_ARCHIVE_LOADER::getLayerType( const wxString& aCadstarLayerID )
 {
     if( m_Assignments.m_Layerdefs.m_Layers.find( aCadstarLayerID ) != m_Assignments.m_Layerdefs.m_Layers.end() )
         return m_Assignments.m_Layerdefs.m_Layers.at( aCadstarLayerID ).m_Type;
@@ -3836,7 +3823,7 @@ void CADSTAR_PCB_ARCHIVE_LOADER::applyDimensionSettings( const DIMENSION&  aCads
 
 bool CADSTAR_PCB_ARCHIVE_LOADER::calculateZonePriorities( PCB_LAYER_ID& aLayer )
 {
-    std::map<TEMPLATE_ID, std::set<TEMPLATE_ID>> winningOverlaps;
+    std::map<wxString, std::set<wxString>> winningOverlaps;
 
     auto inflateValue =
             [&]( ZONE* aZoneA, ZONE* aZoneB )
@@ -3889,12 +3876,12 @@ bool CADSTAR_PCB_ARCHIVE_LOADER::calculateZonePriorities( PCB_LAYER_ID& aLayer )
 
     // Lambda to determine if the zone with template ID 'a' is lower priority than 'b'
     auto isLowerPriority =
-            [&]( const TEMPLATE_ID& a, const TEMPLATE_ID& b ) -> bool
+            [&]( const wxString& a, const wxString& b ) -> bool
             {
                 return winningOverlaps[b].count( a ) > 0;
             };
 
-    for( std::map<TEMPLATE_ID, ZONE*>::iterator it1 = m_zonesMap.begin(); it1 != m_zonesMap.end(); ++it1 )
+    for( std::map<wxString, ZONE*>::iterator it1 = m_zonesMap.begin(); it1 != m_zonesMap.end(); ++it1 )
     {
         TEMPLATE& thisTemplate = m_Layout.m_Templates.at( it1->first );
         ZONE*     thisZone = it1->second;
@@ -3902,8 +3889,7 @@ bool CADSTAR_PCB_ARCHIVE_LOADER::calculateZonePriorities( PCB_LAYER_ID& aLayer )
         if( !thisZone->GetLayerSet().Contains( aLayer ) )
             continue;
 
-        for( std::map<TEMPLATE_ID, ZONE*>::iterator it2 = it1;
-            it2 != m_zonesMap.end(); ++it2 )
+        for( std::map<wxString, ZONE*>::iterator it2 = it1; it2 != m_zonesMap.end(); ++it2 )
         {
             TEMPLATE& otherTemplate = m_Layout.m_Templates.at( it2->first );
             ZONE*     otherZone = it2->second;
@@ -3972,7 +3958,7 @@ bool CADSTAR_PCB_ARCHIVE_LOADER::calculateZonePriorities( PCB_LAYER_ID& aLayer )
     }
 
     // Build a set of unique TEMPLATE_IDs of all the zones that intersect with another one
-    std::set<TEMPLATE_ID> intersectingIDs;
+    std::set<wxString> intersectingIDs;
 
     for( const auto& idPair : winningOverlaps )
     {
@@ -3981,9 +3967,9 @@ bool CADSTAR_PCB_ARCHIVE_LOADER::calculateZonePriorities( PCB_LAYER_ID& aLayer )
     }
 
     // Now store them in a vector
-    std::vector<TEMPLATE_ID> sortedIDs;
+    std::vector<wxString> sortedIDs;
 
-    for( const TEMPLATE_ID& id : intersectingIDs )
+    for( const wxString& id : intersectingIDs )
     {
         sortedIDs.push_back( id );
     }
@@ -3991,9 +3977,9 @@ bool CADSTAR_PCB_ARCHIVE_LOADER::calculateZonePriorities( PCB_LAYER_ID& aLayer )
     // sort by priority
     std::sort( sortedIDs.begin(), sortedIDs.end(), isLowerPriority );
 
-    TEMPLATE_ID prevID = wxEmptyString;
+    wxString prevID;
 
-    for( const TEMPLATE_ID& id : sortedIDs )
+    for( const wxString& id : sortedIDs )
     {
         if( prevID.IsEmpty() )
         {
@@ -4014,11 +4000,9 @@ bool CADSTAR_PCB_ARCHIVE_LOADER::calculateZonePriorities( PCB_LAYER_ID& aLayer )
     }
 
     // Verify
-    for( const auto& idPair : winningOverlaps )
+    for( const auto& [winningID, losingIDs] : winningOverlaps )
     {
-        const TEMPLATE_ID& winningID = idPair.first;
-
-        for( const TEMPLATE_ID& losingID : idPair.second )
+        for( const wxString& losingID : losingIDs )
         {
             if( m_zonesMap.at( losingID )->GetAssignedPriority() > m_zonesMap.at( winningID )->GetAssignedPriority() )
                 return false;
@@ -4029,7 +4013,7 @@ bool CADSTAR_PCB_ARCHIVE_LOADER::calculateZonePriorities( PCB_LAYER_ID& aLayer )
 }
 
 
-FOOTPRINT* CADSTAR_PCB_ARCHIVE_LOADER::getFootprintFromCadstarID( const COMPONENT_ID& aCadstarComponentID )
+FOOTPRINT* CADSTAR_PCB_ARCHIVE_LOADER::getFootprintFromCadstarID( const wxString& aCadstarComponentID )
 {
     if( m_componentMap.find( aCadstarComponentID ) == m_componentMap.end() )
         return nullptr;

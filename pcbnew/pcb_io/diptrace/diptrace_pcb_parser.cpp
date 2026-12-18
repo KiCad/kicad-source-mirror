@@ -3509,7 +3509,7 @@ void PCB_PARSER::ParseNetRouting( DT_NET& aNet )
 {
     // After the net name string, the record body contains:
     //   int4(via_od_default) int4(via_drill_default) byte(1) + 7 zero bytes
-    //   int3(0) int3(pad_ref_count) + pairs of int3(comp_idx)+int3(pad_idx)
+    //   int3(0) int3(pad_ref_count) + pairs of int3(comp_idx)+int3(longx)
     //   variable routing metadata
     //   chain headers: pattern 00 00 00 0F 42 3F + int3(chain_idx) + int3(node_count)
     //   node_count * 41-byte track node records per chain
