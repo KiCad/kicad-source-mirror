@@ -151,41 +151,25 @@ void CADSTAR_SCH_ARCHIVE_PARSER::Parse()
 }
 
 
-CADSTAR_SCH_ARCHIVE_PARSER::TERMINAL_SHAPE_TYPE CADSTAR_SCH_ARCHIVE_PARSER::ParseTermShapeType(
-        const wxString& aShapeStr )
+CADSTAR_SCH_ARCHIVE_PARSER::TERMINAL_SHAPE_TYPE
+CADSTAR_SCH_ARCHIVE_PARSER::ParseTermShapeType( const wxString& aShapeStr )
 {
-    if( aShapeStr == wxT( "ANNULUS" ) )
-        return TERMINAL_SHAPE_TYPE::ANNULUS;
-    else if( aShapeStr == wxT( "BOX" ) )
-        return TERMINAL_SHAPE_TYPE::BOX;
-    else if( aShapeStr == wxT( "BULLET" ) )
-        return TERMINAL_SHAPE_TYPE::BULLET;
-    else if( aShapeStr == wxT( "ROUND" ) )
-        return TERMINAL_SHAPE_TYPE::CIRCLE;
-    else if( aShapeStr == wxT( "CROSS" ) )
-        return TERMINAL_SHAPE_TYPE::CROSS;
-    else if( aShapeStr == wxT( "DIAMOND" ) )
-        return TERMINAL_SHAPE_TYPE::DIAMOND;
-    else if( aShapeStr == wxT( "FINGER" ) )
-        return TERMINAL_SHAPE_TYPE::FINGER;
-    else if( aShapeStr == wxT( "OCTAGON" ) )
-        return TERMINAL_SHAPE_TYPE::OCTAGON;
-    else if( aShapeStr == wxT( "PLUS" ) )
-        return TERMINAL_SHAPE_TYPE::PLUS;
-    else if( aShapeStr == wxT( "POINTER" ) )
-        return TERMINAL_SHAPE_TYPE::POINTER;
-    else if( aShapeStr == wxT( "RECTANGLE" ) )
-        return TERMINAL_SHAPE_TYPE::RECTANGLE;
-    else if( aShapeStr == wxT( "ROUNDED" ) )
-        return TERMINAL_SHAPE_TYPE::ROUNDED_RECT;
-    else if( aShapeStr == wxT( "SQUARE" ) )
-        return TERMINAL_SHAPE_TYPE::SQUARE;
-    else if( aShapeStr == wxT( "STAR" ) )
-        return TERMINAL_SHAPE_TYPE::STAR;
-    else if( aShapeStr == wxT( "TRIANGLE" ) )
-        return TERMINAL_SHAPE_TYPE::TRIANGLE;
-    else
-        return TERMINAL_SHAPE_TYPE::UNDEFINED;
+    if( aShapeStr == wxT( "ANNULUS" ) )        return TERMINAL_SHAPE_TYPE::ANNULUS;
+    else if( aShapeStr == wxT( "BOX" ) )       return TERMINAL_SHAPE_TYPE::BOX;
+    else if( aShapeStr == wxT( "BULLET" ) )    return TERMINAL_SHAPE_TYPE::BULLET;
+    else if( aShapeStr == wxT( "ROUND" ) )     return TERMINAL_SHAPE_TYPE::CIRCLE;
+    else if( aShapeStr == wxT( "CROSS" ) )     return TERMINAL_SHAPE_TYPE::CROSS;
+    else if( aShapeStr == wxT( "DIAMOND" ) )   return TERMINAL_SHAPE_TYPE::DIAMOND;
+    else if( aShapeStr == wxT( "FINGER" ) )    return TERMINAL_SHAPE_TYPE::FINGER;
+    else if( aShapeStr == wxT( "OCTAGON" ) )   return TERMINAL_SHAPE_TYPE::OCTAGON;
+    else if( aShapeStr == wxT( "PLUS" ) )      return TERMINAL_SHAPE_TYPE::PLUS;
+    else if( aShapeStr == wxT( "POINTER" ) )   return TERMINAL_SHAPE_TYPE::POINTER;
+    else if( aShapeStr == wxT( "RECTANGLE" ) ) return TERMINAL_SHAPE_TYPE::RECTANGLE;
+    else if( aShapeStr == wxT( "ROUNDED" ) )   return TERMINAL_SHAPE_TYPE::ROUNDED_RECT;
+    else if( aShapeStr == wxT( "SQUARE" ) )    return TERMINAL_SHAPE_TYPE::SQUARE;
+    else if( aShapeStr == wxT( "STAR" ) )      return TERMINAL_SHAPE_TYPE::STAR;
+    else if( aShapeStr == wxT( "TRIANGLE" ) )  return TERMINAL_SHAPE_TYPE::TRIANGLE;
+    else                                       return TERMINAL_SHAPE_TYPE::UNDEFINED;
 }
 
 
