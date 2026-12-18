@@ -17,6 +17,9 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+#include <algorithm>
+
+#include <pcb_drill_chart.h>
 #include <tool/tool_manager.h>
 #include <tools/pcb_selection_tool.h>
 #include <tools/pcb_actions.h>
@@ -39,7 +42,23 @@ bool PCB_EDIT_TABLE_TOOL::Init()
 {
     PCB_TOOL_BASE::Init();
 
-    addMenus( m_toolMgr->GetTool<PCB_SELECTION_TOOL>()->GetToolMenu().GetMenu() );
+    CONDITIONAL_MENU& menu = m_toolMgr->GetTool<PCB_SELECTION_TOOL>()->GetToolMenu().GetMenu();
+
+    addMenus( menu );
+
+    // The chart is generated from the drill groups, so that is where its rows are edited
+    auto inDrillChart =
+            []( const SELECTION& aSel )
+            {
+                return std::ranges::any_of( aSel,
+                                            []( const EDA_ITEM* aItem )
+                                            {
+                                                return dynamic_cast<const PCB_DRILL_CHART*>(
+                                                        aItem->Type() == PCB_TABLECELL_T ? aItem->GetParent() : aItem );
+                                            } );
+            };
+
+    menu.AddItem( PCB_ACTIONS::showDrillGroups, inDrillChart && SELECTION_CONDITIONS::Idle, 100 );
 
     return true;
 }
