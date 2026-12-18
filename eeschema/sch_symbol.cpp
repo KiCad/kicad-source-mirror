@@ -3421,19 +3421,16 @@ bool SCH_SYMBOL::ResolveTextVar( const SCH_SHEET_PATH* aPath, wxString* token, c
         }
         else
         {
+            for( const SCH_PIN* pin : GetPins( aPath ) )
+                pinsToSearch.push_back( pin );
+
             if( altSymbol )
             {
-                for( SCH_PIN* pin : altSymbol->GetGraphicalPins( GetUnitSelection( aPath ), ALL_BODY_STYLES ) )
-                    pinsToSearch.push_back( pin );
-
                 for( SCH_PIN* pin : altSymbol->GetGraphicalPins( ALL_UNITS, ALL_BODY_STYLES ) )
                     secondaryPinsToSearch.push_back( pin );
             }
             else
             {
-                for( const SCH_PIN* pin : GetPins( aPath ) )
-                    pinsToSearch.push_back( pin );
-
                 for( SCH_PIN* pin : GetAllLibPins() )
                     secondaryPinsToSearch.push_back( pin );
             }
