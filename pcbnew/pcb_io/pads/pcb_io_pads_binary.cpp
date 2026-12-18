@@ -1163,6 +1163,7 @@ void PCB_IO_PADS_BINARY::loadCopperShapes()
         ZONE* zone = new ZONE( m_loadBoard );
         zone->SetLayer( layer );
         zone->SetIsRuleArea( false );
+        m_converter->InheritZoneClearance( zone );
         zone->Outline()->AddOutline( outline );
         zone->SetBorderDisplayStyle( ZONE_BORDER_DISPLAY_STYLE::DIAGONAL_EDGE, ZONE::GetDefaultHatchPitch(), true );
 

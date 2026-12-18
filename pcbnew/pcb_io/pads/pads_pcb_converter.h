@@ -138,6 +138,12 @@ public:
     void LoadDimensions( const std::vector<PADS_IO::DIMENSION>& aDimensions );
 
     /**
+     * Drop the board default zone clearance a new zone starts with, so the zone resolves its clearance
+     * through the imported netclass and board rules as it does in PADS.
+     */
+    void InheritZoneClearance( ZONE* aZone );
+
+    /**
      * Apply the cutout or fill settings of @p aPour to a zone whose outline the caller has
      * already built.
      *

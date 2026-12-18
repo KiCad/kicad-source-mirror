@@ -1777,6 +1777,8 @@ void PCB_IO_PADS::loadCopperShapes()
             if( net )
                 zone->SetNet( net );
 
+            m_converter->InheritZoneClearance( zone );
+
             // PADS copper is solid, spokes cannot reach a pad in a narrow shape
             zone->SetPadConnection( ZONE_CONNECTION::FULL );
 
