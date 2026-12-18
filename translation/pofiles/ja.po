@@ -18,7 +18,7 @@ msgstr ""
 "Project-Id-Version: kicad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-17 16:08+0300\n"
-"PO-Revision-Date: 2026-12-17 08:10+0000\n"
+"PO-Revision-Date: 2026-12-18 13:51+0000\n"
 "Last-Translator: 2tama3 <2tama3@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/kicad/master-"
 "source/ja/>\n"
@@ -4644,9 +4644,9 @@ msgstr "デザイン ブロック ライブラリ ' %s ' は削除できませ�
 
 #: common/dialogs/dialog_library_source_setup.cpp:671
 #: common/dialogs/git/git_commit_pane.cpp:733
-#, fuzzy, c-format
+#, c-format
 msgid "and %zu more"
-msgstr "そしてあと%zu 個\n"
+msgstr "そしてあと%zu 個"
 
 #: common/dialogs/dialog_library_source_setup.cpp:698
 msgid "Team libraries are already being updated. Try again once that finishes."
@@ -4924,9 +4924,8 @@ msgid ""
 msgstr ""
 
 #: common/dialogs/dialog_library_source_setup.cpp:1586
-#, fuzzy
 msgid "Team libraries set up on this computer:"
-msgstr "このコンピュータ上では設定されていません"
+msgstr "このコンピュータに設定されたチーム ライブラリー:"
 
 #: common/dialogs/dialog_library_source_setup.cpp:1633
 #, c-format
@@ -5902,9 +5901,9 @@ msgid "This project has no git remote yet."
 msgstr "プロジェクトはGit リポジトリがありません。"
 
 #: common/dialogs/dialog_workspace_config.cpp:340
-#, fuzzy, c-format
+#, c-format
 msgid "Remote: %s (%s)"
-msgstr "リモート: %s"
+msgstr "リモート: %s (%s)"
 
 #: common/dialogs/dialog_workspace_config.cpp:397
 #: common/dialogs/git/dialog_git_repository.cpp:478
@@ -5972,9 +5971,8 @@ msgid "Authentication"
 msgstr "認証"
 
 #: common/dialogs/dialog_workspace_config_base.cpp:77
-#, fuzzy
 msgid "SSH private key:"
-msgstr "SSH秘密鍵:     "
+msgstr "SSH秘密鍵:"
 
 #: common/dialogs/dialog_workspace_config_base.cpp:80
 #: common/dialogs/git/dialog_git_repository_base.cpp:94
@@ -6822,9 +6820,8 @@ msgid "Reason:"
 msgstr ""
 
 #: common/dialogs/git/dialog_mdw_record_exception_base.cpp:34
-#, fuzzy
 msgid "Change order:"
-msgstr "変更"
+msgstr "順番変更:"
 
 #: common/dialogs/git/dialog_mdw_record_exception_base.h:50
 #, fuzzy
@@ -7198,9 +7195,9 @@ msgid "Get Changes"
 msgstr "変更を取得"
 
 #: common/dialogs/git/git_commit_pane.cpp:1491
-#, fuzzy, c-format
+#, c-format
 msgid "Get Changes (%zu)"
-msgstr "変更を取得"
+msgstr "変更を取得 (%zu)"
 
 #: common/dialogs/git/git_commit_pane.cpp:1492
 msgid "The tracked branch has commits this project does not have."
@@ -7243,9 +7240,9 @@ msgstr ""
 "新しいブランチ名を付けるか、新しいブランチを作成のチェックを外してください。"
 
 #: common/dialogs/git/git_commit_pane.cpp:1547
-#, fuzzy, c-format
+#, c-format
 msgid "Push (%zu)"
-msgstr " (+%zu)"
+msgstr "プッシュ(%zu)"
 
 #: common/dialogs/git/git_commit_pane.cpp:1556
 msgid "Tick a file to commit it."
@@ -9137,9 +9134,8 @@ msgid "Check out the file before checking it in."
 msgstr "プロット前にゾーンの塗りつぶしをチェック"
 
 #: common/dialogs/git/panel_git_workspace.cpp:2289
-#, fuzzy
 msgid "Check-in comment:"
-msgstr "コンポーネントを確認中 "
+msgstr "チェックイン コメント:"
 
 #: common/dialogs/git/panel_git_workspace.cpp:2419
 #, fuzzy
@@ -9279,9 +9275,8 @@ msgid "Save Copy..."
 msgstr "コピーを保存..."
 
 #: common/dialogs/git/panel_mdw_versions_base.cpp:17
-#, fuzzy
 msgid "Versions:"
-msgstr "バージョン"
+msgstr "版数:"
 
 #: common/dialogs/git/panel_mdw_versions_base.cpp:50
 #, fuzzy
@@ -11780,9 +11775,9 @@ msgid_plural "%zu property edits in this resolution.\n"
 msgstr[0] "%zu 個がプロパティ編集による解決。\n"
 
 #: common/diff_merge/auto_resolution.cpp:446
-#, fuzzy, c-format
+#, c-format
 msgid "Changed on either side: %s\n"
-msgstr "インデックスの書き込みに失敗しました: '%s'"
+msgstr "どちら側も変更された: '%s'\n"
 
 #: common/diff_merge/diff_job_output.cpp:88
 msgid "Failed to render diff image\n"
@@ -13438,9 +13433,9 @@ msgid "%s and %s"
 msgstr "%s と %s"
 
 #: common/git/git_library_members.cpp:110
-#, fuzzy, c-format
+#, c-format
 msgid "%s and %zu more"
-msgstr "そしてあと%zu 個\n"
+msgstr "%s そしてあと%zu 個"
 
 #: common/git/git_transfer_busy.cpp:106
 #, fuzzy
@@ -15940,7 +15935,7 @@ msgstr "シートの背景"
 
 #: common/layer_id.cpp:97
 msgid "Sheet names"
-msgstr "シート名"
+msgstr "用紙の名前"
 
 #: common/layer_id.cpp:98
 msgid "Sheet fields"
@@ -16786,9 +16781,8 @@ msgid "Receiving objects"
 msgstr "%u/%u のオブジェクトを取得"
 
 #: common/mdw/client/mdw_op.cpp:217
-#, fuzzy
 msgid "Writing files"
-msgstr "%s ファイルを書き込み\n"
+msgstr "ファイルを書き込み"
 
 #: common/mdw/client/mdw_op.cpp:219
 #, fuzzy
@@ -17083,9 +17077,9 @@ msgid "Could not write '%s': %s"
 msgstr "ファイル '%s' を読み込めませんでした。"
 
 #: common/mdw/mdw_setup.cpp:1945
-#, fuzzy, c-format
+#, c-format
 msgid "Could not lock '%s'."
-msgstr "'%s'を置換できませんでした。\n"
+msgstr "'%s'をロックできませんでした。"
 
 #: common/mdw/mdw_setup.cpp:2454
 #, fuzzy
@@ -19527,7 +19521,7 @@ msgstr "データシート フィールドは %s 文字を含むことができ�
 #: common/validators.cpp:377
 #, c-format
 msgid "The sheet name cannot contain %s character(s)."
-msgstr "シート名は %s 文字を含むことができません。"
+msgstr "用紙の名前は %s 文字を含むことができません。"
 
 #: common/validators.cpp:381
 #, c-format
@@ -20203,9 +20197,9 @@ msgid "%s cannot change state now."
 msgstr ""
 
 #: common/widgets/mdw_part_controller.cpp:1507
-#, fuzzy, c-format
+#, c-format
 msgid "Move %s to:"
-msgstr "%s を移動"
+msgstr "%s を移動:"
 
 #: common/widgets/mdw_part_controller.cpp:1532
 #, fuzzy, c-format
@@ -21636,14 +21630,12 @@ msgid "Placed symbol via API"
 msgstr "APIでシンボルを配置した"
 
 #: eeschema/api/api_handler_sch_tasks.cpp:108
-#, fuzzy
 msgid "Running ERC"
-msgstr "DRC を実行...\n"
+msgstr "ERCを実行中"
 
 #: eeschema/api/api_sch_annotation.cpp:52
-#, fuzzy
 msgid "Duplicate sheet names found."
-msgstr "警告: 重複したニックネーム.\n"
+msgstr "重複する用紙の名前が見つかる。"
 
 #: eeschema/bom_plugins.cpp:45
 #, c-format
@@ -22392,9 +22384,8 @@ msgid "Alias name:"
 msgstr "領域名:"
 
 #: eeschema/dialogs/dialog_create_bus_alias_base.cpp:26
-#, fuzzy
 msgid "Members:"
-msgstr "メンバー"
+msgstr "メンバー:"
 
 #: eeschema/dialogs/dialog_create_bus_alias_base.cpp:35
 #, fuzzy
@@ -26570,9 +26561,8 @@ msgid "%s Properties"
 msgstr "%sのプロパティ"
 
 #: eeschema/dialogs/dialog_sheet_name_entry.cpp:123
-#, fuzzy
 msgid "Sheet name is empty."
-msgstr "シート名"
+msgstr "用紙の名前が空欄。"
 
 #: eeschema/dialogs/dialog_sheet_name_entry.cpp:131
 #, fuzzy
@@ -26585,14 +26575,14 @@ msgid "File '%s' is already used by sheet '%s'."
 msgstr "PCB '%s' はすでに[ユーザー:'%s' ホスト:'%s']によって開かれています。"
 
 #: eeschema/dialogs/dialog_sheet_name_entry.cpp:154
-#, fuzzy, c-format
+#, c-format
 msgid "A sheet named '%s' already exists."
-msgstr "プリセット名 \"%s\" はすでに存在します。"
+msgstr "用紙の名前 \"%s\" はすでに存在します。"
 
 #: eeschema/dialogs/dialog_sheet_name_entry_base.cpp:24
 #: pcbnew/dialogs/panel_assign_component_classes_base.cpp:472
 msgid "Sheet name:"
-msgstr "用紙名:"
+msgstr "用紙の名前:"
 
 #: eeschema/dialogs/dialog_sheet_name_entry_base.cpp:33
 #: pcbnew/dialogs/dialog_export_idf_base.cpp:21
@@ -26605,9 +26595,8 @@ msgid "Use default"
 msgstr "既定を使用"
 
 #: eeschema/dialogs/dialog_sheet_name_entry_base.cpp:43
-#, fuzzy
 msgid "Derive the file name from the sheet name"
-msgstr "選択対象からルール 領域を作成"
+msgstr "用紙の名前からファイル名を導き出す"
 
 #: eeschema/dialogs/dialog_sheet_pin_properties.cpp:130
 msgid "Sheet pin name can not be empty."
@@ -26684,9 +26673,8 @@ msgid "Page number:"
 msgstr "ページ番号:"
 
 #: eeschema/dialogs/dialog_sheet_properties_base.cpp:149
-#, fuzzy
 msgid "Full reference suffix:"
-msgstr "リファレンスの再利用を許可"
+msgstr "完全な参照接尾辞:"
 
 #: eeschema/dialogs/dialog_sheet_properties_base.cpp:185
 #: eeschema/sch_field.cpp:1078 eeschema/sch_label.cpp:1450
@@ -27290,9 +27278,8 @@ msgid "Iteration limit per transient time step (default 10)"
 msgstr ""
 
 #: eeschema/dialogs/dialog_sim_command_base.cpp:1141
-#, fuzzy
 msgid "Temperature (temp):"
-msgstr "温度 (swept)"
+msgstr "温度 (temp):"
 
 #: eeschema/dialogs/dialog_sim_command_base.cpp:1143
 #: eeschema/dialogs/dialog_sim_command_base.cpp:1148
@@ -30245,7 +30232,7 @@ msgstr ""
 #: eeschema/eeschema_jobs_handler.cpp:667
 #: eeschema/eeschema_jobs_handler.cpp:1046
 msgid "Warning: duplicate sheet names.\n"
-msgstr "警告: 重複したニックネーム.\n"
+msgstr "警告: 重複した用紙の名前\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:592
 msgid "Unknown netlist format.\n"
@@ -30359,9 +30346,8 @@ msgid "Could not replace '%s'.\n"
 msgstr "'%s'を置換できませんでした。\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:1383
-#, fuzzy
 msgid "Downgraded symbol library\n"
-msgstr "不正なシンボル ライブラリ識別子"
+msgstr "ダウングレードしたシンボル ライブラリ\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:1404 pcbnew/pcbnew_jobs_handler.cpp:2781
 msgid "Output path must not conflict with existing path\n"
@@ -31014,7 +31000,7 @@ msgstr "バリアント'%s', 代替 '%s': %s"
 
 #: eeschema/erc/erc.cpp:3688
 msgid "Checking sheet names..."
-msgstr "シート名を確認中..."
+msgstr "用紙の名前を確認中..."
 
 #: eeschema/erc/erc.cpp:3710
 msgid "Checking pin maps..."
@@ -31108,7 +31094,7 @@ msgstr "その他"
 
 #: eeschema/erc/erc_item.cpp:43
 msgid "Duplicate sheet names within a given sheet"
-msgstr "与えられたシートの中でシート名が重複している"
+msgstr "与えられた用紙の中で用紙の名前が重複している"
 
 #: eeschema/erc/erc_item.cpp:47
 msgid "Symbol pin or wire end off connection grid"
@@ -31291,9 +31277,8 @@ msgid "Symbol doesn't match copy in library"
 msgstr "シンボルがライブラリのコピーと一致しない"
 
 #: eeschema/erc/erc_item.cpp:233
-#, fuzzy
 msgid "Team library part is not released"
-msgstr "ライブラリの出力パスはアクセスできません。\n"
+msgstr "チーム ライブラリ パーツはリリースされていません"
 
 #: eeschema/erc/erc_item.cpp:237
 msgid "Footprint link issue"
@@ -32189,7 +32174,7 @@ msgstr "完了."
 
 #: eeschema/netlist_exporters/netlist_generator.cpp:221
 msgid "Error: duplicate sheet names. Continue?"
-msgstr "エラー: シート名の重複。続けますか？"
+msgstr "エラー: 用紙の名前の重複。続けますか？"
 
 #: eeschema/picksymbol.cpp:137
 #, c-format
@@ -34161,9 +34146,8 @@ msgid "library %s does not contain a symbol named %s"
 msgstr "ライブラリ %s は %s と名付けられたシンボルを含んでいません"
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr.cpp:211
-#, fuzzy
 msgid "The root schematic has no file name."
-msgstr "この回路図には '%s' と名付けられたバリアントがありません。\n"
+msgstr "ルート回路図にはファイル名がありません。"
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr.cpp:247
 #, c-format
@@ -34411,7 +34395,7 @@ msgstr "不正なシンボル ライブラリ識別子"
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.cpp:4634
 msgid "Missing sheet name property"
-msgstr "シート名プロパティがありません"
+msgstr "用紙の名前プロパティがありません"
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.cpp:4640
 msgid "Missing sheet file property"
@@ -35366,7 +35350,7 @@ msgstr "塗りつぶしモード"
 #: pcbnew/dialogs/dialog_multichannel_generate_rule_areas.cpp:59
 #: pcbnew/zone.cpp:2548
 msgid "Sheet Name"
-msgstr "シート名"
+msgstr "用紙の名前"
 
 #: eeschema/sch_sheet.cpp:1546
 msgid "Hierarchical Path"
@@ -37956,9 +37940,9 @@ msgid "Color..."
 msgstr "色を設定..."
 
 #: eeschema/sim/simulator_frame_ui.cpp:2217
-#, fuzzy, c-format
+#, c-format
 msgid "Cursor %d"
-msgstr "カーソル "
+msgstr "カーソル %d"
 
 #: eeschema/sim/simulator_frame_ui.cpp:2239
 #: eeschema/sim/simulator_frame_ui.cpp:2978
@@ -39097,7 +39081,7 @@ msgstr "シートピンを削除"
 
 #: eeschema/sync_sheet_pin/panel_sync_sheet_pins_base.cpp:59
 msgid "Sheet name"
-msgstr "シート名"
+msgstr "用紙の名前"
 
 #: eeschema/sync_sheet_pin/panel_sync_sheet_pins_base.cpp:69
 msgid "Add Sheet Pins"
@@ -41614,7 +41598,7 @@ msgstr ""
 
 #: eeschema/tools/sch_editor_control.cpp:1156
 msgid "Error: duplicate sub-sheet names found in current sheet."
-msgstr "エラー: 現在のシートにサブシート名の重複が見つかりました。"
+msgstr "エラー: 現在の用紙にサブ用紙の名前の重複が見つかりました。"
 
 #: eeschema/tools/sch_editor_control.cpp:1412
 msgid "All selected nets must be labeled to assign a netclass."
@@ -44123,9 +44107,9 @@ msgid "The report file must not be a design or library file."
 msgstr "エクスポート 失敗: デザイン ルールを読み取ることができませんでした。"
 
 #: include/downgrade_copy.h:67
-#, fuzzy, c-format
+#, c-format
 msgid "Could not write the report to '%s'."
-msgstr "'%s' にJSONレポートを書き込みできませんでした。\n"
+msgstr "'%s' にレポートを書き込みできませんでした。"
 
 #: include/downgrade_copy.h:79
 msgid "An output path is required. Use --output."
@@ -50224,6 +50208,8 @@ msgid ""
 "The ratio R1 / R2 must be between 0.000001 and 1000000, and the ratio and "
 "the impedance must call for resistors between 1 mΩ and 10 TΩ."
 msgstr ""
+"比率R1/R2は0.000001から1000000の間でなければならず、 比率およびインピーダンス"
+"は 1 mΩ から 10 TΩ の範囲の抵抗である必要があります。"
 
 #: pcb_calculator/calculator_panels/panel_r_divider.cpp:240
 msgid "Vout"
@@ -50231,38 +50217,33 @@ msgstr "Vout"
 
 #: pcb_calculator/calculator_panels/panel_r_divider.cpp:240
 #: pcb_calculator/calculator_panels/panel_r_divider_base.cpp:193
-#, fuzzy
 msgid "Ratio"
-msgstr "回転"
+msgstr "比率"
 
 #: pcb_calculator/calculator_panels/panel_r_divider.cpp:241
-#, fuzzy
 msgid "Voltage error"
-msgstr "電圧降下"
+msgstr "電圧異常"
 
 #: pcb_calculator/calculator_panels/panel_r_divider.cpp:241
 #: pcb_calculator/calculator_panels/panel_r_divider_base.cpp:194
-#, fuzzy
 msgid "Ratio error"
-msgstr "エラーはありません"
+msgstr "比率異常"
 
 #: pcb_calculator/calculator_panels/panel_r_divider_base.cpp:28
-#, fuzzy
 msgid "Resistance ratio"
-msgstr "抵抗:"
+msgstr "抵抗比"
 
 #: pcb_calculator/calculator_panels/panel_r_divider_base.cpp:32
-#, fuzzy
 msgid "Voltage divider"
-msgstr "電圧降下"
+msgstr "電圧分割"
 
 #: pcb_calculator/calculator_panels/panel_r_divider_base.cpp:44
 msgid "Ratio (R1/R2):"
-msgstr ""
+msgstr "比率(R1/R2):"
 
 #: pcb_calculator/calculator_panels/panel_r_divider_base.cpp:56
 msgid "Vin:"
-msgstr ""
+msgstr "Vin:"
 
 #: pcb_calculator/calculator_panels/panel_r_divider_base.cpp:69
 #: pcb_calculator/calculator_panels/panel_regulator_base.cpp:210
@@ -50270,13 +50251,12 @@ msgid "Vout:"
 msgstr "Vout:"
 
 #: pcb_calculator/calculator_panels/panel_r_divider_base.cpp:82
-#, fuzzy
 msgid "Impedance mode:"
-msgstr "インピーダンス制御: "
+msgstr "インピーダンス モード:"
 
 #: pcb_calculator/calculator_panels/panel_r_divider_base.cpp:89
 msgid "R1 + R2"
-msgstr ""
+msgstr "R1 + R2"
 
 #: pcb_calculator/calculator_panels/panel_r_divider_base.cpp:102
 #: pcbnew/dialogs/panel_setup_tuning_profile_info_base.cpp:54
@@ -50285,21 +50265,19 @@ msgstr "目標 インピーダンス:"
 
 #: pcb_calculator/calculator_panels/panel_r_divider_base.cpp:111
 msgid "kΩ"
-msgstr ""
+msgstr "kΩ"
 
 #: pcb_calculator/calculator_panels/panel_r_divider_base.cpp:142
-#, fuzzy
 msgid "E48"
-msgstr "E24"
+msgstr "E48"
 
 #: pcb_calculator/calculator_panels/panel_r_divider_base.cpp:145
-#, fuzzy
 msgid "E96"
-msgstr "E6"
+msgstr "E96"
 
 #: pcb_calculator/calculator_panels/panel_r_divider_base.cpp:148
 msgid "E192"
-msgstr ""
+msgstr "E192"
 
 #: pcb_calculator/calculator_panels/panel_r_divider_base.cpp:191
 msgid "R1"
@@ -50310,14 +50288,12 @@ msgid "R2"
 msgstr "R2"
 
 #: pcb_calculator/calculator_panels/panel_r_divider_base.cpp:195
-#, fuzzy
 msgid "Impedance"
-msgstr "インピーダンス制御: "
+msgstr "インピーダンス"
 
 #: pcb_calculator/calculator_panels/panel_r_divider_base.cpp:196
-#, fuzzy
 msgid "Impedance error"
-msgstr "インピーダンス制御: "
+msgstr "インピーダンス エラー"
 
 #: pcb_calculator/calculator_panels/panel_regulator.cpp:191
 msgid "PCB Calculator data file"
@@ -51907,9 +51883,8 @@ msgid "Refill zones from API task"
 msgstr "エクスポート前にゾーンを塗り直す"
 
 #: pcbnew/api/api_handler_pcb_tasks.cpp:264
-#, fuzzy
 msgid "Running DRC"
-msgstr "DRC を実行中...\n"
+msgstr "DRC を実行中"
 
 #: pcbnew/api/api_handler_pcb_tasks.cpp:352
 #, fuzzy
@@ -66269,7 +66244,7 @@ msgstr "禁止領域の制約が満たされていません。"
 
 #: pcbnew/drc/drc_engine.cpp:1838
 msgid "Disallow constraint not met."
-msgstr "不許可の制約が満たされていません。"
+msgstr "禁止制約が満たされていません。"
 
 #: pcbnew/drc/drc_engine.cpp:1860
 msgid "Keepout layer(s) not matched."
@@ -67031,7 +67006,7 @@ msgstr "(%s 最大ギャップ %s; 現状 %s)"
 
 #: pcbnew/drc/drc_test_provider_disallow.cpp:59
 msgid "Checking keepouts & disallow constraints..."
-msgstr "禁止と不許可の制約を確認中..."
+msgstr "立ち入り禁止(キープアウト)と禁止制約を確認中..."
 
 #: pcbnew/drc/drc_test_provider_edge_clearance.cpp:212
 msgid "Silkscreen outside board edge"
@@ -67953,7 +67928,7 @@ msgstr "一つ以上の向きを選択する必要があります"
 
 #: pcbnew/drc/rule_editor/drc_re_bool_input_constraint_data.h:51
 msgid "Disallow"
-msgstr "許可しない"
+msgstr "禁止"
 
 #: pcbnew/drc/rule_editor/drc_re_bool_input_constraint_data.h:52
 msgid "Forbid the matched items entirely"
@@ -68313,37 +68288,32 @@ msgid "Minimum Via Hole Size cannot be greater than Maximum Via Hole Size"
 msgstr "最小ビア穴サイズは最大ビア穴サイズより大きくできません"
 
 #: pcbnew/drc/rule_editor/drc_re_vias_under_smd_constraint_data.h:56
-#, fuzzy
 msgid "Disallow through vias"
-msgstr "貫通ビアを表示"
+msgstr "貫通ビアを禁止"
 
 #: pcbnew/drc/rule_editor/drc_re_vias_under_smd_constraint_data.h:57
 msgid "Forbid through vias under surface mount pads"
 msgstr "表面実装パッド下の貫通ビアを禁止する"
 
 #: pcbnew/drc/rule_editor/drc_re_vias_under_smd_constraint_data.h:58
-#, fuzzy
 msgid "Disallow microvias"
-msgstr "マイクロ ビア (uVias) を許可"
+msgstr "マイクロ ビア (uVias) を禁止"
 
 #: pcbnew/drc/rule_editor/drc_re_vias_under_smd_constraint_data.h:59
-#, fuzzy
 msgid "Forbid microvias under surface mount pads"
 msgstr "表面実装パッド下のマイクロビアを禁止する"
 
 #: pcbnew/drc/rule_editor/drc_re_vias_under_smd_constraint_data.h:60
-#, fuzzy
 msgid "Disallow blind vias"
-msgstr "ブラインド/ベリード ビアを許可"
+msgstr "ブラインド ビアを禁止"
 
 #: pcbnew/drc/rule_editor/drc_re_vias_under_smd_constraint_data.h:61
 msgid "Forbid blind vias under surface mount pads"
 msgstr "表面実装パッド下のブラインドビアを禁止する"
 
 #: pcbnew/drc/rule_editor/drc_re_vias_under_smd_constraint_data.h:62
-#, fuzzy
 msgid "Disallow buried vias"
-msgstr "ブラインド/ベリード ビアを許可"
+msgstr "ベリード ビアを禁止"
 
 #: pcbnew/drc/rule_editor/drc_re_vias_under_smd_constraint_data.h:63
 msgid "Forbid buried vias under surface mount pads"
@@ -68355,9 +68325,9 @@ msgstr "一つ以上のビア タイプを選択する必要があります"
 
 #: pcbnew/drc/rule_editor/drc_rule_editor_utils.cpp:329
 #: pcbnew/drc/rule_editor/drc_rule_editor_utils.cpp:370
-#, fuzzy, c-format
+#, c-format
 msgid "%s must not be empty."
-msgstr "%s は空にできません。"
+msgstr "%s は空欄にできません。"
 
 #: pcbnew/drc/rule_editor/drc_rule_editor_utils.cpp:335
 #: pcbnew/drc/rule_editor/drc_rule_editor_utils.cpp:595
@@ -68444,20 +68414,18 @@ msgid "DRC rule"
 msgstr "DRC ルール"
 
 #: pcbnew/drc/rule_editor/panel_drc_rule_editor.cpp:1046
-#, fuzzy
 msgid "The rule does not compile."
-msgstr "このファイルは基板 (PCB) を含んでいません。"
+msgstr "ルールがコンパイルできません。"
 
 #: pcbnew/drc/rule_editor/panel_drc_rule_editor.cpp:1048
-#, fuzzy
 msgid "No board items match."
-msgstr "これ以上表示するアイテムがありません"
+msgstr "一致する基板するアイテムがありません。"
 
 #: pcbnew/drc/rule_editor/panel_drc_rule_editor.cpp:1051
-#, fuzzy, c-format
+#, c-format
 msgid "%d board item matches."
 msgid_plural "%d board items match."
-msgstr[0] "%zu 個のアイテムに一致"
+msgstr[0] "%d 個の基板アイテムに一致。"
 
 #: pcbnew/drc/rule_editor/panel_drc_rule_editor.cpp:1122
 msgid "outer"
@@ -75756,7 +75724,7 @@ msgstr "%s へのグループ名引数がありません。"
 #: pcbnew/pcbexpr_functions.cpp:1135
 #, c-format
 msgid "Missing sheet name argument to %s."
-msgstr "%s へのシート名引数がありません。"
+msgstr "%s への用紙の名前引数がありません。"
 
 #: pcbnew/pcbexpr_functions.cpp:1268
 #, c-format
@@ -75966,14 +75934,14 @@ msgid "Failed to save board.\n"
 msgstr "基板の保存に失敗しました。\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:3339
-#, fuzzy, c-format
+#, c-format
 msgid "Failed to write Hyperlynx file '%s'.\n"
-msgstr "ファイル '%s' の書き込みに失敗しました。"
+msgstr "ハイパーリンク ファイル '%s' の書き込みに失敗しました。\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:3345
-#, fuzzy, c-format
+#, c-format
 msgid "Wrote Hyperlynx file to '%s'.\n"
-msgstr "IDFライブラリファイルを %s に書き込みました"
+msgstr "ハイパーリンク ファイルを '%s' に書き込みました。\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:3387
 msgid "Successfully created IPC-D-356 file\n"
@@ -76271,11 +76239,11 @@ msgstr "メッキなし穴から配線を開始することはできません。
 #: pcbnew/router/pns_router.cpp:392
 #, c-format
 msgid "Rule area '%s' disallows tracks."
-msgstr "ルール 領域 '%s' は配線を許可しません。"
+msgstr "ルール 領域 '%s' は配線を禁止。"
 
 #: pcbnew/router/pns_router.cpp:397
 msgid "Rule area disallows tracks."
-msgstr "ルール 領域は配線を許可しません。"
+msgstr "ルール 領域は配線を禁止。"
 
 #: pcbnew/router/pns_router.cpp:405
 msgid "Cannot start routing from a text item."
