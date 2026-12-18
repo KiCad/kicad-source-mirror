@@ -88,12 +88,11 @@ int LIB_ID::Parse( const UTF8& aId, bool aFix )
     clear();
 
     size_t partNdx;
-    int    offset = -1;
 
     //=====<library nickname>=============================
     if( ( partNdx = aId.find( ':' ) ) != UTF8::npos )
     {
-        offset = SetLibNickname( aId.substr( 0, partNdx ) );
+        int offset = SetLibNickname( aId.substr( 0, partNdx ) );
 
         if( offset > -1 )
             return offset;
@@ -107,19 +106,19 @@ int LIB_ID::Parse( const UTF8& aId, bool aFix )
 
     //=====<item name>====================================
     UTF8 fpname = aId.substr( partNdx );
+    int  offset = HasIllegalChars( fpname );
 
     // Be sure the item name is valid.
     // Some chars can be found in legacy files converted files from other EDA tools.
-    if( aFix )
-        fpname = FixIllegalLibItemChars( fpname );
-    else
-        offset = HasIllegalChars( fpname );
-
     if( offset > -1 )
-        return offset;
+    {
+        if( aFix )
+            fpname = FixIllegalLibItemChars( fpname );
+        else
+            return offset;
+    }
 
     SetLibItemName( fpname );
-
     return -1;
 }
 
