@@ -32,7 +32,11 @@ PANEL_SETUP_DRILL_CHART::PANEL_SETUP_DRILL_CHART( wxWindow* aParentWindow, PCB_E
         PANEL_SETUP_DRILL_CHART_BASE( aParentWindow ),
         m_frame( aFrame ),
         m_symbolSize( aFrame, m_symbolSizeLabel, m_symbolSizeCtrl, m_symbolSizeUnits ),
-        m_symbolWidth( aFrame, m_symbolWidthLabel, m_symbolWidthCtrl, m_symbolWidthUnits )
+        m_symbolWidth( aFrame, m_symbolWidthLabel, m_symbolWidthCtrl, m_symbolWidthUnits ),
+        m_platedPlus( aFrame, nullptr, m_platedPlusCtrl, m_platedTolUnits ),
+        m_platedMinus( aFrame, nullptr, m_platedMinusCtrl, nullptr ),
+        m_nonPlatedPlus( aFrame, nullptr, m_nonPlatedPlusCtrl, m_nonPlatedTolUnits ),
+        m_nonPlatedMinus( aFrame, nullptr, m_nonPlatedMinusCtrl, nullptr )
 {
     int widestMark = 0;
 
@@ -68,6 +72,37 @@ void PANEL_SETUP_DRILL_CHART::loadSettings( const BOARD_DESIGN_SETTINGS& aSettin
     m_symbolSize.SetValue( profile.GetSymbolSize() );
     m_symbolWidth.SetValue( profile.GetSymbolWidth() );
     m_freezeAssignments->SetValue( profile.GetFreezeAssignments() );
+
+    showTolerance( profile.GetPlatedTolerance(), m_platedPlus, m_platedMinus );
+    showTolerance( profile.GetNonPlatedTolerance(), m_nonPlatedPlus, m_nonPlatedMinus );
+}
+
+
+void PANEL_SETUP_DRILL_CHART::showTolerance( const std::optional<DRILL_TOLERANCE>& aTol, UNIT_BINDER& aPlus,
+                                             UNIT_BINDER& aMinus )
+{
+    // An unset class shows empty fields, since a typed zero means the same
+    if( aTol )
+    {
+        aPlus.SetValue( aTol->m_Plus );
+        aMinus.SetValue( aTol->m_Minus );
+    }
+    else
+    {
+        aPlus.SetValue( wxString() );
+        aMinus.SetValue( wxString() );
+    }
+}
+
+
+void PANEL_SETUP_DRILL_CHART::onApplyIpc6012( wxCommandEvent& aEvent )
+{
+    // Fills the fields only, so the board changes when the page is accepted
+    DRILL_SYMBOL_PROFILE preset;
+    preset.ApplyIpc6012Class2();
+
+    showTolerance( preset.GetPlatedTolerance(), m_platedPlus, m_platedMinus );
+    showTolerance( preset.GetNonPlatedTolerance(), m_nonPlatedPlus, m_nonPlatedMinus );
 }
 
 
@@ -91,6 +126,10 @@ bool PANEL_SETUP_DRILL_CHART::TransferDataFromWindow()
     profile.SetSymbolSize( m_symbolSize.GetIntValue() );
     profile.SetSymbolWidth( m_symbolWidth.GetIntValue() );
     profile.SetFreezeAssignments( m_freezeAssignments->GetValue() );
+
+    profile.SetPlatedTolerance( DRILL_TOLERANCE::FromEntry( m_platedPlus.GetIntValue(), m_platedMinus.GetIntValue() ) );
+    profile.SetNonPlatedTolerance(
+            DRILL_TOLERANCE::FromEntry( m_nonPlatedPlus.GetIntValue(), m_nonPlatedMinus.GetIntValue() ) );
 
     // Grouping drives both the chart rows and the symbols, so every cached answer keyed on
     // the profile has to be given a reason to notice

@@ -2968,6 +2968,52 @@ void PCB_IO_KICAD_SEXPR_PARSER::parseDrillSymbolProfile()
             NeedRIGHT();
             break;
 
+        case T_tolerance:
+            for( token = NextTok(); token != T_RIGHT; token = NextTok() )
+            {
+                if( token != T_LEFT )
+                    Expecting( T_LEFT );
+
+                token = NextTok();
+
+                if( token == T_drill )
+                {
+                    token = NextTok();
+
+                    if( token != T_plated && token != T_non_plated )
+                        Expecting( "plated or non_plated" );
+
+                    const bool notPlated = token == T_non_plated;
+                    const int  diameter = parseBoardUnits( "drill tolerance diameter" );
+
+                    DRILL_TOLERANCE stated;
+                    stated.m_Plus = std::abs( parseBoardUnits( "drill tolerance plus" ) );
+                    stated.m_Minus = std::abs( parseBoardUnits( "drill tolerance minus" ) );
+                    NeedRIGHT();
+
+                    profile.SetToleranceOverride( notPlated, diameter, stated );
+                    continue;
+                }
+
+                if( token != T_plated && token != T_non_plated )
+                {
+                    skipCurrent();
+                    continue;
+                }
+
+                DRILL_TOLERANCE tol;
+                tol.m_Plus = std::abs( parseBoardUnits( "drill tolerance plus" ) );
+                tol.m_Minus = std::abs( parseBoardUnits( "drill tolerance minus" ) );
+                NeedRIGHT();
+
+                if( token == T_plated )
+                    profile.SetPlatedTolerance( tol );
+                else
+                    profile.SetNonPlatedTolerance( tol );
+            }
+
+            break;
+
         case T_assignment:
         {
             std::string             key;

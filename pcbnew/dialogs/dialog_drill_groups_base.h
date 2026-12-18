@@ -53,6 +53,12 @@ class DIALOG_DRILL_GROUPS_BASE : public DIALOG_SHIM
 		wxTextCtrl* m_letterCtrl;
 		wxStaticText* m_descriptionLabel;
 		wxTextCtrl* m_descriptionCtrl;
+		wxStaticText* m_toleranceLabel;
+		wxStaticText* m_tolPlusLabel;
+		wxTextCtrl* m_tolPlusCtrl;
+		wxStaticText* m_tolMinusLabel;
+		wxTextCtrl* m_tolMinusCtrl;
+		wxStaticText* m_tolUnits;
 		wxButton* m_flashButton;
 		wxButton* m_closeButton;
 

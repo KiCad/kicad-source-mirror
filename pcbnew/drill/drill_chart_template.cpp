@@ -57,7 +57,9 @@ const GENERATED_TABLE_SCHEMA& DrillChartSchema()
               { (int) DRILL_CHART_COLUMN_ID::ASPECT_RATIO, "aspect_ratio", _HKI( "ASPECT RATIO" ),
                 GENERATED_TABLE_ALIGN::RIGHT, false, _HKI( "Aspect ratio" ) },
               { (int) DRILL_CHART_COLUMN_ID::DESCRIPTION, "description", _HKI( "DESCRIPTION" ),
-                GENERATED_TABLE_ALIGN::LEFT, false, _HKI( "Description" ) } },
+                GENERATED_TABLE_ALIGN::LEFT, false, _HKI( "Description" ) },
+              { (int) DRILL_CHART_COLUMN_ID::TOLERANCE, "tolerance", _HKI( "TOLERANCE" ),
+                GENERATED_TABLE_ALIGN::RIGHT, false, _HKI( "Diameter tolerance" ) } },
             GENERATED_TABLE_UNITS::MM, 3 );
 
     return schema;

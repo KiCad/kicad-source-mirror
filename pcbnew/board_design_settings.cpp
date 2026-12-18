@@ -1216,6 +1216,7 @@ void BOARD_DESIGN_SETTINGS::initFromOther( const BOARD_DESIGN_SETTINGS& aOther )
     m_TrackWidthList              = aOther.m_TrackWidthList;
     m_ViasDimensionsList          = aOther.m_ViasDimensionsList;
     m_ViaStackPresets = aOther.m_ViaStackPresets;
+    m_drillSymbolProfile          = aOther.m_drillSymbolProfile;
     m_DiffPairDimensionsList      = aOther.m_DiffPairDimensionsList;
     m_CurrentViaType              = aOther.m_CurrentViaType;
     m_UseConnectedTrackWidth      = aOther.m_UseConnectedTrackWidth;
@@ -1322,6 +1323,8 @@ bool BOARD_DESIGN_SETTINGS::operator==( const BOARD_DESIGN_SETTINGS& aOther ) co
     if( m_TrackWidthList         != aOther.m_TrackWidthList ) return false;
     if( m_ViasDimensionsList     != aOther.m_ViasDimensionsList ) return false;
     if( m_ViaStackPresets != aOther.m_ViaStackPresets )
+        return false;
+    if( !( m_drillSymbolProfile == aOther.m_drillSymbolProfile ) )
         return false;
     if( m_DiffPairDimensionsList != aOther.m_DiffPairDimensionsList ) return false;
     if( m_CurrentViaType         != aOther.m_CurrentViaType ) return false;

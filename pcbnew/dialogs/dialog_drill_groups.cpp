@@ -70,7 +70,9 @@ DIALOG_DRILL_GROUPS::DIALOG_DRILL_GROUPS( PCB_EDIT_FRAME* aFrame ) :
         m_frame( aFrame ),
         m_loading( false ),
         m_detailRow( -1 ),
-        m_reloadPending( false )
+        m_reloadPending( false ),
+        m_tolPlus( aFrame, nullptr, m_tolPlusCtrl, m_tolUnits ),
+        m_tolMinus( aFrame, nullptr, m_tolMinusCtrl, nullptr )
 {
     m_groupGrid->SetColLabelValue( COL_SYMBOL, _( "Symbol" ) );
     m_groupGrid->SetColLabelValue( COL_SIZE, _( "Size" ) );
@@ -83,6 +85,9 @@ DIALOG_DRILL_GROUPS::DIALOG_DRILL_GROUPS( PCB_EDIT_FRAME* aFrame ) :
     m_groupGrid->EnableEditing( false );
 
     m_groupGrid->Bind( wxEVT_GRID_SELECT_CELL, &DIALOG_DRILL_GROUPS::onGridSelect, this );
+
+    for( wxTextCtrl* ctrl : { m_tolPlusCtrl, m_tolMinusCtrl } )
+        ctrl->Bind( wxEVT_TEXT, &DIALOG_DRILL_GROUPS::onToleranceEdited, this );
 
     // Modeless, so closing has to actually destroy. The default would only hide and the
     // owner's weak reference would keep pointing at a live but invisible dialog
@@ -231,6 +236,27 @@ void DIALOG_DRILL_GROUPS::showDetail( int aRow )
     m_descriptionCtrl->Enable( valid );
     m_flashButton->Enable( valid );
 
+    const bool tolerable = valid && toleranceEditable( m_groups[aRow] );
+
+    m_tolPlusCtrl->Enable( tolerable );
+    m_tolMinusCtrl->Enable( tolerable );
+
+    m_tolPlus.SetValue( wxEmptyString );
+    m_tolMinus.SetValue( wxEmptyString );
+
+    if( tolerable )
+    {
+        const DRILL_CHART_GROUP&    group = m_groups[aRow];
+        const DRILL_SYMBOL_PROFILE& profile = m_frame->GetBoard()->GetDesignSettings().GetDrillSymbolProfile();
+
+        if( const std::optional<DRILL_TOLERANCE> stated =
+                    profile.GetToleranceOverride( group.m_NotPlated, group.m_Diameter ) )
+        {
+            m_tolPlus.SetValue( stated->m_Plus );
+            m_tolMinus.SetValue( stated->m_Minus );
+        }
+    }
+
     if( valid )
     {
         const DRILL_CHART_GROUP& group = m_groups[aRow];
@@ -294,6 +320,34 @@ void DIALOG_DRILL_GROUPS::commitDetail( int aRow )
 
     // The profile lives in board design settings, which KiCad does not put on the undo
     // stack, so the least this can do is mark the board dirty
+    m_frame->OnModify();
+    m_frame->RefreshDrillSymbols( KIGFX::REPAINT );
+}
+
+
+bool DIALOG_DRILL_GROUPS::toleranceEditable( const DRILL_CHART_GROUP& aGroup ) const
+{
+    const DRILL_SYMBOL_PROFILE& profile = m_frame->GetBoard()->GetDesignSettings().GetDrillSymbolProfile();
+
+    return aGroup.m_Kind == DRILL_OP_KIND::PRIMARY_DRILL && profile.IsGroupedBy( DRILL_GROUP_KEY::SIZE_GRP )
+           && profile.IsGroupedBy( DRILL_GROUP_KEY::PLATING );
+}
+
+
+void DIALOG_DRILL_GROUPS::onToleranceEdited( wxCommandEvent& aEvent )
+{
+    if( m_loading || m_detailRow < 0 || !toleranceEditable( m_groups[m_detailRow] ) )
+        return;
+
+    const DRILL_CHART_GROUP& group = m_groups[m_detailRow];
+
+    BOARD*                board = m_frame->GetBoard();
+    DRILL_SYMBOL_PROFILE& profile = board->GetDesignSettings().GetDrillSymbolProfile();
+
+    profile.SetToleranceOverride( group.m_NotPlated, group.m_Diameter,
+                                  DRILL_TOLERANCE::FromEntry( m_tolPlus.GetIntValue(), m_tolMinus.GetIntValue() ) );
+    board->BumpDrillModelGeneration();
+
     m_frame->OnModify();
     m_frame->RefreshDrillSymbols( KIGFX::REPAINT );
 }

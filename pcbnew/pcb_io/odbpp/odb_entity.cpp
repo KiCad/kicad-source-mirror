@@ -1501,6 +1501,7 @@ void ODB_LAYER_ENTITY::InitDrillData()
     wxCHECK_RET( m_layer.m_drillSpan.has_value(), "Drill matrix row has no span" );
     const DRILL_SPAN& matchedSpan = *m_layer.m_drillSpan;
     const FAB_DRILL_MODEL& model = m_plugin->GetFabDrillModel();
+    const DRILL_SYMBOL_PROFILE& profile = m_board->GetDesignSettings().GetDrillSymbolProfile();
 
     if( !m_layerItems.empty() )
     {
@@ -1538,7 +1539,10 @@ void ODB_LAYER_ENTITY::InitDrillData()
                                               padIsNPTH ? wxT( "NON_PLATED" ) : wxT( "PLATED" ),
                                               std::min( pad->GetDrillSize().x, pad->GetDrillSize().y ),
                                               !padIsNPTH && GetFabPadRole( *pad ) == FAB_PAD_ROLE::PRESSFIT
-                                                      ? wxT( "PRESS_FIT" ) : wxT( "STANDARD" ) );
+                                                      ? wxT( "PRESS_FIT" ) : wxT( "STANDARD" ),
+                                              profile.ToleranceFor( padIsNPTH,
+                                                                    std::min( pad->GetDrillSize().x,
+                                                                              pad->GetDrillSize().y ) ) );
 
                 m_layerItems[pad->GetNetCode()].push_back( item );
             }
@@ -1563,19 +1567,21 @@ void ODB_LAYER_ENTITY::InitDrillData()
                 {
                     m_tools.value().AddDrillTool( m_plugin->GetFormat(), wxT( "NON_PLATED" ),
                                                    operation->m_Diameter,
-                                                   wxT( "BLIND" ) );
+                                                   wxT( "BLIND" ), profile.ToleranceFor( *operation ) );
                 }
                 else if( isNonPlatedLayer )
                 {
                     m_tools.value().AddDrillTool( m_plugin->GetFormat(), wxT( "NON_PLATED" ),
-                                                   operation->m_Diameter );
+                                                   operation->m_Diameter, wxT( "STANDARD" ),
+                                                   profile.ToleranceFor( *operation ) );
                 }
                 else
                 {
                     m_tools.value().AddDrillTool( m_plugin->GetFormat(), wxT( "VIA" ),
                                                    operation->m_Diameter,
                                                    via->GetViaType() == VIATYPE::MICROVIA ? wxT( "LASER" )
-                                                                                        : wxT( "STANDARD" ) );
+                                                                                        : wxT( "STANDARD" ),
+                                                   profile.ToleranceFor( *operation ) );
                 }
 
                 m_layerItems[via->GetNetCode()].push_back( item );
@@ -1604,7 +1610,8 @@ void ODB_LAYER_ENTITY::InitDrillData()
                 if( typeLabel == wxT( "PLATED" ) && GetFabPadRole( *pad ) == FAB_PAD_ROLE::PRESSFIT )
                     type2 = wxT( "PRESS_FIT" );
 
-                m_tools.value().AddDrillTool( m_plugin->GetFormat(), typeLabel, drillSize, type2 );
+                m_tools.value().AddDrillTool( m_plugin->GetFormat(), typeLabel, drillSize, type2,
+                                              profile.ToleranceFor( *operation ) );
 
                 m_layerItems[pad->GetNetCode()].push_back( item );
             }

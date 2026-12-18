@@ -58,9 +58,24 @@ class PANEL_SETUP_DRILL_CHART_BASE : public wxPanel
 		wxTextCtrl* m_symbolWidthCtrl;
 		wxStaticText* m_symbolWidthUnits;
 		wxCheckBox* m_freezeAssignments;
+		wxStaticText* m_toleranceLabel;
+		wxStaticText* m_tolSpacer;
+		wxStaticText* m_tolPlusHeader;
+		wxStaticText* m_tolMinusHeader;
+		wxStaticText* m_tolHeaderPad;
+		wxStaticText* m_platedTolLabel;
+		wxTextCtrl* m_platedPlusCtrl;
+		wxTextCtrl* m_platedMinusCtrl;
+		wxStaticText* m_platedTolUnits;
+		wxStaticText* m_nonPlatedTolLabel;
+		wxTextCtrl* m_nonPlatedPlusCtrl;
+		wxTextCtrl* m_nonPlatedMinusCtrl;
+		wxStaticText* m_nonPlatedTolUnits;
+		wxButton* m_applyIpcButton;
 		wxButton* m_editGroupsButton;
 
 		// Virtual event handlers, override them in your derived class
+		virtual void onApplyIpc6012( wxCommandEvent& event ) { event.Skip(); }
 		virtual void onEditGroups( wxCommandEvent& event ) { event.Skip(); }
 
 

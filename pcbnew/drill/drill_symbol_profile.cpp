@@ -113,6 +113,55 @@ std::string DRILL_SYMBOL_PROFILE::GroupKeyString( const DRILL_OPERATION& aOperat
 }
 
 
+std::optional<DRILL_TOLERANCE> DRILL_SYMBOL_PROFILE::ToleranceFor( const DRILL_OPERATION& aOperation ) const
+{
+    if( aOperation.IsBackdrill() )
+        return std::nullopt;
+
+    return ToleranceFor( aOperation.m_NotPlated, aOperation.m_Diameter );
+}
+
+
+std::optional<DRILL_TOLERANCE> DRILL_SYMBOL_PROFILE::GetToleranceOverride( bool aNotPlated, int aDiameter ) const
+{
+    const auto it = m_toleranceOverrides.find( { aNotPlated, aDiameter } );
+
+    if( it == m_toleranceOverrides.end() )
+        return std::nullopt;
+
+    return it->second;
+}
+
+
+void DRILL_SYMBOL_PROFILE::SetToleranceOverride( bool aNotPlated, int aDiameter,
+                                                 const std::optional<DRILL_TOLERANCE>& aTol )
+{
+    if( aTol )
+        m_toleranceOverrides[{ aNotPlated, aDiameter }] = *aTol;
+    else
+        m_toleranceOverrides.erase( { aNotPlated, aDiameter } );
+}
+
+
+std::optional<DRILL_TOLERANCE> DRILL_SYMBOL_PROFILE::ToleranceFor( bool aNotPlated, int aDiameter ) const
+{
+    if( std::optional<DRILL_TOLERANCE> stated = GetToleranceOverride( aNotPlated, aDiameter ) )
+        return stated;
+
+    return aNotPlated ? m_nonPlatedTolerance : m_platedTolerance;
+}
+
+
+void DRILL_SYMBOL_PROFILE::ApplyIpc6012Class2()
+{
+    const int plated = pcbIUScale.mmToIU( 0.076 );
+    const int nonPlated = pcbIUScale.mmToIU( 0.050 );
+
+    m_platedTolerance = DRILL_TOLERANCE{ plated, plated };
+    m_nonPlatedTolerance = DRILL_TOLERANCE{ nonPlated, nonPlated };
+}
+
+
 uint64_t DRILL_SYMBOL_PROFILE::Fingerprint() const
 {
     uint64_t hash = 1469598103934665603ULL;
@@ -131,6 +180,24 @@ uint64_t DRILL_SYMBOL_PROFILE::Fingerprint() const
     mix( static_cast<uint64_t>( m_symbolSize ) );
     mix( static_cast<uint64_t>( m_symbolWidth ) );
     mix( m_freezeAssignments ? 1 : 0 );
+
+    auto mixTolerance =
+            [&]( const std::optional<DRILL_TOLERANCE>& aTol )
+            {
+                mix( aTol ? 1 : 0 );
+                mix( aTol ? static_cast<uint64_t>( aTol->m_Plus ) : 0 );
+                mix( aTol ? static_cast<uint64_t>( aTol->m_Minus ) : 0 );
+            };
+
+    mixTolerance( m_platedTolerance );
+    mixTolerance( m_nonPlatedTolerance );
+
+    for( const auto& [key, tol] : m_toleranceOverrides )
+    {
+        mix( key.first ? 1 : 0 );
+        mix( static_cast<uint64_t>( key.second ) );
+        mixTolerance( tol );
+    }
 
     for( const auto& [key, assignment] : m_assignments )
     {
@@ -162,7 +229,10 @@ bool DRILL_SYMBOL_PROFILE::operator==( const DRILL_SYMBOL_PROFILE& aOther ) cons
     if( m_name != aOther.m_name || m_groupBy != aOther.m_groupBy
         || m_markPolicy != aOther.m_markPolicy || m_symbolSize != aOther.m_symbolSize
         || m_symbolWidth != aOther.m_symbolWidth
-        || m_freezeAssignments != aOther.m_freezeAssignments )
+        || m_freezeAssignments != aOther.m_freezeAssignments
+        || m_platedTolerance != aOther.m_platedTolerance
+        || m_nonPlatedTolerance != aOther.m_nonPlatedTolerance
+        || m_toleranceOverrides != aOther.m_toleranceOverrides )
     {
         return false;
     }

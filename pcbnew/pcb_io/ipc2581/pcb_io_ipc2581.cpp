@@ -1697,14 +1697,30 @@ void PCB_IO_IPC2581::addShape( wxXmlNode* aContentNode, const PCB_SHAPE& aShape,
 }
 
 
+void PCB_IO_IPC2581::addHoleTolerance( wxXmlNode* aHoleNode, const std::optional<DRILL_TOLERANCE>& aTolerance )
+{
+    const wxString plus = aTolerance ? floatVal( m_scale * aTolerance->m_Plus ) : wxString( "0.0" );
+    const wxString minus = aTolerance ? floatVal( m_scale * aTolerance->m_Minus ) : wxString( "0.0" );
+
+    addAttribute( aHoleNode, "plusTol", plus );
+    addAttribute( aHoleNode, "minusTol", minus );
+}
+
+
+const DRILL_SYMBOL_PROFILE& PCB_IO_IPC2581::drillProfile() const
+{
+    return m_board->GetDesignSettings().GetDrillSymbolProfile();
+}
+
+
 void PCB_IO_IPC2581::addSlotCavity( wxXmlNode* aNode, const PAD& aPad, const wxString& aName )
 {
     wxXmlNode* slotNode = appendNode( aNode, "SlotCavity" );
     addAttribute( slotNode, "name", aName );
     addAttribute( slotNode, "platingStatus", aPad.GetAttribute() == PAD_ATTRIB::PTH ? "PLATED"
                                                                                     : "NONPLATED" );
-    addAttribute( slotNode, "plusTol", "0.0" );
-    addAttribute( slotNode, "minusTol", "0.0" );
+    addHoleTolerance( slotNode, drillProfile().ToleranceFor( aPad.GetAttribute() != PAD_ATTRIB::PTH,
+                                                       std::min( aPad.GetDrillSize().x, aPad.GetDrillSize().y ) ) );
 
     if( m_revision == IPC2581::REVISION::C )
         addLocationNode( slotNode, aPad.GetPosition().x, aPad.GetPosition().y );
@@ -2744,8 +2760,8 @@ void PCB_IO_IPC2581::addPadStack( wxXmlNode* aPadNode, const PAD* aPad )
         addAttribute( padStackHoleNode,  "diameter", floatVal( m_scale * diameter ) );
         addAttribute( padStackHoleNode,  "platingStatus", aPad->GetAttribute() == PAD_ATTRIB::PTH ? "PLATED"
                                                                                                   : "NONPLATED" );
-        addAttribute( padStackHoleNode,  "plusTol", "0.0" );
-        addAttribute( padStackHoleNode,  "minusTol", "0.0" );
+        addHoleTolerance( padStackHoleNode,
+                          drillProfile().ToleranceFor( aPad->GetAttribute() != PAD_ATTRIB::PTH, diameter ) );
         // A padstack has one hole, so it takes the front-side offset
         addXY( padStackHoleNode, aPad->GetOffset( aPad->Padstack().EffectiveLayerFor( F_Cu ) ) );
     }
@@ -2810,8 +2826,7 @@ void PCB_IO_IPC2581::addPadStack( wxXmlNode* aContentNode, const PCB_VIA* aVia )
     addAttribute( padStackHoleNode, "name", wxString::Format( "PH%d", aVia->GetDrillValue() ) );
     padStackHoleNode->AddAttribute( "diameter", floatVal( m_scale * aVia->GetDrillValue() ) );
     addAttribute( padStackHoleNode, "platingStatus", "VIA" );
-    addAttribute( padStackHoleNode, "plusTol", "0.0" );
-    addAttribute( padStackHoleNode, "minusTol", "0.0" );
+    addHoleTolerance( padStackHoleNode, drillProfile().ToleranceFor( false, aVia->GetDrillValue() ) );
     addAttribute( padStackHoleNode, "x", "0.0" );
     addAttribute( padStackHoleNode, "y", "0.0" );
 
@@ -4064,8 +4079,7 @@ void PCB_IO_IPC2581::generateLayerSetDrill( wxXmlNode* aLayerNode )
                 addAttribute( holeNode,  "name", wxString::Format( "H%d", hole_count++ ) );
                 addAttribute( holeNode,  "diameter", floatVal( m_scale * operation->m_Diameter ) );
                 addAttribute( holeNode,  "platingStatus", "VIA" );
-                addAttribute( holeNode,  "plusTol", "0.0" );
-                addAttribute( holeNode,  "minusTol", "0.0" );
+                addHoleTolerance( holeNode, drillProfile().ToleranceFor( *operation ) );
                 addXY( holeNode, via->GetPosition() );
                 addBackdrillSpecRefs( holeNode, it->second );
                 addPostMachiningSpecRefs( holeNode, *operation );
@@ -4098,8 +4112,7 @@ void PCB_IO_IPC2581::generateLayerSetDrill( wxXmlNode* aLayerNode )
                 addAttribute( holeNode, "diameter", floatVal( m_scale * operation->m_Diameter ) );
                 addAttribute( holeNode, "platingStatus", pad->GetAttribute() == PAD_ATTRIB::PTH ? "PLATED"
                                                                                                 : "NONPLATED" );
-                addAttribute( holeNode, "plusTol", "0.0" );
-                addAttribute( holeNode, "minusTol", "0.0" );
+                addHoleTolerance( holeNode, drillProfile().ToleranceFor( *operation ) );
                 addXY( holeNode, pad->GetPosition() );
                 addBackdrillSpecRefs( holeNode, it->second );
                 addPostMachiningSpecRefs( holeNode, *operation );

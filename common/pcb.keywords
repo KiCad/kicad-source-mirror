@@ -288,6 +288,7 @@ nets
 no
 no_connects
 non_component
+non_plated
 none
 not_allowed
 np_thru_hole
@@ -433,6 +434,7 @@ thermal_bridge_width
 thickness
 through_hole
 through_hole_min
+tolerance
 top
 top_left
 top_right

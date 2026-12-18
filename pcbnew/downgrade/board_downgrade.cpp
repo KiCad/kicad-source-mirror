@@ -118,6 +118,7 @@ static constexpr int VER_IMAGE_OPACITY = 20261025;
 static constexpr int VER_FP_LIB_HEADER = 20261028;
 static constexpr int VER_STACKUP_TABLE = 20261030;
 static constexpr int VER_NON_COMPONENT_PAD = 20261031;
+static constexpr int VER_DRILL_TOLERANCE = 20261217;
 
 // The board format these rules were written against. When SEXPR_BOARD_FILE_VERSION moves past
 // it, ClassifyBoardForDowngrade asserts in debug builds until the new format is covered.
@@ -129,11 +130,11 @@ static constexpr int VER_NON_COMPONENT_PAD = 20261031;
 // 3. Otherwise add a VER_ constant above, a BOARD_RULE row that counts and strips the feature,
 //    and a dated row in BOARD_TOKENS or BOARD_VALUES for each new node head or bareword value.
 // 4. Set this constant to the new version.
-static constexpr int BOARD_DOWNGRADE_COVERED = 20261031;
+static constexpr int BOARD_DOWNGRADE_COVERED = 20261217;
 
 // The footprint library format these rules were reviewed against. It moves independently of the
 // board format, so it needs its own gate.
-static constexpr int FOOTPRINT_LIB_DOWNGRADE_COVERED = 20261031;
+static constexpr int FOOTPRINT_LIB_DOWNGRADE_COVERED = 20261217;
 
 
 static bool isEllipse( const BOARD_ITEM* aItem )
@@ -2770,7 +2771,7 @@ static std::vector<BOARD_RULE> boardRules()
           _( "Drill chart tables and drill map symbols are removed from the fabrication drawings. Holes are kept." ),
           countDrillDrawings, dropDrillDrawings },
         { VER_DRILL_DRAWINGS, DOWNGRADE_BUCKET::DROP, _( "Drill symbol configuration" ),
-          _( "Drill symbol assignments and display settings are removed. Holes are unchanged." ),
+          _( "Drill symbol assignments, display settings and hole tolerances are removed. Holes are unchanged." ),
           countDrillSymbolConfiguration, dropDrillSymbolConfiguration },
         { VER_LINKED_PLACEMENT, DOWNGRADE_BUCKET::DROP, _( "Linked placement rule areas" ),
           _( "Links between placement rule areas and their saved repeat layout options are removed. "
@@ -3144,6 +3145,8 @@ static constexpr DATED_TOKEN BOARD_TOKENS[] = {
     { "drill_chart", VER_DRILL_DRAWINGS },
     { "drill_map", VER_DRILL_DRAWINGS },
     { "drill_symbol_profile", VER_DRILL_DRAWINGS },
+    { "tolerance", VER_DRILL_TOLERANCE },
+    { "non_plated", VER_DRILL_TOLERANCE },
     { "stackup_table", VER_STACKUP_TABLE },
     { "kicad_footprint_lib", VER_FP_LIB_HEADER },
     { "link", VER_LINKED_PLACEMENT },

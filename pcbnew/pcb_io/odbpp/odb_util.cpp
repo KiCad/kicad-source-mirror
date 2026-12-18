@@ -595,16 +595,20 @@ ODB_DRILL_TOOLS::ODB_DRILL_TOOLS( const wxString& aUnits, const wxString& aThick
 
 
 void ODB_DRILL_TOOLS::AddDrillTool( const ODB_FORMAT& aFormat, const wxString& aType, int aDiameter,
-                                    const wxString& aType2 )
+                                    const wxString& aType2, const std::optional<DRILL_TOLERANCE>& aTolerance )
 {
     // ODB++ tools use microns or mils, the same scale as symbol sizes
     wxString size = ODB::SymDouble2String( aFormat, aDiameter );
+
+    // MIN_TOL is the allowed shrink and MAX_TOL the allowed growth, both as positive sizes
+    wxString minTol = aTolerance ? ODB::SymDouble2String( aFormat, aTolerance->m_Minus ) : wxString( wxT( "0" ) );
+    wxString maxTol = aTolerance ? ODB::SymDouble2String( aFormat, aTolerance->m_Plus ) : wxString( wxT( "0" ) );
 
     // NUM names a physical drill bit, so a size that recurs across holes reuses its tool
     for( const TOOLS& existing : m_tools )
     {
         if( existing.m_type == aType && existing.m_type2 == aType2
-            && existing.m_drillSize == size )
+            && existing.m_drillSize == size && existing.m_minTol == minTol && existing.m_maxTol == maxTol )
         {
             return;
         }
@@ -616,6 +620,8 @@ void ODB_DRILL_TOOLS::AddDrillTool( const ODB_FORMAT& aFormat, const wxString& a
     tool.m_type2 = aType2;
     tool.m_finishSize = size;
     tool.m_drillSize = size;
+    tool.m_minTol = minTol;
+    tool.m_maxTol = maxTol;
 
     m_tools.push_back( tool );
 }

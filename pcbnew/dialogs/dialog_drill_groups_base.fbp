@@ -209,6 +209,84 @@
                     <property name="maxlength">0</property>
                   </object>
                 </object>
+                <object class="sizeritem" expanded="true">
+                  <property name="border">5</property>
+                  <property name="flag">wxALIGN_CENTER_VERTICAL|wxRIGHT|wxLEFT</property>
+                  <property name="proportion">0</property>
+                  <object class="wxStaticText" expanded="true">
+                    <property name="id">wxID_ANY</property>
+                    <property name="label">Tolerance:</property>
+                    <property name="name">m_toleranceLabel</property>
+                    <property name="tooltip">Tolerance of the drilled diameter for holes of this size and plating. Leave both fields empty to use the board default for the plating class. A blank field next to a filled one counts as zero.</property>
+                    <property name="wrap">-1</property>
+                  </object>
+                </object>
+                <object class="sizeritem" expanded="true">
+                  <property name="border">5</property>
+                  <property name="flag">wxEXPAND</property>
+                  <property name="proportion">0</property>
+                  <object class="wxBoxSizer" expanded="true">
+                    <property name="name">bTolerance</property>
+                    <property name="orient">wxHORIZONTAL</property>
+                  <object class="sizeritem" expanded="true">
+                    <property name="border">5</property>
+                    <property name="flag">wxALIGN_CENTER_VERTICAL|wxRIGHT|wxLEFT</property>
+                    <property name="proportion">0</property>
+                    <object class="wxStaticText" expanded="true">
+                      <property name="id">wxID_ANY</property>
+                      <property name="label">+</property>
+                      <property name="name">m_tolPlusLabel</property>
+                      <property name="wrap">-1</property>
+                    </object>
+                  </object>
+                  <object class="sizeritem" expanded="true">
+                    <property name="border">5</property>
+                    <property name="flag">wxALIGN_CENTER_VERTICAL|wxRIGHT</property>
+                    <property name="proportion">1</property>
+                    <object class="wxTextCtrl" expanded="true">
+                      <property name="id">wxID_ANY</property>
+                      <property name="name">m_tolPlusCtrl</property>
+                      <property name="tooltip">Allowed oversize of the drilled diameter</property>
+                      <property name="value" />
+                      <property name="maxlength">0</property>
+                    </object>
+                  </object>
+                  <object class="sizeritem" expanded="true">
+                    <property name="border">5</property>
+                    <property name="flag">wxALIGN_CENTER_VERTICAL|wxRIGHT|wxLEFT</property>
+                    <property name="proportion">0</property>
+                    <object class="wxStaticText" expanded="true">
+                      <property name="id">wxID_ANY</property>
+                      <property name="label">-</property>
+                      <property name="name">m_tolMinusLabel</property>
+                      <property name="wrap">-1</property>
+                    </object>
+                  </object>
+                  <object class="sizeritem" expanded="true">
+                    <property name="border">5</property>
+                    <property name="flag">wxALIGN_CENTER_VERTICAL|wxRIGHT</property>
+                    <property name="proportion">1</property>
+                    <object class="wxTextCtrl" expanded="true">
+                      <property name="id">wxID_ANY</property>
+                      <property name="name">m_tolMinusCtrl</property>
+                      <property name="tooltip">Allowed undersize of the drilled diameter</property>
+                      <property name="value" />
+                      <property name="maxlength">0</property>
+                    </object>
+                  </object>
+                  <object class="sizeritem" expanded="true">
+                    <property name="border">5</property>
+                    <property name="flag">wxALIGN_CENTER_VERTICAL</property>
+                    <property name="proportion">0</property>
+                    <object class="wxStaticText" expanded="true">
+                      <property name="id">wxID_ANY</property>
+                      <property name="label">mm</property>
+                      <property name="name">m_tolUnits</property>
+                      <property name="wrap">-1</property>
+                    </object>
+                  </object>
+                  </object>
+                </object>
               </object>
             </object>
             <object class="sizeritem" expanded="true">

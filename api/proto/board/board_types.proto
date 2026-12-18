@@ -1701,6 +1701,7 @@ enum DrillChartColumnId
   DCC_BACKDRILL_STUB = 10;
   DCC_ASPECT_RATIO = 11;
   DCC_DESCRIPTION = 12;
+  DCC_TOLERANCE = 13;
 }
 
 // Since: 11.0

@@ -118,6 +118,11 @@ void DRILL_CHART_MODEL::Build( const BOARD& aBoard, const std::vector<DRILL_SPAN
                         group.m_BottomTented = op.m_BottomTented;
                         group.m_FrontPostMachining = op.m_FrontPostMachining;
                         group.m_BackPostMachining = op.m_BackPostMachining;
+                        group.m_Tolerance = m_profile.ToleranceFor( op );
+                    }
+                    else if( m_profile.ToleranceFor( op ) != group.m_Tolerance )
+                    {
+                        group.m_ToleranceVaries = true;
                     }
 
                     group.m_OperationCount++;

@@ -231,6 +231,25 @@ wxString protectionText( const DRILL_CHART_GROUP& aGroup )
 }
 
 
+wxString toleranceText( const DRILL_CHART_GROUP& aGroup, GENERATED_TABLE_UNITS aUnits, int aPrecision )
+{
+    // A row that merges classes cannot quote one value unless the board states the same for each
+    if( aGroup.m_ToleranceVaries )
+        return wxT( "VARIES" );
+
+    const std::optional<DRILL_TOLERANCE>& tol = aGroup.m_Tolerance;
+
+    if( !tol )
+        return wxT( "UNSPECIFIED" );
+
+    if( tol->m_Plus == tol->m_Minus )
+        return wxT( "\u00B1" ) + FormatGeneratedTableLength( tol->m_Plus, aUnits, aPrecision );
+
+    return wxString::Format( wxT( "+%s / -%s" ), FormatGeneratedTableLength( tol->m_Plus, aUnits, aPrecision ),
+                             FormatGeneratedTableLength( tol->m_Minus, aUnits, aPrecision ) );
+}
+
+
 wxString symbolText( const DRILL_CHART_GROUP& aGroup, GENERATED_TABLE_UNITS aUnits, int aPrecision )
 {
     switch( aGroup.m_Symbol.m_MarkMode )
@@ -373,6 +392,10 @@ std::unique_ptr<GENERATED_TABLE_CONTENT> PCB_DRILL_CHART::generate( const BOARD&
 
             case DRILL_CHART_COLUMN_ID::DESCRIPTION:
                 text = group.m_Symbol.m_Description;
+                break;
+
+            case DRILL_CHART_COLUMN_ID::TOLERANCE:
+                text = toleranceText( group, m_units, m_precision );
                 break;
             }
 

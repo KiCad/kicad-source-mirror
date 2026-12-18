@@ -90,6 +90,14 @@ private:
 
     void showDetail( int aRow );
 
+    /**
+     * A size override means one diameter of one plating class, so a row that merges sizes or classes, or
+     * drills a backdrill, has nothing to attach it to.
+     */
+    bool toleranceEditable( const DRILL_CHART_GROUP& aGroup ) const;
+
+    void onToleranceEdited( wxCommandEvent& aEvent );
+
     const DRILL_CHART_GROUP* selectedGroup() const;
 
     PCB_EDIT_FRAME* m_frame;
@@ -108,6 +116,8 @@ private:
 
     bool m_reloadPending;
 
+    UNIT_BINDER m_tolPlus;
+    UNIT_BINDER m_tolMinus;
 };
 
 #endif // DIALOG_DRILL_GROUPS_H

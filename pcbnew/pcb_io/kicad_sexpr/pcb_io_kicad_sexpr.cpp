@@ -744,6 +744,29 @@ void PCB_IO_KICAD_SEXPR::formatDrillSymbolProfile( const BOARD_DESIGN_SETTINGS& 
     m_out->Print( "(width %s)", formatInternalUnits( profile.GetSymbolWidth() ).c_str() );
     KICAD_FORMAT::FormatBool( m_out, "freeze_assignments", profile.GetFreezeAssignments() );
 
+    if( profile.GetPlatedTolerance() || profile.GetNonPlatedTolerance() || !profile.ToleranceOverrides().empty() )
+    {
+        m_out->Print( "(tolerance" );
+
+        for( const auto& [token, tol] : { std::pair{ "plated", profile.GetPlatedTolerance() },
+                                          std::pair{ "non_plated", profile.GetNonPlatedTolerance() } } )
+        {
+            if( tol )
+            {
+                m_out->Print( "(%s %s %s)", token, formatInternalUnits( tol->m_Plus ).c_str(),
+                              formatInternalUnits( tol->m_Minus ).c_str() );
+            }
+        }
+
+        for( const auto& [key, tol] : profile.ToleranceOverrides() )
+        {
+            m_out->Print( "(drill %s %s %s %s)", key.first ? "non_plated" : "plated",
+                          formatInternalUnits( key.second ).c_str(), formatInternalUnits( tol.m_Plus ).c_str(),
+                          formatInternalUnits( tol.m_Minus ).c_str() );
+        }
+
+        m_out->Print( ")" );
+    }
 
     for( const auto& [key, assignment] : profile.Assignments() )
     {

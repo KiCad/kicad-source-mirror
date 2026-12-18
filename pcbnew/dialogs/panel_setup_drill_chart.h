@@ -21,6 +21,7 @@
 #define PANEL_SETUP_DRILL_CHART_H
 
 #include <array>
+#include <optional>
 #include <utility>
 
 #include <dialogs/panel_setup_drill_chart_base.h>
@@ -48,6 +49,9 @@ public:
 
 private:
     void onEditGroups( wxCommandEvent& aEvent ) override;
+    void onApplyIpc6012( wxCommandEvent& aEvent ) override;
+
+    static void showTolerance( const std::optional<DRILL_TOLERANCE>& aTol, UNIT_BINDER& aPlus, UNIT_BINDER& aMinus );
 
     void loadSettings( const BOARD_DESIGN_SETTINGS& aSettings );
 
@@ -59,6 +63,10 @@ private:
 
     UNIT_BINDER m_symbolSize;
     UNIT_BINDER m_symbolWidth;
+    UNIT_BINDER m_platedPlus;
+    UNIT_BINDER m_platedMinus;
+    UNIT_BINDER m_nonPlatedPlus;
+    UNIT_BINDER m_nonPlatedMinus;
 };
 
 #endif // PANEL_SETUP_DRILL_CHART_H

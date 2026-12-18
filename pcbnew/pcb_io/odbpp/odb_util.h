@@ -13,6 +13,7 @@
 #include <padstack.h>
 #include <base_units.h>
 #include <drill/drill_span.h>
+#include <drill/drill_symbol_profile.h>
 #include <exporters/fab_model/fab_sections.h>
 #include <jobs/job_export_pcb_odb.h>
 #include <wx/string.h>
@@ -425,16 +426,14 @@ class ODB_DRILL_TOOLS
 public:
     struct TOOLS
     {
-        uint32_t m_num;
+        uint32_t m_num = 0;
         wxString m_type;
         wxString m_type2 = wxT( "STANDARD" );
-        uint32_t m_minTol;
-        uint32_t m_maxTol;
+        wxString m_minTol = wxT( "0" );
+        wxString m_maxTol = wxT( "0" );
         wxString m_bit = wxEmptyString;
         wxString m_finishSize;
         wxString m_drillSize;
-
-        TOOLS() : m_num( 0 ), m_minTol( 0 ), m_maxTol( 0 ) {}
     };
 
     ODB_DRILL_TOOLS( const wxString& aUnits, const wxString& aThickness = "0",
@@ -446,9 +445,10 @@ public:
      * @param aType is the ODB++ plating class of the hole (PLATED, NON_PLATED or VIA).
      * @param aDiameter is the hole diameter in internal units.
      * @param aType2 is the ODB++ drilling method (STANDARD, LASER, BLIND, ...).
+     * @param aTolerance is the stated diameter tolerance, or nothing to leave it at zero.
      */
-    void AddDrillTool( const ODB_FORMAT& aFormat, const wxString& aType, int aDiameter,
-                        const wxString& aType2 = wxT( "STANDARD" ) );
+    void AddDrillTool( const ODB_FORMAT& aFormat, const wxString& aType, int aDiameter, const wxString& aType2,
+                       const std::optional<DRILL_TOLERANCE>& aTolerance );
 
     void GenerateFile( std::ostream& aStream );
 

@@ -27,10 +27,34 @@
 #include <vector>
 
 #include <kiid.h>
+#include <algorithm>
+#include <climits>
+#include <cstdlib>
 #include <math/vector2d.h>
 #include <wx/string.h>
 
 struct DRILL_OPERATION;
+
+
+/**
+ * Allowed deviation of a drilled diameter, both as positive magnitudes in internal units.
+ */
+struct DRILL_TOLERANCE
+{
+    int m_Plus = 0;
+    int m_Minus = 0;
+
+    bool operator==( const DRILL_TOLERANCE& aOther ) const = default;
+
+    /// Entered values may carry a sign. Empty or zero both ways states nothing, so there is no tolerance
+    static std::optional<DRILL_TOLERANCE> FromEntry( int aPlus, int aMinus )
+    {
+        // The clamp keeps abs defined for a field that saturated at INT_MIN
+        const DRILL_TOLERANCE tol{ std::abs( std::max( aPlus, -INT_MAX ) ), std::abs( std::max( aMinus, -INT_MAX ) ) };
+
+        return tol == DRILL_TOLERANCE{} ? std::nullopt : std::optional( tol );
+    }
+};
 
 
 /**
@@ -110,6 +134,38 @@ public:
     void SetFreezeAssignments( bool aFreeze ) { m_freezeAssignments = aFreeze; }
 
     /**
+     * Board wide tolerance for each class of hole, unset until the user states one. KiCad does not
+     * invent a fabrication requirement, so an unset class stays unspecified on the chart.
+     */
+    const std::optional<DRILL_TOLERANCE>& GetPlatedTolerance() const { return m_platedTolerance; }
+    void SetPlatedTolerance( const std::optional<DRILL_TOLERANCE>& aTol ) { m_platedTolerance = aTol; }
+
+    const std::optional<DRILL_TOLERANCE>& GetNonPlatedTolerance() const { return m_nonPlatedTolerance; }
+    void SetNonPlatedTolerance( const std::optional<DRILL_TOLERANCE>& aTol ) { m_nonPlatedTolerance = aTol; }
+
+    /// A tolerance stated for one drilled diameter of one hole class
+    using TOLERANCE_KEY = std::pair<bool, int>;
+
+    const std::map<TOLERANCE_KEY, DRILL_TOLERANCE>& ToleranceOverrides() const { return m_toleranceOverrides; }
+
+    std::optional<DRILL_TOLERANCE> GetToleranceOverride( bool aNotPlated, int aDiameter ) const;
+
+    /// Pass nullopt to fall back to the class default again
+    void SetToleranceOverride( bool aNotPlated, int aDiameter, const std::optional<DRILL_TOLERANCE>& aTol );
+
+    /// The size override if there is one, else the class default
+    std::optional<DRILL_TOLERANCE> ToleranceFor( bool aNotPlated, int aDiameter ) const;
+
+    /**
+     * The tolerance a hole reports to the chart and the fabrication exports. A backdrill is never
+     * covered, as the plated and non-plated values describe finished holes.
+     */
+    std::optional<DRILL_TOLERANCE> ToleranceFor( const DRILL_OPERATION& aOperation ) const;
+
+    /// IPC-6012 Class 2, +/-0.076 mm plated and +/-0.050 mm non-plated
+    void ApplyIpc6012Class2();
+
+    /**
      * Stable identity for a group under the currently enabled keys.
      *
      * Built from nanometre integers and copper ordinals rather than layer names, so renaming
@@ -144,6 +200,11 @@ private:
     int                       m_symbolSize;
     int                       m_symbolWidth;
     bool                      m_freezeAssignments;
+
+    std::optional<DRILL_TOLERANCE> m_platedTolerance;
+    std::optional<DRILL_TOLERANCE> m_nonPlatedTolerance;
+
+    std::map<TOLERANCE_KEY, DRILL_TOLERANCE> m_toleranceOverrides;
 
     std::map<std::string, DRILL_SYMBOL_ASSIGNMENT> m_assignments;
 };

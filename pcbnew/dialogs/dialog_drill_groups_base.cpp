@@ -101,6 +101,40 @@ DIALOG_DRILL_GROUPS_BASE::DIALOG_DRILL_GROUPS_BASE( wxWindow* parent, wxWindowID
 	m_descriptionCtrl = new wxTextCtrl( sbDetail->GetStaticBox(), wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize, 0 );
 	fgDetail->Add( m_descriptionCtrl, 0, wxEXPAND, 5 );
 
+	m_toleranceLabel = new wxStaticText( sbDetail->GetStaticBox(), wxID_ANY, _("Tolerance:"), wxDefaultPosition, wxDefaultSize, 0 );
+	m_toleranceLabel->Wrap( -1 );
+	m_toleranceLabel->SetToolTip( _("Tolerance of the drilled diameter for holes of this size and plating. Leave both fields empty to use the board default for the plating class. A blank field next to a filled one counts as zero.") );
+
+	fgDetail->Add( m_toleranceLabel, 0, wxALIGN_CENTER_VERTICAL|wxRIGHT|wxLEFT, 5 );
+
+	wxBoxSizer* bTolerance;
+	bTolerance = new wxBoxSizer( wxHORIZONTAL );
+
+	m_tolPlusLabel = new wxStaticText( sbDetail->GetStaticBox(), wxID_ANY, _("+"), wxDefaultPosition, wxDefaultSize, 0 );
+	m_tolPlusLabel->Wrap( -1 );
+	bTolerance->Add( m_tolPlusLabel, 0, wxALIGN_CENTER_VERTICAL|wxRIGHT|wxLEFT, 5 );
+
+	m_tolPlusCtrl = new wxTextCtrl( sbDetail->GetStaticBox(), wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize, 0 );
+	m_tolPlusCtrl->SetToolTip( _("Allowed oversize of the drilled diameter") );
+
+	bTolerance->Add( m_tolPlusCtrl, 1, wxALIGN_CENTER_VERTICAL|wxRIGHT, 5 );
+
+	m_tolMinusLabel = new wxStaticText( sbDetail->GetStaticBox(), wxID_ANY, _("-"), wxDefaultPosition, wxDefaultSize, 0 );
+	m_tolMinusLabel->Wrap( -1 );
+	bTolerance->Add( m_tolMinusLabel, 0, wxALIGN_CENTER_VERTICAL|wxRIGHT|wxLEFT, 5 );
+
+	m_tolMinusCtrl = new wxTextCtrl( sbDetail->GetStaticBox(), wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize, 0 );
+	m_tolMinusCtrl->SetToolTip( _("Allowed undersize of the drilled diameter") );
+
+	bTolerance->Add( m_tolMinusCtrl, 1, wxALIGN_CENTER_VERTICAL|wxRIGHT, 5 );
+
+	m_tolUnits = new wxStaticText( sbDetail->GetStaticBox(), wxID_ANY, _("mm"), wxDefaultPosition, wxDefaultSize, 0 );
+	m_tolUnits->Wrap( -1 );
+	bTolerance->Add( m_tolUnits, 0, wxALIGN_CENTER_VERTICAL, 5 );
+
+
+	fgDetail->Add( bTolerance, 0, wxEXPAND, 5 );
+
 
 	sbDetail->Add( fgDetail, 0, wxEXPAND|wxALL, 5 );
 

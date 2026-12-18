@@ -54,6 +54,10 @@ struct DRILL_CHART_GROUP
     bool     m_IsSlot = false;
     bool     m_NotPlated = false;
 
+    // Plating and operation only split rows when the profile groups by them, so members can disagree
+    std::optional<DRILL_TOLERANCE> m_Tolerance;
+    bool                           m_ToleranceVaries = false;
+
     PCB_LAYER_ID   m_TopLayer = F_Cu;
     PCB_LAYER_ID   m_BottomLayer = B_Cu;
     DRILL_OP_KIND  m_Kind = DRILL_OP_KIND::PRIMARY_DRILL;
