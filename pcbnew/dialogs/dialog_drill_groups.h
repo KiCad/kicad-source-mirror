@@ -96,7 +96,7 @@ private:
      */
     bool toleranceEditable( const DRILL_CHART_GROUP& aGroup ) const;
 
-    void onToleranceEdited( wxCommandEvent& aEvent );
+    void onToleranceEdited( wxFocusEvent& aEvent );
 
     const DRILL_CHART_GROUP* selectedGroup() const;
 
