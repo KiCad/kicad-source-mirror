@@ -41,9 +41,11 @@ const wxString& GetLibIdForbiddenChars()
 
 const wxString& getLibFilenameForbiddenChars( bool aUserReadable )
 {
-    // Filenames additionally forbid these path and format characters, which a LIB_ID name
-    // is allowed to contain.
-    static const wxString chars = GetLibIdForbiddenChars() + wxS( "%$/" );
+    // Filenames additionally forbid these path and format characters, which a LIB_ID name is
+    // allowed to contain.
+    // Note: '?', '|' and '*' are OK on POSIX, but Windows gets cranky about them, and we want
+    // our files to be cross-platform.
+    static const wxString chars = GetLibIdForbiddenChars() + wxS( "%$/?|*" );
     static const wxString invalidCharsReadable = wxT( "< > \" \\ : tab return linefeed % $ /" );
 
     if( aUserReadable )
