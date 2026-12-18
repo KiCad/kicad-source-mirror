@@ -291,6 +291,7 @@ int GLOBAL_EDIT_TOOL::ZonesManager( const TOOL_EVENT& aEvent )
     commit.Push( _( "Zone Manager" ), SKIP_CONNECTIVITY );
 
     board->BuildConnectivity();
+    board->OnRatsnestChanged();
 
     if( TOOL_MANAGER* manager = GetManager() )
         manager->PostEvent( EVENTS::ConnectivityChangedEvent );
