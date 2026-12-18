@@ -206,6 +206,9 @@ static POINT mapPt( const VECTOR2I& pt, FOOTPRINT* aFootprint )
  */
 static bool isRoundKeepout( PAD* aPad )
 {
+    if( !aPad->IsRoundDrill() )
+        return false;
+
     std::vector<PCB_LAYER_ID> layers = aPad->Padstack().UniqueLayers();
 
     // Any layer with real copper makes this a pad, not a keepout.  An empty padstack passes
@@ -214,7 +217,7 @@ static bool isRoundKeepout( PAD* aPad )
 
     for( PCB_LAYER_ID layer : layers )
     {
-        if( !aPad->IsRound( layer )|| aPad->GetDrillSize().x < aPad->GetSize( layer ).x )
+        if( !aPad->IsRound( layer ) || aPad->GetDrillSize().x < aPad->GetSize( layer ).x )
             swallowedByHole = false;
     }
 
