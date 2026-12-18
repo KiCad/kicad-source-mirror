@@ -541,7 +541,7 @@ BOOST_FIXTURE_TEST_CASE( DRCZoneFillNestedInOtherNetFill, DRC_REGRESSION_TEST_FI
                     shorted = true;
             } );
 
-    bds.m_DRCEngine->RunTests( EDA_UNITS::MM, true, false );
+    bds.m_DRCEngine->RunTests( EDA_UNITS::MM, true, false, nullptr );
 
     BOOST_CHECK( shorted );
 }

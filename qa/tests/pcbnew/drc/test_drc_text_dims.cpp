@@ -116,7 +116,7 @@ BOOST_FIXTURE_TEST_CASE( DRCTextDimsProgressWithOutlineFont, DRC_TEXT_DIMS_FIXTU
     PHASE_PROGRESS_RECORDER reporter( wxT( "Checking text dimensions and mirroring..." ) );
 
     bds.m_DRCEngine->SetProgressReporter( &reporter );
-    bds.m_DRCEngine->RunTests( EDA_UNITS::MM, true, false );
+    bds.m_DRCEngine->RunTests( EDA_UNITS::MM, true, false, nullptr );
 
     BOOST_REQUIRE( !reporter.m_progress.empty() );
 
@@ -166,7 +166,7 @@ BOOST_FIXTURE_TEST_CASE( DRCTextDimsSkipsTextlessItems, DRC_TEXT_DIMS_FIXTURE )
                     textless++;
             } );
 
-    bds.m_DRCEngine->RunTests( EDA_UNITS::MM, true, false );
+    bds.m_DRCEngine->RunTests( EDA_UNITS::MM, true, false, nullptr );
 
     BOOST_CHECK_GT( flagged, 0 );
     BOOST_CHECK_EQUAL( textless, 0 );
