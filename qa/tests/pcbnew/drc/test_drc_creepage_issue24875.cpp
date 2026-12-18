@@ -111,8 +111,8 @@ BOOST_FIXTURE_TEST_CASE( CreepageOverlappingCapsIssue24875, DRC_CREEPAGE_ISSUE24
     for( double actual : actuals )
     {
         BOOST_TEST_MESSAGE( wxString::Format( "partial: actual = %.4f mm", actual ) );
-        BOOST_CHECK_MESSAGE( actual > 3.0 && actual < 4.0,
-                             "Creepage should wrap the merged slot end (actual " << actual << " mm)" );
+        BOOST_CHECK_MESSAGE( actual > 3.0 && actual < 4.0, "Creepage should wrap the merged slot end (actual "
+                                                           << actual << " mm)" );
     }
 }
 
@@ -128,8 +128,8 @@ BOOST_FIXTURE_TEST_CASE( CreepageFullyRoundedCapIssue24875, DRC_CREEPAGE_ISSUE24
     for( double actual : actuals )
     {
         BOOST_TEST_MESSAGE( wxString::Format( "fullround: actual = %.4f mm", actual ) );
-        BOOST_CHECK_MESSAGE( actual > 3.0 && actual < 4.5,
-                             "Creepage should wrap the merged slot end (actual " << actual << " mm)" );
+        BOOST_CHECK_MESSAGE( actual > 3.0 && actual < 4.5, "Creepage should wrap the merged slot end (actual "
+                                                           << actual << " mm)" );
     }
 }
 
@@ -145,7 +145,7 @@ BOOST_FIXTURE_TEST_CASE( CreepageCapOverStraightIssue24875, DRC_CREEPAGE_ISSUE24
     for( double actual : actuals )
     {
         BOOST_TEST_MESSAGE( wxString::Format( "capstraight: actual = %.4f mm", actual ) );
-        BOOST_CHECK_MESSAGE( actual > 2.0 && actual < 2.6,
-                             "Cap-over-straight creepage should stay correct (actual " << actual << " mm)" );
+        BOOST_CHECK_MESSAGE( actual > 2.0 && actual < 2.6, "Cap-over-straight creepage should stay correct (actual "
+                                                           << actual << " mm)" );
     }
 }

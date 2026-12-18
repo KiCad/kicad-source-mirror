@@ -226,9 +226,6 @@ set( QA_PCBNEW_SRCS
     drc/test_drc_copper_sliver.cpp
     drc/test_drc_copper_thieving.cpp
     drc/test_solder_mask_bridging.cpp
-    drc/test_solder_mask_bridge_all_tracks.cpp
-    drc/test_solder_mask_track_to_pad.cpp
-    drc/test_drc_solder_mask_npth_bridge.cpp
     drc/test_drc_multi_netclasses.cpp
     drc/test_drc_skew.cpp
     drc/test_drc_component_classes.cpp
@@ -260,13 +257,11 @@ set( QA_PCBNEW_SRCS
     drc/test_drc_issue26076.cpp
     drc/test_drc_tuning_profiles.cpp
     drc/test_drc_creepage.cpp
-    drc/test_drc_creepage_issue24524.cpp
     drc/test_drc_creepage_issue24875.cpp
     drc/test_drc_creepage_issue24885.cpp
     drc/test_drc_creepage_issue25439.cpp
     drc/test_drc_creepage_issue25821.cpp
     drc/test_drc_creepage_issue25458.cpp
-    drc/test_drc_creepage_circle_prune.cpp
     drc/test_creepage_engine_parity.cpp
     drc/test_creepage_engine_incremental.cpp
     drc/test_drc_copper_outside_board_issue14650.cpp

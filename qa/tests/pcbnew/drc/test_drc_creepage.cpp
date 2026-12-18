@@ -94,10 +94,10 @@ BOOST_FIXTURE_TEST_CASE( CreepageHVvsGND, DRC_CREEPAGE_TEST_FIXTURE )
 
     bds.m_DRCEngine->ClearViolationHandler();
 
-    BOOST_TEST_MESSAGE( wxString::Format( "Found %d creepage violations", (int) violations.size() ) );
+    BOOST_TEST_MESSAGE( "Found " << violations.size() << " creepage violations" );
 
-    for( const auto& v : violations )
-        BOOST_TEST_MESSAGE( wxString::Format( "  Violation: %s", v->GetErrorMessage( false ) ) );
+    for( const std::shared_ptr<DRC_ITEM>& v : violations )
+        BOOST_TEST_MESSAGE( "  Violation: " << v->GetErrorMessage( false ) );
 
     // The board has HV and GND netclass traces ~3.25mm apart. The custom rule requires
     // 8mm creepage between HV and GND netclasses, so at least one violation must be detected.
@@ -140,11 +140,10 @@ BOOST_FIXTURE_TEST_CASE( CreepageMalformedEdge, DRC_CREEPAGE_TEST_FIXTURE )
 
     bds.m_DRCEngine->ClearViolationHandler();
 
-    BOOST_TEST_MESSAGE( wxString::Format( "Found %d creepage violations (malformed edge)",
-                                          (int) violations.size() ) );
+    BOOST_TEST_MESSAGE( "Found " << violations.size() << " creepage violations (malformed edge)" );
 
-    for( const auto& v : violations )
-        BOOST_TEST_MESSAGE( wxString::Format( "  Violation: %s", v->GetErrorMessage( false ) ) );
+    for( const std::shared_ptr<DRC_ITEM>& v : violations )
+        BOOST_TEST_MESSAGE( "  Violation: " << v->GetErrorMessage( false ) );
 
     // Same board geometry as CreepageHVvsGND but with an extra malformed Edge.Cuts line.
     // The creepage DRC must still detect violations even when the board outline is invalid.
@@ -254,7 +253,7 @@ BOOST_FIXTURE_TEST_CASE( CreepageIgnoresRuleAreas, DRC_CREEPAGE_TEST_FIXTURE )
 
     for( const std::shared_ptr<DRC_ITEM>& item : violations )
     {
-        BOOST_TEST_MESSAGE( wxString::Format( "  Violation: %s", item->GetErrorMessage( false ) ) );
+        BOOST_TEST_MESSAGE( "  Violation: " << item->GetErrorMessage( false ) );
 
         for( const KIID& id : { item->GetMainItemID(), item->GetAuxItemID() } )
         {
@@ -265,13 +264,12 @@ BOOST_FIXTURE_TEST_CASE( CreepageIgnoresRuleAreas, DRC_CREEPAGE_TEST_FIXTURE )
         }
     }
 
-    BOOST_CHECK_MESSAGE( ruleAreaHits == 0,
-                         wxString::Format( "%d creepage violations name the rule area as a violating item. A "
-                                           "rule area is a boundary, not copper.",
-                                           ruleAreaHits ) );
+    BOOST_CHECK_MESSAGE( ruleAreaHits == 0, wxString::Format( "%d creepage violations name the rule area as a "
+                                                              "violating item. A rule area is a boundary, not copper.",
+                                                              ruleAreaHits ) );
 
-    BOOST_CHECK_MESSAGE( violations.empty(),
-                         wxString::Format( "Expected no creepage violations, got %d.", (int) violations.size() ) );
+    BOOST_CHECK_MESSAGE( violations.empty(), wxString::Format( "Expected no creepage violations, got %d.",
+                                                               (int) violations.size() ) );
 }
 
 
@@ -376,10 +374,10 @@ BOOST_FIXTURE_TEST_CASE( CreepageAroundSlotIssue20480, DRC_CREEPAGE_TEST_FIXTURE
 
     bds.m_DRCEngine->ClearViolationHandler();
 
-    BOOST_TEST_MESSAGE( wxString::Format( "Found %d creepage violations", (int) violations.size() ) );
+    BOOST_TEST_MESSAGE( "Found " << violations.size() << " creepage violations" );
 
-    for( const auto& v : violations )
-        BOOST_TEST_MESSAGE( wxString::Format( "  Violation: %s", v->GetErrorMessage( false ) ) );
+    for( const std::shared_ptr<DRC_ITEM>& v : violations )
+        BOOST_TEST_MESSAGE( "  Violation: " << v->GetErrorMessage( false ) );
 
     // The board has pads with netclasses L and N separated by a slot. The custom rule
     // requires 10mm creepage. The actual creepage around the slot is ~5mm, so the DRC
@@ -413,12 +411,10 @@ BOOST_FIXTURE_TEST_CASE( CreepagePerformanceIssue21482, DRC_CREEPAGE_TEST_FIXTUR
     BOOST_REQUIRE_MESSAGE( m_board, "Failed to load board issue21482" );
 
     // Count board elements for reporting
-    int trackCount = m_board->Tracks().size();
+    int trackCount = (int) m_board->Tracks().size();
     int padCount = 0;
     for( FOOTPRINT* fp : m_board->Footprints() )
-        padCount += fp->Pads().size();
-
-    BOOST_TEST_MESSAGE( wxString::Format( "Board has %d tracks and %d pads", trackCount, padCount ) );
+        padCount += (int) fp->Pads().size();
 
     std::vector<DRC_ITEM>  violations;
     BOARD_DESIGN_SETTINGS& bds = m_board->GetDesignSettings();
@@ -450,7 +446,7 @@ BOOST_FIXTURE_TEST_CASE( CreepagePerformanceIssue21482, DRC_CREEPAGE_TEST_FIXTUR
     }
     catch( const std::exception& e )
     {
-        BOOST_ERROR( wxString::Format( "DRC creepage exception: %s", e.what() ) );
+        BOOST_ERROR( "DRC creepage exception: " << e.what() );
         return;
     }
 
@@ -458,7 +454,7 @@ BOOST_FIXTURE_TEST_CASE( CreepagePerformanceIssue21482, DRC_CREEPAGE_TEST_FIXTUR
     double elapsedSeconds = std::chrono::duration<double>( end - start ).count();
 
     BOOST_TEST_MESSAGE( wxString::Format( "DRC creepage completed in %.2f seconds", elapsedSeconds ) );
-    BOOST_TEST_MESSAGE( wxString::Format( "Found %d creepage violations", (int) violations.size() ) );
+    BOOST_TEST_MESSAGE( "Found " << violations.size() << " creepage violations" );
 
     // Clear the violation handler
     bds.m_DRCEngine->ClearViolationHandler();
@@ -491,8 +487,9 @@ BOOST_FIXTURE_TEST_CASE( CreepagePerformanceIssue21482, DRC_CREEPAGE_TEST_FIXTUR
     else if( std::getenv( "KICAD_ENABLE_DRC_PERFORMANCE_QA" ) != nullptr )
     {
         // On local machines, enforce the timeout constraint
-        BOOST_CHECK_MESSAGE( elapsedSeconds < 20.0,
-                             wxString::Format( "Creepage DRC too slow: %.2f seconds (target: <20s)", elapsedSeconds ) );
+        BOOST_CHECK_MESSAGE( elapsedSeconds < 20.0, wxString::Format( "Creepage DRC too slow: %.2f seconds (target: "
+                                                                      "< 20s)",
+                                                                      elapsedSeconds ) );
     }
 
     // Performance tier feedback
@@ -590,14 +587,14 @@ BOOST_FIXTURE_TEST_CASE( CreepageNPTHSlotIssue23389, DRC_CREEPAGE_TEST_FIXTURE )
 
     bds.m_DRCEngine->ClearViolationHandler();
 
-    BOOST_TEST_MESSAGE( wxString::Format( "Found %d creepage violations", (int) violations.size() ) );
+    BOOST_TEST_MESSAGE( "Found " << violations.size() << " creepage violations" );
 
     double maxActual = 0.0;
 
-    for( const auto& v : violations )
+    for( const std::shared_ptr<DRC_ITEM>& v : violations )
     {
         wxString msg = v->GetErrorMessage( false );
-        BOOST_TEST_MESSAGE( wxString::Format( "  Violation: %s", msg ) );
+        BOOST_TEST_MESSAGE( "  Violation: " << msg );
 
         // Extract the reported actual distance from "actual X.XXXX mm"
         int pos = msg.Find( "actual " );
@@ -706,8 +703,7 @@ BOOST_FIXTURE_TEST_CASE( CreepagePathStartPointIssue23576, DRC_CREEPAGE_TEST_FIX
     {
         const ViolationInfo& vi = violations[i];
 
-        BOOST_TEST_MESSAGE( wxString::Format( "Violation %zu: %s", i,
-                                              vi.item->GetErrorMessage( false ) ) );
+        BOOST_TEST_MESSAGE( "Violation " << i << ": " << vi.item->GetErrorMessage( false ) );
         BOOST_TEST_MESSAGE( wxString::Format( "  Pos: (%.4f, %.4f) mm, shapes: %d",
                                               vi.pos.x / 1e6, vi.pos.y / 1e6,
                                               (int) vi.errorLegendShapes.size() ) );
@@ -792,8 +788,8 @@ BOOST_FIXTURE_TEST_CASE( CreepagePathStartPointIssue23576, DRC_CREEPAGE_TEST_FIX
                     BOOST_TEST_MESSAGE( wxString::Format( "  %s at (%.4f, %.4f): dist to anchor centerline=%d (hw=%d)",
                                                           label,
                                                           pt.x / 1e6, pt.y / 1e6,
-
-                                                          distToAnchor, anchorHalfWidth ) );
+                                                          distToAnchor,
+                                                          anchorHalfWidth ) );
 
                     BOOST_CHECK_MESSAGE( std::abs( distToAnchor - anchorHalfWidth ) <= tolerance,
                                          wxString::Format( "Violation %zu %s: path endpoint is %d nm from anchor "
@@ -914,10 +910,10 @@ BOOST_FIXTURE_TEST_CASE( CreepageRoundedRectSlotIssue23578, DRC_CREEPAGE_TEST_FI
 
     bds.m_DRCEngine->ClearViolationHandler();
 
-    BOOST_TEST_MESSAGE( wxString::Format( "Found %d creepage violations", (int) violations.size() ) );
+    BOOST_TEST_MESSAGE( "Found " << violations.size() << " creepage violations" );
 
-    for( const auto& v : violations )
-        BOOST_TEST_MESSAGE( wxString::Format( "  Violation: %s", v->GetErrorMessage( false ) ) );
+    for( const std::shared_ptr<DRC_ITEM>& v : violations )
+        BOOST_TEST_MESSAGE( "  Violation: " << v->GetErrorMessage( false ) );
 
     // The board has a rounded rectangle slot (gr_rect with radius=0.5mm, effectively a
     // stadium shape) on Edge.Cuts, with Sitove-class traces within 5mm creepage distance
@@ -967,10 +963,10 @@ BOOST_FIXTURE_TEST_CASE( CreepageBezierSlotIssue23658, DRC_CREEPAGE_TEST_FIXTURE
 
     bds.m_DRCEngine->ClearViolationHandler();
 
-    BOOST_TEST_MESSAGE( wxString::Format( "Found %d creepage violations", (int) violations.size() ) );
+    BOOST_TEST_MESSAGE( "Found " << violations.size() << " creepage violations" );
 
-    for( const auto& v : violations )
-        BOOST_TEST_MESSAGE( wxString::Format( "  Violation: %s", v->GetErrorMessage( false ) ) );
+    for( const std::shared_ptr<DRC_ITEM>& v : violations )
+        BOOST_TEST_MESSAGE( "  Violation: " << v->GetErrorMessage( false ) );
 
     // Bezier curves close one side of the slot that separates two capacitor pads.
     // With the creepage graph ignoring BEZIER shapes, the shortest path from one pad
@@ -1064,7 +1060,7 @@ BOOST_FIXTURE_TEST_CASE( CreepageTwoNPTHSlotsIssue24523, DRC_CREEPAGE_TEST_FIXTU
 
     bds.m_DRCEngine->ClearViolationHandler();
 
-    BOOST_TEST_MESSAGE( wxString::Format( "Found %d creepage violations", (int) violations.size() ) );
+    BOOST_TEST_MESSAGE( "Found " << violations.size() << " creepage violations" );
 
     double shortestActual = std::numeric_limits<double>::max();
 
@@ -1081,19 +1077,20 @@ BOOST_FIXTURE_TEST_CASE( CreepageTwoNPTHSlotsIssue24523, DRC_CREEPAGE_TEST_FIXTU
 
     // The two nets violate the 5 mm rule because the true surface path that winds
     // around the two NPTH slots is only ~3 mm. The path search must find it.
-    BOOST_REQUIRE_MESSAGE( !violations.empty(),
-                           "No creepage violation reported; the path search failed to find the ~3 mm route "
-                           "winding around the two NPTH slots and overestimated the creepage distance." );
+    BOOST_REQUIRE_MESSAGE( !violations.empty(), "No creepage violation reported; the path search failed to find the "
+                                                "~3 mm route winding around the two NPTH slots and overestimated the "
+                                                "creepage distance." );
 
     BOOST_TEST_MESSAGE( wxString::Format( "Shortest reported creepage actual: %.4f mm", shortestActual ) );
 
     // A violation is only emitted when the computed distance is below the 5 mm rule, so any
     // reported actual is already < 5 mm. Guard against a future regression that lets a grossly
     // overestimated (but still sub-5 mm) path through: the real path is ~3 mm.
-    BOOST_CHECK_MESSAGE( shortestActual < 4.0,
-                         wxString::Format( "Shortest reported creepage %.4f mm is far longer than the true "
-                                           "~3 mm winding path, indicating the search is still missing the "
-                                           "shortest route around the two slots.", shortestActual ) );
+    BOOST_CHECK_MESSAGE( shortestActual < 4.0, wxString::Format( "Shortest reported creepage %.4f mm is far longer "
+                                                                 "than the true ~3 mm winding path, indicating the "
+                                                                 "search is still missing the shortest route around "
+                                                                 "the two slots.",
+                                                                 shortestActual ) );
 }
 
 
@@ -1151,13 +1148,13 @@ BOOST_FIXTURE_TEST_CASE( CreepageRuleAreaConditionIssue24853, DRC_CREEPAGE_TEST_
 
     bds.m_DRCEngine->ClearViolationHandler();
 
-    BOOST_TEST_MESSAGE( wxString::Format( "Found %d creepage violations", (int) creepageViolations.size() ) );
+    BOOST_TEST_MESSAGE( "Found " << creepageViolations.size() << " creepage violations" );
 
     for( const ViolationInfo& vi : creepageViolations )
         BOOST_TEST_MESSAGE( wxString::Format( "  layer=%d rule=%s", vi.layer, vi.rule ) );
 
-    BOOST_REQUIRE_MESSAGE( !creepageViolations.empty(),
-                           "Expected a creepage violation between the two tracks inside the area" );
+    BOOST_REQUIRE_MESSAGE( !creepageViolations.empty(), "Expected a creepage violation between the two tracks inside "
+                                                        "the area" );
 
     // Both conductors cross the 'forcreepage' area, so every creepage violation between them
     // must resolve from the in-area rule 'creep'. The complementary 'creep2' rule requires both
@@ -1166,11 +1163,10 @@ BOOST_FIXTURE_TEST_CASE( CreepageRuleAreaConditionIssue24853, DRC_CREEPAGE_TEST_
     // placeholders.
     for( const ViolationInfo& vi : creepageViolations )
     {
-        BOOST_CHECK_MESSAGE( vi.rule == wxT( "creep" ),
-                             wxString::Format( "Creepage violation resolved from rule '%s'; the conductors are "
-                                               "inside 'forcreepage' so it must resolve from 'creep'. Rule-area "
-                                               "conditions are being ignored for creepage.",
-                                               vi.rule ) );
+        BOOST_CHECK_MESSAGE( vi.rule == wxT( "creep" ), "Creepage violation resolved from rule '" << vi.rule << "'; "
+                                                        "the conductors are inside 'forcreepage' so it must resolve "
+                                                        "from 'creep'. Rule-area conditions are being ignored for "
+                                                        "creepage." );
     }
 }
 
@@ -1227,14 +1223,14 @@ BOOST_FIXTURE_TEST_CASE( CreepageSlotCornerIssue24597, DRC_CREEPAGE_TEST_FIXTURE
         std::string msg = v->GetErrorMessage( false ).ToStdString();
         std::smatch m;
 
-        BOOST_REQUIRE_MESSAGE( std::regex_search( msg, m, actualRe ),
-                               "Could not parse creepage distance from: " << msg );
+        BOOST_REQUIRE_MESSAGE( std::regex_search( msg, m, actualRe ), "Could not parse creepage distance from: "
+                                                                      << msg );
 
         double actual = std::stod( m[1].str() );
         BOOST_TEST_MESSAGE( wxString::Format( "creepage actual = %.4f mm", actual ) );
 
-        BOOST_CHECK_MESSAGE( actual > 2.78, "Creepage path cut across the slot (actual "
-                                                    << actual << " mm <= 2.78 mm); it should wrap both corner arcs" );
+        BOOST_CHECK_MESSAGE( actual > 2.78, "Creepage path cut across the slot (actual " << actual
+                                            << " mm <= 2.78 mm); it should wrap both corner arcs" );
     }
 }
 
@@ -1308,7 +1304,7 @@ BOOST_FIXTURE_TEST_CASE( CreepageRotatedRectPadIssue24543, DRC_CREEPAGE_TEST_FIX
 
     bds.m_DRCEngine->ClearViolationHandler();
 
-    BOOST_TEST_MESSAGE( wxString::Format( "Found %d creepage violations", (int) violations.size() ) );
+    BOOST_TEST_MESSAGE( "Found " << violations.size() << " creepage violations" );
 
     // Locate the C4 pads to drive the geometric assertions.
     PAD* pad1 = nullptr;
@@ -1341,8 +1337,8 @@ BOOST_FIXTURE_TEST_CASE( CreepageRotatedRectPadIssue24543, DRC_CREEPAGE_TEST_FIX
                 return mod < 0.01 || mod > 89.99;
             };
 
-    BOOST_REQUIRE_MESSAGE( !isOrthogonal( pad1 ) || !isOrthogonal( pad2 ),
-                           "Expected at least one C4 pad to be rotated off-axis" );
+    BOOST_REQUIRE_MESSAGE( !isOrthogonal( pad1 ) || !isOrthogonal( pad2 ), "Expected at least one C4 pad to be "
+                                                                           "rotated off-axis" );
 
     const ViolationInfo* c4Violation = nullptr;
 
@@ -1456,17 +1452,17 @@ BOOST_FIXTURE_TEST_CASE( CreepageRotatedRectPadIssue24543, DRC_CREEPAGE_TEST_FIX
     // Before the fix the rotated pad contributes no copper anchor, so the path endpoint
     // nearest that pad lands on the NPTH hole boundary instead - tens of mm of copper
     // distance away, but right on the hole.
-    BOOST_CHECK_MESSAGE( closestToPad1 < 0.05,
-                         wxString::Format( "Creepage path endpoint nearest C4 pad1 is %.4f mm from the pad "
-                                           "copper outline; it should anchor on the copper. dist-to-hole=%.4f mm",
-                                           closestToPad1,
-                                           distToNearestHoleMM( anchor1 ) ) );
+    BOOST_CHECK_MESSAGE( closestToPad1 < 0.05, wxString::Format( "Creepage path endpoint nearest C4 pad1 is %.4f mm "
+                                                                 "from the pad copper outline; it should anchor on "
+                                                                 "the copper. dist-to-hole=%.4f mm",
+                                                                 closestToPad1,
+                                                                 distToNearestHoleMM( anchor1 ) ) );
 
-    BOOST_CHECK_MESSAGE( closestToPad2 < 0.05,
-                         wxString::Format( "Creepage path endpoint nearest C4 pad2 is %.4f mm from the pad "
-                                           "copper outline; it should anchor on the copper. dist-to-hole=%.4f mm",
-                                           closestToPad2,
-                                           distToNearestHoleMM( anchor2 ) ) );
+    BOOST_CHECK_MESSAGE( closestToPad2 < 0.05, wxString::Format( "Creepage path endpoint nearest C4 pad2 is %.4f mm "
+                                                                 "from the pad copper outline; it should anchor on "
+                                                                 "the copper. dist-to-hole=%.4f mm",
+                                                                 closestToPad2,
+                                                                 distToNearestHoleMM( anchor2 ) ) );
 
     // The path must reach the copper of BOTH pads. The #24543 signature is that the rotated
     // pad contributes no copper anchor at all, so its endpoint snaps onto the NPTH hole edge
@@ -1556,7 +1552,7 @@ BOOST_FIXTURE_TEST_CASE( CreepageRoundedSlotIssue24544, DRC_CREEPAGE_TEST_FIXTUR
 
     bds.m_DRCEngine->ClearViolationHandler();
 
-    BOOST_TEST_MESSAGE( wxString::Format( "Found %d creepage violations", (int) violations.size() ) );
+    BOOST_TEST_MESSAGE( "Found " << violations.size() << " creepage violations" );
 
     // Recover the rounded-rectangle slot geometry from Edge.Cuts. The repro draws the slot
     // as a gr_rect with a positive corner radius. We use the geometry directly (rather than a
@@ -1607,16 +1603,17 @@ BOOST_FIXTURE_TEST_CASE( CreepageRoundedSlotIssue24544, DRC_CREEPAGE_TEST_FIXTUR
     slotPoly.Append( x1 + r, y1 );
     slotPoly.Append( x2 - r, y1 );
 
-    auto appendArc = [&]( const VECTOR2I& aCenter, const EDA_ANGLE& aStart, const EDA_ANGLE& aEnd )
-    {
-        VECTOR2I  startPt( aCenter.x + KiROUND( r * aStart.Cos() ),
-                           aCenter.y + KiROUND( r * aStart.Sin() ) );
-        SHAPE_ARC realArc( aCenter, startPt, aEnd - aStart, 0 );
-        SHAPE_LINE_CHAIN chain = realArc.ConvertToPolyline( ERR );
+    auto appendArc =
+            [&]( const VECTOR2I& aCenter, const EDA_ANGLE& aStart, const EDA_ANGLE& aEnd )
+            {
+                VECTOR2I  startPt( aCenter.x + KiROUND( r * aStart.Cos() ),
+                                   aCenter.y + KiROUND( r * aStart.Sin() ) );
+                SHAPE_ARC realArc( aCenter, startPt, aEnd - aStart, 0 );
+                SHAPE_LINE_CHAIN chain = realArc.ConvertToPolyline( ERR );
 
-        for( int i = 0; i < chain.PointCount(); ++i )
-            slotPoly.Append( chain.CPoint( i ) );
-    };
+                for( int i = 0; i < chain.PointCount(); ++i )
+                    slotPoly.Append( chain.CPoint( i ) );
+            };
 
     // Right-side end cap: from (x2-r, y1) sweeping to (x2-r, y2) through (x2, y1+r)..(x2, y2-r).
     appendArc( { x2 - r, y1 + r }, EDA_ANGLE( -90.0, DEGREES_T ), EDA_ANGLE( 0.0, DEGREES_T ) );
@@ -1667,8 +1664,8 @@ BOOST_FIXTURE_TEST_CASE( CreepageRoundedSlotIssue24544, DRC_CREEPAGE_TEST_FIXTUR
                 return mod < 0.01 || mod > 89.99;
             };
 
-    BOOST_REQUIRE_MESSAGE( !isOrthogonal( pad1 ) || !isOrthogonal( pad2 ),
-                           "Expected at least one C4 pad to be rotated off-axis" );
+    BOOST_REQUIRE_MESSAGE( !isOrthogonal( pad1 ) || !isOrthogonal( pad2 ), "Expected at least one C4 pad to be "
+                                                                           "rotated off-axis" );
 
     const ViolationInfo* slotViolation = nullptr;
 
@@ -1796,9 +1793,8 @@ BOOST_FIXTURE_TEST_CASE( CreepageRoundedSlotIssue24544, DRC_CREEPAGE_TEST_FIXTUR
         }
     }
 
-    BOOST_CHECK_MESSAGE( wrapsRoundedCorner,
-                         "Creepage path does not run flush against a rounded corner of the slot; it is not "
-                         "respecting the slot's curved boundary." );
+    BOOST_CHECK_MESSAGE( wrapsRoundedCorner, "Creepage path does not run flush against a rounded corner of the slot; "
+                                             "it is not respecting the slot's curved boundary." );
 }
 
 
@@ -1997,9 +1993,9 @@ BOOST_FIXTURE_TEST_CASE( CreepageNPTHBetweenPadsIssue24286, DRC_CREEPAGE_TEST_FI
         }
     }
 
-    BOOST_CHECK_MESSAGE( pathLeavesDirectLine,
-                         "Creepage path between C4 pads stays on the centre line of the NPTH slot, "
-                         "indicating it cuts through the slot interior instead of going around it." );
+    BOOST_CHECK_MESSAGE( pathLeavesDirectLine, "Creepage path between C4 pads stays on the centre line of the "
+                                               "NPTH slot, indicating it cuts through the slot interior instead "
+                                               "of going around it." );
 
     // The actual surface creepage between two THT pads centred on a 4mm x 1mm NPTH slot
     // must be appreciably longer than the centre-to-centre distance. A direct-through-slot
@@ -2008,12 +2004,12 @@ BOOST_FIXTURE_TEST_CASE( CreepageNPTHBetweenPadsIssue24286, DRC_CREEPAGE_TEST_FI
     // (~1 mm) plus an arc length. Require the reported distance to exceed the direct
     // centre-to-centre distance (with a small margin) as a coarse sanity check on the
     // routing geometry.
-    BOOST_CHECK_MESSAGE( pathLen >= directDist - 0.1,
-                         wxString::Format( "Reported creepage path length %.4f mm is shorter than the "
-                                           "pad-centre to pad-centre distance %.4f mm, which is impossible "
-                                           "for a path that routes around the NPTH slot.",
-                                           pathLen,
-                                           directDist ) );
+    BOOST_CHECK_MESSAGE( pathLen >= directDist - 0.1, wxString::Format( "Reported creepage path length %.4f mm is "
+                                                                        "shorter than the pad-centre to pad-centre "
+                                                                        "distance %.4f mm, which is impossible for "
+                                                                        "a path that routes around the NPTH slot.",
+                                                                        pathLen,
+                                                                        directDist ) );
 
     // Parse the violation message's reported "actual N.NNNN mm" and verify it lies in the
     // expected range. Before the fix the creepage validator rejected legitimate tangent
@@ -2025,8 +2021,7 @@ BOOST_FIXTURE_TEST_CASE( CreepageNPTHBetweenPadsIssue24286, DRC_CREEPAGE_TEST_FI
     double   reportedActual = 0.0;
     int      actualPos = errMsg.Find( wxT( "actual " ) );
 
-    BOOST_REQUIRE_MESSAGE( actualPos != wxNOT_FOUND,
-                           wxString::Format( "Could not find 'actual' in error message: %s", errMsg ) );
+    BOOST_REQUIRE_MESSAGE( actualPos != wxNOT_FOUND, "Could not find 'actual' in error message: " << errMsg );
 
     wxString tail = errMsg.Mid( actualPos + 7 );
     int      spacePos = tail.Find( ' ' );
@@ -2034,12 +2029,177 @@ BOOST_FIXTURE_TEST_CASE( CreepageNPTHBetweenPadsIssue24286, DRC_CREEPAGE_TEST_FI
     if( spacePos != wxNOT_FOUND )
         tail = tail.Left( spacePos );
 
-    BOOST_REQUIRE_MESSAGE( tail.ToDouble( &reportedActual ),
-                           wxString::Format( "Could not parse reported actual from '%s'", tail ) );
+    BOOST_REQUIRE_MESSAGE( tail.ToDouble( &reportedActual ), "Could not parse reported actual from: " << tail );
 
-    BOOST_CHECK_MESSAGE( reportedActual < 4.0,
-                         wxString::Format( "Reported creepage actual %.4f mm exceeds 4 mm; this indicates "
-                                           "the validator is still falling back to arc-endpoint connections "
-                                           "instead of tangent-on-arc paths.",
-                                           reportedActual ) );
+    BOOST_CHECK_MESSAGE( reportedActual < 4.0, wxString::Format( "Reported creepage actual %.4f mm exceeds 4 mm; this "
+                                                                 "indicates the validator is still falling back to "
+                                                                 "arc-endpoint connections instead of tangent-on-arc "
+                                                                 "paths.",
+                                                                 reportedActual ) );
+}
+
+
+/**
+ * Regression test for the early rejection in CU_SHAPE_CIRCLE::Paths( const BE_SHAPE_CIRCLE& ).
+ * The path that must clear the target is the external tangent sqrt(dist^2 - R2^2) - R1 outside
+ * the hole, or the radial gap R2 - dist - R1 inside it. Both are shorter than the centre
+ * distance. These cases put the centres beyond the target and the surfaces inside it, where a
+ * prune on the centre distance drops the pair.
+ */
+namespace
+{
+    // Callers select a side by index, so a reachable pair always yields both tangents
+    constexpr size_t TANGENTS_PER_PAIR = 2;
+}
+
+
+BOOST_AUTO_TEST_CASE( CreepageCircleToHoleKeepsReachableTangent )
+{
+    const double R1 = pcbIUScale.mmToIU( 0.1 );
+    const int    R2 = pcbIUScale.mmToIU( 10.0 );
+    const int    dist = pcbIUScale.mmToIU( 10.2 );
+    const double maxWeight = pcbIUScale.mmToIU( 9.0 );
+
+    const double expectedWeight = sqrt( (double) dist * dist - (double) R2 * R2 ) - R1;
+
+    // Outside the hole, centres beyond the target, tangent inside it
+    BOOST_REQUIRE_GT( dist, R2 );
+    BOOST_REQUIRE_GT( dist, maxWeight );
+    BOOST_REQUIRE_LT( expectedWeight, maxWeight );
+
+    CU_SHAPE_CIRCLE copper( VECTOR2I( 0, 0 ), R1 );
+    BE_SHAPE_CIRCLE hole( VECTOR2I( dist, 0 ), R2 );
+
+    std::vector<PATH_CONNECTION> paths = copper.Paths( hole, maxWeight, maxWeight * maxWeight );
+
+    BOOST_REQUIRE_EQUAL( paths.size(), TANGENTS_PER_PAIR );
+
+    for( const PATH_CONNECTION& pc : paths )
+        BOOST_CHECK_CLOSE( pc.weight, expectedWeight, 0.1 );
+}
+
+
+BOOST_AUTO_TEST_CASE( CreepageCircleInsideHoleKeepsRadialGap )
+{
+    const double R1 = pcbIUScale.mmToIU( 0.1 );
+    const int    R2 = pcbIUScale.mmToIU( 10.0 );
+    const int    dist = pcbIUScale.mmToIU( 9.0 );
+    const double maxWeight = pcbIUScale.mmToIU( 6.0 );
+
+    const double expectedWeight = R2 - dist - R1;
+
+    // Inside the hole, centres beyond the target, radial gap inside it
+    BOOST_REQUIRE_LE( dist, R2 );
+    BOOST_REQUIRE_GT( dist, maxWeight );
+    BOOST_REQUIRE_LT( expectedWeight, maxWeight );
+
+    CU_SHAPE_CIRCLE copper( VECTOR2I( 0, 0 ), R1 );
+    BE_SHAPE_CIRCLE hole( VECTOR2I( dist, 0 ), R2 );
+
+    std::vector<PATH_CONNECTION> paths = copper.Paths( hole, maxWeight, maxWeight * maxWeight );
+
+    BOOST_REQUIRE_EQUAL( paths.size(), TANGENTS_PER_PAIR );
+
+    for( const PATH_CONNECTION& pc : paths )
+        BOOST_CHECK_CLOSE( pc.weight, expectedWeight, 0.1 );
+}
+
+
+/**
+ * Regression test for issue #24524: creepage DRC computed an incorrect path
+ * around the rounded end of a fully-rounded (stadium) rectangle slot on
+ * Edge.Cuts. A horizontal stadium models its rounded ends as semicircular
+ * caps; if a cap is swept over the inner half of its circle it bulges into the
+ * slot instead of away from it, and the creepage path then cuts through the
+ * wrong side of the rounded end.
+ *
+ * These tests drive the two production code paths that consume the cap
+ * geometry: SegmentIntersectsBoard (validates candidate paths) and
+ * CREEPAGE_GRAPH::TransformEdgeToCreepShapes (builds the boundary arcs the
+ * graph routes around). Both must place the caps on the outer side.
+ */
+namespace
+{
+    // Build a horizontal stadium slot: 20 mm wide, 2 mm tall, 1 mm corner radius.
+    // The left cap is centered at (1, 1) mm and the right cap at (19, 1) mm.
+    PCB_SHAPE MakeHorizontalStadium()
+    {
+        PCB_SHAPE slot( nullptr, SHAPE_T::RECTANGLE );
+
+        slot.SetStart( VECTOR2I( 0, 0 ) );
+        slot.SetEnd( VECTOR2I( pcbIUScale.mmToIU( 20 ), pcbIUScale.mmToIU( 2 ) ) );
+        slot.SetCornerRadius( pcbIUScale.mmToIU( 1 ) );
+
+        return slot;
+    }
+}
+
+
+// A path segment crossing the outer apex of a cap must be reported as crossing
+// the board edge (return value false), while a segment grazing the inner half
+// of the same circle stays inside the slot and must read as clear (true).
+BOOST_AUTO_TEST_CASE( CreepageStadiumCapsBlockOuterSide )
+{
+    PCB_SHAPE                       slot = MakeHorizontalStadium();
+    std::vector<BOARD_ITEM*>        edges = { &slot };
+    std::vector<const BOARD_ITEM*>  dontTest;
+
+    const int oneMM = pcbIUScale.mmToIU( 1 );
+    const int halfMM = pcbIUScale.mmToIU( 0.5 );
+
+    // Left cap apex sits at (0, 1) mm. A horizontal probe through it must be blocked.
+    VECTOR2I leftOuterA( -halfMM, oneMM );
+    VECTOR2I leftOuterB( halfMM, oneMM );
+    BOOST_CHECK( !SegmentIntersectsBoard( leftOuterA, leftOuterB, edges, dontTest, 0 ) );
+
+    // Right cap apex sits at (20, 1). A horizontal probe through it must be blocked.
+    VECTOR2I rightOuterA( pcbIUScale.mmToIU( 19.5 ), oneMM );
+    VECTOR2I rightOuterB( pcbIUScale.mmToIU( 20.5 ), oneMM );
+    BOOST_CHECK( !SegmentIntersectsBoard( rightOuterA, rightOuterB, edges, dontTest, 0 ) );
+
+    // A probe across the inner half of the left cap's circle (around (2, 1)) lies
+    // inside the slot, away from any real boundary, so it must read as clear. A cap
+    // mistakenly swept over the inner half would model a boundary here and block it.
+    VECTOR2I innerA( pcbIUScale.mmToIU( 1.5 ), oneMM );
+    VECTOR2I innerB( pcbIUScale.mmToIU( 2.5 ), oneMM );
+    BOOST_CHECK( SegmentIntersectsBoard( innerA, innerB, edges, dontTest, 0 ) );
+}
+
+
+// The decomposition feeding the routing graph must emit two cap arcs whose
+// swept midpoints fall on the outer side of each cap center.
+BOOST_AUTO_TEST_CASE( CreepageStadiumCapsArcOutward )
+{
+    BOARD          board;
+    CREEPAGE_GRAPH graph( board );
+    PCB_SHAPE      slot = MakeHorizontalStadium();
+
+    graph.m_boardEdge.push_back( &slot );
+    graph.TransformEdgeToCreepShapes();
+
+    std::vector<CREEP_SHAPE*> arcs;
+
+    for( const std::unique_ptr<CREEP_SHAPE>& shape : graph.m_shapeCollection )
+    {
+        if( shape && shape->GetType() == CREEP_SHAPE::TYPE::ARC )
+            arcs.push_back( shape.get() );
+    }
+
+    BOOST_REQUIRE_EQUAL( arcs.size(), 2u );
+
+    const int oneMM = pcbIUScale.mmToIU( 1 );
+
+    for( CREEP_SHAPE* arc : arcs )
+    {
+        VECTOR2I  center = arc->GetPos();
+        EDA_ANGLE midAngle = ( arc->GetStartAngle() + arc->GetEndAngle() ) / 2.0;
+        double    apexX = center.x + arc->GetRadius() * midAngle.Cos();
+
+        BOOST_CHECK_EQUAL( arc->GetRadius(), oneMM );
+
+        if( center.x < pcbIUScale.mmToIU( 10 ) )
+            BOOST_CHECK_LT( apexX, center.x ); // left cap bulges left
+        else
+            BOOST_CHECK_GT( apexX, center.x ); // right cap bulges right
+    }
 }
