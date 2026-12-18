@@ -730,14 +730,14 @@ void PCB_EDIT_FRAME::ExportFootprintsToLibrary( bool aStoreInNewLib )
     if( aStoreInNewLib )
     {
         wxFileName fn = CreateNewLibrary( _( "New Footprint Library" ), Prj().GetRString( PROJECT::PCB_LIB_PATH ) );
-        wxString   libName = fn.GetPath();
+        nickname = fn.GetName();
 
-        if( libName.IsEmpty() )
+        if( nickname.IsEmpty() )
         {
             DisplayError( this, _( "A library must be specified." ) );
             return;
         }
-        else if( LIB_ID::FixIllegalLibNicknameChars( libName ) != UTF8( libName ) )
+        else if( LIB_ID::FixIllegalLibNicknameChars( nickname ) != UTF8( nickname ) )
         {
             DisplayError( this, wxString::Format( _( "Library name may not contain '%s'." ),
                                                   GetLibNicknameForbiddenCharsForDisplay() ) );
@@ -745,7 +745,6 @@ void PCB_EDIT_FRAME::ExportFootprintsToLibrary( bool aStoreInNewLib )
         }
 
         Prj().SetRString( PROJECT::PCB_LIB_PATH, fn.GetPath() );
-        nickname = fn.GetName();
         map = IsOK( this, _( "Update footprints on board to refer to new library?" ) );
     }
     else
