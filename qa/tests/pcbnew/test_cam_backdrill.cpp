@@ -154,6 +154,31 @@ BOOST_AUTO_TEST_CASE( ExcellonToolAttributesUseGerberDrillFunctions )
 }
 
 
+BOOST_AUTO_TEST_CASE( GerberPadBackdrillUsesBackDrillFunction )
+{
+    std::unique_ptr<BOARD> board = KI_TEST::RequireBoardFromPcbnewQAData( "odbpp/pad_backdrill.kicad_pcb" );
+
+    KI_TEST::SCOPED_TEMP_DIR dir( wxT( "gerber_pad_backdrill" ) );
+    std::vector<wxString>    created = ExportGerberDrill( *board, dir );
+    bool                     found = false;
+
+    for( const wxString& name : created )
+    {
+        if( !name.Contains( wxT( "Backdrill" ) ) || !name.EndsWith( wxT( "-drl.gbr" ) ) )
+            continue;
+
+        std::ifstream stream( std::filesystem::path( name.ToStdString() ), std::ios::binary );
+        std::string   contents( std::istreambuf_iterator<char>{ stream }, std::istreambuf_iterator<char>{} );
+
+        found = true;
+        BOOST_CHECK( contents.find( "TA.AperFunction,BackDrill" ) != std::string::npos );
+        BOOST_CHECK( contents.find( "TA.AperFunction,ComponentDrill" ) == std::string::npos );
+    }
+
+    BOOST_CHECK( found );
+}
+
+
 BOOST_AUTO_TEST_CASE( GerberNpthHolesUseMechanicalDrillFunction )
 {
     std::unique_ptr<BOARD> board = KI_TEST::RequireBoardFromPcbnewQAData( "odbpp/pad_roles.kicad_pcb" );

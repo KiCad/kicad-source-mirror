@@ -404,7 +404,11 @@ int GERBER_WRITER::createDrillFile( wxString& aFullFilename, bool aIsNpth,
             last_item_is_via = false;
             const PAD* pad = dyn_cast<const PAD*>( hole_descr.m_SourceItem );
 
-            if( pad->GetAttribute() == PAD_ATTRIB::NPTH )
+            if( hole_descr.IsBackdrill() )
+            {
+                gbr_metadata.SetApertureAttrib( GBR_APERTURE_METADATA::GBR_APERTURE_ATTRIB_BACKDRILL );
+            }
+            else if( pad->GetAttribute() == PAD_ATTRIB::NPTH )
             {
                 gbr_metadata.SetApertureAttrib( hole_descr.m_IsSlot
                                     ? GBR_APERTURE_METADATA::GBR_APERTURE_ATTRIB_MECHANICAL_OBLONG_DRILL
