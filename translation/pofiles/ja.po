@@ -16,7 +16,7 @@ msgstr ""
 "Project-Id-Version: kicad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-17 16:09+0300\n"
-"PO-Revision-Date: 2026-12-17 08:10+0000\n"
+"PO-Revision-Date: 2026-12-18 13:51+0000\n"
 "Last-Translator: 2tama3 <2tama3@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/kicad/v10/ja/>\n"
 "Language: ja\n"
@@ -9119,7 +9119,7 @@ msgstr "シートの背景"
 
 #: common/layer_id.cpp:96
 msgid "Sheet names"
-msgstr "シート名"
+msgstr "用紙の名前"
 
 #: common/layer_id.cpp:97
 msgid "Sheet fields"
@@ -11627,7 +11627,7 @@ msgstr "データシート フィールドは %s 文字を含むことができ�
 #: common/validators.cpp:371
 #, c-format
 msgid "The sheet name cannot contain %s character(s)."
-msgstr "シート名は %s 文字を含むことができません。"
+msgstr "用紙の名前は %s 文字を含むことができません。"
 
 #: common/validators.cpp:375
 #, c-format
@@ -19092,7 +19092,7 @@ msgstr ""
 #: eeschema/eeschema_jobs_handler.cpp:582
 #: eeschema/eeschema_jobs_handler.cpp:933
 msgid "Warning: duplicate sheet names.\n"
-msgstr "警告: 重複したニックネーム.\n"
+msgstr "警告: 重複した用紙の名前\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:506
 msgid "Unknown netlist format.\n"
@@ -19398,7 +19398,7 @@ msgstr ""
 
 #: eeschema/erc/erc.cpp:2189
 msgid "Checking sheet names..."
-msgstr "シート名を確認中..."
+msgstr "用紙の名前を確認中..."
 
 #: eeschema/erc/erc.cpp:2196
 msgid "Checking conflicts..."
@@ -19480,7 +19480,7 @@ msgstr "その他"
 
 #: eeschema/erc/erc_item.cpp:47
 msgid "Duplicate sheet names within a given sheet"
-msgstr "与えられたシートの中でシート名が重複している"
+msgstr "与えられた用紙の中で用紙の名前が重複している"
 
 #: eeschema/erc/erc_item.cpp:51
 msgid "Symbol pin or wire end off connection grid"
@@ -20456,7 +20456,7 @@ msgstr "完了."
 
 #: eeschema/netlist_exporters/netlist_generator.cpp:224
 msgid "Error: duplicate sheet names. Continue?"
-msgstr "エラー: シート名の重複。続けますか？"
+msgstr "エラー: 用紙の名前の重複。続けますか？"
 
 #: eeschema/picksymbol.cpp:129
 #, c-format
@@ -22116,7 +22116,7 @@ msgstr "不正なシンボル ライブラリ識別子"
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.cpp:4029
 msgid "Missing sheet name property"
-msgstr "シート名プロパティがありません"
+msgstr "用紙の名前プロパティがありません"
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr_parser.cpp:4035
 msgid "Missing sheet file property"
@@ -22638,7 +22638,7 @@ msgstr "塗りつぶしモード"
 #: pcbnew/dialogs/dialog_multichannel_generate_rule_areas.cpp:63
 #: pcbnew/zone.cpp:2021
 msgid "Sheet Name"
-msgstr "シート名"
+msgstr "用紙の名前"
 
 #: eeschema/sch_sheet.cpp:1001
 msgid "Hierarchical Path"
@@ -25908,7 +25908,7 @@ msgstr "シートピンを削除"
 
 #: eeschema/sync_sheet_pin/panel_sync_sheet_pins_base.cpp:59
 msgid "Sheet name"
-msgstr "シート名"
+msgstr "用紙の名前"
 
 #: eeschema/sync_sheet_pin/panel_sync_sheet_pins_base.cpp:69
 msgid "Add Sheet Pins"
@@ -28026,7 +28026,7 @@ msgstr "エクスポートされたシンボルにリンクするように回路
 
 #: eeschema/tools/sch_editor_control.cpp:1069
 msgid "Error: duplicate sub-sheet names found in current sheet."
-msgstr "エラー: 現在のシートにサブシート名の重複が見つかりました。"
+msgstr "エラー: 現在の用紙にサブ用紙の名前の重複が見つかりました。"
 
 #: eeschema/tools/sch_editor_control.cpp:1176
 msgid "No nets selected."
@@ -44266,7 +44266,7 @@ msgstr "フィールド値:"
 
 #: pcbnew/dialogs/panel_assign_component_classes_base.cpp:472
 msgid "Sheet name:"
-msgstr "用紙名:"
+msgstr "用紙の名前:"
 
 #: pcbnew/dialogs/panel_display_options_base.cpp:41
 msgid "Use via color for normal through hole padstacks"
@@ -47645,7 +47645,7 @@ msgstr "禁止領域の制約が満たされていません。"
 
 #: pcbnew/drc/drc_engine.cpp:1725
 msgid "Disallow constraint not met."
-msgstr "不許可の制約が満たされていません。"
+msgstr "禁止制約が満たされていません。"
 
 #: pcbnew/drc/drc_engine.cpp:1747
 msgid "Keepout layer(s) not matched."
@@ -48345,7 +48345,7 @@ msgstr "(%s 最大ギャップ %s; 現状 %s)"
 
 #: pcbnew/drc/drc_test_provider_disallow.cpp:63
 msgid "Checking keepouts & disallow constraints..."
-msgstr "禁止と不許可の制約を確認中..."
+msgstr "立ち入り禁止(キープアウト)と禁止制約を確認中..."
 
 #: pcbnew/drc/drc_test_provider_edge_clearance.cpp:178
 msgid "Silkscreen outside board edge"
@@ -49194,7 +49194,7 @@ msgstr "一つ以上の向きを選択する必要があります"
 
 #: pcbnew/drc/rule_editor/drc_re_bool_input_constraint_data.h:56
 msgid "Disallow"
-msgstr "許可しない"
+msgstr "禁止"
 
 #: pcbnew/drc/rule_editor/drc_re_condition_group_panel.cpp:49
 msgid "Where conditions match:"
@@ -55292,7 +55292,7 @@ msgstr "%s へのグループ名引数がありません。"
 #: pcbnew/pcbexpr_functions.cpp:1083
 #, c-format
 msgid "Missing sheet name argument to %s."
-msgstr "%s へのシート名引数がありません。"
+msgstr "%s への用紙の名前引数がありません。"
 
 #: pcbnew/pcbexpr_functions.cpp:1205
 #, c-format
@@ -55708,11 +55708,11 @@ msgstr "メッキなし穴から配線を開始することはできません。
 #: pcbnew/router/pns_router.cpp:275
 #, c-format
 msgid "Rule area '%s' disallows tracks."
-msgstr "ルール 領域 '%s' は配線を許可しません。"
+msgstr "ルール 領域 '%s' は配線を禁止。"
 
 #: pcbnew/router/pns_router.cpp:280
 msgid "Rule area disallows tracks."
-msgstr "ルール 領域は配線を許可しません。"
+msgstr "ルール 領域は配線を禁止。"
 
 #: pcbnew/router/pns_router.cpp:288
 msgid "Cannot start routing from a text item."
