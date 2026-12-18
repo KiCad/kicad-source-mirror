@@ -100,16 +100,16 @@ public:
     static wxString CreateLibName( const wxFileName& aFileName, const SCH_SHEET* aRootSheet );
 
 private:
-    typedef std::pair<BLOCK_ID, TERMINAL_ID> BLOCK_PIN_ID;
-    typedef std::pair<PART_ID, GATE_ID> PART_GATE_ID;
+    typedef std::pair<wxString, long>     BLOCK_PIN_ID;
+    typedef std::pair<wxString, wxString> PART_GATE_ID;
 
     /**
      * Map between a terminal ID in a symbol definition to the pin number that should
      * be imported into KiCad.
      */
-    typedef std::map<TERMINAL_ID, wxString> TERMINAL_TO_PINNUM_MAP;
+    typedef std::map<long, wxString> TERMINAL_TO_PINNUM_MAP;
 
-    typedef std::map<wxString, TERMINAL_ID> PINNUM_TO_TERMINAL_MAP;
+    typedef std::map<wxString, long> PINNUM_TO_TERMINAL_MAP;
 
     REPORTER*     m_reporter;
     SCHEMATIC*    m_schematic;
@@ -123,32 +123,32 @@ private:
      */
     VECTOR2I m_designCenter;
 
-    std::map<LAYER_ID, SCH_SHEET*>               m_sheetMap;           ///< Cadstar->KiCad Sheets
-    std::map<BLOCK_PIN_ID, SCH_HIERLABEL*>       m_sheetPinMap;        ///< Cadstar->KiCad Sheet Pins
-    std::map<PART_ID, LIB_SYMBOL*>               m_partMap;            ///< Cadstar->KiCad Parts
-    std::map<SYMBOL_ID, SCH_SYMBOL*>             m_powerSymMap;        ///< Cadstar->KiCad Power Symbols
-    std::map<wxString, LIB_SYMBOL*>              m_powerSymLibMap;     ///< NetName->KiCad Power Lib Symbol
-    std::map<SYMBOL_ID, SCH_GLOBALLABEL*>        m_globalLabelsMap;    ///< Cadstar->KiCad Global Labels
-    std::map<BUS_ID, std::shared_ptr<BUS_ALIAS>> m_busesMap;           ///< Cadstar->KiCad Buses
-    std::map<PART_ID, TERMINAL_TO_PINNUM_MAP>    m_pinNumsMap;         ///< Cadstar Part->KiCad Pin number map
-    std::map<SYMDEF_ID, PINNUM_TO_TERMINAL_MAP>  m_symDefTerminalsMap;
+    std::map<wxString, SCH_SHEET*>                 m_sheetMap;           ///< Cadstar->KiCad Sheets
+    std::map<BLOCK_PIN_ID, SCH_HIERLABEL*>         m_sheetPinMap;        ///< Cadstar->KiCad Sheet Pins
+    std::map<wxString, LIB_SYMBOL*>                m_partMap;            ///< Cadstar->KiCad Parts
+    std::map<wxString, SCH_SYMBOL*>                m_powerSymMap;        ///< Cadstar->KiCad Power Symbols
+    std::map<wxString, LIB_SYMBOL*>                m_powerSymLibMap;     ///< NetName->KiCad Power Lib Symbol
+    std::map<wxString, SCH_GLOBALLABEL*>           m_globalLabelsMap;    ///< Cadstar->KiCad Global Labels
+    std::map<wxString, std::shared_ptr<BUS_ALIAS>> m_busesMap;           ///< Cadstar->KiCad Buses
+    std::map<wxString, TERMINAL_TO_PINNUM_MAP>     m_pinNumsMap;         ///< Cadstar Part->KiCad Pin number map
+    std::map<wxString, PINNUM_TO_TERMINAL_MAP>     m_symDefTerminalsMap;
 
     /**
      * Cache storing symbol names and alternates to symdef IDs
      */
-    std::map<std::pair<wxString, wxString>, SYMDEF_ID>     m_SymDefNamesCache;
+    std::map<std::pair<wxString, wxString>, wxString>     m_SymDefNamesCache;
 
     /**
      * Cache storing symbol names (default alternate) to symdef IDs
      */
-    std::map<wxString, SYMDEF_ID>                          m_DefaultSymDefNamesCache;
+    std::map<wxString, wxString>                          m_DefaultSymDefNamesCache;
 
     /**
      * Cadstar->KiCad Lib Symbols loaded so far. Note that in CADSTAR each symbol represents just a
      * gate, so the LIB_SYMBOLs contained here are not imported directly - they are just an interim
      * step.
      */
-    std::map<SYMDEF_ID, std::unique_ptr<const LIB_SYMBOL>> m_symDefMap;
+    std::map<wxString, std::unique_ptr<const LIB_SYMBOL>> m_symDefMap;
 
     /**
      * Owns every #LIB_SYMBOL the loader allocates while loading a design. The raw pointers held
@@ -157,7 +157,7 @@ private:
     std::vector<std::unique_ptr<LIB_SYMBOL>> m_ownedSymbols;
 
     std::vector<LIB_SYMBOL*>                 m_loadedSymbols;  ///< Loaded symbols so far
-    std::map<PART_GATE_ID, SYMDEF_ID>        m_partSymbolsMap; ///< Map holding the symbols loaded so far
+    std::map<PART_GATE_ID, wxString>         m_partSymbolsMap; ///< Map holding the symbols loaded so far
                                                                ///  for a particular PART_ID and GATE_ID
 
     void loadSheets();
@@ -176,22 +176,22 @@ private:
     void copySymbolItems( LIB_SYMBOL* aSourceSym, LIB_SYMBOL* aDestSym, int aDestUnit, bool aOverrideFields = true );
 
     //Helper Functions for loading sheets
-    void loadSheetAndChildSheets( const LAYER_ID& aCadstarSheetID, const VECTOR2I& aPosition,
+    void loadSheetAndChildSheets( const wxString& aCadstarSheetID, const VECTOR2I& aPosition,
                                   const VECTOR2I& aSheetSize, const SCH_SHEET_PATH& aParentSheet );
 
-    void loadChildSheets( const LAYER_ID& aCadstarSheetID, const SCH_SHEET_PATH& aSheet );
+    void loadChildSheets( const wxString& aCadstarSheetID, const SCH_SHEET_PATH& aSheet );
 
-    std::vector<LAYER_ID> findOrphanSheets();
+    std::vector<wxString> findOrphanSheets();
 
-    int getSheetNumber( const LAYER_ID& aCadstarSheetID );
+    int getSheetNumber( const wxString& aCadstarSheetID );
 
-    void loadItemOntoKiCadSheet( const LAYER_ID& aCadstarSheetID, SCH_ITEM* aItem );
+    void loadItemOntoKiCadSheet( const wxString& aCadstarSheetID, SCH_ITEM* aItem );
 
     //Helper Functions for loading library items
-    const LIB_SYMBOL* loadSymdef( const SYMDEF_ID& aSymdefID );
+    const LIB_SYMBOL* loadSymdef( const wxString& aSymdefID );
 
-    void loadSymbolGateAndPartFields( const SYMDEF_ID& aSymdefID, const PART& aCadstarPart,
-                                      const GATE_ID& aGateID, LIB_SYMBOL* aSymbol );
+    void loadSymbolGateAndPartFields( const wxString& aSymdefID, const PART& aCadstarPart, const wxString& aGateID,
+                                      LIB_SYMBOL* aSymbol );
 
     void setFootprintOnSymbol( LIB_SYMBOL* aKiCadSymbol, const wxString& aFootprintName,
                                const wxString& aFootprintAlternate );
@@ -215,57 +215,55 @@ private:
     int getComponentOrientation( const EDA_ANGLE& aOrientAngle, EDA_ANGLE& aReturnedOrientation );
 
     //Helper functions for loading nets
-    POINT getLocationOfNetElement( const NET_SCH& aNet, const NETELEMENT_ID& aNetElementID );
+    POINT getLocationOfNetElement( const NET_SCH& aNet, const wxString& aNetElementID );
 
     wxString getNetName( const NET_SCH& aNet );
 
     //Helper functions for loading figures / graphical items
-    void loadShapeVertices( const std::vector<VERTEX>& aCadstarVertices,
-                            LINECODE_ID aCadstarLineCodeID, LAYER_ID aCadstarSheetID,
-                            SCH_LAYER_ID aKiCadSchLayerID, const VECTOR2I& aMoveVector = { 0, 0 },
+    void loadShapeVertices( const std::vector<VERTEX>& aCadstarVertices, wxString aCadstarLineCodeID,
+                            wxString aCadstarSheetID, SCH_LAYER_ID aKiCadSchLayerID,
+                            const VECTOR2I&  aMoveVector = { 0, 0 },
                             const EDA_ANGLE& aRotation = ANGLE_0,
                             const double&    aScalingFactor = 1.0,
                             const VECTOR2I&  aTransformCentre = { 0, 0 },
                             const bool&      aMirrorInvert = false );
 
-    void loadFigure( const FIGURE& aCadstarFigure, const LAYER_ID& aCadstarSheetIDOverride,
+    void loadFigure( const FIGURE& aCadstarFigure, const wxString& aCadstarSheetIDOverride,
                      SCH_LAYER_ID aKiCadSchLayerID, const VECTOR2I& aMoveVector = { 0, 0 },
                      const EDA_ANGLE& aRotation = ANGLE_0, const double& aScalingFactor = 1.0,
                      const VECTOR2I& aTransformCentre = { 0, 0 },
                      const bool&     aMirrorInvert = false );
 
     //Helper functions for loading text elements
-    void applyTextCodeIfExists( EDA_TEXT* aKiCadTextItem, const TEXTCODE_ID& aCadstarTextCodeID );
+    void applyTextCodeIfExists( EDA_TEXT* aKiCadTextItem, const wxString& aCadstarTextCodeID );
 
-    void applyTextSettings( EDA_TEXT* aKiCadTextItem,
-                            const TEXTCODE_ID& aCadstarTextCodeID,
-                            const ALIGNMENT&     aCadstarAlignment,
-                            const JUSTIFICATION& aCadstarJustification,
-                            const long long aCadstarOrientAngle = 0,
-                            bool aMirrored = false );
+    void applyTextSettings( EDA_TEXT* aKiCadTextItem, const wxString& aCadstarTextCodeID,
+                            const ALIGNMENT& aCadstarAlignment, const JUSTIFICATION& aCadstarJustification,
+                            long long aCadstarOrientAngle = 0,
+                            bool      aMirrored = false );
 
     SCH_TEXT* getKiCadSchText( const TEXT& aCadstarTextElement );
 
 
     //Helper Functions for obtaining CADSTAR elements from the parsed structures
-    SYMDEF_ID getSymDefFromName( const wxString& aSymdefName, const wxString& aSymDefAlternate );
-    bool      isAttributeVisible( const ATTRIBUTE_ID& aCadstarAttributeID );
+    wxString getSymDefFromName( const wxString& aSymdefName, const wxString& aSymDefAlternate );
+    bool     isAttributeVisible( const wxString& aCadstarAttributeID );
 
-    int            getLineThickness( const LINECODE_ID& aCadstarLineCodeID );
-    LINE_STYLE     getLineStyle( const LINECODE_ID& aCadstarLineCodeID );
-    PART           getPart( const PART_ID& aCadstarPartID );
-    ROUTECODE      getRouteCode( const ROUTECODE_ID& aCadstarRouteCodeID );
-    TEXTCODE       getTextCode( const TEXTCODE_ID& aCadstarTextCodeID );
-    int            getTextHeightFromTextCode( const TEXTCODE_ID& aCadstarTextCodeID );
-    wxString       getAttributeName( const ATTRIBUTE_ID& aCadstarAttributeID );
+    int            getLineThickness( const wxString& aCadstarLineCodeID );
+    LINE_STYLE     getLineStyle( const wxString& aCadstarLineCodeID );
+    PART           getPart( const wxString& aCadstarPartID );
+    ROUTECODE      getRouteCode( const wxString& aCadstarRouteCodeID );
+    TEXTCODE       getTextCode( const wxString& aCadstarTextCodeID );
+    int            getTextHeightFromTextCode( const wxString& aCadstarTextCodeID );
+    wxString       getAttributeName( const wxString& aCadstarAttributeID );
 
-    PART::DEFINITION::PIN getPartDefinitionPin( const PART& aCadstarPart, const GATE_ID& aGateID,
-                                                const TERMINAL_ID& aTerminalID );
+    PART::DEFINITION::PIN getPartDefinitionPin( const PART& aCadstarPart, const wxString& aGateID,
+                                                const long& aTerminalID );
 
     //Helper Functions for obtaining individual elements as KiCad elements:
     ELECTRICAL_PINTYPE getKiCadPinType( const CADSTAR_PIN_TYPE& aPinType );
 
-    int             getKiCadUnitNumberFromGate( const GATE_ID& aCadstarGateID );
+    int             getKiCadUnitNumberFromGate( const wxString& aCadstarGateID );
     SPIN_STYLE      getSpinStyle( const long long& aCadstarOrientation, bool aMirror );
     SPIN_STYLE      getSpinStyle( const EDA_ANGLE& aOrientation );
     ALIGNMENT       mirrorX( const ALIGNMENT& aCadstarAlignment );

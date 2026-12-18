@@ -160,7 +160,7 @@ public:
 
     struct LAYER : PARSER
     {
-        LAYER_ID          m_ID;
+        wxString          m_ID;
         wxString          m_Name;
         wxString          m_Description    = wxEmptyString;
         LAYER_TYPE        m_Type           = LAYER_TYPE::UNDEFINED;
@@ -168,7 +168,7 @@ public:
         PHYSICAL_LAYER_ID m_PhysicalLayer  = UNDEFINED_PHYSICAL_LAYER;    ///< If UNDEFINED, no physical layer is
                                                                           ///<   assigned (e.g. documentation and
                                                                           ///<   construction layers)
-        LAYER_ID          m_SwapLayerID    = UNDEFINED_LAYER_ID;          ///< If UNDEFINED_LAYER_ID, no swap layer
+        wxString          m_SwapLayerID;                                  ///< If empty, no swap layer
         ROUTING_BIAS      m_RoutingBias    = ROUTING_BIAS::UNBIASED;
         long              m_Thickness      = 0;                           ///< Note: Units of length are defined in
                                                                           ///<   file header
@@ -184,8 +184,8 @@ public:
     struct LAYERDEFS : PARSER
     {
         std::map<MATERIAL_ID, MATERIAL> m_Materials;
-        std::map<LAYER_ID, LAYER>       m_Layers;
-        std::vector<LAYER_ID>           m_LayerStack;
+        std::map<wxString, LAYER>       m_Layers;
+        std::vector<wxString>           m_LayerStack;
 
         void Parse( XNODE* aNode, PARSER_CONTEXT* aContext ) override;
     };
@@ -193,7 +193,7 @@ public:
 
     struct COPREASSIGN : PARSER
     {
-        LAYER_ID m_LayerID;
+        wxString m_LayerID;
         long     m_CopperWidth;
 
         void Parse( XNODE* aNode, PARSER_CONTEXT* aContext ) override;
@@ -215,7 +215,7 @@ public:
     {
         struct REASSIGN : PARSER
         {
-            LAYER_ID m_LayerID;
+            wxString m_LayerID;
             long     m_Spacing;
 
             void Parse( XNODE* aNode, PARSER_CONTEXT* aContext ) override;
@@ -297,7 +297,7 @@ public:
 
     struct PADREASSIGN : PARSER
     {
-        LAYER_ID          m_LayerID;
+        wxString          m_LayerID;
         CADSTAR_PAD_SHAPE m_Shape;
         bool              m_HasShape = false;     ///< False when the shape node was unknown and skipped
 
@@ -320,7 +320,7 @@ public:
         long              m_DrillXoffset    = 0;
         long              m_DrillYoffset    = 0;
 
-        std::map<LAYER_ID, CADSTAR_PAD_SHAPE> m_Reassigns;
+        std::map<wxString, CADSTAR_PAD_SHAPE> m_Reassigns;
 
         void Parse( XNODE* aNode, PARSER_CONTEXT* aContext ) override;
     };
@@ -328,7 +328,7 @@ public:
 
     struct VIAREASSIGN : PARSER
     {
-        LAYER_ID          m_LayerID;
+        wxString          m_LayerID;
         CADSTAR_PAD_SHAPE m_Shape;
         bool              m_HasShape = false;    ///< False when the shape node was unknown and skipped
 
@@ -346,7 +346,7 @@ public:
         long              m_DrillDiameter   = UNDEFINED_VALUE;
         long              m_DrillOversize   = UNDEFINED_VALUE;
 
-        std::map<LAYER_ID, CADSTAR_PAD_SHAPE> m_Reassigns;
+        std::map<wxString, CADSTAR_PAD_SHAPE> m_Reassigns;
 
         void Parse( XNODE* aNode, PARSER_CONTEXT* aContext ) override;
     };
@@ -366,10 +366,10 @@ public:
 
     struct SPCCLASSSPACE : PARSER
     {
-        SPACING_CLASS_ID m_SpacingClassID1;
-        SPACING_CLASS_ID m_SpacingClassID2;
-        LAYER_ID         m_LayerID; ///< Normally LAY0, which corresponds to (All Layers)
-        long             m_Spacing;
+        wxString m_SpacingClassID1;
+        wxString m_SpacingClassID2;
+        wxString m_LayerID; ///< Normally LAY0, which corresponds to (All Layers)
+        long     m_Spacing;
 
         void Parse( XNODE* aNode, PARSER_CONTEXT* aContext ) override;
     };
@@ -379,7 +379,7 @@ public:
     {
         RULESET_ID   m_ID;
         wxString     m_Name;
-        ROUTECODE_ID m_AreaRouteCodeID; ///< For assigning a net route code to a rule set. The
+        wxString     m_AreaRouteCodeID; ///< For assigning a net route code to a rule set. The
                                         ///< optimal and necked route widths from the net route code
                                         ///< will be used when routing through an area that has been
                                         ///< assigned this rule set. ("ROUCODEREF")
@@ -450,7 +450,7 @@ public:
     struct COMPONENT_COPPER : PARSER
     {
         COPPERCODE_ID       m_CopperCodeID;
-        LAYER_ID            m_LayerID;
+        wxString            m_LayerID;
         SHAPE               m_Shape; //< Uses the component's coordinate frame.
         SWAP_RULE           m_SwapRule = SWAP_RULE::BOTH;
         std::vector<PAD_ID> m_AssociatedPadIDs;
@@ -467,8 +467,8 @@ public:
     struct COMPONENT_AREA : PARSER
     {
         COMP_AREA_ID m_ID;
-        LINECODE_ID  m_LineCodeID;
-        LAYER_ID     m_LayerID;
+        wxString     m_LineCodeID;
+        wxString     m_LayerID;
         SHAPE        m_Shape;                        //< Uses the component's coordinate frame.
         SWAP_RULE    m_SwapRule = SWAP_RULE::BOTH;
 
@@ -652,14 +652,14 @@ public:
 
         struct EXTENSION_LINE : PARSER ///< Token "EXTLINE"
         {
-            LINECODE_ID m_LineCodeID;
+            wxString m_LineCodeID;
 
-            POINT       m_Start;
-            POINT       m_End;
-            long        m_Overshoot;               ///< Overshoot of the extension line past the arrow line
-            long        m_Offset;                  ///< Offset from the measurement point
-            bool        m_SuppressFirst = false;   ///< If true, excludes the first extension line (only
-                                                   ///<   shows extension line at end)
+            POINT    m_Start;
+            POINT    m_End;
+            long     m_Overshoot;               ///< Overshoot of the extension line past the arrow line
+            long     m_Offset;                  ///< Offset from the measurement point
+            bool     m_SuppressFirst = false;   ///< If true, excludes the first extension line (only
+                                                ///<   shows extension line at end)
 
             void Parse( XNODE* aNode, PARSER_CONTEXT* aContext ) override;
         };
@@ -684,18 +684,18 @@ public:
                           ///< (typically used when limited space) token=DIMENSION_EXTERNAL
             };
 
-            TYPE        m_Type;
-            LINECODE_ID m_LineCodeID;            ///< param0
-            STYLE       m_Style = STYLE::INTERNAL; ///< Subnode="DIMLINETYPE"
+            TYPE     m_Type;
+            wxString m_LineCodeID;            ///< param0
+            STYLE    m_Style = STYLE::INTERNAL; ///< Subnode="DIMLINETYPE"
 
-            POINT       m_Start;  ///< [point1]
-            POINT       m_End;    ///< [point2]
-            POINT       m_Centre; ///< Only for TYPE=ANGULARLINE [point3]
+            POINT    m_Start;  ///< [point1]
+            POINT    m_End;    ///< [point2]
+            POINT    m_Centre; ///< Only for TYPE=ANGULARLINE [point3]
 
-            long        m_LeaderAngle = UNDEFINED_VALUE; ///< Only for TYPE=LEADERLINE subnode "LEADERANG"
-            long        m_LeaderLineLength = UNDEFINED_VALUE;           ///< Only for TYPE=LEADERLINE Length of the
+            long     m_LeaderAngle = UNDEFINED_VALUE; ///< Only for TYPE=LEADERLINE subnode "LEADERANG"
+            long     m_LeaderLineLength = UNDEFINED_VALUE;           ///< Only for TYPE=LEADERLINE Length of the
                                                                         ///<   angled part of the leader line [param5]
-            long        m_LeaderLineExtensionLength = UNDEFINED_VALUE;  ///< Only for TYPE=LEADERLINE Length of the
+            long     m_LeaderLineExtensionLength = UNDEFINED_VALUE;  ///< Only for TYPE=LEADERLINE Length of the
                                                                         ///< horizontal part of the leader line [param6]
 
             static bool IsLine( XNODE* aNode );
@@ -704,7 +704,7 @@ public:
 
         TYPE           m_Type;
         DIMENSION_ID   m_ID;             ///< Some ID (doesn't seem to be used) subnode="DIMREF"
-        LAYER_ID       m_LayerID;        ///< ID on which to draw this [param1]
+        wxString       m_LayerID;        ///< ID on which to draw this [param1]
         SUBTYPE        m_Subtype;        ///< [param2]
         long           m_Precision;      ///< Number of decimal points to display in the measurement
                                          ///<   [param3]
@@ -716,7 +716,7 @@ public:
         LINE           m_Line;
         TEXT           m_Text;
         bool           m_Fixed   = false;
-        GROUP_ID       m_GroupID = wxEmptyString; ///< If not empty, this DIMENSION is part of a group
+        wxString       m_GroupID = wxEmptyString; ///< If not empty, this DIMENSION is part of a group
         REUSEBLOCKREF  m_ReuseBlockRef;
 
         static bool IsDimension( XNODE* aNode );
@@ -797,7 +797,7 @@ public:
 
     struct LIBRARY : PARSER
     {
-        std::map<SYMDEF_ID, SYMDEF_PCB> m_ComponentDefinitions;
+        std::map<wxString, SYMDEF_PCB> m_ComponentDefinitions;
 
         void Parse( XNODE* aNode, PARSER_CONTEXT* aContext ) override;
     };
@@ -805,17 +805,17 @@ public:
 
     struct CADSTAR_BOARD : PARSER
     {
-        BOARD_ID                                m_ID;
-        LINECODE_ID                             m_LineCodeID;
-        SHAPE                                   m_Shape;
-        std::map<ATTRIBUTE_ID, ATTRIBUTE_VALUE> m_AttributeValues;
-        bool                                    m_Fixed = false;
+        BOARD_ID                             m_ID;
+        wxString                             m_LineCodeID;
+        SHAPE                                m_Shape;
+        std::map<wxString, ATTRIBUTE_VALUE>  m_AttributeValues;
+        bool                                 m_Fixed = false;
 
         ///< If not empty, this CADSTAR_BOARD is part of a group
-        GROUP_ID                                m_GroupID = wxEmptyString;
+        wxString                             m_GroupID = wxEmptyString;
 
         ///< Normally CADSTAR_BOARD cannot be part of a reuseblock, but included for completeness.
-        REUSEBLOCKREF                           m_ReuseBlockRef;
+        REUSEBLOCKREF                        m_ReuseBlockRef;
 
         void Parse( XNODE* aNode, PARSER_CONTEXT* aContext ) override;
     };
@@ -830,9 +830,9 @@ public:
     struct AREA : PARSER
     {
         AREA_ID     m_ID;
-        LINECODE_ID m_LineCodeID;
+        wxString    m_LineCodeID;
         wxString    m_Name;
-        LAYER_ID    m_LayerID;
+        wxString    m_LayerID;
         SHAPE       m_Shape;
 
         //TODO find out what token is used for specifying "Rule Set"
@@ -857,9 +857,9 @@ public:
                                                       ///<   is placed. If the component height exceeds the
                                                       ///<   area height, an error is output"
 
-        GROUP_ID      m_GroupID = wxEmptyString; ///< If not empty, this AREA is part of a group
-        REUSEBLOCKREF m_ReuseBlockRef;
-        std::map<ATTRIBUTE_ID, ATTRIBUTE_VALUE> m_AttributeValues;
+        wxString          m_GroupID = wxEmptyString; ///< If not empty, this AREA is part of a group
+        REUSEBLOCKREF     m_ReuseBlockRef;
+        std::map<wxString, ATTRIBUTE_VALUE> m_AttributeValues;
 
         void Parse( XNODE* aNode, PARSER_CONTEXT* aContext ) override;
     };
@@ -879,9 +879,9 @@ public:
 
     struct PIN_ATTRIBUTE : PARSER
     {
-        PART_DEFINITION_PIN_ID                  m_Pin;
-        std::map<ATTRIBUTE_ID, ATTRIBUTE_VALUE> m_AttributeValues;
-        TESTLAND_SIDE                           m_TestlandSide = TESTLAND_SIDE::NONE;
+        long                                m_Pin;
+        std::map<wxString, ATTRIBUTE_VALUE> m_AttributeValues;
+        TESTLAND_SIDE                       m_TestlandSide = TESTLAND_SIDE::NONE;
 
         void Parse( XNODE* aNode, PARSER_CONTEXT* aContext ) override;
     };
@@ -906,15 +906,15 @@ public:
     {
         COMPONENT_ID  m_ID;
         wxString      m_Name;                            ///< Designator e.g. "C1", "R1", etc.
-        PART_ID       m_PartID;
-        SYMDEF_ID     m_SymdefID;
+        wxString      m_PartID;
+        wxString      m_SymdefID;
         POINT         m_Origin;                          ///< Origin of the component (this is used as the reference
                                                          ///<   point when placing the component in the design)
 
-        GROUP_ID      m_GroupID = wxEmptyString;         ///< If not empty, this component is part of a group
+        wxString      m_GroupID = wxEmptyString;         ///< If not empty, this component is part of a group
         REUSEBLOCKREF m_ReuseBlockRef;
         COMPONENT_ID  m_VariantParentComponentID = wxEmptyString;
-        VARIANT_ID    m_VariantID                = wxEmptyString;
+        wxString      m_VariantID                = wxEmptyString;
         long          m_OrientAngle              = 0;
         bool          m_TestPoint   = false;             ///< Indicates whether this component should be treated
                                                          ///<   as a testpoint. See SYMDEF_TYPE::TESTPOINT
@@ -922,17 +922,17 @@ public:
         bool          m_Fixed       = false;
         READABILITY   m_Readability = READABILITY::BOTTOM_TO_TOP;
 
-        std::map<ATTRIBUTE_ID, TEXT_LOCATION>      m_TextLocations;      ///< This contains location of
-                                                                         ///< any attributes, including
-                                                                         ///< designator position
-        std::map<ATTRIBUTE_ID, ATTRIBUTE_VALUE>    m_AttributeValues;
-        std::map<PART_DEFINITION_PIN_ID, wxString> m_PinLabels;          ///< This is inherited from the
-                                                                         ///< PARTS library but is allowed
-                                                                         ///< to be out of sync.
-                                                                         ///< See PART::DEFINITION::PIN::Label
-        std::map<PART_DEFINITION_PIN_ID, PIN_ATTRIBUTE> m_PinAttributes;
-        std::map<PAD_ID, PADEXCEPTION>                  m_PadExceptions; ///< Override pad definitions
-                                                                         ///< for this instance
+        std::map<wxString, TEXT_LOCATION>      m_TextLocations;      ///< This contains location of
+                                                                     ///< any attributes, including
+                                                                     ///< designator position
+        std::map<wxString, ATTRIBUTE_VALUE>    m_AttributeValues;
+        std::map<long, wxString>               m_PinLabels;          ///< This is inherited from the
+                                                                     ///< PARTS library but is allowed
+                                                                     ///< to be out of sync.
+                                                                     ///< See PART::DEFINITION::PIN::Label
+        std::map<long, PIN_ATTRIBUTE>          m_PinAttributes;
+        std::map<PAD_ID, PADEXCEPTION>         m_PadExceptions;      ///< Override pad definitions
+                                                                     ///< for this instance
 
         void Parse( XNODE* aNode, PARSER_CONTEXT* aContext ) override;
     };
@@ -951,7 +951,7 @@ public:
     {
         struct PIN : PARSER ///< "PIN" nodename (represents a PAD in a PCB component)
         {
-            NETELEMENT_ID m_ID; ///< First character is "P"
+            wxString      m_ID; ///< First character is "P"
             COMPONENT_ID  m_ComponentID;
             PAD_ID        m_PadID;
 
@@ -967,12 +967,12 @@ public:
 
         struct VIA : PARSER ///< "VIA" nodename
         {
-            NETELEMENT_ID m_ID; ///< First character is "V"
+            wxString      m_ID; ///< First character is "V"
             VIACODE_ID    m_ViaCodeID;
             LAYERPAIR_ID  m_LayerPairID;
             POINT         m_Location;
             TRUNK_ID      m_TrunkID;                 ///< TRUNKREF Statements
-            GROUP_ID      m_GroupID = wxEmptyString; ///< If not empty, this VIA is part of a group.
+            wxString      m_GroupID = wxEmptyString; ///< If not empty, this VIA is part of a group.
             REUSEBLOCKREF m_ReuseBlockRef;
             TESTLAND_SIDE m_TestlandSide = TESTLAND_SIDE::NONE;
             bool          m_Fixed        = false;
@@ -982,7 +982,7 @@ public:
 
         struct COPPER_TERMINAL : PARSER ///< "COPTERM" nodename
         {
-            NETELEMENT_ID  m_ID; ///< First two character are "CT"
+            wxString       m_ID; ///< First two character are "CT"
             COPPER_ID      m_CopperID;
             COPPER_TERM_ID m_CopperTermNum;
 
@@ -1008,7 +1008,7 @@ public:
 
         struct ROUTE : PARSER ///< "ROUTE" nodename
         {
-            LAYER_ID                  m_LayerID = wxEmptyString;
+            wxString                  m_LayerID = wxEmptyString;
             POINT                     m_StartPoint;
             std::vector<ROUTE_VERTEX> m_RouteVertices;
 
@@ -1023,17 +1023,17 @@ public:
                                          ///< the connection is made via a power plane layer
                                          ///< as opposed to a route (track in KiCad terms)
 
-            LAYER_ID m_UnrouteLayerID = wxEmptyString; ///< See Unrouted member variable.
+            wxString m_UnrouteLayerID = wxEmptyString; ///< See Unrouted member variable.
             TRUNK_ID m_TrunkID;                        ///< TRUNKREF Statements
 
             void Parse( XNODE* aNode, PARSER_CONTEXT* aContext ) override;
         };
 
-        std::map<NETELEMENT_ID, PIN>             m_Pins;
-        std::map<NETELEMENT_ID, JUNCTION_PCB>    m_Junctions;
-        std::map<NETELEMENT_ID, VIA>             m_Vias;
-        std::map<NETELEMENT_ID, COPPER_TERMINAL> m_CopperTerminals;
-        std::vector<CONNECTION_PCB>              m_Connections;
+        std::map<wxString, PIN>             m_Pins;
+        std::map<wxString, JUNCTION_PCB>    m_Junctions;
+        std::map<wxString, VIA>             m_Vias;
+        std::map<wxString, COPPER_TERMINAL> m_CopperTerminals;
+        std::vector<CONNECTION_PCB>         m_Connections;
 
         void Parse( XNODE* aNode, PARSER_CONTEXT* aContext ) override;
     };
@@ -1051,7 +1051,7 @@ public:
             enum class COPPER_FILL_TYPE
             {
                 FILLED,
-                HATCHED ///< This is a user defined HATCHCODE_ID
+                HATCHED ///< This is a user defined wxString
             };
 
             /**
@@ -1102,23 +1102,23 @@ public:
 
             RELIEF_TYPE      m_ReliefType  = RELIEF_TYPE::CROSS;         ///< See RELIEF_TYPE
             COPPER_FILL_TYPE m_FillType    = COPPER_FILL_TYPE::FILLED;   ///< Assume solid fill
-            HATCHCODE_ID     m_HatchCodeID = wxEmptyString;              ///< Only for FillType = HATCHED
+            wxString         m_HatchCodeID = wxEmptyString;              ///< Only for FillType = HATCHED
 
             void Parse( XNODE* aNode, PARSER_CONTEXT* aContext ) override;
         };
 
         TEMPLATE_ID   m_ID;
-        LINECODE_ID   m_LineCodeID;
+        wxString      m_LineCodeID;
         wxString      m_Name;
-        NET_ID        m_NetID;
-        LAYER_ID      m_LayerID;
+        wxString      m_NetID;
+        wxString      m_LayerID;
         POURING       m_Pouring; ///< Copper pour settings (e.g. relief / hatching /etc.)
         SHAPE         m_Shape;
         bool          m_Fixed   = false;
-        GROUP_ID      m_GroupID = wxEmptyString; ///< If not empty, this TEMPLATE is part of a group
+        wxString      m_GroupID = wxEmptyString; ///< If not empty, this TEMPLATE is part of a group
         REUSEBLOCKREF m_ReuseBlockRef;
 
-        std::map<ATTRIBUTE_ID, ATTRIBUTE_VALUE> m_AttributeValues;
+        std::map<wxString, ATTRIBUTE_VALUE> m_AttributeValues;
 
         void Parse( XNODE* aNode, PARSER_CONTEXT* aContext ) override;
     };
@@ -1137,7 +1137,7 @@ public:
                 void Parse( XNODE* aNode, PARSER_CONTEXT* aContext ) override;
             };
 
-            NET_ID                                m_NetID = wxEmptyString;
+            wxString                              m_NetID = wxEmptyString;
             std::map<COPPER_TERM_ID, COPPER_TERM> m_CopperTerminals;
             bool                                  m_Fixed = false;
 
@@ -1146,16 +1146,16 @@ public:
 
         COPPER_ID     m_ID;
         COPPERCODE_ID m_CopperCodeID;
-        LAYER_ID      m_LayerID;
+        wxString      m_LayerID;
         NETREF        m_NetRef;
         SHAPE         m_Shape;
         TEMPLATE_ID   m_PouredTemplateID = wxEmptyString; ///< If not empty, it means this COPPER
                                                           ///< is part of a poured template.
         bool          m_Fixed   = false;
-        GROUP_ID      m_GroupID = wxEmptyString;          ///< If not empty, this COPPER is part of a group
+        wxString      m_GroupID = wxEmptyString;          ///< If not empty, this COPPER is part of a group
         REUSEBLOCKREF m_ReuseBlockRef;
 
-        std::map<ATTRIBUTE_ID, ATTRIBUTE_VALUE> m_AttributeValues;
+        std::map<wxString, ATTRIBUTE_VALUE> m_AttributeValues;
 
         void Parse( XNODE* aNode, PARSER_CONTEXT* aContext ) override;
     };
@@ -1172,13 +1172,13 @@ public:
     struct DRILL_TABLE : PARSER
     {
         DRILL_TABLE_ID m_ID;
-        LAYER_ID       m_LayerID;
+        wxString       m_LayerID;
         POINT          m_Position;
         long           m_OrientAngle = 0;
         bool           m_Mirror      = false;
         bool           m_Fixed       = false;
         READABILITY    m_Readability = READABILITY::BOTTOM_TO_TOP;
-        GROUP_ID       m_GroupID     = wxEmptyString; ///< If not empty, this DRILL_TABLE
+        wxString       m_GroupID     = wxEmptyString; ///< If not empty, this DRILL_TABLE
                                                     ///< is part of a group
         REUSEBLOCKREF  m_ReuseBlockRef;
 
@@ -1188,25 +1188,25 @@ public:
 
     struct LAYOUT : PARSER
     {
-        NETSYNCH                            m_NetSynch = NETSYNCH::UNDEFINED;
+        NETSYNCH                                 m_NetSynch = NETSYNCH::UNDEFINED;
 
-        std::map<GROUP_ID, GROUP>           m_Groups;
-        std::map<REUSEBLOCK_ID, REUSEBLOCK> m_ReuseBlocks;
+        std::map<wxString, GROUP>                m_Groups;
+        std::map<wxString, REUSEBLOCK>           m_ReuseBlocks;
 
-        std::map<BOARD_ID, CADSTAR_BOARD> m_Boards; ///< Normally CADSTAR only allows one board but
-                                                    ///< implemented this as a map just in case
-        std::map<FIGURE_ID, FIGURE>                             m_Figures;
-        std::map<AREA_ID, AREA>                                 m_Areas;
-        std::map<COMPONENT_ID, COMPONENT>                       m_Components;
-        std::map<DOCUMENTATION_SYMBOL_ID, DOCUMENTATION_SYMBOL> m_DocumentationSymbols;
-        std::map<TRUNK_ID, TRUNK>                               m_Trunks;
-        std::map<NET_ID, NET_PCB>                               m_Nets; ///< Contains tracks and vias
-        std::map<TEMPLATE_ID, TEMPLATE>                         m_Templates;
-        std::map<COPPER_ID, COPPER>                             m_Coppers;
-        std::map<TEXT_ID, TEXT>                                 m_Texts;
-        std::map<DIMENSION_ID, DIMENSION>                       m_Dimensions;
-        std::map<DRILL_TABLE_ID, DRILL_TABLE>                   m_DrillTables;
-        VARIANT_HIERARCHY                                       m_VariantHierarchy;
+        std::map<BOARD_ID, CADSTAR_BOARD>        m_Boards; ///< Normally CADSTAR only allows one board but
+                                                           ///< implemented this as a map just in case
+        std::map<wxString, FIGURE>               m_Figures;
+        std::map<AREA_ID, AREA>                  m_Areas;
+        std::map<COMPONENT_ID, COMPONENT>        m_Components;
+        std::map<wxString, DOCUMENTATION_SYMBOL> m_DocumentationSymbols;
+        std::map<TRUNK_ID, TRUNK>                m_Trunks;
+        std::map<wxString, NET_PCB>              m_Nets;    ///< Contains tracks and vias
+        std::map<TEMPLATE_ID, TEMPLATE>          m_Templates;
+        std::map<COPPER_ID, COPPER>              m_Coppers;
+        std::map<wxString, TEXT>                 m_Texts;
+        std::map<DIMENSION_ID, DIMENSION>        m_Dimensions;
+        std::map<DRILL_TABLE_ID, DRILL_TABLE>    m_DrillTables;
+        VARIANT_HIERARCHY                        m_VariantHierarchy;
 
         void Parse( XNODE* aNode, PARSER_CONTEXT* aContext ) override;
     };

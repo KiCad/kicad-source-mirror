@@ -199,21 +199,21 @@ void CADSTAR_SCH_ARCHIVE_PARSER::TERMINAL_SHAPE::Parse( XNODE* aNode, PARSER_CON
 {
     wxCHECK( IsTermShape( aNode ), );
 
-    ShapeType = ParseTermShapeType( aNode->GetName() );
-    Size      = GetXmlAttributeIDLong( aNode, 0 );
+    m_ShapeType = ParseTermShapeType( aNode->GetName() );
+    m_Size      = GetXmlAttributeIDLong( aNode, 0 );
 
-    switch( ShapeType )
+    switch( m_ShapeType )
     {
     case TERMINAL_SHAPE_TYPE::ANNULUS:
     case TERMINAL_SHAPE_TYPE::BOX:
     case TERMINAL_SHAPE_TYPE::CROSS:
     case TERMINAL_SHAPE_TYPE::PLUS:
     case TERMINAL_SHAPE_TYPE::STAR:
-        InternalFeature = GetXmlAttributeIDLong( aNode, 1 );
+        m_InternalFeature = GetXmlAttributeIDLong( aNode, 1 );
         break;
 
     case TERMINAL_SHAPE_TYPE::ROUNDED_RECT:
-        InternalFeature = GetXmlAttributeIDLong( aNode, 3 );
+        m_InternalFeature = GetXmlAttributeIDLong( aNode, 3 );
         KI_FALLTHROUGH;
 
     case TERMINAL_SHAPE_TYPE::BULLET:
@@ -221,8 +221,8 @@ void CADSTAR_SCH_ARCHIVE_PARSER::TERMINAL_SHAPE::Parse( XNODE* aNode, PARSER_CON
     case TERMINAL_SHAPE_TYPE::POINTER:
     case TERMINAL_SHAPE_TYPE::RECTANGLE:
     case TERMINAL_SHAPE_TYPE::TRIANGLE:
-        RightLength = GetXmlAttributeIDLong( aNode, 2, false ); // Optional
-        LeftLength  = GetXmlAttributeIDLong( aNode, 1 );
+        m_RightLength = GetXmlAttributeIDLong( aNode, 2, false ); // Optional
+        m_LeftLength  = GetXmlAttributeIDLong( aNode, 1 );
         break;
 
     case TERMINAL_SHAPE_TYPE::CIRCLE:
@@ -241,7 +241,7 @@ void CADSTAR_SCH_ARCHIVE_PARSER::TERMINAL_SHAPE::Parse( XNODE* aNode, PARSER_CON
     {
         if( aNode->GetChildren()->GetName() == wxT( "ORIENT" ) )
         {
-            OrientAngle = GetXmlAttributeIDLong( aNode->GetChildren(), 0 );
+            m_OrientAngle = GetXmlAttributeIDLong( aNode->GetChildren(), 0 );
         }
         else
         {
@@ -257,20 +257,20 @@ void CADSTAR_SCH_ARCHIVE_PARSER::TERMINALCODE::Parse( XNODE* aNode, PARSER_CONTE
 {
     wxCHECK( aNode->GetName() == wxT( "TERMINALCODE" ), );
 
-    ID   = GetXmlAttributeIDString( aNode, 0 );
-    Name = GetXmlAttributeIDString( aNode, 1 );
+    m_ID   = GetXmlAttributeIDString( aNode, 0 );
+    m_Name = GetXmlAttributeIDString( aNode, 1 );
 
     XNODE*   cNode    = aNode->GetChildren();
-    wxString location = wxString::Format( "TERMINALCODE -> %s", Name );
+    wxString location = wxString::Format( "TERMINALCODE -> %s", m_Name );
 
     for( ; cNode; cNode = cNode->GetNext() )
     {
         wxString cNodeName = cNode->GetName();
 
         if( TERMINAL_SHAPE::IsTermShape( cNode ) )
-            Shape.Parse( cNode, aContext );
+            m_Shape.Parse( cNode, aContext );
         else if( cNodeName == wxT( "FILLED" ) )
-            Filled = true;
+            m_Filled = true;
         else
             WARN_UNKNOWN_NODE_IO_ERROR( cNodeName, location );
     }
@@ -295,7 +295,7 @@ void CADSTAR_SCH_ARCHIVE_PARSER::CODEDEFS_SCM::Parse( XNODE* aNode, PARSER_CONTE
         {
             TERMINALCODE termcode;
             termcode.Parse( cNode, aContext );
-            TerminalCodes.insert( std::make_pair( termcode.ID, termcode ) );
+            m_TerminalCodes.insert( std::make_pair( termcode.m_ID, termcode ) );
         }
         else
         {
@@ -486,8 +486,8 @@ void CADSTAR_SCH_ARCHIVE_PARSER::SHEETS::Parse( XNODE* aNode, PARSER_CONTEXT* aC
     {
         if( cNode->GetName() == wxT( "SHEET" ) )
         {
-            LAYER_ID   id   = GetXmlAttributeIDString( cNode, 0 );
-            SHEET_NAME name = GetXmlAttributeIDString( cNode, 1 );
+            wxString id   = GetXmlAttributeIDString( cNode, 0 );
+            wxString name = GetXmlAttributeIDString( cNode, 1 );
             m_SheetNames.insert( std::make_pair( id, name ) );
             m_SheetOrder.push_back( id );
         }
@@ -928,7 +928,7 @@ void CADSTAR_SCH_ARCHIVE_PARSER::BLOCK::Parse( XNODE* aNode, PARSER_CONTEXT* aCo
         {
             FIGURE figure;
             figure.Parse( cNode, aContext );
-            Figures.insert( std::make_pair( figure.m_ID, figure ) );
+            m_Figures.insert( std::make_pair( figure.m_ID, figure ) );
         }
         else
         {

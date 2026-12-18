@@ -184,7 +184,7 @@ void CADSTAR_PCB_ARCHIVE_PARSER::LAYERDEFS::Parse( XNODE* aNode, PARSER_CONTEXT*
                 if( !IsValidAttribute( xmlAttribute ) )
                     continue;
                 else
-                    m_LayerStack.push_back( (LAYER_ID) xmlAttribute->GetValue() );
+                    m_LayerStack.push_back( xmlAttribute->GetValue() );
             }
 
             CheckNoChildNodes( cNode );
@@ -203,8 +203,8 @@ void CADSTAR_PCB_ARCHIVE_PARSER::LAYERDEFS::Parse( XNODE* aNode, PARSER_CONTEXT*
         }
         else if( nodeName == wxT( "SWAPPAIR" ) )
         {
-            LAYER_ID layerId     = (LAYER_ID) GetXmlAttributeIDString( cNode, 0 );
-            LAYER_ID swapLayerId = (LAYER_ID) GetXmlAttributeIDString( cNode, 1 );
+            wxString layerId     = GetXmlAttributeIDString( cNode, 0 );
+            wxString swapLayerId = GetXmlAttributeIDString( cNode, 1 );
 
             m_Layers[layerId].m_SwapLayerID = swapLayerId;
         }
@@ -1939,8 +1939,8 @@ void CADSTAR_PCB_ARCHIVE_PARSER::COMPONENT::Parse( XNODE* aNode, PARSER_CONTEXT*
         }
         else if( cNodeName == wxT( "COMPPINLABEL" ) )
         {
-            PART_DEFINITION_PIN_ID pinID    = GetXmlAttributeIDLong( cNode, 0 );
-            wxString               pinLabel = GetXmlAttributeIDString( cNode, 1 );
+            long     pinID    = GetXmlAttributeIDLong( cNode, 0 );
+            wxString pinLabel = GetXmlAttributeIDString( cNode, 1 );
             m_PinLabels.insert( std::make_pair( pinID, pinLabel ) );
         }
         else if( cNodeName == wxT( "PADEXCEPTION" ) )
