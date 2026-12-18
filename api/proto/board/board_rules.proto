@@ -64,11 +64,30 @@ message PresetDiffPairDimension
   kiapi.common.types.Distance via_gap = 3;
 }
 
+// Since: 11.0
+message PresetViaStack
+{
+  string name = 1;
+  kiapi.board.types.BoardLayer start_layer = 2;
+  kiapi.board.types.BoardLayer end_layer = 3;
+  kiapi.board.types.ViaStackStyle style = 4;
+  kiapi.common.types.Distance via_size = 5;
+  kiapi.common.types.Distance via_drill = 6;
+  bool use_netclass = 7;
+  // Whether hops are copper-filled.  Defaults to true when unset.
+  optional bool filled = 8;
+  bool capped = 9;
+  // Center-to-center distance between hops.  Staggered style only.
+  kiapi.common.types.Distance pitch = 10;
+}
+
 message PredefinedSizes
 {
   repeated PresetTrackWidth tracks = 1;
   repeated PresetViaDimension vias = 2;
   repeated PresetDiffPairDimension diff_pairs = 3;
+  // Since: 11.0
+  repeated PresetViaStack via_stacks = 4;
 }
 
 message SolderMaskPasteDefaults

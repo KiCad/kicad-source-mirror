@@ -54,6 +54,7 @@
 #include <pcb_text.h>
 #include <pcb_textbox.h>
 #include <pcb_track.h>
+#include <generators/pcb_via_stack.h>
 #include <pcbnew_id.h>
 #include <pcb_marker.h>
 #include <pcb_3d_body.h>
@@ -937,6 +938,25 @@ HANDLER_RESULT<BoardDesignRulesResponse> API_HANDLER_PCB::handleGetBoardDesignRu
         pair->mutable_via_gap()->set_value_nm( bds.m_DiffPairDimensionsList[ii].m_ViaGap );
     }
 
+    for( const VIA_STACK_PRESET& preset : bds.m_ViaStackPresets )
+    {
+        kiapi::board::PresetViaStack* stack = sizes->add_via_stacks();
+
+        stack->set_name( preset.m_Name.ToUTF8() );
+        stack->set_start_layer( ToProtoEnum<PCB_LAYER_ID, kiapi::board::types::BoardLayer>(
+                preset.m_StartLayer ) );
+        stack->set_end_layer( ToProtoEnum<PCB_LAYER_ID, kiapi::board::types::BoardLayer>(
+                preset.m_EndLayer ) );
+        stack->set_style( ToProtoEnum<VIA_STACK_STYLE, kiapi::board::types::ViaStackStyle>(
+                preset.m_Staggered ? VIA_STACK_STYLE::STAGGERED : VIA_STACK_STYLE::STACKED ) );
+        stack->mutable_via_size()->set_value_nm( preset.m_ViaSize );
+        stack->mutable_via_drill()->set_value_nm( preset.m_ViaDrill );
+        stack->set_use_netclass( preset.m_UseNetclass );
+        stack->set_filled( preset.m_Filled );
+        stack->set_capped( preset.m_Capped );
+        stack->mutable_pitch()->set_value_nm( preset.m_Pitch );
+    }
+
     kiapi::board::SolderMaskPasteDefaults* maskPaste = rules->mutable_solder_mask_paste();
 
     maskPaste->mutable_mask_expansion()->set_value_nm( bds.m_SolderMaskExpansion );
@@ -1090,6 +1110,30 @@ HANDLER_RESULT<BoardDesignRulesResponse> API_HANDLER_PCB::handleSetBoardDesignRu
                     static_cast<int>( pair.width().value_nm() ),
                     static_cast<int>( pair.gap().value_nm() ),
                     static_cast<int>( pair.via_gap().value_nm() ) );
+        }
+
+        newSettings.m_ViaStackPresets.clear();
+
+        for( const kiapi::board::PresetViaStack& stack : rules.predefined_sizes().via_stacks() )
+        {
+            VIA_STACK_PRESET preset;
+
+            preset.m_Name = wxString::FromUTF8( stack.name() );
+            preset.m_StartLayer = FromProtoEnum<PCB_LAYER_ID, kiapi::board::types::BoardLayer>(
+                    stack.start_layer() );
+            preset.m_EndLayer = FromProtoEnum<PCB_LAYER_ID, kiapi::board::types::BoardLayer>(
+                    stack.end_layer() );
+            preset.m_Staggered =
+                    FromProtoEnum<VIA_STACK_STYLE, kiapi::board::types::ViaStackStyle>(
+                            stack.style() ) == VIA_STACK_STYLE::STAGGERED;
+            preset.m_ViaSize = static_cast<int>( stack.via_size().value_nm() );
+            preset.m_ViaDrill = static_cast<int>( stack.via_drill().value_nm() );
+            preset.m_UseNetclass = stack.use_netclass();
+            preset.m_Filled = stack.has_filled() ? stack.filled() : true;
+            preset.m_Capped = stack.capped();
+            preset.m_Pitch = static_cast<int>( stack.pitch().value_nm() );
+
+            newSettings.m_ViaStackPresets.push_back( preset );
         }
     }
 
