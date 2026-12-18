@@ -183,45 +183,47 @@ void EXCELLON_WRITER::writeHoleAttribute( HOLE_ATTRIBUTE aAttribute )
     // Hole attributes are comments (lines starting by ';') in the drill files
     // For tools (file header), they are similar to X2 apertures attributes.
     // for attributes added in coordinate list, they are just comments.
-    if( !m_minimalHeader )
+    if( m_minimalHeader )
+        return;
+
+    using APERTURE = GBR_APERTURE_METADATA;
+    APERTURE::GBR_APERTURE_ATTRIB function = APERTURE::GBR_APERTURE_ATTRIB_NONE;
+
+    switch( aAttribute )
     {
-        switch( aAttribute )
-        {
-        case HOLE_ATTRIBUTE::HOLE_VIA_THROUGH:
-            fmt::print( m_file, "{}", "; #@! TA.AperFunction,Plated,PTH,ViaDrill\n" );
-            break;
+    case HOLE_ATTRIBUTE::HOLE_VIA_THROUGH:
+    case HOLE_ATTRIBUTE::HOLE_VIA_BURIED:
+        function = APERTURE::GBR_APERTURE_ATTRIB_VIADRILL;
+        break;
 
-        case HOLE_ATTRIBUTE::HOLE_VIA_BURIED:
-            fmt::print( m_file, "{}", "; #@! TA.AperFunction,Plated,Buried,ViaDrill\n" );
-            break;
+    case HOLE_ATTRIBUTE::HOLE_VIA_BACKDRILL:
+    case HOLE_ATTRIBUTE::HOLE_PAD_BACKDRILL:
+        function = APERTURE::GBR_APERTURE_ATTRIB_BACKDRILL;
+        break;
 
-        case HOLE_ATTRIBUTE::HOLE_VIA_BACKDRILL:
-        case HOLE_ATTRIBUTE::HOLE_PAD_BACKDRILL:
-            fmt::print( m_file, "{}", "; #@! TA.AperFunction,NonPlated,BackDrill\n" );
-            break;
+    case HOLE_ATTRIBUTE::HOLE_PAD:
+        function = APERTURE::GBR_APERTURE_ATTRIB_CMP_DRILL;
+        break;
 
-        case HOLE_ATTRIBUTE::HOLE_PAD:
-        //case HOLE_ATTRIBUTE::HOLE_PAD_CASTELLATED:
-            fmt::print( m_file, "{}", "; #@! TA.AperFunction,Plated,PTH,ComponentDrill\n" );
-            break;
+    case HOLE_ATTRIBUTE::HOLE_MECHANICAL:
+        function = APERTURE::GBR_APERTURE_ATTRIB_MECHANICAL_DRILL;
+        break;
 
-        case HOLE_ATTRIBUTE::HOLE_PAD_CASTELLATED:
-            fmt::print( m_file, "{}", "; #@! TA.AperFunction,Plated,PTH,CastelletedDrill\n" );
-            break;
+    case HOLE_ATTRIBUTE::HOLE_PAD_CASTELLATED:
+        function = APERTURE::GBR_APERTURE_ATTRIB_CASTELLATEDDRILL;
+        break;
 
-        case HOLE_ATTRIBUTE::HOLE_PAD_PRESSFIT:
-            fmt::print( m_file, "{}", "; #@! TA.AperFunction,Plated,PTH,ComponentDrill,PressFit\n" );
-            break;
+    case HOLE_ATTRIBUTE::HOLE_PAD_PRESSFIT:
+        function = APERTURE::GBR_APERTURE_ATTRIB_PRESSFITDRILL;
+        break;
 
-        case HOLE_ATTRIBUTE::HOLE_MECHANICAL:
-            fmt::print( m_file, "{}", "; #@! TA.AperFunction,NonPlated,NPTH,ComponentDrill\n" );
-            break;
-
-        case HOLE_ATTRIBUTE::HOLE_UNKNOWN:
-            fmt::print( m_file, "{}", "; #@! TD\n" );
-            break;
-        }
+    case HOLE_ATTRIBUTE::HOLE_UNKNOWN:
+        fmt::print( m_file, "{}", "; #@! TD\n" );
+        return;
     }
+
+    // Plating is carried by TF.FileFunction, so the tool attribute is the bare function
+    fmt::print( m_file, "; #@! {}\n", APERTURE::GetAttributeName( function ) );
 }
 
 

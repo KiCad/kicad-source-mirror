@@ -146,8 +146,14 @@ public:
         /// Aperture used for pad holes in drill files.
         GBR_APERTURE_ATTRIB_CMP_DRILL,
 
+        /// Aperture used for non-plated mechanical holes (mounting, tooling) in drill files.
+        GBR_APERTURE_ATTRIB_MECHANICAL_DRILL,
+
         /// Aperture used for pads oblong holes in drill files.
         GBR_APERTURE_ATTRIB_CMP_OBLONG_DRILL,
+
+        /// Aperture used for non-plated mechanical oblong holes in drill files.
+        GBR_APERTURE_ATTRIB_MECHANICAL_OBLONG_DRILL,
 
         /// Aperture used for flashed cmp position in placement files.
         GBR_APERTURE_ATTRIB_CMP_POSITION,
@@ -179,12 +185,15 @@ public:
     {}
 
     /**
-     * @return the string corresponding to the aperture attribute.
+     * @param aAttribute
+     * @param aCustomAttribute the text appended to the "Other" function
+     * @return the attribute record without Gerber framing, like "TA.AperFunction,\<function\>".
      */
-    static std::string GetAttributeName( GBR_APERTURE_ATTRIB aAttribute );
+    static std::string GetAttributeName( GBR_APERTURE_ATTRIB aAttribute,
+                                         const std::string&  aCustomAttribute = "" );
     std::string GetAttributeName()
     {
-        return GetAttributeName( m_ApertAttribute );
+        return GetAttributeName( m_ApertAttribute, m_CustomAttribute );
     }
 
     /**

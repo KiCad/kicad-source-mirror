@@ -6,7 +6,7 @@ M48
 ; #@! TF.FileFunction,MixedPlating,1,2
 FMAT,2
 METRIC
-; #@! TA.AperFunction,Plated,PTH,ViaDrill
+; #@! TA.AperFunction,ViaDrill
 T1C0.400
 %
 G90
