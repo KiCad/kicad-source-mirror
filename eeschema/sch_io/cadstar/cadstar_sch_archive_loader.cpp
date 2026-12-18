@@ -683,21 +683,30 @@ void CADSTAR_SCH_ARCHIVE_LOADER::loadPartsLibrary()
         {
             GATE_ID                gateID   = gatePair.first;
             PART::DEFINITION::GATE gate     = gatePair.second;
-            SYMDEF_ID              symbolID = getSymDefFromName( gate.m_Name, gate.m_Alternate );
+            SYMDEF_ID              symbolID;
 
-            if( symbolID.IsEmpty() )
+            if( gate.m_Name.IsEmpty() && gate.m_PinCount <= 0 )
             {
-                m_reporter->Report( wxString::Format( _( "Part definition '%s' references symbol "
-                                                         "'%s' (alternate '%s') which could not be "
-                                                         "found in the symbol library. The part has "
-                                                         "not been loaded into the KiCad library." ),
-                                                      part.m_Name,
-                                                      gate.m_Name,
-                                                      gate.m_Alternate ),
-                                    RPT_SEVERITY_WARNING);
+                // CADSTAR allows empty gates, so we will too
+            }
+            else
+            {
+                symbolID = getSymDefFromName( gate.m_Name, gate.m_Alternate );
 
-                ok = false;
-                break;
+                if( symbolID.IsEmpty() )
+                {
+                    m_reporter->Report( wxString::Format( _( "Part definition '%s' references symbol "
+                                                             "'%s' (alternate '%s') which could not be "
+                                                             "found in the symbol library. The part has "
+                                                             "not been loaded into the KiCad library." ),
+                                                          part.m_Name,
+                                                          gate.m_Name,
+                                                          gate.m_Alternate ),
+                                        RPT_SEVERITY_WARNING);
+
+                    ok = false;
+                    break;
+                }
             }
 
             m_partSymbolsMap.insert( { { partID, gateID }, symbolID } );
@@ -1991,6 +2000,13 @@ const LIB_SYMBOL* CADSTAR_SCH_ARCHIVE_LOADER::loadSymdef( const SYMDEF_ID& aSymd
 void CADSTAR_SCH_ARCHIVE_LOADER::loadSymbolGateAndPartFields( const SYMDEF_ID& aSymdefID, const PART& aCadstarPart,
                                                               const GATE_ID& aGateID, LIB_SYMBOL* aSymbol )
 {
+    if( aSymdefID.IsEmpty() )
+    {
+        // Since KiCad 9 we've kept all defined units even if they don't have any content, so there's
+        // nothing to do here.
+        return;
+    }
+
     wxCHECK( m_Library.m_SymbolDefinitions.find( aSymdefID ) != m_Library.m_SymbolDefinitions.end(), /*void*/ );
 
     std::unique_ptr<LIB_SYMBOL> kiSymDef( loadSymdef( aSymdefID )->Duplicate() );
