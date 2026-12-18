@@ -113,11 +113,9 @@ private:
      * @param aFile is an opened file to write to will be closed by CreateDrillFile.
      * @param aSpan is the layer span for the current holes.
      * @param aHolesType is the holes type (PTH, NPTH, mixed).
-     * @param aTagBackdrillHit indicates if the drill file should include back drills.
      * @return the hole count.
      */
-    int createDrillFile( FILE* aFile, const DRILL_SPAN& aSpan, TYPE_FILE aHolesType,
-                         bool aTagBackdrillHit = false );
+    int createDrillFile( FILE* aFile, const DRILL_SPAN& aSpan, TYPE_FILE aHolesType );
 
 
     /**
@@ -152,10 +150,7 @@ private:
      */
     void writeHoleAttribute( HOLE_ATTRIBUTE aAttribute );
 
-    wxFileName getBackdrillLayerPairFileName( const DRILL_SPAN& aSpan ) const;
-    bool       writeBackdrillLayerPairFile( const wxString& aPlotDirectory,
-                                            REPORTER* aReporter, const DRILL_SPAN& aSpan );
-    void       writeHoleComments( const DRILL_OPERATION& aHole, bool aTagBackdrillHit );
+    void       writeHoleComments( const DRILL_OPERATION& aHole );
     void       writePostMachiningComment( PAD_DRILL_POST_MACHINING_MODE aMode, int aSizeIU,
                                           int aDepthIU, int aAngleDeciDegree,
                                           const wxString& aSideLabel );

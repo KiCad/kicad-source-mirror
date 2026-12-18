@@ -157,15 +157,6 @@ bool EXCELLON_WRITER::CreateDrillandMapFilesSet( const wxString& aPlotDirectory,
                     success = false;
                 }
 
-                if( wroteDrillFile && span.m_IsBackdrill && getHolesCount() > 0 )
-                {
-                    if( !writeBackdrillLayerPairFile( aPlotDirectory, aReporter, span ) )
-                    {
-                        success = false;
-                        break;
-                    }
-                }
-
                 if( wroteDrillFile )
                     AddCreatedFile( fullFilename );
             }
@@ -230,7 +221,7 @@ void EXCELLON_WRITER::writeHoleAttribute( HOLE_ATTRIBUTE aAttribute )
 
 
 int EXCELLON_WRITER::createDrillFile( FILE* aFile, const DRILL_SPAN& aSpan,
-                                      TYPE_FILE aHolesType, bool aTagBackdrillHit )
+                                      TYPE_FILE aHolesType )
 {
     // if units are mm, the resolution is 0.001 mm (3 digits in mantissa)
     // if units are inches, the resolution is 0.1 mil (4 digits in mantissa)
@@ -326,7 +317,7 @@ int EXCELLON_WRITER::createDrillFile( FILE* aFile, const DRILL_SPAN& aSpan,
 
         xt = x0 * m_conversionUnits;
         yt = y0 * m_conversionUnits;
-        writeHoleComments( hole_descr, aTagBackdrillHit );
+        writeHoleComments( hole_descr );
         writeCoordinates( line, sizeof( line ), xt, yt );
 
         fmt::print( m_file, "{}", line );
@@ -385,7 +376,7 @@ int EXCELLON_WRITER::createDrillFile( FILE* aFile, const DRILL_SPAN& aSpan,
 
         xt = x0 * m_conversionUnits;
         yt = y0 * m_conversionUnits;
-        writeHoleComments( hole_descr, aTagBackdrillHit );
+        writeHoleComments( hole_descr );
 
         if( m_useRouteModeForOval )
             fmt::print( m_file, "{}", "G00" );    // Select the routing mode
@@ -651,77 +642,8 @@ void EXCELLON_WRITER::writeEXCELLONEndOfFile()
 }
 
 
-wxFileName EXCELLON_WRITER::getBackdrillLayerPairFileName( const DRILL_SPAN& aSpan ) const
+void EXCELLON_WRITER::writeHoleComments( const DRILL_OPERATION& aHole )
 {
-    wxFileName fn = m_pcb->GetFileName();
-    wxString   extend;
-
-    extend << wxT( "-" )
-           << wxString::FromUTF8( layerPairName( aSpan.Pair() ).c_str() )
-           << wxT( "-backdrill" );
-
-    fn.SetName( fn.GetName() + extend );
-    fn.SetExt( m_drillFileExtension );
-
-    return fn;
-}
-
-
-bool EXCELLON_WRITER::writeBackdrillLayerPairFile( const wxString& aPlotDirectory,
-                                                   REPORTER* aReporter, const DRILL_SPAN& aSpan )
-{
-    wxFileName fn = getBackdrillLayerPairFileName( aSpan );
-    fn.SetPath( aPlotDirectory );
-
-    wxString fullFilename = fn.GetFullPath();
-    FILE*    file = wxFopen( fullFilename, wxT( "w" ) );
-
-    if( file == nullptr )
-    {
-        if( aReporter )
-        {
-            wxString msg;
-            msg.Printf( _( "Failed to create file '%s'." ), fullFilename );
-            aReporter->Report( msg, RPT_SEVERITY_ERROR );
-        }
-
-        return false;
-    }
-    else if( aReporter )
-    {
-        wxString msg;
-        msg.Printf( _( "Created file '%s'" ), fullFilename );
-        aReporter->Report( msg, RPT_SEVERITY_ACTION );
-    }
-
-    try
-    {
-        createDrillFile( file, aSpan, TYPE_FILE::NPTH_FILE, true );
-    }
-    catch( ... )
-    {
-        fclose( file );
-
-        if( aReporter )
-        {
-            wxString msg;
-            msg.Printf( _( "Failed to write file '%s'." ), fullFilename );
-            aReporter->Report( msg, RPT_SEVERITY_ERROR );
-        }
-
-        return false;
-    }
-
-    AddCreatedFile( fullFilename );
-
-    return true;
-}
-
-void EXCELLON_WRITER::writeHoleComments( const DRILL_OPERATION& aHole, bool aTagBackdrillHit )
-{
-    if( aTagBackdrillHit && aHole.IsBackdrill() )
-        fmt::print( m_file, "{}", "; backdrill\n" );
-
     writePostMachiningComment( aHole.m_FrontPostMachining.m_Mode, aHole.m_FrontPostMachining.m_Size,
                                aHole.m_FrontPostMachining.m_Depth, aHole.m_FrontPostMachining.m_Angle,
                                wxT( "front" ) );

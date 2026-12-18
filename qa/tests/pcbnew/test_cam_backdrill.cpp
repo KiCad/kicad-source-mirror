@@ -169,12 +169,7 @@ BOOST_AUTO_TEST_CASE( BackdrillCamOutputs )
     BOOST_CHECK( excellonContents.Contains( wxT( "post-machining" ) ) );
 
     wxFileName layerPairFile( tempDir.PathStr(), wxT( "backdrill_board-front-in3-backdrill.drl" ) );
-    BOOST_REQUIRE( layerPairFile.FileExists() );
-
-    wxFFile layerPairStream( layerPairFile.GetFullPath(), wxT( "rb" ) );
-    wxString layerPairContents;
-    BOOST_REQUIRE( layerPairStream.ReadAll( &layerPairContents ) );
-    BOOST_CHECK( layerPairContents.Contains( wxT( "; backdrill" ) ) );
+    BOOST_CHECK( !layerPairFile.FileExists() );
 
     wxFileName pthFile( tempDir.PathStr(), wxT( "backdrill_board-PTH.drl" ) );
     BOOST_REQUIRE( pthFile.FileExists() );
@@ -199,13 +194,7 @@ BOOST_AUTO_TEST_CASE( BackdrillCamOutputs )
     BOOST_CHECK( gerberContents.Contains( wxT( "%TF.FileFunction,NonPlated,1,4,Blind,Drill*%" ) ) );
 
     wxFileName gerberLayerPairFile( tempDir.PathStr(), wxT( "backdrill_board-front-in3-backdrill-drl.gbr" ) );
-    BOOST_REQUIRE( gerberLayerPairFile.FileExists() );
-
-    wxFFile gerberLayerPairStream( gerberLayerPairFile.GetFullPath(), wxT( "rb" ) );
-    wxString gerberLayerPairContents;
-    BOOST_REQUIRE( gerberLayerPairStream.ReadAll( &gerberLayerPairContents ) );
-    BOOST_CHECK( gerberLayerPairContents.Contains( wxT( "%TF.FileFunction,NonPlated,1,4,Blind,Drill*%" ) ) );
-    BOOST_CHECK( gerberLayerPairContents.Contains( wxT( "%TA.AperFunction,BackDrill*%" ) ) );
+    BOOST_CHECK( !gerberLayerPairFile.FileExists() );
 
     wxFileName odbRoot( tempDir.PathStr(), wxEmptyString );
     odbRoot.AppendDir( wxT( "odb_out" ) );
@@ -246,9 +235,7 @@ BOOST_AUTO_TEST_CASE( BackdrillCamOutputs )
     matrixStream.Close();
     toolsStream.Close();
     gerberStream.Close();
-    gerberLayerPairStream.Close();
     excellonStream.Close();
-    layerPairStream.Close();
     pthStream.Close();
 }
 
