@@ -114,9 +114,9 @@ bool EXCELLON_WRITER::CreateDrillandMapFilesSet( const wxString& aPlotDirectory,
                     {
                         msg.Printf( _( "Failed to create file '%s'." ), fullFilename );
                         aReporter->Report( msg, RPT_SEVERITY_ERROR );
-                        success = false;
                     }
 
+                    success = false;
                     break;
                 }
                 else
@@ -152,8 +152,13 @@ bool EXCELLON_WRITER::CreateDrillandMapFilesSet( const wxString& aPlotDirectory,
                 catch( ... )     // Capture fmt::print exception on write issues
                 {
                     fclose( file );
-                    msg.Printf( _( "Failed to write file '%s'." ), fullFilename );
-                    aReporter->Report( msg, RPT_SEVERITY_ERROR );
+
+                    if( aReporter )
+                    {
+                        msg.Printf( _( "Failed to write file '%s'." ), fullFilename );
+                        aReporter->Report( msg, RPT_SEVERITY_ERROR );
+                    }
+
                     success = false;
                 }
 
