@@ -28,6 +28,8 @@
 #include <board.h>
 #include <board_commit.h>
 #include <zone_filler.h>
+#include <tool/tool_manager.h>
+#include <tools/zone_filler_tool.h>
 #include <board_design_settings.h>
 #include <drc/drc_engine.h>
 #include <pad.h>
@@ -4081,4 +4083,41 @@ BOOST_FIXTURE_TEST_CASE( CopperFieldGetsZoneClearance, ZONE_FILL_TEST_FIXTURE )
             overlap.IsEmpty(),
             wxString::Format( "Fill covers the user field by %.4f mm^2.",
                               overlap.Area() / ( pcbIUScale.IU_PER_MM * (double) pcbIUScale.IU_PER_MM ) ) );
+}
+
+
+struct RATSNEST_WATCHER : public BOARD_LISTENER
+{
+    void OnBoardRatsnestChanged( BOARD& aBoard ) override
+    {
+        m_unconnected = aBoard.GetConnectivity()->GetUnconnectedCount( false );
+    }
+
+    unsigned int m_unconnected = 0;
+};
+
+
+// SKIP_CONNECTIVITY clears the ratsnest, so a listener told only during the push sees none
+BOOST_FIXTURE_TEST_CASE( FillRefreshNotifiesRatsnest, ZONE_FILL_TEST_FIXTURE )
+{
+    KI_TEST::LoadBoard( m_settingsManager, "issue22267", m_board );
+    m_board->BuildConnectivity();
+
+    const unsigned int unrouted = m_board->GetConnectivity()->GetUnconnectedCount( false );
+    BOOST_REQUIRE( unrouted > 0 );
+
+    TOOL_MANAGER toolMgr;
+    toolMgr.SetEnvironment( m_board.get(), nullptr, nullptr, nullptr, nullptr );
+
+    ZONE_FILLER_TOOL* fillerTool = new ZONE_FILLER_TOOL();
+    toolMgr.RegisterTool( fillerTool );
+
+    RATSNEST_WATCHER watcher;
+    m_board->AddListener( &watcher );
+
+    fillerTool->FillAllZones( nullptr, nullptr, true );
+
+    m_board->RemoveListener( &watcher );
+
+    BOOST_CHECK_EQUAL( watcher.m_unconnected, unrouted );
 }

@@ -454,6 +454,7 @@ PROGRESS_REPORTER* ZONE_FILLER_TOOL::GetProgressReporter()
 void ZONE_FILLER_TOOL::rebuildConnectivity( bool aHeadless )
 {
     board()->BuildConnectivity();
+    board()->OnRatsnestChanged();
     m_toolMgr->PostEvent( EVENTS::ConnectivityChangedEvent );
     if( !aHeadless )
         canvas()->RedrawRatsnest();

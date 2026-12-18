@@ -277,6 +277,7 @@ int GLOBAL_EDIT_TOOL::ZonesManager( const TOOL_EVENT& aEvent )
 
     //rebuildConnectivity
     board->BuildConnectivity();
+    board->OnRatsnestChanged();
 
     if( TOOL_MANAGER* manager = GetManager() )
         manager->PostEvent( EVENTS::ConnectivityChangedEvent );
