@@ -23,6 +23,7 @@
 
 #include <optional>
 #include <sstream>
+#include <span>
 
 #include <core/profile.h>
 
