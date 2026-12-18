@@ -79,6 +79,10 @@ std::unique_ptr<FOOTPRINT> PCB_IO_SPRINT_LAYOUT::FootprintLoad( const wxString& 
 
     if( libFn.FileExists() && libFn.GetExt().Upper() == wxS( "LMK" ) )
     {
+        // FootprintExists calls this, so answer only the name FootprintEnumerate reports
+        if( aFootprintName != libFn.GetName() )
+            return nullptr;
+
         lmkPath = libFn;
     }
     else
