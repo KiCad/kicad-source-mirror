@@ -927,6 +927,7 @@ public:
 
     const wxString& GetNetChainName() const { return m_signalName; }
     void SetNetChainName( wxString aName ) noexcept { m_signalName.swap( aName ); }
+    void SwapNetChainName( wxString& aName ) noexcept { m_signalName.swap( aName ); }
 
     std::vector<VECTOR2I> GetConnectionPoints() const override;
 

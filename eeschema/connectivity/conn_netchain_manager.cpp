@@ -401,7 +401,6 @@ void SCH_CONNECTIVITY::NETCHAIN_MANAGER::Rebuild(
     using std::swap;
 
     static_assert( std::is_nothrow_swappable_v<SCH_NETCHAIN> );
-    static_assert( std::is_nothrow_move_constructible_v<wxString> );
 
     // Keep committed object addresses stable; nothing below may allocate or invoke a callback.
     for( size_t i = 0; i < existing; ++i )
@@ -421,7 +420,7 @@ void SCH_CONNECTIVITY::NETCHAIN_MANAGER::Rebuild(
     m_netChainMemberNetOverrides.swap( candidate.m_netChainMemberNetOverrides );
 
     for( auto& [symbol, name] : symbolNames )
-        symbol->SetNetChainName( std::move( name ) );
+        symbol->SwapNetChainName( name );
 
     m_netChainsBuilt = true;
 }
