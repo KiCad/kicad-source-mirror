@@ -194,8 +194,16 @@ bool DIALOG_SHEET_PROPERTIES::TransferDataToWindow()
     m_cbExcludeFromBoard->SetValue( m_sheet->GetExcludedFromBoard( &instance, variantName ) );
     m_cbDNP->SetValue( m_sheet->GetDNP( &instance, variantName ) );
 
-    instance.push_back( m_sheet );
-    m_pageNumberTextCtrl->ChangeValue( instance.GetPageNumber() );
+    if( m_sheet->HasSchematicFile() )
+    {
+        instance.push_back( m_sheet );
+        m_pageNumberTextCtrl->ChangeValue( instance.GetPageNumber() );
+    }
+    else
+    {
+        m_pageNumberTextCtrl->ChangeValue( wxEmptyString );
+        m_pageNumberTextCtrl->Disable();
+    }
 
     // Recalculate the dialog size now that the grid is populated and controls
     // have their real values. On first run, the dialog was sized before data
@@ -285,13 +293,8 @@ bool DIALOG_SHEET_PROPERTIES::TransferDataFromWindow()
     // Sheet file names can be relative or absolute.
     wxString sheetFileName = m_fields->GetField( FIELD_T::SHEET_FILENAME )->GetText();
 
-    // Ensure filepath is not empty.  (In normal use will be caught by grid validators,
-    // but unedited data from existing files can be bad.)
-    if( sheetFileName.IsEmpty() )
-    {
-        DisplayError( this, _( "A sheet must have a valid file name." ) );
-        return false;
-    }
+    wxString oldFilename = m_sheet->GetField( FIELD_T::SHEET_FILENAME )->GetText();
+    oldFilename.Replace( wxT( "\\" ), wxT( "/" ) );
 
     if( const SCH_FIELD* suffix = FindField( *m_fields, FIELD_T::SHEET_REF_SUFFIX ) )
     {
@@ -304,30 +307,44 @@ bool DIALOG_SHEET_PROPERTIES::TransferDataFromWindow()
         }
     }
 
-    // Ensure the filename extension is OK.  (In normal use will be caught by grid validators,
-    // but unedited data from existing files can be bad.)
-    sheetFileName = EnsureFileExtension( sheetFileName, FILEEXT::KiCadSchematicFileExtension );
+    wxFileName fn;
+    wxString   newRelativeFilename;
+    bool       filename_changed = false;
 
-    // Ensure sheetFileName is legal
-    if( !IsFullFileNameValid( sheetFileName ) )
+    if( sheetFileName.IsEmpty() )
     {
-        DisplayError( this, _( "A sheet must have a valid file name." ) );
-        return false;
+        if( m_sheet->HasSchematicFile() && !oldFilename.IsEmpty() )
+        {
+            // If we end up needing to handle this, we would want to ask the user whether or not
+            // to delete the stale schematic file from disk
+            DisplayError( this, _( "Cannot clear the filename for a sheet that has one set." ) );
+            return false;
+        }
+    }
+    else
+    {
+        // Ensure the filename extension is OK.  (In normal use will be caught by grid validators,
+        // but unedited data from existing files can be bad.)
+        sheetFileName = EnsureFileExtension( sheetFileName, FILEEXT::KiCadSchematicFileExtension );
+
+        // Ensure sheetFileName is legal
+        if( !IsFullFileNameValid( sheetFileName ) )
+        {
+            DisplayError( this, _( "A sheet must have a valid file name." ) );
+            return false;
+        }
+
+        fn = wxFileName( sheetFileName );
+
+        newRelativeFilename = fn.GetFullPath();
+
+        // Inside Eeschema, filenames are stored using unix notation
+        newRelativeFilename.Replace( wxT( "\\" ), wxT( "/" ) );
+
+        filename_changed = oldFilename != newRelativeFilename;
     }
 
-    wxFileName fn( sheetFileName );
-
-    wxString newRelativeFilename = fn.GetFullPath();
-
-    // Inside Eeschema, filenames are stored using unix notation
-    newRelativeFilename.Replace( wxT( "\\" ), wxT( "/" ) );
-
-    wxString oldFilename = m_sheet->GetField( FIELD_T::SHEET_FILENAME )->GetText();
-    oldFilename.Replace( wxT( "\\" ), wxT( "/" ) );
-
-    bool filename_changed = oldFilename != newRelativeFilename;
-
-    if( filename_changed || m_sheet->IsNew() )
+    if( !newRelativeFilename.IsEmpty() && ( filename_changed || m_sheet->IsNew() ) )
     {
         SCH_SCREEN* currentScreen = m_frame->GetCurrentSheet().LastScreen();
 
@@ -422,6 +439,14 @@ bool DIALOG_SHEET_PROPERTIES::TransferDataFromWindow()
 
     SCH_SHEET_PATH instance = m_frame->GetCurrentSheet();
     wxString variantName = m_frame->Schematic().GetCurrentVariant();
+
+    // Fileless sheets are absent from the hierarchy, so ensure the placement record exists before
+    // writing fields and variant attributes keyed by the parent path.
+    {
+        SCH_SHEET_PATH sheetInstance = instance;
+        sheetInstance.push_back( m_sheet );
+        sheetInstance.SetPageNumber( sheetInstance.GetPageNumber() );
+    }
 
     int ordinal = 42;   // Arbitrarily larger than any mandatory FIELD_T ids.
 
@@ -526,7 +551,8 @@ bool DIALOG_SHEET_PROPERTIES::TransferDataFromWindow()
 
     instance.push_back( m_sheet );
 
-    instance.SetPageNumber( m_pageNumberTextCtrl->GetValue() );
+    if( m_sheet->HasSchematicFile() )
+        instance.SetPageNumber( m_pageNumberTextCtrl->GetValue() );
 
     m_frame->TestDanglingEnds();
 
