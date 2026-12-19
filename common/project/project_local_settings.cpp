@@ -92,7 +92,7 @@ PROJECT_LOCAL_SETTINGS::PROJECT_LOCAL_SETTINGS( PROJECT* aProject, const wxStrin
             {
                 if( !aVal.is_array() || aVal.empty() )
                 {
-                    m_VisibleItems |= UserVisbilityLayers();
+                    m_VisibleItems |= UserVisbilityLayers() & GAL_SET::DefaultVisible();
                     return;
                 }
 
@@ -120,7 +120,7 @@ PROJECT_LOCAL_SETTINGS::PROJECT_LOCAL_SETTINGS( PROJECT* aProject, const wxStrin
 
                 // Restore corrupted state
                 if( !visible.any() && !none )
-                    m_VisibleItems |= UserVisbilityLayers();
+                    m_VisibleItems |= UserVisbilityLayers() & GAL_SET::DefaultVisible();
                 else
                     m_VisibleItems |= UserVisbilityLayers() & visible;
             },
