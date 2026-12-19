@@ -252,4 +252,49 @@ BOOST_AUTO_TEST_CASE( FootprintBoundingBoxWithoutMandatoryFields )
 }
 
 
+BOOST_AUTO_TEST_CASE( FootprintRotatedAndBackMatchesLibrary )
+{
+    BOARD     board;
+    FOOTPRINT fp( &board );
+
+    const int lineW = pcbIUScale.mmToIU( 0.05 );
+
+    PCB_SHAPE* side = new PCB_SHAPE( &fp, SHAPE_T::SEGMENT );
+    side->SetLayer( F_CrtYd );
+    side->SetWidth( lineW );
+    side->SetStart( VECTOR2I( pcbIUScale.mmToIU( 0.9 ), pcbIUScale.mmToIU( 0.55 ) ) );
+    side->SetEnd( VECTOR2I( pcbIUScale.mmToIU( 0.9 ), pcbIUScale.mmToIU( 1.7 ) ) );
+    fp.Add( side );
+
+    PCB_SHAPE* top = new PCB_SHAPE( &fp, SHAPE_T::SEGMENT );
+    top->SetLayer( F_CrtYd );
+    top->SetWidth( lineW );
+    top->SetStart( VECTOR2I( pcbIUScale.mmToIU( 0.9 ), pcbIUScale.mmToIU( 1.7 ) ) );
+    top->SetEnd( VECTOR2I( pcbIUScale.mmToIU( -0.9 ), pcbIUScale.mmToIU( 1.7 ) ) );
+    fp.Add( top );
+
+    PCB_SHAPE* rect = new PCB_SHAPE( &fp, SHAPE_T::RECTANGLE );
+    rect->SetLayer( F_SilkS );
+    rect->SetWidth( lineW );
+    rect->SetStart( VECTOR2I( pcbIUScale.mmToIU( -1.48 ), pcbIUScale.mmToIU( -0.73 ) ) );
+    rect->SetEnd( VECTOR2I( pcbIUScale.mmToIU( 1.48 ), pcbIUScale.mmToIU( 0.73 ) ) );
+    fp.Add( rect );
+
+    fp.SetOrientation( EDA_ANGLE( 180.0, DEGREES_T ) );
+
+    std::unique_ptr<FOOTPRINT> libFp( static_cast<FOOTPRINT*>( fp.Clone() ) );
+    libFp->SetOrientation( ANGLE_0 );
+
+    BOOST_REQUIRE( !fp.FootprintNeedsUpdate( libFp.get(), BOARD_ITEM::COMPARE_FLAGS::DRC ) );
+
+    for( double angle : { 225.0, 210.0 } )
+    {
+        fp.SetOrientation( EDA_ANGLE( angle, DEGREES_T ) );
+        fp.SetOrientation( EDA_ANGLE( 180.0, DEGREES_T ) );
+
+        BOOST_CHECK( !fp.FootprintNeedsUpdate( libFp.get(), BOARD_ITEM::COMPARE_FLAGS::DRC ) );
+    }
+}
+
+
 BOOST_AUTO_TEST_SUITE_END()
