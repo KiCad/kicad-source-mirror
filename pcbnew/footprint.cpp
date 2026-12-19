@@ -2039,6 +2039,9 @@ void FOOTPRINT::Add( BOARD_ITEM* aBoardItem, ADD_MODE aMode, bool aSkipConnectiv
     {
         board->CacheItemSubtreeById( *aBoardItem );
 
+        if( !aSkipConnectivity )
+            board->GetConnectivity()->Add( aBoardItem );
+
         // A pad arriving here never passes through BOARD::Add, so this is the only chance to
         // invalidate the drill caches
         board->noteDrillModelChange( aBoardItem );
