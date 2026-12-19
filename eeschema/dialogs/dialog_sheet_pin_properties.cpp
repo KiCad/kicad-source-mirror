@@ -83,12 +83,15 @@ bool DIALOG_SHEET_PIN_PROPERTIES::TransferDataToWindow()
 {
     SCH_SCREEN* screen = m_sheetPin->GetParent()->GetScreen();
 
-    for( SCH_ITEM* item : screen->Items().OfType( SCH_HIER_LABEL_T ) )
+    if( screen )
     {
-        wxString txt = static_cast<SCH_HIERLABEL*>( item )->GetText();
+        for( SCH_ITEM* item : screen->Items().OfType( SCH_HIER_LABEL_T ) )
+        {
+            wxString txt = static_cast<SCH_HIERLABEL*>( item )->GetText();
 
-        if( m_comboName->FindString( txt, true ) == wxNOT_FOUND )
-            m_comboName->Append( txt );
+            if( m_comboName->FindString( txt, true ) == wxNOT_FOUND )
+                m_comboName->Append( txt );
+        }
     }
 
     m_comboName->SetValue( UnescapeString( m_sheetPin->GetText() ) );
@@ -181,6 +184,9 @@ void DIALOG_SHEET_PIN_PROPERTIES::OnSyntaxHelp( wxHyperlinkEvent& aEvent )
 void DIALOG_SHEET_PIN_PROPERTIES::onComboBox( wxCommandEvent& aEvent )
 {
     SCH_SCREEN* screen = m_sheetPin->GetParent()->GetScreen();
+
+    if( !screen )
+        return;
 
     for( SCH_ITEM* item : screen->Items().OfType( SCH_HIER_LABEL_T ) )
     {

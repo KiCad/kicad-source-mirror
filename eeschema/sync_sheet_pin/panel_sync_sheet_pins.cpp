@@ -95,7 +95,14 @@ PANEL_SYNC_SHEET_PINS::PANEL_SYNC_SHEET_PINS( wxWindow* aParent, SCH_SHEET* aShe
 void PANEL_SYNC_SHEET_PINS::UpdateForms()
 {
     SHEET_SYNCHRONIZATION_ITEM_LIST labels_list, pins_list, associated_list;
-    auto labels_ori = m_sheet->GetScreen()->Items().OfType( SCH_HIER_LABEL_T );
+    std::vector<SCH_HIERLABEL*> labels_ori;
+
+    if( SCH_SCREEN* screen = m_sheet->GetScreen() )
+    {
+        for( SCH_ITEM* item : screen->Items().OfType( SCH_HIER_LABEL_T ) )
+            labels_ori.push_back( static_cast<SCH_HIERLABEL*>( item ) );
+    }
+
     std::vector<SCH_SHEET_PIN*> pins_ori = m_sheet->GetPins();
 
     // De-duplicate the hierarchical labels list
