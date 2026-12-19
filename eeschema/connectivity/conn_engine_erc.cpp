@@ -1739,9 +1739,19 @@ std::vector<HIERARCHY_ERROR> ENGINE::HierarchyErrors() const
     std::map<INST_ID, PORTS> instances;
     std::vector<HIERARCHY_ERROR> result;
     const auto& auxiliary = m_published.Auxiliary();
+    std::set<KIID> filelessSheets;
 
     for( INST_ID inst : islandInstances( auxiliary.Islands() ) )
     {
+        if( const auto* instance = m_inputs.FindInstance( inst ) )
+        {
+            for( const CHILD_SHEET_FACT& child : instance->value.childSheets )
+            {
+                if( !child.hasSchematicFile )
+                    filelessSheets.insert( child.id );
+            }
+        }
+
         PORTS& ports = instances[inst];
 
         for( const ITEM_FACT& fact : m_inputs.InstanceScreenFacts( inst ).items )
@@ -1810,6 +1820,9 @@ std::vector<HIERARCHY_ERROR> ENGINE::HierarchyErrors() const
 
         for( const auto& [key, pins] : ports.pins )
         {
+            if( filelessSheets.contains( key.first ) )
+                continue;
+
             KIID_PATH childPath = path;
             childPath.push_back( key.first );
             const auto child = m_keys.FindInstance( childPath );

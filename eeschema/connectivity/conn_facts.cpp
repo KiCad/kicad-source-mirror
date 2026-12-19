@@ -1167,7 +1167,8 @@ INSTANCE_FACTS ExtractInstanceFacts( const SCREEN_FACTS& aFacts, const SCH_SCREE
         const auto* sheet = static_cast<const SCH_SHEET*>( item );
         result.childSheets.push_back( { sheet->m_Uuid, sheet->GetPosition(),
                                         sheet->GetField( FIELD_T::SHEET_NAME )->GetShownText( &aPath, RESOLVED,
-                                                                                              variant ) } );
+                                                                                              variant ),
+                                        sheet->HasSchematicFile() } );
     }
 
     for( const KIID& owner : aFacts.netclassOwners )

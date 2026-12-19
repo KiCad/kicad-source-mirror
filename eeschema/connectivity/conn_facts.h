@@ -286,6 +286,7 @@ struct CHILD_SHEET_FACT
     KIID     id = niluuid;
     VECTOR2I position;
     wxString name;
+    bool     hasSchematicFile = true;
     bool     operator==( const CHILD_SHEET_FACT& ) const = default;
 };
 
