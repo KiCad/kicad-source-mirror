@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: KiCad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-17 16:09+0300\n"
-"PO-Revision-Date: 2026-12-06 12:51+0000\n"
+"PO-Revision-Date: 2026-12-19 23:51+0000\n"
 "Last-Translator: Damjan <damjan_prerad@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Serbian <https://hosted.weblate.org/projects/kicad/v10/sr/>\n"
 "Language: sr\n"
@@ -19,7 +19,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
-"X-Generator: Weblate 2026.12.2.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 "X-Poedit-Bookmarks: -1,-1,5234,-1,-1,-1,-1,-1,-1,-1\n"
 
 #: 3d-viewer/3d_cache/3d_plugin_manager.cpp:58
@@ -5859,6 +5859,7 @@ msgid "Minimum copper clearance"
 msgstr "Минимално одстојање бакра"
 
 #: common/dialogs/panel_setup_netclasses.cpp:731
+#, fuzzy
 msgid "Minimum track width"
 msgstr "Минимална ширина вода"
 
@@ -9446,7 +9447,7 @@ msgstr "Непрепознат знак '%c'"
 
 #: common/libeval_compiler/libeval_compiler.cpp:710
 msgid "Expression evaluation stack overflow"
-msgstr ""
+msgstr "Прекорачење стека при израчунавању израза"
 
 #: common/libeval_compiler/libeval_compiler.cpp:883
 msgid "Unknown parent of function parameters"
@@ -9479,9 +9480,9 @@ msgstr "Непрепозната функција '%s'"
 #, c-format
 msgid "Function '%s' takes %d argument"
 msgid_plural "Function '%s' takes %d arguments"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Функција '%s' прима %d аргумент"
+msgstr[1] "Функција '%s' прима %d аргумента"
+msgstr[2] "Функција '%s' прима %d аргумената"
 
 #: common/libeval_compiler/libeval_compiler.cpp:1087
 #, c-format
@@ -21487,6 +21488,8 @@ msgid ""
 "A connection of net %s passes over a pin or wire of another net and could "
 "not be rerouted. The nets may be joined and require manual fixing."
 msgstr ""
+"Веза мреже %s пролази преко пина или жице друге мреже и није могла да се "
+"преусмери. Мреже су можда спојене и захтевају ручну исправку."
 
 #: eeschema/sch_io/cadstar/cadstar_sch_archive_loader.cpp:1649
 #, c-format
@@ -21642,6 +21645,8 @@ msgid ""
 "A wire of net %s passes over a pin or wire of another net and could not be "
 "rerouted. The nets may be joined and require manual fixing."
 msgstr ""
+"Жица мреже %s пролази преко пина или жице друге мреже и није могла да се "
+"преусмери. Мреже су можда спојене и захтевају ручну исправку."
 
 #: eeschema/sch_io/eagle/sch_io_eagle.cpp:1984
 #, c-format
@@ -22256,6 +22261,7 @@ msgstr "LTspice датотеке шема"
 #, c-format
 msgid "Skipped graphic on line %llu of symbol '%s' with fewer than two points."
 msgstr ""
+"Прескочена је графика у реду %llu симбола '%s' која има мање од две тачке."
 
 #: eeschema/sch_io/pads/sch_io_pads.cpp:1473
 #, c-format
@@ -46912,16 +46918,17 @@ msgstr "Није дефинисан размак диференцијалног 
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:60
 #, fuzzy
 msgid "Add a track width"
-msgstr "Дужина:"
+msgstr "Додај ширину вода"
 
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:65
+#, fuzzy
 msgid "Sort track widths by increasing width"
-msgstr ""
+msgstr "Сортирај ширине водова по растућој ширини"
 
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:73
 #, fuzzy
 msgid "Delete the selected track widths"
-msgstr "Контрола за избор ширине вода"
+msgstr "Обриши изабране ширине водова"
 
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:106 pcbnew/pad.cpp:1881
 #: pcbnew/pcb_track.cpp:2456 pcbnew/pcb_track.cpp:3216
@@ -46933,16 +46940,17 @@ msgstr "Отвор"
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:125
 #, fuzzy
 msgid "Add a via size"
-msgstr "Додај"
+msgstr "Додај величину вије"
 
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:130
+#, fuzzy
 msgid "Sort via sizes by increasing diameter, then hole"
-msgstr ""
+msgstr "Сортирај величине вија по растућем пречнику, па по отвору"
 
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:138
 #, fuzzy
 msgid "Delete the selected via sizes"
-msgstr "Обриши изабране ставке"
+msgstr "Обриши изабране величине вија"
 
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:152
 msgid "Differential Pairs"
@@ -46959,17 +46967,17 @@ msgstr "Размак вија"
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:193
 #, fuzzy
 msgid "Add a differential pair dimension"
-msgstr "Димензије диференцијалног пара"
+msgstr "Додај димензије диференцијалног пара"
 
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:198
 #, fuzzy
 msgid "Sort differential pairs by increasing width, then gap"
-msgstr "Користи димензије диференцијалног пара из класе мреже"
+msgstr "Сортирај диференцијалне парове по растућој ширини, па по размаку"
 
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:206
 #, fuzzy
 msgid "Delete the selected differential pair dimensions"
-msgstr "Изабери димензије диференцијалног пара"
+msgstr "Обриши изабране димензије диференцијалних парова"
 
 #: pcbnew/dialogs/panel_setup_tuning_patterns_base.cpp:19
 msgid "Default Properties for Single Track Tuning"
@@ -48973,7 +48981,7 @@ msgstr "Проверавање целовитости мостића маске 
 #: pcbnew/drc/drc_test_provider_text_dims.cpp:79
 #, fuzzy
 msgid "Checking text dimensions and mirroring..."
-msgstr "Проверавање димензија текста..."
+msgstr "Проверавање димензија текста и пресликавања..."
 
 #: pcbnew/drc/drc_test_provider_text_dims.cpp:106
 #, c-format
@@ -50175,7 +50183,7 @@ msgstr "Термално повезивање за PTH"
 #: pcbnew/footprint.cpp:4992
 #, fuzzy
 msgid "Footprint Type"
-msgstr "Тип отиска:"
+msgstr "Тип отиска"
 
 #: pcbnew/footprint.cpp:4994
 msgid "Not in Schematic"
@@ -51517,12 +51525,12 @@ msgstr "Група '%s' је додата у групу '%s'."
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:2039
 #, fuzzy, c-format
 msgid "Remove group '%s' from group '%s'."
-msgstr "Уклони %s из групе '%s'."
+msgstr "Уклони групу '%s' из групе '%s'."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:2044
 #, fuzzy, c-format
 msgid "Removed group '%s' from group '%s'."
-msgstr "%s је уклоњен из групе '%s'."
+msgstr "Група '%s' је уклоњена из групе '%s'."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:2083
 #, c-format
@@ -52051,8 +52059,9 @@ msgid "Thermal Relief Gap"
 msgstr "Размак термалног повезивања"
 
 #: pcbnew/pcb_barcode.cpp:465
+#, fuzzy
 msgid "The barcode text is empty. Enter the text to encode."
-msgstr ""
+msgstr "Текст бар-кода је празан. Унесите текст за кодирање."
 
 #: pcbnew/pcb_barcode.cpp:478
 msgid ""
@@ -52351,11 +52360,13 @@ msgid "Generator Properties"
 msgstr "Својства генератора"
 
 #: pcbnew/pcb_io/allegro/allegro_builder.cpp:1201
-#, c-format
+#, c-format, fuzzy
 msgid ""
 "The board uses more layers than the %d KiCad user layers. The layers that "
 "did not fit share '%s'."
 msgstr ""
+"Плоча користи више слојева него што има %d KiCad корисничких слојева. "
+"Слојеви који нису стали деле '%s'."
 
 #: pcbnew/pcb_io/allegro/allegro_builder.cpp:5055
 msgid "Constructing caches"
