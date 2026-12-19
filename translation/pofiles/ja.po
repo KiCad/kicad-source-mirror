@@ -16,7 +16,7 @@ msgstr ""
 "Project-Id-Version: kicad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-17 16:09+0300\n"
-"PO-Revision-Date: 2026-12-18 13:51+0000\n"
+"PO-Revision-Date: 2026-12-19 23:51+0000\n"
 "Last-Translator: 2tama3 <2tama3@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/kicad/v10/ja/>\n"
 "Language: ja\n"
@@ -36629,7 +36629,7 @@ msgstr "基板端メッキ"
 
 #: pcbnew/board_stackup_manager/panel_board_finish_base.cpp:28
 msgid "Copper finish:"
-msgstr "銅箔仕上げ:"
+msgstr "導体仕上げ:"
 
 #: pcbnew/board_stackup_manager/panel_board_finish_base.cpp:37
 msgid "Edge card connectors:"
@@ -45351,7 +45351,7 @@ msgstr ""
 
 #: pcbnew/dialogs/panel_setup_mask_and_paste_base.cpp:113
 msgid "Tent vias:"
-msgstr "ビアのテンティング:"
+msgstr "テンティング ビア(Tent vias):"
 
 #: pcbnew/dialogs/panel_setup_mask_and_paste_base.cpp:118
 #: pcbnew/dialogs/panel_setup_mask_and_paste_base.cpp:123
