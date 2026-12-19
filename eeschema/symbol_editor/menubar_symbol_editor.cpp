@@ -117,6 +117,7 @@ void SYMBOL_EDIT_FRAME::doReCreateMenuBar()
     editMenu->Add( SCH_ACTIONS::pinTable );
     editMenu->Add( SCH_ACTIONS::editSymbolPinMaps );
     editMenu->Add( SCH_ACTIONS::updateSymbolFields );
+    editMenu->Add( SCH_ACTIONS::showLibFieldsTable );
 
 
     //-- View menu -----------------------------------------------
