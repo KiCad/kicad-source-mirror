@@ -2183,6 +2183,70 @@ BOOST_FIXTURE_TEST_CASE( RegressionSpokesRecoveredAfterIslandRemoval, ZONE_FILL_
 }
 
 
+BOOST_AUTO_TEST_CASE( RegressionOvalPadDiagonalSpokes )
+{
+    const VECTOR2I padCenter( pcbIUScale.mmToIU( 100.0 ), pcbIUScale.mmToIU( 100.0 ) );
+
+    BOARD board;
+    board.Add( new NETINFO_ITEM( &board, wxT( "GND" ), 1 ) );
+    board.Add( new NETINFO_ITEM( &board, wxT( "SIG" ), 2 ) );
+
+    FOOTPRINT* footprint = new FOOTPRINT( &board );
+    PAD*       pad = new PAD( footprint );
+
+    pad->SetShape( PADSTACK::ALL_LAYERS, PAD_SHAPE::OVAL );
+    pad->SetSize( PADSTACK::ALL_LAYERS, VECTOR2I( pcbIUScale.mmToIU( 3.0 ), pcbIUScale.mmToIU( 3.2 ) ) );
+    pad->SetPosition( padCenter );
+    pad->SetThermalSpokeAngle( PADSTACK::ALL_LAYERS, ANGLE_45 );
+    footprint->Add( pad );
+    board.Add( footprint );
+    pad->SetNetCode( 1 );
+
+    PCB_TRACK* track = new PCB_TRACK( &board );
+
+    track->SetLayer( F_Cu );
+    track->SetWidth( pcbIUScale.mmToIU( 0.2 ) );
+    track->SetStart( VECTOR2I( pcbIUScale.mmToIU( 100.0 ), pcbIUScale.mmToIU( 95.7 ) ) );
+    track->SetEnd( VECTOR2I( pcbIUScale.mmToIU( 105.0 ), pcbIUScale.mmToIU( 100.7 ) ) );
+    board.Add( track );
+    track->SetNetCode( 2 );
+
+    ZONE* zone = new ZONE( &board );
+
+    zone->SetLayerSet( LSET( { F_Cu } ) );
+    zone->SetNetCode( 1 );
+    zone->Outline()->NewOutline();
+    zone->Outline()->Append( pcbIUScale.mmToIU( 94.0 ), pcbIUScale.mmToIU( 94.0 ) );
+    zone->Outline()->Append( pcbIUScale.mmToIU( 106.0 ), pcbIUScale.mmToIU( 94.0 ) );
+    zone->Outline()->Append( pcbIUScale.mmToIU( 106.0 ), pcbIUScale.mmToIU( 106.0 ) );
+    zone->Outline()->Append( pcbIUScale.mmToIU( 94.0 ), pcbIUScale.mmToIU( 106.0 ) );
+    board.Add( zone );
+
+    KI_TEST::FillZones( &board );
+
+    SHAPE_POLY_SET midGap;
+    pad->TransformShapeToPolygon( midGap, F_Cu, zone->GetThermalReliefGap() / 2, ARC_LOW_DEF, ERROR_OUTSIDE );
+
+    std::shared_ptr<SHAPE_POLY_SET> fill = zone->GetFilledPolysList( F_Cu );
+    std::vector<VECTOR2I>           spokeEdges;
+
+    for( int ii = 0; ii < fill->OutlineCount(); ++ii )
+    {
+        std::vector<SHAPE_LINE_CHAIN::INTERSECTION> crossings;
+
+        fill->Outline( ii ).Intersect( midGap.Outline( 0 ), crossings, true );
+
+        for( const SHAPE_LINE_CHAIN::INTERSECTION& crossing : crossings )
+        {
+            if( !alg::contains( spokeEdges, crossing.p ) )
+                spokeEdges.push_back( crossing.p );
+        }
+    }
+
+    BOOST_CHECK_EQUAL( (int) spokeEdges.size() / 2, 4 );
+}
+
+
 /**
  * Test for issue 23380: Teardrops on off-center tracks should be approximately symmetric
  * about the track axis.

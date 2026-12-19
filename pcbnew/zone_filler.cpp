@@ -3959,18 +3959,11 @@ void ZONE_FILLER::buildThermalSpokes( const ZONE* aZone, PCB_LAYER_ID aLayer,
         int       spoke_w = 0;
         PAD*      pad = nullptr;
         PCB_VIA*  via = nullptr;
-        bool      circular = false;
 
         if( item->Type() == PCB_PAD_T )
-        {
             pad = static_cast<PAD*>( item );
-            circular = pad->IsRound( aLayer );
-        }
         else if( item->Type() == PCB_VIA_T )
-        {
             via = static_cast<PCB_VIA*>( item );
-            circular = true;
-        }
 
         // For hatch zones, use proper DRC constraints for thermal gap and spoke width,
         // just like solid zones. This ensures consistent thermal relief appearance and
@@ -4066,73 +4059,51 @@ void ZONE_FILLER::buildThermalSpokes( const ZONE* aZone, PCB_LAYER_ID aLayer,
         // at idx 3) which is used for testing whether or not the spoke connects to copper in the
         // parent zone.
 
-        auto buildSpokesFromOrigin =
-                [&]( const BOX2I& box, EDA_ANGLE angle )
-                {
-                    VECTOR2I center = box.GetCenter();
-                    VECTOR2I half_size = KiROUND( box.GetWidth() / 2.0, box.GetHeight() / 2.0 );
+        auto buildSpokesFromOrigin = [&]( const SHAPE_POLY_SET& thermalOutline, EDA_ANGLE angle )
+        {
+            BOX2I    outlineBBox = thermalOutline.BBox();
+            VECTOR2I center = outlineBBox.GetCenter();
+            int      reach = outlineBBox.GetSizeMax();
 
-                    // Function to find intersection of line with box edge
-                    auto intersectBBox =
-                            [&]( const EDA_ANGLE& spokeAngle, VECTOR2I* spoke_side ) -> VECTOR2I
-                            {
-                                double dx = spokeAngle.Cos();
-                                double dy = spokeAngle.Sin();
+            // Precalculate angles for four cardinal directions
+            const EDA_ANGLE angles[4] = {
+                EDA_ANGLE( 0.0, DEGREES_T ) + angle,   // Right
+                EDA_ANGLE( 90.0, DEGREES_T ) + angle,  // Up
+                EDA_ANGLE( 180.0, DEGREES_T ) + angle, // Left
+                EDA_ANGLE( 270.0, DEGREES_T ) + angle  // Down
+            };
 
-                                // Short-circuit the axis cases because they will be degenerate in the
-                                // intersection test
-                                if( dx == 0 )
-                                {
-                                    *spoke_side = VECTOR2I( spoke_half_w, 0 );
-                                    return KiROUND( 0.0, dy * half_size.y );
-                                }
-                                else if( dy == 0 )
-                                {
-                                    *spoke_side = VECTOR2I( 0, spoke_half_w );
-                                    return KiROUND( dx * half_size.x, 0.0 );
-                                }
+            // Generate four spokes in cardinal directions
+            for( const EDA_ANGLE& spokeAngle : angles )
+            {
+                VECTOR2I ray( KiROUND( reach * spokeAngle.Cos() ), KiROUND( reach * spokeAngle.Sin() ) );
 
-                                // We are going to intersect with one side or the other.  Whichever
-                                // we hit first is the fraction of the spoke length we keep
-                                double dist_x = half_size.x / std::abs( dx );
-                                double dist_y = half_size.y / std::abs( dy );
+                std::vector<SHAPE_LINE_CHAIN::INTERSECTION> intersections;
 
-                                if( dist_x < dist_y )
-                                {
-                                    *spoke_side = KiROUND( 0.0, spoke_half_w / ( ANGLE_90 - spokeAngle ).Sin() );
-                                    return KiROUND( dx * dist_x, dy * dist_x );
-                                }
-                                else
-                                {
-                                    *spoke_side = KiROUND( spoke_half_w / spokeAngle.Sin(), 0.0 );
-                                    return KiROUND( dx * dist_y, dy * dist_y );
-                                }
-                            };
+                for( int ii = 0; ii < thermalOutline.OutlineCount(); ++ii )
+                    thermalOutline.COutline( ii ).Intersect( SEG( center, center + ray ), intersections );
 
-                    // Precalculate angles for four cardinal directions
-                    const EDA_ANGLE angles[4] = {
-                        EDA_ANGLE(  0.0, DEGREES_T ) + angle,  // Right
-                        EDA_ANGLE( 90.0, DEGREES_T ) + angle,  // Up
-                        EDA_ANGLE( 180.0, DEGREES_T ) + angle, // Left
-                        EDA_ANGLE( 270.0, DEGREES_T ) + angle  // Down
-                    };
+                int length = 0;
 
-                    // Generate four spokes in cardinal directions
-                    for( const EDA_ANGLE& spokeAngle : angles )
-                    {
-                        VECTOR2I spoke_side;
-                        VECTOR2I intersection = intersectBBox( spokeAngle, &spoke_side );
+                for( const SHAPE_LINE_CHAIN::INTERSECTION& intersection : intersections )
+                    length = std::max( length, ( intersection.p - center ).EuclideanNorm() );
 
-                        SHAPE_LINE_CHAIN spoke;
-                        spoke.Append( center + spoke_side );
-                        spoke.Append( center - spoke_side );
-                        spoke.Append( center + intersection - spoke_side );
-                        spoke.Append( center + intersection ); // test pt
-                        spoke.Append( center + intersection + spoke_side );
-                        spoke.SetClosed( true );
-                        aSpokesList.push_back( std::move( spoke ) );
-                    }
-                };
+                if( length == 0 )
+                    continue;
+
+                VECTOR2I spoke_end = ray.Resize( length + zone_half_width );
+                VECTOR2I spoke_side = spoke_end.Perpendicular().Resize( spoke_half_w );
+
+                SHAPE_LINE_CHAIN spoke;
+                spoke.Append( center + spoke_side );
+                spoke.Append( center - spoke_side );
+                spoke.Append( center + spoke_end - spoke_side );
+                spoke.Append( center + spoke_end ); // test pt
+                spoke.Append( center + spoke_end + spoke_side );
+                spoke.SetClosed( true );
+                aSpokesList.push_back( std::move( spoke ) );
+            }
+        };
 
         if( customSpokes )
         {
@@ -4230,11 +4201,11 @@ void ZONE_FILLER::buildThermalSpokes( const ZONE* aZone, PCB_LAYER_ID aLayer,
             if( pad )
                 thermalSpokeAngle = pad->GetThermalSpokeAngle( aLayer );
 
-            BOX2I     spokesBox;
-            VECTOR2I  position;
-            EDA_ANGLE orientation;
+            SHAPE_POLY_SET thermalPoly;
+            VECTOR2I       position;
+            EDA_ANGLE      orientation;
 
-            // Since the bounding-box needs to be correclty rotated we use a dummy pad to keep
+            // Since the outline needs to be correclty rotated we use a dummy pad to keep
             // from dirtying the real pad's cached shapes.
             if( pad )
             {
@@ -4246,7 +4217,7 @@ void ZONE_FILLER::buildThermalSpokes( const ZONE* aZone, PCB_LAYER_ID aLayer,
                 dummy_pad.SetPosition( VECTOR2I( 0, 0 ) );
                 dummy_pad.SetOffset( aLayer, VECTOR2I( 0, 0 ) );
 
-                spokesBox = dummy_pad.GetBoundingBox( aLayer );
+                addKnockout( &dummy_pad, aLayer, thermalReliefGap + epsilon, thermalPoly );
                 position = pad->ShapePos( aLayer );
                 orientation = pad->GetOrientation();
             }
@@ -4255,39 +4226,18 @@ void ZONE_FILLER::buildThermalSpokes( const ZONE* aZone, PCB_LAYER_ID aLayer,
                 PCB_VIA dummy_via( *via );
                 dummy_via.SetPosition( VECTOR2I( 0, 0 ) );
 
-                spokesBox = dummy_via.GetBoundingBox( aLayer );
+                addKnockout( &dummy_via, aLayer, thermalReliefGap + epsilon, thermalPoly );
                 position = via->GetPosition();
             }
 
-            // Add half the zone mininum width to the inflate amount to account for the fact that
-            // the deflation procedure will shrink the results by half the half the zone min width.
-            spokesBox.Inflate( thermalReliefGap + epsilon + zone_half_width );
+            const size_t firstSpoke = aSpokesList.size();
 
-            // Yet another wrinkle: the bounding box for circles will overshoot the mark considerably
-            // when the spokes are near a 45 degree increment.  So we build the spokes at 0 degrees
-            // and then rotate them to the correct position.
-            if( circular )
+            buildSpokesFromOrigin( thermalPoly, thermalSpokeAngle );
+
+            for( size_t ii = firstSpoke; ii < aSpokesList.size(); ++ii )
             {
-                buildSpokesFromOrigin( spokesBox, ANGLE_0 );
-
-                if( thermalSpokeAngle != ANGLE_0 )
-                {
-                    // Rotate the last four elements of aspokeslist
-                    for( auto it = aSpokesList.rbegin(); it != aSpokesList.rbegin() + 4; ++it )
-                        it->Rotate( thermalSpokeAngle );
-                }
-            }
-            else
-            {
-                buildSpokesFromOrigin( spokesBox, thermalSpokeAngle );
-            }
-
-            auto spokeIter = aSpokesList.rbegin();
-
-            for( int ii = 0; ii < 4; ++ii, ++spokeIter )
-            {
-                spokeIter->Rotate( orientation );
-                spokeIter->Move( position );
+                aSpokesList[ii].Rotate( orientation );
+                aSpokesList[ii].Move( position );
             }
         }
     }
