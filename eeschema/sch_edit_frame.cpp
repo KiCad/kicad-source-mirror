@@ -1192,6 +1192,9 @@ SCH_SHEET_PATH& SCH_EDIT_FRAME::GetCurrentSheet() const
 
 void SCH_EDIT_FRAME::SetCurrentSheet( const SCH_SHEET_PATH& aSheet )
 {
+    if( !aSheet.LastScreen() )
+        return;
+
     if( aSheet != GetCurrentSheet() )
     {
         ClearFocus();

@@ -251,8 +251,16 @@ int SCH_NAVIGATE_TOOL::EnterSheet( const TOOL_EVENT& aEvent )
 
     if( selection.GetSize() == 1 )
     {
+        SCH_SHEET* sheet = static_cast<SCH_SHEET*>( selection.Front() );
+
+        if( !sheet->HasSchematicFile() )
+        {
+            m_frame->ShowInfoBarMsg( _( "This sheet has no schematic file. Set a file name before entering it." ) );
+            return 0;
+        }
+
         SCH_SHEET_PATH pushed = m_frame->GetCurrentSheet();
-        pushed.push_back( (SCH_SHEET*) selection.Front() );
+        pushed.push_back( sheet );
 
         changeSheet( pushed );
     }
@@ -308,6 +316,12 @@ void SCH_NAVIGATE_TOOL::pushToHistory( const SCH_SHEET_PATH& aPath )
 
 void SCH_NAVIGATE_TOOL::changeSheet( const SCH_SHEET_PATH& aPath )
 {
+    if( !aPath.LastScreen() )
+    {
+        wxBell();
+        return;
+    }
+
     m_frame->GetToolManager()->RunAction( ACTIONS::cancelInteractive );
     m_frame->GetToolManager()->RunAction( ACTIONS::selectionClear );
 
