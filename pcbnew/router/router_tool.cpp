@@ -2472,22 +2472,23 @@ int ROUTER_TOOL::SpreadTracks( const TOOL_EVENT& aEvent )
 
     PNS::ITEM_SET trackItems;
 
-    auto loadTrackItems = [&]()
-    {
-        trackItems.Clear();
-
-        for( EDA_ITEM* item : curSelection.GetItemsSortedBySelectionOrder() )
-        {
-            if( item->Type() == PCB_TRACE_T || item->Type() == PCB_ARC_T )
+    auto loadTrackItems =
+            [&]()
             {
-                auto       bitem = static_cast<BOARD_CONNECTED_ITEM*>( item );
-                PNS::ITEM* ritem = m_router->GetWorld()->FindItemByParent( bitem );
+                trackItems.Clear();
 
-                if( ritem )
-                    trackItems.Add( ritem );
-            }
-        }
-    };
+                for( EDA_ITEM* item : curSelection.GetItemsSortedBySelectionOrder() )
+                {
+                    if( item->Type() == PCB_TRACE_T || item->Type() == PCB_ARC_T )
+                    {
+                        BOARD_CONNECTED_ITEM* bitem = static_cast<BOARD_CONNECTED_ITEM*>( item );
+                        PNS::ITEM*            ritem = m_router->GetWorld()->FindItemByParent( bitem );
+
+                        if( ritem )
+                            trackItems.Add( ritem );
+                    }
+                }
+            };
 
     loadTrackItems();
 
