@@ -1165,6 +1165,9 @@ void SCH_SHEET_LIST::BuildSheetList( SCH_SHEET* aSheet, bool aCheckIntegrity )
         return;
     }
 
+    if( !aSheet->GetScreen() )
+        return;
+
     std::vector<SCH_SHEET*> badSheets;
 
     m_currentSheetPath.push_back( aSheet );

@@ -2960,6 +2960,9 @@ void CONNECTION_GRAPH::buildConnectionGraph( std::function<void( SCH_ITEM* )>* a
         wxString    pinText = pin->GetShownText( FOR_NETNAME );
         SCH_SCREEN* screen  = sheet->GetScreen();
 
+        if( !screen )
+            continue;
+
         for( SCH_ITEM* item : screen->Items().OfType( SCH_HIER_LABEL_T ) )
         {
             SCH_HIERLABEL* label = static_cast<SCH_HIERLABEL*>( item );
