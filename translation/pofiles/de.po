@@ -43,7 +43,7 @@ msgstr ""
 "Project-Id-Version: KiCad i18n Deutsch\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-17 16:08+0300\n"
-"PO-Revision-Date: 2026-12-19 16:51+0000\n"
+"PO-Revision-Date: 2026-12-20 18:51+0000\n"
 "Last-Translator: \"Pferd O.\" <pferdob@users.noreply.hosted.weblate.org>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/kicad/master-"
 "source/de/>\n"
@@ -12568,7 +12568,7 @@ msgstr "Netzinspektor"
 #: pcbnew/widgets/pcb_properties_panel.cpp:642
 #: pcbnew/widgets/pcb_properties_panel.cpp:659
 msgid "Custom Properties"
-msgstr "Anwenderdefinierte Eigenschaften"
+msgstr "Benutzerdefinierte Eigenschaften"
 
 #: common/eda_item.cpp:588
 msgid "Screen"
@@ -27967,7 +27967,7 @@ msgstr "Symbol-Pin"
 
 #: eeschema/dialogs/dialog_sim_model_base.cpp:282
 msgid "Model Pin"
-msgstr "Modell-Pin"
+msgstr "Modellpin"
 
 #: eeschema/dialogs/dialog_sim_model_base.cpp:343
 msgid "Pin Assignments"
@@ -29271,7 +29271,7 @@ msgstr "Netz-/Aliasname des Mitglieds darf nicht leer sein."
 
 #: eeschema/dialogs/panel_setup_buses_base.cpp:24
 msgid "Bus Definitions"
-msgstr "Bus-Definitionen"
+msgstr "Busdefinitionen"
 
 #: eeschema/dialogs/panel_setup_buses_base.cpp:44
 msgid "Alias"
@@ -54386,7 +54386,7 @@ msgstr ""
 #: pcbnew/dialogs/dialog_generated_table_properties_base.cpp:114
 #: pcbnew/dialogs/panel_pcbnew_action_plugins_base.cpp:65
 msgid "Move Up"
-msgstr "Nach oben bewegen"
+msgstr "Nach oben schieben"
 
 #: pcbnew/dialogs/constraint_rules_list_base.cpp:30
 msgid ""
@@ -54401,7 +54401,7 @@ msgstr ""
 #: pcbnew/dialogs/dialog_generated_table_properties_base.cpp:117
 #: pcbnew/dialogs/panel_pcbnew_action_plugins_base.cpp:70
 msgid "Move Down"
-msgstr "Nach unten bewegen"
+msgstr "Nach unten schieben"
 
 #: pcbnew/dialogs/constraint_rules_list_base.cpp:35
 msgid ""
@@ -60134,7 +60134,7 @@ msgstr "Lage bearbeiten:"
 
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:124
 msgid "Pad shape:"
-msgstr "Pad-Form:"
+msgstr "Padform:"
 
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:128
 msgid "Circular"
@@ -60428,7 +60428,7 @@ msgstr "Zonenaussparung:"
 
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:918
 msgid "Pad shape"
-msgstr "Pad-Form"
+msgstr "Padform"
 
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:918
 msgid "Pad convex hull"
@@ -64058,7 +64058,7 @@ msgstr ""
 
 #: pcbnew/dialogs/panel_setup_mask_and_paste_base.cpp:75
 msgid "Solder mask minimum web width:"
-msgstr "Mindestbreite von Lötstoppmasken-Stegen:"
+msgstr "Mindestbreite von Lötstoppmaskenstegen:"
 
 #: pcbnew/dialogs/panel_setup_mask_and_paste_base.cpp:77
 #: pcbnew/dialogs/panel_setup_mask_and_paste_base.cpp:82
@@ -69547,7 +69547,7 @@ msgstr "Schlitzgröße"
 
 #: pcbnew/drill/drill_chart_template.cpp:43
 msgid "PLATED"
-msgstr "DURCHKONTAKTIERT"
+msgstr "METALLISIERT"
 
 #: pcbnew/drill/drill_chart_template.cpp:45
 msgid "OPS"
@@ -69567,7 +69567,7 @@ msgstr "Anzahl Stellen"
 
 #: pcbnew/drill/drill_chart_template.cpp:49
 msgid "FROM / TO"
-msgstr "VON / NACH"
+msgstr "VON / BIS"
 
 #: pcbnew/drill/drill_chart_template.cpp:51
 msgid "OPERATION"
@@ -73907,8 +73907,8 @@ msgid ""
 "The CADSTAR pad definition '%s' has the hole shape outside the pad shape. "
 "The hole has been moved to the center of the pad."
 msgstr ""
-"Die CADSTAR-Paddefinition \"%s\" hat die Lochform außerhalb der Pad-Form. "
-"Das Loch wurde in die Mitte des Pads verschoben."
+"Die CADSTAR-Paddefinition \"%s\" hat die Lochform außerhalb der Padform. Das "
+"Loch wurde in die Mitte des Pads verschoben."
 
 #: pcbnew/pcb_io/cadstar/cadstar_pcb_archive_loader.cpp:1411
 #, c-format
@@ -76931,7 +76931,7 @@ msgstr "Fehlendes Eigenschaftsname-Argument für %s."
 #: pcbnew/pcbnew.cpp:1423 pcbnew/pcbnew.cpp:1471
 #: pcbnew/widgets/panel_footprint_chooser.cpp:85
 msgid "Loading Footprint Libraries"
-msgstr "Lade Footprint-Bibliotheken"
+msgstr "Lade Footprintbibliotheken"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:697
 msgid "Failed to load board"
