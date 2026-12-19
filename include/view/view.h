@@ -1066,7 +1066,10 @@ protected:
     struct RECACHE_ITEM_VISITOR;
     struct DRAW_ITEM_VISITOR;
 
+    std::array<KIGFX::VIEW_GROUP*, 2> previewGroups() const;
+
     std::unique_ptr<KIGFX::VIEW_GROUP> m_preview;
+    std::unique_ptr<KIGFX::VIEW_GROUP> m_uiPreview;
     std::vector<VIEW_ITEM*>            m_ownedItems;
 
     /// Whether to use rendering order modifier or not.

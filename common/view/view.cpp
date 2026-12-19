@@ -353,14 +353,14 @@ VIEW::VIEW() :
 
     SortOrderedLayers();
 
-    m_preview.reset( new KIGFX::VIEW_GROUP() );
-    Add( m_preview.get() );
+    InitPreview();
 }
 
 
 VIEW::~VIEW()
 {
-    Remove( m_preview.get() );
+    for( KIGFX::VIEW_GROUP* group : previewGroups() )
+        Remove( group );
 }
 
 
@@ -2734,13 +2734,16 @@ void VIEW::ClearPreview()
     if( !m_preview )
         return;
 
-    m_preview->Clear();
+    for( KIGFX::VIEW_GROUP* group : previewGroups() )
+    {
+        group->Clear();
+        Update( group );
+    }
 
     for( VIEW_ITEM* item : m_ownedItems )
         delete item;
 
     m_ownedItems.clear();
-    Update( m_preview.get() );
 }
 
 
@@ -2748,26 +2751,51 @@ void VIEW::InitPreview()
 {
    m_preview.reset( new KIGFX::VIEW_GROUP() );
    Add( m_preview.get() );
+
+   m_uiPreview.reset( new KIGFX::VIEW_GROUP() );
+   m_uiPreview->SetLayer( LAYER_UI_START );
+   Add( m_uiPreview.get() );
+}
+
+
+std::array<KIGFX::VIEW_GROUP*, 2> VIEW::previewGroups() const
+{
+    return { m_preview.get(), m_uiPreview.get() };
 }
 
 
 void VIEW::AddToPreview( VIEW_ITEM* aItem, bool aTakeOwnership )
 {
-   Hide( aItem, false );
-   m_preview->Add( aItem );
+    const std::vector<int> layers = aItem->ViewGetLayers();
 
-   if( aTakeOwnership )
-       m_ownedItems.push_back( aItem );
+    auto isUiLayer = []( int aLayer )
+    {
+        return aLayer >= LAYER_UI_START && aLayer < LAYER_UI_END;
+    };
 
-   SetVisible( m_preview.get(), true );
-   Hide( m_preview.get(), false );
-   Update( m_preview.get() );
+    const bool uiOnly = !layers.empty() && std::ranges::all_of( layers, isUiLayer );
+
+    wxASSERT_MSG( uiOnly || std::ranges::none_of( layers, isUiLayer ),
+                  wxT( "Preview item mixes UI layers with others and will paint with the overlays" ) );
+
+    KIGFX::VIEW_GROUP* group = uiOnly ? m_uiPreview.get() : m_preview.get();
+
+    Hide( aItem, false );
+    group->Add( aItem );
+
+    if( aTakeOwnership )
+        m_ownedItems.push_back( aItem );
+
+    SetVisible( group, true );
+    Hide( group, false );
+    Update( group );
 }
 
 
 void VIEW::ShowPreview( bool aShow )
 {
-   SetVisible( m_preview.get(), aShow );
+    for( KIGFX::VIEW_GROUP* group : previewGroups() )
+        SetVisible( group, aShow );
 }
 
 
