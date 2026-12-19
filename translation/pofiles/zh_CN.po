@@ -46,7 +46,7 @@ msgstr ""
 "Project-Id-Version: KiCad_zh_CN_Master_v0.0.32\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-17 16:09+0300\n"
-"PO-Revision-Date: 2026-12-18 13:51+0000\n"
+"PO-Revision-Date: 2026-12-19 23:51+0000\n"
 "Last-Translator: CloverGit <w991593239@163.com>\n"
 "Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/"
 "projects/kicad/v10/zh_Hans/>\n"
@@ -9354,7 +9354,7 @@ msgstr "无法识别的字符 '%c'"
 
 #: common/libeval_compiler/libeval_compiler.cpp:710
 msgid "Expression evaluation stack overflow"
-msgstr ""
+msgstr "表达式求值发生栈溢出"
 
 #: common/libeval_compiler/libeval_compiler.cpp:883
 msgid "Unknown parent of function parameters"
@@ -9387,7 +9387,7 @@ msgstr "无法识别的函数 '%s'"
 #, c-format
 msgid "Function '%s' takes %d argument"
 msgid_plural "Function '%s' takes %d arguments"
-msgstr[0] ""
+msgstr[0] "函数 '%s' 需要 %d 个参数"
 
 #: common/libeval_compiler/libeval_compiler.cpp:1087
 #, c-format
@@ -15604,14 +15604,10 @@ msgid "Plot Current Page"
 msgstr "绘制当前页"
 
 #: eeschema/dialogs/dialog_plot_schematic.cpp:90
-#, fuzzy
 msgid ""
 "Target file for the plot. Can be absolute or relative to the schematic main "
 "file location."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "绘制的目标文件。可使用绝对路径或相对于原理图主文件所在位置的路径。"
 
 #: eeschema/dialogs/dialog_plot_schematic.cpp:211
 #: pcbnew/dialogs/dialog_gen_footprint_position.cpp:224
@@ -20675,12 +20671,8 @@ msgstr "设置分组设计图块链接"
 
 #: eeschema/sch_design_block_utils.cpp:518
 #: pcbnew/pcb_design_block_utils.cpp:544
-#, fuzzy
 msgid "The selection contains more than one group linked to this design block."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "所选的项目中有多个分组关联到此设计图块。"
 
 #: eeschema/sch_design_block_utils.cpp:659
 #: pcbnew/pcb_design_block_utils.cpp:634
@@ -21170,6 +21162,8 @@ msgid ""
 "A connection of net %s passes over a pin or wire of another net and could "
 "not be rerouted. The nets may be joined and require manual fixing."
 msgstr ""
+"网络 %s 的连接跨越了其他网络的引脚或连线, 无法重新布线。这些网络可能因此连在"
+"一起, 需要手动修复。"
 
 #: eeschema/sch_io/cadstar/cadstar_sch_archive_loader.cpp:1649
 #, c-format
@@ -21304,6 +21298,8 @@ msgid ""
 "A wire of net %s passes over a pin or wire of another net and could not be "
 "rerouted. The nets may be joined and require manual fixing."
 msgstr ""
+"网络 %s 的连线跨越了其他网络的引脚或连线, 无法重新布线。这些网络可能因此连在"
+"一起, 需要手动修复。"
 
 #: eeschema/sch_io/eagle/sch_io_eagle.cpp:1984
 #, c-format
@@ -21875,12 +21871,9 @@ msgid "Expecting CELL or BLOCK"
 msgstr "应为 CELL 或 BLOCK"
 
 #: eeschema/sch_io/ltspice/ltspice_schematic.cpp:999
-#, fuzzy, c-format
+#, c-format
 msgid "Missing symbol file '%s.asy', referenced from '%s' at line %d"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "缺少符号文件 '%1$s.asy', 该文件由 '%2$s' 的第 %3$d 行引用"
 
 #: eeschema/sch_io/ltspice/ltspice_schematic.cpp:1004
 #, c-format
@@ -21903,7 +21896,7 @@ msgstr "LTspice 原理图文件"
 #: eeschema/sch_io/pads/pads_sch_parser.cpp:1136
 #, c-format
 msgid "Skipped graphic on line %llu of symbol '%s' with fewer than two points."
-msgstr ""
+msgstr "已跳过第 %llu 行中符号 '%s' 的图形, 因为该图形的点数少于 2。"
 
 #: eeschema/sch_io/pads/sch_io_pads.cpp:1473
 #, c-format
@@ -30312,9 +30305,8 @@ msgid "Suppress footprint property popups"
 msgstr "禁止显示封装属性弹窗"
 
 #: kicad/cli/command_pcb_export_pdf.cpp:197
-#, fuzzy
 msgid "Cannot use more than one mode flag\n"
-msgstr "不能同时使用多个模式\n"
+msgstr "不能同时使用多个模式标志\n"
 
 #: kicad/cli/command_pcb_export_pos.cpp:46
 #: pcbnew/dialogs/dialog_gen_footprint_position.cpp:79
@@ -30355,9 +30347,8 @@ msgstr "排除所有带通孔焊盘的封装 (仅 ascii 或 csv)"
 
 #: kicad/cli/command_pcb_export_pos.cpp:82
 #: pcbnew/dialogs/dialog_gen_footprint_position_file_base.cpp:110
-#, fuzzy
 msgid "Exclude all footprints with the Do Not Populate flag set"
-msgstr "排除所有设置了 '不作装配 (DNP)' 特性的封装"
+msgstr "排除所有设置了「不作装配 (DNP)」标志的封装"
 
 #: kicad/cli/command_pcb_export_pos.cpp:86
 msgid "Include board edge layer (Gerber only)"
@@ -40096,9 +40087,8 @@ msgid "Exclude all footprints with through hole pads"
 msgstr "排除具有通孔焊盘的所有封装"
 
 #: pcbnew/dialogs/dialog_gen_footprint_position_file_base.cpp:113
-#, fuzzy
 msgid "Exclude all footprints with the Exclude from BOM flag set"
-msgstr "排除所有被标记为「从物料清单中移除」的封装"
+msgstr "排除所有设置了「从物料清单中移除」标志的封装"
 
 #: pcbnew/dialogs/dialog_gen_footprint_position_file_base.cpp:116
 msgid "Include board edge layer"
@@ -42038,14 +42028,10 @@ msgid "Generate Drill Files..."
 msgstr "生成钻孔文件..."
 
 #: pcbnew/dialogs/dialog_plot.cpp:478
-#, fuzzy
 msgid ""
 "Target file for the plot. Can be absolute or relative to the board file "
 "location."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "绘制的目标文件。可使用绝对路径或相对于电路板文件所在位置的路径。"
 
 #: pcbnew/dialogs/dialog_plot.cpp:704
 #: pcbnew/dialogs/dialog_print_pcbnew.cpp:278
@@ -46048,18 +46034,16 @@ msgid "No differential pair gap defined."
 msgstr "没有定义差分对间隙。"
 
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:60
-#, fuzzy
 msgid "Add a track width"
-msgstr "最小布线宽度"
+msgstr "添加走线宽度"
 
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:65
 msgid "Sort track widths by increasing width"
 msgstr ""
 
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:73
-#, fuzzy
 msgid "Delete the selected track widths"
-msgstr "用于选择走线宽度的控件"
+msgstr "删除所选走线宽度"
 
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:106 pcbnew/pad.cpp:1881
 #: pcbnew/pcb_track.cpp:2456 pcbnew/pcb_track.cpp:3216
@@ -46069,9 +46053,8 @@ msgid "Hole"
 msgstr "孔径"
 
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:125
-#, fuzzy
 msgid "Add a via size"
-msgstr "添加 过孔"
+msgstr "添加过孔尺寸"
 
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:130
 msgid "Sort via sizes by increasing diameter, then hole"
@@ -46095,19 +46078,16 @@ msgid "Via Gap"
 msgstr "过孔间隙"
 
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:193
-#, fuzzy
 msgid "Add a differential pair dimension"
-msgstr "差分对尺寸"
+msgstr "添加差分对尺寸"
 
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:198
-#, fuzzy
 msgid "Sort differential pairs by increasing width, then gap"
-msgstr "使用网络类中的差分对尺寸"
+msgstr "按宽度升序排列差分对, 宽度相同时按间隙升序排列"
 
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:206
-#, fuzzy
 msgid "Delete the selected differential pair dimensions"
-msgstr "选择差分对尺寸"
+msgstr "删除所选差分对尺寸"
 
 #: pcbnew/dialogs/panel_setup_tuning_patterns_base.cpp:19
 msgid "Default Properties for Single Track Tuning"
@@ -46339,12 +46319,8 @@ msgstr "填充区名称:"
 
 #: pcbnew/dialogs/panel_zone_properties_base.cpp:39
 #: pcbnew/dialogs/panel_zone_properties_base.cpp:44
-#, fuzzy
 msgid "A unique name for this zone, used to identify it in DRC rules"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "此填充区的唯一名称, 用于在 DRC 规则中标识此填充区"
 
 #: pcbnew/dialogs/panel_zone_properties_base.cpp:76
 msgid "Copper clearance for this zone (set to 0 to use the netclass clearance)"
@@ -46750,12 +46726,9 @@ msgid "Netclass clearances apply only between copper items."
 msgstr "网络类间距仅适用于铜对象之间。"
 
 #: pcbnew/drc/drc_engine.cpp:1651 pcbnew/drc/drc_engine.cpp:1657
-#, fuzzy, c-format
+#, c-format
 msgid "%s contains no copper.  Constraint ignored."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "%s 不含铜箔。已忽略此约束。"
 
 #: pcbnew/drc/drc_engine.cpp:1668
 #, fuzzy
@@ -48462,20 +48435,12 @@ msgid "Width Tolerance must be less than Optimum Width"
 msgstr "宽度容差必须小于最优宽度"
 
 #: pcbnew/drc/rule_editor/drc_re_rtg_diff_pair_constraint_data.h:76
-#, fuzzy
 msgid "Optimum Width must be greater than or equal to 0"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "最优宽度必须大于或等于 0"
 
 #: pcbnew/drc/rule_editor/drc_re_rtg_diff_pair_constraint_data.h:79
-#, fuzzy
 msgid "Optimum Gap must be greater than or equal to 0"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "最优间隙必须大于或等于 0"
 
 #: pcbnew/drc/rule_editor/drc_re_rtg_diff_pair_constraint_data.h:97
 msgid "Gap Tolerance must be greater than or equal to 0"
@@ -49495,12 +49460,8 @@ msgstr ""
 "DO NOT submit any content without human review."
 
 #: pcbnew/footprint_import_reconciler.cpp:369
-#, fuzzy
 msgid "Cannot register imported footprint cache: no project library table."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "无法注册导入的封装缓存: 缺少工程库表。"
 
 #: pcbnew/footprint_import_reconciler.cpp:393
 #, fuzzy
@@ -50640,12 +50601,9 @@ msgstr "位于 %s 层 (%s, %s) 的覆铜区没有与网络 \"%s\" 相连的焊�
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:1926
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:2000
-#, fuzzy, c-format
+#, c-format
 msgid "Add group '%s' to group '%s'."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "将分组 '%s' 添加到分组 '%s'。"
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:1946
 #, c-format
@@ -50673,14 +50631,14 @@ msgid "Added group '%s' to group '%s'."
 msgstr "将分组 '%s' 添加到分组 '%s'"
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:2039
-#, fuzzy, c-format
+#, c-format
 msgid "Remove group '%s' from group '%s'."
-msgstr "将 %s 从分组 '%s' 中移除。"
+msgstr "从分组 '%2$s' 中移除分组 '%1$s'。"
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:2044
-#, fuzzy, c-format
+#, c-format
 msgid "Removed group '%s' from group '%s'."
-msgstr "已将 %s 从分组 '%s' 中移除。"
+msgstr "已从分组 '%2$s' 中移除分组 '%1$s'。"
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:2083
 #, c-format
@@ -51497,6 +51455,8 @@ msgid ""
 "The board uses more layers than the %d KiCad user layers. The layers that "
 "did not fit share '%s'."
 msgstr ""
+"电路板使用的层数超过 KiCad 支持的 用户定义层数 (%d 个)。无法容纳的层将共用 "
+"'%s'。"
 
 #: pcbnew/pcb_io/allegro/allegro_builder.cpp:5055
 msgid "Constructing caches"
@@ -51621,14 +51581,11 @@ msgid "Loading board data..."
 msgstr "正加载板数据..."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:1611
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "Board outline has %d vertices outside the coordinate range; they were "
 "dropped."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "电路板外框有 %d 个顶点超出坐标范围; 已舍弃这些顶点。"
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:1839
 #, c-format
@@ -51717,14 +51674,11 @@ msgid "Loading polygons..."
 msgstr "正在加载多边形..."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:2989
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "Polygon on layer '%s' has %d vertices outside the coordinate range; they "
 "were dropped."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "层 '%s' 上的多边形有 %d 个顶点超出坐标范围; 已舍弃这些顶点。"
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:3028
 #, c-format
@@ -54631,12 +54585,9 @@ msgstr ""
 "或 +/- 结尾。"
 
 #: pcbnew/router/pns_dragger.cpp:165
-#, fuzzy, c-format
+#, c-format
 msgid "Unable to drag arc tracks of %.1f degrees or greater."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "无法拖动角度大于或等于 %.1f 度的圆弧走线。"
 
 #: pcbnew/router/pns_kicad_iface.cpp:1111
 #: pcbnew/router/pns_kicad_iface.cpp:1227 pcbnew/router/router_tool.cpp:917
