@@ -3816,6 +3816,28 @@ bool BLOCK_DRAG_SESSION::Begin( const VECTOR2I& aOrigin, bool aPressInFlight, bo
         std::set<PAD*>                 independentPads;
         std::unordered_set<FOOTPRINT*> carriedFootprints;
 
+        // A reshaped generator re-places its members, so they must not obstruct the dragged
+        // copper. Ones selected in their own right stay for the router to carry.
+        std::unordered_set<const BOARD_ITEM*> selected( m_editor.m_expandedSelection.begin(),
+                                                        m_editor.m_expandedSelection.end() );
+
+        for( auto& [targetPoints, behavior] : m_targets )
+        {
+            BOARD_ITEM* target = static_cast<BOARD_ITEM*>( targetPoints->GetParent() );
+
+            if( target->Type() != PCB_GENERATOR_T )
+                continue;
+
+            for( BOARD_ITEM* member : static_cast<PCB_GENERATOR*>( target )->GetBoardItems() )
+            {
+                if( selected.count( member ) )
+                    continue;
+
+                for( PNS::ITEM* pnsItem : world->FindItemsByParent( member ) )
+                    world->Remove( pnsItem );
+            }
+        }
+
         for( BOARD_ITEM* routerItem : routerItems )
         {
             if( routerItem->Type() == PCB_FOOTPRINT_T )

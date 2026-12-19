@@ -36,6 +36,7 @@
 #include <boost/random/mersenne_twister.hpp>
 #include <boost/random/uniform_real_distribution.hpp>
 
+#include <geometry/geometry_utils.h>
 #include <geometry/poisson_disk.h>
 #include <geometry/seg.h>
 #include <geometry/shape_line_chain.h>
@@ -262,6 +263,43 @@ VECTOR2I PCB_VIA_STITCH::GetPosition() const
         return m_origin;
 
     return m_outline.CVertex( index );
+}
+
+
+bool PCB_VIA_STITCH::HitTest( const BOX2I& aRect, bool aContained, int aAccuracy ) const
+{
+    if( m_outline.OutlineCount() == 0 )
+        return false;
+
+    BOX2I bbox = m_outline.BBox();
+    bbox.Normalize();
+
+    BOX2I arect = aRect;
+    arect.Normalize();
+    arect.Inflate( aAccuracy );
+
+    if( aContained )
+        return arect.Contains( bbox );
+
+    if( !arect.Intersects( bbox ) )
+        return false;
+
+    for( auto segment = m_outline.CIterateSegmentsWithHoles(); segment; segment++ )
+    {
+        if( arect.Contains( ( *segment ).A ) || arect.Intersects( ( *segment ).A, ( *segment ).B ) )
+            return true;
+    }
+
+    return false;
+}
+
+
+bool PCB_VIA_STITCH::HitTest( const SHAPE_LINE_CHAIN& aPoly, bool aContained ) const
+{
+    if( m_outline.OutlineCount() == 0 )
+        return false;
+
+    return KIGEOM::ShapeHitTest( aPoly, m_outline, aContained );
 }
 
 
