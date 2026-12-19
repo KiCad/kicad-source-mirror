@@ -420,6 +420,9 @@ public:
      */
     int CountSheets( const wxString& aFileName ) const;
 
+    /// True when this sheet is backed by a schematic document.
+    bool HasSchematicFile() const { return m_screen != nullptr; }
+
     /**
      * Return the filename corresponding to this sheet.
      *

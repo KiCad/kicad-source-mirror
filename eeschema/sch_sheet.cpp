@@ -514,7 +514,8 @@ void SCH_SHEET::GetContextualTextVars( wxArrayString* aVars ) const
 
     AppendCustomPropertyTextVars( aVars );
 
-    m_screen->GetTitleBlock().GetContextualTextVars( aVars );
+    if( m_screen )
+        m_screen->GetTitleBlock().GetContextualTextVars( aVars );
 }
 
 
@@ -1024,7 +1025,7 @@ wxString SCH_SHEET::GetFieldText( const SCH_FIELD* aField, const wxString& aFiel
         {
             const SCH_SHEET_INSTANCE* instance = getInstance( *aPath );
 
-            if( instance->m_Variants.contains( aVariantName )
+            if( instance && instance->m_Variants.contains( aVariantName )
                 && instance->m_Variants.at( aVariantName ).m_Fields.contains( aFieldName ) )
             {
                 return instance->m_Variants.at( aVariantName ).m_Fields.at( aFieldName );
@@ -1134,6 +1135,9 @@ bool SCH_SHEET::IsVerticalOrientation() const
 
 bool SCH_SHEET::HasUndefinedPins() const
 {
+    if( !m_screen )
+        return false;
+
     for( SCH_SHEET_PIN* pin : m_pins )
     {
         /* Search the schematic for a hierarchical label corresponding to this sheet label. */
@@ -1254,6 +1258,9 @@ void SCH_SHEET::CleanupSheet()
 {
     if( SCH_SCREEN* screen = GetParentScreen() )
         screen->BumpConnectivityRevision();
+
+    if( !m_screen )
+        return;
 
     std::vector<SCH_SHEET_PIN*> pins = m_pins;
 
@@ -1504,7 +1511,9 @@ int SCH_SHEET::CountSheets( const wxString& aFilename ) const
 
 int SCH_SHEET::CountSheets() const
 {
-    int count = 1; //1 = this!!
+    // Virtual root starts at count 1, but real subsheet symbols only count if
+    // they have an actual underlying screen.
+    int count = ( m_screen || m_Uuid == niluuid ) ? 1 : 0;
 
     if( m_screen )
     {
@@ -2446,8 +2455,11 @@ double SCH_SHEET::Similarity( const SCH_ITEM& aOther ) const
 
     const SCH_SHEET* other = static_cast<const SCH_SHEET*>( &aOther );
 
-    if( m_screen->GetFileName() == other->m_screen->GetFileName() )
-        return 1.0;
+    if( m_screen && other->m_screen )
+        return m_screen->GetFileName() == other->m_screen->GetFileName() ? 1.0 : 0.0;
+
+    if( !m_screen && !other->m_screen )
+        return GetFileName() == other->GetFileName() ? 1.0 : 0.0;
 
     return 0.0;
 }
@@ -2538,6 +2550,14 @@ void SCH_SHEET::setVariantAttribute( bool aEnable, const SCH_SHEET_PATH* aInstan
     if( aInstance && !aVariantName.IsEmpty() )
     {
         SCH_SHEET_INSTANCE* instance = getInstance( *aInstance );
+
+        if( !instance )
+        {
+            // Fileless sheets are absent from the hierarchy, so their placement record may not
+            // have been created yet.  Create it lazily so variants can be stored on the sheet.
+            addInstance( aInstance->Path() );
+            instance = getInstance( *aInstance );
+        }
 
         wxCHECK_MSG( instance, /* void */,
                      wxString::Format( wxS( "Cannot set attribute for invalid sheet path '%s'." ),
