@@ -924,7 +924,8 @@ void FIELDS_GRID_TABLE::SetValue( int aRow, int aCol, const wxString &aValue )
         break;
 
     case FDC_VALUE:
-        if( m_parentType == SCH_SHEET_T && field.GetId() == FIELD_T::SHEET_FILENAME )
+        if( m_parentType == SCH_SHEET_T && field.GetId() == FIELD_T::SHEET_FILENAME
+                && !value.IsEmpty() )
         {
             value = EnsureFileExtension( value, FILEEXT::KiCadSchematicFileExtension );
         }
