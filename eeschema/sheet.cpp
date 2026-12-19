@@ -174,6 +174,11 @@ bool SCH_EDIT_FRAME::ChangeSheetFile( SCH_SHEET* aSheet, const wxString& aNewFil
                                       bool* aClearAnnotationNewItems, bool* aIsUndoable,
                                       const wxString* aSourceSheetFilename )
 {
+    if( aNewFilename.IsEmpty() )
+        return false;
+
+    const bool wasFileless = !aSheet->HasSchematicFile();
+
     wxString    msg;
     SCHEMATIC&  schematic = Schematic();
 
@@ -258,6 +263,14 @@ bool SCH_EDIT_FRAME::ChangeSheetFile( SCH_SHEET* aSheet, const wxString& aNewFil
         else
         {
             InitSheet( aSheet, newAbsoluteFilename );
+
+            // This would have been skipped during initial creation if the sheet
+            // was created with an empty filename
+            SCH_SHEET_PATH newPath = GetCurrentSheet();
+            newPath.push_back( aSheet );
+
+            if( newPath.GetPageNumber().IsEmpty() )
+                newPath.SetPageNumber( Schematic().Hierarchy().GetNextPageNumber() );
         }
     }
     else
@@ -392,6 +405,9 @@ bool SCH_EDIT_FRAME::ChangeSheetFile( SCH_SHEET* aSheet, const wxString& aNewFil
         if( restoreSheet )
             currentSheet.LastScreen()->Append( aSheet );
     }
+
+    if( wasFileless && !aSheet->IsNew() && aIsUndoable )
+        *aIsUndoable = false;
 
     if( aClearAnnotationNewItems )
         *aClearAnnotationNewItems = clearAnnotation;
