@@ -3015,12 +3015,6 @@ int SCH_DRAWING_TOOLS::DrawSheet( const TOOL_EVENT& aEvent )
             sheet->SetBackgroundColor( cfg->m_Drawing.default_sheet_background_color );
             sizeSheet( sheet, cursorPos );
 
-            SCH_SHEET_LIST hierarchy = m_frame->Schematic().Hierarchy();
-            SCH_SHEET_PATH instance = m_frame->GetCurrentSheet();
-            instance.push_back( sheet );
-            wxString pageNumber = hierarchy.GetNextPageNumber();
-            instance.SetPageNumber( pageNumber );
-
             m_view->ClearPreview();
             m_view->AddToPreview( sheet->Clone() );
         }
@@ -3038,8 +3032,24 @@ int SCH_DRAWING_TOOLS::DrawSheet( const TOOL_EVENT& aEvent )
             {
                 m_view->ClearPreview();
 
-                if( ( isDrawSheetCopy || isDrawSheetFromDesignBlock ) && cfg->m_Drawing.auto_place_sheet_pins )
-                    AutoPlaceSheetPins( sheet, GetUnplacedSheetPinLabels( *sheet ) );
+                if( !sheet->GetFileName().IsEmpty() )
+                {
+                    SCH_SHEET_LIST hierarchy = m_frame->Schematic().Hierarchy();
+                    SCH_SHEET_PATH instance = m_frame->GetCurrentSheet();
+                    instance.push_back( sheet );
+                    instance.SetPageNumber( hierarchy.GetNextPageNumber() );
+
+                    if( ( isDrawSheetCopy || isDrawSheetFromDesignBlock ) && cfg->m_Drawing.auto_place_sheet_pins )
+                        AutoPlaceSheetPins( sheet, GetUnplacedSheetPinLabels( *sheet ) );
+                }
+                else
+                {
+                    // Fileless sheets are absent from the hierarchy, so create their placement
+                    // record explicitly to keep the variants and attributes keyed by the parent.
+                    SCH_SHEET_PATH instance = m_frame->GetCurrentSheet();
+                    instance.push_back( sheet );
+                    instance.SetPageNumber( instance.GetPageNumber() );
+                }
 
                 sheet->AutoplaceFields( m_frame->GetScreen(), AUTOPLACE_AUTO );
 
