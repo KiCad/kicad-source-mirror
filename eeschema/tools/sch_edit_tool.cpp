@@ -2296,7 +2296,7 @@ int SCH_EDIT_TOOL::RepeatDrawItem( const TOOL_EVENT& aEvent )
             SCH_SHEET_PATH* currentSheet = &m_frame->GetCurrentSheet();
             SCH_SHEET*      sheet = static_cast<SCH_SHEET*>( newItem );
 
-            if( m_frame->CheckSheetForRecursion( sheet, currentSheet ) )
+            if( sheet->HasSchematicFile() && m_frame->CheckSheetForRecursion( sheet, currentSheet ) )
             {
                 // Clear out the filename so that the user can pick a new one
                 const wxString originalFileName = sheet->GetFileName();

@@ -2073,7 +2073,9 @@ bool SCH_EDITOR_CONTROL::doCopy( bool aUseDuplicateClipboard )
         if( item->Type() == SCH_SHEET_T )
         {
             SCH_SHEET* sheet = (SCH_SHEET*) item;
-            m_supplementaryClipboard[sheet->GetFileName()] = sheet->GetScreen();
+
+            if( sheet->HasSchematicFile() )
+                m_supplementaryClipboard[sheet->GetFileName()] = sheet->GetScreen();
         }
         else if( item->Type() == SCH_FIELD_T && selection.IsHover() )
         {
@@ -2324,10 +2326,10 @@ SCH_SHEET_PATH SCH_EDITOR_CONTROL::updatePastedSheet( SCH_SHEET* aSheet, const S
     SCH_SHEET_PATH sheetPath = aPastePath;
     sheetPath.push_back( aSheet );
 
-    aPastedSheets->push_back( sheetPath );
-
     if( aSheet->GetScreen() == nullptr )
-        return sheetPath; // We can only really set the page number but not load any items
+        return SCH_SHEET_PATH();
+
+    aPastedSheets->push_back( sheetPath );
 
     bool isSharedPath = sheetPath.IsSharedPath();
 
@@ -2636,7 +2638,7 @@ int SCH_EDITOR_CONTROL::Paste( const TOOL_EVENT& aEvent )
 
     for( const SCH_SHEET_PATH& item : hierarchy )
     {
-        if( item.LastScreen() )
+        if( item.LastScreen() && !item.Last()->GetFileName().IsEmpty() )
             loadedScreens[item.Last()->GetFileName()] = item.LastScreen();
     }
 
@@ -2703,21 +2705,25 @@ int SCH_EDITOR_CONTROL::Paste( const TOOL_EVENT& aEvent )
         if( item->Type() == SCH_SHEET_T )
         {
             SCH_SHEET* sheet = static_cast<SCH_SHEET*>( item );
-            wxFileName srcFn = sheet->GetFileName();
 
-            if( srcFn.IsRelative() )
-                srcFn.MakeAbsolute( m_frame->Prj().GetProjectPath() );
-
-            SCH_SHEET_LIST sheetHierarchy( sheet );
-
-            if( hierarchy.TestForRecursion( sheetHierarchy, destFn.GetFullPath( wxPATH_UNIX ) ) )
+            if( !sheet->GetFileName().IsEmpty() )
             {
-                auto msg = wxString::Format( _( "The pasted sheet '%s'\n"
-                                                "was dropped because the destination already has "
-                                                "the sheet or one of its subsheets as a parent." ),
-                                             sheet->GetFileName() );
-                DisplayError( m_frame, msg );
-                loadedItems.pop_back();
+                wxFileName srcFn = sheet->GetFileName();
+
+                if( srcFn.IsRelative() )
+                    srcFn.MakeAbsolute( m_frame->Prj().GetProjectPath() );
+
+                SCH_SHEET_LIST sheetHierarchy( sheet );
+
+                if( hierarchy.TestForRecursion( sheetHierarchy, destFn.GetFullPath( wxPATH_UNIX ) ) )
+                {
+                    auto msg = wxString::Format( _( "The pasted sheet '%s'\n"
+                                                    "was dropped because the destination already has "
+                                                    "the sheet or one of its subsheets as a parent." ),
+                                                 sheet->GetFileName() );
+                    DisplayError( m_frame, msg );
+                    loadedItems.pop_back();
+                }
             }
         }
     }
@@ -2843,34 +2849,38 @@ int SCH_EDITOR_CONTROL::Paste( const TOOL_EVENT& aEvent )
             existingSheetNames.emplace( candidateName );
 
             wxFileName  fn = sheet->GetFileName();
-            SCH_SCREEN* existingScreen = nullptr;
 
             sheet->SetParent( pasteRoot.Last() );
             sheet->SetScreen( nullptr );
 
-            if( !fn.IsAbsolute() )
+            if( !fn.GetFullName().IsEmpty() )
             {
-                wxFileName currentSheetFileName = pasteRoot.LastScreen()->GetFileName();
-                fn.Normalize( FN_NORMALIZE_FLAGS | wxPATH_NORM_ENV_VARS, currentSheetFileName.GetPath() );
-            }
+                SCH_SCREEN* existingScreen = nullptr;
 
-            // Try to find the screen for the pasted sheet by several means
-            if( !m_frame->Schematic().Root().SearchHierarchy( fn.GetFullPath( wxPATH_UNIX ), &existingScreen ) )
-            {
-                if( loadedScreens.count( sheet->GetFileName() ) > 0 )
-                    existingScreen = loadedScreens.at( sheet->GetFileName() );
+                if( !fn.IsAbsolute() )
+                {
+                    wxFileName currentSheetFileName = pasteRoot.LastScreen()->GetFileName();
+                    fn.Normalize( FN_NORMALIZE_FLAGS | wxPATH_NORM_ENV_VARS, currentSheetFileName.GetPath() );
+                }
+
+                // Try to find the screen for the pasted sheet by several means
+                if( !m_frame->Schematic().Root().SearchHierarchy( fn.GetFullPath( wxPATH_UNIX ), &existingScreen ) )
+                {
+                    if( loadedScreens.count( sheet->GetFileName() ) > 0 )
+                        existingScreen = loadedScreens.at( sheet->GetFileName() );
+                    else
+                        searchSupplementaryClipboard( sheet->GetFileName(), &existingScreen );
+                }
+
+                if( existingScreen )
+                {
+                    sheet->SetScreen( existingScreen );
+                }
                 else
-                    searchSupplementaryClipboard( sheet->GetFileName(), &existingScreen );
-            }
-
-            if( existingScreen )
-            {
-                sheet->SetScreen( existingScreen );
-            }
-            else
-            {
-                if( !m_frame->LoadSheetFromFile( sheet, &pasteRoot, fn.GetFullPath() ) )
-                    m_frame->InitSheet( sheet, sheet->GetFileName() );
+                {
+                    if( !m_frame->LoadSheetFromFile( sheet, &pasteRoot, fn.GetFullPath() ) )
+                        m_frame->InitSheet( sheet, sheet->GetFileName() );
+                }
             }
 
             sheetsPasted = true;
@@ -2942,6 +2952,16 @@ int SCH_EDITOR_CONTROL::Paste( const TOOL_EVENT& aEvent )
 
             // Assign a new KIID to the pasted sheet
             const_cast<KIID&>( sheet->m_Uuid ) = KIID();
+
+            if( sheet->GetScreen() == nullptr )
+            {
+                for( const SCH_SHEET_PATH& sheetPath : sheetPathsForScreen )
+                {
+                    SCH_SHEET_PATH pastedPath = sheetPath;
+                    pastedPath.push_back( sheet );
+                    pastedPath.SetPageNumber( pastedPath.GetPageNumber() );
+                }
+            }
 
             // Make sure pins get a new UUID
             for( SCH_SHEET_PIN* pin : sheet->GetPins() )
