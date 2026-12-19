@@ -43,6 +43,7 @@
 #include <convert_basic_shapes_to_polygon.h>
 #include <trigo.h>
 #include <macros.h>
+#include <string_utils.h>
 #include <wx/debug.h>
 #include <font/fontconfig.h>
 #include <font/kicad_font_name.h>
@@ -843,20 +844,12 @@ void CADSTAR_PCB_ARCHIVE_LOADER::loadComponentLibrary()
 
         if( component.m_Type == SYMDEF_TYPE::STARPOINT )
         {
-            wxString numbers;
-            bool     first = true;
+            std::vector<wxString> numbers;
+            bool                  first = true;
 
             for( PAD* pad : footprint->Pads() )
             {
-                wxString escaped = pad->GetNumber();
-
-                escaped.Replace( wxS( "\\" ), wxS( "\\\\" ) );
-                escaped.Replace( wxS( "," ), wxS( "\\," ) );
-
-                if( !numbers.IsEmpty() )
-                    numbers += wxS( "," );
-
-                numbers += escaped;
+                numbers.emplace_back( pad->GetNumber() );
 
                 if( first )
                 {
@@ -870,7 +863,7 @@ void CADSTAR_PCB_ARCHIVE_LOADER::loadComponentLibrary()
                 }
             }
 
-            footprint->AddNetTiePadGroup( numbers );
+            footprint->AddNetTiePadGroup( wxStringJoin( numbers, ',' ) );
         }
     }
 }
@@ -1819,6 +1812,24 @@ void CADSTAR_PCB_ARCHIVE_LOADER::loadComponents()
 
         m_board->Add( footprint, ADD_MODE::APPEND );
 
+        std::vector<std::vector<wxString>> netTiePadGroups;
+
+        for( const wxString& padGroup : footprint->GetNetTiePadGroups() )
+            netTiePadGroups.emplace_back( FOOTPRINT::ParseNetTiePadGroup( padGroup ) );
+
+        auto replaceInNetTies =
+                [&]( const wxString& number, const wxString& replacement )
+                    {
+                        for( std::vector<wxString>& padGroup : netTiePadGroups )
+                        {
+                            for( wxString& pad : padGroup )
+                            {
+                                if( pad == number )
+                                    pad = replacement;
+                            }
+                        }
+                    };
+
         // First lets fix the pad names on the footprint.
         // CADSTAR defines the pad name in the PART definition and the SYMDEF (i.e. the PCB
         // footprint definition) uses a numerical sequence. COMP is the only object that has
@@ -1862,7 +1873,10 @@ void CADSTAR_PCB_ARCHIVE_LOADER::loadComponents()
             }
 
             for( const auto& [pad, name] : renames )
+            {
+                replaceInNetTies( pad->GetNumber(), name );
                 pad->SetNumber( name );
+            }
         }
 
         //Override pads with pad exceptions
@@ -1900,6 +1914,7 @@ void CADSTAR_PCB_ARCHIVE_LOADER::loadComponents()
 
                 if( ( kiPad = getKiCadPad( csPad, footprint ) ) )
                 {
+                    replaceInNetTies( kiPad->GetNumber(), padNumber );
                     kiPad->SetNumber( padNumber );
 
                     // Change the pointer in the footprint to the newly created pad
@@ -1907,6 +1922,11 @@ void CADSTAR_PCB_ARCHIVE_LOADER::loadComponents()
                 }
             }
         }
+
+        footprint->ClearNetTiePadGroups();
+
+        for( const std::vector<wxString>& padGroup : netTiePadGroups )
+            footprint->AddNetTiePadGroup( wxStringJoin( padGroup, ',' ) );
 
         //set to empty string to avoid duplication when loading attributes:
         footprint->SetValue( wxEmptyString );

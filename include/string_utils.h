@@ -432,6 +432,15 @@ inline wxString AccumulateDescriptions( const T& aItemCollection )
 KICOMMON_API void wxStringSplit( const wxString& aText, wxArrayString& aStrings, wxChar aSplitter );
 
 /**
+ * Join a std::vector of wxStrings.  (A STL version of wxJoin().)
+ *
+ * @param aSource the array to join.
+ * @param aDelim the delimiter to put between entries.
+ * @param aEscape an escape sequence used for any occurrences of the delimiter in the source strings.
+ */
+KICOMMON_API wxString wxStringJoin( const std::vector<wxString>& aSource, wxChar aDelim, wxChar aEscape = wxT('\\') );
+
+/**
  * Remove trailing zeros from a string containing a converted float number.
  *
  * The trailing zeros are removed if the mantissa has more than \a aTrailingZeroAllowed

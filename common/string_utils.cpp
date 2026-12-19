@@ -1582,6 +1582,25 @@ void wxStringSplit( const wxString& aText, wxArrayString& aStrings, wxChar aSpli
 }
 
 
+wxString wxStringJoin(const std::vector<wxString>& aSource, wxChar aDelim, wxChar aEscape )
+{
+    wxString tmp;
+
+    for( wxString str : aSource )
+    {
+        str.Replace( aEscape, wxString( aEscape ) + aEscape );
+        str.Replace( aDelim, wxString( aEscape ) + aDelim );
+
+        if( !tmp.IsEmpty() )
+            tmp += aDelim;
+
+        tmp += str;
+    }
+
+    return tmp;
+}
+
+
 void StripTrailingZeros( wxString& aStringValue, unsigned aTrailingZeroAllowed )
 {
     struct lconv* lc      = localeconv();
