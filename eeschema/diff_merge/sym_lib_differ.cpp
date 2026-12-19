@@ -201,7 +201,7 @@ SYM_LIB_DIFFER::LoadLibraryTexts( const std::vector<std::string>& aTexts )
 }
 
 
-std::optional<std::string> SYM_LIB_DIFFER::UpgradedWithMember( const std::string&              aDestination,
+std::optional<std::string> SYM_LIB_DIFFER::UpgradedWithMember( const std::string& aDestination,
                                                                const std::vector<std::string>& aFolder,
                                                                const std::string& aMemberFile, const wxString& aName )
 {
@@ -223,17 +223,18 @@ std::optional<std::string> SYM_LIB_DIFFER::UpgradedWithMember( const std::string
         return std::nullopt;
     }
 
-    auto byName = [&]( const std::vector<std::unique_ptr<LIB_SYMBOL>>& aSymbols,
-                       const wxString&                                 aSought ) -> LIB_SYMBOL*
-    {
-        auto it = std::ranges::find_if( aSymbols,
-                                        [&]( const std::unique_ptr<LIB_SYMBOL>& aSymbol )
-                                        {
-                                            return aSymbol->GetName() == aSought;
-                                        } );
+    auto byName =
+            [&]( const std::vector<std::unique_ptr<LIB_SYMBOL>>& aSymbols,
+                 const wxString& aSought ) -> LIB_SYMBOL*
+            {
+                auto it = std::ranges::find_if( aSymbols,
+                                                [&]( const std::unique_ptr<LIB_SYMBOL>& aSymbol )
+                                                {
+                                                    return aSymbol->GetName() == aSought;
+                                                } );
 
-        return it == aSymbols.end() ? nullptr : it->get();
-    };
+                return it == aSymbols.end() ? nullptr : it->get();
+            };
 
     LIB_SYMBOL* replacement = byName( member, aName );
 
@@ -308,10 +309,11 @@ namespace
 
 bool SYM_LIB_DIFFER::DiffLibraryText( const std::string& aBefore, const std::string& aAfter, DOCUMENT_DIFF* aDiff )
 {
-    auto library = []( const std::string& aText )
-    {
-        return aText.empty() ? std::vector<std::string>() : std::vector<std::string>{ aText };
-    };
+    auto library =
+            []( const std::string& aText )
+            {
+                return aText.empty() ? std::vector<std::string>() : std::vector<std::string>{ aText };
+            };
 
     return DiffLibraryTexts( library( aBefore ), library( aAfter ), aDiff );
 }
@@ -363,39 +365,41 @@ namespace
 
         if( before != after )
         {
-            deltas.push_back(
-                    { wxS( "Footprint Filters" ), DIFF_VALUE::FromString( before ), DIFF_VALUE::FromString( after ) } );
+            deltas.push_back( { wxS( "Footprint Filters" ), DIFF_VALUE::FromString( before ),
+                                DIFF_VALUE::FromString( after ) } );
         }
 
         // Unit and body style names are not properties, so a merge could drop one unnoticed
-        auto unitNames = []( const LIB_SYMBOL* aSymbol )
-        {
-            wxArrayString names;
+        auto unitNames =
+                []( const LIB_SYMBOL* aSymbol )
+                {
+                    wxArrayString names;
 
-            for( const auto& [unit, name] : aSymbol->GetUnitDisplayNames() )
-                names.Add( wxString::Format( wxS( "%d: %s" ), unit, name ) );
+                    for( const auto& [unit, name] : aSymbol->GetUnitDisplayNames() )
+                        names.Add( wxString::Format( wxS( "%d: %s" ), unit, name ) );
 
-            return wxJoin( names, ',' );
-        };
+                    return wxJoin( names, ',' );
+                };
 
         before = unitNames( aBefore );
         after = unitNames( aAfter );
 
         if( before != after )
         {
-            deltas.push_back(
-                    { wxS( "Unit Names" ), DIFF_VALUE::FromString( before ), DIFF_VALUE::FromString( after ) } );
+            deltas.push_back( { wxS( "Unit Names" ), DIFF_VALUE::FromString( before ),
+                                DIFF_VALUE::FromString( after ) } );
         }
 
-        auto bodyStyleNames = []( const LIB_SYMBOL* aSymbol )
-        {
-            wxArrayString names;
+        auto bodyStyleNames =
+                []( const LIB_SYMBOL* aSymbol )
+                {
+                    wxArrayString names;
 
-            for( const wxString& name : aSymbol->GetBodyStyleNames() )
-                names.Add( name );
+                    for( const wxString& name : aSymbol->GetBodyStyleNames() )
+                        names.Add( name );
 
-            return wxJoin( names, ',' );
-        };
+                    return wxJoin( names, ',' );
+                };
 
         before = bodyStyleNames( aBefore );
         after = bodyStyleNames( aAfter );
@@ -415,19 +419,24 @@ namespace
     {
         std::vector<PROPERTY_DELTA> deltas;
 
-        auto compare = [&]( const wxString& aName, const auto& aRead )
-        {
-            const wxString before = aRead( aBefore );
-            const wxString after = aRead( aAfter );
+        auto compare =
+                [&]( const wxString& aName, const auto& aRead )
+                {
+                    const wxString before = aRead( aBefore );
+                    const wxString after = aRead( aAfter );
 
-            if( before != after )
-                deltas.push_back( { aName, DIFF_VALUE::FromString( before ), DIFF_VALUE::FromString( after ) } );
-        };
+                    if( before != after )
+                    {
+                        deltas.push_back( { aName, DIFF_VALUE::FromString( before ),
+                                            DIFF_VALUE::FromString( after ) } );
+                    }
+                };
 
-        auto flag = []( bool aValue )
-        {
-            return aValue ? wxString( wxS( "yes" ) ) : wxString( wxS( "no" ) );
-        };
+        auto flag =
+                []( bool aValue )
+                {
+                    return aValue ? wxString( wxS( "yes" ) ) : wxString( wxS( "no" ) );
+                };
 
         compare( wxS( "Parent" ),
                  []( const LIB_SYMBOL* aSymbol )
@@ -578,12 +587,13 @@ DOCUMENT_DIFF SYM_LIB_DIFFER::Diff()
 bool SYM_LIB_DIFFER::MergeKeepsBothSides( const SYMBOL_MAP& aAncestor, const SYMBOL_MAP& aOurs,
                                           const SYMBOL_MAP& aTheirs, const SYMBOL_MAP& aMerged )
 {
-    auto savedText = []( const SYMBOL_MAP& aSide, const wxString& aName ) -> std::optional<std::string>
-    {
-        auto it = aSide.find( aName );
+    auto savedText =
+            []( const SYMBOL_MAP& aSide, const wxString& aName ) -> std::optional<std::string>
+            {
+                auto it = aSide.find( aName );
 
-        return it == aSide.end() ? std::nullopt : std::optional<std::string>( SavedSymbolText( *it->second ) );
-    };
+                return it == aSide.end() ? std::nullopt : std::optional<std::string>( SavedSymbolText( *it->second ) );
+            };
 
     std::set<wxString> names;
 
@@ -623,55 +633,59 @@ bool SYM_LIB_DIFFER::MergeKeepsBothSides( const SYMBOL_MAP& aAncestor, const SYM
             settled.insert( name );
     }
 
-    auto unsettled = [&]( const SYMBOL_MAP& aSide )
-    {
-        SYMBOL_MAP out;
+    auto unsettled =
+            [&]( const SYMBOL_MAP& aSide )
+            {
+                SYMBOL_MAP out;
 
-        for( const auto& [name, symbol] : aSide )
-        {
-            if( !settled.contains( name ) )
-                out.emplace( name, symbol );
-        }
+                for( const auto& [name, symbol] : aSide )
+                {
+                    if( !settled.contains( name ) )
+                        out.emplace( name, symbol );
+                }
 
-        return out;
-    };
+                return out;
+            };
 
     // A settled symbol normalizes to its merged state and every other symbol to its ancestor
-    auto normalizedFrom = [&]( const wxString& aName ) -> const LIB_SYMBOL*
-    {
-        const SYMBOL_MAP& from = settled.contains( aName ) ? aMerged : aAncestor;
-        auto              it = from.find( aName );
+    auto normalizedFrom =
+            [&]( const wxString& aName ) -> const LIB_SYMBOL*
+            {
+                const SYMBOL_MAP& from = settled.contains( aName ) ? aMerged : aAncestor;
+                auto              it = from.find( aName );
 
-        return it == from.end() ? nullptr : it->second;
-    };
+                return it == from.end() ? nullptr : it->second;
+            };
 
     // The names aName derives from once normalized, nearest first, stopping at a loop
-    auto lineage = [&]( const wxString& aName )
-    {
-        std::vector<wxString> chain;
+    auto lineage =
+            [&]( const wxString& aName )
+            {
+                std::vector<wxString> chain;
 
-        for( const LIB_SYMBOL* symbol = normalizedFrom( aName ); symbol && !symbol->GetParentName().IsEmpty(); )
-        {
-            const wxString& parent = symbol->GetParentName();
+                for( const LIB_SYMBOL* symbol = normalizedFrom( aName ); symbol && !symbol->GetParentName().IsEmpty(); )
+                {
+                    const wxString& parent = symbol->GetParentName();
 
-            if( parent == aName || std::ranges::find( chain, parent ) != chain.end() )
-                break;
+                    if( parent == aName || std::ranges::find( chain, parent ) != chain.end() )
+                        break;
 
-            chain.push_back( parent );
-            symbol = normalizedFrom( parent );
-        }
+                    chain.push_back( parent );
+                    symbol = normalizedFrom( parent );
+                }
 
-        return chain;
-    };
+                return chain;
+            };
 
     // A symbol derived from a settled one inherits its merged state, not the ancestor's, so the settled names,
     // what derives from them and what they derive from are copied and relinked to each other
     std::set<wxString> copied;
 
-    auto isSettled = [&]( const wxString& aName )
-    {
-        return settled.contains( aName );
-    };
+    auto isSettled =
+            [&]( const wxString& aName )
+            {
+                return settled.contains( aName );
+            };
 
     for( const auto& [name, symbol] : aAncestor )
     {
@@ -709,28 +723,29 @@ bool SYM_LIB_DIFFER::MergeKeepsBothSides( const SYMBOL_MAP& aAncestor, const SYM
     const SYMBOL_MAP ancestor = unsettled( normalized );
     const SYMBOL_MAP merged = unsettled( aMerged );
 
-    auto carries = [&]( const SYMBOL_MAP& aSide, const SYMBOL_MAP& aOther )
-    {
-        const SYMBOL_MAP                 side = unsettled( aSide );
-        const SYMBOL_MAP                 other = unsettled( aOther );
-        std::map<KIID_PATH, ITEM_CHANGE> applied;
-        std::map<KIID_PATH, ITEM_CHANGE> wanted;
+    auto carries =
+            [&]( const SYMBOL_MAP& aSide, const SYMBOL_MAP& aOther )
+            {
+                const SYMBOL_MAP                 side = unsettled( aSide );
+                const SYMBOL_MAP                 other = unsettled( aOther );
+                std::map<KIID_PATH, ITEM_CHANGE> applied;
+                std::map<KIID_PATH, ITEM_CHANGE> wanted;
 
-        for( ITEM_CHANGE& change : SYM_LIB_DIFFER( side, merged ).Diff().changes )
-            applied.emplace( change.id, std::move( change ) );
+                for( ITEM_CHANGE& change : SYM_LIB_DIFFER( side, merged ).Diff().changes )
+                    applied.emplace( change.id, std::move( change ) );
 
-        for( ITEM_CHANGE& change : SYM_LIB_DIFFER( ancestor, other ).Diff().changes )
-            wanted.emplace( change.id, std::move( change ) );
+                for( ITEM_CHANGE& change : SYM_LIB_DIFFER( ancestor, other ).Diff().changes )
+                    wanted.emplace( change.id, std::move( change ) );
 
-        // The bounding box only places a change on screen, and comes from a different symbol on each side
-        return std::equal( applied.begin(), applied.end(), wanted.begin(), wanted.end(),
-                           []( const auto& aA, const auto& aB )
-                           {
-                               return aA.first == aB.first && aA.second.kind == aB.second.kind
-                                      && aA.second.properties == aB.second.properties
-                                      && aA.second.children == aB.second.children;
-                           } );
-    };
+                // The bounding box only places a change on screen, and comes from a different symbol on each side
+                return std::equal( applied.begin(), applied.end(), wanted.begin(), wanted.end(),
+                                   []( const auto& aA, const auto& aB )
+                                   {
+                                       return aA.first == aB.first && aA.second.kind == aB.second.kind
+                                              && aA.second.properties == aB.second.properties
+                                              && aA.second.children == aB.second.children;
+                                   } );
+            };
 
     return carries( aOurs, aTheirs ) && carries( aTheirs, aOurs );
 }
