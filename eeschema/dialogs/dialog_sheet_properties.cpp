@@ -551,7 +551,7 @@ bool DIALOG_SHEET_PROPERTIES::TransferDataFromWindow()
 
     instance.push_back( m_sheet );
 
-    if( m_sheet->HasSchematicFile() )
+    if( m_sheet->HasSchematicFile() && m_pageNumberTextCtrl->IsEnabled() )
         instance.SetPageNumber( m_pageNumberTextCtrl->GetValue() );
 
     m_frame->TestDanglingEnds();
