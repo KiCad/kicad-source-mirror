@@ -571,6 +571,24 @@ bool SCH_PROPERTIES_PANEL::handleSheetFilenameChange( SCH_EDIT_FRAME* aFrame, SC
                                                        SCH_COMMIT& aChanges,
                                                        const wxString& aNewFilename )
 {
+    bool wasFileless = !aSheet->HasSchematicFile();
+
+    if( aNewFilename.IsEmpty() )
+    {
+        if( aSheet->HasSchematicFile() && !aSheet->GetFileName().IsEmpty() )
+        {
+            // If we end up needing to handle this, we would want to ask the user whether or not
+            // to delete the stale schematic file from disk
+            DisplayError( aFrame, _( "Cannot clear the filename for a sheet that has one set." ) );
+            return false;
+        }
+
+        SCH_SCREEN* currentScreen = aFrame->GetCurrentSheet().LastScreen();
+        aChanges.Modify( aSheet, currentScreen, RECURSE_MODE::NO_RECURSE );
+        aSheet->SetFileName( wxEmptyString );
+        return true;
+    }
+
     wxString newFilename = EnsureFileExtension( aNewFilename, FILEEXT::KiCadSchematicFileExtension );
 
     if( newFilename.IsEmpty() || !IsFullFileNameValid( newFilename ) )
@@ -588,12 +606,35 @@ bool SCH_PROPERTIES_PANEL::handleSheetFilenameChange( SCH_EDIT_FRAME* aFrame, SC
     if( newFilename == oldFilename )
         return true;
 
-    if( !aFrame->ChangeSheetFile( aSheet, newFilename ) )
+    bool undoable = true;
+
+    if( !aFrame->ChangeSheetFile( aSheet, newFilename, nullptr, &undoable ) )
         return false;
 
-    SCH_SCREEN* currentScreen = aFrame->GetCurrentSheet().LastScreen();
-    aChanges.Modify( aSheet, currentScreen, RECURSE_MODE::NO_RECURSE );
-    aSheet->SetFileName( newFilename );
+    if( undoable )
+    {
+        SCH_SCREEN* currentScreen = aFrame->GetCurrentSheet().LastScreen();
+        aChanges.Modify( aSheet, currentScreen, RECURSE_MODE::NO_RECURSE );
+        aSheet->SetFileName( newFilename );
+    }
+    else
+    {
+        // The file change replaced the sheet's screen, which is not part of SCH_SHEET's undo
+        // data, so the change cannot be undone.  Match the dialog's non-undoable flow.
+        aSheet->SetFileName( newFilename );
+        aFrame->ClearUndoRedoList();
+
+        std::vector<SCH_ITEM*> items{ aSheet };
+        aFrame->Schematic().OnItemsRemoved( items );
+        aFrame->Schematic().OnItemsAdded( items );
+        aFrame->OnModify();
+    }
+
+    if( wasFileless || !undoable )
+    {
+        aFrame->Schematic().RefreshHierarchy();
+        aFrame->UpdateHierarchyNavigator();
+    }
 
     return true;
 }
