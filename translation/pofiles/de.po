@@ -35,7 +35,7 @@ msgstr ""
 "Project-Id-Version: KiCad i18n Deutsch\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-17 16:09+0300\n"
-"PO-Revision-Date: 2026-12-19 23:51+0000\n"
+"PO-Revision-Date: 2026-12-21 00:51+0000\n"
 "Last-Translator: \"Pferd O.\" <pferdob@users.noreply.hosted.weblate.org>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/kicad/v10/de/>\n"
 "Language: de\n"
@@ -6474,12 +6474,12 @@ msgstr "Regel löschen"
 #: common/dialogs/rule_editor_dialog_base.cpp:577
 #: pcbnew/dialogs/panel_pcbnew_action_plugins_base.cpp:65
 msgid "Move Up"
-msgstr "Nach oben bewegen"
+msgstr "Nach oben schieben"
 
 #: common/dialogs/rule_editor_dialog_base.cpp:580
 #: pcbnew/dialogs/panel_pcbnew_action_plugins_base.cpp:70
 msgid "Move Down"
-msgstr "Nach unten bewegen"
+msgstr "Nach unten schieben"
 
 #: common/draw_panel_gal.cpp:303 common/draw_panel_gal.cpp:843
 msgid "Could not use OpenGL, falling back to software rendering"
@@ -42873,7 +42873,7 @@ msgstr "Lage bearbeiten:"
 
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:123
 msgid "Pad shape:"
-msgstr "Pad-Form:"
+msgstr "Padform:"
 
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:127
 msgid "Circular"
@@ -43179,7 +43179,7 @@ msgstr "Zonenaussparung:"
 
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:897
 msgid "Pad shape"
-msgstr "Pad-Form"
+msgstr "Padform"
 
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:897
 msgid "Pad convex hull"
@@ -45952,7 +45952,7 @@ msgstr ""
 
 #: pcbnew/dialogs/panel_setup_mask_and_paste_base.cpp:75
 msgid "Solder mask minimum web width:"
-msgstr "Mindestbreite von Lötstoppmasken-Stegen:"
+msgstr "Mindestbreite von Lötstoppmaskenstegen:"
 
 #: pcbnew/dialogs/panel_setup_mask_and_paste_base.cpp:77
 #: pcbnew/dialogs/panel_setup_mask_and_paste_base.cpp:82
@@ -53723,8 +53723,8 @@ msgid ""
 "The CADSTAR pad definition '%s' has the hole shape outside the pad shape. "
 "The hole has been moved to the center of the pad."
 msgstr ""
-"Die CADSTAR-Paddefinition \"%s\" hat die Lochform außerhalb der Pad-Form. "
-"Das Loch wurde in die Mitte des Pads verschoben."
+"Die CADSTAR-Paddefinition \"%s\" hat die Lochform außerhalb der Padform. Das "
+"Loch wurde in die Mitte des Pads verschoben."
 
 #: pcbnew/pcb_io/cadstar/cadstar_pcb_archive_loader.cpp:1375
 #, c-format
@@ -56029,7 +56029,7 @@ msgstr "Fehlendes Bauteilklassenname-Argument für hasComponentClass()"
 
 #: pcbnew/pcbnew.cpp:790 pcbnew/pcbnew.cpp:803
 msgid "Loading Footprint Libraries"
-msgstr "Lade Footprint-Bibliotheken"
+msgstr "Lade Footprintbibliotheken"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:455
 msgid "Failed to load board"
