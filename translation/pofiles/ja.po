@@ -18,7 +18,7 @@ msgstr ""
 "Project-Id-Version: kicad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-17 16:08+0300\n"
-"PO-Revision-Date: 2026-12-18 13:51+0000\n"
+"PO-Revision-Date: 2026-12-19 16:51+0000\n"
 "Last-Translator: 2tama3 <2tama3@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/kicad/master-"
 "source/ja/>\n"
@@ -4797,9 +4797,8 @@ msgid "Both earlier versions are saved."
 msgstr "レイヤー毎の上書きは削除しました。"
 
 #: common/dialogs/dialog_library_source_setup.cpp:953
-#, fuzzy
 msgid "The team library's version is saved."
-msgstr "'%s' を最後に保存したバージョンへ戻しますか?"
+msgstr "チーム ライブラリ版数が保存された。"
 
 #: common/dialogs/dialog_library_source_setup.cpp:955
 #, fuzzy
@@ -4848,6 +4847,8 @@ msgid ""
 "%s: not updated. Local changes that are not checked in conflict with the "
 "latest version."
 msgstr ""
+"%s: 更新していません。 チェックインしていないローカル変更が、最新の版数と衝突"
+"しています。"
 
 #: common/dialogs/dialog_library_source_setup.cpp:1055
 #, c-format
@@ -4886,7 +4887,7 @@ msgstr ""
 #: common/dialogs/dialog_library_source_setup.cpp:1314
 #: common/dialogs/dialog_library_source_setup.cpp:1407
 msgid "Local changes that are not checked in conflict with the latest version."
-msgstr ""
+msgstr "チェックインしていないローカル変更が、最新の版数と衝突しています。"
 
 #: common/dialogs/dialog_library_source_setup.cpp:1317
 #: common/dialogs/dialog_library_source_setup.cpp:1451
@@ -5040,6 +5041,8 @@ msgstr "アクティブなライブラリーを設定 (&v)"
 #: common/dialogs/dialog_mdw_library_checkin.cpp:95
 msgid "Pinned copies are snapshots and cannot be checked in."
 msgstr ""
+"ピン留めしたコピーは、 スナップショットであり、 チェックインすることはできま"
+"せん。"
 
 #: common/dialogs/dialog_mdw_library_checkin.cpp:129
 #: common/dialogs/dialog_mdw_library_checkin.cpp:253
@@ -5075,9 +5078,8 @@ msgstr "閉じる前に '%s' へ変更を保存しますか?"
 #: common/dialogs/dialog_mdw_library_checkin.cpp:508
 #: common/dialogs/git/panel_git_workspace.cpp:2289
 #: common/dialogs/git/panel_git_workspace.cpp:2460
-#, fuzzy
 msgid "Check In"
-msgstr "ゾーンをチェック"
+msgstr "チェックイン"
 
 #: common/dialogs/dialog_mdw_library_checkin.cpp:215
 #: common/dialogs/git/panel_git_repository_base.cpp:55
@@ -5144,11 +5146,13 @@ msgid ""
 "'%s' now uses the current file format, and the upgrade is checked in for the "
 "team."
 msgstr ""
+"'%s' は現在のファイル 型式で、そして、アップグレードは、チームによって"
+"チェックインされています。"
 
 #: common/dialogs/dialog_mdw_library_checkin.cpp:372
-#, fuzzy, c-format
+#, c-format
 msgid "Check In to %s"
-msgstr "%s を確認中。"
+msgstr "%s にチェックイン"
 
 #: common/dialogs/dialog_mdw_library_checkin.cpp:418
 #: common/dialogs/dialog_mdw_library_checkin.cpp:715
@@ -5171,7 +5175,7 @@ msgstr "変更"
 #: common/dialogs/dialog_mdw_library_checkin.cpp:422
 #: common/dialogs/dialog_mdw_library_checkin_base.cpp:22
 msgid "Local changes not yet checked in:"
-msgstr ""
+msgstr "ローカルの変更は、 まだチェックインされていません:"
 
 #: common/dialogs/dialog_mdw_library_checkin.cpp:442
 #, fuzzy, c-format
@@ -5206,7 +5210,7 @@ msgstr ""
 
 #: common/dialogs/dialog_mdw_library_checkin.cpp:513
 msgid "Get Library Updates and Check In Again"
-msgstr ""
+msgstr "再度ライブラリのアップデートを入手して、チェックインてください"
 
 #: common/dialogs/dialog_mdw_library_checkin.cpp:518
 #: common/tool/actions.cpp:133 common/widgets/mdw_library_notice.cpp:162
@@ -5231,17 +5235,16 @@ msgstr "ピンを確認中..."
 #: common/dialogs/dialog_mdw_library_checkin.cpp:614
 #, c-format
 msgid "The copy could not record this check-in: %s"
-msgstr ""
+msgstr "このチェックインを記録できませんでした:%s"
 
 #: common/dialogs/dialog_mdw_library_checkin.cpp:631
-#, fuzzy, c-format
+#, c-format
 msgid "Nothing was checked in: %s"
-msgstr "%s のクリアランスを確認中: 最小 %s。"
+msgstr "なにもチェックインされませんでした: %s"
 
 #: common/dialogs/dialog_mdw_library_checkin.cpp:663
-#, fuzzy
 msgid "No changes are left to check in."
-msgstr "チェックするルールテキストがありません。"
+msgstr "チェックインする変更はもう無い。"
 
 #: common/dialogs/dialog_mdw_library_checkin.cpp:684
 #, fuzzy
@@ -5255,29 +5258,27 @@ msgstr "結果"
 
 #: common/dialogs/dialog_mdw_library_checkin.cpp:769
 #: common/dialogs/mdw_library_checkin_rows.cpp:164
-#, fuzzy
 msgid "Checked in"
-msgstr "ピンを確認中 "
+msgstr "チェックイン"
 
 #: common/dialogs/dialog_mdw_library_checkin.cpp:780
-#, fuzzy, c-format
+#, c-format
 msgid "Not checked in. %s"
-msgstr "未接続。"
+msgstr "チェックインされていません。%s"
 
 #: common/dialogs/dialog_mdw_library_checkin.cpp:784
-#, fuzzy
 msgid "Check-in results:"
-msgstr "ユニットを確認中..."
+msgstr "チェックイン結果:"
 
 #: common/dialogs/dialog_mdw_library_checkin.cpp:793
-#, fuzzy, c-format
+#, c-format
 msgid "%d checked in."
-msgstr "アイテムはチェックされています…"
+msgstr "%d 個チェックイン。"
 
 #: common/dialogs/dialog_mdw_library_checkin.cpp:794
 #, c-format
 msgid "%d checked in, %d refused."
-msgstr ""
+msgstr "%d 個チェックイン、 %d 個拒否。"
 
 #: common/dialogs/dialog_mdw_library_checkin_base.cpp:35
 #: common/dialogs/dialog_mdw_release_base.cpp:35
@@ -5286,9 +5287,8 @@ msgid "Comment:"
 msgstr "コメント:"
 
 #: common/dialogs/dialog_mdw_library_checkin_base.h:48
-#, fuzzy
 msgid "Check In to Team Library"
-msgstr "フットプリントをライブラリと比較してチェックします"
+msgstr "チーム ライブラリにチェックイン"
 
 #: common/dialogs/dialog_mdw_release.cpp:30
 #: common/dialogs/git/dialog_mdw_design_release.cpp:145
@@ -6429,9 +6429,8 @@ msgid "Not stated"
 msgstr "テンティングしない"
 
 #: common/dialogs/git/dialog_mdw_change_orders.cpp:416
-#, fuzzy
 msgid "This revision"
-msgstr "部品表(BOM)リビジョン:"
+msgstr "このリビジョン"
 
 #: common/dialogs/git/dialog_mdw_change_orders_base.cpp:33
 #: common/dialogs/git/dialog_mdw_change_orders_base.cpp:104
@@ -6510,9 +6509,8 @@ msgid "Change Orders"
 msgstr "ネットを変更"
 
 #: common/dialogs/git/dialog_mdw_change_orders_base.cpp:110
-#, fuzzy
 msgid "Only this revision"
-msgstr "部品表(BOM)リビジョン:"
+msgstr "このリビジョンだけ"
 
 #: common/dialogs/git/dialog_mdw_change_orders_base.cpp:129
 #: eeschema/tools/sch_mdw_part_tool.cpp:192
@@ -6726,9 +6724,8 @@ msgstr "コミットとプッシュ"
 #: common/dialogs/git/dialog_mdw_design_release.cpp:837
 #: common/dialogs/git/workspace_detail.cpp:174 common/tool/actions.cpp:139
 #: common/widgets/mdw_part_controller.cpp:1043
-#, fuzzy
 msgid "Check In..."
-msgstr "ゾーンをチェック中..."
+msgstr "チェックイン..."
 
 #: common/dialogs/git/dialog_mdw_design_release.cpp:1055
 msgid ""
@@ -7031,9 +7028,8 @@ msgid "This project is managed in a Design Workspace."
 msgstr "このプロジェクトにレスキューは必要ありません。"
 
 #: common/dialogs/git/git_commit_pane.cpp:727
-#, fuzzy
 msgid "Checked out files"
-msgstr "追加フィールドを確認"
+msgstr "チェックアウト ファイル"
 
 #: common/dialogs/git/git_commit_pane.cpp:821
 #: eeschema/dialogs/dialog_remote_symbol_config.cpp:478
@@ -7642,15 +7638,14 @@ msgstr ""
 "に、それらを保存するか変更を破棄してください。"
 
 #: common/dialogs/git/git_commit_pane.cpp:3485
-#, fuzzy
 msgid ""
 "This project is set to rebase when getting changes, but a conflict can only "
 "be settled here by merging. Make a merge commit, or cancel and rebase from a "
 "git command line."
 msgstr ""
 "このプロジェクトは変更の取得の際にリベースするよう設定されていますが、衝突を"
-"解決するにはマージするしかありません。続行してマージコミットを作成しますか、"
-"それともキャンセルしてgitコマンドラインからリベースしますか？"
+"解決するにはマージするしかありません。マージコミットを作成するか、それとも"
+"キャンセルしてgitコマンドラインからリベースしてください。"
 
 #: common/dialogs/git/git_commit_pane.cpp:3488
 #, fuzzy
@@ -7926,9 +7921,8 @@ msgid "Double click the file to open its comparison."
 msgstr "ファイルのダブルクリックで比較を開く。"
 
 #: common/dialogs/git/git_file_diff_area.cpp:424
-#, fuzzy
 msgid "The file is not in this version."
-msgstr "パーサーはこのIBISのバージョンを扱わない"
+msgstr "この版数にはファイルがありません。"
 
 #: common/dialogs/git/git_status_entries.cpp:81
 #: common/dialogs/mdw_library_checkin_rows.cpp:129
@@ -8133,9 +8127,8 @@ msgid "Could not open the diff."
 msgstr "差分を開くことができませんでした。"
 
 #: common/dialogs/git/git_status_entries.cpp:1161
-#, fuzzy
 msgid "Could not change which files are ignored."
-msgstr "リポジトリのHEADを取得できません。"
+msgstr "無視ファイルは変更できません。"
 
 #: common/dialogs/git/git_status_entries.cpp:1191
 #, fuzzy, c-format
@@ -8256,9 +8249,8 @@ msgid "Password"
 msgstr "パスワード"
 
 #: common/dialogs/git/mdw_connection_prompt.cpp:41
-#, fuzzy
 msgid "Passphrase"
-msgstr "SSH Keyのパスフレーズ:"
+msgstr "パスフレーズ"
 
 #: common/dialogs/git/mdw_connection_prompt.cpp:42
 #, fuzzy
@@ -9097,11 +9089,13 @@ msgstr "ファイル '%s' を開くことができません。"
 #: common/dialogs/git/panel_git_workspace.cpp:2131
 msgid "The workspace gives this file no path in the project to check out to."
 msgstr ""
+"ワークスペースには、 このファイルをチェックアウトするプロジェクト内のパスが、"
+"割り当てられていません。"
 
 #: common/dialogs/git/panel_git_workspace.cpp:2140
 #, c-format
 msgid "'%s' already holds the checkout of %s."
-msgstr ""
+msgstr "'%s' は既に %s のチェックアウトを保持しています。"
 
 #: common/dialogs/git/panel_git_workspace.cpp:2150
 #: common/dialogs/git/panel_git_workspace.cpp:2484
@@ -9111,41 +9105,36 @@ msgstr ""
 #: common/dialogs/git/panel_git_workspace.cpp:2154
 #, c-format
 msgid "Replace '%s' with the checked out version?"
-msgstr ""
+msgstr "'%s' をチェックアウトした版数に置き換えますか?"
 
 #: common/dialogs/git/panel_git_workspace.cpp:2220
-#, fuzzy
 msgid "Could not check out the file."
-msgstr "タグ '%s' をチェックアウトできませんでした。"
+msgstr "ファイルをチェックアウトできませんでした。"
 
 #: common/dialogs/git/panel_git_workspace.cpp:2236
-#, fuzzy
 msgid "Checked out, but the project's settings could not be saved."
-msgstr "プロジェクト ファイルのいくつかはバックアップされませんでした。"
+msgstr "チェックアウトをしたが、プロジェクト設定は保存できませんでした。"
 
 #: common/dialogs/git/panel_git_workspace.cpp:2240
-#, fuzzy, c-format
+#, c-format
 msgid "Checked out to %s"
-msgstr "チェックアウト"
+msgstr "%s にチェックアウト"
 
 #: common/dialogs/git/panel_git_workspace.cpp:2276
-#, fuzzy
 msgid "Check out the file before checking it in."
-msgstr "プロット前にゾーンの塗りつぶしをチェック"
+msgstr "チェックアウトする前にファイルを確認してください。"
 
 #: common/dialogs/git/panel_git_workspace.cpp:2289
 msgid "Check-in comment:"
 msgstr "チェックイン コメント:"
 
 #: common/dialogs/git/panel_git_workspace.cpp:2419
-#, fuzzy
 msgid "Could not check in the file."
-msgstr "ファイルを比較できませんでした。"
+msgstr "ファイルをチェックインできませんでした。"
 
 #: common/dialogs/git/panel_git_workspace.cpp:2433
-#, fuzzy
 msgid "Checked in, but the project's settings could not be saved."
-msgstr "プロジェクト ファイルのいくつかはバックアップされませんでした。"
+msgstr "チェックインしたが、 プロジェクトの設定を保存できませんでした。"
 
 #: common/dialogs/git/panel_git_workspace.cpp:2455
 #, c-format
@@ -9165,6 +9154,11 @@ msgid ""
 "Keep Both saves your file as %s and checks out the latest revision for you "
 "to merge. Check In Anyway replaces those changes with yours."
 msgstr ""
+"あなたのコピー %s からチェックインしました。\n"
+"\n"
+"両方保持は、あなたのファイルを %s に保存し、 最新のリビジョンをチェックアウト"
+"して、 マージすることができます。 ともかくチェックインは、 あなたの変更に置き"
+"換えます。"
 
 #: common/dialogs/git/panel_git_workspace.cpp:2467
 #, fuzzy
@@ -9172,13 +9166,14 @@ msgid "&Keep Both"
 msgstr "両方とも保持"
 
 #: common/dialogs/git/panel_git_workspace.cpp:2467
-#, fuzzy
 msgid "Check In &Anyway"
-msgstr "(&A)ともかく修正"
+msgstr "(&A)ともかくチェックイン"
 
 #: common/dialogs/git/panel_git_workspace.cpp:2486
 msgid "Wait for the running check out to finish, then check in again."
 msgstr ""
+"実行中のチェックアウトが終了するのをまってから、再度チェックインしてください"
+"。"
 
 #: common/dialogs/git/panel_git_workspace.cpp:2488
 #, fuzzy, c-format
@@ -9235,9 +9230,8 @@ msgid "Could not open the comparison."
 msgstr "比較のためこの用紙を開くことができません。"
 
 #: common/dialogs/git/panel_mdw_versions.cpp:824
-#, fuzzy
 msgid "The version before this one is not loaded yet."
-msgstr "このデータ ソースのODBCドライバーがインストールされていません。"
+msgstr "この版数より前のものは、 まだ読み込まれていません。"
 
 #: common/dialogs/git/panel_mdw_versions.cpp:969
 #, fuzzy
@@ -9369,9 +9363,8 @@ msgid "Reading states..."
 msgstr "作者を読み込み中..."
 
 #: common/dialogs/git/workspace_detail.cpp:206
-#, fuzzy
 msgid "Show in Folder"
-msgstr "XOR モードで表示"
+msgstr "フォルダ 表示"
 
 #: common/dialogs/git/workspace_detail.cpp:223
 #, c-format
@@ -9379,9 +9372,9 @@ msgid "%s (%s)"
 msgstr "%s (%s)"
 
 #: common/dialogs/git/workspace_item_files.cpp:313
-#, fuzzy, c-format
+#, c-format
 msgid "Checked in %s as %s"
-msgstr "%s の %sをチェックしています: %s."
+msgstr "%s として %s にチェックイン"
 
 #: common/dialogs/git/workspace_item_files.cpp:361
 #, fuzzy
@@ -9487,9 +9480,9 @@ msgid "Waiting for approval in %s"
 msgstr ""
 
 #: common/dialogs/mdw_library_checkin_rows.cpp:166
-#, fuzzy, c-format
+#, c-format
 msgid "Checked in as %s"
-msgstr "%s を確認中。"
+msgstr "%s としてチェックイン"
 
 #: common/dialogs/panel_color_settings.cpp:54
 msgid "Reveal Themes in Finder"
@@ -15432,9 +15425,8 @@ msgid "Export Hyperlynx"
 msgstr "HyperLynx レイアウトをエクスポート"
 
 #: common/jobs/job_export_pcb_hyperlynx.cpp:42
-#, fuzzy
 msgid "Export Hyperlynx Job Settings"
-msgstr "GenCAD エクスポートのジョブ設定"
+msgstr "ハイパーリンク エクスポートのジョブ設定"
 
 #: common/jobs/job_export_pcb_hyperlynx.cpp:56
 #, fuzzy
@@ -16671,19 +16663,17 @@ msgid "Editing claim cleared"
 msgstr ""
 
 #: common/mdw/client/mdw_event_notice.cpp:55
-#, fuzzy
 msgid "Check out no longer held"
-msgstr "追加フィールドを確認"
+msgstr "チェックアウトは、もう保持されていません"
 
 #: common/mdw/client/mdw_event_notice.cpp:62
-#, fuzzy
 msgid "New revision"
-msgstr "部品表(BOM)リビジョン:"
+msgstr "新しいリビジョン"
 
 #: common/mdw/client/mdw_event_notice.cpp:63
-#, fuzzy, c-format
+#, c-format
 msgid "%s was checked in by %s."
-msgstr "%s のパッド接続タイプ: %s."
+msgstr "%s は %s としてチェックイン。"
 
 #: common/mdw/client/mdw_event_notice.cpp:67
 #, fuzzy
@@ -16817,13 +16807,12 @@ msgid ""
 msgstr ""
 
 #: common/mdw/client/mdw_release_readiness.cpp:36
-#, fuzzy
 msgid ""
 "The design has unsaved changes, so it is not checked in yet. Save it, then "
 "check it in."
 msgstr ""
-"リモートにはまだ取得していない変更があります。 先ずは変更の取得をしてから、 "
-"再度プッシュしてください。"
+"設計にはまだ保存されていない変更があります。 したがってまだチェックインされて"
+"いません。 先ずは保存をしてから、チェックイン してください。"
 
 #: common/mdw/client/mdw_release_readiness.cpp:44
 #, fuzzy, c-format
@@ -16837,6 +16826,8 @@ msgstr ""
 #: common/mdw/client/mdw_release_readiness.cpp:56
 msgid "The design is not checked in yet. Check it in before releasing."
 msgstr ""
+"設計はまだチェックインされていません。 リリースする前に、チェックイン してく"
+"ださい。"
 
 #: common/mdw/client/mdw_release_readiness.cpp:62
 #, fuzzy
@@ -16852,6 +16843,8 @@ msgid ""
 "The design has changes that are not checked in yet. Check them in before "
 "releasing."
 msgstr ""
+"設計にはまだチェックインされてない変更があります。 リリースする前に、"
+"チェックイン してください。"
 
 #: common/mdw/client/mdw_release_readiness.cpp:68
 #, fuzzy
@@ -16915,6 +16908,9 @@ msgid ""
 "\n"
 "Your local changes cannot be checked in until %s releases it."
 msgstr ""
+"\"%s\" は設計ワークスペースで %s によりチェックアウトされています。\n"
+"\n"
+"%s がリリースされるまで、あなたのローカル変更は、 チェックインできません。"
 
 #: common/mdw/mdw_claim_text.cpp:86
 #, c-format
@@ -16959,7 +16955,7 @@ msgstr ""
 #: common/mdw/mdw_claim_text.cpp:141
 #, c-format
 msgid "Your check out of %s is no longer held."
-msgstr ""
+msgstr "あなたのチェックアウト %s は、もう保持されていません。"
 
 #: common/mdw/mdw_claim_text.cpp:143
 #, c-format
@@ -17000,9 +16996,8 @@ msgid "Stop Editing"
 msgstr "編集"
 
 #: common/mdw/mdw_claim_text.cpp:172
-#, fuzzy
 msgid "Undo Check Out"
-msgstr "チェックアウト"
+msgstr "チェックアウトを元に戻す"
 
 #: common/mdw/mdw_claim_text.cpp:178
 #, c-format
@@ -17030,6 +17025,8 @@ msgid ""
 "Break the lock %s holds? Changes %s has not checked in will have to be "
 "merged."
 msgstr ""
+"%s が保持しているロックを解除しますか? チェックインしていない変更 %sは統合"
+"(マージ)する必要があります。"
 
 #: common/mdw/mdw_framework.cpp:106
 #, fuzzy, c-format
@@ -17114,19 +17111,21 @@ msgid "'%s' is not in the current file format."
 msgstr "'%s' は有効なライブラリ識別子フォーマットではありません。"
 
 #: common/mdw/mdw_setup.cpp:2602
-#, fuzzy, c-format
+#, c-format
 msgid "'%s' changed while it was being upgraded."
-msgstr "エイリアス \"%s\" は編集中に削除できません！"
+msgstr "'%s' はアップグレード中に変更された。"
 
 #: common/mdw/mdw_setup.cpp:2630
 msgid ""
 "Check in or undo the changes to this library first, so that the upgrade "
 "changes only its format."
 msgstr ""
+"まずこのライブラリへのチェックイン、または元に戻してください。 アップグレード"
+"はフォーマットのみ更新されます。"
 
 #: common/mdw/mdw_setup.cpp:2719
 msgid "The upgrade was not checked in."
-msgstr ""
+msgstr "アップグレードはチェックインされませんでした。"
 
 #: common/mdw/mdw_types.cpp:319
 #, fuzzy
@@ -17178,7 +17177,7 @@ msgstr "データベース ファイルが見つかりません。"
 
 #: common/mdw/mdw_types.cpp:329
 msgid "The item changed in the workspace since it was checked out."
-msgstr ""
+msgstr "チェックアウトした後で、ワークスペースでアイテムが変更された。"
 
 #: common/mdw/mdw_types.cpp:331
 #, fuzzy
@@ -17186,9 +17185,8 @@ msgid "That lifecycle transition is not allowed."
 msgstr "負のコーナー半径は許可されていません"
 
 #: common/mdw/mdw_types.cpp:332
-#, fuzzy
 msgid "There are no changes to check in."
-msgstr "一時退避(stash)に変更は見つかりません。"
+msgstr "チェックインする変更はありません。"
 
 #: common/mdw/mdw_types.cpp:333
 #, fuzzy
@@ -18264,14 +18262,12 @@ msgid "Throw away changes"
 msgstr "変更を破棄"
 
 #: common/tool/actions.cpp:127
-#, fuzzy
 msgid "Check In Team Library Changes..."
-msgstr "配線の角度を確認中..."
+msgstr "チーム ライブラリの変更をチェックイン..."
 
 #: common/tool/actions.cpp:128
-#, fuzzy
 msgid "Check in the selected local changes to this team library"
-msgstr "選択したアイテムを切り取ってクリップボードへ送る"
+msgstr "選択したローカル変更をチーム ライブラリにチェックイン"
 
 #: common/tool/actions.cpp:134
 msgid "Bring the team library's local copy up to date with its source"
@@ -18279,7 +18275,7 @@ msgstr ""
 
 #: common/tool/actions.cpp:140
 msgid "Check in the local changes of the part's team library"
-msgstr ""
+msgstr "ローカル変更をチーム ライブラリのパーツにチェックイン"
 
 #: common/tool/actions.cpp:145 common/widgets/mdw_part_controller.cpp:1044
 #, fuzzy
@@ -19937,6 +19933,8 @@ msgid ""
 "Changes saved to %s stay on this computer until they are checked in to the "
 "team library."
 msgstr ""
+"%s に保存した変更は、チーム ライブラリにチェックインするまで、この"
+"コンピュータ上に残ります。"
 
 #: common/widgets/mdw_member_index.cpp:280
 #, fuzzy
@@ -19945,9 +19943,8 @@ msgstr "ライブラリ '%s' を読み込めませんでした。"
 
 #: common/widgets/mdw_member_index.cpp:289
 #: common/widgets/mdw_part_state.cpp:200
-#, fuzzy
 msgid "Not checked in"
-msgstr "サインインしていません"
+msgstr "チェックインしていません"
 
 #: common/widgets/mdw_member_index.cpp:306
 msgid "The placed part has no content fingerprint, so it cannot be compared"
@@ -19977,9 +19974,8 @@ msgid "Rev %ld"
 msgstr ""
 
 #: common/widgets/mdw_part_controller.cpp:113
-#, fuzzy
 msgid "Next revision"
-msgstr "部品表(BOM)リビジョン:"
+msgstr "次のリビジョン"
 
 #: common/widgets/mdw_part_controller.cpp:151
 #, fuzzy, c-format
@@ -20210,6 +20206,8 @@ msgstr "復元コミットを作成できませんでした: %s"
 #, c-format
 msgid "%s was checked out to %s, not to the library file the editor shows."
 msgstr ""
+"%s は %s にチェックアウトされていて、エディターがいま表示しているライブラリ "
+"ファイルではありません。"
 
 #: common/widgets/mdw_part_controller.cpp:1574
 #, c-format
@@ -20550,9 +20548,8 @@ msgid_plural "Added %d files to the workspace."
 msgstr[0] ""
 
 #: common/widgets/mdw_workspace_strip.cpp:677
-#, fuzzy
 msgid "Save your changes before checking out the design."
-msgstr "閉じる前に変更を保存しますか?"
+msgstr "設計をチェックアウトする前に、 変更を保存してください。"
 
 #: common/widgets/mdw_workspace_strip.cpp:695
 msgid "The workspace binding names no design."
@@ -20579,6 +20576,9 @@ msgid ""
 "\n"
 "%s"
 msgstr ""
+"これらのファイルを %s にチェックアウトするか?\n"
+"\n"
+"%s"
 
 #: common/widgets/mdw_workspace_strip.cpp:803
 #, fuzzy
@@ -20589,7 +20589,7 @@ msgstr "ファイル %s はすでに存在します。"
 #, c-format
 msgid "Checked out %d file from the workspace."
 msgid_plural "Checked out %d files from the workspace."
-msgstr[0] ""
+msgstr[0] "ワークスペースから %d 個のファイルをチェックアウトした。"
 
 #: common/widgets/paged_dialog.cpp:144
 #, fuzzy
@@ -26570,9 +26570,9 @@ msgid "File name is empty."
 msgstr "ファイル '%s' は空です。"
 
 #: eeschema/dialogs/dialog_sheet_name_entry.cpp:143
-#, fuzzy, c-format
+#, c-format
 msgid "File '%s' is already used by sheet '%s'."
-msgstr "PCB '%s' はすでに[ユーザー:'%s' ホスト:'%s']によって開かれています。"
+msgstr "ファイル '%s' はすでに用紙 '%s' で使用されています。"
 
 #: eeschema/dialogs/dialog_sheet_name_entry.cpp:154
 #, c-format
@@ -26714,9 +26714,9 @@ msgid "A frequency range must be specified."
 msgstr "周波数の範囲を指定する必要があります。"
 
 #: eeschema/dialogs/dialog_sim_command.cpp:595
-#, fuzzy, c-format
+#, c-format
 msgid "'%s' is not a valid value for %s."
-msgstr "'%s' は有効な SPICE の値ではありません。"
+msgstr "'%s' は有効な %s の値ではありません。"
 
 #: eeschema/dialogs/dialog_sim_command.cpp:728
 msgid "New Simulation Tab"
@@ -27700,9 +27700,8 @@ msgid "Body style:"
 msgstr "ボディ スタイル:"
 
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:144
-#, fuzzy
 msgid "Composed reference:"
-msgstr "リファレンスのインポート"
+msgstr "リファレンスの構成:"
 
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:157
 #: pcb_calculator/calculator_panels/panel_transline_base.cpp:427
@@ -34164,15 +34163,15 @@ msgid "Internal Group Data Error"
 msgstr "内部グループデータエラー"
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr.cpp:432
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "Error validating group structure: %s\n"
 "\n"
 "Please report this bug."
 msgstr ""
-"このバグを報告してください。グループ構造の検証エラー：%s\n"
+"グループ構造の検証でエラーが発生しました:%s\n"
 "\n"
-"とにかく保存しますか？"
+"このバグを報告してください。"
 
 #: eeschema/sch_io/kicad_sexpr/sch_io_kicad_sexpr.cpp:2180
 #, c-format
@@ -35479,9 +35478,8 @@ msgid "Mirror Y"
 msgstr "Y軸でミラー"
 
 #: eeschema/sch_symbol.cpp:5693
-#, fuzzy
 msgid "Composed Reference"
-msgstr "表側リファレンス面"
+msgstr "リファレンスの構成"
 
 #: eeschema/sch_symbol.cpp:5707 eeschema/widgets/search_handlers.cpp:181
 #: pcbnew/footprint.cpp:5272 pcbnew/widgets/search_handlers.cpp:145
@@ -38030,9 +38028,8 @@ msgid "Time of Max"
 msgstr "最大時間を計測"
 
 #: eeschema/sim/simulator_frame_ui.cpp:2544
-#, fuzzy
 msgid "Integral"
-msgstr "内部ID:"
+msgstr "積分"
 
 #: eeschema/sim/simulator_frame_ui.cpp:2930
 #, fuzzy
@@ -38056,9 +38053,8 @@ msgstr "計測"
 
 #: eeschema/sim/simulator_frame_ui.cpp:2978
 #: eeschema/sim/simulator_frame_ui.cpp:3005
-#, fuzzy
 msgid "Measurement:"
-msgstr "計測"
+msgstr "計測:"
 
 #: eeschema/sim/simulator_frame_ui.cpp:3005
 #, fuzzy
@@ -38637,9 +38633,11 @@ msgid "Symbol library not enabled."
 msgstr "シンボル ライブラリが有効になっていません。"
 
 #: eeschema/symbol_editor/symbol_edit_frame.cpp:3045
-#, fuzzy, c-format
+#, c-format
 msgid "Save or revert the changes to '%s' before upgrading its format."
-msgstr "閉じる前に '%s' へ変更を保存しますか?"
+msgstr ""
+"'%s' のフォーマットをアップグレードする前に、変更を破棄するか保存してください"
+"。"
 
 #: eeschema/symbol_editor/symbol_edit_frame.cpp:3057
 #, fuzzy
@@ -38863,6 +38861,8 @@ msgid ""
 "%s is a team library and cannot be replaced. Check in changes to its symbols "
 "instead."
 msgstr ""
+"%s はチーム ライブラリなので置き換えることはできません。 かわりにそのシンボル"
+"への変更をチェックインしてください。"
 
 #: eeschema/symbol_editor/symbol_editor.cpp:1884
 #, c-format
@@ -39566,13 +39566,12 @@ msgid "Upgrade Team Library Format..."
 msgstr "ライブラリ形式"
 
 #: eeschema/tools/sch_actions.cpp:223
-#, fuzzy
 msgid ""
 "Save the team library in the current file format and check that in for the "
 "team"
 msgstr ""
-"%d 個のライブラリを現在のKiCadフォーマットで保存して、テーブルの項目を置き換"
-"えますか?"
+"チーム ライブラリを現在のKiCadフォーマットで保存して、チーム用にチェックイン"
+"してください"
 
 #: eeschema/tools/sch_actions.cpp:230
 msgid "New Symbol..."
@@ -44445,9 +44444,8 @@ msgid "Fields to search when filtering: reference, visible, or all."
 msgstr ""
 
 #: kicad/cli/command_export_bom.h:83
-#, fuzzy
 msgid "Exclude components marked Do-Not-Populate."
-msgstr "'未実装(DNP)'と指定された部品を表示しない"
+msgstr "'未実装(DNP)'と指定された部品を除外。"
 
 #: kicad/cli/command_export_bom.h:86 kicad/cli/command_sch_export_plot.cpp:131
 #: kicad/cli/command_sch_export_plot.cpp:137
@@ -46310,9 +46308,8 @@ msgid "Reset to default"
 msgstr "既定値に戻す"
 
 #: kicad/dialogs/dialog_executecommand_job_settings.cpp:41
-#, fuzzy
 msgid "Built-in variables:"
-msgstr "テキスト変数"
+msgstr "組み込み変数:"
 
 #: kicad/dialogs/dialog_executecommand_job_settings.cpp:253
 msgid "<value set at runtime>"
@@ -52184,7 +52181,7 @@ msgstr "基板端メッキ"
 
 #: pcbnew/board_stackup_manager/panel_board_finish_base.cpp:30
 msgid "Copper finish:"
-msgstr "銅箔仕上げ:"
+msgstr "導体仕上げ:"
 
 #: pcbnew/board_stackup_manager/panel_board_finish_base.cpp:39
 msgid "Edge card connectors:"
@@ -52200,56 +52197,52 @@ msgstr "エッジ カード コネクタのオプション."
 
 #: pcbnew/board_stackup_manager/panel_board_finish_base.cpp:57
 msgid "Settings for Vias with Protection Features Set to \"From rules\":"
-msgstr ""
+msgstr "保護機能付きビアの設定 \"From rules\" から :"
 
 #: pcbnew/board_stackup_manager/panel_board_finish_base.cpp:72
-#, fuzzy
 msgid "Fill vias:"
-msgstr "全ビアを塗り潰し"
+msgstr "充填ビア(Fill vias):"
 
 #: pcbnew/board_stackup_manager/panel_board_finish_base.cpp:77
-#, fuzzy
 msgid "Filled: the hole is completely filled."
-msgstr "ファイルの作成に失敗しました。"
+msgstr "充填済み:穴は完全に充填済み。"
 
 #: pcbnew/board_stackup_manager/panel_board_finish_base.cpp:84
-#, fuzzy
 msgid "Cap vias:"
-msgstr "ビアをスキップ"
+msgstr "キャップ付きビア(Cap vias):"
 
 #: pcbnew/board_stackup_manager/panel_board_finish_base.cpp:89
 msgid ""
 "Capped: copper is plated over the filled hole, giving a flat solderable "
 "surface."
 msgstr ""
+"キャップ済み: 穴が充填された上に導体のメッキがほどこされていて、 平らではんだ"
+"付け可能な表面になっています。"
 
 #: pcbnew/board_stackup_manager/panel_board_finish_base.cpp:96
-#, fuzzy
 msgid "Plug vias:"
-msgstr "プラグイン"
+msgstr "詰めビア(Plug vias):"
 
 #: pcbnew/board_stackup_manager/panel_board_finish_base.cpp:100
 #: pcbnew/board_stackup_manager/panel_board_finish_base.cpp:114
 #: pcbnew/board_stackup_manager/panel_board_finish_base.cpp:128
-#, fuzzy
 msgid "front"
 msgstr "表面"
 
 #: pcbnew/board_stackup_manager/panel_board_finish_base.cpp:101
 #: pcbnew/board_stackup_manager/panel_board_finish_base.cpp:106
 msgid "Plugged: the hole is partly filled from this side."
-msgstr ""
+msgstr "詰められた: 穴は部分的に表または裏から非導電性材料で埋めて保護されている。"
 
 #: pcbnew/board_stackup_manager/panel_board_finish_base.cpp:105
 #: pcbnew/board_stackup_manager/panel_board_finish_base.cpp:119
 #: pcbnew/board_stackup_manager/panel_board_finish_base.cpp:133
-#, fuzzy
 msgid "back"
-msgstr "裏面のみ"
+msgstr "裏面"
 
 #: pcbnew/board_stackup_manager/panel_board_finish_base.cpp:110
 msgid "Tent vias:"
-msgstr "ビアのテンティング:"
+msgstr "テンティング ビア(Tent vias):"
 
 #: pcbnew/board_stackup_manager/panel_board_finish_base.cpp:115
 #: pcbnew/board_stackup_manager/panel_board_finish_base.cpp:120
@@ -52261,14 +52254,13 @@ msgstr ""
 "テンティングされていないビア:ビアはソルダーマスクで覆いません。"
 
 #: pcbnew/board_stackup_manager/panel_board_finish_base.cpp:124
-#, fuzzy
 msgid "Cover vias:"
-msgstr "ビアの押しのけ"
+msgstr "カバー ビア(Cover vias):"
 
 #: pcbnew/board_stackup_manager/panel_board_finish_base.cpp:129
 #: pcbnew/board_stackup_manager/panel_board_finish_base.cpp:134
 msgid "Covered: a second coat is applied over the via on this side."
-msgstr ""
+msgstr "覆われる: ビアの上にさらに二度目の塗布を表または裏からする。"
 
 #: pcbnew/board_stackup_manager/panel_board_stackup.cpp:76
 msgid "Constant"
@@ -61624,7 +61616,7 @@ msgstr "チェックされている場合、編集を行った後にゾーンを
 
 #: pcbnew/dialogs/panel_fab_export_content.cpp:49
 msgid "components"
-msgstr "電子部品データ"
+msgstr "コンポーネント／部品"
 
 #: pcbnew/dialogs/panel_fab_export_content.cpp:50
 msgid "padstacks"
@@ -61836,9 +61828,8 @@ msgid "BOM Fields..."
 msgstr "部品表(BOM)フィールド..."
 
 #: pcbnew/dialogs/panel_fab_export_content_base.cpp:146
-#, fuzzy
 msgid "Choose the optional sections to include:"
-msgstr "含めるオプションのセクションを選択"
+msgstr "含めるオプションのセクションを選択:"
 
 #: pcbnew/dialogs/panel_fab_export_content_base.h:92
 msgid "Customize Content"
@@ -62154,24 +62145,20 @@ msgid "Default Opacity"
 msgstr "不透明度の既定値"
 
 #: pcbnew/dialogs/panel_project_defaults_base.cpp:77
-#, fuzzy
 msgid "Zones:"
-msgstr "ゾーン"
+msgstr "ゾーン:"
 
 #: pcbnew/dialogs/panel_project_defaults_base.cpp:88
-#, fuzzy
 msgid "Shapes:"
 msgstr "形状:"
 
 #: pcbnew/dialogs/panel_project_defaults_base.cpp:99
-#, fuzzy
 msgid "Images:"
-msgstr "画像"
+msgstr "画像:"
 
 #: pcbnew/dialogs/panel_project_defaults_base.cpp:110
-#, fuzzy
 msgid "Outside group:"
-msgstr "外側"
+msgstr "グループ外:"
 
 #: pcbnew/dialogs/panel_rule_area_properties_keepout_base.cpp:18
 msgid "Keep out tracks"
@@ -69555,6 +69542,8 @@ msgid ""
 "%s is a team library and cannot be replaced. Check in changes to its "
 "footprints instead."
 msgstr ""
+"%s はチーム ライブラリなので置き換えることはできません。 かわりにその"
+"フットプリントへの変更をチェックインしてください。"
 
 #: pcbnew/footprint_libraries_utils.cpp:522
 #: pcbnew/footprint_libraries_utils.cpp:732
@@ -73936,9 +73925,9 @@ msgid "Footprint library '%s' is read only."
 msgstr "フットプリント ライブラリ '%s' は読み込み専用です。"
 
 #: pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.cpp:172
-#, fuzzy, c-format
+#, c-format
 msgid "Loading footprint library '%s' was cancelled."
-msgstr "フットプリント ライブラリ テーブルを読み込み中…"
+msgstr "フットプリント ライブラリ '%s' の読み込みが取り消された。"
 
 #: pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.cpp:309
 #, c-format
