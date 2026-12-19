@@ -186,7 +186,7 @@ static bool legacyLibraryTables( const wxString& aSrcDir, const wxString& aDestD
                 {
                     wxFileName rel( value );
 
-                    if( rel.MakeRelativeTo( aSrcDir ) )
+                    if( rel.IsRelative() && rel.MakeRelativeTo( aSrcDir ) )
                         value = aDestDir + wxFileName::GetPathSeparator() + rel.GetFullPath();
                 }
 
