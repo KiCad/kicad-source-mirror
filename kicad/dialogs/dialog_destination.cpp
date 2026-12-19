@@ -61,7 +61,7 @@ DIALOG_DESTINATION::DIALOG_DESTINATION( wxWindow* aParent, JOBSET* aJobsFile, JO
     if( JobsetDestinationTypeInfos[m_destination->m_type].outputPathIsFolder )
     {
         m_outputPath->SetupPathHandlers(
-                [&]( const wxString& aRawPath )
+                [this]( const wxString& aRawPath )
                 {
                     wxString current = ExpandTextVars( aRawPath, &Prj(), INTERNAL );
                     current = ExpandEnvVarSubstitutions( current, &Prj() );
@@ -71,7 +71,7 @@ DIALOG_DESTINATION::DIALOG_DESTINATION( wxWindow* aParent, JOBSET* aJobsFile, JO
                     fn.Normalize( FN_NORMALIZE_FLAGS, Prj().GetProjectPath() );
                     return fn.GetFullPath();
                 },
-                [&]( const wxString& aRawPath )
+                [this]( const wxString& aRawPath )
                 {
                     wxString projectPath = Prj().GetProjectPath();
                     wxString absPath = wxFileName::DirName( aRawPath ).GetFullPath();

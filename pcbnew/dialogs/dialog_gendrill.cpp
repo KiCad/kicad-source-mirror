@@ -68,7 +68,7 @@ DIALOG_GENDRILL::DIALOG_GENDRILL( PCB_EDIT_FRAME* aPcbEditFrame, wxWindow* aPare
         m_job( nullptr )
 {
     m_outputPath->SetupPathHandlers(
-            [&]( const wxString& aRawPath )
+            [this]( const wxString& aRawPath )
             {
                 std::function<bool( wxString* )> textResolver =
                         [&]( wxString* token ) -> bool
@@ -78,7 +78,8 @@ DIALOG_GENDRILL::DIALOG_GENDRILL( PCB_EDIT_FRAME* aPcbEditFrame, wxWindow* aPare
 
                 return ExpandPathVariables( aRawPath, &Prj(), &textResolver );
             },
-            Prj().GetProjectPath() );
+            // Drill generation is done relative to board path, not project path
+            wxFileName( m_pcbEditFrame->GetBoard()->GetFileName() ).GetPathWithSep() );
 
     SetupStandardButtons( { { wxID_OK,     _( "Generate" ) },
                             { wxID_CANCEL, _( "Close" ) } } );

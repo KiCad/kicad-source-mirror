@@ -303,7 +303,7 @@ DIALOG_FIELDS_TABLE::DIALOG_FIELDS_TABLE( wxWindow* aParent, FIELDS_TABLE_SETTIN
     OptOut( m_outputFileName );     // Don't use stored state for output path
 
     m_outputFileName->SetupPathHandlers(
-            [&]( const wxString& aRawPath )
+            [this]( const wxString& aRawPath )
             {
                 std::function<bool( wxString* )> textResolver =
                         [&]( wxString* token ) -> bool

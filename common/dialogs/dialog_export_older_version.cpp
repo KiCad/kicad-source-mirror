@@ -49,7 +49,7 @@ DIALOG_EXPORT_OLDER_VERSION::DIALOG_EXPORT_OLDER_VERSION( wxWindow* aParent, con
     updateVariantChoice();
 
     m_dirPicker->SetupPathHandlers(
-            [&]( const wxString& aRawPath )
+            [this]( const wxString& aRawPath )
             {
                 wxString current = ExpandTextVars( aRawPath, &Prj(), INTERNAL );
                 return ExpandEnvVarSubstitutions( current, &Prj() );

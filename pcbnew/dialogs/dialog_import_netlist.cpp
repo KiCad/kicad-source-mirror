@@ -57,7 +57,7 @@ DIALOG_IMPORT_NETLIST::DIALOG_IMPORT_NETLIST( PCB_EDIT_FRAME* aParent, wxString&
         m_runDragCommand( false )
 {
     m_filePickerCtrl->SetupPathHandlers(
-            [&]( const wxString& aRawPath )
+            [this]( const wxString& aRawPath )
             {
                 std::function<bool( wxString* )> textResolver =
                         [&]( wxString* token ) -> bool

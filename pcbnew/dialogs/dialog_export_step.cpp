@@ -113,7 +113,7 @@ DIALOG_EXPORT_STEP::DIALOG_EXPORT_STEP( PCB_EDIT_FRAME* aEditFrame, wxWindow* aP
                 [&]( const wxString& aRawPath )
                 {
                     std::function<bool( wxString* )> textResolver =
-                            [&]( wxString* token ) -> bool
+                            [this]( wxString* token ) -> bool
                             {
                                 return m_editFrame->GetBoard()->ResolveTextVar( token, getSelectedVariant(), 0 );
                             };

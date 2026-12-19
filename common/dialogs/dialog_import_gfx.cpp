@@ -89,7 +89,7 @@ DIALOG_IMPORT_GFX::DIALOG_IMPORT_GFX( EDA_DRAW_FRAME* aParent, std::unique_ptr<G
                             } );
 
     m_filePickerCtrl->SetupPathHandlers(
-            [&]( const wxString& aRawPath )
+            [this]( const wxString& aRawPath )
             {
                 return ExpandPathVariables( aRawPath, &Prj() );
             },

@@ -31,7 +31,7 @@ DIALOG_SCH_IMPORT_SETTINGS::DIALOG_SCH_IMPORT_SETTINGS( wxWindow* aParent ) :
         DIALOG_SCH_IMPORT_SETTINGS_BASE( aParent )
 {
     m_filePickerCtrl->SetupPathHandlers(
-            [&]( const wxString& aRawPath )
+            [this]( const wxString& aRawPath )
             {
                 wxString current = ExpandTextVars( aRawPath, &Prj(), INTERNAL );
                 return ExpandEnvVarSubstitutions( current, &Prj() );

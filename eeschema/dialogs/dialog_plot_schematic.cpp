@@ -103,7 +103,7 @@ DIALOG_PLOT_SCHEMATIC::DIALOG_PLOT_SCHEMATIC( SCH_EDIT_FRAME* aEditFrame, wxWind
         }
 
         m_drawingSheetPicker->SetupPathHandlers(
-                [&]( const wxString& aRawPath )
+                [this]( const wxString& aRawPath )
                 {
                     std::function<bool( wxString* )> textResolver =
                             [&]( wxString* token ) -> bool

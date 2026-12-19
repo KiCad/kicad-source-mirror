@@ -52,7 +52,7 @@ DIALOG_GEN_FOOTPRINT_POSITION::DIALOG_GEN_FOOTPRINT_POSITION( PCB_EDIT_FRAME* aE
     m_messagesPanel->MsgPanelSetMinSize( wxSize( -1, 160 ) );
 
     m_outputPath->SetupPathHandlers(
-            [&]( const wxString& aRawPath )
+            [this]( const wxString& aRawPath )
             {
                 std::function<bool( wxString* )> textResolver =
                         [&]( wxString* token ) -> bool
@@ -62,7 +62,8 @@ DIALOG_GEN_FOOTPRINT_POSITION::DIALOG_GEN_FOOTPRINT_POSITION( PCB_EDIT_FRAME* aE
 
                 return ExpandPathVariables( aRawPath, &Prj(), &textResolver );
             },
-            Prj().GetProjectPath() );
+            // Pos files are generated relative to board path, not project path
+            wxFileName( m_editFrame->GetBoard()->GetFileName() ).GetPathWithSep() );
 
     m_variantChoiceCtrl->Append( m_editFrame->GetBoard()->GetVariantNamesForUI() );
 
