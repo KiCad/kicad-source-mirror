@@ -5215,14 +5215,8 @@ int CONNECTION_GRAPH::ercCheckHierSheets()
 
             parentSheetPath.push_back( parentSheet );
 
-            std::map<wxString, SCH_SHEET_PIN*> pins;
-            std::map<wxString, SCH_HIERLABEL*> labels;
-
             for( SCH_SHEET_PIN* pin : parentSheet->GetPins() )
             {
-                if( settings.IsTestEnabled( ERCE_HIERACHICAL_LABEL ) )
-                    pins[ pin->GetShownText( &parentSheetPath, FOR_NETNAME ) ] = pin;
-
                 if( pin->IsDangling() && settings.IsTestEnabled( ERCE_PIN_NOT_CONNECTED ) )
                 {
                     std::shared_ptr<ERC_ITEM> ercItem = ERC_ITEM::Create( ERCE_PIN_NOT_CONNECTED );
@@ -5239,9 +5233,20 @@ int CONNECTION_GRAPH::ercCheckHierSheets()
 
             if( settings.IsTestEnabled( ERCE_HIERACHICAL_LABEL ) )
             {
+                SCH_SCREEN* childScreen = parentSheet->GetScreen();
+
+                if( !childScreen )
+                    continue;
+
+                std::map<wxString, SCH_SHEET_PIN*> pins;
+                std::map<wxString, SCH_HIERLABEL*> labels;
+
+                for( SCH_SHEET_PIN* pin : parentSheet->GetPins() )
+                    pins[ pin->GetShownText( &parentSheetPath, FOR_NETNAME ) ] = pin;
+
                 std::set<wxString> matchedPins;
 
-                for( SCH_ITEM* subItem : parentSheet->GetScreen()->Items() )
+                for( SCH_ITEM* subItem : childScreen->Items() )
                 {
                     if( subItem->Type() == SCH_HIER_LABEL_T )
                     {
