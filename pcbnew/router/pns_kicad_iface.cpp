@@ -1093,14 +1093,10 @@ bool PNS_KICAD_IFACE_BASE::inheritTrackWidthAndDpGap( PNS::ITEM* aItem, const VE
     {
         PNS::TOPOLOGY  topo( m_world );
         PNS::DIFF_PAIR dp;
-        if( topo.AssembleDiffPair( static_cast<PNS::SEGMENT*>( aItem ), dp ) )
-        {
+
+        // A pad or an unpaired track has no gap to measure but still passes on its width
+        if( topo.AssembleDiffPair( aItem, dp ) )
             *aInheritedGap = dp.GuessMostLikelyGap();
-        }
-        else
-        {
-            return false;
-        }
     }
 
     auto tryGetTrackWidth =
@@ -1354,6 +1350,9 @@ bool PNS_KICAD_IFACE_BASE::ImportSizes( PNS::SIZES_SETTINGS& aSizes, PNS::ITEM* 
     if( bds.m_UseConnectedTrackWidth && aStartItem )
     {
         found = inheritTrackWidthAndDpGap( aStartItem, aStartPosition, aLayer, &diffPairWidth, &diffPairGap );
+
+        if( found )
+            aSizes.SetDiffPairWidthSource( _( "existing track" ) );
     }
 
     // Next, pick up gap from netclass, and width also if we didn't get a starting width above
