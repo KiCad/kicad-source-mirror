@@ -133,8 +133,7 @@ BOOST_AUTO_TEST_CASE( SharedForbiddenListDrivesLibIdValidation )
         name += static_cast<char>( ch.GetValue() );
 
         BOOST_CHECK_MESSAGE( LIB_ID::HasIllegalChars( UTF8( name ) ) >= 0,
-                             "LIB_ID accepted a shared-forbidden char 0x"
-                                     << std::hex << ch.GetValue() );
+                             "LIB_ID accepted a shared-forbidden char 0x" << std::hex << ch.GetValue() );
     }
 }
 

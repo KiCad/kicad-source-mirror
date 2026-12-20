@@ -158,6 +158,7 @@ public:
 
     static bool IsOldSchoolDecimalSeparator( wxUniChar ch, double* siScaler );
     static bool IsOldSchoolDecimalSeparator( char ch, double* siScaler );
+    static bool IsDecimalSeparator( wxUniChar ch, char localeSeparator, bool allowInfixNotation );
     static bool IsDecimalSeparator( char ch, char localeSeparator, bool allowInfixNotation );
     static bool IsDigit( char ch );
 

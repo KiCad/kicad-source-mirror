@@ -472,48 +472,45 @@ bool COMPILER::lexDefault( T_TOKEN& aToken )
 
     // Lambda: get value as string, store into clToken.token and update current index.
     auto extractNumber =
-            [&]()
+            [&]( double* aScaler )
             {
                 bool      haveSeparator = false;
                 bool      haveDigit = false;
+                double    siScaler = 1.0;
                 wxUniChar ch = m_tokenizer.GetChar();
 
                 auto isDecimalSeparator =
                         [&]( wxUniChar c ) -> bool
-                            {
-                                double dummy;
+                        {
+                            // Infix only between digits so 4k7 scales while 5mm and 100ps keep their units
+                            bool allowInfix = haveDigit && wxIsdigit( m_tokenizer.GetChar( 1 ) );
 
-                                if( c == m_localeDecimalSeparator || c == '.' || c == ',' )
-                                    return true;
-
-                                // Infix only between digits so 4k7 scales while 5mm and 100ps keep their units
-                                return haveDigit && wxIsdigit( m_tokenizer.GetChar( 1 ) )
-                                       && NUMERIC_EVALUATOR::IsOldSchoolDecimalSeparator( c, &dummy );
-                            };
+                            return NUMERIC_EVALUATOR::IsDecimalSeparator( ch, m_localeDecimalSeparator, allowInfix );
+                        };
 
                 do
                 {
-                    if( isDecimalSeparator( ch ) && haveSeparator )
-                        break;
-
-                    current.append( 1, ch );
-
                     if( isDecimalSeparator( ch ) )
-                        haveSeparator = true;
+                    {
+                        if( haveSeparator )
+                            break;
+                        else
+                            haveSeparator = true;
+
+                        if( NUMERIC_EVALUATOR::IsOldSchoolDecimalSeparator( ch, &siScaler ) )
+                            *aScaler = siScaler;
+
+                        current.append( 1, m_localeDecimalSeparator );
+                    }
                     else
+                    {
                         haveDigit = true;
+                        current.append( 1, ch );
+                    }
 
                     m_tokenizer.NextChar();
                     ch = m_tokenizer.GetChar();
                 } while( isdigit( ch ) || isDecimalSeparator( ch ) );
-
-                // Ensure that the systems decimal separator is used.  Keep infix for now, as we'll need it later
-                // to scale the number.
-                for( int i = current.length(); i; i-- )
-                {
-                    if( current[i - 1] == '.' || current[i - 1] == ',' )
-                        current[i - 1] = m_localeDecimalSeparator;
-                }
             };
 
     int ch;
@@ -538,8 +535,13 @@ bool COMPILER::lexDefault( T_TOKEN& aToken )
     else if( isdigit( ch ) )
     {
         // VALUE
-        extractNumber();
+        double siScaler = 1.0;
+        extractNumber( &siScaler );
         retval.token = G_VALUE;
+
+        if( siScaler != 1.0 )
+            current = wxString::Format( wxT( "%.10f" ), wxAtof( current ) * siScaler );
+
         retval.value.str = new wxString( current );
     }
     else if( ( convertFrom = resolveUnits() ) >= 0 )
