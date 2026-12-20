@@ -121,7 +121,7 @@ BOOST_AUTO_TEST_CASE( SharedForbiddenListDrivesLibIdValidation )
     // Pin the exact sets so a silently dropped character is caught; the membership loops below
     // only prove that whatever is in the list is rejected, not that the list stayed complete.
     BOOST_CHECK( libIdBad == wxS( "<>\"\\:\t\n\r" ) );
-    BOOST_CHECK( GetLibFilenameForbiddenChars() == wxS( "<>\"\\:\t\n\r%$/" ) );
+    BOOST_CHECK( GetLibFilenameForbiddenChars() == wxS( "<>\"\\:\t\n\r%$/?|*" ) );
 
     // Known members that must remain forbidden regardless of refactoring.
     BOOST_CHECK( libIdBad.Find( wxUniChar( ':' ) ) != wxNOT_FOUND );
