@@ -22,8 +22,8 @@
 
 #include <kicad/mdw/mdw_envelope.pb.h>
 
+#include <kinng_version_shim.h>
 #include <nng/nng.h>
-#include <nng/protocol/reqrep0/req.h>
 
 #include <algorithm>
 #include <chrono>
@@ -62,6 +62,7 @@ struct MDW_EVENT_PUBLISHER::IMPL
         }
     };
 
+    KINNG_INIT_FINI_PAIR                 nngInitFiniPair;
     nng_socket                           socket = NNG_SOCKET_INITIALIZER;
     nng_aio*                             aio = nullptr; ///< Reused by the worker for every attempt
     std::atomic<bool>                    running{ false };
@@ -103,6 +104,9 @@ bool MDW_EVENT_PUBLISHER::Start( const std::string& aEventsUrl )
     if( m_impl->running.load() )
         return true;
 
+    if( m_impl->nngInitFiniPair.InitResult() != 0 )
+        return false;
+
     if( nng_req0_open( &m_impl->socket ) != 0 )
         return false;
 
@@ -111,7 +115,7 @@ bool MDW_EVENT_PUBLISHER::Start( const std::string& aEventsUrl )
         || nng_dial( m_impl->socket, aEventsUrl.c_str(), nullptr, NNG_FLAG_NONBLOCK ) != 0
         || nng_aio_alloc( &m_impl->aio, nullptr, nullptr ) != 0 )
     {
-        nng_close( m_impl->socket );
+        KINNG_CloseSocket( m_impl->socket );
         return false;
     }
 
@@ -129,7 +133,7 @@ void MDW_EVENT_PUBLISHER::Stop()
 
     // Close the socket before joining so a worker blocked in nng_aio_wait aborts
     // at once rather than waiting out the per-message timeout
-    nng_close( m_impl->socket );
+    KINNG_CloseSocket( m_impl->socket );
     m_impl->cv.notify_all();
 
     if( m_impl->worker.joinable() )
@@ -260,7 +264,7 @@ void MDW_EVENT_PUBLISHER::publishLoop()
 
             nng_aio_set_timeout( aio, 2000 );
             nng_aio_set_msg( aio, msg );
-            nng_send_aio( m_impl->socket, aio );
+            KINNG_SendAio( m_impl->socket, aio );
             nng_aio_wait( aio );
 
             // A failed send hands the message back; a successful exchange leaves
@@ -271,7 +275,7 @@ void MDW_EVENT_PUBLISHER::publishLoop()
             }
             else
             {
-                nng_recv_aio( m_impl->socket, aio );
+                KINNG_RecvAio( m_impl->socket, aio );
                 nng_aio_wait( aio );
 
                 if( nng_aio_result( aio ) == 0 )

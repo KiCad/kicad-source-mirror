@@ -24,8 +24,8 @@
 #include "mdw_idempotency.h"
 #include "mdw_runtime_internal.h"
 
+#include <kinng_version_shim.h>
 #include <nng/nng.h>
-#include <nng/protocol/reqrep0/rep.h>
 
 #include <google/protobuf/util/message_differencer.h>
 
@@ -149,6 +149,7 @@ MDW_REQUEST_CANCEL_SCOPE::~MDW_REQUEST_CANCEL_SCOPE()
 
 struct MDW_BACKEND_SERVER::IMPL
 {
+    KINNG_INIT_FINI_PAIR     nngInitFiniPair;
     nng_socket               socket = NNG_SOCKET_INITIALIZER;
     std::atomic<bool>        running{ false };
     std::vector<nng_ctx>     contexts; ///< One per worker, closed by Stop before the socket
@@ -302,13 +303,16 @@ bool MDW_BACKEND_SERVER::Start( const std::string& aControlUrl, int aWorkers )
     if( m_impl->running.load() )
         return true;
 
+    if( m_impl->nngInitFiniPair.InitResult() != 0 )
+        return false;
+
     if( nng_rep0_open( &m_impl->socket ) != 0 )
         return false;
 
     if( nng_socket_set_size( m_impl->socket, NNG_OPT_RECVMAXSZ, MDW_CONTROL_MAX_BYTES ) != 0
         || nng_listen( m_impl->socket, aControlUrl.c_str(), nullptr, 0 ) != 0 )
     {
-        nng_close( m_impl->socket );
+        KINNG_CloseSocket( m_impl->socket );
         return false;
     }
 
@@ -319,7 +323,7 @@ bool MDW_BACKEND_SERVER::Start( const std::string& aControlUrl, int aWorkers )
         if( nng_ctx_open( &ctx, m_impl->socket ) != 0 )
         {
             m_impl->contexts.clear();
-            nng_close( m_impl->socket );
+            KINNG_CloseSocket( m_impl->socket );
             return false;
         }
 
@@ -361,7 +365,7 @@ void MDW_BACKEND_SERVER::Stop()
 
     m_impl->workers.clear();
     m_impl->contexts.clear();
-    nng_close( m_impl->socket );
+    KINNG_CloseSocket( m_impl->socket );
 }
 
 

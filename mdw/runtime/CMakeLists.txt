@@ -47,6 +47,7 @@ target_include_directories( mdw_runtime
         ${CMAKE_CURRENT_SOURCE_DIR}/include
     PRIVATE
         ${NNG_INCLUDE_DIR}
+        ${PROJECT_SOURCE_DIR}/libs/kinng/include
     )
 
 # The archive's own install rule is in the top-level CMakeLists.txt

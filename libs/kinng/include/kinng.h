@@ -26,43 +26,12 @@
 #include <cstdint>
 #include <cstddef>
 #include <functional>
+#include <kinng_version_shim.h>
 #include <memory>
 #include <mutex>
 #include <nng/nng.h>
 #include <string>
 #include <thread>
-
-
-void KINNG_CloseSocket( nng_socket aSocket );
-
-const char* KINNG_StrError( int aError );
-
-/**
- * Paired initialization and termination of nng v2.  Does nothing if nng v1 is being used.
- *
- * nng v2 is initialized during construction.  If initialization was successful, an nng v2
- * termination call will be made during destruction.  See nng_init() and nng_fini() for more info
- * on nng v2 library initialization and termination requirements.
- */
-class KINNG_INIT_FINI_PAIR
-{
-public:
-    KINNG_INIT_FINI_PAIR();
-
-    ~KINNG_INIT_FINI_PAIR();
-
-    KINNG_INIT_FINI_PAIR( const KINNG_INIT_FINI_PAIR& ) = delete;
-
-    KINNG_INIT_FINI_PAIR& operator=( const KINNG_INIT_FINI_PAIR& ) = delete;
-
-    /**
-     * Returns 0 with nng v1 and the result of nng initialization with nng v2.
-     */
-    int InitResult() const { return m_initResult; }
-
-private:
-    int m_initResult = 0;
-};
 
 
 class KINNG_REQUEST_SERVER
@@ -88,6 +57,8 @@ public:
 
 private:
     void listenThread();
+
+    KINNG_INIT_FINI_PAIR m_nngInitFiniPair;
 
     std::thread m_thread;
 

@@ -31,6 +31,7 @@ target_link_libraries( qa_mdw_runtime
 
 target_include_directories( qa_mdw_runtime PRIVATE
     ${NNG_INCLUDE_DIR}
+    ${PROJECT_SOURCE_DIR}/libs/kinng/include
     )
 
 target_compile_definitions( qa_mdw_runtime PRIVATE

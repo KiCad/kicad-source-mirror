@@ -22,8 +22,8 @@
 
 #include <mdw_runtime/mdw_backend_server.h>
 
+#include <kinng_version_shim.h>
 #include <nng/nng.h>
-#include <nng/protocol/reqrep0/req.h>
 
 #include <atomic>
 #include <chrono>
@@ -79,13 +79,12 @@ BOOST_AUTO_TEST_CASE( StopDuringReplyIsSafe )
                     {
                         while( sending.load() )
                         {
-                            void*  reply = nullptr;
-                            size_t size = 0;
+                            nng_msg* reply = nullptr;
 
                             if( nng_send( client, const_cast<char*>( wire.data() ), wire.size(), 0 ) == 0
-                                && nng_recv( client, &reply, &size, NNG_FLAG_ALLOC ) == 0 )
+                                && nng_recvmsg( client, &reply, 0 ) == 0 )
                             {
-                                nng_free( reply, size );
+                                nng_msg_free( reply );
                                 ++replies;
                             }
                         }
@@ -101,7 +100,7 @@ BOOST_AUTO_TEST_CASE( StopDuringReplyIsSafe )
             sender.join();
 
         for( nng_socket client : clients )
-            nng_close( client );
+            KINNG_CloseSocket( client );
     }
 
     // Workers left idle would make every stop trivially safe
