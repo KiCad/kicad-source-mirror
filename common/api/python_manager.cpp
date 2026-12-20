@@ -414,13 +414,13 @@ bool PYTHON_MANAGER::IsVenvUsable( const wxString& aEnvPath )
     }
 
     PYTHON_MANAGER manager( pythonPath );
-    wxString stderr;
-    long result = manager.ExecuteSync( { wxS( "-I" ), wxS( "-c" ), wxS( "import pip" ) }, nullptr, &stderr );
+    wxString stderrStr;
+    long result = manager.ExecuteSync( { wxS( "-I" ), wxS( "-c" ), wxS( "import pip" ) }, nullptr, &stderrStr );
 
     if( result != 0 )
     {
-        stderr.Trim( true ).Trim( false );
-        wxLogTrace( traceApi, wxString::Format( "IsVenvUsable: pip unavailable in %s: %s", aEnvPath, stderr ) );
+        stderrStr.Trim( true ).Trim( false );
+        wxLogTrace( traceApi, wxString::Format( "IsVenvUsable: pip unavailable in %s: %s", aEnvPath, stderrStr ) );
         return false;
     }
 

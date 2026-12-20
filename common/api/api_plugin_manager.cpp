@@ -447,7 +447,7 @@ PLUGIN_STATUS API_PLUGIN_MANAGER::GetPluginStatus( const wxString& aIdentifier )
     if( m_busyPlugins.contains( aIdentifier ) )
         return PLUGIN_STATUS::INSTALLING;
 
-    return PLUGIN_STATUS::ERROR;
+    return PLUGIN_STATUS::PLUGIN_ERROR;
 }
 
 
@@ -472,7 +472,7 @@ wxString API_PLUGIN_MANAGER::GetPluginStatusMessage( const wxString& aIdentifier
     case PLUGIN_STATUS::INSTALLING:
         return _( "Installing..." );
 
-    case PLUGIN_STATUS::ERROR:
+    case PLUGIN_STATUS::PLUGIN_ERROR:
     {
         std::optional<wxString> error = GetPluginError( aIdentifier );
 

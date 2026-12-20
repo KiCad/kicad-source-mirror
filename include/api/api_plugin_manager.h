@@ -42,7 +42,7 @@ enum class PLUGIN_STATUS
 {
     READY,
     INSTALLING,
-    ERROR
+    PLUGIN_ERROR
 };
 
 
