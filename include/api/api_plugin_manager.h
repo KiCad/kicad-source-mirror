@@ -38,6 +38,14 @@ extern const KICOMMON_API wxEventTypeTag<wxCommandEvent> EDA_EVT_PLUGIN_MANAGER_
 /// Notifies other parts of KiCad when plugin availability changes
 extern const KICOMMON_API wxEventTypeTag<wxCommandEvent> EDA_EVT_PLUGIN_AVAILABILITY_CHANGED;
 
+enum class PLUGIN_STATUS
+{
+    READY,
+    INSTALLING,
+    ERROR
+};
+
+
 /**
  * Responsible for loading plugin definitions for API-based plugins (ones that do not run inside
  * KiCad itself, but instead are launched as external processes by KiCad)
@@ -87,7 +95,18 @@ public:
 
     std::optional<const PLUGIN_ACTION*> GetAction( const wxString& aIdentifier );
 
-    std::vector<const PLUGIN_ACTION*> GetActionsForScope( PLUGIN_ACTION_SCOPE aScope );
+    /**
+     * Returns actions for the given scope.
+     * @param aIncludeNotReady include actions whose plugins are still being set up or have failed.
+     */
+    std::vector<const PLUGIN_ACTION*> GetActionsForScope( PLUGIN_ACTION_SCOPE aScope,
+                                                          bool aIncludeNotReady = false );
+
+    PLUGIN_STATUS GetPluginStatus( const wxString& aIdentifier ) const;
+
+    std::optional<wxString> GetPluginError( const wxString& aIdentifier ) const;
+
+    wxString GetPluginStatusMessage( const wxString& aIdentifier ) const;
 
     std::map<int, wxString>& ButtonBindings( FRAME_T aFrame );
 
@@ -102,6 +121,8 @@ private:
 
     /// Queue the jobs that make one plugin ready; the caller checks it is not busy
     bool queuePluginDependencies( const API_PLUGIN& aPlugin );
+
+    void notifyAvailabilityChanged() const;
 
     void processNextJob( wxCommandEvent& aEvent );
 
@@ -134,6 +155,9 @@ private:
     std::set<wxString> m_readyPlugins;
 
     std::set<wxString> m_busyPlugins;
+
+    /// Map of plugin identifier to its last setup error, if any
+    std::map<wxString, wxString> m_pluginErrors;
 
     enum class JOB_TYPE
     {

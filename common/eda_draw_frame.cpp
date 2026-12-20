@@ -1554,7 +1554,7 @@ std::vector<const PLUGIN_ACTION*> EDA_DRAW_FRAME::GetOrderedPluginActions( PLUGI
     wxCHECK( aCfg, actions );
 
     API_PLUGIN_MANAGER& mgr = Pgm().GetPluginManager();
-    std::vector<const PLUGIN_ACTION*> unsorted = mgr.GetActionsForScope( aScope );
+    std::vector<const PLUGIN_ACTION*> unsorted = mgr.GetActionsForScope( aScope, true );
     std::map<wxString, const PLUGIN_ACTION*> actionMap;
     std::set<const PLUGIN_ACTION*> handled;
 
@@ -1620,6 +1620,9 @@ size_t EDA_DRAW_FRAME::AddApiPluginMenuItems( ACTION_MENU* aMenu )
 
         wxMenuItem* item = KIUI::AddMenuItem( aMenu, wxID_ANY, action->name, action->description, icon );
 
+        if( mgr.GetPluginStatus( action->plugin.Identifier() ) != PLUGIN_STATUS::READY )
+            item->Enable( false );
+
         Connect( item->GetId(), wxEVT_COMMAND_MENU_SELECTED,
                  wxCommandEventHandler( EDA_DRAW_FRAME::OnApiPluginInvoke ) );
 
@@ -1664,7 +1667,17 @@ void EDA_DRAW_FRAME::AddApiPluginTools( ACTION_TOOLBAR* aToolbar )
         if( !icon.IsOk() )
             continue;
 
-        wxAuiToolBarItem* button = aToolbar->AddTool( wxID_ANY, wxEmptyString, icon, action->name );
+        const wxString& pluginId = action->plugin.Identifier();
+        const PLUGIN_STATUS status = mgr.GetPluginStatus( pluginId );
+        wxString tooltip = action->name;
+
+        if( status != PLUGIN_STATUS::READY )
+            tooltip = mgr.GetPluginStatusMessage( pluginId );
+
+        wxAuiToolBarItem* button = aToolbar->AddTool( wxID_ANY, wxEmptyString, icon, tooltip );
+
+        if( status != PLUGIN_STATUS::READY )
+            aToolbar->EnableTool( button->GetId(), false );
 
         Connect( button->GetId(), wxEVT_COMMAND_MENU_SELECTED,
                  wxCommandEventHandler( EDA_DRAW_FRAME::OnApiPluginInvoke ) );

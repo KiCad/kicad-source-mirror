@@ -136,6 +136,24 @@ static void reportPluginLoadMessage( REPORTER* aReporter, const wxString& aPlugi
 }
 
 
+static wxString formatPluginError( const wxString& aDescription, const wxString& aDetail )
+{
+    wxString detail = aDetail;
+    detail.Trim( true ).Trim( false );
+
+    if( detail.IsEmpty() )
+        return aDescription;
+
+    wxString firstLine = detail.BeforeFirst( '\n' );
+    firstLine.Trim( true ).Trim( false );
+
+    if( firstLine.IsEmpty() )
+        firstLine = detail;
+
+    return wxString::Format( wxS( "%s: %s" ), aDescription, firstLine );
+}
+
+
 static wxString combineOutputStreams( const wxString& aOutput, const wxString& aError )
 {
     wxString output = aOutput;
@@ -254,6 +272,7 @@ void API_PLUGIN_MANAGER::ReloadPlugins( std::optional<wxString> aDirectoryToScan
     m_buttonBindings.clear();
     m_menuBindings.clear();
     m_readyPlugins.clear();
+    m_pluginErrors.clear();
 
     PLUGIN_TRAVERSER loader(
             [&]( const wxFileName& aFile )
@@ -344,8 +363,7 @@ void API_PLUGIN_MANAGER::ReloadPlugins( std::optional<wxString> aDirectoryToScan
     if( !Busy() )
         m_reloadReporter.reset();
 
-    wxCommandEvent* evt = new wxCommandEvent( EDA_EVT_PLUGIN_AVAILABILITY_CHANGED, wxID_ANY );
-    m_parent->QueueEvent( evt );
+    notifyAvailabilityChanged();
 }
 
 
@@ -395,6 +413,11 @@ bool API_PLUGIN_MANAGER::RecreatePluginEnvironment( const wxString& aIdentifier 
         job.env_path = envConfigPath.GetPath();
         m_jobs.emplace_back( job );
 
+        m_readyPlugins.erase( aIdentifier );
+        m_busyPlugins.insert( aIdentifier );
+        m_pluginErrors.erase( aIdentifier );
+        notifyAvailabilityChanged();
+
         // Caller should send EDA_EVT_PLUGIN_MANAGER_JOB_FINISHED
         return true;
     }
@@ -416,15 +439,75 @@ std::optional<const PLUGIN_ACTION*> API_PLUGIN_MANAGER::GetAction( const wxStrin
 }
 
 
+PLUGIN_STATUS API_PLUGIN_MANAGER::GetPluginStatus( const wxString& aIdentifier ) const
+{
+    if( m_readyPlugins.contains( aIdentifier ) )
+        return PLUGIN_STATUS::READY;
+
+    if( m_busyPlugins.contains( aIdentifier ) )
+        return PLUGIN_STATUS::INSTALLING;
+
+    return PLUGIN_STATUS::ERROR;
+}
+
+
+std::optional<wxString> API_PLUGIN_MANAGER::GetPluginError( const wxString& aIdentifier ) const
+{
+    auto it = m_pluginErrors.find( aIdentifier );
+
+    if( it == m_pluginErrors.end() )
+        return std::nullopt;
+
+    return it->second;
+}
+
+
+wxString API_PLUGIN_MANAGER::GetPluginStatusMessage( const wxString& aIdentifier ) const
+{
+    switch( GetPluginStatus( aIdentifier ) )
+    {
+    case PLUGIN_STATUS::READY:
+        return _( "Ready" );
+
+    case PLUGIN_STATUS::INSTALLING:
+        return _( "Installing..." );
+
+    case PLUGIN_STATUS::ERROR:
+    {
+        std::optional<wxString> error = GetPluginError( aIdentifier );
+
+        if( !error || error->IsEmpty() )
+            return _( "Error: plugin is not available" );
+
+        return wxString::Format( _( "Error: %s" ), *error );
+    }
+    }
+
+    return wxString();
+}
+
+
+void API_PLUGIN_MANAGER::notifyAvailabilityChanged() const
+{
+    if( m_parent )
+    {
+        wxCommandEvent* evt = new wxCommandEvent( EDA_EVT_PLUGIN_AVAILABILITY_CHANGED, wxID_ANY );
+        m_parent->QueueEvent( evt );
+    }
+}
+
+
 void API_PLUGIN_MANAGER::recreateCancelledPlugin( const wxString& aIdentifier )
 {
     m_cancelledPlugins.erase( aIdentifier );
     m_busyPlugins.erase( aIdentifier );
 
     if( !RecreatePluginEnvironment( aIdentifier ) )
+    {
+        m_pluginErrors[aIdentifier] = _( "Could not recreate plugin environment" );
+        notifyAvailabilityChanged();
         return;
-
-    m_busyPlugins.insert( aIdentifier );
+    }
 
     wxCommandEvent* evt = new wxCommandEvent( EDA_EVT_PLUGIN_MANAGER_JOB_FINISHED, wxID_ANY );
     QueueEvent( evt );
@@ -434,6 +517,7 @@ void API_PLUGIN_MANAGER::recreateCancelledPlugin( const wxString& aIdentifier )
 void API_PLUGIN_MANAGER::HandlePythonInterpreterChanged()
 {
     bool addedAnyJobs = false;
+    bool availabilityChanged = false;
 
     for( const std::unique_ptr<API_PLUGIN>& plugin : m_plugins )
     {
@@ -452,12 +536,14 @@ void API_PLUGIN_MANAGER::HandlePythonInterpreterChanged()
                 && queuePluginDependencies( *plugin ) )
             {
                 addedAnyJobs = true;
+                availabilityChanged = true;
             }
 
             continue;
         }
 
         m_readyPlugins.erase( plugin->Identifier() );
+        availabilityChanged = true;
 
         if( m_busyPlugins.contains( plugin->Identifier() ) )
         {
@@ -476,14 +562,20 @@ void API_PLUGIN_MANAGER::HandlePythonInterpreterChanged()
             wxLogTrace( traceApi, wxString::Format( "Manager: recreating Python env for %s after interpreter change",
                                                     plugin->Identifier() ) );
 
-            m_busyPlugins.insert( plugin->Identifier() );
-
             if( RecreatePluginEnvironment( plugin->Identifier() ) )
+            {
                 addedAnyJobs = true;
+            }
             else
+            {
                 m_busyPlugins.erase( plugin->Identifier() );
+                m_pluginErrors[plugin->Identifier()] = _( "Could not recreate plugin environment" );
+            }
         }
     }
+
+    if( availabilityChanged )
+        notifyAvailabilityChanged();
 
     if( addedAnyJobs )
     {
@@ -797,13 +889,14 @@ int API_PLUGIN_MANAGER::InvokeActionSync( const wxString& aIdentifier, std::vect
 }
 
 
-std::vector<const PLUGIN_ACTION*> API_PLUGIN_MANAGER::GetActionsForScope( PLUGIN_ACTION_SCOPE aScope )
+std::vector<const PLUGIN_ACTION*> API_PLUGIN_MANAGER::GetActionsForScope( PLUGIN_ACTION_SCOPE aScope,
+                                                                          bool aIncludeNotReady )
 {
     std::vector<const PLUGIN_ACTION*> actions;
 
     for( auto& [identifier, action] : m_actionsCache )
     {
-        if( !m_readyPlugins.count( action->plugin.Identifier() ) )
+        if( !aIncludeNotReady && !m_readyPlugins.count( action->plugin.Identifier() ) )
             continue;
 
         if( action->scopes.count( aScope ) )
@@ -874,6 +967,7 @@ bool API_PLUGIN_MANAGER::queuePluginDependencies( const API_PLUGIN& aPlugin )
     if( aPlugin.Runtime().type != PLUGIN_RUNTIME_TYPE::PYTHON )
     {
         wxLogTrace( traceApi, wxString::Format( "Manager: %s is not a Python plugin, all set", id ) );
+        m_pluginErrors.erase( id );
         m_readyPlugins.insert( id );
         return false;
     }
@@ -883,9 +977,9 @@ bool API_PLUGIN_MANAGER::queuePluginDependencies( const API_PLUGIN& aPlugin )
     {
         wxLogTrace( traceApi, wxString::Format( "Manager: no Python interpreter for %s", id ) );
 
-        reportPluginLoadMessage( m_reloadReporter.get(), pluginName( id ),
-                                 _( "No Python interpreter is configured. Set one in Preferences > Plugins." ),
-                                 wxEmptyString );
+        const wxString message = _( "No Python interpreter is configured. Set one in Preferences > Plugins." );
+        reportPluginLoadMessage( m_reloadReporter.get(), pluginName( id ), message, wxEmptyString );
+        m_pluginErrors[id] = message;
         return false;
     }
 
@@ -894,9 +988,11 @@ bool API_PLUGIN_MANAGER::queuePluginDependencies( const API_PLUGIN& aPlugin )
     if( !env )
     {
         wxLogTrace( traceApi, wxString::Format( "Manager: could not create env for %s", id ) );
+        m_pluginErrors[id] = _( "Could not create plugin environment" );
         return false;
     }
 
+    m_pluginErrors.erase( id );
     m_busyPlugins.insert( id );
 
     wxFileName envConfigPath( *env, wxS( "pyvenv.cfg" ) );
@@ -1010,8 +1106,9 @@ void API_PLUGIN_MANAGER::processNextJob( wxCommandEvent& aEvent )
                         if( error.IsEmpty() )
                             error = wxString::Format( _( "error code %d" ), aRetVal );
 
-                        reportPluginLoadMessage( m_reloadReporter.get(), pluginName( job.identifier ),
-                                                 _( "Could not create plugin environment" ), error );
+                        const wxString message = _( "Could not create plugin environment" );
+                        reportPluginLoadMessage( m_reloadReporter.get(), pluginName( job.identifier ), message, error );
+                        m_pluginErrors[job.identifier] = formatPluginError( message, error );
                     }
 
                     wxCommandEvent* evt = new wxCommandEvent( EDA_EVT_PLUGIN_MANAGER_JOB_FINISHED, wxID_ANY );
@@ -1041,10 +1138,13 @@ void API_PLUGIN_MANAGER::processNextJob( wxCommandEvent& aEvent )
             wxString debug = wxString::Format( wxS( "Python binary not found at %s" ), job.env_path );
             wxLogTrace( traceApi, wxString::Format( "Manager: error: %s", debug ) );
 
-            reportPluginLoadMessage( m_reloadReporter.get(), pluginName( job.identifier ),
-                                     _( "Missing plugin environment" ), debug );
+            const wxString message = _( "Missing plugin environment" );
+            reportPluginLoadMessage( m_reloadReporter.get(), pluginName( job.identifier ), message, debug );
 
+            m_pluginErrors[job.identifier] = formatPluginError( message, debug );
             m_busyPlugins.erase( job.identifier );
+            notifyAvailabilityChanged();
+
             wxCommandEvent* evt = new wxCommandEvent( EDA_EVT_PLUGIN_MANAGER_JOB_FINISHED, wxID_ANY );
             QueueEvent( evt );
         }
@@ -1107,8 +1207,9 @@ void API_PLUGIN_MANAGER::processNextJob( wxCommandEvent& aEvent )
                         if( error.IsEmpty() )
                             error = wxString::Format( _( "error code %d" ), aRetVal );
 
-                        reportPluginLoadMessage( m_reloadReporter.get(), pluginName( job.identifier ),
-                                                 _( "Could not create plugin environment" ), error );
+                        const wxString message = _( "Could not create plugin environment" );
+                        reportPluginLoadMessage( m_reloadReporter.get(), pluginName( job.identifier ), message, error );
+                        m_pluginErrors[job.identifier] = formatPluginError( message, error );
                     }
 
                     wxCommandEvent* evt =
@@ -1141,10 +1242,12 @@ void API_PLUGIN_MANAGER::processNextJob( wxCommandEvent& aEvent )
             wxString debug = wxString::Format( wxS( "Python binary not found at %s" ), job.env_path );
             wxLogTrace( traceApi, wxString::Format( "Manager: error: %s", debug ) );
 
-            reportPluginLoadMessage( m_reloadReporter.get(), pluginName( job.identifier ),
-                                     _( "Missing plugin environment" ), debug );
+            const wxString message = _( "Missing plugin environment" );
+            reportPluginLoadMessage( m_reloadReporter.get(), pluginName( job.identifier ), message, debug );
 
+            m_pluginErrors[job.identifier] = formatPluginError( message, debug );
             m_busyPlugins.erase( job.identifier );
+            notifyAvailabilityChanged();
         }
         else if( !reqs.IsFileReadable() )
         {
@@ -1157,11 +1260,10 @@ void API_PLUGIN_MANAGER::processNextJob( wxCommandEvent& aEvent )
                                      _( "requirements.txt could not be read" ), debug );
 
             // No requirements to install; the plugin is complete.
+            m_pluginErrors.erase( job.identifier );
             m_readyPlugins.insert( job.identifier );
             m_busyPlugins.erase( job.identifier );
-
-            wxCommandEvent* availabilityEvt = new wxCommandEvent( EDA_EVT_PLUGIN_AVAILABILITY_CHANGED, wxID_ANY );
-            wxTheApp->QueueEvent( availabilityEvt );
+            notifyAvailabilityChanged();
         }
         else
         {
@@ -1219,22 +1321,20 @@ void API_PLUGIN_MANAGER::processNextJob( wxCommandEvent& aEvent )
                         if( error.IsEmpty() )
                             error = wxString::Format( _( "error code %d" ), aRetVal );
 
-                        reportPluginLoadMessage( m_reloadReporter.get(), pluginName( job.identifier ),
-                                                 _( "Could not create plugin environment" ), error );
+                        const wxString message = _( "Could not create plugin environment" );
+                        reportPluginLoadMessage( m_reloadReporter.get(), pluginName( job.identifier ), message, error );
+                        m_pluginErrors[job.identifier] = formatPluginError( message, error );
                     }
-
-                    if( aRetVal == 0 )
+                    else
                     {
                         wxLogTrace( traceApi, wxString::Format( "Manager: marking %s as ready",
                                                                 job.identifier ) );
+                        m_pluginErrors.erase( job.identifier );
                         m_readyPlugins.insert( job.identifier );
-
-                        wxCommandEvent* availabilityEvt =
-                                new wxCommandEvent( EDA_EVT_PLUGIN_AVAILABILITY_CHANGED, wxID_ANY );
-                        wxTheApp->QueueEvent( availabilityEvt );
                     }
 
                     m_busyPlugins.erase( job.identifier );
+                    notifyAvailabilityChanged();
 
                     wxCommandEvent* evt = new wxCommandEvent( EDA_EVT_PLUGIN_MANAGER_JOB_FINISHED,
                                                               wxID_ANY );
