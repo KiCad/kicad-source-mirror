@@ -285,17 +285,17 @@ API_HANDLER_LIBRARIES::handleReloadLibrary( const HANDLER_CONTEXT<ReloadLibrary>
     {
         for( const std::string& nickname : aCtx.Request.nickname() )
         {
-            std::optional<LIBRARY_TABLE_ROW*> row = manager.GetRow( tableType, nickname, scope );
+            std::optional<LIBRARY_TABLE_ROW*> row = manager.GetRow( tableType, wxString::FromUTF8( nickname ), scope );
 
             if( !row.has_value() )
             {
                 return makeStatus( LibraryCommandStatus::LCS_NOT_FOUND,
-                                   wxString::Format( "Library '%s' not found", nickname ) );
+                                   wxString::Format( "Library '%s' not found", wxString::FromUTF8( nickname ) ) );
             }
             else if( row.value()->Disabled() )
             {
                 return makeStatus( LibraryCommandStatus::LCS_NOT_FOUND,
-                                   wxString::Format( "Library '%s' not enabled", nickname ) );
+                                   wxString::Format( "Library '%s' not enabled", wxString::FromUTF8( nickname ) ) );
             }
 
             nicknames.emplace_back( wxString::FromUTF8( nickname ) );

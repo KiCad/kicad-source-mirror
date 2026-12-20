@@ -1076,9 +1076,8 @@ std::optional<LIBRARY_TABLE_ROW*> LIBRARY_MANAGER::GetRow( LIBRARY_TABLE_TYPE  a
 }
 
 
-std::optional<LIBRARY_TABLE_ROW*> LIBRARY_MANAGER::FindRowByURI( LIBRARY_TABLE_TYPE aType,
-        const wxString& aUri,
-        LIBRARY_TABLE_SCOPE aScope ) const
+std::optional<LIBRARY_TABLE_ROW*> LIBRARY_MANAGER::FindRowByURI( LIBRARY_TABLE_TYPE aType, const wxString& aUri,
+                                                                 LIBRARY_TABLE_SCOPE aScope ) const
 {
     for( LIBRARY_TABLE_ROW* row : Rows( aType, aScope, true ) )
     {
