@@ -524,7 +524,9 @@ bool API_HANDLER_LIBRARIES::packLibraryItem( const LIB_ID& aId, google::protobuf
     DESIGN_BLOCK_LIBRARY_ADAPTER* adapter =
             static_cast<DESIGN_BLOCK_LIBRARY_ADAPTER*>( adapterForProject( Pgm().GetSettingsManager().Prj() ) );
 
-    DESIGN_BLOCK* designBlock = adapter->LoadDesignBlock( aId.GetLibNickname(), aId.GetLibItemName() );
+    std::unique_ptr<DESIGN_BLOCK> designBlock;
+
+    designBlock.reset( adapter->LoadDesignBlock( aId.GetLibNickname(), aId.GetLibItemName() ) );
 
     if( !designBlock )
         return false;

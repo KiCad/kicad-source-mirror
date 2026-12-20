@@ -282,8 +282,8 @@ DESIGN_BLOCK* DESIGN_BLOCK_LIBRARY_ADAPTER::LoadDesignBlock( const wxString& aNi
 
         try
         {
-            if( DESIGN_BLOCK* db =
-                        dbplugin( lib )->DesignBlockLoad( getUri( lib->row ), aDesignBlockName, aKeepUUID, &options ) )
+            if( DESIGN_BLOCK* db = dbplugin( lib )->DesignBlockLoad( getUri( lib->row ), aDesignBlockName,
+                                                                     aKeepUUID, &options ) )
             {
                 db->GetLibId().SetLibNickname( aNickname );
                 return db;
