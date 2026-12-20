@@ -402,13 +402,26 @@ std::optional<wxString> PYTHON_MANAGER::GetVenvInterpreter( const wxString& aEnv
 
 bool PYTHON_MANAGER::IsVenvUsable( const wxString& aEnvPath )
 {
-    if( wxString pythonPath = venvPythonPath( aEnvPath ); !wxFileName( pythonPath ).IsFileExecutable() )
+    wxString pythonPath = venvPythonPath( aEnvPath );
+
+    if( !wxFileName( pythonPath ).IsFileExecutable() )
         return false;
 
     if( std::optional<wxString> interpreter = GetVenvInterpreter( aEnvPath ) )
     {
         if( wxFileName base( *interpreter ); !base.IsFileExecutable() )
             return false;
+    }
+
+    PYTHON_MANAGER manager( pythonPath );
+    wxString stderr;
+    long result = manager.ExecuteSync( { wxS( "-I" ), wxS( "-c" ), wxS( "import pip" ) }, nullptr, &stderr );
+
+    if( result != 0 )
+    {
+        stderr.Trim( true ).Trim( false );
+        wxLogTrace( traceApi, wxString::Format( "IsVenvUsable: pip unavailable in %s: %s", aEnvPath, stderr ) );
+        return false;
     }
 
     return true;
