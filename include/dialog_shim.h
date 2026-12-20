@@ -250,6 +250,8 @@ protected:
      */
     void finishDialogSettings();
 
+    void DoCentre( int aDir ) override;
+
     /**
      * Constrain the dialog's minimum size, size and position to the work area of the display
      * it occupies, so a dialog whose content or restored geometry is larger than the monitor
@@ -419,6 +421,7 @@ protected:
 
     // The size asked by the caller, used the first time the dialog is created
     wxSize                 m_initialSize;
+    int                    m_centreDirection;   ///< Last Centre() request, 0 if none
     bool                   m_userPositioned;
     bool                   m_userResized;
 
