@@ -3675,7 +3675,7 @@ static Handle( CURVE ) unwrapPeriodic( const Handle( CURVE ) & aCurve )
         mults.SetValue( i + 1, spline->Multiplicity( i % nbSpans + 1 ) );
     }
 
-    return new BSPLINE( poles, weights, knots, mults, spline->Degree(), Standard_True );
+    return new BSPLINE( poles, weights, knots, mults, spline->Degree(), true );
 }
 
 
@@ -3688,7 +3688,7 @@ static bool repairImportedShape( const TopoDS_Shape& aShape )
     BRep_Builder builder;
     Handle( ShapeFix_Edge ) edgeFixer = new ShapeFix_Edge;
     TopLoc_Location loc;
-    Standard_Real   first, last;
+    double          first, last;
 
     for( TopExp_Explorer edges( aShape, TopAbs_EDGE ); edges.More(); edges.Next() )
     {

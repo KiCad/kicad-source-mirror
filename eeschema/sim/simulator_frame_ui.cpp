@@ -424,13 +424,6 @@ public:
     static NODE* ToNode( const wxDataViewItem& aItem ) { return static_cast<NODE*>( aItem.GetID() ); }
 
     // wxDataViewModel
-    unsigned int GetColumnCount() const override { return COL_COUNT; }
-
-    wxString GetColumnType( unsigned int aCol ) const override
-    {
-        return aCol == COL_NAME ? wxS( "wxDataViewIconText" ) : wxS( "string" );
-    }
-
     bool IsContainer( const wxDataViewItem& aItem ) const override
     {
         if( !aItem.IsOk() ) // the invisible root
