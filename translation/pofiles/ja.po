@@ -16,7 +16,7 @@ msgstr ""
 "Project-Id-Version: kicad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-17 16:09+0300\n"
-"PO-Revision-Date: 2026-12-19 23:51+0000\n"
+"PO-Revision-Date: 2026-12-21 00:51+0000\n"
 "Last-Translator: 2tama3 <2tama3@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/kicad/v10/ja/>\n"
 "Language: ja\n"
@@ -33169,7 +33169,7 @@ msgstr "(&A)ともかくコミット"
 #: kicad/project_tree_pane.cpp:2657 kicad/project_tree_pane.cpp:2943
 #, c-format
 msgid "Could not save %s."
-msgstr "%s を保存出来ません。"
+msgstr "%s を保存できませんでした。"
 
 #: kicad/project_tree_pane.cpp:2774
 msgid "Discarding commit due to empty commit message."
