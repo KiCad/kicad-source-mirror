@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: KiCad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-17 16:09+0300\n"
-"PO-Revision-Date: 2026-12-19 23:51+0000\n"
+"PO-Revision-Date: 2026-12-21 00:51+0000\n"
 "Last-Translator: Damjan <damjan_prerad@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Serbian <https://hosted.weblate.org/projects/kicad/v10/sr/>\n"
 "Language: sr\n"
@@ -5859,7 +5859,6 @@ msgid "Minimum copper clearance"
 msgstr "Минимално одстојање бакра"
 
 #: common/dialogs/panel_setup_netclasses.cpp:731
-#, fuzzy
 msgid "Minimum track width"
 msgstr "Минимална ширина вода"
 
@@ -46916,17 +46915,14 @@ msgid "No differential pair gap defined."
 msgstr "Није дефинисан размак диференцијалног пара."
 
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:60
-#, fuzzy
 msgid "Add a track width"
 msgstr "Додај ширину вода"
 
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:65
-#, fuzzy
 msgid "Sort track widths by increasing width"
 msgstr "Сортирај ширине водова по растућој ширини"
 
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:73
-#, fuzzy
 msgid "Delete the selected track widths"
 msgstr "Обриши изабране ширине водова"
 
@@ -46938,17 +46934,14 @@ msgid "Hole"
 msgstr "Отвор"
 
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:125
-#, fuzzy
 msgid "Add a via size"
 msgstr "Додај величину вије"
 
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:130
-#, fuzzy
 msgid "Sort via sizes by increasing diameter, then hole"
 msgstr "Сортирај величине вија по растућем пречнику, па по отвору"
 
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:138
-#, fuzzy
 msgid "Delete the selected via sizes"
 msgstr "Обриши изабране величине вија"
 
@@ -46965,17 +46958,14 @@ msgid "Via Gap"
 msgstr "Размак вија"
 
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:193
-#, fuzzy
 msgid "Add a differential pair dimension"
 msgstr "Додај димензије диференцијалног пара"
 
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:198
-#, fuzzy
 msgid "Sort differential pairs by increasing width, then gap"
 msgstr "Сортирај диференцијалне парове по растућој ширини, па по размаку"
 
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:206
-#, fuzzy
 msgid "Delete the selected differential pair dimensions"
 msgstr "Обриши изабране димензије диференцијалних парова"
 
@@ -48979,7 +48969,6 @@ msgid "Checking solder mask web integrity..."
 msgstr "Проверавање целовитости мостића маске за лемљење..."
 
 #: pcbnew/drc/drc_test_provider_text_dims.cpp:79
-#, fuzzy
 msgid "Checking text dimensions and mirroring..."
 msgstr "Проверавање димензија текста и пресликавања..."
 
@@ -50181,7 +50170,6 @@ msgid "Thermal reliefs for PTH"
 msgstr "Термално повезивање за PTH"
 
 #: pcbnew/footprint.cpp:4992
-#, fuzzy
 msgid "Footprint Type"
 msgstr "Тип отиска"
 
@@ -51523,12 +51511,12 @@ msgid "Added group '%s' to group '%s'."
 msgstr "Група '%s' је додата у групу '%s'."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:2039
-#, fuzzy, c-format
+#, c-format
 msgid "Remove group '%s' from group '%s'."
 msgstr "Уклони групу '%s' из групе '%s'."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:2044
-#, fuzzy, c-format
+#, c-format
 msgid "Removed group '%s' from group '%s'."
 msgstr "Група '%s' је уклоњена из групе '%s'."
 
@@ -52059,7 +52047,6 @@ msgid "Thermal Relief Gap"
 msgstr "Размак термалног повезивања"
 
 #: pcbnew/pcb_barcode.cpp:465
-#, fuzzy
 msgid "The barcode text is empty. Enter the text to encode."
 msgstr "Текст бар-кода је празан. Унесите текст за кодирање."
 
@@ -52360,7 +52347,7 @@ msgid "Generator Properties"
 msgstr "Својства генератора"
 
 #: pcbnew/pcb_io/allegro/allegro_builder.cpp:1201
-#, c-format, fuzzy
+#, c-format
 msgid ""
 "The board uses more layers than the %d KiCad user layers. The layers that "
 "did not fit share '%s'."
