@@ -80,6 +80,7 @@
 #include <api/api_pcb_utils.h>
 #include <properties/property.h>
 #include <properties/property_mgr.h>
+#include <connectivity/connectivity_data.h>
 
 
 class PCB_FOOTPRINT_FIELD_PROPERTY : public PROPERTY_BASE
