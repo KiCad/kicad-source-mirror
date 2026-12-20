@@ -18,7 +18,7 @@ msgstr ""
 "Project-Id-Version: kicad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-17 16:08+0300\n"
-"PO-Revision-Date: 2026-12-19 16:51+0000\n"
+"PO-Revision-Date: 2026-12-20 18:51+0000\n"
 "Last-Translator: 2tama3 <2tama3@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/kicad/master-"
 "source/ja/>\n"
@@ -4618,9 +4618,9 @@ msgid "Connected to %s."
 msgstr "%s に接続中..."
 
 #: common/dialogs/dialog_library_source_setup.cpp:453
-#, fuzzy, c-format
+#, c-format
 msgid "Connected to %s as %s."
-msgstr "%s ピン %s を %s に接続しました。"
+msgstr "%s に %s として接続しました。"
 
 #: common/dialogs/dialog_library_source_setup.cpp:466
 #, fuzzy, c-format
@@ -4757,14 +4757,14 @@ msgid "Kept your version of %s."
 msgstr "%s 推奨されないバージョン。"
 
 #: common/dialogs/dialog_library_source_setup.cpp:932
-#, fuzzy, c-format
+#, c-format
 msgid "Kept %s deleted."
-msgstr "削除された状態を保持"
+msgstr "%s の削除状態を保持。"
 
 #: common/dialogs/dialog_library_source_setup.cpp:933
-#, fuzzy, c-format
+#, c-format
 msgid "Left %s out."
-msgstr "%d 個除外"
+msgstr "%s を取り除く。"
 
 #: common/dialogs/dialog_library_source_setup.cpp:937
 #, c-format
@@ -4772,19 +4772,19 @@ msgid "Took the team library's version of %s."
 msgstr ""
 
 #: common/dialogs/dialog_library_source_setup.cpp:938
-#, fuzzy, c-format
+#, c-format
 msgid "Deleted %s, as in the team library."
-msgstr "リモートと同様にそれを削除"
+msgstr "チーム ライブラリから %s を削除。"
 
 #: common/dialogs/dialog_library_source_setup.cpp:939
-#, fuzzy, c-format
+#, c-format
 msgid "Left %s out, as in the team library."
-msgstr "'%s' は %s 、ライブラリではありません。"
+msgstr "チーム ライブラリから %s を取り除く。"
 
 #: common/dialogs/dialog_library_source_setup.cpp:943
-#, fuzzy, c-format
+#, c-format
 msgid "Merged %s by hand."
-msgstr "両方の変更をマージ"
+msgstr "手動で %s をマージ。"
 
 #: common/dialogs/dialog_library_source_setup.cpp:944
 #, c-format
@@ -4837,9 +4837,9 @@ msgid "%s: stopped before it finished."
 msgstr ""
 
 #: common/dialogs/dialog_library_source_setup.cpp:1039
-#, fuzzy, c-format
+#, c-format
 msgid "%s: not updated. %s"
-msgstr "(更新なし)"
+msgstr "%s: 更新されない。 %s"
 
 #: common/dialogs/dialog_library_source_setup.cpp:1042
 #, c-format
@@ -4863,9 +4863,9 @@ msgid ""
 msgstr ""
 
 #: common/dialogs/dialog_library_source_setup.cpp:1113
-#, fuzzy, c-format
+#, c-format
 msgid "Getting %s..."
-msgstr "変更を取得中…"
+msgstr "%s を取得中…"
 
 #: common/dialogs/dialog_library_source_setup.cpp:1175
 #, fuzzy
@@ -5222,9 +5222,9 @@ msgstr "ライブラリー テーブルを選択"
 
 #: common/dialogs/dialog_mdw_library_checkin.cpp:561
 #: common/dialogs/dialog_mdw_library_checkin.cpp:648
-#, fuzzy, c-format
+#, c-format
 msgid "Could not read the changes: %s"
-msgstr "フェッチした変更を読み取ることができませんでした。"
+msgstr "変更を読み取ることができませんでした: %s"
 
 #: common/dialogs/dialog_mdw_library_checkin.cpp:598
 #: common/dialogs/git/panel_git_workspace.cpp:1545
@@ -6231,9 +6231,9 @@ msgstr ""
 "はありません; ルールは無視されます。"
 
 #: common/dialogs/git/dialog_git_repository.cpp:416
-#, fuzzy, c-format
+#, c-format
 msgid "The port in '%s' is not a number."
-msgstr "共有されたピン '%s' は、モデル '%s' のピンではありません。"
+msgstr "'%s' のポートは 数値番号ではありません。"
 
 #: common/dialogs/git/dialog_git_repository.cpp:424
 #, c-format
@@ -6358,9 +6358,9 @@ msgid "%s is offline."
 msgstr "%s は不正です。"
 
 #: common/dialogs/git/dialog_mdw_change_orders.cpp:192
-#, fuzzy, c-format
+#, c-format
 msgid "You do not have access to %s in %s."
-msgstr "ファイル \"%s\" を保存するための書き込み権限がありません。"
+msgstr "%s にアクセスする権利が %s でありません。"
 
 #: common/dialogs/git/dialog_mdw_change_orders.cpp:200
 #: common/dialogs/git/mdw_design_parts.cpp:207
@@ -6379,9 +6379,9 @@ msgid "change orders"
 msgstr "シートの図枠"
 
 #: common/dialogs/git/dialog_mdw_change_orders.cpp:270
-#, fuzzy, c-format
+#, c-format
 msgid "Showing the first %d change orders."
-msgstr "変更したコミットを表示"
+msgstr "変更注文の最初の %d 個を表示中。"
 
 #: common/dialogs/git/dialog_mdw_change_orders.cpp:274
 #, fuzzy
@@ -6410,9 +6410,9 @@ msgid "reviews"
 msgstr "プレビュー"
 
 #: common/dialogs/git/dialog_mdw_change_orders.cpp:371
-#, fuzzy, c-format
+#, c-format
 msgid "Showing the first %d reviews."
-msgstr "相手のバージョンを表示"
+msgstr "レビューの最初の %d 個を表示中。"
 
 #: common/dialogs/git/dialog_mdw_change_orders.cpp:382
 msgid "Release needs an approved review."
@@ -6689,9 +6689,9 @@ msgid "Footprint"
 msgstr "フットプリント"
 
 #: common/dialogs/git/dialog_mdw_design_release.cpp:670
-#, fuzzy, c-format
+#, c-format
 msgid "%s (pinned to %s)"
-msgstr "%s フィールド %s ( %s )"
+msgstr "%s (%s に固定)"
 
 #: common/dialogs/git/dialog_mdw_design_release.cpp:788
 #, c-format
@@ -6706,10 +6706,10 @@ msgid_plural "%d blocked parts need an exception."
 msgstr[0] ""
 
 #: common/dialogs/git/dialog_mdw_design_release.cpp:802
-#, fuzzy, c-format
+#, c-format
 msgid "%d part has warnings."
 msgid_plural "%d parts have warnings."
-msgstr[0] "パッド プロパティ 警告"
+msgstr[0] "%d個の部品に警告がある。"
 
 #: common/dialogs/git/dialog_mdw_design_release.cpp:832
 #: common/tool/actions.cpp:112
@@ -6774,9 +6774,9 @@ msgid "The release is waiting for approval in %s."
 msgstr ""
 
 #: common/dialogs/git/dialog_mdw_design_release.cpp:1215
-#, fuzzy, c-format
+#, c-format
 msgid "Released the design as %s."
-msgstr "デザインブロックをグループとして配置します。"
+msgstr "設計を %s としてリリースした。"
 
 #: common/dialogs/git/dialog_mdw_design_release.cpp:1233
 #, fuzzy
@@ -6784,9 +6784,9 @@ msgid "The project is not in a workspace."
 msgstr "このプロジェクトにレスキューは必要ありません。"
 
 #: common/dialogs/git/dialog_mdw_design_release.cpp:1240
-#, fuzzy, c-format
+#, c-format
 msgid "%s cannot release designs."
-msgstr "'%s' は %s 、デザインではありません。"
+msgstr "設計を %s としてリリースできません。"
 
 #: common/dialogs/git/dialog_mdw_design_release_base.cpp:41
 #: pcbnew/dialogs/dialog_render_job_base.cpp:123
@@ -6803,9 +6803,9 @@ msgid "Record Exception..."
 msgstr ""
 
 #: common/dialogs/git/dialog_mdw_part_history.cpp:40
-#, fuzzy, c-format
+#, c-format
 msgid "History of %s"
-msgstr "履歴"
+msgstr "%s の履歴"
 
 #: common/dialogs/git/dialog_mdw_part_history_base.h:40
 #, fuzzy
@@ -7094,7 +7094,7 @@ msgstr ""
 "ジャーでプロジェクトを右クリックして、版数管理を選んでください。"
 
 #: common/dialogs/git/git_commit_pane.cpp:1061
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "The tracked branch has %zu commit this project does not. Get Changes brings "
 "it in."
@@ -7102,14 +7102,14 @@ msgid_plural ""
 "The tracked branch has %zu commits this project does not. Get Changes brings "
 "them in."
 msgstr[0] ""
-"追跡しているブランチには、このプロジェクトにない変更があります。変更を取得を"
-"実行することで取り込めます。"
+"追跡しているブランチには、このプロジェクトにない %zu個の変更があります。変更"
+"を取得を実行することで取り込めます。"
 
 #: common/dialogs/git/git_commit_pane.cpp:1068
-#, fuzzy, c-format
+#, c-format
 msgid "%zu commit is waiting to be pushed."
 msgid_plural "%zu commits are waiting to be pushed."
-msgstr[0] "コミットした変更はプッシュされるのを待っています。"
+msgstr[0] "%zu 個のコミットはプッシュされるのを待っています。"
 
 #: common/dialogs/git/git_commit_pane.cpp:1072
 msgid "Committed changes are waiting to be pushed."
@@ -8036,7 +8036,7 @@ msgstr "(&S)保存して続ける"
 #: common/dialogs/git/git_status_entries.cpp:938
 #, c-format
 msgid "Could not save %s."
-msgstr "%s を保存出来ません。"
+msgstr "%s を保存できませんでした。"
 
 #: common/dialogs/git/git_status_entries.cpp:806
 #, c-format
@@ -8481,13 +8481,13 @@ msgstr ""
 "戻ってください。"
 
 #: common/dialogs/git/panel_git_branches.cpp:498
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "Force push replaces '%s' at %s with your local '%s'.\n"
 "\n"
 "Commits that exist only on the remote will be lost."
 msgstr ""
-"強制的プッシュはリモート '%s' をローカル '%s' で置き換えます。\n"
+"強制的プッシュはリモート '%s' を %s の場所でローカル '%s' に置き換えます。\n"
 "\n"
 "リモートにのみ存在するコミットは失われます。"
 
@@ -9023,22 +9023,22 @@ msgid "Reading the workspace"
 msgstr "作者を読み込み中..."
 
 #: common/dialogs/git/panel_git_workspace.cpp:882
-#, fuzzy, c-format
+#, c-format
 msgid "%zu file"
 msgid_plural "%zu files"
-msgstr[0] "zip ファイル"
+msgstr[0] "%zu 個のファイル"
 
 #: common/dialogs/git/panel_git_workspace.cpp:998
 #: common/dialogs/mdw_library_checkin_rows.cpp:66
-#, fuzzy, c-format
+#, c-format
 msgid "%s (symbols)"
-msgstr "シンボル"
+msgstr "%s (シンボル)"
 
 #: common/dialogs/git/panel_git_workspace.cpp:998
 #: common/dialogs/mdw_library_checkin_rows.cpp:68
-#, fuzzy, c-format
+#, c-format
 msgid "%s (footprints)"
-msgstr "(フットプリント)"
+msgstr "%s (フットプリント)"
 
 #: common/dialogs/git/panel_git_workspace.cpp:1464 common/tool/actions.cpp:708
 #: eeschema/dialogs/dialog_sch_find.cpp:31
@@ -9067,9 +9067,9 @@ msgstr ""
 
 #: common/dialogs/git/panel_git_workspace.cpp:1952
 #: common/dialogs/git/panel_git_workspace.cpp:1998
-#, fuzzy, c-format
+#, c-format
 msgid "Could not change the state of %s."
-msgstr "選択したファイルをステージできませんでした。"
+msgstr "%s の状態を変更できませんでした。"
 
 #: common/dialogs/git/panel_git_workspace.cpp:1957
 #, fuzzy
@@ -9244,9 +9244,9 @@ msgid "Saving %s..."
 msgstr "%s を読み込み中..."
 
 #: common/dialogs/git/panel_mdw_versions.cpp:1030
-#, fuzzy, c-format
+#, c-format
 msgid "Saved %s"
-msgstr "名前を付けて保存"
+msgstr "%s を保存した"
 
 #: common/dialogs/git/panel_mdw_versions.cpp:1042
 #, fuzzy, c-format
@@ -9410,9 +9410,9 @@ msgid "Offline · last checked %s"
 msgstr ""
 
 #: common/dialogs/git/workspace_search_query.cpp:70
-#, fuzzy, c-format
+#, c-format
 msgid "No items match '%s'."
-msgstr "%zu 個のアイテムに一致"
+msgstr "'%s' に一致するアイテムが無い。"
 
 #: common/dialogs/git/workspace_search_query.cpp:72
 #, fuzzy
@@ -9420,26 +9420,26 @@ msgid "No items match these filters."
 msgstr "アイテムをなにも選択していません"
 
 #: common/dialogs/git/workspace_search_query.cpp:74
-#, fuzzy, c-format
+#, c-format
 msgid "%s has no items."
-msgstr "バスはメンバーを持っていません"
+msgstr "%s にはアイテムが無い。"
 
 #: common/dialogs/git/workspace_search_query.cpp:81
-#, fuzzy, c-format
+#, c-format
 msgid "%s of %s items"
-msgstr "%s of %s 、%s 上"
+msgstr "%s (%s 中) のアイテム"
 
 #: common/dialogs/git/workspace_search_query.cpp:85
-#, fuzzy, c-format
+#, c-format
 msgid "%s item"
 msgid_plural "%s items"
-msgstr[0] "すべてのアイテム"
+msgstr[0] "%s アイテム"
 
 #: common/dialogs/git/workspace_search_query.cpp:91
-#, fuzzy, c-format
+#, c-format
 msgid "%zu filter"
 msgid_plural "%zu filters"
-msgstr[0] "フットプリント フィルター"
+msgstr[0] "%zU個のフィルター"
 
 #: common/dialogs/git/workspace_search_query.cpp:114
 #, fuzzy, c-format
@@ -11710,19 +11710,19 @@ msgid "Pin %s"
 msgstr "ピン %s"
 
 #: common/diff_merge/auto_resolution.cpp:403
-#, fuzzy, c-format
+#, c-format
 msgid "Ancestor: %s"
-msgstr "共通の先祖"
+msgstr "共通の先祖: %s"
 
 #: common/diff_merge/auto_resolution.cpp:404
-#, fuzzy, c-format
+#, c-format
 msgid "Ours: %s"
-msgstr "自分"
+msgstr "自分: %s"
 
 #: common/diff_merge/auto_resolution.cpp:405
-#, fuzzy, c-format
+#, c-format
 msgid "Theirs: %s"
-msgstr "マージした側"
+msgstr "マージした側: %s"
 
 #: common/diff_merge/auto_resolution.cpp:417
 msgid "Current resolution: "
@@ -11790,9 +11790,9 @@ msgid "Comparing..."
 msgstr "読み込み中..."
 
 #: common/diff_merge/kicad_differ.cpp:78
-#, fuzzy, c-format
+#, c-format
 msgid "Loading %s (%s)..."
-msgstr "%s を読み込み中..."
+msgstr "%s (%s)を読み込み中..."
 
 #: common/diff_merge/merge_dispatch.cpp:62
 msgid ""
@@ -13408,14 +13408,14 @@ msgstr ""
 "一時的アーカイブ ファイルを削除できません"
 
 #: common/git/git_library_members.cpp:97
-#, fuzzy, c-format
+#, c-format
 msgid "%s (new)"
-msgstr "%s (%s)"
+msgstr "%s (新規)"
 
 #: common/git/git_library_members.cpp:99
-#, fuzzy, c-format
+#, c-format
 msgid "%s (removed)"
-msgstr "削除しました"
+msgstr "%s (削除された)"
 
 #: common/git/git_library_members.cpp:104 common/netclass.cpp:359
 #: pcbnew/component_classes/component_class.cpp:67
@@ -13436,9 +13436,9 @@ msgid "Waiting for another git operation to finish..."
 msgstr "Git の操作完了を待っています..."
 
 #: common/git/git_transfer_busy.cpp:112
-#, fuzzy, c-format
+#, c-format
 msgid "Waiting for %s to finish..."
-msgstr "Git の操作完了を待っています..."
+msgstr "%sの終了を待っています..."
 
 #: common/git/kicad_git_common.cpp:2693
 msgid "Enter a name for the branch."
@@ -13790,13 +13790,13 @@ msgid "Address: %s"
 msgstr "アドレス: %s"
 
 #: common/git/kigit_failure.cpp:502
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "There is no repository at %s. Check the path, and that its drive or network "
 "share is available."
 msgstr ""
-"データベース ファイルに到達できませんでした。ドライブや共有が可用か確認してく"
-"ださい。"
+"%s リポジトリがありません。 パス、ドライブやネットワーク共有が可用か確認して"
+"ください。"
 
 #: common/git/kigit_failure.cpp:726
 #, c-format
@@ -16187,9 +16187,9 @@ msgid "Layer names cannot be blank."
 msgstr "レイヤー名は空にできません。"
 
 #: common/layer_id.cpp:451
-#, fuzzy, c-format
+#, c-format
 msgid "'%s' contains '%s'. Forbidden characters are: %s"
-msgstr "名前 %s には不正な文字が含まれています。"
+msgstr "'%s' には '%s' が含まれています。 不正な文字は: %s"
 
 #: common/layer_id.cpp:456
 msgid "Layer name 'signal' is reserved."
@@ -16545,14 +16545,14 @@ msgid "Not from a team library"
 msgstr "アクティブなライブラリーからパーツを削除"
 
 #: common/mdw/client/mdw_baseline_design.cpp:339
-#, fuzzy, c-format
+#, c-format
 msgid "%s is not set up on this computer"
-msgstr "このコンピュータ上では設定されていません"
+msgstr "%s はこのコンピュータ上では設定されていません"
 
 #: common/mdw/client/mdw_baseline_design.cpp:343
-#, fuzzy, c-format
+#, c-format
 msgid "%s is not connected"
-msgstr "ビアは接続されていません"
+msgstr "%s は接続されていません"
 
 #: common/mdw/client/mdw_baseline_design.cpp:348
 #, fuzzy, c-format
@@ -16560,9 +16560,9 @@ msgid "%s does not track releases"
 msgstr "%s の調整はできません"
 
 #: common/mdw/client/mdw_baseline_design.cpp:391
-#, fuzzy, c-format
+#, c-format
 msgid "%s could not be checked: %s"
-msgstr "子プロセスを作成できませんでした"
+msgstr "%s を確認できませんでした: %s"
 
 #: common/mdw/client/mdw_baseline_design.cpp:410
 #, fuzzy
@@ -16608,9 +16608,9 @@ msgid "Revision %s is not for new designs"
 msgstr ""
 
 #: common/mdw/client/mdw_call.h:261
-#, fuzzy, c-format
+#, c-format
 msgid "%s is not connected."
-msgstr "ビアは接続されていません"
+msgstr "%s は接続されていません。"
 
 #: common/mdw/client/mdw_client.cpp:369
 #, fuzzy
@@ -16697,9 +16697,9 @@ msgid "Cannot create '%s'."
 msgstr "'%s' を読み取れません。"
 
 #: common/mdw/client/mdw_library_sources.cpp:461
-#, fuzzy, c-format
+#, c-format
 msgid "'%s' links to a file that does not exist."
-msgstr "ネットリスト ファイルがありません。"
+msgstr "'%s' は存在しないファイルへのリンクです。"
 
 #: common/mdw/client/mdw_library_sources.cpp:491
 #, c-format
@@ -16726,9 +16726,9 @@ msgid "'%s' is set up by your site and cannot be removed."
 msgstr "フィールド '%s' は削除できません。"
 
 #: common/mdw/client/mdw_library_sources.cpp:1067
-#, fuzzy, c-format
+#, c-format
 msgid "'%s' is not a library source's copy."
-msgstr "'%s' は %s 、ライブラリではありません。"
+msgstr "'%s' はライブラリ ソースのコピーではありません。"
 
 #: common/mdw/client/mdw_library_sources.cpp:1074
 #, c-format
@@ -16815,9 +16815,9 @@ msgstr ""
 "いません。 先ずは保存をしてから、チェックイン してください。"
 
 #: common/mdw/client/mdw_release_readiness.cpp:44
-#, fuzzy, c-format
+#, c-format
 msgid "Locked by %s."
-msgstr "ロックしたビア"
+msgstr "%s によってロックされた。"
 
 #: common/mdw/client/mdw_release_readiness.cpp:55
 msgid "The design is not committed yet. Commit and push it before releasing."
@@ -16868,9 +16868,9 @@ msgid "The workspace backend is not running."
 msgstr ""
 
 #: common/mdw/mdw_backend_supervisor.cpp:467
-#, fuzzy, c-format
+#, c-format
 msgid "%s could not be started."
-msgstr "子プロセスを作成できませんでした"
+msgstr "%s を起動できませんでした。"
 
 #: common/mdw/mdw_claim_text.cpp:46
 #, fuzzy
@@ -17048,9 +17048,9 @@ msgid "'%s' was removed while this set-up waited. Set it up again."
 msgstr ""
 
 #: common/mdw/mdw_setup.cpp:428
-#, fuzzy, c-format
+#, c-format
 msgid "'%s' already exists. Move it aside to set up '%s'."
-msgstr "ファイル '%s' はすでにリスト中に存在します。"
+msgstr "'%s' はすでに存在します。 '%s' を設定するには別の場所に移動してください。"
 
 #: common/mdw/mdw_setup.cpp:923
 #, fuzzy
@@ -17069,9 +17069,9 @@ msgid "'%s' changed since, so it was left as it is."
 msgstr ""
 
 #: common/mdw/mdw_setup.cpp:1493
-#, fuzzy, c-format
+#, c-format
 msgid "Could not write '%s': %s"
-msgstr "ファイル '%s' を読み込めませんでした。"
+msgstr "'%s' を書き込みできませんでした %s"
 
 #: common/mdw/mdw_setup.cpp:1945
 #, c-format
@@ -17240,9 +17240,9 @@ msgid "The workspace operation failed."
 msgstr "ファイルの書き込みに失敗しました。"
 
 #: common/mdw/mdw_types.cpp:403
-#, fuzzy, c-format
+#, c-format
 msgid "The server at %s needs you to sign in."
-msgstr "サーバーは時間内に応答しませんでした。"
+msgstr "サーバー %s にあなたはサインインする必要がある。"
 
 #: common/mdw/mdw_types.cpp:408
 #, c-format
@@ -17250,9 +17250,9 @@ msgid "The server at %s refused the credentials."
 msgstr ""
 
 #: common/mdw/mdw_types.cpp:410
-#, fuzzy, c-format
+#, c-format
 msgid "The server at %s refused the credentials for %s."
-msgstr "サーバーはユーザー名かパスワードで拒絶しました。"
+msgstr "サーバー %s は %s の認証情報を拒否しました。"
 
 #: common/model_preview_manager.cpp:107
 msgid "3D model previews require setup for this KiCad version."
@@ -19832,9 +19832,9 @@ msgid "Review: Changes requested by %s (%s)."
 msgstr ""
 
 #: common/widgets/mdw_change_orders.cpp:301
-#, fuzzy, c-format
+#, c-format
 msgid "Review: Rejected (%s)."
-msgstr "* [却下] %s (%s)"
+msgstr "確認: 却下する (%s)。"
 
 #: common/widgets/mdw_change_orders.cpp:302
 #, fuzzy, c-format
@@ -19842,9 +19842,9 @@ msgid "Review: Rejected by %s (%s)."
 msgstr "* [却下] %s (%s)"
 
 #: common/widgets/mdw_change_orders.cpp:307
-#, fuzzy, c-format
+#, c-format
 msgid "Review: Open (%s)."
-msgstr "設定を確認する"
+msgstr "確認: 開く (%s)。"
 
 #: common/widgets/mdw_change_orders.cpp:308
 #, fuzzy, c-format
@@ -19882,9 +19882,9 @@ msgid "(required)"
 msgstr "* 必須"
 
 #: common/widgets/mdw_editing.cpp:133
-#, fuzzy, c-format
+#, c-format
 msgid "Could not start editing %s."
-msgstr "変更の取得を開始できませんでした。"
+msgstr "%s の編集を開始できませんでした。"
 
 #: common/widgets/mdw_editing.cpp:134
 #, fuzzy, c-format
@@ -19908,9 +19908,11 @@ msgid ""
 msgstr ""
 
 #: common/widgets/mdw_library_notice.cpp:106
-#, fuzzy, c-format
+#, c-format
 msgid "Team libraries this project uses are not set up on this computer: %s."
-msgstr "スタック型マイクロビア プリセット レイヤーはこの基板上に存在しません。"
+msgstr ""
+"このプロジェクトで使われているチーム ライブラリーは、 このコンピュータ上では"
+"設定されていません: %s 。"
 
 #: common/widgets/mdw_library_notice.cpp:109
 #, fuzzy
@@ -19988,14 +19990,14 @@ msgid "It does not exist."
 msgstr "ファイル '%s' は存在しません。"
 
 #: common/widgets/mdw_part_controller.cpp:167
-#, fuzzy, c-format
+#, c-format
 msgid "Its release could not be checked (%s)."
-msgstr "データベース ファイル %s にアクセスできませんでした (%s)"
+msgstr "そのリリースを確認できませんでした (%s)。"
 
 #: common/widgets/mdw_part_controller.cpp:170
-#, fuzzy, c-format
+#, c-format
 msgid "Its revision %s is not for new designs."
-msgstr "'%s' は %s 、デザインではありません。"
+msgstr "%s リビジョンは新しい設計用ではありません。"
 
 #: common/widgets/mdw_part_controller.cpp:172
 #, c-format
@@ -20003,11 +20005,11 @@ msgid "It is not released (%s)."
 msgstr ""
 
 #: common/widgets/mdw_part_controller.cpp:191
-#, fuzzy, c-format
+#, c-format
 msgid "%s has unsaved changes. Releasing saves them first."
 msgstr ""
-"開いているエディターに保存されていない変更があります。コミットする時にまずそ"
-"れらを保存するか確認をします。"
+"%s に保存されていない変更があります。 リリースするまえに先ずは保存してくださ"
+"い。"
 
 #: common/widgets/mdw_part_controller.cpp:198
 #, c-format
@@ -20036,10 +20038,10 @@ msgid_plural "%zu parts released."
 msgstr[0] ""
 
 #: common/widgets/mdw_part_controller.cpp:264
-#, fuzzy, c-format
+#, c-format
 msgid "%zu part failed."
 msgid_plural "%zu parts failed."
-msgstr[0] "プッシュが失敗しました。"
+msgstr[0] "%zu 個の部品が失敗しました。"
 
 #: common/widgets/mdw_part_controller.cpp:268
 #, c-format
@@ -20059,14 +20061,14 @@ msgid "%s was not approved."
 msgstr "%s は対応していない。"
 
 #: common/widgets/mdw_part_controller.cpp:756
-#, fuzzy, c-format
+#, c-format
 msgid "%s was not approved: %s"
-msgstr "%s は対応していない。"
+msgstr "%s は承認されませんでした: %s"
 
 #: common/widgets/mdw_part_controller.cpp:1024
-#, fuzzy, c-format
+#, c-format
 msgid "Could not read the state of %s: %s"
-msgstr "Git リポジトリを読み取ることができませんでした:%s"
+msgstr "%s の状態を読み取ることができませんでした: %s"
 
 #: common/widgets/mdw_part_controller.cpp:1030
 #, c-format
@@ -20090,19 +20092,19 @@ msgstr "ファイル %s を読み込めません"
 
 #: common/widgets/mdw_part_controller.cpp:1076
 #: common/widgets/mdw_part_controller.cpp:1080
-#, fuzzy, c-format
+#, c-format
 msgid "%s is not allowed: %s"
-msgstr "アイテム禁止"
+msgstr "%s は許容されていません: %s"
 
 #: common/widgets/mdw_part_controller.cpp:1164
-#, fuzzy, c-format
+#, c-format
 msgid "Opening %s for edits..."
-msgstr "フットプリントを確認中..."
+msgstr "%s を編集するために開いています..."
 
 #: common/widgets/mdw_part_controller.cpp:1187
-#, fuzzy, c-format
+#, c-format
 msgid "Could not revise %s: %s"
-msgstr "ファイル %s を読み込めません"
+msgstr "%s を改定できませんでした: %s"
 
 #: common/widgets/mdw_part_controller.cpp:1222
 #, c-format
@@ -20112,18 +20114,18 @@ msgid ""
 msgstr ""
 
 #: common/widgets/mdw_part_controller.cpp:1235
-#, fuzzy, c-format
+#, c-format
 msgid "Discard the changes to %s and restore Rev %s?"
-msgstr "カスタム ルールの変更を破棄しますか?"
+msgstr "%sの変更を破棄して、 リビジョン %s を復元しますか?"
 
 #: common/widgets/mdw_part_controller.cpp:1239
 msgid "Changes you saved since the release are discarded too."
 msgstr ""
 
 #: common/widgets/mdw_part_controller.cpp:1263
-#, fuzzy, c-format
+#, c-format
 msgid "Restoring Rev %s of %s..."
-msgstr "セッションの復元"
+msgstr "リビジョン %s に %s を復元中..."
 
 #: common/widgets/mdw_part_controller.cpp:1289
 #, c-format
@@ -20140,9 +20142,9 @@ msgid ""
 msgstr ""
 
 #: common/widgets/mdw_part_controller.cpp:1313
-#, fuzzy, c-format
+#, c-format
 msgid "Could not restore the release of %s: %s"
-msgstr "復元コミットを作成できませんでした: %s"
+msgstr "%s リリースを復元できませんでした: %s"
 
 #: common/widgets/mdw_part_controller.cpp:1322
 #, c-format
@@ -20152,24 +20154,24 @@ msgid ""
 msgstr ""
 
 #: common/widgets/mdw_part_controller.cpp:1350
-#, fuzzy, c-format
+#, c-format
 msgid "Could not cancel the revision of %s: %s"
-msgstr "復元コミットを作成できませんでした: %s"
+msgstr "%s リビジョンをキャンセルできませんでした: %s"
 
 #: common/widgets/mdw_part_controller.cpp:1396
-#, fuzzy, c-format
+#, c-format
 msgid "Could not clear %s's claim on %s: %s"
-msgstr "リポジトリ '%s' をクローンできません : %s"
+msgstr "%s の %s に対するクレームをクリアーにできませんでした: %s"
 
 #: common/widgets/mdw_part_controller.cpp:1397
-#, fuzzy, c-format
+#, c-format
 msgid "Could not break %s's lock on %s: %s"
-msgstr "ファイル %s を読み込めません"
+msgstr "%s の %s に対するロックを解除できませんでした: %s"
 
 #: common/widgets/mdw_part_controller.cpp:1408
-#, fuzzy, c-format
+#, c-format
 msgid "Cleared %s's claim on %s."
-msgstr "%sのアノテーションをクリアしました。"
+msgstr "%s の %s に対するクレームをクリアーにしました。"
 
 #: common/widgets/mdw_part_controller.cpp:1409
 #, fuzzy, c-format
@@ -20198,9 +20200,9 @@ msgid "Move %s to:"
 msgstr "%s を移動:"
 
 #: common/widgets/mdw_part_controller.cpp:1532
-#, fuzzy, c-format
+#, c-format
 msgid "Could not change the state of %s: %s"
-msgstr "復元コミットを作成できませんでした: %s"
+msgstr "%s の状態を変更できませんでした: %s"
 
 #: common/widgets/mdw_part_controller.cpp:1566
 #, c-format
@@ -20231,9 +20233,9 @@ msgid "Not released, not saved"
 msgstr ""
 
 #: common/widgets/mdw_part_controller.cpp:1776
-#, fuzzy, c-format
+#, c-format
 msgid "%s has nothing new to release."
-msgstr "このプロジェクトにレスキューは必要ありません。"
+msgstr "%s は新しいリリースがありません。"
 
 #: common/widgets/mdw_part_controller.cpp:1782
 #: common/widgets/mdw_part_controller.cpp:1872
@@ -20254,9 +20256,9 @@ msgid ""
 msgstr ""
 
 #: common/widgets/mdw_part_controller.cpp:1806
-#, fuzzy, c-format
+#, c-format
 msgid "Could not read %s to release it."
-msgstr "Git リポジトリを読み取ることができませんでした。"
+msgstr "%s を読み取ることができず、 リリースできませんでした。"
 
 #: common/widgets/mdw_part_controller.cpp:1824
 #, fuzzy, c-format
@@ -20285,9 +20287,9 @@ msgid "revising (you)"
 msgstr ""
 
 #: common/widgets/mdw_part_state.cpp:187
-#, fuzzy, c-format
+#, c-format
 msgid "%s editing"
-msgstr "編集"
+msgstr "%s の編集"
 
 #: common/widgets/mdw_part_state.cpp:213
 msgid "release awaiting approval"
@@ -20299,14 +20301,14 @@ msgid "release awaiting approval in %s"
 msgstr ""
 
 #: common/widgets/mdw_part_state.cpp:219
-#, fuzzy, c-format
+#, c-format
 msgid "matches Rev %s"
-msgstr "一致しないレイヤー"
+msgstr "リビジョン %s に一致"
 
 #: common/widgets/mdw_part_state.cpp:223
-#, fuzzy, c-format
+#, c-format
 msgid "differs from Rev %s"
-msgstr "%s %s から"
+msgstr "リビジョン %s とは異なる"
 
 #: common/widgets/mdw_part_state.cpp:231
 msgid "never released"
@@ -20423,10 +20425,10 @@ msgid "Set Up Libraries..."
 msgstr "全てのライブラリーを保存 (&L)..."
 
 #: common/widgets/mdw_workspace_strip.cpp:228
-#, fuzzy, c-format
+#, c-format
 msgid "%d team library not fetched"
 msgid_plural "%d team libraries not fetched"
-msgstr[0] "シンボル ライブラリが有効になっていません。"
+msgstr[0] "%d 個のチーム ライブラリーを取得できなかった"
 
 #: common/widgets/mdw_workspace_strip.cpp:253
 #, fuzzy
@@ -20440,14 +20442,14 @@ msgid ""
 msgstr ""
 
 #: common/widgets/mdw_workspace_strip.cpp:284
-#, fuzzy, c-format
+#, c-format
 msgid "Connected as %s"
-msgstr "接続線"
+msgstr "%s と接続済"
 
 #: common/widgets/mdw_workspace_strip.cpp:289
-#, fuzzy, c-format
+#, c-format
 msgid "last connected %s"
-msgstr "未結線情報リスト"
+msgstr "最終接続 %s"
 
 #: common/widgets/mdw_workspace_strip.cpp:413
 #: common/widgets/mdw_workspace_strip.cpp:504
@@ -28235,9 +28237,9 @@ msgid "Signal Check"
 msgstr "信号レイヤー"
 
 #: eeschema/dialogs/dialog_user_defined_signals.cpp:269
-#, fuzzy, c-format
+#, c-format
 msgid "%d problem(s) found:"
-msgstr "基板に問題はありません。"
+msgstr "%d 個の問題が見つかりました:"
 
 #: eeschema/dialogs/dialog_user_defined_signals.cpp:406
 #, c-format
@@ -29523,9 +29525,9 @@ msgid "Loading the workspace BOM..."
 msgstr "配線を読み込み中..."
 
 #: eeschema/dialogs/panel_symbol_fields_workspace.cpp:346
-#, fuzzy, c-format
+#, c-format
 msgid "%s has no BOM for this project yet."
-msgstr "このプロジェクトにはローカル履歴のスナップショットが無い。"
+msgstr "%s はこのプロジェクトの部品表(BOM)ではない。"
 
 #: eeschema/dialogs/panel_symbol_fields_workspace.cpp:359
 #, c-format
@@ -29548,9 +29550,9 @@ msgid "Workspace BOM: %s"
 msgstr ""
 
 #: eeschema/dialogs/panel_symbol_fields_workspace.cpp:397
-#, fuzzy, c-format
+#, c-format
 msgid "updated %s by %s"
-msgstr "[更新] %s"
+msgstr "%s が %s によって更新された"
 
 #: eeschema/dialogs/panel_symbol_fields_workspace.cpp:401
 #, fuzzy, c-format
@@ -29578,9 +29580,9 @@ msgid "%d differences, %d unknown in %d references"
 msgstr ""
 
 #: eeschema/dialogs/panel_symbol_fields_workspace.cpp:478
-#, fuzzy, c-format
+#, c-format
 msgid "%d differences in %d references"
-msgstr "寸法設定を保存"
+msgstr "%d 個の違いが %d リファレンスにある"
 
 #: eeschema/dialogs/panel_symbol_fields_workspace.cpp:506
 #, fuzzy
@@ -29731,9 +29733,9 @@ msgid "Field name template '%s' already exists."
 msgstr "フィールド名テンプレート '%s' は既に存在します。"
 
 #: eeschema/diff_merge/sym_lib_differ.cpp:180
-#, fuzzy, c-format
+#, c-format
 msgid "Symbol %s is defined twice"
-msgstr "シンボルの定義"
+msgstr "シンボル %s が二重定義"
 
 #: eeschema/diff_merge/sym_lib_differ.cpp:195
 #, c-format
@@ -30295,11 +30297,13 @@ msgid "Unknown target version '%s'. Valid targets: %s\n"
 msgstr "不明な対象版数 '%s' です。有効なのは次です: %s\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:1300
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "Error loading symbol library '%s'.\n"
 "%s"
-msgstr "シンボル ライブラリ %s の読み込み中にエラー。"
+msgstr ""
+"シンボル ライブラリ %s の読み込み中にエラー。\n"
+"%s"
 
 #: eeschema/eeschema_jobs_handler.cpp:1319 pcbnew/pcbnew_jobs_handler.cpp:3924
 #, fuzzy
@@ -30713,9 +30717,9 @@ msgid "Symbol library merge completed with %zu unresolved conflict(s) in %s\n"
 msgstr "%zu 個のシンボルライブラリのマージが完了 %s に未解決の衝突があります\n"
 
 #: eeschema/eeschema_jobs_handler.cpp:4021
-#, fuzzy, c-format
+#, c-format
 msgid "Symbol library merge in %s dropped an edit from one side\n"
-msgstr "シンボル ライブラリは存在しないかアクセス不可です\n"
+msgstr "%s におけるシンボル ライブラリのマージで、 片方の編集を破棄しました。\n"
 
 #: eeschema/eeschema_settings.cpp:69 eeschema/tools/sch_actions.cpp:1300
 msgid "Net Navigator"
@@ -35123,9 +35127,9 @@ msgid "No Connect"
 msgstr "未接続"
 
 #: eeschema/sch_pin.cpp:2003
-#, fuzzy, c-format
+#, c-format
 msgid "Stacked pins (%d)"
-msgstr "スタック化されたピン番号"
+msgstr "スタック化されたピン (%d)"
 
 #: eeschema/sch_pin.cpp:2018
 msgid "Pos X"
@@ -35209,14 +35213,14 @@ msgstr ""
 "ます"
 
 #: eeschema/sch_reference_list.cpp:1058
-#, fuzzy, c-format
+#, c-format
 msgid "Duplicate items %s%s%s%s\n"
-msgstr "重複したアイテム %s%s%s\n"
+msgstr "重複したアイテム %s%s%s%s\n"
 
 #: eeschema/sch_reference_list.cpp:1086
-#, fuzzy, c-format
+#, c-format
 msgid "Differing unit counts for item %s%s%s%s and %s%s%s%s\n"
-msgstr "アイテム %s%s%s と %s%s%s のユニット数が異なります。\n"
+msgstr "アイテム %s%s%s%s と %s%s%s%s のユニット数が異なります。\n"
 
 #: eeschema/sch_reference_list.cpp:1104
 #, c-format
@@ -37961,9 +37965,9 @@ msgid "Create new cursor..."
 msgstr "新規基板を作成。"
 
 #: eeschema/sim/simulator_frame_ui.cpp:2266
-#, fuzzy, c-format
+#, c-format
 msgid "Delete Cursor %d..."
-msgstr "%s を削除..."
+msgstr "カーソルを %d 個削除..."
 
 #: eeschema/sim/simulator_frame_ui.cpp:2421
 #, c-format
@@ -38613,9 +38617,9 @@ msgstr "シンボル '%s' がライブラリ '%s' に見つかりません。"
 
 #: eeschema/symbol_editor/symbol_edit_frame.cpp:2729
 #: eeschema/symbol_library_manager.cpp:1930
-#, fuzzy, c-format
+#, c-format
 msgid "Symbol '%s' was renamed or deleted in the Symbol Editor."
-msgstr "選択したシンボルをシンボル エディターで開く"
+msgstr "シンボル '%s' は、 シンボル エディターで名前を変更、 あるいは削除されました。"
 
 #: eeschema/symbol_editor/symbol_edit_frame.cpp:2732
 #: eeschema/symbol_library_manager.cpp:1934
@@ -39002,9 +39006,9 @@ msgid "Symbol not found."
 msgstr "シンボルが見つかりません。"
 
 #: eeschema/symbol_library_manager.cpp:575
-#, fuzzy, c-format
+#, c-format
 msgid "Symbol %s cannot be reverted without a conflict in the library."
-msgstr "シンボル '%s' は変換できすライブラリ(%s) から除外されました。"
+msgstr "ライブラリ内で衝突するので、 シンボル %s は元に戻すことができません。"
 
 #: eeschema/symbol_library_manager.cpp:687
 #, c-format
@@ -42522,14 +42526,14 @@ msgid "The part changed and its symbol is not available here."
 msgstr "始点と終点は同じにはできません。"
 
 #: eeschema/widgets/panel_symbol_chooser.cpp:1081
-#, fuzzy, c-format
+#, c-format
 msgid "This part is no longer in %s."
-msgstr "%s パッド %s が %s に見つかりません。"
+msgstr "この部品はもう %s にありません。"
 
 #: eeschema/widgets/panel_symbol_chooser.cpp:1087
-#, fuzzy, c-format
+#, c-format
 msgid "Could not check %s with %s; placed as found."
-msgstr "選択したスナップショットと比較できませんでした。"
+msgstr "%s を %s で確認できませんでした; そのまま配置した。"
 
 #: eeschema/widgets/panel_symbol_chooser.cpp:1234
 #: kicad/dialogs/panel_jobset.cpp:79
@@ -42735,9 +42739,9 @@ msgid "You do not have access to parts in %s."
 msgstr "ファイル \"%s\" を保存するための書き込み権限がありません。"
 
 #: eeschema/widgets/workspace_parts_search.cpp:225
-#, fuzzy, c-format
+#, c-format
 msgid "Could not search %s. Select to retry."
-msgstr "Git リポジトリを読み取ることができませんでした。"
+msgstr "%s を検索できませんでした。 再試行するには選択してください。"
 
 #: eeschema/widgets/workspace_parts_search.cpp:249
 #, fuzzy, c-format
@@ -44514,9 +44518,8 @@ msgstr "機能を近似ではなく省略; 描画や電気データを削除す�
 #: kicad/cli/command_project_downgrade.cpp:76
 #: kicad/cli/command_sch_downgrade.cpp:63
 #: kicad/cli/command_sym_downgrade.cpp:61
-#, fuzzy
 msgid "Also write the compatibility report as text to this file"
-msgstr "このファイルに互換性レポートをJSONで書き込む"
+msgstr "このファイルに互換性レポートを書き込む"
 
 #: kicad/cli/command_fp_downgrade.cpp:78
 #, fuzzy
@@ -51910,14 +51913,14 @@ msgid "The netlist is not a KiCad schematic netlist."
 msgstr "ネットリスト ファイルがありません。"
 
 #: pcbnew/api/api_pcb_annotation.cpp:113
-#, fuzzy, c-format
+#, c-format
 msgid "The netlist could not be read: %s"
-msgstr "OrCADファイルを読み取ることができませんでした。"
+msgstr "ネットリストを読み取ることができませんでした: %s"
 
 #: pcbnew/api/api_pcb_annotation.cpp:130
-#, fuzzy, c-format
+#, c-format
 msgid "Footprints could not be loaded: %s"
-msgstr "フットプリント '%s' をライブラリ'%s'に保存できませんでした。"
+msgstr "フットプリントを読み込みできませんでした: %s"
 
 #: pcbnew/api/headless_pcb_context.cpp:215 pcbnew/netlist_reader/netlist.cpp:61
 #, c-format
@@ -53955,7 +53958,6 @@ msgid "Constraints"
 msgstr "制約"
 
 #: pcbnew/dialogs/dialog_board_setup.cpp:178
-#, fuzzy
 msgid "Tracks and Vias"
 msgstr "配線とビア"
 
@@ -53965,14 +53967,12 @@ msgid "Holes"
 msgstr "穴"
 
 #: pcbnew/dialogs/dialog_board_setup.cpp:180
-#, fuzzy
 msgid "Silkscreen"
-msgstr "F.Silkscreen"
+msgstr "シルクスクリーン"
 
 #: pcbnew/dialogs/dialog_board_setup.cpp:181
-#, fuzzy
 msgid "Mask and Paste"
-msgstr "ビアとPTHパッド"
+msgstr "マスクとペースト"
 
 #: pcbnew/dialogs/dialog_board_setup.cpp:203
 #: pcbnew/dialogs/dialog_board_setup.cpp:587
@@ -54034,9 +54034,9 @@ msgid "Discard changes to custom rules?"
 msgstr "カスタム ルールの変更を破棄しますか?"
 
 #: pcbnew/dialogs/dialog_board_setup.cpp:436
-#, fuzzy, c-format
+#, c-format
 msgid "Cannot save design rules: %s"
-msgstr "デザイン ルールを '%s' に保存できない: %s"
+msgstr "デザイン ルールを保存できない: %s"
 
 #: pcbnew/dialogs/dialog_board_setup.cpp:724
 #, c-format
@@ -54780,9 +54780,8 @@ msgstr ""
 "ばなりません"
 
 #: pcbnew/dialogs/dialog_dimension_properties.cpp:373
-#, fuzzy
 msgid "Driving Not Available"
-msgstr "DRCエンジンが利用できません。"
+msgstr "駆動拘束できません"
 
 #: pcbnew/dialogs/dialog_dimension_properties.cpp:382
 msgid "Enter a positive length for a driving dimension."
@@ -55402,9 +55401,9 @@ msgstr ""
 "はユーザーがライブラリのフットプリントの変更して PCB に反映させたい場合です。"
 
 #: pcbnew/dialogs/dialog_exchange_footprints.cpp:405
-#, fuzzy, c-format
+#, c-format
 msgid "Updating changes the pads of %d footprint(s) (%s)."
-msgstr "フットプリント %s (%s) を更新"
+msgstr "%d 個のフットプリント (%s) のパッドがアップデートで変更される。"
 
 #: pcbnew/dialogs/dialog_exchange_footprints.cpp:408
 msgid "Tracks and vias may no longer connect to the changed pads."
@@ -55437,9 +55436,9 @@ msgid ": (no changes)"
 msgstr ":(変更なし)"
 
 #: pcbnew/dialogs/dialog_exchange_footprints.cpp:540
-#, fuzzy, c-format
+#, c-format
 msgid ": pads changed (%s)"
-msgstr ":(変更なし)"
+msgstr ":変更したパッド (%s)"
 
 #: pcbnew/dialogs/dialog_exchange_footprints.cpp:545
 msgid ": OK"
@@ -59756,11 +59755,8 @@ msgid "Plot footprint values"
 msgstr "フットプリント定数を表示"
 
 #: pcbnew/dialogs/dialog_plot_base.cpp:152
-#, fuzzy
 msgid "Plot footprint values on silkscreen and fabrication layers"
-msgstr ""
-"基板製造用レイヤーにある未実装(DNP)フットプリントを非表示または取り消し線で消"
-"す"
+msgstr "基板製造用レイヤーとシルクスクリーンに、フットプリントの値をプロットする"
 
 #: pcbnew/dialogs/dialog_plot_base.cpp:156
 msgid "Plot reference designators"
@@ -62475,9 +62471,9 @@ msgid "Net class values"
 msgstr "ネットクラスの値"
 
 #: pcbnew/dialogs/panel_setup_constraints.cpp:663
-#, fuzzy, c-format
+#, c-format
 msgid "Edit on the %s page"
-msgstr "ページに合わせる"
+msgstr "%s ページを編集"
 
 #: pcbnew/dialogs/panel_setup_constraints_base.cpp:59
 msgid "Minimum clearance:"
@@ -67781,9 +67777,9 @@ msgid "The stackup gives the dielectric between %s and %s as core"
 msgstr "積層構造は誘電体 %s と %s の間をコアとして示します"
 
 #: pcbnew/drc/drc_test_provider_via_stack.cpp:328
-#, fuzzy, c-format
+#, c-format
 msgid "The stackup gives %d dielectrics between %s and %s"
-msgstr "積層構造は誘電体 %s と %s の間をコアとして示します"
+msgstr "積層構造は %d 個の誘電体を %s と %s の間に提供する"
 
 #: pcbnew/drc/drc_test_provider_via_stack.cpp:378
 #: pcbnew/drc/drc_test_provider_via_stack.cpp:430
@@ -69050,9 +69046,9 @@ msgid "Cannot rename temporary file '%s' to '%s'."
 msgstr "一時ファイル '%s' を '%s' にリネームできません。"
 
 #: pcbnew/exporters/step/step_pcb_model.cpp:3982
-#, fuzzy, c-format
+#, c-format
 msgid "Could not load '%s': %s"
-msgstr "%s を保存出来ません。"
+msgstr "'%s' を読み込みできませんでした: %s"
 
 #: pcbnew/exporters/step/step_pcb_model.cpp:4021
 msgid "Cannot use VRML models when exporting to non-mesh formats."
@@ -69593,10 +69589,12 @@ msgid ""
 msgstr ""
 
 #: pcbnew/footprint_libraries_utils.cpp:941
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "Footprint '%s' was not saved because its library file could not be read."
-msgstr "フットプリント '%s' をライブラリ'%s'に保存できませんでした。"
+msgstr ""
+"ライブラリ ファイルを読み取ることができませんでしたので、 フットプリント "
+"'%s' を保存しませんでした。"
 
 #: pcbnew/footprint_libraries_utils.cpp:1020
 #, c-format
@@ -71440,14 +71438,14 @@ msgid "custom pad shape must resolve to a single polygon"
 msgstr "カスタム パッドの形状は単一の多角形にする必要があります"
 
 #: pcbnew/pad_utils.cpp:502
-#, fuzzy, c-format
+#, c-format
 msgid "%s pad has copper and mask layers on different sides of the board"
-msgstr "SMD パッドには基板の異なる面に導体レイヤーとマスクレイヤーがあります"
+msgstr "%s パッドには基板の異なる面に導体レイヤーとマスクレイヤーがあります"
 
 #: pcbnew/pad_utils.cpp:512
-#, fuzzy, c-format
+#, c-format
 msgid "%s pad has copper and paste layers on different sides of the board"
-msgstr "SMD パッドは基板の異なる面に導体レイヤーとペーストレイヤーがあります"
+msgstr "%s パッドには基板の異なる面に導体レイヤーとハンダペーストレイヤーがあります"
 
 #: pcbnew/pad_utils.cpp:532
 msgid ""
@@ -71489,24 +71487,24 @@ msgstr ""
 "用してください"
 
 #: pcbnew/pad_utils.cpp:598 pcbnew/pad_utils.cpp:628
-#, fuzzy, c-format
+#, c-format
 msgid "%s pad has a hole"
-msgstr "SMDパッドにスルーホールがあります"
+msgstr "%s パッドにスルーホールがあります"
 
 #: pcbnew/pad_utils.cpp:606 pcbnew/pad_utils.cpp:643
-#, fuzzy, c-format
+#, c-format
 msgid "%s pad has more than one copper layer"
-msgstr "(PTHパッドには導体レイヤーがありません）"
+msgstr "%s パッドには複数の導体レイヤーがあります"
 
 #: pcbnew/pad_utils.cpp:615
-#, fuzzy, c-format
+#, c-format
 msgid "%s pad has no outer layers"
-msgstr "SMDパッドに外側のレイヤーがありません"
+msgstr "%s パッドに外側のレイヤーがありません"
 
 #: pcbnew/pad_utils.cpp:636
-#, fuzzy, c-format
+#, c-format
 msgid "%s pad has no copper layers"
-msgstr "(PTHパッドには導体レイヤーがありません）"
+msgstr "%s パッドには導体レイヤーがありません"
 
 #: pcbnew/pad_utils.cpp:650
 #, c-format
@@ -72154,9 +72152,9 @@ msgid "Loading components..."
 msgstr "コンポーネントを読み込み中..."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:2822
-#, fuzzy, c-format
+#, c-format
 msgid "3D bodies are extruded from outlines drawn on layer %s."
-msgstr "%s は穴からのオフセットがレイヤー%s上で異なります。"
+msgstr "3Dボディはレイヤー %s 上の輪郭描画から押し出されます。"
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:2958
 #, fuzzy, c-format
@@ -72634,7 +72632,7 @@ msgid "Protel Autotrax / Easytrax PCB files"
 msgstr "Protel Autotrax/ Easytrax PCB ファイル"
 
 #: pcbnew/pcb_io/cadstar/cadstar_pcb_archive_loader.cpp:79
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "The design is too large and cannot be imported into KiCad. \n"
 "Please reduce the maximum design size in CADSTAR by navigating to: \n"
@@ -72642,11 +72640,11 @@ msgid ""
 "Current Design size: %s x %s. \n"
 "Maximum permitted design size: %s x %s.\n"
 msgstr ""
-"デザインが大きすぎるため、KiCadにインポートできません。CADSTARで\n"
+"設計が大きすぎるため、KiCadにインポートできません。CADSTARで\n"
 "[デザイン]タブ-> [プロパティ]-> [デザインオプション]-> [最大デザインサイズ]\n"
 "に移動して、最大デザインサイズを縮小してください。\n"
-"現在のデザインサイズ: %.2f, %.2f mm.\n"
-"最大許容設計サイズ: %.2f, %.2f mm.\n"
+"現在の設計サイズ: %s x %s. \n"
+"KiCadが許容する最大設計サイズ: %s x %s.\n"
 
 #: pcbnew/pcb_io/cadstar/cadstar_pcb_archive_loader.cpp:95
 msgid ""
@@ -72923,7 +72921,7 @@ msgstr ""
 "した。"
 
 #: pcbnew/pcb_io/cadstar/cadstar_pcb_archive_loader.cpp:2127
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "The CADSTAR template '%s' has thermal reliefs in the original design but the "
 "spoke width (%s) is thinner than the minimum thickness of the zone (%s). "
@@ -72931,10 +72929,10 @@ msgid ""
 "the minimum thickness has been applied as the new spoke width and will be "
 "applied next time the zones are filled."
 msgstr ""
-"CADSTAR テンプレート '%s' の元のデザインにはサーマルリリーフがありますが、ス"
-"ポーク幅(%.2fmm)は、ゾーンの最小厚さ(%.2fmm)よりも細くなっています。KiCad で"
-"はゾーンの最小幅を保持する必要があります。したがって、ゾーンの最小幅が新しい"
-"スポーク幅として適用され、次にゾーンが塗りつぶされる際に適用されます。"
+"CADSTAR テンプレート '%s' の元の設計にはサーマルリリーフがありますが、 "
+"スポーク幅 (%s) は、 ゾーンの最小厚さ (%s) よりも細くなっています。KiCad では"
+"ゾーンの最小厚さを保持する必要があります。  そのため、 最小厚さが新しい"
+"スポーク幅として適用され、次回ゾーンが充填される際に適用されます。"
 
 #: pcbnew/pcb_io/cadstar/cadstar_pcb_archive_loader.cpp:2262
 msgid ""
@@ -72980,15 +72978,15 @@ msgstr ""
 "れらに対応していないので、デザインのティアドロップは無視されます。"
 
 #: pcbnew/pcb_io/cadstar/cadstar_pcb_archive_loader.cpp:2682
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "The CADSTAR via code '%s' has different shape from a circle defined. KiCad "
 "only supports circular vias so this via type has been changed to be a via "
 "with circular shape of %s diameter."
 msgstr ""
-"CADSTARの ビア コード '%s' は、定義された円とは異なる形状を持っています。"
-"KiCadは円形のビアのみ対応しているので、このビアタイプは直径 %.2f mmの円形のビ"
-"アに変更されています。"
+"CADSTARの ビア コード '%s' は、 定義された円とは異なる形状を持っています。 "
+"KiCadは円形のビアのみ対応しているので、このビアタイプは直径 %s の円形のビアに"
+"変更されています。"
 
 #: pcbnew/pcb_io/cadstar/cadstar_pcb_archive_loader.cpp:3712
 #, fuzzy, c-format
@@ -73002,38 +73000,38 @@ msgstr ""
 "ポートされたハッチングはクロスハッチングになります。"
 
 #: pcbnew/pcb_io/cadstar/cadstar_pcb_archive_loader.cpp:3722
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "The CADSTAR Hatching code '%s' has different line widths for each hatch. "
 "KiCad only supports one width for the hatching. The imported hatching will "
 "use the width defined in the first hatch definition, i.e. %s."
 msgstr ""
-"CADSTAR のハッチングコード '%s' は、ハッチングごとに異なる線幅を持っていま"
-"す。KiCad は1 つの幅のみのハッチングに対応します。インポートされたハッチング"
-"は、最初のハッチング定義で定義された幅、すなわち %.2f mm を使用します。"
+"CADSTAR のハッチングコード '%s' は、 ハッチングごとに異なる線幅を持っています"
+"。 KiCad はハッチングに一つの幅のみ対応しています。 インポートされた"
+"ハッチングは、最初のハッチング定義で定義された幅、すなわち %s を使用します。"
 
 #: pcbnew/pcb_io/cadstar/cadstar_pcb_archive_loader.cpp:3734
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "The CADSTAR Hatching code '%s' has different step sizes for each hatch. "
 "KiCad only supports one step size for the hatching. The imported hatching "
 "will use the step size defined in the first hatching definition, i.e. %s."
 msgstr ""
-"CADSTAR のハッチングコード '%s' は、ハッチングごとに異なるステップサイズを"
-"持っています。KiCad は1 つステップサイズのみのハッチングに対応します。イン"
-"ポートされたハッチングは、最初のハッチング定義で定義されたステップサイズ、例"
-"つまり %.2f mm を使用します。"
+"CADSTAR のハッチングコード '%s' は、 ハッチングごとに異なるステップ サイズを"
+"持っています。 KiCad はハッチングに一つのステップ サイズのみ対応しています。 "
+"インポートされたハッチングは、最初のハッチング定義で定義されたステップ サイズ"
+"、すなわち %s を使用します。"
 
 #: pcbnew/pcb_io/cadstar/cadstar_pcb_archive_loader.cpp:3746
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "The hatches in CADSTAR Hatching code '%s' have an angle difference of %s. "
 "KiCad only supports hatching at 90 degree angles.  The imported hatching "
 "will have two hatches 90 degrees apart, oriented %s from horizontal."
 msgstr ""
-"CADSTAR のハッチングコード '%s'のハッチの角度の差は%.1f度です。 KiCad は 90 "
-"度離れたハッチングのみ対応している。 インポートされたハッチングは、 水平か"
-"ら%.1f度向きの90度離れた2つのハッチになります。"
+"CADSTAR のハッチングコード '%s' は、 角度差 %s を持っています。 KiCad は"
+"ハッチングに 90度のみ対応しています。 インポートされたハッチングは、水平から "
+"%s 方向に90度の角度差のハッチになります。"
 
 #: pcbnew/pcb_io/cadstar/cadstar_pcb_archive_loader.cpp:3816
 #, c-format
@@ -74757,9 +74755,9 @@ msgid "Pad Primitives"
 msgstr "パッド プリミティブ"
 
 #: pcbnew/pcb_stackup_table.cpp:42
-#, fuzzy, c-format
+#, c-format
 msgid "Stackup Table (%d rows)"
-msgstr "積層構造のテーブルを追加"
+msgstr "積層構造テーブル (%d 行)"
 
 #: pcbnew/pcb_table.cpp:899
 #, c-format
@@ -81207,20 +81205,20 @@ msgid "Extract 3D Models"
 msgstr "3D モデルをエクスポート"
 
 #: pcbnew/tools/pcb_control.cpp:3532
-#, fuzzy, c-format
+#, c-format
 msgid "Extracted %d 3D model to '%s'."
 msgid_plural "Extracted %d 3D models to '%s'."
-msgstr[0] "'%s' をエクスポートしました。"
+msgstr[0] "%d 個の3Dモデルを '%s' に抽出した。"
 
 #: pcbnew/tools/pcb_control.cpp:3537
-#, fuzzy, c-format
+#, c-format
 msgid "Extracted %d of %d 3D models to '%s'."
-msgstr "'%s' に部品表 (BOM) を出力しました。"
+msgstr "%d / %d 個の3Dモデルを '%s' に出力しました。"
 
 #: pcbnew/tools/pcb_control.cpp:3552
-#, fuzzy, c-format
+#, c-format
 msgid "These models stay embedded: %s"
-msgstr "埋め込まれたファイルを削除します"
+msgstr "これらのモデルは埋め込まれたままです: %s"
 
 #: pcbnew/tools/pcb_group_tool.cpp:54
 msgid ""
@@ -81244,11 +81242,9 @@ msgstr "フィールド名 '%s' を変更できませんでした。"
 
 #: pcbnew/tools/pcb_point_editor.cpp:3674
 #: pcbnew/tools/pcb_point_editor.cpp:3696
-#, fuzzy, c-format
+#, c-format
 msgid "%s is locked. Enable 'Override locks' to move it."
-msgstr ""
-"選択範囲にロックされたアイテムが含まれています。'ロックを無視'を有効化してか"
-"ら操作してください。"
+msgstr "%s はロックされています。移動するには 'ロックを無視'を有効化します。"
 
 #: pcbnew/tools/pcb_point_editor.cpp:3787
 #, fuzzy
