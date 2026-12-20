@@ -127,7 +127,8 @@ PANEL_FP_PROPERTIES_3D_MODEL::PANEL_FP_PROPERTIES_3D_MODEL( PCB_BASE_EDIT_FRAME*
                                     set3DModelRow( aRow, model );
                                 } );
                     }
-                } ) );
+                },
+                BITMAPS::small_folder ) );
 
     m_modelsGrid->SetColAttr( COL_FILENAME, attr );
 

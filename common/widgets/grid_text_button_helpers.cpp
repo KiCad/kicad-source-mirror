@@ -576,7 +576,7 @@ class TEXT_BUTTON_RUN_FUNCTION final : public wxComboCtrl
 {
 public:
     TEXT_BUTTON_RUN_FUNCTION( wxWindow* aParent, DIALOG_SHIM* aParentDlg, std::function<void( int, int )>& aFunction,
-                              int& aRow, int& aCol ) :
+                              int& aRow, int& aCol, BITMAPS aButtonBitmap ) :
             wxComboCtrl( aParent, wxID_ANY, wxEmptyString, wxDefaultPosition, wxSize( 0, 0 ),
                          wxTE_PROCESS_ENTER | wxBORDER_NONE ),
             m_dlg( aParentDlg ),
@@ -584,7 +584,7 @@ public:
             m_row( aRow ),
             m_col( aCol )
     {
-        SetButtonBitmaps( KiBitmapBundle( BITMAPS::small_refresh ) );
+        SetButtonBitmaps( KiBitmapBundle( aButtonBitmap ) );
 
         // win32 fix, avoids drawing the "native dropdown caret"
         Customize( wxCC_IFLAG_HAS_NONSTANDARD_BUTTON );
@@ -604,7 +604,7 @@ protected:
 
 void GRID_CELL_RUN_FUNCTION_EDITOR::Create( wxWindow* aParent, wxWindowID aId, wxEvtHandler* aEventHandler )
 {
-    m_control = new TEXT_BUTTON_RUN_FUNCTION( aParent, m_dlg, m_function, m_row, m_col );
+    m_control = new TEXT_BUTTON_RUN_FUNCTION( aParent, m_dlg, m_function, m_row, m_col, m_buttonBitmap );
     WX_GRID::CellEditorSetMargins( Combo() );
 
 #if wxUSE_VALIDATORS

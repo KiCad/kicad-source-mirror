@@ -113,7 +113,7 @@ void PANEL_SETUP_TUNING_PROFILE_INFO::initPanel()
             {
                 calculateTrackParametersForCell( row, col );
             },
-            false ) );
+            BITMAPS::small_refresh, false ) );
     m_trackPropagationGrid->SetColAttr( TRACK_GRID_TRACK_WIDTH, attr );
 
     attr = new wxGridCellAttr;
@@ -123,7 +123,7 @@ void PANEL_SETUP_TUNING_PROFILE_INFO::initPanel()
             {
                 calculateTrackParametersForCell( row, col );
             },
-            false ) );
+            BITMAPS::small_refresh, false ) );
     m_trackPropagationGrid->SetColAttr( TRACK_GRID_TRACK_GAP, attr );
 
     attr = new wxGridCellAttr;
@@ -133,7 +133,7 @@ void PANEL_SETUP_TUNING_PROFILE_INFO::initPanel()
             {
                 calculateTrackParametersForCell( row, col );
             },
-            false ) );
+            BITMAPS::small_refresh, false ) );
     m_trackPropagationGrid->SetColAttr( TRACK_GRID_DELAY, attr );
 
     m_trackPropagationGrid->EndBatch();
