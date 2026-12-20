@@ -118,13 +118,15 @@ void InitTables()
     };
 
     // Indexed by PIN_NUMBER_DISPLAY, so the order is the enum's, not alphabetical
-    g_numberDisplayNames = {
+    const wxString numberDisplayNames[] = {
         _( "All numbers" ),
         _( "First number only" ),
         _( "First number and icon" ),
         _( "First number and count" ),
         _( "Icon only" ),
     };
+
+    g_numberDisplayNames = wxArrayString( WXSIZEOF( numberDisplayNames ), numberDisplayNames );
     // clang-format on
 
     wxASSERT( g_numberDisplayNames.GetCount() == PIN_NUMBER_DISPLAYS_TOTAL );
