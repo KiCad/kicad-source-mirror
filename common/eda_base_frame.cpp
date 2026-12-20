@@ -50,6 +50,7 @@
 #include <confirm.h>
 #include <panel_packages_and_updates.h>
 #include <pgm_base.h>
+#include <reporter.h>
 #include <scoped_set_reset.h>
 #include <settings/app_settings.h>
 #include <settings/common_settings.h>
@@ -68,6 +69,7 @@
 #include <widgets/wx_busy_indicator.h>
 #include <widgets/wx_infobar.h>
 #include <widgets/aui_json_serializer.h>
+#include <widgets/kistatusbar.h>
 #include <widgets/wx_aui_art_providers.h>
 #include <widgets/wx_grid.h>
 #include <widgets/wx_treebook.h>
@@ -1114,7 +1116,15 @@ void EDA_BASE_FRAME::CommonSettingsChanged( int aFlags )
     else if( !running && settings->m_Api.enable_server )
     {
         Pgm().GetApiServer().Start();
-        Pgm().GetPluginManager().ReloadPlugins();
+
+        std::shared_ptr<REPORTER> reporter;
+
+        if( KISTATUSBAR* statusBar = dynamic_cast<KISTATUSBAR*>( GetStatusBar() ) )
+            reporter = std::make_shared<STATUSBAR_WARNING_REPORTER>( statusBar, wxS( "plugin" ) );
+        else
+            reporter = std::shared_ptr<REPORTER>( &WXLOG_REPORTER::GetInstance(), []( REPORTER* ) {} );
+
+        Pgm().GetPluginManager().ReloadPlugins( std::nullopt, reporter );
     }
 
     if( m_fileHistory )
