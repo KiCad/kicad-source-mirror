@@ -682,7 +682,7 @@ wxString PGPROPERTY_STRING::ValueToString( wxVariant& aValue, int aFlags ) const
     if( aValue.GetType() != wxPG_VARIANT_TYPE_STRING )
         return wxEmptyString;
 
-    return UnescapeString( aValue.GetString() );
+    return UnescapeString( aValue.GetString(), CTX_QUOTED_STR );
 }
 
 
@@ -699,7 +699,7 @@ bool PGPROPERTY_STRING::StringToValue( wxVariant& aVariant, const wxString& aStr
 
 
 PGPROPERTY_BOOL::PGPROPERTY_BOOL( const wxString& aLabel, const wxString& aName, bool aValue ) :
-            wxBoolProperty( aLabel, aName, aValue )
+        wxBoolProperty( aLabel, aName, aValue )
 {
     SetEditor( PG_CHECKBOX_EDITOR::EDITOR_NAME );
 }

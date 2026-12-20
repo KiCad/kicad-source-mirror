@@ -396,7 +396,7 @@ wxString EscapeString( const wxString& aSource, ESCAPE_CONTEXT aContext )
 }
 
 
-wxString UnescapeString( const wxString& aSource )
+wxString UnescapeString( const wxString& aSource, ESCAPE_CONTEXT aContext )
 {
     size_t sourceLen = aSource.length();
 
@@ -450,6 +450,20 @@ wxString UnescapeString( const wxString& aSource )
             else if( prev == '$' || prev == '~' || prev == '^' || prev == '_' )
             {
                 newbuf << wxT( "{" ) << UnescapeString( token ) << wxT( "}" );
+            }
+            else if( aContext == CTX_QUOTED_STR )
+            {
+                if( token == wxT( "dblquote" ) )
+                    newbuf << wxT( "\"" );
+                else
+                    newbuf << wxT( "{" ) << UnescapeString( token ) << wxT( "}" );
+            }
+            else if( aContext == CTX_NO_SPACE )
+            {
+                if( token == wxT( "space" ) )
+                    newbuf << wxT( " " );
+                else
+                    newbuf << wxT( "{" ) << UnescapeString( token ) << wxT( "}" );
             }
             else if( token == wxT( "dblquote" ) )  newbuf << wxT( "\"" );
             else if( token == wxT( "quote" ) )     newbuf << wxT( "'" );

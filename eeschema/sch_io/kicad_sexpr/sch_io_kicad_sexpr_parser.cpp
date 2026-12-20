@@ -1546,7 +1546,7 @@ SCH_FIELD* SCH_IO_KICAD_SEXPR_PARSER::parseProperty( std::unique_ptr<LIB_SYMBOL>
 
         while( tokenizer.HasMoreTokens() )
         {
-            wxString curr_token = UnescapeString( tokenizer.GetNextToken() );
+            wxString curr_token = UnescapeString( tokenizer.GetNextToken(), CTX_NO_SPACE );
             filters.Add( curr_token );
         }
 

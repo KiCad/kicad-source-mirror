@@ -80,7 +80,7 @@ enum ESCAPE_CONTEXT
  */
 KICOMMON_API wxString EscapeString( const wxString& aSource, ESCAPE_CONTEXT aContext );
 
-KICOMMON_API wxString UnescapeString( const wxString& aSource );
+KICOMMON_API wxString UnescapeString( const wxString& aSource, ESCAPE_CONTEXT = CTX_FILENAME );
 
 /**
  * Remove markup (such as overbar or subscript) that we can't render to menu items.

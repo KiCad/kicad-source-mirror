@@ -1927,8 +1927,7 @@ void OTHER_OUTLINE::writeData( std::ostream& aBoardFile )
         if( unit != IDF_UNIT::UNIT_THOU )
             aBoardFile << setiosflags( ios::fixed ) << setprecision( 5 ) << thickness << " ";
         else
-            aBoardFile << setiosflags( ios::fixed ) << setprecision( 1 )
-                       << ( thickness / IDF_THOU_TO_MM ) << " ";
+            aBoardFile << setiosflags( ios::fixed ) << setprecision( 1 ) << ( thickness / IDF_THOU_TO_MM ) << " ";
 
         switch( side )
         {

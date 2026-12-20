@@ -289,7 +289,7 @@ bool DIALOG_TEXT_PROPERTIES::TransferDataToWindow()
     wxString   text = m_item->GetText();
 
     // show text variable cross-references in a human-readable format
-    text = board->ConvertKIIDsToCrossReferences( UnescapeString( text ) );
+    text = board->ConvertKIIDsToCrossReferences( UnescapeString( text, CTX_QUOTED_STR ) );
 
     if( m_SingleLineText->IsShown() )
     {
