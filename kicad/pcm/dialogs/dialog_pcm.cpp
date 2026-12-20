@@ -30,15 +30,19 @@
 #include "ki_exception.h"
 #include "pcm_task_manager.h"
 #include "pgm_base.h"
+#include "settings/common_settings.h"
 #include "settings/kicad_settings.h"
 #include "settings/settings_manager.h"
 #include "thread"
 #include "widgets/wx_grid.h"
 
+#include <api/api_plugin_manager.h>
 #include <fstream>
 #include <kiplatform/ui.h>
 #include <launch_ext.h>
+#include <reporter.h>
 #include <sstream>
+#include <widgets/kistatusbar.h>
 #include <wx/filedlg.h>
 #include <wx/msgdlg.h>
 
@@ -56,6 +60,21 @@ static std::vector<std::pair<PCM_PACKAGE_TYPE, wxString>> PACKAGE_TYPE_LIST = {
     { PT_DATASOURCE, _( "Data sources (%d)" ) },
     { PT_COLORTHEME, _( "Color themes (%d)" ) },
 };
+
+
+static void reloadApiPluginsIfNeeded( const std::unordered_set<PCM_PACKAGE_TYPE>& aChangedTypes, bool aApiWasEnabled,
+                                      EDA_BASE_FRAME* aParentFrame )
+{
+    if( !aApiWasEnabled || !Pgm().GetCommonSettings()->m_Api.enable_server )
+        return;
+
+    if( !aChangedTypes.contains( PT_PLUGIN ) && !aChangedTypes.contains( PT_FAB ) )
+        return;
+
+    KISTATUSBAR* statusBar = dynamic_cast<KISTATUSBAR*>( aParentFrame->GetStatusBar() );
+    std::shared_ptr<REPORTER> reporter = std::make_shared<STATUSBAR_WARNING_REPORTER>( statusBar, wxS( "plugin" ) );
+    Pgm().GetPluginManager().ReloadPlugins( std::nullopt, reporter );
+}
 
 
 DIALOG_PCM::DIALOG_PCM( EDA_BASE_FRAME* parent, std::shared_ptr<PLUGIN_CONTENT_MANAGER> pcm ) :
@@ -359,10 +378,14 @@ void DIALOG_PCM::OnInstallFromFileClicked( wxCommandEvent& event )
     if( open_file_dialog.ShowModal() == wxID_CANCEL )
         return;
 
+    const bool apiWasEnabled = Pgm().GetCommonSettings()->m_Api.enable_server;
+
     PCM_TASK_MANAGER task_manager( m_pcm );
     task_manager.InstallFromFile( this, open_file_dialog.GetPath() );
 
-    m_changed_package_types.merge( task_manager.GetChangedPackageTypes() );
+    std::unordered_set<PCM_PACKAGE_TYPE>& changed = task_manager.GetChangedPackageTypes();
+    reloadApiPluginsIfNeeded( changed, apiWasEnabled, m_parentFrame );
+    m_changed_package_types.merge( changed );
 
     setInstalledPackages();
 
@@ -627,6 +650,8 @@ void DIALOG_PCM::OnApplyChangesClicked( wxCommandEvent& event )
     m_sdbSizer1Apply->Disable();
     m_sdbSizer1Cancel->Disable();
 
+    const bool apiWasEnabled = Pgm().GetCommonSettings()->m_Api.enable_server;
+
     PCM_TASK_MANAGER task_manager( m_pcm );
 
     for( const PENDING_ACTION& action : m_pendingActions )
@@ -644,7 +669,9 @@ void DIALOG_PCM::OnApplyChangesClicked( wxCommandEvent& event )
 
     task_manager.RunQueue( this );
 
-    m_changed_package_types.merge( task_manager.GetChangedPackageTypes() );
+    std::unordered_set<PCM_PACKAGE_TYPE>& changed = task_manager.GetChangedPackageTypes();
+    reloadApiPluginsIfNeeded( changed, apiWasEnabled, m_parentFrame );
+    m_changed_package_types.merge( changed );
 
     m_sdbSizer1OK->Enable();
     m_sdbSizer1Apply->Enable();
