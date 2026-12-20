@@ -82,6 +82,7 @@ set( QA_EESCHEMA_SRCS
     erc/test_erc_annotation.cpp
     erc/test_erc_empty_label.cpp
     erc/test_erc_empty_power_value.cpp
+    erc/test_erc_fileless_sheet.cpp
     erc/test_erc_four_way.cpp
 	erc/test_erc_label_not_connected.cpp
 	erc/test_erc_multiple_pin_to_pin.cpp

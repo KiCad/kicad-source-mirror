@@ -31,8 +31,12 @@
 #include <api/headless_sch_context.h>
 #include <api/schematic/schematic_tasks.pb.h>
 #include <api/schematic/schematic_types.pb.h>
+#include <qa_utils/file_utils.h>
+#include <qa_utils/wx_utils/unit_test_utils.h>
 #include <schematic_utils/schematic_file_util.h>
 #include <settings/settings_manager.h>
+#include <locale_io.h>
+#include <wx/filename.h>
 
 #include <schematic.h>
 #include <advanced_config.h>
@@ -42,6 +46,7 @@
 #include <sch_rule_area.h>
 #include <sch_screen.h>
 #include <sch_sheet.h>
+#include <sch_symbol.h>
 #include <set>
 #include <scoped_set_reset.h>
 
@@ -129,6 +134,75 @@ kiapi::common::ApiRequest makeGetErcTaskResultRequest( const std::string& aToken
 }
 
 
+schematic::types::SheetSymbol makeSheetSymbol( const KIID& aId, const wxString& aName,
+                                               const wxString& aFile )
+{
+    schematic::types::SheetSymbol sheet;
+    sheet.mutable_id()->set_value( aId.AsStdString() );
+    sheet.mutable_name_field()->mutable_text()->set_text( aName.ToStdString() );
+    sheet.mutable_filename_field()->mutable_text()->set_text( aFile.ToStdString() );
+    return sheet;
+}
+
+
+template <typename Command>
+API_RESULT sendSchematicCommand( API_HANDLER_SCH& aHandler, const SCHEMATIC& aSchematic,
+                                 const Command& aCommand )
+{
+    Command command = aCommand;
+    *command.mutable_header()->mutable_document() = makeDocument( aSchematic );
+
+    ApiRequest request;
+    request.mutable_header()->set_client_name( "kicad.qa" );
+    BOOST_REQUIRE( request.mutable_message()->PackFrom( command ) );
+
+    API_RESULT result = aHandler.Handle( request );
+    BOOST_REQUIRE( result.has_value() );
+    return result;
+}
+
+
+commands::ItemStatus createSheet( API_HANDLER_SCH& aHandler, const SCHEMATIC& aSchematic,
+                                  const schematic::types::SheetSymbol& aSheet )
+{
+    commands::CreateItems command;
+    BOOST_REQUIRE( command.add_items()->PackFrom( aSheet ) );
+
+    API_RESULT result = sendSchematicCommand( aHandler, aSchematic, command );
+
+    commands::CreateItemsResponse response;
+    BOOST_REQUIRE( result->message().UnpackTo( &response ) );
+    BOOST_REQUIRE_EQUAL( response.created_items_size(), 1 );
+    return response.created_items( 0 ).status();
+}
+
+
+commands::ItemStatus updateSheet( API_HANDLER_SCH& aHandler, const SCHEMATIC& aSchematic,
+                                  const schematic::types::SheetSymbol& aSheet )
+{
+    commands::UpdateItems command;
+    BOOST_REQUIRE( command.add_items()->PackFrom( aSheet ) );
+
+    API_RESULT result = sendSchematicCommand( aHandler, aSchematic, command );
+
+    commands::UpdateItemsResponse response;
+    BOOST_REQUIRE( result->message().UnpackTo( &response ) );
+    BOOST_REQUIRE_EQUAL( response.updated_items_size(), 1 );
+    return response.updated_items( 0 ).status();
+}
+
+
+commands::ItemStatus changeSheetFileViaApi( API_HANDLER_SCH& aHandler, const SCHEMATIC& aSchematic,
+                                            const SCH_SHEET* aSheet, const SCH_SHEET_PATH& aParent,
+                                            const wxString& aNewFilename )
+{
+    schematic::types::SheetSymbol sheet;
+    BOOST_REQUIRE( PackSheet( &sheet, aSheet, aParent ) );
+    sheet.mutable_filename_field()->mutable_text()->set_text( aNewFilename.ToStdString() );
+    return updateSheet( aHandler, aSchematic, sheet );
+}
+
+
 }
 
 
@@ -190,6 +264,196 @@ BOOST_AUTO_TEST_CASE( RejectedSheetCreateLeavesNoChanges )
 }
 
 
+BOOST_AUTO_TEST_CASE( FilelessSheetCreateAndAttachViaApi )
+{
+    SCHEMATIC* model = loadSchematic( wxS( "api_kitchen_sink" ) );
+    API_HANDLER_SCH handler( m_context );
+
+    const KIID id;
+    schematic::types::SheetSymbol sheet = makeSheetSymbol( id, wxS( "NoFile" ), wxEmptyString );
+    auto* channel = sheet.add_user_fields();
+    channel->set_name( "Channel" );
+    channel->mutable_text()->set_text( "base" );
+    auto* variant = sheet.mutable_variants()->add_variants();
+    variant->set_name( "fileless-variant" );
+    variant->set_dnp( true );
+    ( *variant->mutable_fields() )[ "Channel" ] = "override";
+
+    BOOST_CHECK_EQUAL( createSheet( handler, *model, sheet ).code(), commands::ISC_OK );
+
+    SCH_ITEM* created = model->Hierarchy().ResolveItem( id, nullptr, true );
+    BOOST_REQUIRE( created );
+
+    SCH_SHEET* createdSheet = static_cast<SCH_SHEET*>( created );
+    BOOST_CHECK( createdSheet->GetScreen() == nullptr );
+    BOOST_CHECK( createdSheet->GetFileName().IsEmpty() );
+
+    SCH_SHEET_PATH parent = model->Hierarchy()[0];
+    BOOST_REQUIRE( createdSheet->GetInstance( parent.Path() ) );
+    BOOST_CHECK( createdSheet->GetDNP( &parent, wxS( "fileless-variant" ) ) );
+    BOOST_CHECK_EQUAL( createdSheet->GetFieldText( wxS( "Channel" ), &parent, wxS( "fileless-variant" ) ),
+                       wxS( "override" ) );
+
+    SCH_SHEET_PATH createdPath = parent;
+    createdPath.push_back( createdSheet );
+    BOOST_CHECK( createdPath.GetPageNumber().IsEmpty() );
+
+    BOOST_CHECK_EQUAL( changeSheetFileViaApi( handler, *model, createdSheet, parent,
+                                              wxS( "child.kicad_sch" ) ).code(),
+                       commands::ISC_OK );
+
+    BOOST_REQUIRE( createdSheet->GetScreen() != nullptr );
+    BOOST_CHECK( createdSheet->GetScreen()->GetFileName().EndsWith( wxS( "child.kicad_sch" ) ) );
+    BOOST_CHECK_EQUAL( createdSheet->GetFileName(), wxS( "child.kicad_sch" ) );
+
+    createdPath = parent;
+    createdPath.push_back( createdSheet );
+    BOOST_CHECK( !createdPath.GetPageNumber().IsEmpty() );
+
+    bool inHierarchy = false;
+
+    for( const SCH_SHEET_PATH& path : model->Hierarchy() )
+    {
+        if( path.Last() == createdSheet )
+            inHierarchy = true;
+    }
+
+    BOOST_CHECK( inHierarchy );
+}
+
+
+BOOST_AUTO_TEST_CASE( RenameSheetFileViaApi )
+{
+    LOCALE_IO dummy;
+    KI_TEST::SCOPED_TEMP_DIR tempDir( wxS( "kicad_api_sheet_rename" ) );
+
+    SCHEMATIC* model = loadSchematic( wxS( "issue13212" ) );
+    API_HANDLER_SCH handler( m_context );
+    BOOST_REQUIRE_GE( model->Hierarchy().size(), 2 );
+    SCH_SHEET_PATH child = model->Hierarchy()[1];
+    SCH_SHEET* original = child.Last();
+    SCH_SHEET_PATH parent = child;
+    parent.pop_back();
+    BOOST_REQUIRE( original->GetScreen() != nullptr );
+
+    const wxString newPath = tempDir.ChildPathStr( wxS( "renamed.kicad_sch" ) );
+
+    BOOST_CHECK_EQUAL( changeSheetFileViaApi( handler, *model, original, parent, newPath ).code(),
+                       commands::ISC_OK );
+
+    BOOST_REQUIRE( original->GetScreen() != nullptr );
+    BOOST_CHECK( wxFileExists( original->GetScreen()->GetFileName() ) );
+    BOOST_CHECK( wxFileName( original->GetScreen()->GetFileName() ).GetFullName()
+                 == wxS( "renamed.kicad_sch" ) );
+    BOOST_CHECK( wxFileName( original->GetFileName() ).GetFullName() == wxS( "renamed.kicad_sch" ) );
+}
+
+
+BOOST_AUTO_TEST_CASE( LinkExistingScreenViaApi )
+{
+    SCHEMATIC* model = loadSchematic( wxS( "issue13212" ) );
+    API_HANDLER_SCH handler( m_context );
+    BOOST_REQUIRE_GE( model->Hierarchy().size(), 4 );
+
+    SCH_SHEET_PATH child = model->Hierarchy()[1];
+    SCH_SHEET* original = child.Last();
+    SCH_SHEET_PATH target = model->Hierarchy()[2];
+    SCH_SHEET* targetSheet = target.Last();
+    BOOST_REQUIRE( original->GetScreen() != nullptr );
+    BOOST_REQUIRE( targetSheet->GetScreen() != nullptr );
+    BOOST_REQUIRE( original->GetScreen() != targetSheet->GetScreen() );
+
+    SCH_SCREEN* targetScreen = targetSheet->GetScreen();
+    SCH_SHEET_PATH parent = child;
+    parent.pop_back();
+
+    BOOST_CHECK_EQUAL( changeSheetFileViaApi( handler, *model, original, parent,
+                                              targetSheet->GetFileName() ).code(),
+                       commands::ISC_OK );
+    BOOST_CHECK( original->GetScreen() == targetScreen );
+}
+
+
+BOOST_AUTO_TEST_CASE( FilelessSheetLinkExistingFileAssignsPage )
+{
+    LOCALE_IO dummy;
+    KI_TEST::SCOPED_TEMP_DIR tempDir( wxS( "kicad_api_sheet_fileless_load" ) );
+
+    wxFileName source( KI_TEST::GetEeschemaTestDataDir() );
+    source.SetFullName( wxS( "issue13212_subsheet_2.kicad_sch" ) );
+
+    wxFileName target( tempDir.ChildPathStr( wxS( "existing.kicad_sch" ) ) );
+    BOOST_REQUIRE( wxCopyFile( source.GetFullPath(), target.GetFullPath() ) );
+
+    SCHEMATIC* model = loadSchematic( wxS( "issue13212" ) );
+    API_HANDLER_SCH handler( m_context );
+
+    std::set<wxString> usedPages;
+
+    for( const SCH_SHEET_PATH& path : model->Hierarchy() )
+    {
+        if( !path.GetPageNumber().IsEmpty() )
+            usedPages.insert( path.GetPageNumber() );
+    }
+
+    const KIID id;
+    schematic::types::SheetSymbol sheet = makeSheetSymbol( id, wxS( "NoFile" ), wxEmptyString );
+    BOOST_REQUIRE_EQUAL( createSheet( handler, *model, sheet ).code(), commands::ISC_OK );
+
+    SCH_ITEM* created = model->Hierarchy().ResolveItem( id, nullptr, true );
+    BOOST_REQUIRE( created );
+
+    SCH_SHEET*     createdSheet = static_cast<SCH_SHEET*>( created );
+    SCH_SHEET_PATH parent = model->Hierarchy()[0];
+
+    BOOST_CHECK_EQUAL( changeSheetFileViaApi( handler, *model, createdSheet, parent,
+                                              target.GetFullPath() ).code(),
+                       commands::ISC_OK );
+
+    BOOST_REQUIRE( createdSheet->GetScreen() != nullptr );
+    BOOST_CHECK( createdSheet->GetScreen()->GetFileName() == target.GetFullPath() );
+
+    SCH_SHEET_PATH createdPath = parent;
+    createdPath.push_back( createdSheet );
+    BOOST_CHECK( !createdPath.GetPageNumber().IsEmpty() );
+    BOOST_CHECK( !usedPages.contains( createdPath.GetPageNumber() ) );
+}
+
+BOOST_AUTO_TEST_CASE( LoadExistingFileViaApi )
+{
+    LOCALE_IO dummy;
+    KI_TEST::SCOPED_TEMP_DIR tempDir( wxS( "kicad_api_sheet_load" ) );
+
+    wxFileName source( KI_TEST::GetEeschemaTestDataDir() );
+    source.SetFullName( wxS( "issue13212_subsheet_2.kicad_sch" ) );
+
+    wxFileName target( tempDir.ChildPathStr( wxS( "loaded.kicad_sch" ) ) );
+    BOOST_REQUIRE( wxCopyFile( source.GetFullPath(), target.GetFullPath() ) );
+
+    SCHEMATIC* model = loadSchematic( wxS( "issue13212" ) );
+    API_HANDLER_SCH handler( m_context );
+    BOOST_REQUIRE_GE( model->Hierarchy().size(), 2 );
+
+    SCH_SHEET_PATH child = model->Hierarchy()[1];
+    SCH_SHEET* original = child.Last();
+    SCH_SHEET_PATH parent = child;
+    parent.pop_back();
+    BOOST_REQUIRE( original->GetScreen() != nullptr );
+    SCH_SCREEN* oldScreen = original->GetScreen();
+    const wxString targetPath = target.GetFullPath();
+
+    BOOST_CHECK_EQUAL( changeSheetFileViaApi( handler, *model, original, parent, targetPath ).code(),
+                       commands::ISC_OK );
+
+    BOOST_REQUIRE( original->GetScreen() != nullptr );
+    BOOST_CHECK( original->GetScreen() != oldScreen );
+    BOOST_CHECK_EQUAL( original->GetScreen()->GetFileName(), targetPath );
+
+    for( SCH_ITEM* item : original->GetScreen()->Items().OfType( SCH_SYMBOL_T ) )
+        BOOST_CHECK( static_cast<SCH_SYMBOL*>( item )->GetRef( &child ).EndsWith( wxS( "?" ) ) );
+}
+
+
 BOOST_AUTO_TEST_CASE( RejectedSheetUpdateLeavesNoChanges )
 {
     SCHEMATIC*      model = loadSchematic( wxS( "issue13212" ) );
@@ -201,6 +465,9 @@ BOOST_AUTO_TEST_CASE( RejectedSheetUpdateLeavesNoChanges )
     parent.pop_back();
     const wxString originalName = original->GetName();
     const wxString originalPage = child.GetPageNumber();
+    const wxString originalFilename = original->GetFileName();
+    SCH_SCREEN*  originalScreen = original->GetScreen();
+    BOOST_REQUIRE( originalScreen );
 
     schematic::types::SheetSymbol sheet;
     BOOST_REQUIRE( PackSheet( &sheet, original, parent ) );
@@ -229,6 +496,14 @@ BOOST_AUTO_TEST_CASE( RejectedSheetUpdateLeavesNoChanges )
     BOOST_CHECK_EQUAL( original->GetName(), originalName );
     BOOST_CHECK_EQUAL( child.GetPageNumber(), originalPage );
     BOOST_CHECK( !model->HasVariant( wxS( "rejected-variant" ) ) );
+
+    // Clearing the file of an existing sheet is also rejected and leaves the screen linked
+    schematic::types::SheetSymbol clearFile;
+    BOOST_REQUIRE( PackSheet( &clearFile, original, parent ) );
+    clearFile.mutable_filename_field()->mutable_text()->set_text( "" );
+    BOOST_CHECK_EQUAL( updateSheet( handler, *model, clearFile ).code(), commands::ISC_INVALID_DATA );
+    BOOST_CHECK( original->GetScreen() == originalScreen );
+    BOOST_CHECK_EQUAL( original->GetFileName(), originalFilename );
 }
 
 

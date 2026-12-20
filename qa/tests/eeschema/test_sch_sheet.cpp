@@ -29,6 +29,7 @@
 #include <sch_sheet_pin.h>
 #include <sch_screen.h>
 #include <schematic.h>
+#include <validators.h>
 
 #include <qa_utils/uuid_test_utils.h>
 #include <qa_utils/wx_utils/wx_assert.h>
@@ -78,7 +79,7 @@ BOOST_AUTO_TEST_CASE( Default )
     BOOST_CHECK_EQUAL( m_csheet.GetPosition(), VECTOR2I( 0, 0 ) );
 
     BOOST_CHECK_EQUAL( m_sheet.GetParent(), nullptr );
-    BOOST_CHECK_EQUAL( m_sheet.CountSheets(), 1 );
+    BOOST_CHECK_EQUAL( m_sheet.CountSheets(), 0 );
 
     BOOST_CHECK_EQUAL( m_csheet.GetScreenCount(), 0 );
 
@@ -254,6 +255,25 @@ BOOST_AUTO_TEST_CASE( ComparePageNumIsAntisymmetric )
         BOOST_CHECK_NE( ab, 0 );
         BOOST_CHECK_EQUAL( ab, -SCH_SHEET::ComparePageNum( b, a ) );
     }
+}
+
+
+BOOST_AUTO_TEST_CASE( EmptySheetFilenameIsValid )
+{
+    BOOST_CHECK( GetFieldValidationErrorMessage( FIELD_T::SHEET_FILENAME, wxEmptyString ).IsEmpty() );
+}
+
+
+BOOST_AUTO_TEST_CASE( FilelessSheetModel )
+{
+    BOOST_CHECK( !m_sheet.HasSchematicFile() );
+
+    m_sheet.AddPin( new SCH_SHEET_PIN( &m_sheet, VECTOR2I( 0, 0 ), "P" ) );
+
+    BOOST_CHECK( !m_sheet.HasUndefinedPins() );
+    m_sheet.CleanupSheet();
+    BOOST_CHECK_EQUAL( m_sheet.GetPins().size(), 1 );
+    BOOST_CHECK_EQUAL( m_sheet.Similarity( m_csheet ), 1.0 );
 }
 
 

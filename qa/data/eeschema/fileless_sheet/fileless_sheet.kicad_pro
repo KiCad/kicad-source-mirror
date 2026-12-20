@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "filename": "fileless_sheet.kicad_pro",
+    "version": 3
+  },
+  "schematic": {
+    "meta": {
+      "version": 1
+    },
+    "top_level_sheets": [
+      {
+        "uuid": "a73a1a99-477f-41bc-827c-0926dd37d2e7",
+        "name": "Root",
+        "filename": "fileless_sheet.kicad_sch"
+      }
+    ]
+  },
+  "sheets": [
+    [
+      "a73a1a99-477f-41bc-827c-0926dd37d2e7",
+      "Root"
+    ]
+  ]
+}
