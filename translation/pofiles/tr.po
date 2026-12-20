@@ -37,7 +37,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-17 16:09+0300\n"
-"PO-Revision-Date: 2026-12-09 21:51+0000\n"
+"PO-Revision-Date: 2026-12-21 00:51+0000\n"
 "Last-Translator: YÜKSEL AÇIKGÖZ <yuksel@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Turkish <https://hosted.weblate.org/projects/kicad/v10/tr/>\n"
 "Language: tr\n"
@@ -45,7 +45,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.12.2.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: 3d-viewer/3d_cache/3d_plugin_manager.cpp:58
 #: common/dialogs/panel_embedded_files.cpp:383
@@ -5888,7 +5888,7 @@ msgstr "Minimum bakır açıklığı"
 
 #: common/dialogs/panel_setup_netclasses.cpp:731
 msgid "Minimum track width"
-msgstr "En ince yol genişliği"
+msgstr "Minimum yol genişliği"
 
 #: common/dialogs/panel_setup_netclasses.cpp:732
 msgid "Via pad diameter"
@@ -9467,7 +9467,7 @@ msgstr "Tanınmayan karakter '%c'"
 
 #: common/libeval_compiler/libeval_compiler.cpp:710
 msgid "Expression evaluation stack overflow"
-msgstr ""
+msgstr "İfade değerlendirme yığını taştı"
 
 #: common/libeval_compiler/libeval_compiler.cpp:883
 msgid "Unknown parent of function parameters"
@@ -9500,8 +9500,8 @@ msgstr "Tanınmayan işlev '%s'"
 #, c-format
 msgid "Function '%s' takes %d argument"
 msgid_plural "Function '%s' takes %d arguments"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "'%s' fonksiyonu %d argüman alır"
+msgstr[1] "'%s' fonksiyonu %d argüman alır"
 
 #: common/libeval_compiler/libeval_compiler.cpp:1087
 #, c-format
@@ -21499,6 +21499,9 @@ msgid ""
 "A connection of net %s passes over a pin or wire of another net and could "
 "not be rerouted. The nets may be joined and require manual fixing."
 msgstr ""
+"%s ağının bir bağlantısı, başka bir ağın pini veya teli üzerinden geçiyor ve "
+"yeniden yönlendirilemedi. Ağlar birleşmiş olabilir ve elle düzeltilmesi "
+"gerekir."
 
 #: eeschema/sch_io/cadstar/cadstar_sch_archive_loader.cpp:1649
 #, c-format
@@ -21648,6 +21651,9 @@ msgid ""
 "A wire of net %s passes over a pin or wire of another net and could not be "
 "rerouted. The nets may be joined and require manual fixing."
 msgstr ""
+"%s ağının bir teli, başka bir ağın pini veya teli üzerinden geçiyor ve "
+"yeniden yönlendirilemedi. Ağlar birleşmiş olabilir ve elle düzeltilmesi "
+"gerekir."
 
 #: eeschema/sch_io/eagle/sch_io_eagle.cpp:1984
 #, c-format
@@ -22257,6 +22263,8 @@ msgstr "LTspice şematik dosyaları"
 #, c-format
 msgid "Skipped graphic on line %llu of symbol '%s' with fewer than two points."
 msgstr ""
+"%llu. satırdaki '%s' sembolüne ait grafik, ikiden az noktası olduğu için "
+"atlandı."
 
 #: eeschema/sch_io/pads/sch_io_pads.cpp:1473
 #, c-format
@@ -47080,18 +47088,16 @@ msgid "No differential pair gap defined."
 msgstr "Herhangi bir diferansiyel çift boşluğu tanımlanmadı."
 
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:60
-#, fuzzy
 msgid "Add a track width"
-msgstr "En ince yol genişliği"
+msgstr "Yol genişliği ekle"
 
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:65
 msgid "Sort track widths by increasing width"
-msgstr ""
+msgstr "Yol genişliklerini artan genişliğe göre sırala"
 
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:73
-#, fuzzy
 msgid "Delete the selected track widths"
-msgstr "Yol genişliğini seçmek için denetim"
+msgstr "Seçili yol genişliklerini sil"
 
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:106 pcbnew/pad.cpp:1881
 #: pcbnew/pcb_track.cpp:2456 pcbnew/pcb_track.cpp:3216
@@ -47101,18 +47107,16 @@ msgid "Hole"
 msgstr "Delik"
 
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:125
-#, fuzzy
 msgid "Add a via size"
-msgstr "Bitmap görüntüsü ekleme"
+msgstr "Geçit boyutu ekle"
 
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:130
 msgid "Sort via sizes by increasing diameter, then hole"
-msgstr ""
+msgstr "Geçit boyutlarını artan çapa, ardından deliğe göre sırala"
 
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:138
-#, fuzzy
 msgid "Delete the selected via sizes"
-msgstr "Seçili öge(ler)i sil"
+msgstr "Seçili geçit boyutlarını sil"
 
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:152
 msgid "Differential Pairs"
@@ -47127,19 +47131,16 @@ msgid "Via Gap"
 msgstr "Geçit Boşluğu"
 
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:193
-#, fuzzy
 msgid "Add a differential pair dimension"
-msgstr "Diferansiyel Çift Boyutları"
+msgstr "Diferansiyel çift ölçüsü ekle"
 
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:198
-#, fuzzy
 msgid "Sort differential pairs by increasing width, then gap"
-msgstr "Ağ sınıfındaki diferansiyel çift boyutlarını kullan"
+msgstr "Diferansiyel çiftleri artan genişliğe, ardından aralığa göre sırala"
 
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:206
-#, fuzzy
 msgid "Delete the selected differential pair dimensions"
-msgstr "Diferansiyel Çift Boyutlarını Seç"
+msgstr "Seçili diferansiyel çift ölçülerini sil"
 
 #: pcbnew/dialogs/panel_setup_tuning_patterns_base.cpp:19
 msgid "Default Properties for Single Track Tuning"
@@ -49144,9 +49145,8 @@ msgid "Checking solder mask web integrity..."
 msgstr "Lehim maskesi köprü bütünlüğü kontrol ediliyor..."
 
 #: pcbnew/drc/drc_test_provider_text_dims.cpp:79
-#, fuzzy
 msgid "Checking text dimensions and mirroring..."
-msgstr "Metin boyutları kontrol ediliyor..."
+msgstr "Metin boyutları ve yansıtma kontrol ediliyor..."
 
 #: pcbnew/drc/drc_test_provider_text_dims.cpp:106
 #, c-format
@@ -50348,9 +50348,8 @@ msgid "Thermal reliefs for PTH"
 msgstr "PTH için termal rölyefler"
 
 #: pcbnew/footprint.cpp:4992
-#, fuzzy
 msgid "Footprint Type"
-msgstr "Ayak izi türü:"
+msgstr "Ayak İzi Türü"
 
 #: pcbnew/footprint.cpp:4994
 msgid "Not in Schematic"
@@ -51692,14 +51691,14 @@ msgid "Added group '%s' to group '%s'."
 msgstr "'%s' grubu '%s' grubuna eklendi."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:2039
-#, fuzzy, c-format
+#, c-format
 msgid "Remove group '%s' from group '%s'."
-msgstr "%s öğesini '%s' grubundan kaldır."
+msgstr "'%s' grubunu '%s' grubundan kaldır."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:2044
-#, fuzzy, c-format
+#, c-format
 msgid "Removed group '%s' from group '%s'."
-msgstr "%s, '%s' grubundan kaldırıldı."
+msgstr "'%s' grubu '%s' grubundan kaldırıldı."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:2083
 #, c-format
@@ -52233,7 +52232,7 @@ msgstr "Termal Rölyef Aralığı"
 
 #: pcbnew/pcb_barcode.cpp:465
 msgid "The barcode text is empty. Enter the text to encode."
-msgstr ""
+msgstr "Barkod metni boş. Kodlanacak metni girin."
 
 #: pcbnew/pcb_barcode.cpp:478
 msgid ""
@@ -52534,6 +52533,8 @@ msgid ""
 "The board uses more layers than the %d KiCad user layers. The layers that "
 "did not fit share '%s'."
 msgstr ""
+"Kart, KiCad'in %d kullanıcı katmanından fazlasını kullanıyor. Sığmayan "
+"katmanlar '%s' katmanını paylaşıyor."
 
 #: pcbnew/pcb_io/allegro/allegro_builder.cpp:5055
 msgid "Constructing caches"
@@ -57862,7 +57863,7 @@ msgstr ""
 
 #: pcbnew/tools/pcb_actions.cpp:605
 msgid "Move Individually"
-msgstr "Tek Tek Taşı"
+msgstr "Ayrı Olarak Taşı"
 
 #: pcbnew/tools/pcb_actions.cpp:606
 msgid "Moves the selected items one-by-one"
