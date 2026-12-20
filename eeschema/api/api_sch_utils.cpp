@@ -535,14 +535,6 @@ bool PackSheet( kiapi::schematic::types::SheetSymbol* aOutput, const SCH_SHEET* 
 bool ValidateSheetInstance( commands::ItemStatus* aStatus, const SCH_SHEET* aSheet,
                             const kiapi::schematic::types::SheetSymbol& aInput )
 {
-    // A sheet with no backing file is not supported at the moment.
-    if( aSheet->GetFileName().IsEmpty() )
-    {
-        aStatus->set_code( commands::ItemStatusCode::ISC_INVALID_DATA );
-        aStatus->set_error_message( "sheet filename is required" );
-        return false;
-    }
-
     for( const kiapi::schematic::types::SheetVariant& variant : aInput.variants().variants() )
     {
         if( variant.name().empty() )
@@ -656,14 +648,23 @@ bool ApplySheetInstance( commands::ItemStatus* aStatus, SCH_SHEET* aSheet,
     if( !ValidateSheetInstance( aStatus, aSheet, aInput ) )
         return false;
 
-    wxString       pageNumber = wxString::FromUTF8( aInput.page_number() );
     SCH_SHEET_PATH path( aParentPath );
-
     path.push_back( aSheet );
 
-    // Creates the placement record when it is missing and keeps an existing one's variants; an
-    // empty page number in the request leaves the placement on the page it already has.
-    path.SetPageNumber( pageNumber.IsEmpty() ? path.GetPageNumber() : pageNumber );
+    if( aSheet->HasSchematicFile() )
+    {
+        wxString pageNumber = wxString::FromUTF8( aInput.page_number() );
+
+        // Creates the placement record when it is missing and keeps an existing one's variants; an
+        // empty page number in the request leaves the placement on the page it already has.
+        path.SetPageNumber( pageNumber.IsEmpty() ? path.GetPageNumber() : pageNumber );
+    }
+    else
+    {
+        // Fileless sheets are absent from the hierarchy, so create their placement record
+        // explicitly to keep the variants and attributes keyed by the parent path.
+        path.SetPageNumber( path.GetPageNumber() );
+    }
 
     // A request that carries no variant set leaves the placement's variants as they are.
     if( aInput.has_variants() )

@@ -1395,6 +1395,11 @@ HANDLER_RESULT<ItemRequestStatus> API_HANDLER_SCH::handleCreateUpdateItemsIntern
     SCH_COMMIT* commit = static_cast<SCH_COMMIT*>( getCurrentCommit( aClientName ) );
     int         commitCheckpoint = commit->Checkpoint();
     bool        connectivityChanged = false;   // an in-place symbol update invalidated the net graph
+    bool        fileAssociationChanged = false;
+    bool        nonUndoableFileChange = false;
+    SCH_SHEET_LIST originalHierarchy;
+    bool           originalHierarchyBuilt = false;
+    std::vector<std::pair<SCH_SHEET*, SCH_SHEET_PATH>> clearAnnotationTargets;
     EDA_ITEM*   container = targetScreen;
 
     if( containerResult->has_value() )
@@ -1505,6 +1510,7 @@ HANDLER_RESULT<ItemRequestStatus> API_HANDLER_SCH::handleCreateUpdateItemsIntern
 
         SCH_ITEM* existingItem = nullptr;
         SCH_SHEET_PATH existingPath;
+        bool sheetFileChanged = false;
 
         existingItem = targetPath.ResolveItem( item->m_Uuid );
 
@@ -1597,33 +1603,81 @@ HANDLER_RESULT<ItemRequestStatus> API_HANDLER_SCH::handleCreateUpdateItemsIntern
         {
             SCH_SHEET* sheet = static_cast<SCH_SHEET*>( item.get() );
 
+            if( !aCreate )
+            {
+                SCH_SHEET* existingSheet = static_cast<SCH_SHEET*>( existingItem );
+
+                if( sheet->GetFileName().IsEmpty() && existingSheet->HasSchematicFile() )
+                {
+                    status.set_code( ItemStatusCode::ISC_INVALID_DATA );
+                    status.set_error_message( "clearing a sheet file through the API is not supported" );
+                    aItemHandler( status, anyItem );
+                    continue;
+                }
+            }
+
             if( !ValidateSheetInstance( &status, sheet, sheetProto ) )
             {
                 aItemHandler( status, anyItem );
                 continue;
             }
 
-            if( aCreate && !sheet->GetScreen() )
+            if( aCreate && !sheet->GetScreen() && !sheet->GetFileName().IsEmpty() )
             {
                 sheet->SetScreen( new SCH_SCREEN( schematic() ) );
 
-                if( wxString rawFilename = sheet->GetFileName(); !rawFilename.IsEmpty() )
-                {
-                    wxFileName fileName( ExpandTextVars( rawFilename, &schematic()->Project(), INTERNAL ) );
-                    wxFileName parentFileName( targetPath.LastScreen()->GetFileName() );
+                wxString   rawFilename = sheet->GetFileName();
+                wxFileName fileName( ExpandTextVars( rawFilename, &schematic()->Project(), INTERNAL ) );
+                wxFileName parentFileName( targetPath.LastScreen()->GetFileName() );
 
-                    if( !fileName.Normalize( FN_NORMALIZE_FLAGS | wxPATH_NORM_ENV_VARS,
-                                             parentFileName.GetPath() ) )
+                if( !fileName.Normalize( FN_NORMALIZE_FLAGS | wxPATH_NORM_ENV_VARS, parentFileName.GetPath() ) )
+                {
+                    status.set_code( ItemStatusCode::ISC_INVALID_DATA );
+                    status.set_error_message( fmt::format( "could not resolve sheet filename '{}' for new sheet",
+                                                           rawFilename.ToStdString() ) );
+                    aItemHandler( status, anyItem );
+                    continue;
+                }
+
+                sheet->GetScreen()->SetFileName( fileName.GetFullPath() );
+                sheet->GetScreen()->SetContentModified();
+            }
+
+            if( !aCreate )
+            {
+                SCH_SHEET* existingSheet = static_cast<SCH_SHEET*>( existingItem );
+                wxString   newFilename = sheet->GetFileName();
+
+                if( !newFilename.IsEmpty() && newFilename != existingSheet->GetFileName() )
+                {
+                    wxString error;
+                    bool     undoable = true;
+                    bool     clearAnnotation = false;
+
+                    if( !originalHierarchyBuilt )
+                    {
+                        originalHierarchy.BuildSheetList( &schematic()->Root(), true );
+                        originalHierarchyBuilt = true;
+                    }
+
+                    if( !::ChangeSheetFile( *schematic(), existingPath, existingSheet, newFilename,
+                                            &clearAnnotation, &undoable, nullptr,
+                                            m_frame ? frame() : nullptr, toolManager(), &error ) )
                     {
                         status.set_code( ItemStatusCode::ISC_INVALID_DATA );
-                        status.set_error_message( fmt::format( "could not resolve sheet filename '{}' for new sheet",
-                                                               rawFilename.ToStdString() ) );
+                        status.set_error_message( error.IsEmpty() ? "could not change sheet file"
+                                                                  : error.ToStdString() );
                         aItemHandler( status, anyItem );
                         continue;
                     }
 
-                    sheet->GetScreen()->SetFileName( fileName.GetFullPath() );
-                    sheet->GetScreen()->SetContentModified();
+                    fileAssociationChanged = true;
+                    nonUndoableFileChange |= !undoable;
+                    connectivityChanged = true;
+                    sheetFileChanged = true;
+
+                    if( clearAnnotation )
+                        clearAnnotationTargets.emplace_back( existingSheet, existingPath );
                 }
             }
 
@@ -1713,7 +1767,7 @@ HANDLER_RESULT<ItemRequestStatus> API_HANDLER_SCH::handleCreateUpdateItemsIntern
                 SCH_SHEET* sheet = static_cast<SCH_SHEET*>( createdItem );
                 kiapi::schematic::types::SheetSymbol packed;
 
-                if( sheetProto.page_number().empty() )
+                if( sheetProto.page_number().empty() && sheet->HasSchematicFile() )
                     sheetProto.set_page_number( hierarchy.GetNextPageNumber().ToUTF8() );
 
                 if( !ApplySheetInstance( &status, sheet, sheetProto, targetPath, schematic() ) )
@@ -1754,7 +1808,11 @@ HANDLER_RESULT<ItemRequestStatus> API_HANDLER_SCH::handleCreateUpdateItemsIntern
                 continue;
             }
 
-            commit->Modify( existingItem, targetScreen );
+            // A sheet file change may have attached a new screen, which SCH_SHEET::swapData()
+            // cannot restore, so do not stage an undo image for it.
+            if( existingItem->Type() != SCH_SHEET_T || !sheetFileChanged )
+                commit->Modify( existingItem, targetScreen );
+
             existingItem->SwapItemData( static_cast<SCH_ITEM*>( item.get() ) );
 
             if( existingItem->IsConnectable() )
@@ -1812,8 +1870,34 @@ HANDLER_RESULT<ItemRequestStatus> API_HANDLER_SCH::handleCreateUpdateItemsIntern
         aItemHandler( status, newItem );
     }
 
+    if( fileAssociationChanged )
+    {
+        schematic()->RefreshHierarchy();
+
+        if( m_frame )
+            frame()->UpdateHierarchyNavigator();
+    }
+
     if( m_frame && connectivityChanged )
         frame()->RecalculateConnections( commit, LOCAL_CLEANUP );
+
+    if( !clearAnnotationTargets.empty() )
+    {
+        SCH_SCREENS screensList( &schematic()->Root() );
+        screensList.ClearAnnotationOfNewSheetPaths( originalHierarchy );
+
+        for( auto& [sheet, parentPath] : clearAnnotationTargets )
+        {
+            SCH_SHEET_PATH sheetPath = parentPath;
+            sheetPath.push_back( sheet );
+
+            if( SCH_SCREEN* screen = sheet->GetScreen() )
+                screen->ClearAnnotation( &sheetPath, false );
+        }
+    }
+
+    if( nonUndoableFileChange && m_frame )
+        frame()->ClearUndoRedoList();
 
     if( !m_activeClients.contains( aClientName ) )
     {

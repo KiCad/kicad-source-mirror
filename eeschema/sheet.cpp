@@ -53,19 +53,115 @@
 #include <advanced_config.h>
 #include <pgm_base.h>
 #include <libraries/symbol_library_adapter.h>
+#include <eeschema_settings.h>
+#include <settings/settings_manager.h>
 
 #include "printing/sch_printout.h"
 
 
-bool SCH_EDIT_FRAME::CheckSheetForRecursion( SCH_SHEET* aSheet, SCH_SHEET_PATH* aCurrentSheet )
+namespace
 {
-    wxASSERT( aSheet && aCurrentSheet );
 
-    wxString msg;
-    SCH_SHEET_LIST schematicSheets = Schematic().Hierarchy();
+bool confirmIfGUI( SCH_EDIT_FRAME* aFrame, const wxString& aMessage )
+{
+    return !aFrame || IsOK( aFrame, aMessage );
+}
+
+
+bool confirmLoad( SCH_EDIT_FRAME* aFrame, const wxString& aTitle, const wxString& aMessage, const wxString& aDetail,
+                  const wxString& aOkLabel, const wxString& aCancelLabel )
+{
+    if( !aFrame )
+        return true;
+
+    KICAD_MESSAGE_DIALOG dlg( aFrame, aMessage, aTitle,
+                              wxOK | wxCANCEL | wxCANCEL_DEFAULT | wxCENTER | wxICON_QUESTION );
+
+    if( !aDetail.IsEmpty() )
+        dlg.SetExtendedMessage( aDetail );
+
+    if( !aOkLabel.IsEmpty() || !aCancelLabel.IsEmpty() )
+    {
+        dlg.SetOKCancelLabels(
+                KICAD_MESSAGE_DIALOG::ButtonLabel( aOkLabel.IsEmpty() ? _( "OK" ) : aOkLabel ),
+                KICAD_MESSAGE_DIALOG::ButtonLabel( aCancelLabel.IsEmpty() ? _( "Cancel" ) : aCancelLabel ) );
+    }
+
+    return dlg.ShowModal() != wxID_CANCEL;
+}
+
+
+bool confirmCaseSensitiveIfGUI( SCH_EDIT_FRAME* aFrame, const wxString& aName )
+{
+    if( !aFrame )
+        return true;
+
+    wxString msg = wxString::Format( _( "The file name '%s' can cause issues with an existing file name\n"
+                                        "already defined in the schematic on systems that support case\n"
+                                        "insensitive file names.  This will cause issues if you copy this\n"
+                                        "project to an operating system that supports case insensitive file\n"
+                                        "names.\n\nDo you wish to continue?" ),
+                                     aName );
+
+    wxRichMessageDialog dlg( aFrame, msg, _( "Warning" ), wxYES_NO | wxNO_DEFAULT | wxICON_QUESTION );
+    dlg.ShowCheckBox( _( "Do not show this message again." ) );
+    dlg.SetYesNoLabels( wxMessageDialog::ButtonLabel( _( "Create New Sheet" ) ),
+                        wxMessageDialog::ButtonLabel( _( "Cancel" ) ) );
+
+    // The generic dialog ignores Escape when Yes/No carry custom labels
+    dlg.SetEscapeId( wxID_NO );
+
+    if( dlg.ShowModal() != wxID_YES )
+        return false;
+
+    if( EESCHEMA_SETTINGS* cfg = aFrame->eeconfig() )
+        cfg->m_Appearance.show_sheet_filename_case_sensitivity_dialog = !dlg.IsCheckBoxChecked();
+
+    return true;
+}
+
+
+void reportError( SCH_EDIT_FRAME* aFrame, wxString* aError, const wxString& aMessage,
+                  const wxString& aDetail = wxEmptyString )
+{
+    if( aError )
+        *aError = aMessage;
+
+    if( !aFrame )
+        return;
+
+    if( aDetail.IsEmpty() )
+        DisplayError( aFrame, aMessage );
+    else
+        DisplayErrorMessage( aFrame, aMessage, aDetail );
+}
+
+} // namespace
+
+
+static void initSheet( SCHEMATIC& aSchematic, SCH_SHEET* aSheet,
+                       const wxString& aNewFilename, SCH_SCREEN* aParentScreen,
+                       EESCHEMA_SETTINGS* aSettings );
+
+static bool loadSheetFromFile( SCHEMATIC& aSchematic, SCH_SHEET* aSheet,
+                               const SCH_SHEET_PATH& aParentPath,
+                               const wxString& aFileName, bool aSkipRecursionCheck,
+                               bool aSkipLibCheck, SCH_EDIT_FRAME* aFrame, wxString* aError );
+
+static bool allowCaseSensitiveFileNameClashes( SCHEMATIC& aSchematic, const wxString& aOldName,
+                                               const wxString& aSchematicFileName,
+                                               SCH_EDIT_FRAME* aFrame );
+
+
+static bool checkSheetForRecursion( SCHEMATIC& aSchematic, SCH_SHEET* aSheet,
+                                    const SCH_SHEET_PATH& aParentPath, wxString* aError )
+{
+    wxASSERT( aSheet );
+
+    SCH_SHEET_LIST schematicSheets = aSchematic.Hierarchy();
     SCH_SHEET_LIST loadedSheets( aSheet );  // This is the schematicSheets of the loaded file.
 
-    wxString destFilePath = aCurrentSheet->LastScreen()->GetFileName();
+    wxString destFilePath = aParentPath.LastScreen()->GetFileName();
 
     if( destFilePath.IsEmpty() )
     {
@@ -77,11 +173,71 @@ bool SCH_EDIT_FRAME::CheckSheetForRecursion( SCH_SHEET* aSheet, SCH_SHEET_PATH* 
     // debug message box inside the paste tool's coroutine
     if( schematicSheets.TestForRecursion( loadedSheets, destFilePath ) )
     {
-        msg.Printf( _( "The sheet changes cannot be made because the destination sheet already "
-                       "has the sheet '%s' or one of its subsheets as a parent somewhere in the "
-                       "schematic hierarchy." ),
-                    destFilePath );
-        DisplayError( this, msg );
+        if( aError )
+        {
+            aError->Printf( _( "The sheet changes cannot be made because the destination sheet already "
+                               "has the sheet '%s' or one of its subsheets as a parent somewhere in the "
+                               "schematic hierarchy." ),
+                            destFilePath );
+        }
+
+        return true;
+    }
+
+    return false;
+}
+
+
+bool SCH_EDIT_FRAME::CheckSheetForRecursion( SCH_SHEET* aSheet, SCH_SHEET_PATH* aCurrentSheet )
+{
+    wxASSERT( aSheet && aCurrentSheet );
+
+    wxString error;
+
+    if( checkSheetForRecursion( Schematic(), aSheet, *aCurrentSheet, &error ) )
+    {
+        DisplayError( this, error );
+        return true;
+    }
+
+    return false;
+}
+
+
+static wxString projectNameForInstances( SCHEMATIC& aSchematic )
+{
+    wxString name = aSchematic.Project().GetProjectName();
+
+    if( name.IsEmpty() )
+    {
+        if( SCH_SCREEN* rootScreen = aSchematic.RootScreen() )
+            name = wxFileName( rootScreen->GetFileName() ).GetName();
+    }
+
+    if( name.IsEmpty() )
+        name = wxS( "noname" );
+
+    return name;
+}
+
+
+static bool checkForNoFullyDefinedLibIds( SCH_SHEET* aSheet, wxString* aMessage )
+{
+    wxASSERT( aSheet && aSheet->GetScreen() );
+
+    SCH_SCREENS newScreens( aSheet );
+
+    if( newScreens.HasNoFullyDefinedLibIds() )
+    {
+        if( aMessage )
+        {
+            aMessage->Printf( _( "The schematic '%s' has not had its symbol library links remapped "
+                                 "to the symbol library table.  The project this schematic belongs to "
+                                 "must first be remapped before it can be imported into the current "
+                                 "project." ),
+                              aSheet->GetScreen()->GetFileName() );
+        }
+
         return true;
     }
 
@@ -91,18 +247,10 @@ bool SCH_EDIT_FRAME::CheckSheetForRecursion( SCH_SHEET* aSheet, SCH_SHEET_PATH* 
 
 bool SCH_EDIT_FRAME::checkForNoFullyDefinedLibIds( SCH_SHEET* aSheet )
 {
-    wxASSERT( aSheet && aSheet->GetScreen() );
-
     wxString msg;
-    SCH_SCREENS newScreens( aSheet );
 
-    if( newScreens.HasNoFullyDefinedLibIds() )
+    if( ::checkForNoFullyDefinedLibIds( aSheet, &msg ) )
     {
-        msg.Printf( _( "The schematic '%s' has not had its symbol library links remapped "
-                       "to the symbol library table.  The project this schematic belongs to "
-                       "must first be remapped before it can be imported into the current "
-                       "project." ),
-                    aSheet->GetScreen()->GetFileName() );
         DisplayInfoMessage( this, msg );
         return true;
     }
@@ -113,80 +261,123 @@ bool SCH_EDIT_FRAME::checkForNoFullyDefinedLibIds( SCH_SHEET* aSheet )
 
 void SCH_EDIT_FRAME::InitSheet( SCH_SHEET* aSheet, const wxString& aNewFilename )
 {
-    SCH_SCREEN* newScreen = new SCH_SCREEN( &Schematic() );
+    initSheet( Schematic(), aSheet, aNewFilename, GetScreen(), eeconfig() );
+}
+
+
+static void initSheet( SCHEMATIC& aSchematic, SCH_SHEET* aSheet,
+                       const wxString& aNewFilename, SCH_SCREEN* aParentScreen,
+                       EESCHEMA_SETTINGS* aSettings )
+{
+    SCH_SCREEN* newScreen = new SCH_SCREEN( &aSchematic );
     aSheet->SetScreen( newScreen );
-    aSheet->GetScreen()->SetContentModified();
-    aSheet->GetScreen()->SetFileName( aNewFilename );
+    newScreen->SetContentModified();
+    newScreen->SetFileName( aNewFilename );
 
-    EESCHEMA_SETTINGS* cfg = eeconfig();
-    wxCHECK( cfg, /* void */ );
+    if( !aSettings || !aParentScreen )
+        return;
 
-    if( cfg->m_PageSettings.export_paper )
-        newScreen->SetPageSettings( GetScreen()->GetPageSettings() );
+    if( aSettings->m_PageSettings.export_paper )
+        newScreen->SetPageSettings( aParentScreen->GetPageSettings() );
 
-    const TITLE_BLOCK& tb1 = GetScreen()->GetTitleBlock();
+    const TITLE_BLOCK& tb1 = aParentScreen->GetTitleBlock();
     TITLE_BLOCK        tb2 = newScreen->GetTitleBlock();
 
-    if( cfg->m_PageSettings.export_revision )
+    if( aSettings->m_PageSettings.export_revision )
         tb2.SetRevision( tb1.GetRevision() );
 
-    if( cfg->m_PageSettings.export_date )
+    if( aSettings->m_PageSettings.export_date )
         tb2.SetDate( tb1.GetDate() );
 
-    if( cfg->m_PageSettings.export_title )
+    if( aSettings->m_PageSettings.export_title )
         tb2.SetTitle( tb1.GetTitle() );
 
-    if( cfg->m_PageSettings.export_company )
+    if( aSettings->m_PageSettings.export_company )
         tb2.SetCompany( tb1.GetCompany() );
 
-    if( cfg->m_PageSettings.export_comment1 )
+    if( aSettings->m_PageSettings.export_comment1 )
         tb2.SetComment( 0, tb1.GetComment( 0 ) );
 
-    if( cfg->m_PageSettings.export_comment2 )
+    if( aSettings->m_PageSettings.export_comment2 )
         tb2.SetComment( 1, tb1.GetComment( 1 ) );
 
-    if( cfg->m_PageSettings.export_comment3 )
+    if( aSettings->m_PageSettings.export_comment3 )
         tb2.SetComment( 2, tb1.GetComment( 2 ) );
 
-    if( cfg->m_PageSettings.export_comment4 )
+    if( aSettings->m_PageSettings.export_comment4 )
         tb2.SetComment( 3, tb1.GetComment( 3 ) );
 
-    if( cfg->m_PageSettings.export_comment5 )
+    if( aSettings->m_PageSettings.export_comment5 )
         tb2.SetComment( 4, tb1.GetComment( 4 ) );
 
-    if( cfg->m_PageSettings.export_comment6 )
+    if( aSettings->m_PageSettings.export_comment6 )
         tb2.SetComment( 5, tb1.GetComment( 5 ) );
 
-    if( cfg->m_PageSettings.export_comment7 )
+    if( aSettings->m_PageSettings.export_comment7 )
         tb2.SetComment( 6, tb1.GetComment( 6 ) );
 
-    if( cfg->m_PageSettings.export_comment8 )
+    if( aSettings->m_PageSettings.export_comment8 )
         tb2.SetComment( 7, tb1.GetComment( 7 ) );
 
-    if( cfg->m_PageSettings.export_comment9 )
+    if( aSettings->m_PageSettings.export_comment9 )
         tb2.SetComment( 8, tb1.GetComment( 8 ) );
 
     newScreen->SetTitleBlock( tb2 );
 }
 
 
-bool SCH_EDIT_FRAME::ChangeSheetFile( SCH_SHEET* aSheet, const wxString& aNewFilename,
-                                      bool* aClearAnnotationNewItems, bool* aIsUndoable,
-                                      const wxString* aSourceSheetFilename )
+bool ChangeSheetFile( SCHEMATIC& aSchematic, const SCH_SHEET_PATH& aParentPath, SCH_SHEET* aSheet,
+                      const wxString& aNewFilename, bool* aClearAnnotationNewItems, bool* aIsUndoable,
+                      const wxString* aSourceSheetFilename, SCH_EDIT_FRAME* aFrame, TOOL_MANAGER* aToolManager,
+                      wxString* aError )
 {
-    if( aNewFilename.IsEmpty() )
-        return false;
-
     const bool wasFileless = !aSheet->HasSchematicFile();
 
-    wxString    msg;
-    SCHEMATIC&  schematic = Schematic();
+    bool clearAnnotation = false;
+    bool undoable = true;
+
+    auto finish = [&]( bool aOk ) -> bool
+    {
+        if( aClearAnnotationNewItems )
+            *aClearAnnotationNewItems = aOk ? clearAnnotation : false;
+
+        if( aIsUndoable )
+            *aIsUndoable = aOk ? undoable : true;
+
+        return aOk;
+    };
+
+    auto fail = [&]( const wxString& aMessage, const wxString& aDetail = wxEmptyString ) -> bool
+    {
+        reportError( aFrame, aError, aMessage, aDetail );
+        return finish( false );
+    };
+
+    auto cancel = [&]() -> bool
+    {
+        if( aError )
+            *aError = _( "The sheet file change was cancelled." );
+
+        return finish( false );
+    };
+
+    if( aNewFilename.IsEmpty() )
+    {
+        if( aError )
+            *aError = _( "A sheet with a file cannot have its file removed." );
+
+        return finish( false );
+    }
+
+    wxString   msg;
+    PROJECT&   project = aSchematic.Project();
 
     // Resolve text variables before touching disk. The field keeps the raw text for portability.
-    wxFileName  sheetFileName( ExpandTextVars( aNewFilename, &schematic.Project(), INTERNAL ) );
-    SCH_SCREEN* currentScreen = GetCurrentSheet().LastScreen();
+    wxFileName  sheetFileName( ExpandTextVars( aNewFilename, &project, INTERNAL ) );
+    SCH_SCREEN* currentScreen = aParentPath.LastScreen();
 
-    wxCHECK( currentScreen, false );
+    if( !currentScreen )
+        return fail( _( "The parent sheet has no schematic file." ) );
 
     // SCH_SCREEN file names are always absolute.
     wxFileName currentScreenFileName = currentScreen->GetFileName();
@@ -201,27 +392,28 @@ bool SCH_EDIT_FRAME::ChangeSheetFile( SCH_SHEET* aSheet, const wxString& aNewFil
                                    "'%s'." ),
                                 sheetFileName.GetPath(),
                                 currentScreenFileName.GetPath() );
-        DisplayError( this, msg );
-        return false;
+        return fail( msg );
     }
 
     wxString newAbsoluteFilename = screenFileName.GetFullPath();
     newAbsoluteFilename.Replace( wxT( "\\" ), wxT( "/" ) );
 
-    if( !AllowCaseSensitiveFileNameClashes( aSheet->GetFileName(), newAbsoluteFilename ) )
-        return false;
+    if( !allowCaseSensitiveFileNameClashes( aSchematic, aSheet->GetFileName(), newAbsoluteFilename,
+                                            aFrame ) )
+    {
+        return cancel();
+    }
 
-    SCH_SHEET_LIST fullHierarchy = schematic.Hierarchy();
+    SCH_SHEET_LIST fullHierarchy = aSchematic.Hierarchy();
 
     bool        renameFile = false;
     bool        loadFromFile = false;
-    bool        clearAnnotation = false;
     bool        isExistingSheet = false;
     SCH_SCREEN* useScreen = nullptr;
     SCH_SCREEN* oldScreen = nullptr;
 
     // Search for a schematic file already in use in the hierarchy or on disk
-    if( !schematic.Root().SearchHierarchy( newAbsoluteFilename, &useScreen ) )
+    if( !aSchematic.Root().SearchHierarchy( newAbsoluteFilename, &useScreen ) )
     {
         loadFromFile = wxFileExists( newAbsoluteFilename );
 
@@ -237,13 +429,12 @@ bool SCH_EDIT_FRAME::ChangeSheetFile( SCH_SHEET* aSheet, const wxString& aNewFil
         {
             clearAnnotation = true;
 
-            if( !IsOK( this, wxString::Format( _( "'%s' already exists." ),
-                                               sheetFileName.GetFullName() )
-                             + wxT( "\n\n" )
-                             + wxString::Format( _( "Link '%s' to this file?" ),
-                                                 newAbsoluteFilename ) ) )
+            if( !confirmIfGUI( aFrame,
+                               wxString::Format( _( "'%s' already exists." ), sheetFileName.GetFullName() )
+                                       + wxT( "\n\n" )
+                                       + wxString::Format( _( "Link '%s' to this file?" ), newAbsoluteFilename ) ) )
             {
-                return false;
+                return cancel();
             }
         }
         else if( aSourceSheetFilename && !aSourceSheetFilename->IsEmpty() )
@@ -256,21 +447,21 @@ bool SCH_EDIT_FRAME::ChangeSheetFile( SCH_SHEET* aSheet, const wxString& aNewFil
                 msg.Printf( _( "Failed to copy schematic file '%s' to destination '%s'." ),
                             *aSourceSheetFilename,
                             newAbsoluteFilename );
-                DisplayError( this, msg );
-                return false;
+                return fail( msg );
             }
         }
         else
         {
-            InitSheet( aSheet, newAbsoluteFilename );
+            initSheet( aSchematic, aSheet, newAbsoluteFilename, currentScreen,
+                       GetAppSettings<EESCHEMA_SETTINGS>( "eeschema" ) );
 
             // This would have been skipped during initial creation if the sheet
             // was created with an empty filename
-            SCH_SHEET_PATH newPath = GetCurrentSheet();
+            SCH_SHEET_PATH newPath = aParentPath;
             newPath.push_back( aSheet );
 
             if( newPath.GetPageNumber().IsEmpty() )
-                newPath.SetPageNumber( Schematic().Hierarchy().GetNextPageNumber() );
+                newPath.SetPageNumber( aSchematic.Hierarchy().GetNextPageNumber() );
         }
     }
     else
@@ -284,22 +475,21 @@ bool SCH_EDIT_FRAME::ChangeSheetFile( SCH_SHEET* aSheet, const wxString& aNewFil
         if( newAbsoluteFilename.Cmp( oldAbsoluteFilename ) != 0 )
         {
             // Sheet file name changes cannot be undone
-            if( aIsUndoable )
-                *aIsUndoable = false;
+            undoable = false;
 
             if( useScreen || loadFromFile )
             {
                 clearAnnotation = true;
                 oldScreen = aSheet->GetScreen();
 
-                if( !IsOK( this, wxString::Format( _( "Change '%s' link from '%s' to '%s'?" ),
-                                                    newAbsoluteFilename,
-                                                    aSheet->GetFileName(),
-                                                    sheetFileName.GetFullName() )
-                                 + wxT( "\n\n" )
-                                 + _( "This action cannot be undone." ) ) )
+                if( !confirmIfGUI( aFrame, wxString::Format( _( "Change '%s' link from '%s' to '%s'?" ),
+                                                             newAbsoluteFilename,
+                                                             aSheet->GetFileName(),
+                                                             sheetFileName.GetFullName() )
+                                      + wxT( "\n\n" )
+                                      + _( "This action cannot be undone." ) ) )
                 {
-                    return false;
+                    return cancel();
                 }
 
                 if( loadFromFile )
@@ -310,14 +500,13 @@ bool SCH_EDIT_FRAME::ChangeSheetFile( SCH_SHEET* aSheet, const wxString& aNewFil
                 // Save current content to new file name
                 if( aSheet->GetScreenCount() > 1 )
                 {
-                    if( !IsOK( this, wxString::Format( _( "Create new file '%s' with contents "
-                                                           "of '%s'?" ),
-                                                        sheetFileName.GetFullName(),
-                                                        aSheet->GetFileName() )
-                                     + wxT( "\n\n" )
-                                     + _( "This action cannot be undone." ) ) )
+                    if( !confirmIfGUI( aFrame, wxString::Format( _( "Create new file '%s' with contents of '%s'?" ),
+                                                                 sheetFileName.GetFullName(),
+                                                                 aSheet->GetFileName() )
+                                          + wxT( "\n\n" )
+                                          + _( "This action cannot be undone." ) ) )
                     {
-                        return false;
+                        return cancel();
                     }
                 }
 
@@ -335,18 +524,19 @@ bool SCH_EDIT_FRAME::ChangeSheetFile( SCH_SHEET* aSheet, const wxString& aNewFil
 
             try
             {
-                pi->SaveSchematicFile( newAbsoluteFilename, aSheet, &schematic );
+                pi->SaveSchematicFile( newAbsoluteFilename, aSheet, &aSchematic );
             }
             catch( const IO_ERROR& ioe )
             {
-                msg = wxString::Format( _( "Error occurred saving schematic file '%s'." ),
-                                        newAbsoluteFilename );
-                DisplayErrorMessage( this, msg, ioe.What() );
+                msg = wxString::Format( _( "Error occurred saving schematic file '%s'." ), newAbsoluteFilename );
 
-                msg = wxString::Format( _( "Failed to save schematic '%s'" ),
-                                        newAbsoluteFilename );
-                SetMsgPanel( wxEmptyString, msg );
-                return false;
+                if( aFrame )
+                {
+                    aFrame->SetMsgPanel( wxEmptyString, wxString::Format( _( "Failed to save schematic '%s'" ),
+                                                                          newAbsoluteFilename ) );
+                }
+
+                return fail( msg, ioe.What() );
             }
 
             // Shared screen needs reload to maintain correct reference counting
@@ -359,22 +549,29 @@ bool SCH_EDIT_FRAME::ChangeSheetFile( SCH_SHEET* aSheet, const wxString& aNewFil
         }
     }
 
-    SCH_SHEET_PATH& currentSheet = GetCurrentSheet();
+    SCH_SHEET_PATH currentSheet = aParentPath;
 
     if( useScreen )
     {
         // Recursion test with a temporary sheet
-        std::unique_ptr<SCH_SHEET> tmpSheet = std::make_unique<SCH_SHEET>( &schematic );
+        std::unique_ptr<SCH_SHEET> tmpSheet = std::make_unique<SCH_SHEET>( &aSchematic );
         tmpSheet->GetField( FIELD_T::SHEET_FILENAME )->SetText( sheetFileName.GetFullPath() );
         tmpSheet->SetScreen( useScreen );
 
-        if( CheckSheetForRecursion( tmpSheet.get(), &currentSheet ) )
-            return false;
+        wxString recursionError;
+
+        if( checkSheetForRecursion( aSchematic, tmpSheet.get(), currentSheet, &recursionError ) )
+        {
+            if( !recursionError.IsEmpty() )
+                return fail( recursionError );
+
+            return finish( false );
+        }
 
         aSheet->SetScreen( useScreen );
 
         SCH_SHEET_LIST sheetHierarchy( aSheet );
-        sheetHierarchy.AddNewSymbolInstances( currentSheet, Prj().GetProjectName() );
+        sheetHierarchy.AddNewSymbolInstances( currentSheet, projectNameForInstances( aSchematic ) );
         sheetHierarchy.AddNewSheetInstances( currentSheet,
                                              fullHierarchy.GetLastVirtualPageNumber() );
     }
@@ -388,9 +585,23 @@ bool SCH_EDIT_FRAME::ChangeSheetFile( SCH_SHEET* aSheet, const wxString& aNewFil
             currentSheet.LastScreen()->Remove( aSheet );
         }
 
-        if( !LoadSheetFromFile( aSheet, &currentSheet, newAbsoluteFilename, false, true )
-            || CheckSheetForRecursion( aSheet, &currentSheet ) )
+        wxString loadError;
+        bool     loaded = loadSheetFromFile( aSchematic, aSheet, currentSheet, newAbsoluteFilename,
+                                             false, true, aFrame, &loadError );
+        bool     recursion = loaded
+                             && checkSheetForRecursion( aSchematic, aSheet, currentSheet, &loadError );
+
+        if( !loaded || recursion )
         {
+            if( recursion && !loadError.IsEmpty() )
+            {
+                if( aFrame )
+                    DisplayError( aFrame, loadError );
+
+                if( aError )
+                    *aError = loadError;
+            }
+
             if( restoreSheet )
             {
                 if( oldScreen )
@@ -399,37 +610,57 @@ bool SCH_EDIT_FRAME::ChangeSheetFile( SCH_SHEET* aSheet, const wxString& aNewFil
                 currentSheet.LastScreen()->Append( aSheet );
             }
 
-            return false;
+            return finish( false );
         }
 
         if( restoreSheet )
             currentSheet.LastScreen()->Append( aSheet );
     }
 
-    if( wasFileless && !aSheet->IsNew() && aIsUndoable )
-        *aIsUndoable = false;
+    if( wasFileless && !aSheet->IsNew() )
+        undoable = false;
 
-    if( aClearAnnotationNewItems )
-        *aClearAnnotationNewItems = clearAnnotation;
-
-    RecalculateConnections( nullptr, GLOBAL_CLEANUP );
+    if( aFrame )
+        aFrame->RecalculateConnections( nullptr, GLOBAL_CLEANUP );
+    else
+        aSchematic.RecalculateConnections( nullptr, GLOBAL_CLEANUP, aToolManager );
 
     SCH_SHEET_LIST repairedList;
-    repairedList.BuildSheetList( &schematic.Root(), true );
+    repairedList.BuildSheetList( &aSchematic.Root(), true );
 
-    return true;
+    return finish( true );
 }
 
 
-bool SCH_EDIT_FRAME::LoadSheetFromFile( SCH_SHEET* aSheet, SCH_SHEET_PATH* aCurrentSheet,
-                                        const wxString& aFileName, bool aSkipRecursionCheck,
-                                        bool aSkipLibCheck )
+bool SCH_EDIT_FRAME::ChangeSheetFile( SCH_SHEET* aSheet, const wxString& aNewFilename,
+                                      bool* aClearAnnotationNewItems, bool* aIsUndoable,
+                                      const wxString* aSourceSheetFilename )
 {
-    wxASSERT( aSheet && aCurrentSheet );
+    wxString error;
+
+    return ::ChangeSheetFile( Schematic(), GetCurrentSheet(), aSheet, aNewFilename,
+                              aClearAnnotationNewItems, aIsUndoable, aSourceSheetFilename,
+                              this, nullptr, &error );
+}
+
+
+static bool loadSheetFromFile( SCHEMATIC& aSchematic, SCH_SHEET* aSheet,
+                               const SCH_SHEET_PATH& aParentPath,
+                               const wxString& aFileName, bool aSkipRecursionCheck,
+                               bool aSkipLibCheck, SCH_EDIT_FRAME* aFrame, wxString* aError )
+{
+    wxASSERT( aSheet );
 
     wxString    msg;
-    wxFileName  currentSheetFileName;
     bool        libTableChanged = false;
+
+    auto fail = [&]( const wxString& aMessage, const wxString& aDetail = wxEmptyString ) -> bool
+    {
+        reportError( aFrame, aError, aMessage, aDetail );
+        return false;
+    };
+
+    PROJECT& project = aSchematic.Project();
 
     SCH_IO_MGR::SCH_FILE_T schFileType = SCH_IO_MGR::GuessPluginTypeFromSchPath( aFileName );
 
@@ -437,7 +668,7 @@ bool SCH_EDIT_FRAME::LoadSheetFromFile( SCH_SHEET* aSheet, SCH_SHEET_PATH* aCurr
         schFileType = SCH_IO_MGR::SCH_KICAD;
 
     IO_RELEASER<SCH_IO> pi( SCH_IO_MGR::FindPlugin( schFileType ) );
-    std::unique_ptr< SCH_SHEET> tmpSheet = std::make_unique<SCH_SHEET>( &Schematic() );
+    std::unique_ptr< SCH_SHEET> tmpSheet = std::make_unique<SCH_SHEET>( &aSchematic );
 
     // This will cause the sheet UUID to be set to the UUID of the aSheet argument.  This is
     // required to ensure all of the sheet paths in any sub-sheets are correctly generated when
@@ -448,8 +679,7 @@ bool SCH_EDIT_FRAME::LoadSheetFromFile( SCH_SHEET* aSheet, SCH_SHEET_PATH* aCurr
 
     if( !fileName.IsAbsolute() && !fileName.MakeAbsolute() )
     {
-        wxFAIL_MSG( wxString::Format( "Cannot make file name '%s' path absolute.", aFileName ) );
-        return false;
+        return fail( wxString::Format( "Cannot make file name '%s' path absolute.", aFileName ) );
     }
 
     wxString fullFilename = fileName.GetFullPath();
@@ -463,12 +693,12 @@ bool SCH_EDIT_FRAME::LoadSheetFromFile( SCH_SHEET* aSheet, SCH_SHEET_PATH* aCurr
     {
         if( aSheet->GetScreen() != nullptr )
         {
-            tmpSheet.reset( pi->LoadSchematicFile( fullFilename, &Schematic(), nullptr, &loadProps ) );
+            tmpSheet.reset( pi->LoadSchematicFile( fullFilename, &aSchematic, nullptr, &loadProps ) );
         }
         else
         {
             tmpSheet->SetFileName( fullFilename );
-            pi->LoadSchematicFile( fullFilename, &Schematic(), tmpSheet.get(), &loadProps );
+            pi->LoadSchematicFile( fullFilename, &aSchematic, tmpSheet.get(), &loadProps );
         }
 
         if( !pi->GetError().IsEmpty() )
@@ -476,25 +706,24 @@ bool SCH_EDIT_FRAME::LoadSheetFromFile( SCH_SHEET* aSheet, SCH_SHEET_PATH* aCurr
             msg = _( "The entire schematic could not be loaded.  Errors occurred attempting "
                      "to load hierarchical sheet schematics." );
 
-            KICAD_MESSAGE_DIALOG msgDlg1( this, msg, _( "Schematic Load Error" ),
-                                          wxOK | wxCANCEL | wxCANCEL_DEFAULT |
-                                          wxCENTER | wxICON_QUESTION );
-            msgDlg1.SetOKLabel( wxMessageDialog::ButtonLabel( _( "Use partial schematic" ) ) );
-            msgDlg1.SetExtendedMessage( pi->GetError() );
+            if( !confirmLoad( aFrame, _( "Schematic Load Error" ), msg, pi->GetError(),
+                              _( "Use partial schematic" ), wxEmptyString ) )
+            {
+                if( aError )
+                    *aError = msg;
 
-            if( msgDlg1.ShowModal() == wxID_CANCEL )
                 return false;
+            }
         }
     }
     catch( const IO_ERROR& ioe )
     {
         msg.Printf( _( "Error loading schematic '%s'." ), fullFilename );
-        DisplayErrorMessage( this, msg, ioe.What() );
 
-        msg.Printf( _( "Failed to load '%s'." ), fullFilename );
-        SetMsgPanel( wxEmptyString, msg );
+        if( aFrame )
+            aFrame->SetMsgPanel( wxEmptyString, wxString::Format( _( "Failed to load '%s'." ), fullFilename ) );
 
-        return false;
+        return fail( msg, ioe.What() );
     }
 
     // If the loaded schematic is in a different folder from the current project and
@@ -502,7 +731,7 @@ bool SCH_EDIT_FRAME::LoadSheetFromFile( SCH_SHEET* aSheet, SCH_SHEET_PATH* aCurr
     //
     // Additionally, we need to make all backing screens absolute paths be in the current project
     // path not the source path.
-    if( fileName.GetPathWithSep() != Prj().GetProjectPath() )
+    if( fileName.GetPathWithSep() != project.GetProjectPath() )
     {
         SCH_SHEET_LIST loadedSheets( tmpSheet.get() );
 
@@ -513,7 +742,7 @@ bool SCH_EDIT_FRAME::LoadSheetFromFile( SCH_SHEET* aSheet, SCH_SHEET_PATH* aCurr
             if( sheetPath.size() == 1 )
                 continue;
 
-            wxString lastSheetPath = Prj().GetProjectPath();
+            wxString lastSheetPath = project.GetProjectPath();
 
             for( unsigned i = 1; i < sheetPath.size(); i++ )
             {
@@ -542,38 +771,60 @@ bool SCH_EDIT_FRAME::LoadSheetFromFile( SCH_SHEET* aSheet, SCH_SHEET_PATH* aCurr
         }
     }
 
-    SYMBOL_LIBRARY_ADAPTER* adapter = PROJECT_SCH::SymbolLibAdapter( &Prj() );
+    SYMBOL_LIBRARY_ADAPTER* adapter = PROJECT_SCH::SymbolLibAdapter( &project );
     LIBRARY_TABLE* projectTable = adapter->ProjectTable().value_or( nullptr );
 
     SCH_SHEET_LIST loadedSheets( tmpSheet.get() );
-    Schematic().RefreshHierarchy();
-    SCH_SHEET_LIST schematicSheets = Schematic().Hierarchy();
+    aSchematic.RefreshHierarchy();
+    SCH_SHEET_LIST schematicSheets = aSchematic.Hierarchy();
 
     // Make sure any new sheet changes do not cause any recursion issues.
-    if( !aSkipRecursionCheck && CheckSheetForRecursion( tmpSheet.get(), aCurrentSheet ) )
-        return false;
+    if( !aSkipRecursionCheck )
+    {
+        wxString recursionError;
 
-    if( checkForNoFullyDefinedLibIds( tmpSheet.get() ) )
-        return false;
+        if( checkSheetForRecursion( aSchematic, tmpSheet.get(), aParentPath, &recursionError ) )
+        {
+            if( !recursionError.IsEmpty() )
+                return fail( recursionError );
+
+            return false;
+        }
+    }
+
+    {
+        wxString libIdError;
+
+        if( checkForNoFullyDefinedLibIds( tmpSheet.get(), &libIdError ) )
+        {
+            if( !libIdError.IsEmpty() && aFrame )
+                DisplayInfoMessage( aFrame, libIdError );
+
+            if( aError )
+                *aError = libIdError;
+
+            return false;
+        }
+    }
 
     // Make a valiant attempt to warn the user of all possible scenarios where there could
     // be broken symbol library links.
     wxArrayString    names;
     wxArrayString    newLibNames;
     SCH_SCREENS      newScreens( tmpSheet.get() );   // All screens associated with the import.
-    SCH_SCREENS      prjScreens( &Schematic().Root() );
+    SCH_SCREENS      prjScreens( &aSchematic.Root() );
 
     newScreens.GetLibNicknames( names );
 
-    KICAD_MESSAGE_DIALOG::ButtonLabel okButtonLabel( _( "Continue Load" ) );
-    KICAD_MESSAGE_DIALOG::ButtonLabel cancelButtonLabel( _( "Cancel Load" ) );
+    const wxString okLabel = _( "Continue Load" );
+    const wxString cancelLabel = _( "Cancel Load" );
 
     // Prior to schematic file format 20221002, all symbol instance data was saved in the root
     // sheet so loading a hierarchical sheet that is not the root sheet will have no symbol
     // instance data.  Give the user a chance to go back and save the project that contains this
     // hierarchical sheet so the symbol instance data will be correct on load.
     if( ( tmpSheet->GetScreen()->GetFileFormatVersionAtLoad() < 20221002 )
-      && tmpSheet->GetScreen()->GetSymbolInstances().empty() )
+        && tmpSheet->GetScreen()->GetSymbolInstances().empty() )
     {
         msg = _( "There are hierarchical sheets in the loaded schematic file from an older "
                  "file version resulting in  missing symbol instance data.  This will "
@@ -582,17 +833,19 @@ bool SCH_EDIT_FRAME::LoadSheetFromFile( SCH_SHEET* aSheet, SCH_SHEET_PATH* aCurr
                  "Loading the project that uses this schematic file and saving to the "
                  "latest file version will resolve this issue.\n\n"
                  "Do you wish to continue?" );
-        KICAD_MESSAGE_DIALOG msgDlg7( this, msg, _( "Continue Load Schematic" ),
-                                      wxOK | wxCANCEL | wxCANCEL_DEFAULT | wxCENTER | wxICON_QUESTION );
-        msgDlg7.SetOKCancelLabels( okButtonLabel, cancelButtonLabel );
 
-        if( msgDlg7.ShowModal() == wxID_CANCEL )
+        if( !confirmLoad( aFrame, _( "Continue Load Schematic" ), msg, wxEmptyString, okLabel, cancelLabel ) )
+        {
+            if( aError )
+                *aError = msg;
+
             return false;
+        }
     }
 
     if( !aSkipLibCheck && !prjScreens.HasSchematic( fullFilename ) )
     {
-        if( fileName.GetPathWithSep() == Prj().GetProjectPath() )
+        if( fileName.GetPathWithSep() == project.GetProjectPath() )
         {
             // A schematic in the current project path that isn't part of the current project.
             // It's possible the user copied this schematic from another project so the library
@@ -600,7 +853,7 @@ bool SCH_EDIT_FRAME::LoadSheetFromFile( SCH_SHEET* aSheet, SCH_SHEET_PATH* aCurr
             // library links are valid but it's better than nothing.
             for( const wxString& name : names )
             {
-                if( !PROJECT_SCH::SymbolLibAdapter( &Prj() )->HasLibrary( name ) )
+                if( !PROJECT_SCH::SymbolLibAdapter( &project )->HasLibrary( name ) )
                     newLibNames.Add( name );
             }
 
@@ -610,16 +863,18 @@ bool SCH_EDIT_FRAME::LoadSheetFromFile( SCH_SHEET* aSheet, SCH_SHEET_PATH* aCurr
                          "from the current project library table.  This may result in broken "
                          "symbol library references for the loaded schematic.\n\n"
                          "Do you wish to continue?" );
-                KICAD_MESSAGE_DIALOG msgDlg3( this, msg, _( "Continue Load Schematic" ),
-                                              wxOK | wxCANCEL | wxCANCEL_DEFAULT |
-                                              wxCENTER | wxICON_QUESTION );
-                msgDlg3.SetOKCancelLabels( okButtonLabel, cancelButtonLabel );
 
-                if( msgDlg3.ShowModal() == wxID_CANCEL )
+                if( !confirmLoad( aFrame, _( "Continue Load Schematic" ), msg, wxEmptyString,
+                                  okLabel, cancelLabel ) )
+                {
+                    if( aError )
+                        *aError = msg;
+
                     return false;
+                }
             }
         }
-        else if( fileName.GetPathWithSep() != Prj().GetProjectPath() && projectTable )
+        else if( fileName.GetPathWithSep() != project.GetProjectPath() && projectTable )
         {
             // A schematic loaded from a path other than the current project path.
 
@@ -631,7 +886,7 @@ bool SCH_EDIT_FRAME::LoadSheetFromFile( SCH_SHEET* aSheet, SCH_SHEET_PATH* aCurr
 
             for( const wxString& name : names )
             {
-                if( !PROJECT_SCH::SymbolLibAdapter( &Prj() )->HasLibrary( name ) )
+                if( !PROJECT_SCH::SymbolLibAdapter( &project )->HasLibrary( name ) )
                     newLibNames.Add( name );
                 else
                     duplicateLibNames.Add( name );
@@ -650,13 +905,15 @@ bool SCH_EDIT_FRAME::LoadSheetFromFile( SCH_SHEET* aSheet, SCH_SHEET_PATH* aCurr
                              "Linking the file to this project may result in missing or "
                              "incorrect symbol library references.\n\n"
                              "Do you wish to continue?" );
-                    KICAD_MESSAGE_DIALOG msgDlg4( this, msg, _( "Continue Load Schematic" ),
-                                                  wxOK | wxCANCEL | wxCANCEL_DEFAULT | wxCENTER
-                                                     | wxICON_QUESTION );
-                    msgDlg4.SetOKCancelLabels( okButtonLabel, cancelButtonLabel );
 
-                    if( msgDlg4.ShowModal() == wxID_CANCEL )
+                    if( !confirmLoad( aFrame, _( "Continue Load Schematic" ), msg, wxEmptyString,
+                                      okLabel, cancelLabel ) )
+                    {
+                        if( aError )
+                            *aError = msg;
+
                         return false;
+                    }
                 }
                 else
                 {
@@ -664,8 +921,7 @@ bool SCH_EDIT_FRAME::LoadSheetFromFile( SCH_SHEET* aSheet, SCH_SHEET_PATH* aCurr
                     {
                         msg.Printf( _( "Error loading the symbol library table '%s'." ),
                                     symLibTableFn.GetFullPath() );
-                        DisplayErrorMessage( nullptr, msg, table.ErrorDescription() );
-                        return false;
+                        return fail( msg, table.ErrorDescription() );
                     }
                 }
             }
@@ -695,13 +951,15 @@ bool SCH_EDIT_FRAME::LoadSheetFromFile( SCH_SHEET* aSheet, SCH_SHEET_PATH* aCurr
                              "are missing from the selected schematic project library table.  "
                              "This may result in broken symbol library references.\n\n"
                              "Do you wish to continue?" );
-                    KICAD_MESSAGE_DIALOG msgDlg5( this, msg, _( "Continue Load Schematic" ),
-                                                  wxOK | wxCANCEL | wxCANCEL_DEFAULT |
-                                                  wxCENTER | wxICON_QUESTION );
-                    msgDlg5.SetOKCancelLabels( okButtonLabel, cancelButtonLabel );
 
-                    if( msgDlg5.ShowModal() == wxID_CANCEL )
+                    if( !confirmLoad( aFrame, _( "Continue Load Schematic" ), msg, wxEmptyString,
+                                      okLabel, cancelLabel ) )
+                    {
+                        if( aError )
+                            *aError = msg;
+
                         return false;
+                    }
                 }
             }
 
@@ -755,13 +1013,15 @@ bool SCH_EDIT_FRAME::LoadSheetFromFile( SCH_SHEET* aSheet, SCH_SHEET_PATH* aCurr
                              "in the current library table.  This conflict cannot be resolved and "
                              "may result in broken symbol library references.\n\n"
                              "Do you wish to continue?" );
-                    KICAD_MESSAGE_DIALOG msgDlg6( this, msg, _( "Continue Load Schematic" ),
-                                                  wxOK | wxCANCEL | wxCANCEL_DEFAULT |
-                                                  wxCENTER | wxICON_QUESTION );
-                    msgDlg6.SetOKCancelLabels( okButtonLabel, cancelButtonLabel );
 
-                    if( msgDlg6.ShowModal() == wxID_CANCEL )
+                    if( !confirmLoad( aFrame, _( "Continue Load Schematic" ), msg, wxEmptyString,
+                                      okLabel, cancelLabel ) )
+                    {
+                        if( aError )
+                            *aError = msg;
+
                         return false;
+                    }
                 }
             }
 
@@ -813,17 +1073,17 @@ bool SCH_EDIT_FRAME::LoadSheetFromFile( SCH_SHEET* aSheet, SCH_SHEET_PATH* aCurr
     }
 
     SCH_SCREEN* newScreen = tmpSheet->GetScreen();
-    wxCHECK_MSG( newScreen, false, "No screen defined for sheet." );
+
+    if( !newScreen )
+        return fail( _( "No screen defined for sheet." ) );
 
     if( libTableChanged && projectTable )
     {
         projectTable->Save().map_error(
-                [&]( const LIBRARY_ERROR& aError )
+                [&]( const LIBRARY_ERROR& libError )
                 {
-                    KICAD_MESSAGE_DIALOG dlg( this, _( "Error saving library table." ), _( "File Save Error" ),
-                                              wxOK | wxICON_ERROR );
-                    dlg.SetExtendedMessage( aError.message );
-                    dlg.ShowModal();
+                    reportError( aFrame, nullptr, _( "Error saving library table." ),
+                                 libError.message );
                 } );
     }
 
@@ -841,21 +1101,55 @@ bool SCH_EDIT_FRAME::LoadSheetFromFile( SCH_SHEET* aSheet, SCH_SHEET_PATH* aCurr
     newScreen->MigrateSimModels();
 
     // Attempt to create new symbol instances using the instance data loaded above.
-    loadedSheets.AddNewSymbolInstances( *aCurrentSheet, Prj().GetProjectName(), true );
+    loadedSheets.AddNewSymbolInstances( aParentPath, projectNameForInstances( aSchematic ), true );
 
     // Add new sheet instance data.
-    loadedSheets.AddNewSheetInstances( *aCurrentSheet, schematicSheets.GetLastVirtualPageNumber() );
+    loadedSheets.AddNewSheetInstances( aParentPath, schematicSheets.GetLastVirtualPageNumber() );
 
     // It is finally safe to add or append the imported schematic.
-    if( aSheet->GetScreen() == nullptr )
-        aSheet->SetScreen( newScreen );
-    else
-        aSheet->GetScreen()->Append( newScreen );
+    bool adoptedScreen = false;
 
-    SCH_SCREENS allProjectScreens( &Schematic().Root() );
+    if( aSheet->GetScreen() == nullptr )
+    {
+        aSheet->SetScreen( newScreen );
+        adoptedScreen = true;
+    }
+    else
+    {
+        aSheet->GetScreen()->Append( newScreen );
+    }
+
+    if( adoptedScreen )
+    {
+        // Sheet instances were created against the temporary sheet, so the placement record for
+        // this sheet in the destination hierarchy is still missing.
+        SCH_SHEET_PATH newPath = aParentPath;
+        newPath.push_back( aSheet );
+
+        if( newPath.GetPageNumber().IsEmpty() )
+        {
+            aSchematic.RefreshHierarchy();
+            newPath.SetPageNumber( aSchematic.Hierarchy().GetNextPageNumber() );
+        }
+    }
+
+    SCH_SCREENS allProjectScreens( &aSchematic.Root() );
     allProjectScreens.ReplaceDuplicateTimeStamps();
 
     return true;
+}
+
+
+bool SCH_EDIT_FRAME::LoadSheetFromFile( SCH_SHEET* aSheet, SCH_SHEET_PATH* aCurrentSheet,
+                                        const wxString& aFileName, bool aSkipRecursionCheck,
+                                        bool aSkipLibCheck )
+{
+    wxASSERT( aSheet && aCurrentSheet );
+
+    wxString error;
+
+    return loadSheetFromFile( Schematic(), aSheet, *aCurrentSheet, aFileName, aSkipRecursionCheck,
+                              aSkipLibCheck, this, &error );
 }
 
 
@@ -995,11 +1289,14 @@ void SCH_EDIT_FRAME::DrawCurrentSheetToClipboard()
 }
 
 
-bool SCH_EDIT_FRAME::AllowCaseSensitiveFileNameClashes( const wxString& aOldName,
-                                                        const wxString& aSchematicFileName )
+static bool allowCaseSensitiveFileNameClashes( SCHEMATIC& aSchematic, const wxString& aOldName,
+                                               const wxString& aSchematicFileName,
+                                               SCH_EDIT_FRAME* aFrame )
 {
-    wxString       msg;
-    SCH_SHEET_LIST sheets = Schematic().Hierarchy();
+    if( !aFrame )
+        return true;
+
+    SCH_SHEET_LIST sheets = aSchematic.Hierarchy();
     wxFileName     fn = aSchematicFileName;
 
     wxCHECK( fn.IsAbsolute(), false );
@@ -1038,30 +1335,20 @@ bool SCH_EDIT_FRAME::AllowCaseSensitiveFileNameClashes( const wxString& aOldName
         return count > 0;
     };
 
-    if( eeconfig()->m_Appearance.show_sheet_filename_case_sensitivity_dialog && can_cause_issues() )
+    EESCHEMA_SETTINGS* settings = aFrame->eeconfig();
+
+    if( settings && settings->m_Appearance.show_sheet_filename_case_sensitivity_dialog
+        && can_cause_issues() )
     {
-        msg.Printf( _( "The file name '%s' can cause issues with an existing file name\n"
-                       "already defined in the schematic on systems that support case\n"
-                       "insensitive file names.  This will cause issues if you copy this\n"
-                       "project to an operating system that supports case insensitive file\n"
-                       "names.\n\nDo you wish to continue?" ),
-                    fn.GetName() );
-
-        wxRichMessageDialog dlg( this, msg, _( "Warning" ),
-                                 wxYES_NO | wxNO_DEFAULT | wxICON_QUESTION );
-        dlg.ShowCheckBox( _( "Do not show this message again." ) );
-        dlg.SetYesNoLabels( wxMessageDialog::ButtonLabel( _( "Create New Sheet" ) ),
-                            wxMessageDialog::ButtonLabel( _( "Cancel" ) ) );
-
-        // The generic dialog ignores Escape when Yes/No carry custom labels
-        dlg.SetEscapeId( wxID_NO );
-
-        if( dlg.ShowModal() != wxID_YES )
-            return false;
-
-        eeconfig()->m_Appearance.show_sheet_filename_case_sensitivity_dialog =
-                                                            !dlg.IsCheckBoxChecked();
+        return confirmCaseSensitiveIfGUI( aFrame, fn.GetName() );
     }
 
     return true;
+}
+
+
+bool SCH_EDIT_FRAME::AllowCaseSensitiveFileNameClashes( const wxString& aOldName,
+                                                        const wxString& aSchematicFileName )
+{
+    return allowCaseSensitiveFileNameClashes( Schematic(), aOldName, aSchematicFileName, this );
 }

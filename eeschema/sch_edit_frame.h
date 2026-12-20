@@ -73,6 +73,7 @@ class wxSearchCtrl;
 class wxGenericTreeCtrl;
 class BITMAP_BUTTON;
 class MDW_STATUS_PILL;
+class TOOL_MANAGER;
 
 
 namespace SCH_CONNECTIVITY
@@ -1289,6 +1290,35 @@ private:
     std::unique_ptr<API_HANDLER_COMMON> m_apiHandlerCommon;
     std::unique_ptr<API_HANDLER_LIBRARIES> m_apiLibrariesHandler;
 };
+
+
+/**
+ * Change the file backing a schematic sheet, without requiring an editor frame.
+ *
+ * Same behavior as SCH_EDIT_FRAME::ChangeSheetFile but takes the schematic and parent sheet
+ * path explicitly. When \a aFrame is null the operation runs headless: confirmation prompts
+ * are accepted, no dialogs are shown, and failures are reported only through \a aError.
+ *
+ * @param aSchematic is the schematic containing \a aSheet.
+ * @param aParentPath is the path of the parent sheet used for relative filename resolution.
+ * @param aSheet is the sheet whose backing file is being changed.
+ * @param aNewFilename new relative filename (unix separators, extension already ensured)
+ * @param aClearAnnotationNewItems if non-null, set true when loaded content needs
+ *                                 annotation clearing
+ * @param aIsUndoable if non-null, set false when the operation is not reversible
+ * @param aSourceSheetFilename if non-null and non-empty, source file to copy from
+ *                             (design-block import)
+ * @param aFrame optional editor frame; null for headless operation
+ * @param aToolManager tool manager used for headless connectivity recalculation
+ * @param aError if non-null, receives a description of the failure
+ * @return true on success
+ */
+bool ChangeSheetFile( SCHEMATIC& aSchematic, const SCH_SHEET_PATH& aParentPath,
+                      SCH_SHEET* aSheet, const wxString& aNewFilename,
+                      bool* aClearAnnotationNewItems = nullptr, bool* aIsUndoable = nullptr,
+                      const wxString* aSourceSheetFilename = nullptr,
+                      SCH_EDIT_FRAME* aFrame = nullptr, TOOL_MANAGER* aToolManager = nullptr,
+                      wxString* aError = nullptr );
 
 
 #endif  // SCH_EDIT_FRAME_H
