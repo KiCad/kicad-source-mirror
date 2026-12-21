@@ -120,12 +120,6 @@ PLACE_FILE_EXPORTER::PLACE_FILE_EXPORTER( BOARD* aBoard, bool aUnitsMM, bool aOn
         m_place_Offset = VECTOR2I( 0, 0 );
 }
 
-static EDA_ANGLE FlipXAngle( const EDA_ANGLE& aAngle )
-{
-    // When flipping X positions to generate bottom PNP files, the angles must be flipped as well.
-    // For angles, flipping across the Y-axis is equivalent to negating the angle and then adding 180 degrees.
-    return EDA_ANGLE( 180.0 - aAngle.AsDegrees() );
-}
 
 std::string PLACE_FILE_EXPORTER::GenPositionData()
 {
@@ -220,9 +214,8 @@ std::string PLACE_FILE_EXPORTER::GenPositionData()
             if( layer == B_Cu && m_negateBottomX )
             {
                 footprint_pos.x = - footprint_pos.x;
-                footprint_rot = FlipXAngle( footprint_rot );
+                footprint_rot = ( ANGLE_180 - footprint_rot ).Normalize180();
             }
-
 
             wxLine = wxT( "\"" ) + list[ii].m_Reference;
             wxLine << wxT( "\"" ) << csv_sep;
@@ -231,10 +224,14 @@ std::string PLACE_FILE_EXPORTER::GenPositionData()
             wxLine << wxT( "\"" ) << list[ii].m_Footprint->GetFPID().GetLibItemName().wx_str();
             wxLine << wxT( "\"" ) << csv_sep;
 
-            wxLine << wxString::Format( wxT( "%f%c%f%c%f" ), footprint_pos.x * conv_unit, csv_sep,
+            wxLine << wxString::Format( wxT( "%f%c%f%c%f" ),
+                                        footprint_pos.x * conv_unit,
+                                        csv_sep,
                                         // Keep the Y axis oriented from bottom to top,
                                         // ( change y coordinate sign )
-                                        -footprint_pos.y * conv_unit, csv_sep, footprint_rot.AsDegrees() );
+                                        -footprint_pos.y * conv_unit,
+                                        csv_sep,
+                                        footprint_rot.AsDegrees() );
             wxLine << csv_sep;
 
             wxLine << ( (layer == F_Cu ) ? PLACE_FILE_EXPORTER::GetFrontSideName()
@@ -291,7 +288,7 @@ std::string PLACE_FILE_EXPORTER::GenPositionData()
             if( layer == B_Cu && m_negateBottomX )
             {
                 footprint_pos.x = - footprint_pos.x;
-                footprint_rot = FlipXAngle( footprint_rot );
+                footprint_rot = ( ANGLE_180 - footprint_rot ).Normalize180();
             }
 
             wxString ref = list[ii].m_Reference;
@@ -300,10 +297,14 @@ std::string PLACE_FILE_EXPORTER::GenPositionData()
             ref.Replace( wxT( " " ), wxT( "_" ) );
             val.Replace( wxT( " " ), wxT( "_" ) );
             pkg.Replace( wxT( " " ), wxT( "_" ) );
-            wxLine.Printf( wxT( "%-*s  %-*s  %-*s  %9.4f  %9.4f  %8.4f  %s\n" ), lenRefText, std::move( ref ),
-                           lenValText, std::move( val ), lenPkgText, std::move( pkg ), footprint_pos.x * conv_unit,
+            wxLine.Printf( wxT( "%-*s  %-*s  %-*s  %9.4f  %9.4f  %8.4f  %s\n" ),
+                           lenRefText, std::move( ref ),
+                           lenValText, std::move( val ),
+                           lenPkgText, std::move( pkg ),
+                           footprint_pos.x * conv_unit,
                            // Keep the coordinates in the first quadrant, (i.e. change y sign)
-                           -footprint_pos.y * conv_unit, footprint_rot.AsDegrees(),
+                           -footprint_pos.y * conv_unit,
+                           footprint_rot.AsDegrees(),
                            ( layer == F_Cu ) ? GetFrontSideName() : GetBackSideName() );
             buffer += TO_UTF8( wxLine );
         }
