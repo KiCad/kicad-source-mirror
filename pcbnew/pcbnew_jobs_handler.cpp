@@ -3645,6 +3645,14 @@ int PCBNEW_JOBS_HANDLER::JobDowngrade( JOB* aJob )
             if( !brd )
                 return CLI::EXIT_CODES::ERR_INVALID_INPUT_FILE;
 
+            // Variants (20260101) are board-wide, so report them once for the whole board.
+            int variantCount = static_cast<int>( brd->GetVariantNames().size() );
+
+            if( target->m_boardVersion < FIRST_PCB_VARIANTS && variantCount > 0 )
+            {
+                job->m_foundVariants.assign( brd->GetVariantNames().begin(), brd->GetVariantNames().end() );
+            }
+
             if( !job->m_variant.IsEmpty() )
             {
                 const std::vector<wxString>& names = brd->GetVariantNames();
@@ -3659,9 +3667,9 @@ int PCBNEW_JOBS_HANDLER::JobDowngrade( JOB* aJob )
                 }
                 else if( std::find( names.begin(), names.end(), job->m_variant ) == names.end() )
                 {
-                    m_reporter->Report(
-                            wxString::Format( _( "The board has no variant named '%s'.\n" ), job->m_variant ),
-                            RPT_SEVERITY_ERROR );
+                    m_reporter->Report( wxString::Format( _( "The board has no variant named '%s'.\n" ),
+                                                          job->m_variant ),
+                                        RPT_SEVERITY_ERROR );
                     return CLI::EXIT_CODES::ERR_ARGS;
                 }
                 else
@@ -3670,8 +3678,8 @@ int PCBNEW_JOBS_HANDLER::JobDowngrade( JOB* aJob )
                 }
             }
 
-            COMPATIBILITY_REPORT report =
-                    ClassifyBoardForDowngrade( brd.get(), *target, job->m_dropInsteadOfApproximate );
+            COMPATIBILITY_REPORT report = ClassifyBoardForDowngrade( brd.get(), *target,
+                                                                     job->m_dropInsteadOfApproximate );
 
             // Library losses belong in the report the user approves too.
             if( !job->m_libraryDir.IsEmpty() )
@@ -3740,12 +3748,17 @@ int PCBNEW_JOBS_HANDLER::JobDowngrade( JOB* aJob )
                                             job->m_dropInsteadOfApproximate ) )
             {
                 if( !badToken.IsEmpty() )
+                {
                     m_reporter->Report( wxString::Format( _( "Cannot export: the result still uses '%s', which %s "
                                                              "cannot open. This feature has no downgrade rule yet.\n" ),
-                                                          badToken, target->m_name ),
+                                                          badToken,
+                                                          target->m_name ),
                                         RPT_SEVERITY_ERROR );
+                }
                 else
+                {
                     m_reporter->Report( _( "Could not export the downgraded board.\n" ), RPT_SEVERITY_ERROR );
+                }
 
                 return CLI::EXIT_CODES::ERR_UNKNOWN;
             }
@@ -3837,7 +3850,9 @@ int PCBNEW_JOBS_HANDLER::JobDowngrade( JOB* aJob )
     {
         wxString where = job->m_filename.IsEmpty() ? _( "the footprint libraries" ) : job->m_filename;
 
-        m_reporter->Report( wxString::Format( _( "Error exporting '%s'.\n%s" ), where, ioe.What().GetData() ),
+        m_reporter->Report( wxString::Format( _( "Error exporting '%s'.\n%s" ),
+                                              where,
+                                              ioe.What().GetData() ),
                             RPT_SEVERITY_ERROR );
         return CLI::EXIT_CODES::ERR_UNKNOWN;
     }
@@ -3857,7 +3872,8 @@ int PCBNEW_JOBS_HANDLER::JobFpDowngrade( JOB* aJob )
 
     if( !target )
     {
-        m_reporter->Report( wxString::Format( _( "Unknown target version '%s'. Valid targets: %s\n" ), job->m_target,
+        m_reporter->Report( wxString::Format( _( "Unknown target version '%s'. Valid targets: %s\n" ),
+                                              job->m_target,
                                               DowngradeTargetNames() ),
                             RPT_SEVERITY_ERROR );
         return CLI::EXIT_CODES::ERR_ARGS;
@@ -3920,9 +3936,10 @@ int PCBNEW_JOBS_HANDLER::JobFpDowngrade( JOB* aJob )
     }
     catch( const IO_ERROR& ioe )
     {
-        m_reporter->Report(
-                wxString::Format( _( "Error exporting '%s'.\n%s" ), job->m_libraryPath, ioe.What().GetData() ),
-                RPT_SEVERITY_ERROR );
+        m_reporter->Report( wxString::Format( _( "Error exporting '%s'.\n%s" ),
+                                              job->m_libraryPath,
+                                              ioe.What().GetData() ),
+                            RPT_SEVERITY_ERROR );
         return CLI::EXIT_CODES::ERR_UNKNOWN;
     }
 
@@ -3992,8 +4009,8 @@ void PCBNEW_JOBS_HANDLER::loadOverrideDrawingSheet( BOARD* aBrd, const wxString&
 
         if( !DS_DATA_MODEL::GetTheInstance().LoadDrawingSheet( filename, &msg ) )
         {
-            m_reporter->Report( wxString::Format( _( "Error loading drawing sheet '%s'." ), path ) + wxS( "\n" ) + msg
-                                        + wxS( "\n" ),
+            m_reporter->Report( wxString::Format( _( "Error loading drawing sheet '%s'." ), path )
+                                    + wxS( "\n" ) + msg + wxS( "\n" ),
                                 RPT_SEVERITY_ERROR );
             return false;
         }
@@ -4208,8 +4225,7 @@ int PCBNEW_JOBS_HANDLER::JobImport( JOB* aJob )
             if( !job->m_layerMap.empty() || job->m_reportFormat != IMPORT_REPORT_FORMAT::NONE )
             {
                 mappable->RegisterCallback(
-                        [&]( const std::vector<INPUT_LAYER_DESC>& aDescs )
-                                -> std::map<wxString, PCB_LAYER_ID>
+                        [&]( const std::vector<INPUT_LAYER_DESC>& aDescs ) -> std::map<wxString, PCB_LAYER_ID>
                         {
                             std::map<wxString, PCB_LAYER_ID> result;
 
@@ -4218,25 +4234,25 @@ int PCBNEW_JOBS_HANDLER::JobImport( JOB* aJob )
                                 PCB_LAYER_ID target = desc.AutoMapLayer;
                                 wxString     method = wxS( "auto" );
 
-                                if( auto it = job->m_layerMap.find( desc.Name );
-                                    it != job->m_layerMap.end() )
+                                if( auto it = job->m_layerMap.find( desc.Name ); it != job->m_layerMap.end() )
                                 {
                                     PCB_LAYER_ID resolved = resolveKiCadLayerName( it->second );
 
                                     if( resolved == UNDEFINED_LAYER )
                                     {
-                                        warnings.push_back( wxString::Format(
-                                                _( "Layer map entry '%s' -> '%s' names an unknown "
-                                                   "KiCad layer; using automatic mapping instead" ),
-                                                desc.Name, it->second ) );
+                                        warnings.push_back( wxString::Format( _( "Layer map entry '%s' -> '%s' names "
+                                                                                 "an unknown KiCad layer; using "
+                                                                                 "automatic mapping instead" ),
+                                                                              desc.Name,
+                                                                              it->second ) );
                                     }
                                     else if( !desc.PermittedLayers.Contains( resolved ) )
                                     {
-                                        warnings.push_back( wxString::Format(
-                                                _( "Layer map entry '%s' -> '%s' is not a permitted "
-                                                   "target for this layer; using automatic mapping "
-                                                   "instead" ),
-                                                desc.Name, it->second ) );
+                                        warnings.push_back( wxString::Format( _( "Layer map entry '%s' -> '%s' is not "
+                                                                                 "a permitted target for this layer; "
+                                                                                 "using automatic mapping instead" ),
+                                                                              desc.Name,
+                                                                              it->second ) );
                                     }
                                     else
                                     {
@@ -4247,10 +4263,10 @@ int PCBNEW_JOBS_HANDLER::JobImport( JOB* aJob )
 
                                 if( desc.Required && target == UNDEFINED_LAYER )
                                 {
-                                    warnings.push_back( wxString::Format(
-                                            _( "No KiCad layer mapping for required source layer "
-                                               "'%s'; its items will not be imported" ),
-                                            desc.Name ) );
+                                    warnings.push_back( wxString::Format( _( "No KiCad layer mapping for required "
+                                                                             "source layer '%s'; its items will not "
+                                                                             "be imported" ),
+                                                                          desc.Name ) );
                                 }
 
                                 result.emplace( desc.Name, target );
@@ -4270,7 +4286,8 @@ int PCBNEW_JOBS_HANDLER::JobImport( JOB* aJob )
         }
 
         m_reporter->Report( wxString::Format( _( "Importing '%s' using %s format...\n" ),
-                                              job->m_inputFile, formatName ),
+                                              job->m_inputFile,
+                                              formatName ),
                             RPT_SEVERITY_INFO );
 
         // LoadBoard reports load failures and user cancellations by throwing.

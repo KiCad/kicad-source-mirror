@@ -40,6 +40,10 @@ public:
     bool     m_inPlace;                  ///< Internal project export operating only on its prepared copy
 
     COMPATIBILITY_REPORT m_report; ///< Filled by the handler so the caller can show it
+
+    /// Variant names found in the board.  Filled by any dry run when the target doesn't support variants,
+    /// so a caller can offer a picker before the real export.
+    std::vector<wxString> m_foundVariants;
 };
 
 #endif

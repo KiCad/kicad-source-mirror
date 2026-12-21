@@ -41,8 +41,8 @@ public:
 
     COMPATIBILITY_REPORT m_report; ///< Filled by the handler so the caller can show it
 
-    /// Variant names found in the schematic when the target drops variants. Filled by a dry
-    /// run, so a caller can offer a picker before the real export.
+    /// Variant names found in the schematic. Filled by any dry run for a target which doesn't support variants,
+    /// so a caller can offer a picker before the real export.
     std::vector<wxString> m_foundVariants;
 };
 
