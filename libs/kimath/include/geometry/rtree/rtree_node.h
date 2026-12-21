@@ -237,19 +237,21 @@ inline uint64_t HilbertND2D( int aOrder, const uint32_t aCoords[NUMDIMS] )
                    | ( InterleaveZero21x3( ( aCoords[1] >> drop ) & mask ) << 1 )
                    | InterleaveZero21x3( ( aCoords[0] >> drop ) & mask );
         }
-
-        uint64_t d = 0;
-
-        for( int bit = bits - 1; bit >= 0; --bit )
+        else
         {
-            for( int dim = NUMDIMS - 1; dim >= 0; --dim )
-            {
-                d <<= 1;
-                d |= ( aCoords[dim] >> ( bit + drop ) ) & 1;
-            }
-        }
+            uint64_t d = 0;
 
-        return d;
+            for( int bit = bits - 1; bit >= 0; --bit )
+            {
+                for( int dim = NUMDIMS - 1; dim >= 0; --dim )
+                {
+                    d <<= 1;
+                    d |= ( aCoords[dim] >> ( bit + drop ) ) & 1;
+                }
+            }
+
+            return d;
+        }
     }
 }
 
