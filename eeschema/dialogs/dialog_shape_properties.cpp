@@ -96,28 +96,8 @@ void DIALOG_SHAPE_PROPERTIES::createLineEndingControls( SCH_BASE_FRAME* aParent 
     m_endingsHelpLabel = new wxStaticText( this, wxID_ANY, wxEmptyString );
     m_endingsSizer->Add( m_endingsHelpLabel, 0, wxLEFT | wxRIGHT, 20 );
 
-    wxColour fg = wxSystemSettings::GetColour( wxSYS_COLOUR_WINDOWTEXT );
-    wxSize   iconSize = GetTextExtent( wxT( "XXXXXX" ) );
-
-    struct
-    {
-        wxString          name;
-        LINE_ENDING_STYLE style;
-    } shapeItems[] = {
-        { _( "None" ),       LINE_ENDING_STYLE::NONE       },
-        { _( "Arrow" ),      LINE_ENDING_STYLE::ARROW      },
-        { _( "Open Arrow" ), LINE_ENDING_STYLE::ARROW_OPEN },
-        { _( "Circle" ),     LINE_ENDING_STYLE::CIRCLE     },
-        { _( "Square" ),     LINE_ENDING_STYLE::SQUARE     },
-    };
-
-    for( const auto& item : shapeItems )
-    {
-        wxBitmap startBmp = MakeLineEndingBitmap( item.style, iconSize, fg, this, false );
-        wxBitmap endBmp = MakeLineEndingBitmap( item.style, iconSize, fg, this, true );
-        m_startShapeChoice->Append( item.name, startBmp );
-        m_endShapeChoice->Append( item.name, endBmp );
-    }
+    FillLineEndingChoice( m_startShapeChoice, false );
+    FillLineEndingChoice( m_endShapeChoice, true );
 
     m_startShapeChoice->SetSelection( 0 );
     m_endShapeChoice->SetSelection( 0 );

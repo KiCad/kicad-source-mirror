@@ -27,6 +27,7 @@
 #include <wx/colour.h>
 #include <wx/gdicmn.h>
 
+class wxBitmapComboBox;
 class wxWindow;
 enum class LINE_ENDING_STYLE;
 
@@ -42,3 +43,13 @@ enum class LINE_ENDING_STYLE;
  */
 wxBitmap MakeLineEndingBitmap( LINE_ENDING_STYLE aStyle, const wxSize& aSize, const wxColour& aForeground,
                                wxWindow* aWindow, bool aShapeOnRight = true );
+
+
+/**
+ * Fill a combo box with the line ending styles, and keep the icons in the system text
+ * colour when the theme changes under an open dialog.
+ *
+ * @param aChoice
+ * @param aShapeOnRight If true, shape is on the right (end); if false, on the left (start).
+ */
+void FillLineEndingChoice( wxBitmapComboBox* aChoice, bool aShapeOnRight );
