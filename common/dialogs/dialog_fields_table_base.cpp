@@ -69,7 +69,7 @@ DIALOG_FIELDS_TABLE_BASE::DIALOG_FIELDS_TABLE_BASE( wxWindow* parent, wxWindowID
 
 	// Cell Defaults
 	m_viewControlsGrid->SetDefaultCellAlignment( wxALIGN_LEFT, wxALIGN_TOP );
-	m_viewControlsGrid->SetMinSize( wxSize( -1,250 ) );
+	m_viewControlsGrid->SetMinSize( wxSize( 222,250 ) );
 
 	bMargins->Add( m_viewControlsGrid, 1, wxEXPAND, 5 );
 
