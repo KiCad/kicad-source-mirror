@@ -155,6 +155,14 @@ if( KICAD_BUILD_NATIVE_MODEL_PREVIEW AND NOT APPLE )
     target_link_libraries( 3d-viewer PUBLIC kicad_3d_import )
 endif()
 
+if( KICAD_BUILD_NATIVE_MODEL_PREVIEW AND UNIX AND NOT APPLE )
+    # The GTK picker places its preview through GtkFileChooser directly
+    find_package( PkgConfig REQUIRED )
+    pkg_check_modules( GTK3 REQUIRED gtk+-3.0 )
+    target_include_directories( 3d-viewer SYSTEM PRIVATE ${GTK3_INCLUDE_DIRS} )
+    target_link_libraries( 3d-viewer PRIVATE ${GTK3_LIBRARIES} )
+endif()
+
 add_subdirectory( 3d_cache )
 
 

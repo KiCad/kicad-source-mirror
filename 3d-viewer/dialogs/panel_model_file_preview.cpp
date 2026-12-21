@@ -50,7 +50,7 @@ PANEL_MODEL_FILE_PREVIEW::PANEL_MODEL_FILE_PREVIEW( wxWindow* aParent, REQUEST a
     m_lifetime->panel = this;
     auto* sizer = new wxBoxSizer( wxVERTICAL );
     m_viewer = new EDA_3D_MODEL_VIEWER( this, OGL_ATT_LIST::GetAttributesList( ANTIALIASING_MODE::AA_4X ) );
-    m_viewer->SetMinSize( FromDIP( wxSize( 520, 340 ) ) );
+    m_viewer->SetMinSize( FromDIP( wxSize( 320, 320 ) ) );
     const int border = FromDIP( 4 );
     sizer->Add( m_viewer, 1, wxEXPAND | wxALL, border );
 

@@ -31,6 +31,8 @@
 #include <wx/log.h>
 #include <wx/thread.h>
 
+#include <gtk/gtk.h>
+
 namespace
 {
 struct PICKER_CONTEXT
@@ -47,6 +49,12 @@ thread_local PICKER_CONTEXT* currentContext = nullptr;
 // ShutdownNativeModelFilePickerGtk too or it leaks a joinable worker.
 MODEL_FILE_PREVIEW_REQUEST_SERVICE* requestService = nullptr;
 
+// GTK turns the preview off in Other Locations and leaves turning it back on to the application
+void keepPreviewActive( GtkFileChooser* aChooser, gpointer )
+{
+    gtk_file_chooser_set_preview_widget_active( aChooser, TRUE );
+}
+
 wxWindow* createExtraControl( wxWindow* aParent )
 {
     if( !currentContext )
@@ -54,8 +62,17 @@ wxWindow* createExtraControl( wxWindow* aParent )
 
     try
     {
-        return new PANEL_MODEL_FILE_PREVIEW( aParent, currentContext->service->MakeRequest(),
-                                             currentContext->service->MakeCancel(), currentContext->embedFile );
+        auto* panel = new PANEL_MODEL_FILE_PREVIEW( aParent, currentContext->service->MakeRequest(),
+                                                    currentContext->service->MakeCancel(), currentContext->embedFile );
+
+        // GTK pins the filter combo to the top of the extra widget row, so a tall preview goes in the preview slot
+        GtkFileChooser* chooser = GTK_FILE_CHOOSER( aParent->GetHandle() );
+        gtk_file_chooser_set_extra_widget( chooser, nullptr );
+        gtk_file_chooser_set_use_preview_label( chooser, FALSE );
+        gtk_file_chooser_set_preview_widget( chooser, static_cast<GtkWidget*>( panel->GetHandle() ) );
+        g_signal_connect( chooser, "selection-changed", G_CALLBACK( keepPreviewActive ), nullptr );
+
+        return panel;
     }
     catch( ... )
     {
@@ -90,7 +107,8 @@ ShowNativeModelFilePickerGtk( const NATIVE_MODEL_FILE_PICKER_OPTIONS& aOptions )
     if( !requestService )
         requestService = new MODEL_FILE_PREVIEW_REQUEST_SERVICE;
 
-    const long style = ( aOptions.style & ~( wxFD_MULTIPLE | wxFD_SAVE ) ) | wxFD_OPEN | wxFD_FILE_MUST_EXIST;
+    const long style = ( aOptions.style & ~( wxFD_MULTIPLE | wxFD_SAVE | wxFD_PREVIEW ) ) | wxFD_OPEN
+                       | wxFD_FILE_MUST_EXIST;
     wxASSERT_MSG( !( aOptions.style & ( wxFD_MULTIPLE | wxFD_SAVE ) ),
                   wxS( "model picker supports single-file open only" ) );
 
@@ -105,6 +123,9 @@ ShowNativeModelFilePickerGtk( const NATIVE_MODEL_FILE_PICKER_OPTIONS& aOptions )
         wxLogTrace( traceModelPreview, wxS( "extra control unsupported" ) );
 
     const int modalResult = dialog.ShowModal();
+
+    // The chooser holds the preview widget unreferenced, so detach it before wx destroys the panel
+    gtk_file_chooser_set_preview_widget( GTK_FILE_CHOOSER( dialog.GetHandle() ), nullptr );
 
     NATIVE_MODEL_FILE_PICKER_RESULT result;
     result.embedFile = aOptions.embedFile;
