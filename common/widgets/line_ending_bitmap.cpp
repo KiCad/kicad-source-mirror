@@ -25,6 +25,7 @@
 #include <line_ending.h>
 #include <geometry/eda_angle.h>
 #include <math/vector2d.h>
+#include <wx/dcgraph.h>
 #include <wx/dcmemory.h>
 #include <wx/window.h>
 #include <algorithm>
@@ -35,13 +36,16 @@ wxBitmap MakeLineEndingBitmap( LINE_ENDING_STYLE aStyle, const wxSize& aSize, co
 {
     double   scaleFactor = aWindow->GetDPIScaleFactor();
     wxSize   physSize( aWindow->ToPhys( aSize.GetWidth() ), aWindow->ToPhys( aSize.GetHeight() ) );
-    wxBitmap bitmap( physSize );
+    wxBitmap bitmap( physSize, 32 );
 
     bitmap.UseAlpha();
 
-    wxMemoryDC dc( bitmap );
+    wxMemoryDC mdc( bitmap );
 
-    dc.SetBackground( *wxTRANSPARENT_BRUSH );
+    // Plain GDI leaves the alpha channel at zero on MSW
+    wxGCDC dc( mdc );
+
+    dc.SetBackground( wxBrush( wxTransparentColour ) );
     dc.Clear();
 
     int w = physSize.GetWidth();
@@ -122,7 +126,9 @@ wxBitmap MakeLineEndingBitmap( LINE_ENDING_STYLE aStyle, const wxSize& aSize, co
     dc.SetPen( wxPen( aForeground, static_cast<int>( scaleFactor ) ) );
     dc.DrawLine( lineDrawStartX, midY, lineDrawEndX, midY );
 
-    dc.SelectObject( wxNullBitmap );
+    // Release the graphics context before the bitmap leaves the memory DC
+    dc.SetGraphicsContext( nullptr );
+    mdc.SelectObject( wxNullBitmap );
     bitmap.SetScaleFactor( scaleFactor );
     return bitmap;
 }
