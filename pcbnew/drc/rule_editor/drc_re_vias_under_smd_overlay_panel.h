@@ -45,7 +45,6 @@ private:
     wxCheckBox* m_throughViasCheckbox;
     wxCheckBox* m_microViasCheckbox;
     wxCheckBox* m_blindViasCheckbox;
-    wxCheckBox* m_buriedViasCheckbox;
 };
 
 #endif // DRC_RE_VIAS_UNDER_SMD_OVERLAY_PANEL_H

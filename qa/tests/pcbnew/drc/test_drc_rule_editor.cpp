@@ -2611,13 +2611,13 @@ BOOST_AUTO_TEST_CASE( RuleSaverSilkToSilkWithCondition )
 BOOST_AUTO_TEST_CASE( ValidateViasUnderSmdValid )
 {
     // Valid: at least one via type is selected
-    DRC_RE_VIAS_UNDER_SMD_CONSTRAINT_DATA data1( 0, "OnlyMicro", false, true, false, false );
+    DRC_RE_VIAS_UNDER_SMD_CONSTRAINT_DATA data1( 0, "OnlyMicro", false, true, false );
     VALIDATION_RESULT                     result1 = data1.Validate();
     BOOST_CHECK( result1.isValid );
     BOOST_CHECK( result1.errors.empty() );
 
     // Valid: all selected
-    DRC_RE_VIAS_UNDER_SMD_CONSTRAINT_DATA data2( 0, "AllVias", true, true, true, true );
+    DRC_RE_VIAS_UNDER_SMD_CONSTRAINT_DATA data2( 0, "AllVias", true, true, true );
     VALIDATION_RESULT                     result2 = data2.Validate();
     BOOST_CHECK( result2.isValid );
     BOOST_CHECK( result2.errors.empty() );
@@ -2626,7 +2626,7 @@ BOOST_AUTO_TEST_CASE( ValidateViasUnderSmdValid )
 BOOST_AUTO_TEST_CASE( ValidateViasUnderSmdInvalid )
 {
     // Invalid: no via type selected
-    DRC_RE_VIAS_UNDER_SMD_CONSTRAINT_DATA data( 0, "NoneSelected", false, false, false, false );
+    DRC_RE_VIAS_UNDER_SMD_CONSTRAINT_DATA data( 0, "NoneSelected", false, false, false );
     VALIDATION_RESULT                     result = data.Validate();
     BOOST_CHECK( !result.isValid );
     BOOST_CHECK( !result.errors.empty() );
@@ -2644,35 +2644,26 @@ BOOST_AUTO_TEST_CASE( ViasUnderSmdClauseGeneration )
 {
     RULE_GENERATION_CONTEXT ctx;
     ctx.ruleName = "TestRule";
-    ctx.constraintCode = "disallow_via";
+    ctx.constraintCode = "physical_hole_clearance";
 
-    // All four selected - shorthand "via" used
-    DRC_RE_VIAS_UNDER_SMD_CONSTRAINT_DATA allData( 0, "AllRule", true, true, true, true );
+    // The via types are carried by the condition, so every selection shares one constraint
+    DRC_RE_VIAS_UNDER_SMD_CONSTRAINT_DATA allData( 0, "AllRule", true, true, true );
     auto                                  clauses = allData.GetConstraintClauses( ctx );
     BOOST_REQUIRE_EQUAL( clauses.size(), 1 );
-    BOOST_CHECK( clauses[0].Contains( "disallow via" ) );
-    BOOST_CHECK( !clauses[0].Contains( "through_via" ) );
+    BOOST_CHECK( clauses[0].Contains( "physical_hole_clearance" ) );
+    BOOST_CHECK_EQUAL( allData.GetConditionPredicate(), "A.Type == 'Via' && B.Pad_Type == 'SMD'" );
 
-    // Only micro_via selected - specific token
-    DRC_RE_VIAS_UNDER_SMD_CONSTRAINT_DATA microOnly( 0, "MicroRule", false, true, false, false );
-    clauses = microOnly.GetConstraintClauses( ctx );
-    BOOST_REQUIRE_EQUAL( clauses.size(), 1 );
-    BOOST_CHECK( clauses[0].Contains( "micro_via" ) );
-    BOOST_CHECK( !clauses[0].Contains( "through_via" ) );
-    BOOST_CHECK( !clauses[0].Contains( "blind_via" ) );
-    BOOST_CHECK( !clauses[0].Contains( "buried_via" ) );
+    DRC_RE_VIAS_UNDER_SMD_CONSTRAINT_DATA microOnly( 0, "MicroRule", false, true, false );
+    BOOST_CHECK_EQUAL( microOnly.GetConditionPredicate(), "A.Via_Type == 'Micro' && B.Pad_Type == 'SMD'" );
 
-    // Through + blind selected - both tokens, no shorthand
-    DRC_RE_VIAS_UNDER_SMD_CONSTRAINT_DATA twoTypes( 0, "TwoRule", true, false, true, false );
-    clauses = twoTypes.GetConstraintClauses( ctx );
-    BOOST_REQUIRE_EQUAL( clauses.size(), 1 );
-    BOOST_CHECK( clauses[0].Contains( "through_via" ) );
-    BOOST_CHECK( clauses[0].Contains( "blind_via" ) );
-    BOOST_CHECK( !clauses[0].Contains( "micro_via" ) );
-    BOOST_CHECK( !clauses[0].Contains( "buried_via" ) );
+    // && binds looser than || here, so the alternation has to be parenthesised or it would
+    // swallow the rule's own condition
+    DRC_RE_VIAS_UNDER_SMD_CONSTRAINT_DATA twoTypes( 0, "TwoRule", true, false, true );
+    BOOST_CHECK_EQUAL( twoTypes.GetConditionPredicate(),
+                       "( A.Via_Type == 'Through' || A.Via_Type == 'Blind' ) && B.Pad_Type == 'SMD'" );
 
     // None selected - empty
-    DRC_RE_VIAS_UNDER_SMD_CONSTRAINT_DATA noneData( 0, "NoneRule", false, false, false, false );
+    DRC_RE_VIAS_UNDER_SMD_CONSTRAINT_DATA noneData( 0, "NoneRule", false, false, false );
     clauses = noneData.GetConstraintClauses( ctx );
     BOOST_CHECK( clauses.empty() );
 }
@@ -2682,8 +2673,9 @@ BOOST_AUTO_TEST_CASE( IntegrationViasUnderSmdRoundTrip )
     // Load a rule with only micro_via disallowed
     wxString originalText = "(version 1)\n"
                             "(rule \"ViasUnderSmdTest\"\n"
-                            "    (constraint disallow micro_via)\n"
-                            "    (condition \"A.Pad_Type == 'SMD' && A.insideArea('BGA*')\"))";
+                            "    (constraint physical_hole_clearance (min 0.01mm))\n"
+                            "    (condition \"A.Via_Type == 'Micro' && B.Pad_Type == 'SMD'"
+                            " && A.insideArea('BGA*')\"))";
 
     DRC_RULE_LOADER                        loader;
     std::vector<DRC_RE_LOADED_PANEL_ENTRY> entries = loader.LoadFromString( originalText );
@@ -2698,18 +2690,17 @@ BOOST_AUTO_TEST_CASE( IntegrationViasUnderSmdRoundTrip )
     BOOST_CHECK( !viaData->GetDisallowThroughVias() );
     BOOST_CHECK( viaData->GetDisallowMicroVias() );
     BOOST_CHECK( !viaData->GetDisallowBlindVias() );
-    BOOST_CHECK( !viaData->GetDisallowBuriedVias() );
 
     // Mark as edited and save
     entries[0].wasEdited = true;
     DRC_RULE_SAVER saver;
     wxString       savedText = saver.GenerateRulesText( entries, nullptr );
 
-    // Verify saved text preserves specific via type (not blanket "via")
-    BOOST_CHECK( savedText.Contains( "micro_via" ) );
-    BOOST_CHECK( !savedText.Contains( "through_via" ) );
-    BOOST_CHECK( !savedText.Contains( "blind_via" ) );
-    BOOST_CHECK( !savedText.Contains( "buried_via" ) );
+    // Verify saved text preserves the one via type, rather than taking any via
+    BOOST_CHECK( savedText.Contains( "A.Via_Type == 'Micro'" ) );
+    BOOST_CHECK( !savedText.Contains( "A.Type == 'Via'" ) );
+    BOOST_CHECK( !savedText.Contains( "'Through'" ) );
+    BOOST_CHECK( !savedText.Contains( "'Blind'" ) );
 
     // Reload and verify roundtrip
     std::vector<DRC_RE_LOADED_PANEL_ENTRY> reloadedEntries = loader.LoadFromString( savedText );
@@ -2722,13 +2713,13 @@ BOOST_AUTO_TEST_CASE( IntegrationViasUnderSmdRoundTrip )
     BOOST_CHECK( !reloadedData->GetDisallowThroughVias() );
     BOOST_CHECK( reloadedData->GetDisallowMicroVias() );
     BOOST_CHECK( !reloadedData->GetDisallowBlindVias() );
-    BOOST_CHECK( !reloadedData->GetDisallowBuriedVias() );
 
-    // Test blanket "via" sets all four flags
+    // Any via sets all four flags
     wxString blanketText = "(version 1)\n"
                            "(rule \"BlanketVia\"\n"
-                           "    (constraint disallow via)\n"
-                           "    (condition \"A.Pad_Type == 'SMD' && A.insideArea('BGA*')\"))";
+                           "    (constraint physical_hole_clearance (min 0.01mm))\n"
+                           "    (condition \"A.Type == 'Via' && B.Pad_Type == 'SMD'"
+                           " && A.insideArea('BGA*')\"))";
 
     entries = loader.LoadFromString( blanketText );
     BOOST_REQUIRE_EQUAL( entries.size(), 1 );
@@ -2739,13 +2730,13 @@ BOOST_AUTO_TEST_CASE( IntegrationViasUnderSmdRoundTrip )
     BOOST_CHECK( blanketData->GetDisallowThroughVias() );
     BOOST_CHECK( blanketData->GetDisallowMicroVias() );
     BOOST_CHECK( blanketData->GetDisallowBlindVias() );
-    BOOST_CHECK( blanketData->GetDisallowBuriedVias() );
 
     // Test multiple specific types roundtrip
     wxString multiText = "(version 1)\n"
                          "(rule \"TwoVias\"\n"
-                         "    (constraint disallow through_via blind_via)\n"
-                         "    (condition \"A.Pad_Type == 'SMD' && A.insideArea('BGA*')\"))";
+                         "    (constraint physical_hole_clearance (min 0.01mm))\n"
+                         "    (condition \"( A.Via_Type == 'Through' || A.Via_Type == 'Blind' )"
+                         " && B.Pad_Type == 'SMD' && A.insideArea('BGA*')\"))";
 
     entries = loader.LoadFromString( multiText );
     BOOST_REQUIRE_EQUAL( entries.size(), 1 );
@@ -2756,15 +2747,13 @@ BOOST_AUTO_TEST_CASE( IntegrationViasUnderSmdRoundTrip )
     BOOST_CHECK( multiData->GetDisallowThroughVias() );
     BOOST_CHECK( !multiData->GetDisallowMicroVias() );
     BOOST_CHECK( multiData->GetDisallowBlindVias() );
-    BOOST_CHECK( !multiData->GetDisallowBuriedVias() );
 
     entries[0].wasEdited = true;
     savedText = saver.GenerateRulesText( entries, nullptr );
 
-    BOOST_CHECK( savedText.Contains( "through_via" ) );
-    BOOST_CHECK( savedText.Contains( "blind_via" ) );
-    BOOST_CHECK( !savedText.Contains( "micro_via" ) );
-    BOOST_CHECK( !savedText.Contains( "buried_via" ) );
+    BOOST_CHECK( savedText.Contains( "'Through'" ) );
+    BOOST_CHECK( savedText.Contains( "'Blind'" ) );
+    BOOST_CHECK( !savedText.Contains( "'Micro'" ) );
 }
 
 BOOST_AUTO_TEST_CASE( RuleLoaderNonStandardOrientationFallsBackToCustom )

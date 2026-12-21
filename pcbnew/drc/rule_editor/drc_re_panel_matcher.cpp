@@ -255,12 +255,10 @@ void DRC_PANEL_MATCHER::initClaims()
             std::set<DRC_CONSTRAINT_T>{},
             10 );
 
-    // Priority 5: Bool constraints
-    m_claims.emplace_back(
-            VIAS_UNDER_SMD,
-            std::set<DRC_CONSTRAINT_T>{ DISALLOW_CONSTRAINT },
-            std::set<DRC_CONSTRAINT_T>{},
-            5 );
+    // Priority 5: a disallow constraint is given one item and never the pad, so the page scopes
+    // a hole clearance against the pad instead
+    m_claims.emplace_back( VIAS_UNDER_SMD, std::set<DRC_CONSTRAINT_T>{ PHYSICAL_HOLE_CLEARANCE_CONSTRAINT },
+                           std::set<DRC_CONSTRAINT_T>{}, 5 );
 
     // Sort claims by priority descending
     std::sort( m_claims.begin(), m_claims.end(),

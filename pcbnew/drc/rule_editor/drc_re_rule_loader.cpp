@@ -721,25 +721,27 @@ DRC_RULE_LOADER::createConstraintData( DRC_RULE_EDITOR_CONSTRAINT_NAME   aPanel,
     {
         auto data = std::make_shared<DRC_RE_VIAS_UNDER_SMD_CONSTRAINT_DATA>();
         data->SetRuleName( aRule.m_Name );
-        data->SetConstraintCode( wxS( "disallow_via" ) );
+        data->SetConstraintCode( wxS( "physical_hole_clearance" ) );
 
-        std::optional<wxString> rest = takeLeadingPredicate(
-                aRule.m_Condition ? aRule.m_Condition->GetExpression() : wxString(), data->GetConditionPredicate() );
+        wxString condition = aRule.m_Condition ? aRule.m_Condition->GetExpression() : wxString();
+
+        // The via types live in the condition, so the predicate differs with each selection. Each
+        // one is rebuilt by the panel itself and tried, which keeps reading and writing in step.
+        std::optional<wxString> rest;
+
+        for( int selection = 1; selection < 8 && !rest; ++selection )
+        {
+            data->SetDisallowThroughVias( ( selection & 1 ) != 0 );
+            data->SetDisallowMicroVias( ( selection & 2 ) != 0 );
+            data->SetDisallowBlindVias( ( selection & 4 ) != 0 );
+
+            rest = takeLeadingPredicate( condition, data->GetConditionPredicate() );
+        }
 
         if( !rest )
             return makeCustomRuleData( aRule );
 
         data->SetRuleCondition( *rest );
-
-        const DRC_CONSTRAINT* constraint = findConstraint( aRule, DISALLOW_CONSTRAINT );
-
-        if( constraint )
-        {
-            data->SetDisallowThroughVias( ( constraint->m_DisallowFlags & DRC_DISALLOW_THROUGH_VIAS ) != 0 );
-            data->SetDisallowMicroVias( ( constraint->m_DisallowFlags & DRC_DISALLOW_MICRO_VIAS ) != 0 );
-            data->SetDisallowBlindVias( ( constraint->m_DisallowFlags & DRC_DISALLOW_BLIND_VIAS ) != 0 );
-            data->SetDisallowBuriedVias( ( constraint->m_DisallowFlags & DRC_DISALLOW_BURIED_VIAS ) != 0 );
-        }
 
         return data;
     }
