@@ -57,7 +57,7 @@ void IO_ERROR::init( const wxString& aProblem, const char* aThrowersFile,
     // No need for translations of source code file/line messages (and wxWidget's translation
     // stuff has bitten us before.  May be related to KICAD-YP.
     where.Printf( wxS( "from %s : %s() line %d" ),
-                  srcname.AfterLast( '/' ),
+                  srcname.AfterLast( '/' ).AfterLast( '\\' ),
                   wxString( aThrowersFunction ),
                   aThrowersLineNumber );
 
@@ -109,7 +109,7 @@ void PARSE_ERROR::init( const wxString& aProblem, const char* aThrowersFile,
     // No need for translations of source code file/line messages (and wxWidget's translation
     // stuff has bitten us before.  May be related to KICAD-YP.
     where.Printf( wxS( "from %s : %s() line %d" ),
-                  srcname.AfterLast( '/' ),
+                  srcname.AfterLast( '/' ).AfterLast( '\\' ),
                   wxString( aThrowersFunction ),
                   aThrowersLineNumber );
 

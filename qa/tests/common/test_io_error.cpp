@@ -53,4 +53,17 @@ BOOST_AUTO_TEST_CASE( DerivedErrorsUpdateWhatMessage )
 }
 
 
+BOOST_AUTO_TEST_CASE( WhereStripsWindowsPath )
+{
+    const char*       file = "C:\\src\\common\\exceptions.cpp";
+    const std::string expected = "from exceptions.cpp : Func() line 7";
+
+    IO_ERROR ioError( wxS( "Problem" ), file, "Func", 7 );
+    BOOST_CHECK_EQUAL( ioError.Where().utf8_string(), expected );
+
+    PARSE_ERROR parseError( wxS( "Problem" ), file, "Func", 7, wxS( "a.kicad_pcb" ), "x", 1, 1 );
+    BOOST_CHECK_EQUAL( parseError.Where().utf8_string(), expected );
+}
+
+
 BOOST_AUTO_TEST_SUITE_END()
