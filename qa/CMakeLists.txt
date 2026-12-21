@@ -17,6 +17,12 @@
 
 include( KiCadQABuildUtils )
 
+# Boost.Numeric before 1.81 uses enum conversions rejected by newer Clang versions.
+if( CMAKE_CXX_COMPILER_ID MATCHES "Clang" AND CMAKE_CXX_COMPILER_VERSION VERSION_GREATER_EQUAL 16
+    AND Boost_VERSION_STRING VERSION_LESS 1.81.0 )
+    add_compile_options( $<$<COMPILE_LANGUAGE:CXX>:-Wno-enum-constexpr-conversion> )
+endif()
+
 macro(setup_qa_env target_name)
     set( MACOS_BIN "" )
     if( APPLE AND ${target_name} STREQUAL "qa_cli" )
