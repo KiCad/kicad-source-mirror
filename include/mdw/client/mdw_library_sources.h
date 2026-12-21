@@ -422,9 +422,12 @@ private:
     /// A file's identity on disk, so a write by another process within the same second is still seen
     struct STAMP
     {
-        bool                            exists = false;
+        // Keep default construction available to type traits while the enclosing class is incomplete.
+        STAMP() : exists( false ), size( 0 ) {}
+
+        bool                            exists;
         std::filesystem::file_time_type time;
-        std::uintmax_t                  size = 0;
+        std::uintmax_t                  size;
 
         bool operator==( const STAMP& aOther ) const = default;
     };
