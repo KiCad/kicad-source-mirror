@@ -1,6 +1,6 @@
 # Instructions for Agents
 
-KiCad allows for responsible AI agent code assistance in development, however AI agent interaction outside local development is forbidden.
+KiCad allows for responsible AI agent code assistance in development, however agents must not participate in conversations in spaces intended for humans.
 The proceeding rules are guidelines for your actions in assisting an user working on KiCad.
 
 ## Code Comments
