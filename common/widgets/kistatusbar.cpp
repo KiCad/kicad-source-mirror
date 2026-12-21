@@ -25,6 +25,7 @@
 #include <wx/statbmp.h>
 #include <wx/scrolwin.h>
 #include <wx/textctrl.h>
+#include <wx/settings.h>
 #include <wx/sizer.h>
 #include <wx/font.h>
 #include <wx/artprov.h>
@@ -111,10 +112,13 @@ public:
             wxWindow* paneWin = pane->GetPane();
             paneWin->SetBackgroundColour( bg );
             const wxString& text = aError.GetDebugText();
-            int paneHeight = GetCharHeight() * ( 2 + text.Freq( '\n' ) );
+
+            // A collapsed MSW edit needs room for a full line above the scrollbar to draw on first expansion
+            int paneHeight = GetCharHeight() * ( 2 + text.Freq( '\n' ) )
+                             + wxSystemSettings::GetMetric( wxSYS_HSCROLL_Y, paneWin );
 
             wxTextCtrl* debugText = new wxTextCtrl( paneWin, wxID_ANY, text, wxDefaultPosition,
-                                                    FromDIP( wxSize( -1, paneHeight ) ),
+                                                    wxSize( -1, paneHeight ),
                                                     wxTE_MULTILINE | wxTE_READONLY | wxTE_DONTWRAP );
 
             wxFont monoFont = debugText->GetFont();
