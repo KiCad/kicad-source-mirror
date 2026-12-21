@@ -402,3 +402,18 @@ def test_pcb_export_dxf_exclude_value(kitest: KiTestFixture, tmp_path: Path, mod
     neither = export("neither", "--exclude-value", "--exclude-refdes")
 
     assert both > no_value > neither
+
+
+def test_pcb_export_dxf_contours_hide_dnp(kitest: KiTestFixture, tmp_path: Path):
+    board = kitest.get_data_file_path("pcbnew/issue22475/issue22475.kicad_pcb")
+
+    def export(name: str, *options: str) -> int:
+        out = tmp_path / name
+        stdout, stderr, exitcode = utils.run_and_capture(
+            [utils.kicad_cli(), "pcb", "export", "dxf", "--layers", "F.Fab", "--use-contours", *options, "-o",
+             str(out), str(board)])
+        assert exitcode == 0, stdout + stderr
+        return (out / "issue22475-F_Fab.dxf").stat().st_size
+
+    # DNP footprints carry text on F.Fab, so hiding them shrinks the file
+    assert export("shown") > export("hidden", "--hide-DNP-footprints-on-fab-layers")

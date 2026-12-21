@@ -137,12 +137,15 @@ public:
      */
     COLOR4D getColor( int aLayer ) const;
 
-private:
+    /**
+     * @return true if items of DNP footprints on \a aLayer are left out of the plot.
+     */
     bool hideDNPItems( PCB_LAYER_ID aLayer ) const
     {
         return GetHideDNPFPsOnFabLayers() && ( aLayer == F_Fab || aLayer == B_Fab );
     }
 
+private:
     bool crossoutDNPItems( PCB_LAYER_ID aLayer ) const
     {
         return GetCrossoutDNPFPsOnFabLayers() && ( aLayer == F_Fab || aLayer == B_Fab );

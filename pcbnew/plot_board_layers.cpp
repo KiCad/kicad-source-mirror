@@ -946,16 +946,31 @@ void PlotLayerOutlines( BOARD* aBoard, PLOTTER* aPlotter, const LSET& aLayerMask
 
     int smallDrill = pcbIUScale.mmToIU( ADVANCED_CFG::GetCfg().m_SmallDrillMarkSize );
 
-    // Same footprint text rules as BRDITEMS_PLOTTER::PlotFootprintTextItems
-    auto plotFPText =
-            [&]( const PCB_TEXT& aText )
+    const wxString variantName = aBoard->GetCurrentVariant();
+
+    // Same footprint item rules as BRDITEMS_PLOTTER::PlotFootprintTextItems and PlotFootprintGraphicItems
+    auto plotFPItem =
+            [&]( const BOARD_ITEM& aItem )
             {
+                const FOOTPRINT* footprint = aItem.GetParentFootprint();
+
+                if( itemplotter.hideDNPItems( aItem.GetLayer() ) && footprint
+                        && footprint->GetDNPForVariant( variantName ) )
+                {
+                    return false;
+                }
+
+                if( aItem.Type() != PCB_TEXT_T && aItem.Type() != PCB_FIELD_T )
+                    return true;
+
+                const PCB_TEXT& text = static_cast<const PCB_TEXT&>( aItem );
+
                 if( !aPlotParams.GetPlotFPText() )
                     return false;
 
-                if( aText.Type() == PCB_FIELD_T )
+                if( text.Type() == PCB_FIELD_T )
                 {
-                    const PCB_FIELD& field = static_cast<const PCB_FIELD&>( aText );
+                    const PCB_FIELD& field = static_cast<const PCB_FIELD&>( text );
 
                     if( field.IsReference() )
                         return aPlotParams.GetPlotReference();
@@ -964,10 +979,10 @@ void PlotLayerOutlines( BOARD* aBoard, PLOTTER* aPlotter, const LSET& aLayerMask
                         return aPlotParams.GetPlotValue();
                 }
 
-                if( aText.GetText() == wxT( "${REFERENCE}" ) )
+                if( text.GetText() == wxT( "${REFERENCE}" ) )
                     return aPlotParams.GetPlotReference();
 
-                if( aText.GetText() == wxT( "${VALUE}" ) )
+                if( text.GetText() == wxT( "${VALUE}" ) )
                     return aPlotParams.GetPlotValue();
 
                 return true;
@@ -978,7 +993,7 @@ void PlotLayerOutlines( BOARD* aBoard, PLOTTER* aPlotter, const LSET& aLayerMask
     for( PCB_LAYER_ID layer : aLayerMask.Seq( aLayerMask.SeqStackupForPlotting() ) )
     {
         outlines.RemoveAllContours();
-        aBoard->ConvertBrdLayerToPolygonalContours( layer, outlines, aPlotter->RenderSettings(), plotFPText );
+        aBoard->ConvertBrdLayerToPolygonalContours( layer, outlines, aPlotter->RenderSettings(), plotFPItem );
 
         outlines.Simplify();
 
