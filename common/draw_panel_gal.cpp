@@ -272,6 +272,7 @@ EDA_DRAW_PANEL_GAL::EDA_DRAW_PANEL_GAL( wxWindow* aParentWindow, wxWindowID aWin
     KIPLATFORM::UI::ImmControl( this, false ); // Ensure our panel can't suck in IME events
 
     Connect( wxEVT_SIZE, wxSizeEventHandler( EDA_DRAW_PANEL_GAL::onSize ), nullptr, this );
+    Bind( wxEVT_DPI_CHANGED, &EDA_DRAW_PANEL_GAL::onDPIChanged, this );
     Connect( wxEVT_ENTER_WINDOW, wxMouseEventHandler( EDA_DRAW_PANEL_GAL::onEnter ), nullptr, this );
     Connect( wxEVT_KILL_FOCUS, wxFocusEventHandler( EDA_DRAW_PANEL_GAL::onLostFocus ), nullptr, this );
 
@@ -1068,6 +1069,18 @@ void EDA_DRAW_PANEL_GAL::onSize( wxSizeEvent& aEvent )
 }
 
 
+void EDA_DRAW_PANEL_GAL::onDPIChanged( wxDPIChangedEvent& aEvent )
+{
+    CallAfter(
+            [this]()
+            {
+                ResizeGal();
+            } );
+
+    aEvent.Skip();
+}
+
+
 void EDA_DRAW_PANEL_GAL::ZoomToFit( const BOX2I& aBox, std::optional<double> aMarginScale )
 {
     KIGFX::VIEW* view = m_view;
@@ -1158,12 +1171,17 @@ void EDA_DRAW_PANEL_GAL::ResizeGal( bool aForce )
     m_pendingResize = false;
 
     const wxSize clientSize = backendScreenSize();
+    const double contentScale = GetContentScaleFactor();
 
     // A client area that grew by exactly the pad would otherwise match the old GAL size
-    if( !aForce && ToVECTOR2I( clientSize ) == m_gal->GetScreenPixelSize() )
+    if( !aForce && ToVECTOR2I( clientSize ) == m_gal->GetScreenPixelSize() && contentScale == m_lastContentScale )
+    {
         return;
+    }
 
     m_gal->ResizeScreen( clientSize.GetX(), clientSize.GetY() );
+
+    m_lastContentScale = contentScale;
 
     wxWindow* backendWindow = dynamic_cast<wxWindow*>( m_gal );
 

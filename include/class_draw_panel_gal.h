@@ -417,6 +417,7 @@ public:
 protected:
     virtual void onPaint( wxPaintEvent& WXUNUSED( aEvent ) );
     void onSize( wxSizeEvent& aEvent );
+    void         onDPIChanged( wxDPIChangedEvent& aEvent );
     void onEnter( wxMouseEvent& aEvent );
     void onLostFocus( wxFocusEvent& aEvent );
     void onIdle( wxIdleEvent& aEvent );
@@ -551,6 +552,9 @@ protected:
 
     /// Set when a size change could not be applied because the GL context was unavailable
     bool                     m_pendingResize;
+
+    /// Content scale factor the GAL was last sized for, 0 until the first ResizeGal()
+    double m_lastContentScale = 0.0;
 
     /// Rows at the top of the panel left to the infobars where the backend window would hide them
     int                      m_overlayInsetTop = 0;
