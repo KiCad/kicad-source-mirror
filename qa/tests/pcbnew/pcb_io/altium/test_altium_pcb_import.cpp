@@ -2319,4 +2319,27 @@ BOOST_AUTO_TEST_CASE( NetNamesTakeSchematicCase )
 }
 
 
+// C75 on top and C46 on the bottom both carry a STEP body at MODEL.2D.ROTATION 90 on a footprint
+// turned 90 degrees. The top model used to land turned 180 degrees from the footprint
+BOOST_AUTO_TEST_CASE( BodyTwoDRotationFollowsBoardSide )
+{
+    std::string dataPath = KI_TEST::GetPcbnewTestDataDir() + "plugins/altium/wrs_low_jitter/mini_backplane.PcbDoc";
+
+    std::unique_ptr<BOARD> board = m_altiumPlugin.LoadBoard( dataPath, nullptr );
+    BOOST_REQUIRE( board );
+
+    for( const wxString& ref : { wxString( wxS( "C75" ) ), wxString( wxS( "C46" ) ) } )
+    {
+        BOOST_TEST_CONTEXT( ref )
+        {
+            FOOTPRINT* footprint = board->FindFootprintByReference( ref );
+
+            BOOST_REQUIRE( footprint );
+            BOOST_REQUIRE_EQUAL( footprint->Models().size(), 1 );
+            BOOST_CHECK_SMALL( footprint->Models().front().m_Rotation.z, 1e-9 );
+        }
+    }
+}
+
+
 BOOST_AUTO_TEST_SUITE_END()

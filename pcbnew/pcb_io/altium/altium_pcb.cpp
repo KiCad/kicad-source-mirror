@@ -3034,8 +3034,14 @@ static FP_3DMODEL makeBody6ModelSettings( const ACOMPONENTBODY6& aElem, const FO
         orientation = -orientation;
     }
 
-    VECTOR3D     modelRotation = aModelInBoardCoordinates ? VECTOR3D() : aElem.modelRotation;
-    const double bodyRotation = aModelInBoardCoordinates ? 0.0 : aElem.rotation;
+    VECTOR3D modelRotation = aModelInBoardCoordinates ? VECTOR3D() : aElem.modelRotation;
+
+    // The 3D view turns a model by minus its z rotation and a flip mirrors that back, so a turn in the
+    // board plane takes the sign of the side
+    double bodyRotation = 0.0;
+
+    if( !aModelInBoardCoordinates )
+        bodyRotation = aFootprint.IsFlipped() ? aElem.rotation : -aElem.rotation;
 
     if( ( aElem.body_projection == 1 ) != aFootprint.IsFlipped() )
     {
