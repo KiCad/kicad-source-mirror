@@ -2090,6 +2090,20 @@ BOOST_AUTO_TEST_CASE( RuleSaverQuotesNameStartingWithDigit )
 }
 
 
+BOOST_AUTO_TEST_CASE( RuleSaverPreservesUnicodeName )
+{
+    const wxString name = wxString::FromUTF8( "幅" );
+    const wxString formatted = DRC_RE_BASE_CONSTRAINT_DATA::formatRuleName( name );
+
+    DRC_RULE_LOADER loader;
+    auto            entries = loader.LoadFromString( wxS( "(version 1)\n(rule " ) + formatted
+                                                     + wxS( " (constraint track_width (min 0.2mm)))\n" ) );
+
+    BOOST_REQUIRE_EQUAL( entries.size(), 1 );
+    BOOST_CHECK_EQUAL( entries[0].ruleName, name );
+}
+
+
 BOOST_AUTO_TEST_CASE( RuleSaverDiffPairRule )
 {
     // Test: Diff pair rule generation

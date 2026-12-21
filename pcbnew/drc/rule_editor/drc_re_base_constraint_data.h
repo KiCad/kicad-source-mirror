@@ -137,17 +137,10 @@ public:
         if( aRuleName.IsEmpty() )
             return wxString( wxS( "\"\"" ) );
 
-        bool              needsQuoting = false;
-        std::vector<char> buffer( aRuleName.size() );
+        const wxScopedCharBuffer buffer = aRuleName.ToUTF8();
+        bool                     needsQuoting = DSNLEXER::isNumber( buffer.data(), buffer.data() + buffer.length() );
 
-        for( size_t ii = 0; ii < aRuleName.size(); ++ii )
-            buffer[ii] = aRuleName[ii];
-
-        if( DSNLEXER::isNumber( buffer.data(), buffer.data() + aRuleName.size() ) )
-        {
-            needsQuoting = true;
-        }
-        else
+        if( !needsQuoting )
         {
             for( wxUniChar c : aRuleName )
             {
