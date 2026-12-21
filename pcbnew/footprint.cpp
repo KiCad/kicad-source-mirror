@@ -3567,7 +3567,7 @@ void FOOTPRINT::Rotate( const VECTOR2I& aRotCentre, const EDA_ANGLE& aAngle )
 
 void FOOTPRINT::SetLayerAndFlip( PCB_LAYER_ID aLayer )
 {
-    wxASSERT( aLayer == F_Cu || aLayer == B_Cu );
+    wxCHECK( IsExternalCopperLayer( aLayer ), /* void */ );
 
     if( aLayer != GetLayer() )
         Flip( GetPosition(), FLIP_DIRECTION::LEFT_RIGHT );

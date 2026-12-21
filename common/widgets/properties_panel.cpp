@@ -562,12 +562,27 @@ bool PROPERTIES_PANEL::getItemValue( EDA_ITEM* aItem, PROPERTY_BASE* aProperty, 
 }
 
 
+static bool sameChoices( const wxPGChoices& aFirst, const wxPGChoices& aOther )
+{
+    if( aFirst.GetCount() != aOther.GetCount() )
+        return false;
+
+    for( unsigned i = 0; i < aFirst.GetCount(); ++i )
+    {
+        if( aFirst.GetValue( i ) != aOther.GetValue( i ) || aFirst.GetLabel( i ) != aOther.GetLabel( i ) )
+            return false;
+    }
+
+    return true;
+}
+
+
 bool PROPERTIES_PANEL::extractValueAndWritability( const SELECTION& aSelection, const wxString& aPropName,
                                                    wxVariant& aValue, bool& aWritable, wxPGChoices& aChoices )
 {
     PROPERTY_MANAGER& propMgr = PROPERTY_MANAGER::Instance();
     bool              different = false;
-    bool              first = true;
+    PROPERTY_BASE*    firstProperty = nullptr;
 
     aWritable = true;
 
@@ -589,18 +604,21 @@ bool PROPERTIES_PANEL::extractValueAndWritability( const SELECTION& aSelection, 
 
         wxPGChoices choices = property->GetChoices( item );
 
-        if( first )
+        if( !firstProperty )
         {
             aChoices = choices;
-            first = false;
+            firstProperty = property;
         }
-        else
+        else if( choices.GetCount() || aChoices.GetCount() )
         {
-            wxArrayString labels = choices.GetLabels();
-            wxArrayInt    values = choices.GetValuesForStrings( labels );
-
-            if( labels != aChoices.GetLabels() || values != aChoices.GetValuesForStrings( labels ) )
+            if( !sameChoices( aChoices, choices ) )
                 return false;
+        }
+        else if( property != firstProperty && !sameChoices( firstProperty->Choices(), property->Choices() ) )
+        {
+            // GetChoices only returns per-item choices. Fixed lists can also differ, e.g.
+            // a footprint and a drawing both have a Layer property but allow different layers.
+            return false;
         }
 
         // If read-only for any of the selection, read-only for the whole selection.
