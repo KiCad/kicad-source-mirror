@@ -22,13 +22,14 @@
 # МАН69К <weblate@mah69k.net>, 2026.
 # Integration <bot-kicad-integration@bots.noreply.weblate.org>, 2026.
 # Nikita Zimin <nzeemin@users.noreply.hosted.weblate.org>, 2026.
+# dsa-t <dsa-t@users.noreply.hosted.weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: KiCad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-17 16:08+0300\n"
-"PO-Revision-Date: 2026-11-07 15:51+0000\n"
-"Last-Translator: Nikita Zimin <nzeemin@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-22 01:20+0000\n"
+"Last-Translator: dsa-t <dsa-t@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Russian <https://hosted.weblate.org/projects/kicad/master-"
 "source/ru/>\n"
 "Language: ru\n"
@@ -37,7 +38,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
-"X-Generator: Weblate 2026.11.2.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 "X-Poedit-KeywordsList: _;_HKI\n"
 "X-Poedit-Basepath: ../../kicad\n"
 "X-Poedit-SourceCharset: UTF-8\n"
@@ -687,7 +688,7 @@ msgstr "Показать тело печатной платы"
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:69
 msgid "Plated Barrels"
-msgstr "Металлизация отверстий"
+msgstr "Металлизация отв."
 
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:69
 msgid "Show barrels of plated through-holes and vias"
@@ -10996,7 +10997,7 @@ msgstr "По умолчанию для мыши"
 
 #: common/dialogs/panel_mouse_settings_base.cpp:349
 msgid "Reset to Configurable Touchpad Defaults"
-msgstr "Сброс к настройкам по умолчанию для настраиваемого тачпада"
+msgstr "По умолчанию для тачпада"
 
 #: common/dialogs/panel_packages_and_updates_base.cpp:17
 #: common/eda_base_frame.cpp:1835
@@ -11105,7 +11106,7 @@ msgstr "Интерпретатор Python"
 
 #: common/dialogs/panel_plugin_settings_base.cpp:55
 msgid "Path to Python interpreter:"
-msgstr "Путь к интерпретатор Python:"
+msgstr "Путь к интерпретатору Python:"
 
 #: common/dialogs/panel_plugin_settings_base.cpp:59
 msgid "Select the path to a Python interpreter"
@@ -23929,7 +23930,7 @@ msgstr "Нарушения (%s)"
 #: eeschema/dialogs/dialog_erc_base.cpp:114
 #: pcbnew/dialogs/dialog_drc_base.cpp:158
 msgid "Edit ignored tests"
-msgstr "Изменить игнорируемые проверки"
+msgstr "Править игнорируемые проверки"
 
 #: eeschema/dialogs/dialog_erc_base.cpp:124
 #: pcbnew/dialogs/dialog_drc_base.cpp:168
@@ -29570,7 +29571,7 @@ msgstr "Показать электр.тип вывода"
 
 #: eeschema/dialogs/panel_sym_display_options_base.cpp:45
 msgid "Show pin &alternate mode indicator icons"
-msgstr "Отображение значков индикаторов пинов и альтернативных режимов"
+msgstr "Показать иконки альтернативных функций выводов"
 
 #: eeschema/dialogs/panel_sym_editing_options_base.cpp:36
 msgid "&Default line width:"
@@ -40498,7 +40499,7 @@ msgstr "Показать альтернативные значки пинов"
 
 #: eeschema/tools/sch_actions.cpp:1580
 msgid "Show indicator icons for pins with alternate modes"
-msgstr "Отображение значков индикаторов для пинов с альтернативными режимами"
+msgstr "Отображение иконок для пинов с альтернативными режимами"
 
 #: eeschema/tools/sch_actions.cpp:1586 eeschema/tools/sch_actions.cpp:1595
 #: eeschema/tools/sch_actions.cpp:1604 eeschema/tools/sch_actions.cpp:1614
@@ -66609,8 +66610,7 @@ msgstr "Конт. пл. со сквозным отв. не имеет отв."
 #: pcbnew/drc/drc_item.cpp:380
 msgid "Footprint with pads is scaled (physical part size unchanged)"
 msgstr ""
-"Посад. место с конт. пл. масштабировано (физический размер компонента не "
-"изменён)"
+"Посад. место с конт. пл. масштабировано (физ. размер компонента не изменён)"
 
 #: pcbnew/drc/drc_item.cpp:384
 msgid "Mirrored text on front layer"
@@ -66630,8 +66630,7 @@ msgstr "Геометрия дорожек профиля подстройки"
 
 #: pcbnew/drc/drc_item.cpp:400
 msgid "Track connected to post-machined or backdrilled layer"
-msgstr ""
-"Дорожка подключена к слою с финишной обработкой или обратным сверлением"
+msgstr "Дорожка подключена к слою с постобработкой или обр. сверлением"
 
 #: pcbnew/drc/drc_item.cpp:404
 msgid "Track endpoint not centered on via"
@@ -76523,7 +76522,7 @@ msgstr "Стек перех. микроотв.: %s"
 
 #: pcbnew/toolbars_pcb_editor.cpp:792
 msgid "Edit Pre-defined Microvia Stacks..."
-msgstr "Изменить предопределённые стеки перех. микроотв...."
+msgstr "Править стеки перех. микроотв...."
 
 #: pcbnew/tools/align_distribute_tool.cpp:62
 msgid "Align/Distribute"
