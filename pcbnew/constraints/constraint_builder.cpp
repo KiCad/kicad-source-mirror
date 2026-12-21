@@ -325,12 +325,26 @@ wxString ConstraintSelectionHint( PCB_CONSTRAINT_TYPE aType )
         format = _( "%s needs a line and a curve, or two arcs or circles.  Click them to constrain." );
         break;
 
-    // Authored by clicking anchors, so there is never a selection to reject
-    case PCB_CONSTRAINT_TYPE::COINCIDENT:
-    case PCB_CONSTRAINT_TYPE::POINT_ON_LINE:
-    case PCB_CONSTRAINT_TYPE::MIDPOINT:
-    case PCB_CONSTRAINT_TYPE::SYMMETRIC:
     case PCB_CONSTRAINT_TYPE::FIXED_POSITION:
+        format = _( "%s needs one anchor point.  Click it to constrain." );
+        break;
+
+    case PCB_CONSTRAINT_TYPE::COINCIDENT:
+        format = _( "%s needs two anchor points.  Click them to constrain." );
+        break;
+
+    case PCB_CONSTRAINT_TYPE::POINT_ON_LINE:
+        format = _( "%s needs an anchor point, then a line segment, arc, circle or ellipse." );
+        break;
+
+    case PCB_CONSTRAINT_TYPE::MIDPOINT:
+        format = _( "%s needs an anchor point, then a line segment." );
+        break;
+
+    case PCB_CONSTRAINT_TYPE::SYMMETRIC:
+        format = _( "%s needs two anchor points, then a line segment as the axis." );
+        break;
+
     case PCB_CONSTRAINT_TYPE::UNDEFINED:
         return wxEmptyString;
     }

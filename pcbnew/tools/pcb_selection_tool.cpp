@@ -2391,7 +2391,7 @@ int PCB_SELECTION_TOOL::expandConnection( const TOOL_EVENT& aEvent )
             selectCursor( true, connectedItemFilter );
     }
 
-    m_frame->SetStatusText( _( "Select/Expand Connection..." ) );
+    m_frame->PushStatusText( _( "Select/Expand Connection..." ) );
 
     for( STOP_CONDITION stopCondition : { STOP_AT_JUNCTION, STOP_AT_PAD, STOP_NEVER } )
     {
@@ -2431,7 +2431,7 @@ int PCB_SELECTION_TOOL::expandConnection( const TOOL_EVENT& aEvent )
             break;
     }
 
-    m_frame->SetStatusText( wxEmptyString );
+    m_frame->PopStatusText();
 
     // Inform other potentially interested tools
     m_toolMgr->ProcessEvent( EVENTS::SelectedEvent );

@@ -122,12 +122,10 @@ std::unique_ptr<PCB_CONSTRAINT> BuildConstraintFromItems( BOARD_ITEM* aParent,
 
 
 /**
- * A sentence naming what @p aType needs selected, for the moment a selection does not fit it and
- * the tool falls back to click-to-pick.
+ * A sentence naming what @p aType needs, shown while the tool waits for clicks and when a selection
+ * does not fit it.
  *
- * Empty for the point-anchored families, which are always authored by clicking and so have no
- * selection to reject.  Kept beside #BuildConstraintFromItems so the wording cannot drift from the
- * rules it describes.
+ * Kept beside #BuildConstraintFromItems so the wording cannot drift from the rules it describes.
  */
 wxString ConstraintSelectionHint( PCB_CONSTRAINT_TYPE aType );
 

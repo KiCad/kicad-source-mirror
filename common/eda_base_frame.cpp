@@ -1491,6 +1491,16 @@ void EDA_BASE_FRAME::PrintMsg( const wxString& text )
 }
 
 
+void EDA_BASE_FRAME::SetStatusText( const wxString& aText, int aNumber )
+{
+    // wxAuiToolBar shows help again after a click, which would drop text the clicked tool just set
+    if( aNumber == GetStatusBarPane() && !m_oldStatusText.empty() )
+        m_oldStatusText = aText;
+
+    wxFrame::SetStatusText( aText, aNumber );
+}
+
+
 void EDA_BASE_FRAME::CreateInfoBar()
 {
     wxWindow* canvas = GetToolCanvas();

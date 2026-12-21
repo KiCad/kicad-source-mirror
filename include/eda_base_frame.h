@@ -189,6 +189,12 @@ public:
     bool ProcessEvent( wxEvent& aEvent ) override;
 
     /**
+     * Also record text written while menu or toolbar help is showing, so hiding the help restores
+     * it and not the text from before the help appeared.
+     */
+    void SetStatusText( const wxString& aText, int aNumber = 0 ) override;
+
+    /**
      * Capture the key event before it is sent to the GUI.
      *
      * The basic frame does not capture this event.  Editor frames should override this event

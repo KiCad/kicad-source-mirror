@@ -1194,6 +1194,7 @@ int CONSTRAINT_EDIT_TOOL::pickShapeConstraint( PCB_CONSTRAINT_TYPE aType, const 
     picker->SetCursor( KICURSOR::BULLSEYE );
     picker->SetSnapping( true );
     picker->ClearHandlers();
+    frame()->SetStatusText( ConstraintSelectionHint( aType ) );
 
     picker->SetClickHandler(
             [&]( const VECTOR2D& aPoint ) -> bool
@@ -1262,6 +1263,7 @@ int CONSTRAINT_EDIT_TOOL::pickShapeConstraint( PCB_CONSTRAINT_TYPE aType, const 
             [&]( const int& )
             {
                 done = true;
+                frame()->SetStatusText( wxEmptyString );
             } );
 
     m_toolMgr->RunAction( ACTIONS::pickerTool, &aEvent );
@@ -1298,6 +1300,7 @@ int CONSTRAINT_EDIT_TOOL::pickLinearConstraint( PCB_CONSTRAINT_TYPE aType, const
     picker->SetCursor( KICURSOR::BULLSEYE );
     picker->SetSnapping( true );
     picker->ClearHandlers();
+    frame()->SetStatusText( ConstraintSelectionHint( aType ) );
 
     auto commitPointPair = [&]()
     {
@@ -1387,6 +1390,7 @@ int CONSTRAINT_EDIT_TOOL::pickLinearConstraint( PCB_CONSTRAINT_TYPE aType, const
             [&]( const int& )
             {
                 done = true;
+                frame()->SetStatusText( wxEmptyString );
             } );
 
     m_toolMgr->RunAction( ACTIONS::pickerTool, &aEvent );
@@ -1437,6 +1441,7 @@ int CONSTRAINT_EDIT_TOOL::AddPointConstraint( const TOOL_EVENT& aEvent )
     picker->SetCursor( KICURSOR::BULLSEYE );
     picker->SetSnapping( true );
     picker->ClearHandlers();
+    frame()->SetStatusText( ConstraintSelectionHint( type ) );
 
     picker->SetClickHandler(
             [&]( const VECTOR2D& aPoint ) -> bool
@@ -1537,6 +1542,7 @@ int CONSTRAINT_EDIT_TOOL::AddPointConstraint( const TOOL_EVENT& aEvent )
             [&]( const int& aFinalState )
             {
                 done = true;
+                frame()->SetStatusText( wxEmptyString );
             } );
 
     m_toolMgr->RunAction( ACTIONS::pickerTool, &aEvent );

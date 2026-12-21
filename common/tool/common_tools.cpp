@@ -646,7 +646,6 @@ int COMMON_TOOLS::ToggleUnits( const TOOL_EVENT& aEvent )
 
 int COMMON_TOOLS::TogglePolarCoords( const TOOL_EVENT& aEvent )
 {
-    m_frame->SetStatusText( wxEmptyString );
     m_frame->SetShowPolarCoords( !m_frame->GetShowPolarCoords() );
     m_frame->UpdateStatusBar();
 
