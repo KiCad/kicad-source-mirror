@@ -76,15 +76,19 @@ public:
     void AddContent( wxPanel* aContent )
     {
         m_mainSizer->Add( aContent, 0, wxEXPAND );
+
+        // Measure before FitInside lays the content out at the width of a scrolled window not yet sized
+        m_contentMinSize = m_mainSizer->CalcMin();
         m_scrolledWindow->FitInside();
     }
 
     // Returns the minimum size of the scrolled content, independent of the page size.
-    wxSize GetContentMinSize() const { return m_mainSizer->CalcMin(); }
+    wxSize GetContentMinSize() const { return m_contentMinSize; }
 
 private:
     wxScrolledWindow* m_scrolledWindow;
     wxBoxSizer*       m_mainSizer;
+    wxSize            m_contentMinSize;
 };
 
 
