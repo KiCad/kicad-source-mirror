@@ -78,7 +78,7 @@
     },
     {
       "name": "wxwidgets-34",
-      "version": "3.4.0-rc1#0"
+      "version": "3.4.0"
     },
     {
       "name": "ngspice",
