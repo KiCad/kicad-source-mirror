@@ -115,6 +115,95 @@ BOOST_AUTO_TEST_CASE( CompressedStepReplacesVrml )
 }
 
 
+BOOST_AUTO_TEST_CASE( UpperCaseCompressedStepReplacesVrml )
+{
+    KI_TEST::SCOPED_TEMP_DIR        cacheHome( wxS( "step_upper_case_alternate" ) );
+    KI_TEST::SCOPED_PROCESS_ENV_VAR cacheEnv( wxS( "KICAD_CACHE_HOME" ), cacheHome.PathStr() );
+
+    const std::filesystem::path dataDir =
+            std::filesystem::path( KI_TEST::GetPcbnewTestDataDir() ) / "step_embedded_alternates";
+    const std::filesystem::path upperModel = cacheHome.Path() / "R_1206_3216Metric.STEP.GZ";
+
+    std::filesystem::copy_file( dataDir / "R_1206_3216Metric.step.gz", upperModel );
+
+    SETTINGS_MANAGER       settingsManager;
+    std::unique_ptr<BOARD> board;
+
+    KI_TEST::LoadBoard( settingsManager, "issue16566", board );
+    BOOST_REQUIRE( board );
+    BOOST_REQUIRE_EQUAL( board->Footprints().size(), 1 );
+
+    EMBEDDED_FILES* embedded = board->GetEmbeddedFiles();
+
+    BOOST_REQUIRE( embedded->AddFile( wxFileName( FromFsPath( dataDir / "R_1206_3216Metric.wrl" ) ), false ) );
+    BOOST_REQUIRE( embedded->AddFile( wxFileName( FromFsPath( upperModel ) ), false ) );
+
+    FOOTPRINT* footprint = board->Footprints().front();
+    BOOST_REQUIRE_EQUAL( footprint->Models().size(), 1 );
+    footprint->Models().front().m_Filename = wxS( "kicad-embed://R_1206_3216Metric.wrl" );
+
+    const std::filesystem::path outputFile = cacheHome.Path() / "export.step";
+
+    EXPORTER_STEP_PARAMS params;
+    params.m_SubstModels = true;
+
+    NULL_REPORTER reporter;
+    EXPORTER_STEP exporter( board.get(), params, &reporter );
+    exporter.m_outputFile = FromFsPath( outputFile );
+
+    BOOST_REQUIRE( exporter.Export() );
+
+    std::ifstream     in( outputFile );
+    std::stringstream contents;
+    contents << in.rdbuf();
+    in.close();
+
+    BOOST_CHECK( contents.str().find( "PRODUCT('R_1206_3216Metric'" ) != std::string::npos );
+}
+
+
+BOOST_AUTO_TEST_CASE( UpperCaseCompressedStepOnDiskReplacesVrml )
+{
+    KI_TEST::SCOPED_TEMP_DIR libDir( wxS( "step_upper_case_disk_alternate" ) );
+
+    const std::filesystem::path dataDir =
+            std::filesystem::path( KI_TEST::GetPcbnewTestDataDir() ) / "step_embedded_alternates";
+
+    std::filesystem::copy_file( dataDir / "R_1206_3216Metric.wrl", libDir.Path() / "R_1206_3216Metric.wrl" );
+    std::filesystem::copy_file( dataDir / "R_1206_3216Metric.step.gz",
+                                libDir.Path() / "R_1206_3216Metric.STEP.GZ" );
+
+    SETTINGS_MANAGER       settingsManager;
+    std::unique_ptr<BOARD> board;
+
+    KI_TEST::LoadBoard( settingsManager, "issue16566", board );
+    BOOST_REQUIRE( board );
+    BOOST_REQUIRE_EQUAL( board->Footprints().size(), 1 );
+
+    FOOTPRINT* footprint = board->Footprints().front();
+    BOOST_REQUIRE_EQUAL( footprint->Models().size(), 1 );
+    footprint->Models().front().m_Filename = FromFsPath( libDir.Path() / "R_1206_3216Metric.wrl" );
+
+    const std::filesystem::path outputFile = libDir.Path() / "export.step";
+
+    EXPORTER_STEP_PARAMS params;
+    params.m_SubstModels = true;
+
+    NULL_REPORTER reporter;
+    EXPORTER_STEP exporter( board.get(), params, &reporter );
+    exporter.m_outputFile = FromFsPath( outputFile );
+
+    BOOST_REQUIRE( exporter.Export() );
+
+    std::ifstream     in( outputFile );
+    std::stringstream contents;
+    contents << in.rdbuf();
+    in.close();
+
+    BOOST_CHECK( contents.str().find( "PRODUCT('R_1206_3216Metric'" ) != std::string::npos );
+}
+
+
 BOOST_AUTO_TEST_CASE( FailedAlternateFallsThroughToNextOne )
 {
     KI_TEST::SCOPED_TEMP_DIR libDir( wxS( "step_failed_alternate" ) );
