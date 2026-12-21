@@ -72,140 +72,119 @@ PANEL_FP_PROPERTIES_3D_MODEL_BASE::PANEL_FP_PROPERTIES_3D_MODEL_BASE( wxWindow* 
 	bSizer3DButtons->Add( m_button3DShapeRemove, 0, wxALIGN_CENTER_VERTICAL, 5 );
 
 
-	bSizer3DButtons->Add( 0, 0, 1, wxEXPAND, 5 );
+	bSizer3DButtons->Add( 50, 0, 1, wxEXPAND, 5 );
+
+	m_workingDirLabel = new wxStaticText( m_upperPanel, wxID_ANY, _("Working directory:"), wxDefaultPosition, wxDefaultSize, 0 );
+	m_workingDirLabel->Wrap( -1 );
+	bSizer3DButtons->Add( m_workingDirLabel, 0, wxALIGN_CENTER_VERTICAL|wxLEFT, 5 );
 
 	wxString m_configuredPathChoiceChoices[] = { _("Automatic") };
 	int m_configuredPathChoiceNChoices = sizeof( m_configuredPathChoiceChoices ) / sizeof( wxString );
 	m_configuredPathChoice = new wxChoice( m_upperPanel, wxID_ANY, wxDefaultPosition, wxDefaultSize, m_configuredPathChoiceNChoices, m_configuredPathChoiceChoices, 0 );
 	m_configuredPathChoice->SetSelection( 0 );
 	m_configuredPathChoice->SetToolTip( _("Choose the folder used when opening the 3D model picker") );
+	m_configuredPathChoice->SetMaxSize( wxSize( 400,-1 ) );
 
-	bSizer3DButtons->Add( m_configuredPathChoice, 0, wxALL, 5 );
+	bSizer3DButtons->Add( m_configuredPathChoice, 0, wxALL|wxALIGN_CENTER_VERTICAL, 5 );
 
 	m_buttonConfig3DPaths = new wxButton( m_upperPanel, wxID_ANY, _("Configure Paths..."), wxDefaultPosition, wxDefaultSize, 0 );
-	bSizer3DButtons->Add( m_buttonConfig3DPaths, 0, wxALL, 5 );
+	bSizer3DButtons->Add( m_buttonConfig3DPaths, 0, wxALL|wxALIGN_CENTER_VERTICAL, 5 );
 
 
 	bSizer4->Add( bSizer3DButtons, 0, wxEXPAND|wxTOP|wxBOTTOM, 2 );
 
-	wxStaticBoxSizer* m_extrusionSizer;
-	m_extrusionSizer = new wxStaticBoxSizer( new wxStaticBox( m_upperPanel, wxID_ANY, _("Extruded 3D Body") ), wxVERTICAL );
 
-	wxBoxSizer* bSizer61;
-	bSizer61 = new wxBoxSizer( wxHORIZONTAL );
+	bSizer4->Add( 0, 5, 0, 0, 5 );
 
-	m_enableExtrusionCheckbox = new wxCheckBox( m_extrusionSizer->GetStaticBox(), wxID_ANY, _("Enable"), wxDefaultPosition, wxDefaultSize, 0 );
+	m_enableExtrusionCheckbox = new wxCheckBox( m_upperPanel, wxID_ANY, _("Extruded 3D body"), wxDefaultPosition, wxDefaultSize, 0 );
 	m_enableExtrusionCheckbox->SetToolTip( _("Enable extruded 3D model for this footprint") );
 
-	bSizer61->Add( m_enableExtrusionCheckbox, 0, wxALL, 3 );
+	bSizer4->Add( m_enableExtrusionCheckbox, 0, wxALL, 5 );
 
+	m_sizerExtrusion = new wxBoxSizer( wxVERTICAL );
 
-	bSizer61->Add( 0, 0, 1, wxEXPAND, 5 );
+	wxGridBagSizer* gbSizerExtrusion;
+	gbSizerExtrusion = new wxGridBagSizer( 5, 5 );
+	gbSizerExtrusion->SetFlexibleDirection( wxBOTH );
+	gbSizerExtrusion->SetNonFlexibleGrowMode( wxFLEX_GROWMODE_SPECIFIED );
+	gbSizerExtrusion->SetEmptyCellSize( wxSize( 40,-1 ) );
 
-	m_showExtrusionCheckbox = new wxCheckBox( m_extrusionSizer->GetStaticBox(), wxID_ANY, _("Show"), wxDefaultPosition, wxDefaultSize, 0 );
-	m_showExtrusionCheckbox->SetValue(true);
-	m_showExtrusionCheckbox->SetToolTip( _("Show extruded 3D model") );
-
-	bSizer61->Add( m_showExtrusionCheckbox, 0, wxALL, 3 );
-
-
-	m_extrusionSizer->Add( bSizer61, 0, wxEXPAND, 5 );
-
-	wxFlexGridSizer* fgSizer1;
-	fgSizer1 = new wxFlexGridSizer( 2, 3, 2, 5 );
-	fgSizer1->AddGrowableCol( 0 );
-	fgSizer1->AddGrowableCol( 1 );
-	fgSizer1->SetFlexibleDirection( wxBOTH );
-	fgSizer1->SetNonFlexibleGrowMode( wxFLEX_GROWMODE_SPECIFIED );
-
-	wxBoxSizer* bSizer7;
-	bSizer7 = new wxBoxSizer( wxHORIZONTAL );
-
-	m_componentHeightLabel = new wxStaticText( m_extrusionSizer->GetStaticBox(), wxID_ANY, _("Overall height:"), wxDefaultPosition, wxDefaultSize, 0 );
+	m_componentHeightLabel = new wxStaticText( m_upperPanel, wxID_ANY, _("Overall height:"), wxDefaultPosition, wxDefaultSize, 0 );
 	m_componentHeightLabel->Wrap( -1 );
-	bSizer7->Add( m_componentHeightLabel, 0, wxALIGN_CENTER_VERTICAL|wxALL, 5 );
+	gbSizerExtrusion->Add( m_componentHeightLabel, wxGBPosition( 0, 0 ), wxGBSpan( 1, 1 ), wxALIGN_CENTER_VERTICAL, 5 );
 
-	m_componentHeightCtrl = new wxTextCtrl( m_extrusionSizer->GetStaticBox(), wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize, 0 );
+	m_componentHeightCtrl = new wxTextCtrl( m_upperPanel, wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize, 0 );
 	m_componentHeightCtrl->SetMinSize( wxSize( 100,-1 ) );
 
-	bSizer7->Add( m_componentHeightCtrl, 1, wxALIGN_CENTER_VERTICAL|wxALL, 5 );
+	gbSizerExtrusion->Add( m_componentHeightCtrl, wxGBPosition( 0, 1 ), wxGBSpan( 1, 1 ), wxALIGN_CENTER_VERTICAL, 5 );
 
-	m_componentHeightUnits = new wxStaticText( m_extrusionSizer->GetStaticBox(), wxID_ANY, _("mm"), wxDefaultPosition, wxDefaultSize, 0 );
+	m_componentHeightUnits = new wxStaticText( m_upperPanel, wxID_ANY, _("mm"), wxDefaultPosition, wxDefaultSize, 0 );
 	m_componentHeightUnits->Wrap( -1 );
-	bSizer7->Add( m_componentHeightUnits, 0, wxALIGN_CENTER_VERTICAL|wxALL, 5 );
+	gbSizerExtrusion->Add( m_componentHeightUnits, wxGBPosition( 0, 2 ), wxGBSpan( 1, 1 ), wxALIGN_CENTER_VERTICAL, 5 );
 
-
-	fgSizer1->Add( bSizer7, 1, wxEXPAND, 5 );
-
-	wxBoxSizer* bSizer8;
-	bSizer8 = new wxBoxSizer( wxHORIZONTAL );
-
-	m_standoffHeightLabel = new wxStaticText( m_extrusionSizer->GetStaticBox(), wxID_ANY, _("Standoff height:"), wxDefaultPosition, wxDefaultSize, 0 );
+	m_standoffHeightLabel = new wxStaticText( m_upperPanel, wxID_ANY, _("Standoff height:"), wxDefaultPosition, wxDefaultSize, 0 );
 	m_standoffHeightLabel->Wrap( -1 );
-	bSizer8->Add( m_standoffHeightLabel, 0, wxALIGN_CENTER_VERTICAL|wxALL, 5 );
+	gbSizerExtrusion->Add( m_standoffHeightLabel, wxGBPosition( 1, 0 ), wxGBSpan( 1, 1 ), wxALIGN_CENTER_VERTICAL, 5 );
 
-	m_standoffHeightCtrl = new wxTextCtrl( m_extrusionSizer->GetStaticBox(), wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize, 0 );
+	m_standoffHeightCtrl = new wxTextCtrl( m_upperPanel, wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize, 0 );
 	m_standoffHeightCtrl->SetMinSize( wxSize( 100,-1 ) );
 
-	bSizer8->Add( m_standoffHeightCtrl, 1, wxALIGN_CENTER_VERTICAL|wxALL, 5 );
+	gbSizerExtrusion->Add( m_standoffHeightCtrl, wxGBPosition( 1, 1 ), wxGBSpan( 1, 1 ), wxALIGN_CENTER_VERTICAL, 5 );
 
-	m_standoffHeightUnits = new wxStaticText( m_extrusionSizer->GetStaticBox(), wxID_ANY, _("mm"), wxDefaultPosition, wxDefaultSize, 0 );
+	m_standoffHeightUnits = new wxStaticText( m_upperPanel, wxID_ANY, _("mm"), wxDefaultPosition, wxDefaultSize, 0 );
 	m_standoffHeightUnits->Wrap( -1 );
-	bSizer8->Add( m_standoffHeightUnits, 0, wxALIGN_CENTER_VERTICAL|wxALL, 5 );
+	gbSizerExtrusion->Add( m_standoffHeightUnits, wxGBPosition( 1, 2 ), wxGBSpan( 1, 1 ), wxALIGN_CENTER_VERTICAL, 5 );
 
-
-	fgSizer1->Add( bSizer8, 1, wxEXPAND, 5 );
-
-
-	fgSizer1->Add( 0, 0, 1, wxEXPAND, 5 );
-
-	wxBoxSizer* bSizer10;
-	bSizer10 = new wxBoxSizer( wxHORIZONTAL );
-
-	m_extrusionLayerLabel = new wxStaticText( m_extrusionSizer->GetStaticBox(), wxID_ANY, _("Extrusion source:"), wxDefaultPosition, wxDefaultSize, 0 );
+	m_extrusionLayerLabel = new wxStaticText( m_upperPanel, wxID_ANY, _("Extrusion source:"), wxDefaultPosition, wxDefaultSize, 0 );
 	m_extrusionLayerLabel->Wrap( -1 );
-	bSizer10->Add( m_extrusionLayerLabel, 0, wxALIGN_CENTER_VERTICAL|wxALL, 5 );
+	gbSizerExtrusion->Add( m_extrusionLayerLabel, wxGBPosition( 0, 4 ), wxGBSpan( 1, 1 ), wxALIGN_CENTER_VERTICAL, 5 );
 
 	wxString m_extrusionLayerChoiceChoices[] = { _("Auto"), _("Courtyard layer"), _("Fabrication layer"), _("Silkscreen layer"), _("Pin bounding box") };
 	int m_extrusionLayerChoiceNChoices = sizeof( m_extrusionLayerChoiceChoices ) / sizeof( wxString );
-	m_extrusionLayerChoice = new wxChoice( m_extrusionSizer->GetStaticBox(), wxID_ANY, wxDefaultPosition, wxDefaultSize, m_extrusionLayerChoiceNChoices, m_extrusionLayerChoiceChoices, 0 );
+	m_extrusionLayerChoice = new wxChoice( m_upperPanel, wxID_ANY, wxDefaultPosition, wxDefaultSize, m_extrusionLayerChoiceNChoices, m_extrusionLayerChoiceChoices, 0 );
 	m_extrusionLayerChoice->SetSelection( 0 );
-	bSizer10->Add( m_extrusionLayerChoice, 1, wxALL|wxEXPAND, 5 );
+	gbSizerExtrusion->Add( m_extrusionLayerChoice, wxGBPosition( 0, 5 ), wxGBSpan( 1, 1 ), wxALIGN_CENTER_VERTICAL|wxEXPAND, 5 );
 
-
-	fgSizer1->Add( bSizer10, 1, wxEXPAND, 5 );
+	m_extrusionMaterialLabel = new wxStaticText( m_upperPanel, wxID_ANY, _("Material:"), wxDefaultPosition, wxDefaultSize, 0 );
+	m_extrusionMaterialLabel->Wrap( -1 );
+	gbSizerExtrusion->Add( m_extrusionMaterialLabel, wxGBPosition( 1, 4 ), wxGBSpan( 1, 1 ), wxALIGN_CENTER_VERTICAL, 5 );
 
 	wxBoxSizer* bSizer9;
 	bSizer9 = new wxBoxSizer( wxHORIZONTAL );
 
-	m_extrusionMaterialLabel = new wxStaticText( m_extrusionSizer->GetStaticBox(), wxID_ANY, _("Material:"), wxDefaultPosition, wxDefaultSize, 0 );
-	m_extrusionMaterialLabel->Wrap( -1 );
-	bSizer9->Add( m_extrusionMaterialLabel, 0, wxALIGN_CENTER_VERTICAL|wxALL, 5 );
-
 	wxString m_extrusionMaterialChoiceChoices[] = { _("Plastic"), _("Matte"), _("Metal"), _("Copper") };
 	int m_extrusionMaterialChoiceNChoices = sizeof( m_extrusionMaterialChoiceChoices ) / sizeof( wxString );
-	m_extrusionMaterialChoice = new wxChoice( m_extrusionSizer->GetStaticBox(), wxID_ANY, wxDefaultPosition, wxDefaultSize, m_extrusionMaterialChoiceNChoices, m_extrusionMaterialChoiceChoices, 0 );
+	m_extrusionMaterialChoice = new wxChoice( m_upperPanel, wxID_ANY, wxDefaultPosition, wxDefaultSize, m_extrusionMaterialChoiceNChoices, m_extrusionMaterialChoiceChoices, 0 );
 	m_extrusionMaterialChoice->SetSelection( 0 );
-	bSizer9->Add( m_extrusionMaterialChoice, 1, wxALL|wxEXPAND, 5 );
+	bSizer9->Add( m_extrusionMaterialChoice, 1, wxALIGN_CENTER_VERTICAL, 5 );
 
-	m_extrusionColorSwatch = new COLOR_SWATCH( m_extrusionSizer->GetStaticBox(), wxID_ANY, wxDefaultPosition, wxDefaultSize, 0 );
+	m_extrusionColorSwatch = new COLOR_SWATCH( m_upperPanel, wxID_ANY, wxDefaultPosition, wxDefaultSize, 0 );
 	m_extrusionColorSwatch->SetToolTip( _("Color of the extruded body. Overrides the material default.") );
 
-	bSizer9->Add( m_extrusionColorSwatch, 0, wxALIGN_CENTER_VERTICAL|wxALL, 5 );
+	bSizer9->Add( m_extrusionColorSwatch, 0, wxALIGN_CENTER_VERTICAL|wxLEFT, 5 );
 
 
-	fgSizer1->Add( bSizer9, 1, wxEXPAND, 5 );
+	gbSizerExtrusion->Add( bSizer9, wxGBPosition( 1, 5 ), wxGBSpan( 1, 1 ), wxEXPAND|wxALIGN_CENTER_VERTICAL, 5 );
 
-	m_buttonExportExtruded = new wxButton( m_extrusionSizer->GetStaticBox(), wxID_ANY, _("Export..."), wxDefaultPosition, wxDefaultSize, 0 );
+	m_showExtrusionCheckbox = new wxCheckBox( m_upperPanel, wxID_ANY, _("Show"), wxDefaultPosition, wxDefaultSize, 0 );
+	m_showExtrusionCheckbox->SetValue(true);
+	m_showExtrusionCheckbox->SetToolTip( _("Show extruded 3D model") );
+
+	gbSizerExtrusion->Add( m_showExtrusionCheckbox, wxGBPosition( 0, 7 ), wxGBSpan( 1, 1 ), wxALIGN_CENTER_VERTICAL|wxLEFT|wxALIGN_RIGHT, 5 );
+
+	m_buttonExportExtruded = new wxButton( m_upperPanel, wxID_ANY, _("Export..."), wxDefaultPosition, wxDefaultSize, 0 );
 	m_buttonExportExtruded->SetToolTip( _("Export generated 3D model") );
 
-	fgSizer1->Add( m_buttonExportExtruded, 0, wxALIGN_CENTER_VERTICAL|wxALIGN_RIGHT|wxALL, 5 );
+	gbSizerExtrusion->Add( m_buttonExportExtruded, wxGBPosition( 1, 7 ), wxGBSpan( 1, 1 ), wxALIGN_CENTER_VERTICAL|wxLEFT, 5 );
 
 
-	m_extrusionSizer->Add( fgSizer1, 0, wxEXPAND, 3 );
+	gbSizerExtrusion->AddGrowableCol( 5 );
+	gbSizerExtrusion->AddGrowableCol( 6 );
+
+	m_sizerExtrusion->Add( gbSizerExtrusion, 0, wxEXPAND|wxBOTTOM|wxRIGHT|wxLEFT, 5 );
 
 
-	bSizer4->Add( m_extrusionSizer, 0, wxALL|wxEXPAND, 3 );
+	bSizer4->Add( m_sizerExtrusion, 0, wxEXPAND|wxLEFT, 20 );
 
 
 	m_upperPanel->SetSizer( bSizer4 );

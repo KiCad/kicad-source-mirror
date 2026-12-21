@@ -25,12 +25,12 @@ class WX_GRID;
 #include <wx/image.h>
 #include <wx/icon.h>
 #include <wx/button.h>
+#include <wx/stattext.h>
 #include <wx/choice.h>
 #include <wx/sizer.h>
 #include <wx/checkbox.h>
-#include <wx/stattext.h>
 #include <wx/textctrl.h>
-#include <wx/statbox.h>
+#include <wx/gbsizer.h>
 #include <wx/panel.h>
 #include <wx/splitter.h>
 
@@ -51,10 +51,11 @@ class PANEL_FP_PROPERTIES_3D_MODEL_BASE : public wxPanel
 		STD_BITMAP_BUTTON* m_button3DShapeAdd;
 		STD_BITMAP_BUTTON* m_button3DShapeBrowse;
 		STD_BITMAP_BUTTON* m_button3DShapeRemove;
+		wxStaticText* m_workingDirLabel;
 		wxChoice* m_configuredPathChoice;
 		wxButton* m_buttonConfig3DPaths;
 		wxCheckBox* m_enableExtrusionCheckbox;
-		wxCheckBox* m_showExtrusionCheckbox;
+		wxBoxSizer* m_sizerExtrusion;
 		wxStaticText* m_componentHeightLabel;
 		wxTextCtrl* m_componentHeightCtrl;
 		wxStaticText* m_componentHeightUnits;
@@ -65,7 +66,7 @@ class PANEL_FP_PROPERTIES_3D_MODEL_BASE : public wxPanel
 		wxChoice* m_extrusionLayerChoice;
 		wxStaticText* m_extrusionMaterialLabel;
 		wxChoice* m_extrusionMaterialChoice;
-		COLOR_SWATCH* m_extrusionColorSwatch;
+		wxCheckBox* m_showExtrusionCheckbox;
 		wxButton* m_buttonExportExtruded;
 		wxPanel* m_lowerPanel;
 		wxBoxSizer* m_LowerSizer3D;
@@ -83,6 +84,7 @@ class PANEL_FP_PROPERTIES_3D_MODEL_BASE : public wxPanel
 
 
 	public:
+		COLOR_SWATCH* m_extrusionColorSwatch;
 
 		PANEL_FP_PROPERTIES_3D_MODEL_BASE( wxWindow* parent, wxWindowID id = wxID_ANY, const wxPoint& pos = wxDefaultPosition, const wxSize& size = wxSize( 778,420 ), long style = wxTAB_TRAVERSAL, const wxString& name = wxEmptyString );
 

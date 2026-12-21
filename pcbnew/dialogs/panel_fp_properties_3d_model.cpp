@@ -264,8 +264,8 @@ bool PANEL_FP_PROPERTIES_3D_MODEL::TransferDataToWindow()
 
     m_extrusionColorSwatch->SetSwatchColor( color, false );
 
-    m_extrusionMaterialChoice->SetSelection(
-            static_cast<int>( body ? body->m_material : EXTRUSION_MATERIAL::PLASTIC ) );
+    m_extrusionMaterialChoice->SetSelection( static_cast<int>( body ? body->m_material
+                                                                    : EXTRUSION_MATERIAL::PLASTIC ) );
 
     updateExtrusionControls();
     updateExtrusionPreview();
@@ -273,9 +273,7 @@ bool PANEL_FP_PROPERTIES_3D_MODEL::TransferDataToWindow()
     m_upperPanel->Layout();
 
     Layout();
-
-    if( GetSizer() )
-        GetSizer()->Fit( this );
+    GetSizer()->Fit( this );
 
     return true;
 }
@@ -1049,13 +1047,15 @@ void PANEL_FP_PROPERTIES_3D_MODEL::onExtrusionColorChanged( wxCommandEvent& even
 void PANEL_FP_PROPERTIES_3D_MODEL::updateExtrusionControls()
 {
     bool enabled = m_enableExtrusionCheckbox->GetValue();
-    m_showExtrusionCheckbox->Enable( enabled );
-    m_componentHeightCtrl->Enable( enabled );
-    m_standoffHeightCtrl->Enable( enabled );
-    m_extrusionLayerChoice->Enable( enabled );
-    m_extrusionColorSwatch->Enable( enabled );
-    m_extrusionMaterialChoice->Enable( enabled );
-    m_buttonExportExtruded->Enable( enabled );
+
+    if( m_componentHeightCtrl->IsShown() != enabled )
+    {
+        // This will show all children, including m_componentHeightCtrl
+        m_sizerExtrusion->Show( m_enableExtrusionCheckbox->GetValue() );
+
+        m_upperPanel->Layout();
+        Layout();
+    }
 
     if( enabled )
     {
