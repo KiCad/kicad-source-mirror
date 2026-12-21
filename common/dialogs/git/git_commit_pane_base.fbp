@@ -1393,7 +1393,7 @@
             <property name="permission">none</property>
             <object class="sizeritem" expanded="true">
               <property name="border">4</property>
-              <property name="flag">wxALL</property>
+              <property name="flag">wxALIGN_CENTER_VERTICAL|wxALL</property>
               <property name="proportion">1</property>
               <object class="CustomControl" expanded="true">
                 <property name="BottomDockable">1</property>

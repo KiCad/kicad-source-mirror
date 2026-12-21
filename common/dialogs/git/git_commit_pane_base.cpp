@@ -1,5 +1,5 @@
 ///////////////////////////////////////////////////////////////////////////
-// C++ code generated with wxFormBuilder (version 4.2.1-0-g80c4cb6a)
+// C++ code generated with wxFormBuilder (version 4.2.1-0-g80c4cb6)
 // http://www.wxformbuilder.org/
 //
 // PLEASE DO *NOT* EDIT THIS FILE!
@@ -127,7 +127,7 @@ GIT_COMMIT_PANE_BASE::GIT_COMMIT_PANE_BASE( wxWindow* parent, wxWindowID id, con
 	bCommitSizer = new wxBoxSizer( wxHORIZONTAL );
 
 	m_commitButton = new SPLIT_BUTTON( this, wxID_ANY, _( "Commit" ), wxDefaultPosition );
-	bCommitSizer->Add( m_commitButton, 1, wxALL, 4 );
+	bCommitSizer->Add( m_commitButton, 1, wxALIGN_CENTER_VERTICAL|wxALL, 4 );
 
 	m_pullButton = new wxButton( this, wxID_ANY, _("Get Changes"), wxDefaultPosition, wxDefaultSize, 0 );
 	bCommitSizer->Add( m_pullButton, 1, wxALL, 4 );
