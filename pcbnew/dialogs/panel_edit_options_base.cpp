@@ -191,6 +191,12 @@ PANEL_EDIT_OPTIONS_BASE::PANEL_EDIT_OPTIONS_BASE( wxWindow* parent, wxWindowID i
 	m_rbHighlightNet = new wxRadioButton( this, wxID_ANY, _("Highlight net (for pads/tracks)"), wxDefaultPosition, wxDefaultSize, 0 );
 	bSizer16->Add( m_rbHighlightNet, 0, wxTOP, 2 );
 
+	m_stCtrlToggleSel = new wxStaticText( this, wxID_ANY, _("Toggle selection"), wxDefaultPosition, wxDefaultSize, 0 );
+	m_stCtrlToggleSel->Wrap( -1 );
+	m_stCtrlToggleSel->Hide();
+
+	bSizer16->Add( m_stCtrlToggleSel, 0, wxRIGHT, 5 );
+
 
 	fgSizerCmdsWinLin->Add( bSizer16, 1, wxEXPAND|wxLEFT, 5 );
 
@@ -264,6 +270,12 @@ PANEL_EDIT_OPTIONS_BASE::PANEL_EDIT_OPTIONS_BASE( wxWindow* parent, wxWindowID i
 
 	m_rbHighlightNetMac = new wxRadioButton( this, wxID_ANY, _("Highlight net (for pads/tracks)"), wxDefaultPosition, wxDefaultSize, 0 );
 	bSizer161->Add( m_rbHighlightNetMac, 0, wxTOP, 2 );
+
+	m_stCtrlToggleSelMac = new wxStaticText( this, wxID_ANY, _("Toggle selection"), wxDefaultPosition, wxDefaultSize, 0 );
+	m_stCtrlToggleSelMac->Wrap( -1 );
+	m_stCtrlToggleSelMac->Hide();
+
+	bSizer161->Add( m_stCtrlToggleSelMac, 0, wxRIGHT, 5 );
 
 
 	fgSizerCmdsOSX->Add( bSizer161, 1, wxEXPAND|wxLEFT, 5 );

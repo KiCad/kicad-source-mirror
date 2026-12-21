@@ -45,21 +45,21 @@ PANEL_EDIT_OPTIONS::PANEL_EDIT_OPTIONS( wxWindow* aParent, UNITS_PROVIDER* aUnit
     m_mouseCmdsOSX->Show( true );
     m_mouseCmdsWinLin->Show( false );
 
-    // Disable highlight net option for footprint editor
     if( m_isFootprintEditor )
     {
-        m_rbToggleSelMac->SetValue( true );
+        m_rbToggleSelMac->Show( false );
         m_rbHighlightNetMac->Show( false );
+        m_stCtrlToggleSelMac->Show( true );
     }
 #else
     m_mouseCmdsWinLin->Show( true );
     m_mouseCmdsOSX->Show( false );
 
-    // Disable highlight net option for footprint editor
     if( m_isFootprintEditor )
     {
-        m_rbToggleSel->SetValue( true );
+        m_rbToggleSel->Show( false );
         m_rbHighlightNet->Show( false );
+        m_stCtrlToggleSel->Show( true );
     }
 #endif
 
