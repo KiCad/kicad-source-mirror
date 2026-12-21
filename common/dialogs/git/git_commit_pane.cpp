@@ -1372,7 +1372,9 @@ void GIT_COMMIT_PANE::onSettings( wxCommandEvent& aEvent )
                    ID_OPEN_ADVANCED );
     }
 
+    // The author is saved in the repository's config
     menu.Append( ID_SET_AUTHOR, _( "Set Author..." ) );
+    menu.Enable( ID_SET_AUTHOR, GIT_ADVANCED_DIALOG::CanOpenFor( m_frame ) );
     menu.Bind( wxEVT_MENU,
                [this]( wxCommandEvent& )
                {
