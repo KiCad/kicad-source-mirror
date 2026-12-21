@@ -36,6 +36,22 @@ class FILENAME_RESOLVER;
 namespace MODEL_SUBSTITUTION
 {
 
+/**
+ * Set of paths that recognises another spelling of a path it already holds.  Case is folded
+ * only to find earlier spellings; the filesystem decides whether one is the same file.
+ */
+class SEEN_PATHS
+{
+public:
+    /// Record @p aPath, returning false if it names a path recorded before.
+    bool Insert( const wxString& aPath );
+
+    void Clear() { m_byFolded.clear(); }
+
+private:
+    std::unordered_map<wxString, std::vector<wxString>> m_byFolded;
+};
+
 /// True iff @p aFilename ends in `.wrl` or `.wrz` (case-insensitive).
 bool IsWrlExtension( const wxString& aFilename );
 
@@ -83,9 +99,21 @@ public:
      */
     wxString FindMatchFor( const wxString& aMissingWrl ) const;
 
+    /**
+     * Like FindMatchFor(), but only returns a match that needs no tie-break, which is the only
+     * file with that stem or the only one whose parent-directory basename matches that of
+     * @p aMissingWrl.  Used where a match is applied without asking the user.
+     *
+     * @return absolute path of the unambiguous match, or empty if there is none.
+     */
+    wxString FindUniqueMatchFor( const wxString& aMissingWrl ) const;
+
     bool Empty() const { return m_byStem.empty(); }
 
 private:
+    /// Catalog entries sharing the normalised stem of @p aMissingWrl, or nullptr if none.
+    const std::vector<wxString>* candidatesFor( const wxString& aMissingWrl ) const;
+
     /// Normalised stem → list of absolute STEP-family paths sharing that stem.
     std::unordered_map<wxString, std::vector<wxString>> m_byStem;
 };

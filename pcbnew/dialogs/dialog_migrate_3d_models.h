@@ -19,12 +19,12 @@
 
 #pragma once
 
-#include <set>
 #include <vector>
 #include <wx/string.h>
 #include <wx/listctrl.h>
 
 #include <dialogs/dialog_migrate_3d_models_base.h>
+#include <3d_cache/model_substitution_helpers.h>
 #include <3d_canvas/board_adapter.h>
 #include <3d_rendering/track_ball.h>
 #include <math/vector3.h>
@@ -175,6 +175,6 @@ private:
 
     /// Catalog of STEP-compatible model paths, deduped by absolute path.
     std::vector<CATALOG_ENTRY>                   m_catalog;
-    /// Set of already-scanned directories (absolute path, case-normalised).
-    std::set<wxString>                           m_scannedDirs;
+    /// Set of already-scanned directories (absolute path).
+    MODEL_SUBSTITUTION::SEEN_PATHS               m_scannedDirs;
 };

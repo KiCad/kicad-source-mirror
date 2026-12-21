@@ -20,7 +20,6 @@
 #include <dialogs/dialog_migrate_3d_models.h>
 
 #include <algorithm>
-#include <unordered_set>
 
 #include <wx/utils.h>
 #include <wx/dir.h>
@@ -327,7 +326,7 @@ int DIALOG_MIGRATE_3D_MODELS::AutoMigrateByFilename( PCB_EDIT_FRAME* aFrame )
 
     for( const auto& [filename, _] : missingModels )
     {
-        const wxString match = catalog.FindMatchFor( filename );
+        const wxString match = catalog.FindUniqueMatchFor( filename );
 
         if( match.IsEmpty() )
             continue;
@@ -427,7 +426,7 @@ void DIALOG_MIGRATE_3D_MODELS::buildCatalog()
         return;
 
     m_catalog.clear();
-    m_scannedDirs.clear();
+    m_scannedDirs.Clear();
 
     wxBusyCursor busy;
 
@@ -473,9 +472,8 @@ void DIALOG_MIGRATE_3D_MODELS::scanDirectory( const wxString& aDir )
 
     wxFileName normFn( aDir, wxEmptyString );
     normFn.Normalize( wxPATH_NORM_ABSOLUTE | wxPATH_NORM_DOTS );
-    const wxString key = normFn.GetPath().Lower();
 
-    if( !m_scannedDirs.insert( key ).second )
+    if( !m_scannedDirs.Insert( normFn.GetPath() ) )
         return;  // already scanned
 
     if( !wxDir::Exists( normFn.GetPath() ) )
@@ -487,10 +485,10 @@ void DIALOG_MIGRATE_3D_MODELS::scanDirectory( const wxString& aDir )
     // Collect duplicate-detection set by absolute-path key so re-scanning
     // the same tree (e.g. through a different env var alias) doesn't add
     // duplicate catalog entries.
-    std::unordered_set<wxString> existing;
+    MODEL_SUBSTITUTION::SEEN_PATHS existing;
 
     for( const CATALOG_ENTRY& e : m_catalog )
-        existing.insert( e.m_absPath.Lower() );
+        existing.Insert( e.m_absPath );
 
     for( const wxString& f : files )
     {
@@ -510,10 +508,8 @@ void DIALOG_MIGRATE_3D_MODELS::scanDirectory( const wxString& aDir )
         if( !acceptable )
             continue;
 
-        if( existing.count( lower ) )
+        if( !existing.Insert( f ) )
             continue;
-
-        existing.insert( lower );
 
         CATALOG_ENTRY entry;
         entry.m_absPath = f;
