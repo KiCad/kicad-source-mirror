@@ -389,6 +389,16 @@ void FOOTPRINT_CHOOSER_FRAME::Show3DViewerFrame()
 }
 
 
+void FOOTPRINT_CHOOSER_FRAME::Stop3DViewLoad()
+{
+    // Both the embedded preview and the separate viewer read the chooser's dummy board.
+    if( m_preview3DCanvas )
+        m_preview3DCanvas->StopBgWorker();
+
+    PCB_BASE_FRAME::Stop3DViewLoad();
+}
+
+
 void FOOTPRINT_CHOOSER_FRAME::Update3DView( bool aMarkDirty, bool aRefresh, const wxString* aTitle )
 {
     LIB_ID fpID = m_chooserPanel->GetSelectedLibId();

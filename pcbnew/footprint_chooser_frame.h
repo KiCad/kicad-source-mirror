@@ -81,6 +81,8 @@ private:
 
     void setupUIConditions() override;
 
+    void Stop3DViewLoad() override;
+
     /// @copydoc PCB_BASE_FRAME::Update3DView
     void Update3DView( bool aMarkDirty, bool aRefresh, const wxString* aTitle = nullptr ) override;
 
@@ -138,7 +140,7 @@ private:
     wxCheckBox*              m_show3DViewer;
 
     BOARD_ADAPTER            m_boardAdapter;
-    EDA_3D_CANVAS*           m_preview3DCanvas;
+    EDA_3D_CANVAS*           m_preview3DCanvas = nullptr;
     CAMERA&                  m_currentCamera;
     TRACK_BALL               m_trackBallCamera;
     BITMAP_BUTTON*           m_toggleDescription;

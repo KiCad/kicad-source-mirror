@@ -186,6 +186,9 @@ public:
      */
     void JoinBgWorker();
 
+    /// Cancel and join any background load before replacing the board or its contents.
+    void StopBgWorker();
+
     /**
      * Select a specific 3D view or operation.
      *

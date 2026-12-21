@@ -974,7 +974,7 @@ void FOOTPRINT_EDIT_FRAME::ReloadFootprint( FOOTPRINT* aFootprint )
 
     // The history holds pointers into the footprints deleted here, and undoing would bring back stale content
     freeUndoRedoCommandsWithItems( m_undoList, m_redoList );
-    GetBoard()->DeleteAllFootprints();
+    deleteAllFootprints();
 
     setLoadBaseline( *aFootprint );
 

@@ -1034,7 +1034,7 @@ void FOOTPRINT_VIEWER_FRAME::SelectAndViewFootprint( FPVIEWER_CONSTANTS aMode )
         if( PCB_SELECTION_TOOL* selectionTool = m_toolManager->GetTool<PCB_SELECTION_TOOL>() )
             selectionTool->ClearSelection( true /* quiet mode */ );
 
-        GetBoard()->DeleteAllFootprints();
+        deleteAllFootprints();
         GetBoard()->RemoveUnusedNets( nullptr );
 
         FOOTPRINT* footprint = PROJECT_PCB::FootprintLibAdapter( &Prj() )->LoadFootprint( getCurNickname(),

@@ -172,7 +172,7 @@ DISPLAY_FOOTPRINTS_FRAME::~DISPLAY_FOOTPRINTS_FRAME()
     if( m_toolManager )
         m_toolManager->ShutdownAllTools();
 
-    GetBoard()->DeleteAllFootprints();
+    deleteAllFootprints();
     GetCanvas()->StopDrawing();
     GetCanvas()->GetView()->Clear();
     // Be sure any event cannot be fired after frame deletion:
@@ -332,7 +332,7 @@ void DISPLAY_FOOTPRINTS_FRAME::ReloadFootprint( FOOTPRINT* aFootprint )
     if( !aFootprint || !m_currentComp )
         return;
 
-    GetBoard()->DeleteAllFootprints();
+    deleteAllFootprints();
     GetCanvas()->GetView()->Clear();
 
     for( PAD* pad : aFootprint->Pads() )
@@ -366,7 +366,7 @@ void DISPLAY_FOOTPRINTS_FRAME::InitDisplay()
     if( m_currentFootprint == footprintName && m_currentComp == comp )
         return;
 
-    GetBoard()->DeleteAllFootprints();
+    deleteAllFootprints();
     GetCanvas()->GetView()->Clear();
 
     INFOBAR_REPORTER infoReporter( m_infoBar );

@@ -400,6 +400,7 @@ void PANEL_FOOTPRINT_CHOOSER::onFootprintSelected( wxCommandEvent& aEvent )
     else
     {
         m_preview_ctrl->ClearStatus();
+        m_frame->Stop3DViewLoad();
         m_preview_ctrl->DisplayFootprint( lib_id );
     }
 

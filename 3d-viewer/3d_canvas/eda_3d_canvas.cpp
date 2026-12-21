@@ -205,8 +205,7 @@ void EDA_3D_CANVAS::releaseOpenGL()
 {
     // Join the bg worker before taking the GL lock or destroying renderers. The worker
     // may still be in ReloadRaytracingForHitTesting() and must not outlive either renderer.
-    if( m_3d_render_opengl )
-        m_3d_render_opengl->StopBgWorker();
+    StopBgWorker();
 
     if( m_glRC )
     {
@@ -344,10 +343,16 @@ void EDA_3D_CANVAS::JoinBgWorker()
 }
 
 
-void EDA_3D_CANVAS::ReloadRequest( BOARD* aBoard , S3D_CACHE* aCachePointer )
+void EDA_3D_CANVAS::StopBgWorker()
 {
     if( m_3d_render_opengl )
         m_3d_render_opengl->StopBgWorker();
+}
+
+
+void EDA_3D_CANVAS::ReloadRequest( BOARD* aBoard, S3D_CACHE* aCachePointer )
+{
+    StopBgWorker();
 
     if( aCachePointer != nullptr )
         m_boardAdapter.Set3dCacheManager( aCachePointer );

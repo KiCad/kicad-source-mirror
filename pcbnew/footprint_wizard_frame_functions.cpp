@@ -57,7 +57,7 @@ void FOOTPRINT_WIZARD_FRAME::RegenerateFootprint()
     m_toolManager->ResetTools( TOOL_BASE::MODEL_RELOAD );
 
     // Delete the current footprint
-    GetBoard()->DeleteAllFootprints();
+    deleteAllFootprints();
 
     // Creates the footprint
     tl::expected<FOOTPRINT*, wxString> result = Manager()->Generate( footprintWizard );

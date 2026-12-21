@@ -100,6 +100,9 @@ public:
      */
     EDA_3D_VIEWER_FRAME* GetOur3DViewerFrame();
 
+    /// Stop background readers before replacing the footprint shared with the 3D view.
+    virtual void Stop3DViewLoad();
+
     /**
      * Update the 3D view, if the viewer is opened by this frame.
      *
@@ -417,6 +420,9 @@ protected:
     virtual void unitsChangeRefresh() override;
 
     void rebuildConnectivity();
+
+    /// Stop background 3D loads before deleting the footprints they may still be reading.
+    void deleteAllFootprints();
 
     /**
      * Create or removes a watcher on the specified footprint.

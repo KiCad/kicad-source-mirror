@@ -690,6 +690,7 @@ void DIALOG_MIGRATE_3D_MODELS::showPreview( int aMissingIndex, const wxString& a
     // state (pads, silk, ...) from previously-selected rows.
     if( m_dummyFootprint )
     {
+        m_previewPane->StopBgWorker();
         m_dummyBoard->Remove( m_dummyFootprint );
         delete m_dummyFootprint;
         m_dummyFootprint = nullptr;
