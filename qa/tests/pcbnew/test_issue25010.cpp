@@ -27,10 +27,12 @@
 #include <jobs/job_export_pcb_pos.h>
 #include <pad.h>
 #include <exporters/gerber_placefile_writer.h>
+#include <exporters/place_file_exporter.h>
 #include <pcbnew_utils/board_test_utils.h>
 
 #include <wx/ffile.h>
 #include <wx/filename.h>
+#include <wx/tokenzr.h>
 
 // Regression test for https://gitlab.com/kicad/code/kicad/-/work_items/25010
 //
@@ -41,7 +43,8 @@
 BOOST_AUTO_TEST_SUITE( Issue25010 )
 
 
-static FOOTPRINT* addFootprint( BOARD& aBoard, const wxString& aReference )
+static FOOTPRINT* addFootprint( BOARD& aBoard, const wxString& aReference, PCB_LAYER_ID aLayer = F_Cu,
+                                double aDegrees = 0.0 )
 {
     FOOTPRINT* fp = new FOOTPRINT( &aBoard );
 
@@ -57,6 +60,9 @@ static FOOTPRINT* addFootprint( BOARD& aBoard, const wxString& aReference )
     pad->SetSize( PADSTACK::ALL_LAYERS, VECTOR2I( pcbIUScale.mmToIU( 1 ), pcbIUScale.mmToIU( 1 ) ) );
     pad->SetLayerSet( LSET( { F_Cu } ) );
     fp->Add( pad );
+
+    fp->SetLayerAndFlip( aLayer );
+    fp->SetOrientation( EDA_ANGLE( aDegrees, DEGREES_T ) );
 
     aBoard.Add( fp, ADD_MODE::INSERT );
 
@@ -138,6 +144,64 @@ BOOST_AUTO_TEST_CASE( GerberPlaceFileHonorsExclusions )
     BOOST_CHECK( !filtered.Contains( wxS( "R2" ) ) );
     BOOST_CHECK( !filtered.Contains( wxS( "R3" ) ) );
     BOOST_CHECK( !filtered.Contains( wxS( "R4" ) ) );
+}
+
+
+static double exportedRotation( const std::string& aBuffer, const wxString& aReference )
+{
+    wxString text( aBuffer );
+
+    text.Replace( wxS( "," ), wxS( " " ) );
+    text.Replace( wxS( "\"" ), wxS( " " ) );
+
+    for( const wxString& line : wxSplit( text, '\n' ) )
+    {
+        wxArrayString row = wxStringTokenize( line, wxS( " " ), wxTOKEN_STRTOK );
+
+        if( row.size() > 2 && row[0] == aReference )
+        {
+            double rotation = 0.0;
+
+            BOOST_REQUIRE( row[row.size() - 2].ToCDouble( &rotation ) );
+
+            return rotation;
+        }
+    }
+
+    BOOST_FAIL( "No placement row for " + aReference );
+    return 0.0;
+}
+
+
+BOOST_AUTO_TEST_CASE( NegateBottomXMirrorsRotation )
+{
+    BOARD board;
+
+    addFootprint( board, wxS( "R1" ), F_Cu, 45.0 );
+    addFootprint( board, wxS( "R2" ), B_Cu, 45.0 );
+    addFootprint( board, wxS( "R3" ), B_Cu, -45.0 );
+
+    auto generate = [&]( bool aNegateBottomX, bool aFormatCSV ) -> std::string
+    {
+        PLACE_FILE_EXPORTER exporter( &board, true, false, false, false, false, true, true, aFormatCSV, false,
+                                      aNegateBottomX );
+        return exporter.GenPositionData();
+    };
+
+    for( bool formatCSV : { false, true } )
+    {
+        const std::string plain = generate( false, formatCSV );
+
+        BOOST_CHECK_EQUAL( exportedRotation( plain, wxS( "R1" ) ), 45.0 );
+        BOOST_CHECK_EQUAL( exportedRotation( plain, wxS( "R2" ) ), 45.0 );
+        BOOST_CHECK_EQUAL( exportedRotation( plain, wxS( "R3" ) ), -45.0 );
+
+        const std::string negated = generate( true, formatCSV );
+
+        BOOST_CHECK_EQUAL( exportedRotation( negated, wxS( "R1" ) ), 45.0 );
+        BOOST_CHECK_EQUAL( exportedRotation( negated, wxS( "R2" ) ), 135.0 );
+        BOOST_CHECK_EQUAL( exportedRotation( negated, wxS( "R3" ) ), -135.0 );
+    }
 }
 
 
