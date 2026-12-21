@@ -533,6 +533,28 @@ BOOST_AUTO_TEST_CASE( UndefinedReferenceLeavesLiteralMarker )
 }
 
 
+BOOST_AUTO_TEST_CASE( UnresolvedTokenAtEndLeftLiteral )
+{
+    BOOST_CHECK_EQUAL( ExpandEnvVarSubstitutions( wxS( "\\\\fileserver\\c$" ), nullptr ), "\\\\fileserver\\c$" );
+    BOOST_CHECK_EQUAL( ExpandEnvVarSubstitutions( wxS( "/usr/share/kicad/symbols/${" ), nullptr ),
+                       "/usr/share/kicad/symbols/${" );
+
+    KI_TEST::SCOPED_PROCESS_ENV_VAR alias( wxS( "KICAD_SYMBOL_DIR" ), std::nullopt );
+    KI_TEST::SCOPED_PROCESS_ENV_VAR current( ENV_VAR::GetVersionedEnvVarName( wxS( "SYMBOL_DIR" ) ), std::nullopt );
+
+    BOOST_CHECK_EQUAL( ExpandEnvVarSubstitutions( wxS( "$KICAD_SYMBOL_DIR/Device.kicad_sym" ), nullptr ),
+                       "$KICAD_SYMBOL_DIR/Device.kicad_sym" );
+}
+
+
+BOOST_AUTO_TEST_CASE( RuleMarkerPassesThrough )
+{
+    BOOST_CHECK_EQUAL( ExpandEnvVarSubstitutions( wxS( "prefix ${DRC_WARNING embedded_warning} suffix" ), nullptr ),
+                       "prefix ${DRC_WARNING embedded_warning} suffix" );
+    BOOST_CHECK_EQUAL( ExpandEnvVarSubstitutions( wxS( "Fill in: ${DRC_ERROR" ), nullptr ), "Fill in: ${DRC_ERROR" );
+}
+
+
 BOOST_AUTO_TEST_CASE( CyclicReferenceLeftLiteral )
 {
     // A long acyclic chain must expand fully, including when used twice
