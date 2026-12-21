@@ -134,10 +134,22 @@ BOOST_FIXTURE_TEST_CASE( HoleClearanceIssue24355, DRC_HOLE_CLEARANCE_FIXTURE )
 
     bds.m_DRCEngine->RunTests( EDA_UNITS::MM, REPORT_ALL_TRACK_ERRORS, !CHECK_PARITY, nullptr );
 
-    bds.m_DRCEngine->ClearViolationHandler();
-
     BOOST_TEST_MESSAGE( wxString::Format( "Hole clearance violations: %d", holeClearanceCount ) );
+    // A single violation if copper layers are identical
+    BOOST_REQUIRE_MESSAGE( holeClearanceCount == 1,
+                           wxString::Format( "Expected a single violation for uniform pads; got %d",
+                                             holeClearanceCount ) );
 
-    // One violation per shared copper layer (F.Cu, B.Cu) for a 2-layer board.
-    BOOST_CHECK_EQUAL( holeClearanceCount, 2 );
+    // Set pad to Custom and make sure we now get 2 violations.
+    first->SetPadstackMode( PADSTACK::MODE::CUSTOM );
+
+    holeClearanceCount = 0;
+    bds.m_DRCEngine->RunTests( EDA_UNITS::MM, REPORT_ALL_TRACK_ERRORS, !CHECK_PARITY, nullptr );
+
+    // One violation per shared copper layer (F.Cu, B.Cu) if copper layers are (well, can be) different
+    BOOST_REQUIRE_MESSAGE( holeClearanceCount == 2,
+                           wxString::Format( "Expected two violations for non-uniform pads; got %d",
+                                             holeClearanceCount ) );
+
+    bds.m_DRCEngine->ClearViolationHandler();
 }
