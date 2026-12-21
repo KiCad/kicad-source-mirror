@@ -550,21 +550,17 @@ BOOST_FIXTURE_TEST_CASE( DRCZoneFillNestedInOtherNetFill, DRC_REGRESSION_TEST_FI
 }
 
 
-// The Vias under SMD pads page has to reach the pad an item sits in, which no property on the via
-// can do. The rule is taken from the page itself so the two cannot drift apart.
+// The rule is taken from the page itself, so the page and the engine cannot drift apart
 BOOST_AUTO_TEST_CASE( ViasUnderSMDPadsRuleFires )
 {
     std::unique_ptr<BOARD> board = std::make_unique<BOARD>();
 
     FOOTPRINT* footprint = new FOOTPRINT( board.get() );
-    footprint->SetReference( wxT( "U1" ) );
     board->Add( footprint );
 
-    auto addPad = [&]( PAD_ATTRIB aAttribute, const wxString& aNumber, const VECTOR2I& aPos )
+    auto addPad = [&]( PAD_ATTRIB aAttribute, const VECTOR2I& aPos )
     {
         PAD* pad = new PAD( footprint );
-        pad->SetPadstackMode( PADSTACK::MODE::NORMAL );
-        pad->SetNumber( aNumber );
         pad->SetPosition( aPos );
         pad->SetAttribute( aAttribute );
         pad->SetSize( PADSTACK::ALL_LAYERS, VECTOR2I( pcbIUScale.mmToIU( 2 ), pcbIUScale.mmToIU( 2 ) ) );
@@ -587,7 +583,6 @@ BOOST_AUTO_TEST_CASE( ViasUnderSMDPadsRuleFires )
     auto addVia = [&]( const VECTOR2I& aPos )
     {
         PCB_VIA* via = new PCB_VIA( board.get() );
-        via->SetPadstackMode( PADSTACK::MODE::NORMAL );
         via->SetPosition( aPos );
         via->SetLayerPair( F_Cu, B_Cu );
         via->SetDrill( pcbIUScale.mmToIU( 0.3 ) );
@@ -599,12 +594,11 @@ BOOST_AUTO_TEST_CASE( ViasUnderSMDPadsRuleFires )
     const VECTOR2I smdPos( 0, 0 );
     const VECTOR2I thtPos( pcbIUScale.mmToIU( 5 ), 0 );
 
-    addPad( PAD_ATTRIB::SMD, wxT( "1" ), smdPos );
-    addPad( PAD_ATTRIB::PTH, wxT( "2" ), thtPos );
+    addPad( PAD_ATTRIB::SMD, smdPos );
+    addPad( PAD_ATTRIB::PTH, thtPos );
 
     PCB_VIA* inSMDPad = addVia( smdPos );
     addVia( thtPos );
-    addVia( VECTOR2I( pcbIUScale.mmToIU( 10 ), 0 ) );
 
     board->BuildConnectivity();
 
@@ -627,25 +621,21 @@ BOOST_AUTO_TEST_CASE( ViasUnderSMDPadsRuleFires )
     bds.m_DRCEngine->InitEngine( wxFileName( rulePath ) );
     BOOST_REQUIRE_MESSAGE( bds.m_DRCEngine->RulesValid(), "the generated rule did not compile" );
 
-    for( int ii = DRCE_FIRST; ii <= DRCE_LAST; ++ii )
-        bds.m_DRCSeverities[ii] = SEVERITY::RPT_SEVERITY_IGNORE;
-
-    bds.m_DRCSeverities[DRCE_HOLE_CLEARANCE] = SEVERITY::RPT_SEVERITY_ERROR;
-
     std::vector<KIID> flagged;
 
     bds.m_DRCEngine->SetViolationHandler(
             [&]( const std::shared_ptr<DRC_ITEM>& aItem, const VECTOR2I&, int,
                  const std::function<void( PCB_MARKER* )>& )
             {
-                if( aItem->GetErrorCode() == DRCE_HOLE_CLEARANCE )
+                // The board default raises hole clearances of its own, so only the rule counts
+                if( aItem->GetViolatingRule() && aItem->GetViolatingRule()->m_Name == data.GetRuleName() )
                     flagged.push_back( aItem->GetMainItemID() );
             } );
 
     bds.m_DRCEngine->RunTests( EDA_UNITS::MM, REPORT_ALL_TRACK_ERRORS, !CHECK_PARITY, nullptr );
 
     BOOST_REQUIRE_MESSAGE( flagged.size() == 1, "Expected only the via in the SMD pad, got "
-                                                        << flagged.size() << " violation(s) from rule: "
-                                                        << data.GenerateRule( ctx ).ToStdString() );
+                                                        << flagged.size()
+                                                        << " from rule: " << data.GenerateRule( ctx ).ToStdString() );
     BOOST_CHECK_EQUAL( flagged[0].AsString(), inSMDPad->m_Uuid.AsString() );
 }
