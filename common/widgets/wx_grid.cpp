@@ -139,7 +139,7 @@ void WX_GRID::SetMinVisibleRows( wxWindow* aDialog, int aMinRows )
 wxColour getBorderColour()
 {
 #ifdef __WXGTK__
-    return wxSystemSettings::GetColour(wxSYS_COLOUR_3DSHADOW);
+    return wxSystemSettings::GetColour( wxSYS_COLOUR_3DSHADOW );
 #else
     KIGFX::COLOR4D bg = wxSystemSettings::GetColour( wxSYS_COLOUR_FRAMEBK );
     KIGFX::COLOR4D fg = wxSystemSettings::GetColour( wxSYS_COLOUR_ACTIVEBORDER );
