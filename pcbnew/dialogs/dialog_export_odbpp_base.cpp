@@ -104,7 +104,7 @@ DIALOG_EXPORT_ODBPP_BASE::DIALOG_EXPORT_ODBPP_BASE( wxWindow* parent, wxWindowID
 	int m_choiceCompressNChoices = sizeof( m_choiceCompressChoices ) / sizeof( wxString );
 	m_choiceCompress = new wxChoice( this, wxID_ANY, wxDefaultPosition, wxSize( -1,-1 ), m_choiceCompressNChoices, m_choiceCompressChoices, 0 );
 	m_choiceCompress->SetSelection( 1 );
-	gbSizer1->Add( m_choiceCompress, wxGBPosition( 3, 1 ), wxGBSpan( 1, 1 ), wxEXPAND, 5 );
+	gbSizer1->Add( m_choiceCompress, wxGBPosition( 3, 1 ), wxGBSpan( 1, 1 ), wxEXPAND|wxRIGHT, 10 );
 
 	m_lblProductName = new wxStaticText( this, wxID_ANY, _("Product name:"), wxDefaultPosition, wxDefaultSize, 0 );
 	m_lblProductName->Wrap( -1 );
@@ -113,7 +113,7 @@ DIALOG_EXPORT_ODBPP_BASE::DIALOG_EXPORT_ODBPP_BASE( wxWindow* parent, wxWindowID
 	m_productName = new wxTextCtrl( this, wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize, 0 );
 	m_productName->SetToolTip( _("Product model name in ODB++") );
 
-	gbSizer1->Add( m_productName, wxGBPosition( 4, 1 ), wxGBSpan( 1, 1 ), wxALIGN_CENTER_VERTICAL|wxEXPAND|wxRIGHT, 5 );
+	gbSizer1->Add( m_productName, wxGBPosition( 4, 1 ), wxGBSpan( 1, 1 ), wxALIGN_CENTER_VERTICAL|wxEXPAND|wxRIGHT, 10 );
 
 	m_lblOrigin = new wxStaticText( this, wxID_ANY, _("Origin:"), wxDefaultPosition, wxDefaultSize, 0 );
 	m_lblOrigin->Wrap( -1 );
