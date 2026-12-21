@@ -103,6 +103,10 @@
 #include "widgets/panel_remote_symbol.h"
 #include "save_project_utils.h"
 
+#ifdef __WINDOWS__
+#include <windows.h>
+#endif
+
 
 bool SCH_EDIT_FRAME::ReloadFromDisk()
 {
@@ -1337,6 +1341,26 @@ static SAVE_COPY_SHEET_FILES getSaveCopySheetFileNames( SCH_SCREENS& aScreens,
 }
 
 
+// Windows compares file names by the invariant upper case, whatever the C runtime locale
+static wxString foldPathCase( const wxString& aPath )
+{
+#ifdef __WINDOWS__
+    const std::wstring path = aPath.ToStdWstring();
+    std::wstring       folded( path.size(), L'\0' );
+    const int          len = (int) path.size();
+
+    // Simple case mapping keeps the length, and Lower() covers a failed call
+    const int mapped = LCMapStringEx( LOCALE_NAME_INVARIANT, LCMAP_UPPERCASE, path.c_str(), len, folded.data(), len,
+                                      nullptr, nullptr, 0 );
+
+    if( mapped == len )
+        return wxString( folded );
+#endif
+
+    return aPath.Lower();
+}
+
+
 // Return an error naming two sources that a Save As would write to the same file
 static wxString getSaveAsCollision( SCHEMATIC& aSchematic, SCH_SCREENS& aScreens, const wxFileName& aOldRoot,
                                     const wxFileName& aNewRoot, bool aSaveCopy, bool aCopySubsheets,
@@ -1361,7 +1385,7 @@ static wxString getSaveAsCollision( SCHEMATIC& aSchematic, SCH_SCREENS& aScreens
 
                 // Only case-insensitive paths take the wxString round trip, as native bytes may not decode
                 if( !wxFileName::IsCaseSensitive() )
-                    key = ToFsPath( FromFsPath( key ).Lower() );
+                    key = ToFsPath( foldPathCase( FromFsPath( key ) ) );
 
                 auto [it, inserted] = sources.emplace( key.native(), aSource );
 
