@@ -1093,8 +1093,11 @@ void DRC_PROVIDER_COPPER_CLEARANCE::testPadClearances( )
                                 //
                                 // Note that we have to use the UUID (rather than a quicker raw pointer test) so
                                 // that compares with previously-generated exclusions will work.
-                                if( other->Type() == PCB_PAD_T && pad->m_Uuid > other->m_Uuid )
+                                if( other->Type() == PCB_PAD_T )
                                 {
+                                    if( pad->m_Uuid > other->m_Uuid )
+                                        return false;
+
                                     PAD*      otherPad = static_cast<PAD*>( other );
                                     LSET      sharedLayers = pad->GetLayerSet() & otherPad->GetLayerSet();
                                     PADSTACK& padstack = pad->Padstack();
