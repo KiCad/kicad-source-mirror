@@ -464,16 +464,21 @@ DRC_RULE_LOADER::createConstraintData( DRC_RULE_EDITOR_CONSTRAINT_NAME   aPanel,
     {
         auto data = std::make_shared<DRC_RE_VIAS_UNDER_SMD_CONSTRAINT_DATA>();
         data->SetRuleName( aRule.m_Name );
-        data->SetConstraintCode( wxS( "disallow_via" ) );
+        data->SetConstraintCode( wxS( "physical_hole_clearance" ) );
 
-        const DRC_CONSTRAINT* constraint = findConstraint( aRule, DISALLOW_CONSTRAINT );
+        wxString condition = aRule.m_Condition ? aRule.m_Condition->GetExpression() : wxString();
 
-        if( constraint )
+        // The predicate differs with each selection, so each one is rebuilt by the panel itself
+        // and tried, which keeps reading and writing in step
+        for( int selection = 1; selection < 16; ++selection )
         {
-            data->SetDisallowThroughVias( ( constraint->m_DisallowFlags & DRC_DISALLOW_THROUGH_VIAS ) != 0 );
-            data->SetDisallowMicroVias( ( constraint->m_DisallowFlags & DRC_DISALLOW_MICRO_VIAS ) != 0 );
-            data->SetDisallowBlindVias( ( constraint->m_DisallowFlags & DRC_DISALLOW_BLIND_VIAS ) != 0 );
-            data->SetDisallowBuriedVias( ( constraint->m_DisallowFlags & DRC_DISALLOW_BURIED_VIAS ) != 0 );
+            data->SetDisallowThroughVias( ( selection & 1 ) != 0 );
+            data->SetDisallowMicroVias( ( selection & 2 ) != 0 );
+            data->SetDisallowBlindVias( ( selection & 4 ) != 0 );
+            data->SetDisallowBuriedVias( ( selection & 8 ) != 0 );
+
+            if( condition.StartsWith( data->GetConditionPredicate() ) )
+                break;
         }
 
         return data;

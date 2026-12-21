@@ -252,10 +252,10 @@ void DRC_PANEL_MATCHER::initClaims()
             std::set<DRC_CONSTRAINT_T>{},
             10 );
 
-    // Priority 5: Bool constraints
+    // Priority 5: the page has to name the pad, which only a pairwise constraint can do
     m_claims.emplace_back(
             VIAS_UNDER_SMD,
-            std::set<DRC_CONSTRAINT_T>{ DISALLOW_CONSTRAINT },
+            std::set<DRC_CONSTRAINT_T>{ PHYSICAL_HOLE_CLEARANCE_CONSTRAINT },
             std::set<DRC_CONSTRAINT_T>{},
             5 );
 
@@ -324,11 +324,13 @@ std::vector<DRC_PANEL_MATCH> DRC_PANEL_MATCHER::MatchRule( const DRC_RULE& aRule
 
         if( matchesClaim( claim, remaining, &claimed ) )
         {
-            // VIAS_UNDER_SMD requires Pad_Type == 'SMD' in the condition
+            // The page names the pad as B, so any other hole clearance rule is not its own
             if( claim.panelType == VIAS_UNDER_SMD )
             {
-                if( !aRule.m_Condition || !aRule.m_Condition->GetExpression().Contains( wxS( "Pad_Type == 'SMD'" ) ) )
+                if( !aRule.m_Condition || !aRule.m_Condition->GetExpression().Contains( wxS( "B.Pad_Type == 'SMD'" ) ) )
+                {
                     continue;
+                }
             }
 
             matches.emplace_back( claim.panelType, claimed );

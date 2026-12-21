@@ -34,6 +34,9 @@
 #include <drc/drc_item.h>
 #include <settings/settings_manager.h>
 #include <widgets/report_severity.h>
+#include <qa_utils/file_utils.h>
+#include <drc/rule_editor/drc_re_vias_under_smd_constraint_data.h>
+#include <wx/ffile.h>
 
 
 struct DRC_REGRESSION_TEST_FIXTURE
@@ -413,4 +416,105 @@ BOOST_FIXTURE_TEST_CASE( DRCHoleToHoleReportsRuleValue, DRC_REGRESSION_TEST_FIXT
                              wxString::Format( "Reported the epsilon-relaxed minimum '%s': %s",
                                                relaxedValue, msg ) );
     }
+}
+// The rule is taken from the page itself, so the page and the engine cannot drift apart
+BOOST_AUTO_TEST_CASE( ViasUnderSMDPadsRuleFires )
+{
+    std::unique_ptr<BOARD> board = std::make_unique<BOARD>();
+
+    FOOTPRINT* footprint = new FOOTPRINT( board.get() );
+    footprint->SetReference( wxT( "U1" ) );
+    board->Add( footprint );
+
+    auto addPad = [&]( PAD_ATTRIB aAttribute, const wxString& aNumber, const VECTOR2I& aPos )
+    {
+        PAD* pad = new PAD( footprint );
+        pad->SetNumber( aNumber );
+        pad->SetPosition( aPos );
+        pad->SetAttribute( aAttribute );
+        pad->SetSize( PADSTACK::ALL_LAYERS, VECTOR2I( pcbIUScale.mmToIU( 2 ), pcbIUScale.mmToIU( 2 ) ) );
+
+        if( aAttribute == PAD_ATTRIB::SMD )
+        {
+            pad->SetShape( PADSTACK::ALL_LAYERS, PAD_SHAPE::RECTANGLE );
+            pad->SetLayerSet( LSET( { F_Cu, F_Mask, F_Paste } ) );
+        }
+        else
+        {
+            pad->SetShape( PADSTACK::ALL_LAYERS, PAD_SHAPE::CIRCLE );
+            pad->SetDrillSize( VECTOR2I( pcbIUScale.mmToIU( 0.8 ), pcbIUScale.mmToIU( 0.8 ) ) );
+            pad->SetLayerSet( LSET::AllCuMask() | LSET( { F_Mask, B_Mask } ) );
+        }
+
+        footprint->Add( pad );
+    };
+
+    auto addVia = [&]( const VECTOR2I& aPos )
+    {
+        PCB_VIA* via = new PCB_VIA( board.get() );
+        via->SetPosition( aPos );
+        via->SetLayerPair( F_Cu, B_Cu );
+        via->SetDrill( pcbIUScale.mmToIU( 0.3 ) );
+        via->SetWidth( PADSTACK::ALL_LAYERS, pcbIUScale.mmToIU( 0.6 ) );
+        board->Add( via );
+        return via;
+    };
+
+    const VECTOR2I smdPos( 0, 0 );
+    const VECTOR2I thtPos( pcbIUScale.mmToIU( 5 ), 0 );
+
+    addPad( PAD_ATTRIB::SMD, wxT( "1" ), smdPos );
+    addPad( PAD_ATTRIB::PTH, wxT( "2" ), thtPos );
+
+    PCB_VIA* inSMDPad = addVia( smdPos );
+    addVia( thtPos );
+    addVia( VECTOR2I( pcbIUScale.mmToIU( 10 ), 0 ) );
+
+    board->BuildConnectivity();
+
+    DRC_RE_VIAS_UNDER_SMD_CONSTRAINT_DATA data( 0, 0, wxT( "vias_under_smd" ), true, true, true, true );
+
+    RULE_GENERATION_CONTEXT ctx;
+    ctx.ruleName = data.GetRuleName();
+
+    KI_TEST::SCOPED_TEMP_DIR tempDir( wxT( "vias_under_smd" ) );
+    wxString                 rulePath = tempDir.PathStr() + wxT( "/rules.kicad_dru" );
+
+    wxFFile ruleFile( rulePath, wxT( "w" ) );
+    BOOST_REQUIRE( ruleFile.IsOpened() );
+    ruleFile.Write( wxT( "(version 1)\n" ) + data.GenerateRule( ctx ) + wxT( "\n" ) );
+    ruleFile.Close();
+
+    BOARD_DESIGN_SETTINGS& bds = board->GetDesignSettings();
+
+    bds.m_DRCEngine = std::make_shared<DRC_ENGINE>( board.get(), &bds );
+    bds.m_DRCEngine->InitEngine( wxFileName( rulePath ) );
+    BOOST_REQUIRE_MESSAGE( bds.m_DRCEngine->RulesValid(), "the generated rule did not compile" );
+
+    for( int ii = DRCE_FIRST; ii <= DRCE_LAST; ++ii )
+        bds.m_DRCSeverities[ii] = SEVERITY::RPT_SEVERITY_IGNORE;
+
+    bds.m_DRCSeverities[DRCE_HOLE_CLEARANCE] = SEVERITY::RPT_SEVERITY_ERROR;
+
+    std::vector<KIID> flagged;
+
+    bds.m_DRCEngine->SetViolationHandler(
+            [&]( const std::shared_ptr<DRC_ITEM>& aItem, const VECTOR2I&, int,
+                 const std::function<void( PCB_MARKER* )>& )
+            {
+                // The board default raises hole clearances of its own, so only the rule counts
+                if( aItem->GetErrorCode() == DRCE_HOLE_CLEARANCE && aItem->GetViolatingRule()
+                    && aItem->GetViolatingRule()->m_Name == data.GetRuleName() )
+                {
+                    flagged.push_back( aItem->GetMainItemID() );
+                }
+            } );
+
+    bds.m_DRCEngine->RunTests( EDA_UNITS::MM, true, false );
+
+
+    BOOST_REQUIRE_MESSAGE( flagged.size() == 1, "Expected only the via in the SMD pad, got "
+                                                        << flagged.size() << " violation(s) from rule: "
+                                                        << data.GenerateRule( ctx ).ToStdString() );
+    BOOST_CHECK_EQUAL( flagged[0].AsString(), inSMDPad->m_Uuid.AsString() );
 }

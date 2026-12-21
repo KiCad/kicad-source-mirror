@@ -81,36 +81,30 @@ public:
         if( !m_disallowThroughVias && !m_disallowMicroVias && !m_disallowBlindVias && !m_disallowBuriedVias )
             return {};
 
-        if( m_disallowThroughVias && m_disallowMicroVias && m_disallowBlindVias && m_disallowBuriedVias )
-        {
-            return { wxS( "(constraint disallow via)" ) };
-        }
+        // A hole inside the pad reports no distance at all, which a zero minimum would accept
+        return { wxS( "(constraint physical_hole_clearance (min 0.01mm))" ) };
+    }
 
-        wxString items;
+    wxString GetConditionPredicate() const
+    {
+        wxString viaTypes = viaTypeExpression();
 
-        if( m_disallowThroughVias )
-            items += wxS( " through_via" );
-        if( m_disallowMicroVias )
-            items += wxS( " micro_via" );
-        if( m_disallowBlindVias )
-            items += wxS( " blind_via" );
-        if( m_disallowBuriedVias )
-            items += wxS( " buried_via" );
+        if( viaTypes.IsEmpty() )
+            return wxEmptyString;
 
-        items.Trim( false );
-        return { wxString::Format( wxS( "(constraint disallow %s)" ), items ) };
+        return viaTypes + wxS( " && B.Pad_Type == 'SMD'" );
     }
 
     wxString GenerateRule( const RULE_GENERATION_CONTEXT& aContext ) override
     {
         RULE_GENERATION_CONTEXT ctx = aContext;
 
-        wxString padTypeCondition = wxS( "A.Pad_Type == 'SMD'" );
+        wxString predicate = GetConditionPredicate();
 
         if( ctx.conditionExpression.IsEmpty() )
-            ctx.conditionExpression = padTypeCondition;
+            ctx.conditionExpression = predicate;
         else
-            ctx.conditionExpression = padTypeCondition + wxS( " && " ) + ctx.conditionExpression;
+            ctx.conditionExpression = predicate + wxS( " && " ) + ctx.conditionExpression;
 
         return buildRule( ctx, GetConstraintClauses( ctx ) );
     }
@@ -140,6 +134,36 @@ public:
     }
 
 private:
+    // A choice is parenthesised because && binds looser than || here, so a bare alternation
+    // would swallow whatever the rule's own condition adds after it
+    wxString viaTypeExpression() const
+    {
+        if( m_disallowThroughVias && m_disallowMicroVias && m_disallowBlindVias && m_disallowBuriedVias )
+            return wxS( "A.Type == 'Via'" );
+
+        wxArrayString terms;
+
+        if( m_disallowThroughVias )
+            terms.Add( wxS( "A.Via_Type == 'Through'" ) );
+        if( m_disallowMicroVias )
+            terms.Add( wxS( "A.Via_Type == 'Micro'" ) );
+        if( m_disallowBlindVias )
+            terms.Add( wxS( "A.Via_Type == 'Blind'" ) );
+        if( m_disallowBuriedVias )
+            terms.Add( wxS( "A.Via_Type == 'Buried'" ) );
+
+        if( terms.IsEmpty() )
+            return wxEmptyString;
+
+        if( terms.GetCount() == 1 )
+            return terms[0];
+
+        wxString expr = wxJoin( terms, '|' );
+        expr.Replace( wxS( "|" ), wxS( " || " ) );
+
+        return wxS( "( " ) + expr + wxS( " )" );
+    }
+
     bool m_disallowThroughVias{ true };
     bool m_disallowMicroVias{ true };
     bool m_disallowBlindVias{ true };
