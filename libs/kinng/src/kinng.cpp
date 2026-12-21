@@ -114,9 +114,9 @@ void KINNG_REQUEST_SERVER::Reply( const std::string& aReply )
 
 void KINNG_REQUEST_SERVER::listenThread()
 {
-    nng_socket           socket;
-    nng_listener         listener;
-    int                  retCode = 0;
+    nng_socket   socket;
+    nng_listener listener;
+    int          retCode = 0;
 
     s_endpointOfThisThread = this;
 
@@ -173,14 +173,11 @@ void KINNG_REQUEST_SERVER::listenThread()
 
         if( retCode != 0 )
         {
-            wxLogTrace( TraceNng,
-                        wxString::Format( wxS( "Got error code %d from nng_recvmsg!" ), retCode ) );
+            wxLogTrace( TraceNng, wxString::Format( wxS( "Got error code %d from nng_recvmsg!" ), retCode ) );
             break;
         }
 
-        m_sharedMessage.assign(
-            static_cast<const char*>( nng_msg_body( message ) ),
-            nng_msg_len( message ) );
+        m_sharedMessage.assign( static_cast<const char*>( nng_msg_body( message ) ), nng_msg_len( message ) );
 
         nng_msg_free( message );
 
