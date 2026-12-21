@@ -129,7 +129,7 @@
               <property name="bitmap"></property>
               <property name="label">General</property>
               <property name="select">1</property>
-              <object class="wxPanel" expanded="true">
+              <object class="wxPanel" expanded="false">
                 <property name="BottomDockable">1</property>
                 <property name="LeftDockable">1</property>
                 <property name="RightDockable">1</property>
@@ -181,16 +181,16 @@
                 <property name="window_extra_style"></property>
                 <property name="window_name"></property>
                 <property name="window_style">wxTAB_TRAVERSAL</property>
-                <object class="wxBoxSizer" expanded="true">
+                <object class="wxBoxSizer" expanded="false">
                   <property name="minimum_size"></property>
                   <property name="name">m_PanelPropertiesBoxSizer</property>
                   <property name="orient">wxVERTICAL</property>
                   <property name="permission">none</property>
-                  <object class="sizeritem" expanded="true">
+                  <object class="sizeritem" expanded="false">
                     <property name="border">5</property>
                     <property name="flag">wxBOTTOM|wxEXPAND|wxLEFT|wxRIGHT|wxTOP</property>
                     <property name="proportion">1</property>
-                    <object class="wxStaticBoxSizer" expanded="true">
+                    <object class="wxStaticBoxSizer" expanded="false">
                       <property name="id">wxID_ANY</property>
                       <property name="label">Fields</property>
                       <property name="minimum_size"></property>
@@ -287,11 +287,11 @@
                           <property name="window_style"></property>
                         </object>
                       </object>
-                      <object class="sizeritem" expanded="true">
+                      <object class="sizeritem" expanded="false">
                         <property name="border">5</property>
                         <property name="flag">wxEXPAND</property>
                         <property name="proportion">0</property>
-                        <object class="wxBoxSizer" expanded="true">
+                        <object class="wxBoxSizer" expanded="false">
                           <property name="minimum_size"></property>
                           <property name="name">bButtonSize</property>
                           <property name="orient">wxHORIZONTAL</property>
@@ -381,11 +381,11 @@
                               <property name="width">20</property>
                             </object>
                           </object>
-                          <object class="sizeritem" expanded="true">
+                          <object class="sizeritem" expanded="false">
                             <property name="border">5</property>
                             <property name="flag">wxRIGHT</property>
                             <property name="proportion">0</property>
-                            <object class="wxBitmapButton" expanded="true">
+                            <object class="wxBitmapButton" expanded="false">
                               <property name="BottomDockable">1</property>
                               <property name="LeftDockable">1</property>
                               <property name="RightDockable">1</property>
@@ -460,20 +460,20 @@
                       </object>
                     </object>
                   </object>
-                  <object class="sizeritem" expanded="true">
+                  <object class="sizeritem" expanded="false">
                     <property name="border">5</property>
                     <property name="flag">wxEXPAND</property>
                     <property name="proportion">0</property>
-                    <object class="wxBoxSizer" expanded="true">
+                    <object class="wxBoxSizer" expanded="false">
                       <property name="minimum_size"></property>
                       <property name="name">bColumns</property>
                       <property name="orient">wxHORIZONTAL</property>
                       <property name="permission">none</property>
-                      <object class="sizeritem" expanded="true">
+                      <object class="sizeritem" expanded="false">
                         <property name="border">5</property>
                         <property name="flag">wxEXPAND|wxALL</property>
                         <property name="proportion">1</property>
-                        <object class="wxStaticBoxSizer" expanded="true">
+                        <object class="wxStaticBoxSizer" expanded="false">
                           <property name="id">wxID_ANY</property>
                           <property name="label">Metadata</property>
                           <property name="minimum_size"></property>
@@ -481,11 +481,11 @@
                           <property name="orient">wxVERTICAL</property>
                           <property name="parent">1</property>
                           <property name="permission">none</property>
-                          <object class="sizeritem" expanded="true">
+                          <object class="sizeritem" expanded="false">
                             <property name="border">10</property>
                             <property name="flag">wxEXPAND</property>
                             <property name="proportion">1</property>
-                            <object class="wxFlexGridSizer" expanded="true">
+                            <object class="wxFlexGridSizer" expanded="false">
                               <property name="cols">2</property>
                               <property name="flexible_direction">wxBOTH</property>
                               <property name="growablecols">1</property>
@@ -883,11 +883,11 @@
                               </object>
                             </object>
                           </object>
-                          <object class="sizeritem" expanded="true">
+                          <object class="sizeritem" expanded="false">
                             <property name="border">5</property>
                             <property name="flag">wxEXPAND</property>
                             <property name="proportion">0</property>
-                            <object class="wxBoxSizer" expanded="true">
+                            <object class="wxBoxSizer" expanded="false">
                               <property name="minimum_size"></property>
                               <property name="name">bHeightSizer</property>
                               <property name="orient">wxHORIZONTAL</property>
@@ -1086,21 +1086,21 @@
                           </object>
                         </object>
                       </object>
-                      <object class="sizeritem" expanded="true">
+                      <object class="sizeritem" expanded="false">
                         <property name="border">5</property>
                         <property name="flag">wxEXPAND</property>
                         <property name="proportion">0</property>
-                        <object class="spacer" expanded="true">
+                        <object class="spacer" expanded="false">
                           <property name="height">0</property>
                           <property name="permission">protected</property>
                           <property name="width">5</property>
                         </object>
                       </object>
-                      <object class="sizeritem" expanded="true">
+                      <object class="sizeritem" expanded="false">
                         <property name="border">5</property>
                         <property name="flag">wxEXPAND|wxALL</property>
                         <property name="proportion">0</property>
-                        <object class="wxStaticBoxSizer" expanded="true">
+                        <object class="wxStaticBoxSizer" expanded="false">
                           <property name="id">wxID_ANY</property>
                           <property name="label">Fabrication Attributes</property>
                           <property name="minimum_size"></property>
@@ -1108,11 +1108,11 @@
                           <property name="orient">wxVERTICAL</property>
                           <property name="parent">1</property>
                           <property name="permission">none</property>
-                          <object class="sizeritem" expanded="true">
+                          <object class="sizeritem" expanded="false">
                             <property name="border">5</property>
                             <property name="flag">wxEXPAND|wxBOTTOM|wxRIGHT</property>
                             <property name="proportion">0</property>
-                            <object class="wxBoxSizer" expanded="true">
+                            <object class="wxBoxSizer" expanded="false">
                               <property name="minimum_size"></property>
                               <property name="name">bPartTypeSizer</property>
                               <property name="orient">wxHORIZONTAL</property>
@@ -1247,11 +1247,11 @@
                               </object>
                             </object>
                           </object>
-                          <object class="sizeritem" expanded="true">
+                          <object class="sizeritem" expanded="false">
                             <property name="border">5</property>
                             <property name="flag">wxALL</property>
                             <property name="proportion">0</property>
-                            <object class="wxCheckBox" expanded="true">
+                            <object class="wxCheckBox" expanded="false">
                               <property name="BottomDockable">1</property>
                               <property name="LeftDockable">1</property>
                               <property name="RightDockable">1</property>
@@ -1588,7 +1588,7 @@
               <property name="bitmap"></property>
               <property name="label">Layers</property>
               <property name="select">0</property>
-              <object class="wxPanel" expanded="true">
+              <object class="wxPanel" expanded="false">
                 <property name="BottomDockable">1</property>
                 <property name="LeftDockable">1</property>
                 <property name="RightDockable">1</property>
@@ -1640,16 +1640,16 @@
                 <property name="window_extra_style"></property>
                 <property name="window_name"></property>
                 <property name="window_style">wxTAB_TRAVERSAL</property>
-                <object class="wxBoxSizer" expanded="true">
+                <object class="wxBoxSizer" expanded="false">
                   <property name="minimum_size"></property>
                   <property name="name">bSizer14</property>
                   <property name="orient">wxHORIZONTAL</property>
                   <property name="permission">none</property>
-                  <object class="sizeritem" expanded="true">
+                  <object class="sizeritem" expanded="false">
                     <property name="border">5</property>
                     <property name="flag">wxEXPAND|wxRIGHT|wxTOP</property>
                     <property name="proportion">1</property>
-                    <object class="wxStaticBoxSizer" expanded="true">
+                    <object class="wxStaticBoxSizer" expanded="false">
                       <property name="id">wxID_ANY</property>
                       <property name="label">Custom Layers</property>
                       <property name="minimum_size"></property>
@@ -1657,11 +1657,11 @@
                       <property name="orient">wxVERTICAL</property>
                       <property name="parent">1</property>
                       <property name="permission">none</property>
-                      <object class="sizeritem" expanded="true">
+                      <object class="sizeritem" expanded="false">
                         <property name="border">5</property>
                         <property name="flag">wxEXPAND</property>
                         <property name="proportion">1</property>
-                        <object class="wxGridBagSizer" expanded="true">
+                        <object class="wxGridBagSizer" expanded="false">
                           <property name="empty_cell_size"></property>
                           <property name="flexible_direction">wxBOTH</property>
                           <property name="growablecols">1</property>
@@ -1874,14 +1874,14 @@
                               <property name="window_style"></property>
                             </object>
                           </object>
-                          <object class="gbsizeritem" expanded="true">
+                          <object class="gbsizeritem" expanded="false">
                             <property name="border">5</property>
                             <property name="colspan">2</property>
                             <property name="column">0</property>
                             <property name="flag">wxALL|wxEXPAND</property>
                             <property name="row">2</property>
                             <property name="rowspan">1</property>
-                            <object class="wxStaticBoxSizer" expanded="true">
+                            <object class="wxStaticBoxSizer" expanded="false">
                               <property name="id">wxID_ANY</property>
                               <property name="label">User Layers</property>
                               <property name="minimum_size"></property>
@@ -1978,11 +1978,11 @@
                                   <property name="window_style"></property>
                                 </object>
                               </object>
-                              <object class="sizeritem" expanded="true">
+                              <object class="sizeritem" expanded="false">
                                 <property name="border">5</property>
                                 <property name="flag">wxEXPAND</property>
                                 <property name="proportion">0</property>
-                                <object class="wxBoxSizer" expanded="true">
+                                <object class="wxBoxSizer" expanded="false">
                                   <property name="minimum_size"></property>
                                   <property name="name">bButtonSize11</property>
                                   <property name="orient">wxHORIZONTAL</property>
@@ -2155,11 +2155,11 @@
                       </object>
                     </object>
                   </object>
-                  <object class="sizeritem" expanded="true">
+                  <object class="sizeritem" expanded="false">
                     <property name="border">5</property>
                     <property name="flag">wxEXPAND|wxLEFT|wxTOP</property>
                     <property name="proportion">1</property>
-                    <object class="wxStaticBoxSizer" expanded="true">
+                    <object class="wxStaticBoxSizer" expanded="false">
                       <property name="id">wxID_ANY</property>
                       <property name="label">Private Layers</property>
                       <property name="minimum_size"></property>
@@ -2493,11 +2493,11 @@
                   <property name="name">bSizerPanelClearances</property>
                   <property name="orient">wxVERTICAL</property>
                   <property name="permission">none</property>
-                  <object class="sizeritem" expanded="false">
+                  <object class="sizeritem" expanded="true">
                     <property name="border">5</property>
                     <property name="flag">wxEXPAND|wxALL</property>
                     <property name="proportion">0</property>
-                    <object class="wxStaticBoxSizer" expanded="false">
+                    <object class="wxStaticBoxSizer" expanded="true">
                       <property name="id">wxID_ANY</property>
                       <property name="label">Clearances</property>
                       <property name="minimum_size"></property>
@@ -2567,11 +2567,11 @@
                           <property name="wrap">-1</property>
                         </object>
                       </object>
-                      <object class="sizeritem" expanded="false">
+                      <object class="sizeritem" expanded="true">
                         <property name="border">10</property>
                         <property name="flag">wxEXPAND|wxTOP|wxBOTTOM</property>
                         <property name="proportion">0</property>
-                        <object class="wxGridBagSizer" expanded="false">
+                        <object class="wxGridBagSizer" expanded="true">
                           <property name="empty_cell_size">-1,15</property>
                           <property name="flexible_direction">wxBOTH</property>
                           <property name="growablecols"></property>
@@ -2651,7 +2651,7 @@
                             <property name="border">5</property>
                             <property name="colspan">1</property>
                             <property name="column">1</property>
-                            <property name="flag">wxALIGN_CENTER_VERTICAL</property>
+                            <property name="flag">wxALIGN_CENTER_VERTICAL|wxEXPAND</property>
                             <property name="row">0</property>
                             <property name="rowspan">1</property>
                             <object class="wxTextCtrl" expanded="false">
@@ -2849,7 +2849,7 @@
                             <property name="border">5</property>
                             <property name="colspan">1</property>
                             <property name="column">1</property>
-                            <property name="flag">wxALIGN_CENTER_VERTICAL</property>
+                            <property name="flag">wxALIGN_CENTER_VERTICAL|wxEXPAND</property>
                             <property name="row">2</property>
                             <property name="rowspan">1</property>
                             <object class="wxTextCtrl" expanded="false">
@@ -3115,7 +3115,7 @@
                             <property name="border">5</property>
                             <property name="colspan">1</property>
                             <property name="column">1</property>
-                            <property name="flag">wxALIGN_CENTER_VERTICAL</property>
+                            <property name="flag">wxALIGN_CENTER_VERTICAL|wxEXPAND</property>
                             <property name="row">5</property>
                             <property name="rowspan">1</property>
                             <object class="wxTextCtrl" expanded="false">
@@ -3313,7 +3313,7 @@
                             <property name="border">5</property>
                             <property name="colspan">1</property>
                             <property name="column">1</property>
-                            <property name="flag">wxALIGN_CENTER_VERTICAL|wxBOTTOM</property>
+                            <property name="flag">wxALIGN_CENTER_VERTICAL|wxBOTTOM|wxEXPAND</property>
                             <property name="row">6</property>
                             <property name="rowspan">1</property>
                             <object class="wxTextCtrl" expanded="false">
@@ -3442,24 +3442,6 @@
                               <property name="wrap">-1</property>
                             </object>
                           </object>
-                        </object>
-                      </object>
-                      <object class="sizeritem" expanded="false">
-                        <property name="border">5</property>
-                        <property name="flag">wxEXPAND</property>
-                        <property name="proportion">1</property>
-                        <object class="wxFlexGridSizer" expanded="false">
-                          <property name="cols">3</property>
-                          <property name="flexible_direction">wxBOTH</property>
-                          <property name="growablecols">1</property>
-                          <property name="growablerows"></property>
-                          <property name="hgap">0</property>
-                          <property name="minimum_size"></property>
-                          <property name="name">fgSizerClearances</property>
-                          <property name="non_flexible_grow_mode">wxFLEX_GROWMODE_SPECIFIED</property>
-                          <property name="permission">none</property>
-                          <property name="rows">5</property>
-                          <property name="vgap">0</property>
                         </object>
                       </object>
                       <object class="sizeritem" expanded="false">
