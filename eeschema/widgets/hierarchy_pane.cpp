@@ -128,11 +128,17 @@ HIERARCHY_PANE::~HIERARCHY_PANE()
 void HIERARCHY_PANE::buildHierarchyTree( SCH_SHEET_PATH* aList, const wxTreeItemId& aParent )
 {
     std::vector<SCH_ITEM*> sheetChildren;
-    aList->LastScreen()->GetSheets( &sheetChildren );
+
+    if( SCH_SCREEN* screen = aList->LastScreen() )
+        screen->GetSheets( &sheetChildren );
 
     for( SCH_ITEM* aItem : sheetChildren )
     {
         SCH_SHEET* sheet = static_cast<SCH_SHEET*>( aItem );
+
+        if( !sheet->HasSchematicFile() )
+            continue;
+
         aList->push_back( sheet );
 
         wxTreeItemId child = m_tree->AppendItem( aParent, formatSheetLabel( *aList ), 0, 1 );
