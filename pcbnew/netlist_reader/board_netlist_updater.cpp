@@ -1536,7 +1536,7 @@ void BOARD_NETLIST_UPDATER::applyComponentVariants( COMPONENT* aComponent,
         // sees the correct effective DNP when deciding whether an explicit per-variant override is
         // needed; otherwise a footprint kept populated for its own variant would not converge until
         // a second netlist update.
-        if( !isBaseFootprint && !effectiveFootprintDnp )
+        if( !isBaseFootprint && !effectiveFootprintDnp && aFootprints.size() > 1 )
         {
             msg.Printf( m_isDryRun ? _( "Add %s 'Do not place' fabrication attribute." )
                                    : _( "Added %s 'Do not place' fabrication attribute." ),

@@ -144,4 +144,25 @@ BOOST_FIXTURE_TEST_CASE( UuidMatchKeepsFootprintOnFpidChange, UPDATER_FIXTURE )
 }
 
 
+BOOST_FIXTURE_TEST_CASE( FpidChangeDoesNotForceDnp, UPDATER_FIXTURE )
+{
+    FOOTPRINT* fp = addBoardFootprint( wxS( "R1" ), wxS( "TestLib:R_0603" ) );
+
+    NETLIST netlist;
+    netlist.AddComponent( new COMPONENT( makeFpid( wxS( "TestLib:R_0805" ) ), wxS( "R1" ), wxS( "R1" ), KIID_PATH(),
+                                         std::vector<KIID>{ KIID() } ) );
+
+    BOARD_NETLIST_UPDATER updater( &m_toolMgr, m_board.get() );
+    updater.SetIsDryRun( false );
+    updater.SetWillDrag( false );
+    updater.SetLookupByTimestamp( false );
+    updater.SetReplaceFootprints( false );
+    updater.SetDeleteUnusedFootprints( false );
+
+    BOOST_REQUIRE( updater.UpdateNetlist( netlist ) );
+
+    BOOST_CHECK_MESSAGE( !fp->IsDNP(), "R1 was marked 'Do not place' by the netlist update" );
+}
+
+
 BOOST_AUTO_TEST_SUITE_END()
