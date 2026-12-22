@@ -187,22 +187,32 @@ bool COMPONENT_DRAGGER::Drag( const VECTOR2I& aP )
         }
     }
 
+    // Lift every track of the component first, a moved one can land where another still sits
     for( ITEM* item : m_fixedItems )
-    {
         m_currentNode->Remove( item );
 
+    for( COMPONENT_DRAGGER::DRAGGED_CONNECTION& cn : m_conns )
+    {
+        LINE l_orig( cn.origLine );
+        m_currentNode->Remove( l_orig );
+    }
+
+    for( ITEM* item : m_fixedItems )
+    {
+        // Add() destroys a clone it refuses, so keep the pointer only once it is in
         switch( item->Kind() )
         {
         case ITEM::SEGMENT_T:
         {
             SEGMENT*                 s = static_cast<SEGMENT*>( item );
             std::unique_ptr<SEGMENT> s_new( s->Clone() );
+            SEGMENT*                 raw = s_new.get();
 
             SEG orig = s->Seg();
             s_new->SetEnds( aP - m_p0 + orig.A, aP - m_p0 + orig.B );
 
-            m_draggedItems.Add( s_new.get() );
-            m_currentNode->Add( std::move( s_new ) );
+            if( m_currentNode->Add( std::move( s_new ) ) )
+                m_draggedItems.Add( raw );
 
             break;
         }
@@ -211,12 +221,14 @@ bool COMPONENT_DRAGGER::Drag( const VECTOR2I& aP )
         {
             ARC* a = static_cast<ARC*>( item );
             std::unique_ptr<ARC> a_new( a->Clone() );
+            ARC*                 raw = a_new.get();
 
             SHAPE_ARC& arc = a_new->Arc();
             arc.Move( aP - m_p0 );
 
-            m_draggedItems.Add( a_new.get() );
-            m_currentNode->Add( std::move( a_new ) );
+            if( m_currentNode->Add( std::move( a_new ) ) )
+                m_draggedItems.Add( raw );
+
             break;
         }
 
@@ -235,8 +247,6 @@ bool COMPONENT_DRAGGER::Drag( const VECTOR2I& aP )
         PNS_DBG( Dbg(), AddItem, &l_new, BLUE, 0, wxT( "cdrag-new-fanout" ) );
         m_draggedItems.Add( l_new );
 
-        LINE l_orig( cn.origLine );
-        m_currentNode->Remove( l_orig );
         m_currentNode->Add( l_new );
     }
 
