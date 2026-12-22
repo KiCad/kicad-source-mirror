@@ -705,4 +705,26 @@ BOOST_AUTO_TEST_CASE( FilelessSheetLoadSaveRoundTrip )
 }
 
 
+BOOST_AUTO_TEST_CASE( FilelessChildDoesNotTripRecursionGuard )
+{
+    m_schematic->Reset();
+
+    SCH_SHEET* rootSheet = m_schematic->GetTopLevelSheet( 0 );
+    BOOST_REQUIRE( rootSheet );
+    BOOST_REQUIRE( rootSheet->GetScreen() );
+    BOOST_REQUIRE( rootSheet->GetFileName().IsEmpty() );
+
+    SCH_SHEET* child = new SCH_SHEET( rootSheet );
+    BOOST_REQUIRE( !child->HasSchematicFile() );
+
+    rootSheet->GetScreen()->Append( child );
+
+    BOOST_CHECK_NO_THROW( m_schematic->RefreshHierarchy() );
+
+    SCH_SHEET_LIST hierarchy = m_schematic->BuildSheetListSortedByPageNumbers();
+    BOOST_CHECK_EQUAL( hierarchy.size(), 1 );
+    BOOST_CHECK( hierarchy[0].Last() == rootSheet );
+}
+
+
 BOOST_AUTO_TEST_SUITE_END()

@@ -1184,6 +1184,9 @@ void SCH_SHEET_LIST::BuildSheetList( SCH_SHEET* aSheet, bool aCheckIntegrity )
         {
             SCH_SHEET* sheet = static_cast<SCH_SHEET*>( item );
 
+            if( !sheet->HasSchematicFile() )
+                continue;
+
             if( aCheckIntegrity )
             {
                 if( !m_currentSheetPath.TestForRecursion( sheet->GetFileName(), parentFileName ) )
