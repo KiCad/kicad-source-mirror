@@ -92,9 +92,12 @@ public:
      * @param aIsCheckmarkEntry is true to indicate a check menu entry, false for normal menu entry
      * @param aOverrideLabel is the label to show in the menu (overriding the action's menu text)
      *        when non-empty
+     * @param aOverrideTooltip is the tooltip to show in the menu (overriding the action's
+     *        tooltip) when non-empty
      */
     wxMenuItem* Add( const TOOL_ACTION& aAction, bool aIsCheckmarkEntry = false,
-                     const wxString& aOverrideLabel = wxEmptyString );
+                     const wxString& aOverrideLabel = wxEmptyString,
+                     const wxString& aOverrideTooltip = wxEmptyString );
 
     /**
      * Add an action menu as a submenu.

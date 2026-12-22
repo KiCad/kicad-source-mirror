@@ -189,15 +189,16 @@ wxMenuItem* ACTION_MENU::Add( const wxString& aLabel, const wxString& aTooltip, 
 
 
 wxMenuItem* ACTION_MENU::Add( const TOOL_ACTION& aAction, bool aIsCheckmarkEntry,
-                              const wxString& aOverrideLabel )
+                              const wxString& aOverrideLabel, const wxString& aOverrideTooltip )
 {
     // ID numbers for tool actions are assigned above ACTION_BASE_UI_ID inside TOOL_EVENT
     BITMAPS icon = aAction.GetIcon();
 
-    // Allow the label to be overridden at point of use
+    // Allow the label and tooltip to be overridden at point of use
     wxString menuLabel = aOverrideLabel.IsEmpty() ? aAction.GetMenuItem() : aOverrideLabel;
+    wxString tooltip = aOverrideTooltip.IsEmpty() ? aAction.GetTooltip() : aOverrideTooltip;
 
-    wxMenuItem* item = new wxMenuItem( this, aAction.GetUIId(), menuLabel, aAction.GetTooltip(),
+    wxMenuItem* item = new wxMenuItem( this, aAction.GetUIId(), menuLabel, tooltip,
                                        aIsCheckmarkEntry ? wxITEM_CHECK : wxITEM_NORMAL );
     if( !!icon )
         KIUI::AddBitmapToMenuItem( item, KiBitmapBundle( icon ) );
