@@ -122,7 +122,15 @@ private:
 
     void stretchConstraintColumn();
 
+    int columnsRow() const;
+
+    void wrapOverrideNote();
+
     wxStaticText* m_overrideNote = nullptr;
+
+    wxString m_overrideNoteText;
+    int      m_overrideNoteWidth = -1;
+    int      m_overrideNoteLines = 0;
 
     /**
      * Handles the save button click event, validating inputs and invoking the save callback if valid.

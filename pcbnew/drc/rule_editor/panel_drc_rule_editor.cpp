@@ -147,6 +147,13 @@ PANEL_DRC_RULE_EDITOR::PANEL_DRC_RULE_EDITOR( wxWindow* aParent, BOARD* aBoard,
 
     m_btnShowMatches->Bind( wxEVT_BUTTON, &PANEL_DRC_RULE_EDITOR::onShowMatchesButtonClicked, this );
 
+    Bind( wxEVT_SIZE,
+          [this]( wxSizeEvent& aEvent )
+          {
+              aEvent.Skip();
+              wrapOverrideNote();
+          } );
+
     Bind( wxEVT_TEXT, &PANEL_DRC_RULE_EDITOR::onFieldChanged, this );
     Bind( wxEVT_CHOICE, &PANEL_DRC_RULE_EDITOR::onFieldChanged, this );
     Bind( wxEVT_COMBOBOX, &PANEL_DRC_RULE_EDITOR::onFieldChanged, this );
@@ -1313,45 +1320,75 @@ void PANEL_DRC_RULE_EDITOR::SetOverrideNote( const wxString& aText )
         if( m_overrideNote )
             m_overrideNote->Hide();
 
+        m_overrideNoteText.clear();
         return;
     }
 
     if( !m_overrideNote )
     {
-        m_overrideNote =
-                new wxStaticText( this, wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize, wxST_ELLIPSIZE_END );
+        m_overrideNote = new wxStaticText( this, wxID_ANY, wxEmptyString );
 
         PAGED_DIALOG::ExcludeFromSearchIndex( m_overrideNote );
 
         m_overrideNote->SetFont( KIUI::GetInfoFont( this ).Italic() );
 
-        // A long condition would otherwise widen this column at the expense of the one beside it,
-        // so the line shortens to the room it is given and keeps its text on hover.
-        m_overrideNote->SetMinSize( wxSize( 1, -1 ) );
-
-        // Above the constraint, so the value being displaced is read before the one replacing it
-        size_t at = m_constraintSizer->GetItemCount();
-
-        for( size_t i = 0; i < m_constraintSizer->GetItemCount(); ++i )
-        {
-            if( m_constraintSizer->GetItem( i )->GetSizer() == m_constraintContentSizer )
-            {
-                at = i;
-                break;
-            }
-        }
-
-        m_constraintSizer->Insert( at, m_overrideNote, 0, wxEXPAND | wxTOP | wxRIGHT | wxLEFT, 5 );
+        bContentSizer->Insert( std::max( columnsRow(), 0 ), m_overrideNote, 0,
+                               wxEXPAND | wxTOP | wxRIGHT | wxLEFT, 5 );
     }
 
-    // Reached on every keystroke, so an unchanged note costs nothing.
-    if( m_overrideNote->IsShown() && m_overrideNote->GetLabel() == aText )
+    if( m_overrideNote->IsShown() && m_overrideNoteText == aText )
         return;
 
+    m_overrideNoteText = aText;
     m_overrideNote->SetLabel( aText );
     m_overrideNote->SetToolTip( aText );
     m_overrideNote->Show();
-    Layout();
+
+    m_overrideNoteWidth = -1;
+    wrapOverrideNote();
+}
+
+
+void PANEL_DRC_RULE_EDITOR::wrapOverrideNote()
+{
+    if( !m_overrideNote || m_overrideNoteText.IsEmpty() )
+        return;
+
+    int width = GetClientSize().x - 10;
+
+    if( width < 120 || width == m_overrideNoteWidth )
+        return;
+
+    m_overrideNoteWidth = width;
+
+    m_overrideNote->SetLabel( m_overrideNoteText );
+    m_overrideNote->Wrap( width );
+
+    int lines = (int) m_overrideNote->GetLabel().Freq( '\n' ) + 1;
+
+    if( lines != m_overrideNoteLines )
+    {
+        m_overrideNoteLines = lines;
+        RelayoutHost();
+    }
+    else
+    {
+        Layout();
+    }
+}
+
+
+int PANEL_DRC_RULE_EDITOR::columnsRow() const
+{
+    for( size_t i = 0; i < bContentSizer->GetItemCount(); ++i )
+    {
+        wxSizer* columns = bContentSizer->GetItem( i )->GetSizer();
+
+        if( columns && columns->GetItem( m_constraintSizer ) )
+            return (int) i;
+    }
+
+    return wxNOT_FOUND;
 }
 
 
@@ -1359,20 +1396,16 @@ void PANEL_DRC_RULE_EDITOR::stretchConstraintColumn()
 {
     // A custom rule is written in the constraint column and the column beside it is hidden,
     // so move the stretch across or the rule text stays at its smallest.
-    for( wxSizerItem* item : bContentSizer->GetChildren() )
+    int row = columnsRow();
+
+    if( row == wxNOT_FOUND )
     {
-        wxSizer* columns = item->GetSizer();
-
-        if( !columns || !columns->GetItem( m_constraintSizer ) )
-            continue;
-
-        for( wxSizerItem* column : columns->GetChildren() )
-            column->SetProportion( column->GetSizer() == m_constraintSizer ? 1 : 0 );
-
+        wxFAIL_MSG( wxS( "Constraint column not found; the generated layout has changed." ) );
         return;
     }
 
-    wxFAIL_MSG( wxS( "Constraint column not found; the generated layout has changed." ) );
+    for( wxSizerItem* column : bContentSizer->GetItem( row )->GetSizer()->GetChildren() )
+        column->SetProportion( column->GetSizer() == m_constraintSizer ? 1 : 0 );
 }
 
 
