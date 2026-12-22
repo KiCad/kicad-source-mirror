@@ -43,7 +43,7 @@ msgstr ""
 "Project-Id-Version: KiCad i18n Deutsch\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-21 17:47-0800\n"
-"PO-Revision-Date: 2026-12-20 18:51+0000\n"
+"PO-Revision-Date: 2026-12-23 11:51+0000\n"
 "Last-Translator: \"Pferd O.\" <pferdob@users.noreply.hosted.weblate.org>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/kicad/master-"
 "source/de/>\n"
@@ -1983,19 +1983,16 @@ msgid "exited with code %d"
 msgstr "Mit Rückgabewert %d fehlgeschlagen"
 
 #: common/api/api_plugin_manager.cpp:470
-#, fuzzy
 msgid "Ready"
-msgstr "Schreibgeschützt"
+msgstr "Bereit"
 
 #: common/api/api_plugin_manager.cpp:473
-#, fuzzy
 msgid "Installing..."
-msgstr "Installation ausstehend"
+msgstr "Installiere ..."
 
 #: common/api/api_plugin_manager.cpp:480
-#, fuzzy
 msgid "Error: plugin is not available"
-msgstr "DRC-Engine nicht verfügbar."
+msgstr "Fehler: Plugin ist nicht verfügbar"
 
 #: common/api/api_plugin_manager.cpp:482
 #: common/http_lib/http_lib_connection.cpp:115
@@ -2009,9 +2006,8 @@ msgid "Error: %s"
 msgstr "Fehler: %s"
 
 #: common/api/api_plugin_manager.cpp:507 common/api/api_plugin_manager.cpp:572
-#, fuzzy
 msgid "Could not recreate plugin environment"
-msgstr "Konnte Pluginumgebung nicht erstellen"
+msgstr "Konnte Pluginumgebung nicht neu erstellen"
 
 #: common/api/api_plugin_manager.cpp:595
 msgid "action is not registered"
@@ -4061,18 +4057,16 @@ msgid "Base ref:"
 msgstr "Basisref.:"
 
 #: common/dialogs/dialog_git_mr_review_base.cpp:40
-#, fuzzy
 msgid "Base commit"
-msgstr "Letzter Commit"
+msgstr "Basis-Commit"
 
 #: common/dialogs/dialog_git_mr_review_base.cpp:56
 msgid "Head ref:"
 msgstr "Kopfref.:"
 
 #: common/dialogs/dialog_git_mr_review_base.cpp:74
-#, fuzzy
 msgid "Head commit"
-msgstr "Letzten Commit nachbessern"
+msgstr "Kopf-Commit"
 
 #: common/dialogs/dialog_git_mr_review_base.cpp:90
 msgid "Changed files (double-click to open):"
@@ -32103,9 +32097,9 @@ msgid "File '%s' saved."
 msgstr "Datei \"%s\" gespeichert."
 
 #: eeschema/files-io.cpp:1370
-#, fuzzy, c-format
+#, c-format
 msgid "'%s' and '%s' would both be saved as '%s'."
-msgstr "Footprint \"%s\" konnte nicht in Bibliothek \"%s\" gespeichert werden."
+msgstr "\"%s\" und \"%s\" würden beide als \"%s\" gespeichert werden."
 
 #: eeschema/files-io.cpp:1449 eeschema/files-io.cpp:1619
 #: kicad/import_project.cpp:107 kicad/tools/kicad_manager_control.cpp:140
@@ -33594,9 +33588,8 @@ msgid "Bezier has %d control points. At least 2 are expected."
 msgstr "Bézierkurve hat %d Stützstellen. Mindestens 2 werden erwartet."
 
 #: eeschema/sch_io/altium/sch_io_altium.cpp:3767
-#, fuzzy
 msgid "Polygon has no vertices."
-msgstr "Polygon-Eigenschaften"
+msgstr "Polygon hat keine Eckpunkte."
 
 #: eeschema/sch_io/altium/sch_io_altium.cpp:5159
 #: eeschema/sch_io/easyeda/sch_easyeda_parser.cpp:398
@@ -33659,6 +33652,7 @@ msgstr ""
 #: eeschema/sch_io/altium/sch_io_altium.cpp:5960
 msgid "Parameter set rules are imported as text and not enforced."
 msgstr ""
+"Regeln aus Parametersätzen werden als Text importiert und nicht durchgesetzt."
 
 #: eeschema/sch_io/altium/sch_io_altium.cpp:6277
 #, c-format
@@ -45201,9 +45195,9 @@ msgid "Exclude components marked Do-Not-Populate."
 msgstr "Bauteile ausschließen, die als \"Nicht bestücken\" markiert sind."
 
 #: kicad/cli/command_export_bom.h:86
-#, fuzzy
 msgid "Include components marked 'Exclude from BOM'."
-msgstr "\"Von Stückliste ausschließen\"-Symbole einschließen"
+msgstr ""
+"Bauteile einschließen, die als \"Von Stückliste ausschließen\" markiert sind."
 
 #: kicad/cli/command_fp.h:31
 msgid "Footprint and Footprint Libraries"
@@ -49087,9 +49081,9 @@ msgid "Open the project's ignored files in a text editor"
 msgstr "Ignorierte Dateien des Projekts in einem Texteditor öffnen"
 
 #: kicad/project_tree_traverser.cpp:96
-#, fuzzy, c-format
+#, c-format
 msgid "Cannot make file '%s' writable."
-msgstr "Kann Datei \"%s\" nicht öffnen."
+msgstr "Datei \"%s\" kann nicht beschreibbar gemacht werden."
 
 #: kicad/project_tree_traverser.cpp:261
 #, c-format
@@ -54069,31 +54063,31 @@ msgstr ""
 "Einschränken auf sie klicken."
 
 #: pcbnew/constraints/constraint_builder.cpp:329
-#, fuzzy, c-format
+#, c-format
 msgid "%s needs one anchor point.  Click it to constrain."
-msgstr "%s benötigt einen Bogen.  Zum Einschränken auf ihn klicken."
+msgstr "%s benötigt einen Ankerpunkt.  Zum Einschränken auf ihn klicken."
 
 #: pcbnew/constraints/constraint_builder.cpp:333
-#, fuzzy, c-format
+#, c-format
 msgid "%s needs two anchor points.  Click them to constrain."
-msgstr "%s benötigt zwei Bögen oder Kreise.  Zum Einschränken auf sie klicken."
+msgstr "%s benötigt zwei Ankerpunkte.  Zum Einschränken auf sie klicken."
 
 #: pcbnew/constraints/constraint_builder.cpp:337
 #, c-format
 msgid "%s needs an anchor point, then a line segment, arc, circle or ellipse."
 msgstr ""
+"%s benötigt einen Ankerpunkt, dann ein Liniensegment, einen Bogen, einen "
+"Kreis oder eine Ellipse."
 
 #: pcbnew/constraints/constraint_builder.cpp:341
-#, fuzzy, c-format
+#, c-format
 msgid "%s needs an anchor point, then a line segment."
-msgstr "Erzeugt einen Kreisbogen aus dem ausgewählten Liniensegment"
+msgstr "%s benötigt einen Ankerpunkt, dann ein Liniensegment."
 
 #: pcbnew/constraints/constraint_builder.cpp:345
-#, fuzzy, c-format
+#, c-format
 msgid "%s needs two anchor points, then a line segment as the axis."
-msgstr ""
-"Klicken Sie auf zwei Endpunkte und anschließend auf eine Segmentachse, um "
-"sie an dieser zu spiegeln"
+msgstr "%s benötigt zwei Ankerpunkte, dann ein Liniensegment als Achse."
 
 #: pcbnew/constraints/pcb_constraint.cpp:192
 msgid "start"
@@ -56274,6 +56268,10 @@ msgid ""
 "both fields empty to use the board default for the plating class. A blank "
 "field next to a filled one counts as zero."
 msgstr ""
+"Toleranz des Bohrdurchmessers für Löcher dieser Größe und Metallisierung. "
+"Lassen Sie beide Felder leer, um die Platinenvorgabe für die "
+"Metallisierungsklasse zu verwenden. Ein leeres Feld neben einem ausgefüllten "
+"zählt als Null."
 
 #: pcbnew/dialogs/dialog_drill_groups_base.cpp:113
 #: pcbnew/dialogs/dialog_target_properties_base.cpp:54
@@ -56281,13 +56279,12 @@ msgid "+"
 msgstr "+"
 
 #: pcbnew/dialogs/dialog_drill_groups_base.cpp:118
-#, fuzzy
 msgid "Allowed oversize of the drilled diameter"
-msgstr "Größter zulässiger Via-Lochdurchmesser"
+msgstr "Zulässiges Übermaß des Bohrdurchmessers"
 
 #: pcbnew/dialogs/dialog_drill_groups_base.cpp:127
 msgid "Allowed undersize of the drilled diameter"
-msgstr ""
+msgstr "Zulässiges Untermaß des Bohrdurchmessers"
 
 #: pcbnew/dialogs/dialog_drill_groups_base.cpp:144
 msgid "Flash on Canvas"
@@ -63104,16 +63101,14 @@ msgid "3D Model(s)"
 msgstr "3D-Modell(e)"
 
 #: pcbnew/dialogs/panel_fp_properties_3d_model_base.cpp:77
-#, fuzzy
 msgid "Working directory:"
-msgstr "Arbeitskopie"
+msgstr "Arbeitsverzeichnis:"
 
 #: pcbnew/dialogs/panel_fp_properties_3d_model_base.cpp:85
 msgid "Choose the folder used when opening the 3D model picker"
 msgstr "Ordner wählen, der beim Öffnen der 3D-Modellauswahl verwendet wird"
 
 #: pcbnew/dialogs/panel_fp_properties_3d_model_base.cpp:99
-#, fuzzy
 msgid "Extruded 3D body"
 msgstr "Extrudierter 3D-Körper"
 
@@ -63893,9 +63888,8 @@ msgid "Keep existing symbol assignments when holes change"
 msgstr "Vorhandene Symbolzuweisungen beibehalten, wenn sich Löcher ändern"
 
 #: pcbnew/dialogs/panel_setup_drill_chart_base.cpp:100
-#, fuzzy
 msgid "Hole diameter tolerance:"
-msgstr "Widerstandstoleranz:"
+msgstr "Toleranz des Lochdurchmessers:"
 
 #: pcbnew/dialogs/panel_setup_drill_chart_base.cpp:102
 msgid ""
@@ -63903,45 +63897,48 @@ msgid ""
 "IPC-2581 and ODB++ exports. A class with both fields empty is reported as "
 "unspecified."
 msgstr ""
+"Toleranz, die für den Bohrdurchmesser in der Bohrtabelle und in den IPC-"
+"2581- und ODB++-Exporten angegeben wird. Eine Klasse, bei der beide Felder "
+"leer sind, wird als unbestimmt ausgewiesen."
 
 #: pcbnew/dialogs/panel_setup_drill_chart_base.cpp:115
 msgid "Plus"
-msgstr ""
+msgstr "Plus"
 
 #: pcbnew/dialogs/panel_setup_drill_chart_base.cpp:119
 msgid "Minus"
-msgstr ""
+msgstr "Minus"
 
 #: pcbnew/dialogs/panel_setup_drill_chart_base.cpp:129
-#, fuzzy
 msgid "Tolerance for plated holes and vias."
-msgstr "Metallisierte Bohrungen von Durchkontaktierungen und Vias anzeigen"
+msgstr "Toleranz für metallisierte Löcher und Vias."
 
 #: pcbnew/dialogs/panel_setup_drill_chart_base.cpp:134
 #: pcbnew/dialogs/panel_setup_drill_chart_base.cpp:154
 msgid "Allowed growth of the drilled diameter"
-msgstr ""
+msgstr "Zulässiges Übermaß des Bohrdurchmessers"
 
 #: pcbnew/dialogs/panel_setup_drill_chart_base.cpp:139
 #: pcbnew/dialogs/panel_setup_drill_chart_base.cpp:159
-#, fuzzy
 msgid "Allowed shrink of the drilled diameter"
-msgstr "Min. Bohrdurchmesser"
+msgstr "Zulässiges Untermaß des Bohrdurchmessers"
 
 #: pcbnew/dialogs/panel_setup_drill_chart_base.cpp:149
-#, fuzzy
 msgid "Tolerance for non-plated holes."
-msgstr "Nicht metallisierte Löcher"
+msgstr "Toleranz für nicht metallisierte Löcher."
 
 #: pcbnew/dialogs/panel_setup_drill_chart_base.cpp:170
 msgid "Apply IPC-6012 Class 2"
-msgstr ""
+msgstr "IPC-6012 Klasse 2 anwenden"
 
 #: pcbnew/dialogs/panel_setup_drill_chart_base.cpp:171
 msgid ""
 "Fill both rows with IPC-6012 Class 2, 0.076 mm for plated and 0.05 mm for "
 "non-plated holes. Nothing is saved until the page is accepted."
 msgstr ""
+"Beide Zeilen gemäß IPC-6012 Klasse 2 ausfüllen, 0,076 mm für metallisierte "
+"und 0,05 mm für nicht metallisierte Löcher. Es wird nichts gespeichert, bis "
+"die Seite bestätigt wird."
 
 #: pcbnew/dialogs/panel_setup_drill_chart_base.cpp:175
 msgid "Close and Edit Drill Groups..."
@@ -66788,13 +66785,12 @@ msgid "Drill symbol configuration"
 msgstr "Bohrsymbolkonfiguration"
 
 #: pcbnew/downgrade/board_downgrade.cpp:2774
-#, fuzzy
 msgid ""
 "Drill symbol assignments, display settings and hole tolerances are removed. "
 "Holes are unchanged."
 msgstr ""
-"Bohrsymbolzuweisungen und -anzeigeeinstellungen werden entfernt. Löcher "
-"bleiben unverändert."
+"Bohrsymbolzuweisungen, Anzeigeeinstellungen und Lochtoleranzen werden "
+"entfernt. Löcher bleiben unverändert."
 
 #: pcbnew/downgrade/board_downgrade.cpp:2776
 msgid "Linked placement rule areas"
@@ -68324,19 +68320,19 @@ msgid "%s keep out vias setting differs."
 msgstr "%s Einstellung \"Vias fernhalten\" weicht ab."
 
 #: pcbnew/drc/drc_provider_library_parity.cpp:731
-#, fuzzy, c-format
+#, c-format
 msgid "%s placement area setting differs."
-msgstr "%s Einstellung \"Leiterbahnen fernhalten\" weicht ab."
+msgstr "%s Einstellung \"Platzierungsbereich\" weicht ab."
 
 #: pcbnew/drc/drc_provider_library_parity.cpp:736
-#, fuzzy, c-format
+#, c-format
 msgid "%s placement area source type differs."
-msgstr "%s Padtyp weicht ab."
+msgstr "%s Quelltyp des Platzierungsbereichs weicht ab."
 
 #: pcbnew/drc/drc_provider_library_parity.cpp:738
-#, fuzzy, c-format
+#, c-format
 msgid "%s placement area source differs."
-msgstr "%s lokaler Freiraum weicht ab."
+msgstr "%s Quelle des Platzierungsbereichs weicht ab."
 
 #: pcbnew/drc/drc_provider_library_parity.cpp:757
 #, c-format
@@ -68419,9 +68415,8 @@ msgid "%s corners differ."
 msgstr "%s Ecken weichen ab."
 
 #: pcbnew/drc/drc_provider_library_parity.cpp:892
-#, fuzzy
 msgid "Multiple rule areas differ."
-msgstr "Anzahl der Regelbereiche weicht ab."
+msgstr "Mehrere Regelbereiche weichen ab."
 
 #: pcbnew/drc/drc_provider_library_parity.cpp:917
 msgid "Footprint stackup mode differs."
@@ -69765,12 +69760,11 @@ msgstr "BESCHREIBUNG"
 
 #: pcbnew/drill/drill_chart_template.cpp:61
 msgid "TOLERANCE"
-msgstr ""
+msgstr "TOLERANZ"
 
 #: pcbnew/drill/drill_chart_template.cpp:62
-#, fuzzy
 msgid "Diameter tolerance"
-msgstr "Durchmesser / Loch"
+msgstr "Durchmessertoleranz"
 
 #: pcbnew/drill/drill_chart_template.cpp:124
 #, c-format
@@ -73363,10 +73357,12 @@ msgid "Allegro footprint files"
 msgstr "Allegro-Footprintdateien"
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:264
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "Could not decompress 3D model '%s' of footprint %s. 3D-model not imported."
-msgstr "Datei nicht gefunden: \"%s\". 3D-Modell nicht importiert."
+msgstr ""
+"3D-Modell \"%s\" des Footprints %s konnte nicht dekomprimiert werden. 3D-"
+"Modell nicht importiert."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:796
 #, c-format
@@ -73414,9 +73410,9 @@ msgstr "Datensatz mit unbekanntem Typ: \"%d\"."
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:3296
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:3383
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:3407
-#, fuzzy, c-format
+#, c-format
 msgid "Could not embed 3D model '%s'."
-msgstr "Konnte Remote \"%s\" nicht entfernen."
+msgstr "3D-Modell \"%s\" konnte nicht eingebettet werden."
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:1642
 msgid "Loading extended primitive information data..."
@@ -74946,9 +74942,9 @@ msgstr "Bibliothek \"%s\" hat keinen Footprint \"%s\"."
 
 #: pcbnew/pcb_io/geda/pcb_io_geda.cpp:337
 #: pcbnew/pcb_io/geda/pcb_io_geda.cpp:745
-#, fuzzy, c-format
+#, c-format
 msgid "Unexpected end of file in '%s'."
-msgstr "Unerwartetes Dateiende."
+msgstr "Unerwartetes Dateiende in \"%s\"."
 
 #: pcbnew/pcb_io/geda/pcb_io_geda.cpp:349
 #: pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr_parser.cpp:1130
@@ -75327,9 +75323,9 @@ msgid "This file does not contain a PCB."
 msgstr "Diese Datei enthält keine Leiterplatte."
 
 #: pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.cpp:4188
-#, fuzzy, c-format
+#, c-format
 msgid "Library '%s' does not exist."
-msgstr "Verzeichnis \"%s\" existiert nicht."
+msgstr "Bibliothek \"%s\" existiert nicht."
 
 #: pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.cpp:4190
 #, c-format
@@ -76827,14 +76823,12 @@ msgid "Via layer is outside the board stack."
 msgstr "Vialage befindet sich außerhalb des Lagenaufbaus."
 
 #: pcbnew/pcb_track.cpp:2242
-#, fuzzy
 msgid "Via start layer must be defined."
-msgstr "Die Start- und Endlage müssen unterschiedlich sein."
+msgstr "Startlage des Vias muss definiert sein."
 
 #: pcbnew/pcb_track.cpp:2248
-#, fuzzy
 msgid "Via end layer must be defined."
-msgstr "Mindestens eine Lage muss angegeben werden\n"
+msgstr "Via-Endlage muss definiert sein."
 
 #: pcbnew/pcb_track.cpp:2256
 msgid "Via start layer and end layer cannot be the same"
@@ -76845,14 +76839,12 @@ msgid "Backdrill diameter is too small."
 msgstr "Backdrill-Durchmesser ist zu klein."
 
 #: pcbnew/pcb_track.cpp:2274 pcbnew/pcb_track.cpp:2295
-#, fuzzy
 msgid "Back backdrill must-cut layer must be defined."
-msgstr "Unters. Backdrill-Ziellage:"
+msgstr "Unterseitige Backdrill-Ziellage muss definiert sein."
 
 #: pcbnew/pcb_track.cpp:2275 pcbnew/pcb_track.cpp:2294
-#, fuzzy
 msgid "Front backdrill must-cut layer must be defined."
-msgstr "Obers. Backdrill-Ziellage:"
+msgstr "Oberseitige Backdrill-Ziellage muss definiert sein."
 
 #: pcbnew/pcb_track.cpp:2285
 msgid "Tertiary backdrill diameter is too small."
@@ -84335,14 +84327,13 @@ msgid "Building zone fills..."
 msgstr "Erstelle Füllung der Kupferzonen ..."
 
 #: pcbnew/zone_filler.cpp:1604
-#, fuzzy, c-format
+#, c-format
 msgid "Zone fill failed: %s"
-msgstr "Verbindung fehlgeschlagen. %s"
+msgstr "Zonenfüllung fehlgeschlagen: %s"
 
 #: pcbnew/zone_filler.cpp:1608
-#, fuzzy
 msgid "Zone fill failed."
-msgstr "Pull ist gescheitert."
+msgstr "Zonenfüllung fehlgeschlagen."
 
 #: pcbnew/zone_filler.cpp:1625
 msgid "Removing isolated copper islands..."
