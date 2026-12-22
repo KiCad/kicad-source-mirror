@@ -637,6 +637,15 @@ bool SCH_SELECTION_TOOL::Init()
                 return m_enteredGroup != nullptr;
             };
 
+    SELECTION_CONDITION filelessSheetSelection =
+            []( const SELECTION& aSel )
+            {
+                if( aSel.GetSize() != 1 || !aSel.OnlyContains( { SCH_SHEET_T } ) )
+                    return false;
+
+                return !static_cast<SCH_SHEET*>( aSel.Front() )->HasSchematicFile();
+            };
+
     auto multipleUnitsSelection =
             []( const SELECTION& aSel )
             {
@@ -736,7 +745,9 @@ bool SCH_SELECTION_TOOL::Init()
     menu.AddItem( SCH_ACTIONS::placeHierLabel,          wireOrBusSelection && SCH_CONDITIONS::Idle, 250 );
     menu.AddItem( SCH_ACTIONS::breakWire,               linesSelection && SCH_CONDITIONS::Idle, 250 );
     menu.AddItem( SCH_ACTIONS::slice,                   linesSelection && SCH_CONDITIONS::Idle, 250 );
-    menu.AddItem( SCH_ACTIONS::placeSheetPin,           sheetSelection && SCH_CONDITIONS::Idle, 250 );
+    menu.AddItem( SCH_ACTIONS::placeSheetPin,           sheetSelection && !filelessSheetSelection && SCH_CONDITIONS::Idle, 250 );
+    menu.AddItem( SCH_ACTIONS::placeSheetPin,           filelessSheetSelection && SCH_CONDITIONS::Idle, 250,
+                  _( "Place Sheet Pin" ), _( "Add a new sheet pin to this sheet" ) );
     menu.AddItem( SCH_ACTIONS::autoplaceAllSheetPins,   sheetSelection && SCH_CONDITIONS::Idle, 250 );
     menu.AddItem( SCH_ACTIONS::syncSheetPins,           sheetSelection && SCH_CONDITIONS::Idle, 250 );
     menu.AddItem( SCH_ACTIONS::swapPinLabels,           multiplePinsSelection && schEditCondition && SCH_CONDITIONS::Idle, 250 );
