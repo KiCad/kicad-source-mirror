@@ -739,6 +739,30 @@ BOOST_AUTO_TEST_CASE( DerivedSymbolNamesExcludeRootFromNameCycle )
     BOOST_CHECK( libBuffer.GetBuffers().empty() );
 }
 
+
+/**
+ * Test that renaming a base symbol keeps its derived symbols attached to it.
+ */
+BOOST_AUTO_TEST_CASE( RenamedBaseKeepsDerivedSymbols )
+{
+    IO_RELEASER<SCH_IO>      plugin( SCH_IO_MGR::FindPlugin( SCH_IO_MGR::SCH_KICAD ) );
+    std::vector<LIB_SYMBOL*> symbols;
+    plugin->EnumerateSymbolLib( symbols, KI_TEST::GetEeschemaTestDataDir() + "/issue25900_74xx.kicad_sym" );
+
+    LIB_BUFFER libBuffer( wxS( "74xx" ) );
+    libBuffer.BufferOriginals( symbols );
+
+    std::shared_ptr<SYMBOL_BUFFER> base = libBuffer.GetBuffer( wxS( "74LS02" ) );
+    BOOST_REQUIRE( base );
+
+    LIB_SYMBOL renamed( base->GetSymbol() );
+    renamed.SetName( wxS( "74LS02_Renamed" ) );
+    libBuffer.UpdateBuffer( *base, renamed );
+
+    wxArrayString names;
+    BOOST_CHECK_EQUAL( libBuffer.GetDerivedSymbolNames( wxS( "74LS02_Renamed" ), names ), 4 );
+}
+
 namespace
 {
 
