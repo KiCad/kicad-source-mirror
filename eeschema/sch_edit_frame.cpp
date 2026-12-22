@@ -225,6 +225,8 @@ SCH_EDIT_FRAME::SCH_EDIT_FRAME( KIWAY* aKiway, wxWindow* aParent ) :
 
     wxTheApp->Bind( EDA_EVT_PLUGIN_AVAILABILITY_CHANGED, &SCH_EDIT_FRAME::onPluginAvailabilityChanged, this );
 
+    GetToolManager()->RunAction( ACTIONS::pluginsReload );
+
     m_hierarchy = new HIERARCHY_PANE( this );
 
     // Initialize common print setup dialog settings.
