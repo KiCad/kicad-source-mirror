@@ -40,7 +40,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kicad\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 16:09+0300\n"
+"POT-Creation-Date: 2026-12-21 17:50-0800\n"
 "PO-Revision-Date: 2026-06-19 15:02+0000\n"
 "Last-Translator: 서범기 <joonhoflow@naver.com>\n"
 "Language-Team: Korean <https://hosted.weblate.org/projects/kicad/v10/ko/>\n"
@@ -1801,7 +1801,7 @@ msgid "Image Converter"
 msgstr "이미지 변환기"
 
 #: bitmap2component/bitmap2cmp_frame.cpp:156
-#: resources/linux/launchers/org.kicad.bitmap2component.desktop.in:11
+#: resources/linux/launchers/org.kicad.bitmap2component.desktop.in:10
 msgid "KiCad Image Converter"
 msgstr "KiCad 이미지 변환기"
 
@@ -2309,7 +2309,7 @@ msgid "&No"
 msgstr "아니오(&N)"
 
 #: common/design_block_io.cpp:68
-#: resources/linux/launchers/org.kicad.kicad.desktop.in:12
+#: resources/linux/launchers/org.kicad.kicad.desktop.in:11
 #: resources/linux/metainfo/org.kicad.kicad.metainfo.xml.in:7
 msgid "KiCad"
 msgstr "KiCad"
@@ -2443,7 +2443,7 @@ msgstr "내부 오류"
 #: eeschema/lib_symbol.cpp:2805 eeschema/sch_symbol.cpp:2787
 #: eeschema/sch_symbol.cpp:3397 eeschema/sch_symbol.cpp:3982
 #: eeschema/symbol_editor/symbol_editor.cpp:1786
-#: eeschema/symbol_viewer_frame.cpp:398 pcbnew/footprint.cpp:4979
+#: eeschema/symbol_viewer_frame.cpp:398 pcbnew/footprint.cpp:4986
 #: pcbnew/generate_footprint_info.cpp:39 pcbnew/plot_board_layers.cpp:209
 msgid "Keywords"
 msgstr "키워드"
@@ -3270,6 +3270,7 @@ msgstr "프로젝트 이름"
 
 #: common/dialogs/dialog_import_choose_project.cpp:34
 #: kicad/cli/command_pcb.h:31 pcbnew/board.cpp:1794
+#: resources/linux/metainfo/org.kicad.kicad.metainfo.xml.in:36
 msgid "PCB"
 msgstr "PCB"
 
@@ -3278,6 +3279,7 @@ msgstr "PCB"
 #: eeschema/widgets/hierarchy_pane.cpp:832
 #: eeschema/widgets/hierarchy_pane.cpp:838
 #: eeschema/widgets/symbol_diff_widget.cpp:44
+#: resources/linux/metainfo/org.kicad.kicad.metainfo.xml.in:37
 msgid "Schematic"
 msgstr "회로도"
 
@@ -5546,7 +5548,7 @@ msgstr "줌"
 #: pcbnew/dialogs/dialog_track_via_properties_base.cpp:581
 #: pcbnew/dialogs/panel_zone_properties_base.cpp:106
 #: pcbnew/dialogs/panel_zone_properties_base.cpp:337
-#: pcbnew/drc/drc_report.cpp:133 pcbnew/footprint.cpp:4916 pcbnew/pad.cpp:3226
+#: pcbnew/drc/drc_report.cpp:133 pcbnew/footprint.cpp:4923 pcbnew/pad.cpp:3226
 #: pcbnew/pad.cpp:3285 pcbnew/pcb_dimension.cpp:2138
 #: pcbnew/via_protection_ui_mixin.h:118
 #: pcbnew/widgets/appearance_controls.cpp:744
@@ -5793,7 +5795,7 @@ msgstr "<정의되지 않음>"
 #: pcbnew/dialogs/dialog_footprint_properties_fp_editor_base.cpp:449
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:887
 #: pcbnew/dialogs/dialog_shape_properties_base.cpp:261
-#: pcbnew/dialogs/panel_zone_properties_base.cpp:106 pcbnew/footprint.cpp:4918
+#: pcbnew/dialogs/panel_zone_properties_base.cpp:106 pcbnew/footprint.cpp:4925
 #: pcbnew/pad.cpp:3287 pcbnew/pcb_table.cpp:933 pcbnew/pcb_textbox.cpp:835
 #: pcbnew/zone.cpp:1068 pcbnew/zone.cpp:1993
 msgid "Solid"
@@ -7458,7 +7460,7 @@ msgstr "하"
 #: eeschema/sch_text.cpp:781 eeschema/sch_textbox.cpp:631
 #: pcbnew/dialogs/dialog_footprint_properties_base.cpp:59
 #: pcbnew/dialogs/dialog_footprint_properties_fp_editor_base.cpp:59
-#: pcbnew/footprint.cpp:4960 pcbnew/pad.cpp:3307 pcbnew/pcb_barcode.cpp:956
+#: pcbnew/footprint.cpp:4967 pcbnew/pad.cpp:3307 pcbnew/pcb_barcode.cpp:956
 #: pcbnew/pcb_dimension.cpp:1901 pcbnew/pcb_dimension.cpp:2004
 #: pcbnew/pcb_fields_grid_table.cpp:155 pcbnew/pcb_tablecell.cpp:359
 msgid "Orientation"
@@ -9488,12 +9490,10 @@ msgid "Missing units for '%s'| (%s)"
 msgstr "'%s'에 대한 단위 누락| (%s)"
 
 #: common/libeval_compiler/libeval_compiler.cpp:1295
-#, c-format
 msgid "Type mismatch between '%s' and %lf"
 msgstr "'%s'와 %lf 간의 유형 불일치"
 
 #: common/libeval_compiler/libeval_compiler.cpp:1301
-#, c-format
 msgid "Type mismatch between %lf and '%s'"
 msgstr "%lf와 '%s' 간의 유형 불일치"
 
@@ -10192,7 +10192,7 @@ msgstr "기본 편집"
 #: eeschema/sch_symbol.cpp:3968 eeschema/widgets/search_handlers.cpp:160
 #: eeschema/widgets/search_handlers.cpp:259
 #: pcbnew/dialogs/dialog_board_reannotate_base.cpp:142
-#: pcbnew/footprint.cpp:4967 pcbnew/widgets/search_handlers.cpp:140
+#: pcbnew/footprint.cpp:4974 pcbnew/widgets/search_handlers.cpp:140
 msgid "Reference"
 msgstr "참조"
 
@@ -10212,7 +10212,7 @@ msgstr "값과 풋프린트로 그룹화"
 #: eeschema/lib_symbol.cpp:2836 eeschema/menubar.cpp:162
 #: eeschema/sch_rule_area.cpp:472 eeschema/sch_sheet.cpp:2154
 #: eeschema/sch_symbol.cpp:4036 eeschema/tools/sch_edit_tool.cpp:763
-#: pcbnew/footprint.cpp:4989 pcbnew/tools/edit_tool.cpp:560
+#: pcbnew/footprint.cpp:4996 pcbnew/tools/edit_tool.cpp:560
 msgid "Attributes"
 msgstr "속성"
 
@@ -13098,8 +13098,8 @@ msgid ""
 "\\Users\\username\\kicad\\my_python_script.py`, the command line would be:\n"
 "\n"
 "```\n"
-"python.exe C:\\Users\\username\\kicad\\my_python_script.py \"%I\" \"%O."
-"csv\"\n"
+"python.exe C:\\Users\\username\\kicad\\my_python_script.py \"%I\" "
+"\"%O.csv\"\n"
 "```\n"
 "\n"
 "On Linux, if the desired generator script for a CSV BOM is `/home/username/"
@@ -13172,12 +13172,12 @@ msgstr ""
 "다.\n"
 "\n"
 "```\n"
-"python.exe C:\\Users\\username\\kicad\\my_python_script.py \"%I\" \"%O."
-"csv\"\n"
+"python.exe C:\\Users\\username\\kicad\\my_python_script.py \"%I\" "
+"\"%O.csv\"\n"
 "```\n"
 "\n"
-"Linux에서 CSV BOM용 생성 스크립트가 `/home/username/kicad/my_python_script."
-"py`인 경우 명령줄은 다음과 같습니다.\n"
+"Linux에서 CSV BOM용 생성 스크립트가 `/home/username/kicad/"
+"my_python_script.py`인 경우 명령줄은 다음과 같습니다.\n"
 "\n"
 "```\n"
 "python /home/username/kicad/my_python_script.py \"%I\" \"%O.csv\"\n"
@@ -14572,7 +14572,7 @@ msgstr "문법 도움말 창 표시"
 #: eeschema/widgets/sch_properties_panel.cpp:436
 #: pcbnew/dialogs/dialog_footprint_properties_base.cpp:27
 #: pcbnew/dialogs/dialog_footprint_properties_fp_editor_base.cpp:27
-#: pcbnew/footprint.cpp:4965 pcbnew/widgets/pcb_properties_panel.cpp:414
+#: pcbnew/footprint.cpp:4972 pcbnew/widgets/pcb_properties_panel.cpp:414
 msgid "Fields"
 msgstr "필드"
 
@@ -15157,7 +15157,7 @@ msgstr "전원 심볼로서 심볼 생성"
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:209
 #: pcbnew/dialogs/dialog_footprint_properties_base.cpp:206
 #: pcbnew/dialogs/dialog_footprint_properties_fp_editor_base.cpp:168
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:846
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:919
 #: pcbnew/drc/drc_test_provider_schematic_parity.cpp:197
 msgid "Exclude from bill of materials"
 msgstr "BOM에서 제외"
@@ -15424,7 +15424,8 @@ msgstr "시뮬레이션에서 제외"
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:219
 #: pcbnew/dialogs/dialog_footprint_properties_base.cpp:203
 #: pcbnew/dialogs/dialog_footprint_properties_fp_editor_base.cpp:165
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:842
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:915
+#: pcbnew/drc/drc_test_provider_schematic_parity.cpp:210
 msgid "Exclude from position files"
 msgstr "부품 배치 파일에서 제외"
 
@@ -16414,7 +16415,7 @@ msgstr ""
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:224
 #: pcbnew/dialogs/dialog_footprint_properties_base.cpp:209
 #: pcbnew/dialogs/dialog_footprint_properties_fp_editor_base.cpp:171
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:850
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:923
 #: pcbnew/drc/drc_test_provider_schematic_parity.cpp:184
 msgid "Do not populate"
 msgstr "부착하지 않음"
@@ -17180,6 +17181,7 @@ msgid "Code"
 msgstr "코드"
 
 #: eeschema/dialogs/dialog_sim_model_base.cpp:226
+#, c++-format
 msgid "Save {} in Value field as \"{}\""
 msgstr "값 필드에 {}을(를) \"{}\"로 저장"
 
@@ -19312,19 +19314,19 @@ msgid "'%s' is not a valid footprint identifier"
 msgstr "'%s'은(는) 유효한 풋프린트 식별자가 아닙니다"
 
 #: eeschema/erc/erc.cpp:1935
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:1117
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:1213
 #, c-format
 msgid "The current configuration does not include the footprint library '%s'"
 msgstr "현재 구성에 풋프린트 라이브러리 '%s'이(가) 포함되어 있지 않습니다"
 
 #: eeschema/erc/erc.cpp:1944
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:1131
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:1227
 #, c-format
 msgid "The footprint library '%s' is not enabled in the current configuration"
 msgstr "풋프린트 라이브러리 '%s'이(가) 현재 구성에서 활성화되어 있지 않습니다"
 
 #: eeschema/erc/erc.cpp:1953
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:1182
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:1278
 #, c-format
 msgid "Footprint '%s' not found in library '%s'"
 msgstr "풋프린트 '%s'을(를) 라이브러리 '%s'에서 찾을 수 없습니다"
@@ -20018,7 +20020,7 @@ msgid "Unit count differs."
 msgstr "단위 수가 다릅니다."
 
 #: eeschema/lib_symbol.cpp:2309
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:963
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:1040
 msgid "Graphic item count differs."
 msgstr "그래픽 항목 수가 다름."
 
@@ -20430,7 +20432,7 @@ msgstr "자유"
 #: eeschema/pin_type.cpp:91 eeschema/sch_pin.cpp:1981
 #: pcbnew/dialogs/dialog_footprint_properties_base.cpp:188
 #: pcbnew/dialogs/dialog_footprint_properties_fp_editor_base.cpp:153
-#: pcbnew/footprint.cpp:1728 pcbnew/footprint.cpp:4908
+#: pcbnew/footprint.cpp:1728 pcbnew/footprint.cpp:4915
 msgid "Unspecified"
 msgstr "지정하지 않음"
 
@@ -22452,7 +22454,7 @@ msgstr "회로도 규칙 영역"
 
 #: eeschema/sch_rule_area.cpp:484 eeschema/sch_sheet.cpp:2163
 #: eeschema/sch_symbol.cpp:1495 eeschema/sch_symbol.cpp:4042
-#: pcbnew/footprint.cpp:4999 pcbnew/widgets/pcb_properties_panel.cpp:605
+#: pcbnew/footprint.cpp:5006 pcbnew/widgets/pcb_properties_panel.cpp:605
 #: pcbnew/widgets/pcb_properties_panel.cpp:619
 #: pcbnew/widgets/pcb_properties_panel.cpp:717
 msgid "Exclude From Bill of Materials"
@@ -22460,7 +22462,7 @@ msgstr "BOM에서 제외"
 
 #: eeschema/sch_rule_area.cpp:489 eeschema/sch_sheet.cpp:2167
 #: eeschema/sch_symbol.cpp:1497 eeschema/sch_symbol.cpp:4054
-#: eeschema/tools/sch_actions.cpp:1103 pcbnew/footprint.cpp:5002
+#: eeschema/tools/sch_actions.cpp:1103 pcbnew/footprint.cpp:5009
 #: pcbnew/widgets/pcb_properties_panel.cpp:604
 #: pcbnew/widgets/pcb_properties_panel.cpp:617
 #: pcbnew/widgets/pcb_properties_panel.cpp:712
@@ -22604,7 +22606,7 @@ msgid "Hierarchical Sheet Pin '%s'"
 msgstr "계층 시트 핀 '%s'"
 
 #: eeschema/sch_symbol.cpp:1496 eeschema/sch_symbol.cpp:4050
-#: pcbnew/footprint.cpp:4996 pcbnew/widgets/pcb_properties_panel.cpp:606
+#: pcbnew/footprint.cpp:5003 pcbnew/widgets/pcb_properties_panel.cpp:606
 #: pcbnew/widgets/pcb_properties_panel.cpp:621
 #: pcbnew/widgets/pcb_properties_panel.cpp:722
 msgid "Exclude From Position Files"
@@ -22653,12 +22655,12 @@ msgid "Mirror Y"
 msgstr "미러 Y"
 
 #: eeschema/sch_symbol.cpp:3974 eeschema/widgets/search_handlers.cpp:171
-#: pcbnew/footprint.cpp:4973 pcbnew/widgets/search_handlers.cpp:145
+#: pcbnew/footprint.cpp:4980 pcbnew/widgets/search_handlers.cpp:145
 msgid "Library Link"
 msgstr "라이브러리 링크"
 
 #: eeschema/sch_symbol.cpp:3978 eeschema/widgets/search_handlers.cpp:172
-#: pcbnew/footprint.cpp:4976 pcbnew/plot_board_layers.cpp:206
+#: pcbnew/footprint.cpp:4983 pcbnew/plot_board_layers.cpp:206
 #: pcbnew/widgets/search_handlers.cpp:146
 msgid "Library Description"
 msgstr "라이브러리 설명"
@@ -23068,8 +23070,8 @@ msgid ""
 "    </tr>\n"
 "    <tr>\n"
 "        <th>Bus Definition</th>\n"
-"        <th>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"
-"&nbsp;&nbsp;&nbsp;</th>\n"
+"        <th>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"
+"</th>\n"
 "        <th>Resultant Nets</th>\n"
 "    </tr>\n"
 "    <tr>\n"
@@ -23120,9 +23122,9 @@ msgid ""
 "        <td>&nbsp;<br><samp>MEM{D_{[1..2]} ~{LATCH}}</samp></td>\n"
 "        <td></td>\n"
 "        <td> <samp>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<sub>&nbsp;</sub>&nbsp; "
-"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<sub>&nbsp;</sub>&nbsp; &nbsp;&nbsp;&nbsp;"
-"&nbsp;<u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u></samp><br> <samp>MEM.D<sub>1</"
-"sub>, MEM.D<sub>2</sub>, MEM.LATCH</samp> </td>\n"
+"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<sub>&nbsp;</sub>&nbsp; "
+"&nbsp;&nbsp;&nbsp;&nbsp;<u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u></samp><br> "
+"<samp>MEM.D<sub>1</sub>, MEM.D<sub>2</sub>, MEM.LATCH</samp> </td>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td><br></td>\n"
@@ -23469,8 +23471,8 @@ msgstr ""
 "    </tr>\n"
 "    <tr>\n"
 "        <th>버스 정의</th>\n"
-"        <th>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"
-"&nbsp;&nbsp;&nbsp;</th>\n"
+"        <th>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"
+"</th>\n"
 "        <th>생성되는 네트</th>\n"
 "    </tr>\n"
 "    <tr>\n"
@@ -23521,9 +23523,9 @@ msgstr ""
 "        <td>&nbsp;<br><samp>MEM{D_{[1..2]} ~{LATCH}}</samp></td>\n"
 "        <td></td>\n"
 "        <td> <samp>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<sub>&nbsp;</sub>&nbsp; "
-"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<sub>&nbsp;</sub>&nbsp; &nbsp;&nbsp;&nbsp;"
-"&nbsp;<u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u></samp><br> <samp>MEM.D<sub>1</"
-"sub>, MEM.D<sub>2</sub>, MEM.LATCH</samp> </td>\n"
+"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<sub>&nbsp;</sub>&nbsp; "
+"&nbsp;&nbsp;&nbsp;&nbsp;<u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u></samp><br> "
+"<samp>MEM.D<sub>1</sub>, MEM.D<sub>2</sub>, MEM.LATCH</samp> </td>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td><br></td>\n"
@@ -24389,8 +24391,8 @@ msgstr "임시 출력 파일을 생성하는 동안 오류가 발생됨"
 
 #: eeschema/sim/kibis/kibis.cpp:851
 msgid ""
-"Kibis does not support DUT values yet. https://ibis.org/summits/nov16a/chen."
-"pdf"
+"Kibis does not support DUT values yet. https://ibis.org/summits/nov16a/"
+"chen.pdf"
 msgstr ""
 "Kibis는 아직 DUT 값을 지원하지 않습니다. https://ibis.org/summits/nov16a/"
 "chen.pdf"
@@ -28929,7 +28931,7 @@ msgstr "레이어 선택: %s"
 #: pcbnew/dialogs/panel_setup_zone_hatch_offsets_base.cpp:44
 #: pcbnew/dialogs/panel_zone_properties_base.cpp:286
 #: pcbnew/drc/rule_editor/panel_drc_rule_editor_base.cpp:154
-#: pcbnew/footprint.cpp:4954 pcbnew/footprint.cpp:4958
+#: pcbnew/footprint.cpp:4961 pcbnew/footprint.cpp:4965
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2151
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2681
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2683 pcbnew/pad.cpp:1808
@@ -29467,7 +29469,7 @@ msgid "Clear Recent Job Files"
 msgstr "최근 작업 파일 지우기"
 
 #: gerbview/gerbview_frame.cpp:97
-#: resources/linux/launchers/org.kicad.gerbview.desktop.in:11
+#: resources/linux/launchers/org.kicad.gerbview.desktop.in:10
 msgid "KiCad Gerber Viewer"
 msgstr "KiCad 거버 뷰어"
 
@@ -39908,8 +39910,8 @@ msgstr "솔더 페이스트 클리어런스:"
 #: pcbnew/dialogs/dialog_footprint_properties_fp_editor_base.cpp:375
 msgid ""
 "Local solder paste clearance for this footprint.\n"
-"Enter an absolute value (e.g., -0.1mm), a percentage (e.g., -5%), or both (e."
-"g., -0.1mm - 5%).\n"
+"Enter an absolute value (e.g., -0.1mm), a percentage (e.g., -5%), or both "
+"(e.g., -0.1mm - 5%).\n"
 "If blank, the global value is used."
 msgstr ""
 "이 풋프린트의 로컬 솔더 페이스트 클리어런스.\n"
@@ -40021,7 +40023,7 @@ msgstr "풋프린트 유형:"
 
 #: pcbnew/dialogs/dialog_footprint_properties_base.cpp:188
 #: pcbnew/dialogs/dialog_footprint_properties_fp_editor_base.cpp:153
-#: pcbnew/footprint.cpp:1726 pcbnew/footprint.cpp:4906
+#: pcbnew/footprint.cpp:1726 pcbnew/footprint.cpp:4913
 msgid "Through hole"
 msgstr "스루홀"
 
@@ -40032,13 +40034,13 @@ msgstr "스루홀"
 #: pcbnew/dialogs/dialog_fp_edit_pad_table.cpp:435
 #: pcbnew/dialogs/dialog_fp_edit_pad_table.cpp:642
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:39 pcbnew/footprint.cpp:1723
-#: pcbnew/footprint.cpp:4907 pcbnew/pad.cpp:2098 pcbnew/pad.cpp:3212
+#: pcbnew/footprint.cpp:4914 pcbnew/pad.cpp:2098 pcbnew/pad.cpp:3212
 msgid "SMD"
 msgstr "SMD"
 
 #: pcbnew/dialogs/dialog_footprint_properties_base.cpp:200
 #: pcbnew/dialogs/dialog_footprint_properties_fp_editor_base.cpp:162
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:838
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:911
 msgid "Not in schematic"
 msgstr "회로도에 없음"
 
@@ -40103,7 +40105,7 @@ msgstr ""
 
 #: pcbnew/dialogs/dialog_footprint_properties_base.cpp:299
 #: pcbnew/dialogs/dialog_footprint_properties_fp_editor_base.cpp:365
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:831
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:904
 msgid "Allow bridged solder mask apertures between pads"
 msgstr "패드 사이에 브리지 솔더 마스크 구멍 허용"
 
@@ -40115,8 +40117,8 @@ msgstr "패드 사이에 브리지 솔더 마스크 구멍 허용"
 #: pcbnew/dialogs/panel_setup_mask_and_paste_base.cpp:157
 msgid ""
 "Solder paste clearance relative to pad size.\n"
-"Enter an absolute value (e.g., -0.1mm), a percentage (e.g., -5%), or both (e."
-"g., -0.1mm - 5%).\n"
+"Enter an absolute value (e.g., -0.1mm), a percentage (e.g., -5%), or both "
+"(e.g., -0.1mm - 5%).\n"
 "This value can be superseded by local values for a footprint or a pad."
 msgstr ""
 "패드 크기에 대한 솔더 페이스트 클리어런스.\n"
@@ -40172,7 +40174,7 @@ msgstr ""
 
 #: pcbnew/dialogs/dialog_footprint_properties_base.h:120
 #: pcbnew/dialogs/dialog_footprint_properties_fp_editor_base.h:133
-#: pcbnew/footprint.cpp:4971
+#: pcbnew/footprint.cpp:4978
 msgid "Footprint Properties"
 msgstr "풋프린트 속성"
 
@@ -41652,7 +41654,7 @@ msgid "Sheet Path"
 msgstr "시트 경로"
 
 #: pcbnew/dialogs/dialog_multichannel_generate_rule_areas.cpp:91
-#: pcbnew/footprint.cpp:2266 pcbnew/footprint.cpp:4984 pcbnew/zone.cpp:2022
+#: pcbnew/footprint.cpp:2266 pcbnew/footprint.cpp:4991 pcbnew/zone.cpp:2022
 msgid "Component Class"
 msgstr "컴포넌트 유형"
 
@@ -41973,8 +41975,8 @@ msgstr "패드 도구 추가를 위한 기본 패드 속성"
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:1030
 msgid ""
 "Local solder paste clearance for this pad.\n"
-"Enter an absolute value (e.g., -0.1mm), a percentage (e.g., -5%), or both (e."
-"g., -0.1mm - 5%).\n"
+"Enter an absolute value (e.g., -0.1mm), a percentage (e.g., -5%), or both "
+"(e.g., -0.1mm - 5%).\n"
 "If blank, the footprint or global value is used."
 msgstr ""
 "이 패드의 로컬 솔더 페이스트 클리어런스.\n"
@@ -45333,8 +45335,8 @@ msgid ""
 "| Checks the width of annular rings on vias."
 "<br>                                                                                                                                                                                                                                                                                                                                                                                                          "
 "|\n"
-"| `assertion`               | \"&lt;"
-"expression>\"                                                                                                     "
+"| `assertion`               | "
+"\"&lt;expression>\"                                                                                                     "
 "| Checks the given expression."
 "<br>                                                                                                                                                                                                                                                                                                                                                                                                                        "
 "|\n"
@@ -45594,8 +45596,8 @@ msgstr ""
 "| Checks the width of annular rings on vias."
 "<br>                                                                                                                                                                                                                                                                                                                                                                                                          "
 "|\n"
-"| `assertion`               | \"&lt;"
-"expression>\"                                                                                                     "
+"| `assertion`               | "
+"\"&lt;expression>\"                                                                                                     "
 "| Checks the given expression."
 "<br>                                                                                                                                                                                                                                                                                                                                                                                                                        "
 "|\n"
@@ -45973,8 +45975,8 @@ msgid ""
 "\n"
 "Many properties of objects are available for testing in custom rule "
 "expressions. See the full documentation at [https://docs.kicad.org](https://"
-"go.kicad.org/docs/GetMajorMinorVersion/en/pcbnew/pcbnew."
-"html#custom_design_rules) for the complete list.\n"
+"go.kicad.org/docs/GetMajorMinorVersion/en/pcbnew/"
+"pcbnew.html#custom_design_rules) for the complete list.\n"
 "<br><br><br>\n"
 "\n"
 msgstr ""
@@ -46348,13 +46350,13 @@ msgid ""
 "\n"
 "    (rule \"Distance between Vias of Different Nets\"\n"
 "        (constraint hole_to_hole (min 0.254mm))\n"
-"        (condition \"A.Type == 'Via' && B.Type == 'Via' && A.Net != B."
-"Net\"))\n"
+"        (condition \"A.Type == 'Via' && B.Type == 'Via' && A.Net != "
+"B.Net\"))\n"
 "\n"
 "    (rule \"Clearance between Pads of Different Nets\"\n"
 "        (constraint clearance (min 3.0mm))\n"
-"        (condition \"A.Type == 'Pad' && B.Type == 'Pad' && A.Net != B."
-"Net\"))\n"
+"        (condition \"A.Type == 'Pad' && B.Type == 'Pad' && A.Net != "
+"B.Net\"))\n"
 "\n"
 "\n"
 "    (rule \"Via Hole to Track Clearance\"\n"
@@ -46508,13 +46510,13 @@ msgstr ""
 "\n"
 "    (rule \"Distance between Vias of Different Nets\"\n"
 "        (constraint hole_to_hole (min 0.254mm))\n"
-"        (condition \"A.Type == 'Via' && B.Type == 'Via' && A.Net != B."
-"Net\"))\n"
+"        (condition \"A.Type == 'Via' && B.Type == 'Via' && A.Net != "
+"B.Net\"))\n"
 "\n"
 "    (rule \"Clearance between Pads of Different Nets\"\n"
 "        (constraint clearance (min 3.0mm))\n"
-"        (condition \"A.Type == 'Pad' && B.Type == 'Pad' && A.Net != B."
-"Net\"))\n"
+"        (condition \"A.Type == 'Pad' && B.Type == 'Pad' && A.Net != "
+"B.Net\"))\n"
 "\n"
 "\n"
 "    (rule \"Via Hole to Track Clearance\"\n"
@@ -47001,7 +47003,7 @@ msgstr ""
 "영역과의 패드 연결 유형 기본값입니다.\n"
 "이 설정은 지역 패드 설정에 의해 재정의될 수 있습니다"
 
-#: pcbnew/dialogs/panel_zone_properties_base.cpp:106 pcbnew/footprint.cpp:4917
+#: pcbnew/dialogs/panel_zone_properties_base.cpp:106 pcbnew/footprint.cpp:4924
 #: pcbnew/pad.cpp:3286 pcbnew/zone.cpp:1992
 msgid "Thermal reliefs"
 msgstr "서멀 릴리프"
@@ -48152,390 +48154,395 @@ msgstr "(%s 최소 값 %s; 실제 값 %s)"
 msgid "Pad %s"
 msgstr "패드 %s"
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:259
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:317
 #, c-format
 msgid "%s has clearance override."
 msgstr "%s에 공간거리 재정의가 있음."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:266
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:324
 #, c-format
 msgid "%s has solder mask expansion override."
 msgstr "%s 에 솔더 마스크 확장 재정의가 있음."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:274
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:281
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:332
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:339
 #, c-format
 msgid "%s has solder paste clearance override."
 msgstr "%s에 솔더 페이스트 공간거리 재정의가 있음."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:288
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:346
 #, c-format
 msgid "%s has zone connection override."
 msgstr "%s에 영역 연결 재정의가 있음."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:295
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:353
 #, c-format
 msgid "%s has thermal relief gap override."
 msgstr "%s에 열 분산 간격 재정의가 적용됨."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:302
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:360
 #, c-format
 msgid "%s has thermal relief spoke width override."
 msgstr "%s에 열 분산 스포크 너비 재정의가 적용됨."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:308
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:366
 #, c-format
 msgid "%s has thermal relief spoke angle override."
 msgstr "%s에 열 분산 스포크 각도 재정의가 적용됨."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:314
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:372
 #, c-format
 msgid "%s has zone knockout setting override."
 msgstr "%s에 영역 녹아웃 설정 재정의가 있음."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:326
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:384
 #, c-format
 msgid "%s pad to die length differs."
 msgstr "%s 패드에서 다이의 길이가 다릅니다."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:328
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:500
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:386
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:558
 #, c-format
 msgid "%s position differs."
 msgstr "%s 위치가 다름."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:331
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:389
 #, c-format
 msgid "%s has different numbers."
 msgstr "%s의 숫자가 다릅니다."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:355
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:638
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:413
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:706
 #, c-format
 msgid "%s layers differ."
 msgstr "%s 레이어가 다름."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:361
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:419
 #, c-format
 msgid "%s pad type differs."
 msgstr "%s 패드 유형이 다름."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:363
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:421
 #, c-format
 msgid "%s fabrication property differs."
 msgstr "%s 제작 속성이 다름."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:368
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:426
 #, c-format
 msgid "%s orientation differs."
 msgstr "%s 방향이 다름."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:379
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:437
 #, c-format
 msgid "%s pad shape type differs on layer %s."
 msgstr "%s 패드 모양 유형이 %s 레이어에서 다릅니다."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:384
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:442
 #, c-format
 msgid "%s size differs on layer %s."
 msgstr "크기 %s가 레이어 %s에서 다릅니다."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:389
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:447
 #, c-format
 msgid "%s trapezoid delta differs on layer %s."
 msgstr "%s 사다리꼴 델타가 %s 레이어에서 다릅니다."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:397
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:455
 #, c-format
 msgid "%s rounded corners differ on layer %s."
 msgstr "%s 둥근 모서리가 %s 레이어에서 다릅니다."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:406
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:464
 #, c-format
 msgid "%s chamfered corner sizes differ on layer %s."
 msgstr "%s 모따기 모서리 크기가 %s 레이어에서 다릅니다."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:412
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:470
 #, c-format
 msgid "%s chamfered corners differ on layer %s."
 msgstr "%s 모따기 모서리가 %s 레이어에서 다릅니다."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:418
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:476
 #, c-format
 msgid "%s shape offset from hole differs on layer %s."
 msgstr "홀에서 %s 모양 오프셋이 %s 레이어에서 다릅니다."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:424
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:482
 #, c-format
 msgid "%s drill shape differs."
 msgstr "%s 드릴 모양이 다름."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:426
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:484
 #, c-format
 msgid "%s drill size differs."
 msgstr "%s 드릴 크기가 다름."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:477
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:535
 #, c-format
 msgid "%s shape primitives differ on layer %s."
 msgstr "%s 셰이프 원소가 %s 레이어에서 다릅니다."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:497
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:555
 #, c-format
 msgid "%s text differs."
 msgstr "%s 텍스트가 다릅니다."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:503
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:561
 #, c-format
 msgid "%s width differs."
 msgstr "%s 너비가 다릅니다."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:505
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:563
 #, c-format
 msgid "%s height differs."
 msgstr "%s 높이가 다릅니다."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:508
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:566
 #, c-format
 msgid "%s text size differs."
 msgstr "%s 텍스트 크기가 다릅니다."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:511
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:569
 #, c-format
 msgid "%s code differs."
 msgstr "%s 코드가 다릅니다."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:513
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:571
 #, c-format
 msgid "%s error correction level differs."
 msgstr "%s 오류 정정 레벨이 다릅니다."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:605
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:673
 #, c-format
 msgid "%s corner smoothing setting differs."
 msgstr "%s 모서리 다듬기 설정이 다름."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:607
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:675
 #, c-format
 msgid "%s corner smoothing radius differs."
 msgstr "%s 모서리 다듬기 반경이 다름."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:609
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:677
 #, c-format
 msgid "%s name differs."
 msgstr "%s 이름이 다릅니다."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:611
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:679
 #, c-format
 msgid "%s priority differs."
 msgstr "%s 우선 순위가 다릅니다."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:614
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:682
 #, c-format
 msgid "%s keep-out property differs."
 msgstr "%s 금지 속성이 다릅니다."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:616
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:684
 #, c-format
 msgid "%s keep out zone fill setting differs."
 msgstr "%s 금지영역 채움 설정이 다릅니다."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:618
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:686
 #, c-format
 msgid "%s keep out footprints setting differs."
 msgstr "%s 부품자리 금지 설정이 다릅니다."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:620
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:688
 #, c-format
 msgid "%s keep out pads setting differs."
 msgstr "%s 패드 차단 설정이 다릅니다."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:622
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:690
 #, c-format
 msgid "%s keep out tracks setting differs."
 msgstr "%s 트랙 금지 설정이 다름."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:624
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:692
 #, c-format
 msgid "%s keep out vias setting differs."
 msgstr "%s 비아 금지 설정이 다릅니다."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:647
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:715
 #, c-format
 msgid "%s pad connection property differs."
 msgstr "%s 패드 연결 속성이 다릅니다."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:649
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:717
 #, c-format
 msgid "%s local clearance differs."
 msgstr "%s 지역 공간거리가 다름."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:651
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:719
 #, c-format
 msgid "%s thermal relief gap differs."
 msgstr "%s 방열 간격이 다릅니다."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:653
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:721
 #, c-format
 msgid "%s thermal relief spoke width differs."
 msgstr "%s 열 분산 스포크 너비가 다름."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:656
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:724
 #, c-format
 msgid "%s min thickness differs."
 msgstr "%s 최소 두께가 다릅니다."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:659
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:727
 #, c-format
 msgid "%s remove islands setting differs."
 msgstr "%s 아일랜드 제거 설정이 다릅니다."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:661
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:729
 #, c-format
 msgid "%s minimum island size setting differs."
 msgstr "%s 최소 아일랜드 크기 설정이 다릅니다."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:664
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:732
 #, c-format
 msgid "%s fill type differs."
 msgstr "%s 채움 유형이 다릅니다."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:666
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:734
 #, c-format
 msgid "%s hatch width differs."
 msgstr "%s 해치 너비가 다릅니다."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:668
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:736
 #, c-format
 msgid "%s hatch gap differs."
 msgstr "%s 해치 간격이 다릅니다."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:670
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:738
 #, c-format
 msgid "%s hatch orientation differs."
 msgstr "%s 해치 방향이 다름."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:672
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:740
 #, c-format
 msgid "%s hatch smoothing level differs."
 msgstr "%s 해치 다듬기 수준이 다름."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:674
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:742
 #, c-format
 msgid "%s hatch smoothing amount differs."
 msgstr "%s 해치 다듬기 양이 다름."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:676
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:744
 #, c-format
 msgid "%s minimum hatch hole setting differs."
 msgstr "%s 최소 해치 홀 설정이 다름."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:682
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:750
 #, c-format
 msgid "%s outline corner count differs."
 msgstr "%s 외곽선 모서리 개수가 다름."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:709
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:777
 #, c-format
 msgid "%s corners differ."
 msgstr "%s 모서리가 다릅니다."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:726
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:794
 msgid "Footprint stackup mode differs."
 msgstr "풋프린트 스택업 모드가 다릅니다."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:732
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:800
 msgid "Footprint layers differ."
 msgstr "풋프린트 레이어가 다릅니다."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:764
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:832
 #, c-format
 msgid "Footprint has %lu layers not on board: %s"
 msgstr "풋프린트에 기판에 없는 레이어가 %lu개 있습니다: %s"
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:775
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:843
 #, c-format
 msgid "Board has %lu copper layers not in footprint: %s"
 msgstr "기판에 풋프린트에 없는 구리 레이어가 %lu개 있습니다: %s"
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:827
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:900
 msgid "Footprint types differ."
 msgstr "풋프린트 유형이 다름."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:830
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:837
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:841
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:845
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:849
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:903
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:910
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:914
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:918
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:922
 #, c-format
 msgid "'%s' settings differ."
 msgstr "'%s' 설정이 다름."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:859
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:932
 msgid "Footprint stackup differs."
 msgstr "풋프린트 스택업이 다릅니다."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:877
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:950
 msgid "Pad clearance overridden."
 msgstr "패드 공간거리가 재정의 됨."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:884
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:957
 msgid "Solder mask expansion overridden."
 msgstr "솔더 마스크 확장 재정의."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:892
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:965
 msgid "Solder paste absolute clearance overridden."
 msgstr "솔더 페이스트 절대 공간거리가 재정의 됨."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:899
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:972
 msgid "Solder paste relative clearance overridden."
 msgstr "솔더 페이스트 상대 공간거리가 재정의 됨."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:906
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:979
 msgid "Zone connection overridden."
 msgstr "영역 연결이 재정의됨."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:911
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:916
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:984
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:989
 msgid "Net tie pad groups differ."
 msgstr "네트 타이 패드 그룹이 다릅니다."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:977
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:1017
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:1062
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:1104
 #, c-format
 msgid "%s differs."
 msgstr "%s는 다릅니다."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:1003
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:1090
 msgid "Barcode count differs."
 msgstr "바코드 수가 다릅니다."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:1030
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:1117
 msgid "Pad count differs."
 msgstr "패드 개수가 다름."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:1051
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:1140
 msgid "Rule area count differs."
 msgstr "규칙 영역 개수가 다름."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:1070
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:1159
 msgid "No project loaded, skipping library parity tests."
 msgstr "로드된 프로젝트가 없습니다. 라이브러리 패리티 테스트를 건너뜁니다."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:1074
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:1163
 msgid "Loading footprint library table..."
 msgstr "풋프린트 라이브러리 테이블 로드 중..."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:1084
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:1172
+#, fuzzy
+msgid "No footprint library manager available, skipping library parity tests."
+msgstr "로드된 프로젝트가 없습니다. 라이브러리 패리티 테스트를 건너뜁니다."
+
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:1180
 msgid "Checking board footprints against library..."
 msgstr "라이브러리에 대한 보드 풋프린트 확인 중..."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:1145
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:1241
 #, c-format
 msgid "The footprint library '%s' was not found at '%s'"
 msgstr "풋프린트 라이브러리 '%s'을(를) '%s'에서 찾을 수 없습니다"
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:1195
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:1291
 #, c-format
 msgid "Footprint '%s' does not match copy in library '%s'"
 msgstr "풋프린트 '%s'이(가) 라이브러리 '%s'의 사본과 일치하지 않습니다"
@@ -48665,40 +48672,41 @@ msgstr "%s이(가) 심볼의 풋프린트 필터(%s)와 일치하지 않습니�
 
 #: pcbnew/drc/drc_test_provider_schematic_parity.cpp:184
 #: pcbnew/drc/drc_test_provider_schematic_parity.cpp:197
+#: pcbnew/drc/drc_test_provider_schematic_parity.cpp:210
 #, c-format
 msgid "'%s' settings differ"
 msgstr "'%s' 설정이 다릅니다"
 
-#: pcbnew/drc/drc_test_provider_schematic_parity.cpp:246
+#: pcbnew/drc/drc_test_provider_schematic_parity.cpp:259
 #, c-format
 msgid "Missing symbol field '%s' in footprint"
 msgstr "풋프린트에 심볼 필드 '%s'이(가) 없습니다"
 
-#: pcbnew/drc/drc_test_provider_schematic_parity.cpp:256
+#: pcbnew/drc/drc_test_provider_schematic_parity.cpp:269
 #, c-format
 msgid "Field '%s' differs (PCB: '%s', Schematic: '%s')"
 msgstr "필드 '%s'이(가) 다릅니다 (PCB: '%s', 회로도: '%s')"
 
-#: pcbnew/drc/drc_test_provider_schematic_parity.cpp:286
+#: pcbnew/drc/drc_test_provider_schematic_parity.cpp:299
 msgid "No corresponding pin found in schematic"
 msgstr "회로도에서 대응하는 핀을 찾을 수 없습니다"
 
-#: pcbnew/drc/drc_test_provider_schematic_parity.cpp:296
+#: pcbnew/drc/drc_test_provider_schematic_parity.cpp:309
 #, c-format
 msgid "Pad missing net given by schematic (%s)"
 msgstr "패드에 회로도에서 지정한 네트(%s)가 없습니다"
 
-#: pcbnew/drc/drc_test_provider_schematic_parity.cpp:312
+#: pcbnew/drc/drc_test_provider_schematic_parity.cpp:325
 #, c-format
 msgid "Pad net (%s) doesn't match net given by schematic (%s)"
 msgstr "패드 네트(%s)가 회로도에서 지정한 네트(%s)와 일치하지 않습니다"
 
-#: pcbnew/drc/drc_test_provider_schematic_parity.cpp:345
+#: pcbnew/drc/drc_test_provider_schematic_parity.cpp:358
 #, c-format
 msgid "No pad found for pin %s in schematic"
 msgstr "회로도의 핀 %s에 해당하는 패드를 찾을 수 없습니다"
 
-#: pcbnew/drc/drc_test_provider_schematic_parity.cpp:380
+#: pcbnew/drc/drc_test_provider_schematic_parity.cpp:393
 msgid "Checking PCB to schematic parity..."
 msgstr "PCB와 회로도의 동일성 확인 중..."
 
@@ -49925,44 +49933,44 @@ msgstr "(네트 타이 패드 그룹에 알 수 없는 패드 번호 %s가 포�
 msgid "(pad %s appears in more than one net-tie pad group)"
 msgstr "(패드 %s는 하나 이상의 네트 타이 패드 그룹에 나타남)"
 
-#: pcbnew/footprint.cpp:4915 pcbnew/pad.cpp:3284 pcbnew/zone.cpp:1990
+#: pcbnew/footprint.cpp:4922 pcbnew/pad.cpp:3284 pcbnew/zone.cpp:1990
 msgid "Inherited"
 msgstr "상속"
 
-#: pcbnew/footprint.cpp:4919 pcbnew/pad.cpp:3288 pcbnew/zone.cpp:1994
+#: pcbnew/footprint.cpp:4926 pcbnew/pad.cpp:3288 pcbnew/zone.cpp:1994
 msgid "Thermal reliefs for PTH"
 msgstr "PTH용 단열판"
 
-#: pcbnew/footprint.cpp:4992
+#: pcbnew/footprint.cpp:4999
 #, fuzzy
 msgid "Footprint Type"
 msgstr "풋프린트 유형:"
 
-#: pcbnew/footprint.cpp:4994
+#: pcbnew/footprint.cpp:5001
 msgid "Not in Schematic"
 msgstr "회로도에 없음"
 
-#: pcbnew/footprint.cpp:5006 pcbnew/pad.cpp:3669
+#: pcbnew/footprint.cpp:5013 pcbnew/pad.cpp:3669
 msgid "Overrides"
 msgstr "재설정"
 
-#: pcbnew/footprint.cpp:5008
+#: pcbnew/footprint.cpp:5015
 msgid "Exempt From Courtyard Requirement"
 msgstr "부품자리 요구 사항 면제"
 
-#: pcbnew/footprint.cpp:5011 pcbnew/pad.cpp:3671
+#: pcbnew/footprint.cpp:5018 pcbnew/pad.cpp:3671
 msgid "Clearance Override"
 msgstr "공간거리 재정의"
 
-#: pcbnew/footprint.cpp:5015 pcbnew/pad.cpp:3679
+#: pcbnew/footprint.cpp:5022 pcbnew/pad.cpp:3679
 msgid "Solderpaste Margin Override"
 msgstr "솔더 페이스트 간격 재정의"
 
-#: pcbnew/footprint.cpp:5019 pcbnew/pad.cpp:3683
+#: pcbnew/footprint.cpp:5026 pcbnew/pad.cpp:3683
 msgid "Solderpaste Margin Ratio Override"
 msgstr "솔더 페이스트 간격 비율 재정의"
 
-#: pcbnew/footprint.cpp:5024 pcbnew/pad.cpp:3688
+#: pcbnew/footprint.cpp:5031 pcbnew/pad.cpp:3688
 msgid "Zone Connection Style"
 msgstr "영역 연결 스타일"
 
@@ -51301,8 +51309,8 @@ msgstr "심볼 '%s:%s' 처리 중입니다."
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:2166
 #, c-format
 msgid ""
-"Warning: %s footprint '%s' is missing a library name. Use the full 'Library:"
-"Footprint' format to avoid repeated update notifications."
+"Warning: %s footprint '%s' is missing a library name. Use the full "
+"'Library:Footprint' format to avoid repeated update notifications."
 msgstr ""
 "경고: %s 풋프린트 '%s'에 라이브러리 이름이 없습니다. 반복적인 업데이트 알림"
 "을 방지하려면 'Library:Footprint' 전체 형식을 사용하세요."
@@ -51881,7 +51889,7 @@ msgstr "+/-로 스위치"
 msgid "Edit Vertices"
 msgstr "꼭짓점 편집"
 
-#: pcbnew/pcb_base_frame.cpp:1258
+#: pcbnew/pcb_base_frame.cpp:1259
 msgid ""
 "The library containing the current footprint has changed.\n"
 "Do you want to reload the footprint?"
@@ -54347,8 +54355,8 @@ msgid ""
 "<i>Note that markup has precedence over variable expansion.</i>\n"
 "<p></p>\n"
 "<p><b>Footprint Cross-References:</b> Reference fields and pads on other "
-"footprints using <samp>${refdes:field}</samp> or <samp>${refdes:"
-"function(pad)}</samp> syntax.</p>\n"
+"footprints using <samp>${refdes:field}</samp> or <samp>$"
+"{refdes:function(pad)}</samp> syntax.</p>\n"
 "<p><b>Nested Variables:</b> Variables can contain other variables. Inner "
 "variables are expanded first. Maximum nesting depth: 10 levels.</p>\n"
 "<p><b>Error Messages:</b></p>\n"
@@ -54649,9 +54657,9 @@ msgstr ""
 "<p></p>\n"
 "<i>마크업이 변수 확장보다 우선합니다.</i>\n"
 "<p></p>\n"
-"<p><b>풋프린트 상호 참조:</b> <samp>${refdes:field}</samp> 또는 "
-"<samp>${refdes:function(pad)}</samp> 구문을 사용하여 다른 풋프린트의 참조 필"
-"드와 패드를 참조할 수 있습니다.</p>\n"
+"<p><b>풋프린트 상호 참조:</b> <samp>${refdes:field}</samp> 또는 <samp>$"
+"{refdes:function(pad)}</samp> 구문을 사용하여 다른 풋프린트의 참조 필드와 패"
+"드를 참조할 수 있습니다.</p>\n"
 "<p><b>중첩 변수:</b> 변수 안에 다른 변수를 포함할 수 있습니다. 내부 변수가 먼"
 "저 확장됩니다. 최대 중첩 깊이는 10단계입니다.</p>\n"
 "<p><b>오류 메시지:</b></p>\n"
@@ -56840,16 +56848,16 @@ msgstr "풋프린트에 데이터시트가 없음."
 msgid "No footprint problems found."
 msgstr "풋프린트 문제가 발견되지 않았습니다."
 
-#: pcbnew/tools/generator_tool.cpp:175
+#: pcbnew/tools/generator_tool.cpp:177
 msgid "Regenerate All"
 msgstr "전체 재생성"
 
-#: pcbnew/tools/generator_tool.cpp:182
+#: pcbnew/tools/generator_tool.cpp:184
 #, c-format
 msgid "Update %s"
 msgstr "업데이트 %s"
 
-#: pcbnew/tools/generator_tool.cpp:240
+#: pcbnew/tools/generator_tool.cpp:242
 msgid "Regenerate Selected"
 msgstr "선택 항목 재생성"
 
@@ -60776,93 +60784,101 @@ msgstr "PTH용 단열판"
 msgid "[INFO] load failed: %s"
 msgstr "[정보] 로드 실패: %s"
 
-#: resources/linux/launchers/org.kicad.bitmap2component.desktop.in:6
+#: resources/linux/launchers/org.kicad.bitmap2component.desktop.in:5
 msgid "bitmap2component;Bitmap;Converter;"
 msgstr "bitmap2component;Bitmap;Converter;"
 
-#: resources/linux/launchers/org.kicad.bitmap2component.desktop.in:12
+#: resources/linux/launchers/org.kicad.bitmap2component.desktop.in:11
 msgid "Bitmap to Component Converter"
 msgstr "비트맵을 부품으로 변환"
 
-#: resources/linux/launchers/org.kicad.bitmap2component.desktop.in:13
+#: resources/linux/launchers/org.kicad.bitmap2component.desktop.in:12
 msgid "Create a component from a bitmap for use with KiCad"
 msgstr "비트맵으로부터 KiCad용 부품 생성"
 
-#: resources/linux/launchers/org.kicad.eeschema.desktop.in:11
+#: resources/linux/launchers/org.kicad.eeschema.desktop.in:10
 msgid "KiCad Schematic Editor (Standalone)"
 msgstr "KiCad 회로도 편집기 (스탠드얼론)"
 
-#: resources/linux/launchers/org.kicad.eeschema.desktop.in:12
+#: resources/linux/launchers/org.kicad.eeschema.desktop.in:11
 msgid "Schematic Capture Tool"
 msgstr "회로도 캡쳐 도구"
 
-#: resources/linux/launchers/org.kicad.eeschema.desktop.in:13
+#: resources/linux/launchers/org.kicad.eeschema.desktop.in:12
 msgid "Standalone schematic editor for KiCad schematics"
 msgstr "KiCad 회로도용 스탠드얼론 회로도 편집기"
 
-#: resources/linux/launchers/org.kicad.eeschema.desktop.in:14
+#: resources/linux/launchers/org.kicad.eeschema.desktop.in:13
 msgid "eeschema"
 msgstr "eeschema"
 
-#: resources/linux/launchers/org.kicad.gerbview.desktop.in:12
+#: resources/linux/launchers/org.kicad.gerbview.desktop.in:11
 msgid "Gerber File Viewer"
 msgstr "거버 파일 뷰어"
 
-#: resources/linux/launchers/org.kicad.gerbview.desktop.in:13
+#: resources/linux/launchers/org.kicad.gerbview.desktop.in:12
 msgid "View Gerber files"
 msgstr "거버 파일 보기"
 
-#: resources/linux/launchers/org.kicad.gerbview.desktop.in:14
+#: resources/linux/launchers/org.kicad.gerbview.desktop.in:13
 msgid "gerbview;PCB;Gerber;"
 msgstr "gerbview;PCB;거버;"
 
-#: resources/linux/launchers/org.kicad.kicad.desktop.in:10
+#: resources/linux/launchers/org.kicad.kicad.desktop.in:9
 msgid "Projectmanager;"
 msgstr "프로젝트 관리자;"
 
-#: resources/linux/launchers/org.kicad.kicad.desktop.in:13
+#: resources/linux/launchers/org.kicad.kicad.desktop.in:12
 msgid "EDA Suite"
 msgstr "EDA 제품군"
 
-#: resources/linux/launchers/org.kicad.kicad.desktop.in:14
+#: resources/linux/launchers/org.kicad.kicad.desktop.in:13
 msgid "Suite of tools for schematic design and circuit board layout"
 msgstr "회로도 디자인 및 회로 기판 레이아웃을 위한 도구 모음"
 
-#: resources/linux/launchers/org.kicad.pcbcalculator.desktop.in:10
+#: resources/linux/launchers/org.kicad.pcbcalculator.desktop.in:9
 msgid "KiCad PCB Calculator"
 msgstr "KiCad PCB 계산기"
 
-#: resources/linux/launchers/org.kicad.pcbcalculator.desktop.in:11
+#: resources/linux/launchers/org.kicad.pcbcalculator.desktop.in:10
 msgid "PCB;Calculator;"
 msgstr "PCB;계산기;"
 
-#: resources/linux/launchers/org.kicad.pcbcalculator.desktop.in:12
+#: resources/linux/launchers/org.kicad.pcbcalculator.desktop.in:11
 msgid "PCB Calculator"
 msgstr "PCB 계산기"
 
-#: resources/linux/launchers/org.kicad.pcbcalculator.desktop.in:13
+#: resources/linux/launchers/org.kicad.pcbcalculator.desktop.in:12
 msgid "Calculator for various electronics-related computations"
 msgstr "여러 전자 관련 계산을 위한 계산기"
 
-#: resources/linux/launchers/org.kicad.pcbnew.desktop.in:5
+#: resources/linux/launchers/org.kicad.pcbnew.desktop.in:4
 msgid "pcbnew;PCB;Circuit;Layout;Design;Editor;Footprint;"
 msgstr "pcbnew;PCB;회로;레이아웃;디자인;편집기;풋프린트;"
 
-#: resources/linux/launchers/org.kicad.pcbnew.desktop.in:12
+#: resources/linux/launchers/org.kicad.pcbnew.desktop.in:11
 msgid "KiCad PCB Editor (Standalone)"
 msgstr "KiCad PCB 편집기 (독립실행)"
 
-#: resources/linux/launchers/org.kicad.pcbnew.desktop.in:13
+#: resources/linux/launchers/org.kicad.pcbnew.desktop.in:12
 msgid "PCB layout editor"
 msgstr "PCB 레이아웃 편집기"
 
-#: resources/linux/launchers/org.kicad.pcbnew.desktop.in:14
+#: resources/linux/launchers/org.kicad.pcbnew.desktop.in:13
 msgid "Standalone circuit board editor for KiCad boards"
 msgstr "KiCad 기판을 위한 스탠드얼론 회로 기판 편집기"
 
 #: resources/linux/metainfo/org.kicad.kicad.metainfo.xml.in:14
 msgid "An EDA suite for schematic and circuit board design"
 msgstr "회로도 및 회로 기판 설계를 위한 EDA 제품군"
+
+#: resources/linux/metainfo/org.kicad.kicad.metainfo.xml.in:35
+msgid "EDA"
+msgstr "EDA"
+
+#: resources/linux/metainfo/org.kicad.kicad.metainfo.xml.in:38
+msgid "Circuit board"
+msgstr "회로 기판"
 
 #: resources/linux/metainfo/org.kicad.kicad.metainfo.xml.in:50
 msgid ""
@@ -60952,12 +60968,6 @@ msgstr "경로 '%s'를 열거나 만들 수 없음."
 #, c-format
 #~ msgid "%s (%s)"
 #~ msgstr "%s (%s)"
-
-#~ msgid "EDA"
-#~ msgstr "EDA"
-
-#~ msgid "Circuit board"
-#~ msgstr "회로 기판"
 
 #, c-format
 #~ msgid "Symbol '%s.asy' not found"
@@ -61983,8 +61993,8 @@ msgstr "경로 '%s'를 열거나 만들 수 없음."
 #~ "    </tr>\n"
 #~ "    <tr>\n"
 #~ "        <th>Bus Definition</th>\n"
-#~ "        <th>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"
-#~ "&nbsp;&nbsp;&nbsp;</th>\n"
+#~ "        <th>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"
+#~ "</th>\n"
 #~ "        <th>Resultant Nets</th>\n"
 #~ "    </tr>\n"
 #~ "    <tr>\n"
@@ -62035,9 +62045,9 @@ msgstr "경로 '%s'를 열거나 만들 수 없음."
 #~ "        <td>&nbsp;<br><samp>MEM{D_{[1..2]} ~{LATCH}}</samp></td>\n"
 #~ "        <td></td>\n"
 #~ "        <td> <samp>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<sub>&nbsp;</sub>&nbsp; "
-#~ "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<sub>&nbsp;</sub>&nbsp; &nbsp;&nbsp;&nbsp;"
-#~ "&nbsp;<u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u></samp><br> <samp>MEM.D<sub>1</"
-#~ "sub>, MEM.D<sub>2</sub>, MEM.LATCH</samp> </td>\n"
+#~ "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<sub>&nbsp;</sub>&nbsp; "
+#~ "&nbsp;&nbsp;&nbsp;&nbsp;<u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u></samp><br> "
+#~ "<samp>MEM.D<sub>1</sub>, MEM.D<sub>2</sub>, MEM.LATCH</samp> </td>\n"
 #~ "    </tr>\n"
 #~ "    <tr>\n"
 #~ "        <td><br></td>\n"
@@ -62123,8 +62133,8 @@ msgstr "경로 '%s'를 열거나 만들 수 없음."
 #~ "    </tr>\n"
 #~ "    <tr>\n"
 #~ "        <th>버스 정의</th>\n"
-#~ "        <th>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"
-#~ "&nbsp;&nbsp;&nbsp;</th>\n"
+#~ "        <th>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"
+#~ "</th>\n"
 #~ "        <th>생성된 네트</th>\n"
 #~ "    </tr>\n"
 #~ "    <tr>\n"
@@ -62175,9 +62185,9 @@ msgstr "경로 '%s'를 열거나 만들 수 없음."
 #~ "        <td>&nbsp;<br><samp>MEM{D_{[1..2]} ~{LATCH}}</samp></td>\n"
 #~ "        <td></td>\n"
 #~ "        <td> <samp>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<sub>&nbsp;</sub>&nbsp; "
-#~ "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<sub>&nbsp;</sub>&nbsp; &nbsp;&nbsp;&nbsp;"
-#~ "&nbsp;<u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u></samp><br> <samp>MEM.D<sub>1</"
-#~ "sub>, MEM.D<sub>2</sub>, MEM.LATCH</samp> </td>\n"
+#~ "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<sub>&nbsp;</sub>&nbsp; "
+#~ "&nbsp;&nbsp;&nbsp;&nbsp;<u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u></samp><br> "
+#~ "<samp>MEM.D<sub>1</sub>, MEM.D<sub>2</sub>, MEM.LATCH</samp> </td>\n"
 #~ "    </tr>\n"
 #~ "    <tr>\n"
 #~ "        <td><br></td>\n"
@@ -66830,8 +66840,8 @@ msgstr "경로 '%s'를 열거나 만들 수 없음."
 #~ "\n"
 #~ "    (rule HV_unshielded\n"
 #~ "       (constraint clearance (min 2mm))\n"
-#~ "       (condition \"A.NetClass == 'HV' && !A."
-#~ "enclosedByArea('Shield*')\"))\n"
+#~ "       (condition \"A.NetClass == 'HV' && !A.enclosedByArea('Shield*')"
+#~ "\"))\n"
 #~ "\n"
 #~ "\n"
 #~ "    (rule heavy_thermals\n"
@@ -66963,13 +66973,13 @@ msgstr "경로 '%s'를 열거나 만들 수 없음."
 #~ "\n"
 #~ "    (rule \"Distance between Vias of Different Nets\"\n"
 #~ "        (constraint hole_to_hole (min 0.254mm))\n"
-#~ "        (condition \"A.Type == 'Via' && B.Type == 'Via' && A.Net != B."
-#~ "Net\"))\n"
+#~ "        (condition \"A.Type == 'Via' && B.Type == 'Via' && A.Net != "
+#~ "B.Net\"))\n"
 #~ "\n"
 #~ "    (rule \"Clearance between Pads of Different Nets\"\n"
 #~ "        (constraint clearance (min 3.0mm))\n"
-#~ "        (condition \"A.Type == 'Pad' && B.Type == 'Pad' && A.Net != B."
-#~ "Net\"))\n"
+#~ "        (condition \"A.Type == 'Pad' && B.Type == 'Pad' && A.Net != "
+#~ "B.Net\"))\n"
 #~ "\n"
 #~ "\n"
 #~ "    (rule \"Via Hole to Track Clearance\"\n"
@@ -67053,8 +67063,9 @@ msgstr "경로 '%s'를 열거나 만들 수 없음."
 #~ "\n"
 #~ "### Documentation\n"
 #~ "\n"
-#~ "For the full documentation see [https://docs.kicad.org](https://docs."
-#~ "kicad.org/GetMajorMinorVersion/en/pcbnew/pcbnew.html#custom_design_rules)."
+#~ "For the full documentation see [https://docs.kicad.org](https://"
+#~ "docs.kicad.org/GetMajorMinorVersion/en/pcbnew/"
+#~ "pcbnew.html#custom_design_rules)."
 #~ msgstr ""
 #~ "### 최상위 조항\n"
 #~ "\n"
@@ -67173,8 +67184,8 @@ msgstr "경로 '%s'를 열거나 만들 수 없음."
 #~ "\n"
 #~ "    (rule HV_unshielded\n"
 #~ "       (constraint clearance (min 2mm))\n"
-#~ "       (condition \"A.NetClass == 'HV' && !A."
-#~ "enclosedByArea('Shield*')\"))\n"
+#~ "       (condition \"A.NetClass == 'HV' && !A.enclosedByArea('Shield*')"
+#~ "\"))\n"
 #~ "\n"
 #~ "\n"
 #~ "    (rule heavy_thermals\n"
@@ -67297,13 +67308,13 @@ msgstr "경로 '%s'를 열거나 만들 수 없음."
 #~ "\n"
 #~ "    (rule \"Distance between Vias of Different Nets\"\n"
 #~ "        (constraint hole_to_hole (min 0.254mm))\n"
-#~ "        (condition \"A.Type == 'Via' && B.Type == 'Via' && A.Net != B."
-#~ "Net\"))\n"
+#~ "        (condition \"A.Type == 'Via' && B.Type == 'Via' && A.Net != "
+#~ "B.Net\"))\n"
 #~ "\n"
 #~ "    (rule \"Clearance between Pads of Different Nets\"\n"
 #~ "        (constraint clearance (min 3.0mm))\n"
-#~ "        (condition \"A.Type == 'Pad' && B.Type == 'Pad' && A.Net != B."
-#~ "Net\"))\n"
+#~ "        (condition \"A.Type == 'Pad' && B.Type == 'Pad' && A.Net != "
+#~ "B.Net\"))\n"
 #~ "\n"
 #~ "\n"
 #~ "    (rule \"Via Hole to Track Clearance\"\n"
@@ -68637,8 +68648,8 @@ msgstr "경로 '%s'를 열거나 만들 수 없음."
 #~ "\n"
 #~ "On Linux:\n"
 #~ "```\n"
-#~ "xsltproc -o \"%O.bom\" /usr/local/kicad/bin/plugins/netlist_form_pads-pcb."
-#~ "xsl \"%I\"\n"
+#~ "xsltproc -o \"%O.bom\" /usr/local/kicad/bin/plugins/netlist_form_pads-"
+#~ "pcb.xsl \"%I\"\n"
 #~ "```\n"
 #~ "\n"
 #~ "The above examples assume `xsltproc` is installed on your PC under "
@@ -68815,8 +68826,8 @@ msgstr "경로 '%s'를 열거나 만들 수 없음."
 #~ "\n"
 #~ "리눅스에서:\n"
 #~ "```\n"
-#~ "xsltproc -o \"%O.bom\" /usr/local/kicad/bin/plugins/netlist_form_pads-pcb."
-#~ "xsl \"%I\"\n"
+#~ "xsltproc -o \"%O.bom\" /usr/local/kicad/bin/plugins/netlist_form_pads-"
+#~ "pcb.xsl \"%I\"\n"
 #~ "```\n"
 #~ "\n"
 #~ "위의 예시는 `xsltproc`이 사용자의 PC 내부 Windows 하위에 설치되어 있고, "

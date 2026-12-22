@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: KiCad\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 16:09+0300\n"
+"POT-Creation-Date: 2026-12-21 17:50-0800\n"
 "PO-Revision-Date: 2026-04-24 16:25+0000\n"
 "Last-Translator: Anonymous <noreply@weblate.org>\n"
 "Language-Team: Danish <https://hosted.weblate.org/projects/kicad/v10/da/>\n"
@@ -1767,7 +1767,7 @@ msgid "Image Converter"
 msgstr "Billedkonverter"
 
 #: bitmap2component/bitmap2cmp_frame.cpp:156
-#: resources/linux/launchers/org.kicad.bitmap2component.desktop.in:11
+#: resources/linux/launchers/org.kicad.bitmap2component.desktop.in:10
 msgid "KiCad Image Converter"
 msgstr "KiCad-billedkonverter"
 
@@ -2281,7 +2281,7 @@ msgid "&No"
 msgstr "&Nej"
 
 #: common/design_block_io.cpp:68
-#: resources/linux/launchers/org.kicad.kicad.desktop.in:12
+#: resources/linux/launchers/org.kicad.kicad.desktop.in:11
 #: resources/linux/metainfo/org.kicad.kicad.metainfo.xml.in:7
 msgid "KiCad"
 msgstr "KiCad"
@@ -2415,7 +2415,7 @@ msgstr "Intern fejl"
 #: eeschema/lib_symbol.cpp:2805 eeschema/sch_symbol.cpp:2787
 #: eeschema/sch_symbol.cpp:3397 eeschema/sch_symbol.cpp:3982
 #: eeschema/symbol_editor/symbol_editor.cpp:1786
-#: eeschema/symbol_viewer_frame.cpp:398 pcbnew/footprint.cpp:4979
+#: eeschema/symbol_viewer_frame.cpp:398 pcbnew/footprint.cpp:4986
 #: pcbnew/generate_footprint_info.cpp:39 pcbnew/plot_board_layers.cpp:209
 msgid "Keywords"
 msgstr "Nøgleord"
@@ -3245,6 +3245,7 @@ msgstr "Projektnavn"
 
 #: common/dialogs/dialog_import_choose_project.cpp:34
 #: kicad/cli/command_pcb.h:31 pcbnew/board.cpp:1794
+#: resources/linux/metainfo/org.kicad.kicad.metainfo.xml.in:36
 msgid "PCB"
 msgstr "PCB"
 
@@ -3253,6 +3254,7 @@ msgstr "PCB"
 #: eeschema/widgets/hierarchy_pane.cpp:832
 #: eeschema/widgets/hierarchy_pane.cpp:838
 #: eeschema/widgets/symbol_diff_widget.cpp:44
+#: resources/linux/metainfo/org.kicad.kicad.metainfo.xml.in:37
 msgid "Schematic"
 msgstr "Skematisk"
 
@@ -5539,7 +5541,7 @@ msgstr "Zoom"
 #: pcbnew/dialogs/dialog_track_via_properties_base.cpp:581
 #: pcbnew/dialogs/panel_zone_properties_base.cpp:106
 #: pcbnew/dialogs/panel_zone_properties_base.cpp:337
-#: pcbnew/drc/drc_report.cpp:133 pcbnew/footprint.cpp:4916 pcbnew/pad.cpp:3226
+#: pcbnew/drc/drc_report.cpp:133 pcbnew/footprint.cpp:4923 pcbnew/pad.cpp:3226
 #: pcbnew/pad.cpp:3285 pcbnew/pcb_dimension.cpp:2138
 #: pcbnew/via_protection_ui_mixin.h:118
 #: pcbnew/widgets/appearance_controls.cpp:744
@@ -5793,7 +5795,7 @@ msgstr "<Ikke defineret>"
 #: pcbnew/dialogs/dialog_footprint_properties_fp_editor_base.cpp:449
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:887
 #: pcbnew/dialogs/dialog_shape_properties_base.cpp:261
-#: pcbnew/dialogs/panel_zone_properties_base.cpp:106 pcbnew/footprint.cpp:4918
+#: pcbnew/dialogs/panel_zone_properties_base.cpp:106 pcbnew/footprint.cpp:4925
 #: pcbnew/pad.cpp:3287 pcbnew/pcb_table.cpp:933 pcbnew/pcb_textbox.cpp:835
 #: pcbnew/zone.cpp:1068 pcbnew/zone.cpp:1993
 msgid "Solid"
@@ -7463,7 +7465,7 @@ msgstr "Bunden"
 #: eeschema/sch_text.cpp:781 eeschema/sch_textbox.cpp:631
 #: pcbnew/dialogs/dialog_footprint_properties_base.cpp:59
 #: pcbnew/dialogs/dialog_footprint_properties_fp_editor_base.cpp:59
-#: pcbnew/footprint.cpp:4960 pcbnew/pad.cpp:3307 pcbnew/pcb_barcode.cpp:956
+#: pcbnew/footprint.cpp:4967 pcbnew/pad.cpp:3307 pcbnew/pcb_barcode.cpp:956
 #: pcbnew/pcb_dimension.cpp:1901 pcbnew/pcb_dimension.cpp:2004
 #: pcbnew/pcb_fields_grid_table.cpp:155 pcbnew/pcb_tablecell.cpp:359
 msgid "Orientation"
@@ -9499,12 +9501,10 @@ msgid "Missing units for '%s'| (%s)"
 msgstr "Manglende enheder til '%s' | (%s)"
 
 #: common/libeval_compiler/libeval_compiler.cpp:1295
-#, c-format
 msgid "Type mismatch between '%s' and %lf"
 msgstr "Typemismatch mellem '%s' og %lf"
 
 #: common/libeval_compiler/libeval_compiler.cpp:1301
-#, c-format
 msgid "Type mismatch between %lf and '%s'"
 msgstr "Typemismatch mellem %lf og '%s'"
 
@@ -10205,7 +10205,7 @@ msgstr "Standard redigering"
 #: eeschema/sch_symbol.cpp:3968 eeschema/widgets/search_handlers.cpp:160
 #: eeschema/widgets/search_handlers.cpp:259
 #: pcbnew/dialogs/dialog_board_reannotate_base.cpp:142
-#: pcbnew/footprint.cpp:4967 pcbnew/widgets/search_handlers.cpp:140
+#: pcbnew/footprint.cpp:4974 pcbnew/widgets/search_handlers.cpp:140
 msgid "Reference"
 msgstr "Reference"
 
@@ -10225,7 +10225,7 @@ msgstr "Grupperet efter værdi og fodaftryk"
 #: eeschema/lib_symbol.cpp:2836 eeschema/menubar.cpp:162
 #: eeschema/sch_rule_area.cpp:472 eeschema/sch_sheet.cpp:2154
 #: eeschema/sch_symbol.cpp:4036 eeschema/tools/sch_edit_tool.cpp:763
-#: pcbnew/footprint.cpp:4989 pcbnew/tools/edit_tool.cpp:560
+#: pcbnew/footprint.cpp:4996 pcbnew/tools/edit_tool.cpp:560
 msgid "Attributes"
 msgstr "Attributter"
 
@@ -13121,8 +13121,8 @@ msgid ""
 "\\Users\\username\\kicad\\my_python_script.py`, the command line would be:\n"
 "\n"
 "```\n"
-"python.exe C:\\Users\\username\\kicad\\my_python_script.py \"%I\" \"%O."
-"csv\"\n"
+"python.exe C:\\Users\\username\\kicad\\my_python_script.py \"%I\" "
+"\"%O.csv\"\n"
 "```\n"
 "\n"
 "On Linux, if the desired generator script for a CSV BOM is `/home/username/"
@@ -13201,8 +13201,8 @@ msgstr ""
 "være:\n"
 "\n"
 "```\n"
-"python.exe C:\\Users\\brugernavn\\kicad\\mit_python_script.py \"%I\" \"%O."
-"csv\"\n"
+"python.exe C:\\Users\\brugernavn\\kicad\\mit_python_script.py \"%I\" "
+"\"%O.csv\"\n"
 "```\n"
 "\n"
 "På Linux, hvis det ønskede generatorscript til en CSV BOM er `/home/"
@@ -14607,7 +14607,7 @@ msgstr "Vis syntakshjælpsvindue"
 #: eeschema/widgets/sch_properties_panel.cpp:436
 #: pcbnew/dialogs/dialog_footprint_properties_base.cpp:27
 #: pcbnew/dialogs/dialog_footprint_properties_fp_editor_base.cpp:27
-#: pcbnew/footprint.cpp:4965 pcbnew/widgets/pcb_properties_panel.cpp:414
+#: pcbnew/footprint.cpp:4972 pcbnew/widgets/pcb_properties_panel.cpp:414
 msgid "Fields"
 msgstr "Felter"
 
@@ -15194,7 +15194,7 @@ msgstr "Opret symbol som magtsymbol"
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:209
 #: pcbnew/dialogs/dialog_footprint_properties_base.cpp:206
 #: pcbnew/dialogs/dialog_footprint_properties_fp_editor_base.cpp:168
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:846
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:919
 #: pcbnew/drc/drc_test_provider_schematic_parity.cpp:197
 msgid "Exclude from bill of materials"
 msgstr "Ekskluder fra stykliste"
@@ -15463,7 +15463,8 @@ msgstr "Udeluk fra simulering"
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:219
 #: pcbnew/dialogs/dialog_footprint_properties_base.cpp:203
 #: pcbnew/dialogs/dialog_footprint_properties_fp_editor_base.cpp:165
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:842
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:915
+#: pcbnew/drc/drc_test_provider_schematic_parity.cpp:210
 msgid "Exclude from position files"
 msgstr "Ekskluder fra positionsfiler"
 
@@ -16452,7 +16453,7 @@ msgstr ""
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:224
 #: pcbnew/dialogs/dialog_footprint_properties_base.cpp:209
 #: pcbnew/dialogs/dialog_footprint_properties_fp_editor_base.cpp:171
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:850
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:923
 #: pcbnew/drc/drc_test_provider_schematic_parity.cpp:184
 msgid "Do not populate"
 msgstr "Monter ikke"
@@ -17219,6 +17220,7 @@ msgid "Code"
 msgstr "Kode"
 
 #: eeschema/dialogs/dialog_sim_model_base.cpp:226
+#, c++-format
 msgid "Save {} in Value field as \"{}\""
 msgstr "Gem {} i Værdi-feltet som \"{}\""
 
@@ -19367,20 +19369,20 @@ msgid "'%s' is not a valid footprint identifier"
 msgstr "'%s' er ikke en gyldig fodaftrykidentifikator"
 
 #: eeschema/erc/erc.cpp:1935
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:1117
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:1213
 #, c-format
 msgid "The current configuration does not include the footprint library '%s'"
 msgstr "Den aktuelle konfiguration inkluderer ikke fodaftrykbiblioteket '%s'"
 
 #: eeschema/erc/erc.cpp:1944
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:1131
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:1227
 #, c-format
 msgid "The footprint library '%s' is not enabled in the current configuration"
 msgstr ""
 "Fodaftrykbiblioteket '%s' er ikke aktiveret i den aktuelle konfiguration"
 
 #: eeschema/erc/erc.cpp:1953
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:1182
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:1278
 #, c-format
 msgid "Footprint '%s' not found in library '%s'"
 msgstr "Fodaftryk '%s' ikke fundet i biblioteket '%s'"
@@ -20075,7 +20077,7 @@ msgid "Unit count differs."
 msgstr "Enhedsantal er forskelligt."
 
 #: eeschema/lib_symbol.cpp:2309
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:963
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:1040
 msgid "Graphic item count differs."
 msgstr "Grafisk elementantal er forskelligt."
 
@@ -20417,8 +20419,8 @@ msgid ""
 "Error in parsing model '%s', wrong number of nodes '?' in Sim.NodesFormat "
 "compared to connections"
 msgstr ""
-"Fejl ved fortolkning af model '%s', forkert antal noder '?' i Sim."
-"NodesFormat sammenlignet med forbindelser"
+"Fejl ved fortolkning af model '%s', forkert antal noder '?' i "
+"Sim.NodesFormat sammenlignet med forbindelser"
 
 #: eeschema/netlist_exporters/netlist_exporter_spice.cpp:693
 #, c-format
@@ -20487,7 +20489,7 @@ msgstr "Gratis"
 #: eeschema/pin_type.cpp:91 eeschema/sch_pin.cpp:1981
 #: pcbnew/dialogs/dialog_footprint_properties_base.cpp:188
 #: pcbnew/dialogs/dialog_footprint_properties_fp_editor_base.cpp:153
-#: pcbnew/footprint.cpp:1728 pcbnew/footprint.cpp:4908
+#: pcbnew/footprint.cpp:1728 pcbnew/footprint.cpp:4915
 msgid "Unspecified"
 msgstr "Uspecificeret"
 
@@ -22507,7 +22509,7 @@ msgstr "Skema regelområde"
 
 #: eeschema/sch_rule_area.cpp:484 eeschema/sch_sheet.cpp:2163
 #: eeschema/sch_symbol.cpp:1495 eeschema/sch_symbol.cpp:4042
-#: pcbnew/footprint.cpp:4999 pcbnew/widgets/pcb_properties_panel.cpp:605
+#: pcbnew/footprint.cpp:5006 pcbnew/widgets/pcb_properties_panel.cpp:605
 #: pcbnew/widgets/pcb_properties_panel.cpp:619
 #: pcbnew/widgets/pcb_properties_panel.cpp:717
 msgid "Exclude From Bill of Materials"
@@ -22515,7 +22517,7 @@ msgstr "Udeluk fra stykliste"
 
 #: eeschema/sch_rule_area.cpp:489 eeschema/sch_sheet.cpp:2167
 #: eeschema/sch_symbol.cpp:1497 eeschema/sch_symbol.cpp:4054
-#: eeschema/tools/sch_actions.cpp:1103 pcbnew/footprint.cpp:5002
+#: eeschema/tools/sch_actions.cpp:1103 pcbnew/footprint.cpp:5009
 #: pcbnew/widgets/pcb_properties_panel.cpp:604
 #: pcbnew/widgets/pcb_properties_panel.cpp:617
 #: pcbnew/widgets/pcb_properties_panel.cpp:712
@@ -22659,7 +22661,7 @@ msgid "Hierarchical Sheet Pin '%s'"
 msgstr "Hierarkisk ark-pin '%s'"
 
 #: eeschema/sch_symbol.cpp:1496 eeschema/sch_symbol.cpp:4050
-#: pcbnew/footprint.cpp:4996 pcbnew/widgets/pcb_properties_panel.cpp:606
+#: pcbnew/footprint.cpp:5003 pcbnew/widgets/pcb_properties_panel.cpp:606
 #: pcbnew/widgets/pcb_properties_panel.cpp:621
 #: pcbnew/widgets/pcb_properties_panel.cpp:722
 msgid "Exclude From Position Files"
@@ -22708,12 +22710,12 @@ msgid "Mirror Y"
 msgstr "Spejl Y"
 
 #: eeschema/sch_symbol.cpp:3974 eeschema/widgets/search_handlers.cpp:171
-#: pcbnew/footprint.cpp:4973 pcbnew/widgets/search_handlers.cpp:145
+#: pcbnew/footprint.cpp:4980 pcbnew/widgets/search_handlers.cpp:145
 msgid "Library Link"
 msgstr "Bibliotekslink"
 
 #: eeschema/sch_symbol.cpp:3978 eeschema/widgets/search_handlers.cpp:172
-#: pcbnew/footprint.cpp:4976 pcbnew/plot_board_layers.cpp:206
+#: pcbnew/footprint.cpp:4983 pcbnew/plot_board_layers.cpp:206
 #: pcbnew/widgets/search_handlers.cpp:146
 msgid "Library Description"
 msgstr "Biblioteksbeskrivelse"
@@ -23123,8 +23125,8 @@ msgid ""
 "    </tr>\n"
 "    <tr>\n"
 "        <th>Bus Definition</th>\n"
-"        <th>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"
-"&nbsp;&nbsp;&nbsp;</th>\n"
+"        <th>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"
+"</th>\n"
 "        <th>Resultant Nets</th>\n"
 "    </tr>\n"
 "    <tr>\n"
@@ -23175,9 +23177,9 @@ msgid ""
 "        <td>&nbsp;<br><samp>MEM{D_{[1..2]} ~{LATCH}}</samp></td>\n"
 "        <td></td>\n"
 "        <td> <samp>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<sub>&nbsp;</sub>&nbsp; "
-"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<sub>&nbsp;</sub>&nbsp; &nbsp;&nbsp;&nbsp;"
-"&nbsp;<u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u></samp><br> <samp>MEM.D<sub>1</"
-"sub>, MEM.D<sub>2</sub>, MEM.LATCH</samp> </td>\n"
+"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<sub>&nbsp;</sub>&nbsp; "
+"&nbsp;&nbsp;&nbsp;&nbsp;<u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u></samp><br> "
+"<samp>MEM.D<sub>1</sub>, MEM.D<sub>2</sub>, MEM.LATCH</samp> </td>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td><br></td>\n"
@@ -23530,8 +23532,8 @@ msgstr ""
 "    </tr>\n"
 "    <tr>\n"
 "        <th>Bus-definition</th>\n"
-"        <th>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"
-"&nbsp;&nbsp;&nbsp;</th>\n"
+"        <th>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"
+"</th>\n"
 "        <th>Resulterende net</th>\n"
 "    </tr>\n"
 "    <tr>\n"
@@ -23582,9 +23584,9 @@ msgstr ""
 "        <td>&nbsp;<br><samp>MEM{D_{[1..2]} ~{LATCH}}</samp></td>\n"
 "        <td></td>\n"
 "        <td> <samp>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<sub>&nbsp;</sub>&nbsp; "
-"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<sub>&nbsp;</sub>&nbsp; &nbsp;&nbsp;&nbsp;"
-"&nbsp;<u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u></samp><br> <samp>MEM.D<sub>1</"
-"sub>, MEM.D<sub>2</sub>, MEM.LATCH</samp> </td>\n"
+"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<sub>&nbsp;</sub>&nbsp; "
+"&nbsp;&nbsp;&nbsp;&nbsp;<u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u></samp><br> "
+"<samp>MEM.D<sub>1</sub>, MEM.D<sub>2</sub>, MEM.LATCH</samp> </td>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td><br></td>\n"
@@ -24455,8 +24457,8 @@ msgstr "Fejl ved oprettelse af midlertidig outputfil"
 
 #: eeschema/sim/kibis/kibis.cpp:851
 msgid ""
-"Kibis does not support DUT values yet. https://ibis.org/summits/nov16a/chen."
-"pdf"
+"Kibis does not support DUT values yet. https://ibis.org/summits/nov16a/"
+"chen.pdf"
 msgstr ""
 "Kibis understøtter ikke DUT-værdier endnu. https://ibis.org/summits/nov16a/"
 "chen.pdf"
@@ -29003,7 +29005,7 @@ msgstr "Vælg lag: %s"
 #: pcbnew/dialogs/panel_setup_zone_hatch_offsets_base.cpp:44
 #: pcbnew/dialogs/panel_zone_properties_base.cpp:286
 #: pcbnew/drc/rule_editor/panel_drc_rule_editor_base.cpp:154
-#: pcbnew/footprint.cpp:4954 pcbnew/footprint.cpp:4958
+#: pcbnew/footprint.cpp:4961 pcbnew/footprint.cpp:4965
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2151
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2681
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2683 pcbnew/pad.cpp:1808
@@ -29538,7 +29540,7 @@ msgid "Clear Recent Job Files"
 msgstr "Ryd de seneste jobfiler"
 
 #: gerbview/gerbview_frame.cpp:97
-#: resources/linux/launchers/org.kicad.gerbview.desktop.in:11
+#: resources/linux/launchers/org.kicad.gerbview.desktop.in:10
 msgid "KiCad Gerber Viewer"
 msgstr "KiCad Gerber-fremviser"
 
@@ -30457,8 +30459,8 @@ msgstr "Ugyldigt format angivet\n"
 msgid ""
 "Comma separated list of untranslated layer names to include such as F.Cu,B.Cu"
 msgstr ""
-"Kommasepareret liste over uoversatte lagnavne der inkluderes, f.eks. F.Cu,B."
-"Cu"
+"Kommasepareret liste over uoversatte lagnavne der inkluderes, f.eks. "
+"F.Cu,B.Cu"
 
 #: kicad/cli/command_pcb_export_base.cpp:48
 msgid ""
@@ -31007,8 +31009,8 @@ msgid ""
 "Set pivot point relative to the board center in centimeters, format 'X,Y,Z' "
 "e.g.: '-10,2,0'"
 msgstr ""
-"Indstil drejecentrum relativt til brætcentrum i centimeter; format 'X,Y,Z' f."
-"eks.: '-10,2,0'"
+"Indstil drejecentrum relativt til brætcentrum i centimeter; format 'X,Y,Z' "
+"f.eks.: '-10,2,0'"
 
 #: kicad/cli/command_pcb_render.cpp:299
 msgid "Rotate board, format 'X,Y,Z' e.g.: '-45,0,45' for isometric view"
@@ -34382,9 +34384,9 @@ msgid ""
 msgstr ""
 "OVC I: Udstyr uden direkte tilslutning til netforsyningen\n"
 "\n"
-"OVC II: Energiforbrugende udstyr der forsynes fra den faste installation (f."
-"eks. apparater, bærbare værktøjer, husholdningslaster). OVC III gælder, hvis "
-"der er krav til pålidelighed og tilgængelighed\n"
+"OVC II: Energiforbrugende udstyr der forsynes fra den faste installation "
+"(f.eks. apparater, bærbare værktøjer, husholdningslaster). OVC III gælder, "
+"hvis der er krav til pålidelighed og tilgængelighed\n"
 "\n"
 "OVC III: Udstyr i faste installationer med krav til pålidelighed og "
 "tilgængelighed (f.eks. elektriske afbrydere, industriudstyr)\n"
@@ -40063,8 +40065,8 @@ msgstr "Loddepasta-afstand:"
 #: pcbnew/dialogs/dialog_footprint_properties_fp_editor_base.cpp:375
 msgid ""
 "Local solder paste clearance for this footprint.\n"
-"Enter an absolute value (e.g., -0.1mm), a percentage (e.g., -5%), or both (e."
-"g., -0.1mm - 5%).\n"
+"Enter an absolute value (e.g., -0.1mm), a percentage (e.g., -5%), or both "
+"(e.g., -0.1mm - 5%).\n"
 "If blank, the global value is used."
 msgstr ""
 "Lokal loddepasta-afstand for dette fodaftryk.\n"
@@ -40177,7 +40179,7 @@ msgstr "Fodaftrykstype:"
 
 #: pcbnew/dialogs/dialog_footprint_properties_base.cpp:188
 #: pcbnew/dialogs/dialog_footprint_properties_fp_editor_base.cpp:153
-#: pcbnew/footprint.cpp:1726 pcbnew/footprint.cpp:4906
+#: pcbnew/footprint.cpp:1726 pcbnew/footprint.cpp:4913
 msgid "Through hole"
 msgstr "Gennem hul"
 
@@ -40188,13 +40190,13 @@ msgstr "Gennem hul"
 #: pcbnew/dialogs/dialog_fp_edit_pad_table.cpp:435
 #: pcbnew/dialogs/dialog_fp_edit_pad_table.cpp:642
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:39 pcbnew/footprint.cpp:1723
-#: pcbnew/footprint.cpp:4907 pcbnew/pad.cpp:2098 pcbnew/pad.cpp:3212
+#: pcbnew/footprint.cpp:4914 pcbnew/pad.cpp:2098 pcbnew/pad.cpp:3212
 msgid "SMD"
 msgstr "SMD"
 
 #: pcbnew/dialogs/dialog_footprint_properties_base.cpp:200
 #: pcbnew/dialogs/dialog_footprint_properties_fp_editor_base.cpp:162
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:838
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:911
 msgid "Not in schematic"
 msgstr "Ikke skematisk"
 
@@ -40258,7 +40260,7 @@ msgstr ""
 
 #: pcbnew/dialogs/dialog_footprint_properties_base.cpp:299
 #: pcbnew/dialogs/dialog_footprint_properties_fp_editor_base.cpp:365
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:831
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:904
 msgid "Allow bridged solder mask apertures between pads"
 msgstr "Tillad brobyggede loddemaskeblænder mellem pads"
 
@@ -40270,8 +40272,8 @@ msgstr "Tillad brobyggede loddemaskeblænder mellem pads"
 #: pcbnew/dialogs/panel_setup_mask_and_paste_base.cpp:157
 msgid ""
 "Solder paste clearance relative to pad size.\n"
-"Enter an absolute value (e.g., -0.1mm), a percentage (e.g., -5%), or both (e."
-"g., -0.1mm - 5%).\n"
+"Enter an absolute value (e.g., -0.1mm), a percentage (e.g., -5%), or both "
+"(e.g., -0.1mm - 5%).\n"
 "This value can be superseded by local values for a footprint or a pad."
 msgstr ""
 "Loddepasta-afstand i forhold til pad-størrelse.\n"
@@ -40329,7 +40331,7 @@ msgstr ""
 
 #: pcbnew/dialogs/dialog_footprint_properties_base.h:120
 #: pcbnew/dialogs/dialog_footprint_properties_fp_editor_base.h:133
-#: pcbnew/footprint.cpp:4971
+#: pcbnew/footprint.cpp:4978
 msgid "Footprint Properties"
 msgstr "Egenskaber for fodaftryk"
 
@@ -41819,7 +41821,7 @@ msgid "Sheet Path"
 msgstr "Arksti"
 
 #: pcbnew/dialogs/dialog_multichannel_generate_rule_areas.cpp:91
-#: pcbnew/footprint.cpp:2266 pcbnew/footprint.cpp:4984 pcbnew/zone.cpp:2022
+#: pcbnew/footprint.cpp:2266 pcbnew/footprint.cpp:4991 pcbnew/zone.cpp:2022
 msgid "Component Class"
 msgstr "Komponentklasse"
 
@@ -42142,8 +42144,8 @@ msgstr "Standard pad-egenskaber til Tilføj pad-værktøj"
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:1030
 msgid ""
 "Local solder paste clearance for this pad.\n"
-"Enter an absolute value (e.g., -0.1mm), a percentage (e.g., -5%), or both (e."
-"g., -0.1mm - 5%).\n"
+"Enter an absolute value (e.g., -0.1mm), a percentage (e.g., -5%), or both "
+"(e.g., -0.1mm - 5%).\n"
 "If blank, the footprint or global value is used."
 msgstr ""
 "Lokal loddepasta-afstand for denne pad.\n"
@@ -45539,8 +45541,8 @@ msgid ""
 "| Checks the width of annular rings on vias."
 "<br>                                                                                                                                                                                                                                                                                                                                                                                                          "
 "|\n"
-"| `assertion`               | \"&lt;"
-"expression>\"                                                                                                     "
+"| `assertion`               | "
+"\"&lt;expression>\"                                                                                                     "
 "| Checks the given expression."
 "<br>                                                                                                                                                                                                                                                                                                                                                                                                                        "
 "|\n"
@@ -45800,8 +45802,8 @@ msgstr ""
 "| Kontrollerer bredden af annular ringer på vias."
 "<br>                                                                                                                                                                                                                                                                                                                                                                                                          "
 "|\n"
-"| `assertion`               | \"&lt;"
-"udtryk>\"                                                                                                         "
+"| `assertion`               | "
+"\"&lt;udtryk>\"                                                                                                         "
 "| Kontrollerer det givne udtryk."
 "<br>                                                                                                                                                                                                                                                                                                                                                                                                                       "
 "|\n"
@@ -46176,8 +46178,8 @@ msgid ""
 "\n"
 "Many properties of objects are available for testing in custom rule "
 "expressions. See the full documentation at [https://docs.kicad.org](https://"
-"go.kicad.org/docs/GetMajorMinorVersion/en/pcbnew/pcbnew."
-"html#custom_design_rules) for the complete list.\n"
+"go.kicad.org/docs/GetMajorMinorVersion/en/pcbnew/"
+"pcbnew.html#custom_design_rules) for the complete list.\n"
 "<br><br><br>\n"
 "\n"
 msgstr ""
@@ -46185,8 +46187,8 @@ msgstr ""
 "\n"
 "Mange objektegenskaber er tilgængelige til test i brugerdefinerede "
 "regeludtryk. Se den fulde dokumentation på [https://docs.kicad.org](https://"
-"go.kicad.org/docs/GetMajorMinorVersion/en/pcbnew/pcbnew."
-"html#custom_design_rules) for den komplette liste.\n"
+"go.kicad.org/docs/GetMajorMinorVersion/en/pcbnew/"
+"pcbnew.html#custom_design_rules) for den komplette liste.\n"
 "<br><br><br>\n"
 "\n"
 
@@ -46552,13 +46554,13 @@ msgid ""
 "\n"
 "    (rule \"Distance between Vias of Different Nets\"\n"
 "        (constraint hole_to_hole (min 0.254mm))\n"
-"        (condition \"A.Type == 'Via' && B.Type == 'Via' && A.Net != B."
-"Net\"))\n"
+"        (condition \"A.Type == 'Via' && B.Type == 'Via' && A.Net != "
+"B.Net\"))\n"
 "\n"
 "    (rule \"Clearance between Pads of Different Nets\"\n"
 "        (constraint clearance (min 3.0mm))\n"
-"        (condition \"A.Type == 'Pad' && B.Type == 'Pad' && A.Net != B."
-"Net\"))\n"
+"        (condition \"A.Type == 'Pad' && B.Type == 'Pad' && A.Net != "
+"B.Net\"))\n"
 "\n"
 "\n"
 "    (rule \"Via Hole to Track Clearance\"\n"
@@ -46712,13 +46714,13 @@ msgstr ""
 "\n"
 "    (rule \"Distance between Vias of Different Nets\"\n"
 "        (constraint hole_to_hole (min 0.254mm))\n"
-"        (condition \"A.Type == 'Via' && B.Type == 'Via' && A.Net != B."
-"Net\"))\n"
+"        (condition \"A.Type == 'Via' && B.Type == 'Via' && A.Net != "
+"B.Net\"))\n"
 "\n"
 "    (rule \"Clearance between Pads of Different Nets\"\n"
 "        (constraint clearance (min 3.0mm))\n"
-"        (condition \"A.Type == 'Pad' && B.Type == 'Pad' && A.Net != B."
-"Net\"))\n"
+"        (condition \"A.Type == 'Pad' && B.Type == 'Pad' && A.Net != "
+"B.Net\"))\n"
 "\n"
 "\n"
 "    (rule \"Via Hole to Track Clearance\"\n"
@@ -47207,7 +47209,7 @@ msgstr ""
 "Standard pad-forbindelsestype til zone.\n"
 "Denne indstilling kan overstyres af lokale padindstillinger"
 
-#: pcbnew/dialogs/panel_zone_properties_base.cpp:106 pcbnew/footprint.cpp:4917
+#: pcbnew/dialogs/panel_zone_properties_base.cpp:106 pcbnew/footprint.cpp:4924
 #: pcbnew/pad.cpp:3286 pcbnew/zone.cpp:1992
 msgid "Thermal reliefs"
 msgstr "Termiske relieffer"
@@ -48359,390 +48361,395 @@ msgstr "(%s min %s; faktisk %s)"
 msgid "Pad %s"
 msgstr "Pad %s"
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:259
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:317
 #, c-format
 msgid "%s has clearance override."
 msgstr "%s har afstandsoverskrivning."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:266
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:324
 #, c-format
 msgid "%s has solder mask expansion override."
 msgstr "%s har tilsidesættelse af loddemaskeudvidelse."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:274
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:281
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:332
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:339
 #, c-format
 msgid "%s has solder paste clearance override."
 msgstr "%s har tilsidesættelse af loddepasta-afstand."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:288
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:346
 #, c-format
 msgid "%s has zone connection override."
 msgstr "%s har zone-forbindelsesoverstyring."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:295
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:353
 #, c-format
 msgid "%s has thermal relief gap override."
 msgstr "%s har termisk aflastningsgab-overstyring."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:302
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:360
 #, c-format
 msgid "%s has thermal relief spoke width override."
 msgstr "%s har termiergebrede-overskrivning."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:308
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:366
 #, c-format
 msgid "%s has thermal relief spoke angle override."
 msgstr "%s har termisk aflastningsstellets vinkel-overstyring."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:314
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:372
 #, c-format
 msgid "%s has zone knockout setting override."
 msgstr "%s har zone-knockout-indstillingsoverstyring."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:326
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:384
 #, c-format
 msgid "%s pad to die length differs."
 msgstr "%s pad til die-længde afviger."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:328
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:500
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:386
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:558
 #, c-format
 msgid "%s position differs."
 msgstr "%s position afviger."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:331
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:389
 #, c-format
 msgid "%s has different numbers."
 msgstr "%s har forskellige numre."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:355
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:638
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:413
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:706
 #, c-format
 msgid "%s layers differ."
 msgstr "%s lag afviger."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:361
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:419
 #, c-format
 msgid "%s pad type differs."
 msgstr "%s padtype afviger."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:363
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:421
 #, c-format
 msgid "%s fabrication property differs."
 msgstr "%s fabrikationsegenskab afviger."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:368
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:426
 #, c-format
 msgid "%s orientation differs."
 msgstr "%s orientering afviger."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:379
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:437
 #, c-format
 msgid "%s pad shape type differs on layer %s."
 msgstr "%s pad-formtype afviger på lag %s."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:384
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:442
 #, c-format
 msgid "%s size differs on layer %s."
 msgstr "%s størrelse afviger på lag %s."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:389
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:447
 #, c-format
 msgid "%s trapezoid delta differs on layer %s."
 msgstr "%s trapezdelta afviger på lag %s."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:397
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:455
 #, c-format
 msgid "%s rounded corners differ on layer %s."
 msgstr "%s afrundede hjørner afviger på lag %s."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:406
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:464
 #, c-format
 msgid "%s chamfered corner sizes differ on layer %s."
 msgstr "%s skrå hjørnestørrelser afviger på lag %s."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:412
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:470
 #, c-format
 msgid "%s chamfered corners differ on layer %s."
 msgstr "%s skrå hjørner afviger på lag %s."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:418
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:476
 #, c-format
 msgid "%s shape offset from hole differs on layer %s."
 msgstr "%s formforskydning fra hul afviger på lag %s."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:424
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:482
 #, c-format
 msgid "%s drill shape differs."
 msgstr "%s boreform afviger."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:426
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:484
 #, c-format
 msgid "%s drill size differs."
 msgstr "%s borestørrelse afviger."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:477
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:535
 #, c-format
 msgid "%s shape primitives differ on layer %s."
 msgstr "%s formprimitiverne afviger på lag %s."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:497
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:555
 #, c-format
 msgid "%s text differs."
 msgstr "%s tekst afviger."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:503
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:561
 #, c-format
 msgid "%s width differs."
 msgstr "%s bredde afviger."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:505
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:563
 #, c-format
 msgid "%s height differs."
 msgstr "%s højde afviger."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:508
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:566
 #, c-format
 msgid "%s text size differs."
 msgstr "%s tekststørrelse afviger."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:511
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:569
 #, c-format
 msgid "%s code differs."
 msgstr "%s kode afviger."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:513
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:571
 #, c-format
 msgid "%s error correction level differs."
 msgstr "%s fejlkorrektionsniveau afviger."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:605
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:673
 #, c-format
 msgid "%s corner smoothing setting differs."
 msgstr "%s hjørneudglydning-indstilling afviger."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:607
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:675
 #, c-format
 msgid "%s corner smoothing radius differs."
 msgstr "%s hjørneudglydning-radius afviger."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:609
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:677
 #, c-format
 msgid "%s name differs."
 msgstr "%s navn afviger."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:611
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:679
 #, c-format
 msgid "%s priority differs."
 msgstr "%s prioritet afviger."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:614
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:682
 #, c-format
 msgid "%s keep-out property differs."
 msgstr "%s forbudt-område-egenskab afviger."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:616
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:684
 #, c-format
 msgid "%s keep out zone fill setting differs."
 msgstr "%s indstilling for hold-ud zone-fyld afviger."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:618
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:686
 #, c-format
 msgid "%s keep out footprints setting differs."
 msgstr "%s indstilling for forbud mod fodaftryk afviger."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:620
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:688
 #, c-format
 msgid "%s keep out pads setting differs."
 msgstr "%s indstilling for hold-ud-pads afviger."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:622
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:690
 #, c-format
 msgid "%s keep out tracks setting differs."
 msgstr "%s indstilling for hold-ud-spor afviger."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:624
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:692
 #, c-format
 msgid "%s keep out vias setting differs."
 msgstr "%s indstilling for hold-ud-vias afviger."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:647
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:715
 #, c-format
 msgid "%s pad connection property differs."
 msgstr "%s pad-forbindelsesegenskab afviger."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:649
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:717
 #, c-format
 msgid "%s local clearance differs."
 msgstr "%s lokal afstand afviger."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:651
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:719
 #, c-format
 msgid "%s thermal relief gap differs."
 msgstr "%s termisk aflastningsgab afviger."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:653
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:721
 #, c-format
 msgid "%s thermal relief spoke width differs."
 msgstr "%s termiergebrede afviger."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:656
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:724
 #, c-format
 msgid "%s min thickness differs."
 msgstr "%s min. tykkelse afviger."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:659
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:727
 #, c-format
 msgid "%s remove islands setting differs."
 msgstr "%s fjern-øer-indstilling afviger."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:661
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:729
 #, c-format
 msgid "%s minimum island size setting differs."
 msgstr "%s minimum øestørrelse-indstilling afviger."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:664
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:732
 #, c-format
 msgid "%s fill type differs."
 msgstr "%s fyldtype afviger."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:666
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:734
 #, c-format
 msgid "%s hatch width differs."
 msgstr "%s hatch-bredde afviger."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:668
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:736
 #, c-format
 msgid "%s hatch gap differs."
 msgstr "%s skraverings-gab afviger."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:670
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:738
 #, c-format
 msgid "%s hatch orientation differs."
 msgstr "%s skraveringsretning afviger."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:672
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:740
 #, c-format
 msgid "%s hatch smoothing level differs."
 msgstr "%s skraveringsudglydningsniveau afviger."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:674
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:742
 #, c-format
 msgid "%s hatch smoothing amount differs."
 msgstr "%s skraveringsudglydningsmængde afviger."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:676
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:744
 #, c-format
 msgid "%s minimum hatch hole setting differs."
 msgstr "%s indstilling for minimal hatch-hulstørrelse afviger."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:682
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:750
 #, c-format
 msgid "%s outline corner count differs."
 msgstr "%s konturhjørnetal afviger."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:709
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:777
 #, c-format
 msgid "%s corners differ."
 msgstr "%s hjørner afviger."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:726
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:794
 msgid "Footprint stackup mode differs."
 msgstr "Fodaftryks lagopbygningstilstand afviger."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:732
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:800
 msgid "Footprint layers differ."
 msgstr "Fodaftrykslagene afviger."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:764
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:832
 #, c-format
 msgid "Footprint has %lu layers not on board: %s"
 msgstr "Fodaftryk har %lu lag ikke på kortet: %s"
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:775
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:843
 #, c-format
 msgid "Board has %lu copper layers not in footprint: %s"
 msgstr "Kortet har %lu kobbertlag ikke i fodaftryk: %s"
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:827
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:900
 msgid "Footprint types differ."
 msgstr "Fodaftrykstyper afviger."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:830
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:837
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:841
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:845
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:849
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:903
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:910
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:914
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:918
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:922
 #, c-format
 msgid "'%s' settings differ."
 msgstr "'%s' indstillinger afviger."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:859
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:932
 msgid "Footprint stackup differs."
 msgstr "Fodaftryks lagopbygning afviger."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:877
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:950
 msgid "Pad clearance overridden."
 msgstr "Pad-afstand overstyret."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:884
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:957
 msgid "Solder mask expansion overridden."
 msgstr "Loddemaskeudvidelse tilsidesat."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:892
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:965
 msgid "Solder paste absolute clearance overridden."
 msgstr "Loddepasta absolut afstand tilsidesat."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:899
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:972
 msgid "Solder paste relative clearance overridden."
 msgstr "Loddepasta relativ afstand tilsidesat."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:906
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:979
 msgid "Zone connection overridden."
 msgstr "Zone-forbindelse overstyret."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:911
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:916
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:984
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:989
 msgid "Net tie pad groups differ."
 msgstr "Net tie-padgrupper afviger."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:977
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:1017
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:1062
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:1104
 #, c-format
 msgid "%s differs."
 msgstr "%s afviger."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:1003
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:1090
 msgid "Barcode count differs."
 msgstr "Stregkodeantal afviger."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:1030
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:1117
 msgid "Pad count differs."
 msgstr "Padantal afviger."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:1051
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:1140
 msgid "Rule area count differs."
 msgstr "Antal regelområder afviger."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:1070
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:1159
 msgid "No project loaded, skipping library parity tests."
 msgstr "Intet projekt indlæst, springer biblioteksparitetstests over."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:1074
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:1163
 msgid "Loading footprint library table..."
 msgstr "Indlæser fodaftryksbibliotekstabel..."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:1084
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:1172
+#, fuzzy
+msgid "No footprint library manager available, skipping library parity tests."
+msgstr "Intet projekt indlæst, springer biblioteksparitetstests over."
+
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:1180
 msgid "Checking board footprints against library..."
 msgstr "Kontrollerer kortfodaftryk mod bibliotek..."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:1145
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:1241
 #, c-format
 msgid "The footprint library '%s' was not found at '%s'"
 msgstr "Fodaftryksbiblioteket '%s' blev ikke fundet på '%s'"
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:1195
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:1291
 #, c-format
 msgid "Footprint '%s' does not match copy in library '%s'"
 msgstr "Fodaftryk '%s' stemmer ikke overens med kopi i bibliotek '%s'"
@@ -48872,40 +48879,41 @@ msgstr "%s stemmer ikke overens med symbolets fodaftryksfiltre (%s)"
 
 #: pcbnew/drc/drc_test_provider_schematic_parity.cpp:184
 #: pcbnew/drc/drc_test_provider_schematic_parity.cpp:197
+#: pcbnew/drc/drc_test_provider_schematic_parity.cpp:210
 #, c-format
 msgid "'%s' settings differ"
 msgstr "'%s' indstillinger afviger"
 
-#: pcbnew/drc/drc_test_provider_schematic_parity.cpp:246
+#: pcbnew/drc/drc_test_provider_schematic_parity.cpp:259
 #, c-format
 msgid "Missing symbol field '%s' in footprint"
 msgstr "Manglende symbolfelt '%s' i fodaftryk"
 
-#: pcbnew/drc/drc_test_provider_schematic_parity.cpp:256
+#: pcbnew/drc/drc_test_provider_schematic_parity.cpp:269
 #, c-format
 msgid "Field '%s' differs (PCB: '%s', Schematic: '%s')"
 msgstr "Felt '%s' afviger (PCB: '%s', Skema: '%s')"
 
-#: pcbnew/drc/drc_test_provider_schematic_parity.cpp:286
+#: pcbnew/drc/drc_test_provider_schematic_parity.cpp:299
 msgid "No corresponding pin found in schematic"
 msgstr "Ingen tilsvarende pin fundet i skema"
 
-#: pcbnew/drc/drc_test_provider_schematic_parity.cpp:296
+#: pcbnew/drc/drc_test_provider_schematic_parity.cpp:309
 #, c-format
 msgid "Pad missing net given by schematic (%s)"
 msgstr "Pad mangler net angivet af skema (%s)"
 
-#: pcbnew/drc/drc_test_provider_schematic_parity.cpp:312
+#: pcbnew/drc/drc_test_provider_schematic_parity.cpp:325
 #, c-format
 msgid "Pad net (%s) doesn't match net given by schematic (%s)"
 msgstr "Pad-net (%s) stemmer ikke overens med net angivet af skema (%s)"
 
-#: pcbnew/drc/drc_test_provider_schematic_parity.cpp:345
+#: pcbnew/drc/drc_test_provider_schematic_parity.cpp:358
 #, c-format
 msgid "No pad found for pin %s in schematic"
 msgstr "Ingen pad fundet for pin %s i skema"
 
-#: pcbnew/drc/drc_test_provider_schematic_parity.cpp:380
+#: pcbnew/drc/drc_test_provider_schematic_parity.cpp:393
 msgid "Checking PCB to schematic parity..."
 msgstr "Kontrol af PCB til skematisk paritet ..."
 
@@ -50133,44 +50141,44 @@ msgstr "(net-tie padgruppe indeholder ukendt padnummer %s)"
 msgid "(pad %s appears in more than one net-tie pad group)"
 msgstr "(pad %s optræder i mere end én net-tie padgruppe)"
 
-#: pcbnew/footprint.cpp:4915 pcbnew/pad.cpp:3284 pcbnew/zone.cpp:1990
+#: pcbnew/footprint.cpp:4922 pcbnew/pad.cpp:3284 pcbnew/zone.cpp:1990
 msgid "Inherited"
 msgstr "Arvet"
 
-#: pcbnew/footprint.cpp:4919 pcbnew/pad.cpp:3288 pcbnew/zone.cpp:1994
+#: pcbnew/footprint.cpp:4926 pcbnew/pad.cpp:3288 pcbnew/zone.cpp:1994
 msgid "Thermal reliefs for PTH"
 msgstr "Termiske aflastninger for PTH"
 
-#: pcbnew/footprint.cpp:4992
+#: pcbnew/footprint.cpp:4999
 #, fuzzy
 msgid "Footprint Type"
 msgstr "Fodaftrykstype:"
 
-#: pcbnew/footprint.cpp:4994
+#: pcbnew/footprint.cpp:5001
 msgid "Not in Schematic"
 msgstr "Ikke i skema"
 
-#: pcbnew/footprint.cpp:5006 pcbnew/pad.cpp:3669
+#: pcbnew/footprint.cpp:5013 pcbnew/pad.cpp:3669
 msgid "Overrides"
 msgstr "Tilsidesættelser"
 
-#: pcbnew/footprint.cpp:5008
+#: pcbnew/footprint.cpp:5015
 msgid "Exempt From Courtyard Requirement"
 msgstr "Fritaget fra courtyard-krav"
 
-#: pcbnew/footprint.cpp:5011 pcbnew/pad.cpp:3671
+#: pcbnew/footprint.cpp:5018 pcbnew/pad.cpp:3671
 msgid "Clearance Override"
 msgstr "Afstandsoverskrivning"
 
-#: pcbnew/footprint.cpp:5015 pcbnew/pad.cpp:3679
+#: pcbnew/footprint.cpp:5022 pcbnew/pad.cpp:3679
 msgid "Solderpaste Margin Override"
 msgstr "Tilsidesættelse af loddepasta-margen"
 
-#: pcbnew/footprint.cpp:5019 pcbnew/pad.cpp:3683
+#: pcbnew/footprint.cpp:5026 pcbnew/pad.cpp:3683
 msgid "Solderpaste Margin Ratio Override"
 msgstr "Tilsidesættelse af loddepasta-margenforhold"
 
-#: pcbnew/footprint.cpp:5024 pcbnew/pad.cpp:3688
+#: pcbnew/footprint.cpp:5031 pcbnew/pad.cpp:3688
 msgid "Zone Connection Style"
 msgstr "Zone-forbindelsesstil"
 
@@ -51512,8 +51520,8 @@ msgstr "Behandlingssymbol '%s: %s'."
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:2166
 #, c-format
 msgid ""
-"Warning: %s footprint '%s' is missing a library name. Use the full 'Library:"
-"Footprint' format to avoid repeated update notifications."
+"Warning: %s footprint '%s' is missing a library name. Use the full "
+"'Library:Footprint' format to avoid repeated update notifications."
 msgstr ""
 "Advarsel: %s fodaftryk '%s' mangler et biblioteksnavn. Brug det fulde "
 "'Bibliotek:Fodaftryk'-format for at undgå gentagne opdateringsmeddelelser."
@@ -52090,7 +52098,7 @@ msgstr "+/- for at skifte"
 msgid "Edit Vertices"
 msgstr "Rediger hjørnepunkter"
 
-#: pcbnew/pcb_base_frame.cpp:1258
+#: pcbnew/pcb_base_frame.cpp:1259
 msgid ""
 "The library containing the current footprint has changed.\n"
 "Do you want to reload the footprint?"
@@ -54133,8 +54141,8 @@ msgid ""
 "Footprint Libraries..."
 msgstr ""
 "Valgt fil indeholder flere fodaftryk. Kun det første vil blive importeret.\n"
-"For at indlæse alle fodaftryk, tilføj det som et bibliotek via Præferencer -"
-"> Administrér fodaftryksbiblioteker..."
+"For at indlæse alle fodaftryk, tilføj det som et bibliotek via Præferencer "
+"-> Administrér fodaftryksbiblioteker..."
 
 #: pcbnew/pcb_io/pcb_io.cpp:175
 msgid "Enable <b>debug</b> logging for Footprint*() functions in this PCB_IO."
@@ -54552,8 +54560,8 @@ msgid ""
 "<i>Note that markup has precedence over variable expansion.</i>\n"
 "<p></p>\n"
 "<p><b>Footprint Cross-References:</b> Reference fields and pads on other "
-"footprints using <samp>${refdes:field}</samp> or <samp>${refdes:"
-"function(pad)}</samp> syntax.</p>\n"
+"footprints using <samp>${refdes:field}</samp> or <samp>$"
+"{refdes:function(pad)}</samp> syntax.</p>\n"
 "<p><b>Nested Variables:</b> Variables can contain other variables. Inner "
 "variables are expanded first. Maximum nesting depth: 10 levels.</p>\n"
 "<p><b>Error Messages:</b></p>\n"
@@ -54855,8 +54863,8 @@ msgstr ""
 "<i>Bemærk at markup har forrang over variabeludvidelse.</i>\n"
 "<p></p>\n"
 "<p><b>Fodaftryks-krydsreferencer:</b> Reference felter og pads på andre "
-"fodaftryk ved hjælp af <samp>${refdes:felt}</samp> eller <samp>${refdes:"
-"funktion(pad)}</samp> syntaks.</p>\n"
+"fodaftryk ved hjælp af <samp>${refdes:felt}</samp> eller <samp>$"
+"{refdes:funktion(pad)}</samp> syntaks.</p>\n"
 "<p><b>Indlejrede variabler:</b> Variabler kan indeholde andre variabler. "
 "Indre variabler udfoldes først. Maksimal indlejringsdybde: 10 niveauer.</p>\n"
 "<p><b>Fejlmeddelelser:</b></p>\n"
@@ -57053,16 +57061,16 @@ msgstr "Intet dataark fundet i fodaftrykket."
 msgid "No footprint problems found."
 msgstr "Ingen fodaftryks-problemer fundet."
 
-#: pcbnew/tools/generator_tool.cpp:175
+#: pcbnew/tools/generator_tool.cpp:177
 msgid "Regenerate All"
 msgstr "Regenerer alle"
 
-#: pcbnew/tools/generator_tool.cpp:182
+#: pcbnew/tools/generator_tool.cpp:184
 #, c-format
 msgid "Update %s"
 msgstr "Opdater %s"
 
-#: pcbnew/tools/generator_tool.cpp:240
+#: pcbnew/tools/generator_tool.cpp:242
 msgid "Regenerate Selected"
 msgstr "Regenerer valgte"
 
@@ -61027,93 +61035,101 @@ msgstr "termiske aflastninger for PTH"
 msgid "[INFO] load failed: %s"
 msgstr "[INFO] indlæsning mislykkedes: %s"
 
-#: resources/linux/launchers/org.kicad.bitmap2component.desktop.in:6
+#: resources/linux/launchers/org.kicad.bitmap2component.desktop.in:5
 msgid "bitmap2component;Bitmap;Converter;"
 msgstr "bitmap2component;Bitmap;Konverter;"
 
-#: resources/linux/launchers/org.kicad.bitmap2component.desktop.in:12
+#: resources/linux/launchers/org.kicad.bitmap2component.desktop.in:11
 msgid "Bitmap to Component Converter"
 msgstr "Bitmap til komponentkonverter"
 
-#: resources/linux/launchers/org.kicad.bitmap2component.desktop.in:13
+#: resources/linux/launchers/org.kicad.bitmap2component.desktop.in:12
 msgid "Create a component from a bitmap for use with KiCad"
 msgstr "Opret en komponent fra et bitmap til brug med KiCad"
 
-#: resources/linux/launchers/org.kicad.eeschema.desktop.in:11
+#: resources/linux/launchers/org.kicad.eeschema.desktop.in:10
 msgid "KiCad Schematic Editor (Standalone)"
 msgstr "KiCad skemaeditor (selvstændig)"
 
-#: resources/linux/launchers/org.kicad.eeschema.desktop.in:12
+#: resources/linux/launchers/org.kicad.eeschema.desktop.in:11
 msgid "Schematic Capture Tool"
 msgstr "Skemaoptagelsesværktøj"
 
-#: resources/linux/launchers/org.kicad.eeschema.desktop.in:13
+#: resources/linux/launchers/org.kicad.eeschema.desktop.in:12
 msgid "Standalone schematic editor for KiCad schematics"
 msgstr "Selvstændig skemaeditor til KiCad-skemaer"
 
-#: resources/linux/launchers/org.kicad.eeschema.desktop.in:14
+#: resources/linux/launchers/org.kicad.eeschema.desktop.in:13
 msgid "eeschema"
 msgstr "eeschema"
 
-#: resources/linux/launchers/org.kicad.gerbview.desktop.in:12
+#: resources/linux/launchers/org.kicad.gerbview.desktop.in:11
 msgid "Gerber File Viewer"
 msgstr "Gerber-filfremviser"
 
-#: resources/linux/launchers/org.kicad.gerbview.desktop.in:13
+#: resources/linux/launchers/org.kicad.gerbview.desktop.in:12
 msgid "View Gerber files"
 msgstr "Vis Gerber-filer"
 
-#: resources/linux/launchers/org.kicad.gerbview.desktop.in:14
+#: resources/linux/launchers/org.kicad.gerbview.desktop.in:13
 msgid "gerbview;PCB;Gerber;"
 msgstr "gerbview;PCB;Gerber;"
 
-#: resources/linux/launchers/org.kicad.kicad.desktop.in:10
+#: resources/linux/launchers/org.kicad.kicad.desktop.in:9
 msgid "Projectmanager;"
 msgstr "Projektmanager;"
 
-#: resources/linux/launchers/org.kicad.kicad.desktop.in:13
+#: resources/linux/launchers/org.kicad.kicad.desktop.in:12
 msgid "EDA Suite"
 msgstr "EDA-pakke"
 
-#: resources/linux/launchers/org.kicad.kicad.desktop.in:14
+#: resources/linux/launchers/org.kicad.kicad.desktop.in:13
 msgid "Suite of tools for schematic design and circuit board layout"
 msgstr "Suite af værktøjer til skemadesign og printkortlayout"
 
-#: resources/linux/launchers/org.kicad.pcbcalculator.desktop.in:10
+#: resources/linux/launchers/org.kicad.pcbcalculator.desktop.in:9
 msgid "KiCad PCB Calculator"
 msgstr "KiCad PCB-regnemaskine"
 
-#: resources/linux/launchers/org.kicad.pcbcalculator.desktop.in:11
+#: resources/linux/launchers/org.kicad.pcbcalculator.desktop.in:10
 msgid "PCB;Calculator;"
 msgstr "PCB;Regnemaskine;"
 
-#: resources/linux/launchers/org.kicad.pcbcalculator.desktop.in:12
+#: resources/linux/launchers/org.kicad.pcbcalculator.desktop.in:11
 msgid "PCB Calculator"
 msgstr "PCB-lommeregner"
 
-#: resources/linux/launchers/org.kicad.pcbcalculator.desktop.in:13
+#: resources/linux/launchers/org.kicad.pcbcalculator.desktop.in:12
 msgid "Calculator for various electronics-related computations"
 msgstr "Regnemaskine til diverse elektronikberegninger"
 
-#: resources/linux/launchers/org.kicad.pcbnew.desktop.in:5
+#: resources/linux/launchers/org.kicad.pcbnew.desktop.in:4
 msgid "pcbnew;PCB;Circuit;Layout;Design;Editor;Footprint;"
 msgstr "pcbnew;PCB;Kredsløb;Layout;Design;Editor;Fodaftryk;"
 
-#: resources/linux/launchers/org.kicad.pcbnew.desktop.in:12
+#: resources/linux/launchers/org.kicad.pcbnew.desktop.in:11
 msgid "KiCad PCB Editor (Standalone)"
 msgstr "KiCad PCB-editor (selvstændig)"
 
-#: resources/linux/launchers/org.kicad.pcbnew.desktop.in:13
+#: resources/linux/launchers/org.kicad.pcbnew.desktop.in:12
 msgid "PCB layout editor"
 msgstr "PCB-layouteditor"
 
-#: resources/linux/launchers/org.kicad.pcbnew.desktop.in:14
+#: resources/linux/launchers/org.kicad.pcbnew.desktop.in:13
 msgid "Standalone circuit board editor for KiCad boards"
 msgstr "Selvstændig printkortseditor til KiCad-kort"
 
 #: resources/linux/metainfo/org.kicad.kicad.metainfo.xml.in:14
 msgid "An EDA suite for schematic and circuit board design"
 msgstr "En EDA-suite til skema- og printkortdesign"
+
+#: resources/linux/metainfo/org.kicad.kicad.metainfo.xml.in:35
+msgid "EDA"
+msgstr "EDA"
+
+#: resources/linux/metainfo/org.kicad.kicad.metainfo.xml.in:38
+msgid "Circuit board"
+msgstr "Printkort"
 
 #: resources/linux/metainfo/org.kicad.kicad.metainfo.xml.in:50
 msgid ""
@@ -61202,12 +61218,6 @@ msgstr "Kunne ikke oprette bruger-scriptingsti %s."
 #, c-format
 #~ msgid "%s (%s)"
 #~ msgstr "%s (%s)"
-
-#~ msgid "EDA"
-#~ msgstr "EDA"
-
-#~ msgid "Circuit board"
-#~ msgstr "Printkort"
 
 #, c-format
 #~ msgid "Symbol '%s.asy' not found"
@@ -62196,8 +62206,8 @@ msgstr "Kunne ikke oprette bruger-scriptingsti %s."
 #~ "    </tr>\n"
 #~ "    <tr>\n"
 #~ "        <th>Bus Definition</th>\n"
-#~ "        <th>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"
-#~ "&nbsp;&nbsp;&nbsp;</th>\n"
+#~ "        <th>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"
+#~ "</th>\n"
 #~ "        <th>Resultant Nets</th>\n"
 #~ "    </tr>\n"
 #~ "    <tr>\n"
@@ -62248,9 +62258,9 @@ msgstr "Kunne ikke oprette bruger-scriptingsti %s."
 #~ "        <td>&nbsp;<br><samp>MEM{D_{[1..2]} ~{LATCH}}</samp></td>\n"
 #~ "        <td></td>\n"
 #~ "        <td> <samp>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<sub>&nbsp;</sub>&nbsp; "
-#~ "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<sub>&nbsp;</sub>&nbsp; &nbsp;&nbsp;&nbsp;"
-#~ "&nbsp;<u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u></samp><br> <samp>MEM.D<sub>1</"
-#~ "sub>, MEM.D<sub>2</sub>, MEM.LATCH</samp> </td>\n"
+#~ "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<sub>&nbsp;</sub>&nbsp; "
+#~ "&nbsp;&nbsp;&nbsp;&nbsp;<u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u></samp><br> "
+#~ "<samp>MEM.D<sub>1</sub>, MEM.D<sub>2</sub>, MEM.LATCH</samp> </td>\n"
 #~ "    </tr>\n"
 #~ "    <tr>\n"
 #~ "        <td><br></td>\n"
@@ -67202,8 +67212,8 @@ msgstr "Kunne ikke oprette bruger-scriptingsti %s."
 #~ "Enter the python symbol which implements the SCH_PLUGIN::Symbol*() "
 #~ "functions."
 #~ msgstr ""
-#~ "Indtast pythonsymbolet, der implementerer SCH_PLUGIN :: Symbol * () -"
-#~ "funktionerne."
+#~ "Indtast pythonsymbolet, der implementerer SCH_PLUGIN :: Symbol * () "
+#~ "-funktionerne."
 
 #, fuzzy
 #~ msgid "Gerber (experimental)"
@@ -67778,8 +67788,8 @@ msgstr "Kunne ikke oprette bruger-scriptingsti %s."
 #~ "\n"
 #~ "On Linux:\n"
 #~ "```\n"
-#~ "xsltproc -o \"%O.bom\" /usr/local/kicad/bin/plugins/netlist_form_pads-pcb."
-#~ "xsl \"%I\"\n"
+#~ "xsltproc -o \"%O.bom\" /usr/local/kicad/bin/plugins/netlist_form_pads-"
+#~ "pcb.xsl \"%I\"\n"
 #~ "```\n"
 #~ "\n"
 #~ "The above examples assume `xsltproc` is installed on your PC under "
@@ -67888,8 +67898,8 @@ msgstr "Kunne ikke oprette bruger-scriptingsti %s."
 #~ "På Windows er kommandolinjen følgende.\n"
 #~ "\n"
 #~ "`` ''\n"
-#~ "f: /kicad/bin/xsltproc.exe -o \"%O\" f: /kicad/bin/plugins/myconverter."
-#~ "xsl \"%I\"\n"
+#~ "f: /kicad/bin/xsltproc.exe -o \"%O\" f: /kicad/bin/plugins/"
+#~ "myconverter.xsl \"%I\"\n"
 #~ "`` ''\n"
 #~ "\n"
 #~ "På Linux bliver kommandoen som følger.\n"
@@ -67965,8 +67975,8 @@ msgstr "Kunne ikke oprette bruger-scriptingsti %s."
 #~ "\n"
 #~ "På Linux:\n"
 #~ "`` ''\n"
-#~ "xsltproc -o \"%O.bom\" /usr/local/kicad/bin/plugins/netlist_form_pads-pcb."
-#~ "xsl \"%I\"\n"
+#~ "xsltproc -o \"%O.bom\" /usr/local/kicad/bin/plugins/netlist_form_pads-"
+#~ "pcb.xsl \"%I\"\n"
 #~ "`` ''\n"
 #~ "\n"
 #~ "Ovenstående eksempler antager, at 'xsltproc' er installeret på din pc "

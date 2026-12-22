@@ -16,7 +16,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: KiCad\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 16:09+0300\n"
+"POT-Creation-Date: 2026-12-21 17:50-0800\n"
 "PO-Revision-Date: 2026-04-24 15:58+0000\n"
 "Last-Translator: Sárkány Lőrinc <lsarkany@gmail.com>\n"
 "Language-Team: Hungarian <https://hosted.weblate.org/projects/kicad/v10/hu/"
@@ -1783,7 +1783,7 @@ msgid "Image Converter"
 msgstr "Kép konvertáló"
 
 #: bitmap2component/bitmap2cmp_frame.cpp:156
-#: resources/linux/launchers/org.kicad.bitmap2component.desktop.in:11
+#: resources/linux/launchers/org.kicad.bitmap2component.desktop.in:10
 msgid "KiCad Image Converter"
 msgstr "KiCad kép konvertáló"
 
@@ -2297,7 +2297,7 @@ msgid "&No"
 msgstr "&Nem"
 
 #: common/design_block_io.cpp:68
-#: resources/linux/launchers/org.kicad.kicad.desktop.in:12
+#: resources/linux/launchers/org.kicad.kicad.desktop.in:11
 #: resources/linux/metainfo/org.kicad.kicad.metainfo.xml.in:7
 msgid "KiCad"
 msgstr "KiCad"
@@ -2433,7 +2433,7 @@ msgstr "Belső hiba"
 #: eeschema/lib_symbol.cpp:2805 eeschema/sch_symbol.cpp:2787
 #: eeschema/sch_symbol.cpp:3397 eeschema/sch_symbol.cpp:3982
 #: eeschema/symbol_editor/symbol_editor.cpp:1786
-#: eeschema/symbol_viewer_frame.cpp:398 pcbnew/footprint.cpp:4979
+#: eeschema/symbol_viewer_frame.cpp:398 pcbnew/footprint.cpp:4986
 #: pcbnew/generate_footprint_info.cpp:39 pcbnew/plot_board_layers.cpp:209
 msgid "Keywords"
 msgstr "Kulcsszavak"
@@ -3268,6 +3268,7 @@ msgstr "Projekt név"
 
 #: common/dialogs/dialog_import_choose_project.cpp:34
 #: kicad/cli/command_pcb.h:31 pcbnew/board.cpp:1794
+#: resources/linux/metainfo/org.kicad.kicad.metainfo.xml.in:36
 msgid "PCB"
 msgstr "NYÁK"
 
@@ -3276,6 +3277,7 @@ msgstr "NYÁK"
 #: eeschema/widgets/hierarchy_pane.cpp:832
 #: eeschema/widgets/hierarchy_pane.cpp:838
 #: eeschema/widgets/symbol_diff_widget.cpp:44
+#: resources/linux/metainfo/org.kicad.kicad.metainfo.xml.in:37
 msgid "Schematic"
 msgstr "Kapcsolási rajz"
 
@@ -5577,7 +5579,7 @@ msgstr "Nagyítás"
 #: pcbnew/dialogs/dialog_track_via_properties_base.cpp:581
 #: pcbnew/dialogs/panel_zone_properties_base.cpp:106
 #: pcbnew/dialogs/panel_zone_properties_base.cpp:337
-#: pcbnew/drc/drc_report.cpp:133 pcbnew/footprint.cpp:4916 pcbnew/pad.cpp:3226
+#: pcbnew/drc/drc_report.cpp:133 pcbnew/footprint.cpp:4923 pcbnew/pad.cpp:3226
 #: pcbnew/pad.cpp:3285 pcbnew/pcb_dimension.cpp:2138
 #: pcbnew/via_protection_ui_mixin.h:118
 #: pcbnew/widgets/appearance_controls.cpp:744
@@ -5828,7 +5830,7 @@ msgstr "<Nincs definiálva>"
 #: pcbnew/dialogs/dialog_footprint_properties_fp_editor_base.cpp:449
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:887
 #: pcbnew/dialogs/dialog_shape_properties_base.cpp:261
-#: pcbnew/dialogs/panel_zone_properties_base.cpp:106 pcbnew/footprint.cpp:4918
+#: pcbnew/dialogs/panel_zone_properties_base.cpp:106 pcbnew/footprint.cpp:4925
 #: pcbnew/pad.cpp:3287 pcbnew/pcb_table.cpp:933 pcbnew/pcb_textbox.cpp:835
 #: pcbnew/zone.cpp:1068 pcbnew/zone.cpp:1993
 msgid "Solid"
@@ -7502,7 +7504,7 @@ msgstr "Alsó"
 #: eeschema/sch_text.cpp:781 eeschema/sch_textbox.cpp:631
 #: pcbnew/dialogs/dialog_footprint_properties_base.cpp:59
 #: pcbnew/dialogs/dialog_footprint_properties_fp_editor_base.cpp:59
-#: pcbnew/footprint.cpp:4960 pcbnew/pad.cpp:3307 pcbnew/pcb_barcode.cpp:956
+#: pcbnew/footprint.cpp:4967 pcbnew/pad.cpp:3307 pcbnew/pcb_barcode.cpp:956
 #: pcbnew/pcb_dimension.cpp:1901 pcbnew/pcb_dimension.cpp:2004
 #: pcbnew/pcb_fields_grid_table.cpp:155 pcbnew/pcb_tablecell.cpp:359
 msgid "Orientation"
@@ -7650,8 +7652,8 @@ msgstr ""
 "KiCad által belsőleg definiált (nem szerkeszthető), az aktuálisan betöltött "
 "projekt fájl abszolút elérési útvonalára mutat. Ez a környezeti változó "
 "lehetővé teszi elérési útvonalak relatív megadását, például egy "
-"projektspecifikus lábkiosztás-könyvtár \"${KIPRJMOD}/libs/footprints."
-"pretty\"-ként definiálható."
+"projektspecifikus lábkiosztás-könyvtár \"${KIPRJMOD}/libs/"
+"footprints.pretty\"-ként definiálható."
 
 #: common/env_vars.cpp:150
 msgid "A directory containing system-wide scripts installed with KiCad."
@@ -9543,12 +9545,10 @@ msgid "Missing units for '%s'| (%s)"
 msgstr "Hiányzó mértékegység: '%s'| (%s)"
 
 #: common/libeval_compiler/libeval_compiler.cpp:1295
-#, c-format
 msgid "Type mismatch between '%s' and %lf"
 msgstr "Össze nem illő típusok: \"%s\" és %lf"
 
 #: common/libeval_compiler/libeval_compiler.cpp:1301
-#, c-format
 msgid "Type mismatch between %lf and '%s'"
 msgstr "Össze nem illő típusok: %lf és \"%s\""
 
@@ -10259,7 +10259,7 @@ msgstr "Alapértékek"
 #: eeschema/sch_symbol.cpp:3968 eeschema/widgets/search_handlers.cpp:160
 #: eeschema/widgets/search_handlers.cpp:259
 #: pcbnew/dialogs/dialog_board_reannotate_base.cpp:142
-#: pcbnew/footprint.cpp:4967 pcbnew/widgets/search_handlers.cpp:140
+#: pcbnew/footprint.cpp:4974 pcbnew/widgets/search_handlers.cpp:140
 msgid "Reference"
 msgstr "Referencia"
 
@@ -10279,7 +10279,7 @@ msgstr "Csoportosítás érték és lábkiosztás szerint"
 #: eeschema/lib_symbol.cpp:2836 eeschema/menubar.cpp:162
 #: eeschema/sch_rule_area.cpp:472 eeschema/sch_sheet.cpp:2154
 #: eeschema/sch_symbol.cpp:4036 eeschema/tools/sch_edit_tool.cpp:763
-#: pcbnew/footprint.cpp:4989 pcbnew/tools/edit_tool.cpp:560
+#: pcbnew/footprint.cpp:4996 pcbnew/tools/edit_tool.cpp:560
 msgid "Attributes"
 msgstr "Tulajdonságok"
 
@@ -13194,8 +13194,8 @@ msgid ""
 "\\Users\\username\\kicad\\my_python_script.py`, the command line would be:\n"
 "\n"
 "```\n"
-"python.exe C:\\Users\\username\\kicad\\my_python_script.py \"%I\" \"%O."
-"csv\"\n"
+"python.exe C:\\Users\\username\\kicad\\my_python_script.py \"%I\" "
+"\"%O.csv\"\n"
 "```\n"
 "\n"
 "On Linux, if the desired generator script for a CSV BOM is `/home/username/"
@@ -13277,8 +13277,8 @@ msgstr ""
 "\\Users\\username\\kicad\\my_python_script.py`, a parancssor:\n"
 "\n"
 "```\n"
-"python.exe C:\\Users\\username\\kicad\\my_python_script.py \"%I\" \"%O."
-"csv\"\n"
+"python.exe C:\\Users\\username\\kicad\\my_python_script.py \"%I\" "
+"\"%O.csv\"\n"
 "```\n"
 "\n"
 "Linux rendszeren, ha a kívánt generátor szkript egy CSV BOM-hoz a `/home/"
@@ -14694,7 +14694,7 @@ msgstr "Szintaxis súgó ablak megjelenítése"
 #: eeschema/widgets/sch_properties_panel.cpp:436
 #: pcbnew/dialogs/dialog_footprint_properties_base.cpp:27
 #: pcbnew/dialogs/dialog_footprint_properties_fp_editor_base.cpp:27
-#: pcbnew/footprint.cpp:4965 pcbnew/widgets/pcb_properties_panel.cpp:414
+#: pcbnew/footprint.cpp:4972 pcbnew/widgets/pcb_properties_panel.cpp:414
 msgid "Fields"
 msgstr "Mezők"
 
@@ -14897,8 +14897,8 @@ msgid ""
 "The value '%s' can't be converted to boolean correctly, it has been "
 "interpreted as 'False'"
 msgstr ""
-"A(z) '%s' értéket nem sikerült helyesen logikai értékké konvertálni, "
-"'False' (hamis) értékként lett értelmezve"
+"A(z) '%s' értéket nem sikerült helyesen logikai értékké konvertálni, 'False' "
+"(hamis) értékként lett értelmezve"
 
 #: eeschema/dialogs/dialog_lib_edit_pin_table.cpp:1017
 #: eeschema/dialogs/dialog_lib_edit_pin_table.cpp:1607
@@ -15282,7 +15282,7 @@ msgstr "Rajzjel létrehozása mint táprajzjel"
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:209
 #: pcbnew/dialogs/dialog_footprint_properties_base.cpp:206
 #: pcbnew/dialogs/dialog_footprint_properties_fp_editor_base.cpp:168
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:846
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:919
 #: pcbnew/drc/drc_test_provider_schematic_parity.cpp:197
 msgid "Exclude from bill of materials"
 msgstr "Kihagyni az anyagjegyzékből"
@@ -15554,7 +15554,8 @@ msgstr "Alkatrész kihagyása szimulációból"
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:219
 #: pcbnew/dialogs/dialog_footprint_properties_base.cpp:203
 #: pcbnew/dialogs/dialog_footprint_properties_fp_editor_base.cpp:165
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:842
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:915
+#: pcbnew/drc/drc_test_provider_schematic_parity.cpp:210
 msgid "Exclude from position files"
 msgstr "Kizárás pozíciófájlokból"
 
@@ -16551,7 +16552,7 @@ msgstr ""
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:224
 #: pcbnew/dialogs/dialog_footprint_properties_base.cpp:209
 #: pcbnew/dialogs/dialog_footprint_properties_fp_editor_base.cpp:171
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:850
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:923
 #: pcbnew/drc/drc_test_provider_schematic_parity.cpp:184
 msgid "Do not populate"
 msgstr "Nem beültetendő"
@@ -17322,6 +17323,7 @@ msgid "Code"
 msgstr "Kód"
 
 #: eeschema/dialogs/dialog_sim_model_base.cpp:226
+#, c++-format
 msgid "Save {} in Value field as \"{}\""
 msgstr "A(z) {} mentése az Érték mezőbe \"{}\" értékként"
 
@@ -19486,14 +19488,14 @@ msgid "'%s' is not a valid footprint identifier"
 msgstr "'%s' nem egy érvényes lábkiosztás-azonosító"
 
 #: eeschema/erc/erc.cpp:1935
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:1117
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:1213
 #, c-format
 msgid "The current configuration does not include the footprint library '%s'"
 msgstr ""
 "A jelenlegi konfiguráció nem tartalmazza a(z) '%s' lábkiosztás könyvtárat"
 
 #: eeschema/erc/erc.cpp:1944
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:1131
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:1227
 #, c-format
 msgid "The footprint library '%s' is not enabled in the current configuration"
 msgstr ""
@@ -19501,7 +19503,7 @@ msgstr ""
 "konfigurációban"
 
 #: eeschema/erc/erc.cpp:1953
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:1182
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:1278
 #, c-format
 msgid "Footprint '%s' not found in library '%s'"
 msgstr "A(z) '%s' lábkiosztás nem található a(z) '%s' könyvtárban"
@@ -20210,7 +20212,7 @@ msgid "Unit count differs."
 msgstr "Az egységek száma különbözik."
 
 #: eeschema/lib_symbol.cpp:2309
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:963
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:1040
 msgid "Graphic item count differs."
 msgstr "Grafikai elemek száma eltérő."
 
@@ -20624,7 +20626,7 @@ msgstr "Szabad"
 #: eeschema/pin_type.cpp:91 eeschema/sch_pin.cpp:1981
 #: pcbnew/dialogs/dialog_footprint_properties_base.cpp:188
 #: pcbnew/dialogs/dialog_footprint_properties_fp_editor_base.cpp:153
-#: pcbnew/footprint.cpp:1728 pcbnew/footprint.cpp:4908
+#: pcbnew/footprint.cpp:1728 pcbnew/footprint.cpp:4915
 msgid "Unspecified"
 msgstr "Meghatározatlan"
 
@@ -22670,7 +22672,7 @@ msgstr "Kapcsolási rajz szabályterület"
 
 #: eeschema/sch_rule_area.cpp:484 eeschema/sch_sheet.cpp:2163
 #: eeschema/sch_symbol.cpp:1495 eeschema/sch_symbol.cpp:4042
-#: pcbnew/footprint.cpp:4999 pcbnew/widgets/pcb_properties_panel.cpp:605
+#: pcbnew/footprint.cpp:5006 pcbnew/widgets/pcb_properties_panel.cpp:605
 #: pcbnew/widgets/pcb_properties_panel.cpp:619
 #: pcbnew/widgets/pcb_properties_panel.cpp:717
 msgid "Exclude From Bill of Materials"
@@ -22678,7 +22680,7 @@ msgstr "Kizárni az anyagjegyzékből"
 
 #: eeschema/sch_rule_area.cpp:489 eeschema/sch_sheet.cpp:2167
 #: eeschema/sch_symbol.cpp:1497 eeschema/sch_symbol.cpp:4054
-#: eeschema/tools/sch_actions.cpp:1103 pcbnew/footprint.cpp:5002
+#: eeschema/tools/sch_actions.cpp:1103 pcbnew/footprint.cpp:5009
 #: pcbnew/widgets/pcb_properties_panel.cpp:604
 #: pcbnew/widgets/pcb_properties_panel.cpp:617
 #: pcbnew/widgets/pcb_properties_panel.cpp:712
@@ -22826,7 +22828,7 @@ msgid "Hierarchical Sheet Pin '%s'"
 msgstr "Hierarchikus lap kivezető láb %s"
 
 #: eeschema/sch_symbol.cpp:1496 eeschema/sch_symbol.cpp:4050
-#: pcbnew/footprint.cpp:4996 pcbnew/widgets/pcb_properties_panel.cpp:606
+#: pcbnew/footprint.cpp:5003 pcbnew/widgets/pcb_properties_panel.cpp:606
 #: pcbnew/widgets/pcb_properties_panel.cpp:621
 #: pcbnew/widgets/pcb_properties_panel.cpp:722
 msgid "Exclude From Position Files"
@@ -22875,12 +22877,12 @@ msgid "Mirror Y"
 msgstr "Tükrözés Y tengelyen"
 
 #: eeschema/sch_symbol.cpp:3974 eeschema/widgets/search_handlers.cpp:171
-#: pcbnew/footprint.cpp:4973 pcbnew/widgets/search_handlers.cpp:145
+#: pcbnew/footprint.cpp:4980 pcbnew/widgets/search_handlers.cpp:145
 msgid "Library Link"
 msgstr "Könyvtár link"
 
 #: eeschema/sch_symbol.cpp:3978 eeschema/widgets/search_handlers.cpp:172
-#: pcbnew/footprint.cpp:4976 pcbnew/plot_board_layers.cpp:206
+#: pcbnew/footprint.cpp:4983 pcbnew/plot_board_layers.cpp:206
 #: pcbnew/widgets/search_handlers.cpp:146
 msgid "Library Description"
 msgstr "Könyvtár leírása"
@@ -23291,8 +23293,8 @@ msgid ""
 "    </tr>\n"
 "    <tr>\n"
 "        <th>Bus Definition</th>\n"
-"        <th>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"
-"&nbsp;&nbsp;&nbsp;</th>\n"
+"        <th>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"
+"</th>\n"
 "        <th>Resultant Nets</th>\n"
 "    </tr>\n"
 "    <tr>\n"
@@ -23343,9 +23345,9 @@ msgid ""
 "        <td>&nbsp;<br><samp>MEM{D_{[1..2]} ~{LATCH}}</samp></td>\n"
 "        <td></td>\n"
 "        <td> <samp>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<sub>&nbsp;</sub>&nbsp; "
-"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<sub>&nbsp;</sub>&nbsp; &nbsp;&nbsp;&nbsp;"
-"&nbsp;<u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u></samp><br> <samp>MEM.D<sub>1</"
-"sub>, MEM.D<sub>2</sub>, MEM.LATCH</samp> </td>\n"
+"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<sub>&nbsp;</sub>&nbsp; "
+"&nbsp;&nbsp;&nbsp;&nbsp;<u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u></samp><br> "
+"<samp>MEM.D<sub>1</sub>, MEM.D<sub>2</sub>, MEM.LATCH</samp> </td>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td><br></td>\n"
@@ -24219,8 +24221,8 @@ msgstr "Hiba az ideiglenes kimeneti fájl létrehozása közben"
 
 #: eeschema/sim/kibis/kibis.cpp:851
 msgid ""
-"Kibis does not support DUT values yet. https://ibis.org/summits/nov16a/chen."
-"pdf"
+"Kibis does not support DUT values yet. https://ibis.org/summits/nov16a/"
+"chen.pdf"
 msgstr ""
 "A Kibis egyelőre nem támogatja a DUT értékeket. https://ibis.org/summits/"
 "nov16a/chen.pdf"
@@ -28829,7 +28831,7 @@ msgstr "Réteg kiválasztása: %s"
 #: pcbnew/dialogs/panel_setup_zone_hatch_offsets_base.cpp:44
 #: pcbnew/dialogs/panel_zone_properties_base.cpp:286
 #: pcbnew/drc/rule_editor/panel_drc_rule_editor_base.cpp:154
-#: pcbnew/footprint.cpp:4954 pcbnew/footprint.cpp:4958
+#: pcbnew/footprint.cpp:4961 pcbnew/footprint.cpp:4965
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2151
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2681
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2683 pcbnew/pad.cpp:1808
@@ -29364,7 +29366,7 @@ msgid "Clear Recent Job Files"
 msgstr "Legutóbbi feladatfájlok törlése"
 
 #: gerbview/gerbview_frame.cpp:97
-#: resources/linux/launchers/org.kicad.gerbview.desktop.in:11
+#: resources/linux/launchers/org.kicad.gerbview.desktop.in:10
 msgid "KiCad Gerber Viewer"
 msgstr "KiCad Gerber Megjelenítő"
 
@@ -29943,8 +29945,8 @@ msgid ""
 "When specifying multiple variants, the output path must contain ${VARIANT} "
 "to generate separate output files for each variant.\n"
 msgstr ""
-"Több variáns megadásakor a kimeneti útvonalnak tartalmaznia kell a "
-"${VARIANT} elemet, hogy minden variánshoz külön kimeneti fájl jöjjön létre.\n"
+"Több variáns megadásakor a kimeneti útvonalnak tartalmaznia kell a $"
+"{VARIANT} elemet, hogy minden variánshoz külön kimeneti fájl jöjjön létre.\n"
 
 #: kicad/cli/command.cpp:144
 msgid "Input file"
@@ -39966,8 +39968,8 @@ msgstr "Forraszpaszta szigetelési távolság:"
 #: pcbnew/dialogs/dialog_footprint_properties_fp_editor_base.cpp:375
 msgid ""
 "Local solder paste clearance for this footprint.\n"
-"Enter an absolute value (e.g., -0.1mm), a percentage (e.g., -5%), or both (e."
-"g., -0.1mm - 5%).\n"
+"Enter an absolute value (e.g., -0.1mm), a percentage (e.g., -5%), or both "
+"(e.g., -0.1mm - 5%).\n"
 "If blank, the global value is used."
 msgstr ""
 "Helyi forraszpaszta szigetelési távolság ehhez a lábkiosztáshoz.\n"
@@ -40080,7 +40082,7 @@ msgstr "Lábkiosztás típusa:"
 
 #: pcbnew/dialogs/dialog_footprint_properties_base.cpp:188
 #: pcbnew/dialogs/dialog_footprint_properties_fp_editor_base.cpp:153
-#: pcbnew/footprint.cpp:1726 pcbnew/footprint.cpp:4906
+#: pcbnew/footprint.cpp:1726 pcbnew/footprint.cpp:4913
 msgid "Through hole"
 msgstr "Furatszerelt"
 
@@ -40091,13 +40093,13 @@ msgstr "Furatszerelt"
 #: pcbnew/dialogs/dialog_fp_edit_pad_table.cpp:435
 #: pcbnew/dialogs/dialog_fp_edit_pad_table.cpp:642
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:39 pcbnew/footprint.cpp:1723
-#: pcbnew/footprint.cpp:4907 pcbnew/pad.cpp:2098 pcbnew/pad.cpp:3212
+#: pcbnew/footprint.cpp:4914 pcbnew/pad.cpp:2098 pcbnew/pad.cpp:3212
 msgid "SMD"
 msgstr "SMD"
 
 #: pcbnew/dialogs/dialog_footprint_properties_base.cpp:200
 #: pcbnew/dialogs/dialog_footprint_properties_fp_editor_base.cpp:162
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:838
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:911
 msgid "Not in schematic"
 msgstr "Nincs a kapcsolási rajzban"
 
@@ -40164,7 +40166,7 @@ msgstr ""
 
 #: pcbnew/dialogs/dialog_footprint_properties_base.cpp:299
 #: pcbnew/dialogs/dialog_footprint_properties_fp_editor_base.cpp:365
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:831
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:904
 msgid "Allow bridged solder mask apertures between pads"
 msgstr "Hídolt forrasztásgátló réteg apertúrák engedélyezése forrszem között"
 
@@ -40176,8 +40178,8 @@ msgstr "Hídolt forrasztásgátló réteg apertúrák engedélyezése forrszem k
 #: pcbnew/dialogs/panel_setup_mask_and_paste_base.cpp:157
 msgid ""
 "Solder paste clearance relative to pad size.\n"
-"Enter an absolute value (e.g., -0.1mm), a percentage (e.g., -5%), or both (e."
-"g., -0.1mm - 5%).\n"
+"Enter an absolute value (e.g., -0.1mm), a percentage (e.g., -5%), or both "
+"(e.g., -0.1mm - 5%).\n"
 "This value can be superseded by local values for a footprint or a pad."
 msgstr ""
 "Forraszpaszta szigetelési távolság a forrszem méretéhez képest.\n"
@@ -40236,7 +40238,7 @@ msgstr ""
 
 #: pcbnew/dialogs/dialog_footprint_properties_base.h:120
 #: pcbnew/dialogs/dialog_footprint_properties_fp_editor_base.h:133
-#: pcbnew/footprint.cpp:4971
+#: pcbnew/footprint.cpp:4978
 msgid "Footprint Properties"
 msgstr "Lábkiosztás tulajdonságai"
 
@@ -41741,7 +41743,7 @@ msgid "Sheet Path"
 msgstr "Lap útvonala"
 
 #: pcbnew/dialogs/dialog_multichannel_generate_rule_areas.cpp:91
-#: pcbnew/footprint.cpp:2266 pcbnew/footprint.cpp:4984 pcbnew/zone.cpp:2022
+#: pcbnew/footprint.cpp:2266 pcbnew/footprint.cpp:4991 pcbnew/zone.cpp:2022
 msgid "Component Class"
 msgstr "Alkatrész osztály"
 
@@ -42067,8 +42069,8 @@ msgstr "Alapértelmezett forrszem-tulajdonságok a Forrszem hozzáadása eszköz
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:1030
 msgid ""
 "Local solder paste clearance for this pad.\n"
-"Enter an absolute value (e.g., -0.1mm), a percentage (e.g., -5%), or both (e."
-"g., -0.1mm - 5%).\n"
+"Enter an absolute value (e.g., -0.1mm), a percentage (e.g., -5%), or both "
+"(e.g., -0.1mm - 5%).\n"
 "If blank, the footprint or global value is used."
 msgstr ""
 "A forrszem helyi forraszpaszta-távolsága.\n"
@@ -42952,8 +42954,8 @@ msgstr ""
 "kimenethez.\n"
 "Ez a szélesség-korrekció a vezetősáv szélességének, valamint a forrszem és "
 "via mérethibáinak kompenzálására szolgál.\n"
-"Az ésszerű szélesség-korrekció értéke [-(MinTrackWidth-1), "
-"+(MinClearanceValue-1)] tartományban kell lennie."
+"Az ésszerű szélesség-korrekció értéke [-(MinTrackWidth-1), +"
+"(MinClearanceValue-1)] tartományban kell lennie."
 
 #: pcbnew/dialogs/dialog_plot_base.cpp:324
 msgid "Force A4 output"
@@ -45432,9 +45434,9 @@ msgid ""
 msgstr ""
 "### Dokumentáció\n"
 "\n"
-"A teljes dokumentáció elérhető itt: [https://docs.kicad.org](https://go."
-"kicad.org/docs/GetMajorMinorVersion/en/pcbnew/pcbnew."
-"html#custom_design_rules)."
+"A teljes dokumentáció elérhető itt: [https://docs.kicad.org](https://"
+"go.kicad.org/docs/GetMajorMinorVersion/en/pcbnew/"
+"pcbnew.html#custom_design_rules)."
 
 #: pcbnew/dialogs/panel_setup_rules_help_1clauses.h:2
 msgid ""
@@ -45476,8 +45478,8 @@ msgid ""
 "| Checks the width of annular rings on vias."
 "<br>                                                                                                                                                                                                                                                                                                                                                                                                          "
 "|\n"
-"| `assertion`               | \"&lt;"
-"expression>\"                                                                                                     "
+"| `assertion`               | "
+"\"&lt;expression>\"                                                                                                     "
 "| Checks the given expression."
 "<br>                                                                                                                                                                                                                                                                                                                                                                                                                        "
 "|\n"
@@ -45825,8 +45827,8 @@ msgid ""
 "\n"
 "Many properties of objects are available for testing in custom rule "
 "expressions. See the full documentation at [https://docs.kicad.org](https://"
-"go.kicad.org/docs/GetMajorMinorVersion/en/pcbnew/pcbnew."
-"html#custom_design_rules) for the complete list.\n"
+"go.kicad.org/docs/GetMajorMinorVersion/en/pcbnew/"
+"pcbnew.html#custom_design_rules) for the complete list.\n"
 "<br><br><br>\n"
 "\n"
 msgstr ""
@@ -46025,13 +46027,13 @@ msgid ""
 "\n"
 "    (rule \"Distance between Vias of Different Nets\"\n"
 "        (constraint hole_to_hole (min 0.254mm))\n"
-"        (condition \"A.Type == 'Via' && B.Type == 'Via' && A.Net != B."
-"Net\"))\n"
+"        (condition \"A.Type == 'Via' && B.Type == 'Via' && A.Net != "
+"B.Net\"))\n"
 "\n"
 "    (rule \"Clearance between Pads of Different Nets\"\n"
 "        (constraint clearance (min 3.0mm))\n"
-"        (condition \"A.Type == 'Pad' && B.Type == 'Pad' && A.Net != B."
-"Net\"))\n"
+"        (condition \"A.Type == 'Pad' && B.Type == 'Pad' && A.Net != "
+"B.Net\"))\n"
 "\n"
 "\n"
 "    (rule \"Via Hole to Track Clearance\"\n"
@@ -46537,7 +46539,7 @@ msgstr ""
 "Alapértelmezett forrszem csatlakozási típus a zónához.\n"
 "Ezt a beállítást a helyi forrszem beállítások felülbírálhatják"
 
-#: pcbnew/dialogs/panel_zone_properties_base.cpp:106 pcbnew/footprint.cpp:4917
+#: pcbnew/dialogs/panel_zone_properties_base.cpp:106 pcbnew/footprint.cpp:4924
 #: pcbnew/pad.cpp:3286 pcbnew/zone.cpp:1992
 msgid "Thermal reliefs"
 msgstr "Hőkönnyítések"
@@ -47697,390 +47699,395 @@ msgstr "(%s min. %s; tényleges %s)"
 msgid "Pad %s"
 msgstr "Forrszem %s"
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:259
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:317
 #, c-format
 msgid "%s has clearance override."
 msgstr "%s szigetelési távolsága felülbírált."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:266
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:324
 #, c-format
 msgid "%s has solder mask expansion override."
 msgstr "%s forrasztásgátló réteg kiterjesztése felülbírált."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:274
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:281
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:332
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:339
 #, c-format
 msgid "%s has solder paste clearance override."
 msgstr "%s forraszpaszta távolsága felülbírált."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:288
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:346
 #, c-format
 msgid "%s has zone connection override."
 msgstr "%s zóna csatlakozása felülbírált."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:295
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:353
 #, c-format
 msgid "%s has thermal relief gap override."
 msgstr "%s hőkönnyítés rése felülbírált."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:302
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:360
 #, c-format
 msgid "%s has thermal relief spoke width override."
 msgstr "%s hőkönnyítés küllőszélessége felülbírált."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:308
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:366
 #, c-format
 msgid "%s has thermal relief spoke angle override."
 msgstr "%s hőkönnyítés küllőszöge felülbírált."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:314
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:372
 #, c-format
 msgid "%s has zone knockout setting override."
 msgstr "%s zóna kizárási beállítása felülbírált."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:326
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:384
 #, c-format
 msgid "%s pad to die length differs."
 msgstr "%s forrszem–chip hossza eltér."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:328
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:500
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:386
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:558
 #, c-format
 msgid "%s position differs."
 msgstr "%s pozíciója eltér."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:331
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:389
 #, c-format
 msgid "%s has different numbers."
 msgstr "%s eltérő számmal rendelkezik."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:355
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:638
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:413
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:706
 #, c-format
 msgid "%s layers differ."
 msgstr "%s rétegei eltérnek."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:361
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:419
 #, c-format
 msgid "%s pad type differs."
 msgstr "%s forrszem típusa eltér."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:363
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:421
 #, c-format
 msgid "%s fabrication property differs."
 msgstr "%s gyártási tulajdonsága eltér."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:368
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:426
 #, c-format
 msgid "%s orientation differs."
 msgstr "%s tájolása eltér."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:379
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:437
 #, c-format
 msgid "%s pad shape type differs on layer %s."
 msgstr "%s forrszem alaktípusa eltér a(z) %s rétegen."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:384
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:442
 #, c-format
 msgid "%s size differs on layer %s."
 msgstr "%s mérete eltér a(z) %s rétegen."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:389
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:447
 #, c-format
 msgid "%s trapezoid delta differs on layer %s."
 msgstr "%s trapéz delta értéke eltér a(z) %s rétegen."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:397
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:455
 #, c-format
 msgid "%s rounded corners differ on layer %s."
 msgstr "%s lekerekített sarkak eltérnek a(z) %s rétegen."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:406
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:464
 #, c-format
 msgid "%s chamfered corner sizes differ on layer %s."
 msgstr "%s letört sarkok mérete eltér a(z) %s rétegen."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:412
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:470
 #, c-format
 msgid "%s chamfered corners differ on layer %s."
 msgstr "%s letört sarkok eltérnek a(z) %s rétegen."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:418
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:476
 #, c-format
 msgid "%s shape offset from hole differs on layer %s."
 msgstr "%s alak furathoz képesti eltolása eltér a(z) %s rétegen."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:424
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:482
 #, c-format
 msgid "%s drill shape differs."
 msgstr "%s furat alakja eltér."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:426
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:484
 #, c-format
 msgid "%s drill size differs."
 msgstr "%s furat mérete eltér."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:477
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:535
 #, c-format
 msgid "%s shape primitives differ on layer %s."
 msgstr "%s alakzat primitívek eltérnek a(z) %s rétegen."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:497
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:555
 #, c-format
 msgid "%s text differs."
 msgstr "%s szövege eltér."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:503
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:561
 #, c-format
 msgid "%s width differs."
 msgstr "%s szélessége eltér."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:505
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:563
 #, c-format
 msgid "%s height differs."
 msgstr "%s magassága eltér."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:508
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:566
 #, c-format
 msgid "%s text size differs."
 msgstr "%s szövegmérete eltér."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:511
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:569
 #, c-format
 msgid "%s code differs."
 msgstr "%s kódja eltér."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:513
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:571
 #, c-format
 msgid "%s error correction level differs."
 msgstr "%s hibajavítási szintje eltér."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:605
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:673
 #, c-format
 msgid "%s corner smoothing setting differs."
 msgstr "%s saroksimítási beállítása eltér."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:607
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:675
 #, c-format
 msgid "%s corner smoothing radius differs."
 msgstr "%s saroksimítási sugara eltér."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:609
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:677
 #, c-format
 msgid "%s name differs."
 msgstr "%s neve eltér."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:611
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:679
 #, c-format
 msgid "%s priority differs."
 msgstr "%s prioritása eltér."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:614
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:682
 #, c-format
 msgid "%s keep-out property differs."
 msgstr "%s tiltott terület tulajdonsága eltér."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:616
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:684
 #, c-format
 msgid "%s keep out zone fill setting differs."
 msgstr "%s tiltott zóna kitöltési beállítása eltér."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:618
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:686
 #, c-format
 msgid "%s keep out footprints setting differs."
 msgstr "%s tiltott lábkiosztás beállítása eltér."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:620
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:688
 #, c-format
 msgid "%s keep out pads setting differs."
 msgstr "%s tiltott forrszem beállítása eltér."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:622
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:690
 #, c-format
 msgid "%s keep out tracks setting differs."
 msgstr "%s tiltott vezetősáv beállítása eltér."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:624
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:692
 #, c-format
 msgid "%s keep out vias setting differs."
 msgstr "%s tiltott terület via beállítás eltér."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:647
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:715
 #, c-format
 msgid "%s pad connection property differs."
 msgstr "%s forrszem csatlakozási tulajdonság eltér."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:649
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:717
 #, c-format
 msgid "%s local clearance differs."
 msgstr "%s helyi szigetelési távolság eltér."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:651
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:719
 #, c-format
 msgid "%s thermal relief gap differs."
 msgstr "%s hőkönnyítés hézaga eltér."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:653
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:721
 #, c-format
 msgid "%s thermal relief spoke width differs."
 msgstr "%s hőkönnyítés küllő szélessége eltér."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:656
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:724
 #, c-format
 msgid "%s min thickness differs."
 msgstr "%s minimális vastagság eltér."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:659
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:727
 #, c-format
 msgid "%s remove islands setting differs."
 msgstr "%s szigetek eltávolítási beállítás eltér."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:661
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:729
 #, c-format
 msgid "%s minimum island size setting differs."
 msgstr "%s minimális sziget méret beállítás eltér."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:664
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:732
 #, c-format
 msgid "%s fill type differs."
 msgstr "%s kitöltési típus eltér."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:666
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:734
 #, c-format
 msgid "%s hatch width differs."
 msgstr "%s sraffozás szélessége eltér."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:668
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:736
 #, c-format
 msgid "%s hatch gap differs."
 msgstr "%s sraffozás hézaga eltér."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:670
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:738
 #, c-format
 msgid "%s hatch orientation differs."
 msgstr "%s sraffozás tájolása eltér."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:672
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:740
 #, c-format
 msgid "%s hatch smoothing level differs."
 msgstr "%s sraffozás simítási szintje eltér."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:674
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:742
 #, c-format
 msgid "%s hatch smoothing amount differs."
 msgstr "%s sraffozás simítási mértéke eltér."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:676
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:744
 #, c-format
 msgid "%s minimum hatch hole setting differs."
 msgstr "%s minimális sraffozás lyuk beállítás eltér."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:682
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:750
 #, c-format
 msgid "%s outline corner count differs."
 msgstr "%s körvonal sarokszám eltér."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:709
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:777
 #, c-format
 msgid "%s corners differ."
 msgstr "%s sarkok eltérnek."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:726
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:794
 msgid "Footprint stackup mode differs."
 msgstr "Lábkiosztás rétegszerkezet módja eltér."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:732
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:800
 msgid "Footprint layers differ."
 msgstr "Lábkiosztás rétegei eltérnek."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:764
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:832
 #, c-format
 msgid "Footprint has %lu layers not on board: %s"
 msgstr "A lábkiosztásnak %lu olyan rétege van, amely nincs a panelen: %s"
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:775
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:843
 #, c-format
 msgid "Board has %lu copper layers not in footprint: %s"
 msgstr "A panelnek %lu réz rétege van, amely nincs a lábkiosztásban: %s"
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:827
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:900
 msgid "Footprint types differ."
 msgstr "Lábkiosztás típusai eltérnek."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:830
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:837
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:841
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:845
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:849
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:903
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:910
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:914
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:918
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:922
 #, c-format
 msgid "'%s' settings differ."
 msgstr "A(z) '%s' beállítások eltérnek."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:859
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:932
 msgid "Footprint stackup differs."
 msgstr "A lábkiosztás rétegszerkezete eltér."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:877
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:950
 msgid "Pad clearance overridden."
 msgstr "Forrszem szigetelési távolság felülbírálva."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:884
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:957
 msgid "Solder mask expansion overridden."
 msgstr "Forrasztásgátló réteg kiterjesztés felülbírálva."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:892
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:965
 msgid "Solder paste absolute clearance overridden."
 msgstr "Forraszpaszta abszolút szigetelési távolság felülbírálva."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:899
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:972
 msgid "Solder paste relative clearance overridden."
 msgstr "Forraszpaszta relatív szigetelési távolság felülbírálva."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:906
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:979
 msgid "Zone connection overridden."
 msgstr "Zóna csatlakozás felülbírálva."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:911
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:916
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:984
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:989
 msgid "Net tie pad groups differ."
 msgstr "Hálózatkötő forrszem csoportok eltérnek."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:977
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:1017
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:1062
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:1104
 #, c-format
 msgid "%s differs."
 msgstr "%s különbözik."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:1003
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:1090
 msgid "Barcode count differs."
 msgstr "Vonalkód darabszám eltér."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:1030
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:1117
 msgid "Pad count differs."
 msgstr "Forrszem darabszám eltér."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:1051
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:1140
 msgid "Rule area count differs."
 msgstr "Szabály terület darabszám eltér."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:1070
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:1159
 msgid "No project loaded, skipping library parity tests."
 msgstr "Nincs betöltött projekt, a könyvtár paritás tesztek kihagyva."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:1074
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:1163
 msgid "Loading footprint library table..."
 msgstr "Lábkiosztás könyvtár táblázat betöltése..."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:1084
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:1172
+#, fuzzy
+msgid "No footprint library manager available, skipping library parity tests."
+msgstr "Nincs betöltött projekt, a könyvtár paritás tesztek kihagyva."
+
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:1180
 msgid "Checking board footprints against library..."
 msgstr "Panel lábkiosztások ellenőrzése a könyvtárhoz képest..."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:1145
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:1241
 #, c-format
 msgid "The footprint library '%s' was not found at '%s'"
 msgstr "A '%s' lábkiosztás könyvtár nem található itt: '%s'"
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:1195
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:1291
 #, c-format
 msgid "Footprint '%s' does not match copy in library '%s'"
 msgstr "A '%s' lábkiosztás nem egyezik meg a '%s' könyvtárban lévő másolatával"
@@ -48216,42 +48223,43 @@ msgstr "%s nem felel meg a rajzjel lábkiosztás-szűrőinek (%s)"
 
 #: pcbnew/drc/drc_test_provider_schematic_parity.cpp:184
 #: pcbnew/drc/drc_test_provider_schematic_parity.cpp:197
+#: pcbnew/drc/drc_test_provider_schematic_parity.cpp:210
 #, c-format
 msgid "'%s' settings differ"
 msgstr "A(z) '%s' beállítások eltérnek"
 
-#: pcbnew/drc/drc_test_provider_schematic_parity.cpp:246
+#: pcbnew/drc/drc_test_provider_schematic_parity.cpp:259
 #, c-format
 msgid "Missing symbol field '%s' in footprint"
 msgstr "Hiányzó rajzjel-mező '%s' a lábkiosztásban"
 
-#: pcbnew/drc/drc_test_provider_schematic_parity.cpp:256
+#: pcbnew/drc/drc_test_provider_schematic_parity.cpp:269
 #, c-format
 msgid "Field '%s' differs (PCB: '%s', Schematic: '%s')"
 msgstr "A(z) '%s' mező eltér (PCB: '%s', kapcsolási rajz: '%s')"
 
-#: pcbnew/drc/drc_test_provider_schematic_parity.cpp:286
+#: pcbnew/drc/drc_test_provider_schematic_parity.cpp:299
 msgid "No corresponding pin found in schematic"
 msgstr "Nem található megfelelő láb a kapcsolási rajzban"
 
-#: pcbnew/drc/drc_test_provider_schematic_parity.cpp:296
+#: pcbnew/drc/drc_test_provider_schematic_parity.cpp:309
 #, c-format
 msgid "Pad missing net given by schematic (%s)"
 msgstr "A forrszem hálózata hiányzik a kapcsolási rajz szerint (%s)"
 
-#: pcbnew/drc/drc_test_provider_schematic_parity.cpp:312
+#: pcbnew/drc/drc_test_provider_schematic_parity.cpp:325
 #, c-format
 msgid "Pad net (%s) doesn't match net given by schematic (%s)"
 msgstr ""
 "A forrszem hálózata (%s) nem egyezik a kapcsolási rajz által megadott "
 "hálózattal (%s)"
 
-#: pcbnew/drc/drc_test_provider_schematic_parity.cpp:345
+#: pcbnew/drc/drc_test_provider_schematic_parity.cpp:358
 #, c-format
 msgid "No pad found for pin %s in schematic"
 msgstr "Nem található forrszem a kapcsolási rajz %s lábához"
 
-#: pcbnew/drc/drc_test_provider_schematic_parity.cpp:380
+#: pcbnew/drc/drc_test_provider_schematic_parity.cpp:393
 msgid "Checking PCB to schematic parity..."
 msgstr "PCB és kapcsolási rajz egyezésének ellenőrzése..."
 
@@ -49501,44 +49509,44 @@ msgid "(pad %s appears in more than one net-tie pad group)"
 msgstr ""
 "(a(z) %s forrszem egynél több hálózati kötés forrszem-csoportban szerepel)"
 
-#: pcbnew/footprint.cpp:4915 pcbnew/pad.cpp:3284 pcbnew/zone.cpp:1990
+#: pcbnew/footprint.cpp:4922 pcbnew/pad.cpp:3284 pcbnew/zone.cpp:1990
 msgid "Inherited"
 msgstr "Örökölt"
 
-#: pcbnew/footprint.cpp:4919 pcbnew/pad.cpp:3288 pcbnew/zone.cpp:1994
+#: pcbnew/footprint.cpp:4926 pcbnew/pad.cpp:3288 pcbnew/zone.cpp:1994
 msgid "Thermal reliefs for PTH"
 msgstr "PTH hőkönnyítések"
 
-#: pcbnew/footprint.cpp:4992
+#: pcbnew/footprint.cpp:4999
 #, fuzzy
 msgid "Footprint Type"
 msgstr "Lábkiosztás típusa:"
 
-#: pcbnew/footprint.cpp:4994
+#: pcbnew/footprint.cpp:5001
 msgid "Not in Schematic"
 msgstr "Nincs a kapcsolási rajzban"
 
-#: pcbnew/footprint.cpp:5006 pcbnew/pad.cpp:3669
+#: pcbnew/footprint.cpp:5013 pcbnew/pad.cpp:3669
 msgid "Overrides"
 msgstr "Felülír"
 
-#: pcbnew/footprint.cpp:5008
+#: pcbnew/footprint.cpp:5015
 msgid "Exempt From Courtyard Requirement"
 msgstr "Udvar-követelmény alól mentesítve"
 
-#: pcbnew/footprint.cpp:5011 pcbnew/pad.cpp:3671
+#: pcbnew/footprint.cpp:5018 pcbnew/pad.cpp:3671
 msgid "Clearance Override"
 msgstr "Szigetelési távolság felülírása"
 
-#: pcbnew/footprint.cpp:5015 pcbnew/pad.cpp:3679
+#: pcbnew/footprint.cpp:5022 pcbnew/pad.cpp:3679
 msgid "Solderpaste Margin Override"
 msgstr "Forraszpaszta margó felülírása"
 
-#: pcbnew/footprint.cpp:5019 pcbnew/pad.cpp:3683
+#: pcbnew/footprint.cpp:5026 pcbnew/pad.cpp:3683
 msgid "Solderpaste Margin Ratio Override"
 msgstr "Forraszpaszta margó arány felülírása"
 
-#: pcbnew/footprint.cpp:5024 pcbnew/pad.cpp:3688
+#: pcbnew/footprint.cpp:5031 pcbnew/pad.cpp:3688
 msgid "Zone Connection Style"
 msgstr "Zónacsatlakozási stílus"
 
@@ -50905,8 +50913,8 @@ msgstr "\"%s:%s\" alkatrész feldolgozása."
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:2166
 #, c-format
 msgid ""
-"Warning: %s footprint '%s' is missing a library name. Use the full 'Library:"
-"Footprint' format to avoid repeated update notifications."
+"Warning: %s footprint '%s' is missing a library name. Use the full "
+"'Library:Footprint' format to avoid repeated update notifications."
 msgstr ""
 "Figyelmeztetés: A(z) %s '%s' lábkiosztásból hiányzik a könyvtár neve. Az "
 "ismétlődő frissítési értesítések elkerülése érdekében használja a teljes "
@@ -51502,7 +51510,7 @@ msgstr "+/- a váltáshoz"
 msgid "Edit Vertices"
 msgstr "Csúcsok szerkesztése"
 
-#: pcbnew/pcb_base_frame.cpp:1258
+#: pcbnew/pcb_base_frame.cpp:1259
 msgid ""
 "The library containing the current footprint has changed.\n"
 "Do you want to reload the footprint?"
@@ -54025,8 +54033,8 @@ msgid ""
 "<i>Note that markup has precedence over variable expansion.</i>\n"
 "<p></p>\n"
 "<p><b>Footprint Cross-References:</b> Reference fields and pads on other "
-"footprints using <samp>${refdes:field}</samp> or <samp>${refdes:"
-"function(pad)}</samp> syntax.</p>\n"
+"footprints using <samp>${refdes:field}</samp> or <samp>$"
+"{refdes:function(pad)}</samp> syntax.</p>\n"
 "<p><b>Nested Variables:</b> Variables can contain other variables. Inner "
 "variables are expanded first. Maximum nesting depth: 10 levels.</p>\n"
 "<p><b>Error Messages:</b></p>\n"
@@ -56561,16 +56569,16 @@ msgstr "Az lábkiosztásban nem található adatlap."
 msgid "No footprint problems found."
 msgstr "Nem találtunk hibát az lábkiosztásokkal."
 
-#: pcbnew/tools/generator_tool.cpp:175
+#: pcbnew/tools/generator_tool.cpp:177
 msgid "Regenerate All"
 msgstr "Összes újragenerálása"
 
-#: pcbnew/tools/generator_tool.cpp:182
+#: pcbnew/tools/generator_tool.cpp:184
 #, c-format
 msgid "Update %s"
 msgstr "%s frissítése"
 
-#: pcbnew/tools/generator_tool.cpp:240
+#: pcbnew/tools/generator_tool.cpp:242
 msgid "Regenerate Selected"
 msgstr "Kijelöltek újragenerálása"
 
@@ -60580,94 +60588,102 @@ msgstr "hőkönnyítések PTH-hoz"
 msgid "[INFO] load failed: %s"
 msgstr "[INFO] a betöltés sikertelen: %s"
 
-#: resources/linux/launchers/org.kicad.bitmap2component.desktop.in:6
+#: resources/linux/launchers/org.kicad.bitmap2component.desktop.in:5
 msgid "bitmap2component;Bitmap;Converter;"
 msgstr "bitmap2component;Bitmap;Konverter;"
 
-#: resources/linux/launchers/org.kicad.bitmap2component.desktop.in:12
+#: resources/linux/launchers/org.kicad.bitmap2component.desktop.in:11
 msgid "Bitmap to Component Converter"
 msgstr "Bitmap–alkatrész konverter"
 
-#: resources/linux/launchers/org.kicad.bitmap2component.desktop.in:13
+#: resources/linux/launchers/org.kicad.bitmap2component.desktop.in:12
 msgid "Create a component from a bitmap for use with KiCad"
 msgstr "Alkatrész létrehozása bitmapból KiCad-hez való használatra"
 
-#: resources/linux/launchers/org.kicad.eeschema.desktop.in:11
+#: resources/linux/launchers/org.kicad.eeschema.desktop.in:10
 msgid "KiCad Schematic Editor (Standalone)"
 msgstr "KiCad Kapcsolási rajz szerkesztő (Önálló)"
 
-#: resources/linux/launchers/org.kicad.eeschema.desktop.in:12
+#: resources/linux/launchers/org.kicad.eeschema.desktop.in:11
 msgid "Schematic Capture Tool"
 msgstr "Kapcsolási rajz rögzítő eszköz"
 
-#: resources/linux/launchers/org.kicad.eeschema.desktop.in:13
+#: resources/linux/launchers/org.kicad.eeschema.desktop.in:12
 msgid "Standalone schematic editor for KiCad schematics"
 msgstr "Önálló kapcsolási rajz szerkesztő KiCad kapcsolási rajzokhoz"
 
-#: resources/linux/launchers/org.kicad.eeschema.desktop.in:14
+#: resources/linux/launchers/org.kicad.eeschema.desktop.in:13
 msgid "eeschema"
 msgstr "eeschema"
 
-#: resources/linux/launchers/org.kicad.gerbview.desktop.in:12
+#: resources/linux/launchers/org.kicad.gerbview.desktop.in:11
 msgid "Gerber File Viewer"
 msgstr "Gerber fájl megjelenítő"
 
-#: resources/linux/launchers/org.kicad.gerbview.desktop.in:13
+#: resources/linux/launchers/org.kicad.gerbview.desktop.in:12
 msgid "View Gerber files"
 msgstr "Gerber fájlok megtekintése"
 
-#: resources/linux/launchers/org.kicad.gerbview.desktop.in:14
+#: resources/linux/launchers/org.kicad.gerbview.desktop.in:13
 msgid "gerbview;PCB;Gerber;"
 msgstr "gerbview;PCB;Gerber;"
 
-#: resources/linux/launchers/org.kicad.kicad.desktop.in:10
+#: resources/linux/launchers/org.kicad.kicad.desktop.in:9
 msgid "Projectmanager;"
 msgstr "Projektmenedzser;"
 
-#: resources/linux/launchers/org.kicad.kicad.desktop.in:13
+#: resources/linux/launchers/org.kicad.kicad.desktop.in:12
 msgid "EDA Suite"
 msgstr "EDA csomag"
 
-#: resources/linux/launchers/org.kicad.kicad.desktop.in:14
+#: resources/linux/launchers/org.kicad.kicad.desktop.in:13
 msgid "Suite of tools for schematic design and circuit board layout"
 msgstr ""
 "Eszközkészlet kapcsolási rajz tervezéséhez és áramköri lap elrendezéséhez"
 
-#: resources/linux/launchers/org.kicad.pcbcalculator.desktop.in:10
+#: resources/linux/launchers/org.kicad.pcbcalculator.desktop.in:9
 msgid "KiCad PCB Calculator"
 msgstr "KiCad PCB Kalkulátor"
 
-#: resources/linux/launchers/org.kicad.pcbcalculator.desktop.in:11
+#: resources/linux/launchers/org.kicad.pcbcalculator.desktop.in:10
 msgid "PCB;Calculator;"
 msgstr "PCB;Kalkulátor;"
 
-#: resources/linux/launchers/org.kicad.pcbcalculator.desktop.in:12
+#: resources/linux/launchers/org.kicad.pcbcalculator.desktop.in:11
 msgid "PCB Calculator"
 msgstr "PCB Kalkulátor"
 
-#: resources/linux/launchers/org.kicad.pcbcalculator.desktop.in:13
+#: resources/linux/launchers/org.kicad.pcbcalculator.desktop.in:12
 msgid "Calculator for various electronics-related computations"
 msgstr "Számológép különféle, elektronikával kapcsolatos számításokhoz"
 
-#: resources/linux/launchers/org.kicad.pcbnew.desktop.in:5
+#: resources/linux/launchers/org.kicad.pcbnew.desktop.in:4
 msgid "pcbnew;PCB;Circuit;Layout;Design;Editor;Footprint;"
 msgstr "pcbnew;PCB;Kapcsolás;Elrendezés;Tervezés;Szerkesztő;Lábkiosztás;"
 
-#: resources/linux/launchers/org.kicad.pcbnew.desktop.in:12
+#: resources/linux/launchers/org.kicad.pcbnew.desktop.in:11
 msgid "KiCad PCB Editor (Standalone)"
 msgstr "KiCad NYÁK tervező (Önálló)"
 
-#: resources/linux/launchers/org.kicad.pcbnew.desktop.in:13
+#: resources/linux/launchers/org.kicad.pcbnew.desktop.in:12
 msgid "PCB layout editor"
 msgstr "PCB elrendezési szerkesztő"
 
-#: resources/linux/launchers/org.kicad.pcbnew.desktop.in:14
+#: resources/linux/launchers/org.kicad.pcbnew.desktop.in:13
 msgid "Standalone circuit board editor for KiCad boards"
 msgstr "Önálló áramköri lap szerkesztő KiCad panelekhez"
 
 #: resources/linux/metainfo/org.kicad.kicad.metainfo.xml.in:14
 msgid "An EDA suite for schematic and circuit board design"
 msgstr "EDA csomag kapcsolási rajz és áramköri lap tervezéséhez"
+
+#: resources/linux/metainfo/org.kicad.kicad.metainfo.xml.in:35
+msgid "EDA"
+msgstr "EDA"
+
+#: resources/linux/metainfo/org.kicad.kicad.metainfo.xml.in:38
+msgid "Circuit board"
+msgstr "Áramköri lap"
 
 #: resources/linux/metainfo/org.kicad.kicad.metainfo.xml.in:50
 msgid ""
@@ -60758,12 +60774,6 @@ msgstr "A felhasználói szkript elérési útja nem hozható létre: %s."
 #, c-format
 #~ msgid "%s (%s)"
 #~ msgstr "%s (%s)"
-
-#~ msgid "EDA"
-#~ msgstr "EDA"
-
-#~ msgid "Circuit board"
-#~ msgstr "Áramköri lap"
 
 #, c-format
 #~ msgid "Symbol '%s.asy' not found"
@@ -61774,8 +61784,8 @@ msgstr "A felhasználói szkript elérési útja nem hozható létre: %s."
 #~ "    </tr>\n"
 #~ "    <tr>\n"
 #~ "        <th>Bus Definition</th>\n"
-#~ "        <th>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"
-#~ "&nbsp;&nbsp;&nbsp;</th>\n"
+#~ "        <th>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"
+#~ "</th>\n"
 #~ "        <th>Resultant Nets</th>\n"
 #~ "    </tr>\n"
 #~ "    <tr>\n"
@@ -61826,9 +61836,9 @@ msgstr "A felhasználói szkript elérési útja nem hozható létre: %s."
 #~ "        <td>&nbsp;<br><samp>MEM{D_{[1..2]} ~{LATCH}}</samp></td>\n"
 #~ "        <td></td>\n"
 #~ "        <td> <samp>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<sub>&nbsp;</sub>&nbsp; "
-#~ "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<sub>&nbsp;</sub>&nbsp; &nbsp;&nbsp;&nbsp;"
-#~ "&nbsp;<u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u></samp><br> <samp>MEM.D<sub>1</"
-#~ "sub>, MEM.D<sub>2</sub>, MEM.LATCH</samp> </td>\n"
+#~ "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<sub>&nbsp;</sub>&nbsp; "
+#~ "&nbsp;&nbsp;&nbsp;&nbsp;<u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u></samp><br> "
+#~ "<samp>MEM.D<sub>1</sub>, MEM.D<sub>2</sub>, MEM.LATCH</samp> </td>\n"
 #~ "    </tr>\n"
 #~ "    <tr>\n"
 #~ "        <td><br></td>\n"
@@ -61914,8 +61924,8 @@ msgstr "A felhasználói szkript elérési útja nem hozható létre: %s."
 #~ "    </tr>\n"
 #~ "    <tr>\n"
 #~ "        <th>Busz Definiciók</th>\n"
-#~ "        <th>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"
-#~ "&nbsp;&nbsp;&nbsp;</th>\n"
+#~ "        <th>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"
+#~ "</th>\n"
 #~ "        <th>Eredmény</th>\n"
 #~ "    </tr>\n"
 #~ "    <tr>\n"
@@ -61966,9 +61976,9 @@ msgstr "A felhasználói szkript elérési útja nem hozható létre: %s."
 #~ "        <td>&nbsp;<br><samp>MEM{D_{[1..2]} ~{LATCH}}</samp></td>\n"
 #~ "        <td></td>\n"
 #~ "        <td> <samp>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<sub>&nbsp;</sub>&nbsp; "
-#~ "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<sub>&nbsp;</sub>&nbsp; &nbsp;&nbsp;&nbsp;"
-#~ "&nbsp;<u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u></samp><br> <samp>MEM.D<sub>1</"
-#~ "sub>, MEM.D<sub>2</sub>, MEM.LATCH</samp> </td>\n"
+#~ "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<sub>&nbsp;</sub>&nbsp; "
+#~ "&nbsp;&nbsp;&nbsp;&nbsp;<u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u></samp><br> "
+#~ "<samp>MEM.D<sub>1</sub>, MEM.D<sub>2</sub>, MEM.LATCH</samp> </td>\n"
 #~ "    </tr>\n"
 #~ "    <tr>\n"
 #~ "        <td><br></td>\n"
@@ -67260,8 +67270,8 @@ msgstr "A felhasználói szkript elérési útja nem hozható létre: %s."
 #~ "Enter the python symbol which implements the SCH_PLUGIN::Symbol*() "
 #~ "functions."
 #~ msgstr ""
-#~ "Adja meg azt a Python szimbólumot, amely implementálja a SCH_PLUGIN::"
-#~ "Symbol*() függvényeket."
+#~ "Adja meg azt a Python szimbólumot, amely implementálja a "
+#~ "SCH_PLUGIN::Symbol*() függvényeket."
 
 #, fuzzy
 #~ msgid "Gerber (experimental)"
@@ -72721,15 +72731,15 @@ msgstr "A felhasználói szkript elérési útja nem hozható létre: %s."
 #~ msgid ""
 #~ "DXF only:\n"
 #~ "Check to plot all layers in polygon mode.\n"
-#~ "Uncheck to plot in sketch mode layers that don't support polygons (*."
-#~ "SilkS, *_User, Edge.Cuts, Margin, *.CrtYd, *.Fab)\n"
+#~ "Uncheck to plot in sketch mode layers that don't support polygons "
+#~ "(*.SilkS, *_User, Edge.Cuts, Margin, *.CrtYd, *.Fab)\n"
 #~ "and plot in polygon mode other layers (*.Cu, *.Adhes, *.Paste, *.Mask)"
 #~ msgstr ""
 #~ "Csak DXF:\n"
 #~ "Jelölje be, ha az összes réteget körvonal (sokszög) módban kívánja "
 #~ "plottolni.\n"
-#~ "Ne jelölje be, ha körvonal (sokszög) módot nem támogató rétegeket (*."
-#~ "SilkS, *_User, Edge.Cuts, Margin, *.CrtYd, *.Fab)\n"
+#~ "Ne jelölje be, ha körvonal (sokszög) módot nem támogató rétegeket "
+#~ "(*.SilkS, *_User, Edge.Cuts, Margin, *.CrtYd, *.Fab)\n"
 #~ "vázlat módban, a töbi réteget (*.Cu, *.Adhes, *.Paste, *.Mask) viszont "
 #~ "körvonal (sokszög) módban szeretné plottolni."
 

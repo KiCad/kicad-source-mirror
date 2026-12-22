@@ -4,10 +4,10 @@ msgid ""
 msgstr ""
 "Project-Id-Version: KiCad\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 16:09+0300\n"
+"POT-Creation-Date: 2026-12-21 17:50-0800\n"
 "PO-Revision-Date: 2026-12-04 00:51+0000\n"
-"Last-Translator: Seth Hillbrand <sethhillbrand@users.noreply.hosted.weblate."
-"org>\n"
+"Last-Translator: Seth Hillbrand "
+"<sethhillbrand@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Hebrew <https://hosted.weblate.org/projects/kicad/v10/he/>\n"
 "Language: he\n"
 "MIME-Version: 1.0\n"
@@ -1754,7 +1754,7 @@ msgid "Image Converter"
 msgstr "ממיר תמונה"
 
 #: bitmap2component/bitmap2cmp_frame.cpp:156
-#: resources/linux/launchers/org.kicad.bitmap2component.desktop.in:11
+#: resources/linux/launchers/org.kicad.bitmap2component.desktop.in:10
 msgid "KiCad Image Converter"
 msgstr "ממיר תמונה KiCad"
 
@@ -2257,7 +2257,7 @@ msgid "&No"
 msgstr "&לא"
 
 #: common/design_block_io.cpp:68
-#: resources/linux/launchers/org.kicad.kicad.desktop.in:12
+#: resources/linux/launchers/org.kicad.kicad.desktop.in:11
 #: resources/linux/metainfo/org.kicad.kicad.metainfo.xml.in:7
 msgid "KiCad"
 msgstr "KiCad"
@@ -2391,7 +2391,7 @@ msgstr "שגיאה פנימית"
 #: eeschema/lib_symbol.cpp:2805 eeschema/sch_symbol.cpp:2787
 #: eeschema/sch_symbol.cpp:3397 eeschema/sch_symbol.cpp:3982
 #: eeschema/symbol_editor/symbol_editor.cpp:1786
-#: eeschema/symbol_viewer_frame.cpp:398 pcbnew/footprint.cpp:4979
+#: eeschema/symbol_viewer_frame.cpp:398 pcbnew/footprint.cpp:4986
 #: pcbnew/generate_footprint_info.cpp:39 pcbnew/plot_board_layers.cpp:209
 msgid "Keywords"
 msgstr "מילות מפתח"
@@ -3214,6 +3214,7 @@ msgstr "שם הפרויקט"
 
 #: common/dialogs/dialog_import_choose_project.cpp:34
 #: kicad/cli/command_pcb.h:31 pcbnew/board.cpp:1794
+#: resources/linux/metainfo/org.kicad.kicad.metainfo.xml.in:36
 msgid "PCB"
 msgstr "מעגל מודפס"
 
@@ -3222,6 +3223,7 @@ msgstr "מעגל מודפס"
 #: eeschema/widgets/hierarchy_pane.cpp:832
 #: eeschema/widgets/hierarchy_pane.cpp:838
 #: eeschema/widgets/symbol_diff_widget.cpp:44
+#: resources/linux/metainfo/org.kicad.kicad.metainfo.xml.in:37
 msgid "Schematic"
 msgstr "סכימה"
 
@@ -5475,7 +5477,7 @@ msgstr "זום"
 #: pcbnew/dialogs/dialog_track_via_properties_base.cpp:581
 #: pcbnew/dialogs/panel_zone_properties_base.cpp:106
 #: pcbnew/dialogs/panel_zone_properties_base.cpp:337
-#: pcbnew/drc/drc_report.cpp:133 pcbnew/footprint.cpp:4916 pcbnew/pad.cpp:3226
+#: pcbnew/drc/drc_report.cpp:133 pcbnew/footprint.cpp:4923 pcbnew/pad.cpp:3226
 #: pcbnew/pad.cpp:3285 pcbnew/pcb_dimension.cpp:2138
 #: pcbnew/via_protection_ui_mixin.h:118
 #: pcbnew/widgets/appearance_controls.cpp:744
@@ -5720,7 +5722,7 @@ msgstr "<לא מוגדר>"
 #: pcbnew/dialogs/dialog_footprint_properties_fp_editor_base.cpp:449
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:887
 #: pcbnew/dialogs/dialog_shape_properties_base.cpp:261
-#: pcbnew/dialogs/panel_zone_properties_base.cpp:106 pcbnew/footprint.cpp:4918
+#: pcbnew/dialogs/panel_zone_properties_base.cpp:106 pcbnew/footprint.cpp:4925
 #: pcbnew/pad.cpp:3287 pcbnew/pcb_table.cpp:933 pcbnew/pcb_textbox.cpp:835
 #: pcbnew/zone.cpp:1068 pcbnew/zone.cpp:1993
 msgid "Solid"
@@ -7377,7 +7379,7 @@ msgstr "תחתון"
 #: eeschema/sch_text.cpp:781 eeschema/sch_textbox.cpp:631
 #: pcbnew/dialogs/dialog_footprint_properties_base.cpp:59
 #: pcbnew/dialogs/dialog_footprint_properties_fp_editor_base.cpp:59
-#: pcbnew/footprint.cpp:4960 pcbnew/pad.cpp:3307 pcbnew/pcb_barcode.cpp:956
+#: pcbnew/footprint.cpp:4967 pcbnew/pad.cpp:3307 pcbnew/pcb_barcode.cpp:956
 #: pcbnew/pcb_dimension.cpp:1901 pcbnew/pcb_dimension.cpp:2004
 #: pcbnew/pcb_fields_grid_table.cpp:155 pcbnew/pcb_tablecell.cpp:359
 msgid "Orientation"
@@ -7520,8 +7522,8 @@ msgstr ""
 "מוגדר פנימית על ידי KiCad (לא ניתן לעריכה) ומוגדר לנתיב המוחלט של קובץ "
 "הפרויקט הטעון כעת. ניתן להשתמש במשתנה סביבה זה להגדרת קבצים ונתיבים יחסיים "
 "לפרויקט הטעון כעת. לדוגמה, ${KIPRJMOD}/libs/footprints.pretty יכול להיות "
-"מוגדר כתיקייה המכילה ספריית תצורות רכיב ספציפית לפרויקט בשם footprints."
-"pretty."
+"מוגדר כתיקייה המכילה ספריית תצורות רכיב ספציפית לפרויקט בשם "
+"footprints.pretty."
 
 #: common/env_vars.cpp:150
 msgid "A directory containing system-wide scripts installed with KiCad."
@@ -9396,12 +9398,10 @@ msgid "Missing units for '%s'| (%s)"
 msgstr "יחידות חסרות עבור '%s'| (%s)"
 
 #: common/libeval_compiler/libeval_compiler.cpp:1295
-#, c-format
 msgid "Type mismatch between '%s' and %lf"
 msgstr "חוסר התאמת סוג בין '%s' לבין %lf"
 
 #: common/libeval_compiler/libeval_compiler.cpp:1301
-#, c-format
 msgid "Type mismatch between %lf and '%s'"
 msgstr "חוסר התאמת סוג בין %lf לבין '%s'"
 
@@ -10098,7 +10098,7 @@ msgstr "עריכת ברירת מחדל"
 #: eeschema/sch_symbol.cpp:3968 eeschema/widgets/search_handlers.cpp:160
 #: eeschema/widgets/search_handlers.cpp:259
 #: pcbnew/dialogs/dialog_board_reannotate_base.cpp:142
-#: pcbnew/footprint.cpp:4967 pcbnew/widgets/search_handlers.cpp:140
+#: pcbnew/footprint.cpp:4974 pcbnew/widgets/search_handlers.cpp:140
 msgid "Reference"
 msgstr "הפניה"
 
@@ -10118,7 +10118,7 @@ msgstr "מקובץ לפי ערך ותצורת רכיב"
 #: eeschema/lib_symbol.cpp:2836 eeschema/menubar.cpp:162
 #: eeschema/sch_rule_area.cpp:472 eeschema/sch_sheet.cpp:2154
 #: eeschema/sch_symbol.cpp:4036 eeschema/tools/sch_edit_tool.cpp:763
-#: pcbnew/footprint.cpp:4989 pcbnew/tools/edit_tool.cpp:560
+#: pcbnew/footprint.cpp:4996 pcbnew/tools/edit_tool.cpp:560
 msgid "Attributes"
 msgstr "תכונות"
 
@@ -12992,8 +12992,8 @@ msgid ""
 "\\Users\\username\\kicad\\my_python_script.py`, the command line would be:\n"
 "\n"
 "```\n"
-"python.exe C:\\Users\\username\\kicad\\my_python_script.py \"%I\" \"%O."
-"csv\"\n"
+"python.exe C:\\Users\\username\\kicad\\my_python_script.py \"%I\" "
+"\"%O.csv\"\n"
 "```\n"
 "\n"
 "On Linux, if the desired generator script for a CSV BOM is `/home/username/"
@@ -13063,8 +13063,8 @@ msgstr ""
 "\\Users\\username\\kicad\\my_python_script.py`, שורת הפקודה תהיה:\n"
 "\n"
 "```\n"
-"python.exe C:\\Users\\username\\kicad\\my_python_script.py \"%I\" \"%O."
-"csv\"\n"
+"python.exe C:\\Users\\username\\kicad\\my_python_script.py \"%I\" "
+"\"%O.csv\"\n"
 "```\n"
 "\n"
 "ב-Linux, אם סקריפט המחולל הרצוי ל-BOM בפורמט CSV הוא `/home/username/kicad/"
@@ -14457,7 +14457,7 @@ msgstr "הצג חלון עזרת תחביר"
 #: eeschema/widgets/sch_properties_panel.cpp:436
 #: pcbnew/dialogs/dialog_footprint_properties_base.cpp:27
 #: pcbnew/dialogs/dialog_footprint_properties_fp_editor_base.cpp:27
-#: pcbnew/footprint.cpp:4965 pcbnew/widgets/pcb_properties_panel.cpp:414
+#: pcbnew/footprint.cpp:4972 pcbnew/widgets/pcb_properties_panel.cpp:414
 msgid "Fields"
 msgstr "שדות"
 
@@ -15042,7 +15042,7 @@ msgstr "צור סמל כסמל הספקה"
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:209
 #: pcbnew/dialogs/dialog_footprint_properties_base.cpp:206
 #: pcbnew/dialogs/dialog_footprint_properties_fp_editor_base.cpp:168
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:846
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:919
 #: pcbnew/drc/drc_test_provider_schematic_parity.cpp:197
 msgid "Exclude from bill of materials"
 msgstr "החרג מרשימת חומרים"
@@ -15307,7 +15307,8 @@ msgstr "החרג מהדמיה"
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:219
 #: pcbnew/dialogs/dialog_footprint_properties_base.cpp:203
 #: pcbnew/dialogs/dialog_footprint_properties_fp_editor_base.cpp:165
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:842
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:915
+#: pcbnew/drc/drc_test_provider_schematic_parity.cpp:210
 msgid "Exclude from position files"
 msgstr "החרג מקבצי מיקום"
 
@@ -16279,7 +16280,7 @@ msgstr ""
 #: eeschema/dialogs/dialog_symbol_properties_base.cpp:224
 #: pcbnew/dialogs/dialog_footprint_properties_base.cpp:209
 #: pcbnew/dialogs/dialog_footprint_properties_fp_editor_base.cpp:171
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:850
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:923
 #: pcbnew/drc/drc_test_provider_schematic_parity.cpp:184
 msgid "Do not populate"
 msgstr "אל תרכיב"
@@ -17044,6 +17045,7 @@ msgid "Code"
 msgstr "קוד"
 
 #: eeschema/dialogs/dialog_sim_model_base.cpp:226
+#, c++-format
 msgid "Save {} in Value field as \"{}\""
 msgstr "שמור {} בשדה הערך בתור \"{}\""
 
@@ -19163,19 +19165,19 @@ msgid "'%s' is not a valid footprint identifier"
 msgstr "'%s' אינו מזהה תצורת רכיב חוקי"
 
 #: eeschema/erc/erc.cpp:1935
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:1117
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:1213
 #, c-format
 msgid "The current configuration does not include the footprint library '%s'"
 msgstr "התצורה הנוכחית אינה כוללת את ספריית תצורות הרכיב '%s'"
 
 #: eeschema/erc/erc.cpp:1944
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:1131
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:1227
 #, c-format
 msgid "The footprint library '%s' is not enabled in the current configuration"
 msgstr "ספריית תצורות הרכיב '%s' אינה מאופשרת בתצורה הנוכחית"
 
 #: eeschema/erc/erc.cpp:1953
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:1182
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:1278
 #, c-format
 msgid "Footprint '%s' not found in library '%s'"
 msgstr "תצורת הרכיב '%s' לא נמצאה בספרייה '%s'"
@@ -19863,7 +19865,7 @@ msgid "Unit count differs."
 msgstr "ספירת היחידות שונה."
 
 #: eeschema/lib_symbol.cpp:2309
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:963
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:1040
 msgid "Graphic item count differs."
 msgstr "מספר הפריטים הגרפיים שונה."
 
@@ -20275,7 +20277,7 @@ msgstr "חופשי"
 #: eeschema/pin_type.cpp:91 eeschema/sch_pin.cpp:1981
 #: pcbnew/dialogs/dialog_footprint_properties_base.cpp:188
 #: pcbnew/dialogs/dialog_footprint_properties_fp_editor_base.cpp:153
-#: pcbnew/footprint.cpp:1728 pcbnew/footprint.cpp:4908
+#: pcbnew/footprint.cpp:1728 pcbnew/footprint.cpp:4915
 msgid "Unspecified"
 msgstr "לא צוין"
 
@@ -22261,7 +22263,7 @@ msgstr "אזור כלל בסכימה"
 
 #: eeschema/sch_rule_area.cpp:484 eeschema/sch_sheet.cpp:2163
 #: eeschema/sch_symbol.cpp:1495 eeschema/sch_symbol.cpp:4042
-#: pcbnew/footprint.cpp:4999 pcbnew/widgets/pcb_properties_panel.cpp:605
+#: pcbnew/footprint.cpp:5006 pcbnew/widgets/pcb_properties_panel.cpp:605
 #: pcbnew/widgets/pcb_properties_panel.cpp:619
 #: pcbnew/widgets/pcb_properties_panel.cpp:717
 msgid "Exclude From Bill of Materials"
@@ -22269,7 +22271,7 @@ msgstr "החרג מרשימת חומרים"
 
 #: eeschema/sch_rule_area.cpp:489 eeschema/sch_sheet.cpp:2167
 #: eeschema/sch_symbol.cpp:1497 eeschema/sch_symbol.cpp:4054
-#: eeschema/tools/sch_actions.cpp:1103 pcbnew/footprint.cpp:5002
+#: eeschema/tools/sch_actions.cpp:1103 pcbnew/footprint.cpp:5009
 #: pcbnew/widgets/pcb_properties_panel.cpp:604
 #: pcbnew/widgets/pcb_properties_panel.cpp:617
 #: pcbnew/widgets/pcb_properties_panel.cpp:712
@@ -22412,7 +22414,7 @@ msgid "Hierarchical Sheet Pin '%s'"
 msgstr "פין גיליון היררכי '%s'"
 
 #: eeschema/sch_symbol.cpp:1496 eeschema/sch_symbol.cpp:4050
-#: pcbnew/footprint.cpp:4996 pcbnew/widgets/pcb_properties_panel.cpp:606
+#: pcbnew/footprint.cpp:5003 pcbnew/widgets/pcb_properties_panel.cpp:606
 #: pcbnew/widgets/pcb_properties_panel.cpp:621
 #: pcbnew/widgets/pcb_properties_panel.cpp:722
 msgid "Exclude From Position Files"
@@ -22461,12 +22463,12 @@ msgid "Mirror Y"
 msgstr "שקף Y"
 
 #: eeschema/sch_symbol.cpp:3974 eeschema/widgets/search_handlers.cpp:171
-#: pcbnew/footprint.cpp:4973 pcbnew/widgets/search_handlers.cpp:145
+#: pcbnew/footprint.cpp:4980 pcbnew/widgets/search_handlers.cpp:145
 msgid "Library Link"
 msgstr "קישור לספרייה"
 
 #: eeschema/sch_symbol.cpp:3978 eeschema/widgets/search_handlers.cpp:172
-#: pcbnew/footprint.cpp:4976 pcbnew/plot_board_layers.cpp:206
+#: pcbnew/footprint.cpp:4983 pcbnew/plot_board_layers.cpp:206
 #: pcbnew/widgets/search_handlers.cpp:146
 msgid "Library Description"
 msgstr "תיאור ספרייה"
@@ -22876,8 +22878,8 @@ msgid ""
 "    </tr>\n"
 "    <tr>\n"
 "        <th>Bus Definition</th>\n"
-"        <th>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"
-"&nbsp;&nbsp;&nbsp;</th>\n"
+"        <th>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"
+"</th>\n"
 "        <th>Resultant Nets</th>\n"
 "    </tr>\n"
 "    <tr>\n"
@@ -22928,9 +22930,9 @@ msgid ""
 "        <td>&nbsp;<br><samp>MEM{D_{[1..2]} ~{LATCH}}</samp></td>\n"
 "        <td></td>\n"
 "        <td> <samp>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<sub>&nbsp;</sub>&nbsp; "
-"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<sub>&nbsp;</sub>&nbsp; &nbsp;&nbsp;&nbsp;"
-"&nbsp;<u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u></samp><br> <samp>MEM.D<sub>1</"
-"sub>, MEM.D<sub>2</sub>, MEM.LATCH</samp> </td>\n"
+"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<sub>&nbsp;</sub>&nbsp; "
+"&nbsp;&nbsp;&nbsp;&nbsp;<u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u></samp><br> "
+"<samp>MEM.D<sub>1</sub>, MEM.D<sub>2</sub>, MEM.LATCH</samp> </td>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td><br></td>\n"
@@ -23278,8 +23280,8 @@ msgstr ""
 "    </tr>\n"
 "    <tr>\n"
 "        <th>הגדרת אפיק</th>\n"
-"        <th>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"
-"&nbsp;&nbsp;&nbsp;</th>\n"
+"        <th>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"
+"</th>\n"
 "        <th>רשתות תוצאה</th>\n"
 "    </tr>\n"
 "    <tr>\n"
@@ -23330,9 +23332,9 @@ msgstr ""
 "        <td>&nbsp;<br><samp>MEM{D_{[1..2]} ~{LATCH}}</samp></td>\n"
 "        <td></td>\n"
 "        <td> <samp>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<sub>&nbsp;</sub>&nbsp; "
-"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<sub>&nbsp;</sub>&nbsp; &nbsp;&nbsp;&nbsp;"
-"&nbsp;<u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u></samp><br> <samp>MEM.D<sub>1</"
-"sub>, MEM.D<sub>2</sub>, MEM.LATCH</samp> </td>\n"
+"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<sub>&nbsp;</sub>&nbsp; "
+"&nbsp;&nbsp;&nbsp;&nbsp;<u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u></samp><br> "
+"<samp>MEM.D<sub>1</sub>, MEM.D<sub>2</sub>, MEM.LATCH</samp> </td>\n"
 "    </tr>\n"
 "    <tr>\n"
 "        <td><br></td>\n"
@@ -24195,8 +24197,8 @@ msgstr "שגיאה ביצירת קובץ פלט זמני"
 
 #: eeschema/sim/kibis/kibis.cpp:851
 msgid ""
-"Kibis does not support DUT values yet. https://ibis.org/summits/nov16a/chen."
-"pdf"
+"Kibis does not support DUT values yet. https://ibis.org/summits/nov16a/"
+"chen.pdf"
 msgstr ""
 "Kibis אינו תומך בערכי DUT עדיין. https://ibis.org/summits/nov16a/chen.pdf"
 
@@ -28672,7 +28674,7 @@ msgstr "בחר שכבה: %s"
 #: pcbnew/dialogs/panel_setup_zone_hatch_offsets_base.cpp:44
 #: pcbnew/dialogs/panel_zone_properties_base.cpp:286
 #: pcbnew/drc/rule_editor/panel_drc_rule_editor_base.cpp:154
-#: pcbnew/footprint.cpp:4954 pcbnew/footprint.cpp:4958
+#: pcbnew/footprint.cpp:4961 pcbnew/footprint.cpp:4965
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2151
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2681
 #: pcbnew/generators/pcb_tuning_pattern.cpp:2683 pcbnew/pad.cpp:1808
@@ -29207,7 +29209,7 @@ msgid "Clear Recent Job Files"
 msgstr "ניקוי קבצי עבודה אחרונים"
 
 #: gerbview/gerbview_frame.cpp:97
-#: resources/linux/launchers/org.kicad.gerbview.desktop.in:11
+#: resources/linux/launchers/org.kicad.gerbview.desktop.in:10
 msgid "KiCad Gerber Viewer"
 msgstr "כלי צפייה בגרבר של KiCad"
 
@@ -30106,8 +30108,8 @@ msgid ""
 "Layers to include on each plot, comma separated list of untranslated layer "
 "names to include such as F.Cu,B.Cu"
 msgstr ""
-"שכבות לכלול בכל שרטוט, רשימת שמות שכבות לא מתורגמים מופרדים בפסיק כגון F.Cu,"
-"B.Cu"
+"שכבות לכלול בכל שרטוט, רשימת שמות שכבות לא מתורגמים מופרדים בפסיק כגון "
+"F.Cu,B.Cu"
 
 #: kicad/cli/command_pcb_export_drill.cpp:51
 #: pcbnew/dialogs/dialog_gendrill_base.h:90
@@ -33973,8 +33975,8 @@ msgstr ""
 "OVC III: ציוד בהתקנות קבועות עם דרישות אמינות וזמינות. (לדוגמה: מתגים "
 "חשמליים, ציוד לשימוש תעשייתי)\n"
 "\n"
-"OVC IV: ציוד במוצא ההתקנה (לדוגמה: מוני חשמל, התקני הגנה ראשוניים מפני "
-"זרם-יתר)"
+"OVC IV: ציוד במוצא ההתקנה (לדוגמה: מוני חשמל, התקני הגנה ראשוניים מפני זרם-"
+"יתר)"
 
 #: pcb_calculator/calculator_panels/panel_electrical_spacing_iec60664_base.cpp:60
 msgid "OVC I"
@@ -39575,8 +39577,8 @@ msgstr "מרווח משחת הלחמה:"
 #: pcbnew/dialogs/dialog_footprint_properties_fp_editor_base.cpp:375
 msgid ""
 "Local solder paste clearance for this footprint.\n"
-"Enter an absolute value (e.g., -0.1mm), a percentage (e.g., -5%), or both (e."
-"g., -0.1mm - 5%).\n"
+"Enter an absolute value (e.g., -0.1mm), a percentage (e.g., -5%), or both "
+"(e.g., -0.1mm - 5%).\n"
 "If blank, the global value is used."
 msgstr ""
 "מרווח משחת הלחמה מקומי עבור תצורת רכיב זו.\n"
@@ -39688,7 +39690,7 @@ msgstr "סוג תצורת רכיב:"
 
 #: pcbnew/dialogs/dialog_footprint_properties_base.cpp:188
 #: pcbnew/dialogs/dialog_footprint_properties_fp_editor_base.cpp:153
-#: pcbnew/footprint.cpp:1726 pcbnew/footprint.cpp:4906
+#: pcbnew/footprint.cpp:1726 pcbnew/footprint.cpp:4913
 msgid "Through hole"
 msgstr "חור עובר"
 
@@ -39699,13 +39701,13 @@ msgstr "חור עובר"
 #: pcbnew/dialogs/dialog_fp_edit_pad_table.cpp:435
 #: pcbnew/dialogs/dialog_fp_edit_pad_table.cpp:642
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:39 pcbnew/footprint.cpp:1723
-#: pcbnew/footprint.cpp:4907 pcbnew/pad.cpp:2098 pcbnew/pad.cpp:3212
+#: pcbnew/footprint.cpp:4914 pcbnew/pad.cpp:2098 pcbnew/pad.cpp:3212
 msgid "SMD"
 msgstr "SMD"
 
 #: pcbnew/dialogs/dialog_footprint_properties_base.cpp:200
 #: pcbnew/dialogs/dialog_footprint_properties_fp_editor_base.cpp:162
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:838
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:911
 msgid "Not in schematic"
 msgstr "לא בסכימה"
 
@@ -39769,7 +39771,7 @@ msgstr ""
 
 #: pcbnew/dialogs/dialog_footprint_properties_base.cpp:299
 #: pcbnew/dialogs/dialog_footprint_properties_fp_editor_base.cpp:365
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:831
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:904
 msgid "Allow bridged solder mask apertures between pads"
 msgstr "אפשר גישור פתחי מסיכת הלחמה בין פדים"
 
@@ -39781,8 +39783,8 @@ msgstr "אפשר גישור פתחי מסיכת הלחמה בין פדים"
 #: pcbnew/dialogs/panel_setup_mask_and_paste_base.cpp:157
 msgid ""
 "Solder paste clearance relative to pad size.\n"
-"Enter an absolute value (e.g., -0.1mm), a percentage (e.g., -5%), or both (e."
-"g., -0.1mm - 5%).\n"
+"Enter an absolute value (e.g., -0.1mm), a percentage (e.g., -5%), or both "
+"(e.g., -0.1mm - 5%).\n"
 "This value can be superseded by local values for a footprint or a pad."
 msgstr ""
 "מרווח משחת הלחמה ביחס לגודל הפד.\n"
@@ -39838,7 +39840,7 @@ msgstr ""
 
 #: pcbnew/dialogs/dialog_footprint_properties_base.h:120
 #: pcbnew/dialogs/dialog_footprint_properties_fp_editor_base.h:133
-#: pcbnew/footprint.cpp:4971
+#: pcbnew/footprint.cpp:4978
 msgid "Footprint Properties"
 msgstr "מאפייני תצורת רכיב"
 
@@ -41305,7 +41307,7 @@ msgid "Sheet Path"
 msgstr "נתיב גיליון"
 
 #: pcbnew/dialogs/dialog_multichannel_generate_rule_areas.cpp:91
-#: pcbnew/footprint.cpp:2266 pcbnew/footprint.cpp:4984 pcbnew/zone.cpp:2022
+#: pcbnew/footprint.cpp:2266 pcbnew/footprint.cpp:4991 pcbnew/zone.cpp:2022
 msgid "Component Class"
 msgstr "מחלקת רכיב"
 
@@ -41625,8 +41627,8 @@ msgstr "מאפייני פד ברירת מחדל עבור כלי הוספת פד"
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:1030
 msgid ""
 "Local solder paste clearance for this pad.\n"
-"Enter an absolute value (e.g., -0.1mm), a percentage (e.g., -5%), or both (e."
-"g., -0.1mm - 5%).\n"
+"Enter an absolute value (e.g., -0.1mm), a percentage (e.g., -5%), or both "
+"(e.g., -0.1mm - 5%).\n"
 "If blank, the footprint or global value is used."
 msgstr ""
 "מרווח משחת הלחמה המקומי עבור פד זה.\n"
@@ -42484,8 +42486,8 @@ msgid ""
 msgstr ""
 "הגדר תיקון רוחב גלובלי לפלט PostScript ברוחב מדויק.\n"
 "תיקון רוחב זה נועד לפצות על שגיאות ברוחב מוליכים וכן בגודל פדים וקדחי מעבר.\n"
-"ערך תיקון הרוחב הסביר חייב להיות בטווח של [-(MinTrackWidth-1), "
-"+(MinClearanceValue-1)]."
+"ערך תיקון הרוחב הסביר חייב להיות בטווח של [-(MinTrackWidth-1), +"
+"(MinClearanceValue-1)]."
 
 #: pcbnew/dialogs/dialog_plot_base.cpp:324
 msgid "Force A4 output"
@@ -44965,8 +44967,8 @@ msgid ""
 "| Checks the width of annular rings on vias."
 "<br>                                                                                                                                                                                                                                                                                                                                                                                                          "
 "|\n"
-"| `assertion`               | \"&lt;"
-"expression>\"                                                                                                     "
+"| `assertion`               | "
+"\"&lt;expression>\"                                                                                                     "
 "| Checks the given expression."
 "<br>                                                                                                                                                                                                                                                                                                                                                                                                                        "
 "|\n"
@@ -45226,8 +45228,8 @@ msgstr ""
 "| בודק את רוחב הטבעות ההיקפיות בקדחי מעבר."
 "<br>                                                                                                                                                                                                                                                                                                                                                                                          "
 "|\n"
-"| `assertion`               | \"&lt;"
-"expression>\"                                                                                                     "
+"| `assertion`               | "
+"\"&lt;expression>\"                                                                                                     "
 "| בודק את הביטוי הנתון."
 "<br>                                                                                                                                                                                                                                                                                                                                                                                                        "
 "|\n"
@@ -45281,8 +45283,9 @@ msgstr ""
 "| `edge_clearance`          | min/opt/"
 "max                                                                                                           "
 "| בודק את המרווח בין אובייקטים לקצה הלוח.<br><br>ניתן לחשוב על כך גם "
-"כ\"סבילות כרסום\" מכיוון שקצה הלוח כולל את כל הפריטים הגרפיים בשכבת `Edge."
-"Cuts` וכן כל חורי פדים *אליפטיים*. (ראה `physical_hole_clearance` לסבילות "
+"כ\"סבילות כרסום\" מכיוון שקצה הלוח כולל את כל הפריטים הגרפיים בשכבת "
+"`Edge.Cuts` וכן כל חורי פדים *אליפטיים*. (ראה `physical_hole_clearance` "
+"לסבילות "
 "קידוח.)<br>                                                                                                                                    "
 "|\n"
 "| `length`                  | min/"
@@ -45583,8 +45586,8 @@ msgid ""
 "\n"
 "Many properties of objects are available for testing in custom rule "
 "expressions. See the full documentation at [https://docs.kicad.org](https://"
-"go.kicad.org/docs/GetMajorMinorVersion/en/pcbnew/pcbnew."
-"html#custom_design_rules) for the complete list.\n"
+"go.kicad.org/docs/GetMajorMinorVersion/en/pcbnew/"
+"pcbnew.html#custom_design_rules) for the complete list.\n"
 "<br><br><br>\n"
 "\n"
 msgstr ""
@@ -45950,13 +45953,13 @@ msgid ""
 "\n"
 "    (rule \"Distance between Vias of Different Nets\"\n"
 "        (constraint hole_to_hole (min 0.254mm))\n"
-"        (condition \"A.Type == 'Via' && B.Type == 'Via' && A.Net != B."
-"Net\"))\n"
+"        (condition \"A.Type == 'Via' && B.Type == 'Via' && A.Net != "
+"B.Net\"))\n"
 "\n"
 "    (rule \"Clearance between Pads of Different Nets\"\n"
 "        (constraint clearance (min 3.0mm))\n"
-"        (condition \"A.Type == 'Pad' && B.Type == 'Pad' && A.Net != B."
-"Net\"))\n"
+"        (condition \"A.Type == 'Pad' && B.Type == 'Pad' && A.Net != "
+"B.Net\"))\n"
 "\n"
 "\n"
 "    (rule \"Via Hole to Track Clearance\"\n"
@@ -46110,13 +46113,13 @@ msgstr ""
 "\n"
 "    (rule \"Distance between Vias of Different Nets\"\n"
 "        (constraint hole_to_hole (min 0.254mm))\n"
-"        (condition \"A.Type == 'Via' && B.Type == 'Via' && A.Net != B."
-"Net\"))\n"
+"        (condition \"A.Type == 'Via' && B.Type == 'Via' && A.Net != "
+"B.Net\"))\n"
 "\n"
 "    (rule \"Clearance between Pads of Different Nets\"\n"
 "        (constraint clearance (min 3.0mm))\n"
-"        (condition \"A.Type == 'Pad' && B.Type == 'Pad' && A.Net != B."
-"Net\"))\n"
+"        (condition \"A.Type == 'Pad' && B.Type == 'Pad' && A.Net != "
+"B.Net\"))\n"
 "\n"
 "\n"
 "    (rule \"Via Hole to Track Clearance\"\n"
@@ -46599,7 +46602,7 @@ msgstr ""
 "סוג חיבור פד ברירת מחדל לאזור מילוי.\n"
 "ניתן לדרוס הגדרה זו בהגדרות הפד המקומיות"
 
-#: pcbnew/dialogs/panel_zone_properties_base.cpp:106 pcbnew/footprint.cpp:4917
+#: pcbnew/dialogs/panel_zone_properties_base.cpp:106 pcbnew/footprint.cpp:4924
 #: pcbnew/pad.cpp:3286 pcbnew/zone.cpp:1992
 msgid "Thermal reliefs"
 msgstr "שחרורים תרמיים"
@@ -47749,390 +47752,395 @@ msgstr "(%s מינימום %s; בפועל %s)"
 msgid "Pad %s"
 msgstr "פד %s"
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:259
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:317
 #, c-format
 msgid "%s has clearance override."
 msgstr "ל-%s דריסת מרווח."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:266
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:324
 #, c-format
 msgid "%s has solder mask expansion override."
 msgstr "ל-%s דריסת הרחבת מסיכת הלחמה."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:274
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:281
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:332
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:339
 #, c-format
 msgid "%s has solder paste clearance override."
 msgstr "ל-%s דריסת מרווח משחת הלחמה."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:288
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:346
 #, c-format
 msgid "%s has zone connection override."
 msgstr "ל-%s דריסת חיבור לאזור מילוי."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:295
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:353
 #, c-format
 msgid "%s has thermal relief gap override."
 msgstr "ל-%s דריסת רווח שחרור תרמי."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:302
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:360
 #, c-format
 msgid "%s has thermal relief spoke width override."
 msgstr "ל-%s דריסת רוחב זרוע שחרור תרמי."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:308
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:366
 #, c-format
 msgid "%s has thermal relief spoke angle override."
 msgstr "ל-%s דריסת זווית זרוע שחרור תרמי."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:314
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:372
 #, c-format
 msgid "%s has zone knockout setting override."
 msgstr "ל-%s דריסת הגדרת ניכוי אזור מילוי."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:326
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:384
 #, c-format
 msgid "%s pad to die length differs."
 msgstr "אורך פד-לשבב של %s שונה."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:328
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:500
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:386
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:558
 #, c-format
 msgid "%s position differs."
 msgstr "מיקום %s שונה."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:331
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:389
 #, c-format
 msgid "%s has different numbers."
 msgstr "ל-%s מספרים שונים."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:355
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:638
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:413
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:706
 #, c-format
 msgid "%s layers differ."
 msgstr "שכבות %s שונות."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:361
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:419
 #, c-format
 msgid "%s pad type differs."
 msgstr "סוג פד %s שונה."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:363
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:421
 #, c-format
 msgid "%s fabrication property differs."
 msgstr "מאפיין ייצור %s שונה."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:368
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:426
 #, c-format
 msgid "%s orientation differs."
 msgstr "כיוון %s שונה."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:379
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:437
 #, c-format
 msgid "%s pad shape type differs on layer %s."
 msgstr "סוג צורת פד %s שונה בשכבה %s."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:384
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:442
 #, c-format
 msgid "%s size differs on layer %s."
 msgstr "גודל %s שונה בשכבה %s."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:389
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:447
 #, c-format
 msgid "%s trapezoid delta differs on layer %s."
 msgstr "דלתא טרפז %s שונה בשכבה %s."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:397
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:455
 #, c-format
 msgid "%s rounded corners differ on layer %s."
 msgstr "פינות מעוגלות %s שונות בשכבה %s."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:406
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:464
 #, c-format
 msgid "%s chamfered corner sizes differ on layer %s."
 msgstr "גדלי פינות משופעות %s שונים בשכבה %s."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:412
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:470
 #, c-format
 msgid "%s chamfered corners differ on layer %s."
 msgstr "פינות משופעות %s שונות בשכבה %s."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:418
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:476
 #, c-format
 msgid "%s shape offset from hole differs on layer %s."
 msgstr "היסט צורה מחור %s שונה בשכבה %s."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:424
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:482
 #, c-format
 msgid "%s drill shape differs."
 msgstr "צורת קידוח %s שונה."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:426
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:484
 #, c-format
 msgid "%s drill size differs."
 msgstr "גודל קידוח %s שונה."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:477
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:535
 #, c-format
 msgid "%s shape primitives differ on layer %s."
 msgstr "פרימיטיבי צורה %s שונים בשכבה %s."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:497
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:555
 #, c-format
 msgid "%s text differs."
 msgstr "טקסט %s שונה."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:503
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:561
 #, c-format
 msgid "%s width differs."
 msgstr "רוחב %s שונה."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:505
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:563
 #, c-format
 msgid "%s height differs."
 msgstr "גובה %s שונה."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:508
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:566
 #, c-format
 msgid "%s text size differs."
 msgstr "גודל טקסט %s שונה."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:511
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:569
 #, c-format
 msgid "%s code differs."
 msgstr "קוד %s שונה."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:513
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:571
 #, c-format
 msgid "%s error correction level differs."
 msgstr "רמת תיקון שגיאות %s שונה."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:605
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:673
 #, c-format
 msgid "%s corner smoothing setting differs."
 msgstr "הגדרת החלקת פינות %s שונה."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:607
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:675
 #, c-format
 msgid "%s corner smoothing radius differs."
 msgstr "רדיוס החלקת פינות %s שונה."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:609
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:677
 #, c-format
 msgid "%s name differs."
 msgstr "שם %s שונה."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:611
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:679
 #, c-format
 msgid "%s priority differs."
 msgstr "עדיפות %s שונה."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:614
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:682
 #, c-format
 msgid "%s keep-out property differs."
 msgstr "מאפיין אזור אסור %s שונה."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:616
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:684
 #, c-format
 msgid "%s keep out zone fill setting differs."
 msgstr "הגדרת מילוי אזור אסור %s שונה."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:618
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:686
 #, c-format
 msgid "%s keep out footprints setting differs."
 msgstr "הגדרת תצורות רכיב באזור אסור %s שונה."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:620
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:688
 #, c-format
 msgid "%s keep out pads setting differs."
 msgstr "הגדרת פדים באזור אסור %s שונה."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:622
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:690
 #, c-format
 msgid "%s keep out tracks setting differs."
 msgstr "הגדרת מוליכים באזור אסור %s שונה."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:624
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:692
 #, c-format
 msgid "%s keep out vias setting differs."
 msgstr "הגדרת קדחי מעבר באזור אסור %s שונה."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:647
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:715
 #, c-format
 msgid "%s pad connection property differs."
 msgstr "מאפיין חיבור פד %s שונה."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:649
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:717
 #, c-format
 msgid "%s local clearance differs."
 msgstr "מרווח מקומי %s שונה."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:651
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:719
 #, c-format
 msgid "%s thermal relief gap differs."
 msgstr "רווח שחרור תרמי %s שונה."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:653
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:721
 #, c-format
 msgid "%s thermal relief spoke width differs."
 msgstr "רוחב זרוע שחרור תרמי %s שונה."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:656
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:724
 #, c-format
 msgid "%s min thickness differs."
 msgstr "עובי מינימלי %s שונה."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:659
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:727
 #, c-format
 msgid "%s remove islands setting differs."
 msgstr "הגדרת הסרת איים %s שונה."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:661
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:729
 #, c-format
 msgid "%s minimum island size setting differs."
 msgstr "הגדרת גודל אי מינימלי %s שונה."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:664
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:732
 #, c-format
 msgid "%s fill type differs."
 msgstr "סוג מילוי %s שונה."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:666
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:734
 #, c-format
 msgid "%s hatch width differs."
 msgstr "רוחב שריגה %s שונה."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:668
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:736
 #, c-format
 msgid "%s hatch gap differs."
 msgstr "רווח שריגה %s שונה."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:670
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:738
 #, c-format
 msgid "%s hatch orientation differs."
 msgstr "כיוון שריגה %s שונה."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:672
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:740
 #, c-format
 msgid "%s hatch smoothing level differs."
 msgstr "רמת החלקת שריגה %s שונה."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:674
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:742
 #, c-format
 msgid "%s hatch smoothing amount differs."
 msgstr "כמות החלקת שריגה %s שונה."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:676
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:744
 #, c-format
 msgid "%s minimum hatch hole setting differs."
 msgstr "הגדרת חור שריגה מינימלי %s שונה."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:682
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:750
 #, c-format
 msgid "%s outline corner count differs."
 msgstr "מספר פינות מתאר %s שונה."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:709
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:777
 #, c-format
 msgid "%s corners differ."
 msgstr "פינות %s שונות."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:726
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:794
 msgid "Footprint stackup mode differs."
 msgstr "מצב מבנה שכבות של תצורת רכיב שונה."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:732
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:800
 msgid "Footprint layers differ."
 msgstr "שכבות תצורת רכיב שונות."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:764
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:832
 #, c-format
 msgid "Footprint has %lu layers not on board: %s"
 msgstr "לתצורת הרכיב יש %lu שכבות שאינן בלוח: %s"
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:775
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:843
 #, c-format
 msgid "Board has %lu copper layers not in footprint: %s"
 msgstr "ללוח יש %lu שכבות נחושת שאינן בתצורת הרכיב: %s"
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:827
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:900
 msgid "Footprint types differ."
 msgstr "סוגי תצורת הרכיב שונים."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:830
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:837
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:841
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:845
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:849
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:903
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:910
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:914
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:918
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:922
 #, c-format
 msgid "'%s' settings differ."
 msgstr "הגדרות '%s' שונות."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:859
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:932
 msgid "Footprint stackup differs."
 msgstr "מבנה שכבות תצורת הרכיב שונה."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:877
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:950
 msgid "Pad clearance overridden."
 msgstr "מרווח הפד נדרס."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:884
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:957
 msgid "Solder mask expansion overridden."
 msgstr "הרחבת מסיכת הלחמה נדרסה."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:892
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:965
 msgid "Solder paste absolute clearance overridden."
 msgstr "מרווח מוחלט של משחת הלחמה נדרס."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:899
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:972
 msgid "Solder paste relative clearance overridden."
 msgstr "מרווח יחסי של משחת הלחמה נדרס."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:906
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:979
 msgid "Zone connection overridden."
 msgstr "חיבור אזור מילוי נדרס."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:911
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:916
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:984
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:989
 msgid "Net tie pad groups differ."
 msgstr "קבוצות פדים של קשר רשתות שונות."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:977
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:1017
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:1062
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:1104
 #, c-format
 msgid "%s differs."
 msgstr "%s שונה."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:1003
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:1090
 msgid "Barcode count differs."
 msgstr "ספירת ברקודים שונה."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:1030
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:1117
 msgid "Pad count differs."
 msgstr "ספירת פדים שונה."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:1051
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:1140
 msgid "Rule area count differs."
 msgstr "ספירת אזורי כלל שונה."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:1070
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:1159
 msgid "No project loaded, skipping library parity tests."
 msgstr "לא נטען פרויקט, מדלג על בדיקות זהות לספרייה."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:1074
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:1163
 msgid "Loading footprint library table..."
 msgstr "טוען טבלת ספריית תצורות רכיב..."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:1084
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:1172
+#, fuzzy
+msgid "No footprint library manager available, skipping library parity tests."
+msgstr "לא נטען פרויקט, מדלג על בדיקות זהות לספרייה."
+
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:1180
 msgid "Checking board footprints against library..."
 msgstr "בודק תצורות רכיב בלוח מול הספרייה..."
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:1145
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:1241
 #, c-format
 msgid "The footprint library '%s' was not found at '%s'"
 msgstr "ספריית תצורות הרכיב '%s' לא נמצאה ב-'%s'"
 
-#: pcbnew/drc/drc_test_provider_library_parity.cpp:1195
+#: pcbnew/drc/drc_test_provider_library_parity.cpp:1291
 #, c-format
 msgid "Footprint '%s' does not match copy in library '%s'"
 msgstr "תצורת הרכיב '%s' אינה תואמת לעותק בספרייה '%s'"
@@ -48262,40 +48270,41 @@ msgstr "%s אינו תואם למסנני תצורת הרכיב של הסמל (%
 
 #: pcbnew/drc/drc_test_provider_schematic_parity.cpp:184
 #: pcbnew/drc/drc_test_provider_schematic_parity.cpp:197
+#: pcbnew/drc/drc_test_provider_schematic_parity.cpp:210
 #, c-format
 msgid "'%s' settings differ"
 msgstr "הגדרות '%s' שונות"
 
-#: pcbnew/drc/drc_test_provider_schematic_parity.cpp:246
+#: pcbnew/drc/drc_test_provider_schematic_parity.cpp:259
 #, c-format
 msgid "Missing symbol field '%s' in footprint"
 msgstr "שדה סמל חסר '%s' בתצורת הרכיב"
 
-#: pcbnew/drc/drc_test_provider_schematic_parity.cpp:256
+#: pcbnew/drc/drc_test_provider_schematic_parity.cpp:269
 #, c-format
 msgid "Field '%s' differs (PCB: '%s', Schematic: '%s')"
 msgstr "השדה '%s' שונה (מעגל מודפס: '%s', סכימה: '%s')"
 
-#: pcbnew/drc/drc_test_provider_schematic_parity.cpp:286
+#: pcbnew/drc/drc_test_provider_schematic_parity.cpp:299
 msgid "No corresponding pin found in schematic"
 msgstr "לא נמצא פין תואם בסכימה"
 
-#: pcbnew/drc/drc_test_provider_schematic_parity.cpp:296
+#: pcbnew/drc/drc_test_provider_schematic_parity.cpp:309
 #, c-format
 msgid "Pad missing net given by schematic (%s)"
 msgstr "לפד חסרה רשת שניתנה על ידי הסכימה (%s)"
 
-#: pcbnew/drc/drc_test_provider_schematic_parity.cpp:312
+#: pcbnew/drc/drc_test_provider_schematic_parity.cpp:325
 #, c-format
 msgid "Pad net (%s) doesn't match net given by schematic (%s)"
 msgstr "רשת הפד (%s) אינה תואמת לרשת שניתנה על ידי הסכימה (%s)"
 
-#: pcbnew/drc/drc_test_provider_schematic_parity.cpp:345
+#: pcbnew/drc/drc_test_provider_schematic_parity.cpp:358
 #, c-format
 msgid "No pad found for pin %s in schematic"
 msgstr "לא נמצא פד עבור פין %s בסכימה"
 
-#: pcbnew/drc/drc_test_provider_schematic_parity.cpp:380
+#: pcbnew/drc/drc_test_provider_schematic_parity.cpp:393
 msgid "Checking PCB to schematic parity..."
 msgstr "בודק זהות מעגל מודפס מול סכימה..."
 
@@ -49517,44 +49526,44 @@ msgstr "(קבוצת פדי קשר רשתות מכילה מספר פד לא יד�
 msgid "(pad %s appears in more than one net-tie pad group)"
 msgstr "(פד %s מופיע ביותר מקבוצת פדי קשר רשתות אחת)"
 
-#: pcbnew/footprint.cpp:4915 pcbnew/pad.cpp:3284 pcbnew/zone.cpp:1990
+#: pcbnew/footprint.cpp:4922 pcbnew/pad.cpp:3284 pcbnew/zone.cpp:1990
 msgid "Inherited"
 msgstr "בירושה"
 
-#: pcbnew/footprint.cpp:4919 pcbnew/pad.cpp:3288 pcbnew/zone.cpp:1994
+#: pcbnew/footprint.cpp:4926 pcbnew/pad.cpp:3288 pcbnew/zone.cpp:1994
 msgid "Thermal reliefs for PTH"
 msgstr "שחרורים תרמיים עבור PTH"
 
-#: pcbnew/footprint.cpp:4992
+#: pcbnew/footprint.cpp:4999
 #, fuzzy
 msgid "Footprint Type"
 msgstr "סוג תצורת רכיב:"
 
-#: pcbnew/footprint.cpp:4994
+#: pcbnew/footprint.cpp:5001
 msgid "Not in Schematic"
 msgstr "לא בסכימה"
 
-#: pcbnew/footprint.cpp:5006 pcbnew/pad.cpp:3669
+#: pcbnew/footprint.cpp:5013 pcbnew/pad.cpp:3669
 msgid "Overrides"
 msgstr "דריסות"
 
-#: pcbnew/footprint.cpp:5008
+#: pcbnew/footprint.cpp:5015
 msgid "Exempt From Courtyard Requirement"
 msgstr "פטור מדרישת חצר"
 
-#: pcbnew/footprint.cpp:5011 pcbnew/pad.cpp:3671
+#: pcbnew/footprint.cpp:5018 pcbnew/pad.cpp:3671
 msgid "Clearance Override"
 msgstr "דריסת מרווח"
 
-#: pcbnew/footprint.cpp:5015 pcbnew/pad.cpp:3679
+#: pcbnew/footprint.cpp:5022 pcbnew/pad.cpp:3679
 msgid "Solderpaste Margin Override"
 msgstr "דריסת שוליים של משחת הלחמה"
 
-#: pcbnew/footprint.cpp:5019 pcbnew/pad.cpp:3683
+#: pcbnew/footprint.cpp:5026 pcbnew/pad.cpp:3683
 msgid "Solderpaste Margin Ratio Override"
 msgstr "דריסת יחס שוליים של משחת הלחמה"
 
-#: pcbnew/footprint.cpp:5024 pcbnew/pad.cpp:3688
+#: pcbnew/footprint.cpp:5031 pcbnew/pad.cpp:3688
 msgid "Zone Connection Style"
 msgstr "סגנון חיבור אזור מילוי"
 
@@ -50886,11 +50895,11 @@ msgstr "מעבד סמל '%s:%s'."
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:2166
 #, c-format
 msgid ""
-"Warning: %s footprint '%s' is missing a library name. Use the full 'Library:"
-"Footprint' format to avoid repeated update notifications."
+"Warning: %s footprint '%s' is missing a library name. Use the full "
+"'Library:Footprint' format to avoid repeated update notifications."
 msgstr ""
-"אזהרה: עבור %s, לתצורת הרכיב '%s' חסר שם ספרייה. השתמש בפורמט המלא 'ספרייה:"
-"תצורת רכיב' כדי למנוע התראות עדכון חוזרות."
+"אזהרה: עבור %s, לתצורת הרכיב '%s' חסר שם ספרייה. השתמש בפורמט המלא "
+"'ספרייה:תצורת רכיב' כדי למנוע התראות עדכון חוזרות."
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:2437
 #, c-format
@@ -51460,7 +51469,7 @@ msgstr "‎+/- להחלפה"
 msgid "Edit Vertices"
 msgstr "ערוך קודקודים"
 
-#: pcbnew/pcb_base_frame.cpp:1258
+#: pcbnew/pcb_base_frame.cpp:1259
 msgid ""
 "The library containing the current footprint has changed.\n"
 "Do you want to reload the footprint?"
@@ -53876,8 +53885,8 @@ msgid ""
 "<i>Note that markup has precedence over variable expansion.</i>\n"
 "<p></p>\n"
 "<p><b>Footprint Cross-References:</b> Reference fields and pads on other "
-"footprints using <samp>${refdes:field}</samp> or <samp>${refdes:"
-"function(pad)}</samp> syntax.</p>\n"
+"footprints using <samp>${refdes:field}</samp> or <samp>$"
+"{refdes:function(pad)}</samp> syntax.</p>\n"
 "<p><b>Nested Variables:</b> Variables can contain other variables. Inner "
 "variables are expanded first. Maximum nesting depth: 10 levels.</p>\n"
 "<p><b>Error Messages:</b></p>\n"
@@ -56350,16 +56359,16 @@ msgstr "לא נמצא גיליון נתונים בתצורת הרכיב."
 msgid "No footprint problems found."
 msgstr "לא נמצאו בעיות בתצורת הרכיב."
 
-#: pcbnew/tools/generator_tool.cpp:175
+#: pcbnew/tools/generator_tool.cpp:177
 msgid "Regenerate All"
 msgstr "חולל מחדש הכול"
 
-#: pcbnew/tools/generator_tool.cpp:182
+#: pcbnew/tools/generator_tool.cpp:184
 #, c-format
 msgid "Update %s"
 msgstr "עדכן %s"
 
-#: pcbnew/tools/generator_tool.cpp:240
+#: pcbnew/tools/generator_tool.cpp:242
 msgid "Regenerate Selected"
 msgstr "חולל מחדש נבחרים"
 
@@ -60264,93 +60273,101 @@ msgstr "שחרור תרמי ל-PTH"
 msgid "[INFO] load failed: %s"
 msgstr "[מידע] הטעינה נכשלה: %s"
 
-#: resources/linux/launchers/org.kicad.bitmap2component.desktop.in:6
+#: resources/linux/launchers/org.kicad.bitmap2component.desktop.in:5
 msgid "bitmap2component;Bitmap;Converter;"
 msgstr "bitmap2component;תמונת סיביות;ממיר;"
 
-#: resources/linux/launchers/org.kicad.bitmap2component.desktop.in:12
+#: resources/linux/launchers/org.kicad.bitmap2component.desktop.in:11
 msgid "Bitmap to Component Converter"
 msgstr "ממיר תמונת סיביות לרכיב"
 
-#: resources/linux/launchers/org.kicad.bitmap2component.desktop.in:13
+#: resources/linux/launchers/org.kicad.bitmap2component.desktop.in:12
 msgid "Create a component from a bitmap for use with KiCad"
 msgstr "צור רכיב מתמונת סיביות לשימוש על ידי KiCad"
 
-#: resources/linux/launchers/org.kicad.eeschema.desktop.in:11
+#: resources/linux/launchers/org.kicad.eeschema.desktop.in:10
 msgid "KiCad Schematic Editor (Standalone)"
 msgstr "עורך סכימות של KiCad (עצמאי)"
 
-#: resources/linux/launchers/org.kicad.eeschema.desktop.in:12
+#: resources/linux/launchers/org.kicad.eeschema.desktop.in:11
 msgid "Schematic Capture Tool"
 msgstr "כלי שרטוט סכימתי"
 
-#: resources/linux/launchers/org.kicad.eeschema.desktop.in:13
+#: resources/linux/launchers/org.kicad.eeschema.desktop.in:12
 msgid "Standalone schematic editor for KiCad schematics"
 msgstr "עורך סכימות עצמאי עבור סכימות KiCad"
 
-#: resources/linux/launchers/org.kicad.eeschema.desktop.in:14
+#: resources/linux/launchers/org.kicad.eeschema.desktop.in:13
 msgid "eeschema"
 msgstr "eeschema"
 
-#: resources/linux/launchers/org.kicad.gerbview.desktop.in:12
+#: resources/linux/launchers/org.kicad.gerbview.desktop.in:11
 msgid "Gerber File Viewer"
 msgstr "כלי צפייה בקבצי גרבר"
 
-#: resources/linux/launchers/org.kicad.gerbview.desktop.in:13
+#: resources/linux/launchers/org.kicad.gerbview.desktop.in:12
 msgid "View Gerber files"
 msgstr "צפה בקבצי גרבר"
 
-#: resources/linux/launchers/org.kicad.gerbview.desktop.in:14
+#: resources/linux/launchers/org.kicad.gerbview.desktop.in:13
 msgid "gerbview;PCB;Gerber;"
 msgstr "gerbview;PCB;Gerber;"
 
-#: resources/linux/launchers/org.kicad.kicad.desktop.in:10
+#: resources/linux/launchers/org.kicad.kicad.desktop.in:9
 msgid "Projectmanager;"
 msgstr "מנהל פרויקט;"
 
-#: resources/linux/launchers/org.kicad.kicad.desktop.in:13
+#: resources/linux/launchers/org.kicad.kicad.desktop.in:12
 msgid "EDA Suite"
 msgstr "חבילת EDA"
 
-#: resources/linux/launchers/org.kicad.kicad.desktop.in:14
+#: resources/linux/launchers/org.kicad.kicad.desktop.in:13
 msgid "Suite of tools for schematic design and circuit board layout"
 msgstr "חבילת כלים לעיצוב סכימות ופריסת מעגלים מודפסים"
 
-#: resources/linux/launchers/org.kicad.pcbcalculator.desktop.in:10
+#: resources/linux/launchers/org.kicad.pcbcalculator.desktop.in:9
 msgid "KiCad PCB Calculator"
 msgstr "מחשבון PCB KiCad"
 
-#: resources/linux/launchers/org.kicad.pcbcalculator.desktop.in:11
+#: resources/linux/launchers/org.kicad.pcbcalculator.desktop.in:10
 msgid "PCB;Calculator;"
 msgstr "מחשבון;PCB;"
 
-#: resources/linux/launchers/org.kicad.pcbcalculator.desktop.in:12
+#: resources/linux/launchers/org.kicad.pcbcalculator.desktop.in:11
 msgid "PCB Calculator"
 msgstr "מחשבון PCB"
 
-#: resources/linux/launchers/org.kicad.pcbcalculator.desktop.in:13
+#: resources/linux/launchers/org.kicad.pcbcalculator.desktop.in:12
 msgid "Calculator for various electronics-related computations"
 msgstr "מחשבון עבור חישובים אלקטרוניים שונים"
 
-#: resources/linux/launchers/org.kicad.pcbnew.desktop.in:5
+#: resources/linux/launchers/org.kicad.pcbnew.desktop.in:4
 msgid "pcbnew;PCB;Circuit;Layout;Design;Editor;Footprint;"
 msgstr "pcbnew;מעגל מודפס;מעגל;פריסה;עיצוב;עורך;תצורת רכיב;"
 
-#: resources/linux/launchers/org.kicad.pcbnew.desktop.in:12
+#: resources/linux/launchers/org.kicad.pcbnew.desktop.in:11
 msgid "KiCad PCB Editor (Standalone)"
 msgstr "עורך מעגלים מודפסים של KiCad (עצמאי)"
 
-#: resources/linux/launchers/org.kicad.pcbnew.desktop.in:13
+#: resources/linux/launchers/org.kicad.pcbnew.desktop.in:12
 msgid "PCB layout editor"
 msgstr "עורך פריסת מעגלים מודפסים"
 
-#: resources/linux/launchers/org.kicad.pcbnew.desktop.in:14
+#: resources/linux/launchers/org.kicad.pcbnew.desktop.in:13
 msgid "Standalone circuit board editor for KiCad boards"
 msgstr "עורך לוח מעגל מודפס עצמאי עבור לוחות KiCad"
 
 #: resources/linux/metainfo/org.kicad.kicad.metainfo.xml.in:14
 msgid "An EDA suite for schematic and circuit board design"
 msgstr "חבילת EDA לעיצוב סכימות ופריסת מעגלים מודפסים"
+
+#: resources/linux/metainfo/org.kicad.kicad.metainfo.xml.in:35
+msgid "EDA"
+msgstr "EDA"
+
+#: resources/linux/metainfo/org.kicad.kicad.metainfo.xml.in:38
+msgid "Circuit board"
+msgstr "מעגל מודפס"
 
 #: resources/linux/metainfo/org.kicad.kicad.metainfo.xml.in:50
 msgid ""
@@ -60437,12 +60454,6 @@ msgstr "לא ניתן ליצור נתיב סקריפט משתמש %s."
 #, c-format
 #~ msgid "%s (%s)"
 #~ msgstr "%s (%s)"
-
-#~ msgid "EDA"
-#~ msgstr "EDA"
-
-#~ msgid "Circuit board"
-#~ msgstr "מעגל מודפס"
 
 #, c-format
 #~ msgid "Symbol '%s.asy' not found"
