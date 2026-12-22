@@ -260,8 +260,8 @@
             </object>
             <object class="sizeritem" expanded="true">
               <property name="border">5</property>
-              <property name="flag">wxEXPAND</property>
-              <property name="proportion">1</property>
+              <property name="flag">wxEXPAND|wxLEFT</property>
+              <property name="proportion">0</property>
               <object class="wxGridBagSizer" expanded="true">
                 <property name="empty_cell_size"></property>
                 <property name="flexible_direction">wxBOTH</property>
@@ -274,10 +274,10 @@
                 <property name="permission">none</property>
                 <property name="vgap">0</property>
                 <object class="gbsizeritem" expanded="true">
-                  <property name="border">5</property>
+                  <property name="border">3</property>
                   <property name="colspan">2</property>
                   <property name="column">0</property>
-                  <property name="flag">wxLEFT|wxTOP</property>
+                  <property name="flag">wxBOTTOM</property>
                   <property name="row">0</property>
                   <property name="rowspan">1</property>
                   <object class="wxStaticText" expanded="true">
@@ -318,7 +318,7 @@
                     <property name="minimize_button">0</property>
                     <property name="minimum_size"></property>
                     <property name="moveable">1</property>
-                    <property name="name">m_staticTextLayerSpacing</property>
+                    <property name="name">m_layerSpacingLabel</property>
                     <property name="pane_border">1</property>
                     <property name="pane_position"></property>
                     <property name="pane_size"></property>
@@ -342,7 +342,7 @@
                   <property name="border">5</property>
                   <property name="colspan">1</property>
                   <property name="column">0</property>
-                  <property name="flag">wxALL|wxEXPAND</property>
+                  <property name="flag">wxEXPAND|wxALIGN_CENTER_VERTICAL</property>
                   <property name="row">1</property>
                   <property name="rowspan">1</property>
                   <object class="wxSpinCtrlDouble" expanded="true">
@@ -411,7 +411,7 @@
                   <property name="border">5</property>
                   <property name="colspan">1</property>
                   <property name="column">1</property>
-                  <property name="flag">wxALIGN_CENTER_VERTICAL|wxALL</property>
+                  <property name="flag">wxALIGN_CENTER_VERTICAL|wxLEFT</property>
                   <property name="row">1</property>
                   <property name="rowspan">1</property>
                   <object class="wxBitmapButton" expanded="true">
@@ -472,7 +472,7 @@
                     <property name="show">1</property>
                     <property name="size"></property>
                     <property name="style"></property>
-                    <property name="subclass">; ; forward_declare</property>
+                    <property name="subclass">STD_BITMAP_BUTTON; widgets/std_bitmap_button.h; forward_declare</property>
                     <property name="toolbar_pane">0</property>
                     <property name="tooltip"></property>
                     <property name="validator_data_type"></property>

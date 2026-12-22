@@ -10,6 +10,8 @@
 #include <wx/artprov.h>
 #include <wx/xrc/xmlres.h>
 #include <wx/intl.h>
+class STD_BITMAP_BUTTON;
+
 #include "widgets/wx_panel.h"
 #include <wx/scrolwin.h>
 #include <wx/grid.h> // needed for MSVC to see wxScrolledCanvas indirectly exported
@@ -46,9 +48,9 @@ class APPEARANCE_CONTROLS_3D_BASE : public WX_PANEL
 		wxBoxSizer* m_panelLayersSizer;
 		wxScrolledCanvas* m_windowLayers;
 		wxStaticLine* m_staticline1;
-		wxStaticText* m_staticTextLayerSpacing;
+		wxStaticText* m_layerSpacingLabel;
 		wxSpinCtrlDouble* m_layerScaleCtrl;
-		wxBitmapButton* m_btnResetLayerScale;
+		STD_BITMAP_BUTTON* m_btnResetLayerScale;
 		wxStaticLine* m_staticline2;
 		wxStaticText* m_presetsLabel;
 		wxChoice* m_cbLayerPresets;

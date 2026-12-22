@@ -5,6 +5,8 @@
 // PLEASE DO *NOT* EDIT THIS FILE!
 ///////////////////////////////////////////////////////////////////////////
 
+#include "widgets/std_bitmap_button.h"
+
 #include "appearance_controls_3D_base.h"
 
 ///////////////////////////////////////////////////////////////////////////
@@ -38,21 +40,21 @@ APPEARANCE_CONTROLS_3D_BASE::APPEARANCE_CONTROLS_3D_BASE( wxWindow* parent, wxWi
 	gbOtherOptions->SetFlexibleDirection( wxBOTH );
 	gbOtherOptions->SetNonFlexibleGrowMode( wxFLEX_GROWMODE_SPECIFIED );
 
-	m_staticTextLayerSpacing = new wxStaticText( this, wxID_ANY, _("Layer spacing ratio:"), wxDefaultPosition, wxDefaultSize, 0 );
-	m_staticTextLayerSpacing->Wrap( -1 );
-	gbOtherOptions->Add( m_staticTextLayerSpacing, wxGBPosition( 0, 0 ), wxGBSpan( 1, 2 ), wxLEFT|wxTOP, 5 );
+	m_layerSpacingLabel = new wxStaticText( this, wxID_ANY, _("Layer spacing ratio:"), wxDefaultPosition, wxDefaultSize, 0 );
+	m_layerSpacingLabel->Wrap( -1 );
+	gbOtherOptions->Add( m_layerSpacingLabel, wxGBPosition( 0, 0 ), wxGBSpan( 1, 2 ), wxBOTTOM, 3 );
 
 	m_layerScaleCtrl = new wxSpinCtrlDouble( this, wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize, wxSP_ARROW_KEYS, 1, 100, 1, 0.5 );
 	m_layerScaleCtrl->SetDigits( 2 );
-	gbOtherOptions->Add( m_layerScaleCtrl, wxGBPosition( 1, 0 ), wxGBSpan( 1, 1 ), wxALL|wxEXPAND, 5 );
+	gbOtherOptions->Add( m_layerScaleCtrl, wxGBPosition( 1, 0 ), wxGBSpan( 1, 1 ), wxEXPAND|wxALIGN_CENTER_VERTICAL, 5 );
 
-	m_btnResetLayerScale = new wxBitmapButton( this, wxID_ANY, wxNullBitmap, wxDefaultPosition, wxDefaultSize, wxBU_AUTODRAW|0 );
-	gbOtherOptions->Add( m_btnResetLayerScale, wxGBPosition( 1, 1 ), wxGBSpan( 1, 1 ), wxALIGN_CENTER_VERTICAL|wxALL, 5 );
+	m_btnResetLayerScale = new STD_BITMAP_BUTTON( this, wxID_ANY, wxNullBitmap, wxDefaultPosition, wxDefaultSize, wxBU_AUTODRAW|0 );
+	gbOtherOptions->Add( m_btnResetLayerScale, wxGBPosition( 1, 1 ), wxGBSpan( 1, 1 ), wxALIGN_CENTER_VERTICAL|wxLEFT, 5 );
 
 
 	gbOtherOptions->AddGrowableCol( 0 );
 
-	bBottomMargin->Add( gbOtherOptions, 1, wxEXPAND, 5 );
+	bBottomMargin->Add( gbOtherOptions, 0, wxEXPAND|wxLEFT, 5 );
 
 	m_staticline2 = new wxStaticLine( this, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxLI_HORIZONTAL );
 	bBottomMargin->Add( m_staticline2, 0, wxEXPAND | wxALL, 5 );

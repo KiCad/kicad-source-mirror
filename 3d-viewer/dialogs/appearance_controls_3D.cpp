@@ -41,6 +41,7 @@
 #include <widgets/color_swatch.h>
 #include <widgets/wx_infobar.h>
 #include <widgets/grid_bitmap_toggle.h>
+#include <widgets/std_bitmap_button.h>
 #include <dialogs/eda_view_switcher.h>
 #include <wx/bmpbuttn.h>
 #include <wx/sizer.h>
@@ -196,6 +197,7 @@ APPEARANCE_CONTROLS_3D::APPEARANCE_CONTROLS_3D( EDA_3D_VIEWER_FRAME* aParent, wx
     wxFont infoFont = KIUI::GetInfoFont( this );
     m_panelLayers->SetFont( infoFont );
     m_windowLayers->SetFont( infoFont );
+    m_layerSpacingLabel->SetFont( infoFont );
     m_presetsLabel->SetFont( infoFont );
     m_viewportsLabel->SetFont( infoFont );
 
@@ -253,8 +255,8 @@ APPEARANCE_CONTROLS_3D::APPEARANCE_CONTROLS_3D( EDA_3D_VIEWER_FRAME* aParent, wx
 
     m_cbLayerPresets->Bind( wxEVT_CHOICE, &APPEARANCE_CONTROLS_3D::onLayerPresetChanged, this );
 
-    m_toggleGridRenderer = new GRID_BITMAP_TOGGLE_RENDERER(
-            KiBitmapBundle( BITMAPS::visibility ), KiBitmapBundle( BITMAPS::visibility_off ) );
+    m_toggleGridRenderer = new GRID_BITMAP_TOGGLE_RENDERER( KiBitmapBundle( BITMAPS::visibility ),
+                                                            KiBitmapBundle( BITMAPS::visibility_off ) );
 
     m_btnResetLayerScale->SetBitmap( KiBitmapBundle( BITMAPS::undo ) );
     m_btnResetLayerScale->SetToolTip( _( "Reset layer spacing to the default" ) );
