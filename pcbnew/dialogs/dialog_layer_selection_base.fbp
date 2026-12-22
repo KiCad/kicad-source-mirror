@@ -466,7 +466,7 @@
             </object>
             <object class="sizeritem" expanded="true">
               <property name="border">5</property>
-              <property name="flag">wxEXPAND|wxRIGHT|wxLEFT</property>
+              <property name="flag">wxEXPAND|wxLEFT</property>
               <property name="proportion">0</property>
               <object class="wxBoxSizer" expanded="true">
                 <property name="minimum_size"></property>
@@ -636,7 +636,7 @@
                 <property name="orient">wxVERTICAL</property>
                 <property name="permission">none</property>
                 <object class="sizeritem" expanded="true">
-                  <property name="border">5</property>
+                  <property name="border">15</property>
                   <property name="flag">wxALL</property>
                   <property name="proportion">0</property>
                   <object class="wxBitmapButton" expanded="true">
@@ -713,7 +713,7 @@
             </object>
             <object class="sizeritem" expanded="true">
               <property name="border">5</property>
-              <property name="flag">wxBOTTOM|wxEXPAND|wxLEFT|wxRIGHT</property>
+              <property name="flag">wxEXPAND|wxTOP|wxRIGHT|wxLEFT</property>
               <property name="proportion">1</property>
               <object class="wxStaticBoxSizer" expanded="true">
                 <property name="id">wxID_ANY</property>
@@ -786,7 +786,7 @@
                     <property name="maximum_size"></property>
                     <property name="min_size"></property>
                     <property name="minimize_button">0</property>
-                    <property name="minimum_size">-1,-1</property>
+                    <property name="minimum_size">-1,100</property>
                     <property name="moveable">1</property>
                     <property name="name">m_presetsGrid</property>
                     <property name="pane_border">1</property>
@@ -814,7 +814,7 @@
                 </object>
                 <object class="sizeritem" expanded="true">
                   <property name="border">5</property>
-                  <property name="flag">wxBOTTOM|wxLEFT|wxTOP</property>
+                  <property name="flag">wxLEFT</property>
                   <property name="proportion">0</property>
                   <object class="wxBitmapButton" expanded="true">
                     <property name="BottomDockable">1</property>

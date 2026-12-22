@@ -209,10 +209,10 @@ bool PANEL_FP_PROPERTIES_3D_MODEL::TransferDataToWindow()
 
     const EXTRUDED_3D_BODY* body = m_footprint->GetBody() ? m_footprint->GetBody()->GetExtruded() : nullptr;
     m_showExtrusionCheckbox->SetValue( body ? body->m_show : true );
-    m_componentHeightCtrl->ChangeValue(
-            wxString::Format( wxT( "%.4f" ), body ? pcbIUScale.IUTomm( body->m_height ) : 0.0 ) );
-    m_standoffHeightCtrl->ChangeValue(
-            wxString::Format( wxT( "%.4f" ), body ? pcbIUScale.IUTomm( body->m_standoff ) : 0.0 ) );
+    m_componentHeightCtrl->ChangeValue( wxString::Format( wxT( "%.4f" ), body ? pcbIUScale.IUTomm( body->m_height )
+                                                                              : 0.0 ) );
+    m_standoffHeightCtrl->ChangeValue( wxString::Format( wxT( "%.4f" ), body ? pcbIUScale.IUTomm( body->m_standoff )
+                                                                             : 0.0 ) );
 
     m_extrusionLayers = { UNDEFINED_LAYER, F_CrtYd, F_Fab, F_SilkS, UNSELECTED_LAYER };
 

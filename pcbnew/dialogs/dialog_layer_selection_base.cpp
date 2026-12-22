@@ -195,13 +195,13 @@ DIALOG_COPPER_LAYER_PAIR_SELECTION_BASE::DIALOG_COPPER_LAYER_PAIR_SELECTION_BASE
 	bSizerRight->Add( m_rightGridLayers, 0, wxALL|wxEXPAND, 5 );
 
 
-	bSizerUpper->Add( bSizerRight, 0, wxEXPAND|wxRIGHT|wxLEFT, 5 );
+	bSizerUpper->Add( bSizerRight, 0, wxEXPAND|wxLEFT, 5 );
 
 	wxBoxSizer* bSizer7;
 	bSizer7 = new wxBoxSizer( wxVERTICAL );
 
 	m_addToPresetsButton = new wxBitmapButton( this, wxID_ANY, wxNullBitmap, wxDefaultPosition, wxDefaultSize, wxBU_AUTODRAW|0 );
-	bSizer7->Add( m_addToPresetsButton, 0, wxALL, 5 );
+	bSizer7->Add( m_addToPresetsButton, 0, wxALL, 15 );
 
 
 	bSizerUpper->Add( bSizer7, 0, wxALIGN_CENTER_VERTICAL, 5 );
@@ -241,13 +241,15 @@ DIALOG_COPPER_LAYER_PAIR_SELECTION_BASE::DIALOG_COPPER_LAYER_PAIR_SELECTION_BASE
 
 	// Cell Defaults
 	m_presetsGrid->SetDefaultCellAlignment( wxALIGN_LEFT, wxALIGN_CENTER );
+	m_presetsGrid->SetMinSize( wxSize( -1,100 ) );
+
 	m_presetsSizer->Add( m_presetsGrid, 1, wxALL|wxEXPAND, 5 );
 
 	m_deleteRowButton = new STD_BITMAP_BUTTON( m_presetsSizer->GetStaticBox(), wxID_ANY, wxNullBitmap, wxDefaultPosition, wxDefaultSize, wxBU_AUTODRAW|0 );
-	m_presetsSizer->Add( m_deleteRowButton, 0, wxBOTTOM|wxLEFT|wxTOP, 5 );
+	m_presetsSizer->Add( m_deleteRowButton, 0, wxLEFT, 5 );
 
 
-	bSizerUpper->Add( m_presetsSizer, 1, wxBOTTOM|wxEXPAND|wxLEFT|wxRIGHT, 5 );
+	bSizerUpper->Add( m_presetsSizer, 1, wxEXPAND|wxTOP|wxRIGHT|wxLEFT, 5 );
 
 
 	bSizerMain->Add( bSizerUpper, 1, wxALL|wxEXPAND, 5 );
