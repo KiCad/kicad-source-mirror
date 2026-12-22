@@ -42,18 +42,21 @@ ACTION_MENU* CONDITIONAL_MENU::create() const
 
 
 void CONDITIONAL_MENU::AddItem( const TOOL_ACTION& aAction, const SELECTION_CONDITION& aCondition,
-                                int aOrder )
+                                int aOrder, const wxString& aOverrideLabel,
+                                const wxString& aOverrideTooltip )
 {
     wxASSERT( aAction.GetId() > 0 ); // Check if action was previously registered in ACTION_MANAGER
-    addEntry( ENTRY( &aAction, aCondition, aOrder, false ) );
+    addEntry( ENTRY( &aAction, aCondition, aOrder, false, aOverrideLabel, aOverrideTooltip ) );
 }
 
 
 void CONDITIONAL_MENU::AddCheckItem( const TOOL_ACTION& aAction,
-                                     const SELECTION_CONDITION& aCondition, int aOrder )
+                                     const SELECTION_CONDITION& aCondition, int aOrder,
+                                     const wxString& aOverrideLabel,
+                                     const wxString& aOverrideTooltip )
 {
     wxASSERT( aAction.GetId() > 0 ); // Check if action was previously registered in ACTION_MANAGER
-    addEntry( ENTRY( &aAction, aCondition, aOrder, true ) );
+    addEntry( ENTRY( &aAction, aCondition, aOrder, true, aOverrideLabel, aOverrideTooltip ) );
 }
 
 
@@ -149,7 +152,8 @@ void CONDITIONAL_MENU::Evaluate( const SELECTION& aSelection )
         switch( entry.Type() )
         {
         case ENTRY::ACTION:
-            Add( *entry.Action(), entry.IsCheckmarkEntry() );
+            Add( *entry.Action(), entry.IsCheckmarkEntry(), entry.OverrideLabel(),
+                 entry.OverrideTooltip() );
             menu_count++;
             break;
 
@@ -248,6 +252,8 @@ CONDITIONAL_MENU::ENTRY::ENTRY( const ENTRY& aEntry )
     m_condition        = aEntry.m_condition;
     m_order            = aEntry.m_order;
     m_isCheckmarkEntry = aEntry.m_isCheckmarkEntry;
+    m_overrideLabel    = aEntry.m_overrideLabel;
+    m_overrideTooltip  = aEntry.m_overrideTooltip;
 }
 
 

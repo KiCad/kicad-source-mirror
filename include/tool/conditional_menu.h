@@ -51,9 +51,12 @@ public:
      * @param aCondition is a condition that has to be fulfilled to show the menu entry in the menu.
      * @param aOrder determines location of the added item, higher numbers are put on the bottom.
      *               You may use ANY_ORDER here if you think it does not matter.
+     * @param aOverrideLabel overrides the action's menu text when non-empty.
+     * @param aOverrideTooltip overrides the action's tooltip when non-empty.
      */
     void AddItem( const TOOL_ACTION& aAction, const SELECTION_CONDITION& aCondition,
-                  int aOrder = ANY_ORDER );
+                  int aOrder = ANY_ORDER, const wxString& aOverrideLabel = wxEmptyString,
+                  const wxString& aOverrideTooltip = wxEmptyString );
 
     void AddItem( int aId, const wxString& aText, const wxString& aTooltip, BITMAPS aIcon,
                   const SELECTION_CONDITION& aCondition, int aOrder = ANY_ORDER );
@@ -68,9 +71,12 @@ public:
      * @param aCondition is a condition that has to be fulfilled to show the menu entry in the menu.
      * @param aOrder determines location of the added item, higher numbers are put on the bottom.
      *               You may use #ANY_ORDER here if you think it does not matter.
+     * @param aOverrideLabel overrides the action's menu text when non-empty.
+     * @param aOverrideTooltip overrides the action's tooltip when non-empty.
      */
     void AddCheckItem( const TOOL_ACTION& aAction, const SELECTION_CONDITION& aCondition,
-                       int aOrder = ANY_ORDER );
+                       int aOrder = ANY_ORDER, const wxString& aOverrideLabel = wxEmptyString,
+                       const wxString& aOverrideTooltip = wxEmptyString );
 
     void AddCheckItem( int aId, const wxString& aText, const wxString& aTooltip, BITMAPS aIcon,
                        const SELECTION_CONDITION& aCondition, int aOrder = ANY_ORDER );
@@ -117,12 +123,15 @@ private:
     {
     public:
         ENTRY( const TOOL_ACTION* aAction, SELECTION_CONDITION aCondition, int aOrder,
-               bool aCheckmark ) :
+               bool aCheckmark, const wxString& aOverrideLabel = wxEmptyString,
+               const wxString& aOverrideTooltip = wxEmptyString ) :
             m_type( ACTION ),
             m_icon( static_cast<BITMAPS>( 0 ) ),
             m_condition( std::move( aCondition ) ),
             m_order( aOrder ),
-            m_isCheckmarkEntry( aCheckmark )
+            m_isCheckmarkEntry( aCheckmark ),
+            m_overrideLabel( aOverrideLabel ),
+            m_overrideTooltip( aOverrideTooltip )
         {
             m_data.action = aAction;
         }
@@ -205,6 +214,16 @@ private:
             return m_isCheckmarkEntry;
         }
 
+        inline const wxString& OverrideLabel() const
+        {
+            return m_overrideLabel;
+        }
+
+        inline const wxString& OverrideTooltip() const
+        {
+            return m_overrideTooltip;
+        }
+
         inline const SELECTION_CONDITION& Condition() const
         {
             return m_condition;
@@ -239,6 +258,9 @@ private:
         int m_order;
 
         bool m_isCheckmarkEntry;
+
+        wxString m_overrideLabel;
+        wxString m_overrideTooltip;
     };
 
     /// Inserts the entry, preserving the requested order.
