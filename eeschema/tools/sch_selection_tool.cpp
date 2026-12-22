@@ -142,6 +142,15 @@ SELECTION_CONDITION SCH_CONDITIONS::SingleNonExcludedMarker = []( const SELECTIO
 };
 
 
+SELECTION_CONDITION SCH_CONDITIONS::SingleFilelessSheet = []( const SELECTION& aSel )
+{
+    if( aSel.GetSize() != 1 || !aSel.OnlyContains( { SCH_SHEET_T } ) )
+        return false;
+
+    return !static_cast<SCH_SHEET*>( aSel.Front() )->HasSchematicFile();
+};
+
+
 SELECTION_CONDITION SCH_CONDITIONS::MultipleSymbolsOrPower = []( const SELECTION& aSel )
 {
     return aSel.GetSize() > 1 && aSel.OnlyContains( { SCH_SYMBOL_T } );
@@ -637,14 +646,7 @@ bool SCH_SELECTION_TOOL::Init()
                 return m_enteredGroup != nullptr;
             };
 
-    SELECTION_CONDITION filelessSheetSelection =
-            []( const SELECTION& aSel )
-            {
-                if( aSel.GetSize() != 1 || !aSel.OnlyContains( { SCH_SHEET_T } ) )
-                    return false;
-
-                return !static_cast<SCH_SHEET*>( aSel.Front() )->HasSchematicFile();
-            };
+    SELECTION_CONDITION filelessSheetSelection = SCH_CONDITIONS::SingleFilelessSheet;
 
     auto multipleUnitsSelection =
             []( const SELECTION& aSel )

@@ -3808,6 +3808,13 @@ int SCH_EDIT_TOOL::EditPageNumber( const TOOL_EVENT& aEvent )
 
     SCH_SHEET* sheet = (SCH_SHEET*) selection.Front();
 
+    if( sheet && !sheet->HasSchematicFile() )
+    {
+        m_frame->ShowInfoBarMsg( _( "This sheet has no schematic file. Set a file name before "
+                                    "setting its page number." ) );
+        return 0;
+    }
+
     SCH_SHEET_PATH instance = m_frame->GetCurrentSheet();
 
     SCH_SCREEN* screen;
