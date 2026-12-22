@@ -28,8 +28,8 @@ msgstr ""
 "Project-Id-Version: KiCad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-21 17:47-0800\n"
-"PO-Revision-Date: 2026-12-22 01:20+0000\n"
-"Last-Translator: dsa-t <dsa-t@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-23 11:52+0000\n"
+"Last-Translator: Nikita Zimin <nzeemin@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Russian <https://hosted.weblate.org/projects/kicad/master-"
 "source/ru/>\n"
 "Language: ru\n"
@@ -3376,7 +3376,7 @@ msgstr "Отчёт о совместимости"
 #: common/dialogs/dialog_edit_library_tables.cpp:105
 #, c-format
 msgid "'%s' changed on disk after it was loaded."
-msgstr ""
+msgstr "'%s' изменился на диске после того как был загружен."
 
 #: common/dialogs/dialog_edit_library_tables.cpp:106
 #, fuzzy
@@ -3385,7 +3385,7 @@ msgstr "Открыть таблицу библиотек"
 
 #: common/dialogs/dialog_edit_library_tables.cpp:107
 msgid "Saving replaces the version on disk with the one in this dialog."
-msgstr ""
+msgstr "Сохранение заменяет версию на диске той версией что в этом диалоге."
 
 #: common/dialogs/dialog_edit_library_tables.cpp:108
 #: common/dialogs/panel_embedded_files.cpp:467
@@ -4696,7 +4696,7 @@ msgstr ""
 
 #: common/dialogs/dialog_library_source_setup.cpp:374
 msgid "The login was entered for another server. Enter it again."
-msgstr ""
+msgstr "Логин был введён для другого сервера. Введите его снова."
 
 #: common/dialogs/dialog_library_source_setup.cpp:403
 #: common/dialogs/dialog_library_source_setup.cpp:1137
@@ -4888,7 +4888,7 @@ msgstr "Объединить оба изменения"
 #: common/dialogs/dialog_library_source_setup.cpp:944
 #, c-format
 msgid "Merged the changes made to %s on both sides."
-msgstr ""
+msgstr "Объединены изменения сделанные в %s на обеих сторонах."
 
 #: common/dialogs/dialog_library_source_setup.cpp:951
 #, fuzzy
@@ -4934,7 +4934,7 @@ msgstr "Не найдено"
 #: common/dialogs/dialog_library_source_setup.cpp:1036
 #, c-format
 msgid "%s: stopped before it finished."
-msgstr ""
+msgstr "%s: остановился до завершения."
 
 #: common/dialogs/dialog_library_source_setup.cpp:1039
 #, fuzzy, c-format
@@ -5236,7 +5236,7 @@ msgstr "Проверка посад. мест платы по библиотек
 #: common/dialogs/dialog_mdw_library_checkin.cpp:349
 #, c-format
 msgid "'%s' already uses the current file format."
-msgstr ""
+msgstr "'%s' уже использует текущий формат файла."
 
 #: common/dialogs/dialog_mdw_library_checkin.cpp:353
 #, c-format
@@ -5394,7 +5394,7 @@ msgstr "Проверка посад.мест платы по библиотек�
 #: common/dialogs/git/dialog_mdw_design_release.cpp:145
 #: eeschema/tools/sch_mdw_part_tool.cpp:192
 msgid "Part"
-msgstr ""
+msgstr "Часть"
 
 #: common/dialogs/dialog_mdw_release.cpp:31
 #, fuzzy
@@ -5409,7 +5409,7 @@ msgstr "Ожидание..."
 
 #: common/dialogs/dialog_mdw_release.cpp:122
 msgid "Stop After This Part"
-msgstr ""
+msgstr "Остановиться после этой части"
 
 #: common/dialogs/dialog_mdw_release.cpp:134
 #, fuzzy
@@ -5989,11 +5989,11 @@ msgstr "Введите имя для этой ветки."
 
 #: common/dialogs/dialog_workspace_config.cpp:62
 msgid "Server address"
-msgstr ""
+msgstr "Адрес сервера"
 
 #: common/dialogs/dialog_workspace_config.cpp:63
 msgid "https://odoo.example.com/?db=NAME&project=CODE"
-msgstr ""
+msgstr "https://odoo.example.com/?db=NAME&project=CODE"
 
 #: common/dialogs/dialog_workspace_config.cpp:307
 #: common/dialogs/dialog_workspace_config_base.cpp:39
@@ -6362,6 +6362,8 @@ msgid ""
 "Use an address such as https://server/owner/project.git or git@server:owner/"
 "project.git, or the path of a repository folder."
 msgstr ""
+"Используйте адрес, такой как https://server/owner/project.git или "
+"git@server:owner/project.git, либо путь к папке репозитория."
 
 #: common/dialogs/git/dialog_git_repository_base.cpp:18
 #: eeschema/dialogs/dialog_database_lib_settings_base.cpp:316
@@ -6931,7 +6933,7 @@ msgstr "История"
 
 #: common/dialogs/git/dialog_mdw_record_exception_base.cpp:25
 msgid "Reason:"
-msgstr ""
+msgstr "Причина:"
 
 #: common/dialogs/git/dialog_mdw_record_exception_base.cpp:34
 #, fuzzy
@@ -16467,7 +16469,7 @@ msgstr "Неопознанный символ '%c'"
 
 #: common/libeval_compiler/libeval_compiler.cpp:723
 msgid "Expression evaluation stack overflow"
-msgstr ""
+msgstr "Переполнение стека при вычислении выражения"
 
 #: common/libeval_compiler/libeval_compiler.cpp:931
 msgid "Unknown parent of function parameters"
@@ -16500,9 +16502,9 @@ msgstr "Неопознанная функция '%s'"
 #, c-format
 msgid "Function '%s' takes %d argument"
 msgid_plural "Function '%s' takes %d arguments"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Функция '%s' принимает %d аргумент"
+msgstr[1] "Функция '%s' принимает %d аргумента"
+msgstr[2] "Функция '%s' принимает %d аргументов"
 
 #: common/libeval_compiler/libeval_compiler.cpp:1133
 #, c-format
@@ -30492,7 +30494,7 @@ msgstr "Невозможно открыть путь назначения '%s'"
 #: eeschema/eeschema_jobs_handler.cpp:1066 pcbnew/pcbnew_jobs_handler.cpp:1134
 #, c-format
 msgid "Wrote bill of materials to '%s'."
-msgstr "Записан перечень элементов (BOM) в '%s'."
+msgstr "Перечень элементов (BOM) записан в '%s'."
 
 #: eeschema/eeschema_jobs_handler.cpp:1122
 #, c-format
@@ -65050,7 +65052,7 @@ msgstr "Минимальная ширина дорожки"
 
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:65
 msgid "Sort track widths by increasing width"
-msgstr ""
+msgstr "Сортировать ширину дорожек по возрастанию"
 
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:73
 #, fuzzy
@@ -71680,7 +71682,7 @@ msgstr ""
 
 #: pcbnew/pcb_barcode.cpp:548
 msgid "The barcode text is empty. Enter the text to encode."
-msgstr ""
+msgstr "Текст бар-кода пустой. Введите текст для кодирования."
 
 #: pcbnew/pcb_barcode.cpp:561
 msgid ""
