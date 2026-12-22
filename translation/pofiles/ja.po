@@ -16,7 +16,7 @@ msgstr ""
 "Project-Id-Version: kicad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-21 17:50-0800\n"
-"PO-Revision-Date: 2026-12-21 00:51+0000\n"
+"PO-Revision-Date: 2026-12-23 11:51+0000\n"
 "Last-Translator: 2tama3 <2tama3@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/kicad/v10/ja/>\n"
 "Language: ja\n"
@@ -57646,7 +57646,7 @@ msgstr "フットプリントのアンカーを配置"
 
 #: pcbnew/tools/pcb_actions.cpp:391
 msgid "Set the anchor point of the footprint"
-msgstr "フットプリントの座標原点(アンカー)をセット"
+msgstr "フットプリントの基点をセット"
 
 #: pcbnew/tools/pcb_actions.cpp:401
 msgid "Increase Line Width"
