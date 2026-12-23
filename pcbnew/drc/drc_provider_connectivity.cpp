@@ -293,6 +293,10 @@ bool DRC_PROVIDER_CONNECTIVITY::Run()
         if( zone->IsCopperThieving() )
             continue;
 
+        // Zones with <no net> are intentionally unconnected (e.g. copper balancing)
+        if( zone->GetNetCode() <= 0 )
+            continue;
+
         for( const auto& [ layer, layerIslands ] : zoneIslands )
         {
             if( !IsCopperLayer( layer ) )

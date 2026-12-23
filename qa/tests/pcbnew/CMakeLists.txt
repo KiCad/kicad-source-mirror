@@ -232,6 +232,7 @@ set( QA_PCBNEW_SRCS
     drc/test_drc_component_classes.cpp
     drc/test_drc_incorrect_text_mirror.cpp
     drc/test_drc_schematic_parity_issue25687.cpp
+    drc/test_drc_isolated_copper_no_net.cpp
     drc/test_drc_text_var_issue24442.cpp
     drc/test_drc_starved_thermal.cpp
     drc/test_drc_orientation.cpp
