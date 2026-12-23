@@ -1416,9 +1416,8 @@ bool BOARD_NETLIST_UPDATER::fpidsEquivalent( const LIB_ID& aBoardFpid, const LIB
 }
 
 
-void BOARD_NETLIST_UPDATER::applyComponentVariants( COMPONENT* aComponent,
-                                                    const std::vector<FOOTPRINT*>& aFootprints,
-                                                    const LIB_ID& aBaseFpid )
+void BOARD_NETLIST_UPDATER::applyComponentVariants( COMPONENT* aComponent, const std::vector<FOOTPRINT*>& aFootprints,
+                                                    const LIB_ID& aBaseFpid, FOOTPRINT* aBaseFootprint )
 {
     wxString    msg;
     const auto& variants = aComponent->GetVariants();
@@ -1523,7 +1522,10 @@ void BOARD_NETLIST_UPDATER::applyComponentVariants( COMPONENT* aComponent,
                     }
                 };
 
-        bool isBaseFootprint = fpidsEquivalent( footprint->GetFPID(), aBaseFpid );
+        // The caller resolved which board footprint stands for the symbol's own footprint. Its
+        // FPID can still be the old one
+        bool isBaseFootprint =
+                aBaseFootprint ? footprint == aBaseFootprint : fpidsEquivalent( footprint->GetFPID(), aBaseFpid );
 
         // The footprint's own DNP flag before this pass forces the default-variant hiding below.
         // The per-variant target for a footprint that IS the active choice must fall back to this
@@ -1565,8 +1567,11 @@ void BOARD_NETLIST_UPDATER::applyComponentVariants( COMPONENT* aComponent,
             // During dry run, just read current state. During actual run, create variant if needed.
             FOOTPRINT_VARIANT* currentVariant = footprint->GetVariant( info.name );
 
-            // Check if this footprint is the active one for this variant
-            bool isAssociatedFootprint = fpidsEquivalent( footprint->GetFPID(), info.variantFPID );
+            // Check if this footprint is the active one for this variant. A variant that does
+            // not override the footprint selects the symbol's own footprint, whatever FPID that
+            // board footprint currently carries.
+            const LIB_ID& selectedFpid = isBaseFootprint ? aBaseFpid : footprint->GetFPID();
+            bool          isAssociatedFootprint = fpidsEquivalent( selectedFpid, info.variantFPID );
 
             // If this footprint is not active, and it's not one of multiple footprints that share
             // a RefDes (one per variant), then it doesn't need variant info for it.
@@ -2587,7 +2592,7 @@ bool BOARD_NETLIST_UPDATER::UpdateNetlist( NETLIST& aNetlist )
         }
 
         if( !componentFootprints.empty() )
-            applyComponentVariants( component, componentFootprints, baseFpid );
+            applyComponentVariants( component, componentFootprints, baseFpid, baseFootprint );
     }
 
     updateCopperZoneNets( aNetlist );

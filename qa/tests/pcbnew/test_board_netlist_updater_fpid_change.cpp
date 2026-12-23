@@ -165,4 +165,39 @@ BOOST_FIXTURE_TEST_CASE( FpidChangeDoesNotForceDnp, UPDATER_FIXTURE )
 }
 
 
+// https://gitlab.com/kicad/code/kicad/-/issues/26297
+// R1 has a variant footprint, so the component owns two board footprints, and the symbol now
+// names a third footprint. With replace footprints off the board footprint keeps its old FPID,
+// which must not cost it its place on the board.
+BOOST_FIXTURE_TEST_CASE( FpidChangeKeepsVariantBaseFootprintPlaced, UPDATER_FIXTURE )
+{
+    FOOTPRINT* base = addBoardFootprint( wxS( "R1" ), wxS( "TestLib:R_0603" ) );
+    FOOTPRINT* alt = addBoardFootprint( wxS( "R1" ), wxS( "TestLib:R_1206" ) );
+
+    COMPONENT* component = new COMPONENT( makeFpid( wxS( "TestLib:R_0805" ) ), wxS( "R1" ), wxS( "R1" ), KIID_PATH(),
+                                          std::vector<KIID>{ KIID() } );
+
+    COMPONENT_VARIANT variant( wxS( "Alt" ) );
+    variant.m_fields[wxS( "Footprint" )] = wxS( "TestLib:R_1206" );
+    component->AddVariant( variant );
+
+    NETLIST netlist;
+    netlist.AddComponent( component );
+
+    BOARD_NETLIST_UPDATER updater( &m_toolMgr, m_board.get() );
+    updater.SetIsDryRun( false );
+    updater.SetWillDrag( false );
+    updater.SetLookupByTimestamp( false );
+    updater.SetReplaceFootprints( false );
+    updater.SetDeleteUnusedFootprints( false );
+
+    BOOST_REQUIRE( updater.UpdateNetlist( netlist ) );
+
+    BOOST_CHECK_MESSAGE( !base->IsDNP(), "R1's own footprint was marked 'Do not place'" );
+
+    // the variant stand-in is still hidden unless its variant is active
+    BOOST_CHECK( alt->IsDNP() );
+}
+
+
 BOOST_AUTO_TEST_SUITE_END()
