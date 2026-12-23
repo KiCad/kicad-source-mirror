@@ -388,6 +388,7 @@ set( KICOMMON_SRCS
     io/io_base.cpp
     io/io_utils.cpp
 
+    api/api_capabilities.cpp
     api/api_client.cpp
     api/api_enums.cpp
     api/api_handler.cpp

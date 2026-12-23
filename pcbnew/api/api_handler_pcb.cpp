@@ -1248,7 +1248,8 @@ HANDLER_RESULT<BoardDesignRulesResponse> API_HANDLER_PCB::handleSetBoardDesignRu
 
     onModified();
 
-    HANDLER_CONTEXT<GetBoardDesignRules> getCtx = { aCtx.ClientName, GetBoardDesignRules() };
+    HANDLER_CONTEXT<GetBoardDesignRules> getCtx = { aCtx.ClientName, GetBoardDesignRules(),
+                                                    aCtx.ActiveCapabilities };
     *getCtx.Request.mutable_board() = aCtx.Request.board();
 
     return handleGetBoardDesignRules( getCtx );
@@ -1436,7 +1437,8 @@ HANDLER_RESULT<CustomRulesResponse> API_HANDLER_PCB::handleSetCustomDesignRules(
 
     file.Close();
 
-    HANDLER_CONTEXT<GetCustomDesignRules> getCtx = { aCtx.ClientName, GetCustomDesignRules() };
+    HANDLER_CONTEXT<GetCustomDesignRules> getCtx = { aCtx.ClientName, GetCustomDesignRules(),
+                                                     aCtx.ActiveCapabilities };
     *getCtx.Request.mutable_board() = aCtx.Request.board();
     return handleGetCustomDesignRules( getCtx );
 }

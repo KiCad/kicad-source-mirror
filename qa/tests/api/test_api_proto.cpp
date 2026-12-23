@@ -27,7 +27,9 @@
 #include <pcbnew_utils/board_test_utils.h>
 #include <settings/settings_manager.h>
 
+#include <api/api_capabilities.h>
 #include <api/board/board_types.pb.h>
+#include <api/common/capabilities.pb.h>
 #include <api/common/types/embedded_files.pb.h>
 
 #include <board.h>
@@ -625,6 +627,35 @@ BOOST_AUTO_TEST_CASE( PadCustomShapeProxyItems )
     PCB_SHAPE mismatched( &pad, SHAPE_T::RECTANGLE );
     BOOST_REQUIRE( mismatched.Deserialize( mismatchedAny ) );
     BOOST_CHECK( !mismatched.IsProxyItem() );
+}
+
+
+BOOST_AUTO_TEST_CASE( ResolveApiCapabilities )
+{
+    using kiapi::common::API_CAPABILITY_SET;
+    using kiapi::common::ApiRequestHeader;
+    using kiapi::common::ResolveApiCapabilities;
+    using kiapi::common::capabilities::ApiCapability;
+
+    const ApiCapability footprintCapability = ApiCapability::AC_FOOTPRINT_DEFINITION_LOCAL_COORDINATES;
+
+    ApiRequestHeader   request;
+    API_CAPABILITY_SET supported{ footprintCapability };
+
+    BOOST_CHECK( ResolveApiCapabilities( request, supported ).empty() );
+
+    request.add_client_capabilities( ApiCapability::AC_UNSPECIFIED );
+    request.add_client_capabilities( static_cast<ApiCapability>( 12345 ) );
+    BOOST_CHECK( ResolveApiCapabilities( request, supported ).empty() );
+
+    request.add_client_capabilities( footprintCapability );
+    request.add_client_capabilities( footprintCapability );
+
+    API_CAPABILITY_SET active = ResolveApiCapabilities( request, supported );
+    BOOST_REQUIRE_EQUAL( active.size(), 1u );
+    BOOST_CHECK( active.contains( footprintCapability ) );
+
+    BOOST_CHECK( ResolveApiCapabilities( request, {} ).empty() );
 }
 
 
