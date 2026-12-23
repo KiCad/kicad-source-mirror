@@ -98,7 +98,7 @@ PANEL_SETUP_SYMBOL_PARITY_BASE::PANEL_SETUP_SYMBOL_PARITY_BASE( wxWindow* parent
 	m_DNPOpt = new wxCheckBox( this, wxID_ANY, _("Compare do not populate flags"), wxDefaultPosition, wxDefaultSize, 0 );
 	fgSizer3211->Add( m_DNPOpt, 0, wxRIGHT|wxLEFT, 5 );
 
-	m_excludeFromBOMOpt = new wxCheckBox( this, wxID_ANY, _("Compare exlucde from bill of materials flags"), wxDefaultPosition, wxDefaultSize, 0 );
+	m_excludeFromBOMOpt = new wxCheckBox( this, wxID_ANY, _("Compare exclude from bill of materials flags"), wxDefaultPosition, wxDefaultSize, 0 );
 	fgSizer3211->Add( m_excludeFromBOMOpt, 0, wxRIGHT|wxLEFT, 5 );
 
 	m_excludeFromPosFilesOpt = new wxCheckBox( this, wxID_ANY, _("Compare exclude from position file flags"), wxDefaultPosition, wxDefaultSize, 0 );

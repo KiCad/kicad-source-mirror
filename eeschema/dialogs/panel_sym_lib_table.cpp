@@ -915,7 +915,7 @@ void PANEL_SYM_LIB_TABLE::onConvertLegacyLibraries( wxCommandEvent& event )
 
         if( newLib.Exists() )
         {
-            msg.Printf( _( "File '%s' already exists. Do you want overwrite this file?" ), newLib.GetFullPath() );
+            msg.Printf( _( "File '%s' already exists. Do you want to overwrite this file?" ), newLib.GetFullPath() );
 
             switch( wxMessageBox( msg, _( "Migrate Library" ), wxYES_NO | wxCANCEL | wxICON_QUESTION, m_parent ) )
             {

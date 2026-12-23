@@ -1336,7 +1336,7 @@ TOOL_ACTION SCH_ACTIONS::setExcludeFromPosFiles( TOOL_ACTION_ARGS()
 TOOL_ACTION SCH_ACTIONS::setDNP( TOOL_ACTION_ARGS()
         .Name( "eeschema.EditorControl.setDNP" )
         .Scope( AS_GLOBAL )
-        .FriendlyName( _( "Do not Populate" ) )
+        .FriendlyName( _( "Do Not Populate" ) )
         .Tooltip( _( "Set the do not populate attribute" ) ) );
 
 TOOL_ACTION SCH_ACTIONS::editLibSymbolWithLibEdit( TOOL_ACTION_ARGS()

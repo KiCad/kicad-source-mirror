@@ -467,7 +467,7 @@
                               <property name="style"></property>
                               <property name="subclass">; ; forward_declare</property>
                               <property name="toolbar_pane">0</property>
-                              <property name="tooltip">OVC I: Equipment with no direct connection to mains supply&#x0A;&#x0A;OVC II: Energy-consuming equipment to be supplied from the fixed installation. (eg: appliances, portable tools, household loads). OVCIII applies if there are reliability and availability requirements&#x0A;&#x0A;OVC III :  Equipment in fixed installations with reliability and availability requirements. (eg: electrical switches, equipment for industrial use)&#x0A;&#x0A;OVC IV: Equipment at the origin of the installation (eg: electricity meters, primary overcurrent protection devices)</property>
+                              <property name="tooltip">OVC I: Equipment with no direct connection to mains supply&#x0A;&#x0A;OVC II: Energy-consuming equipment to be supplied from the fixed installation. (eg: appliances, portable tools, household loads). OVC III applies if there are reliability and availability requirements&#x0A;&#x0A;OVC III :  Equipment in fixed installations with reliability and availability requirements. (eg: electrical switches, equipment for industrial use)&#x0A;&#x0A;OVC IV: Equipment at the origin of the installation (eg: electricity meters, primary overcurrent protection devices)</property>
                               <property name="window_extra_style"></property>
                               <property name="window_name"></property>
                               <property name="window_style"></property>
@@ -1056,7 +1056,7 @@
                               <property name="style"></property>
                               <property name="subclass">; ; forward_declare</property>
                               <property name="toolbar_pane">0</property>
-                              <property name="tooltip">Transient overvoltages due to:&#x0A;&#x0A;- Atmospheric disturbances transmitted by the mains supply (eg: a lightning strike)&#x0A;- Switching loads in the main supplys&#x0A;- External circuits&#x0A;- Internal generation&#x0A;&#x0A;Events that last for a few milliseconds or less.</property>
+                              <property name="tooltip">Transient overvoltages due to:&#x0A;&#x0A;- Atmospheric disturbances transmitted by the mains supply (eg: a lightning strike)&#x0A;- Switching loads in the mains supply&#x0A;- External circuits&#x0A;- Internal generation&#x0A;&#x0A;Events that last for a few milliseconds or less.</property>
                               <property name="window_extra_style"></property>
                               <property name="window_name"></property>
                               <property name="window_style"></property>
@@ -1574,7 +1574,7 @@
                               <property name="style"></property>
                               <property name="subclass">; ; forward_declare</property>
                               <property name="toolbar_pane">0</property>
-                              <property name="tooltip">PD1: No pollution or only dry, non-conductive pollution occurs&#x0A;&#x0A;PD2: Only non-conductive pollution occurs . Condensation may occur.&#x0A;&#x0A;PD3: Conductive pollution occurs, or non-conductive pollution occurs which becomes conductive due to expected condensation.&#x0A;&#x0A;PD4: Continuous conductivity occurs due to conductive dust, rain, ...</property>
+                              <property name="tooltip">PD1: No pollution or only dry, non-conductive pollution occurs&#x0A;&#x0A;PD2: Only non-conductive pollution occurs. Condensation may occur.&#x0A;&#x0A;PD3: Conductive pollution occurs, or non-conductive pollution occurs which becomes conductive due to expected condensation.&#x0A;&#x0A;PD4: Continuous conductivity occurs due to conductive dust, rain, ...</property>
                               <property name="window_extra_style"></property>
                               <property name="window_name"></property>
                               <property name="window_style"></property>

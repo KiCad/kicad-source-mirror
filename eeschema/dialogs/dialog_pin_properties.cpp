@@ -196,8 +196,8 @@ DIALOG_PIN_PROPERTIES::DIALOG_PIN_PROPERTIES( SYMBOL_EDIT_FRAME* parent, SCH_PIN
 	    m_alternatesGrid->SetColSize( 1, 140 );
 	    m_alternatesGrid->SetColSize( 2, 140 );
         m_alternatesGrid->SetColLabelValue( 0, _( "Alternate Pin Name" ) );
-	    m_alternatesGrid->SetColLabelValue( 1, _( "Electrical Type " ) );
-	    m_alternatesGrid->SetColLabelValue( 2, _( "Graphic Style " ) );
+        m_alternatesGrid->SetColLabelValue( 1, _( "Electrical Type" ) );
+        m_alternatesGrid->SetColLabelValue( 2, _( "Graphic Style" ) );
         m_alternatesGrid->SetColLabelSize( 22 );
         m_alternatesGrid->SetColLabelAlignment( wxALIGN_CENTER, wxALIGN_CENTER );
         m_alternatesGrid->SetRowLabelSize( 0 );

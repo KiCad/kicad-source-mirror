@@ -489,7 +489,7 @@ DIALOG_SYMBOL_PROPERTIES::DIALOG_SYMBOL_PROPERTIES( SCH_EDIT_FRAME* aParent, SCH
 
     if( !variantName.IsEmpty() )
     {
-        SetTitle( GetTitle() + wxS( " - " ) + variantName + _( " Design Variant" ) );
+        SetTitle( GetTitle() + wxS( " - " ) + variantName + wxS( " " ) + _( "Design Variant" ) );
 
         m_changeSymbolBtn->SetLabel( _( "Set Variant Symbol..." ) );
 

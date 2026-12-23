@@ -792,17 +792,17 @@ TOOL_ACTION ACTIONS::zoomRedraw( TOOL_ACTION_ARGS()
         .Icon( BITMAPS::refresh ) );
 
 TOOL_ACTION ACTIONS::zoomFitScreen( TOOL_ACTION_ARGS()
-        .Name( "common.Control.zoomFitScreen" )
-        .Scope( AS_GLOBAL )
+                                            .Name( "common.Control.zoomFitScreen" )
+                                            .Scope( AS_GLOBAL )
 #if defined( __WXMAC__ )
-        .DefaultHotkey( MD_CTRL + '0' )
+                                            .DefaultHotkey( MD_CTRL + '0' )
 #else
-        .DefaultHotkey( WXK_HOME )
+                                            .DefaultHotkey( WXK_HOME )
 #endif
-        .LegacyHotkeyName( "Zoom Auto" )
-        .FriendlyName( _( "Zoom to Fit" ) )
-        .Tooltip( _( "Zoom to worksheet area if exists or edited object" ) )
-        .Icon( BITMAPS::zoom_fit_in_page ) );
+                                            .LegacyHotkeyName( "Zoom Auto" )
+                                            .FriendlyName( _( "Zoom to Fit" ) )
+                                            .Tooltip( _( "Zoom to drawing sheet area if exists or edited object" ) )
+                                            .Icon( BITMAPS::zoom_fit_in_page ) );
 
 TOOL_ACTION ACTIONS::zoomFitObjects( TOOL_ACTION_ARGS()
         .Name( "common.Control.zoomFitObjects" )

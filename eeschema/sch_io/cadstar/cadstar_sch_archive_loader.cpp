@@ -388,8 +388,9 @@ void CADSTAR_SCH_ARCHIVE_LOADER::Load( SCHEMATIC* aSchematic, SCH_SHEET* aRootSh
     if( m_Schematic.m_VariantHierarchy.m_Variants.size() > 0 )
     {
         // TODO: implement variant importing
-        m_reporter->Report( wxString::Format( _( "The CADSTAR design contains variants are not currently "
-                                                 "supported.  Only the master variant ('%s') was loaded." ),
+        m_reporter->Report( wxString::Format( _( "The CADSTAR design contains variants, which are not "
+                                                 "currently supported.  Only the master variant ('%s') "
+                                                 "was loaded." ),
                                               m_Schematic.m_VariantHierarchy.m_Variants.at( "V0" ).m_Name ),
                             RPT_SEVERITY_WARNING );
     }

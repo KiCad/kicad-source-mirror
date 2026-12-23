@@ -2522,7 +2522,7 @@ int SCH_EDITOR_CONTROL::Paste( const TOOL_EVENT& aEvent )
         {
             if( content.size() > static_cast<size_t>( ADVANCED_CFG::GetCfg().m_MaxPastedTextLength ) )
             {
-                int result = IsOK( m_frame, _( "Pasting a long text text string may be very slow.  "
+                int result = IsOK( m_frame, _( "Pasting a long text string may be very slow.  "
                                                "Do you want to continue?" ) );
                 if( !result )
                     return 0;
