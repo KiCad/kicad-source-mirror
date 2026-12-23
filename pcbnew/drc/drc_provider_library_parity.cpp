@@ -604,6 +604,51 @@ bool barcodeNeedsUpdate( const PCB_BARCODE& curr_barcode, const PCB_BARCODE& ref
 }
 
 
+static bool samePoint( const VECTOR2I& aPtA, const VECTOR2I& aPtB )
+{
+    return std::abs( aPtA.x - aPtB.x ) <= EPSILON && std::abs( aPtA.y - aPtB.y ) <= EPSILON;
+}
+
+
+static void foldNearRectangle( PCB_SHAPE& aShape )
+{
+    if( aShape.GetShape() != SHAPE_T::POLY || aShape.GetPolyShape().OutlineCount() != 1 )
+        return;
+
+    const SHAPE_LINE_CHAIN& outline = aShape.GetPolyShape().COutline( 0 );
+
+    if( outline.SegmentCount() != 4 )
+        return;
+
+    auto horizontal =
+            []( const SEG& aSeg )
+            {
+                return std::abs( aSeg.A.y - aSeg.B.y ) <= EPSILON;
+            };
+
+    auto vertical =
+            []( const SEG& aSeg )
+            {
+                return std::abs( aSeg.A.x - aSeg.B.x ) <= EPSILON;
+            };
+
+    const bool startsHorizontal = horizontal( outline.CSegment( 0 ) ) && vertical( outline.CSegment( 1 ) )
+                                  && horizontal( outline.CSegment( 2 ) ) && vertical( outline.CSegment( 3 ) );
+
+    const bool startsVertical = vertical( outline.CSegment( 0 ) ) && horizontal( outline.CSegment( 1 ) )
+                                && vertical( outline.CSegment( 2 ) ) && horizontal( outline.CSegment( 3 ) );
+
+    if( !startsHorizontal && !startsVertical )
+        return;
+
+    const BOX2I box = outline.BBox();
+
+    aShape.SetShape( SHAPE_T::RECTANGLE );
+    aShape.SetStart( box.GetOrigin() );
+    aShape.SetEnd( box.GetEnd() );
+}
+
+
 bool shapeNeedsUpdate( const PCB_SHAPE& curr_shape, const PCB_SHAPE& ref_shape )
 {
     // curr_shape and ref_shape are expected to be normalized, for a more reliable test.
@@ -629,6 +674,16 @@ bool shapeNeedsUpdate( const PCB_SHAPE& curr_shape, const PCB_SHAPE& ref_shape )
     }
 
     case SHAPE_T::SEGMENT:
+        if( !( samePoint( curr_shape.GetLibraryStart(), ref_shape.GetLibraryStart() )
+               && samePoint( curr_shape.GetLibraryEnd(), ref_shape.GetLibraryEnd() ) )
+            && !( samePoint( curr_shape.GetLibraryStart(), ref_shape.GetLibraryEnd() )
+                  && samePoint( curr_shape.GetLibraryEnd(), ref_shape.GetLibraryStart() ) ) )
+        {
+            return true;
+        }
+
+        break;
+
     case SHAPE_T::CIRCLE:
         TEST_PT( curr_shape.GetLibraryStart(), ref_shape.GetLibraryStart(), "" );
         TEST_PT( curr_shape.GetLibraryEnd(), ref_shape.GetLibraryEnd(), "" );
@@ -1000,7 +1055,12 @@ bool FOOTPRINT::FootprintNeedsUpdate( const FOOTPRINT* aLibFP, int aCompareFlags
     }
 
     for( BOARD_ITEM* item : temp->GraphicalItems() )
+    {
         item->NormalizeForCompare();
+
+        if( item->Type() == PCB_SHAPE_T )
+            foldNearRectangle( *static_cast<PCB_SHAPE*>( item ) );
+    }
 
     // This temporary footprint must not have a parent when it goes out of scope because it
     // must not trigger the IncrementTimestamp call in ~FOOTPRINT.
@@ -1136,23 +1196,27 @@ bool FOOTPRINT::FootprintNeedsUpdate( const FOOTPRINT* aLibFP, int aCompareFlags
         board->UncacheItemSubtreeById( dummy );
 
     for( BOARD_ITEM* item : dummy.GraphicalItems() )
+    {
         item->NormalizeForCompare();
 
-    std::set<BOARD_ITEM*, FOOTPRINT::cmp_drawings> aShapes;
-    std::copy_if( dummy.GraphicalItems().begin(), dummy.GraphicalItems().end(),
-                  std::inserter( aShapes, aShapes.begin() ),
-                  []( BOARD_ITEM* item )
-                  {
-                      return item->Type() == PCB_SHAPE_T;
-                  } );
+        if( item->Type() == PCB_SHAPE_T )
+            foldNearRectangle( *static_cast<PCB_SHAPE*>( item ) );
+    }
 
-    std::set<BOARD_ITEM*, FOOTPRINT::cmp_drawings> bShapes;
-    std::copy_if( aLibFP->GraphicalItems().begin(), aLibFP->GraphicalItems().end(),
-                  std::inserter( bShapes, bShapes.begin() ),
-                  []( BOARD_ITEM* item )
-                  {
-                      return item->Type() == PCB_SHAPE_T;
-                  } );
+    std::vector<PCB_SHAPE*> aShapes;
+    std::vector<PCB_SHAPE*> bShapes;
+
+    for( BOARD_ITEM* item : dummy.GraphicalItems() )
+    {
+        if( item->Type() == PCB_SHAPE_T )
+            aShapes.push_back( static_cast<PCB_SHAPE*>( item ) );
+    }
+
+    for( BOARD_ITEM* item : aLibFP->GraphicalItems() )
+    {
+        if( item->Type() == PCB_SHAPE_T )
+            bShapes.push_back( static_cast<PCB_SHAPE*>( item ) );
+    }
 
     if( aShapes.size() != bShapes.size() )
     {
@@ -1161,18 +1225,28 @@ bool FOOTPRINT::FootprintNeedsUpdate( const FOOTPRINT* aLibFP, int aCompareFlags
     }
     else
     {
-        for( auto aIt = aShapes.begin(), bIt = bShapes.begin(); aIt != aShapes.end(); aIt++, bIt++ )
-        {
-            // aShapes and bShapes are the tested footprint PCB_SHAPE and the model PCB_SHAPE.
-            // These shapes are already normalized.
-            PCB_SHAPE* curr_shape = static_cast<PCB_SHAPE*>( *aIt );
-            PCB_SHAPE* test_shape = static_cast<PCB_SHAPE*>( *bIt );
+        std::vector<bool> claimed( bShapes.size(), false );
 
-            if( shapeNeedsUpdate( *curr_shape, *test_shape ) )
+        for( PCB_SHAPE* curr_shape : aShapes )
+        {
+            size_t ii = 0;
+
+            for( ; ii < bShapes.size(); ++ii )
+            {
+                if( !claimed[ii] && !shapeNeedsUpdate( *curr_shape, *bShapes[ii] ) )
+                {
+                    claimed[ii] = true;
+                    break;
+                }
+            }
+
+            if( ii == bShapes.size() )
             {
                 diff = true;
-                REPORT( wxString::Format( _( "%s differs." ), ITEM_DESC( *aIt ) ) );
+                REPORT( wxString::Format( _( "%s differs." ), ITEM_DESC( curr_shape ) ) );
             }
+
+            CHECKPOINT;
         }
     }
 

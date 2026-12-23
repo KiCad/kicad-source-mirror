@@ -486,4 +486,84 @@ BOOST_AUTO_TEST_CASE( ExchangeFootprintPadOverridesFollowResetOption )
 }
 
 
+BOOST_AUTO_TEST_CASE( FootprintParityToleratesDriftedGraphics )
+{
+    BOARD     board;
+    FOOTPRINT library( &board );
+
+    const int mm = pcbIUScale.mmToIU( 1.0 );
+
+    auto mmPt =
+            [mm]( double aX, double aY )
+            {
+                return VECTOR2I( KiROUND( aX * mm ), KiROUND( aY * mm ) );
+            };
+
+    auto addSegment =
+            [&]( double aX1, double aY1, double aX2, double aY2 )
+            {
+                PCB_SHAPE* seg = new PCB_SHAPE( &library, SHAPE_T::SEGMENT );
+                seg->SetLayer( F_CrtYd );
+                seg->SetWidth( pcbIUScale.mmToIU( 0.05 ) );
+                seg->SetStart( mmPt( aX1, aY1 ) );
+                seg->SetEnd( mmPt( aX2, aY2 ) );
+                library.Add( seg );
+            };
+
+    // Two courtyard sides share a start coordinate, so a 1 nm drift flips their exact-sort order.
+    addSegment( -0.9, 0.55, -0.9, 1.7 );
+    addSegment( -0.9, 1.7, 0.9, 1.7 );
+
+    // A rectangle that came back from a non-cardinal rotation as a slightly skewed polygon.
+    PCB_SHAPE* rect = new PCB_SHAPE( &library, SHAPE_T::RECTANGLE );
+    rect->SetLayer( F_SilkS );
+    rect->SetWidth( pcbIUScale.mmToIU( 0.05 ) );
+    rect->SetStart( mmPt( -1.48, -0.73 ) );
+    rect->SetEnd( mmPt( 1.48, 0.73 ) );
+    library.Add( rect );
+
+    std::unique_ptr<FOOTPRINT> footprint( static_cast<FOOTPRINT*>( library.Clone() ) );
+    footprint->SetParent( &board );
+
+    BOOST_REQUIRE( !footprint->FootprintNeedsUpdate( &library, BOARD_ITEM::COMPARE_FLAGS::DRC ) );
+
+    for( BOARD_ITEM* item : footprint->GraphicalItems() )
+    {
+        if( item->Type() != PCB_SHAPE_T )
+            continue;
+
+        PCB_SHAPE* shape = static_cast<PCB_SHAPE*>( item );
+
+        if( shape->GetShape() == SHAPE_T::SEGMENT
+            && shape->GetLibraryStart() == mmPt( -0.9, 1.7 ) )
+        {
+            VECTOR2I start = shape->GetLibraryStart();
+            start.x -= 1;
+            shape->OverrideLibCoords( start, shape->GetLibraryEnd() );
+            shape->RebakeFromLib();
+        }
+        else if( shape->GetShape() == SHAPE_T::RECTANGLE )
+        {
+            const VECTOR2I s = shape->GetLibraryStart();
+            const VECTOR2I e = shape->GetLibraryEnd();
+
+            SHAPE_POLY_SET poly;
+            poly.NewOutline();
+            poly.Append( VECTOR2I( s.x - 1, s.y ) );
+            poly.Append( VECTOR2I( e.x, s.y + 1 ) );
+            poly.Append( VECTOR2I( e.x + 1, e.y ) );
+            poly.Append( VECTOR2I( s.x, e.y - 1 ) );
+            poly.Outline( 0 ).SetClosed( true );
+
+            shape->SetShape( SHAPE_T::POLY );
+            shape->OverrideLibPoly( poly );
+            shape->RebakeFromLib();
+        }
+    }
+
+    // The 1 nm drift is within the tolerance the parity check allows.
+    BOOST_CHECK( !footprint->FootprintNeedsUpdate( &library, BOARD_ITEM::COMPARE_FLAGS::DRC ) );
+}
+
+
 BOOST_AUTO_TEST_SUITE_END()
