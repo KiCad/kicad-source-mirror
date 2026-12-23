@@ -46,7 +46,8 @@ public:
      */
     virtual bool SaveBoardAs( const wxString& aFileName ) = 0;
 
-    virtual bool SavePcbCopy( const wxString& aFileName, bool aCreateProject, bool aHeadless ) = 0;
+    virtual bool SavePcbCopy( const wxString& aFileName, bool aCreateProject, bool aHeadless,
+                              bool aOverwrite = false ) = 0;
 
     /**
      * Read a netlist file and preload component footprints.

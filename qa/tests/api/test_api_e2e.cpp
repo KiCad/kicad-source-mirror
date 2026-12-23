@@ -26,6 +26,7 @@
 
 #include <magic_enum.hpp>
 
+#include <wx/ffile.h>
 #include <wx/filefn.h>
 #include <wx/filename.h>
 
@@ -908,6 +909,95 @@ BOOST_FIXTURE_TEST_CASE( SaveDocumentAs, API_SERVER_E2E_FIXTURE )
             test( docType, source.sourcePath, source.sourceName, source.documentExt );
         }
     }
+}
+
+
+BOOST_FIXTURE_TEST_CASE( SaveCopyOfDocumentProjectAndRules, API_SERVER_E2E_FIXTURE )
+{
+    BOOST_REQUIRE_MESSAGE( Start(), LastError() );
+
+    TEMP_KITCHEN_SINK_COPY copy;
+    wxString               error;
+    BOOST_REQUIRE_MESSAGE( copy.Create( &error ), error );
+
+    kiapi::common::types::DocumentSpecifier document;
+    BOOST_REQUIRE_MESSAGE( Client().OpenDocument( copy.BoardPath(), &document ),
+                           "OpenDocument failed: " + Client().LastError() );
+
+    wxFileName boardFile( copy.BoardPath() );
+    wxString   dir = boardFile.GetPath();
+
+    auto sendCopy = [&]( const wxString& aBoardPath, bool aIncludeProject, bool aOverwrite )
+    {
+        kiapi::common::commands::SaveCopyOfDocument request;
+        request.mutable_document()->CopyFrom( document );
+        request.set_path( aBoardPath.ToStdString() );
+        request.mutable_options()->set_overwrite( aOverwrite );
+        request.mutable_options()->set_include_project( aIncludeProject );
+
+        kiapi::common::ApiResponse response;
+        BOOST_REQUIRE( Client().SendCommand( request, &response ) );
+        return response.status();
+    };
+
+    auto readFile = []( const wxString& aPath )
+    {
+        wxFFile  file( aPath, "rb" );
+        wxString contents;
+        BOOST_REQUIRE( file.IsOpened() );
+        BOOST_REQUIRE( file.ReadAll( &contents ) );
+        return contents;
+    };
+
+    wxFileName copyPcb( dir, "copy.kicad_pcb" );
+    wxFileName copyPro( dir, "copy.kicad_pro" );
+    wxFileName copyRules( dir, "copy.kicad_dru" );
+
+    BOOST_CHECK_EQUAL( sendCopy( copyPcb.GetFullPath(), true, true ).status(), kiapi::common::AS_OK );
+    BOOST_CHECK( copyPcb.FileExists() );
+    BOOST_CHECK( copyPro.FileExists() );
+    BOOST_CHECK( copyRules.FileExists() );
+
+    // Repeating the copy with overwrite replaces existing project/rules as well as the board
+    wxFFile proFile( copyPro.GetFullPath(), "wb" );
+    BOOST_REQUIRE( proFile.Write( "sentinel project" ) );
+    proFile.Close();
+
+    wxFFile rulesFile( copyRules.GetFullPath(), "wb" );
+    BOOST_REQUIRE( rulesFile.Write( "sentinel rules" ) );
+    rulesFile.Close();
+
+    BOOST_CHECK_EQUAL( sendCopy( copyPcb.GetFullPath(), true, true ).status(), kiapi::common::AS_OK );
+    BOOST_CHECK_NE( readFile( copyPro.GetFullPath() ), wxS( "sentinel project" ) );
+    BOOST_CHECK_NE( readFile( copyRules.GetFullPath() ), wxS( "sentinel rules" ) );
+
+    // Without overwrite, existing project/rules beside a new board target are left alone
+    wxFileName keepPcb( dir, "keep_existing.kicad_pcb" );
+    wxFileName keepPro( dir, "keep_existing.kicad_pro" );
+    wxFileName keepRules( dir, "keep_existing.kicad_dru" );
+
+    wxFFile keepProFile( keepPro.GetFullPath(), "wb" );
+    BOOST_REQUIRE( keepProFile.Write( "keep sentinel project" ) );
+    keepProFile.Close();
+
+    wxFFile keepRulesFile( keepRules.GetFullPath(), "wb" );
+    BOOST_REQUIRE( keepRulesFile.Write( "keep sentinel rules" ) );
+    keepRulesFile.Close();
+
+    BOOST_CHECK_EQUAL( sendCopy( keepPcb.GetFullPath(), true, false ).status(), kiapi::common::AS_OK );
+    BOOST_CHECK( keepPcb.FileExists() );
+    BOOST_CHECK_EQUAL( readFile( keepPro.GetFullPath() ), wxS( "keep sentinel project" ) );
+    BOOST_CHECK_EQUAL( readFile( keepRules.GetFullPath() ), wxS( "keep sentinel rules" ) );
+
+    // Without include_project, neither project nor rules may be written beside the copied board
+    wxFileName noProjectPcb( dir, "no_project.kicad_pcb" );
+    wxFileName noProjectPro( dir, "no_project.kicad_pro" );
+    wxFileName noProjectRules( dir, "no_project.kicad_dru" );
+
+    BOOST_CHECK_EQUAL( sendCopy( noProjectPcb.GetFullPath(), false, true ).status(), kiapi::common::AS_OK );
+    BOOST_CHECK( noProjectPcb.FileExists() );
+    BOOST_CHECK( !noProjectPro.FileExists() );
+    BOOST_CHECK( !noProjectRules.FileExists() );
 }
 
 

@@ -522,7 +522,8 @@ HANDLER_RESULT<Empty> API_HANDLER_PCB::handleSaveCopyOfDocument(
     if( aCtx.Request.has_options() )
         includeProject = aCtx.Request.options().include_project();
 
-    if( !pcbContext()->SavePcbCopy( boardPath.GetFullPath(), includeProject, /* aHeadless = */ true ) )
+    if( !pcbContext()->SavePcbCopy( boardPath.GetFullPath(), includeProject,
+                                    /* aHeadless = */ true, aCtx.Request.options().overwrite() ) )
     {
         ApiResponseStatus e;
         e.set_status( ApiStatusCode::AS_INTERNAL_ERROR );

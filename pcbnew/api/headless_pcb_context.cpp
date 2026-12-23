@@ -164,7 +164,8 @@ bool HEADLESS_PCB_CONTEXT::SaveBoardAs( const wxString& aFileName )
 }
 
 
-bool HEADLESS_PCB_CONTEXT::SavePcbCopy( const wxString& aFileName, bool aCreateProject, bool aHeadless )
+bool HEADLESS_PCB_CONTEXT::SavePcbCopy( const wxString& aFileName, bool aCreateProject,
+                                        bool aHeadless, bool aOverwrite )
 {
     if( !m_board || aFileName.IsEmpty() )
         return false;
@@ -173,31 +174,31 @@ bool HEADLESS_PCB_CONTEXT::SavePcbCopy( const wxString& aFileName, bool aCreateP
     pro.SetExt( FILEEXT::ProjectFileExtension );
     pro.MakeAbsolute();
 
-    if( aCreateProject && pro.FileExists() )
-        return false;
-
     wxFileName currentRules( m_board->GetDesignRulesPath() );
     wxFileName rulesFile = aFileName;
     rulesFile.SetExt( FILEEXT::DesignRulesFileExtension );
     rulesFile.MakeAbsolute();
 
-    if( currentRules.FileExists() && rulesFile.FileExists() )
-        return false;
-
     wxString outPath = aFileName;
 
-    bool success = BOARD_LOADER::SaveBoard( outPath, *m_board );
+    if( !BOARD_LOADER::SaveBoard( outPath, *m_board ) )
+        return false;
 
-    if( success && aCreateProject )
-        Pgm().GetSettingsManager().SaveProjectCopy( pro.GetFullPath(), m_board->GetProject() );
-
-    if( currentRules.FileExists() )
+    if( aCreateProject && ( aOverwrite || !pro.FileExists() ) )
     {
-        wxString msg;
-        KiCopyFile( currentRules.GetFullPath(), rulesFile.GetFullPath(), msg );
+        if( !Pgm().GetSettingsManager().SaveProjectCopy( pro.GetFullPath(), m_board->GetProject() ) )
+            return false;
     }
 
-    return success;
+    if( aCreateProject && currentRules.FileExists() && ( aOverwrite || !rulesFile.FileExists() ) )
+    {
+        wxString msg;
+
+        if( !KiCopyFile( currentRules.GetFullPath(), rulesFile.GetFullPath(), msg ) )
+            return false;
+    }
+
+    return true;
 }
 
 

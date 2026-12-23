@@ -62,7 +62,8 @@ public:
 
     bool SaveBoardAs( const wxString& aFileName ) override;
 
-    bool SavePcbCopy( const wxString& aFileName, bool aCreateProject, bool aHeadless ) override;
+    bool SavePcbCopy( const wxString& aFileName, bool aCreateProject, bool aHeadless,
+                      bool aOverwrite = false ) override;
 
     bool ReadNetlistFromFile( const wxString& aFilename, NETLIST& aNetlist, REPORTER& aReporter ) override;
 
