@@ -151,6 +151,23 @@ message LoadAllLibraries
   repeated kiapi.common.types.LibraryType type = 1;
 }
 
+// Creates the on-disk library (directory and/or file, according to the plugin) for an
+// existing row in the given library table.  The row must already exist and the target
+// path must be writable.
+// Returns LibraryCommandStatus
+// Since: 11.0
+message CreateLibrary
+{
+  // Type of library to create
+  kiapi.common.types.LibraryType type = 1;
+
+  // Which table contains the row.  LTS_BOTH is invalid here.
+  kiapi.common.types.LibraryTableScope scope = 2;
+
+  // Nickname of the existing table row to create
+  string nickname = 3;
+}
+
 /*
  * Library queries
  */

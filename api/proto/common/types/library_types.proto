@@ -82,6 +82,10 @@ message LibraryTableEntry
 
   // True if the library is writable (system libraries are usually not)
   bool writable = 9;
+
+  // The plugin type string stored in the library table (e.g. "KiCad").
+  // When adding a row, an empty value selects the default plugin for the library type.
+  string plugin_type = 10;
 }
 
 
