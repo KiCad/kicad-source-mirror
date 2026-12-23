@@ -22,6 +22,7 @@ syntax = "proto3";
 package kiapi.common;
 
 import "google/protobuf/any.proto";
+import "common/capabilities.proto";
 
 enum ApiStatusCode
 {
@@ -53,6 +54,11 @@ message ApiRequestHeader
   // process ID or a random string, e.g. "com.github.me.my_awesome_plugin-73951".  The main purpose
   // of this name is to identify the client in debug logs.
   string client_name = 2;
+
+  // Capabilities understood by the client.  KiCad will make use of any capabilities that it
+  // recognizes (and note them in ApiResponseHeader).  Unrecognized values are ignored.
+  // Since: 11.0
+  repeated kiapi.common.capabilities.ApiCapability client_capabilities = 3;
 }
 
 /*
@@ -72,6 +78,11 @@ message ApiResponseHeader
 {
   /// An opaque string identifying a running instance of KiCad.
   string kicad_token = 1;
+
+  // Capabilities that were active for this exchange.  This will be any capabilities from
+  // ApiRequestHeader.client_capabilities that this KiCad version understands.
+  // Since: 11.0
+  repeated kiapi.common.capabilities.ApiCapability active_capabilities = 2;
 }
 
 message ApiResponse

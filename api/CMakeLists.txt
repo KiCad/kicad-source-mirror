@@ -16,6 +16,7 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 set( KIAPI_PROTO_SRCS
+    common/capabilities.proto
     common/envelope.proto
     common/tasks.proto
 

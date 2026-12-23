@@ -1,0 +1,46 @@
+/*
+ * This program source code file is part of KiCad, a free EDA CAD application.
+ *
+ * Copyright (C) KiCad Developers, see AUTHORS.txt for contributors.
+ *
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 3
+ * of the License, or (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ */
+
+/*
+ * capabilities.proto
+ * Optional API capabilities negotiated between client and server in the envelope headers.
+ */
+
+syntax = "proto3";
+
+package kiapi.common.capabilities;
+
+// Capabilities that a client may advertise in ApiRequestHeader.client_capabilities.
+//
+// A capability can change the meaning of existing API messages or fields.
+//
+// KiCad developers: this should be used sparingly.  Prefer adding new messages/fields
+// and deprecating the old ones rather than changing the behavior/meaning of things.
+// The capability system is used only when a change would be expensive / far-reaching
+// to handle with duplicated and deprecated messages/fields.
+enum ApiCapability
+{
+  AC_UNSPECIFIED = 0;
+
+  // When active, the positions of FootprintInstance.definition children and the footprint
+  // fields on FootprintInstance (reference, value, datasheet, description) are stored in
+  // footprint-local coordinates instead of board coordinates.
+  // Since: 11.0
+  AC_FOOTPRINT_DEFINITION_LOCAL_COORDINATES = 1;
+}
