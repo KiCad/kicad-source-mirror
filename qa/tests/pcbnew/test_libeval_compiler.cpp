@@ -50,7 +50,7 @@
 
 BOOST_AUTO_TEST_SUITE(Libeval_Compiler)
 
-    struct EXPR_TO_TEST
+struct EXPR_TO_TEST
 {
     wxString       expression;
     bool           expectError;
@@ -76,39 +76,34 @@ static bool testEvalExpr( const wxString& expr, const LIBEVAL::VALUE& expectedRe
 
     context.SetItems( itemA, itemB );
 
-
-    BOOST_TEST_MESSAGE( "Expr: '" << expr.c_str() << "'" );
-
-    bool error = !compiler.Compile( expr, &ucode, &preflightContext );
-
-    BOOST_CHECK_EQUAL( error, expectError );
-
-    if( error != expectError )
+    BOOST_TEST_CONTEXT( "Expr: '" << expr.c_str() << "'" )
     {
-        BOOST_TEST_MESSAGE( "Result: FAIL: " << compiler.GetError().message.c_str() <<
-                            " (code pos: " << compiler.GetError().srcPos << ")" );
+        bool error = !compiler.Compile( expr, &ucode, &preflightContext );
 
-        return false;
-    }
+        BOOST_CHECK_EQUAL( error, expectError );
 
-    if( error )
-        return true;
+        if( error != expectError )
+        {
+            BOOST_TEST_MESSAGE( "Result: FAIL: " << compiler.GetError().message.c_str() <<
+                                " (code pos: " << compiler.GetError().srcPos << ")" );
 
-    LIBEVAL::VALUE* result;
+            return false;
+        }
 
-    if( ok )
-    {
-        result = ucode.Run( &context );
-        ok     = ( result->EqualTo( &context, &expectedResult ) );
-    }
+        if( error )
+            return true;
 
-    if( expectedResult.GetType() == LIBEVAL::VT_NUMERIC )
-    {
-        BOOST_CHECK_EQUAL( result->AsDouble(), expectedResult.AsDouble() );
-    }
-    else
-    {
-        BOOST_CHECK_EQUAL( result->AsString(), expectedResult.AsString() );
+        LIBEVAL::VALUE* result = ucode.Run( &context );
+        ok = result->EqualTo( &context, &expectedResult );
+
+        if( expectedResult.GetType() == LIBEVAL::VT_NUMERIC )
+        {
+            BOOST_CHECK_EQUAL( result->AsDouble(), expectedResult.AsDouble() );
+        }
+        else
+        {
+            BOOST_CHECK_EQUAL( result->AsString(), expectedResult.AsString() );
+        }
     }
 
     return ok;
