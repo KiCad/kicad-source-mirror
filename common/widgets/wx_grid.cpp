@@ -345,11 +345,14 @@ void WX_GRID::onDPIChanged(wxDPIChangedEvent& aEvt)
                 } );
     }
 
-    CallAfter(
-            [this]()
-            {
-                wxGrid::SetColLabelSize( wxGRID_AUTOSIZE );
-            } );
+    if( GetColLabelSize() > 0 )
+    {
+        CallAfter(
+                [this]()
+                {
+                    wxGrid::SetColLabelSize( wxGRID_AUTOSIZE );
+                } );
+    }
 }
 
 
