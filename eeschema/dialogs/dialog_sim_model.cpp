@@ -1387,9 +1387,21 @@ template <typename T>
 void DIALOG_SIM_MODEL<T>::onBrowseButtonClick( wxCommandEvent& aEvent )
 {
     static wxString s_mruPath;
+    wxString        defaultPath;
 
-    wxString                path = s_mruPath.IsEmpty() ? Prj().GetProjectPath() : s_mruPath;
-    wxFileDialog            dlg( this, _( "Browse Models" ), path );
+    if( m_libraryPathText->GetValue().IsEmpty() )
+    {
+        defaultPath = s_mruPath.IsEmpty() ? Prj().GetProjectPath() : s_mruPath;
+    }
+    else
+    {
+        SIM_LIB_MGR   mgr( &Prj() );
+        NULL_REPORTER devnull;
+        wxFileName    currentFn( mgr.ResolveLibraryPath( m_libraryPathText->GetValue(), devnull ) );
+        defaultPath = currentFn.GetPath();
+    }
+
+    wxFileDialog            dlg( this, _( "Browse Models" ), defaultPath );
     FILEDLG_HOOK_EMBED_FILE customize( false, EMBED_FILE_CONTEXT::SIM_MODEL );
 
     dlg.SetCustomizeHook( customize );
@@ -1401,7 +1413,7 @@ void DIALOG_SIM_MODEL<T>::onBrowseButtonClick( wxCommandEvent& aEvent )
 
     m_rbLibraryModel->SetValue( true );
 
-    path = dlg.GetPath();
+    wxString   path = dlg.GetPath();
     wxFileName fn( path );
     s_mruPath = fn.GetPath();
 
