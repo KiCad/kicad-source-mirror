@@ -263,33 +263,36 @@ HANDLER_RESULT<Empty> API_HANDLER_FOOTPRINT::handleSaveCopyOfDocument(
     if( !footprint )
         return tl::unexpected( footprint.error() );
 
-    wxString pathStr = wxString::FromUTF8( aCtx.Request.path() );
-
-    if( pathStr.IsEmpty() )
+    if( !aCtx.Request.has_library_id() )
     {
         ApiResponseStatus e;
         e.set_status( ApiStatusCode::AS_BAD_REQUEST );
-        e.set_error_message( "path must contain the new footprint name, "
-                             "optionally prefixed with a library nickname (e.g. \"lib:name\")" );
+        e.set_error_message( "save-copy of a footprint requires library_id" );
         return tl::unexpected( e );
     }
 
-    // path can be "NewName" (same library) or "LibNick:NewName" (different library)
-    LIB_ID targetId;
-    targetId.Parse( pathStr );
-
-    wxString libraryName = targetId.GetLibNickname();
+    wxString libraryName = wxString::FromUTF8( aCtx.Request.library_id().library_nickname() );
+    wxString newName = wxString::FromUTF8( aCtx.Request.library_id().entry_name() );
 
     if( libraryName.IsEmpty() )
         libraryName = footprintContext()->GetLoadedFPID().GetUniStringLibNickname();
 
-    wxString newName = targetId.GetLibItemName();
+    if( libraryName.IsEmpty() || newName.IsEmpty() )
+    {
+        ApiResponseStatus e;
+        e.set_status( ApiStatusCode::AS_BAD_REQUEST );
+        e.set_error_message( "library_id requires a library nickname (or a library opened in the editor) "
+                             "and a non-empty entry_name" );
+        return tl::unexpected( e );
+    }
+
+    LIB_ID targetId( libraryName, newName );
 
     // Clone the footprint so we don't modify the one being edited
     std::unique_ptr<FOOTPRINT> copy( static_cast<FOOTPRINT*>( ( *footprint )->Clone() ) );
     copy->SetFPID( LIB_ID( libraryName, newName ) );
 
-    if( !footprintContext()->SaveFootprintInLibrary( copy.get(), libraryName ) )
+    if( !footprintContext()->SaveFootprintInLibrary( copy.get(), libraryName, aCtx.Request.options().overwrite() ) )
     {
         ApiResponseStatus e;
         e.set_status( ApiStatusCode::AS_BAD_REQUEST );

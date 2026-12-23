@@ -98,7 +98,14 @@ message SaveCopyOfDocument
 {
   kiapi.common.types.DocumentSpecifier document = 1;
 
-  string path = 2;
+  oneof target
+  {
+    // File path for DOCTYPE_PCB, DOCTYPE_SCHEMATIC, and DOCTYPE_SYMBOL (file copy)
+    string path = 2;
+
+    // Library item for DOCTYPE_FOOTPRINT and DOCTYPE_SYMBOL (save into a library)
+    kiapi.common.types.LibraryIdentifier library_id = 4;
+  }
 
   SaveOptions options = 3;
 }

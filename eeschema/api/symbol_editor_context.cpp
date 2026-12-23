@@ -21,6 +21,7 @@
 
 #include <lib_id.h>
 #include <lib_symbol.h>
+#include <libraries/symbol_library_adapter.h>
 #include <pgm_base.h>
 #include <project.h>
 #include <project_sch.h>
@@ -97,6 +98,16 @@ public:
         return SaveSymbolCopyToFile( *symbol, aFileName, aOverwrite );
     }
 
+    bool SaveSymbolCopyInLibrary( const LIB_ID& aTargetId, bool aOverwrite ) override
+    {
+        LIB_SYMBOL* symbol = m_frame->GetCurSymbol();
+
+        if( !symbol )
+            return false;
+
+        return SaveSymbolCopyToLibrary( *symbol, m_frame->Prj(), aTargetId, aOverwrite );
+    }
+
     bool RevertSymbol() override
     {
         LIB_SYMBOL* symbol = m_frame->GetCurSymbol();
@@ -135,6 +146,34 @@ private:
 std::shared_ptr<SYMBOL_EDITOR_CONTEXT> CreateSymbolEditorFrameContext( SYMBOL_EDIT_FRAME* aFrame )
 {
     return std::make_shared<SYMBOL_EDIT_FRAME_CONTEXT>( aFrame );
+}
+
+
+bool SaveSymbolCopyToLibrary( const LIB_SYMBOL& aSymbol, PROJECT& aProject, const LIB_ID& aTargetId, bool aOverwrite )
+{
+    const wxString libraryName = aTargetId.GetUniStringLibNickname();
+    const wxString symbolName = aTargetId.GetUniStringLibItemName();
+
+    if( libraryName.IsEmpty() || symbolName.IsEmpty() )
+        return false;
+
+    SYMBOL_LIBRARY_ADAPTER* adapter = PROJECT_SCH::SymbolLibAdapter( &aProject );
+
+    if( !adapter->IsSymbolLibWritable( libraryName ) )
+        return false;
+
+    try
+    {
+        std::unique_ptr<LIB_SYMBOL> copy = std::make_unique<LIB_SYMBOL>( aSymbol );
+        copy->SetName( symbolName );
+        copy->SetLibId( aTargetId );
+
+        return adapter->SaveSymbol( libraryName, std::move( copy ), aOverwrite ) == SYMBOL_LIBRARY_ADAPTER::SAVE_OK;
+    }
+    catch( const IO_ERROR& )
+    {
+        return false;
+    }
 }
 
 

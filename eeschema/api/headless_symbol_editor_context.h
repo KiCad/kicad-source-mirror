@@ -64,6 +64,8 @@ public:
 
     bool SaveSymbolCopy( const wxString& aFileName, bool aOverwrite ) override;
 
+    bool SaveSymbolCopyInLibrary( const LIB_ID& aTargetId, bool aOverwrite ) override;
+
     bool RevertSymbol() override;
 
     bool LoadSymbol( const LIB_ID& aLibId ) override;

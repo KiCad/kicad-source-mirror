@@ -108,6 +108,14 @@ bool HEADLESS_SYMBOL_EDITOR_CONTEXT::SaveSymbolCopy( const wxString& aFileName, 
 }
 
 
+bool HEADLESS_SYMBOL_EDITOR_CONTEXT::SaveSymbolCopyInLibrary( const LIB_ID& aTargetId, bool aOverwrite )
+{
+    wxCHECK( m_symbol && m_project, false );
+
+    return SaveSymbolCopyToLibrary( *m_symbol, *m_project, aTargetId, aOverwrite );
+}
+
+
 bool HEADLESS_SYMBOL_EDITOR_CONTEXT::RevertSymbol()
 {
     wxCHECK( m_symbol && m_project, false );

@@ -279,6 +279,36 @@ API_HANDLER_SYMBOL::handleSaveCopyOfDocument( const HANDLER_CONTEXT<commands::Sa
     if( std::optional<ApiResponseStatus> busy = checkForBusy() )
         return tl::unexpected( *busy );
 
+    if( aCtx.Request.has_library_id() )
+    {
+        wxString libraryName = wxString::FromUTF8( aCtx.Request.library_id().library_nickname() );
+        wxString symbolName = wxString::FromUTF8( aCtx.Request.library_id().entry_name() );
+
+        if( libraryName.IsEmpty() )
+            libraryName = context()->GetLoadedLibId().GetUniStringLibNickname();
+
+        if( libraryName.IsEmpty() || symbolName.IsEmpty() )
+        {
+            ApiResponseStatus e;
+            e.set_status( ApiStatusCode::AS_BAD_REQUEST );
+            e.set_error_message( "library_id requires a library nickname (or a library opened in the editor) "
+                                 "and a non-empty entry_name" );
+            return tl::unexpected( e );
+        }
+
+        if( !context()->SaveSymbolCopyInLibrary( LIB_ID( libraryName, symbolName ),
+                                                 aCtx.Request.options().overwrite() ) )
+        {
+            ApiResponseStatus e;
+            e.set_status( ApiStatusCode::AS_BAD_REQUEST );
+            e.set_error_message(
+                    fmt::format( "failed to save symbol copy to library '{}'", libraryName.ToStdString() ) );
+            return tl::unexpected( e );
+        }
+
+        return Empty();
+    }
+
     wxFileName libPath( wxString::FromUTF8( aCtx.Request.path() ) );
 
     if( !libPath.IsOk() || !libPath.IsDirWritable() )

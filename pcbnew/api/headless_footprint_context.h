@@ -56,7 +56,8 @@ public:
 
     bool SaveFootprint( FOOTPRINT* aFootprint ) override;
 
-    bool SaveFootprintInLibrary( FOOTPRINT* aFootprint, const wxString& aLibraryName ) override;
+    bool SaveFootprintInLibrary( FOOTPRINT* aFootprint, const wxString& aLibraryName,
+                                 bool aOverwrite = true ) override;
 
 private:
     std::unique_ptr<BOARD> m_board;

@@ -37,7 +37,8 @@ public:
 
     virtual bool SaveFootprint( FOOTPRINT* aFootprint ) = 0;
 
-    virtual bool SaveFootprintInLibrary( FOOTPRINT* aFootprint, const wxString& aLibraryName ) = 0;
+    virtual bool SaveFootprintInLibrary( FOOTPRINT* aFootprint, const wxString& aLibraryName,
+                                         bool aOverwrite = true ) = 0;
 };
 
 
