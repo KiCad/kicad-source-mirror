@@ -16,7 +16,7 @@ msgstr ""
 "Project-Id-Version: kicad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-21 17:50-0800\n"
-"PO-Revision-Date: 2026-12-23 11:51+0000\n"
+"PO-Revision-Date: 2026-12-23 22:42+0000\n"
 "Last-Translator: 2tama3 <2tama3@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/kicad/v10/ja/>\n"
 "Language: ja\n"
@@ -20709,7 +20709,7 @@ msgstr "回路図の設定の読み込みに失敗しました。"
 #: eeschema/remote_symbol_import_job.cpp:295
 #: eeschema/widgets/panel_remote_symbol.cpp:1056
 msgid "Unable to access the symbol library manager."
-msgstr "シンボル ライブラリ アダプターにアクセスできません。"
+msgstr "シンボル ライブラリ マネージャーにアクセスできません。"
 
 #: eeschema/remote_symbol_import_job.cpp:323
 #: eeschema/remote_symbol_import_utils.cpp:329
@@ -48776,11 +48776,10 @@ msgid "Loading footprint library table..."
 msgstr "フットプリント ライブラリ テーブルを読み込み中…"
 
 #: pcbnew/drc/drc_test_provider_library_parity.cpp:1172
-#, fuzzy
 msgid "No footprint library manager available, skipping library parity tests."
 msgstr ""
-"プロジェクトが読み込まれていないため、ライブラリの等価性テストをスキップして"
-"います。"
+"フットプリント ライブラリ マネージャーが利用出来ないので 、 ライブラリの等価"
+"性テストをスキップしています。"
 
 #: pcbnew/drc/drc_test_provider_library_parity.cpp:1180
 msgid "Checking board footprints against library..."
