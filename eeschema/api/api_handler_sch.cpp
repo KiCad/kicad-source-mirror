@@ -1358,7 +1358,8 @@ HANDLER_RESULT<ItemRequestStatus> API_HANDLER_SCH::handleCreateUpdateItemsIntern
         const std::string& aClientName,
         const types::ItemHeader &aHeader,
         const google::protobuf::RepeatedPtrField<google::protobuf::Any>& aItems,
-        std::function<void( ItemStatus, google::protobuf::Any )> aItemHandler )
+        std::function<void( ItemStatus, google::protobuf::Any )> aItemHandler,
+        const kiapi::common::API_CAPABILITY_SET& )
 {
     ApiResponseStatus e;
 

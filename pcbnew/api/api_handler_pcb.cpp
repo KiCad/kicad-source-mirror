@@ -738,7 +738,7 @@ HANDLER_RESULT<GetItemsResponse> API_HANDLER_PCB::handleGetItems( const HANDLER_
             continue;
 
         google::protobuf::Any itemBuf;
-        item->Serialize( itemBuf );
+        SerializeApiItem( *item, itemBuf, aCtx.ActiveCapabilities );
         response.mutable_items()->Add( std::move( itemBuf ) );
     }
 
@@ -3747,7 +3747,7 @@ API_HANDLER_PCB::handlePlaceFootprintFromLibrary( const HANDLER_CONTEXT<PlaceFoo
 
     PlaceFromLibraryResponse response;
     response.mutable_header()->CopyFrom( aCtx.Request.header() );
-    placed->Serialize( *response.mutable_item() );
+    SerializeApiItem( *placed, *response.mutable_item(), aCtx.ActiveCapabilities );
 
     return response;
 }

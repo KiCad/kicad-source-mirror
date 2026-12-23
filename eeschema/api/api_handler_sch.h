@@ -80,8 +80,8 @@ protected:
             const std::string& aClientName,
             const types::ItemHeader &aHeader,
             const google::protobuf::RepeatedPtrField<google::protobuf::Any>& aItems,
-            std::function<void(commands::ItemStatus, google::protobuf::Any)> aItemHandler )
-            override;
+            std::function<void(commands::ItemStatus, google::protobuf::Any)> aItemHandler,
+            const kiapi::common::API_CAPABILITY_SET& aActiveCapabilities ) override;
 
     void deleteItemsInternal( std::map<KIID, ItemDeletionStatus>& aItemsToDelete,
                               const std::string& aClientName ) override;

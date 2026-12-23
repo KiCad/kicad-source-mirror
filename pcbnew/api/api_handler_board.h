@@ -71,8 +71,8 @@ protected:
             const std::string& aClientName,
             const types::ItemHeader &aHeader,
             const google::protobuf::RepeatedPtrField<google::protobuf::Any>& aItems,
-            std::function<void(commands::ItemStatus, google::protobuf::Any)> aItemHandler )
-            override;
+            std::function<void(commands::ItemStatus, google::protobuf::Any)> aItemHandler,
+            const API_CAPABILITY_SET& aActiveCapabilities ) override;
 
     BOARD_CONTEXT* context() const { return m_context.get(); }
 

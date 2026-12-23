@@ -486,7 +486,8 @@ std::optional<EDA_ITEM*> API_HANDLER_SYMBOL::getItemFromDocument( const Document
 HANDLER_RESULT<types::ItemRequestStatus> API_HANDLER_SYMBOL::handleCreateUpdateItemsInternal(
         bool aCreate, const std::string& aClientName, const types::ItemHeader& aHeader,
         const google::protobuf::RepeatedPtrField<google::protobuf::Any>& aItems,
-        std::function<void( ItemStatus, google::protobuf::Any )>         aItemHandler )
+        std::function<void( ItemStatus, google::protobuf::Any )>         aItemHandler,
+        const kiapi::common::API_CAPABILITY_SET& )
 {
     ApiResponseStatus e;
 

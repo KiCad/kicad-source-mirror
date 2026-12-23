@@ -122,7 +122,8 @@ protected:
         const std::string& aClientName,
         const types::ItemHeader &aHeader,
         const google::protobuf::RepeatedPtrField<google::protobuf::Any>& aItems,
-        std::function<void( commands::ItemStatus, google::protobuf::Any )> aItemHandler ) = 0;
+        std::function<void( commands::ItemStatus, google::protobuf::Any )> aItemHandler,
+        const API_CAPABILITY_SET& aActiveCapabilities ) = 0;
 
     virtual void deleteItemsInternal( std::map<KIID, ItemDeletionStatus>& aItemsToDelete,
                                       const std::string& aClientName ) = 0;

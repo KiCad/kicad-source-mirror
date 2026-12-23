@@ -358,7 +358,8 @@ HANDLER_RESULT<ItemRequestStatus> API_HANDLER_BOARD::handleCreateUpdateItemsInte
         const std::string& aClientName,
         const types::ItemHeader &aHeader,
         const google::protobuf::RepeatedPtrField<google::protobuf::Any>& aItems,
-        std::function<void( ItemStatus, google::protobuf::Any )> aItemHandler )
+        std::function<void( ItemStatus, google::protobuf::Any )> aItemHandler,
+        const API_CAPABILITY_SET& aActiveCapabilities )
 {
     ApiResponseStatus e;
 
@@ -514,7 +515,7 @@ HANDLER_RESULT<ItemRequestStatus> API_HANDLER_BOARD::handleCreateUpdateItemsInte
         else if( PCB_GROUP* group = dynamic_cast<PCB_GROUP*>( item.get() ) )
             unpacked = group->DeserializeGroup( anyItem, commit );
         else
-            unpacked = item->Deserialize( anyItem );
+            unpacked = DeserializeApiItem( *item, anyItem, aActiveCapabilities );
 
         if( !unpacked )
         {
@@ -640,7 +641,7 @@ HANDLER_RESULT<ItemRequestStatus> API_HANDLER_BOARD::handleCreateUpdateItemsInte
                 }
 
                 BOARD_ITEM* newBoardItem = item.get();
-                item->Serialize( newItem );
+                SerializeApiItem( *item, newItem, aActiveCapabilities );
                 commit->Add( item.release() );
 
                 if( newBoardItem->Type() == PCB_GENERATOR_T )
@@ -694,7 +695,7 @@ HANDLER_RESULT<ItemRequestStatus> API_HANDLER_BOARD::handleCreateUpdateItemsInte
                 PCB_GROUP* parentGroup = dynamic_cast<PCB_GROUP*>( boardItem->GetParentGroup() );
 
                 commit->Remove( boardItem );
-                item->Serialize( newItem );
+                SerializeApiItem( *item, newItem, aActiveCapabilities );
 
                 BOARD_ITEM* newBoardItem = item.release();
                 commit->Add( newBoardItem );
@@ -713,7 +714,7 @@ HANDLER_RESULT<ItemRequestStatus> API_HANDLER_BOARD::handleCreateUpdateItemsInte
                 {
                     item->SetParent( parent );
 
-                    if( !item->Deserialize( anyItem ) )
+                    if( !DeserializeApiItem( *item, anyItem, aActiveCapabilities ) )
                     {
                         status.set_code( ItemStatusCode::ISC_INVALID_DATA );
                         status.set_error_message( "could not unpack the item under its parent" );
@@ -731,7 +732,7 @@ HANDLER_RESULT<ItemRequestStatus> API_HANDLER_BOARD::handleCreateUpdateItemsInte
                 if( parent )
                     boardItem->SetParent( parent );
 
-                boardItem->Serialize( newItem );
+                SerializeApiItem( *boardItem, newItem, aActiveCapabilities );
             }
         }
 
@@ -821,7 +822,7 @@ HANDLER_RESULT<GetItemsResponse> API_HANDLER_BOARD::handleGetItemsById(
     for( const BOARD_ITEM* item : items )
     {
         google::protobuf::Any itemBuf;
-        item->Serialize( itemBuf );
+        SerializeApiItem( *item, itemBuf, aCtx.ActiveCapabilities );
         response.mutable_items()->Add( std::move( itemBuf ) );
     }
 
@@ -868,7 +869,7 @@ HANDLER_RESULT<SelectionResponse> API_HANDLER_BOARD::handleGetSelection(
     for( EDA_ITEM* item : selectionTool->GetSelection() )
     {
         if( filter.empty() || filter.contains( item->Type() ) )
-            item->Serialize( *response.add_items() );
+            SerializeApiItem( *item, *response.add_items(), aCtx.ActiveCapabilities );
     }
 
     return response;
@@ -934,7 +935,7 @@ HANDLER_RESULT<SelectionResponse> API_HANDLER_BOARD::handleAddToSelection(
     SelectionResponse response;
 
     for( EDA_ITEM* item : selectionTool->GetSelection() )
-        item->Serialize( *response.add_items() );
+        SerializeApiItem( *item, *response.add_items(), aCtx.ActiveCapabilities );
 
     return response;
 }
@@ -1023,7 +1024,7 @@ HANDLER_RESULT<SelectionResponse> API_HANDLER_BOARD::handleRemoveFromSelection(
     SelectionResponse response;
 
     for( EDA_ITEM* item : selectionTool->GetSelection() )
-        item->Serialize( *response.add_items() );
+        SerializeApiItem( *item, *response.add_items(), aCtx.ActiveCapabilities );
 
     return response;
 }
@@ -1483,7 +1484,7 @@ HANDLER_RESULT<FlipItemsResponse> API_HANDLER_BOARD::handleFlipItems( const HAND
             static_cast<FOOTPRINT*>( boardItem )->InvalidateComponentClassCache();
 
         google::protobuf::Any itemBuf;
-        boardItem->Serialize( itemBuf );
+        SerializeApiItem( *boardItem, itemBuf, aCtx.ActiveCapabilities );
         *result->mutable_item() = std::move( itemBuf );
 
         result->mutable_status()->set_code( ItemStatusCode::ISC_OK );
