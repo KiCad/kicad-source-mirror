@@ -69,8 +69,8 @@ bool DIALOG_IMAGE_PROPERTIES::TransferDataToWindow()
         return false;
 
     VECTOR2I size = m_imageEditor->GetImageSize();
-    m_width.SetValue( size.x );
-    m_height.SetValue( size.y );
+    m_width.ChangeValue( size.x );
+    m_height.ChangeValue( size.y );
 
     return true;
 }
