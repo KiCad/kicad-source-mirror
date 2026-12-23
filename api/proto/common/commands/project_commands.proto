@@ -134,7 +134,14 @@ message OpenDocument
 {
   kiapi.common.types.DocumentType type = 1;
 
-  string path = 2;
+  oneof target
+  {
+    // File path for DOCTYPE_PCB, DOCTYPE_SCHEMATIC, and DOCTYPE_PROJECT
+    string path = 2;
+
+    // Library item for DOCTYPE_FOOTPRINT and DOCTYPE_SYMBOL
+    kiapi.common.types.LibraryIdentifier library_id = 3;
+  }
 }
 
 

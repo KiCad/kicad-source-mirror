@@ -1112,24 +1112,28 @@ bool IFACE::handleOpenFootprint( const wxString& aProjectPath, const wxString& a
         return false;
     }
 
-    wxFileName projectPath( aProjectPath );
-    projectPath.MakeAbsolute();
-
     SETTINGS_MANAGER& settingsManager = Pgm().GetSettingsManager();
+    PROJECT* project = &settingsManager.Prj();
 
-    if( !settingsManager.LoadProject( projectPath.GetFullPath(), true ) )
+    if( !aProjectPath.IsEmpty() )
     {
-        wxLogTrace( traceApi, "Warning: no project file found for %s", aProjectPath );
-    }
+        wxFileName projectPath( aProjectPath );
+        projectPath.MakeAbsolute();
 
-    PROJECT* project = settingsManager.GetProject( projectPath.GetFullPath() );
+        if( !settingsManager.LoadProject( projectPath.GetFullPath(), true ) )
+        {
+            wxLogTrace( traceApi, "Warning: no project file found for %s", aProjectPath );
+        }
 
-    if( !project )
-    {
-        if( aError )
-            *aError = wxString::Format( wxS( "Error loading project for %s" ), aProjectPath );
+        project = settingsManager.GetProject( projectPath.GetFullPath() );
 
-        return false;
+        if( !project )
+        {
+            if( aError )
+                *aError = wxString::Format( wxS( "Error loading project for %s" ), aProjectPath );
+
+            return false;
+        }
     }
 
     std::shared_ptr<HEADLESS_FOOTPRINT_CONTEXT> newContext;

@@ -1452,6 +1452,14 @@ BOOST_FIXTURE_TEST_CASE( CreateLibraryDocuments, API_SERVER_E2E_FIXTURE )
     BOOST_CHECK_EQUAL( pathReply.status().status(), kiapi::common::AS_BAD_REQUEST );
     BOOST_CHECK( pathReply.status().error_message().find( "library_id" ) != std::string::npos );
 
+    kiapi::common::commands::OpenDocument openPath;
+    openPath.set_type( kiapi::common::types::DOCTYPE_FOOTPRINT );
+    openPath.set_path( "ApiFpDocLib:NewFp" );
+    kiapi::common::ApiResponse openReply;
+    BOOST_REQUIRE( Client().SendCommand( openPath, &openReply ) );
+    BOOST_CHECK_EQUAL( openReply.status().status(), kiapi::common::AS_BAD_REQUEST );
+    BOOST_CHECK( openReply.status().error_message().find( "library_id" ) != std::string::npos );
+
     // Incomplete library_id
     kiapi::common::types::LibraryIdentifier emptyEntry;
     emptyEntry.set_library_nickname( "ApiFpDocLib" );

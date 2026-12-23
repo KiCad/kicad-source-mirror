@@ -194,68 +194,24 @@ int CLI::API_SERVER_COMMAND::doPerform( KIWAY& aKiway )
             return tl::unexpected( e );
         }
 
-        wxString inputPath = wxString::FromUTF8( aRequest.path() );
-
-        if( inputPath.IsEmpty() )
+        if( requestType == types::DOCTYPE_FOOTPRINT || requestType == types::DOCTYPE_SYMBOL )
         {
-            ApiResponseStatus e;
-            e.set_status( ApiStatusCode::AS_BAD_REQUEST );
-            e.set_error_message( "OpenDocument requires a non-empty path" );
-            return tl::unexpected( e );
-        }
-
-        if( requestType == types::DOCTYPE_FOOTPRINT )
-        {
-            LIB_ID fpid;
-
-            if( fpid.Parse( inputPath ) >= 0 )
+            if( !aRequest.has_library_id() )
             {
                 ApiResponseStatus e;
                 e.set_status( ApiStatusCode::AS_BAD_REQUEST );
-                e.set_error_message( wxString::Format( wxS( "Invalid footprint LIB_ID: %s" ),
-                                                       inputPath ).ToStdString() );
+                e.set_error_message( "OpenDocument for a footprint or symbol requires library_id" );
                 return tl::unexpected( e );
             }
 
-            KIFACE::DOCUMENT_SPEC spec;
-            spec.kind = KIFACE::DOCUMENT_SPEC::KIND::LIBID_KIND;
-            spec.libId = fpid;
+            LIB_ID libId( wxString::FromUTF8( aRequest.library_id().library_nickname() ),
+                          wxString::FromUTF8( aRequest.library_id().entry_name() ) );
 
-            if( openProjectPath )
-                spec.path = openProjectPath->GetFullPath();
-
-            wxString error;
-
-            if( !aKiway.ProcessApiOpenDocument( KIWAY::FACE_PCB, spec, server.get(), &error ) )
+            if( libId.GetUniStringLibNickname().IsEmpty() || libId.GetUniStringLibItemName().IsEmpty() )
             {
                 ApiResponseStatus e;
                 e.set_status( ApiStatusCode::AS_BAD_REQUEST );
-                e.set_error_message( error.ToStdString() );
-                return tl::unexpected( e );
-            }
-
-            OPEN_DOCUMENT doc;
-            doc.type = requestType;
-            doc.libId = fpid;
-            openDocuments.push_back( doc );
-
-            commands::OpenDocumentResponse response;
-            types::DocumentSpecifier* docSpec = response.mutable_document();
-            docSpec->set_type( requestType );
-            docSpec->mutable_lib_id()->set_library_nickname( fpid.GetUniStringLibNickname() );
-            docSpec->mutable_lib_id()->set_entry_name( fpid.GetUniStringLibItemName() );
-
-            return response;
-        }
-        if( requestType == types::DOCTYPE_SYMBOL )
-        {
-            LIB_ID libId;
-
-            if( libId.Parse( inputPath ) >= 0 )
-            {
-                ApiResponseStatus e;
-                e.set_status( ApiStatusCode::AS_BAD_REQUEST );
-                e.set_error_message( wxString::Format( wxS( "Invalid symbol LIB_ID: %s" ), inputPath ).ToStdString() );
+                e.set_error_message( "library_id requires a non-empty library_nickname and entry_name" );
                 return tl::unexpected( e );
             }
 
@@ -266,9 +222,10 @@ int CLI::API_SERVER_COMMAND::doPerform( KIWAY& aKiway )
             if( openProjectPath )
                 spec.path = openProjectPath->GetFullPath();
 
-            wxString error;
+            KIWAY::FACE_T face = ( requestType == types::DOCTYPE_FOOTPRINT ) ? KIWAY::FACE_PCB : KIWAY::FACE_SCH;
+            wxString      error;
 
-            if( !aKiway.ProcessApiOpenDocument( KIWAY::FACE_SCH, spec, server.get(), &error ) )
+            if( !aKiway.ProcessApiOpenDocument( face, spec, server.get(), &error ) )
             {
                 ApiResponseStatus e;
                 e.set_status( ApiStatusCode::AS_BAD_REQUEST );
@@ -279,6 +236,13 @@ int CLI::API_SERVER_COMMAND::doPerform( KIWAY& aKiway )
             OPEN_DOCUMENT doc;
             doc.type = requestType;
             doc.libId = libId;
+
+            std::erase_if( openDocuments,
+                           [&]( const OPEN_DOCUMENT& d )
+                           {
+                               return d.type == requestType;
+                           } );
+
             openDocuments.push_back( doc );
 
             commands::OpenDocumentResponse response;
@@ -288,6 +252,16 @@ int CLI::API_SERVER_COMMAND::doPerform( KIWAY& aKiway )
             docSpec->mutable_lib_id()->set_entry_name( libId.GetUniStringLibItemName() );
 
             return response;
+        }
+
+        wxString inputPath = wxString::FromUTF8( aRequest.path() );
+
+        if( inputPath.IsEmpty() )
+        {
+            ApiResponseStatus e;
+            e.set_status( ApiStatusCode::AS_BAD_REQUEST );
+            e.set_error_message( "OpenDocument requires a non-empty path" );
+            return tl::unexpected( e );
         }
 
         wxFileName projectPath( inputPath );
