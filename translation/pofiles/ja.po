@@ -18,7 +18,7 @@ msgstr ""
 "Project-Id-Version: kicad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-21 17:47-0800\n"
-"PO-Revision-Date: 2026-12-23 11:51+0000\n"
+"PO-Revision-Date: 2026-12-23 22:42+0000\n"
 "Last-Translator: 2tama3 <2tama3@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/kicad/master-"
 "source/ja/>\n"
@@ -7439,24 +7439,21 @@ msgid ""
 msgstr ""
 
 #: common/dialogs/git/git_commit_pane.cpp:2346
-#, fuzzy
 msgid ""
 "The branch or its last commit changed. Review the latest commit and try "
 "again."
 msgstr ""
-"ブランチまたはその最後のコミットが変更されました。修正するコミットを再度選択"
-"してください。"
+"ブランチまたはその最後のコミットが変更されました。最新のコミットを確認してか"
+"ら再度実施してください。"
 
 #: common/dialogs/git/git_commit_pane.cpp:2350
-#, fuzzy
 msgid "This branch has no commit to undo."
-msgstr "プッシュするコミットはありません。"
+msgstr "このブランチには元に戻すコミットはありません。"
 
 #: common/dialogs/git/git_commit_pane.cpp:2353
 #: common/git/libgit_backend.cpp:1101
-#, fuzzy
 msgid "Could not undo the commit."
-msgstr "コミットを修正できませんでした。"
+msgstr "コミットを元に戻すことができませんでした。"
 
 #: common/dialogs/git/git_commit_pane.cpp:2380
 msgid "The selected commit is no longer the last commit on this branch."
@@ -7471,9 +7468,8 @@ msgid "Reading last commit..."
 msgstr "最後のコミットを読み込み中..."
 
 #: common/dialogs/git/git_commit_pane.cpp:2648
-#, fuzzy
 msgid "Shared Editing"
-msgstr "編集"
+msgstr "編集を共有"
 
 #: common/dialogs/git/git_commit_pane.cpp:2649
 #: common/dialogs/git/git_status_entries.cpp:910
@@ -7481,9 +7477,8 @@ msgid "Commit &Anyway"
 msgstr "(&A)ともかくコミット"
 
 #: common/dialogs/git/git_commit_pane.cpp:2649
-#, fuzzy
 msgid "&Remove from Commit"
-msgstr "ネット チェーンから削除"
+msgstr "(&R)コミットから削除"
 
 #: common/dialogs/git/git_commit_pane.cpp:2739
 msgid ""
@@ -7494,14 +7489,13 @@ msgstr ""
 "実施してください。"
 
 #: common/dialogs/git/git_commit_pane.cpp:2773
-#, fuzzy, c-format
+#, c-format
 msgid "Committing %s includes %s."
-msgstr "%sを確認中: 最小 %s。"
+msgstr "%s のコミット中には %s を含む。"
 
 #: common/dialogs/git/git_commit_pane.cpp:2777
-#, fuzzy
 msgid "Library Symbols"
-msgstr "ライブラリ シンボル:"
+msgstr "ライブラリ シンボル"
 
 #: common/dialogs/git/git_commit_pane.cpp:2779
 msgid "Commit Whole File"
@@ -7533,9 +7527,8 @@ msgid "Committed."
 msgstr "コミットしました。"
 
 #: common/dialogs/git/git_commit_pane.cpp:2952
-#, fuzzy
 msgid "Committed locally."
-msgstr "コミットしました。"
+msgstr "局部をコミットしました。"
 
 #: common/dialogs/git/git_commit_pane.cpp:3197
 msgid "Committed. No remote is configured to push to."
@@ -7604,9 +7597,8 @@ msgstr ""
 "キャンセルしてgitコマンドラインからリベースしてください。"
 
 #: common/dialogs/git/git_commit_pane.cpp:3490
-#, fuzzy
 msgid "Make Merge Commit"
-msgstr "コミットを復元"
+msgstr "マージ コミットを作成"
 
 #: common/dialogs/git/git_commit_pane.cpp:3493
 #: common/dialogs/git/git_commit_pane.cpp:3505
@@ -7685,9 +7677,9 @@ msgid "Changes merged."
 msgstr "変更がマージーされました。"
 
 #: common/dialogs/git/git_commit_pane.cpp:3648
-#, fuzzy, c-format
+#, c-format
 msgid "Changes merged. The versions you did not keep are saved in '%s'."
-msgstr "変更がマージーされました。置換た版数は '%s' にあります。"
+msgstr "変更がマージーされました。gitに保持しなかった版は '%s' に保存したしました。"
 
 #: common/dialogs/git/git_commit_pane.cpp:3715
 #: common/dialogs/git/git_commit_pane.cpp:3725
@@ -7769,9 +7761,8 @@ msgid "Copy"
 msgstr "コピー"
 
 #: common/dialogs/git/git_commit_pane_base.cpp:117
-#, fuzzy
 msgid "Undo Last Commit"
-msgstr "最後のコミット"
+msgstr "最終コミットを元に戻す"
 
 #: common/dialogs/git/git_commit_pane_base.cpp:119
 msgid ""
@@ -7865,11 +7856,12 @@ msgid "This file is too large to preview."
 msgstr ""
 
 #: common/dialogs/git/git_file_diff_area.cpp:321
-#, fuzzy
 msgid ""
 "This drawing is too large to preview. Double click the file to open its "
 "comparison."
-msgstr "ファイルのダブルクリックで比較を開く。"
+msgstr ""
+"この図形はプレビューには大きすぎます。 ファイルをダブルクリックして比較を開い"
+"てください。"
 
 #: common/dialogs/git/git_file_diff_area.cpp:330
 #: common/dialogs/git/panel_mdw_versions.cpp:834
@@ -7891,9 +7883,8 @@ msgid "Deleted"
 msgstr "削除"
 
 #: common/dialogs/git/git_status_entries.cpp:148
-#, fuzzy
 msgid "Stop Tracking"
-msgstr "リモートのトラッキング"
+msgstr "追跡を中止"
 
 #: common/dialogs/git/git_status_entries.cpp:487
 #, c-format
@@ -7944,7 +7935,7 @@ msgid "Footprint Editor"
 msgstr "フットプリント エディター"
 
 #: common/dialogs/git/git_status_entries.cpp:647
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "The following editors have unsaved library changes:%s\n"
 "\n"
@@ -7953,8 +7944,8 @@ msgid ""
 msgstr ""
 "次のエディターには保存されていない変更があります:%s\n"
 "\n"
-"これはディスク上のファイルを書き換えます。まずは保存する必要があります。そう"
-"しないと次に保存したときに受けとった物が上書きされて消えてしまいます。"
+"これはディスク上のファイルを書き換えます。 まずはライブラリーを保存する必要が"
+"あります。 そうしないと次に保存したときに変更が上書きされて消えてしまいます。"
 
 #: common/dialogs/git/git_status_entries.cpp:650
 #, c-format
@@ -7970,9 +7961,8 @@ msgstr ""
 "しないと次に保存したときに受けとった物が上書きされて消えてしまいます。"
 
 #: common/dialogs/git/git_status_entries.cpp:656
-#, fuzzy
 msgid "Unsaved Library Changes"
-msgstr "保存されていない変更"
+msgstr "保存されていないライブラリの変更"
 
 #: common/dialogs/git/git_status_entries.cpp:656
 #: common/dialogs/git/git_status_entries.cpp:909
@@ -7980,9 +7970,8 @@ msgid "Unsaved Changes"
 msgstr "保存されていない変更"
 
 #: common/dialogs/git/git_status_entries.cpp:658
-#, fuzzy
 msgid "&Save All and Continue"
-msgstr "(&S)保存して続ける"
+msgstr "(&S)すべて保存して続ける"
 
 #: common/dialogs/git/git_status_entries.cpp:658
 msgid "&Save and Continue"
@@ -8068,15 +8057,15 @@ msgstr ""
 "けを比較するので、 比較は表示されません。"
 
 #: common/dialogs/git/git_status_entries.cpp:1113
-#, fuzzy, c-format
+#, c-format
 msgid "PARENT (of %s)"
-msgstr "%s のNPTH"
+msgstr "親 (%s の)"
 
 #: common/dialogs/git/git_status_entries.cpp:1115
 #: common/dialogs/git/panel_git_history.cpp:701
-#, fuzzy, c-format
+#, c-format
 msgid "COMMIT (%s)"
-msgstr "作業中 (%s)"
+msgstr "コミット (%s)"
 
 #: common/dialogs/git/git_status_entries.cpp:1124
 msgid "Could not open the diff."
@@ -8209,28 +8198,25 @@ msgid "Passphrase"
 msgstr "パスフレーズ"
 
 #: common/dialogs/git/mdw_connection_prompt.cpp:42
-#, fuzzy
 msgid "Login"
-msgstr "非ロジック"
+msgstr "ログイン"
 
 #: common/dialogs/git/mdw_connection_prompt.cpp:42
 msgid "API key"
 msgstr ""
 
 #: common/dialogs/git/mdw_connection_prompt.cpp:105
-#, fuzzy, c-format
+#, c-format
 msgid "Sign in to %s."
-msgstr "%s に接続中..."
+msgstr "%s にサインイン。"
 
 #: common/dialogs/git/mdw_design_parts.cpp:192
-#, fuzzy
 msgid "The design has no schematic or board to release."
-msgstr "このデザインには回路図フォルダ含まれていません。"
+msgstr "この設計にはリリースする回路図や基板図が含まれていません。"
 
 #: common/dialogs/git/mdw_design_parts.cpp:196
-#, fuzzy
 msgid "Read Design"
-msgstr "デザイン／設計"
+msgstr "設計を読む"
 
 #: common/dialogs/git/merge_conflict_prompt.cpp:87
 msgid "Open the merge tool"
@@ -8549,14 +8535,13 @@ msgid "binary"
 msgstr "バイナリー"
 
 #: common/dialogs/git/panel_git_history.cpp:699
-#, fuzzy
 msgid "PARENT (none)"
-msgstr "(なし)"
+msgstr "親 (なし)"
 
 #: common/dialogs/git/panel_git_history.cpp:700
-#, fuzzy, c-format
+#, c-format
 msgid "PARENT (%s)"
-msgstr "ベース (%s)"
+msgstr "親 (%s)"
 
 #: common/dialogs/git/panel_git_history.cpp:992
 msgid ""
@@ -8964,14 +8949,12 @@ msgid "Last Change"
 msgstr "前回の変更"
 
 #: common/dialogs/git/panel_git_workspace.cpp:510
-#, fuzzy
 msgid "Search files"
-msgstr "他のテキスト アイテムを検索"
+msgstr "ファイルを検索"
 
 #: common/dialogs/git/panel_git_workspace.cpp:558
-#, fuzzy
 msgid "This project is not connected to a design workspace."
-msgstr "このプロジェクトにレスキューは必要ありません。"
+msgstr "このプロジェクトは設計ワークスペースに未接続です。"
 
 #: common/dialogs/git/panel_git_workspace.cpp:568
 msgid "Reading the workspace"
@@ -9007,14 +8990,12 @@ msgid "Where used"
 msgstr ""
 
 #: common/dialogs/git/panel_git_workspace.cpp:1540
-#, fuzzy
 msgid "Checking out..."
-msgstr "ユニットを確認中..."
+msgstr "チェックアウトする..."
 
 #: common/dialogs/git/panel_git_workspace.cpp:1550
-#, fuzzy
 msgid "Changing state..."
-msgstr "シート名を確認中..."
+msgstr "状態を変更中..."
 
 #: common/dialogs/git/panel_git_workspace.cpp:1629
 msgid "Tells teammates you are editing. They can still edit."
@@ -9027,19 +9008,18 @@ msgid "Could not change the state of %s."
 msgstr "%s の状態を変更できませんでした。"
 
 #: common/dialogs/git/panel_git_workspace.cpp:1957
-#, fuzzy
 msgid "Its permissions are still loading. Try again in a moment."
-msgstr "別のGit操作が進行中です。少しまってからもう一度試してください。"
+msgstr "権限を読み込み中です。 少しまってからもう一度試してください。"
 
 #: common/dialogs/git/panel_git_workspace.cpp:2017
-#, fuzzy, c-format
+#, c-format
 msgid "KiCad cannot open %s."
-msgstr "ファイル '%s' を開くことができません。"
+msgstr "KiCadで %s を開くことができません。"
 
 #: common/dialogs/git/panel_git_workspace.cpp:2028
-#, fuzzy, c-format
+#, c-format
 msgid "KiCad cannot open '%s'."
-msgstr "ファイル '%s' を開くことができません。"
+msgstr "KiCadで '%s' を開くことができません。"
 
 #: common/dialogs/git/panel_git_workspace.cpp:2131
 msgid "The workspace gives this file no path in the project to check out to."
@@ -9116,9 +9096,8 @@ msgstr ""
 "換えます。"
 
 #: common/dialogs/git/panel_git_workspace.cpp:2467
-#, fuzzy
 msgid "&Keep Both"
-msgstr "両方とも保持"
+msgstr "(&K)両方保持"
 
 #: common/dialogs/git/panel_git_workspace.cpp:2467
 msgid "Check In &Anyway"
@@ -9131,21 +9110,19 @@ msgstr ""
 "い。"
 
 #: common/dialogs/git/panel_git_workspace.cpp:2488
-#, fuzzy, c-format
+#, c-format
 msgid "Could not save your file as '%s'."
-msgstr "ファイル '%s' を読み込めませんでした。"
+msgstr "ファイルを '%s' として保存できませんでした。"
 
 #: common/dialogs/git/panel_git_workspace_base.cpp:44
 #: eeschema/widgets/workspace_parts_search.cpp:255
-#, fuzzy
 msgid "Show more"
-msgstr "リファレンスを表示"
+msgstr "さらに表示"
 
 #: common/dialogs/git/panel_git_workspace_base.cpp:99
 #: common/widgets/mdw_workspace_strip.cpp:430
-#, fuzzy
 msgid "Connect Team Library..."
-msgstr "アクティブなライブラリー (&A)..."
+msgstr "チーム ライブラリに接続..."
 
 #: common/dialogs/git/panel_mdw_versions.cpp:114 common/kidialog.cpp:117
 msgid "Message"
@@ -9153,9 +9130,8 @@ msgstr "メッセージ"
 
 #: common/dialogs/git/panel_mdw_versions.cpp:201
 #: common/dialogs/git/panel_mdw_versions.cpp:814
-#, fuzzy
 msgid "Select one version to preview it."
-msgstr "削除する角を選択する。"
+msgstr "プレビューする版を選択する。"
 
 #: common/dialogs/git/panel_mdw_versions.cpp:487
 msgid "Working copy"
@@ -9174,28 +9150,25 @@ msgstr ""
 #: common/dialogs/git/panel_mdw_versions.cpp:710
 #: common/dialogs/git/panel_mdw_versions.cpp:864
 #: common/dialogs/git/panel_mdw_versions.cpp:904
-#, fuzzy
 msgid "Could not download the versions to compare."
-msgstr "その版の内容を読み取ることができませんでした。"
+msgstr "比較するための版をダウンロードすることができませんでした。"
 
 #: common/dialogs/git/panel_mdw_versions.cpp:727
-#, fuzzy
 msgid "Could not open the comparison."
-msgstr "比較のためこの用紙を開くことができません。"
+msgstr "比較を開くことができませんでした。"
 
 #: common/dialogs/git/panel_mdw_versions.cpp:824
 msgid "The version before this one is not loaded yet."
 msgstr "この版数より前のものは、 まだ読み込まれていません。"
 
 #: common/dialogs/git/panel_mdw_versions.cpp:969
-#, fuzzy
 msgid "Save Copy"
-msgstr "名前をつけてコピーを保存 (&v)"
+msgstr "コピーを保存"
 
 #: common/dialogs/git/panel_mdw_versions.cpp:1020
-#, fuzzy, c-format
+#, c-format
 msgid "Saving %s..."
-msgstr "%s を読み込み中..."
+msgstr "%s を保存中..."
 
 #: common/dialogs/git/panel_mdw_versions.cpp:1030
 #, c-format
@@ -9203,14 +9176,13 @@ msgid "Saved %s"
 msgstr "%s を保存した"
 
 #: common/dialogs/git/panel_mdw_versions.cpp:1042
-#, fuzzy, c-format
+#, c-format
 msgid "Could not save a copy of %s."
-msgstr "%s を保存出来ません。"
+msgstr "%s のコピーを保存できませんでした。"
 
 #: common/dialogs/git/panel_mdw_versions.cpp:1088
-#, fuzzy
 msgid "Compare with Previous"
-msgstr "比較ファイル"
+msgstr "以前と比較"
 
 #: common/dialogs/git/panel_mdw_versions.cpp:1089
 msgid "Compare with Working Copy"
@@ -9218,7 +9190,6 @@ msgstr ""
 
 #: common/dialogs/git/panel_mdw_versions.cpp:1090
 #: common/dialogs/git/panel_mdw_versions_base.cpp:48
-#, fuzzy
 msgid "Save Copy..."
 msgstr "コピーを保存..."
 
@@ -32387,7 +32358,7 @@ msgstr "'%s' ディレクトリの作成に失敗しました."
 #: eeschema/remote_symbol_import_job.cpp:311
 #: eeschema/widgets/panel_remote_symbol.cpp:1015
 msgid "Unable to access the symbol library manager."
-msgstr "シンボル ライブラリ アダプターにアクセスできません。"
+msgstr "シンボル ライブラリ マネージャーにアクセスできません。"
 
 #: eeschema/remote_symbol_import_job.cpp:341
 #: eeschema/remote_symbol_import_utils.cpp:317
