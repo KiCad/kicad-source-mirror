@@ -18,7 +18,7 @@ msgstr ""
 "Project-Id-Version: kicad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-21 17:47-0800\n"
-"PO-Revision-Date: 2026-12-21 08:11+0000\n"
+"PO-Revision-Date: 2026-12-23 11:51+0000\n"
 "Last-Translator: 2tama3 <2tama3@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/kicad/master-"
 "source/ja/>\n"
@@ -1921,19 +1921,16 @@ msgid "exited with code %d"
 msgstr "終了コード %d"
 
 #: common/api/api_plugin_manager.cpp:470
-#, fuzzy
 msgid "Ready"
-msgstr "読み取り専用"
+msgstr "準備が整った"
 
 #: common/api/api_plugin_manager.cpp:473
-#, fuzzy
 msgid "Installing..."
-msgstr "インストールを保留中"
+msgstr "インストール中..."
 
 #: common/api/api_plugin_manager.cpp:480
-#, fuzzy
 msgid "Error: plugin is not available"
-msgstr "DRCエンジンが利用できません。"
+msgstr "エラー: プラグインが利用できません"
 
 #: common/api/api_plugin_manager.cpp:482
 #: common/http_lib/http_lib_connection.cpp:115
@@ -1947,9 +1944,8 @@ msgid "Error: %s"
 msgstr "エラー: %s"
 
 #: common/api/api_plugin_manager.cpp:507 common/api/api_plugin_manager.cpp:572
-#, fuzzy
 msgid "Could not recreate plugin environment"
-msgstr "プラグイン環境を作成できません"
+msgstr "プラグイン環境を再構築できませんでした"
 
 #: common/api/api_plugin_manager.cpp:595
 msgid "action is not registered"
@@ -3982,18 +3978,16 @@ msgid "Base ref:"
 msgstr "BASE 参照:"
 
 #: common/dialogs/dialog_git_mr_review_base.cpp:40
-#, fuzzy
 msgid "Base commit"
-msgstr "最後のコミット"
+msgstr "BASEのコミット"
 
 #: common/dialogs/dialog_git_mr_review_base.cpp:56
 msgid "Head ref:"
 msgstr "HEAD 参照:"
 
 #: common/dialogs/dialog_git_mr_review_base.cpp:74
-#, fuzzy
 msgid "Head commit"
-msgstr "最終コミットを修正"
+msgstr "HEADのコミット"
 
 #: common/dialogs/dialog_git_mr_review_base.cpp:90
 msgid "Changed files (double-click to open):"
@@ -4660,9 +4654,9 @@ msgid "Connection test cancelled."
 msgstr "接続テストがキャンセルされた。"
 
 #: common/dialogs/dialog_library_source_setup.cpp:449
-#, fuzzy, c-format
+#, c-format
 msgid "Connected to %s."
-msgstr "%s に接続中..."
+msgstr "%s に接続されている。"
 
 #: common/dialogs/dialog_library_source_setup.cpp:453
 #, c-format
@@ -4670,24 +4664,22 @@ msgid "Connected to %s as %s."
 msgstr "%s に %s として接続しました。"
 
 #: common/dialogs/dialog_library_source_setup.cpp:466
-#, fuzzy, c-format
+#, c-format
 msgid "Connection failed. %s"
-msgstr "データベースへの接続に失敗: %s"
+msgstr "接続に失敗しました。 %s"
 
 #: common/dialogs/dialog_library_source_setup.cpp:505
-#, fuzzy, c-format
+#, c-format
 msgid "Saved for %s"
-msgstr "%s で使用"
+msgstr "%s のため保存した"
 
 #: common/dialogs/dialog_library_source_setup.cpp:649
-#, fuzzy
 msgid "The global library tables could not be updated."
-msgstr "デザイン ブロック ライブラリ ' %s ' は削除できませんでした。"
+msgstr "グローバル ライブラリ テーブルを更新できませんでした。"
 
 #: common/dialogs/dialog_library_source_setup.cpp:652
-#, fuzzy
 msgid "The project library tables could not be updated."
-msgstr "デザイン ブロック ライブラリ ' %s ' は削除できませんでした。"
+msgstr "プロジェクト ライブラリ テーブルを更新できませんでした。"
 
 #: common/dialogs/dialog_library_source_setup.cpp:671
 #: common/dialogs/git/git_commit_pane.cpp:733
@@ -4712,24 +4704,24 @@ msgid ""
 msgstr ""
 
 #: common/dialogs/dialog_library_source_setup.cpp:844
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "'%s' exists only in the team library (%zu of %zu).\n"
 "\n"
 "How should it be resolved?"
 msgstr ""
-"'%s' はリモートにのみ存在します（%zu / %zu）。\n"
+"'%s' はチーム ライブラリにのみ存在します（%zu / %zu）。\n"
 "\n"
 "どのように決すべきですか？"
 
 #: common/dialogs/dialog_library_source_setup.cpp:846
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "'%s' was deleted here but changed in the team library (%zu of %zu).\n"
 "\n"
 "How should it be resolved?"
 msgstr ""
-"'%s' は削除されたがリモートでは変更されました（%zu / %zu）。\n"
+"'%s' はここで削除されたがチーム ライブラリでは変更されました（%zu / %zu）。\n"
 "\n"
 "どのように決すべきですか？"
 
@@ -4746,49 +4738,47 @@ msgstr ""
 "どのように決すべきですか？"
 
 #: common/dialogs/dialog_library_source_setup.cpp:850
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "'%s' was changed here but deleted in the team library (%zu of %zu).\n"
 "\n"
 "How should it be resolved?"
 msgstr ""
-"'%s' は変更されたがリモートでは削除されました（%zu / %zu）。\n"
+"'%s' はここで変更されたがチーム ライブラリでは削除されました（%zu / %zu）。\n"
 "\n"
 "どのように決すべきですか？"
 
 #: common/dialogs/dialog_library_source_setup.cpp:852
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "'%s' was changed both here and in the team library (%zu of %zu).\n"
 "\n"
 "Using the team library's version replaces the whole part and drops every "
 "change made here. How should it be resolved?"
 msgstr ""
-"'%s' はここでもリモートでも変更されました（%zu / %zu）。\n"
+"'%s' はここでもチーム ライブラリでも変更されました（%zu / %zu）。\n"
 "\n"
-"どのように決すべきですか？"
+"チーム ライブラリの版数を使うと、 ここでの変更はすべて無視されて、 部品全体が"
+"置き換えられます。 どのように決すべきですか？"
 
 #: common/dialogs/dialog_library_source_setup.cpp:855
-#, fuzzy
 msgid "Use the team library's version"
-msgstr "リモートの内容を使用"
+msgstr "チーム ライブラリ版を使用"
 
 #: common/dialogs/dialog_library_source_setup.cpp:856
-#, fuzzy
 msgid "Delete it, as in the team library"
-msgstr "リモートと同様にそれを削除"
+msgstr "チーム ライブラリと同様にそれを削除"
 
 #: common/dialogs/dialog_library_source_setup.cpp:857
-#, fuzzy
 msgid "Leave it out, as in the team library"
-msgstr "リモートと同様にそのままにする"
+msgstr "チーム ライブラリと同様にそのままにする"
 
 #: common/dialogs/dialog_library_source_setup.cpp:882
 #: common/git/kigit_ignore.cpp:183 common/git/kigit_ignore.cpp:245
 #: common/mdw/mdw_setup.cpp:2426
-#, fuzzy, c-format
+#, c-format
 msgid "Could not read '%s'."
-msgstr "ファイル '%s' を読み込めませんでした。"
+msgstr "'%s' を読み取ることができませんでした。"
 
 #: common/dialogs/dialog_library_source_setup.cpp:902
 #: common/dialogs/git/git_commit_pane.cpp:3580
@@ -4799,9 +4789,9 @@ msgid ""
 msgstr "置換版数 '%s' を保存できませんでしたのでマージは停止しました。"
 
 #: common/dialogs/dialog_library_source_setup.cpp:931
-#, fuzzy, c-format
+#, c-format
 msgid "Kept your version of %s."
-msgstr "%s 推奨されないバージョン。"
+msgstr "%s のあなたの版を保持。"
 
 #: common/dialogs/dialog_library_source_setup.cpp:932
 #, c-format
@@ -4839,23 +4829,21 @@ msgid "Merged the changes made to %s on both sides."
 msgstr ""
 
 #: common/dialogs/dialog_library_source_setup.cpp:951
-#, fuzzy
 msgid "Both earlier versions are saved."
-msgstr "レイヤー毎の上書きは削除しました。"
+msgstr "両方の以前の版は保存した。"
 
 #: common/dialogs/dialog_library_source_setup.cpp:953
 msgid "The team library's version is saved."
 msgstr "チーム ライブラリ版数が保存された。"
 
 #: common/dialogs/dialog_library_source_setup.cpp:955
-#, fuzzy
 msgid "Your version is saved."
-msgstr "フットプリント '%s' を保存しました。"
+msgstr "あなたの版は保存した。"
 
 #: common/dialogs/dialog_library_source_setup.cpp:977
-#, fuzzy, c-format
+#, c-format
 msgid "The saved versions are in %s."
-msgstr "名前 '%s' はすでに使われています。"
+msgstr "保存した版は %s にあります。"
 
 #: common/dialogs/dialog_library_source_setup.cpp:1015
 msgid ""
@@ -4864,17 +4852,14 @@ msgid ""
 msgstr ""
 
 #: common/dialogs/dialog_library_source_setup.cpp:1017
-#, fuzzy
 msgid "Library Updated"
-msgstr "最後の更新"
+msgstr "ライブラリ更新"
 
 #: common/dialogs/dialog_library_source_setup.cpp:1018
-#, fuzzy
 msgid "Review Placed Part Updates..."
-msgstr "パッケージをレビュー…"
+msgstr "配置したパーツの更新を確認…"
 
 #: common/dialogs/dialog_library_source_setup.cpp:1018
-#, fuzzy
 msgid "Not Now"
 msgstr "見つかりませんでした"
 
@@ -4915,13 +4900,12 @@ msgid "Getting %s..."
 msgstr "%s を取得中…"
 
 #: common/dialogs/dialog_library_source_setup.cpp:1175
-#, fuzzy
 msgid "Getting the conflicting versions..."
-msgstr "矛盾するファイルの版数を抽出できませんでした。"
+msgstr "矛盾する版を取得中。"
 
 #: common/dialogs/dialog_library_source_setup.cpp:1274
 #: common/dialogs/git/git_status_entries.cpp:807
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "The following editors have unsaved changes:%s\n"
 "\n"
@@ -4929,7 +4913,7 @@ msgid ""
 msgstr ""
 "次のエディタには保存されていない変更があります:%s\n"
 "\n"
-"変更を一時退避する(stashing)前に保存するか破棄してください。"
+"続ける前に、 これらを保存するか破棄してください。"
 
 #: common/dialogs/dialog_library_source_setup.cpp:1314
 #: common/dialogs/dialog_library_source_setup.cpp:1407
@@ -4939,14 +4923,14 @@ msgstr "チェックインしていないローカル変更が、最新の版数
 #: common/dialogs/dialog_library_source_setup.cpp:1317
 #: common/dialogs/dialog_library_source_setup.cpp:1451
 #: common/dialogs/dialog_library_source_setup.cpp:1460
-#, fuzzy, c-format
+#, c-format
 msgid "The libraries of '%s' could not be fetched."
-msgstr "デザイン ブロック ライブラリ ' %s ' は削除できませんでした。"
+msgstr "' %s ' のライブラリーは取得できませんでした。"
 
 #: common/dialogs/dialog_library_source_setup.cpp:1426
-#, fuzzy, c-format
+#, c-format
 msgid "'%s' could not be removed."
-msgstr "フィールド '%s' は削除できません。"
+msgstr "'%s' は削除できませんでした。"
 
 #: common/dialogs/dialog_library_source_setup.cpp:1441
 #, c-format
@@ -4982,9 +4966,8 @@ msgid ""
 msgstr ""
 
 #: common/dialogs/dialog_library_source_setup.cpp:1635
-#, fuzzy
 msgid "Library Changed on Disk"
-msgstr "ディスク上の基板が変更された"
+msgstr "ディスク上のライブラリが変更された"
 
 #: common/dialogs/dialog_library_source_setup.cpp:1636
 #: common/widgets/mdw_save_prompt.cpp:174
@@ -5018,9 +5001,9 @@ msgid ""
 msgstr ""
 
 #: common/dialogs/dialog_library_source_setup.cpp:1773
-#, fuzzy, c-format
+#, c-format
 msgid "Could not write '%s'."
-msgstr "%s を保存出来ません。"
+msgstr "'%s' を書き込みできませんでした。"
 
 #: common/dialogs/dialog_library_source_setup.cpp:1786
 #, c-format
@@ -5031,15 +5014,13 @@ msgid ""
 msgstr ""
 
 #: common/dialogs/dialog_library_source_setup.h:300
-#, fuzzy
 msgid "Stopping..."
-msgstr "読み込み中..."
+msgstr "停止中..."
 
 #: common/dialogs/dialog_library_source_setup_base.cpp:28
 #: common/dialogs/dialog_workspace_config_base.cpp:28
-#, fuzzy
 msgid "Backend:"
-msgstr "裏面:"
+msgstr "バックエンド:"
 
 #: common/dialogs/dialog_library_source_setup_base.cpp:37
 #: common/dialogs/git/dialog_git_repository_base.cpp:42
@@ -5048,9 +5029,8 @@ msgid "Location:"
 msgstr "場所:"
 
 #: common/dialogs/dialog_library_source_setup_base.cpp:53
-#, fuzzy
 msgid "Nickname prefix:"
-msgstr "ライブラリのニックネームの前置詞:"
+msgstr "ニックネームの接頭辞:"
 
 #: common/dialogs/dialog_library_source_setup_base.cpp:60
 #: common/dialogs/dialog_workspace_config_base.cpp:83
@@ -5081,9 +5061,8 @@ msgid "Test Connection"
 msgstr "接続をテスト"
 
 #: common/dialogs/dialog_library_source_setup_base.h:67
-#, fuzzy
 msgid "Set Up Team Library"
-msgstr "アクティブなライブラリーを設定 (&v)"
+msgstr "チーム ライブラリの設定"
 
 #: common/dialogs/dialog_mdw_library_checkin.cpp:95
 msgid "Pinned copies are snapshots and cannot be checked in."
@@ -5094,31 +5073,30 @@ msgstr ""
 #: common/dialogs/dialog_mdw_library_checkin.cpp:129
 #: common/dialogs/dialog_mdw_library_checkin.cpp:253
 #: common/dialogs/dialog_mdw_library_checkin.cpp:287
-#, fuzzy, c-format
+#, c-format
 msgid "'%s' is not set up as a team library on this computer."
-msgstr "'%s' は有効なライブラリ識別子フォーマットではありません。"
+msgstr "'%s' はこのコンピュータではチーム ライブラリとして設定がありません。"
 
 #: common/dialogs/dialog_mdw_library_checkin.cpp:173
 #: common/dialogs/dialog_mdw_library_checkin.cpp:556
 #: common/dialogs/dialog_mdw_library_checkin.cpp:642
-#, fuzzy
 msgid "Reading local changes..."
-msgstr "変更を取得中…"
+msgstr "ローカルの変更を読み込み中…"
 
 #: common/dialogs/dialog_mdw_library_checkin.cpp:181
-#, fuzzy, c-format
+#, c-format
 msgid "Could not read the changes to '%s'."
-msgstr "'%s' への変更を破棄できませんでした。"
+msgstr "'%s' の変更を読み取ることができませんでした。"
 
 #: common/dialogs/dialog_mdw_library_checkin.cpp:188
-#, fuzzy, c-format
+#, c-format
 msgid "'%s' has no changes to check in."
-msgstr "'%s' にはコンテンツ ストリームがありません。"
+msgstr "'%s' にはチェックインする変更がありません。"
 
 #: common/dialogs/dialog_mdw_library_checkin.cpp:213
-#, fuzzy, c-format
+#, c-format
 msgid "Save the changes to '%s' before checking in?"
-msgstr "閉じる前に '%s' へ変更を保存しますか?"
+msgstr "'%s' へ変更を保存する前に確認しますか?"
 
 #: common/dialogs/dialog_mdw_library_checkin.cpp:214
 #: common/dialogs/dialog_mdw_library_checkin.cpp:385
@@ -5156,9 +5134,8 @@ msgid ""
 msgstr ""
 
 #: common/dialogs/dialog_mdw_library_checkin.cpp:295
-#, fuzzy
 msgid "Upgrade Team Library Format"
-msgstr "ライブラリ形式"
+msgstr "チーム ライブラリ形式をアップグレード"
 
 #: common/dialogs/dialog_mdw_library_checkin.cpp:296
 msgid ""
@@ -5173,14 +5150,13 @@ msgstr ""
 
 #: common/dialogs/dialog_mdw_library_checkin.cpp:323
 #: common/dialogs/dialog_mdw_library_checkin.cpp:344
-#, fuzzy, c-format
+#, c-format
 msgid "'%s' was not upgraded."
-msgstr "'%s' は完全に解釈されていません。"
+msgstr "'%s' はアップグレードされませんでした。"
 
 #: common/dialogs/dialog_mdw_library_checkin.cpp:333
-#, fuzzy
 msgid "Checking in the upgraded library..."
-msgstr "基板上とライブラリ上のフットプリントを比較確認中..."
+msgstr "アップグレード ライブラリを確認中..."
 
 #: common/dialogs/dialog_mdw_library_checkin.cpp:349
 #, c-format
@@ -5225,14 +5201,13 @@ msgid "Local changes not yet checked in:"
 msgstr "ローカルの変更は、 まだチェックインされていません:"
 
 #: common/dialogs/dialog_mdw_library_checkin.cpp:442
-#, fuzzy, c-format
+#, c-format
 msgid "Moved to %s"
-msgstr "%s を移動"
+msgstr "%s に移動した"
 
 #: common/dialogs/dialog_mdw_library_checkin.cpp:444
-#, fuzzy
 msgid "Formatting only"
-msgstr "フォーマット"
+msgstr "フォーマットのみ"
 
 #: common/dialogs/dialog_mdw_library_checkin.cpp:451
 msgid "not accepted here"
@@ -5263,9 +5238,8 @@ msgstr "再度ライブラリのアップデートを入手して、チェック
 #: common/tool/actions.cpp:133 common/widgets/mdw_library_notice.cpp:162
 #: common/widgets/mdw_workspace_strip.cpp:234
 #: common/widgets/mdw_workspace_strip.cpp:431
-#, fuzzy
 msgid "Get Library Updates"
-msgstr "ライブラリー テーブルを選択"
+msgstr "ライブラリーの更新を取得"
 
 #: common/dialogs/dialog_mdw_library_checkin.cpp:561
 #: common/dialogs/dialog_mdw_library_checkin.cpp:648
@@ -5275,9 +5249,8 @@ msgstr "変更を読み取ることができませんでした: %s"
 
 #: common/dialogs/dialog_mdw_library_checkin.cpp:598
 #: common/dialogs/git/panel_git_workspace.cpp:1545
-#, fuzzy
 msgid "Checking in..."
-msgstr "ピンを確認中..."
+msgstr "確認中..."
 
 #: common/dialogs/dialog_mdw_library_checkin.cpp:614
 #, c-format
@@ -5294,9 +5267,8 @@ msgid "No changes are left to check in."
 msgstr "チェックインする変更はもう無い。"
 
 #: common/dialogs/dialog_mdw_library_checkin.cpp:684
-#, fuzzy
 msgid "The sign-in was not accepted."
-msgstr "ロックは保持されていません。"
+msgstr "サインインは承認されなかった。"
 
 #: common/dialogs/dialog_mdw_library_checkin.cpp:717
 #: pcb_calculator/calculator_panels/panel_pth_size_base.cpp:194
@@ -5341,12 +5313,11 @@ msgstr "チーム ライブラリにチェックイン"
 #: common/dialogs/git/dialog_mdw_design_release.cpp:145
 #: eeschema/tools/sch_mdw_part_tool.cpp:192
 msgid "Part"
-msgstr ""
+msgstr "パーツ"
 
 #: common/dialogs/dialog_mdw_release.cpp:31
-#, fuzzy
 msgid "Releases as"
-msgstr "お待ちください"
+msgstr "リリース状況"
 
 #: common/dialogs/dialog_mdw_release.cpp:118
 #: common/widgets/mdw_change_orders.cpp:351
@@ -5355,21 +5326,19 @@ msgstr "待機中"
 
 #: common/dialogs/dialog_mdw_release.cpp:122
 msgid "Stop After This Part"
-msgstr ""
+msgstr "このパーツの後で停止"
 
 #: common/dialogs/dialog_mdw_release.cpp:134
-#, fuzzy
 msgid "Cancelling..."
-msgstr "キャンセルした。"
+msgstr "キャンセル中..."
 
 #: common/dialogs/dialog_mdw_release_base.cpp:22
 msgid "Release these parts as the revisions shown:"
-msgstr ""
+msgstr "以下に表示しているレビジョンをパーツとしてリリース："
 
 #: common/dialogs/dialog_mdw_release_base.h:47
-#, fuzzy
 msgid "Release Parts"
-msgstr "お待ちください"
+msgstr "パーツをリリース"
 
 #: common/dialogs/dialog_page_settings.cpp:86
 msgid "Preview Settings"
@@ -5423,9 +5392,9 @@ msgid "Drawing Sheet File"
 msgstr "図面用紙 ファイル"
 
 #: common/dialogs/dialog_page_settings.cpp:790
-#, fuzzy, c-format
+#, c-format
 msgid "Error embedding drawing sheet '%s'."
-msgstr "図面用紙 '%s' の読み込み中にエラー。"
+msgstr "図面用紙 '%s' の埋め込み中にエラー。"
 
 #: common/dialogs/dialog_page_settings.cpp:813
 #, c-format
@@ -5936,14 +5905,12 @@ msgstr ""
 
 #: common/dialogs/dialog_workspace_config.cpp:308
 #: common/dialogs/dialog_workspace_config_base.cpp:46
-#, fuzzy
 msgid "Binding:"
-msgstr "廻りかた:"
+msgstr "束縛:"
 
 #: common/dialogs/dialog_workspace_config.cpp:339
-#, fuzzy
 msgid "This project has no git remote yet."
-msgstr "プロジェクトはGit リポジトリがありません。"
+msgstr "このプロジェクトにはまだGit リモートがありません。"
 
 #: common/dialogs/dialog_workspace_config.cpp:340
 #, c-format
@@ -5958,19 +5925,16 @@ msgstr "SSH鍵のパスワード:"
 
 #: common/dialogs/dialog_workspace_config.cpp:397
 #: common/dialogs/dialog_workspace_config_base.cpp:90
-#, fuzzy
 msgid "Password or token:"
 msgstr "パスワード / トークン :"
 
 #: common/dialogs/dialog_workspace_config.cpp:407
-#, fuzzy
 msgid "Select a backend to bind this project."
-msgstr "最初に調整する配線を選択してください。"
+msgstr "このプロジェクトに結び付けるバックエンドを選択。"
 
 #: common/dialogs/dialog_workspace_config.cpp:436
-#, fuzzy
 msgid "Select a backend first."
-msgstr "最初に調整する配線を選択してください。"
+msgstr "先ずはバックエンドを選択してください。"
 
 #: common/dialogs/dialog_workspace_config.cpp:466
 msgid "Product name or code. Leave empty to list them all."
@@ -5978,9 +5942,8 @@ msgstr ""
 
 #: common/dialogs/dialog_workspace_config.cpp:466
 #: common/dialogs/dialog_workspace_config.cpp:510
-#, fuzzy
 msgid "Find Product"
-msgstr "前を検索"
+msgstr "プロダクトを検索"
 
 #: common/dialogs/dialog_workspace_config.cpp:475
 #: pcbnew/dialogs/dialog_find.cpp:240
@@ -5988,9 +5951,8 @@ msgid "Searching..."
 msgstr "検索中..."
 
 #: common/dialogs/dialog_workspace_config.cpp:486
-#, fuzzy
 msgid "This server does not list them."
-msgstr "サーバーは時間内に応答しませんでした。"
+msgstr "このサーバーはそれらをリストしていません。"
 
 #: common/dialogs/dialog_workspace_config.cpp:490
 #, c-format
@@ -6000,14 +5962,12 @@ msgid ""
 msgstr ""
 
 #: common/dialogs/dialog_workspace_config.cpp:498
-#, fuzzy
 msgid "No product matches."
-msgstr "一致が見つかりませんでした。"
+msgstr "該当するプロダクトが無い。"
 
 #: common/dialogs/dialog_workspace_config.cpp:510
-#, fuzzy
 msgid "Choose the product this project belongs to."
-msgstr "回路図プロジェクトの設定を保存できませんでした。"
+msgstr "このプロジェクトが属しているプロダクトを選択。"
 
 #: common/dialogs/dialog_workspace_config_base.cpp:62
 #: common/dialogs/git/dialog_git_credentials_base.cpp:31
@@ -6031,18 +5991,16 @@ msgid "*"
 msgstr "*"
 
 #: common/dialogs/dialog_workspace_config_base.cpp:106
-#, fuzzy
 msgid "Find Product..."
-msgstr "プロジェクトを開く..."
+msgstr "プロダクトを検索..."
 
 #: common/dialogs/dialog_workspace_config_base.cpp:107
 msgid "List the products this server offers, once the connection test passes"
 msgstr ""
 
 #: common/dialogs/dialog_workspace_config_base.h:76
-#, fuzzy
 msgid "Configure Design Workspace"
-msgstr "設定済みのデザインブロック ライブラリ:"
+msgstr "設計ワークスペースの設定"
 
 #: common/dialogs/eda_list_dialog_base.cpp:22
 msgid "Items:"
@@ -6117,9 +6075,8 @@ msgstr "ラベル"
 #: common/widgets/mdw_workspace_strip.cpp:142
 #: common/widgets/mdw_workspace_strip.cpp:499 kicad/kicad_manager_frame.cpp:742
 #: kicad/kicad_manager_frame.cpp:748
-#, fuzzy
 msgid "Design Workspace"
-msgstr "デザインブロック"
+msgstr "設計ワークスペース"
 
 #: common/dialogs/git/dialog_git_advanced_base.cpp:22
 msgid "Repository:"
@@ -6269,11 +6226,9 @@ msgid "'%s' is not a repository address."
 msgstr "'%s' はリポジトリ アドレスではありません。"
 
 #: common/dialogs/git/dialog_git_repository.cpp:412
-#, fuzzy, c-format
+#, c-format
 msgid "'%s' does not name a server."
-msgstr ""
-"%s は穴(ドリルで空けられた円形の穴 または フライス加工された楕円のスロット)で"
-"はありません; ルールは無視されます。"
+msgstr "'%s' はサーバーの名前ではありません。"
 
 #: common/dialogs/git/dialog_git_repository.cpp:416
 #, c-format
@@ -6627,25 +6582,24 @@ msgstr "設計をリリース"
 #: common/dialogs/git/dialog_mdw_design_release.cpp:347
 #: common/dialogs/git/dialog_mdw_design_release.cpp:1118
 #: common/dialogs/git/dialog_mdw_design_release_base.cpp:24
-#, fuzzy
 msgid "Checking placed parts against their releases..."
-msgstr "基板上とライブラリ上のフットプリントを比較確認中..."
+msgstr "配置したパーツをそのリリースと照合中..."
 
 #: common/dialogs/git/dialog_mdw_design_release.cpp:360
-#, fuzzy, c-format
+#, c-format
 msgid "Could not read the design's revision: %s"
-msgstr "Git リポジトリを読み取ることができませんでした:%s"
+msgstr "設計リビジョンを読み取ることができませんでした:%s"
 
 #: common/dialogs/git/dialog_mdw_design_release.cpp:391
 #: common/dialogs/git/dialog_mdw_design_release.cpp:1132
-#, fuzzy, c-format
+#, c-format
 msgid "Could not check the placed parts: %s"
-msgstr "テンプレート パス '%s' を開くことができました"
+msgstr "配置したパーツを確認できませんでした: %s"
 
 #: common/dialogs/git/dialog_mdw_design_release.cpp:454
-#, fuzzy, c-format
+#, c-format
 msgid "You do not have access to reviews in %s."
-msgstr "ファイル \"%s\" を保存するための書き込み権限がありません。"
+msgstr "%s のレビューにあなたはアクセス出来ません。"
 
 #: common/dialogs/git/dialog_mdw_design_release.cpp:460
 #, c-format
@@ -6653,9 +6607,9 @@ msgid "Review not checked: %s is offline."
 msgstr ""
 
 #: common/dialogs/git/dialog_mdw_design_release.cpp:463
-#, fuzzy, c-format
+#, c-format
 msgid "Could not check the review: %s"
-msgstr "リモート '%s' に接続できません"
+msgstr "レビューを確認できませんでした: %s"
 
 #: common/dialogs/git/dialog_mdw_design_release.cpp:467
 #, c-format
@@ -6668,9 +6622,8 @@ msgid "This design needs an approved review before release."
 msgstr ""
 
 #: common/dialogs/git/dialog_mdw_design_release.cpp:513
-#, fuzzy
 msgid "You do not have access to change orders."
-msgstr "ファイル \"%s\" を保存するための書き込み権限がありません。"
+msgstr "変更注文にあなたはアクセス出来ません。"
 
 #: common/dialogs/git/dialog_mdw_design_release.cpp:514
 #: common/dialogs/git/dialog_mdw_design_release.cpp:531
@@ -6754,9 +6707,9 @@ msgid ""
 msgstr ""
 
 #: common/dialogs/git/dialog_mdw_design_release.cpp:1078
-#, fuzzy, c-format
+#, c-format
 msgid "Prepare release of %s"
-msgstr "禁止領域 %s"
+msgstr "%s のリリースを準備"
 
 #: common/dialogs/git/dialog_mdw_design_release.cpp:1081
 #, c-format
@@ -6769,9 +6722,8 @@ msgstr "設計をコミットしてプッシュする..."
 
 #: common/dialogs/git/dialog_mdw_design_release.cpp:1131
 #: common/dialogs/git/dialog_mdw_design_release.cpp:1193
-#, fuzzy
 msgid "The design was not released."
-msgstr "このデザインには回路図フォルダ含まれていません。"
+msgstr "この設計はリリースされていません。"
 
 #: common/dialogs/git/dialog_mdw_design_release.cpp:1160
 msgid ""
@@ -6780,9 +6732,8 @@ msgid ""
 msgstr ""
 
 #: common/dialogs/git/dialog_mdw_design_release.cpp:1182
-#, fuzzy
 msgid "Releasing the design..."
-msgstr "マージの準備中…"
+msgstr "設計をリリース中…"
 
 #: common/dialogs/git/dialog_mdw_design_release.cpp:1207
 msgid "The release is waiting for approval."
@@ -6799,9 +6750,8 @@ msgid "Released the design as %s."
 msgstr "設計を %s としてリリースした。"
 
 #: common/dialogs/git/dialog_mdw_design_release.cpp:1233
-#, fuzzy
 msgid "The project is not in a workspace."
-msgstr "このプロジェクトにレスキューは必要ありません。"
+msgstr "プロジェクトはワークスペースにはありません。"
 
 #: common/dialogs/git/dialog_mdw_design_release.cpp:1240
 #, c-format
@@ -6814,9 +6764,8 @@ msgid "View"
 msgstr "表示"
 
 #: common/dialogs/git/dialog_mdw_design_release_base.cpp:60
-#, fuzzy
 msgid "Release note:"
-msgstr "基準ノード:"
+msgstr "リリース ノード:"
 
 #: common/dialogs/git/dialog_mdw_design_release_base.cpp:75
 msgid "Record Exception..."
@@ -6828,9 +6777,8 @@ msgid "History of %s"
 msgstr "%s の履歴"
 
 #: common/dialogs/git/dialog_mdw_part_history_base.h:40
-#, fuzzy
 msgid "Part History"
-msgstr "履歴"
+msgstr "パーツ履歴"
 
 #: common/dialogs/git/dialog_mdw_record_exception_base.cpp:25
 msgid "Reason:"
@@ -6841,9 +6789,8 @@ msgid "Change order:"
 msgstr "順番変更:"
 
 #: common/dialogs/git/dialog_mdw_record_exception_base.h:50
-#, fuzzy
 msgid "Record Exception"
-msgstr "電源出力"
+msgstr "例外記録"
 
 #: common/dialogs/git/dialog_mdw_sign_in_base.cpp:22
 #: common/dialogs/git/mdw_connection_prompt.cpp:104
@@ -6852,9 +6799,8 @@ msgstr ""
 
 #: common/dialogs/git/dialog_mdw_sign_in_base.h:49
 #: common/dialogs/git/mdw_connection_prompt.cpp:68
-#, fuzzy
 msgid "Sign In"
-msgstr "サインアウト"
+msgstr "サインイン"
 
 #: common/dialogs/git/git_advanced_dialog.cpp:110
 #: common/dialogs/git/git_status_entries.cpp:154
@@ -6868,9 +6814,8 @@ msgstr "履歴"
 #: common/dialogs/git/git_advanced_dialog.cpp:118
 #: eeschema/dialogs/dialog_symbol_fields_table.cpp:1142
 #: eeschema/dialogs/panel_symbol_fields_workspace_base.cpp:90
-#, fuzzy
 msgid "Workspace"
-msgstr "スペース"
+msgstr "ワークスペース"
 
 #: common/dialogs/git/git_advanced_dialog.cpp:122
 msgid "Branches"
@@ -7018,9 +6963,8 @@ msgid "History..."
 msgstr "履歴..."
 
 #: common/dialogs/git/git_commit_pane.cpp:367 kicad/project_tree_pane.cpp:1202
-#, fuzzy
 msgid "Show the commits made to this project"
-msgstr "このプロジェクトに切り替え"
+msgstr "このプロジェクトに対しておこなわれたコミットを表示"
 
 #: common/dialogs/git/git_commit_pane.cpp:465
 msgid "Commit Message"
@@ -7042,9 +6986,8 @@ msgid "Version control is turned off in Preferences."
 msgstr "版数管理は設定でオフになっています。"
 
 #: common/dialogs/git/git_commit_pane.cpp:708
-#, fuzzy
 msgid "This project is managed in a Design Workspace."
-msgstr "このプロジェクトにレスキューは必要ありません。"
+msgstr "このプロジェクトは設計ワークスペースで管理されています。"
 
 #: common/dialogs/git/git_commit_pane.cpp:727
 msgid "Checked out files"
@@ -7074,9 +7017,8 @@ msgid "Pushed. Editing continues on files changed since the commit."
 msgstr ""
 
 #: common/dialogs/git/git_commit_pane.cpp:949
-#, fuzzy
 msgid "Pushed, but the editing claim could not be ended."
-msgstr "いくつかの線にフィレットをかけられません。"
+msgstr "プッシュされたが、 編集の要求は終了できませんでした。"
 
 #: common/dialogs/git/git_commit_pane.cpp:953
 msgid "Pushed. Editing finished."
@@ -7141,9 +7083,8 @@ msgstr "変更なし"
 
 #: common/dialogs/git/git_commit_pane.cpp:1352
 #: common/dialogs/git/git_commit_pane_base.cpp:97
-#, fuzzy
 msgid "Open Design Workspace..."
-msgstr "デザイン バリアント名の変更..."
+msgstr "設計ワークスペースを開く..."
 
 #: common/dialogs/git/git_commit_pane.cpp:1364
 msgid "Open Advanced Git Window..."
@@ -7325,14 +7266,13 @@ msgid "Discard Changes"
 msgstr "変更を破棄"
 
 #: common/dialogs/git/git_commit_pane.cpp:1835 kicad/project_tree_pane.cpp:2553
-#, fuzzy
 msgid "Ignore This File"
-msgstr "図形ファイルをインポート"
+msgstr "このファイルを無視"
 
 #: common/dialogs/git/git_commit_pane.cpp:1838 kicad/project_tree_pane.cpp:2559
-#, fuzzy, c-format
+#, c-format
 msgid "Ignore All '%s' Files"
-msgstr "すべての '%s' 違反をテストしない"
+msgstr "すべての '%s' ファイルを無視"
 
 #: common/dialogs/git/git_commit_pane.cpp:1889
 #: common/dialogs/git/git_commit_pane.cpp:2603
@@ -7476,9 +7416,8 @@ msgid "Back at the last commit."
 msgstr "最後のコミットに戻した。"
 
 #: common/dialogs/git/git_commit_pane.cpp:2315
-#, fuzzy
 msgid "Replace the current commit message with the undone commit's message?"
-msgstr "現在のコミット メッセージを選択したコミット メッセージに置換しますか？"
+msgstr "現在のコミット メッセージを取り消したコミット メッセージに置換しますか？"
 
 #: common/dialogs/git/git_commit_pane.cpp:2319
 msgid ""
@@ -31543,9 +31482,9 @@ msgid "File '%s' saved."
 msgstr "ファイル '%s' を保存しました。"
 
 #: eeschema/files-io.cpp:1370
-#, fuzzy, c-format
+#, c-format
 msgid "'%s' and '%s' would both be saved as '%s'."
-msgstr "フットプリント '%s' をライブラリ'%s'に保存できませんでした。"
+msgstr "'%s' と '%s' は共に '%s' に保存されました。"
 
 #: eeschema/files-io.cpp:1449 eeschema/files-io.cpp:1619
 #: kicad/import_project.cpp:107 kicad/tools/kicad_manager_control.cpp:140
@@ -33023,9 +32962,8 @@ msgid "Bezier has %d control points. At least 2 are expected."
 msgstr "ベジェ曲線に %d の制御点しかありません。少なくとも2つ必要です。"
 
 #: eeschema/sch_io/altium/sch_io_altium.cpp:3767
-#, fuzzy
 msgid "Polygon has no vertices."
-msgstr "ポリゴンのプロパティ"
+msgstr "ポリゴンに頂点が無い。"
 
 #: eeschema/sch_io/altium/sch_io_altium.cpp:5159
 #: eeschema/sch_io/easyeda/sch_easyeda_parser.cpp:398
@@ -44428,9 +44366,8 @@ msgid "Exclude components marked Do-Not-Populate."
 msgstr "'未実装(DNP)'と指定された部品を除外。"
 
 #: kicad/cli/command_export_bom.h:86
-#, fuzzy
 msgid "Include components marked 'Exclude from BOM'."
-msgstr "'部品表(BOM)から除外' のシンボルを含める"
+msgstr "'部品表(BOM)から除外' 指定された部品を含める。"
 
 #: kicad/cli/command_fp.h:31
 msgid "Footprint and Footprint Libraries"
@@ -53098,8 +53035,8 @@ msgstr ""
 msgid ""
 "%s needs one line segment, or two anchor points.  Click them to constrain."
 msgstr ""
-"%s には1つの線分または2つのアンカーポイントが必要です。  クリックして拘束を設"
-"定してください。"
+"%s には1つの線分または2つの基点が必要です。  クリックして拘束を設定してくださ"
+"い。"
 
 #: pcbnew/constraints/constraint_builder.cpp:303
 #, c-format
@@ -53138,30 +53075,29 @@ msgstr ""
 "設定してください。"
 
 #: pcbnew/constraints/constraint_builder.cpp:329
-#, fuzzy, c-format
+#, c-format
 msgid "%s needs one anchor point.  Click it to constrain."
-msgstr "%s には1つの円弧が必要です。  クリックして拘束を設定してください。"
+msgstr "%s には1つの基点が必要です。  クリックして拘束してください。"
 
 #: pcbnew/constraints/constraint_builder.cpp:333
-#, fuzzy, c-format
+#, c-format
 msgid "%s needs two anchor points.  Click them to constrain."
-msgstr "%s には2つの円弧、円が必要です。  クリックして拘束を設定してください。"
+msgstr "%s には2つの基点が必要です。  クリックして拘束してください。"
 
 #: pcbnew/constraints/constraint_builder.cpp:337
 #, c-format
 msgid "%s needs an anchor point, then a line segment, arc, circle or ellipse."
-msgstr ""
+msgstr "%s には基点が、その後、線分、円弧、円または楕円が必要。"
 
 #: pcbnew/constraints/constraint_builder.cpp:341
-#, fuzzy, c-format
+#, c-format
 msgid "%s needs an anchor point, then a line segment."
-msgstr "選択した線セグメントから円弧を作成"
+msgstr "%s には基点が、 その後、線分が必要。"
 
 #: pcbnew/constraints/constraint_builder.cpp:345
-#, fuzzy, c-format
+#, c-format
 msgid "%s needs two anchor points, then a line segment as the axis."
-msgstr ""
-"二つの端点をクリックし、次に線分の軸をクリックしてその軸に対して鏡像にする"
+msgstr "%s には2つの基点が、 その後、軸の線分が必要。"
 
 #: pcbnew/constraints/pcb_constraint.cpp:192
 msgid "start"
@@ -61528,7 +61464,7 @@ msgstr ""
 
 #: pcbnew/dialogs/panel_edit_options_base.cpp:72
 msgid "Show and edit anchor points on multi-selections"
-msgstr ""
+msgstr "複数選択で基点を表示および編集する"
 
 #: pcbnew/dialogs/panel_edit_options_base.cpp:73
 msgid ""
@@ -61536,6 +61472,9 @@ msgid ""
 "points can be picked by click, box, or lasso, and dragging a picked point "
 "moves all picked points as one block."
 msgstr ""
+"チェックされている場合、複数のアイテムを選択した際に基点が表示されます。 基点"
+"はクリック、ボックス選択、または投げ縄で選択でき、 選択したポイントをドラッグ"
+"すると、 すべての選択された点がひとつのブロックとして移動します。"
 
 #: pcbnew/dialogs/panel_edit_options_base.cpp:85
 msgid "Track mouse-drag mode:"
@@ -62046,9 +61985,8 @@ msgid "3D Model(s)"
 msgstr "3D モデル"
 
 #: pcbnew/dialogs/panel_fp_properties_3d_model_base.cpp:77
-#, fuzzy
 msgid "Working directory:"
-msgstr "ディレクトリ %s を削除しています"
+msgstr "作業ディレクトリ:"
 
 #: pcbnew/dialogs/panel_fp_properties_3d_model_base.cpp:85
 msgid "Choose the folder used when opening the 3D model picker"
@@ -62865,9 +62803,8 @@ msgid "Minus"
 msgstr ""
 
 #: pcbnew/dialogs/panel_setup_drill_chart_base.cpp:129
-#, fuzzy
 msgid "Tolerance for plated holes and vias."
-msgstr "バレル（メッキ スルーホール と ビア）の表示"
+msgstr "メッキ穴やビアの許容差。"
 
 #: pcbnew/dialogs/panel_setup_drill_chart_base.cpp:134
 #: pcbnew/dialogs/panel_setup_drill_chart_base.cpp:154
@@ -62881,9 +62818,8 @@ msgid "Allowed shrink of the drilled diameter"
 msgstr "最小ドリル直径"
 
 #: pcbnew/dialogs/panel_setup_drill_chart_base.cpp:149
-#, fuzzy
 msgid "Tolerance for non-plated holes."
-msgstr "メッキなし穴"
+msgstr "メッキなし穴の許容差。"
 
 #: pcbnew/dialogs/panel_setup_drill_chart_base.cpp:170
 msgid "Apply IPC-6012 Class 2"
@@ -72171,10 +72107,12 @@ msgid "Allegro footprint files"
 msgstr "Allegroネットリストファイル"
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:264
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "Could not decompress 3D model '%s' of footprint %s. 3D-model not imported."
-msgstr "ファイルが見つかりません: '%s' 3Dモデルは実装されていません。"
+msgstr ""
+"3Dモデル '%s' (フットプリント %s 内) は解凍できなかったので、インポートしませ"
+"んでした。"
 
 #: pcbnew/pcb_io/altium/altium_pcb.cpp:796
 #, c-format
@@ -73724,9 +73662,9 @@ msgstr "ライブラリ '%s' にはフットプリント '%s' がありません
 
 #: pcbnew/pcb_io/geda/pcb_io_geda.cpp:337
 #: pcbnew/pcb_io/geda/pcb_io_geda.cpp:745
-#, fuzzy, c-format
+#, c-format
 msgid "Unexpected end of file in '%s'."
-msgstr "予期しないファイルの終端です。"
+msgstr "'%s' で予期しないファイルの終端です。"
 
 #: pcbnew/pcb_io/geda/pcb_io_geda.cpp:349
 #: pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr_parser.cpp:1130
@@ -75595,9 +75533,8 @@ msgid "Via start layer must be defined."
 msgstr "始点と終点のレイヤーは異なる必要があります。"
 
 #: pcbnew/pcb_track.cpp:2248
-#, fuzzy
 msgid "Via end layer must be defined."
-msgstr "一つ以上のレイヤーを指定する必要があります\n"
+msgstr "ビアの終端レイヤーを定義する必要があります。"
 
 #: pcbnew/pcb_track.cpp:2256
 msgid "Via start layer and end layer cannot be the same"
@@ -75608,14 +75545,12 @@ msgid "Backdrill diameter is too small."
 msgstr "バックドリルの直径が小さすぎます。"
 
 #: pcbnew/pcb_track.cpp:2274 pcbnew/pcb_track.cpp:2295
-#, fuzzy
 msgid "Back backdrill must-cut layer must be defined."
-msgstr "裏面バックドリルで必須切り取り:"
+msgstr "裏面バックドリルの必須切り取りレイヤーを定義する必要があります。"
 
 #: pcbnew/pcb_track.cpp:2275 pcbnew/pcb_track.cpp:2294
-#, fuzzy
 msgid "Front backdrill must-cut layer must be defined."
-msgstr "表面バックドリルで必須切り取り:"
+msgstr "表面バックドリルの必須切り取りレイヤーを定義する必要があります。"
 
 #: pcbnew/pcb_track.cpp:2285
 msgid "Tertiary backdrill diameter is too small."
@@ -79096,7 +79031,7 @@ msgstr "フットプリントのアンカーを配置"
 
 #: pcbnew/tools/pcb_actions.cpp:763
 msgid "Set the anchor point of the footprint"
-msgstr "フットプリントの座標原点(アンカー)をセット"
+msgstr "フットプリントの基点をセット"
 
 #: pcbnew/tools/pcb_actions.cpp:773
 msgid "Increase Line Width"
