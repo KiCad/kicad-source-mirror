@@ -2995,60 +2995,64 @@ int EDIT_TOOL::MirrorInteractive( const TOOL_EVENT& aEvent )
     view->Add( &axisPreview );
     view->SetVisible( &axisPreview, false );
 
-    const auto setCursor = [&]()
-    {
-        frame()->GetCanvas()->SetCurrentCursor( KICURSOR::PENCIL );
-    };
+    const auto setCursor =
+            [&]()
+            {
+                frame()->GetCanvas()->SetCurrentCursor( KICURSOR::PENCIL );
+            };
 
-    const auto setMsg = [&]( const wxString& aMsg )
-    {
-        m_statusPopup->SetText( aMsg );
-        m_statusPopup->Move( KIPLATFORM::UI::GetMousePosition() + wxPoint( 20, -50 ) );
-    };
+    const auto setMsg =
+            [&]( const wxString& aMsg )
+            {
+                m_statusPopup->SetText( aMsg );
+                m_statusPopup->Move( KIPLATFORM::UI::GetMousePosition() + wxPoint( 20, -50 ) );
+            };
 
-    const auto cancelAxis = [&]()
-    {
-        axisGeom.Reset();
-        view->SetVisible( &axisPreview, false );
-        view->Update( &axisPreview, KIGFX::GEOMETRY );
-        controls->SetAutoPan( false );
-        controls->CaptureCursor( false );
-        setMsg( _( "Select the first point of the mirror axis..." ) );
-    };
+    const auto cancelAxis =
+            [&]()
+            {
+                axisGeom.Reset();
+                view->SetVisible( &axisPreview, false );
+                view->Update( &axisPreview, KIGFX::GEOMETRY );
+                controls->SetAutoPan( false );
+                controls->CaptureCursor( false );
+                setMsg( _( "Select the first point of the mirror axis..." ) );
+            };
 
-    const auto applyMirror = [&]( const SEG& aAxis )
-    {
-        BOARD_COMMIT commit( this );
+    const auto applyMirror =
+            [&]( const SEG& aAxis )
+            {
+                BOARD_COMMIT commit( this );
 
-        const MIRROR_SKIPS skips = mirrorSelection( commit, commit, selection, aAxis );
+                const MIRROR_SKIPS skips = mirrorSelection( commit, commit, selection, aAxis );
 
-        if( !commit.Empty() )
-        {
-            commit.Push( _( "Mirror" ) );
-            reSolveConstraintsAfterEdit( selection );
-        }
+                if( !commit.Empty() )
+                {
+                    commit.Push( _( "Mirror" ) );
+                    reSolveConstraintsAfterEdit( selection );
+                }
 
-        if( skips.footprints > 0 )
-        {
-            frame()->ShowInfoBarMsg( _( "Footprints cannot be mirrored. Use Flip to move them to "
-                                        "the other side of the board." ) );
-        }
-        else if( skips.groups > 0 )
-        {
-            frame()->ShowInfoBarMsg( _( "Groups containing footprints or other items that cannot be "
-                                        "mirrored were skipped." ) );
-        }
-        else if( skips.items > 0 )
-        {
-            frame()->ShowInfoBarMsg( _( "Items that cannot be mirrored about an arbitrary axis were "
-                                        "skipped." ) );
-        }
+                if( skips.footprints > 0 )
+                {
+                    frame()->ShowInfoBarMsg( _( "Footprints cannot be mirrored. Use Flip to move them to "
+                                                "the other side of the board." ) );
+                }
+                else if( skips.groups > 0 )
+                {
+                    frame()->ShowInfoBarMsg( _( "Groups containing footprints or other items that cannot be "
+                                                "mirrored were skipped." ) );
+                }
+                else if( skips.items > 0 )
+                {
+                    frame()->ShowInfoBarMsg( _( "Items that cannot be mirrored about an arbitrary axis were "
+                                                "skipped." ) );
+                }
 
-        if( selection.IsHover() )
-            m_toolMgr->RunAction( ACTIONS::selectionClear );
+                if( selection.IsHover() )
+                    m_toolMgr->RunAction( ACTIONS::selectionClear );
 
-        m_toolMgr->ProcessEvent( EVENTS::SelectedItemsModified );
-    };
+                m_toolMgr->ProcessEvent( EVENTS::SelectedItemsModified );
+            };
 
     Activate();
     // Must be done after Activate() so that it gets set into the correct context
