@@ -659,4 +659,181 @@ BOOST_AUTO_TEST_CASE( ResolveApiCapabilities )
 }
 
 
+BOOST_AUTO_TEST_CASE( FootprintLocalCoordinatesRoundTrip )
+{
+    using namespace kiapi::board::types;
+
+    const int mm = pcbIUScale.mmToIU( 1 );
+
+    BOARD     board;
+    FOOTPRINT footprint( &board );
+
+    PAD* pad = new PAD( &footprint );
+    pad->SetNumber( wxS( "1" ) );
+    pad->SetPosition( VECTOR2I( mm, 2 * mm ) );
+    pad->SetOrientation( EDA_ANGLE( 30, DEGREES_T ) );
+    footprint.Add( pad );
+
+    PCB_SHAPE* rect = new PCB_SHAPE( &footprint, SHAPE_T::RECTANGLE );
+    rect->SetStart( VECTOR2I( -2 * mm, -3 * mm ) );
+    rect->SetEnd( VECTOR2I( 4 * mm, 5 * mm ) );
+    footprint.Add( rect );
+
+    PCB_TEXT* text = new PCB_TEXT( &footprint );
+    text->SetText( wxS( "local" ) );
+    text->SetPosition( VECTOR2I( 3 * mm, -4 * mm ) );
+    footprint.Add( text );
+
+    PCB_TEXTBOX* textBox = new PCB_TEXTBOX( &footprint );
+    textBox->SetText( wxS( "box" ) );
+    textBox->SetPosition( VECTOR2I( -7 * mm, 2 * mm ) );
+    textBox->SetEnd( VECTOR2I( -4 * mm, 5 * mm ) );
+    textBox->SetTextAngle( EDA_ANGLE( 30, DEGREES_T ) );
+    footprint.Add( textBox );
+
+    PCB_DIM_ALIGNED* dimension = new PCB_DIM_ALIGNED( &footprint );
+    dimension->SetStart( VECTOR2I( 1 * mm, 5 * mm ) );
+    dimension->SetEnd( VECTOR2I( 6 * mm, 5 * mm ) );
+    footprint.Add( dimension );
+
+    PCB_BARCODE* barcode = new PCB_BARCODE( &footprint );
+    barcode->SetText( wxS( "12345" ) );
+    barcode->SetLayer( F_SilkS );
+    barcode->SetPosition( VECTOR2I( -2 * mm, -6 * mm ) );
+    barcode->SetWidth( 3 * mm );
+    barcode->SetHeight( 3 * mm );
+    barcode->SetKind( BARCODE_T::QR_CODE );
+    barcode->AssembleBarcode();
+    footprint.Add( barcode );
+
+    ZONE* zone = new ZONE( &footprint );
+    zone->SetLayer( F_Cu );
+    zone->Outline()->NewOutline();
+    zone->Outline()->Append( VECTOR2I( -1 * mm, -1 * mm ) );
+    zone->Outline()->Append( VECTOR2I( 1 * mm, -1 * mm ) );
+    zone->Outline()->Append( VECTOR2I( 1 * mm, 1 * mm ) );
+    zone->Outline()->Append( VECTOR2I( -1 * mm, 1 * mm ) );
+    zone->Outline()->Outline( 0 ).SetClosed( true );
+    footprint.Add( zone );
+
+    footprint.Reference().SetPosition( VECTOR2I( -5 * mm, 6 * mm ) );
+    footprint.Reference().SetTextAngle( EDA_ANGLE( 15, DEGREES_T ) );
+
+    footprint.SetPosition( VECTOR2I( 100 * mm, 50 * mm ) );
+    footprint.SetOrientation( EDA_ANGLE( 45, DEGREES_T ) );
+
+    BOOST_REQUIRE( pad->GetPosition() != VECTOR2I( mm, 2 * mm ) );
+    BOOST_REQUIRE( rect->GetStart() != VECTOR2I( -2 * mm, -3 * mm ) );
+
+    google::protobuf::Any any;
+    footprint.Serialize( any, true );
+
+    FootprintInstance proto;
+    BOOST_REQUIRE( any.UnpackTo( &proto ) );
+    BOOST_CHECK_EQUAL( proto.reference_field().text().text().position().x_nm(), -5 * mm );
+    BOOST_CHECK_EQUAL( proto.reference_field().text().text().position().y_nm(), 6 * mm );
+
+    bool sawPad = false;
+    bool sawRect = false;
+    bool sawText = false;
+
+    for( const google::protobuf::Any& itemAny : proto.definition().items() )
+    {
+        std::string typeName;
+
+        if( !google::protobuf::Any::ParseAnyTypeUrl( itemAny.type_url(), &typeName ) )
+            continue;
+
+        if( typeName == "kiapi.board.types.Pad" )
+        {
+            Pad padProto;
+            BOOST_REQUIRE( itemAny.UnpackTo( &padProto ) );
+            BOOST_CHECK_EQUAL( padProto.position().x_nm(), mm );
+            BOOST_CHECK_EQUAL( padProto.position().y_nm(), 2 * mm );
+            BOOST_CHECK_EQUAL( padProto.pad_stack().angle().value_degrees(), 30.0 );
+            sawPad = true;
+        }
+        else if( typeName == "kiapi.board.types.BoardGraphicShape" )
+        {
+            BoardGraphicShape shapeProto;
+            BOOST_REQUIRE( itemAny.UnpackTo( &shapeProto ) );
+            BOOST_REQUIRE( shapeProto.has_shape() && shapeProto.shape().has_rectangle() );
+            BOOST_CHECK_EQUAL( shapeProto.shape().rectangle().top_left().x_nm(), -2 * mm );
+            BOOST_CHECK_EQUAL( shapeProto.shape().rectangle().top_left().y_nm(), -3 * mm );
+            BOOST_CHECK_EQUAL( shapeProto.shape().rectangle().bottom_right().x_nm(), 4 * mm );
+            BOOST_CHECK_EQUAL( shapeProto.shape().rectangle().bottom_right().y_nm(), 5 * mm );
+            sawRect = true;
+        }
+        else if( typeName == "kiapi.board.types.BoardText" )
+        {
+            BoardText textProto;
+            BOOST_REQUIRE( itemAny.UnpackTo( &textProto ) );
+            BOOST_CHECK_EQUAL( textProto.text().position().x_nm(), 3 * mm );
+            BOOST_CHECK_EQUAL( textProto.text().position().y_nm(), -4 * mm );
+            sawText = true;
+        }
+    }
+
+    BOOST_CHECK( sawPad );
+    BOOST_CHECK( sawRect );
+    BOOST_CHECK( sawText );
+
+    FOOTPRINT restored( &board );
+    BOOST_REQUIRE( restored.Deserialize( any, true ) );
+
+    BOOST_CHECK_EQUAL( restored.GetPosition(), footprint.GetPosition() );
+    BOOST_CHECK_EQUAL( restored.GetOrientationDegrees(), footprint.GetOrientationDegrees() );
+    BOOST_REQUIRE_EQUAL( restored.Pads().size(), 1 );
+    BOOST_CHECK_EQUAL( restored.Pads().front()->GetPosition(), pad->GetPosition() );
+    BOOST_CHECK_EQUAL( restored.Pads().front()->GetLibraryPosition(), pad->GetLibraryPosition() );
+    BOOST_CHECK_EQUAL( restored.Reference().GetPosition(), footprint.Reference().GetPosition() );
+    BOOST_CHECK_EQUAL( restored.Reference().GetTextAngle().AsDegrees(),
+                       footprint.Reference().GetTextAngle().AsDegrees() );
+    BOOST_REQUIRE_EQUAL( restored.GraphicalItems().size(), footprint.GraphicalItems().size() );
+    BOOST_REQUIRE_EQUAL( restored.Zones().size(), 1 );
+
+    for( const BOARD_ITEM* item : restored.GraphicalItems() )
+    {
+        if( item->Type() == PCB_TEXTBOX_T )
+        {
+            const PCB_TEXTBOX* restoredBox = static_cast<const PCB_TEXTBOX*>( item );
+            BOOST_CHECK_EQUAL( restoredBox->GetLibraryStart(), textBox->GetLibraryStart() );
+            BOOST_CHECK_EQUAL( restoredBox->GetLibraryEnd(), textBox->GetLibraryEnd() );
+        }
+        else if( item->Type() == PCB_DIM_ALIGNED_T )
+        {
+            const PCB_DIM_ALIGNED* restoredDim = static_cast<const PCB_DIM_ALIGNED*>( item );
+            BOOST_CHECK_EQUAL( restoredDim->GetLibraryStart(), dimension->GetLibraryStart() );
+            BOOST_CHECK_EQUAL( restoredDim->GetLibraryEnd(), dimension->GetLibraryEnd() );
+        }
+        else if( item->Type() == PCB_BARCODE_T )
+        {
+            const PCB_BARCODE* restoredBarcode = static_cast<const PCB_BARCODE*>( item );
+            BOOST_CHECK_EQUAL( restoredBarcode->GetPosition(), barcode->GetPosition() );
+            BOOST_CHECK_EQUAL( restoredBarcode->GetAngle().AsDegrees(), barcode->GetAngle().AsDegrees() );
+        }
+    }
+
+    BOOST_CHECK_EQUAL( restored.Zones().front()->GetLibraryOutline().OutlineCount(), 1 );
+    BOOST_CHECK_EQUAL( restored.Zones().front()->GetLibraryOutline().Outline( 0 ).CPoint( 0 ),
+                       zone->GetLibraryOutline().Outline( 0 ).CPoint( 0 ) );
+
+    // Changing the placement must not accumulate coordinate rounding in the children.
+    restored.SetOrientation( EDA_ANGLE( 90, DEGREES_T ) );
+    footprint.SetOrientation( EDA_ANGLE( 90, DEGREES_T ) );
+    BOOST_CHECK_EQUAL( restored.Pads().front()->GetPosition(), pad->GetPosition() );
+    BOOST_CHECK_EQUAL( restored.Pads().front()->GetLibraryPosition(), pad->GetLibraryPosition() );
+
+    for( const BOARD_ITEM* item : restored.GraphicalItems() )
+    {
+        if( item->Type() == PCB_SHAPE_T )
+        {
+            const PCB_SHAPE* shape = static_cast<const PCB_SHAPE*>( item );
+            BOOST_CHECK_EQUAL( shape->GetLibraryStart(), rect->GetLibraryStart() );
+            BOOST_CHECK_EQUAL( shape->GetLibraryEnd(), rect->GetLibraryEnd() );
+        }
+    }
+}
+
+
 BOOST_AUTO_TEST_SUITE_END()
