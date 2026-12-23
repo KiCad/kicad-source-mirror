@@ -139,8 +139,13 @@ bool PCB_TEXTBOX::Deserialize( const kiapi::board::types::BoardTextBox& boardTex
         kiapi::common::UnpackTextAttributes( attrs, text.attributes() );
         SetAttributes( attrs );
 
-        // Handles setting shape to rectangle or polygon
-        SetTextAngle( attrs.m_Angle.GetAngle() );
+        const EDA_ANGLE angle = attrs.m_Angle.GetAngle();
+        EDA_TEXT::SetTextAngle( angle );
+
+        if( const FOOTPRINT* fp = GetParentFootprint() )
+            SetLibTextAngle( angle - fp->GetOrientation() );
+        else
+            SetLibTextAngle( angle );
     }
 
     if( text.has_margin_left() )
