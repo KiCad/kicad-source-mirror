@@ -109,7 +109,7 @@ void LOCAL_HISTORY_PANE::RefreshHistory( const wxString& aProjectPath )
         {
             timeStr = _( "Moments ago" );
         }
-        else if( elapsed.GetMinutes() < 91 )
+        else if( elapsed.GetMinutes() < 60 )
         {
             int minutes = elapsed.GetMinutes();
             timeStr = wxString::Format( wxPLURAL( "%d minute ago", "%d minutes ago", minutes ), minutes );
