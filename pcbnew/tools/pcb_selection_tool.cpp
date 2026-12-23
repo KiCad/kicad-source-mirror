@@ -636,18 +636,17 @@ int PCB_SELECTION_TOOL::Main( const TOOL_EVENT& aEvent )
             m_toolMgr->ProcessEvent( EVENTS::InhibitSelectionEditing );
 
             GENERAL_COLLECTOR hoverCells;
-            collectTableCellsAt( evt->DragOrigin(), hoverCells );
+
+            // Keep this guard. The collector tolerates any visible layer, so without it a table
+            // under the drag origin hijacks the drag of whatever else is selected.
+            if( m_selection.Empty() || SELECTION_CONDITIONS::OnlyTypes( { PCB_TABLECELL_T } )( m_selection ) )
+            {
+                collectTableCellsAt( evt->DragOrigin(), hoverCells );
+            }
 
             if( hoverCells.GetCount() )
             {
-                if( m_selection.Empty() || SELECTION_CONDITIONS::OnlyTypes( { PCB_TABLECELL_T } )( m_selection ) )
-                {
-                    selectTableCells( static_cast<PCB_TABLE*>( hoverCells[0]->GetParent() ) );
-                }
-                else
-                {
-                    m_toolMgr->RunAction( PCB_ACTIONS::move );
-                }
+                selectTableCells( static_cast<PCB_TABLE*>( hoverCells[0]->GetParent() ) );
             }
             else if( ( hasModifier() || dragAction == MOUSE_DRAG_ACTION::SELECT )
                      || ( m_selection.Empty() && dragAction != MOUSE_DRAG_ACTION::DRAG_ANY ) )
