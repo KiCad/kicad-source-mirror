@@ -20,6 +20,7 @@
 
 #include <api/api_handler_libraries.h>
 
+#include <algorithm>
 #include <magic_enum.hpp>
 #include <ranges>
 
@@ -51,13 +52,23 @@ API_HANDLER_LIBRARIES::API_HANDLER_LIBRARIES( LIBRARY_TABLE_TYPE aType ) :
     registerHandler<ReloadLibrary, LibraryCommandStatus>( &API_HANDLER_LIBRARIES::handleReloadLibrary );
     registerHandler<GetItemsFromLibrary, GetItemsResponse>( &API_HANDLER_LIBRARIES::handleGetItemsFromLibrary );
 
-    // Only the design-block instance registers LoadAllLibraries: it is the dispatcher that
+    // Only the design-block instance registers these handlers: it is the dispatcher that
     // lazily loads the schematic and PCB kifaces and forwards to their per-type loads.  If
-    // the per-type (SYMBOL/FOOTPRINT) handlers registered it too, the server's handler set
+    // the per-type (SYMBOL/FOOTPRINT) handlers registered them too, the server's handler set
     // (ordered by pointer, not registration order) could route the command to an instance
     // without a KIWAY, which would fail the request.
     if( aType == LIBRARY_TABLE_TYPE::DESIGN_BLOCK )
+    {
         registerHandler<LoadAllLibraries, LibraryCommandStatus>( &API_HANDLER_LIBRARIES::handleLoadAllLibraries );
+
+        registerHandler<GetLibraryTable, LibraryTableResponse>( &API_HANDLER_LIBRARIES::handleGetLibraryTable );
+        registerHandler<AddLibraryTableEntry, LibraryCommandStatus>(
+                &API_HANDLER_LIBRARIES::handleAddLibraryTableEntry );
+        registerHandler<UpdateLibraryTableEntry, LibraryCommandStatus>(
+                &API_HANDLER_LIBRARIES::handleUpdateLibraryTableEntry );
+        registerHandler<DeleteLibraryTableEntry, LibraryCommandStatus>(
+                &API_HANDLER_LIBRARIES::handleDeleteLibraryTableEntry );
+    }
 }
 
 
@@ -151,6 +162,7 @@ static void packTableEntry( kiapi::common::types::LibraryTableEntry& aEntry, LIB
 
     aEntry.set_disabled( aRow.Disabled() );
     aEntry.set_hidden( aRow.Hidden() );
+    aEntry.set_plugin_type( aRow.Type().ToUTF8() );
 }
 
 
@@ -231,6 +243,386 @@ API_HANDLER_LIBRARIES::handleGetLibraryStatuses( const HANDLER_CONTEXT<GetLibrar
     }
 
     return response;
+}
+
+
+static LibraryCommandStatus makeLibraryCommandStatus( LibraryCommandStatus::Code aCode,
+                                                      const wxString& aMessage = wxEmptyString )
+{
+    LibraryCommandStatus status;
+    status.set_code( aCode );
+
+    if( !aMessage.empty() )
+        status.set_error_message( aMessage.ToUTF8() );
+
+    return status;
+}
+
+
+static void applyTableEntry( LIBRARY_TABLE_ROW& aRow, const kiapi::common::types::LibraryTableEntry& aEntry,
+                             bool aIsNew )
+{
+    aRow.SetURI( wxString::FromUTF8( aEntry.uri() ) );
+    aRow.SetDescription( wxString::FromUTF8( aEntry.description() ) );
+
+    std::map<std::string, UTF8> options;
+
+    for( const auto& [key, value] : aEntry.options() )
+        options[key] = UTF8( value );
+
+    aRow.SetOptions( LIBRARY_TABLE::FormatOptions( &options ).wx_str() );
+
+    aRow.SetDisabled( aEntry.disabled() );
+    aRow.SetHidden( aEntry.hidden() );
+
+    if( !aEntry.plugin_type().empty() )
+        aRow.SetType( wxString::FromUTF8( aEntry.plugin_type() ) );
+    else if( aIsNew )
+        aRow.SetType( wxT( "KiCad" ) );
+}
+
+
+HANDLER_RESULT<kiapi::common::commands::LibraryTableResponse>
+API_HANDLER_LIBRARIES::handleGetLibraryTable( const HANDLER_CONTEXT<GetLibraryTable>& aCtx )
+{
+    LIBRARY_TABLE_TYPE tableType = FromProtoEnum<LIBRARY_TABLE_TYPE, LibraryType>( aCtx.Request.type() );
+
+    if( tableType == LIBRARY_TABLE_TYPE::UNINITIALIZED )
+    {
+        ApiResponseStatus e;
+        e.set_status( ApiStatusCode::AS_BAD_REQUEST );
+        e.set_error_message( "invalid library type" );
+        return tl::unexpected( e );
+    }
+
+    LIBRARY_TABLE_SCOPE scope = FromProtoEnum<LIBRARY_TABLE_SCOPE>( aCtx.Request.scope() );
+
+    if( scope == LIBRARY_TABLE_SCOPE::UNINITIALIZED )
+    {
+        ApiResponseStatus e;
+        e.set_status( ApiStatusCode::AS_BAD_REQUEST );
+        e.set_error_message( "unknown library table scope" );
+        return tl::unexpected( e );
+    }
+
+    LIBRARY_MANAGER&                    manager = Pgm().GetLibraryManager();
+    LibraryTableResponse                response;
+    kiapi::common::types::LibraryTable* outTable = response.mutable_table();
+    outTable->set_scope( aCtx.Request.scope() );
+
+    if( scope == LIBRARY_TABLE_SCOPE::BOTH )
+    {
+        bool                  anyTable = false;
+        bool                  valid = true;
+        std::vector<wxString> errors;
+
+        for( LIBRARY_TABLE_SCOPE singleScope : { LIBRARY_TABLE_SCOPE::GLOBAL, LIBRARY_TABLE_SCOPE::PROJECT } )
+        {
+            std::optional<LIBRARY_TABLE*> table = manager.Table( tableType, singleScope );
+
+            if( !table )
+                continue;
+
+            anyTable = true;
+
+            if( !( *table )->IsOk() )
+            {
+                valid = false;
+
+                if( !( *table )->ErrorDescription().empty() )
+                    errors.emplace_back( ( *table )->ErrorDescription() );
+            }
+        }
+
+        outTable->set_valid( anyTable && valid );
+
+        if( !anyTable )
+            outTable->set_error_message( "no library tables are loaded" );
+        else if( !errors.empty() )
+            outTable->set_error_message( wxJoin( errors, '\n' ).ToUTF8() );
+    }
+    else
+    {
+        if( std::optional<LIBRARY_TABLE*> table = manager.Table( tableType, scope ) )
+        {
+            outTable->set_path( ( *table )->Path().ToUTF8() );
+            outTable->set_valid( ( *table )->IsOk() );
+
+            if( !( *table )->IsOk() && !( *table )->ErrorDescription().empty() )
+                outTable->set_error_message( ( *table )->ErrorDescription().ToUTF8() );
+        }
+        else
+        {
+            outTable->set_valid( false );
+            outTable->set_error_message( scope == LIBRARY_TABLE_SCOPE::PROJECT ? "no project is open"
+                                                                               : "library table is not loaded" );
+        }
+    }
+
+    PROJECT& project = Pgm().GetSettingsManager().Prj();
+
+    for( LIBRARY_TABLE_ROW* row : manager.Rows( tableType, scope, true ) )
+    {
+        kiapi::common::types::LibraryTableEntry* entry = response.add_rows();
+        packTableEntry( *entry, tableType, *row );
+
+        if( aCtx.Request.substituted() )
+            entry->set_uri( manager.GetFullURI( row, true, &project ).ToUTF8() );
+    }
+
+    return response;
+}
+
+
+HANDLER_RESULT<LibraryCommandStatus>
+API_HANDLER_LIBRARIES::handleAddLibraryTableEntry( const HANDLER_CONTEXT<AddLibraryTableEntry>& aCtx )
+{
+    const kiapi::common::types::LibraryTableEntry& entry = aCtx.Request.entry();
+    LIBRARY_TABLE_TYPE tableType = FromProtoEnum<LIBRARY_TABLE_TYPE, LibraryType>( entry.type() );
+
+    if( tableType == LIBRARY_TABLE_TYPE::UNINITIALIZED )
+    {
+        ApiResponseStatus e;
+        e.set_status( ApiStatusCode::AS_BAD_REQUEST );
+        e.set_error_message( "invalid library type" );
+        return tl::unexpected( e );
+    }
+
+    LIBRARY_TABLE_SCOPE scope = FromProtoEnum<LIBRARY_TABLE_SCOPE>( aCtx.Request.scope() );
+
+    if( scope != LIBRARY_TABLE_SCOPE::GLOBAL && scope != LIBRARY_TABLE_SCOPE::PROJECT )
+    {
+        ApiResponseStatus e;
+        e.set_status( ApiStatusCode::AS_BAD_REQUEST );
+        e.set_error_message( "a single library table scope is required" );
+        return tl::unexpected( e );
+    }
+
+    wxString nickname = wxString::FromUTF8( entry.nickname() );
+
+    if( nickname.IsEmpty() )
+    {
+        ApiResponseStatus e;
+        e.set_status( ApiStatusCode::AS_BAD_REQUEST );
+        e.set_error_message( "a non-empty nickname is required" );
+        return tl::unexpected( e );
+    }
+
+    if( entry.uri().empty() )
+    {
+        ApiResponseStatus e;
+        e.set_status( ApiStatusCode::AS_BAD_REQUEST );
+        e.set_error_message( "a non-empty URI is required" );
+        return tl::unexpected( e );
+    }
+
+    LIBRARY_MANAGER&              manager = Pgm().GetLibraryManager();
+    std::optional<LIBRARY_TABLE*> table = manager.Table( tableType, scope );
+
+    if( !table )
+    {
+        return makeLibraryCommandStatus( LibraryCommandStatus::LCS_ERROR,
+                                         scope == LIBRARY_TABLE_SCOPE::PROJECT
+                                                 ? wxString( "no project is open" )
+                                                 : wxString( "library table is not loaded" ) );
+    }
+
+    if( ( *table )->IsReadOnly() )
+    {
+        return makeLibraryCommandStatus( LibraryCommandStatus::LCS_READ_ONLY,
+                                         wxString::Format( "library table '%s' is read-only", ( *table )->Path() ) );
+    }
+
+    if( ( *table )->HasRow( nickname ) )
+    {
+        return makeLibraryCommandStatus( LibraryCommandStatus::LCS_ALREADY_EXISTS,
+                                         wxString::Format( "library '%s' already exists", nickname ) );
+    }
+
+    std::deque<LIBRARY_TABLE_ROW> backup = ( *table )->Rows();
+    LIBRARY_TABLE_ROW&            row = ( *table )->InsertRow();
+    row.SetNickname( nickname );
+    applyTableEntry( row, entry, true );
+
+    if( LIBRARY_RESULT<void> saved = ( *table )->Save(); !saved )
+    {
+        ( *table )->Rows() = backup;
+        return makeLibraryCommandStatus( LibraryCommandStatus::LCS_ERROR, saved.error().message );
+    }
+
+    manager.ReloadTables( scope, { tableType } );
+    return makeLibraryCommandStatus( LibraryCommandStatus::LCS_OK );
+}
+
+
+HANDLER_RESULT<LibraryCommandStatus>
+API_HANDLER_LIBRARIES::handleUpdateLibraryTableEntry( const HANDLER_CONTEXT<UpdateLibraryTableEntry>& aCtx )
+{
+    const kiapi::common::types::LibraryTableEntry& entry = aCtx.Request.entry();
+    LIBRARY_TABLE_TYPE tableType = FromProtoEnum<LIBRARY_TABLE_TYPE, LibraryType>( entry.type() );
+
+    if( tableType == LIBRARY_TABLE_TYPE::UNINITIALIZED )
+    {
+        ApiResponseStatus e;
+        e.set_status( ApiStatusCode::AS_BAD_REQUEST );
+        e.set_error_message( "invalid library type" );
+        return tl::unexpected( e );
+    }
+
+    LIBRARY_TABLE_SCOPE scope = FromProtoEnum<LIBRARY_TABLE_SCOPE>( aCtx.Request.scope() );
+
+    if( scope != LIBRARY_TABLE_SCOPE::GLOBAL && scope != LIBRARY_TABLE_SCOPE::PROJECT )
+    {
+        ApiResponseStatus e;
+        e.set_status( ApiStatusCode::AS_BAD_REQUEST );
+        e.set_error_message( "a single library table scope is required" );
+        return tl::unexpected( e );
+    }
+
+    wxString nickname = wxString::FromUTF8( entry.nickname() );
+
+    if( nickname.IsEmpty() )
+    {
+        ApiResponseStatus e;
+        e.set_status( ApiStatusCode::AS_BAD_REQUEST );
+        e.set_error_message( "a non-empty nickname is required" );
+        return tl::unexpected( e );
+    }
+
+    if( entry.uri().empty() )
+    {
+        ApiResponseStatus e;
+        e.set_status( ApiStatusCode::AS_BAD_REQUEST );
+        e.set_error_message( "a non-empty URI is required" );
+        return tl::unexpected( e );
+    }
+
+    LIBRARY_MANAGER&              manager = Pgm().GetLibraryManager();
+    std::optional<LIBRARY_TABLE*> table = manager.Table( tableType, scope );
+
+    if( !table )
+    {
+        return makeLibraryCommandStatus( LibraryCommandStatus::LCS_ERROR,
+                                         scope == LIBRARY_TABLE_SCOPE::PROJECT
+                                                 ? wxString( "no project is open" )
+                                                 : wxString( "library table is not loaded" ) );
+    }
+
+    if( ( *table )->IsReadOnly() )
+    {
+        return makeLibraryCommandStatus( LibraryCommandStatus::LCS_READ_ONLY,
+                                         wxString::Format( "library table '%s' is read-only", ( *table )->Path() ) );
+    }
+
+    std::optional<LIBRARY_TABLE_ROW*> row = ( *table )->Row( nickname );
+
+    if( !row.has_value() )
+    {
+        return makeLibraryCommandStatus( LibraryCommandStatus::LCS_NOT_FOUND,
+                                         wxString::Format( "library '%s' not found", nickname ) );
+    }
+
+    if( ( *row )->Type() == LIBRARY_TABLE_ROW::TABLE_TYPE_NAME )
+    {
+        return makeLibraryCommandStatus( LibraryCommandStatus::LCS_ERROR,
+                                         "nested library table rows cannot be modified" );
+    }
+
+    std::deque<LIBRARY_TABLE_ROW> backup = ( *table )->Rows();
+    applyTableEntry( **row, entry, false );
+
+    if( LIBRARY_RESULT<void> saved = ( *table )->Save(); !saved )
+    {
+        ( *table )->Rows() = backup;
+        return makeLibraryCommandStatus( LibraryCommandStatus::LCS_ERROR, saved.error().message );
+    }
+
+    manager.ReloadTables( scope, { tableType } );
+    return makeLibraryCommandStatus( LibraryCommandStatus::LCS_OK );
+}
+
+
+HANDLER_RESULT<LibraryCommandStatus>
+API_HANDLER_LIBRARIES::handleDeleteLibraryTableEntry( const HANDLER_CONTEXT<DeleteLibraryTableEntry>& aCtx )
+{
+    LIBRARY_TABLE_TYPE tableType = FromProtoEnum<LIBRARY_TABLE_TYPE, LibraryType>( aCtx.Request.type() );
+
+    if( tableType == LIBRARY_TABLE_TYPE::UNINITIALIZED )
+    {
+        ApiResponseStatus e;
+        e.set_status( ApiStatusCode::AS_BAD_REQUEST );
+        e.set_error_message( "invalid library type" );
+        return tl::unexpected( e );
+    }
+
+    LIBRARY_TABLE_SCOPE scope = FromProtoEnum<LIBRARY_TABLE_SCOPE>( aCtx.Request.scope() );
+
+    if( scope != LIBRARY_TABLE_SCOPE::GLOBAL && scope != LIBRARY_TABLE_SCOPE::PROJECT )
+    {
+        ApiResponseStatus e;
+        e.set_status( ApiStatusCode::AS_BAD_REQUEST );
+        e.set_error_message( "a single library table scope is required" );
+        return tl::unexpected( e );
+    }
+
+    wxString nickname = wxString::FromUTF8( aCtx.Request.nickname() );
+
+    if( nickname.IsEmpty() )
+    {
+        ApiResponseStatus e;
+        e.set_status( ApiStatusCode::AS_BAD_REQUEST );
+        e.set_error_message( "a non-empty nickname is required" );
+        return tl::unexpected( e );
+    }
+
+    LIBRARY_MANAGER&              manager = Pgm().GetLibraryManager();
+    std::optional<LIBRARY_TABLE*> table = manager.Table( tableType, scope );
+
+    if( !table )
+    {
+        return makeLibraryCommandStatus( LibraryCommandStatus::LCS_ERROR,
+                                         scope == LIBRARY_TABLE_SCOPE::PROJECT
+                                                 ? wxString( "no project is open" )
+                                                 : wxString( "library table is not loaded" ) );
+    }
+
+    if( ( *table )->IsReadOnly() )
+    {
+        return makeLibraryCommandStatus( LibraryCommandStatus::LCS_READ_ONLY,
+                                         wxString::Format( "library table '%s' is read-only", ( *table )->Path() ) );
+    }
+
+    std::deque<LIBRARY_TABLE_ROW>& rows = ( *table )->Rows();
+
+    auto it = std::ranges::find_if( rows,
+                                    [&]( const LIBRARY_TABLE_ROW& aRow )
+                                    {
+                                        return aRow.Nickname() == nickname;
+                                    } );
+
+    if( it == rows.end() )
+    {
+        return makeLibraryCommandStatus( LibraryCommandStatus::LCS_NOT_FOUND,
+                                         wxString::Format( "library '%s' not found", nickname ) );
+    }
+
+    if( it->Type() == LIBRARY_TABLE_ROW::TABLE_TYPE_NAME )
+    {
+        return makeLibraryCommandStatus( LibraryCommandStatus::LCS_ERROR,
+                                         "nested library table rows cannot be deleted" );
+    }
+
+    std::deque<LIBRARY_TABLE_ROW> backup = rows;
+    rows.erase( it );
+
+    if( LIBRARY_RESULT<void> saved = ( *table )->Save(); !saved )
+    {
+        ( *table )->Rows() = backup;
+        return makeLibraryCommandStatus( LibraryCommandStatus::LCS_ERROR, saved.error().message );
+    }
+
+    manager.ReloadTables( scope, { tableType } );
+    return makeLibraryCommandStatus( LibraryCommandStatus::LCS_OK );
 }
 
 

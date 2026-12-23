@@ -34,6 +34,8 @@
 #include <api/board/board_rules.pb.h>
 #include <api/board/board_types.pb.h>
 #include <api/common/commands/annotation_commands.pb.h>
+#include <api/common/commands/library_commands.pb.h>
+#include <api/common/types/library_types.pb.h>
 #include <api/internal/annotation.pb.h>
 #include <api/schematic/schematic_types.pb.h>
 #include <pcb_field.h>
@@ -1152,6 +1154,122 @@ BOOST_FIXTURE_TEST_CASE( AnnotationRoundTrip, API_SERVER_E2E_FIXTURE )
     BOOST_REQUIRE( Client().SendCommand( internalRequest, &response ) );
     BOOST_CHECK_EQUAL( response.status().status(), kiapi::common::AS_UNHANDLED );
 }
+
+BOOST_FIXTURE_TEST_CASE( LibraryTableEntries, API_SERVER_E2E_FIXTURE )
+{
+    BOOST_REQUIRE_MESSAGE( Start(), LastError() );
+
+    TEMP_KITCHEN_SINK_COPY copy;
+    wxString                error;
+    BOOST_REQUIRE_MESSAGE( copy.Create( &error ), error );
+    BOOST_REQUIRE_MESSAGE( Client().OpenDocument( copy.BoardPath() ), Client().LastError() );
+
+    using namespace kiapi::common::commands;
+    using namespace kiapi::common::types;
+
+    auto sendCommand = [&]( const auto& aRequest ) -> kiapi::common::ApiResponse
+    {
+        kiapi::common::ApiResponse reply;
+        BOOST_REQUIRE_MESSAGE( Client().SendCommand( aRequest, &reply ), Client().LastError() );
+        return reply;
+    };
+
+    auto sendTableCommand = [&]( const auto& aRequest ) -> LibraryCommandStatus
+    {
+        kiapi::common::ApiResponse reply = sendCommand( aRequest );
+        BOOST_REQUIRE_EQUAL( reply.status().status(), kiapi::common::AS_OK );
+
+        LibraryCommandStatus status;
+        BOOST_REQUIRE( reply.message().UnpackTo( &status ) );
+        return status;
+    };
+
+    auto getTable = [&]( LibraryType aType, LibraryTableScope aScope ) -> LibraryTableResponse
+    {
+        GetLibraryTable request;
+        request.set_type( aType );
+        request.set_scope( aScope );
+
+        kiapi::common::ApiResponse reply = sendCommand( request );
+        BOOST_REQUIRE_EQUAL( reply.status().status(), kiapi::common::AS_OK );
+
+        LibraryTableResponse response;
+        BOOST_REQUIRE( reply.message().UnpackTo( &response ) );
+        return response;
+    };
+
+    LibraryTableResponse table = getTable( LT_FOOTPRINT, LTS_PROJECT );
+    BOOST_CHECK( table.table().valid() );
+    BOOST_CHECK( table.table().path().ends_with( "fp-lib-table" ) );
+    BOOST_CHECK_EQUAL( table.rows_size(), 0 );
+
+    LibraryTableEntry entry;
+    entry.set_nickname( "ApiTestLib" );
+    entry.set_uri( "${KIPRJMOD}/ApiTestLib.pretty" );
+    entry.set_type( LT_FOOTPRINT );
+    entry.set_scope( LTS_PROJECT );
+    entry.set_description( "Created by API test" );
+
+    AddLibraryTableEntry add;
+    *add.mutable_entry() = entry;
+    add.set_scope( LTS_PROJECT );
+    BOOST_CHECK_EQUAL( sendTableCommand( add ).code(), LibraryCommandStatus::LCS_OK );
+
+    table = getTable( LT_FOOTPRINT, LTS_PROJECT );
+    BOOST_REQUIRE_EQUAL( table.rows_size(), 1 );
+    BOOST_CHECK_EQUAL( table.rows( 0 ).nickname(), "ApiTestLib" );
+    BOOST_CHECK_EQUAL( table.rows( 0 ).uri(), "${KIPRJMOD}/ApiTestLib.pretty" );
+    BOOST_CHECK_EQUAL( table.rows( 0 ).description(), "Created by API test" );
+    BOOST_CHECK_EQUAL( table.rows( 0 ).plugin_type(), "KiCad" );
+    BOOST_CHECK_EQUAL( table.rows( 0 ).scope(), LTS_PROJECT );
+
+    BOOST_CHECK_EQUAL( sendTableCommand( add ).code(), LibraryCommandStatus::LCS_ALREADY_EXISTS );
+
+    LibraryTableEntry updated = entry;
+    updated.set_description( "Updated description" );
+    updated.set_disabled( true );
+    updated.set_hidden( true );
+    ( *updated.mutable_options() )["key"] = "value";
+
+    UpdateLibraryTableEntry update;
+    *update.mutable_entry() = updated;
+    update.set_scope( LTS_PROJECT );
+    BOOST_CHECK_EQUAL( sendTableCommand( update ).code(), LibraryCommandStatus::LCS_OK );
+
+    table = getTable( LT_FOOTPRINT, LTS_PROJECT );
+    BOOST_REQUIRE_EQUAL( table.rows_size(), 1 );
+    BOOST_CHECK_EQUAL( table.rows( 0 ).description(), "Updated description" );
+    BOOST_CHECK( table.rows( 0 ).disabled() );
+    BOOST_CHECK( table.rows( 0 ).hidden() );
+    BOOST_CHECK_EQUAL( table.rows( 0 ).options().at( "key" ), "value" );
+    BOOST_CHECK_EQUAL( table.rows( 0 ).plugin_type(), "KiCad" );
+
+    wxFileName tableFile( wxString::FromUTF8( table.table().path() ) );
+    BOOST_CHECK( tableFile.FileExists() );
+
+    LibraryTableEntry unknown = entry;
+    unknown.set_nickname( "MissingLib" );
+
+    UpdateLibraryTableEntry updateUnknown;
+    *updateUnknown.mutable_entry() = unknown;
+    updateUnknown.set_scope( LTS_PROJECT );
+    BOOST_CHECK_EQUAL( sendTableCommand( updateUnknown ).code(), LibraryCommandStatus::LCS_NOT_FOUND );
+
+    AddLibraryTableEntry addBoth = add;
+    addBoth.set_scope( LTS_BOTH );
+    BOOST_CHECK_EQUAL( sendCommand( addBoth ).status().status(), kiapi::common::AS_BAD_REQUEST );
+
+    DeleteLibraryTableEntry del;
+    del.set_type( LT_FOOTPRINT );
+    del.set_nickname( "ApiTestLib" );
+    del.set_scope( LTS_PROJECT );
+    BOOST_CHECK_EQUAL( sendTableCommand( del ).code(), LibraryCommandStatus::LCS_OK );
+
+    table = getTable( LT_FOOTPRINT, LTS_PROJECT );
+    BOOST_CHECK_EQUAL( table.rows_size(), 0 );
+    BOOST_CHECK_EQUAL( sendTableCommand( del ).code(), LibraryCommandStatus::LCS_NOT_FOUND );
+}
+
 
 BOOST_AUTO_TEST_SUITE_END()
 

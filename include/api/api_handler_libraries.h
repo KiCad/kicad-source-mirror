@@ -66,6 +66,18 @@ protected:
     HANDLER_RESULT<kiapi::common::commands::LibraryStatusResponse>
     handleGetLibraryStatuses( const HANDLER_CONTEXT<kiapi::common::commands::GetLibraryStatuses>& aCtx );
 
+    HANDLER_RESULT<kiapi::common::commands::LibraryTableResponse>
+    handleGetLibraryTable( const HANDLER_CONTEXT<kiapi::common::commands::GetLibraryTable>& aCtx );
+
+    HANDLER_RESULT<kiapi::common::types::LibraryCommandStatus>
+    handleAddLibraryTableEntry( const HANDLER_CONTEXT<kiapi::common::commands::AddLibraryTableEntry>& aCtx );
+
+    HANDLER_RESULT<kiapi::common::types::LibraryCommandStatus>
+    handleUpdateLibraryTableEntry( const HANDLER_CONTEXT<kiapi::common::commands::UpdateLibraryTableEntry>& aCtx );
+
+    HANDLER_RESULT<kiapi::common::types::LibraryCommandStatus>
+    handleDeleteLibraryTableEntry( const HANDLER_CONTEXT<kiapi::common::commands::DeleteLibraryTableEntry>& aCtx );
+
     HANDLER_RESULT<kiapi::common::types::LibraryCommandStatus>
     handleReloadLibrary( const HANDLER_CONTEXT<kiapi::common::commands::ReloadLibrary>& aCtx );
 
