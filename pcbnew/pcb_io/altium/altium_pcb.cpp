@@ -7016,8 +7016,6 @@ void ALTIUM_PCB::ConvertTexts6ToBoardItemOnLayer( const ATEXT6& aElem, PCB_LAYER
 
     text->SetText( kicadText );
 
-    // Set the layer before the alignment helpers run.  HelperSetTextAlignmentAndPos measures the
-    // text via GetTextBox(), which resolves layer-dependent special strings such as ${LAYER}.
     item->SetLayer( aLayer );
 
     ConvertTexts6ToEdaTextSettings( aElem, *text );
@@ -7087,8 +7085,6 @@ void ALTIUM_PCB::ConvertTexts6ToFootprintItemOnLayer( FOOTPRINT* aFootprint, con
 
     text->SetText( kicadText );
 
-    // Set the layer before the alignment helpers run.  HelperSetTextAlignmentAndPos measures the
-    // text via GetTextBox(), which resolves layer-dependent special strings such as ${LAYER}.
     item->SetLayer( aLayer );
 
     ConvertTexts6ToEdaTextSettings( aElem, *text );
@@ -7277,19 +7273,14 @@ void ALTIUM_PCB::HelperSetTextAlignmentAndPos( const ATEXT6& aElem, EDA_TEXT* aT
         rectHeight = static_cast<int>( aElem.textbox_rect_height ) - margin * 2;
     }
 
-    // Altium auto-sizes the bounding box of a free string (non-frame text) from its own glyph
-    // rasterizer, and stores a slightly different width for otherwise identical strings placed on
-    // different layers (e.g. the copper and soldermask copies of the same label, which Altium may
-    // also give different stroke widths).  Anchoring the KiCad text to that per-record width drives
-    // the two copies apart.  Center the text on its bare glyph run instead, measured from the
-    // already-populated EDA_TEXT with the pen inflation removed, so copies that share a glyph run
-    // stay coincident regardless of stroke width.
+    // Altium grows a free string's box by the stroke on every side, but only when it drew the
+    // glyphs with its own stroke font.
     if( !aElem.isFrame )
     {
-        rectWidth = aText->GetTextBox( nullptr ).GetWidth();
+        rectWidth = aElem.textbox_rect_width;
 
-        if( KIFONT::FONT* font = aText->GetFont(); !font || font->IsStroke() )
-            rectWidth -= 3 * aText->GetEffectiveTextPenWidth();
+        if( aElem.fonttype == ALTIUM_TEXT_TYPE::STROKE )
+            rectWidth -= aElem.strokewidth * 2;
     }
 
     if( aElem.isMirrored )

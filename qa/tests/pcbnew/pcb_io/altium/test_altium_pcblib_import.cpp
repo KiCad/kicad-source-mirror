@@ -34,6 +34,7 @@
 #include <board.h>
 #include <footprint.h>
 #include <pad.h>
+#include <pcb_text.h>
 #include <zone.h>
 
 
@@ -102,5 +103,40 @@ BOOST_DATA_TEST_CASE( AltiumPcbLibImport2,
         }
     }
 }
+
+/**
+ * Regression test for https://gitlab.com/kicad/code/kicad/-/issues/26303
+ *
+ * Altium anchors a free string at the bottom left of its own glyph box and stores that box's
+ * width. The importer measured the box from KiCad's rendering instead, so a centred .Designator
+ * landed half a box away once the two measured different glyphs.
+ */
+BOOST_AUTO_TEST_CASE( CentredFreeStringKeepsAltiumPosition )
+{
+    std::string dataPath = KI_TEST::GetPcbnewTestDataDir() + "plugins/altium/issue26303/";
+
+    std::unique_ptr<FOOTPRINT> footprint =
+            altiumPlugin.FootprintLoad( dataPath + "R1R.PcbLib", wxT( "R1R" ), false, nullptr );
+    BOOST_REQUIRE( footprint );
+
+    PCB_TEXT* designator = nullptr;
+
+    for( BOARD_ITEM* item : footprint->GraphicalItems() )
+    {
+        if( item->Type() == PCB_TEXT_T && static_cast<PCB_TEXT*>( item )->GetText() == wxT( "${REFERENCE}" ) )
+        {
+            designator = static_cast<PCB_TEXT*>( item );
+        }
+    }
+
+    BOOST_REQUIRE_MESSAGE( designator, "Footprint must carry the imported .Designator string" );
+    BOOST_REQUIRE_EQUAL( designator->GetHorizJustify(), GR_TEXT_H_ALIGN_CENTER );
+
+    // Altium's box for this string runs from -2.25119mm to 2.25119mm, so its centre is the origin
+    BOOST_CHECK_MESSAGE(
+            std::abs( designator->GetTextPos().x ) <= pcbIUScale.mmToIU( 0.001 ),
+            wxString::Format( "Centred string sits %d IU off the Altium centre", designator->GetTextPos().x ) );
+}
+
 
 BOOST_AUTO_TEST_SUITE_END()
