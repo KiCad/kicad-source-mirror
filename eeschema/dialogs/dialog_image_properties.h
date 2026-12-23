@@ -42,6 +42,9 @@ public:
 private:
     bool TransferDataToWindow() override;
     bool TransferDataFromWindow() override;
+    void onWidthChanged( wxCommandEvent& aEvent );
+    void onHeightChanged( wxCommandEvent& aEvent );
+    void onScaleChanged( wxCommandEvent& aEvent );
 
 private:
     SCH_EDIT_FRAME*     m_frame;
@@ -50,6 +53,8 @@ private:
 
     UNIT_BINDER m_posX;
     UNIT_BINDER m_posY;
+    UNIT_BINDER m_width;
+    UNIT_BINDER m_height;
 };
 
 #endif

@@ -38,6 +38,12 @@ class DIALOG_IMAGE_PROPERTIES_BASE : public DIALOG_SHIM
 		wxStaticText* m_YPosLabel;
 		wxTextCtrl* m_ModPositionY;
 		wxStaticText* m_YPosUnit;
+		wxStaticText* m_HeightLabel;
+		wxTextCtrl* m_ModHeight;
+		wxStaticText* m_HeightUnit;
+		wxStaticText* m_WidthLabel;
+		wxTextCtrl* m_ModWidth;
+		wxStaticText* m_WidthUnit;
 		wxBoxSizer* m_imageSizer;
 		wxStdDialogButtonSizer* m_sdbSizerStdButtons;
 		wxButton* m_sdbSizerStdButtonsOK;
