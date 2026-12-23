@@ -79,6 +79,9 @@ protected:
     handleDeleteLibraryTableEntry( const HANDLER_CONTEXT<kiapi::common::commands::DeleteLibraryTableEntry>& aCtx );
 
     HANDLER_RESULT<kiapi::common::types::LibraryCommandStatus>
+    handleCreateLibrary( const HANDLER_CONTEXT<kiapi::common::commands::CreateLibrary>& aCtx );
+
+    HANDLER_RESULT<kiapi::common::types::LibraryCommandStatus>
     handleReloadLibrary( const HANDLER_CONTEXT<kiapi::common::commands::ReloadLibrary>& aCtx );
 
     HANDLER_RESULT<kiapi::common::types::LibraryCommandStatus>

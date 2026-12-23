@@ -1271,5 +1271,74 @@ BOOST_FIXTURE_TEST_CASE( LibraryTableEntries, API_SERVER_E2E_FIXTURE )
 }
 
 
+BOOST_FIXTURE_TEST_CASE( CreateLibraryCreatesDirectory, API_SERVER_E2E_FIXTURE )
+{
+    BOOST_REQUIRE_MESSAGE( Start(), LastError() );
+
+    TEMP_KITCHEN_SINK_COPY copy;
+    wxString                error;
+    BOOST_REQUIRE_MESSAGE( copy.Create( &error ), error );
+    BOOST_REQUIRE_MESSAGE( Client().OpenDocument( copy.BoardPath() ), Client().LastError() );
+
+    using namespace kiapi::common::commands;
+    using namespace kiapi::common::types;
+
+    auto sendCommand = [&]( const auto& aRequest ) -> kiapi::common::ApiResponse
+    {
+        kiapi::common::ApiResponse reply;
+        BOOST_REQUIRE_MESSAGE( Client().SendCommand( aRequest, &reply ), Client().LastError() );
+        return reply;
+    };
+
+    auto commandStatus = [&]( const auto& aRequest ) -> LibraryCommandStatus
+    {
+        kiapi::common::ApiResponse reply = sendCommand( aRequest );
+        BOOST_REQUIRE_EQUAL( reply.status().status(), kiapi::common::AS_OK );
+
+        LibraryCommandStatus status;
+        BOOST_REQUIRE( reply.message().UnpackTo( &status ) );
+        return status;
+    };
+
+    // Loading libraries registers the footprint adapter that CreateLibrary needs
+    LoadAllLibraries loadAll;
+    loadAll.add_type( LT_FOOTPRINT );
+    BOOST_REQUIRE_EQUAL( commandStatus( loadAll ).code(), LibraryCommandStatus::LCS_OK );
+
+    LibraryTableEntry entry;
+    entry.set_nickname( "ApiCreateLib" );
+    entry.set_uri( "${KIPRJMOD}/ApiCreateLib.pretty" );
+    entry.set_type( LT_FOOTPRINT );
+    entry.set_scope( LTS_PROJECT );
+
+    AddLibraryTableEntry add;
+    *add.mutable_entry() = entry;
+    add.set_scope( LTS_PROJECT );
+    BOOST_REQUIRE_EQUAL( commandStatus( add ).code(), LibraryCommandStatus::LCS_OK );
+
+    wxFileName boardFile( copy.BoardPath() );
+    wxFileName libDir( boardFile.GetPath() + wxFileName::GetPathSeparator() + "ApiCreateLib.pretty", wxEmptyString );
+    BOOST_REQUIRE( !libDir.DirExists() );
+
+    CreateLibrary create;
+    create.set_type( LT_FOOTPRINT );
+    create.set_scope( LTS_PROJECT );
+    create.set_nickname( "ApiCreateLib" );
+    BOOST_CHECK_EQUAL( commandStatus( create ).code(), LibraryCommandStatus::LCS_OK );
+    BOOST_CHECK( libDir.DirExists() );
+
+    // Cannot create an existing library
+    BOOST_CHECK_EQUAL( commandStatus( create ).code(), LibraryCommandStatus::LCS_ERROR );
+
+    CreateLibrary createUnknown = create;
+    createUnknown.set_nickname( "NoSuchLib" );
+    BOOST_CHECK_EQUAL( commandStatus( createUnknown ).code(), LibraryCommandStatus::LCS_NOT_FOUND );
+
+    CreateLibrary createOther = create;
+    createOther.set_nickname( "ApiCreateLib2" );
+    BOOST_CHECK_EQUAL( commandStatus( createOther ).code(), LibraryCommandStatus::LCS_NOT_FOUND );
+}
+
+
 BOOST_AUTO_TEST_SUITE_END()
 

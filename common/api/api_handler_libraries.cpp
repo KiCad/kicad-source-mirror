@@ -68,6 +68,7 @@ API_HANDLER_LIBRARIES::API_HANDLER_LIBRARIES( LIBRARY_TABLE_TYPE aType ) :
                 &API_HANDLER_LIBRARIES::handleUpdateLibraryTableEntry );
         registerHandler<DeleteLibraryTableEntry, LibraryCommandStatus>(
                 &API_HANDLER_LIBRARIES::handleDeleteLibraryTableEntry );
+        registerHandler<CreateLibrary, LibraryCommandStatus>( &API_HANDLER_LIBRARIES::handleCreateLibrary );
     }
 }
 
@@ -622,6 +623,84 @@ API_HANDLER_LIBRARIES::handleDeleteLibraryTableEntry( const HANDLER_CONTEXT<Dele
     }
 
     manager.ReloadTables( scope, { tableType } );
+    return makeLibraryCommandStatus( LibraryCommandStatus::LCS_OK );
+}
+
+
+HANDLER_RESULT<LibraryCommandStatus>
+API_HANDLER_LIBRARIES::handleCreateLibrary( const HANDLER_CONTEXT<CreateLibrary>& aCtx )
+{
+    LIBRARY_TABLE_TYPE tableType = FromProtoEnum<LIBRARY_TABLE_TYPE, LibraryType>( aCtx.Request.type() );
+
+    if( tableType == LIBRARY_TABLE_TYPE::UNINITIALIZED )
+    {
+        ApiResponseStatus e;
+        e.set_status( ApiStatusCode::AS_BAD_REQUEST );
+        e.set_error_message( "invalid library type" );
+        return tl::unexpected( e );
+    }
+
+    LIBRARY_TABLE_SCOPE scope = FromProtoEnum<LIBRARY_TABLE_SCOPE>( aCtx.Request.scope() );
+
+    if( scope != LIBRARY_TABLE_SCOPE::GLOBAL && scope != LIBRARY_TABLE_SCOPE::PROJECT )
+    {
+        ApiResponseStatus e;
+        e.set_status( ApiStatusCode::AS_BAD_REQUEST );
+        e.set_error_message( "a single library table scope is required" );
+        return tl::unexpected( e );
+    }
+
+    wxString nickname = wxString::FromUTF8( aCtx.Request.nickname() );
+
+    if( nickname.IsEmpty() )
+    {
+        ApiResponseStatus e;
+        e.set_status( ApiStatusCode::AS_BAD_REQUEST );
+        e.set_error_message( "a non-empty nickname is required" );
+        return tl::unexpected( e );
+    }
+
+    LIBRARY_MANAGER& manager = Pgm().GetLibraryManager();
+    std::optional<LIBRARY_TABLE*> table = manager.Table( tableType, scope );
+
+    if( !table )
+    {
+        return makeLibraryCommandStatus( LibraryCommandStatus::LCS_ERROR,
+                                         scope == LIBRARY_TABLE_SCOPE::PROJECT
+                                                 ? wxString( "no project is open" )
+                                                 : wxString( "library table is not loaded" ) );
+    }
+
+    std::optional<LIBRARY_TABLE_ROW*> row = ( *table )->Row( nickname );
+
+    if( !row.has_value() )
+    {
+        return makeLibraryCommandStatus( LibraryCommandStatus::LCS_NOT_FOUND,
+                                         wxString::Format( "library '%s' not found", nickname ) );
+    }
+
+    if( ( *row )->Type() == LIBRARY_TABLE_ROW::TABLE_TYPE_NAME )
+    {
+        return makeLibraryCommandStatus( LibraryCommandStatus::LCS_ERROR,
+                                         "nested library table rows cannot be created" );
+    }
+
+    std::optional<LIBRARY_MANAGER_ADAPTER*> adapter = manager.Adapter( tableType );
+
+    if( !adapter )
+    {
+        ApiResponseStatus e;
+        e.set_status( ApiStatusCode::AS_UNHANDLED );
+        return tl::unexpected( e );
+    }
+
+    if( !( *adapter )->CreateLibrary( nickname ) )
+    {
+        return makeLibraryCommandStatus( LibraryCommandStatus::LCS_ERROR,
+                                         wxString::Format( "failed to create library '%s'", nickname ) );
+    }
+
+    manager.ReloadLibraryEntry( tableType, nickname, scope );
     return makeLibraryCommandStatus( LibraryCommandStatus::LCS_OK );
 }
 
