@@ -1798,4 +1798,52 @@ BOOST_AUTO_TEST_CASE( CollideRectangleInsideArcStroke )
     }
 }
 
+// A flat arc must not read as closer than it is, even with a radius past the int range
+BOOST_AUTO_TEST_CASE( CollideNearlyFlatArc )
+{
+    const SHAPE_ARC flat( VECTOR2I( -1000000, 0 ), VECTOR2I( 0, 1 ), VECTOR2I( 1000000, 0 ), 400001 );
+
+    // Just over the clearance from the stroke, halfway along the chord from the mid point
+    BOOST_CHECK( !flat.Collide( SEG( { 499000, 300050 }, { 501000, 300050 } ), 100000 ) );
+
+    // Halfway along the chord the arc still has 3/4 of its 5682 nm height
+    const SHAPE_ARC    flatter( VECTOR2I( -5000000, 0 ), VECTOR2I( 0, 5682 ), VECTOR2I( 5000000, 0 ), 200000 );
+    const SHAPE_CIRCLE via( VECTOR2I( 2500000, 4261 + 100000 + 150000 + 300000 ), 300000 );
+    int                actual = -1;
+
+    BOOST_REQUIRE( flatter.Collide( &via, 200000, &actual ) );
+    BOOST_CHECK_LE( std::abs( actual - 150000 ), 110 );
+}
+
+
+// A radius or center past the int range must not pull the polyline off the arc
+BOOST_AUTO_TEST_CASE( ConvertNearlyFlatArcToPolylineFollowsArc )
+{
+    const SHAPE_ARC arc( VECTOR2I( -50000000, -1200000000 ), VECTOR2I( 0, -1200568255 ),
+                         VECTOR2I( 50000000, -1200000000 ), 200000 );
+    int             actualError = -1;
+
+    const SHAPE_LINE_CHAIN poly = arc.ConvertToPolyline( 5000, &actualError );
+
+    BOOST_CHECK( actualError > 0 && actualError <= 5000 );
+    BOOST_CHECK_LE( poly.SquaredDistance( arc.GetArcMid() ), SEG::Square( 5000 ) );
+}
+
+
+// The box of a flat arc must reach the point where it runs parallel to an axis
+BOOST_AUTO_TEST_CASE( NearlyFlatArcBBoxHoldsBulge )
+{
+    auto onArc =
+            []( double aAngle )
+            {
+                return VECTOR2I( KiROUND( -2.4e9 * pow( sin( aAngle / 2 ), 2 ) ), KiROUND( 1.2e9 * sin( aAngle ) ) );
+            };
+
+    // The arc crosses angle 0 at the origin, its rightmost point
+    const SHAPE_ARC arc( onArc( -0.035 ), onArc( 0.035 ), onArc( 0.105 ), 0 );
+
+    BOOST_CHECK_LE( std::abs( arc.BBox().GetRight() ), 2 );
+}
+
+
 BOOST_AUTO_TEST_SUITE_END()

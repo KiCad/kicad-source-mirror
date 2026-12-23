@@ -185,6 +185,7 @@ SHAPE_ARC::SHAPE_ARC( const SHAPE_ARC& aOther ) :
     m_bbox = aOther.m_bbox;
     m_center = aOther.m_center;
     m_radius = aOther.m_radius;
+    m_centerClamped = aOther.m_centerClamped;
 }
 
 
@@ -304,53 +305,199 @@ static bool collideClosestCandidate( const SHAPE_ARC& aArc, const std::vector<VE
 }
 
 
+bool SHAPE_ARC::isNearlyStraight() const
+{
+    // The turn at the mid point is half the arc's angle, which puts this under 180 degrees
+    return ( m_centerClamped || m_radius >= (double) std::numeric_limits<int>::max() / 2.0 )
+           && ( VECTOR2D( m_mid ) - m_start ).Dot( VECTOR2D( m_end ) - m_mid ) > 0.0;
+}
+
+
+// Chord ends are rounded to whole units, and so are the points found on them
+static constexpr double CHORD_ROUNDING = 2.0;
+
+
+// Unlike the stored radius, this does not depend on a center that is rounded and may be clamped
+// Positive for a counter-clockwise arc
+static double signedRadius( const VECTOR2D& aStart, const VECTOR2D& aMid, const VECTOR2D& aEnd )
+{
+    const VECTOR2D startToMid = aMid - aStart;
+    const VECTOR2D startToEnd = aEnd - aStart;
+    const double   cross = startToMid.Cross( startToEnd );
+
+    if( cross == 0.0 )
+        return std::numeric_limits<double>::infinity();
+
+    return startToMid.EuclideanNorm() * ( aEnd - aMid ).EuclideanNorm() * startToEnd.EuclideanNorm()
+           / ( 2.0 * cross );
+}
+
+
+static double chordBulge( double aRadius, double aChordLength )
+{
+    const double halfChordSq = aChordLength * aChordLength / 4.0;
+    return halfChordSq / ( std::abs( aRadius ) + sqrt( std::max( 0.0, aRadius * aRadius - halfChordSq ) ) );
+}
+
+
+static VECTOR2D arcPointOverChord( const VECTOR2D& aChordStart, const VECTOR2D& aChordEnd, double aSignedRadius )
+{
+    const VECTOR2D chord = aChordEnd - aChordStart;
+    const double   length = chord.EuclideanNorm();
+    const double   offset = std::copysign( chordBulge( aSignedRadius, length ) / length, -aSignedRadius );
+
+    return aChordStart + chord / 2.0 + chord.Perpendicular() * offset;
+}
+
+
+// Points where an arc under 180 degrees runs parallel to an axis, measured from its chord because
+// the center may be too far away to leave any precision
+static std::vector<VECTOR2D> axisExtremes( const VECTOR2D& aStart, const VECTOR2D& aMid, const VECTOR2D& aEnd )
+{
+    std::vector<VECTOR2D> extremes;
+    const VECTOR2D        chord = aEnd - aStart;
+    const double          length = chord.EuclideanNorm();
+    const double          radius = signedRadius( aStart, aMid, aEnd );
+
+    if( !std::isfinite( radius ) || length == 0.0 )
+        return extremes;
+
+    const double   bulge = chordBulge( radius, length );
+    const double   centerToChord = std::abs( radius ) - bulge;
+    const VECTOR2D outward = chord.Perpendicular() / std::copysign( length, -radius );
+
+    for( const VECTOR2D& axis : { VECTOR2D( 1, 0 ), VECTOR2D( -1, 0 ), VECTOR2D( 0, 1 ), VECTOR2D( 0, -1 ) } )
+    {
+        const double cosine = outward.Dot( axis );
+        const double sine = std::abs( outward.Cross( axis ) );
+
+        if( cosine <= 0.0 || sine * std::abs( radius ) >= length / 2.0 )
+            continue;
+
+        const double   height = bulge + centerToChord * sine * sine / ( 1.0 + cosine );
+        const VECTOR2D sideways = ( outward - axis * cosine ) * centerToChord;
+
+        extremes.push_back( aStart + chord / 2.0 + axis * height - sideways );
+    }
+
+    return extremes;
+}
+
+
+template <typename NEAREST>
+SHAPE_ARC::CHORD_HIT SHAPE_ARC::nearestChord( double aMaxBulge, NEAREST aNearest, double aReach ) const
+{
+    const bool   isShallow = isNearlyStraight();
+    const double radius = isShallow ? signedRadius( m_start, m_mid, m_end ) : m_radius;
+
+    std::vector<std::pair<VECTOR2D, VECTOR2D>> chords = { { m_start, m_mid }, { m_mid, m_end } };
+
+    while( true )
+    {
+        std::vector<double> distances;
+        CHORD_HIT           closest;
+
+        distances.reserve( chords.size() );
+
+        for( const auto& [chordStart, chordEnd] : chords )
+        {
+            const SEG chord( KiROUND( chordStart ), KiROUND( chordEnd ) );
+            VECTOR2I  ptChord;
+            VECTOR2I  ptOther;
+
+            distances.push_back( aNearest( chord, ptChord, ptOther ) );
+
+            if( distances.back() < closest.distance )
+            {
+                closest.distance = distances.back();
+                closest.ptArc = ptChord;
+                closest.ptOther = ptOther;
+            }
+
+            closest.bulge = std::max( closest.bulge, chordBulge( radius, ( chordEnd - chordStart ).EuclideanNorm() ) );
+        }
+
+        if( closest.bulge <= aMaxBulge || !isShallow
+            || closest.distance > aReach + ceil( closest.bulge + CHORD_ROUNDING ) )
+        {
+            return closest;
+        }
+
+        // Halving a chord quarters its bulge
+        // Only chords within two bulges of the closest can hold the closest point of the arc
+        std::vector<std::pair<VECTOR2D, VECTOR2D>> halved;
+        halved.reserve( chords.size() * 2 );
+
+        for( size_t ii = 0; ii < chords.size(); ++ii )
+        {
+            if( distances[ii] > closest.distance + 2.0 * ( closest.bulge + CHORD_ROUNDING ) )
+                continue;
+
+            const auto& [chordStart, chordEnd] = chords[ii];
+            const double bulge = chordBulge( radius, ( chordEnd - chordStart ).EuclideanNorm() );
+
+            // Uneven halves converge at different times, and a chord must not shrink to a point
+            if( bulge <= aMaxBulge )
+            {
+                halved.push_back( chords[ii] );
+                continue;
+            }
+
+            const VECTOR2D mid = arcPointOverChord( chordStart, chordEnd, radius );
+
+            halved.emplace_back( chordStart, mid );
+            halved.emplace_back( mid, chordEnd );
+        }
+
+        chords = std::move( halved );
+    }
+}
+
+
+static double distanceToSeg( const SEG& aSeg, const SEG& aChord, VECTOR2I& aPtChord, VECTOR2I& aPtSeg )
+{
+    SEG::ecoord distSq;
+
+    // Measures each candidate against the other segment
+    aChord.NearestPoints( aSeg, aPtChord, aPtSeg, distSq );
+    return std::sqrt( (double) distSq );
+}
+
+
+static double distanceToPoint( const VECTOR2I& aP, const SEG& aChord, VECTOR2I& aPtChord, VECTOR2I& aPtOther )
+{
+    aPtChord = aChord.NearestPoint( aP );
+    aPtOther = aP;
+    return aPtChord.Distance( aP );
+}
+
+
 bool SHAPE_ARC::Collide( const SEG& aSeg, int aClearance, int* aActual, VECTOR2I* aLocation ) const
 {
     VECTOR2I center = GetCenter();
-    double   radius = VECTOR2D( center - m_start ).EuclideanNorm();
+    double   radius = ( VECTOR2D( center ) - m_start ).EuclideanNorm();
 
     // CIRCLE and SHAPE_CIRCLE store radius as int.  When the radius exceeds representable range
-    // the arc stands in as its two chords, which makes this a segment to segment question.
-    if( radius >= (double) std::numeric_limits<int>::max() / 2.0 )
+    // the arc stands in as a run of chords, which makes this a segment to segment question.
+    if( radius >= (double) std::numeric_limits<int>::max() / 2.0 || isNearlyStraight() )
     {
-        const SEG chords[2] = { SEG( m_start, m_mid ), SEG( m_mid, m_end ) };
+        const CHORD_HIT hit = nearestChord( 100.0,
+                [&]( const SEG& aChord, VECTOR2I& aPtChord, VECTOR2I& aPtSeg )
+                {
+                    return distanceToSeg( aSeg, aChord, aPtChord, aPtSeg );
+                },
+                (double) aClearance + m_width / 2 );
 
-        ecoord   closestSq = std::numeric_limits<ecoord>::max();
-        ecoord   longestChordSq = 0;
-        VECTOR2I closest;
+        const int allowance = (int) ceil( hit.bulge + CHORD_ROUNDING ) + m_width / 2;
 
-        for( const SEG& chord : chords )
-        {
-            VECTOR2I ptChord;
-            VECTOR2I ptSeg;
-            ecoord   distSq;
-
-            // Measures each candidate against the other segment
-            chord.NearestPoints( aSeg, ptChord, ptSeg, distSq );
-
-            if( distSq < closestSq )
-            {
-                closestSq = distSq;
-                closest = ptChord;
-            }
-
-            longestChordSq = std::max( longestChordSq, ( chord.B - chord.A ).SquaredEuclideanNorm() );
-        }
-
-        double halfChordSq = longestChordSq / 4.0;
-        double sagitta = halfChordSq / ( radius + sqrt( std::max( 0.0, radius * radius - halfChordSq ) ) );
-
-        int    allowance = (int) ceil( sagitta ) + m_width / 2;
-        ecoord limit = (ecoord) aClearance + allowance;
-
-        if( closestSq > limit * limit )
+        if( hit.distance > (double) aClearance + allowance )
             return false;
 
         if( aActual )
-            *aActual = std::max( 0, KiROUND( std::sqrt( closestSq ) ) - allowance );
+            *aActual = std::max( 0, KiROUND( hit.distance ) - allowance );
 
         if( aLocation )
-            *aLocation = closest;
+            *aLocation = hit.ptArc;
 
         return true;
     }
@@ -463,6 +610,10 @@ void SHAPE_ARC::update_values()
     m_center = CalcArcCenter( m_start, m_mid, m_end );
     m_radius = std::sqrt( ( VECTOR2D( m_start ) - m_center ).SquaredEuclideanNorm() );
 
+    // Only a center this far out can have been clamped, which spares most arcs the exact check
+    m_centerClamped = std::max( std::abs( (double) m_center.x ), std::abs( (double) m_center.y ) ) > INT_MAX / 2
+                      && IsStraightArc( m_start, m_mid, m_end );
+
     std::vector<VECTOR2I> points;
     // Put start, mid, and end points in the point list
     points.push_back( m_start );
@@ -479,10 +630,13 @@ void SHAPE_ARC::update_values()
     int quad_angle_start = std::ceil( start_angle.AsDegrees() / 90.0 );
     int quad_angle_end = std::floor( end_angle.AsDegrees() / 90.0 );
 
-    // very large radius means the arc is similar to a segment
-    // so do not try to add more points, center cannot be handled
-    // Very large is here > INT_MAX/2
-    if( m_radius < (double)INT_MAX/2.0 )
+    // A clamped center or an oversized radius puts the quadrant points in the wrong place
+    if( isNearlyStraight() )
+    {
+        for( const VECTOR2D& extreme : axisExtremes( m_start, m_mid, m_end ) )
+            points.push_back( KiROUND( extreme ) );
+    }
+    else if( m_radius < (double)INT_MAX/2.0 )
     {
         const int radius = KiROUND( m_radius );
 
@@ -527,8 +681,21 @@ VECTOR2I SHAPE_ARC::NearestPoint( const VECTOR2I& aP ) const
 {
     const static int s_epsilon = 8;
 
-    CIRCLE   fullCircle( GetCenter(), GetRadius() );
-    VECTOR2I nearestPt = fullCircle.NearestPoint( aP );
+    const bool isChordRun = isNearlyStraight();
+    VECTOR2I   nearestPt;
+
+    if( isChordRun )
+    {
+        nearestPt = nearestChord( 1.0,
+                [&]( const SEG& aChord, VECTOR2I& aPtChord, VECTOR2I& aPtOther )
+                {
+                    return distanceToPoint( aP, aChord, aPtChord, aPtOther );
+                } ).ptArc;
+    }
+    else
+    {
+        nearestPt = CIRCLE( GetCenter(), GetRadius() ).NearestPoint( aP );
+    }
 
     if( ( nearestPt - m_start ).SquaredEuclideanNorm() <= s_epsilon )
         return m_start;
@@ -536,7 +703,7 @@ VECTOR2I SHAPE_ARC::NearestPoint( const VECTOR2I& aP ) const
     if( ( nearestPt - m_end ).SquaredEuclideanNorm() <= s_epsilon )
         return m_end;
 
-    if( sliceContainsPoint( nearestPt ) )
+    if( isChordRun || sliceContainsPoint( nearestPt ) )
         return nearestPt;
 
     if( ( aP - m_start ).SquaredEuclideanNorm() <= ( aP - m_end ).SquaredEuclideanNorm() )
@@ -568,6 +735,54 @@ bool SHAPE_ARC::NearestPoints( const SHAPE_CIRCLE& aCircle, VECTOR2I& aPtA, VECT
     }
 
     aDistSq = std::numeric_limits<int64_t>::max();
+
+    auto adjustForArcWidth =
+            [&]()
+            {
+                nudgeTowards( aPtA, aPtB, GetWidth() / 2 );
+                aDistSq = aPtA.SquaredDistance( aPtB );
+            };
+
+    if( isNearlyStraight() )
+    {
+        const CIRCLE  circle = aCircle.GetCircle();
+        const int64_t radiusSq = SEG::Square( circle.Radius );
+
+        const CHORD_HIT hit = nearestChord( 1.0,
+                [&]( const SEG& aChord, VECTOR2I& aPtChord, VECTOR2I& aPtCircle )
+                {
+                    const int64_t  startDistSq = aChord.A.SquaredDistance( circle.Center );
+                    const int64_t  endDistSq = aChord.B.SquaredDistance( circle.Center );
+                    const VECTOR2I farthest = startDistSq > endDistSq ? aChord.A : aChord.B;
+
+                    aPtChord = aChord.NearestPoint( circle.Center );
+
+                    // The distance is to the outline, which a chord inside the circle only nears at an end
+                    if( std::max( startDistSq, endDistSq ) <= radiusSq )
+                    {
+                        aPtChord = farthest;
+                    }
+                    else if( aPtChord.SquaredDistance( circle.Center ) < radiusSq )
+                    {
+                        const std::vector<VECTOR2I> crossings = circle.Intersect( aChord );
+
+                        if( !crossings.empty() )
+                            aPtChord = crossings.front();
+
+                        aPtCircle = aPtChord;
+                        return 0.0;
+                    }
+
+                    aPtCircle = circle.NearestPoint( aPtChord );
+                    return aPtChord.Distance( aPtCircle );
+                } );
+
+        aPtA = hit.ptArc;
+        aPtB = hit.ptOther;
+        aDistSq = aPtA.SquaredDistance( aPtB );
+        adjustForArcWidth();
+        return true;
+    }
 
     CIRCLE circle1( GetCenter(), GetRadius() );
     CIRCLE circle2( aCircle.GetCircle() );
@@ -601,9 +816,7 @@ bool SHAPE_ARC::NearestPoints( const SHAPE_CIRCLE& aCircle, VECTOR2I& aPtA, VECT
         }
     }
 
-    nudgeTowards( aPtA, aPtB, GetWidth() / 2 );
-    aDistSq = aPtA.SquaredDistance( aPtB );
-
+    adjustForArcWidth();
     return true;
 }
 
@@ -613,6 +826,29 @@ bool SHAPE_ARC::NearestPoints( const SEG& aSeg, VECTOR2I& aPtA, VECTOR2I& aPtB,
 {
     // Point A belongs to this arc and point B to the segment, in every case below
     aDistSq = std::numeric_limits<int64_t>::max();
+
+    auto adjustForArcWidth =
+            [&]()
+            {
+                nudgeTowards( aPtA, aPtB, GetWidth() / 2 );
+                aDistSq = aPtA.SquaredDistance( aPtB );
+            };
+
+    if( isNearlyStraight() )
+    {
+        const CHORD_HIT hit = nearestChord( 1.0,
+                [&]( const SEG& aChord, VECTOR2I& aPtChord, VECTOR2I& aPtSeg )
+                {
+                    return distanceToSeg( aSeg, aChord, aPtChord, aPtSeg );
+                } );
+
+        aPtA = hit.ptArc;
+        aPtB = hit.ptOther;
+        aDistSq = aPtA.SquaredDistance( aPtB );
+        adjustForArcWidth();
+        return true;
+    }
+
     CIRCLE circle( GetCenter(), GetRadius() );
 
     // First check for intersections on the circle
@@ -675,9 +911,7 @@ bool SHAPE_ARC::NearestPoints( const SEG& aSeg, VECTOR2I& aPtA, VECTOR2I& aPtB,
         }
     }
 
-    nudgeTowards( aPtA, aPtB, GetWidth() / 2 );
-    aDistSq = aPtA.SquaredDistance( aPtB );
-
+    adjustForArcWidth();
     return true;
 }
 
@@ -706,6 +940,44 @@ bool SHAPE_ARC::NearestPoints( const SHAPE_ARC& aArc, VECTOR2I& aPtA, VECTOR2I& 
             };
 
     aDistSq = std::numeric_limits<int64_t>::max();
+
+    if( isNearlyStraight() )
+    {
+        const SHAPE_ARC centerline( aArc, 0 );
+        const bool      otherIsStraight = aArc.isNearlyStraight();
+
+        // Concentric arcs keep every chord in play, which rules out a finer bulge
+        const CHORD_HIT hit = nearestChord( 100.0,
+                [&]( const SEG& aChord, VECTOR2I& aPtChord, VECTOR2I& aPtArc )
+                {
+                    if( !otherIsStraight )
+                    {
+                        int64_t distSq;
+
+                        centerline.NearestPoints( aChord, aPtArc, aPtChord, distSq );
+                        return std::sqrt( (double) distSq );
+                    }
+
+                    const CHORD_HIT other = aArc.nearestChord( 100.0,
+                            [&]( const SEG& aOtherChord, VECTOR2I& aPtOther, VECTOR2I& aPtThis )
+                            {
+                                return distanceToSeg( aChord, aOtherChord, aPtOther, aPtThis );
+                            } );
+
+                    aPtArc = other.ptArc;
+                    aPtChord = other.ptOther;
+                    return other.distance;
+                } );
+
+        aPtA = hit.ptArc;
+        aPtB = hit.ptOther;
+        aDistSq = aPtA.SquaredDistance( aPtB );
+        adjustForArcWidths();
+        return true;
+    }
+
+    if( aArc.isNearlyStraight() )
+        return aArc.NearestPoints( *this, aPtB, aPtA, aDistSq );
 
     VECTOR2I center1 = GetCenter();
     VECTOR2I center2 = aArc.GetCenter();
@@ -894,14 +1166,17 @@ bool SHAPE_ARC::Collide( const VECTOR2I& aP, int aClearance, int* aActual,
     double    radius = VECTOR2D( center - m_start ).EuclideanNorm();
 
     // CIRCLE stores radius as int.  When the radius exceeds representable range the arc is
-    // nearly straight, so approximate it as two segments through the midpoint.
-    if( radius >= (double) std::numeric_limits<int>::max() / 2.0 )
+    // nearly straight, so it stands in as a run of chords.
+    if( radius >= (double) std::numeric_limits<int>::max() / 2.0 || isNearlyStraight() )
     {
-        SEG seg1( m_start, m_mid );
-        SEG seg2( m_mid, m_end );
-        int dist1 = seg1.Distance( aP );
-        int dist2 = seg2.Distance( aP );
-        int dist = std::min( dist1, dist2 );
+        const CHORD_HIT hit = nearestChord( 1.0,
+                [&]( const SEG& aChord, VECTOR2I& aPtChord, VECTOR2I& aPtOther )
+                {
+                    return distanceToPoint( aP, aChord, aPtChord, aPtOther );
+                },
+                minDist );
+
+        const int dist = KiROUND( hit.distance );
 
         if( dist <= minDist )
         {
@@ -909,7 +1184,7 @@ bool SHAPE_ARC::Collide( const VECTOR2I& aP, int aClearance, int* aActual,
                 *aActual = std::max( 0, dist - m_width / 2 );
 
             if( aLocation )
-                *aLocation = ( dist1 <= dist2 ) ? seg1.NearestPoint( aP ) : seg2.NearestPoint( aP );
+                *aLocation = hit.ptArc;
 
             return true;
         }
@@ -1066,6 +1341,38 @@ const SHAPE_LINE_CHAIN SHAPE_ARC::ConvertToPolyline( int aMaxError, int* aActual
     // for a arc with small radius and large width, the difference can be significant
     double external_radius = r + ( m_width / 2.0 );
     double effectiveError;
+
+    // The segment count below needs an int radius, and the vertices need the real center
+    if( ( m_centerClamped || external_radius >= (double) std::numeric_limits<int>::max() ) && m_start != m_end )
+    {
+        const double          radius = signedRadius( m_start, m_mid, m_end );
+        std::vector<VECTOR2D> points = { m_start, m_end };
+
+        if( startToEnd.Distance( m_mid ) >= halfMaxError )
+            points.insert( points.begin() + 1, m_mid );
+
+        effectiveError = 0.0;
+        rv.Append( m_start );
+
+        for( size_t ii = 0; ii + 1 < points.size(); )
+        {
+            const double bulge = chordBulge( radius, ( points[ii + 1] - points[ii] ).EuclideanNorm() );
+
+            if( bulge > halfMaxError )
+            {
+                points.insert( points.begin() + ii + 1, arcPointOverChord( points[ii], points[ii + 1], radius ) );
+                continue;
+            }
+
+            effectiveError = std::max( effectiveError, 2.0 * bulge );
+            rv.Append( KiROUND( points[++ii] ) );
+        }
+
+        if( aActualError )
+            *aActualError = KiROUND( effectiveError );
+
+        return rv;
+    }
 
     // A zero sweep would divide by zero below, and there is no curve left to approximate anyway
     if( external_radius < halfMaxError || ca == ANGLE_0

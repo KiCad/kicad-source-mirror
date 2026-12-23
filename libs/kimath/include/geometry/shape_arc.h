@@ -21,6 +21,8 @@
 
 #pragma once
 
+#include <limits>
+
 #include <core/mirror.h>     // for FLIP_DIRECTION
 #include <geometry/shape.h>
 #include <base_units.h>
@@ -39,7 +41,8 @@ public:
     SHAPE_ARC() :
         SHAPE( SH_ARC ),
         m_width( 0 ),
-        m_radius( 0 )
+        m_radius( 0 ),
+        m_centerClamped( false )
     {};
 
     /**
@@ -336,6 +339,33 @@ private:
 
     bool sliceContainsPoint( const VECTOR2I& p ) const;
 
+    /**
+     * @return true for an arc under 180 degrees whose center or radius does not fit a CIRCLE.
+     */
+    bool isNearlyStraight() const;
+
+    struct CHORD_HIT
+    {
+        double   distance = std::numeric_limits<double>::max();
+        double   bulge = 0.0; ///< How far the arc may stand off the chord
+        VECTOR2I ptArc;
+        VECTOR2I ptOther;
+    };
+
+    /**
+     * Find the closest point of a nearly straight arc's centerline, measured on chords.
+     *
+     * The chords are halved around the closest one until they follow the arc closely enough.
+     *
+     * @param aMaxBulge is how far the arc may stand off its chords.
+     * @param aNearest takes a chord, sets the closest point on it and on the other shape, and
+     *                 returns the distance between them.
+     * @param aReach is the distance past which the result does not need to be refined.
+     */
+    template <typename NEAREST>
+    CHORD_HIT nearestChord( double aMaxBulge, NEAREST aNearest,
+                            double aReach = std::numeric_limits<double>::infinity() ) const;
+
 private:
     VECTOR2I m_start;
     VECTOR2I m_mid;
@@ -345,6 +375,7 @@ private:
     BOX2I    m_bbox;   // Calculated value
     VECTOR2I m_center; // Calculated value
     double   m_radius; // Calculated value
+    bool     m_centerClamped; // Calculated value, the real center does not fit in VECTOR2I
 };
 
 // Required for Boost Test BOOST_CHECK_EQUAL:
