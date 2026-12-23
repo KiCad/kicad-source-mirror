@@ -2055,7 +2055,7 @@ TOOL_ACTION PCB_ACTIONS::toggleNetHighlight( TOOL_ACTION_ARGS()
 TOOL_ACTION PCB_ACTIONS::highlightNetSelection( TOOL_ACTION_ARGS()
         .Name( "pcbnew.EditorControl.highlightNetSelection" )
         .Scope( AS_GLOBAL )
-        .FriendlyName( _( "Highlight Net" ) )
+        .FriendlyName( _( "Highlight Selected Nets" ) )
         .Tooltip( _( "Highlight all copper items on the selected net(s)" ) )
         .Icon( BITMAPS::net_highlight )
         .Parameter<int>( 0 ) );
