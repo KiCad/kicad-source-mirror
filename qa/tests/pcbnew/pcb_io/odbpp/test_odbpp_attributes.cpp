@@ -580,4 +580,86 @@ BOOST_AUTO_TEST_CASE( OdbBackdrillStopLayerFollowsMustCutCopper )
     BOOST_CHECK_EQUAL( checked, stopLayers.size() );
 }
 
+
+// ODB++ 8.1 defines .geometry as "the name of the padstack that created this feature", so one
+// padstack is one name across every feature it makes, and two padstacks never share a name.
+
+static std::set<std::string> odbGeometryNames( const ODB_PRODUCT& aProduct, const wxString& aLayer )
+{
+    wxString file = aProduct.LayerFile( aLayer, wxS( "features" ) );
+
+    if( file.IsEmpty() )
+        return {};
+
+    return OdbFeatureFile( fs::path( file.ToStdWstring() ) ).TextValues( ".geometry" );
+}
+
+
+BOOST_AUTO_TEST_CASE( OdbViaGeometryNameIsUniquePerDrillSpan )
+{
+    std::unique_ptr<BOARD> board = KI_TEST::RequireBoardFromPcbnewQAData( "padstacks.kicad_pcb" );
+    ODB_PRODUCT            product( ExportOdb( *board, TempDir().Path() ) );
+
+    // One drill layer is one span
+    std::map<std::string, wxString> spans;
+
+    for( const ODB_MATRIX_ROW& row : product.Matrix() )
+    {
+        if( row.m_type != wxS( "DRILL" ) )
+            continue;
+
+        for( const std::string& name : odbGeometryNames( product, row.m_name ) )
+        {
+            auto [existing, inserted] = spans.emplace( name, row.m_name );
+
+            BOOST_CHECK_MESSAGE( inserted, name << " is on drill layers " << existing->second.ToStdString() << " and "
+                                                << row.m_name.ToStdString() );
+        }
+    }
+
+    BOOST_REQUIRE_GT( spans.size(), 1 );
+}
+
+
+BOOST_AUTO_TEST_CASE( OdbViaGeometryNameIsOneNamePerPadstack )
+{
+    std::unique_ptr<BOARD>  board = KI_TEST::RequireBoardFromPcbnewQAData( "padstacks.kicad_pcb" );
+    std::vector<PCB_TRACK*> tracks( board->Tracks().begin(), board->Tracks().end() );
+    PCB_VIA*                via = nullptr;
+
+    // Only vias carry .geometry, so leaving one makes every value in the export that via's
+    for( PCB_TRACK* track : tracks )
+    {
+        if( track->Type() != PCB_VIA_T )
+            continue;
+
+        if( !via )
+        {
+            via = static_cast<PCB_VIA*>( track );
+            continue;
+        }
+
+        board->Remove( track );
+        delete track;
+    }
+
+    BOOST_REQUIRE( via );
+
+    // A land that differs per layer is what a name read per layer splits into several
+    via->Padstack().SetMode( PADSTACK::MODE::FRONT_INNER_BACK );
+    via->Padstack().SetSize( { pcbIUScale.mmToIU( 0.9 ), pcbIUScale.mmToIU( 0.9 ) }, F_Cu );
+    via->Padstack().SetSize( { pcbIUScale.mmToIU( 0.7 ), pcbIUScale.mmToIU( 0.7 ) }, PADSTACK::INNER_LAYERS );
+
+    ODB_PRODUCT           product( ExportOdb( *board, TempDir().Path() ) );
+    std::set<std::string> names;
+
+    for( const ODB_MATRIX_ROW& row : product.Matrix() )
+    {
+        std::set<std::string> layer = odbGeometryNames( product, row.m_name );
+        names.insert( layer.begin(), layer.end() );
+    }
+
+    BOOST_CHECK_EQUAL( names.size(), 1 );
+}
+
 BOOST_AUTO_TEST_SUITE_END()

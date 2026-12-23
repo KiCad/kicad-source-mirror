@@ -38,6 +38,7 @@
 #include <exporters/fab_model/fab_stackup.h>
 #include <exporters/fab_model/fab_net_names.h>
 #include <netinfo.h>
+#include <pcb_track.h>
 #include <ki_exception.h>
 #include <lset.h>
 #include <string_utils.h>
@@ -224,6 +225,69 @@ const FAB_DRILL_MODEL& PCB_IO_ODBPP::GetFabDrillModel()
 }
 
 
+bool VIA_PADSTACK_LESS::operator()( const PCB_VIA* aLeft, const PCB_VIA* aRight ) const
+{
+    // Via type is not in the padstack, and a laser drilled hole is not a drilled one
+    if( aLeft->GetViaType() != aRight->GetViaType() )
+        return aLeft->GetViaType() < aRight->GetViaType();
+
+    // A stored drill of zero comes from the netclass, and Compare reads the stored one
+    if( aLeft->GetDrillValue() != aRight->GetDrillValue() )
+        return aLeft->GetDrillValue() < aRight->GetDrillValue();
+
+    // Compare covers the span, because a via's top and bottom layers are its drill's ends
+    return PADSTACK::Compare( &aLeft->Padstack(), &aRight->Padstack() ) < 0;
+}
+
+
+static wxString viaGeometryBase( const ODB_FORMAT& aFormat, const PCB_VIA* aVia )
+{
+    wxString type;
+
+    switch( aVia->GetViaType() )
+    {
+    case VIATYPE::MICROVIA: type = wxT( "micro" ); break;
+    case VIATYPE::BLIND: type = wxT( "blind" ); break;
+    case VIATYPE::BURIED: type = wxT( "buried" ); break;
+    default: type = wxT( "through" ); break;
+    }
+
+    // The sizes use the exporter's own symbol units, so they read the same as the symbol names
+    return wxString::Format( wxT( "via_%s_%s_%s_%s-%s" ), type,
+                             ODB::SymDouble2String( aFormat, aVia->GetWidth( aVia->TopLayer() ) ),
+                             ODB::SymDouble2String( aFormat, aVia->GetDrillValue() ), LSET::Name( aVia->TopLayer() ),
+                             LSET::Name( aVia->BottomLayer() ) );
+}
+
+
+void PCB_IO_ODBPP::buildViaGeometryNames()
+{
+    for( const PCB_TRACK* track : m_board->Tracks() )
+    {
+        if( track->Type() == PCB_VIA_T )
+            m_viaGeometryNames.try_emplace( static_cast<const PCB_VIA*>( track ) );
+    }
+
+    std::vector<wxString> bases;
+
+    for( const auto& [via, name] : m_viaGeometryNames )
+        bases.push_back( ODB::GenLegalEntityName( viaGeometryBase( m_format, via ) ) );
+
+    // UniqueNames trims to the limit before it disambiguates, so a trimmed name cannot collide
+    std::vector<wxString> names = ODB::UniqueNames( bases, {}, 64 );
+    size_t                index = 0;
+
+    for( auto& [via, name] : m_viaGeometryNames )
+        name = names[index++];
+}
+
+
+const wxString& PCB_IO_ODBPP::GetViaGeometryName( const PCB_VIA* aVia ) const
+{
+    return m_viaGeometryNames.at( aVia );
+}
+
+
 void PCB_IO_ODBPP::ConfigureExport( BOARD& aBoard, const ODB_EXPORT_OPTIONS& aOptions )
 {
     m_board = &aBoard;
@@ -232,6 +296,7 @@ void PCB_IO_ODBPP::ConfigureExport( BOARD& aBoard, const ODB_EXPORT_OPTIONS& aOp
     m_plane_subnets.clear();
     m_via_trace_subnets.clear();
     m_fabDrillModel.reset();
+    m_viaGeometryNames.clear();
     m_fabStackup = std::make_unique<FAB_STACKUP>( aBoard );
 
     // A second export on this plugin starts with the default format
@@ -305,6 +370,8 @@ void PCB_IO_ODBPP::ConfigureExport( BOARD& aBoard, const ODB_EXPORT_OPTIONS& aOp
 
     if( shortNets )
         Report( _( "ODB++ fabrication data includes EDA nets for intentional shorts." ), RPT_SEVERITY_WARNING );
+
+    buildViaGeometryNames();
 }
 
 

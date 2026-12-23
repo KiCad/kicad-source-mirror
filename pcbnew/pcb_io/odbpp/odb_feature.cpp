@@ -636,9 +636,8 @@ void FEATURES_MANAGER::AddTrack( PCB_LAYER_ID aLayer, PCB_TRACK* track )
                         if( via->GetViaType() == VIATYPE::MICROVIA && m_role == ODB_LAYER_ROLE::DRILL )
                             AddSystemAttribute( feature, ODB_ATTR::VIA_TYPE::LASER );
 
-                        AddSystemAttribute(
-                                feature,
-                                ODB_ATTR::GEOMETRY{ "VIA_RoundD" + std::to_string( via->GetWidth( aLayer ) ) } );
+                        AddSystemAttribute( feature,
+                                            ODB_ATTR::GEOMETRY{ m_plugin->GetViaGeometryName( via ).ToStdString() } );
                     } );
         }
         else
@@ -654,8 +653,8 @@ void FEATURES_MANAGER::AddTrack( PCB_LAYER_ID aLayer, PCB_TRACK* track )
 
                                    AddSystemAttribute( feature, ODB_ATTR::PAD_USAGE::VIA );
                                    AddSystemAttribute(
-                                           feature, ODB_ATTR::GEOMETRY{ "VIA_RoundD"
-                                                                        + std::to_string( via->GetWidth( aLayer ) ) } );
+                                           feature,
+                                           ODB_ATTR::GEOMETRY{ m_plugin->GetViaGeometryName( via ).ToStdString() } );
                                } );
         }
     }

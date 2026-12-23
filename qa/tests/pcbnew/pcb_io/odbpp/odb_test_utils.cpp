@@ -121,6 +121,13 @@ OdbFeatureFile::OdbFeatureFile( const fs::path& aFile )
             if( space != std::string::npos )
                 m_names.emplace( line.substr( space + 1 ), line.substr( 1, space - 1 ) );
         }
+        else if( line.rfind( "&", 0 ) == 0 )
+        {
+            size_t space = line.find( ' ' );
+
+            if( space != std::string::npos )
+                m_texts.emplace( line.substr( 1, space - 1 ), line.substr( space + 1 ) );
+        }
         else if( line.rfind( "CMP ", 0 ) == 0
                  || ( line.size() > 2 && line[1] == ' '
                       && ( line[0] == 'P' || line[0] == 'L' || line[0] == 'A' || line[0] == 'S' ) ) )
@@ -198,6 +205,43 @@ size_t OdbFeatureFile::CountRecordsWithValue( const std::string& aName, const st
     }
 
     return count;
+}
+
+
+std::set<std::string> OdbFeatureFile::TextValues( const std::string& aName ) const
+{
+    std::set<std::string> values;
+
+    auto name = m_names.find( aName );
+
+    if( name == m_names.end() )
+        return values;
+
+    const std::string prefix = name->second + "=";
+
+    for( const std::string& record : m_records )
+    {
+        size_t start = record.find( ';' );
+
+        if( start == std::string::npos )
+            continue;
+
+        std::stringstream attributes( record.substr( start + 1 ) );
+        std::string       attribute;
+
+        while( std::getline( attributes, attribute, ',' ) )
+        {
+            if( attribute.rfind( prefix, 0 ) != 0 )
+                continue;
+
+            auto text = m_texts.find( attribute.substr( prefix.size() ) );
+
+            if( text != m_texts.end() )
+                values.insert( text->second );
+        }
+    }
+
+    return values;
 }
 
 

@@ -90,10 +90,13 @@ public:
     size_t CountRecordsWithFlag( const std::string& aName ) const;
     size_t CountRecordsWithInteger( const std::string& aName, int aValue ) const;
 
+    std::set<std::string> TextValues( const std::string& aName ) const;
+
 private:
     size_t CountRecordsWithValue( const std::string& aName, const std::string& aValue ) const;
 
     std::map<std::string, std::string> m_names;
+    std::map<std::string, std::string> m_texts;
     std::vector<std::string>           m_records;
 };
 
