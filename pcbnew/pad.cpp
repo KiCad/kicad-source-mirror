@@ -419,8 +419,8 @@ void PAD::Serialize( google::protobuf::Any &aContainer ) const
 
     pad.mutable_id()->set_value( m_Uuid.AsStdString() );
     kiapi::common::PackVector2( *pad.mutable_position(), GetPosition() );
-    pad.set_locked( IsLocked() ? LockedState::LS_LOCKED
-                               : LockedState::LS_UNLOCKED );
+    pad.set_locked( BOARD_ITEM::IsLocked() ? LockedState::LS_LOCKED
+                                           : LockedState::LS_UNLOCKED );
     PackNet( pad.mutable_net() );
     pad.set_number( GetNumber().ToUTF8() );
     pad.set_type( ToProtoEnum<PAD_ATTRIB, PadType>( GetAttribute() ) );
