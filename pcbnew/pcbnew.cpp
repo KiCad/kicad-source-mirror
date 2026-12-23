@@ -741,6 +741,9 @@ static struct IFACE : public KIFACE_BASE, public UNITS_PROVIDER
     bool handleOpenFootprint( const wxString& aProjectPath, const wxString& aLibIdStr, KICAD_API_SERVER* aServer,
                               wxString* aError );
 
+    bool handleCreateFootprint( const wxString& aProjectPath, const LIB_ID& aFpid, KICAD_API_SERVER* aServer,
+                                wxString* aError );
+
     void PreloadLibraries( KIWAY* aKiway ) override;
     void ProjectChanged() override;
     void CancelPreload( bool aBlock = true ) override;
@@ -1063,6 +1066,9 @@ bool IFACE::HandleApiOpenDocument( const DOCUMENT_SPEC& aSpec, KICAD_API_SERVER*
     if( aSpec.kind == DOCUMENT_SPEC::KIND::LIBID_KIND )
         return handleOpenFootprint( aSpec.path, aSpec.libId.GetUniStringLibId(), aServer, aError );
 
+    if( aSpec.kind == DOCUMENT_SPEC::KIND::CREATE_LIBID_KIND )
+        return handleCreateFootprint( aSpec.path, aSpec.libId, aServer, aError );
+
     if( aSpec.kind == DOCUMENT_SPEC::KIND::CREATE_KIND )
         return handleCreatePcb( aSpec.path, aServer, aError );
 
@@ -1271,6 +1277,93 @@ bool IFACE::handleOpenPcb( const wxString& aPath, KICAD_API_SERVER* aServer, wxS
 
     m_openHandler = std::make_unique<API_HANDLER_PCB>( m_openContext, nullptr );
     aServer->RegisterHandler( m_openHandler.get() );
+
+    return true;
+}
+
+
+bool IFACE::handleCreateFootprint( const wxString& aProjectPath, const LIB_ID& aFpid, KICAD_API_SERVER* aServer,
+                                   wxString* aError )
+{
+    wxString nickname = aFpid.GetUniStringLibNickname();
+    wxString fpName = aFpid.GetUniStringLibItemName();
+
+    if( !aFpid.IsValid() || nickname.IsEmpty() || fpName.IsEmpty() )
+    {
+        if( aError )
+            *aError = wxS( "A valid library identifier is required to create a footprint" );
+
+        return false;
+    }
+
+    SETTINGS_MANAGER& settingsManager = Pgm().GetSettingsManager();
+    PROJECT* project = &settingsManager.Prj();
+
+    if( !aProjectPath.IsEmpty() )
+    {
+        wxFileName projectPath( aProjectPath );
+        projectPath.MakeAbsolute();
+
+        if( !settingsManager.LoadProject( projectPath.GetFullPath(), true ) )
+            wxLogTrace( traceApi, "Warning: no project file found for %s", aProjectPath );
+
+        project = settingsManager.GetProject( projectPath.GetFullPath() );
+
+        if( !project )
+        {
+            if( aError )
+                *aError = wxString::Format( wxS( "Error loading project for %s" ), aProjectPath );
+
+            return false;
+        }
+    }
+
+    FOOTPRINT_LIBRARY_ADAPTER* adapter = PROJECT_PCB::FootprintLibAdapter( project );
+    std::optional<LIBRARY_TABLE_ROW*> row = adapter->GetRow( nickname );
+
+    if( !row.has_value() )
+    {
+        if( aError )
+            *aError = wxString::Format( wxS( "Library not found: %s" ), nickname );
+
+        return false;
+    }
+
+    if( ( *row )->Disabled() )
+    {
+        if( aError )
+            *aError = wxString::Format( wxS( "Library is disabled: %s" ), nickname );
+
+        return false;
+    }
+
+    adapter->LoadLibraryEntry( nickname );
+
+    if( !adapter->IsWritable( nickname ) )
+    {
+        if( aError )
+            *aError = wxString::Format( wxS( "Library is not writable: %s" ), nickname );
+
+        return false;
+    }
+
+    auto footprint = std::make_unique<FOOTPRINT>( nullptr );
+    footprint->SetFPID( aFpid );
+
+    std::shared_ptr<HEADLESS_FOOTPRINT_CONTEXT> newContext = std::make_shared<HEADLESS_FOOTPRINT_CONTEXT>(
+            std::move( footprint ), aFpid, project, GetAppSettings<FOOTPRINT_EDITOR_SETTINGS>( "fpedit" ), m_kiway );
+
+    closeFootprint( aServer );
+
+    if( !m_apiHandlerFpLibs )
+    {
+        m_apiHandlerFpLibs = std::make_unique<API_HANDLER_FP_LIBRARIES>();
+        aServer->RegisterHandler( m_apiHandlerFpLibs.get() );
+    }
+
+    m_openFpContext = std::move( newContext );
+    m_openFpHandler = std::make_unique<API_HANDLER_FOOTPRINT>( m_openFpContext, nullptr );
+    aServer->RegisterHandler( m_openFpHandler.get() );
 
     return true;
 }

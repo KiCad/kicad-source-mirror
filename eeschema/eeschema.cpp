@@ -741,6 +741,8 @@ static struct IFACE : public KIFACE_BASE, public UNITS_PROVIDER
     bool handleCreateSchematic( const wxString& aPath, KICAD_API_SERVER* aServer, wxString* aError );
     bool handleOpenSymbol( const wxString& aProjectPath, const wxString& aLibIdStr, KICAD_API_SERVER* aServer,
                            wxString* aError );
+    bool handleCreateSymbol( const wxString& aProjectPath, const LIB_ID& aLibId, KICAD_API_SERVER* aServer,
+                             wxString* aError );
     bool HandleApiCloseDocument( const DOCUMENT_SPEC& aSpec,
                                  KICAD_API_SERVER* aServer,
                                  wxString* aError ) override;
@@ -1181,6 +1183,9 @@ bool IFACE::HandleApiOpenDocument( const DOCUMENT_SPEC& aSpec,
     if( aSpec.kind == DOCUMENT_SPEC::KIND::LIBID_KIND )
         return handleOpenSymbol( aSpec.path, aSpec.libId.GetUniStringLibId(), aServer, aError );
 
+    if( aSpec.kind == DOCUMENT_SPEC::KIND::CREATE_LIBID_KIND )
+        return handleCreateSymbol( aSpec.path, aSpec.libId, aServer, aError );
+
     if( aSpec.path.IsEmpty() )
     {
         if( aError )
@@ -1268,6 +1273,100 @@ bool IFACE::HandleApiOpenDocument( const DOCUMENT_SPEC& aSpec,
 
     m_openHandler = std::make_unique<API_HANDLER_SCH>( m_openContext );
     aServer->RegisterHandler( m_openHandler.get() );
+
+    return true;
+}
+
+
+bool IFACE::handleCreateSymbol( const wxString& aProjectPath, const LIB_ID& aLibId,
+                                KICAD_API_SERVER* aServer, wxString* aError )
+{
+    wxString nickname = aLibId.GetUniStringLibNickname();
+    wxString symbolName = aLibId.GetUniStringLibItemName();
+
+    if( !aLibId.IsValid() || nickname.IsEmpty() || symbolName.IsEmpty() )
+    {
+        if( aError )
+            *aError = wxS( "A valid library identifier is required to create a symbol" );
+
+        return false;
+    }
+
+    if( m_openSymbolContext && m_openSymbolContext->IsContentModified() )
+    {
+        if( aError )
+            *aError = wxS( "The current symbol has unsaved changes; save or revert it first" );
+
+        return false;
+    }
+
+    SETTINGS_MANAGER& settingsManager = Pgm().GetSettingsManager();
+    PROJECT* project = &settingsManager.Prj();
+
+    if( !aProjectPath.IsEmpty() )
+    {
+        wxFileName projectPath( aProjectPath );
+        projectPath.MakeAbsolute();
+
+        if( !settingsManager.LoadProject( projectPath.GetFullPath(), true ) )
+            wxLogTrace( traceApi, "Warning: no project file found for %s", aProjectPath );
+
+        project = settingsManager.GetProject( projectPath.GetFullPath() );
+
+        if( !project )
+        {
+            if( aError )
+                *aError = wxString::Format( wxS( "Error loading project for %s" ), aProjectPath );
+
+            return false;
+        }
+    }
+
+    SYMBOL_LIBRARY_ADAPTER* adapter = PROJECT_SCH::SymbolLibAdapter( project );
+    std::optional<LIBRARY_TABLE_ROW*> row = adapter->GetRow( nickname );
+
+    if( !row.has_value() )
+    {
+        if( aError )
+            *aError = wxString::Format( wxS( "Library not found: %s" ), nickname );
+
+        return false;
+    }
+
+    if( ( *row )->Disabled() )
+    {
+        if( aError )
+            *aError = wxString::Format( wxS( "Library is disabled: %s" ), nickname );
+
+        return false;
+    }
+
+    adapter->LoadLibraryEntry( nickname );
+
+    if( !adapter->IsWritable( nickname ) )
+    {
+        if( aError )
+            *aError = wxString::Format( wxS( "Library is not writable: %s" ), nickname );
+
+        return false;
+    }
+
+    auto symbol = std::make_unique<LIB_SYMBOL>( symbolName );
+    symbol->SetLibId( aLibId );
+
+    closeSymbol( aServer );
+
+    if( !m_apiHandlerSchLibs )
+    {
+        m_apiHandlerSchLibs = std::make_unique<API_HANDLER_SCH_LIBRARIES>();
+        aServer->RegisterHandler( m_apiHandlerSchLibs.get() );
+    }
+
+    m_openSymbolContext = std::make_shared<HEADLESS_SYMBOL_EDITOR_CONTEXT>(
+            std::move( symbol ), aLibId, project, GetAppSettings<SYMBOL_EDITOR_SETTINGS>( "symbol_editor" ), m_kiway );
+
+    m_openSymbolHandler = std::make_unique<API_HANDLER_SYMBOL>( m_openSymbolContext, nullptr );
+    aServer->RegisterHandler( m_openSymbolHandler.get() );
 
     return true;
 }

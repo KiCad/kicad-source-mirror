@@ -1340,5 +1340,152 @@ BOOST_FIXTURE_TEST_CASE( CreateLibraryCreatesDirectory, API_SERVER_E2E_FIXTURE )
 }
 
 
+BOOST_FIXTURE_TEST_CASE( CreateLibraryDocuments, API_SERVER_E2E_FIXTURE )
+{
+    BOOST_REQUIRE_MESSAGE( Start(), LastError() );
+
+    TEMP_KITCHEN_SINK_COPY copy;
+    wxString                error;
+    BOOST_REQUIRE_MESSAGE( copy.Create( &error ), error );
+    BOOST_REQUIRE_MESSAGE( Client().OpenDocument( copy.BoardPath() ), Client().LastError() );
+
+    using kiapi::common::commands::AddLibraryTableEntry;
+    using kiapi::common::commands::CreateLibrary;
+    using kiapi::common::commands::GetOpenDocuments;
+    using kiapi::common::commands::GetOpenDocumentsResponse;
+    using kiapi::common::commands::LoadAllLibraries;
+    using kiapi::common::types::DocumentType;
+    using kiapi::common::types::LibraryCommandStatus;
+    using kiapi::common::types::LibraryTableEntry;
+    using kiapi::common::types::LT_FOOTPRINT;
+    using kiapi::common::types::LT_SYMBOL;
+    using kiapi::common::types::LTS_PROJECT;
+
+    auto commandStatus = [&]( const auto& aRequest ) -> LibraryCommandStatus
+    {
+        kiapi::common::ApiResponse reply;
+        BOOST_REQUIRE_MESSAGE( Client().SendCommand( aRequest, &reply ), Client().LastError() );
+        BOOST_REQUIRE_EQUAL( reply.status().status(), kiapi::common::AS_OK );
+
+        LibraryCommandStatus status;
+        BOOST_REQUIRE( reply.message().UnpackTo( &status ) );
+        return status;
+    };
+
+    auto addAndCreateLibrary = [&]( kiapi::common::types::LibraryType aType,
+                                    const wxString& aNickname, const wxString& aUri )
+    {
+        LibraryTableEntry entry;
+        entry.set_nickname( aNickname.ToStdString() );
+        entry.set_uri( aUri.ToStdString() );
+        entry.set_type( aType );
+        entry.set_scope( LTS_PROJECT );
+
+        AddLibraryTableEntry add;
+        *add.mutable_entry() = entry;
+        add.set_scope( LTS_PROJECT );
+        BOOST_REQUIRE_EQUAL( commandStatus( add ).code(), LibraryCommandStatus::LCS_OK );
+
+        CreateLibrary create;
+        create.set_type( aType );
+        create.set_scope( LTS_PROJECT );
+        create.set_nickname( aNickname.ToStdString() );
+        BOOST_REQUIRE_EQUAL( commandStatus( create ).code(), LibraryCommandStatus::LCS_OK );
+    };
+
+    LoadAllLibraries loadAll;
+    loadAll.add_type( LT_FOOTPRINT );
+    loadAll.add_type( LT_SYMBOL );
+    BOOST_REQUIRE_EQUAL( commandStatus( loadAll ).code(), LibraryCommandStatus::LCS_OK );
+
+    addAndCreateLibrary( LT_FOOTPRINT, "ApiFpDocLib", "${KIPRJMOD}/ApiFpDocLib.pretty" );
+    addAndCreateLibrary( LT_SYMBOL, "ApiSymDocLib", "${KIPRJMOD}/ApiSymDocLib.kicad_sym" );
+
+    kiapi::common::types::DocumentSpecifier document;
+
+    kiapi::common::types::LibraryIdentifier fpId;
+    fpId.set_library_nickname( "ApiFpDocLib" );
+    fpId.set_entry_name( "NewFp" );
+
+    BOOST_REQUIRE_MESSAGE( Client().CreateLibraryDocument( fpId, kiapi::common::types::DOCTYPE_FOOTPRINT,
+                                                          &document ),
+                           "CreateDocument footprint failed: " + Client().LastError() );
+    BOOST_CHECK_EQUAL( document.type(), kiapi::common::types::DOCTYPE_FOOTPRINT );
+    BOOST_CHECK_EQUAL( document.lib_id().library_nickname(), "ApiFpDocLib" );
+    BOOST_CHECK_EQUAL( document.lib_id().entry_name(), "NewFp" );
+
+    kiapi::common::ApiResponse response;
+    GetOpenDocuments getOpen;
+    getOpen.set_type( kiapi::common::types::DOCTYPE_FOOTPRINT );
+    BOOST_REQUIRE( Client().SendCommand( getOpen, &response ) );
+    GetOpenDocumentsResponse openDocs;
+    BOOST_REQUIRE( response.message().UnpackTo( &openDocs ) );
+    BOOST_REQUIRE_EQUAL( openDocs.documents_size(), 1 );
+    BOOST_CHECK_EQUAL( openDocs.documents( 0 ).lib_id().library_nickname(), "ApiFpDocLib" );
+    BOOST_CHECK_EQUAL( openDocs.documents( 0 ).lib_id().entry_name(), "NewFp" );
+
+    kiapi::common::types::DocumentSpecifier symbolDoc;
+    kiapi::common::types::LibraryIdentifier symId;
+    symId.set_library_nickname( "ApiSymDocLib" );
+    symId.set_entry_name( "NewSym" );
+    BOOST_REQUIRE_MESSAGE( Client().CreateLibraryDocument( symId, kiapi::common::types::DOCTYPE_SYMBOL,
+                                                          &symbolDoc ),
+                           "CreateDocument symbol failed: " + Client().LastError() );
+    BOOST_CHECK_EQUAL( symbolDoc.type(), kiapi::common::types::DOCTYPE_SYMBOL );
+    BOOST_CHECK_EQUAL( symbolDoc.lib_id().library_nickname(), "ApiSymDocLib" );
+    BOOST_CHECK_EQUAL( symbolDoc.lib_id().entry_name(), "NewSym" );
+
+    // Unknown library
+    kiapi::common::types::DocumentSpecifier badDoc;
+    kiapi::common::types::LibraryIdentifier noSuch;
+    noSuch.set_library_nickname( "NoSuchLib" );
+    noSuch.set_entry_name( "Thing" );
+    BOOST_CHECK( !Client().CreateLibraryDocument( noSuch, kiapi::common::types::DOCTYPE_FOOTPRINT, &badDoc ) );
+    BOOST_CHECK( Client().LastError().Contains( wxS( "Library not found" ) ) );
+
+    // Library items cannot be created through the file path field
+    kiapi::common::commands::CreateDocument pathRequest;
+    pathRequest.set_type( kiapi::common::types::DOCTYPE_FOOTPRINT );
+    pathRequest.set_path( "ApiFpDocLib:Another" );
+    kiapi::common::ApiResponse pathReply;
+    BOOST_REQUIRE( Client().SendCommand( pathRequest, &pathReply ) );
+    BOOST_CHECK_EQUAL( pathReply.status().status(), kiapi::common::AS_BAD_REQUEST );
+    BOOST_CHECK( pathReply.status().error_message().find( "library_id" ) != std::string::npos );
+
+    // Incomplete library_id
+    kiapi::common::types::LibraryIdentifier emptyEntry;
+    emptyEntry.set_library_nickname( "ApiFpDocLib" );
+    BOOST_CHECK( !Client().CreateLibraryDocument( emptyEntry, kiapi::common::types::DOCTYPE_FOOTPRINT, &badDoc ) );
+    BOOST_CHECK_MESSAGE( Client().LastError().Contains( wxS( "library_id" ) ),
+                         Client().LastError() );
+
+    // Library row exists but its on-disk library was never created
+    LibraryTableEntry missing;
+    missing.set_nickname( "ApiMissingLib" );
+    missing.set_uri( "${KIPRJMOD}/ApiMissingLib.pretty" );
+    missing.set_type( LT_FOOTPRINT );
+    missing.set_scope( LTS_PROJECT );
+    AddLibraryTableEntry addMissing;
+    *addMissing.mutable_entry() = missing;
+    addMissing.set_scope( LTS_PROJECT );
+    BOOST_REQUIRE_EQUAL( commandStatus( addMissing ).code(), LibraryCommandStatus::LCS_OK );
+
+    kiapi::common::types::LibraryIdentifier missingId;
+    missingId.set_library_nickname( "ApiMissingLib" );
+    missingId.set_entry_name( "Thing" );
+    BOOST_CHECK( !Client().CreateLibraryDocument( missingId, kiapi::common::types::DOCTYPE_FOOTPRINT, &badDoc ) );
+    BOOST_CHECK( Client().LastError().Contains( wxS( "not writable" ) ) );
+
+    // With no project open, creation is still attempted (global libraries only):
+    // the project-scoped library added above must no longer resolve.
+    BOOST_REQUIRE( Client().CloseAllDocuments() );
+    kiapi::common::types::LibraryIdentifier projectOnly;
+    projectOnly.set_library_nickname( "ApiFpDocLib" );
+    projectOnly.set_entry_name( "Another" );
+    BOOST_CHECK( !Client().CreateLibraryDocument( projectOnly, kiapi::common::types::DOCTYPE_FOOTPRINT, &badDoc ) );
+    BOOST_CHECK( Client().LastError().Contains( wxS( "Library not found" ) ) );
+}
+
+
 BOOST_AUTO_TEST_SUITE_END()
 

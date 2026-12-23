@@ -167,8 +167,7 @@ message SaveDocument
 }
 
 // Creates a new document (in memory; does not save to disk)
-// Currently board and schematic files can be created.  A project will be created
-// for the document if it doesn't already exist.
+// A project will be created for the board and schematic docuemnts if it doesn't already exist.
 // Will return an error if the current document is unsaved: save or revert first
 // Returns OpenDocumentResponse
 // Since: 11.0
@@ -176,5 +175,13 @@ message CreateDocument
 {
   kiapi.common.types.DocumentType type = 1;
 
-  string path = 2;
+  oneof target
+  {
+    // File path for DOCTYPE_PCB and DOCTYPE_SCHEMATIC
+    string path = 2;
+
+    // Library item for DOCTYPE_FOOTPRINT and DOCTYPE_SYMBOL.
+    // The library must already exist and be writable.
+    kiapi.common.types.LibraryIdentifier library_id = 3;
+  }
 }

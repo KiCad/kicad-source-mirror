@@ -431,12 +431,89 @@ int CLI::API_SERVER_COMMAND::doPerform( KIWAY& aKiway )
 
         // TODO could allow creating entire projects in one go
         // or expose create from template
-        if( requestType != types::DOCTYPE_PCB && requestType != types::DOCTYPE_SCHEMATIC )
+        if( requestType != types::DOCTYPE_PCB && requestType != types::DOCTYPE_SCHEMATIC
+            && requestType != types::DOCTYPE_FOOTPRINT && requestType != types::DOCTYPE_SYMBOL )
         {
             ApiResponseStatus e;
             e.set_status( ApiStatusCode::AS_UNIMPLEMENTED );
-            e.set_error_message( "Only PCB and schematic documents can be created" );
+            e.set_error_message( "Only PCB, schematic, footprint, and symbol documents can be created" );
             return tl::unexpected( e );
+        }
+
+        if( requestType == types::DOCTYPE_FOOTPRINT || requestType == types::DOCTYPE_SYMBOL )
+        {
+            if( !aRequest.has_library_id() )
+            {
+                ApiResponseStatus e;
+                e.set_status( ApiStatusCode::AS_BAD_REQUEST );
+                e.set_error_message( "CreateDocument for a footprint or symbol requires "
+                                     "library_id" );
+                return tl::unexpected( e );
+            }
+
+            LIB_ID libId( wxString::FromUTF8( aRequest.library_id().library_nickname() ),
+                          wxString::FromUTF8( aRequest.library_id().entry_name() ) );
+
+            if( libId.GetUniStringLibNickname().IsEmpty()
+                || libId.GetUniStringLibItemName().IsEmpty() )
+            {
+                ApiResponseStatus e;
+                e.set_status( ApiStatusCode::AS_BAD_REQUEST );
+                e.set_error_message( "library_id requires a non-empty library_nickname and "
+                                     "entry_name" );
+                return tl::unexpected( e );
+            }
+
+            KIFACE::DOCUMENT_SPEC spec;
+            spec.kind = KIFACE::DOCUMENT_SPEC::KIND::CREATE_LIBID_KIND;
+            spec.libId = libId;
+
+            if( openProjectPath )
+            {
+                spec.path = openProjectPath->GetFullPath();
+            }
+            else
+            {
+                PROJECT& project = Pgm().GetSettingsManager().Prj();
+
+                if( !project.IsNullProject() )
+                {
+                    spec.path = wxFileName( project.GetProjectPath(), project.GetProjectName(),
+                                            FILEEXT::ProjectFileExtension )
+                                        .GetFullPath();
+                }
+            }
+
+            KIWAY::FACE_T face = ( requestType == types::DOCTYPE_FOOTPRINT ) ? KIWAY::FACE_PCB : KIWAY::FACE_SCH;
+            wxString      error;
+
+            if( !aKiway.ProcessApiOpenDocument( face, spec, server.get(), &error ) )
+            {
+                ApiResponseStatus e;
+                e.set_status( ApiStatusCode::AS_BAD_REQUEST );
+                e.set_error_message( error.ToStdString() );
+                return tl::unexpected( e );
+            }
+
+            OPEN_DOCUMENT doc;
+            doc.type = requestType;
+            doc.libId = libId;
+
+            std::erase_if( openDocuments,
+                           [&]( const OPEN_DOCUMENT& d )
+                           {
+                               return d.type == requestType;
+                           } );
+
+            openDocuments.push_back( doc );
+
+            commands::OpenDocumentResponse response;
+            types::DocumentSpecifier*      docSpec = response.mutable_document();
+            docSpec->set_type( requestType );
+            docSpec->mutable_lib_id()->set_library_nickname( libId.GetUniStringLibNickname() );
+            docSpec->mutable_lib_id()->set_entry_name( libId.GetUniStringLibItemName() );
+
+            return response;
         }
 
         wxString inputPath = wxString::FromUTF8( aRequest.path() );
