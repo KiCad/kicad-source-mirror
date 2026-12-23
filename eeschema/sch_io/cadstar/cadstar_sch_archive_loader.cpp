@@ -405,7 +405,7 @@ void CADSTAR_SCH_ARCHIVE_LOADER::Load( SCHEMATIC* aSchematic, SCH_SHEET* aRootSh
     if( m_Schematic.m_ReuseBlocks.size() > 0 )
     {
         // TODO: implement design block importing
-        m_reporter->Report( _( "The CADSTAR design contains re-use blocks which are not curretly supported.  "
+        m_reporter->Report( _( "The CADSTAR design contains re-use blocks which are not currently supported.  "
                                "The re-use block information has been discarded during the import." ),
                             RPT_SEVERITY_WARNING );
     }
