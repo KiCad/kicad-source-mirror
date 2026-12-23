@@ -46,6 +46,7 @@
 #include <tools/drc_tool.h>
 #include <tools/generator_tool.h>
 #include <tools/zone_filler_tool.h>
+#include <tools/board_editor_control.h>
 #include <router/router_tool.h>
 #include <dialogs/dialog_move_exact.h>
 #include <zone_filler.h>
@@ -1825,14 +1826,8 @@ bool EDIT_TOOL::doMoveSelection( const TOOL_EVENT& aEvent, BOARD_COMMIT* aCommit
                 m_toolMgr->RunSynchronousAction( ACTIONS::increment, aCommit, ACTIONS::INCREMENT { 1, 0 } );
         }
         else if( ZONE_FILLER_TOOL::IsZoneFillAction( evt )
-                 || evt->IsAction( &PCB_ACTIONS::moveExact )
-                 || evt->IsAction( &PCB_ACTIONS::moveWithReference )
-                 || evt->IsAction( &PCB_ACTIONS::copyWithReference )
-                 || evt->IsAction( &PCB_ACTIONS::positionRelative )
-                 || evt->IsAction( &PCB_ACTIONS::interactiveOffsetTool )
-                 || evt->IsAction( &ACTIONS::find )
-                 || evt->IsAction( &ACTIONS::findNext )
-                 || evt->IsAction( &ACTIONS::findPrevious )
+                 || IsMoveAction( evt )
+                 || BOARD_EDITOR_CONTROL::IsFindAction( evt )
                  || evt->IsAction( &ACTIONS::redo ) )
         {
             wxBell();
@@ -1926,3 +1921,15 @@ bool EDIT_TOOL::doMoveSelection( const TOOL_EVENT& aEvent, BOARD_COMMIT* aCommit
     m_inMoveWithReference = false;
     return !restore_state;
 }
+
+
+bool EDIT_TOOL::IsMoveAction( const TOOL_EVENT* aEvent )
+{
+    return aEvent->IsAction( &PCB_ACTIONS::moveExact )
+            || aEvent->IsAction( &PCB_ACTIONS::moveWithReference )
+            || aEvent->IsAction( &PCB_ACTIONS::copyWithReference )
+            || aEvent->IsAction( &PCB_ACTIONS::positionRelative )
+            || aEvent->IsAction( &PCB_ACTIONS::interactiveOffsetTool );
+}
+
+

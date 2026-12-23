@@ -97,6 +97,9 @@
 #include <fix_board_shape.h>
 #include <view/view_controls.h>
 
+#include "board_editor_control.h"
+#include "edit_tool.h"
+
 const unsigned int DRAWING_TOOL::COORDS_PADDING = pcbIUScale.mmToIU( 20 );
 
 using SCOPED_DRAW_MODE = SCOPED_SET_RESET<DRAWING_TOOL::MODE>;
@@ -1637,7 +1640,7 @@ int DRAWING_TOOL::DrawTable( const TOOL_EVENT& aEvent )
             frame()->SetMsgPanel( table );
         }
         else if( table && (   ZONE_FILLER_TOOL::IsZoneFillAction( evt )
-                          || evt->IsAction( &ACTIONS::redo ) ) )
+                           || evt->IsAction( &ACTIONS::redo ) ) )
         {
             wxBell();
         }
@@ -2990,38 +2993,39 @@ bool DRAWING_TOOL::drawShape( const TOOL_EVENT& aTool, PCB_SHAPE** aGraphic, std
                     m_frame->GetScreen()->m_LocalOrigin = VECTOR2D( 0, 0 );
             };
 
-    auto updateGraphicToCursor = [&]( const VECTOR2I& aCursorPos, LEADER_MODE aAngleSnap )
-    {
-        VECTOR2I clampedCursorPos = aCursorPos;
+    auto updateGraphicToCursor =
+            [&]( const VECTOR2I& aCursorPos, LEADER_MODE aAngleSnap )
+            {
+                VECTOR2I clampedCursorPos = aCursorPos;
 
-        if( shape == SHAPE_T::CIRCLE || shape == SHAPE_T::ARC )
-            clampedCursorPos = getClampedRadiusEnd( twoPointMgr.GetOrigin(), aCursorPos );
-        else
-            clampedCursorPos = getClampedDifferenceEnd( twoPointMgr.GetOrigin(), aCursorPos );
+                if( shape == SHAPE_T::CIRCLE || shape == SHAPE_T::ARC )
+                    clampedCursorPos = getClampedRadiusEnd( twoPointMgr.GetOrigin(), aCursorPos );
+                else
+                    clampedCursorPos = getClampedDifferenceEnd( twoPointMgr.GetOrigin(), aCursorPos );
 
-        if( started && aAngleSnap != LEADER_MODE::DIRECT )
-        {
-            const VECTOR2I lineVector( clampedCursorPos - VECTOR2I( twoPointMgr.GetOrigin() ) );
+                if( started && aAngleSnap != LEADER_MODE::DIRECT )
+                {
+                    const VECTOR2I lineVector( clampedCursorPos - VECTOR2I( twoPointMgr.GetOrigin() ) );
 
-            VECTOR2I newEnd;
+                    VECTOR2I newEnd;
 
-            if( aAngleSnap == LEADER_MODE::DEG90 )
-                newEnd = GetVectorSnapped90( lineVector );
-            else
-                newEnd = GetVectorSnapped45( lineVector, ( shape == SHAPE_T::RECTANGLE ) );
+                    if( aAngleSnap == LEADER_MODE::DEG90 )
+                        newEnd = GetVectorSnapped90( lineVector );
+                    else
+                        newEnd = GetVectorSnapped45( lineVector, ( shape == SHAPE_T::RECTANGLE ) );
 
-            m_controls->ForceCursorPosition( true, VECTOR2I( twoPointMgr.GetEnd() ) );
-            twoPointMgr.SetEnd( twoPointMgr.GetOrigin() + newEnd );
-            twoPointMgr.SetAngleSnap( aAngleSnap );
-        }
-        else
-        {
-            twoPointMgr.SetEnd( clampedCursorPos );
-            twoPointMgr.SetAngleSnap( LEADER_MODE::DIRECT );
-        }
+                    m_controls->ForceCursorPosition( true, VECTOR2I( twoPointMgr.GetEnd() ) );
+                    twoPointMgr.SetEnd( twoPointMgr.GetOrigin() + newEnd );
+                    twoPointMgr.SetAngleSnap( aAngleSnap );
+                }
+                else
+                {
+                    twoPointMgr.SetEnd( clampedCursorPos );
+                    twoPointMgr.SetAngleSnap( LEADER_MODE::DIRECT );
+                }
 
-        updateSegmentFromGeometryMgr( twoPointMgr, graphic );
-    };
+                updateSegmentFromGeometryMgr( twoPointMgr, graphic );
+            };
 
     m_controls->ShowCursor( true );
     m_controls->ForceCursorPosition( false );
@@ -3322,6 +3326,8 @@ bool DRAWING_TOOL::drawShape( const TOOL_EVENT& aTool, PCB_SHAPE** aGraphic, std
             }
         }
         else if( started && (   evt->IsAction( &PCB_ACTIONS::doDelete )
+                             || EDIT_TOOL::IsMoveAction( evt )
+                             || BOARD_EDITOR_CONTROL::IsFindAction( evt )
                              || evt->IsAction( &ACTIONS::deleteLastPoint ) ) )
         {
             if( aCommittedGraphics && !aCommittedGraphics->empty() )
@@ -3377,6 +3383,8 @@ bool DRAWING_TOOL::drawShape( const TOOL_EVENT& aTool, PCB_SHAPE** aGraphic, std
             frame()->SetMsgPanel( graphic );
         }
         else if( started && (   ZONE_FILLER_TOOL::IsZoneFillAction( evt )
+                             || EDIT_TOOL::IsMoveAction( evt )
+                             || BOARD_EDITOR_CONTROL::IsFindAction( evt )
                              || evt->IsAction( &ACTIONS::redo ) ) )
         {
             wxBell();
@@ -3763,6 +3771,8 @@ SHAPE_DRAW_RESULT DRAWING_TOOL::drawManagedShape( const TOOL_EVENT& aTool, std::
             evt->SetPassEvent();
         }
         else if( started && (   ZONE_FILLER_TOOL::IsZoneFillAction( evt )
+                             || EDIT_TOOL::IsMoveAction( evt )
+                             || BOARD_EDITOR_CONTROL::IsFindAction( evt )
                              || evt->IsAction( &ACTIONS::redo ) ) )
         {
             wxBell();
@@ -4090,6 +4100,8 @@ int DRAWING_TOOL::DrawZone( const TOOL_EVENT& aEvent )
             polyGeomMgr.SetCursorPosition( cursorPos );
         }
         else if( started && (   ZONE_FILLER_TOOL::IsZoneFillAction( evt )
+                             || EDIT_TOOL::IsMoveAction( evt )
+                             || BOARD_EDITOR_CONTROL::IsFindAction( evt )
                              || evt->IsAction( &ACTIONS::redo ) ) )
         {
             wxBell();

@@ -160,6 +160,8 @@ public:
     int ChangeLineMode( const TOOL_EVENT& aEvent );
     int OnAngleSnapModeChanged( const TOOL_EVENT& aEvent );
 
+    static bool IsFindAction( const TOOL_EVENT* aEvent );
+
 private:
     /// How to modify a property for selected items.
     enum MODIFY_MODE { ON, OFF, TOGGLE };

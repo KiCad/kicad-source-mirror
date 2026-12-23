@@ -192,14 +192,14 @@ public:
     /**
      * A selection filter which prunes the selection to contain only items of type #PCB_FOOTPRINT_T.
      */
-    static void FootprintFilter( const VECTOR2I&, GENERAL_COLLECTOR& aCollector,
-                                 PCB_SELECTION_TOOL* sTool );
+    static void FootprintFilter( const VECTOR2I&, GENERAL_COLLECTOR& aCollector, PCB_SELECTION_TOOL* sTool );
 
     /**
      * A selection filter which prunes the selection to contain only items of type #PCB_PAD_T.
      */
-    static void PadFilter( const VECTOR2I&, GENERAL_COLLECTOR& aCollector,
-                           PCB_SELECTION_TOOL* sTool );
+    static void PadFilter( const VECTOR2I&, GENERAL_COLLECTOR& aCollector, PCB_SELECTION_TOOL* sTool );
+
+    static bool IsMoveAction( const TOOL_EVENT* aEvent );
 
 private:
     /// Set up handlers for various events.

@@ -1593,6 +1593,8 @@ int BOARD_EDITOR_CONTROL::PlaceFootprint( const TOOL_EVENT& aEvent )
             reselect = true;
         }
         else if( fp && (   ZONE_FILLER_TOOL::IsZoneFillAction( evt )
+                        || EDIT_TOOL::IsMoveAction( evt )
+                        || IsFindAction( evt )
                         || evt->IsAction( &ACTIONS::redo ) ) )
         {
             wxBell();
@@ -2375,6 +2377,14 @@ int BOARD_EDITOR_CONTROL::DrillOrigin( const TOOL_EVENT& aEvent )
     m_toolMgr->RunAction( ACTIONS::pickerTool, &aEvent );
 
     return 0;
+}
+
+
+bool BOARD_EDITOR_CONTROL::IsFindAction( const TOOL_EVENT* aEvent )
+{
+    return aEvent->IsAction( &ACTIONS::find )
+            || aEvent->IsAction( &ACTIONS::findNext )
+            || aEvent->IsAction( &ACTIONS::findPrevious );
 }
 
 
