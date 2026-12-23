@@ -1,5 +1,5 @@
 ///////////////////////////////////////////////////////////////////////////
-// C++ code generated with wxFormBuilder (version 4.2.1-0-g80c4cb6ab)
+// C++ code generated with wxFormBuilder (version 4.2.1-0-g80c4cb6)
 // http://www.wxformbuilder.org/
 //
 // PLEASE DO *NOT* EDIT THIS FILE!
@@ -116,7 +116,7 @@ PANEL_ELECTRICAL_SPACING_IPC2221_BASE::PANEL_ELECTRICAL_SPACING_IPC2221_BASE( wx
 	m_gridElectricalSpacingValues->SetDefaultCellAlignment( wxALIGN_CENTER, wxALIGN_CENTER );
 	m_electricalSpacingSizer->Add( m_gridElectricalSpacingValues, 0, wxALL, 5 );
 
-	m_stHelp = new wxStaticText( this, wxID_ANY, _("*  B1 - Internal Conductors\n*  B2 - External Conductors, uncoated, sea level to 3050 m \n*  B3 - External Conductors, uncoated, over 3050 m or a vacuum\n*  B4 - External Conductors, with permanent polymer coating (any elevation)\n*  B5 - External Conductors, with conformal (any elevation or in a vacuum)\n*  A6 - External Component lead termination, with conformal coating (any elevation or in a vacuum)\n*  A7 - External Component lead/termination, uncoated, sea level to 3050 m \n*  A8 - External Component lead/termination, uncoated, over 3050m or in a vacuum"), wxDefaultPosition, wxDefaultSize, 0 );
+	m_stHelp = new wxStaticText( this, wxID_ANY, _("*  B1 - Internal Conductors\n*  B2 - External Conductors, uncoated, sea level to 3050 m \n*  B3 - External Conductors, uncoated, over 3050 m or a vacuum\n*  B4 - External Conductors, with permanent polymer coating (any elevation)\n*  B5 - External Conductors, with conformal coating (any elevation or in a vacuum)\n*  A6 - External Component lead/termination, with conformal coating (any elevation or in a vacuum)\n*  A7 - External Component lead/termination, uncoated, sea level to 3050 m \n*  A8 - External Component lead/termination, uncoated, over 3050m or in a vacuum"), wxDefaultPosition, wxDefaultSize, 0 );
 	m_stHelp->Wrap( -1 );
 	m_electricalSpacingSizer->Add( m_stHelp, 0, wxBOTTOM|wxRIGHT|wxLEFT, 5 );
 

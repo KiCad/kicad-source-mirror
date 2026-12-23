@@ -51,8 +51,8 @@ const double copper_resistivity = 1.72e-8;
  *  B2 - External Conductors, uncoated, sea level to 3050 m
  *  B3 - External Conductors, uncoated, over 3050 m or a vacuum
  *  B4 - External Conductors, with permanent polymer coating (any elevation)
- *  B5 - External Conductors, with conformal (any elevation or in a vacuum)
- *  A6 - External Component lead termination, with conformal coating (any elevation or in a vacuum)
+ *  B5 - External Conductors, with conformal coating (any elevation or in a vacuum)
+ *  A6 - External Component lead/termination, with conformal coating (any elevation or in a vacuum)
  *  A7 - External Component lead/termination, uncoated, sea level to 3050 m
  *  A8 - External Component lead/termination, uncoated, over 3050m or in a vacuum
  */
