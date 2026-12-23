@@ -493,7 +493,44 @@ std::vector<PROPERTY_BASE*> FOOTPRINT::GetDynamicProperties() const
 
 void FOOTPRINT::Serialize( google::protobuf::Any &aContainer ) const
 {
+    Serialize( aContainer, false );
+}
+
+
+void FOOTPRINT::Serialize( google::protobuf::Any &aContainer, bool aLocalCoordinates ) const
+{
     using namespace kiapi::board;
+
+    if( aLocalCoordinates && !m_transform.IsIdentity() )
+    {
+        FOOTPRINT normalized( *this );
+
+        if( !normalized.m_transform.HasUnitScale() )
+            normalized.SetTransformScale( 1.0, 1.0 );
+
+        if( normalized.m_transform.GetTranslate() != VECTOR2I( 0, 0 ) )
+            normalized.SetPosition( VECTOR2I( 0, 0 ) );
+
+        if( !normalized.m_transform.GetRotate().IsZero() )
+            normalized.SetOrientation( ANGLE_0 );
+
+        normalized.Serialize( aContainer, false );
+
+        types::FootprintInstance message;
+
+        if( aContainer.UnpackTo( &message ) )
+        {
+            message.mutable_position()->set_x_nm( GetPosition().x );
+            message.mutable_position()->set_y_nm( GetPosition().y );
+            message.mutable_orientation()->set_value_degrees( GetOrientationDegrees() );
+
+            if( !aContainer.PackFrom( message ) )
+                wxFAIL_MSG( wxT( "Failed to pack FOOTPRINT" ) );
+        }
+
+        return;
+    }
+
     types::FootprintInstance footprint;
 
     footprint.mutable_id()->set_value( m_Uuid.AsStdString() );
@@ -824,6 +861,12 @@ bool FOOTPRINT::DeserializeDefinition( const kiapi::board::types::Footprint& aIn
 
 bool FOOTPRINT::Deserialize( const google::protobuf::Any &aContainer )
 {
+    return Deserialize( aContainer, false );
+}
+
+
+bool FOOTPRINT::Deserialize( const google::protobuf::Any &aContainer, bool aLocalCoordinates )
+{
     using namespace kiapi::board;
     types::FootprintInstance footprint;
 
@@ -831,8 +874,17 @@ bool FOOTPRINT::Deserialize( const google::protobuf::Any &aContainer )
         return false;
 
     SetUuidDirect( KIID( footprint.id().value() ) );
-    SetPosition( VECTOR2I( footprint.position().x_nm(), footprint.position().y_nm() ) );
-    SetOrientationDegrees( footprint.orientation().value_degrees() );
+
+    if( !aLocalCoordinates )
+    {
+        SetPosition( VECTOR2I( footprint.position().x_nm(), footprint.position().y_nm() ) );
+        SetOrientationDegrees( footprint.orientation().value_degrees() );
+    }
+    else
+    {
+        m_transform = TRANSFORM_TRS();
+    }
+
     SetLayer( FromProtoEnum<PCB_LAYER_ID, types::BoardLayer>( footprint.layer() ) );
     SetLocked( footprint.locked() == kiapi::common::types::LockedState::LS_LOCKED );
 
@@ -980,6 +1032,12 @@ bool FOOTPRINT::Deserialize( const google::protobuf::Any &aContainer )
             unit.m_pins.emplace_back( wxString::FromUTF8( pinNumber ) );
 
         m_unitInfo.push_back( std::move( unit ) );
+    }
+
+    if( aLocalCoordinates )
+    {
+        SetPosition( VECTOR2I( footprint.position().x_nm(), footprint.position().y_nm() ) );
+        SetOrientationDegrees( footprint.orientation().value_degrees() );
     }
 
     return true;

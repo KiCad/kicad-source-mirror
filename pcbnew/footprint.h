@@ -281,6 +281,13 @@ public:
     void Serialize( google::protobuf::Any &aContainer ) const override;
     bool Deserialize( const google::protobuf::Any &aContainer ) override;
 
+    /**
+     * Serialize or deserialize this footprint, optionally using footprint-local coordinates for
+     * the definition children and mandatory fields.
+     */
+    void Serialize( google::protobuf::Any &aContainer, bool aLocalCoordinates ) const;
+    bool Deserialize( const google::protobuf::Any &aContainer, bool aLocalCoordinates );
+
     void SerializeDefinition( kiapi::board::types::Footprint* aOutput ) const;
     bool DeserializeDefinition( const kiapi::board::types::Footprint& aInput );
 

@@ -71,16 +71,29 @@ std::unique_ptr<BOARD_ITEM> CreateGeneratorForType( const wxString& aGeneratorTy
 }
 
 
+static bool footprintLocalCoordinatesActive( const kiapi::common::API_CAPABILITY_SET& aActiveCapabilities )
+{
+    return aActiveCapabilities.contains(
+            kiapi::common::capabilities::ApiCapability::AC_FOOTPRINT_DEFINITION_LOCAL_COORDINATES );
+}
+
+
 void SerializeApiItem( const EDA_ITEM& aItem, google::protobuf::Any& aOutput,
                        const kiapi::common::API_CAPABILITY_SET& aActiveCapabilities )
 {
-    aItem.Serialize( aOutput );
+    if( const FOOTPRINT* footprint = dynamic_cast<const FOOTPRINT*>( &aItem ) )
+        footprint->Serialize( aOutput, footprintLocalCoordinatesActive( aActiveCapabilities ) );
+    else
+        aItem.Serialize( aOutput );
 }
 
 
 bool DeserializeApiItem( EDA_ITEM& aItem, const google::protobuf::Any& aInput,
                          const kiapi::common::API_CAPABILITY_SET& aActiveCapabilities )
 {
+    if( FOOTPRINT* footprint = dynamic_cast<FOOTPRINT*>( &aItem ) )
+        return footprint->Deserialize( aInput, footprintLocalCoordinatesActive( aActiveCapabilities ) );
+
     return aItem.Deserialize( aInput );
 }
 

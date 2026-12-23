@@ -27,7 +27,9 @@ const API_CAPABILITY_SET& SupportedApiCapabilities()
 {
     // Once you add a capability here, you are committing to supporting it forever.
     // Don't change the meaning or behavior of an existing capability; add a new one instead.
-    static const API_CAPABILITY_SET supported;
+    static const API_CAPABILITY_SET supported = {
+        capabilities::ApiCapability::AC_FOOTPRINT_DEFINITION_LOCAL_COORDINATES
+    };
     return supported;
 }
 
