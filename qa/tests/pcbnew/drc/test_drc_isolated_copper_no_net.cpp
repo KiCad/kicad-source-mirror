@@ -112,7 +112,7 @@ BOOST_FIXTURE_TEST_CASE( IsolatedCopperIgnoresZonesWithoutNet, DRC_ISOLATED_COPP
                     flagged.push_back( m_board->ResolveItem( aItem->GetMainItemID() ) );
             } );
 
-    bds.m_DRCEngine->RunTests( EDA_UNITS::MM, true, false );
+    bds.m_DRCEngine->RunTests( EDA_UNITS::MM, true, false, nullptr );
 
     BOOST_CHECK_EQUAL( std::count( flagged.begin(), flagged.end(), noNetZone ), 0 );
     BOOST_CHECK_EQUAL( std::count( flagged.begin(), flagged.end(), multiIslandZone ), 0 );
