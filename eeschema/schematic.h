@@ -316,6 +316,9 @@ public:
     static wxFileName TopLevelSheetFile( const TOP_LEVEL_SHEET_INFO& aSheet, const wxString& aProjectPath,
                                          bool aLegacy );
 
+    /// The listed top-level sheets this schematic did not load.
+    std::vector<TOP_LEVEL_SHEET_INFO> UnresolvedTopLevelSheets() const;
+
     /**
      * Check if a UUID names one of this schematic's top level sheets.
      *

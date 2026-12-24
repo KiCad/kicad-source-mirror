@@ -105,14 +105,10 @@ static wxString projectSchematic( const PROJECT& aProject )
     wxString dir = aProject.GetProjectPath();
     wxString ext = wxString::FromUTF8( FILEEXT::KiCadSchematicFileExtension );
 
-    for( const TOP_LEVEL_SHEET_INFO& sheet : aProject.GetProjectFile().GetTopLevelSheets() )
-    {
-        wxFileName top( sheet.filename );
-        top.MakeAbsolute( dir );
+    wxString firstSheet = aProject.GetProjectFile().FirstExistingTopLevelSheetFile();
 
-        if( top.FileExists() )
-            return top.GetFullPath();
-    }
+    if( !firstSheet.IsEmpty() )
+        return firstSheet;
 
     wxFileName schematic( dir, aProject.GetProjectName(), ext );
 

@@ -3497,6 +3497,49 @@ wxFileName SCHEMATIC::TopLevelSheetFile( const TOP_LEVEL_SHEET_INFO& aSheet, con
 }
 
 
+std::vector<TOP_LEVEL_SHEET_INFO> SCHEMATIC::UnresolvedTopLevelSheets() const
+{
+    std::vector<TOP_LEVEL_SHEET_INFO> unresolved;
+
+    if( !m_project )
+        return unresolved;
+
+    wxString           projectPath = m_project->GetProjectPath();
+    std::set<wxString> loadedFiles;
+
+    for( const SCH_SHEET* sheet : m_topLevelSheets )
+    {
+        if( !sheet->GetScreen() )
+            continue;
+
+        wxFileName loadedFn( sheet->GetScreen()->GetFileName() );
+        loadedFn.MakeAbsolute( projectPath );
+        loadedFiles.insert( loadedFn.GetFullPath() );
+    }
+
+    // What loaded is the test, not what is on disk, so a new project's first sheet counts too
+    const auto resolves = [&]( const TOP_LEVEL_SHEET_INFO& aInfo )
+    {
+        // A legacy project lists the KiCad name but keeps the file under the legacy extension
+        for( bool legacy : { false, true } )
+        {
+            if( loadedFiles.contains( TopLevelSheetFile( aInfo, projectPath, legacy ).GetFullPath() ) )
+                return true;
+        }
+
+        return false;
+    };
+
+    for( const TOP_LEVEL_SHEET_INFO& info : m_project->GetProjectFile().GetTopLevelSheets() )
+    {
+        if( !resolves( info ) )
+            unresolved.push_back( info );
+    }
+
+    return unresolved;
+}
+
+
 bool SCHEMATIC::IsTopLevelSheetUuid( const KIID& aUuid ) const
 {
     if( !m_rootSheet )

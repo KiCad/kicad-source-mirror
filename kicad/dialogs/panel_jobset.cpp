@@ -36,6 +36,7 @@
 #include <vector>
 #include <wx/dcclient.h>
 
+#include <project/project_file.h>
 #include <wildcards_and_files_ext.h>
 #include <widgets/std_bitmap_button.h>
 #include <widgets/wx_grid.h>
@@ -930,6 +931,14 @@ void PANEL_JOBSET::ensureFrameOpenForFace( KIWAY::FACE_T aFace )
 
     wxFileName fn = m_frame->Kiway().Prj().GetProjectFullName();
     fn.SetExt( extension );
+
+    if( !isPcb )
+    {
+        wxString firstSheet = m_frame->Kiway().Prj().GetProjectFile().FirstExistingTopLevelSheetFile();
+
+        if( !firstSheet.IsEmpty() )
+            fn = firstSheet;
+    }
 
     // Prevent our window from being closed during the open process
     wxEventBlocker blocker( this );

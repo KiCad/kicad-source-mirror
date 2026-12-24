@@ -2742,6 +2742,11 @@ int PCB_EDIT_FRAME::TestStandalone()
         wxEventBlocker blocker( this );
         wxFileName fn( Prj().GetProjectPath(), Prj().GetProjectName(), FILEEXT::KiCadSchematicFileExtension );
 
+        wxString firstSheet = Prj().GetProjectFile().FirstExistingTopLevelSheetFile();
+
+        if( !firstSheet.IsEmpty() )
+            fn = firstSheet;
+
         // Maybe the file hasn't been converted to the new s-expression file format so
         // see if the legacy schematic file is still in play.
         if( !fn.FileExists() )

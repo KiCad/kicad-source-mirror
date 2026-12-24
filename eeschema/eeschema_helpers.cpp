@@ -70,23 +70,6 @@ SCHEMATIC* EESCHEMA_HELPERS::LoadSchematic( const wxString& aFileName, bool aSet
 }
 
 
-static const TOP_LEVEL_SHEET_INFO* findDeclaredTopLevelSheet(
-        const std::vector<TOP_LEVEL_SHEET_INFO>& aProjectSheets, const wxString& aProjectPath,
-        const wxFileName& aFile )
-{
-    for( const TOP_LEVEL_SHEET_INFO& info : aProjectSheets )
-    {
-        wxFileName candidate( info.filename );
-        candidate.MakeAbsolute( aProjectPath );
-
-        if( candidate.SameAs( aFile ) )
-            return &info;
-    }
-
-    return nullptr;
-}
-
-
 SCHEMATIC* EESCHEMA_HELPERS::LoadSchematic( const wxString& aFileName,
                                             SCH_IO_MGR::SCH_FILE_T aFormat,
                                             bool aSetActive,
@@ -147,8 +130,7 @@ SCHEMATIC* EESCHEMA_HELPERS::LoadSchematic( const wxString& aFileName,
         const wxString                           projectDir = project->GetProjectPath();
         const std::vector<TOP_LEVEL_SHEET_INFO>& projectSheets =
                 project->GetProjectFile().GetTopLevelSheets();
-        const TOP_LEVEL_SHEET_INFO* namedSheet = findDeclaredTopLevelSheet( projectSheets,
-                                                                           projectDir, schFile );
+        const TOP_LEVEL_SHEET_INFO* namedSheet = project->GetProjectFile().FindTopLevelSheet( schFile.GetFullPath() );
         std::vector<std::unique_ptr<SCH_SHEET>> loadedSheets;
         const auto loadSheet = [&]( const wxString& aPath, bool aDeclaredRoot )
         {

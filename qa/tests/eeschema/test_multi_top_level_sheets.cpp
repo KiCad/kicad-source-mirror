@@ -22,8 +22,12 @@
  * Test suite for multiple top-level sheet functionality
  */
 
-#include <boost/test/unit_test.hpp>
+#include <qa_utils/wx_utils/unit_test_utils.h>
 
+#include <memory>
+
+#include <eeschema_helpers.h>
+#include <locale_io.h>
 #include <sch_sheet.h>
 #include <sch_screen.h>
 #include <schematic.h>
@@ -188,6 +192,46 @@ BOOST_AUTO_TEST_CASE( TestTopLevelSheetInfoSerialization )
     // Test inequality
     TOP_LEVEL_SHEET_INFO info3( KIID(), "OtherSheet", "other_sheet.kicad_sch" );
     BOOST_CHECK( info1 != info3 );
+}
+
+// Regression test for https://gitlab.com/kicad/code/kicad/-/issues/26231: three top-level sheets,
+// none named after the project, the middle one missing. Two loading proves the list was read.
+BOOST_AUTO_TEST_CASE( TestMissingTopLevelSheetIsReported )
+{
+    LOCALE_IO dummy;
+
+    wxString dataDir = wxString::FromUTF8( KI_TEST::GetEeschemaTestDataDir() ) + wxS( "issue26231/" );
+    wxString proPath = dataDir + wxS( "issue26231.kicad_pro" );
+
+    // The project is named after none of its sheets, so the loader has to be handed it
+    SETTINGS_MANAGER& mgr = Pgm().GetSettingsManager();
+    BOOST_REQUIRE( mgr.LoadProject( proPath, false ) );
+    PROJECT* project = mgr.GetProject( proPath );
+    BOOST_REQUIRE( project != nullptr );
+
+    // The schematic has to die before the project it points at
+    {
+        std::unique_ptr<SCHEMATIC> sch( EESCHEMA_HELPERS::LoadSchematic(
+                dataDir + wxS( "page1.kicad_sch" ), SCH_IO_MGR::SCH_KICAD, false, false, project ) );
+        BOOST_REQUIRE( sch != nullptr );
+
+        std::vector<TOP_LEVEL_SHEET_INFO> loaded = sch->TopLevelSheetInfos();
+        BOOST_REQUIRE_EQUAL( loaded.size(), 2u );
+        BOOST_CHECK_EQUAL( loaded[0].filename, "page1.kicad_sch" );
+        BOOST_CHECK_EQUAL( loaded[1].filename, "page3.kicad_sch" );
+
+        std::vector<TOP_LEVEL_SHEET_INFO> unresolved = sch->UnresolvedTopLevelSheets();
+        BOOST_REQUIRE_EQUAL( unresolved.size(), 1u );
+        BOOST_CHECK_EQUAL( unresolved[0].filename, "page2.kicad_sch" );
+    }
+
+    // The project's own list names the sheet to start at, and knows which files it holds
+    const PROJECT_FILE& projectFile = project->GetProjectFile();
+    BOOST_CHECK( projectFile.FirstExistingTopLevelSheetFile().EndsWith( "page1.kicad_sch" ) );
+    BOOST_CHECK( projectFile.FindTopLevelSheet( dataDir + wxS( "page3.kicad_sch" ) ) != nullptr );
+    BOOST_CHECK( projectFile.FindTopLevelSheet( dataDir + wxS( "other.kicad_sch" ) ) == nullptr );
+
+    mgr.UnloadProject( project, false );
 }
 
 BOOST_AUTO_TEST_SUITE_END()

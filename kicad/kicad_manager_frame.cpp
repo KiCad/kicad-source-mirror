@@ -668,10 +668,21 @@ const wxString KICAD_MANAGER_FRAME::GetProjectFileName() const
 
 const wxString KICAD_MANAGER_FRAME::SchFileName()
 {
-   wxFileName   fn( GetProjectFileName() );
+    const wxString projectFile = GetProjectFileName();
+    wxFileName     fn( projectFile );
 
-   fn.SetExt( FILEEXT::KiCadSchematicFileExtension );
-   return fn.GetFullPath();
+    fn.SetExt( FILEEXT::KiCadSchematicFileExtension );
+
+    // A multi-root project need not name a sheet after itself, so its list says where to start
+    if( !projectFile.IsEmpty() )
+    {
+        wxString firstSheet = Prj().GetProjectFile().FirstExistingTopLevelSheetFile();
+
+        if( !firstSheet.IsEmpty() )
+            return firstSheet;
+    }
+
+    return fn.GetFullPath();
 }
 
 
