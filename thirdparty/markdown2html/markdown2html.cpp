@@ -46,6 +46,10 @@ void ConvertMarkdown2Html( const wxString& aMarkdownInput, wxString& aHtmlOutput
     std::string out( (char*)ob->data, ob->size );
     aHtmlOutput = From_UTF8( out.data() );
 
+    // Add border to tables for better readability
+    aHtmlOutput.Replace( wxS( "<table>" ),
+                         wxS( "<table border=\"1\" cellspacing=\"0\">" ) );
+
     /* cleanup */
     bufrelease( ob );
 
