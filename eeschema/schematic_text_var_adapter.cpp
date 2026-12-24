@@ -167,6 +167,9 @@ std::set<SCH_SCREEN*> SCHEMATIC_TEXT_VAR_ADAPTER::hierarchyScreens() const
 {
     std::set<SCH_SCREEN*> screens;
 
+    if( !m_schematic.HasHierarchy() )
+        return screens;
+
     for( const SCH_SHEET_PATH& path : m_schematic.Hierarchy() )
     {
         if( SCH_SCREEN* screen = path.LastScreen() )
@@ -240,13 +243,13 @@ std::vector<TEXT_VAR_REF_KEY> SCHEMATIC_TEXT_VAR_ADAPTER::ExtractSourceKeys( EDA
                 addKey( path.AsString() );
             };
 
-    const SCH_SHEET_LIST& hierarchy = m_schematic.Hierarchy();
-
-    if( hierarchy.empty() )
+    if( !m_schematic.HasHierarchy() )
     {
         addInstance( m_schematic.CurrentSheet() );
         return out;
     }
+
+    const SCH_SHEET_LIST& hierarchy = m_schematic.Hierarchy();
 
     // GetRef falls back to the REFERENCE field on paths that are not instances of this
     // symbol, so only visit paths that actually show the symbol's screen
