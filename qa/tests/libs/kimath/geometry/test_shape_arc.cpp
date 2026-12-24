@@ -1858,4 +1858,17 @@ BOOST_AUTO_TEST_CASE( CollideArcWithArcKeepsClosestGap )
 }
 
 
+// An arc whose ends meet is a full ring, not a dot where they meet
+BOOST_AUTO_TEST_CASE( TransformClosedArcToPolygon )
+{
+    SHAPE_POLY_SET buffer;
+
+    TransformArcToPolygon( buffer, VECTOR2I( 1000000, 0 ), VECTOR2I( -1000000, 0 ), VECTOR2I( 1000000, 0 ), 200000,
+                           1000, ERROR_INSIDE );
+
+    BOOST_CHECK( buffer.Contains( VECTOR2I( 0, 1000000 ) ) );
+    BOOST_CHECK( !buffer.Contains( VECTOR2I( 0, 0 ) ) );
+}
+
+
 BOOST_AUTO_TEST_SUITE_END()

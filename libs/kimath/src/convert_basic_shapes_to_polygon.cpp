@@ -695,6 +695,15 @@ void TransformArcToPolygon( SHAPE_POLY_SET& aBuffer, const VECTOR2I& aStart, con
         return;
     }
 
+    // Coincident ends leave no chord, and CalcArcCenter() reads them as a full turn
+    if( ( VECTOR2L( aEnd ) - aStart ).SquaredEuclideanNorm() < 4 )
+    {
+        const VECTOR2I center = CalcArcCenter( aStart, aMid, aEnd );
+
+        TransformRingToPolygon( aBuffer, center, KiROUND( aStart.Distance( center ) ), aWidth, aError, aErrorLoc );
+        return;
+    }
+
     // Determine arc direction using cross product. For consistent polygon winding,
     // ensure we always process a CCW arc by swapping endpoints if needed.
     VECTOR2I startToMid = aMid - aStart;
