@@ -1833,20 +1833,36 @@ bool KICAD_MANAGER_FRAME::OpenLibraryPart( FRAME_T aEditor, const LIB_ID& aId )
 }
 
 
-/**
- * Scan a schematic file hierarchy to collect all sheet file paths.
- *
- * This performs a lightweight text scan of schematic files to find sheet references
- * without fully loading the schematic. Used to determine if a file is part of the
- * project hierarchy before deciding how to open it.
- *
- * @param aRootSchematic Full path to the root schematic file
- * @param aSheetFiles Set to populate with all schematic file paths in the hierarchy
- */
-static void ScanSchematicHierarchy( const wxString& aRootSchematic,
-                                    std::set<wxString>& aSheetFiles )
+/// A symlinked directory spells a new path at each level, so depth is what ends the walk
+static constexpr int MAX_SHEET_DEPTH = 100;
+
+
+static wxString unescapeSexprString( const wxString& aText )
 {
-    if( aSheetFiles.count( aRootSchematic ) )
+    wxString out;
+    out.reserve( aText.length() );
+
+    for( size_t ii = 0; ii < aText.length(); ++ii )
+    {
+        if( aText[ii] == '\\' && ii + 1 < aText.length() )
+            ++ii;
+
+        out += aText[ii];
+    }
+
+    return out;
+}
+
+
+/**
+ * Collect aRootSchematic and every schematic it reaches through its sheets. A text scan, so it
+ * does not load them.
+ *
+ * @param aSheetFiles collects the paths, and doubles as the recursion guard.
+ */
+static void ScanSchematicHierarchy( const wxString& aRootSchematic, std::set<wxString>& aSheetFiles, int aDepth = 0 )
+{
+    if( aDepth > MAX_SHEET_DEPTH || aSheetFiles.count( aRootSchematic ) )
         return;
 
     aSheetFiles.insert( aRootSchematic );
@@ -1856,28 +1872,33 @@ static void ScanSchematicHierarchy( const wxString& aRootSchematic,
     if( !file.Open( aRootSchematic ) )
         return;
 
-    wxFileName rootFn( aRootSchematic );
-    wxString   rootDir = rootFn.GetPath();
+    wxString rootDir = wxFileName( aRootSchematic ).GetPath();
 
-    // Look for: (property "Sheetfile" "filename.kicad_sch"
-    wxRegEx sheetfileRe( "\\(property\\s+\"Sheetfile\"\\s+\"([^\"]+)\"" );
+    // Older files name the field "Sheet file", and a sheet may write its properties on one line
+    wxRegEx sheetfileRe( wxS( "\\(property\\s+\"sheet ?file\"\\s+\"((\\\\.|[^\"\\\\])*)\"" ),
+                         wxRE_ADVANCED | wxRE_ICASE );
 
-    for( wxString line = file.GetFirstLine(); !file.Eof(); line = file.GetNextLine() )
+    for( size_t ii = 0; ii < file.GetLineCount(); ++ii )
     {
-        if( sheetfileRe.Matches( line ) )
+        wxString rest = file.GetLine( ii );
+
+        while( sheetfileRe.Matches( rest ) )
         {
-            wxString sheetFile = sheetfileRe.GetMatch( line, 1 );
+            size_t at = 0;
+            size_t len = 0;
 
-            // Resolve relative path
-            wxFileName sheetFn( sheetFile );
+            if( !sheetfileRe.GetMatch( &at, &len, 0 ) )
+                break;
 
-            if( !sheetFn.IsAbsolute() )
-                sheetFn.MakeAbsolute( rootDir );
+            wxFileName sheetFn( unescapeSexprString( sheetfileRe.GetMatch( rest, 1 ) ) );
 
-            wxString fullPath = sheetFn.GetFullPath();
+            // Normalizes an absolute reference too, so one file gives one entry
+            sheetFn.MakeAbsolute( rootDir );
 
-            if( wxFileExists( fullPath ) )
-                ScanSchematicHierarchy( fullPath, aSheetFiles );
+            if( sheetFn.FileExists() )
+                ScanSchematicHierarchy( sheetFn.GetFullPath(), aSheetFiles, aDepth + 1 );
+
+            rest = rest.Mid( at + len );
         }
     }
 }
