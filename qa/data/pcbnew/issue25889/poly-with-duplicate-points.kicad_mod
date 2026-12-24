@@ -1,0 +1,19 @@
+(footprint "poly-with-duplicate-points"
+	(version 20260624)
+	(generator "pcbnew")
+	(generator_version "10.99")
+	(layer "F.Cu")
+	(fp_poly
+		(pts
+			(xy 0 0) (xy 2 0) (xy 2 1) (xy 0 0)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "71908642-bc61-4e5e-8eff-5ca01d74e7dd")
+	)
+	(embedded_fonts no)
+)
