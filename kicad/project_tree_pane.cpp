@@ -1695,8 +1695,11 @@ void PROJECT_TREE_PANE::onFileSystemEvent( wxFileSystemWatcherEvent& event )
         return;
 
     // A schematic changes what it references, and the project file changes which sheets are roots
-    if( pathModified.GetExt() == FILEEXT::KiCadSchematicFileExtension
-        || pathModified.GetExt() == FILEEXT::LegacySchematicFileExtension )
+    TREE_FILE_TYPE modifiedType = FileType( pathModified.GetFullPath() );
+    bool           schematicChanged =
+            modifiedType == TREE_FILE_TYPE::SEXPR_SCHEMATIC || modifiedType == TREE_FILE_TYPE::LEGACY_SCHEMATIC;
+
+    if( schematicChanged )
     {
         m_sheetRefs.erase( SCH_HIERARCHY::PathKey( pathModified.GetFullPath() ) );
         m_projectSchematics.reset();
@@ -1806,9 +1809,32 @@ void PROJECT_TREE_PANE::onFileSystemEvent( wxFileSystemWatcherEvent& event )
     }
         break;
 
-    default:
-        return;
-    }
+        case wxFSW_EVENT_MODIFY:
+        {
+            // The parent did not name this sheet when its file appeared, so offer the directory again
+            wxDir dir( subdir );
+
+            if( !schematicChanged || !dir.IsOpened() )
+                return;
+
+            std::vector<wxString> projects = getProjects( dir );
+            wxString              entry;
+
+            for( bool haveFile = dir.GetFirst( &entry ); haveFile; haveFile = dir.GetNext( &entry ) )
+            {
+                wxString name = subdir + wxFileName::GetPathSeparator() + entry;
+
+                if( FileType( name ) == TREE_FILE_TYPE::SEXPR_SCHEMATIC
+                    || FileType( name ) == TREE_FILE_TYPE::LEGACY_SCHEMATIC )
+                {
+                    addItemToProjectTree( name, root_id, &projects, false );
+                }
+            }
+        }
+        break;
+
+        default: return;
+        }
 
     // Sort filenames by alphabetic order
     m_TreeProject->SortChildren( root_id );
