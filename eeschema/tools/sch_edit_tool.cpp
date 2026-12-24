@@ -3453,6 +3453,10 @@ int SCH_EDIT_TOOL::ChangeTextType( const TOOL_EVENT& aEvent )
                             return local_txt;
                     };
 
+            SCH_COLLECTOR collector;
+            collector.Collect( m_frame->GetScreen(), { SCH_PIN_T, SCH_SHEET_PIN_T }, item->GetPosition() );
+            bool connectedToPin = collector.GetCount() > 0;
+
             switch( convertTo )
             {
             case SCH_LABEL_T:
@@ -3464,7 +3468,8 @@ int SCH_EDIT_TOOL::ChangeTextType( const TOOL_EVENT& aEvent )
                 new_label->SetSpinStyle( spinStyle );
                 new_label->SetHyperlink( href );
 
-                if( item->Type() == SCH_GLOBAL_LABEL_T || item->Type() == SCH_HIER_LABEL_T )
+                if( ( item->Type() == SCH_GLOBAL_LABEL_T || item->Type() == SCH_HIER_LABEL_T )
+                    && !connectedToPin )
                 {
                     if( static_cast<SCH_LABEL_BASE*>( item )->GetSpinStyle() == SPIN_STYLE::SPIN::UP )
                         new_label->MirrorVertically( position.y );
@@ -3489,7 +3494,7 @@ int SCH_EDIT_TOOL::ChangeTextType( const TOOL_EVENT& aEvent )
                 new_label->SetSpinStyle( spinStyle );
                 new_label->SetHyperlink( href );
 
-                if( item->Type() == SCH_LABEL_T )
+                if( item->Type() == SCH_LABEL_T && !connectedToPin )
                 {
                     if( static_cast<SCH_LABEL_BASE*>( item )->GetSpinStyle() == SPIN_STYLE::SPIN::UP )
                         new_label->MirrorVertically( position.y );
@@ -3514,7 +3519,7 @@ int SCH_EDIT_TOOL::ChangeTextType( const TOOL_EVENT& aEvent )
                 new_label->SetSpinStyle( spinStyle );
                 new_label->SetHyperlink( href );
 
-                if( item->Type() == SCH_LABEL_T )
+                if( item->Type() == SCH_LABEL_T && !connectedToPin )
                 {
                     if( static_cast<SCH_LABEL_BASE*>( item )->GetSpinStyle() == SPIN_STYLE::SPIN::UP )
                         new_label->MirrorVertically( position.y );
