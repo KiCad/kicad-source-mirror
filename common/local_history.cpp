@@ -89,7 +89,7 @@ static wxString joinHistoryDestination( const wxString& aHistoryRoot,
 }
 
 
-static const wxString AUTOSAVE_PREFIX = wxS( "_autosave-" );
+static const wxString AUTOSAVE_PREFIX( FILEEXT::AutoSaveFilePrefix );
 
 
 // Compare two files byte-for-byte.
