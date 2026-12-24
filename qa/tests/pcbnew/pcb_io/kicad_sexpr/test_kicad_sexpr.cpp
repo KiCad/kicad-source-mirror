@@ -47,6 +47,7 @@
 #include <pad.h>
 #include <pcb_group.h>
 #include <pcb_shape.h>
+#include <pcb_textbox.h>
 #include <pcb_track.h>
 #include <zone.h>
 
@@ -1341,6 +1342,73 @@ BOOST_AUTO_TEST_CASE( Issue25820_PadRepeatedNetAssignment )
     // The last field wins, and it names the same net as the pad that declares it alone
     BOOST_CHECK_EQUAL( first->GetNetname(), wxS( "new" ) );
     BOOST_CHECK_EQUAL( first->GetNetCode(), second->GetNetCode() );
+}
+
+
+// A closed polygon with a repeated first vertex must load as normalized
+BOOST_AUTO_TEST_CASE( ClosedPolygonRepeatedClosingPointIsNormalized )
+{
+    const wxString path = KI_TEST::GetPcbnewTestDataDir() + "issue25889/issue25889.kicad_pcb";
+
+    std::unique_ptr<BOARD> board = kicadPlugin.LoadBoard( path );
+
+    BOOST_REQUIRE( board );
+    BOOST_REQUIRE_EQUAL( board->Footprints().size(), 1u );
+
+    auto checkPoly =
+            []( const SHAPE_POLY_SET& aPoly )
+            {
+                BOOST_CHECK_EQUAL( aPoly.TotalVertices(), 3 );
+                BOOST_CHECK_EQUAL( aPoly.OutlineCount(), 1 );
+                BOOST_CHECK( aPoly.COutline( 0 ).IsClosed() );
+            };
+
+    PCB_SHAPE* fpPoly = nullptr;
+
+    for( BOARD_ITEM* graphic : board->Footprints().front()->GraphicalItems() )
+    {
+        if( graphic->Type() == PCB_SHAPE_T
+            && static_cast<PCB_SHAPE*>( graphic )->GetShape() == SHAPE_T::POLY )
+        {
+            fpPoly = static_cast<PCB_SHAPE*>( graphic );
+        }
+    }
+
+    BOOST_REQUIRE( fpPoly );
+    checkPoly( fpPoly->GetPolyShape() );
+
+    PCB_SHAPE* boardPoly = nullptr;
+
+    for( BOARD_ITEM* drawing : board->Drawings() )
+    {
+        if( drawing->Type() == PCB_SHAPE_T
+            && static_cast<PCB_SHAPE*>( drawing )->GetShape() == SHAPE_T::POLY )
+        {
+            boardPoly = static_cast<PCB_SHAPE*>( drawing );
+        }
+    }
+
+    BOOST_REQUIRE( boardPoly );
+    checkPoly( boardPoly->GetPolyShape() );
+
+    PCB_TEXTBOX* textbox = nullptr;
+
+    for( BOARD_ITEM* drawing : board->Drawings() )
+    {
+        if( drawing->Type() == PCB_TEXTBOX_T )
+            textbox = static_cast<PCB_TEXTBOX*>( drawing );
+    }
+
+    BOOST_REQUIRE( textbox );
+    BOOST_CHECK_EQUAL( textbox->GetPolyShape().TotalVertices(), 3 );
+    BOOST_CHECK( textbox->GetPolyShape().COutline( 0 ).IsClosed() );
+
+    BOOST_REQUIRE_EQUAL( board->Zones().size(), 1u );
+
+    const SHAPE_POLY_SET& fill = *board->Zones().front()->GetFilledPolysList( F_Cu );
+
+    BOOST_CHECK_EQUAL( fill.TotalVertices(), 3 );
+    BOOST_CHECK( fill.COutline( 0 ).IsClosed() );
 }
 
 

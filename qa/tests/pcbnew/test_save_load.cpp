@@ -162,24 +162,3 @@ BOOST_AUTO_TEST_CASE( ResaveKeepsFlattenedPolyArcs )
     BOOST_REQUIRE( saved );
     BOOST_CHECK_EQUAL( saved->GetPolyShape().ArcCount(), 0 );
 }
-
-
-// Boards saved before the loaded points were kept lack the closing vertex the library still has
-BOOST_AUTO_TEST_CASE( SavedPolyMatchesLibraryWithoutClosingVertex )
-{
-    std::unique_ptr<BOARD> board = KI_TEST::RequireBoardFromPcbnewQAData( "component_classes.kicad_pcb" );
-    PCB_SHAPE*             triangle =
-            dynamic_cast<PCB_SHAPE*>( board->ResolveItem( KIID( "f410c44d-8f16-44fd-a119-76d6c2be81cc" ), true ) );
-
-    BOOST_REQUIRE( triangle && triangle->GetParentFootprint() );
-    BOOST_REQUIRE_EQUAL( triangle->GetLibPoly().TotalVertices(), 4 );
-
-    FOOTPRINT*                 placed = triangle->GetParentFootprint();
-    std::unique_ptr<FOOTPRINT> library( static_cast<FOOTPRINT*>( placed->Duplicate( false ) ) );
-
-    // Resyncing from the board polygon gives the points the old writer saved
-    triangle->SetPolyShape( SHAPE_POLY_SET( triangle->GetPolyShape() ) );
-
-    BOOST_REQUIRE_EQUAL( triangle->GetLibPoly().TotalVertices(), 3 );
-    BOOST_CHECK( !placed->FootprintNeedsUpdate( library.get(), BOARD_ITEM::COMPARE_FLAGS::DRC ) );
-}

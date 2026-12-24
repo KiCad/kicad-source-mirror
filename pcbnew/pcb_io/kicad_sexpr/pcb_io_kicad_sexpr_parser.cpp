@@ -4268,6 +4268,9 @@ PCB_SHAPE* PCB_IO_KICAD_SEXPR_PARSER::parsePCB_SHAPE( BOARD_ITEM* aParent )
         while( (token = NextTok() ) != T_RIGHT )
             parseOutlinePoints( outline );
 
+        // Normalize outline points
+        outline.SetClosed( true );
+
         break;
     }
 
@@ -5130,6 +5133,9 @@ void PCB_IO_KICAD_SEXPR_PARSER::parseTextBoxContent( PCB_TEXTBOX* aTextBox )
 
             while( (token = NextTok() ) != T_RIGHT )
                 parseOutlinePoints( aTextBox->GetPolyShape().Outline( 0 ) );
+
+            // Normalize outline points
+            aTextBox->GetPolyShape().Outline( 0 ).SetClosed( true );
 
             break;
 
@@ -10322,6 +10328,9 @@ ZONE* PCB_IO_KICAD_SEXPR_PARSER::parseZONE( BOARD_ITEM_CONTAINER* aParent )
                     parseOutlinePoints( chain );
 
                 NeedRIGHT();
+
+                // Normalize outline points
+                chain.SetClosed( true );
 
                 addedFilledPolygons |= !poly.IsEmpty();
             }
