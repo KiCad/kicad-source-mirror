@@ -94,115 +94,25 @@ bool LAYER_ITEM::Intersect( const RAY& aRay, HITINFO& aHitInfo ) const
             }
         }
 
-        SFVEC2F topHitPoint2d;
-        SFVEC2F botHitPoint2d;
+        const bool  top = tTop <= tBot;
+        const float tCap = top ? tTop : tBot;
 
-        if( hit_top )
-            topHitPoint2d = SFVEC2F( aRay.m_Origin.x + aRay.m_Dir.x * tTop,
-                                     aRay.m_Origin.y + aRay.m_Dir.y * tTop );
-
-        if( hit_bot )
-            botHitPoint2d = SFVEC2F( aRay.m_Origin.x + aRay.m_Dir.x * tBot,
-                                     aRay.m_Origin.y + aRay.m_Dir.y * tBot );
-
-        if( hit_top && hit_bot )
+        if( ( top ? hit_top : hit_bot ) && m_object2d->IsPointInside( aRay.at2D( tCap ) ) )
         {
-            if( tBot < tTop )
-            {
-                if( m_object2d->IsPointInside( botHitPoint2d ) )
-                {
-                    if( tBot < aHitInfo.m_tHit )
-                    {
-                        aHitInfo.m_tHit = tBot;
-                        aHitInfo.m_HitPoint = aRay.at( tBot );
-                        aHitInfo.m_HitNormal = SFVEC3F( 0.0f, 0.0f, -1.0f );
-                        aHitInfo.pHitObject = this;
+            if( tCap >= aHitInfo.m_tHit )
+                return false;
 
-                        m_material->Generate( aHitInfo.m_HitNormal, aRay, aHitInfo );
+            aHitInfo.m_tHit = tCap;
+            aHitInfo.m_HitPoint = aRay.at( tCap );
+            aHitInfo.m_HitNormal = SFVEC3F( 0.0f, 0.0f, top ? 1.0f : -1.0f );
+            aHitInfo.pHitObject = this;
 
-                        return true;
-                    }
+            m_material->Generate( aHitInfo.m_HitNormal, aRay, aHitInfo );
 
-                    return false;
-                }
-            }
-            else
-            {
-                if( m_object2d->IsPointInside( topHitPoint2d ) )
-                {
-                    if( tTop < aHitInfo.m_tHit )
-                    {
-                        aHitInfo.m_tHit = tTop;
-                        aHitInfo.m_HitPoint = aRay.at( tTop );
-                        aHitInfo.m_HitNormal = SFVEC3F( 0.0f, 0.0f, 1.0f );
-                        aHitInfo.pHitObject = this;
-
-                        m_material->Generate( aHitInfo.m_HitNormal, aRay, aHitInfo );
-
-                        return true;
-                    }
-
-                    return false;
-                }
-            }
-        }
-        else
-        {
-            if( hit_top )
-            {
-                if( tTop < tBot )
-                {
-                    if( m_object2d->IsPointInside( topHitPoint2d ) )
-                    {
-                        if( tTop < aHitInfo.m_tHit )
-                        {
-                            aHitInfo.m_tHit = tTop;
-                            aHitInfo.m_HitPoint = aRay.at( tTop );
-                            aHitInfo.m_HitNormal = SFVEC3F( 0.0f, 0.0f, 1.0f );
-                            aHitInfo.pHitObject = this;
-
-                            m_material->Generate( aHitInfo.m_HitNormal, aRay, aHitInfo );
-
-                            return true;
-                        }
-
-                        return false;
-                    }
-                }
-            }
-            else
-            {
-                if( hit_bot )
-                {
-                    if( tBot < tTop )
-                    {
-                        if( m_object2d->IsPointInside( botHitPoint2d ) )
-                        {
-                            if( tBot < aHitInfo.m_tHit )
-                            {
-                                aHitInfo.m_tHit = tBot;
-                                aHitInfo.m_HitPoint = aRay.at( tBot );
-                                aHitInfo.m_HitNormal = SFVEC3F( 0.0f, 0.0f, -1.0f );
-                                aHitInfo.pHitObject = this;
-
-                                m_material->Generate( aHitInfo.m_HitNormal, aRay, aHitInfo );
-
-                                return true;
-                            }
-
-                            return false;
-                        }
-                    }
-                }
-                else
-                {
-                    // At this point, the ray miss the two planes but it still
-                    // hits the box. It means that the rays are "(almost)parallel"
-                    // to the planes, so must calc the intersection
-                }
-            }
+            return true;
         }
 
+        // The ray missed the flat faces, so look for a side wall
         SFVEC3F boxHitPointStart = aRay.at( tBBoxStart );
         SFVEC3F boxHitPointEnd = aRay.at( tBBoxEnd );
 
@@ -365,79 +275,13 @@ bool LAYER_ITEM::IntersectP( const RAY& aRay, float aMaxDistance ) const
     tBBoxStart = NextFloatDown( tBBoxStart );
     tBBoxEnd   = NextFloatUp( tBBoxEnd );
 
-    SFVEC2F topHitPoint2d;
-    SFVEC2F botHitPoint2d;
+    const bool  top = tTop <= tBot;
+    const float tCap = top ? tTop : tBot;
 
-    if( hit_top )
-        topHitPoint2d = SFVEC2F( aRay.m_Origin.x + aRay.m_Dir.x * tTop,
-                                 aRay.m_Origin.y + aRay.m_Dir.y * tTop );
+    if( ( top ? hit_top : hit_bot ) && m_object2d->IsPointInside( aRay.at2D( tCap ) ) )
+        return tCap < aMaxDistance;
 
-    if( hit_bot )
-        botHitPoint2d = SFVEC2F( aRay.m_Origin.x + aRay.m_Dir.x * tBot,
-                                 aRay.m_Origin.y + aRay.m_Dir.y * tBot );
-
-    if( hit_top && hit_bot )
-    {
-        if( tBot < tTop )
-        {
-            if( m_object2d->IsPointInside( botHitPoint2d ) )
-            {
-                if( tBot < aMaxDistance )
-                    return true;
-
-                return false;
-            }
-        }
-        else
-        {
-            if( m_object2d->IsPointInside( topHitPoint2d ) )
-            {
-                if( tTop < aMaxDistance )
-                    return true;
-
-                return false;
-            }
-        }
-    }
-    else
-    {
-        if( hit_top )
-        {
-            if( tTop < tBot )
-            {
-                if( m_object2d->IsPointInside( topHitPoint2d ) )
-                {
-                    if( tTop < aMaxDistance )
-                        return true;
-
-                    return false;
-                }
-            }
-        }
-        else
-        {
-            if( hit_bot )
-            {
-                if( tBot < tTop )
-                {
-                    if( m_object2d->IsPointInside( botHitPoint2d ) )
-                    {
-                        if( tBot < aMaxDistance )
-                            return true;
-
-                        return false;
-                    }
-                }
-            }
-            else
-            {
-                // At this point, the ray miss the two planes but it still
-                // hits the box. It means that the rays are "(almost)parallel"
-                // to the planes, so must calc the intersection
-            }
-        }
-    }
-
+    // The ray missed the flat faces, so look for a side wall
     SFVEC3F boxHitPointStart = aRay.at( tBBoxStart );
     SFVEC3F boxHitPointEnd = aRay.at( tBBoxEnd );
 
