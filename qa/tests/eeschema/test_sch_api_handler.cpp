@@ -18,11 +18,13 @@
  */
 
 #include <memory>
+#include <stdexcept>
 
 #include <boost/test/unit_test.hpp>
 
 #include <api/api_handler_sch.h>
 #include <api/api_sch_utils.h>
+#include <api/sch_api_save.h>
 #include <api/api_task_scheduler.h>
 #include <api/api_utils.h>
 #include <api/common/commands/editor_commands.pb.h>
@@ -41,6 +43,7 @@
 #include <schematic.h>
 #include <advanced_config.h>
 #include <connection_graph.h>
+#include <sch_io/kicad_sexpr/sch_io_kicad_sexpr.h>
 #include <sch_label.h>
 #include <sch_line.h>
 #include <sch_rule_area.h>
@@ -69,7 +72,47 @@ struct API_HANDLER_SCH_FIXTURE
                                                             &m_settingsManager.Prj() );
         return m_schematic.get();
     }
+
+    SCHEMATIC* loadSchematicFromRoot( const wxString& aRootPath )
+    {
+        m_settingsManager.LoadProject( wxString() );
+
+        m_schematic = std::make_unique<SCHEMATIC>( &m_settingsManager.Prj() );
+        m_schematic->Reset();
+
+        SCH_SHEET* defaultSheet = m_schematic->GetTopLevelSheet( 0 );
+
+        SCH_IO_KICAD_SEXPR io;
+        SCH_SHEET* rootSheet = io.LoadSchematicFile( std::string( aRootPath.ToUTF8() ), m_schematic.get() );
+
+        if( !rootSheet )
+            throw std::runtime_error( "Could not load test schematic root" );
+
+        m_schematic->AddTopLevelSheet( rootSheet );
+        m_schematic->RemoveTopLevelSheet( defaultSheet );
+        delete defaultSheet;
+
+        SCH_SCREENS screens( m_schematic->Root() );
+
+        for( SCH_SCREEN* screen = screens.GetFirst(); screen; screen = screens.GetNext() )
+            screen->UpdateLocalLibSymbolLinks();
+
+        m_schematicSlot = m_schematic.get();
+        m_context = std::make_shared<HEADLESS_SCH_CONTEXT>( &m_schematicSlot, &m_settingsManager.Prj() );
+        return m_schematic.get();
+    }
 };
+
+
+int countSymbols( SCH_SCREEN* aScreen )
+{
+    int count = 0;
+
+    for( SCH_ITEM* item : aScreen->Items().OfType( SCH_SYMBOL_T ) )
+        ++count;
+
+    return count;
+}
 
 
 kiapi::common::types::DocumentSpecifier makeDocument( const SCHEMATIC& aSchematic )
@@ -451,6 +494,166 @@ BOOST_AUTO_TEST_CASE( LoadExistingFileViaApi )
 
     for( SCH_ITEM* item : original->GetScreen()->Items().OfType( SCH_SYMBOL_T ) )
         BOOST_CHECK( static_cast<SCH_SYMBOL*>( item )->GetRef( &child ).EndsWith( wxS( "?" ) ) );
+}
+
+
+BOOST_AUTO_TEST_CASE( CreateSheetReusesExistingScreen )
+{
+    SCHEMATIC*      model = loadSchematic( wxS( "issue13212" ) );
+    API_HANDLER_SCH handler( m_context );
+    BOOST_REQUIRE_GE( model->Hierarchy().size(), 4 );
+
+    SCH_SHEET_PATH existingPath = model->Hierarchy()[2];
+    SCH_SHEET*     existingSheet = existingPath.Last();
+    SCH_SCREEN*    existingScreen = existingSheet->GetScreen();
+    BOOST_REQUIRE( existingScreen );
+    BOOST_REQUIRE( !existingSheet->GetFileName().IsEmpty() );
+
+    const KIID id;
+    schematic::types::SheetSymbol sheet = makeSheetSymbol( id, wxS( "SharedChild" ), existingSheet->GetFileName() );
+    BOOST_CHECK_EQUAL( createSheet( handler, *model, sheet ).code(), commands::ISC_OK );
+
+    SCH_ITEM* created = model->Hierarchy().ResolveItem( id, nullptr, true );
+    BOOST_REQUIRE( created );
+    SCH_SHEET* createdSheet = static_cast<SCH_SHEET*>( created );
+
+    BOOST_CHECK( createdSheet->GetScreen() == existingScreen );
+
+    SCH_SHEET_PATH createdPath;
+
+    for( const SCH_SHEET_PATH& path : model->Hierarchy() )
+    {
+        if( path.Last() == createdSheet )
+            createdPath = path;
+    }
+
+    BOOST_REQUIRE( !createdPath.empty() );
+
+    int symbolsWithInstance = 0;
+
+    for( SCH_ITEM* item : existingScreen->Items().OfType( SCH_SYMBOL_T ) )
+    {
+        SCH_SYMBOL*         symbol = static_cast<SCH_SYMBOL*>( item );
+        SCH_SYMBOL_INSTANCE instance;
+
+        if( symbol->GetInstance( instance, createdPath.Path(), true ) )
+        {
+            ++symbolsWithInstance;
+            BOOST_CHECK( symbol->GetRef( &createdPath ).EndsWith( wxS( "?" ) ) );
+        }
+    }
+
+    BOOST_CHECK_EQUAL( symbolsWithInstance, countSymbols( existingScreen ) );
+}
+
+
+BOOST_AUTO_TEST_CASE( CreateSheetLoadsExistingFile )
+{
+    LOCALE_IO                dummy;
+    KI_TEST::SCOPED_TEMP_DIR tempDir( wxS( "kicad_api_sheet_create_load" ) );
+
+    wxFileName source( KI_TEST::GetEeschemaTestDataDir() );
+    source.SetFullName( wxS( "issue13212_subsheet_2.kicad_sch" ) );
+    wxFileName target( tempDir.ChildPathStr( wxS( "existing_child.kicad_sch" ) ) );
+    BOOST_REQUIRE( wxCopyFile( source.GetFullPath(), target.GetFullPath() ) );
+
+    SCHEMATIC*      model = loadSchematic( wxS( "issue13212" ) );
+    API_HANDLER_SCH handler( m_context );
+    BOOST_REQUIRE_GE( model->Hierarchy().size(), 4 );
+
+    SCH_SCREEN* existingScreen = model->Hierarchy()[2].Last()->GetScreen();
+    BOOST_REQUIRE( existingScreen );
+    BOOST_REQUIRE_GT( countSymbols( existingScreen ), 0 );
+
+    const KIID                    id;
+    schematic::types::SheetSymbol sheet = makeSheetSymbol( id, wxS( "LoadedChild" ), target.GetFullPath() );
+    BOOST_CHECK_EQUAL( createSheet( handler, *model, sheet ).code(), commands::ISC_OK );
+
+    SCH_ITEM* created = model->Hierarchy().ResolveItem( id, nullptr, true );
+    BOOST_REQUIRE( created );
+    SCH_SHEET* createdSheet = static_cast<SCH_SHEET*>( created );
+
+    BOOST_REQUIRE( createdSheet->GetScreen() != nullptr );
+    BOOST_CHECK( createdSheet->GetScreen() != existingScreen );
+    BOOST_CHECK_EQUAL( createdSheet->GetScreen()->GetFileName(), target.GetFullPath() );
+    BOOST_CHECK_EQUAL( countSymbols( createdSheet->GetScreen() ), countSymbols( existingScreen ) );
+}
+
+
+BOOST_AUTO_TEST_CASE( CreateSheetSaveKeepsPopulatedChildFile )
+{
+    LOCALE_IO                dummy;
+    KI_TEST::SCOPED_TEMP_DIR tempDir( wxS( "kicad_api_sheet_save" ) );
+
+    wxString dataDir = KI_TEST::GetEeschemaTestDataDir();
+
+    for( const wxString& name : { wxS( "issue13212.kicad_sch" ), wxS( "issue13212_subsheet_1.kicad_sch" ),
+                                  wxS( "issue13212_subsheet_2.kicad_sch" ) } )
+    {
+        wxFileName source( dataDir, name );
+        BOOST_REQUIRE( wxCopyFile( source.GetFullPath(), tempDir.ChildPathStr( name ) ) );
+    }
+
+    const wxString rootPath = tempDir.ChildPathStr( wxS( "issue13212.kicad_sch" ) );
+    const wxString childPath = tempDir.ChildPathStr( wxS( "issue13212_subsheet_2.kicad_sch" ) );
+
+    SCHEMATIC*      model = loadSchematicFromRoot( rootPath );
+    API_HANDLER_SCH handler( m_context );
+
+    SCH_SCREEN* childScreen = nullptr;
+
+    for( const SCH_SHEET_PATH& path : model->Hierarchy() )
+    {
+        if( path.Last()->GetScreen() && path.Last()->GetScreen()->GetFileName() == childPath )
+        {
+            childScreen = path.Last()->GetScreen();
+            break;
+        }
+    }
+
+    BOOST_REQUIRE( childScreen );
+    const int childSymbols = countSymbols( childScreen );
+    BOOST_REQUIRE_GT( childSymbols, 0 );
+
+    ApiRequest beginRequest = makeBeginCommitRequest( *model );
+    API_RESULT beginResult = handler.Handle( beginRequest );
+    BOOST_REQUIRE( beginResult.has_value() );
+
+    commands::BeginCommitResponse beginResponse;
+    BOOST_REQUIRE( beginResult->message().UnpackTo( &beginResponse ) );
+
+    const KIID                    id;
+    schematic::types::SheetSymbol sheet =
+            makeSheetSymbol( id, wxS( "SharedChild" ), wxS( "issue13212_subsheet_2.kicad_sch" ) );
+    BOOST_CHECK_EQUAL( createSheet( handler, *model, sheet ).code(), commands::ISC_OK );
+
+    commands::EndCommit endCommit;
+    endCommit.mutable_id()->CopyFrom( beginResponse.id() );
+    endCommit.set_action( commands::CMA_COMMIT );
+    BOOST_REQUIRE( sendSchematicCommand( handler, *model, endCommit ).has_value() );
+
+    std::set<SCH_SCREEN*> childScreens;
+
+    for( const SCH_SHEET_PATH& path : model->Hierarchy() )
+    {
+        SCH_SCREEN* screen = path.Last()->GetScreen();
+
+        if( screen && screen->GetFileName() == childPath )
+            childScreens.insert( screen );
+    }
+
+    BOOST_CHECK_EQUAL( childScreens.size(), 1 );
+
+    BOOST_REQUIRE( SCH_API_SAVE::SaveSchematic( *model, model->Project() ) );
+
+    SCH_IO_KICAD_SEXPR io;
+    auto               reloaded = std::make_unique<SCHEMATIC>( &model->Project() );
+    SCH_SHEET*         reloadedRoot = nullptr;
+
+    BOOST_REQUIRE_NO_THROW( reloadedRoot = io.LoadSchematicFile( childPath, reloaded.get() ) );
+    BOOST_REQUIRE( reloadedRoot );
+    BOOST_REQUIRE( reloadedRoot->GetScreen() );
+    BOOST_CHECK_EQUAL( countSymbols( reloadedRoot->GetScreen() ), childSymbols );
 }
 
 

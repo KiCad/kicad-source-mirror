@@ -1624,23 +1624,33 @@ HANDLER_RESULT<ItemRequestStatus> API_HANDLER_SCH::handleCreateUpdateItemsIntern
 
             if( aCreate && !sheet->GetScreen() && !sheet->GetFileName().IsEmpty() )
             {
-                sheet->SetScreen( new SCH_SCREEN( schematic() ) );
+                wxString error;
+                bool     clearAnnotation = false;
 
-                wxString   rawFilename = sheet->GetFileName();
-                wxFileName fileName( ExpandTextVars( rawFilename, &schematic()->Project(), INTERNAL ) );
-                wxFileName parentFileName( targetPath.LastScreen()->GetFileName() );
-
-                if( !fileName.Normalize( FN_NORMALIZE_FLAGS | wxPATH_NORM_ENV_VARS, parentFileName.GetPath() ) )
+                if( !::ChangeSheetFile( *schematic(), targetPath, sheet, sheet->GetFileName(),
+                                        &clearAnnotation, nullptr, nullptr,
+                                        m_frame ? frame() : nullptr, toolManager(), &error ) )
                 {
                     status.set_code( ItemStatusCode::ISC_INVALID_DATA );
-                    status.set_error_message( fmt::format( "could not resolve sheet filename '{}' for new sheet",
-                                                           rawFilename.ToStdString() ) );
+                    status.set_error_message( error.IsEmpty() ? "could not assign sheet file"
+                                                              : error.ToStdString() );
                     aItemHandler( status, anyItem );
                     continue;
                 }
 
-                sheet->GetScreen()->SetFileName( fileName.GetFullPath() );
-                sheet->GetScreen()->SetContentModified();
+                fileAssociationChanged = true;
+                connectivityChanged = true;
+
+                if( clearAnnotation )
+                {
+                    if( !originalHierarchyBuilt )
+                    {
+                        originalHierarchy.BuildSheetList( &schematic()->Root(), true );
+                        originalHierarchyBuilt = true;
+                    }
+
+                    clearAnnotationTargets.emplace_back( sheet, targetPath );
+                }
             }
 
             if( !aCreate )
