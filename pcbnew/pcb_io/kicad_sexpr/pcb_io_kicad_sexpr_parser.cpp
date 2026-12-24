@@ -9667,6 +9667,14 @@ void PCB_IO_KICAD_SEXPR_PARSER::parseViastack( PCB_VIA* aVia )
 
 ZONE* PCB_IO_KICAD_SEXPR_PARSER::parseZONE( BOARD_ITEM_CONTAINER* aParent )
 {
+    // Note to anyone refactoring this in the future: the zone parser handles all kinds of zones
+    // (copper, graphical, and rule area).  The separation between these in the *formatter* has
+    // not always been very clean.  For example, rule areas were written out with irrelevant
+    // properties for copper zones until KiCad 11.  So, for compatibility, look to how this
+    // parser works rather than the current state of the formatter.  The irrelevant properties
+    // need to still parse as valid even if they are then discarded.
+    // See for example: https://gitlab.com/kicad/code/kicad/-/work_items/26368
+
     wxCHECK_MSG( CurTok() == T_zone, nullptr,
                  wxT( "Cannot parse " ) + GetTokenString( CurTok() ) + wxT( " as ZONE." ) );
 

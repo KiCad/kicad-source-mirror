@@ -3544,50 +3544,21 @@ void PCB_IO_KICAD_SEXPR::format( const PCB_TRACK* aTrack ) const
 
 void PCB_IO_KICAD_SEXPR::format( const ZONE* aZone ) const
 {
+    if( aZone->GetIsRuleArea() )
+        formatRuleArea( aZone );
+    else
+        formatCopperOrGraphicalZone( aZone );
+}
+
+
+void PCB_IO_KICAD_SEXPR::formatCopperOrGraphicalZone( const ZONE* aZone ) const
+{
     m_out->Print( "(zone" );
 
-    if( !( m_ctl & CTL_OMIT_PAD_NETS ) && aZone->IsOnCopperLayer() && !aZone->GetIsRuleArea()
-            && aZone->GetNetCode() > 0 )
-    {
+    if( !( m_ctl & CTL_OMIT_PAD_NETS ) && aZone->IsOnCopperLayer() && aZone->GetNetCode() > 0 )
         m_out->Print( "(net %s)", m_out->Quotew( aZone->GetNetname() ).c_str() );
-    }
 
-    if( aZone->IsLocked() )
-        KICAD_FORMAT::FormatBool( m_out, "locked", true );
-
-    // If a zone exists on multiple layers, format accordingly
-    LSET layers = aZone->GetLayerSet();
-
-    if( aZone->GetBoard() )
-        layers &= aZone->GetBoard()->GetEnabledLayers();
-
-    // Always enumerate every layer for a zone on a copper layer
-    if( layers.count() > 1 )
-        formatLayers( layers, aZone->IsOnCopperLayer(), true );
-    else
-        formatLayer( aZone->GetFirstLayer() );
-
-    if( !aZone->IsTeardropArea() )
-        KICAD_FORMAT::FormatUuid( m_out, aZone->m_Uuid );
-
-    if( !aZone->GetZoneName().empty() && !aZone->IsTeardropArea() )
-        m_out->Print( "(name %s)", m_out->Quotew( aZone->GetZoneName() ).c_str() );
-
-    // Save the outline aux info
-    std::string hatch;
-
-    switch( aZone->GetHatchStyle() )
-    {
-    default:
-    case ZONE_BORDER_DISPLAY_STYLE::NO_HATCH:      hatch = "none"; break;
-    case ZONE_BORDER_DISPLAY_STYLE::DIAGONAL_EDGE: hatch = "edge"; break;
-    case ZONE_BORDER_DISPLAY_STYLE::DIAGONAL_FULL: hatch = "full"; break;
-    }
-
-    m_out->Print( "(hatch %s %s)", hatch.c_str(),
-                  formatInternalUnits( aZone->GetBorderHatchPitch() ).c_str() );
-
-
+    formatZoneHeader( aZone );
 
     if( aZone->GetAssignedPriority() > 0 )
         m_out->Print( "(priority %d)", aZone->GetAssignedPriority() );
@@ -3628,57 +3599,6 @@ void PCB_IO_KICAD_SEXPR::format( const ZONE* aZone ) const
 
     m_out->Print( "(min_thickness %s)",
                   formatInternalUnits( aZone->GetMinThickness() ).c_str() );
-
-    if( aZone->GetIsRuleArea() )
-    {
-        // Keepout settings
-        m_out->Print( "(keepout (tracks %s) (vias %s) (pads %s) (copperpour %s) (footprints %s))",
-                      aZone->GetDoNotAllowTracks() ? "not_allowed" : "allowed",
-                      aZone->GetDoNotAllowVias() ? "not_allowed" : "allowed",
-                      aZone->GetDoNotAllowPads() ? "not_allowed" : "allowed",
-                      aZone->GetDoNotAllowZoneFills() ? "not_allowed" : "allowed",
-                      aZone->GetDoNotAllowFootprints() ? "not_allowed" : "allowed" );
-
-        // Multichannel settings
-        m_out->Print( "(placement" );
-        KICAD_FORMAT::FormatBool( m_out, "enabled", aZone->GetPlacementAreaEnabled() );
-
-        switch( aZone->GetPlacementAreaSourceType() )
-        {
-        case PLACEMENT_SOURCE_T::SHEETNAME:
-            m_out->Print( "(sheetname %s)", m_out->Quotew( aZone->GetPlacementAreaSource() ).c_str() );
-            break;
-        case PLACEMENT_SOURCE_T::COMPONENT_CLASS:
-            m_out->Print( "(component_class %s)", m_out->Quotew( aZone->GetPlacementAreaSource() ).c_str() );
-            break;
-        case PLACEMENT_SOURCE_T::GROUP_PLACEMENT:
-            m_out->Print( "(group %s)", m_out->Quotew( aZone->GetPlacementAreaSource() ).c_str() );
-            break;
-        // These are transitory and should not be saved
-        case PLACEMENT_SOURCE_T::DESIGN_BLOCK:
-            break;
-        }
-
-        if( aZone->GetLinkSet() != niluuid )
-        {
-            const REPEAT_LAYOUT_OPTIONS& opts = aZone->GetRepeatOptions();
-
-            m_out->Print( "(link %s", m_out->Quotew( aZone->GetLinkSet().AsString() ).c_str() );
-            KICAD_FORMAT::FormatBool( m_out, "placement", opts.m_copyPlacement );
-            KICAD_FORMAT::FormatBool( m_out, "routing", opts.m_copyRouting );
-            KICAD_FORMAT::FormatBool( m_out, "connected_routing", opts.m_connectedRoutingOnly );
-            KICAD_FORMAT::FormatBool( m_out, "other_items", opts.m_copyOtherItems );
-            KICAD_FORMAT::FormatBool( m_out, "group_items", opts.m_groupItems );
-            KICAD_FORMAT::FormatBool( m_out, "locked_items", opts.m_includeLockedItems );
-
-            if( opts.m_anchor != niluuid )
-                m_out->Print( "(anchor %s)", m_out->Quotew( opts.m_anchor.AsString() ).c_str() );
-
-            m_out->Print( ")" );
-        }
-
-        m_out->Print( ")" );
-    }
 
     m_out->Print( "(fill" );
 
@@ -3772,24 +3692,9 @@ void PCB_IO_KICAD_SEXPR::format( const ZONE* aZone ) const
     m_out->Print( ")" );
 
     for( const auto& [layer, properties] : aZone->LayerProperties() )
-    {
         format( properties, 0, layer );
-    }
 
-    if( aZone->GetNumCorners() )
-    {
-        SHAPE_POLY_SET::POLYGON poly = aZone->Outline()->Polygon(0);
-
-        for( const SHAPE_LINE_CHAIN& chain : poly )
-        {
-            if( chain.PointCount() == 0 )
-                continue;
-
-            m_out->Print( "(polygon" );
-            formatPolyPts( chain );
-            m_out->Print( ")" );
-        }
-    }
+    formatZonePolygon( aZone );
 
     // Save the PolysList (filled areas)
     for( PCB_LAYER_ID layer : aZone->GetLayerSet().Seq() )
@@ -3813,6 +3718,123 @@ void PCB_IO_KICAD_SEXPR::format( const ZONE* aZone ) const
 
     KICAD_FORMAT::FormatCustomProperties( m_out, *aZone );
     m_out->Print( ")" );
+}
+
+
+void PCB_IO_KICAD_SEXPR::formatRuleArea( const ZONE* aZone ) const
+{
+    m_out->Print( "(zone" );
+
+    formatZoneHeader( aZone );
+
+    // Keepout settings
+    m_out->Print( "(keepout (tracks %s) (vias %s) (pads %s) (copperpour %s) (footprints %s))",
+                  aZone->GetDoNotAllowTracks() ? "not_allowed" : "allowed",
+                  aZone->GetDoNotAllowVias() ? "not_allowed" : "allowed",
+                  aZone->GetDoNotAllowPads() ? "not_allowed" : "allowed",
+                  aZone->GetDoNotAllowZoneFills() ? "not_allowed" : "allowed",
+                  aZone->GetDoNotAllowFootprints() ? "not_allowed" : "allowed" );
+
+    // Multichannel settings
+    m_out->Print( "(placement" );
+    KICAD_FORMAT::FormatBool( m_out, "enabled", aZone->GetPlacementAreaEnabled() );
+
+    switch( aZone->GetPlacementAreaSourceType() )
+    {
+    case PLACEMENT_SOURCE_T::SHEETNAME:
+        m_out->Print( "(sheetname %s)", m_out->Quotew( aZone->GetPlacementAreaSource() ).c_str() );
+        break;
+    case PLACEMENT_SOURCE_T::COMPONENT_CLASS:
+        m_out->Print( "(component_class %s)", m_out->Quotew( aZone->GetPlacementAreaSource() ).c_str() );
+        break;
+    case PLACEMENT_SOURCE_T::GROUP_PLACEMENT:
+        m_out->Print( "(group %s)", m_out->Quotew( aZone->GetPlacementAreaSource() ).c_str() );
+        break;
+    // These are transitory and should not be saved
+    case PLACEMENT_SOURCE_T::DESIGN_BLOCK: break;
+    }
+
+    if( aZone->GetLinkSet() != niluuid )
+    {
+        const REPEAT_LAYOUT_OPTIONS& opts = aZone->GetRepeatOptions();
+
+        m_out->Print( "(link %s", m_out->Quotew( aZone->GetLinkSet().AsString() ).c_str() );
+        KICAD_FORMAT::FormatBool( m_out, "placement", opts.m_copyPlacement );
+        KICAD_FORMAT::FormatBool( m_out, "routing", opts.m_copyRouting );
+        KICAD_FORMAT::FormatBool( m_out, "connected_routing", opts.m_connectedRoutingOnly );
+        KICAD_FORMAT::FormatBool( m_out, "other_items", opts.m_copyOtherItems );
+        KICAD_FORMAT::FormatBool( m_out, "group_items", opts.m_groupItems );
+        KICAD_FORMAT::FormatBool( m_out, "locked_items", opts.m_includeLockedItems );
+
+        if( opts.m_anchor != niluuid )
+            m_out->Print( "(anchor %s)", m_out->Quotew( opts.m_anchor.AsString() ).c_str() );
+
+        m_out->Print( ")" );
+    }
+
+    m_out->Print( ")" );
+
+    formatZonePolygon( aZone );
+
+    KICAD_FORMAT::FormatCustomProperties( m_out, *aZone );
+    m_out->Print( ")" );
+}
+
+
+void PCB_IO_KICAD_SEXPR::formatZoneHeader( const ZONE* aZone ) const
+{
+    if( aZone->IsLocked() )
+        KICAD_FORMAT::FormatBool( m_out, "locked", true );
+
+    // If a zone exists on multiple layers, format accordingly
+    LSET layers = aZone->GetLayerSet();
+
+    if( aZone->GetBoard() )
+        layers &= aZone->GetBoard()->GetEnabledLayers();
+
+    // Always enumerate every layer for a zone on a copper layer
+    if( layers.count() > 1 )
+        formatLayers( layers, aZone->IsOnCopperLayer(), true );
+    else
+        formatLayer( aZone->GetFirstLayer() );
+
+    if( !aZone->IsTeardropArea() )
+        KICAD_FORMAT::FormatUuid( m_out, aZone->m_Uuid );
+
+    if( !aZone->GetZoneName().empty() && !aZone->IsTeardropArea() )
+        m_out->Print( "(name %s)", m_out->Quotew( aZone->GetZoneName() ).c_str() );
+
+    // Save the outline aux info
+    std::string hatch;
+
+    switch( aZone->GetHatchStyle() )
+    {
+    default:
+    case ZONE_BORDER_DISPLAY_STYLE::NO_HATCH: hatch = "none"; break;
+    case ZONE_BORDER_DISPLAY_STYLE::DIAGONAL_EDGE: hatch = "edge"; break;
+    case ZONE_BORDER_DISPLAY_STYLE::DIAGONAL_FULL: hatch = "full"; break;
+    }
+
+    m_out->Print( "(hatch %s %s)", hatch.c_str(), formatInternalUnits( aZone->GetBorderHatchPitch() ).c_str() );
+}
+
+
+void PCB_IO_KICAD_SEXPR::formatZonePolygon( const ZONE* aZone ) const
+{
+    if( aZone->GetNumCorners() )
+    {
+        SHAPE_POLY_SET::POLYGON poly = aZone->Outline()->Polygon( 0 );
+
+        for( const SHAPE_LINE_CHAIN& chain : poly )
+        {
+            if( chain.PointCount() == 0 )
+                continue;
+
+            m_out->Print( "(polygon" );
+            formatPolyPts( chain );
+            m_out->Print( ")" );
+        }
+    }
 }
 
 

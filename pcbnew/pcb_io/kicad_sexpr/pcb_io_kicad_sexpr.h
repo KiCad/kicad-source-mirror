@@ -573,6 +573,26 @@ private:
 
     void format( const ZONE* aZone ) const;
 
+    /**
+     * Format a non-rule-area zone (copper, graphical, or teardrop).
+     */
+    void formatCopperOrGraphicalZone( const ZONE* aZone ) const;
+
+    /**
+     * Format a rule area.
+     */
+    void formatRuleArea( const ZONE* aZone ) const;
+
+    /**
+     * Format the properties shared by rule areas and other zone types.
+     */
+    void formatZoneHeader( const ZONE* aZone ) const;
+
+    /**
+     * Format the zone outline polygons.
+     */
+    void formatZonePolygon( const ZONE* aZone ) const;
+
     void format( const ZONE_LAYER_PROPERTIES& aZoneLayerProperties, int aNestLevel, PCB_LAYER_ID aLayer ) const;
 
     void formatPolyPts( const SHAPE_LINE_CHAIN& outline, const FOOTPRINT* aParentFP = nullptr ) const;

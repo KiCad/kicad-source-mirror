@@ -448,8 +448,13 @@ void ZONE::Serialize( google::protobuf::Any& aContainer ) const
     kiapi::common::PackPolySet( *zone.mutable_outline(), *m_Poly );
 
     zone.set_name( m_zoneName.ToUTF8() );
-    zone.set_priority( m_priority );
-    zone.set_filled( m_isFilled );
+
+    if( !m_isRuleArea )
+    {
+        zone.set_priority( m_priority );
+        zone.set_filled( m_isFilled );
+    }
+
     zone.set_locked( IsLocked() ? kiapi::common::types::LockedState::LS_LOCKED
                                 : kiapi::common::types::LockedState::LS_UNLOCKED );
 
@@ -524,22 +529,25 @@ void ZONE::Serialize( google::protobuf::Any& aContainer ) const
         thieving->mutable_orientation()->set_value_degrees( m_thievingSettings.orientation.GetAngle().AsDegrees() );
     }
 
-    for( const auto& [layer, shape] : m_FilledPolysList )
+    if( !m_isRuleArea )
     {
-        types::ZoneFilledPolygons* filledLayer = zone.add_filled_polygons();
-        filledLayer->set_layer( ToProtoEnum<PCB_LAYER_ID, types::BoardLayer>( layer ) );
-        kiapi::common::PackPolySet( *filledLayer->mutable_shapes(), *shape );
-    }
-
-    for( const auto& [layer, properties] : m_layerProperties )
-    {
-        types::ZoneLayerProperties* layerProperties = zone.add_layer_properties();
-        layerProperties->set_layer( ToProtoEnum<PCB_LAYER_ID, types::BoardLayer>( layer ) );
-
-        if( properties.hatching_offset.has_value() )
+        for( const auto& [layer, shape] : m_FilledPolysList )
         {
-            PackVector2( *layerProperties->mutable_hatching_offset(),
-                         properties.hatching_offset.value() );
+            types::ZoneFilledPolygons* filledLayer = zone.add_filled_polygons();
+            filledLayer->set_layer( ToProtoEnum<PCB_LAYER_ID, types::BoardLayer>( layer ) );
+            kiapi::common::PackPolySet( *filledLayer->mutable_shapes(), *shape );
+        }
+
+        for( const auto& [layer, properties] : m_layerProperties )
+        {
+            types::ZoneLayerProperties* layerProperties = zone.add_layer_properties();
+            layerProperties->set_layer( ToProtoEnum<PCB_LAYER_ID, types::BoardLayer>( layer ) );
+
+            if( properties.hatching_offset.has_value() )
+            {
+                PackVector2( *layerProperties->mutable_hatching_offset(),
+                             properties.hatching_offset.value() );
+            }
         }
     }
 
@@ -565,13 +573,14 @@ bool ZONE::Deserialize( const google::protobuf::Any& aContainer )
 
     SetUuidDirect( KIID( zone.id().value() ) );
     SetLayerSet( UnpackLayerSet( zone.layers() ) );
-    SetAssignedPriority( zone.priority() );
     SetZoneName( wxString::FromUTF8( zone.name() ) );
     SetLocked( zone.locked() == kiapi::common::types::LockedState::LS_LOCKED );
     kiapi::common::UnpackCustomProperties( zone.custom_properties(), *this );
 
     if( zone.type() == types::ZoneType::ZT_RULE_AREA )
         m_isRuleArea = true;
+    else
+        SetAssignedPriority( zone.priority() );
 
     if( !m_Poly )
         SetOutline( new SHAPE_POLY_SET );
@@ -652,24 +661,24 @@ bool ZONE::Deserialize( const google::protobuf::Any& aContainer )
             m_thievingSettings.orientation =
                     EDA_ANGLE( thieving.orientation().value_degrees(), DEGREES_T );
         }
-    }
 
-    for( const auto& properties : zone.layer_properties() )
-    {
-        PCB_LAYER_ID layer = FromProtoEnum<PCB_LAYER_ID>( properties.layer() );
+        for( const auto& properties : zone.layer_properties() )
+        {
+            PCB_LAYER_ID layer = FromProtoEnum<PCB_LAYER_ID>( properties.layer() );
 
-        ZONE_LAYER_PROPERTIES layerProperties;
+            ZONE_LAYER_PROPERTIES layerProperties;
 
-        if( properties.has_hatching_offset() )
-            layerProperties.hatching_offset = UnpackVector2( properties.hatching_offset() );
+            if( properties.has_hatching_offset() )
+                layerProperties.hatching_offset = UnpackVector2( properties.hatching_offset() );
 
-        m_layerProperties[layer] = layerProperties;
+            m_layerProperties[layer] = layerProperties;
+        }
     }
 
     m_borderStyle = FromProtoEnum<ZONE_BORDER_DISPLAY_STYLE>( zone.border().style() );
     m_borderHatchPitch = zone.border().pitch().value_nm();
 
-    if( zone.filled() )
+    if( !m_isRuleArea && zone.filled() )
     {
         SetIsFilled( true );
         SetNeedRefill( false );
