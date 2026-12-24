@@ -46,13 +46,14 @@
 # cicur <cicur@proton.me>, 2026.
 # hui6900 <hui6900@users.noreply.hosted.weblate.org>, 2026.
 # Hubert Hu <qinghan.hu@users.noreply.hosted.weblate.org>, 2026.
+# akako <akkako@users.noreply.hosted.weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: KiCad_zh_CN_Master_v0.0.32\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-21 17:47-0800\n"
-"PO-Revision-Date: 2026-12-19 16:52+0000\n"
-"Last-Translator: CloverGit <w991593239@163.com>\n"
+"PO-Revision-Date: 2026-12-24 16:00+0000\n"
+"Last-Translator: akako <akkako@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/"
 "projects/kicad/master-source/zh_Hans/>\n"
 "Language: zh_CN\n"
@@ -5048,7 +5049,7 @@ msgstr ""
 #: common/dialogs/dialog_library_source_setup.cpp:1107
 msgid ""
 "Could not put the chosen versions into the file format of their libraries."
-msgstr ""
+msgstr "无法将所选版本写入其所属库对应的文件格式中。"
 
 #: common/dialogs/dialog_library_source_setup.cpp:1113
 #, c-format
@@ -5074,7 +5075,7 @@ msgstr ""
 #: common/dialogs/dialog_library_source_setup.cpp:1314
 #: common/dialogs/dialog_library_source_setup.cpp:1407
 msgid "Local changes that are not checked in conflict with the latest version."
-msgstr ""
+msgstr "未检入的本地更改与最新版本存在冲突。"
 
 #: common/dialogs/dialog_library_source_setup.cpp:1317
 #: common/dialogs/dialog_library_source_setup.cpp:1451
@@ -5097,7 +5098,7 @@ msgstr "设置已取消, 因此未设置 '%s'。"
 #, c-format
 msgid ""
 "The libraries of '%s' were not fetched because the update was cancelled."
-msgstr ""
+msgstr "由于更新已取消，未获取“%s”的库。"
 
 #: common/dialogs/dialog_library_source_setup.cpp:1449
 #, fuzzy, c-format
@@ -5119,7 +5120,7 @@ msgstr "此计算机上已设置的团队库:"
 #, c-format
 msgid ""
 "The library file changed since you opened %s. Saving replaces those changes."
-msgstr ""
+msgstr "库文件内容在打开 %s 后发生了变化，保存将覆盖这些更改。"
 
 #: common/dialogs/dialog_library_source_setup.cpp:1635
 msgid "Library Changed on Disk"
@@ -5137,7 +5138,7 @@ msgstr "仍要保存"
 msgid ""
 "%s was not saved, since saving it over a newer version in the team library "
 "could not be recorded."
-msgstr ""
+msgstr "%s 未成功保存，因为团队库中已有更新的版本，而覆盖该版本的操作无法被记录。"
 
 #: common/dialogs/dialog_library_source_setup.cpp:1711
 #, c-format
@@ -5168,6 +5169,8 @@ msgid ""
 "could not be updated. Release it again once what stopped the update is "
 "resolved."
 msgstr ""
+"%s 现已包含您的合并结果，但由于团队库无法更新，它尚未发布。待导致无法更新的问"
+"题解决后，请重新发布。"
 
 #: common/dialogs/dialog_library_source_setup.h:300
 msgid "Stopping..."
@@ -5222,7 +5225,7 @@ msgstr "设置团队库"
 
 #: common/dialogs/dialog_mdw_library_checkin.cpp:95
 msgid "Pinned copies are snapshots and cannot be checked in."
-msgstr ""
+msgstr "锁定的副本只是快照，无法检入。"
 
 #: common/dialogs/dialog_mdw_library_checkin.cpp:129
 #: common/dialogs/dialog_mdw_library_checkin.cpp:253
@@ -5234,25 +5237,18 @@ msgstr "此计算机上尚未将 '%s' 设置为团队库。"
 #: common/dialogs/dialog_mdw_library_checkin.cpp:173
 #: common/dialogs/dialog_mdw_library_checkin.cpp:556
 #: common/dialogs/dialog_mdw_library_checkin.cpp:642
-#, fuzzy
 msgid "Reading local changes..."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "正在读取本地更改……"
 
 #: common/dialogs/dialog_mdw_library_checkin.cpp:181
-#, fuzzy, c-format
+#, c-format
 msgid "Could not read the changes to '%s'."
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "无法读取“%s”的更改。"
 
 #: common/dialogs/dialog_mdw_library_checkin.cpp:188
-#, fuzzy, c-format
+#, c-format
 msgid "'%s' has no changes to check in."
-msgstr "'%s' 没有 Contents 流。"
+msgstr "“%s”没有可检入的更改。"
 
 #: common/dialogs/dialog_mdw_library_checkin.cpp:213
 #, fuzzy, c-format
@@ -5264,9 +5260,8 @@ msgstr "是否在关闭前将变更保存到 '%s'?"
 #: common/dialogs/dialog_mdw_library_checkin.cpp:508
 #: common/dialogs/git/panel_git_workspace.cpp:2289
 #: common/dialogs/git/panel_git_workspace.cpp:2460
-#, fuzzy
 msgid "Check In"
-msgstr "检查填充区"
+msgstr "检入"
 
 #: common/dialogs/dialog_mdw_library_checkin.cpp:215
 #: common/dialogs/git/panel_git_repository_base.cpp:55
@@ -5312,9 +5307,9 @@ msgstr "升级"
 
 #: common/dialogs/dialog_mdw_library_checkin.cpp:323
 #: common/dialogs/dialog_mdw_library_checkin.cpp:344
-#, fuzzy, c-format
+#, c-format
 msgid "'%s' was not upgraded."
-msgstr "'%s' 未完全解析。"
+msgstr "“%s”未更新。"
 
 #: common/dialogs/dialog_mdw_library_checkin.cpp:333
 #, fuzzy
@@ -5334,9 +5329,9 @@ msgid ""
 msgstr ""
 
 #: common/dialogs/dialog_mdw_library_checkin.cpp:372
-#, fuzzy, c-format
+#, c-format
 msgid "Check In to %s"
-msgstr "正在检查 %s。"
+msgstr "检入到 %s"
 
 #: common/dialogs/dialog_mdw_library_checkin.cpp:418
 #: common/dialogs/dialog_mdw_library_checkin.cpp:715
@@ -5359,7 +5354,7 @@ msgstr "修改"
 #: common/dialogs/dialog_mdw_library_checkin.cpp:422
 #: common/dialogs/dialog_mdw_library_checkin_base.cpp:22
 msgid "Local changes not yet checked in:"
-msgstr ""
+msgstr "尚未检入的本地更改："
 
 #: common/dialogs/dialog_mdw_library_checkin.cpp:442
 #, fuzzy, c-format
@@ -5394,7 +5389,7 @@ msgstr "登录..."
 
 #: common/dialogs/dialog_mdw_library_checkin.cpp:513
 msgid "Get Library Updates and Check In Again"
-msgstr ""
+msgstr "获取库更新并重新检入"
 
 #: common/dialogs/dialog_mdw_library_checkin.cpp:518
 #: common/tool/actions.cpp:133 common/widgets/mdw_library_notice.cpp:162
@@ -5405,33 +5400,28 @@ msgstr "获取库更新"
 
 #: common/dialogs/dialog_mdw_library_checkin.cpp:561
 #: common/dialogs/dialog_mdw_library_checkin.cpp:648
-#, fuzzy, c-format
+#, c-format
 msgid "Could not read the changes: %s"
-msgstr ""
-"请勿提交任何未经人工审核的 LLM 内容!!!\n"
-"\n"
-"DO NOT submit any content without human review."
+msgstr "无法读取更改：%s"
 
 #: common/dialogs/dialog_mdw_library_checkin.cpp:598
 #: common/dialogs/git/panel_git_workspace.cpp:1545
-#, fuzzy
 msgid "Checking in..."
-msgstr "正在检查引脚..."
+msgstr "正在检入……"
 
 #: common/dialogs/dialog_mdw_library_checkin.cpp:614
 #, c-format
 msgid "The copy could not record this check-in: %s"
-msgstr ""
+msgstr "该副本无法记录此次检入：%s"
 
 #: common/dialogs/dialog_mdw_library_checkin.cpp:631
-#, fuzzy, c-format
+#, c-format
 msgid "Nothing was checked in: %s"
-msgstr "正在检查 %s 间隙: 最小 %s。"
+msgstr "未检入任何内容：%s"
 
 #: common/dialogs/dialog_mdw_library_checkin.cpp:663
-#, fuzzy
 msgid "No changes are left to check in."
-msgstr "没有可供检查的规则文本。"
+msgstr "没有剩余需要检入的更改了。"
 
 #: common/dialogs/dialog_mdw_library_checkin.cpp:684
 #, fuzzy
@@ -5452,29 +5442,27 @@ msgstr ""
 
 #: common/dialogs/dialog_mdw_library_checkin.cpp:769
 #: common/dialogs/mdw_library_checkin_rows.cpp:164
-#, fuzzy
 msgid "Checked in"
-msgstr "正在检查引脚 "
+msgstr "已检入"
 
 #: common/dialogs/dialog_mdw_library_checkin.cpp:780
-#, fuzzy, c-format
+#, c-format
 msgid "Not checked in. %s"
-msgstr "未连接。"
+msgstr "未检入。%s"
 
 #: common/dialogs/dialog_mdw_library_checkin.cpp:784
-#, fuzzy
 msgid "Check-in results:"
-msgstr "正在检查单元..."
+msgstr "检入结果："
 
 #: common/dialogs/dialog_mdw_library_checkin.cpp:793
-#, fuzzy, c-format
+#, c-format
 msgid "%d checked in."
-msgstr "已选中项目..."
+msgstr "已检入 %d 个。"
 
 #: common/dialogs/dialog_mdw_library_checkin.cpp:794
 #, c-format
 msgid "%d checked in, %d refused."
-msgstr ""
+msgstr "已检入 %d 个，%d 个被拒绝。"
 
 #: common/dialogs/dialog_mdw_library_checkin_base.cpp:35
 #: common/dialogs/dialog_mdw_release_base.cpp:35
@@ -5483,9 +5471,8 @@ msgid "Comment:"
 msgstr "注释:"
 
 #: common/dialogs/dialog_mdw_library_checkin_base.h:48
-#, fuzzy
 msgid "Check In to Team Library"
-msgstr "根据库检查封装"
+msgstr "检入到团队库"
 
 #: common/dialogs/dialog_mdw_release.cpp:30
 #: common/dialogs/git/dialog_mdw_design_release.cpp:145
@@ -5494,9 +5481,8 @@ msgid "Part"
 msgstr ""
 
 #: common/dialogs/dialog_mdw_release.cpp:31
-#, fuzzy
 msgid "Releases as"
-msgstr "请稍候"
+msgstr "发布为"
 
 #: common/dialogs/dialog_mdw_release.cpp:118
 #: common/widgets/mdw_change_orders.cpp:351
@@ -9800,6 +9786,10 @@ msgid ""
 "Keep Both saves your file as %s and checks out the latest revision for you "
 "to merge. Check In Anyway replaces those changes with yours."
 msgstr ""
+"自您的副本以来已检入：%s\n"
+"\n"
+"“保留两者”会将您的文件另存为 %s，并为您检出最新修订版以供合并。“仍然检入”则用"
+"您的更改替换这些更改。"
 
 #: common/dialogs/git/panel_git_workspace.cpp:2467
 #, fuzzy
@@ -9813,7 +9803,7 @@ msgstr "仍然修正 (&A)"
 
 #: common/dialogs/git/panel_git_workspace.cpp:2486
 msgid "Wait for the running check out to finish, then check in again."
-msgstr ""
+msgstr "请等待正在进行的检出完成，然后重新检入。"
 
 #: common/dialogs/git/panel_git_workspace.cpp:2488
 #, c-format
