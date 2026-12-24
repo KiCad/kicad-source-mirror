@@ -313,9 +313,9 @@ API_HANDLER_LIBRARIES::handleGetLibraryTable( const HANDLER_CONTEXT<GetLibraryTa
 
     if( scope == LIBRARY_TABLE_SCOPE::BOTH )
     {
-        bool                  anyTable = false;
-        bool                  valid = true;
-        std::vector<wxString> errors;
+        bool          anyTable = false;
+        bool          valid = true;
+        wxArrayString errors;
 
         for( LIBRARY_TABLE_SCOPE singleScope : { LIBRARY_TABLE_SCOPE::GLOBAL, LIBRARY_TABLE_SCOPE::PROJECT } )
         {
@@ -331,7 +331,7 @@ API_HANDLER_LIBRARIES::handleGetLibraryTable( const HANDLER_CONTEXT<GetLibraryTa
                 valid = false;
 
                 if( !( *table )->ErrorDescription().empty() )
-                    errors.emplace_back( ( *table )->ErrorDescription() );
+                    errors.Add( ( *table )->ErrorDescription() );
             }
         }
 
@@ -339,8 +339,8 @@ API_HANDLER_LIBRARIES::handleGetLibraryTable( const HANDLER_CONTEXT<GetLibraryTa
 
         if( !anyTable )
             outTable->set_error_message( "no library tables are loaded" );
-        else if( !errors.empty() )
-            outTable->set_error_message( wxJoin( errors, '\n' ).ToUTF8() );
+        else if( !errors.IsEmpty() )
+            outTable->set_error_message( wxJoin( errors, '\n', '\0' ).ToUTF8() );
     }
     else
     {
