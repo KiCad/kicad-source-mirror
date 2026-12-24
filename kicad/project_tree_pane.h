@@ -28,6 +28,7 @@
 
 #include <atomic>
 #include <map>
+#include <set>
 #include <memory>
 #include <mutex>
 #include <optional>
@@ -284,6 +285,13 @@ private:
      */
     void shutdownFileWatcher();
 
+    /// The schematics the project reaches, built on demand
+    const std::set<wxString>& projectSchematics();
+
+    bool listsSchematic( const wxString& aPath, const std::vector<wxString>& aProjects );
+
+    void pruneSchematicRows( const wxTreeItemId& aParent, const wxString& aDir );
+
     /**
      * @brief  Add the file or directory aName to the project tree
      * @param aName = the filename or the directory name to add in tree
@@ -334,6 +342,13 @@ private:
     bool                    m_isRenaming;       // Are we in the process of renaming a file
     wxTreeItemId            m_root;
     std::vector<wxString>   m_filters;
+
+    /// Built by projectSchematics(), keyed by SCH_HIERARCHY::PathKey()
+    std::optional<std::set<wxString>> m_projectSchematics;
+
+    /// One schematic's sheet references, so a rebuild re-reads only what changed
+    std::map<wxString, std::vector<wxString>> m_sheetRefs;
+
     wxFileSystemWatcher*    m_watcher;          // file system watcher
     PROJECT_TREE_ITEM*      m_selectedItem;
     bool                    m_watcherNeedReset; // true if FileWatcherReset() must be called
@@ -375,6 +390,7 @@ private:
     std::unordered_map<wxString, wxTreeItemId>       m_gitTreeCache;
     std::mutex                                       m_gitStatusMutex;
     std::map<wxTreeItemId, KIGIT_COMMON::GIT_STATUS> m_gitStatusIcons;
+
     std::atomic<bool>                                m_gitIconsInitialized;
 
     /// Raw status of every file in the last pass, so a change with no tree item still reaches the panels

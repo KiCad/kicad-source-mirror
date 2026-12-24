@@ -61,21 +61,15 @@ wxString SCH_HIERARCHY::PathKey( const wxString& aPath )
 }
 
 
-void SCH_HIERARCHY::Scan( const wxString& aRootSchematic, std::set<wxString>& aSheetFiles, int aDepth )
+std::vector<wxString> SCH_HIERARCHY::SheetRefs( const wxString& aSchematic )
 {
-    wxString key = PathKey( aRootSchematic );
+    std::vector<wxString> refs;
+    wxTextFile            file;
 
-    if( aDepth > MAX_SHEET_DEPTH || aSheetFiles.count( key ) )
-        return;
+    if( !file.Open( aSchematic ) )
+        return refs;
 
-    aSheetFiles.insert( key );
-
-    wxTextFile file;
-
-    if( !file.Open( aRootSchematic ) )
-        return;
-
-    wxString rootDir = wxFileName( aRootSchematic ).GetPath();
+    wxString rootDir = wxFileName( aSchematic ).GetPath();
 
     // Older files name the field "Sheet file", and a sheet may write its properties on one line
     wxRegEx sheetfileRe( wxS( "\\(property\\s+\"sheet ?file\"\\s+\"((\\\\.|[^\"\\\\])*)\"" ),
@@ -99,9 +93,25 @@ void SCH_HIERARCHY::Scan( const wxString& aRootSchematic, std::set<wxString>& aS
             sheetFn.MakeAbsolute( rootDir );
 
             if( sheetFn.FileExists() )
-                Scan( sheetFn.GetFullPath(), aSheetFiles, aDepth + 1 );
+                refs.push_back( sheetFn.GetFullPath() );
 
             rest = rest.Mid( at + len );
         }
     }
+
+    return refs;
+}
+
+
+void SCH_HIERARCHY::Scan( const wxString& aRootSchematic, std::set<wxString>& aSheetFiles, int aDepth )
+{
+    wxString key = PathKey( aRootSchematic );
+
+    if( aDepth > MAX_SHEET_DEPTH || aSheetFiles.count( key ) )
+        return;
+
+    aSheetFiles.insert( key );
+
+    for( const wxString& ref : SheetRefs( aRootSchematic ) )
+        Scan( ref, aSheetFiles, aDepth + 1 );
 }

@@ -151,6 +151,9 @@ public:
         return m_topLevelSheets;
     }
 
+    /// The listed top-level sheets that are on disk, as absolute paths, in the order listed.
+    std::vector<wxString> ExistingTopLevelSheetFiles() const;
+
     /// True when the last read of the file replaced a top-level sheet list held from before it
     bool TopLevelSheetsChangedOnLoad() const { return m_topLevelSheetsChanged; }
 

@@ -908,6 +908,34 @@ bool PROJECT_FILE::MigrateFromLegacy( wxConfigBase* aCfg )
 }
 
 
+std::vector<wxString> PROJECT_FILE::ExistingTopLevelSheetFiles() const
+{
+    std::vector<wxString> files;
+
+    if( !m_project )
+        return files;
+
+    for( const TOP_LEVEL_SHEET_INFO& info : m_topLevelSheets )
+    {
+        // A legacy project lists the KiCad name but keeps the file under the legacy extension
+        for( const std::string& ext : { FILEEXT::KiCadSchematicFileExtension, FILEEXT::LegacySchematicFileExtension } )
+        {
+            wxFileName sheetFile( info.filename );
+            sheetFile.MakeAbsolute( m_project->GetProjectPath() );
+            sheetFile.SetExt( ext );
+
+            if( sheetFile.IsFileReadable() )
+            {
+                files.push_back( sheetFile.GetFullPath() );
+                break;
+            }
+        }
+    }
+
+    return files;
+}
+
+
 bool PROJECT_FILE::LoadFromFile( const wxString& aDirectory )
 {
     std::vector<TOP_LEVEL_SHEET_INFO> previousSheets = m_topLevelSheets;

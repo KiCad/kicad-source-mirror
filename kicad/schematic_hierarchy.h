@@ -21,6 +21,7 @@
 #define KICAD_SCHEMATIC_HIERARCHY_H
 
 #include <set>
+#include <vector>
 
 #include <wx/string.h>
 
@@ -32,6 +33,9 @@ namespace SCH_HIERARCHY
  * directory listing all match on one file. Symbolic links are not resolved.
  */
 wxString PathKey( const wxString& aPath );
+
+/// The schematics aSchematic names as its sheets, skipping any that is not on disk
+std::vector<wxString> SheetRefs( const wxString& aSchematic );
 
 /**
  * Collect aRootSchematic and every schematic it reaches through its sheets, by PathKey(). A text

@@ -92,6 +92,7 @@
 #include "kicad_manager_frame.h"
 
 #include "project_tree_pane.h"
+#include "schematic_hierarchy.h"
 #include <widgets/kistatusbar.h>
 #include <widgets/mdw_editing.h>
 
@@ -543,6 +544,91 @@ std::vector<wxString> getProjects( const wxDir& dir )
 }
 
 
+/// Ends a walk a symlinked directory could otherwise spell out forever
+static constexpr size_t MAX_PROJECT_SHEETS = 5000;
+
+
+const std::set<wxString>& PROJECT_TREE_PANE::projectSchematics()
+{
+    if( m_projectSchematics )
+        return *m_projectSchematics;
+
+    // Prj() is the empty project until one is open, and it has no project file
+    if( !Pgm().GetSettingsManager().IsProjectOpen() )
+    {
+        static const std::set<wxString> none;
+        return none;
+    }
+
+    std::set<wxString>&   reached = m_projectSchematics.emplace();
+    std::vector<wxString> pending = Prj().GetProjectFile().ExistingTopLevelSheetFiles();
+
+    while( !pending.empty() && reached.size() < MAX_PROJECT_SHEETS )
+    {
+        wxString path = pending.back();
+        wxString key = SCH_HIERARCHY::PathKey( path );
+
+        pending.pop_back();
+
+        if( !reached.insert( key ).second )
+            continue;
+
+        auto cached = m_sheetRefs.find( key );
+
+        if( cached == m_sheetRefs.end() )
+            cached = m_sheetRefs.emplace( key, SCH_HIERARCHY::SheetRefs( path ) ).first;
+
+        pending.insert( pending.end(), cached->second.begin(), cached->second.end() );
+    }
+
+    return *m_projectSchematics;
+}
+
+
+// Keep a schematic the project reaches, or one named after a project in the same folder, which is
+// that project's root. A legacy hierarchy is not followed, so only its roots are kept.
+bool PROJECT_TREE_PANE::listsSchematic( const wxString& aPath, const std::vector<wxString>& aProjects )
+{
+    if( projectSchematics().count( SCH_HIERARCHY::PathKey( aPath ) ) )
+        return true;
+
+    return alg::contains( aProjects, wxFileName( aPath ).GetName() );
+}
+
+
+void PROJECT_TREE_PANE::pruneSchematicRows( const wxTreeItemId& aParent, const wxString& aDir )
+{
+    wxDir dir( aDir );
+
+    if( !dir.IsOpened() )
+        return;
+
+    std::vector<wxString>     projects = getProjects( dir );
+    std::vector<wxTreeItemId> stale;
+    wxTreeItemIdValue         cookie;
+
+    for( wxTreeItemId kid = m_TreeProject->GetFirstChild( aParent, cookie ); kid.IsOk();
+         kid = m_TreeProject->GetNextChild( aParent, cookie ) )
+    {
+        PROJECT_TREE_ITEM* itemData = GetItemIdData( kid );
+
+        if( !itemData )
+            continue;
+
+        TREE_FILE_TYPE type = itemData->GetType();
+
+        if( ( type == TREE_FILE_TYPE::LEGACY_SCHEMATIC || type == TREE_FILE_TYPE::SEXPR_SCHEMATIC )
+            && !listsSchematic( itemData->GetFileName(), projects ) )
+        {
+            stale.push_back( kid );
+        }
+    }
+
+    for( const wxTreeItemId& kid : stale )
+        m_TreeProject->Delete( kid );
+}
+
+
 TREE_FILE_TYPE PROJECT_TREE_PANE::FileType( const wxString& aPath )
 {
     wxRegEx reg;
@@ -611,7 +697,6 @@ wxTreeItemId PROJECT_TREE_PANE::addItemToProjectTree( const wxString& aName,
     wxString   file = wxFileNameFromPath( aName );
     wxFileName currfile( file );
     wxFileName project( m_Parent->GetProjectFileName() );
-    bool       showAllSchematics = gitRepo() != nullptr;
 
     // Ignore legacy projects with the same name as the current project
     if( ( type == TREE_FILE_TYPE::LEGACY_PROJECT )
@@ -620,27 +705,17 @@ wxTreeItemId PROJECT_TREE_PANE::addItemToProjectTree( const wxString& aName,
         return wxTreeItemId();
     }
 
-    if( !showAllSchematics && ( currfile.GetExt() == GetFileExt( TREE_FILE_TYPE::LEGACY_SCHEMATIC )
-                                || currfile.GetExt() == GetFileExt( TREE_FILE_TYPE::SEXPR_SCHEMATIC ) ) )
+    if( type == TREE_FILE_TYPE::LEGACY_SCHEMATIC || type == TREE_FILE_TYPE::SEXPR_SCHEMATIC )
     {
+        std::vector<wxString> siblings;
+
         if( aProjectNames )
-        {
-            if( !alg::contains( *aProjectNames, currfile.GetName() ) )
-                return wxTreeItemId();
-        }
-        else
-        {
-            PROJECT_TREE_ITEM* parentTreeItem = GetItemIdData( aParent );
+            siblings = *aProjectNames;
+        else if( PROJECT_TREE_ITEM* parentTreeItem = GetItemIdData( aParent ) )
+            siblings = getProjects( wxDir( parentTreeItem->GetDir() ) );
 
-            if( !parentTreeItem )
-                return wxTreeItemId();
-
-            wxDir                 parentDir( parentTreeItem->GetDir() );
-            std::vector<wxString> projects = getProjects( parentDir );
-
-            if( !alg::contains( projects, currfile.GetName() ) )
-                return wxTreeItemId();
-        }
+        if( !listsSchematic( aName, siblings ) )
+            return wxTreeItemId();
     }
 
     // also check to see if it is already there.
@@ -775,6 +850,9 @@ wxTreeItemId PROJECT_TREE_PANE::addItemToProjectTree( const wxString& aName,
 
 void PROJECT_TREE_PANE::ReCreateTreePrj()
 {
+    m_projectSchematics.reset();
+    m_sheetRefs.clear();
+
     std::lock_guard<std::mutex> lock1( m_gitStatusMutex );
     std::lock_guard<std::mutex> lock2( m_gitTreeCacheMutex );
 
@@ -1616,6 +1694,18 @@ void PROJECT_TREE_PANE::onFileSystemEvent( wxFileSystemWatcherEvent& event )
     if( pathModified.GetFullPath().Contains( wxS( ".history" ) ) )
         return;
 
+    // A schematic changes what it references, and the project file changes which sheets are roots
+    if( pathModified.GetExt() == FILEEXT::KiCadSchematicFileExtension
+        || pathModified.GetExt() == FILEEXT::LegacySchematicFileExtension )
+    {
+        m_sheetRefs.erase( SCH_HIERARCHY::PathKey( pathModified.GetFullPath() ) );
+        m_projectSchematics.reset();
+    }
+    else if( pathModified.GetExt() == FILEEXT::ProjectFileExtension )
+    {
+        m_projectSchematics.reset();
+    }
+
     wxString subdir = pathModified.GetPath();
     wxString fn = pathModified.GetFullPath();
 
@@ -1630,6 +1720,9 @@ void PROJECT_TREE_PANE::onFileSystemEvent( wxFileSystemWatcherEvent& event )
 
     if( !root_id.IsOk() )
         return;
+
+    if( !m_projectSchematics )
+        pruneSchematicRows( root_id, subdir );
 
     CallAfter( [this] ()
     {
