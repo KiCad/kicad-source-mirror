@@ -939,6 +939,19 @@ bool SHAPE_ARC::NearestPoints( const SHAPE_ARC& aArc, VECTOR2I& aPtA, VECTOR2I& 
                 aDistSq = aPtA.SquaredDistance( aPtB );
             };
 
+    auto keepCloser =
+            [&]( const VECTOR2I& aCandidateA, const VECTOR2I& aCandidateB )
+            {
+                int64_t distSq = aCandidateA.SquaredDistance( aCandidateB );
+
+                if( distSq < aDistSq )
+                {
+                    aDistSq = distSq;
+                    aPtA = aCandidateA;
+                    aPtB = aCandidateB;
+                }
+            };
+
     aDistSq = std::numeric_limits<int64_t>::max();
 
     if( isNearlyStraight() )
@@ -1014,9 +1027,7 @@ bool SHAPE_ARC::NearestPoints( const SHAPE_ARC& aArc, VECTOR2I& aPtA, VECTOR2I& 
         if( aArc.sliceContainsPoint( pt ) )
         {
             CIRCLE circle( center2, aArc.GetRadius() );
-            aPtA = pt;
-            aPtB = circle.NearestPoint( pt );
-            aDistSq = aPtA.SquaredDistance( aPtB );
+            keepCloser( pt, circle.NearestPoint( pt ) );
 
             if( colocated || aDistSq == 0 )
             {
@@ -1033,9 +1044,7 @@ bool SHAPE_ARC::NearestPoints( const SHAPE_ARC& aArc, VECTOR2I& aPtA, VECTOR2I& 
         if( sliceContainsPoint( pt ) )
         {
             CIRCLE circle( center1, GetRadius() );
-            aPtA = circle.NearestPoint( pt );
-            aPtB = pt;
-            aDistSq = aPtA.SquaredDistance( aPtB );
+            keepCloser( circle.NearestPoint( pt ), pt );
 
             if( colocated || aDistSq == 0 )
             {
@@ -1049,7 +1058,10 @@ bool SHAPE_ARC::NearestPoints( const SHAPE_ARC& aArc, VECTOR2I& aPtA, VECTOR2I& 
 
     // The remaining checks are require the arcs to be on non-concentric circles
     if( colocated )
+    {
+        adjustForArcWidths();
         return true;
+    }
 
     CIRCLE circle1( center1, GetRadius() );
     CIRCLE circle2( center2, aArc.GetRadius() );

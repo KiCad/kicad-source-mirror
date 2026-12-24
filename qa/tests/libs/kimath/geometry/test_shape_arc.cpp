@@ -1846,4 +1846,16 @@ BOOST_AUTO_TEST_CASE( NearlyFlatArcBBoxHoldsBulge )
 }
 
 
+// Two crossing arcs have no gap between them
+BOOST_AUTO_TEST_CASE( CollideArcWithArcKeepsClosestGap )
+{
+    const SHAPE_ARC large( VECTOR2I( 0, 0 ), VECTOR2I( -7071068, 7071068 ), -ANGLE_90, 200000 );
+    const SHAPE_ARC crossing( VECTOR2I( 2000000, 9950000 ), VECTOR2I( 0, 9950000 ), ANGLE_90, 200000 );
+    int             actual = -1;
+
+    BOOST_REQUIRE( large.Collide( &crossing, 200000, &actual ) );
+    BOOST_CHECK_LE( actual, 100 );
+}
+
+
 BOOST_AUTO_TEST_SUITE_END()
