@@ -101,9 +101,8 @@ void ROUNDRECT::TransformToPolygon( SHAPE_POLY_SET& aBuffer, int aMaxError ) con
     const int x_edge = m_rect.GetWidth() - 2 * m_radius;
     const int y_edge = m_rect.GetHeight() - 2 * m_radius;
 
-    // Handle degenerate cases where dimensions are invalid
-    // This can happen with negative inflate values or zero-size rectangles
-    if( x_edge < 0 || y_edge < 0 || m_radius < 0 || w <= 0 || h <= 0 )
+    // Nothing to emit if a negative inflate collapsed the rect.
+    if( x_edge < 0 || y_edge < 0 || m_radius < 0 )
         return;
 
     const VECTOR2I& m_p0 = m_rect.GetPosition();

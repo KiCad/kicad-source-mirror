@@ -110,4 +110,15 @@ BOOST_AUTO_TEST_CASE( PlainRectangleCornerOrder )
     }
 }
 
+// A rectangle collapsed to zero height is still a shape
+BOOST_AUTO_TEST_CASE( ZeroHeight )
+{
+    ROUNDRECT rr( SHAPE_RECT( VECTOR2I( 1000, 2000 ), 20000000, 0 ), 2000000 );
+
+    SHAPE_POLY_SET poly;
+    rr.TransformToPolygon( poly, 100 );
+
+    BOOST_REQUIRE_EQUAL( poly.OutlineCount(), 1 );
+}
+
 BOOST_AUTO_TEST_SUITE_END()
