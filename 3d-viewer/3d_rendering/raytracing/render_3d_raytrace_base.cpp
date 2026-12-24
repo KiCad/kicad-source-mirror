@@ -1568,25 +1568,22 @@ SFVEC4F RENDER_3D_RAYTRACE_BASE::shadeHit( const SFVEC4F& aBgColor, const RAY& a
         if( ( objTransparency > 0.0f ) && m_boardAdapter.m_Cfg->m_Render.raytrace_refractions
           && ( aRecursiveLevel < objMaterial->GetRefractionRecursionCount() ) )
         {
-            const float airIndex = 1.000293f;
-            const float glassIndex = 1.49f;
-            const float air_over_glass = airIndex / glassIndex;
-            const float glass_over_air = glassIndex / airIndex;
+            // Objects in contact share the same index, so only a ray coming from the air bends
+            SFVEC3F refractedVector = aRay.m_Dir;
 
-            const float refractionRatio = aIsInsideObject?glass_over_air:air_over_glass;
-
-            SFVEC3F refractedVector;
-
-            if( Refract( aRay.m_Dir, aHitInfo.m_HitNormal, refractionRatio, refractedVector ) )
+            if( aIsInsideObject
+                || Refract( aRay.m_Dir, aHitInfo.m_HitNormal, AIR_OVER_GLASS_INDEX, refractedVector ) )
             {
                 // This increase the start point by a "fixed" factor so it will work the
                 // same for all distances
-                const SFVEC3F startPoint =
-                        aRay.at( aHitInfo.m_tHit + m_boardAdapter.GetNonCopperLayerThickness() *
-                                 0.25f );
+                const float   surfaceOffset = m_boardAdapter.GetNonCopperLayerThickness() * 0.25f;
+                const SFVEC3F startPoint = aRay.at( aHitInfo.m_tHit + surfaceOffset );
 
                 const unsigned int refractions_number_of_samples =
                         objMaterial->GetRefractionRayCount();
+
+                const SFVEC4F absorbance = ( SFVEC4F( 1.0f ) - diffuseColorObj ) * ( 1.0f - objTransparency )
+                                           * objMaterial->GetAbsorvance();
 
                 SFVEC4F sum_color = SFVEC4F( 0.0f );
 
@@ -1596,7 +1593,7 @@ SFVEC4F RENDER_3D_RAYTRACE_BASE::shadeHit( const SFVEC4F& aBgColor, const RAY& a
 
                     if( i == 0 )
                     {
-                        refractedRay.Init( startPoint, refractedVector );
+                        refractedRay.Init( startPoint, refractedVector, objMaterial );
                     }
                     else
                     {
@@ -1606,32 +1603,22 @@ SFVEC4F RENDER_3D_RAYTRACE_BASE::shadeHit( const SFVEC4F& aBgColor, const RAY& a
                                                 UniformRandomHemisphereDirection() *
                                                 m_boardAdapter.m_Cfg->m_Render.raytrace_spread_refractions );
 
-                        refractedRay.Init( startPoint, randomizeRefractedVector );
+                        refractedRay.Init( startPoint, randomizeRefractedVector, objMaterial );
                     }
 
                     HITINFO refractedHit;
-                    refractedHit.m_tHit = std::numeric_limits<float>::infinity();
+                    float   insideLength;
 
                     SFVEC4F refractedColor = aBgColor;
 
-                    if( m_accelerator->Intersect( refractedRay, refractedHit ) )
+                    if( m_accelerator->IntersectRefracted( refractedRay, refractedHit, surfaceOffset, insideLength ) )
                     {
                         refractedColor = shadeHit( aBgColor, refractedRay, refractedHit,
-                                                   !aIsInsideObject, aRecursiveLevel + 1, false );
-
-                        const SFVEC4F absorbance = ( SFVEC4F(1.0f) - diffuseColorObj ) *
-                                                   (1.0f - objTransparency ) *
-                                                   objMaterial->GetAbsorvance() *
-                                                   refractedHit.m_tHit;
-
-                        const SFVEC4F transparency = 1.0f / ( absorbance + 1.0f );
-
-                        sum_color += refractedColor * transparency;
+                                                   refractedRay.m_InsideMaterial != nullptr,
+                                                   aRecursiveLevel + 1, false );
                     }
-                    else
-                    {
-                        sum_color += refractedColor;
-                    }
+
+                    sum_color += refractedColor / ( absorbance * insideLength + 1.0f );
                 }
 
                 outColor = outColor * ( 1.0f - objTransparency ) + objTransparency * sum_color

@@ -128,6 +128,10 @@ inline SFVEC3F CosWeightedRandomHemisphereDirection( const SFVEC3F& n )
 }
 
 
+/// Refraction index of air relative to that of transparent objects
+constexpr float AIR_OVER_GLASS_INDEX = 1.000293f / 1.49f;
+
+
 /**
  * Based on:
  *     https://github.com/mmp/pbrt-v3/blob/master/src/core/reflection.h

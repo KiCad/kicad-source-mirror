@@ -41,6 +41,9 @@ protected:
     const OBJECT_2D* m_object2d;
 
 private:
+    /// Find where a ray travelling inside this item leaves it between two distances.
+    bool intersectFromInside( const RAY& aRay, float aTStart, float aTEnd, HITINFO& aHitInfo ) const;
+
     SFVEC3F m_diffusecolor;
 };
 

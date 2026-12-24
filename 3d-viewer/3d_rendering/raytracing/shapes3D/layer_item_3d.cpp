@@ -62,6 +62,9 @@ bool LAYER_ITEM::Intersect( const RAY& aRay, HITINFO& aHitInfo ) const
     if( fabs( tBBoxStart - tBBoxEnd ) <= FLT_EPSILON )
         return false;
 
+    if( aRay.m_InsideMaterial == m_material )
+        return intersectFromInside( aRay, tBBoxStart, tBBoxEnd, aHitInfo );
+
     const bool startedInside = m_bbox.Inside( aRay.m_Origin );
 
     if( !startedInside )
@@ -281,76 +284,45 @@ bool LAYER_ITEM::Intersect( const RAY& aRay, HITINFO& aHitInfo ) const
 
         return false;
     }
-    else
-    {
-        /// @todo Either fix the code below or get rid of it.
-        // Disabled due to refraction artifacts
-        // this will mostly happen inside the board body
-#if 0
-        // Started inside
-        const SFVEC3F boxHitPointStart = aRay.at( tBBoxStart );
-        const SFVEC3F boxHitPointEnd = aRay.at( tBBoxEnd );
-
-        const SFVEC2F boxHitPointStart2D( boxHitPointStart.x, boxHitPointStart.y );
-
-        const SFVEC2F boxHitPointEnd2D( boxHitPointEnd.x, boxHitPointEnd.y );
-
-        if( !( m_object2d->IsPointInside( boxHitPointStart2D ) &&
-               m_object2d->IsPointInside( boxHitPointEnd2D ) ) )
-            return false;
-
-        float tOut;
-        SFVEC2F outNormal;
-        RAYSEG2D raySeg( boxHitPointStart2D, boxHitPointEnd2D );
-
-        if( ( m_object2d->IsPointInside( boxHitPointStart2D )
-            && m_object2d->IsPointInside( boxHitPointEnd2D ) ) )
-        {
-            if( tBBoxEnd < aHitInfo.m_tHit )
-            {
-                aHitInfo.m_tHit = tBBoxEnd;
-                aHitInfo.m_HitPoint = aRay.at( tBBoxEnd );
-                aHitInfo.pHitObject = this;
-
-                if( aRay.m_Dir.z > 0.0f )
-                    aHitInfo.m_HitNormal = SFVEC3F( 0.0f, 0.0f, -1.0f );
-                else
-                    aHitInfo.m_HitNormal = SFVEC3F( 0.0f, 0.0f,  1.0f );
-
-                m_material->Generate( aHitInfo.m_HitNormal, aRay, aHitInfo );
-
-                return true;
-            }
-        }
-        else
-        {
-            if( m_object2d->Intersect( raySeg, &tOut, &outNormal ) )
-            {
-                // The hitT is a hit value for the segment length 'start' - 'end',
-                // so it ranges from 0.0 - 1.0. We now convert it to a 3D hit position
-                // and calculate the real hitT of the ray.
-                const SFVEC3F hitPoint = boxHitPointStart +
-                                         ( boxHitPointEnd - boxHitPointStart ) * tOut;
-
-                const float t = glm::length( hitPoint - aRay.m_Origin );
-
-                if( t < aHitInfo.m_tHit )
-                {
-                    aHitInfo.m_tHit = t;
-                    aHitInfo.m_HitPoint = hitPoint;
-                    aHitInfo.m_HitNormal = SFVEC3F( outNormal.x, outNormal.y, 0.0f );
-                    aHitInfo.pHitObject = this;
-
-                    m_material->Generate( aHitInfo.m_HitNormal, aRay, aHitInfo );
-
-                    return true;
-                }
-            }
-        }
-#endif
-    }
 
     return false;
+}
+
+
+bool LAYER_ITEM::intersectFromInside( const RAY& aRay, float aTStart, float aTEnd, HITINFO& aHitInfo ) const
+{
+    const SFVEC2F start = aRay.at2D( aTStart );
+    const SFVEC2F end = aRay.at2D( aTEnd );
+    const bool    goingDown = aRay.m_dirIsNeg[2];
+    const float   zCap = goingDown ? m_bbox.Min().z : m_bbox.Max().z;
+    const float   tCap = ( zCap - aRay.m_Origin.z ) * aRay.m_InvDir.z;
+
+    float   t = aTEnd;
+    SFVEC3F normal( 0.0f, 0.0f, goingDown ? -1.0f : 1.0f );
+
+    if( tCap > NextFloatUp( aTEnd ) || !m_object2d->IsPointInside( end ) )
+    {
+        // Look back from outside for the edge the ray left by. Borders between the tiles of a
+        // layer have none, so there the ray carries on into the next tile
+        float   tEdge;
+        SFVEC2F edgeNormal;
+
+        if( start == end || !m_object2d->Intersect( RAYSEG2D( end, start ), &tEdge, &edgeNormal ) )
+            return false;
+
+        t = glm::mix( aTEnd, aTStart, tEdge );
+        normal = SFVEC3F( edgeNormal, 0.0f );
+    }
+
+    if( t <= 0.0f || t >= aHitInfo.m_tHit )
+        return false;
+
+    aHitInfo.m_tHit = t;
+    aHitInfo.m_HitPoint = aRay.at( t );
+    aHitInfo.m_HitNormal = normal;
+    aHitInfo.pHitObject = this;
+
+    return true;
 }
 
 

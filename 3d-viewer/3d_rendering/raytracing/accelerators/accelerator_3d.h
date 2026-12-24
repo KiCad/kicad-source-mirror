@@ -45,6 +45,10 @@ public:
 
     virtual bool IntersectP( const RAY& aRay, float aMaxDistance ) const = 0;
 
+    /// Follow a ray from inside a transparent material, bending it where it leaves.  \a aRay becomes
+    /// the last section of the path and \a aInsideLength the distance travelled in the material.
+    bool IntersectRefracted( RAY& aRay, HITINFO& aHitInfo, float aSurfaceOffset, float& aInsideLength ) const;
+
 protected:
     BBOX_3D m_bbox;
 };

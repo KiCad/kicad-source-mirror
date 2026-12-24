@@ -24,6 +24,9 @@
 #include <plugins/3dapi/xv3d_types.h>
 
 
+class MATERIAL;
+
+
 enum class RAY_CLASSIFICATION
 {
     MMM,
@@ -70,7 +73,11 @@ struct RAY
 
     unsigned int m_dirIsNeg[3];
 
-    void Init( const SFVEC3F& o, const SFVEC3F& d );
+    /// Material the ray is travelling inside, or nullptr in air.  Objects of this material report
+    /// where the ray leaves them, with a normal pointing along the ray.
+    const MATERIAL* m_InsideMaterial;
+
+    void Init( const SFVEC3F& o, const SFVEC3F& d, const MATERIAL* aInsideMaterial = nullptr );
 
     bool IntersectSphere( const SFVEC3F &aCenter,
                           float aRadius,

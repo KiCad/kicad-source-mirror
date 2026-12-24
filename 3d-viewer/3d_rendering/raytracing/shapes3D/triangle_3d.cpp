@@ -229,7 +229,9 @@ bool TRIANGLE::Intersect( const RAY& aRay, HITINFO& aHitInfo ) const
     if( ( u + v ) > 1.0f )
         return false;
 
-    if( glm::dot( D, m_n ) > 0.0f )
+    const bool isBackFace = glm::dot( D, m_n ) > 0.0f;
+
+    if( isBackFace && aRay.m_InsideMaterial != m_material )
         return false;
 
     aHitInfo.m_tHit = t;
@@ -240,6 +242,10 @@ bool TRIANGLE::Intersect( const RAY& aRay, HITINFO& aHitInfo ) const
             glm::normalize( ( 1.0f - u - v ) * m_normal[0] + u * m_normal[1] + v * m_normal[2] );
 
     m_material->Generate( aHitInfo.m_HitNormal, aRay, aHitInfo );
+
+    // Smoothed normals can tilt past the silhouette, but an exit must point along the ray
+    if( isBackFace && glm::dot( D, aHitInfo.m_HitNormal ) <= 0.0f )
+        aHitInfo.m_HitNormal = m_n;
 
     aHitInfo.pHitObject = this;
 

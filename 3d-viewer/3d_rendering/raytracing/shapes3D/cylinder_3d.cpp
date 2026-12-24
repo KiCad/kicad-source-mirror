@@ -69,7 +69,7 @@ bool CYLINDER::Intersect( const RAY& aRay, HITINFO& aHitInfo ) const
 
         if( ( z >= m_bbox.Min().z ) && ( z <= m_bbox.Max().z ) )
         {
-            if( t < aHitInfo.m_tHit )
+            if( t > 0.0f && t < aHitInfo.m_tHit )
             {
                 hitResult = true;
                 aHitInfo.m_tHit = t;
@@ -83,7 +83,7 @@ bool CYLINDER::Intersect( const RAY& aRay, HITINFO& aHitInfo ) const
 
             if( ( z1 > m_bbox.Min().z ) && ( z1 < m_bbox.Max().z ) )
             {
-                if( t1 < aHitInfo.m_tHit )
+                if( t1 > 0.0f && t1 < aHitInfo.m_tHit )
                 {
                     hitResult = true;
                     aHitInfo.m_tHit = t1;
@@ -137,7 +137,7 @@ bool CYLINDER::IntersectP(const RAY& aRay , float aMaxDistance ) const
 
         if( ( z >= m_bbox.Min().z ) && ( z <= m_bbox.Max().z ) )
         {
-            if( t < aMaxDistance )
+            if( t > 0.0f && t < aMaxDistance )
                 return true;
         }
 
@@ -146,7 +146,7 @@ bool CYLINDER::IntersectP(const RAY& aRay , float aMaxDistance ) const
 
         if( ( z1 > m_bbox.Min().z ) && ( z1 < m_bbox.Max().z ) )
         {
-            if( t1 < aMaxDistance )
+            if( t1 > 0.0f && t1 < aMaxDistance )
                 return true;
         }
     }

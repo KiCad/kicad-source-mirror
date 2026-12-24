@@ -28,11 +28,12 @@
 
 //static unsigned int gs_next_rayID = 0;
 
-void RAY::Init( const SFVEC3F& o, const SFVEC3F& d )
+void RAY::Init( const SFVEC3F& o, const SFVEC3F& d, const MATERIAL* aInsideMaterial )
 {
     m_Origin = o;
     m_Dir = d;
     m_InvDir = 1.0f / d;
+    m_InsideMaterial = aInsideMaterial;
 
     rayID = 0;  // Not used, just set to 0
     //rayID = gs_next_rayID;
