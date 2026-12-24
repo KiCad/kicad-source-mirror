@@ -41,8 +41,6 @@
 
 BOOST_AUTO_TEST_SUITE( ProjectArchiver )
 
-#if !defined( _WIN32 )
-
 namespace
 {
 
@@ -66,18 +64,6 @@ void writeFile( const wxString& aPath, const std::string& aContent )
 }
 
 
-// Returns false when the file stays readable, which happens when the tests run as root.
-bool makeUnreadable( const wxString& aPath )
-{
-    if( chmod( aPath.fn_str(), 0 ) != 0 )
-        return false;
-
-    wxLogNull noLog;
-    wxFFile   probe( aPath, wxT( "rb" ) );
-    return !probe.IsOpened();
-}
-
-
 std::set<wxString> zipEntryNames( const wxString& aZipPath )
 {
     std::set<wxString> names;
@@ -98,14 +84,32 @@ std::set<wxString> zipEntryNames( const wxString& aZipPath )
 }
 
 
+#if !defined( _WIN32 )
+
+// Returns false when the file stays readable, which happens when the tests run as root.
+bool makeUnreadable( const wxString& aPath )
+{
+    if( chmod( aPath.fn_str(), 0 ) != 0 )
+        return false;
+
+    wxLogNull noLog;
+    wxFFile   probe( aPath, wxT( "rb" ) );
+    return !probe.IsOpened();
+}
+
+
 void removeProjectDir( const wxString& aDir, const wxString& aUnreadable )
 {
     chmod( aUnreadable.fn_str(), 0600 );
     wxFileName::Rmdir( aDir, wxPATH_RMDIR_RECURSIVE );
 }
 
+#endif // !_WIN32
+
 } // anonymous namespace
 
+
+#if !defined( _WIN32 )
 
 BOOST_AUTO_TEST_CASE( Archive_UnreadableFileRaisesNoSystemError )
 {
@@ -197,5 +201,28 @@ BOOST_AUTO_TEST_CASE( Archive_KeepsPartialArchiveWhenAFileIsUnreadable )
 }
 
 #endif // !_WIN32
+
+
+BOOST_AUTO_TEST_CASE( Archive_SkipsAutosaveFiles )
+{
+    wxString sep = wxFileName::GetPathSeparator();
+    wxString dir = makeProjectDir( wxT( "autosave" ) );
+    wxString zip = dir + wxT( ".zip" );
+
+    writeFile( dir + sep + wxT( "board.kicad_pcb" ), "(kicad_pcb)\n" );
+    writeFile( dir + sep + wxT( "_autosave-board.kicad_pcb" ), "(kicad_pcb)\n" );
+
+    WX_STRING_REPORTER reporter;
+
+    BOOST_REQUIRE( PROJECT_ARCHIVER::Archive( dir, zip, reporter ) );
+
+    std::set<wxString> names = zipEntryNames( zip );
+    BOOST_REQUIRE( names.count( wxT( "board.kicad_pcb" ) ) == 1 );
+    BOOST_CHECK( names.count( wxT( "_autosave-board.kicad_pcb" ) ) == 0 );
+
+    wxRemoveFile( zip );
+    wxFileName::Rmdir( dir, wxPATH_RMDIR_RECURSIVE );
+}
+
 
 BOOST_AUTO_TEST_SUITE_END()
