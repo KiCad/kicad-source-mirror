@@ -25,6 +25,7 @@
 #include "project_tree.h"
 #include "project_tree_item.h"
 #include "project_tree_pane.h"
+#include "schematic_hierarchy.h"
 #include <dialogs/dialog_git_mr_review.h>
 #include <widgets/git_commit_pane.h>
 #include "local_history_pane.h"
@@ -1833,77 +1834,6 @@ bool KICAD_MANAGER_FRAME::OpenLibraryPart( FRAME_T aEditor, const LIB_ID& aId )
 }
 
 
-/// A symlinked directory spells a new path at each level, so depth is what ends the walk
-static constexpr int MAX_SHEET_DEPTH = 100;
-
-
-static wxString unescapeSexprString( const wxString& aText )
-{
-    wxString out;
-    out.reserve( aText.length() );
-
-    for( size_t ii = 0; ii < aText.length(); ++ii )
-    {
-        if( aText[ii] == '\\' && ii + 1 < aText.length() )
-            ++ii;
-
-        out += aText[ii];
-    }
-
-    return out;
-}
-
-
-/**
- * Collect aRootSchematic and every schematic it reaches through its sheets. A text scan, so it
- * does not load them.
- *
- * @param aSheetFiles collects the paths, and doubles as the recursion guard.
- */
-static void ScanSchematicHierarchy( const wxString& aRootSchematic, std::set<wxString>& aSheetFiles, int aDepth = 0 )
-{
-    if( aDepth > MAX_SHEET_DEPTH || aSheetFiles.count( aRootSchematic ) )
-        return;
-
-    aSheetFiles.insert( aRootSchematic );
-
-    wxTextFile file;
-
-    if( !file.Open( aRootSchematic ) )
-        return;
-
-    wxString rootDir = wxFileName( aRootSchematic ).GetPath();
-
-    // Older files name the field "Sheet file", and a sheet may write its properties on one line
-    wxRegEx sheetfileRe( wxS( "\\(property\\s+\"sheet ?file\"\\s+\"((\\\\.|[^\"\\\\])*)\"" ),
-                         wxRE_ADVANCED | wxRE_ICASE );
-
-    for( size_t ii = 0; ii < file.GetLineCount(); ++ii )
-    {
-        wxString rest = file.GetLine( ii );
-
-        while( sheetfileRe.Matches( rest ) )
-        {
-            size_t at = 0;
-            size_t len = 0;
-
-            if( !sheetfileRe.GetMatch( &at, &len, 0 ) )
-                break;
-
-            wxFileName sheetFn( unescapeSexprString( sheetfileRe.GetMatch( rest, 1 ) ) );
-
-            // Normalizes an absolute reference too, so one file gives one entry
-            sheetFn.MakeAbsolute( rootDir );
-
-            if( sheetFn.FileExists() )
-                ScanSchematicHierarchy( sheetFn.GetFullPath(), aSheetFiles, aDepth + 1 );
-
-            rest = rest.Mid( at + len );
-        }
-    }
-}
-
-
 void KICAD_MANAGER_FRAME::OpenProjectTreeFile( const wxString& aPath, TREE_FILE_TYPE aType )
 {
     wxString      fullFileName = aPath;
@@ -1936,7 +1866,7 @@ void KICAD_MANAGER_FRAME::OpenProjectTreeFile( const wxString& aPath, TREE_FILE_
             std::set<wxString> hierarchyFiles;
 
             if( !rootSchematic.IsEmpty() && wxFileExists( rootSchematic ) )
-                ScanSchematicHierarchy( rootSchematic, hierarchyFiles );
+                SCH_HIERARCHY::Scan( rootSchematic, hierarchyFiles );
 
             // Flat designs keep every page in its own top-level sheet file
             for( const TOP_LEVEL_SHEET_INFO& info : Prj().GetProjectFile().GetTopLevelSheets() )
@@ -1945,10 +1875,10 @@ void KICAD_MANAGER_FRAME::OpenProjectTreeFile( const wxString& aPath, TREE_FILE_
                 topSheet.MakeAbsolute( Prj().GetProjectPath() );
 
                 if( topSheet.FileExists() )
-                    ScanSchematicHierarchy( topSheet.GetFullPath(), hierarchyFiles );
+                    SCH_HIERARCHY::Scan( topSheet.GetFullPath(), hierarchyFiles );
             }
 
-            bool isInHierarchy = hierarchyFiles.count( fullFileName ) > 0;
+            bool isInHierarchy = hierarchyFiles.count( SCH_HIERARCHY::PathKey( fullFileName ) ) > 0;
 
             if( isInHierarchy )
             {

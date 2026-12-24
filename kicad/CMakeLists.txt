@@ -48,6 +48,7 @@ set( KICAD_SRCS
     project_tree.cpp
     project_tree_item.cpp
     project_tree_traverser.cpp
+    schematic_hierarchy.cpp
     update_manager.cpp
     toolbars_kicad_manager.cpp
     tools/kicad_manager_actions.cpp
