@@ -33,7 +33,7 @@ using namespace DRCRULE_T;
 
 
 DRC_RULES_PARSER::DRC_RULES_PARSER( const wxString& aSource, const wxString& aSourceDescr ) :
-        DRC_RULES_LEXER( aSource.ToStdString(), aSourceDescr ),
+        DRC_RULES_LEXER( aSource.ToStdString( wxConvUTF8 ), aSourceDescr ),
         m_requiredVersion( 0 ),
         m_tooRecent( false ),
         m_reporter( nullptr )

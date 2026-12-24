@@ -719,7 +719,7 @@ void DRC_ENGINE::loadRules( const wxFileName& aPath )
 
             while( char* line = lineReader.ReadLine() )
             {
-                wxString str( line );
+                wxString str = wxString::FromUTF8( line );
                 str = m_board->ConvertCrossReferencesToKIIDs( str );
                 str = ExpandTextVars( str, &resolver, INTERNAL );
 
