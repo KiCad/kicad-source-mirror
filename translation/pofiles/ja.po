@@ -18,7 +18,7 @@ msgstr ""
 "Project-Id-Version: kicad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-21 17:47-0800\n"
-"PO-Revision-Date: 2026-12-23 22:42+0000\n"
+"PO-Revision-Date: 2026-12-24 16:00+0000\n"
 "Last-Translator: 2tama3 <2tama3@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/kicad/master-"
 "source/ja/>\n"
@@ -7528,7 +7528,7 @@ msgstr "コミットしました。"
 
 #: common/dialogs/git/git_commit_pane.cpp:2952
 msgid "Committed locally."
-msgstr "局部をコミットしました。"
+msgstr "ローカルをコミットしました。"
 
 #: common/dialogs/git/git_commit_pane.cpp:3197
 msgid "Committed. No remote is configured to push to."
@@ -9206,9 +9206,8 @@ msgid "Compare"
 msgstr "比較"
 
 #: common/dialogs/git/panel_mdw_versions_base.cpp:56
-#, fuzzy
 msgid "Select a version to compare it with the previous one."
-msgstr "比較対象となるライブラリーを選択して下さい。"
+msgstr "比較対象となる以前の版を選択して下さい。"
 
 #: common/dialogs/git/workspace_detail.cpp:44
 #: common/lib_tree_model_adapter.cpp:553 common/lib_tree_model_adapter.cpp:622
@@ -9246,9 +9245,8 @@ msgid "(top)"
 msgstr ""
 
 #: common/dialogs/git/workspace_detail.cpp:103
-#, fuzzy
 msgid "Last change"
-msgstr "前回の変更"
+msgstr "最後の変更"
 
 #: common/dialogs/git/workspace_detail.cpp:117
 #: common/widgets/mdw_part_controller.cpp:213
@@ -9256,19 +9254,17 @@ msgid "Release"
 msgstr ""
 
 #: common/dialogs/git/workspace_detail.cpp:126
-#, fuzzy
 msgid "Not placed in this design"
-msgstr "フットプリント デザイン"
+msgstr "この設計には配置されていません"
 
 #: common/dialogs/git/workspace_detail.cpp:145 common/mdw/mdw_claim_text.cpp:52
-#, fuzzy, c-format
+#, c-format
 msgid "Being edited by %s"
-msgstr "フィルター: %s"
+msgstr "%s によって編集中"
 
 #: common/dialogs/git/workspace_detail.cpp:146 common/mdw/mdw_claim_text.cpp:48
-#, fuzzy
 msgid "you"
-msgstr "レイアウト"
+msgstr "あなた"
 
 #: common/dialogs/git/workspace_detail.cpp:150
 msgid "Open"
@@ -9277,14 +9273,12 @@ msgstr "開く"
 #: common/dialogs/git/workspace_detail.cpp:180
 #: common/dialogs/git/workspace_detail.cpp:202 common/tool/actions.cpp:169
 #: common/widgets/mdw_part_controller.cpp:1051
-#, fuzzy
 msgid "Change State..."
-msgstr "シンボルを変更..."
+msgstr "状態を変更..."
 
 #: common/dialogs/git/workspace_detail.cpp:180
-#, fuzzy
 msgid "Reading states..."
-msgstr "作者を読み込み中..."
+msgstr "状態を読み込み中..."
 
 #: common/dialogs/git/workspace_detail.cpp:206
 msgid "Show in Folder"
@@ -9301,11 +9295,10 @@ msgid "Checked in %s as %s"
 msgstr "%s として %s にチェックイン"
 
 #: common/dialogs/git/workspace_item_files.cpp:361
-#, fuzzy
 msgid "Could not check whether that is your working file. Choose another file."
 msgstr ""
-"作業ファイルを確認できませんでした。 プロジェクト ファイルを上書きの前に、も"
-"う一度試してください。"
+"それがあなたの作業ファイルか確認できませんでした。 別のファイルを選択してくだ"
+"さい。"
 
 #: common/dialogs/git/workspace_item_files.cpp:372
 msgid ""
@@ -9363,29 +9356,26 @@ msgid_plural "%zu filters"
 msgstr[0] "%zU個のフィルター"
 
 #: common/dialogs/git/workspace_search_query.cpp:114
-#, fuzzy, c-format
+#, c-format
 msgid "You do not have access to search %s."
-msgstr "ファイル \"%s\" を保存するための書き込み権限がありません。"
+msgstr "あなたは %s を検索する権限がありません。"
 
 #: common/dialogs/git/workspace_search_query.cpp:122
-#, fuzzy, c-format
+#, c-format
 msgid "Could not search %s."
-msgstr "%s を保存出来ません。"
+msgstr "%s を検索できません。"
 
 #: common/dialogs/git/workspace_search_query.cpp:203
-#, fuzzy
 msgid "Search documents"
-msgstr "単一のドキュメント"
+msgstr "ドキュメントを検索"
 
 #: common/dialogs/git/workspace_tree.cpp:221
-#, fuzzy
 msgid "Team libraries"
-msgstr "ライブラリ"
+msgstr "チーム ライブラリ"
 
 #: common/dialogs/git/workspace_tree.cpp:254
-#, fuzzy
 msgid "Not listed yet"
-msgstr "まだ未決"
+msgstr "まだリストされていない"
 
 #: common/dialogs/mdw_library_checkin_rows.cpp:135
 msgid "Changed"
@@ -10223,14 +10213,12 @@ msgid "Embedded files inherited from a parent symbol cannot be removed."
 msgstr "親シンボルから継承された埋め込みファイルは削除できません。"
 
 #: common/dialogs/panel_embedded_files.cpp:448
-#, fuzzy
 msgid "Select Export Folder"
-msgstr "フォルダを選択"
+msgstr "エクスポート先フォルダを選択"
 
 #: common/dialogs/panel_embedded_files.cpp:450
-#, fuzzy
 msgid "Select Export Directory"
-msgstr "出力するディレクトリを選択"
+msgstr "エクスポート先ディレクトリを選択"
 
 #: common/dialogs/panel_embedded_files.cpp:464
 #: eeschema/dialogs/dialog_sheet_name_entry.cpp:149
@@ -11117,14 +11105,12 @@ msgid "Via Hole"
 msgstr "ビア穴"
 
 #: common/dialogs/panel_setup_netclasses_base.cpp:56
-#, fuzzy
 msgid "Microvia Size"
-msgstr "スタック型マイクロビア"
+msgstr "マイクロビアの大きさ"
 
 #: common/dialogs/panel_setup_netclasses_base.cpp:57
-#, fuzzy
 msgid "Microvia Hole"
-msgstr "マイクロビア"
+msgstr "マイクロビアの穴"
 
 #: common/dialogs/panel_setup_netclasses_base.cpp:58
 msgid "DP Width"
@@ -11602,9 +11588,8 @@ msgid ""
 msgstr ""
 
 #: common/dialogs/panel_workspace_settings_base.cpp:17
-#, fuzzy
 msgid "Enable workspace integration"
-msgstr "Git 統合を有効化"
+msgstr "ワークスペース統合を有効化"
 
 #: common/dialogs/panel_workspace_settings_base.cpp:18
 msgid "Connect projects and team libraries to a Git or PLM server"
@@ -11625,7 +11610,7 @@ msgid "Pin"
 msgstr "ピン"
 
 #: common/diff_merge/auto_resolution.cpp:270
-#, fuzzy, c-format
+#, c-format
 msgid "Pin %s"
 msgstr "ピン %s"
 
@@ -11705,9 +11690,8 @@ msgid "Duplicate ID"
 msgstr "重複 ID"
 
 #: common/diff_merge/kicad_differ.cpp:43
-#, fuzzy
 msgid "Comparing..."
-msgstr "読み込み中..."
+msgstr "比較中..."
 
 #: common/diff_merge/kicad_differ.cpp:78
 #, c-format
@@ -12351,9 +12335,8 @@ msgid "Drill Map"
 msgstr "ドリル マップ"
 
 #: common/eda_item.cpp:602
-#, fuzzy
 msgid "Stackup Table"
-msgstr "積層構造のテーブルを追加"
+msgstr "積層構造テーブル"
 
 #: common/eda_item.cpp:603 common/eda_item.cpp:635
 #: eeschema/sch_tablecell.cpp:419 pcbnew/pcb_tablecell.cpp:314
@@ -13345,9 +13328,8 @@ msgid "%s and %zu more"
 msgstr "%s そしてあと%zu 個"
 
 #: common/git/git_transfer_busy.cpp:106
-#, fuzzy
 msgid "Waiting for another git operation to finish..."
-msgstr "Git の操作完了を待っています..."
+msgstr "別のGit の操作完了を待っています..."
 
 #: common/git/git_transfer_busy.cpp:112
 #, c-format
@@ -13519,13 +13501,13 @@ msgstr ""
 "ドの代わりにパーソナル アクセス トークンが必要です。"
 
 #: common/git/kigit_failure.cpp:302
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "%s needs a username and password. Many servers require a personal access "
 "token in place of a password."
 msgstr ""
-"%s はユーザー名とパスワードを受け入れませんでした。多くのサーバーではパスワー"
-"ドの代わりにパーソナル アクセス トークンが必要です。"
+"%s はユーザー名とパスワードが必要です。 多くのサーバーではパスワードの代わり"
+"に個人用アクセス トークンが必要です。"
 
 #: common/git/kigit_failure.cpp:307
 #, c-format
@@ -13755,9 +13737,9 @@ msgstr ""
 
 #: common/git/kigit_ignore.cpp:228 common/git/kigit_ignore.cpp:277
 #: kicad/pcm/dialogs/panel_packages_view.cpp:548
-#, fuzzy, c-format
+#, c-format
 msgid "Could not write to '%s'."
-msgstr "タグ '%s' を作成できませんでした。"
+msgstr "'%s' に書き込みできませんでした。"
 
 #: common/git/kigit_known_hosts.cpp:466
 #, c-format
@@ -13985,14 +13967,12 @@ msgstr ""
 "した。"
 
 #: common/git/libgit_backend.cpp:1036
-#, fuzzy
 msgid "Finish or abandon the current Git operation before undoing a commit."
-msgstr "コミットを修正する前に現在のGit操作を完了するか諦めてください。"
+msgstr "コミットをもとに戻す前に現在のGit操作を完了するか諦めてください。"
 
 #: common/git/libgit_backend.cpp:1053
-#, fuzzy
 msgid "Could not check whether the commit was already sent to a remote."
-msgstr "コミット作者を記録できませんでした。"
+msgstr "コミットを既にリモートに送っているか確認できませんでした。"
 
 #: common/git/libgit_backend.cpp:1128
 msgid ""
@@ -14003,11 +13983,10 @@ msgstr ""
 "確認してもう一度実行してください。"
 
 #: common/git/libgit_backend.cpp:1178
-#, fuzzy
 msgid "The remote changed while the push was waiting. Review it and try again."
 msgstr ""
-"プッシュを待っている間にブランチまたは最終コミットが変更しました。変更内容を"
-"確認してもう一度実行してください。"
+"プッシュを待っている間にリモートが変更されました。 変更内容を確認してもう一度"
+"実行してください。"
 
 #: common/git/libgit_backend.cpp:1205 common/git/libgit_backend.cpp:2184
 #: common/git/libgit_backend.cpp:2448 common/git/libgit_backend.cpp:2763
@@ -14114,15 +14093,15 @@ msgstr ""
 "されました。"
 
 #: common/git/libgit_backend.cpp:2152
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "The incoming changes would run over changes that are not committed yet:%s\n"
 "\n"
 "Commit them first."
 msgstr ""
-"変更の取得によってまだコミットしていないファイルが上書きされます:%s\n"
+"変更の取得によってまだコミットしていない変更が上書きされます:%s\n"
 "\n"
-"まずはコミットするか破棄してください。"
+"まずはそれらをコミットしてください。"
 
 #: common/git/libgit_backend.cpp:2161
 #, c-format
@@ -14243,12 +14222,11 @@ msgid ""
 msgstr ""
 
 #: common/git/libgit_backend.cpp:2720
-#, fuzzy
 msgid ""
 "Could not undo the merge, so the project files may be left part way merged."
 msgstr ""
-"プロジェクト ファイルを更新できませんでした。部分的に変更した可能性がありま"
-"す。"
+"マージを元に戻すことができませんでした。プロジェクト ファイルが途中までマージ"
+"された状態がのこっている可能性があります。"
 
 #: common/git/libgit_backend.cpp:2726
 msgid "Could not merge the fetched changes."
@@ -15325,18 +15303,16 @@ msgid "PCB: Export HPGL"
 msgstr "PCB: HPGL としてエクスポート"
 
 #: common/jobs/job_export_pcb_hyperlynx.cpp:36
-#, fuzzy
 msgid "Export Hyperlynx"
-msgstr "HyperLynx レイアウトをエクスポート"
+msgstr "ハイパーリンク としてエクスポート"
 
 #: common/jobs/job_export_pcb_hyperlynx.cpp:42
 msgid "Export Hyperlynx Job Settings"
 msgstr "ハイパーリンク エクスポートのジョブ設定"
 
 #: common/jobs/job_export_pcb_hyperlynx.cpp:56
-#, fuzzy
 msgid "PCB: Export Hyperlynx"
-msgstr "HyperLynx レイアウトをエクスポート"
+msgstr "PCB: ハイパーリンクとしてエクスポート"
 
 #: common/jobs/job_export_pcb_idf.cpp:63
 #: pcbnew/dialogs/dialog_export_idf_base.h:77
@@ -15639,19 +15615,16 @@ msgid "Special: Copy Files"
 msgstr "特別: ファイルのコピー"
 
 #: common/jobs/job_special_execute.cpp:161
-#, fuzzy
 msgid "Python interpreter shipped with KiCad"
-msgstr "Python インタプリタの状態"
+msgstr "KiCad付属のPython インタプリタ"
 
 #: common/jobs/job_special_execute.cpp:162
-#, fuzzy
 msgid "Board file of the project"
-msgstr "プロジェクトのプッシュに失敗しました"
+msgstr "プロジェクトの基板ファイル"
 
 #: common/jobs/job_special_execute.cpp:163
-#, fuzzy
 msgid "Top-level schematic file of the project"
-msgstr "このトップ レベル シートをプロジェクトから削除"
+msgstr "プロジェクトのトップレベルの回路図ファイル"
 
 #: common/jobs/job_special_execute.cpp:203
 msgid "Special: Execute Command"
@@ -16089,9 +16062,8 @@ msgid "Via net names"
 msgstr "ネット名経由"
 
 #: common/layer_id.cpp:443
-#, fuzzy
 msgid "Layer names cannot be blank."
-msgstr "レイヤー名は空にできません。"
+msgstr "レイヤー名は空欄にできません。"
 
 #: common/layer_id.cpp:451
 #, c-format
@@ -16444,9 +16416,8 @@ msgid "'%s' never released this part"
 msgstr ""
 
 #: common/mdw/client/mdw_baseline_design.cpp:313
-#, fuzzy
 msgid "Not from a team library"
-msgstr "アクティブなライブラリーからパーツを削除"
+msgstr "チーム ライブラリには無い"
 
 #: common/mdw/client/mdw_baseline_design.cpp:339
 #, c-format
@@ -16459,9 +16430,9 @@ msgid "%s is not connected"
 msgstr "%s は接続されていません"
 
 #: common/mdw/client/mdw_baseline_design.cpp:348
-#, fuzzy, c-format
+#, c-format
 msgid "%s does not track releases"
-msgstr "%s の調整はできません"
+msgstr "%s はリリースを追跡できません"
 
 #: common/mdw/client/mdw_baseline_design.cpp:391
 #, c-format
@@ -16469,14 +16440,13 @@ msgid "%s could not be checked: %s"
 msgstr "%s を確認できませんでした: %s"
 
 #: common/mdw/client/mdw_baseline_design.cpp:410
-#, fuzzy
 msgid "Not checked"
-msgstr "覆わない"
+msgstr "未確認"
 
 #: common/mdw/client/mdw_baseline_design.cpp:420
-#, fuzzy, c-format
+#, c-format
 msgid "Released, revision %s"
-msgstr "復元版数 %s"
+msgstr "リリースした、リビジョン %s"
 
 #: common/mdw/client/mdw_baseline_design.cpp:422
 msgid "Never released"
@@ -16487,9 +16457,9 @@ msgid "Differs from every release"
 msgstr ""
 
 #: common/mdw/client/mdw_baseline_design.cpp:426
-#, fuzzy, c-format
+#, c-format
 msgid "Differs from revision %s"
-msgstr "復元版数 %s"
+msgstr "リビジョン %s と異なる"
 
 #: common/mdw/client/mdw_baseline_design.cpp:430
 #, c-format
@@ -16517,39 +16487,32 @@ msgid "%s is not connected."
 msgstr "%s は接続されていません。"
 
 #: common/mdw/client/mdw_client.cpp:369
-#, fuzzy
 msgid "Connecting"
-msgstr "接続"
+msgstr "接続中"
 
 #: common/mdw/client/mdw_client.cpp:370
-#, fuzzy
 msgid "Connected"
-msgstr "(&C)接続"
+msgstr "接続した"
 
 #: common/mdw/client/mdw_client.cpp:371
-#, fuzzy
 msgid "Offline"
-msgstr "線"
+msgstr "オフライン"
 
 #: common/mdw/client/mdw_client.cpp:372
-#, fuzzy
 msgid "Sign in needed"
-msgstr "バス エントリーが必要"
+msgstr "サインインが必要"
 
 #: common/mdw/client/mdw_client.cpp:373
-#, fuzzy
 msgid "Verify server"
 msgstr "サーバーを確認"
 
 #: common/mdw/client/mdw_client.cpp:374
-#, fuzzy
 msgid "Backend restarting"
-msgstr "裏面のテンティング"
+msgstr "バックエンドの再起動中"
 
 #: common/mdw/client/mdw_client.cpp:375
-#, fuzzy
 msgid "Backend stopped"
-msgstr "バックドリル表面"
+msgstr "バックエンドが停止した"
 
 #: common/mdw/client/mdw_client.cpp:376
 #: common/widgets/mdw_workspace_strip.cpp:253
@@ -16557,9 +16520,8 @@ msgid "Not connected"
 msgstr "未接続"
 
 #: common/mdw/client/mdw_event_notice.cpp:45 common/mdw/mdw_claim_text.cpp:39
-#, fuzzy
 msgid "another user"
-msgstr "その他"
+msgstr "別のユーザー"
 
 #: common/mdw/client/mdw_event_notice.cpp:55
 msgid "Editing claim cleared"
@@ -16579,9 +16541,8 @@ msgid "%s was checked in by %s."
 msgstr "%s は %s としてチェックイン。"
 
 #: common/mdw/client/mdw_event_notice.cpp:67
-#, fuzzy
 msgid "Lifecycle changed"
-msgstr "タイプを変更しました"
+msgstr "ライフサイクル変更"
 
 #: common/mdw/client/mdw_event_notice.cpp:68
 #, c-format
@@ -16595,9 +16556,9 @@ msgid "'%s' cannot be read. Fix or remove it first."
 msgstr ""
 
 #: common/mdw/client/mdw_library_sources.cpp:160
-#, fuzzy, c-format
+#, c-format
 msgid "Cannot create '%s'."
-msgstr "'%s' を読み取れません。"
+msgstr "作成できません '%s' 。"
 
 #: common/mdw/client/mdw_library_sources.cpp:461
 #, c-format
@@ -16614,19 +16575,19 @@ msgid "Choose a backend and enter a location."
 msgstr ""
 
 #: common/mdw/client/mdw_library_sources.cpp:514
-#, fuzzy, c-format
+#, c-format
 msgid "'%s' cannot be used as a folder name."
-msgstr "'%s' は有効なブランチ名ではありません。"
+msgstr "'%s' はフォルダ名として使用できません。"
 
 #: common/mdw/client/mdw_library_sources.cpp:535
-#, fuzzy, c-format
+#, c-format
 msgid "'%s' already uses this location."
-msgstr "'%s' はすでに存在します。"
+msgstr "'%s' はすでにこの位置を使っています。"
 
 #: common/mdw/client/mdw_library_sources.cpp:573
-#, fuzzy, c-format
+#, c-format
 msgid "'%s' is set up by your site and cannot be removed."
-msgstr "フィールド '%s' は削除できません。"
+msgstr "'%s' はあなた側に設定され、そして削除できません。"
 
 #: common/mdw/client/mdw_library_sources.cpp:1067
 #, c-format
@@ -16639,24 +16600,21 @@ msgid "'%s' changed while its copy was being written."
 msgstr ""
 
 #: common/mdw/client/mdw_library_sources.cpp:1163
-#, fuzzy, c-format
+#, c-format
 msgid "Could not remove '%s'."
-msgstr "リモート '%s' を追加できませんでした。"
+msgstr "'%s' を削除できませんでした。"
 
 #: common/mdw/client/mdw_lifecycle.cpp:42
-#, fuzzy
 msgid "Editable"
-msgstr "テーブルを編集"
+msgstr "編集可能"
 
 #: common/mdw/client/mdw_lifecycle.cpp:43
-#, fuzzy
 msgid "Pending Review"
-msgstr "(&S)保存して確認"
+msgstr "レビューを保留中"
 
 #: common/mdw/client/mdw_lifecycle.cpp:44
-#, fuzzy
 msgid "Restricted"
-msgstr "制限"
+msgstr "制限付き"
 
 #: common/mdw/client/mdw_lifecycle.cpp:45
 msgid "Released"
@@ -16669,18 +16627,16 @@ msgid "Rev %s"
 msgstr ""
 
 #: common/mdw/client/mdw_op.cpp:215
-#, fuzzy
 msgid "Receiving objects"
-msgstr "%u/%u のオブジェクトを取得"
+msgstr "オブジェクトを受け取る"
 
 #: common/mdw/client/mdw_op.cpp:217
 msgid "Writing files"
 msgstr "ファイルを書き込み"
 
 #: common/mdw/client/mdw_op.cpp:219
-#, fuzzy
 msgid "Reading libraries"
-msgstr "シンボル ライブラリを読み込み中"
+msgstr "ライブラリーを読み込み中"
 
 #: common/mdw/client/mdw_op.cpp:226
 #, c-format
@@ -16699,9 +16655,8 @@ msgstr ""
 
 #: common/mdw/client/mdw_project_ref.cpp:109
 #: eeschema/dialogs/panel_symbol_fields_workspace.cpp:351
-#, fuzzy
 msgid "This project is not linked to a workspace item."
-msgstr "このプロジェクトにレスキューは必要ありません。"
+msgstr "このプロジェクトは、 ワークスペースのアイテムに、 リンクされていません。"
 
 #: common/mdw/client/mdw_release_readiness.cpp:34
 msgid ""
@@ -16733,13 +16688,12 @@ msgstr ""
 "ださい。"
 
 #: common/mdw/client/mdw_release_readiness.cpp:62
-#, fuzzy
 msgid ""
 "The design has changes that are not committed yet. Commit and push them "
 "before releasing."
 msgstr ""
-"まだコミットされていない変更があります。 変更の取得を実行するとそれらに影響し"
-"てしまうで、先ずはコミットしてください。"
+"設計にまだコミットされていない変更があります。 リリースする前に、 コミットし"
+"てプッシュしてください。"
 
 #: common/mdw/client/mdw_release_readiness.cpp:64
 msgid ""
@@ -16750,9 +16704,8 @@ msgstr ""
 "イン してください。"
 
 #: common/mdw/client/mdw_release_readiness.cpp:68
-#, fuzzy
 msgid "The design is ready to release."
-msgstr "名前 '%s' はすでに使われています。"
+msgstr "この設計はリリースする準備が出来ている。"
 
 #: common/mdw/client/mdw_revision_copy.cpp:173
 #, c-format
@@ -16776,9 +16729,8 @@ msgid "%s could not be started."
 msgstr "%s を起動できませんでした。"
 
 #: common/mdw/mdw_claim_text.cpp:46
-#, fuzzy
 msgid "Editing claim unknown"
-msgstr "編集オプション"
+msgstr "不明な要求の編集"
 
 #: common/mdw/mdw_claim_text.cpp:55
 #, c-format
@@ -16791,10 +16743,10 @@ msgid "Being edited by %s since %s (%s)"
 msgstr ""
 
 #: common/mdw/mdw_claim_text.cpp:61
-#, fuzzy, c-format
+#, c-format
 msgid "%d day"
 msgid_plural "%d days"
-msgstr[0] "%d 日前"
+msgstr[0] "%d 日"
 
 #: common/mdw/mdw_claim_text.cpp:71
 #, c-format
@@ -16894,9 +16846,8 @@ msgid "Start Editing"
 msgstr "編集を開始"
 
 #: common/mdw/mdw_claim_text.cpp:172
-#, fuzzy
 msgid "Stop Editing"
-msgstr "編集"
+msgstr "編集を停止"
 
 #: common/mdw/mdw_claim_text.cpp:172
 msgid "Undo Check Out"
@@ -16941,9 +16892,9 @@ msgid "The workspace backend keeps stopping."
 msgstr ""
 
 #: common/mdw/mdw_setup.cpp:171
-#, fuzzy, c-format
+#, c-format
 msgid "'%s' is already being updated."
-msgstr "名前 '%s' はすでに使われています。"
+msgstr "'%s' はすでに更新されています。"
 
 #: common/mdw/mdw_setup.cpp:344
 #, c-format
@@ -16957,15 +16908,12 @@ msgstr ""
 "'%s' はすでに存在します。 '%s' を設定するには別の場所に移動してください。"
 
 #: common/mdw/mdw_setup.cpp:923
-#, fuzzy
 msgid "The library copy changed. List its changes again."
-msgstr ""
-"解決するあいだにリポジトリが変更されており、再度変更の取得をしてください。"
+msgstr "ライブラリのコピーが変更されており、再度変更をリストしてください。"
 
 #: common/mdw/mdw_setup.cpp:1048 common/mdw/mdw_setup.cpp:2594
-#, fuzzy
 msgid "The library copy is being updated."
-msgstr "ライブラリ フォルダにアクセス出来ません。"
+msgstr "ライブラリ コピーは既に更新されている。"
 
 #: common/mdw/mdw_setup.cpp:1491
 #, c-format
@@ -16983,20 +16931,17 @@ msgid "Could not lock '%s'."
 msgstr "'%s'をロックできませんでした。"
 
 #: common/mdw/mdw_setup.cpp:2454
-#, fuzzy
 msgid "The library could not be saved in the current file format."
-msgstr "このライブラリは現在の設定では有効化されていません。"
+msgstr "このライブラリは、 いまのフォーマットでは保存できません。"
 
 #: common/mdw/mdw_setup.cpp:2464
-#, fuzzy
 msgid "The library changed while it was being upgraded."
-msgstr ""
-"解決するあいだにリポジトリが変更されており、再度変更の取得をしてください。"
+msgstr "アップグレード中にライブラリは変更されました。"
 
 #: common/mdw/mdw_setup.cpp:2475
-#, fuzzy, c-format
+#, c-format
 msgid "The upgrade did not save '%s'."
-msgstr "%s を保存出来ません。"
+msgstr "アップグレードは '%s' を保存出来ません。"
 
 #: common/mdw/mdw_setup.cpp:2487
 #, c-format
@@ -17010,9 +16955,9 @@ msgid ""
 msgstr ""
 
 #: common/mdw/mdw_setup.cpp:2581
-#, fuzzy, c-format
+#, c-format
 msgid "'%s' is not in the current file format."
-msgstr "'%s' は有効なライブラリ識別子フォーマットではありません。"
+msgstr "'%s' は今のファイル フォーマットではありません。"
 
 #: common/mdw/mdw_setup.cpp:2602
 #, c-format
@@ -17032,9 +16977,8 @@ msgid "The upgrade was not checked in."
 msgstr "アップグレードはチェックインされませんでした。"
 
 #: common/mdw/mdw_types.cpp:319
-#, fuzzy
 msgid "The backend does not support this operation."
-msgstr "この言語はオペレーティングシステムで対応していない。"
+msgstr "バックエンドはこの操作に対応していない。"
 
 #: common/mdw/mdw_types.cpp:320
 msgid "Not authenticated to the workspace."
@@ -17061,19 +17005,16 @@ msgid "The item is locked by another user."
 msgstr "アイテムは他のユーザーによってロックされています。"
 
 #: common/mdw/mdw_types.cpp:326
-#, fuzzy
 msgid "You do not hold the lock on this item."
-msgstr "コミット ツリーを読み取ることができませんでした。"
+msgstr "このアイテムのロックをは保持していません。"
 
 #: common/mdw/mdw_types.cpp:327
-#, fuzzy
 msgid "The item was not found."
-msgstr "データベース ファイルが見つかりません。"
+msgstr "そのアイテムは見つかりません。"
 
 #: common/mdw/mdw_types.cpp:328
-#, fuzzy
 msgid "The revision was not found."
-msgstr "データベース ファイルが見つかりません。"
+msgstr "リビジョンは見つかりません。"
 
 #: common/mdw/mdw_types.cpp:329
 msgid "The item changed in the workspace since it was checked out."
@@ -17088,14 +17029,12 @@ msgid "There are no changes to check in."
 msgstr "チェックインする変更はありません。"
 
 #: common/mdw/mdw_types.cpp:333
-#, fuzzy
 msgid "The operation was cancelled."
-msgstr "ファイルの書き込みに失敗しました。"
+msgstr "操作は取り消された。"
 
 #: common/mdw/mdw_types.cpp:334
-#, fuzzy
 msgid "The workspace rejected a value as invalid."
-msgstr "回路図プロジェクト設定は無効です。"
+msgstr "ワークスペースは値が無効であるとして拒否しました。"
 
 #: common/mdw/mdw_types.cpp:335
 msgid "The workspace backend is not available."
@@ -17133,9 +17072,8 @@ msgid ""
 msgstr ""
 
 #: common/mdw/mdw_types.cpp:351
-#, fuzzy
 msgid "The workspace operation failed."
-msgstr "ファイルの書き込みに失敗しました。"
+msgstr "ワークスペースの操作に失敗しました。"
 
 #: common/mdw/mdw_types.cpp:403
 #, c-format
@@ -18174,9 +18112,8 @@ msgid "Check in the local changes of the part's team library"
 msgstr "ローカル変更をチーム ライブラリのパーツにチェックイン"
 
 #: common/tool/actions.cpp:145 common/widgets/mdw_part_controller.cpp:1044
-#, fuzzy
 msgid "Revise"
-msgstr "リビジョン"
+msgstr "改定"
 
 #: common/tool/actions.cpp:146
 msgid "Open the released part and claim it for edits"
@@ -18184,9 +18121,8 @@ msgstr ""
 
 #: common/tool/actions.cpp:151 common/widgets/mdw_part_controller.cpp:1045
 #: common/widgets/mdw_part_controller.cpp:1237
-#, fuzzy
 msgid "Cancel Revision"
-msgstr "リビジョン"
+msgstr "リビジョンをキャンセル"
 
 #: common/tool/actions.cpp:152
 msgid ""
@@ -18202,9 +18138,8 @@ msgid "Remove a teammate's editing claim on the part, telling them why"
 msgstr ""
 
 #: common/tool/actions.cpp:163 common/widgets/mdw_part_controller.cpp:1046
-#, fuzzy
 msgid "Release..."
-msgstr "リファレンス..."
+msgstr "リリース..."
 
 #: common/tool/actions.cpp:164
 msgid "Save the selected parts and release each as its next revision"
@@ -18231,9 +18166,8 @@ msgid "Export for Older KiCad Version..."
 msgstr "古いKiCad版数用にエクスポート..."
 
 #: common/tool/actions.cpp:190
-#, fuzzy
 msgid "Export a copy that an older KiCad can open"
-msgstr "古いKiCad版数でも開けるように、プロジェクトのコピーをエクスポートする"
+msgstr "古いKiCad版数でも開けるコピーをエクスポート"
 
 #: common/tool/actions.cpp:197
 msgid "Print..."
@@ -19421,9 +19355,9 @@ msgid "The sheet filename cannot contain %s character(s)."
 msgstr "シート ファイル名は %s 文字を含むことができません。"
 
 #: common/validators.cpp:385
-#, fuzzy, c-format
+#, c-format
 msgid "The reference suffix cannot contain %s character(s)."
-msgstr "リファレンス指定子は %s 文字を含むことができません。"
+msgstr "リファレンス接尾辞は %s 文字を含むことができません。"
 
 #: common/validators.cpp:389
 #, c-format
@@ -19440,9 +19374,8 @@ msgid "References must start with a letter."
 msgstr "リファレンスは英字で始めなければなりません。"
 
 #: common/validators.cpp:408
-#, fuzzy
 msgid "The reference suffix cannot start with a digit."
-msgstr "ブランチ名はダッシュ記号で始めることはできません。"
+msgstr "リファレンス接尾辞は数字で始まることはできません。"
 
 #: common/validators.cpp:425
 msgid "Field Validation Error"
@@ -19554,9 +19487,8 @@ msgid "Close All Tabs"
 msgstr "すべてのタブを閉じる"
 
 #: common/widgets/editor_tabs_panel.cpp:646
-#, fuzzy
 msgid "Pin Tab"
-msgstr "ピン テーブル"
+msgstr "ピン タブ"
 
 #: common/widgets/field_warning_icon.cpp:93
 #, c-format
@@ -19673,9 +19605,8 @@ msgid "Set plot view to show all items"
 msgstr "すべてのアイテムを表示するようプロット表示を設定"
 
 #: common/widgets/mdw_change_orders.cpp:131
-#, fuzzy
 msgid "Open in Browser"
-msgstr "ライブラリー ブラウザーを開く"
+msgstr "ブラウザーで開く"
 
 #: common/widgets/mdw_change_orders.cpp:139
 msgid "Unnamed reviewer"
@@ -19775,19 +19706,19 @@ msgid "Could not start editing %s."
 msgstr "%s の編集を開始できませんでした。"
 
 #: common/widgets/mdw_editing.cpp:134
-#, fuzzy, c-format
+#, c-format
 msgid "Could not stop editing %s."
-msgstr "%s と比較できませんでした。"
+msgstr "%s の編集を停止できませんでした。"
 
 #: common/widgets/mdw_editing.cpp:135
-#, fuzzy, c-format
+#, c-format
 msgid "Could not clear the claim on %s."
-msgstr "'%s' への変更を破棄できませんでした。"
+msgstr "%s の要求をクリアできませんでした。"
 
 #: common/widgets/mdw_editing.cpp:136
-#, fuzzy, c-format
+#, c-format
 msgid "Could not break the lock on %s."
-msgstr "リモート '%s' を読み取ることができませんでした。"
+msgstr "%s のロックを解除することができませんでした。"
 
 #: common/widgets/mdw_library_notice.cpp:94
 msgid ""
@@ -19803,9 +19734,8 @@ msgstr ""
 "設定されていません: %s 。"
 
 #: common/widgets/mdw_library_notice.cpp:109
-#, fuzzy
 msgid "Set Up..."
-msgstr "色を設定..."
+msgstr "設定..."
 
 #: common/widgets/mdw_library_notice.cpp:118
 #, c-format
@@ -19813,9 +19743,8 @@ msgid "Team libraries this project uses have not been fetched: %s."
 msgstr ""
 
 #: common/widgets/mdw_library_notice.cpp:171
-#, fuzzy
 msgid "Library updates available"
-msgstr "プラグイン＆コンテンツ マネージャーの更新が利用可能"
+msgstr "ライブラリのアップデートが可能"
 
 #: common/widgets/mdw_member_index.cpp:163
 #, c-format
@@ -19844,9 +19773,8 @@ msgid "The newest release has no content fingerprint, so it cannot be compared"
 msgstr ""
 
 #: common/widgets/mdw_part_actions.cpp:371
-#, fuzzy
 msgid "Get Latest..."
-msgstr "線をフィレット..."
+msgstr "最新を取得..."
 
 #: common/widgets/mdw_part_actions.cpp:396
 msgid "More"
@@ -19872,9 +19800,8 @@ msgid "%s uses the footprint %s."
 msgstr "%s はフットプリント %s を使う。"
 
 #: common/widgets/mdw_part_controller.cpp:164
-#, fuzzy
 msgid "It does not exist."
-msgstr "ファイル '%s' は存在しません。"
+msgstr "それは存在しません。"
 
 #: common/widgets/mdw_part_controller.cpp:167
 #, c-format
@@ -19904,19 +19831,16 @@ msgid "Saving %s also saves %s from the same library, unreleased."
 msgstr ""
 
 #: common/widgets/mdw_part_controller.cpp:211
-#, fuzzy
 msgid "Save and Release Anyway"
-msgstr "(&S)保存して確認"
+msgstr "強制的に保存してリリース"
 
 #: common/widgets/mdw_part_controller.cpp:211
-#, fuzzy
 msgid "Save and Release"
-msgstr "(&S)保存して確認"
+msgstr "保存してリリース"
 
 #: common/widgets/mdw_part_controller.cpp:213
-#, fuzzy
 msgid "Release Anyway"
-msgstr "強制的に保存"
+msgstr "強制的にリリース"
 
 #: common/widgets/mdw_part_controller.cpp:259
 #, c-format
@@ -19938,14 +19862,14 @@ msgstr[0] ""
 
 #: common/widgets/mdw_part_controller.cpp:752
 #: common/widgets/mdw_part_controller.cpp:1883
-#, fuzzy, c-format
+#, c-format
 msgid "Released %s as Rev %s"
-msgstr "ファイル名 %s を %s へ変更"
+msgstr "%s を リビジョン %s としてリリースした"
 
 #: common/widgets/mdw_part_controller.cpp:754
-#, fuzzy, c-format
+#, c-format
 msgid "%s was not approved."
-msgstr "%s は対応していない。"
+msgstr "%s は承認されませんでした。"
 
 #: common/widgets/mdw_part_controller.cpp:756
 #, c-format
@@ -19968,14 +19892,14 @@ msgid "You may not check it in: %s"
 msgstr "チェックインできません: %s"
 
 #: common/widgets/mdw_part_controller.cpp:1066
-#, fuzzy, c-format
+#, c-format
 msgid "You may not revise it: %s"
-msgstr "ファイル %s を読み込めません"
+msgstr "あなたは改定できません:%s"
 
 #: common/widgets/mdw_part_controller.cpp:1069
-#, fuzzy, c-format
+#, c-format
 msgid "You may not release it: %s"
-msgstr "ファイル %s を読み込めません"
+msgstr "あなたはリリースできません:%s"
 
 #: common/widgets/mdw_part_controller.cpp:1076
 #: common/widgets/mdw_part_controller.cpp:1080
@@ -20072,9 +19996,8 @@ msgstr ""
 
 #: common/widgets/mdw_part_controller.cpp:1458
 #: common/widgets/mdw_part_controller.cpp:1507
-#, fuzzy
 msgid "Change State"
-msgstr "シートを変更"
+msgstr "状態を変更"
 
 #: common/widgets/mdw_part_controller.cpp:1479
 #, c-format
@@ -20106,14 +20029,12 @@ msgid ""
 msgstr ""
 
 #: common/widgets/mdw_part_controller.cpp:1647
-#, fuzzy
 msgid "Cancelled, not released"
-msgstr "パッドが未選択です"
+msgstr "キャンセルされ、リリースされなかった"
 
 #: common/widgets/mdw_part_controller.cpp:1684
-#, fuzzy
 msgid "Releasing..."
-msgstr "検索中..."
+msgstr "リリース中..."
 
 #: common/widgets/mdw_part_controller.cpp:1708
 msgid "Not released, not saved"
@@ -20126,14 +20047,14 @@ msgstr "%s は新しいリリースがありません。"
 
 #: common/widgets/mdw_part_controller.cpp:1782
 #: common/widgets/mdw_part_controller.cpp:1872
-#, fuzzy, c-format
+#, c-format
 msgid "Not released: %s"
-msgstr "ネットクラス: %s"
+msgstr "リリースされなかった: %s"
 
 #: common/widgets/mdw_part_controller.cpp:1788
-#, fuzzy, c-format
+#, c-format
 msgid "%s is already being released."
-msgstr "名前 '%s' はすでに使われています。"
+msgstr "%s はすでにリリースされています。"
 
 #: common/widgets/mdw_part_controller.cpp:1795
 #, c-format
@@ -20148,14 +20069,14 @@ msgid "Could not read %s to release it."
 msgstr "%s を読み取ることができず、 リリースできませんでした。"
 
 #: common/widgets/mdw_part_controller.cpp:1824
-#, fuzzy, c-format
+#, c-format
 msgid "Releasing %s..."
-msgstr "%s を読み込み中..."
+msgstr "%s をリリース中..."
 
 #: common/widgets/mdw_part_controller.cpp:1851
-#, fuzzy, c-format
+#, c-format
 msgid "Getting the latest version of %s..."
-msgstr "%s 推奨されないバージョン。"
+msgstr "%s の最新の版を取得中..."
 
 #: common/widgets/mdw_part_controller.cpp:1970
 #, c-format
@@ -20202,9 +20123,8 @@ msgid "never released"
 msgstr ""
 
 #: common/widgets/mdw_part_state.cpp:235
-#, fuzzy
 msgid "revising"
-msgstr "リビジョン"
+msgstr "レビュー中"
 
 #: common/widgets/mdw_part_state.cpp:238
 #, c-format
@@ -20253,46 +20173,39 @@ msgid ""
 msgstr ""
 
 #: common/widgets/mdw_save_prompt.cpp:179
-#, fuzzy
 msgid "Save Locally"
-msgstr "すべて保存"
+msgstr "ローカルに保存"
 
 #: common/widgets/mdw_status_pill.cpp:112
-#, fuzzy
 msgid "status unknown"
-msgstr "不明"
+msgstr "不明な状態"
 
 #: common/widgets/mdw_status_pill.cpp:119
 msgid "Checking"
 msgstr "確認中"
 
 #: common/widgets/mdw_status_pill.cpp:323
-#, fuzzy
 msgid "Show in Version Control"
-msgstr "版数管理"
+msgstr "版数管理での表示"
 
 #: common/widgets/mdw_workspace_strip.cpp:127
-#, fuzzy
 msgid ""
 "The workspace has the files, but the project's settings could not be saved."
 msgstr ""
-"コミットは作成されましたが、ステージされたファイルのリストを更新できませんで"
-"した。"
+"ワークスペースにはファイルがありますが、 プロジェクトの設定には保存できません"
+"でした。"
 
 #: common/widgets/mdw_workspace_strip.cpp:154
-#, fuzzy
 msgid "Design Workspace actions"
-msgstr "デザインルールの制約"
+msgstr "設計ワークスペースの動作"
 
 #: common/widgets/mdw_workspace_strip.cpp:193
-#, fuzzy
 msgid "Connect Project..."
-msgstr "プロジェクトをコミット..."
+msgstr "プロジェクトを接続..."
 
 #: common/widgets/mdw_workspace_strip.cpp:195
-#, fuzzy
 msgid "Restart"
-msgstr "始点"
+msgstr "再起動"
 
 #: common/widgets/mdw_workspace_strip.cpp:199
 msgid "Verify Server..."
