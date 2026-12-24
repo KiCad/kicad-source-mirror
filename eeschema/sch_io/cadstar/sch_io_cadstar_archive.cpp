@@ -97,6 +97,8 @@ SCH_SHEET* SCH_IO_CADSTAR_ARCHIVE::LoadSchematicFile( const wxString&        aFi
     CADSTAR_SCH_ARCHIVE_LOADER csaLoader( aFileName, m_reporter, m_progressReporter );
     csaLoader.Load( aSchematic, rootSheet );
 
+    aSchematic->RefreshHierarchy();
+
     // Loading a schematic must not write to disk, so the project library is left to the reconciler
     wxFileName prj_fn = aSchematic->Project().GetProjectFullName();
     wxString   libName = CADSTAR_SCH_ARCHIVE_LOADER::CreateLibName( prj_fn, nullptr );
