@@ -2072,16 +2072,13 @@ int SCH_SELECTION_TOOL::SelectAll( const TOOL_EVENT& aEvent )
 
     selectionBox.SetMaximum();
     view->Query( selectionBox,
-            [&]( KIGFX::VIEW_ITEM* viewItem ) -> bool
-            {
-                SCH_ITEM* item = static_cast<SCH_ITEM*>( viewItem );
+                 [&]( KIGFX::VIEW_ITEM* viewItem ) -> bool
+                 {
+                     if( viewItem->IsSCH_ITEM() )
+                         collection.Append( static_cast<SCH_ITEM*>( viewItem ) );
 
-                if( !item )
-                    return true;
-
-                collection.Append( item );
-                return true;
-            } );
+                     return true;
+                 } );
 
     FilterCollectorForHierarchy( collection, true );
 
