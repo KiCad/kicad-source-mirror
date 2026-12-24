@@ -160,8 +160,7 @@ bool PCB_TEXT::Deserialize( const kiapi::board::types::BoardText& boardText )
     EDA_TEXT::Deserialize( text, pcbIUScale );
 
     // GetTextAngle() reads the footprint-relative angle, which EDA_TEXT::Deserialize leaves stale
-    if( text.has_attributes() )
-        SetTextAngle( EDA_TEXT::GetTextAngle() );
+    SetTextAngle( EDA_TEXT::GetTextAngle() );
 
     SetPosition( UnpackVector2( text.position() ) );
     kiapi::common::UnpackCustomProperties( boardText.custom_properties(), *this );

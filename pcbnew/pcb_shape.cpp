@@ -1605,6 +1605,15 @@ void PCB_SHAPE::syncLibCoords()
             // We assume xform is uniform scale.  If not, we should have been turned into a
             // polygon.
             m_libCornerRadius = xform.InverseApplyLinearScale( GetCornerRadius() );
+
+            // Use the canonical start/end form to avoid churn
+            const int xMin = std::min( m_libStart.x, m_libEnd.x );
+            const int yMin = std::min( m_libStart.y, m_libEnd.y );
+            const int xMax = std::max( m_libStart.x, m_libEnd.x );
+            const int yMax = std::max( m_libStart.y, m_libEnd.y );
+
+            m_libStart = VECTOR2I( xMin, yMin );
+            m_libEnd = VECTOR2I( xMax, yMax );
         }
 
         if( m_shape == SHAPE_T::ARC )
