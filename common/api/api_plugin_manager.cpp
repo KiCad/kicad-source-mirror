@@ -32,6 +32,7 @@
 #include <wx/utils.h>
 
 #include <api/api_plugin_manager.h>
+#include <kiplatform/app.h>
 #include <api/api_server.h>
 #include <api/api_utils.h>
 #include <gestfich.h>
@@ -218,7 +219,8 @@ static wxString getPluginPlatformName()
 API_PLUGIN_MANAGER::API_PLUGIN_MANAGER( wxEvtHandler* aEvtHandler ) :
         wxEvtHandler(),
         m_parent( aEvtHandler ),
-        m_lastPid( 0 ),
+        m_raisePid( 0 ),
+        m_raiseAttempts( 0 ),
         m_raiseTimer( nullptr )
 {
     // Read and store pcm schema
@@ -631,6 +633,7 @@ int API_PLUGIN_MANAGER::doInvokeAction( const wxString& aIdentifier,
 
     std::vector<const wchar_t*> args;
     std::optional<wxString> py;
+    [[maybe_unused]] long launchedPid = 0;
 
     switch( plugin.Runtime().type )
     {
@@ -704,7 +707,7 @@ int API_PLUGIN_MANAGER::doInvokeAction( const wxString& aIdentifier,
             return ret;
         }
 
-        [[maybe_unused]] long pid = manager.Execute( pyArgs,
+        long pid = manager.Execute( pyArgs,
                 [aReporter, actionName = action->name]( int aRetVal, const wxString& aOutput,
                                                         const wxString& aError )
                 {
@@ -725,36 +728,7 @@ int API_PLUGIN_MANAGER::doInvokeAction( const wxString& aIdentifier,
             return -1;
         }
 
-#ifdef __WXMAC__
-        if( pid )
-        {
-            if( !m_raiseTimer )
-            {
-                m_raiseTimer = new wxTimer( this );
-
-                Bind( wxEVT_TIMER,
-                        [&]( wxTimerEvent& )
-                        {
-                            wxString script = wxString::Format(
-                                wxS( "tell application \"System Events\"\n"
-                                  "  set plist to every process whose unix id is %ld\n"
-                                  "  repeat with proc in plist\n"
-                                  "    set the frontmost of proc to true\n"
-                                  "  end repeat\n"
-                                  "end tell" ), m_lastPid );
-
-                            wxString cmd = wxString::Format( "osascript -e '%s'", script );
-                            wxLogTrace( traceApi, wxString::Format( "Execute: %s", cmd ) );
-                            wxExecute( cmd );
-                        },
-                        m_raiseTimer->GetId() );
-            }
-
-            m_lastPid = pid;
-            m_raiseTimer->StartOnce( 250 );
-        }
-#endif
-
+        launchedPid = pid;
         break;
     }
 
@@ -860,6 +834,7 @@ int API_PLUGIN_MANAGER::doInvokeAction( const wxString& aIdentifier,
         {
             wxLogTrace( traceApi, wxString::Format( "Manager: launching action %s -> pid %ld",
                                                     action->identifier, pidOrRetCode ) );
+            launchedPid = pidOrRetCode;
         }
         break;
     }
@@ -868,6 +843,57 @@ int API_PLUGIN_MANAGER::doInvokeAction( const wxString& aIdentifier,
         wxLogTrace( traceApi, wxString::Format( "Manager: unhandled runtime for action %s",
                                                 action->identifier ) );
     }
+
+#ifdef __WXMAC__
+    // Child processes started by KiCad launch behind it on macOS, so wait for the plugin to start up and ask
+    // the OS to raise it. Plugins won't necessarily have a GUI and we don't have a way of knowing, so we just
+    // poll here for a bit to see if a GUI window appears, and if so, raise it.
+    if( launchedPid )
+    {
+        constexpr int RAISE_POLL_INTERVAL_MS = 200;
+        constexpr int RAISE_POLL_MAX_ATTEMPTS = 25;
+
+        m_raisePid = launchedPid;
+        m_raiseAttempts = 0;
+
+        if( !m_raiseTimer )
+        {
+            m_raiseTimer = new wxTimer( this );
+
+            Bind(
+                    wxEVT_TIMER,
+                    [this]( wxTimerEvent& )
+                    {
+                        if( m_raisePid <= 0 )
+                        {
+                            m_raiseTimer->Stop();
+                            return;
+                        }
+
+                        if( !wxProcess::Exists( static_cast<int>( m_raisePid ) )
+                            || ++m_raiseAttempts > RAISE_POLL_MAX_ATTEMPTS )
+                        {
+                            wxLogTrace( traceApi,
+                                        wxString::Format( "Manager: giving up raising plugin pid %ld", m_raisePid ) );
+                            m_raisePid = 0;
+                            m_raiseTimer->Stop();
+                            return;
+                        }
+
+                        if( KIPLATFORM::APP::ProcessHasWindow( m_raisePid )
+                            && KIPLATFORM::APP::ActivateProcess( m_raisePid ) )
+                        {
+                            wxLogTrace( traceApi, wxString::Format( "Manager: raised plugin pid %ld", m_raisePid ) );
+                            m_raisePid = 0;
+                            m_raiseTimer->Stop();
+                        }
+                    },
+                    m_raiseTimer->GetId() );
+        }
+
+        m_raiseTimer->Start( RAISE_POLL_INTERVAL_MS );
+    }
+#endif
 
     return -1;
 }

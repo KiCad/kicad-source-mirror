@@ -186,6 +186,7 @@ private:
 
     std::shared_ptr<REPORTER> m_reloadReporter;
 
-    [[maybe_unused]] long     m_lastPid;
+    [[maybe_unused]] long     m_raisePid;
+    [[maybe_unused]] int      m_raiseAttempts;
     [[maybe_unused]] wxTimer* m_raiseTimer;
 };
