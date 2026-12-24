@@ -19,6 +19,7 @@
 
 #include <api/footprint_context.h>
 
+#include <footprint.h>
 #include <footprint_edit_frame.h>
 #include <footprint_library_adapter.h>
 #include <project_pcb.h>
