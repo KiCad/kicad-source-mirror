@@ -37,7 +37,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-21 17:50-0800\n"
-"PO-Revision-Date: 2026-12-23 11:52+0000\n"
+"PO-Revision-Date: 2026-12-24 19:00+0000\n"
 "Last-Translator: YÜKSEL AÇIKGÖZ <yuksel@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Turkish <https://hosted.weblate.org/projects/kicad/v10/tr/>\n"
 "Language: tr\n"
@@ -306,7 +306,7 @@ msgstr "KiCad 3B Görüntüleyici"
 #: pcbnew/pcb_edit_frame.cpp:349 pcbnew/pcb_edit_frame.cpp:2042
 #: pcbnew/tools/pcb_actions.cpp:1661
 msgid "Appearance"
-msgstr "Görünüm"
+msgstr "Görünüş"
 
 #: 3d-viewer/3d_viewer/eda_3d_viewer_frame.cpp:359
 #: 3d-viewer/dialogs/appearance_controls_3D.cpp:724
@@ -3056,7 +3056,7 @@ msgstr "Veritabanı Bağlantısı Oluştur"
 #: pcbnew/via_protection_ui_mixin.h:136
 #: pcbnew/widgets/pcb_net_inspector_panel_data_model.h:854
 msgid "Custom"
-msgstr "Özel"
+msgstr "Özelleştirilmiş"
 
 #: common/dialogs/dialog_generate_database_connection.cpp:48
 msgid "Data Source Name"
@@ -3334,12 +3334,12 @@ msgstr "Çizim sayfası '%s' yüklenirken hata oluştu."
 #: common/dialogs/dialog_page_settings.cpp:648
 #: common/dialogs/dialog_page_settings_base.cpp:54
 msgid "Portrait"
-msgstr "Dikey"
+msgstr "Dikleme"
 
 #: common/dialogs/dialog_page_settings.cpp:650
 #: common/dialogs/dialog_page_settings_base.cpp:54
 msgid "Landscape"
-msgstr "Yatay"
+msgstr "Yatık"
 
 #: common/dialogs/dialog_page_settings.cpp:724 pagelayout_editor/files.cpp:60
 msgid "Drawing Sheet File"
@@ -4166,7 +4166,7 @@ msgstr "Dal"
 
 #: common/dialogs/git/dialog_git_switch.cpp:69
 msgid "Last Commit"
-msgstr "Son İşleme"
+msgstr "Son İşlenen"
 
 #: common/dialogs/git/dialog_git_switch.cpp:70
 msgid "Last Updated"
@@ -5941,7 +5941,7 @@ msgstr "Varsayılan ağ sınıfı gereklidir."
 #: common/dialogs/panel_setup_netclasses.cpp:943
 #, c-format
 msgid "<b>Nets matching '%s':</b>"
-msgstr "<b>'%s' ile eşleşen ağlar:</b>"
+msgstr "<b>Eşleşen ağlar '%s':</b>"
 
 #: common/dialogs/panel_setup_netclasses_base.cpp:32
 msgid "Netclasses"
@@ -7854,7 +7854,7 @@ msgstr "Dal bulunamadı."
 
 #: common/git/kicad_git_errors.cpp:51
 msgid "Failed to create branch."
-msgstr "Dal oluşturulamadı."
+msgstr "Dal oluşturma hatası."
 
 #: common/git/kicad_git_errors.cpp:52
 msgid "Failed to delete branch."
@@ -8161,7 +8161,7 @@ msgstr "Birleştirme sonucu yazılamadı."
 
 #: common/git/libgit_backend.cpp:1529
 msgid "Could not get the repository head."
-msgstr "Deponun HEAD bilgisi alınamadı."
+msgstr "Deponun başlık bilgisi alınamadı."
 
 #: common/git/libgit_backend.cpp:1539
 msgid "Could not look up the commits to merge."
@@ -9758,7 +9758,7 @@ msgstr "Ayrıntıları Görüntüle"
 
 #: common/notifications_manager.cpp:99
 msgid "Dismiss"
-msgstr "Kapat"
+msgstr "Azlet"
 
 #: common/notifications_manager.cpp:157
 msgid "Notifications"
@@ -12976,7 +12976,7 @@ msgstr "Şematiği Numaralandır"
 #: pcbnew/dialogs/dialog_multichannel_generate_rule_areas.cpp:90
 #: pcbnew/dialogs/dialog_multichannel_generate_rule_areas.cpp:118
 msgid "Generate"
-msgstr "Oluştur"
+msgstr "Üret"
 
 #: eeschema/dialogs/dialog_bom.cpp:167
 msgid "(file missing)"
@@ -14028,7 +14028,7 @@ msgstr "harici simülatörün biçimi veya mimarisi yanlış"
 
 #: eeschema/dialogs/dialog_export_netlist.cpp:696
 msgid "permission denied"
-msgstr "İzin reddedildi"
+msgstr "giriş izni reddedildi"
 
 #: eeschema/dialogs/dialog_export_netlist.cpp:834
 msgid "This plugin already exists."
@@ -15120,7 +15120,7 @@ msgstr "Sembol Adı"
 
 #: eeschema/dialogs/dialog_lib_fields_table.cpp:1078
 msgid "Exclude From BOM"
-msgstr "Malzeme Listesinden Hariç Tut"
+msgstr "Malzeme Listesinden Dışla"
 
 #: eeschema/dialogs/dialog_lib_fields_table.cpp:1079
 #: eeschema/sch_rule_area.cpp:479 eeschema/sch_sheet.cpp:2159
@@ -15551,7 +15551,7 @@ msgstr "Özel gövde stilleri:"
 
 #: eeschema/dialogs/dialog_lib_symbol_properties_base.cpp:436
 msgid "Units && Body Styles"
-msgstr "Birimler ve Gövde Stilleri"
+msgstr "Birim ve Gövde Stilleri"
 
 #: eeschema/dialogs/dialog_lib_symbol_properties_base.cpp:444
 msgid "Footprint filters:"
@@ -16494,7 +16494,7 @@ msgstr ""
 #: pcbnew/drc/drc_test_provider_library_parity.cpp:923
 #: pcbnew/drc/drc_test_provider_schematic_parity.cpp:184
 msgid "Do not populate"
-msgstr "Monte etme"
+msgstr "Montaj yapma"
 
 #: eeschema/dialogs/dialog_shape_properties_base.cpp:76
 #: eeschema/dialogs/dialog_sheet_properties_base.cpp:177
@@ -19938,7 +19938,7 @@ msgstr ""
 #: eeschema/files-io.cpp:1322
 #, c-format
 msgid "Failed to save %s."
-msgstr "%s kaydedilemedi."
+msgstr "%s kaydetme hatası."
 
 #: eeschema/files-io.cpp:1324
 msgid "Locked File Warning"
@@ -20109,7 +20109,7 @@ msgstr "Simülasyondan Hariç Tutuldu"
 #: eeschema/sch_symbol.cpp:2094 eeschema/sch_symbol.cpp:2721
 #: eeschema/widgets/search_handlers.cpp:170 pcbnew/footprint.cpp:2260
 msgid "DNP"
-msgstr "Monte Etme"
+msgstr "Montajlama"
 
 #: eeschema/lib_symbol.cpp:2254
 msgid "Power flag differs."
@@ -26675,7 +26675,7 @@ msgstr "Dikdörtgenler Çiz"
 
 #: eeschema/tools/sch_actions.cpp:694 pcbnew/tools/pcb_actions.cpp:139
 msgid "Draw Circles"
-msgstr "Daire Çiz"
+msgstr "Daireler Çiz"
 
 #: eeschema/tools/sch_actions.cpp:703 pcbnew/tools/pcb_actions.cpp:149
 msgid "Draw Arcs"
@@ -33021,7 +33021,7 @@ msgstr "Beklemeye Devam Et"
 
 #: kicad/project_tree_pane.cpp:1750
 msgid "Abandon"
-msgstr "Vazgeç"
+msgstr "Bırak"
 
 #: kicad/project_tree_pane.cpp:1933
 msgid "The selected directory is already a Git project."
@@ -34091,7 +34091,7 @@ msgstr "Sınıf 6"
 
 #: pcb_calculator/calculator_panels/panel_board_class_base.cpp:73
 msgid "Lines width"
-msgstr "Çizgi genişliği"
+msgstr "Çizgi genişlikleri"
 
 #: pcb_calculator/calculator_panels/panel_board_class_base.cpp:74
 msgid "Minimum clearance"
@@ -37084,7 +37084,7 @@ msgstr "Minimum yol genişliği"
 
 #: pcbnew/board_statistics_report.cpp:588
 msgid "Min drill diameter"
-msgstr "Minimum delme çapı"
+msgstr "Minimum delgi çapı"
 
 #: pcbnew/board_statistics_report.cpp:591
 msgid "Board stackup thickness"
@@ -38255,7 +38255,7 @@ msgstr "Sınırlayıcı zarf oluştur"
 #: pcbnew/dialogs/dialog_rule_area_properties.cpp:162
 #: pcbnew/tools/convert_tool.cpp:105
 msgid "Gap:"
-msgstr "Aralık:"
+msgstr "Boşluk:"
 
 #: pcbnew/dialogs/dialog_copper_zones.cpp:163
 #: pcbnew/dialogs/dialog_non_copper_zones_properties.cpp:142
@@ -39045,9 +39045,7 @@ msgstr "%.2f s"
 
 #: pcbnew/dialogs/dialog_drc.cpp:485
 msgid "-------- DRC canceled by user.<br><br>"
-msgstr ""
-"-------- DRC (Tasarım Kuralı Kontrolü) kullanıcı tarafından iptal edildi.<br>"
-"<br>"
+msgstr "-------- DRC kullanıcı tarafından iptal edildi.<br><br>"
 
 #: pcbnew/dialogs/dialog_drc.cpp:488
 #, c-format
@@ -40651,7 +40649,7 @@ msgstr "Oval şekil"
 #: pcbnew/dialogs/dialog_fp_edit_pad_table.cpp:47 pcbnew/pad.cpp:2062
 #: pcbnew/pad.cpp:3220
 msgid "Trapezoid"
-msgstr "Yamuk"
+msgstr "Paralel Yamuk"
 
 #: pcbnew/dialogs/dialog_fp_edit_pad_table.cpp:48
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:127
@@ -44997,7 +44995,7 @@ msgstr ""
 
 #: pcbnew/dialogs/panel_setup_constraints_base.cpp:300
 msgid "Silk"
-msgstr "Serigrafi"
+msgstr "İpek"
 
 #: pcbnew/dialogs/panel_setup_constraints_base.cpp:328
 msgid "Minimum item clearance:"
