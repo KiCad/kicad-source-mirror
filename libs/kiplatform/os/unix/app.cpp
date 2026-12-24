@@ -113,6 +113,18 @@ void KIPLATFORM::APP::AddDynamicLibrarySearchPath( const wxString& aPath )
 }
 
 
+bool KIPLATFORM::APP::ProcessHasWindow( long aPid )
+{
+    return false;
+}
+
+
+bool KIPLATFORM::APP::ActivateProcess( long aPid )
+{
+    return false;
+}
+
+
 bool KIPLATFORM::APP::SetCurrentThreadPriority( bool aRaise )
 {
 #ifdef __linux__

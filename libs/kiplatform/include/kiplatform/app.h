@@ -114,6 +114,21 @@ namespace KIPLATFORM
         bool SetCurrentThreadPriority( bool aRaise );
 
         /**
+         * Returns true if the process with the given PID currently has an on-screen window.
+         *
+         * @param aPid is the process ID to check
+         */
+        bool ProcessHasWindow( long aPid );
+
+        /**
+         * Attempts to bring the application owning the given process to the foreground.
+         *
+         * @param aPid is the process ID to activate
+         * @return true if the activation request was accepted
+         */
+        bool ActivateProcess( long aPid );
+
+        /**
          * End the process at once with the given exit code, skipping static destruction, atexit handlers and
          * library unload.  For use after the application has flushed what it needs to keep.
          *
