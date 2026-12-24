@@ -29,9 +29,9 @@ class COLLECTOR;
 class KIID;
 
 
-enum class SELECTION_MODE
+enum class SELECTION_MODE : int
 {
-    INSIDE_RECTANGLE,
+    INSIDE_RECTANGLE = 0,
     TOUCHING_RECTANGLE,
     INSIDE_LASSO,
     TOUCHING_LASSO
@@ -93,6 +93,8 @@ public:
     virtual void ExitGroup( bool aSelectGroup = false ) {}
 
     SELECTION_MODE GetSelectionMode() const { return m_selectionMode; }
+
+    void SetSelectionMode( SELECTION_MODE aMode );
 
 protected:
     /**

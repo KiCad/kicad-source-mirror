@@ -27,6 +27,8 @@
 #include <tool/arc_draw_mode.h>
 #include <settings/grid_settings.h>
 
+enum class SELECTION_MODE : int;
+
 /**
  * Cross-probing behavior.
  */
@@ -277,6 +279,9 @@ public:
 
     /// Construction sequence last used by the arc drawing tool in this application.
     ARC_DRAW_MODE m_ArcDrawMode;
+
+    /// Shape the selection box was last dragged out as in this application.
+    SELECTION_MODE m_SelectionMode;
 
 
     /// Local schema version for common app settings.

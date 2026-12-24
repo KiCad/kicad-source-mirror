@@ -2634,7 +2634,7 @@ void SCH_SELECTION_TOOL::updateReferencePoint()
 
 int SCH_SELECTION_TOOL::SetSelectPoly( const TOOL_EVENT& aEvent )
 {
-    m_selectionMode = SELECTION_MODE::INSIDE_LASSO;
+    SetSelectionMode( SELECTION_MODE::INSIDE_LASSO );
     m_nonModifiedCursor = KICURSOR::SELECT_LASSO;
     m_frame->GetCanvas()->SetCurrentCursor( KICURSOR::SELECT_LASSO );
     m_toolMgr->PostAction( ACTIONS::selectionTool );
@@ -2644,7 +2644,7 @@ int SCH_SELECTION_TOOL::SetSelectPoly( const TOOL_EVENT& aEvent )
 
 int SCH_SELECTION_TOOL::SetSelectRect( const TOOL_EVENT& aEvent )
 {
-    m_selectionMode = SELECTION_MODE::INSIDE_RECTANGLE;
+    SetSelectionMode( SELECTION_MODE::INSIDE_RECTANGLE );
     m_nonModifiedCursor = KICURSOR::ARROW;
     m_frame->GetCanvas()->SetCurrentCursor( KICURSOR::ARROW );
     m_toolMgr->PostAction( ACTIONS::selectionTool );

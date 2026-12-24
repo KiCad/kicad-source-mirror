@@ -1401,12 +1401,12 @@ void EDA_DRAW_FRAME::syncToolbarSelections()
     if( SELECTION_TOOL* selTool =
                 dynamic_cast<SELECTION_TOOL*>( m_toolManager->FindTool( "common.InteractiveSelection" ) ) )
     {
-        SELECTION_MODE mode = selTool->GetSelectionMode();
+        SELECTION_MODE mode = cfg ? cfg->m_SelectionMode : selTool->GetSelectionMode();
+        bool           lasso = mode == SELECTION_MODE::INSIDE_LASSO || mode == SELECTION_MODE::TOUCHING_LASSO;
 
-        if( mode == SELECTION_MODE::INSIDE_LASSO || mode == SELECTION_MODE::TOUCHING_LASSO )
-            SelectToolbarAction( ACTIONS::selectSetLasso );
-        else
-            SelectToolbarAction( ACTIONS::selectSetRect );
+        selTool->SetSelectionMode( mode );
+
+        SelectToolbarAction( lasso ? ACTIONS::selectSetLasso : ACTIONS::selectSetRect );
     }
 }
 

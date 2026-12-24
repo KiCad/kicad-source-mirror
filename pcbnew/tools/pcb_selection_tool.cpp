@@ -1557,7 +1557,7 @@ bool PCB_SELECTION_TOOL::DragSelectionArea( TOOL_INTERACTIVE& aTool, AREA_PREVIE
 
 int PCB_SELECTION_TOOL::SetSelectPoly( const TOOL_EVENT& aEvent )
 {
-    m_selectionMode = SELECTION_MODE::INSIDE_LASSO;
+    SetSelectionMode( SELECTION_MODE::INSIDE_LASSO );
     m_frame->GetCanvas()->SetCurrentCursor( KICURSOR::SELECT_LASSO );
 
     // This activation just cancels the tool on the stack. With an empty stack it would
@@ -1572,7 +1572,7 @@ int PCB_SELECTION_TOOL::SetSelectPoly( const TOOL_EVENT& aEvent )
 
 int PCB_SELECTION_TOOL::SetSelectRect( const TOOL_EVENT& aEvent )
 {
-    m_selectionMode = SELECTION_MODE::INSIDE_RECTANGLE;
+    SetSelectionMode( SELECTION_MODE::INSIDE_RECTANGLE );
     m_frame->GetCanvas()->SetCurrentCursor( KICURSOR::ARROW );
 
     if( !keepsBlockHandles() )

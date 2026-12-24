@@ -31,6 +31,7 @@
 #include <settings/common_settings.h>
 #include <settings/grid_settings.h>
 #include <settings/parameters.h>
+#include <tool/selection_tool.h>
 
 #include <nlohmann/json.hpp>
 #include <zoom_defines.h>
@@ -87,6 +88,7 @@ APP_SETTINGS_BASE::APP_SETTINGS_BASE( const std::string& aFilename, int aSchemaV
         m_Window(),
         m_CustomToolbars( false ),
         m_ArcDrawMode( ARC_DRAW_MODE::CENTER_START_END ),
+        m_SelectionMode( SELECTION_MODE::INSIDE_RECTANGLE ),
         m_appSettingsSchemaVersion( aSchemaVersion )
 {
     // Build parameters list:
@@ -324,6 +326,10 @@ APP_SETTINGS_BASE::APP_SETTINGS_BASE( const std::string& aFilename, int aSchemaV
     m_params.emplace_back( new PARAM_ENUM<ARC_DRAW_MODE>( "editing.arc_draw_mode",
             &m_ArcDrawMode, ARC_DRAW_MODE::CENTER_START_END, ARC_DRAW_MODE::CENTER_START_END,
             ARC_DRAW_MODE::START_DIR_END ) );
+
+    m_params.emplace_back( new PARAM_ENUM<SELECTION_MODE>(
+            "editing.selection_mode", &m_SelectionMode, SELECTION_MODE::INSIDE_RECTANGLE,
+            SELECTION_MODE::INSIDE_RECTANGLE, SELECTION_MODE::TOUCHING_LASSO ) );
 
     addParamsForWindow( &m_Window, "window" );
 

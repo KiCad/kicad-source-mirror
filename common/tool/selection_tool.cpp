@@ -25,6 +25,7 @@
 #include <tool/selection_tool.h>
 #include <view/view.h>
 #include <eda_draw_frame.h>
+#include <settings/app_settings.h>
 #include <eda_item.h>
 
 
@@ -42,6 +43,18 @@ SELECTION_TOOL::SELECTION_TOOL( const std::string& aName ) :
         m_selectionMode( SELECTION_MODE::INSIDE_RECTANGLE )
 {
 }
+
+
+void SELECTION_TOOL::SetSelectionMode( SELECTION_MODE aMode )
+{
+    m_selectionMode = aMode;
+
+    EDA_DRAW_FRAME* frame = getEditFrame<EDA_DRAW_FRAME>();
+
+    if( APP_SETTINGS_BASE* cfg = frame ? frame->config() : nullptr )
+        cfg->m_SelectionMode = aMode;
+}
+
 
 void SELECTION_TOOL::setModifiersState( bool aShiftState, bool aCtrlState, bool aAltState )
 {
