@@ -152,6 +152,18 @@ static wxString columnName( int aColumn )
 }
 
 
+bool SCH_TABLECELL::IsLocked() const
+{
+    if( const SCH_TABLE* table = static_cast<const SCH_TABLE*>( GetParent() ) )
+    {
+        if( table->IsLocked() )
+            return true;
+    }
+
+    return SCH_ITEM::IsLocked();
+}
+
+
 wxString SCH_TABLECELL::GetAddr() const
 {
     return columnName( GetColumn() ) + wxString::Format( wxT( "%d" ), GetRow() );

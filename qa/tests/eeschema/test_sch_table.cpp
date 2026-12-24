@@ -157,4 +157,16 @@ BOOST_AUTO_TEST_CASE( CellAddrResolvesThroughCellFunction )
 }
 
 
+BOOST_AUTO_TEST_CASE( LockedTableLocksItsCells )
+{
+    // Locking a table has to reach the cells, or Delete still clears them.
+
+    std::unique_ptr<SCH_TABLE> table( createTable( 2, 4, 0, 0 ) );
+
+    table->SetLocked( true );
+
+    BOOST_CHECK( table->GetCell( 0, 0 )->IsLocked() );
+}
+
+
 BOOST_AUTO_TEST_SUITE_END()

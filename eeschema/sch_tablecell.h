@@ -50,6 +50,8 @@ public:
 
     EDA_GROUP* GetParentGroup() const override { return GetParent()->GetParentGroup(); }
 
+    bool IsLocked() const override;
+
     int GetRow() const;
     int GetColumn() const;
 
