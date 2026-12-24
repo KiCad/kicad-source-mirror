@@ -1376,6 +1376,7 @@ BOOST_AUTO_TEST_CASE( ClosedPolygonRepeatedClosingPointIsNormalized )
 
     BOOST_REQUIRE( fpPoly );
     checkPoly( fpPoly->GetPolyShape() );
+    checkPoly( fpPoly->GetLibPoly() );
 
     PCB_SHAPE* boardPoly = nullptr;
 
@@ -1409,6 +1410,22 @@ BOOST_AUTO_TEST_CASE( ClosedPolygonRepeatedClosingPointIsNormalized )
 
     BOOST_CHECK_EQUAL( fill.TotalVertices(), 3 );
     BOOST_CHECK( fill.COutline( 0 ).IsClosed() );
+
+    // Moving one corner onto another leaves A B A, which must survive a second save
+    boardPoly->GetPolyShape().SetVertex( 2, boardPoly->GetPolyShape().CVertex( 0 ) );
+
+    KI_TEST::SCOPED_TEMP_DIR dir( wxS( "closed_poly" ) );
+    const wxString           savePath = ( dir.Path() / "collapsed.kicad_pcb" ).string();
+    const KIID               uuid = boardPoly->m_Uuid;
+
+    for( int ii = 0; ii < 2; ++ii )
+    {
+        kicadPlugin.SaveBoard( savePath, *board );
+        board = kicadPlugin.LoadBoard( savePath );
+        BOOST_REQUIRE( board );
+    }
+
+    BOOST_CHECK( board->ResolveItem( uuid, true ) );
 }
 
 

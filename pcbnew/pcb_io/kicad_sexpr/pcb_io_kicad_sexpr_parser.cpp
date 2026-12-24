@@ -4268,8 +4268,9 @@ PCB_SHAPE* PCB_IO_KICAD_SEXPR_PARSER::parsePCB_SHAPE( BOARD_ITEM* aParent )
         while( (token = NextTok() ) != T_RIGHT )
             parseOutlinePoints( outline );
 
-        // Normalize outline points
-        outline.SetClosed( true );
+        // Normalize outline points, but keep A B A because two points are too few to save
+        if( outline.PointCount() > 3 )
+            outline.SetClosed( true );
 
         break;
     }
