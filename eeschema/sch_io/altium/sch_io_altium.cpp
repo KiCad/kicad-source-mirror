@@ -635,6 +635,11 @@ SCH_SHEET* SCH_IO_ALTIUM::LoadSchematicFile( const wxString& aFileName, SCHEMATI
         }
         else
         {
+            SCH_SCREEN* screen = new SCH_SCREEN( m_schematic );
+            screen->SetFileName( aFileName );
+            m_rootSheet->SetScreen( screen );
+            m_rootSheet->SyncUuidToScreen();
+
             // For single-file imports, set as top-level sheet immediately and assign
             // a placeholder page number that will be updated if we find a pageNumber record.
             aSchematic->SetTopLevelSheets( { m_rootSheet } );
@@ -650,10 +655,6 @@ SCH_SHEET* SCH_IO_ALTIUM::LoadSchematicFile( const wxString& aFileName, SCHEMATI
         SCH_SCREEN* screen = new SCH_SCREEN( m_schematic );
         screen->SetFileName( aFileName );
         m_rootSheet->SetScreen( screen );
-
-        // For single-file import, use the screen's UUID for the root sheet
-        if( !aFileName.empty() )
-            m_rootSheet->SyncUuidToScreen();
     }
 
     m_sheetPath.push_back( m_rootSheet );
