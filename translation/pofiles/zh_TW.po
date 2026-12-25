@@ -22,8 +22,8 @@ msgstr ""
 "Project-Id-Version: KiCad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-21 17:50-0800\n"
-"PO-Revision-Date: 2026-10-11 16:36+0000\n"
-"Last-Translator: pominglee <pominglee@gmail.com>\n"
+"PO-Revision-Date: 2026-12-26 03:52+0000\n"
+"Last-Translator: pominglee <pominglee@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Chinese (Traditional Han script) <https://hosted.weblate.org/"
 "projects/kicad/v10/zh_Hant/>\n"
 "Language: zh_TW\n"
@@ -31,7 +31,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.10.1.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 "X-Poedit-SourceCharset: UTF-8\n"
 "X-Poedit-KeywordsList: _;_HKI\n"
 "X-Poedit-Basepath: ../../../../../Downloads/kicad-master\n"
@@ -2083,7 +2083,7 @@ msgstr "缺少或無效的鍵值：%s"
 #: common/api/api_plugin.cpp:174
 #, c-format
 msgid "identifier '%s' is invalid"
-msgstr "識別碼 %s 無效。"
+msgstr "識別碼 '%s' 無效"
 
 #: common/api/api_plugin.cpp:201
 #, c-format
@@ -2113,7 +2113,7 @@ msgstr "缺少外掛環境"
 #: common/api/api_plugin_manager.cpp:438
 #, c-format
 msgid "entrypoint '%s' could not be read"
-msgstr "無法讀取程式進入點 '%s'。"
+msgstr "無法讀取程式進入點 '%s'"
 
 #: common/api/api_plugin_manager.cpp:485
 msgid "process could not be created"
@@ -5225,7 +5225,7 @@ msgstr "| 操作 | 預設快捷鍵 | 描述"
 
 #: common/dialogs/panel_image_editor.cpp:80
 msgid "Scale must be a positive number."
-msgstr "比例必須是正數"
+msgstr "比例必須是正數。"
 
 #: common/dialogs/panel_image_editor.cpp:90
 #, c-format
@@ -9339,7 +9339,7 @@ msgstr "無法識別的字符 '%c'"
 
 #: common/libeval_compiler/libeval_compiler.cpp:710
 msgid "Expression evaluation stack overflow"
-msgstr ""
+msgstr "運算式求值堆疊溢位"
 
 #: common/libeval_compiler/libeval_compiler.cpp:883
 msgid "Unknown parent of function parameters"
@@ -9372,7 +9372,7 @@ msgstr "無法識別的函數 '%s'"
 #, c-format
 msgid "Function '%s' takes %d argument"
 msgid_plural "Function '%s' takes %d arguments"
-msgstr[0] ""
+msgstr[0] "函式「%s」需要 %d 個引數"
 
 #: common/libeval_compiler/libeval_compiler.cpp:1087
 #, c-format
@@ -15583,13 +15583,10 @@ msgid "Plot Current Page"
 msgstr "繪製目前頁"
 
 #: eeschema/dialogs/dialog_plot_schematic.cpp:90
-#, fuzzy
 msgid ""
 "Target file for the plot. Can be absolute or relative to the schematic main "
 "file location."
-msgstr ""
-"繪製檔案的輸出目錄。可以使用絕對路徑, 也可以使用相對於原理圖主檔案的位置的相"
-"對路徑。"
+msgstr "繪圖的目標檔案。可為絕對路徑，或相對於原理圖主檔的相對路徑。"
 
 #: eeschema/dialogs/dialog_plot_schematic.cpp:211
 #: pcbnew/dialogs/dialog_gen_footprint_position.cpp:224
@@ -21153,6 +21150,8 @@ msgid ""
 "A connection of net %s passes over a pin or wire of another net and could "
 "not be rerouted. The nets may be joined and require manual fixing."
 msgstr ""
+"網路 %s 的連線跨越了另一網路的接腳或導線，且無法重新佈線。這些網路可能已相連"
+"，需手動修正。"
 
 #: eeschema/sch_io/cadstar/cadstar_sch_archive_loader.cpp:1649
 #, c-format
@@ -21288,6 +21287,8 @@ msgid ""
 "A wire of net %s passes over a pin or wire of another net and could not be "
 "rerouted. The nets may be joined and require manual fixing."
 msgstr ""
+"網路 %s 的導線跨越了另一網路的接腳或導線，且無法重新佈線。這些網路可能已相連"
+"，需手動修正。"
 
 #: eeschema/sch_io/eagle/sch_io_eagle.cpp:1984
 #, c-format
@@ -21800,9 +21801,9 @@ msgid "Invalid library ID"
 msgstr "無效的庫識別碼"
 
 #: eeschema/sch_io/ltspice/ltspice_schematic.cpp:132
-#, fuzzy, c-format
+#, c-format
 msgid "Missing '%s' schematic file"
-msgstr "LTspice 原理圖檔案"
+msgstr "缺少原理圖檔「%s」"
 
 #: eeschema/sch_io/ltspice/ltspice_schematic.cpp:369
 #, c-format
@@ -21860,14 +21861,14 @@ msgid "Expecting CELL or BLOCK"
 msgstr "應為 CELL 或 BLOCK"
 
 #: eeschema/sch_io/ltspice/ltspice_schematic.cpp:999
-#, fuzzy, c-format
+#, c-format
 msgid "Missing symbol file '%s.asy', referenced from '%s' at line %d"
-msgstr "封裝中缺少符號欄位「%s」"
+msgstr "缺少符號檔「%s.asy」，由「%s」第 %d 行參考"
 
 #: eeschema/sch_io/ltspice/ltspice_schematic.cpp:1004
-#, fuzzy, c-format
+#, c-format
 msgid "Unable to read '%s'"
-msgstr "無法讀取檔案 '%s'"
+msgstr "無法讀取「%s」"
 
 #: eeschema/sch_io/ltspice/sch_io_ltspice.cpp:129
 #, c-format
@@ -21885,7 +21886,7 @@ msgstr "LTspice 原理圖檔案"
 #: eeschema/sch_io/pads/pads_sch_parser.cpp:1136
 #, c-format
 msgid "Skipped graphic on line %llu of symbol '%s' with fewer than two points."
-msgstr ""
+msgstr "已略過符號「%s」第 %llu 行點數少於兩個的圖形。"
 
 #: eeschema/sch_io/pads/sch_io_pads.cpp:1473
 #, c-format
@@ -25154,9 +25155,8 @@ msgid "Select Symbol Library"
 msgstr "選擇符號庫"
 
 #: eeschema/symbol_editor/symbol_editor.cpp:96
-#, fuzzy
 msgid "Library:"
-msgstr "庫:"
+msgstr "庫："
 
 #: eeschema/symbol_editor/symbol_editor.cpp:115
 #: eeschema/tools/symbol_editor_control.cpp:924
@@ -27225,9 +27225,9 @@ msgstr "要求的單元已經放置。"
 #: eeschema/tools/sch_editor_control.cpp:3426
 #: eeschema/tools/sch_editor_control.cpp:3473 pcbnew/tools/pcb_control.cpp:1441
 #: pcbnew/tools/pcb_control.cpp:1896 pcbnew/tools/pcb_control.cpp:1952
-#, fuzzy, c-format
+#, c-format
 msgid "Could not find design block %s."
-msgstr "無法找到行標籤 %s。"
+msgstr "找不到設計區塊 %s。"
 
 #: eeschema/tools/sch_drawing_tools.cpp:837
 msgid "Design block has no schematic to place."
@@ -29647,9 +29647,8 @@ msgid "Add new library to project library table"
 msgstr "將新庫加入專案庫表"
 
 #: include/widgets/filedlg_hook_relative_path.h:65
-#, fuzzy
 msgid "Use relative path"
-msgstr "是否使用相對路徑?"
+msgstr "使用相對路徑"
 
 #: include/widgets/filedlg_import_non_kicad.h:38
 msgid "Show import issues"
@@ -34165,8 +34164,8 @@ msgstr ""
 "*  B3 - 外部導體, 無浸漬處理, 海拔高度 3050米以上\n"
 "*  B4 - 外部導體, 永久性的聚合物浸漬處理 (任何海拔高度)\n"
 "*  A5 - 外部導體, 進行 conformal 浸漬處理 (任何海拔高度)\n"
-"*  A6 - 外部組件引線/端接, 無浸漬處理\n"
-"*  A7 - 外部組件引線/端接, 進行 conformal 浸漬處理 (任何海拔高度)"
+"*  A6 - 外部元件引線/端接, 無浸漬處理\n"
+"*  A7 - 外部元件引線/端接, 進行 conformal 浸漬處理 (任何海拔高度)"
 
 #: pcb_calculator/calculator_panels/panel_eseries_display_base.cpp:21
 msgid "E24,E48,E96"
@@ -35201,7 +35200,6 @@ msgstr ""
 "表格重新填入後，所選儲存格將顯示為預設系統的顏色選擇。\n"
 
 #: pcb_calculator/iec60664_help.h:2
-#, fuzzy
 msgid ""
 "The goal of the IEC60664-1 is to provide guidance on designing insulation "
 "for products that have a connection to mains supply.\n"
@@ -35217,14 +35215,9 @@ msgid ""
 "- Insulations trough liquids, compressed air or gases other than air are not "
 "in the scope of IEC60664"
 msgstr ""
-"IEC60664-1 的目標是為連接主電源的產品的絕緣設計提供指導。\n"
-"\n"
-"然而，該計算器不包括某些情況：\n"
-"\n"
-"- 對於高於 30kHz 的頻率，介電性能會下降。 IEC60664-4 涵蓋了這些情況\n"
-"- 當使用保形塗層或灌封以防止污染時，如果滿足 IEC60664-3 規定的所有條件，則可"
-"以減少電氣間隙和爬電距離。阻焊層通常不被視為保形塗層。\n"
-"- 透過液體、壓縮空氣或空氣以外的氣體進行的絕緣不在 IEC60664 的範圍內"
+"IEC60664-1 的目的是為連接市電的產品提供絕緣設計指引。本計算機未涵蓋部分情況："
+"頻率高於 30 kHz 時介電性能會下降，由 IEC60664-4 涵蓋；使用敷形塗層或灌封以防"
+"汙染且符合 IEC60664-3 的情況亦未涵蓋。"
 
 #: pcb_calculator/pcb_calculator_frame.cpp:68
 msgid "KiCad Calculator Tools"
@@ -37207,9 +37200,8 @@ msgid "Solder Mask/Paste"
 msgstr "防焊/錫膏"
 
 #: pcbnew/dialogs/dialog_board_setup.cpp:140
-#, fuzzy
 msgid "Zone Hatch Offsets"
-msgstr "X 偏移"
+msgstr "區域影線偏移"
 
 #: pcbnew/dialogs/dialog_board_setup.cpp:142
 msgid "Text & Graphics"
@@ -37251,14 +37243,12 @@ msgid "Project is missing or read-only. Some settings will not be editable."
 msgstr "專案遺失或為唯讀。一些設定將不可編輯。"
 
 #: pcbnew/dialogs/dialog_board_setup.cpp:302
-#, fuzzy
 msgid "Discard changes to custom rules?"
-msgstr "放棄更改"
+msgstr "放棄對自訂規則的變更？"
 
 #: pcbnew/dialogs/dialog_board_setup.cpp:303
-#, fuzzy
 msgid "Discard Changes"
-msgstr "放棄變更 (&D)"
+msgstr "放棄變更"
 
 #: pcbnew/dialogs/dialog_board_setup.cpp:443
 #, c-format
@@ -38530,9 +38520,8 @@ msgid "Update/reset text sizes and styles"
 msgstr "更新／重設文字大小與樣式"
 
 #: pcbnew/dialogs/dialog_exchange_footprints_base.cpp:118
-#, fuzzy
 msgid "Update/reset text positions"
-msgstr "更新/重置欄位位置"
+msgstr "更新／重設文字位置"
 
 #: pcbnew/dialogs/dialog_exchange_footprints_base.cpp:121
 msgid "Update/reset text content"
@@ -38608,7 +38597,7 @@ msgid ""
 "Error generating IPC-2581 file '%s'.\n"
 "Failed to rename temporary file '%s."
 msgstr ""
-"生成 IPC2581 檔案 '%s' 時出錯。\n"
+"產生 IPC2581 檔案 '%s' 時出錯。\n"
 "重新命名臨時檔案 '%s' 失敗。"
 
 #: pcbnew/dialogs/dialog_export_2581_base.cpp:29
@@ -38819,7 +38808,7 @@ msgid ""
 "Error generating ODBPP files '%s'.\n"
 "%s"
 msgstr ""
-"生成 IPC2581 檔案 '%s' 時出錯。\n"
+"產生 IPC2581 檔案 '%s' 時出錯。\n"
 "%s"
 
 #: pcbnew/dialogs/dialog_export_odbpp.cpp:449
@@ -39859,11 +39848,11 @@ msgstr "明確的跳線焊盤群組："
 
 #: pcbnew/dialogs/dialog_footprint_wizard_list.cpp:120
 msgid "All footprint generator scripts were loaded"
-msgstr "所有的封裝生成器腳本都已載入"
+msgstr "所有的封裝產生器腳本都已載入"
 
 #: pcbnew/dialogs/dialog_footprint_wizard_list_base.cpp:65
 msgid "Available Footprint Generators"
-msgstr "可用的封裝生成器"
+msgstr "可用的封裝產生器"
 
 #: pcbnew/dialogs/dialog_footprint_wizard_list_base.cpp:70
 msgid "Search paths:"
@@ -39883,7 +39872,7 @@ msgstr "更新 Python 模塊"
 
 #: pcbnew/dialogs/dialog_footprint_wizard_list_base.h:65
 msgid "Footprint Generators"
-msgstr "封裝生成"
+msgstr "封裝產生"
 
 #: pcbnew/dialogs/dialog_footprint_wizard_list_base.h:85
 msgid "Traceback of Python Script Errors"
@@ -42005,13 +41994,10 @@ msgid "Generate Drill Files..."
 msgstr "產生鑽孔檔案..."
 
 #: pcbnew/dialogs/dialog_plot.cpp:478
-#, fuzzy
 msgid ""
 "Target file for the plot. Can be absolute or relative to the board file "
 "location."
-msgstr ""
-"繪製檔案的輸出目錄。可以使用絕對路徑, 也可以使用相對於原理圖主檔案的位置的相"
-"對路徑。"
+msgstr "繪圖的目標檔案。可為絕對路徑，或相對於電路板檔的相對路徑。"
 
 #: pcbnew/dialogs/dialog_plot.cpp:704
 #: pcbnew/dialogs/dialog_print_pcbnew.cpp:278
@@ -44723,7 +44709,6 @@ msgstr ""
 "\n"
 
 #: pcbnew/dialogs/panel_setup_rules_help_2constraints.h:2
-#, fuzzy
 msgid ""
 "### Constraints\n"
 "\n"
@@ -44986,420 +44971,9 @@ msgid ""
 "\n"
 "\n"
 msgstr ""
-"### Top-level Clauses (頂層語句) \n"
+"### 約束\n"
 "\n"
-"    (version <number>)\n"
-"\n"
-"    (rule <rule_name> <rule_clause> ...)\n"
-"\n"
-"\n"
-"<br>\n"
-"\n"
-"### Rule Clauses (規則語句) \n"
-"\n"
-"    (constraint <約束類型> ...)\n"
-"\n"
-"    (condition \"<表達式>\")\n"
-"\n"
-"    (layer \"<層名>\")\n"
-"\n"
-"    (severity <違規等級>)\n"
-"\n"
-"\n"
-"<br>\n"
-"\n"
-"### Constraints (約束) \n"
-"\n"
-"| 約束類型           | 變數類"
-"型                                                                                "
-"| 描"
-"述                                                                                                                                                                                                                                                                                                                                                                                                                                             "
-"|\n"
-"|---------------------------|------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|\n"
-"| `annular_width`           | min/opt/"
-"max                                                                                                            "
-"| 檢查貫孔的孔環寬度"
-"<br>                                                                                                                                                                                                                                                                                                                                                                                                          "
-"|\n"
-"| `assertion`               | "
-"\"&lt;expression>\"                                                                                                     "
-"| 檢查給定的表達式。"
-"<br>                                                                                                                                                                                                                                                                                                                                                                                                  "
-"|\n"
-"| `clearance`               | "
-"min                                                                                                                    "
-"| 定義不同網路銅箔對象的 **電氣** 間隙。  (如果您想定義不考慮網路的對象的間"
-"隙，請查看 `physical_clearance` 約束類型。<br><br>如果允許銅箔對象重疊(碰"
-"撞)，可以建立一個 `clearance` 約束，並將 `min` 值設為小於零  (例如, `-1`)。"
-"<br>                                                                                                                      "
-"|\n"
-"| `courtyard_clearance`     | "
-"min                                                                                                                    "
-"| 檢查封裝 Courtyard 之間的間隙，如果任何兩個封裝之間的距離小於 `min` 的值，"
-"則會產生錯誤。如果封裝沒有 Courtyard，則該約束不會產生錯誤。"
-"<br>                                                                                                                                                                                                               "
-"|\n"
-"| `diff_pair_gap`           | min/opt/"
-"max                                                                                                            "
-"| 檢查差分對中耦合走線之間的間隙。 耦合走線是相互平行的線段。 差分對間隙約束"
-"不對差分對的非耦合部分 (例如，元件的扇出部分) 進行測試。"
-"<br>                                                                                                                                                                                           "
-"|\n"
-"| `diff_pair_uncoupled`     | "
-"max                                                                                                                    "
-"| 檢查差分對正負走線非耦合部分的間隙 (例如，差分對從元件扇出，或繞過某一物體 "
-"(如通孔) 的非耦合部分) 。"
-"<br>                                                                                                                                                                                                         "
-"|\n"
-"| `disallow`                | "
-"`track`<br>`via`<br>`micro_via`<br>`buried_via`<br>`pad`<br>`zone`<br>`text`<br>`graphic`<br>`hole`<br>`footprint`<br> "
-"| 指定一個或多個對象類型不被允許, 使用空格分割。  例如, `(constraint "
-"disallow track)` 或 `(constraint disallow track via pad)`。  如果這個類型的對"
-"象滿足規則條件，就會產生一個 DRC 錯誤。<br><br>該約束類型與 keepout 規則區域"
-"基本相同，但可以建立更具體的 keepout 約束。"
-"<br>                                                                   |\n"
-"| `edge_clearance`          | min/opt/"
-"max                                                                                                            "
-"| 檢查對象與板邊的間隙。<br><br>這也可以看作是 \"銑削公差\"，因為電路板邊緣將"
-"包括 `Edge.Cuts` 層上的所有圖形對象以及任何 *橢圓* 焊盤孔。  (鑽孔公差請查看 "
-"`physical_hole_clearance` 約束類"
-"型)<br>                                                                                                                                                    "
-"|\n"
-"| `length`                  | min/"
-"max                                                                                                                "
-"| 檢查符合規則條件的網路的總走線長度，如果網路的長度低於限制條件的 `min` 最小"
-"值 (如果指定) 或高於 `max` 最大值 (如果指定) ，則生成錯誤。"
-"<br>                                                                                                                                                                                                                               "
-"|\n"
-"| `hole`                    | min/"
-"max                                                                                                                "
-"| 檢查焊盤或貫孔中鑽孔的大小 (直徑) 。 對於橢圓形孔，較小的直徑將與 `min` 最"
-"小值 (如果指定) 對比，較大的直徑將與 `max` 最大值 (如果指定) 對比。"
-"<br>                                                                                                                                                                                            "
-"|\n"
-"| `hole_clearance`          | "
-"min                                                                                                                    "
-"| 檢查焊盤或貫孔中的鑽孔與不同網路的銅箔對象之間的間隙。 間隙是從孔的直徑而不"
-"是孔的中心測量的。"
-"<br>                                                                                                                                                                                                                                                                        "
-"|\n"
-"| `hole_to_hole`            | "
-"min                                                                                                                    "
-"| 檢查焊盤和貫孔中機械鑽孔之間的間隙。 間隙在孔邊緣之間測量，而不是從孔的中心"
-"測量。<br><br>該約束類型完全是為了保護鑽頭。 不檢查 **激光鑽孔** (微孔) 與其"
-"他非機械鑽孔之間的間隙，也不檢查 **銑削孔** (橢圓形) 與其他非機械鑽孔之間的間"
-"隙。<br> |\n"
-"| `physical_clearance`      | "
-"min                                                                                                                    "
-"| 檢查給定層 (包括非銅層) 上兩個對象之間的間隙。<br><br>雖然這可以執行比 "
-"`clearance` 更通用的檢查，但速度要慢得多。 儘可能使用 `clearance` 約束。"
-"<br>                                                                                                                                                                                                                            "
-"|\n"
-"| `physical_hole_clearance` | "
-"min                                                                                                                    "
-"| 檢查焊盤或貫孔中的鑽孔與另一個對象之間的間隙，無論它們是否屬於同一網路。 間"
-"隙是從孔的邊緣而不是中心測量的。<br><br>這也可以被認為是“鑽孔公差”，因為它只"
-"包括 **圓** 孔 (有關銑削公差，請參閱 `edge_clearance`) 。"
-"<br>                                                                                                                    "
-"|\n"
-"| `silk_clearance`          | min/opt/"
-"max                                                                                                            "
-"| 檢查絲印層上的對象與其他對象之間的間隙。"
-"<br>                                                                                                                                                                                                                                                                                                                                                                        "
-"|\n"
-"| `skew`                    | "
-"max                                                                                                                    "
-"| 檢查所有符合規則條件的網路的 skew，即符合規則的每個網路的長度與網路總長的平"
-"均值之間的差值。 如果該平均值與任何一個網路的長度之間的差的絕對值高於約束 "
-"`max` 最大值，則會產生錯誤。"
-"<br>                                                                                   "
-"|\n"
-"| `thermal_relief_gap`      | "
-"min                                                                                                                    "
-"| 指定在熱焊盤連接方式下，焊盤與敷銅區域之間的最小間隙。"
-"<br>                                                                                                                                                                                                                                                                                                                                                           "
-"|\n"
-"| `thermal_spoke_width`     | "
-"opt                                                                                                                    "
-"| 指定在熱焊盤連接方式下，連接焊盤與敷銅的輻條的寬度。"
-"<br>                                                                                                                                                                                                                                                                                                                                                      "
-"|\n"
-"| `track_width`             | min/opt/"
-"max                                                                                                            "
-"| 檢查走線和圓弧走線的寬度。 對於寬度低於 `min` 最小值 (如果指定) 或高於 "
-"`max` 最大值 (如果指定) 的走線線段，都會生成錯誤。"
-"<br>                                                                                                                                                                                                                                                             "
-"|\n"
-"| `via_count`               | "
-"max                                                                                                                    "
-"| 計算每個與規則條件匹配的網路的貫孔數量。 如果該數字超過匹配網路上的約束 "
-"`max` 最大值，則將為該網路生成錯誤。"
-"<br>                                                                                                                                                                                                                                                               "
-"|\n"
-"| `zone_connection`         | "
-"`solid`<br>`thermal_reliefs`<br>`none`                                                                                 "
-"| 指定焊盤與敷銅區域之間的連接方式。"
-"<br>                                                                                                                                                                                                                                                                                                                                                                                       "
-"|\n"
-"\n"
-"\n"
-"### Items (項目) \n"
-"\n"
-" * `A` &nbsp;&nbsp; _第一個 (或僅有的) 測試項目_\n"
-" * `B` &nbsp;&nbsp; _第二個測試項目 (對於需要兩個項目的規則) _\n"
-" * `L` &nbsp;&nbsp; _測試的層_\n"
-"\n"
-"<br>\n"
-"\n"
-"### Severity Names (違規級別名稱) \n"
-"\n"
-" * warning (警告) \n"
-" * error (錯誤) \n"
-" * exclusion (排除在外) \n"
-" * ignore (忽略) \n"
-"\n"
-"<br>\n"
-"\n"
-"### 示例\n"
-"\n"
-"    (version 1)\n"
-"\n"
-"    (rule HV\n"
-"       (constraint clearance (min 1.5mm))\n"
-"       (condition \"A.NetClass == 'HV'\"))\n"
-"\n"
-"\n"
-"    (rule HV\n"
-"       (layer outer)\n"
-"       (constraint clearance (min 1.5mm))\n"
-"       (condition \"A.NetClass == 'HV'\"))\n"
-"\n"
-"\n"
-"    (rule HV_HV\n"
-"       # wider clearance between HV tracks\n"
-"       (constraint clearance (min \"1.5mm + 2.0mm\"))\n"
-"       (condition \"A.NetClass == 'HV' && B.NetClass == 'HV'\"))\n"
-"\n"
-"\n"
-"    (rule HV_unshielded\n"
-"       (constraint clearance (min 2mm))\n"
-"       (condition \"A.NetClass == 'HV' && !A.enclosedByArea('Shield*')\"))\n"
-"\n"
-"\n"
-"    (rule heavy_thermals\n"
-"       (constraint thermal_spoke_width (min 0.5mm))\n"
-"       (condition \"A.NetClass == 'HV'\"))\n"
-"<br><br>\n"
-"\n"
-"### Notes (注意事項) \n"
-"\n"
-"版本語句必須是第一個語句。 \n"
-"它表示檔案的語法版本，以便未來的規則解析器可以執行自動更新。 它應該設定"
-"為“1”。\n"
-"\n"
-"規則應按具體情況排序。 \n"
-"後面的規則優先於前面的規則； 一旦找到後面匹配的規則，就不會檢查之前的規則。\n"
-"\n"
-"使用 Ctrl+/ 對選中的行添加或取消註釋。\n"
-"<br><br><br>\n"
-"\n"
-"### Expression functions (表達式函數) \n"
-"\n"
-"所有的函數參數支援簡單的萬用字元 (`*` and `?`)。\n"
-"<br><br>\n"
-"\n"
-"    A.intersectsCourtyard('<footprint_refdes>')\n"
-"若 `A` 的任何部分落在指定封裝的 Courtyard 區域中，則為 True。\n"
-"<br><br>\n"
-"\n"
-"    A.intersectsFrontCourtyard('<footprint_refdes>')\n"
-"若 `A` 的任何部分落在指定封裝的頂層 Courtyard 區域中，則為 True。\n"
-"<br><br>\n"
-"\n"
-"    A.intersectsBackCourtyard('<footprint_refdes>')\n"
-"若 `A` 的任何部分落在指定封裝的底層 Courtyard 區域中，則為 True。\n"
-"<br><br>\n"
-"\n"
-"    A.intersectsArea('<zone_name>')\n"
-"若 `A` 的任何部分落在指定區域的邊框內，則為 True。\n"
-"<br><br>\n"
-"\n"
-"    A.enclosedByArea('<zone_name>')\n"
-"若 `A` 完全落在指定區域的邊框內，則為 True。\n"
-"\n"
-"注意: 調用該函數比 `intersectsArea()`更費時。儘可能使用 "
-"`intersectsArea()`。\n"
-"<br><br>\n"
-"\n"
-"    A.getField('<field_name>')\n"
-"給定欄位的值。 只有封裝才有欄位，因此僅當 `A` 是封裝時才返回值。\n"
-"<br><br>\n"
-"\n"
-"    A.isPlated()\n"
-"若 `A` 有鍍敷孔，則為 True。\n"
-"<br><br>\n"
-"\n"
-"    A.inDiffPair('<net_name>')\n"
-"若 `A` 含有指定差分對的網路，則為 True。 <網路名> 是指定差分對的基礎名稱。例"
-"如， inDiffPair('CLK') matches items in the CLK_P and CLK_N nets. True \n"
-"`<net_name>` 是差分對的基準名稱。 例如, `inDiffPair('/CLK')` 可以匹配網路對"
-"象 `/CLK_P` 及 `/CLK_N`。\n"
-"<br><br>\n"
-"\n"
-"    AB.isCoupledDiffPair()\n"
-"若 `A` 和 `B` 是同一差分對的網路成員，則為 True。\n"
-"<br><br>\n"
-"\n"
-"    A.memberOfGroup('<group_name>')\n"
-"若 `A` 是指定群組的成員，則為 True。組名可以包含萬用字元。\n"
-"包含嵌套的分組成員。\n"
-"<br><br>\n"
-"\n"
-"    A.memberOfFootprint('<footprint_reference>|<footprint_id>')\n"
-"若 `A` 是給定封裝參考或封裝 ID 匹配的封裝的成員，則為 True。參數可以包含萬用"
-"字元。\n"
-"\n"
-"注意：如果需要與封裝ID 匹配，參數中必須包含 ':'。\n"
-"\n"
-"<br><br>\n"
-"\n"
-"    A.memberOfSheet('<sheet_path>')\n"
-"若 `A` 是給定路徑的原理圖的成員，則為 True。原理圖路徑可以包含萬用字元。\n"
-"<br><br>\n"
-"\n"
-"    A.existsOnLayer('<layer_name>')\n"
-"若 `A` 在給定的層上，則為 True。層名稱可以是在 “Board Setup > Board Editor "
-"Layers”中分配的名稱\n"
-"或規範名稱 (比如 `F.Cu`) 。\n"
-"\n"
-"注意: 若 `A` 位於給定層上，則返回 True，無論是否正在為該層評估規則。\n"
-"對於後者，請在規則中使用 `(layer \"layer_name\")` 語句。\n"
-"<br><br>\n"
-"\n"
-"### 更多示例\n"
-"\n"
-"    (rule \"copper keepout\"\n"
-"       (constraint disallow track via zone)\n"
-"       (condition \"A.intersectsArea('zone3')\"))\n"
-"\n"
-"\n"
-"    (rule \"BGA neckdown\"\n"
-"       (constraint track_width (min 0.2mm) (opt 0.25mm))\n"
-"       (constraint clearance (min 0.05mm) (opt 0.08mm))\n"
-"       (condition \"A.intersectsCourtyard('U3')\"))\n"
-"\n"
-"\n"
-"    # 禁止貫孔蓋油處有絲印\n"
-"    (rule silk_over_via\n"
-"       (constraint silk_clearance (min 0.2mm))\n"
-"       (condition \"A.Type == '*Text' && B.Type == 'Via'\"))\n"
-"\n"
-"\n"
-"    (rule \"Distance between Vias of Different Nets\"\n"
-"        (constraint hole_to_hole (min 0.254mm))\n"
-"        (condition \"A.Type == 'Via' && B.Type == 'Via' && A.Net != "
-"B.Net\"))\n"
-"\n"
-"    (rule \"Clearance between Pads of Different Nets\"\n"
-"        (constraint clearance (min 3.0mm))\n"
-"        (condition \"A.Type == 'Pad' && B.Type == 'Pad' && A.Net != "
-"B.Net\"))\n"
-"\n"
-"\n"
-"    (rule \"Via Hole to Track Clearance\"\n"
-"        (constraint hole_clearance (min 0.254mm))\n"
-"        (condition \"A.Type == 'Via' && B.Type == 'Track'\"))\n"
-"\n"
-"    (rule \"Pad to Track Clearance\"\n"
-"        (constraint clearance (min 0.2mm))\n"
-"        (condition \"A.Type == 'Pad' && B.Type == 'Track'\"))\n"
-"\n"
-"\n"
-"    (rule \"clearance-to-1mm-cutout\"\n"
-"        (constraint edge_clearance (min 0.8mm))\n"
-"        (condition \"A.Layer == 'Edge.Cuts' && A.Line_Width == 1.0mm\"))\n"
-"\n"
-"\n"
-"    (rule \"Max Drill Hole Size Mechanical\"\n"
-"        (constraint hole_size (max 6.3mm))\n"
-"        (condition \"A.Pad_Type == 'NPTH, mechanical'\"))\n"
-"\n"
-"    (rule \"Max Drill Hole Size PTH\"\n"
-"        (constraint hole_size (max 6.35mm))\n"
-"        (condition \"A.Pad_Type == 'Through-hole'\"))\n"
-"\n"
-"\n"
-"    # 為給定的差分對定義最優的 (opt) 的間隙\n"
-"    (rule \"dp clock gap\"\n"
-"        (constraint diff_pair_gap (opt \"0.8mm\"))\n"
-"        (condition \"A.inDiffPair('/CLK')\"))\n"
-"\n"
-"    # 為任意差分對與周圍對象定義一個更大的間隙\n"
-"    (rule \"dp clearance\"\n"
-"        (constraint clearance (min \"1.5mm\"))\n"
-"        (condition \"A.inDiffPair('*') && !AB.isCoupledDiffPair()\"))\n"
-"\n"
-"\n"
-"    # 不要在散熱焊盤上使用熱焊盤的連接方式\n"
-"    (rule heat_sink_pad\n"
-"        (constraint zone_connection solid)\n"
-"        (condition \"A.Fabrication_Property == 'Heatsink pad'\"))\n"
-"\n"
-"    # 要求連接到敷銅有4個散熱輻條\n"
-"    (rule fully_spoked_pads\n"
-"        (constraint min_resolved_spokes 4))\n"
-"\n"
-"    # 為所有的敷銅區域設定熱焊盤間隙及輻條寬度\n"
-"    (rule defined_relief\n"
-"        (constraint thermal_relief_gap (min 10mil))\n"
-"        (constraint thermal_spoke_width (min 12mil)))\n"
-"\n"
-"    # 覆蓋 GND 和 PWD 敷銅區域的熱焊盤間隙及輻條寬度\n"
-"    (rule defined_relief_pwr\n"
-"        (constraint thermal_relief_gap (min 10mil))\n"
-"        (constraint thermal_spoke_width (min 12mil))\n"
-"        (condition \"A.Name == 'zone_GND' || A.Name == 'zone_PWR'\"))\n"
-"\n"
-"\n"
-"    # 防止焊料從 SMD 焊盤上吸走\n"
-"    (rule holes_in_pads\n"
-"        (constraint physical_hole_clearance (min 0.2mm))\n"
-"        (condition \"B.Pad_Type == 'SMD'\"))\n"
-"\n"
-"    # 不允許阻焊開窗值被覆蓋\n"
-"    (rule \"disallow solder mask margin overrides\"\n"
-"        (constraint assertion \"A.Soldermask_Margin_Override == 0mm\")\n"
-"        (condition \"A.Type == 'Pad'\"))\n"
-"\n"
-"\n"
-"    # 確保元件與電路板邊緣之間的機械間隙\n"
-"    (rule front_mechanical_board_edge_clearance\n"
-"        (layer \"F.Courtyard\")\n"
-"        (constraint physical_clearance (min 3mm))\n"
-"        (condition \"B.Layer == 'Edge.Cuts'\"))\n"
-"\n"
-"\n"
-"    # 檢查承載電流的能力\n"
-"    (rule high-current\n"
-"        (constraint track_width (min 1.0mm))\n"
-"        (constraint connection_width (min 0.8mm))\n"
-"        (condition \"A.NetClass == 'Power'\"))\n"
-"\n"
-"\n"
-"    # 單獨的鑽頭和銑刀尺寸限制\n"
-"    (rule \"Plated through-hole size\"\n"
-"        (constraint hole_size (min 0.2mm) (max 6.35mm))\n"
-"        (condition \"A.isPlated() && A.Hole_Size_X == A.Hole_Size_Y\"))\n"
-"\n"
-"    (rule \"Plated slot size\"\n"
-"        (constraint hole_size (min 0.5mm))\n"
-"        (condition \"A.isPlated() && A.Hole_Size_X != A.Hole_Size_Y\"))\n"
-"\n"
-"\n"
-"### Documentation (文件) \n"
-"\n"
-"更完整的文件請查看 [https://docs.kicad.org](https://docs.kicad.org/"
-"GetMajorMinorVersion/en/pcbnew/pcbnew.html#custom_design_rules).\n"
+"| 約束類型 | 引數類型 |\n"
 "\n"
 "\n"
 
@@ -45855,7 +45429,7 @@ msgstr ""
 "```\n"
 "    A.isMicroVia()\n"
 "```\n"
-"> 若 `A` 是微孔則為 True。\n"
+"> 若 `A` 是微貫孔則為 True。\n"
 "\n"
 "\n"
 "```\n"
@@ -46265,18 +45839,16 @@ msgid "No differential pair gap defined."
 msgstr "沒有定義差分對間隙。"
 
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:60
-#, fuzzy
 msgid "Add a track width"
-msgstr "最小布線寬度"
+msgstr "加入走線寬度"
 
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:65
 msgid "Sort track widths by increasing width"
-msgstr ""
+msgstr "依寬度由小到大排序走線寬度"
 
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:73
-#, fuzzy
 msgid "Delete the selected track widths"
-msgstr "刪除所選行"
+msgstr "刪除選取的走線寬度"
 
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:106 pcbnew/pad.cpp:1881
 #: pcbnew/pcb_track.cpp:2456 pcbnew/pcb_track.cpp:3216
@@ -46286,18 +45858,16 @@ msgid "Hole"
 msgstr "孔徑"
 
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:125
-#, fuzzy
 msgid "Add a via size"
-msgstr "加入通孔"
+msgstr "加入貫孔尺寸"
 
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:130
 msgid "Sort via sizes by increasing diameter, then hole"
-msgstr ""
+msgstr "依直徑由小到大、再依孔徑排序貫孔尺寸"
 
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:138
-#, fuzzy
 msgid "Delete the selected via sizes"
-msgstr "刪除所選行"
+msgstr "刪除選取的貫孔尺寸"
 
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:152
 msgid "Differential Pairs"
@@ -46312,19 +45882,16 @@ msgid "Via Gap"
 msgstr "貫孔間隙"
 
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:193
-#, fuzzy
 msgid "Add a differential pair dimension"
-msgstr "差分對尺寸"
+msgstr "加入差分對尺寸"
 
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:198
-#, fuzzy
 msgid "Sort differential pairs by increasing width, then gap"
-msgstr "使用網路類中的差分對尺寸"
+msgstr "依寬度由小到大、再依間距排序差分對"
 
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:206
-#, fuzzy
 msgid "Delete the selected differential pair dimensions"
-msgstr "選擇差分對尺寸"
+msgstr "刪除選取的差分對尺寸"
 
 #: pcbnew/dialogs/panel_setup_tuning_patterns_base.cpp:19
 msgid "Default Properties for Single Track Tuning"
@@ -46713,7 +46280,7 @@ msgstr "網路類 '%s' (差分對)"
 #: pcbnew/drc/drc_engine.cpp:403 pcbnew/drc/drc_engine.cpp:420
 #, c-format
 msgid "netclass '%s' (uvia)"
-msgstr "網路類 '%s' (微孔)"
+msgstr "網路類 '%s' (微貫孔)"
 
 #: pcbnew/drc/drc_engine.cpp:473 pcbnew/drc/drc_engine.cpp:499
 #: pcbnew/drc/drc_engine.cpp:517 pcbnew/drc/drc_engine.cpp:538
@@ -47629,9 +47196,8 @@ msgid "(%s clearance %s; actual < 0)"
 msgstr "(%s 間隙 %s; 實際 < 0)"
 
 #: pcbnew/drc/drc_test_provider_copper_clearance.cpp:1320
-#, fuzzy
 msgid "(intersecting zones must have distinct priorities)"
-msgstr "弧線必須有 3 個不同的點"
+msgstr "（相交的區域必須有不同的優先順序）"
 
 #: pcbnew/drc/drc_test_provider_courtyard_clearance.cpp:74
 msgid "Checking footprint courtyard definitions..."
@@ -48098,9 +47664,8 @@ msgid "Loading footprint library table..."
 msgstr "正在載入封裝庫表..."
 
 #: pcbnew/drc/drc_test_provider_library_parity.cpp:1172
-#, fuzzy
 msgid "No footprint library manager available, skipping library parity tests."
-msgstr "沒有載入專案, 跳過庫的一致性測試。"
+msgstr "沒有可用的封裝庫管理器，略過庫一致性測試。"
 
 #: pcbnew/drc/drc_test_provider_library_parity.cpp:1180
 msgid "Checking board footprints against library..."
@@ -48316,9 +47881,8 @@ msgid "Checking solder mask web integrity..."
 msgstr "正在檢查防焊層網路的完整性..."
 
 #: pcbnew/drc/drc_test_provider_text_dims.cpp:79
-#, fuzzy
 msgid "Checking text dimensions and mirroring..."
-msgstr "正在檢查文字尺寸..."
+msgstr "正在檢查文字尺寸與鏡像..."
 
 #: pcbnew/drc/drc_test_provider_text_dims.cpp:106
 #, c-format
@@ -48762,14 +48326,12 @@ msgid "Please select at least one option from %s list."
 msgstr "請從 %s 清單中至少選取一個選項。"
 
 #: pcbnew/drc/rule_editor/panel_drc_group_header.cpp:42
-#, fuzzy
 msgid "Rule type"
-msgstr "規則區域"
+msgstr "規則類型"
 
 #: pcbnew/drc/rule_editor/panel_drc_group_header.cpp:43
-#, fuzzy
 msgid "Rule name"
-msgstr "重新命名"
+msgstr "規則名稱"
 
 #: pcbnew/drc/rule_editor/panel_drc_rule_editor.cpp:444
 msgid "Rule name must be unique."
@@ -49496,9 +49058,8 @@ msgid "Thermal reliefs for PTH"
 msgstr "對金屬化孔 (PTH) 使用緩釋熱焊盤 (花焊盤)"
 
 #: pcbnew/footprint.cpp:4999
-#, fuzzy
 msgid "Footprint Type"
-msgstr "封裝類型:"
+msgstr "封裝類型"
 
 #: pcbnew/footprint.cpp:5001
 msgid "Not in Schematic"
@@ -49665,9 +49226,8 @@ msgid "Cannot register imported footprint cache: no project library table."
 msgstr "無法註冊匯入的封裝快取：沒有專案庫表。"
 
 #: pcbnew/footprint_import_reconciler.cpp:393
-#, fuzzy
 msgid "Error saving project footprint library table."
-msgstr "載入專案封裝庫表時出錯。"
+msgstr "儲存專案封裝庫表時發生錯誤。"
 
 #: pcbnew/footprint_info_impl.cpp:196
 msgid "Loading footprints..."
@@ -50825,14 +50385,14 @@ msgid "Added group '%s' to group '%s'."
 msgstr "已將群組「%s」加入群組「%s」。"
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:2039
-#, fuzzy, c-format
+#, c-format
 msgid "Remove group '%s' from group '%s'."
-msgstr "將 %s 從群組「%s」移除。"
+msgstr "將群組「%s」從群組「%s」移除。"
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:2044
-#, fuzzy, c-format
+#, c-format
 msgid "Removed group '%s' from group '%s'."
-msgstr "已將 %s 從群組「%s」移除。"
+msgstr "已將群組「%s」從群組「%s」移除。"
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:2083
 #, c-format
@@ -51349,7 +50909,7 @@ msgstr "緩釋熱焊盤 (花焊盤) 間隙"
 
 #: pcbnew/pcb_barcode.cpp:465
 msgid "The barcode text is empty. Enter the text to encode."
-msgstr ""
+msgstr "條碼文字為空。請輸入要編碼的文字。"
 
 #: pcbnew/pcb_barcode.cpp:478
 msgid ""
@@ -51487,19 +51047,16 @@ msgid "Arrow Direction"
 msgstr "箭頭方向"
 
 #: pcbnew/pcb_dimension.cpp:1974
-#, fuzzy
 msgid "Arrow Length"
-msgstr "箭頭長度:"
+msgstr "箭頭長度"
 
 #: pcbnew/pcb_dimension.cpp:1980
-#, fuzzy
 msgid "Extension Line Offset"
-msgstr "尺寸界線偏移:"
+msgstr "尺寸界線偏移"
 
 #: pcbnew/pcb_dimension.cpp:1988
-#, fuzzy
 msgid "Text Position"
-msgstr "文字位置 :"
+msgstr "文字位置"
 
 #: pcbnew/pcb_dimension.cpp:1999
 msgid "Keep Aligned with Dimension"
@@ -51646,7 +51203,7 @@ msgstr "產生器屬性"
 msgid ""
 "The board uses more layers than the %d KiCad user layers. The layers that "
 "did not fit share '%s'."
-msgstr ""
+msgstr "電路板使用的板層多於 %d 個 KiCad 使用者板層。放不下的板層共用「%s」。"
 
 #: pcbnew/pcb_io/allegro/allegro_builder.cpp:5055
 msgid "Constructing caches"
@@ -51697,9 +51254,9 @@ msgid "Unknown mapping of the Altium layer '%s'."
 msgstr "Altium 層 '%s' 的未知映射。"
 
 #: pcbnew/pcb_io/altium/altium_parser_pcb.cpp:302
-#, fuzzy, c-format
+#, c-format
 msgid "Unknown mapping of the Altium layer kind '%s'."
-msgstr "Altium 層 '%s' 的未知映射。"
+msgstr "Altium 板層類型「%s」的對應未知。"
 
 #: pcbnew/pcb_io/altium/altium_parser_pcb.cpp:369
 #, c-format
@@ -54448,7 +54005,7 @@ msgstr "hasExactNetclass() 缺少網路類別名稱引數"
 
 #: pcbnew/pcbexpr_functions.cpp:1566
 msgid "Missing component class name argument to hasComponentClass()"
-msgstr "hasComponentClass() 缺少組件類別名稱參數"
+msgstr "hasComponentClass() 缺少元件類別名稱參數"
 
 #: pcbnew/pcbnew.cpp:790 pcbnew/pcbnew.cpp:803
 msgid "Loading Footprint Libraries"
@@ -54612,9 +54169,9 @@ msgid "Board file was not updated\n"
 msgstr "電路板檔尚未更新\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:2844
-#, fuzzy, c-format
+#, c-format
 msgid "Unable to determine file format for '%s'\n"
-msgstr "無法寫入檔案 '%s'。\n"
+msgstr "無法判斷「%s」的檔案格式\n"
 
 #: pcbnew/pcbnew_jobs_handler.cpp:2853
 #, c-format
@@ -54661,9 +54218,8 @@ msgstr "透過 Python C API 初始化 Python 模組 '%s' 第一階段失敗。"
 
 #: pcbnew/python/scripting/pcb_scripting_tool.cpp:108
 #: pcbnew/python/scripting/pcb_scripting_tool.cpp:121
-#, fuzzy
 msgid "Scripting init"
-msgstr "腳本控制檯"
+msgstr "指令稿初始化"
 
 #: pcbnew/python/scripting/pcb_scripting_tool.cpp:119
 #, c-format
@@ -54681,14 +54237,13 @@ msgstr "無法開啟外掛目錄「%s」。"
 #: pcbnew/python/scripting/pcb_scripting_tool.cpp:230
 #: pcbnew/python/scripting/pcb_scripting_tool.cpp:239
 #: pcbnew/python/scripting/pcb_scripting_tool.cpp:245
-#, fuzzy
 msgid "Plugin Directory"
-msgstr "打開插件目錄"
+msgstr "外掛目錄"
 
 #: pcbnew/python/scripting/pcb_scripting_tool.cpp:228
-#, fuzzy, c-format
+#, c-format
 msgid "The plugin directory '%s' does not exist.  Create it?"
-msgstr "目錄 '%s' 不存在。"
+msgstr "外掛目錄「%s」不存在。要建立嗎？"
 
 #: pcbnew/python/scripting/pcb_scripting_tool.cpp:244
 #, c-format
@@ -56470,9 +56025,9 @@ msgstr ""
 "%s"
 
 #: pcbnew/tools/multichannel_tool.cpp:2282
-#, fuzzy, c-format
+#, c-format
 msgid "Target area total components: %d"
-msgstr "圖像數據讀取失敗。"
+msgstr "目標區域元件總數：%d"
 
 #: pcbnew/tools/multichannel_tool.cpp:2283
 #, c-format
@@ -56492,7 +56047,7 @@ msgstr ""
 
 #: pcbnew/tools/multichannel_tool.cpp:2567
 msgid "Auto-generate placement rule areas"
-msgstr "生成放置檔案"
+msgstr "產生放置檔案"
 
 #: pcbnew/tools/pad_tool.cpp:163
 msgid "Paste Pad Properties"
@@ -58443,18 +57998,16 @@ msgid "Reset wizard parameters to default"
 msgstr "重設嚮導參數為預設值"
 
 #: pcbnew/tools/pcb_actions.cpp:2850
-#, fuzzy
 msgid "Select previous wizard page"
-msgstr "選擇上一個參數頁"
+msgstr "選擇上一個精靈頁面"
 
 #: pcbnew/tools/pcb_actions.cpp:2851
 msgid "Select previous parameters page"
 msgstr "選擇上一個參數頁"
 
 #: pcbnew/tools/pcb_actions.cpp:2857
-#, fuzzy
 msgid "Select next wizard page"
-msgstr "選擇下一個參數頁"
+msgstr "選擇下一個精靈頁面"
 
 #: pcbnew/tools/pcb_actions.cpp:2858
 msgid "Select next parameters page"
@@ -58536,33 +58089,28 @@ msgid "Applying Design Block Layouts"
 msgstr "正在套用設計區塊佈局"
 
 #: pcbnew/tools/pcb_control.cpp:1604
-#, fuzzy
 msgid "design block is not in the loaded libraries"
-msgstr "符號缺少有效的庫標識。"
+msgstr "設計區塊不在已載入的庫中"
 
 #: pcbnew/tools/pcb_control.cpp:1610
-#, fuzzy
 msgid "design block has no saved PCB layout"
-msgstr "設計區塊“%s”已具有佈局。"
+msgstr "設計區塊沒有已儲存的 PCB 佈局"
 
 #: pcbnew/tools/pcb_control.cpp:1641
-#, fuzzy
 msgid "could not load the design block's layout"
-msgstr "無法找到行標籤 %s。"
+msgstr "無法載入設計區塊的佈局"
 
 #: pcbnew/tools/pcb_control.cpp:1668
-#, fuzzy
 msgid "design block contains no items to apply"
-msgstr "符號缺少有效的庫標識。"
+msgstr "設計區塊沒有可套用的項目"
 
 #: pcbnew/tools/pcb_control.cpp:1718
 msgid "group is empty"
 msgstr "群組為空"
 
 #: pcbnew/tools/pcb_control.cpp:1770
-#, fuzzy
 msgid "layout copy failed"
-msgstr "無法複製檔案 '%s'。"
+msgstr "佈局複製失敗"
 
 #: pcbnew/tools/pcb_control.cpp:1788
 #, c-format
@@ -58950,9 +58498,8 @@ msgid "Type IV-a (plugged and tented bottom)"
 msgstr "類型 IV-a（塞孔並底面蓋孔）"
 
 #: pcbnew/via_protection_ui_mixin.h:131
-#, fuzzy
 msgid "Type V (filled )"
-msgstr "輸入篩選文字 (操作或快捷鍵名稱)"
+msgstr "類型 V（填滿）"
 
 #: pcbnew/via_protection_ui_mixin.h:132
 msgid "Type VI-a (filled and tented top)"
@@ -60326,9 +59873,9 @@ msgid "Process could not be created"
 msgstr "無法建立行程"
 
 #: scripting/python_scripting.cpp:368
-#, fuzzy, c-format
+#, c-format
 msgid "Could not create user scripting path %s."
-msgstr "無法 打開/建立 路徑 '%s'。"
+msgstr "無法建立使用者指令稿路徑 %s。"
 
 #~ msgid "Invalid Code Number"
 #~ msgstr "無效的代碼號"
