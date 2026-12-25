@@ -28,6 +28,7 @@
 #include <sch_symbol.h>
 #include <grid_tricks.h>
 #include <validators.h>
+#include <functional>
 #include <vector>
 
 class SCH_BASE_FRAME;
@@ -128,6 +129,13 @@ public:
     SCH_FIELD* GetField( FIELD_T aFieldId );
     int GetFieldRow( FIELD_T aFieldId );
 
+    /// Supply the filters the footprint chooser opens with, for a dialog that edits them
+    /// before they reach the symbol.
+    void SetFootprintFilterProvider( std::function<wxArrayString()> aProvider )
+    {
+        m_fpFilterProvider = std::move( aProvider );
+    }
+
     wxString ResolveUriTextVars( int aRow, const wxString& aUri );
 
     void AddInheritedField( const SCH_FIELD& aParent );
@@ -181,6 +189,9 @@ private:
     std::vector<EMBEDDED_FILES*> m_filesStack;
     wxString                     m_symbolNetlist;
     wxString                     m_curdir;
+
+    /// Overrides the filters in m_symbolNetlist while a dialog is editing them.
+    std::function<wxArrayString()> m_fpFilterProvider;
 
     FIELD_VALIDATOR   m_fieldNameValidator;
     FIELD_VALIDATOR   m_referenceValidator;

@@ -118,7 +118,7 @@ static wxString netList( SCH_SYMBOL* aSymbol, SCH_SHEET_PATH& aSheetPath )
 }
 
 
-static wxString netList( LIB_SYMBOL* aSymbol )
+static wxString netList( LIB_SYMBOL* aSymbol, const wxArrayString& aFPFilters )
 {
     /*
      * Symbol netlist format:
@@ -153,14 +153,18 @@ static wxString netList( LIB_SYMBOL* aSymbol )
 
     netlist << wxS( "\r" );
 
-    wxArrayString fpFilters = aSymbol->GetFPFilters();
-
-    if( !fpFilters.IsEmpty() )
-        netlist << EscapeString( wxJoin( fpFilters, ' ' ), CTX_LINE );
+    if( !aFPFilters.IsEmpty() )
+        netlist << EscapeString( wxJoin( aFPFilters, ' ' ), CTX_LINE );
 
     netlist << wxS( "\r" );
 
     return netlist;
+}
+
+
+static wxString netList( LIB_SYMBOL* aSymbol )
+{
+    return netList( aSymbol, aSymbol->GetFPFilters() );
 }
 
 
@@ -307,7 +311,15 @@ void FIELDS_GRID_TABLE::initGrid( WX_GRID* aGrid )
     }
 
     m_footprintAttr = new wxGridCellAttr;
-    GRID_CELL_FPID_EDITOR* fpIdEditor = new GRID_CELL_FPID_EDITOR( m_dialog, m_symbolNetlist );
+    GRID_CELL_FPID_EDITOR* fpIdEditor =
+            new GRID_CELL_FPID_EDITOR( m_dialog,
+                                       [this]()
+                                       {
+                                           if( m_fpFilterProvider )
+                                               return netList( m_part, m_fpFilterProvider() );
+
+                                           return m_symbolNetlist;
+                                       } );
     fpIdEditor->SetValidator( m_nonUrlValidator );
     m_footprintAttr->SetEditor( fpIdEditor );
 

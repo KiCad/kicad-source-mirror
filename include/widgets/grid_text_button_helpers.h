@@ -27,6 +27,7 @@
 
 #include <widgets/grid_icon_text_helpers.h>
 
+#include <functional>
 #include <memory>
 
 #include <wx/combo.h>
@@ -70,9 +71,23 @@ class KICOMMON_API GRID_CELL_FPID_EDITOR : public GRID_CELL_TEXT_BUTTON
 public:
     GRID_CELL_FPID_EDITOR( DIALOG_SHIM* aParent, const wxString& aSymbolNetlist,
                            const wxString& aPreselect = wxEmptyString ) :
+            GRID_CELL_FPID_EDITOR(
+                    aParent,
+                    [aSymbolNetlist]()
+                    {
+                        return aSymbolNetlist;
+                    },
+                    aPreselect )
+    {
+    }
+
+    /// Takes the netlist from a provider so a dialog that edits the footprint filters can
+    /// report them before they reach the symbol.
+    GRID_CELL_FPID_EDITOR( DIALOG_SHIM* aParent, std::function<wxString()> aSymbolNetlist,
+                           const wxString& aPreselect = wxEmptyString ) :
             m_dlg( aParent ),
             m_preselect( aPreselect ),
-            m_symbolNetlist( aSymbolNetlist )
+            m_symbolNetlist( std::move( aSymbolNetlist ) )
     { }
 
     wxGridCellEditor* Clone() const override
@@ -83,9 +98,9 @@ public:
     void Create( wxWindow* aParent, wxWindowID aId, wxEvtHandler* aEventHandler ) override;
 
 protected:
-    DIALOG_SHIM* m_dlg;
-    wxString     m_preselect;
-    wxString     m_symbolNetlist;
+    DIALOG_SHIM*              m_dlg;
+    wxString                  m_preselect;
+    std::function<wxString()> m_symbolNetlist;
 };
 
 

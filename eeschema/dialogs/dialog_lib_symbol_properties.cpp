@@ -86,6 +86,11 @@ DIALOG_LIB_SYMBOL_PROPERTIES::DIALOG_LIB_SYMBOL_PROPERTIES( SYMBOL_EDIT_FRAME* a
     m_NoteBook->AddPage( m_embeddedFiles, _( "Embedded Files" ) );
 
     m_fields = new FIELDS_GRID_TABLE( this, aParent, m_grid, m_libEntry, { m_embeddedFiles->GetLocalFiles() } );
+    m_fields->SetFootprintFilterProvider(
+            [this]()
+            {
+                return m_FootprintFilterListBox->GetStrings();
+            } );
     m_grid->SetTable( m_fields );
     m_grid->OverrideMinSize( 1.0, 1.0 );
     m_grid->PushEventHandler( new FIELDS_GRID_TRICKS( m_grid, this, { m_embeddedFiles->GetLocalFiles() },

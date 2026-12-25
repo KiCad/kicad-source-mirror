@@ -115,13 +115,13 @@ void GRID_CELL_SYMBOL_ID_EDITOR::Create( wxWindow* aParent, wxWindowID aId,
 class TEXT_BUTTON_FP_CHOOSER : public wxComboCtrl
 {
 public:
-    TEXT_BUTTON_FP_CHOOSER( wxWindow* aParent, DIALOG_SHIM* aParentDlg,
-                            const wxString& aSymbolNetlist, const wxString& aPreselect ) :
+    TEXT_BUTTON_FP_CHOOSER( wxWindow* aParent, DIALOG_SHIM* aParentDlg, const std::function<wxString()>& aSymbolNetlist,
+                            const wxString& aPreselect ) :
             wxComboCtrl( aParent, wxID_ANY, wxEmptyString, wxDefaultPosition, wxSize( 0, 0 ),
                          wxTE_PROCESS_ENTER | wxBORDER_NONE ),
             m_dlg( aParentDlg ),
             m_preselect( aPreselect ),
-            m_symbolNetlist( aSymbolNetlist.ToStdString() )
+            m_symbolNetlist( aSymbolNetlist )
     {
         m_buttonFpChooserLock = false;
         SetButtonBitmaps( KiBitmapBundle( BITMAPS::small_library ) );
@@ -153,12 +153,16 @@ protected:
         if( fpid.IsEmpty() )
             fpid = m_preselect;
 
+        std::string symbolNetlist;
+
+        if( m_symbolNetlist )
+            symbolNetlist = m_symbolNetlist().ToStdString();
+
         if( KIWAY_PLAYER* frame = m_dlg->Kiway().Player( FRAME_FOOTPRINT_CHOOSER, true, m_dlg ) )
         {
-            if( !m_symbolNetlist.empty() )
+            if( !symbolNetlist.empty() )
             {
-                KIWAY_MAIL_EVENT event( FRAME_FOOTPRINT_CHOOSER, MAIL_SYMBOL_NETLIST,
-                                     m_symbolNetlist );
+                KIWAY_MAIL_EVENT event( FRAME_FOOTPRINT_CHOOSER, MAIL_SYMBOL_NETLIST, symbolNetlist );
                 frame->KiwayMailIn( event );
             }
 
@@ -185,7 +189,7 @@ protected:
      *   pinNumber pinName <tab> pinNumber pinName...
      *   fpFilter fpFilter...
      */
-    std::string  m_symbolNetlist;
+    std::function<wxString()> m_symbolNetlist;
 };
 
 
