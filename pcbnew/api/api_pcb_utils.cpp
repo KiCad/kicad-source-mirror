@@ -19,6 +19,7 @@
  */
 
 #include <algorithm>
+#include <optional>
 #include <ranges>
 
 #include <api/api_pcb_utils.h>
@@ -26,6 +27,7 @@
 #include <api/board/board.pb.h>
 #include <api/api_utils.h>
 #include <board.h>
+#include <board_connected_item.h>
 #include <embedded_files.h>
 #include <teardrop/teardrop_parameters.h>
 #include <board_item_container.h>
@@ -89,8 +91,14 @@ void SerializeApiItem( const EDA_ITEM& aItem, google::protobuf::Any& aOutput,
 
 
 bool DeserializeApiItem( EDA_ITEM& aItem, const google::protobuf::Any& aInput,
-                         const kiapi::common::API_CAPABILITY_SET& aActiveCapabilities )
+                         const kiapi::common::API_CAPABILITY_SET& aActiveCapabilities,
+                         bool aAllowNetCreation )
 {
+    std::optional<BOARD_CONNECTED_ITEM::NET_CREATION_BLOCKER> netCreationBlocker;
+
+    if( !aAllowNetCreation )
+        netCreationBlocker.emplace();
+
     if( FOOTPRINT* footprint = dynamic_cast<FOOTPRINT*>( &aItem ) )
         return footprint->Deserialize( aInput, footprintLocalCoordinatesActive( aActiveCapabilities ) );
 

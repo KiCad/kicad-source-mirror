@@ -58,9 +58,13 @@ void SerializeApiItem( const EDA_ITEM& aItem, google::protobuf::Any& aOutput,
 
 /**
  * Deserializes an API item, accounting for active capabilities
+ *
+ * @param aAllowNetCreation if false, existing nets are resolved but missing nets are not added
+ *        to the board.
  */
 bool DeserializeApiItem( EDA_ITEM& aItem, const google::protobuf::Any& aInput,
-                         const kiapi::common::API_CAPABILITY_SET& aActiveCapabilities );
+                         const kiapi::common::API_CAPABILITY_SET& aActiveCapabilities,
+                         bool aAllowNetCreation = true );
 
 namespace kiapi::board
 {

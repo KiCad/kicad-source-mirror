@@ -283,7 +283,7 @@ API_HANDLER_BOARD::handleCheckItemCollisions( const HANDLER_CONTEXT<CheckItemCol
 
             aStorage = std::move( *created );
 
-            if( !DeserializeApiItem( *aStorage, anyItem, aCtx.ActiveCapabilities ) )
+            if( !DeserializeApiItem( *aStorage, anyItem, aCtx.ActiveCapabilities, false ) )
             {
                 aStorage.reset();
                 aStatus.set_code( ItemStatusCode::ISC_INVALID_DATA );

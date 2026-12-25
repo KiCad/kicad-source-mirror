@@ -715,6 +715,35 @@ BOOST_FIXTURE_TEST_CASE( HundredCandidateBatch, API_COLLISION_FIXTURE )
 }
 
 
+BOOST_FIXTURE_TEST_CASE( ProposedItemWithNewNetDoesNotMutateBoard, API_COLLISION_FIXTURE )
+{
+    BOARD* board = createBoard();
+    addTrack( board, TRACK_A_UUID, VECTOR2I( 0, 0 ), VECTOR2I( mm( 10 ), 0 ), mm( 0.2 ), F_Cu );
+    const unsigned netCount = board->GetNetInfo().GetNetCount();
+
+    API_HANDLER_PCB handler( m_context );
+
+    kiapi::board::types::Track proposed =
+            makeTrackProto( VECTOR2I( mm( 5 ), -mm( 1 ) ), VECTOR2I( mm( 5 ), mm( 1 ) ), mm( 0.2 ),
+                            kiapi::board::types::BL_F_Cu );
+    proposed.mutable_net()->set_name( "PROPOSED_NET" );
+
+    kiapi::board::commands::CheckItemCollisions command = makeCollisionCommand();
+    addProposedQuery( command, proposed, 0, { kiapi::board::types::BL_F_Cu },
+                      { TRACK_A_UUID } );
+
+    kiapi::board::commands::ItemCollisionsResponse response = runCollisions( handler, command );
+    BOOST_REQUIRE_EQUAL( response.results_size(), 1 );
+    BOOST_CHECK_EQUAL( response.results( 0 ).status().code(), kiapi::common::commands::ISC_OK );
+    BOOST_REQUIRE_EQUAL( response.results( 0 ).collisions_size(), 1 );
+    BOOST_CHECK_EQUAL( response.results( 0 ).collisions( 0 ).other_item().value(), TRACK_A_UUID );
+
+    BOOST_CHECK_EQUAL( board->GetNetInfo().GetNetCount(), netCount );
+    BOOST_CHECK( board->FindNet( wxS( "PROPOSED_NET" ) ) == nullptr );
+}
+}
+
+
 BOOST_FIXTURE_TEST_CASE( ZeroClearanceWholeBoardIntersection, API_COLLISION_FIXTURE )
 {
     BOARD* board = createBoard();
