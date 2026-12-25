@@ -25,6 +25,8 @@
 #include <wx/image.h>
 #include <wx/init.h>
 #include <wx/app.h>
+#include <wx/filename.h>
+#include <wx/utils.h>
 
 #include <qa_utils/error_handlers.h>
 #include <qa_utils/file_utils.h>
@@ -77,6 +79,10 @@ bool init_unit_test()
 int main( int argc, char* argv[] )
 {
     KI_TEST::SCOPED_PROCESS_TEMP_DIR scopedTempDir( "kicad_qa_pcbnew" );
+
+    // Tests raise notifications, which must not reach the user's store
+    if( !wxGetEnv( wxS( "KICAD_CACHE_HOME" ), nullptr ) )
+        wxSetEnv( wxS( "KICAD_CACHE_HOME" ), wxFileName::GetTempDir() );
 
     int ret = boost::unit_test::unit_test_main( &init_unit_test, argc, argv );
 

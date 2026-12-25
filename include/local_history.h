@@ -26,6 +26,7 @@
 #include <atomic>
 #include <future>
 #include <memory>
+#include <mutex>
 #include <vector>
 #include <set>
 #include <map>
@@ -37,12 +38,15 @@
 #include <wx/window.h>
 
 class PROGRESS_REPORTER;
+struct git_repository;
+struct git_index;
 class PROJECT;
 
 enum class SNAPSHOT_COMMIT_RESULT
 {
     Error,
     NoChanges,
+    Skipped,    ///< Nothing was tried, so the history's health is still unknown
     Committed
 };
 
@@ -275,8 +279,22 @@ private:
 
     /** Execute file writes and git commit on a background thread. */
     SNAPSHOT_COMMIT_RESULT commitInBackground( const wxString& aProjectPath, const wxString& aTitle,
-                                               const std::vector<HISTORY_FILE_DATA>& aFileData,
-                                               bool aIsManualSave );
+                                               const std::vector<HISTORY_FILE_DATA>& aFileData, bool aIsManualSave,
+                                               wxString& aError );
+
+    /** Commit files from disk when the project root is already known. */
+    bool commitSnapshotForProject( const wxString& aProjectPath, const std::vector<wxString>& aFiles,
+                                   const wxString& aTitle );
+
+    /** Commit files through an already locked repository and report how it went. */
+    SNAPSHOT_COMMIT_RESULT commitAndReport( git_repository* aRepo, git_index* aIndex, const wxString& aProjectPath,
+                                            const std::vector<wxString>& aFiles, const wxString& aTitle );
+
+    /**
+     * Notify the user when a project's history stops accepting snapshots, and withdraw the
+     * notification once one succeeds.  Safe to call from any thread.
+     */
+    void reportCommitResult( const wxString& aProjectPath, SNAPSHOT_COMMIT_RESULT aResult, const wxString& aError );
 
     /** Start packing loose history objects on a background thread once they exceed @p aLooseLimit
      *  bytes, so the close-time size check rarely finds anything to do. */
@@ -299,6 +317,9 @@ private:
     std::map<const void*, SAVER_ENTRY> m_savers;
 
     std::atomic<bool> m_saveInProgress{ false };
+
+    std::mutex         m_reportMutex;
+    std::set<wxString> m_reportedFailures; ///< Projects already reported since their last good snapshot
     std::future<bool> m_pendingFuture;
 
     std::atomic<bool> m_cancelCompaction{ false };

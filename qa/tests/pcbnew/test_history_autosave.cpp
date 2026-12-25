@@ -23,6 +23,8 @@
 #include <board.h>
 #include <board_design_settings.h>
 #include <local_history.h>
+#include <notifications_manager.h>
+#include <paths.h>
 #include <pcbnew_utils/board_file_utils.h>
 #include <pgm_base.h>
 #include <project.h>
@@ -32,11 +34,13 @@
 #include <settings/settings_manager.h>
 
 #include <git2.h>
+#include <nlohmann/json.hpp>
 
 #include <algorithm>
 #include <memory>
 #include <vector>
 
+#include <wx/app.h>
 #include <wx/datetime.h>
 #include <wx/dir.h>
 #include <wx/ffile.h>
@@ -1092,6 +1096,81 @@ BOOST_AUTO_TEST_CASE( ProjectSnapshotTracksRulesAndLibTables )
     BOOST_CHECK( !headHas( "files.kicad_dru" ) );
 
     history.UnregisterSaver( &tc.Project() );
+}
+
+
+// Regression test for https://gitlab.com/kicad/code/kicad/-/issues/26358
+BOOST_AUTO_TEST_CASE( UnusableHistoryIsReportedUntilABackupSucceeds )
+{
+    LIBGIT2_SCOPE              libgit2;
+    SCOPED_PGM_BACKUP_SETTINGS backupSettings;
+    SNAPSHOT_PROJECT           project( wxS( "history_report" ), wxS( "report.kicad_pro" ) );
+
+    const wxString projectPath = project.Project().GetProjectPath();
+    const wxString key = wxS( "local-history:" ) + projectPath;
+    const wxString store = wxFileName( PATHS::GetUserCachePath(), wxS( "notifications.json" ) ).GetFullPath();
+
+    // The QA process shares the user's notification file, so put it back afterwards
+    struct FILE_RESTORE
+    {
+        explicit FILE_RESTORE( const wxString& aPath ) :
+                m_path( aPath ),
+                m_existed( wxFileExists( aPath ) )
+        {
+            if( m_existed )
+                wxCopyFile( m_path, m_backup );
+        }
+
+        ~FILE_RESTORE()
+        {
+            if( m_existed )
+                wxRenameFile( m_backup, m_path, true );
+            else if( wxFileExists( m_path ) )
+                wxRemoveFile( m_path );
+        }
+
+        wxString m_path;
+        wxString m_backup = m_path + wxS( ".qa" );
+        bool     m_existed;
+    } restoreStore( store );
+
+    auto isReported = [&]()
+    {
+        wxAppConsole::GetInstance()->ProcessPendingEvents();
+
+        if( !wxFileExists( store ) )
+            return false;
+
+        nlohmann::json saved = nlohmann::json::parse( readTextFile( store ) );
+
+        return std::any_of( saved.begin(), saved.end(),
+                            [&]( const nlohmann::json& aEntry )
+                            {
+                                return aEntry.at( "key" ) == std::string( key.utf8_str() );
+                            } );
+    };
+
+    LOCAL_HISTORY history;
+    history.RegisterProjectSaver( &project.Project() );
+
+    // A gitdir link to nowhere makes libgit2 refuse the repository
+    const wxString gitLink = projectPath + wxS( ".history/.git" );
+    BOOST_REQUIRE( wxFileName::Mkdir( projectPath + wxS( ".history" ), wxS_DIR_DEFAULT, wxPATH_MKDIR_FULL ) );
+    writeTextFile( gitLink, wxS( "gitdir: missing\n" ) );
+
+    history.RunRegisteredSaversAndCommit( projectPath, wxS( "PCB Save" ), wxS( "pcb" ) );
+    BOOST_CHECK( isReported() );
+
+    // A lasting fault stays dismissed
+    Pgm().GetNotificationsManager().Remove( key );
+    history.RunRegisteredSaversAndCommit( projectPath, wxS( "PCB Save" ), wxS( "pcb" ) );
+    BOOST_CHECK( !isReported() );
+
+    Pgm().GetNotificationsManager().CreateOrUpdate( key, wxS( "stale" ), wxEmptyString );
+    BOOST_REQUIRE( wxRemoveFile( gitLink ) );
+
+    history.RunRegisteredSaversAndCommit( projectPath, wxS( "PCB Save" ), wxS( "pcb" ) );
+    BOOST_CHECK( !isReported() );
 }
 
 
