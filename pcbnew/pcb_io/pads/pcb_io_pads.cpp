@@ -883,11 +883,9 @@ void PCB_IO_PADS::loadFootprints()
                                                 pad->Padstack().ThermalGap( layer ) = scaledGap;
                                         }
 
-                                        if( layer_def.thermal_spoke_orientation != 0.0 )
-                                        {
-                                            EDA_ANGLE orientation( layer_def.thermal_spoke_orientation, DEGREES_T );
-                                            pad->Padstack().ThermalSpokeAngle( layer ) = orientation;
-                                        }
+                                        // Zero is axis-aligned, not the 45 degree round pad default
+                                        EDA_ANGLE orientation( layer_def.thermal_spoke_orientation, DEGREES_T );
+                                        pad->SetThermalSpokeAngle( layer, orientation );
                                     } );
 
                             continue;
