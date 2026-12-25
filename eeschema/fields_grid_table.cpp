@@ -313,6 +313,11 @@ void FIELDS_GRID_TABLE::initGrid( WX_GRID* aGrid )
     m_urlAttr = new wxGridCellAttr;
     SEARCH_STACK* prjSearchStack = PROJECT_SCH::SchSearchS( &m_frame->Prj() );
     GRID_CELL_URL_EDITOR* urlEditor = new GRID_CELL_URL_EDITOR( m_dialog, prjSearchStack, m_filesStack );
+    urlEditor->SetUriResolver(
+            [this]( int aRow, const wxString& aUri )
+            {
+                return ResolveUriTextVars( aRow, aUri );
+            } );
     urlEditor->SetValidator( m_urlValidator );
     m_urlAttr->SetEditor( urlEditor );
 
@@ -1157,6 +1162,25 @@ int FIELDS_GRID_TABLE::GetFieldRow( FIELD_T aFieldId )
 }
 
 
+wxString FIELDS_GRID_TABLE::ResolveUriTextVars( int aRow, const wxString& aUri )
+{
+    if( aRow < 0 || aRow >= GetNumberRows() )
+        return aUri;
+
+    const SCH_FIELD&      field = getField( aRow );
+    const SCH_SHEET_PATH* sheetPath = nullptr;
+
+    if( SCHEMATIC* schematic = field.Schematic() )
+        sheetPath = &schematic->CurrentSheet();
+
+    wxString uri = field.ResolveText( UnescapeString( aUri ), sheetPath );
+
+    FinalizeTextVarExpansion( uri, FOR_URI );
+
+    return uri;
+}
+
+
 bool FIELDS_GRID_TABLE::IsInherited( size_t aRow ) const
 {
     int fieldIndex = getFieldIndex( static_cast<int>( aRow ) );
@@ -1264,9 +1288,15 @@ void FIELDS_GRID_TABLE::DetachFields()
 }
 
 
+FIELDS_GRID_TABLE* FIELDS_GRID_TRICKS::getTable()
+{
+    return static_cast<FIELDS_GRID_TABLE*>( m_grid->GetTable() );
+}
+
+
 int FIELDS_GRID_TRICKS::getFieldRow( FIELD_T aFieldId )
 {
-    return static_cast<FIELDS_GRID_TABLE*>( m_grid->GetTable() )->GetFieldRow( aFieldId );
+    return getTable()->GetFieldRow( aFieldId );
 }
 
 
@@ -1303,7 +1333,8 @@ void FIELDS_GRID_TRICKS::doPopupSelection( wxCommandEvent& event )
     }
     else if (event.GetId() == MYID_SHOW_DATASHEET )
     {
-        wxString datasheet_uri = m_grid->GetCellValue( getFieldRow( FIELD_T::DATASHEET ), FDC_VALUE );
+        int      row = getFieldRow( FIELD_T::DATASHEET );
+        wxString datasheet_uri = getTable()->ResolveUriTextVars( row, m_grid->GetCellValue( row, FDC_VALUE ) );
 
         GetAssociatedDocument( m_dlg, datasheet_uri, &m_dlg->Prj(), PROJECT_SCH::SchSearchS( &m_dlg->Prj() ),
                                m_filesStack );
