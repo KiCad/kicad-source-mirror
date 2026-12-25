@@ -407,6 +407,83 @@ message PadShapeAsPolygonResponse
   repeated kiapi.common.types.PolySet shapes = 3;
 }
 
+// Checks for collisions between one or more items (which may or may not already exist in the
+// document) and items that already exist in the document.  Each query is tested independently
+// against existing board items; proposed items are not tested against each other.
+// Returns ItemCollisionsResponse
+// Since: 11.0
+message CheckItemCollisions
+{
+  kiapi.common.types.DocumentSpecifier board = 1;
+  repeated ItemCollisionQuery queries = 2;
+}
+
+// Since: 11.0
+message ItemCollisionQuery
+{
+  // An item to test (may be an existing or new item)
+  CollisionItem item = 1;
+
+  // Optional separation required between the items.  If specified, must be non-negative.
+  kiapi.common.types.Distance clearance = 2;
+
+  // Must contain at least one defined board layer.
+  repeated kiapi.board.types.BoardLayer layers = 3;
+
+  // Empty tests all eligible existing board items. Otherwise tests exactly these existing items.
+  repeated kiapi.common.types.KIID against = 4;
+}
+
+// Since: 11.0
+message CollisionItem
+{
+  oneof source
+  {
+    // Used to test for collisions between items that already exist in the target document.
+    kiapi.common.types.KIID existing = 1;
+
+    // Used to test new items that haven't been added to the document yet.
+    google.protobuf.Any proposed = 2;
+  }
+
+  // Optional container for a proposed child item (e.g. a footprint). Empty for top-level items.
+  kiapi.common.types.KIID container = 3;
+}
+
+// Contains exactly one result per request query, in request order, including failed queries.
+// Since: 11.0
+message ItemCollisionsResponse
+{
+  repeated ItemCollisionResult results = 1;
+}
+
+// Since: 11.0
+message ItemCollisionResult
+{
+  kiapi.common.commands.ItemStatus status = 1;
+
+  // Collisions found for this query, grouped in requested layer order. Whole-board queries are
+  // returned sorted by UUID; explicit-target queries are returned in the order of the targets
+  // in the query.
+  repeated ItemCollision collisions = 2;
+}
+
+// Since: 11.0
+message ItemCollision
+{
+  kiapi.common.types.KIID other_item = 1;
+
+  // Present when other_item is a footprint child and other_item is not itself the footprint.
+  kiapi.common.types.KIID other_parent = 2;
+
+  kiapi.board.types.BoardLayer layer = 3;
+
+  // Geometric distance between the shapes; the query clearance is not included.
+  kiapi.common.types.Distance actual_distance = 4;
+
+  kiapi.common.types.Vector2 position = 5;
+}
+
 // Tests if the given set of items with padstacks (pads or vias) has content on the given set of layers.
 // This is a dynamic call rather than a property of the padstack because pads and vias can be set to only include
 // shapes on connected copper layers, and whether or not the pad is connected can't be determined in isolation.
