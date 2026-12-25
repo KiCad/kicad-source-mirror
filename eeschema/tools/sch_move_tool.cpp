@@ -1279,9 +1279,37 @@ void SCH_MOVE_TOOL::setupItemsForDrag( SCH_SELECTION& aSelection, SCH_COMMIT* aC
     // eventually be drag selected.
     std::vector<SCH_ITEM*> stageTwo;
 
-    for( EDA_ITEM* edaItem : aSelection )
+    // Group members carry no selection flags, so mark them while looking for attachments
+    std::vector<SCH_ITEM*>                            dragItems = collectDropItems( aSelection );
+    std::vector<std::pair<SCH_ITEM*, EDA_ITEM_FLAGS>> memberFlags;
+
+    std::erase_if( dragItems,
+                   []( SCH_ITEM* aItem )
+                   {
+                       return aItem->Type() == SCH_GROUP_T;
+                   } );
+
+    auto markSelected =
+            [&]( SCH_ITEM* aItem )
+            {
+                memberFlags.emplace_back( aItem, aItem->GetFlags() );
+                aItem->SetSelected();
+            };
+
+    for( SCH_ITEM* item : dragItems )
     {
-        SCH_ITEM* item = static_cast<SCH_ITEM*>( edaItem );
+        if( !item->HasSelectedAncestorGroup() || item->IsSelected() )
+            continue;
+
+        markSelected( item );
+        item->RunOnChildren( markSelected, RECURSE_MODE::NO_RECURSE );
+
+        if( item->Type() == SCH_LINE_T )
+            item->SetFlags( STARTPOINT | ENDPOINT );
+    }
+
+    for( SCH_ITEM* item : dragItems )
+    {
         std::vector<VECTOR2I> connections;
 
         switch( item->Type() )
@@ -1311,6 +1339,12 @@ void SCH_MOVE_TOOL::setupItemsForDrag( SCH_SELECTION& aSelection, SCH_COMMIT* aC
     {
         for( const VECTOR2I& point : item->GetConnectionPoints() )
             getConnectedDragItems( aCommit, item, point, connectedDragItems );
+    }
+
+    for( const auto& [item, flags] : memberFlags )
+    {
+        item->ClearFlags( SELECTED | STARTPOINT | ENDPOINT );
+        item->SetFlags( flags & ( SELECTED | STARTPOINT | ENDPOINT ) );
     }
 
     for( EDA_ITEM* item : connectedDragItems )
@@ -2505,6 +2539,10 @@ void SCH_MOVE_TOOL::getConnectedItems( SCH_ITEM* aOriginalItem, const VECTOR2I& 
         case SCH_LINE_T:
         {
             SCH_LINE* line = static_cast<SCH_LINE*>( test );
+
+            // A wire in a moving group is not a fixed attachment
+            if( line->HasSelectedAncestorGroup() )
+                continue;
 
             // When getting lines for the connection cache, it's important that we only add
             // items at the unselected end, since that is the only end that is handled specially.

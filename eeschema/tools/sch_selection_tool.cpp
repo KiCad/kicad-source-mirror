@@ -4235,7 +4235,8 @@ void SCH_SELECTION_TOOL::select( EDA_ITEM* aItem )
 {
     // Don't group when we select new items, the schematic editor selects all new items for moving.
     // The PCB editor doesn't need this logic because it doesn't select new items for moving.
-    if( m_enteredGroup && !aItem->IsNew()
+    // Wires attached by a drag must not end the group edit which holds the dragged items
+    if( m_enteredGroup && !aItem->IsNew() && !aItem->HasFlag( SELECTED_BY_DRAG )
         && !SCH_GROUP::WithinScope( *static_cast<SCH_ITEM*>( aItem ), m_enteredGroup, m_isSymbolEditor ) )
     {
         ExitGroup();
