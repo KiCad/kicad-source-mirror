@@ -69,11 +69,6 @@ bool PANEL_SETUP_FORMATTING::TransferDataToWindow()
 {
     SCHEMATIC_SETTINGS& settings = m_frame->Schematic().Settings();
 
-    m_textSize.SetUnits( EDA_UNITS::MILS );
-    m_lineWidth.SetUnits( EDA_UNITS::MILS );
-    m_pinSymbolSize.SetUnits( EDA_UNITS::MILS );
-    m_connectionGridSize.SetUnits( EDA_UNITS::MILS );
-
     m_textSize.SetValue( settings.m_DefaultTextSize );
     m_lineWidth.SetValue( settings.m_DefaultLineWidth );
     m_pinSymbolSize.SetValue( settings.m_PinSymbolSize );
