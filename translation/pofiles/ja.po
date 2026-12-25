@@ -18,7 +18,7 @@ msgstr ""
 "Project-Id-Version: kicad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-21 17:47-0800\n"
-"PO-Revision-Date: 2026-12-25 03:11+0000\n"
+"PO-Revision-Date: 2026-12-25 16:46+0000\n"
 "Last-Translator: 2tama3 <2tama3@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/kicad/master-"
 "source/ja/>\n"
@@ -9217,7 +9217,7 @@ msgstr "比較対象となる以前の版を選択して下さい。"
 #: common/lib_tree_model_adapter.cpp:1028
 #: common/widgets/mdw_part_actions.cpp:137
 msgid "Lifecycle"
-msgstr ""
+msgstr "ライフサイクル"
 
 #: common/dialogs/git/workspace_detail.cpp:49
 msgid "nobody"
@@ -9251,7 +9251,7 @@ msgstr "最後の変更"
 #: common/dialogs/git/workspace_detail.cpp:117
 #: common/widgets/mdw_part_controller.cpp:213
 msgid "Release"
-msgstr ""
+msgstr "リリース"
 
 #: common/dialogs/git/workspace_detail.cpp:126
 msgid "Not placed in this design"
@@ -9322,7 +9322,7 @@ msgstr "オフライン。"
 #: common/dialogs/git/workspace_search_query.cpp:53
 #, c-format
 msgid "Offline · last checked %s"
-msgstr ""
+msgstr "オフライン · 最後確認 %s"
 
 #: common/dialogs/git/workspace_search_query.cpp:70
 #, c-format
@@ -9383,12 +9383,12 @@ msgstr "変更"
 
 #: common/dialogs/mdw_library_checkin_rows.cpp:156
 msgid "Waiting for approval"
-msgstr ""
+msgstr "承認待ち"
 
 #: common/dialogs/mdw_library_checkin_rows.cpp:158
 #, c-format
 msgid "Waiting for approval in %s"
-msgstr ""
+msgstr "%s の承認待ち"
 
 #: common/dialogs/mdw_library_checkin_rows.cpp:166
 #, c-format
@@ -11580,12 +11580,16 @@ msgid ""
 "Design Workspace is on.\n"
 "Connect from the Version Control pane."
 msgstr ""
+"設計ワークスペースはオン.\n"
+"版数管理パネルから接続。"
 
 #: common/dialogs/panel_workspace_settings.cpp:100
 msgid ""
 "Design Workspace is on.\n"
 "Connect from the Version Control pane of the project manager."
 msgstr ""
+"設計ワークスペースはオン.\n"
+"プロジェクト マネージャーの版数管理パネルから接続。"
 
 #: common/dialogs/panel_workspace_settings_base.cpp:17
 msgid "Enable workspace integration"
@@ -44861,9 +44865,8 @@ msgid "Don't plot text & graphics of DNP footprints on fab layers"
 msgstr "未実装(DNP)フットプリントのテキストや図形を基板製造用レイヤーにプロットしない"
 
 #: kicad/cli/command_pcb_export_base.h:43
-#, fuzzy
 msgid "Plot graphics of DNP footprints in sketch mode on fab layers"
-msgstr "スケッチモードで図形アイテムを表示"
+msgstr "未実装(DNP)フットプリントをスケッチモードで図形を製造情報レイヤーにプロット"
 
 #: kicad/cli/command_pcb_export_base.h:46
 msgid ""
@@ -45163,9 +45166,8 @@ msgid "No longer supported as of KiCad 10.0."
 msgstr "KiCad 10.0 以降では対応していない。"
 
 #: kicad/cli/command_pcb_export_hyperlynx.cpp:32
-#, fuzzy
 msgid "Export the PCB in Hyperlynx format"
-msgstr "Gencad 形式でプリント基板図をエクスポート"
+msgstr "ハイパーリンク 形式でプリント基板図をエクスポート"
 
 #: kicad/cli/command_pcb_export_idf.cpp:45
 msgid "Export the PCB in IDFv3 format"
@@ -45837,23 +45839,20 @@ msgid "Comparison .kicad_sym file"
 msgstr "比較 .kicad_sym ファイル"
 
 #: kicad/cli/command_sym_downgrade.cpp:38
-#, fuzzy
 msgid ""
 "Export a copy of a symbol library readable by an older KiCad version. A new "
 "--output is required except for --dry-run."
 msgstr ""
-"古い版数のKiCadで読み取れる回路図のコピーをエクスポートする。--dry-runを除"
-"き、新しい --output フォルダーが必要です。"
+"古い版数のKiCadで読み取れるシンボル ライブラリのコピーをエクスポートする。--"
+"dry-runを除き、新しい --output フォルダーが必要です。"
 
 #: kicad/cli/command_sym_downgrade.cpp:78
-#, fuzzy
 msgid "The symbol library does not exist or is not accessible\n"
 msgstr "シンボル ライブラリは存在しないかアクセス不可です\n"
 
 #: kicad/cli/command_sym_downgrade.cpp:98
-#, fuzzy
 msgid "The output must differ from the symbol library.\n"
-msgstr "出力フォルダは回路図フォルダと異なる必要があります。\n"
+msgstr "出力はシンボル ライブラリと異なる必要があります。\n"
 
 #: kicad/cli/command_sym_export_svg.cpp:44
 msgid "Exports the symbol or entire symbol library to SVG"
@@ -46038,14 +46037,12 @@ msgid "Duplicate Template"
 msgstr "テンプレート複製"
 
 #: kicad/dialogs/dialog_template_selector.cpp:356
-#, fuzzy
 msgid "Unpin Template"
-msgstr "テンプレート編集"
+msgstr "テンプレートをピン解除する"
 
 #: kicad/dialogs/dialog_template_selector.cpp:356
-#, fuzzy
 msgid "Pin Template"
-msgstr "テンプレート編集"
+msgstr "テンプレートをピンする"
 
 #: kicad/dialogs/dialog_template_selector.cpp:394
 msgid "Could not open template directory."
@@ -46103,9 +46100,8 @@ msgid "Project Template Selector"
 msgstr "プロジェクト テンプレートの選択"
 
 #: kicad/dialogs/dialog_template_selector.cpp:1520
-#, fuzzy
 msgid "Select Templates Folder"
-msgstr "テンプレート フォルダーを開く"
+msgstr "テンプレート フォルダーを選択"
 
 #: kicad/dialogs/dialog_template_selector.cpp:1523
 msgid "Select Templates Directory"
@@ -46504,9 +46500,8 @@ msgstr ""
 "開く '%s'\n"
 
 #: kicad/files-io.cpp:69
-#, fuzzy
 msgid "Target Folder"
-msgstr "対象 ルール 領域"
+msgstr "対象 フォルダ"
 
 #: kicad/files-io.cpp:71
 msgid "Target Directory"
@@ -46644,9 +46639,9 @@ msgid "Command finished but its output could not be written to '%s'"
 msgstr ""
 
 #: kicad/jobs_runner.cpp:156
-#, fuzzy, c-format
+#, c-format
 msgid "Command exited with code %d"
-msgstr "終了コード %d"
+msgstr "終了コード %d でコマンドが終了した"
 
 #: kicad/jobs_runner.cpp:301
 #, c-format
@@ -46753,9 +46748,8 @@ msgid "The workspace backend keeps stopping. Choose Restart to try again."
 msgstr ""
 
 #: kicad/kicad_manager_frame.cpp:864
-#, fuzzy
 msgid "Jobset changes are unsaved"
-msgstr "フットプリントの変更は保存されていません"
+msgstr "ジョブセットの変更は保存されていません"
 
 #: kicad/kicad_manager_frame.cpp:1113
 msgid "Error opening jobs file"
@@ -47803,9 +47797,8 @@ msgid "Show in Design Workspace..."
 msgstr "設計ワークスペースを表示..."
 
 #: kicad/project_tree_pane.cpp:1292
-#, fuzzy
 msgid "Show the file's versions and who is editing it"
-msgstr "配線時および編集時に表示"
+msgstr "ファイルの版と編集者を表示"
 
 #: kicad/project_tree_pane.cpp:1302
 msgid "Enable Git Integration"
@@ -47885,61 +47878,54 @@ msgid "Stop Ignoring This Folder"
 msgstr ""
 
 #: kicad/project_tree_pane.cpp:2538
-#, fuzzy
 msgid "Stop Ignoring This File"
-msgstr "このファイルの履歴を表示"
+msgstr "このファイルを無視することを停止"
 
 #: kicad/project_tree_pane.cpp:2539
-#, fuzzy
 msgid "Stop Ignoring Selected Items"
-msgstr "選択したアイテムをフィルター"
+msgstr "選択したアイテムを無視するのを停止"
 
 #: kicad/project_tree_pane.cpp:2540
 msgid "Take the rule naming these out of the project's ignored files"
 msgstr ""
 
 #: kicad/project_tree_pane.cpp:2545
-#, fuzzy, c-format
+#, c-format
 msgid "Stop Ignoring All '%s' Files"
-msgstr "すべての '%s' 違反をテストしない"
+msgstr "すべての '%s' ファイルを無視するのを停止"
 
 #: kicad/project_tree_pane.cpp:2546
 msgid "Take that rule out of the project's ignored files"
 msgstr ""
 
 #: kicad/project_tree_pane.cpp:2552
-#, fuzzy
 msgid "Ignore This Folder"
-msgstr "テーマ フォルダを開く"
+msgstr "このフォルダを無視"
 
 #: kicad/project_tree_pane.cpp:2554
-#, fuzzy
 msgid "Ignore Selected Items"
-msgstr "選択されたアイテム"
+msgstr "選択したアイテムを無視"
 
 #: kicad/project_tree_pane.cpp:2555
-#, fuzzy
 msgid "Leave these out of version control"
-msgstr "版数管理パネルの表示/非表示"
+msgstr "これらを版数管理から除外する"
 
 #: kicad/project_tree_pane.cpp:2560
 msgid "Leave every file with this extension out of version control"
 msgstr ""
 
 #: kicad/project_tree_pane.cpp:2568
-#, fuzzy
 msgid "Edit Ignore File..."
-msgstr "ローカル ファイルを編集..."
+msgstr "無視ファイルを編集..."
 
 #: kicad/project_tree_pane.cpp:2569
-#, fuzzy
 msgid "Open the project's ignored files in a text editor"
-msgstr "テキスト エディターでファイルを開く"
+msgstr "テキスト エディターでプロジェクトの無視されたファイルを開く"
 
 #: kicad/project_tree_traverser.cpp:96
-#, fuzzy, c-format
+#, c-format
 msgid "Cannot make file '%s' writable."
-msgstr "ファイル '%s' を開くことができません。"
+msgstr "ファイル '%s' を書き換えられるようにできません。"
 
 #: kicad/project_tree_traverser.cpp:261
 #, c-format
@@ -48859,9 +48845,8 @@ msgid "Linear resistance:"
 msgstr "線形抵抗:"
 
 #: pcb_calculator/calculator_panels/panel_cable_size_base.cpp:126
-#, fuzzy
 msgid "Frequency for skin depth of 100%:"
-msgstr "100% の表皮深さの場合の周波数:"
+msgstr "100% の表皮深さ周波数:"
 
 #: pcb_calculator/calculator_panels/panel_cable_size_base.cpp:138
 msgid "Ampacity:"
@@ -50910,9 +50895,8 @@ msgid "Resistor Calculator"
 msgstr "抵抗計算機"
 
 #: pcb_calculator/pcb_calculator_frame.cpp:171
-#, fuzzy
 msgid "Resistor Divider"
-msgstr "抵抗率"
+msgstr "抵抗分圧"
 
 #: pcb_calculator/pcb_calculator_frame.cpp:173
 msgid "Footprint design"
@@ -51563,18 +51547,16 @@ msgid "Placed footprint via API"
 msgstr "APIを経由してフットプリントを配置した"
 
 #: pcbnew/api/api_handler_pcb_tasks.cpp:130
-#, fuzzy
 msgid "Refill zones from API task"
-msgstr "エクスポート前にゾーンを塗り直す"
+msgstr "API実行のちゾーンを塗り直し"
 
 #: pcbnew/api/api_handler_pcb_tasks.cpp:264
 msgid "Running DRC"
 msgstr "DRC を実行中"
 
 #: pcbnew/api/api_handler_pcb_tasks.cpp:352
-#, fuzzy
 msgid "DRC (cancelled)"
-msgstr "キャンセルした"
+msgstr "DRC(キャンセルされた)"
 
 #: pcbnew/api/api_handler_pcb_tasks.cpp:369 pcbnew/pcbnew_jobs_handler.cpp:3134
 #: pcbnew/tools/drc_tool.cpp:210
@@ -51593,9 +51575,8 @@ msgid "Eeschema netlist"
 msgstr "Eeschema ネットリスト"
 
 #: pcbnew/api/api_pcb_annotation.cpp:102
-#, fuzzy
 msgid "The netlist is not a KiCad schematic netlist."
-msgstr "ネットリスト ファイルがありません。"
+msgstr "このネットリストはKiCadの回路図のネットリストではありません。"
 
 #: pcbnew/api/api_pcb_annotation.cpp:113
 #, c-format
@@ -52300,9 +52281,8 @@ msgid "NPTH:"
 msgstr "NPTH:"
 
 #: pcbnew/board_statistics_report.cpp:121
-#, fuzzy
 msgid "Non-component:"
-msgstr "コンポーネント:"
+msgstr "コンポーネントで無い:"
 
 #: pcbnew/board_statistics_report.cpp:124
 msgid "Castellated:"
@@ -53062,7 +53042,6 @@ msgid "Board Changed on Disk"
 msgstr "ディスク上の基板が変更された"
 
 #: pcbnew/dialogs/constraint_rules_list.cpp:72
-#, fuzzy
 msgid "Condition"
 msgstr "条件"
 
@@ -53085,13 +53064,12 @@ msgstr ""
 
 #: pcbnew/dialogs/constraint_rules_list.cpp:209
 #: pcbnew/dialogs/constraint_rules_list_base.cpp:22
-#, fuzzy
 msgid "No rules yet."
-msgstr "チェックするルールテキストがありません。"
+msgstr "まだルールがありません。"
 
 #: pcbnew/dialogs/constraint_rules_list.cpp:333
 #: pcbnew/dialogs/panel_setup_constraint_rules.cpp:611
-#, fuzzy, c-format
+#, c-format
 msgid "Net class '%s'"
 msgstr "ネットクラス '%s'"
 
@@ -53118,14 +53096,12 @@ msgstr ""
 #: pcbnew/dialogs/constraint_rules_list.cpp:565
 #: pcbnew/dialogs/constraint_rules_list_base.cpp:64
 #: pcbnew/dialogs/dialog_board_setup.cpp:658
-#, fuzzy
 msgid "Add Rule"
-msgstr "ルールエリアを追加"
+msgstr "ルールを追加"
 
 #: pcbnew/dialogs/constraint_rules_list.cpp:489
-#, fuzzy
 msgid "Save the form back to the selected rule."
-msgstr "選択した多角形は分割できません。"
+msgstr "選択したルールにフォームを保存。"
 
 #: pcbnew/dialogs/constraint_rules_list.cpp:490
 msgid "Check the form and add it to the list of rules above."
@@ -53145,9 +53121,8 @@ msgid "Rule Not Applied"
 msgstr "ルールが適用されなかった"
 
 #: pcbnew/dialogs/constraint_rules_list.cpp:562
-#, fuzzy
 msgid "Rule Not Added"
-msgstr "ルール名"
+msgstr "ルールは追加しませんでした"
 
 #: pcbnew/dialogs/constraint_rules_list.cpp:658
 #, c-format
@@ -53164,9 +53139,9 @@ msgid ""
 msgstr ""
 
 #: pcbnew/dialogs/constraint_rules_list.cpp:667
-#, fuzzy, c-format
+#, c-format
 msgid "Delete rule '%s'?"
-msgstr "ゾーン '%s' を削除しますか?"
+msgstr "ルール '%s' を削除しますか?"
 
 #: pcbnew/dialogs/constraint_rules_list.cpp:725
 #, c-format
@@ -53189,24 +53164,21 @@ msgid "Overrides the board default, %s, on %s where %s"
 msgstr ""
 
 #: pcbnew/dialogs/constraint_rules_list.cpp:1048
-#, fuzzy
 msgid ", not checked"
-msgstr "ピンが接続されていない"
+msgstr ", 未確認"
 
 #: pcbnew/dialogs/constraint_rules_list.cpp:1049
-#, fuzzy
 msgid ", warning only"
-msgstr "警告"
+msgstr ", 警告だけ"
 
 #: pcbnew/dialogs/constraint_rules_list.cpp:1050
-#, fuzzy
 msgid ", excluded"
-msgstr "(除外)"
+msgstr ", 除外"
 
 #: pcbnew/dialogs/constraint_rules_list.cpp:1103
-#, fuzzy, c-format
+#, c-format
 msgid ", shared with %s"
-msgstr "%sと交換"
+msgstr ", %s と共有"
 
 #: pcbnew/dialogs/constraint_rules_list_base.cpp:18
 msgid ""
@@ -53358,9 +53330,8 @@ msgid "(excluded)"
 msgstr "(除外)"
 
 #: pcbnew/dialogs/dialog_board_reannotate.cpp:95
-#, fuzzy
 msgid "(unknown suffix; not updated)"
-msgstr "(注釈なし、更新なし)"
+msgstr "(不明な接尾辞; 更新しない)"
 
 #: pcbnew/dialogs/dialog_board_reannotate.cpp:132
 msgid "Reannotate PCB"
@@ -55002,9 +54973,8 @@ msgid "+"
 msgstr "+"
 
 #: pcbnew/dialogs/dialog_drill_groups_base.cpp:118
-#, fuzzy
 msgid "Allowed oversize of the drilled diameter"
-msgstr "ビア穴直径で許容される最大値"
+msgstr "ドリル直径で許容される最大値"
 
 #: pcbnew/dialogs/dialog_drill_groups_base.cpp:127
 msgid "Allowed undersize of the drilled diameter"
@@ -55048,9 +55018,8 @@ msgid "[release state not checked yet]"
 msgstr ""
 
 #: pcbnew/dialogs/dialog_exchange_footprints.cpp:87
-#, fuzzy
 msgid "[library copy never released]"
-msgstr "[ライブラリが未選択です]"
+msgstr "[ライブラリのコピーはリリースされていない]"
 
 #: pcbnew/dialogs/dialog_exchange_footprints.cpp:90
 #, c-format
@@ -56286,7 +56255,7 @@ msgstr "3D モデル"
 #: pcbnew/dialogs/panel_setup_mask_and_paste.cpp:44
 #: pcbnew/dialogs/panel_setup_mask_and_paste_base.cpp:130
 msgid "Solder paste clearance:"
-msgstr "ハンダ ペーストのクリアランス比:"
+msgstr "ハンダ ペーストのクリアランス:"
 
 #: pcbnew/dialogs/dialog_footprint_properties.cpp:139
 #: pcbnew/dialogs/dialog_footprint_properties_base.cpp:330
@@ -56895,9 +56864,8 @@ msgstr "コネクタ"
 #: pcbnew/dialogs/dialog_fp_edit_pad_table.cpp:131
 #: pcbnew/dialogs/dialog_fp_edit_pad_table.cpp:463 pcbnew/pad.cpp:2589
 #: pcbnew/pad.cpp:3664 pcbnew/pad_utils.cpp:80
-#, fuzzy
 msgid "Non-component"
-msgstr "電子部品データ"
+msgstr "コンポーネント以外"
 
 #: pcbnew/dialogs/dialog_fp_edit_pad_table.cpp:1045
 msgid "Edit Pads"
@@ -57723,9 +57691,8 @@ msgid "Unknown choice"
 msgstr "不明な選択肢"
 
 #: pcbnew/dialogs/dialog_global_edit_tracks_and_vias.cpp:439
-#, fuzzy
 msgid "Edit Tracks and Vias"
-msgstr "配線とビアのグローバル編集"
+msgstr "配線とビアの編集"
 
 #: pcbnew/dialogs/dialog_global_edit_tracks_and_vias_base.cpp:45
 #: pcbnew/dialogs/panel_setup_constraints_base.cpp:243
@@ -58146,19 +58113,17 @@ msgid "Imported Layer"
 msgstr "インポートされたレイヤー"
 
 #: pcbnew/dialogs/dialog_map_layers.cpp:299
-#, fuzzy
 msgid "Layer name"
 msgstr "レイヤー名"
 
 #: pcbnew/dialogs/dialog_map_layers.cpp:315
-#, fuzzy
 msgid "Rename Selected..."
-msgstr "選択したネットの名前を変更…"
+msgstr "選択した名前を変更…"
 
 #: pcbnew/dialogs/dialog_map_layers.cpp:448
-#, fuzzy, c-format
+#, c-format
 msgid "Layer name '%s' is used more than once."
-msgstr "レイヤー名 '%s' はすでに使われています。"
+msgstr "レイヤー名 '%s' はたくさん使われています。"
 
 #: pcbnew/dialogs/dialog_map_layers.cpp:502
 #, c-format
@@ -58263,9 +58228,8 @@ msgid "(keep existing reference)"
 msgstr "(既存の参照を保持する)"
 
 #: pcbnew/dialogs/dialog_migrate_3d_models.cpp:786
-#, fuzzy
 msgid "Add 3D Model Search Folder"
-msgstr "3Dモデル検索ディレクトリを追加"
+msgstr "3Dモデル検索フォルダを追加"
 
 #: pcbnew/dialogs/dialog_migrate_3d_models.cpp:788
 msgid "Add 3D Model Search Directory"
@@ -58871,9 +58835,8 @@ msgid "SMD Aperture"
 msgstr "SMD アパーチャ"
 
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:40
-#, fuzzy
 msgid "Copper Only"
-msgstr "導体レイヤー"
+msgstr "導体のみ"
 
 #: pcbnew/dialogs/dialog_pad_properties_base.cpp:46
 msgid "Pad number:"
@@ -59480,9 +59443,8 @@ msgid "Check zone fills before plotting"
 msgstr "プロット前にゾーンの塗りつぶしをチェック"
 
 #: pcbnew/dialogs/dialog_plot_base.cpp:150
-#, fuzzy
 msgid "Plot footprint values"
-msgstr "フットプリント定数を表示"
+msgstr "フットプリント値をプロット"
 
 #: pcbnew/dialogs/dialog_plot_base.cpp:152
 msgid "Plot footprint values on silkscreen and fabrication layers"
@@ -59494,9 +59456,8 @@ msgid "Plot reference designators"
 msgstr "リファレンス指定子をプロット"
 
 #: pcbnew/dialogs/dialog_plot_base.cpp:158
-#, fuzzy
 msgid "Plot reference designators on silkscreen and fabrication layers"
-msgstr "貼り付けるシンボルのリファレンス指定子をクリアする"
+msgstr "リファレンス指定子をシルクスクリーンと基板製造用レイヤーにプロットする"
 
 #: pcbnew/dialogs/dialog_plot_base.cpp:162
 #: pcbnew/dialogs/dialog_print_pcbnew.cpp:230
@@ -61535,9 +61496,8 @@ msgid "One package, all variants inside"
 msgstr "一つのパッケージにすべてのバリアントを入れる"
 
 #: pcbnew/dialogs/panel_fab_export_content_base.cpp:83
-#, fuzzy
 msgid "Variant Output"
-msgstr "出力バリアント"
+msgstr "バリアント出力"
 
 #: pcbnew/dialogs/panel_fab_export_content_base.cpp:87
 msgid "${VARIANT} is replaced per package"
@@ -61758,7 +61718,6 @@ msgid "Choose the folder used when opening the 3D model picker"
 msgstr "3Dモデル選択を開く際に使用するフォルダを選択してください"
 
 #: pcbnew/dialogs/panel_fp_properties_3d_model_base.cpp:99
-#, fuzzy
 msgid "Extruded 3D body"
 msgstr "押し出し 3D ボディ"
 
@@ -62021,49 +61980,40 @@ msgstr ""
 #: pcbnew/dialogs/panel_setup_constraint_rules.cpp:773
 #: pcbnew/dialogs/panel_setup_constraint_rules.cpp:778
 #: pcbnew/dialogs/panel_setup_constraint_rules.cpp:783
-#, fuzzy
 msgid "Board default:"
-msgstr "配置面:"
+msgstr "基板既定値:"
 
 #: pcbnew/dialogs/panel_setup_constraint_rules.cpp:697
-#, fuzzy
 msgid "Copper to hole clearance"
-msgstr "導体から穴のクリアランス:"
+msgstr "導体から穴のクリアランス"
 
 #: pcbnew/dialogs/panel_setup_constraint_rules.cpp:701
-#, fuzzy
 msgid "Copper to edge clearance"
-msgstr "導体から基板端クリアランス:"
+msgstr "導体から基板端のクリアランス"
 
 #: pcbnew/dialogs/panel_setup_constraint_rules.cpp:705
-#, fuzzy
 msgid "Physical clearance"
 msgstr "物理的クリアランス"
 
 #: pcbnew/dialogs/panel_setup_constraint_rules.cpp:706
-#, fuzzy
 msgid "Creepage distance"
-msgstr "面取り長さ"
+msgstr "沿面距離"
 
 #: pcbnew/dialogs/panel_setup_constraint_rules.cpp:707
-#, fuzzy
 msgid "Minimum thermal relief spoke count"
-msgstr "最小サーマルリリーフ スポーク数:"
+msgstr "最小サーマルリリーフ スポーク数"
 
 #: pcbnew/dialogs/panel_setup_constraint_rules.cpp:714
-#, fuzzy
 msgid "Minimum track width"
-msgstr "最小配線幅:"
+msgstr "最小配線幅"
 
 #: pcbnew/dialogs/panel_setup_constraint_rules.cpp:720
-#, fuzzy
 msgid "Minimum connection width"
-msgstr "最小接続幅:"
+msgstr "最小接続幅"
 
 #: pcbnew/dialogs/panel_setup_constraint_rules.cpp:724
-#, fuzzy
 msgid "Minimum annular width"
-msgstr "最小アニュラー幅:"
+msgstr "最小アニュラー幅"
 
 #: pcbnew/dialogs/panel_setup_constraint_rules.cpp:728
 msgid "Minimum via diameter"
@@ -62075,44 +62025,36 @@ msgid "Microvia default:"
 msgstr "マイクロビアの既定値:"
 
 #: pcbnew/dialogs/panel_setup_constraint_rules.cpp:735
-#, fuzzy
 msgid "Via style"
-msgstr "ビア タイプ:"
+msgstr "ビア スタイル"
 
 #: pcbnew/dialogs/panel_setup_constraint_rules.cpp:736
-#, fuzzy
 msgid "Maximum via count"
-msgstr "最大幅:"
+msgstr "最大ビア数"
 
 #: pcbnew/dialogs/panel_setup_constraint_rules.cpp:739
-#, fuzzy
 msgid "Minimum drill size"
-msgstr "最小ドリルサイズ:"
+msgstr "最小ドリルサイズ"
 
 #: pcbnew/dialogs/panel_setup_constraint_rules.cpp:747
-#, fuzzy
 msgid "Hole to hole clearance"
-msgstr "穴から穴へのクリアランス:"
+msgstr "穴から穴へのクリアランス"
 
 #: pcbnew/dialogs/panel_setup_constraint_rules.cpp:751
-#, fuzzy
 msgid "Microvia stack depth"
-msgstr "スタック型マイクロビアが深すぎます"
+msgstr "スタック型マイクロビア深さ"
 
 #: pcbnew/dialogs/panel_setup_constraint_rules.cpp:752
-#, fuzzy
 msgid "Hole aspect ratio"
-msgstr "アスペクト比"
+msgstr "穴アスペクト比"
 
 #: pcbnew/dialogs/panel_setup_constraint_rules.cpp:755
-#, fuzzy
 msgid "Silk to silk clearance"
-msgstr "シルクスクリーンのクリアランス"
+msgstr "シルクとシルクのクリアランス"
 
 #: pcbnew/dialogs/panel_setup_constraint_rules.cpp:759
-#, fuzzy
 msgid "Minimum text height and thickness"
-msgstr "最小のテキストの太さ:"
+msgstr "最小のテキスト高さと太さ"
 
 #: pcbnew/dialogs/panel_setup_constraint_rules.cpp:760
 #: pcbnew/dialogs/panel_setup_constraints_base.cpp:344
@@ -62120,69 +62062,56 @@ msgid "Minimum text height:"
 msgstr "最小テキスト高:"
 
 #: pcbnew/dialogs/panel_setup_constraint_rules.cpp:764
-#, fuzzy
 msgid "Silk to solder mask clearance"
-msgstr "ハンダ ペーストのクリアランス比:"
+msgstr "シルクとハンダマスクとのクリアランス"
 
 #: pcbnew/dialogs/panel_setup_constraint_rules.cpp:767
-#, fuzzy
 msgid "Matched length for differential pairs"
-msgstr "差動ペア配線の配線長を調整"
+msgstr "差動ペアの長を揃える"
 
 #: pcbnew/dialogs/panel_setup_constraint_rules.cpp:768
-#, fuzzy
 msgid "Absolute length"
-msgstr "ケーブル長"
+msgstr "絶対長さ"
 
 #: pcbnew/dialogs/panel_setup_constraint_rules.cpp:769
-#, fuzzy
 msgid "Differential pair routing"
-msgstr "差動ペアのギャップ"
+msgstr "差動ペア配線"
 
 #: pcbnew/dialogs/panel_setup_constraint_rules.cpp:772
-#, fuzzy
 msgid "Solder mask expansion"
-msgstr "ハンダマスクの拡張:"
+msgstr "ハンダマスクの拡張"
 
 #: pcbnew/dialogs/panel_setup_constraint_rules.cpp:777
-#, fuzzy
 msgid "Minimum solder mask sliver"
-msgstr "最小穴サイズ :"
+msgstr "最小ハンダマスクスリパー"
 
 #: pcbnew/dialogs/panel_setup_constraint_rules.cpp:782
-#, fuzzy
 msgid "Solder paste expansion"
-msgstr "ハンダマスクの拡張:"
+msgstr "ハンダペースト拡張"
 
 #: pcbnew/dialogs/panel_setup_constraint_rules.cpp:789
-#, fuzzy
 msgid "Permitted layers"
-msgstr "プライベート レイヤー"
+msgstr "許可された レイヤー"
 
 #: pcbnew/dialogs/panel_setup_constraint_rules.cpp:790
-#, fuzzy
 msgid "Allowed orientation"
-msgstr "すべての方向"
+msgstr "許容される向き"
 
 #: pcbnew/dialogs/panel_setup_constraint_rules.cpp:791
-#, fuzzy
 msgid "Vias under SMD pads"
-msgstr "ビアとPTHパッド"
+msgstr "SMDパッド下のビア"
 
 #: pcbnew/dialogs/panel_setup_constraint_rules.cpp:792
-#, fuzzy
 msgid "Courtyard clearance"
-msgstr "コートヤード レイヤー"
+msgstr "コートヤードのクリアランス"
 
 #: pcbnew/dialogs/panel_setup_constraints.cpp:599
-#, fuzzy
 msgid "User clearance rules"
-msgstr "クリアランスの上書きを更新"
+msgstr "ユーザー クリアランス ルール"
 
 #: pcbnew/dialogs/panel_setup_constraints.cpp:601
-#, fuzzy
 msgid "Overridden by user rules"
-msgstr "カスタムルールを上書き"
+msgstr "ユーザー ルールによる上書き"
 
 #: pcbnew/dialogs/panel_setup_constraints.cpp:617
 #, c-format
@@ -62190,14 +62119,14 @@ msgid "%s, everywhere"
 msgstr ""
 
 #: pcbnew/dialogs/panel_setup_constraints.cpp:619
-#, fuzzy, c-format
+#, c-format
 msgid "%s, on %s"
-msgstr "%s (%s 上)"
+msgstr "%s 、(%s 上)"
 
 #: pcbnew/dialogs/panel_setup_constraints.cpp:621
-#, fuzzy, c-format
+#, c-format
 msgid "%s, where %s"
-msgstr "ビア %s、ホール %s"
+msgstr "%s、( %s で)"
 
 #: pcbnew/dialogs/panel_setup_constraints.cpp:623
 #, fuzzy, c-format
@@ -62205,7 +62134,6 @@ msgid "%s, on %s where %s"
 msgstr "%s of %s 、%s 上"
 
 #: pcbnew/dialogs/panel_setup_constraints.cpp:637
-#, fuzzy
 msgid "Net class values"
 msgstr "ネットクラスの値"
 
@@ -62324,12 +62252,10 @@ msgstr ""
 "せん。)"
 
 #: pcbnew/dialogs/panel_setup_constraints_base.cpp:271
-#, fuzzy
 msgid "Minimum microvia diameter:"
-msgstr "最小ビア直径:"
+msgstr "最小マイクロビア直径:"
 
 #: pcbnew/dialogs/panel_setup_constraints_base.cpp:276
-#, fuzzy
 msgid ""
 "The minimum diameter for microvias. If set, this can only be reduced by "
 "custom rules."
@@ -62338,18 +62264,16 @@ msgstr ""
 "できます。"
 
 #: pcbnew/dialogs/panel_setup_constraints_base.cpp:287
-#, fuzzy
 msgid "Minimum microvia hole:"
-msgstr "最小マイクロビア穴径:"
+msgstr "最小マイクロビア穴:"
 
 #: pcbnew/dialogs/panel_setup_constraints_base.cpp:292
-#, fuzzy
 msgid ""
 "The minimum microvia hole size. If set, this can only be reduced by custom "
 "rules."
 msgstr ""
-"マイクロビアホールの最小サイズ。設定されている場合、カスタムルールによっての"
-"み小さくできます。"
+"マイクロビア穴の最小サイズ。設定されている場合、カスタムルールによってのみ小"
+"さくできます。"
 
 #: pcbnew/dialogs/panel_setup_constraints_base.cpp:300
 msgid "Silk"
@@ -62370,22 +62294,20 @@ msgstr ""
 "されません。）"
 
 #: pcbnew/dialogs/panel_setup_constraints_base.cpp:349
-#, fuzzy
 msgid ""
 "The minimum height of text on the silkscreen layers. If set, this can only "
 "be reduced by custom rules."
 msgstr ""
-"スルーホールの最小サイズ。設定されている場合、カスタムルールによってのみ小さ"
-"くできます。"
+"シルクスクリーン レイヤー のテキストの最小高さ。設定されている場合、"
+"カスタムルールによってのみ小さくできます。"
 
 #: pcbnew/dialogs/panel_setup_constraints_base.cpp:365
-#, fuzzy
 msgid ""
 "The minimum stroke width of text and graphics on the silkscreen layers. If "
 "set, this can only be reduced by custom rules."
 msgstr ""
-"マイクロビアホールの最小サイズ。設定されている場合、カスタムルールによっての"
-"み小さくできます。"
+"シルクスクリーン レイヤーのテキストや図形の最小線幅。設定されている場合、"
+"カスタムルールによってのみ小さくできます。"
 
 #: pcbnew/dialogs/panel_setup_constraints_base.cpp:388
 msgid "Arc/Circle Approximations"
@@ -62510,7 +62432,6 @@ msgstr ""
 "描画されます"
 
 #: pcbnew/dialogs/panel_setup_dimensions_base.cpp:111
-#, fuzzy
 msgid ""
 "Gap between the point being measured and the start of its extension line"
 msgstr "計測点と寸法補助線の始点との間のギャップ"
@@ -62548,9 +62469,8 @@ msgid "Keep existing symbol assignments when holes change"
 msgstr "穴を変更しても既存シンボル割り当てを保持する"
 
 #: pcbnew/dialogs/panel_setup_drill_chart_base.cpp:100
-#, fuzzy
 msgid "Hole diameter tolerance:"
-msgstr "抵抗の許容差:"
+msgstr "穴直径の許容差:"
 
 #: pcbnew/dialogs/panel_setup_drill_chart_base.cpp:102
 msgid ""
@@ -62578,9 +62498,8 @@ msgstr ""
 
 #: pcbnew/dialogs/panel_setup_drill_chart_base.cpp:139
 #: pcbnew/dialogs/panel_setup_drill_chart_base.cpp:159
-#, fuzzy
 msgid "Allowed shrink of the drilled diameter"
-msgstr "最小ドリル直径"
+msgstr "ドリル直径の許容収縮"
 
 #: pcbnew/dialogs/panel_setup_drill_chart_base.cpp:149
 msgid "Tolerance for non-plated holes."
@@ -65005,14 +64924,12 @@ msgid ""
 msgstr ""
 
 #: pcbnew/dialogs/panel_setup_tuning_profiles_base.cpp:42
-#, fuzzy
 msgid "Add a tuning profile"
-msgstr "等長配線の調整プロファイル"
+msgstr "等長配線の調整プロファイルを追加"
 
 #: pcbnew/dialogs/panel_setup_tuning_profiles_base.cpp:50
-#, fuzzy
 msgid "Delete the selected tuning profile"
-msgstr "選択したゾーンを削除"
+msgstr "選択した等長配線の調整プロファイルを削除"
 
 #: pcbnew/dialogs/panel_setup_via_stacks.cpp:45
 msgid "Diameter / Hole"
@@ -65051,18 +64968,16 @@ msgid "A preset named \"%s\" already exists."
 msgstr "プリセット名 \"%s\" はすでに存在します。"
 
 #: pcbnew/dialogs/panel_setup_via_stacks_base.cpp:48
-#, fuzzy
 msgid "Add a microvia stack preset"
-msgstr "スタック型マイクロビア プリセット"
+msgstr "スタック型マイクロビア プリセットを追加"
 
 #: pcbnew/dialogs/panel_setup_via_stacks_base.cpp:53
 msgid "Edit the selected preset"
 msgstr "選択したプリセットを編集"
 
 #: pcbnew/dialogs/panel_setup_via_stacks_base.cpp:61
-#, fuzzy
 msgid "Delete the selected preset"
-msgstr "選択したネットを削除"
+msgstr "選択したプリセットを削除"
 
 #: pcbnew/dialogs/panel_setup_zone_hatch_offsets_base.cpp:19
 msgid "Zone Hatched Fill Offsets"
@@ -81136,7 +81051,6 @@ msgid "Drag block"
 msgstr "ブロックをドラッグ"
 
 #: pcbnew/tools/pcb_point_editor.cpp:4657
-#, fuzzy
 msgid "Move Points"
 msgstr "点を移動"
 
@@ -81357,17 +81271,14 @@ msgid "Type I-a (tented bottom)"
 msgstr "タイプ I a ( ビアテンティング 下 )"
 
 #: pcbnew/via_protection_ui_mixin.h:118
-#, fuzzy
 msgid "Type II-a (covered & tented top)"
 msgstr "タイプ II a ( カバーとビアテンティング 上 )"
 
 #: pcbnew/via_protection_ui_mixin.h:119
-#, fuzzy
 msgid "Type II-b (covered & tented both sides)"
 msgstr "タイプ II b ( カバーとビアテンティング 両側)"
 
 #: pcbnew/via_protection_ui_mixin.h:120
-#, fuzzy
 msgid "Type II-a (covered & tented bottom)"
 msgstr "タイプ II a ( カバーとビアテンティング 下)"
 
@@ -81384,17 +81295,14 @@ msgid "Type III-a (plugged bottom)"
 msgstr "タイプ III a ( 非導電性材料で封止 下 )"
 
 #: pcbnew/via_protection_ui_mixin.h:124
-#, fuzzy
 msgid "Type IV-a (plugged & tented top)"
 msgstr "タイプ IV a (非導電性材料で封止とビアテンティング 上 )"
 
 #: pcbnew/via_protection_ui_mixin.h:125
-#, fuzzy
 msgid "Type IV-b (plugged & tented both sides)"
 msgstr "タイプ IV b (非導電性材料で封止とビアテンティング 両側 )"
 
 #: pcbnew/via_protection_ui_mixin.h:126
-#, fuzzy
 msgid "Type IV-a (plugged & tented bottom)"
 msgstr "タイプ IV a (非導電性材料で封止とビアテンティング 下)"
 
@@ -81403,22 +81311,18 @@ msgid "Type V (filled)"
 msgstr "タイプ V ( 非導電性ペーストを充填)"
 
 #: pcbnew/via_protection_ui_mixin.h:128
-#, fuzzy
 msgid "Type VI-a (filled & tented top)"
 msgstr "タイプ VI a ( 非導電性ペーストを充填しビアテンティング 上 )"
 
 #: pcbnew/via_protection_ui_mixin.h:129
-#, fuzzy
 msgid "Type VI-b (filled & tented both sides)"
 msgstr "タイプ VI b ( 非導電性ペーストを充填しビアテンティング 両側)"
 
 #: pcbnew/via_protection_ui_mixin.h:130
-#, fuzzy
 msgid "Type VI-a (filled & tented bottom)"
 msgstr "タイプ VI a ( 非導電性ペーストを充填しビアテンティング 下 )"
 
 #: pcbnew/via_protection_ui_mixin.h:131
-#, fuzzy
 msgid "Type VII (filled & capped)"
 msgstr "タイプ VII (非導電性ペーストを充填しオーバーメッキでキャップ)"
 
@@ -81451,9 +81355,8 @@ msgid "Show user images"
 msgstr "ユーザー画像を表示"
 
 #: pcbnew/widgets/appearance_controls.cpp:354
-#, fuzzy
 msgid "Outside Group"
-msgstr "外側"
+msgstr "外側グループ"
 
 #: pcbnew/widgets/appearance_controls.cpp:354
 msgid "Opacity of items outside the entered group"
@@ -82641,14 +82544,13 @@ msgid "Building zone fills..."
 msgstr "ゾーンの塗りつぶしを実行中..."
 
 #: pcbnew/zone_filler.cpp:1604
-#, fuzzy, c-format
+#, c-format
 msgid "Zone fill failed: %s"
-msgstr "データベースへの接続に失敗: %s"
+msgstr "ゾーン塗りつぶしに失敗: %s"
 
 #: pcbnew/zone_filler.cpp:1608
-#, fuzzy
 msgid "Zone fill failed."
-msgstr "Pullに失敗しました。"
+msgstr "ゾーン塗りつぶしに失敗しました。"
 
 #: pcbnew/zone_filler.cpp:1625
 msgid "Removing isolated copper islands..."
