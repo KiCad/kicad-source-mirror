@@ -46,7 +46,7 @@ public:
     bool TransferDataFromWindow() override;
 
 private:
-    wxGridCellEditor* createDatasheetEditor() override;
+    GRID_CELL_URL_EDITOR* createDatasheetEditor() override;
 
     void setScope( FOOTPRINT_FIELDS_EDITOR_GRID_DATA_MODEL::SCOPE aScope );
     void updateSelectionItems();

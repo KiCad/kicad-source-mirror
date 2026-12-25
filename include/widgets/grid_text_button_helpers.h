@@ -131,9 +131,9 @@ public:
     { }
 
     /**
-     * Set the text variable expansion for a row, which the cell cannot do itself.
+     * Set the text variable expansion for a cell, which the cell cannot do itself.
      */
-    void SetUriResolver( const std::function<wxString( int, const wxString& )>& aResolver )
+    void SetUriResolver( const std::function<wxString( int, int, const wxString& )>& aResolver )
     {
         m_uriResolver = aResolver;
     }
@@ -152,7 +152,7 @@ protected:
     SEARCH_STACK* m_searchStack; // No ownership.
 
     std::function<GRID_CELL_URL_EDITOR_CONTEXT( int )> m_contextProvider;
-    std::function<wxString( int, const wxString& )>    m_uriResolver;
+    std::function<wxString( int, int, const wxString& )> m_uriResolver;
 };
 
 

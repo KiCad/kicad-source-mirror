@@ -77,6 +77,8 @@ public:
     bool GetValueAsBool( int aRow, int aCol ) override;
     long GetValueAsLong( int aRow, int aCol ) override;
 
+    wxString ResolveUriTextVars( int aRow, const wxString& aUri );
+
     void SetValue( int aRow, int aCol, const wxString& aValue ) override;
     void SetValueAsBool( int aRow, int aCol, bool aValue ) override;
     void SetValueAsLong( int aRow, int aCol, long aValue ) override;

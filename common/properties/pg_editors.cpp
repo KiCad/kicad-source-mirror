@@ -670,6 +670,9 @@ bool PG_URL_EDITOR::OnEvent( wxPropertyGrid* aGrid, wxPGProperty* aProperty, wxW
         }
         else
         {
+            if( m_uriResolver )
+                filename = m_uriResolver( filename );
+
             GetAssociatedDocument( m_frame, filename, &m_frame->Prj() );
         }
 

@@ -26,6 +26,7 @@
 #include <pcb_base_frame.h>
 #include <pcb_edit_frame.h>
 #include <project.h>
+#include <string_utils.h>
 #include <trigo.h>
 #include <widgets/grid_combobox.h>
 
@@ -95,6 +96,11 @@ PCB_FIELDS_GRID_TABLE::PCB_FIELDS_GRID_TABLE( PCB_BASE_FRAME* aFrame, DIALOG_SHI
 
     m_urlAttr = new wxGridCellAttr;
     GRID_CELL_URL_EDITOR* urlEditor = new GRID_CELL_URL_EDITOR( m_dialog, nullptr, aFilesStack );
+    urlEditor->SetUriResolver(
+            [this]( int aRow, int, const wxString& aUri )
+            {
+                return ResolveUriTextVars( aRow, aUri );
+            } );
     urlEditor->SetValidator( m_urlValidator );
     m_urlAttr->SetEditor( urlEditor );
 
@@ -265,6 +271,15 @@ wxGridCellAttr* PCB_FIELDS_GRID_TABLE::GetAttr( int aRow, int aCol,
         wxFAIL;
         return enhanceAttr( nullptr, aRow, aCol, aKind );
     }
+}
+
+
+wxString PCB_FIELDS_GRID_TABLE::ResolveUriTextVars( int aRow, const wxString& aUri )
+{
+    if( aRow < 0 || aRow >= GetNumberRows() )
+        return aUri;
+
+    return this->at( (size_t) aRow ).ResolveText( UnescapeString( aUri ), FOR_URI );
 }
 
 

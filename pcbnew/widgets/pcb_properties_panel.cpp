@@ -473,6 +473,12 @@ PCB_PROPERTIES_PANEL::PCB_PROPERTIES_PANEL( wxWindow* aParent, PCB_BASE_EDIT_FRA
         m_urlEditorInstance = static_cast<PG_URL_EDITOR*>( wxPropertyGrid::RegisterEditorClass( urlEditor ) );
     }
 
+    m_urlEditorInstance->SetUriResolver(
+            [this]( const wxString& aUri )
+            {
+                return resolveUri( aUri );
+            } );
+
     Bind( wxEVT_MENU, &PCB_PROPERTIES_PANEL::onContextMenu, this, ID_CTX_ADD_FIELD );
     Bind( wxEVT_MENU, &PCB_PROPERTIES_PANEL::onContextMenu, this, ID_CTX_ADD_CUSTOM_PROPERTY );
     Bind( wxEVT_MENU, &PCB_PROPERTIES_PANEL::onContextMenu, this, ID_CTX_REMOVE_FIELD );
@@ -490,6 +496,24 @@ PCB_PROPERTIES_PANEL::~PCB_PROPERTIES_PANEL()
     // Note: the shared PG_NET_SELECTOR_EDITOR does not cache frame state; it resolves the
     // owning panel from the property grid on each CreateControls call, so no teardown is
     // needed here.
+}
+
+
+wxString PCB_PROPERTIES_PANEL::resolveUri( const wxString& aUri )
+{
+    PCB_SELECTION    fallbackSelection;
+    const SELECTION& selection = getSelection( fallbackSelection );
+
+    if( selection.Size() != 1 )
+        return aUri;
+
+    if( FOOTPRINT* footprint = dynamic_cast<FOOTPRINT*>( selection.Front() ) )
+    {
+        if( const PCB_FIELD* field = footprint->GetField( FIELD_T::DATASHEET ) )
+            return field->ResolveText( aUri, FOR_URI );
+    }
+
+    return aUri;
 }
 
 

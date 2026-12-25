@@ -117,7 +117,7 @@ protected:
 
         if( aEvent.GetId() == MYID_SHOW_DATASHEET )
         {
-            wxString datasheetUri = m_grid->GetCellValue( row, col );
+            wxString datasheetUri = m_dlg->resolveCellUri( row, col, m_grid->GetCellValue( row, col ) );
             GetAssociatedDocument( m_dlg, datasheetUri, &m_dlg->Prj(), nullptr, { m_files } );
         }
         else if( aEvent.GetId() >= GRIDTRICKS_FIRST_SHOWHIDE )
@@ -293,7 +293,7 @@ DIALOG_FOOTPRINT_FIELDS_TABLE::~DIALOG_FOOTPRINT_FIELDS_TABLE()
 }
 
 
-wxGridCellEditor* DIALOG_FOOTPRINT_FIELDS_TABLE::createDatasheetEditor()
+GRID_CELL_URL_EDITOR* DIALOG_FOOTPRINT_FIELDS_TABLE::createDatasheetEditor()
 {
     return new GRID_CELL_URL_EDITOR( this, nullptr, { m_parent->GetBoard() } );
 }

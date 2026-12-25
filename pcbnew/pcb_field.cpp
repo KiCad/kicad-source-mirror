@@ -182,6 +182,27 @@ wxString PCB_FIELD::GetShownText( const wxString& aVariantName, RESOLUTION_CONTE
 
     text = UnescapeString( text );
 
+    if( hasTextVars && aContext != RAW_VALUE )
+        text = ResolveText( text, aVariantName, aContext, aDepth );
+
+    return text;
+}
+
+
+wxString PCB_FIELD::ResolveText( const wxString& aText, RESOLUTION_CONTEXT aContext, int aDepth ) const
+{
+    const BOARD* board = GetBoard();
+
+    return ResolveText( aText, board ? board->GetCurrentVariant() : wxString(), aContext, aDepth );
+}
+
+
+wxString PCB_FIELD::ResolveText( const wxString& aText, const wxString& aVariantName, RESOLUTION_CONTEXT aContext,
+                                 int aDepth ) const
+{
+    const FOOTPRINT* parentFootprint = GetParentFootprint();
+    const BOARD*     board = GetBoard();
+
     std::function<bool( wxString* )> resolver =
             [&]( wxString* token ) -> bool
             {
@@ -200,11 +221,9 @@ wxString PCB_FIELD::GetShownText( const wxString& aVariantName, RESOLUTION_CONTE
                 return false;
             };
 
-    if( hasTextVars && aContext != RAW_VALUE )
-    {
-        text = ResolveTextVars( text, &resolver, aDepth );
-        FinalizeTextVarExpansion( text, aContext );
-    }
+    wxString text = ResolveTextVars( aText, &resolver, aDepth );
+
+    FinalizeTextVarExpansion( text, aContext );
 
     return text;
 }

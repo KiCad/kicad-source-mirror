@@ -87,6 +87,8 @@ protected:
      */
     const SELECTION& getSelection( SELECTION& aFallbackSelection );
 
+    wxString resolveUri( const wxString& aUri );
+
     /**
      * Get the front item of the current selection.
      * If the selection is empty and we're in the symbol editor, returns the current symbol instead.

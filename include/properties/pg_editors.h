@@ -168,6 +168,8 @@ public:
 
     void UpdateFrame( EDA_DRAW_FRAME* aFrame );
 
+    void SetUriResolver( const std::function<wxString( const wxString& )>& aResolver ) { m_uriResolver = aResolver; }
+
     static wxString BuildEditorName( EDA_DRAW_FRAME* aFrame );
 
     wxPGWindowList CreateControls( wxPropertyGrid* aGrid, wxPGProperty* aProperty,
@@ -179,6 +181,8 @@ public:
 private:
     EDA_DRAW_FRAME* m_frame;
     wxString        m_editorName;
+
+    std::function<wxString( const wxString& )> m_uriResolver;
 };
 
 

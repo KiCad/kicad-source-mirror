@@ -61,7 +61,7 @@ public:
     void DetachFromSchematic();
 
 private:
-    wxGridCellEditor* createDatasheetEditor() override;
+    GRID_CELL_URL_EDITOR* createDatasheetEditor() override;
     wxGridCellEditor* createFootprintEditor() override;
 
     void setScope( SYMBOL_FIELDS_EDITOR_GRID_DATA_MODEL::SCOPE aScope );

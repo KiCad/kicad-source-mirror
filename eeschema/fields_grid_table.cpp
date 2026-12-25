@@ -315,7 +315,7 @@ void FIELDS_GRID_TABLE::initGrid( WX_GRID* aGrid )
     SEARCH_STACK* prjSearchStack = PROJECT_SCH::SchSearchS( &m_frame->Prj() );
     GRID_CELL_URL_EDITOR* urlEditor = new GRID_CELL_URL_EDITOR( m_dialog, prjSearchStack, m_filesStack );
     urlEditor->SetUriResolver(
-            [this]( int aRow, const wxString& aUri )
+            [this]( int aRow, int, const wxString& aUri )
             {
                 return ResolveUriTextVars( aRow, aUri );
             } );
@@ -1168,17 +1168,7 @@ wxString FIELDS_GRID_TABLE::ResolveUriTextVars( int aRow, const wxString& aUri )
     if( aRow < 0 || aRow >= GetNumberRows() )
         return aUri;
 
-    const SCH_FIELD&      field = getField( aRow );
-    const SCH_SHEET_PATH* sheetPath = nullptr;
-
-    if( SCHEMATIC* schematic = field.Schematic() )
-        sheetPath = &schematic->CurrentSheet();
-
-    wxString uri = field.ResolveText( UnescapeString( aUri ), sheetPath );
-
-    FinalizeTextVarExpansion( uri, FOR_URI );
-
-    return uri;
+    return getField( aRow ).ResolveUri( UnescapeString( aUri ) );
 }
 
 

@@ -159,6 +159,8 @@ public:
 
     wxString GetShownText( RESOLUTION_CONTEXT aContextx, int aDepth = 0 ) const override;
 
+    wxString ResolveUri( const wxString& aUri ) const;
+
     /**
      * Return the text of a field.
      *

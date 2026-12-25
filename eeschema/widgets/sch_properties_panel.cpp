@@ -207,6 +207,12 @@ SCH_PROPERTIES_PANEL::SCH_PROPERTIES_PANEL( wxWindow* aParent, SCH_BASE_FRAME* a
         m_urlEditorInstance = static_cast<PG_URL_EDITOR*>( wxPropertyGrid::RegisterEditorClass( urlEditor ) );
     }
 
+    m_urlEditorInstance->SetUriResolver(
+            [this]( const wxString& aUri )
+            {
+                return resolveUri( aUri );
+            } );
+
     Bind( wxEVT_MENU, &SCH_PROPERTIES_PANEL::onContextMenu, this, ID_CTX_ADD_FIELD );
     Bind( wxEVT_MENU, &SCH_PROPERTIES_PANEL::onContextMenu, this, ID_CTX_ADD_CUSTOM_PROPERTY );
     Bind( wxEVT_MENU, &SCH_PROPERTIES_PANEL::onContextMenu, this, ID_CTX_REMOVE_FIELD );
@@ -220,6 +226,24 @@ SCH_PROPERTIES_PANEL::~SCH_PROPERTIES_PANEL()
     m_unitEditorInstance->UpdateFrame( nullptr );
     m_fpEditorInstance->UpdateFrame( nullptr );
     m_urlEditorInstance->UpdateFrame( nullptr );
+}
+
+
+wxString SCH_PROPERTIES_PANEL::resolveUri( const wxString& aUri )
+{
+    SCH_SELECTION    fallbackSelection;
+    const SELECTION& selection = getSelection( fallbackSelection );
+
+    if( selection.Size() != 1 )
+        return aUri;
+
+    if( SCH_SYMBOL* symbol = dynamic_cast<SCH_SYMBOL*>( selection.Front() ) )
+    {
+        if( const SCH_FIELD* field = symbol->GetField( FIELD_T::DATASHEET ) )
+            return field->ResolveUri( aUri );
+    }
+
+    return aUri;
 }
 
 

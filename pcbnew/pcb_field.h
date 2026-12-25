@@ -118,6 +118,10 @@ public:
     wxString GetShownText( const wxString& aVariantName, RESOLUTION_CONTEXT aContext,
                            int aDepth = 0 ) const;
 
+    wxString ResolveText( const wxString& aText, RESOLUTION_CONTEXT aContext, int aDepth = 0 ) const;
+    wxString ResolveText( const wxString& aText, const wxString& aVariantName, RESOLUTION_CONTEXT aContext,
+                          int aDepth = 0 ) const;
+
     void SetName( const wxString& aName ) { m_name = aName; }
 
     FIELD_T GetId() const { return m_id; }

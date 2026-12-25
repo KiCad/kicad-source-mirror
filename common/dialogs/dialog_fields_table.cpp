@@ -796,6 +796,22 @@ void DIALOG_FIELDS_TABLE::onBomSettingsChanged()
 }
 
 
+wxString DIALOG_FIELDS_TABLE::resolveCellUri( int aRow, int aCol, const wxString& aUri )
+{
+    FIELDS_TABLE_DATA_MODEL_BASE* dataModel = getDataModel();
+
+    if( aRow < 0 || aRow >= dataModel->GetNumberRows() || aCol < 0 || aCol >= dataModel->GetNumberCols() )
+        return aUri;
+
+    if( aUri != dataModel->GetValue( aRow, aCol ) )
+        return aUri;
+
+    wxString resolved = dataModel->GetResolvedValue( aRow, aCol );
+
+    return resolved == INDETERMINATE_STATE ? aUri : resolved;
+}
+
+
 void DIALOG_FIELDS_TABLE::SetupColumnProperties( int aCol )
 {
     wxGridCellAttr* attr = new wxGridCellAttr;
@@ -824,7 +840,15 @@ void DIALOG_FIELDS_TABLE::SetupColumnProperties( int aCol )
     else if( getDataModel()->GetColFieldName( aCol ) == GetDefaultFieldName( FIELD_T::DATASHEET, UNTRANSLATED ) )
     {
         // set datasheet column viewer button
-        attr->SetEditor( createDatasheetEditor() );
+        GRID_CELL_URL_EDITOR* datasheetEditor = createDatasheetEditor();
+
+        datasheetEditor->SetUriResolver(
+                [this]( int aResolveRow, int aResolveCol, const wxString& aUri )
+                {
+                    return resolveCellUri( aResolveRow, aResolveCol, aUri );
+                } );
+
+        attr->SetEditor( datasheetEditor );
         getDataModel()->SetColAttr( attr, aCol );
     }
     else if( getDataModel()->ColIsQuantity( aCol ) || getDataModel()->ColIsItemNumber( aCol ) )

@@ -88,6 +88,8 @@ protected:
      */
     const SELECTION& getSelection( SELECTION& aFallbackSelection );
 
+    wxString resolveUri( const wxString& aUri );
+
     /**
      * Get the front item of the current selection.
      * If the selection is empty and we're in the footprint editor, returns the footprint instead.

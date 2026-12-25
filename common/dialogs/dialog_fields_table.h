@@ -36,6 +36,7 @@ class FIELDS_TABLE_DATA_MODEL_BASE;
 class JOB_EXPORT_BOM;
 class VIEW_CONTROLS_GRID_DATA_MODEL;
 class wxGridCellEditor;
+class GRID_CELL_URL_EDITOR;
 
 
 class DIALOG_FIELDS_TABLE;
@@ -73,6 +74,8 @@ public:
     DIALOG_FIELDS_TABLE( wxWindow* aParent, FIELDS_TABLE_SETTINGS& aPanelSettings,
                          FIELDS_TABLE_BOM_SETTINGS& aBomSettings, JOB_EXPORT_BOM* aJob );
     ~DIALOG_FIELDS_TABLE() override;
+
+    wxString resolveCellUri( int aRow, int aCol, const wxString& aUri );
 
     void ShowEditTab();
     void ShowExportTab();
@@ -147,7 +150,7 @@ protected:
 
     virtual wxGridCellEditor* createReferenceEditor();
     virtual wxGridCellEditor* createFootprintEditor();
-    virtual wxGridCellEditor* createDatasheetEditor() = 0;
+    virtual GRID_CELL_URL_EDITOR* createDatasheetEditor() = 0;
     virtual void              onBomSettingsChanged();
 
     // Set bitmap and tooltip according to left panel visibility

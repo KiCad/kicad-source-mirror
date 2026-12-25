@@ -214,7 +214,7 @@ protected:
         }
         else if( aEvent.GetId() == MYID_SHOW_DATASHEET )
         {
-            wxString datasheetUri = m_grid->GetCellValue( row, col );
+            wxString datasheetUri = m_dlg->resolveCellUri( row, col, m_grid->GetCellValue( row, col ) );
             GRID_CELL_URL_EDITOR_CONTEXT context = getDatasheetContext( m_dataModel, row );
 
             GetAssociatedDocument( m_dlg, datasheetUri, &m_dlg->Prj(), PROJECT_SCH::SchSearchS( &m_dlg->Prj() ),
@@ -485,7 +485,7 @@ wxGridCellEditor* DIALOG_LIB_FIELDS_TABLE::createReferenceEditor()
 }
 
 
-wxGridCellEditor* DIALOG_LIB_FIELDS_TABLE::createDatasheetEditor()
+GRID_CELL_URL_EDITOR* DIALOG_LIB_FIELDS_TABLE::createDatasheetEditor()
 {
     return new GRID_CELL_URL_EDITOR( this, PROJECT_SCH::SchSearchS( &Prj() ),
                                      [this]( int aRow )

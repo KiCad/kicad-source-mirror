@@ -42,7 +42,7 @@ private:
     void loadSymbols();
 
     wxGridCellEditor* createReferenceEditor() override;
-    wxGridCellEditor* createDatasheetEditor() override;
+    GRID_CELL_URL_EDITOR* createDatasheetEditor() override;
     wxGridCellEditor* createFootprintEditor() override;
 
     // Don't mark the frame modified for lib tables, we're not modifying the library,

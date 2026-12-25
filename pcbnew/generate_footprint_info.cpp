@@ -53,7 +53,7 @@ std::optional<wxString> GetFootprintDocumentationURL( const FOOTPRINT& aFootprin
     // But old footprints did not have this field, so this fiels can be empty.
     // So we use this field is not empty, and if empty see if the documentation has an URL
     const PCB_FIELD* data_field = aFootprint.GetField( FIELD_T::DATASHEET );
-    wxString url = data_field->GetText();
+    wxString         url = data_field->GetShownText( FOR_URI );
 
     if( !url.IsEmpty() )
         return url;
