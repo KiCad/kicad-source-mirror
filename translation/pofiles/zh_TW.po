@@ -18,13 +18,14 @@
 # Vic <zz99681254z@gmail.com>, 2025, 2026.
 # Che-Hsien Su <jonassu1101@gmail.com>, 2026.
 # Integration <bot-kicad-integration@bots.noreply.weblate.org>, 2026.
+# pominglee <pominglee@users.noreply.hosted.weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: KiCad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-21 17:47-0800\n"
-"PO-Revision-Date: 2026-10-11 19:18+0000\n"
-"Last-Translator: pominglee <pominglee@gmail.com>\n"
+"PO-Revision-Date: 2026-12-25 16:47+0000\n"
+"Last-Translator: pominglee <pominglee@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Chinese (Traditional Han script) <https://hosted.weblate.org/"
 "projects/kicad/master-source/zh_Hant/>\n"
 "Language: zh_TW\n"
@@ -32,7 +33,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.10.1.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 "X-Poedit-SourceCharset: UTF-8\n"
 "X-Poedit-KeywordsList: _;_HKI\n"
 "X-Poedit-Basepath: ../../../../../Downloads/kicad-master\n"
@@ -1898,7 +1899,7 @@ msgstr "缺少或無效的鍵值：%s"
 #: common/api/api_plugin.cpp:168
 #, c-format
 msgid "identifier '%s' is invalid"
-msgstr "識別碼 %s 無效。"
+msgstr "識別碼 '%s' 無效"
 
 #: common/api/api_plugin.cpp:195
 #, c-format
@@ -1972,7 +1973,7 @@ msgstr "缺少外掛環境"
 #: common/api/api_plugin_manager.cpp:655
 #, c-format
 msgid "entrypoint '%s' could not be read"
-msgstr "無法讀取程式進入點 '%s'。"
+msgstr "無法讀取程式進入點 '%s'"
 
 #: common/api/api_plugin_manager.cpp:724
 msgid "process could not be created"
@@ -7343,7 +7344,7 @@ msgstr "顯示或隱藏此層"
 #: pcbnew/dialogs/dialog_board_setup.cpp:400
 #: pcbnew/footprint_edit_frame.cpp:1815
 msgid "Discard Changes"
-msgstr "捨棄變更"
+msgstr "放棄變更"
 
 #: common/dialogs/git/git_commit_pane.cpp:1835 kicad/project_tree_pane.cpp:2553
 #, fuzzy
@@ -10516,7 +10517,7 @@ msgstr "| 操作 | 預設快捷鍵 | 描述"
 #: common/dialogs/panel_image_editor.cpp:102
 #: pcbnew/widgets/pcb_properties_panel.cpp:1006
 msgid "Scale must be a positive number."
-msgstr "比例必須是正數"
+msgstr "比例必須是正數。"
 
 #: common/dialogs/panel_image_editor.cpp:112
 #, c-format
@@ -16075,7 +16076,7 @@ msgstr "無法識別的字符 '%c'"
 
 #: common/libeval_compiler/libeval_compiler.cpp:723
 msgid "Expression evaluation stack overflow"
-msgstr ""
+msgstr "運算式求值堆疊溢位"
 
 #: common/libeval_compiler/libeval_compiler.cpp:931
 msgid "Unknown parent of function parameters"
@@ -16108,7 +16109,7 @@ msgstr "無法識別的函數 '%s'"
 #, c-format
 msgid "Function '%s' takes %d argument"
 msgid_plural "Function '%s' takes %d arguments"
-msgstr[0] ""
+msgstr[0] "函式「%s」需要 %d 個引數"
 
 #: common/libeval_compiler/libeval_compiler.cpp:1133
 #, c-format
@@ -25405,13 +25406,10 @@ msgid "Plot Current Page"
 msgstr "繪製目前頁"
 
 #: eeschema/dialogs/dialog_plot_schematic.cpp:101
-#, fuzzy
 msgid ""
 "Target file for the plot. Can be absolute or relative to the schematic main "
 "file location."
-msgstr ""
-"繪製檔案的輸出目錄。可以使用絕對路徑, 也可以使用相對於原理圖主檔案的位置的相"
-"對路徑。"
+msgstr "繪圖的目標檔案。可為絕對路徑，或相對於原理圖主檔的相對路徑。"
 
 #: eeschema/dialogs/dialog_plot_schematic.cpp:408
 #, c-format
@@ -32835,6 +32833,8 @@ msgid ""
 "A connection of net %s passes over a pin or wire of another net and could "
 "not be rerouted. The nets may be joined and require manual fixing."
 msgstr ""
+"網路 %s 的連線跨越了另一網路的接腳或導線，且無法重新佈線。這些網路可能已相連"
+"，需手動修正。"
 
 #: eeschema/sch_io/cadstar/cadstar_sch_archive_loader.cpp:1640
 #, c-format
@@ -33185,6 +33185,8 @@ msgid ""
 "A wire of net %s passes over a pin or wire of another net and could not be "
 "rerouted. The nets may be joined and require manual fixing."
 msgstr ""
+"網路 %s 的導線跨越了另一網路的接腳或導線，且無法重新佈線。這些網路可能已相連"
+"，需手動修正。"
 
 #: eeschema/sch_io/eagle/sch_io_eagle.cpp:1988
 #, c-format
@@ -33905,9 +33907,9 @@ msgid "Invalid library ID"
 msgstr "無效的庫識別碼"
 
 #: eeschema/sch_io/ltspice/ltspice_schematic.cpp:137
-#, fuzzy, c-format
+#, c-format
 msgid "Missing '%s' schematic file"
-msgstr "比對原理圖檔"
+msgstr "缺少原理圖檔「%s」"
 
 #: eeschema/sch_io/ltspice/ltspice_schematic.cpp:377
 #, c-format
@@ -33965,14 +33967,14 @@ msgid "Expecting CELL or BLOCK"
 msgstr "應為 CELL 或 BLOCK"
 
 #: eeschema/sch_io/ltspice/ltspice_schematic.cpp:992
-#, fuzzy, c-format
+#, c-format
 msgid "Missing symbol file '%s.asy', referenced from '%s' at line %d"
-msgstr "封裝中缺少符號欄位「%s」"
+msgstr "缺少符號檔「%s.asy」，由「%s」第 %d 行參考"
 
 #: eeschema/sch_io/ltspice/ltspice_schematic.cpp:1000
-#, fuzzy, c-format
+#, c-format
 msgid "Unable to read '%s'"
-msgstr "無法讀取檔案 '%s'"
+msgstr "無法讀取「%s」"
 
 #: eeschema/sch_io/ltspice/sch_io_ltspice.cpp:157
 #, c-format
@@ -34239,7 +34241,7 @@ msgstr "OrCAD Capture 符號庫檔"
 #: eeschema/sch_io/pads/pads_sch_parser.cpp:1164
 #, c-format
 msgid "Skipped graphic on line %llu of symbol '%s' with fewer than two points."
-msgstr ""
+msgstr "已略過符號「%s」第 %llu 行點數少於兩個的圖形。"
 
 #: eeschema/sch_io/pads/pads_sch_parser.cpp:2174
 #, c-format
@@ -43479,9 +43481,8 @@ msgid "Add new library to project library table"
 msgstr "將新庫加入專案庫表"
 
 #: include/widgets/filedlg_hook_relative_path.h:66
-#, fuzzy
 msgid "Use relative path"
-msgstr "是否使用相對路徑?"
+msgstr "使用相對路徑"
 
 #: include/widgets/filedlg_import_non_kicad.h:38
 msgid "Show import issues"
@@ -53109,9 +53110,8 @@ msgid "Project is missing or read-only. Some settings will not be editable."
 msgstr "專案遺失或為唯讀。一些設定將不可編輯。"
 
 #: pcbnew/dialogs/dialog_board_setup.cpp:399
-#, fuzzy
 msgid "Discard changes to custom rules?"
-msgstr "放棄更改"
+msgstr "放棄對自訂規則的變更？"
 
 #: pcbnew/dialogs/dialog_board_setup.cpp:436
 #, fuzzy, c-format
@@ -58642,13 +58642,10 @@ msgid "Generate Drill Files..."
 msgstr "產生鑽孔檔案..."
 
 #: pcbnew/dialogs/dialog_plot.cpp:608
-#, fuzzy
 msgid ""
 "Target file for the plot. Can be absolute or relative to the board file "
 "location."
-msgstr ""
-"繪製檔案的輸出目錄。可以使用絕對路徑, 也可以使用相對於原理圖主檔案的位置的相"
-"對路徑。"
+msgstr "繪圖的目標檔案。可為絕對路徑，或相對於電路板檔的相對路徑。"
 
 #: pcbnew/dialogs/dialog_plot.cpp:613
 msgid ""
@@ -63842,18 +63839,16 @@ msgid "Default Properties for New Graphics and Text"
 msgstr "新圖形和文字的預設屬性"
 
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:60
-#, fuzzy
 msgid "Add a track width"
-msgstr "最小布線寬度"
+msgstr "加入走線寬度"
 
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:65
 msgid "Sort track widths by increasing width"
-msgstr ""
+msgstr "依寬度由小到大排序走線寬度"
 
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:73
-#, fuzzy
 msgid "Delete the selected track widths"
-msgstr "佈線寬度太小"
+msgstr "刪除選取的走線寬度"
 
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:106 pcbnew/pad.cpp:2313
 #: pcbnew/pcb_track.cpp:2944 pcbnew/pcb_track.cpp:3720
@@ -63863,18 +63858,16 @@ msgid "Hole"
 msgstr "孔徑"
 
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:125
-#, fuzzy
 msgid "Add a via size"
-msgstr "加入通孔"
+msgstr "加入貫孔尺寸"
 
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:130
 msgid "Sort via sizes by increasing diameter, then hole"
-msgstr ""
+msgstr "依直徑由小到大、再依孔徑排序貫孔尺寸"
 
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:138
-#, fuzzy
 msgid "Delete the selected via sizes"
-msgstr "刪除所選區域"
+msgstr "刪除選取的貫孔尺寸"
 
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:152
 msgid "Differential Pairs"
@@ -63889,19 +63882,16 @@ msgid "Via Gap"
 msgstr "貫孔間隙"
 
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:193
-#, fuzzy
 msgid "Add a differential pair dimension"
-msgstr "差分對尺寸"
+msgstr "加入差分對尺寸"
 
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:198
-#, fuzzy
 msgid "Sort differential pairs by increasing width, then gap"
-msgstr "使用網路類中的差分對尺寸"
+msgstr "依寬度由小到大、再依間距排序差分對"
 
 #: pcbnew/dialogs/panel_setup_tracks_and_vias_base.cpp:206
-#, fuzzy
 msgid "Delete the selected differential pair dimensions"
-msgstr "選擇差分對尺寸"
+msgstr "刪除選取的差分對尺寸"
 
 #: pcbnew/dialogs/panel_setup_tuning_patterns_base.cpp:19
 msgid "Default Properties for Single Track Tuning"
@@ -66451,9 +66441,8 @@ msgid "Checking solder mask web integrity..."
 msgstr "正在檢查防焊層網路的完整性..."
 
 #: pcbnew/drc/drc_provider_text_dims.cpp:73
-#, fuzzy
 msgid "Checking text dimensions and mirroring..."
-msgstr "正在檢查文字尺寸..."
+msgstr "正在檢查文字尺寸與鏡像..."
 
 #: pcbnew/drc/drc_provider_text_dims.cpp:100
 #, c-format
@@ -69816,14 +69805,14 @@ msgid "Added group '%s' to group '%s'."
 msgstr "已將群組「%s」加入群組「%s」。"
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:2235
-#, fuzzy, c-format
+#, c-format
 msgid "Remove group '%s' from group '%s'."
-msgstr "將 %s 從群組「%s」移除。"
+msgstr "將群組「%s」從群組「%s」移除。"
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:2240
-#, fuzzy, c-format
+#, c-format
 msgid "Removed group '%s' from group '%s'."
-msgstr "已將 %s 從群組「%s」移除。"
+msgstr "已將群組「%s」從群組「%s」移除。"
 
 #: pcbnew/netlist_reader/board_netlist_updater.cpp:2279
 #, c-format
@@ -70381,7 +70370,7 @@ msgstr ""
 
 #: pcbnew/pcb_barcode.cpp:548
 msgid "The barcode text is empty. Enter the text to encode."
-msgstr ""
+msgstr "條碼文字為空。請輸入要編碼的文字。"
 
 #: pcbnew/pcb_barcode.cpp:561
 msgid ""
@@ -70527,19 +70516,16 @@ msgid "Arrow Direction"
 msgstr "箭頭方向"
 
 #: pcbnew/pcb_dimension.cpp:2322
-#, fuzzy
 msgid "Arrow Length"
-msgstr "箭頭長度:"
+msgstr "箭頭長度"
 
 #: pcbnew/pcb_dimension.cpp:2329
-#, fuzzy
 msgid "Extension Line Offset"
-msgstr "尺寸界線偏移:"
+msgstr "尺寸界線偏移"
 
 #: pcbnew/pcb_dimension.cpp:2338
-#, fuzzy
 msgid "Text Position"
-msgstr "文字位置 :"
+msgstr "文字位置"
 
 #: pcbnew/pcb_dimension.cpp:2350
 msgid "Keep Aligned with Dimension"
@@ -70834,7 +70820,7 @@ msgstr "影響放置"
 msgid ""
 "The board uses more layers than the %d KiCad user layers. The layers that "
 "did not fit share '%s'."
-msgstr ""
+msgstr "電路板使用的板層多於 %d 個 KiCad 使用者板層。放不下的板層共用「%s」。"
 
 #: pcbnew/pcb_io/allegro/allegro_builder.cpp:3978
 #, c-format
