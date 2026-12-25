@@ -336,7 +336,7 @@ PANEL_PTH_SIZE::PANEL_PTH_SIZE( wxWindow* parent, wxWindowID id, const wxPoint& 
     m_ResultReport->SetFont( wxFont( wxNORMAL_FONT->GetPointSize(), wxFONTFAMILY_TELETYPE, wxFONTSTYLE_NORMAL,
                                      wxFONTWEIGHT_NORMAL, false, wxEmptyString ) );
 
-    m_ResultReport->SetMinSize( wxSize( -1, ToPhys( 250 ) ) );
+    m_ResultReport->SetMinSize( wxSize( -1, ToPhys( 120 ) ) );
 
     recalculate();
 

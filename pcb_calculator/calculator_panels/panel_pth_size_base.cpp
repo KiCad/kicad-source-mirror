@@ -263,7 +263,7 @@ PANEL_PTH_SIZE_BASE::PANEL_PTH_SIZE_BASE( wxWindow* parent, wxWindowID id, const
 	bSizer10 = new wxBoxSizer( wxHORIZONTAL );
 
 	m_ResultReport = new wxTextCtrl( sbSizerRight->GetStaticBox(), wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize, wxTE_MULTILINE|wxTE_READONLY );
-	m_ResultReport->SetMinSize( wxSize( -1,250 ) );
+	m_ResultReport->SetMinSize( wxSize( -1,120 ) );
 
 	bSizer10->Add( m_ResultReport, 1, wxALL|wxEXPAND, 5 );
 
@@ -280,7 +280,7 @@ PANEL_PTH_SIZE_BASE::PANEL_PTH_SIZE_BASE( wxWindow* parent, wxWindowID id, const
 	bSizer4->Add( sbSizerRight, 1, wxALL|wxEXPAND, 5 );
 
 
-	bSizer9->Add( bSizer4, 0, wxEXPAND|wxTOP|wxBOTTOM|wxRIGHT, 5 );
+	bSizer9->Add( bSizer4, 1, wxEXPAND|wxTOP|wxBOTTOM|wxRIGHT, 5 );
 
 	wxBoxSizer* bSizer61;
 	bSizer61 = new wxBoxSizer( wxVERTICAL );
@@ -323,10 +323,10 @@ PANEL_PTH_SIZE_BASE::PANEL_PTH_SIZE_BASE( wxWindow* parent, wxWindowID id, const
 	bSizer61->Add( m_ipc2222Summary, 0, wxALL|wxEXPAND, 5 );
 
 
-	bSizer9->Add( bSizer61, 1, wxEXPAND, 5 );
+	bSizer9->Add( bSizer61, 0, wxEXPAND, 5 );
 
 
-	bSizerMain->Add( bSizer9, 0, wxEXPAND, 5 );
+	bSizerMain->Add( bSizer9, 1, wxEXPAND, 5 );
 
 
 	this->SetSizer( bSizerMain );
