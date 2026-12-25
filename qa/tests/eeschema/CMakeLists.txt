@@ -177,6 +177,7 @@ set( QA_EESCHEMA_SRCS
     test_issue24915_job_variant_fields.cpp
     test_issue24943_variant_unit_sync.cpp
     test_issue25119_bom_netlist_variant.cpp
+    test_issue25868_cli_variant_symbol_libs.cpp
     test_issue25198_multi_top_level_plot.cpp
     test_job_export_sch_plot_path.cpp
     test_issue25869_variant_lib_symbols.cpp

@@ -242,6 +242,19 @@ void EESCHEMA_JOBS_HANDLER::SetOpenSchematic( SCHEMATIC* aSchematic )
 }
 
 
+// Variant alternate symbols resolve only against loaded libraries
+static void loadSymbolLibraries( SCHEMATIC* aSch )
+{
+    SYMBOL_LIBRARY_ADAPTER* adapter = PROJECT_SCH::SymbolLibAdapter( &aSch->Project() );
+
+    if( !adapter )
+        return;
+
+    adapter->AsyncLoad();
+    adapter->BlockUntilLoaded();
+}
+
+
 SCHEMATIC* EESCHEMA_JOBS_HANDLER::getSchematic( const wxString& aPath, bool aRequireRoot )
 {
     if( m_openSchematic )
@@ -376,7 +389,10 @@ int EESCHEMA_JOBS_HANDLER::JobExportPlot( JOB* aJob )
         variantName = aPlotJob->m_variantNames.front();
 
     if( !variantName.IsEmpty() && variantName != wxS( "all" ) )
+    {
+        loadSymbolLibraries( sch );
         sch->SetCurrentVariant( variantName );
+    }
 
     std::unique_ptr<SCH_RENDER_SETTINGS> renderSettings = std::make_unique<SCH_RENDER_SETTINGS>();
     InitRenderSettings( renderSettings.get(), aPlotJob->m_theme, sch, aPlotJob->m_drawingSheet );
@@ -515,6 +531,9 @@ int EESCHEMA_JOBS_HANDLER::JobExportNetlist( JOB* aJob )
     aJob->SetTitleBlock( sch->RootScreen()->GetTitleBlock() );
     sch->Project().ApplyTextVars( aJob->GetVarOverrides() );
 
+    // The netlist carries every variant, so alternate symbols are needed even without a selection
+    loadSymbolLibraries( sch );
+
     // Apply variant if specified
     if( !aNetJob->m_variantNames.empty() )
     {
@@ -644,6 +663,10 @@ int EESCHEMA_JOBS_HANDLER::JobExportBom( JOB* aJob )
     sch->Project().ApplyTextVars( aJob->GetVarOverrides() );
 
     wxString currentVariant = aBomJob->GetSelectedVariant();
+
+    // A ${VARIANT} output expands every listed variant, not only the first
+    if( !aBomJob->m_variantNames.empty() )
+        loadSymbolLibraries( sch );
 
     if( !currentVariant.IsEmpty() && currentVariant != wxS( "all" ) )
         sch->SetCurrentVariant( currentVariant );
@@ -1523,9 +1546,7 @@ int EESCHEMA_JOBS_HANDLER::JobSchErc( JOB* aJob )
             std::make_shared<SHEETLIST_ERC_ITEMS_PROVIDER>( sch );
 
     // Running ERC requires libraries be loaded, so make sure they have been
-    SYMBOL_LIBRARY_ADAPTER* adapter = PROJECT_SCH::SymbolLibAdapter( &sch->Project() );
-    adapter->AsyncLoad();
-    adapter->BlockUntilLoaded();
+    loadSymbolLibraries( sch );
 
     ERC_TESTER ercTester( sch );
 
@@ -2096,6 +2117,10 @@ int EESCHEMA_JOBS_HANDLER::JobDowngrade( JOB* aJob )
         }
 
         wxString conflict;
+
+        // The library adapter follows the active project, so a passively loaded one cannot be served
+        if( projectPtr == &mgr.Prj() )
+            loadSymbolLibraries( sch );
 
         if( !FlattenSchematicVariant( *sch, job->m_variant, &conflict ) )
         {
