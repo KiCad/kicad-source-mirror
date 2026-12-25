@@ -99,9 +99,19 @@ public:
             m_filesStack( aFilesStack )
     { }
 
+    /**
+     * Set the text variable expansion for a row, which the cell cannot do itself.
+     */
+    void SetUriResolver( const std::function<wxString( int, const wxString& )>& aResolver )
+    {
+        m_uriResolver = aResolver;
+    }
+
     wxGridCellEditor* Clone() const override
     {
-        return new GRID_CELL_URL_EDITOR( m_dlg );
+        GRID_CELL_URL_EDITOR* editor = new GRID_CELL_URL_EDITOR( m_dlg );
+        editor->m_uriResolver = m_uriResolver;
+        return editor;
     }
 
     void Create( wxWindow* aParent, wxWindowID aId, wxEvtHandler* aEventHandler ) override;
@@ -110,6 +120,8 @@ protected:
     DIALOG_SHIM*                 m_dlg;
     SEARCH_STACK*                m_searchStack;     // No ownership.
     std::vector<EMBEDDED_FILES*> m_filesStack;      // No ownership.
+
+    std::function<wxString( int, const wxString& )> m_uriResolver;
 };
 
 

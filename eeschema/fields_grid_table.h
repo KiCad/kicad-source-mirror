@@ -33,6 +33,7 @@
 class SCH_BASE_FRAME;
 class DIALOG_SHIM;
 class EMBEDDED_FILES;
+class FIELDS_GRID_TABLE;
 class SCH_LABEL_BASE;
 
 
@@ -48,7 +49,8 @@ public:
     {}
 
 protected:
-    int getFieldRow( FIELD_T aFieldId );
+    FIELDS_GRID_TABLE* getTable();
+    int                getFieldRow( FIELD_T aFieldId );
 
     void showPopupMenu( wxMenu& menu, wxGridEvent& aEvent ) override;
     void doPopupSelection( wxCommandEvent& event ) override;
@@ -125,6 +127,8 @@ public:
 
     SCH_FIELD* GetField( FIELD_T aFieldId );
     int GetFieldRow( FIELD_T aFieldId );
+
+    wxString ResolveUriTextVars( int aRow, const wxString& aUri );
 
     void AddInheritedField( const SCH_FIELD& aParent );
 

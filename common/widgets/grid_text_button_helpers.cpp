@@ -211,12 +211,15 @@ class TEXT_BUTTON_URL : public wxComboCtrl
 {
 public:
     TEXT_BUTTON_URL( wxWindow* aParent, DIALOG_SHIM* aParentDlg, SEARCH_STACK* aSearchStack,
-                     std::vector<EMBEDDED_FILES*> aFilesStack ) :
+                     std::vector<EMBEDDED_FILES*>                           aFilesStack,
+                     const std::function<wxString( int, const wxString& )>& aUriResolver, int& aRow ) :
             wxComboCtrl( aParent, wxID_ANY, wxEmptyString, wxDefaultPosition, wxSize( 0, 0 ),
                          wxTE_PROCESS_ENTER | wxBORDER_NONE ),
             m_dlg( aParentDlg ),
             m_searchStack( aSearchStack ),
-            m_filesStack( aFilesStack )
+            m_filesStack( aFilesStack ),
+            m_uriResolver( aUriResolver ),
+            m_row( aRow )
     {
         UpdateButtonBitmaps();
 
@@ -277,7 +280,12 @@ protected:
         }
         else
         {
-            GetAssociatedDocument( m_dlg, GetValue(), &m_dlg->Prj(), m_searchStack, m_filesStack );
+            wxString uri = GetValue();
+
+            if( m_uriResolver )
+                uri = m_uriResolver( m_row, uri );
+
+            GetAssociatedDocument( m_dlg, uri, &m_dlg->Prj(), m_searchStack, m_filesStack );
         }
 
         m_dlg->CleanupAfterModalSubDialog();
@@ -301,12 +309,15 @@ protected:
     DIALOG_SHIM*                 m_dlg;
     SEARCH_STACK*                m_searchStack;     // No ownership of pointer
     std::vector<EMBEDDED_FILES*> m_filesStack;      // No ownership of pointers
+
+    std::function<wxString( int, const wxString& )> m_uriResolver;
+    int&                                            m_row;
 };
 
 
 void GRID_CELL_URL_EDITOR::Create( wxWindow* aParent, wxWindowID aId, wxEvtHandler* aEventHandler )
 {
-    m_control = new TEXT_BUTTON_URL( aParent, m_dlg, m_searchStack, m_filesStack );
+    m_control = new TEXT_BUTTON_URL( aParent, m_dlg, m_searchStack, m_filesStack, m_uriResolver, m_row );
     WX_GRID::CellEditorSetMargins( Combo() );
 
 #if wxUSE_VALIDATORS
