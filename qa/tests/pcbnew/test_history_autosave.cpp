@@ -1307,4 +1307,33 @@ BOOST_AUTO_TEST_CASE( LostBranchIsNotRestarted )
 }
 
 
+BOOST_AUTO_TEST_CASE( ReusedAddressReplacesExpiredSaver )
+{
+    LIBGIT2_SCOPE              libgit2;
+    SCOPED_PGM_BACKUP_SETTINGS backupSettings;
+    SNAPSHOT_PROJECT           project( wxS( "history_reuse" ), wxS( "reuse.kicad_pro" ) );
+    LOCAL_HISTORY              history;
+    int                        document = 0;
+    bool                       ran = false;
+
+    std::shared_ptr<int> first = std::make_shared<int>( 0 );
+    history.RegisterSaver( &document, []( const wxString&, std::vector<HISTORY_FILE_DATA>& ) {}, first );
+    first.reset();
+
+    std::shared_ptr<int> second = std::make_shared<int>( 0 );
+    history.RegisterSaver(
+            &document,
+            [&]( const wxString&, std::vector<HISTORY_FILE_DATA>& )
+            {
+                ran = true;
+            },
+            second );
+
+    history.RunRegisteredSaversAndCommit( project.Project().GetProjectPath(), wxS( "Autosave" ) );
+    history.WaitForPendingSave();
+
+    BOOST_CHECK( ran );
+}
+
+
 BOOST_AUTO_TEST_SUITE_END()
