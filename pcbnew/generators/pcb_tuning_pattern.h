@@ -98,6 +98,8 @@ public:
 
     wxString GetGeneratorType() const override { return wxS( "tuning_pattern" ); }
 
+    bool RequiresMembers() const override { return true; }
+
     wxString GetItemDescription( UNITS_PROVIDER* aUnitsProvider, bool aFull ) const override
     {
         return _( "Tuning Pattern" );

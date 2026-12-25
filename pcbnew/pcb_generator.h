@@ -91,6 +91,8 @@ public:
 
     virtual wxString GetGeneratorType() const;
 
+    virtual bool RequiresMembers() const { return false; }
+
     virtual const STRING_ANY_MAP GetProperties() const;
 
     virtual void SetProperties( const STRING_ANY_MAP& aProps );
