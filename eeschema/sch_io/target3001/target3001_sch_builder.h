@@ -113,7 +113,7 @@ private:
                                         std::vector<std::pair<SCH_LINE*, int>>&       aWires,
                                         const std::function<bool( const VECTOR2I& )>& aIsFree );
 
-    /// True when the signal's labels must be global: it reaches several sheets or meets supply symbols
+    /// True when the signal's labels are global, so a named signal nets under the same name as on the board
     bool joinsGlobally( const TARGET3001::ELEMENT& aSignal ) const;
 
     /// Point on the signal's own wires or pins nearest a name drawn at @a aPos, if it is close enough to name them
@@ -146,7 +146,6 @@ private:
     std::map<int, std::vector<SCH_ITEM*>> m_pending;
     int                       m_powerCount = 0;
     int                       m_freeSymbolCount = 0;
-    std::map<int, std::set<int>> m_powerSheets;   ///< sheets holding a power symbol, by signal ID
     std::map<int, std::vector<std::pair<SCH_ITEM*, int>>> m_netItems;  ///< items and their signal, by sheet
     std::map<int, std::vector<std::pair<VECTOR2I, int>>>  m_pinSignals; ///< pin points and signal, by sheet
     std::set<int>             m_globalSignals; ///< signals joined by global labels
