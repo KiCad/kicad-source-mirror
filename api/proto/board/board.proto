@@ -160,9 +160,10 @@ message BoardStackup
 {
   BoardFinish finish = 1;
   BoardImpedanceControl impedance = 2;
-  // NOTE: m_HasThicknessConstrains appears to be unused
   BoardEdgeSettings edge = 3;
   repeated BoardStackupLayer layers = 4;
+  // The total thickness of the board, computed from the enabled layers in the stackup (read-only)
+  kiapi.common.types.Distance total_thickness = 5;
 }
 
 // LAYER_CLASS_* in BOARD_DESIGN_SETTINGS -- needs to become an enum class

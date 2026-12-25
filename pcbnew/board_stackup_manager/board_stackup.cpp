@@ -555,6 +555,7 @@ void BOARD_STACKUP::Serialize( kiapi::board::BoardStackup& stackup ) const
 
     stackup.mutable_finish()->set_type_name( m_FinishType.ToUTF8() );
     stackup.mutable_impedance()->set_is_controlled( m_HasDielectricConstrains );
+    stackup.mutable_total_thickness()->set_value_nm( BuildBoardThicknessFromStackup() );
 
     BoardEdgeSettings* edge = stackup.mutable_edge();
     edge->mutable_connector()->set_type(
