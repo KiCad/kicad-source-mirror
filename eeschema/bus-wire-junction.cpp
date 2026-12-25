@@ -85,23 +85,36 @@ bool SCH_EDIT_FRAME::TrimWire( SCH_COMMIT* aCommit, const VECTOR2I& aStart, cons
             continue;
         }
 
+        SCH_LINE* original = line;
+        SCH_LINE* new_line;
+
         // Step 1: break the segment on one end.
         // Ensure that *line points to the segment containing aEnd
-        SCH_LINE* new_line;
-        lwbTool->BreakSegment( aCommit, line, aStart, &new_line, screen );
+        // Breaking at a wire end would only make an empty segment
+        if( !line->IsEndPoint( aStart ) )
+        {
+            lwbTool->BreakSegment( aCommit, line, aStart, &new_line, screen );
 
-        if( IsPointOnSegment( new_line->GetStartPoint(), new_line->GetEndPoint(), aEnd ) )
-            line = new_line;
+            if( IsPointOnSegment( new_line->GetStartPoint(), new_line->GetEndPoint(), aEnd ) )
+                line = new_line;
+        }
 
         // Step 2: break the remaining segment.
         // Ensure that *line _also_ contains aStart.  This is our overlapping segment
-        lwbTool->BreakSegment( aCommit, line, aEnd, &new_line, screen );
+        if( !line->IsEndPoint( aEnd ) )
+        {
+            lwbTool->BreakSegment( aCommit, line, aEnd, &new_line, screen );
 
-        if( IsPointOnSegment( new_line->GetStartPoint(), new_line->GetEndPoint(), aStart ) )
-            line = new_line;
+            if( IsPointOnSegment( new_line->GetStartPoint(), new_line->GetEndPoint(), aStart ) )
+                line = new_line;
+        }
 
         RemoveFromScreen( line, screen );
         aCommit->Removed( line, screen );
+
+        // The commit forgets a segment it both added and removed, so nothing else owns it
+        if( line != original )
+            delete line;
 
         return true;
     }
