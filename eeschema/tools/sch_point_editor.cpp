@@ -331,7 +331,7 @@ public:
     {
     }
 
-    static void MakePoints( SCH_SHAPE& aRect, EDIT_POINTS& aPoints )
+    static void MakePoints( SCH_SHAPE& aRect, EDIT_POINTS& aPoints, bool aIncludeCornerRadius = true )
     {
         VECTOR2I topLeft = aRect.GetPosition();
         VECTOR2I botRight = aRect.GetEnd();
@@ -341,8 +341,12 @@ public:
         aPoints.AddPoint( VECTOR2I( topLeft.x, botRight.y ) );
         aPoints.AddPoint( botRight );
         aPoints.AddPoint( aRect.GetCenter() );
-        aPoints.AddPoint( VECTOR2I( botRight.x - aRect.GetCornerRadius(), topLeft.y ) );
-        aPoints.Point( RECT_RADIUS ).SetDrawCircle();
+
+        if( aIncludeCornerRadius )
+        {
+            aPoints.AddPoint( VECTOR2I( botRight.x - aRect.GetCornerRadius(), topLeft.y ) );
+            aPoints.Point( RECT_RADIUS ).SetDrawCircle();
+        }
 
         aPoints.AddLine( aPoints.Point( RECT_TOPLEFT ), aPoints.Point( RECT_TOPRIGHT ) );
         aPoints.Line( RECT_TOP ).SetRelation( EDIT_RELATION::PerpendicularTranslation( aPoints.Line( RECT_TOP ) ) );
@@ -360,12 +364,16 @@ public:
         VECTOR2I botRight = aRect.GetEnd();
 
         aPoints.Point( RECT_TOPLEFT ).SetPosition( topLeft );
-        aPoints.Point( RECT_RADIUS ).SetPosition( VECTOR2I( botRight.x - aRect.GetCornerRadius(), topLeft.y ) );
         aPoints.Point( RECT_TOPRIGHT ).SetPosition( VECTOR2I( botRight.x, topLeft.y ) );
         aPoints.Point( RECT_BOTLEFT ).SetPosition( VECTOR2I( topLeft.x, botRight.y ) );
         aPoints.Point( RECT_BOTRIGHT ).SetPosition( botRight );
         aPoints.Point( RECT_CENTER ).SetPosition( aRect.GetCenter() );
+
+        if( HasCornerRadiusPoint( aPoints ) )
+            aPoints.Point( RECT_RADIUS ).SetPosition( VECTOR2I( botRight.x - aRect.GetCornerRadius(), topLeft.y ) );
     }
+
+    static bool HasCornerRadiusPoint( const EDIT_POINTS& aPoints ) { return aPoints.PointsSize() > RECT_RADIUS; }
 
     /**
      * Update the coordinates of 4 corners of a rectangle, according to constraints
@@ -464,6 +472,20 @@ public:
             aRect.SetPosition( topLeft );
             aRect.SetEnd( botRight );
         }
+        else if( isModified( aEditedPoint, aPoints.Point( RECT_CENTER ) ) )
+        {
+            aRect.Move( aPoints.Point( RECT_CENTER ).GetPosition() - aRect.GetCenter() );
+        }
+        else if( HasCornerRadiusPoint( aPoints ) && isModified( aEditedPoint, aPoints.Point( RECT_RADIUS ) ) )
+        {
+            int width = std::abs( botRight.x - topLeft.x );
+            int height = std::abs( botRight.y - topLeft.y );
+            int maxRadius = std::min( width, height ) / 2;
+            int x = std::clamp( aPoints.Point( RECT_RADIUS ).GetX(), botRight.x - maxRadius, botRight.x );
+
+            aPoints.Point( RECT_RADIUS ).SetPosition( VECTOR2I( x, topLeft.y ) );
+            aRect.SetCornerRadius( botRight.x - x );
+        }
         else if( isModified( aEditedPoint, aPoints.Line( RECT_TOP ) ) )
         {
             aRect.SetStartY( topLeft.y );
@@ -506,79 +528,40 @@ public:
     void UpdateItem( const EDIT_POINT& aEditedPoint, EDIT_POINTS& aPoints, COMMIT& aCommit,
                      std::vector<EDA_ITEM*>& aUpdatedItems ) override
     {
-        VECTOR2I topLeft = aPoints.Point( RECT_TOPLEFT ).GetPosition();
-        VECTOR2I topRight = aPoints.Point( RECT_TOPRIGHT ).GetPosition();
-        VECTOR2I botLeft = aPoints.Point( RECT_BOTLEFT ).GetPosition();
-        VECTOR2I botRight = aPoints.Point( RECT_BOTRIGHT ).GetPosition();
+        const BOX2I oldBox = BOX2I::ByCorners( m_rect.GetStart(), m_rect.GetEnd() );
 
-        PinEditedCorner( aEditedPoint, aPoints, schIUScale.MilsToIU( 1 ), schIUScale.MilsToIU( 1 ),
-                         topLeft, topRight, botLeft, botRight );
+        UpdateItem( m_rect, aEditedPoint, aPoints );
 
-        const BOX2I           oldBox = BOX2I::ByCorners( m_rect.GetStart(), m_rect.GetEnd() );
+        const BOX2I newBox = BOX2I::ByCorners( m_rect.GetStart(), m_rect.GetEnd() );
+
+        // Corner drags don't update pins. Not only is it an escape hatch to avoid moving pins,
+        // it also avoids tricky problems when the pins "fall off" the ends of one of the two
+        // segments and get either left behind or "swept up" into the corner.
         std::vector<SEG>      oldSegs;
         std::vector<VECTOR2I> moveVecs;
 
-        if( isModified( aEditedPoint, aPoints.Point( RECT_TOPLEFT ) )
-            || isModified( aEditedPoint, aPoints.Point( RECT_TOPRIGHT ) )
-            || isModified( aEditedPoint, aPoints.Point( RECT_BOTRIGHT ) )
-            || isModified( aEditedPoint, aPoints.Point( RECT_BOTLEFT ) ) )
-        {
-            // Corner drags don't update pins. Not only is it an escape hatch to avoid
-            // moving pins, it also avoids tricky problems when the pins "fall off"
-            // the ends of one of the two segments and get either left behind or
-            // "swept up" into the corner.
-            m_rect.SetPosition( topLeft );
-            m_rect.SetEnd( botRight );
-        }
-        else if( isModified( aEditedPoint, aPoints.Point( RECT_CENTER ) ) )
-        {
-            VECTOR2I moveVec = aPoints.Point( RECT_CENTER ).GetPosition() - oldBox.GetCenter();
-            m_rect.Move( moveVec );
-        }
-        else if( isModified( aEditedPoint, aPoints.Point( RECT_RADIUS ) ) )
-        {
-            int width = std::abs( botRight.x - topLeft.x );
-            int height = std::abs( botRight.y - topLeft.y );
-            int maxRadius = std::min( width, height ) / 2;
-            int x = aPoints.Point( RECT_RADIUS ).GetX();
-            x = std::clamp( x, botRight.x - maxRadius, botRight.x );
-            aPoints.Point( RECT_RADIUS ).SetPosition( VECTOR2I( x, topLeft.y ) );
-            m_rect.SetCornerRadius( botRight.x - x );
-        }
-        else if( isModified( aEditedPoint, aPoints.Line( RECT_TOP ) ) )
+        if( isModified( aEditedPoint, aPoints.Line( RECT_TOP ) ) )
         {
             oldSegs = KIGEOM::GetSegsInDirection( oldBox, DIRECTION_45::Directions::N );
-            moveVecs.emplace_back( 0, topLeft.y - oldBox.GetTop() );
-            m_rect.SetStartY( topLeft.y );
+            moveVecs.emplace_back( 0, newBox.GetTop() - oldBox.GetTop() );
         }
         else if( isModified( aEditedPoint, aPoints.Line( RECT_LEFT ) ) )
         {
             oldSegs = KIGEOM::GetSegsInDirection( oldBox, DIRECTION_45::Directions::W );
-            moveVecs.emplace_back( topLeft.x - oldBox.GetLeft(), 0 );
-            m_rect.SetStartX( topLeft.x );
+            moveVecs.emplace_back( newBox.GetLeft() - oldBox.GetLeft(), 0 );
         }
         else if( isModified( aEditedPoint, aPoints.Line( RECT_BOT ) ) )
         {
             oldSegs = KIGEOM::GetSegsInDirection( oldBox, DIRECTION_45::Directions::S );
-            moveVecs.emplace_back( 0, botRight.y - oldBox.GetBottom() );
-            m_rect.SetEndY( botRight.y );
+            moveVecs.emplace_back( 0, newBox.GetBottom() - oldBox.GetBottom() );
         }
         else if( isModified( aEditedPoint, aPoints.Line( RECT_RIGHT ) ) )
         {
             oldSegs = KIGEOM::GetSegsInDirection( oldBox, DIRECTION_45::Directions::E );
-            moveVecs.emplace_back( botRight.x - oldBox.GetRight(), 0 );
-            m_rect.SetEndX( botRight.x );
+            moveVecs.emplace_back( newBox.GetRight() - oldBox.GetRight(), 0 );
         }
 
         dragPinsOnEdge( oldSegs, moveVecs, m_rect.GetUnit(), aCommit, aUpdatedItems );
-
-        for( unsigned i = 0; i < aPoints.LinesSize(); ++i )
-        {
-            if( !isModified( aEditedPoint, aPoints.Line( i ) ) )
-            {
-                aPoints.Line( i ).SetRelation( EDIT_RELATION::PerpendicularTranslation( aPoints.Line( i ) ) );
-            }
-        }
     }
 
 private:
@@ -664,7 +647,7 @@ public:
     void MakePoints( EDIT_POINTS& aPoints ) override
     {
         m_textbox.Normalize();
-        RECTANGLE_POINT_EDIT_BEHAVIOR::MakePoints( m_textbox, aPoints );
+        RECTANGLE_POINT_EDIT_BEHAVIOR::MakePoints( m_textbox, aPoints, false );
     }
 
     bool UpdatePoints( EDIT_POINTS& aPoints ) override
