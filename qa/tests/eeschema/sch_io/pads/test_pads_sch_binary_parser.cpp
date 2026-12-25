@@ -1484,6 +1484,32 @@ BOOST_AUTO_TEST_CASE( GlobalsAndSheets )
 }
 
 
+BOOST_AUTO_TEST_CASE( FullWidthCustomBorderName )
+{
+    std::vector<uint8_t> bytes = loadMinimalV13();
+    const size_t         offset = outerControllerOffset( bytes, 5 ) + 264;
+    const std::string    name = "CUSTOMFRAME";
+
+    std::copy( name.begin(), name.end(), bytes.begin() + offset );
+
+    const PADS_SCH_MODEL model = PADS_SCH_BINARY_PARSER().Parse( bytes, wxS( "custom-border.sch" ) );
+    BOOST_CHECK_EQUAL( model.settings.pageSize.x, 34000 );
+    BOOST_CHECK_EQUAL( model.settings.pageSize.y, 22000 );
+    BOOST_CHECK_EQUAL( propertyValue( model.settings.properties, wxS( "border_name" ) ), wxString( name ) );
+
+    const auto warning = std::ranges::find_if( model.diagnostics,
+            []( const PARSER_DIAGNOSTIC& aDiagnostic )
+            {
+                return aDiagnostic.property && aDiagnostic.property->name == wxS( "border_name" );
+            } );
+
+    BOOST_REQUIRE( warning != model.diagnostics.end() );
+    BOOST_CHECK_EQUAL( warning->severity, RPT_SEVERITY_WARNING );
+    BOOST_CHECK_EQUAL( warning->source.absoluteOffset, offset );
+    BOOST_CHECK_EQUAL( warning->source.length, name.size() );
+}
+
+
 BOOST_AUTO_TEST_CASE( VariableTitleFields )
 {
     std::vector<uint8_t>                                     bytes = loadBinaryFixture( "minimal_v13.sch" );
