@@ -183,12 +183,12 @@ PCB_MARKER* PCB_MARKER::FromProto( const kiapi::board::DrcMarker& aMsg )
 
     PCB_MARKER* marker = new PCB_MARKER( drcItem, pos, layer );
 
-    KIID mainId = aMsg.items_size() > 0 ? KIID( aMsg.items( 0 ).value() ) : niluuid;
-    KIID auxId  = aMsg.items_size() > 1 ? KIID( aMsg.items( 1 ).value() ) : niluuid;
-    KIID aux2Id = aMsg.items_size() > 2 ? KIID( aMsg.items( 2 ).value() ) : niluuid;
-    KIID aux3Id = aMsg.items_size() > 3 ? KIID( aMsg.items( 3 ).value() ) : niluuid;
+    std::vector<KIID> ids;
 
-    marker->GetRCItem()->SetItems( mainId, auxId, aux2Id, aux3Id );
+    for( const kiapi::common::types::KIID& id : aMsg.items() )
+        ids.emplace_back( id.value() );
+
+    marker->GetRCItem()->SetItems( ids );
 
     return marker;
 }
